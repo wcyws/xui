@@ -51,3 +51,5 @@ export type { SavedNodeDetail, SavedObservation, SavedSection, SavedTraffic } fr
 export type { NodeTrafficHistory, NodeTrafficHistoryItem, NodeTrafficHistoryQuery } from './types';
 
 export type { HistoryResource, NodeResourceHistory, NodeResourceHistoryItem, NodeResourceHistoryQuery } from './types';
+
+export type { HistoryScope, ScopeHistoryRow, NodeScopeHistory, NodeScopeHistoryItem, NodeScopeHistoryQuery } from './types';

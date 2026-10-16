@@ -1,3 +1,4 @@
+import type { NodeScopeHistory, NodeScopeHistoryQuery } from './types';
 import type { NodeResourceHistory, NodeResourceHistoryQuery } from './types';
 import type { NodeTrafficHistory, NodeTrafficHistoryQuery } from './types';
 import type { NodeHealthCard, ProbeRecord, ProbeSelection } from './types';
@@ -84,6 +85,7 @@ class UnavailableApiClient implements ApiClient {
     return unavailable();
   }
 
+  getNodeScopeHistory(_id: string, _query: NodeScopeHistoryQuery): Promise<Result<NodeScopeHistory>> { return unavailable(); }
   getNodeResourceHistory(_id: string, _query: NodeResourceHistoryQuery): Promise<Result<NodeResourceHistory>> { return unavailable(); }
   getNodeTrafficHistory(_id: string, _query: NodeTrafficHistoryQuery): Promise<Result<NodeTrafficHistory>> { return unavailable(); }
   getNodeDetail(_id: string): Promise<Result<SavedNodeDetail>> { return unavailable(); }

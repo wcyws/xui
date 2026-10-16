@@ -1,3 +1,4 @@
+import { NodeScopeHistory } from '../features/statistics/NodeScopeHistory';
 import { NodeResourceHistory } from '../features/statistics/NodeResourceHistory';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { useApiClient } from '../api/context';
@@ -102,5 +103,6 @@ export function StatisticsPage() {
    </>}
   </section>
   <NodeResourceHistory nodeId={selected?.id ?? null} />
+  <NodeScopeHistory nodeId={selected?.id ?? null} />
  </div>;
 }

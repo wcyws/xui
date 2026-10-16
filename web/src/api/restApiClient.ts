@@ -1,3 +1,4 @@
+import type { NodeScopeHistory, NodeScopeHistoryQuery } from './types';
 import type { NodeResourceHistory, NodeResourceHistoryQuery } from './types';
 import type { NodeTrafficHistory, NodeTrafficHistoryQuery } from './types';
 import type { NodeHealthCard, ProbeRecord, ProbeSelection } from './types';
@@ -502,6 +503,20 @@ class RestApiClient implements ApiClient {
     return staticExportRequest(input, isStaticExportResult);
   }
 
+  async getNodeScopeHistory(id: string, query: NodeScopeHistoryQuery): Promise<Result<NodeScopeHistory>> {
+    const params = new URLSearchParams({ scope: query.scope, from: query.from, to: query.to, limit: String(query.limit) });
+    if (query.cursor !== undefined) params.set('cursor', query.cursor);
+    let response: Response;
+    try { response = await fetch(`${NODES_PATH}/${encodeURIComponent(id)}/scope-history?${params}`, { method: 'GET', cache: 'no-store' }); }
+    catch { return err('network', 'unreachable', 'Scope history is unreachable'); }
+    let body: unknown;
+    try { body = await response.json(); } catch { return err('fetch', 'invalid_response', 'Invalid scope history response'); }
+    const failure = parseBackendError(body);
+    if (failure) return { ok: false, error: failure };
+    if (response.status !== 200 || !isObject(body) || body.ok !== true || !isNonEmptyString(body.request_id) || !isNodeScopeHistory(body.data, id, query))
+      return err('fetch', 'invalid_response', 'Invalid scope history response');
+    return ok(body.data);
+  }
   async getNodeResourceHistory(id: string, query: NodeResourceHistoryQuery): Promise<Result<NodeResourceHistory>> {
     const params = new URLSearchParams({ resource: query.resource, from: query.from, to: query.to, limit: String(query.limit) });
     if (query.cursor !== undefined) params.set('cursor', query.cursor);
@@ -1361,5 +1376,17 @@ function isNodeResourceHistory(value: unknown, id: string, query: NodeResourceHi
   if (!exact(section.duration_ns, false) || !(section.error === null || section.error === 'section_failed') || !isObject(v) || !unavailable(v.unavailable)) return false;
   if (query.resource === 'system') return nullable(v.cpu, {usage_percent: number, sample_interval_ms: int}) && nullable(v.load, {load1:number, load5:number, load15:number}) && nullable(v.memory, bytes(['total_bytes','available_bytes','used_bytes'])) && nullable(v.swap, bytes(['total_bytes','free_bytes','used_bytes'])) && nullable(v.disk, {...bytes(['total_bytes','free_bytes','used_bytes']), path:x => typeof x === 'string'}) && (v.network === null || Array.isArray(v.network) && v.network.every(n => isObject(n) && typeof n.name === 'string' && exact(n.received_bytes) && exact(n.sent_bytes))) && nullable(v.uptime, bytes(['seconds'])) && nullable(v.kernel, {release:x => typeof x === 'string'});
   return nullable(v.runtime, {pid:int, rss_bytes:x => exact(x), started_at:isTimestamp, exit_status:int}) && (v.version === null || typeof v.version === 'string') && (v.automatic_restart_count === null || exact(v.automatic_restart_count)) && (v.listeners === null || Array.isArray(v.listeners) && v.listeners.every(l => isObject(l) && typeof l.protocol === 'string' && typeof l.address === 'string' && int(l.port) && Number(l.port) >= 0 && Number(l.port) <= 65535));
+ });
+}
+
+function isNodeScopeHistory(value: unknown, id: string, query: NodeScopeHistoryQuery): value is NodeScopeHistory {
+ const utc = (v: unknown): v is string => isTimestamp(v) && v.endsWith('Z');
+ const integer = (v: unknown) => typeof v === 'string' && /^-?\d+$/.test(v) && BigInt(v) >= -9223372036854775808n && BigInt(v) <= 9223372036854775807n;
+ if (!isObject(value) || value.node_id !== id || value.scope !== query.scope || !utc(value.from) || !utc(value.to) || !utc(value.read_at) || !isTimestamp(query.from) || !isTimestamp(query.to) || resourceTime(value.from) !== resourceTime(query.from) || resourceTime(value.to) !== resourceTime(query.to) || resourceTime(value.from) >= resourceTime(value.to) || !Array.isArray(value.items) || value.items.length > query.limit || !(value.next_cursor === null || isNonEmptyString(value.next_cursor))) return false;
+ return value.items.every(i => {
+  if (!isObject(i) || !integer(i.sample_id) || BigInt(String(i.sample_id)) < 1n || !utc(i.received_at) || resourceTime(i.received_at) < resourceTime(value.from as string) || resourceTime(i.received_at) >= resourceTime(value.to as string)) return false;
+  if (i.state === 'available') return i.source === 'persisted_node_counters' && Array.isArray(i.rows) && i.rows.every(r => isObject(r) && typeof r.scope_id === 'string' && ['uplink_total','downlink_total','cycle_usage'].every(k => integer(r[k])) && utc(r.updated_at));
+  if (i.state === 'scope_unavailable') return i.source === 'persisted_node_counters' && i.rows === null;
+  return (i.state === 'traffic_error' || i.state === 'source_mismatch') && i.source === null && i.rows === null;
  });
 }

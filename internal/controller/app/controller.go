@@ -274,6 +274,7 @@ func BuildController(deps Dependencies) (*Controller, error) {
 		NodeUpdater:               domainnodes.NewNodeUpdater(nodeRepository, connectionManager),
 		NodeDeleter:               domainnodes.NewNodeDeleter(nodeRepository),
 		NodeDetailReader:          nodeDetail,
+		NodeScopeHistoryReader:    controllerdashboard.NewNodeScopeHistoryReader(nodeRepository, probeRepo, telemetry.ProjectScopeSample),
 		NodeResourceHistoryReader: controllerdashboard.NewNodeResourceHistoryReader(nodeRepository, probeRepo, telemetry.ProjectResourceSample),
 		NodeTrafficHistoryReader:  controllerdashboard.NewNodeTrafficHistoryReader(nodeRepository, probeRepo, telemetry.ProjectTrafficSample),
 		NodeHostKeyConfirmer:      domainnodes.NewHostKeyConfirmer(nodeRepository, connectionManager, connectionManager),

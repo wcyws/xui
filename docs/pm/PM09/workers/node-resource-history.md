@@ -1,5 +1,7 @@
 # 正常 Statistics：系统与 Xray 接收观察历史 — #2067
 
+当前后继：[三类scope历史 #2069](node-scope-history.md)复用本完整raw/QueryTraffic及原校验，接client/inbound/outbound原行的正常Statistics独立面板。以下原资源冻结与验收保持原版本；原Node/resource合同不扩写为三scope证明。全局B范围/聚合、人数及F07无专属连接/traffic来源仍后继。
+
 ## 结果、责任与版本
 
 合同 v1.1（仅补齐固定 Reference 的直接读取入口与已核取舍，产品/材料/权限同 v1），唯一 [Issue #2067](https://github.com/wcyws/xui/issues/2067)，领域 [#805](https://github.com/wcyws/xui/issues/805)，原持续目标 [#1403](https://github.com/wcyws/xui/issues/1403)。唯一能力授权 `/work/xui/.local/supervisor-resource-history-20261016/assignment.md`。Integrating `PM09-2067` 直属稳定 `SUPERVISOR`；永久 PM09 telemetry、PM16 Web、PM00 composition/router ownership 保持。

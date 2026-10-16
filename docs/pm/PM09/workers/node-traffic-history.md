@@ -1,6 +1,6 @@
 # 正常 Statistics：Node 接收观察历史 — #2065
 
-当前后继：[系统/Xray接收观察历史 #2067](node-resource-history.md)复用原完整raw与安全字段，在独立Statistics资源面板消费范围点/精确详情/真实续页；原冻结及验收证明保持其交付时点，其他traffic scope/B范围与人数仍由原owner后继。
+当前后继：[系统/Xray接收观察历史 #2067](node-resource-history.md)复用原完整raw供独立资源面板；[三类scope历史 #2069](node-scope-history.md)沿同一QueryTraffic补client/inbound/outbound原行、已加载历史ID发现/选择、缺行不补零及真实续页。以下原冻结及验收证明保持其交付时点；全局B范围/聚合与人数仍由原owner后继。
 
 ## 目标、责任与版本
 
