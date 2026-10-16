@@ -13,6 +13,7 @@ import (
 	"encoding/json"
 	"encoding/pem"
 	"errors"
+	"github.com/wcyws/xui/internal/node/metrics"
 	"math/big"
 	"net"
 	"os"
@@ -131,14 +132,21 @@ func TestRunAgentServesPersistentSnapshotAndStops(t *testing.T) {
 	if err := json.Unmarshal(response.Data, &sections); err != nil {
 		t.Fatal(err)
 	}
-	if string(sections["schema_version"]) != `"snapshot.xui/v1"` || len(sections) != 8 {
-		t.Fatalf("snapshot keys/version (want eight keys): %s", response.Data)
+	if string(sections["schema_version"]) != `"snapshot.xui/v1"` || len(sections) != 9 {
+		t.Fatalf("snapshot keys/version (want nine keys): %s", response.Data)
 	}
-	for _, name := range []string{"system", "xray", "running_config", "traffic", "certificates", "runtime_confirmation"} {
+	for _, name := range []string{"system", "xray", "running_config", "traffic", "certificates", "runtime_confirmation", "management_health"} {
 		var section map[string]json.RawMessage
 		if err := json.Unmarshal(sections[name], &section); err != nil || len(section) != 3 || section["value"] == nil || section["duration_ns"] == nil || section["error"] == nil {
 			t.Fatalf("invalid %s section: %s; %v", name, sections[name], err)
 		}
+	}
+	var management struct {
+		Value metrics.ManagementHealth `json:"value"`
+		Error *string                  `json:"error"`
+	}
+	if err := json.Unmarshal(sections["management_health"], &management); err != nil || management.Value.NodeID != "node-agent-test" || management.Value.ObservedAt.IsZero() {
+		t.Fatal("missing management provenance", err)
 	}
 	var confirmation struct {
 		Value struct {
