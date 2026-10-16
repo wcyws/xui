@@ -159,6 +159,23 @@ func projectObservation(o NodeObservation) nodes.SavedObservationView {
 		section := safeSection(cycle, c.DurationNS, c.Error)
 		result.NodeACycle = &section
 	}
+	if c := o.XrayOnline; c != nil {
+		var value *nodes.ObservedXrayOnline
+		if c.Error == nil {
+			v := c.Value
+			value = &nodes.ObservedXrayOnline{NodeID: v.NodeID, Source: v.Source, RevisionID: v.RevisionID, CoreType: v.CoreType, CoreVersion: v.CoreVersion, ObservedAt: v.ObservedAt, ClientIDs: append([]string{}, v.ClientIDs...)}
+		}
+		section := safeSection(value, c.DurationNS, c.Error)
+		if c.Error != nil {
+			code := "xray_online.read_failed"
+			switch *c.Error {
+			case "xray_online.source_unavailable", "xray_online.not_enabled", "xray_online.unsupported", "xray_online.generation_changed", "xray_online.read_failed", "xray_online.identity_unknown", "xray_online.invalid":
+				code = *c.Error
+			}
+			section.Error = &code
+		}
+		result.XrayOnline = &section
+	}
 	return result
 }
 func projectDirections(raw []traffic.DirectionalTrafficObservation) []nodes.ObservedDirectionalTraffic {

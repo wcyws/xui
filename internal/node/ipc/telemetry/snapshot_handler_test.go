@@ -608,3 +608,15 @@ func TestSnapshotHandlerRuntimeConfirmationKeepsCausePrivate(t *testing.T) {
 		t.Fatal("internal provider cause was lost")
 	}
 }
+
+func TestSnapshotHandlerOnlineKeepsCauseAndKeysPrivate(t *testing.T) {
+	cause := errors.New("private boot/file endpoint credential user>>>private>>>online")
+	safe := &metrics.XrayOnlineError{Reason: "identity_unknown", Cause: cause}
+	provider := snapshotProviderFunc(func(context.Context) metrics.NodeSnapshot {
+		return metrics.NodeSnapshot{XrayOnline: &metrics.SnapshotSection[metrics.XrayOnline]{Value: metrics.XrayOnline{NodeID: "private-value", ClientIDs: []string{"partial"}}, Err: safe}}
+	})
+	raw, err := telemetry.NewSnapshotHandler(provider)(context.Background(), validSnapshotRequest())
+	if err != nil || bytes.Contains(raw, []byte("private")) || bytes.Contains(raw, []byte("partial")) || !bytes.Contains(raw, []byte(`"error":"xray_online.identity_unknown"`)) || !errors.Is(safe, cause) {
+		t.Fatalf("%s %v", raw, err)
+	}
+}

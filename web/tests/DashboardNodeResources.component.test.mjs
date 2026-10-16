@@ -39,6 +39,18 @@ try {
    await click('重读已保存资源');assert.match(text(),/资源读取失败/);assert.doesNotMatch(text(),/未采集|9007199254741217/);
   }
  } finally { globalThis.fetch=originalFetch; }
+ // The same detail GET supplies the optional identity observation.
+ for(const ids of [[],['worker-client-one','worker-client-two']]) {
+  const d=detail();d.observation.xray_online=section({node_id:'A',source:'xray.stats.GetAllOnlineUsers',revision_id:'online-r',core_type:'xray',core_version:'26.7.28',observed_at:'2026-10-15T00:00:00.123Z',client_ids:ids});
+  await show({getNodeDetail:async()=>ok(d)});assert.ok(text().includes(`身份数： ${ids.length}`));
+  for(const id of ids)assert.ok(text().includes(id));
+  for(const at of ['2026-10-15T00:00:00.123Z',d.observation.received_at,d.read_at])assert.ok(text().includes(at));
+ }
+ for(const reason of ['not_enabled','read_failed','identity_unknown','generation_changed']) {
+  const d=detail();d.observation.xray_online={value:null,duration_ns:'1',error:'xray_online.'+reason};
+  await show({getNodeDetail:async()=>ok(d)});assert.ok(text().includes('xray_online.'+reason));assert.doesNotMatch(text(),/身份数：/);assert.match(text(),/kernel-exact/);
+ }
+ await show({getNodeDetail:async()=>ok(detail())});assert.match(text(),/旧记录缺少在线观察段/);assert.doesNotMatch(text(),/身份数：/);
  // Whole-section failure cannot leak defaults; independent success is retained.
  for(const name of ['system','xray']) {
   const d=detail();d.observation[name].error='section_failed';

@@ -17,7 +17,7 @@ func TestCompilePolicyStatsRendersRequiredCounters(t *testing.T) {
 		t.Fatalf("RenderCanonicalJSON(CompilePolicyStats()) error = %v", err)
 	}
 
-	want := []byte(`{"policy":{"levels":{"0":{"statsUserDownlink":true,"statsUserUplink":true}},"system":{"statsInboundDownlink":true,"statsInboundUplink":true,"statsOutboundDownlink":true,"statsOutboundUplink":true}},"stats":{}}`)
+	want := []byte(`{"policy":{"levels":{"0":{"statsUserDownlink":true,"statsUserOnline":true,"statsUserUplink":true}},"system":{"statsInboundDownlink":true,"statsInboundUplink":true,"statsOutboundDownlink":true,"statsOutboundUplink":true}},"stats":{}}`)
 	if !bytes.Equal(got, want) {
 		t.Fatalf("RenderCanonicalJSON(CompilePolicyStats()) = %s, want %s", got, want)
 	}
@@ -64,7 +64,7 @@ func TestCompilePolicyStatsReturnsDeterministicFreshTreeWithoutMutatingInput(t *
 	if err != nil {
 		t.Fatalf("RenderCanonicalJSON(second) after first mutation error = %v", err)
 	}
-	want := []byte(`{"policy":{"levels":{"0":{"statsUserDownlink":true,"statsUserUplink":true}},"system":{"statsInboundDownlink":true,"statsInboundUplink":true,"statsOutboundDownlink":true,"statsOutboundUplink":true}},"stats":{}}`)
+	want := []byte(`{"policy":{"levels":{"0":{"statsUserDownlink":true,"statsUserOnline":true,"statsUserUplink":true}},"system":{"statsInboundDownlink":true,"statsInboundUplink":true,"statsOutboundDownlink":true,"statsOutboundUplink":true}},"stats":{}}`)
 	if !bytes.Equal(secondBytes, want) {
 		t.Fatalf("second CompilePolicyStats() changed after first mutation = %s, want %s", secondBytes, want)
 	}

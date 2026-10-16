@@ -913,7 +913,12 @@ export interface SavedNodeACycle {
  plan_id: string | null; next_reset_at: string | null; last_reset_at: string | null; last_committed_at: string | null;
  execution: 'pending' | 'complete' | 'partial' | 'unavailable' | null; failure_phase: string | null; observed_at: string;
 }
+export interface SavedXrayOnline {
+ node_id: string; source: 'xray.stats.GetAllOnlineUsers'; revision_id: string;
+ core_type: 'xray'; core_version: string; observed_at: string; client_ids: string[];
+}
 export interface SavedObservation {
+ xray_online?: SavedSection<SavedXrayOnline | null> | null;
  node_id: string; received_at: string; schema_version: string; request_id: string;
  system: SavedSection<SavedSystem>; xray: SavedSection<SavedXray>;
  running_config: SavedSection<SavedRunningConfig | null>; traffic: SavedSection<SavedTraffic>;
