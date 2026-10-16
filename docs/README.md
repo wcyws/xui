@@ -25,7 +25,7 @@ current 合同完整读取，旧任务、原文和验收记录按问题追溯；
 
 | 触发 | 读取范围 |
 |---|---|
-| 设计、实现或跨 PM 依赖判断 | [ARCHITECTURE](core/ARCHITECTURE.md)的总体框架/依赖方向及相关章节；[PRODUCT](core/PRODUCT.md)的相关主题；由[目录](catalog/README.md)定位本任务 Function/调用边/字段，不能用摘要代替完整适用合同 |
+| 需求与能力缺口判断、提出方案或用户待决项、设计、实现或跨 PM 依赖判断 | 按[任务决策边界](core/DELIVERY.md#任务决策与完成边界)先核目标与依据；取 [ARCHITECTURE](core/ARCHITECTURE.md)适用框架/依赖方向、[PRODUCT](core/PRODUCT.md)相关主题及[目录](catalog/README.md)中的 Function/调用边/字段，不能用摘要代替完整适用合同 |
 | 提交、发布、同步或收口 | [GITHUB](core/GITHUB.md)；正式 Role 创建、通信、恢复或归档再读[操作方式](core/CODEX_ROLE_WORKFLOW.md)对应动作 |
 | 阶段选择或跨领域集成 | [阶段与交付链](core/DELIVERY_STAGES.md)；阶段是依赖规划，不能替代当前代码事实 |
 | 普通技术选择 | 按[参考顺序](user/USER_REQUIREMENTS.md#参考项目与提问顺序)查[Reference](core/REFERENCES.md)及实际源码 |
