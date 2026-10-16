@@ -179,6 +179,8 @@ Worker 完整提交实现+本段证据+可运行材料后 delivered 并自然 fi
 RAW/XHTTP 不声明全高级参数网络效果。standalone Core 保存/编译消费不等于 Node Push/applied；原显式 Push 保留，未重跑已验 Core/统计/Apply 矩阵。
 启动及 current 文档实际版本证据在 `worker/startup.json` / `docs-acquisition.json`，早期失败和清理原件保留，最终材料索引与运行前提见 README。
 
+材料返修（原 delivered1580 / HEAD `08c8309d2083f67a1ea1fbc4b8d46f7e35500b87` 后，尚未验收）：PM 反证指出 outbound identities 原断言写死内部/普通插入顺序，而真实 `ir/normalize.go:215-222` 和 `compiler/compile_node.go:231-249` 按 `(Tag,ID)` model 顺序输出。Worker 仅将 `materials/audit.py` 的完整 expected map 按 `(Tag,OutboundID)` 排序，保全部字段比较与每个 trace/account/TLS 断言；`run.py` 源码保持、调用同一修正版 audit。`worker/repair-map-order-01/verification.json` / `verification.log` 定向验证原三份 Worker 完整回应和 Worker/PM 标签两种 canonical 顺序，错误顺序、任一 map 字段、trace pointer、账号/pin 仍拒绝；均为本地内存 unit fixtures，原 PM 输入/oracle 及所有真实 Compiled.JSON 字节保持，不冒 PM 生产验收。原交付/source/hash 快照保存于 `worker/repair-map-order-01/original/`，当前材料源码 hash、新 actual HEAD 与版本关系更新在 `worker/delivery.json`，运行说明见 README 新增版本段。产品实现 commit/冻结合同其余正文/allowlist 未变，不重跑未变 WS/Core/Go 矩阵；本次无 VM 访问，控制继续归 PM。
+
 ## PM 独立验收
 
 尚未产品验收。派工前能力/环境及 Reference 版本证据在 `source/`；独立预选输入与 oracle 已封存。
