@@ -1015,7 +1015,7 @@
   - C24-F01
 - pm: PM16
   title: Web Application & Operations UI
-  outcome: "统一REST SPA与正常配置/身份/部署/运维页面；Statistics保Node/current mode、system/Xray、三scope接收历史及独立中央B正入账历史/真实分页，#2073同一已加载事件的全体/原Client/来源Node双向BigInt总览保原明细/未完小计/固定上界耗尽与重读隔离，非Node A或发生期。#2075 Dashboard原同份Node detail GET展示最近采集在线ClientID去重列表/数量及观察/接收/读取时间，不新增timer/采集或冒当前在线；#2077同份raw经原resource-history第三resource供正常Statistics显示每点原ClientID/身份数及三时间，可信空与缺错、原v2真实续页/恢复和同库重开保持，无新采集/writer；跨Node在线去重、自然人数/精确连接和当前全局执行仍后继。"
+  outcome: "统一REST SPA与正常配置/身份/部署/运维页面；Statistics保Node/current mode、system/Xray、三scope接收历史及独立中央B正入账历史/真实分页，#2073同一已加载事件的全体/原Client/来源Node双向BigInt总览保原明细/未完小计/固定上界耗尽与重读隔离，非Node A或发生期。#2075 Dashboard原同份Node detail GET展示最近采集在线ClientID去重列表/数量及观察/接收/读取时间，不新增timer/采集或冒当前在线；#2077同份raw经原resource-history第三resource供正常Statistics显示每点原ClientID/身份数及三时间，可信空与缺错、原v2真实续页/恢复和同库重开保持，无新采集/writer； #2079 Dashboard原每卡同次getNodeDetail读取状态形成原ClientID精确并集、每ID全部来源Node/source/revision/Core/version/观察接收同次读取时间与覆盖，全部成功才完整/全部成功空才0，缺错和部分不冒全体；原30秒与局部详情重读/迟到隔离无新增GET/timer/backend/缓存，不冒共同瞬时或当前全局在线。自然人数/精确连接和当前全局执行仍后继。"
   wave: Wave 1 foundation; Wave 3-5 features
   function_count: 17
   function_points: 40
