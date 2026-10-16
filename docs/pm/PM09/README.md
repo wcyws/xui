@@ -131,9 +131,11 @@ PM10 NodeTrafficReader经共享SSH按需执行原snapshot命令，由composition
 
 ## 当前任务：管理健康与逐入口真实代理检查 #2056
 
-Integrating `PM09-2056` 直属 SUPERVISOR，唯一 [#2056](https://github.com/wcyws/xui/issues/2056)、tracking [#805](https://github.com/wcyws/xui/issues/805)/[#1403](https://github.com/wcyws/xui/issues/1403)，分支 `codex/pm09-node-health-probe-2056`。完整产品边界、精确 Worker allowlist、Reference 取舍、正常运行材料和 PM 亲验责任只在[唯一任务](workers/node-health-probe.md)。本能力贯通管理健康真实来源与 persisted writer、全部 Node 卡、每待监测入口一个现有用户连接、10 分钟真实代理检查、持久结果、纯读刷新、手动 Task 和 Docker/Linux 客户端依赖；当前已冻结并进入实现，不将计划写作已交。
+Integrating `PM09-2056` 直属 SUPERVISOR，唯一 [#2056](https://github.com/wcyws/xui/issues/2056)、tracking [#805](https://github.com/wcyws/xui/issues/805)/[#1403](https://github.com/wcyws/xui/issues/1403)，分支 `codex/pm09-node-health-probe-2056`。[唯一任务](workers/node-health-probe.md)给出完整适用spec入口、冻结行为、精确allowlist及材料；摘要不替代正文。
 
-唯一正式 Worker `WORKER-PM09-2056` 已在包含 `5bb2a05` 文档的 frozen `4bd657fd` detached assigned 树启动，实际 `gpt-6-astra/medium`、root 自有环境、never/full 和非空 turn 已核。精确创建/配置入口 `/work/xui/.local/pm09-node-health-probe-20261016/worker-result.json`；本人独立亲验、同产品 PR 文档及合并/收口仍由 PM 承担。
+本Role要求与提醒：贯通真实管理健康writer、全部Node卡、逐入口真实代理请求及持久结果、纯读刷新、手动Task和正常Docker/Linux客户端依赖。管理ready与代理可用性分开；每个待监测入口显式选一个现有用户连接、正常计量、每10分钟且错开，不自动选用户、不采用旧研究单Node样本或30秒代理频率。须先读完整适用spec与实际Reference，不能以冻结或已有实现代替要求；PM独立对照spec、生产调用链和亲跑结果验收，文档同PR并完成合并/生命周期收口，不能止于A或PR Ready。来源：[用户原文](../../archive/2026-10-16_USER_NODE_HEALTH_PROBE.md)、[PRODUCT](../../core/PRODUCT.md#dashboard-persisted-snapshot-readiness)、[本轮规则纠正](https://github.com/wcyws/xui/issues/1403#issuecomment-6208047351)；通用约束取[DELIVERY](../../core/DELIVERY.md#责任矩阵)。
+
+唯一正式Worker `WORKER-PM09-2056` 的原任已保全成果并交回控制权，同Role继任在同assigned树实际启动，`gpt-6-astra/medium`、root自有环境、never/full与非空turn已核；接管/归档事实取消息箱。精确创建入口 `/work/xui/.local/pm09-node-health-probe-20261016/worker-successor-1-result.json`。当前仍在实现：管理ready与代理失败证据不等于完整交付；PM承担后续独立亲验、同PR文档及合并/收口。
 
 ## 已交：Node 最近完整观察与正常详情 #2011
 

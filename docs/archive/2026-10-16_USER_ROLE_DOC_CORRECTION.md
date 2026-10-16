@@ -13,3 +13,9 @@
 ## 本会话启动指令
 
 > 用户明确要求启动本独立对话完成全Role文档修正。完整读取 /work/xui/.local/role-doc-correction-20261016/task.md，按current启动。你是独立文档Supervisor SUPERVISOR-ROLE-DOC-CORRECTION-20261016，无parent；不是产品SUPERVISOR继任。assigned /work/xui/.worktrees/role-doc-correction-2054，root自有astra/high never/full。先熟悉文档修改规则、核具体缺陷再改，可按任务授权使用辅助agent核各Role，最终你统一集成，不瞎改、不复杂化。启动核实际配置及理解后report status，继续至文档修订/验证/PR/合并/同步收口，勿停在启动。
+
+## 正常执行与各Role摘要的补充要求
+
+> 你再想想, 这是提出缺口的时候, 有没有可能就算没有缺口, 按照划片执行时, 也没有按照spec, 没读文档导致跑偏? 我不希望漂移,  也不希望文档过于臃肿, 帮我想想怎么优化
+
+> 对, 还有用户要求与提醒的摘要, 按role来.  我同意你的方法, 请合入, 请注意文档规则, 并且保证文档不要太臃肿避免浪费token

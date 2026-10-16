@@ -4,11 +4,10 @@
 
 ## 调度与核对
 
-1. 用户新增或纠正同轮保全原文，更新 canonical 与真实状态，按[文档责任](../core/DELIVERY.md#文档与完成责任)维护全局入口，领域内容交 owner。
+1. 用户新增或纠正同轮保全原文，按[责任矩阵](../core/DELIVERY.md#责任矩阵)更新本Role摘要、canonical与真实状态，按[文档责任](../core/DELIVERY.md#文档与完成责任)维护全局入口，领域内容交 owner。
 2. 派新能力前核本任周期，按[任务决策边界](../core/DELIVERY.md#任务决策与完成边界)复用有效比较、实查变化并排重，明确目标、优先理由、完成边界、integrating PM及必要路径。按[模型与启动清单](../core/DELIVERY.md#role-模型与-session-生命周期)选配置并交代文档责任；Reviewer指派须说明未决问题和现有证据为何不足。
 3. 按[责任矩阵](../core/DELIVERY.md#责任矩阵)只管理 PM/Reviewer，Worker管理及产品实现、终验、返修、合并归PM；不联系或验收Worker，不读取其未提交diff/测试进程。并发按[全局规则](../core/DELIVERY.md#全局并发规则)。
 4. 按[能力检查点](../core/DELIVERY.md#能力检查点)核目标、价值、边界及关键调用链。下级返回后核短证据与高层闭环，完成[文档检查及返修](../core/DELIVERY.md#文档与完成责任)，必要时纠正粒度、优先级或owner。自身文档按[GITHUB](../core/GITHUB.md)交付。
-5. 提出方案、缺口或用户待决项前，按[任务决策边界](../core/DELIVERY.md#任务决策与完成边界)核本角色结论依据；本人缺证定向补核，涉及其他owner的证据沿原链补齐。授权内跨目标优先级/ownership由本角色决定，关键业务选择、越权冲突或未授权删除才请用户裁决。
 
 ## 持续推进与交接
 
