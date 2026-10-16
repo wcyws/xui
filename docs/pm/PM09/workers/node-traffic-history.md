@@ -2,7 +2,7 @@
 
 ## 目标、责任与版本
 
-合同 v1.1，唯一 [Issue #2065](https://github.com/wcyws/xui/issues/2065)，领域 [#805](https://github.com/wcyws/xui/issues/805)，上级 [#1403](https://github.com/wcyws/xui/issues/1403)。能力授权为 `/work/xui/.local/supervisor-node-history-20261016/assignment.md`。Integrating `PM09-2065` 直属 `SUPERVISOR`；永久领域 owner 保持。
+合同 v1.2，唯一 [Issue #2065](https://github.com/wcyws/xui/issues/2065)，领域 [#805](https://github.com/wcyws/xui/issues/805)，上级 [#1403](https://github.com/wcyws/xui/issues/1403)。能力授权为 `/work/xui/.local/supervisor-node-history-20261016/assignment.md`。Integrating `PM09-2065` 直属 `SUPERVISOR`；永久领域 owner 保持。
 
 一次结果：原共用 polling/真实 SSH→CLI→Agent→parser → 同 Controller DB 追加接收观察 → 纯读范围/API → 正常 `/statistics` 真实 Node/时间范围、点图和精确表 → 同 DB/key 新 Controller/browser 回读。只交 node scope 的原 inbound_total/outbound_total/cycle_usage；没有获准未完成债。系统/Xray历史、其余三scope、全局B范围和Dashboard总览/人数仍由原 PM09/PM10/PM16 后继，不称完整 C28-F03/C29-F11 或全 Statistics。
 
@@ -77,7 +77,7 @@ C28-F03只实现Node子入口，NodeRepo.Get→本库history→安全投影；te
 
 Node测试VM `10.1.2.22`按原USER_REQUIREMENTS授权，Worker执行期间为本题唯一测试写者；先读本机受限profile，不复制秘密。保既有二进制/服务/原件；只用本题隔离状态，需临时调整时保原事实并完成恢复，交回准确资源及控制权。PM亲跑前先取得交回，不能并发改VM。Docker宿主本题不必用。禁止Node计量/Core/Apply/Push、PM10 F11/F12、Task/代理规则、共享Role工具、Reference checkout及指定保全资源。必要缺路径先给PM具体影响，原任务补授，不暗扩/另建任务。
 
-PM文档同一产品PR单写，精确范围取assignment“同一产品PR的文档授权”：本合同/PM09 README；PM16 README/WEB/PLAN仅Statistics/history；PM10 README仅来源/非账本/mode；PM02 README及unused-node-delete/c01-f09任务仅history第十占用；STATUS/ARCHITECTURE/DELIVERY_STAGES/API_COMMANDS仅实际链和剩余owner；四catalog源/镜像限定Function字段、真实双方edge和PM09/PM16路径。永久owner/ID/points保持，构造注入不造业务边，新薄HTTP不造Function。
+PM文档同一产品PR单写，精确范围取assignment“同一产品PR的文档授权”：本合同/PM09 README；PM16 README/WEB/PLAN仅Statistics/history；PM10 README仅来源/非账本/mode；PM02 README及unused-node-delete/c01-f09任务仅history第十占用；STATUS/ARCHITECTURE/DELIVERY_STAGES/API_COMMANDS仅实际链和剩余owner；四catalog源/镜像限定Function字段、真实双方edge和PM09/PM16路径。永久owner/ID/points保持，构造注入不造业务边，新薄HTTP不造Function。 原链补授 `pm09-2065-catalog-debug-fields-01` 另允许PM修改C00-F03/C02-F01的debug_event及MD Result / debug，仅同步3010/history GET的实际注册与日志，不写死预计数量；原APP_DB_MIGRATION_START/DONE等事件身份与产品日志保持，不为文档改代码。此为PM文档权限补齐，Worker产品合同仍与v1.1相同。
 
 ## 固定 Reference 与采用
 
