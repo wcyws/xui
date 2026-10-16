@@ -33,6 +33,8 @@ const (
 // create/list/update/SSH test, Task read/list, and system operation service
 // seams, the optional dashboard summary reader, and the injected SPA handler.
 type Services struct {
+	NodeCards               *controllerdashboard.NodeCards
+	NodeProber              nodehttp.NodeProber
 	ProviderCleaner         systemopshttp.ProviderCleaner
 	NetworkTuner            systemopshttp.NetworkTuner
 	CustomCommandRunner     systemopshttp.CustomCommandRunner
@@ -161,6 +163,10 @@ func BuildRouter(services Services) http.Handler {
 	api.Handle("GET /api/v1/tasks", taskhttp.NewListHandler(services.TaskListReader))
 	api.Handle("GET /api/v1/tasks/{id}", taskhttp.NewHandler(services.TaskReader))
 	api.Handle("GET /api/v1/nodes/{id}/system/kernels", systemopshttp.NewHandler(services.KernelListReader))
+	api.Handle("GET /api/v1/dashboard/nodes", dashboardhttp.NodeCardsHandler(services.NodeCards))
+	api.Handle("GET /api/v1/nodes/{id}/probe-selections", nodehttp.ProbeSelectionsHandler(services.NodeCards))
+	api.Handle("PUT /api/v1/nodes/{id}/probe-selections", nodehttp.ProbeSelectionsHandler(services.NodeCards))
+	api.Handle("POST /api/v1/nodes/{id}/probe", nodehttp.ProbeHandler(services.NodeProber))
 	api.Handle("GET /api/v1/dashboard/summary", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		_ = dashboardhttp.NewSummaryHandler(services.DashboardSummaryReader).HandleDashboardSummary(w, r)
 	}))

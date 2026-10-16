@@ -58,6 +58,16 @@ func StartController(ctx context.Context, controller *Controller) error {
 			return startControllerError(err)
 		}
 	}
+	if controller.probeService != nil {
+		if err := controller.probeService.RecoverInterrupted(childCtx); err != nil {
+			return startControllerError(err)
+		}
+	}
+	if controller.proxyProber != nil {
+		done := make(chan struct{})
+		go func() { defer close(done); controller.proxyProber.Run(childCtx) }()
+		defer func() { cancel(); <-done }()
+	}
 	if controller.dispatcher != nil {
 		if controller.providerCleanup != nil {
 			if err := controller.providerCleanup.RecoverInterrupted(childCtx); err != nil {
