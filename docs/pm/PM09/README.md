@@ -1,5 +1,13 @@
 # PM09 — Telemetry, Events & Dashboard Read Models
 
+## 当前能力：Statistics 系统与 Xray 接收观察历史 #2067
+
+Integrating `PM09-2067` 直属稳定 `SUPERVISOR`，唯一 [Issue #2067](https://github.com/wcyws/xui/issues/2067)，原持续目标 [#1403](https://github.com/wcyws/xui/issues/1403)。[唯一 Worker 合同](workers/node-resource-history.md)冻结原完整 raw history→系统/Xray安全范围读→bodyless GET→正常 Statistics 离散点/精确详情/真实续页→同 DB-key 重开；复用已交 #2066 writer/schema/采集和固定上界 keyset，不重做 #2060/#2062/#2064/#2066。原 Node 流量查询和当前 mode 保持，C22-F07 无专属来源的连接/traffic、其它 scope/B 范围/聚合与人数仍后继。
+
+本 Role 要求与提醒：直接读完整 spec、实际 provider/consumer 与固定 Reference；未知/段错/字段 unavailable/真实零与空分别呈现，原 received_at/read_at/单位和精确整数保持，网卡累计不冒速率、listeners 不冒活跃连接，旧观察不确认现在 ready/应用/施限。普通实现自主，随交可运行材料、PM 派工前独立输入亲验；checkpoint 不作审批，关键冲突沿原链，不扩大范围或删除业务。
+
+Assigned `/work/xui/.worktrees/pm09-node-resource-history-2067`，唯一 `codex/pm09-node-resource-history-2067`，初始 `671016d66154d34b0b30f22c29c07c1c334415aa`；PM root 自有 `gpt-6.1-sol/max`、never/full，原生持久 thread/非空 turn/配置/权限/列表与 fresh Git 已核，证据在本题 PM 根/消息箱。只创建正式 `WORKER-PM09-2067`，默认 `gpt-6.1-sol/high`：来源/语义已核清，余下有界读侧集成；实际启动回执随后落原 Issue/消息箱，不预写成功。Worker 单写产品/材料，PM 单写合同/current/catalog，负责独立正常生产亲验、唯一 PR 合并及 Worker/必要资源收口；整个目标才 delivered。无辅助 agent、不恢复 accepted、不管理独立文档 Supervisor；VM 单写者串行，原件与指定资源保全。
+
 ## Node A fixed 可缺历史观察 #2048
 
 原完整snapshot新增独立可缺 `node_a_cycle`，同 owner 只读提供当前/最近计划及last/commit/next、当次execution/安全阶段/observed_at；IPC只投影安全九字段，不泄内部cause。坏段只使本段不可消费，成功NodeID在直接read及default raw保存两入口均核目标。原五段/确认、F11→提交后F12→独立完整raw保存仍各保真实结果；正常GET仅读同库，旧complete不确认当前在线或施限。实现和PM本人不同输入、原poller/零写零SSH/同key新进程-browser亲验见 [PM10 #2048](../PM10/workers/node-a-auto-cycle.md#pm-独立验收与产品收口)。
