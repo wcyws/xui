@@ -1048,3 +1048,17 @@ export interface NodeResourceHistory {
  node_id: string; resource: HistoryResource; from: string; to: string; read_at: string;
  items: NodeResourceHistoryItem[]; next_cursor: string | null;
 }
+
+/** Original directional counters from persisted complete receptions. */
+export type HistoryScope = 'client' | 'inbound' | 'outbound';
+export interface NodeScopeHistoryQuery extends NodeTrafficHistoryQuery { scope: HistoryScope }
+export interface ScopeHistoryRow { scope_id: string; uplink_total: string; downlink_total: string; cycle_usage: string; updated_at: string }
+export interface NodeScopeHistoryItem {
+ sample_id: string; received_at: string; source: 'persisted_node_counters' | null;
+ state: 'available' | 'scope_unavailable' | 'traffic_error' | 'source_mismatch';
+ rows: ScopeHistoryRow[] | null;
+}
+export interface NodeScopeHistory {
+ node_id: string; scope: HistoryScope; from: string; to: string; read_at: string;
+ items: NodeScopeHistoryItem[]; next_cursor: string | null;
+}
