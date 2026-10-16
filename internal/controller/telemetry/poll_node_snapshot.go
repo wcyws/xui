@@ -25,6 +25,7 @@ type NodeSnapshotPoller struct {
 	store        *NodeSnapshotStore
 	observations ObservationWriter
 	management   ManagementHealthWriter
+	history      TrafficHistoryWriter
 }
 
 func NewNodeSnapshotPoller(runner NodeSnapshotRunner, store *NodeSnapshotStore) *NodeSnapshotPoller {
@@ -78,7 +79,18 @@ func (p *NodeSnapshotPoller) PollNode(ctx context.Context, nodeID string) (obser
 			savedErr = fmt.Errorf("complete observation save stage: %w", savedErr)
 		}
 	}
-	if err := errors.Join(trafficErr, savedErr, managementErr); err != nil {
+	var historyErr error
+	if p.history != nil {
+		historyErr = observationTargetMatches(nodeID, observation)
+		if historyErr == nil {
+			historyErr = p.history.InsertTrafficSample(ctx, SavedNodeObservation{NodeID: nodeID, ReceivedAt: receivedAt, Raw: observation.Raw})
+		}
+		slog.InfoContext(ctx, "CONTROLLER_TRAFFIC_HISTORY_SAVE", "node_id", nodeID, "received_at", receivedAt, "saved", historyErr == nil)
+		if historyErr != nil {
+			historyErr = fmt.Errorf("traffic history save stage: %w", historyErr)
+		}
+	}
+	if err := errors.Join(trafficErr, savedErr, managementErr, historyErr); err != nil {
 		return NodeObservation{}, fmt.Errorf("poll node %q snapshot: %w", nodeID, err)
 	}
 	return observation, nil

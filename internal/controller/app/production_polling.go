@@ -22,6 +22,6 @@ func NewProductionNodePollingScheduler(controller *Controller, db *sql.DB) NodeP
 	bindings := traffic.NewClientNodeReader(storeclients.NewRepository(db, storecore.NewTransactor(db)), ledger)
 	sync := traffic.NewEligibilitySynchronizer(eligibility, bindings, controller.connectionManager)
 	store := telemetry.NewNodeSnapshotStore(traffic.NewContributionCoordinator(ledger, sync))
-	poller := telemetry.NewCompleteNodeSnapshotPoller(controller.connectionManager, store, storesnapshots.NewRepository(db, storecore.NewTransactor(db))).WithManagementHealth(storesnapshots.NewRepository(db, storecore.NewTransactor(db)))
+	poller := telemetry.NewCompleteNodeSnapshotPoller(controller.connectionManager, store, storesnapshots.NewRepository(db, storecore.NewTransactor(db))).WithManagementHealth(storesnapshots.NewRepository(db, storecore.NewTransactor(db))).WithTrafficHistory(storesnapshots.NewRepository(db, storecore.NewTransactor(db)))
 	return telemetry.NewNodePollingScheduler(controller.nodeRepository, poller)
 }

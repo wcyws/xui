@@ -1,3 +1,4 @@
+import type { NodeTrafficHistory, NodeTrafficHistoryQuery } from './types';
 import type { NodeHealthCard, ProbeRecord, ProbeSelection } from './types';
 import type { NetworkTuningPreset, SystemUpgradeMode } from './types';
 import type { CleanupSelection, CleanupRequest, CleanupPlan } from './types';
@@ -500,6 +501,20 @@ class RestApiClient implements ApiClient {
     return staticExportRequest(input, isStaticExportResult);
   }
 
+  async getNodeTrafficHistory(id: string, query: NodeTrafficHistoryQuery): Promise<Result<NodeTrafficHistory>> {
+    const params = new URLSearchParams({ from: query.from, to: query.to, limit: String(query.limit) });
+    if (query.cursor !== undefined) params.set('cursor', query.cursor);
+    let response: Response;
+    try { response = await fetch(`${NODES_PATH}/${encodeURIComponent(id)}/traffic-history?${params}`, { method: 'GET', cache: 'no-store' }); }
+    catch { return err('network', 'unreachable', 'Traffic history is unreachable'); }
+    let body: unknown;
+    try { body = await response.json(); } catch { return err('fetch', 'invalid_response', 'Invalid traffic history response'); }
+    const failure = parseBackendError(body);
+    if (failure) return { ok: false, error: failure };
+    if (response.status !== 200 || !isObject(body) || body.ok !== true || !isNonEmptyString(body.request_id) || !isNodeTrafficHistory(body.data, id))
+      return err('fetch', 'invalid_response', 'Invalid traffic history response');
+    return ok(body.data);
+  }
   readonly kind = 'rest' as const;
 
   async generateRealityKeyPair(signal?: AbortSignal): Promise<Result<RealityKeyPair>> {
@@ -1296,4 +1311,16 @@ function isClientCycle(v: unknown, id: string): v is ClientCycle {
  if (f !== null && (!exact(f,['client_id','plan_id','reset_at','attempted_at','reset_committed','phase','code']) || !isObject(f) || f.client_id !== id || !plan(f.plan_id) || !time(f.reset_at) || !time(f.attempted_at) || !(f.reset_committed === null || typeof f.reset_committed === 'boolean') ||
   !['reset','sync','receipt'].includes(String(f.phase)) || f.code !== `traffic.client_cycle_${f.phase === 'reset' ? 'reset' : f.phase}_failed`)) return false;
  return true;
+}
+
+function isNodeTrafficHistory(value: unknown, id: string): value is NodeTrafficHistory {
+ const utc = (v: unknown) => isTimestamp(v) && v.endsWith('Z');
+ const integer = (v: unknown) => typeof v === 'string' && /^-?\d+$/.test(v) && BigInt(v) >= -9223372036854775808n && BigInt(v) <= 9223372036854775807n;
+ if (!isObject(value) || value.node_id !== id || !utc(value.from) || !utc(value.to) || !utc(value.read_at) || !Array.isArray(value.items) || !(value.next_cursor === null || isNonEmptyString(value.next_cursor))) return false;
+ return value.items.every((i) => {
+  if (!isObject(i) || !integer(i.sample_id) || BigInt(String(i.sample_id)) < 1n || !utc(i.received_at)) return false;
+  if (i.state === 'available') return i.source === 'persisted_node_counters' && isObject(i.node) && ['inbound_total', 'outbound_total', 'cycle_usage'].every(k => integer((i.node as JsonObject)[k])) && utc(i.node.updated_at);
+  if (i.state === 'node_missing') return i.source === 'persisted_node_counters' && i.node === null;
+  return (i.state === 'traffic_error' || i.state === 'source_mismatch') && i.source === null && i.node === null;
+ });
 }

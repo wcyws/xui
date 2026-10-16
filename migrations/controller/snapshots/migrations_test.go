@@ -17,17 +17,22 @@ import (
 
 func TestDefinitionsCreateNodeSnapshotsMigrationAndAreIdempotent(t *testing.T) {
 	first := snapshotmigrations.Definitions()
-	if len(first) != 2 || first[0].Version != 2007 || first[0].Name != "create_node_snapshots" || first[0].Up == nil {
-		t.Fatalf("Definitions() = %#v, want 2007/create_node_snapshots and 3007/create_node_observations", first)
+	if len(first) != 4 {
+		t.Fatalf("definitions: %#v", first)
 	}
-	if first[1].Version != 3007 || first[1].Name != "create_node_observations" || first[1].Up == nil {
-		t.Fatal(first[1])
+	byID := map[int]string{}
+	for _, m := range first {
+		if m.Up == nil {
+			t.Fatal(m)
+		}
+		byID[m.Version] = m.Name
 	}
-	first[0].Version = 99
+	if byID[2007] != "create_node_snapshots" || byID[3007] != "create_node_observations" || byID[3009] != "create_node_proxy_probes" || byID[3010] != "create_node_traffic_history" {
+		t.Fatal(byID)
+	}
 	first[0].Name = "mutated"
-	second := snapshotmigrations.Definitions()
-	if second[0].Version != 2007 || second[0].Name != "create_node_snapshots" || &first[0] == &second[0] {
-		t.Fatalf("Definitions() shares mutable definition: %#v", second)
+	if snapshotmigrations.Definitions()[0].Name == "mutated" {
+		t.Fatal("shared definitions")
 	}
 
 	db := openMigrationDB(t)
@@ -38,8 +43,8 @@ func TestDefinitionsCreateNodeSnapshotsMigrationAndAreIdempotent(t *testing.T) {
 	if err != nil {
 		t.Fatalf("first Migrate() error = %v", err)
 	}
-	if len(report.Applied) != 6 || report.Applied[3].Version != 2007 || report.Applied[3].Name != "create_node_snapshots" || report.CurrentVersion != 3007 {
-		t.Fatalf("first migration report = %#v, want 3007/create_node_observations as current", report)
+	if len(report.Applied) != 8 || report.Applied[3].Version != 2007 || report.Applied[3].Name != "create_node_snapshots" || report.CurrentVersion != 3010 {
+		t.Fatalf("first migration report = %#v, want 3010/create_node_traffic_history as current", report)
 	}
 
 	var observationSQL string
@@ -80,8 +85,8 @@ func TestDefinitionsCreateNodeSnapshotsMigrationAndAreIdempotent(t *testing.T) {
 	if err != nil {
 		t.Fatalf("idempotent Migrate() error = %v", err)
 	}
-	if len(report.Applied) != 0 || report.CurrentVersion != 3007 {
-		t.Fatalf("idempotent migration report = %#v, want no-op/current 3007", report)
+	if len(report.Applied) != 0 || report.CurrentVersion != 3010 {
+		t.Fatalf("idempotent migration report = %#v, want no-op/current 3010", report)
 	}
 }
 

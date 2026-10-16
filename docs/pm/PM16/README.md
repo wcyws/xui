@@ -1,5 +1,9 @@
 # PM16 — Web Application & Operations UI
 
+## 正常 Statistics：Node 接收观察历史 #2065
+
+Integrating PM09-2065同一产品交付，永久PM16 Web ownership保持。[唯一合同](../PM09/workers/node-traffic-history.md)定义正常/statistics选择真实Node和UTC范围，纯GET同库历史、按真实中心接收时间定位的原累计/cycle离散点及精确整数B/row时间表，显式重读与真实续页/已加载范围。空范围、不可消费来源/段失败/缺行与真实0分开；当前mode经原纯GET独立显示，历史当时mode未记录，不算区间消费/速率/余额或当前执行。无新采集/timer，Dashboard、Nodes及原30秒/10分钟行为保持。系统/Xray、其它scope、全局B范围及人数仍后继，不称完整Statistics。
+
 ## Dashboard 每 Node 最近计量与中心 A 配额 #2063
 
 Integrating `PM16-2063` 直属 `SUPERVISOR`，唯一 [任务 #2063](https://github.com/wcyws/xui/issues/2063)，领域 [#5](https://github.com/wcyws/xui/issues/5)、上级 [#1403](https://github.com/wcyws/xui/issues/1403#issuecomment-6209152474)。assigned `/work/xui/.worktrees/pm16-dashboard-node-traffic-2063`，唯一分支 `codex/pm16-dashboard-node-traffic`，启动基线 `9db66b977a0d0cd7b9d633fca38fbdd7af01e49a`。完整能力授权只取 `/work/xui/.local/supervisor-dashboard-traffic-20261016/assignment.md`；可执行行为、精确路径、Worker 材料与 PM 独立输入只在 [唯一合同](workers/dashboard-node-traffic.md)。
@@ -447,7 +451,7 @@ Node添加/SSH/确认/Bootstrap网页链已实现，最终生产浏览器与独�
 
 [#2061 每Node最近系统/Xray资源](workers/dashboard-node-resources.md)由 integrating PM16复用原安全getNodeDetail，全部当前卡片独立读取system八段/Xray四段并接同一30秒纯GET刷新。主要资源用原单位和精确整数可读展示，其余可在本卡展开；网卡为逐接口累计B，自动restart非历史总数，真实零/空listeners与未知分开。原received_at是中心接收、本次read_at只是读取完成；旧值/近邻非原子观察不推当前ready、代理可用或应用/施限。未采集、段失败、字段unavailable和HTTP读错独立显示，source/Node/刷新/卸载迟到不覆盖当前，资源错误不遮原管理/代理操作。新读路径无SSH/Task/保存，不改变原polling、Nodes详情或健康/代理周期。PM09保持来源owner；完整合同、Reference和独立生产证明只在唯一任务，精确产品/Role/Git收口取Issue2061/领域#5。
 
-[#2063 每 Node 最近计量与中心 A](workers/dashboard-node-traffic.md)复用上述同份安全详情的 traffic 四 scope，并独立纯读中心当前 A quota/mode；沿同一 30 秒刷新，显示原精确整数/B、逐行与接收/读取时间、零/未知/失败。历史 cycle 与当前设置不保证同策略/同时点，不计算余额、百分比或当前可用状态；Node client 贡献不冒中心 B 或人数。详情与配额可各自重读恢复，不调用会 SSH 的 getNodeTraffic，原资源/健康/代理输入和 Task 关联保持。时间范围 history/图表、全局 B 聚合、人数及 rich Task 由原 owner 后继，不宣称 C28-F02 原完整规划或全部 Dashboard 完成。
+[#2063 每 Node 最近计量与中心 A](workers/dashboard-node-traffic.md)复用上述同份安全详情的 traffic 四 scope，并独立纯读中心当前 A quota/mode；沿同一 30 秒刷新，显示原精确整数/B、逐行与接收/读取时间、零/未知/失败。历史 cycle 与当前设置不保证同策略/同时点，不计算余额、百分比或当前可用状态；Node client 贡献不冒中心 B 或人数。详情与配额可各自重读恢复，不调用会 SSH 的 getNodeTraffic，原资源/健康/代理输入和 Task 关联保持。Node计量接收时间范围点表由[#2065](../PM09/workers/node-traffic-history.md)在独立Statistics消费；系统/Xray及其它scope历史、全局B范围/聚合、人数与rich Task仍由原owner后继，不宣称 C28-F02 原完整规划或全部 Dashboard 完成。
 
 ## 接口与任务证据
 

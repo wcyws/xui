@@ -51,8 +51,8 @@ const (
 	wantClientQuotaName           = "create_client_quota_policies"
 	wantContributionLedgerVersion = 2012
 	wantContributionLedgerName    = "create_client_contribution_ledger"
-	wantAppliedVersion            = 3009
-	wantAppliedName               = "create_node_proxy_probes"
+	wantAppliedVersion            = 3010
+	wantAppliedName               = "create_node_traffic_history"
 )
 
 func TestRunControllerMigrations_RegistersPersistedNodeDraftAndQuotaMigrations(t *testing.T) {
@@ -66,13 +66,13 @@ func TestRunControllerMigrations_RegistersPersistedNodeDraftAndQuotaMigrations(t
 		t.Fatal("RunControllerMigrations() applied no migrations, want persisted draft and node quota migrations")
 	}
 	if got := report.Applied[len(report.Applied)-1]; got != (storecore.AppliedMigration{Version: wantAppliedVersion, Name: wantAppliedName}) {
-		t.Fatalf("last applied migration = %#v, want 3009/create_node_proxy_probes", got)
+		t.Fatalf("last applied migration = %#v, want 3010/create_node_traffic_history", got)
 	}
 	if report.CurrentVersion != wantAppliedVersion {
 		t.Fatalf("current migration version = %d, want %d", report.CurrentVersion, wantAppliedVersion)
 	}
 	if got := migrationMetadata(t, db); got[len(got)-1] != (storecore.AppliedMigration{Version: wantAppliedVersion, Name: wantAppliedName}) {
-		t.Fatalf("last migration metadata = %#v, want 3009/create_node_proxy_probes", got[len(got)-1])
+		t.Fatalf("last migration metadata = %#v, want 3010/create_node_traffic_history", got[len(got)-1])
 	}
 	if got := countRows(t, db, "node_proxy_probes"); got != 0 {
 		t.Fatalf("node_proxy_probes rows after migration = %d, want 0", got)
@@ -137,13 +137,14 @@ func TestRunControllerMigrations_RealCallerBoundaryIsIdempotentAcrossReopen(t *t
 			{Version: 3006, Name: "create_templates"},
 			{Version: 3007, Name: "create_node_observations"},
 			{Version: 3008, Name: "create_task_logs"},
+			{Version: 3009, Name: "create_node_proxy_probes"},
 			{Version: wantAppliedVersion, Name: wantAppliedName},
 		},
 		CurrentVersion: wantAppliedVersion,
 	}); !reflect.DeepEqual(first, want) {
 		t.Fatalf("first migration report = %#v, want %#v", first, want)
 	}
-	if tables := controllerTables(t, db); !reflect.DeepEqual(tables, []string{"client_contribution_watermarks", "client_cycle_state", "client_quota_policies", "client_traffic_usage", "clients", "node_client_bindings", "node_drafts", "node_observations", "node_proxy_probes", "node_quota_policies", "node_revisions", "node_snapshots", "node_ssh_host_keys", "nodes", coremigrations.SchemaMigrationsTable, "ssh_credentials", "task_logs", "tasks", "templates"}) {
+	if tables := controllerTables(t, db); !reflect.DeepEqual(tables, []string{"client_contribution_watermarks", "client_cycle_state", "client_quota_policies", "client_traffic_usage", "clients", "node_client_bindings", "node_drafts", "node_observations", "node_proxy_probes", "node_quota_policies", "node_revisions", "node_snapshots", "node_ssh_host_keys", "node_traffic_history", "nodes", coremigrations.SchemaMigrationsTable, "ssh_credentials", "task_logs", "tasks", "templates"}) {
 		t.Fatalf("first tables = %#v, want controller tables including node_drafts and node_revisions", tables)
 	}
 	if got := countRows(t, db, "ssh_credentials"); got != 0 {
@@ -172,6 +173,7 @@ func TestRunControllerMigrations_RealCallerBoundaryIsIdempotentAcrossReopen(t *t
 		{Version: 3006, Name: "create_templates"},
 		{Version: 3007, Name: "create_node_observations"},
 		{Version: 3008, Name: "create_task_logs"},
+		{Version: 3009, Name: "create_node_proxy_probes"},
 		{Version: wantAppliedVersion, Name: wantAppliedName},
 	}) {
 		t.Fatalf("first migration metadata = %#v, want all controller migration records", got)
@@ -191,7 +193,7 @@ func TestRunControllerMigrations_RealCallerBoundaryIsIdempotentAcrossReopen(t *t
 		t.Fatalf("second RunControllerMigrations() error = %v", err)
 	}
 	if len(second.Applied) != 0 || second.CurrentVersion != wantAppliedVersion {
-		t.Fatalf("second migration report = %#v, want no applied migrations/current 3009", second)
+		t.Fatalf("second migration report = %#v, want no applied migrations/current 3010", second)
 	}
 	if got := migrationMetadata(t, reopened); !reflect.DeepEqual(got, first.Applied) {
 		t.Fatalf("second migration metadata = %#v, want %#v", got, first.Applied)
@@ -244,12 +246,12 @@ func TestRunControllerMigrations_LogsSafeLifecycleForSuccess(t *testing.T) {
 		if err != nil {
 			t.Fatalf("RunControllerMigrations() error = %v", err)
 		}
-		if report.CurrentVersion != wantAppliedVersion || len(report.Applied) != 20 {
-			t.Fatalf("migration report = %#v, want twenty applied/current 3009", report)
+		if report.CurrentVersion != wantAppliedVersion || len(report.Applied) != 21 {
+			t.Fatalf("migration report = %#v, want twenty-one applied/current 3010", report)
 		}
 	})
 	assertLifecycleLog(t, output, 1, 1)
-	if !strings.Contains(output, "applied_count=20") || !strings.Contains(output, "current_version=3009") {
+	if !strings.Contains(output, "applied_count=21") || !strings.Contains(output, "current_version=3010") {
 		t.Fatalf("success log = %q, want safe report counters", output)
 	}
 	assertNoSensitiveMigrationLogData(t, output)
@@ -339,7 +341,7 @@ func TestRunControllerMigrations_RecordedNameConflictPreservesMetadata(t *testin
 			t.Fatal("conflicting metadata error = nil")
 		}
 		if report.CurrentVersion != wantAppliedVersion || len(report.Applied) != 0 {
-			t.Fatalf("conflicting metadata report = %#v, want current 3009/no applied", report)
+			t.Fatalf("conflicting metadata report = %#v, want current 3010/no applied", report)
 		}
 		assertMigrationCode(t, err, storecore.CodeMigrationConflict)
 	})
@@ -365,6 +367,7 @@ func TestRunControllerMigrations_RecordedNameConflictPreservesMetadata(t *testin
 		{Version: 3006, Name: "create_templates"},
 		{Version: 3007, Name: "create_node_observations"},
 		{Version: 3008, Name: "create_task_logs"},
+		{Version: 3009, Name: "create_node_proxy_probes"},
 		{Version: wantAppliedVersion, Name: wantAppliedName},
 	}) {
 		t.Fatalf("conflicting metadata was changed: %#v", got)
@@ -584,7 +587,7 @@ func TestTemplateMigrationForwardFromOriginal14PreservesOldRows(t *testing.T) {
 		t.Fatal(err)
 	}
 	forward, err := app.RunControllerMigrations(ctx, db)
-	if err != nil || len(forward.Applied) != 6 || forward.CurrentVersion != wantAppliedVersion || forward.Applied[0] != (storecore.AppliedMigration{Version: 2015, Name: "add_node_a_fixed_reset"}) || forward.Applied[2] != (storecore.AppliedMigration{Version: 3006, Name: "create_templates"}) || forward.Applied[5] != (storecore.AppliedMigration{Version: wantAppliedVersion, Name: wantAppliedName}) {
+	if err != nil || len(forward.Applied) != 7 || forward.CurrentVersion != wantAppliedVersion || forward.Applied[0] != (storecore.AppliedMigration{Version: 2015, Name: "add_node_a_fixed_reset"}) || forward.Applied[2] != (storecore.AppliedMigration{Version: 3006, Name: "create_templates"}) || forward.Applied[6] != (storecore.AppliedMigration{Version: wantAppliedVersion, Name: wantAppliedName}) {
 		t.Fatalf("forward %#v %v", forward, err)
 	}
 	db.Close()

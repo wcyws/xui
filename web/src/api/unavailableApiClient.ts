@@ -1,3 +1,4 @@
+import type { NodeTrafficHistory, NodeTrafficHistoryQuery } from './types';
 import type { NodeHealthCard, ProbeRecord, ProbeSelection } from './types';
 import type { NetworkTuningPreset, SystemUpgradeMode } from './types';
 import type { CleanupSelection, CleanupRequest, CleanupPlan } from './types';
@@ -82,6 +83,7 @@ class UnavailableApiClient implements ApiClient {
     return unavailable();
   }
 
+  getNodeTrafficHistory(_id: string, _query: NodeTrafficHistoryQuery): Promise<Result<NodeTrafficHistory>> { return unavailable(); }
   getNodeDetail(_id: string): Promise<Result<SavedNodeDetail>> { return unavailable(); }
   listNodes(): Promise<Result<NodeSummary[]>> {
     return unavailable();

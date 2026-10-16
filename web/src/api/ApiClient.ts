@@ -1,3 +1,4 @@
+import type { NodeTrafficHistory, NodeTrafficHistoryQuery } from './types';
 import type { NodeHealthCard, ProbeRecord, ProbeSelection } from './types';
 import type { NetworkTuningPreset, SystemUpgradeMode } from './types';
 import type { CleanupSelection, CleanupRequest, CleanupPlan } from './types';
@@ -59,6 +60,7 @@ export interface TaskRecordObserver {
 }
 
 export interface ApiClient {
+ getNodeTrafficHistory(id: string, query: NodeTrafficHistoryQuery): Promise<Result<NodeTrafficHistory>>;
   getNodeHealthCards(): Promise<Result<NodeHealthCard[]>>;
   getProbeSelections(nodeId: string): Promise<Result<ProbeRecord[]>>;
   putProbeSelections(nodeId: string, selections: ProbeSelection[]): Promise<Result<ProbeRecord[]>>;

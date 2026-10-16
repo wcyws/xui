@@ -1,7 +1,7 @@
 # XUI web
 
 React + TypeScript + Vite engineering shell for XUI web with an API-client
-boundary. Production uses the same-origin REST provider for Dashboard summary, independent per-Node management/proxy cards, recently saved system/Xray and traffic observations, and current central A settings,
+boundary. Production uses the same-origin REST provider for Dashboard summary, independent per-Node management/proxy cards, recently saved system/Xray and traffic observations, current central A settings, and explicit Node receive-history ranges on Statistics,
 persisted Nodes, available kernels, explicit fixed apt index refresh, exact kernel installation, installed-kernel GRUB default settings, explicit one-command Node reboot with bounded new-boot observation, explicit upgrade/dist-upgrade with actual package observations and sourced kernel hints, ordinary TaskRecord lists, saved-config Push,
 exact TaskRecord reads and bounded persistent Task events on `/tasks`, the typed Draft editing/validation/compile workspace,
 the persisted global Client list and identity/Binding actions, Node onboarding with explicit SSH trust confirmation and Bootstrap, explicit Node A/Client B policy editors, Node persisted-traffic reads with manual A reset/Task results, and selected static raw/Base64 preview/download with whole-file import independently verified under #1982. Other client
@@ -31,7 +31,7 @@ web/
       index.ts        # public barrel
     hooks/        # useAsync + domain data hooks (useNodes, useWatchTask, ...)
     components/   # TaskPhases, Logs, ErrorBlock/ErrorList, TaskCard, common
-    pages/        # Dashboard, Nodes, System, Tasks, Deployments, Xray, placeholders
+    pages/        # Dashboard, Nodes, Statistics, System, Tasks, Deployments, Xray, placeholders
     App.tsx       # route table
     AppShell.tsx  # layout + nav
     main.tsx      # entry
@@ -63,7 +63,7 @@ default is the same-origin `restApiClient`. The connected contracts are:
 | `deleteCredential` / single safe credential final confirmation (#2007) | Original bodyless `DELETE /api/v1/credentials/{encodeURIComponent(exactID)}`; path is the only target, no query | Original same-ID `DeleteReport{id}`; real list and this page's create/NodeEdit/Clone safe selectors reread. Real reference/SQL failures retain original HTTP500 `INTERNAL_ERROR`, generic message and request_id |
 | `createNode` / Nodes | `POST /api/v1/nodes`, exact alias/host/port/credential | Original Go-cased seven-field Node; subsequent list remains snake_case |
 | `updateNode` / existing Node editor (#2001 independently verified) | `PATCH /api/v1/nodes/{encodeURIComponent(exactID)}`, changed alias/host/ssh_port/credential_id only | Original Go-cased complete seven-field persisted Node, exact target; safe code/request_id failures |
-| `deleteNode` / unused Node (#2009 independently verified) | Bodyless, queryless `DELETE /api/v1/nodes/{encodeURIComponent(exactID)}` after one final confirmation | Same-ID single-field report only after the original DB transaction checks all nine dependent sources, including node_observations; 409 occupied, 404 missing, safe 500 error |
+| `deleteNode` / unused Node (#2009 independently verified) | Bodyless, queryless `DELETE /api/v1/nodes/{encodeURIComponent(exactID)}` after one final confirmation | Same-ID single-field report only after the original DB transaction checks all ten dependent sources, including node_observations and node_traffic_history; 409 occupied, 404 missing, safe 500 error |
 | `testNodeSSH` / Nodes | Bodyless `POST /api/v1/nodes/{id}/test-ssh` | Original six fields; 409 carries safe SSH trust challenge |
 | `confirmHostKey` / Nodes | `POST /api/v1/nodes/{id}/ssh-host-key/confirm`, expected_version/endpoint/algorithm/fingerprint | Safe confirmed trust; version remains an opaque decimal string |
 | `bootstrapNode` / Nodes | `POST /api/v1/nodes/{id}/bootstrap`, exact node_release/core | HTTP202 complete queued TaskRecord with original Node association |
@@ -88,6 +88,7 @@ default is the same-origin `restApiClient`. The connected contracts are:
 | `assignClient(clientID,input)` / Clients complete Save | `POST /api/v1/clients/{encodeURIComponent(clientID)}/assign`, required `node_id/inbound_ids/enabled` only | Six-field persisted Binding; false/[] valid, missing/null/extra rejected |
 | `exportStaticSubscription(request)` / Clients static preview and Blob download | `POST /api/v1/subscriptions/export`, exact client_id/source/format=raw/base64/xray_json, original single-Node selection and explicit advertised/TLS; xray_json requires exactly one selection and explicit integer local_socks_port 1..65535 | Same-result original URI rows/provenance/typed reasons and selected-format artifact, or null artifact; native complete content preview and original Blob. [Shared source/DTO](../PM15/workers/static-links.md), [VLESS subset](../PM15/workers/vless-transport-links.md), [whole file #1982](../PM15/workers/subscription-file-import.md), [native #1984](../PM15/workers/xray-client-json.md) |
 | [`getNodeDetail` / Nodes explicit details and Dashboard resources](#node-saved-details-2011) | Bodyless `GET /api/v1/nodes/{id}`, no-store | Same DB saved Node plus nullable complete observation/read_at; no SSH or writes; int64/uint64 decimal strings, original row times/error/unavailable, historical confirmation only; Dashboard reuses the same detail for system/Xray and all four traffic scopes per Node |
+| `getNodeTrafficHistory` / Statistics | Bodyless `GET /api/v1/nodes/{id}/traffic-history?from=...&to=...&limit=...&cursor=...`, no-store | Node receive-observation pages with exact decimal strings, original row time and actual cursor continuation; [sole contract](../PM09/workers/node-traffic-history.md) |
 | `getNodeTraffic` / Nodes | Bodyless `GET /api/v1/nodes/{id}/traffic` | Original persisted four scopes plus Controller read_at; lossless int64, null Node, original row times; no freshness claim |
 | `resetNodeTraffic` / Nodes | Bodyless `POST /api/v1/nodes/{id}/traffic/reset` | HTTP202 queued Task; manual exact Task GET separates commit and execution; usage refresh is explicit |
 | `getNodeQuota` / `patchNodeQuota` / Nodes explicit A editor; Dashboard GET only | `GET/PATCH /api/v1/nodes/{id}/traffic-policy` | Current central A quota/mode/reset_policy, missing policy 404; GET is pure and never synchronizes. PATCH includes separate saved/sync/sync_error facts |
@@ -142,7 +143,15 @@ Client deletion confirms the currently loaded identity using ID/name/email and e
 
 ### Node saved details #2011
 
-原30秒polling复用共享SSH/CLI/Agent/parser，把实际目标完整五段与可空确认的原stdout和中心received_at保存同库node_observations（3007）。先完成原F11及提交后F12，再独立保存；任一阶段失败保各自cause和已提交事实，traffic错误不抹掉其他成功段。正常Nodes明确选择/重读经bodyless GET只读Node与已存观察，精确64位十进制字符串、逐行旧时间、段error/unavailable与历史确认分开呈现；不SSH、不写、不据ok推ready或据旧runtime推当前执行。新增表进入原DeleteUnused同tx九来源保护；#2009八来源的历史验收不重写。完整wire/安全字段及独立正常embeddedSPA亲验见 [唯一任务](../PM09/workers/node-latest-details.md)。原rich getNode接口仍unavailable，不用旧mock或Xray配置DTO代替新详情。
+原30秒polling复用共享SSH/CLI/Agent/parser，把实际目标完整五段与可空确认的原stdout和中心received_at保存同库node_observations（3007）。先完成原F11及提交后F12，再独立保存；任一阶段失败保各自cause和已提交事实，traffic错误不抹掉其他成功段。正常Nodes明确选择/重读经bodyless GET只读Node与已存观察，精确64位十进制字符串、逐行旧时间、段error/unavailable与历史确认分开呈现；不SSH、不写、不据ok推ready或据旧runtime推当前执行。当前node_observations及node_traffic_history进入原DeleteUnused同tx十来源保护；#2009八来源的历史验收不重写。完整wire/安全字段及独立正常embeddedSPA亲验见 [唯一任务](../PM09/workers/node-latest-details.md)。原rich getNode接口仍unavailable，不用旧mock或Xray配置DTO代替新详情。
+
+## Statistics Node receive history #2065
+
+The normal `/statistics` route reads persisted Nodes and requires an explicit Node and UTC `[from,to)` range. Three discrete series use the actual Controller `received_at`; the table retains exact inbound_total/outbound_total/cycle_usage in B, original row updated_at, sample ID/source/state, and separate page read_at. Totals are observations, not interval consumption or rates; a lower cycle does not identify a reset. Integer display never passes through Number. Empty ranges, failed traffic, unusable source, absent Node counter and real zero remain distinct. No interpolation or missing-point zero fill.
+
+Each page is bounded (default200, explicit1..500). Actual keyset cursors keep the first query's sample-ID upper bound; loaded count/time bounds and remaining/complete status are visible. Continue reads the real next page; failure keeps loaded points and allows explicit retry. Reread starts a new snapshot for newly received observations. Node/source including ABA/range/limit/reread/continuation/unmount changes isolate late results. No timer, polling trigger, SSH, Task or write is added by the page.
+
+Current central mode is independently read via the existing traffic-policy GET, with missing policy and read failure separate. The page states that mode at the historical point was not recorded; current settings never recalculate the old cycle, balance, percentage or execution status. Other scopes/system history and B ranges remain future work. Full API/error/validation order, materials and independent production evidence: [the sole history contract](../PM09/workers/node-traffic-history.md).
 
 ## Node A observation and manual reset
 

@@ -13,13 +13,13 @@
 
 由 integrating PM09-2011 交付，永久领域 ownership 不变。原30秒polling复用共享SSH/CLI/Agent/parser，把实际目标完整五段与可空确认的原stdout和中心received_at保存同库node_observations（3007）。先完成原F11及提交后F12，再独立保存；任一阶段失败保各自cause和已提交事实，traffic错误不抹掉其他成功段。正常Nodes明确选择/重读经bodyless GET只读Node与已存观察，精确64位十进制字符串、逐行旧时间、段error/unavailable与历史确认分开呈现；不SSH、不写、不据ok推ready或据旧runtime推当前执行。完整合同、独立输入/正常生产亲验和收口见 [Node 最近完整观察与正常详情 #2011](../PM09/workers/node-latest-details.md)。
 
-DeleteUnused原同tx保护新增node_observations任意行（含损坏raw），总计九来源；原八来源/#2009已验矩阵保持，只新增来源/FK证明。详情缺Node404、无观察200/null、真实读取/解析错误500，不隐去失败。
+DeleteUnused原同tx保护含node_observations及[#2065](../PM09/workers/node-traffic-history.md)新增node_traffic_history任意行（含损坏raw），总计十来源；原#2009八来源和#2011新增来源的历史证明保持，本片只补history来源/FK证明，不级联清历史。详情缺Node404、无观察200/null、真实读取/解析错误500，不隐去失败。
 
 [PM10 #2016](../PM10/workers/client-observation.md)已接通附属 Clients B 观察 consumer，直接复用本 C03-F04 `GetNodeDetail` 的原安全持久投影/目标校验，当前 Binding 节点含disabled，仅读取该 Client B 与原时间。原 Node GET、Node/凭据资源、DeleteUnused 和持久读侧不改；历史 B 相同/不同不确认当前同步/执行，真实读取失败不变空成功。PM独立新literal/DB-key的正常生产及真读失败恢复亲验已通过，原件与边界取该任务，永久 PM02 ownership 保持。
 
 ## 正常 Nodes 删除未投入使用的空 Node #2009
 
-[本能力 #2009](https://github.com/wcyws/xui/issues/2009)由唯一 integrating `PM02-2009` 负责，直属稳定 `SUPERVISOR`，永久 [#38](https://github.com/wcyws/xui/issues/38)、相关 Web [#5](https://github.com/wcyws/xui/issues/5)。正常 Nodes 明确核 exact ID/alias/host/port，最终确认后一次 bodyless DELETE；同 DB 原事务核存在及八表无任意附属行，才只删该 Node，并返回单字段同 ID 报告和真实列表。empty/disabled/zero/历史终态也占用409，缺失404，SQL/事务失败保原500/cause/request_id。
+[本能力 #2009](https://github.com/wcyws/xui/issues/2009)由唯一 integrating `PM02-2009` 负责，直属稳定 `SUPERVISOR`，永久 [#38](https://github.com/wcyws/xui/issues/38)、相关 Web [#5](https://github.com/wcyws/xui/issues/5)。正常 Nodes 明确核 exact ID/alias/host/port，最终确认后一次 bodyless DELETE；同DB原事务核存在及当前十来源（原八表、node_observations、node_traffic_history）无任意附属行，才只删该 Node，并返回单字段同 ID 报告和真实列表。empty/disabled/zero/历史终态也占用409，缺失404，SQL/事务失败保原500/cause/request_id。
 
 PM同Role继任已绑定并精确归档前任，沿原授权独立完整审 fixed/provider/最新四份 source、外部派工前 input/expected/oracle。以原不同 literal `pm02-2009-personal-4b92d713`、新 DB/key/正常 binary 亲跑正常 embedded SPA→原 HTTP→真实 SQLite 通过：40项浏览器结果、19完整快照、15非空表/所有行列/BLOB/完整schema，真实误建/取消/精确单删、empty Draft和zero A占用拒绝、AFTER DELETE非FK先写后ABORT零partial及原确认显式恢复、同DB-key新Controller/browser幸存控件回读。12正常子命令与runner均exit0；原五Go/七Web成功日志按未变代码复用，原失败143单列。
 
