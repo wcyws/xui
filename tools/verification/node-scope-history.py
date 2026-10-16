@@ -207,21 +207,31 @@ def main():
             p = get(scope,limit=1); assert p['next_cursor']; after = get(scope,cursor=p['next_cursor'],limit=1)
             assert after['items'] == expected[scope]['items'][1:] and after['next_cursor'] is None
         save(out/'fixture.json',dict(f,node_id=node_id,uncollected_id=empty['ID'],expected=expected))
-        browser('live')
-        print('INTEGRATED '+str(out),flush=True)
         time.sleep(1)
         before_db = logical_snapshot(db); save(out/'get-database-before.json',before_db)
         execs = command('cat '+shlex.quote(remote+'/ssh-execs.log'),'ssh-execs-before-get')
-        browser('failure')
+        browser('live')
         for scope in SCOPES: assert get(scope)['items'] == expected[scope]['items']
         after_db = logical_snapshot(db); save(out/'get-database-after.json',after_db); assert before_db == after_db
         assert execs == command('cat '+shlex.quote(remote+'/ssh-execs.log'),'ssh-execs-after-get')
-        stop(); start('same-db-key-reopen'); browser('reopen')
+        print('INTEGRATED '+str(out),flush=True)
+        # Deliberate SQL fault DDL has its own before/after evidence. SQLite
+        # quotes restored table names in sqlite_master; do not count that DDL
+        # as a GET mutation or weaken the exact pure-read schema comparison.
+        save(out/'fault-database-before.json',logical_snapshot(db))
+        browser('failure')
+        fault_after = logical_snapshot(db); save(out/'fault-database-after.json',fault_after)
+        assert after_db['tables'] == fault_after['tables']
+        stop(); start('same-db-key-reopen')
+        time.sleep(1)
+        reopen_before = logical_snapshot(db); save(out/'get-reopen-before.json',reopen_before)
+        browser('reopen')
+        reopen_after = logical_snapshot(db); save(out/'get-reopen-after.json',reopen_after); assert reopen_before == reopen_after
         for scope in SCOPES: assert get(scope)['items'] == expected[scope]['items']
         assert rows() == saved_rows
         # Separate background accounting failures from successful persistence.
         diagnostics = '\n'.join(p.read_text() for p in out.glob('controller-*.log'))
-        save(out/'background-accounting.json',{'F11':'fixture Client IDs have no center Client; original booking may fail, see controller logs','F12':'original coordinator does not synchronize after failed F11; no fake B success','history_successes':diagnostics.count('CONTROLLER_TRAFFIC_HISTORY_SAVE'),'central_client_rows':sqlite3.connect(db).execute('SELECT COUNT(*) FROM clients').fetchone()[0]})
+        save(out/'background-accounting.json',{'F11':'original coordinator commits fixture lifetime contributions; inspect CONTROLLER_TRAFFIC_SYNC and full DB rows. This is fixture input, not measured business B','F12':'attempted after F11 commit; fixture has no center Client/Binding/policy, per-client eligibility failures are retained in logs; no successful synchronization claimed','history_successes':diagnostics.count('CONTROLLER_TRAFFIC_HISTORY_SAVE'),'central_client_rows':sqlite3.connect(db).execute('SELECT COUNT(*) FROM clients').fetchone()[0]})
         save(out/'result.json',{'default_polling_points':2,'central_history_seeded':False,'raw_db_http_exact_scopes':SCOPES,'normal_embedded_statistics':True,'discovery_missing_new_id_zero':True,'true_cursor_retry_reread':True,'same_DB_key_reopen':True,'full_schema_rows_columns_blobs_GET_unchanged':True,'GET_remote_execs_unchanged':True,'boundary':'[first received_at, second received_at) contains first only','limitations':'Explicit isolated CounterRepo fixture, not real user metering or center B. F11/F12 background are recorded separately. Old VM services/binaries/config preserved; only this new center target disabled for read checks.'})
         print('COMPLETED '+str(out/'result.json'),flush=True)
     finally:

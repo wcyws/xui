@@ -59,6 +59,21 @@ func TestProjectScopeSampleOriginalRowsAndAvailability(t *testing.T) {
 			t.Fatal("accepted bad complete observation", v, string(broken))
 		}
 	}
+	// A syntactically valid successful Node A extension must match too.
+	var envelope map[string]json.RawMessage
+	if err := json.Unmarshal(raw, &envelope); err != nil {
+		t.Fatal(err)
+	}
+	var data map[string]json.RawMessage
+	if err := json.Unmarshal(envelope["data"], &data); err != nil {
+		t.Fatal(err)
+	}
+	data["node_a_cycle"] = json.RawMessage(`{"value":{"node_id":"wrong","reset_policy":null,"plan_id":null,"next_reset_at":null,"last_reset_at":null,"last_committed_at":null,"execution":null,"failure_phase":null,"observed_at":"2026-10-16T00:00:00Z"},"duration_ns":1,"error":null}`)
+	envelope["data"], _ = json.Marshal(data)
+	sample.Raw, _ = json.Marshal(envelope)
+	if _, err := telemetry.ProjectScopeSample(sample, "client"); err == nil {
+		t.Fatal("accepted mismatched successful Node A target")
+	}
 	// No private raw/errors, unrelated Node/system data or default values escape.
 	sample.Raw = raw
 	v, _ = telemetry.ProjectScopeSample(sample, "client")
