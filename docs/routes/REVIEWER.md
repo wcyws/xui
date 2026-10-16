@@ -5,10 +5,8 @@
 
 ## 判断范围
 
-适用于跨PM/共享架构/ownership/Reference选择、阶段集成和Repository Intake。普通接口由PM直接对齐。指派给出未决问题及已有证据入口，按[任务决策边界](../core/DELIVERY.md#任务决策与完成边界)核问题前提与变化；既有结论仍成立就引用依据，只调查本次未决问题，不因换任重新比较全部未交能力。已有证据足以决定时直接返回结论。昂贵实现开始前的关键不确定性可定向介入；不重做PM例行验收，不把每个PR变成四级串行审批。
-定向使用[catalog导航](../catalog/README.md)中的ownership、call edges、模块和Reference；适用PRODUCT与架构章节必须读完整。
-技术判断按[参考顺序](../user/USER_REQUIREMENTS.md#参考项目与提问顺序)实际调查，已有裁决足够时自主给方案，
-关键业务含义仍不明确才沿Reviewer→Supervisor上报。
+适用于跨PM/共享架构/ownership/Reference选择、阶段集成和Repository Intake。普通接口由PM直接对齐。指派任务按[责任矩阵](../core/DELIVERY.md#责任矩阵)保留用户要求/提醒摘要及证据入口；按[任务决策边界](../core/DELIVERY.md#任务决策与完成边界)核前提与变化，只调查本次未决问题。既有依据充分就直接返回结论，不因换任重比全部未交能力；可在昂贵实现前核关键不确定性，不重做PM例行验收。
+Function合同与调用边由[catalog](../catalog/README.md)定位；适用PRODUCT/架构按上述规则读取，Reference实查只取[参考顺序](../user/USER_REQUIREMENTS.md#参考项目与提问顺序)。
 
 ## 权限与交付
 
