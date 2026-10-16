@@ -218,7 +218,23 @@ func TestOnlineObservationProductionOwner(t *testing.T) {
 	}
 	cfg.TrafficInterval = time.Hour
 	stop = start()
+	// Only the startup tick may have failed/rebuilt. Once the blocked owner
+	// serves reads, neither SQLite state nor service mutations may advance.
 	snapshot("")
+	var beforeVersion, afterVersion int
+	if e := db.QueryRow("PRAGMA data_version").Scan(&beforeVersion); e != nil {
+		t.Fatal(e)
+	}
+	beforeServices, _ := os.ReadFile(filepath.Join(root, "service.log"))
+	snapshot("")
+	snapshot("")
+	if e := db.QueryRow("PRAGMA data_version").Scan(&afterVersion); e != nil {
+		t.Fatal(e)
+	}
+	afterServices, _ := os.ReadFile(filepath.Join(root, "service.log"))
+	if beforeVersion != afterVersion || !bytes.Equal(beforeServices, afterServices) {
+		t.Fatal("online reads mutated blocked owner state or Core")
+	}
 	t.Log("real successful empty independent of failed quota receipt; no read recovery; old flag and external generation rejected")
 }
 func fmtPort(t *testing.T) string { return strconv.Itoa(pushPort(t)) }
