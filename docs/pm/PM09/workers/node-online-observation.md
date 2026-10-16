@@ -1,5 +1,7 @@
 # Dashboard 每 Node 最近采集在线 Client 身份 — #2075
 
+当前后继：[每 Node 在线身份接收历史 #2077](node-online-history.md)复用本题已交完整raw/原安全投影，经既有resource-history第三resource供正常Statistics回看每点原ClientID/数量与三时间、真实续页及同库重开。以下#2075原冻结/验收事实保持原版本；其不做历史只界定该片范围。跨Node去重、自然人数/精确连接及缺专属来源仍原owner后继。
+
 ## 唯一结果与责任
 
 合同 v1.1（仅补原Agent snapshot既有测试的直接受影响键断言路径，行为/结果不变），源基线 `a07c98eaf6663f352b13680a4234849e33e75388`。Integrating `PM09-2075`，直属 `SUPERVISOR`；唯一 [#2075](https://github.com/wcyws/xui/issues/2075)，领域 [#805](https://github.com/wcyws/xui/issues/805)，持续 [#1403](https://github.com/wcyws/xui/issues/1403#issuecomment-6215993197)。本轮完整授权为 `/work/xui/.local/supervisor-online-observation-20261016/assignment.md`；只读来源判断为同目录 `reviewer/findings.md`，不是实现或验收。所有 `.local` 和 Reference 入口以 `/work/xui` 为根。

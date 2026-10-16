@@ -104,3 +104,41 @@ PM单写本合同/PM09 README当前任务；PM16 README/WEB/PLAN的Statistics/on
 catalog四文件仅assignment所列：CSV/MD的C01-F38、C22-F07、C29-F11、C02-F01，字段input/output/responsibility/state_contract/debug_event/test/paths/active_worker_task/calls/called_by_or_actor；C22-F06仅共享形状/回归说明、system原义保持。真实直接edge若原已覆盖不造新边；module map仅PM09/PM16本结果outcome，534ID/永久owner/points/owned_paths保持。PM交实际字段清单、CSV-MD同文与双方边检查，不顺手清无关catalog。
 
 整个目标须本人亲验、同一产品PR完整current/catalog、合并、Worker业务验收/真实终态/归档、必要资源/Git收口后才向Supervisor delivered；不止于准备/Ready，checkpoint非审批。跨Node去重、自然人数/连接/入口归属、其它F07专属traffic来源、calendar/reset与当前applied/执行保持原owner后继，本片不承诺。PM工作树由Supervisor验收后回收；PM不得创建Supervisor或迁移认证。
+
+## 实际实现、材料与 PM 独立验收
+
+Worker `0bf44816`/`e4dc4ad1` 已分别集成为 PM `63582bd3`/`7c9029e0`，14个实际代码/材料文件逐字相同；后续仅本题文档。生产附属方法准确为 `NodeResourceHistoryReader.GetXrayOnlineHistory`，原HTTP interface第三分派→同reader/QueryTraffic→完整parser/target/safe.XrayOnline；原root/router/producer/writer/schema/polling不变。PM独立完整spec/diff/provider-consumer与材料输入/断言审核入口 `pm/spec-code-review.json`、`material-final-review.json`，不能以Worker PASS替代本人判断。
+
+可运行入口为[参数化driver](../../../../tools/verification/node-online-history.py)、[正常浏览器检查](../../../../tools/verification/node-online-history.browser.mjs)、[样例](../../../../tools/verification/node-online-history.example.json)。Worker准确命令/前提/失败史与必要源路径在 `/work/xui/.local/node-online-history/worker/delivery.md`，其run3完整正常运行按该版本复用；PM未改旧proof。PM本人以派工前封存Alder原身份/认证/marker、预选key和全新DB正常执行如下命令，driver退出0，三个Controller进程均正常exit0；binary由assigned当前代码 `CGO_ENABLED=0 bash web/build-production.sh`正常构建并嵌入SPA，build-inputs/provenance留精确hash：
+
+```sh
+/work/xui/.local/node-online-observation/pm/venv/bin/python tools/verification/node-online-history.py \
+ --input /work/xui/.local/node-online-history/pm/selection.json \
+ --out /work/xui/.local/node-online-history/pm/normal-run \
+ --db /work/xui/.local/node-online-history/pm/controller.sqlite \
+ --key /work/xui/.local/node-online-history/pm/controller-key.b64 \
+ --profile /work/xui/.local/user-resources/node-test-vm-20261012.json \
+ --binary web/xpanel-controller \
+ --node-binaries /work/xui/.local/node-online-history/pm/bin \
+ --core-binary /work/xui/.local/pm08-n04-f07-1524/xray \
+ --playwright-module /work/xui/.local/node-traffic-history/worker/browser/node_modules/playwright-core/index.mjs
+```
+
+正常Clients/Binding/Draft/Compile/显式Push产生本次新身份与不可变来源，opaque NodeID实际回包为 `afa0b28ce82d04615dbc0c974faa4491`。外部VM沿已交#2075 supported InitNode准备/原固定官方26.7.28 Core，不宣称重验Bootstrap下载；原默认30秒poll真正建立历史，没有seed。单条VLESS真实目标收到预选marker，持流64秒/64次heartbeat覆盖以下两个非空观察，关闭后成功空；原ClientID为 `pm2077-alder-historical-client`，身份数取原列表长度：
+
+| sample_id | 原client_ids | 原Node observed_at UTC | 原中心 received_at UTC |
+|---|---|---|---|
+| 1 | [] | 15:26:48.993266497 | 15:26:49.000045627 |
+| 2 | [pm2077-alder-historical-client] | 15:27:19.000736229 | 15:27:19.007202366 |
+| 3 | [pm2077-alder-historical-client] | 15:27:48.977144302 | 15:27:48.983536966 |
+| 4 | [] | 15:28:18.980752415 | 15:28:18.988064182 |
+
+均2026-10-16。本人独立 `pm/independent-audit.py` 对预选hash/oracle、官方RPC完整key/CLI、每份DB原raw SHA、七字段/原duration、HTTP精确页和正常DOM/图点/全部ID对应；SQLite固定九位与HTTP省略末零按同一纳秒时刻比较，不改变原时间。正常Statistics limit1初页/续页及显式重读从原上界1/2取得新1/2/3，关流后静态四页；半开首两点范围只含首点，同值两个非空sample均保留。完整可读详情/实际时间离散图已本人查看，缺错与成功空的公共测试另列，不用合成raw冒真实Core证明。
+
+同DB-key新Controller/browser回看全部原sample_id/observed_at/received_at与七字段，页read_at独立前进。真实history表读错产生安全HTTP500/无data/request_id，原首点/cursor/read_at/未读完保留，同页显式重试恢复。主动fault DDL在纯GET窗口外，SQLite恢复表名规范化两处DDL引号的原件如实保留，所有表/行/BLOB不变；之后静态GET前后46项完整schema、22表全部列/行/BLOB严格相同。四种正常浏览器阶段共38条API请求均GET（7/11/10/10）；调用链Node.Get→QueryTraffic→纯parser/projector不SSH/Task/写，原后台poll/计量独立分类，不冒全进程零后台或穷尽内核exec审计。
+
+必要公共Go资源/online同库集成、REST/资源/Statistics组件、同文件抽取validator涉及的原Dashboard/Node详情回归、TypeScript及最终正常build均通过。PM日志为 `pm/{go-read,web-resource,web-statistics,web-node-resources,production-build-final}.log`；Worker直接受影响HTTP/router/原online guard公共补证按最终14文件同文版本复用。没有全仓lint/coverage或旧2075/2067全矩阵要求，无本片获准债。
+
+原件集中 `/work/xui/.local/node-online-history/{pm,worker}/`；PM `normal-run/`含raw/HTTP/DOM/PNG/流生命周期/正常binary/三个进程/完整DB与静态读比较，独立审计 `pm/independent-audit.json`。VM原四目录/两binary/两units恢复，停止后与还原启动前八文件hash逐字相同；本人再次实查原active/enabled服务、七个非DB文件hash、挂载与无关PID337/345/352保持，本题VM和本地端口退出，恢复后的原Agent自然推进旧state.db不冒运行中字节冻结。`pm/resource-closeout.json`、`vm-final-live.txt`、`vm-resource-map.json`和Worker同名映射给11份PM必要Node state/config/unit/运行材料、两端源码/本次binary/输入-key/失败史路径；小型远端proof原件按映射保全，新增重复binary已退出/删除，无新mount，旧保全资源不动。PM已结束VM操作并将唯一控制交回Supervisor，不迁移认证。
+
+精确最终PR head/merge、Worker delivered1557后的业务验收/自然终态/原生归档与Git回收取原[#2077](https://github.com/wcyws/xui/issues/2077)、[唯一PR #2078](https://github.com/wcyws/xui/pull/2078)及消息箱；不能从本段亲验提前推定这些生命周期。完整目标仍按前述收口条件，跨Node在线去重、人数/精确连接及F07缺专属traffic来源保持原owner后继。
