@@ -1,8 +1,9 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useApiClient } from '../api';
 import type { NodeHealthCard, TaskRecord } from '../api/types';
 import { ProbeSelections } from '../components/ProbeSelections';
-import { NodeResources } from '../features/dashboard/NodeResources';
+import { NodeResources, type DetailReadReporter, type NodeDetailRead } from '../features/dashboard/NodeResources';
+import { OnlineIdentityOverview } from '../features/dashboard/OnlineIdentityOverview';
 /**
  * Dashboard summary, per-Node management/proxy checks, and recently saved
  * system/Xray/traffic observations and central A settings through existing REST contracts.
@@ -55,23 +56,41 @@ function HealthCards({ refreshKey, onRefresh }: { refreshKey: number; onRefresh:
   const source = useRef({ client, generation: 0 });
   if (source.current.client !== client) source.current = { client, generation: source.current.generation + 1 };
   const generation = source.current.generation;
-  const [state, setState] = useState<{ generation: number; cards: NodeHealthCard[]; error: string } | null>(null);
+  const [state, setState] = useState<{ generation: number; refreshKey: number; cards: NodeHealthCard[]; error: string } | null>(null);
+  const currentRead = useRef({ generation, refreshKey });
+  currentRead.current = { generation, refreshKey };
+  const [details, setDetails] = useState<{ generation: number; refreshKey: number; reads: Record<string, NodeDetailRead> } | null>(null);
+  const onDetailRead = useCallback<DetailReadReporter>((nodeId, read) => {
+    if (currentRead.current.generation !== generation || currentRead.current.refreshKey !== refreshKey) return;
+    setDetails(previous => ({ generation, refreshKey, reads: {
+      ...(previous?.generation === generation && previous.refreshKey === refreshKey ? previous.reads : {}),
+      [nodeId]: read,
+    } }));
+  }, [generation, refreshKey]);
   useEffect(() => {
     let active = true;
     void client.getNodeHealthCards().then(result => {
-      if (active && source.current.generation === generation) setState({ generation, cards: result.ok ? result.value : [], error: result.ok ? '' : result.error.message });
+      if (!active || source.current.generation !== generation) return;
+      const cards = result.ok ? result.value : [];
+      setDetails(previous => previous?.generation === generation && previous.refreshKey === refreshKey
+        ? { ...previous, reads: Object.fromEntries(Object.entries(previous.reads).filter(([id]) => cards.some(card => card.node_id === id))) } : previous);
+      setState({ generation, refreshKey, cards, error: result.ok ? '' : result.error.message });
     });
     return () => { active = false; };
   }, [client, generation, refreshKey]);
-  if (!state || state.generation !== generation) return <p>Loading node health…</p>;
+  const shown = state?.generation === generation ? state : null;
+  const directory = shown?.refreshKey === refreshKey ? shown : null;
+  const reads = details?.generation === generation && details.refreshKey === refreshKey ? details.reads : {};
+  if (!shown) return <><OnlineIdentityOverview cards={null} reads={reads} /><p>Loading node health…</p></>;
   return <section aria-label="Node health">
     <h2>Management health and proxy checks</h2>
     <p>Proxy results cover only each selected ingress and user, from this Controller to https://www.google.com/generate_204. A failed request does not identify a Node configuration fault.</p>
-    {state.error && <p role="alert">{state.error}</p>}
-    {state.cards.map(card => <HealthCard key={card.node_id} card={card} refreshKey={refreshKey} onRefresh={onRefresh} />)}
+    <OnlineIdentityOverview cards={directory && !directory.error ? directory.cards : null} directoryError={directory?.error} reads={reads} />
+    {shown.error && <p role="alert">{shown.error}</p>}
+    {shown.cards.map(card => <HealthCard key={card.node_id} card={card} refreshKey={refreshKey} onRefresh={onRefresh} onDetailRead={onDetailRead} />)}
   </section>;
 }
-function HealthCard({ card, refreshKey, onRefresh }: { card: NodeHealthCard; refreshKey: number; onRefresh: () => void }) {
+function HealthCard({ card, refreshKey, onRefresh, onDetailRead }: { card: NodeHealthCard; refreshKey: number; onRefresh: () => void; onDetailRead: DetailReadReporter }) {
   const client = useApiClient();
   const [pending, setPending] = useState(false);
   const [task, setTask] = useState<TaskRecord | null>(null);
@@ -103,7 +122,7 @@ function HealthCard({ card, refreshKey, onRefresh }: { card: NodeHealthCard; ref
   return <article className="panel" aria-label={`Node ${card.alias}`}>
     <h3>{card.alias} <small>{card.node_id}</small></h3>
     <p>Management: <strong>{card.management.state}</strong> · Observed {card.management.observed_at ?? 'unavailable'}</p>
-    <NodeResources nodeId={card.node_id} refreshKey={refreshKey} />
+    <NodeResources nodeId={card.node_id} refreshKey={refreshKey} onDetailRead={onDetailRead} />
     {card.candidates.length === 0 && <p>No saved ingresses configured.</p>}
     {card.candidates.map(candidate => {
       const record = card.selections.find(s => s.selection.inbound_id === candidate.inbound_id);
