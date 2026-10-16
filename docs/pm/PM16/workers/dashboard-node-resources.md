@@ -2,7 +2,7 @@
 
 ## 目标、责任与用户要求
 
-唯一结果：正常 Dashboard 的全部现有 Node 卡片直接显示该 Node 最近已保存的 system/Xray 资源，包含原值、单位、中心接收与本次读取时间，以及未采集、段失败、字段 unavailable 和读取错误。复用已交 `getNodeDetail`、原 30 秒纯读刷新和持久观察；不重建采集、存储或接口，不改变 #2056 管理健康/代理检查含义。本合同 v1，冻结于 `5e29676d15c0bed206063e5949a7e569f4524dfa`。
+唯一结果：正常 Dashboard 的全部现有 Node 卡片直接显示该 Node 最近已保存的 system/Xray 资源，包含原值、单位、中心接收与本次读取时间，以及未采集、段失败、字段 unavailable 和读取错误。复用已交 `getNodeDetail`、原 30 秒纯读刷新和持久观察；不重建采集、存储或接口，不改变 #2056 管理健康/代理检查含义。本合同 v1.1，基线 `5e29676d15c0bed206063e5949a7e569f4524dfa`；v1.1 仅修正复用现有 VM 时新中心 inventory fixture 的身份关联，不改产品合同或实现范围。
 
 Integrating `PM16-2061` 直属稳定 `SUPERVISOR`，唯一 [Issue #2061](https://github.com/wcyws/xui/issues/2061)，领域 [#5](https://github.com/wcyws/xui/issues/5)，Supervisor [#1403](https://github.com/wcyws/xui/issues/1403#issuecomment-6208631236)。唯一原指派 `/work/xui/.local/supervisor-dashboard-resources-20261016/assignment.md` 已完整读取；本文件是唯一 Worker 合同，不复制成第二份任务。PM09 保持 telemetry/资源来源永久 owner，PM16 保持 Web owner。C29-F01 新消费 C02-F10→C03-F04→既有安全持久观察；C28-F02 原卡片链保持。流量总览/history、配额/客户端数聚合、rich Task 及其它 P0 属原 owner 后继，无本片获准未完成债。
 
@@ -58,7 +58,7 @@ PM 单写本任务冻结/独立验收及 canonical：PM16 README/WEB/PLAN 的 Da
 
 Worker 随结果提供可重跑正常 Controller/embedded SPA/browser 入口或准确复用命令，接受 PM 外部 input JSON、新 DB/key、独立 alias/端口/输出目录；不直接 seed node_observations，不用 mock HTTP/采集冒真实来源。优先只读复用用户 VM 当前真实 xnode/Agent/Xray；VM/profile 使用前读 `docs/archive/2026-10-12_USER_NODE_TEST_VM.md`，受限 profile 只在程序内消费，不输出秘密或提交凭据。无需 Bootstrap/Push/安装、Docker 矩阵或触碰 10.1.2.3。若现有 VM 不满足，先报告已观察事实和最小需要，保留旧服务/DB/key及材料，不自行重置旧环境。
 
-PM 派工前独立输入：正常主 Node alias `Cedar saved resources 2061`，未采集 Node alias `Willow uncollected resources 2061`；两个 Node 都由正常 HTTP 创建到 PM 新 DB，未采集目标可用明确不可达的局部端口。PM 亲跑前在自有 input 文件确定实际监听端口与随机持久 key，不能按输出反填期望。动态系统值以本次真实 polling 保存的原行/安全 DTO 为来源，核具体字段、单位和原 received_at；离线/同 key 重开必须保该原值/时间，read_at 独立前进。
+PM 派工前独立输入：正常主 Node alias `Cedar saved resources 2061`，未采集 Node alias `Willow uncollected resources 2061`；未采集目标由正常 HTTP 创建到 PM 新 DB，可用明确不可达的局部端口。实读 `nodes/create.go` 与 `telemetry/saved_observation.go` 确认：HTTP Create 固定生成新 opaque ID，而完整观察必须匹配现有 Node 身份；故复用现有 VM 时，仅新中心 Node inventory fixture 使用 VM 实际 NodeID，凭据仍由正常 HTTP 在新 key 下保存，不能改 VM 身份/旧 DB 或 seed 观察。此准备数据不冒正常 onboarding 证明。PM 亲跑前在自有 input 文件确定实际监听端口与随机持久 key，不能按输出反填期望。动态系统值以本次真实 polling 保存的原行/安全 DTO 为来源，核具体字段、单位和原 received_at；离线/同 key 重开必须保该原值/时间，read_at 独立前进。
 
 最小充分证明：
 
