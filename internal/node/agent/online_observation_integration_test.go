@@ -5,12 +5,15 @@ package agent_test
 import (
 	"bytes"
 	"context"
+	"encoding/hex"
 	"encoding/json"
+	"io"
 	"net"
 	"os"
 	"os/exec"
 	"path/filepath"
 	"strconv"
+	"strings"
 	"testing"
 	"time"
 
@@ -108,6 +111,7 @@ func TestOnlineObservationProductionOwner(t *testing.T) {
 		}
 	}
 	snapshot("source_unavailable")
+	vPort := pushPort(t)
 	apiFragment, e := compiler.CompileLocalAPI(api)
 	if e != nil {
 		t.Fatal(e)
@@ -116,9 +120,9 @@ func TestOnlineObservationProductionOwner(t *testing.T) {
 		config := compiler.CompilePolicyStats(ir.NodeIR{})
 		config["policy"].(map[string]any)["levels"].(map[string]any)["0"].(map[string]any)["statsUserOnline"] = online
 		config["api"] = apiFragment.API
-		config["inbounds"] = []any{apiFragment.Inbound, map[string]any{"tag": "v", "protocol": "vless", "listen": "127.0.0.1", "port": pushPort(t), "settings": map[string]any{"decryption": "none", "clients": []any{}}}}
+		config["inbounds"] = []any{apiFragment.Inbound, map[string]any{"tag": "v", "protocol": "vless", "listen": "127.0.0.1", "port": vPort, "settings": map[string]any{"decryption": "none", "clients": []any{}}}}
 		config["routing"] = map[string]any{"rules": []any{apiFragment.Rule}}
-		config["outbounds"] = []any{map[string]any{"protocol": "freedom", "tag": "out"}}
+		config["outbounds"] = []any{map[string]any{"protocol": "freedom", "tag": "out", "settings": map[string]any{"finalRules": []any{map[string]any{"action": "allow", "network": []string{"tcp"}, "ip": []string{"127.0.0.0/8"}}}}}}
 		quota := int64(1 << 30)
 		policy := trafficpolicy.TrafficPolicyDocument{NodeUsageMode: trafficpolicy.NodeUsageModeSumInOut, NodeQuotaBytes: &quota, ClientIdentities: []trafficpolicy.ClientTrafficIdentity{}, InboundIdentities: []trafficpolicy.TaggedTrafficIdentity{{ObjectID: "v", XrayTag: "v"}}, OutboundIdentities: []trafficpolicy.TaggedTrafficIdentity{{ObjectID: "out", XrayTag: "out"}}, ClientEligibilities: []trafficpolicy.ClientEligibility{}, InboundMemberships: []trafficpolicy.InboundMembership{{InboundID: "v", Protocol: "vless", ClientIDs: []string{}}}}
 		b := bundle.NewBundle(bundle.Manifest{SchemaVersion: bundle.SchemaVersionV2, NodeID: "online-node", RevisionID: revision, CoreType: "xray", CoreVersion: "26.7.28"})
@@ -145,6 +149,51 @@ func TestOnlineObservationProductionOwner(t *testing.T) {
 	apply(makeBundle("old", false))
 	snapshot("not_enabled")
 	apply(makeBundle("new", true))
+	snapshot("")
+	// A real runtime identity outside the paired Bundle must make the whole
+	// online extension unavailable, never a partial successful empty list.
+	const extraUUID = "77777777-7777-4777-8777-777777777777"
+	if e := xray.NewUserProvider(api).AddVLESSUser(ctx, "v", xray.VLESSUser{UUID: extraUUID, CoreEmail: "unmapped-online-proof"}); e != nil {
+		t.Fatal(e)
+	}
+	var sourceIP net.IP
+	addrs, _ := net.InterfaceAddrs()
+	for _, a := range addrs {
+		if n, ok := a.(*net.IPNet); ok && !n.IP.IsLoopback() && n.IP.To4() != nil {
+			sourceIP = n.IP
+			break
+		}
+	}
+	if sourceIP == nil {
+		t.Fatal("nonloopback source required for real online proof")
+	}
+	conn, e := (&net.Dialer{Timeout: time.Second, LocalAddr: &net.TCPAddr{IP: sourceIP}}).DialContext(ctx, "tcp", net.JoinHostPort("127.0.0.1", strconv.Itoa(vPort)))
+	if e != nil {
+		t.Fatal(e)
+	}
+	defer conn.Close()
+	target := trafficEcho(t)
+	host, portText, _ := net.SplitHostPort(target)
+	port, _ := strconv.Atoi(portText)
+	id, _ := hex.DecodeString(strings.ReplaceAll(extraUUID, "-", ""))
+	wire := append([]byte{0}, id...)
+	wire = append(wire, 0, 1, byte(port>>8), byte(port), 1)
+	wire = append(wire, net.ParseIP(host).To4()...)
+	wire = append(wire, []byte("identity-proof")...)
+	conn.SetDeadline(time.Now().Add(3 * time.Second))
+	if _, e := conn.Write(wire); e != nil {
+		t.Fatal(e)
+	}
+	echo := make([]byte, 2+len("identity-proof"))
+	if _, e := io.ReadFull(conn, echo); e != nil {
+		t.Fatal(e)
+	}
+	snapshot("identity_unknown")
+	conn.Close()
+	pushWait(t, func() bool {
+		keys, e := xray.NewStatsProvider(api).GetAllOnlineUsers(ctx)
+		return e == nil && len(keys) == 0
+	})
 	snapshot("")
 	before, _ := os.ReadFile(filepath.Join(root, "service.log"))
 	for i := 0; i < 2; i++ {

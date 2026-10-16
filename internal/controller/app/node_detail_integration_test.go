@@ -1,6 +1,7 @@
 package app
 
 import (
+	"bytes"
 	"context"
 	"encoding/json"
 	"net/http/httptest"
@@ -59,6 +60,18 @@ func TestNodeDetailSameDBReadFailureAndRecovery(t *testing.T) {
 	}
 	router = httpapi.BuildRouter(newController.Services)
 	get(ids[0], 200)
+	var onlineWire map[string]any
+	if err := json.Unmarshal(raw, &onlineWire); err != nil {
+		t.Fatal(err)
+	}
+	onlineWire["data"].(map[string]any)["xray_online"] = map[string]any{"value": map[string]any{"node_id": ids[0], "source": "xray.stats.GetAllOnlineUsers", "revision_id": "online-r", "core_type": "xray", "core_version": "26.7.28", "observed_at": "2026-10-16T00:00:00Z", "client_ids": []string{"historical-client"}}, "duration_ns": 1, "error": nil}
+	onlineRaw, _ := json.Marshal(onlineWire)
+	if err := repo.UpsertObservation(context.Background(), telemetry.SavedNodeObservation{NodeID: ids[0], ReceivedAt: time.Now().UTC().Add(time.Second), Raw: onlineRaw}); err != nil {
+		t.Fatal(err)
+	}
+	if body := get(ids[0], 200).Body.Bytes(); !bytes.Contains(body, []byte(`"client_ids":["historical-client"]`)) || !bytes.Contains(body, []byte(`"xray_online"`)) {
+		t.Fatal(string(body))
+	}
 	db.Exec(`UPDATE node_observations SET raw=X'00FF' WHERE node_id=?`, ids[0])
 	get(ids[0], 500)
 }
