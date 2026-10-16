@@ -10,7 +10,10 @@
 普通输入/presence/clone/诊断自主冻结，不新增表单/HTTP/schema/身份层；丰富 VLESS 编辑、DownloadSettings、
 Copy/template/完整内部 Relay 仍归原 owner 后继。PM负责唯一 Worker、完整材料审核、独立生产亲验、同PR文档、review/merge及收口。
 派工前独立 gRPC+TLS 输入/oracle/新 DB-key 已在任务点名的受限本地目录封存 hash；Worker 默认 WS+TLS、材料参数化。
-唯一正式 Worker 已在冻结版本的 detached assigned 树启动并回执；当前实施与材料阶段，尚未产品验收。
+唯一正式 Worker 已完整交回实现与参数化材料；PM 审固定版本并独立亲验正常 production embedded SPA 的
+gRPC+TLS/max level、新 DB-key 原 Save/同库新 Controller-browser 回读/完整 Compile、官方 Core marker 及仅错上游 id 新连接负控，结果通过。
+四次 Save 仅目标 Draft 三列/版本推进，22 表/schema、内部旧值、入口/Binding/stat/A-B 历史及原 applied 保持；
+Worker WS+TLS/level0 实跑与 PM gRPC+TLS 证明互补，RAW/XHTTP 不声明全高级参数网络效果。产品/Git/子链终态取原 Issue。
 启动/config/取版及精确提交状态取原Issue与消息箱，证据根已在合同点名。
 
 - 建议波次：Wave 1

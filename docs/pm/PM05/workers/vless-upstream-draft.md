@@ -159,6 +159,8 @@ Worker 初始 `gpt-6.1-sol/high`：已有明确 typed contract 和生产链、�
 Worker 完整提交实现+本段证据+可运行材料后 delivered 并自然 final；PM 未亲验及文档完成前不 accept Worker。
 原Issue/PR/终包保存 actual head、最小证据与限制；PM 负责 exact-head review/merge 和文档完整正文/直接引用核对。
 
+以下 Worker 证据保留其交回当时的记录；该时点尚未 PM 验收，当前产品结论取后文「PM 独立验收」。
+
 ## Worker 交付证据
 
 唯一 Worker `WORKER-PM05-2081` 已完成原片实现、定向测试和独立 WS+TLS 正常生产/Core 材料；尚未 PM 产品验收。
@@ -183,8 +185,48 @@ RAW/XHTTP 不声明全高级参数网络效果。standalone Core 保存/编译�
 
 ## PM 独立验收
 
-尚未产品验收。派工前能力/环境及 Reference 版本证据在 `source/`；独立预选输入与 oracle 已封存。
-本段由 PM 在审实现/材料并本人正常链亲验后按实际结果更新，不预报 accepted/merge。
+PM 独立产品终验通过。派工前能力/环境及 Reference 版本证据在 `source/`；独立预选 input/oracle/key 保持封存。
+正式 Worker accept/归档、唯一产品 PR exact-head review/merge、Issue/Git 与资源终态取 [#2081](https://github.com/wcyws/xui/issues/2081)，不以运行 PASS 代替生命周期收口。
+
+- 已审冻结 spec、真实 provider-consumer、全部产品/test diff、Worker 原始材料源码/输入断言/回应/json/maps/trace，
+  最终 Worker delivered1582 detached HEAD `6f4a510789ce9bbfcc172d5410f1e34717f62756`。
+  七个产品/test 文件逐字节匹配实现 `62b56ed1901c37c2aa68fe21f903535b23e34fbd`；PM 集成唯一分支 HEAD
+  `3a4f5fe4c40ff4b8f50965fef0c7b2b1403f423a` 后本人执行，完整 tracked source manifest 匹配该受验版本。
+  实际审查记录 `source/{product-prereview,worker-delivery-1580-review,worker-delivery-1582-review,pm-independent-run-start}.json`。
+- PM 在验前发现材料 map 顺序硬编码，用真实 normalize/model→compiler 来源及预选 Orchid 顺序给同一未 accepted Worker 返修；
+  修正版完整 map/account/TLS/trace 校验对齐 `(Tag,ID)`，没有更改产品或 PM 输入/oracle。
+  反证 `source/material-map-order-counterexample.md`、返修原件及 hash 见 Worker 版本段；PM 实际普通优先顺序已亲跑通过。
+- 唯一正常入口命令在 `source/pm-independent-acceptance-command.md`：同一 Worker 参数化 `materials/run.py`，
+  `--repo` 为本 PM 集成树，`--input pm/execution-input.json`，`--run pm/production-run-01`，
+  `--core pm/core/usr/local/lib/xui/xray` 为 PM 自己按原固定 release helper 下载并核 digest 的官方二进制。
+  原 `web/build-production.sh` 完成 TypeScript/Vite/Go embedded SPA，受验 binary 只用嵌入资源。
+- 独立 gRPC+TLS、uint32 max level、原不同入口 UUID/上游文本 id/marker/新 DB-key，经真实浏览器四组 JSON 原 Save，
+  停止首个 Controller/browser 后同 DB/key 启动新 Controller/new browser，GET/textarea 完整值回读后原 Compile。
+  Controller PID `438582`/`438666` 不同，两个 browser trace、HTTP 原请求/响应、最终截图及运行源码在 `pm/production-run-01/`。
+  普通受验认证没有 SQL seed/RawPatch；真实 Node/Client/Binding/baseline 准备和独立非零 A-B/history/applied 保全输入分开。
+- 四次 Save（ordinary、dual-source、显式 corrected、wrong-id）均只目标 Draft document/version/time、每次 version+1。
+  全 schema/22 表的所有其他行列、其他 document 组、内部旧 arm、GlobalClient/Binding/stat、A-B policy/账本历史/task/revision/原 applied 保持。
+  Compile 成功/失败均纯读；双来源经正常入口返回原 HTTP500/INTERNAL_ERROR、无 data/完整产物，显式纠正恢复。
+  `*-before.json` / `*-after.json`、`prepared-db.json` / `final-db.json` 和 `whole-run-preservation.json` 保存原快照；
+  历史 revision/applied 是保全前提，不冒本次 Node 已应用。
+- 本人另按原封存 oracle 核原完整12字段编译回应、全部 maps/trace pointer、原 id/max level、gRPC/serviceName/authority、
+  TLS SNI/ALPN/pin、内部 ServiceUUID 与独立入口/stat。`data.json` 整个 token 原字节提取，完整 API/policy/stats/routing/advanced 保留，
+  官方 Xray v26.7.28 同文件 `run -test` 返回 Configuration OK、`run` 经真实受控上游取得原 marker（curl0）。
+  positive compiled SHA256 `c4139ce6f8e357e0cae330cb96d897c995d137fb6fa4e82e5b307f46924f2164`，
+  marker SHA256 `8db9d1ac1249672a54d305413bb45023786642534a3e171a608dba60ce37bbf9`；文件运行前后 hash 不变。
+- 仅通过同一 JSON textarea 改 wrong upstream id→原 Save/Compile，新 Core/client/连接返回 curl52 且无 marker。
+  wrong compiled SHA256 `555d87a3c3a9f6d184913de4bcab23bdf3e698137836539a6958d8b96a7dd064` 前后保持，
+  与 positive/corrected 原完整回应比较，唯普通 `settings.id` 在 config/json 中不同，入口及所有其他字段/maps/trace 不变。
+  `positive-network.json` / `wrong-network.json`、全部原 response/compiled JSON/Core command/exit/log 与 marker 字节随存。
+  PM 独立只读核验源码 `pm/verify-independent-run.py`，原业务 oracle hash/结果在 `pm/independent-verification.json`。
+- PM 已在集成产品提交正常 fresh 运行三个受影响 Go 包并通过，`pm/affected-packages.log`；gofmt/diff 检查通过。
+  public 定向证据覆盖四 transport、level absent/null/0/max、id 原值、来源错误零整体产物、旧内部 gate 和新增指针/TLS 深副本。
+  Worker WS+TLS/level0 真网络与 PM gRPC+TLS/max level 真网络分别保存；RAW/XHTTP 不冒全高级参数真网络效果。
+  原显式 Push 没有触发，standalone Core 消费不表示 Node applied，旧统计/Apply 验收按版本复用。
+- 本题六个本地 Controller/Core/client 进程全部 exit0，VM marker PID `192839` / upstream Core PID `192841` 按实际命令清理，
+  专属 `/root/xui-vless-upstream-2081/pm` 七文件及目录移除，无本题剩余进程；原服务/PID/`/etc/xui` hash 保持，`/var/lib/xui` 未写。
+  证据 `pm/production-run-01/{cleanup,vm-return}.json`；VM 串行控制已可归还 Supervisor，未使用 10.1.2.3。
+  受限本地输入/key/证书、数据库、原材料/失败及成功日志保留供审查，不进入 Git/GitHub。
 
 预备输入实际反证：Worker 原正常 Compile 的整个 JSON 在固定官方 Core config-test 返回 exit23，
 `infra/conf/transport_security.go:364-378` 明确按 hex 解码证书 pin；PM/Worker 初选了 Base64 表示。
@@ -193,4 +235,4 @@ PM 独立核原失败日志、原 TLS renderer 原值传递及原 leaf 证书 SH
 `upstream_pin` 等值改为 hex；身份、endpoint、gRPC、level、marker、DB-key、证书与业务 oracle 均保持。
 执行输入 SHA256 `eaf52b12e5e8ca04fb88ed86c470fa94b188ab90410d654d74731387a7da4711`，
 等值证明在 `pm/pin-representation-correction.json`。后续该明确输入仍经原 JSON Save/Compile，不改产品 renderer，
-不改写 Compiled.JSON、不隐式删除 pin；该记录是亲验前提纠正，不表示产品通过。
+不改写 Compiled.JSON、不隐式删除 pin；该记录只是亲验前提纠正，产品通过取上方实际正常运行证据。
