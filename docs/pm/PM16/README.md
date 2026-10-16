@@ -437,6 +437,8 @@ Node添加/SSH/确认/Bootstrap网页链已实现，最终生产浏览器与独�
 
 正常REST每30秒纯读summary/cards；summary unavailable不遮挡独立Node卡。用户每待监测入口明确选择现有身份及advertised/TLS，Cancel零写、Save仅PUT、不自动挑首用户；后台每连接10分钟，手动按钮一次真实node.probe Task后纯读结果。显示仅所选入口/用户、Controller观测点和固定目标，管理ready不等于代理成功，12分钟stale/未选/unsupported/blocked明确。换API/离开/选择变化隔离迟到结果；DTO与未交范围见[唯一合同](../PM09/workers/node-health-probe.md)，完整资源/流量及rich Task仍后继。
 
+当前 [#2061 每Node最近系统/Xray资源](workers/dashboard-node-resources.md)由 `PM16-2061` integrating、直属稳定 `SUPERVISOR`，领域 #5；唯一产品分支 `codex/pm16-dashboard-node-resources-2061`。复用原安全详情 GET 和 30秒纯读刷新，冻结精确整数/单位、历史接收与读取时间及逐Node错误/迟到隔离；PM09保来源owner，不重做健康/代理或后端。PM使用默认 `gpt-6.1-sol/max`，唯一正式Worker初始默认 `gpt-6.1-sol/high`，稳定GET上的有界消费默认足够。完整适用spec、允许路径、独立输入/最小可复跑材料和生命周期入口只取唯一任务，实际启动回执及交付事实在原Issue/消息箱；实现与PM独立正常生产亲验尚待完成。
+
 ## 接口与任务证据
 
 历史交付快照可按 [固定提交的本领域证据目录](https://github.com/wcyws/xui/tree/9d1e38cf58e9fd40337b530a104032c1f7230cef/docs/pm/PM16/workers) 定向查阅；current 使用下列本地说明，旧快照中的派遣步骤和 Slot 目标不构成执行指令。

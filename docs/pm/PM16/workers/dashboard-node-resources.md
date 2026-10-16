@@ -1,0 +1,79 @@
+# Dashboard 每 Node 最近系统与 Xray 资源观察 — #2061
+
+## 目标、责任与用户要求
+
+唯一结果：正常 Dashboard 的全部现有 Node 卡片直接显示该 Node 最近已保存的 system/Xray 资源，包含原值、单位、中心接收与本次读取时间，以及未采集、段失败、字段 unavailable 和读取错误。复用已交 `getNodeDetail`、原 30 秒纯读刷新和持久观察；不重建采集、存储或接口，不改变 #2056 管理健康/代理检查含义。本合同 v1，冻结于 `5e29676d15c0bed206063e5949a7e569f4524dfa`。
+
+Integrating `PM16-2061` 直属稳定 `SUPERVISOR`，唯一 [Issue #2061](https://github.com/wcyws/xui/issues/2061)，领域 [#5](https://github.com/wcyws/xui/issues/5)，Supervisor [#1403](https://github.com/wcyws/xui/issues/1403#issuecomment-6208631236)。唯一原指派 `/work/xui/.local/supervisor-dashboard-resources-20261016/assignment.md` 已完整读取；本文件是唯一 Worker 合同，不复制成第二份任务。PM09 保持 telemetry/资源来源永久 owner，PM16 保持 Web owner。C29-F01 新消费 C02-F10→C03-F04→既有安全持久观察；C28-F02 原卡片链保持。流量总览/history、配额/客户端数聚合、rich Task 及其它 P0 属原 owner 后继，无本片获准未完成债。
+
+本 Role 要求与提醒：直接读完整适用 spec、实际 provider/caller 和固定 Reference，摘要不替代正文；未知不填零，旧值不冒当前 ready/代理/应用/施限，网卡累计不冒网速，不创造在线用户数。普通展示/实现由 Worker 自主决定；范围、关键业务或未授权删除给 PM 具体反证，不能自行扩大。最短路径、小步提交，随结果交可复跑正常生产材料；PM 本人独立对照 spec/diff、独立输入亲验并合并同产品 PR/文档及收口唯一 Worker，整个能力才 delivered。来源：原指派、USER_REQUIREMENTS、DELIVERY 责任矩阵与任务决策边界。
+
+PM assigned `/work/xui/.worktrees/pm16-dashboard-node-resources-2061`，唯一产品分支 `codex/pm16-dashboard-node-resources-2061`。Worker assigned `/work/xui/.worktrees/worker-pm16-dashboard-node-resources-2061`，detached 从包含本合同的 PM 冻结提交启动；返回提交由 PM 集成，不另开 Issue/分支/PR。本人消息箱 `WORKER-PM16-2061`、直接上级 `PM16-2061`；统一 `/work/xui/tools/role-mailbox/role-mailbox`，共享 DB 自动定位。
+
+PM 当前 `gpt-6.1-sol/max`，Worker 初始 `gpt-6.1-sol/high`：已有稳定安全 GET 上的有界 UI 消费，默认足够；model/effort 分开传入，never/full，root 自有 HOME/CODEX_HOME/认证，不用辅助 agent。原创建结果、实际 thread/turn、配置、独立列表和启动回执保存在本题 `.local` 及原 Issue/消息箱，不预写成功。只管理此 Worker，不恢复 accepted Role、不接管独立文档 Supervisor。
+
+## 启动与完整适用合同
+
+唯一启动 `docs/README.md` → USER_REQUIREMENTS → DELIVERY 完整启动范围 → 本文件；PM route 为 PM_INDEX→PM16 README。WORKFLOW 按首次连接、回执/报告、管理者/创建及收口动作取完整章节；GITHUB 全文适用。首次现场核 assigned/detached/HEAD、root 自有环境/认证、实际 model/effort/never/full 后 status；首次真实集成 checkpoint，交付 delivered 后简短 final。checkpoint 不等审批，未被实际 gating 的原目标自动继续。
+
+必须完整读取本题正文：
+
+- PRODUCT：产品定义、Controller 运行与交付、Dashboard persisted Snapshot readiness；ARCHITECTURE：总体框架/Controller process、依赖方向；STATUS：当前协调、已有 Snapshot/Dashboard 能力与主链缺口、协作与保全。
+- catalog README；FUNCTION_CONTRACTS 与 active_function_ownership 对应完整 C29-F01/C28-F02/C02-F10/C03-F04/N10-F01/N10-F02 行及直接 active_call_edges。CSV/MD 同名字段先核一致后读一次。Function 仅索引，不逐函数派工。
+- PM16 README：当前 Node 最近完整观察、职责/边界/当前合同/当前状态、Dashboard 管理健康与代理检查；WEB：API boundary、Node saved details；PLAN 的 Dashboard/详情相关当前段。
+- PM09 README：#2011/#2056 当前段、N10-F01/F02；`workers/node-latest-details.md` 的持久化与生产阶段、详情 API 安全投影、正常 Nodes consumer；`workers/node-health-probe.md` 的完整最小生产合同。旧验收/模型不是本轮指令。
+- 实读 `web/src/api/{ApiClient,types,restApiClient}.ts` 中 getNodeDetail/SavedObservation/校验，`web/src/pages/DashboardPage.tsx`、`web/src/features/nodes/NodeDetails.tsx`，以及 `internal/controller/nodes/get.go`、`telemetry/observation_view.go`、`store/snapshots/observation.go`、`app/controller.go` 的装配和 `app/production_polling.go`→原 scheduler→正常 main。后端只读用于理解。
+
+无需通读历史验收或重跑 #2056 代理、Bootstrap/Push/限额矩阵；#2011 稳定 provider 证据按未变版本复用，新 Dashboard 正常消费必须本次实证，不能用旧 Nodes 页面替代。
+
+## 冻结行为与真实数据链
+
+1. 当前 `getNodeHealthCards()` 列出的全部 Node 各自调用既有 `ApiClient.getNodeDetail(id)`；原 bodyless/no-store `GET /api/v1/nodes/{id}` 返回 `SavedNodeDetail{node,observation,read_at}`。只在本题局部接入原 30 秒 refreshKey；没有新 endpoint/DTO/schema/reader/cache/后台调度/全站请求框架。summary 不可用仍可显示现有卡片和独立资源。
+2. 每卡正常可读地展示主要资源（CPU 原 busy 百分比/采样 ms、load1/5/15 原值、memory used/available/total B、根 disk path/used/free/total B、Xray PID/RSS B/version）。其余字段可在本卡折叠：swap total/free/used B、逐网卡 name/rx/tx 累计 B、uptime 秒、kernel release、runtime started_at/exit_status、automatic_restart_count、listeners protocol/address/port。字段名称与单位可本地化，不以原始 JSON 作为唯一 UI。
+3. system 八段和 xray 四段按原安全 DTO 消费。所有 64 位整数是精确十进制字符串，不经过 JS Number；CPU/load 等原 float 保原义。网卡含 loopback/virtual，逐接口累计不合计、不差分为速率、不混 A/B 账本。NRestarts 仅自动重启，非历史重启总数；真实 0/PID0/成功空 listeners 与 null/unknown 分开。保 `duration_ns` 原采集耗时与段错误含义，不拿错误段内默认值冒成功。
+4. 明示“最近已保存的历史观察”：`received_at` 是中心最近收到，`read_at` 是本次中心读完成。system/xray 近邻且非原子统一时刻；GET 时间不能替换原接收/采样时间。即使离线仍可读旧值/原时间，不能从旧值推当前 ready、代理可用、applied/enforced。资源没有新 freshness 状态机或阈值。
+5. 无记录 `observation:null` 显示未采集；段 `error` 显示段失败，字段 null/unavailable 保未知，独立成功段保留；HTTP/network/invalid response 是资源读取失败，不能伪成未采集。一个 Node 的资源加载/失败不遮其它 Node、原管理状态、代理选择及手动 Task；可以手动重读恢复。
+6. API 来源切换（含 ABA）、Node 变化/删除、显式/定时刷新和卸载隔离迟到。不得把旧来源数据短暂标成新来源；不整页 remount 或改其它页面。原 summary/cards、健康/代理定时周期、正常计量、选择/手动检查与 Nodes 详情保持。
+7. 新读路径仅 GET，不调用 SSH/probe/Task/保存/Draft 初始化/F11/F12/其它写操作。正常 Controller 原后台 polling 的 SSH/持久化与新页面 GET 分开说明，不把后台活动冒成页面副作用或全系统零写。
+
+## Reference 实读与技术取舍
+
+PM 实核 `/work/xui/reference_projects/remnawave__backend` 固定 `b22970cc88481a7e278b5767721672a18f8b2ada`，实读 `src/modules/nodes/nodes.service.ts#getAllNodes/getOneNode`、完整 `models/node.response.model.ts`、`nodes-system-cache.service.ts`。列表与详情把中心 Node 同已取得 system/version/runtime 观察组合；XUI 采用这种呈现关系，复用同库安全 GET。不采用 Redis/Node 回连、缺失转 0、Number 大整数或 onlineUsers。Reference 不证明 XUI 当前执行，不扩新 cache/聚合后端。Worker 按 REFERENCES 自己实读这些固定源码并在实施段记采用/拒绝；Git 只命令局部 `-c safe.directory=...`，不改全局配置；不足再定向补。
+
+## 精确 allowlist 与文档单写者
+
+已逐路径核实际存在/新建。Worker 仅可修改：
+
+- `web/src/pages/DashboardPage.tsx`、`web/src/pages/DashboardPage.test.tsx`。
+- 新 `web/src/features/dashboard/NodeResources.tsx`；如采用同目录测试，仅新 `web/src/features/dashboard/NodeResources.test.tsx`。
+- 新 `web/tests/DashboardNodeResources.component.test.mjs`。
+- 新 `tools/verification/dashboard-node-resources.py`，必要新 companion 仅 `tools/verification/dashboard-node-resources.browser.mjs`、`tools/verification/dashboard-node-resources.example.json`（无秘密）。可明确复用既有运行入口，不要求另搭实验室；不要改 `node-health-probe.py` 或其旧资源。
+- 本文件的“Worker 实施、材料与结果”小节，不能自行修改冻结正文。
+
+Worker 运行材料 `/work/xui/.local/dashboard-node-resources/worker/`，PM 独占 `/work/xui/.local/dashboard-node-resources/pm/`；产品写入只在 assigned Worker 树，普通依赖/build/cache 在其自有目录。后端 `internal/cmd/migrations`、API/DTO、依赖/package、探测执行器、其它页面与旧保全树均不可改。若必要入口缺失，先给 PM 具体反证和路径，由 PM 沿原链处理；不暗扩 allowlist。
+
+PM 单写本任务冻结/独立验收及 canonical：PM16 README/WEB/PLAN 的 Dashboard 段；PM09 README 仅本结果 provider-consumer 交接；STATUS 已有能力/相应主链资源缺口（保全段原样）；ARCHITECTURE/DELIVERY_STAGES 仅本能力实际接线/边界；API_COMMANDS 仅 GET node detail/Dashboard 说明；FUNCTION_CONTRACTS 与 active_function_ownership 仅 C29-F01 的调用/职责/副作用/最小证明/任务/paths、C02-F10 caller、C28-F02 资源剩余边界；active_call_edges 仅缺失的 C29-F01→C02-F10 真实新边。CSV/MD 同名字段与 caller/callee 同步，永久 owner/points/其它合同保持。同一产品 PR 交付，不另建全局文档 PR。
+
+## 最小证明、独立输入与运行边界
+
+Worker 随结果提供可重跑正常 Controller/embedded SPA/browser 入口或准确复用命令，接受 PM 外部 input JSON、新 DB/key、独立 alias/端口/输出目录；不直接 seed node_observations，不用 mock HTTP/采集冒真实来源。优先只读复用用户 VM 当前真实 xnode/Agent/Xray；VM/profile 使用前读 `docs/archive/2026-10-12_USER_NODE_TEST_VM.md`，受限 profile 只在程序内消费，不输出秘密或提交凭据。无需 Bootstrap/Push/安装、Docker 矩阵或触碰 10.1.2.3。若现有 VM 不满足，先报告已观察事实和最小需要，保留旧服务/DB/key及材料，不自行重置旧环境。
+
+PM 派工前独立输入：正常主 Node alias `Cedar saved resources 2061`，未采集 Node alias `Willow uncollected resources 2061`；两个 Node 都由正常 HTTP 创建到 PM 新 DB，未采集目标可用明确不可达的局部端口。PM 亲跑前在自有 input 文件确定实际监听端口与随机持久 key，不能按输出反填期望。动态系统值以本次真实 polling 保存的原行/安全 DTO 为来源，核具体字段、单位和原 received_at；离线/同 key 重开必须保该原值/时间，read_at 独立前进。
+
+最小充分证明：
+
+1. 公共 UI/component 测试覆盖 system 八段/Xray 四段、精确 `9007199254741217`/uint64 字符串、原单位/零/PID0/空 listeners、缺观察/段 error/field unavailable/HTTP failure 和逐 Node 隔离。source/Node/刷新迟到及卸载用有意义用户行为证明，确保原健康/选择/手动入口仍能用；新页面读操作不调用 mutation。
+2. 正常 build 的 Controller/executable 内嵌 SPA，经真实 VM→原 polling→SQLite observation→新 Dashboard；至少一真实资源 Node 和一未采集 Node 同屏。保留实际 DB 行/GET/browser 证据，核页面具体可见字段和原时间，不接受仅 PASS 文本。
+3. 原 30 秒纯读刷新不新增动作；停止本题中心后用同 DB/key 重开、新 browser，Node 不可达时仍显示原值/received_at 和新的 read_at。可在本题新中心通过原 Node metadata API 临时指向不可达目标来固定旧观察，不改 VM/旧 DB；正常后台失败另记，不声称全系统零 SSH。
+4. 最少一个真实存储读取失败与恢复，资源失败不遮原健康卡/其它 Node；字段/段错误的完整矩阵在公共 UI 足够，不为本片再操纵 VM。既有 GET 零写、上游采集与 #2056 证明按版本复用，补本页 GET 无 mutation 的最小证据即可。
+5. 相关 focused UI、TypeScript、正常 production embedded build；实际 diff 只含 allowlist。PM 独立审 spec/diff/材料，并用上述不同输入、新 DB/key 亲跑关键链，证据足够即合并、Worker close 和 Git/资源收口。失败原件保留；不追覆盖率或重复旧 accepted 矩阵。
+
+原 Issue/任务记录新事实；本题运行进程/临时资源由 owner 正常停止或清理，必要证明留下入口。不改/复用已保全旧 DB-key；c002、PM17 refs/bundles、旧 PM/Worker 与共享根保全。本结果完成后自然收口，不追加非紧密工作延任。
+
+## Worker 实施、材料与结果
+
+待唯一正式 Worker 在本节填写真实实现、Reference 实读、提交/命令、可复跑入口、实际结果和限制。
+
+## PM 独立验收与交付
+
+待 PM 独立对照 spec/diff 和正常生产亲验后填写；产品合并、原 Issue 和 Worker 生命周期以实际证据为准，不预报完成。
