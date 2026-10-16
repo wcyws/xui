@@ -34,7 +34,7 @@ Browser
   shutdown；不得使用 fake/no-op provider制造启动完成。
 - HTTP/HTTPS 是两个独立 transport，至少启用一个；默认 HTTP 端口 `80` 开、HTTPS 端口 `443` 关。配置字段/文件/env 合同已在 PM00 current 中冻结，消费现有 Controller config，禁止另建来源。
 - [管理健康与逐入口检查](../pm/PM09/workers/node-health-probe.md)由原30秒SSH snapshot提供独立AgentHealth及源时间，可信结果写node_snapshots，未知失效旧readiness；原summary全Node/90秒/最早源时间不变。逐Node+Inbound显式现有用户选择存同库3009，app注入原applied exporter/native输入，telemetry不反向导入export；串行官方客户端经唯一loopback SOCKS访问固定HTTPS204，每连接10分钟/错开5秒、结果12分钟后stale。GET卡片/选择只读，手动node.probe复用同poller和执行器、原Task/Dispatcher，旧Task不重放；退出回收客户端后关共享资源。Linux发行入口同时提供两binary，Docker构建期固定下载并校验客户端，不运行时取latest。
-- [Dashboard 每Node最近资源](../pm/PM16/workers/dashboard-node-resources.md)经 C29-F01→既有 C02-F10→C03-F04→同库安全观察，独立消费system八段/Xray四段，复用原30秒页面纯GET刷新。原接收与本次读取时间分列，精确64位字符串/原单位、逐Node缺失和错误保留；不新增后端/采集或从历史值推当前管理ready、代理可用及应用/施限。原summary/cards和#2056执行周期保持。
+- [Dashboard 每Node最近资源](../pm/PM16/workers/dashboard-node-resources.md)与[最近计量/中心A](../pm/PM16/workers/dashboard-node-traffic.md)经 C29-F01→既有 C02-F10→C03-F04→同库安全观察，复用同份system八段/Xray四段/traffic四scope；中心当前A另经C02-F01附属GET traffic-policy→C23-F01附属GetNodePolicy纯读。沿原30秒页面GET刷新，无新后端/采集/缓存或SSH；精确原整数/B、逐行/接收/读取时间、零/未知/独立错误保持。历史cycle不与当前quota相减为余额/百分比，不推当前ready、代理、应用或施限；全局B/人数与时间范围history仍后继。原summary/cards和#2056执行周期保持。
 - polling/telemetry 是 optional capability，不是 HTTP/API/SPA startup hard dependency。缺失或失败只改变
   read-side availability，并保留真实诊断；不得阻止主 listener，也不得伪造 ready。
 - `SecretCodec` key 由 startup/config 边界从持久化文件和/或环境变量取得；同一 key 必须可跨容器 rebuild

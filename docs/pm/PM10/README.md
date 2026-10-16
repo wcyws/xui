@@ -26,7 +26,7 @@ PM 以不同 literal、全新 DB/key 亲跑原 Push/SSH/CLI/UDS/Agent/官方 Cor
 
 由 integrating PM09-2011 交付，永久领域 ownership 不变。原30秒polling复用共享SSH/CLI/Agent/parser，把实际目标完整五段与可空确认的原stdout和中心received_at保存同库node_observations（3007）。先完成原F11及提交后F12，再独立保存；任一阶段失败保各自cause和已提交事实，traffic错误不抹掉其他成功段。正常Nodes明确选择/重读经bodyless GET只读Node与已存观察，精确64位十进制字符串、逐行旧时间、段error/unavailable与历史确认分开呈现；不SSH、不写、不据ok推ready或据旧runtime推当前执行。完整合同、独立输入/正常生产亲验和收口见 [Node 最近完整观察与正常详情 #2011](../PM09/workers/node-latest-details.md)。
 
-观察中的client行是Node本地贡献，中心B仍只从原账本读；received_at不改逐行UpdatedAt，不重算周期/资格，不触发读侧F11/F12或覆盖现有同步结果。
+观察中的client行是Node本地贡献，中心B仍只从原账本读；received_at不改逐行UpdatedAt，不重算周期/资格，不触发读侧F11/F12或覆盖现有同步结果。[PM16 #2063 Dashboard](../PM16/workers/dashboard-node-traffic.md)复用同份安全详情显示原四scope，并经原 GET traffic-policy/PolicyService.GetNodePolicy 纯读中心当前 A quota/mode。0非无限，缺策略404与真实读错分开；历史cycle和当前设置可能口径/时点不同，不相减为余额/百分比或推Node已收到/当前施限。此consumer不调用按需SSH的GetNodeTraffic，不改变本域setter、周期或永久ownership；全局B/人数聚合与时间范围history仍后继。
 
 [Node A读取与显式周期重置 #1831](https://github.com/wcyws/xui/issues/1831) 已通过PM独立生产验收：现Nodes按需SSH读取真实持久四scope，准确cycle/manual epoch同事务提交，同owner按当前A/最近B/本地到期实际施限；HTTP202后手动读取原Task，另行显式刷新用量。真实官方Core的新连接变化、丢回执unknown、已提交但执行失败与正常嵌入SPA均已证明。完整合同与证据见 [唯一任务](workers/node-a-traffic.md#pm独立验收与交付)，唯一 [产品PR #1832](https://github.com/wcyws/xui/pull/1832)、tracking [#715](https://github.com/wcyws/xui/issues/715)；最终合并与Worker/资源终态留原Issue/消息箱，不扩大永久ownership。
 

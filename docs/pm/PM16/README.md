@@ -1,5 +1,13 @@
 # PM16 — Web Application & Operations UI
 
+## Dashboard 每 Node 最近计量与中心 A 配额 #2063
+
+Integrating `PM16-2063` 直属 `SUPERVISOR`，唯一 [任务 #2063](https://github.com/wcyws/xui/issues/2063)，领域 [#5](https://github.com/wcyws/xui/issues/5)、上级 [#1403](https://github.com/wcyws/xui/issues/1403#issuecomment-6209152474)。assigned `/work/xui/.worktrees/pm16-dashboard-node-traffic-2063`，唯一分支 `codex/pm16-dashboard-node-traffic`，启动基线 `9db66b977a0d0cd7b9d633fca38fbdd7af01e49a`。完整能力授权只取 `/work/xui/.local/supervisor-dashboard-traffic-20261016/assignment.md`；可执行行为、精确路径、Worker 材料与 PM 独立输入只在 [唯一合同](workers/dashboard-node-traffic.md)。
+
+当前用户要求摘要：用最短路径在全部现有卡片复用同份 `getNodeDetail` 的 traffic 四 scope，再纯读 `getNodeQuota` 展示中心当前保存的 A quota/mode；不调用会 SSH 的 `getNodeTraffic`。精确原整数/B、逐行与接收/读取时间、零/未知/失败真实可辨；历史 cycle 与当前设置分列，不相减为余额/百分比或推当前施限。保原 30 秒纯 GET、管理健康/代理选择和手动操作、system/Xray；不重做 #2060/#2062，不借本片完成 history、全局 B、人数或全部 Dashboard。各 Role 直接完整读适用 spec/provider/固定 Reference；小步提交，业务删除仍按原确认边界。来源：原指派、USER_REQUIREMENTS、PRODUCT 两层流量/清零/Node usage/Dashboard、DELIVERY。
+
+唯一默认 Sol/high Worker 的固定成果已由 Sol/max PM 独立审 spec/diff/provider/材料，并以派工前 Pine/Birch、`9007199254741877`/outbound_only、新 DB/key 亲跑正常 embedded SPA/真实 VM 默认 polling：四 scope 原 BLOB→GET→DOM、缺观察/策略、两真实读错恢复、0、同 key 新进程/browser 和实际 30 秒刷新通过；相关公共 UI/原操作、TS/正常 build 通过。完整输入、命令、限制与证明只见 [PM 独立验收](workers/dashboard-node-traffic.md#pm-独立验收与交付)，同一 [产品 PR #2064](https://github.com/wcyws/xui/pull/2064)交付必要 current/catalog；精确 merge/Worker acceptance/archive/Git 终态取原 Issue/消息箱，不预写后续成功。PM09 来源、PM10 策略及 PM02 详情永久 owner 不变，无债；已 accepted、独立文档 Supervisor 和指定保全不动。
+
 ## 正常 Nodes 显式 A fixed 周期 #2048
 
 NodeQuotaEditor明确开关、首UTC时刻及正整数秒间隔，没有默认开启/时间。计划未编辑时PATCH省略而保原计划，null明确关闭，失败保实际输入和原错误；quota/mode-only不重新起算。同一A行仅当前/最近计划，恢复相同内容保进度，不同计划需未来首边界。PolicyResults分中心保存与本次同步，NodeDetails独立历史周期区分Node已收到、cycle提交和当次施限/observed/received/read时间；关闭保历史但不称仍安排。实现及正常UI、真实VM离线施限、同DB-key正常binary新browser亲验见 [PM10 #2048](../PM10/workers/node-a-auto-cycle.md#pm-独立验收与产品收口)，Client B fixed 见下方 #2050 策略/周期入口，完整 calendar 仍后继。
@@ -431,15 +439,15 @@ Deployments 的独立真实区域已消费持久 Node 选择、POST `{}` 的 que
 
 Node添加/SSH/确认/Bootstrap网页链已实现，最终生产浏览器与独占VM验收由 [PM02任务](../PM02/workers/node-onboarding.md)记录：真实安全凭据→持久Node→显式fresh SSH→变化/legacy候选确认→再测试→精确安装→手动exact Task。202只接受，managed不推断业务应用；已有 Node/凭据维护的独立正常保存与安全控件回读分别见 [#2001](workers/node-edit.md#pm-独立验收与交付)和 [#2005](workers/credential-edit.md#pm-独立验收与交付)，不扩大旧安装证明。
 
-未完成的产品目标仍保留：全范围 Nodes 复制（#1995有界克隆已交）； #2011最近完整观察详情、#2056独立管理readiness/逐入口检查和#2061每Node最近system/Xray资源已接通，历史、流量总览、配额/客户端数聚合仍后继；System其它运维写操作/模板与独立Node IPC（#2044有限三键网络调优、#2046明确服务stop/包remove已接通，亲验及限制各取唯一task）；旧rich Task/history与其他远端stdout/stderr（#2018已交正常TaskRecord事件及安全system日志，#2020/#2022/#2024/#2026/#2035/#2041/#2044/#2046已接固定apt索引刷新/准确内核包安装/标准GRUB默认/一次重启/明确模式包升级/单次用户命令/有限网络调优/明确服务stop与包remove的双流及真实回读、新boot-SystemInfo、包对照、命令退出、网络调优运行/自有file输入及清理before/after_stop/after的真实completed/applied/partial/unknown）；完整协议表单、Binding partial/独立解绑与流量目标、直接历史部署。各子集交付不等于这些目标完成，也不授权删除目标。#1793 的验收覆盖真实 Push/精确 Task consumer 的成功/unknown 两条链；#1797 覆盖真实 Draft 工作区及数据持久化。两者均未重开整个Apply/恢复矩阵；#1801另验证本次真实身份/完整关联入口、独立双Node持久化和已有Compiler消费。各片均不证明Bootstrap、Agent周期、Profile provider或持续限制/资格同步。
+未完成的产品目标仍保留：全范围 Nodes 复制（#1995有界克隆已交）； #2011最近完整观察详情、#2056独立管理readiness/逐入口检查和#2061每Node最近system/Xray资源已接通，#2063补同份traffic观察与中心当前A纯读；时间范围history/图表、全局B与人数聚合仍后继；System其它运维写操作/模板与独立Node IPC（#2044有限三键网络调优、#2046明确服务stop/包remove已接通，亲验及限制各取唯一task）；旧rich Task/history与其他远端stdout/stderr（#2018已交正常TaskRecord事件及安全system日志，#2020/#2022/#2024/#2026/#2035/#2041/#2044/#2046已接固定apt索引刷新/准确内核包安装/标准GRUB默认/一次重启/明确模式包升级/单次用户命令/有限网络调优/明确服务stop与包remove的双流及真实回读、新boot-SystemInfo、包对照、命令退出、网络调优运行/自有file输入及清理before/after_stop/after的真实completed/applied/partial/unknown）；完整协议表单、Binding partial/独立解绑与流量目标、直接历史部署。各子集交付不等于这些目标完成，也不授权删除目标。#1793 的验收覆盖真实 Push/精确 Task consumer 的成功/unknown 两条链；#1797 覆盖真实 Draft 工作区及数据持久化。两者均未重开整个Apply/恢复矩阵；#1801另验证本次真实身份/完整关联入口、独立双Node持久化和已有Compiler消费。各片均不证明Bootstrap、Agent周期、Profile provider或持续限制/资格同步。
 
-## Dashboard 节点健康、代理检查与最近资源
+## Dashboard 节点健康、代理检查、最近资源与计量
 
 正常REST每30秒纯读summary/cards；summary unavailable不遮挡独立Node卡。用户每待监测入口明确选择现有身份及advertised/TLS，Cancel零写、Save仅PUT、不自动挑首用户；后台每连接10分钟，手动按钮一次真实node.probe Task后纯读结果。显示仅所选入口/用户、Controller观测点和固定目标，管理ready不等于代理成功，12分钟stale/未选/unsupported/blocked明确。换API/离开/选择变化隔离迟到结果；DTO与原执行边界见[#2056唯一合同](../PM09/workers/node-health-probe.md)。
 
 [#2061 每Node最近系统/Xray资源](workers/dashboard-node-resources.md)由 integrating PM16复用原安全getNodeDetail，全部当前卡片独立读取system八段/Xray四段并接同一30秒纯GET刷新。主要资源用原单位和精确整数可读展示，其余可在本卡展开；网卡为逐接口累计B，自动restart非历史总数，真实零/空listeners与未知分开。原received_at是中心接收、本次read_at只是读取完成；旧值/近邻非原子观察不推当前ready、代理可用或应用/施限。未采集、段失败、字段unavailable和HTTP读错独立显示，source/Node/刷新/卸载迟到不覆盖当前，资源错误不遮原管理/代理操作。新读路径无SSH/Task/保存，不改变原polling、Nodes详情或健康/代理周期。PM09保持来源owner；完整合同、Reference和独立生产证明只在唯一任务，精确产品/Role/Git收口取Issue2061/领域#5。
 
-Dashboard流量总览/history、配额/客户端数聚合及rich Task由原owner后继；本资源consumer不宣称C28-F02全部原规划完成。
+[#2063 每 Node 最近计量与中心 A](workers/dashboard-node-traffic.md)复用上述同份安全详情的 traffic 四 scope，并独立纯读中心当前 A quota/mode；沿同一 30 秒刷新，显示原精确整数/B、逐行与接收/读取时间、零/未知/失败。历史 cycle 与当前设置不保证同策略/同时点，不计算余额、百分比或当前可用状态；Node client 贡献不冒中心 B 或人数。详情与配额可各自重读恢复，不调用会 SSH 的 getNodeTraffic，原资源/健康/代理输入和 Task 关联保持。时间范围 history/图表、全局 B 聚合、人数及 rich Task 由原 owner 后继，不宣称 C28-F02 原完整规划或全部 Dashboard 完成。
 
 ## 接口与任务证据
 

@@ -21,7 +21,7 @@ try {
  const {unavailableApiClient} = await vite.ssrLoadModule('/src/api/unavailableApiClient.ts');
  const {restApiClient} = await vite.ssrLoadModule('/src/api/restApiClient.ts');
  const show = async (client,id='A',refreshKey=0) => act(async()=>{
-  const tree=React.createElement(ApiProvider,{client},React.createElement(NodeResources,{nodeId:id,refreshKey}));
+  const tree=React.createElement(ApiProvider,{client:client.getNodeQuota ? client : Object.assign(client,{getNodeQuota:unavailableApiClient.getNodeQuota})},React.createElement(NodeResources,{nodeId:id,refreshKey}));
   if(renderer)renderer.update(tree);else renderer=create(tree);
  });
  // Public REST seam feeds the public component; exact wire strings/units stay visible.
@@ -32,7 +32,8 @@ try {
   globalThis.fetch=async(url,init)=>{requests.push({url,init});return new Response(JSON.stringify({ok:true,request_id:'http-read',data:wire}),{status:200});};
   await show(restApiClient);
   for(const expected of ['9007199254741217','18446744073709551615','0 % · 采样 100 ms','0.125 / 0.25 / 0.5','12 / 13 / 25 B','0 / 0 / 0 B','lo','veth0','RX','TX','18446744073709551615 s','kernel-exact','0 · 0 B','26.7.28','2026-10-14T00:00:00Z','exit_status','仅自动重启','空集合','987654321Z','123456789Z','9007199254741217 ns','非原子']) assert.ok(text().includes(expected),expected);
-  assert.equal(requests[0].init.method,'GET');assert.equal(requests[0].init.cache,'no-store');assert.equal(requests[0].init.body,undefined);
+  const detailRequest=requests.find(r=>r.url==='/api/v1/nodes/A');
+  assert.equal(detailRequest.init.method,'GET');assert.equal(detailRequest.init.cache,'no-store');assert.equal(detailRequest.init.body,undefined);
   for(const mode of ['http','network','invalid']) {
    globalThis.fetch=async()=>{if(mode==='network')throw Error('offline');return new Response(mode==='http'?JSON.stringify({ok:false,request_id:'failed-http',error:{code:'INTERNAL_ERROR',message:'storage failed'}}):'invalid',{status:mode==='http'?500:200});};
    await click('重读已保存资源');assert.match(text(),/资源读取失败/);assert.doesNotMatch(text(),/未采集|9007199254741217/);
@@ -69,7 +70,7 @@ try {
  try {
   const calls=[];let cards=Array.from({length:7},(_,i)=>({node_id:'node-'+i,alias:'Card '+i,management:{state:'ready',observed_at:'health-time'},candidates:[],selections:[]}));
   const mutations=[];let defer=false;const delayed=[];
-  const c={...unavailableApiClient,getDashboardSummary:async()=>failure,getNodeHealthCards:async()=>ok(cards),getNodeDetail:id=>{calls.push(id);if(defer)return new Promise(resolve=>delayed.push({id,resolve}));return Promise.resolve(id==='node-1'?failure:id==='node-2'?ok({...detail(id),observation:null}):ok(detail(id)));},probeNode:async id=>{mutations.push(id);return failure;}};
+  const c={...unavailableApiClient,getNodeQuota:id=>unavailableApiClient.getNodeQuota(id),getDashboardSummary:async()=>failure,getNodeHealthCards:async()=>ok(cards),getNodeDetail:id=>{calls.push(id);if(defer)return new Promise(resolve=>delayed.push({id,resolve}));return Promise.resolve(id==='node-1'?failure:id==='node-2'?ok({...detail(id),observation:null}):ok(detail(id)));},probeNode:async id=>{mutations.push(id);return failure;}};
   await act(async()=>{renderer=create(React.createElement(ApiProvider,{client:c},React.createElement(DashboardPage)));});
   assert.equal(calls.length,7);assert.match(text(),/Card 6/);assert.match(text(),/资源读取失败/);assert.match(text(),/未采集/);assert.match(text(),/Management:.*ready/);assert.match(text(),/9007199254741217/);assert.equal(mutations.length,0);
   assert.equal(timers[0].ms,30000);await act(async()=>timers[0].fn());assert.equal(calls.length,14);assert.equal(mutations.length,0);

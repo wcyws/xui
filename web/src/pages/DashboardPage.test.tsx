@@ -11,7 +11,7 @@ export async function runDashboardProbeTests() {
  const card={node_id:'node',alias:'Two ingresses',management:{state:'ready',observed_at:'2026-10-16T00:00:00Z'},candidates:[{inbound_id:'one',label:'First',client_ids:['existing']},{inbound_id:'two',label:'Second',client_ids:['existing']}],selections:[]};
  let reads=0,posts=0,puts=0,resolvePost;const timers=[];
  const original=setInterval;globalThis.setInterval=(fn,ms)=>{timers.push({fn,ms});return 1;};
- const client={...unavailableApiClient,getDashboardSummary:async()=>({ok:false,error:{code:'UNAVAILABLE',message:'summary missing'}}),getNodeDetail:id=>unavailableApiClient.getNodeDetail(id),getNodeHealthCards:async()=>{reads++;return ok([structuredClone(card)]);},putProbeSelections:async(_id,s)=>{puts++;assert.equal(s[0].client_id,'existing');return ok([]);},probeNode:()=>{posts++;return new Promise(resolve=>resolvePost=resolve);}};
+ const client={...unavailableApiClient,getNodeQuota:id=>unavailableApiClient.getNodeQuota(id),getDashboardSummary:async()=>({ok:false,error:{code:'UNAVAILABLE',message:'summary missing'}}),getNodeDetail:id=>unavailableApiClient.getNodeDetail(id),getNodeHealthCards:async()=>{reads++;return ok([structuredClone(card)]);},putProbeSelections:async(_id,s)=>{puts++;assert.equal(s[0].client_id,'existing');return ok([]);},probeNode:()=>{posts++;return new Promise(resolve=>resolvePost=resolve);}};
  let renderer;
  try {
   await act(async()=>{renderer=create(<ApiProvider client={client}><DashboardPage/></ApiProvider>);});
