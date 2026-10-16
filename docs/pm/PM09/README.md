@@ -2,9 +2,9 @@
 
 ## 中央 Client B 正入账范围 consumer #2071
 
-[唯一合同](../PM10/workers/client-b-history.md)由 integrating PM10-2071 冻结，负责完整产品交付。原 F11 在同一个 SQLite 事务保存真实正新增/水位/usage和原Node/Client/source/来源时间/中央接收时间；PM10新历史provider → 本域 C28-F03 ClientTrafficHistoryReader → C02-F01附属 bodyless/no-store `GET /api/v1/traffic/client-history` → 正常 Statistics 独立 B 面板。C28-F03 仅安全投影，不读当前Client/Node/Binding/readiness，不从Node raw/lifetime差分，不建立第二资格账本。
+[唯一合同](../PM10/workers/client-b-history.md)由 integrating PM10-2071 完整实现并独立亲验，永久 owner 保持。原 F11 在同一个 SQLite 事务保存真实正新增/水位/usage和原Node/Client/source/来源时间/中央接收时间；PM10新历史provider → 本域 C28-F03 ClientTrafficHistoryReader → C02-F01附属 bodyless/no-store `GET /api/v1/traffic/client-history` → 正常 Statistics 独立 B 面板。C28-F03 仅安全投影，不读当前Client/Node/Binding/readiness，不从Node raw/lifetime差分，不建立第二资格账本。
 
-范围按原F11接收时刻UTC `[from,to)`，独立kind/version cursor绑定范围/初始event上界/最后时间-ID，真实keyset续读；ID/delta精确decimal string，原时间与read_at分列。history_migration_at只读本库2017 applied_at秒精度记录，不冒writer精确启用/首笔/完整过去。历史身份保留、空[]/非法400/provider503/真实SQL-parse500分开，无部分成功。页面按已加载ID发现单Client跨Node正新增，小计和本次记录上界耗尽合计分清；启用前不回填，不把接收范围当Node发生期、当前cycle/施限或未上报已追平。产品亲验及生命周期只取唯一合同/原Issue；当前待实现/独立终验，未宣称完成。
+范围按原F11接收时刻UTC `[from,to)`，独立kind/version cursor绑定范围/初始event上界/最后时间-ID，真实keyset续读；ID/delta精确decimal string，原时间与read_at分列。history_migration_at只读本库2017 applied_at秒精度记录，不冒writer精确启用/首笔/完整过去。历史身份保留、空[]/非法400/provider503/真实SQL-parse500分开，无部分成功。页面按已加载ID发现单Client跨Node正新增，小计和本次记录上界耗尽合计分清；启用前不回填，不把接收范围当Node发生期、当前cycle/施限或未上报已追平。PM 已用预先不同输入/新 DB-key 亲跑正常原轮询/SSH-CLI-Agent、嵌入页面/真实 SQL 失败恢复及同库新进程/browser；亲验和限制取唯一合同，生命周期取原 Issue/消息箱。
 
 原F11→提交后distinct F12→独立latest/raw history及本域Node/三scope/system/Xray reader保持，reset不清这份正入账历史。完整全用户/Node分组总览、人数、F07缺专属来源与当前执行保证仍归原owner后继；永久ownership保持。
 

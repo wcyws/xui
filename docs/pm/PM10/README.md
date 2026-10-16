@@ -2,9 +2,9 @@
 
 ## 当前中央 Client B 入账历史 #2071
 
-Integrating `PM10-2071` 直属稳定 `SUPERVISOR`，按 [#2071](https://github.com/wcyws/xui/issues/2071) 一次授权交付正常 Statistics 独立 B 历史：原 F11 同事务记录真实正新增，PM10 同库范围 provider → PM09 C28-F03 安全投影 → 附属纯 GET → PM16 正常页面发现历史 Client ID、选择单 Client 跨 Node 精确字节与来源时间、真实续页/重读及同 DB/key 回看。完整行为、精确允许路径、固定 Reference、Worker 材料及 PM 派工前不同输入只取 [唯一执行合同](workers/client-b-history.md)。
+[#2071](https://github.com/wcyws/xui/issues/2071) 已接通并由 integrating PM10 本人独立亲验：原 F11 同事务记录真实正新增，PM10 同库范围 provider → PM09 C28-F03 安全投影 → bodyless/no-store GET → 正常 Statistics 独立 B 面板。显式接收时间范围内发现原 Client ID，选择单 Client 看跨 Node 精确双方向字节、来源和原时间；真实续页、显式重读及同 DB/key 新 Controller/browser 回看保持。完整合同、固定 Reference、参数化材料与 [PM 独立验收](workers/client-b-history.md#pm独立验收与产品收口) 是唯一证据入口。
 
-本 Role 直接读完整适用 spec/真实源码和固定 Reference；保原 F11 高水位/时间/事务、提交后 F12 和 manual/due。只记录启用后正新增，不从 raw/lifetime 回填，不按当前身份/Binding 裁历史，不冒 Node 发生期消费、当前 cycle 或执行。当前范围已冻结，产品尚待唯一 Worker 实现与 PM 独立亲验；永久 ownership 不变。PM root 自有 sol/max、never/full、原生 thread/非空 turn/持久列表及 assigned clean `3672e649` 已核，实际证据取 #2071/消息箱。只创建 `WORKER-PM10-2071`（sol/high、独立 detached 合同 head），无辅助 agent；PM 单写 current/catalog，负责本人正常生产亲验、唯一 PR 合并和 Worker/资源收口，整个结果才 delivered。checkpoint 不作审批；accepted/已交六项与独立文档 Supervisor 保持结束，完整聚合/reset轨迹/calendar/当前执行等保原 owner 后继。
+保原 F11 高水位/时间/同 tx、提交后 distinct F12 与 manual/due；history 写错整次回滚，F12 失败保已入账历史，reset 只清 cycle。历史只含启用后实际正新增，不从 raw/lifetime 回填，不按当前 Client/Node/Binding 裁剪；页面不依赖 Node 列表或选择。BigInt 保精度，有后页仅已加载小计，耗尽才是本范围、本次记录上界内的已记录合计；不冒 Node 发生期消费、当前 cycle、未上报已追平或当前执行。永久 ownership 不变，完整全用户/Node 聚合、reset 轨迹/calendar、人数和当前执行仍归原 owner 后继。唯一 [PR #2072](https://github.com/wcyws/xui/pull/2072)、Worker/Git/资源终态取原 Issue/消息箱，不恢复已交 accepted Role。
 
 ## 当前 Client B 显式固定中央周期 #2050
 

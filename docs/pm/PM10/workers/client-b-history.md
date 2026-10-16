@@ -177,3 +177,20 @@ node web/tests/StatisticsPage.component.test.mjs
 失败尝试完整保留：`go-store.log`/`go-app.log`为旧migration版本/数量期待失败，仅在获准文件同步期待后通过；`run-1.log`/`run-1/`为VM根盘满导致Agent上传失败，尚无采集；`run-2.log`/`run-2/`为材料InitNode路径未指向共享本次binary导致退出，修正普通材料路径后`run-3`完整通过。无产品失败被改报成功、无获准未完成债。VM旧服务/binary/config前后字节hash/MainPID相同，所有本题Agent/SSHD及5次Controller进程已退出、内存挂载已卸载，端口与VM本题写权交回PM；精确路径/退出见`run-3/resource-handover.json`/`process-exits.json`，共享必要原件不依赖回收Worker树。
 
 Node CounterRepo为明确可控输入，不证明这些字节来自真实用户网络；范围是中央实际正入账接收范围，不是Node发生期消费、精确commit/reset归属、当前cycle、未上报节点已追平或当前施限。全部manual/due/reset轨迹、calendar、完整聚合及人数仍后继；未变Core/Apply/F12矩阵按原版本复用。25固定Reference blob已自核，`reference-files.json`保实读来源/版本，采用与拒绝边界按上文；未复制外部实现。上述为Worker实现与实跑证明，PM独立输入/新DB-key本人终验、产品合并及生命周期收口仍由PM完成。
+
+## PM独立验收与产品收口
+
+PM已独立审完整合同、固定Reference/真实writer-provider-consumer、Worker三次失败/成功原件和完整Python/browser断言。Worker固定`2cf38754`的三个产品/材料提交原样集成为PM `c62935d9`、`283b051e`、`5710da6c`；PM自己的纯docs提交保持。运行材料与Worker实际run-3逐字相同，生产代码自`283b051e`未变；PM正常`bash web/build-production.sh`产物SHA256为`45ece1bcf4637f7fb1f8d5e5c5b126ee80c29f77d8a78749680f76d363f60226`，未改源码/屏蔽后台。最终文档提交仅整理本题current/验收入口，不改变已验生产代码；tested/final/merge与Role/Git终态只取[#2071](https://github.com/wcyws/xui/issues/2071)/唯一[PR #2072](https://github.com/wcyws/xui/pull/2072)及消息箱。
+
+PM亲跑`pm/independent-command.txt`中的参数化正常入口，直接使用派工前预选Kestrel/Osprey、8b三个Client、HTTP19471/SSH20471-20472、新`independent-db/controller.db`和原新key；输入SHA256仍`c7d5d7295a30000831325b952c9d1fd373c312d53df0dc757f466b8ba8ab1efe`，预选oracle仍`695fa7ef5dfbe6faac92b24ae537d895a48739038ea85cf397f1ce18c49237a8`。原件`/work/xui/.local/client-b-history/pm/independent-run-1/`及`independent-verification.json`可不依赖工作树回看；没有按产品输出改输入或预期。
+
+- 两真实Node经过原认证SSH/CLI/UDS/隔离正常Agent和default30s轮询，原F11同tx写7笔正新增，API与三次正常embedded browser逐行精确匹配预选delta/source时间。主Client跨Node已记录上传`9007199254745413` B、下载`9007199254745309` B；后页新Client为37/0。双零/重复/旧报不增事件，三份账本全行保持；重复/旧报原distinct F12继续，真实缺policy失败保历史。
+- 真实后段history INSERT abort保原cause、Usage/水位/事件全回滚，移除后原轮询重收只记一次。原manual202Task确实中心reset_committed后sync_failed，事件不清；旧source迟报173/257只进当前cycle。原DELETE删除主Client后历史可发现/选择，旧当前getter404，历史入口不依赖Binding/当前身份。
+- 正常页面未选择Node，limit1逐个使用真实wire cursor、后页发现新ID/保选择、BigInt精确双向小计和耗尽合计；真SQL500安全无data、原行/cursor保留后显式恢复，重读新页和启用前成功空范围通过。三个browser均无页面异常，选择Client不发请求；组件另覆盖Node列表pending/失败/空、来源ABA/范围/limit/重读/续页/unmount迟到隔离。
+- production polling仍配置的有界GET/browser跨度没有tick，完整schema/全部表行列BLOB与SSH命令逐项相同；其它原背景轮询/raw/F11/F12按`background-accounting.json`及原Controller日志独立分类。停止新输入、同DB/key新正常Controller及新browser保原事件/时间/字节/2017迁移记录，22项迁移/最高3010、重开零新增，GET前后完整库相同。
+
+PM独立定向Go五包18项顶层验证零跳过、原router回归、新增后提交较早接收分页反证、REST/组件、原Statistics整页回归与TS/正常嵌入build均通过。原件`go-independent-backend.*`、`go-router-regression.*`、`go-backdated-independent.*`、`web-independent.json`及`production-build.*`保存精确命令/head/退出结果。公共seam另证明同时间ID/固定上界、manual/due原顺序、SQL/坏时间整体失败保cause、旧全部schema/行/BLOB前向迁移仅2017且无回填；九个原poll/raw/coordinator/Core/F12/reset消费者blob保持。未重做Core/Apply大矩阵、未扩大为全项目测试。
+
+PM运行一次完整成功，五个Controller退出0，两Agent/两SSHD停止，tmpfs卸载后只移除本题空mountpoint；HTTP/SSH端口释放，原VM服务/binary/config/MainPID前后相同，原件见`final-resource-return.json`/`final-VM-inspection.json`。清理探针最初将非mountpoint退出码错期待1，实际32即停在只读检查，修正后完成；失败原件保留。Worker三次精确隔离目录已清、运行材料/新DB-key在共享worker根保全；PM共享原件/DB-key与指定旧资源保留。本题无活动VM写者，控制权随PM交付交回Supervisor。Worker验收/自然归档、远端head删除和干净Worker树回收须按原Issue/消息箱实际结果核，不在此预写未来终态。
+
+限制保持：显式Node CounterRepo输入不证明真实用户网络字节；history_migration_at只是UTC秒精度迁移记录，接收范围不冒Node发生期、精确commit/reset归属、当前cycle、未上报追平或当前执行。完整全用户/Node聚合、reset轨迹/calendar和人数/连接保原owner后继，无获准未完成债；未恢复accepted六项或独立文档Supervisor。

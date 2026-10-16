@@ -5643,7 +5643,7 @@
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 | Worker task | docs/pm/PM10/workers/node-a-traffic.md |
 
-## C23-F05 — NewClientTrafficReader(...).GetClientTrafficAcrossNodes(ctx, clientID) / ContributionRepository.GetClientLedger(ctx, clientID) / NewClientObservationReader(...).GetClientObservation(ctx, clientID) / ClientCycleService.GetClientCycle(ctx,clientID)
+## C23-F05 — NewClientTrafficReader(...).GetClientTrafficAcrossNodes(ctx, clientID) / ContributionRepository.GetClientLedger(ctx, clientID) / NewClientObservationReader(...).GetClientObservation(ctx, clientID) / ClientCycleService.GetClientCycle(ctx,clientID) / ContributionRepository.QueryClientContributionHistory(ctx,range)
 
 | Field | Current contract |
 |---|---|
