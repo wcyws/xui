@@ -129,7 +129,15 @@ PM10 NodeTrafficReader经共享SSH按需执行原snapshot命令，由composition
 - 使用过 Reference 时，已记录 commit、查看文件、采用和拒绝内容。
 - 本领域 current、任务证据、接口交接与历史索引已同步，跨 ownership 文档缺口已交给 owning Role 并记录处理状态。
 
-## 当前任务：管理健康与逐入口真实代理检查 #2056
+## 当前任务：正常 Statistics 的 Node 接收观察历史 #2065
+
+Integrating `PM09-2065` 直属 `SUPERVISOR`；唯一 [Issue #2065](https://github.com/wcyws/xui/issues/2065)，分支 `codex/pm09-node-traffic-history`，初始 `73d93417f5941ae36287bb2e27c4a09f19d307fa`。[唯一 Worker 合同](workers/node-traffic-history.md)冻结真实共用 polling→同库追加→按中心接收时间 `[from,to)` 纯读→正常 Statistics 点图/精确表/真实续读及同 DB/key 重开，并同时确定 Worker 可运行材料与 PM 预先不同输入的本人亲验。
+
+本Role要求与提醒：仅交 node scope 原 inbound_total/outbound_total/cycle_usage；保原管理健康、F11/F12、latest、Task 和代理周期。累计不是区间消费，当前 mode 独立读取且不回算历史；零、空范围、缺行、段错误与来源不匹配分别展示，无补零/插值/假时间/ready或执行推断。系统/Xray与其余scope历史、全局B范围和Dashboard聚合仍后继；不称完整 C28-F03/C29-F11。通用要求取[USER_REQUIREMENTS](../../user/USER_REQUIREMENTS.md)与[DELIVERY](../../core/DELIVERY.md)。
+
+PM root自有环境 `gpt-6.1-sol/max`、never/full，原生thread/非空turn/权限/列表与fresh指定HEAD已核；启动证据取原Issue/消息箱。仅创建 `WORKER-PM09-2065`，默认 `gpt-6.1-sol/high`：产品含义/直接链已核清，余下为有界schema/范围读/Web集成。所有产品及材料由该Worker单写，PM负责合同/current/catalog、独立产品验收、合并及生命周期/资源收口；创建和实际启动回执在原Issue/消息箱，不预写Active。#2060/#2062/#2064、accepted、暂停与指定保全资源保持，不管理独立文档Supervisor。
+
+## 已交：管理健康与逐入口真实代理检查 #2056
 
 Integrating `PM09-2056` 直属 SUPERVISOR，唯一 [#2056](https://github.com/wcyws/xui/issues/2056)、tracking [#805](https://github.com/wcyws/xui/issues/805)/[#1403](https://github.com/wcyws/xui/issues/1403)，分支 `codex/pm09-node-health-probe-2056`。[唯一任务](workers/node-health-probe.md)给出完整适用spec入口、冻结行为、精确allowlist及材料；摘要不替代正文。
 
