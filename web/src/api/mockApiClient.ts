@@ -1,3 +1,4 @@
+import type { ClientTrafficHistory, ClientTrafficHistoryQuery } from './types';
 import type { NodeScopeHistory, NodeScopeHistoryQuery } from './types';
 import type { NodeResourceHistory, NodeResourceHistoryQuery } from './types';
 import type { NodeTrafficHistory, NodeTrafficHistoryQuery } from './types';
@@ -209,6 +210,7 @@ class MockApiClient implements ApiClient {
     return ok(summary);
   }
 
+  async getClientTrafficHistory(_query: ClientTrafficHistoryQuery): Promise<Result<ClientTrafficHistory>> { return err('network', 'unreachable', 'Client traffic history provider unavailable'); }
   async getNodeScopeHistory(_id: string, _query: NodeScopeHistoryQuery): Promise<Result<NodeScopeHistory>> { return err('network', 'unreachable', 'Scope history provider unavailable'); }
   async getNodeResourceHistory(_id: string, _query: NodeResourceHistoryQuery): Promise<Result<NodeResourceHistory>> { return err('network', 'unreachable', 'Resource history provider unavailable'); }
   async getNodeTrafficHistory(_id: string, _query: NodeTrafficHistoryQuery): Promise<Result<NodeTrafficHistory>> { return err('network', 'unreachable', 'Traffic history provider unavailable'); }

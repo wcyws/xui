@@ -1062,3 +1062,15 @@ export interface NodeScopeHistory {
  node_id: string; scope: HistoryScope; from: string; to: string; read_at: string;
  items: NodeScopeHistoryItem[]; next_cursor: string | null;
 }
+
+/** Committed positive central B contributions, independent of current identity. */
+export interface ClientTrafficHistoryQuery { from: string; to: string; limit: number; cursor?: string }
+export interface ClientTrafficHistoryItem {
+ event_id: string; client_id: string; node_id: string;
+ uplink_delta: string; downlink_delta: string; source: string;
+ source_updated_at: string; received_at: string;
+}
+export interface ClientTrafficHistory {
+ from: string; to: string; history_migration_at: string; read_at: string;
+ items: ClientTrafficHistoryItem[]; next_cursor: string | null;
+}

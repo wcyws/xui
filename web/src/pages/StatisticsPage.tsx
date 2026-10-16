@@ -1,3 +1,4 @@
+import { ClientTrafficHistory } from '../features/statistics/ClientTrafficHistory';
 import { NodeScopeHistory } from '../features/statistics/NodeScopeHistory';
 import { NodeResourceHistory } from '../features/statistics/NodeResourceHistory';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
@@ -102,6 +103,7 @@ export function StatisticsPage() {
     </> : null}
    </>}
   </section>
+  <ClientTrafficHistory />
   <NodeResourceHistory nodeId={selected?.id ?? null} />
   <NodeScopeHistory nodeId={selected?.id ?? null} />
  </div>;

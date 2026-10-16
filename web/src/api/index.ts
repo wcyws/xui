@@ -53,3 +53,5 @@ export type { NodeTrafficHistory, NodeTrafficHistoryItem, NodeTrafficHistoryQuer
 export type { HistoryResource, NodeResourceHistory, NodeResourceHistoryItem, NodeResourceHistoryQuery } from './types';
 
 export type { HistoryScope, ScopeHistoryRow, NodeScopeHistory, NodeScopeHistoryItem, NodeScopeHistoryQuery } from './types';
+
+export type { ClientTrafficHistory, ClientTrafficHistoryItem, ClientTrafficHistoryQuery } from './types';

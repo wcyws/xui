@@ -1,3 +1,4 @@
+import type { ClientTrafficHistory, ClientTrafficHistoryQuery } from './types';
 import type { NodeScopeHistory, NodeScopeHistoryQuery } from './types';
 import type { NodeResourceHistory, NodeResourceHistoryQuery } from './types';
 import type { NodeTrafficHistory, NodeTrafficHistoryQuery } from './types';
@@ -62,6 +63,7 @@ export interface TaskRecordObserver {
 }
 
 export interface ApiClient {
+ getClientTrafficHistory(query: ClientTrafficHistoryQuery): Promise<Result<ClientTrafficHistory>>;
  getNodeScopeHistory(id: string, query: NodeScopeHistoryQuery): Promise<Result<NodeScopeHistory>>;
  getNodeResourceHistory(id: string, query: NodeResourceHistoryQuery): Promise<Result<NodeResourceHistory>>;
  getNodeTrafficHistory(id: string, query: NodeTrafficHistoryQuery): Promise<Result<NodeTrafficHistory>>;

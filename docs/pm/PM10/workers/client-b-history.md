@@ -139,4 +139,4 @@ PM **已在派工前**预选独立 Kestrel/Osprey、Client `8b100000-0000-4000-8
 
 当前Worker阶段证明原件在 `/work/xui/.local/client-b-history/worker/`：`go-store-retry.log`（真实后段history abort整tx回滚、原cause/零结果、真实F12缺policy后保已提交历史、重复/旧报/单方向0、manual/due顺序、同时间ID/固定上界/坏时间与SQL失败）；`go-migration.log`（旧全部schema/表行含BLOB保全、仅新2017、无回填及重开零迁移）；`go-reader-http.log`（独立cursor/范围绑定、安全精确投影/原cause、默认200/非法400/typed nil503）；`go-app-retry.log`（同库真实F11→新GET/composition、精确跨Node与原时间、500显式恢复/重建及迁移直接回归）。最初旧migration版本/数量断言失败留`go-store.log`/`go-app.log`，仅同步获准期待后通过。
 
-正常页面、参数化双Node材料及首次集成仍在本Worker推进；以上公共seam证据不冒实际SSH/浏览器或完整产品验收。固定Reference 25文件blob已自核，`reference-files.json`保原件；采用/拒绝边界按上文，未复制外部实现。
+正常Statistics已独立挂载ClientTrafficHistory，REST真实方法/安全精确DTO、BigInt双向小计/完整性边界、后页ID发现与选择/续读失败恢复/来源ABA及范围重读卸载隔离已由`web-client.log`定向证明；同一组件证明Node列表pending/失败/空不挡B查询。原整页基本回归`web-statistics.log`与TypeScript/正常嵌入build `production-build.log`通过。参数化双Node生产材料及首次真实集成仍在本Worker推进；这些公共seam/组件证据不冒实际SSH/浏览器或完整产品验收。固定Reference 25文件blob已自核，`reference-files.json`保原件；采用/拒绝边界按上文，未复制外部实现。
