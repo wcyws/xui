@@ -4,13 +4,13 @@
 
 Integrating PM09-2056 直属 SUPERVISOR；唯一正式 Worker `WORKER-PM09-2056` 直属 PM09-2056。同一 Issue #2056、tracking #805/#1403、分支 `codex/pm09-node-health-probe-2056` 与一个产品 PR。基线 `5bb2a05c8784c7a921fd5f8021fc9c8888c11a2e`；研究基线 cae239c1 仅作证据来源，产品代码未变。旧 PM09-2011 已结束，不恢复。
 
-用户已决：每个需要监测的入口分别显式选择一个现有用户连接，正常计量，每连接 10 分钟，入口错开；不能自动挑用户、新身份或豁免。管理 ready 可以采用 A 管理健康；代理失败必须独立可见。既有节点卡/即时探测是实现缺口，不以修 spec 推迟。最终必须交管理 writer、逐入口真实请求、持久结果、正常 Dashboard 纯读刷新、手动真实 Task、正常 Docker/Linux 客户端依赖与最小可复跑材料。仅 A 或 PR Ready 不完成目标。
+本Role用户要求与提醒摘要：每个需要监测的入口分别显式选择一个现有用户连接，正常计量，每连接 10 分钟，入口错开；不能自动挑用户、新身份或豁免。管理 ready 可以采用 A 管理健康；代理失败必须独立可见。既有节点卡/即时探测是实现缺口，不以修 spec 推迟。最终必须交管理 writer、逐入口真实请求、持久结果、正常 Dashboard 纯读刷新、手动真实 Task、正常 Docker/Linux 客户端依赖与最小可复跑材料。仅 A 或 PR Ready 不完成目标。 来源：[用户原文](../../../archive/2026-10-16_USER_NODE_HEALTH_PROBE.md)、[PRODUCT行为](../../../core/PRODUCT.md#dashboard-persisted-snapshot-readiness)及[规则纠正](https://github.com/wcyws/xui/issues/1403#issuecomment-6208047351)。执行直接对照完整适用spec，不等出现缺口才补读；摘要及冻结不能覆盖正文。
 
 正式 Worker assigned `/work/xui/.worktrees/worker-pm09-node-health-probe-2056`，detached 于包含本文件的 PM 冻结提交，返回小步提交供 PM 集成，不另建产品分支/Issue/PR。初始 `gpt-6-astra/medium`：跨 Node/Controller/客户端进程/发行/Web 的同一闭环需要同时保持来源与生命周期，取允许上限；root 自有 HOME/CODEX_HOME、never/full。PM 同配置。消息箱 `/work/xui/.local/role-mailbox/state.sqlite3`，工具 `/work/xui/tools/role-mailbox/role-mailbox`。
 
 ## 启动与适用合同
 
-唯一启动 `docs/README.md` → USER_REQUIREMENTS → DELIVERY 完整启动范围 → 本任务；完整读 PRODUCT 的产品定义/运行交付/P0/身份/保存应用/两层流量与清零/Core/Agent/Task及Dashboard/不可违反边界；ARCHITECTURE 总体、依赖方向、配置导出与 telemetry 段。PM09 README 当前 readiness、polling、parser、snapshot 合同，PM15 `workers/static-links.md` 的入口/source/限制/错误与 `xray-client-json.md` 的 wire/native/信任章节。WORKFLOW 连接、通信与收口；GITHUB。文档版本必须包含 5bb2a05，首次 status 明确实得 commit。
+唯一启动 `docs/README.md` → USER_REQUIREMENTS → DELIVERY 完整启动范围 → 本任务；完整读 PRODUCT 的产品定义/运行交付/P0/身份/保存应用/两层流量与清零/Core/Agent/Task及Dashboard/不可违反边界；ARCHITECTURE 总体、依赖方向、配置导出与 telemetry 段。PM09 README 当前 readiness、polling、parser、snapshot 合同，PM15 `workers/static-links.md` 的入口/source/限制/错误与 `xray-client-json.md` 的 wire/native/信任章节。WORKFLOW 连接、通信与收口；GITHUB。文档版本必须包含 7839373d49fa5093e9cf9efe8b0e7ac1c18b3b06（承接5bb2a05），取版回执明确实际集成commit；未变的已读合同复用。
 
 原 assignment `/work/xui/.local/pm09-node-health-probe-20261016/assignment.md` 为完整授权。研究只取 `/work/xui/.local/supervisor-dashboard-readiness-20261015/root-probe-scope-20261016/{findings.md,delivery.json,acceptance.md}`；单 Node 样本和 30 秒代理建议已被最新裁决覆盖，其大矩阵不是 DoD。ReadAppliedExportSource 只有 draft GetTx 在事务内，随后 GetRevision 独立读取，不宣称共享事务。
 
@@ -103,6 +103,6 @@ PM实读 Xray `5ca6f4b7d4dc20a881d4330e498892697627ec0c` 的 `app/observatory/ob
 
 Worker交正常构建产物的运行命令/脚本、受限profile入口、真实HTTP/UI/SQLite与外部VM证据；首个生产集成结果report checkpoint，继续完整目标。小步提交，不堆未验证大提交。测试只证明本能力：健康独立段与可信writer，双入口分别成功/失败/恢复，官方客户端真实HTTPS、管理仍健康但端口/协议失败，10分钟调度/12分钟过期/无选择，纯读刷新不执行，真实手动Task，同DB/key重开。重点public seam和真实migrated SQLite；调度时钟可在测试注入，正常产品不得短周期覆盖。无需重验全部旧Push/配额/导出矩阵。
 
-PM亲自读diff和原provider/consumer，使用不同明确输入亲跑正常嵌入SPA/HTTP→真实VM双入口→结果→同库重开；检查正常Docker/Linux依赖，亲验失败归因和管理/代理独立，不能只读Worker PASS。Worker交回后PM完成current/catalog/用户原文归档索引，同一产品PR，独立验收/返修/merge/Worker close/资源收口；整个目标完成才PM delivered。新业务选择/删除业务代码沿Worker→PM→Supervisor，普通工程不等待审批。
+PM亲自对照完整适用spec、diff和原provider/consumer，使用不同明确输入亲跑正常嵌入SPA/HTTP→真实VM双入口→结果→同库重开；检查正常Docker/Linux依赖，亲验失败归因和管理/代理独立，不能只读Worker PASS。Worker交回后PM完成current/catalog/用户原文归档索引，同一产品PR，独立验收/返修/merge/Worker close/资源收口；整个目标完成才PM delivered。新业务选择/删除业务代码沿Worker→PM→Supervisor，普通工程不等待审批。
 
 获准未完成债：无本能力债；完整Dashboard资源/流量、events/history等原catalog未交范围仍由各原owner承担。
