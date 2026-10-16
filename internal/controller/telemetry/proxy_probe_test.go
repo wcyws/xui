@@ -2,10 +2,13 @@ package telemetry_test
 
 import (
 	"context"
+	"fmt"
 	"github.com/wcyws/xui/internal/controller/dashboard"
 	core "github.com/wcyws/xui/internal/controller/store/core"
 	snapshots "github.com/wcyws/xui/internal/controller/store/snapshots"
 	"github.com/wcyws/xui/internal/controller/telemetry"
+	"net"
+	"os"
 	"testing"
 	"time"
 )
@@ -108,5 +111,44 @@ func TestProxyProbeRestartSpacingCancellation(t *testing.T) {
 	got, err := repo.ListProbeSelections(context.Background(), "probe-node")
 	if err != nil || got[1].AttemptAt != nil {
 		t.Fatal("restart claimed second ingress before five seconds", got, err)
+	}
+}
+
+func TestProxyProbeOfficialClientCancellation(t *testing.T) {
+	if _, err := os.Stat(telemetry.ProxyProbeBinary); err != nil {
+		t.Skip("requires packaged official Xray v26.7.28")
+	}
+	listener, err := net.Listen("tcp4", "127.0.0.1:0")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer listener.Close()
+	stop := make(chan struct{})
+	defer close(stop)
+	go func() {
+		conn, err := listener.Accept()
+		if err == nil {
+			defer conn.Close()
+			<-stop
+		}
+	}()
+	targetPort := listener.Addr().(*net.TCPAddr).Port
+	temp := t.TempDir()
+	t.Setenv("TMPDIR", temp)
+	ctx, cancel := context.WithTimeout(context.Background(), 150*time.Millisecond)
+	defer cancel()
+	start := time.Now()
+	result := telemetry.ExecuteProxyProbe(ctx, func(_ context.Context, _ telemetry.ProbeSelection, port int) (telemetry.ProbeInput, error) {
+		// The real child reaches a local SOCKS peer that deliberately holds the
+		// handshake until cancellation; no external target is contacted.
+		config := fmt.Sprintf(`{"inbounds":[{"listen":"127.0.0.1","port":%d,"protocol":"socks","settings":{"auth":"noauth"}}],"outbounds":[{"protocol":"socks","settings":{"servers":[{"address":"127.0.0.1","port":%d}]}}]}`, port, targetPort)
+		return telemetry.ProbeInput{Config: []byte(config)}, nil
+	}, telemetry.ProbeSelection{})
+	if result.State == "success" || ctx.Err() == nil || time.Since(start) > 2*time.Second {
+		t.Fatal(result, time.Since(start))
+	}
+	files, err := os.ReadDir(temp)
+	if err != nil || len(files) != 0 {
+		t.Fatal("sensitive client config not removed", files, err)
 	}
 }

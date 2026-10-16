@@ -1,3 +1,4 @@
+import type { NodeHealthCard, ProbeRecord, ProbeSelection } from './types';
 import type { NetworkTuningPreset, SystemUpgradeMode } from './types';
 import type { CleanupSelection, CleanupRequest, CleanupPlan } from './types';
 import type { ClientObservation, ClientCycle } from './types';
@@ -192,6 +193,10 @@ class MockApiClient implements ApiClient {
   /** Active subscriptions for a given task id. */
   private watchers = new Map<string, Set<TaskObserver>>();
 
+  getNodeHealthCards(): Promise<Result<NodeHealthCard[]>> { return unavailableApiClient.getNodeHealthCards(); }
+  getProbeSelections(nodeId: string): Promise<Result<ProbeRecord[]>> { return unavailableApiClient.getProbeSelections(nodeId); }
+  putProbeSelections(nodeId: string, selections: ProbeSelection[]): Promise<Result<ProbeRecord[]>> { return unavailableApiClient.putProbeSelections(nodeId, selections); }
+  probeNode(nodeId: string): Promise<Result<TaskRecord>> { return unavailableApiClient.probeNode(nodeId); }
   async getDashboardSummary(): Promise<Result<DashboardSummary>> {
     await delay(READ_LATENCY_MS);
     const summary: DashboardSummary = {

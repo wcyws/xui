@@ -1,3 +1,4 @@
+import type { NodeHealthCard, ProbeRecord, ProbeSelection } from './types';
 import type { NetworkTuningPreset, SystemUpgradeMode } from './types';
 import type { CleanupSelection, CleanupRequest, CleanupPlan } from './types';
 import type { ClientObservation, ClientCycle } from './types';
@@ -73,6 +74,10 @@ class UnavailableApiClient implements ApiClient {
   async patchClientTrafficPolicy(_id: string, _patch: ClientTrafficPatch): Promise<Result<ClientTrafficSave>> { return unavailable(); }
 
 
+  getNodeHealthCards(): Promise<Result<NodeHealthCard[]>> { return unavailable(); }
+  getProbeSelections(_nodeId: string): Promise<Result<ProbeRecord[]>> { return unavailable(); }
+  putProbeSelections(_nodeId: string, _selections: ProbeSelection[]): Promise<Result<ProbeRecord[]>> { return unavailable(); }
+  probeNode(_nodeId: string): Promise<Result<TaskRecord>> { return unavailable(); }
   getDashboardSummary(): Promise<Result<DashboardSummary>> {
     return unavailable();
   }
