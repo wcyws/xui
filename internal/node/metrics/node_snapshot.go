@@ -15,6 +15,7 @@ import (
 // NodeSnapshotCollectors contains the five existing Node-local snapshot
 // collectors composed by BuildNodeSnapshot.
 type NodeSnapshotCollectors struct {
+	XrayOnline          func(context.Context) (XrayOnline, error)
 	ManagementHealth    func(context.Context) (ManagementHealth, error)
 	System              func() SystemMetrics
 	Xray                func(context.Context) XrayMetrics
@@ -36,6 +37,7 @@ type SnapshotSection[T any] struct {
 // NodeSnapshot is the typed composition of the five independent Node-local
 // observations. It does not add identity, readiness, or a shared timestamp.
 type NodeSnapshot struct {
+	XrayOnline          *SnapshotSection[XrayOnline]
 	ManagementHealth    *SnapshotSection[ManagementHealth]
 	System              SnapshotSection[SystemMetrics]
 	Xray                SnapshotSection[XrayMetrics]
@@ -85,6 +87,11 @@ func BuildNodeSnapshot(ctx context.Context, collectors NodeSnapshotCollectors) N
 		startedAt = time.Now()
 		value, err := collectors.ManagementHealth(ctx)
 		snapshot.ManagementHealth = &SnapshotSection[ManagementHealth]{Value: value, Err: err, Duration: time.Since(startedAt)}
+	}
+	if collectors.XrayOnline != nil {
+		startedAt = time.Now()
+		value, err := collectors.XrayOnline(ctx)
+		snapshot.XrayOnline = &SnapshotSection[XrayOnline]{Value: value, Err: err, Duration: time.Since(startedAt)}
 	}
 	return snapshot
 }

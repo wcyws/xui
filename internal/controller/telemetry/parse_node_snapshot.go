@@ -34,6 +34,7 @@ type NodeObservationSection[T any] struct {
 // snapshot response. RequestID is association data from the response; Raw
 // does not claim that the response matched the request that produced it.
 type NodeObservation struct {
+	XrayOnline       *NodeObservationSection[metrics.XrayOnline]
 	ManagementHealth *NodeObservationSection[metrics.ManagementHealth]
 	SchemaVersion    string
 	RequestID        string
@@ -184,6 +185,19 @@ func parseSnapshotData(raw json.RawMessage) (NodeObservation, string, error) {
 			section = NodeObservationSection[metrics.ManagementHealth]{Error: &code}
 		}
 		observation.ManagementHealth = &section
+	}
+	if _, present := fields["xray_online"]; present {
+		section, sectionErr := decodeObservationSection[metrics.XrayOnline](fields, "xray_online")
+		if sectionErr == nil && section.Error == nil {
+			var extension map[string]json.RawMessage
+			_ = json.Unmarshal(fields["xray_online"], &extension)
+			section.Value, sectionErr = metrics.ParseXrayOnline(extension["value"])
+		}
+		if sectionErr != nil {
+			code := "xray_online.invalid"
+			section = NodeObservationSection[metrics.XrayOnline]{Error: &code}
+		}
+		observation.XrayOnline = &section
 	}
 	return observation, schemaVersion, nil
 }

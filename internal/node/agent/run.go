@@ -88,6 +88,7 @@ func RunAgent(ctx context.Context, cfg AgentConfig) error {
 	owner.eligibility = eligibility
 	owner.db = db
 	snapshot := metrics.NewNodeSnapshotService(metrics.NodeSnapshotCollectors{
+		XrayOnline:          owner.CollectXrayOnline,
 		ManagementHealth:    metrics.ManagementHealthCollector(nodeID, health.AgentHealth),
 		RuntimeConfirmation: owner.CollectRuntimeConfirmation,
 		NodeACycle:          owner.CollectNodeACycle,

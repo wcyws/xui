@@ -75,6 +75,17 @@ export function NodeResources({ nodeId, refreshKey }: { nodeId: string; refreshK
         </dl></details>
       </Section>
     </>}
+    {observation && <section aria-label="最近采集在线 Client 身份">
+      <h5>最近采集在线 Client 身份</h5>
+      <p>Core 跟踪的身份观察；非自然人数、设备、IP 或连接数，不保证现在在线或代理业务成功。</p>
+      {!observation.xray_online ? <p>未取得（旧记录缺少在线观察段）</p> : observation.xray_online.error !== null || observation.xray_online.value === null ? <p>未取得（{observation.xray_online.error ?? 'unavailable'}）</p> : <>
+        <p>身份数：{observation.xray_online.value.client_ids.length}</p>
+        {observation.xray_online.value.client_ids.length === 0 ? <p>ClientID：[]（本次成功采集为空）</p> : <ul aria-label="在线 ClientID">{observation.xray_online.value.client_ids.map(id => <li key={id}>{id}</li>)}</ul>}
+        <p>Node 观察时间：<time>{observation.xray_online.value.observed_at}</time></p>
+        <p>来源：{observation.xray_online.value.source} · revision：{observation.xray_online.value.revision_id} · {observation.xray_online.value.core_type} {observation.xray_online.value.core_version}</p>
+      </>}
+      <p>中心接收时间：<time>{observation.received_at}</time> · 本次中心读取时间：<time>{detail?.read_at}</time></p>
+    </section>}
     <NodeTrafficQuota nodeId={nodeId} refreshKey={refreshKey} detail={detail} detailError={shown?.error} onReread={() => reread(v => v + 1)} />
   </section>;
 }

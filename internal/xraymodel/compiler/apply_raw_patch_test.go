@@ -164,6 +164,7 @@ func TestApplyRawPatchChecksEffectiveUsersAndActualLevels(t *testing.T) {
 	levels["7"] = map[string]any{
 		"statsUserUplink":   true,
 		"statsUserDownlink": true,
+		"statsUserOnline":   true,
 	}
 
 	got, err := compiler.ApplyRawPatch(config, map[string]any{
@@ -178,6 +179,11 @@ func TestApplyRawPatchChecksEffectiveUsersAndActualLevels(t *testing.T) {
 		t.Fatalf("effective client level = %#v, want 7", finalClient["level"])
 	}
 
+	delete(levels["7"].(map[string]any), "statsUserOnline")
+	got, err = compiler.ApplyRawPatch(config, map[string]any{"inbounds": root["inbounds"], "policy": root["policy"]})
+	if got != nil || err == nil || !strings.Contains(err.Error(), "/policy/levels/7/statsUserOnline") {
+		t.Fatalf("actual user level lost online capability: %v %v", got, err)
+	}
 	root = cloneApplyRawPatchJSON(t, config.JSON).(map[string]any)
 	inbounds = root["inbounds"].([]any)
 	settings = inbounds[1].(map[string]any)["settings"].(map[string]any)
@@ -426,4 +432,13 @@ func mustBuildFreedomOutbound(t *testing.T, resolved outbound.ResolvedOutbound) 
 		t.Fatalf("BuildFreedomOutboundIR() error = %v", err)
 	}
 	return compiled
+}
+
+func TestApplyRawPatchProtectsOnlineCapability(t *testing.T) {
+	for _, value := range []any{false, nil} {
+		got, err := compiler.ApplyRawPatch(applyRawPatchTestConfig(t), map[string]any{"policy": map[string]any{"levels": map[string]any{"0": map[string]any{"statsUserOnline": value}}}})
+		if got != nil || err == nil || !strings.Contains(err.Error(), "/policy/levels/0/statsUserOnline") {
+			t.Fatalf("online conflict: %v %v", got, err)
+		}
+	}
 }

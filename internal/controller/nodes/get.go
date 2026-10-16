@@ -170,9 +170,20 @@ type ObservedNodeACycle struct {
 	ObservedAt      time.Time           `json:"observed_at"`
 }
 
+type ObservedXrayOnline struct {
+	NodeID      string    `json:"node_id"`
+	Source      string    `json:"source"`
+	RevisionID  string    `json:"revision_id"`
+	CoreType    string    `json:"core_type"`
+	CoreVersion string    `json:"core_version"`
+	ObservedAt  time.Time `json:"observed_at"`
+	ClientIDs   []string  `json:"client_ids"`
+}
+
 // SavedObservationView is an explicit allowlist, independent of internal raw
 // material, current readiness and currently applied configuration.
 type SavedObservationView struct {
+	XrayOnline          *ObservationSection[*ObservedXrayOnline]   `json:"xray_online"`
 	NodeID              string                                     `json:"node_id"`
 	ReceivedAt          time.Time                                  `json:"received_at"`
 	SchemaVersion       string                                     `json:"schema_version"`

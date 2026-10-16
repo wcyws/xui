@@ -1,5 +1,13 @@
 # PM09 — Telemetry, Events & Dashboard Read Models
 
+## 当前任务：Dashboard 最近在线 Client 身份观察 #2075
+
+Integrating `PM09-2075` 直属 `SUPERVISOR`；唯一 [#2075](https://github.com/wcyws/xui/issues/2075)，领域 [#805](https://github.com/wcyws/xui/issues/805)、持续 [#1403](https://github.com/wcyws/xui/issues/1403)。[唯一合同](workers/node-online-observation.md)冻结新Compiler online能力、同Agent owner只读当前代/身份来源→独立snapshot段→原默认30秒poll/raw/latest→现Node详情GET→Dashboard同份GET。永久owner不变，无新endpoint/schema/账本/调度。
+
+本Role要求与提醒：显示每Node“最近采集在线 Client 身份”的原ClientID去重列表/数量及观察/接收/读取时间，不称自然人数、连接数或当前在线；只有实际启用/同代/映射已核且成功空才0。旧配置/缺段/失败独立unavailable；读取不恢复/采集/改window或blocked，不以RuntimeConfirmation/配额成功作为在线定义，不改旧全局流量gate，不自动Push或重写旧revision。完整授权/Reference/精确路径、派工前独立输入hash、真实VLESS/HY2关键路径和剩余owner均在唯一合同。
+
+PM root自有 `gpt-6.1-sol/max`、never/full、指定clean `a07c98ea`已核；唯一产品分支 `codex/pm09-node-online-observation-2075`。仅分配一个正式Worker，current默认 `gpt-6.1-sol/high`：产品/来源已冻结，按合同先证明最不确定Agent seam。Worker负责代码和参数化正常嵌入SPA/真实流量证明材料；PM负责审材料与本人不同预选新DB-key亲验、同PR current/catalog、合并及Worker验收归档/资源收口，全部完成才delivered。动态启动、checkpoint与生命周期取原Issue/消息箱和本题local；准备不代表实现或交付。已accepted成果不恢复，禁止辅助agent。
+
 ## 中央 Client B 正入账范围 consumer #2071
 
 [唯一合同](../PM10/workers/client-b-history.md)由 integrating PM10-2071 完整实现并独立亲验，永久 owner 保持。原 F11 在同一个 SQLite 事务保存真实正新增/水位/usage和原Node/Client/source/来源时间/中央接收时间；PM10新历史provider → 本域 C28-F03 ClientTrafficHistoryReader → C02-F01附属 bodyless/no-store `GET /api/v1/traffic/client-history` → 正常 Statistics 独立 B 面板。C28-F03 仅安全投影，不读当前Client/Node/Binding/readiness，不从Node raw/lifetime差分，不建立第二资格账本。
@@ -350,13 +358,13 @@ N05-F07 已交付；N10-F04 `NewTrafficSnapshotCollector(provider).CollectTraffi
 
 ## N10-F06 单次节点快照组合
 
-`BuildNodeSnapshot(ctx, NodeSnapshotCollectors) NodeSnapshot` 同步调用已绑定的 System/Xray/RunningConfig/Traffic/Certificates 五来源各一次。五个 `SnapshotSection[T]` 保留原 `Value`、独立 `Duration` 与 `Err`；F03/F04/F05 原值与 exact error 同时保留，失败不短路。F01/F02 没有返回 error，外层 Err=nil，但内部 Unavailable 原样保留，不能据此判定完整成功或 ready。PM10/PM12 DTO、切片、指针和原 cause 不转换；正常空与真实失败保持区别。
+`BuildNodeSnapshot(ctx, NodeSnapshotCollectors) NodeSnapshot` 同步调用已绑定的 System/Xray/RunningConfig/Traffic/Certificates 五来源各一次，保原Value/独立Duration/Err、内部Unavailable与合法空；失败不短路其他独立段，nil外层Err不表示完整成功或ready。已绑定的ManagementHealth、RuntimeConfirmation、NodeACycle及[XrayOnline #2075](workers/node-online-observation.md)各自组合为可缺独立段；只有online段表达固定Core同代/能力/身份映射后的最近ClientID集合，不推广为整份snapshot统一观察时间。来源DTO与原cause不转换，不以在线段失败否定原计量/进程/健康。
 
 真实生产 Node SQLite/Meta node.id→运行配置 service/collector、CounterRepo→累计出口/collector，与本机系统/Core 和真实本地证书安装→F07→证书collector，已经由三个定向用例及 PM 独立运行证明组合调用。包含原持久证书结果/时间、旧四scope累计及不同逐行时间、只读、缺 PEM、具体 SQLite cause、独立成功和一次调用/耗时证据。此 Go DTO 没有 wire/error 编码或新身份/统一时间；未改 Controller `node_id/state/observed_at` readiness，不宣称原子观察、完整遥测/Agent/ACME/Core-loaded 或真实 systemd 部署。Reference、固定提交、命令及生命周期见 [task](workers/n10-f06-build-node-snapshot.md)。
 
 ## N10-F07 结构化快照服务出口
 
-`NewNodeSnapshotService(collectors NodeSnapshotCollectors)` 只绑定 caller 提供的五个非nil真实 collector；`GetNodeSnapshot(ctx) NodeSnapshot` 每次直接调用一次 F06，原样传递本次 context，重新观察。constructor 不采样，service 不拥有 DB/provider 生命周期。返回同一五段 Go DTO/Duration/Err，保留 F01/F02 内部 Unavailable、F03-F05 原值与 error、正常空及独立成功；不推导 ready、统一时间或原子性。
+`NewNodeSnapshotService(collectors NodeSnapshotCollectors)` 只绑定caller提供的五源及可缺扩展collector，constructor不采样、不拥有DB/provider生命周期；`GetNodeSnapshot(ctx)` 每次原样调用F06一次，保同context与各段Value/Duration/Err。包括[XrayOnline #2075](workers/node-online-observation.md)在内的可缺段每次重新观察，缺源/错误和可信成功空分开；原五源/health/confirmation/cycle含义保持，无cache、统一时间或ready推断。
 
 同一 service 的真实空→填充→缺 PEM→SQLite cause 与最小 context/once/identity 用例已独立验证。来源为本机 OS/Core 真实观察或 Unavailable、同库 Node migration/Meta node.id/运行配置/CounterRepo，以及实际本地安装→PM12 F07→证书 collector；旧累计/解绑行、逐行时间、原证书安装结果保留，query_only 与 readback 证明只读。仅本机结构化 Go 服务，不含 JSON/error codec、stdout、IPC/SSH/polling/生产 Agent、CA/full ACME/Core-loaded 或实际 systemd 部署。实现、Reference、固定证据与生命周期见 [task](workers/n10-f07-get-node-snapshot.md)。
 
@@ -365,13 +373,13 @@ N05-F07 已交付；N10-F04 `NewTrafficSnapshotCollector(provider).CollectTraffi
 
 `telemetry.NewSnapshotHandler(NodeSnapshotProvider) command.Handler` 绑定真实 `*metrics.NodeSnapshotService`，一次请求调用一次 `GetNodeSnapshot(ctx)`。命令 `snapshot` 使用既有 `command.xui/v1` 信封，示例 `{"schema_version":"command.xui/v1","request_id":"snapshot-1","command":"snapshot","payload":{}}`；无业务参数。PM01 #1433 已在生产 `xnode-agent` 中绑定真实五源并注册该 handler；信封/版本/分帧仍由 PM01 common 处理，其他命令与调度另片。
 
-实际 `data.schema_version="snapshot.xui/v1"` 由本次 #1390/#1391 增补，区别于request的 `command.xui/v1`，不追记为旧#1386提供。JSON 五段 `system/xray/running_config/traffic/certificates` 各含 `value`、`duration_ns`（int64 纳秒）、`error`（null 或原 Error() 文本）。Value 使用原 DTO/JSON 字段和单位，不复制 PM10/PM12 来源真相。F01/F02 的内部 Unavailable 保留；正常空与实际错误区分，段错误和其他成功数据一起传输。handler 只在请求解码或 JSON 编码失败时返回 error；正常输出的 command `ok=true` 不代表节点 ready。Current PEM 与持久 LastResult.Time、旧累计/解绑 client/逐行 UpdatedAt 原样保留，多源与 DB/文件非原子，无90秒过滤或完整 NodeDTO 覆写三字段 readiness。
+实际 `data.schema_version="snapshot.xui/v1"` 由本次 #1390/#1391 增补，区别于request的 `command.xui/v1`，不追记为旧#1386提供。JSON 五段 `system/xray/running_config/traffic/certificates` 各含 `value`、`duration_ns`（int64 纳秒）、`error`（null 或原 Error() 文本）。可缺 `xray_online` 沿同一形态独立编码，成功保Node/source/revision/Core/version/observed_at/原ClientID去重集合，失败仅安全原因码而内部cause保持；不输出IP/boot/file/endpoint/credential。Value 使用原 DTO/JSON 字段和单位，不复制 PM10/PM12 来源真相。F01/F02 的内部 Unavailable 保留；正常空与实际错误区分，段错误和其他成功数据一起传输。handler 只在请求解码或 JSON 编码失败时返回 error；正常输出的 command `ok=true` 不代表节点 ready。Current PEM 与持久 LastResult.Time、旧累计/解绑 client/逐行 UpdatedAt 原样保留，多源与 DB/文件非原子，无90秒过滤或完整 NodeDTO 覆写三字段 readiness。
 
 冻结合同、实际实现/验收与固定生命周期由 [本片 task](workers/n02-f08-handle-snapshot.md) 和 #805/#1386 保存。真实生产 SQLite/本地证书安装→F07→handler→registry/net.Pipe 已独立验证正常空、原数据/持久时间、真实文件和 SQLite cause 及独立成功；4 PASS、0 SKIP。CLI已由PM01 #1389交付，C22-F03纯解析及F04成功traffic入账见下节；`snapshot` 生产注册/Agent入口由 PM01 #1433 接通。其余命令与 Agent 周期仍独立；#1447 可调用 Controller 定时调度已由 PM00 #1456 接入正式命令的已持久贡献轮询。本次单节点 SSH→中心 traffic 入账见下方 C22-F02。
 
 ## C22-F03 版本化纯解析
 
-`ParseNodeSnapshot(raw []byte) (NodeObservation, error)` 在Linux直接引用现metrics、stateslots、PM10 traffic与PM12 cert类型。输入实际完整CommandResponse raw，核type/显式ok/request_id、实际data版本及五段必要字段。缺/未知版本或不完整数据报错；失败信封保留现CommandError code/message/context及raw/request_id，不构造观察。五段Value/int64 DurationNS/nullable Error保内部Unavailable、合法空、部分失败与独立成功；无default/fallback、采集、状态写入或Go cause重建。
+`ParseNodeSnapshot(raw []byte) (NodeObservation, error)` 在Linux直接引用现metrics、stateslots、PM10 traffic与PM12 cert类型。输入实际完整CommandResponse raw，核type/显式ok/request_id、实际data版本及五段必要字段。缺/未知版本或不完整数据报错；失败信封保留现CommandError code/message/context及raw/request_id，不构造观察。五段Value/int64 DurationNS/nullable Error保内部Unavailable、合法空、部分失败与独立成功；可缺 `xray_online` 沿[#2075](workers/node-online-observation.md)独立解析，缺段/畸形只使在线不可消费，完整raw与原必要五段校验保持。成功online NodeID在原完整保存/读取共用guard核真实目标；安全投影不给任意cause/内部来源。无default/fallback、采集、状态写入或Go cause重建。
 
 同 Function 的 [#1978附属 ReadNodeObservation](../PM15/workers/static-links.md)已在薄 adapter 执行原 Node.Get/共享 SSH Run，一次固定 `xnode snapshot --json`、nil stdin，先处理 transport/exit 再一次未改 parser。internal 保同条 raw/read_at，核可用 Traffic/RuntimeConfirmation 的 NodeID；原 RunningConfig 持久行无 NodeID，不能替代独立 runtime confirmation；导出仅安全关联原 revision/core/observed_at/A-B/所选入站组决定。缺段、失效窗口或离线为 unknown，不合成 request_id 关联、ready/applied/执行；不 Poll/F11/F12/写中心 snapshot/Task/同步。原 parser 五段与隔离规则不改，PM独立原Push/实际确认与只读trace证明取唯一任务。
 

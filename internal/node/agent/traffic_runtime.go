@@ -51,6 +51,8 @@ type trafficRuntime struct {
 	eligibilityCalls  chan eligibilityCall
 	nodeQuotaCalls    chan nodeQuotaCall
 	nodeResetCalls    chan nodeResetCall
+	onlineCalls       chan onlineCall
+	onlineGeneration  *onlineGeneration
 	confirmationCalls chan confirmationCall
 	done              chan struct{}
 }
@@ -75,7 +77,7 @@ type trafficCycleResult struct {
 
 func newTrafficRuntime(nodeID string, cfg AgentConfig, input deploy.MatchedBundleFailureOutcomeInput, runtime *xray.RuntimeStatusProvider, counter *counters.CounterRepo) *trafficRuntime {
 	return &trafficRuntime{nodeID: nodeID, cfg: cfg, input: input, runtime: runtime,
-		apply: deploy.NewApplyService(input, runtime), counter: counter, calls: make(chan trafficApplyCall), done: make(chan struct{}), eligibilityCalls: make(chan eligibilityCall), nodeQuotaCalls: make(chan nodeQuotaCall), confirmationCalls: make(chan confirmationCall), nodeResetCalls: make(chan nodeResetCall), nodeCycleCalls: make(chan nodeCycleCall)}
+		apply: deploy.NewApplyService(input, runtime), counter: counter, calls: make(chan trafficApplyCall), done: make(chan struct{}), eligibilityCalls: make(chan eligibilityCall), nodeQuotaCalls: make(chan nodeQuotaCall), onlineCalls: make(chan onlineCall), confirmationCalls: make(chan confirmationCall), nodeResetCalls: make(chan nodeResetCall), nodeCycleCalls: make(chan nodeCycleCall)}
 }
 
 func (o *trafficRuntime) Apply(ctx context.Context, path string) (deploy.MatchedBundleApplyResult, error) {
@@ -126,6 +128,11 @@ func (o *trafficRuntime) run(ctx context.Context) {
 		}
 	}
 	for {
+		// Existing mutation results may advance the installed generation/file.
+		// Keep this evidence independent of confirmation and quota success.
+		if window != nil && window.receipt.CoreBootID != "" {
+			o.onlineGeneration = &onlineGeneration{source: window.source, boot: window.receipt.CoreBootID, file: append([]byte(nil), window.file...)}
+		}
 		if ctx.Err() != nil {
 			return
 		}
@@ -145,6 +152,13 @@ func (o *trafficRuntime) run(ctx context.Context) {
 				cancel()
 			}
 			result, err := o.apply.Apply(callCtx, call.path)
+			// Capture the real installation even if a later quota/report stage failed.
+			if source, _, pairErr := o.pairedSource(ctx); pairErr == nil {
+				o.rememberOnlineInstall(ctx, source, result.Outcome.RunningRecord.SourceRetention.PolicyCommit.Matched.Install)
+				if r := result.Outcome.Recovery; r != nil {
+					o.rememberOnlineInstall(ctx, source, r.Install)
+				}
+			}
 			stop()
 			cancel()
 			if err == nil {
@@ -216,6 +230,16 @@ func (o *trafficRuntime) run(ctx context.Context) {
 			stop()
 			cancel()
 			call.result <- nodeResetCallResult{result: result, err: err}
+		case call := <-o.onlineCalls:
+			callCtx, cancel := context.WithCancel(ctx)
+			stop := context.AfterFunc(call.ctx, cancel)
+			if call.ctx.Err() != nil {
+				cancel()
+			}
+			value, err := o.observeOnline(callCtx)
+			stop()
+			cancel()
+			call.result <- onlineResult{value: value, err: err}
 		case call := <-o.confirmationCalls:
 			if ctx.Err() != nil {
 				call.result <- confirmationResult{value: o.confirmationUnknown("no_live_window"), err: confirmationError("owner_stopped", ctx.Err())}
@@ -295,11 +319,13 @@ func (o *trafficRuntime) pairedSource(ctx context.Context) (deploy.CurrentBundle
 
 func (o *trafficRuntime) rebuild(ctx context.Context, source deploy.CurrentBundleConfig, policy cyclePolicy) (deploy.ConfirmedConfigRecoveryResult, error) {
 	enforce := o.input.RunningRecord.SourceRetention.PolicyCommit.Enforcement
-	return deploy.RestoreConfirmedConfig(ctx, deploy.ConfirmedConfigRecoveryInput{
+	result, err := deploy.RestoreConfirmedConfig(ctx, deploy.ConfirmedConfigRecoveryInput{
 		StateDBPath: o.cfg.StateDBPath, Running: o.input.RunningRecord.Running, Core: source.Core, NodeID: o.nodeID,
 		PolicyReader: policy, Counter: enforce.Install.Counter, Now: time.Now(), Runtime: o.runtime,
 		EnforcementRuntime: o.runtime, Reports: enforce.Reports, APIAddress: o.cfg.Core.APIAddress,
 	})
+	o.rememberOnlineInstall(ctx, source, result.Install)
+	return result, err
 }
 
 func recoveryWindow(source deploy.CurrentBundleConfig, recovery deploy.ConfirmedConfigRecoveryResult) *trafficWindow {

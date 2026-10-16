@@ -161,6 +161,14 @@ function isSavedObservation(value: unknown, id: string): value is SavedObservati
     if (!['next_reset_at','last_reset_at','last_committed_at'].every(k => v[k] === null || isTimestamp(v[k])) || !(v.plan_id === null || typeof v.plan_id === 'string') || !(v.execution === null || ['pending','complete','partial','unavailable'].includes(String(v.execution))) || !(v.failure_phase === null || typeof v.failure_phase === 'string')) return false;
    }
   }
+  if (value.xray_online !== undefined && value.xray_online !== null) {
+    const c = value.xray_online;
+    if (!section(c) || !isObject(c)) return false;
+    if (c.error === null) {
+      const v = c.value;
+      if (!isObject(v) || v.node_id !== id || v.source !== 'xray.stats.GetAllOnlineUsers' || v.core_type !== 'xray' || v.core_version !== '26.7.28' || !isNonEmptyString(v.revision_id) || !isTimestamp(v.observed_at) || !Array.isArray(v.client_ids) || !v.client_ids.every(isNonEmptyString) || new Set(v.client_ids).size !== v.client_ids.length) return false;
+    } else if (!['source_unavailable','not_enabled','unsupported','generation_changed','read_failed','identity_unknown','invalid'].some(reason => c.error === `xray_online.${reason}`) || c.value !== null) return false;
+  }
   const traffic = (value.traffic as JsonObject).value;
   if (!isObject(traffic)) return false;
   const exact = (v: unknown) => typeof v === 'string' && /^-?\d+$/.test(v);

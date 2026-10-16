@@ -555,7 +555,7 @@ func validateRawPatchPolicyStats(final map[string]any, userLevels map[uint32]str
 		if !ok {
 			return rawPatchError("/policy/levels/"+strconv.FormatUint(uint64(level), 10), "required user statistics level is missing", nil)
 		}
-		for _, field := range []string{"statsUserUplink", "statsUserDownlink"} {
+		for _, field := range []string{"statsUserUplink", "statsUserDownlink", "statsUserOnline"} {
 			if err := rawPatchRequiredTrue(levelObject, field, "/policy/levels/"+strconv.FormatUint(uint64(level), 10)); err != nil {
 				return err
 			}

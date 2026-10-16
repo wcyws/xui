@@ -34,5 +34,8 @@ func observationTargetMatches(target string, o NodeObservation) error {
 	if c := o.NodeACycle; c != nil && c.Error == nil && c.Value.NodeID != target {
 		return fmt.Errorf("complete observation Node A cycle target mismatch")
 	}
+	if c := o.XrayOnline; c != nil && c.Error == nil && c.Value.NodeID != target {
+		return fmt.Errorf("complete observation Xray online target mismatch")
+	}
 	return nil
 }

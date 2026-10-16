@@ -45,6 +45,7 @@ type snapshotSection[T any] struct {
 }
 
 type snapshotResponse struct {
+	XrayOnline          *snapshotSection[metrics.XrayOnline]                         `json:"xray_online,omitempty"`
 	ManagementHealth    *snapshotSection[metrics.ManagementHealth]                   `json:"management_health,omitempty"`
 	NodeACycle          *snapshotSection[trafficpolicy.NodeACycleObservation]        `json:"node_a_cycle,omitempty"`
 	RuntimeConfirmation *snapshotSection[metrics.RuntimeConfirmation]                `json:"runtime_confirmation,omitempty"`
@@ -101,7 +102,18 @@ func NewSnapshotHandler(provider NodeSnapshotProvider) command.Handler {
 			}
 			management = &section
 		}
+		var online *snapshotSection[metrics.XrayOnline]
+		if snapshot.XrayOnline != nil {
+			section := wireSnapshotSection(*snapshot.XrayOnline)
+			if snapshot.XrayOnline.Err != nil {
+				section.Value = metrics.XrayOnline{}
+				code := "xray_online." + metrics.XrayOnlineReason(snapshot.XrayOnline.Err)
+				section.Error = &code
+			}
+			online = &section
+		}
 		response, err := json.Marshal(snapshotResponse{
+			XrayOnline:          online,
 			ManagementHealth:    management,
 			NodeACycle:          cycle,
 			RuntimeConfirmation: confirmation,
