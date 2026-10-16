@@ -1,6 +1,14 @@
 # PM09 — Telemetry, Events & Dashboard Read Models
 
-## 当前任务：Dashboard 最近在线 Client 身份观察 #2075
+## 当前任务：Statistics 每 Node 在线 Client 身份接收历史 #2077
+
+Integrating `PM09-2077` 直属稳定 `SUPERVISOR`；唯一 [#2077](https://github.com/wcyws/xui/issues/2077)，领域 [#805](https://github.com/wcyws/xui/issues/805)、持续 [#1403](https://github.com/wcyws/xui/issues/1403)。[唯一合同](workers/node-online-history.md)冻结原完整raw历史→原resource-history新增xray_online→正常Statistics原资源面板，真实固定上界续页、每点原ClientID列表/身份数和观察/接收/读取三时间、成功空与缺错及同DB-key重开。沿#2075已交来源/安全投影和#2067历史读侧，不新建writer/schema/采集/endpoint；永久ownership保持。
+
+本Role要求/提醒：旧点不称现在在线、自然人数/IP/连接或持续在线时长；历史身份不按当前Binding裁剪，未知/失败不补零，只有可信成功空才0。完整适用spec、固定Reference、精确允许路径、正常运行材料及派工前独立输入/hash见唯一合同。PM root自有sol/max、never/full、assigned `/work/xui/.worktrees/pm09-node-online-history-2077`、唯一 `codex/pm09-node-online-history-2077`、clean基线5413250b及原生非空turn/列表已核；唯一正式 `WORKER-PM09-2077` 由PM分配detached树，初始current默认sol/high（已核清来源/合同的有界集成），启动实况取原Issue/消息箱。Worker单写代码/参数化材料，PM单写docs/catalog、审spec/材料/生产链并本人不同预选新DB-key亲验、同PR合并和Worker验收归档/资源收口，整个目标才delivered。
+
+VM10.1.2.22按Worker→PM→Supervisor串行，旧服务/八关键文件/挂载及指定资源保全，不用Docker/辅助agent，不恢复accepted或管理独立文档链。checkpoint纠偏非审批，未阻塞继续。当前root Supervisor是前任正常自动创建的继任，本周期及必要收口完成后由用户手动跨用户capi，不再自动创建下一Supervisor；现在不迁移/复制认证。跨Node身份去重、自然人数/精确连接/入口归属、F07专属traffic来源及calendar/reset/当前执行仍原owner后继。
+
+## 已交 Dashboard 最近在线 Client 身份观察 #2075
 
 Integrating `PM09-2075` 直属 `SUPERVISOR`；唯一 [#2075](https://github.com/wcyws/xui/issues/2075)，领域 [#805](https://github.com/wcyws/xui/issues/805)、持续 [#1403](https://github.com/wcyws/xui/issues/1403)。[唯一合同](workers/node-online-observation.md)冻结新Compiler online能力、同Agent owner只读当前代/身份来源→独立snapshot段→原默认30秒poll/raw/latest→现Node详情GET→Dashboard同份GET。永久owner不变，无新endpoint/schema/账本/调度。
 
