@@ -1,6 +1,6 @@
 # Dashboard 每 Node 最近采集在线 Client 身份 — #2075
 
-当前后继：[每 Node 在线身份接收历史 #2077](node-online-history.md)复用本题已交完整raw/原安全投影，经既有resource-history第三resource供正常Statistics回看每点原ClientID/数量与三时间、真实续页及同库重开。以下#2075原冻结/验收事实保持原版本；其不做历史只界定该片范围。跨Node去重、自然人数/精确连接及缺专属来源仍原owner后继。
+当前后继：[#2077每Node在线身份接收历史](node-online-history.md)已复用本题完整raw/原安全投影供正常Statistics回看原ClientID/数量/三时间与真实续页、同库重开；[#2079跨Node最近保存身份总览](../../PM16/workers/dashboard-online-overview.md)由integrating PM16在Dashboard原各卡同份GET直接取原ID并集与全部来源/时间/覆盖。以下#2075原冻结/验收事实保持原版本，其不做历史/跨Node只界定原片；当前安排取STATUS，自然人数/精确连接及专属来源仍原owner。
 
 ## 唯一结果与责任
 
