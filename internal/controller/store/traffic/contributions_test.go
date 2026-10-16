@@ -61,13 +61,17 @@ func TestContributionRepositoryIngestsRealNodeSnapshotsAndReopens(t *testing.T) 
 		Applied: []storecore.AppliedMigration{
 			{Version: 2012, Name: "create_client_contribution_ledger"},
 			{Version: 2015, Name: "add_node_a_fixed_reset"},
+			{Version: 2016, Name: "add_client_b_fixed_cycle"},
+			{Version: 2017, Name: "create_client_contribution_history"},
 			{Version: 3006, Name: "create_templates"},
 			{Version: 3007, Name: "create_node_observations"},
 			{Version: 3008, Name: "create_task_logs"},
+			{Version: 3009, Name: "create_node_proxy_probes"},
+			{Version: 3010, Name: "create_node_traffic_history"},
 		},
-		CurrentVersion: 3008,
+		CurrentVersion: 3010,
 	}) {
-		t.Fatalf("2011 to production migration report = %#v, want 2012, 2015, 3006, 3007 and 3008/current 3008", firstMigration)
+		t.Fatalf("2011 to production migration report = %#v, want production migrations through 3010 including 2017", firstMigration)
 	}
 	repository := storetraffic.NewContributionRepository(db)
 
@@ -264,8 +268,8 @@ WHERE scope_type = 'client' AND scope_id = 'client-shared'`, 40, growthSourceUpd
 	if err != nil {
 		t.Fatalf("reopen RunControllerMigrations() error = %v", err)
 	}
-	if len(secondMigration.Applied) != 0 || secondMigration.CurrentVersion != 3008 {
-		t.Fatalf("reopen migration report = %#v, want no applied/current 3008", secondMigration)
+	if len(secondMigration.Applied) != 0 || secondMigration.CurrentVersion != 3010 {
+		t.Fatalf("reopen migration report = %#v, want no applied/current 3010", secondMigration)
 	}
 	reopenedRepository := storetraffic.NewContributionRepository(reopened)
 	if repeated, err := reopenedRepository.IngestClientContributions(ctx, grownSnapshot); err != nil {

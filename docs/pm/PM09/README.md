@@ -1,5 +1,13 @@
 # PM09 — Telemetry, Events & Dashboard Read Models
 
+## 中央 Client B 正入账范围 consumer #2071
+
+[唯一合同](../PM10/workers/client-b-history.md)由 integrating PM10-2071 完整实现并独立亲验，永久 owner 保持。原 F11 在同一个 SQLite 事务保存真实正新增/水位/usage和原Node/Client/source/来源时间/中央接收时间；PM10新历史provider → 本域 C28-F03 ClientTrafficHistoryReader → C02-F01附属 bodyless/no-store `GET /api/v1/traffic/client-history` → 正常 Statistics 独立 B 面板。C28-F03 仅安全投影，不读当前Client/Node/Binding/readiness，不从Node raw/lifetime差分，不建立第二资格账本。
+
+范围按原F11接收时刻UTC `[from,to)`，独立kind/version cursor绑定范围/初始event上界/最后时间-ID，真实keyset续读；ID/delta精确decimal string，原时间与read_at分列。history_migration_at只读本库2017 applied_at秒精度记录，不冒writer精确启用/首笔/完整过去。历史身份保留、空[]/非法400/provider503/真实SQL-parse500分开，无部分成功。页面按已加载ID发现单Client跨Node正新增，小计和本次记录上界耗尽合计分清；启用前不回填，不把接收范围当Node发生期、当前cycle/施限或未上报已追平。PM 已用预先不同输入/新 DB-key 亲跑正常原轮询/SSH-CLI-Agent、嵌入页面/真实 SQL 失败恢复及同库新进程/browser；亲验和限制取唯一合同，生命周期取原 Issue/消息箱。
+
+原F11→提交后distinct F12→独立latest/raw history及本域Node/三scope/system/Xray reader保持，reset不清这份正入账历史。完整全用户/Node分组总览、人数、F07缺专属来源与当前执行保证仍归原owner后继；永久ownership保持。
+
 ## 正常 Statistics 三类 scope 接收观察历史 #2069
 
 Integrating `PM09-2069` 直属稳定 `SUPERVISOR`，唯一 [#2069](https://github.com/wcyws/xui/issues/2069)，原目标 [#1403](https://github.com/wcyws/xui/issues/1403)。[唯一执行合同](workers/node-scope-history.md)冻结原完整 raw/QueryTraffic→client/inbound/outbound 安全范围读→bodyless GET→正常 Statistics 对象发现/选择、精确行与真实时间离散点、续页/重读和同 DB-key 重开。原 Node/system/Xray 历史/current mode 保持；三 scope 本地 cycle 非中心 B，不按当前 Binding 过滤历史，缺行不补零，不把累计 SUM/差分为区间消费。
@@ -282,7 +290,7 @@ httpapi/dashboard.NewSummaryHandler(reader)
 
 - PM09：C22-F01 orchestration、C22-F02 poll、C22-F03 typed NodeObservation parser、C22-F04 存储编排、C01-F35/F36 独立readiness与完整观察persistence、read-model provenance。F04保原traffic→F11/F12，#2011由F02另调完整观察保存；最近完整观察/只读详情已接通，可信三字段由#2056独立management_health写入；#2065追加完整raw供Node范围读，#2067消费system/Xray，#2069补client/inbound/outbound范围与正常Statistics；不代表applied或完整F04。
 - PM00：composition root、HTTP lifecycle/cancel/wait/resource close；PM16：production REST/UI；PM03：SSH。已有 command/lifecycle/REST 不再列作未来 blocker。
-- C01-F35/F36只负责readiness/latest，#2065的C01-F37/F38负责独立Node接收观察历史与真实范围读，不替代PM10账本或PM07 applied核对。#2067系统/Xray与#2069三类scope复用同份raw范围读；全局B任意范围仍需专属provider，不扩为第二份账本。
+- C01-F35/F36只负责readiness/latest，#2065的C01-F37/F38负责独立Node接收观察历史与真实范围读，不替代PM10账本或PM07 applied核对。#2067系统/Xray与#2069三类scope复用同份raw范围读；中央B正入账范围由[PM10 #2071](../PM10/workers/client-b-history.md)专属同tx历史provider供C28-F03消费，不从raw回填或扩为第二份账本；完整聚合仍后继。
 
 #### PM09-CONSUMER-CONTRACT
 

@@ -210,6 +210,14 @@ func (r *ContributionRepository) IngestClientContributions(
 			if err := writeClientTrafficUsage(ctx, tx, client.ScopeID, usage, receivedAtRaw, usageFound); err != nil {
 				return err
 			}
+			phase = "history_write"
+			if _, err := tx.ExecContext(ctx, `INSERT INTO client_contribution_history
+                (node_id,client_id,uplink_delta,downlink_delta,source,source_updated_at,received_at)
+                VALUES(?,?,?,?,?,?,?)`, snapshot.NodeID, client.ScopeID, uplinkDelta, downlinkDelta, snapshot.Source,
+				client.UpdatedAt.UTC().Format(controllertraffic.ClientContributionHistoryTimeLayout),
+				receivedAt.Format(controllertraffic.ClientContributionHistoryTimeLayout)); err != nil {
+				return err
+			}
 			result.Updates = append(result.Updates, controllertraffic.ClientContributionUpdate{
 				ClientID:         client.ScopeID,
 				UplinkDelta:      uplinkDelta,

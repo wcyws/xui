@@ -1,3 +1,4 @@
+import type { ClientTrafficHistory, ClientTrafficHistoryQuery } from './types';
 import type { NodeScopeHistory, NodeScopeHistoryQuery } from './types';
 import type { NodeResourceHistory, NodeResourceHistoryQuery } from './types';
 import type { NodeTrafficHistory, NodeTrafficHistoryQuery } from './types';
@@ -503,6 +504,20 @@ class RestApiClient implements ApiClient {
     return staticExportRequest(input, isStaticExportResult);
   }
 
+  async getClientTrafficHistory(query: ClientTrafficHistoryQuery): Promise<Result<ClientTrafficHistory>> {
+    const params = new URLSearchParams({from: query.from, to: query.to, limit: String(query.limit)});
+    if (query.cursor !== undefined) params.set('cursor', query.cursor);
+    let response: Response;
+    try { response = await fetch(`/api/v1/traffic/client-history?${params}`, {method: 'GET', cache: 'no-store'}); }
+    catch { return err('network', 'unreachable', 'Client traffic history is unreachable'); }
+    let body: unknown;
+    try { body = await response.json(); } catch { return err('fetch', 'invalid_response', 'Invalid client traffic history response'); }
+    const failure = parseBackendError(body);
+    if (failure) return {ok: false, error: failure};
+    if (response.status !== 200 || !isObject(body) || body.ok !== true || !isNonEmptyString(body.request_id) || !isClientTrafficHistory(body.data, query))
+      return err('fetch', 'invalid_response', 'Invalid client traffic history response');
+    return ok(body.data);
+  }
   async getNodeScopeHistory(id: string, query: NodeScopeHistoryQuery): Promise<Result<NodeScopeHistory>> {
     const params = new URLSearchParams({ scope: query.scope, from: query.from, to: query.to, limit: String(query.limit) });
     if (query.cursor !== undefined) params.set('cursor', query.cursor);
@@ -1389,4 +1404,12 @@ function isNodeScopeHistory(value: unknown, id: string, query: NodeScopeHistoryQ
   if (i.state === 'scope_unavailable') return i.source === 'persisted_node_counters' && i.rows === null;
   return (i.state === 'traffic_error' || i.state === 'source_mismatch') && i.source === null && i.rows === null;
  });
+}
+
+function isClientTrafficHistory(value: unknown, query: ClientTrafficHistoryQuery): value is ClientTrafficHistory {
+ const utc = (v: unknown): v is string => isTimestamp(v) && v.endsWith('Z');
+ const integer = (v: unknown): v is string => typeof v === 'string' && /^(0|[1-9]\d*)$/.test(v) && BigInt(v) <= 9223372036854775807n;
+ const text = (v: unknown) => typeof v === 'string' && v.length > 0;
+ if (!isObject(value) || !utc(value.from) || !utc(value.to) || !utc(value.read_at) || !utc(value.history_migration_at) || !isTimestamp(query.from) || !isTimestamp(query.to) || resourceTime(value.from) !== resourceTime(query.from) || resourceTime(value.to) !== resourceTime(query.to) || resourceTime(value.from) >= resourceTime(value.to) || !Array.isArray(value.items) || value.items.length > query.limit || !(value.next_cursor === null || isNonEmptyString(value.next_cursor))) return false;
+ return value.items.every(i => isObject(i) && integer(i.event_id) && BigInt(i.event_id) > 0n && text(i.client_id) && text(i.node_id) && text(i.source) && integer(i.uplink_delta) && integer(i.downlink_delta) && (BigInt(i.uplink_delta) > 0n || BigInt(i.downlink_delta) > 0n) && utc(i.source_updated_at) && utc(i.received_at) && resourceTime(i.received_at) >= resourceTime(value.from as string) && resourceTime(i.received_at) < resourceTime(value.to as string));
 }

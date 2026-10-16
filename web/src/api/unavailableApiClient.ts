@@ -1,3 +1,4 @@
+import type { ClientTrafficHistory, ClientTrafficHistoryQuery } from './types';
 import type { NodeScopeHistory, NodeScopeHistoryQuery } from './types';
 import type { NodeResourceHistory, NodeResourceHistoryQuery } from './types';
 import type { NodeTrafficHistory, NodeTrafficHistoryQuery } from './types';
@@ -85,6 +86,7 @@ class UnavailableApiClient implements ApiClient {
     return unavailable();
   }
 
+  getClientTrafficHistory(_query: ClientTrafficHistoryQuery): Promise<Result<ClientTrafficHistory>> { return unavailable(); }
   getNodeScopeHistory(_id: string, _query: NodeScopeHistoryQuery): Promise<Result<NodeScopeHistory>> { return unavailable(); }
   getNodeResourceHistory(_id: string, _query: NodeResourceHistoryQuery): Promise<Result<NodeResourceHistory>> { return unavailable(); }
   getNodeTrafficHistory(_id: string, _query: NodeTrafficHistoryQuery): Promise<Result<NodeTrafficHistory>> { return unavailable(); }

@@ -1,5 +1,11 @@
 # PM10 — Traffic, Quota & Node Autonomy
 
+## 当前中央 Client B 入账历史 #2071
+
+[#2071](https://github.com/wcyws/xui/issues/2071) 已接通并由 integrating PM10 本人独立亲验：原 F11 同事务记录真实正新增，PM10 同库范围 provider → PM09 C28-F03 安全投影 → bodyless/no-store GET → 正常 Statistics 独立 B 面板。显式接收时间范围内发现原 Client ID，选择单 Client 看跨 Node 精确双方向字节、来源和原时间；真实续页、显式重读及同 DB/key 新 Controller/browser 回看保持。完整合同、固定 Reference、参数化材料与 [PM 独立验收](workers/client-b-history.md#pm独立验收与产品收口) 是唯一证据入口。
+
+保原 F11 高水位/时间/同 tx、提交后 distinct F12 与 manual/due；history 写错整次回滚，F12 失败保已入账历史，reset 只清 cycle。历史只含启用后实际正新增，不从 raw/lifetime 回填，不按当前 Client/Node/Binding 裁剪；页面不依赖 Node 列表或选择。BigInt 保精度，有后页仅已加载小计，耗尽才是本范围、本次记录上界内的已记录合计；不冒 Node 发生期消费、当前 cycle、未上报已追平或当前执行。永久 ownership 不变，完整全用户/Node 聚合、reset 轨迹/calendar、人数和当前执行仍归原 owner 后继。唯一 [PR #2072](https://github.com/wcyws/xui/pull/2072)、Worker/Git/资源终态取原 Issue/消息箱，不恢复已交 accepted Role。
+
 ## 当前 Client B 显式固定中央周期 #2050
 
 Integrating `PM10-2050` 已实现并由 PM 独立亲验正常 Clients 的显式 B fixed：用户明确首 UTC 时刻和正整数秒间隔，计划存同 DB；正常 Controller 独立检查当前真实 Client，最新到期边界只处理一次，两 cycle 列、进度与本次未确认结果同短事务。事务结束后复用原 F12/认证 SSH/CLI/UDS/Agent/官方 Core，再保存 exact Client/plan/boundary 的安全结果。正常页面和同 DB/key 新进程/browser 读回当前/最近计划、逻辑边界、实际提交、那次 F12 与未知收据，历史结果不冒充当前执行。完整行为与亲验见 [Client B fixed #2050](workers/client-b-auto-cycle.md#pm独立验收与产品收口)。
@@ -26,7 +32,7 @@ PM 以不同 literal、全新 DB/key 亲跑原 Push/SSH/CLI/UDS/Agent/官方 Cor
 
 由 integrating PM09-2011 交付，永久领域 ownership 不变。原30秒polling复用共享SSH/CLI/Agent/parser，把实际目标完整五段与可空确认的原stdout和中心received_at保存同库node_observations（3007）。先完成原F11及提交后F12，再独立保存；任一阶段失败保各自cause和已提交事实，traffic错误不抹掉其他成功段。正常Nodes明确选择/重读经bodyless GET只读Node与已存观察，精确64位十进制字符串、逐行旧时间、段error/unavailable与历史确认分开呈现；不SSH、不写、不据ok推ready或据旧runtime推当前执行。完整合同、独立输入/正常生产亲验和收口见 [Node 最近完整观察与正常详情 #2011](../PM09/workers/node-latest-details.md)。
 
-观察中的client行是Node本地贡献，中心B仍只从原账本读；received_at不改逐行UpdatedAt，不重算周期/资格，不触发读侧F11/F12或覆盖现有同步结果。[PM16 #2063 Dashboard](../PM16/workers/dashboard-node-traffic.md)复用同份安全详情显示原四scope，并经原 GET traffic-policy/PolicyService.GetNodePolicy 纯读中心当前 A quota/mode。0非无限，缺策略404与真实读错分开；历史cycle和当前设置可能口径/时点不同，不相减为余额/百分比或推Node已收到/当前施限。此consumer不调用按需SSH的GetNodeTraffic，不改变本域setter、周期或永久ownership；Node/三类scope时间范围history分别由[PM09原Node合同](../PM09/workers/node-traffic-history.md)与[本题#2069](../PM09/workers/node-scope-history.md)承接；全局B范围/人数聚合仍后继。
+观察中的client行是Node本地贡献，中心B仍只从原账本读；received_at不改逐行UpdatedAt，不重算周期/资格，不触发读侧F11/F12或覆盖现有同步结果。[PM16 #2063 Dashboard](../PM16/workers/dashboard-node-traffic.md)复用同份安全详情显示原四scope，并经原 GET traffic-policy/PolicyService.GetNodePolicy 纯读中心当前 A quota/mode。0非无限，缺策略404与真实读错分开；历史cycle和当前设置可能口径/时点不同，不相减为余额/百分比或推Node已收到/当前施限。此consumer不调用按需SSH的GetNodeTraffic，不改变本域setter、周期或永久ownership；Node/三类scope时间范围history分别由[PM09原Node合同](../PM09/workers/node-traffic-history.md)与[本题#2069](../PM09/workers/node-scope-history.md)承接；中央B正入账范围由[本题#2071](workers/client-b-history.md)独立provider/Statistics承接，完整全用户/Node与人数聚合仍后继。
 
 [Node A读取与显式周期重置 #1831](https://github.com/wcyws/xui/issues/1831) 已通过PM独立生产验收：现Nodes按需SSH读取真实持久四scope，准确cycle/manual epoch同事务提交，同owner按当前A/最近B/本地到期实际施限；HTTP202后手动读取原Task，另行显式刷新用量。真实官方Core的新连接变化、丢回执unknown、已提交但执行失败与正常嵌入SPA均已证明。完整合同与证据见 [唯一任务](workers/node-a-traffic.md#pm独立验收与交付)，唯一 [产品PR #1832](https://github.com/wcyws/xui/pull/1832)、tracking [#715](https://github.com/wcyws/xui/issues/715)；最终合并与Worker/资源终态留原Issue/消息箱，不扩大永久ownership。
 
@@ -160,7 +166,7 @@ PM 以不同 literal、全新 DB/key 亲跑原 Push/SSH/CLI/UDS/Agent/官方 Cor
 
 PM09的[Node接收观察历史](../PM09/workers/node-traffic-history.md)复用原polling和本域持久counter，在同Controller库独立追加完整raw；[三类scope历史 #2069](../PM09/workers/node-scope-history.md)沿原QueryTraffic/parser/完整目标校验/安全方向映射补client/inbound/outbound范围consumer，正常Statistics从已加载页发现原scope_id、选择精确行和真实时间离散点，真续页/显式重读及同DB-key重开。不按当前Binding/Draft过滤历史，旧解绑ID仍保留；缺行不补零，成功[]与null/错误分开，node:null不遮合法三数组。
 
-原F11/F12与B去重/迟报/周期、Node计量/reset/raw baseline保持；重复累计的新接收点不是再次记账。row updated_at只是各行持久写时刻，received_at是中心接收、read_at是本次页读完成，均不是统一采样时间。当前mode从原GetNodePolicy纯GET独立显示，历史当时mode未记录，不回算cycle、区间消费、速率、余额或当前施限。三scope本地cycle不等于中心B，inbound/outbound不新增额度层；全局B任意范围仍缺专属history provider，不能SUM/差分本历史或Node client本地cycle。
+原F11/F12与B去重/迟报/周期、Node计量/reset/raw baseline保持；重复累计的新接收点不是再次记账。row updated_at只是各行持久写时刻，received_at是中心接收、read_at是本次页读完成，均不是统一采样时间。当前mode从原GetNodePolicy纯GET独立显示，历史当时mode未记录，不回算cycle、区间消费、速率、余额或当前施限。三scope本地cycle不等于中心B，inbound/outbound不新增额度层；中央B正入账范围由 [中央 B 入账历史 #2071](workers/client-b-history.md) 的独立同tx事件provider供给，不能SUM/差分本raw或Node client本地cycle；完整全用户/Node分组聚合仍后继。
 
 ## Client B 账本与节点贡献读取 #1827
 
@@ -376,7 +382,7 @@ C23-F05持久Client B账本读取repository子片：[Issue #1399](https://github
 
 `storetraffic.NewContributionRepository(db).GetClientLedger(ctx, clientID) (controllertraffic.ClientLedger, error)` 绑定caller-owned Controller DB，一条SQL读取2012两表同一已提交视图。`Usage` 可空，包含LifetimeUplink/Downlink、CycleUplink/Downlink、原ReceivedAt；`Watermarks` 为非nil空集合或按NodeID升序的双方向HighWatermark、Source、SourceUpdatedAt与ReceivedAt。Usage缺行仍保留首次零累计水位，与实际零usage不同；完全空仅表示暂无账本，不判断Client存在、不建行、不伪造时间。按原样clientID读取，不按绑定/policy/90秒过滤，不触发ingest/reset/资格或刷新时间。失败零整体且保cause。
 
-节点水位表示已入账lifetime，不是节点B周期分摊。F07提供完整当前Binding与可空已入账水位；F05全局B cycle和GetClientPolicy由#1482组合为GetClientEligibility。#1809已接原F11提交后F12/共享SSH/同owner保存与执行结果；完整F05未同步状态展示仍缺。本账本类型不含synced/enforced/applied。#2011最近完整观察与正常详情仅提供原采集事实，独立于本账本及当前同步/执行判定；#2065只补Node接收观察历史，B任意范围及applied读模型仍后继。
+节点水位表示已入账lifetime，不是节点B周期分摊。F07提供完整当前Binding与可空已入账水位；F05全局B cycle和GetClientPolicy由#1482组合为GetClientEligibility。#1809已接原F11提交后F12/共享SSH/同owner保存与执行结果；完整F05未同步状态展示仍缺。本账本类型不含synced/enforced/applied。#2011最近完整观察与正常详情仅提供原采集事实，独立于本账本及当前同步/执行判定；#2065只补Node接收观察历史；中央B正入账范围取 [中央 B 入账历史 #2071](workers/client-b-history.md)，完整聚合及applied读模型仍后继。
 
 PM `01a0c1e0-b016-7c72-9a00-b1e0284190bc` assigned cd2a、Astra/medium；唯一Worker `01a0c1e3-5d70-7ff3-be91-5d4332d863ad` assigned8044、Luna/max，均danger-full-access/never、自有capi环境，无模型降级。唯一分支 `codex/pm10-c23-f05-client-ledger-read-1399`。原Worker12901b3a经一次最小返修381e1654，由PM固定验收；Worker最终文档取得66e9eeeb133fadd487e1ed77254d4420b7ac1dbf，最后turn 01a0c6f2-9d8b-7e12-8b9d-36e518a43f88自然completed/error=null，PM已原生归档并回核，无Active Worker。PM额度中断后原链恢复，没有替代Role。
 
@@ -396,7 +402,7 @@ PM `01a0c1e0-b016-7c72-9a00-b1e0284190bc` assigned cd2a、Astra/medium；唯一W
 
 实际 API：`storetraffic.NewContributionRepository(db).IngestClientContributions(ctx, snapshot)` 返回 `(controllertraffic.ContributionIngestResult, error)`。输入为原共享 `TrafficContributionSnapshot`；返回NodeID、中心ReceivedAt和正新增Updates（ClientID、UplinkDelta/DownlinkDelta及提交后LifetimeUplink/Downlink、CycleUplink/Downlink）。仅成功事务后返回结果；重复/旧值无Updates，失败零结果且保原cause。caller拥有DB生命周期；PM09 F04 已核成功traffic段与真实目标并一次转交原值，外层 SSH/CLI 与本次请求关联仍属 production caller。
 
-2012 `create_client_contribution_ledger` 追加两表：`client_contribution_watermarks` 以node_id+client_id保存双方向高水位、Source、最后推进报告的原UpdatedAt及中心received；`client_traffic_usage` 保存每Client历史累计和独立B当前cycle。同一真实core.Transactor事务同时提交全部水位/用量，仅Clients lifetime正新增计B；缺node/旧或未绑定Client保留，不查policy/启用/到期/绑定，不创建Client/policy。其他scope与Node CycleUsage不计B。重复/旧报不刷新来源；迟报新增计当前cycle，reset后继只能清cycle，不能清history/水位。
+2012 `create_client_contribution_ledger` 追加两表：`client_contribution_watermarks` 以node_id+client_id保存双方向高水位、Source、最后推进报告的原UpdatedAt及中心received；`client_traffic_usage` 保存每Client历史累计和独立B当前cycle。同一真实core.Transactor事务同时提交全部水位/用量，仅Clients lifetime正新增计B；[中央 B 入账历史 #2071](workers/client-b-history.md)在原同tx追加稳定正新增事件/来源时间，空/零新增/重复/旧报不造事件，history失败整次回滚，无raw/lifetime回填；缺node/旧或未绑定Client保留，不查policy/启用/到期/绑定，不创建Client/policy。其他scope与Node CycleUsage不计B。重复/旧报不刷新来源；迟报新增计当前cycle，reset后继只能清cycle，不能清history/水位。
 
 固定产品验收 `7f1e9cff712e9a3e9eccc910d855eb52540856f9` 与Worker `eaa5cb528755cdbea4737f1de1712799d2f5b046` 的七产品/测试文件一致。PM运行新repo两主例、两受影响策略原例和app两迁移例，共6 PASS、0 SKIP（repo0.273s/app0.092s）。真实Node SQLite/Meta/CounterRepo→N05-F07→F08/command/parser Traffic.Value→Controller账本；两node同Client、四scope、旧时间/缺node、混合方向、不同cycle/history、失败后全回滚/恢复一次、2011升级/reopen均已证明。F08其他段使用测试provider空值，无全仓test/lint、Core安装或生产polling完成声明。
 
