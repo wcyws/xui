@@ -1,0 +1,69 @@
+{
+  "resource_tag": "example-overview",
+  "http_port": 19679,
+  "target_port": 46679,
+  "clients": [
+    {
+      "id": "example-overview-shared",
+      "name": "Example shared",
+      "email": "example-0@example.invalid",
+      "vless_uuid": "2959848d-3704-4472-9293-0aead028dc32",
+      "hy2_auth": "replace-with-independent-secret-0",
+      "xray_user_stat_identity": "example-overview-stat-0"
+    },
+    {
+      "id": "example-overview-maple",
+      "name": "Example maple",
+      "email": "example-1@example.invalid",
+      "vless_uuid": "48d3460a-c7c3-4bcc-8704-9b484409c053",
+      "hy2_auth": "replace-with-independent-secret-1",
+      "xray_user_stat_identity": "example-overview-stat-1"
+    },
+    {
+      "id": "example-overview-spruce",
+      "name": "Example spruce",
+      "email": "example-2@example.invalid",
+      "vless_uuid": "1fa61919-e072-45af-9e32-7b49f1617eb7",
+      "hy2_auth": "replace-with-independent-secret-2",
+      "xray_user_stat_identity": "example-overview-stat-2"
+    }
+  ],
+  "nodes": [
+    {
+      "alias": "Example Maple",
+      "api_port": 15679,
+      "vless_port": 35679,
+      "socks_ports": [
+        25679,
+        25680
+      ],
+      "inbound_id": "example-overview-inbound-0",
+      "client_ids": [
+        "example-overview-shared",
+        "example-overview-maple"
+      ],
+      "markers": [
+        "replace-with-independent-marker-0-shared",
+        "replace-with-independent-marker-0-only"
+      ]
+    },
+    {
+      "alias": "Example Spruce",
+      "api_port": 15680,
+      "vless_port": 35680,
+      "socks_ports": [
+        25681,
+        25682
+      ],
+      "inbound_id": "example-overview-inbound-1",
+      "client_ids": [
+        "example-overview-shared",
+        "example-overview-spruce"
+      ],
+      "markers": [
+        "replace-with-independent-marker-1-shared",
+        "replace-with-independent-marker-1-only"
+      ]
+    }
+  ]
+}

@@ -16,7 +16,10 @@ function Section<T>({ name, section, children }: { name: string; section: SavedS
   </section>;
 }
 
-export function NodeResources({ nodeId, refreshKey }: { nodeId: string; refreshKey: number }) {
+export type NodeDetailRead = { detail?: SavedNodeDetail; error?: ApiError } | null;
+export type DetailReadReporter = (nodeId: string, read: NodeDetailRead) => void;
+
+export function NodeResources({ nodeId, refreshKey, onDetailRead }: { nodeId: string; refreshKey: number; onDetailRead?: DetailReadReporter }) {
   const client = useApiClient();
   const [read, reread] = useState(0);
   const current = useRef({ client, nodeId, refreshKey, read, generation: 0 });
@@ -27,12 +30,18 @@ export function NodeResources({ nodeId, refreshKey }: { nodeId: string; refreshK
   const [state, setState] = useState<{ generation: number; detail?: SavedNodeDetail; error?: ApiError } | null>(null);
   useEffect(() => {
     let active = true;
+    onDetailRead?.(nodeId, null);
     void client.getNodeDetail(nodeId).then(result => {
       if (!active || current.current.generation !== generation) return;
       setState(result.ok ? { generation, detail: result.value } : { generation, error: result.error });
+      onDetailRead?.(nodeId, result.ok ? { detail: result.value } : { error: result.error });
     });
     return () => { active = false; };
-  }, [client, nodeId, generation]);
+  }, [client, nodeId, generation, onDetailRead]);
+  function rereadDetail() {
+    onDetailRead?.(nodeId, null);
+    reread(v => v + 1);
+  }
   const shown = state?.generation === generation ? state : null;
   const detail = shown?.detail;
   const observation = detail?.observation;
@@ -41,7 +50,7 @@ export function NodeResources({ nodeId, refreshKey }: { nodeId: string; refreshK
   return <section aria-label="最近已保存资源">
     <h4>最近已保存的历史观察</h4>
     <p>system / Xray 是近邻、非原子统一时刻的观察；不保证当前在线、ready、代理可用、已应用或限制已执行。重读仅 GET 中心记录。</p>
-    <button type="button" onClick={() => reread(v => v + 1)}>重读已保存资源</button>
+    <button type="button" onClick={rereadDetail}>重读已保存资源</button>
     {!shown && <p role="status">正在读取已保存资源…</p>}
     {shown?.error && <><ErrorBlock error={shown.error} title="资源读取失败" /><p>code: {shown.error.code ?? '—'} · request_id: {shown.error.requestId ?? '—'}</p></>}
     {detail && <p>本次中心读取完成时间：<time>{detail.read_at}</time></p>}
@@ -86,6 +95,6 @@ export function NodeResources({ nodeId, refreshKey }: { nodeId: string; refreshK
       </>}
       <p>中心接收时间：<time>{observation.received_at}</time> · 本次中心读取时间：<time>{detail?.read_at}</time></p>
     </section>}
-    <NodeTrafficQuota nodeId={nodeId} refreshKey={refreshKey} detail={detail} detailError={shown?.error} onReread={() => reread(v => v + 1)} />
+    <NodeTrafficQuota nodeId={nodeId} refreshKey={refreshKey} detail={detail} detailError={shown?.error} onReread={rereadDetail} />
   </section>;
 }
