@@ -88,6 +88,7 @@ Dashboard 正常生产 REST consumer，每30秒纯读刷新 summary/cards，手�
 - `internal/controller/telemetry/management_health_test.go`（新）
 - `internal/controller/telemetry/proxy_probe_test.go`（新）
 - `internal/controller/app/node_probe_production_test.go`（新）
+- `internal/controller/app/migrations_test.go`（仅同步本次3009迁移的注册/顺序/数量/重开/日志/前向保全断言；保原数据和错误断言，PM亲验已发现固定3008失败，不改生产迁移语义）
 - `web/src/pages/DashboardPage.test.tsx`
 - `web/src/api/restApiClient.test.ts`
 - `docs/pm/PM09/workers/node-health-probe.md`（仅实现/材料/结果段，冻结修改先PM）
