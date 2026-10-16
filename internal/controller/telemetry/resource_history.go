@@ -8,7 +8,7 @@ import (
 )
 
 // ResourceSampleView contains only an existing typed safe observation section.
-// Section is ObservationSection[ObservedSystem] or ObservationSection[ObservedXray].
+// Section is an existing safe system, Xray or nullable Xray online section.
 type ResourceSampleView struct {
 	SampleID   string    `json:"sample_id"`
 	ReceivedAt time.Time `json:"received_at"`
@@ -31,6 +31,8 @@ func ProjectResourceSample(sample TrafficSample, resource string) (ResourceSampl
 		out.Section = safe.System
 	case "xray":
 		out.Section = safe.Xray
+	case "xray_online":
+		out.Section = safe.XrayOnline
 	default:
 		return ResourceSampleView{}, fmt.Errorf("unknown resource history type")
 	}

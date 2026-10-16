@@ -13,6 +13,7 @@ import (
 type NodeResourceHistoryReader interface {
 	GetSystemHistory(context.Context, string, domain.NodeResourceHistoryQuery) (domain.NodeResourceHistory, error)
 	GetXrayHistory(context.Context, string, domain.NodeResourceHistoryQuery) (domain.NodeResourceHistory, error)
+	GetXrayOnlineHistory(context.Context, string, domain.NodeResourceHistoryQuery) (domain.NodeResourceHistory, error)
 }
 type NodeResourceHistoryHandler struct{ reader NodeResourceHistoryReader }
 
@@ -26,7 +27,7 @@ func (h *NodeResourceHistoryHandler) HandleGetNodeResourceHistory(w http.Respons
 	w.Header().Set("Cache-Control", "no-store")
 	original, err := parseHistoryQuery(r)
 	resource := r.URL.Query().Get("resource")
-	if err == nil && resource != "system" && resource != "xray" {
+	if err == nil && resource != "system" && resource != "xray" && resource != "xray_online" {
 		err = derrors.New(derrors.CodeInvalid, "invalid resource history type")
 	}
 	if err == nil {
@@ -37,8 +38,10 @@ func (h *NodeResourceHistoryHandler) HandleGetNodeResourceHistory(w http.Respons
 			var data domain.NodeResourceHistory
 			if resource == "system" {
 				data, err = h.reader.GetSystemHistory(r.Context(), r.PathValue("id"), q)
-			} else {
+			} else if resource == "xray" {
 				data, err = h.reader.GetXrayHistory(r.Context(), r.PathValue("id"), q)
+			} else {
+				data, err = h.reader.GetXrayOnlineHistory(r.Context(), r.PathValue("id"), q)
 			}
 			if err == nil {
 				return common.WriteAPIResultContext(w, r.Context(), result.Ok(data))

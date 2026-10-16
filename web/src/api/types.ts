@@ -1046,9 +1046,9 @@ export interface NodeTrafficHistory {
 }
 
 /** Resource sections use the same safe saved-observation DTOs. */
-export type HistoryResource = 'system' | 'xray';
+export type HistoryResource = 'system' | 'xray' | 'xray_online';
 export interface NodeResourceHistoryQuery extends NodeTrafficHistoryQuery { resource: HistoryResource }
-export interface NodeResourceHistoryItem { sample_id: string; received_at: string; section: SavedSection<SavedSystem> | SavedSection<SavedXray> }
+export interface NodeResourceHistoryItem { sample_id: string; received_at: string; section: SavedSection<SavedSystem> | SavedSection<SavedXray> | SavedSection<SavedXrayOnline | null> | null }
 export interface NodeResourceHistory {
  node_id: string; resource: HistoryResource; from: string; to: string; read_at: string;
  items: NodeResourceHistoryItem[]; next_cursor: string | null;

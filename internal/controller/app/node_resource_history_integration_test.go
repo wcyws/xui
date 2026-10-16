@@ -148,3 +148,124 @@ func TestNodeResourceHistoryProductionRead(t *testing.T) {
 	router = httpapi.BuildRouter(missing)
 	get(503)
 }
+
+// Synthetic raw receptions exercise the real composition, SQLite, parser and HTTP.
+// The separate normal-run material proves the actual official Core producer.
+func TestXrayOnlineHistoryProductionRead(t *testing.T) {
+	deps, db, c, ids := inboundCopyFixture(t)
+	router := httpapi.BuildRouter(c.Services)
+	at := time.Date(2026, 10, 16, 0, 0, 0, 0, time.UTC)
+	q := url.Values{"resource": {"xray_online"}, "from": {at.Format(time.RFC3339Nano)}, "to": {at.Add(time.Second).Format(time.RFC3339Nano)}, "limit": {"1"}}
+	get := func(status int) map[string]any {
+		t.Helper()
+		w := httptest.NewRecorder()
+		router.ServeHTTP(w, httptest.NewRequest("GET", "/api/v1/nodes/"+ids[0]+"/resource-history?"+q.Encode(), nil))
+		if w.Code != status || w.Header().Get("Cache-Control") != "no-store" {
+			t.Fatal(w.Code, w.Body.String())
+		}
+		var out map[string]any
+		if err := json.Unmarshal(w.Body.Bytes(), &out); err != nil {
+			t.Fatal(err)
+		}
+		if status != 200 {
+			if out["data"] != nil || strings.Contains(w.Body.String(), "private") {
+				t.Fatal(out)
+			}
+			return out
+		}
+		return out["data"].(map[string]any)
+	}
+	if len(get(200)["items"].([]any)) != 0 {
+		t.Fatal("uncollected must be empty")
+	}
+	section := func(v any) map[string]any {
+		return map[string]any{"value": v, "duration_ns": int64(-9007199254741329), "error": nil}
+	}
+	fields := map[string]any{"schema_version": "snapshot.xui/v1", "system": section(map[string]any{}), "xray": section(map[string]any{}), "running_config": section(nil), "traffic": map[string]any{"value": map[string]any{}, "duration_ns": 0, "error": "private traffic failure"}, "certificates": section([]any{})}
+	online := map[string]any{"node_id": ids[0], "source": "xray.stats.GetAllOnlineUsers", "revision_id": "original-r", "core_type": "xray", "core_version": "26.7.28", "observed_at": at.Add(-time.Second).Format(time.RFC3339Nano), "client_ids": []string{"original-client"}}
+	repo := snapshots.NewRepository(db, nil)
+	appendRaw := func(offset time.Duration) {
+		t.Helper()
+		raw, e := json.Marshal(map[string]any{"type": "response", "request_id": "original", "ok": true, "data": fields})
+		if e != nil {
+			t.Fatal(e)
+		}
+		if e = repo.InsertTrafficSample(context.Background(), telemetry.SavedNodeObservation{NodeID: ids[0], ReceivedAt: at.Add(offset), Raw: raw}); e != nil {
+			t.Fatal(e)
+		}
+	}
+	fields["xray_online"] = section(online)
+	appendRaw(0)
+	online["client_ids"] = []string{}
+	fields["xray_online"] = section(online)
+	appendRaw(100 * time.Millisecond)
+	first := get(200)
+	item := first["items"].([]any)[0].(map[string]any)
+	sec := item["section"].(map[string]any)
+	v := sec["value"].(map[string]any)
+	if sec["duration_ns"] != "-9007199254741329" || v["observed_at"] != online["observed_at"] || !reflect.DeepEqual(v["client_ids"], []any{"original-client"}) || len(v) != 7 {
+		t.Fatal(first)
+	}
+	cursor := first["next_cursor"].(string)
+	// A backdated later reception must remain outside the original ceiling.
+	appendRaw(50 * time.Millisecond)
+	q.Set("cursor", cursor)
+	last := get(200)
+	empty := last["items"].([]any)[0].(map[string]any)
+	if empty["sample_id"] != "2" || len(empty["section"].(map[string]any)["value"].(map[string]any)["client_ids"].([]any)) != 0 || last["next_cursor"] != nil {
+		t.Fatal(last)
+	}
+	for _, resource := range []string{"system", "xray"} {
+		q.Set("resource", resource)
+		get(400)
+	}
+	q.Set("resource", "xray_online")
+	q.Del("cursor")
+	q.Set("to", at.Add(100*time.Millisecond).Format(time.RFC3339Nano))
+	q.Set("limit", "500")
+	if len(get(200)["items"].([]any)) != 2 {
+		t.Fatal("half-open receive boundary")
+	}
+	q.Set("to", at.Add(time.Second).Format(time.RFC3339Nano))
+	delete(fields, "xray_online")
+	appendRaw(200 * time.Millisecond)
+	fields["xray_online"] = map[string]any{"value": online, "duration_ns": 123, "error": "private RPC key /etc/secret"}
+	appendRaw(300 * time.Millisecond)
+	fields["xray_online"] = section(map[string]any{"node_id": ids[0]})
+	appendRaw(400 * time.Millisecond)
+	all := get(200)
+	items := all["items"].([]any)
+	if len(items) != 6 || items[3].(map[string]any)["section"] != nil {
+		t.Fatal(all)
+	}
+	for j, reason := range []string{"xray_online.read_failed", "xray_online.invalid"} {
+		s := items[j+4].(map[string]any)["section"].(map[string]any)
+		if s["value"] != nil || s["error"] != reason {
+			t.Fatal(s)
+		}
+	}
+	if _, e := db.Exec(`ALTER TABLE node_traffic_history RENAME TO private_history`); e != nil {
+		t.Fatal(e)
+	}
+	get(500)
+	if _, e := db.Exec(`ALTER TABLE private_history RENAME TO node_traffic_history`); e != nil {
+		t.Fatal(e)
+	}
+	rebuilt, e := BuildController(deps)
+	if e != nil {
+		t.Fatal(e)
+	}
+	router = httpapi.BuildRouter(rebuilt.Services)
+	if !reflect.DeepEqual(all["items"], get(200)["items"]) {
+		t.Fatal("reopen changed history")
+	}
+	// A complete successful online section with a different target rejects the page.
+	online["node_id"] = "wrong"
+	fields["xray_online"] = section(online)
+	appendRaw(500 * time.Millisecond)
+	get(500)
+	if _, e = db.Exec(`UPDATE node_traffic_history SET raw=? WHERE sample_id=7`, []byte(`{"type":"response","request_id":"private","ok":true,"data":{"schema_version":"snapshot.xui/v1"}}`)); e != nil {
+		t.Fatal(e)
+	}
+	get(500)
+}

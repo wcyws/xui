@@ -1,6 +1,6 @@
 # 正常 Statistics：系统与 Xray 接收观察历史 — #2067
 
-当前后继：[三类scope历史 #2069](node-scope-history.md)复用本完整raw/QueryTraffic及原校验，接client/inbound/outbound原行的正常Statistics独立面板。以下原资源冻结与验收保持原版本；原Node/resource合同不扩写为三scope证明。全局B范围/聚合、人数及F07无专属连接/traffic来源仍后继。
+当前后继：[三类scope历史 #2069](node-scope-history.md)复用本完整raw/QueryTraffic，接client/inbound/outbound原行的独立Statistics面板；[每 Node 在线身份历史 #2077](node-online-history.md)沿原resource-history增加xray_online，保原ClientID/数量及观察、接收、读取时间、成功空/缺错与真实续页。以下#2067原冻结/验收事实保持原版本，不冒后继证明；中央B范围及其原事件分组已由#2071/#2073独立链承接，跨Node在线去重、自然人数及F07缺专属连接/traffic来源仍后继。
 
 ## 结果、责任与版本
 

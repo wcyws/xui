@@ -145,6 +145,15 @@ function parseNodeSummary(value: unknown): NodeSummary | null {
   };
 }
 
+function isSavedXrayOnlineSection(c: unknown, id: string): boolean {
+  if (!isObject(c) || !('value' in c) || typeof c.duration_ns !== 'string' || !/^-?\d+$/.test(c.duration_ns)) return false;
+  if (c.error === null) {
+    const v = c.value;
+    return isObject(v) && v.node_id === id && v.source === 'xray.stats.GetAllOnlineUsers' && v.core_type === 'xray' && v.core_version === '26.7.28' && isNonEmptyString(v.revision_id) && isTimestamp(v.observed_at) && Array.isArray(v.client_ids) && v.client_ids.every(isNonEmptyString) && new Set(v.client_ids).size === v.client_ids.length;
+  }
+  return ['source_unavailable','not_enabled','unsupported','generation_changed','read_failed','identity_unknown','invalid'].some(reason => c.error === `xray_online.${reason}`) && c.value === null;
+}
+
 // The Go response is an explicit allowlist. Require the observation envelope,
 // section availability and exact strings without converting counters to Number.
 function isSavedObservation(value: unknown, id: string): value is SavedObservation {
@@ -161,14 +170,7 @@ function isSavedObservation(value: unknown, id: string): value is SavedObservati
     if (!['next_reset_at','last_reset_at','last_committed_at'].every(k => v[k] === null || isTimestamp(v[k])) || !(v.plan_id === null || typeof v.plan_id === 'string') || !(v.execution === null || ['pending','complete','partial','unavailable'].includes(String(v.execution))) || !(v.failure_phase === null || typeof v.failure_phase === 'string')) return false;
    }
   }
-  if (value.xray_online !== undefined && value.xray_online !== null) {
-    const c = value.xray_online;
-    if (!section(c) || !isObject(c)) return false;
-    if (c.error === null) {
-      const v = c.value;
-      if (!isObject(v) || v.node_id !== id || v.source !== 'xray.stats.GetAllOnlineUsers' || v.core_type !== 'xray' || v.core_version !== '26.7.28' || !isNonEmptyString(v.revision_id) || !isTimestamp(v.observed_at) || !Array.isArray(v.client_ids) || !v.client_ids.every(isNonEmptyString) || new Set(v.client_ids).size !== v.client_ids.length) return false;
-    } else if (!['source_unavailable','not_enabled','unsupported','generation_changed','read_failed','identity_unknown','invalid'].some(reason => c.error === `xray_online.${reason}`) || c.value !== null) return false;
-  }
+  if (value.xray_online !== undefined && value.xray_online !== null && !isSavedXrayOnlineSection(value.xray_online, id)) return false;
   const traffic = (value.traffic as JsonObject).value;
   if (!isObject(traffic)) return false;
   const exact = (v: unknown) => typeof v === 'string' && /^-?\d+$/.test(v);
@@ -1394,7 +1396,9 @@ function isNodeResourceHistory(value: unknown, id: string, query: NodeResourceHi
  const unavailable = (v: unknown) => v === null || isObject(v) && Object.values(v).every(x => x === 'unavailable');
  if (!isObject(value) || value.node_id !== id || value.resource !== query.resource || !utc(value.from) || !utc(value.to) || !utc(value.read_at) || !isTimestamp(query.from) || !isTimestamp(query.to) || resourceTime(value.from) !== resourceTime(query.from) || resourceTime(value.to) !== resourceTime(query.to) || resourceTime(value.from) >= resourceTime(value.to) || !Array.isArray(value.items) || value.items.length > query.limit || !(value.next_cursor === null || isNonEmptyString(value.next_cursor))) return false;
  return value.items.every(i => {
-  if (!isObject(i) || !exact(i.sample_id, false) || BigInt(String(i.sample_id)) < 1n || !utc(i.received_at) || resourceTime(i.received_at) < resourceTime(value.from as string) || resourceTime(i.received_at) >= resourceTime(value.to as string) || !isObject(i.section)) return false;
+  if (!isObject(i) || !exact(i.sample_id, false) || BigInt(String(i.sample_id)) < 1n || !utc(i.received_at) || resourceTime(i.received_at) < resourceTime(value.from as string) || resourceTime(i.received_at) >= resourceTime(value.to as string)) return false;
+  if (query.resource === 'xray_online') return i.section === null || isObject(i.section) && exact(i.section.duration_ns, false) && isSavedXrayOnlineSection(i.section, id);
+  if (!isObject(i.section)) return false;
   const section = i.section, v = section.value;
   if (!exact(section.duration_ns, false) || !(section.error === null || section.error === 'section_failed') || !isObject(v) || !unavailable(v.unavailable)) return false;
   if (query.resource === 'system') return nullable(v.cpu, {usage_percent: number, sample_interval_ms: int}) && nullable(v.load, {load1:number, load5:number, load15:number}) && nullable(v.memory, bytes(['total_bytes','available_bytes','used_bytes'])) && nullable(v.swap, bytes(['total_bytes','free_bytes','used_bytes'])) && nullable(v.disk, {...bytes(['total_bytes','free_bytes','used_bytes']), path:x => typeof x === 'string'}) && (v.network === null || Array.isArray(v.network) && v.network.every(n => isObject(n) && typeof n.name === 'string' && exact(n.received_bytes) && exact(n.sent_bytes))) && nullable(v.uptime, bytes(['seconds'])) && nullable(v.kernel, {release:x => typeof x === 'string'});

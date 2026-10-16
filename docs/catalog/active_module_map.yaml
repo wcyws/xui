@@ -535,7 +535,7 @@
     - PM07 minimal bundle contract
 - pm: PM09
   title: Telemetry, Events & Dashboard Read Models
-  outcome: "Node指标/事件/观察采集持久化与安全读模型；原完整raw供Node计量、system/Xray和三scope接收历史，原值/时间/历史ID及固定上界续读保持。C28-F03独立消费PM10同tx中央B正入账历史，#2073 Web复用同一分页事件作精确总览，无新账本。#2075固定Core同代/实际启用/身份来源只读观察经原snapshot/defaultpoll/latest/安全GET到每Node Dashboard，可信成功空才0、失败独立不可用；跨Node在线去重/在线历史、自然人数/精确连接及F07缺连接/traffic来源仍后继。"
+  outcome: "Node指标/事件/观察采集持久化与安全读模型；原完整raw供Node计量、system/Xray和三scope接收历史，原值/时间/历史ID及固定上界续读保持。C28-F03独立消费PM10同tx中央B正入账历史，#2073 Web复用同一分页事件作精确总览，无新账本。#2075固定Core同代/实际启用/身份来源只读观察经原snapshot/defaultpoll/latest/安全GET到每Node Dashboard，可信成功空才0、失败独立不可用；#2077同份raw经原resource-history第三resource供正常Statistics显示每点原ClientID/身份数及三时间，可信空与缺错、原v2真实续页/恢复和同库重开保持，无新采集/writer；跨Node在线去重、自然人数/精确连接及F07缺连接/traffic来源仍后继。"
   wave: Wave 3
   function_count: 42
   function_points: 113
@@ -1015,7 +1015,7 @@
   - C24-F01
 - pm: PM16
   title: Web Application & Operations UI
-  outcome: "统一REST SPA与正常配置/身份/部署/运维页面；Statistics保Node/current mode、system/Xray、三scope接收历史及独立中央B正入账历史/真实分页，#2073同一已加载事件的全体/原Client/来源Node双向BigInt总览保原明细/未完小计/固定上界耗尽与重读隔离，非Node A或发生期。#2075 Dashboard原同份Node detail GET展示最近采集在线ClientID去重列表/数量及观察/接收/读取时间，不新增timer/采集或冒当前在线；跨Node在线去重/身份历史、自然人数/精确连接和当前全局执行仍后继。"
+  outcome: "统一REST SPA与正常配置/身份/部署/运维页面；Statistics保Node/current mode、system/Xray、三scope接收历史及独立中央B正入账历史/真实分页，#2073同一已加载事件的全体/原Client/来源Node双向BigInt总览保原明细/未完小计/固定上界耗尽与重读隔离，非Node A或发生期。#2075 Dashboard原同份Node detail GET展示最近采集在线ClientID去重列表/数量及观察/接收/读取时间，不新增timer/采集或冒当前在线；#2077同份raw经原resource-history第三resource供正常Statistics显示每点原ClientID/身份数及三时间，可信空与缺错、原v2真实续页/恢复和同库重开保持，无新采集/writer；跨Node在线去重、自然人数/精确连接和当前全局执行仍后继。"
   wave: Wave 1 foundation; Wave 3-5 features
   function_count: 17
   function_points: 40

@@ -1,12 +1,20 @@
 # PM09 — Telemetry, Events & Dashboard Read Models
 
-## 当前任务：Dashboard 最近在线 Client 身份观察 #2075
+## 当前任务：Statistics 每 Node 在线 Client 身份接收历史 #2077
 
-Integrating `PM09-2075` 直属 `SUPERVISOR`；唯一 [#2075](https://github.com/wcyws/xui/issues/2075)，领域 [#805](https://github.com/wcyws/xui/issues/805)、持续 [#1403](https://github.com/wcyws/xui/issues/1403)。[唯一合同](workers/node-online-observation.md)冻结新Compiler online能力、同Agent owner只读当前代/身份来源→独立snapshot段→原默认30秒poll/raw/latest→现Node详情GET→Dashboard同份GET。永久owner不变，无新endpoint/schema/账本/调度。
+Integrating `PM09-2077` 直属稳定 `SUPERVISOR`；唯一 [#2077](https://github.com/wcyws/xui/issues/2077) / [产品 PR #2078](https://github.com/wcyws/xui/pull/2078)，领域 [#805](https://github.com/wcyws/xui/issues/805)、持续 [#1403](https://github.com/wcyws/xui/issues/1403)。[唯一合同](workers/node-online-history.md)冻结原完整raw历史→原resource-history新增xray_online→正常Statistics原资源面板，真实固定上界续页、每点原ClientID列表/身份数和观察/接收/读取三时间、成功空与缺错及同DB-key重开。沿#2075已交来源/安全投影和#2067历史读侧，不新建writer/schema/采集/endpoint；永久ownership保持。
 
-本Role要求与提醒：显示每Node“最近采集在线 Client 身份”的原ClientID去重列表/数量及观察/接收/读取时间，不称自然人数、连接数或当前在线；只有实际启用/同代/映射已核且成功空才0。旧配置/缺段/失败独立unavailable；读取不恢复/采集/改window或blocked，不以RuntimeConfirmation/配额成功作为在线定义，不改旧全局流量gate，不自动Push或重写旧revision。完整授权/Reference/精确路径、派工前独立输入hash、真实VLESS/HY2关键路径和剩余owner均在唯一合同。
+本Role要求/提醒：旧点不称现在在线、自然人数/IP/连接或持续在线时长；历史身份不按当前Binding裁剪，未知/失败不补零，只有可信成功空才0。完整适用spec、固定Reference、精确允许路径、正常运行材料及派工前独立输入/hash见唯一合同。PM root自有sol/max、never/full、assigned `/work/xui/.worktrees/pm09-node-online-history-2077`、唯一 `codex/pm09-node-online-history-2077`、clean基线5413250b及原生非空turn/列表已核；唯一正式 `WORKER-PM09-2077` 由PM分配detached树，初始current默认sol/high（已核清来源/合同的有界集成），启动实况取原Issue/消息箱。Worker单写代码/参数化材料，PM单写docs/catalog、审spec/材料/生产链并本人不同预选新DB-key亲验、同PR合并和Worker验收归档/资源收口，整个目标才delivered。
 
-PM root自有 `gpt-6.1-sol/max`、never/full、指定clean `a07c98ea`已核；唯一产品分支 `codex/pm09-node-online-observation-2075`。仅分配一个正式Worker，current默认 `gpt-6.1-sol/high`：产品/来源已冻结，按合同先证明最不确定Agent seam。Worker负责代码和参数化正常嵌入SPA/真实流量证明材料；PM负责审材料与本人不同预选新DB-key亲验、同PR current/catalog、合并及Worker验收归档/资源收口，全部完成才delivered。动态启动、checkpoint与生命周期取原Issue/消息箱和本题local；准备不代表实现或交付。已accepted成果不恢复，禁止辅助agent。
+VM10.1.2.22按Worker→PM→Supervisor串行，旧服务/八关键文件/挂载及指定资源保全，不用Docker/辅助agent，不恢复accepted或管理独立文档链。checkpoint纠偏非审批，未阻塞继续。当前root Supervisor是前任正常自动创建的继任，本周期及必要收口完成后由用户手动跨用户capi，不再自动创建下一Supervisor；现在不迁移/复制认证。跨Node身份去重、自然人数/精确连接/入口归属、F07专属traffic来源及calendar/reset/当前执行仍原owner后继。
+
+本能力已实现并由PM本人以派工前不同Alder输入、新DB-key亲跑正常embedded SPA/default30s poll/外部官方Core：64秒64heartbeat、四个真实空→非空→非空→关流空历史点，原ID/七字段/三时间raw-DB-HTTP-DOM、limit1真续页/新上界、SQL500同页恢复、同库重开及静态46schema/22表全行BLOB保全通过。完整实际命令、原件/Reference及证明限制只取[唯一验收正文](workers/node-online-history.md#实际实现材料与-pm-独立验收)；同产品PR完整current/catalog、精确merge/Worker验收归档与资源/Git终态取原Issue/消息箱，不从此段预写生命周期。VM原八文件/服务/挂载和无关PID保持，本题进程/端口退出并交回Supervisor；小型proof原件按共享映射保全。
+
+## 已交 Dashboard 最近在线 Client 身份观察 #2075
+
+[#2075/#2076唯一合同及原独立亲验](workers/node-online-observation.md)已交固定官方Core GetAllOnlineUsers来源：新Compiler开启online能力，原Agent owner只读核同代/实际flag/配对身份→独立xray_online段→原默认30秒poll/raw/latest→原Node详情GET→Dashboard同份GET。每Node原ClientID排序去重列表/数量及observed_at/received_at/read_at保持；同代来源可信且成功空才0，缺段/未启用/来源缺证/失败独立不可用，不冒自然人数/IP/连接数或现在在线。读取不恢复/采集/改window或blocked，不以RuntimeConfirmation/配额成功作在线定义，不改旧计量/Apply gate或自动Push旧revision。
+
+旧来源/双协议与代际证明按其固定版本复用，精确产品合并、Worker验收归档和资源入口取原Issue/消息箱；不恢复accepted。当前每Node历史消费由[#2077](workers/node-online-history.md)沿同份raw/原安全投影及资源面板承接，跨Node在线去重和缺专属连接/traffic来源仍原owner后继。
 
 ## 中央 Client B 正入账范围 consumer #2071
 
@@ -296,9 +304,9 @@ httpapi/dashboard.NewSummaryHandler(reader)
 
 #### Ownership boundary
 
-- PM09：C22-F01 orchestration、C22-F02 poll、C22-F03 typed NodeObservation parser、C22-F04 存储编排、C01-F35/F36 独立readiness与完整观察persistence、read-model provenance。F04保原traffic→F11/F12，#2011由F02另调完整观察保存；最近完整观察/只读详情已接通，可信三字段由#2056独立management_health写入；#2065追加完整raw供Node范围读，#2067消费system/Xray，#2069补client/inbound/outbound范围与正常Statistics；不代表applied或完整F04。
+- PM09：C22-F01 orchestration、C22-F02 poll、C22-F03 typed NodeObservation parser、C22-F04 存储编排、C01-F35/F36 独立readiness与完整观察persistence、read-model provenance。F04保原traffic→F11/F12，#2011由F02另调完整观察保存；最近完整观察/只读详情已接通，可信三字段由#2056独立management_health写入；#2065追加完整raw供Node范围读，#2067消费system/Xray，#2069补client/inbound/outbound范围，#2077沿原resource-history增加xray_online身份历史与正常Statistics；不代表applied或完整F04。
 - PM00：composition root、HTTP lifecycle/cancel/wait/resource close；PM16：production REST/UI；PM03：SSH。已有 command/lifecycle/REST 不再列作未来 blocker。
-- C01-F35/F36只负责readiness/latest，#2065的C01-F37/F38负责独立Node接收观察历史与真实范围读，不替代PM10账本或PM07 applied核对。#2067系统/Xray与#2069三类scope复用同份raw范围读；中央B正入账范围由[PM10 #2071](../PM10/workers/client-b-history.md)专属同tx历史provider供C28-F03消费，不从raw回填或扩为第二份账本；完整聚合仍后继。
+- C01-F35/F36只负责readiness/latest，#2065的C01-F37/F38负责独立Node接收观察历史与真实范围读，不替代PM10账本或PM07 applied核对。#2067系统/Xray、#2069三类scope与#2077在线身份历史复用同份raw范围读；中央B正入账范围由[PM10 #2071](../PM10/workers/client-b-history.md)专属同tx历史provider供C28-F03消费，不从raw回填或扩为第二份账本；完整聚合仍后继。
 
 #### PM09-CONSUMER-CONTRACT
 

@@ -1,11 +1,13 @@
-import type { NodeResourceHistory, NodeResourceHistoryItem, SavedSystem, SavedXray } from '../../api/types';
+import type { NodeResourceHistory, NodeResourceHistoryItem, SavedSystem, SavedXray, SavedXrayOnline } from '../../api/types';
 export type ResourceMetric = { id:string; label:string; unit:string; value:(i:NodeResourceHistoryItem) => string | null };
 export function resourceMetrics(data:NodeResourceHistory):ResourceMetric[] {
  const metrics:ResourceMetric[] = [];
- if (data.resource === 'system') {
+ if (data.resource === 'xray_online') {
+  metrics.push({id:'online',label:'在线 Client 身份数',unit:'身份',value:i=> i.section && i.section.error === null && i.section.value !== null ? String((i.section.value as SavedXrayOnline).client_ids.length) : null});
+ } else if (data.resource === 'system') {
   const field = (id:string, label:string, unit:string, section:keyof SavedSystem, get:(s:SavedSystem) => string | number | null | undefined) => metrics.push({id,label,unit,value:i => {
-   const s=i.section.value as SavedSystem;
-   if (i.section.error !== null || s.unavailable?.[section]) return null;
+   const s=i.section?.value as SavedSystem;
+   if (!i.section || i.section.error !== null || s.unavailable?.[section]) return null;
    const v=get(s);return v === null || v === undefined ? null : String(v);
   }});
   field('cpu','CPU busy','%', 'cpu',s=>s.cpu?.usage_percent);
@@ -15,12 +17,12 @@ export function resourceMetrics(data:NodeResourceHistory):ResourceMetric[] {
    for(const key of keys) field(`${group}.${key}`,`${group} ${key}`,'B',group,s=>(s[group] as Record<string,string> | null)?.[key]);
   }
   field('uptime','Uptime','s','uptime',s=>s.uptime?.seconds);
-  const names=new Set(data.items.filter(i=>i.section.error===null).flatMap(i=>(i.section.value as SavedSystem).network?.map(n=>n.name) ?? []));
+  const names=new Set(data.items.filter(i=>i.section?.error===null).flatMap(i=>(i.section!.value as SavedSystem).network?.map(n=>n.name) ?? []));
   for(const name of names) for(const [direction,key] of [['RX','received_bytes'],['TX','sent_bytes']] as const) field(`${direction}:${name}`,`${name} 累计 ${direction}`,'B','network',s=>s.network?.find(n=>n.name===name)?.[key]);
  } else {
   for(const [id,label,unit] of [['rss','Xray RSS','B'],['restart','自动重启计数','次']] as const) metrics.push({id,label,unit,value:i=>{
-   const x=i.section.value as SavedXray;
-   if(i.section.error!==null || x.unavailable?.[id==='rss'?'runtime':'automatic_restart_count'])return null;
+   const x=i.section?.value as SavedXray;
+   if(!i.section || i.section.error!==null || x.unavailable?.[id==='rss'?'runtime':'automatic_restart_count'])return null;
    return id==='rss' ? x.runtime?.rss_bytes ?? null : x.automatic_restart_count;
   }});
  }

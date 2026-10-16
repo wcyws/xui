@@ -1,10 +1,23 @@
 import type { ReactNode } from 'react';
-import type { HistoryResource, SavedSystem, SavedXray } from '../../api/types';
+import type { HistoryResource, SavedSystem, SavedXray, SavedXrayOnline } from '../../api/types';
 
 function Field({label, value, unavailable}: {label:string; value:ReactNode; unavailable?:string}) {
  return <div><dt>{label}</dt><dd>{unavailable || value === null || value === undefined ? '未取得（unavailable）' : value}</dd></div>;
 }
-export function ResourceDetails({resource, value}: {resource:HistoryResource; value:SavedSystem | SavedXray}) {
+export function ResourceDetails({resource, value}: {resource:HistoryResource; value:SavedSystem | SavedXray | SavedXrayOnline | null}) {
+ if (value === null) return <p>未取得（unavailable）</p>;
+ if (resource === 'xray_online') {
+  const online = value as SavedXrayOnline;
+  return <dl className="kv">
+   <Field label="Node ID" value={online.node_id}/>
+   <Field label="在线 Client 身份数" value={online.client_ids.length}/>
+   <Field label="全部原 ClientID" value={online.client_ids.length === 0 ? '可信成功空集合（0 个身份）' : <ul>{online.client_ids.map(id=><li key={id}>{id}</li>)}</ul>}/>
+   <Field label="Source" value={online.source}/>
+   <Field label="Revision ID" value={online.revision_id}/>
+   <Field label="Core type / version" value={`${online.core_type} / ${online.core_version}`}/>
+   <Field label="Node observed_at（原观察时刻）" value={online.observed_at}/>
+  </dl>;
+ }
  if (resource === 'system') {
   const s = value as SavedSystem;
   return <dl className="kv">

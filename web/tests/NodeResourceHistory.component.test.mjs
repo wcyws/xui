@@ -33,6 +33,16 @@ try{
  await change('资源','xray');await query();await resolve(page('x1','xray'));assert.match(text(),/9007199254741553/);assert.match(text(),/成功空集合/);await change('资源指标','restart');assert.match(JSON.stringify(renderer.root.findByType('title').children),/: 0 次/);
  await query();const failed=page('failed','xray');failed.value.items[0].section.error='section_failed';await resolve(failed);assert.equal(renderer.root.findAllByType('circle').length,0);assert.doesNotMatch(text(),/9007199254741553/);assert.match(text(),/段采集失败/);
  await query();await resolve({...page('empty','xray'),value:{...page('empty','xray').value,items:[]}});assert.match(text(),/此范围没有资源接收记录/);
+ await change('资源','xray_online');await query();
+ const online={node_id:'A',source:'xray.stats.GetAllOnlineUsers',revision_id:'original-r',core_type:'xray',core_version:'26.7.28',observed_at:'2026-10-15T23:59:59Z',client_ids:['client-original','client-second']};
+ const firstOnline=page('o1','xray_online','online-cursor',online);await resolve(firstOnline);
+ assert.match(text(),/client-original/);assert.match(text(),/client-second/);assert.match(text(),/original-r/);assert.match(text(),/2026-10-15T23:59:59Z/);assert.match(JSON.stringify(renderer.root.findByType('title').children),/: 2 身份/);
+ assert.equal(renderer.root.findAllByType('circle')[0].props.cx,173.6);
+ await click('继续加载资源');await resolve({ok:false,error:{cause:'backend_error',code:'INTERNAL_ERROR',message:'internal error'}});assert.match(text(),/client-original/);assert.match(text(),/资源续读失败/);
+ await click('重试资源继续加载');assert.equal(requests.at(-1).q.cursor,'online-cursor');
+ const more=page('o2','xray_online',null,{...online,client_ids:[]});more.value.items.push({sample_id:'o3',received_at:'2026-10-16T00:00:04Z',section:null},{sample_id:'o4',received_at:'2026-10-16T00:00:06Z',section:{value:null,duration_ns:'0',error:'xray_online.invalid'}});await resolve(more);
+ assert.equal(renderer.root.findAllByType('circle').length,2);assert.match(text(),/可信成功空集合/);assert.match(text(),/旧记录缺在线段/);assert.match(text(),/xray_online.invalid/);assert.equal(renderer.root.findAllByType('circle')[1].props.cy,150);
+ await click('重读资源当前范围');const lateOnline=requests.at(-1);await change('资源','system');await change('资源','xray_online');await act(async()=>lateOnline.resolve(page('late-online','xray_online',null,online)));assert.doesNotMatch(text(),/late-online/);
  await query();const unmounted=requests.at(-1);await act(async()=>renderer.unmount());await act(async()=>unmounted.resolve(page('after-unmount')));
  console.log('Resource history REST shape/precision and component metrics/availability/keyset/source ABA/input/reread/unmount PASS');
 }finally{if(renderer)renderer.unmount();await vite.close();}

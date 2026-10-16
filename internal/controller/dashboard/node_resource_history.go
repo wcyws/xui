@@ -53,6 +53,9 @@ func (r *NodeResourceHistoryReader) GetSystemHistory(ctx context.Context, id str
 func (r *NodeResourceHistoryReader) GetXrayHistory(ctx context.Context, id string, q NodeResourceHistoryQuery) (NodeResourceHistory, error) {
 	return r.get(ctx, id, "xray", q)
 }
+func (r *NodeResourceHistoryReader) GetXrayOnlineHistory(ctx context.Context, id string, q NodeResourceHistoryQuery) (NodeResourceHistory, error) {
+	return r.get(ctx, id, "xray_online", q)
+}
 func (r *NodeResourceHistoryReader) get(ctx context.Context, id, resource string, q NodeResourceHistoryQuery) (NodeResourceHistory, error) {
 	if !q.From.Before(q.To) || q.Limit < 1 || q.Limit > 500 {
 		return NodeResourceHistory{}, invalidResourceHistoryQuery()
