@@ -25,7 +25,7 @@ const (
 	// EventRouterBuilt identifies the single construction-time router log.
 	EventRouterBuilt = "HTTP_ROUTER_BUILT"
 
-	routerRouteCount = 67
+	routerRouteCount = 68
 )
 
 // Services is the caller-owned dependency bundle for BuildRouter. It contains
@@ -33,67 +33,68 @@ const (
 // create/list/update/SSH test, Task read/list, and system operation service
 // seams, the optional dashboard summary reader, and the injected SPA handler.
 type Services struct {
-	NodeTrafficHistoryReader dashboardhttp.NodeTrafficHistoryReader
-	NodeCards                *controllerdashboard.NodeCards
-	NodeProber               nodehttp.NodeProber
-	ProviderCleaner          systemopshttp.ProviderCleaner
-	NetworkTuner             systemopshttp.NetworkTuner
-	CustomCommandRunner      systemopshttp.CustomCommandRunner
-	SystemUpgrader           systemopshttp.SystemUpgrader
-	AptUpdater               systemopshttp.AptUpdater
-	NodeRebooter             systemopshttp.NodeRebooter
-	NodeCloner               templatehttp.NodeCloner
-	TemplateService          templatehttp.TemplateService
-	StaticExporter           exporthttp.StaticExporter
-	AllClientsExporter       exporthttp.AllClientsExporter
-	InboundCopier            templatehttp.InboundCopier
-	OutboundCopier           templatehttp.OutboundCopier
-	RealityShortIDGenerator  securityhttp.RealityShortIDGenerator
-	RealityKeyPairGenerator  securityhttp.RealityKeyPairGenerator
-	NodeDetailReader         nodehttp.NodeDetailReader
-	NodeTrafficReader        traffichttp.NodeTrafficReader
-	NodeTrafficResetter      traffichttp.NodeTrafficResetter
-	NodeBootstrapper         bootstraphttp.NodeBootstrapper
-	TrafficPolicy            traffichttp.PolicyService
-	ClientTrafficReader      traffichttp.ClientTrafficReader
-	ClientObservationReader  traffichttp.ClientObservationReader
-	ClientCycleReader        traffichttp.ClientCycleReader
-	ClientTrafficResetter    traffichttp.ClientTrafficResetter
-	ClientListReader         clienthttp.ClientListReader
-	ClientReader             clienthttp.ClientReader
-	ClientCreator            clienthttp.ClientCreator
-	ClientUpdater            clienthttp.ClientUpdater
-	ClientDeleter            clienthttp.ClientDeleter
-	ClientAssigner           clienthttp.ClientAssigner
-	ClientUnassigner         clienthttp.ClientUnassigner
-	CredentialReader         credentialhttp.CredentialReader
-	CredentialListReader     credentialhttp.CredentialListReader
-	CredentialCreator        credentialhttp.CredentialCreator
-	CredentialUpdater        credentialhttp.CredentialUpdater
-	CredentialDeleter        credentialhttp.CredentialDeleter
-	DraftReader              httpdrafts.DraftReader
-	DraftPatcher             httpdrafts.DraftPatcher
-	DraftValidator           httpdrafts.DraftValidator
-	DraftCompiler            httpdrafts.DraftCompiler
-	DraftDiffer              httpdrafts.DraftDiffer
-	RevisionLister           httpdrafts.RevisionLister
-	DraftResetter            httpdrafts.DraftResetter
-	NodePusher               deploymenthttp.NodePusher
-	NodeCreator              nodehttp.NodeCreator
-	NodeListReader           nodehttp.NodeListReader
-	NodeUpdater              nodehttp.NodeUpdater
-	NodeDeleter              nodehttp.NodeDeleter
-	NodeSSHTester            nodehttp.NodeSSHTester
-	NodeHostKeyConfirmer     nodehttp.HostKeyConfirmer
-	TaskReader               taskhttp.TaskReader
-	TaskLogReader            taskhttp.TaskLogReader
-	TaskListReader           taskhttp.TaskListReader
-	KernelListReader         systemopshttp.KernelListReader
-	KernelInstaller          systemopshttp.KernelInstaller
-	KernelDefaultReader      systemopshttp.KernelDefaultReader
-	KernelDefaultSetter      systemopshttp.KernelDefaultSetter
-	DashboardSummaryReader   controllerdashboard.SummaryReader
-	SPA                      http.Handler
+	NodeTrafficHistoryReader  dashboardhttp.NodeTrafficHistoryReader
+	NodeResourceHistoryReader dashboardhttp.NodeResourceHistoryReader
+	NodeCards                 *controllerdashboard.NodeCards
+	NodeProber                nodehttp.NodeProber
+	ProviderCleaner           systemopshttp.ProviderCleaner
+	NetworkTuner              systemopshttp.NetworkTuner
+	CustomCommandRunner       systemopshttp.CustomCommandRunner
+	SystemUpgrader            systemopshttp.SystemUpgrader
+	AptUpdater                systemopshttp.AptUpdater
+	NodeRebooter              systemopshttp.NodeRebooter
+	NodeCloner                templatehttp.NodeCloner
+	TemplateService           templatehttp.TemplateService
+	StaticExporter            exporthttp.StaticExporter
+	AllClientsExporter        exporthttp.AllClientsExporter
+	InboundCopier             templatehttp.InboundCopier
+	OutboundCopier            templatehttp.OutboundCopier
+	RealityShortIDGenerator   securityhttp.RealityShortIDGenerator
+	RealityKeyPairGenerator   securityhttp.RealityKeyPairGenerator
+	NodeDetailReader          nodehttp.NodeDetailReader
+	NodeTrafficReader         traffichttp.NodeTrafficReader
+	NodeTrafficResetter       traffichttp.NodeTrafficResetter
+	NodeBootstrapper          bootstraphttp.NodeBootstrapper
+	TrafficPolicy             traffichttp.PolicyService
+	ClientTrafficReader       traffichttp.ClientTrafficReader
+	ClientObservationReader   traffichttp.ClientObservationReader
+	ClientCycleReader         traffichttp.ClientCycleReader
+	ClientTrafficResetter     traffichttp.ClientTrafficResetter
+	ClientListReader          clienthttp.ClientListReader
+	ClientReader              clienthttp.ClientReader
+	ClientCreator             clienthttp.ClientCreator
+	ClientUpdater             clienthttp.ClientUpdater
+	ClientDeleter             clienthttp.ClientDeleter
+	ClientAssigner            clienthttp.ClientAssigner
+	ClientUnassigner          clienthttp.ClientUnassigner
+	CredentialReader          credentialhttp.CredentialReader
+	CredentialListReader      credentialhttp.CredentialListReader
+	CredentialCreator         credentialhttp.CredentialCreator
+	CredentialUpdater         credentialhttp.CredentialUpdater
+	CredentialDeleter         credentialhttp.CredentialDeleter
+	DraftReader               httpdrafts.DraftReader
+	DraftPatcher              httpdrafts.DraftPatcher
+	DraftValidator            httpdrafts.DraftValidator
+	DraftCompiler             httpdrafts.DraftCompiler
+	DraftDiffer               httpdrafts.DraftDiffer
+	RevisionLister            httpdrafts.RevisionLister
+	DraftResetter             httpdrafts.DraftResetter
+	NodePusher                deploymenthttp.NodePusher
+	NodeCreator               nodehttp.NodeCreator
+	NodeListReader            nodehttp.NodeListReader
+	NodeUpdater               nodehttp.NodeUpdater
+	NodeDeleter               nodehttp.NodeDeleter
+	NodeSSHTester             nodehttp.NodeSSHTester
+	NodeHostKeyConfirmer      nodehttp.HostKeyConfirmer
+	TaskReader                taskhttp.TaskReader
+	TaskLogReader             taskhttp.TaskLogReader
+	TaskListReader            taskhttp.TaskListReader
+	KernelListReader          systemopshttp.KernelListReader
+	KernelInstaller           systemopshttp.KernelInstaller
+	KernelDefaultReader       systemopshttp.KernelDefaultReader
+	KernelDefaultSetter       systemopshttp.KernelDefaultSetter
+	DashboardSummaryReader    controllerdashboard.SummaryReader
+	SPA                       http.Handler
 }
 
 // BuildRouter composes the credential, Draft get/patch/validate/compile, Node
@@ -102,6 +103,7 @@ type Services struct {
 // services, repositories, databases, or other process dependencies.
 func BuildRouter(services Services) http.Handler {
 	api := http.NewServeMux()
+	api.Handle("GET /api/v1/nodes/{id}/resource-history", dashboardhttp.NewNodeResourceHistoryHandler(services.NodeResourceHistoryReader))
 	api.Handle("GET /api/v1/nodes/{id}/traffic-history", dashboardhttp.NewNodeTrafficHistoryHandler(services.NodeTrafficHistoryReader))
 	api.Handle("GET /api/v1/nodes/{id}/system/services/remove", systemopshttp.NewProviderCleanupHandler(services.ProviderCleaner))
 	api.Handle("POST /api/v1/nodes/{id}/system/services/remove", systemopshttp.NewProviderCleanupHandler(services.ProviderCleaner))

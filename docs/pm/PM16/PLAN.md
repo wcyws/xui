@@ -7,7 +7,7 @@
 
 当前 [#2016 Clients B 观察](../PM10/workers/client-observation.md)由 integrating PM10 实现并完成本人独立产品亲验：在实际 Client 下独立只读中心当前 B 与每个当前 Binding 节点最近持久观察 B，分列四类时间、已知相同/不同/未知，保原身份/Binding/B/账本/reset/导出。初次/显式刷新，无poll/sync，历史相同不确认当前执行；正常嵌入SPA/同key新进程-browser/真实失败恢复/16表读零写零SSH亲验已通过，原始材料与边界见该任务，永久PM16 ownership保持。
 
-#2011 最近完整观察/正常只读详情已由 integrating PM09-2011 交付，完整合同与亲验见 [唯一任务](../PM09/workers/node-latest-details.md)。正常Nodes明确详情、关闭、重读只取同DB已保存观察；原管理/Clone/A/Task保持。Dashboard 已有 #2056 独立管理readiness/逐入口检查；[#2061](workers/dashboard-node-resources.md)将同一安全详情的system/Xray最近资源接入每个Node卡和原30秒纯GET刷新。原received_at与本次read_at分列，精确整数/原单位、未采集/段失败/字段不可用/读错及逐Node迟到隔离保持；Node计量接收历史由[#2065](../PM09/workers/node-traffic-history.md)独立Statistics范围点表消费；系统/Xray及其它scope历史、全局B范围/流量总览、人数聚合和当前执行保证仍后继，不据旧观察宣称当前在线或限制已执行。node_observations及#2065新增node_traffic_history均纳入原DeleteUnused同tx保护，以下#2009八表与15非空表证明保留其原交付时点。
+#2011 最近完整观察/正常只读详情已由 integrating PM09-2011 交付，完整合同与亲验见 [唯一任务](../PM09/workers/node-latest-details.md)。正常Nodes明确详情、关闭、重读只取同DB已保存观察；原管理/Clone/A/Task保持。Dashboard 已有 #2056 独立管理readiness/逐入口检查；[#2061](workers/dashboard-node-resources.md)将同一安全详情的system/Xray最近资源接入每个Node卡和原30秒纯GET刷新。原received_at与本次read_at分列，精确整数/原单位、未采集/段失败/字段不可用/读错及逐Node迟到隔离保持；Node计量接收历史由[#2065](../PM09/workers/node-traffic-history.md)独立Statistics范围点表消费；[#2067资源历史](../PM09/workers/node-resource-history.md)复用原完整raw，在同Statistics共享Node、独立资源/UTC范围控件，以安全GET/真实时间离散点/精确详情和固定上界续读回看system八段/Xray四段；其它scope历史、全局B范围/流量总览、人数聚合和当前执行保证仍后继，不据旧观察宣称当前在线或限制已执行。node_observations及#2065新增node_traffic_history均纳入原DeleteUnused同tx保护，以下#2009八表与15非空表证明保留其原交付时点。
 
 ## 已交 #2009 证据与保全
 

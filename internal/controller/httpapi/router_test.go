@@ -317,7 +317,7 @@ func TestBuildRouter(t *testing.T) {
 	if got := strings.Count(logs.String(), EventRouterBuilt); got != 1 {
 		t.Fatalf("router build log count = %d, want 1; logs=%s", got, logs.String())
 	}
-	if !strings.Contains(logs.String(), "route_count=67") {
+	if !strings.Contains(logs.String(), "route_count=68") {
 		t.Fatalf("router build log route count missing: %s", logs.String())
 	}
 }

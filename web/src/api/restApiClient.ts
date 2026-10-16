@@ -1,3 +1,4 @@
+import type { NodeResourceHistory, NodeResourceHistoryQuery } from './types';
 import type { NodeTrafficHistory, NodeTrafficHistoryQuery } from './types';
 import type { NodeHealthCard, ProbeRecord, ProbeSelection } from './types';
 import type { NetworkTuningPreset, SystemUpgradeMode } from './types';
@@ -501,6 +502,20 @@ class RestApiClient implements ApiClient {
     return staticExportRequest(input, isStaticExportResult);
   }
 
+  async getNodeResourceHistory(id: string, query: NodeResourceHistoryQuery): Promise<Result<NodeResourceHistory>> {
+    const params = new URLSearchParams({ resource: query.resource, from: query.from, to: query.to, limit: String(query.limit) });
+    if (query.cursor !== undefined) params.set('cursor', query.cursor);
+    let response: Response;
+    try { response = await fetch(`${NODES_PATH}/${encodeURIComponent(id)}/resource-history?${params}`, { method: 'GET', cache: 'no-store' }); }
+    catch { return err('network', 'unreachable', 'Resource history is unreachable'); }
+    let body: unknown;
+    try { body = await response.json(); } catch { return err('fetch', 'invalid_response', 'Invalid resource history response'); }
+    const failure = parseBackendError(body);
+    if (failure) return { ok: false, error: failure };
+    if (response.status !== 200 || !isObject(body) || body.ok !== true || !isNonEmptyString(body.request_id) || !isNodeResourceHistory(body.data, id, query))
+      return err('fetch', 'invalid_response', 'Invalid resource history response');
+    return ok(body.data);
+  }
   async getNodeTrafficHistory(id: string, query: NodeTrafficHistoryQuery): Promise<Result<NodeTrafficHistory>> {
     const params = new URLSearchParams({ from: query.from, to: query.to, limit: String(query.limit) });
     if (query.cursor !== undefined) params.set('cursor', query.cursor);
@@ -1322,5 +1337,29 @@ function isNodeTrafficHistory(value: unknown, id: string): value is NodeTrafficH
   if (i.state === 'available') return i.source === 'persisted_node_counters' && isObject(i.node) && ['inbound_total', 'outbound_total', 'cycle_usage'].every(k => integer((i.node as JsonObject)[k])) && utc(i.node.updated_at);
   if (i.state === 'node_missing') return i.source === 'persisted_node_counters' && i.node === null;
   return (i.state === 'traffic_error' || i.state === 'source_mismatch') && i.source === null && i.node === null;
+ });
+}
+
+// Nanoseconds preserve sub-millisecond range boundaries and offset equivalence.
+function resourceTime(at: string): bigint {
+ const m = RFC3339.exec(at)!;
+ const whole = at.replace(/\.\d+(?=Z|[+-]\d{2}:\d{2}$)/, '');
+ return BigInt(Date.parse(whole)) * 1000000n + BigInt((m[7] ?? '').padEnd(9, '0'));
+}
+function isNodeResourceHistory(value: unknown, id: string, query: NodeResourceHistoryQuery): value is NodeResourceHistory {
+ const utc = (v: unknown): v is string => isTimestamp(v) && v.endsWith('Z');
+ const exact = (v: unknown, unsigned = true) => typeof v === 'string' && (unsigned ? /^\d+$/ : /^-?\d+$/).test(v) && BigInt(v) >= (unsigned ? 0n : -9223372036854775808n) && BigInt(v) <= (unsigned ? 18446744073709551615n : 9223372036854775807n);
+ const number = (v: unknown) => typeof v === 'number' && Number.isFinite(v);
+ const int = (v: unknown) => number(v) && Number.isSafeInteger(v);
+ const nullable = (v: unknown, fields: Record<string, (v: unknown) => boolean>) => v === null || isObject(v) && Object.entries(fields).every(([k, check]) => check(v[k]));
+ const bytes = (fields: string[]) => Object.fromEntries(fields.map(k => [k, (v: unknown) => exact(v)]));
+ const unavailable = (v: unknown) => v === null || isObject(v) && Object.values(v).every(x => x === 'unavailable');
+ if (!isObject(value) || value.node_id !== id || value.resource !== query.resource || !utc(value.from) || !utc(value.to) || !utc(value.read_at) || !isTimestamp(query.from) || !isTimestamp(query.to) || resourceTime(value.from) !== resourceTime(query.from) || resourceTime(value.to) !== resourceTime(query.to) || resourceTime(value.from) >= resourceTime(value.to) || !Array.isArray(value.items) || value.items.length > query.limit || !(value.next_cursor === null || isNonEmptyString(value.next_cursor))) return false;
+ return value.items.every(i => {
+  if (!isObject(i) || !exact(i.sample_id, false) || BigInt(String(i.sample_id)) < 1n || !utc(i.received_at) || resourceTime(i.received_at) < resourceTime(value.from as string) || resourceTime(i.received_at) >= resourceTime(value.to as string) || !isObject(i.section)) return false;
+  const section = i.section, v = section.value;
+  if (!exact(section.duration_ns, false) || !(section.error === null || section.error === 'section_failed') || !isObject(v) || !unavailable(v.unavailable)) return false;
+  if (query.resource === 'system') return nullable(v.cpu, {usage_percent: number, sample_interval_ms: int}) && nullable(v.load, {load1:number, load5:number, load15:number}) && nullable(v.memory, bytes(['total_bytes','available_bytes','used_bytes'])) && nullable(v.swap, bytes(['total_bytes','free_bytes','used_bytes'])) && nullable(v.disk, {...bytes(['total_bytes','free_bytes','used_bytes']), path:x => typeof x === 'string'}) && (v.network === null || Array.isArray(v.network) && v.network.every(n => isObject(n) && typeof n.name === 'string' && exact(n.received_bytes) && exact(n.sent_bytes))) && nullable(v.uptime, bytes(['seconds'])) && nullable(v.kernel, {release:x => typeof x === 'string'});
+  return nullable(v.runtime, {pid:int, rss_bytes:x => exact(x), started_at:isTimestamp, exit_status:int}) && (v.version === null || typeof v.version === 'string') && (v.automatic_restart_count === null || exact(v.automatic_restart_count)) && (v.listeners === null || Array.isArray(v.listeners) && v.listeners.every(l => isObject(l) && typeof l.protocol === 'string' && typeof l.address === 'string' && int(l.port) && Number(l.port) >= 0 && Number(l.port) <= 65535));
  });
 }

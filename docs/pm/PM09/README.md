@@ -1,5 +1,15 @@
 # PM09 — Telemetry, Events & Dashboard Read Models
 
+## Statistics 系统与 Xray 接收观察历史 #2067
+
+Integrating `PM09-2067` 直属稳定 `SUPERVISOR`，唯一 [Issue #2067](https://github.com/wcyws/xui/issues/2067)，原持续目标 [#1403](https://github.com/wcyws/xui/issues/1403)。[唯一 Worker 合同](workers/node-resource-history.md)冻结原完整 raw history→系统/Xray安全范围读→bodyless GET→正常 Statistics 离散点/精确详情/真实续页→同 DB-key 重开；复用已交 #2066 writer/schema/采集和固定上界 keyset，不重做 #2060/#2062/#2064/#2066。原 Node 流量查询和当前 mode 保持，C22-F07 无专属来源的连接/traffic、其它 scope/B 范围/聚合与人数仍后继。
+
+本 Role 要求与提醒：直接读完整 spec、实际 provider/consumer 与固定 Reference；未知/段错/字段 unavailable/真实零与空分别呈现，原 received_at/read_at/单位和精确整数保持，网卡累计不冒速率、listeners 不冒活跃连接，旧观察不确认现在 ready/应用/施限。普通实现自主，随交可运行材料、PM 派工前独立输入亲验；checkpoint 不作审批，关键冲突沿原链，不扩大范围或删除业务。
+
+Assigned `/work/xui/.worktrees/pm09-node-resource-history-2067`，唯一 `codex/pm09-node-resource-history-2067`，初始 `671016d66154d34b0b30f22c29c07c1c334415aa`；PM root 自有 `gpt-6.1-sol/max`、never/full，原生持久 thread/非空 turn/配置/权限/列表与 fresh Git 已核，证据在本题 PM 根/消息箱。只创建正式 `WORKER-PM09-2067`，默认 `gpt-6.1-sol/high`：来源/语义已核清，余下有界读侧集成；唯一正式 Worker 的真实 thread/非空 turn、sol/high、never/full、持久列表及启动理解回执已核，取[本题启动证据](https://github.com/wcyws/xui/issues/2067#issuecomment-6212257290)与消息箱。Worker 单写产品/材料，PM 单写合同/current/catalog，负责独立正常生产亲验、唯一 PR 合并及 Worker/必要资源收口；整个目标才 delivered。无辅助 agent、不恢复 accepted、不管理独立文档 Supervisor；VM 单写者串行，原件与指定资源保全。
+
+本片已实现并通过 PM 本人派工前不同输入、新 DB/key 的正常生产亲验：原默认 polling 真正建立资源点，系统/Xray真实范围/续页、20个本次VM指标/精确完整详情、真实SQL失败显式恢复和同库新Controller-browser回看通过；完整原raw/DB/HTTP/DOM字段、GET全schema/21表保全及旧服务/进程退出已核。新公共 API/REST/组件迟到与原Node历史基本回归、TypeScript/正常build亦通过；完整行为、Reference、材料/命令和证明限制见[唯一验收正文](workers/node-resource-history.md#实际接口材料与-pm-独立验收)。同一[PR #2068](https://github.com/wcyws/xui/pull/2068)交代码/current/catalog，精确merge/Worker验收归档和Git收口取原Issue/消息箱；不据本结果完成其余scope/B范围或F07缺来源目标。
+
 ## Node A fixed 可缺历史观察 #2048
 
 原完整snapshot新增独立可缺 `node_a_cycle`，同 owner 只读提供当前/最近计划及last/commit/next、当次execution/安全阶段/observed_at；IPC只投影安全九字段，不泄内部cause。坏段只使本段不可消费，成功NodeID在直接read及default raw保存两入口均核目标。原五段/确认、F11→提交后F12→独立完整raw保存仍各保真实结果；正常GET仅读同库，旧complete不确认当前在线或施限。实现和PM本人不同输入、原poller/零写零SSH/同key新进程-browser亲验见 [PM10 #2048](../PM10/workers/node-a-auto-cycle.md#pm-独立验收与产品收口)。
@@ -129,11 +139,11 @@ PM10 NodeTrafficReader经共享SSH按需执行原snapshot命令，由composition
 - 使用过 Reference 时，已记录 commit、查看文件、采用和拒绝内容。
 - 本领域 current、任务证据、接口交接与历史索引已同步，跨 ownership 文档缺口已交给 owning Role 并记录处理状态。
 
-## 正常 Statistics 的 Node 接收观察历史 #2065
+## 已交：Statistics 的 Node 接收观察历史 #2065
 
 Integrating `PM09-2065` 直属 `SUPERVISOR`；唯一 [Issue #2065](https://github.com/wcyws/xui/issues/2065)，分支 `codex/pm09-node-traffic-history`，初始 `73d93417f5941ae36287bb2e27c4a09f19d307fa`。[唯一 Worker 合同](workers/node-traffic-history.md)冻结真实共用 polling→同库追加→按中心接收时间 `[from,to)` 纯读→正常 Statistics 点图/精确表/真实续读及同 DB/key 重开，并同时确定 Worker 可运行材料与 PM 预先不同输入的本人亲验。
 
-本Role要求与提醒：仅交 node scope 原 inbound_total/outbound_total/cycle_usage；保原管理健康、F11/F12、latest、Task 和代理周期。累计不是区间消费，当前 mode 独立读取且不回算历史；零、空范围、缺行、段错误与来源不匹配分别展示，无补零/插值/假时间/ready或执行推断。系统/Xray与其余scope历史、全局B范围和Dashboard聚合仍后继；不称完整 C28-F03/C29-F11。通用要求取[USER_REQUIREMENTS](../../user/USER_REQUIREMENTS.md)与[DELIVERY](../../core/DELIVERY.md)。
+本Role要求与提醒：仅交 node scope 原 inbound_total/outbound_total/cycle_usage；保原管理健康、F11/F12、latest、Task 和代理周期。累计不是区间消费，当前 mode 独立读取且不回算历史；零、空范围、缺行、段错误与来源不匹配分别展示，无补零/插值/假时间/ready或执行推断。系统/Xray历史由[系统/Xray历史 #2067](workers/node-resource-history.md)承接；其余scope历史、全局B范围和Dashboard聚合仍后继，不称完整 C28-F03/C29-F11。通用要求取[USER_REQUIREMENTS](../../user/USER_REQUIREMENTS.md)与[DELIVERY](../../core/DELIVERY.md)。
 
 PM root自有环境 `gpt-6.1-sol/max`、never/full，原生thread/非空turn/权限/列表与fresh指定HEAD已核；启动证据取原Issue/消息箱。仅创建 `WORKER-PM09-2065`，默认 `gpt-6.1-sol/high`：产品含义/直接链已核清，余下为有界schema/范围读/Web集成。所有产品及材料由该Worker单写，PM负责合同/current/catalog、独立产品验收、合并及生命周期/资源收口；唯一正式Worker实际启动、非空turn/配置/列表及v1.1取版回执已核，证据取[原Issue启动记录](https://github.com/wcyws/xui/issues/2065#issuecomment-6211072722)与消息箱。#2060/#2062/#2064、accepted、暂停与指定保全资源保持，不管理独立文档Supervisor。
 
@@ -153,7 +163,7 @@ Integrating `PM09-2011` 直属 SUPERVISOR，唯一 [#2011](https://github.com/wc
 
 唯一正式 Worker 已交回固定产品和可复跑材料；PM本人审真实diff/provider/consumer，以派工前独立预期、新DB/key亲跑正常生产链、真实阶段失败及同DB-key重开，修正材料命名覆盖后独立核七份完整快照通过。产品与全部授权current/catalog同 [唯一PR #2014](https://github.com/wcyws/xui/pull/2014)；合同、输入/命令/证明限制见唯一任务，精确merge/Worker验收归档/Git资源终态取原Issue/消息箱。
 
-原30秒polling复用共享SSH/CLI/Agent/parser，把实际目标完整五段与可空确认的原stdout和中心received_at保存同库node_observations（3007）。先完成原F11及提交后F12，再独立保存；任一阶段失败保各自cause和已提交事实，traffic错误不抹掉其他成功段。正常Nodes明确选择/重读经bodyless GET只读Node与已存观察，精确64位十进制字符串、逐行旧时间、段error/unavailable与历史确认分开呈现；不SSH、不写、不据ok推ready或据旧runtime推当前执行。完整latest保存由PollNode独立调用C01-F35附属UpsertObservation；F04仍是原traffic入账阶段。Node接收历史由[#2065](workers/node-traffic-history.md)另调C01-F37追加，不改latest；其它scope/系统历史、applied与events仍须各自真实来源，不据此完成。
+原30秒polling复用共享SSH/CLI/Agent/parser，把实际目标完整五段与可空确认的原stdout和中心received_at保存同库node_observations（3007）。先完成原F11及提交后F12，再独立保存；任一阶段失败保各自cause和已提交事实，traffic错误不抹掉其他成功段。正常Nodes明确选择/重读经bodyless GET只读Node与已存观察，精确64位十进制字符串、逐行旧时间、段error/unavailable与历史确认分开呈现；不SSH、不写、不据ok推ready或据旧runtime推当前执行。完整latest保存由PollNode独立调用C01-F35附属UpsertObservation；F04仍是原traffic入账阶段。Node接收历史由[#2065](workers/node-traffic-history.md)另调C01-F37追加，不改latest；system/Xray由[系统/Xray历史 #2067](workers/node-resource-history.md)复用原完整raw；其它scope历史、applied与events仍须各自真实来源，不据此完成。
 
 ## 当前领域合同（2026-09-12）
 
@@ -349,7 +359,7 @@ N05-F07 已交付；N10-F04 `NewTrafficSnapshotCollector(provider).CollectTraffi
 
 同 Function 的 [#1978附属 ReadNodeObservation](../PM15/workers/static-links.md)已在薄 adapter 执行原 Node.Get/共享 SSH Run，一次固定 `xnode snapshot --json`、nil stdin，先处理 transport/exit 再一次未改 parser。internal 保同条 raw/read_at，核可用 Traffic/RuntimeConfirmation 的 NodeID；原 RunningConfig 持久行无 NodeID，不能替代独立 runtime confirmation；导出仅安全关联原 revision/core/observed_at/A-B/所选入站组决定。缺段、失效窗口或离线为 unknown，不合成 request_id 关联、ready/applied/执行；不 Poll/F11/F12/写中心 snapshot/Task/同步。原 parser 五段与隔离规则不改，PM独立原Push/实际确认与只读trace证明取唯一任务。
 
-完整Raw和RequestID供关联，不宣称已与发出request匹配。NodeObservation不合成node_id/observed_at/ready/applied/confirmed-zero，不改变三字段readiness。保PM10旧/解绑累计与逐行UpdatedAt、PM12当前PEM和完整LastResult.Time，多源非原子；duration不是采样时间。真实生产五源/F07→版本化F08→registry→parser已独立验证，具体签名、Reference、错误与固定证据见[本片task](workers/c22-f03-parse-node-snapshot.md)。C22-F04成功traffic段已直接消费既有PM10 F11 repository；C22-F02 单节点 SSH caller 已在 #1439 接续；#1447 的 C22-F01 可调用调度已消费 F02，PM00 #1456 已接入正式命令。C03-F08 production caller、其它scope/系统历史、applied与其余Agent命令仍按各自合同；完整latest及正常详情由#2011独立保存/只读consumer接通，#2065复用原parser补独立Node接收历史与正常Statistics。
+完整Raw和RequestID供关联，不宣称已与发出request匹配。NodeObservation不合成node_id/observed_at/ready/applied/confirmed-zero，不改变三字段readiness。保PM10旧/解绑累计与逐行UpdatedAt、PM12当前PEM和完整LastResult.Time，多源非原子；duration不是采样时间。真实生产五源/F07→版本化F08→registry→parser已独立验证，具体签名、Reference、错误与固定证据见[本片task](workers/c22-f03-parse-node-snapshot.md)。C22-F04成功traffic段已直接消费既有PM10 F11 repository；C22-F02 单节点 SSH caller 已在 #1439 接续；#1447 的 C22-F01 可调用调度已消费 F02，PM00 #1456 已接入正式命令。C03-F08 production caller、其它scope历史、applied与其余Agent命令仍按各自合同；完整latest及正常详情由#2011独立保存/只读consumer接通，#2065复用原parser补独立Node接收历史与正常Statistics，[系统/Xray历史 #2067](workers/node-resource-history.md)继续复用同份raw与原完整校验，不改parser。
 
 ## C22-F02 单节点 SSH snapshot→既有 traffic 入账子片
 
@@ -357,7 +367,7 @@ N05-F07 已交付；N10-F04 `NewTrafficSnapshotCollector(provider).CollectTraffi
 
 PM 在固定 `74ae1592` 独立运行 `GOCACHE=/work/xui/.local/pm09-c22-f02-1439/gocache TMPDIR=/work/xui/.local/pm09-c22-f02-1439/tmp CGO_ENABLED=0 /usr/local/go/bin/go test -mod=readonly -count=1 -timeout=90s -run '^TestPollNode' -v ./internal/controller/telemetry`：3 个顶层测试和 6 个失败子场景 PASS，0 SKIP，包 2.244s。真实链以临时隔离 root/0600 canonical 配置运行实际 Agent 和 CLI 进程，经 SSH 认证/远端 exec 6 次；持久 Node/加密凭据/host key → Run → 五段/F03/F04/F11 → 同一 Controller SQLite 的 F05/F07 读回。原 `9007199254740993` 大整数、2020 年逐行时间、旧解绑/disabled、无 policy 的贡献保留；重复和较旧快照不重计。真实 running_config SQLite 源错误原文保留且同次 traffic 成功入账；真实远端 CLI 配置失败不入账；F11 trigger 失败使整事务不提交并保留 SQLite cause。测试不修改宿主 canonical 配置；准备和复现细节见 [task](workers/c22-f02-poll-node-snapshot.md)。
 
-该#1439历史子片只证明F03/F04/F11，不新增账本或ready/applied事实。当前#1456接正式默认30秒调度，#1809接提交后F12，#2011接独立latest，#2056接管理health；#2065在同一共用poller另调C01-F37追加Node接收观察，并由C01-F38→C28-F03 Node子入口→正常Statistics消费。其它scope/系统历史、events与applied不据此完成。
+该#1439历史子片只证明F03/F04/F11，不新增账本或ready/applied事实。当前#1456接正式默认30秒调度，#1809接提交后F12，#2011接独立latest，#2056接管理health；#2065在同一共用poller另调C01-F37追加Node接收观察，并由C01-F38→C28-F03 Node子入口→正常Statistics消费。系统/Xray由[系统/Xray历史 #2067](workers/node-resource-history.md)的范围consumer承接；其它scope历史、events与applied不据此完成。
 
 ## C22-F04 成功 traffic 段入账子片
 
@@ -365,4 +375,4 @@ PM 在固定 `74ae1592` 独立运行 `GOCACHE=/work/xui/.local/pm09-c22-f02-1439
 
 同一真实 Node SQLite/Meta/CounterRepo→N05-F07/N10-F04/F07→版本化 N02-F08/registry→C22-F03→本步骤→同一 Controller SQLite F11→F05/F07 读回已由 [PM 固定验收](https://github.com/wcyws/xui/pull/1429#issuecomment-5811082614)证明：>90 秒来源仍入当前 B cycle，disabled/无当前绑定/缺 policy 的已发生贡献保留，旧/重复不重加；失败 traffic/目标不符不调用，repo 原 SQLite cause 保留。3项 PASS、0 SKIP、0.321s；其他段错误在本步定向注入，F03 wire/解析由其已交证据证明。Reference 实读 Xboard `4f48e61a2cbc6db5338872b6bdb45ef954ec1256` 的 TrafficFetchJob/UserService/StatServerJob/NodeSyncService，采用中心单账本与节点累计分工，拒绝直接增量、Redis队列、商业倍率和推送即应用；详见[任务证据](workers/c22-f04-store-traffic-observation.md)。
 
-该#1427历史子片不计完整F04；其固定测试证明范围保持，精确merge/Worker收口取#805/#1429，不恢复旧Role。当前F04只保原traffic→F11/F12，latest及#2065 Node接收历史均由C22-F02分别独立写入，不把规划边冒实调；其它scope/系统历史与applied仍后继。原正常scheduler、Task和健康/代理链保持。
+该#1427历史子片不计完整F04；其固定测试证明范围保持，精确merge/Worker收口取#805/#1429，不恢复旧Role。当前F04只保原traffic→F11/F12，latest及#2065 Node接收历史均由C22-F02分别独立写入，不把规划边冒实调；系统/Xray范围consumer由[系统/Xray历史 #2067](workers/node-resource-history.md)独立承接；其它scope历史与applied仍后继。原正常scheduler、Task和健康/代理链保持。

@@ -20,7 +20,7 @@ try{
  const change=async(label,value)=>act(async()=>input(label).props.onChange({target:{value}}));
  const button=name=>renderer.root.findAllByType('button').find(n=>n.children.includes(name));
  const click=async name=>act(async()=>button(name).props.onClick());
- const query=async()=>act(async()=>renderer.root.findByType('form').props.onSubmit({preventDefault(){}}));
+ const query=async()=>act(async()=>renderer.root.findAllByType('form')[0].props.onSubmit({preventDefault(){}}));
  const at='2026-10-16T00:00:00Z',to='2026-10-16T00:00:10Z';
  const page=(tag,id='A',cursor=null)=>({ok:true,value:{node_id:id,from:at,to,read_at:tag,items:[{sample_id:tag,received_at:at,source:'persisted_node_counters',state:'available',node:{inbound_total:'9007199254741329',outbound_total:'223',cycle_usage:'0',updated_at:'2021-06-07T08:09:10.123456789Z'}}],next_cursor:cursor}});
  await show(a);assert.equal(histories.length,0);

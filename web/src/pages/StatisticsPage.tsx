@@ -1,3 +1,4 @@
+import { NodeResourceHistory } from '../features/statistics/NodeResourceHistory';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { useApiClient } from '../api/context';
 import type { NodeSummary, NodeTrafficHistory, NodeTrafficHistoryQuery, NodeQuotaPolicy } from '../api';
@@ -100,5 +101,6 @@ export function StatisticsPage() {
     </> : null}
    </>}
   </section>
+  <NodeResourceHistory nodeId={selected?.id ?? null} />
  </div>;
 }

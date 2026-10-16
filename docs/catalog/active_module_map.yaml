@@ -535,7 +535,7 @@
     - PM07 minimal bundle contract
 - pm: PM09
   title: Telemetry, Events & Dashboard Read Models
-  outcome: "建立 Node 指标/事件/状态导出、Controller snapshot 持久化与解析、Dashboard read model。 #2011最近完整观察已存同库；#2016只读消费原安全投影，原parser/poller/F11-F12与无当前执行保证保持。 #2065原共用polling同库追加Node接收观察，纯范围API供正常Statistics真实点表与续读；其它scope/系统历史和B范围仍后继。"
+  outcome: "建立 Node 指标/事件/状态导出、Controller snapshot 持久化与解析、Dashboard read model。 #2011最近完整观察已存同库；#2016只读消费原安全投影，原parser/poller/F11-F12与无当前执行保证保持。 #2065原共用polling同库追加完整Node接收raw，原Node计量与#2067系统/Xray安全范围reader供正常Statistics真实时间点/精确详情及续读，同DB-key重开保原值；无新writer/schema/采集。其它scope/B范围、人数及F07缺专属连接/traffic来源部分仍后继。"
   wave: Wave 3
   function_count: 42
   function_points: 113
@@ -605,6 +605,9 @@
   - internal/controller/store/snapshots/traffic_history.go
   - internal/controller/dashboard/node_traffic_history.go
   - internal/controller/httpapi/dashboard/node_traffic_history.go
+  - internal/controller/telemetry/resource_history.go
+  - internal/controller/dashboard/node_resource_history.go
+  - internal/controller/httpapi/dashboard/node_resource_history.go
   implementation_dependencies:
   - PM00 platform/store core
   - PM01 node state core
@@ -1012,7 +1015,7 @@
   - C24-F01
 - pm: PM16
   title: Web Application & Operations UI
-  outcome: "实现统一 Web SPA 壳、节点与 Dashboard、Xray 配置、Client/Template/Export 以及部署、统计、证书、系统和 DD 页面。UI 只消费 REST DTO，不自行拼接 Xray JSON。 #2016已接通并经PM独立亲验实际Clients独立B observation GET/panel、显式刷新/迟到隔离，历史不确认当前执行，原编辑保持。 #2065正常Statistics显式Node/时间范围、原整数离散点表与真实续读；当前mode独立纯GET，历史当时mode未记录。"
+  outcome: "实现统一 Web SPA 壳、节点与 Dashboard、Xray 配置、Client/Template/Export 以及部署、统计、证书、系统和 DD 页面。UI 只消费 REST DTO，不自行拼接 Xray JSON。 #2016已接通并经PM独立亲验实际Clients独立B observation GET/panel、显式刷新/迟到隔离，历史不确认当前执行，原编辑保持。 #2065正常Statistics原Node计量/独立mode保持；#2067共享真实Node、独立system/Xray范围控件，资源原精确值/真实接收时间离散点/可读详情、固定上界真续页与错误恢复和同DB-key重开。无新timer或采集，旧点不确认当前ready或执行。"
   wave: Wave 1 foundation; Wave 3-5 features
   function_count: 17
   function_points: 40
@@ -1055,6 +1058,9 @@
   - web/src/pages/TasksPage.tsx
   - web/src/pages/StatisticsPage.tsx
   - web/tests/StatisticsPage.component.test.mjs
+  - web/src/features/statistics/NodeResourceHistory.tsx
+  - web/src/api/node-resource-history.test.ts
+  - web/tests/NodeResourceHistory.component.test.mjs
   implementation_dependencies:
   - 'Foundation: none; use mock API and define web shell conventions'
   references:

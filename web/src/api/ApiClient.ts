@@ -1,3 +1,4 @@
+import type { NodeResourceHistory, NodeResourceHistoryQuery } from './types';
 import type { NodeTrafficHistory, NodeTrafficHistoryQuery } from './types';
 import type { NodeHealthCard, ProbeRecord, ProbeSelection } from './types';
 import type { NetworkTuningPreset, SystemUpgradeMode } from './types';
@@ -60,6 +61,7 @@ export interface TaskRecordObserver {
 }
 
 export interface ApiClient {
+ getNodeResourceHistory(id: string, query: NodeResourceHistoryQuery): Promise<Result<NodeResourceHistory>>;
  getNodeTrafficHistory(id: string, query: NodeTrafficHistoryQuery): Promise<Result<NodeTrafficHistory>>;
   getNodeHealthCards(): Promise<Result<NodeHealthCard[]>>;
   getProbeSelections(nodeId: string): Promise<Result<ProbeRecord[]>>;
