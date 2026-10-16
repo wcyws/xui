@@ -112,3 +112,37 @@ VM `10.1.2.22` 按 current 授权；实现/首轮验证期间 Worker 独占本�
 4. 定向 Go 公共 projection/reader/HTTP/composition/router、REST/组件迟到/候选发现/缺行与必要原 Node/resource 回归、TypeScript 与正常 build；按当前行为取最小证明，不全仓 test/lint、私 helper/call-count/覆盖率或安全专项。
 
 PM 独立读 spec/diff/provider-consumer，审脚本输入/断言，再用以上预定不同输入/新 DB-key 本人亲跑关键链并核原件。约定材料缺项交原未 accepted Worker 补齐；PM 不长期代写产品或证明平台。整个能力及同 PR 文档/catalog同文/双方边、唯一产品 PR 合并/Issue闭合、Worker业务验收/自然归档和必要资源收口后才 PM delivered；PM assigned 树留 Supervisor 收口。精确 SHA/运行回执留原 Issue/消息箱，current 不堆过程流水。
+
+## 实际接口、材料与 PM 独立验收
+
+唯一 Worker 固定四提交 `b955b8bb`、`72f5f2f7`、`2617f552`、`18c8aa2e`，PM 集成为 `13b924f4`、`028cee3e`、`dfe232d8`、`02db67c6`；同一[产品 PR #2070](https://github.com/wcyws/xui/pull/2070)交付产品、可运行材料与全部获授权 current/catalog。以下是实际产品验收，精确最终 head/merge、Issue 关闭、Worker accepted/archive/Git 收口取原 Issue 与消息箱，不在提交内预写未来生命周期成功。
+
+实际 Go 为 `NodeScopeHistoryQuery{Scope,From,To,Limit,Cursor}`、`NodeScopeHistory{Scope,NodeID,From,To,ReadAt,Items,NextCursor}`；`NewNodeScopeHistoryReader(nodeReader,historyReader,project).GetNodeScopeHistory(ctx,id,query)` 明确注入同库 Node.Get/QueryTraffic 与 `telemetry.ProjectScopeSample`，方法的 scope 在 query 中。新 handler `HandleGetNodeScopeHistory` 与 REST `getNodeScopeHistory(id,query)` 按上文冻结 DTO/错误执行。安全方向映射沿原 projectDirections，仅本入口把 row time 正规化 UTC；原 mapper/parser/目标检查、旧两个 reader/GET、writer/schema/poller均未改。
+
+tracked 三份材料 `node-scope-history.py`、`.browser.mjs`、`.example.json` 直接接外部 JSON；只读复用旧 history 的 save/http/logical_snapshot。PM 本人先完整审输入、driver 与浏览器全部断言，再执行：
+
+```sh
+bash web/build-production.sh
+/work/xui/.local/node-traffic-history/pm/venv/bin/python tools/verification/node-scope-history.py \
+  --input /work/xui/.local/node-scope-history/pm/pm-input-v1.json \
+  --out /work/xui/.local/node-scope-history/pm/run-01 \
+  --db /work/xui/.local/node-scope-history/pm/controller.sqlite \
+  --key /work/xui/.local/node-scope-history/pm/controller.key \
+  --profile /work/xui/.local/user-resources/node-test-vm-20261012.json \
+  --binary web/xpanel-controller \
+  --playwright-module /work/xui/.local/node-traffic-history/worker/browser/node_modules/playwright-core/index.mjs \
+  --ssh-port 20369
+```
+
+依赖为现有 paramiko 解释器、Chrome 与显式 playwright-core；无新项目依赖/构建平台。PM 派工前输入原 SHA256 `a022b97b577a3a43f216147f52bcc72a0346a82af49c94f6bda8fc923342fdef` 未变；Alder/Lark、新中央 DB/key、HTTP19369/隔离 SSH20369 与 Worker 的 Cedar/Juniper、19379/20379 及 `79…` ID不同。输入而非运行输出决定两批 `69…` IDs/精确大整数、真实零、cycle下降、不同旧纳秒行时间。
+
+证明按来源分列：
+
+- 构造/源码：PM 对照完整适用 spec、实际 diff/provider-consumer 与四份固定 blob；新 GET 只读原库，实际 C28-F03→C01-F38/C01-F07、C02-F01→C28-F03、C29-F11→C02-F01/C02-F08 双方与 edges 保持，C23-F05 仍未来 B 规划。23 个实际产品/材料路径全在 allowlist，未改 Node生产/账本/计量/其它页面或旧材料。catalog 五行源与镜像同文，实际符号/路径/路由日志已核；永久owner/IDs/points不变。
+- 定向测试：PM 本人运行新公共投影/真实SQLite-HTTP装配/handler/router，scope REST/组件的发现/后页新ID/旧ID缺行/零/空与不可用/续页失败恢复、Node/API source含ABA/输入改回/重读/卸载迟到，原Node/resource基本回归、TypeScript及正常 production build均exit0。新增合法成功 Node A cycle 错目标例后仅重跑受影响公共投影。证据为 PM 根 `independent-checks.json`、各 Go/组件/TypeScript/build 日志；dashboard 包没有单独匹配测试，真实 reader 通过 app 同库公共 HTTP 集成覆盖，不冒报额外用例。无全仓 test/lint 或旧矩阵重验。
+- 正常产品/运行：PM 在最终同一产品代码的正常嵌入 SPA/binary、新 DB/key亲跑材料exit0；原default30s真实SSH→CLI→隔离Agent生成 sample1/2，中心接收时间 `2026-10-16T10:34:17.273797482Z` / `2026-10-16T10:34:47.175218443Z`。三scope每份外部literal→原raw/DB→HTTP→实际DOM及tooltip精确对应；每scope首批ID1/2，后批ID1/3，后页新ID可发现、旧ID2仍可选而第二点明确缺行/不画点，零点正常。预定 `[第一接收,第二接收)` 各scope只含第一点。PM另本人从持久原件对照冻结input/raw/HTTP/DOM/边界读回，并已查看正常缺行和实际时间点图截图。
+- 页面/恢复/重开：正常三scope各limit1真续页/显式重读，实际时间坐标/精确表，未采集Node和空范围、原Node/resource独立查询保持；真实SQL表暂不可读时HTTP500安全error/request_id、无data，正常页面保首批与原cursor/未读完，显式恢复成功。同DB-key新Controller/新browser回看原两个sample_id/接收时间/原行，read_at单列。`browser-failure-http.json`最终保存响应数组，其中status500条目保完整错误，后续成功保恢复；PM一次性回读探针误按单对象访问产生TypeError，按真实数组取500后通过，产品/材料未变，首次探针错误原件保留。
+- 持久/纯读：PM run-01 normal与reopen两组GET前后，完整44个schema对象、21表/34行的全部列/BLOB分别exact equal；故障DDL前后独立保存，表重命名恢复的SQLite schema引用形式变化不混入GET比较，数据表内容保持。隔离sshd准确命令日志在GET前后原字节相同，浏览器实际请求全为GET；原后台不可达尝试与F11/F12另列，不假称全进程零执行。所有原件/最终binary、输入、raw、HTTP/DOM/PNG、全库快照及命令日志持久于 PM 根 `run-01/`，本人读回结论为 `production-independent-readback.json`。
+- 资源/限制：Worker 明确交回后 PM 才串行亲跑；本题PM五个Controller均exit0，隔离Agent/sshd均停止，旧服务PID/binary/config前后原字节相同。VM执行权交回Supervisor；两轮Worker与本轮PM隔离fixture仅留作已下载tar原件的具名来源，无运行进程，不属于待执行任务。受限key/profile不入Git/GitHub，PM/Worker共享持久原件保留，指定旧资源不动。
+
+来源counter是明确隔离CounterRepo测试fixture，不冒真实用户代理业务流量、Core采集或中心B。原F11实际提交fixture lifetime贡献，F12因无中心Client/Binding/policy而真实资格失败，原日志与完整DB分列保留；本读侧未修改它们。整体坏raw/错关联、成功[]/不可用null/段错/source不符、node:null不遮scope与原独立资源，用公共seam最小例证明。Worker首次run-01故障及后续run-02成功原件保留；PM运行只使用自己的预先输入/新DB-key，不转述Worker PASS。全局B任意范围/聚合、人数、F07缺专属连接/traffic来源及当前执行保证仍由原owner后继，无本片未完成债。

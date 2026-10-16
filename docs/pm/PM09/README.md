@@ -6,6 +6,8 @@ Integrating `PM09-2069` 直属稳定 `SUPERVISOR`，唯一 [#2069](https://githu
 
 本 Role 直接读完整适用 spec/生产链与固定 Reference，维护同产品 PR 的必要 current/catalog；只创建 `WORKER-PM09-2069`（默认 sol/high，来源/语义已核清的有界集成），Worker 单写产品/可运行材料，PM 单写合同/文档并用派工前不同输入/新 DB-key 本人亲验后合并及收口。PM assigned `/work/xui/.worktrees/pm09-node-scope-history-2069`，唯一 `codex/pm09-node-scope-history-2069`，基线 `e6fbd02cd4189e0035b06777099c06b894d5d52d`；root 自有 sol/max、never/full、真实 thread/非空 turn/列表和 clean HEAD 已核，启动/Worker实际回执取本题 Issue/消息箱。完整产品、精确路径、不同输入、材料/VM串行与结束边界只取唯一合同；checkpoint 不作审批，整个能力才 delivered，无辅助 agent、无获准债，不恢复 accepted/不管理独立文档链。全局 B 范围/聚合/人数及 F07 缺专属来源仍由原 owner 后继。
 
+本能力已实现并通过PM本人预先不同两批三scope多ID/大整数/零/旧row时间、新DB-key正常生产亲验：原default polling两次真实接收、历史对象发现/选择/缺行、精确raw-DB-HTTP-DOM、真续页/实际时间点图、真实SQL500后显式恢复、同DB-key新Controller/browser及GET完整schema/21表保全通过。原Node/resource基本回归、公共Go/REST/组件迟到、TS/normalbuild通过。完整接口、材料、本人命令与证明限制只见[唯一验收正文](workers/node-scope-history.md#实际接口材料与-pm-独立验收)；全部获授权current/catalog随[唯一PR #2070](https://github.com/wcyws/xui/pull/2070)，精确merge/Worker验收归档和资源终态取原Issue/消息箱。fixture非真实用户业务B，原F11提交/F12资格失败与GET分列，不推当前执行。
+
 ## 已交 Statistics 系统与 Xray 接收观察历史 #2067
 
 Integrating `PM09-2067` 直属稳定 `SUPERVISOR`，唯一 [Issue #2067](https://github.com/wcyws/xui/issues/2067)，原持续目标 [#1403](https://github.com/wcyws/xui/issues/1403)。[唯一 Worker 合同](workers/node-resource-history.md)冻结原完整 raw history→系统/Xray安全范围读→bodyless GET→正常 Statistics 离散点/精确详情/真实续页→同 DB-key 重开；复用已交 #2066 writer/schema/采集和固定上界 keyset，不重做 #2060/#2062/#2064/#2066。原 Node 流量查询和当前 mode 保持；三类scope范围由[本题 #2069](workers/node-scope-history.md)承接，全局B范围/聚合、人数及C22-F07无专属连接/traffic来源仍后继。
