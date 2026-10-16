@@ -15,6 +15,16 @@ export async function testResourceHistoryREST(assert:any) {
   respond({...data,items:[],next_cursor:null});assert.equal((await restApiClient.getNodeResourceHistory(id,query)).ok,true);
   const xray={runtime:{pid:0,rss_bytes:'9007199254741553',started_at:at,exit_status:0},version:null,automatic_restart_count:'0',listeners:[],unavailable:null};
   respond({...data,resource:'xray',items:[{...data.items[0],section:{value:xray,duration_ns:'0',error:'section_failed'}}]});assert.equal((await restApiClient.getNodeResourceHistory(id,{...query,resource:'xray'})).ok,true);
+  const online={node_id:id,source:'xray.stats.GetAllOnlineUsers',revision_id:'original-r',core_type:'xray',core_version:'26.7.28',observed_at:at,client_ids:['original-client']};
+  const onlineQuery={...query,resource:'xray_online' as const};
+  const onlinePage=(section:unknown)=>({...data,resource:'xray_online',items:[{...data.items[0],section}]});
+  for(const section of [null,{value:online,duration_ns:'-9007199254741329',error:null},{value:{...online,client_ids:[]},duration_ns:'0',error:null},{value:null,duration_ns:'0',error:'xray_online.invalid'},{value:null,duration_ns:'123',error:'xray_online.read_failed'}]) {
+   respond(onlinePage(section));assert.equal((await restApiClient.getNodeResourceHistory(id,onlineQuery)).ok,true);
+  }
+  for(const section of [{value:{...online,node_id:'wrong'},duration_ns:'1',error:null},{value:{...online,client_ids:null},duration_ns:'1',error:null},{value:{...online,client_ids:['same','same']},duration_ns:'1',error:null},{value:null,duration_ns:'1',error:null},{value:online,duration_ns:'1',error:'xray_online.read_failed'},{value:null,duration_ns:'1',error:'private-key'},{value:online,duration_ns:'9223372036854775808',error:null}]) {
+   respond(onlinePage(section));assert.equal((await restApiClient.getNodeResourceHistory(id,onlineQuery)).ok,false);
+  }
+  respond(onlinePage(null));assert.equal((await restApiClient.getNodeResourceHistory(id,query)).ok,false);
   globalThis.fetch=async()=>new Response(JSON.stringify({ok:false,request_id:'failed-read',error:{code:'INTERNAL_ERROR',message:'internal error'}}),{status:500});const failed=await restApiClient.getNodeResourceHistory(id,query);assert.equal(failed.ok,false);if(!failed.ok)assert.equal(failed.error.requestId,'failed-read');
   assert.equal((await mockApiClient.getNodeResourceHistory(id,query)).ok,false);assert.equal((await unavailableApiClient.getNodeResourceHistory(id,query)).ok,false);
  }finally{globalThis.fetch=before;}
