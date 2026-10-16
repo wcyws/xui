@@ -13,6 +13,7 @@
 | POST | `/api/v1/nodes` | C02-F09 | C03-F01 | PM02 |
 | GET | `/api/v1/nodes/{id}` | C02-F10：bodyless/no-store | C03-F04：同库Node及可空已保存完整观察，零SSH/零写 | PM02；[#2011合同](../pm/PM09/workers/node-latest-details.md)，C29-F01 [Dashboard资源消费](../pm/PM16/workers/dashboard-node-resources.md)复用 |
 | GET | `/api/v1/nodes/{id}/traffic-history` | C02-F01附属PM09 handler | C28-F03 Node范围子入口→C01-F38 | PM09；[精确范围/DTO/错误顺序](#node-接收观察范围-get-2065)，正常Statistics真实续读 |
+| GET | `/api/v1/nodes/{id}/resource-history` | C02-F01附属PM09 handler，bodyless/no-store | resource=system 或 xray→C22-F06/F07→原C01-F38完整raw | PM09；[资源范围GET #2067](#系统xray接收观察范围-get-2067)，正常Statistics资源点图/精确详情/真续页 |
 | PATCH | `/api/v1/nodes/{id}` | C02-F11；C29-F02 #2001已有Node editor消费原handler | C03-F02；四字段presence、原persisted Node及pool/trust边界 | PM02；integrating PM16只接Web consumer |
 | DELETE | `/api/v1/nodes/{id}` | C02-F12 | C03-F03 | PM02 |
 | POST | `/api/v1/nodes/{id}/test-ssh` | C02-F13 | C03-F06 | PM02 |
@@ -320,6 +321,14 @@ TaskLog经前向3008独立持久化，不改旧Task九字段/迁移身份，不�
 每份存量raw先原ParseNodeSnapshot，再原observationTargetMatches完整关联校验，最后才投影traffic。解析或完整关联破坏为整体500；成功traffic非空NodeID错目标、原成功confirmation/cycle错目标不能降成正常单行。完整校验通过后：traffic.error非null→traffic_error；否则空traffic.NodeID（原完整校验允许）或非persisted_node_counters来源→source_mismatch/node:null；否则缺node行→node_missing；其它available保三原整数/真实0及row时间。只有合法匹配来源输出source，其余null。接收/行/读取时间分列，当前mode另走原纯GET traffic-policy，历史当时mode未记录；累计/cycle不是区间消费，不回算、不推当前ready/执行。
 
 正常Statistics读取本入口并真实续页，原共用polling独立追加是唯一生产writer；GET不SSH/采集/Task/F11/F12/reset/写入。原生产polling→同库追加→正常Statistics及PM预先不同输入/新DB-key的本人亲验、同库新Controller-browser回读与纯读证据见[本题验收](../pm/PM09/workers/node-traffic-history.md#实际接口材料与-pm-独立验收)。
+
+### 系统/Xray接收观察范围 GET #2067
+
+`GET /api/v1/nodes/{id}/resource-history` 无body、no-store，resource必需且只system或xray；from/to/limit/cursor沿原Node历史的显式UTC `[from,to)`、缺省200/显式1..500和真实固定上界keyset规则。新cursor绑定准确resource、Node、正规化范围、初始sample_id上界和最后时间/ID，不与traffic或另一resource互用。参数/cursor非法400、Node缺失404、依赖缺失503、真实SQL/整体raw解析或完整目标关联破坏500，common安全error/request_id及cause保持，无部分成功冒空。
+
+C22-F06/F07先Node.Get，再同库QueryTraffic完整原件→原ParseNodeSnapshot→原observationTargetMatches→既有system/Xray安全映射；traffic段失败/缺node不遮合法资源。data为node_id/resource/from/to/read_at/items/next_cursor，每点sample_id/received_at/section{value,duration_ns,error}；value完整字段及64位string/单位、段section_failed、字段null/unavailable、真实零与成功空的合同只在[唯一任务](../pm/PM09/workers/node-resource-history.md#范围-get-与安全数据合同)。不公开raw/任意内部错误，不推当前ready/应用/执行，网卡不算速率、listeners不冒活跃连接。
+
+正常Statistics保原Node历史与独立mode，新资源面板共享Node选择、独立资源/范围/limit查询，实际received_at离散点与完整可读精确详情、真实续页/重读/失败恢复及同DB-key重开。GET不SSH/采集/Task/F11/F12/reset/写入；原writer/schema/调度保持。最小正常生产材料与PM预先不同输入亲验见唯一任务；其它scope/B范围、人数及F07缺专属连接/traffic来源部分仍后继。
 
 ### Client 中心当前 B 与最近持久观察 GET #2016
 

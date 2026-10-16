@@ -1,5 +1,7 @@
 # Dashboard 每 Node 最近系统与 Xray 资源观察 — #2061
 
+当前后继：[系统/Xray接收观察历史 #2067](../../PM09/workers/node-resource-history.md)复用原完整raw与安全字段，在独立Statistics资源面板消费范围点/精确详情/真实续页；原冻结及验收证明保持其交付时点，其他traffic scope/B范围与人数仍由原owner后继。
+
 ## 目标、责任与用户要求
 
 唯一结果：正常 Dashboard 的全部现有 Node 卡片直接显示该 Node 最近已保存的 system/Xray 资源，包含原值、单位、中心接收与本次读取时间，以及未采集、段失败、字段 unavailable 和读取错误。复用已交 `getNodeDetail`、原 30 秒纯读刷新和持久观察；不重建采集、存储或接口，不改变 #2056 管理健康/代理检查含义。本合同 v1.1，基线 `5e29676d15c0bed206063e5949a7e569f4524dfa`；v1.1 仅修正复用现有 VM 时新中心 inventory fixture 的身份关联，不改产品合同或实现范围。

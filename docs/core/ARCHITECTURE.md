@@ -34,7 +34,7 @@ Browser
   shutdown；不得使用 fake/no-op provider制造启动完成。
 - HTTP/HTTPS 是两个独立 transport，至少启用一个；默认 HTTP 端口 `80` 开、HTTPS 端口 `443` 关。配置字段/文件/env 合同已在 PM00 current 中冻结，消费现有 Controller config，禁止另建来源。
 - [管理健康与逐入口检查](../pm/PM09/workers/node-health-probe.md)由原30秒SSH snapshot提供独立AgentHealth及源时间，可信结果写node_snapshots，未知失效旧readiness；原summary全Node/90秒/最早源时间不变。逐Node+Inbound显式现有用户选择存同库3009，app注入原applied exporter/native输入，telemetry不反向导入export；串行官方客户端经唯一loopback SOCKS访问固定HTTPS204，每连接10分钟/错开5秒、结果12分钟后stale。GET卡片/选择只读，手动node.probe复用同poller和执行器、原Task/Dispatcher，旧Task不重放；退出回收客户端后关共享资源。Linux发行入口同时提供两binary，Docker构建期固定下载并校验客户端，不运行时取latest。
-- [Dashboard 每Node最近资源](../pm/PM16/workers/dashboard-node-resources.md)与[最近计量/中心A](../pm/PM16/workers/dashboard-node-traffic.md)经 C29-F01→既有 C02-F10→C03-F04→同库安全观察，复用同份system八段/Xray四段/traffic四scope；中心当前A另经C02-F01附属GET traffic-policy→C23-F01附属GetNodePolicy纯读。沿原30秒页面GET刷新，无新后端/采集/缓存或SSH；精确原整数/B、逐行/接收/读取时间、零/未知/独立错误保持。历史cycle不与当前quota相减为余额/百分比，不推当前ready、代理、应用或施限；Node接收历史另走[#2065](../pm/PM09/workers/node-traffic-history.md)的独立Statistics；系统/Xray及其它scope历史、全局B范围/人数仍后继。原summary/cards和#2056执行周期保持。
+- [Dashboard 每Node最近资源](../pm/PM16/workers/dashboard-node-resources.md)与[最近计量/中心A](../pm/PM16/workers/dashboard-node-traffic.md)经 C29-F01→既有 C02-F10→C03-F04→同库安全观察，复用同份system八段/Xray四段/traffic四scope；中心当前A另经C02-F01附属GET traffic-policy→C23-F01附属GetNodePolicy纯读。沿原30秒页面GET刷新，无新后端/采集/缓存或SSH；精确原整数/B、逐行/接收/读取时间、零/未知/独立错误保持。历史cycle不与当前quota相减为余额/百分比，不推当前ready、代理、应用或施限；Node接收历史另走[#2065](../pm/PM09/workers/node-traffic-history.md)的独立Statistics；系统/Xray范围历史由[#2067](../pm/PM09/workers/node-resource-history.md)在Statistics独立资源面板消费；其它scope历史、全局B范围/人数仍后继。原summary/cards和#2056执行周期保持。
 - polling/telemetry 是 optional capability，不是 HTTP/API/SPA startup hard dependency。缺失或失败只改变
   read-side availability，并保留真实诊断；不得阻止主 listener，也不得伪造 ready。
 - `SecretCodec` key 由 startup/config 边界从持久化文件和/或环境变量取得；同一 key 必须可跨容器 rebuild
@@ -58,11 +58,13 @@ Browser
 
 - [PM02 #2009未使用Node受限删除](../pm/PM02/workers/unused-node-delete.md)当前接入正常Nodes→新bodyless exact-ID C02-F12→C03-F03→同DB C01-F09附属受限入口；一原tx核存在及Draft/Revision/Binding/trust/snapshot/A-policy/watermark/Task原八表加node_observations/node_traffic_history十来源任意行无，才只删Node并回同ID单字段report，empty/disabled/zero/历史Task也409，missing404，SQL原500/cause/request_id。原genericDelete/schema/sharedSSH/polling/Task资源不改，root只同库注入、router52→53。局部exactNode/source双向实际settle互斥、失败原confirm显式恢复/unknown不重放、真实list与提交分列、迟到隔离和幸存Clone/Task原关联/独立A-history保留；无解绑/删凭据附属行/远端卸载/新pool失效或自动SSH-Compile-Push。完整级联仍后继；PM本人独立正常SPA-HTTP-SQLite与同key新Controller-browser验收通过，40结果/19完整快照/15非空表全schema及行列BLOB仅明确Node差量，true AFTER DELETE先写后ABORT零partial/原confirm恢复已核。实际source/外部预先输入/命令与限制取本题，旧accepted矩阵按未改provider复用。
 
-### Node接收观察历史与Statistics #2065
+### Node接收观察历史与Statistics #2065/#2067
 
 原BuildController共用probePoller（含原production_polling fallback）在一次SSH/CLI/parser、同次received_at上，保独立health/F04-F11-F12/latest后分别尝试history。snapshots.Definitions前向3010在同callerDB新增node_traffic_history/raw与固定宽度UTC时间/稳定sample_id，不改latest为MAX(history)，各阶段错误不撤销其它成功。telemetry复用原parser与完整目标校验/安全投影，经dashboard Node范围reader与C02-F01附属history GET给正常Statistics；Node.Get→范围keyset纯读，初页sample-ID上界固定本次快照，不触发SSH/Task/写入。原DeleteUnused同tx多加history第十来源/FK RESTRICT，不级联清历史。
 
-正常REST页面明确Node/UTC[from,to)、实际接收时间离散点及精确原整数B/row时间表、显式重读/真实续页与已加载范围；current mode另经原traffic-policy纯GET，历史当时mode未记录。累计/cycle不SUM为区间消费、不推速率/余额/ready或施限，原30秒/代理10分钟/Task资源保持。其它scope/系统历史/B任意范围与聚合由原owner后继。完整错误顺序/API/最小生产与独立验收入口取[唯一合同](../pm/PM09/workers/node-traffic-history.md)。
+正常REST页面明确Node/UTC[from,to)、实际接收时间离散点及精确原整数B/row时间表、显式重读/真实续页与已加载范围；current mode另经原traffic-policy纯GET，历史当时mode未记录。累计/cycle不SUM为区间消费、不推速率/余额/ready或施限，完整原链取[Node历史合同](../pm/PM09/workers/node-traffic-history.md)。
+
+[#2067资源范围reader](../pm/PM09/workers/node-resource-history.md)直接复用同一C01-F38完整raw页；C22-F06/F07分别经原parser/完整目标校验与system/Xray安全映射，C02-F01附属resource-history GET按明确resource纯读。cursor绑定准确resource/Node/UTC范围/初始上界/最后时间-ID，整份坏raw/目标破坏仍整体500，traffic不可消费不遮合法资源。BuildController只同库注入，不改writer/schema/采集。正常Statistics共享Node选择、独立资源范围/limit，主要指标离散点与每点可读完整详情保精确64位string、原单位/接收时间和本次read_at；独立段失败/字段unknown/真实零空分别呈现，续页失败保原点/cursor。CPU本次100ms/原load、逐网卡累计非速率、可清零自动restart和监听socket原义保持；旧近邻观察不确认现在ready/代理/应用/施限。原Node历史/mode、Dashboard/Nodes及30秒/代理10分钟/Task资源保持；其它traffic scope/B任意范围与聚合、人数及F07缺专属连接/traffic来源部分仍由原owner后继。
 
 ## 代码组织原则
 

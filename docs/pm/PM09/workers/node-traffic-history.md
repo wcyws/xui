@@ -1,5 +1,7 @@
 # 正常 Statistics：Node 接收观察历史 — #2065
 
+当前后继：[系统/Xray接收观察历史 #2067](node-resource-history.md)复用原完整raw与安全字段，在独立Statistics资源面板消费范围点/精确详情/真实续页；原冻结及验收证明保持其交付时点，其他traffic scope/B范围与人数仍由原owner后继。
+
 ## 目标、责任与版本
 
 合同 v1.2，唯一 [Issue #2065](https://github.com/wcyws/xui/issues/2065)，领域 [#805](https://github.com/wcyws/xui/issues/805)，上级 [#1403](https://github.com/wcyws/xui/issues/1403)。能力授权为 `/work/xui/.local/supervisor-node-history-20261016/assignment.md`。Integrating `PM09-2065` 直属 `SUPERVISOR`；永久领域 owner 保持。
