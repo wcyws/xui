@@ -81,3 +81,32 @@ func TestProxyProbePersistedScheduleAndSelectionVersion(t *testing.T) {
 		t.Fatal(empty, err)
 	}
 }
+
+func TestProxyProbeRestartSpacingCancellation(t *testing.T) {
+	db := openSnapshotControllerDB(t)
+	seedSnapshotNode(t, db, "probe-node")
+	repo := snapshots.NewRepository(db, core.NewTransactor(db))
+	now := time.Now().UTC()
+	a := telemetry.ProbeSelection{NodeID: "probe-node", InboundID: "one", ClientID: "existing", Advertised: telemetry.ProbeAdvertised{Host: "example.com", Port: 443}}
+	b := a
+	b.InboundID = "two"
+	rows, err := repo.ReplaceProbeSelections(context.Background(), "probe-node", []telemetry.ProbeSelection{a, b}, now.Add(-time.Minute))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if ok, err := repo.ClaimProbe(context.Background(), rows[0], now, true); err != nil || !ok {
+		t.Fatal(ok, err)
+	}
+	// A fresh process must respect the first ingress's persisted attempt before
+	// claiming the second, including when shutdown happens in that spacing wait.
+	prober := &telemetry.ProxyProber{Repository: repo}
+	ctx, cancel := context.WithTimeout(context.Background(), 50*time.Millisecond)
+	defer cancel()
+	if err := prober.Check(ctx, "probe-node", false); err == nil {
+		t.Fatal("cancelled spacing returned success")
+	}
+	got, err := repo.ListProbeSelections(context.Background(), "probe-node")
+	if err != nil || got[1].AttemptAt != nil {
+		t.Fatal("restart claimed second ingress before five seconds", got, err)
+	}
+}

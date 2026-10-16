@@ -7,6 +7,7 @@ import (
 	"errors"
 	"fmt"
 	"log/slog"
+	"sync"
 	"time"
 
 	"github.com/wcyws/xui/internal/controller/sshtransport"
@@ -19,6 +20,7 @@ type NodeSnapshotRunner interface {
 
 // NodeSnapshotPoller pulls one Node observation and books its traffic section.
 type NodeSnapshotPoller struct {
+	pollMu       sync.Mutex
 	runner       NodeSnapshotRunner
 	store        *NodeSnapshotStore
 	observations ObservationWriter
@@ -36,6 +38,13 @@ func NewCompleteNodeSnapshotPoller(runner NodeSnapshotRunner, store *NodeSnapsho
 }
 
 func (p *NodeSnapshotPoller) PollNode(ctx context.Context, nodeID string) (observationResult NodeObservation, resultErr error) {
+	// Manual and scheduled polls share this instance; keep older failures from
+	// invalidating a newer successful observation.
+	p.pollMu.Lock()
+	defer p.pollMu.Unlock()
+	if err := ctx.Err(); err != nil {
+		return NodeObservation{}, err
+	}
 	parsed := false
 	defer func() {
 		if !parsed && p.management != nil {

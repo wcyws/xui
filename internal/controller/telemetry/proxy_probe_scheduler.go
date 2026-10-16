@@ -37,6 +37,16 @@ func (p *ProxyProber) Check(ctx context.Context, nodeID string, manual bool) err
 	if err != nil {
 		return err
 	}
+	// Reconstruct spacing after restart from persisted attempts across all Nodes.
+	all, err := p.Repository.ListProbeSelections(ctx, "")
+	if err != nil {
+		return err
+	}
+	for _, previous := range all {
+		if previous.AttemptAt != nil && previous.AttemptAt.Add(ProxyProbeSpacing).After(p.nextStart) {
+			p.nextStart = previous.AttemptAt.Add(ProxyProbeSpacing)
+		}
+	}
 	var failures []error
 	for _, record := range records {
 		if !manual && record.NextDue.After(time.Now()) {
