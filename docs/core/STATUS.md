@@ -30,7 +30,7 @@
 
 ### 配置工作区已经接通的编辑范围
 
-表单共用当前 local typed 文本，经原 Save、同库重开及原 Compile；Compile 不证明全部 Core 取值或网络效果。字段完整合同、输入/断言、控件及数据库验证次数、隔离环境和 Role/Git 收口证据只在下列原任务保存，避免在 current 重复验收流水。入站身份来自独立 Client/Binding，出站 VLESS 仍是内部 service_uuid/RAW+REALITY。
+表单共用当前 local typed 文本，经原 Save、同库重开及原 Compile；Compile 不证明全部 Core 取值或网络效果。字段完整合同、输入/断言、控件及数据库验证次数、隔离环境和 Role/Git 收口证据只在下列原任务保存，避免在 current 重复验收流水。入站身份来自独立 Client/Binding；下表已交 VLESS 连接/FinalMask 表单仍适用内部 service_uuid/RAW+REALITY 范围。[#2081 普通上游](../pm/PM05/workers/vless-upstream-draft.md)正在接通现 JSON 的 id/level 保存/重开/编译及完整 Core 消费，尚未产品验收，不扩大下表旧已交范围。
 
 | 已交能力 | 仍适用的边界 | 原任务与负责领域 |
 |---|---|---|

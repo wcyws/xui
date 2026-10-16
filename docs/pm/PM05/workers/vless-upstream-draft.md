@@ -167,3 +167,12 @@ Worker 完整提交实现+本段证据+可运行材料后 delivered 并自然 fi
 
 尚未产品验收。派工前能力/环境及 Reference 版本证据在 `source/`；独立预选输入与 oracle 已封存。
 本段由 PM 在审实现/材料并本人正常链亲验后按实际结果更新，不预报 accepted/merge。
+
+预备输入实际反证：Worker 原正常 Compile 的整个 JSON 在固定官方 Core config-test 返回 exit23，
+`infra/conf/transport_security.go:364-378` 明确按 hex 解码证书 pin；PM/Worker 初选了 Base64 表示。
+PM 独立核原失败日志、原 TLS renderer 原值传递及原 leaf 证书 SHA256，确认只是同一 32-byte pin 的表示错误。
+原 `pm/preselected-input.json`、oracle 及派工前所有 hash 不变，另存 `pm/execution-input.json` 仅将
+`upstream_pin` 等值改为 hex；身份、endpoint、gRPC、level、marker、DB-key、证书与业务 oracle 均保持。
+执行输入 SHA256 `eaf52b12e5e8ca04fb88ed86c470fa94b188ab90410d654d74731387a7da4711`，
+等值证明在 `pm/pin-representation-correction.json`。后续该明确输入仍经原 JSON Save/Compile，不改产品 renderer，
+不改写 Compiled.JSON、不隐式删除 pin；该记录是亲验前提纠正，不表示产品通过。
