@@ -135,8 +135,45 @@ PM **已在派工前**预选独立 Kestrel/Osprey、Client `8b100000-0000-4000-8
 
 ## Worker 实现与运行材料
 
-原F11正新增分支在原水位/Usage写后、同一个tx追加事件；原Result/时间采集/算法保持。`ContributionRepository.QueryClientContributionHistory`经同库`ClientTrafficHistoryReader`与`Services.ClientTrafficHistoryReader`接新GET，复用原HTTP范围parser。新表/索引仅2017前向，最高3010保持。
+### 实际链与固定提交
 
-当前Worker阶段证明原件在 `/work/xui/.local/client-b-history/worker/`：`go-store-retry.log`（真实后段history abort整tx回滚、原cause/零结果、真实F12缺policy后保已提交历史、重复/旧报/单方向0、manual/due顺序、同时间ID/固定上界/坏时间与SQL失败）；`go-migration.log`（旧全部schema/表行含BLOB保全、仅新2017、无回填及重开零迁移）；`go-reader-http.log`（独立cursor/范围绑定、安全精确投影/原cause、默认200/非法400/typed nil503）；`go-app-retry.log`（同库真实F11→新GET/composition、精确跨Node与原时间、500显式恢复/重建及迁移直接回归）。最初旧migration版本/数量断言失败留`go-store.log`/`go-app.log`，仅同步获准期待后通过。
+Worker产品提交 `037ebd3f` 完成原F11正新增同tx→2017事件表→`ContributionRepository.QueryClientContributionHistory`→`dashboard.ClientTrafficHistoryReader.GetClientTrafficHistory`→`Services.ClientTrafficHistoryReader`/新GET；`b0fe7e7f`完成正常Statistics独立面板/REST/精确字节与迟到隔离。材料提交另含最后的同时间/后提交较早接收反证测试与三个参数化入口。PM纯docs源`20f3b7f9`在Worker实际集成为`a35d7669`，13个PM文档blob保持同源；PM集成产品提交时复用自己的docs源，不重复cherry-pick该镜像提交。原32路径、窄限制与冻结正文保持，scope核验见共享`scope-audit.json`。
 
-正常Statistics已独立挂载ClientTrafficHistory，REST真实方法/安全精确DTO、BigInt双向小计/完整性边界、后页ID发现与选择/续读失败恢复/来源ABA及范围重读卸载隔离已由`web-client.log`定向证明；同一组件证明Node列表pending/失败/空不挡B查询。原整页基本回归`web-statistics.log`与TypeScript/正常嵌入build `production-build.log`通过。参数化双Node生产材料及首次真实集成仍在本Worker推进；这些公共seam/组件证据不冒实际SSH/浏览器或完整产品验收。固定Reference 25文件blob已自核，`reference-files.json`保原件；采用/拒绝边界按上文，未复制外部实现。
+新writer只在原Usage写后/Updates追加前，用同一个tx保存这次delta/原身份/source/两时间；ReceivedAt仍在WithTx前采集，旧ledger时间存法不变。范围provider仅查同库事件与2017原metadata，固定宽度UTC、初始event上界/严格keyset/limit+1；read model只安全投影并生成独立kind/version cursor，HTTP复用原parser/common/no-store。新API/面板不核当前身份/Binding/Node；原当前getter保持404，raw与最近观察仍是独立原链。
+
+### 参数化正常生产首跑
+
+随交 `tools/verification/client-traffic-history.py`、`.browser.mjs`、`.example.json`；PM派工前`preselected-input.json`与example使用同一字段layout，直接接受外部input/out/新DB-key/端口/profile/binary/browser module。首次运行前从输入计算并保存`input-oracle.json`/hash，预期不由产品输出反填。正常build：
+
+```sh
+bash web/build-production.sh
+/work/xui/.local/node-traffic-history/pm/venv/bin/python tools/verification/client-traffic-history.py \
+  --input tools/verification/client-traffic-history.example.json \
+  --out /work/xui/.local/client-b-history/worker/NEW_RUN \
+  --db /work/xui/.local/client-b-history/worker/NEW_DB/controller.db \
+  --key /work/xui/.local/client-b-history/worker/key/controller.key \
+  --profile /work/xui/.local/user-resources/node-test-vm-20261012.json \
+  --binary web/xpanel-controller \
+  --playwright-module /work/xui/.local/node-traffic-history/worker/browser/node_modules/playwright-core/index.mjs \
+  --remote-tmpfs
+```
+
+PM用自己的已冻结input/out/DB-key/HTTP19471/SSH20471-20472替换上述Worker参数。Worker实跑为共享`/work/xui/.local/client-b-history/worker/run-3/`与`db-3/controller.db`、自有key、HTTP19473/SSH20473-20474，Plover/Merlin及9c开头三个Client，未消费PM独立DB/key。VM根盘100%满的实际环境下，`--remote-tmpfs`只在本次新隔离目录挂192MiB；完成后取回原件archive并卸载，不清旧目录腾空间。正常Agent与CLI按原源码构建；InitNode/CounterRepo准备两个隔离NodeDB，原认证OpenSSH/CLI/UDS/Agent/default30s polling生产入账，未seed中央history/水位/Usage或手动触发poll。
+
+`run-3/result.json`、`input-oracle.json`、`build-inputs.json`、`http-history.json`、`raw-*.json`/`initial-db.json`等完整快照、`rollback-proof.json`、`reset-accepted.json`/`reset-task.json`、三份`browser-*-http.json`/`checks.json`/截图和`vm-isolated-evidence.tgz`保原件。7笔事件精确匹配输入oracle，主Client跨两Node已记录上传`9007199254747815` B、下载`9007199254747787` B；后页新Client上传43/下载0。真实双零/重复/旧报不增事件和账本；`duplicate-older-ledger-proof.json`核三表所有行列保持。真实后段history INSERT abort使水位/Usage/事件全回滚，原poll保cause无F12成功结果，移除故障后重收一次；真实缺policy F12失败仍保全部已提交历史。原manual Task真实提交两cycle清零/随后sync_failed，迟报旧source只增加当前cycle；主Client经原DELETE删除后新历史仍可选、旧当前getter404。
+
+正常embedded Statistics不选Node，limit1真实续页/后页ID发现、续页保选择、跨Node原事件/时间/精确B与BigInt小计/本次上界耗尽合计通过；真SQL500安全无partial、保原cursor/数据后显式恢复、重读新页、启用前空范围及同DB/key新正常Controller/新browser回看通过。`active-read-proof.json`与active-get前后完整schema/所有表行列BLOB/SSH命令记录证明实际production polling仍配置时，该有界GET/browser跨度没有tick、没有写或新增远端命令；其它16次raw接收、原automatic/poll和F11/F12诊断在`background-accounting.json`/原Controller日志独立分类，未把停后台零写冒生产纯读。重开前后原事件/时间/字节/2017迁移时刻一致、重开0新增migration。
+
+### 定向验证、失败原件与证明边界
+
+```sh
+go test ./internal/controller/store/traffic ./internal/controller/dashboard ./internal/controller/httpapi/dashboard ./internal/controller/app ./migrations/controller/traffic -run 'TestClientContributionHistory|TestClientHistory|TestClientTrafficHistory|TestRunControllerMigrations_|TestContributionRepositoryIngestsRealNodeSnapshotsAndReopens' -count=1
+node web/tests/ClientTrafficHistory.component.test.mjs
+node web/tests/StatisticsPage.component.test.mjs
+```
+
+共享`go-focused-final.log`/`go-backdated-cursor.log`证明真实后段abort/原cause/零结果、F12缺policy提交保留与duplicate继续F12、manual/due原公共seam顺序、同时间ID、后提交较早接收只重读纳入、持久坏时间/SQL错误整体失败、独立cursor/范围绑定/typed nil503/默认200和同库真实composition。`go-migration.log`核旧全部schema/表行含BLOB保全、仅2017/无回填及重开；`web-client.log`核REST精确DTO与组件Node列表pending/失败/空独立、来源ABA/范围/limit/重读/续页失败恢复/unmount；`web-statistics.log`核原整页基本回归；`production-build.log`含TS/正常embedded build通过。无全仓lint/test或旧Core矩阵重跑。
+
+失败尝试完整保留：`go-store.log`/`go-app.log`为旧migration版本/数量期待失败，仅在获准文件同步期待后通过；`run-1.log`/`run-1/`为VM根盘满导致Agent上传失败，尚无采集；`run-2.log`/`run-2/`为材料InitNode路径未指向共享本次binary导致退出，修正普通材料路径后`run-3`完整通过。无产品失败被改报成功、无获准未完成债。VM旧服务/binary/config前后字节hash/MainPID相同，所有本题Agent/SSHD及5次Controller进程已退出、内存挂载已卸载，端口与VM本题写权交回PM；精确路径/退出见`run-3/resource-handover.json`/`process-exits.json`，共享必要原件不依赖回收Worker树。
+
+Node CounterRepo为明确可控输入，不证明这些字节来自真实用户网络；范围是中央实际正入账接收范围，不是Node发生期消费、精确commit/reset归属、当前cycle、未上报节点已追平或当前施限。全部manual/due/reset轨迹、calendar、完整聚合及人数仍后继；未变Core/Apply/F12矩阵按原版本复用。25固定Reference blob已自核，`reference-files.json`保实读来源/版本，采用与拒绝边界按上文；未复制外部实现。上述为Worker实现与实跑证明，PM独立输入/新DB-key本人终验、产品合并及生命周期收口仍由PM完成。

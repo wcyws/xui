@@ -159,15 +159,16 @@ func TestClientContributionHistoryStableCursorAndReadFailures(t *testing.T) {
 			t.Fatal(e)
 		}
 	}
-	insert(at)
-	insert(at)
+	insert(at.Add(10 * time.Nanosecond))
+	insert(at.Add(10 * time.Nanosecond))
 	insert(at.Add(time.Second))
 	q := domain.ClientContributionHistoryRange{From: at, To: at.Add(time.Second), Limit: 1}
 	p, e := r.QueryClientContributionHistory(ctx, q)
 	if e != nil || p.Next == nil || p.UpperID != 2 || p.Events[0].EventID != 1 {
 		t.Fatal(p, e)
 	}
-	insert(at.Add(time.Nanosecond))
+	// Submitted later, but received before the initial cursor within the range.
+	insert(at.Add(5 * time.Nanosecond))
 	insert(at.Add(-time.Nanosecond))
 	q.UpperID = &p.UpperID
 	q.After = p.Next
@@ -179,7 +180,7 @@ func TestClientContributionHistoryStableCursorAndReadFailures(t *testing.T) {
 	q.After = nil
 	q.Limit = 500
 	all, e := r.QueryClientContributionHistory(ctx, q)
-	if e != nil || len(all.Events) != 3 {
+	if e != nil || len(all.Events) != 3 || all.Events[0].EventID != 4 {
 		t.Fatal(all, e)
 	}
 	var before, after int
