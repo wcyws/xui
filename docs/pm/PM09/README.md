@@ -4,7 +4,7 @@
 
 [#2077/#2078](workers/node-online-history.md)已在正常 Statistics 原资源面板接通 `xray_online`：复用原完整 raw 和原安全投影、固定上界续页，每点原 ClientID/身份数及 source/revision/Core/version、observed_at/received_at/read_at完整可读。按实际接收时间画离散点，可信成功空才0，旧缺段null/失败不画0；历史身份不按当前 Binding 裁剪，不推连续在线、时长或现在在线。原 v2 第三 resource、同页恢复/新上界和同 DB-key 重开保持，无新 writer/schema/采集/endpoint。原 Alder 新输入的正常 embedded SPA/default30s poll/官方Core亲验、SQL500恢复、完整DB与资源保全及生命周期只取[唯一验收正文](workers/node-online-history.md#实际实现材料与-pm-独立验收)和原 Issue/消息箱，旧成果不重做或恢复 accepted。
 
-当前后继由 integrating PM16 按 [#2079 唯一合同](../PM16/workers/dashboard-online-overview.md)消费 Dashboard 各卡已有详情，形成跨 Node 最近已保存原身份并集及完整来源/三时间/覆盖范围；PM09 保来源与历史永久 ownership，本片不增加采集或跨域裁决。不同 Node 观察不要求同一瞬时，缺错不能填零或局部冒完整。当前 capi 自动安排只取 STATUS/#1403，原 #2077 root 周期的手动接续限制不延伸本新链。自然人数需独立身份规则；精确连接/入口归属、F07专属traffic来源及calendar/reset/当前执行仍原owner。
+[#2079 后继消费](../PM16/workers/dashboard-online-overview.md#实际实现材料与-pm-独立验收)已由 integrating PM16在 Dashboard 各卡已有同次详情上形成跨 Node 最近已保存原身份并集及完整来源/三时间/覆盖范围，PM不同Cedar/Larch、新DB-key正常生产亲验及资源恢复已通过；PM09 保来源与历史永久 ownership，本片不增加采集或跨域裁决。不同 Node 观察不要求同一瞬时，缺错不能填零或局部冒完整。当前 capi 自动安排只取 STATUS/#1403，原 #2077 root 周期的手动接续限制不延伸本新链。自然人数需独立身份规则；精确连接/入口归属、F07专属traffic来源及calendar/reset/当前执行仍原owner。
 
 ## 已交 Dashboard 最近在线 Client 身份观察 #2075
 

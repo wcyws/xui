@@ -80,3 +80,26 @@ PM已只读核原 Debian12、xray/xnode-agent active/enabled、固定官方Core�
 共享根、c002锁/ref/归档、PM17 refs、old-stack.bundle、指定旧树/`.local`、独立文档Supervisor保全；不回收全项目或恢复accepted。无获准未完成债。完整独立验收、同PR current/catalog、产品合并、Worker验收与必要资源收口完成才PM delivered并自然final；仅归档尾项准确单独登记，不阻业务。本周期不追加其他能力，由Supervisor到界正常自动交接。
 
 剩余owner：自然人数需独立真实身份规则并沿Supervisor裁决；精确连接/每入口归属与 C22-F07 专属connection/traffic来源仍PM09/PM16，Relay仍PM11，calendar/reset轨迹及当前全局执行/applied仍PM10/相关owner。#2075/#2077已交来源与历史保持。本题Zcode none，无独立机械包，不造sidecar。
+
+## 实际实现材料与 PM 独立验收
+
+代码 `185da99d` 集成为 `1dc026e6`，参数化材料 `55271d4e`/`45ee3425` 集成为 `33331aaa`/`08d8817b`；实际仅 DashboardPage/NodeResources 增原同次读取回传与局部世代状态，新 OnlineIdentityOverview 直接取原字符串并集。原 provider/API/types/validator/直接边、backend/账本/采集/timer/缓存/依赖未改，无业务删除。C29-F01 仍经原 C28-F02 全Node目录和 C02-F10→C03-F04→C01-F36 安全观察，无新调用。
+
+PM 本人已审完整适用 spec、固定 Reference、最终 diff/provider-consumer、参数化 driver/browser 的外部输入及断言，再用派工前封存 Cedar/Larch、共享及各独有身份、四不同 marker、新 DB/key 亲跑正常 embedded SPA/default poll/真实官方 Core，完整入口 exit0。根级 markers 只按原顺序映射至各 Node 输入，原选择值及 selection/oracle/key 未改；`input-adapter-audit.json`记录映射。正常 binary 用 `PATH=/usr/local/go/bin:$PATH CGO_ENABLED=0 bash web/build-production.sh`，正常 xnode/xnode-agent 分别 build 原 cmd；Go1.25、Node26.8.2/npm12.2.0，本地标准Chrome。Controller binary SHA256 `12d09645bda3e1b64e9d65910c12972d2365b8c11f2e301122f68a0daa6d4332`，官方Core26.7.28 SHA256 `64d46afb80adea1bf97a0d467e83f4a9ac1ebd0995891e84bca3f1a1d1affb1d`。
+
+确切输入/命令/原件都在受限 `/work/xui/.local/dashboard-online-overview/pm/`：`selection.json`、`oracle.json`、`controller-key.b64`、`run-input.json`、`normal-run-command.sh` 与 `normal-run/`；正常参数化源码即本合同允许的三份新 verification。VM profile 仅运行时读既有受限入口，不打印/入 Git。不同于 Worker Maple/Spruce 的 stat/认证/marker/端口及新 DB-key，原封存hash见上节，PM没有只换 alias。
+
+真实正常 Credential/Node/Client 创建、Binding、Draft Save/Compile/显式 Push 和 supported InitNode 建立两份独立配对 state/source；官方 Core VLESS 从本机经非loopback VM连接取得四个原 marker 并持流心跳跨保存观察，官方 RPC→CLI/Agent→原30秒poll/raw→HTTP→逐卡/总览完整 DOM 对应通过。唯一 VM10.1.2.22 串行两套独立Node初始化/source，不是两台VM或同一瞬时。正常创建回包的不同 NodeID、各 revision/采样时间如下：
+
+| Node | NodeID | revision | Node observed_at UTC | 中心 received_at UTC | 原 ClientID |
+|---|---|---|---|---|---|
+| Cedar saved online PM2079 | `bb338eefc1e6cff113afe0b03249dba0` | `87fb3d8f7ec1cbe1db30e6df5b97ae03` | `2026-10-16T17:48:50.304908205Z` | `2026-10-16T17:48:50.312113749Z` | pm2079-cedar-only, pm2079-shared |
+| Larch saved online PM2079 | `5def2e0ab1fc7946ea2cf5fd22a9603b` | `817a2021673a9fcb710b58f0a331b092` | `2026-10-16T17:49:50.118273202Z` | `2026-10-16T17:49:50.126446812Z` | pm2079-larch-only, pm2079-shared |
+
+每卡2、并集3为 `pm2079-cedar-only`、`pm2079-larch-only`、`pm2079-shared`；共享ID的全部Cedar+Larch来源、原七字段和各三时间逐格与同次原 GET核对。本人已看正常 `first-real-union-initial.png`。真实首Node成功空+另一未采集只报部分覆盖；全部成功空、缺旧段/段error/null/加载/目录错/无Node及迟到由最小公共组件证明，未合成在线raw替来源。原健康/proxy/选择Cancel/Save/手动Task、资源和traffic-quota公共行为、TypeScript、正常 production build本人通过。
+
+实际30秒每Node恰一次原详情GET、两原资源/流量重读各一次、A独立重读不取详情，59条浏览器API全GET。真实received_at读错触发原500 INTERNAL_ERROR/request_id，当前错不冒旧完整集合；准确恢复后同页显式重读回并集3，未改在线raw，fault前后完整逻辑库一致。同DB/key新正常Controller/browser保原身份/全部source和observed/received，read_at是新的同次卡读取。静态GET窗口和重开保持46schema对象、22表、76行/全部列/BLOB逐项相等；只在准备阶段正常PATCH测试Node ssh_port=1停止成功接收，原defaultpoll/Node计量及来源不匹配诊断分列，不把后台写归GET或声称正常后台静止。
+
+原VM停服务八文件及完整树 bytes/metadata 恢复启动前逐项相等，原xray/xnode-agent active/enabled，mount及无关listener PID保持；两正常Controller退出0、本题本地HTTP/SOCKS与远端API/VLESS/target端口退出。本题唯一/dev/shm目录在精确本机 `vm-originals.tar.gz`/`vm-new-runs.tar.gz`保全后删除，精确映射见 `normal-run/vm-path-map.json`。PM随后fresh核原七静态文件/服务/端口相符，运行中state自然写不冒冻结；旧树/`.local`/c002/PM17 refs/bundle均未动。
+
+独立结论原件为 `pm/acceptance.md`、`independent-acceptance-audit.json`、`code-provider-review.json`、`material-review.json`、`worker-final-review.json`、`pm-component-checks.json`、`resource-final-audit.json`，`normal-run`保每Node raw/http/correspondence/marker持流、各 browser requests/http/checks/DOM/截图、fault/get full-db与VM manifest/tree/资源退出。Worker完整交包为 `/work/xui/.local/dashboard-online-overview/worker/delivery.md`/`verification-summary.json`，原链结果已审，不替代PM新输入亲验；首次真实集成及PM能力checkpoint已按消息箱报告。完整成果与必要 current/catalog 同一 [产品 PR #2080](https://github.com/wcyws/xui/pull/2080)，精确 merge、Worker accepted/archive 与最终资源交回事实只取原 Issue/消息箱，不在commit预写生命周期。无未完成债；旧#2075/#2077证明按版本复用，人数/精确连接/专属来源和当前全局执行等仍原owner。

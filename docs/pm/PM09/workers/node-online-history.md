@@ -1,6 +1,6 @@
 # 正常 Statistics：每 Node 在线 Client 身份接收历史 — #2077
 
-当前后继：[#2079 Dashboard跨Node最近已保存身份去重](../../PM16/workers/dashboard-online-overview.md)由integrating PM16直接消费各卡原详情；本题已交每Node接收历史/完整raw与原独立亲验保持。以下#2077冻结与验收按原版本复用，其中root/手动切capi只属于原周期；当前用户已完成手动接续、后续自动安排取STATUS/#1403。自然人数/精确连接/入口归属与F07专属来源及calendar/reset/当前执行仍原owner。
+当前后继：[#2079 Dashboard跨Node最近已保存身份去重](../../PM16/workers/dashboard-online-overview.md)已由integrating PM16直接消费各卡原详情，PM独立正常生产亲验取该唯一任务；本题已交每Node接收历史/完整raw与原独立亲验保持。以下#2077冻结与验收按原版本复用，其中root/手动切capi只属于原周期；当前用户已完成手动接续、后续自动安排取STATUS/#1403。自然人数/精确连接/入口归属与F07专属来源及calendar/reset/当前执行仍原owner。
 
 ## 结果、责任与版本
 
