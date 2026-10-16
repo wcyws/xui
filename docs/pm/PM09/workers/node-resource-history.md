@@ -2,7 +2,7 @@
 
 ## 结果、责任与版本
 
-合同 v1，唯一 [Issue #2067](https://github.com/wcyws/xui/issues/2067)，领域 [#805](https://github.com/wcyws/xui/issues/805)，原持续目标 [#1403](https://github.com/wcyws/xui/issues/1403)。唯一能力授权 `/work/xui/.local/supervisor-resource-history-20261016/assignment.md`。Integrating `PM09-2067` 直属稳定 `SUPERVISOR`；永久 PM09 telemetry、PM16 Web、PM00 composition/router ownership 保持。
+合同 v1.1（仅补齐固定 Reference 的直接读取入口与已核取舍，产品/材料/权限同 v1），唯一 [Issue #2067](https://github.com/wcyws/xui/issues/2067)，领域 [#805](https://github.com/wcyws/xui/issues/805)，原持续目标 [#1403](https://github.com/wcyws/xui/issues/1403)。唯一能力授权 `/work/xui/.local/supervisor-resource-history-20261016/assignment.md`。Integrating `PM09-2067` 直属稳定 `SUPERVISOR`；永久 PM09 telemetry、PM16 Web、PM00 composition/router ownership 保持。
 
 一次结果：原真实 SSH→CLI→Agent→default polling 已持久的完整 raw history → 安全 system/Xray 范围读 → bodyless GET → 正常 `/statistics` 离散时间点图、精确可读详情和真实续页 → 同 DB/key 新 Controller/browser 回看。复用 #2066 的 writer、3010、QueryTraffic、稳定 sample_id/received_at 和固定上界 keyset。C01-F38/C22-F06/F07/C29-F11 是本结果索引，不拆 Function 派工。C22-F07 原连接/traffic 目标没有专属来源的部分保留；listeners 不冒活跃连接，逐网卡累计不冒代理流量、速率或用户 B。其它 traffic scope 历史、全局 B 范围/聚合、人数、rich Task 和其它 P0 仍归原 owner；没有获准未完成债。
 
@@ -22,6 +22,15 @@ PM 当前 `gpt-6.1-sol/max`，Worker 初始 `gpt-6.1-sol/high`，never/full、ro
 - PM09 README 职责、#2011/#2065、N10-F01/F02；PM16 README/WEB/PLAN 的 Statistics 与最近资源段。`node-traffic-history.md` 完整合同；`node-latest-details.md` 的持久化/生产阶段、详情 API 安全投影和正常 consumer；PM16 `dashboard-node-resources.md` 的当前行为/Reference。旧验收按未改版本复用。
 - catalog README；CSV 完整 C01-F37/F38、C22-F06/F07、C29-F11 和一跳 C22-F02/F03、C01-F07、C00-F04/C02-F01、N10-F01/F02、C28-F03；与 FUNCTION_CONTRACTS 同名字段核同文后读一次，核双方直接 edges。F06/F07 旧 caller 是规划，不冒实调。PM 已核这些同名字段一致，F06/F07 镜像缺 Paths/Worker task 将在本 PR 补齐；不改 N10 行。
 - 实际 `telemetry/{poll_node_snapshot,saved_observation,observation_view,traffic_history,parse_node_snapshot}.go`，`store/snapshots/{observation,traffic_history}.go`，`dashboard/node_traffic_history.go`、同名 HTTP handler，app/controller/production_polling/router；Node system_metrics/system_metrics_linux/xray_metrics 原来源；StatisticsPage/NodeTrafficHistory、Dashboard NodeResources、ApiClient/types/rest 与现校验/正常 production build。只读 writer/schema/采集，不为名字新造抽象。
+
+## 固定 Reference 与实际取舍
+
+PM 已直接实读下列源码，并核工作文件与固定 commit blob 相同（PM 根 `reference-read-check.json`）；Worker 自己直接读适用函数/流程，不能以 PM 结论代读。共享 checkout 只读，Git 命令局部 safe.directory，不改全局配置：
+
+- `/work/xui/reference_projects/MHSanaei__3x-ui` @ `2730e4d071ae7d05225d44930463fccfa89b630e`：`internal/web/service/node.go` 的 UpdateHeartbeat/AggregateNodeMetric、`metric_history.go` 的 append/aggregate 及 system/node/xray 三种存储，`internal/web/controller/node.go` 的 history，`frontend/src/pages/nodes/NodeHistoryPanel.tsx` 的 fetchSeries/refresh。采用真实 Node/metric/点时间的 API 与正常 consumer；仅 systemMetrics 持久、node/xray 重建的实现不证明 XUI 重开，拒绝照搬内存分层/retention/gob、float/Number 失精度、失败回空/补零及稀疏点等距连线。
+- `/work/xui/reference_projects/1panel-20260912` @ `e7ef35740ccd5ea026e091ee15168a2ba35ab923`：`agent/app/service/monitor.go` 的 LoadMonitorData/Run/saveNetDataToDB、`agent/app/repo/monitor.go` 的 GetBase/GetNetwork、`agent/app/model/monitor.go`，`frontend/src/views/host/monitor/monitor/index.vue` 的 search。采用持久范围读、原日期和用户范围选择；其 network 速率有前后 counter/interval 来源，XUI 原内核累计不套成速率。不采用 POST 形状、默认日期、空值补零、自动清理或监控配置平台。
+
+本片沿 XUI 原安全 DTO/持久 raw/固定上界 keyset 完成最短读侧；不复制 Reference 平台或引入新业务选择。
 
 ## 范围 GET 与安全数据合同
 
