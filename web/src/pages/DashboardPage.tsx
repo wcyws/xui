@@ -4,8 +4,8 @@ import type { NodeHealthCard, TaskRecord } from '../api/types';
 import { ProbeSelections } from '../components/ProbeSelections';
 import { NodeResources } from '../features/dashboard/NodeResources';
 /**
- * Dashboard page. It renders only the readiness, provenance, and freshness
- * fields proven by the Dashboard summary REST contract.
+ * Dashboard summary, per-Node management/proxy checks, and recently saved
+ * system/Xray resources, each consumed through its existing REST contract.
  */
 
 import { ErrorBlock, PageHeader, Pill, Spinner } from '../components';

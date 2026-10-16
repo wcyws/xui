@@ -72,15 +72,37 @@ PM 派工前独立输入：正常主 Node alias `Cedar saved resources 2061`，�
 
 ## Worker 实施、材料与结果
 
-Worker 已在 assigned detached 树集成 v1.1：上游 `e7a9afce` → 本树 `ddcd2d00`，原消息箱指令已 handled。实际 root 自有环境、gh wcyws、gpt-6.1-sol/high、never/full、cwd/HEAD/allowlist 已现场核对。
+Worker 启动核验：assigned clean detached `83042fc0`、root 自有 HOME/CODEX_HOME、gh wcyws、原 thread `01a14328-4c24-7e32-b3cb-3666d7613ed3` 实际 `gpt-6.1-sol/high`、never/full 已现场核对。v1.1 上游 `e7a9afce` 实际集成为 `ddcd2d00`，原指令已 handled；产品实现 `3de385bf` 已由 PM 审阅并集成到 `bffe48a6`。本节为 Worker 唯一实施记录，canonical 与独立验收仍由 PM 单写。
 
-已实现每卡独立 `NodeResources`，直接消费原 `getNodeDetail`；原 refreshKey 每30秒带动同一 GET，不增加计时器。主要字段直接可读，其余本卡折叠；精确字符串、B/%/ms/s/ns、零/PID0/空集合、中心 received/read 两时间及历史含义保持。system/xray 段失败隐藏该段值，字段 unavailable 保未知；独立错误可手动重读。资源局部 generation 隔离 source/Node/刷新迟到，原卡片来源也使用 generation 防 ABA 旧值闪现，原健康/选择/手动 Task 保留。
+每卡独立 `NodeResources` 直接消费原 `getNodeDetail`，原 refreshKey 每30秒带动同一 GET，无新计时器。主要资源直接可读，其余本卡折叠；精确字符串、B/%/ms/s/ns、零/PID0/成功空集合、中心 received/read 两时间及历史含义保持。system/xray 段失败隐藏该段值，字段 unavailable 保未知，独立错误可手动重读。资源局部 generation 隔离 source/Node/刷新迟到；原卡片来源也使用 generation 防 ABA 旧值闪现，保原健康/选择/Cancel/手动 Task。未改后端、DTO、其它页面或健康/代理语义，未删除业务/兜底流程。
 
-Reference 本人实读 `/work/xui/reference_projects/remnawave__backend` 固定 `b22970cc88481a7e278b5767721672a18f8b2ada`：`nodes.service.ts#getAllNodes/getOneNode`、完整 `models/node.response.model.ts` 与 `nodes-system-cache.service.ts`。采用中心 Node 与已取得 system/version/runtime 组合展示的关系；拒绝 Redis/回连拓扑、Number 大整数转换、缺失填0和 onlineUsers，不复制其实现。六条本题 catalog CSV/MD 同名合同已程序逐字段核同文，直接边及真实 provider/caller 已读。
+Reference 本人实读 `/work/xui/reference_projects/remnawave__backend` 固定 `b22970cc88481a7e278b5767721672a18f8b2ada`：`nodes.service.ts#getAllNodes/getOneNode`、完整 `models/node.response.model.ts` 与 `nodes-system-cache.service.ts`。采用中心 Node 与已取得 system/version/runtime 组合展示的关系；拒绝 Redis/回连拓扑、Number 大整数转换、缺失填0和 onlineUsers，不复制其实现。六条本题 catalog CSV/MD 同名合同已程序逐字段核同文，直接边与实际 `NodeDetailReader`→安全投影→原保存/生产 scheduler→main 链已实读。
 
-第一内聚实现验证：`node web/tests/DashboardNodeResources.component.test.mjs` 与 `npm --prefix web run typecheck` 已通过。公共 REST/component 覆盖完整字段单位/精度、八段四段 unavailable、段失败保独立成功、HTTP/network/invalid错误、七Node独立、source/Node ABA/显式和定时刷新/删除/卸载迟到，以及原选择/Cancel/手动入口。初始测试辅助器空白和旧测试注入对象缺新读方法的失败保存在 Worker `logs/`，修正测试后通过；未增加产品兜底。
+可复跑入口：`tools/verification/dashboard-node-resources.py`、同目录 `.browser.mjs` 与无秘密 `.example.json`。依赖 Python paramiko、Node playwright-core、正常 Chrome；默认 Chrome `/opt/google/chrome/chrome`，可用 `--chrome` 指定。先按正常 `bash web/build-production.sh` 生成 `web/xpanel-controller`（生产 SPA 编译进 executable），然后在 assigned 树执行：
 
-正常 Controller/真实 VM→原 polling→新 DB→embedded SPA/browser 材料与实际结果继续补齐，尚未声明 delivered。
+```sh
+/PYTHON_WITH_PARAMIKO tools/verification/dashboard-node-resources.py \
+  --input /ABS/EXTERNAL_INPUT.json --out /ABS/NEW_OUTPUT_DIRECTORY \
+  --db /ABS/NEW_CONTROLLER.db --key /ABS/NEW_PERSISTENT.key \
+  --profile /work/xui/.local/user-resources/node-test-vm-20261012.json \
+  --binary web/xpanel-controller \
+  --playwright-module /ABS/playwright-core/index.mjs
+```
+
+输入为 alias/uncollected_alias/http_port/unreachable_host/unreachable_port，示例不替代 PM 自定输入。DB 必须新路径；key 可为调用者预先确定的 owner-only 新文件，缺失时入口生成随机持久 key，之后原样重用；out 必须新目录。入口只在程序内读受限 profile，凭据由正常 HTTP 新 key 保存。先只读 VM 当前 snapshot 取得实际 NodeID；仅新中心 inventory fixture 存该身份，未采集 Node 正常 HTTP 创建。观察仅来自原生产 polling，不 seed `node_observations`，不重做 onboarding/Bootstrap/Push/代理/施限，不改 VM 或旧 DB/key。
+
+实际命令把以上参数分别设为 Worker 自有 `/work/xui/.local/dashboard-node-resources/worker/input.json`、`run4`、`run4/controller.db`、`run4/controller.key`，Python 为其 `venv/bin/python`，playwright 为其 `browser/node_modules/playwright-core/index.mjs`。主 alias `Olive saved resources 2061`、未采集 alias `Finch uncollected resources 2061`，监听19261，与 PM 冻结输入分离。命令退出0。完整结果位于 `/work/xui/.local/dashboard-node-resources/worker/run4/`：
+
+- `polling-saved-row.json` / `polling-saved-raw.json` / `stored-source-checks.json`：原 SQLite BLOB、received_at/hash 及38项实际标量→安全DTO对照；真实 Node `ebb3a70325ed19a755a3c38939560ca9`，接收时间 `2026-10-16T05:30:29.272466285Z`，BLOB SHA256 `4afe762435a78c57224b747bcba008957142af905a1ec4891e1d952ffbc95d52`。
+- `browser-live-detail.json` / `browser-live-checks.json` / `browser-live.txt` / `browser-live.png`：正常 embedded SPA 同屏实际CPU/load/memory/disk/Xray与折叠全部字段、原单位/时间及未采集Node；summary unavailable 仍显示独立卡片。页面4个API请求全GET。
+- `browser-failure-http.json` / `browser-failure.txt` / `browser-failure.png` 及 `browser-failure-checks.json`：仅新DB该Node的实际 persisted received_at 改成不可解析时间，原 `GetObservation` 读取失败→安全HTTP500；另一未采集Node和原健康/手动入口仍可见。原时间恢复后同页显式重读成功，raw字节不改；5个页面API请求全GET。
+- `offline-get.json` / `reopened-get.json` / `browser-reopen-*` / `result.json`：只将本题新中心Node metadata指向局部不可达地址，再用同DB/key新正常Controller与新browser；原资源/接收时间/BLOB保持，read_at从 `2026-10-16T05:30:30.874966807Z` 到 `2026-10-16T05:31:03.24921539Z`。实际等原30秒页面刷新，读取时间前进，原接收时间及资源保持；8个页面API请求全GET。
+
+正常Controller四次启动均正常退出，浏览器均关闭，监听19261已释放，保留新DB/key与证据。原 polling 的 SSH/持久化与页面GET分列：正常VM首次traffic入账后因新中心无对应Client，原提交后资格同步报错，但完整资源观察独立 `saved=true`；离线阶段后台原SSH连接失败。以上未冒称全系统零写/零SSH，也不重验#2056代理矩阵。
+
+验证：`node web/tests/DashboardNodeResources.component.test.mjs`、`npm --prefix web run typecheck`、正常 `CGO_ENABLED=0 bash web/build-production.sh`、上述run4及 `git diff --check` 均通过。公共 REST/component 覆盖完整字段单位/精确 `9007199254741217`/uint64、八字段四字段 unavailable、段失败保独立成功、真实零/PID0/空listeners、HTTP/network/invalid错误、七Node独立、source/Node ABA/显式与定时刷新/删除/卸载迟到，以及原选择/Cancel/手动入口；另直接证明全卡来源ABA pending不闪回旧卡。
+
+失败原件保留：Worker `logs/component-initial-failure.txt`、`component-run2.log`、`run1`（浏览器误用 `/dashboard`，实际首页 `/`）、`run2`（材料误把原ErrorBlock普通文本当heading）及对应production日志；仅修正材料/测试假设，未增加产品兜底。run3先通过完整关键链，run4增加原SQLite标量对照后再次通过；build仅有原Vite大chunk提示。PM尚需独立输入亲验、同PR canonical集成、合并及Worker生命周期收口，本节不预报accepted/merged。
 
 ## PM 独立验收与交付
 

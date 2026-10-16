@@ -77,6 +77,15 @@ try {
   await click('Check selected connections now');assert.equal(mutations.length,1);
   defer=true;await act(async()=>timers[0].fn());cards=cards.slice(1);await act(async()=>timers[0].fn());
   await act(async()=>delayed.filter(p=>p.id==='node-0').forEach(p=>p.resolve(ok({...detail(p.id),read_at:'deleted-node-late'}))));assert.doesNotMatch(text(),/Card 0|deleted-node-late/);
+  // Returning to A while its new card list is pending must not revive A's old cards.
+  const cardReads=[];let hold=false;
+  const sourceA={...c,getNodeHealthCards:()=>hold?new Promise(resolve=>cardReads.push(resolve)):Promise.resolve(ok(cards))};
+  const sourceB={...c,getNodeHealthCards:()=>new Promise(resolve=>cardReads.push(resolve))};
+  const update=async client=>act(async()=>renderer.update(React.createElement(ApiProvider,{client},React.createElement(DashboardPage))));
+  await update(sourceA);assert.match(text(),/Card 6/);
+  hold=true;await update(sourceB);await update(sourceA);assert.doesNotMatch(text(),/Card 6/);
+  await act(async()=>cardReads[0](ok([{...cards[0],alias:'stale-source-B'}])));assert.doesNotMatch(text(),/stale-source-B|Card 6/);
+  await act(async()=>cardReads[1](ok(cards)));assert.match(text(),/Card 6/);
   await act(async()=>renderer.unmount());renderer=null;
  } finally {globalThis.setInterval=interval;globalThis.clearInterval=clear;}
  const {runDashboardProbeTests}=await vite.ssrLoadModule('/src/pages/DashboardPage.test.tsx');await runDashboardProbeTests();
