@@ -72,7 +72,15 @@ PM 派工前独立输入：正常主 Node alias `Cedar saved resources 2061`，�
 
 ## Worker 实施、材料与结果
 
-待唯一正式 Worker 在本节填写真实实现、Reference 实读、提交/命令、可复跑入口、实际结果和限制。
+Worker 已在 assigned detached 树集成 v1.1：上游 `e7a9afce` → 本树 `ddcd2d00`，原消息箱指令已 handled。实际 root 自有环境、gh wcyws、gpt-6.1-sol/high、never/full、cwd/HEAD/allowlist 已现场核对。
+
+已实现每卡独立 `NodeResources`，直接消费原 `getNodeDetail`；原 refreshKey 每30秒带动同一 GET，不增加计时器。主要字段直接可读，其余本卡折叠；精确字符串、B/%/ms/s/ns、零/PID0/空集合、中心 received/read 两时间及历史含义保持。system/xray 段失败隐藏该段值，字段 unavailable 保未知；独立错误可手动重读。资源局部 generation 隔离 source/Node/刷新迟到，原卡片来源也使用 generation 防 ABA 旧值闪现，原健康/选择/手动 Task 保留。
+
+Reference 本人实读 `/work/xui/reference_projects/remnawave__backend` 固定 `b22970cc88481a7e278b5767721672a18f8b2ada`：`nodes.service.ts#getAllNodes/getOneNode`、完整 `models/node.response.model.ts` 与 `nodes-system-cache.service.ts`。采用中心 Node 与已取得 system/version/runtime 组合展示的关系；拒绝 Redis/回连拓扑、Number 大整数转换、缺失填0和 onlineUsers，不复制其实现。六条本题 catalog CSV/MD 同名合同已程序逐字段核同文，直接边及真实 provider/caller 已读。
+
+第一内聚实现验证：`node web/tests/DashboardNodeResources.component.test.mjs` 与 `npm --prefix web run typecheck` 已通过。公共 REST/component 覆盖完整字段单位/精度、八段四段 unavailable、段失败保独立成功、HTTP/network/invalid错误、七Node独立、source/Node ABA/显式和定时刷新/删除/卸载迟到，以及原选择/Cancel/手动入口。初始测试辅助器空白和旧测试注入对象缺新读方法的失败保存在 Worker `logs/`，修正测试后通过；未增加产品兜底。
+
+正常 Controller/真实 VM→原 polling→新 DB→embedded SPA/browser 材料与实际结果继续补齐，尚未声明 delivered。
 
 ## PM 独立验收与交付
 
