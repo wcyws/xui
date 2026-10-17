@@ -1,6 +1,12 @@
 # PM06 — Xray Stream, Security & Compiler
 
-## 当前能力：已有 Hysteria2 出站上游认证与四字段表单 #1920
+## 当前能力：完整 RAW typed 字段与正常入出站表单 #2093
+
+integrating `PM06-2093` 直属稳定 `SUPERVISOR`，唯一目标 [#2093](https://github.com/wcyws/xui/issues/2093)，tracking [#298](https://github.com/wcyws/xui/issues/298)。本题补完整 RAW acceptProxyProtocol、header none/http、request version/method/path/多值headers、response version/status/reason/多值headers，由已有 VLESS RAW 入站与普通 VLESS RAW 出站两个正常表单消费，沿原 Submit/local、Save、同 DB/key 新 Controller/browser 全实际控件回读及原完整 Compile。完整输入/presence/默认与方向、精确单写路径、Reference、随交材料和 PM 独立亲验分工只见 [冻结合同 v1](workers/raw-transport-fields.md)。旧空 RAW 输出保持 `{}`；内部 service_uuid/gate、身份 Binding、独立 A-B、历史、原失效key/两REALITY guard及其他表单保持。
+
+唯一产品 branch `codex/pm06-raw-transport-fields-2093`，唯一正式 Worker 由本 PM 创建/管理，detached返回提交；PM单写获准current/catalog并负责独立验收/review/merge和子链生命周期。启动原生证据在 assigned `.local/raw-transport-fields/pm/startup-evidence.json`，Worker实际启动回执及精确提交/运行/终态沿 #2093 记载，未核不称Active或完成。无辅助agent，默认Sol/high用于已核清有界实现；PM Sol/max。冻结与集成checkpoint不审批，无gating沿授权继续；完整目标才delivered，PM自身归Supervisor收口。DownloadSettings、Kind/组合切换、完整 Relay/Copy/Profile留原owner，旧已验能力按固定版本复用。
+
+## 已交 Hysteria2 出站上游认证与四字段表单 #1920
 
 integrating `PM06-1920` 直属稳定 `SUPERVISOR`，唯一目标 [#1920](https://github.com/wcyws/xui/issues/1920)，tracking [#298](https://github.com/wcyws/xui/issues/298)，Web 消费入口 [#5](https://github.com/wcyws/xui/issues/5)。当前 local 已有 Hysteria2 出站 address/port 与 transport Auth/UDPIdleTimeout 四成员表单已接原 Submit/Save、同 DB/key 新 Controller/新浏览器实际控件回读/Compile。PM 已独立审完整 diff/材料/真实链并亲验正常 production embedded SPA/14 migrations/SQLite 四控件保存重开、timeout1 原失败显式纠正及完整未改写 Compiled.JSON 的官方 Core 上游认证 marker/错误 Auth 新连接负控。十二表单双向 no-op/原生成隔离为公共组件验证；全 schema/14 表纯读保持、四次 Save 仅目标 Draft，原身份/Binding/非零账本历史保持。实际前提和本地 compiled Core 消费边界取本题独立验收，精确产品/Role/资源终态只取 #1920。普通交互、精确单写路径、随交可运行材料与 PM 亲验取 [合同 v1](workers/outbound-hysteria-auth.md)，步骤取 [PLAN](PLAN.md)，实读取舍取 [Reference](REFERENCE_NOTES.md#hysteria2-出站上游认证)。
 
