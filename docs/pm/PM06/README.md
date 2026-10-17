@@ -1,10 +1,16 @@
 # PM06 — Xray Stream, Security & Compiler
 
-## 当前能力：普通 VLESS/XHTTP 独立 DownloadSettings #2095
+## 当前能力：共享 QUIC UDP-hop wire 与固定 Core 解析 #2097
 
-唯一 integrating `PM06-2095` 直属稳定 `SUPERVISOR`，目标 [#2095](https://github.com/wcyws/xui/issues/2095)、领域 [#298](https://github.com/wcyws/xui/issues/298)、Web [#5](https://github.com/wcyws/xui/issues/5)。普通 VLESS/XHTTP 一层独立下载的 typed carrier、正常完整子表单、原 Save/同 DB-key 新 Controller-browser 实际控件回读、完整 Compile 和 TLS 独立下载正负控已接通并经 PM 独立亲验。完整行为、精确单写路径、最小材料与证明边界取 [合同及独立验收](workers/xhttp-download-settings.md#实际实现材料与-pm-独立验收)，剩余合并及子链尾项取原 Issue/消息箱，步骤取 [PLAN](PLAN.md)，实读取舍取 [Reference](REFERENCE_NOTES.md#独立-downloadsettings)。旧 C16-F06 QUIC interval wire 不兼容固定 Core，原失败和后续入口保留；不以 TLS 成功替代 QUIC 兼容证明。
+新正式 integrating `PM06-2097` 直属 `SUPERVISOR`，唯一目标 [#2097](https://github.com/wcyws/xui/issues/2097)，tracking [#298](https://github.com/wcyws/xui/issues/298)，周期 [#1403](https://github.com/wcyws/xui/issues/1403)。只在共享 C16-F06 将原 typed UdpHop interval/ports 输出为固定 Xray 26.7.28 接受的 scalar/range-list wire，保持持久端点对象、原 validator/default/身份。入站、普通出站和 nested XHTTP download 三处原 caller 共用同一 renderer；完整行为、Reference、精确路径与最小证明取 [冻结合同 v1](workers/quic-wire-compatibility.md)。配置解析不代表 QUIC 网络跳跃、Push 或 Node applied。
 
-assigned `/work/xui/.worktrees/pm06-xhttp-download-2095`，唯一 branch `codex/pm06-xhttp-download-2095`、起点 `094ec275afd986b734c3cbcab64f4d922c26b294`。PM 单写获准 docs/catalog，管理唯一 detached 正式 Worker，负责独立亲验/review/merge和子链收口；无辅助 agent。自有环境/实际来源/非空 turn/Sol-max 与 Worker Sol-high/never-full/持久列表及 Worker 自有回执均已核，证据入口 `.local/xhttp-download-settings/pm/`。原生成链、身份/gates/shared key/两 guard/独立 A-B/历史与指定资源保持；补充授权只同步十条真实 validator 边，不改变永久 ownership。检查点不审批，无真实 gating 继续，完整能力和必要收口完成才 delivered；不扩通用 Stream、Copy/Relay/Profile 或 Core/VM/Push 矩阵，业务删除未授权。
+assigned `/work/xui/.worktrees/pm06-quic-wire-2097`，唯一 branch `codex/pm06-quic-wire-2097`，产品起点 `721d7a0193b6de019a38208e9e56924399685195`。真实 startup 在本人 `.local/quic-wire/pm/startup-evidence.json`；唯一新正式 detached Worker 已交共享 renderer 与可运行生产材料，PM 用派工前不同 interval/ports 的预封完整 literal oracle 亲跑原 HTTP Save、同 DB-key 新 PID 重开、完整 Compile 原 JSON与固定官方 Core 配置解析通过；原 typed 端点、三 caller、全部其他字段/身份/状态保持，真实失败零产物与显式恢复均已核。材料原入口经原 Worker 返修后由 PM 独立新 run02 通过，原失败留存；完整证据与限制见[实际实现材料与 PM 独立验收](workers/quic-wire-compatibility.md#实际实现材料与-pm-独立验收)，唯一 PR/review/merge/Worker 生命周期精确终态取本 Issue/消息箱。PM 单写获准 current/catalog，永久 ownership/calls 不变；checkpoint 不审批，无 gating 继续，整个结果交清才 delivered。原 #2095 accepted PM/Worker 不恢复，旧独立链/保全不接管，不扩 UI/TLS/网络/VM/Push、新 mask/flags 或迁移。
+
+## 已交普通 VLESS/XHTTP 独立 DownloadSettings #2095
+
+原 [#2095](https://github.com/wcyws/xui/issues/2095) / [PR #2096](https://github.com/wcyws/xui/pull/2096) 已 accepted/合并，原 PM/Worker 不恢复。普通 VLESS/XHTTP 一层独立下载的 typed carrier、正常完整子表单、原 Save/同 DB-key 新 Controller-browser 实际控件回读、完整 Compile 和 TLS 独立下载正负控已接通并经 PM 独立亲验。完整行为与历史证明取 [合同及独立验收](workers/xhttp-download-settings.md#实际实现材料与-pm-独立验收)，精确 Git/子链/资源终态只取原 Issue/消息箱；原件只读保全入口 `/work/xui/.local/xhttp-download-settings/2095/PATH_MAP.md`。旧 C16-F06 QUIC interval wire 的真实失败保留，共享 interval/ports wire 已由上方 #2097 独立不同输入证明固定 Core 解析，旧 TLS 成功与本次 QUIC 配置兼容证明分别保存。
+
+该交付保持原生成链、身份/gates/shared key/两 guard/独立 A-B/历史与指定资源；补充授权只同步十条真实 validator 边，不改变永久 ownership。通用 Stream、Copy/Relay/Profile 与完整 Core/VM/Push 矩阵仍留原 owner；原 QUIC 失败日志、输入/产物/hash 不改写。
 
 ## 已交完整 RAW typed 字段与正常入出站表单 #2093
 

@@ -4567,14 +4567,15 @@
 |---|---|
 | Owner | PM06 / Xray Stream, Security & Compiler |
 | Kind / points | pure_or_adapter / 4 |
-| Responsibility | 输出 tcp/udp masks 和 quicParams。 |
+| Responsibility | 唯一 RenderFinalMask validator-first 后输出 tcp/udp masks 与完整 quicParams；固定 Xray 26.7.28 的 UDP-hop interval 相等点/原顺序范围及 ports 空/点/多范围逗号列表映射，保零/相等/合法反向、列表顺序重复与输入/结果隔离。入站、普通出站及 nested XHTTP download 共用此 renderer；不改原 validator/default/持久类型/身份或另建生成器。 |
 | Input | FinalMask |
-| Output | JSON object |
+| Output | 目标 Core FinalMask JSON object；TCP/UDP 空列表及 nil QUIC 省略；完整 QUIC 原字段保持，UdpHop interval 与 ports 仅在 final wire 映射为十进制 scalar/range-list 字符串，typed Draft 端点对象不变。 |
 | Caller / actor | C17-F02;C17-F03 |
 | Calls | C16-F05 |
 | State / side effect | 只变换传入值/生成产物，不直接落DB或SSH；持久化由调用方领域负责。 |
 | Result / debug | 空数组省略 |
-| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 #1900 UI间接消费证明入口为 docs/pm/PM16/workers/inbound-finalmask-form.md#pm-独立验收与交付：PM独立正常embedded SPA/新SQLite两P0全控件Save、同库新进程新页面实际控件回读/Compile、原validator失败修正恢复通过；provider/direct caller不变，只计UI/持久/原编译消费，不计mask/QUIC/UDP Hop网络效果。 |
+| Minimal verification | interval 零/相等/合法反向，ports 空/单点/多范围顺序重复与 0 点；完整其他字段、原 validator-first 错误零产物及 input/结果隔离；真实三 caller 完整 CompileNode、正常生产 Save/同 DB-key 新 Controller PID 重开/完整 Compiler 原 JSON→固定官方 Core 配置解析及 PM 预选不同输入亲验，入口 docs/pm/PM06/workers/quic-wire-compatibility.md。仅证明配置解析，QUIC 网络跳跃/Push/applied 分列；原 #1900 UI/持久/编译消费按其固定版本复用，不重跑旧 UI/TLS/网络矩阵。 |
+| Paths | internal/xraymodel/advanced/finalmask_render.go; internal/xraymodel/advanced/finalmask_render_test.go; internal/xraymodel/compiler/finalmask_wire_test.go; docs/pm/PM06/workers/quic-wire-compatibility.md |
 
 
 ## C16-F07 — `ValidateXMUX(config)`
@@ -4688,7 +4689,7 @@
 | Calls | C14-F04;C14-F05;C14-F06;C14-F07;C14-F08;C15-F03;C15-F04;C15-F08;C16-F03;C16-F06;C16-F08;C16-F09;C14-F03;C15-F02;C16-F02;C16-F05;C16-F07 |
 | State / side effect | 只变换传入值/生成产物，不直接落DB或SSH；持久化由调用方领域负责。 |
 | Result / debug | 原typed编译错误保outbound_id/validation_code及明确download_settings子路径；聚合或叶失败整体nil，即使前面已有成功对象。不回显账号；下载未配置不变。 保证唯一 tag |
-| Minimal verification | #2095 聚合/叶错误明确下载路径/先成功后失败整体nil、presence/不alias；正常原Save/同DB-key新PID-browser/完整12字段oracle、真实下载marker-只阻断下载新session失败-恢复及全库保全由PM独立验收，PM新input/freshDB-key完整亲验已通过，旧C16-F06 QUIC interval对象wire被固定Core拒绝、未修边界取 docs/pm/PM06/workers/xhttp-download-settings.md。 共享 typed XHTTP 完整字段/presence+唯一 XMUX 与必要失败零产物；原内部VLESS RAW+REALITY/UUID限制与其他协议保持；普通id原值/level absent-0-max/缺双来源与内部level零整体产物，以及原四transport编译输出。 Hysteria共享类型未配置兼容、配置非nil Masquerade的side finding/保cause/先成功后失败仍nil整体产物。 上游Auth/endpoint/timeout真实typed Save/同库重开/Compile、入站auth不输出及身份保持；新增四控件生产链和完整未改写Compiled.JSON官方Core marker/错Auth负控由integrating PM06亲验，要求/限制取 docs/pm/PM06/workers/outbound-hysteria-auth.md。 普通VLESS正常JSON Save/同DB-key新Controller-browser/Compile→完整未改写Compiled.JSON官方Core上游marker/错id负控由integrating PM05亲验，取 docs/pm/PM05/workers/vless-upstream-draft.md RAW双正常表单→typed Save/同DB-key新PID-profile→Frozen/BuildNodeIR→完整12字段Compile与Core配置消费，真实错误无partial/明确恢复和完整状态保全见#2093；不冒网络或applied。 #2093 PM不同预封input/full12字段literal、新DB-key正常生产20叶/6对象Save-新PID/profile-全Compile及真实type失败恢复、固定Core配置检查已独立通过；详见docs/pm/PM06/workers/raw-transport-fields.md#实际实现材料与-pm-独立验收。 |
+| Minimal verification | #2095 聚合/叶错误明确下载路径/先成功后失败整体nil、presence/不alias；正常原Save/同DB-key新PID-browser/完整12字段oracle、真实下载marker-只阻断下载新session失败-恢复及全库保全由PM独立验收，PM新input/freshDB-key完整亲验已通过，旧 #2095 QUIC 对象 wire 的真实拒绝保留在 docs/pm/PM06/workers/xhttp-download-settings.md；共享 interval/ports scalar wire 的三 caller 与生产 Save/同库重开/完整 Compile 原 JSON/固定 Core 解析、PM 独立不同输入验收只取 docs/pm/PM06/workers/quic-wire-compatibility.md，解析不代表 QUIC 网络或 Node applied。 共享 typed XHTTP 完整字段/presence+唯一 XMUX 与必要失败零产物；原内部VLESS RAW+REALITY/UUID限制与其他协议保持；普通id原值/level absent-0-max/缺双来源与内部level零整体产物，以及原四transport编译输出。 Hysteria共享类型未配置兼容、配置非nil Masquerade的side finding/保cause/先成功后失败仍nil整体产物。 上游Auth/endpoint/timeout真实typed Save/同库重开/Compile、入站auth不输出及身份保持；新增四控件生产链和完整未改写Compiled.JSON官方Core marker/错Auth负控由integrating PM06亲验，要求/限制取 docs/pm/PM06/workers/outbound-hysteria-auth.md。 普通VLESS正常JSON Save/同DB-key新Controller-browser/Compile→完整未改写Compiled.JSON官方Core上游marker/错id负控由integrating PM05亲验，取 docs/pm/PM05/workers/vless-upstream-draft.md RAW双正常表单→typed Save/同DB-key新PID-profile→Frozen/BuildNodeIR→完整12字段Compile与Core配置消费，真实错误无partial/明确恢复和完整状态保全见#2093；不冒网络或applied。 #2093 PM不同预封input/full12字段literal、新DB-key正常生产20叶/6对象Save-新PID/profile-全Compile及真实type失败恢复、固定Core配置检查已独立通过；详见docs/pm/PM06/workers/raw-transport-fields.md#实际实现材料与-pm-独立验收。 |
 | Worker task | docs/pm/PM06/workers/xhttp-download-settings.md |
 | Paths | internal/xraymodel/compiler/outbounds.go; internal/xraymodel/compiler/xhttp_fields_test.go; internal/xraymodel/outbound/vless.go; internal/xraymodel/compiler/hysteria_masquerade_test.go;internal/xraymodel/compiler/hysteria_auth_test.go;internal/controller/drafts/hysteria_auth_integration_test.go;internal/xraymodel/compiler/outbounds_test.go;internal/controller/drafts/vless_upstream_integration_test.go;docs/pm/PM05/workers/vless-upstream-draft.md;internal/xraymodel/compiler/xhttp_download.go;internal/xraymodel/compiler/xhttp_download_test.go;internal/controller/drafts/xhttp_download_integration_test.go;docs/pm/PM06/workers/xhttp-download-settings.md |
 

@@ -2,6 +2,8 @@ package advanced
 
 import (
 	"encoding/json"
+	"strconv"
+	"strings"
 
 	derr "github.com/wcyws/xui/internal/contracts/errors"
 	"github.com/wcyws/xui/internal/xraymodel/transport"
@@ -19,9 +21,39 @@ var ErrRenderFinalMask = derr.New(CodeRenderFinalMask, "final mask is invalid")
 
 // FinalMaskJSON is the typed final-mask JSON surface.
 type FinalMaskJSON struct {
-	TCP        []TCPMask         `json:"tcp,omitempty"`
-	UDP        []UDPMask         `json:"udp,omitempty"`
-	QuicParams *QuicParamsConfig `json:"quicParams,omitempty"`
+	TCP        []TCPMask       `json:"tcp,omitempty"`
+	UDP        []UDPMask       `json:"udp,omitempty"`
+	QuicParams *QuicParamsJSON `json:"quicParams,omitempty"`
+}
+
+// QuicParamsJSON keeps the typed fields isolated from their persisted source,
+// and encodes UDP-hop endpoints in the pinned Core's scalar wire format.
+type QuicParamsJSON QuicParamsConfig
+
+// MarshalJSON renders UDP-hop scalars without changing the typed endpoints.
+func (value QuicParamsJSON) MarshalJSON() ([]byte, error) {
+	type fields QuicParamsJSON
+	ports := make([]string, len(value.UdpHop.PortList.Range))
+	for i, port := range value.UdpHop.PortList.Range {
+		ports[i] = strconv.FormatUint(uint64(port.From), 10)
+		if port.From != port.To {
+			ports[i] += "-" + strconv.FormatUint(uint64(port.To), 10)
+		}
+	}
+	interval := strconv.FormatInt(int64(value.UdpHop.Interval.From), 10)
+	if value.UdpHop.Interval.From != value.UdpHop.Interval.To {
+		interval += "-" + strconv.FormatInt(int64(value.UdpHop.Interval.To), 10)
+	}
+	return json.Marshal(struct {
+		fields
+		UdpHop struct {
+			Ports    string `json:"ports"`
+			Interval string `json:"interval"`
+		} `json:"udpHop"`
+	}{fields: fields(value), UdpHop: struct {
+		Ports    string `json:"ports"`
+		Interval string `json:"interval"`
+	}{Ports: strings.Join(ports, ","), Interval: interval}})
 }
 
 // RenderFinalMask validates and renders the typed final-mask configuration.
@@ -78,11 +110,11 @@ func cloneRawMessage(value *json.RawMessage) *json.RawMessage {
 	return &clone
 }
 
-func cloneQuicParams(value *QuicParamsConfig) *QuicParamsConfig {
+func cloneQuicParams(value *QuicParamsConfig) *QuicParamsJSON {
 	if value == nil {
 		return nil
 	}
-	clone := *value
+	clone := QuicParamsJSON(*value)
 	clone.UdpHop.PortList.Range = append([]PortRange(nil), value.UdpHop.PortList.Range...)
 	return &clone
 }
