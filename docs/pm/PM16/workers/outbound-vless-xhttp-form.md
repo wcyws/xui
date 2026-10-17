@@ -192,3 +192,56 @@ Worker 全结果/材料/专属进程资源交清后 delivered、自然 final；P
 Issue/#5 公开证据逐字读回、Worker close/终态/精确归档读回、必要材料保全和干净 detached 树回收。
 归档 pending 单独保留，不阻塞其它授权动作；不把中间 status 当整个能力交付。PM assigned 树留 Supervisor，
 不自行回收或创建 Supervisor。没有获准未完成债。
+
+## 实际实现材料与 PM 独立验收
+
+2026-10-17，PM 本人从原产品基线独立审完整 assignment/spec、现 provider-consumer、固定 Reference、全部产品 diff
+和最终五份运行源。唯一 Worker 交两个新增组件/helper、复用 XMUX 的方向 prop、原 XrayPage 接线及两份必要测试，
+共六个允许 Web 文件；无 Go/API/schema/依赖/build 工具变更或业务/fallback 删除。
+产品提交 `9ecc74d0`、`ce247e4d`、`09272e83` 分别集成为 `68e4c7cf`、`eaaeb60e`、`88089075`。
+
+Standards：沿现普通 reader、lossless helper、控件和 shared key，无新框架/默认/第二源/重试或业务 validator。
+Spec：27 个原 Go-cased XHTTP 字段与唯一同级 XMUX 六字段全部覆盖；普通 id 缺/null/空保原六字段恢复，内部/双来源不转换，
+身份和实际 Kind 只读。原服务端字段保存/输出不称客户端消费；PM 发现并沿原 Worker 纠正 ScMaxEachPostBytes 误称服务端专用的提示，
+固定 Core `dialer.go:483`/`hub.go:184` 表明两侧消费，最终代码及一条必要断言已修正。两轴无剩余代码问题。
+本任务明确无辅助 agent，以上两轴由 PM 本人完成。
+
+PM 只取 Worker 最终 README/setup/prepare/audit/run 五源到 assigned `.local/vless-xhttp-form/materials/`，
+本人逐份读 preparation、实际控件步骤、完整 literal mapping、全库快照与四 Save 断言后运行。
+五源 SHA256 取 `pm/run-01/material-manifest.json`，复制/最终 Worker 版本一致；没有复制旧 input/run/DB-key/依赖或整树。
+本人派工前封存 Spruce/Juniper input、完整十二字段 oracle 和新 key 的原 hash 均未变，也没有从实际产品输出改写期待值。
+
+本人命令（从 assigned repo；浏览器/venv 由同目录 setup.sh 新装）：
+
+```sh
+PLAYWRIGHT_BROWSERS_PATH="$PWD/.local/vless-xhttp-form/materials/browsers" \
+  .local/vless-xhttp-form/materials/venv/bin/python .local/vless-xhttp-form/materials/run.py \
+  --repo "$PWD" --input "$PWD/.local/vless-xhttp-form/pm/preselected-input.json" \
+  --run "$PWD/.local/vless-xhttp-form/pm/run-01" --go /usr/local/go/bin/go
+```
+
+正常 `web/build-production.sh` 构建 embedded SPA/Controller、生产 migrations 和新 SQLite/key 的亲跑退出 0。
+全部 33 实际控件经原 Submit/local/Save，同 DB/key Controller PID `635801`→`635902`、独立新 browser/profile 回读通过：
+全部 action 初始 Keep，实际 inputValue、六种 range 表示、Headers 两行及两个 >2^53 int64 逐项相同，回读后 Cancel 零写。
+PM 另对 raw baseline/unsaved/saved/reopened/recovered 响应的全部十二字段逐项比较派工前完整 literal，均通过；
+baseline=unsaved、saved=reopened=recovered，config/json/三 maps/warnings/validation/完整 trace 全部相等。
+同一新表单 Set `ServerMaxHeaderBytes=-1`、原 Save 成功，原 Compile HTTP500/ok=false/INTERNAL_ERROR/request_id 且无 data；
+原 provider `xhttp_validation.go:77` 的负值规则未改，同表单显式恢复 `16384` 后完整 Compile 与 33 控件恢复。
+
+所有实际 schema/tables/columns/rows/BLOB 快照均保留：46 schema 对象、22 表、42 行、3 BLOB；
+纯读/Submit/Compile/重开/正常退出零写，四 Save 仅目标 Draft document/draft_version/updated_at，各 version+1；
+33 字段 Save 的完整 Document 只改预选 27+6 叶，原 internal/security/auth/其它 Node/三文本、Client/Binding、独立 A/B/水位/账本历史、
+applied/revision/Task 保持。两 Controller 正常 exit0、独占端口 46779 已释放、sentinel 无连接。
+
+本人定向新 XHTTP、原 inbound XHTTP、普通 upstream、`XUI_VLESS_XHTTP_ONLY=1` 页面组件与 typecheck 均 exit0；
+页面证明 28 个旧入口双向 Submit/no-op、两 REALITY guard、原 Save 失败保 local、text/target/Node/API/pending/reload/restore 隔离。
+三份并行 Vite middleware 测试日志含 HMR WebSocket 端口占用提示；该测试不依赖 HMR，断言进程均 exit0，正常生产证明另用真实 Controller/browser。
+正常 polling 未关，预备 encrypted invalid-key 在 SSH_AUTH/ssh:no key found 阻断、sentinel 无拨号；此隔离不证明外部 Node 健康。
+历史 applied/revision/Task 与非零 A/B 等是明确保全前提，普通目标通过原 JSON Save 建立，没有 SQL seed 普通认证或 RawPatch。
+
+完整原件入口为本 assigned `.local/vless-xhttp-form/pm/{independent-review.md,validation.json,independent-oracle-comparison.json,run-01/}`；
+包含五源/产品源/binary hash、命令/build/controller/browser 日志、原 HTTP 成败、全 Compile/控制值/截图/trace、全库快照和退出回执。
+精确唯一 PR/review/merge、原 Issue/#5 逐字读回、Worker 交付/验收/原生终态/归档及必要资源映射取 #2091/消息箱，
+不预写未来生命周期成功。PM 树留 Supervisor；唯一 Worker 材料由 PM 按原任务保全后回收。
+Local 词法/typedDB 规范化/renderer 映射与省略-default/Core 运行保持分列，不把完整配置输出称全部字段网络消费或 Node applied。
+RAW 字段、独立 DownloadSettings provider/UI、Kind/组合切换和完整 Relay/Copy 仍原 owner 后继；无新 Core/VM/Push 网络矩阵。

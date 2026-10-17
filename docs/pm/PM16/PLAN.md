@@ -2,15 +2,15 @@
 
 ## 当前普通 VLESS/XHTTP 27 字段与同级 XMUX 六字段 #2091
 
-按[唯一冻结合同](workers/outbound-vless-xhttp-form.md)沿现 provider、普通来源 reader、字段 helper 与原保存/编译链补生产表单。PM 首核完成并在 Worker 创建前封存不同 Spruce/Juniper 输入、新 key 与完整十二字段 literal oracle；唯一正式 Worker 从含合同提交分配 detached，初始 Sol/high，负责产品接线、必要定向组件与五份可运行源。PM 单写领域/current/catalog，独立审 spec/diff/五源后在本人树亲跑全部 33 控件→原 Submit/Save→同 DB/key 新 Controller/browser 全控件回读→完整 Compile、ServerMaxHeaderBytes 原错误及同表单恢复。首冻结/能力集成 checkpoint 不作审批；产品 review/merge 与唯一 Worker 生命周期/最小资源保全回收完成才 delivered，PM assigned 树由 Supervisor 回收。
+[唯一合同与 PM 独立验收](workers/outbound-vless-xhttp-form.md#实际实现材料与-pm-独立验收)覆盖普通 VLESS/XHTTP27 和唯一同级 XMUX6 实际控件→原 Submit/local/Save→同 DB/key 新 Controller/browser 全控件回读→完整 Compile。唯一正式 Worker 交六个允许 Web 文件及最小五源；PM Sol/max 独立审完整 spec/diff/provider/固定 Reference/最终五源，以派工前不同 Spruce/Juniper input/full literal oracle、新 DB-key 正常生产亲验通过。五次完整十二字段响应、-1 原失败/同表单16384恢复、46schema/22表42行3BLOB和独立状态保全、四Save仅目标三列各+1、28旧入口双向Submit/no-op/两guard/原Save失败/TS/正常build均通过。精确 review/merge、Worker业务验收/原生终态/归档及最小资源保全回收取 #2091/原消息箱；全部目标及必要收口完成才 delivered，PM 树由 Supervisor 回收。
 
-保持旧 accepted/内部 gate/身份及全部原表单/shared key/两 REALITY guard；无 backend/API/schema/默认/联清/第二源、业务删除或辅助 agent。RAW 字段/DownloadSettings provider/UI、组合切换、完整 Relay/Copy 留原 owner，原 Core 网络/VM/Push 按未变版本复用。
+必要领域/current/catalog 与产品同唯一 PR；实际 C29-F06→C29-F07 XMUX import 是唯一新增同PM边。身份/普通来源/内部 gate/旧表单和全部未改 provider 保持，无 backend/API/schema/默认/联清互斥/第二生成失效源、业务删除或辅助 agent。RAW 字段/DownloadSettings provider/UI、Kind/组合切换和完整 Relay/Copy 留原 owner，未变 Core/VM/Push 证据复用。
 
 ## 已交普通 VLESS XHTTP/gRPC 客户端 REALITY 五字段 #2089
 
 [唯一合同](workers/outbound-vless-reality-form.md)冻结已有普通 XHTTP/gRPC+REALITY 五客户端 string 控件，经原 Submit/Save、同 DB/key 新 Controller/browser 全控件回读及原完整 Compile 共同交一个 consumer。唯一正式 Worker 已交五个允许 Web 文件。PM Sol/max 已独立审完整 spec/diff/provider/固定 Reference/最终五源，以派工前封存的不同 Redwood/Cedar 双目标 input、完整 literal oracle、新 DB-key 亲跑正常 production embedded SPA：十实际控件 Submit/Save、同库新 Controller/browser 全控件回读、五阶段完整十二字段 Compile 及原六字段 encryption 空值 HTTP500/明确恢复均通过。全 46 schema 对象/22 表/42 行/BLOB 与独立状态保全，四 Save 仅目标三列各 +1；定向组件/27旧入口双向失效/两guard/原Save失败、typecheck/正常build通过。必要领域/current/catalog 与产品同唯一 PR；完整结果见任务独立亲验章节，精确 review/merge/Worker验收归档与资源终态沿 #2089/原消息箱收口，整个目标完成才 delivered，checkpoint 不作审批。
 
-#2081/#2083/#2085/#2087 和 #1936 RAW 五字段按未变版本复用；普通来源/只读 Kind、内部身份与 gate/WS+REALITY 拒绝、原表单/shared key/两 REALITY guard 保持。没有 backend/API/schema/依赖/业务删除或新 Core 网络/VM/Push 矩阵。RAW/XHTTP/DownloadSettings、组合切换、完整 Relay/Copy 仍后继，不缩减总需求；归档机械尾项独立处理，PM 自己的树/归档留 Supervisor。
+#2081/#2083/#2085/#2087 和 #1936 RAW 五字段按未变版本复用；普通来源/只读 Kind、内部身份与 gate/WS+REALITY 拒绝、原表单/shared key/两 REALITY guard 保持。没有 backend/API/schema/依赖/业务删除或新 Core 网络/VM/Push 矩阵。RAW 字段/DownloadSettings、组合切换、完整 Relay/Copy 仍后继，不缩减总需求；归档机械尾项独立处理，PM 自己的树/归档留 Supervisor。
 
 ## Task 当前已接与 System 内核操作边界
 
