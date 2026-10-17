@@ -337,6 +337,11 @@ repositories:
     systemd_commit: db11bab38ccf1ed257f310d29070843d4c58ea01
     systemd_file: src/systemctl/systemctl-is-active.c
     systemd_finding: exit 3 also includes transitional states; stopped precondition must inspect state text
+  xhttp_download_2095_evidence:
+    document: docs/pm/PM06/workers/xhttp-download-settings.md
+    commit: 5ca6f4b7d4dc20a881d4330e498892697627ec0c
+    files: [infra/conf/log.go, infra/conf/transport_method.go, infra/conf/transport_internet.go, transport/internet/memory_settings.go, transport/internet/config.go, transport/internet/splithttp/dialer.go, transport/internet/splithttp/client.go, transport/internet/splithttp/config.go, transport/internet/splithttp/hub.go, transport/internet/dialer.go, transport/internet/system_dialer.go]
+
 - id: 3x-ui
   repository: MHSanaei/3x-ui
   local_path: reference_projects/MHSanaei__3x-ui
@@ -446,6 +451,11 @@ repositories:
     - https://docs.docker.com/engine/storage/bind-mounts/
     - https://docs.docker.com/engine/network/port-publishing/
     - https://docs.docker.com/reference/cli/docker/container/stop/
+  xhttp_download_2095_evidence:
+    document: docs/pm/PM06/workers/xhttp-download-settings.md
+    commit: 2730e4d071ae7d05225d44930463fccfa89b630e
+    files: [frontend/src/schemas/protocols/stream/xhttp.ts, frontend/src/schemas/protocols/stream/index.ts, frontend/src/pages/xray/outbounds/transport/xhttp.tsx, frontend/src/schemas/forms/outbound-form.ts, frontend/src/lib/xray/stream-wire-normalize.ts, frontend/src/lib/xray/outbound-form-adapter.ts]
+
 - id: remnawave
   repository: remnawave/panel
   local_path: reference_projects/remnawave__panel

@@ -1,10 +1,12 @@
-# 普通 VLESS/XHTTP 独立 DownloadSettings — 冻结合同 v1
+# 普通 VLESS/XHTTP 独立 DownloadSettings — 冻结合同 v1.1
 
 ## 用户结果与当前状态
 
 任务 [#2095](https://github.com/wcyws/xui/issues/2095)，领域 [#298](https://github.com/wcyws/xui/issues/298)、Web [#5](https://github.com/wcyws/xui/issues/5)。唯一 integrating PM06-2095 直属 SUPERVISOR；PM 创建、管理和验收唯一正式 Worker，无辅助 agent。管理员在正常 Xray 工作区给已有普通 VLESS/XHTTP 配置、编辑或明确移除一层独立下载连接，原 Submit → Save → 同 DB/key 新 Controller/browser 全实际控件回读 → 完整 Compile → 固定官方 Core 真实独立下载正负控闭环。
 
 本版本冻结行为和随交要求，**尚未实现、亲验或交付**。PM assigned `/work/xui/.worktrees/pm06-xhttp-download-2095`，唯一 branch `codex/pm06-xhttp-download-2095`，起点 `094ec275afd986b734c3cbcab64f4d922c26b294`。原指派 v1 `/work/xui/.local/supervisor-xhttp-download-20261017/assignment.md`，sha256 `167eb13a4d88715fc269bb9f42d664b0a66381ea550b10d7e6709ac2ad5d3eb7`；同目录 issue-body/cycle 是完整授权，user-direction 是用户原文。首次原生自核及后续证据取 assigned `.local/xhttp-download-settings/pm/` 与原 Issue/消息箱。
+
+v1.1 只澄清固定 Core 日志夹具前提及面板 schema 的实际路径，产品行为/allowlist/原派工不变。固定 Core 默认 warning，而必需下载 endpoint 日志为 info；允许基线准备时由原 RawPatch 保存 `{ "log": { "loglevel": "info" } }`，全部 Save/Compile/正负控保持该原输入。RawPatch 不构造/修改下载字段，不新增产品路径或改写 Compiled.JSON；PM oracle 的这项元数据修订保原封存和原因记录，不从运行结果反推预期。
 
 适用 spec：[PRODUCT](../../../core/PRODUCT.md) 的 P0、身份、保存应用、Core 扩展及硬边界；[CONFIG_FIELDS](../../../core/CONFIG_FIELDS.md) C14.1/C15/C16 与 VLESS 出站；[ARCHITECTURE](../../../core/ARCHITECTURE.md) 唯一生成链；catalog C13-F01/F06、C17-F03、C29-F06/F07，直接复用 C14-F05、C15-F03/F04、C16-F03/F06/F08。Function ID/owner/points/calls 保持。共用规则仅取 [DELIVERY](../../../core/DELIVERY.md)，启动、通信、收口按 [Role workflow](../../../core/CODEX_ROLE_WORKFLOW.md)。
 
@@ -36,7 +38,7 @@ C17-F03 在原 XHTTP 分支唯一合成 `streamSettings.xhttpSettings.downloadSe
 只读 Xray-core `5ca6f4b7d4dc20a881d4330e498892697627ec0c`、3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e`，共享 `/work/xui/reference_projects/` 不写。已验 Reviewer findings/sources 在原指派同目录 reviewer/，只证明来源/建议，不是产品验收。Worker 按下列完整函数及本题代码实读；不抄未知 JSON passthrough：
 
 - Core `infra/conf/transport_method.go` SplitHTTPConfig/XMUXConfig/Build；`transport_internet.go` StreamConfig/Build；`transport/internet/{memory_settings.go,config.go}` 目标/继承；`splithttp/dialer.go` decideHTTPVersion/getHTTPClient/Dial；`client.go` HTTP 请求/响应；`config.go` 所用 placement/path/header defaults；`hub.go` requestHandler/session map；`internet/dialer.go` DialSystem、`system_dialer.go` DefaultSystemDialer.Dial。
-- 面板 `frontend/src/schemas/protocols/stream/{xhttp,index}.ts`、`pages/xray/outbounds/transport/xhttp.tsx`、`outbound-form.tsx`、真实 hydrate/raw adapter 与 `lib/xray/stream-wire-normalize.ts`。此固定版本下载是未知 JSON 透传，没有完整 typed 下载表单；借用布局/控件分组，不采用 normalize 剪值、seed 或 legacy 迁移。
+- 面板 `frontend/src/schemas/protocols/stream/{xhttp,index}.ts`、`pages/xray/outbounds/transport/xhttp.tsx`、`schemas/forms/outbound-form.ts`、真实 hydrate/raw adapter 与 `lib/xray/stream-wire-normalize.ts`。此固定版本下载是未知 JSON 透传，没有完整 typed 下载表单；借用布局/控件分组，不采用 normalize 剪值、seed 或 legacy 迁移。
 
 下载 GET 使用父生成的同一 session ID，目标、TLS/REALITY、Host/Path/headers/padding/session placement 自己取值；Mode 保存/输出/验证与实际固定 stream-down GET 方向分开。下层 SessionIDTable/Length 不另生成 session，seq/uplink 参数不驱动这个 GET；NoSSEHeader/缓冲/响应时间/header limit 属服务端，保值/输出不冒客户端网络效果。27 字段名/类型严格复用原 XHTTP；下层 XMUX 使用独立 connection pool。父 Sockopt penetrate=true 在 Core 内存阶段**整体覆盖**下载 Sockopt；XUI 保存/输出两个原对象，不 merge、不回写。上层其他值不会给下载默认目标/security。
 

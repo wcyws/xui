@@ -1,10 +1,14 @@
 # PM16 — Web Application & Operations UI
 
+## 当前下载子表单：#2095
+
+integrating PM06-2095 在 [唯一冻结合同](../PM06/workers/xhttp-download-settings.md)内接普通 VLESS/XHTTP 一层独立 DownloadSettings typed/正常完整子表单/Save 重开/完整 Compile 与真实独立下载正负控，永久 PM16 ownership 保持。只读父身份/Kind；下载自身 endpoint、XHTTP27、明确选择 none/TLS/REALITY 与原客户端字段、可选 Sockopt/FinalMask/XMUX；原 Keep/Set/Unset、对象 presence、lossless 和 editGroup/formsEditKey/两 REALITY guard保持。Sockopt 仅最小纯值/控件复用，不造业务 outbound；Submit 零 HTTP/持久、Save 才保存，Compile 只取已存值。当前冻结及唯一 Worker 实现中，尚未产品验收；PM 独立预封不同输入与全十二字段 oracle，随后本人生产亲验。旧能力不重做、指定资源保全、无辅助 agent/第二状态源或全 Core/VM/Push矩阵，业务删除未授权。
+
 ## 已交完整 RAW 两表单 #2093
 
 integrating PM06-2093 在 [唯一合同](../PM06/workers/raw-transport-fields.md)内集成 provider、clone、renderer 与 Web 两 consumer；永久 PM16 ownership 保持。已有 VLESS RAW 入站和普通 VLESS RAW 出站编辑十叶字段、Header/Request/Response presence、有序 Path 与每键有序多值 Headers，沿原 editGroup/formsEditKey→Submit/local→Save→同 DB/key 新 Controller/browser 全实际控件回读→完整 Compile。普通出站复用 readVLESSUpstreamObjects，内部 service_uuid/冲突来源不转换，实际 Kind/security 只读。
 
-默认 Keep，明确 Set/Unset 与对象 Keep/Use/Unset；不 trim/seed/按 type 联清。旧空 RAW 仍 {}，typed null 规范化与 local 未改原文分开；原 tcp/tcpSettings wire 保持。原全部表单 Submit 含 no-op 双向失效、两 REALITY guard、目标/Node/API/pending/Save 失败保 local，身份 Binding/独立 A-B/历史保持。HTTP request/response 和 acceptProxyProtocol 按实际客户端/服务端方向提示，保存/配置消费不宣称网络效果或 applied。PM 已以派工前不同值、新DB-key与完整literal oracle独立生产亲验20叶/6对象、原Save/新PID-profile全控件/完整Compile/真实失败恢复和Core配置消费，相关共享key/两guard回归通过；[完整证明](../PM06/workers/raw-transport-fields.md#实际实现材料与-pm-独立验收)及精确产品/Worker/资源终态取原 #2093；DownloadSettings、Kind/组合切换、完整 Relay/Copy/Profile 仍归原 owner。
+默认 Keep，明确 Set/Unset 与对象 Keep/Use/Unset；不 trim/seed/按 type 联清。旧空 RAW 仍 {}，typed null 规范化与 local 未改原文分开；原 tcp/tcpSettings wire 保持。原全部表单 Submit 含 no-op 双向失效、两 REALITY guard、目标/Node/API/pending/Save 失败保 local，身份 Binding/独立 A-B/历史保持。HTTP request/response 和 acceptProxyProtocol 按实际客户端/服务端方向提示，保存/配置消费不宣称网络效果或 applied。PM 已以派工前不同值、新DB-key与完整literal oracle独立生产亲验20叶/6对象、原Save/新PID-profile全控件/完整Compile/真实失败恢复和Core配置消费，相关共享key/两guard回归通过；[完整证明](../PM06/workers/raw-transport-fields.md#实际实现材料与-pm-独立验收)及精确产品/Worker/资源终态取原 #2093；DownloadSettings 当前取上方 #2095；Kind/组合切换、完整 Relay/Copy/Profile 保原 owner。
 
 ## 已交普通 VLESS/XHTTP 27 字段与同级 XMUX 六字段 #2091
 
@@ -12,13 +16,13 @@ integrating PM06-2093 在 [唯一合同](../PM06/workers/raw-transport-fields.md
 
 PM 已独立审 spec/diff/provider/固定 Reference/最终五源，以派工前封存的不同 Spruce/Juniper input、完整十二字段 literal oracle、新 DB-key 亲跑正常生产 embedded SPA。33 实际控件与六种 range 表示、Headers 行、两个超过 2^53 的 int64 保存和新 PID/profile 回读，五次完整 Compile、-1 原 HTTP500 无 data/同表单 16384 恢复均通过；全 46 schema 对象/22 表/42 行/3 BLOB 保全，四 Save 仅目标 Draft 三列各 +1。定向组件、28 旧入口双向 Submit/no-op、两 REALITY guard、原 Save 失败/失效、typecheck 与正常 build 通过。精确产品 review/merge、Worker 验收/原生终态/归档及资源收口只取 #2091/原消息箱；PM assigned 树留 Supervisor。
 
-最短复用现 provider/helper，Keep/Set/Unset、local lossless/typedDB 规范化/renderer 方向与网络效果分开；ScMaxEachPostBytes 两侧消费，四项服务端字段保存/输出不称客户端消费。原 shared key/两 guard、身份/内部 gate/原表单保持；无 backend/API/schema、默认/联清互斥/业务 validator、第二状态源、业务删除或辅助 agent。capi 自有环境，PM Sol/max、唯一正式 Worker Sol/high；checkpoint 不审批，限流沿原 thread/配置 push，新显式停令优先。未变 #2081/#2083/#2085/#2087/#2089/#1936 按版本复用；DownloadSettings provider/UI、Kind/组合切换和完整 Relay/Copy 留原 owner，不追加 Core/VM/Push 网络矩阵，独立文档链/指定保全不动。
+最短复用现 provider/helper，Keep/Set/Unset、local lossless/typedDB 规范化/renderer 方向与网络效果分开；ScMaxEachPostBytes 两侧消费，四项服务端字段保存/输出不称客户端消费。原 shared key/两 guard、身份/内部 gate/原表单保持；无 backend/API/schema、默认/联清互斥/业务 validator、第二状态源、业务删除或辅助 agent。capi 自有环境，PM Sol/max、唯一正式 Worker Sol/high；checkpoint 不审批，限流沿原 thread/配置 push，新显式停令优先。未变 #2081/#2083/#2085/#2087/#2089/#1936 按版本复用；DownloadSettings provider/UI 当前取 #2095；Kind/组合切换和完整 Relay/Copy 留原 owner，不追加 Core/VM/Push 网络矩阵，独立文档链/指定保全不动。
 
 ## 已交普通 VLESS XHTTP/gRPC 客户端 REALITY 五字段 #2089
 
 [#2089 唯一合同与独立亲验](workers/outbound-vless-reality-form.md#pm-独立审查与生产亲验)已交已有普通 XHTTP/gRPC+REALITY 五客户端 string 表单，原 Submit/Save、同 DB/key 新 Controller/browser 十个实际控件回读、五次完整十二字段 Compile 及原 encryption 空值 HTTP500/明确恢复均由 PM 派工前不同 Redwood/Cedar input/full literal oracle 独立亲验。全 46 schema 对象/22 表/42 行/BLOB 与独立非零状态保全，四 Save 仅目标三列各 +1；27 旧入口双向失效/两 guard/原 Save 失败/TS/正常 build 证据按未变版本复用。精确产品与 Role/资源终态取原 #2089/PR2090/消息箱，不恢复旧 accepted Role。
 
-身份和实际 Kind 只读；普通 id absent/null/空可原六字段恢复，内部/双来源不转换。仅五客户端字段，原服务端成员保留并由 SideOutbound 过滤，不加默认 chrome/SpiderX 或凭据生成，旧 RAW 五字段及内部 gate/WS+REALITY 拒绝保持。普通 XHTTP27/同级 XMUX6 已由 #2091 交付；DownloadSettings、组合切换与完整 Relay/Copy 仍原 owner，未改 Core/VM/Push 不重跑。
+身份和实际 Kind 只读；普通 id absent/null/空可原六字段恢复，内部/双来源不转换。仅五客户端字段，原服务端成员保留并由 SideOutbound 过滤，不加默认 chrome/SpiderX 或凭据生成，旧 RAW 五字段及内部 gate/WS+REALITY 拒绝保持。普通 XHTTP27/同级 XMUX6 已由 #2091 交付；DownloadSettings 当前取 #2095；组合切换与完整 Relay/Copy 保原 owner，未改 Core/VM/Push 不重跑。
 
 ## 已交普通 VLESS 上游客户端 TLS 十三字段 #2087
 
@@ -288,7 +292,7 @@ integrating PM `PM16-1861` 直属 `SUPERVISOR`，承接 [#1861](https://github.c
 
 新表单已接入当前 `texts.inbounds`：只选已有目标，ID/protocol/transport.Kind只读；Keep/Set/Unset不覆盖未编辑null/absent/空/false/0或数值token，XMUX只写同级原来源。完整33字段公共交互、原基础/历史/恢复/Diff与目标/pending隔离通过；原JSON保留。PM独立正常Controller嵌入SPA/14生产migrations/SQLite验证新表单→原Save、真实SQL500保输入、同库进程与页面重开/Compile、原网页显式Push→官方Core新连接成功且旧参数/错session key拒绝，padding/NoSSEHeader实际生效。保存零隐式SSH/Apply，身份/Binding/A-B/账本/历史和原applied保持；客户端专属字段与XMUX仅声明存储/输出。精确证明和预备输入/system-manager隔离见 [独立验收](workers/xhttp-inbound-form.md#pm-独立验收与交付)。
 
-PM独占唯一Worker管理及产品终验/合并；唯一Worker以Sol/high、detached交连续提交并自然final，无辅助agent。完整其他协议/transport/security表单仍后继；普通出站 XHTTP27/同级 XMUX6 由本轮 #2091 覆盖，DownloadSettings/Profile 仍后继，无业务/fallback删除授权。正式Worker/Git/资源最终事实取#1861，PM原assigned树留Supervisor收口。
+PM独占唯一Worker管理及产品终验/合并；唯一Worker以Sol/high、detached交连续提交并自然final，无辅助agent。完整其他协议/transport/security表单仍后继；普通出站 XHTTP27/同级 XMUX6 由本轮 #2091 覆盖，DownloadSettings 当前取 #2095；Profile 仍后继，无业务/fallback删除授权。正式Worker/Git/资源最终事实取#1861，PM原assigned树留Supervisor收口。
 
 ## 已交已有入站基础编辑 #1855
 
@@ -296,7 +300,7 @@ integrating PM `PM16-1855` 负责已有 VLESS/Hysteria2 的 tag/listen/port/defa
 
 已有基础表单已接入原 Xray 工作区：明确选已有两P0、id/protocol只读，四字段提交只改当前local texts.inbounds；原JSON和高级字段/其他文本保留，取消或无变化不改原文本，缺出站引用保持，相关文本/pending/Node/API改变关闭旧编辑。原Save成功才持久，Validate/Compile只读保存值，原显式Push才应用。PM独立正常Controller嵌入SPA/真实SQLite两P0保存/重开/编译、真实SQL500保输入与全表保全通过；原显式Push后真实VLESS新监听返回路由B、旧监听关闭，Push前旧路由A仍可用。完整协议转换仍后继；原 Basic 已有 VLESS 协议参数/组合消费取 #1953/#1955 当前任务，永久owner不变；精确产品/Role/资源终态统一取 [#1855终包](https://github.com/wcyws/xui/issues/1855)，证据边界见 [任务验收](workers/inbound-basic-form.md#实现与独立验收证据)。
 
-[#1859](../PM06/workers/xhttp-inbound-fields.md#pm-独立验收与交付)已接通后端完整 27 个 typed XHTTP 入站字段，原 JSON 工作区消费完整 `Transport.XHTTP` 与同级 `XMUX`，仍沿原 Save/Reload/Compile/Deployments 显式 Push。无需新增 Web 入口或最终 JSON 生成器；完整协议/transport/security 表单和 Profile 来源继续保留；普通出站 XHTTP27/同级 XMUX6 由 #2091 接续，独立 DownloadSettings provider/UI 仍后继。integrating PM06 已亲验正常嵌入 SPA 保存/同库重开/Compile、原显式 Push/实际官方 Core 新连接与旧配置负控；保存仍不应用，客户端专属字段只声明保真/输出。PM06 单写本能力直接消费者说明，永久 PM16 owner 不变。
+[#1859](../PM06/workers/xhttp-inbound-fields.md#pm-独立验收与交付)已接通后端完整 27 个 typed XHTTP 入站字段，原 JSON 工作区消费完整 `Transport.XHTTP` 与同级 `XMUX`，仍沿原 Save/Reload/Compile/Deployments 显式 Push。无需新增 Web 入口或最终 JSON 生成器；完整协议/transport/security 表单和 Profile 来源继续保留；普通出站 XHTTP27/同级 XMUX6 由 #2091 接续，独立 DownloadSettings provider/UI 当前只取上方 #2095。integrating PM06 已亲验正常嵌入 SPA 保存/同库重开/Compile、原显式 Push/实际官方 Core 新连接与旧配置负控；保存仍不应用，客户端专属字段只声明保真/输出。PM06 单写本能力直接消费者说明，永久 PM16 owner 不变。
 
 ## Node 持久用量与 A 周期重置 #1831
 
@@ -436,7 +440,7 @@ Web开发、API边界与生产构建见 [WEB.md](WEB.md)。
 - UI明确区分中心保存、未应用变更、Push阶段、实际运行结果与失败/恢复结果；节点页只有一套运行配置，不显示A/B Slot管理。
 - 节点A独立额度与跨节点用户B额度分开显示；呈现数据时间、离线/待补账/限制同步结果，不声称离线时实时全局硬限额。字段消费后端真实合同，不在前端计算第二套账本。 #2050 当前/最近 B fixed 计划、中心提交、那次 F12 与未记录收据在独立 ClientCyclePanel 分列；GET/Refresh不触发周期或同步，历史结果不证明当前执行。
 - 配置保存不等于生效，Task接受不等于成功；只消费真实REST DTO，未实现能力继续unavailable，禁止production mock。
-- [普通 VLESS 上游 #2081](../PM05/workers/vless-upstream-draft.md)已交显式 id/可选 uint32 level 的原 Save/重开/完整 Compile 与未改官方 Core 消费；内部 RAW+REALITY/canonical UUID gate 保持。[#2083 六连接控件](workers/outbound-vless-upstream-form.md)已接已有普通 RAW/XHTTP/WS/gRPC 上游，id absent/null/空仍可显式修复；[#2085 WS5/gRPC8](workers/outbound-vless-ws-grpc-form.md)补 matching transport 十三字段，PM 独立双目标新 DB-key 正常 embedded SPA/原 Save/同库新 Controller-browser 回读/完整 literal Compile 与原认证失败恢复已通过。原六连接/内部凭据/全部未改 arm 及身份 Binding/A-B 历史保持，非空内部/双来源不转换；local lossless、typed 规范化与 renderer/网络效果分层。[#2087客户端TLS十三字段](workers/outbound-vless-tls-form.md)与[#2089 XHTTP/gRPC客户端REALITY五字段](workers/outbound-vless-reality-form.md#pm-独立审查与生产亲验)已接同一Save/重开/完整Compile链并经PM独立亲验，旧RAW五字段保持；[#2091 XHTTP27/同级XMUX6](workers/outbound-vless-xhttp-form.md#实际实现材料与-pm-独立验收)已接相同链并经PM预封不同输入/完整literal独立亲验。其余未交协议安全字段、DownloadSettings、transport/security切换、VLESS/Relay Copy及完整Relay仍原owner后继，无新HTTP/身份来源；未改#2081 Core网络按固定版本复用。
+- [普通 VLESS 上游 #2081](../PM05/workers/vless-upstream-draft.md)已交显式 id/可选 uint32 level 的原 Save/重开/完整 Compile 与未改官方 Core 消费；内部 RAW+REALITY/canonical UUID gate 保持。[#2083 六连接控件](workers/outbound-vless-upstream-form.md)已接已有普通 RAW/XHTTP/WS/gRPC 上游，id absent/null/空仍可显式修复；[#2085 WS5/gRPC8](workers/outbound-vless-ws-grpc-form.md)补 matching transport 十三字段，PM 独立双目标新 DB-key 正常 embedded SPA/原 Save/同库新 Controller-browser 回读/完整 literal Compile 与原认证失败恢复已通过。原六连接/内部凭据/全部未改 arm 及身份 Binding/A-B 历史保持，非空内部/双来源不转换；local lossless、typed 规范化与 renderer/网络效果分层。[#2087客户端TLS十三字段](workers/outbound-vless-tls-form.md)与[#2089 XHTTP/gRPC客户端REALITY五字段](workers/outbound-vless-reality-form.md#pm-独立审查与生产亲验)已接同一Save/重开/完整Compile链并经PM独立亲验，旧RAW五字段保持；[#2091 XHTTP27/同级XMUX6](workers/outbound-vless-xhttp-form.md#实际实现材料与-pm-独立验收)已接相同链并经PM预封不同输入/完整literal独立亲验。独立 DownloadSettings 取上方 #2095 当前合同；其余未交协议安全字段、transport/security切换、VLESS/Relay Copy及完整Relay仍原owner后继，无新HTTP/身份来源；未改#2081 Core网络按固定版本复用。
 
 ## 当前状态
 

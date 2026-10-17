@@ -2,9 +2,9 @@
 
 ## 当前能力：普通 VLESS/XHTTP 独立 DownloadSettings #2095
 
-唯一 integrating `PM06-2095` 直属稳定 `SUPERVISOR`，目标 [#2095](https://github.com/wcyws/xui/issues/2095)、领域 [#298](https://github.com/wcyws/xui/issues/298)、Web [#5](https://github.com/wcyws/xui/issues/5)：已有普通 VLESS/XHTTP 一层独立下载的 typed carrier、正常完整子表单、原 Save/同 DB-key 新 Controller-browser 实际控件回读、完整 Compile 和真实独立下载正负控。完整行为/精确单写路径/Worker 随交/PM 亲验取 [冻结合同 v1](workers/xhttp-download-settings.md)，步骤取 [PLAN](PLAN.md)，实读取舍取 [Reference](REFERENCE_NOTES.md#独立-downloadsettings)。当前只完成启动自核、合同及派工前不同输入/十二字段 literal oracle 封存，未实现或交付。
+唯一 integrating `PM06-2095` 直属稳定 `SUPERVISOR`，目标 [#2095](https://github.com/wcyws/xui/issues/2095)、领域 [#298](https://github.com/wcyws/xui/issues/298)、Web [#5](https://github.com/wcyws/xui/issues/5)：已有普通 VLESS/XHTTP 一层独立下载的 typed carrier、正常完整子表单、原 Save/同 DB-key 新 Controller-browser 实际控件回读、完整 Compile 和真实独立下载正负控。完整行为/精确单写路径/Worker 随交/PM 亲验取 [冻结合同 v1.1](workers/xhttp-download-settings.md)，步骤取 [PLAN](PLAN.md)，实读取舍取 [Reference](REFERENCE_NOTES.md#独立-downloadsettings)。当前只完成启动自核、合同及派工前不同输入/十二字段 literal oracle 封存，未实现或交付。
 
-assigned `/work/xui/.worktrees/pm06-xhttp-download-2095`，唯一 branch `codex/pm06-xhttp-download-2095`、起点 `094ec275afd986b734c3cbcab64f4d922c26b294`。PM 单写获准 docs/catalog、管理唯一 detached 正式 Worker、独立亲验/review/merge和子链收口；无辅助 agent。本人原生启动证据及预封输入在本树 `.local/xhttp-download-settings/pm/`；Worker 尚未创建，创建后核真实 turn/config/持久列表再记回执。用户要求最短接通原生成链，不扩通用 Stream、身份、Copy/Relay/Profile 或 Core/VM/Push 矩阵；旧身份/gates/shared key/两 guard/独立 A-B/历史和指定资源保持，业务删除未授权。冻结/能力 checkpoint 不审批，无真实 gating 继续，整个能力及必要收口完成才 delivered。
+assigned `/work/xui/.worktrees/pm06-xhttp-download-2095`，唯一 branch `codex/pm06-xhttp-download-2095`、起点 `094ec275afd986b734c3cbcab64f4d922c26b294`。PM 单写获准 docs/catalog、管理唯一 detached 正式 Worker、独立亲验/review/merge和子链收口；无辅助 agent。本人原生启动证据及预封输入在本树 `.local/xhttp-download-settings/pm/`；唯一正式 `WORKER-PM06-2095` 已创建；PM 已核实际非空 turn、Sol/high/never-full、detached 冻结 HEAD及持久列表，回执入口 `.local/xhttp-download-settings/pm/worker-startup-verification.json`；Worker 自有启动回执待收，不从 create 结果推定业务完成。用户要求最短接通原生成链，不扩通用 Stream、身份、Copy/Relay/Profile 或 Core/VM/Push 矩阵；旧身份/gates/shared key/两 guard/独立 A-B/历史和指定资源保持，业务删除未授权。冻结/能力 checkpoint 不审批，无真实 gating 继续，整个能力及必要收口完成才 delivered。
 
 ## 已交完整 RAW typed 字段与正常入出站表单 #2093
 
@@ -218,7 +218,7 @@ return compiler.BuildDeploymentBundle(revision.RevisionID, revision.Frozen.Compi
 
 实际消费代码：`internal/controller/drafts/{preview,frozen_compilation,get,replace,patch}.go`、`internal/controller/httpapi/drafts/{handler,get,compile}.go`、`internal/controller/deployment/`、`internal/controller/app/controller.go` 与 `internal/controller/httpapi/router.go`。F01 组装片段并保护首条管理 API rule，区分 absent patch 与 null，核对 final maps，调用 F10，失败零产物。C10-F06 不重调 F10；生产 Push 的策略/Bundle 消费同次 frozen compiled artifact。
 
-仍缺真实 Profile provider（有引用时保持真实解析错误）、完整协议/transport/security 表单、完整出站 XHTTP/downloadSettings 及其他编辑展示。原同源 Agent 配置、正常 Push/Apply 和有限运行确认已交；限界只取 [STATUS](../../core/STATUS.md) 当前主链。保存或 Compile 不证明应用，必须经原显式 Push 的真实整体结果；本次完整入站字段已沿上方新能力真实贯通，不重做历史 Apply 或保全 VM。
+仍缺真实 Profile provider（有引用时保持真实解析错误）、完整协议/transport/security 表单、本题外其他编辑展示；普通出站 XHTTP27/同级 XMUX6 已由 #2091 接通，独立下载按上方 #2095 当前合同实现及验收。原同源 Agent 配置、正常 Push/Apply 和有限运行确认已交；限界只取 [STATUS](../../core/STATUS.md) 当前主链。保存或 Compile 不证明应用，必须经原显式 Push 的真实整体结果；本次完整入站字段已沿上方新能力真实贯通，不重做历史 Apply 或保全 VM。
 
 
 ## 接口与任务证据
