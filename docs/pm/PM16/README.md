@@ -1,6 +1,12 @@
 # PM16 — Web Application & Operations UI
 
-## 当前能力：已有普通 VLESS 上游客户端 TLS 十三字段 #2087
+## 当前能力：普通 VLESS XHTTP/gRPC 客户端 REALITY 五字段 #2089
+
+唯一 integrating `PM16-2089` 直属稳定 `SUPERVISOR`，任务 [#2089](https://github.com/wcyws/xui/issues/2089)、领域 [#5](https://github.com/wcyws/xui/issues/5)，[首派前周期](https://github.com/wcyws/xui/issues/1403#issuecomment-6231220127)。本片只补已有普通 XHTTP/gRPC+REALITY 五客户端字段真实表单→原 Submit/Save→同 DB/key 新 Controller/browser 全部实际控件回读→完整 Compile；完整输入输出、单写 allowlist、Worker 随交材料和 PM 独立亲跑路径只取[唯一合同](workers/outbound-vless-reality-form.md)。assigned `/work/xui/.worktrees/pm16-vless-reality-form-2089`，唯一 branch `codex/pm16-vless-reality-form-2089`，基线 `d135bafa1e8b26989e141fe8357a41adc0b24d11`。PM 自己管理唯一正式 Worker，独立验收/review/merge、领域/current/catalog 与子链资源收口后才整体 delivered；Supervisor 不代做或越级。首核、冻结与唯一 Worker 原生回执入口在 #2089/消息箱及本 assigned `.local/vless-reality-form/pm/`。
+
+用户摘要：最短实现、实读 Reference 自主择优，Keep/Set/Unset、空值/presence/lossless、共享失效和两 REALITY guard 沿原机制；不增默认/业务 validator/API/backend/身份或第二状态源，不删业务/fallback，不用辅助 agent。capi 自有环境、PM Sol/max、Worker 默认 Sol/high，限流沿原 thread/配置 push；checkpoint 不作审批，无实际 gating 继续。#2081/#2083/#2085/#2087 与 #1936 RAW 五字段按未变版本复用，内部 gate/身份/WS+REALITY 拒绝保持；RAW/XHTTP/DownloadSettings、组合切换、完整 Relay/Copy 仍后继，不重跑旧 Core/VM/Push 矩阵。当前能力来源和原文只取唯一 assignment/本合同；独立文档链与指定保全不动。
+
+## 已交已有普通 VLESS 上游客户端 TLS 十三字段 #2087
 
 唯一 integrating `PM16-2087` 直属稳定 `SUPERVISOR`，任务 [#2087](https://github.com/wcyws/xui/issues/2087)、领域 [#5](https://github.com/wcyws/xui/issues/5)，[首派前周期](https://github.com/wcyws/xui/issues/1403#issuecomment-6230720599)。本片仅已有普通 VLESS/TLS 十三客户端成员真实控件→原 Submit/Save→同 DB/key 新 Controller/browser 十三实际控件回读→原完整 Compile；保 AllowInsecure 真失败及明确 false 恢复。完整输入/保留行为/精确路径/最小随交与 PM 独立预选 oracle 只取[唯一合同](workers/outbound-vless-tls-form.md)。唯一产品 branch `codex/pm16-vless-tls-form-2087`，基线 `5e95cfd65a8d7f12e3a230e39a2f4ffad6f6db9e`，assigned `/work/xui/.worktrees/pm16-vless-tls-form-2087`。PM 自己负责唯一正式 Worker、产品独立终验/review/merge、领域文档/catalog 及子链资源收口，整个目标完成才 delivered；Supervisor 不代做或越级。首核/配置/Worker 启动精确回执在 #2087/原消息箱和本题 assigned `.local/vless-tls-form/source/`。
 
