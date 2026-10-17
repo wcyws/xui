@@ -1,5 +1,11 @@
 # PM16 表单 Reference
 
+## 普通 VLESS XHTTP/gRPC 客户端 REALITY 五字段 #2089
+
+PM16-2089 本人实读固定 Xray-core `5ca6f4b7d4dc20a881d4330e498892697627ec0c` 的 `infra/conf/transport_security.go` REALITYConfig/Build：五客户端 string、单 shortId 与服务端 target/serverNames/privateKey/shortIds 分开；客户端指纹、公钥/ShortID 编码及 SpiderX 解释属于 Core，Core 的空 SpiderX→`/` 不回填 local。固定 3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e` 的 `frontend/src/pages/xray/outbounds/security/reality.tsx` 明确 SNI/uTLS/publicKey/单 shortId/spiderX 控件可参考；其 ML-DSA、password 别名、默认或整 wire 重建不进入 XUI 合同。
+
+XUI 原五字段定义、普通来源 reader、lossless apply 与原 SideOutbound renderer 直接复用，新增 consumer 仅普通 XHTTP/gRPC+REALITY；身份/Kind 只读，服务端四成员保留不编辑且出站过滤。原 RAW 入口和内部/WS 拒绝保持，无新 backend/API/validator/生成或失效框架。完整字段、最小材料和 PM 独立双目标输入/完整 literal oracle 取[唯一任务](workers/outbound-vless-reality-form.md)，未改 #2081/#2083/#2085/#2087/#1936 依版本复用，不追加网络/Core/VM/Push 矩阵。
+
 ## 普通 VLESS 上游客户端 TLS 十三字段 #2087
 
 PM16-2087 本人实核固定 Xray-core `5ca6f4b7d4dc20a881d4330e498892697627ec0c`，完整读 `infra/conf/transport_security.go` TLSConfig/Build：十三客户端保存字段沿原解释，共同/客户端键由 XUI 原 SideOutbound renderer 输出；allowInsecure true 是 removed-feature 错误，false 省略旧 wire。pin 是 Core 解释的 hex SHA256 原 string（可逗号多 pin），不在 Web 仿造校验或代填 pin/name；Core 的字符串规范化不移到 local 编辑。
