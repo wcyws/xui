@@ -67,14 +67,15 @@ export function XHTTPField({ definition, original, edit, onChange, allowUnset = 
   </div>;
 }
 
-export function InboundXMUXFields({ original, edits, onChange }: {
+export function InboundXMUXFields({ original, edits, onChange, side = 'inbound' }: {
   original: Record<string, unknown>;
   edits: FieldEdits;
   onChange: (name: string, edit: FieldEdit) => void;
+  side?: 'inbound' | 'outbound';
 }) {
   return <details className="xhttp-group">
     <summary>XMUX · client connection pool</summary>
-    <p className="muted">Saved and output on this inbound; connection pool behavior belongs to the client. The five range fields remain strings. Editing one limit keeps the other; backend reports conflicts.</p>
+    <p className="muted">{side === 'inbound' ? 'Saved and output on this inbound; connection pool behavior belongs to the client.' : 'Client connection pool for this outbound.'} The five range fields remain strings. Editing one limit keeps the other; backend reports conflicts.</p>
     <div className="xhttp-fields">{xmuxFields.map((definition) => <XHTTPField key={definition.name}
       definition={definition} original={original} edit={edits[definition.name]}
       onChange={(edit) => onChange(definition.name, edit)} />)}</div>
