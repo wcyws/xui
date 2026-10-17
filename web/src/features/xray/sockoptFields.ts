@@ -103,19 +103,19 @@ export function applySockoptValue(inbound: Row, action: ObjectAction, edits: Fie
 }
 
 export type SockoptEdit = {
- action: ObjectAction; edits: FieldEdits; fastOpen: FastOpenEdit;
- heAction: ObjectAction; heEdits: FieldEdits; customAction: ObjectAction;
- entries: CustomSockoptEdit[]; nextKey: number;
+  action: ObjectAction; edits: FieldEdits; fastOpen: FastOpenEdit;
+  heAction: ObjectAction; heEdits: FieldEdits; customAction: ObjectAction;
+  entries: CustomSockoptEdit[]; nextKey: number;
 };
 export function sockoptValueEdit(value: unknown): SockoptEdit {
- const sockopt = readSockoptValue(value);
- const entries = customSockoptEdits(sockopt);
- return {action:'keep', edits:fieldEdits(sockopt,[...sockoptScalars,xffField]),fastOpen:fastOpenEdit(sockopt),
- heAction:'keep',heEdits:fieldEdits((sockopt.happyEyeballs ?? {}) as Row,happyEyeballsFields),
- customAction:'keep',entries,nextKey:entries.length};
+  const sockopt = readSockoptValue(value);
+  const entries = customSockoptEdits(sockopt);
+  return { action: 'keep', edits: fieldEdits(sockopt, [...sockoptScalars, xffField]), fastOpen: fastOpenEdit(sockopt),
+    heAction: 'keep', heEdits: fieldEdits((sockopt.happyEyeballs ?? {}) as Row, happyEyeballsFields),
+    customAction: 'keep', entries, nextKey: entries.length };
 }
 export function sockoptValueInvalid(edit: SockoptEdit): boolean {
- return edit.action === 'use' && (!!fastOpenError(edit.fastOpen) || [...sockoptScalars,xffField].some(d => fieldError(d,edit.edits[d.name])) ||
- (edit.heAction === 'use' && happyEyeballsFields.some(d => fieldError(d,edit.heEdits[d.name]))) ||
- (edit.customAction === 'use' && edit.entries.some(row => customSockoptFields.some(d => fieldError(d,row.edits[d.name])))));
+  return edit.action === 'use' && (!!fastOpenError(edit.fastOpen) || [...sockoptScalars, xffField].some(d => fieldError(d, edit.edits[d.name])) ||
+    (edit.heAction === 'use' && happyEyeballsFields.some(d => fieldError(d, edit.heEdits[d.name]))) ||
+    (edit.customAction === 'use' && edit.entries.some(row => customSockoptFields.some(d => fieldError(d, row.edits[d.name])))));
 }

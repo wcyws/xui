@@ -62,7 +62,11 @@ func downloadRenderError(leaf string, cause error) error {
 	if errors.As(cause, &domain) {
 		for _, pair := range domain.Context {
 			if pair.Key == "path" {
-				path += "." + strings.TrimPrefix(pair.Value, "config.")
+				suffix := strings.TrimPrefix(pair.Value, "config.")
+				suffix = strings.TrimPrefix(suffix, leaf+".")
+				if suffix != leaf && suffix != "config" && suffix != "" {
+					path += "." + suffix
+				}
 			}
 			if pair.Key == "validation_code" {
 				code = pair.Value

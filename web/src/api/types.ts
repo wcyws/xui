@@ -250,7 +250,33 @@ export interface DraftRawSettings {
 }
 
 export interface DraftXHTTPSettings {
+  Host?: string | null;
+  Path?: string | null;
   Mode: string;
+  Headers?: Record<string, string> | null;
+  XPaddingBytes?: DraftNumber | string | null;
+  XPaddingObfsMode?: boolean | null;
+  XPaddingKey?: string | null;
+  XPaddingHeader?: string | null;
+  XPaddingPlacement?: string | null;
+  XPaddingMethod?: string | null;
+  SessionIDPlacement?: string | null;
+  SessionIDKey?: string | null;
+  SessionIDTable?: string | null;
+  SessionIDLength?: DraftNumber | string | null;
+  SeqPlacement?: string | null;
+  SeqKey?: string | null;
+  UplinkDataPlacement?: string | null;
+  UplinkDataKey?: string | null;
+  UplinkHTTPMethod?: string | null;
+  UplinkChunkSize?: DraftNumber | string | null;
+  NoGRPCHeader?: boolean | null;
+  NoSSEHeader?: boolean | null;
+  ScMaxEachPostBytes?: DraftNumber | string | null;
+  ScMinPostsIntervalMs?: DraftNumber | string | null;
+  ScMaxBufferedPosts?: DraftNumber | null;
+  ScStreamUpServerSecs?: DraftNumber | string | null;
+  ServerMaxHeaderBytes?: DraftNumber | null;
 }
 
 export interface DraftWSSettings {

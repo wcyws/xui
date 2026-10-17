@@ -36,29 +36,30 @@ function FastOpenField({ original, edit, onChange }: { original: Record<string, 
 export function SockoptFields({ source, label, children, onCancel, onSubmit }: {
   source: SockoptInbound; label: string; children: ReactNode; onCancel: () => void; onSubmit: (...edits: Parameters<typeof submitSockoptFields> extends [string, number, ...infer Edits] ? Edits : never) => void;
 }) {
- readSockoptObject(source);
- const [edit,setEdit] = useState(() => sockoptValueEdit(source.sockopt));
- return <div role="dialog" aria-label={label} className="inbound-xhttp-form">
-  {children}
-  <SockoptValueFields container={source} edit={edit} onChange={setEdit} />
-  <div className="draft-actions">
-   <button type="button" disabled={sockoptValueInvalid(edit)} onClick={() => onSubmit(edit.action,edit.edits,edit.fastOpen,edit.heAction,edit.heEdits,edit.customAction,edit.entries)}>Submit Sockopt to local Draft</button>
-   <button type="button" onClick={onCancel}>Cancel Sockopt edit</button>
-  </div>
- </div>;
+  readSockoptObject(source);
+  const [edit, setEdit] = useState(() => sockoptValueEdit(source.sockopt));
+  return <div role="dialog" aria-label={label} className="inbound-xhttp-form">
+    {children}
+    <SockoptValueFields container={source} edit={edit} onChange={setEdit} />
+    <div className="draft-actions">
+      <button type="button" disabled={sockoptValueInvalid(edit)} onClick={() => onSubmit(edit.action, edit.edits, edit.fastOpen, edit.heAction, edit.heEdits, edit.customAction, edit.entries)}>Submit Sockopt to local Draft</button>
+      <button type="button" onClick={onCancel}>Cancel Sockopt edit</button>
+    </div>
+  </div>;
 }
-export function SockoptValueFields({container,edit,onChange}: {
- container: Record<string,unknown>; edit: SockoptEdit; onChange:(edit:SockoptEdit)=>void;
+
+export function SockoptValueFields({ container, edit, onChange }: {
+  container: Record<string, unknown>; edit: SockoptEdit; onChange: (edit: SockoptEdit) => void;
 }) {
- const sockopt = readSockoptValue(container.sockopt), he=(sockopt.happyEyeballs ?? {}) as Record<string,unknown>;
- const {action,edits,fastOpen,heAction,heEdits,customAction,entries,nextKey}=edit;
- const setAction=(action:ObjectAction)=>onChange({...edit,action});
- const setEdits=(fn:(value:FieldEdits)=>FieldEdits)=>onChange({...edit,edits:fn(edits)});
- const setFastOpen=(fastOpen:FastOpenEdit)=>onChange({...edit,fastOpen});
- const setHeAction=(heAction:ObjectAction)=>onChange({...edit,heAction});
- const setHeEdits=(fn:(value:FieldEdits)=>FieldEdits)=>onChange({...edit,heEdits:fn(heEdits)});
- const setCustomAction=(customAction:ObjectAction)=>onChange({...edit,customAction});
- const setEntries=(fn:(value:SockoptEdit['entries'])=>SockoptEdit['entries'])=>onChange({...edit,entries:fn(entries)});
+  const sockopt = readSockoptValue(container.sockopt), he = (sockopt.happyEyeballs ?? {}) as Record<string, unknown>;
+  const { action, edits, fastOpen, heAction, heEdits, customAction, entries, nextKey } = edit;
+  const setAction = (action: ObjectAction) => onChange({ ...edit, action });
+  const setEdits = (fn: (value: FieldEdits) => FieldEdits) => onChange({ ...edit, edits: fn(edits) });
+  const setFastOpen = (fastOpen: FastOpenEdit) => onChange({ ...edit, fastOpen });
+  const setHeAction = (heAction: ObjectAction) => onChange({ ...edit, heAction });
+  const setHeEdits = (fn: (value: FieldEdits) => FieldEdits) => onChange({ ...edit, heEdits: fn(heEdits) });
+  const setCustomAction = (customAction: ObjectAction) => onChange({ ...edit, customAction });
+  const setEntries = (fn: (value: SockoptEdit['entries']) => SockoptEdit['entries']) => onChange({ ...edit, entries: fn(entries) });
   const fields = (definitions: typeof sockoptScalars, original: Record<string, unknown>, values: FieldEdits, change: (name: string, edit: FieldEdit) => void) =>
     <div className="xhttp-fields">{definitions.map((definition) => <XHTTPField key={definition.name} definition={definition} original={original} edit={values[definition.name]} onChange={(edit) => change(definition.name, edit)} />)}</div>;
   const change = (name: string, edit: FieldEdit) => setEdits((current) => ({ ...current, [name]: edit }));

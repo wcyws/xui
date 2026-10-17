@@ -2,6 +2,8 @@ package compiler
 
 import (
 	"encoding/json"
+	"errors"
+	derr "github.com/wcyws/xui/internal/contracts/errors"
 	"strings"
 	"testing"
 
@@ -80,5 +82,24 @@ func TestDownloadWireAndAtomicFailure(t *testing.T) {
 		if err == nil || got != nil || !strings.Contains(err.Error(), "download_settings") {
 			t.Fatal("partial or missing download path", got, err)
 		}
+	}
+}
+
+func TestDownloadOriginalTLSErrorPath(t *testing.T) {
+	input := downloadIR()
+	input.VLESS.DownloadSettings.Security.TLS.AllowInsecure = true
+	got, err := CompileOutbounds([]outbound.OutboundIR{input})
+	var domain *derr.DomainError
+	if got != nil || !errors.As(err, &domain) {
+		t.Fatal(got, err)
+	}
+	if !strings.Contains(err.Error(), "vless.download_settings.security.tls.allowInsecure") || !strings.Contains(err.Error(), security.CodeUnsupportedTLSAllowInsecure) {
+		t.Fatal(err)
+	}
+	// The original renderer may return an already-qualified path.
+	cause := derr.New(CodeCompileOutbounds, "leaf").WithContext("path", "security.kind", "validation_code", security.CodeUnsupportedKind)
+	err = downloadRenderError("security", cause)
+	if strings.Contains(err.Error(), "security.security") || !strings.Contains(err.Error(), "vless.download_settings.security.kind") {
+		t.Fatal(err)
 	}
 }

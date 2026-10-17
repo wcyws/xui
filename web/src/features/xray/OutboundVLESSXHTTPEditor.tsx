@@ -55,7 +55,7 @@ function VLESSXHTTPForm({ outbound, onCancel, onSubmit }: {
   const { transport, security, xhttp, xmux } = readVLESSXHTTPObjects(outbound);
   const [edits, setEdits] = useState(() => fieldEdits(xhttp, outboundXHTTPGroups.flatMap((group) => group.fields)));
   const [xmuxEdits, setXMUXEdits] = useState(() => fieldEdits(xmux, xmuxFields));
-  const [download,setDownload] = useState(() => downloadEdit(outbound.vless as Record<string,unknown>));
+  const [download, setDownload] = useState(() => downloadEdit(outbound.vless as Record<string,unknown>));
   const invalid = downloadInvalid(download) || outboundXHTTPGroups.flatMap((group) => group.fields).some((definition) => fieldError(definition, edits[definition.name])) ||
     xmuxFields.some((definition) => fieldError(definition, xmuxEdits[definition.name]));
   const change = (name: string, edit: FieldEdit) => setEdits((current) => ({ ...current, [name]: edit }));
