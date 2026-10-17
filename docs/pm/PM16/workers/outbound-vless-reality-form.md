@@ -71,3 +71,22 @@ PM 亲读完整相关 spec、diff、真实 provider、五份 source 和实际输
 消息箱 `/work/xui/tools/role-mailbox/role-mailbox --db /work/xui/.local/role-mailbox/state.sqlite3`；本人/上级标识见首段。Worker 首核真实 env/来源/持久非空 turn/model-effort/权限/列表/cwd/detached/HEAD/允许路径/fresh GitHub/消息后报 status，首次真实集成报 checkpoint；完成实现、材料、本人资源关闭后 delivered 并自然 final，PM 再独立验收/merge/accept/精确归档/必要干净树回收。PM 自身树/分支和必要原件留 Supervisor。
 
 仅缺必要下级结果且无独立工作时，持久登记原 Role/thread、具体依赖、解除条件与接续动作后自然结束，由重要事件续跑；归档 pending 独立待办不阻塞已交清职责后的推进。整个目标及 PM 必要收口完成才向 SUPERVISOR delivered。关键业务/未授权删除/跨目标或 ownership 冲突沿 Worker→PM→SUPERVISOR。
+
+## PM 独立审查与生产亲验
+
+Worker 返回 `a0affffc8f5e583a2335230309ba43fb5d79c6bd`，PM 串行集成为 `a1ff8fdd`。产品仅新增 Reality editor/helper/组件测试并接入原 XrayPage 与其定向测试，共五个允许 Web 文件；无 backend/API/types/依赖或旧 RAW helper 修改。PM 独立阅读完整相关合同、固定 Reference、全部产品 diff、原普通来源/五字段/lossless helper、保存/冻结编译与 SideOutbound 调用，以及五份实际运行源和输入/断言。采用原五 string 定义、普通 reader、XHTTPField、editGroup/formsEditKey；未发现产品或合同缺口。
+
+派工前本人独立封存 Redwood XHTTP/Cedar gRPC 双目标及完整 literal oracle：input SHA256 `6f00aac4f4a9fd1c9896c9703611e0f69371fbe040f43b31e2afa12e80e74b39`，oracle `90f0e85042bf35d1d0d870d56042852fb3c4f93e82493c9d59def46c3597e973`。与 Worker 的 Aspen/Maple 输入不同；PM checker 不导入产品或 Worker oracle。原 key、DB、HTTP、控件/截图/trace、预期与完整回应只在受限本地材料，不提交或输出秘密。
+
+PM 在本人 Go module 以最终五源、新 input/DB/key/run 亲跑一次正常 `web/build-production.sh` 的 embedded SPA/Controller、生产 migrations 和正常 polling。准确 setup/run 命令、输入接口、实际 source/hash、日志及原始结果由本题稳定入口 `/work/xui/.local/vless-reality-form/2089/PATH_MAP.md` 定位。PM 原始 run 位于 assigned `.local/vless-reality-form/pm/run-01/`，独立 checker/封存 hash 位于同级 PM 目录，`pm-independent-check.json` 是本题本人逐项断言的结果。
+
+- 两 carrier 共十个实际 action/value 控件 Keep/Cancel/no-op 与明确 Set→原 Submit/local→原 Save；未保存完整 Compile 等于 baseline。正常退出后同 DB/key 第二 Controller PID、新 browser/profile 中十实际控件全部回读，完整 Compile 等于保存值。五阶段原完整十二字段回应的 config/json、三 identity maps、warnings、精确 validation finding 与 trace 均逐项符合独立完整 literal oracle；baseline=unsaved，saved=reopened=recovered。
+- XHTTP SpiderX 明确空串由原 renderer omitempty；gRPC 字符串保原空白。服务端 Reality 四成员、完整 transport/高级参数、显式 XHTTP false/0、旧内部身份与独立配置保持。原六连接控件 Set encryption 空、Save 后原 HTTP500/INTERNAL_ERROR/request_id 且无 data/完整产物；同一原控件明确恢复后完整结果恢复。Compile 不自动修值。
+- 46 schema 对象/22 表/42 行及全部列/BLOB 全量对照通过；纯读/Cancel/no-op/Submit/Compile、两次启动退出零写。四次 Save 仅目标 Draft document/version/time、各 version+1；完整 Document 仅建立两个普通目标/五字段/一次 encryption 空与修复。其他 Draft、应用/revision/Task、身份/Binding、独立非零 A-B/水位/贡献历史及其余表保持。
+- 新五字段组件、27 旧入口双向 Submit 含 no-op、两 REALITY generation guard、原 Save 失败保 local 与 text/target/pending/重读/恢复/Node/API 失效、旧 RAW Connection/普通 Upstream 组件、受共享 fixture 影响的 TLS/transport 页面分支、typecheck 和正常 production build 均通过。页面 HTTP 模拟与上述真实生产证明分列。
+
+材料 intake 时 PM 发现 audit 缺少本人预先选择的已有 XHTTP `XPaddingObfsMode=false` 与 `ScMinPostsIntervalMs=0` wire 映射，沿原指令交未 accepted Worker 补；仅 audit 两项精确映射和 README 改变，原 `is not None` 保 false/0，setup/prepare/run 和产品不变。Worker 原 run/manifest 原件保留，未冒称运行修订 audit；PM 阅读并实际运行最终五源，五个 hash 与最终 Worker manifest/本次 executed manifest 全等。PM 独立 checker 首次执行通过，未改 input/oracle 或产品来迎合断言。
+
+真实准备使用原合法 Node/Draft/身份/独立非零历史；normal polling 保启用，故意无效 SSH key 在原 SSH_AUTH 前置隔离，sentinel 零连接，不能作为外部 Node 健康证明。两 Controller exit0、browser 关闭/端口释放已核。local 词法保真、typed DB 规范化/unknown 剔除/零值、SideOutbound 过滤/omitempty、Core 网络含义分开；本题只交真实表单/保存/重开/完整生成，不新证 Core 取值、网络、VM、Push 或完整 Relay/Copy。
+
+必要 current/catalog 与产品同一 PR，catalog 仅 C29-F04/F06 六个授权字段，其他行/calls/edges/ownership/points/state 不变；用户原文逐字保存一次并登记索引。精确 PR head/review/merge、Issue/领域回执、Worker 原交付业务验收/原生归档及干净树回收、必要材料保全由原 #2089/消息箱及上述本题入口记录，不在本提交预写未来生命周期事实。PM 自身树/分支与必要原件留 Supervisor。

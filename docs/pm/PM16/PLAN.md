@@ -2,7 +2,7 @@
 
 ## 当前普通 VLESS XHTTP/gRPC 客户端 REALITY 五字段 #2089
 
-[唯一合同](workers/outbound-vless-reality-form.md)冻结已有普通 XHTTP/gRPC+REALITY 五客户端 string 控件，经原 Submit/Save、同 DB/key 新 Controller/browser 全控件回读及原完整 Compile 共同交一个 consumer。唯一正式 Worker 用默认 Sol/high，PM Sol/max 自己独立审 spec/diff/provider/五源，以不同预选 Redwood/Cedar 双目标 input 和完整 literal oracle 亲跑正常 production embedded SPA；原六字段 encryption 空值失败/明确恢复及必要全库保全沿现入口。实现、必要领域/current/catalog 同唯一产品 PR，PM 负责 review/merge/Worker 与资源收口，整个目标完成才 delivered；checkpoint 不作审批。
+[唯一合同](workers/outbound-vless-reality-form.md)冻结已有普通 XHTTP/gRPC+REALITY 五客户端 string 控件，经原 Submit/Save、同 DB/key 新 Controller/browser 全控件回读及原完整 Compile 共同交一个 consumer。唯一正式 Worker 已交五个允许 Web 文件。PM Sol/max 已独立审完整 spec/diff/provider/固定 Reference/最终五源，以派工前封存的不同 Redwood/Cedar 双目标 input、完整 literal oracle、新 DB-key 亲跑正常 production embedded SPA：十实际控件 Submit/Save、同库新 Controller/browser 全控件回读、五阶段完整十二字段 Compile 及原六字段 encryption 空值 HTTP500/明确恢复均通过。全 46 schema 对象/22 表/42 行/BLOB 与独立状态保全，四 Save 仅目标三列各 +1；定向组件/27旧入口双向失效/两guard/原Save失败、typecheck/正常build通过。必要领域/current/catalog 与产品同唯一 PR；完整结果见任务独立亲验章节，精确 review/merge/Worker验收归档与资源终态沿 #2089/原消息箱收口，整个目标完成才 delivered，checkpoint 不作审批。
 
 #2081/#2083/#2085/#2087 和 #1936 RAW 五字段按未变版本复用；普通来源/只读 Kind、内部身份与 gate/WS+REALITY 拒绝、原表单/shared key/两 REALITY guard 保持。没有 backend/API/schema/依赖/业务删除或新 Core 网络/VM/Push 矩阵。RAW/XHTTP/DownloadSettings、组合切换、完整 Relay/Copy 仍后继，不缩减总需求；归档机械尾项独立处理，PM 自己的树/归档留 Supervisor。
 
