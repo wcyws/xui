@@ -2,7 +2,7 @@
 
 ## 当前普通 VLESS 上游六字段 #2083
 
-本周期只交[已有普通上游六连接字段表单](workers/outbound-vless-upstream-form.md)，接续已交#2081 typed保存/生成链。六字段/原失效接线和唯一Worker不同gRPC+TLS/level0生产材料已推进；PM本人独立审完整spec/diff/materials，以派工前Lotus WS+TLS/max/new DB-key/oracle亲跑原Submit/Save、新Controller/browser六实际控件、完整Compile、原Unset认证失败/同表单恢复与全schema-table保全通过。现完成同PR领域/current/catalog，核原Worker正式交付、exact-head review/merge和业务验收/原生归档/Git必要资源；精确事实取本题Issue/合同。checkpoint纠偏无gate，整个目标收口才delivered，本周期结束用户手动交接，PM不创建Supervisor。无VM/Core网络重验、backend/schema/依赖改动、业务删除或完整Relay/transport-security扩张。
+本周期只交[已有普通上游六连接字段表单](workers/outbound-vless-upstream-form.md)，接续已交#2081 typed保存/生成链。六字段/原失效接线和唯一Worker不同gRPC+TLS/level0生产材料已交付；PM本人独立审完整spec/diff/materials，以派工前Lotus WS+TLS/max/new DB-key/oracle亲跑原Submit/Save、新Controller/browser六实际控件、完整Compile、原Unset认证失败/同表单恢复与全schema-table保全通过。Worker正式交付和README模块前提已独立审，必要原件/source一次保全，同PR领域/current/catalog齐备；PM完成exact-head review/merge、业务验收/精确原生归档和Git必要资源，精确事实取本题Issue/合同。checkpoint纠偏无gate，整个目标收口才delivered，本周期结束用户手动交接，PM不创建Supervisor。无VM/Core网络重验、backend/schema/依赖改动、业务删除或完整Relay/transport-security扩张。
 
 ## Task 当前已接与 System 内核操作边界
 
