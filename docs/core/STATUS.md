@@ -1,12 +1,12 @@
 # XUI 当前状态
 
-当前文档核对：2026-10-11；#2081/#2083/#2085 相关范围复核：2026-10-17。产品事实以各能力原任务为准，静态导出共享来源/限制见[#1978](../pm/PM15/workers/static-links.md)，VLESS WS/gRPC/XHTTP 能力见[#1980](../pm/PM15/workers/vless-transport-links.md)，整体订阅文件见[#1982](../pm/PM15/workers/subscription-file-import.md)，单连接native文件及PM独立新p2原Blob/Core两marker证明见[#1984](../pm/PM15/workers/xray-client-json.md)。本文保存当前能力、缺口/owner 与保全入口；Git/GitHub/Role 使用前 fresh 查询。精确字段、调用与验证前提取原任务，职责只取 [DELIVERY](DELIVERY.md)。
+当前文档核对：2026-10-11；#2081/#2083/#2085/#2087 相关范围复核：2026-10-17。产品事实以各能力原任务为准，静态导出共享来源/限制见[#1978](../pm/PM15/workers/static-links.md)，VLESS WS/gRPC/XHTTP 能力见[#1980](../pm/PM15/workers/vless-transport-links.md)，整体订阅文件见[#1982](../pm/PM15/workers/subscription-file-import.md)，单连接native文件及PM独立新p2原Blob/Core两marker证明见[#1984](../pm/PM15/workers/xray-client-json.md)。本文保存当前能力、缺口/owner 与保全入口；Git/GitHub/Role 使用前 fresh 查询。精确字段、调用与验证前提取原任务，职责只取 [DELIVERY](DELIVERY.md)。
 
 ## 当前协调与工作方式
 
 持续授权与本轮限制按 [USER_REQUIREMENTS](../user/USER_REQUIREMENTS.md#当前接管与文档维护)执行。实际能力指派、接续和暂停/恢复只取 [Supervisor tracking #1403](https://github.com/wcyws/xui/issues/1403)及消息箱当前事实；历史 #1978 手动暂停不约束新任务，文档合并也不解除显式暂停。
 
-按[本次用户手动继任原文](../archive/2026-10-17_USER_MANUAL_SUPERVISOR_SUCCESSOR.md)与[#1403本自然周期](https://github.com/wcyws/xui/issues/1403#issuecomment-6230189961)，原#2083“结束后手动交接”已完成，本任承接持续授权。[#2085普通VLESS上游WS5/gRPC8表单](../pm/PM16/workers/outbound-vless-ws-grpc-form.md#pm-独立审查与生产亲验)已接通并经 integrating PM16 独立 sealed 双目标、新 DB-key 正常生产十三控件原 Submit/Save、同库新 Controller/browser 回读、完整 literal Compile 和原认证失败恢复亲验；产品与必要领域/current/catalog同唯一PR。精确产品review/merge、Worker业务验收/自然终态/归档和必要资源终态取原#2085/消息箱，全部PM目标完成才delivered/final，自身树/本地分支留Supervisor。Supervisor核PM能力短包、完整适用文档与Git/资源尾项，按current自然交接，不实现/产品终验/合并或越级Worker。新的显式停令优先；限流沿原thread/配置续推、不重建替代或无限重试，capi自有环境与通用规则保持，无辅助agent。#2081未改backend/Core与#2083六连接已交，仅按固定版本复用、不重验旧网络矩阵/恢复accepted；未编辑stream/其他arm、内部service_uuid/九字段/RAW+REALITY gates、入口身份Binding/独立A-B历史保持。本片无VM占用，不扩TLS/REALITY编辑、RAW/XHTTP/DownloadSettings/完整Relay/Copy；独立文档Supervisor和旧Relay stack不进入本链。
+按[本周期前原主线同任务继任原文](../archive/2026-10-17_USER_VLESS_TLS_SUCCESSOR.md)与[#1403首派前公开周期](https://github.com/wcyws/xui/issues/1403#issuecomment-6230720599)，本任承接持续授权，只推进[#2087普通VLESS上游客户端TLS十三字段](../pm/PM16/workers/outbound-vless-tls-form.md)。唯一 integrating PM16 自主冻结与管理唯一正式 Worker，负责普通真实控件→原 Submit/Save→同 DB/key 新 Controller/browser 全控件回读→原完整 Compile、AllowInsecure 真失败/显式 false 恢复、独立终验/review/merge、必要 current/catalog 与子链/资源闭环。Supervisor 只核能力短包、完整适用文档、Git 及直属生命周期/资源，不实现/产品终验/合并或越级 Worker。整个目标及必要收口完成后自然交付和按 current 交接，归档机械尾项独立处理；checkpoint 不作审批，无实际 gating 继续。capi 自有环境，无辅助 agent，限流沿原 thread/原配置 push、不替代或无限重试，新显式停令优先。#2081/#2083/#2085 和旧 RAW+REALITY 五客户端入口按未变版本复用，内部身份/gates、全部原表单、独立 A-B/历史保持；不追加旧 Core 网络/VM/Push 矩阵。其余 REALITY、RAW/XHTTP/DownloadSettings、组合切换和完整 Relay/Copy 留原 owner 后继；独立文档 Supervisor、旧 Relay stack 和指定资源保全。
 
 已交能力及证明边界见下表，精确验收、Role/Git 与资源终态取各原任务。文档工作持续按 [DELIVERY](DELIVERY.md#文档与完成责任)完成，不能用已合并记录代替实际核对。
 
