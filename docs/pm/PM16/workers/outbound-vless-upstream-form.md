@@ -16,7 +16,7 @@ PM assigned `/work/xui/.worktrees/pm16-vless-upstream-form-2083`；PM 提交本�
 PM 独立审完整 spec/diff/provider-consumer/运行材料，亲跑本链，完成同 PR current/catalog、产品合并与 Worker/必要资源收口，才 delivered/final。
 
 原指派全文只读 `/work/xui/.local/supervisor-vless-upstream-form-20261017/{assignment.md,dispatch.json,user-direction.md}`。
-最新用户原文是“继续下一周期，结束后手动交接”；本周期结果及必要收口完成即结束，不创建 Supervisor 或追加别题。 原链暂停已按用户“解除原链暂停，继续 #2083”解除；随后原文“后面不用暂停, 如果是模型limit rate, 直接push继续就好”，限流保留真实历史错误，由直接管理者沿原thread/目标/配置续推，不重复创建/换model或另写无限重试机制。
+最新用户原文是“继续下一周期，结束后手动交接”；本周期结果及必要收口完成即结束，不创建 Supervisor 或追加别题。原链曾按用户“解除原链暂停，继续 #2083”恢复；随后原文“后面不用暂停, 如果是模型limit rate, 直接push继续就好”。之后收到“限流严重, 你先停下, worker恢复再说”并实际暂停，最新“已恢复, 你继续”已恢复原 PM/Worker，直属链已解除本次遗留门槛。暂停与历史限流/未知中断记录保持，后续限流由直接管理者沿原thread/目标/配置续推，不重复创建/换model或另写无限重试机制；具体标记取原消息箱。
 短路径、小修改，普通技术先实读 Reference 后自主择优；无业务/fallback/兼容删除授权，无辅助 agent/VM/SSH/Core 网络矩阵需求。
 旧 #1936 的 root 环境、全树打包、模型或历史操作指令不继承。只复用有效产品行为与历史证明，不唤醒 accepted Role。
 
