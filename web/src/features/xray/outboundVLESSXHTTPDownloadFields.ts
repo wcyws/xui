@@ -120,9 +120,14 @@ export function applyDownloadFields(outbound: ProxyOutbound, e: DownloadEdit): b
   const before = stringify(endpoint.download_settings),
     had = Object.hasOwn(endpoint, 'download_settings');
   presence(endpoint, 'download_settings', e.action, () => {
-    const d: Row = isObject(endpoint.download_settings) ? { ...o.download } : { transport: { Kind: 'xhttp', XHTTP: {} } };
+    const d: Row = { ...o.download };
     applyFields(d, downloadEndpointFields, e.endpoint);
-    const t = { ...((d.transport ?? {}) as Row) };
+    const t = { ...o.transport };
+    if (t.Kind == null) {
+      t.Kind = 'xhttp';
+      t.XHTTP = t.XHTTP ?? {};
+      d.transport = t;
+    }
     presence(t, 'XHTTP', e.xhttpAction, () => {
       const x = { ...o.xhttp };
       applyFields(x, downloadXHTTPFields, e.xhttp);
