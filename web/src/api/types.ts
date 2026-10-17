@@ -241,6 +241,12 @@ export interface DraftTransport {
 }
 
 export interface DraftRawSettings {
+  AcceptProxyProtocol?: boolean | null;
+  Header?: {
+    Type?: string | null;
+    Request?: { Version?: string | null; Method?: string | null; Path?: string[] | null; Headers?: Record<string, string[] | null> | null } | null;
+    Response?: { Version?: string | null; Status?: string | null; Reason?: string | null; Headers?: Record<string, string[] | null> | null } | null;
+  } | null;
 }
 
 export interface DraftXHTTPSettings {

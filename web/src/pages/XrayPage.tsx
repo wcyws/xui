@@ -12,6 +12,8 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { parse, stringify } from 'lossless-json';
 import { useApiClient, type ApiError, type DraftView, type NodeDraft, type DraftPatch, type DraftValidation, type DraftCompilation, type DraftDiff } from '../api';
 import { DraftRevisionsPanel } from '../features/xray/DraftRevisionsPanel';
+import { InboundRawEditor } from '../features/xray/InboundRawEditor';
+import { OutboundVLESSRawEditor } from '../features/xray/OutboundVLESSRawEditor';
 import { InboundXHTTPEditor } from '../features/xray/InboundXHTTPEditor';
 import { InboundTransportEditor } from '../features/xray/InboundTransportEditor';
 import { InboundHysteriaEditor } from '../features/xray/InboundHysteriaEditor';
@@ -252,6 +254,10 @@ function DraftEditor({ nodeId, onBusy }: { nodeId: string; onBusy: (busy: boolea
         <Link className="link-button" to="/clients">Open Clients to associate saved inbounds</Link>
         <InboundBasicEditor key={`basic-${formsEditKey}`} inboundsText={texts.inbounds} outboundsText={texts.outbounds} disabled={!!pending}
           onSubmit={(value) => editGroup('inbounds', value)} />
+        <InboundRawEditor key={`inbound-raw-${formsEditKey}`} inboundsText={texts.inbounds} disabled={!!pending}
+          onSubmit={(value) => editGroup('inbounds', value)} />
+        <OutboundVLESSRawEditor key={`outbound-vless-raw-${formsEditKey}`} outboundsText={texts.outbounds} disabled={!!pending}
+          onSubmit={(value) => editGroup('outbounds', value)} />
         <InboundXHTTPEditor key={`xhttp-${formsEditKey}`} inboundsText={texts.inbounds} disabled={!!pending}
           onSubmit={(value) => editGroup('inbounds', value)} />
         <InboundTransportEditor key={`transport-${formsEditKey}`} inboundsText={texts.inbounds} disabled={!!pending}

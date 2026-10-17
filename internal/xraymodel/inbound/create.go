@@ -55,7 +55,7 @@ func CreateInbound(nodeID string, input CreateInput) (InboundConfig, error) {
 	c.UIOnlyFields = maps.Clone(c.UIOnlyFields)
 	t := c.Transport
 	if t.Raw != nil {
-		v := *t.Raw
+		v := transport.CloneRawSettings(*t.Raw)
 		t.Raw = &v
 	}
 	if t.XHTTP != nil {

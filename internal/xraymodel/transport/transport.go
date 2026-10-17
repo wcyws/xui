@@ -17,7 +17,30 @@ const (
 var ErrUnsupportedKind = errors.New("unsupported transport kind")
 
 // RawSettings contains raw transport settings.
-type RawSettings struct{}
+type RawSettings struct {
+	AcceptProxyProtocol *bool      `json:"AcceptProxyProtocol,omitempty"`
+	Header              *RawHeader `json:"Header,omitempty"`
+}
+
+type RawHeader struct {
+	Type     *string      `json:"Type,omitempty"`
+	Request  *RawRequest  `json:"Request,omitempty"`
+	Response *RawResponse `json:"Response,omitempty"`
+}
+
+type RawRequest struct {
+	Version *string              `json:"Version,omitempty"`
+	Method  *string              `json:"Method,omitempty"`
+	Path    *[]string            `json:"Path,omitempty"`
+	Headers *map[string][]string `json:"Headers,omitempty"`
+}
+
+type RawResponse struct {
+	Version *string              `json:"Version,omitempty"`
+	Status  *string              `json:"Status,omitempty"`
+	Reason  *string              `json:"Reason,omitempty"`
+	Headers *map[string][]string `json:"Headers,omitempty"`
+}
 
 // XHTTPSettings contains XHTTP transport settings.
 type XHTTPSettings struct {
