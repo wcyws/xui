@@ -104,4 +104,14 @@ Worker 完整实现及必要材料交清后 delivered/简短 natural final；PM 
 
 ## PM 独立验收与交付
 
-待本人按预封输入/独立 oracle 亲审亲跑后原位填写实际结果；当前为完整冻结合同，不冒报产品已交。
+PM16-2099 本人完整读适用 spec/实际 provider-consumer/固定 Reference，亲审完整最终产品 diff、两 affected 组件和五份 required source/输入/每份断言及原失败材料。最终 Worker `42c89c4821f9f737fa0c954615fbd56dae8f6a75` 已集成为 `b16fba34daf29a426248e380a18d6ab980b0ef26`；四 Web 文件与 Worker 最终 run-05 的 source hash 全等，没有后端或其他 editor 修改。Task/body/current/catalog 单写边界已核，精确八字段源镜像差异检查通过。
+
+派工前独立 Maple input SHA256 `4f2446ccebe1005b3a86ab26a07c05c7e1f6852500a35d4f549c1d0f7fe8867d`、完整四阶段 literal oracle SHA256 `92552b0bbd5a3b9dc9c1e79862a4acf34fec2b2e86ddc8481002623d8cc255c9` 全程不变；没有读取产品输出反推期望。Worker Rowan/Larch 与 PM 值不同，PM gRPC 八字段/TLS六字段/REALITY五字段与原XHTTP三字段由 caller 参数通过原控件真实操作。本人 assigned `.local/outbound-combination-form/pm/run-01/` 正常 build/新DB/新持久key生产亲跑通过：原Basic gRPC+TLS和tag/send_through同Submit，现表单补齐，未Save完整Compile旧值；Save聚合download完整保留且真实HTTP500无data，原只读cause准确 `outbound.download_parent_transport_invalid` / `vless.download_settings`；仅返回XHTTP保TLS，现XHTTP补齐/现下载明确Unset后成功；再仅transport gRPC保TLS、仅security REALITY保整gRPC。
+
+同DB/key三个Controller PID `953725/953830/953928`、三个新browser profiles，全实际Basic Kind/共同值、XHTTP/TLS/下载缺席及gRPC/REALITY控件回读通过，8次成功完整十二字段回应逐个等于派前PM四literal，含config/json/三identities maps/warnings/精确validation/trace。明确tag改变导致原canonical排序/trace指针合法变化；普通认证id/level、内部凭据/入口stat及全部其他内容保留。23个正常纯动作和启停跨度全表零写，PM另对25对原snapshot亲自比较；全46schema objects/22表42行3BLOB及非零独立A-B/watermarks/history、GlobalClient/Binding/internal、另一Node/Draft、Task/revision/applied保持。4次能力Save及1次原准备Save仅目标Document/version/updated_at且每次+1；全文Document、每表每行/BLOB允许差异已独立审核。
+
+本人独立Basic组件、定向组合Page（30旧入口Submit/no-op双向失效/两REALITY guard）、完整Page、typecheck和正常production build全部exit0；HTTP模拟与生产证据分列。命令/原日志、preselection哈希、最终five-source/hash与binary、HTTP/local/Document/actual-control-readbacks、全库快照及只读独立核对在唯一PATH_MAP所指 `pm/{prerun-review.json,component-validation.json,independent-review.py,independent-proof.json,run-01/}`。本人cause观察脚本首次把含启动日志文件当纯JSON发生解析错误，按原JSON行/Context key-value更正，原件与错误说明保留于 `probe-corrections.md`，原input/oracle不改、未对失败观察冒PASS，不重跑已成功未变链。
+
+产品及所有必要current/catalog在唯一[PR2100](https://github.com/wcyws/xui/pull/2100)，本轮代码/合同独立审查符合最小边界，无未完产品或required材料债；exact-head review/merge和Worker业务close/原archive结果只取原Issue/#5/消息箱的实际记录，本节记录独立产品判断，不预写未来终态。全部Worker必要765原文件（含失败、输入/输出/DB-key/metadata）已按hash精确保留一次，五源复用PM已审同一份、无第二拷贝；唯一入口 `.local/outbound-combination-form/PATH_MAP.md`，每文件原→现与排除可重建cache/profile/venv/build理由在其所指manifest。Worker原树的真实close/回收与保全后当前路径只取PATH_MAP及原工具记录；回收依据为已集成产品/材料、无执行用途及clean树。PM原树/本地branch留Supervisor。
+
+证明止于普通UI/Save/同库新Controller-browser控件/完整Compile，原textarea仅切换前建立已有ordinary fixture，真实迁移/repositories与非零history/applied为明确准备；normal polling的invalid-key-before-TCP sentinel零连接，三个Controller正常exit0/端口59391已释放。无Bootstrap、所有Core取值/VM/网络/Push/applied声明，不扩旧字段矩阵、内部Relay或其他owner。

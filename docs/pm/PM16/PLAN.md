@@ -2,9 +2,9 @@
 
 ## 当前普通 VLESS 出站组合切换 #2099
 
-唯一 [合同 v1](workers/outbound-combination-form.md)覆盖原 Outbound Basic 普通 VLESS 两轴/共同字段同Submit→现表单补齐→原Save/同DB-key新PID-profile实际控件回读→完整十二字段Compile。PM16-2099默认Sol/max，唯一正式Worker默认Sol/high，普通provider/固定Reference明确，无辅助agent。本人实质启动回执与read-evidence已保存，派Worker前不同Maple input/完整四阶段literal oracle已封存；已从冻结提交 ffefc7e9 连续创建/登记/首turn启动唯一detached WORKER-PM16-2099，actual Sol/high/never-full与持久列表已核，本人实读回执待其正常报告；责任含所有最小可运行材料，PM亲审亲跑并收口产品/子链。
+唯一[合同v1](workers/outbound-combination-form.md)已实现原Outbound Basic普通VLESS两轴/共同字段同Submit→现matching表单→原Save/同DB-key新PID-profile实际控件→完整十二字段Compile。PM16-2099 Sol/max、唯一正式Worker Sol/high/never-full，本人启动/原spec取版准确，无辅助agent。Worker已交最终允许产品与required五源/完整原材料，PM已亲审并以派前不同Maple input/四阶段full literal、新DB-key正常production亲跑通过；产品与必要current/catalog保持同PR2100，review/merge和子链收口由PM负责，精确终态取Issue/消息箱。
 
-最小生产序列：已有XHTTP+none/合法下载→原Basic改gRPC+TLS并同Submit改tag/send_through→现gRPC/TLS补齐→未Save完整Compile仍旧→Save保download且原Compile真实失败→仅返回XHTTP保TLS/现表单补齐并下载显式Unset→Save/newController-browser实际回读/完整Compile→仅transport改gRPC/保TLS→仅security改REALITY/保gRPC→原Save/newPID-browser回读及完整Compile。整Document与十二字段config/json/maps/trace允许差异、Save仅目标三列+1/全部纯操作全表schema零写按合同；不重验旧各字段矩阵。
+已独立亲验的最小生产序列：已有XHTTP+none/合法下载→原Basic改gRPC+TLS并同Submit改tag/send_through→现gRPC/TLS补齐→未Save完整Compile仍旧→Save保download且原Compile真实失败→仅返回XHTTP保TLS/现表单补齐并下载显式Unset→Save/newController-browser实际回读/完整Compile→仅transport改gRPC/保TLS→仅security改REALITY/保gRPC→原Save/newPID-browser回读及完整Compile。整Document与十二字段config/json/maps/trace允许差异、Save仅目标三列+1/全部纯操作全表schema零写由本人全文独立核对通过；八成功Compile与预封literal全等，三新PID-profile实际控件/真实下载错误与显式恢复、46schema/22表42行3BLOB/四能力Save+一次准备Save保持。30旧入口双向Submit/no-op/两guard、原Save失败/完整Page/TS/正常build通过；不重验旧各字段矩阵。
 
 同一产品PR必要PM16 current/三直接consumer/STATUS-ARCHITECTURE本题事实及C29-F04/F06精确八字段源镜像；同步F04原Paths/Worker task两格，不改calls/edges/永久owner/其他行。无自动默认降级或DownloadSettings父约束放宽；身份/内部gate/原失效及两guard/非零独立A-B历史保全。完整能力、独立亲验、product review-merge/Issue与#5、Worker业务与原archive/必要资源交清才delivered自然final；机械pending记原工具，不挡有权推进。PM原树branch留Supervisor，资源唯一PATH_MAP；非紧密Relay/Copy/Profile等不追加。
 
