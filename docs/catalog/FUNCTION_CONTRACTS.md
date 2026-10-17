@@ -4096,7 +4096,7 @@
 | Input | #2095 VLESS聚合可选一层download_settings：显式address/port、matching XHTTP27、独立Security及可选Sockopt/FinalMask/XMUX；纯typed来源，完整合同 docs/pm/PM06/workers/xhttp-download-settings.md。 ResolvedOutbound neutral字段与typed VLESSConfig；普通上游显式ID *string/可选Level *uint32，原Address/Port/Encryption/Flow/transport/security/final-mask；内部ServiceUUID来源分开，两来源互斥；完整合同 docs/pm/PM05/workers/vless-upstream-draft.md #2093完整RAW十叶typed可选对象/Path/多值Headers，来源仍原carrier；docs/pm/PM06/workers/raw-transport-fields.md |
 | Output | #2095 新download对象本身和全部mutable叶深副本，含XHTTP指针/map/range、TLS/REALITY列表/证书、Sockopt TFO JSON/HE/custom/XFF、FinalMask RawMessage/QUIC/ports及可选XMUX。 OutboundIR，原neutral/advanced与独立typed VLESS arm；普通id/显式level原值保留，内部ServiceUUID保原值；clone隔离新增指针和nested mutable值；失败zero OutboundIR。 RAW新增对象/指针/Path/map及每键slice完整独立深副本，nil/空原义保持；含原carrier的inactive VLESS arm，不改变CreateOutbound原六类source范围或开放VLESS Copy。 |
 | Caller / actor | C11-F04 |
-| Calls | C13-F12 |
+| Calls | C13-F12;C14-F03;C15-F02;C16-F02;C16-F05;C16-F07 |
 | State / side effect | 只变换传入值/生成产物，不直接落DB或SSH；持久化由调用方领域负责。 |
 | Result / debug | xray.outbound.vless_invalid；缺/双认证来源、普通空/首尾空白id、内部level及原endpoint/encryption/gate失败零产物；只outbound_id/path/stable validation_code，不回显凭据。 |
 | Minimal verification | #2095 定向clone双向隔离、nil/明确空presence及普通/内部gate保持；完整production和PM独立下载证明状态只取 docs/pm/PM06/workers/xhttp-download-settings.md，冻结不冒验收。 普通四transport字段/id原值、level absent/null/0/max、缺/双来源及WS+REALITY零产物；内部旧数据/RAW+REALITY/UUID gate、validator-first与新增指针/TLS深副本。真实typed Save/同DB-key新Controller-browser/Compile和完整未改写官方Core上游marker/错id负控由integrating PM05独立亲验；要求及限制取 docs/pm/PM05/workers/vless-upstream-draft.md RAW完整nested mutable clone双向隔离、原nil/明确空值；provider及两表单保存重开完整Compile见#2093，不扩认证/协议/Copy支持。 #2093 PM不同预封input/full12字段literal、新DB-key正常生产20叶/6对象Save-新PID/profile-全Compile及真实type失败恢复、固定Core配置检查已独立通过；详见docs/pm/PM06/workers/raw-transport-fields.md#实际实现材料与-pm-独立验收。 |
@@ -4243,7 +4243,7 @@
 | Responsibility | 保原 kind/arm/mode 与稳定 Code/Path 排序；新增完整 XHTTP 字段的官方范围形状、Host header、placement/method、GET/packet-up、padding/session charset 和 header size 真实约束，不自创 tuning 上限或修复。 Hysteria 保原 version2/timeout0或2..600，新增 lower-case 比较 type、file 非空dir、proxy http/https URL+Host、string非0status100..999；非当前分支字段保持，不探测文件/网络或修复输入。side由renderer检查。 RAW Header存在须Type精确none/http；http request/response Headers value不得nil，空列表合法；none不验证被Core忽略的request/response，不增加HTTP语法/状态/路径业务校验。 |
 | Input | kind 与 transport.Config；XHTTP 精确字段/组合按 PM06 xhttp-inbound-fields 和 pinned Core 5ca6f4b 源码；Hysteria optional Masquerade 字段/side 前检查见 docs/pm/PM06/workers/hysteria-inbound-masquerade.md #2093 完整 typed RawSettings：AcceptProxyProtocol、Header.Type none/http、Request.Version/Method/Path/Headers、Response.Version/Status/Reason/Headers；Path有序string list，Headers为map[string][]string，optional指针保明确false/空串/[]/{}，absent/null typed省略。 合同 docs/pm/PM06/workers/raw-transport-fields.md |
 | Output | transport.ValidationReport{Valid,Findings{Code,Path}}；不改输入，不排序/trim/重写 authored range 或补默认；新 finding 使用 transport.hysteria_masquerade_* 与 config.hysteria.masquerade.<field>，不输出输入内容 RAW旧零值保持{}，不seed Core默认或改其他arm；本次presence/渲染边界见#2093。 |
-| Caller / actor | C14-F04;C14-F05;C14-F06;C14-F07;C14-F08 |
+| Caller / actor | C14-F04;C14-F05;C14-F06;C14-F07;C14-F08;C13-F06;C17-F03 |
 | Calls | — |
 | State / side effect | 只变换传入值/生成产物，不直接落DB或SSH；持久化由调用方领域负责。 |
 | Result / debug | XMUX 互斥仍由 C16-F07/F08 负责；不在 transport 验证中建立第二来源或自动删值。 RAW finding不回显输入，原稳定Code/Path排序；不trim/default/联清或探测网络。 |
@@ -4376,7 +4376,7 @@
 | Responsibility | 检查可用组合和客户端/服务端字段。 |
 | Input | 安全与组合 |
 | Output | ValidationReport |
-| Caller / actor | C15-F03;C15-F04 |
+| Caller / actor | C15-F03;C15-F04;C13-F06;C17-F03 |
 | Calls | — |
 | State / side effect | 只变换传入值/生成产物，不直接落DB或SSH；持久化由调用方领域负责。 |
 | Result / debug | 不自动降级为 none |
@@ -4506,7 +4506,7 @@
 | Responsibility | 检查 enum、范围和 HE 前置条件。 |
 | Input | Sockopt |
 | Output | ValidationReport |
-| Caller / actor | C16-F03 |
+| Caller / actor | C16-F03;C13-F06;C17-F03 |
 | Calls | — |
 | State / side effect | 只变换传入值/生成产物，不直接落DB或SSH；持久化由调用方领域负责。 |
 | Result / debug | Happy Eyeballs + AsIs 返回错误/提示 |
@@ -4554,7 +4554,7 @@
 | Responsibility | TCP/UDP mask 类型、QUIC 参数范围。 |
 | Input | FinalMask |
 | Output | ValidationReport |
-| Caller / actor | C16-F06 |
+| Caller / actor | C16-F06;C13-F06;C17-F03 |
 | Calls | — |
 | State / side effect | 只变换传入值/生成产物，不直接落DB或SSH；持久化由调用方领域负责。 |
 | Result / debug | 非 QUIC transport 也可按 Xray 能力允许部分 mask |
@@ -4586,7 +4586,7 @@
 | Responsibility | maxConcurrency/maxConnections 互斥。#1859 完整 XHTTP 复用原同级独立 XMUX 与本验证，行为不变。 |
 | Input | XMUX |
 | Output | ValidationReport |
-| Caller / actor | C16-F08 |
+| Caller / actor | C16-F08;C13-F06;C17-F03 |
 | Calls | — |
 | State / side effect | 只变换传入值/生成产物，不直接落DB或SSH；持久化由调用方领域负责。 |
 | Result / debug | 范围字符串原样保留 |
@@ -4681,11 +4681,11 @@
 |---|---|
 | Owner | PM06 / Xray Stream, Security & Compiler |
 | Kind / points | service / 4 |
-| Responsibility | #2095 原聚合消费/私有helper，只普通VLESS+父matching XHTTP且父非stream-one，下载显式endpoint/仅matching XHTTP；独立GET/父session复用/池与penetrate全对象覆盖按固定Core，保存wire不merge继承。下层mode原validator、仅实际TLS ALPN[h3]+brutal拒绝，不扩通用禁令；原calls保持、无递归或第二业务outbound。 逐出站编译；共享 XHTTP renderer 的完整产物与唯一 C16-F08 XMUX 合成，保其他协议/身份/maps/RawPatch；普通VLESS复用原四transport/security/advanced renderer并取显式id/level；内部保RAW+REALITY/UUID builder限制，缺/双来源或内部level typed失败且nil整体，无DB/认证生成/入口身份借用。 Hysteria入站Masquerade（含{}）在出站仍明确拒绝；直接C14-F08(SideOutbound)新输出Auth，仅现完整typed传递、不新增映射/side-filter/第二生成来源。 RAW直接调用唯一RenderRawSettings，不手写截断/默认或迁移rawSettings别名；原身份/maps/routing/gates保持。 |
+| Responsibility | #2095 原聚合消费/私有helper，只普通VLESS+父matching XHTTP且父非stream-one，下载显式endpoint/仅matching XHTTP；独立GET/父session复用/池与penetrate全对象覆盖按固定Core，保存wire不merge继承。下层mode原validator、仅实际TLS ALPN[h3]+brutal拒绝，不扩通用禁令；原边保持，#2095补充授权同步两caller共十条真实validator边；无递归或第二业务outbound。 逐出站编译；共享 XHTTP renderer 的完整产物与唯一 C16-F08 XMUX 合成，保其他协议/身份/maps/RawPatch；普通VLESS复用原四transport/security/advanced renderer并取显式id/level；内部保RAW+REALITY/UUID builder限制，缺/双来源或内部level typed失败且nil整体，无DB/认证生成/入口身份借用。 Hysteria入站Masquerade（含{}）在出站仍明确拒绝；直接C14-F08(SideOutbound)新输出Auth，仅现完整typed传递、不新增映射/side-filter/第二生成来源。 RAW直接调用唯一RenderRawSettings，不手写截断/默认或迁移rawSettings别名；原身份/maps/routing/gates保持。 |
 | Input | #2095 原typed VLESS可选一层download_settings，下载endpoint/XHTTP27/独立none-TLS-REALITY/可选Sockopt-FinalMask-XMUX，普通账号仍仅父settings；docs/pm/PM06/workers/xhttp-download-settings.md。 OutboundIR列表；完整typed Hysteria2 endpoint/transport/Auth/TLS/FinalMask沿原carrier传递，共享非nil Masquerade仍仅供入站；新增上游Auth合同 docs/pm/PM06/workers/outbound-hysteria-auth.md；普通VLESS同次typed ID/可选uint32 Level与内部ServiceUUID互斥来源，合同 docs/pm/PM05/workers/vless-upstream-draft.md #2093完整RAW typed十叶/可选对象/有序Path/多值Headers，原身份来源不变；docs/pm/PM06/workers/raw-transport-fields.md |
 | Output | #2095 唯一合成streamSettings.xhttpSettings.downloadSettings：显式address/port/network=splithttp/security/matching安全settings/XHTTP27；optional sockopt/finalmask及下载自己的xhttpSettings.xmux沿原叶renderer，absent省略，整体失败nil/no artifact。 []JSON；共享XHTTP完整settings+xmux保持，普通VLESS flat address/port/id/encryption、非空flow与显式level含0保持，absent/null level省略；内部settings.id仍仅ServiceUUID且无level。丰富出站表单沿PM16 current，独立DownloadSettings取#2095；完整Relay入口不由此声明。Hysteria2原settings version/address/port，streamSettings.hysteriaSettings仅SideOutbound非空Auth原值输出auth，缺省/空保旧两字段；非nil Masquerade保原错误及nil整体产物。 RAW直接保完整C14-F04 typed产物，network=tcp及streamSettings.tcpSettings沿旧wire；空{}兼容。 |
 | Caller / actor | C17-F01 |
-| Calls | C14-F04;C14-F05;C14-F06;C14-F07;C14-F08;C15-F03;C15-F04;C15-F08;C16-F03;C16-F06;C16-F08;C16-F09 |
+| Calls | C14-F04;C14-F05;C14-F06;C14-F07;C14-F08;C15-F03;C15-F04;C15-F08;C16-F03;C16-F06;C16-F08;C16-F09;C14-F03;C15-F02;C16-F02;C16-F05;C16-F07 |
 | State / side effect | 只变换传入值/生成产物，不直接落DB或SSH；持久化由调用方领域负责。 |
 | Result / debug | 原typed编译错误保outbound_id/validation_code及明确download_settings子路径；聚合或叶失败整体nil，即使前面已有成功对象。不回显账号；下载未配置不变。 保证唯一 tag |
 | Minimal verification | #2095 聚合/叶错误明确下载路径/先成功后失败整体nil、presence/不alias；正常原Save/同DB-key新PID-browser/完整12字段oracle、真实下载marker-只阻断下载新session失败-恢复及全库保全由PM独立验收，当前状态取 docs/pm/PM06/workers/xhttp-download-settings.md。 共享 typed XHTTP 完整字段/presence+唯一 XMUX 与必要失败零产物；原内部VLESS RAW+REALITY/UUID限制与其他协议保持；普通id原值/level absent-0-max/缺双来源与内部level零整体产物，以及原四transport编译输出。 Hysteria共享类型未配置兼容、配置非nil Masquerade的side finding/保cause/先成功后失败仍nil整体产物。 上游Auth/endpoint/timeout真实typed Save/同库重开/Compile、入站auth不输出及身份保持；新增四控件生产链和完整未改写Compiled.JSON官方Core marker/错Auth负控由integrating PM06亲验，要求/限制取 docs/pm/PM06/workers/outbound-hysteria-auth.md。 普通VLESS正常JSON Save/同DB-key新Controller-browser/Compile→完整未改写Compiled.JSON官方Core上游marker/错id负控由integrating PM05亲验，取 docs/pm/PM05/workers/vless-upstream-draft.md RAW双正常表单→typed Save/同DB-key新PID-profile→Frozen/BuildNodeIR→完整12字段Compile与Core配置消费，真实错误无partial/明确恢复和完整状态保全见#2093；不冒网络或applied。 #2093 PM不同预封input/full12字段literal、新DB-key正常生产20叶/6对象Save-新PID/profile-全Compile及真实type失败恢复、固定Core配置检查已独立通过；详见docs/pm/PM06/workers/raw-transport-fields.md#实际实现材料与-pm-独立验收。 |

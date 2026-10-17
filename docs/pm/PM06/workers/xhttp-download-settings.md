@@ -4,11 +4,11 @@
 
 任务 [#2095](https://github.com/wcyws/xui/issues/2095)，领域 [#298](https://github.com/wcyws/xui/issues/298)、Web [#5](https://github.com/wcyws/xui/issues/5)。唯一 integrating PM06-2095 直属 SUPERVISOR；PM 创建、管理和验收唯一正式 Worker，无辅助 agent。管理员在正常 Xray 工作区给已有普通 VLESS/XHTTP 配置、编辑或明确移除一层独立下载连接，原 Submit → Save → 同 DB/key 新 Controller/browser 全实际控件回读 → 完整 Compile → 固定官方 Core 真实独立下载正负控闭环。
 
-本版本冻结行为和随交要求，**尚未实现、亲验或交付**。PM assigned `/work/xui/.worktrees/pm06-xhttp-download-2095`，唯一 branch `codex/pm06-xhttp-download-2095`，起点 `094ec275afd986b734c3cbcab64f4d922c26b294`。原指派 v1 `/work/xui/.local/supervisor-xhttp-download-20261017/assignment.md`，sha256 `167eb13a4d88715fc269bb9f42d664b0a66381ea550b10d7e6709ac2ad5d3eb7`；同目录 issue-body/cycle 是完整授权，user-direction 是用户原文。首次原生自核及后续证据取 assigned `.local/xhttp-download-settings/pm/` 与原 Issue/消息箱。
+行为合同保持 v1.1；实现与 PM 独立正常表单、全 authored 保存重开、完整 Compile、TLS 独立下载正负控已通过，保存后空对象的明确 Use 恢复也已在同 DB/key 新进程和新 profile 通过。当前待最终文档/唯一 PR 合并及 Worker 验收、归档、材料保全和干净树回收，**尚未交付收口**。PM assigned `/work/xui/.worktrees/pm06-xhttp-download-2095`，唯一 branch `codex/pm06-xhttp-download-2095`，起点 `094ec275afd986b734c3cbcab64f4d922c26b294`。原指派 v1 `/work/xui/.local/supervisor-xhttp-download-20261017/assignment.md`，sha256 `167eb13a4d88715fc269bb9f42d664b0a66381ea550b10d7e6709ac2ad5d3eb7`；同目录 issue-body/cycle 是完整授权，user-direction 是用户原文。首次原生自核及后续证据取 assigned `.local/xhttp-download-settings/pm/` 与原 Issue/消息箱。
 
 v1.1 只澄清固定 Core 日志夹具前提及面板 schema 的实际路径，产品行为/allowlist/原派工不变。固定 Core 默认 warning，而必需下载 endpoint 日志为 info；允许基线准备时由原 RawPatch 保存 `{ "log": { "loglevel": "info" } }`，全部 Save/Compile/正负控保持该原输入。RawPatch 不构造/修改下载字段，不新增产品路径或改写 Compiled.JSON；PM oracle 的这项元数据修订保原封存和原因记录，不从运行结果反推预期。
 
-适用 spec：[PRODUCT](../../../core/PRODUCT.md) 的 P0、身份、保存应用、Core 扩展及硬边界；[CONFIG_FIELDS](../../../core/CONFIG_FIELDS.md) C14.1/C15/C16 与 VLESS 出站；[ARCHITECTURE](../../../core/ARCHITECTURE.md) 唯一生成链；catalog C13-F01/F06、C17-F03、C29-F06/F07，直接复用 C14-F05、C15-F03/F04、C16-F03/F06/F08。Function ID/owner/points/calls 保持。共用规则仅取 [DELIVERY](../../../core/DELIVERY.md)，启动、通信、收口按 [Role workflow](../../../core/CODEX_ROLE_WORKFLOW.md)。
+适用 spec：[PRODUCT](../../../core/PRODUCT.md) 的 P0、身份、保存应用、Core 扩展及硬边界；[CONFIG_FIELDS](../../../core/CONFIG_FIELDS.md) C14.1/C15/C16 与 VLESS 出站；[ARCHITECTURE](../../../core/ARCHITECTURE.md) 唯一生成链；catalog C13-F01/F06、C17-F03、C29-F06/F07，直接复用 C14-F05、C15-F03/F04、C16-F03/F06/F08。Function ID/owner/points及原边保持；按[#2095 补充授权 v1](https://github.com/wcyws/xui/issues/2095#issuecomment-6235711452)同步 C13-F06/C17-F03 → C14-F03/C15-F02/C16-F02/C16-F05/C16-F07 的十条真实 validator 边。共用规则仅取 [DELIVERY](../../../core/DELIVERY.md)，启动、通信、收口按 [Role workflow](../../../core/CODEX_ROLE_WORKFLOW.md)。
 
 ## Typed 与唯一编译链
 
@@ -84,7 +84,7 @@ Worker 单写自己树 `.local/xhttp-download-settings/` 的最小参数化生�
 
 ## PM 文档、通信与退出边界
 
-PM 同 PR 更新 assignment docs_existing/docs_new 精确名单：PM06 本能力/PLAN/Reference/C17-F03，PM05 carrier/clone，PM16 下载表单与原组件，PM17 typed Save/Frozen 事实，CONFIG_FIELDS C14.1、ARCHITECTURE 单链、STATUS 当前本能力；原位修正失效 current，不删除其他有效合同。catalog 源/镜像仅 C13-F01/F06 的 input/output/responsibility/test/paths，C17-F03 的同组加 debug_event/active_worker_task，C29-F06/F07 的同组加 debug_event/state_contract/active_worker_task；manifest 仅上述两个固定源本题路径/引用。新 helper 不立 Function，新实际 edge先报告 caller/callee/path。用户原文逐字归档 `docs/archive/2026-10-17_USER_AUTOMATIC_TAKEOVER.md` 并唯一索引。
+PM 同 PR 更新 assignment docs_existing/docs_new 精确名单：PM06 本能力/PLAN/Reference/C17-F03，PM05 carrier/clone，PM16 下载表单与原组件，PM17 typed Save/Frozen 事实，CONFIG_FIELDS C14.1、ARCHITECTURE 单链、STATUS 当前本能力；原位修正失效 current，不删除其他有效合同。catalog 源/镜像仅 C13-F01/F06 的 input/output/responsibility/test/paths，C17-F03 的同组加 debug_event/active_worker_task，C29-F06/F07 的同组加 debug_event/state_contract/active_worker_task；manifest 仅上述两个固定源本题路径/引用。新 helper 不立 Function，新实际 edge先报告 caller/callee/path。消息1672已定向报告；原任务补充授权 v1 额外只允许两 caller 的 calls、五 callee 的 called_by_or_actor及对应镜像字段，同轮给 `docs/catalog/active_call_edges.csv` 追加上述十行，保原成员/边和其他 cells，owner 按 PM05/PM06 原登记推导。补充正文 SHA256 `51061cc1f5503aa93fb360239cde8af6047b607d20a3618de1514636f85f1f83`；原 assignment v1 保留。用户原文逐字归档 `docs/archive/2026-10-17_USER_AUTOMATIC_TAKEOVER.md` 并唯一索引。
 
 消息箱 `/work/xui/tools/role-mailbox/role-mailbox --db /work/xui/.local/role-mailbox/state.sqlite3`；Worker parent PM06-2095，PM parent SUPERVISOR。首次真实来源/非空 turn/model-effort/never-full/自有环境/cwd/HEAD/持久列表自核后写自己的 startup 并 status。首次 Worker 启动由 PM 核 actual turn/config/list 后登记回执。冻结和能力集成 checkpoint 发布精确版本给 Supervisor，取得/集成回执沿原链；检查点不审批，无真实 gating 继续。普通 status 静默，完整目标才 delivered。只等下级且无独立工作按 DELIVERY 自然结束 turn/事件接续，不造 noop/假状态。
 
