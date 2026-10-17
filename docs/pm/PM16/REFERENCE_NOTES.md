@@ -1,5 +1,11 @@
 # PM16 表单 Reference
 
+## 普通 VLESS 上游 WS/gRPC 十三字段 #2085
+
+PM16-2085 本人核只读共享 checkout clean，实读 3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e` 的 `frontend/src/pages/xray/outbounds/transport/{ws,grpc}.tsx`、`OutboundFormModal.tsx` onOk→`formValuesToWirePayload` 与 `frontend/src/lib/xray/outbound-form-adapter.ts` 真实 stream emission。采用显式字段分组和 Headers 行；不采用 trim/default、整 wire 重建或 legacy Host 迁移。其 gRPC 三字段不能缩减 XUI provider 的八字段。
+
+实读 Xray-core `5ca6f4b7d4dc20a881d4330e498892697627ec0c` `infra/conf/transport_method.go:578–660` 完整 WS/GRPC Config/Build 及 `transport/internet/websocket/{dialer,hub,connection}.go` 方向：AcceptProxyProtocol 仅保存/输出，不声称出站客户端消费；Headers.Host 解释由原 Core 完成，不原地迁移/清 Draft；gRPC signed 负 timeout/window 保存原值，仅原 renderer 按现规则归零。XUI 真实 typed carrier/C14-F06/F07、VLESS builder/C17-F03、Patch/Save/Frozen 及原页面接线已核。最薄复用现入站字段定义/控件和普通来源 reader，保持入站提示及原六字段/内部九字段行为，不造通用 editor 或新 validator。完整范围、PM 独立预选 Iris 双目标/完整 literal oracle 与可运行材料只在[本题合同](workers/outbound-vless-ws-grpc-form.md)；未改 backend/Core 网络结论按 #2081 固定版本复用，不改共享 Reference 或旧证据。
+
 ## 普通 VLESS 上游六连接字段 #2083
 
 PM16-2083 本人实读固定3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e` 的 `frontend/src/pages/xray/outbounds/protocols/vless.tsx` 和 `frontend/src/lib/xray/outbound-form-adapter.ts` 的 vlessFromWire/vlessToWire。其普通上游id/连接协议分组适用于本题；默认443/none、vnext迁移、reverse/testpre/testseed和整wire重建不采用。固定Xray-core `5ca6f4b7d4dc20a881d4330e498892697627ec0c` `infra/conf/vless.go` 的flat account/uint32 level仅作为字段事实；实际Core网络消费证明按未改backend/Core的#2081版本复用。

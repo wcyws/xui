@@ -1,8 +1,8 @@
 # PM16 当前 Web 接入计划
 
-## 当前普通 VLESS 上游六字段 #2083
+## 当前普通 VLESS 上游 WS/gRPC 十三字段 #2085
 
-本周期只交[已有普通上游六连接字段表单](workers/outbound-vless-upstream-form.md)，接续已交#2081 typed保存/生成链。六字段/原失效接线和唯一Worker不同gRPC+TLS/level0生产材料已交付；PM本人独立审完整spec/diff/materials，以派工前Lotus WS+TLS/max/new DB-key/oracle亲跑原Submit/Save、新Controller/browser六实际控件、完整Compile、原Unset认证失败/同表单恢复与全schema-table保全通过。Worker正式交付和README模块前提已独立审，必要原件/source一次保全，同PR领域/current/catalog齐备；PM完成exact-head review/merge、业务验收/精确原生归档和Git必要资源，精确事实取本题Issue/合同。checkpoint纠偏无gate，整个目标收口才delivered，本周期结束用户手动交接，PM不创建Supervisor。无VM/Core网络重验、backend/schema/依赖改动、业务删除或完整Relay/transport-security扩张。
+[已有普通 WS/gRPC 出站十三字段表单](workers/outbound-vless-ws-grpc-form.md#pm-独立审查与生产亲验)已接通并经 PM 独立 sealed Iris 双目标/新 DB-key/完整 literal oracle 亲验：十三控件原 Submit/Save、同库新 Controller/browser 全控件回读、完整 Compile、原 encryption 失败与显式恢复，以及 22 表/schema/非零独立状态保全通过。复用#2081 provider/#2083六连接、原editGroup/formsEditKey/两REALITY guard，产品与必要领域/current/catalog同唯一PR；精确review/merge、Worker验收/自然终态/归档和必要资源结果取#2085/原消息箱，PM全目标完成才delivered。旧#2083手动周期已完成，本轮按current自然接续；无VM/旧Core网络矩阵重验、backend/schema/依赖改动或业务删除。TLS/REALITY编辑、RAW/XHTTP/DownloadSettings与完整Relay/Copy仍后继。
 
 ## Task 当前已接与 System 内核操作边界
 
