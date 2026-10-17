@@ -64,6 +64,10 @@ func cloneInboundRawMessage(value *json.RawMessage) *json.RawMessage {
 }
 
 func cloneInboundXHTTPTransport(config transport.Config) transport.Config {
+	if config.Raw != nil {
+		settings := transport.CloneRawSettings(*config.Raw)
+		config.Raw = &settings
+	}
 	if config.XHTTP != nil {
 		settings := transport.CloneXHTTPSettings(*config.XHTTP)
 		config.XHTTP = &settings

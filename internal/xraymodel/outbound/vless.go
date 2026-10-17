@@ -190,7 +190,7 @@ func cloneVLESSConfig(config VLESSConfig) VLESSConfig {
 func cloneVLESSTransport(config transport.Config) transport.Config {
 	cloned := config
 	if config.Raw != nil {
-		raw := *config.Raw
+		raw := transport.CloneRawSettings(*config.Raw)
 		cloned.Raw = &raw
 	}
 	if config.XHTTP != nil {

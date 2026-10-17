@@ -15,6 +15,8 @@
 
 ## 用户原始表达
 
+- [2026-10-17 完整 RAW 周期前的原主线同任务继任原文](2026-10-17_USER_RAW_FIELDS_SUCCESSOR.md)：逐字保全本周期来源；沿原持续授权、原 thread/配置和唯一接续，已验 #2091 按版本复用，业务完成与归档尾项分开。
+
 - [2026-10-17 普通 VLESS XHTTP 周期前的原主线同任务继任原文](2026-10-17_USER_VLESS_XHTTP_SUCCESSOR.md)：逐字保全本周期来源，保留原 thread/配置及持续授权；旧 REALITY 能力按版本复用，接续与归档分开，新任规划下一自然周期。
 - [2026-10-17 普通 VLESS REALITY 周期前的原主线同任务继任原文](2026-10-17_USER_VLESS_REALITY_SUCCESSOR.md)：保留持续授权、同 thread/配置与原接续结果；旧 TLS 能力按版本复用，归档尾项独立处理，新任规划下一自然周期。
 - [2026-10-17 普通 VLESS TLS 周期前的原主线同任务继任原文](2026-10-17_USER_VLESS_TLS_SUCCESSOR.md)：保留原 thread/配置与持续授权，沿 current 核接续、规划自然周期；旧能力不重做，前任归档独立处理。

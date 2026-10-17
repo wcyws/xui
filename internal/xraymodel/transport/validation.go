@@ -83,6 +83,10 @@ func ValidateTransport(kind Kind, config Config) ValidationReport {
 	}
 
 	switch kind {
+	case KindRaw:
+		if config.Raw != nil {
+			validateRawFields(*config.Raw, findings)
+		}
 	case KindXHTTP:
 		if config.XHTTP != nil {
 			validateXHTTPFields(*config.XHTTP, findings)
