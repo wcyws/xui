@@ -1,12 +1,12 @@
 # XUI 当前状态
 
-当前文档核对：2026-10-11；#2081 相关范围复核：2026-10-17。产品事实以各能力原任务为准，静态导出共享来源/限制见[#1978](../pm/PM15/workers/static-links.md)，VLESS WS/gRPC/XHTTP 能力见[#1980](../pm/PM15/workers/vless-transport-links.md)，整体订阅文件见[#1982](../pm/PM15/workers/subscription-file-import.md)，单连接native文件及PM独立新p2原Blob/Core两marker证明见[#1984](../pm/PM15/workers/xray-client-json.md)。本文保存当前能力、缺口/owner 与保全入口；Git/GitHub/Role 使用前 fresh 查询。精确字段、调用与验证前提取原任务，职责只取 [DELIVERY](DELIVERY.md)。
+当前文档核对：2026-10-11；#2081/#2083 相关范围复核：2026-10-17。产品事实以各能力原任务为准，静态导出共享来源/限制见[#1978](../pm/PM15/workers/static-links.md)，VLESS WS/gRPC/XHTTP 能力见[#1980](../pm/PM15/workers/vless-transport-links.md)，整体订阅文件见[#1982](../pm/PM15/workers/subscription-file-import.md)，单连接native文件及PM独立新p2原Blob/Core两marker证明见[#1984](../pm/PM15/workers/xray-client-json.md)。本文保存当前能力、缺口/owner 与保全入口；Git/GitHub/Role 使用前 fresh 查询。精确字段、调用与验证前提取原任务，职责只取 [DELIVERY](DELIVERY.md)。
 
 ## 当前协调与工作方式
 
 持续授权与本轮限制按 [USER_REQUIREMENTS](../user/USER_REQUIREMENTS.md#当前接管与文档维护)执行。实际能力指派、接续和暂停/恢复只取 [Supervisor tracking #1403](https://github.com/wcyws/xui/issues/1403)及消息箱当前事实；历史 #1978 手动暂停不约束新任务，文档合并也不解除显式暂停。
 
-按 [2026-10-17 用户完整接管原文](../archive/2026-10-17_USER_CAPI_TAKEOVER.md)，用户已手动创建原 #1403 唯一 capi Supervisor 同任务继任并完成本轮手动边界，接下来自动；当前新产品链使用 capi 自有环境，不复制旧认证。当前自然周期为 [#2081 普通 VLESS 上游](../pm/PM05/workers/vless-upstream-draft.md)：唯一 integrating PM05 已审唯一正式 Worker 的完整实现/材料，并独立亲验正常 production embedded SPA、新 DB-key 原 JSON Save/同库新 Controller-browser/完整 Compile、未改写 Compiled.JSON 官方 Core gRPC+TLS/max level marker 与仅错 id 新连接负控，结果通过。合同与不同输入/oracle/新 DB-key 在派工前冻结，Worker 独立 WS+TLS/level0 材料亦通过；同 PR current/catalog、产品合并及子链/必要资源终态取原 Issue。普通上游、GlobalClient 入口、内部 ServiceUUID 分开，内部 RAW+REALITY/UUID gate 与原显式 Push 保持；Reviewer 已验收的来源比较按版本复用，丰富表单/完整 Relay 等剩余项不追加。本周期只有该结果，完成后 PM delivered/natural final，不创建 Supervisor；原 #2079、#2075、#2077 及其有效成果按各原任务复用，通用交付规则保持。
+按[最新本周期原文](../archive/2026-10-17_USER_SUPERVISOR_CYCLE_HANDOFF.md)，用户明确“继续下一周期，结束后手动交接”。当前自然周期为[#2083已有普通VLESS上游六字段表单](../pm/PM16/workers/outbound-vless-upstream-form.md)：唯一integrating PM16负责现六实际控件→原Submit/Save→同DB-key新Controller/browser回读→原完整Compile，独立审spec/diff/随交材料并亲跑、同PR领域/current/catalog、产品合并和Worker/必要资源收口；全部结果完成后PM delivered/natural final，Supervisor核PM及Git/资源尾项后给用户手动接续，不创建下一Supervisor或追加别题。原[接管完成后自动原文](../archive/2026-10-17_USER_CAPI_TAKEOVER.md)保留，该轮安排已被本最新边界接续；capi自有环境/认证与current通用规则保持。#2081普通id/level typed保存/完整生成链与官方Core网络证明已交，按未改backend/Core版本复用，不重验旧矩阵。原内部service_uuid/九字段/RAW+REALITY gates、入口身份Binding/独立A-B历史及完整stream保持；本片不占VM，不扩transport-security/DownloadSettings/完整Relay。已accepted比较与#2079/#2075/#2077按各原任务复用。
 
 已交能力及证明边界见下表，精确验收、Role/Git 与资源终态取各原任务。文档工作持续按 [DELIVERY](DELIVERY.md#文档与完成责任)完成，不能用已合并记录代替实际核对。
 
@@ -30,7 +30,7 @@
 
 ### 配置工作区已经接通的编辑范围
 
-表单共用当前 local typed 文本，经原 Save、同库重开及原 Compile；Compile 不证明全部 Core 取值或网络效果。字段完整合同、输入/断言、控件及数据库验证次数、隔离环境和 Role/Git 收口证据只在下列原任务保存，避免在 current 重复验收流水。入站身份来自独立 Client/Binding；下表既有 VLESS 连接/FinalMask 表单仍适用内部 service_uuid/RAW+REALITY 范围。[#2081 普通上游](../pm/PM05/workers/vless-upstream-draft.md)已通过现 JSON id/level 保存/重开/编译及完整官方 Core 的 PM 独立亲验；JSON 能力与下表既有表单范围分别按各原任务使用。
+表单共用当前 local typed 文本，经原 Save、同库重开及原 Compile；Compile 不证明全部 Core 取值或网络效果。字段完整合同、输入/断言、控件及数据库验证次数、隔离环境和 Role/Git 收口证据只在下列原任务保存，避免在 current 重复验收流水。入站身份来自独立Client/Binding。原VLESS九字段/FinalMask仍保内部service_uuid与RAW+REALITY范围；[#2081普通上游](../pm/PM05/workers/vless-upstream-draft.md)已交JSON id/level与完整官方Core消费证明，当前[#2083六字段表单](../pm/PM16/workers/outbound-vless-upstream-form.md)接续其原保存/生成链，四carrier参数保持。各入口及完整剩余边界按各任务使用。
 
 | 已交能力 | 仍适用的边界 | 原任务与负责领域 |
 |---|---|---|

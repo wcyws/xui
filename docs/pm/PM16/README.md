@@ -4,7 +4,7 @@
 
 唯一 integrating `PM16-2083` 直属稳定 `SUPERVISOR`，任务 [#2083](https://github.com/wcyws/xui/issues/2083)、领域 [#5](https://github.com/wcyws/xui/issues/5)，[本周期](https://github.com/wcyws/xui/issues/1403#issuecomment-6228157754)结束后用户手动交接。完整能力、精确路径、Worker随交材料和PM派工前不同Lotus WS+TLS/max-level输入/oracle只在[冻结合同](workers/outbound-vless-upstream-form.md)。目标为已有普通上游六实际字段→原Submit/Save→同DB-key新Controller/browser六控件回读→原完整Compile；保内部service_uuid、原九字段/gate、入口身份Binding/独立A-B与历史。复用已交#2081未改后端/Core网络证据，无VM、辅助agent、业务删除或transport/security编辑扩张。
 
-PM首核已确认capi自有环境/认证/sudo，正式持久thread/非空turn与native列表、实际Sol/max及never/full，assigned唯一branch clean且HEAD为原基线。正在提交冻结合同后分配唯一新Sol/high正式Worker的detached树；没有提前验收/合并。实际启动回执、输入hash、独立验收与生命周期/资源终态沿本题Issue/消息箱及assigned `.local/vless-upstream-form/`，PM自身树保留给Supervisor收口。
+PM首核已确认capi自有环境/认证/sudo，正式持久thread/非空turn与native列表、实际Sol/max及never/full，assigned唯一branch clean且HEAD为原基线。完整合同已提交 `d4a5f0b2a998f1858f2c0cca8bec30ee615d7ddc`，唯一新正式 `WORKER-PM16-2083` 已在同commit detached树启动，actual Sol/high/never-full与持久列表已核；Worker已status回报实际环境、完整合同与边界理解，继续真实源码阅读和实现。PM独立验收/合并尚未完成。实际启动回执、输入hash、独立验收与生命周期/资源终态沿本题Issue/消息箱及assigned `.local/vless-upstream-form/`，PM自身树保留给Supervisor收口。
 
 ## 已交 Dashboard 跨 Node 最近已保存在线身份去重 #2079
 
@@ -418,7 +418,7 @@ Web开发、API边界与生产构建见 [WEB.md](WEB.md)。
 - UI明确区分中心保存、未应用变更、Push阶段、实际运行结果与失败/恢复结果；节点页只有一套运行配置，不显示A/B Slot管理。
 - 节点A独立额度与跨节点用户B额度分开显示；呈现数据时间、离线/待补账/限制同步结果，不声称离线时实时全局硬限额。字段消费后端真实合同，不在前端计算第二套账本。 #2050 当前/最近 B fixed 计划、中心提交、那次 F12 与未记录收据在独立 ClientCyclePanel 分列；GET/Refresh不触发周期或同步，历史结果不证明当前执行。
 - 配置保存不等于生效，Task接受不等于成功；只消费真实REST DTO，未实现能力继续unavailable，禁止production mock。
-- [普通 VLESS 上游 #2081](../PM05/workers/vless-upstream-draft.md)消费现 C29-F04 四组 JSON 工作区的显式 `vless.id`/可选 uint32 `level`，沿原 Save、同 DB/key 新 Controller/browser 回读与 Compile；typed DTO 与后端同源，不增加表单或 HTTP。上游认证独立于 GlobalClient 入口与内部 ServiceUUID；原内部 RAW+REALITY/UUID gate、既有 VLESS 连接表单与 Copy 范围保持。integrating PM05 已独立正常 production embedded SPA 亲验该 JSON 链及完整未改写官方 Core gRPC+TLS/max level marker/错 id 负控，Worker 独立 WS+TLS/level0 证据见同题。产品合并归 PM05；丰富普通 VLESS 表单、DownloadSettings、VLESS/Relay Copy 仍归原 owner 后继。
+- [普通 VLESS 上游 #2081](../PM05/workers/vless-upstream-draft.md)已通过 C29-F04 四组 JSON 的显式 `vless.id`/可选 uint32 `level` 原 Save、同 DB/key 新 Controller/browser 回读与 Compile；typed DTO 与后端同源。integrating PM05 的完整未改写官方 Core gRPC+TLS/max level marker/错 id 负控及 Worker WS+TLS/level0 网络证明按未改 backend/Core 版本复用。当前 [#2083 六字段表单](workers/outbound-vless-upstream-form.md)将已有普通 RAW/XHTTP/WS/gRPC 上游 address/port/id/encryption/flow/level 接回相同 local/Save/重开/Compile链；id absent/null/空仍能明确恢复，非空内部 service_uuid/双来源不可转换。原内部九字段/gate、所有其他 arm和入口 Client/Binding/A-B历史保持；TLS/REALITY/XHTTP DownloadSettings、transport/security切换、VLESS/Relay Copy及完整Relay仍原owner后继，无新HTTP/身份来源。
 
 ## 当前状态
 

@@ -1,5 +1,7 @@
 # 已有 VLESS RAW+REALITY 出站连接九字段表单
 
+本页记录原RAW+REALITY九字段及内部service_uuid保全的交付事实与仍适用行为；普通上游id/level及四carrier六字段入口由[#2083独立合同](outbound-vless-upstream-form.md)接续。该新入口不改变本页旧验收、内部凭据或RAW+REALITY/UUID gates。历史root环境/全树打包/Role操作不是新任务指令，当前执行只取新任务及DELIVERY。
+
 ## 目标与指派 v1
 
 唯一任务 [#1936](https://github.com/wcyws/xui/issues/1936)，tracking [#5](https://github.com/wcyws/xui/issues/5)，integrating `PM16-1936` 直属稳定 `SUPERVISOR`；永久 PM05/PM06/PM16 ownership 不变。一个结果包含九字段同源表单、原 Save、同 DB/key 新 Controller/新浏览器实际控件回读、原 Compile，以及产品/必要文档/唯一 Worker/Git/完整资源收口。没有获准未完成债。
