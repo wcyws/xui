@@ -1,5 +1,11 @@
 # PM16 表单 Reference
 
+## 普通 VLESS 上游客户端 TLS 十三字段 #2087
+
+PM16-2087 本人实核固定 Xray-core `5ca6f4b7d4dc20a881d4330e498892697627ec0c`，完整读 `infra/conf/transport_security.go` TLSConfig/Build：十三客户端保存字段沿原解释，共同/客户端键由 XUI 原 SideOutbound renderer 输出；allowInsecure true 是 removed-feature 错误，false 省略旧 wire。pin 是 Core 解释的 hex SHA256 原 string（可逗号多 pin），不在 Web 仿造校验或代填 pin/name；Core 的字符串规范化不移到 local 编辑。
+
+实际读固定 3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e` 的 `frontend/src/pages/xray/outbounds/security/{tls,reality}.tsx`：采用明确 SNI/uTLS/ALPN/ECH/pin/name 客户端控件与普通分组；不采用默认 chrome/none、别名或错误 Base64 pin 提示。REALITY 五客户端字段已有旧 RAW+REALITY 入口，本片不重做。XUI 现 HY2 TLS 三组/十三字段定义、XHTTPField 逐行 string[] 与普通 VLESS 来源 reader 可薄复用，保 HY2/内部/六字段/WS-gRPC 原行为；不新增通用框架或 backend。完整 contract/provider/材料及 PM 独立正常生产亲验结果见[唯一任务](workers/outbound-vless-tls-form.md#pm-独立审查与生产亲验)；#2081 和同 renderer #1922 未改的网络证明按版本复用，不追加 VM/Core/Push 或所有 TLS 参数运行矩阵。
+
 ## 普通 VLESS 上游 WS/gRPC 十三字段 #2085
 
 PM16-2085 本人核只读共享 checkout clean，实读 3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e` 的 `frontend/src/pages/xray/outbounds/transport/{ws,grpc}.tsx`、`OutboundFormModal.tsx` onOk→`formValuesToWirePayload` 与 `frontend/src/lib/xray/outbound-form-adapter.ts` 真实 stream emission。采用显式字段分组和 Headers 行；不采用 trim/default、整 wire 重建或 legacy Host 迁移。其 gRPC 三字段不能缩减 XUI provider 的八字段。
