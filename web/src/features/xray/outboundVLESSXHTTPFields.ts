@@ -10,7 +10,7 @@ const outboundHints: Record<string, string> = {
   UplinkChunkSize: 'Client uplink chunking.',
   NoGRPCHeader: 'Client request header control, independent of the server SSE response header.',
   NoSSEHeader: 'Server SSE response header control; saved/output here, not consumed by the outbound client.',
-  ScMaxEachPostBytes: 'Server packet upload size; saved/output here, not consumed by the outbound client.',
+  ScMaxEachPostBytes: 'Client upload chunk size and server packet upload size limit.',
   ScMinPostsIntervalMs: 'Client upload interval.',
   ScMaxBufferedPosts: 'Server upload queue; saved/output here, not consumed by the outbound client.',
   ScStreamUpServerSecs: 'Server stream-up response timing; saved/output here, not consumed by the outbound client.',

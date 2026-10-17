@@ -179,6 +179,7 @@ try {
   }
   await update({ outboundsText: input }); await open();
   assert.doesNotMatch(markup(), /on this inbound|Inbound SSE/);
+  assert.match(markup(), /Client upload chunk size and server packet upload size limit/);
   await change('Headers action', 'set'); await click('Add header'); await click('Add header');
   await change('Headers key 1', 'Repeated'); await change('Headers value 1', 'first');
   await change('Headers key 2', 'Repeated'); await change('Headers value 2', 'last');
