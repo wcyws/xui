@@ -13,8 +13,8 @@ try {
   const { OutboundVLESSTLSEditor } = await vite.ssrLoadModule('/src/features/xray/OutboundVLESSTLSEditor.tsx');
   const input = `[
     {"id":" opaque/hy2 ? ","tag":"kept","protocol":"vless","send_through":null,"dependency_outbound_id":"kept",
-     "vless":{"address":"old.example","port":443,"transport":{"Kind":"grpc","GRPC":{"ServiceName":"kept","IdleTimeout":1.20e+30}},
-      "security":{"Kind":"tls","TLS":{"ServerName":null,"ALPN":["", "h3", "h3"],"MinVersion":"","MaxVersion":"1.3","CipherSuites":null,"AllowInsecure":false,"Fingerprint":"","DisableSystemRoot":false,"EnableSessionResumption":null,"CurvePreferences":[],"PinnedPeerCertSHA256":"old-pin","VerifyPeerCertByName":null,"ECHConfigList":"old-ech","RejectUnknownSNI":true,"ECHServerKeys":17,"Certificates":"unrelated-bad-shape","unknown":{"big":9007199254740993123,"decimal":2.370}}},"final_mask":{"kept":0}},"mux":{"enabled":false}},
+     "vless":{"address":"old.example","port":443,"transport":{"Kind":"grpc","GRPC":{"ServiceName":"kept","IdleTimeout":1.20e+30},"Raw":{"keep":false},"XHTTP":{"extra":{"big":9007199254740993123}},"WS":{"Headers":{"Host":"untouched"}}},
+      "security":{"Kind":"tls","Reality":{"PublicKey":"untouched-reality"},"TLS":{"ServerName":null,"ALPN":["", "h3", "h3"],"MinVersion":"","MaxVersion":"1.3","CipherSuites":null,"AllowInsecure":false,"Fingerprint":"","DisableSystemRoot":false,"EnableSessionResumption":null,"CurvePreferences":[],"PinnedPeerCertSHA256":"old-pin","VerifyPeerCertByName":null,"ECHConfigList":"old-ech","RejectUnknownSNI":true,"ECHServerKeys":17,"Certificates":"unrelated-bad-shape","unknown":{"big":9007199254740993123,"decimal":2.370}}},"final_mask":{"kept":0}},"mux":{"enabled":false},"hysteria2":{"opaque":null},"wireguard":{"opaque":0},"socks":{"opaque":false},"http":{"opaque":[]},"freedom":{"opaque":{}},"blackhole":{"opaque":""}},
     {"id":"empty","tag":"empty","protocol":"vless","vless":{"transport":{"Kind":"raw","Raw":{}},"security":{"Kind":"tls","TLS":{}}}},
     {"id":"other","tag":"other","protocol":"freedom","freedom":{"user_level":0}}
   ]`;
@@ -48,6 +48,7 @@ try {
   await open();
   for(const [name,value] of Object.entries(values))await set(name,value);
   await change('ServerName action','keep');await change('ServerName action','set');assert.equal(control('ServerName value').props.value,values.ServerName);
+  for(const name of ['ALPN','CurvePreferences']) {await change(`${name} action`,'keep');await change(`${name} action`,'set');assert.deepEqual(values[name].map((_,i)=>control(`${name} row ${i+1}`).props.value),values[name]);}
   await click('Submit VLESS TLS to local Draft');
   const expected=parse(input);Object.assign(expected[0].vless.security.TLS,values);
   assert.deepEqual(parse(submissions.at(-1)),expected);
