@@ -1,6 +1,12 @@
 # PM16 — Web Application & Operations UI
 
-## 当前能力：普通 VLESS XHTTP/gRPC 客户端 REALITY 五字段 #2089
+## 当前能力：普通 VLESS/XHTTP 27 字段与同级 XMUX 六字段 #2091
+
+唯一 integrating `PM16-2091` 直属稳定 `SUPERVISOR`，任务 [#2091](https://github.com/wcyws/xui/issues/2091)、领域 [#5](https://github.com/wcyws/xui/issues/5)，[首派前周期](https://github.com/wcyws/xui/issues/1403#issuecomment-6231662565)。目标是正常 Xray 页明确已有普通 VLESS/XHTTP，用全部 27+6 实际控件，经原 Submit/local、Save、同 DB/key 新 Controller/browser 全控件回读和原完整 Compile，包含原 validator 失败/同表单明确恢复。精确输入输出、完整适用 spec、单写路径、Worker 五源随交与 PM 不同输入/literal 独立亲跑只取[唯一合同](workers/outbound-vless-xhttp-form.md)。assigned `/work/xui/.worktrees/pm16-vless-xhttp-form-2091`、唯一 branch `codex/pm16-vless-xhttp-form-2091`、产品基线 `79e25ec84070c64c0bd8f2d8767ce59fb48b1cba`；首核及派工前封存 oracle 取本树 `.local/vless-xhttp-form/pm/`。PM 管唯一正式 Worker、独立产品验收/review/merge、current/catalog 与子链收口；全部完成才 delivered，PM 树留 Supervisor。
+
+用户摘要：最短复用现 provider/helper、实读 Reference 自主择优；Keep/Set/Unset/lossless/精确 int64、原 shared key/两 REALITY guard、身份/内部 gate/原表单保持。不增 backend/API/schema、默认/联清互斥/业务 validator、第二状态或失效源；无业务删除授权、无辅助 agent。capi 自有环境、PM Sol/max、Worker 默认 Sol/high；checkpoint 不审批，无 gating 继续，限流只原 thread/原配置 push，新显式停令优先。#2081/#2083/#2085/#2087/#2089/#1936 未变成果复用；RAW 字段/DownloadSettings、Kind/组合切换、完整 Relay/Copy 仍原 owner 后继，不重跑旧 Core/VM/Push。独立文档链/指定保全不动。
+
+## 已交普通 VLESS XHTTP/gRPC 客户端 REALITY 五字段 #2089
 
 唯一 integrating `PM16-2089` 直属稳定 `SUPERVISOR`，任务 [#2089](https://github.com/wcyws/xui/issues/2089)、领域 [#5](https://github.com/wcyws/xui/issues/5)，[首派前周期](https://github.com/wcyws/xui/issues/1403#issuecomment-6231220127)。本片只补已有普通 XHTTP/gRPC+REALITY 五客户端字段真实表单→原 Submit/Save→同 DB/key 新 Controller/browser 全部实际控件回读→完整 Compile；完整输入输出、单写 allowlist、Worker 随交材料和 PM 独立亲跑路径只取[唯一合同](workers/outbound-vless-reality-form.md)。assigned `/work/xui/.worktrees/pm16-vless-reality-form-2089`，唯一 branch `codex/pm16-vless-reality-form-2089`，基线 `d135bafa1e8b26989e141fe8357a41adc0b24d11`。PM 自己管理唯一正式 Worker，独立验收/review/merge、领域/current/catalog 与子链资源收口后才整体 delivered；Supervisor 不代做或越级。首核、冻结与唯一 Worker 原生回执入口在 #2089/消息箱及本 assigned `.local/vless-reality-form/pm/`。
 

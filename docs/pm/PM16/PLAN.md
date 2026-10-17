@@ -1,6 +1,12 @@
 # PM16 当前 Web 接入计划
 
-## 当前普通 VLESS XHTTP/gRPC 客户端 REALITY 五字段 #2089
+## 当前普通 VLESS/XHTTP 27 字段与同级 XMUX 六字段 #2091
+
+按[唯一冻结合同](workers/outbound-vless-xhttp-form.md)沿现 provider、普通来源 reader、字段 helper 与原保存/编译链补生产表单。PM 首核完成并在 Worker 创建前封存不同 Spruce/Juniper 输入、新 key 与完整十二字段 literal oracle；唯一正式 Worker 从含合同提交分配 detached，初始 Sol/high，负责产品接线、必要定向组件与五份可运行源。PM 单写领域/current/catalog，独立审 spec/diff/五源后在本人树亲跑全部 33 控件→原 Submit/Save→同 DB/key 新 Controller/browser 全控件回读→完整 Compile、ServerMaxHeaderBytes 原错误及同表单恢复。首冻结/能力集成 checkpoint 不作审批；产品 review/merge 与唯一 Worker 生命周期/最小资源保全回收完成才 delivered，PM assigned 树由 Supervisor 回收。
+
+保持旧 accepted/内部 gate/身份及全部原表单/shared key/两 REALITY guard；无 backend/API/schema/默认/联清/第二源、业务删除或辅助 agent。RAW 字段/DownloadSettings provider/UI、组合切换、完整 Relay/Copy 留原 owner，原 Core 网络/VM/Push 按未变版本复用。
+
+## 已交普通 VLESS XHTTP/gRPC 客户端 REALITY 五字段 #2089
 
 [唯一合同](workers/outbound-vless-reality-form.md)冻结已有普通 XHTTP/gRPC+REALITY 五客户端 string 控件，经原 Submit/Save、同 DB/key 新 Controller/browser 全控件回读及原完整 Compile 共同交一个 consumer。唯一正式 Worker 已交五个允许 Web 文件。PM Sol/max 已独立审完整 spec/diff/provider/固定 Reference/最终五源，以派工前封存的不同 Redwood/Cedar 双目标 input、完整 literal oracle、新 DB-key 亲跑正常 production embedded SPA：十实际控件 Submit/Save、同库新 Controller/browser 全控件回读、五阶段完整十二字段 Compile 及原六字段 encryption 空值 HTTP500/明确恢复均通过。全 46 schema 对象/22 表/42 行/BLOB 与独立状态保全，四 Save 仅目标三列各 +1；定向组件/27旧入口双向失效/两guard/原Save失败、typecheck/正常build通过。必要领域/current/catalog 与产品同唯一 PR；完整结果见任务独立亲验章节，精确 review/merge/Worker验收归档与资源终态沿 #2089/原消息箱收口，整个目标完成才 delivered，checkpoint 不作审批。
 
