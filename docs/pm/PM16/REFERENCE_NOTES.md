@@ -1,5 +1,13 @@
 # PM16 表单 Reference
 
+## 普通 VLESS/XHTTP 27 字段与同级 XMUX 六字段 #2091
+
+PM16-2091 本人核共享只读 checkout 的固定版本：Xray-core `5ca6f4b7d4dc20a881d4330e498892697627ec0c`、3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e`。实际读 Core `infra/conf/transport_method.go:257–512` 的 SplitHTTPConfig/Build、Xmux 和独立 DownloadSettings；读 `splithttp/hub.go:176–224,354–369`、`dialer.go:476–495` 及同文件队列/MaxHeaderBytes 定位，区分客户端请求/会话/分块/节流/连接池与服务端 SSE/队列/回应时序/header 限制。ScMaxEachPostBytes 在两侧均有消费；本题仅证明现 typed 保存及原 SideOutbound 输出，不追加所有 Core 参数网络矩阵。Core 运行时默认和规范化不回填 Draft。
+
+实读 3x-ui `frontend/src/pages/xray/outbounds/transport/xhttp.tsx` 完整表单、`outbound-form-adapter.ts:495–523,795–825,865–898` hydration/strip/emission 与 `OutboundFormModal.tsx:304–341` 的实际 onOk→onConfirm 链。采用常用/高级分组、明确 Headers 行和真实保存调用；不采用 seed/default、dropEmptyStrings、按 Mode/obfs 隐藏后清字段、互斥自动清另一限额、enableXmux、whole-wire/extra 重建。3x-ui wire 内 nested xmux 不成为 XUI typed 第二来源；XUI 只编辑既有 `outbounds[].xmux`，由原 compiler 合成唯一 xhttpSettings.xmux。
+
+XUI 实核 `xhttpFields.ts` 完整 27 字段、range/int64/lossless helper、普通 VLESS 来源 reader、原入站 XMUX 控件及 `transport.go/xhttp.go/advanced.xmux/compiler.outbounds`。最薄新增普通出站 consumer，复用原 helper/shared key/两 guard；出站提示必须更正入站专属文字，同时保原入站行为。DownloadSettings 是 Core 独立 StreamConfig，XUI typed 尚未接入，RAW settings 仍空对象；两项 provider/UI 与组合切换、完整 Relay/Copy 留后继。完整行为、材料和 PM 派工前独立 literal oracle 见[唯一合同](workers/outbound-vless-xhttp-form.md)，未变 #2081/#2083/#2085/#2087/#2089/#1936 按版本复用。
+
 ## 普通 VLESS XHTTP/gRPC 客户端 REALITY 五字段 #2089
 
 PM16-2089 本人实读固定 Xray-core `5ca6f4b7d4dc20a881d4330e498892697627ec0c` 的 `infra/conf/transport_security.go` REALITYConfig/Build：五客户端 string、单 shortId 与服务端 target/serverNames/privateKey/shortIds 分开；客户端指纹、公钥/ShortID 编码及 SpiderX 解释属于 Core，Core 的空 SpiderX→`/` 不回填 local。固定 3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e` 的 `frontend/src/pages/xray/outbounds/security/reality.tsx` 明确 SNI/uTLS/publicKey/单 shortId/spiderX 控件可参考；其 ML-DSA、password 别名、默认或整 wire 重建不进入 XUI 合同。
