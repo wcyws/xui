@@ -113,6 +113,8 @@ Worker WS+TLS/level0 实跑与 PM gRPC+TLS 证明互补，RAW/XHTTP 不声明全
 
 ## 当前领域合同
 
+- [#2093 完整 RAW 合同](../PM06/workers/raw-transport-fields.md)扩展唯一 RawSettings 的十叶字段、可选对象、有序 Path 与多值 Headers。原 BuildVLESSInboundIR/BuildVLESSOutboundIR 和 CreateInbound/CreateOutbound 已支持 carrier 须完整深复制全部新增指针/map/每键 slice，含 inactive VLESS arm；保 nil/明确空值，不改变普通/内部认证或原 VLESS Copy 拒绝范围。保存/冻结仍沿原 typed 链，不增加身份来源或业务 gate。
+
 - [#1988模板实例化](../PM15/workers/outbound-templates.md)已接新增C08-F04集合caller，消费原C13-F01六类完整pure，仅四明确覆写；ID/tag/typed悬空引用与两独立target映射检查由F04在原事务承担。原pure/七arm深副本及renderer行为不改，产品及PM独立新p2原控件Save/重开Compile/显式route消费已通过；无默认Freedom集合/自动route/新内部凭据，历史集合意图与VLESS/Relay缺口保持。
 
 - [#1965 C13-F01六类单值子集](../PM15/workers/cross-node-outbound-copy.md)实现 `CreateOutbound(nodeID,CreateInput)(OutboundConfig,error)`：完整深复制neutral、advanced和七typed arms，只覆写明确ID/tag/dependency/dialer；实际源仅Freedom/Blackhole/SOCKS5/HTTP/Hysteria2/WireGuard。集合ID/tag保留检查与显式目标引用属于C08-F07，原builder/renderer不变。历史节点默认Freedom集合意图尚未实现，由PM05及相应节点集合caller接续；本子集不取消该意图，不补Freedom/重排/自动路由或保证隐式默认出口。VLESS/Relay及planned C20-F05消费未交。

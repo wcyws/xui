@@ -121,6 +121,8 @@
 
 ## 当前领域合同
 
+- [#2093 完整 RAW 合同](../PM06/workers/raw-transport-fields.md)沿原 typed Document Save/Get、同库重开、CompileFrozen→BuildNodeIR→C17-F02/F03→C14-F04 消费新增 RAW 十叶/多值 headers。可选 nil/null 由 typed 编码省略，明确 false/空串/[]/{} 保留；local 词法保真不等于 DB 原文保真。无新保存 API/schema/迁移/身份来源；身份/Binding、独立 A-B、历史/applied/revision/Task 及 Save≠Compile≠Push 保持。
+
 - [#1978静态链接来源合同](../PM15/workers/static-links.md)在 C10-F06 同 Function 增加 get-only `ReadAppliedExportSource`：短事务只读已有 Draft 的 LastAppliedRevision，事务后原 GetRevision 读取不可变 Frozen 并核目标 Node；原认证、版本/记录时间与读取时间保持。无指针、缺修订、错 Node 给源诊断，真实存储失败保 cause；不初始化或 Compile 当前 Draft，当前可解码而不可编译不阻断历史。显式 saved_draft 仍一次原 CompileFrozen、标未应用，原 CompilePreview/不可变/Save≠Push 不变。已接入正常静态导出，PM独立原Push形成applied、历史认证/当前不可Compile及saved新认证证明取唯一任务。
 
 - [#1995 新NodeClone](../PM15/workers/node-clone.md)由F05拥有一次原WithTx，source GetTx纯读已有保存行，不调用F01/身份初始化；F21附属GetOrCreateTx在相同tx只为本命令的新Node初始化EmptyDocument/version1。F05以target新envelope、完整独立source Document仅改APIAddress和显式Version2，经原F03/ReplaceService+copyDraftTx调用SaveTx/readback。F03不读源、不初始化、不自动增版；F21旧GetOrCreate和F22原Save/SaveTx独立合同保持，原applied由库中保存行决定。缺行/SQL失败zero result/原cause，全命令rollback；无Client/Binding/Compile/Push写。产品及PM独立完整原消费者亲验已通过：完整四组保值、原Save/Clients已有身份关联、新Controller/browser原Compile、新Node写后SQL全15表/schema零partial/retry。原F03/SaveTx不增版/建行，既有模板/Copy证明复用；完整原件与收口取原Issue #1995/PR #1996。
