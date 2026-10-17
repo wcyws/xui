@@ -20,6 +20,8 @@ PM/Worker 各自实读固定源码：Xray-core `5ca6f4b7d4dc20a881d4330e49889269
 
 ## 完整表单行为
 
+本段保留 #1942 原共同字段合同与下方原验收。当前 [#2099 普通 VLESS 组合 consumer](outbound-combination-form.md)在同一原 Basic 目标/dialog/Submit增加明确两轴，不另建入口：共同字段仍按本段，只有最终实际改组替换已知 arms；身份/内部来源/未改侧/高级值及聚合DownloadSettings保持，原父XHTTP失败和现下载表单明确Unset恢复取新合同。其他六P0及专用参数表单不扩Kind编辑。
+
 1. 输入仅当前 `texts.outbounds`，显式选择七 P0 中已有目标；不创建/删除/复制/改协议。id/protocol/dependency_outbound_id 显示真实只读值；内部 service_uuid 无新显示/编辑/生成/Client 控件。原协议 arm/transport/security/sockopt/xmux/mux/final_mask 保持，无关协议/子树不扫描修复。
 2. tag 是原必有 string：默认 Keep，明确 Set 才写原 string，无 Unset/删键动作。空字符串仍为明确 string，不 trim、默认命名或自动去重；原 Validate/Compile 决定是否合法。
 3. send_through 原 string 默认 Keep 不写，Set 原 string（含空/空白）原样，Unset 只删除此键；未编辑 absent/null/unknown 表示保持。不当网卡选择器/探测主机/自造 IP 校验。相关 shape 不支持时保 JSON 并禁相关表单，不修其他字段。

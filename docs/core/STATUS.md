@@ -6,9 +6,9 @@
 
 持续授权与本轮限制按 [USER_REQUIREMENTS](../user/USER_REQUIREMENTS.md#当前接管与文档维护)执行。实际能力指派、接续和暂停/恢复只取 [Supervisor tracking #1403](https://github.com/wcyws/xui/issues/1403)及消息箱当前事实；历史 #1978 手动暂停不约束新任务，文档合并也不解除显式暂停。
 
-按[接替后自动推进原文](../archive/2026-10-17_USER_AUTOMATIC_TAKEOVER.md)，已 accepted [#2095](https://github.com/wcyws/xui/issues/2095) 的普通 VLESS/XHTTP 一层独立下载 typed/完整子表单/Save/同 DB-key 新 Controller-browser 回读/完整 Compile 及 TLS 下载正负控按原版本复用，原 PM/Worker 不恢复。[#2097](https://github.com/wcyws/xui/issues/2097) 的共享 C16-F06 UDP-hop interval/ports 固定 Core wire 已接通原三 caller，并经新正式 PM06-2097 预选不同输入的原生产 Save→同库新进程重开→完整 Compile 原 JSON→固定官方 26.7.28 配置解析亲验；typed持久端点、原validator/默认/身份、完整其他字段与非目标状态保持，原失败零产物及显式恢复通过。完整行为、精确路径、Reference、可运行材料与实际证据取[合同及独立验收](../pm/PM06/workers/quic-wire-compatibility.md#实际实现材料与-pm-独立验收)。PM 单写获准 current/catalog、管理唯一新正式 Worker，负责产品独立 review/merge 和业务 close；Supervisor 高层核能力及直属 PM 生命周期，永久 ownership/calls 不变。checkpoint 非审批，无真实 gating 自动继续，全部结果及必要子链责任交清才 delivered。
+按[接替后自动推进原文](../archive/2026-10-17_USER_AUTOMATIC_TAKEOVER.md)，已验 #2081–#2097/#1936 按未变版本复用，不恢复 accepted PM/Worker。当前 [#2099 普通 VLESS 出站组合切换](../pm/PM16/workers/outbound-combination-form.md)由新正式 PM16-2099 直属稳定 SUPERVISOR，冻结合同 `ffefc7e9` 已公开/上级实际取版，唯一正式 Worker 从同版本 detached 启动。目标是原 Basic 四 transport/三 security 与 tag/send_through 同 Submit，现 matching 表单补齐→原 Save→同 DB-key 新 Controller/browser 实际控件回读→完整十二字段 Compile；PM派前不同Maple input/literal已封存，负责独立review/亲跑/merge和子链收口。当前实现及产品验收待完成，不以冻结/创建当已交。必要 current/catalog 随产品同一 PR，永久 ownership/calls 不变；checkpoint非审批，无真实gating继续。
 
-已验 #2081–#2095/#1936 按未变版本复用；内部 gate/身份/Binding/独立 A-B/历史、原 formsEditKey/两 guard 与指定资源保持。capi 自有环境，无辅助 agent；本题只解共享两个 wire 叶及三 caller 的最小配置解析，不重跑旧 UI/TLS/网络/VM/Push 矩阵，不扩新 mask/flags、defaults、validator 或迁移。配置解析不代表 QUIC 网络跳跃、Node applied；Kind/组合切换、完整 Relay/Copy/Profile留原 owner，旧独立文档链/Relay/#2056/指定资源不接管。归档机械尾项独立记录，不阻塞已交清职责后的推进。
+内部 source/matrix gate、身份/Binding/独立 A-B/历史、原 formsEditKey/两guard与指定资源保持。聚合 DownloadSettings 在父组合改变时保留，现父 XHTTP 限制不放宽，原 Compile 真失败与返回 XHTTP 经现下载表单明确 Unset 恢复闭合。capi 自有环境、默认 Sol/max PM与Sol/high Worker、无辅助agent；不重验旧字段/Core/VM/Push矩阵，不加默认、安全降级、backend/API/schema/业务validator或第二来源。完整 Relay/Copy/Profile与独立文档/Relay/历史资源保原owner；机械归档pending按原工具准确登记，不挡已交清职责后有权推进。
 
 已交能力及证明边界见下表，精确验收、Role/Git 与资源终态取各原任务。文档工作持续按 [DELIVERY](DELIVERY.md#文档与完成责任)完成，不能用已合并记录代替实际核对。
 

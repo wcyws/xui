@@ -39,7 +39,7 @@ Worker 完整执行 `docs/README.md` → `docs/user/USER_REQUIREMENTS.md` → `d
 ## 六字段和选择合同
 
 1. 输入仅当前 `texts.outbounds`：明确已有 `protocol=vless`、普通 `vless` 对象、现 RAW/XHTTP/WS/gRPC carrier。
-   transport/security 实际 Kind 只读，相关对象形状错误仅禁当前表单并保原文本，不补齐或修理任何 arm。
+   本六字段表单的 transport/security 实际 Kind 只读，相关对象形状错误仅禁当前表单并保原文本，不补齐或修理任何 arm；普通两轴仅在同源原 Basic 的 [#2099 合同](outbound-combination-form.md)明确改变，再由本表单及现 matching 表单消费。
    `service_uuid` absent/null/空串沿 typed 空来源；非空内部字符串不能由本表单编辑或转换，双来源也不能自动修复。
    非字符串内部来源不猜语义，保原文本。不能要求普通 id 非空/存在才能打开：absent/null/空 id 必须能明确 Set 恢复。
    不新增显示、写入、清除、生成内部凭据，不创建或复用 GlobalClient/ClientRef。

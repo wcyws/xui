@@ -2,7 +2,7 @@
 
 ## 当前普通 VLESS 出站组合切换 #2099
 
-唯一 [合同 v1](workers/outbound-combination-form.md)覆盖原 Outbound Basic 普通 VLESS 两轴/共同字段同Submit→现表单补齐→原Save/同DB-key新PID-profile实际控件回读→完整十二字段Compile。PM16-2099默认Sol/max，唯一正式Worker默认Sol/high，普通provider/固定Reference明确，无辅助agent。本人实质启动回执与read-evidence已保存，派Worker前不同Maple input/完整四阶段literal oracle已封存；冻结提交后创建唯一detached Worker，责任含所有最小可运行材料，PM亲审亲跑并收口产品/子链。
+唯一 [合同 v1](workers/outbound-combination-form.md)覆盖原 Outbound Basic 普通 VLESS 两轴/共同字段同Submit→现表单补齐→原Save/同DB-key新PID-profile实际控件回读→完整十二字段Compile。PM16-2099默认Sol/max，唯一正式Worker默认Sol/high，普通provider/固定Reference明确，无辅助agent。本人实质启动回执与read-evidence已保存，派Worker前不同Maple input/完整四阶段literal oracle已封存；已从冻结提交 ffefc7e9 连续创建/登记/首turn启动唯一detached WORKER-PM16-2099，actual Sol/high/never-full与持久列表已核，本人实读回执待其正常报告；责任含所有最小可运行材料，PM亲审亲跑并收口产品/子链。
 
 最小生产序列：已有XHTTP+none/合法下载→原Basic改gRPC+TLS并同Submit改tag/send_through→现gRPC/TLS补齐→未Save完整Compile仍旧→Save保download且原Compile真实失败→仅返回XHTTP保TLS/现表单补齐并下载显式Unset→Save/newController-browser实际回读/完整Compile→仅transport改gRPC/保TLS→仅security改REALITY/保gRPC→原Save/newPID-browser回读及完整Compile。整Document与十二字段config/json/maps/trace允许差异、Save仅目标三列+1/全部纯操作全表schema零写按合同；不重验旧各字段矩阵。
 
