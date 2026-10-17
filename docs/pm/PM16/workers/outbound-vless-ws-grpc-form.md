@@ -183,3 +183,39 @@ Worker 业务验收/自然终态/精确 archive 读回及干净 detached 树正�
 全部 PM-owned 目标完成才整体 delivered/final，PM 自身 assigned 树与唯一已合本地 branch 留 Supervisor。
 本片无获准未完成债；TLS/REALITY 编辑、RAW/XHTTP/DownloadSettings、完整 Relay/Copy 仍由后继 owner，不能缩减原产品需求。
 旧 Relay stack、独立文档 Supervisor、c002、PM17 refs/old-stack bundles、#2056 保全树及共享资源只读保持，不进入本链。
+
+## PM 独立审查与生产亲验
+
+PM16-2085 已独立审完整适用 spec/Reference、最终五产品文件和五最小可运行 source、实际输入/断言与边界。
+实现提交 `d7cb2c7d3269579382b1a595dd7d412a701055a9`，父提交为 PM 文档 `850c0ce7`，在唯一 PM 产品分支 fast-forward 集成；
+仅新增 editor/helper/组件测试及原页面接线/测试，无 Go/API/types/schema/依赖、旧内部 editor、业务删除或新失效框架改动。
+三文档取得/实际 ff 集成回执、Worker 启动及固定 Reference source/hash 只在原任务材料保存。
+
+PM 以派工前封存的 Iris WS+gRPC 双目标、Aster 保全 Node、新 DB/key、完整 literal config/maps oracle，
+将已审五 source 原样置于本人 assigned Go module，安装独立依赖后亲跑正常 `web/build-production.sh`/嵌入 SPA。
+真实十三控件→原 Submit→未保存完整 Compile 保 baseline→原 Save/完整 Compile→停止首 Controller/browser→
+同 DB/key 新 PID/新 browser 十三 action/inputValue/Headers 行回读→原完整 Compile，通过。
+同原六字段 editor Unset encryption→Save→Compile 真实 HTTP500/ok=false/无 data，经原表单 Set 原值/Save 恢复完整回应与十三控件。
+Worker 以不同 Violet WS/Birch gRPC 和 Larch 保全 Node 跑通同链；其旧失败仅材料误认空 flow 必有键，按原 typed omitempty 修正断言，原件保留，产品未变。
+
+PM 自写只读 `audit_literal.py` 不导入 Worker audit，直接比对原 sealed oracle：五成功阶段完整十二字段、全 config/json、三 identity maps、
+null warnings、两原不可达 finding 和每个精确 trace pointer 一致；baseline=unsaved，saved=reopened=recovered。
+完整差异仅 WS5/GRPC8 在 streamSettings 的准确派生，六连接/security/内部 RAW+REALITY、原 API/policy/routing/stats/身份值均保持。
+WS max uint32、Headers 的 legacy Host/空键值/空白值/true 与 gRPC signed 最小负 timeout、最大正 health、负 window、false/true、原空白字符串均经实际控件保存回读；
+负数仍在 Draft，只有原 renderer 输出 timeout/window 0。AcceptProxyProtocol 仅存储输出，不冒客户端消费，Headers.Host 不迁移。
+
+全 46 schema 对象/22 表/42 行含 BLOB 亲核；16 pure 操作和重开/两次退出零写，四 Save 仅目标 Draft document/draft_version/updated_at，版本 2→3→4→5→6 各 +1。
+GlobalClient UUID/HY2Auth/stat/Binding、非零独立 A/B/usage/watermark/history、另 Node/Draft、applied/revision/旧 Task 保持，
+原 prepared A 的完整真实 parser envelope/counters 和 B 非零各列已独立核对。正常 polling 未禁用，PM 两进程保留 4+4 条 invalid-key SSH_AUTH 诊断，
+sentinel 零连接；这不是健康外部 Node。两 Controller exit0/浏览器退出及 HTTP 端口释放已核。
+
+PM 在该产品上亲跑新 transport、原 upstream、原 inbound transport 三公共组件、25 原入口双向 Submit 含 no-op/两 REALITY guard 的原页面 seam、
+typecheck 及正常 production build，全部退出0；后者包含真实嵌入生产物。未改 backend/Core 网络按 #2081 固定版本复用，无 VM/Core/Push 重验或全库专项。
+local 词法保真、typed unknown/omitempty 规范化、renderer 归零和 Core 网络效果分别限界；TLS/REALITY编辑、RAW/XHTTP/DownloadSettings、完整Relay/Copy仍后继。
+
+PM 原件根 `/work/xui/.worktrees/pm16-vless-ws-grpc-form-2085/.local/vless-ws-grpc-form/`：
+`pm/{preselected-input.json,preselected-oracle.json,preselection-hashes.json,audit_literal.py,literal-audit-result.json,preservation-literals.json,review.md,focused-commands.json}`，
+`pm/run-iris-01/` 保原新 DB/key 的执行/完整成功失败 HTTP、全表/控件/trace/日志，`source/worker-materials/` 仅五最小 source；
+必要 Worker 成功/失败原件保全及旧路径映射取 `source/PATH_MAP.md`，不复制依赖/cache/项目树。私密 input/key/DB/图像不入 Git/GitHub。
+精确产品 PR/merge、Worker 业务验收/自然终态/归档、资源与远端 head 终态取 [#2085](https://github.com/wcyws/xui/issues/2085) 和原消息箱；
+本正文不预写未来 merge/accept/archive。PM 整体交付及自己的树/本地分支由 Supervisor 核接续。
