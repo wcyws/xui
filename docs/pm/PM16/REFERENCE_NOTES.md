@@ -1,5 +1,11 @@
 # PM16 表单 Reference
 
+## 普通 VLESS 上游六连接字段 #2083
+
+PM16-2083 本人实读固定3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e` 的 `frontend/src/pages/xray/outbounds/protocols/vless.tsx` 和 `frontend/src/lib/xray/outbound-form-adapter.ts` 的 vlessFromWire/vlessToWire。其普通上游id/连接协议分组适用于本题；默认443/none、vnext迁移、reverse/testpre/testseed和整wire重建不采用。固定Xray-core `5ca6f4b7d4dc20a881d4330e498892697627ec0c` `infra/conf/vless.go` 的flat account/uint32 level仅作为字段事实；实际Core网络消费证明按未改backend/Core的#2081版本复用。
+
+XUI真实C13-F06/C17-F03、Draft Patch/Save/CompileFrozen/preview原carrier、C29-F04 editGroup/formsEditKey、原九字段和Hysteria上游、共享XHTTPField敏感摘要/password与uint32/lossless helper已直接核对。采用单独普通六字段局部consumer，保内部原入口与全部stream参数；不要求id非空才能打开，Unset/空id仍可明确恢复，不转换service_uuid/双来源。实际source/hash、参数材料、PM预选独立WS+TLS输入及证明限制在[唯一合同](workers/outbound-vless-upstream-form.md)，不复制旧DB/key/网络包或修改Reference manifest。
+
 ## 正常 Nodes 删除未投入使用的空 Node #2009
 
 Integrating PM02-2009本人核clean1Panel `/work/xui/reference_projects/1panel-20260912` HEAD `e7ef35740ccd5ea026e091ee15168a2ba35ab923`，实际读 `frontend/src/views/terminal/host/index.vue` 单目标onBatchDelete/search/button、`frontend/src/components/del-dialog/index.vue`全文、`frontend/src/api/modules/terminal.ts`全文；三SHA256为 `cead870f8c55b978912361e68524e2f2bc31de7000d7d2ad4453dc63c5141b32`、`9de3e04bfeefc8adf9eebddb9b384ef9c9a412947a6415017721a6d8c27a13ea`、`7bc50a290a40b68ca62abfe8ffb58cd45ecc4b995e6292d027699c78f297db02`。另核cleanRemnawave `/work/xui/reference_projects/remnawave__backend` HEAD `b22970cc88481a7e278b5767721672a18f8b2ada`，完整deleteNode的nodes.service.ts SHA256 `acff2ec7b9bee4e9199744016e911e3f4f631383f780643dedd1a8198f1e48c2`。同Role继任本人也已重读上述三个完整1Panel文件和完整Remnawave deleteNode方法，实读范围/hash/clean回执在assigned `.local/unused-node-delete/pm-successor-ready.json` 的 references_personally_read；前任 `personal-reference-read.json` 原样保留，Worker另交本人阅读，不能借Supervisor或PM回执冒读。只各单root safe.directory，不改Reference/global。

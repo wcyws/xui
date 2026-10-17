@@ -1,6 +1,12 @@
 # PM16 — Web Application & Operations UI
 
-## 当前能力：Dashboard 跨 Node 最近已保存在线身份去重 #2079
+## 当前能力：已有普通 VLESS 上游六连接字段表单 #2083
+
+唯一 integrating `PM16-2083` 直属稳定 `SUPERVISOR`，任务 [#2083](https://github.com/wcyws/xui/issues/2083)、领域 [#5](https://github.com/wcyws/xui/issues/5)，[本周期](https://github.com/wcyws/xui/issues/1403#issuecomment-6228157754)结束后用户手动交接。完整能力、精确路径、Worker随交材料和PM派工前不同Lotus WS+TLS/max-level输入/oracle只在[冻结合同](workers/outbound-vless-upstream-form.md)。目标为已有普通上游六实际字段→原Submit/Save→同DB-key新Controller/browser六控件回读→原完整Compile；保内部service_uuid、原九字段/gate、入口身份Binding/独立A-B与历史。复用已交#2081未改后端/Core网络证据，无VM、辅助agent、业务删除或transport/security编辑扩张。
+
+PM首核已确认capi自有环境/认证/sudo、实际Sol/max/never-full与唯一assigned基线，合同 `d4a5f0b2` 冻结后创建唯一新Sol/high正式Worker。产品六字段已接原链；PM本人独立完整spec/diff/材料审查和预选Lotus WS+TLS/max/new DB-key正常生产亲验通过：六控件/原Save/同key新PID-browser回读/完整12字段Compile、Unset id失败同表单恢复，46schema对象22表42行保全，四Save仅目标三列各+1，其余纯读/退出零写。原内部/身份/A-B历史及stream保持，完整边界与最小source/成功失败原件取[PM独立验收](workers/outbound-vless-upstream-form.md#pm-独立审查与生产亲验)。原Worker已完整delivered，PM审最终末段和README模块前提、实际取读最新原文receipt，四执行source及已验产品不变。必要408份成功失败原件约21MB一次保全到PM私有目录，五source唯一运行位置及历史路径映射见[最终保全](workers/outbound-vless-upstream-form.md#pm-最终材料与证据保全)。唯一产品[PR #2084](https://github.com/wcyws/xui/pull/2084)同PR承接本能力/current/catalog；exact-head review/merge、Worker业务验收/精确archive和Git资源分别取本题证据，全部PM-owned收口后才能力delivered。原链已按用户恢复授权继续，模型错误保持真实历史。精确终态取同题Issue/消息箱，PM自身树保留给Supervisor处理。
+
+## 已交 Dashboard 跨 Node 最近已保存在线身份去重 #2079
 
 Integrating `PM16-2079` 直属稳定 `SUPERVISOR`，唯一 [#2079](https://github.com/wcyws/xui/issues/2079)，领域 [#5](https://github.com/wcyws/xui/issues/5)，原 [#1403 周期](https://github.com/wcyws/xui/issues/1403#issuecomment-6220278837)。[唯一完整合同](workers/dashboard-online-overview.md)冻结全部现有 Node 卡同份 getNodeDetail 原 ClientID 并集、每个身份全部来源 Node/七字段/三时间与真实覆盖范围；原每卡观察、健康/代理/资源/计量和30秒/显式重读保持。不同 Node 来自不同时间最近保存观察，不冒共同瞬时在线、自然人数或连接数；缺/失败/加载中不填0，不把局部当完整，只有全部成功空才总数0。
 
@@ -412,7 +418,7 @@ Web开发、API边界与生产构建见 [WEB.md](WEB.md)。
 - UI明确区分中心保存、未应用变更、Push阶段、实际运行结果与失败/恢复结果；节点页只有一套运行配置，不显示A/B Slot管理。
 - 节点A独立额度与跨节点用户B额度分开显示；呈现数据时间、离线/待补账/限制同步结果，不声称离线时实时全局硬限额。字段消费后端真实合同，不在前端计算第二套账本。 #2050 当前/最近 B fixed 计划、中心提交、那次 F12 与未记录收据在独立 ClientCyclePanel 分列；GET/Refresh不触发周期或同步，历史结果不证明当前执行。
 - 配置保存不等于生效，Task接受不等于成功；只消费真实REST DTO，未实现能力继续unavailable，禁止production mock。
-- [普通 VLESS 上游 #2081](../PM05/workers/vless-upstream-draft.md)消费现 C29-F04 四组 JSON 工作区的显式 `vless.id`/可选 uint32 `level`，沿原 Save、同 DB/key 新 Controller/browser 回读与 Compile；typed DTO 与后端同源，不增加表单或 HTTP。上游认证独立于 GlobalClient 入口与内部 ServiceUUID；原内部 RAW+REALITY/UUID gate、既有 VLESS 连接表单与 Copy 范围保持。integrating PM05 已独立正常 production embedded SPA 亲验该 JSON 链及完整未改写官方 Core gRPC+TLS/max level marker/错 id 负控，Worker 独立 WS+TLS/level0 证据见同题。产品合并归 PM05；丰富普通 VLESS 表单、DownloadSettings、VLESS/Relay Copy 仍归原 owner 后继。
+- [普通 VLESS 上游 #2081](../PM05/workers/vless-upstream-draft.md)已通过 C29-F04 四组 JSON 的显式 `vless.id`/可选 uint32 `level` 原 Save、同 DB/key 新 Controller/browser 回读与 Compile；typed DTO 与后端同源。integrating PM05 的完整未改写官方 Core gRPC+TLS/max level marker/错 id 负控及 Worker WS+TLS/level0 网络证明按未改 backend/Core 版本复用。当前 [#2083 六字段表单](workers/outbound-vless-upstream-form.md)将已有普通 RAW/XHTTP/WS/gRPC 上游 address/port/id/encryption/flow/level 接回相同 local/Save/重开/Compile链；id absent/null/空仍能明确恢复，非空内部 service_uuid/双来源不可转换。原内部九字段/gate、所有其他 arm和入口 Client/Binding/A-B历史保持；TLS/REALITY/XHTTP DownloadSettings、transport/security切换、VLESS/Relay Copy及完整Relay仍原owner后继，无新HTTP/身份来源。
 
 ## 当前状态
 
