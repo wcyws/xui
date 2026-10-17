@@ -50,7 +50,7 @@ function object(value: unknown, path: string): Row {
 export function readDownloadObjects(endpoint: Row) {
   const download = object(endpoint.download_settings, 'download_settings');
   const transport = object(download.transport, 'download_settings.transport');
-  if (transport.Kind != null && transport.Kind !== 'xhttp') throw new Error('download_settings transport must be XHTTP.');
+  if (transport.Kind != null && transport.Kind !== '' && transport.Kind !== 'xhttp') throw new Error('download_settings transport must be XHTTP.');
   const xhttp = object(transport.XHTTP, 'download_settings.transport.XHTTP');
   const security = object(download.security, 'download_settings.security');
   const tls = object(security.TLS, 'download_settings.security.TLS'),
@@ -123,7 +123,7 @@ export function applyDownloadFields(outbound: ProxyOutbound, e: DownloadEdit): b
     const d: Row = { ...o.download };
     applyFields(d, downloadEndpointFields, e.endpoint);
     const t = { ...o.transport };
-    if (t.Kind == null) {
+    if (t.Kind == null || t.Kind === '') {
       t.Kind = 'xhttp';
       t.XHTTP = t.XHTTP ?? {};
       d.transport = t;

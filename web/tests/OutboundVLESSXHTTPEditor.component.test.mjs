@@ -215,8 +215,12 @@ try {
   await click('Submit VLESS XHTTP to local Draft');
   const onlyStructure = parse(submissions.at(-1));
   assert.deepEqual(onlyStructure[0].vless.download_settings, { transport: { Kind: 'xhttp', XHTTP: {} } }, 'Use creates fixed structure without endpoint/security/field defaults');
+  // The original typed Save expands {} to empty strings, zero and null arms.
+  const savedEmptyDownload = { address: '', port: 0,
+    transport: { Kind: '', Raw: null, XHTTP: null, WS: null, GRPC: null, Hysteria: null },
+    security: { Kind: '', TLS: null, Reality: null } };
   // An empty saved download must recover through actual controls without a Kind JSON edit.
-  for (const original of [{}, { transport: null }, { transport: {} }, { transport: { Kind: null, XHTTP: null } },
+  for (const original of [savedEmptyDownload, {}, { transport: null }, { transport: {} }, { transport: { Kind: null, XHTTP: null } },
     { transport: { Kind: null, XHTTP: { Headers: { 'X-Kept': 'value' }, NoSSEHeader: false }, Raw: {} }, retained: { zero: 0 } },
     { transport: { Kind: 'xhttp', XHTTP: { Headers: { 'X-Kept': 'value' }, NoSSEHeader: false } } }]) {
     const rows = parse(input); rows[0].vless.download_settings = original;
@@ -231,9 +235,16 @@ try {
     const expected = parse(text);
     expected[0].vless.download_settings = { ...original, address: 'recovered.download.example', port: 24443,
       transport: { ...(original.transport ?? {}), Kind: 'xhttp', XHTTP: { ...(original.transport?.XHTTP ?? {}), Mode: 'packet-up' } },
-      security: { Kind: 'none' } };
+      security: { ...original.security, Kind: 'none' } };
     assert.equal(actual[0].vless.download_settings.transport.Kind, 'xhttp', 'explicit Use supplies fixed XHTTP Kind');
     assert.deepEqual(actual, parse(stringify(expected)), 'recovery changes only explicit fields and fixed structure; retained arms/values stay');
+  }
+  for (const kind of ['raw', 'ws']) {
+    const rows = parse(input); rows[0].vless.download_settings = { ...savedEmptyDownload,
+      transport: { ...savedEmptyDownload.transport, Kind: kind } };
+    await update({ outboundsText: stringify(rows) }); await change('Existing local VLESS XHTTP outbound', '0');
+    assert.equal(button('Edit outbound VLESS XHTTP fields').props.disabled, true, `nonempty ${kind} download Kind remains rejected`);
+    assert.match(markup(), /download_settings transport must be XHTTP/);
   }
   console.log('Empty download explicit Use recovery: PASS (fixed XHTTP Kind/structure, actual endpoint/XHTTP/security controls, Keep text and retained arms/values)');
   console.log('OutboundVLESSXHTTPEditor public interactions: PASS (33 fields, Keep/Set/Unset, exact range/int64/presence, sibling XMUX, only target, no-op/cancel, JSON/shape and stale input isolation)');
