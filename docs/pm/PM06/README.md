@@ -2,7 +2,7 @@
 
 ## 当前能力：完整 RAW typed 字段与正常入出站表单 #2093
 
-integrating `PM06-2093` 直属稳定 `SUPERVISOR`，唯一目标 [#2093](https://github.com/wcyws/xui/issues/2093)，tracking [#298](https://github.com/wcyws/xui/issues/298)。本题补完整 RAW acceptProxyProtocol、header none/http、request version/method/path/多值headers、response version/status/reason/多值headers，由已有 VLESS RAW 入站与普通 VLESS RAW 出站两个正常表单消费，沿原 Submit/local、Save、同 DB/key 新 Controller/browser 全实际控件回读及原完整 Compile。完整输入/presence/默认与方向、精确单写路径、Reference、随交材料和 PM 独立亲验分工只见 [冻结合同 v1](workers/raw-transport-fields.md)。旧空 RAW 输出保持 `{}`；内部 service_uuid/gate、身份 Binding、独立 A-B、历史、原失效key/两REALITY guard及其他表单保持。
+integrating `PM06-2093` 直属稳定 `SUPERVISOR`，唯一目标 [#2093](https://github.com/wcyws/xui/issues/2093)，tracking [#298](https://github.com/wcyws/xui/issues/298)。本题补完整 RAW acceptProxyProtocol、header none/http、request version/method/path/多值headers、response version/status/reason/多值headers，由已有 VLESS RAW 入站与普通 VLESS RAW 出站两个正常表单消费，沿原 Submit/local、Save、同 DB/key 新 Controller/browser 全实际控件回读及原完整 Compile。完整输入/presence/默认与方向、精确单写路径、Reference、随交材料和 PM 独立亲验分工只见 [冻结合同 v1.1](workers/raw-transport-fields.md)。旧空 RAW 输出保持 `{}`；内部 service_uuid/gate、身份 Binding、独立 A-B、历史、原失效key/两REALITY guard及其他表单保持。
 
 唯一产品 branch `codex/pm06-raw-transport-fields-2093`，唯一正式 Worker 由本 PM 创建/管理，detached返回提交；PM单写获准current/catalog并负责独立验收/review/merge和子链生命周期。启动原生证据在 assigned `.local/raw-transport-fields/pm/startup-evidence.json`，Worker实际启动回执及精确提交/运行/终态沿 #2093 记载，未核不称Active或完成。无辅助agent，默认Sol/high用于已核清有界实现；PM Sol/max。冻结与集成checkpoint不审批，无gating沿授权继续；完整目标才delivered，PM自身归Supervisor收口。DownloadSettings、Kind/组合切换、完整 Relay/Copy/Profile留原owner，旧已验能力按固定版本复用。
 

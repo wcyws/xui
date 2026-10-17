@@ -1,6 +1,6 @@
 # #2093 — 完整 RAW typed 字段与正常入出站表单
 
-## 冻结合同 v1
+## 冻结合同 v1.1
 
 唯一能力来源是 Supervisor [assignment.md v1](/work/xui/.local/supervisor-raw-fields-20261017/assignment.md)，SHA256 `5cbd8eeca446c413e78354d5dfa7e35813efc95d94ecd6a167ce0f4cf73f5e1a`；[任务 #2093](https://github.com/wcyws/xui/issues/2093)，[tracking #298](https://github.com/wcyws/xui/issues/298)。integrating `PM06-2093` 唯一直接上级 `SUPERVISOR`，唯一正式下级 `WORKER-PM06-2093`，Worker 只向 PM 报告。无辅助 agent。本合同冻结当前完整结果，不以旧 C14-F04 空 settings 子集削减 catalog 已列 header/request/response。
 
@@ -37,7 +37,7 @@ PM assigned `/work/xui/.worktrees/pm06-raw-transport-fields-2093`，唯一 branc
 
 Path/Headers用指向slice/map的可选成员表达 absent 与明确 `[]` / `{}`。JSON absent/null→nil optional，typed持久化可省略；明确false、空串、空对象/列表仍保留。Go直接输入的nil容器及map内nil list须按其真实表示保全，不在clone中改为空容器；map值nil输出null，在http有效分支是Core实际拒绝的header value。local未改null/unknown/numeric token原文保真与typed DB规范化分开，不能声称DB原文保真。
 
-旧 `RawSettings{}`、CreateTransport(raw)及原空renderer输出精确 `{}`，不seed任何新增默认。`RenderRawSettings(Config)`先原 `ValidateTransport(KindRaw, config)`，成功返回typed wire对象、独立深副本，完整输出所有明确成员；沿 C17-F02/F03 原直接 renderer→`streamSettings.rawSettings`，不在compiler手工截断或做第二生成器。Header.Type=none仍保存/输出其他 authored request/response，Core no-op不消费它们；不因选择type或折叠联清。不混入Sockopt/XMUX/security或DownloadSettings。
+旧 `RawSettings{}`、CreateTransport(raw)及原空renderer输出精确 `{}`，不seed任何新增默认。`RenderRawSettings(Config)`先原 `ValidateTransport(KindRaw, config)`，成功返回typed wire对象、独立深副本，完整输出所有明确成员；沿 C17-F02/F03 原直接renderer，保持现 `network=tcp`、`streamSettings.tcpSettings` wire路径，只补其typed RAW内容；不迁移network/wire别名，不在compiler手工截断或做第二生成器。Header.Type=none仍保存/输出其他 authored request/response，Core no-op不消费它们；不因选择type或折叠联清。不混入Sockopt/XMUX/security或DownloadSettings。
 
 最小真实校验：原kind/arm/matching/顺序保持；Header存在时Type须精确none/http（absent/null/空/未知不是自动none）；http下request/response Headers各value不得为nil（wire null，Core拒绝），允许空列表/空字符串。none下Core忽略request/response，不为此增加其业务校验。使用稳定 `transport.raw_*` finding与 `config.raw.header...`路径，按原稳定Code/Path排序；renderer失败沿原 `CodeRenderRawSettings` DomainError/context(path,validation_code)，zero typed output/无partial，不回显值。不要新增HTTP语法/状态范围/path/头名/tuning校验、trim、修复、网络探测或默认回填。
 
@@ -96,5 +96,7 @@ Xray-core `5ca6f4b7d4dc20a881d4330e498892697627ec0c`：`infra/conf/transport_met
 PM完成产品review/merge、完整相关文档/catalog、实际Worker final/accepted/精确archive请求及必要材料保全/原干净detached树回收后，短包delivered并自然final；已登记机械归档pending独立处理，不延长业务。PM自身验收/归档/assigned树由Supervisor。无DownloadSettings（独立StreamConfig）、完整Relay/Copy/Profile、Kind/组合切换、新API/schema/migration/身份源/第二生成器；这些留原owner，独立文档链/旧Relay stack保持。
 
 ## 证据入口
+
+v1.1仅纠正v1的wire外层路径笔误：基线97680daa `compiler/inbounds.go:380–385`与`outbounds.go:263–268`均直接返回 `"tcp", "tcpSettings"`。固定Core兼容rawSettings并不授权本题更名。原预选RAW子对象input/wire literal不含外层键、字节保持，完整配置oracle使用原tcpSettings；来源及纠正记录在PM local，向同一Worker同步实际提交后继续。
 
 PM启动原生核验：assigned `.local/raw-transport-fields/pm/startup-evidence.json`及其RPC原件；12个本题catalog行已按CSV正常解析并对MD所有共同语义字段逐值相等，比较 `.local/raw-transport-fields/pm/catalog-comparison.json`。冻结提交、Worker创建/启动回执、独立预选、实现/验收/合并/生命周期证据沿本任务Issue和各自local单一入口续记，current不复制验收流水或预写终态。
