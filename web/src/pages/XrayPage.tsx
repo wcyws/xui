@@ -23,6 +23,7 @@ import { OutboundVLESSRealityEditor } from '../features/xray/OutboundVLESSRealit
 import { OutboundVLESSTLSEditor } from '../features/xray/OutboundVLESSTLSEditor';
 import { OutboundVLESSTransportEditor } from '../features/xray/OutboundVLESSTransportEditor';
 import { OutboundVLESSUpstreamEditor } from '../features/xray/OutboundVLESSUpstreamEditor';
+import { OutboundVLESSXHTTPEditor } from '../features/xray/OutboundVLESSXHTTPEditor';
 import { OutboundMuxEditor } from '../features/xray/OutboundMuxEditor';
 import { OutboundBasicEditor } from '../features/xray/OutboundBasicEditor';
 import { OutboundCreateEditor } from '../features/xray/OutboundCreateEditor';
@@ -278,6 +279,8 @@ function DraftEditor({ nodeId, onBusy }: { nodeId: string; onBusy: (busy: boolea
         <OutboundVLESSConnectionEditor key={`outbound-vless-connection-${formsEditKey}`} outboundsText={texts.outbounds} disabled={!!pending}
           onSubmit={(text) => editGroup('outbounds', text)} />
         <OutboundVLESSUpstreamEditor key={`outbound-vless-upstream-${formsEditKey}`} outboundsText={texts.outbounds} disabled={!!pending}
+          onSubmit={(text) => editGroup('outbounds', text)} />
+        <OutboundVLESSXHTTPEditor key={`outbound-vless-xhttp-${formsEditKey}`} outboundsText={texts.outbounds} disabled={!!pending}
           onSubmit={(text) => editGroup('outbounds', text)} />
         <OutboundVLESSTLSEditor key={`outbound-vless-tls-${formsEditKey}`} outboundsText={texts.outbounds} disabled={!!pending}
           onSubmit={(text) => editGroup('outbounds', text)} />
