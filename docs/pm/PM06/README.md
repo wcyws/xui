@@ -1,10 +1,12 @@
 # PM06 — Xray Stream, Security & Compiler
 
-## 当前能力：完整 RAW typed 字段与正常入出站表单 #2093
+## 已交完整 RAW typed 字段与正常入出站表单 #2093
 
 integrating `PM06-2093` 直属稳定 `SUPERVISOR`，唯一目标 [#2093](https://github.com/wcyws/xui/issues/2093)，tracking [#298](https://github.com/wcyws/xui/issues/298)。本题补完整 RAW acceptProxyProtocol、header none/http、request version/method/path/多值headers、response version/status/reason/多值headers，由已有 VLESS RAW 入站与普通 VLESS RAW 出站两个正常表单消费，沿原 Submit/local、Save、同 DB/key 新 Controller/browser 全实际控件回读及原完整 Compile。完整输入/presence/默认与方向、精确单写路径、Reference、随交材料和 PM 独立亲验分工只见 [冻结合同 v1.1](workers/raw-transport-fields.md)。旧空 RAW 输出保持 `{}`；内部 service_uuid/gate、身份 Binding、独立 A-B、历史、原失效key/两REALITY guard及其他表单保持。
 
 唯一产品 branch `codex/pm06-raw-transport-fields-2093`，唯一正式 Worker 由本 PM 创建/管理，detached返回提交；PM单写获准current/catalog并负责独立验收/review/merge和子链生命周期。启动原生证据在 assigned `.local/raw-transport-fields/pm/startup-evidence.json`，Worker实际启动回执及精确提交/运行/终态沿 #2093 记载，未核不称Active或完成。无辅助agent，默认Sol/high用于已核清有界实现；PM Sol/max。冻结与集成checkpoint不审批，无gating沿授权继续；完整目标才delivered，PM自身归Supervisor收口。DownloadSettings、Kind/组合切换、完整 Relay/Copy/Profile留原owner，旧已验能力按固定版本复用。
+
+PM 已独立审固定实现与五源材料，使用派工前不同 Cedar/Birch RAW 值、预封完整十二字段 literal oracle、新 DB/key 正常生产亲验：双表单20叶/6对象→原Save→新PID/profile全部实际控件回读→五次完整Compile，原Header.Type真实失败/同表单明确恢复及固定官方Core完整JSON配置检查均通过。全schema/table/BLOB及独立状态保持，相关Go/共享key/no-op/两guard/原Save失败/TS/normalbuild通过。完整材料与边界见 [PM独立验收](workers/raw-transport-fields.md#实际实现材料与-pm-独立验收)；精确merge/Worker/资源终态只取原Issue/消息箱。
 
 ## 已交 Hysteria2 出站上游认证与四字段表单 #1920
 

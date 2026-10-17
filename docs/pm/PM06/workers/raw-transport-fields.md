@@ -100,3 +100,23 @@ PM完成产品review/merge、完整相关文档/catalog、实际Worker final/acc
 v1.1仅纠正v1的wire外层路径笔误：基线97680daa `compiler/inbounds.go:380–385`与`outbounds.go:263–268`均直接返回 `"tcp", "tcpSettings"`。固定Core兼容rawSettings并不授权本题更名。原预选RAW子对象input/wire literal不含外层键、字节保持，完整配置oracle使用原tcpSettings；来源及纠正记录在PM local，向同一Worker同步实际提交后继续。
 
 PM启动原生核验：assigned `.local/raw-transport-fields/pm/startup-evidence.json`及其RPC原件；12个本题catalog行已按CSV正常解析并对MD所有共同语义字段逐值相等，比较 `.local/raw-transport-fields/pm/catalog-comparison.json`。冻结提交、Worker创建/启动回执、独立预选、实现/验收/合并/生命周期证据沿本任务Issue和各自local单一入口续记，current不复制验收流水或预写终态。
+
+## 实际实现材料与 PM 独立验收
+
+冻结v1.1原文为文档提交 `6dbad9f3cb8d80693a80535da7d82a5cc91c85de`、SHA256 `7d0933d65a927a651ce16a4bff65bfd294be19b2a0758f2f0f9cd6318e169aa9`；本节追加交付事实，未改变冻结行为。唯一Worker固定实现 `7eba4117a20bc823868748af2084b5b9bfb4b1c7`，PM集成为 `06385a4ed3a0a09ba754aab5dd7f54a8c53b91da`。17产品/定向测试文件均在allowlist，逐一字节相等；无编译器wire变更、API/schema/migration或新增Function边。完整源码及直接caller/consumer已亲读，PM独立review无未解决发现。
+
+PM本地单一入口是 assigned `.local/raw-transport-fields/pm/`；五源在同树 `../materials/{README.md,setup.sh,prepare.go,audit.py,run.py}`，可参数化命令和环境前提见README。`preselection-hashes.json`记录派工前RAW input/wire literals；`full-oracle-seal.json`在本人生产运行前封存独立baseline/edited完整十二字段响应。只因材料必需的core_binary参数追加过输入路径，前版及纠正记录保留；RAW与完整响应预期未变，不从实际输出反推。
+
+PM使用不同Cedar/Birch十叶值，含两条有序Path、每侧request/response各两个多值headers，独立新DB/key/端口亲跑正常 `web/build-production.sh`嵌入SPA→原Controller/SQLite生产链，结果在 `pm/run-01/`：
+
+- 两实际表单Cancel/Keep-no-op逐字保local；全部20叶/6对象明确编辑及折叠、原Submit零HTTP/持久，未Save Compile仍等于baseline。
+- 原Save、同DB/key新Controller PID `674533`→`674734`和新browser profile，全部实际scalar/Path/每键值列表与13 action/每目标回读；Header map记录实际行序，比较唯一键和每键有序列表，不要求typed持久化键插入序。
+- 五次成功Compile的config/json、身份/Binding/出站maps、warnings、validation、trace及其余四元数据，共十二返回字段逐值等于PM预封literal。saved=reopened=recovered，baseline=unsaved；只允许两tcpSettings内容派生差异。
+- 同普通RAW表单明确设非法Header.Type，原Save后Compile真实HTTP500/INTERNAL_ERROR/request_id/无data；同表单Set http、原Save/Compile恢复完整同值。错误不被UI业务validator吞掉。
+- 全46 schema对象/22表/42行及BLOB逐阶段快照；四次Save各仅目标Draft document/version/updated_at、version+1，非目标配置/另一Node、GlobalClient/Binding、内部ServiceUUID、独立非零A-B/水位/贡献历史/applied/revision/Task不变。两次正常启停、纯读/Submit/Compile均全库保持，PM另直接读最终SQLite与快照逐表核对。无意外sentinel连接。
+
+`pm/run-01/pm-independent-verification.json`是独立完整oracle/实际控件/全库核验结果；同目录保原HTTP请求响应、五完整Compile、controls JSON/截图、两browser traces、命令/源码与材料manifest、启动/清理日志。Go五相关包（transport/inbound/outbound/compiler/drafts）完整通过；PM本人运行两RAW组件和原Xray页材料，29旧入口选择（28组件，含两FinalMask协议选择）及另一RAW双向Submit/no-op、两REALITY生成guard、原Save失败code/request_id/text/target/Node/API/pending/reload/restore通过，HTTP模拟与生产证明分列。TypeScript和正常production build通过。未变源码不重跑旧VM/Core网络/Push矩阵。
+
+固定官方Core为Xray26.7.28、源码pin `5ca6f4b7d4dc20a881d4330e498892697627ec0c`，binary SHA256 `64d46afb80adea1bf97a0d467e83f4a9ac1ebd0995891e84bca3f1a1d1affb1d`；对本次完整未改写saved Compile JSON执行 `run -test -config`，退出0、`Configuration OK`，原件在 `core-proof.json`与`core-config-test.log`。官方version显示七位`5ca6f4b`。这只证配置消费，不声称HTTP camouflage、PROXY网络效果、Push或applied。正常polling保启用，预备无效加密私钥在SSH认证解析前失败；历史applied/Task和非零独立状态是明确保全前提，不冒现场执行。
+
+Worker五源与组件/page材料、三次实际attempt的输入/必要原件/manifest及失效原因沿本地delivery保全：run01为旧输入v前缀与原compiler规范化的预期前提，run02为材料错误要求官方八位短号；均保原失败，run03在原代码/新DB-key完成整链。PM运行的是最终已读五源，其hash和Worker checkpoint一致。完整Worker交付/自然final/PM验收/精确archive、必要材料转存、干净detached树回收以及唯一PR/review/merge结果只在[#2093](https://github.com/wcyws/xui/issues/2093)/[tracking #298](https://github.com/wcyws/xui/issues/298)/原消息箱登记，不在current预写终态；PM assigned树由Supervisor收口。

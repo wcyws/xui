@@ -1,10 +1,10 @@
 # PM16 — Web Application & Operations UI
 
-## 当前集成：完整 RAW 两表单 #2093
+## 已交完整 RAW 两表单 #2093
 
 integrating PM06-2093 在 [唯一合同](../PM06/workers/raw-transport-fields.md)内集成 provider、clone、renderer 与 Web 两 consumer；永久 PM16 ownership 保持。已有 VLESS RAW 入站和普通 VLESS RAW 出站编辑十叶字段、Header/Request/Response presence、有序 Path 与每键有序多值 Headers，沿原 editGroup/formsEditKey→Submit/local→Save→同 DB/key 新 Controller/browser 全实际控件回读→完整 Compile。普通出站复用 readVLESSUpstreamObjects，内部 service_uuid/冲突来源不转换，实际 Kind/security 只读。
 
-默认 Keep，明确 Set/Unset 与对象 Keep/Use/Unset；不 trim/seed/按 type 联清。旧空 RAW 仍 {}，typed null 规范化与 local 未改原文分开；原 tcp/tcpSettings wire 保持。原全部表单 Submit 含 no-op 双向失效、两 REALITY guard、目标/Node/API/pending/Save 失败保 local，身份 Binding/独立 A-B/历史保持。HTTP request/response 和 acceptProxyProtocol 按实际客户端/服务端方向提示，保存/配置消费不宣称网络效果或 applied。PM 独立亲验和精确产品/Worker/资源终态续记原 #2093；DownloadSettings、Kind/组合切换、完整 Relay/Copy/Profile 仍归原 owner。
+默认 Keep，明确 Set/Unset 与对象 Keep/Use/Unset；不 trim/seed/按 type 联清。旧空 RAW 仍 {}，typed null 规范化与 local 未改原文分开；原 tcp/tcpSettings wire 保持。原全部表单 Submit 含 no-op 双向失效、两 REALITY guard、目标/Node/API/pending/Save 失败保 local，身份 Binding/独立 A-B/历史保持。HTTP request/response 和 acceptProxyProtocol 按实际客户端/服务端方向提示，保存/配置消费不宣称网络效果或 applied。PM 已以派工前不同值、新DB-key与完整literal oracle独立生产亲验20叶/6对象、原Save/新PID-profile全控件/完整Compile/真实失败恢复和Core配置消费，相关共享key/两guard回归通过；[完整证明](../PM06/workers/raw-transport-fields.md#实际实现材料与-pm-独立验收)及精确产品/Worker/资源终态取原 #2093；DownloadSettings、Kind/组合切换、完整 Relay/Copy/Profile 仍归原 owner。
 
 ## 已交普通 VLESS/XHTTP 27 字段与同级 XMUX 六字段 #2091
 
