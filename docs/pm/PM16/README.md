@@ -4,7 +4,7 @@
 
 唯一 integrating `PM16-2083` 直属稳定 `SUPERVISOR`，任务 [#2083](https://github.com/wcyws/xui/issues/2083)、领域 [#5](https://github.com/wcyws/xui/issues/5)，[本周期](https://github.com/wcyws/xui/issues/1403#issuecomment-6228157754)结束后用户手动交接。完整能力、精确路径、Worker随交材料和PM派工前不同Lotus WS+TLS/max-level输入/oracle只在[冻结合同](workers/outbound-vless-upstream-form.md)。目标为已有普通上游六实际字段→原Submit/Save→同DB-key新Controller/browser六控件回读→原完整Compile；保内部service_uuid、原九字段/gate、入口身份Binding/独立A-B与历史。复用已交#2081未改后端/Core网络证据，无VM、辅助agent、业务删除或transport/security编辑扩张。
 
-PM首核已确认capi自有环境/认证/sudo，正式持久thread/非空turn与native列表、实际Sol/max及never/full，assigned唯一branch clean且HEAD为原基线。完整合同已提交 `d4a5f0b2a998f1858f2c0cca8bec30ee615d7ddc`，唯一新正式 `WORKER-PM16-2083` 已在同commit detached树启动，actual Sol/high/never-full与持久列表已核；Worker已status回报实际环境、完整合同与边界理解，继续真实源码阅读和实现。PM独立验收/合并尚未完成。实际启动回执、输入hash、独立验收与生命周期/资源终态沿本题Issue/消息箱及assigned `.local/vless-upstream-form/`，PM自身树保留给Supervisor收口。
+PM首核已确认capi自有环境/认证/sudo，正式持久thread/非空turn与native列表、实际Sol/max及never/full，assigned唯一branch clean且HEAD为原基线。完整合同已提交 `d4a5f0b2a998f1858f2c0cca8bec30ee615d7ddc`，唯一新正式 `WORKER-PM16-2083` 已在同commit detached树启动，actual Sol/high/never-full与持久列表已核；Worker已status回报实际环境、完整合同与边界理解，六字段实现/定向组件已推进，正在补完整生产材料。原链暂停已按最新用户授权解除，PM统一send原Worker/thread/配置续跑；后续模型限流由直属链沿原任务续推，不另暂停/创建。PM独立验收/合并尚未完成。实际启动回执、输入hash、独立验收与生命周期/资源终态沿本题Issue/消息箱及assigned `.local/vless-upstream-form/`，PM自身树保留给Supervisor收口。
 
 ## 已交 Dashboard 跨 Node 最近已保存在线身份去重 #2079
 
