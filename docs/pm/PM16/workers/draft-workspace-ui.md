@@ -168,11 +168,15 @@ Zcode：本轮fresh四公开label队列为空；这是主线核心consumer，DTO
 
 ## 已有普通 VLESS 上游六字段 consumer #2083
 
-[#2083](outbound-vless-upstream-form.md)沿同一C29-F04/F06 local→editGroup/formsEditKey→原Save→同DB-key新Controller-browser实际控件→原完整Compile，维护已有普通RAW/XHTTP/WS/gRPC上游address/port/id/encryption/flow/可选uint32 level。共享Keep/Set/Unset、敏感摘要/password、lossless未改成员和全部实际表单Submit含no-op/两REALITY生成guard保持；实际Kind只读，原transport/security/全部arm和另三组保留。id absent/null/空仍能Set恢复，非空内部service_uuid/双来源不可转换，不生成或借GlobalClient。完整行为、随交材料、派工前PM不同输入/oracle和独立亲验只取新合同；#2081未改backend/Core网络证据按版本复用，不扩大本旧workspace/内部九字段/FinalMask历史验收或TLS-REALITY-DownloadSettings/完整Relay/Push范围。
+[#2083](outbound-vless-upstream-form.md)沿同一C29-F04/F06 local→editGroup/formsEditKey→原Save→同DB-key新Controller-browser实际控件→原完整Compile，维护已有普通RAW/XHTTP/WS/gRPC上游address/port/id/encryption/flow/可选uint32 level。共享Keep/Set/Unset、敏感摘要/password、lossless未改成员和全部实际表单Submit含no-op/两REALITY生成guard保持；本六字段参数表单实际Kind只读，原transport/security/全部arm和另三组保留；同源原Basic普通组合切换仅取[#2099](outbound-combination-form.md)。id absent/null/空仍能Set恢复，非空内部service_uuid/双来源不可转换，不生成或借GlobalClient。完整行为、随交材料、派工前PM不同输入/oracle和独立亲验只取新合同；#2081未改backend/Core网络证据按版本复用，不扩大本旧workspace/内部九字段/FinalMask历史验收或TLS-REALITY-DownloadSettings/完整Relay/Push范围。
 
 ## VLESS RAW+REALITY 出站 FinalMask consumer 合同 #1940
 
 [#1940](outbound-vless-finalmask-form.md#pm-独立验收与交付)已接同 C29-F06 原 FinalMask 入口的已有 VLESS RAW+REALITY matching 对象目标，只写 nested vless.final_mask；TCP/UDP 完整有序 type+opaque JSON/QUIC14/typed Hop、lossless presence 与原 HY2/全部 formsEditKey/生成 guard 保持。PM 独立 normal production 亲验全部45实际值控件原Save、同DB/key新Controller新browser逐项inputValue回读/原Compile及一次原congestion失败显式纠正，全schema/14表12pure+2shutdown零写、3Save仅目标Draft/version-time每次+1通过；内部身份/BindingA-B非零政策账本历史与完整其他产物保持。完整字段/允许路径/source/实际输入结果/准备限制取本题，不扩本旧工作区历史应用证明或网络/Push/Relay 创建/永久 owner。
+
+## 普通 VLESS 出站组合 consumer #2099
+
+[#2099](outbound-combination-form.md)在原共同Basic目标/dialog/Submit明确四transport/三security，与tag/send_through共同local写；只普通来源，最终实际改组建唯一空arm，未改侧/unknown/精确token/认证/内部身份/高级值保持。原matching参数表单完成→原Save→同DB-key新Controller-browser实际控件→完整十二字段Compile仍唯一生成链，所有Submit含no-op与两guard沿原formsEditKey。聚合download不随父Kind联清，原父XHTTP限制真实失败后由返回XHTTP/现下载表单明确Unset恢复。完整最小source、全Document/全表保全、派前不同PM输入/literal独立亲验与实际产品终态只取新合同，旧workspace历史验收和其他owner不变。
 
 ## 七 P0 出站共同基础 consumer #1942
 

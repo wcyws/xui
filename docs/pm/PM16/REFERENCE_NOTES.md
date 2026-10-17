@@ -1,5 +1,11 @@
 # PM16 表单 Reference
 
+## 普通 VLESS 出站组合切换 #2099
+
+PM16-2099 本人实核固定 Xray-core `5ca6f4b7d4dc20a881d4330e498892697627ec0c` 与 3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e`。实际读 Core `infra/conf/transport_internet.go` 完整 TransportProtocol.Build/StreamConfig.Build：raw/tcp→tcp、xhttp→splithttp，WS/gRPC仍支持；REALITY只允许tcp/splithttp/grpc。读 3x-ui `frontend/src/pages/xray/outbounds/OutboundFormModal.tsx` 安全/网络选择、matching表单与 `outbound-form-helpers.ts` 的 newStreamSlice/applyNetworkChange：采用分层明确选择和未改安全组保留，不采用默认none/chrome、运行参数seed、fallback安全降级或整stream重建。
+
+实际对照 XUI 原入站组合最终值比较、Outbound Basic/普通source reader、typed VLESS source/matrix gates、DownloadSettings父XHTTP约束和唯一Save/FrozenCompile/SideOutbound renderer。只在原Basic明确切换普通两组已知arms；同Submit原共同字段、unknown/未改组/高级值与聚合download保留。坏matching arm不扩组合资格检查；不生成id/service_uuid或额外业务validator。原下载限制不放宽，返回XHTTP后现下载表单明确Unset闭环。完整合同、原source路径映射及派前独立输入/literal和实际验收取[唯一任务](workers/outbound-combination-form.md)；未变#2081–#2097按版本复用，无旧字段/Core/VM/Push矩阵。
+
 ## 普通 VLESS/XHTTP 27 字段与同级 XMUX 六字段 #2091
 
 PM16-2091 本人核共享只读 checkout 的固定版本：Xray-core `5ca6f4b7d4dc20a881d4330e498892697627ec0c`、3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e`。实际读 Core `infra/conf/transport_method.go:257–512` 的 SplitHTTPConfig/Build、Xmux 和独立 DownloadSettings；读 `splithttp/hub.go:176–224,354–369`、`dialer.go:476–495` 及同文件队列/MaxHeaderBytes 定位，区分客户端请求/会话/分块/节流/连接池与服务端 SSE/队列/回应时序/header 限制。ScMaxEachPostBytes 在两侧均有消费；本题仅证明现 typed 保存及原 SideOutbound 输出，不追加所有 Core 参数网络矩阵。Core 运行时默认和规范化不回填 Draft。

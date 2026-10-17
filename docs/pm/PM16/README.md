@@ -1,5 +1,13 @@
 # PM16 — Web Application & Operations UI
 
+## 当前普通 VLESS 出站组合切换 #2099
+
+新正式 integrating **PM16-2099** 直属稳定 **SUPERVISOR**，任务 [#2099](https://github.com/wcyws/xui/issues/2099)、tracking [#5](https://github.com/wcyws/xui/issues/5)，[上级周期](https://github.com/wcyws/xui/issues/1403#issuecomment-6242489250)。原 Outbound Basic 已有普通 VLESS 的 transport/security 明确两轴选择，与原 tag/send_through 同 Submit；现 matching 表单补齐→原 Save→同 DB/key 新 Controller/browser 实际控件回读→完整十二字段 Compile。完整来源、最终选择比较/单arm、未改保真、原失效/两guard、下载真实失败与显式恢复、精确 allowlist/随交材料/独立证明在 [合同 v1](workers/outbound-combination-form.md)；安排见 [PLAN](PLAN.md)。
+
+本人实际完整读原spec/provider/固定Reference，capi自有环境/Sol-max/never-full/非空turn/assigned Git与持久列表已核，实质回执取唯一PATH_MAP。冻结`ffefc7e9`后唯一正式WORKER-PM16-2099从detached树启动、actual Sol/high/never-full与本人取版回执已核；最终产品`42c89c48`及required五源/全部原inputs-outputs已交，PM已亲审并集成到`b16fba34`。本人用派工前封存不同Maple input/四阶段完整literal oracle、新DB-key，正常embeddedSPA亲跑通过：原Basic共同字段/两轴→现表单→下载保留真失败/现表单明确Unset恢复→单transport gRPC与单security REALITY→原Save/三新PID-profile实际控件回读/八完整十二字段Compile全等。全46schema/22表42行3BLOB保持；四能力Save及一次准备Save只目标三列每次+1，30旧入口双向Submit/no-op/两guard/Save失败、完整Page/TS/正常build通过。完整证据/独立Document与原下载cause核对见[PM验收](workers/outbound-combination-form.md#pm-独立验收与交付)。必要current/catalog与产品同一[PR2100](https://github.com/wcyws/xui/pull/2100)，产品review/merge与Workerclose资源收口由PM负责，不让Supervisor终验；精确Git/Role终态取原Issue/消息箱。
+
+只普通来源与支持 Kind；内部/双来源不转换，id 缺/null/空可原六字段明确修复。仅实际改变类别的已知 arms 清除，未改侧/unknown/账户/高级值及聚合 DownloadSettings 保留；父 XHTTP 约束保留，离开后原 Compile 真失败，返回 XHTTP经现下载表单明确 Unset再切换。无自动默认/安全降级/新backend-API-schema-依赖/业务代码删除、辅助agent或旧字段/Core-VM-Push矩阵。全原输入输出/必要资源唯一 PATH_MAP，旧回收目录按旧映射只读；完整 Relay/Copy/Profile和其他非紧密能力留原owner。
+
 ## 当前下载子表单：#2095
 
 integrating PM06-2095 已接普通 VLESS/XHTTP 一层独立 DownloadSettings typed/正常完整子表单，永久 PM16 ownership 保持。下载自身 endpoint、XHTTP27、明确选择 none/TLS/REALITY 与原客户端字段、可选 Sockopt/FinalMask/XMUX 使用原控件；父身份/Kind只读，原 Keep/Set/Unset、presence、lossless、editGroup/formsEditKey和两 REALITY guard保持。Sockopt只拆纯值控件复用，Submit零HTTP/持久，Save才保存，Compile只取已存值。
