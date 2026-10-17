@@ -4,7 +4,7 @@
 
 任务 [#2095](https://github.com/wcyws/xui/issues/2095)，领域 [#298](https://github.com/wcyws/xui/issues/298)、Web [#5](https://github.com/wcyws/xui/issues/5)。唯一 integrating PM06-2095 直属 SUPERVISOR；PM 创建、管理和验收唯一正式 Worker，无辅助 agent。管理员在正常 Xray 工作区给已有普通 VLESS/XHTTP 配置、编辑或明确移除一层独立下载连接，原 Submit → Save → 同 DB/key 新 Controller/browser 全实际控件回读 → 完整 Compile → 固定官方 Core 真实独立下载正负控闭环。
 
-行为合同保持 v1.1；实现与 PM 独立正常表单、全 authored 保存重开、完整 Compile、TLS 独立下载正负控已通过，保存后空对象的明确 Use 恢复也已在同 DB/key 新进程和新 profile 通过。当前待最终文档/唯一 PR 合并及 Worker 验收、归档、材料保全和干净树回收，**尚未交付收口**。PM assigned `/work/xui/.worktrees/pm06-xhttp-download-2095`，唯一 branch `codex/pm06-xhttp-download-2095`，起点 `094ec275afd986b734c3cbcab64f4d922c26b294`。原指派 v1 `/work/xui/.local/supervisor-xhttp-download-20261017/assignment.md`，sha256 `167eb13a4d88715fc269bb9f42d664b0a66381ea550b10d7e6709ac2ad5d3eb7`；同目录 issue-body/cycle 是完整授权，user-direction 是用户原文。首次原生自核及后续证据取 assigned `.local/xhttp-download-settings/pm/` 与原 Issue/消息箱。
+行为合同保持 v1.1；实现与 PM 独立正常表单、全 authored 保存重开、完整 Compile、TLS 独立下载正负控已通过，保存后空对象的明确 Use 恢复也已在同 DB/key 新进程和新 profile 通过。本页保存能力、证明与未修边界；唯一 PR 合并及 Worker 验收/归档/材料保全/干净树回收的精确终态只取原 #2095/消息箱，不从 checkpoint 推定收口。PM assigned `/work/xui/.worktrees/pm06-xhttp-download-2095`，唯一 branch `codex/pm06-xhttp-download-2095`，起点 `094ec275afd986b734c3cbcab64f4d922c26b294`。原指派 v1 `/work/xui/.local/supervisor-xhttp-download-20261017/assignment.md`，sha256 `167eb13a4d88715fc269bb9f42d664b0a66381ea550b10d7e6709ac2ad5d3eb7`；同目录 issue-body/cycle 是完整授权，user-direction 是用户原文。首次原生自核及后续证据取 assigned `.local/xhttp-download-settings/pm/` 与原 Issue/消息箱。
 
 v1.1 只澄清固定 Core 日志夹具前提及面板 schema 的实际路径，产品行为/allowlist/原派工不变。固定 Core 默认 warning，而必需下载 endpoint 日志为 info；允许基线准备时由原 RawPatch 保存 `{ "log": { "loglevel": "info" } }`，全部 Save/Compile/正负控保持该原输入。RawPatch 不构造/修改下载字段，不新增产品路径或改写 Compiled.JSON；PM oracle 的这项元数据修订保原封存和原因记录，不从运行结果反推预期。
 
@@ -44,7 +44,7 @@ C17-F03 在原 XHTTP 分支唯一合成 `streamSettings.xhttpSettings.downloadSe
 
 ## 正常表单
 
-接入现 `OutboundVLESSXHTTPEditor`，只通过原普通 source reader 选择已有 ordinary VLESS/XHTTP。父身份、Kind、账号与上层组合只读；已有缺凭据恢复仍走原六字段表单。下载是一组可折叠字段，初始 Keep；明确 Use 编辑/创建，Unset 移除。创建只建立本题固定 XHTTP 结构，不预填地址/端口/security/字段值。
+接入现 `OutboundVLESSXHTTPEditor`，只通过原普通 source reader 选择已有 ordinary VLESS/XHTTP。父身份、Kind、账号与上层组合只读；已有缺凭据恢复仍走原六字段表单。下载是一组可折叠字段，初始 Keep；明确 Use 编辑/创建，Unset 移除。创建只建立本题固定 XHTTP 结构，不预填地址/端口/security/字段值。原 typed Save 的空下载可读回空 Kind/null XHTTP；该未选择形态允许正常恢复，只有明确 Use 补固定 xhttp/XHTTP，Keep 原文本和其他 arms保全，非空其他 Kind仍拒绝。
 
 endpoint 两字段、XHTTP 27、自己的 security Kind 及 TLS 13 客户端字段/REALITY 五客户端字段、Sockopt、FinalMask、XMUX 都使用原 Keep/Set/Unset 与对象 Keep/Use/Unset。security Kind 是管理员明确选择；TLS/REALITY matching 对象通过明确对象操作维护，不按 Kind 自动删除其他成员、生成凭据或 seed chrome。服务端 TLS/REALITY 成员可原样存储，客户端控件和 SideOutbound 输出保持原边界。AllowInsecure=true 保原 Save 语义并在原 Compiler 拒绝，不自动 pin。
 
@@ -89,3 +89,29 @@ PM 同 PR 更新 assignment docs_existing/docs_new 精确名单：PM06 本能力
 消息箱 `/work/xui/tools/role-mailbox/role-mailbox --db /work/xui/.local/role-mailbox/state.sqlite3`；Worker parent PM06-2095，PM parent SUPERVISOR。首次真实来源/非空 turn/model-effort/never-full/自有环境/cwd/HEAD/持久列表自核后写自己的 startup 并 status。首次 Worker 启动由 PM 核 actual turn/config/list 后登记回执。冻结和能力集成 checkpoint 发布精确版本给 Supervisor，取得/集成回执沿原链；检查点不审批，无真实 gating 继续。普通 status 静默，完整目标才 delivered。只等下级且无独立工作按 DELIVERY 自然结束 turn/事件接续，不造 noop/假状态。
 
 保全旧身份/gates/shared key/两 guard/独立 A-B/历史，原 c002、PM17 refs、old-stack.bundle、#2056、Role probe、旧 Relay及独立文档链资源不接管、不回收。本题只证明保存/编译及这一条独立下载消费，不宣称 applied/完整 Relay，不扩所有 mask/XMUX/OS/VM/Push 矩阵。需节点优先原授权 10.1.2.22，秘密仅本地受限 profile；新基础设施/真实产品权限冲突沿原链。技术实现按完整 Reference 自主；业务删除先获用户授权。
+
+## 实际实现材料与 PM 独立验收
+
+唯一 Worker 返回四个连续产品提交 `4dffb533`、`1b976ce2`、`fb76e02f`、`e19ed855`；PM 独立审完整 diff/spec/原调用链和最小材料，并分别集成为 `0010fcd1`、`c4bea875`、`d79127ad`、`f73cb209`。typed 聚合/双 carrier 深clone、原 XHTTP 唯一合成、完整下载子表单与受控 Sockopt 复用已接实际生产链；没有改旧叶、API/schema/migration、identity、Copy gate或第二生成/失效来源。真实校验新边按补充授权同步双方/edge，永久 PM05/PM06/PM16 ownership保持。
+
+最小 runnable 材料仍为 `README.md/setup.sh/prepare.go/audit.py/run.py` 五源，原来源只取 #2093 PATH_MAP 的材料源码，不取旧 input/DB/key/run。Worker `.local/xhttp-download-settings/materials-v3-manifest.json` 固定五源版本，PM 独立材料/输入/原件在 assigned `.local/xhttp-download-settings/pm/`，最终保全路径与精确 Git/Role/资源终态由原 #2095/消息箱给出。prepare 使用实际 migrations/repositories；run 构建正常 embedded SPA，走原 HTTP/typed Save/Frozen Compiler，全响应与全库断言可读。独立输入、key/private cert仅本地受限保留，不提交或公开。
+
+PM 在 Worker 创建前封存不同 Willow/Alder 输入和完整十二成员 literal oracle，原四文件及 hash保留；v1.1只补原 RawPatch 的 info日志元数据。原 schema键名适配、独立 REALITY五字段 oracle都在运行前封存，没有从实际产物反推预期。PM input02 SHA256 `9f1751a87cbe792eb774ae02b5697bb073b17a0a6e38a94fb0459ad317196a71`，只相对 input01 改新 DB/key路径；字段值和 oracle不变。
+
+PM 正常 production `attempt02` 亲验：全部 authored XHTTP27/TLS13/Sockopt/HE/XFF、FinalMask/QUIC/UDP-hop和XMUX6，经原Submit（零HTTP/写库）→Save→同DB-key新Controller PID `783928/784066` 和两个新profile的88实际值/类型/列表/map/presence回读；独立REALITY五客户端值也经原保存/表单回读/完整Compile。12个完整响应与预封literal逐成员一致，包含config/json、warnings/validation、身份/Binding/outbound map/trace和未改字段；baseline=unsaved，saved=reopened=recovered，移除未Save仍旧、保存移除回baseline、明确恢复回rich。AllowInsecure=true 的原 HTTP500/no-data失败经同表单明确false恢复；domain原错误仍含 `vless.download_settings.security.tls.allowInsecure` 和 `security.tls_allow_insecure_unsupported`，公开HTTP沿原generic envelope。
+
+27次纯操作/Compile完整前后快照相等；9次Save各只目标Draft的document/version/time，version每次+1。全部46 schema对象、22表42行含三BLOB，另一Node、Client/Binding/stat、非零独立A-B/水位/历史/revision/applied/Task原值保持。正常polling未关闭，无效本地SSH夹具隔离远端，不冒Node健康或应用。独立离线审查入口 `independent-acceptance-audit.json`、全部原HTTP/Save快照/控件截图/browser trace与cleanup保留。
+
+单条实际独立TLS下载使用正常下载表单明确Set/Unset→原Save→另一完整Compile的预选runtime，完整HTTP `data.json`原字节SHA256 `7c0dfec25aee5102eed2ebf65ea718f503058e41afbc1d86e6827d4249bb4f57`，没有产物剪值/改写。父 `willow-upload.test:61213` packet-up和独立 `willow-download.test:61214` TLS/H1前端透明转发原HTTP到同一官方Core handler/session服务PID `785121`；不同Host由明确空Host的服务夹具接收，Path/session仍兼容。固定官方Core binary SHA256 `64d46afb80adea1bf97a0d467e83f4a9ac1ebd0995891e84bca3f1a1d1affb1d`，Browser Dialer禁用。新Core/client PID `785136` GET/POST200同session取得marker143bytes；只关闭下载listener，PID `785150` 新client取不到marker（仅2bytes）、上传/backend仍活；恢复后PID `785164` 新共享session再取得marker143bytes。三阶段完整JSON hash相同，下载endpoint日志、连接、原HTTP响应/marker、全部进程exit0和七ports释放见 `attempt02/core-network-proof.json`/原件。
+
+最终空对象修正由PM原真实保存样本验证：typed `download_settings={}`读回address空/port0、transport.Kind空及null arms。失败原件保留，最终 `f73cb209` 在同失败DB/key经正常明确Use补固定XHTTP结构、管理员设值、原Submit/Save/完整Compile、新Controller PID `797437/797538` 与两新profile实际回读通过；完整runtime仍为上述hash，其余全库/Node/文档仅目标Save三列+1。Keep保原lossless text，其他非空Kind仍拒绝，不默认endpoint/security。证据 `typed-empty-recovery02/{result.json,recovered-save-before.json,recovered-save-after.json,new-profile-runtime-response.json}`。
+
+PM定向Go outbound/compiler/controller drafts、下载组件及受改原入出站Sockopt、XrayPage reciprocal Submit/no-op/两REALITY guard/目标-Node-API-pending/原Save失败检查均通过；最终空对象组件和正常production build亦通过。后两产品提交只动下载helper/原组件测试，backend/叶和runtime字节未变，旧独立Core正负控按固定版本复用，没有重跑扩大矩阵。旧Worker run05/06及PM attempt01的reality/runtime Save磁盘快照曾被同名Compile覆盖，运行内Save检查保留但不能冒原Save快照；材料v3仅修文件名，PM新attempt02保留分离的原Save/Compile快照，所有旧attempt原件不改写。
+
+### 旧 QUIC wire 兼容缺口
+
+旧C16-F06 `internal/xraymodel/advanced/finalmask_render.go:21` 直接输出 `*QuicParamsConfig`，`finalmask.go:84` 的 `UdpHop.Interval Int32Range` 为 `{from,to}`。固定Core `infra/conf/common.go:313-329` 的 `Int32Range.UnmarshalJSON` 只接受整数或`"1-2"`字符串；`transport_internet.go` QUICParams消费该scalar。受影响叶为 `streamSettings.xhttpSettings.downloadSettings.finalmask.quicParams.udpHop.interval`。本题不在下载helper修wire/绕过原renderer，后续owner明确为PM06/C16-F06。
+
+Worker首失败 `ui-attempt01/core-config-test.log` 原错误为 `Invalid integer range, expected either string of form "1-2" or plain integer.`；input SHA256 `3a9dae31d220204c0f0c0b1fd6cd08583f19dfac0433da608d121bdf310a1562`、完整产物SHA256 `e13d51bc61206ebbf03b1a7c515339d5bd2e11139a3ea004b12a8bd1ce3b88c1`、原Core错误log SHA256 `15de13be22e109ccf48429a63a015e9b6ea00ff6b30d972e87cb94b9226ca0ad`。PM `attempt02/rich-core-rejection.log` 同错误，完整rich产物SHA256 `435b990cc62461643a071c1b642fa006945498e17a9120b2dcbb7d8cf628eb9a`、原错误log SHA256 `cc82c5120413b0b244bfd2e77ac8f4a5469b905329885d4b9468e5361de7e7b7`。PM input01及其rich失败也保留，完整原文/路径/hash汇总 `old-quic-compatibility-gap.json`。
+
+已证明rich所有authored组完整Save/新控件回读/完整Compile；QUIC Core解析兼容与QUIC网络消费**未通过**。TLS成功来自随后正常表单明确Unset/Set、Save和另一完整Compile，不将旧失败改写成成功，也不因此阻断本题其余完整可执行目标。Supervisor已取得该旧能力缺口，周期后沿PM06/C16-F06接续；本任务不扩旧叶写入名单或全Core/VM/Push/mask/XMUX矩阵。

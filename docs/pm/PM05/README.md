@@ -58,7 +58,7 @@ Worker WS+TLS/level0 实跑与 PM gRPC+TLS 证明互补，RAW/XHTTP 不声明全
 - PM00 common result/error contracts
 - PM17 同次冻结的 Draft/引用、按 stable ID 对齐的 typed inbound/outbound carrier，以及按实际入站协议投影的 PM04 持久身份；不是由 IR 读取 DB
 
-完整 XHTTP 入站字段由 integrating PM06 在 [#1859 合同](../PM06/workers/xhttp-inbound-fields.md)中接通。C11-F04/C12-F09 仍消费原 `Transport` 与同级独立 `XMUX`：新 XHTTP map、指针及 integer/range scalar 在 VLESS typed carrier 中隔离输入别名，交原 Compiler；不从最终 JSON 反建配置。共享出站 clone 随同类型适配，内部 ServiceUUID 出站 RAW+REALITY 限制保持；普通上游接续范围取 [#2081](workers/vless-upstream-draft.md)，普通出站 XHTTP27/同级 XMUX6 已由 #2091 接通；独立 DownloadSettings 按 [#2095](../PM06/workers/xhttp-download-settings.md)在 VLESS 聚合层一层 typed 保存/C13-F06与C13-F01 inactive arm 深clone，原六协议 Copy gate保持，不开放 VLESS Copy/Relay。当前实现与验收取该任务。PM 独立保存/同库重开/Compile/原显式 Push 与官方 Core 真实连接已通过，实际验收见该任务证据。
+完整 XHTTP 入站字段由 integrating PM06 在 [#1859 合同](../PM06/workers/xhttp-inbound-fields.md)中接通。C11-F04/C12-F09 仍消费原 `Transport` 与同级独立 `XMUX`：新 XHTTP map、指针及 integer/range scalar 在 VLESS typed carrier 中隔离输入别名，交原 Compiler；不从最终 JSON 反建配置。共享出站 clone 随同类型适配，内部 ServiceUUID 出站 RAW+REALITY 限制保持；普通上游接续范围取 [#2081](workers/vless-upstream-draft.md)，普通出站 XHTTP27/同级 XMUX6 已由 #2091 接通；独立 DownloadSettings 按 [#2095](../PM06/workers/xhttp-download-settings.md)在 VLESS 聚合层一层 typed 保存/C13-F06与C13-F01 inactive arm 深clone，原六协议 Copy gate保持，不开放 VLESS Copy/Relay。本题clone隔离和PM独立正常表单Save/新Controller-browser回读/完整Compile、TLS下载正负控已通过；旧QUIC wire未修及完整证明见该任务。其前述入站#1859原显式Push/Core证明按版本保留，不计为#2095 applied。
 
 **主要交付：**
 

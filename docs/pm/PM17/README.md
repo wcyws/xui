@@ -121,7 +121,7 @@
 
 ## 当前领域合同
 
-- [#2095 独立 DownloadSettings](../PM06/workers/xhttp-download-settings.md)复用原 typed Document Save/Get、CompileFrozen→BuildNodeIR 的 VLESS 聚合传递；one-level download_settings 用原 transport/security/advanced 叶类型，不改 Save/Frozen/schema/API/身份来源。可选 nil/null 原 typed 规范化，Save 仍仅目标三列；原 short transaction/版本/applied/revision/Client-Binding/非零独立 A-B/历史保持。当前实现和 PM 独立生产/下载消费状态只取任务，不以冻结冒已交。
+- [#2095 独立 DownloadSettings](../PM06/workers/xhttp-download-settings.md#实际实现材料与-pm-独立验收)已复用原 typed Document Save/Get、CompileFrozen→BuildNodeIR 的 VLESS 聚合传递；one-level download_settings用原叶类型，不改 Save/Frozen/schema/API/身份来源。PM独立正常表单全authored保存、新Controller/profile回读和完整十二成员Compile已通过；全46schema/22表42行含BLOB保持，Save仅目标document/version/time各+1。原short transaction/applied/revision/Client-Binding/独立A-B/历史保持，nil/null按原typed规范化；空对象保存后的空Kind可经明确Use正常恢复。TLS下载正负控不推Node applied，旧QUIC wire未修边界取任务。
 - [#2093 完整 RAW 合同](../PM06/workers/raw-transport-fields.md)沿原 typed Document Save/Get、同库重开、CompileFrozen→BuildNodeIR→C17-F02/F03→C14-F04 消费新增 RAW 十叶/多值 headers。可选 nil/null 由 typed 编码省略，明确 false/空串/[]/{} 保留；local 词法保真不等于 DB 原文保真。无新保存 API/schema/迁移/身份来源；身份/Binding、独立 A-B、历史/applied/revision/Task 及 Save≠Compile≠Push 保持。
 
 - [#1978静态链接来源合同](../PM15/workers/static-links.md)在 C10-F06 同 Function 增加 get-only `ReadAppliedExportSource`：短事务只读已有 Draft 的 LastAppliedRevision，事务后原 GetRevision 读取不可变 Frozen 并核目标 Node；原认证、版本/记录时间与读取时间保持。无指针、缺修订、错 Node 给源诊断，真实存储失败保 cause；不初始化或 Compile 当前 Draft，当前可解码而不可编译不阻断历史。显式 saved_draft 仍一次原 CompileFrozen、标未应用，原 CompilePreview/不可变/Save≠Push 不变。已接入正常静态导出，PM独立原Push形成applied、历史认证/当前不可Compile及saved新认证证明取唯一任务。

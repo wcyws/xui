@@ -2,7 +2,9 @@
 
 ## 当前下载子表单：#2095
 
-integrating PM06-2095 在 [唯一冻结合同](../PM06/workers/xhttp-download-settings.md)内接普通 VLESS/XHTTP 一层独立 DownloadSettings typed/正常完整子表单/Save 重开/完整 Compile 与真实独立下载正负控，永久 PM16 ownership 保持。只读父身份/Kind；下载自身 endpoint、XHTTP27、明确选择 none/TLS/REALITY 与原客户端字段、可选 Sockopt/FinalMask/XMUX；原 Keep/Set/Unset、对象 presence、lossless 和 editGroup/formsEditKey/两 REALITY guard保持。Sockopt 仅最小纯值/控件复用，不造业务 outbound；Submit 零 HTTP/持久、Save 才保存，Compile 只取已存值。当前冻结及唯一 Worker 实现中，尚未产品验收；PM 独立预封不同输入与全十二字段 oracle，随后本人生产亲验。旧能力不重做、指定资源保全、无辅助 agent/第二状态源或全 Core/VM/Push矩阵，业务删除未授权。
+integrating PM06-2095 已接普通 VLESS/XHTTP 一层独立 DownloadSettings typed/正常完整子表单，永久 PM16 ownership 保持。下载自身 endpoint、XHTTP27、明确选择 none/TLS/REALITY 与原客户端字段、可选 Sockopt/FinalMask/XMUX 使用原控件；父身份/Kind只读，原 Keep/Set/Unset、presence、lossless、editGroup/formsEditKey和两 REALITY guard保持。Sockopt只拆纯值控件复用，Submit零HTTP/持久，Save才保存，Compile只取已存值。
+
+PM 派工前不同 Willow/Alder 输入、完整十二成员 literal oracle 与新 DB/key 正常 production 亲验通过：全 authored 保存→新 Controller/profile 实际控件回读→完整 Compile、取消/no-op/unsaved/明确移除/原错误恢复和全库保全；保存后的空下载对象经明确 Use/原 Save/新 PID-profile 正常恢复通过。完整原 JSON 的 TLS 独立下载 marker→只关下载新连接失败→恢复新 session 成功；rich QUIC字段全存/输出，但旧 C16-F06 interval wire 被 Core 拒绝，原件和未修入口保留。最小材料、独立证明及精确合并/Worker收口入口见[任务验收](../PM06/workers/xhttp-download-settings.md#实际实现材料与-pm-独立验收)。旧能力按版本复用，不扩 Core/VM/Push矩阵或业务删除。
 
 ## 已交完整 RAW 两表单 #2093
 
