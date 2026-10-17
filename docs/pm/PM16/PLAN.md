@@ -2,7 +2,7 @@
 
 ## 当前普通 VLESS 上游客户端 TLS 十三字段 #2087
 
-[唯一冻结合同](workers/outbound-vless-tls-form.md)约定十三实际控件、原 Submit/Save、同 DB/key 新 Controller/browser 全控件回读、原完整 Compile 和 AllowInsecure 真失败/显式 false 恢复。PM 派工前已封存不同 Orchid WS+TLS 输入与完整 literal oracle，新 DB/key；唯一正式 Worker 交实现及可运行最小材料，PM 自己审 spec/diff/provider/材料并亲跑关键路径，必要 current/catalog 与产品同唯一 PR，完成 review/merge、Worker 业务验收与必要资源收口才整体 delivered。checkpoint 不作审批，无实际 gating 自动继续。
+[唯一合同与独立亲验](workers/outbound-vless-tls-form.md#pm-独立审查与生产亲验)的十三实际控件、原 Submit/Save、同 DB/key 新 Controller/browser 全控件回读、原完整 Compile 和 AllowInsecure 真失败/显式 false 恢复已由 PM 独立亲跑通过。派工前封存 Orchid WS+TLS 输入/完整 literal oracle 未变；五阶段完整响应、全 schema/22 表与四次目标 Draft 三列/version+1 已核。必要 current/catalog 与产品同一 [PR #2088](https://github.com/wcyws/xui/pull/2088)，精确 review/merge、Worker 验收/归档及资源事实沿原任务记录；全部 PM-owned 目标完成才整体 delivered，不追加非紧密目标。checkpoint 不作审批。
 
 #2081/#2083/#2085 按未变版本复用；RAW+REALITY 五客户端字段已有原入口，保持内部身份/gate、原表单/shared key/两 REALITY guard。没有 backend/API/schema/依赖/业务删除或新 Core 网络/VM/Push 矩阵。其余 REALITY、RAW/XHTTP/DownloadSettings、组合切换及完整 Relay/Copy 仍后继，不缩减总需求。归档机械尾项独立处理，PM 自己的树/归档留 Supervisor。
 ## Task 当前已接与 System 内核操作边界

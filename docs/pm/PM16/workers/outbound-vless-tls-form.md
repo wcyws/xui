@@ -147,3 +147,37 @@ capi 自有 HOME=/home/capi、CODEX_HOME=/home/capi/.codex、sudo；无辅助 ag
 Worker 首次真实集成 checkpoint→PM，PM scope/能力集成 checkpoint→Supervisor，报告不是审批，无 gating 继续。
 Worker 完成完整结果/原件与进程执行权交清后 delivered/自然 final；PM 独立终验/合并/验收/精确 close/archive 及必要原件保留后回收干净 Worker 树。
 只待必要下级结果且无独立工作时，登记具体依赖自然结束，由原事件接续；不循环等待维持 active。
+
+## PM 独立审查与生产亲验
+
+本结果在 [PR #2088](https://github.com/wcyws/xui/pull/2088)交付普通 VLESS/TLS 三组十三客户端字段 consumer；精确 merge、Worker 业务验收/原生终态/归档和资源事实沿 [#2087](https://github.com/wcyws/xui/issues/2087)/原消息箱记录。这里记录已经观察到的产品结果，不预写生命周期终态。
+
+实际五个产品路径为新 `OutboundVLESSTLSEditor.tsx`、`outboundVLESSTLSFields.ts`、原 `XrayPage.tsx`、新组件测试和原页面定向测试。helper 直接复用未改 HY2 TLS 十三定义、普通 VLESS reader 与既有 lossless apply；页面只挂原 `texts.outbounds/editGroup/formsEditKey/pending`。没有 Go/backend/API/schema/依赖改动或业务删除。来源、相关 shape、只读身份/Kind、server-only 保存过滤和原 renderer 行为均保持。PM 完整审产品 diff、真实 provider-consumer、固定 Reference、五份材料源及实际输入/断言，未用 Worker PASS 文本代独立判断。
+
+PM 从 assigned module 内五份最小源安装新本地依赖，使用上节派工前封存的 Orchid WS+TLS input/完整 literal oracle、新 DB/key 亲跑正常 `web/build-production.sh`，实际 production embedded SPA 和 Controller 经生产 migrations/原 HTTP/SQLite：
+
+- 原 JSON Save 建立普通目标，真实 Cancel/no-op 保原文；十三 action/value/string-row 控件明确 Set，折叠往返保输入，原 Submit 零 HTTP/DB 写。未 Save 的完整 Compile 等于 baseline。
+- 原 Save 保存十三值；同 DB/key 的不同 Controller PID、新 browser profile 从保存值打开十三实际控件并逐项读取 `inputValue/select/string rows`，空白、空行/重复/顺序、三个 bool 均与独立输入一致。
+- PM 自写检查不导入产品或 Worker oracle：baseline/unsaved/saved/reopened/recovered 五份原完整十二字段响应逐字段符合派工前封存的完整 literal config/json、API/policy/routing/stats、三 identity maps、warnings、原不可达内部 finding 和完整 trace；baseline=unsaved，saved=reopened=recovered。连接/WS/完整 stream/Mux/Sockopt、内部凭据和 server-only 三成员存储保持，出站仍按原 omitempty/SideOutbound 输出。
+- 同表单仅 AllowInsecure false→true，原 Save 成功，原 Compile 真实 HTTP500，通用 `INTERNAL_ERROR/internal error`，无 data/产物且零写；显式 true→false 再 Save 后恢复完整成功响应，不合成 pin/name。原 TLS renderer 的 AllowInsecure guard 未改。
+- 全实际 schema（46 sqlite_master 对象）/22 表/42 行/列/BLOB 均观察。四次 Save 仅目标 document/draft_version/updated_at 且各 version+1；全 Document 允许差量仅普通基线建立、十三 TLS 键、一次 true 与一次 false。纯读取/编辑/Compile/两启动/两正常退出零写，另一 Draft/身份/Binding/独立非零 A-B 水位贡献历史/applied/revision/Task 保持。两 Controller exit0，端口释放，sentinel 零连接。
+
+准备使用真实 migrations/配置/SecretCodec/Node/Draft/Client/Binding/revision repositories。applied/旧 succeeded Task 是明确历史前提；正常 polling 保持启用，两 Controller log 的原 `SSH_AUTH/ssh: no key found` 来自本题刻意无效的加密 SSH key、发生于拨号前，与前台保存/生成结果分列。这不证明外部 Node 健康或新应用。
+
+本题最小入口为各 assigned `.local/vless-tls-form/` 内五源 `README.md/setup.sh/prepare.go/audit.py/run.py`。PM 只取五源并逐哈希比对，置于本人 Go module 后运行：
+
+```sh
+bash "$material/setup.sh"
+PLAYWRIGHT_BROWSERS_PATH="$material/browsers" "$material/venv/bin/python" "$material/run.py" \
+  --repo "$assigned_repo" --input "$sealed_input" --run "$new_run" --go /usr/local/go/bin/go
+```
+
+`--run` 和 input.db_path 必须新且不存在，key 为本人的新持久 key；source、cache/profile、DB/key 和全部成功/失败原件仅本地。PM 原件索引为 `pm/acceptance.md`、`source/material-intake.json`、`pm/run-01/commands.json`/source-material-binary manifests、完整 HTTP/*-response/DB snapshots/actual-controls/PNG/两 browser traces、`pm/run-01/pm-independent-check.json`、`pm/run-01/cleanup.json`。后续保全位置由原任务 PATH_MAP 映射，秘密不打印/提交。
+
+PM 亲跑新 TLS、原 HY2 TLS/普通 VLESS 组件、实际页面 26 旧入口双向 Submit/no-op 和两 REALITY generation guards，以及原 Save 失败保 local、text/pending/reload/restore/Node/API 失效 seam、typecheck 和正常 production build 均通过；页面 HTTP 模拟与上面的真实链分别记证。初次并行组件的 Vite HMR 端口诊断保留，三个相关检查顺序重跑后干净通过。
+
+PM 额外核对脚本先后正确停止于两条超出原合同的断言：要求通用 API 错误暴露内部原因、要求 typed union 不出现原非活动 null arms。实读原 API/transport.Config/SecurityConfig 后只修这两条本地断言，初版/修订版 script/log 与理由保留；产品、材料、输入、封存 oracle 和生产运行原件不变。最终独立全量检查通过，不将准备或断言修正冒充产品变化。
+
+Worker 以不同 Juniper gRPC+TLS 输入完成同一正常 production run；PM 核过五源/全部 138 件必要原件的 hash-size-mode，重审其五阶段完整原响应、四次全库 Save 差量、十三实际控件和失败/退出原件。五份最终源与 PM 已亲读亲跑版本逐字相同；仅补强列表 Keep/Set 与无关 arm 保全测试，PM 集成后再跑该测试通过，运行时代码未变。
+
+本片只证明真实 UI→原 typed 保存→同库实际控件→完整 Compiler 消费。未改 #2081/#2083/#2085/#1936 依版本复用；没有新 Core/VM/Push/网络矩阵或全部高级 TLS 运行效果声称。其余 REALITY、RAW/XHTTP/DownloadSettings、组合切换与完整 Relay/Copy 继续原 owner；无获准未完成产品债。
