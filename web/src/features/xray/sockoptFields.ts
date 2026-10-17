@@ -1,5 +1,5 @@
 import { isLosslessNumber, LosslessNumber, stringify } from 'lossless-json';
-import { applyFields, fieldEdits, readXHTTPInbounds, type FieldDefinition, type FieldEdits } from './xhttpFields';
+import { applyFields, fieldEdits, fieldError, readXHTTPInbounds, type FieldDefinition, type FieldEdits } from './xhttpFields';
 
 type Row = Record<string, unknown>;
 export type ObjectAction = 'keep' | 'use' | 'unset';
@@ -33,8 +33,11 @@ const isObject = (value: unknown): value is Row => value !== null && typeof valu
 export const readSockoptInbounds: (text: string) => SockoptInbound[] = readXHTTPInbounds;
 export function readSockoptObject(inbound: SockoptInbound) {
   if (!inbound || !['vless', 'hysteria2'].includes(inbound.protocol)) throw new Error('Select an existing VLESS or Hysteria2.');
-  if (inbound.sockopt != null && !isObject(inbound.sockopt)) throw new Error('Selected sockopt must be an object, absent or null.');
-  const sockopt = (inbound.sockopt ?? {}) as Row;
+  return readSockoptValue(inbound.sockopt);
+}
+export function readSockoptValue(value: unknown) {
+  if (value != null && !isObject(value)) throw new Error('Selected sockopt must be an object, absent or null.');
+  const sockopt = (value ?? {}) as Row;
   if (sockopt.happyEyeballs != null && !isObject(sockopt.happyEyeballs)) throw new Error('happyEyeballs must be an object, absent or null.');
   if (sockopt.customSockopt != null && (!Array.isArray(sockopt.customSockopt) || !sockopt.customSockopt.every(isObject))) throw new Error('customSockopt must be an array of objects, absent or null.');
   return sockopt;
@@ -75,7 +78,12 @@ export function submitSockoptFields(text: string, index: number, action: ObjectA
 }
 export function applySockoptFields(inbound: SockoptInbound, action: ObjectAction, edits: FieldEdits, fastOpen: FastOpenEdit,
   heAction: ObjectAction, heEdits: FieldEdits, customAction: ObjectAction, entries: CustomSockoptEdit[]) {
-  const original = readSockoptObject(inbound);
+  readSockoptObject(inbound);
+  return applySockoptValue(inbound, action, edits, fastOpen, heAction, heEdits, customAction, entries);
+}
+export function applySockoptValue(inbound: Row, action: ObjectAction, edits: FieldEdits, fastOpen: FastOpenEdit,
+  heAction: ObjectAction, heEdits: FieldEdits, customAction: ObjectAction, entries: CustomSockoptEdit[]) {
+  const original = readSockoptValue(inbound.sockopt);
   if (action === 'keep') return false;
   if (action === 'unset') return removeValue(inbound, 'sockopt');
   const sockopt = { ...original };
@@ -92,4 +100,22 @@ export function applySockoptFields(inbound: SockoptInbound, action: ObjectAction
     const value = { ...entry.original }; applyFields(value, customSockoptFields, entry.edits); return value;
   }));
   return writeValue(inbound, 'sockopt', sockopt);
+}
+
+export type SockoptEdit = {
+ action: ObjectAction; edits: FieldEdits; fastOpen: FastOpenEdit;
+ heAction: ObjectAction; heEdits: FieldEdits; customAction: ObjectAction;
+ entries: CustomSockoptEdit[]; nextKey: number;
+};
+export function sockoptValueEdit(value: unknown): SockoptEdit {
+ const sockopt = readSockoptValue(value);
+ const entries = customSockoptEdits(sockopt);
+ return {action:'keep', edits:fieldEdits(sockopt,[...sockoptScalars,xffField]),fastOpen:fastOpenEdit(sockopt),
+ heAction:'keep',heEdits:fieldEdits((sockopt.happyEyeballs ?? {}) as Row,happyEyeballsFields),
+ customAction:'keep',entries,nextKey:entries.length};
+}
+export function sockoptValueInvalid(edit: SockoptEdit): boolean {
+ return edit.action === 'use' && (!!fastOpenError(edit.fastOpen) || [...sockoptScalars,xffField].some(d => fieldError(d,edit.edits[d.name])) ||
+ (edit.heAction === 'use' && happyEyeballsFields.some(d => fieldError(d,edit.heEdits[d.name]))) ||
+ (edit.customAction === 'use' && edit.entries.some(row => customSockoptFields.some(d => fieldError(d,row.edits[d.name])))));
 }

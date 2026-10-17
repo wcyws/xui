@@ -36,16 +36,17 @@ var ErrBuildVLESSOutboundIR = derr.New(CodeBuildVLESSOutbound, "vless outbound i
 // ID is the ordinary upstream account; ServiceUUID is the internal RelayLink
 // credential. Neither is an ingress GlobalClient identity.
 type VLESSConfig struct {
-	Address     string                   `json:"address"`
-	Port        int                      `json:"port"`
-	ServiceUUID string                   `json:"service_uuid"`
-	ID          *string                  `json:"id,omitempty"`
-	Level       *uint32                  `json:"level,omitempty"`
-	Encryption  string                   `json:"encryption"`
-	Flow        string                   `json:"flow,omitempty"`
-	Transport   transport.Config         `json:"transport"`
-	Security    security.SecurityConfig  `json:"security"`
-	FinalMask   advanced.FinalMaskConfig `json:"final_mask"`
+	DownloadSettings *XHTTPDownloadSettings   `json:"download_settings,omitempty"`
+	Address          string                   `json:"address"`
+	Port             int                      `json:"port"`
+	ServiceUUID      string                   `json:"service_uuid"`
+	ID               *string                  `json:"id,omitempty"`
+	Level            *uint32                  `json:"level,omitempty"`
+	Encryption       string                   `json:"encryption"`
+	Flow             string                   `json:"flow,omitempty"`
+	Transport        transport.Config         `json:"transport"`
+	Security         security.SecurityConfig  `json:"security"`
+	FinalMask        advanced.FinalMaskConfig `json:"final_mask"`
 }
 
 // BuildVLESSOutboundIR validates the supplied combination first, then applies
@@ -69,6 +70,10 @@ func BuildVLESSOutboundIR(outbound ResolvedOutbound) (OutboundIR, error) {
 	}
 	if outbound.Protocol != ir.ProtocolVLESS {
 		return OutboundIR{}, buildVLESSError(outbound.ID, "outbound protocol is not vless", "protocol", "outbound.protocol_mismatch")
+	}
+	if report := ValidateXHTTPDownload(outbound.VLESS); !report.Valid {
+		f := report.Findings[0]
+		return OutboundIR{}, buildVLESSError(outbound.ID, f.Message, f.Path, f.Code)
 	}
 	if outbound.VLESS.ID != nil {
 		if outbound.VLESS.ServiceUUID != "" {
@@ -181,6 +186,7 @@ func cloneVLESSConfig(config VLESSConfig) VLESSConfig {
 		level := *config.Level
 		config.Level = &level
 	}
+	config.DownloadSettings = cloneXHTTPDownload(config.DownloadSettings)
 	config.Transport = cloneVLESSTransport(config.Transport)
 	config.Security = cloneCopySecurity(config.Security)
 	config.FinalMask = cloneVLESSFinalMask(config.FinalMask)

@@ -206,6 +206,12 @@ func renderOutboundStreamSettings(input outbound.OutboundIR) (map[string]any, er
 		return nil, nil
 	}
 
+	if input.VLESS != nil && input.VLESS.DownloadSettings != nil {
+		if report := outbound.ValidateXHTTPDownload(*input.VLESS); !report.Valid {
+			f := report.Findings[0]
+			return nil, derr.New(CodeCompileOutbounds, f.Message).WithContext("path", f.Path, "validation_code", f.Code)
+		}
+	}
 	securityName, securityKey, securitySettings, err := renderOutboundSecurity(
 		securityConfig,
 		input.Protocol,
@@ -255,6 +261,13 @@ func renderOutboundStreamSettings(input outbound.OutboundIR) (map[string]any, er
 		}
 		xhttpFields := xhttpSettings.Map()
 		xhttpFields["xmux"] = xmux
+		if input.VLESS != nil && input.VLESS.DownloadSettings != nil {
+			download, err := renderXHTTPDownload(*input.VLESS)
+			if err != nil {
+				return nil, err
+			}
+			xhttpFields["downloadSettings"] = download
+		}
 		streamSettings[transportKey] = xhttpFields
 	}
 	return streamSettings, nil

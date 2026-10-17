@@ -468,7 +468,18 @@ export interface DraftFreedomPortRange {
   to: DraftNumber;
 }
 
+export interface DraftXHTTPDownloadSettings {
+ address: string;
+ port: DraftNumber;
+ transport: DraftTransport;
+ security: DraftSecurityConfig;
+ sockopt?: DraftSockoptConfig | null;
+ final_mask?: DraftFinalMaskConfig | null;
+ xmux?: DraftXMUXConfig | null;
+}
+
 export interface DraftVLESSConfig {
+ download_settings?: DraftXHTTPDownloadSettings | null;
   id?: string | null;
   level?: DraftNumber | null;
   address: string;

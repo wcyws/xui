@@ -68,6 +68,7 @@ func CreateOutbound(nodeID string, input CreateInput) (OutboundConfig, error) {
 		r.IP = slices.Clone(r.IP)
 		r.BlockDelay = cloneFreedomRange(r.BlockDelay)
 	}
+	c.VLESS.DownloadSettings = cloneXHTTPDownload(c.VLESS.DownloadSettings)
 	c.VLESS.Transport = cloneCopyTransport(c.VLESS.Transport)
 	c.VLESS.Security = cloneCopySecurity(c.VLESS.Security)
 	c.VLESS.FinalMask = cloneVLESSFinalMask(c.VLESS.FinalMask)
