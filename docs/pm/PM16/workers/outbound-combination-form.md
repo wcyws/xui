@@ -88,7 +88,19 @@ Worker 完整实现及必要材料交清后 delivered/简短 natural final；PM 
 
 ## Worker 本人证据
 
-由唯一 WORKER-PM16-2099 只在此节记录本人实际版本、Reference/实现/运行材料、真实验证和限制；不得预写 PM验收或未来 merge/archive。
+唯一 WORKER-PM16-2099 本人在 assigned detached 树实现原 Outbound Basic 普通 VLESS 两轴，与 tag/send_through 同 Submit；仅最终真正改变的类别替换已知 arms，unknown/未改组/ordinary id/internal service_uuid/DownloadSettings 与高级组保留。坏 matching arm 不额外限制组合资格；实际改变最终 WS+REALITY 才禁 Submit。沿原 editGroup/formsEditKey，无新接线或失效机制；下载说明明确 Save 保留 typed 值、Compile 才报告不兼容。
+
+本人启动原 HEAD `ffefc7e9b7ab420b45a9cbcf6a719d3655a12822`、冻结 v1 SHA256 `721ed52a32d19c08937c4a8eb7b4c95fe2f424fde7669bd51ceec64124178009` 与原 assignment SHA 已核；actual thread/turn、capi 自有 HOME/CODEX_HOME、Sol/high/never-full、同服务持久列表见本人 `.local/outbound-combination-form/startup-receipt.json`。PM 纯 docs `6d5022202025202d4272183ff6eaabe2c6e074e4` fetch/cherry-pick 到本人 detached `ee50ed1630f64860faa9e81da6af510127a7fca8`，本题 current 实读后 handled 回执；没有扩大 Worker 写权。完整适用 spec、直接 provider/consumer、源镜像比较和固定 Reference 本人实读版本/hash/取舍见 `read-evidence.json`。采用分层明确选择、最终值比较与未改安全保留；不采用面板自动降级 none、默认参数/chrome、整 stream/wire 重建或高级值联清。
+
+受影响 Basic、完整 Page、定向组合 Page 与 typecheck 通过。组件 HTTP 模拟核四 transport/三 security、Cancel/最终原值/no-op、坏组/内部隔离与普通缺 id、单侧/unknown/精确数值 token/下载保全、共同字段同 Submit、WS+REALITY 纠正；30 个原入口与组合 Submit/no-op 双向失效、两 REALITY guard、Save 失败保 local、text/pending/重读/恢复/Node/API 生命周期通过。准确命令/原日志及测试环境一次 build npm-ci 重装期间组件启动失败、随后原位重跑成功均保留于 `validation.json` 和原日志。
+
+本人独立 Rowan/Larch fixture，未读取 PM 预封 Maple input/oracle/key。最终 `worker-input-05.json` / 新 `worker-db-05.sqlite3` / 新持久 key，正常 `web/build-production.sh` 无 skip 的 embedded SPA → 原 Basic gRPC+TLS/tag/send_through → 现 matching 表单 → 未 Save Compile 完整旧值 → Save 保下载/原 Compile 500 无 data → 仅返回 XHTTP/保 TLS、现表单补齐及现下载明确 Unset → Save/新 PID-profile 实际 Basic/XHTTP/TLS/下载缺席回读 → 仅 transport gRPC/保 TLS → 仅 security REALITY/保 gRPC → Save/再新 PID-profile 实际 Basic/gRPC/REALITY 回读闭合。原 read-only CompileFrozen cause 实核 `outbound.download_parent_transport_invalid` / `vless.download_settings`，没有产品静默修复。
+
+最终 `run-05/`：8 次成功完整十二字段 config/json/三 identities maps/warnings/validation/trace 与四个运行前封存 literal 全等，1 次真实失败；23 个纯动作及启动/关闭跨度全 schema/每表每行/BLOB 零写。5 次 Save（含准备已有 ordinary 的一次）仅目标 Document/version/updated_at，version 每次 +1，全文 Document 仅合同允许差异；46 schema objects、22 表、42 行、3 BLOB 及独立非零 A/B/贡献水位历史、GlobalClient/Binding/internal、另一 Node/Draft、Task/revision/applied 保全。Controller PID `948052/948156/948268` 和三 browser profiles，全部 exit 0，端口已释放，正常 polling 的 invalid-key-before-TCP sentinel 零连接。
+
+全部 required 五源在本人 `.local/outbound-combination-form/materials/{README.md,setup.sh,prepare.go,audit.py,run.py}`，支持合同 `--repo --input --run --go` 与不同新输入。最终五源稳定 hash 见 `run-05/material-manifest.json`；`validation.json`、`final-package.md`、`manifest.json` 列本人全部 inputs/outputs/DB-key/source、确切命令与限制，失败原件保留。只定向取旧现存 PATH_MAP 指向的五源方法，没有复制旧 inputs/DB/key/结果/包；实际资源路径交 PM 维护唯一 PATH_MAP。
+
+证明只到原 UI/Save/同库新 Controller-browser 控件/完整 Compile：普通 fixture 通过原 textarea 仅在切换前建立；历史计量/applied/Task 为明确准备，正常 polling 隔离，不证明 Bootstrap、所有 Core 取值或 VM/网络/Push/应用。没有业务/fallback/兼容代码删除或 Go/API/types/schema/migrations/deps/lockfiles/scripts 修改。桌面侧栏不可见，已用同服务持久列表实核；PM 独立审查/亲跑、产品 review-merge 与生命周期收口由 PM 按原职责继续，此节不声称其验收完成。
 
 ## PM 独立验收与交付
 
