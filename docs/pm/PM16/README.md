@@ -1,10 +1,10 @@
 # PM16 — Web Application & Operations UI
 
-## 当前能力：已有普通 VLESS 上游六连接字段表单 #2083
+## 当前能力：已有普通 VLESS 上游 WS/gRPC 十三字段表单 #2085
 
-唯一 integrating `PM16-2083` 直属稳定 `SUPERVISOR`，任务 [#2083](https://github.com/wcyws/xui/issues/2083)、领域 [#5](https://github.com/wcyws/xui/issues/5)，[本周期](https://github.com/wcyws/xui/issues/1403#issuecomment-6228157754)结束后用户手动交接。完整能力、精确路径、Worker随交材料和PM派工前不同Lotus WS+TLS/max-level输入/oracle只在[冻结合同](workers/outbound-vless-upstream-form.md)。目标为已有普通上游六实际字段→原Submit/Save→同DB-key新Controller/browser六控件回读→原完整Compile；保内部service_uuid、原九字段/gate、入口身份Binding/独立A-B与历史。复用已交#2081未改后端/Core网络证据，无VM、辅助agent、业务删除或transport/security编辑扩张。
+唯一 integrating `PM16-2085` 直属稳定 `SUPERVISOR`，任务 [#2085](https://github.com/wcyws/xui/issues/2085)、领域 [#5](https://github.com/wcyws/xui/issues/5)，[本自然周期](https://github.com/wcyws/xui/issues/1403#issuecomment-6230189961)。完整能力/精确路径/Worker随交最小材料与PM派工前独立双目标输入、完整config/maps oracle只在[冻结合同](workers/outbound-vless-ws-grpc-form.md)。结果为已有普通VLESS出站WS5/gRPC8实际控件→原Submit/Save→同DB-key新Controller/browser十三控件回读→原完整Compile；未改六连接/security/内部service_uuid和九字段/gates、入口身份Binding/独立A-B及历史保持。PM负责独立审spec/diff/真实输入断言并亲跑、同PR必要领域/current/catalog、唯一产品PR合并、Worker验收/归档与必要资源；全部目标完成才delivered/final，自身树保留Supervisor。本轮没有周期末手动停派，上一轮边界已完成；新显式停令优先，限流沿原thread/配置续推，无辅助agent。
 
-PM首核已确认capi自有环境/认证/sudo、实际Sol/max/never-full与唯一assigned基线，合同 `d4a5f0b2` 冻结后创建唯一新Sol/high正式Worker。产品六字段已接原链；PM本人独立完整spec/diff/材料审查和预选Lotus WS+TLS/max/new DB-key正常生产亲验通过：六控件/原Save/同key新PID-browser回读/完整12字段Compile、Unset id失败同表单恢复，46schema对象22表42行保全，四Save仅目标三列各+1，其余纯读/退出零写。原内部/身份/A-B历史及stream保持，完整边界与最小source/成功失败原件取[PM独立验收](workers/outbound-vless-upstream-form.md#pm-独立审查与生产亲验)。原Worker已完整delivered，PM审最终末段和README模块前提、实际取读最新原文receipt，四执行source及已验产品不变。必要408份成功失败原件约21MB一次保全到PM私有目录，五source唯一运行位置及历史路径映射见[最终保全](workers/outbound-vless-upstream-form.md#pm-最终材料与证据保全)。唯一产品[PR #2084](https://github.com/wcyws/xui/pull/2084)同PR承接本能力/current/catalog；exact-head review/merge、Worker业务验收/精确archive和Git资源分别取本题证据，全部PM-owned收口后才能力delivered。原链已按用户恢复授权继续，模型错误保持真实历史。精确终态取同题Issue/消息箱，PM自身树保留给Supervisor处理。
+[#2083六连接字段](workers/outbound-vless-upstream-form.md)与[#2081普通id/level provider](../PM05/workers/vless-upstream-draft.md)已验收，只按未改版本复用；六字段正常生产保存/同库重开/完整Compile及原认证失败恢复、全schema/22表保全取原任务，旧Core网络不重跑。必要旧材料唯一入口 `/work/xui/.local/vless-upstream-form/2083/PATH_MAP.md`。本片不扩TLS/REALITY编辑、RAW/XHTTP/DownloadSettings、完整Relay/Copy/backend/API/schema/依赖或网络Push，不恢复accepted或进入独立文档Supervisor/旧Relay stack。模型默认Sol/max，唯一正式Worker按current默认Sol/high，有界consumer且provider/同类UI/Reference已清楚；实际启动/取版回执在本题Issue与消息箱。
 
 ## 已交 Dashboard 跨 Node 最近已保存在线身份去重 #2079
 
