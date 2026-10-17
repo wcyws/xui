@@ -173,4 +173,27 @@ PM成功链Controller `529558/529653` 均exit0且live PID已不存在，HTTP5841
 
 ## Worker 交付
 
-待唯一新 Worker 原位填写本人已核版本、实现/Reference/完整材料路径、实际运行与限制、资源交回及 final commit。
+WORKER-PM16-2083 本人于 2026-10-17 完成本合同 v1，直属 PM16-2083。assigned detached 树 `/work/xui/.worktrees/worker-pm16-vless-upstream-form-2083` 原冻结 `d4a5f0b2a998f1858f2c0cca8bec30ee615d7ddc`；实际 capi 自有 HOME `/home/capi`、CODEX_HOME `/home/capi/.codex`、认证/sudo已核，原持久 thread `01a14798-db2a-7581-baf5-a7528216ad26`，首核非空 turn/list与本次新非空 turn `01a14811-4585-73c3-b053-53e4cb955b40` 均实际 `gpt-6.1-sol/high/never/full`。环境/首核在同树 `.local/vless-upstream-form/worker/{environment.json,startup-live.json,startup-list.json}`。原限流错误及两次祖先 held/恢复按消息箱真实保留，不换模型、不创建 Role、无辅助 agent。
+
+产品 commit `93ceb96f3ce4b98e7e25b9e027eb51f8657d2ae5` 只六授权文件：独立六字段 editor/helper复用shared敏感/uint32/lossless，XrayPage原key接线、两定向组件及package测试注册。原内部九字段/helper/gates与全部 backend/API/types/schema/build工具未改；没有业务删除。`3d6c6075` 已取读并合为 `9e8ebf9e1cfac28338d423367c59e14d8960e5de`；PM发布的 `831e7175d93aa626ba5811b00d87e9f3221bbc46`（含 `eaa753fe` 与PM独立亲验）已fetch/read并合为 `900bea0bfa03c716a0e5671d08a624b91e005970`，回执原件 `worker/document-receipt.json`。本提交只填写Worker末段；PM验收及其它current/catalog仍PM单写。最终Worker提交准确hash在提交后写入 `worker/delivery.json` 的 `final_commit` 并向PM delivered，避免正文自引用提交hash；当前段所在commit即Worker末段交付提交。
+
+Reference本人实读固定3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e` 的完整普通vless表单和adapter普通arm，Xray-core `5ca6f4b7d4dc20a881d4330e498892697627ec0c` 的flat VLESS/uint32源码。完整文件路径/hash与采用/拒绝边界在 `worker/reference-read.json`：普通id/六键分组与原shared控件采用，443/none默认、vnext迁移/reverse测试字段/整wire重建不采用。真实Save/Frozen Compile/provider-consumer源码已直接读，不以摘要代spec。
+
+材料版本v1原位 `.local/vless-upstream-form/materials/{README.md,setup.sh,prepare.go,audit.py,run.py}`，最终五source SHA256见 `worker/final-material-manifest.json`。runner/prepare/audit/setup与最终成功run记录四hash逐项一致；README只补PM已实际证明的跨assigned Go internal前提：五最小原source放调用者assigned Go module内后运行，不复制全tree、不改执行源码，故不重跑已通过生产链。Node26.8.2/npm12.2.0、Python3.12、Go1.25.0及Playwright1.55.0/Chromium已实用；setup和完整依赖/参数/正常build启动停止命令见README。
+
+本人不同gRPC+TLS/level0 literal输入 `worker/input-1792207700032115392.json`，成功完整run为 `worker/run-1792207700032115392/`。实际命令（材料/source和输入hash、binary/hash及所有build/Controller执行argv另在run manifest/commands）：
+
+```sh
+material="$PWD/.local/vless-upstream-form/materials"
+PLAYWRIGHT_BROWSERS_PATH="$material/browsers" "$material/venv/bin/python" "$material/run.py" \
+  --repo "$PWD" --input "$PWD/.local/vless-upstream-form/worker/input-1792207700032115392.json" \
+  --run "$PWD/.local/vless-upstream-form/worker/NEW_RUN" --go /usr/local/go/bin/go
+```
+
+该原输入的DB已存在，重执行须另选自己新DB输入和不存在run目录；PM独立封存原input直接按README及其模块内source运行，Worker未代跑或改其input/oracle/key。普通目标由原JSON Save建立；六实际控件Submit→未Save Compile完整旧值→原Save→同DB/key新Controller和新browser六action/inputValue/password/隐藏摘要回读→完整Compile，空id原Save后HTTP500无data且零写→同表单Set恢复Save/Compile准确原值，全部exit0。原十二字段完整config/json、full GRPC8/TLS、API/policy/routing/stats、内部RAW+REALITY、三identity maps及每个原trace pointer均literal核；仅六settings准确派生差异，reopened/recovered完整等于saved，原内部不可达warning精确保持。
+
+完整实际46schema对象、22表42行全部列/原BLOB观察；14pure、两启动跨度及两shutdown零写，4Save仅目标document/draft_version/updated_at，2→3→4→5→6每次+1；另Node/全arm/service_uuid/入口UUID-HY2Auth-stat/Binding、非零独立A-B与水位贡献历史/applied/revision/旧Task-log保持。A准备用真实snapshot parser/ProjectTrafficSample及repository核3210/6540/97，B非零usage/history是独立准备；普通认证未SQL seed。正常polling保持并实际报invalid-private-key SSH_AUTH/no key found，dial前退出、sentinel零连接；准备/本地typed规范化与运行边界分别披露。
+
+原件 `run-1792207700032115392/{result.json,cleanup.json,commands.json,source-manifest.json,material-manifest.json,input-sha.json,prepared-db.json,final-db.json,*-before.json,*-after.json,*-response.json,*-compiled.json,*-audit.json,*-controls.json,*-controls.png,*-browser-trace.zip,*-controller.log,production-build.log}` 全部保留并在 `worker/final-evidence-manifest.json` 索引/hash。曾失败 `worker/run-01/failure.txt`（材料warning错误断言）及未完整run-02/run-03命令/原件、早期通过run-1792207558263857320均保持真实界限，不冒完整PASS；PM跨树首次失败及其独立第二次成功由PM原段负责。受影响组件/HTTP模拟24原入口双向Submit/no-op和两生成guard、原九字段、typecheck均已通过，日志 `worker/{component-upstream-final.log,component-page.log,component-internal.log,typecheck-final.log}`；正常embedded production build在成功run内通过，不重跑未变矩阵。
+
+最终run两Controller PID522626/522723均exit0且fresh已不存在，HTTP58436已fresh bind核释放，browser context/trace与sentinel均关闭，无VM/Core/SSH/Push运行或残留执行权。最小source/DB-key/成功失败原件仍保在本人assigned，交PM保全必要原件一次并修引用后由PM决定树回收；不打包/删除全tree、不碰c002/PM17/bundles/oldstack/shared。只证明控件/local/typed保存/重开/完整生成，不冒flow网络兼容、健康Node或applied；#2081未改backend/Core证据按版本复用。Worker完成本人约定结果并交commits/材料，PM独立最终review/PR2084合并、验收/archive和能力收口仍归PM；此处不冒accepted或整个PM周期完成。
