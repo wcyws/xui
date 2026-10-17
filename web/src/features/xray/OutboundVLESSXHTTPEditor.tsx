@@ -1,3 +1,5 @@
+import { OutboundVLESSXHTTPDownloadFields } from './OutboundVLESSXHTTPDownloadFields';
+import { downloadEdit, downloadInvalid, type DownloadEdit } from './outboundVLESSXHTTPDownloadFields';
 import { Fragment, useEffect, useMemo, useState } from 'react';
 import { InboundXMUXFields, XHTTPField } from './InboundXMUXFields';
 import { fieldEdits, fieldError, originalValue, xmuxFields, type FieldEdit, type FieldEdits } from './xhttpFields';
@@ -41,19 +43,20 @@ export function OutboundVLESSXHTTPEditor({ outboundsText, disabled, onSubmit }: 
         onClick={() => setOpened({ index: Number(selected), text: outboundsText })}>Edit outbound VLESS XHTTP fields</button>
     </> : null}
     {current ? <VLESSXHTTPForm outbound={inputs.rows[opened.index]} onCancel={() => setOpened(null)}
-      onSubmit={(edits, xmux) => { onSubmit(submitVLESSXHTTPFields(outboundsText, opened.index, edits, xmux)); setOpened(null); }} /> : null}
+      onSubmit={(edits, xmux, download) => { onSubmit(submitVLESSXHTTPFields(outboundsText, opened.index, edits, xmux, download)); setOpened(null); }} /> : null}
   </section>;
 }
 
 function VLESSXHTTPForm({ outbound, onCancel, onSubmit }: {
   outbound: ProxyOutbound;
   onCancel: () => void;
-  onSubmit: (edits: FieldEdits, xmux: FieldEdits) => void;
+  onSubmit: (edits: FieldEdits, xmux: FieldEdits, download: DownloadEdit) => void;
 }) {
   const { transport, security, xhttp, xmux } = readVLESSXHTTPObjects(outbound);
   const [edits, setEdits] = useState(() => fieldEdits(xhttp, outboundXHTTPGroups.flatMap((group) => group.fields)));
   const [xmuxEdits, setXMUXEdits] = useState(() => fieldEdits(xmux, xmuxFields));
-  const invalid = outboundXHTTPGroups.flatMap((group) => group.fields).some((definition) => fieldError(definition, edits[definition.name])) ||
+  const [download, setDownload] = useState(() => downloadEdit(outbound.vless as Record<string,unknown>));
+  const invalid = downloadInvalid(download) || outboundXHTTPGroups.flatMap((group) => group.fields).some((definition) => fieldError(definition, edits[definition.name])) ||
     xmuxFields.some((definition) => fieldError(definition, xmuxEdits[definition.name]));
   const change = (name: string, edit: FieldEdit) => setEdits((current) => ({ ...current, [name]: edit }));
   const fields = (group: typeof outboundXHTTPGroups[number]) => <div className="xhttp-fields">{group.fields.map((definition) =>
@@ -74,8 +77,9 @@ function VLESSXHTTPForm({ outbound, onCancel, onSubmit }: {
       <InboundXMUXFields side="outbound" original={xmux} edits={xmuxEdits}
         onChange={(name, edit) => setXMUXEdits((current) => ({ ...current, [name]: edit }))} />
     </details>
+    <OutboundVLESSXHTTPDownloadFields endpoint={outbound.vless as Record<string,unknown>} edit={download} onChange={setDownload} />
     <div className="draft-actions">
-      <button type="button" disabled={invalid} onClick={() => onSubmit(edits, xmuxEdits)}>Submit VLESS XHTTP to local Draft</button>
+      <button type="button" disabled={invalid} onClick={() => onSubmit(edits, xmuxEdits, download)}>Submit VLESS XHTTP to local Draft</button>
       <button type="button" onClick={onCancel}>Cancel VLESS XHTTP edit</button>
     </div>
   </div>;

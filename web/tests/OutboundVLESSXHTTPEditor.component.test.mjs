@@ -48,7 +48,7 @@ try {
   const dialogs = () => renderer.root.findAll((entry) => entry.props.role === 'dialog');
   assert.equal(control('Existing local VLESS XHTTP outbound').findAllByType('option').length, 3);
   await open();
-  assert.equal(renderer.root.findAllByType('select').filter((entry) => entry.props['aria-label']?.endsWith(' action')).length, 33);
+  assert.equal(renderer.root.findAllByType('select').filter((entry) => entry.props['aria-label']?.endsWith(' action')).length, 34);
   assert.match(markup(), /Original:|absent|null|9223372036854775807|-9223372036854775808|Client request headers/);
   await click('Submit VLESS XHTTP to local Draft');
   assert.equal(submissions.at(-1), input); // Keep is byte-for-byte no-op, including null Mode and conflicting XMUX.
@@ -185,6 +185,68 @@ try {
   await change('Headers key 2', 'Repeated'); await change('Headers value 2', 'last');
   await click('Submit VLESS XHTTP to local Draft');
   assert.deepEqual(parse(submissions.at(-1))[0].vless.transport.XHTTP.Headers, { Repeated: 'last' });
+  // The download subform submits through the same existing editor and lossless text.
+  await update({outboundsText: input}); await open();
+  await change('download_settings action','use');
+  const downloadScope=()=>renderer.root.find(e=>e.props['aria-label']==='Independent XHTTP download' && e.type==='details');
+  const dcontrol=(label)=>downloadScope().find(e=>['input','select','textarea'].includes(e.type) && e.props['aria-label']===label);
+  const dchange=async(label,value)=>{await act(async()=>dcontrol(label).props.onChange({target:{value}}));};
+  const dset=async(name,value,type)=>{await dchange(name+' action','set');if(type)await dchange(name+' type',type);await dchange(name+' value',value);};
+  await dset('address','download.example');await dset('port','24443');
+  await dchange('XHTTP action','use');await dset('Mode','stream-one');await dset('XPaddingBytes','001-003','text');
+  await dchange('security action','use');await dset('Kind','tls');await dchange('TLS action','use');await dset('ServerName','download.example');
+  await dchange('Reality action','use');await dset('PublicKey','kept-even-with-tls');
+  await dchange('sockopt action','use');await dset('tcpFastOpen','false');await dchange('happyEyeballs action','use');await dset('tryDelayMs','18446744073709551615');
+  await dchange('final_mask action','use');await dchange('quicParams action','use');await dset('maxIncomingStreams','9223372036854775807');
+  await dchange('xmux action','use');await dset('maxConnections','4');await dset('hKeepAlivePeriod','-9223372036854775808');
+  await click('Submit VLESS XHTTP to local Draft');
+  const ds=parse(submissions.at(-1));const leaf=ds[0].vless.download_settings;
+  assert.equal(leaf.address,'download.example');assert.equal(leaf.transport.XHTTP.Mode,'stream-one');assert.equal(leaf.transport.XHTTP.XPaddingBytes,'001-003');
+  assert.equal(leaf.security.Reality.PublicKey,'kept-even-with-tls');assert.equal(leaf.security.Kind,'tls');
+  assert.equal(String(leaf.sockopt.happyEyeballs.tryDelayMs),'18446744073709551615');assert.equal(String(leaf.xmux.hKeepAlivePeriod),'-9223372036854775808');
+  const unchanged=parse(submissions.at(-1));delete unchanged[0].vless.download_settings;assert.deepEqual(unchanged,parse(input));
+  const savedText=submissions.at(-1);await update({outboundsText:savedText});await open();await click('Submit VLESS XHTTP to local Draft');assert.equal(submissions.at(-1),savedText);
+  await open();await change('download_settings action','unset');await click('Cancel VLESS XHTTP edit');assert.equal(submissions.at(-1),savedText);
+  await open();await change('download_settings action','unset');await click('Submit VLESS XHTTP to local Draft');assert.equal(Object.hasOwn(parse(submissions.at(-1))[0].vless,'download_settings'),false);
+  // Existing {} and null do not acquire defaults during Keep/no-op.
+  for(const value of [null,{}]) {const rows=parse(input);rows[0].vless.download_settings=value;const text=stringify(rows);await update({outboundsText:text});await open();await click('Submit VLESS XHTTP to local Draft');assert.equal(submissions.at(-1),text);}
+  const emptyRows = parse(input); emptyRows[0].vless.download_settings = {};
+  await update({ outboundsText: stringify(emptyRows) }); await open(); await dchange('download_settings action', 'use');
+  await click('Submit VLESS XHTTP to local Draft');
+  const onlyStructure = parse(submissions.at(-1));
+  assert.deepEqual(onlyStructure[0].vless.download_settings, { transport: { Kind: 'xhttp', XHTTP: {} } }, 'Use creates fixed structure without endpoint/security/field defaults');
+  // The original typed Save expands {} to empty strings, zero and null arms.
+  const savedEmptyDownload = { address: '', port: 0,
+    transport: { Kind: '', Raw: null, XHTTP: null, WS: null, GRPC: null, Hysteria: null },
+    security: { Kind: '', TLS: null, Reality: null } };
+  // An empty saved download must recover through actual controls without a Kind JSON edit.
+  for (const original of [savedEmptyDownload, {}, { transport: null }, { transport: {} }, { transport: { Kind: null, XHTTP: null } },
+    { transport: { Kind: null, XHTTP: { Headers: { 'X-Kept': 'value' }, NoSSEHeader: false }, Raw: {} }, retained: { zero: 0 } },
+    { transport: { Kind: 'xhttp', XHTTP: { Headers: { 'X-Kept': 'value' }, NoSSEHeader: false } } }]) {
+    const rows = parse(input); rows[0].vless.download_settings = original;
+    const text = stringify(rows); await update({ outboundsText: text }); await open();
+    await click('Submit VLESS XHTTP to local Draft'); assert.equal(submissions.at(-1), text, 'Keep preserves incomplete transport text');
+    await open(); await dchange('download_settings action', 'use');
+    await dset('address', 'recovered.download.example'); await dset('port', '24443');
+    await dchange('XHTTP action', 'use'); await dset('Mode', 'packet-up');
+    await dchange('security action', 'use'); await dset('Kind', 'none');
+    await click('Submit VLESS XHTTP to local Draft');
+    const actual = parse(submissions.at(-1));
+    const expected = parse(text);
+    expected[0].vless.download_settings = { ...original, address: 'recovered.download.example', port: 24443,
+      transport: { ...(original.transport ?? {}), Kind: 'xhttp', XHTTP: { ...(original.transport?.XHTTP ?? {}), Mode: 'packet-up' } },
+      security: { ...original.security, Kind: 'none' } };
+    assert.equal(actual[0].vless.download_settings.transport.Kind, 'xhttp', 'explicit Use supplies fixed XHTTP Kind');
+    assert.deepEqual(actual, parse(stringify(expected)), 'recovery changes only explicit fields and fixed structure; retained arms/values stay');
+  }
+  for (const kind of ['raw', 'ws']) {
+    const rows = parse(input); rows[0].vless.download_settings = { ...savedEmptyDownload,
+      transport: { ...savedEmptyDownload.transport, Kind: kind } };
+    await update({ outboundsText: stringify(rows) }); await change('Existing local VLESS XHTTP outbound', '0');
+    assert.equal(button('Edit outbound VLESS XHTTP fields').props.disabled, true, `nonempty ${kind} download Kind remains rejected`);
+    assert.match(markup(), /download_settings transport must be XHTTP/);
+  }
+  console.log('Empty download explicit Use recovery: PASS (fixed XHTTP Kind/structure, actual endpoint/XHTTP/security controls, Keep text and retained arms/values)');
   console.log('OutboundVLESSXHTTPEditor public interactions: PASS (33 fields, Keep/Set/Unset, exact range/int64/presence, sibling XMUX, only target, no-op/cancel, JSON/shape and stale input isolation)');
 } finally {
   if (renderer) await act(async () => renderer.unmount());

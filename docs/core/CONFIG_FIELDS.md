@@ -20,9 +20,13 @@ P0 必须保留 3x-ui 当前模型中的现代字段，不得只实现 path/host
 - `serverMaxHeaderBytes`, `uplinkHTTPMethod`, `headers`
 - `uplinkChunkSize`, `noGRPCHeader`
 - `xmux`: `maxConcurrency`, `maxConnections`, `cMaxReuseTimes`, `hMaxRequestTimes`, `hMaxReusableSecs`, `hKeepAlivePeriod`
-- outbound 侧支持目标 Xray 版本存在的 `downloadSettings`
+- outbound 侧的独立 `downloadSettings` 已由 [#2095 合同及独立验收](../pm/PM06/workers/xhttp-download-settings.md#实际实现材料与-pm-独立验收)接通：普通 VLESS 聚合 `download_settings` 一层 optional typed 对象，显式 address/port、matching XHTTP27、独立 none/TLS/REALITY 与可选 Sockopt/FinalMask/XMUX，由原 C17-F03 唯一合成 wire。原 Save/Frozen 直接消费，无递归或第二身份来源。
 
 字段展示可分“常用/高级”，但保存、编译、导入和 Diff 不得丢字段。
+
+目标固定 Xray 26.7.28：父 stream-one不能配置下载，下层mode沿原validator；下载GET复用父session ID，但目标、安全、Host/Path与客户端池独立。父penetrate=true在Core内存阶段整体覆盖下层Sockopt，保存/输出两个原对象，不作merge或继承回填。下载仅TLS ALPN ["h3"]的实际H3与brutal拒绝以免Core panic，其他组合沿原叶验证。正常完整字段表单/原Save/新PID-profile回读/完整Compile及单条TLS下载正负控已PM独立亲验；不自动seed/剪值/联清，服务端字段保存/输出不推客户端效果。
+
+已发现旧C16-F06把`quicParams.udpHop.interval`输出为`{from,to}`，固定Core仅消费整数或range string，rich完整产物真实报`Invalid integer range, expected either string of form "1-2" or plain integer.`。本题QUIC字段全保存/编译通过，Core兼容未过，下载helper不改旧renderer；原失败/input/产物hash及PM06/C16-F06后续入口见[未修边界](../pm/PM06/workers/xhttp-download-settings.md#旧-quic-wire-兼容缺口)。
 
 
 ### C16.1 Sockopt 字段覆盖

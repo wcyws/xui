@@ -7,8 +7,8 @@
 新 Controller/browser 回读 → 原 Compile → 完整未改写官方 Core 上游 marker/错 id 负控。
 [完整合同、计划、Reference 与证明入口](workers/vless-upstream-draft.md)冻结普通认证和内部 ServiceUUID 两用途，
 保原内部 RAW+REALITY/canonical UUID gate、入口 GlobalClient/Binding/stat、旧数据与原显式 Push。
-普通输入/presence/clone/诊断自主冻结，不新增表单/HTTP/schema/身份层；丰富 VLESS 编辑、DownloadSettings、
-Copy/template/完整内部 Relay 仍归原 owner 后继。PM负责唯一 Worker、完整材料审核、独立生产亲验、同PR文档、review/merge及收口。
+普通输入/presence/clone/诊断自主冻结，不新增表单/HTTP/schema/身份层；丰富 VLESS 编辑沿 PM16 current；DownloadSettings carrier/clone 增量取 integrating PM06 [#2095](../PM06/workers/xhttp-download-settings.md)。
+Copy/template/完整内部 Relay 保原 owner 边界。PM负责唯一 Worker、完整材料审核、独立生产亲验、同PR文档、review/merge及收口。
 派工前独立 gRPC+TLS 输入/oracle/新 DB-key 已在任务点名的受限本地目录封存 hash；Worker 默认 WS+TLS、材料参数化。
 唯一正式 Worker 已完整交回实现与参数化材料；PM 审固定版本并独立亲验正常 production embedded SPA 的
 gRPC+TLS/max level、新 DB-key 原 Save/同库新 Controller-browser 回读/完整 Compile、官方 Core marker 及仅错上游 id 新连接负控，结果通过。
@@ -58,7 +58,7 @@ Worker WS+TLS/level0 实跑与 PM gRPC+TLS 证明互补，RAW/XHTTP 不声明全
 - PM00 common result/error contracts
 - PM17 同次冻结的 Draft/引用、按 stable ID 对齐的 typed inbound/outbound carrier，以及按实际入站协议投影的 PM04 持久身份；不是由 IR 读取 DB
 
-完整 XHTTP 入站字段由 integrating PM06 在 [#1859 合同](../PM06/workers/xhttp-inbound-fields.md)中接通。C11-F04/C12-F09 仍消费原 `Transport` 与同级独立 `XMUX`：新 XHTTP map、指针及 integer/range scalar 在 VLESS typed carrier 中隔离输入别名，交原 Compiler；不从最终 JSON 反建配置。共享出站 clone 随同类型适配，内部 ServiceUUID 出站 RAW+REALITY 限制保持；普通上游接续范围取 [#2081](workers/vless-upstream-draft.md)，完整出站 XHTTP DownloadSettings/Relay 留后继。PM 独立保存/同库重开/Compile/原显式 Push 与官方 Core 真实连接已通过，实际验收见该任务证据。
+完整 XHTTP 入站字段由 integrating PM06 在 [#1859 合同](../PM06/workers/xhttp-inbound-fields.md)中接通。C11-F04/C12-F09 仍消费原 `Transport` 与同级独立 `XMUX`：新 XHTTP map、指针及 integer/range scalar 在 VLESS typed carrier 中隔离输入别名，交原 Compiler；不从最终 JSON 反建配置。共享出站 clone 随同类型适配，内部 ServiceUUID 出站 RAW+REALITY 限制保持；普通上游接续范围取 [#2081](workers/vless-upstream-draft.md)，普通出站 XHTTP27/同级 XMUX6 已由 #2091 接通；独立 DownloadSettings 按 [#2095](../PM06/workers/xhttp-download-settings.md)在 VLESS 聚合层一层 typed 保存/C13-F06与C13-F01 inactive arm 深clone，原六协议 Copy gate保持，不开放 VLESS Copy/Relay。本题clone隔离和PM独立正常表单Save/新Controller-browser回读/完整Compile、TLS下载正负控已通过；旧QUIC wire未修及完整证明见该任务。其前述入站#1859原显式Push/Core证明按版本保留，不计为#2095 applied。
 
 **主要交付：**
 

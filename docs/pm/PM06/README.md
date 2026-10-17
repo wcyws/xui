@@ -1,5 +1,11 @@
 # PM06 — Xray Stream, Security & Compiler
 
+## 当前能力：普通 VLESS/XHTTP 独立 DownloadSettings #2095
+
+唯一 integrating `PM06-2095` 直属稳定 `SUPERVISOR`，目标 [#2095](https://github.com/wcyws/xui/issues/2095)、领域 [#298](https://github.com/wcyws/xui/issues/298)、Web [#5](https://github.com/wcyws/xui/issues/5)。普通 VLESS/XHTTP 一层独立下载的 typed carrier、正常完整子表单、原 Save/同 DB-key 新 Controller-browser 实际控件回读、完整 Compile 和 TLS 独立下载正负控已接通并经 PM 独立亲验。完整行为、精确单写路径、最小材料与证明边界取 [合同及独立验收](workers/xhttp-download-settings.md#实际实现材料与-pm-独立验收)，剩余合并及子链尾项取原 Issue/消息箱，步骤取 [PLAN](PLAN.md)，实读取舍取 [Reference](REFERENCE_NOTES.md#独立-downloadsettings)。旧 C16-F06 QUIC interval wire 不兼容固定 Core，原失败和后续入口保留；不以 TLS 成功替代 QUIC 兼容证明。
+
+assigned `/work/xui/.worktrees/pm06-xhttp-download-2095`，唯一 branch `codex/pm06-xhttp-download-2095`、起点 `094ec275afd986b734c3cbcab64f4d922c26b294`。PM 单写获准 docs/catalog，管理唯一 detached 正式 Worker，负责独立亲验/review/merge和子链收口；无辅助 agent。自有环境/实际来源/非空 turn/Sol-max 与 Worker Sol-high/never-full/持久列表及 Worker 自有回执均已核，证据入口 `.local/xhttp-download-settings/pm/`。原生成链、身份/gates/shared key/两 guard/独立 A-B/历史与指定资源保持；补充授权只同步十条真实 validator 边，不改变永久 ownership。检查点不审批，无真实 gating 继续，完整能力和必要收口完成才 delivered；不扩通用 Stream、Copy/Relay/Profile 或 Core/VM/Push 矩阵，业务删除未授权。
+
 ## 已交完整 RAW typed 字段与正常入出站表单 #2093
 
 integrating `PM06-2093` 直属稳定 `SUPERVISOR`，唯一目标 [#2093](https://github.com/wcyws/xui/issues/2093)，tracking [#298](https://github.com/wcyws/xui/issues/298)。本题补完整 RAW acceptProxyProtocol、header none/http、request version/method/path/多值headers、response version/status/reason/多值headers，由已有 VLESS RAW 入站与普通 VLESS RAW 出站两个正常表单消费，沿原 Submit/local、Save、同 DB/key 新 Controller/browser 全实际控件回读及原完整 Compile。完整输入/presence/默认与方向、精确单写路径、Reference、随交材料和 PM 独立亲验分工只见 [冻结合同 v1.1](workers/raw-transport-fields.md)。旧空 RAW 输出保持 `{}`；内部 service_uuid/gate、身份 Binding、独立 A-B、历史、原失效key/两REALITY guard及其他表单保持。
@@ -212,7 +218,7 @@ return compiler.BuildDeploymentBundle(revision.RevisionID, revision.Frozen.Compi
 
 实际消费代码：`internal/controller/drafts/{preview,frozen_compilation,get,replace,patch}.go`、`internal/controller/httpapi/drafts/{handler,get,compile}.go`、`internal/controller/deployment/`、`internal/controller/app/controller.go` 与 `internal/controller/httpapi/router.go`。F01 组装片段并保护首条管理 API rule，区分 absent patch 与 null，核对 final maps，调用 F10，失败零产物。C10-F06 不重调 F10；生产 Push 的策略/Bundle 消费同次 frozen compiled artifact。
 
-仍缺真实 Profile provider（有引用时保持真实解析错误）、完整协议/transport/security 表单、完整出站 XHTTP/downloadSettings 及其他编辑展示。原同源 Agent 配置、正常 Push/Apply 和有限运行确认已交；限界只取 [STATUS](../../core/STATUS.md) 当前主链。保存或 Compile 不证明应用，必须经原显式 Push 的真实整体结果；本次完整入站字段已沿上方新能力真实贯通，不重做历史 Apply 或保全 VM。
+仍缺真实 Profile provider（有引用时保持真实解析错误）、完整协议/transport/security 表单、本题外其他编辑展示；普通出站 XHTTP27/同级 XMUX6 已由 #2091 接通，独立下载按上方 #2095 当前合同实现及验收。原同源 Agent 配置、正常 Push/Apply 和有限运行确认已交；限界只取 [STATUS](../../core/STATUS.md) 当前主链。保存或 Compile 不证明应用，必须经原显式 Push 的真实整体结果；本次完整入站字段已沿上方新能力真实贯通，不重做历史 Apply 或保全 VM。
 
 
 ## 接口与任务证据

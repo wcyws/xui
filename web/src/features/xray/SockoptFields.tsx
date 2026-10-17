@@ -1,8 +1,8 @@
 import { useState, type ReactNode } from 'react';
 import { XHTTPField } from './InboundXMUXFields';
-import { fieldEdits, fieldError, originalValue, type FieldEdit, type FieldEdits } from './xhttpFields';
-import { customSockoptEdits, customSockoptFields, fastOpenEdit, fastOpenError, happyEyeballsFields, readSockoptObject,
-  sockoptGroups, sockoptScalars, submitSockoptFields, xffField, type FastOpenEdit, type ObjectAction, type SockoptInbound } from './sockoptFields';
+import { fieldEdits, originalValue, type FieldEdit, type FieldEdits } from './xhttpFields';
+import { customSockoptFields, fastOpenError, happyEyeballsFields, readSockoptObject,
+  sockoptValueEdit, sockoptValueInvalid, readSockoptValue, type SockoptEdit, sockoptGroups, sockoptScalars, submitSockoptFields, xffField, type FastOpenEdit, type ObjectAction, type SockoptInbound } from './sockoptFields';
 
 function ObjectControl({ name, action, onChange, original }: {
   name: string; action: ObjectAction; onChange: (action: ObjectAction) => void; original: Record<string, unknown>;
@@ -36,25 +36,36 @@ function FastOpenField({ original, edit, onChange }: { original: Record<string, 
 export function SockoptFields({ source, label, children, onCancel, onSubmit }: {
   source: SockoptInbound; label: string; children: ReactNode; onCancel: () => void; onSubmit: (...edits: Parameters<typeof submitSockoptFields> extends [string, number, ...infer Edits] ? Edits : never) => void;
 }) {
-  const sockopt = readSockoptObject(source), he = (sockopt.happyEyeballs ?? {}) as Record<string, unknown>;
-  const [action, setAction] = useState<ObjectAction>('keep');
-  const [edits, setEdits] = useState(() => fieldEdits(sockopt, [...sockoptScalars, xffField]));
-  const [fastOpen, setFastOpen] = useState(() => fastOpenEdit(sockopt));
-  const [heAction, setHeAction] = useState<ObjectAction>('keep');
-  const [heEdits, setHeEdits] = useState(() => fieldEdits(he, happyEyeballsFields));
-  const [customAction, setCustomAction] = useState<ObjectAction>('keep');
-  const [entries, setEntries] = useState(() => customSockoptEdits(sockopt));
-  const [nextKey, setNextKey] = useState(entries.length);
-  const invalid = action === 'use' && (fastOpenError(fastOpen) || [...sockoptScalars, xffField].some((definition) => fieldError(definition, edits[definition.name])) ||
-    (heAction === 'use' && happyEyeballsFields.some((definition) => fieldError(definition, heEdits[definition.name]))) ||
-    (customAction === 'use' && entries.some((entry) => customSockoptFields.some((definition) => fieldError(definition, entry.edits[definition.name])))));
+  readSockoptObject(source);
+  const [edit, setEdit] = useState(() => sockoptValueEdit(source.sockopt));
+  return <div role="dialog" aria-label={label} className="inbound-xhttp-form">
+    {children}
+    <SockoptValueFields container={source} edit={edit} onChange={setEdit} />
+    <div className="draft-actions">
+      <button type="button" disabled={sockoptValueInvalid(edit)} onClick={() => onSubmit(edit.action, edit.edits, edit.fastOpen, edit.heAction, edit.heEdits, edit.customAction, edit.entries)}>Submit Sockopt to local Draft</button>
+      <button type="button" onClick={onCancel}>Cancel Sockopt edit</button>
+    </div>
+  </div>;
+}
+
+export function SockoptValueFields({ container, edit, onChange }: {
+  container: Record<string, unknown>; edit: SockoptEdit; onChange: (edit: SockoptEdit) => void;
+}) {
+  const sockopt = readSockoptValue(container.sockopt), he = (sockopt.happyEyeballs ?? {}) as Record<string, unknown>;
+  const { action, edits, fastOpen, heAction, heEdits, customAction, entries, nextKey } = edit;
+  const setAction = (action: ObjectAction) => onChange({ ...edit, action });
+  const setEdits = (fn: (value: FieldEdits) => FieldEdits) => onChange({ ...edit, edits: fn(edits) });
+  const setFastOpen = (fastOpen: FastOpenEdit) => onChange({ ...edit, fastOpen });
+  const setHeAction = (heAction: ObjectAction) => onChange({ ...edit, heAction });
+  const setHeEdits = (fn: (value: FieldEdits) => FieldEdits) => onChange({ ...edit, heEdits: fn(heEdits) });
+  const setCustomAction = (customAction: ObjectAction) => onChange({ ...edit, customAction });
+  const setEntries = (fn: (value: SockoptEdit['entries']) => SockoptEdit['entries']) => onChange({ ...edit, entries: fn(entries) });
   const fields = (definitions: typeof sockoptScalars, original: Record<string, unknown>, values: FieldEdits, change: (name: string, edit: FieldEdit) => void) =>
     <div className="xhttp-fields">{definitions.map((definition) => <XHTTPField key={definition.name} definition={definition} original={original} edit={values[definition.name]} onChange={(edit) => change(definition.name, edit)} />)}</div>;
   const change = (name: string, edit: FieldEdit) => setEdits((current) => ({ ...current, [name]: edit }));
-  return <div role="dialog" aria-label={label} className="inbound-xhttp-form">
-    {children}
+  return <div className="inbound-xhttp-form">
     <p className="muted">Keep writes nothing; Use retains the original object or creates an empty object for absent/null. Unset removes only sockopt. Fields use Keep / Set / Unset. Collapsing groups and changing actions keeps your input.</p>
-    <ObjectControl name="sockopt" action={action} onChange={setAction} original={source} />
+    <ObjectControl name="sockopt" action={action} onChange={setAction} original={container} />
     {action === 'use' ? <>
       {fields(sockoptGroups[0].fields, sockopt, edits, change)}
       <FastOpenField original={sockopt} edit={fastOpen} onChange={setFastOpen} />
@@ -73,14 +84,10 @@ export function SockoptFields({ source, label, children, onCancel, onSubmit }: {
             {fields(customSockoptFields, entry.original, entry.edits, (name, edit) => setEntries((current) => current.map((row) => row.key === entry.key ? { ...row, edits: { ...row.edits, [name]: edit } } : row)))}
             <button type="button" aria-label={`Remove custom socket option ${index + 1}`} onClick={() => setEntries((current) => current.filter((row) => row.key !== entry.key))}>Remove custom socket option</button>
           </fieldset>)}
-          <button type="button" onClick={() => { setEntries((current) => [...current, { key: nextKey, original: {}, edits: fieldEdits({}, customSockoptFields) }]); setNextKey(nextKey + 1); }}>Add custom socket option</button>
+          <button type="button" onClick={() => { onChange({ ...edit, entries: [...entries, { key: nextKey, original: {}, edits: fieldEdits({}, customSockoptFields) }], nextKey: nextKey + 1 }); }}>Add custom socket option</button>
         </> : null}
       </details>
       <details className="xhttp-group"><summary>Trusted X-Forwarded-For headers</summary><XHTTPField definition={xffField} original={sockopt} edit={edits.trustedXForwardedFor} onChange={(edit) => change('trustedXForwardedFor', edit)} /></details>
     </> : null}
-    <div className="draft-actions">
-      <button type="button" disabled={!!invalid} onClick={() => onSubmit(action, edits, fastOpen, heAction, heEdits, customAction, entries)}>Submit Sockopt to local Draft</button>
-      <button type="button" onClick={onCancel}>Cancel Sockopt edit</button>
-    </div>
   </div>;
 }

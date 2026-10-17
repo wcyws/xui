@@ -1566,6 +1566,36 @@ try {
   await click('Reload saved Draft');
   console.log('VLESS protocol original Basic -> common Submit/Save failure retention and original reciprocal no-op/text/generator guards: PASS (HTTP simulated)');
 
+  const downloadRow={id:'worker-download-test',tag:'worker-download-test',protocol:'vless',vless:{address:'upload.test',port:443,id:'ordinary-id',encryption:'none',transport:{Kind:'xhttp',XHTTP:{Mode:'packet-up'}},security:{Kind:'none'}}};
+  const downloadRows=parse(area('outbounds').props.value);downloadRows.push(downloadRow);await edit('outbounds',stringify(downloadRows,null,2));await click('Save Draft');
+  const downloadDlg=()=>renderer.root.findAll(e=>e.props.role==='dialog'&&e.props['aria-label']==='Edit outbound VLESS XHTTP fields');
+  const openDownload=async()=>{const index=parse(area('outbounds').props.value).findIndex(r=>r.id===downloadRow.id);await basicChange('Existing local VLESS XHTTP outbound',String(index));await click('Edit outbound VLESS XHTTP fields');};
+  const setDownload=async value=>{await changeInDialog('Edit outbound VLESS XHTTP fields','download_settings action','use');await changeInDialog('Edit outbound VLESS XHTTP fields','address action','set');await changeInDialog('Edit outbound VLESS XHTTP fields','address value',value);};
+  const downloadBefore=area('outbounds').props.value;
+  await openDownload();await setDownload('cancel.test');await click('Cancel VLESS XHTTP edit');assert.equal(area('outbounds').props.value,downloadBefore);
+  await click('Compile saved Draft');await openDownload();await setDownload('explicit.download.test');const downloadCalls=calls.length;await click('Submit VLESS XHTTP to local Draft');assert.equal(calls.length,downloadCalls);assert.doesNotMatch(markup(),/Final JSON preview/);
+  const downloadSubmitted=area('outbounds').props.value;assert.equal(parse(downloadSubmitted).at(-1).vless.download_settings.address,'explicit.download.test');assert.equal(stored.document.outbounds.at(-1).vless.download_settings,undefined);
+  failSave=true;await click('Save Draft');assert.equal(area('outbounds').props.value,downloadSubmitted);failSave=false;await click('Save Draft');assert.deepEqual(Object.keys(parse(calls.at(-1)[1].body)),['outbounds']);
+  const downloadOriginals=[...basicOriginals,[openOutboundBasic,'Submit outbound basic to local Draft','Edit outbound basic fields'],[openCreate,'Add outbound to local Draft','Add outbound']];
+  const downloadNoopsBefore=calls.length;
+  for(const [openOther,submitOther,dialogOther] of downloadOriginals){
+    await openDownload();await setDownload('stale.download.test');await openOther();await click(submitOther);assert.equal(downloadDlg().length,0,submitOther);
+    // Creation is a real addition; reload it before checking the reciprocal no-op.
+    if(openOther===openCreate)await click('Reload saved Draft');
+    await openOther();await openDownload();await click('Submit VLESS XHTTP to local Draft');assert.equal(renderer.root.findAll(e=>e.props.role==='dialog'&&e.props['aria-label']===dialogOther).length,0,dialogOther);assert.equal(area('outbounds').props.value,downloadSubmitted);
+  }
+  assert.equal(calls.length,downloadNoopsBefore+1,'only explicit creation reload sends HTTP');
+  for(const [kind,generate,requests] of [['pair','Generate REALITY key pair',pairRequests],['short','Generate and add one server ShortID',shortIDRequests]]){
+    await openReality();if(kind==='pair')deferPair=true;else deferShortID=true;await act(async()=>{button(generate).props.onClick();});const request=requests.at(-1);
+    await openDownload();await click('Submit VLESS XHTTP to local Draft');assert.equal(request.signal.aborted,true);await act(async()=>request.resolve());assert.equal(realityDialog().length,0);assert.doesNotMatch(area('inbounds').props.value,/late-private|fedcba9876543210/);if(kind==='pair')deferPair=false;else deferShortID=false;
+  }
+  for(const group of ['inbounds','outbounds']){await openDownload();await setDownload('stale-text.test');await edit(group,area(group).props.value);assert.equal(downloadDlg().length,0);}
+  await openDownload();await edit('core',area('core').props.value);await edit('raw_patch',area('raw_patch').props.value);assert.equal(downloadDlg().length,1);await click('Cancel VLESS XHTTP edit');
+  for(const action of ['Save Draft','Compile saved Draft','Reload saved Draft']){await openDownload();await setDownload('stale-action.test');await click(action);assert.equal(downloadDlg().length,0);}
+  await openDownload();await click('Restore selected Document');await click('Confirm restore');assert.equal(downloadDlg().length,0);savedBasicVersion=Number(stored.draft_version);
+  console.log('Independent XHTTP download -> original local/Save failure, reciprocal no-op, two REALITY guards and text/Save/Compile/reload/restore lifetime: PASS (HTTP simulated)');
+
+
 
 
 
@@ -1699,6 +1729,7 @@ try {
   stored.document.outbounds.push(wireGuardRow);
   stored.document.outbounds.push(expectedHY.at(-1));
   stored.document.outbounds.push(vlessRows.at(-1));
+  stored.document.outbounds.push(parse(downloadSubmitted).at(-1));
   // Old Save cannot claim success for another Node/API target or release its pending controls.
   nodes.push({ ...nodes[0], id: 'second-node', alias: 'Second' });
   await mount(`/nodes/${encodeURIComponent(nodeId)}/xray`);
@@ -1713,6 +1744,7 @@ try {
   await openOutboundSO(); await outboundSOSet('123');
   await openMux(); await muxSet('123');
   await openVLESS(); await vlessSet('stale-node-vless');
+  await openDownload(); await setDownload('stale-node-download.test');
   await openHysteria(); await hysteriaSet('Content', 'stale-node-hysteria');
   await openTLS();await tlsSet('MinVersion','stale-node-tls');
   await openReality();await realitySet('Target','stale-node-reality');deferPair=true;await act(async()=>{button('Generate REALITY key pair').props.onClick();});const nodePair=pairRequests.at(-1);
@@ -1728,7 +1760,7 @@ try {
   assert.equal(inboundCreateDlg().length,0);
   assert.equal(outboundBasicDlg().length,0);
   assert.equal(wireGuardDialog().length, 0);
-  assert.equal(outboundSODlg().length,0); assert.equal(muxDlg().length,0);assert.equal(vlessDlg().length,0);
+  assert.equal(outboundSODlg().length,0); assert.equal(muxDlg().length,0);assert.equal(vlessDlg().length,0);assert.equal(downloadDlg().length,0);
   assert.equal(outboundHYDialog().length,0);assert.equal(outboundTLSDlg().length,0);assert.equal(outboundFMDlg().length,0);
   assert.equal(directDialog().length, 0);
   assert.equal(basicDialog().length, 0);assert.equal(sockoptDialog().length,0);
@@ -1748,6 +1780,7 @@ try {
   await openOutboundSO(); await outboundSOSet('456');
   await openMux(); await muxSet('456');
   await openVLESS(); await vlessSet('stale-pending-vless');
+  await openDownload(); await setDownload('stale-pending-download.test');
   await openHysteria(); await hysteriaSet('Content', 'stale-pending-hysteria');
   assert.equal(tlsDialog().length,0);assert.equal(realityDialog().length,0);await openTLS();await tlsSet('MinVersion','stale-pending-tls');
   await openReality();await realitySet('Target','stale-pending-reality');deferPair=true;await act(async()=>{button('Generate REALITY key pair').props.onClick();});const pendingPair=pairRequests.at(-1);
@@ -1765,8 +1798,8 @@ try {
   assert.equal(basicControl('Existing local Hysteria2 outbound').props.disabled,true);assert.equal(outboundHYDialog().length,0);assert.equal(basicControl('Existing local Hysteria2 TLS outbound').props.disabled,true);assert.equal(basicControl('Existing local FinalMask outbound').props.disabled,true);assert.equal(outboundTLSDlg().length,0);
   assert.equal(basicControl('Existing local SOCKS5 or HTTP outbound').props.disabled, true); assert.equal(proxyDialog().length, 0);
   assert.equal(basicControl('Existing local Freedom or Blackhole outbound').props.disabled, true); assert.equal(directDialog().length, 0);
-  assert.equal(basicControl('Existing local VLESS connection outbound').props.disabled,true);assert.equal(vlessDlg().length,0);
-  assert.equal(basicControl('Existing local Mux outbound').props.disabled,true); assert.equal(muxDlg().length,0);assert.equal(vlessDlg().length,0);
+  assert.equal(basicControl('Existing local VLESS connection outbound').props.disabled,true);assert.equal(vlessDlg().length,0);assert.equal(downloadDlg().length,0);
+  assert.equal(basicControl('Existing local Mux outbound').props.disabled,true); assert.equal(muxDlg().length,0);assert.equal(vlessDlg().length,0);assert.equal(downloadDlg().length,0);
   assert.equal(basicControl('Existing local Sockopt outbound').props.disabled,true);assert.equal(outboundSODlg().length,0);
   assert.equal(basicControl('Existing local Sockopt inbound').props.disabled,true);assert.equal(sockoptDialog().length,0);
   assert.equal(basicControl('Existing local FinalMask inbound').props.disabled,true);assert.equal(finalMaskDialog().length,0);
@@ -1803,6 +1836,7 @@ try {
   await openOutboundSO(); await outboundSOSet('789');
   await openMux(); await muxSet('789');
   await openVLESS(); await vlessSet('stale-api-vless');
+  await openDownload(); await setDownload('stale-api-download.test');
   await openHysteria(); await hysteriaSet('Content', 'api-stale-hysteria');
   await openSockopt();await sockoptChange('sockopt action','use');await sockoptSet('mark','789');
   await openFinalMask();await finalMaskChange('final_mask action','use');await finalMaskChange('quicParams action','use');await finalMaskSet('congestion','api-stale-finalmask');
@@ -1820,7 +1854,7 @@ try {
   assert.equal(inboundCreateDlg().length,0);
   assert.equal(outboundBasicDlg().length,0);
   assert.equal(wireGuardDialog().length, 0); assert.doesNotMatch(area('outbounds').props.value, /stale-api-private/);
-  assert.equal(outboundSODlg().length,0); assert.equal(muxDlg().length,0);assert.equal(vlessDlg().length,0);
+  assert.equal(outboundSODlg().length,0); assert.equal(muxDlg().length,0);assert.equal(vlessDlg().length,0);assert.equal(downloadDlg().length,0);
   assert.equal(outboundHYDialog().length,0);assert.equal(outboundTLSDlg().length,0);assert.equal(outboundFMDlg().length,0);assert.doesNotMatch(area('outbounds').props.value,/stale-api-outbound-auth/);
   assert.equal(directDialog().length, 0); assert.doesNotMatch(area('outbounds').props.value, /stale-api-direct/);
   assert.doesNotMatch(area('inbounds').props.value, /api-stale-form|api-stale-xhttp|api-stale-transport|api-stale-hysteria/);

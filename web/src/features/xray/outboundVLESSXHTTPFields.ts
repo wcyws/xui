@@ -1,3 +1,4 @@
+import { applyDownloadFields, readDownloadObjects, type DownloadEdit } from './outboundVLESSXHTTPDownloadFields';
 import { stringify } from 'lossless-json';
 import { isObject, type ProxyOutbound } from './outboundProxyFields';
 import { readVLESSUpstreamObjects, readVLESSUpstreamOutbounds } from './outboundVLESSUpstreamFields';
@@ -25,14 +26,16 @@ export function readVLESSXHTTPObjects(outbound: ProxyOutbound) {
   const { transport, security } = readVLESSUpstreamObjects(outbound);
   if (transport.Kind !== 'xhttp') throw new Error('Selected VLESS transport must be XHTTP.');
   if (outbound.xmux != null && !isObject(outbound.xmux)) throw new Error('Selected XMUX must be an object, absent or null.');
+  readDownloadObjects(outbound.vless as Record<string,unknown>);
   return { transport, security, xhttp: transport.XHTTP as Record<string, unknown>, xmux: (outbound.xmux ?? {}) as Record<string, unknown> };
 }
 
-export function submitVLESSXHTTPFields(text: string, index: number, edits: FieldEdits, xmuxEdits: FieldEdits) {
+export function submitVLESSXHTTPFields(text: string, index: number, edits: FieldEdits, xmuxEdits: FieldEdits, download?: DownloadEdit) {
   const outbounds = readVLESSXHTTPOutbounds(text), outbound = outbounds[index];
   const { xhttp, xmux } = readVLESSXHTTPObjects(outbound);
   const changed = applyFields(xhttp, outboundXHTTPGroups.flatMap((group) => group.fields), edits);
   const xmuxChanged = applyFields(xmux, xmuxFields, xmuxEdits);
   if (xmuxChanged) outbound.xmux = xmux;
-  return changed || xmuxChanged ? stringify(outbounds, null, 2)! : text;
+  const downloadChanged=download ? applyDownloadFields(outbound,download) : false;
+  return changed || xmuxChanged || downloadChanged ? stringify(outbounds, null, 2)! : text;
 }

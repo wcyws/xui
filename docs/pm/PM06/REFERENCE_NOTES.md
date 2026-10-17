@@ -1,5 +1,13 @@
 # PM06 当前 Reference
 
+## 独立 DownloadSettings
+
+#2095 实读干净共享 Xray-core `5ca6f4b7d4dc20a881d4330e498892697627ec0c` 的 SplitHTTPConfig/Build、StreamConfig/Build → memory settings → splithttp decideHTTPVersion/getHTTPClient/Dial、client 请求响应、hub session map、DialSystem/DefaultSystemDialer；3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e` 的 xhttp/stream schema、实际 outbound form、hydrate/raw adapter/normalize。完整本题函数位置及行为取 [冻结任务](workers/xhttp-download-settings.md#固定-core-语义与-reference-取舍)，Reviewer 原件只证明来源，不替代 PM 判断或产品验收。
+
+采用一层独立 Stream 的 endpoint/security/XHTTP27/可选高级字段、父 session ID 复用和下载独立 GET/connection pool；父 penetrate=true 在 Core 内存阶段整体覆盖下层 Sockopt，保存/wire 两原对象保持。父 stream-one 禁令不套下层；仅实际下载 TLS H3+brutal 拒绝，保持其他原叶能力。由 VLESS 聚合 carrier/C17-F03 唯一合成，叶 renderer/原 Save 不改。固定面板下载仅未知 JSON 透传，没有完整 typed 子表单；复用布局/既有控件，拒绝 passthrough、seed/normalize 剪值、自动继承/联清、递归/第二 outbound/身份源。独立正常表单保存重开/完整 Compile 与 TLS 下载正负控已通过，字段方向及实际证明取[任务验收](workers/xhttp-download-settings.md#实际实现材料与-pm-独立验收)。
+
+旧 `advanced/finalmask_render.go` 直接输出 `QuicParamsConfig.UdpHop.Interval` 的 `{from,to}`，固定 Core `infra/conf/common.go:313-329` 只接受整数或 range string，完整 rich 产物真实报 `Invalid integer range, expected either string of form "1-2" or plain integer.`。PM06/C16-F06 后续入口取任务[旧 QUIC 边界](workers/xhttp-download-settings.md#旧-quic-wire-兼容缺口)，本题不在下载 helper 旁路修叶；完整 authored 保存/编译不代表 QUIC Core 兼容。
+
 ## Hysteria2 出站上游认证
 
 PM 在 #1920 本次实读两个干净共享 checkout：Xray-core `5ca6f4b7d4dc20a881d4330e498892697627ec0c` 的 `infra/conf/hysteria.go` 全文、`infra/conf/transport_method.go` 完整 HysteriaConfig/Build、`transport/internet/hysteria/dialer.go` 与 `hub.go` AuthHTTP/Listen；3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e` 的 `frontend/src/schemas/protocols/outbound/hysteria.ts`、`schemas/protocols/stream/hysteria.ts`、`pages/xray/outbounds/transport/hysteria.tsx`。沿用登记 Reference，无新 manifest ID，不改共享源码/配置，不复制业务代码。

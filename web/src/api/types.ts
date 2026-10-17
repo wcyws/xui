@@ -250,7 +250,33 @@ export interface DraftRawSettings {
 }
 
 export interface DraftXHTTPSettings {
+  Host?: string | null;
+  Path?: string | null;
   Mode: string;
+  Headers?: Record<string, string> | null;
+  XPaddingBytes?: DraftNumber | string | null;
+  XPaddingObfsMode?: boolean | null;
+  XPaddingKey?: string | null;
+  XPaddingHeader?: string | null;
+  XPaddingPlacement?: string | null;
+  XPaddingMethod?: string | null;
+  SessionIDPlacement?: string | null;
+  SessionIDKey?: string | null;
+  SessionIDTable?: string | null;
+  SessionIDLength?: DraftNumber | string | null;
+  SeqPlacement?: string | null;
+  SeqKey?: string | null;
+  UplinkDataPlacement?: string | null;
+  UplinkDataKey?: string | null;
+  UplinkHTTPMethod?: string | null;
+  UplinkChunkSize?: DraftNumber | string | null;
+  NoGRPCHeader?: boolean | null;
+  NoSSEHeader?: boolean | null;
+  ScMaxEachPostBytes?: DraftNumber | string | null;
+  ScMinPostsIntervalMs?: DraftNumber | string | null;
+  ScMaxBufferedPosts?: DraftNumber | null;
+  ScStreamUpServerSecs?: DraftNumber | string | null;
+  ServerMaxHeaderBytes?: DraftNumber | null;
 }
 
 export interface DraftWSSettings {
@@ -468,7 +494,18 @@ export interface DraftFreedomPortRange {
   to: DraftNumber;
 }
 
+export interface DraftXHTTPDownloadSettings {
+ address: string;
+ port: DraftNumber;
+ transport: DraftTransport;
+ security: DraftSecurityConfig;
+ sockopt?: DraftSockoptConfig | null;
+ final_mask?: DraftFinalMaskConfig | null;
+ xmux?: DraftXMUXConfig | null;
+}
+
 export interface DraftVLESSConfig {
+ download_settings?: DraftXHTTPDownloadSettings | null;
   id?: string | null;
   level?: DraftNumber | null;
   address: string;
