@@ -156,6 +156,21 @@ Worker 完整结果/材料/资源交清后 delivered 并自然final。PM 审 spe
 保留PM assigned树给Supervisor处理，不创建继任Supervisor；原c002/PM17refs-bundles/old-stack/#2056/shared资源保持。
 无本题VM，全部专属进程/端口退出；保最小source/成功失败原件及未合唯一成果，不打包全树。无获准未完成债。
 
+
+## PM 独立审查与生产亲验
+
+PM16-2083 本人对完整适用 spec、原 provider/consumer、固定 Reference、产品 commit `93ceb96f` 的全部六文件 diff及五材料源/README独立审查，未改 backend/Core/API/schema/types/lockfile/build工具。实现是六键lossless局部consumer接原editGroup/formsEditKey，内部service_uuid/双来源禁转换，严格string实际Kind shape，原九字段/gates和生成链保持；所有新旧入口Submit含no-op互相失效。PM定向六字段/原九字段/公共页面24原入口及两REALITY guard均exit0；并行SSR启动曾有已有Vite WebSocket端口提示，三断言实际通过，不据此改产品或扩测试。
+
+PM派工前预选input/oracle/key hash保持，以不同Lotus WS+TLS/uint32 max、Camellia保全Node、真实独立入口身份、新DB-key亲跑正常production embedded SPA。第一次 `pm/proof-run-01` 正常build0，材料从Worker树编译prepare.go因Go internal模块路径失败，未创建DB且无Controller进程，失败/cleanup原件保留。PM只保全一次五个最小原始source到自己assigned `source/worker-materials/`，逐文件hash与已审Worker材料相同，按Go模块前提从该位置执行，未代开发/修改随交材料、未复制全项目树；原Worker仍须正式补此运行前提并完成交付。
+
+第二次 `pm/proof-run-02` 使用原封存input而非Worker fixture：普通目标先经原JSON Save建立，六实际action/value控件Submit，未Save完整Compile仍baseline；原Save后同DB-key新Controller PID/new browser profile六inputValue回读，敏感Original隐藏/password；原完整Compile五次成功，Unset id后原HTTP500无data/编译产物，原同表单显式Set恢复后完整产物与saved一致。PM自己的 `pm/audit_literal.py` 从封存literal逐项核全十二字段、最终config/json、完整WS五字段/TLS side-filter、原API/policy/routing/stats、内部RAW+REALITY、三identity maps/准确trace pointers与唯一内部不可达warning，整个结果符合oracle。成功baseline/unsaved除六settings派生差异之外与saved保持；reopened/recovered等于saved。
+
+完整实际SQLite46schema对象、22表42行含所有列/原BLOB均核：14pure动作及第二启动/两shutdown零写；四Save仅目标Draft `document/draft_version/updated_at`变化，版本2→3→4→5→6各+1。内部ServiceUUID/原Client UUID-HY2Auth-stat及Binding、NodeA非零3210/6540/97和ClientB独立usage/高水位/贡献历史、applied/revision/历史Task-log及另一Node逐字保持。只准备内部Draft/身份/非零历史，普通认证没有SQL seed；A原完整snapshot已由真实parser/project核，B独立历史为准备前提。原polling未禁用，因准备的invalid private key真实报SSH_AUTH/ssh:no key found且在dial前退出；未称健康Node，sentinel无连接。原WS未知MaxEarlyData/EarlyDataHeaderName局部保留，typed decoder按现合同不承载，未冒DB词法保真或新增schema。
+
+PM成功链Controller `529558/529653` 均exit0且live PID已不存在，HTTP58413释放；两个独立browser trace/控件截图、所有原HTTP及完整Compile、DB前后schema/table、commands/build/log/source/hash、失败原件与独立audit保留在PM assigned `.local/vless-upstream-form/`。截图含显式JSON认证，仅私有本地；key不入Git/GitHub。无VM/SSH/Core/Push运行，#2081网络证明按未改backend/Core复用，本题非空flow仅typed/输出，不声称WS运行兼容。
+
+行为已亲验；同PR领域/current/catalog收口、原Worker正式delivery/验收/归档及必要Git/材料资源由PM完成后才delivered。精确merge/Role终态和最终保全路径落原Issue/PR/消息箱，PM assigned树保留由Supervisor处理，不另开文档PR或下一Supervisor。
+
 ## Worker 交付
 
 待唯一新 Worker 原位填写本人已核版本、实现/Reference/完整材料路径、实际运行与限制、资源交回及 final commit。
