@@ -71,7 +71,7 @@ func TestRenderFinalMaskRendersAllFieldsAndJSON(t *testing.T) {
 			{Type: "salamander", Settings: &udpSettings},
 			{Type: "realm"},
 		},
-		QuicParams: config.QuicParams,
+		QuicParams: (*QuicParamsJSON)(config.QuicParams),
 	}
 	if !reflect.DeepEqual(got, want) {
 		t.Fatalf("RenderFinalMask() = %#v, want %#v", got, want)
@@ -81,7 +81,7 @@ func TestRenderFinalMaskRendersAllFieldsAndJSON(t *testing.T) {
 	if err != nil {
 		t.Fatalf("json.Marshal() error = %v", err)
 	}
-	wantJSON := `{"tcp":[{"type":"header-custom","settings":{"mode":"prefix"}},{"type":"fragment","settings":null}],"udp":[{"type":"salamander","settings":{"password":"secret"}},{"type":"realm","settings":null}],"quicParams":{"congestion":"force-brutal","debug":true,"bbrProfile":"aggressive","brutalUp":"512kbps","brutalDown":"1mbps","udpHop":{"ports":{"range":[{"from":1000,"to":2000}]},"interval":{"from":5,"to":10}},"initStreamReceiveWindow":16384,"maxStreamReceiveWindow":32768,"initConnectionReceiveWindow":65536,"maxConnectionReceiveWindow":131072,"maxIdleTimeout":120,"keepAlivePeriod":60,"disablePathMTUDiscovery":true,"maxIncomingStreams":8}}`
+	wantJSON := `{"tcp":[{"type":"header-custom","settings":{"mode":"prefix"}},{"type":"fragment","settings":null}],"udp":[{"type":"salamander","settings":{"password":"secret"}},{"type":"realm","settings":null}],"quicParams":{"congestion":"force-brutal","debug":true,"bbrProfile":"aggressive","brutalUp":"512kbps","brutalDown":"1mbps","initStreamReceiveWindow":16384,"maxStreamReceiveWindow":32768,"initConnectionReceiveWindow":65536,"maxConnectionReceiveWindow":131072,"maxIdleTimeout":120,"keepAlivePeriod":60,"disablePathMTUDiscovery":true,"maxIncomingStreams":8,"udpHop":{"ports":"1000-2000","interval":"5-10"}}}`
 	if string(encoded) != wantJSON {
 		t.Fatalf("JSON = %s, want %s", encoded, wantJSON)
 	}
@@ -145,5 +145,51 @@ func TestRenderFinalMaskIsDeterministicAndInputPreserving(t *testing.T) {
 		string(*second.UDP[0].Settings) != `{"password":"secret"}` ||
 		second.QuicParams.UdpHop.PortList.Range[0].From != 1000 {
 		t.Fatalf("outputs share mutable input: second=%#v", second)
+	}
+}
+
+func TestRenderFinalMaskUDPHopScalarWire(t *testing.T) {
+	for _, tt := range []struct {
+		name     string
+		interval Int32Range
+		ports    []PortRange
+		want     string
+	}{
+		{"zero/nil", Int32Range{}, nil, `{"ports":"","interval":"0"}`},
+		{"equal/empty", Int32Range{17, 17}, []PortRange{}, `{"ports":"","interval":"17"}`},
+		{"zero endpoint/single", Int32Range{0, 7}, []PortRange{{41071, 41071}}, `{"ports":"41071","interval":"0-7"}`},
+		{"reverse/ordered repeats", Int32Range{29, 11}, []PortRange{{44241, 44243}, {44317, 44317}, {44241, 44243}, {0, 0}}, `{"ports":"44241-44243,44317,44241-44243,0","interval":"29-11"}`},
+		{"port zero", Int32Range{5, 5}, []PortRange{{0, 0}}, `{"ports":"0","interval":"5"}`},
+		{"unvalidated port endpoints preserved", Int32Range{5, 10}, []PortRange{{70000, 1}}, `{"ports":"70000-1","interval":"5-10"}`},
+	} {
+		t.Run(tt.name, func(t *testing.T) {
+			source := FinalMaskConfig{QuicParams: &QuicParamsConfig{Congestion: "ReNo", BbrProfile: "StAnDaRd", UdpHop: UdpHop{Interval: tt.interval, PortList: PortList{Range: tt.ports}}}}
+			before, _ := json.Marshal(source)
+			got, err := RenderFinalMask(source)
+			if err != nil {
+				t.Fatal(err)
+			}
+			raw, err := json.Marshal(got)
+			if err != nil {
+				t.Fatal(err)
+			}
+			var object struct {
+				QuicParams struct {
+					UdpHop     json.RawMessage `json:"udpHop"`
+					Congestion string          `json:"congestion"`
+					BbrProfile string          `json:"bbrProfile"`
+				} `json:"quicParams"`
+			}
+			if err := json.Unmarshal(raw, &object); err != nil {
+				t.Fatal(err)
+			}
+			if string(object.QuicParams.UdpHop) != tt.want || object.QuicParams.Congestion != "ReNo" || object.QuicParams.BbrProfile != "StAnDaRd" {
+				t.Fatalf("wire = %s, want hop %s and original case", raw, tt.want)
+			}
+			after, _ := json.Marshal(source)
+			if string(before) != string(after) {
+				t.Fatal("persisted typed source changed")
+			}
+		})
 	}
 }
