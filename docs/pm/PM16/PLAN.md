@@ -2,7 +2,7 @@
 
 ## 当前 #2107：普通 VLESS 复用完整 FinalMask
 
-按 [唯一完整合同 v1](workers/outbound-vless-upstream-finalmask-form.md)先发布来源/matching/only-final_mask/原失效/精确allowlist与可运行五源材料合同，派前 PM 不同输入/完整十二字段预期已封存。提交及取得版本回执后分配唯一 detached Worker（Sol/high/capi never-full），checkpoint 后继续，不作审批等待。Worker 完整单入口实现、最小组件/正常production新DB-key全字段与三精简transport证明后，PM 独立审spec/diff/provider/五源输入断言，以派前预选literal在自己的树正常亲跑；真实材料缺项在accept前返原Worker。
+按 [唯一完整合同 v1/r2](workers/outbound-vless-upstream-finalmask-form.md)先发布来源/matching/only-final_mask/原失效/精确allowlist与可运行五源材料合同，派前 PM 不同输入/完整十二字段预期已封存。提交及取得版本回执后分配唯一 detached Worker（Sol/high/capi never-full），checkpoint 后继续，不作审批等待。Worker 完整单入口实现、最小组件/正常production新DB-key全字段与三精简transport证明后，PM 独立审spec/diff/provider/五源输入断言，以派前预选literal在自己的树正常亲跑；真实材料缺项在accept前返原Worker。
 
 PM 单写必要领域current/STATUS/唯一生成事实及 C29-F04/F06八字段/MD同文，其他532行、owner/points/calls/called_by/edges不变；同唯一产品PR review/merge→Worker业务验收/自然终态/归档读回→必要材料保全/干净detached树回收，再整能力delivered/final。归档尾项独立登记，PM树留Supervisor；原封存/指定资源、内部VLESS/HY2/download、原shared-key/两guard保持，无Go/API/Core/网络/Push矩阵。
 
