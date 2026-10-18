@@ -1,6 +1,12 @@
 # PM06 — Xray Stream, Security & Compiler
 
-## 当前能力：Freedom 同级 Sockopt #2103
+## 已亲验能力：SOCKS5 / HTTP / WireGuard 同级 Sockopt #2105
+
+唯一新正式 integrating `PM06-2105` 直属稳定 `SUPERVISOR`，目标 [#2105](https://github.com/wcyws/xui/issues/2105)、领域 [#298](https://github.com/wcyws/xui/issues/298)、Web [#5](https://github.com/wcyws/xui/issues/5)。从现 typed/C13-F08-F09-F10 carrier 接 C17-F03 唯一原 RenderSockopt 与同一完整 OutboundSockopt selector/dialog：三协议 streamSettings 仅 sockopt。完整原20/HE4/custom6/XFF、原动作与 lossless/key/两 guard、Submit/Save/同 DB-key 新 Controller-browser 全控件回读/完整十二字段 Compile、精确路径/随交材料与 PM 独立证明见 [冻结合同 v1](workers/dialing-sockopt.md)。
+
+PM 已亲审完整 spec/diff/provider-consumer 与 Worker 五源/输入断言，以派前不同 Cypress/Sycamore/Willow 预封完整 literal、新 DB-key 正常 embedded SPA 独立亲跑通过：三协议全20/HE4/custom6/XFF 原控件 Submit/原 Save、同库新 Controller PID/profile 94个实际 value 控件全回读、七次完整十二字段 Compile 全等。精确大 uint64、HE present-zero 默认仅输出/明确 Unset、原 helper 真 HTTP500 无data与同非法 DB 零 Frozen 私有cause、同表单合法恢复均核；19 pure 零写，四 Save 仅目标三列各+1，全46 schema/22表42行3 BLOB及原身份/独立非零A-B/history保持。必要 Go/Web/shared key互逆no-op/两REALITY guard/失败Save-local与正常build/TS通过。完整原件/准备限制取 [PM独立验收](workers/dialing-sockopt.md#pm-独立验收与产品收口)，产品与获准 current/catalog 同唯一 [PR #2106](https://github.com/wcyws/xui/pull/2106)。精确 Git/Worker/资源/Issue终态取原任务与消息箱；PM树/本地唯一分支留Supervisor最后回收。Blackhole 不拨号不扩，原三 consumer/入站 gate/身份保持，WG Interface/Workers 中性仅存与 sockopt.interface 分开、HTTP 仍 TCP，不扩 Core/网络/VM/SSH/Push/applied。#2103/#2101 等 accepted 角色不恢复，旧未变实证复用。
+
+## 已交能力：Freedom 同级 Sockopt #2103
 
 唯一新正式 integrating `PM06-2103` 直属稳定 `SUPERVISOR`，目标 [#2103](https://github.com/wcyws/xui/issues/2103)、tracking [#298](https://github.com/wcyws/xui/issues/298)、Web [#5](https://github.com/wcyws/xui/issues/5)。已有 typed/C13-F05 保 sibling Sockopt，本题同时接通 C17-F03 原 RenderSockopt 与原完整 OutboundSockopt 表单，Freedom streamSettings 只含 sockopt，沿原 Submit/Save/同 DB-key 新 Controller-browser 全控件回读/完整 Compile；完整字段、presence、失败恢复、路径、Reference 与最小可运行随交材料取 [冻结合同 v1](workers/freedom-sockopt.md)。不扩入站 gate、其他四协议或 transport/security/finalmask，不声明 Core/网络/VM/SSH/Push/applied。
 

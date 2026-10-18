@@ -188,7 +188,7 @@ func renderOutboundStreamSettings(input outbound.OutboundIR) (map[string]any, er
 	var securityConfig security.SecurityConfig
 	var finalMask advanced.FinalMaskConfig
 	switch input.Protocol {
-	case ir.ProtocolFreedom:
+	case ir.ProtocolFreedom, ir.ProtocolSocks, ir.ProtocolHTTP, ir.ProtocolWireGuard:
 		sockopt, err := advanced.RenderSockopt(input.Sockopt)
 		if err != nil {
 			return nil, err

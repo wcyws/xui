@@ -136,7 +136,50 @@ try {
   assert.doesNotMatch(markup(), /online|region|xrayVersion/);
 
 
-  if (process.env.XUI_FREEDOM_FINAL_RULES_ONLY === '1') {
+  if (process.env.XUI_DIALING_SOCKOPT_ONLY === '1') {
+    // Three current consumers, one reciprocal editor and both existing async guards.
+    stored.document.inbounds.push({ id:'final-reality',tag:'final-reality',protocol:'vless',port:8443,protocol_config:{decryption:'none'},transport:{Kind:'raw',Raw:{}},security:{Kind:'reality',Reality:{Target:'keep.test:443',PrivateKey:'hidden',ServerNames:['keep.test'],ShortIDs:['aabb']}} });
+    stored.document.outbounds.push(...['socks','http','wireguard'].map(protocol=>({id:'dial-'+protocol,tag:'dial-'+protocol,protocol,[protocol]:{opaque:'kept'},sockopt:{mark:parse('83')}})));
+    await click('Reload saved Draft');
+    const dialog = name => renderer.root.findAll(e=>e.props.role==='dialog'&&e.props['aria-label']===name);
+    const control = (scope,label) => scope.find(e=>['input','select'].includes(e.type)&&e.props['aria-label']===label);
+    const change = async (scope,label,value) => act(async()=>control(scope,label).props.onChange({target:{value}}));
+    const select = async (label,index) => change(renderer.root,label,String(index));
+    let targetIndex=1;const open = async () => {await select('Existing local Sockopt outbound',targetIndex);await click('Edit outbound Sockopt fields');};
+    const direct=()=>dialog('Edit outbound Sockopt fields');
+    const use = async () => change(direct()[0],'sockopt action','use');
+    const set = async value => {await use();await change(direct()[0],'mark action','set');await change(direct()[0],'mark value',value);};
+    const openBasic = async () => {await select('Existing local inbound',0);await click('Edit inbound basic fields');};
+    const openReality = async () => {await select('Existing local REALITY inbound',1);await click('Edit inbound REALITY fields');};
+    const texts=()=>Object.fromEntries(['inbounds','outbounds','core','raw_patch'].map(g=>[g,area(g).props.value]));
+    for(targetIndex of [1,2,3]) {
+    const before=texts();const noHttp=calls.length;
+    await open();await set('99');await click('Cancel Sockopt edit');assert.deepEqual(texts(),before);
+    await open();await use();await click('Submit Sockopt to local Draft');assert.deepEqual(texts(),before);
+    await open();await set('99');await openBasic();await click('Submit to local Draft');assert.equal(direct().length,0);assert.deepEqual(texts(),before);
+    await openBasic();await open();await use();await click('Submit Sockopt to local Draft');assert.equal(dialog('Edit inbound basic fields').length,0);assert.deepEqual(texts(),before);assert.equal(calls.length,noHttp);
+    for(const [kind,label,requests] of [['pair','Generate REALITY key pair',pairRequests],['short','Generate and add one server ShortID',shortIDRequests]]) {
+      await openReality();if(kind==='pair')deferPair=true;else deferShortID=true;
+      await act(async()=>{button(label).props.onClick();});const request=requests.at(-1);
+      await open();await use();await click('Submit Sockopt to local Draft');assert.equal(request.signal.aborted,true);await act(async()=>request.resolve());deferPair=false;deferShortID=false;assert.deepEqual(texts(),before);
+    }
+    await click('Compile saved Draft');await click('Compare saved Draft with last confirmed applied revision');
+    await open();await set('-83');
+    const submitCalls=calls.length;await click('Submit Sockopt to local Draft');assert.equal(calls.length,submitCalls);assert.doesNotMatch(markup(),/Final JSON preview|No confirmed applied revision/);
+    const local=texts();const expected=parse(before.outbounds);expected[targetIndex].sockopt.mark=parse('-83');assert.deepEqual(parse(local.outbounds),expected);
+    for(const g of ['inbounds','core','raw_patch'])assert.equal(local[g],before[g]);
+    failSave=true;await click('Save Draft');assert.deepEqual(texts(),local);assert.deepEqual(stored.document.outbounds,parse(before.outbounds));assert.match(markup(),/INTERNAL_ERROR/);failSave=false;await click('Save Draft');assert.deepEqual(Object.keys(parse(calls.filter(([,o])=>o.method==='PATCH').at(-1)[1].body)),['outbounds']);
+    for(const g of ['inbounds','outbounds']){await open();await set('99');await edit(g,area(g).props.value);assert.equal(direct().length,0);}
+    await open();for(const g of ['core','raw_patch'])await edit(g,area(g).props.value);assert.equal(direct().length,1);await click('Cancel Sockopt edit');
+    for(const label of ['Save Draft','Reload saved Draft','Validate saved Draft','Compile saved Draft']){await open();await set('99');await click(label);assert.equal(direct().length,0);}
+    await open();await set('99');await select('Existing local Sockopt outbound','');assert.equal(direct().length,0);
+    await click('Load revision history');await select('Historical revision','original-history');await click('Restore selected Document');await open();await click('Confirm restore');assert.equal(direct().length,0);
+    deferCompile=true;await open();await act(async()=>{button('Compile saved Draft').props.onClick();});assert.equal(direct().length,0);assert.equal(button('Edit outbound Sockopt fields').props.disabled,true);await act(async()=>finishCompile());deferCompile=false;
+    }
+    targetIndex=1;await open();nodes.push({...nodes[0],id:'second-node'});await act(async()=>navigate('/nodes/second-node/xray'));assert.equal(direct().length,0);
+    await act(async()=>navigate(`/nodes/${encodeURIComponent(nodeId)}/xray`));await open();await act(async()=>swapClient(Object.create(restApiClient)));assert.equal(direct().length,0);assert.equal(stringify(runtime),runtimeBefore);
+    console.log('Dialing Sockopt Page: PASS (HTTP simulated; three targets same Sockopt Submit/no-op, one reciprocal entry, both REALITY guards, Save failure retention and original lifetimes)');
+  } else if (process.env.XUI_FREEDOM_FINAL_RULES_ONLY === '1') {
     // Only the affected Direct chain and one existing entry; no historical field matrix.
     stored.document.inbounds.push({ id:'final-reality',tag:'final-reality',protocol:'vless',port:8443,protocol_config:{decryption:'none'},transport:{Kind:'raw',Raw:{}},security:{Kind:'reality',Reality:{Target:'keep.test:443',PrivateKey:'hidden',ServerNames:['keep.test'],ShortIDs:['aabb']}} });
     stored.document.outbounds[0].freedom.final_rules=parse('[{"action":"allow","network":["tcp"],"port":[{"from":53,"to":53}],"ip":["192.0.2.0/24"],"block_delay":{"from":1,"to":2}}]');

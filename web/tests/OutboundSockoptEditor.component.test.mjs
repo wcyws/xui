@@ -79,5 +79,27 @@ try {
   for(const bad of ['{','null','[{}]',...['7.0','[]','{"happyEyeballs":7}','{"customSockopt":{}}','{"customSockopt":[null]}'].map(s=>`[{"id":"bad","tag":"bad","protocol":"vless","sockopt":${s}}]`)]){
     await update({outboundsText:bad});if(control('Existing local Sockopt outbound').findAllByType('option').length>1)await change('Existing local Sockopt outbound','0');assert.equal(dialogs().length,0);assert.equal(button('Edit outbound Sockopt fields').props.disabled,true);
   }
+  // New consumers use the same rich original controls; Blackhole stays excluded.
+  for (const protocol of ['socks','http','wireguard']) {
+    const nextInput=input.replace('"protocol":"freedom"',`"protocol":"${protocol}"`).replace('"protocol":"other"','"protocol":"blackhole"');
+    await update({outboundsText:nextInput});
+    assert.equal(control('Existing local Sockopt outbound').findAllByType('option').length,5);
+    await open();assert.equal(renderer.root.findAllByType('dt').filter(e=>['transport (read-only)','security (read-only)'].includes(e.children.join(''))).length,0);
+    await click('Submit Sockopt to local Draft');assert.equal(submissions.at(-1),nextInput);
+    await open();await use();await set('mark','123');await click('Cancel Sockopt edit');
+    await open();await use();
+    for(const [name,value] of Object.entries(scalars))await set(name,value);
+    await change('tcpFastOpen action','set');await change('tcpFastOpen type','number');await change('tcpFastOpen value','-1.250e+1');
+    await change('happyEyeballs action','use');
+    for(const [name,value] of Object.entries({prioritizeIPv6:'false',tryDelayMs:'18446744073709551615',interleave:'4294967295',maxConcurrentTry:'0'}))await set(name,value);
+    await change('customSockopt action','use');
+    for(const [name,value] of Object.entries(custom)){await change(`${name} action`,'set',row(1));await change(`${name} value`,value,row(1));}
+    await change('trustedXForwardedFor action','set');
+    for(const [i,value] of ['',' same, unsplit ',' same, unsplit '].entries())await change(`trustedXForwardedFor row ${i+1}`,value);
+    await click('Submit Sockopt to local Draft');
+    const target=parse(nextInput),actual=parse(submissions.at(-1));target[0].sockopt={...so,customSockopt:[{...target[0].sockopt.customSockopt[0],...custom},target[0].sockopt.customSockopt[1]]};
+    assert.deepEqual(actual,target);for(const token of ['2.370','3.00','9007199254740993124','-1.250e+1'])assert.ok(submissions.at(-1).includes(token));
+    await open();await use();await change('happyEyeballs action','unset');await click('Submit Sockopt to local Draft');const absent=parse(nextInput);delete absent[0].sockopt.happyEyeballs;assert.deepEqual(parse(submissions.at(-1)),absent);
+  }
   console.log('Outbound Sockopt component: PASS (20 + HE4 + custom6, presence/tokens/ranges/lists/actions/cancel/invalid lifetime)');
 }finally{if(renderer)await act(async()=>renderer.unmount());await vite.close();}
