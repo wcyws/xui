@@ -87,7 +87,15 @@ Oak 包含 uint64 `9007199254741183`/`18446744073709550977`、opaque 大整数�
 
 ## Worker 交付证据
 
-由唯一正式 Worker 只在本节登记实际取得版本、提交、源/输入/运行结果和剩余项；未开始不预填 PASS。
+唯一正式 `WORKER-PM16-2107` 本人交付产品 `3c9f44644189b52f3be6212676fa7e419c120006`：产品仅两个 FinalMask 文件，普通空来源复用 `readVLESSUpstreamObjects`、其他来源保原 `readVLESSObjects` RAW+REALITY gate；HY2/原控件/Page接线与所有Go/API/backend/tag不变。原冻结 `2ad7e4ca` 保留，r2/current docs 按指令依序取版 `ba06e8cc→34a7d073`、`06816bd4→c8a81fdb`；本人完整所读合同 SHA256 `5cbe4f9ed121be542f1c2e46e59a48e45ff63232c82b1d588f05f7363ddd0685`。本人thread/非空turn/Sol-high/never-full/capi自有环境/detached列表实际核验和固定Reference文件/hash/取舍在 assigned `.local/vless-finalmask/identity/`；原服务rate失败与同thread恢复事实保持，不改变角色/账号/模型。
+
+最小五源 `materials/{README.md,setup.sh,prepare.go,audit.py,run.py}` 及 `source-origin.json` 随交，只复用获准#2105轻量源，原件不改，未复制旧PASS/input/oracle/DB/key/tree/cache/profile。可从caller module按本节上方命令运行，真实正常 `web/build-production.sh`、原 migrations/repositories/codec/embedded Controller；prepare源在caller run中构建，无旧Worker tree依赖。本人 Pine全XHTTP+TLS、Birch RAW+none、Elm WS+TLS、Fir gRPC+REALITY 的不同输入及执行前 authored 完整baseline/edited/presence十二字段literal在 `worker/sealed-r2/`。原封存及首失败保留：首次运行的 `/validation/findings` authored null 与真实原ValidateGraph必返空数组不符，经只读源码 `ir/validate.go:238-241`、原clone定位，只修三个literal该pointer为[]，新DB/key路径/端口；不是由actual/helper生成expected，不放宽strict type比较。原author组装失败、wire事实派前修订、Page按钮探针错误/修正日志保留，不将失败前置报成功；PM封存输入/预期未读取。
+
+本人正常 `worker/run02/result.json` 已通过：完整TCP4/UDP8 type+任意opaque settings、QUIC14/typed Hop共45实际value控件；另外三精简目标在同run原Submit/Save、同DB-key新PID/profile全部实际 authored值/action/有序行回读/Cancel和完整Compile。六次成功HTTP Compile全部十二成员逐值/严格JSON type、`config==json` 对完整caller literal相等；未Save仍baseline/edited。TCP明确Unset保存重开后typed null、renderer省略；own `settings:null` Save/renderer均保null，实际Keep→Set textarea字串 `null`。原unsupported congestion同表单Save后真实HTTP500 `INTERNAL_ERROR`/无data，原同非法DB-key只读CompileFrozen零完整结果保 `CompileOutbounds→RenderFinalMask` cause/path/validation_code；显式原合法值Save、再新PID/profile回读后完整presence Compile恢复。各层词法/typed规范化/renderer省略分别记录，不计Core/settings运行有效。
+
+22个记录pure动作/Compile及各次restart/shutdown全库零写；四Save仅目标 `document/draft_version/updated_at`、各+1，全Document/schema/22表42行3BLOB共46schema对象逐值保全。内部VLESS/HY2、独立download与自身mask、全部其他arms/组、原身份Binding及非零独立A-B/policy/ledger/watermark/history/revision/applied/Task/另一Node保持。`checks/typecheck.log`、`finalmask-component.log`、`page-component-final.log`（31原入口互逆Submit/no-op、两REALITY guards、原Save失败保local/lifecycle）及 `run02/production-build.log` 正常通过，原Vite chunk-size提示保留。四Controller PID `1117132/1117352/1117449/1117567` 正常exit0，四全新profile已关闭，port `36495`释放、sentinel零连接；正常polling保持，invalid codec-encrypted SSH key/sentinel和准备历史/applied仅隔离/保全前提，不冒部署/SSH/network/Push/applied证明。
+
+完整source/输入literal/hash/命令/build/Controller-browser logs/全HTTP/实际controls/Document/全DB快照/screenshots-traces/原错误/cleanup及失败入口在 assigned `.local/vless-finalmask/DELIVERY.md` 与交付 manifest/archive。无Worker未完产品或材料项；PM独立审spec/diff/源输入断言、不同派前input/full expected亲验、唯一PR集成/合并/current-catalog、Worker accept/archive/必要资源收口仍由PM处理，自然final不等于PM接受。DB/key不入Git/GitHub或交付archive；原保全/他人树不动。
 
 ## PM 独立验收与产品收口
 
