@@ -83,7 +83,21 @@ Worker 随交自己的少量可运行必要 sources，建议 `.local/outbound-fr
 
 ## Worker 实现与随交证据
 
-由唯一正式 WORKER-PM16-2101 填写本人实现 commit、实际读 spec/Reference 与源 hash、正常控件/持久/完整 Compile 结果、命令/必要 sources/全部原件和限制；不得写 PM 验收或预写 merge/accepted/archive。
+唯一 WORKER-PM16-2101 实现提交 `1b41ae10`（完整 SHA 见随交 `final-package.md`），在 assigned detached 树完成；由 PM 集成到唯一 [PR2102](https://github.com/wcyws/xui/pull/2102)，Worker 未创建或推送其他 branch/Issue/PR。新增 `OutboundFreedomFinalRulesFields` 与局部 helper，原 Direct 中接读 shape、暂存编辑、表示错误门控及 apply；复用 XHTTPField/FieldEdits/lossless 和原 selector/dialog/Submit，不改 XrayPage、shared helpers、Go/API/types/schema/renderer 或样式。完整 action/network/ip/port/block_delay 与有序稳定行、Add 空对象/string、Remove、父 Keep/Unset 暂存子编辑不生效、回 Use 恢复、Cancel/no-op 已实现；原 Freedom/Blackhole/identity/未知成员及其他 outbounds 保留，无业务/fallback/兼容删除。
+
+本人实际 fetch `origin codex/pm16-freedom-final-rules` 得 `edd449664288fd8a3a406616bc1f4730aeff89d0`，assigned HEAD 已包含该精确公开文档版；完整任务冻结 SHA256 `1a8d036b76395fc40d907f8d097b933eaa3d90cd26bc0b8fc47bc877f739a3fe` 已核并回执 PM，未声称分支自动同步。完整启动入口/USER_REQUIREMENTS/适用 DELIVERY 与 WORKFLOW连接及回执报告/GITHUB、本题 current、PRODUCT适用节、CONFIG_FIELDS Freedom、完整适用 Direct/workspace/Save/Frozen/Preview合同及实际 typed→保存→carrier→builder→renderer链均实读。固定 Core `5ca6f4b7` FreedomFinalRuleConfig/finalRules循环/完整Rule.Build、3x-ui `2730e4d0` Freedom控件与读取输出本人实读，采用有序局部行；不采用默认action、legacy回填、wire字符串/trim/filter、按action清delay或通用GeoIP。源版本/hash/范围在本人 `.local/outbound-freedom-final-rules/read-evidence.json`。
+
+首次实际身份 capi、自有 HOME/CODEX_HOME、唯一角色/直属 PM、clean detached/cwd、持久 cwd list 与非空 turn 已核；thread `01a14c7f-c95c-7c60-86fc-a6754121d459`、turn `01a14c7f-ca23-71c3-94db-5ede56d0cc7e` 实际 gpt-6.1-sol/high、never/danger-full-access，记录 `actual-turn-config.json`；请求配置与全局 `config/read` 默认单列，未替代实际 turn。无辅助 agent。首次 status/冻结取版回执及真实能力 checkpoint 已通过 role-mailbox 回 PM；精确事件与后续产品/lifecycle 事实由 PM 记录原 Issue/消息箱。
+
+正常 production 独立 Cypress/Aspen 输入（不同于 PM Birch/Fir）亲跑 `.local/outbound-freedom-final-rules/run-01/`：真实 repository 预备合法已有目标及独立保全；两个完整 edited_rules 的全部正常控件，先编辑第二旧行、Add 空行明确填值、Remove 第一旧行保编辑和顺序→原 Submit/local→unsaved Compile=baseline→原 Save→同 DB/key 三个不同 Controller PID/新 Chromium profile 实际控件回读→完整 Compile；final_rules Use/Remove 全部行的 local `[]`→原 Save 后 typed omitempty/实际 absent 控件与完整 empty Compile 同样通过。7 次完整十二字段原 HTTP data 与运行前输入/既有 wire 语义预封的 baseline/edited/empty literals 全等；期望未调用本题 UI helper、未从实际输出反推。每阶段完整 Document/原 data 核对，仅目标 final_rules 及对应 renderer 产物变化。
+
+全 schema/表/列/行/BLOB 在单一 SQLite 读事务快照：46 schema 对象、22 表、42 行、3 BLOB；两次 Save 仅目标 `document/draft_version/updated_at` 且各 +1，CreatedAt/applied、其他 Node/身份/Binding、非零独立 A-B/账本水位、raw/history/revision/Task/log 保持。所有 local/GET/Compile/start-stop/回读零写，Submit 零 HTTP；normal polling 保留，invalid-key-before-TCP + loopback sentinel 0连接仅证明该隔离前提。三个 Controller 正常 SIGTERM exit0/端口释放见 `run-01/cleanup.json`，不称真实 Node 健康或 applied。
+
+必要五源唯一在 assigned `.local/outbound-freedom-final-rules/materials/{README.md,setup.sh,prepare.go,audit.py,run.py}`，支持 `--repo --input --run --go` 与冻结 caller keys；正常 `web/build-production.sh` 无 skip，产出嵌入 SPA/Controller。README 写 prerequisites、复跑命令、输入、原件及限制；`material-manifest-final.json` 为最终源 hash，`final-package.md`/`retained-manifest.json` 点明全部必要原件（只在受限 local，不发布 key/凭证）。原 #2099 仅少量准备/启动/重开/快照源方法只读参考，没有复制旧 input/DB/key/结果/大包。
+
+验证：`node web/tests/OutboundDirectEditor.component.test.mjs` 完整新增 nested/list/presence、uint32/int32、空/未知/未改 token、稳定行、父子门控、Cancel/no-op 通过；`XUI_FREEDOM_FINAL_RULES_ONLY=1 node web/tests/XrayPage.component.test.mjs` 独立短分支只核受影响 Direct共同 Submit/no-op、一个原 Basic 入口双向失效、两 REALITY guard、Save失败保输入及 target/text/Node/API/pending/Save/reload/restore lifetime 通过；`npm --prefix web run typecheck` 与上述正常 production build 通过。旧 Page 正文保持；首次误用完整 Page 套件虽通过，其原日志保留，后按 PM 指令用本题短分支，不将旧矩阵作为本题新增要求。初始 Direct测试按钮lookup、Page短分支 deferred promise/夹具数值类型的测试自身失败与全部原日志保留，修正后通过，产品未因此扩范围。production run-01 一次通过，无失败生产原件被覆盖。
+
+保存/编译仅证明中心持久和现 provider 消费：列表空值省略、Action/range零值及 renderer范围串与 local保真分开；未知 action 可能 Compile成功，不推 Core接受/阻断允许/网络/VM/SSH/Push/applied。PM不同输入亲审/亲跑、review/merge、accepted/archive及资源收口归 PM，本节不写其结论。
 
 ## PM 独立验收与交付
 
