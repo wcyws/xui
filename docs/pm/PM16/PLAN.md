@@ -1,5 +1,11 @@
 # PM16 当前 Web 接入计划
 
+## 当前 #2109：普通 VLESS 正常创建闭环
+
+[新冻结完整合同](workers/outbound-vless-create-form.md)限定原Add ordinary VLESS、明确两轴/matching最小对象、原六连接/参数控件与Save/同库新PID-profile实际回读/完整Compile、一个原入站明确新ID路由。Copy/Delete仍旧六协议/all-VLESS排除，无内部Relay/复用扩张。PM派前已实读spec/provider/Reference并独立封存四不同精简输入及五完整十二字段literal，尚未产品运行；冻结后分配唯一detached正式Worker Sol/high，PM独占返修/亲验/review-merge/子链与资源。
+
+产品与必要current/catalog C29-F04/F06八字段同唯一PR，其他532行/owner/points/calls/called_by/edges及旧#2107 own settings:null/r2原件保持。实际product/Issue/#5/Worker acceptance-archive/资源整结果闭合才delivered，PM原树branch留Supervisor。无Core/VM/SSH/Push/高级全字段矩阵或未来验收声明。
+
 ## 已亲验 #2107：普通 VLESS 复用完整 FinalMask
 
 [唯一合同 v1/r2](workers/outbound-vless-upstream-finalmask-form.md)冻结普通四matching transport/来源、only-final_mask、原失效、精确allowlist及可运行五源；已发布后创建唯一detached Sol/high Worker。PM独立审完整spec/diff/provider/五源输入断言，按派前不同Oak/Ash/Beech/Cedar完整literal、新DB-key正常production亲验通过原全控件Submit/Save/新PID-profile回读/六次完整十二字段Compile、真实congestion失败恢复和全库保全；原null预期错误及两pointer r2修订保留。
