@@ -6,7 +6,7 @@
 
 PM `gpt-6.1-sol/max`、Worker `gpt-6.1-sol/high`，均 capi 自有 HOME `/home/capi`、CODEX_HOME `/home/capi/.codex`、never/full；用户自动推进/无人值守授权保持，当前无暂停。普通技术先读 Reference 自主择优；scope/ownership 真冲突沿 Worker→PM→Supervisor，未授权业务删除沿原链用户确认。
 
-完整上级 assignment `/work/xui/.local/supervisor-vless-create-20261018/assignment.md`，SHA256 `181a926eb567d57ece0315d39bf7adb25a37ec869f4864422c32fa59b3557677`。本文件给本题合同与正文入口，不能替代适用 spec。旧 #1946 禁 VLESS 是旧六创建证明范围，本题补普通创建，不改内部凭据。#2081–#2107 与六 Sockopt 等已验成果按版本复用；#2107 own settings:null 原 provider/r2仅两pointer、旧sealed/失败保持，不从 actual 倒填 expected。
+完整上级 assignment `/work/xui/.local/supervisor-vless-create-20261018/assignment.md`，SHA256 `181a926eb567d57ece0315d39bf7adb25a37ec869f4864422c32fa59b3557677`。本文件保存 #2109 原创建合同与独立证明，不能替代适用 spec。旧 #1946 禁 VLESS 是旧六创建证明范围，本题补普通创建，不改内部凭据。#2109 时点 Copy/Delete 均六集合/allVLESS排除；当前普通同节点 Copy 新资格与证明取 [#2111 完整合同](outbound-vless-copy-form.md)，Delete继续旧范围。#2081–#2107 与六 Sockopt 等已验成果按版本复用；#2107 own settings:null 原 provider/r2仅两pointer、旧sealed/失败保持，不从 actual 倒填 expected。
 
 ## 启动、取版与实际环境
 
@@ -26,7 +26,7 @@ PM `gpt-6.1-sol/max`、Worker `gpt-6.1-sol/high`，均 capi 自有 HOME `/home/c
 1. 原 **Add outbound** 一个入口增加普通VLESS。protocol/tag初始无选择/空；VLESS transport/security也各初始空、用户明确选择。transport仅raw/xhttp/ws/grpc，security仅none/tls/reality；WS+REALITY显示不兼容、禁提交，要求明确改一选择，不自动改变另一轴。原六协议选择及最小对象行为保持。
 2. 非空tag保原string，包括空白，不trim/自动命名/去重。显式Add据全体当前local IDs取首个未占用正整数`outbound-n`、尾追加一次。VLESS仅生成`{id,tag,protocol:"vless",vless:{transport:{Kind:<选择>,<Raw/XHTTP/WS/GRPC matching arm>:{}},security:{Kind:<选择>,<TLS/Reality仅选中时>:{}}}}`；none无active security arm。不填address/port/id/encryption/flow/level/service_uuid/advanced/default route/证书/其他arms。
 3. 新对象必须可由原普通六字段、Basic、matching参数、已有advanced实际选择并补齐。提示普通远端上游/参数待补/本地未保存；普通`vless.id`是管理员填写的远端认证，与本地outbound ID/GlobalClient/内部service_uuid分开。无内部Relay/入口用户引用、凭据生成器、身份副本、Binding/WARP/Profile。
-4. 缺值可沿原Save保存为未完成配置；原Validate/Compile真实失败/无产物保持，原表单显式修正恢复。原Copy/Delete共用六协议目录，仅最小目录/引用分离，保持Freedom/Blackhole/SOCKS/HTTP/Hysteria2/WireGuard六集合，全部VLESS（普通/内部）仍排除，源形状/引用保护/确认不扩。
+4. 缺值可沿原Save保存为未完成配置；原Validate/Compile真实失败/无产物保持，原表单显式修正恢复。#2109原时点Copy/Delete共用六协议目录，仅最小目录/引用分离，保持Freedom/Blackhole/SOCKS/HTTP/Hysteria2/WireGuard六集合及全部VLESS排除；当前普通同节点Copy取#2111，Delete源形状/引用保护/确认仍原范围。
 5. 原对象顺序/全部arms/unknown/presence/null/false/精确numeric token与其他三组保持，仅原lossless stringify可排版。打开/选择/Cancel原local逐字不变；创建不改默认路由/引用、不注入Freedom。一个原入站用原Basic明确选新ID，原Save后C17-F04以新tag输出；原排序/隐式默认语义保持。
 6. 唯一失效仍editGroup/formsEditKey：相关text/target/Node/API/pending/Save/重读/restore、全部实际受影响Submit（含no-op）、两REALITY generation guards保持。旧快照不覆盖新增对象，新增快照不覆盖新local；Save失败保input/code/request_id。无新key/状态框架、自动Save/Compile/Push/探测/重试、业务validator或理论兜底。
 7. local词法保真、typed Save原规范化、renderer默认/省略、Core/网络/应用分列。原内部/HY2/download、GlobalClient/Binding、非零独立A-B/贡献水位历史、revision/applied/Task/其他Node保持；历史applied是准备前提，不是本次应用证据。

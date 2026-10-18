@@ -1,8 +1,14 @@
 # PM16 — Web Application & Operations UI
 
+## 当前 #2111：普通 VLESS 同节点 Copy
+
+唯一新正式 integrating `PM16-2111` 直属稳定 `SUPERVISOR`，[#2111](https://github.com/wcyws/xui/issues/2111)、tracking [#5](https://github.com/wcyws/xui/issues/5)、[派前周期](https://github.com/wcyws/xui/issues/1403#issuecomment-6247357483)。[完整冻结合同](workers/outbound-vless-copy-form.md)给原 Copy 接普通 RAW/XHTTP/WS/gRPC matching 源，复用成熟普通来源 reader；仅新外层 ID/tag 改变，现表单独立编辑→原 Save→同 DB/key 新 Controller PID/profile 全本次实际控件回读→完整十二字段 Compile，原入站明确副本 ID 后按新 tag 路由。原六 Copy 行为及 Delete 六集合/all-VLESS 排除保持；Page/Go/reader/Create/参数控件只读。
+
+PM 已实读完整适用 spec/provider/固定 Reference并派前封存不同 Rowan/Maple/Alder/Linden 输入、四完整 typed Document与三完整十二字段 literal；唯一 detached 正式 Worker Sol/high/never/full 已创建。实现、全部可参数化 caller source 和 Worker 自己不同预期由原 Worker 交回；PM 独占独立亲验、同产品 PR current/catalog 八字段、review/merge与 Worker 验收归档/资源收口。当前尚未产品亲验，不把冻结或 checkpoint 当完成；完整结果落 [本题独立验收](workers/outbound-vless-copy-form.md#pm-独立验收与产品收口)，PM 原树/branch 留 Supervisor。跨节点/内部 Relay Copy、Delete新资格、Profile和Core/网络/Push保持后继边界。
+
 ## 已亲验 #2109：普通 VLESS 正常创建
 
-唯一正式 integrating `PM16-2109` 直属稳定 `SUPERVISOR`，[#2109](https://github.com/wcyws/xui/issues/2109)、tracking [#5](https://github.com/wcyws/xui/issues/5)、[派前公开周期](https://github.com/wcyws/xui/issues/1403#issuecomment-6246510577)。[新冻结完整合同](workers/outbound-vless-create-form.md)只补原Add普通VLESS：明确transport/security、matching最小对象→现六连接/参数控件→原Save/同DB-key新Controller-browser全部本次实际控件回读/完整十二字段Compile、原入站明确新ID路由。原Copy/Delete六协议集合及全部VLESS排除保持；旧#2107/六Sockopt/内部/HY2/download/身份与独立A-B历史按版本保全。
+唯一正式 integrating `PM16-2109` 直属稳定 `SUPERVISOR`，[#2109](https://github.com/wcyws/xui/issues/2109)、tracking [#5](https://github.com/wcyws/xui/issues/5)、[派前公开周期](https://github.com/wcyws/xui/issues/1403#issuecomment-6246510577)。[新冻结完整合同](workers/outbound-vless-create-form.md)只补原Add普通VLESS：明确transport/security、matching最小对象→现六连接/参数控件→原Save/同DB-key新Controller-browser全部本次实际控件回读/完整十二字段Compile、原入站明确新ID路由。#2109时点原Copy/Delete均为六集合/allVLESS排除；当前普通同节点Copy由#2111补，Delete保持旧范围；旧#2107/六Sockopt/内部/HY2/download/身份与独立A-B历史按版本保全。
 
 PM已独立审完整spec/provider/固定Reference、产品diff及Worker六份caller source，以派前不同Elm/Spruce/Pine/Poplar原封存literal、新DB/key正常embedded SPA亲跑通过：四目标全从Add/现控件产生，37个本次参数value及四对象ID/tag/transport/security在新Controller-browser逐项回读，八次完整十二字段Compile全等，缺值原失败无data/zero Frozen与明确恢复、原入站新ID路由通过。24个pure及重开全库零写，四Save仅目标三列各+1，46schema/22表44行3BLOB及原身份/独立A-B/history保全；四受影响组件/typecheck/正常build通过，预期零修订。完整原件与限制取[独立验收](workers/outbound-vless-create-form.md#pm-独立验收与产品收口)，产品与必要current/catalog同唯一PR，精确Git/Issue/#5/Worker归档及资源事实沿原任务和消息箱；PM原树/local branch留Supervisor。
 
@@ -160,7 +166,9 @@ integrating `PM16-1959` 直属稳定 `SUPERVISOR`，任务 [#1959](https://githu
 
 唯一正式 Worker 已完整交回并自然 final；产品和必要 current/catalog 同 [唯一 PR #1960](https://github.com/wcyws/xui/pull/1960)，精确合并/Issue/#5/Worker close/fresh archive/Git/必要资源终态取 #1959/原消息箱。配置复制只local，不自动生成或复制Client/凭据/Binding/流量、改源/引用/路由或Push；Document无ClientRefs，owner/calls/callers/edges/points保持。仅UI/中心持久/原编译，无债，无Go/API/schema/依赖/renderer/业务删除/跨节点C08-F06/C12-F01/Relay/Core网络-Push授权。原PM-owned尾项及稳定原件保全只取 #1959/原消息箱；旧accepted/稳定包/指定资源与独立治理保持。
 
-## 已交当前节点六类非 Relay 出站复制 #1957
+## 当前同节点出站 Copy：普通 VLESS #2111 与旧六协议 #1957
+
+[普通 VLESS #2111](workers/outbound-vless-copy-form.md)沿原同一 Copy 入口/首空闲 ID/lossless 副本/现表单和保存编译链补普通四 matching 源；service_uuid absent/null/空为普通，内部/双来源/非 string 排除，缺/null/空上游 id 留原六连接显式恢复。Delete继续旧六集合且全部VLESS排除。以下 #1957 独立验收记录保留原六源时点，不推定它已证明本题新增普通VLESS。
 
 integrating `PM16-1957` 直属唯一 `SUPERVISOR`，任务 [#1957](https://github.com/wcyws/xui/issues/1957)、tracking [#5](https://github.com/wcyws/xui/issues/5)，唯一 branch `codex/pm16-outbound-copy-1957`。当前 local 显式选择 Freedom/Blackhole/SOCKS5/HTTP/Hysteria2/WireGuard 源与新 tag，新 node-scoped ID 尾追加完整独立副本；现表单编辑→原 Save→同 DB/key 新 Controller/new browser 实际目标与代表控件回读→原 Compile及原入站明确副本 ID 默认路由。完整保真/失效/路径/随交材料与 PM 最小亲验取 [合同 v1](workers/outbound-copy-form.md)，本人源码取舍见 [Reference](REFERENCE_NOTES.md#当前节点六类非-relay-出站复制-1957)。
 
@@ -482,7 +490,7 @@ Web开发、API边界与生产构建见 [WEB.md](WEB.md)。
 - UI明确区分中心保存、未应用变更、Push阶段、实际运行结果与失败/恢复结果；节点页只有一套运行配置，不显示A/B Slot管理。
 - 节点A独立额度与跨节点用户B额度分开显示；呈现数据时间、离线/待补账/限制同步结果，不声称离线时实时全局硬限额。字段消费后端真实合同，不在前端计算第二套账本。 #2050 当前/最近 B fixed 计划、中心提交、那次 F12 与未记录收据在独立 ClientCyclePanel 分列；GET/Refresh不触发周期或同步，历史结果不证明当前执行。
 - 配置保存不等于生效，Task接受不等于成功；只消费真实REST DTO，未实现能力继续unavailable，禁止production mock。
-- [普通 VLESS 上游 #2081](../PM05/workers/vless-upstream-draft.md)已交显式 id/可选 uint32 level 的原 Save/重开/完整 Compile 与未改官方 Core 消费；内部 RAW+REALITY/canonical UUID gate 保持。[#2083 六连接控件](workers/outbound-vless-upstream-form.md)已接已有普通 RAW/XHTTP/WS/gRPC 上游，id absent/null/空仍可显式修复；[#2085 WS5/gRPC8](workers/outbound-vless-ws-grpc-form.md)补 matching transport 十三字段，PM 独立双目标新 DB-key 正常 embedded SPA/原 Save/同库新 Controller-browser 回读/完整 literal Compile 与原认证失败恢复已通过。原六连接/内部凭据/全部未改 arm 及身份 Binding/A-B 历史保持，非空内部/双来源不转换；local lossless、typed 规范化与 renderer/网络效果分层。[#2087客户端TLS十三字段](workers/outbound-vless-tls-form.md)与[#2089 XHTTP/gRPC客户端REALITY五字段](workers/outbound-vless-reality-form.md#pm-独立审查与生产亲验)已接同一Save/重开/完整Compile链并经PM独立亲验，旧RAW五字段保持；[#2091 XHTTP27/同级XMUX6](workers/outbound-vless-xhttp-form.md#实际实现材料与-pm-独立验收)已接相同链并经PM预封不同输入/完整literal独立亲验。独立 DownloadSettings 取上方 #2095 当前合同；其余未交协议安全字段、transport/security切换、VLESS/Relay Copy及完整Relay仍原owner后继，无新HTTP/身份来源；未改#2081 Core网络按固定版本复用。
+- [普通 VLESS 上游 #2081](../PM05/workers/vless-upstream-draft.md)已交显式 id/可选 uint32 level 的原 Save/重开/完整 Compile 与未改官方 Core 消费；内部 RAW+REALITY/canonical UUID gate 保持。[#2083 六连接控件](workers/outbound-vless-upstream-form.md)已接已有普通 RAW/XHTTP/WS/gRPC 上游，id absent/null/空仍可显式修复；[#2085 WS5/gRPC8](workers/outbound-vless-ws-grpc-form.md)补 matching transport 十三字段，PM 独立双目标新 DB-key 正常 embedded SPA/原 Save/同库新 Controller-browser 回读/完整 literal Compile 与原认证失败恢复已通过。原六连接/内部凭据/全部未改 arm 及身份 Binding/A-B 历史保持，非空内部/双来源不转换；local lossless、typed 规范化与 renderer/网络效果分层。[#2087客户端TLS十三字段](workers/outbound-vless-tls-form.md)与[#2089 XHTTP/gRPC客户端REALITY五字段](workers/outbound-vless-reality-form.md#pm-独立审查与生产亲验)已接同一Save/重开/完整Compile链并经PM独立亲验，旧RAW五字段保持；[#2091 XHTTP27/同级XMUX6](workers/outbound-vless-xhttp-form.md#实际实现材料与-pm-独立验收)已接相同链并经PM预封不同输入/完整literal独立亲验。独立 DownloadSettings 取上方 #2095 当前合同；普通同节点Copy取上方#2111当前合同、普通两轴切换取#2099；其余未交协议安全字段、跨节点/内部VLESS-Relay Copy及完整Relay仍原owner后继，无新HTTP/身份来源；未改#2081 Core网络按固定版本复用。
 
 ## 当前状态
 
