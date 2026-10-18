@@ -1,5 +1,9 @@
 # PM16 当前 Web 接入计划
 
+## 当前跨节点普通 VLESS Copy：integrating PM15 #2117
+
+[完整当前合同](../PM15/workers/cross-node-vless-outbound-copy.md)只接原CrossNodeOutboundCopyEditor/原copyOutbound：保存源四matching完整typed副本，三独立目标ID/两精确tag，原四required wire+optional下载映射；source local/失败参数/原六及template gate保持。PM15独占唯一Worker、集成/独立不同派前literal-newDB-key亲验/review-merge与同PR文档/catalog，PM16永久ownership保持。原target控件独立Save、同库新PID-profile回读/full12 Compile及显式Inbound Basic ID路由、新下载失败/保dangling/写后SQLrollback/全库保全的实际完成状态取#2117，旧#1965/#2111证明不改写成新证明。普通模板/内部Relay/Profile/Core网络Push不扩。
+
 ## 已亲验 #2115：普通 VLESS 同节点显式单删
 
 [唯一合同与独立验收](workers/outbound-vless-delete-form.md#pm-独立验收与产品收口)已给原Delete接成熟普通四matching来源，保原六/完整typed引用、单独最终确认/单index/lossless及原保存编译链，内部/双源/非string/坏matching排除。唯一正式detached Sol/high Worker交一个helper资格、两定向测试及六份可参数化正常production source，PM独立全文审查并以派前不同八Document/两full12原literal及新DB-key首次本人亲跑通过、预期零修订。四实际单删、双引用阻止与原Basic/download明确改保留对象、未Save旧Compile、唯一Save两组三列+1、新PID-profile原保留控件/完整Document/六次full12及动态全46schema22表44行3BLOB保全均闭合；九local纯动作与启停零写、两定向组件/TS-normalbuild已核。必要current/catalog八字段同唯一产品PR，精确review-merge、Worker验收归档与原件/树回收取原Issue/消息箱和稳定PATH_MAP；PM原树/branch留Supervisor。无辅助agent/业务代码删除或新增Core网络Push矩阵。

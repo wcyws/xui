@@ -21,7 +21,7 @@
 | POST | `/api/v1/nodes/{id}/ssh-host-key/confirm` | PM02 NewConfirmHostKeyHandler (thin domain adapter, no new Function ID) | PM02 HostKeyConfirmer / PM03 uncached observer / PM02 same-repo CAS | PM02；integrating writer only，永久PM03 transport/PM00 composition ownership不变 |
 | POST | `/api/v1/nodes/{id}/probe` | C02-F14 | C03-F07 | PM02 |
 | POST | `/api/v1/nodes/{id}/bootstrap` | C02-F15 | C07-F09 | PM03 |
-| POST | `/api/v1/nodes/{id}/outbounds/{outbound_id}/copy` | C08-F07 附属HTTP，无新Function ID | C08-F07；严格四string、完整typed/显式目标引用、原同Tx Patch保存 | PM15；[完整合同](../pm/PM15/workers/cross-node-outbound-copy.md) |
+| POST | `/api/v1/nodes/{id}/outbounds/{outbound_id}/copy` | C08-F07 附属HTTP，无新Function ID | C08-F07；原四required string+optional download目标ID，普通四matching/原六完整typed、三引用、原同Tx Patch保存 | PM15；[完整合同](../pm/PM15/workers/cross-node-vless-outbound-copy.md) |
 | POST | `/api/v1/nodes/{id}/clone` | C02-F16 | C08-F05 | PM15 |
 | GET | `/api/v1/nodes/{id}/draft` | C02-F17 | C10-F01 | PM17；PM00 #1296 已接入真实 Controller/Services/BuildRouter |
 | PATCH | `/api/v1/nodes/{id}/draft` | C02-F18 | C10-F02 | PM17 |
@@ -209,13 +209,15 @@ C08-F06同库一次WithTx：纯GetTx/全部ListBindingsByNodeTx→避Document和
 
 Web `copyInbound`由CrossNodeInboundCopyEditor实际消费，保源local未保存文本、失败参数及秘密隐藏；目标明确重读/编辑/Compile链接走原页面。Profile引用保持但无真实provider仍Compile失败；环境路径复制不部署文件，Copy不Compile/Push/写身份/账本/Task/revision/applied。完整[合同和PM生产验收](../pm/PM15/workers/cross-node-inbound-copy.md)。
 
-### C08-F07 附属跨节点出站 Copy HTTP（#1965）
+### C08-F07 附属跨节点出站 Copy HTTP（#1965 / #2117）
 
-`POST /api/v1/nodes/{id}/outbounds/{outbound_id}/copy` path为最新保存源，body精确四required非null string：`target_node_id`、`tag`、`dependency_outbound_id`、`dialer_proxy_outbound_id`。拒unknown/aliases，strict仅本新入口。实际源六非Relay、目标不同且tag非空；源非空dependency/dialer各明确目标唯一现存ID，dialer由ID取非空唯一tag，源空请求必须空。新ID避typed default/dependency悬空ID，新tag避既有tags及所有typed dialer引用；typed保全不解释opaque引用。
+`POST /api/v1/nodes/{id}/outbounds/{outbound_id}/copy` path 为最新保存 source Node/outbound。原 `target_node_id`、`tag`、`dependency_outbound_id`、`dialer_proxy_outbound_id` 四 required nonnull string 保持；仅新增 optional string `download_dialer_proxy_outbound_id`，省略仅等价空下载映射，显式 null 是 INVALID_ARGUMENT，非 string 沿 API_BAD_JSON。无 unknown/aliases/trim。source/target 不同、tag 非空；原六加普通 VLESS service_uuid typed空、RAW/XHTTP/WS/gRPC 对应对象存在（{}有效）、security none 或 TLS/Reality matching 对象。普通 id 缺/null/空等保原 typed presence，不新增完整认证/Compile gate。
 
-200 common data `{draft,outbound_id}`为目标实际保存readback。JSON语法/类型/尾随API_BAD_JSON400；required/null/unknown/同Node/空tag/不支持源协议/引用presence或歧义INVALID_ARGUMENT400；缺保存行/源对象/目标映射NOT_FOUND404；保留新tag冲突CONFLICT409；unavailable503。provider code/cause及request_id保持，未知外层事务失败 `templates.copy_outbound_failed`→INTERNAL_ERROR500；失败零结果/无Copy提交。
+source dependency/common dialer/一层 typed `vless.download_settings.sockopt.dialerProxy` 各非空则独立明确目标唯一现存 ID，dependency写ID，两个dialer各从ID取非空唯一精确tag；source空请求空并保原presence，下载非空而新字段省略/空失败。包括原六 inactive VLESS下载arm，不按父transport/penetrate豁免，不创建下载/Sockopt、不递归解释opaque。新ID避全部target ID/default/dependency dangling；新tag避全部target tags、in/out common dialer与所有outbound一层typed download dialer（含inactive/dangling），不改旧值。
 
-原同库一次WithTx/GetTx→C13-F01完整typed纯值→原PatchService(copyDraftTx)只给完整目标Outbounds→原GetTx/SaveTx→commit。仅目标Document/version+1/time改变，不初始化Draft或写身份Binding/账本；六类Web保存源Copy保local/失败参数，原目标控件独立Save/重开/Compile显式路由，不Compile/Push。只追加副本、不补Freedom，canonical排序可能改变隐式默认出口；完整接口、历史集合缺口与最小PM生产证明取[唯一任务](../pm/PM15/workers/cross-node-outbound-copy.md#pm-独立验收与交付)。
+200 common data `{draft,outbound_id}`为真实目标readback。JSON语法/类型/非对象/尾随API_BAD_JSON400；原required/null/unknown、optional显式null、同Node/空tag/不支持或坏matching、三引用presence/ID-tag歧义INVALID_ARGUMENT400；缺保存Draft/源对象/映射NOT_FOUND404；保留新tag冲突CONFLICT409；unavailable503。provider code/cause/request_id保持，未知事务失败 `templates.copy_outbound_failed`→INTERNAL_ERROR500；全部失败零结果、零Copy提交，无retry/fake200。
+
+原同库一次WithTx/GetTx→C13-F01完整deep carrier（含id/level/七arms/advanced/download/opaque）→原PatchService(copyDraftTx)仅目标Outbounds末尾append→原SaveTx/readback→commit。只target document/draft_version/updated_at且版本+1，不初始化缺Draft、不写身份/Binding/A-B/Task/revision/applied/key；原GET初始化准备另列。Web取view.draft saved source、保source local/失败三参数，原目标六字段独立Save、同DB-key新PID-profile实际控件/full12 Compile及Inbound Basic显式副本ID路由。旧模板四参数pure caller未传下载覆写保原值，template独立six gate不扩。仅append、不补Freedom/自动route；canonical排序可能改变implicit default，原提示保持。完整合同、证明/生命周期与defaultFreedom集合缺口取[唯一本题](../pm/PM15/workers/cross-node-vless-outbound-copy.md)，[#1965](../pm/PM15/workers/cross-node-outbound-copy.md)仅原六历史证明；无新Core/网络/Push/applied结果。
 
 ### C02-F17 Draft GET HTTP冻结
 
