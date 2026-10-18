@@ -157,7 +157,7 @@ Zcode：本轮fresh四公开label队列为空；这是主线核心consumer，DTO
 
 同一 local `texts.outbounds` 的 C29-F06 同级 `outbounds[].sockopt` consumer 复用原20/HE4/custom6与有序XFF纯值控件。[#1926](outbound-sockopt-form.md#pm-独立验收与交付)已交 VLESS/Hysteria2，[#2103](../../PM06/workers/freedom-sockopt.md#pm-独立验收与产品收口)已交 Freedom，[#2105](../../PM06/workers/dialing-sockopt.md)在同一原 selector/dialog/Submit接SOCKS/HTTP/WireGuard及typed/C13-F08-F09-F10→C17-F03→唯一RenderSockopt，三个stream仅sockopt，旧保存/zero/原helper错误均消费；Blackhole不拨号不扩。identity五字段与VLESS/HY2实际matching Kind只读，其余四协议无伪造Kind；入站gate、原arms/内部service_uuid/HY2 Auth-TLS-FinalMask/xmux/mux/三文本、lossless/presence/稳定行、shared key/no-op双向失效与两guard保持。WG Interface/Workers中性仅存与sockopt.interface分开，HTTP仍TCP。原Submit仅local、Save才持久、同DB-key新Controller-profile全实际控件回读/完整Compile仍唯一链；HE absent/null与present-zero仅输出1/4，TFO bool-number/HE uint64保原类型和精确表示，typed/wire不推UDP/平台选项实效。
 
-#2105由PM06独立亲审完整spec/diff/provider-consumer/五源材料与输入断言，用派前不同三目标/full12字段literal正常freshDB-key亲跑，实际结果与保全/准备限制取本题，当前新生产证明尚待亲验。#2103原七次完整Compile/四Save/HE Unset与原HTTP失败显式恢复及46schema-22表42行3BLOB保全保持原任务；#1926两目标172实际控件Save/同DB-key重开/原Compile、16pure+2shutdown全表零写/三Save+1保持原时点，不冒新三协议证明或扩大旧workspace应用证明。
+#2105由PM06独立亲审完整spec/diff/provider-consumer/五源材料与输入断言，用派前不同三目标/full12字段literal正常freshDB-key亲跑，实际结果与保全/准备限制取本题，PM94个value控件全回读/七次完整Compile、HE Unset/原HTTP失败恢复及四Save仅三列+1/全46schema-22表42行3BLOB保全已亲验。#2103原七次完整Compile/四Save/HE Unset与原HTTP失败显式恢复及46schema-22表42行3BLOB保全保持原任务；#1926两目标172实际控件Save/同DB-key重开/原Compile、16pure+2shutdown全表零写/三Save+1保持原时点，不冒新三协议证明或扩大旧workspace应用证明。
 
 ## 七 P0 出站同级 Mux 四字段 consumer 合同 #1930
 

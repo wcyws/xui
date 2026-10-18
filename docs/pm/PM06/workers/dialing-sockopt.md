@@ -127,8 +127,25 @@ Worker 原结果 `worker/run02/result.json`/checks/commands：正常 `web/build-
 
 ## PM 独立验收与产品收口
 
-此节由 PM 单写：最终 exact diff/source/材料审查、派前独立输入正常生产亲跑原结果、完整 Document/12字段/DB-preservation 判断、必要 current/catalog source-mirror 同文、唯一 PR/review/merge、Worker与资源/Issue终态。当前已完成 startup/派前合法前提及封存；产品实现、生产验收和收口均待原授权继续。
+PM 已完整亲读原 spec、固定 Reference、最终产品 diff/原 helper/typed Save/CompileFrozen/provider-consumer/shared key/两guard，以及 Worker 五份可运行源码、独立输入/literal与断言。产品 `632fd376cbdd413b75796e12bb90fabd0952eac4` → PM `55b5fe52`，Worker证据 `ffd6140f11c0807404ecf6da8e2a9c116ff33223` → PM `cc69e57f`；全部7产品文件与 Worker正常run02 manifest和PM receiving源码hash全等。API修复 `77838202` → Worker `72f0e544`、current `782092fb` → Worker `9ba4b540` 实际亲读集成均由回执/Git同文核闭合。材料 README 的旧来源错字已由原Worker修复并精确复制，README hash `ed95452fc52153b5f85a0bfd2cc8a2f9b8056ba11fac687ed7efae96505fc38d`、finalmanifest `a130f21d16d46c604dadf0273237bbd7753ce60914ab4af321ec3f81724a08ab`，四份runtime source/provenance/所有seal保持，不再重跑已通过产品矩阵。
 
-2026-10-18 当前接续：必要 PM06/PM16/current/catalog 已在 `782092fb45ce2aee5dbfd28c8294213b5e692ade` 合入唯一草稿 [PR #2106](https://github.com/wcyws/xui/pull/2106)，原 owner/calls/edges、旧独立证明与预封原件保持。API 链接修复 `77838202` 已由 Worker 实际读回并集成为 detached `72f0e544`，PM 核本任务同文。Worker 原 thread `01a14d1d-2a29-76b3-8922-9f8516e2cc68` 的前两 turn 均真实发生服务端 token rate limit，失败原件保留；原文档通知 `pm2105-current-782092fb` 的 pre-submit `not_sent` 保持，PM 已仅向同一原 thread 提交一次原请求恢复。2026-10-18T04:04:02Z 亲核恢复 turn `01a14d29-807d-7fa1-bac2-2afa36f1d036` 为 active/inProgress/error=null、Sol/high，尚未收到该版本实际集成回执或产品交付。
+PM 用创建Worker前封存的不同 Cypress/Sycamore/Willow input与三份完整literal，新DB/key，亲跑 receiving module 正常 `web/build-production.sh` 新embedded SPA（正常npm ci/TS/Vite/Controller）、22原migrations/两Node/codec/Client-Binding/非零历史准备，通过全部三个原正常selector/dialog的20/HE4/custom6/XFF控件Submit/原Save、同DB-key新Controller PID `1079437`→`1079611`/全新first→second Chromium profile全部实控件回读：SOCKS37/HTTP21/WG36，共94个value控件与独立完整edited值/type全等。精确HE uint64 `9007199254741237`、负小数TFO、HTTP false/explicit-zero/空列表/present-zero HE、WG两peer/中性Interface-Workers与独立sockopt.interface保存隔离均核。
 
-现在必需的下级结果是唯一 Worker 的实现 commit、独立封存输入/literal、适配后的五份可运行源码和正常生产原结果；产品未集成，PM 新生产亲验、最终 current、review/merge、Issue 与资源收口均未完成。PM 独立准备与当前文档范围审查已完成，后续沿原 Worker `delivered/decision/blocked` 事件接回 `PM06-2105`：先核实际文档集成和完整随交 spec/diff/source/输入断言，再在 PM receiving module 用预封三目标/完整 literal、新 DB-key 亲跑正常 embedded SPA，判断合格后完成唯一 PR 与全部职责尾项。原接续证据在 PM `.local/dialing-sockopt/control/dependency-0404.md`；此为当前下级依赖登记，产品完成仍取实际验收。
+七次完整十二字段Compile（整个七出站config/json、identities/maps/trace和五条原不可达warning）与派前literal逐值/类型全等：baseline/unsaved-baseline/edited-saved/edited-reopened/unsaved-edited/presence-saved/recovered-saved；HE明确Unset保持typed-null/wire-null，present-zero默认1/4仅renderer输出。非法domainStrategy同原form Submit/Save成功，随后真实HTTP500 `INTERNAL_ERROR`/request_id/无data；同一非法DB-key原CompileFrozen私有纯读返回compiler/helper code/path/validation_code/cause/outbound_id与zero Frozen，原表单明确合法值Submit/Save后完整presence恢复。四Save仅目标document/draft_version/updated_at且每次+1，完整Document只明确sockopt/HE/domain差异；19 pure动作/Compile、重开与shutdown全库零写，全46schema/22表42行3BLOB、另Node/身份Binding/独立非零A-B/ledger-watermark-history/revision/applied/Task保持。
+
+PM亲跑Go/compiler与原完整Sockopt组件、三目标Page最小shared-key双向no-op/两REALITY guard/失败Save-local及原lifetimes通过；正常production含TS/build，原入站/XHTTP/advanced未变验证按随交版本复用，不重跑旧固定大矩阵。两正常Controller退出0、18405端口释放/sentinel零连接，DB/key均0600且不输出/提交/上传key。派前九原件/seal逐项重新核hash不变，未依actual改expected。PM正常production无失败；Worker原run01 literal合法前提遗漏失败、v1/v2 canonical/v3准备依赖修正、rate-limit/组件fixture/npm race及PM派前准备失败原件保留；亲核v3只改合法无环dependency准备输入/newDB，三份v2/v3oracle字节不变。保存/typed/wire不推Core/OS socket/HE竞速/UDP隧道实效，invalid-key-before-TCP仅准备隔离，历史applied只作保全前提。
+
+实际可运行命令与完整独立判断在PM assigned `.local/dialing-sockopt/pm/acceptance.md`，原source review/input/seal与strict JSON/wholeDocument再核在 `pm/source-review.json`、`pm/independent-verification.json`，生产原件 `pm/run01/`（build/prepare/Controller/HTTP/typedDocument/全库快照/实控件/截图/trace/cleanup/result）。实际命令：
+
+```sh
+bash .local/dialing-sockopt/materials/setup.sh
+PLAYWRIGHT_BROWSERS_PATH="$PWD/.local/dialing-sockopt/materials/browsers" \
+ .local/dialing-sockopt/materials/venv/bin/python .local/dialing-sockopt/materials/run.py \
+ --repo "$PWD" --input "$PWD/.local/dialing-sockopt/pm/inputs/input.json" \
+ --run "$PWD/.local/dialing-sockopt/pm/run01" --go /usr/local/go/bin/go \
+ --oracle-dir "$PWD/.local/dialing-sockopt/pm/oracle"
+```
+
+必要PM06/PM16/current/catalog本题语义和source-mirror与产品同唯一 [PR #2106](https://github.com/wcyws/xui/pull/2106)。PM判定产品与必要材料合格，无本题实现/证明债；保Blackhole不扩、原consumer/入站gate/身份/key/两guard、WG中性字段/HTTP TCP，不增API/schema/deps/validator或业务删除。准确review-merge、#2105/#298/#5、Worker正式close/自然终态/归档与必要资源保全回收结果继续落原Issue/消息箱和PM `.local/dialing-sockopt/`终包，未发生终态不由此推算；全部PM职责尾项交清才delivered，PM树/唯一local分支留Supervisor最后回收。
+
+PM独立判断后原Worker delivery1740已由正式 `close` 验收为accepted，原thread精确归档complete，原失败终态保持；实际归档路径与工具原回执在PM `control/worker-close.json`。必要Worker五源/provenance/authorship、三版封存input/literal、startup/checks、正常生产HTTP/全库快照/实控件/trace/截图及失败原件229文件约29.6MB已定向保全于PM `preserved-worker/`，逐项hash/mode一致，未复制可重建venv/browser/cache/profile/prepare或完整项目/Git树。原clean detached工作树正常无force/prune回收，Git登记已核不存在；PM可重建资源回收后443份必要证据hash仍一致，DB/key0600本地fixture保留交Supervisor随PM树最后处理。PM清理首遇Go模块目录只读失败，真实原件留 `control/cleanup-attempt01-error.log`；仅本题cache补owner写权限后正常回收，结果 `control/resources-cleaned.json`，旧指定资源不动。

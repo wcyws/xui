@@ -1,10 +1,10 @@
 # PM16 — Web Application & Operations UI
 
-## 当前三拨号出站 Sockopt consumer #2105
+## 已亲验三拨号出站 Sockopt consumer #2105
 
 唯一 integrating `PM06-2105` 直属稳定 `SUPERVISOR`，按 [完整冻结任务](../PM06/workers/dialing-sockopt.md)给同一原 OutboundSockopt selector/dialog/Submit 接现有 SOCKS5/HTTP/WireGuard，C17-F03 同时消费 C13-F08-F09-F10 已保存的原同级 Sockopt；三协议 streamSettings 仅 sockopt。完整20/HE4/custom六 string/有序XFF、Keep/Use/Unset、精确数值/lossless、editGroup/formsEditKey/no-op 双向失效与两 REALITY guard 沿现控件；原 Save/同 DB-key 新 Controller-browser 全实际控件回读/完整十二字段 Compile 是唯一结果。
 
-PM 已独立封存不同 Cypress/Sycamore/Willow 输入与完整 literal、核原链合法前提，唯一正式 detached Worker负责产品与可运行五源材料；本题实现/PM正常生产亲验与产品收口尚待任务内完成。PM06 单写获准 Web current/catalog 同唯一 [PR #2106](https://github.com/wcyws/xui/pull/2106)，永久 PM16 ownership 不变。Blackhole 不拨号不扩，入站 gate/旧三消费者/身份保持；WG Interface/Workers 中性仅存与 sockopt.interface 分开，HTTP 仍 TCP。无新 API/schema/deps/业务 validator/网络/Core/Push/applied 证明；旧 accepted Role 不恢复。
+PM 已亲审完整 spec/diff/provider-consumer 与 Worker 五源/输入断言，以派前不同 Cypress/Sycamore/Willow 预封完整 literal、新 DB-key 正常 embedded SPA 独立亲跑通过：三协议全20/HE4/custom6/XFF 原控件 Submit/原 Save、同库新 Controller PID/profile 94个实际 value 控件全回读、七次完整十二字段 Compile 全等。精确大 uint64、HE present-zero 默认仅输出/明确 Unset、原 helper 真 HTTP500 无data与同非法 DB 零 Frozen 私有cause、同表单合法恢复均核；19 pure 零写，四 Save 仅目标三列各+1，全46 schema/22表42行3 BLOB及原身份/独立非零A-B/history保持。必要 Go/Web/shared key互逆no-op/两REALITY guard/失败Save-local与正常build/TS通过。完整原件/限制取 [PM06独立验收](../PM06/workers/dialing-sockopt.md#pm-独立验收与产品收口)，精确Git/子链/资源与Issue终态沿原任务。PM06 单写获准 Web current/catalog 同唯一 [PR #2106](https://github.com/wcyws/xui/pull/2106)，永久 PM16 ownership 不变。Blackhole 不拨号不扩，入站 gate/旧三消费者/身份保持；WG Interface/Workers 中性仅存与 sockopt.interface 分开，HTTP 仍 TCP。无新 API/schema/deps/业务 validator/网络/Core/Push/applied 证明；旧 accepted Role 不恢复。
 
 ## 已交 Freedom 同级 Sockopt consumer #2103
 
