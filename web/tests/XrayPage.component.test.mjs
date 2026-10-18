@@ -1638,7 +1638,7 @@ try {
   console.log('Outbound basic -> original local/Save failure retention, eighteen editors reciprocal no-op, both generation guards and text/pending/reload/restore: PASS (HTTP simulated)');
 
   const createDlg=()=>renderer.root.findAll(e=>e.props.role==='dialog'&&e.props['aria-label']==='Add outbound');
-  const openCreate=async()=>{await click('Add outbound');await basicChange('New outbound protocol','freedom');await basicChange('New outbound tag','created-local');};
+  const openCreate=async()=>{await click('Add outbound');await basicChange('New outbound protocol','vless');await basicChange('New outbound tag','created-local');await basicChange('New VLESS transport','raw');await basicChange('New VLESS security','none');};
   const createOriginals=[...basicOriginals,[openOutboundBasic,'Submit outbound basic to local Draft','Edit outbound basic fields']];
   const creationBefore=Object.fromEntries(['inbounds','outbounds','core','raw_patch'].map(group=>[group,area(group).props.value]));
   const creationCalls=calls.length;await openReality();await openCreate();await click('Cancel outbound creation');

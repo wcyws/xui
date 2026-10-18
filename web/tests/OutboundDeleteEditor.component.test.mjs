@@ -9,7 +9,7 @@ let renderer;
 try {
   const {OutboundDeleteEditor}=await vite.ssrLoadModule('/src/features/xray/OutboundDeleteEditor.tsx');
   const protocols=['freedom','blackhole','socks','http','hysteria2','wireguard'];
-  const rows=parse(`[${protocols.map((protocol,i)=>`{"id":"id-${i}","tag":"tag-${i}","protocol":"${protocol}","${protocol}":{"secret":"hidden","large":18446744073709551615,"decimal":1.20e+30,"nil":null},"dependency_outbound_id":null,"sockopt":null,"unknown":9007199254740993123,"inactive":false}`).join(',')},{"id":"internal","tag":"internal","protocol":"vless","vless":{"service_uuid":"private"}},{"id":"opaque","tag":"opaque","protocol":"unknown"}]`);
+  const rows=parse(`[${protocols.map((protocol,i)=>`{"id":"id-${i}","tag":"tag-${i}","protocol":"${protocol}","${protocol}":{"secret":"hidden","large":18446744073709551615,"decimal":1.20e+30,"nil":null},"dependency_outbound_id":null,"sockopt":null,"unknown":9007199254740993123,"inactive":false}`).join(',')},{"id":"internal","tag":"internal","protocol":"vless","vless":{"service_uuid":"private"}},{"id":"ordinary-vless","tag":"ordinary-vless","protocol":"vless","vless":{"id":"authored","transport":{"Kind":"ws","WS":{}},"security":{"Kind":"tls","TLS":{}}}},{"id":"opaque","tag":"opaque","protocol":"unknown"}]`);
   const text=stringify(rows,null,2),submissions=[];
   let props={nodeId:'node / actual',inboundsText:'[{}]',outboundsText:text,disabled:false,onSubmit:value=>submissions.push(value)};
   await act(async()=>{renderer=create(React.createElement(OutboundDeleteEditor,props));});

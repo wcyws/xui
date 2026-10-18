@@ -1,8 +1,8 @@
 import { stringify } from 'lossless-json';
-import { outboundCreateProtocols } from './outboundCreateFields';
+import { ordinaryOutboundProtocols } from './outboundCreateFields';
 import { isObject, readProxyOutbounds, type ProxyOutbound } from './outboundProxyFields';
 
-export const isCopyProtocol = (row: ProxyOutbound) => outboundCreateProtocols.some(({ value }) => value === row.protocol);
+export const isCopyProtocol = (row: ProxyOutbound) => ordinaryOutboundProtocols.some(({ value }) => value === row.protocol);
 
 export function readCopySource(row: ProxyOutbound) {
   if (!isCopyProtocol(row) || !isObject(row[row.protocol])) {

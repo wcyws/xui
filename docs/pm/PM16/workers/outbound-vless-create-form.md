@@ -77,7 +77,15 @@ Worker实现/自验/完整随交材料后delivered并自然final；PM独占全�
 
 ## Worker 实际交付证据
 
-唯一正式Worker追加实际版本/命令结果/材料与封存hash/限制/最终commit；尚未交付。
+WORKER-PM16-2109 已完成本题实现与自验，产品验收仍由 PM 独占。原 thread `01a14dc8-1bde-78c1-87bc-968595b859b2` / turn `01a14dc8-1cb8-72b0-a7be-9cf049cdf79d`，实际 capi 自有 HOME/CODEX_HOME、Sol/high/never/full、assigned cwd 与 detached `4373d07ac90bbfb2fe11688b35aeb53be37d4c66` 已核；startup 回执、持久列表与取版在本人 `.local/vless-create/startup/`。已实际 fetch/read/integrate PM纯文档 `b09aa7917eded2db5b806a1db6cf92ba433eb633`→detached `95bae81db18464c6a3998631666d702b2b093a5d`，原冻结合同 SHA256 `982a990fb38e72503d2ee065480194b8d2919ccec1b1ccc8391427966bd73846` 未改。catalog四适用单元八字段 CSV/MD实核全同，正确字段映射与hash见 `startup/catalog-verified.json`；旧错误映射回执保留。
+
+仅原 Add 增普通 VLESS 显式 transport/security、matching空arm与未保存/远端认证说明，首空闲ID/尾追加/原string不变；Copy/Delete改引用保六集合、全部VLESS排除。原XrayPage/shared key、reader/参数/Go/provider/API/schema/renderer未改。四获准组件检查与typecheck退出0，命令及原日志见 `.local/vless-create/checks/commands-final.json`；正常 `web/build-production.sh` 退出0见 `run04/production-build.log` 和 `commands.json`。
+
+Worker独立 Aspen/Birch/Larch/Maple 原input与五完整十二字段literal、四typed新对象及未完成对象在首次产品运行前封存，`worker-oracle-v1/seal.json` SHA256 `d7516b10eadc480c885d80a801cecd0f3939e425f65d8f01cf97d89933d3eaa9`，全过程预期零修订、未读PM input/oracle。最终Caller source位于本人assigned `.local/vless-create/materials/` 六必要文件；`README.md`给原固定 `run.py --repo --input --run --go --oracle-dir` 接口。原来源/hash在`source-origin.json`；仅指定旧轻量基础source，未借旧数据/PASS。最终本次输入 `worker-input04.json` 仅换新DB/key位置，实际source/input/oracle原字节、hash与全部运行证据见`run04/`。两次探针失败(Mode select/Basic ID精确locator)及源码修订保在`run01/`、`run02/`及revision文件；原预期/失败不覆盖。`run03/`已有完整通过，最终source及每次回读Cancel逐字保全再次核于`run04/`。
+
+`run04` 四次原Save及24个纯读/local检查通过：空集合RAW+none、新XHTTP+TLS/WS+TLS/gRPC+REALITY全从Add产生，各六连接及对应参数/安全字符串经原控件提交；缺值原Save成功、原HTTP Compile失败无data，同库原CompileFrozen cause/zero_frozen相符，原控件补齐同新对象。未Save完整Compile仍旧literal；同DB/key新Controller PID `1161440`→`1161546`→`1161656` 和三个new profile逐项实际控件回读，五类完整十二字段响应严格type/逐值相等；原入站Basic明确新ID、原Save/重开route控件/完整路由通过。trace/截图/HTTP原文/actual-controls/typed Document/全库schema、22表44行3BLOB及Save审计均在`run04/`，每Save仅目标Document/version/updated_at且+1；其余原对象/三组/身份/内部/HY2/download/A-B贡献history/revision/applied/Task/other Node全保。三PID正常退出0、端口释放、polling invalid-key TCP sentinel零连接见`cleanup.json`；仅中心配置链，无Core/网络/VM/SSH/Push或本次应用证明。
+
+交付索引 `.local/vless-create/README.md`→`delivery.json`→`materials/README.md`/`run04/result.json`/`run04/cleanup.json`，各必要文件均实际非空。获准diff最终commit在提交后本人`final-commit.json`与直属`delivered`回执记录；Worker不自accept/close/merge，PM接续独立亲验/审查/唯一产品PR/验收与资源收口。凭据仅本地受限，不入Git/GitHub；旧原件及其他树未处理。
 
 ## PM 独立验收与产品收口
 

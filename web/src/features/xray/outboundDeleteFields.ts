@@ -1,8 +1,8 @@
 import { parse, stringify } from 'lossless-json';
-import { outboundCreateProtocols } from './outboundCreateFields';
+import { ordinaryOutboundProtocols } from './outboundCreateFields';
 import { isObject, readProxyOutbounds, type ProxyOutbound } from './outboundProxyFields';
 
-export const isDeleteProtocol = (row: ProxyOutbound) => outboundCreateProtocols.some(({ value }) => value === row.protocol);
+export const isDeleteProtocol = (row: ProxyOutbound) => ordinaryOutboundProtocols.some(({ value }) => value === row.protocol);
 
 export function readDeleteInputs(inboundsText: string, outboundsText: string) {
   const inbounds = parse(inboundsText);
