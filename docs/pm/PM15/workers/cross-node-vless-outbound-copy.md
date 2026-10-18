@@ -44,11 +44,11 @@ POST /api/v1/nodes/{id}/outbounds/{outbound_id}/copy
 
 JSON 语法、类型、非对象和尾随值沿原 `API_BAD_JSON`400；原 required/null/unknown、新字段显式 null、同 Node/空 tag、来源不支持/坏 matching、映射空值不符、所选 ID 不唯一、所选 dialer 无 tag/tag 不唯一为 `CodeInvalid`→`INVALID_ARGUMENT`400。缺保存 source/target Draft、source outbound、映射对象为 `CodeNotFound`→`NOT_FOUND`404。新 tag 与保留集合冲突 `CodeConflict`→`CONFLICT`409。依赖不可用沿 unavailable503；原 provider code/cause/request_id 保持，未知事务失败为 `templates.copy_outbound_failed`/HTTP500 INTERNAL_ERROR。全部失败零结果、零 Copy 提交；无 retry、假200/成功 fallback，不回显秘密。
 
-Go pure 输入复用 `CreateInput{Source,ID,Tag,DependencyOutboundID,DialerProxy}`，新增明确的下载目标 tag 字段（与 HTTP 的目标 ID 分开命名）。`OutboundCopyInput` 新增下载目标 ID。具体 DTO/clone 组织自主，原入站 Copy、TxRunner/copyDraftTx/API decoder 不改名或另建框架。
+Go pure 输入复用 `CreateInput{Source,ID,Tag,DependencyOutboundID,DialerProxy}`，新增明确的下载目标 tag 覆写参数（与 HTTP 的目标 ID 分开命名），须区别未传与明确覆写；旧 caller 未传时保完整原下载值。原模板 `instantiate.go:115` 仅传四覆写字段，其六类 source 的 inactive VLESS.download_settings 仍完整深复制，不因 F07 必选规则拒绝、清空或改写。F07 自己检查非空 source 下载必须映射后才传明确目标 tag。`OutboundCopyInput` 新增下载目标 ID。具体 DTO/clone 组织自主，原入站 Copy、TxRunner/copyDraftTx/API decoder 不改名或另建框架。
 
 ## 完整 carrier、普通资格与三引用
 
-1. 原六 active Freedom/Blackhole/socks/http/hysteria2/wireguard 保持。新增 active VLESS 用已有普通 reader 可编辑边界：`service_uuid` absent/null/空 string；transport Kind raw/xhttp/ws/grpc 且对应 Raw/XHTTP/WS/GRPC 非空对象；security none 或 tls/reality 且对应对象非空。服务端真实 typed 解码 service_uuid 为空等价。非空内部及双来源排除；不要求清空其他 inactive arms。
+1. 原六 active Freedom/Blackhole/socks/http/hysteria2/wireguard 保持。新增 active VLESS 用已有普通 reader 可编辑边界：`service_uuid` absent/null/空 string；transport Kind raw/xhttp/ws/grpc 且对应 Raw/XHTTP/WS/GRPC 对象/typed pointer 存在；security none 或 tls/reality 且对应对象/pointer存在。`{}` 是有效 matching，不要求对象已有字段。服务端真实 typed 解码 service_uuid 为空等价。非空内部及双来源排除；不要求清空其他 inactive arms。
 2. 普通 id 缺/null/空、level nil/显式0等未完成输入保原 typed presence，Copy 不升级成完整认证/Compile validator、不生成 UUID、不归一化账户。原 builder 缺身份/组合/字段错误继续在 Compile 真实返回；matching WS+Reality 等可复制 shape 不冒称可编译。
 3. 深复制 neutral、ProtocolConfig RawMessage/UIOnlyFields、七个 typed arms、所有 advanced、VLESS id/level 指针、下载与内部 pointer/slice/map，保整数/顺序/presence/上游认证。只覆写新 ID/tag 和明确三引用。当前 CreateOutbound 尚缺普通 id/level 独立指针，必须补齐；不能靠 HTTP roundtrip 的偶然隔离代替 pure 双向隔离。复用原 clone，不 renderer 投影、JS JSON roundtrip 或空 schema 重建。
 4. dependency 非空明确目标 ID；common `sockopt.dialerProxy` 非空另选目标 ID→精确 tag；一层 typed `vless.download_settings.sockopt.dialerProxy` 非空第三个目标 ID→精确 tag。三项可不同对象，不复制依赖对象，不解释 opaque/raw。
@@ -119,7 +119,7 @@ input v1 明确 source_node_id/target_node_id/other_node_id 与 aliases，各 so
 1. 正常嵌入 SPA、真实 BuildController/SQLite，四 saved matching 实际 Copy，XHTTP 完整三非空引用显式三个不同目标，另三保原四-wire；source 未保存 marker 保持。每个目标完整 typed Document/原顺序/大整数/认证/presence、Copy target版本+1、full12 Compile 比派前 literals。
 2. 原目标实际控件读四副本六连接字段及代表 matching/security/advanced/下载；用原六字段 upstream 表单改一个副本，未 Save Compile 仍旧持久 literal，原 Save；原 Inbound Basic 明确副本 ID/Save。新 Controller PID、新 browser profile同DB-key实际控件和完整 Document/full12重读，源持久不变。不用 HTTP/JSON 代替实际控件回读，不重跑旧逐字段矩阵。
 3. 新下载映射未选/无效目标失败、参数保持/零写；目标一层 typed inactive download dangling 新tag冲突/旧值保持。原 common/dependency/ID 受影响回归最小；真实 SQL target UPDATE 后故障（如 AFTER UPDATE 修改Document令 SaveTx readback失败），原 cause/zero result/全库 rollback；不新故障框架或借 BEFORE-write 拒绝代替。
-4. pure mutable双向隔离尤其 id/level/download，普通未完成presence允许、内部/双源/坏matching排除；原六和template六 gate定向回归。focused Go/HTTP/REST/component/Page、typecheck/正常build通过即止。
+4. pure mutable双向隔离尤其 id/level/download，普通未完成presence/空matching对象允许、内部/双源/坏matching排除；原六和template六 gate定向回归，含旧模板四参数 caller 的 inactive download 原值保全/独立性。不改模板runtime/资格或重跑旧矩阵。focused Go/HTTP/REST/component/Page、typecheck/正常build通过即止。
 5. sqlite_master完整schema、每表每列每行BLOB快照，准备/GET初始化分列；Copy/显式Save只target三列+1，pure/Compile/启停零业务写，其他身份/非零A-B/水位贡献历史/Node/Task/revision/applied/key保持。正常polling使用新key加密故意坏私钥在TCP前失败，真实sentinel零连接；产品poller不关闭。保真实日志/输入/失败/运行结果/端口释放及必要binary，不新Core/网络/SSH/Push证明。
 
 PM 独立审完整 spec/diff/provider/每 input/assertion，再本人不同派前 seal/新DB-key亲跑；Supervisor只核PM整体，不产品终验。合同冻结与真实能力集成 checkpoint是纠偏，非审批，无阻塞自动继续。
