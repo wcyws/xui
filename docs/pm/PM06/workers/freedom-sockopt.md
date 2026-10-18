@@ -93,7 +93,7 @@ PM 单写：PM06 README/PLAN/REFERENCE_NOTES/本 task/C17-F03；C16-F03 只加 F
 2. 原浏览器全控件输入两目标：full 的 20 字段/HE 四叶/两条六 string custom/XFF，zero 明确 false/0/空与 HE present-zero。实际控件读取验证，Add `{}`/Remove 稳定行、Cancel/no-op 与父 Keep/Unset 暂存按组件最小检查；正常 Submit 零写，未 Save Compile 全等 baseline oracle。只 outbounds dirty；原其他文本/完整 Document 未改。
 3. 原 Save 每次只目标 Draft document/version/updated_at，version 恰 +1，created_at/last_applied 等保持。停 Controller，以同 DB/key 新 PID、新 browser profile 重开；逐个实际 input/select/textarea 回读全部目标控件（TFO 类型、大 uint64、每 custom 行六字段、XFF 顺序），不能读 JSON summary 代替控件。原完整 Compile 全等 edited oracle，保存的 HE 0 未回写 1/4。
 4. 原表单明确 HE Unset，Submit/Save；完整 Document 对应 HE null，原 Compile 全等 presence oracle，证明对象 presence 和输出默认分离。原合法/无关值保持。
-5. 原表单设置已核真实 unsupported domainStrategy，Submit/Save 成功，原 Compile 真实失败且无 data/产物；沿原同表单明确合法值、Submit/Save 恢复，完整 response 回到 presence oracle。保原失败响应/Controller 错误/code/cause 与恢复证据。
+5. 原表单设置已核真实 unsupported domainStrategy，Submit/Save 成功，原 Compile 真实失败且无 data/产物；沿原同表单明确合法值、Submit/Save 恢复，完整 response 回到 presence oracle。保原 HTTP 失败响应/请求ID与恢复证据。实际 common 将私有 helper 错误映射为公共 INTERNAL_ERROR，默认 Controller 不 log 私有 cause；在同一非法已保存 DB 用原 CompileFrozen 纯读补证 code/path/cause/zero Frozen，不改变 production 日志/API，完整快照证明补证零业务写。
 6. 所有纯操作/Compile/重开零业务写；每次快照比较完整 schema/表/行/BLOB，原身份/Binding/独立 A-B/ledger/历史/applied 保持。保存完整 HTTP 请求/响应、trace/screenshots、进程 PID/profile 与 key/DB 指向、source manifest/input/oracle hash/断言与清理结果，不上传成功 DB/key/真实凭据。
 
 Go 最小核 full/zero Freedom 唯一 helper 映射、HE 默认仅输出、原 helper 错误含先成功后失败整体 nil、输入/结果隔离、其他协议保持。Web 只扩 consumer 与实际共享控件、原 key/两 REALITY guard/Save 失败保 local，适当 typecheck/normal build。不重跑旧全部 30 表单/完整 Core/部署矩阵；无 OS socket/HE 竞速/TProxy/PROXY 实际网络效果声明。
