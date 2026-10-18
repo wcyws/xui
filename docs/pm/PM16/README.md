@@ -1,10 +1,10 @@
 # PM16 — Web Application & Operations UI
 
-## 当前 #2113：原 Delete 保护独立下载 dialer 引用
+## 已亲验 #2113：原 Delete 保护独立下载 dialer 引用
 
 唯一 integrating `PM16-2113` 直属 `SUPERVISOR`，按 [完整冻结合同](workers/outbound-download-delete-guard.md)管理唯一正式 Worker。原六 Delete 增加存活 typed `vless.download_settings.sockopt.dialerProxy` 精确 tag 保护及完整位置；用户经原下载 Sockopt 表单明确改保留 tag，再原最终确认单删、Save、同 DB/key 新 Controller/browser 实际控件回读与完整十二字段 Compile。全部 VLESS 仍不进 Delete，普通四 Copy 与原六 Copy 保持。
 
-PM 已核原 helper 真实遗漏、typed provider 和固定 Reference，并派前独立封存不同输入、完整 Document/十二字段 literal 及新 DB/key。当前尚未实现或亲验；产品、必要 current/catalog 同唯一 PR，PM 负责独立亲验、exact-head review/merge 和 Worker 验收/原件保全/树回收，不要求 Supervisor 终验。旧 #2111 完整 accepted 成果及资源收口按版本复用。
+PM 已审八行产品、两定向测试、原 provider/固定 Reference 与六份可参数化材料，以派前不同 Hazel/Ash/Cedar 完整 Document/十二字段 literal、新 DB/key 正常 production 首次独立亲跑通过，预期零修订。实际引用阻止/Cancel、原下载明确改保留 tag、独立确认单删、原 Save/同库两新 PID-profile 实际控件和三次完整 Compile 全等；七 pure 及启停全 46 schema/22 表/44 行/3 BLOB 保全，唯一 Save 仅目标三列/version+1。组件/必要 Page/TS-normalbuild 通过；产品和必要 current/catalog 同唯一 PR，精确 review/merge 与 Worker 验收归档/必要原件/树收口取 [独立验收](workers/outbound-download-delete-guard.md#pm-独立验收与产品收口)及原 Issue/消息箱。旧 #2111 accepted 完整成果按版本复用，PM 原树/branch 留 Supervisor。
 
 ## 已亲验 #2111：普通 VLESS 同节点 Copy
 

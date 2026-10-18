@@ -82,7 +82,28 @@ Worker完成实现、本人不同新场景和全部约定source/原件后提交�
 
 ## PM 独立验收与产品收口
 
-尚未亲验或合并。首次真实启动/完整阅读与Reference hash在PM本人 `.local/download-delete-guard/startup/`；派前不同literal/source与seal、key准备在上述本题目录。实现、运行、review/合并与资源事实按实际取得后由PM在本节及原Issue补齐。
+PM 已独立亲验本题完整能力。派前本人 `author-pm-oracle.py` 从适用 typed structs/renderers/identity/排序/maps/trace 独立写不同 Hazel/Ash/Cedar 输入、三完整 Document 与两完整十二字段 literal，原 `pm-oracle-v1/seal.json` SHA256 `96b655b47ace92d0152821995c60054c02b7caa241d17bbd66086a50f121d4ec`；作者及全部原 input/expected/seal bytes 未改，预期零修订。本人真实 thread/非空 turn、Sol/max、never/full、自有 capi 环境/assigned branch/HEAD/持久列表与理解回执、原 assignment/hash、完整适用阅读和两固定 Reference 文件版本/hash 在 `.local/download-delete-guard/startup/`，亲验后再次核 Reference 固定 bytes 未变。
+
+PM 首核八行 helper/原 caller/provider 链及两定向测试，完整审 Worker 六份 caller source、本人不同独立作者/input/各版预期/失败修订依据，再 cherry-pick 产品 `c9b1bd0226a67f2cc04d7bd98acc38e14a1adb8e` 为 `c07b10243c6a212acf2b3804d1f3893c055add7b`，Worker 证据提交 `a48d92de` 仅追加本文末节。helper 在每个存活 row 的原 ID/同级 tag guard 后复用 `isObject/dialer/reference`，仅加一层 known typed 路径；原六候选/selected整行跳过/all-VLESS排除及 Page/下载/其它helper/Go/依赖字节保持。最终三产品/测试文件与成功 Worker/PM run source hash一致；原 Copy 和未变高级字段证明按原版本复用。
+
+PM 在本人原新 DB/key 第一次正常 production 亲跑命令如下，运行原件 `.local/download-delete-guard/pm-run-01/`，六份材料的执行 bytes/hash与上方 Worker 固定版本相同：
+
+```sh
+material="$PWD/.local/download-delete-guard/materials"
+bash "$material/setup.sh"
+PLAYWRIGHT_BROWSERS_PATH="$material/browsers" "$material/venv/bin/python" "$material/run.py" \
+  --repo "$PWD" --input "$PWD/.local/download-delete-guard/pm-oracle-v1/input.json" \
+  --oracle-dir "$PWD/.local/download-delete-guard/pm-oracle-v1" \
+  --run "$PWD/.local/download-delete-guard/pm-run-01" --go /usr/local/go/bin/go
+```
+
+实际原 Delete 选择 Cedar，被 `outbounds[2].vless.download_settings.sockopt.dialerProxy` 阻止，Review禁用且无最终提交控件，Cancel零文本/HTTP/DB变化；parent penetrate=true仍保护child。原 Independent download/Download Sockopt Use/Set只将该引用改 Ash保留tag，原 Submit后重开Delete空选择，重新选Cedar和独立最终确认只删该index。完整local Document仅此显式成员及目标移除变化，原inbounds/core/raw三文本字节保持。Save前完整Compile仍baseline；唯一Save PATCH仅outbounds，返回完整typed Document严格等deleted literal。原新DB-key经PID `1281054`→`1281155`/全新profile实际读回下载dialer Ash和保留Freedom `domain_strategy=UseIP`，Delete候选无Cedar/普通与内部VLESS均排除，选Ash仍显示存活下载引用阻止。三次完整十二字段 `config/json`及所有identity/maps/validation/trace严格type/key/value/顺序/整数全等原封存literal；目标在完整产物和maps消失，原UUID/stat/显式ID路由、内部service_uuid/HY2/其余download/TLS/Sockopt/HE/XMUX/Mux/FinalMask own-null/opaque整数及inactive arm均保持。
+
+七 pure阶段及两次startup/shutdown，全库46 schema/22表/44行/3 BLOB逐行列比较；唯一Save仅目标 `node_drafts.document/draft_version/updated_at`、version2→3。其它Node/GlobalClient/Binding/非零独立A-B/水位贡献history/原Task/revision/applied保持。全部4 GET、3 Compile POST和1 PATCH原HTTP有body/response原件，真实控件/text/截图/trace/快照/command/source与material manifest完整；两Controller正常exit0、48113释放、短TMPDIR清理、本人原新key bytes未改。`review/pm-independent-proof.json`重新核全部完整响应/Document/纯操作/Save/启停和original seal，未采用Worker PASS代替。
+
+本人 `node web/tests/OutboundDeleteEditor.component.test.mjs`、`XUI_OUTBOUND_DELETE_ONLY=1 node web/tests/XrayPage.component.test.mjs`、`npm --prefix web run typecheck`和正常 `web/build-production.sh`通过；Page核23相关入口/no-op双向失效/两REALITY guard/原Save失败。首次并行两Vite组件出现共享HMR端口提示，原日志保留；顺序Page重跑无该提示且exit0，不改产品/测试或扩大矩阵。原 local lossless/数值词法、typed Save default/omitempty与renderer/canonical排序、Core运行分列；polling保持，准备invalid-key/sentinel零连接只是本fixture隔离，未声明Core网络/Push/applied新结果。
+
+产品、完整新合同和必要PM16 current/STATUS/ARCHITECTURE/C29-F04/F06八字段同唯一PR；catalog与MD逐字段同文，其他532行/owner/points/calls/called_by/edges保持。精确head review/merge、Issue/#5与Worker验收/自然终态/原archive/树事实在原任务和消息箱按实际收口，不预写未来动作。必要Worker原件已按bytes/hash保全到 `/work/xui/.local/download-delete-guard/2113/worker-origin/`，唯一旧→新定位/hash入口 `/work/xui/.local/download-delete-guard/2113/PATH_MAP.md` 与 `worker-preservation.json`；保各版seal/三失败/作者和修订/六source/完整成功证据/DB-key/binary，不备份dependency cache/venv/browser/profile缓存/可重建prepare binary/Gitadmin。PM原树/local branch留Supervisor，全部目标与Worker职责资源交清后才整体delivered；无本题产品或材料债。
 
 ## Worker 本人证据与交付
 

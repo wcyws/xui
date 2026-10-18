@@ -1,8 +1,8 @@
 # PM16 当前 Web 接入计划
 
-## 当前 #2113：原 Delete 引用保护闭环
+## 已亲验 #2113：原 Delete 引用保护闭环
 
-[完整冻结合同](workers/outbound-download-delete-guard.md)只补一层存活 typed 下载 dialer 的精确 tag 引用，沿原 guard 必要 object/string 形状、原 Delete/下载表单/Save/Compile 与共享失效链。PM 已独立预封不同完整 literal 和新 DB/key；发布 freeze 后分配唯一 detached Sol/high Worker，其本人另封预期并交可参数化材料。PM 亲验实际阻止、明确改引用、最终确认单删及同库新 Controller/browser 回读/完整十二字段 Compile；完成同 PR 文档和 exact-head merge、Worker 职责/原件/资源交清才 delivered。无 VLESS 删除新资格、自动清引用、级联或后继独立任务。
+[完整合同与独立验收](workers/outbound-download-delete-guard.md#pm-独立验收与产品收口)只补一层存活 typed 下载 dialer 的精确 tag 引用，沿原 guard 必要 object/string 形状、原 Delete/下载表单/Save/Compile 与共享失效链。唯一 detached Sol/high Worker 已交八行产品、两定向测试及六份参数化材料/本人不同封存；PM 以派前 Hazel/Ash/Cedar 原完整 literal 和新 DB/key 正常 production 首次亲跑实际阻止、明确改引用、独立确认单删、Save 及同库新 Controller/browser 实际控件回读/三次完整十二字段 Compile，全等且预期零修订。七 pure/启停全库保全、唯一 Save 三列/version+1、组件/必要 Page/TS-normalbuild 已核。同 PR 必要 current/catalog、exact-head merge 和 Worker 职责/原件/资源收口取原任务，整个目标才 delivered；PM 原树/branch 留 Supervisor。无 VLESS 删除新资格、自动清引用、级联或本周期独立任务。
 
 ## 已亲验 #2111：普通 VLESS 同节点 Copy 闭环
 
