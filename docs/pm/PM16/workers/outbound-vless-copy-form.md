@@ -95,7 +95,19 @@ Worker 在 detached 树 commit 实现/必要 tests/本人证据，交准确 comm
 
 ## PM 独立验收与产品收口
 
-尚未实施/派 Worker/亲验；此节由 PM 单写，实际结果与准确生命周期证据形成后填写。
+PM本人已独立亲验本能力，产品、必要current/catalog在同一唯一分支 `codex/pm16-vless-copy`。原冻结 `c6ecbe38ad2fb0f6baeae83d9958df59e83ea4b9`；唯一正式Worker原真实thread/turn与Sol/high/never-full已核、自然completed/error=null并delivered。PM只集成其实现 `1cf3f872`→`1a703a3a` 与本人证据 `569935a0`→`27b0749f`，已在本分支的纯PM文档不重复集成。最终只一Copy helper和两受影响测试变更；原CopyEditor已经具备明确源、认证复用/独立编辑/Save提示，无需修改，Page/reader/Create/Delete/参数/Go/API/schema/package-lockfile与基线同字节。
+
+PM全面审完整assignment/spec/原合同/真实provider/固定Reference、全部产品diff、六份caller source及三独立Worker作者/输入/断言/原失败；最终六source与Worker实际run08材料逐hash相同。只导入新六source到PM本人 `.local/vless-copy/materials/` 一次，不取Worker输入/DB/key/cache/runtime或旧PASS。完整审查与命令入口 `.local/vless-copy/{verification.md,review/worker-source-review.json,review/material-import.json,checks/commands.json}`；原材料只读复用#2109 PM轻量方法，旧#2107 own-null/r2两pointer与旧seal/失败、六Sockopt及其他原能力证据按未改版本复用。
+
+PM派前本人不同Rowan/Maple/Alder/Linden四源，author-oracle.py SHA256 `6607e926a832cdf81ba8bb90b53be215e76f6721bbfce0a7ed782e659933bd85`，input SHA256 `4ae5a930b37e36f085510afb30db7b679775359307f7622206f0ffff678da5e0`；四完整typed Document/三完整十二字段response与原seal SHA256 `cf87cbdcae35e8094330c851ceae4ec790732b6bf97221fda07b1ddcd4b75bd6` 全部字节未变、预期零修订。PM新DB/本人原新strict key、正常production embedded SPA端口48111，第一次 `pm-run-01/` 完整通过；setup/正常web-build/module内prepare均exit0。实际命令、binary/source/material manifests、原caller seal、全部成功失败HTTP/控件值/trace/截图/全DB快照与cleanup齐全，PM追加独立审计从原HTTP/快照对派前完整literal再核全等。
+
+四成功副本全由原Copy控件产生，first-free ID `outbound-2/outbound-4/outbound-5/outbound-6`，内部 `outbound-3` 仍占用。完整local仅新外层id/tag变；rich副本address与XHTTP Path由原表单明确编辑，源临时编辑再明确恢复，全数组核源/副本互不联动、三文本逐字保持。rich保完整download/Sockopt-HE/XMUX/Mux/FinalMask大整数-null-false/其他arms/dependency。原Save后同DB/key三Controller PID `[1213621,1213733,1213870]` 与first/second/third新profiles；第二、第三各读四副本实际ID/tag/两Kind及六连接/matching/security共52成员组（Headers/ALPN真实行、range类型另核）并Cancel原文保持。rich另实读mark/大uint64 tryDelayMs、六XMUX/四Mux、TCP/UDP type及完整opaque settings含own settings:null，download端点/matching Headers/clientTLS/Sockopt/XMUX/opaque mask。TLS server-only两值无出站控件，仅全typed保全/原renderer过滤，未增表单。
+
+六次成功Compile完整十二字段 `baseline/unsaved-baseline/copied-reopened/unsaved-route-copied/routed-reopened/recovered-routed` 全部对原literal严格key/type/value/顺序/大整数全等，包括完整config/json/三maps/warnings/validation/trace。原入站Basic明确 `pm2111-existing-inbound→outbound-6`，原Save/新PID-profile真实选中ID，最终路由 `outboundTag=pm2111-linden-copy`；Copy自身不改引用/路由。一次原Basic重复tag→Save完整duplicate Document→原Validate valid:false/duplicate_tag与Compile HTTP500 INTERNAL_ERROR/request_id/无data、真实错误可见/local不变；同Basic明确restore→Save完整routed Document→全Compile恢复。
+
+31 pure及完整启停全46 schema/22表44行3BLOB零写，四Save仅目标node_drafts document/draft_version/updated_at且各+1；原source/internal/HY2/download/other-empty Node/身份Binding/非零独立A-B水位history/Task-revision-applied全保全。PM自己的 `pm-independent-audit.py` 与 `pm-run-01/pm-independent-audit.json` 再核原完整HTTP/DB快照；`pm-live-and-http-check.json`核PID已消失/端口释放/原key字节不变。正常polling加密无效SSHkey在dial前失败、sentinel零连接，是准备隔离而非健康Node。本人附加HTTP探针首次错误要求全运行POST零被正确阻断，实读原restApiClient原Compile/Validate本就显式POST后只修该探针，原记录 `review/pm-http-audit-correction.md` 保留；产品/input/literal/seal未改，Copy/Submit阶段HTTP始终零。
+
+PM本人Copy组件、普通VLESS Page27入口reciprocal/no-op/two-guards、旧六Copy Page20、full Page、typecheck及normal production build均exit0。全部三个Controller exit0、原PID已消失，端口48111可bind、browser contexts/sentinel退出。Local词法保真与typed规范化/renderer过滤-default-省略-排序分列；本题只交中心Copy/独立编辑/Save/回读/完整Compile及显式ID路由，无新增Core/网络/Push/applied。能力证据checkpoint已交SUPERVISOR，非审批；精确唯一PR review-merge、原Issue/#5、Worker业务验收/原ID archive及必要原件保全/树回收事实沿原任务与消息箱，不预写未来终态。PM原树/branch及本人材料留Supervisor收口。
 
 ## Worker 本人证据与交付
 

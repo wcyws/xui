@@ -1,10 +1,10 @@
 # PM16 当前 Web 接入计划
 
-## 当前 #2111：普通 VLESS 同节点 Copy 闭环
+## 已亲验 #2111：普通 VLESS 同节点 Copy 闭环
 
 [完整冻结合同](workers/outbound-vless-copy-form.md)只给原 Copy 增加成熟 reader 接受的普通四 matching transport 来源，保远端认证/全部配置、仅新本地 ID与显式tag；副本由现表单独立编辑，原 Save/同DB-key新Controller-browser实际回读/完整十二字段Compile，原入站明确副本ID才路由新tag。原六Copy/原Delete六集合all-VLESS排除和全部只读provider保持，跨节点/Relay/Profile不并入。
 
-PM派前不同四源与完整typed/十二字段literal已封存，唯一detached正式Sol/high Worker交两产品文件、两受影响测试及全部必要可参数化source/本人不同预期；PM同时单写current/catalog，随后独立审完整实现和所有source/input/assertion并本人用原封存新DB/key亲跑。形成能力证据后checkpoint、同唯一产品PR review-merge、原Issue/#5/Worker验收归档与必要原件/树收口；整结果交清才delivered，PM原树branch留Supervisor。checkpoint不等待审批，目前产品亲验未完成。
+唯一detached正式Sol/high Worker已完整交回一Copy helper、两受影响测试与六份必要可参数化source/本人不同封存。PM全面审完整实现/provider及所有source/input/assertion，以派前不同四源/四完整typed Document/三十二字段literal、新DB与本人原新key正常production第一次亲跑通过：四Copy及独立编辑、sameDB-key新PID-profile真实参数回读、六次完整Compile/显式ID路由、一次duplicate失败与原Basic恢复、全库零写与四Save三列各+1，预期零修订。受影响组件/full Page/TS-normalbuild通过；能力证据checkpoint已交、非审批。同唯一产品PR交current/catalog八字段并review-merge，原Issue/#5/Workeraccept-archive/必要原件和树收口事实取[独立验收](workers/outbound-vless-copy-form.md#pm-独立验收与产品收口)及原任务消息箱；整结果交清才delivered，PM原树branch留Supervisor。
 
 ## 已亲验 #2109：普通 VLESS 正常创建闭环
 

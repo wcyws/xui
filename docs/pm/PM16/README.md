@@ -1,10 +1,10 @@
 # PM16 — Web Application & Operations UI
 
-## 当前 #2111：普通 VLESS 同节点 Copy
+## 已亲验 #2111：普通 VLESS 同节点 Copy
 
 唯一新正式 integrating `PM16-2111` 直属稳定 `SUPERVISOR`，[#2111](https://github.com/wcyws/xui/issues/2111)、tracking [#5](https://github.com/wcyws/xui/issues/5)、[派前周期](https://github.com/wcyws/xui/issues/1403#issuecomment-6247357483)。[完整冻结合同](workers/outbound-vless-copy-form.md)给原 Copy 接普通 RAW/XHTTP/WS/gRPC matching 源，复用成熟普通来源 reader；仅新外层 ID/tag 改变，现表单独立编辑→原 Save→同 DB/key 新 Controller PID/profile 全本次实际控件回读→完整十二字段 Compile，原入站明确副本 ID 后按新 tag 路由。原六 Copy 行为及 Delete 六集合/all-VLESS 排除保持；Page/Go/reader/Create/参数控件只读。
 
-PM 已实读完整适用 spec/provider/固定 Reference并派前封存不同 Rowan/Maple/Alder/Linden 输入、四完整 typed Document与三完整十二字段 literal；唯一 detached 正式 Worker Sol/high/never/full 已创建。实现、全部可参数化 caller source 和 Worker 自己不同预期由原 Worker 交回；PM 独占独立亲验、同产品 PR current/catalog 八字段、review/merge与 Worker 验收归档/资源收口。当前尚未产品亲验，不把冻结或 checkpoint 当完成；完整结果落 [本题独立验收](workers/outbound-vless-copy-form.md#pm-独立验收与产品收口)，PM 原树/branch 留 Supervisor。跨节点/内部 Relay Copy、Delete新资格、Profile和Core/网络/Push保持后继边界。
+PM已独立审完整spec/provider/固定Reference、产品diff与Worker六份caller source/不同封存，以派前本人Rowan/Maple/Alder/Linden原input/四完整Document/三完整十二字段literal、新DB及本人原新key正常production第一次亲跑通过，预期零修订。四成功全原Copy，rich副本原控件独立改address/Path及源临时修改恢复；同DB-key三PID/profile实际四ID/tag/六连接/matching-security和rich download/Sockopt-HE/XMUX/Mux/FinalMask own-null回读，六次完整十二字段Compile/明确ID新tag路由、原duplicate失败无data/Basic恢复均通过。31pure及启停全46schema/22表44行3BLOB保全，四Save仅目标三列各+1；Copy/两targeted Page/full Page/TS-normalbuild通过。完整source/原预期/HTTP/控件/DB/cleanup与限制取[本题独立验收](workers/outbound-vless-copy-form.md#pm-独立验收与产品收口)，产品和必要current/catalog八字段同唯一PR，精确review-merge/Issue/#5/Worker验收归档与必要资源事实沿原任务。PM原树/branch留Supervisor，跨节点/内部Relay Copy、Delete新资格、Profile与Core/网络/Push保持后继边界。
 
 ## 已亲验 #2109：普通 VLESS 正常创建
 
