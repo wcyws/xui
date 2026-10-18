@@ -1,6 +1,12 @@
 # PM06 — Xray Stream, Security & Compiler
 
-## 当前能力：Freedom 同级 Sockopt #2103
+## 当前任务：SOCKS5 / HTTP / WireGuard 同级 Sockopt #2105
+
+唯一新正式 integrating `PM06-2105` 直属稳定 `SUPERVISOR`，目标 [#2105](https://github.com/wcyws/xui/issues/2105)、领域 [#298](https://github.com/wcyws/xui/issues/298)、Web [#5](https://github.com/wcyws/xui/issues/5)。从现 typed/C13-F08-F09-F10 carrier 接 C17-F03 唯一原 RenderSockopt 与同一完整 OutboundSockopt selector/dialog：三协议 streamSettings 仅 sockopt。完整原20/HE4/custom6/XFF、原动作与 lossless/key/两 guard、Submit/Save/同 DB-key 新 Controller-browser 全控件回读/完整十二字段 Compile、精确路径/随交材料与 PM 独立证明见 [冻结合同 v1](workers/dialing-sockopt.md)。
+
+PM 已实核 assigned 基线/环境/非空原 turn/Sol-max/never-full/持久列表，派前独立 Cypress/Sycamore/Willow 三目标输入与完整 literal 封存，原迁移/CompileFrozen/helper 合法前提已核。产品与生产验收尚待本题正式 Worker 及 PM 独立亲跑；PM 单写获准 current/catalog 并负责唯一 PR/review-merge/Worker资源与原 Issue 收口。Blackhole 不拨号不扩，原三 consumer/入站 gate/身份保持，WG Interface/Workers 中性仅存与 sockopt.interface 分开、HTTP 仍 TCP，不扩 Core/网络/VM/SSH/Push/applied。#2103/#2101 等 accepted 角色不恢复，旧未变实证复用。
+
+## 已交能力：Freedom 同级 Sockopt #2103
 
 唯一新正式 integrating `PM06-2103` 直属稳定 `SUPERVISOR`，目标 [#2103](https://github.com/wcyws/xui/issues/2103)、tracking [#298](https://github.com/wcyws/xui/issues/298)、Web [#5](https://github.com/wcyws/xui/issues/5)。已有 typed/C13-F05 保 sibling Sockopt，本题同时接通 C17-F03 原 RenderSockopt 与原完整 OutboundSockopt 表单，Freedom streamSettings 只含 sockopt，沿原 Submit/Save/同 DB-key 新 Controller-browser 全控件回读/完整 Compile；完整字段、presence、失败恢复、路径、Reference 与最小可运行随交材料取 [冻结合同 v1](workers/freedom-sockopt.md)。不扩入站 gate、其他四协议或 transport/security/finalmask，不声明 Core/网络/VM/SSH/Push/applied。
 

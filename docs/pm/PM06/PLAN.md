@@ -1,10 +1,10 @@
 # PM06 当前能力计划
 
-本任唯一目标 [#2103](https://github.com/wcyws/xui/issues/2103)，领域 [#298](https://github.com/wcyws/xui/issues/298)、Web [#5](https://github.com/wcyws/xui/issues/5)：Freedom 同级 Sockopt 接原完整表单及原 Save/重开/完整 Compile。完整行为、路径、随交材料和退出条件只见 [冻结合同 v1](workers/freedom-sockopt.md)。#2101/#2099/#2097 与其他未变成果按版本复用，不重开 accepted 或追加部署矩阵。
+本任唯一目标 [#2105](https://github.com/wcyws/xui/issues/2105)，领域 [#298](https://github.com/wcyws/xui/issues/298)、Web [#5](https://github.com/wcyws/xui/issues/5)：SOCKS5/HTTP/WireGuard 同级 Sockopt 的原完整正常表单、原 Save、新 Controller-browser 实际控件回读与完整 Compile。完整合同、精确路径、固定 Reference、可运行材料和退出条件见 [冻结合同 v1](workers/dialing-sockopt.md)。#2103/#2101/#2099/#2097 未变已验成果复用，不恢复 accepted 角色或追加旧矩阵。
 
-1. PM 已核自有真实环境、非空 turn/model/持久列表、assigned Git/原指派与 spec/provider-consumer/固定 Reference；派前不同输入/完整 literal 封存，旧链 legal 前置 probe 全等，失败原件保留。冻结提交后创建唯一新正式 detached Worker，核其原生启动与状态理解。
-2. Worker 已交原 Freedom renderer/纯值完整控件与最小可运行生产材料；PM 已亲审最终 source/diff，完成两项入口/呈现返修，定向 Go/Web/typecheck/normal build通过，获准 current/catalog同产品PR整理。
-3. PM 已用派前封存的不同 Juniper/Hazel input/oracle，亲跑 fresh DB/key正常 embedded SPA全部20/HE4/custom6/XFF控件→未Save Compile旧值→原Save→同库新PID/profile全回读→七次完整Compile全等；精确大uint64、HE明确Unset/输出默认、原helper真实失败及同表单显式恢复通过。四Save仅目标三列+1，46 schema/22表/42行/3 BLOB和独立身份/A-B/历史完整保持；原件与限制取 [PM独立验收](workers/freedom-sockopt.md#pm-独立验收与产品收口)。
-4. 全部能力与必要 current/catalog同 [产品PR #2104](https://github.com/wcyws/xui/pull/2104)，PM负责review-merge、同步原Issue/领域/Web、Worker验收/自然终态和必要资源交清；精确Git/Role/资源终态落原Issue/消息箱与PATH_MAP，不预写。完整目标才delivered/natural final，PM自身lifecycle/assigned树与本地分支交Supervisor。
+1. 已核真实环境、非空 thread/turn/Sol-max/never-full、assigned clean 基线、持久列表及原指派；亲读适用 spec/provider-consumer/固定 Reference，独立三目标输入与完整十二字段 literal 预封，原链合法前提已全等，准备失败原件保留。
+2. 冻结本提交后创建唯一正式 detached WORKER-PM06-2105，Sol/high、never/full；Worker 接同一 renderer/selector/wrapper，开发适配三目标的五源正常 production 材料，自有不同输入与完整 literal/实际结果随交。PM 继续获准 current/catalog 与独立审查准备。
+3. Worker 完整结果到齐后 PM 亲审 exact diff/source/provider-consumer/材料输入断言，独立用派前封存 Cypress/Sycamore/Willow 正常新 DB/key亲跑全部控件/原 Save/新 PID-profile全回读/完整十二字段 Compile、HE Unset与原helper错误/合法恢复，并核 whole Document/全库 schema行BLOB保全；只作本 consumer/shared key/两guard/失败Save最小检查、typecheck/normalbuild。
+4. 同唯一产品 PR 完成必要 current/catalog 源镜像，PM review-merge、原 #2105/#298/#5 同步、Worker acceptance/自然终态与必要资源交清；全部目标才 delivered/natural final，PM assigned 树/唯一分支留 Supervisor。精确终态落原 Issue/消息箱，不预写完成。
 
-普通技术按完整 Reference 自主，检查点不审批，无真实 gating 继续。真实权限/产品冲突、名单外写入或业务删除沿原链；只等下级且无独立工作依 DELIVERY 自然结束 turn/事件接续。指定旧资源与独立 #2056/文档链不接管，不追加其他能力或未完成债。
+普通技术完整 Reference 后自主择优，checkpoint 不审批，无 gating 继续。真实权限/名单外依赖或关键业务/未授权删除沿原链；只剩下级依赖且无独立工作按 DELIVERY 原事件接续自然结束，不轮询/新建 checker。归档机械尾项独立；不接旧资源或其他能力。
