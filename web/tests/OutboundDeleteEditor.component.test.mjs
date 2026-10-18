@@ -9,7 +9,26 @@ let renderer;
 try {
   const {OutboundDeleteEditor}=await vite.ssrLoadModule('/src/features/xray/OutboundDeleteEditor.tsx');
   const protocols=['freedom','blackhole','socks','http','hysteria2','wireguard'];
+  const {readVLESSUpstreamObjects}=await vite.ssrLoadModule('/src/features/xray/outboundVLESSUpstreamFields.ts');
+  const {isDeleteProtocol}=await vite.ssrLoadModule('/src/features/xray/outboundDeleteFields.ts');
+  const ordinary=(kind,security='none')=>({id:`ordinary-${kind}`,tag:`ordinary-tag-${kind}`,protocol:'vless',vless:{
+    id:'hidden-upstream',transport:{Kind:kind,[{raw:'Raw',xhttp:'XHTTP',ws:'WS',grpc:'GRPC'}[kind]]:{}},
+    security:{Kind:security,...(security==='none'?{}:{[security==='tls'?'TLS':'Reality']:{}})}}});
+  // Exactly the mature reader boundary, including repairable credentials and combinations.
+  for(const kind of ['raw','xhttp','ws','grpc']) for(const security of ['none','tls','reality']) {
+    for(const service of [undefined,null,'']) for(const id of [undefined,null,'','hidden-upstream']) {
+      const row=ordinary(kind,security);row.vless.service_uuid=service;row.vless.id=id;
+      readVLESSUpstreamObjects(row);assert.equal(isDeleteProtocol(row),true);
+    }
+  }
+  const excluded=[...['private',false,7,{},[]].map(service_uuid=>({...ordinary('raw'),vless:{...ordinary('raw').vless,service_uuid}})),
+    ...[undefined,null,false,7,[],{}].map(vless=>({...ordinary('raw'),vless})),
+    ...[null,[],{Kind:'raw',Raw:null},{Kind:'ws',Raw:{}},{Kind:'unknown',Unknown:{}}].map(transport=>({...ordinary('raw'),vless:{...ordinary('raw').vless,transport}})),
+    ...[null,[],{Kind:'tls',TLS:null},{Kind:'reality',TLS:{}},{Kind:'unknown'}].map(security=>({...ordinary('raw'),vless:{...ordinary('raw').vless,security}}))];
+  for(const row of excluded){assert.throws(()=>readVLESSUpstreamObjects(row));assert.equal(isDeleteProtocol(row),false);}
   const rows=parse(`[${protocols.map((protocol,i)=>`{"id":"id-${i}","tag":"tag-${i}","protocol":"${protocol}","${protocol}":{"secret":"hidden","large":18446744073709551615,"decimal":1.20e+30,"nil":null},"dependency_outbound_id":null,"sockopt":null,"unknown":9007199254740993123,"inactive":false}`).join(',')},{"id":"internal","tag":"internal","protocol":"vless","vless":{"service_uuid":"private"}},{"id":"ordinary-vless","tag":"ordinary-vless","protocol":"vless","vless":{"id":"authored","transport":{"Kind":"ws","WS":{}},"security":{"Kind":"tls","TLS":{}}}},{"id":"opaque","tag":"opaque","protocol":"unknown"}]`);
+  rows.splice(7,1,...['raw','xhttp','ws','grpc'].map((kind,i)=>ordinary(kind,['none','tls','tls','reality'][i])));
+  const candidates=rows.map((row,i)=>isDeleteProtocol(row)?i:null).filter(i=>i!==null);
   const text=stringify(rows,null,2),submissions=[];
   let props={nodeId:'node / actual',inboundsText:'[{}]',outboundsText:text,disabled:false,onSubmit:value=>submissions.push(value)};
   await act(async()=>{renderer=create(React.createElement(OutboundDeleteEditor,props));});
@@ -20,8 +39,8 @@ try {
   const update=async patch=>{props={...props,...patch};await act(async()=>renderer.update(React.createElement(OutboundDeleteEditor,props)));};
   const alerts=()=>JSON.stringify(renderer.toJSON());
   const dialogs=()=>renderer.root.findAll(e=>e.props.role==='dialog');
-  for(let i=0;i<6;i++) {
-    await click('Delete outbound');assert.equal(control().props.value,'');assert.equal(control().findAllByType('option').length,7);
+  for(const i of candidates) {
+    await click('Delete outbound');assert.equal(control().props.value,'');assert.equal(control().findAllByType('option').length,11);
     assert.equal(button('Review outbound deletion').props.disabled,true);await select(i);
     const n=submissions.length;await click('Review outbound deletion');
     const markup=JSON.stringify(renderer.toJSON());assert.ok(markup.includes(props.nodeId));assert.ok(markup.includes(rows[i].id));assert.ok(markup.includes(rows[i].tag));
@@ -31,7 +50,7 @@ try {
     assert.equal(submissions.length,n+1);assert.deepEqual(parse(submissions.at(-1)),rows.filter((_,j)=>j!==i));
     for(const token of ['18446744073709551615','1.20e+30','9007199254740993123'])assert.ok(submissions.at(-1).includes(token));assert.equal(dialogs().length,0);
   }
-  const target={id:' id ',tag:' tag ',protocol:'http',http:null,dependency_outbound_id:17,sockopt:42};
+  const target={...ordinary('raw'),id:' id ',tag:' tag ',dependency_outbound_id:17,sockopt:42};
   const survivor={id:'keep',tag:'keep',protocol:'vless',opaque:{default_outbound_id:target.id},vless:{sockopt:{dialerProxy:target.tag}}};
   const blocked=async(ins,outs,paths,index=0)=>{
     await update({inboundsText:stringify(ins),outboundsText:stringify(outs)});await click('Delete outbound');await select(index);
@@ -61,7 +80,7 @@ try {
     }
   }
   const allowed=async row=>{
-    const own={...target,vless:{download_settings:{sockopt:{dialerProxy:target.tag}}}};
+    const own={...target,vless:{...target.vless,download_settings:{sockopt:{dialerProxy:target.tag}}}};
     const n=submissions.length;await update({inboundsText:'[]',outboundsText:stringify([own,row])});
     await click('Delete outbound');await select(0);assert.equal(button('Review outbound deletion').props.disabled,false);
     await click('Review outbound deletion');await click('Confirm deletion to local Draft');
@@ -102,5 +121,5 @@ try {
   for(const patch of [{nodeId:'new'},{inboundsText:'[] '},{outboundsText:text+' '},{disabled:true}]) {
     await update({nodeId:'node',inboundsText:'[]',outboundsText:text,disabled:false});await click('Delete outbound');await select(0);await click('Review outbound deletion');await update(patch);assert.equal(dialogs().length,0);
   }
-  console.log('Outbound deletion: PASS (six candidates, explicit single object/final confirmation/Cancel, complete lossless survivors, all exact reference locations, minimal shapes and lifetime)');
+  console.log('Outbound deletion: PASS (original six and mature ordinary four candidates, explicit single object/final confirmation/Cancel, complete lossless survivors, all exact reference locations, minimal shapes and lifetime)');
 } finally {if(renderer)await act(async()=>renderer.unmount());await vite.close();}

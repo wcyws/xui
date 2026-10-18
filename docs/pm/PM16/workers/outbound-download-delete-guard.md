@@ -1,5 +1,7 @@
 # 原 Delete 保护独立 XHTTP 下载 dialer 引用 — #2113
 
+当前原Delete接成熟普通四matching VLESS同节点显式单删取 [#2115完整合同](outbound-vless-delete-form.md)；本文件原一层typed下载引用/完整已验source、seal零修订与原失败按未改版复用。下方全部VLESS排除保#2113原证明时点，不作为当前资格；accepted旧角色/资源不恢复。
+
 ## 结果、职责与启动
 
 冻结合同 v1。任务 [#2113](https://github.com/wcyws/xui/issues/2113)、领域 [#5](https://github.com/wcyws/xui/issues/5)、[派前周期](https://github.com/wcyws/xui/issues/1403#issuecomment-6249208631)。唯一 integrating `PM16-2113` 直属稳定 `SUPERVISOR`；PM 管理唯一正式 `WORKER-PM16-2113`，无辅助 agent。唯一产品 branch `codex/pm16-download-delete-guard-2113`，基线 `e8f2589f80ec09e017192cb9143489e10d56e9e7`；PM assigned `/work/xui/.worktrees/pm16-download-delete-guard-2113`，Worker 由 PM 在发布本冻结提交后分配 detached `/work/xui/.worktrees/worker-pm16-download-delete-guard-2113`，只返回连续提交。
