@@ -1,22 +1,24 @@
 # PM16 表单 Reference
 
-## 原 Delete 独立下载 dialer 保护 #2113
+## 普通 VLESS 同节点显式单删 #2115 与原下载引用
 
-PM 实读固定 3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e` 的 OutboundsTab mutate/confirmDelete 与 reference-cleanup plan/apply 全部适用函数，采用明确对象、影响显示和独立确认；拒绝普通 JSON 克隆及 tag 级联清路由/balancer/observer/dialer。固定 Xray-core `5ca6f4b7d4dc20a881d4330e498892697627ec0c` 的 splithttp 下层 memory/Sockopt、getHTTPClient、parent penetrate、DialSystem/GetHandler 和 handler manager 证明 dialer 消费精确 tag，缺 handler 运行时报错。parent penetrate 在内存覆盖不取消 XUI 已保存的一层下载引用。
+PM本人实读固定3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e` 的 OutboundsTab mutate/confirmDelete、reference-cleanup planOutboundDeletion/applyOutboundDeletion/applyCleanup；固定Xray-core `5ca6f4b7d4dc20a881d4330e498892697627ec0c` 的 outbound manager GetDefaultHandler/GetHandler/AddHandler和DialSystem。采用明确对象、影响定位、独立确认/local-Save分开、精确tag handler及首handler默认事实；拒绝tag级联清路由/balancer/dialer/observer和普通JSON克隆。
 
-实际源/hash在本人 `.local/download-delete-guard/startup/source-read.json`；原 helper 四类引用漏此已知 typed 路径，沿原必要 object/string guard 补齐，不做普通来源/transport validator前置、不递归 opaque。[完整合同](workers/outbound-download-delete-guard.md)保全部 VLESS 排除及原 Copy，Worker 自己实读并独立封存预期；Compile 不声明 Core 网络/Push/applied。
+PRODUCT中心Draft普通远端VLESS、C13-F03被引用不可删与实际reader/原Delete链共同确定[#2115合同](workers/outbound-vless-delete-form.md)：复用readVLESSUpstreamObjects接受的普通四matching，不把认证/Compile有效性作删除前置；内部/双源/非string和坏matching排除。旧allVLESS限制是历史边界，不能凭旧排除定义本合同。全部存活typed ID/tag及#2113一层download dialer原guard保持，不递归opaque、不以parent transport/penetrate豁免；原用户控件明确恢复引用。本人所读source/固定version/hash和独立派前封存在 `.local/vless-delete/startup/read-versions-before-dispatch.json` 与新合同，Worker自己实读并另封存。
+
+#2113固定Core parent penetrate内存覆盖与下载消费调查、完整已验源/hash及原seal零修订均保持[历史合同](workers/outbound-download-delete-guard.md#pm-独立验收与产品收口)，不重读或重跑旧高级/Core网络矩阵。原Copy/Create/provider/身份保持，无Core网络/Push/applied新声明。
 
 ## 普通 VLESS 同节点 Copy #2111
 
 PM 本人实读固定3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e` 的 `frontend/src/lib/xray/inbound-clone.ts` 全文、`frontend/src/pages/xray/outbounds/OutboundsTab.tsx` mutate/openAdd/openEdit/onConfirm/confirmDelete与protocols/vless.tsx；固定Xray-core `5ca6f4b7d4dc20a881d4330e498892697627ec0c` 的 `infra/conf/vless.go` outbound config/Build。实际文件/hash取PM assigned `.local/vless-copy/startup/reference-read.json`。采用明确选源、完整配置复用、独立对象/local append和远端id/level/flow/encryption消费；Reference inbound clone不是同题outbound Copy实现，XUI原#1957是直接机制。
 
-拒绝普通JSON精度损失、fallback/seed、随机名称/port、清用户流量、引用传播、默认参数及自动Save；Core UUID解析不授权中心改写远端id或生成新账号。新增资格直接复用成熟readVLESSUpstreamObjects，仅空service_uuid普通四matching来源；id缺/null/空仍能Copy后原六连接恢复，内部/双来源/非string不Copy，不增加整份编译前置。原六Copy与Delete全部VLESS排除各自旧边界保持；完整行为/独立预封/caller接口见[新合同](workers/outbound-vless-copy-form.md#reference-实读与取舍)，Worker自己实读。
+拒绝普通JSON精度损失、fallback/seed、随机名称/port、清用户流量、引用传播、默认参数及自动Save；Core UUID解析不授权中心改写远端id或生成新账号。新增资格直接复用成熟readVLESSUpstreamObjects，仅空service_uuid普通四matching来源；id缺/null/空仍能Copy后原六连接恢复，内部/双来源/非string不Copy，不增加整份编译前置。#2111时点原六Copy与Delete全部VLESS排除的旧边界保持；当前Delete由[#2115](workers/outbound-vless-delete-form.md)接续；完整行为/独立预封/caller接口见[新合同](workers/outbound-vless-copy-form.md#reference-实读与取舍)，Worker自己实读。
 
 ## 普通 VLESS 正常创建 #2109
 
 PM实读固定3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e` 的OutboundFormModal明确选择/matching分组、outbound-form-helpers新stream/default重建、protocols/vless远端连接字段；实读Xray-core `5ca6f4b7d4dc20a881d4330e498892697627ec0c` 的`infra/conf/vless.go` outbound输入/account映射。采用显式新增、transport-security分层、现matching表单/远端认证，拒默认VLESS/none/chrome、UUID/参数seed、自动security降级、trim/最终wire builder。Core ID规范化不授权修改XUI保存值/GlobalClient。
 
-#2109时点本项目原Add六协议目录被Copy/Delete共用，创建资格最小分离并保两旧操作全部VLESS排除；当前普通同节点Copy取#2111，Delete保持原六集合。最小matching空arm沿现reader可打开，typedSave补原零成员、renderer默认/省略与local词法保真分开。完整源/hash、派前独立封存与精确路径取[新合同](workers/outbound-vless-create-form.md#固定-reference-与自主技术)，Worker自核实读，不复制Reference、不重跑旧网络/高级矩阵。
+#2109时点本项目原Add六协议目录被Copy/Delete共用，创建资格最小分离并保两旧操作全部VLESS排除；当前普通同节点Copy取#2111，普通同节点Delete取[#2115](workers/outbound-vless-delete-form.md)。最小matching空arm沿现reader可打开，typedSave补原零成员、renderer默认/省略与local词法保真分开。完整源/hash、派前独立封存与精确路径取[新合同](workers/outbound-vless-create-form.md#固定-reference-与自主技术)，Worker自核实读，不复制Reference、不重跑旧网络/高级矩阵。
 
 ## 普通 VLESS 复用完整 FinalMask #2107
 

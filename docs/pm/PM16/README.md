@@ -16,7 +16,7 @@ PM已独立审完整spec/provider/固定Reference、产品diff与Worker六份cal
 
 ## 已亲验 #2109：普通 VLESS 正常创建
 
-唯一正式 integrating `PM16-2109` 直属稳定 `SUPERVISOR`，[#2109](https://github.com/wcyws/xui/issues/2109)、tracking [#5](https://github.com/wcyws/xui/issues/5)、[派前公开周期](https://github.com/wcyws/xui/issues/1403#issuecomment-6246510577)。[新冻结完整合同](workers/outbound-vless-create-form.md)只补原Add普通VLESS：明确transport/security、matching最小对象→现六连接/参数控件→原Save/同DB-key新Controller-browser全部本次实际控件回读/完整十二字段Compile、原入站明确新ID路由。#2109时点原Copy/Delete均为六集合/allVLESS排除；当前普通同节点Copy由#2111补，Delete保持旧范围；旧#2107/六Sockopt/内部/HY2/download/身份与独立A-B历史按版本保全。
+唯一正式 integrating `PM16-2109` 直属稳定 `SUPERVISOR`，[#2109](https://github.com/wcyws/xui/issues/2109)、tracking [#5](https://github.com/wcyws/xui/issues/5)、[派前公开周期](https://github.com/wcyws/xui/issues/1403#issuecomment-6246510577)。[新冻结完整合同](workers/outbound-vless-create-form.md)只补原Add普通VLESS：明确transport/security、matching最小对象→现六连接/参数控件→原Save/同DB-key新Controller-browser全部本次实际控件回读/完整十二字段Compile、原入站明确新ID路由。#2109时点原Copy/Delete均为六集合/allVLESS排除；当前普通同节点Copy由#2111补，普通同节点Delete由[#2115](workers/outbound-vless-delete-form.md)接续；旧#2107/六Sockopt/内部/HY2/download/身份与独立A-B历史按版本保全。
 
 PM已独立审完整spec/provider/固定Reference、产品diff及Worker六份caller source，以派前不同Elm/Spruce/Pine/Poplar原封存literal、新DB/key正常embedded SPA亲跑通过：四目标全从Add/现控件产生，37个本次参数value及四对象ID/tag/transport/security在新Controller-browser逐项回读，八次完整十二字段Compile全等，缺值原失败无data/zero Frozen与明确恢复、原入站新ID路由通过。24个pure及重开全库零写，四Save仅目标三列各+1，46schema/22表44行3BLOB及原身份/独立A-B/history保全；四受影响组件/typecheck/正常build通过，预期零修订。完整原件与限制取[独立验收](workers/outbound-vless-create-form.md#pm-独立验收与产品收口)，产品与必要current/catalog同唯一PR，精确Git/Issue/#5/Worker归档及资源事实沿原任务和消息箱；PM原树/local branch留Supervisor。
 
@@ -176,7 +176,7 @@ integrating `PM16-1959` 直属稳定 `SUPERVISOR`，任务 [#1959](https://githu
 
 ## 当前同节点出站 Copy：普通 VLESS #2111 与旧六协议 #1957
 
-[普通 VLESS #2111](workers/outbound-vless-copy-form.md)沿原同一 Copy 入口/首空闲 ID/lossless 副本/现表单和保存编译链补普通四 matching 源；service_uuid absent/null/空为普通，内部/双来源/非 string 排除，缺/null/空上游 id 留原六连接显式恢复。Delete继续旧六集合且全部VLESS排除。以下 #1957 独立验收记录保留原六源时点，不推定它已证明本题新增普通VLESS。
+[普通 VLESS #2111](workers/outbound-vless-copy-form.md)沿原同一 Copy 入口/首空闲 ID/lossless 副本/现表单和保存编译链补普通四 matching 源；service_uuid absent/null/空为普通，内部/双来源/非 string 排除，缺/null/空上游 id 留原六连接显式恢复。当前Delete普通四matching接续取[#2115](workers/outbound-vless-delete-form.md)，原六和全部typed引用保护保持；旧allVLESS排除只为原证明时点。以下 #1957 独立验收记录保留原六源时点，不推定它已证明本题新增普通VLESS。
 
 integrating `PM16-1957` 直属唯一 `SUPERVISOR`，任务 [#1957](https://github.com/wcyws/xui/issues/1957)、tracking [#5](https://github.com/wcyws/xui/issues/5)，唯一 branch `codex/pm16-outbound-copy-1957`。当前 local 显式选择 Freedom/Blackhole/SOCKS5/HTTP/Hysteria2/WireGuard 源与新 tag，新 node-scoped ID 尾追加完整独立副本；现表单编辑→原 Save→同 DB/key 新 Controller/new browser 实际目标与代表控件回读→原 Compile及原入站明确副本 ID 默认路由。完整保真/失效/路径/随交材料与 PM 最小亲验取 [合同 v1](workers/outbound-copy-form.md)，本人源码取舍见 [Reference](REFERENCE_NOTES.md#当前节点六类非-relay-出站复制-1957)。
 

@@ -1,18 +1,20 @@
 # PM16 当前 Web 接入计划
 
-## 已亲验 #2113：原 Delete 引用保护闭环
+## 当前 #2115：普通 VLESS 同节点显式单删
 
-[完整合同与独立验收](workers/outbound-download-delete-guard.md#pm-独立验收与产品收口)只补一层存活 typed 下载 dialer 的精确 tag 引用，沿原 guard 必要 object/string 形状、原 Delete/下载表单/Save/Compile 与共享失效链。唯一 detached Sol/high Worker 已交八行产品、两定向测试及六份参数化材料/本人不同封存；PM 以派前 Hazel/Ash/Cedar 原完整 literal 和新 DB/key 正常 production 首次亲跑实际阻止、明确改引用、独立确认单删、Save 及同库新 Controller/browser 实际控件回读/三次完整十二字段 Compile，全等且预期零修订。七 pure/启停全库保全、唯一 Save 三列/version+1、组件/必要 Page/TS-normalbuild 已核。同 PR 必要 current/catalog、exact-head merge 和 Worker 职责/原件/资源收口取原任务，整个目标才 delivered；PM 原树/branch 留 Supervisor。无 VLESS 删除新资格、自动清引用、级联或本周期独立任务。
+[唯一冻结合同 v1](workers/outbound-vless-delete-form.md)接原Delete的成熟普通四matching来源，保原六/完整typed引用与单独最终确认/单index/lossless/原保存编译链，内部/双源/非string及坏matching仍排除。PM派前独立不同input、八完整Document/两full12、新DB-key原seal已发布；唯一正式detached Sol/high Worker在同冻结版本实现并交参数化正常production source。PM独立审完整diff和材料、亲跑四实际单删及引用阻止/原控件明确恢复、未Save旧Compile、原Save两实际组/三列+1、同DB-key新PID-browser实际保留控件与完整Document/full12/全库BLOB，全部目标和子链资源交清才delivered，当前尚未实现/亲验；checkpoint非审批，无辅助agent。
+
+#2113一层typed下载引用已交，原guard/全部已验材料按未改版复用，[历史完整结果](workers/outbound-download-delete-guard.md#pm-独立验收与产品收口)保原seal零修订与原失败。该时点六Delete/allVLESS排除不作本题新合同；#2111/#2109/#2107与六Sockopt保持，无自动清引用/级联、新provider或Core网络Push矩阵。
 
 ## 已亲验 #2111：普通 VLESS 同节点 Copy 闭环
 
-[完整冻结合同](workers/outbound-vless-copy-form.md)只给原 Copy 增加成熟 reader 接受的普通四 matching transport 来源，保远端认证/全部配置、仅新本地 ID与显式tag；副本由现表单独立编辑，原 Save/同DB-key新Controller-browser实际回读/完整十二字段Compile，原入站明确副本ID才路由新tag。原六Copy/原Delete六集合all-VLESS排除和全部只读provider保持，跨节点/Relay/Profile不并入。
+[完整冻结合同](workers/outbound-vless-copy-form.md)只给原 Copy 增加成熟 reader 接受的普通四 matching transport 来源，保远端认证/全部配置、仅新本地 ID与显式tag；副本由现表单独立编辑，原 Save/同DB-key新Controller-browser实际回读/完整十二字段Compile，原入站明确副本ID才路由新tag。#2111原证明时点六Copy/Delete六集合all-VLESS排除保持；当前Delete由[#2115](workers/outbound-vless-delete-form.md)接续，原六和全部只读provider保持，跨节点/Relay/Profile不并入。
 
 唯一detached正式Sol/high Worker已完整交回一Copy helper、两受影响测试与六份必要可参数化source/本人不同封存。PM全面审完整实现/provider及所有source/input/assertion，以派前不同四源/四完整typed Document/三十二字段literal、新DB与本人原新key正常production第一次亲跑通过：四Copy及独立编辑、sameDB-key新PID-profile真实参数回读、六次完整Compile/显式ID路由、一次duplicate失败与原Basic恢复、全库零写与四Save三列各+1，预期零修订。受影响组件/full Page/TS-normalbuild通过；能力证据checkpoint已交、非审批。同唯一产品PR交current/catalog八字段并review-merge，原Issue/#5/Workeraccept-archive/必要原件和树收口事实取[独立验收](workers/outbound-vless-copy-form.md#pm-独立验收与产品收口)及原任务消息箱；整结果交清才delivered，PM原树branch留Supervisor。
 
 ## 已亲验 #2109：普通 VLESS 正常创建闭环
 
-[完整合同与独立验收](workers/outbound-vless-create-form.md)已接原Add ordinary VLESS、明确两轴/matching最小对象、原六连接/参数控件与Save/同库新PID-profile实际回读/完整Compile、一个原入站明确新ID路由。#2109原证明时点Copy/Delete均六集合/allVLESS排除；当前普通同节点Copy取#2111，Delete保持原范围。PM独立审spec/provider/Reference/diff及Worker六source，以派前不同四精简输入/五完整十二字段literal、新DB/key正常production亲跑通过四新建目标、全本次控件回读、八次完整Compile、缺值真实失败和原控件恢复及全库保全；预期零修订，必要组件/typecheck/build通过。
+[完整合同与独立验收](workers/outbound-vless-create-form.md)已接原Add ordinary VLESS、明确两轴/matching最小对象、原六连接/参数控件与Save/同库新PID-profile实际回读/完整Compile、一个原入站明确新ID路由。#2109原证明时点Copy/Delete均六集合/allVLESS排除；当前普通同节点Copy取#2111，普通同节点Delete取[#2115](workers/outbound-vless-delete-form.md)。PM独立审spec/provider/Reference/diff及Worker六source，以派前不同四精简输入/五完整十二字段literal、新DB/key正常production亲跑通过四新建目标、全本次控件回读、八次完整Compile、缺值真实失败和原控件恢复及全库保全；预期零修订，必要组件/typecheck/build通过。
 
 产品与必要current/catalog C29-F04/F06八字段同唯一PR，其他532行/owner/points/calls/called_by/edges及旧#2107 own settings:null/r2原件保持。精确review-merge、Issue/#5、Worker验收归档和必要材料收口取原任务；整能力闭合才向Supervisor delivered，PM原树branch留Supervisor。本题只交普通中心创建/保存/编译路由，其他Relay/复用和Core/网络/Push应用边界保持。
 

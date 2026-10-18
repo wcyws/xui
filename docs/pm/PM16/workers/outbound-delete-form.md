@@ -1,6 +1,6 @@
 # 当前节点六普通出站显式本地删除 #1999
 
-当前补齐一层 typed 独立下载 dialer 引用保护取 [#2113 完整新合同](outbound-download-delete-guard.md)；原六候选、全部 VLESS 排除、四引用/最终确认/保存链和下方历史完整亲验保持。本文件旧 Role/树/材料不恢复，本题新 PM/Worker 各自按新合同启动与独立封存证明。
+当前原Delete普通四matching VLESS同节点显式单删取 [#2115完整新合同](outbound-vless-delete-form.md)；原六候选/完整typed ID-tag引用含[#2113独立下载保护](outbound-download-delete-guard.md)/最终确认/保存链保持。下方全部VLESS排除及完整亲验记录保#1999原时点，不作为当前资格；旧Role/树/材料不恢复，新PM/Worker各自按新合同启动与独立封存。
 
 ## 当前合同 v1：已接通并经 PM 独立亲验
 
