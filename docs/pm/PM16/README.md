@@ -1,5 +1,11 @@
 # PM16 — Web Application & Operations UI
 
+## 当前普通 VLESS 完整 FinalMask #2107
+
+唯一正式 integrating `PM16-2107` 直属稳定 `SUPERVISOR`，[#2107](https://github.com/wcyws/xui/issues/2107)、tracking [#5](https://github.com/wcyws/xui/issues/5)、[派前公开周期](https://github.com/wcyws/xui/issues/1403#issuecomment-6245851165)。[完整冻结合同 v1](workers/outbound-vless-upstream-finalmask-form.md)将普通 RAW/XHTTP/WS/gRPC matching 组合接原同一 Outbound FinalMask selector/dialog/Submit；全 TCP4/UDP8 type/opaque settings/QUIC14/typed Hop 经原 Save、同 DB-key 新 Controller/browser 全实际控件回读和完整十二字段 Compile。旧内部 RAW+REALITY/HY2、独立 download、原身份/共享 key/两生成 guard 保持。
+
+PM 已亲核自己的真实非空 thread/turn、Sol/max/capi 自有 never/full、assigned branch/基线/持久列表，完整上级 assignment SHA 匹配；真实 provider 与 pinned Reference 已读，派前不同 Oak/Ash/Beech/Cedar input 和三阶段完整 literal 已封存。唯一新 Worker 将由已发布合同的 detached 树以 Sol/high 同用户创建；无辅助 agent。PM 独占实现集成/独立亲验/review-merge/Worker资源收口，本题必要 current/catalog八字段与产品同唯一 PR；当前未验收，不恢复旧 accepted Role，PM 原树留 Supervisor。
+
 ## 已亲验三拨号出站 Sockopt consumer #2105
 
 唯一 integrating `PM06-2105` 直属稳定 `SUPERVISOR`，按 [完整冻结任务](../PM06/workers/dialing-sockopt.md)给同一原 OutboundSockopt selector/dialog/Submit 接现有 SOCKS5/HTTP/WireGuard，C17-F03 同时消费 C13-F08-F09-F10 已保存的原同级 Sockopt；三协议 streamSettings 仅 sockopt。完整20/HE4/custom六 string/有序XFF、Keep/Use/Unset、精确数值/lossless、editGroup/formsEditKey/no-op 双向失效与两 REALITY guard 沿现控件；原 Save/同 DB-key 新 Controller-browser 全实际控件回读/完整十二字段 Compile 是唯一结果。
