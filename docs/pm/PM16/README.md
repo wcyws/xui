@@ -1,5 +1,11 @@
 # PM16 — Web Application & Operations UI
 
+## 当前 #2113：原 Delete 保护独立下载 dialer 引用
+
+唯一 integrating `PM16-2113` 直属 `SUPERVISOR`，按 [完整冻结合同](workers/outbound-download-delete-guard.md)管理唯一正式 Worker。原六 Delete 增加存活 typed `vless.download_settings.sockopt.dialerProxy` 精确 tag 保护及完整位置；用户经原下载 Sockopt 表单明确改保留 tag，再原最终确认单删、Save、同 DB/key 新 Controller/browser 实际控件回读与完整十二字段 Compile。全部 VLESS 仍不进 Delete，普通四 Copy 与原六 Copy 保持。
+
+PM 已核原 helper 真实遗漏、typed provider 和固定 Reference，并派前独立封存不同输入、完整 Document/十二字段 literal 及新 DB/key。当前尚未实现或亲验；产品、必要 current/catalog 同唯一 PR，PM 负责独立亲验、exact-head review/merge 和 Worker 验收/原件保全/树回收，不要求 Supervisor 终验。旧 #2111 完整 accepted 成果及资源收口按版本复用。
+
 ## 已亲验 #2111：普通 VLESS 同节点 Copy
 
 唯一新正式 integrating `PM16-2111` 直属稳定 `SUPERVISOR`，[#2111](https://github.com/wcyws/xui/issues/2111)、tracking [#5](https://github.com/wcyws/xui/issues/5)、[派前周期](https://github.com/wcyws/xui/issues/1403#issuecomment-6247357483)。[完整冻结合同](workers/outbound-vless-copy-form.md)给原 Copy 接普通 RAW/XHTTP/WS/gRPC matching 源，复用成熟普通来源 reader；仅新外层 ID/tag 改变，现表单独立编辑→原 Save→同 DB/key 新 Controller PID/profile 全本次实际控件回读→完整十二字段 Compile，原入站明确副本 ID 后按新 tag 路由。原六 Copy 行为及 Delete 六集合/all-VLESS 排除保持；Page/Go/reader/Create/参数控件只读。

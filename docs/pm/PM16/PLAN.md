@@ -1,5 +1,9 @@
 # PM16 当前 Web 接入计划
 
+## 当前 #2113：原 Delete 引用保护闭环
+
+[完整冻结合同](workers/outbound-download-delete-guard.md)只补一层存活 typed 下载 dialer 的精确 tag 引用，沿原 guard 必要 object/string 形状、原 Delete/下载表单/Save/Compile 与共享失效链。PM 已独立预封不同完整 literal 和新 DB/key；发布 freeze 后分配唯一 detached Sol/high Worker，其本人另封预期并交可参数化材料。PM 亲验实际阻止、明确改引用、最终确认单删及同库新 Controller/browser 回读/完整十二字段 Compile；完成同 PR 文档和 exact-head merge、Worker 职责/原件/资源交清才 delivered。无 VLESS 删除新资格、自动清引用、级联或后继独立任务。
+
 ## 已亲验 #2111：普通 VLESS 同节点 Copy 闭环
 
 [完整冻结合同](workers/outbound-vless-copy-form.md)只给原 Copy 增加成熟 reader 接受的普通四 matching transport 来源，保远端认证/全部配置、仅新本地 ID与显式tag；副本由现表单独立编辑，原 Save/同DB-key新Controller-browser实际回读/完整十二字段Compile，原入站明确副本ID才路由新tag。原六Copy/原Delete六集合all-VLESS排除和全部只读provider保持，跨节点/Relay/Profile不并入。
