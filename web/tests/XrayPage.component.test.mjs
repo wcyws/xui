@@ -273,7 +273,7 @@ try {
   const basicChange = async (label, value) => { await act(async () => { basicControl(label).props.onChange({ target: { value } }); }); };
   const openBasic = async (index) => { await basicChange('Existing local inbound', String(index)); await click('Edit inbound basic fields'); };
   const basicDialog = () => renderer.root.findAll((entry) => entry.props.role === 'dialog' && entry.props['aria-label'] === 'Edit inbound basic fields');
-  if (process.env.XUI_VLESS_FINALMASK_ONLY === '1' || process.env.XUI_OUTBOUND_COMBINATION_ONLY === '1' || process.env.XUI_VLESS_XHTTP_ONLY === '1' || process.env.XUI_VLESS_REALITY_ONLY === '1' || process.env.XUI_VLESS_TLS_ONLY === '1' || process.env.XUI_VLESS_TRANSPORT_ONLY === '1' || process.env.XUI_VLESS_UPSTREAM_ONLY === '1' || process.env.XUI_OUTBOUND_DELETE_ONLY === '1' || process.env.XUI_COMBINATION_ONLY === '1' || process.env.XUI_OUTBOUND_COPY_ONLY === '1' || process.env.XUI_INBOUND_COPY_ONLY === '1') {
+  if (process.env.XUI_VLESS_FINALMASK_ONLY === '1' || process.env.XUI_OUTBOUND_COMBINATION_ONLY === '1' || process.env.XUI_VLESS_XHTTP_ONLY === '1' || process.env.XUI_VLESS_REALITY_ONLY === '1' || process.env.XUI_VLESS_TLS_ONLY === '1' || process.env.XUI_VLESS_TRANSPORT_ONLY === '1' || process.env.XUI_VLESS_UPSTREAM_ONLY === '1' || process.env.XUI_OUTBOUND_DELETE_ONLY === '1' || process.env.XUI_COMBINATION_ONLY === '1' || process.env.XUI_OUTBOUND_COPY_ONLY === '1' || process.env.XUI_VLESS_COPY_ONLY === '1' || process.env.XUI_INBOUND_COPY_ONLY === '1') {
     // Prepared carriers exercise shared lifetime, without replaying old field matrices.
     const base = {id:'',tag:'',protocol:'vless',port:443,protocol_config:{decryption:'none'},transport:{Kind:'raw',Raw:{}},security:{Kind:'none'}};
     stored.document.inbounds.push(
@@ -678,10 +678,19 @@ try {
       await act(async()=>navigate(`/nodes/${encodeURIComponent(nodeId)}/xray`));await openCopy();await act(async()=>swapClient(Object.create(restApiClient)));assert.equal(copyDialog().length,0);
       assert.equal(stringify(runtime),runtimeBefore);
       console.log('Inbound copy Page: PASS (HTTP simulated, 22 reciprocal entries/no-ops, two guards, independent editing, Save retention, text/core/raw/pending/restore/Node/API)');
-    } else if (process.env.XUI_OUTBOUND_COPY_ONLY === '1') {
+    } else if (process.env.XUI_OUTBOUND_COPY_ONLY === '1' || process.env.XUI_VLESS_COPY_ONLY === '1') {
       const copyDialog=()=>dlg('Copy outbound');
-      const openCopy=async()=>{await click('Copy outbound');await select('Local outbound copy source','ob-a','outbounds');await basicChange('Copied outbound tag','copy-local');};
+      const sourceID=process.env.XUI_VLESS_COPY_ONLY === '1'?'ou':'ob-a';
+      const openCopy=async()=>{await click('Copy outbound');await select('Local outbound copy source',sourceID,'outbounds');await basicChange('Copied outbound tag','copy-local');};
       const originals=[[()=>openBasic(0),'Submit to local Draft','Edit inbound basic fields'],...others];
+      if(process.env.XUI_VLESS_COPY_ONLY === '1') originals.push(
+        [existing('Existing local VLESS upstream outbound','Edit outbound VLESS upstream fields','ou','outbounds'),'Submit VLESS upstream to local Draft','Edit outbound VLESS upstream fields'],
+        [existing('Existing local VLESS TLS outbound','Edit outbound VLESS TLS fields','ou','outbounds'),'Submit VLESS TLS to local Draft','Edit outbound VLESS TLS fields'],
+        [existing('Existing local VLESS WebSocket or gRPC outbound','Edit outbound VLESS transport fields','ou','outbounds'),'Submit VLESS transport to local Draft','Edit outbound VLESS transport fields'],
+        [existing('Existing local VLESS XHTTP outbound','Edit outbound VLESS XHTTP fields','or','outbounds'),'Submit VLESS XHTTP to local Draft','Edit outbound VLESS XHTTP fields'],
+        [existing('Existing local VLESS REALITY outbound','Edit outbound VLESS REALITY fields','or','outbounds'),'Submit VLESS REALITY to local Draft','Edit outbound VLESS REALITY fields'],
+        [existing('Existing local VLESS RAW outbound','Edit outbound VLESS RAW fields','oraw','outbounds'),'Submit VLESS RAW to local Draft','Edit outbound VLESS RAW fields'],
+        [existing('Existing local FinalMask outbound','Edit outbound FinalMask fields','ou','outbounds'),'Submit VLESS FinalMask to local Draft','Edit outbound VLESS FinalMask fields']);
       const submit=async(label,dialog)=>{assert.equal(dlg(dialog).length,1,label);await act(async()=>dlg(dialog)[0].findAllByType('button').find(e=>e.children.join('')===label).props.onClick());};
       const baseline=Object.fromEntries(['inbounds','outbounds','core','raw_patch'].map(g=>[g,area(g).props.value]));
       const startCalls=calls.length;
@@ -702,22 +711,23 @@ try {
         assert.doesNotMatch(area('inbounds').props.value,/late-private|fedcba9876543210/);if(kind==='pair')deferPair=false;else deferShortID=false;
       }
       // Independent edits use the existing form in each direction.
-      const source=parse(baseline.outbounds)[0];const copied=parse(area('outbounds').props.value).at(-1);
+      const sourceIndex=parse(baseline.outbounds).findIndex(row=>row.id===sourceID);const source=parse(baseline.outbounds)[sourceIndex];const copied=parse(area('outbounds').props.value).at(-1);
       await existing('Existing local basic outbound','Edit outbound basic fields',copied.id,'outbounds')();await basicChange('tag action','set');await basicChange('tag value','copy-edited');await click('Submit outbound basic to local Draft');
-      assert.deepEqual(parse(area('outbounds').props.value)[0],source);
+      assert.deepEqual(parse(area('outbounds').props.value)[sourceIndex],source);
       await existing('Existing local basic outbound','Edit outbound basic fields',source.id,'outbounds')();await basicChange('tag action','set');await basicChange('tag value','source-edited');await click('Submit outbound basic to local Draft');
       assert.equal(parse(area('outbounds').props.value).at(-1).tag,'copy-edited');
       for(const g of ['inbounds','core','raw_patch'])assert.equal(area(g).props.value,baseline[g]);
-      const local=area('outbounds').props.value;failSave=true;await openCopy();await click('Save Draft');assert.equal(copyDialog().length,0);assert.equal(area('outbounds').props.value,local);assert.equal(stored.document.outbounds[0].tag,source.tag);failSave=false;
+      const local=area('outbounds').props.value;failSave=true;await openCopy();await click('Save Draft');assert.equal(copyDialog().length,0);assert.equal(area('outbounds').props.value,local);assert.equal(stored.document.outbounds[sourceIndex].tag,source.tag);failSave=false;
       await click('Save Draft');assert.deepEqual(stored.document.outbounds,parse(local));
       for(const g of ['inbounds','outbounds']){await openCopy();await edit(g,area(g).props.value);assert.equal(copyDialog().length,0);}
       await openCopy();for(const g of ['core','raw_patch'])await edit(g,area(g).props.value);assert.equal(copyDialog().length,1);await click('Cancel outbound copy');
       for(const label of ['Save Draft','Reload saved Draft','Validate saved Draft','Compile saved Draft']){await openCopy();await click(label);assert.equal(copyDialog().length,0);}
+      deferCompile=true;await openCopy();await act(async()=>{button('Compile saved Draft').props.onClick();});assert.equal(copyDialog().length,0);assert.equal(button('Copy outbound').props.disabled,true);await act(async()=>finishCompile());deferCompile=false;
       await click('Load revision history');await basicChange('Historical revision','original-history');await click('Restore selected Document');await openCopy();await click('Confirm restore');assert.equal(copyDialog().length,0);
       await openCopy();nodes.push({...nodes[0],id:'second-node'});await act(async()=>navigate('/nodes/second-node/xray'));assert.equal(copyDialog().length,0);
       await act(async()=>navigate(`/nodes/${encodeURIComponent(nodeId)}/xray`));await openCopy();await act(async()=>swapClient(Object.create(restApiClient)));assert.equal(copyDialog().length,0);
       assert.equal(stringify(runtime),runtimeBefore);
-      console.log('Outbound copy Page: PASS (HTTP simulated, 20 reciprocal entries/no-ops, two guards, independent editing, Save retention, text/core/raw/pending/restore/Node/API)');
+      console.log('Outbound copy Page: PASS (HTTP simulated, '+originals.length+' reciprocal entries/no-ops, two guards, independent editing, Save retention, text/core/raw/pending/restore/Node/API)');
     } else {
     for(const [openOther,submit,label] of others) {
       const original=area('inbounds').props.value;

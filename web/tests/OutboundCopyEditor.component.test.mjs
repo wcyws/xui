@@ -21,7 +21,7 @@ try {
   for(let i=0;i<6;i++) {
     await click('Copy outbound');
     assert.equal(control('Copied outbound tag').props.value,'');assert.equal(control('Local outbound copy source').props.value,'');
-    assert.equal(control('Local outbound copy source').findAllByType('option').length,7);
+    assert.equal(control('Local outbound copy source').findAllByType('option').length,8);
     assert.equal(button('Copy outbound to local Draft').props.disabled,true);
     await change('Local outbound copy source',String(i));assert.equal(button('Copy outbound to local Draft').props.disabled,true);
     await change('Copied outbound tag','  ');const n=submissions.length;await click('Cancel outbound copy');assert.equal(submissions.length,n);
@@ -32,6 +32,37 @@ try {
     for(const token of ['18446744073709551615','1.20e+30','9007199254740993123'])assert.ok(submissions.at(-1).includes(token));
     assert.equal(dialogs().length,0);assert.equal(JSON.stringify(renderer.toJSON()).includes('private-kept'),false);
   }
+  const {copyOutbound,isCopyProtocol}=await vite.ssrLoadModule('/src/features/xray/outboundCopyFields.ts');
+  const {isDeleteProtocol}=await vite.ssrLoadModule('/src/features/xray/outboundDeleteFields.ts');
+  const {submitVLESSUpstreamFields}=await vite.ssrLoadModule('/src/features/xray/outboundVLESSUpstreamFields.ts');
+  for(const [transport,security] of [['raw','none'],['xhttp','tls'],['ws','tls'],['grpc','reality']]) {
+    const ordinary={...rows[7],vless:{...rows[7].vless,transport:{Kind:transport,[{raw:'Raw',xhttp:'XHTTP',ws:'WS',grpc:'GRPC'}[transport]]:{opaque:parse('1.20e+30')}},security:{Kind:security,...(security==='none'?{}:{[security==='tls'?'TLS':'Reality']:{opaque:null}})},final_mask:{tcp:[{type:'fragment',settings:{large:parse('18446744073709551615'),flag:false,nil:null}},{type:'xmc',settings:null}],udp:[]},download_settings:{opaque:[null,false]},level:parse('4294967295')}};
+    assert.equal(isDeleteProtocol(ordinary),false);
+    for(const credential of ['absent',null,''])for(const upstreamID of ['absent',null,'','private-upstream']) {
+      const source=parse(stringify(ordinary));
+      if(credential!=='absent')source.vless.service_uuid=credential;
+      if(upstreamID==='absent')delete source.vless.id;else source.vless.id=upstreamID;
+      const original=stringify([source,rows[6],rows[8]],null,2);await update({outboundsText:original});
+      await click('Copy outbound');assert.equal(control('Local outbound copy source').findAllByType('option').length,2);
+      await change('Local outbound copy source','0');await change('Copied outbound tag','explicit-copy');await click('Cancel outbound copy');assert.equal(props.outboundsText,original);
+      await click('Copy outbound');await change('Local outbound copy source','0');await change('Copied outbound tag','explicit-copy');await click('Copy outbound to local Draft');
+      const copied=parse(submissions.at(-1));assert.deepEqual(copied,[source,rows[6],rows[8],{...source,id:'outbound-2',tag:'explicit-copy'}]);
+      assert.equal(isDeleteProtocol(copied.at(-1)),false);
+      const repaired=parse(submitVLESSUpstreamFields(submissions.at(-1),3,{...Object.fromEntries(['address','port','encryption','flow','level'].map(k=>[k,{action:'keep',text:''}])),id:{action:'set',text:'explicit-repaired'}}));
+      assert.deepEqual(repaired.slice(0,3),copied.slice(0,3));assert.equal(repaired.at(-1).vless.id,'explicit-repaired');
+      assert.deepEqual(parse(copyOutbound(original,0,'explicit-copy')),copied);
+    }
+  }
+  const base=parse(stringify(rows[7]));
+  const invalid=[...['internal',false,0,{},[]].map(service_uuid=>({...base,vless:{...base.vless,service_uuid}})),
+    ...[undefined,null,[],false,3,'bad'].map(vless=>({...base,vless})),
+    ...[{Kind:'unknown',Raw:{}},{Kind:'raw',Raw:null},{Kind:'ws',WS:[]},null,[],{Kind:3,Raw:{}}].map(transport=>({...base,vless:{...base.vless,transport}})),
+    ...[{Kind:'tls',TLS:null},{Kind:'reality',Reality:[]},{Kind:'unknown'},null,[],{Kind:3}].map(security=>({...base,vless:{...base.vless,security}}))];
+  for(const source of invalid){
+    assert.equal(isCopyProtocol(source),false);assert.throws(()=>copyOutbound(stringify([source]),0,'new'));
+    const original=stringify([source]);await update({outboundsText:original});assert.equal(button('Copy outbound').props.disabled,true);assert.equal(props.outboundsText,original);
+  }
+  await update({outboundsText:text});
   await update({outboundsText:submissions.at(-1)});await click('Copy outbound');await change('Local outbound copy source','0');await change('Copied outbound tag','another');await click('Copy outbound to local Draft');assert.equal(parse(submissions.at(-1)).at(-1).id,'outbound-4');
   for(const bad of [undefined,null,[],false,3,'text']) {
     const row={id:'bad',tag:'bad',protocol:'http'};if(bad!==undefined)row.http=bad;
@@ -43,5 +74,5 @@ try {
   }
   await update({outboundsText:text});await click('Copy outbound');await update({outboundsText:text+' '});assert.equal(dialogs().length,0);
   await click('Copy outbound');await update({disabled:true});assert.equal(dialogs().length,0);assert.equal(button('Copy outbound').props.disabled,true);
-  console.log('Outbound copy: PASS (six full configurations, exact tokens/order/presence, explicit source/tag, IDs, Cancel, arm/row shapes and lifetime)');
+  console.log('Outbound copy: PASS (six original and four ordinary VLESS configurations, source/id gates, exact tokens/order/presence, explicit source/tag, IDs, Cancel, arm/row shapes and lifetime)');
 } finally {if(renderer)await act(async()=>renderer.unmount());await vite.close();}
