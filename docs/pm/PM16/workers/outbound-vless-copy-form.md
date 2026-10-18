@@ -99,4 +99,16 @@ Worker 在 detached 树 commit 实现/必要 tests/本人证据，交准确 comm
 
 ## Worker 本人证据与交付
 
-尚未派遣。Worker 只可在本节写本人实际启动取版、Reference/provider、不同封存输入、实现commit/完整材料source与运行/错误修订、真实结果及资源交付；不修改其余正文，不冒PM验收或accepted。
+### WORKER-PM16-2111 本人实现与随交证据（2026-10-18）
+
+本人 assigned detached 冻结 `c6ecbe38ad2fb0f6baeae83d9958df59e83ea4b9`；真实 thread `01a14e1e-a2f3-7923-a705-bfada119276e`/非空 turn `01a14e1e-a3be-7453-954d-88bb8da39bd2`、Sol/high/never/full、capi HOME/CODEX_HOME/cwd及持久列表已实核，原证据 `.local/vless-copy/startup/receipt.json` 与 native/read/list 回应。实际桌面sidebar不可读，不冒称观察；同服务按assigned cwd过滤持久列表已核本人ID。完整适用正文/provider/固定Reference实读hash及取舍见 `startup/read-evidence.json`、`reference-read.json`、`catalog.json/catalog-mirror.json`。PM-only文档原 `8b9bb1763fcb044a33035930acfe690bfeecfccc` 实取/读/cherry-pick为 `ae0a5107247522abf89d39963c8975a0d718e216`，原成果patch保全、冻结合同未改，handled与status回执见 `startup/document-receipt.json`。
+
+实现 commit `1cf3f87226839eb8f66192e0f8a7a96472a88cd8`：只改 `outboundCopyFields.ts` 和两指定测试；原Copy候选与提交都直接复用成熟 `readVLESSUpstreamObjects`，原lossless首空闲ID/完整仅外层id-tag append不变。原 `OutboundCopyEditor.tsx` 已消费该helper和完整独立编辑/Save提示，无需改。原六Copy、Delete all-VLESS排除及Page/reader/Create/Basic/参数/Go/provider/package-lockfile全部未改。
+
+本人不同 Cedar/Beech/Ash/Yew 四matching源只有Beech rich XHTTP；作者 `.local/vless-copy/author-oracle.py` 与四typed Document/三完整十二字段预期先封 `worker-oracle-v1/`，seal SHA256 `5f17dce93d40729d297e8b6b018bbc259765c37923139355621c1f835c130893`，全部字节未变、预期零修订。首真实集成checkpoint已报PM并继续。run01-04材料布尔读值/Mux Cancel/下载XMUX披露失败保原件/source/seal/DB-key，修材料未倒填预期；run05/06完整原v1通过。PM只给caller schema/provider事实，本人未读PM oracle；另独立作者 `author-caller-variant.py` 先封 `worker-oracle-caller-v2/` 验既有新key/冻结别名/Headers-ALPN-range/source与编辑后副本回读/server-only TLS保全，run07通过；`worker-oracle-caller-v3/` 仅加原行控件同值Submit指令，完整v2 literal字节不改，先封后run08通过，seal `174ca3d87b030f3919a71f5e5c52aa44fcdaac9900008d60ece8c2b6a948ba82`。封存校验与原失败版本路径见 `seals-final-verification.json`、`run-history.json`。
+
+全部可直接运行材料 `.local/vless-copy/materials/{README.md,setup.sh,prepare.go,audit.py,run.py,source-origin.json}` 及 `materials-final-manifest.json` 已交；最终source与实际通过的run08材料逐hash相同。只复用获准#2109 PM轻量source/方法，不取旧input/expected/PASS/DB-key/cache/tree。README给原固定参数命令、新DB/NEW_RUN、caller预备strict key原字节复用、模块内build/退出/资源；兼容temporary_fields与rich冻结字段名且保本人aliases。副本本次代表值取独立sealed copied Document、不改caller source targets；真实Headers/ALPN行/range type/strict bool-int-list-map读值。TLS原13 client控件保原范围，RejectUnknownSNI/ECHServerKeys两server-only无出站控件，仅全typed/lossless保全及原renderer过滤，未增表单。
+
+最终 `run-08/result.json`：四成功全原Copy→原表单独立编辑及源恢复→原Save/full copied Document→同DB-key新PID/profile四ID-tag/六连接/matching-security及rich Sockopt-HE-Mux-XMUX-FinalMask own-null/download实际回读→完整十二字段Compile；原入站Basic明确新ID/Save/第三PID-profile实际路线及全Compile；一次duplicate原Validate false/HTTP500无data/code-request_id可见/local不变，原Basic明确恢复/Save/full routed Compile。三PID `[1206157, 1206263, 1207451]`/三个profile、六成功全十二字段+一次失败；32 pure及启停全库零写，四Save仅目标Document/version/time各+1，46schema/22表44行3BLOB和原身份/非零独立A-B水位历史/内部-HY2/其他Node/Task-revision-applied保全。正常polling无效加密key在dial前失败，sentinel零连接；未推Core/网络/Push/applied。
+
+两指定组件/旧六Copy targeted/full Page/typecheck/正常build全退出0：命令版本原hash见 `checks/commands-final.json`，27入口reciprocal Submit/no-op/两guard/Save失败及原生命周期通过；完整HTTP/controls/trace/screenshots/DB-schema全快照与build/Controller日志在 `run-08/`，原v1完整结果在 `run-06/`。`verification.md` 是完整本人证据入口，`resources.json` 与 `run-08/cleanup.json` 核三进程exit0且PID消失/端口59572释放/zero sentinel。原件、fresh DB/key、材料及可重建runtime留本人local供PM亲跑/保全/树回收；无整树打包或其他受保护资源改动。PM独占独立亲验、唯一PR/review-merge、验收归档及资源，Worker交付不冒PMaccepted。
