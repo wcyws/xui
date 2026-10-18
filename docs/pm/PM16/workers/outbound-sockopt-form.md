@@ -16,13 +16,13 @@ PM实际 Sol/max、never/full，root自有 HOME=/root、CODEX_HOME=/root/.codex 
 
 原完整指派 `/work/xui/.local/supervisor-hysteria-finalmask-20261008/next-product-assignment.md` 为只读来源。完整适用 current：WEB 的 Typed Draft workspace/Production executable；PRODUCT 的产品定义/P0/高级身份/保存应用/中转内部凭据/非目标；ARCHITECTURE 总体框架/单一生成路径/依赖方向；CONFIG_FIELDS 传输分层/C16.1。catalog CSV/MD同文后完整读 C29-F04/F06、C13-F06/F07、C17-F03、C16-F01/F02/F03/F04及PM06四provider任务的有效合同；Draft工作区完整消费行为与本页完整字段语义不可用历史摘要代替。PM已核九段CSV/MD正文同文，结果 `.local/outbound-sockopt-form/catalog-same-text.json`；旧catalog简述不改变provider详细合同中的HE warning及原默认值。
 
-真实链：C29-F04 `texts.outbounds`→C29-F06新表单→原 `editGroup('outbounds',...)`/PATCH→typed `drafts.OutboundConfig.Sockopt`→preview.outboundCarriers→BuildNodeIR→C13-F06/F07保同级Sockopt→C17-F03→C16-F03（F01/F02，F01内F04）→`streamSettings.sockopt`。原 #1926 只有 VLESS/Hysteria2 生成 streamSettings；当前 #2103 对全部 Freedom 经同一 C17-F03→C16-F03 输出仅 sockopt 的 streamSettings，原 helper 和直接调用边不变。其他四协议仍无 Sockopt stream；本页旧 #1926 两协议独立证明保持。
+真实链：C29-F04 `texts.outbounds`→C29-F06新表单→原 `editGroup('outbounds',...)`/PATCH→typed `drafts.OutboundConfig.Sockopt`→preview.outboundCarriers→BuildNodeIR→C13-F06/F07保同级Sockopt→C17-F03→C16-F03（F01/F02，F01内F04）→`streamSettings.sockopt`。原 #1926 只有 VLESS/Hysteria2 生成 streamSettings，#2103 对全部 Freedom 经同一 C17-F03→C16-F03 输出仅 sockopt 的 streamSettings。[当前 #2105](../../PM06/workers/dialing-sockopt.md)将 SOCKS/HTTP/WireGuard 经原 C13-F08-F09-F10→C17-F03 接同一 helper 与同一完整正常表单，三个 stream 仅 sockopt，含旧保存/zero/真实 helper 错误。Blackhole 不拨号仍无 Sockopt stream。原 helper/直接调用边保持；本页 #1926 与 #2103 原独立证明保持各自时点，本题新能力须由 PM06 独立正常生产亲验。
 
 VLESS原RAW+REALITY和系统内部 `service_uuid` 限制保持；合法endpoint/内部凭据是证明的预备输入，不新增用户凭据控件或Relay管理能力。Hysteria2 endpoint/Auth/TLS/FinalMask、所有xmux/mux/协议arm及其他组均不编辑。id/tag/protocol/send_through/dependency_outbound_id与所选协议臂实际transport/security Kind只读，不切协议、不新增/删除/复制/重排出站，不扫描或修复无关协议配置。
 
 ## 全字段、表示与冻结交互
 
-当前同一 selector 选已有 protocol=vless/hysteria2/freedom；唯一目标 `outbounds[index].sockopt`，不写协议 arm 副本或 transport.sockopt。完整复用原纯值 controls，保持原入站两协议 gate；Freedom 只读身份而没有 transport/security Kind。原 #1926 独立生产输入与证明仍限 VLESS/Hysteria2。
+当前同一 selector 合同按 #2105 扩为已有 protocol=vless/hysteria2/freedom/socks/http/wireguard；唯一目标 `outbounds[index].sockopt`，不写协议 arm 副本或 transport.sockopt。完整复用原纯值 controls，保持原入站两协议 gate；Freedom/SOCKS/HTTP/WireGuard 只读身份，没有伪造 transport/security Kind。WG Interface/Workers 中性仅存与 sockopt.interface 分开，HTTP 仍 TCP；完整保存/编译不保证每个平台或 UDP 隧道使用全部 TCP/HE 选项。原 #1926 独立生产输入与证明仍限 VLESS/Hysteria2，#2103 Freedom 与 #2105 三拨号出站证明各取原任务。
 
 | 精确 JSON 字段 | Set 类型 |
 |---|---|

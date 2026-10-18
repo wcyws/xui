@@ -1,5 +1,11 @@
 # PM06 当前 Reference
 
+## SOCKS5 / HTTP / WireGuard 同级 Sockopt #2105
+
+PM06 本题实核只读 Xray-core `5ca6f4b7d4dc20a881d4330e498892697627ec0c`：完整 `infra/conf/transport_sockopt.go` 20/HE4/Build 与 `infra/conf/xray.go` sender stream Build；SOCKS/HTTP client 经 proxyman outbound handler 原 dialer/stream，WireGuard client 外层 UDP 经 `DialSystem(...SocketSettings)`。三协议都使用同级 Sockopt，采用原 helper 与仅 `{sockopt}` 的 stream，保持原协议 settings/身份。Blackhole 原 `proxy/blackhole/blackhole.go` 仅响应/丢弃无拨号，不增加 Sockopt consumer。
+
+实读 3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e` 的 `frontend/src/lib/xray/outbound-form-adapter.ts` raw/form 完整读写与 `frontend/src/pages/xray/outbounds/OutboundFormModal.tsx` open/onOk/Sockopt 分组；采用正常完整字段/同级非 stream shape，不复制 seed/default/normalize/trim/联清、面板 validator 或 Core retry/平台逻辑。WG Interface/Workers 中性仅存与 sockopt.interface 分开；HTTP 仍 TCP。完整控件 typed/wire 保留不保证每项在 UDP 隧道/每个平台生效，原 HE 默认仅输出，原入站 gate 保持。固定来源与完整正常生产证明只取 [#2105 冻结任务](workers/dialing-sockopt.md)。#2103/#1926 原独立证明按版本保留。
+
 ## Freedom 同级 Sockopt
 
 #2103 PM 实读固定只读 Xray-core `5ca6f4b7d4dc20a881d4330e498892697627ec0c` 的 `infra/conf/transport_sockopt.go` 完整 Sockopt/HE/Build 与 `infra/conf/xray.go` 的 OutboundDetourConfig.Build sender/stream 路径；Sockopt 属于出站 sender stream，Freedom 可仅有 sockopt，不须 network/security。复用 XUI 唯一现 RenderSockopt，完整 20 wire 与 HE 0→1/4 只输出，原持久与 helper 不改。字段范围、真实失败和最小正常链见 [本题冻结合同](workers/freedom-sockopt.md)。

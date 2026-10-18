@@ -1,6 +1,12 @@
 # PM16 — Web Application & Operations UI
 
-## 当前 Freedom 同级 Sockopt consumer #2103
+## 当前三拨号出站 Sockopt consumer #2105
+
+唯一 integrating `PM06-2105` 直属稳定 `SUPERVISOR`，按 [完整冻结任务](../PM06/workers/dialing-sockopt.md)给同一原 OutboundSockopt selector/dialog/Submit 接现有 SOCKS5/HTTP/WireGuard，C17-F03 同时消费 C13-F08-F09-F10 已保存的原同级 Sockopt；三协议 streamSettings 仅 sockopt。完整20/HE4/custom六 string/有序XFF、Keep/Use/Unset、精确数值/lossless、editGroup/formsEditKey/no-op 双向失效与两 REALITY guard 沿现控件；原 Save/同 DB-key 新 Controller-browser 全实际控件回读/完整十二字段 Compile 是唯一结果。
+
+PM 已独立封存不同 Cypress/Sycamore/Willow 输入与完整 literal、核原链合法前提，唯一正式 detached Worker负责产品与可运行五源材料；本题实现/PM正常生产亲验与产品收口尚待任务内完成。PM06 单写获准 Web current/catalog 同唯一 [PR #2106](https://github.com/wcyws/xui/pull/2106)，永久 PM16 ownership 不变。Blackhole 不拨号不扩，入站 gate/旧三消费者/身份保持；WG Interface/Workers 中性仅存与 sockopt.interface 分开，HTTP 仍 TCP。无新 API/schema/deps/业务 validator/网络/Core/Push/applied 证明；旧 accepted Role 不恢复。
+
+## 已交 Freedom 同级 Sockopt consumer #2103
 
 integrating `PM06-2103` 直属稳定 `SUPERVISOR`，按 [完整冻结合同 v1](../PM06/workers/freedom-sockopt.md)接原 OutboundSockopt 同一 selector/dialog/Submit 的已有 Freedom，完整 20/HE4/custom 每行六 string/XFF 原纯值控件，沿原 Save/同 DB-key 新 Controller-browser 全实际控件回读/完整十二字段 Compile。C13-F05 已保 carrier，C17-F03 同时接唯一现 RenderSockopt，Freedom streamSettings 仅 sockopt；所有已存 Freedom（含零值/原 helper 真失败）都纳入独立完整 literal。PM06 管唯一 detached Worker并亲验/review-merge，本题必要 Web current/catalog 同一产品 PR，永久 PM16 owner 不变。
 
