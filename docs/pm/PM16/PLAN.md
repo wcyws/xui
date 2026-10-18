@@ -1,6 +1,10 @@
 # PM16 当前 Web 接入计划
 
-## 当前 Freedom final_rules 完整字段表单 #2101
+## 当前 Freedom 同级 Sockopt consumer #2103
+
+本题 integrating PM06 的 [完整合同](../PM06/workers/freedom-sockopt.md)与唯一产品 PR 同步原 OutboundSockopt consumer 和必要现行文档。先冻结并封 PM 不同输入/完整 literal，再派唯一正式 detached Worker，接原 compiler/纯值控件；PM06 独立审 source/diff并亲跑正常 Save/同库新 PID-profile 全控件回读/完整 Compile、HE Unset 与原 helper 真失败/原表单显式恢复。保原 key/no-op/两 guard/独立状态，永久 PM16 ownership 不变；#2101/#2099/#2097 已验链与旧 #1926 证明不重做或恢复，实际完成取新任务/Issue。
+
+## 已交 Freedom final_rules 完整字段表单 #2101
 
 唯一 [合同 v1](workers/outbound-freedom-final-rules-form.md)给原 Direct 对话框增加所选 Freedom 的全部 final_rules typed 成员控件。action string、network/ip 有序 string 列表、port 有序 uint32 端点对象、block_delay 可选 int32 对象；原 selector/Submit、Freedom 常用/fragment/noises、Blackhole 和共享 key/两 guard 保留。PM16-2101 Sol/max 与唯一新正式 Worker Sol/high、never/full，默认足够，无辅助 agent；旧 #2099/#2097 已收口，不恢复旧角色。
 

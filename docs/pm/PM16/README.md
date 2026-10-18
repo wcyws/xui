@@ -1,6 +1,12 @@
 # PM16 — Web Application & Operations UI
 
-## 当前 Freedom final_rules 完整字段表单 #2101
+## 当前 Freedom 同级 Sockopt consumer #2103
+
+integrating `PM06-2103` 直属稳定 `SUPERVISOR`，按 [完整冻结合同 v1](../PM06/workers/freedom-sockopt.md)接原 OutboundSockopt 同一 selector/dialog/Submit 的已有 Freedom，完整 20/HE4/custom 每行六 string/XFF 原纯值控件，沿原 Save/同 DB-key 新 Controller-browser 全实际控件回读/完整十二字段 Compile。C13-F05 已保 carrier，C17-F03 同时接唯一现 RenderSockopt，Freedom streamSettings 仅 sockopt；所有已存 Freedom（含零值/原 helper 真失败）都纳入独立完整 literal。PM06 管唯一 detached Worker并亲验/review-merge，本题必要 Web current/catalog 同一产品 PR，永久 PM16 owner 不变。
+
+原 lossless/presence/Keep-Set-Unset/容器动作/稳定列表、editGroup/formsEditKey/no-op 双向失效与两 REALITY guard 保持；Freedom 无 transport/security Kind，入站仍仅 VLESS/HY2，其他四出站不扩。当前阶段与实际独立结果只取 #2103/新任务；#2101/#2099/#2097 与旧 #1926 独立证据复用且 accepted 角色不恢复。
+
+## 已交 Freedom final_rules 完整字段表单 #2101
 
 唯一新正式 integrating **PM16-2101** 直属稳定 **SUPERVISOR**，[#2101](https://github.com/wcyws/xui/issues/2101)、领域 [#5](https://github.com/wcyws/xui/issues/5)、[派工前周期](https://github.com/wcyws/xui/issues/1403#issuecomment-6243690643)。[完整合同 v1](workers/outbound-freedom-final-rules-form.md)已实现原 Freedom/Blackhole selector/Direct Submit 内所选 Freedom 的有序 final_rules 全部控件：action 原 string、network/ip 有序 string 列表、port 有序 uint32 from/to 对象、block_delay 可选 int32 from/to 对象。Keep/Use/Unset、稳定行 Add/Remove、父动作暂存及原 lossless/key/两 guard 沿现入口；原常用/fragment/noises、Blackhole、身份/其他 arm 保留。实际证明取 [PM 独立验收](workers/outbound-freedom-final-rules-form.md#pm-独立验收与交付)，固定 Reference 取 [REFERENCE_NOTES](REFERENCE_NOTES.md)。
 
