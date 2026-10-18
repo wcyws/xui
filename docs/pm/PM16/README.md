@@ -1,6 +1,14 @@
 # PM16 — Web Application & Operations UI
 
-## 当前普通 VLESS 出站组合切换 #2099
+## 当前 Freedom final_rules 完整字段表单 #2101
+
+唯一新正式 integrating **PM16-2101** 直属稳定 **SUPERVISOR**，[#2101](https://github.com/wcyws/xui/issues/2101)、领域 [#5](https://github.com/wcyws/xui/issues/5)、[派工前周期](https://github.com/wcyws/xui/issues/1403#issuecomment-6243690643)。[完整合同 v1](workers/outbound-freedom-final-rules-form.md)冻结原 Freedom/Blackhole selector/Direct Submit 内所选 Freedom 的有序 final_rules：action 原 string、network/ip 有序 string 列表、port 有序 uint32 from/to 对象、block_delay 可选 int32 from/to 对象。只给现 typed provider 增加完整正常控件，不建通用 routing/GeoIP 管理；原常用/fragment/noises、Blackhole、身份/其他 arm 保留。步骤取 [PLAN](PLAN.md)，固定 Reference 取 [REFERENCE_NOTES](REFERENCE_NOTES.md)。
+
+PM actual capi 自有环境、gpt-6.1-sol/max、never/full、非空 turn/assigned branch 与基线 `641b0f90`/持久列表已核，首次 status 已回 Supervisor；精确元数据在本人 `.local/outbound-freedom-final-rules/pm/startup-verification.json`。派工前不同 Birch/Fir 合法 input、baseline/edited/empty 三份完整十二字段 literal 已封存；唯一新正式 WORKER-PM16-2101 按含本合同的公开 commit 新 detached 树启动，actual 启动/取版回执与创建结果落 #2101/本题 PATH_MAP，不拿计划冒报 Active。PM 独占指导/返修/独立亲审 spec-diff-provider 与随交材料、新 DB/key 正常 embedded SPA 亲跑、产品 review/merge、必要 current/catalog 同 PR 与 Worker/必要资源收口；完整目标才 delivered，checkpoint 非审批，无真实 gating 继续。
+
+Keep/Set/Unset 与容器 Keep/Use/Unset、稳定行增删、父 Keep/Unset 暂存编辑不生效、Cancel/no-op 与未改 lossless/presence/token 沿现控件。原 Submit/Save/同 DB-key 新 Controller-browser 全控件回读/完整 Compile；空列表持久 omitempty、Action/range 零值与 renderer range 串分开，Compile 不推 Core 接受或网络效果。默认 Worker Sol/high、never/full，无辅助 agent、默认 action/联清 delay/新后端-schema-依赖-校验器/业务删除或旧矩阵。#2099/#2097 已 accepted 且资源归档收口，旧角色不恢复；Profile/Relay/Copy 等非紧密能力仍原 owner，PM 原树留 Supervisor。
+
+## 已交普通 VLESS 出站组合切换 #2099
 
 新正式 integrating **PM16-2099** 直属稳定 **SUPERVISOR**，任务 [#2099](https://github.com/wcyws/xui/issues/2099)、tracking [#5](https://github.com/wcyws/xui/issues/5)，[上级周期](https://github.com/wcyws/xui/issues/1403#issuecomment-6242489250)。原 Outbound Basic 已有普通 VLESS 的 transport/security 明确两轴选择，与原 tag/send_through 同 Submit；现 matching 表单补齐→原 Save→同 DB/key 新 Controller/browser 实际控件回读→完整十二字段 Compile。完整来源、最终选择比较/单arm、未改保真、原失效/两guard、下载真实失败与显式恢复、精确 allowlist/随交材料/独立证明在 [合同 v1](workers/outbound-combination-form.md)；安排见 [PLAN](PLAN.md)。
 
@@ -236,7 +244,7 @@ integrating `PM16-1911`，永久领域owner `PM16` 直属稳定 `SUPERVISOR`，�
 
 integrating `PM16-1905` 直属稳定 SUPERVISOR，任务 [#1905](https://github.com/wcyws/xui/issues/1905)，tracking [#5](https://github.com/wcyws/xui/issues/5)。用户明确选 current local 已有 Freedom/Blackhole，编辑 Freedom 常用四成员及完整 fragment/noises typed 成员、Blackhole 显式 response.type none/http，沿原 Submit/local → Save → 同 DB/key 新进程新浏览器页面实际全控件回读 → Compile。完整行为、精确路径和随交可运行材料见 [唯一任务](workers/outbound-direct-form.md)，步骤取 [PLAN](PLAN.md)，固定源码取舍取 [Reference](REFERENCE_NOTES.md)。
 
-现 typed provider/原保存编译消费完整，沿 Keep/Set/Unset、对象 Keep/Use/Unset、稳定列表和 lossless/全表单含 no-op 双向失效；final_rules 保原 JSON 能力，不由本表单写。PM 单写必要 current/catalog，与产品同唯一 PR，独占唯一 detached 正式 Worker 的指导/返修/独立亲验/accept/自然 final/archive/完整资源与 Git 收口；完整目标才 delivered，PM 原树留 Supervisor保全回收。旧 #1903/入站/SSH/VM 成果按原范围复用，accepted 会话不恢复。其他协议/stream/Profile、创建删除复制、backend/validator/renderer 与网络效果保持后继边界，Freedom Compile 不代表官方 Core 接受。
+现 typed provider/原保存编译消费完整，沿 Keep/Set/Unset、对象 Keep/Use/Unset、稳定列表和 lossless/全表单含 no-op 双向失效；final_rules 的完整正常控件接续取 [#2101](workers/outbound-freedom-final-rules-form.md)，原 #1905 对它的保全证明保持。PM 单写必要 current/catalog，与产品同唯一 PR，独占唯一 detached 正式 Worker 的指导/返修/独立亲验/accept/自然 final/archive/完整资源与 Git 收口；完整目标才 delivered，PM 原树留 Supervisor保全回收。旧 #1903/入站/SSH/VM 成果按原范围复用，accepted 会话不恢复。其他协议/stream/Profile、创建删除复制、backend/validator/renderer 与网络效果保持后继边界，Freedom Compile 不代表官方 Core 接受。
 
 唯一正式 `WORKER-PM16-1905` 的Sol/xhigh、never/full和真实持久首turn已核，[首核回执](https://github.com/wcyws/xui/issues/1905#issuecomment-6038615555)保留配置选择与派工依据；产品七路径及完整运行材料已交回。PM独立完整diff/真实链/材料与正常embedded SPA/14 migrations/新SQLite亲验全部Freedom字段原Save、同DB/key新进程新浏览器22实际控件回读/Compile、Blackhole none/http和一次原失败显式纠正通过。Cancel/no-op/Submit/回读/Compile全表零写、Save仅目标Draft，原字段/身份BindingA-B/账本历史保持；normalpolling/预备输入/key/sentinel限制明示，详见[独立验收](workers/outbound-direct-form.md#pm-独立验收与交付)。精确唯一PR、accept/自然final/archive/Git与全部资源终态落原Issue终包。
 

@@ -1,5 +1,13 @@
 # PM16 表单 Reference
 
+## Freedom final_rules 完整字段表单 #2101
+
+PM 实核共享只读 Xray-core `5ca6f4b7d4dc20a881d4330e498892697627ec0c` 和 3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e`。实际读 Core `infra/conf/freedom.go` 的 FreedomFinalRuleConfig、Freedom Build finalRules 循环与完整 Rule.Build；面板 `frontend/src/pages/xray/outbounds/protocols/freedom.tsx` 有序 finalRules 行、`frontend/src/lib/xray/outbound-form-adapter.ts` Freedom 读取/输出。实读源版本/hash 落本人 `.local/outbound-freedom-final-rules/pm/read-evidence.json`，Worker 另核本人所读版本。
+
+采用局限于已有 Freedom 的有序规则行和完整成员；XUI 原 action string、network/ip string 数组、port uint32 from/to 列表与 block_delay int32 pointer 先于 Reference 的 wire 表示，沿原 Keep/Set/Unset 与容器 Keep/Use/Unset、lossless/稳定行。拒绝面板 Add 默认 allow、reader 默认为 block、legacy ipsBlocked 回填、network 数组 join 字符串、IP split/trim/过滤、只在 block 显示并输出 delay，以及通用 routing/GeoIP 管理。无新 API/schema/renderer/Core 业务 validator、自动默认或联清。
+
+固定 Core Rule.Build 对 action 做大小写无关 allow/block 匹配，network/IP/port 解释归它；XUI BuildFreedomOutboundIR/renderFreedomSettings 不做同一业务校验，未知 action 的 Compile 成功不推 Core 接受，不造其原 Compile 必败。原 renderer 保 action/有序 network/IP、port 范围逗号串及 blockDelay 范围串；typed 空列表 omitempty、无 omitempty 的 Action/端点零值与 local 未改 token/presence 分开。完整行为和最小不同输入生产证明取 [#2101 合同](workers/outbound-freedom-final-rules-form.md)，旧 #1905 原证明保持，不重验旧矩阵。
+
 ## 普通 VLESS 出站组合切换 #2099
 
 PM16-2099 本人实核固定 Xray-core `5ca6f4b7d4dc20a881d4330e498892697627ec0c` 与 3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e`。实际读 Core `infra/conf/transport_internet.go` 完整 TransportProtocol.Build/StreamConfig.Build：raw/tcp→tcp、xhttp→splithttp，WS/gRPC仍支持；REALITY只允许tcp/splithttp/grpc。读 3x-ui `frontend/src/pages/xray/outbounds/OutboundFormModal.tsx` 安全/网络选择、matching表单与 `outbound-form-helpers.ts` 的 newStreamSlice/applyNetworkChange：采用分层明确选择和未改安全组保留，不采用默认none/chrome、运行参数seed、fallback安全降级或整stream重建。
@@ -187,7 +195,7 @@ PM实读固定Xray-core `5ca6f4b7d4dc20a881d4330e498892697627ec0c` 的 `infra/co
 
 PM实核共享只读Xray-core `5ca6f4b7d4dc20a881d4330e498892697627ec0c` 与3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e`。实读Core `infra/conf/blackhole.go`全文、`freedom.go`前210行字段/Build及Noise的delay/applyTo；面板outbound freedom/blackhole schemas与两个协议表单的常用、fragment/noises和显式response布局。六文件工作字节同固定commit，size/SHA256取本题 `.local/outbound-direct-form/reference-read.json`，共享Reference保持只读，Worker自行实读适用源码。
 
-采用常用四成员、fragment/noises折叠分组、稳定noise行与显式response选择。XUI精确snake_case Draft键/typed endpoint对象优先，Keep/Set/Unset与对象/列表Keep/Use/Unset沿现控件；拒绝面板的默认seed/开关清值、range-string别名、custom/customResponseData、targetStrategy/noise/ipsBlocked及通用路由扩张。final_rules保原JSON能力，本表单不写；字符串不trim或规范化，数值只检查表示和Go int32/uint32范围。
+采用常用四成员、fragment/noises折叠分组、稳定noise行与显式response选择。XUI精确snake_case Draft键/typed endpoint对象优先，Keep/Set/Unset与对象/列表Keep/Use/Unset沿现控件；拒绝面板的默认seed/开关清值、range-string别名、custom/customResponseData、targetStrategy/noise/ipsBlocked及通用路由扩张。final_rules 的正常完整控件接续取上方 #2101，原 #1905 不写它的验收事实保留；字符串不trim或规范化，数值只检查表示和Go int32/uint32范围。
 
 原XUI Blackhole builder显式只接受none/http，缺失/空/未知保真实失败，不采用Core absent response零配置fallback。Freedom原builder不复制Core完整业务校验，Compile只证明typed保存/renderer消费，不声称Core运行接受或网络效果。local词法presence/token保真与原typed持久omitempty/零值/unknown剔除和range-string输出分开；完整合同及最小真实同库重开证明见 [任务](workers/outbound-direct-form.md)。不复制Reference业务代码，无新依赖。
 
