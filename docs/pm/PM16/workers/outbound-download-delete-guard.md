@@ -86,4 +86,38 @@ Worker完成实现、本人不同新场景和全部约定source/原件后提交�
 
 ## Worker 本人证据与交付
 
-由唯一正式Worker填写本人实际启动/取版/阅读、Reference、固定commits/实现、独立封存/运行命令与结果、source/hash/失败/限制/交清资源；不改合同正文或PM证据。
+唯一正式 `WORKER-PM16-2113`（parent `PM16-2113`）在 assigned detached 树 `/work/xui/.worktrees/worker-pm16-download-delete-guard-2113` 从冻结 `f07f342660eff58921613f3c6e54f3de0dd5b0b4` 执行。真实持久 thread `01a14ed6-4e1a-70b1-b900-8abd6d72c3ea`、首 turn `01a14ed6-4f23-76f1-ba8a-c5f29a8d8715`，启动原件核 `gpt-6.1-sol/high`、`never/danger-full-access`、capi `HOME=/home/capi`/`CODEX_HOME=/home/capi/.codex`、cwd/HEAD、按 cwd 过滤的持久列表；未创建辅助 agent/新 Role/branch/PR，未 push。启动 RPC/环境/取版/hash/理解回执在本人 ignored `.local/download-delete-guard/startup/`，原 assignment SHA256核为本合同指定 `b13d0cd80d24fadb0569e3be103b12e66e70b0d2d4a66fdfa1cf88c1b7c5166e`，仅作题源。
+
+按唯一启动链读 README、完整 USER_REQUIREMENTS、适用完整 DELIVERY/通信章节及本合同；补读本合同所列原删除/下载/消费、实际 caller/provider/编译与固定 Reference 适用函数，版本见 `startup/read-versions.json`、`references.json`、`reference-decisions.md`。C29-F04/F06八字段 CSV/MD核同文，原件 `startup/catalog-mirror-check.json`；本文以外 current/catalog由PM单写。3x-ui固定 `2730e4d071ae7d05225d44930463fccfa89b630e` 与 Core固定 `5ca6f4b7d4dc20a881d4330e498892697627ec0c` 的五来源文件完整 hash在 `references.json`。采用精确 tag/显示影响/独立确认/local-Save分离；拒绝 tag级联cleanup及JSON克隆。Core parent penetrate在内存整体覆盖下层Sockopt，不成为保存 typed引用豁免；本证明不声称 Core配置/网络/Push验收。
+
+实现和两定向测试提交 `c9b1bd02`：`outboundDeleteFields.ts` 仅在原存活 row循环补八行，沿原 object/dialer/string guard检查 `outbounds[current-index].vless.download_settings.sockopt.dialerProxy`，与原四引用聚合，精确比较原tag；selected整行仍跳过，不按protocol/parent transport/penetrate过滤，不递归opaque/另一个download。原Delete组件足够呈现，字节未改。没有改Page产品、下载/helper/Go/provider/schema/deps，也没有删除业务流程。测试新增必要对象/string/absence/null/empty、ID≠tag/不trim、current-index、inactive carrier/opaque/own-row边界，以及Page实际原下载控件显式编辑后重新选择/独立确认单删的零HTTP链。原六候选/全部VLESS排除、原四引用、四Copy/六Copy及失效链保持。
+
+本人独立 author `author-worker-oracle-v4.py` 与 Willow/Elm/Maple/Poplar/Larch输入，三份完整 typed Document和两份十二字段 Compile literal于运行前封存 `worker-oracle-v4/{input.json,expected-*-document.json,expected-*-response.json,seal.json}`。与PM输入不同；未读PM oracle/expected/actual。普通XHTTP下载引用Maple，明确改Elm；parent penetrate及原独立socket/xmux、普通外部account/level、内部service_uuid/REALITY、HY2/TLS、GlobalClient/Binding、显式route、非零独立A/B/历史均参与完整比较。预期由当前typed tags/renderer/default/排序/maps/trace/provider直接写 literal，runner不产生预期。
+
+保留预期修订原件：v1准备暴露本人入站漏写 `protocol_config.decryption`，v2按实际provider补 `none` 并保持 typed `flow` 的omitempty；第二次运行纠正材料历史表名为当前 `node_traffic_history`。v2生产baseline对比暴露本人literal多写旧 `log` 默认，v3按当前 `assembleNodeConfig` 去掉；再完整核 `CompilePolicyStats`，v4补其明确 `statsUserOnline:true`。v3仅封存未运行。作者/各版seal、三个失败run/DB-key、修订理由全部保留，未用actual填值；失败材料源也逐run保留。第二次失败env移入其原run的 `failed-env/` 有bytes/hash移动记录，未覆盖原件。
+
+验证命令及日志在本人 `.local/download-delete-guard/tests/`：`npm --prefix web ci`、`node web/tests/OutboundDeleteEditor.component.test.mjs`、`XUI_OUTBOUND_DELETE_ONLY=1 node web/tests/XrayPage.component.test.mjs`、`npm --prefix web run typecheck` 均成功。正常生产命令：
+
+```sh
+material="$PWD/.local/download-delete-guard/materials"
+bash "$material/setup.sh"
+PLAYWRIGHT_BROWSERS_PATH="$material/browsers" "$material/venv/bin/python" "$material/run.py" \
+  --repo "$PWD" --input "$PWD/.local/download-delete-guard/worker-oracle-v4/input.json" \
+  --oracle-dir "$PWD/.local/download-delete-guard/worker-oracle-v4" \
+  --run "$PWD/.local/download-delete-guard/worker-run-04" --go /usr/local/go/bin/go
+```
+
+`worker-run-04`成功：正常 `web/build-production.sh`（无业务runtime绕行）→实际HTTP/embedded SPA Delete被精确 `outbounds[1].vless.download_settings.sockopt.dialerProxy` 阻止/Cancel→原Independent download/Download Sockopt Use/Set改Elm tag/原Submit→原Delete空选择/选Maple/独立最终确认单删→未Save Compile仍完整baseline→原Save仅outbounds→同新DB/key、新Controller PID和fresh browser/profile实际读回下载dialer及保留Freedom原控件、Delete候选无Maple/全部VLESS排除→完整deleted Compile。三次完整Compile严格key/type/value/list-order/整数核十二字段；`config/json`均核完整literal，saved完整Document及完整幸存outbounds/原三文本保持。七pure阶段、两次startup/shutdown，全SQLite动态发现46 schema对象/22表/44行/3个BLOB，全部列行比较；唯一Save仅目标 `node_drafts.document/draft_version/updated_at` 且version+1，其它Node/身份/Binding/历史/Task/revision/applied保持。PID `1276296`、`1276415` 均正常exit0，端口61907释放，短TMPDIR `/tmp/xui2113-zbrig5z3`已清理。polling仍正常启用，invalid-key隔离sentinel零连接仅为本人fixture事实。
+
+六份可参数化ignored材料 `materials/{README.md,setup.sh,prepare.go,audit.py,run.py,source-origin.json}` 已固定，调用接口/别名薄映射和环境前提见完整README。approved #2111仅prepare/snapshot/build-lifecycle方法、#1999仅stable literal方法，原source/hash见 `source-origin.json` 与补充 `delivery-manifest.json`，未取旧seal/DB/key/input/expected/PASS/cache或重跑旧矩阵。PM字段名指令 `pm2113-caller-interface-v1` 与短SingletonSocket平台提醒 `pm2113-material-review-note-1` 已明确handled；runner仅使用本地短TMPDIR并向Chromium传入环境，persistent profiles/trace仍保caller run原件，退出清理。成功run保存完整 HTTP/control/screenshot/trace/SQLite/commands/source/material manifests及六份执行source。六材料SHA256：
+
+| 文件 | SHA256 |
+|---|---|
+| README.md | `14c7c55b730dc40d80be71985e09e83ac6eaa837abc619e9405b6fd51b8489be` |
+| setup.sh | `1dd54bc9e5876ecfdec71b969ae8c028dcdbd05394258313d6e3161ceacfb150` |
+| prepare.go | `ae7c5474395eaecb342ed15d4739c631820af1ed109114f748ef99fecdd7a1a6` |
+| audit.py | `397ce6588f79e8a48b84362b0c2d5f3e3f3a4aae3e86aad1e8724c7ea1ff834d` |
+| run.py | `96b5fd28f2fa4851e54eb36cc461dae8a2d76441bda92891fab3ca644bd97305` |
+| source-origin.json | `0296e0868762276f554195233f2fdfede91505ba1aa0f84fde4adb1c675d4204` |
+
+成功run全部tracked source bytes与实现提交核相同；本证据仅随后追加本文末节，不引起产品重跑。正常binary在 `worker-run-04/normal-controller`，SHA256 `cebf8881acadd531ef5c2be779a69773bbd6d4a0bcaec35bdfe4136086986b55`；原DB/key仅本地受限保全，文档/Git不公开key值。首次集成checkpoint已向PM report并继续完成，无审批。Worker交付后自然final；材料及startup/author/seals/失败/成功run/DB-key/binary保留在本人树，PM负责独立caller亲验、exact-head整合/accept/归档和必要原件保全后树回收；未accepted材料遗漏由原Worker补。不修改c002/PM17/paused Role/历史保全资源。
