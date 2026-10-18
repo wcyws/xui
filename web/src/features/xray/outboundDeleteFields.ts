@@ -1,8 +1,15 @@
 import { parse, stringify } from 'lossless-json';
 import { ordinaryOutboundProtocols } from './outboundCreateFields';
 import { isObject, readProxyOutbounds, type ProxyOutbound } from './outboundProxyFields';
+import { readVLESSUpstreamObjects } from './outboundVLESSUpstreamFields';
 
-export const isDeleteProtocol = (row: ProxyOutbound) => ordinaryOutboundProtocols.some(({ value }) => value === row.protocol);
+export const isDeleteProtocol = (row: ProxyOutbound) => {
+  if (row.protocol === 'vless') {
+    try { readVLESSUpstreamObjects(row); return true; }
+    catch { return false; }
+  }
+  return ordinaryOutboundProtocols.some(({ value }) => value === row.protocol);
+};
 
 export function readDeleteInputs(inboundsText: string, outboundsText: string) {
   const inbounds = parse(inboundsText);
