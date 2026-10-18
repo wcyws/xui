@@ -4,9 +4,9 @@
 
 唯一 [合同 v1](workers/outbound-freedom-final-rules-form.md)给原 Direct 对话框增加所选 Freedom 的全部 final_rules typed 成员控件。action string、network/ip 有序 string 列表、port 有序 uint32 端点对象、block_delay 可选 int32 对象；原 selector/Submit、Freedom 常用/fragment/noises、Blackhole 和共享 key/两 guard 保留。PM16-2101 Sol/max 与唯一新正式 Worker Sol/high、never/full，默认足够，无辅助 agent；旧 #2099/#2097 已收口，不恢复旧角色。
 
-PM 已完整实读适用 spec/provider/固定 Reference 并在派工前封存不同 Birch/Fir input 与 baseline/edited/empty 完整十二字段 literal。合同/current 公开 checkpoint 后派新 detached Worker；Worker 交正常 build、真实准备、浏览器实际控件/同 DB-key 新 PID-profile/完整 Compile 与全表快照必要 sources。PM 审 source/断言与最终 diff，再用预封新 input/new DB-key 亲跑：两规则全成员、编辑后项/Add 空行/Remove 前项保序，原 Submit/unsaved Compile=baseline/Save，换新 Controller-browser 所有实际控件回读/edited literal，明确 Use 空列表/Save/typed omitempty/empty literal。组件/现 Page Save 失败保输入和必要 key/guard、typecheck/正常 build 足够，不扩旧全字段/Core/VM/Push 或 SQL/网络故障矩阵。
+PM 已完整实读适用 spec/provider/固定 Reference，亲审最终实现、Worker 五源和输入/断言，以派前不同 Birch/Fir input、baseline/edited/empty 完整十二字段 literal、新 DB/key 正常 embedded SPA 独立亲跑通过：两规则全成员、编辑后项/Add 空行/Remove 前项保序，原 Submit/unsaved Compile=baseline/Save，三个新 Controller PID/profile 全部实际控件回读/edited literal，明确 Use 空列表 local `[]`/Save/typed omitempty/empty literal。七次完整 Compile、两 Save 与整个 Document/46 schema/22表/42行/3 BLOB 均核对；纯操作零写，两 Save 仅目标三列各 +1。Direct 组件、现 Page 本题最小 Submit/key/两 guard/Save 失败保输入、typecheck/正常 build 通过，原旧矩阵按未变版本复用。实际原件与限制取 [PM 独立验收](workers/outbound-freedom-final-rules-form.md#pm-独立验收与交付)。
 
-同一产品 PR 整理必要 PM16 current/Direct 与 workspace consumer、STATUS-ARCHITECTURE 本题事实和 C29-F04/F06 八字段源镜像；仅替换本题旧仅 JSON 句，旧 #1905 证据、其他能力/calls/owner/edges 不变。PM 独立 review/merge、原 #2101/#5 同步、Worker close/自然终态/精确 archive 或已交清机械 pending、全部必要原件保全后完整 delivered；PM assigned 树/唯一本地 branch 留 Supervisor。空列表/零端点/Action 空值的 typed 保存与 local/renderer/Core 含义分别记录；没有本题债或新业务取舍。
+产品与必要 PM16 current/Direct/workspace consumer、STATUS-ARCHITECTURE 本题事实和 C29-F04/F06 八字段源镜像同 [PR2102](https://github.com/wcyws/xui/pull/2102)；旧 #1905 证据、其他能力/calls/owner/edges 不变。PM 负责独立 review/merge、原 #2101/#5 同步、Worker close/自然终态/精确 archive 与必要原件保全回收；精确终态取原 Issue/消息箱及唯一 PATH_MAP，不复制阶段流水。完整目标才 delivered，PM assigned 树/唯一本地 branch 留 Supervisor。空列表/零端点/Action 空值的 typed 保存与 local/renderer/Core 含义分别记录，没有本题债或新业务取舍。
 
 ## 已交普通 VLESS 出站组合切换 #2099
 
