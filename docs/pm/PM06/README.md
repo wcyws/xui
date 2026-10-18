@@ -4,7 +4,7 @@
 
 唯一新正式 integrating `PM06-2103` 直属稳定 `SUPERVISOR`，目标 [#2103](https://github.com/wcyws/xui/issues/2103)、tracking [#298](https://github.com/wcyws/xui/issues/298)、Web [#5](https://github.com/wcyws/xui/issues/5)。已有 typed/C13-F05 保 sibling Sockopt，本题同时接通 C17-F03 原 RenderSockopt 与原完整 OutboundSockopt 表单，Freedom streamSettings 只含 sockopt，沿原 Submit/Save/同 DB-key 新 Controller-browser 全控件回读/完整 Compile；完整字段、presence、失败恢复、路径、Reference 与最小可运行随交材料取 [冻结合同 v1](workers/freedom-sockopt.md)。不扩入站 gate、其他四协议或 transport/security/finalmask，不声明 Core/网络/VM/SSH/Push/applied。
 
-assigned `/work/xui/.worktrees/pm06-freedom-sockopt`、唯一 branch `codex/pm06-freedom-sockopt`、产品基线 `1d01cabd1591e2894ee368e1ae833118c1911618`；PM startup 真实回执及派前不同 Juniper/Hazel 输入/完整十二字段 literal 封存在自身 `.local/freedom-sockopt/`。唯一新正式 detached Worker 从冻结提交创建，PM 独占指导/返修/独立终验/review-merge，必要获准 current/catalog 同一产品 PR、永久 owner/calls/edges 保持。checkpoint 报直属链后继续；完整目标、Worker 验收和必要资源交清才 delivered。#2101/#2099/#2097 已验角色不恢复，旧证据只读按版本复用。
+PM 已以派前不同 Juniper/Hazel 输入/完整十二字段 literal 和 Worker 随交入口，独立正常 production 新 DB/key 亲验两目标全部20/HE4/custom6/XFF控件 Submit/Save、同库新 PID/profile全回读与七次完整 Compile 全等；精确大uint64、HE零值默认仅输出/明确Unset、原 helper真失败无data及同表单显式恢复通过。四次Save仅目标三列各+1，46 schema/22表/42行/3 BLOB与独立身份/A-B/历史保持，相关Go/Web/key-no-op/两guard/TS/normalbuild通过。必要 current/catalog 与产品同 [PR #2104](https://github.com/wcyws/xui/pull/2104)，永久owner/calls/edges不变；完整证据见 [PM独立验收](workers/freedom-sockopt.md#pm-独立验收与产品收口)，精确Git/Worker/资源终态取原Issue/消息箱及PATH_MAP。PM assigned树与本地分支留Supervisor，#2101/#2099/#2097旧已验角色不恢复。
 
 ## 已交共享 QUIC UDP-hop wire 与固定 Core 解析 #2097
 

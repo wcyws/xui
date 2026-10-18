@@ -120,4 +120,10 @@ PM 亲审 spec/provider-consumer/完整 diff/随交 source/断言，自己 fresh
 
 ## PM 独立验收与产品收口
 
-尚未执行；由 PM 单写实际结果与精确证据入口。
+PM 已亲审适用 spec、typed/provider-consumer、最终产品 diff、五份随交源码/provenance与输入/断言；使用派 Worker 前封存的不同 Juniper/Hazel 输入和完整十二字段 literal，亲跑 Worker 同一入口的 fresh DB/key 正常 production embedded SPA。实际受验产品代码为 `67b214f629dfde9cd683e268df2d8b2883301c3f`，随后只整理证据/current；唯一产品 [PR #2104](https://github.com/wcyws/xui/pull/2104)。完整材料入口与原路径映射为 `/work/xui/.local/freedom-sockopt/2103/PATH_MAP.md`；精确 merge、Worker 验收/归档与资源交清事实取 #2103/消息箱，不预写终态。
+
+独立 `.local/freedom-sockopt/pm/run01/` 通过：两个 Freedom 的全部 20 字段、HE 四成员、两 custom 六 string 与有序 XFF 沿原实际控件 Submit，未 Save Compile 仍旧值；原 Save 后同 DB/key 两个新 Controller PID `1026979`/`1027106`、新 browser profile 回读全部目标控件。`tryDelayMs=9007199254741217` 精确保留，TFO number `-17.25` 与 false/null、zero 的 null 集合、HE saved0 和输出默认1/4分开核对。HE 明确 Unset 保存为 null；非法 domainStrategy 原表单 Save 成功、真实 HTTP500/INTERNAL_ERROR/request_id 无 data，原同非法 DB 的 CompileFrozen 私有 code/path/validation_code/cause 与零 FrozenCompilation 纯读补证；同表单明确合法值 Submit/Save 恢复。七次成功完整 HTTP 十二字段与派前 literal 全等，`config`/`json` 完整语义一致；基线新输出只增加两项 Freedom sockopt，其他六协议、Freedom settings/final_rules/mux/身份/maps/trace保持。
+
+PM 另以独立审计源码逐件核原 HTTP、完整 typed Document、全 SQLite 快照、实际控件与来源 hash，结果在 `.local/freedom-sockopt/pm/independent-acceptance.json`。四次 Save 仅目标 node_drafts.document/draft_version/updated_at，各 +1；17 个纯操作及两次正常停止/重开零业务写，46 schema对象、22表、42行、3 BLOB及完整身份/Binding、独立非零 A-B/ledger/watermark/history/revision/applied保持。两 Controller exit0、端口释放、polling隔离 sentinel零连接。准备与隔离不作 Node健康/OS socket/HE竞速/Core/网络/Push/applied证明。
+
+本人定向 compiler/advanced Go、出/入站 Sockopt、出站 XHTTP下载、原 Page shared key/no-op双向失效/两REALITY guard/Save失败保local、typecheck及正常 production build通过，原日志在 `.local/freedom-sockopt/pm/review01/` 与 run01。catalog源镜像四ID完整相关语义一致，改动只在授权字段，旧 #1926 独立实证、永久 owner/calls/edges和其他行保持。Worker最后随交原件、独立 Elm/Rowan输入/literal、失败run01/02与成功run03、启动/取版回执和轻量源码均保全；DB/key只留受限本地。

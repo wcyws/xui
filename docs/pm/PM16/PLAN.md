@@ -2,7 +2,7 @@
 
 ## 当前 Freedom 同级 Sockopt consumer #2103
 
-本题 integrating PM06 的 [完整合同](../PM06/workers/freedom-sockopt.md)与唯一产品 PR 同步原 OutboundSockopt consumer 和必要现行文档。先冻结并封 PM 不同输入/完整 literal，再派唯一正式 detached Worker，接原 compiler/纯值控件；PM06 独立审 source/diff并亲跑正常 Save/同库新 PID-profile 全控件回读/完整 Compile、HE Unset 与原 helper 真失败/原表单显式恢复。保原 key/no-op/两 guard/独立状态，永久 PM16 ownership 不变；#2101/#2099/#2097 已验链与旧 #1926 证明不重做或恢复，实际完成取新任务/Issue。
+本题 integrating PM06 已接原OutboundSockopt consumer和原compiler，亲审最终diff/随交source，以派前不同Juniper/Hazel完整literal亲跑正常新DB-key全部20/HE4/custom6/XFF控件Submit/原Save/同库新PID-profile全回读、七次完整十二字段Compile全等；HE Unset/输出默认、精确大uint64、原helper真HTTP失败及原表单显式恢复通过。四Save仅目标三列+1、完整46 schema/22表/42行/3 BLOB与原key/no-op/两guard/独立状态保持。必要current/catalog同 [PR #2104](https://github.com/wcyws/xui/pull/2104)，完整行为/原件/限制见 [独立验收](../PM06/workers/freedom-sockopt.md#pm-独立验收与产品收口)，永久PM16 ownership不变；#2101/#2099/#2097和旧#1926证明不重做，精确产品/Role/资源终态取原Issue/消息箱。
 
 ## 已交 Freedom final_rules 完整字段表单 #2101
 

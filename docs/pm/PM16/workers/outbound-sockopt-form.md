@@ -1,7 +1,7 @@
 # 原完整出站 Sockopt / Happy Eyeballs 表单 — #1926 / 当前 Freedom #2103
 
 
-当前 [#2103](../../PM06/workers/freedom-sockopt.md)由 integrating PM06 在本原 selector/dialog/Submit 加已有 Freedom，沿同级原完整纯值 controls/Save/重开/完整 Compile；Freedom streamSettings 仅 sockopt，旧保存与零值及原 helper 失败也实际消费。该新任务是当前 Freedom 行为/路径/独立证明入口；以下 #1926 Role/环境/allowlist/材料和已验两目标结果保留原时点，不作为新派工规则。入站 gate 与其他四出站不扩、原身份/key/两 guard/其他 arm 保持。
+当前 [#2103](../../PM06/workers/freedom-sockopt.md)由 integrating PM06 在本原 selector/dialog/Submit 加已有 Freedom，沿同级原完整纯值 controls/Save/重开/完整 Compile；Freedom streamSettings 仅 sockopt，旧保存与零值及原 helper 失败也实际消费。PM06 已用派前不同完整literal亲跑正常Save/同库新PID-profile全控件回读/七次完整Compile、HE Unset及原HTTP失败显式恢复通过；该新任务是当前Freedom行为/路径/独立证明入口；以下 #1926 Role/环境/allowlist/材料和已验两目标结果保留原时点，不作为新派工规则。入站 gate 与其他四出站不扩、原身份/key/两 guard/其他 arm 保持。
 ## 目标、版本与执行者
 
 合同 v1，源基线 `434a11145ecd7c5bc4ebfd534e3fa49f1eb0c1db`。Owner/integrating `PM16-1926` 直属稳定 `SUPERVISOR`；唯一正式 `WORKER-PM16-1926` 直属 `PM16-1926`，任务 [#1926](https://github.com/wcyws/xui/issues/1926)、tracking [#5](https://github.com/wcyws/xui/issues/5)。唯一产品 branch `codex/pm16-outbound-sockopt-form-1926`；PM assigned `/work/xui/.worktrees/pm16-outbound-sockopt-form-1926`，Worker 从本合同冻结提交分配 `/work/xui/.worktrees/worker-pm16-outbound-sockopt-form-1926` 的 detached checkout，返回提交，不另开分支/PR。
