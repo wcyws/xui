@@ -84,6 +84,22 @@ Worker实现、不同独立正常场景和约定全source/原件完成，提交�
 
 派前本人真实thread `01a14f1f-db0e-73c3-8ca9-d6f1481163b5`、turn `01a14f1f-dbd6-7ba1-8f88-98f8584a2c18`、Sol/max、never/full、自有capi环境/assigned cwd/branch/baseline/持久列表和读版理解已落 `.local/vless-delete/startup/` 并status；本合同发布前补齐适用来源/固定Reference/原生产链，与独立作者/原seal并列。实施审查、亲跑和exact-head收口只按实际结果补此节，不预写未来通过。
 
+### 本人独立审查和首次正常 production 亲跑（2026-10-18）
+
+PM本人已完整审实际适用spec/provider/固定Reference、Worker最终一个helper资格及两定向测试、六份可参数化source、不同作者/input/八Document/两full12及每项断言。产品只有 `outboundDeleteFields.ts` import/调用原 `readVLESSUpstreamObjects`；原六return、完整 `readDeleteInputs/checkOutboundDeletion/remove` 和 DeleteEditor/Page产品原bytes保持。用原helper实际复现四reader接受而Delete不接受的派前事实，不能把旧allVLESS排除当新合同；现在直接原reader接受边界，无第二validator/Compile gate。内部/双来源/非string service_uuid和坏matching继续排除；正常普通upstream id absent/null/空的可恢复值不限制单删。所有存活typed ID/tag含#2113下载一层引用、所选自身跳过/必要容器-string guard、完整当前index位置、非递归opaque、独立确认与lossless单index均沿原实现。
+
+本人两定向组件日志 `.local/vless-delete/review/{pm-component-delete.log,pm-component-page-delete.log}` 核原六与普通四/none-TLS-Reality、144个成熟reader空来源和可恢复id组合、内部非string/双源/坏matching、全部typed引用/错误形状/ID-tag无trim/self-opaque/所选冲突/Cancel-Review-final Confirm/完整幸存值与精确数字token，以及普通RAW目标的23现入口双向Submit/no-op、两REALITY generation guard、Save失败/Node-API-text-pending-reload-restore失效。Page测试HTTP模拟仅证明该状态；正常production另验实际链。正常build包含 `npm ci`、`tsc -b`/Vite、原Go嵌入Controller，完整commands/exit0与source hashes保在亲跑原件；未扩测试到旧全字段/Core网络Push矩阵。
+
+使用Worker `run-v2-02/material-source` 逐份hash相同的六材料，PM派前Aspen/Sequoia/Banyan/Magnolia四matching、Ginkgo普通六连接/下载、Palm Freedom、Teak内部及Linden入站/Willow Client/Binding原input和八Document/两full12首次本人正常production亲跑 `.local/vless-delete/pm-run-v1-01/` 全通过。PM原作者hash `44bfc66c07d7459e4263de61d729b106500b58eb88a8715e35a09f29c5476277`、原seal `ce6be9bd060027af64d0275d6012611c4c2d7c023cdb4f6aa2de8fc8ae9695ca`及11个input/literal文件原bytes/hash复核保持，预期零修订，无actual倒填。真实新DB/key由该caller首次prepare/原migrations-repos产生，保原key全程不变。
+
+原Delete实际同时报告 `inbounds[0].default_outbound_id` 与 `outbounds[1].vless.download_settings.sockopt.dialerProxy` 精确当前完整路径，Review禁用/无Confirm，Cancel四文本/HTTP/DB零变。原Inbound Basic明确Palm ID、原Download Sockopt Use/Set明确Palm tag，两次Submit完整比inbound-edited/edited Document；然后每个四matching按空selector→实际index→Review→单独final Confirm，仅移除所选对象，完整四阶段Document和其它三文本原bytes全等。baseline及四次未Save Compile均原baseline十二字段；唯一原Save PATCH仅实际inbounds/outbounds，仅目标 `document/draft_version/updated_at` 三列变化，version 2→3、其余全库保持。
+
+同DB/key正常停旧Controller/profile，新PID `1328402→1328541` 与全新persistent profile实际读Ginkgo六连接、download dialer、Inbound Basic Palm及Freedom值；四删ID与内部仍不进Delete候选，Palm仍被存活typed引用阻止。两次完整GET DraftView的Document、Save返回和重开四组文本全比原literal。六次完整十二字段Compile按全部key/type/value/数组顺序/精确整数严格深比较原literal，含完整config/json/Client identities/Binding/outbound identities/Normalize warnings/Graph findings/每条trace；local词法与typed zero/omitempty、renderer排序/default/输出分开。实际完整原HTTP共11个200，包括6 Compile和唯一PATCH；九local纯动作、Compile/两startup/正常shutdown动态46schema对象/22表44行3BLOB零写，独立非零A-B/身份Binding/水位贡献历史/otherNode/Task/revision/applied/key保持。Controller两exit0、53187端口释放、短TMPDIR已清理；prepare历史applied仅前置、原polling无效SSH-key/sentinel零连接隔离单列，未执行新Core网络或Push/应用。
+
+本人进一步逐份读取并重比原HTTP/local/Document/full12/全库内容，原件入口 `.local/vless-delete/review/{pm-production-content-review.json,worker-production-content-review.json,review-run-content.py}`，PASS摘要不作替代。Worker运行前v1 fixture未知入站键/Graph warnings问题沿实际provider反证最小新v2并保原件；第一成功run后仅补三行直接重开完整Document断言，第二成功run source/两个原version/diff均保。材料漏项在原未accepted Worker按 `pm16-2115-final-materials-01` 补齐startup真实读版/原缺项逐项完成及版本索引，无新产品/expected修改。Worker连续产品/证据提交 `728b8dbf/a9b94f30/7b7f7537` 依次集成，纯PM docs cherry-pick另列，不算Worker新产品。
+
+Worker必要原件已326份121733604bytes逐份hash保至 `/work/xui/.local/vless-delete/2115/worker-origin/`，含324份manifest原件和原manifest/delivery；其manifest SHA256 `27b635998b5692b82a5a54067b0d1f7a0118d5bb2ceae5eeaa4a6757b4892e9a`，delivery SHA256 `ed3e9007862b02e792d84d3895cbb3398e41fe8d055d3f96e95d50b413ff411b`。稳定[PATH_MAP](/work/xui/.local/vless-delete/2115/PATH_MAP.md)明确旧绝对路径映射、受限DB-key/两个正常run/source/作者/原seal/版本和binary，以及PM原树/branch、本人oracle/成功run/newDB-key原位留Supervisor。cache/venv/browserprofile/全Gitadmin不备份，原json/commands/source paths不改bytes；新caller只复制必要source、独立新input/seal/DB-key，不重跑保全DB。catalog仅C29-F04/F06八字段双镜像，其他532行/永久metadata/calls/edges按baseline字节保持；精确review-merge/Issue-领域/Worker验收归档及准确干净树回收事实落原任务/消息箱和 `.local/vless-delete/review/worker-acceptance.md`，不为未来SHA追加新PR。
+
 ## Worker 本人证据与交付
 
 由唯一正式 Worker 完成后只在本节追加本人真实证据、连续commits、独立封存/运行/材料入口及实际边界，不改正文/PM证据或其它tracked文档。

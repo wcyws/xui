@@ -1,8 +1,8 @@
 # PM16 当前 Web 接入计划
 
-## 当前 #2115：普通 VLESS 同节点显式单删
+## 已亲验 #2115：普通 VLESS 同节点显式单删
 
-[唯一冻结合同 v1](workers/outbound-vless-delete-form.md)接原Delete的成熟普通四matching来源，保原六/完整typed引用与单独最终确认/单index/lossless/原保存编译链，内部/双源/非string及坏matching仍排除。PM派前独立不同input、八完整Document/两full12、新DB-key原seal已发布；唯一正式detached Sol/high Worker在同冻结版本实现并交参数化正常production source。PM独立审完整diff和材料、亲跑四实际单删及引用阻止/原控件明确恢复、未Save旧Compile、原Save两实际组/三列+1、同DB-key新PID-browser实际保留控件与完整Document/full12/全库BLOB，全部目标和子链资源交清才delivered，当前尚未实现/亲验；checkpoint非审批，无辅助agent。
+[唯一合同与独立验收](workers/outbound-vless-delete-form.md#pm-独立验收与产品收口)已给原Delete接成熟普通四matching来源，保原六/完整typed引用、单独最终确认/单index/lossless及原保存编译链，内部/双源/非string/坏matching排除。唯一正式detached Sol/high Worker交一个helper资格、两定向测试及六份可参数化正常production source，PM独立全文审查并以派前不同八Document/两full12原literal及新DB-key首次本人亲跑通过、预期零修订。四实际单删、双引用阻止与原Basic/download明确改保留对象、未Save旧Compile、唯一Save两组三列+1、新PID-profile原保留控件/完整Document/六次full12及动态全46schema22表44行3BLOB保全均闭合；九local纯动作与启停零写、两定向组件/TS-normalbuild已核。必要current/catalog八字段同唯一产品PR，精确review-merge、Worker验收归档与原件/树回收取原Issue/消息箱和稳定PATH_MAP；PM原树/branch留Supervisor。无辅助agent/业务代码删除或新增Core网络Push矩阵。
 
 #2113一层typed下载引用已交，原guard/全部已验材料按未改版复用，[历史完整结果](workers/outbound-download-delete-guard.md#pm-独立验收与产品收口)保原seal零修订与原失败。该时点六Delete/allVLESS排除不作本题新合同；#2111/#2109/#2107与六Sockopt保持，无自动清引用/级联、新provider或Core网络Push矩阵。
 

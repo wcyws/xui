@@ -1,10 +1,10 @@
 # PM16 — Web Application & Operations UI
 
-## 当前 #2115：普通 VLESS 同节点显式单删
+## 已亲验 #2115：普通 VLESS 同节点显式单删
 
 唯一 integrating `PM16-2115` 直属稳定 `SUPERVISOR`，有效 assignment 冻结 [#2115](https://github.com/wcyws/xui/issues/2115)、领域 [#5](https://github.com/wcyws/xui/issues/5)、[派前周期](https://github.com/wcyws/xui/issues/1403#issuecomment-6250277823)。唯一 [合同 v1](workers/outbound-vless-delete-form.md)给原 Delete 接成熟 reader 接受的普通 RAW/XHTTP/WS/gRPC matching 来源；内部/双源/非string service_uuid与坏matching排除，原六/全部存活 typed ID-tag含下载dialer引用/独立最终确认/单index/lossless/原Save和完整Compile保持。旧allVLESS排除是历史已交边界，本题采用指派调查后的普通来源边界。
 
-PM Sol/max、自有capi/never-full/assigned唯一branch和baseline已实核，派前本人不同input、八完整Document/两十二字段literal、新DB-key和作者/hash已seal。合同先发布，唯一正式detached Sol/high Worker随后由PM创建；产品仅原Delete helper及必要Editor，两个定向测试，Page/reader/Copy/Create/Go/API/schema/renderer/deps只读，无辅助agent或业务代码/fallback删除授权。独立完整diff和材料审查、本人正常production关键链亲跑、同唯一PR的必要current/catalog、exact-head review/merge与Worker职责/原件/资源交清全部完成才delivered，checkpoint非审批，当前尚未实现/亲验。
+PM 已独立审完整适用 spec/provider/固定 Reference、最终产品和两定向测试、六份参数化正常 production source及不同作者/input/断言。以派前 Aspen/Sequoia/Banyan/Magnolia、Ginkgo/Palm/Teak 原封八完整 Document/两十二字段 literal、新 DB/key首次本人亲跑通过，预期零修订：双引用实际阻止/Cancel、原 Inbound Basic和下载 Sockopt明确改保留对象、四次独立确认单删、未 Save旧 Compile、唯一 Save两组三列/version+1、同库新 Controller PID/profile实际保留控件和六次完整 full12全等。九个 local纯动作、Compile和启停保全46 schema/22表/44行/3 BLOB及非零身份/A-B/历史；两定向组件、typecheck和正常 build通过。产品仅原Delete helper资格，Editor/Page/reader/Copy/Create/Go/API/schema/renderer/deps字节保持；必要current/catalog八字段同唯一PR。精确review-merge、Worker验收归档与资源事实取[本人独立验收](workers/outbound-vless-delete-form.md#pm-独立验收与产品收口)、原Issue/消息箱和 `/work/xui/.local/vless-delete/2115/PATH_MAP.md`，PM原树/branch留Supervisor。
 
 #2113原一层下载引用保护与完整已验结果按未改版本复用，见 [原完整合同与独立验收](workers/outbound-download-delete-guard.md#pm-独立验收与产品收口)；原seal零修订、三原失败、八行产品/两定向测试/六份参数化材料和Hazel/Ash/Cedar完整Document/十二字段证明保留。#2113当时全部VLESS不进Delete的历史限制不作为本题新合同；原#2111/#2109/#2107 own-null/r2及六Sockopt成果不重跑、不恢复accepted。PM原树/branch留Supervisor，必要资源最终给稳定PATH_MAP。
 
