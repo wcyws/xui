@@ -8,7 +8,7 @@ const vite = await createServer({root:fileURLToPath(new URL('..',import.meta.url
 let renderer;
 try {
   const {OutboundSockoptEditor}=await vite.ssrLoadModule('/src/features/xray/OutboundSockoptEditor.tsx');
-  const input=`[ {"id":"opaque / ?","tag":"original","protocol":"vless","vless":{"transport":{"Kind":"raw"},"security":{"Kind":"reality"},"service_uuid":"internal-kept"},"hysteria2":{"opaque-arm":9.20},"send_through":"kept","dependency_outbound_id":null,"sockopt":{"mark":0,"tcpFastOpen":1.20e+2,"tproxy":null,"penetrate":false,"happyEyeballs":{"tryDelayMs":9007199254740993123,"interleave":0,"unknown":2.370},"customSockopt":[{"system":"first","value":null,"unknown":1.20e+30},{"network":"second","type":"str"}],"trustedXForwardedFor":["","same","same"],"unknown":9007199254740993124},"other":3.00},
+  const input=`[ {"id":"opaque / ?","tag":"original","protocol":"freedom","vless":{"transport":{"Kind":"raw"},"security":{"Kind":"reality"},"service_uuid":"internal-kept"},"hysteria2":{"opaque-arm":9.20},"send_through":"kept","dependency_outbound_id":null,"sockopt":{"mark":0,"tcpFastOpen":1.20e+2,"tproxy":null,"penetrate":false,"happyEyeballs":{"tryDelayMs":9007199254740993123,"interleave":0,"unknown":2.370},"customSockopt":[{"system":"first","value":null,"unknown":1.20e+30},{"network":"second","type":"str"}],"trustedXForwardedFor":["","same","same"],"unknown":9007199254740993124},"other":3.00},
     {"id":"hy2","tag":"hy2","protocol":"hysteria2","hysteria2":{"transport":{"Kind":"hysteria"},"security":{"Kind":"tls"},"Auth":"kept"},"sockopt":null},
     {"id":"absent","tag":"absent","protocol":"vless"},
     {"id":"empty","tag":"empty","protocol":"vless","sockopt":{}},

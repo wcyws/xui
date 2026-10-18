@@ -108,7 +108,13 @@ PM 亲审 spec/provider-consumer/完整 diff/随交 source/断言，自己 fresh
 
 ## Worker 实际实现与材料
 
-尚未派工；此节由唯一正式 Worker 记录真实启动/提交/实现/材料入口/原运行结果/失败修正与限制，不提前宣称完成。
+启动回执 `.local/freedom-sockopt/startup/receipt.json`：capi uid1002、自有HOME/CODEX_HOME、assigned detached a376f8f、非空turn/模型gpt-6.1-sol/high、never/full及持久列表实核；assignment SHA256一致。原入站 gate/typed/helper/API/schema未改。固定两Reference真源已亲读，hash与采用/不采用边界见startup/reference-read.json。
+
+实现为 C17-F03 Freedom 直接复用原 RenderSockopt，仅生成同级 streamSettings.sockopt；原 OutboundSockopt selector/dialog/wrapper 加 Freedom，原共享控件只读纯值，入站协议 gate 保留。Go关键语义、原20+HE4+custom6+XFF的Freedom组件、入站与下载组件、原页面Freedom shared key/no-op双向失效/两REALITY guard/Save失败保local已通过，日志在 `.local/freedom-sockopt/checks/`。
+
+首次真实集成 `.local/freedom-sockopt/worker/run01/`：本人Elm/Rowan输入及完整十二字段literal在actual之前封存于worker/sealed；未读取PM Juniper/Hazel预期。正常production build、两目标全控件Submit/Save、未Save旧Compile、同DB/key新PID/profile全控件回读、完整baseline/edited/presence HTTP全等、非法domainStrategy Save成功/原HTTP500无data/合法恢复全部通过。该原run保留，收尾断言要求默认Controller日志含私有helper错误时失败；实际common故意仅映射INTERNAL_ERROR且不log cause。保此反证，材料prepare.go补只读同DB原CompileFrozen错误回执/zero Frozen；未改任何生产日志/API/validator。正在继续fresh DB/key最终运行。
+
+实际随交入口 `.local/freedom-sockopt/materials/run.py --repo <assigned> --input <caller input> --run <new dir> --go /usr/local/go/bin/go --oracle-dir <caller sealed literals>`；五source/provenance与完整README已可运行，runner不生成oracle。最终材料、提交与运行结果待本Worker完成后原位填写。
 
 ## PM 独立验收与产品收口
 

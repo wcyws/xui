@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from 'react';
 import { XHTTPField } from './InboundXMUXFields';
 import { fieldEdits, originalValue, type FieldEdit, type FieldEdits } from './xhttpFields';
-import { customSockoptFields, fastOpenError, happyEyeballsFields, readSockoptObject,
+import { customSockoptFields, fastOpenError, happyEyeballsFields,
   sockoptValueEdit, sockoptValueInvalid, readSockoptValue, type SockoptEdit, sockoptGroups, sockoptScalars, submitSockoptFields, xffField, type FastOpenEdit, type ObjectAction, type SockoptInbound } from './sockoptFields';
 
 function ObjectControl({ name, action, onChange, original }: {
@@ -36,7 +36,7 @@ function FastOpenField({ original, edit, onChange }: { original: Record<string, 
 export function SockoptFields({ source, label, children, onCancel, onSubmit }: {
   source: SockoptInbound; label: string; children: ReactNode; onCancel: () => void; onSubmit: (...edits: Parameters<typeof submitSockoptFields> extends [string, number, ...infer Edits] ? Edits : never) => void;
 }) {
-  readSockoptObject(source);
+  readSockoptValue(source.sockopt);
   const [edit, setEdit] = useState(() => sockoptValueEdit(source.sockopt));
   return <div role="dialog" aria-label={label} className="inbound-xhttp-form">
     {children}
