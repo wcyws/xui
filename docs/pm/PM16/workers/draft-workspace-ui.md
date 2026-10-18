@@ -186,7 +186,9 @@ Zcode：本轮fresh四公开label队列为空；这是主线核心consumer，DTO
 
 [#1942](outbound-basic-form.md#pm-独立验收与交付) 已接 C29-F06 同源 consumer：只取当前texts.outbounds已有七P0，tag保原必有string的Keep/Set、send_through原string Keep/Set/Unset，仅明确差异回原editGroup。纳入原formsEditKey/全部原新Submit含no-op失效/两生成guard；原Save、同DB-key新Controller新browser十四实际值控件回读和Compile仍唯一持久消费链。默认入站ID不改，由C17-F04取新tag；raw/opaque自写tag引用不扫描改名、dependency仅graph。原专用advanced/内部service身份/BindingA-B历史保持，local保真与typed规范化/renderer省略/排序-fingerprint-trace派生分开；PM独立normalproduction/14migrations/新SQLite亲验七目标原Save、同DB-key新Controller新browser14实际inputValue回读/Compile及稳定ID默认路由新tag、原duplicate失败显式纠正通过。25browser pure+2shutdown全schema14表零写，3Save仅目标Draft/version/time每次+1，身份Binding/非零A-B历史/applied与其他完整compiled/maps-trace保持；十八编辑器no-op/两guard/Save失败为HTTP模拟。完整source/实际输入断言、准备与限制取本题，不扩本旧workspace历史应用证明/网络Push/Relay创建或永久owner。
 
-## 六种非 Relay 出站本地创建 consumer #1946
+## 当前出站本地创建 consumer：#1946 与 #2109
+
+[#2109完整合同与PM独立验收](outbound-vless-create-form.md)已补原Add普通VLESS明确protocol/tag/transport/security与最小matching空arm，接现六连接/Basic/参数/advanced控件与原Save/同DB-key新Controller-browser全本次控件回读/完整十二字段Compile、原入站明确新ID路由；Copy/Delete仍原六集合且全部VLESS排除。PM派前不同四输入/五完整literal、新DB-key正常production独立亲跑四目标、原缺值失败恢复和全库保全通过；完整原件与限制取新任务。以下#1946原六创建已验正文与证明边界保持。
 
 [#1946](outbound-create-form.md#pm-独立验收与交付)已接当前同源C29-F04/F06 local consumer：显式六协议/tag、node-scoped稳定ID、唯一最小arm追加→现协议/TLS表单补齐→原Save/同DB-key新Controller/newbrowser实际回读/原Compile及显式入站新ID默认路由。新入口沿原editGroup/formsEditKey/两生成guard，保原对象、unknown-null/大数和其他组；添加仅本地未保存、不自动改路由或应用。PM独立normalproduction亲验六UI创建/原控件输入、16实际值回读/完整Compile一致、原duplicate失败纠正和全表边界通过；完整source/输入断言/准备、local-typed-renderer限制取该任务。只证明本地/持久/原编译，不扩本旧workspace历史应用证明、C13-F01/内部VLESS/Relay/WARP/Profile/删除复制/backend/网络Push或永久owner。
 

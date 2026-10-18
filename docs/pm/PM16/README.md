@@ -1,5 +1,11 @@
 # PM16 — Web Application & Operations UI
 
+## 已亲验 #2109：普通 VLESS 正常创建
+
+唯一正式 integrating `PM16-2109` 直属稳定 `SUPERVISOR`，[#2109](https://github.com/wcyws/xui/issues/2109)、tracking [#5](https://github.com/wcyws/xui/issues/5)、[派前公开周期](https://github.com/wcyws/xui/issues/1403#issuecomment-6246510577)。[新冻结完整合同](workers/outbound-vless-create-form.md)只补原Add普通VLESS：明确transport/security、matching最小对象→现六连接/参数控件→原Save/同DB-key新Controller-browser全部本次实际控件回读/完整十二字段Compile、原入站明确新ID路由。原Copy/Delete六协议集合及全部VLESS排除保持；旧#2107/六Sockopt/内部/HY2/download/身份与独立A-B历史按版本保全。
+
+PM已独立审完整spec/provider/固定Reference、产品diff及Worker六份caller source，以派前不同Elm/Spruce/Pine/Poplar原封存literal、新DB/key正常embedded SPA亲跑通过：四目标全从Add/现控件产生，37个本次参数value及四对象ID/tag/transport/security在新Controller-browser逐项回读，八次完整十二字段Compile全等，缺值原失败无data/zero Frozen与明确恢复、原入站新ID路由通过。24个pure及重开全库零写，四Save仅目标三列各+1，46schema/22表44行3BLOB及原身份/独立A-B/history保全；四受影响组件/typecheck/正常build通过，预期零修订。完整原件与限制取[独立验收](workers/outbound-vless-create-form.md#pm-独立验收与产品收口)，产品与必要current/catalog同唯一PR，精确Git/Issue/#5/Worker归档及资源事实沿原任务和消息箱；PM原树/local branch留Supervisor。
+
 ## 已亲验普通 VLESS 完整 FinalMask #2107
 
 唯一正式 integrating `PM16-2107` 直属稳定 `SUPERVISOR`，[#2107](https://github.com/wcyws/xui/issues/2107)、tracking [#5](https://github.com/wcyws/xui/issues/5)、[派前公开周期](https://github.com/wcyws/xui/issues/1403#issuecomment-6245851165)。[完整冻结合同 v1/r2](workers/outbound-vless-upstream-finalmask-form.md)将普通 RAW/XHTTP/WS/gRPC matching 组合接原同一 Outbound FinalMask selector/dialog/Submit；全 TCP4/UDP8 type/opaque settings/QUIC14/typed Hop 经原 Save、同 DB-key 新 Controller/browser 全实际控件回读和完整十二字段 Compile。旧内部 RAW+REALITY/HY2、独立 download、原身份/共享 key/两生成 guard 保持。

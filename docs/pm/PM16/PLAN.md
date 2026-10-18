@@ -1,5 +1,11 @@
 # PM16 当前 Web 接入计划
 
+## 已亲验 #2109：普通 VLESS 正常创建闭环
+
+[完整合同与独立验收](workers/outbound-vless-create-form.md)已接原Add ordinary VLESS、明确两轴/matching最小对象、原六连接/参数控件与Save/同库新PID-profile实际回读/完整Compile、一个原入站明确新ID路由。Copy/Delete仍旧六协议/all-VLESS排除。PM独立审spec/provider/Reference/diff及Worker六source，以派前不同四精简输入/五完整十二字段literal、新DB/key正常production亲跑通过四新建目标、全本次控件回读、八次完整Compile、缺值真实失败和原控件恢复及全库保全；预期零修订，必要组件/typecheck/build通过。
+
+产品与必要current/catalog C29-F04/F06八字段同唯一PR，其他532行/owner/points/calls/called_by/edges及旧#2107 own settings:null/r2原件保持。精确review-merge、Issue/#5、Worker验收归档和必要材料收口取原任务；整能力闭合才向Supervisor delivered，PM原树branch留Supervisor。本题只交普通中心创建/保存/编译路由，其他Relay/复用和Core/网络/Push应用边界保持。
+
 ## 已亲验 #2107：普通 VLESS 复用完整 FinalMask
 
 [唯一合同 v1/r2](workers/outbound-vless-upstream-finalmask-form.md)冻结普通四matching transport/来源、only-final_mask、原失效、精确allowlist及可运行五源；已发布后创建唯一detached Sol/high Worker。PM独立审完整spec/diff/provider/五源输入断言，按派前不同Oak/Ash/Beech/Cedar完整literal、新DB-key正常production亲验通过原全控件Submit/Save/新PID-profile回读/六次完整十二字段Compile、真实congestion失败恢复和全库保全；原null预期错误及两pointer r2修订保留。

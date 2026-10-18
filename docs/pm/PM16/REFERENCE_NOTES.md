@@ -1,5 +1,11 @@
 # PM16 表单 Reference
 
+## 普通 VLESS 正常创建 #2109
+
+PM实读固定3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e` 的OutboundFormModal明确选择/matching分组、outbound-form-helpers新stream/default重建、protocols/vless远端连接字段；实读Xray-core `5ca6f4b7d4dc20a881d4330e498892697627ec0c` 的`infra/conf/vless.go` outbound输入/account映射。采用显式新增、transport-security分层、现matching表单/远端认证，拒默认VLESS/none/chrome、UUID/参数seed、自动security降级、trim/最终wire builder。Core ID规范化不授权修改XUI保存值/GlobalClient。
+
+本项目原Add六协议目录被Copy/Delete共用，新增创建资格须最小分离，两旧操作仍排除全部VLESS。最小matching空arm沿现reader可打开，typedSave补原零成员、renderer默认/省略与local词法保真分开。完整源/hash、派前独立封存与精确路径取[新合同](workers/outbound-vless-create-form.md#固定-reference-与自主技术)，Worker自核实读，不复制Reference、不重跑旧网络/高级矩阵。
+
 ## 普通 VLESS 复用完整 FinalMask #2107
 
 本题 [唯一合同](workers/outbound-vless-upstream-finalmask-form.md#固定-reference-和自主选择)的 PM 已实核固定 checkout/commit 同字节与全部 hash。Xray-core `5ca6f4b7d4dc20a881d4330e498892697627ec0c` 的 `infra/conf/transport_finalmask.go` loader TCP4/UDP8/QUIC14及 `transport_internet.go` StreamConfig.Build 独立处理 TCP/UDP/QUIC；3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e` 的 FinalMaskField/OutboundFormModal/stream adapter 将 masks 接同一出站表单。采用单入口/独立 carrier 事实，复用本项目成熟 `readVLESSUpstreamObjects` 和原纯值控件；不采用 Reference empty seed、默认/自动security-Kind清理或 settings业务解释。具体路径/hash、PM所读实际版本和唯一输入/预期在本题，不重复旧网络矩阵。
