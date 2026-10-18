@@ -17,7 +17,7 @@ PM 已亲读并核当前版本，Worker 必须亲读本题完整适用语义，�
 - [PRODUCT](../../../core/PRODUCT.md) 产品定义/P0/高级身份/保存应用/非目标/不可违反边界；[CONFIG_FIELDS](../../../core/CONFIG_FIELDS.md) 分层/C16.1/9.2 三协议；[ARCHITECTURE](../../../core/ARCHITECTURE.md) 总体/单一生成路径/依赖方向。
 - PM06 [C16-F01](C16-F01.md)、[F02](C16-F02.md)、[F03](C16-F03.md)、[F04](C16-F04.md)、[C17-F03](C17-F03.md) 有效完整合同与 [Freedom #2103](freedom-sockopt.md) 的现 helper 消费/原证明边界。
 - PM05 [WireGuard C13-F08](../../PM05/workers/c13-f08-build-wireguard-outbound-ir-939.md)、[SOCKS C13-F09](../../PM05/workers/c13-f09-build-socks-outbound-ir-942.md)、[HTTP C13-F10](../../PM05/workers/c13-f10-build-http-outbound-ir-945.md) 有效 builder 合同。
-- PM17 [F22 Save](../../PM17/workers/c01-f22-save-draft.md)、[F02 Patch](../../PM17/workers/c10-f02-patch-draft.md)、[F06 Frozen](../../PM17/workers/c10-f06-frozen-compilation.md)，[API_COMMANDS F18/F20](../../../core/API_COMMANDS.md)；PM16 [WEB](../../PM16/WEB.md) Typed Draft common/Sockopt/Production executable、[draft-workspace-ui](../../PM16/workers/draft-workspace-ui.md) 完整消费与 sibling Sockopt、[outbound-sockopt-form](../../PM16/workers/outbound-sockopt-form.md) 完整字段/动作。
+- PM17 [F22 Save](../../PM17/workers/c01-f22-save-draft.md)、[F02 Patch](../../PM17/workers/c10-f02-patch-draft.md)、[F06 Frozen](../../PM17/workers/c10-f06-frozen-compilation.md)，[API_COMMANDS F18/F20](../../../catalog/API_COMMANDS.md)；PM16 [WEB](../../PM16/WEB.md) Typed Draft common/Sockopt/Production executable、[draft-workspace-ui](../../PM16/workers/draft-workspace-ui.md) 完整消费与 sibling Sockopt、[outbound-sockopt-form](../../PM16/workers/outbound-sockopt-form.md) 完整字段/动作。
 - Catalog source 与 mirror 本题 C17-F03/C29-F04/C29-F06/C16-F03 核同文后读一次；原 owner/calls/edges 不变。不要递归全部历史/旧大矩阵/旧 Role 路径或停令。
 
 普通技术完整读 Reference 后自主择优，关键业务/未授权删除沿 PM → Supervisor。冻结与集成 checkpoint 是纠偏证据，不是申请许可；没有真实 gating 就继续。PM 默认 `gpt-6.1-sol/max`，Worker 默认 `gpt-6.1-sol/high`，均 never/full，无辅助 agent。确需升档只按 DELIVERY 在原 thread 下一自然 turn，不能用 steer 伪升档或换会话。
@@ -98,7 +98,7 @@ Worker 全结果/材料齐全后 `report --kind delivered` 给 PM，证据是 ex
 
 ## Worker 实现与材料证据
 
-此节由唯一正式 Worker 单写：实际 startup/理解、实现 commit/路径、参考取舍、独立输入/literal/seal、可运行材料/命令、真结果与失败/限制、未完项/资源及交付消息。尚未创建 Worker，未作产品完成声明。
+此节由唯一正式 Worker 单写：实际 startup/理解、实现 commit/路径、参考取舍、独立输入/literal/seal、可运行材料/命令、真结果与失败/限制、未完项/资源及交付消息。冻结时尚未创建 Worker；冻结后已由正式 Role 工具创建原唯一 Worker，产品完成以其随交证据及 PM 独立验收为准。
 
 ## PM 独立验收与产品收口
 
