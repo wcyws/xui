@@ -89,4 +89,16 @@ Worker独立 Aspen/Birch/Larch/Maple 原input与五完整十二字段literal、�
 
 ## PM 独立验收与产品收口
 
-派前独立输入/完整预期已封存，尚未产品运行或验收。实际产品/Git/Issue/Role/资源完成后PM原位记录，原件只保一个本题入口。
+PM 独立读完整适用 spec/provider-consumer/固定 Reference、四产品文件/四受影响组件和全部六份 Caller source及输入/断言，Worker产品 `9df080157e9e6743fd926f61b8867efca2d02a93` 已集成为 `8d511e00589561b3b1199f0986727cb42e37bfdc`。仅原Add增加普通VLESS与matching空arm，Copy/Delete保持原六资格；原reader/Basic/参数/shared key、Go/API/schema/renderer未改。`appendOutbound` 唯一原CreateEditor caller只在VLESS的双轴明确完成后传入combination，旧六行为与lossless/source保真保持。
+
+PM在本人assigned `.local/vless-create/` 独立建立环境，以派工前Elm/Spruce/Pine/Poplar原input/五完整十二字段literal及完整typed对象，通过固定Caller接口亲跑 `pm-run01/`。原seal SHA256 `cc416510c24b6874c25791260c0b039e33ca3cc25971d93e3d3d9d3362228bb1` 不变、预期零修订；Worker输入为不同Aspen/Birch/Larch/Maple，PM不借旧PASS或Worker实际结果作预期。正常`web/build-production.sh`、prepare/当前migrations、新SQLite/新SecretCodec key退出0。
+
+四成功目标全部从正常Add和现六连接/matching控件产生：empty集合RAW+none，已有合法集合XHTTP+TLS/WS+TLS/gRPC+REALITY。缺值新对象原Save可保存，原HTTP Compile为500/INTERNAL_ERROR无data；同DB原CompileFrozen保原`outbound.vless_security_invalid` cause及全零Frozen结果，原表单明确补齐同对象后恢复。新增未Save的Compile仍完整旧literal。四次原Save集中持久，same DB/key Controller PID `1167574`→`1167709`→`1167808`、三个全新browser profile，37个本次参数value加四目标的ID/tag/transport/security真实控件逐项回读、Cancel原local逐字保持；八次成功完整十二字段响应逐值/type/key全等于五预封phase。main原入站Basic明确选择新outbound-5，原Save/新PID-profile路由控件回读和完整Compiler新tag路由通过。
+
+24个local/pure/Compile检查及所有重开完整schema/每表行/BLOB零业务写；每Save仅目标Document/version/updated_at且+1。46schema对象、22表44行3BLOB及原对象/顺序/其余三组/GlobalClient-Binding/内部service/HY2/download/非零独立A-B与贡献水位history/revision/applied/Task/other Node均保持。三PID正常退出0、Controller端口48109释放、原invalid-key polling隔离TCP sentinel零连接。原六创建及Copy/Delete全部VLESS排除、WS+REALITY明确修正、shared key双向Submit/no-op/两REALITY guard/Save失败保local的四受影响组件与typecheck退出0；组件HTTP模拟与上述真实产品链分列。
+
+本人完整源审查与hash在 `worker-delivery-acquired.json`、独立结论/命令/限制在 `pm-independent-verification.md` / `.json`，实际source/input/literal/HTTP/控件截图-trace/全库快照/Save-Compile审计/cleanup在 `pm-run01/`，必要组件命令原日志在 `pm-checks/`。只交中心普通创建/持久/原Compile及显式路由，无Core/网络/VM/SSH/Push或新applied证明；旧#2107 null/r2/失败不改。
+
+Worker原首次turn `01a14dc8-1cb8-72b0-a7be-9cf049cdf79d` 的rateLimitExceeded失败保留；同原thread后续 `01a14dcf-71b3-75f1-8b52-531c0ff48c3b` 已自然completed/error=null且idle，正式交付为原消息1770。PM已逐文件hash保全Worker必要原件到本人 `.local/vless-create/worker-origin/`：原Worker本题路径的每个必要relative文件对应 `worker-origin/<relative>`，原seal/两探针失败/source恢复修订/完整run03-run04/DB-key/控件-trace/退出均在。`PATH_MAP.md`与`worker-material-preservation.json`是唯一定位及逐文件hash入口；省去可重建cache/venv/browser binary/profile/tmp/prepare binary，未复制完整旧树或其他原件。凭据仅本地目录0700/文件0600，禁止输出/Git/GitHub。
+
+产品与必要current/catalog C29-F04/F06八字段在同唯一PR提交；其他532行、永久owner/points/calls/called_by/edges及历史正文保持。精确PR review/merge、Issue/#5、Worker验收/归档和干净detached树回收由PM在原Issue/消息箱及本题local收口回执登记，不预写未来生命周期。PM原树/local branch留Supervisor，整能力完成才delivered。

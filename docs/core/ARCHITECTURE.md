@@ -142,7 +142,7 @@ Web 表单只有一条保存/生成路径：C29-F04 当前 texts → C29-F05/F06
 
 表单、创建、同节点复制与显式本地删除的当前范围及完整任务入口见 [STATUS 编辑范围](STATUS.md#配置工作区已经接通的编辑范围)。它们复用上述链，不逐个复制验收流水。关键依赖和方向：
 
-- [普通VLESS正常创建 #2109](../pm/PM16/workers/outbound-vless-create-form.md)只在原Add消费当前local数组，显式transport/security建唯一matching空arm并尾追加首空闲node-scoped ID；现六连接/参数控件补齐后沿同一Save/Frozen/BuildNodeIR/Compiler。普通远端id与内部service_uuid/GlobalClient分开；创建目录与旧Copy/Delete六资格最小分离，全部VLESS仍不能由后二者消费。原入站Basic明确新ID后，原最小routing才用新tag；无新Function/call edge/身份副本/生成器或自动路由。当前处于实现与独立亲验，实际完成只取任务原证据。
+- [普通VLESS正常创建 #2109](../pm/PM16/workers/outbound-vless-create-form.md)已在原Add消费当前local数组，显式transport/security建唯一matching空arm并尾追加首空闲node-scoped ID；现六连接/参数控件补齐后沿同一Save/Frozen/BuildNodeIR/Compiler。普通远端id与内部service_uuid/GlobalClient分开；创建目录与旧Copy/Delete六资格最小分离，全部VLESS仍不能由后二者消费。原入站Basic明确新ID后，原最小routing才用新tag；无新Function/call edge/身份副本/生成器或自动路由。PM不同预封literal、新生产DB/key的四正常创建、原Save/新PID-browser全控件回读/完整Compile及显式路由已独立亲验；实际原件与中心持久/应用边界取任务。
 
 - VLESS/HY2 入站身份由 PM04 Client/Binding 投影进 `settings.clients`；VLESS decryption/flow 为协议参数。入站复制只复制配置，需显式关联已有身份；跨节点 saved Copy 的 Binding 原子性按上方 PM15 合同。
 - [完整 RAW #2093](../pm/PM06/workers/raw-transport-fields.md)在唯一 RawSettings 上表达 acceptProxyProtocol、header none/http 与 request/response 十叶、多值 headers；两正常 VLESS RAW 表单经同一 typed Save/Frozen/BuildNodeIR，C17-F02/F03 直接调用 C14-F04 输出原 network=tcp/streamSettings.tcpSettings，不建别名迁移或第二生成器。旧空 {}、明确 false/空值、nil 省略与 mutable 深副本保持；Header none 不清 authored request/response。HTTP 客户端 request/服务端 path 校验和 response、listener PROXY 方向不等于两侧全消费或实际网络证明。

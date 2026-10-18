@@ -1,10 +1,10 @@
 # PM16 当前 Web 接入计划
 
-## 当前 #2109：普通 VLESS 正常创建闭环
+## 已亲验 #2109：普通 VLESS 正常创建闭环
 
-[新冻结完整合同](workers/outbound-vless-create-form.md)限定原Add ordinary VLESS、明确两轴/matching最小对象、原六连接/参数控件与Save/同库新PID-profile实际回读/完整Compile、一个原入站明确新ID路由。Copy/Delete仍旧六协议/all-VLESS排除，无内部Relay/复用扩张。PM派前已实读spec/provider/Reference并独立封存四不同精简输入及五完整十二字段literal，尚未产品运行；冻结后分配唯一detached正式Worker Sol/high，PM独占返修/亲验/review-merge/子链与资源。
+[完整合同与独立验收](workers/outbound-vless-create-form.md)已接原Add ordinary VLESS、明确两轴/matching最小对象、原六连接/参数控件与Save/同库新PID-profile实际回读/完整Compile、一个原入站明确新ID路由。Copy/Delete仍旧六协议/all-VLESS排除。PM独立审spec/provider/Reference/diff及Worker六source，以派前不同四精简输入/五完整十二字段literal、新DB/key正常production亲跑通过四新建目标、全本次控件回读、八次完整Compile、缺值真实失败和原控件恢复及全库保全；预期零修订，必要组件/typecheck/build通过。
 
-产品与必要current/catalog C29-F04/F06八字段同唯一PR，其他532行/owner/points/calls/called_by/edges及旧#2107 own settings:null/r2原件保持。实际product/Issue/#5/Worker acceptance-archive/资源整结果闭合才delivered，PM原树branch留Supervisor。无Core/VM/SSH/Push/高级全字段矩阵或未来验收声明。
+产品与必要current/catalog C29-F04/F06八字段同唯一PR，其他532行/owner/points/calls/called_by/edges及旧#2107 own settings:null/r2原件保持。精确review-merge、Issue/#5、Worker验收归档和必要材料收口取原任务；整能力闭合才向Supervisor delivered，PM原树branch留Supervisor。本题只交普通中心创建/保存/编译路由，其他Relay/复用和Core/网络/Push应用边界保持。
 
 ## 已亲验 #2107：普通 VLESS 复用完整 FinalMask
 

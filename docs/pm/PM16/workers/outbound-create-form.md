@@ -124,6 +124,6 @@ PM typecheck、两个公共组件、正常production build均exit0，实际日�
 
 ## 当前配置复用 consumer 路由
 
-当前原Add普通VLESS创建由[#2109新完整合同](outbound-vless-create-form.md)补齐，明确transport/security/最小matching空arm→现普通六连接/参数控件→原Save/同DB-key新PID-browser实际回读/完整Compile与原入站明确新ID路由；新任务当前实现/独立亲验，原#1946六协议正文与已验事实不变。Copy/Delete保原六资格及所有VLESS排除，创建新增不扩配置复用、内部Relay或身份来源。
+当前原Add普通VLESS创建已由[#2109完整合同与PM独立验收](outbound-vless-create-form.md)补齐，明确transport/security/最小matching空arm→现普通六连接/参数控件→原Save/同DB-key新PID-browser全本次控件回读/完整Compile与原入站明确新ID路由。原#1946六协议正文与已验事实不变。Copy/Delete保原六资格及所有VLESS排除，创建新增不扩配置复用、内部Relay或身份来源。
 
 本创建合同和旧最小证明保持；当前节点六非Relay已有配置复制由 [#1957 独立合同](outbound-copy-form.md)接同local/现表单/原Save-重开-Compile与显式ID默认路由，完整源配置只改新ID/tag。#1946不因后继复制扩为其证明，跨节点C08-F07/C13-F01、VLESS内部凭据/Relay/WARP/Profile/删除及网络Push仍未由本创建consumer交付。
