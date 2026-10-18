@@ -1,3 +1,4 @@
+import { OutboundFreedomFinalRulesFields } from './OutboundFreedomFinalRulesFields';
 import { Fragment, useEffect, useMemo, useState } from 'react';
 import { XHTTPField } from './InboundXMUXFields';
 import { originalValue, type FieldDefinition, type FieldEdit, type FieldEdits } from './xhttpFields';
@@ -108,7 +109,8 @@ function DirectForm({ outbound, onCancel, onSubmit }: { outbound: DirectOutbound
           } }))}>Add noise</button>
         </> : null}
       </details>
-      <p className="muted">final_rules remains available in the original outbounds JSON editor. This form keeps it unchanged. Compile does not prove Core acceptance or network behavior.</p>
+      <OutboundFreedomFinalRulesFields original={value} edit={edit.finalRules}
+        onChange={(finalRules) => setEdit((current) => ({ ...current, finalRules }))} />
     </> : <>
       <h4>Blackhole response</h4>
       <DirectPresence name="response" original={value} member="response" action={edit.response.action}

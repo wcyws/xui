@@ -125,6 +125,78 @@ try {
   assert.deepEqual(submitted()[2].freedom, { fragment: {}, noises: [] });
   await update({ outboundsText: input });
 
+  // Complete final_rules controls share the original Direct Submit.
+  await open(); await change('final_rules action', 'use'); await click(submit); assert.equal(submissions.at(-1), input);
+  await open(); await change('final_rules action', 'use'); await click('Add final rule');
+  await set('action', ' unknown ', 'Final rule 2');
+  for (const name of ['network', 'ip']) {
+    await change(`${name} action`, 'use', 'Final rule 2');
+    for (const value of ['', ' duplicate ', ' duplicate ']) {
+      await act(async () => scope('Final rule 2').findAllByType('button').find(e => e.children.join('') === `Add ${name} row`).props.onClick());
+      const rows = scope('Final rule 2').findAll(e => e.type === 'input' && e.props['aria-label']?.startsWith(`${name} row `));
+      await change(`${name} row ${rows.length}`, value, 'Final rule 2');
+    }
+    await act(async () => scope('Final rule 2').findAllByType('button').find(e => e.props['aria-label'] === `Remove ${name} row 1`).props.onClick());
+    assert.equal(control(`${name} row 1`, 'Final rule 2').props.value, ' duplicate ');
+  }
+  await change('port action', 'use', 'Final rule 2');
+  for (let i = 1; i <= 2; i++) {
+    await act(async () => scope('Final rule 2').findAllByType('button').find(e => e.children.includes('Add port')).props.onClick());
+    await set('from', i === 1 ? '0' : '4294967295', `Final rule 2 port ${i}`);
+    await set('to', i === 1 ? '4294967295' : '0', `Final rule 2 port ${i}`);
+  }
+  await change('block_delay action', 'use', 'Final rule 2');
+  await set('from', '-2147483648', 'Final rule 2 block_delay'); await set('to', '2147483647', 'Final rule 2 block_delay');
+  await click('Remove final rule 1');
+  assert.equal(control('action value', 'Final rule 1').props.value, ' unknown ');
+  assert.equal(control('from value', 'Final rule 1 port 2').props.value, '4294967295');
+  await act(async () => scope('Final rule 1').findAllByType('button').find(e => e.props['aria-label'] === 'Remove port 1').props.onClick());
+  assert.equal(control('from value', 'Final rule 1 port 1').props.value, '4294967295');
+  await change('final_rules action', 'keep'); await change('final_rules action', 'use');
+  assert.equal(control('from value', 'Final rule 1 block_delay').props.value, '-2147483648');
+  await click(submit);
+  const finalExpected = parse(input); finalExpected[0].freedom.final_rules = parse('[{"action":" unknown ","network":[" duplicate "," duplicate "],"ip":[" duplicate "," duplicate "],"port":[{"from":4294967295,"to":0}],"block_delay":{"from":-2147483648,"to":2147483647}}]');
+  assert.deepEqual(submitted(), finalExpected);
+  // Add supplies only {}; no action, endpoints or optional member defaults.
+  await open(2); await change('final_rules action', 'use'); await click('Add final rule'); await click(submit);
+  assert.deepEqual(submitted()[2].freedom.final_rules, [{}]);
+  await open(); await change('final_rules action', 'use'); await set('action', '', 'Final rule 1');
+  await change('port action', 'use', 'Final rule 1');
+  await act(async () => scope('Final rule 1').findAllByType('button').find(e => e.children.includes('Add port')).props.onClick());
+  for (const bad of ['4294967296', '-1', '+1', '01', '1.0', '1e2', ' 1', '1\n']) {
+    await set('from', bad, 'Final rule 1 port 1'); assert.equal(button(submit).props.disabled, true, bad);
+  }
+  await change('port action', 'keep', 'Final rule 1'); assert.equal(button(submit).props.disabled, false);
+  await change('port action', 'use', 'Final rule 1'); assert.equal(button(submit).props.disabled, true);
+  await change('final_rules action', 'unset'); assert.equal(button(submit).props.disabled, false);
+  await change('final_rules action', 'use'); assert.equal(button(submit).props.disabled, true);
+  await change('final_rules action', 'keep'); await click(submit); assert.equal(submissions.at(-1), input);
+  await open(); await change('final_rules action', 'use'); await change('block_delay action', 'use', 'Final rule 1');
+  await set('to', '2147483648', 'Final rule 1 block_delay'); assert.equal(button(submit).props.disabled, true);
+  await change('block_delay action', 'unset', 'Final rule 1'); assert.equal(button(submit).props.disabled, false);
+  await change('block_delay action', 'use', 'Final rule 1'); assert.equal(control('to value', 'Final rule 1 block_delay').props.value, '2147483648');
+  await set('to', '-2147483648', 'Final rule 1 block_delay'); await change('action action', 'unset', 'Final rule 1'); await click(submit);
+  assert.deepEqual(submitted()[0].freedom.final_rules, parse('[{"unknown":9007199254740993123,"block_delay":{"to":-2147483648}}]'));
+  await open(); await change('final_rules action', 'use'); await set('action', 'cancel', 'Final rule 1');
+  const beforeFinalCancel = submissions.length; await click(cancel); assert.equal(submissions.length, beforeFinalCancel);
+  for (const original of [undefined, null, []]) {
+    const rows = parse(input); rows[2].freedom.final_rules = original; const text = stringify(rows);
+    await update({ outboundsText: text }); await open(2); await click(submit); assert.equal(submissions.at(-1), text);
+    await open(2); await change('final_rules action', 'use'); await click(submit); assert.deepEqual(submitted()[2].freedom.final_rules, []);
+    await open(2); await change('final_rules action', 'unset'); await click(submit); assert.equal(Object.hasOwn(submitted()[2].freedom, 'final_rules'), false);
+  }
+  const nestedPresence = parse(input); nestedPresence[2].freedom.final_rules = [{ action: null, network: null, ip: null, port: null, block_delay: null, unknown: parse('2.370') }];
+  const nestedText = stringify(nestedPresence); await update({ outboundsText: nestedText }); await open(2); await change('final_rules action', 'use');
+  for (const member of ['network', 'ip', 'port', 'block_delay']) await change(`${member} action`, 'use', 'Final rule 1');
+  await click(submit); assert.deepEqual(submitted()[2].freedom.final_rules, parse('[{"action":null,"network":[],"ip":[],"port":[],"block_delay":{},"unknown":2.370}]'));
+  await open(2); await change('final_rules action', 'use');
+  for (const member of ['action', 'network', 'ip', 'port', 'block_delay']) await change(`${member} action`, 'unset', 'Final rule 1');
+  await click(submit); assert.deepEqual(submitted()[2].freedom.final_rules, parse('[{"unknown":2.370}]'));
+  const unusual = parse(input); unusual[2].freedom.final_rules = [{ action: null, port: [{ from: parse('1e2'), to: null, unknown: false }], block_delay: {} }];
+  const unusualText = stringify(unusual); await update({ outboundsText: unusualText }); await open(2); await change('final_rules action', 'use');
+  await change('port action', 'use', 'Final rule 1'); await change('block_delay action', 'use', 'Final rule 1'); await click(submit); assert.equal(submissions.at(-1), unusualText);
+  await update({ outboundsText: input });
+
   for (const index of [1, 3]) {
     await open(index); await change('response action', 'use'); await change('response.type action', 'set');
     assert.equal(button(submit).props.disabled, true); assert.ok(!control('response.type value').findAllByType('option').some(e => e.props.value === 'custom'));
@@ -151,6 +223,9 @@ try {
     await update({ outboundsText: text, disabled: false }); assert.equal(button('Edit outbound direct fields').props.disabled, true);
   }
   for (const [index, path, malformed] of [
+    [0, ['freedom', 'final_rules'], {}], [0, ['freedom', 'final_rules'], [null]],
+    [0, ['freedom', 'final_rules'], [{ network: [1] }]], [0, ['freedom', 'final_rules'], [{ ip: 'bad' }]],
+    [0, ['freedom', 'final_rules'], [{ port: [null] }]], [0, ['freedom', 'final_rules'], [{ block_delay: [] }]],
     [0, ['freedom'], null], [1, ['blackhole'], []], [0, ['freedom', 'fragment'], 1],
     [0, ['freedom', 'fragment', 'length'], '1-2'], [0, ['freedom', 'fragment', 'interval'], []],
     [0, ['freedom', 'fragment', 'max_split'], false], [0, ['freedom', 'noises'], {}],
@@ -161,7 +236,7 @@ try {
     assert.equal(button('Edit outbound direct fields').props.disabled, true); assert.equal(dialogs().length, 0);
   }
   assert.equal(submissions.length, beforeBad);
-  console.log('OutboundDirectEditor public interactions: PASS (complete fields, nested/list/member presence, exact integers/tokens, stable noises, no-op/cancel, shapes and lifecycle)');
+  console.log('OutboundDirectEditor public interactions: PASS (complete fields, nested/list/member presence, exact integers/tokens, stable noises/final_rules, complete final_rules presence/gating, no-op/cancel, shapes and lifecycle)');
 } finally {
   if (renderer) await act(async () => renderer.unmount());
   delete globalThis.IS_REACT_ACT_ENVIRONMENT;

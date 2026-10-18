@@ -1,3 +1,4 @@
+import { applyFreedomFinalRules, freedomFinalRulesEdit, freedomFinalRulesInvalid, readFreedomFinalRules, type FinalRulesEdit } from './outboundFreedomFinalRulesFields';
 import { isLosslessNumber, parse, stringify } from 'lossless-json';
 import { applyFields, fieldEdits, fieldError, type FieldDefinition, type FieldEdit, type FieldEdits } from './xhttpFields';
 import type { PresenceAction, Row } from './finalMaskFields';
@@ -20,6 +21,7 @@ export type DirectRangeEdit = { action: PresenceAction; fields: FieldEdits };
 export type DirectNoiseEdit = { key: number; original: Row; fields: FieldEdits; delay: DirectRangeEdit };
 export type DirectEdit = {
   fields: FieldEdits;
+  finalRules: FinalRulesEdit;
   fragment: { action: PresenceAction; fields: FieldEdits; ranges: Record<typeof fragmentRanges[number], DirectRangeEdit> };
   noises: { action: PresenceAction; rows: DirectNoiseEdit[]; nextKey: number };
   response: { action: PresenceAction; type: FieldEdit };
@@ -40,6 +42,7 @@ export function readDirectObjects(outbound: DirectOutbound) {
   const value = outbound[outbound.protocol];
   if (!isObject(value)) throw new Error('Selected Freedom or Blackhole configuration must be an object.');
   if (outbound.protocol === 'blackhole') return { value, response: object(value.response, 'response') };
+  readFreedomFinalRules(value);
   const fragment = object(value.fragment, 'fragment');
   for (const name of fragmentRanges) object(fragment[name], `fragment.${name}`);
   if (value.noises != null && (!Array.isArray(value.noises) || !value.noises.every(isObject))) {
@@ -59,6 +62,7 @@ export function directEdit(outbound: DirectOutbound): DirectEdit {
   const { value, fragment = {}, noises = [], response = {} } = readDirectObjects(outbound);
   return {
     fields: fieldEdits(value, freedomFields),
+    finalRules: freedomFinalRulesEdit(outbound.protocol === 'freedom' ? value : {}),
     fragment: { action: 'keep', fields: fieldEdits(fragment, packetsFields), ranges: {
       length: rangeEdit(fragment.length, 'length'), interval: rangeEdit(fragment.interval, 'interval'), max_split: rangeEdit(fragment.max_split, 'max_split'),
     } },
@@ -73,7 +77,7 @@ const invalidFields = (definitions: FieldDefinition[], edits: FieldEdits) => def
 const invalidRange = (edit: DirectRangeEdit) => edit.action === 'use' && invalidFields(rangeFields, edit.fields);
 export function directInvalid(protocol: string, edit: DirectEdit): boolean {
   if (protocol === 'blackhole') return edit.response.action === 'use' && !!responseTypeError(edit.response.type);
-  return invalidFields(freedomFields, edit.fields) ||
+  return invalidFields(freedomFields, edit.fields) || freedomFinalRulesInvalid(edit.finalRules) ||
     (edit.fragment.action === 'use' && (invalidFields(packetsFields, edit.fragment.fields) || fragmentRanges.some((name) => invalidRange(edit.fragment.ranges[name])))) ||
     (edit.noises.action === 'use' && edit.noises.rows.some((row) => invalidFields(noiseFields, row.fields) || invalidRange(row.delay)));
 }
@@ -98,6 +102,7 @@ export function submitDirectFields(text: string, index: number, edit: DirectEdit
     });
   } else {
     applyFields(value, freedomFields, edit.fields);
+    applyFreedomFinalRules(value, edit.finalRules);
     presence(value, 'fragment', edit.fragment.action, () => {
       const next = { ...fragment };
       applyFields(next, packetsFields, edit.fragment.fields);
