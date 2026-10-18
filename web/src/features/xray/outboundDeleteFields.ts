@@ -45,6 +45,14 @@ export function checkOutboundDeletion(inputs: ReturnType<typeof readDeleteInputs
     if (i === index) return;
     reference(row.dependency_outbound_id, `outbounds[${i}].dependency_outbound_id`, target.id);
     dialer(row, `outbounds[${i}]`);
+    if (row.vless == null) return;
+    const path = `outbounds[${i}].vless`;
+    if (!isObject(row.vless)) issues.push(`${path} must be an object, absent or null.`);
+    else if (row.vless.download_settings != null) {
+      const downloadPath = `${path}.download_settings`;
+      if (!isObject(row.vless.download_settings)) issues.push(`${downloadPath} must be an object, absent or null.`);
+      else dialer(row.vless.download_settings, downloadPath);
+    }
   });
   return { target, issues, remove: () => stringify(inputs.outbounds.filter((_, i) => i !== index), null, 2)! };
 }

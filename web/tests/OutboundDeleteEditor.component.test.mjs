@@ -33,12 +33,48 @@ try {
   }
   const target={id:' id ',tag:' tag ',protocol:'http',http:null,dependency_outbound_id:17,sockopt:42};
   const survivor={id:'keep',tag:'keep',protocol:'vless',opaque:{default_outbound_id:target.id},vless:{sockopt:{dialerProxy:target.tag}}};
-  const blocked=async(ins,outs,paths)=>{
-    await update({inboundsText:stringify(ins),outboundsText:stringify(outs)});await click('Delete outbound');await select(0);
+  const blocked=async(ins,outs,paths,index=0)=>{
+    await update({inboundsText:stringify(ins),outboundsText:stringify(outs)});await click('Delete outbound');await select(index);
     assert.equal(button('Review outbound deletion').props.disabled,true);for(const path of paths)assert.ok(alerts().includes(path),path);
     await click('Cancel outbound deletion');
   };
   await blocked([{default_outbound_id:target.id,sockopt:{dialerProxy:target.tag}}],[target,{...survivor,dependency_outbound_id:target.id,sockopt:{dialerProxy:target.tag}}],['inbounds[0].default_outbound_id','inbounds[0].sockopt.dialerProxy','outbounds[1].dependency_outbound_id','outbounds[1].sockopt.dialerProxy']);
+  const download = value => ({...survivor,vless:{download_settings:{sockopt:{dialerProxy:value}}}});
+  const downloadPath = 'outbounds[1].vless.download_settings.sockopt.dialerProxy';
+  await blocked([{default_outbound_id:target.id,sockopt:{dialerProxy:target.tag}}],
+    [target,{...download(target.tag),dependency_outbound_id:target.id,sockopt:{dialerProxy:target.tag,penetrate:true}}],
+    ['inbounds[0].default_outbound_id','inbounds[0].sockopt.dialerProxy','outbounds[1].dependency_outbound_id','outbounds[1].sockopt.dialerProxy',downloadPath]);
+  // Saved typed carriers count regardless of protocol, active transport or penetrate.
+  for(const protocol of ['vless','freedom','unknown']) {
+    await blocked([], [target,{...download(target.tag),protocol,sockopt:{penetrate:true},
+      vless:{transport:{Kind:'raw'},download_settings:{sockopt:{dialerProxy:target.tag}}}}], [downloadPath]);
+  }
+  await blocked([], [survivor,target,download(target.tag)], ['outbounds[2].vless.download_settings.sockopt.dialerProxy'],1);
+  for(const value of [false,7,[],{}]) await blocked([], [target,download(value)], [downloadPath]);
+  for(const [part,path] of [['vless','outbounds[1].vless'],['download_settings','outbounds[1].vless.download_settings'],['sockopt','outbounds[1].vless.download_settings.sockopt']]) {
+    for(const value of [false,7,[],'text']) {
+      const row=download(target.tag);
+      if(part==='vless') row.vless=value;
+      else if(part==='download_settings') row.vless.download_settings=value;
+      else row.vless.download_settings.sockopt=value;
+      await blocked([], [target,row], [path]);
+    }
+  }
+  const allowed=async row=>{
+    const own={...target,vless:{download_settings:{sockopt:{dialerProxy:target.tag}}}};
+    const n=submissions.length;await update({inboundsText:'[]',outboundsText:stringify([own,row])});
+    await click('Delete outbound');await select(0);assert.equal(button('Review outbound deletion').props.disabled,false);
+    await click('Review outbound deletion');await click('Confirm deletion to local Draft');
+    assert.equal(submissions.length,n+1);assert.deepEqual(parse(submissions.at(-1)),parse(stringify([row])));
+  };
+  for(const value of [undefined,null,'',target.id,'tag']) await allowed(download(value));
+  for(const value of [undefined,null]) {
+    await allowed({...survivor,vless:value});
+    await allowed({...survivor,vless:{download_settings:value}});
+    await allowed({...survivor,vless:{download_settings:{sockopt:value}}});
+  }
+  await allowed({...survivor,vless:{download_settings:{opaque:{sockopt:{dialerProxy:target.tag}},
+    download_settings:{sockopt:{dialerProxy:target.tag}}}},opaque:{vless:{download_settings:{sockopt:{dialerProxy:target.tag}}}}});
   for(const value of [undefined,null,'']) {
     await update({inboundsText:stringify([{default_outbound_id:value,sockopt:{dialerProxy:value},port:'unvalidated',protocol:17}]),outboundsText:stringify([target,{...survivor,dependency_outbound_id:value,sockopt:{dialerProxy:value}}])});
     await click('Delete outbound');await select(0);assert.equal(button('Review outbound deletion').props.disabled,false);await click('Review outbound deletion');await click('Confirm deletion to local Draft');

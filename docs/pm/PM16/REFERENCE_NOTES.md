@@ -1,5 +1,11 @@
 # PM16 表单 Reference
 
+## 原 Delete 独立下载 dialer 保护 #2113
+
+PM 实读固定 3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e` 的 OutboundsTab mutate/confirmDelete 与 reference-cleanup plan/apply 全部适用函数，采用明确对象、影响显示和独立确认；拒绝普通 JSON 克隆及 tag 级联清路由/balancer/observer/dialer。固定 Xray-core `5ca6f4b7d4dc20a881d4330e498892697627ec0c` 的 splithttp 下层 memory/Sockopt、getHTTPClient、parent penetrate、DialSystem/GetHandler 和 handler manager 证明 dialer 消费精确 tag，缺 handler 运行时报错。parent penetrate 在内存覆盖不取消 XUI 已保存的一层下载引用。
+
+实际源/hash在本人 `.local/download-delete-guard/startup/source-read.json`；原 helper 四类引用漏此已知 typed 路径，沿原必要 object/string guard 补齐，不做普通来源/transport validator前置、不递归 opaque。[完整合同](workers/outbound-download-delete-guard.md)保全部 VLESS 排除及原 Copy，Worker 自己实读并独立封存预期；Compile 不声明 Core 网络/Push/applied。
+
 ## 普通 VLESS 同节点 Copy #2111
 
 PM 本人实读固定3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e` 的 `frontend/src/lib/xray/inbound-clone.ts` 全文、`frontend/src/pages/xray/outbounds/OutboundsTab.tsx` mutate/openAdd/openEdit/onConfirm/confirmDelete与protocols/vless.tsx；固定Xray-core `5ca6f4b7d4dc20a881d4330e498892697627ec0c` 的 `infra/conf/vless.go` outbound config/Build。实际文件/hash取PM assigned `.local/vless-copy/startup/reference-read.json`。采用明确选源、完整配置复用、独立对象/local append和远端id/level/flow/encryption消费；Reference inbound clone不是同题outbound Copy实现，XUI原#1957是直接机制。

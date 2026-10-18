@@ -1,5 +1,7 @@
 # 当前节点六普通出站显式本地删除 #1999
 
+当前补齐一层 typed 独立下载 dialer 引用保护取 [#2113 完整新合同](outbound-download-delete-guard.md)；原六候选、全部 VLESS 排除、四引用/最终确认/保存链和下方历史完整亲验保持。本文件旧 Role/树/材料不恢复，本题新 PM/Worker 各自按新合同启动与独立封存证明。
+
 ## 当前合同 v1：已接通并经 PM 独立亲验
 
 唯一结果：[Issue #1999](https://github.com/wcyws/xui/issues/1999) 的正常 Xray 当前同 Node local 删除，沿原 Save、同 DB/key 新 Controller/browser 重开和原 Compile 消费。integrating `PM16-1999` 直属稳定 `SUPERVISOR`；唯一产品分支 `codex/pm16-outbound-delete`，初始基线 `d94bb2a9b7e7f69ee65172ea4fcff0a9b44da3eb`。原指派和全部边界取 `/work/xui/.local/supervisor-outbound-delete-20261011/assignment.md`，公开周期取 [#1403](https://github.com/wcyws/xui/issues/1403#issuecomment-6104289753)。旧 accepted 不恢复。
