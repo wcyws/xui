@@ -174,9 +174,9 @@ Zcode：本轮fresh四公开label队列为空；这是主线核心consumer，DTO
 
 ## 普通 VLESS 与原内部出站 FinalMask current consumer #2107
 
-[#2107完整合同](outbound-vless-upstream-finalmask-form.md)在原 C29-F06 FinalMask 同一selector/dialog/Submit追加普通 RAW/XHTTP/WS/gRPC matching 对象，复用成熟来源 reader；原内部 RAW+REALITY/HY2、只写所选nested final_mask、完整有序TCP4/UDP8 opaque settings/QUIC14/Hop、身份/独立download/原formsEditKey-noop双向失效/两REALITY guard 保持。原Save/同DB-key新Controller PID-profile全实际控件回读/完整12字段Compile仍唯一消费链，本次实现和PM独立亲验待完成。local/typed/renderer分开，nil settings Save/wire为own null、原控件Set回读null；无Go/API/Core/网络/Push/applied扩展。
+[#2107完整合同](outbound-vless-upstream-finalmask-form.md)在原 C29-F06 FinalMask 同一selector/dialog/Submit追加普通 RAW/XHTTP/WS/gRPC matching 对象，复用成熟来源 reader；原内部 RAW+REALITY/HY2、只写所选nested final_mask、完整有序TCP4/UDP8 opaque settings/QUIC14/Hop、身份/独立download/原formsEditKey-noop双向失效/两REALITY guard 保持。原Save/同DB-key新Controller PID-profile全实际控件回读/完整12字段Compile仍唯一消费链，本次两文件实现和PM独立正常production亲验已通过：全45值控件与三精简transport、六次完整12字段严格type等值、TCP Unset及原congestion失败/显式恢复，全库pure零写/四Save仅目标三列+1；产品及必要current/catalog同[PR #2108](https://github.com/wcyws/xui/pull/2108)，完整原件取[本题验收](outbound-vless-upstream-finalmask-form.md#pm-独立验收与产品收口)。local/typed/renderer分开，nil settings Save/wire为own null、原控件Set回读null；无Go/API/Core/网络/Push/applied扩展。
 
-原 [#1940独立验收](outbound-vless-finalmask-form.md#pm-独立验收与交付)已证明内部RAW+REALITY全部45值控件原Save/新PID-profile实际回读/原Compile及真实congestion失败恢复，全schema/14表pure零写/Save仅目标三列+1及身份独立A-B历史保全；原acceptance正文保持，不据此预写本题普通四transport已验收。完整新材料/独立预选与本次结果只取#2107合同。
+原 [#1940独立验收](outbound-vless-finalmask-form.md#pm-独立验收与交付)已证明内部RAW+REALITY全部45值控件原Save/新PID-profile实际回读/原Compile及真实congestion失败恢复，全schema/14表pure零写/Save仅目标三列+1及身份独立A-B历史保全；原acceptance正文保持；本题普通四transport依据PM新的独立生产证明。完整新材料/独立预选与本次结果只取#2107合同。
 
 ## 普通 VLESS 出站组合 consumer #2099
 
