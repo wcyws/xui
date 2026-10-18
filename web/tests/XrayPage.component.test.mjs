@@ -1369,14 +1369,18 @@ try {
     await outboundSOChange('sockopt action', 'use'); await outboundSOChange('mark action', 'set'); await outboundSOChange('mark value', value);
   };
   const submitOutboundSO = async () => { await act(async () => outboundSODlg()[0].findAllByType('button').find(e => e.children.join('') === 'Submit Sockopt to local Draft').props.onClick()); };
+  const openFreedomSO = async () => {
+    const index = parse(area('outbounds').props.value).findIndex(row => row.protocol === 'freedom');
+    await basicChange('Existing local Sockopt outbound', String(index)); await click('Edit outbound Sockopt fields');
+  };
   const beforeOutboundSO = Object.fromEntries(['inbounds','outbounds','core','raw_patch'].map(group => [group, area(group).props.value]));
-  await openOutboundSO(); await outboundSOSet('111'); await click('Cancel Sockopt edit'); assert.equal(area('outbounds').props.value, beforeOutboundSO.outbounds);
+  await openFreedomSO(); await outboundSOSet('111'); await click('Cancel Sockopt edit'); assert.equal(area('outbounds').props.value, beforeOutboundSO.outbounds);
   await click('Compile saved Draft'); await click('Compare saved Draft with last confirmed applied revision');
-  await openOutboundSO(); await outboundSOSet('-2147483648'); const outboundSOCalls = calls.length;
+  await openFreedomSO(); await outboundSOSet('-2147483648'); const outboundSOCalls = calls.length;
   await submitOutboundSO(); assert.equal(calls.length, outboundSOCalls);
   assert.equal(renderer.root.findAll(e => e.props['aria-label'] === 'Compiled Draft preview' || e.props['aria-label'] === 'Draft versus applied revision').length, 0);
   const submittedOutboundSO = area('outbounds').props.value, expectedOutboundSO = parse(beforeOutboundSO.outbounds);
-  expectedOutboundSO.find(row => row.id === 'hy2-existing').sockopt = { ...expectedOutboundSO.find(row => row.id === 'hy2-existing').sockopt, mark: parse('-2147483648') };
+  expectedOutboundSO.find(row => row.protocol === 'freedom').sockopt = { ...expectedOutboundSO.find(row => row.protocol === 'freedom').sockopt, mark: parse('-2147483648') };
   assert.deepEqual(parse(submittedOutboundSO), expectedOutboundSO);
   for (const group of ['inbounds','core','raw_patch']) assert.equal(area(group).props.value, beforeOutboundSO[group]);
   failSave = true; await click('Save Draft'); assert.equal(area('outbounds').props.value, submittedOutboundSO); assert.deepEqual(stored.document.outbounds, parse(beforeOutboundSO.outbounds));
@@ -1387,9 +1391,9 @@ try {
     [openOutboundHY,'Submit Hysteria2 to local Draft','Edit outbound Hysteria2 fields'],
     [openOutboundTLS,'Submit Hysteria2 TLS to local Draft','Edit outbound Hysteria2 TLS fields'],
     [openOutboundFM,'Submit Hysteria2 FinalMask to local Draft','Edit outbound Hysteria2 FinalMask fields']]) {
-    await openOutboundSO(); await outboundSOSet('222'); await openOriginal(); await click(submitLabel);
+    await openFreedomSO(); await outboundSOSet('222'); await openOriginal(); await click(submitLabel);
     assert.equal(outboundSODlg().length, 0, `${submitLabel} no-op must invalidate outbound Sockopt`);
-    await openOriginal(); await openOutboundSO(); await submitOutboundSO();
+    await openOriginal(); await openFreedomSO(); await submitOutboundSO();
     assert.equal(renderer.root.findAll(e => e.props.role === 'dialog' && e.props['aria-label'] === dialogLabel).length, 0, `Sockopt no-op invalidates ${dialogLabel}`);
     assert.equal(area('outbounds').props.value, submittedOutboundSO);
   }
@@ -1397,15 +1401,15 @@ try {
   for (const [deferName, generate, requests] of [['pair','Generate REALITY key pair',pairRequests],['short','Generate and add one server ShortID',shortIDRequests]]) {
     await openReality(); if (deferName === 'pair') deferPair = true; else deferShortID = true;
     await act(async () => { button(generate).props.onClick(); }); const request = requests.at(-1);
-    await openOutboundSO(); await submitOutboundSO(); assert.equal(request.signal.aborted, true);
+    await openFreedomSO(); await submitOutboundSO(); assert.equal(request.signal.aborted, true);
     await act(async () => request.resolve()); if (deferName === 'pair') deferPair = false; else deferShortID = false;
   }
   assert.doesNotMatch(area('inbounds').props.value, /late-private|fedcba9876543210/);
-  for (const group of ['inbounds','outbounds']) { await openOutboundSO(); await outboundSOSet('333'); await edit(group, area(group).props.value); assert.equal(outboundSODlg().length, 0); }
-  await openOutboundSO(); await edit('core', area('core').props.value); await edit('raw_patch', area('raw_patch').props.value);
+  for (const group of ['inbounds','outbounds']) { await openFreedomSO(); await outboundSOSet('333'); await edit(group, area(group).props.value); assert.equal(outboundSODlg().length, 0); }
+  await openFreedomSO(); await edit('core', area('core').props.value); await edit('raw_patch', area('raw_patch').props.value);
   assert.equal(outboundSODlg().length, 1); await click('Cancel Sockopt edit');
-  for (const action of ['Save Draft','Compile saved Draft','Reload saved Draft']) { await openOutboundSO(); await outboundSOSet('444'); await click(action); assert.equal(outboundSODlg().length, 0); }
-  await openOutboundSO(); await click('Restore selected Document'); await click('Confirm restore'); assert.equal(outboundSODlg().length, 0);
+  for (const action of ['Save Draft','Compile saved Draft','Reload saved Draft']) { await openFreedomSO(); await outboundSOSet('444'); await click(action); assert.equal(outboundSODlg().length, 0); }
+  await openFreedomSO(); await click('Restore selected Document'); await click('Confirm restore'); assert.equal(outboundSODlg().length, 0);
   savedBasicVersion = Number(stored.draft_version);
   console.log('Outbound Sockopt -> original local/Save failure retention, fifteen forms reciprocal no-op, generation/text/pending/reload/restore: PASS (HTTP simulated)');
 

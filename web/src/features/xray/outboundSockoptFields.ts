@@ -1,9 +1,14 @@
 import { stringify } from 'lossless-json';
 import { readProxyOutbounds } from './outboundProxyFields';
-import { applySockoptFields } from './sockoptFields';
+import { applySockoptValue, readSockoptValue, type SockoptInbound } from './sockoptFields';
 
 export const readSockoptOutbounds = readProxyOutbounds;
-export function submitOutboundSockoptFields(text: string, index: number, ...edits: Parameters<typeof applySockoptFields> extends [unknown, ...infer Edits] ? Edits : never) {
+export function readOutboundSockoptObject(outbound: SockoptInbound) {
+  if (!outbound || !['freedom', 'vless', 'hysteria2'].includes(outbound.protocol)) throw new Error('Select an existing Freedom, VLESS or Hysteria2 outbound.');
+  return readSockoptValue(outbound.sockopt);
+}
+export function submitOutboundSockoptFields(text: string, index: number, ...edits: Parameters<typeof applySockoptValue> extends [unknown, ...infer Edits] ? Edits : never) {
   const outbounds = readSockoptOutbounds(text);
-  return applySockoptFields(outbounds[index], ...edits) ? stringify(outbounds, null, 2)! : text;
+  readOutboundSockoptObject(outbounds[index]);
+  return applySockoptValue(outbounds[index], ...edits) ? stringify(outbounds, null, 2)! : text;
 }

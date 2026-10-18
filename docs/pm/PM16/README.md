@@ -1,6 +1,12 @@
 # PM16 — Web Application & Operations UI
 
-## 当前 Freedom final_rules 完整字段表单 #2101
+## 当前 Freedom 同级 Sockopt consumer #2103
+
+integrating `PM06-2103` 直属稳定 `SUPERVISOR`，按 [完整冻结合同 v1](../PM06/workers/freedom-sockopt.md)接原 OutboundSockopt 同一 selector/dialog/Submit 的已有 Freedom，完整 20/HE4/custom 每行六 string/XFF 原纯值控件，沿原 Save/同 DB-key 新 Controller-browser 全实际控件回读/完整十二字段 Compile。C13-F05 已保 carrier，C17-F03 同时接唯一现 RenderSockopt，Freedom streamSettings 仅 sockopt；所有已存 Freedom（含零值/原 helper 真失败）都纳入独立完整 literal。PM06 管唯一 detached Worker并亲验/review-merge，本题必要 Web current/catalog 同一产品 PR，永久 PM16 owner 不变。
+
+PM06 已以派前不同 Juniper/Hazel完整literal亲跑新 DB/key正常 embedded SPA：两目标全部实际控件Submit/原Save/新PID-profile全回读、七次完整十二字段Compile全等，精确大uint64、HE零值/Unset、原helper真HTTP失败及显式恢复通过；四Save仅目标三列+1、46 schema/22表/42行/3 BLOB保全。原lossless/presence/容器动作/稳定列表、editGroup/formsEditKey/no-op双向失效与两REALITY guard的相关检查通过；Freedom无transport/security Kind，入站两协议与其他四出站不扩。完整证据见 [独立验收](../PM06/workers/freedom-sockopt.md#pm-独立验收与产品收口)，产品与本题current/catalog同 [PR #2104](https://github.com/wcyws/xui/pull/2104)，精确生命周期取原Issue/消息箱；#2101/#2099/#2097与旧#1926证明复用，accepted角色不恢复。
+
+## 已交 Freedom final_rules 完整字段表单 #2101
 
 唯一新正式 integrating **PM16-2101** 直属稳定 **SUPERVISOR**，[#2101](https://github.com/wcyws/xui/issues/2101)、领域 [#5](https://github.com/wcyws/xui/issues/5)、[派工前周期](https://github.com/wcyws/xui/issues/1403#issuecomment-6243690643)。[完整合同 v1](workers/outbound-freedom-final-rules-form.md)已实现原 Freedom/Blackhole selector/Direct Submit 内所选 Freedom 的有序 final_rules 全部控件：action 原 string、network/ip 有序 string 列表、port 有序 uint32 from/to 对象、block_delay 可选 int32 from/to 对象。Keep/Use/Unset、稳定行 Add/Remove、父动作暂存及原 lossless/key/两 guard 沿现入口；原常用/fragment/noises、Blackhole、身份/其他 arm 保留。实际证明取 [PM 独立验收](workers/outbound-freedom-final-rules-form.md#pm-独立验收与交付)，固定 Reference 取 [REFERENCE_NOTES](REFERENCE_NOTES.md)。
 

@@ -1,5 +1,7 @@
-# 已有 VLESS / Hysteria2 出站完整 Sockopt / Happy Eyeballs 表单 — #1926
+# 原完整出站 Sockopt / Happy Eyeballs 表单 — #1926 / 当前 Freedom #2103
 
+
+当前 [#2103](../../PM06/workers/freedom-sockopt.md)由 integrating PM06 在本原 selector/dialog/Submit 加已有 Freedom，沿同级原完整纯值 controls/Save/重开/完整 Compile；Freedom streamSettings 仅 sockopt，旧保存与零值及原 helper 失败也实际消费。PM06 已用派前不同完整literal亲跑正常Save/同库新PID-profile全控件回读/七次完整Compile、HE Unset及原HTTP失败显式恢复通过；该新任务是当前Freedom行为/路径/独立证明入口；以下 #1926 Role/环境/allowlist/材料和已验两目标结果保留原时点，不作为新派工规则。入站 gate 与其他四出站不扩、原身份/key/两 guard/其他 arm 保持。
 ## 目标、版本与执行者
 
 合同 v1，源基线 `434a11145ecd7c5bc4ebfd534e3fa49f1eb0c1db`。Owner/integrating `PM16-1926` 直属稳定 `SUPERVISOR`；唯一正式 `WORKER-PM16-1926` 直属 `PM16-1926`，任务 [#1926](https://github.com/wcyws/xui/issues/1926)、tracking [#5](https://github.com/wcyws/xui/issues/5)。唯一产品 branch `codex/pm16-outbound-sockopt-form-1926`；PM assigned `/work/xui/.worktrees/pm16-outbound-sockopt-form-1926`，Worker 从本合同冻结提交分配 `/work/xui/.worktrees/worker-pm16-outbound-sockopt-form-1926` 的 detached checkout，返回提交，不另开分支/PR。
@@ -14,13 +16,13 @@ PM实际 Sol/max、never/full，root自有 HOME=/root、CODEX_HOME=/root/.codex 
 
 原完整指派 `/work/xui/.local/supervisor-hysteria-finalmask-20261008/next-product-assignment.md` 为只读来源。完整适用 current：WEB 的 Typed Draft workspace/Production executable；PRODUCT 的产品定义/P0/高级身份/保存应用/中转内部凭据/非目标；ARCHITECTURE 总体框架/单一生成路径/依赖方向；CONFIG_FIELDS 传输分层/C16.1。catalog CSV/MD同文后完整读 C29-F04/F06、C13-F06/F07、C17-F03、C16-F01/F02/F03/F04及PM06四provider任务的有效合同；Draft工作区完整消费行为与本页完整字段语义不可用历史摘要代替。PM已核九段CSV/MD正文同文，结果 `.local/outbound-sockopt-form/catalog-same-text.json`；旧catalog简述不改变provider详细合同中的HE warning及原默认值。
 
-真实链：C29-F04 `texts.outbounds`→C29-F06新表单→原 `editGroup('outbounds',...)`/PATCH→typed `drafts.OutboundConfig.Sockopt`→preview.outboundCarriers→BuildNodeIR→C13-F06/F07保同级Sockopt→C17-F03→C16-F03（F01/F02，F01内F04）→`streamSettings.sockopt`。只有VLESS/Hysteria2生成streamSettings，无其他协议Sockopt consumer；不新增Go/API/schema/renderer或直接调用边。
+真实链：C29-F04 `texts.outbounds`→C29-F06新表单→原 `editGroup('outbounds',...)`/PATCH→typed `drafts.OutboundConfig.Sockopt`→preview.outboundCarriers→BuildNodeIR→C13-F06/F07保同级Sockopt→C17-F03→C16-F03（F01/F02，F01内F04）→`streamSettings.sockopt`。原 #1926 只有 VLESS/Hysteria2 生成 streamSettings；当前 #2103 对全部 Freedom 经同一 C17-F03→C16-F03 输出仅 sockopt 的 streamSettings，原 helper 和直接调用边不变。其他四协议仍无 Sockopt stream；本页旧 #1926 两协议独立证明保持。
 
 VLESS原RAW+REALITY和系统内部 `service_uuid` 限制保持；合法endpoint/内部凭据是证明的预备输入，不新增用户凭据控件或Relay管理能力。Hysteria2 endpoint/Auth/TLS/FinalMask、所有xmux/mux/协议arm及其他组均不编辑。id/tag/protocol/send_through/dependency_outbound_id与所选协议臂实际transport/security Kind只读，不切协议、不新增/删除/复制/重排出站，不扫描或修复无关协议配置。
 
 ## 全字段、表示与冻结交互
 
-只选当前local已有protocol=vless/hysteria2；唯一目标 `outbounds[index].sockopt`，不写vless/hysteria2 arm副本或transport.sockopt。完整复用已交入站表单语义，保持原入站行为。
+当前同一 selector 选已有 protocol=vless/hysteria2/freedom；唯一目标 `outbounds[index].sockopt`，不写协议 arm 副本或 transport.sockopt。完整复用原纯值 controls，保持原入站两协议 gate；Freedom 只读身份而没有 transport/security Kind。原 #1926 独立生产输入与证明仍限 VLESS/Hysteria2。
 
 | 精确 JSON 字段 | Set 类型 |
 |---|---|

@@ -1,5 +1,11 @@
 # PM06 当前 Reference
 
+## Freedom 同级 Sockopt
+
+#2103 PM 实读固定只读 Xray-core `5ca6f4b7d4dc20a881d4330e498892697627ec0c` 的 `infra/conf/transport_sockopt.go` 完整 Sockopt/HE/Build 与 `infra/conf/xray.go` 的 OutboundDetourConfig.Build sender/stream 路径；Sockopt 属于出站 sender stream，Freedom 可仅有 sockopt，不须 network/security。复用 XUI 唯一现 RenderSockopt，完整 20 wire 与 HE 0→1/4 只输出，原持久与 helper 不改。字段范围、真实失败和最小正常链见 [本题冻结合同](workers/freedom-sockopt.md)。
+
+实读 3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e` 的 outbound wire adapter rawToForm/formToWire 与 outbound modal hydrate/onOk/SockoptForm rendering。采用非 stream 协议同级 Sockopt 与正常控件 round-trip；拒绝默认 seed/normalize、联清/修复/trim/额外校验与其他协议扩展。按真实 XUI 原纯值 controls 最小复用，入站 gate 仍 VLESS/HY2；无新 manifest ID，不复制 Reference 业务代码或声明平台网络效果。必要实读副本/hash 封存自身 `.local/freedom-sockopt/reference/`；Worker 独立读实际固定源码。
+
 ## 独立 DownloadSettings
 
 #2095 实读干净共享 Xray-core `5ca6f4b7d4dc20a881d4330e498892697627ec0c` 的 SplitHTTPConfig/Build、StreamConfig/Build → memory settings → splithttp decideHTTPVersion/getHTTPClient/Dial、client 请求响应、hub session map、DialSystem/DefaultSystemDialer；3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e` 的 xhttp/stream schema、实际 outbound form、hydrate/raw adapter/normalize。完整本题函数位置及行为取 [冻结任务](workers/xhttp-download-settings.md#固定-core-语义与-reference-取舍)，Reviewer 原件只证明来源，不替代 PM 判断或产品验收。
