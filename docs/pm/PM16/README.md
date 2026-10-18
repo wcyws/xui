@@ -1,16 +1,18 @@
 # PM16 — Web Application & Operations UI
 
-## 已亲验 #2113：原 Delete 保护独立下载 dialer 引用
+## 当前 #2115：普通 VLESS 同节点显式单删
 
-唯一 integrating `PM16-2113` 直属 `SUPERVISOR`，按 [完整冻结合同](workers/outbound-download-delete-guard.md)管理唯一正式 Worker。原六 Delete 增加存活 typed `vless.download_settings.sockopt.dialerProxy` 精确 tag 保护及完整位置；用户经原下载 Sockopt 表单明确改保留 tag，再原最终确认单删、Save、同 DB/key 新 Controller/browser 实际控件回读与完整十二字段 Compile。全部 VLESS 仍不进 Delete，普通四 Copy 与原六 Copy 保持。
+唯一 integrating `PM16-2115` 直属稳定 `SUPERVISOR`，有效 assignment 冻结 [#2115](https://github.com/wcyws/xui/issues/2115)、领域 [#5](https://github.com/wcyws/xui/issues/5)、[派前周期](https://github.com/wcyws/xui/issues/1403#issuecomment-6250277823)。唯一 [合同 v1](workers/outbound-vless-delete-form.md)给原 Delete 接成熟 reader 接受的普通 RAW/XHTTP/WS/gRPC matching 来源；内部/双源/非string service_uuid与坏matching排除，原六/全部存活 typed ID-tag含下载dialer引用/独立最终确认/单index/lossless/原Save和完整Compile保持。旧allVLESS排除是历史已交边界，本题采用指派调查后的普通来源边界。
 
-PM 已审八行产品、两定向测试、原 provider/固定 Reference 与六份可参数化材料，以派前不同 Hazel/Ash/Cedar 完整 Document/十二字段 literal、新 DB/key 正常 production 首次独立亲跑通过，预期零修订。实际引用阻止/Cancel、原下载明确改保留 tag、独立确认单删、原 Save/同库两新 PID-profile 实际控件和三次完整 Compile 全等；七 pure 及启停全 46 schema/22 表/44 行/3 BLOB 保全，唯一 Save 仅目标三列/version+1。组件/必要 Page/TS-normalbuild 通过；产品和必要 current/catalog 同唯一 PR，精确 review/merge 与 Worker 验收归档/必要原件/树收口取 [独立验收](workers/outbound-download-delete-guard.md#pm-独立验收与产品收口)及原 Issue/消息箱。旧 #2111 accepted 完整成果按版本复用，PM 原树/branch 留 Supervisor。
+PM Sol/max、自有capi/never-full/assigned唯一branch和baseline已实核，派前本人不同input、八完整Document/两十二字段literal、新DB-key和作者/hash已seal。合同先发布，唯一正式detached Sol/high Worker随后由PM创建；产品仅原Delete helper及必要Editor，两个定向测试，Page/reader/Copy/Create/Go/API/schema/renderer/deps只读，无辅助agent或业务代码/fallback删除授权。独立完整diff和材料审查、本人正常production关键链亲跑、同唯一PR的必要current/catalog、exact-head review/merge与Worker职责/原件/资源交清全部完成才delivered，checkpoint非审批，当前尚未实现/亲验。
+
+#2113原一层下载引用保护与完整已验结果按未改版本复用，见 [原完整合同与独立验收](workers/outbound-download-delete-guard.md#pm-独立验收与产品收口)；原seal零修订、三原失败、八行产品/两定向测试/六份参数化材料和Hazel/Ash/Cedar完整Document/十二字段证明保留。#2113当时全部VLESS不进Delete的历史限制不作为本题新合同；原#2111/#2109/#2107 own-null/r2及六Sockopt成果不重跑、不恢复accepted。PM原树/branch留Supervisor，必要资源最终给稳定PATH_MAP。
 
 ## 已亲验 #2111：普通 VLESS 同节点 Copy
 
-唯一新正式 integrating `PM16-2111` 直属稳定 `SUPERVISOR`，[#2111](https://github.com/wcyws/xui/issues/2111)、tracking [#5](https://github.com/wcyws/xui/issues/5)、[派前周期](https://github.com/wcyws/xui/issues/1403#issuecomment-6247357483)。[完整冻结合同](workers/outbound-vless-copy-form.md)给原 Copy 接普通 RAW/XHTTP/WS/gRPC matching 源，复用成熟普通来源 reader；仅新外层 ID/tag 改变，现表单独立编辑→原 Save→同 DB/key 新 Controller PID/profile 全本次实际控件回读→完整十二字段 Compile，原入站明确副本 ID 后按新 tag 路由。原六 Copy 行为及 Delete 六集合/all-VLESS 排除保持；Page/Go/reader/Create/参数控件只读。
+唯一新正式 integrating `PM16-2111` 直属稳定 `SUPERVISOR`，[#2111](https://github.com/wcyws/xui/issues/2111)、tracking [#5](https://github.com/wcyws/xui/issues/5)、[派前周期](https://github.com/wcyws/xui/issues/1403#issuecomment-6247357483)。[完整冻结合同](workers/outbound-vless-copy-form.md)给原 Copy 接普通 RAW/XHTTP/WS/gRPC matching 源，复用成熟普通来源 reader；仅新外层 ID/tag 改变，现表单独立编辑→原 Save→同 DB/key 新 Controller PID/profile 全本次实际控件回读→完整十二字段 Compile，原入站明确副本 ID 后按新 tag 路由。#2111当时原六Copy及Delete六集合/all-VLESS排除保持；当前Delete接续以[#2115合同](workers/outbound-vless-delete-form.md)为准，原六行为保持。Page/Go/reader/Create/参数控件只读。
 
-PM已独立审完整spec/provider/固定Reference、产品diff与Worker六份caller source/不同封存，以派前本人Rowan/Maple/Alder/Linden原input/四完整Document/三完整十二字段literal、新DB及本人原新key正常production第一次亲跑通过，预期零修订。四成功全原Copy，rich副本原控件独立改address/Path及源临时修改恢复；同DB-key三PID/profile实际四ID/tag/六连接/matching-security和rich download/Sockopt-HE/XMUX/Mux/FinalMask own-null回读，六次完整十二字段Compile/明确ID新tag路由、原duplicate失败无data/Basic恢复均通过。31pure及启停全46schema/22表44行3BLOB保全，四Save仅目标三列各+1；Copy/两targeted Page/full Page/TS-normalbuild通过。完整source/原预期/HTTP/控件/DB/cleanup与限制取[本题独立验收](workers/outbound-vless-copy-form.md#pm-独立验收与产品收口)，产品和必要current/catalog八字段同唯一PR，精确review-merge/Issue/#5/Worker验收归档与必要资源事实沿原任务。PM原树/branch留Supervisor，跨节点/内部Relay Copy、Delete新资格、Profile与Core/网络/Push保持后继边界。
+PM已独立审完整spec/provider/固定Reference、产品diff与Worker六份caller source/不同封存，以派前本人Rowan/Maple/Alder/Linden原input/四完整Document/三完整十二字段literal、新DB及本人原新key正常production第一次亲跑通过，预期零修订。四成功全原Copy，rich副本原控件独立改address/Path及源临时修改恢复；同DB-key三PID/profile实际四ID/tag/六连接/matching-security和rich download/Sockopt-HE/XMUX/Mux/FinalMask own-null回读，六次完整十二字段Compile/明确ID新tag路由、原duplicate失败无data/Basic恢复均通过。31pure及启停全46schema/22表44行3BLOB保全，四Save仅目标三列各+1；Copy/两targeted Page/full Page/TS-normalbuild通过。完整source/原预期/HTTP/控件/DB/cleanup与限制取[本题独立验收](workers/outbound-vless-copy-form.md#pm-独立验收与产品收口)，产品和必要current/catalog八字段同唯一PR，精确review-merge/Issue/#5/Worker验收归档与必要资源事实沿原任务。PM原树/branch留Supervisor；普通同节点Delete现由#2115接续，跨节点/内部Relay Copy、Profile与Core/网络/Push保持后继边界。
 
 ## 已亲验 #2109：普通 VLESS 正常创建
 
