@@ -1,5 +1,7 @@
 # 现有出站 FinalMask 入口接入 VLESS RAW+REALITY — #1940
 
+当前普通 VLESS RAW/XHTTP/WS/gRPC matching 扩展由唯一新 [#2107完整合同](outbound-vless-upstream-finalmask-form.md)消费原同一 FinalMask 入口；本文件原已交范围/验收证据保持，旧Role/周期不恢复。
+
 ## 结果、职责与版本
 
 integrating `PM16-1940` 直属稳定 `SUPERVISOR`，任务 [#1940](https://github.com/wcyws/xui/issues/1940)、tracking [#5](https://github.com/wcyws/xui/issues/5)，涉及 C29-F04/F06。唯一产品分支 `codex/pm16-outbound-vless-finalmask-1940`，PM assigned `/work/xui/.worktrees/pm16-outbound-vless-finalmask-1940`，原基线 `dfd18d27c59036db8274af053ccfdebdb70b3d40`。合同 v1，冻结提交取本文件所在提交及原 Issue 启动回执。

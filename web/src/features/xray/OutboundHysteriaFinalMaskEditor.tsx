@@ -26,7 +26,7 @@ export function OutboundHysteriaFinalMaskEditor({ outboundsText, disabled, onSub
   const current = opened && !disabled && opened.text === outboundsText && !shapeError;
   return <section className="inbound-xhttp" aria-label="Outbound FinalMask editor">
     <h3>Outbound FinalMask fields</h3>
-    <p className="muted">Select an existing VLESS RAW+REALITY or Hysteria2 outbound in this local Draft. Edit vless.final_mask or hysteria2.final_mask. Submit locally, then Save Draft centrally. Compile previews saved values.</p>
+    <p className="muted">Select an existing ordinary VLESS RAW/XHTTP/WebSocket/gRPC, internal VLESS RAW+REALITY or Hysteria2 outbound in this local Draft. Submit locally, then Save Draft centrally. Compile previews saved values.</p>
     {inputs.error || shapeError ? <p role="alert" className="draft-edit-error">Cannot edit FinalMask fields: {inputs.error || shapeError} Original JSON is kept.</p> : null}
     {!inputs.error && available.length === 0 ? <p>No existing VLESS or Hysteria2 outbounds in the local Draft.</p> : null}
     {available.length > 0 || inputs.error ? <>

@@ -118,5 +118,31 @@ try {
   for(const mutate of [e=>e.vless=null,e=>e.vless.transport.Kind='xhttp',e=>e.vless.security.Kind='tls',e=>e.vless.security.Reality=[],e=>e.vless.final_mask={tcp:[null]}]){
     const e=parse(vtext);mutate(e[0]);await update({outboundsText:stringify(e)});await change('Existing local FinalMask outbound','0');assert.equal(button('Edit outbound FinalMask fields').props.disabled,true);assert.equal(dialogs().length,0);
   }
+  // Ordinary source uses the existing matching reader; internal targets retain their old gate.
+  for (const [kind,arm] of Object.entries({raw:'Raw',xhttp:'XHTTP',ws:'WS',grpc:'GRPC'})) {
+    for (const security of ['none','tls','reality']) {
+      const e=parse(vtext);delete e[0].vless.service_uuid;
+      e[0].vless.id='ordinary-auth';e[0].vless.transport={Kind:kind,[arm]:{untouched:9007199254740993n.toString()}};
+      e[0].vless.security={Kind:security,...(security==='none'?{}:{[security==='tls'?'TLS':'Reality']:{}})};
+      e[0].vless.download_settings={final_mask:{tcp:[{type:'xmc',settings:null}]},unknown:false};
+      for (const source of [undefined,null,'']) {
+        if(source===undefined)delete e[0].vless.service_uuid;else e[0].vless.service_uuid=source;
+        for(const id of [undefined,null,'']) {
+          if(id===undefined)delete e[0].vless.id;else e[0].vless.id=id;
+          const text=stringify(e);await update({outboundsText:text});await vopen();await vsubmit();assert.equal(submissions.at(-1),text);
+        }
+      }
+      const text=stringify(e);await update({outboundsText:text});await vopen();await use();await change('tcp action','use');
+      await set('settings','null',row('TCP',1));assert.equal(control('settings value',row('TCP',1)).props.value,'null');
+      await change('final_mask action','keep');await change('final_mask action','use');await vsubmit();
+      const expected=parse(text);expected[0].vless.final_mask.tcp[0].settings=null;assert.deepEqual(parse(submissions.at(-1)),expected);
+      for(const mutate of [x=>x.vless.transport[arm]=[],x=>x.vless.transport.Kind='bad',x=>x.vless.security.Kind='bad',x=>x.vless.final_mask={udp:[null]}]) {
+        const bad=parse(text);mutate(bad[0]);await update({outboundsText:stringify(bad)});await change('Existing local FinalMask outbound','0');assert.equal(button('Edit outbound FinalMask fields').props.disabled,true);
+      }
+      if(kind!=='raw'||security!=='reality')for(const source of ['internal-only',42,false,{}]) {
+        const bad=parse(text);bad[0].vless.service_uuid=source;await update({outboundsText:stringify(bad)});await change('Existing local FinalMask outbound','0');assert.equal(button('Edit outbound FinalMask fields').props.disabled,true);
+      }
+    }
+  }
   console.log('HY2/VLESS same-entry nested FinalMask: PASS (complete controls, opaque JSON, exact integers, presence/stable rows/Cancel-noop/shape)');
 }finally{if(renderer)await act(async()=>renderer.unmount());await vite.close();}

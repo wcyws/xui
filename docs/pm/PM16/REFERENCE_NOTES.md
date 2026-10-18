@@ -1,5 +1,11 @@
 # PM16 表单 Reference
 
+## 普通 VLESS 复用完整 FinalMask #2107
+
+本题 [唯一合同](workers/outbound-vless-upstream-finalmask-form.md#固定-reference-和自主选择)的 PM 已实核固定 checkout/commit 同字节与全部 hash。Xray-core `5ca6f4b7d4dc20a881d4330e498892697627ec0c` 的 `infra/conf/transport_finalmask.go` loader TCP4/UDP8/QUIC14及 `transport_internet.go` StreamConfig.Build 独立处理 TCP/UDP/QUIC；3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e` 的 FinalMaskField/OutboundFormModal/stream adapter 将 masks 接同一出站表单。采用单入口/独立 carrier 事实，复用本项目成熟 `readVLESSUpstreamObjects` 和原纯值控件；不采用 Reference empty seed、默认/自动security-Kind清理或 settings业务解释。具体路径/hash、PM所读实际版本和唯一输入/预期在本题，不重复旧网络矩阵。
+
+原 v1 对 nil Settings 的省略推断错误已由本项目真实 Mask tag/store Marshal/renderer/UI与一次只读小观察纠正为 own `settings:null`、原 Set textarea `null`；旧四预封原件保持，r2仅两完整edited pointer补null，不改后端或从产品Compile倒填expected。PM随后按该派前r2在新DB/key正常production亲验全部保存/实际控件/完整Compile通过；旧v1 full expected对新结果在原两pointer确实失败，完整记录取[独立验收](workers/outbound-vless-upstream-finalmask-form.md#pm-独立验收与产品收口)。
+
 ## SOCKS5 / HTTP / WireGuard 同级 Sockopt #2105
 
 PM06 本题实核只读 Xray-core `5ca6f4b7d4dc20a881d4330e498892697627ec0c`：完整 `infra/conf/transport_sockopt.go` 20/HE4/Build 与 `infra/conf/xray.go` sender stream Build；SOCKS/HTTP client 经 proxyman outbound handler 原 dialer/stream，WireGuard client 外层 UDP 经 `DialSystem(...SocketSettings)`。三协议都使用同级 Sockopt，采用原 helper 与仅 `{sockopt}` 的 stream，保持原协议 settings/身份。Blackhole 原 `proxy/blackhole/blackhole.go` 仅响应/丢弃无拨号，不增加 Sockopt consumer。

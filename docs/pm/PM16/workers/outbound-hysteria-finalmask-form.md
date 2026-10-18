@@ -1,5 +1,7 @@
 # 已有 Hysteria2 出站 FinalMask / QUIC 表单 — #1924
 
+当前普通 VLESS RAW/XHTTP/WS/gRPC matching 扩展由唯一新 [#2107完整合同](outbound-vless-upstream-finalmask-form.md)消费原同一 FinalMask 入口；本文件原已交范围/验收证据保持，旧Role/周期不恢复。
+
 ## 结果与职责
 
 当前同一入口的已有 VLESS RAW+REALITY 目标扩展取 [#1940 合同](outbound-vless-finalmask-form.md)；本任务 HY2 有效行为/历史证据保持，旧资源矩阵由现 GITHUB/1937 裁决覆盖。

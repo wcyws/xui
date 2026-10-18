@@ -172,9 +172,11 @@ Zcode：本轮fresh四公开label队列为空；这是主线核心consumer，DTO
 
 [#2083](outbound-vless-upstream-form.md)沿同一C29-F04/F06 local→editGroup/formsEditKey→原Save→同DB-key新Controller-browser实际控件→原完整Compile，维护已有普通RAW/XHTTP/WS/gRPC上游address/port/id/encryption/flow/可选uint32 level。共享Keep/Set/Unset、敏感摘要/password、lossless未改成员和全部实际表单Submit含no-op/两REALITY生成guard保持；本六字段参数表单实际Kind只读，原transport/security/全部arm和另三组保留；同源原Basic普通组合切换仅取[#2099](outbound-combination-form.md)。id absent/null/空仍能Set恢复，非空内部service_uuid/双来源不可转换，不生成或借GlobalClient。完整行为、随交材料、派工前PM不同输入/oracle和独立亲验只取新合同；#2081未改backend/Core网络证据按版本复用，不扩大本旧workspace/内部九字段/FinalMask历史验收或TLS-REALITY-DownloadSettings/完整Relay/Push范围。
 
-## VLESS RAW+REALITY 出站 FinalMask consumer 合同 #1940
+## 普通 VLESS 与原内部出站 FinalMask current consumer #2107
 
-[#1940](outbound-vless-finalmask-form.md#pm-独立验收与交付)已接同 C29-F06 原 FinalMask 入口的已有 VLESS RAW+REALITY matching 对象目标，只写 nested vless.final_mask；TCP/UDP 完整有序 type+opaque JSON/QUIC14/typed Hop、lossless presence 与原 HY2/全部 formsEditKey/生成 guard 保持。PM 独立 normal production 亲验全部45实际值控件原Save、同DB/key新Controller新browser逐项inputValue回读/原Compile及一次原congestion失败显式纠正，全schema/14表12pure+2shutdown零写、3Save仅目标Draft/version-time每次+1通过；内部身份/BindingA-B非零政策账本历史与完整其他产物保持。完整字段/允许路径/source/实际输入结果/准备限制取本题，不扩本旧工作区历史应用证明或网络/Push/Relay 创建/永久 owner。
+[#2107完整合同](outbound-vless-upstream-finalmask-form.md)在原 C29-F06 FinalMask 同一selector/dialog/Submit追加普通 RAW/XHTTP/WS/gRPC matching 对象，复用成熟来源 reader；原内部 RAW+REALITY/HY2、只写所选nested final_mask、完整有序TCP4/UDP8 opaque settings/QUIC14/Hop、身份/独立download/原formsEditKey-noop双向失效/两REALITY guard 保持。原Save/同DB-key新Controller PID-profile全实际控件回读/完整12字段Compile仍唯一消费链，本次两文件实现和PM独立正常production亲验已通过：全45值控件与三精简transport、六次完整12字段严格type等值、TCP Unset及原congestion失败/显式恢复，全库pure零写/四Save仅目标三列+1；产品及必要current/catalog同[PR #2108](https://github.com/wcyws/xui/pull/2108)，完整原件取[本题验收](outbound-vless-upstream-finalmask-form.md#pm-独立验收与产品收口)。local/typed/renderer分开，nil settings Save/wire为own null、原控件Set回读null；无Go/API/Core/网络/Push/applied扩展。
+
+原 [#1940独立验收](outbound-vless-finalmask-form.md#pm-独立验收与交付)已证明内部RAW+REALITY全部45值控件原Save/新PID-profile实际回读/原Compile及真实congestion失败恢复，全schema/14表pure零写/Save仅目标三列+1及身份独立A-B历史保全；原acceptance正文保持；本题普通四transport依据PM新的独立生产证明。完整新材料/独立预选与本次结果只取#2107合同。
 
 ## 普通 VLESS 出站组合 consumer #2099
 

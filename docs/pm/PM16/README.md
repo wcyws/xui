@@ -1,5 +1,11 @@
 # PM16 — Web Application & Operations UI
 
+## 已亲验普通 VLESS 完整 FinalMask #2107
+
+唯一正式 integrating `PM16-2107` 直属稳定 `SUPERVISOR`，[#2107](https://github.com/wcyws/xui/issues/2107)、tracking [#5](https://github.com/wcyws/xui/issues/5)、[派前公开周期](https://github.com/wcyws/xui/issues/1403#issuecomment-6245851165)。[完整冻结合同 v1/r2](workers/outbound-vless-upstream-finalmask-form.md)将普通 RAW/XHTTP/WS/gRPC matching 组合接原同一 Outbound FinalMask selector/dialog/Submit；全 TCP4/UDP8 type/opaque settings/QUIC14/typed Hop 经原 Save、同 DB-key 新 Controller/browser 全实际控件回读和完整十二字段 Compile。旧内部 RAW+REALITY/HY2、独立 download、原身份/共享 key/两生成 guard 保持。
+
+PM 已完整读上级 assignment/实际 provider/固定 Reference，派前独立封存不同 Oak/Ash/Beech/Cedar 输入与完整十二字段预期；唯一 detached Worker 的两文件实现及五源已独立审查，PM 在自己的新 DB/key 正常 production 亲跑通过：XHTTP+TLS 全45实际值控件与另外三transport精简值原 Save/新PID-profile回读、六次完整 Compile 严格type/逐值全等，TCP Unset/own settings:null/真实congestion失败和显式恢复。22个pure及重开全库零写、四Save仅目标三列各+1，46schema/22表42行3BLOB与原身份/独立A-B/history保持；原key互逆31入口/两guard/Save失败及正常build通过。完整原件及修订只取[独立验收](workers/outbound-vless-upstream-finalmask-form.md#pm-独立验收与产品收口)。产品与必要current/catalog八字段同[唯一PR #2108](https://github.com/wcyws/xui/pull/2108)；精确合并、Worker验收/归档/资源事实取原Issue/消息箱/PATH_MAP，PM原树由Supervisor收口。原服务限流失败保留，原Role/模型/capi环境不变；旧accepted周期不恢复。
+
 ## 已亲验三拨号出站 Sockopt consumer #2105
 
 唯一 integrating `PM06-2105` 直属稳定 `SUPERVISOR`，按 [完整冻结任务](../PM06/workers/dialing-sockopt.md)给同一原 OutboundSockopt selector/dialog/Submit 接现有 SOCKS5/HTTP/WireGuard，C17-F03 同时消费 C13-F08-F09-F10 已保存的原同级 Sockopt；三协议 streamSettings 仅 sockopt。完整20/HE4/custom六 string/有序XFF、Keep/Use/Unset、精确数值/lossless、editGroup/formsEditKey/no-op 双向失效与两 REALITY guard 沿现控件；原 Save/同 DB-key 新 Controller-browser 全实际控件回读/完整十二字段 Compile 是唯一结果。
