@@ -30,6 +30,8 @@ func TestOutboundCopyHTTPStrictFourStrings(t *testing.T) {
 		{`{"target_node_id":null,"tag":"copy","dependency_outbound_id":"","dialer_proxy_outbound_id":""}`, "INVALID_ARGUMENT", 400},
 		{`{"target_node_id":"target","tag":"copy","dependency_outbound_id":"","dialer_proxy_outbound_id":"","extra":true}`, "INVALID_ARGUMENT", 400},
 		{`{"target_node_id":"target","tag":"copy","dependency_outbound_id":2,"dialer_proxy_outbound_id":""}`, "API_BAD_JSON", 400},
+		{`{"target_node_id":"target","tag":"copy","dependency_outbound_id":"","dialer_proxy_outbound_id":"","download_dialer_proxy_outbound_id":null}`, "INVALID_ARGUMENT", 400},
+		{`{"target_node_id":"target","tag":"copy","dependency_outbound_id":"","dialer_proxy_outbound_id":"","download_dialer_proxy_outbound_id":3}`, "API_BAD_JSON", 400},
 		{`[]`, "API_BAD_JSON", 400},
 		{`{`, "API_BAD_JSON", 400},
 		{`{"target_node_id":"target","tag":"copy","dependency_outbound_id":"","dialer_proxy_outbound_id":""} {}`, "API_BAD_JSON", 400},

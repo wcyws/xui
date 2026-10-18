@@ -23,11 +23,12 @@ func NewOutboundCopyHandler(copier OutboundCopier) *OutboundCopyHandler {
 }
 
 type OutboundCopyRequest struct {
-	TargetNodeID          *string `json:"target_node_id"`
-	Tag                   *string `json:"tag"`
-	DependencyOutboundID  *string `json:"dependency_outbound_id"`
-	DialerProxyOutboundID *string `json:"dialer_proxy_outbound_id"`
-	fields                map[string]json.RawMessage
+	TargetNodeID                  *string `json:"target_node_id"`
+	Tag                           *string `json:"tag"`
+	DependencyOutboundID          *string `json:"dependency_outbound_id"`
+	DialerProxyOutboundID         *string `json:"dialer_proxy_outbound_id"`
+	DownloadDialerProxyOutboundID *string `json:"download_dialer_proxy_outbound_id"`
+	fields                        map[string]json.RawMessage
 }
 
 func (p *OutboundCopyRequest) UnmarshalJSON(data []byte) error {
@@ -56,7 +57,7 @@ func (h *OutboundCopyHandler) HandleCopyOutbound(w http.ResponseWriter, r *http.
 	}
 	for k := range request.fields {
 		switch k {
-		case "target_node_id", "tag", "dependency_outbound_id", "dialer_proxy_outbound_id":
+		case "target_node_id", "tag", "dependency_outbound_id", "dialer_proxy_outbound_id", "download_dialer_proxy_outbound_id":
 		default:
 			return fail(derrors.New(derrors.CodeInvalid, "outbound copy body contains an unknown field"))
 		}
@@ -64,10 +65,17 @@ func (h *OutboundCopyHandler) HandleCopyOutbound(w http.ResponseWriter, r *http.
 	if request.TargetNodeID == nil || request.Tag == nil || request.DependencyOutboundID == nil || request.DialerProxyOutboundID == nil {
 		return fail(derrors.New(derrors.CodeInvalid, "all four outbound copy fields are required and must not be null"))
 	}
+	downloadDialerID := ""
+	if _, present := request.fields["download_dialer_proxy_outbound_id"]; present {
+		if request.DownloadDialerProxyOutboundID == nil {
+			return fail(derrors.New(derrors.CodeInvalid, "download dialer copy field must not be null"))
+		}
+		downloadDialerID = *request.DownloadDialerProxyOutboundID
+	}
 	if h == nil || h.copier == nil {
 		return fail(derrors.New(derrors.CodeUnavailable, "outbound copy is unavailable"))
 	}
-	copied, err := h.copier.CopyOutbound(r.Context(), r.PathValue("id"), r.PathValue("outbound_id"), *request.TargetNodeID, templates.OutboundCopyInput{Tag: *request.Tag, DependencyOutboundID: *request.DependencyOutboundID, DialerProxyOutboundID: *request.DialerProxyOutboundID})
+	copied, err := h.copier.CopyOutbound(r.Context(), r.PathValue("id"), r.PathValue("outbound_id"), *request.TargetNodeID, templates.OutboundCopyInput{Tag: *request.Tag, DependencyOutboundID: *request.DependencyOutboundID, DialerProxyOutboundID: *request.DialerProxyOutboundID, DownloadDialerProxyOutboundID: downloadDialerID})
 	if err != nil {
 		return fail(err)
 	}

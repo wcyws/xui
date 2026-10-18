@@ -60,3 +60,95 @@ func TestCreateOutboundIndependentCompleteValue(t *testing.T) {
 		t.Fatal("actual VLESS source accepted")
 	}
 }
+
+func TestCreateOutboundOrdinaryVLESSPresenceAndMatching(t *testing.T) {
+	id, level := "", uint32(0)
+	for _, tr := range []transport.Config{
+		{Kind: transport.KindRaw, Raw: &transport.RawSettings{}},
+		{Kind: transport.KindXHTTP, XHTTP: &transport.XHTTPSettings{}},
+		{Kind: transport.KindWS, WS: &transport.WSSettings{}},
+		{Kind: transport.KindGRPC, GRPC: &transport.GRPCSettings{}},
+	} {
+		for _, sec := range []security.SecurityConfig{{Kind: security.KindNone}, {Kind: security.KindTLS, TLS: &security.TLSSettings{}}, {Kind: security.KindReality, Reality: &security.RealitySettings{}}} {
+			for _, present := range []bool{false, true} {
+				source := outbound.OutboundConfig{OutboundConfig: ir.OutboundConfig{Protocol: ir.ProtocolVLESS}, VLESS: outbound.VLESSConfig{Transport: tr, Security: sec}}
+				if present {
+					source.VLESS.ID, source.VLESS.Level = &id, &level
+				}
+				got, err := outbound.CreateOutbound("target", outbound.CreateInput{Source: source, ID: "copy", Tag: "copy"})
+				if err != nil {
+					t.Fatal(err)
+				}
+				want := source
+				want.ID, want.Tag = "copy", "copy"
+				if !reflect.DeepEqual(got, want) {
+					t.Fatal("empty matching or unfinished presence lost")
+				}
+				if present && (got.VLESS.ID == source.VLESS.ID || got.VLESS.Level == source.VLESS.Level) {
+					t.Fatal("ordinary pointers alias")
+				}
+			}
+		}
+	}
+	for _, v := range []outbound.VLESSConfig{
+		{ServiceUUID: "internal", Transport: transport.Config{Kind: transport.KindRaw, Raw: &transport.RawSettings{}}, Security: security.SecurityConfig{Kind: security.KindNone}},
+		{ServiceUUID: "internal", ID: &id, Transport: transport.Config{Kind: transport.KindRaw, Raw: &transport.RawSettings{}}, Security: security.SecurityConfig{Kind: security.KindNone}},
+		{Transport: transport.Config{Kind: transport.KindRaw}, Security: security.SecurityConfig{Kind: security.KindNone}},
+		{Transport: transport.Config{Kind: transport.KindRaw, Raw: &transport.RawSettings{}}, Security: security.SecurityConfig{Kind: security.KindTLS}},
+	} {
+		got, err := outbound.CreateOutbound("target", outbound.CreateInput{Source: outbound.OutboundConfig{OutboundConfig: ir.OutboundConfig{Protocol: ir.ProtocolVLESS}, VLESS: v}, ID: "copy", Tag: "copy"})
+		if err == nil || !reflect.DeepEqual(got, outbound.OutboundConfig{}) {
+			t.Fatal("internal/conflicting/bad matching accepted")
+		}
+	}
+}
+
+func TestCreateOutboundOrdinaryPointersAndDownloadBidirectional(t *testing.T) {
+	id, level, max := "worker-auth", uint32(4294967295), int64(9223372036854775807)
+	headers := map[string]string{"saved": "value"}
+	source := outbound.OutboundConfig{OutboundConfig: ir.OutboundConfig{Protocol: ir.ProtocolVLESS, UIOnlyFields: map[string]string{"note": "source"}}, VLESS: outbound.VLESSConfig{ID: &id, Level: &level,
+		Transport: transport.Config{Kind: transport.KindXHTTP, XHTTP: &transport.XHTTPSettings{ScMaxBufferedPosts: &max}}, Security: security.SecurityConfig{Kind: security.KindNone},
+		DownloadSettings: &outbound.XHTTPDownloadSettings{Transport: transport.Config{Kind: transport.KindXHTTP, XHTTP: &transport.XHTTPSettings{Headers: &headers}}, Security: security.SecurityConfig{Kind: security.KindTLS, TLS: &security.TLSSettings{ALPN: []string{"h2", "h2"}}}, Sockopt: &advanced.SockoptConfig{DialerProxy: "saved-download", TCPFastOpen: map[string]any{"nested": []any{"saved"}}}},
+	}}
+	before, _ := json.Marshal(source)
+	tag := "target-download"
+	got, err := outbound.CreateOutbound("target", outbound.CreateInput{Source: source, ID: "copy", Tag: "copy", DownloadDialerProxy: &tag})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got.VLESS.DownloadSettings.Sockopt.DialerProxy != tag {
+		t.Fatal("download override lost")
+	}
+	*got.VLESS.ID = "changed"
+	*got.VLESS.Level = 0
+	*got.VLESS.Transport.XHTTP.ScMaxBufferedPosts = 2
+	(*got.VLESS.DownloadSettings.Transport.XHTTP.Headers)["saved"] = "changed"
+	got.VLESS.DownloadSettings.Security.TLS.ALPN[0] = "changed"
+	got.VLESS.DownloadSettings.Sockopt.TCPFastOpen.(map[string]any)["nested"].([]any)[0] = "changed"
+	after, _ := json.Marshal(source)
+	if string(before) != string(after) {
+		t.Fatal("copy changed source")
+	}
+	copyBefore, _ := json.Marshal(got)
+	*source.VLESS.ID = "source-edit"
+	*source.VLESS.Level = 17
+	*source.VLESS.Transport.XHTTP.ScMaxBufferedPosts = 3
+	(*source.VLESS.DownloadSettings.Transport.XHTTP.Headers)["saved"] = "source-edit"
+	source.VLESS.DownloadSettings.Security.TLS.ALPN[0] = "source-edit"
+	source.VLESS.DownloadSettings.Sockopt.TCPFastOpen.(map[string]any)["nested"].([]any)[0] = "source-edit"
+	copyAfter, _ := json.Marshal(got)
+	if string(copyBefore) != string(copyAfter) {
+		t.Fatal("source changed copy")
+	}
+	// The old template caller omits download override and keeps its inactive saved value.
+	source.Protocol = ir.ProtocolFreedom
+	legacy, err := outbound.CreateOutbound("target", outbound.CreateInput{Source: source, ID: "legacy", Tag: "legacy"})
+	if err != nil || legacy.VLESS.DownloadSettings.Sockopt.DialerProxy != "saved-download" {
+		t.Fatal("legacy download changed")
+	}
+	source.VLESS.DownloadSettings = nil
+	noObject, err := outbound.CreateOutbound("target", outbound.CreateInput{Source: source, ID: "empty", Tag: "empty", DownloadDialerProxy: &tag})
+	if err != nil || noObject.VLESS.DownloadSettings != nil {
+		t.Fatal("created absent download")
+	}
+}

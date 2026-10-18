@@ -11,7 +11,9 @@ import (
 	"github.com/wcyws/xui/internal/xraymodel/outbound"
 )
 
-type OutboundCopyInput struct{ Tag, DependencyOutboundID, DialerProxyOutboundID string }
+type OutboundCopyInput struct {
+	Tag, DependencyOutboundID, DialerProxyOutboundID, DownloadDialerProxyOutboundID string
+}
 type OutboundCopyResult struct {
 	Draft      drafts.Draft
 	OutboundID string
@@ -47,7 +49,11 @@ func (s *OutboundCopier) CopyOutbound(ctx context.Context, sourceNodeID, outboun
 		if err != nil {
 			return err
 		}
-		if (original.DependencyOutboundID == "") != (input.DependencyOutboundID == "") || (original.Sockopt.DialerProxy == "") != (input.DialerProxyOutboundID == "") {
+		downloadDialer := ""
+		if original.VLESS.DownloadSettings != nil && original.VLESS.DownloadSettings.Sockopt != nil {
+			downloadDialer = original.VLESS.DownloadSettings.Sockopt.DialerProxy
+		}
+		if (downloadDialer == "") != (input.DownloadDialerProxyOutboundID == "") || (original.DependencyOutboundID == "") != (input.DependencyOutboundID == "") || (original.Sockopt.DialerProxy == "") != (input.DialerProxyOutboundID == "") {
 			return derrors.New(derrors.CodeInvalid, "each saved reference requires its explicit target choice")
 		}
 		if input.DependencyOutboundID != "" {
@@ -55,14 +61,16 @@ func (s *OutboundCopier) CopyOutbound(ctx context.Context, sourceNodeID, outboun
 				return err
 			}
 		}
-		dialerTag := ""
-		if input.DialerProxyOutboundID != "" {
-			dialer, err := uniqueCopyOutbound(target.Document.Outbounds, input.DialerProxyOutboundID)
+		resolveDialerTag := func(id string) (string, error) {
+			if id == "" {
+				return "", nil
+			}
+			dialer, err := uniqueCopyOutbound(target.Document.Outbounds, id)
 			if err != nil {
-				return err
+				return "", err
 			}
 			if dialer.Tag == "" {
-				return derrors.New(derrors.CodeInvalid, "selected dialer outbound has no tag")
+				return "", derrors.New(derrors.CodeInvalid, "selected dialer outbound has no tag")
 			}
 			count := 0
 			for _, v := range target.Document.Outbounds {
@@ -71,15 +79,27 @@ func (s *OutboundCopier) CopyOutbound(ctx context.Context, sourceNodeID, outboun
 				}
 			}
 			if count != 1 {
-				return derrors.New(derrors.CodeInvalid, "selected dialer outbound tag is not unique")
+				return "", derrors.New(derrors.CodeInvalid, "selected dialer outbound tag is not unique")
 			}
-			dialerTag = dialer.Tag
+			return dialer.Tag, nil
+		}
+		dialerTag, err := resolveDialerTag(input.DialerProxyOutboundID)
+		if err != nil {
+			return err
+		}
+		downloadDialerTag, err := resolveDialerTag(input.DownloadDialerProxyOutboundID)
+		if err != nil {
+			return err
 		}
 		occupied := make(map[string]bool)
 		for _, v := range target.Document.Outbounds {
 			occupied[v.ID] = true
 			occupied[v.DependencyOutboundID] = true
-			if v.Tag == input.Tag || (v.Sockopt.DialerProxy != "" && v.Sockopt.DialerProxy == input.Tag) {
+			downloadTag := ""
+			if v.VLESS.DownloadSettings != nil && v.VLESS.DownloadSettings.Sockopt != nil {
+				downloadTag = v.VLESS.DownloadSettings.Sockopt.DialerProxy
+			}
+			if v.Tag == input.Tag || (v.Sockopt.DialerProxy != "" && v.Sockopt.DialerProxy == input.Tag) || (downloadTag != "" && downloadTag == input.Tag) {
 				return derrors.New(derrors.CodeConflict, "target outbound tag is reserved")
 			}
 		}
@@ -97,7 +117,7 @@ func (s *OutboundCopier) CopyOutbound(ctx context.Context, sourceNodeID, outboun
 			}
 		}
 		// Go checks structural correspondence with the persisted carrier, including JSON tags.
-		created, err := outbound.CreateOutbound(targetNodeID, outbound.CreateInput{Source: outbound.OutboundConfig(original), ID: id, Tag: input.Tag, DependencyOutboundID: input.DependencyOutboundID, DialerProxy: dialerTag})
+		created, err := outbound.CreateOutbound(targetNodeID, outbound.CreateInput{Source: outbound.OutboundConfig(original), ID: id, Tag: input.Tag, DependencyOutboundID: input.DependencyOutboundID, DialerProxy: dialerTag, DownloadDialerProxy: &downloadDialerTag})
 		if err != nil {
 			return err
 		}

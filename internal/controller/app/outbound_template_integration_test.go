@@ -247,3 +247,51 @@ func TestOutboundTemplateDefinitionFailuresAndInvalidSnapshot(t *testing.T) {
 		}
 	}
 }
+
+func TestOutboundTemplateLegacyInactiveDownloadAndVLESSGate(t *testing.T) {
+	_, db, controller, ids := inboundCopyFixture(t)
+	router := httpapi.BuildRouter(controller.Services)
+	source := draftCompileDocument()
+	id, level := "inactive-auth", uint32(0)
+	source.Outbounds[0].VLESS = outbound.VLESSConfig{ID: &id, Level: &level, DownloadSettings: &outbound.XHTTPDownloadSettings{Address: "saved-download", Sockopt: &advanced.SockoptConfig{DialerProxy: "unmapped-original"}}}
+	original := patchDraftThroughRouter(t, router, ids[0], source)
+	patchDraftThroughRouter(t, router, ids[1], draftCompileDocument())
+	v := bindingRequest[templates.TemplateView](t, router, "POST", "/api/v1/templates", templateInput(ids[0], source.Outbounds[0].ID, "legacy-download"))
+	copied := bindingRequest[templates.InstantiateResult](t, router, "POST", "/api/v1/templates/"+v.ID+"/instantiate", instantiateInput(ids[1], "legacy-copy", "", ""))
+	want := original.Document.Outbounds[0]
+	want.ID = copied.OutboundID
+	want.Tag = "legacy-copy"
+	if !reflect.DeepEqual(copied.Draft.Document.Outbounds[1], want) {
+		t.Fatal("old four-parameter caller lost inactive download")
+	}
+	source.Outbounds[0].Protocol = ir.ProtocolVLESS
+	source.Outbounds[0].VLESS.Transport = transport.Config{Kind: transport.KindRaw, Raw: &transport.RawSettings{}}
+	source.Outbounds[0].VLESS.Security = security.SecurityConfig{Kind: security.KindNone}
+	patchDraftThroughRouter(t, router, ids[0], source)
+	rec := httptest.NewRecorder()
+	router.ServeHTTP(rec, httptest.NewRequest("POST", "/api/v1/templates", strings.NewReader(templateInput(ids[0], source.Outbounds[0].ID, "excluded"))))
+	if rec.Code != 400 {
+		t.Fatal("ordinary VLESS template source gate opened", rec.Body.String())
+	}
+	var payload []byte
+	db.QueryRow(`SELECT payload FROM templates WHERE id=?`, v.ID).Scan(&payload)
+	var snapshot templates.OutboundSnapshot
+	json.Unmarshal(payload, &snapshot)
+	snapshot.Outbound.Protocol = ir.ProtocolVLESS
+	payload, _ = json.Marshal(snapshot)
+	if _, err := db.Exec(`UPDATE templates SET payload=? WHERE id=?`, payload, v.ID); err != nil {
+		t.Fatal(err)
+	}
+	for _, path := range []string{"/api/v1/templates/" + v.ID, "/api/v1/templates/" + v.ID + "/instantiate"} {
+		method, body := "GET", ""
+		if strings.HasSuffix(path, "instantiate") {
+			method = "POST"
+			body = instantiateInput(ids[1], "excluded", "", "")
+		}
+		rec = httptest.NewRecorder()
+		router.ServeHTTP(rec, httptest.NewRequest(method, path, strings.NewReader(body)))
+		if rec.Code != 500 {
+			t.Fatal("snapshot VLESS gate opened")
+		}
+	}
+}

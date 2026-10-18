@@ -872,6 +872,7 @@ export interface CopyOutboundInput {
   tag: string;
   dependency_outbound_id: string;
   dialer_proxy_outbound_id: string;
+  download_dialer_proxy_outbound_id?: string;
 }
 export interface CopyOutboundResult { draft: NodeDraft; outbound_id: string }
 

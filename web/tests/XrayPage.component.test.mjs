@@ -136,7 +136,28 @@ try {
   assert.doesNotMatch(markup(), /online|region|xrayVersion/);
 
 
-  if (process.env.XUI_DIALING_SOCKOPT_ONLY === '1') {
+  if (process.env.XUI_CROSS_NODE_VLESS_COPY_ONLY === '1') {
+    stored.document.outbounds.push({id:'saved-xhttp',tag:'saved-xhttp',protocol:'vless',dependency_outbound_id:'old-dep',sockopt:{dialerProxy:'old-parent'},vless:{address:'saved.example',port:9443,id:'saved-account',encryption:'none',transport:{Kind:'xhttp',XHTTP:{}},security:{Kind:'tls',TLS:{}},download_settings:{sockopt:{dialerProxy:'old-download'}}}});
+    await click('Reload saved Draft');
+    const saved=area('outbounds').props.value;await edit('outbounds',saved.replace('saved.example','unsaved-local.example'));
+    const local=area('outbounds').props.value;const target={...stored,node_id:'different-target',document:{...stored.document,outbounds:['dep','parent','download'].map(id=>({id,tag:id,protocol:'freedom'}))}};
+    const original=globalThis.fetch;let posted=0;
+    globalThis.fetch=async(url,options)=>{
+      if(url==='/api/v1/nodes')return response(envelope([...nodes,{...nodes[0],id:target.node_id}]));
+      if(url==='/api/v1/nodes/different-target/draft')return response(envelope({draft:target,node_clients:[]}));
+      if(url.endsWith('/outbounds/saved-xhttp/copy')){posted++;calls.push([url,options]);assert.deepEqual(JSON.parse(options.body),{target_node_id:target.node_id,tag:'page-complete',dependency_outbound_id:'dep',dialer_proxy_outbound_id:'parent',download_dialer_proxy_outbound_id:'download'});return response(envelope({draft:target,outbound_id:'outbound-1'}));}
+      return original(url,options);
+    };
+    const before=calls.length;await click('Copy saved outbound to another node');
+    const change=async(label,value)=>act(async()=>renderer.root.find(n=>n.props['aria-label']===label).props.onChange({target:{value}}));
+    await change('Saved outbound copy source','saved-xhttp');await change('Cross-node outbound copy target',target.node_id);await change('Cross-node outbound copied tag','page-complete');
+    await change('Target dependency outbound','dep');await change('Target dialer proxy outbound','parent');
+    assert.equal(button('Copy and save outbound to target').props.disabled,true);
+    await change('Target download dialer proxy outbound','download');await click('Copy and save outbound to target');
+    assert.equal(posted,1);assert.equal(area('outbounds').props.value,local);assert.equal(stored.document.outbounds.at(-1).vless.address,'saved.example');assert.equal(calls.slice(before).filter(([,o])=>o.method==='PATCH').length,0);
+    assert.ok(renderer.root.findAllByType('a').some(n=>n.props.href==='/nodes/different-target/xray'));
+    console.log('cross-node VLESS saved-source Page: PASS');
+  } else   if (process.env.XUI_DIALING_SOCKOPT_ONLY === '1') {
     // Three current consumers, one reciprocal editor and both existing async guards.
     stored.document.inbounds.push({ id:'final-reality',tag:'final-reality',protocol:'vless',port:8443,protocol_config:{decryption:'none'},transport:{Kind:'raw',Raw:{}},security:{Kind:'reality',Reality:{Target:'keep.test:443',PrivateKey:'hidden',ServerNames:['keep.test'],ShortIDs:['aabb']}} });
     stored.document.outbounds.push(...['socks','http','wireguard'].map(protocol=>({id:'dial-'+protocol,tag:'dial-'+protocol,protocol,[protocol]:{opaque:'kept'},sockopt:{mark:parse('83')}})));
