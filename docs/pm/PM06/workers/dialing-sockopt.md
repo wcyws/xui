@@ -98,7 +98,32 @@ Worker 全结果/材料齐全后 `report --kind delivered` 给 PM，证据是 ex
 
 ## Worker 实现与材料证据
 
-此节由唯一正式 Worker 单写：实际 startup/理解、实现 commit/路径、参考取舍、独立输入/literal/seal、可运行材料/命令、真结果与失败/限制、未完项/资源及交付消息。冻结时尚未创建 Worker；冻结后已由正式 Role 工具创建原唯一 Worker，产品完成以其随交证据及 PM 独立验收为准。
+唯一正式 `WORKER-PM06-2105` 直属 PM06-2105，assigned 原 detached 树，无新分支/PR/辅助 agent/降档。startup 双冻结 hash、capi HOME/CODEX_HOME、真实 thread/cwd 持久列表、原 Sol/high/never/danger-full-access `turn_context` 均已实核，原件 `.local/dialing-sockopt/startup/`。原首次 turn `rateLimitExceeded/systemError` 保留为额度运行失败；恢复同 thread `01a14d1d-2a29-76b3-8922-9f8516e2cc68` / turn `01a14d29-807d-7fa1-bac2-2afa36f1d036` active/high/error=null，非项目 RED/自然完成。Task 修复 source `7783820224c13c2742ff6322ac6385d640d004d1` → 实际 `72f0e544fbd27a21ad235e48c7032d512987b42e`；current/catalog source `782092fb45ce2aee5dbfd28c8294213b5e692ade` → 实际 `9ba4b5403434d2db002724419018a29bd84237c2`，均亲读适用完整语义、原 instruction handled 回执。启动链、点名 provider/consumer、原完整 Sockopt/Draft 合同及 API F18/F20 按版本读取复用，未继承旧 accepted Role/矩阵/停令。
+
+产品提交 `632fd376cbdd413b75796e12bb90fabd0952eac4`：C17-F03 原 Freedom `advanced.RenderSockopt` 同分支增加 SOCKS/HTTP/WireGuard；原完整 selector/wrapper 接三协议，仍仅 sibling Sockopt 与 `{sockopt}` stream。原 helper/typed/API/schema/deps/Save 不变；Blackhole 无入口/stream，入站 gate 保持，三新协议无伪造 Kind，WG 中性 Interface/Workers 保持存储且不映射，HTTP TCP/平台与 UDP 选项限制有原入口说明。Go 小表覆盖三 full/zero/present-zero、全20及精确 uint64/custom/XFF、输入输出隔离、原错误/cause/outbound_id 与先成功后失败整体 nil；只改 Freedom 测试失效的三个负断言。Web 仅加本入口三协议实际同控件/lossless/Keep-Use-Unset及一互逆基础编辑器、两原 REALITY async guard、目标/text/Node/API/pending/Save/reload/restore/失败 Save local 的短检查。
+
+Reference 亲核固定 Xray `5ca6f4b7d4dc20a881d4330e498892697627ec0c` 和 3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e`：完整 Sockopt/HE/Build、outbound sender stream、SOCKS/HTTP dialer、WG UDP DialSystem SocketSettings 与 Blackhole 无拨号，面板 adapter 完整读写/modal open-onOk。采用同级仅 sockopt 与现 helper/原纯值控件；不复制 default/normalize/trim/Kind/validator/retry/平台机制。五份正常 source 仅从只读 PATH_MAP 指向 `.local/freedom-sockopt/2103/worker/materials` 复用，实际源路径/hash 在本人 `materials/source-origin.json`，未借旧 DB/key/PASS 或大归档。
+
+可运行入口/输入格式/完整命令/准备限制在 `.local/dialing-sockopt/materials/README.md`，五份 `README.md/setup.sh/prepare.go/audit.py/run.py` 全齐，`material-final-manifest.json` 保存现 hash。runner 接 caller 三目标完整 typed Document/独立完整 oracle 目录；原输入/literal byte copy+hash 在每轮正常 build/prepare/Compile 前，精确 Python integer 比较，expected 从不写回 actual。本人独立 authorship 在 `materials/author-worker-input.py`；首次任何 Go build/Compile 前 v1 seal 原件保留于 `worker/sealed`。首次 production 前读原 BuildNodeIR/NormalizeDraft canonical `(tag,id)` 修正 authorship 顺序另封 v2（原 v1 不覆盖）；run01 baseline 全量失败于作者遗漏四条原 unreachable warning，所有原失败/HTTP/DB/trace/cleanup 保留。亲读原 ValidateGraph 后只修本人准备输入为合法无环 dependency 可达链及新 DB 路径，v3 三份 oracle 与 v2 原字节/hash 完全不变，先 seal 再 run02。无 PM 预封 input/oracle 读取，未以 actual 填补预期。
+
+有效 input/seal：`worker/sealed-v3/input.json` SHA256 `0c7f76d8591c3aedf2746ea980fbf54e679a1e3c4f26434eda32e1e171c7ac89`；三 complete12 字段 literal baseline `1d140361cce98d00622210f4616fc9446d60312ca323683be71708c94ea2fe5e`、edited `f251aaa448e1f6e75c36cb0c92308f6df656d62a65bcbf8aa49842ef5dc581db`、presence `0850f22b624115ebefd86bb646244625b03ea4b541b9c9f8dff147958f7f4544`。所有原 seals 最后重新核 byte hash 全等，文件0444。SOCKS full/TFO number/HE >2^53/custom两条六string与空白重复XFF；HTTP zero/TFO false/HE present-zero/空数组，WG两peer/独立全字段/TFO bool与中性字段隔离；完整七出站/API/routing/stats/maps/trace/validation/warnings全部 literal 比较。
+
+实际命令（receiving caller 须提供自己新 DB/key/free port/新 run 目录和独立三 literal；prepare.go 放其原 module 内）：
+
+```sh
+bash .local/dialing-sockopt/materials/setup.sh
+PLAYWRIGHT_BROWSERS_PATH="$PWD/.local/dialing-sockopt/materials/browsers" \
+ .local/dialing-sockopt/materials/venv/bin/python .local/dialing-sockopt/materials/run.py \
+ --repo "$PWD" --input "$PWD/.local/dialing-sockopt/worker/sealed-v3/input.json" \
+ --run "$PWD/.local/dialing-sockopt/worker/run02" --go /usr/local/go/bin/go \
+ --oracle-dir "$PWD/.local/dialing-sockopt/worker/sealed-v3"
+```
+
+Worker 原结果 `worker/run02/result.json`/checks/commands：正常 `web/build-production.sh`（npm ci/TS/Vite/新embedded Controller）通过；原 migrations/新 DB-key、三个 full20/HE4/custom6/XFF 实控件 Submit、未 Save 旧 baseline、原 Save、新 Controller PID `1067729`→`1067846`/新 first→second profile 全 actual 控件回读、七次完整12字段成功 Compile 全等；HE Unset/只输出默认、原非法 domainStrategy Save 成功随后 HTTP500 INTERNAL_ERROR/request_id/无data，通过同非法 DB-key只读原 CompileFrozen 补 compiler/helper code/path/validation_code/cause/outbound_id 并证 zero_frozen=true；同原表单合法恢复后完整 presence 全等。19 pure 记录（含8次 Compile其中1次预期失败），4 Save只目标 document/version/time且每次+1；全46 schema对象/22表42行3 BLOB/whole Document/另一Node/Client-Binding/独立非零A-B/ledger/watermark/history/revision/applied/Task均保全。
+
+必要 Go/compiler+advanced（count=1）、完整 outbound Sockopt、三目标 scoped Page、原 InboundSockopt 与 OutboundVLESSXHTTP、TS 均通过，日志 `checks/summary.json`。Page 第一次 fixture Number/LosslessNumber 不一致、两个组件在正常 npm ci 重装时读依赖失败，原日志保留，前提修正/重装完成后通过；Vite并发旧HMR端口提示与正常build现chunk advisory保留，未改依赖配置。原 rate-limit 失败/run01 literal失败不冒成功。未发现需要名单外产品依赖，无业务删除。
+
+资源/限制：两正常 Controller 退出0、59583端口释放、sentinel零连接，`run02/cleanup.json`；run01失败进程也正常清理。DB/key实际0600仅本地 fixture，不打印/提交/上传。材料、源provenance、独立seal/input/authorship、完整HTTP/Document/DB/controls/截图/trace/logs/manifest/checks/startup及原失败为必要保全；venv/browser/cache/tmp/prepare/profile/正常ignored build为可重建资源，最终回收由 integrating PM。准备历史 applied 指针不代表本轮应用；invalid-key-before-TCP仅polling隔离，未作Core/VM/网络/SSH/Push/applied/OS setsockopt/HE性能证明。Worker产品与材料必要项已齐，无未完实现；PM独立亲审/不同caller亲跑/验收/review-merge/资源及子链收口尚归直属PM。本节为Worker证据，不自称PM验收。
 
 ## PM 独立验收与产品收口
 
