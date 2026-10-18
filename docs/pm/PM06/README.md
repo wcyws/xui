@@ -1,6 +1,12 @@
 # PM06 — Xray Stream, Security & Compiler
 
-## 当前能力：共享 QUIC UDP-hop wire 与固定 Core 解析 #2097
+## 当前能力：Freedom 同级 Sockopt #2103
+
+唯一新正式 integrating `PM06-2103` 直属稳定 `SUPERVISOR`，目标 [#2103](https://github.com/wcyws/xui/issues/2103)、tracking [#298](https://github.com/wcyws/xui/issues/298)、Web [#5](https://github.com/wcyws/xui/issues/5)。已有 typed/C13-F05 保 sibling Sockopt，本题同时接通 C17-F03 原 RenderSockopt 与原完整 OutboundSockopt 表单，Freedom streamSettings 只含 sockopt，沿原 Submit/Save/同 DB-key 新 Controller-browser 全控件回读/完整 Compile；完整字段、presence、失败恢复、路径、Reference 与最小可运行随交材料取 [冻结合同 v1](workers/freedom-sockopt.md)。不扩入站 gate、其他四协议或 transport/security/finalmask，不声明 Core/网络/VM/SSH/Push/applied。
+
+assigned `/work/xui/.worktrees/pm06-freedom-sockopt`、唯一 branch `codex/pm06-freedom-sockopt`、产品基线 `1d01cabd1591e2894ee368e1ae833118c1911618`；PM startup 真实回执及派前不同 Juniper/Hazel 输入/完整十二字段 literal 封存在自身 `.local/freedom-sockopt/`。唯一新正式 detached Worker 从冻结提交创建，PM 独占指导/返修/独立终验/review-merge，必要获准 current/catalog 同一产品 PR、永久 owner/calls/edges 保持。checkpoint 报直属链后继续；完整目标、Worker 验收和必要资源交清才 delivered。#2101/#2099/#2097 已验角色不恢复，旧证据只读按版本复用。
+
+## 已交共享 QUIC UDP-hop wire 与固定 Core 解析 #2097
 
 新正式 integrating `PM06-2097` 直属 `SUPERVISOR`，唯一目标 [#2097](https://github.com/wcyws/xui/issues/2097)，tracking [#298](https://github.com/wcyws/xui/issues/298)，周期 [#1403](https://github.com/wcyws/xui/issues/1403)。只在共享 C16-F06 将原 typed UdpHop interval/ports 输出为固定 Xray 26.7.28 接受的 scalar/range-list wire，保持持久端点对象、原 validator/default/身份。入站、普通出站和 nested XHTTP download 三处原 caller 共用同一 renderer；完整行为、Reference、精确路径与最小证明取 [冻结合同 v1](workers/quic-wire-compatibility.md)。配置解析不代表 QUIC 网络跳跃、Push 或 Node applied。
 
