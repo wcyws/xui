@@ -83,7 +83,7 @@ func TestFreedomSockoptOriginalErrorAfterSuccessReturnsNil(t *testing.T) {
 }
 
 func TestFreedomSockoptLeavesOtherProtocolStreamsUnchanged(t *testing.T) {
-	for _, protocol := range []ir.ProtocolKind{ir.ProtocolVLESS, ir.ProtocolHysteria2, ir.ProtocolSocks, ir.ProtocolHTTP, ir.ProtocolWireGuard, ir.ProtocolBlackhole} {
+	for _, protocol := range []ir.ProtocolKind{ir.ProtocolVLESS, ir.ProtocolHysteria2, ir.ProtocolBlackhole} {
 		input := minimalOutbound(protocol)
 		input.ID, input.Tag = "other", "other"
 		got, err := compiler.CompileOutbounds([]outbound.OutboundIR{input})

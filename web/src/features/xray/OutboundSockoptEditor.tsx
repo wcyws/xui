@@ -14,7 +14,7 @@ export function OutboundSockoptEditor({ outboundsText, disabled, onSubmit }: {
     catch (cause) { return { rows: [], error: cause instanceof Error ? cause.message : String(cause) }; }
   }, [outboundsText]);
   useEffect(() => { setOpened(null); setSelected(''); }, [outboundsText, disabled]);
-  const available = inputs.rows.map((row, index) => ({ row, index })).filter(({ row }) => ['freedom', 'vless', 'hysteria2'].includes(row.protocol));
+  const available = inputs.rows.map((row, index) => ({ row, index })).filter(({ row }) => ['freedom', 'vless', 'hysteria2', 'socks', 'http', 'wireguard'].includes(row.protocol));
   let shapeError: string | null = null;
   if (selected !== '') {
     try { readOutboundSockoptObject(inputs.rows[Number(selected)]); }
@@ -23,14 +23,14 @@ export function OutboundSockoptEditor({ outboundsText, disabled, onSubmit }: {
   const current = opened && !disabled && opened.text === outboundsText && !shapeError;
   return <section className="inbound-xhttp" aria-label="Outbound Sockopt editor">
     <h3>Outbound Sockopt fields</h3>
-    <p className="muted">Select an existing Freedom/VLESS/Hysteria2 outbound in this local Draft. Submit locally, then Save Draft centrally and use explicit Push to apply.</p>
+    <p className="muted">Select an existing Freedom/VLESS/Hysteria2/SOCKS5/HTTP/WireGuard outbound in this local Draft. Submit locally, then Save Draft centrally and use explicit Push to apply. Saving and compiling do not guarantee every socket option takes effect on every platform or UDP tunnel. HTTP remains TCP only.</p>
     {inputs.error || shapeError ? <p role="alert" className="draft-edit-error">Cannot edit Sockopt fields: {inputs.error || shapeError} Original JSON is kept.</p> : null}
-    {!inputs.error && available.length === 0 ? <p>No existing Freedom/VLESS/Hysteria2 outbounds in the local Draft.</p> : null}
+    {!inputs.error && available.length === 0 ? <p>No existing Freedom/VLESS/Hysteria2/SOCKS5/HTTP/WireGuard outbounds in the local Draft.</p> : null}
     {available.length > 0 || inputs.error ? <>
       <label>Existing local Sockopt outbound
         <select aria-label="Existing local Sockopt outbound" value={selected} disabled={disabled || !!inputs.error}
           onChange={(event) => { setSelected(event.target.value); setOpened(null); }}>
-          <option value="">Select an existing Freedom/VLESS/Hysteria2 outbound</option>
+          <option value="">Select an existing Freedom/VLESS/Hysteria2/SOCKS5/HTTP/WireGuard outbound</option>
           {available.map(({ row, index }) => <option key={index} value={String(index)}>{row.id} · {row.tag} · {row.protocol}</option>)}
         </select>
       </label>
