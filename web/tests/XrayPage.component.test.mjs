@@ -604,6 +604,33 @@ try {
       const submit=async(label,dialog)=>act(async()=>dlg(dialog)[0].findAllByType('button').find(e=>e.children.join('')===label).props.onClick());
       const baseline=Object.fromEntries(['inbounds','outbounds','core','raw_patch'].map(g=>[g,area(g).props.value]));
       const startCalls=calls.length;
+      const downloadSource={id:'delete-download-source',tag:'download-source',protocol:'vless',vless:{id:'upstream-account',
+        transport:{Kind:'xhttp',XHTTP:{Mode:'packet-up'}},security:{Kind:'none'},
+        download_settings:{address:'download.test',port:443,transport:{Kind:'xhttp',XHTTP:{}},security:{Kind:'none'},sockopt:{dialerProxy:'direct'}}}};
+      const retained={id:'delete-retained',tag:'retained-tag',protocol:'freedom',freedom:{user_level:0}};
+      const downloadRows=[...parse(baseline.outbounds),retained,downloadSource];
+      await edit('outbounds',stringify(downloadRows,null,2));
+      await click('Delete outbound');await select('Local outbound delete target','ob-a','outbounds');
+      assert.equal(button('Review outbound deletion').props.disabled,true);
+      assert.match(markup(),/outbounds\[.*\]\.vless\.download_settings\.sockopt\.dialerProxy/);
+      assert.equal(button('Confirm deletion to local Draft'),undefined);
+      const blockedText=area('outbounds').props.value;await click('Cancel outbound deletion');assert.equal(area('outbounds').props.value,blockedText);
+      await select('Existing local VLESS XHTTP outbound',downloadSource.id,'outbounds');await click('Edit outbound VLESS XHTTP fields');
+      const downloadChange=async(label,value)=>act(async()=>dlg('Edit outbound VLESS XHTTP fields')[0].find(e=>e.props['aria-label']===label).props.onChange({target:{value}}));
+      await downloadChange('download_settings action','use');
+      const socketScope=()=>dlg('Edit outbound VLESS XHTTP fields')[0].find(e=>e.props['aria-label']==='Download Sockopt');
+      const socketChange=async(label,value)=>act(async()=>socketScope().find(e=>e.props['aria-label']===label).props.onChange({target:{value}}));
+      await socketChange('sockopt action','use');await socketChange('dialerProxy action','set');await socketChange('dialerProxy value',retained.tag);
+      await click('Submit VLESS XHTTP to local Draft');
+      const editedDownload=parse(stringify(downloadRows));editedDownload.at(-1).vless.download_settings.sockopt.dialerProxy=retained.tag;
+      assert.deepEqual(parse(area('outbounds').props.value),editedDownload);
+      await click('Delete outbound');assert.equal(basicControl('Local outbound delete target').props.value,'');
+      await select('Local outbound delete target','ob-a','outbounds');assert.equal(button('Review outbound deletion').props.disabled,false);
+      await click('Review outbound deletion');await remove();
+      assert.deepEqual(parse(area('outbounds').props.value),editedDownload.filter(row=>row.id!=='ob-a'));
+      for(const g of ['inbounds','core','raw_patch'])assert.equal(area(g).props.value,baseline[g]);
+      assert.equal(calls.length,startCalls,'blocked deletion, explicit download edit and final single deletion are HTTP-free');
+      await edit('outbounds',baseline.outbounds);
       await others[4][0]();await openDelete();await click('Cancel outbound deletion');assert.equal(dlg(others[4][2]).length,1);await click('Cancel REALITY edit');
       for(const [openOther,label,dialog] of originals) {
         await openDelete();await openOther();await submit(label,dialog);assert.equal(deletion().length,0,label);
