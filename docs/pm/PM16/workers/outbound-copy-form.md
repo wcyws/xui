@@ -2,7 +2,7 @@
 
 ## 结果、版本与职责
 
-合同 v1；产品基线 `8b3ef44b77dae43d6b0ad749fff0fbef71044da0`。integrating `PM16-1957` 直属唯一 `SUPERVISOR`，唯一正式 `WORKER-PM16-1957` 直属本人；任务 [#1957](https://github.com/wcyws/xui/issues/1957)、tracking [#5](https://github.com/wcyws/xui/issues/5)，唯一 branch `codex/pm16-outbound-copy-1957`、一个产品 PR。原 [assignment](/work/xui/.local/supervisor-outbound-copy-20261009/assignment.md) 与 intake/reference-read 只读。只交 C29-F04/F06 的当前节点 local consumer，永久 owner/direct edges 保持，不宣称 C08-F07/C13-F01。
+本文件保存 #1957 六协议合同 v1 与原独立验收；原全VLESS排除限定该次证明。当前新增普通四matching来源及完整新结果只取 [#2111 完整合同](outbound-vless-copy-form.md)，复用原Copy/首空闲ID/独立lossless配置和原Save/Compile；内部/双来源/非string不Copy，Delete仍六集合/allVLESS排除，旧证明不冒新增来源。#1957 产品基线 `8b3ef44b77dae43d6b0ad749fff0fbef71044da0`；integrating `PM16-1957` 直属唯一 `SUPERVISOR`，唯一正式 `WORKER-PM16-1957` 直属本人；任务 [#1957](https://github.com/wcyws/xui/issues/1957)、tracking [#5](https://github.com/wcyws/xui/issues/5)，唯一 branch `codex/pm16-outbound-copy-1957`、一个产品 PR。原 [assignment](/work/xui/.local/supervisor-outbound-copy-20261009/assignment.md) 与 intake/reference-read 只读。只交 C29-F04/F06 的当前节点 local consumer，永久 owner/direct edges 保持，不宣称 C08-F07/C13-F01。
 
 用户明确选当前已有 Freedom、Blackhole、SOCKS5、HTTP、Hysteria2 或 WireGuard 源，输入新 tag，复制为同节点新稳定 ID；现表单可独立编辑副本。原 Save→同 DB/key 新 Controller/new browser 实际六个目标及代表控件回读→原 Compile，并由原入站明确选副本 ID 后消费默认路由。源、原引用、中心身份/Binding/内部 VLESS/A-B 历史保持。无获准未完成债。
 

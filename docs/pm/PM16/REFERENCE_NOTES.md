@@ -1,10 +1,16 @@
 # PM16 表单 Reference
 
+## 普通 VLESS 同节点 Copy #2111
+
+PM 本人实读固定3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e` 的 `frontend/src/lib/xray/inbound-clone.ts` 全文、`frontend/src/pages/xray/outbounds/OutboundsTab.tsx` mutate/openAdd/openEdit/onConfirm/confirmDelete与protocols/vless.tsx；固定Xray-core `5ca6f4b7d4dc20a881d4330e498892697627ec0c` 的 `infra/conf/vless.go` outbound config/Build。实际文件/hash取PM assigned `.local/vless-copy/startup/reference-read.json`。采用明确选源、完整配置复用、独立对象/local append和远端id/level/flow/encryption消费；Reference inbound clone不是同题outbound Copy实现，XUI原#1957是直接机制。
+
+拒绝普通JSON精度损失、fallback/seed、随机名称/port、清用户流量、引用传播、默认参数及自动Save；Core UUID解析不授权中心改写远端id或生成新账号。新增资格直接复用成熟readVLESSUpstreamObjects，仅空service_uuid普通四matching来源；id缺/null/空仍能Copy后原六连接恢复，内部/双来源/非string不Copy，不增加整份编译前置。原六Copy与Delete全部VLESS排除各自旧边界保持；完整行为/独立预封/caller接口见[新合同](workers/outbound-vless-copy-form.md#reference-实读与取舍)，Worker自己实读。
+
 ## 普通 VLESS 正常创建 #2109
 
 PM实读固定3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e` 的OutboundFormModal明确选择/matching分组、outbound-form-helpers新stream/default重建、protocols/vless远端连接字段；实读Xray-core `5ca6f4b7d4dc20a881d4330e498892697627ec0c` 的`infra/conf/vless.go` outbound输入/account映射。采用显式新增、transport-security分层、现matching表单/远端认证，拒默认VLESS/none/chrome、UUID/参数seed、自动security降级、trim/最终wire builder。Core ID规范化不授权修改XUI保存值/GlobalClient。
 
-本项目原Add六协议目录被Copy/Delete共用，新增创建资格须最小分离，两旧操作仍排除全部VLESS。最小matching空arm沿现reader可打开，typedSave补原零成员、renderer默认/省略与local词法保真分开。完整源/hash、派前独立封存与精确路径取[新合同](workers/outbound-vless-create-form.md#固定-reference-与自主技术)，Worker自核实读，不复制Reference、不重跑旧网络/高级矩阵。
+#2109时点本项目原Add六协议目录被Copy/Delete共用，创建资格最小分离并保两旧操作全部VLESS排除；当前普通同节点Copy取#2111，Delete保持原六集合。最小matching空arm沿现reader可打开，typedSave补原零成员、renderer默认/省略与local词法保真分开。完整源/hash、派前独立封存与精确路径取[新合同](workers/outbound-vless-create-form.md#固定-reference-与自主技术)，Worker自核实读，不复制Reference、不重跑旧网络/高级矩阵。
 
 ## 普通 VLESS 复用完整 FinalMask #2107
 

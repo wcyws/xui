@@ -1,10 +1,18 @@
 import { stringify } from 'lossless-json';
 import { ordinaryOutboundProtocols } from './outboundCreateFields';
 import { isObject, readProxyOutbounds, type ProxyOutbound } from './outboundProxyFields';
+import { readVLESSUpstreamObjects } from './outboundVLESSUpstreamFields';
 
-export const isCopyProtocol = (row: ProxyOutbound) => ordinaryOutboundProtocols.some(({ value }) => value === row.protocol);
+export const isCopyProtocol = (row: ProxyOutbound) => {
+  if (row.protocol === 'vless') {
+    try { readVLESSUpstreamObjects(row); return true; }
+    catch { return false; }
+  }
+  return ordinaryOutboundProtocols.some(({ value }) => value === row.protocol);
+};
 
 export function readCopySource(row: ProxyOutbound) {
+  if (row.protocol === 'vless') { readVLESSUpstreamObjects(row); return row; }
   if (!isCopyProtocol(row) || !isObject(row[row.protocol])) {
     throw new Error('Selected source protocol configuration must be an object.');
   }

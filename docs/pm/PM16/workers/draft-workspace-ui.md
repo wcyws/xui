@@ -188,7 +188,7 @@ Zcode：本轮fresh四公开label队列为空；这是主线核心consumer，DTO
 
 ## 当前出站本地创建 consumer：#1946 与 #2109
 
-[#2109完整合同与PM独立验收](outbound-vless-create-form.md)已补原Add普通VLESS明确protocol/tag/transport/security与最小matching空arm，接现六连接/Basic/参数/advanced控件与原Save/同DB-key新Controller-browser全本次控件回读/完整十二字段Compile、原入站明确新ID路由；Copy/Delete仍原六集合且全部VLESS排除。PM派前不同四输入/五完整literal、新DB-key正常production独立亲跑四目标、原缺值失败恢复和全库保全通过；完整原件与限制取新任务。以下#1946原六创建已验正文与证明边界保持。
+[#2109完整合同与PM独立验收](outbound-vless-create-form.md)已补原Add普通VLESS明确protocol/tag/transport/security与最小matching空arm，接现六连接/Basic/参数/advanced控件与原Save/同DB-key新Controller-browser全本次控件回读/完整十二字段Compile、原入站明确新ID路由；#2109时点Copy/Delete均原六集合/allVLESS排除，当前普通同节点Copy取下方#2111、Delete继续旧范围。PM派前不同四输入/五完整literal、新DB-key正常production独立亲跑四目标、原缺值失败恢复和全库保全通过；完整原件与限制取新任务。以下#1946原六创建已验正文与证明边界保持。
 
 [#1946](outbound-create-form.md#pm-独立验收与交付)已接当前同源C29-F04/F06 local consumer：显式六协议/tag、node-scoped稳定ID、唯一最小arm追加→现协议/TLS表单补齐→原Save/同DB-key新Controller/newbrowser实际回读/原Compile及显式入站新ID默认路由。新入口沿原editGroup/formsEditKey/两生成guard，保原对象、unknown-null/大数和其他组；添加仅本地未保存、不自动改路由或应用。PM独立normalproduction亲验六UI创建/原控件输入、16实际值回读/完整Compile一致、原duplicate失败纠正和全表边界通过；完整source/输入断言/准备、local-typed-renderer限制取该任务。只证明本地/持久/原编译，不扩本旧workspace历史应用证明、C13-F01/内部VLESS/Relay/WARP/Profile/删除复制/backend/网络Push或永久owner。
 
@@ -204,9 +204,11 @@ Zcode：本轮fresh四公开label队列为空；这是主线核心consumer，DTO
 
 [#1955](inbound-combination-form.md)在原 Basic 目标/对话框/Submit 内增加 transport/security 显式组合，与原基础和协议字段共同回同 local；最终未改组完全保持，实际改变组才清已知 typed arms 并建唯一空 matching arm，unknown/另一侧/协议/高级字段保持。WS+REALITY仅本次实际改变时阻止并保选择供显式纠正，坏组保基础/协议可用，警告不回显敏感参数。现 matching 专用表单补齐后，原 Save/同 DB-key 新 Controller/new browser 实际 Kind/字段控件回读/原 Compile 中心身份保持；原失效/两生成 guard、Save 失败保 local、保存前 Compile 读旧不变。完整本题合同/随交 source/PM 亲验及边界取新任务，旧协议/创建/基础/网络验收不扩；id/protocol/身份 Binding/出站内部 service_uuid/provider 保持，完整协议转换/Relay/Profile/网络 Push仍后继。
 
-## 当前节点六类非 Relay 出站复制 consumer #1957
+## 当前同节点出站 Copy consumer：#1957 与 #2111
 
-[#1957](outbound-copy-form.md)在当前 texts.outbounds 选六非Relay已有源与显式新tag，首空闲node-scoped ID的完整独立副本尾追加，经现表单→原Save/同DB-key新Controller-browser代表控件回读→原Compile；原入站明确副本ID才改默认路由。纳入原editGroup/formsEditKey/no-op与两生成guard，保源/引用/unknown-null-token/其他组/身份Binding/internalservice/A-B历史。完整行为、最小可运行材料及独立亲验只取新合同；不扩本旧workspace已交证明或C08-F07/C13-F01/跨节点/Relay/网络Push。
+原同一Copy的[#1957六协议合同与证明](outbound-copy-form.md)继续保原范围；[#2111普通VLESS完整合同](outbound-vless-copy-form.md)补成熟reader接受的普通RAW/XHTTP/WS/gRPC matching来源，空service_uuid普通、内部/双来源/非string排除，缺/null/空upstream id可经原六连接显式恢复。明确新tag、全local IDs首空闲node-scoped ID、完整lossless独立副本尾追加仅改id/tag；现表单独立编辑→原Save/同DB-key新ControllerPID-browser实际回读→完整十二字段Compile。复制不改引用/路由，原入站明确副本ID才消费新tag；源与副本编辑互不联动，download/全部advanced与其他arms保留。
+
+两者共用原editGroup/formsEditKey、受影响全部Submit含no-op与两生成guard；Copy/Submit零HTTP持久，打开选择Cancel原文保持，Save失败保local/code/request_id，未Save Compile仍旧，原duplicate失败由Basic明确纠正。local/typedDB规范化/renderer分列；Delete仍六集合且全部VLESS排除，身份Binding/非零独立A-B/history/内部/HY2/otherNode保持。新独立输入/完整literal与caller材料/亲验只取#2111，不扩大本旧workspace已交证明或C08-F07/C13-F01/跨节点/Relay/Core网络Push。
 
 ## 当前节点两种 P0 入站复制 consumer #1959
 
