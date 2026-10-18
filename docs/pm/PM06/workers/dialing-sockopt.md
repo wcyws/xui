@@ -84,7 +84,7 @@ Go 小表覆盖三个 full/zero、原 helper 真失败与成功后失败零结�
 
 PM 已核真实非空原 turn、Sol/max、never/full、assigned clean baseline 与 cwd 过滤持久列表；理解回执在 PM `.local/dialing-sockopt/startup/receipt.md`。派前独立 Cypress/Sycamore/Willow 三协议 input 与三份完整 literal 在 PM `.local/dialing-sockopt/pm/`，不是旧 #2103 输入。HTTP 基线零值，SOCKS/WG 基线已保存非零值；SOCKS 精确 `tryDelayMs=9007199254741237` 与两条六 string custom/有序空格空串重复 XFF，HTTP explicit-zero/false/空列表与 present-zero HE，WG 两 peer/中性 Interface-Workers 与独立 sockopt.interface 保存隔离。
 
-派前 seal `.local/dialing-sockopt/pm/seal.json` SHA256 `5cfac6ace503f502463d79fd19f7d26538f41bb9a3ca5a27e4a08cdcb10dc1c1`；文件均只读封存，Worker 尚未创建：
+派前 seal `.local/dialing-sockopt/pm/seal.json` SHA256 `5cfac6ace503f502463d79fd19f7d26538f41bb9a3ca5a27e4a08cdcb10dc1c1`；文件均只读封存，seal 形成时 Worker 尚未创建。随后已从冻结 commit `571b4f75` 创建原唯一正式 Worker；下表及只读 seal 保留派前事实：
 
 | 完整 literal | SHA256 |
 |---|---|
@@ -103,3 +103,7 @@ Worker 全结果/材料齐全后 `report --kind delivered` 给 PM，证据是 ex
 ## PM 独立验收与产品收口
 
 此节由 PM 单写：最终 exact diff/source/材料审查、派前独立输入正常生产亲跑原结果、完整 Document/12字段/DB-preservation 判断、必要 current/catalog source-mirror 同文、唯一 PR/review/merge、Worker与资源/Issue终态。当前已完成 startup/派前合法前提及封存；产品实现、生产验收和收口均待原授权继续。
+
+2026-10-18 当前接续：必要 PM06/PM16/current/catalog 已在 `782092fb45ce2aee5dbfd28c8294213b5e692ade` 合入唯一草稿 [PR #2106](https://github.com/wcyws/xui/pull/2106)，原 owner/calls/edges、旧独立证明与预封原件保持。API 链接修复 `77838202` 已由 Worker 实际读回并集成为 detached `72f0e544`，PM 核本任务同文。Worker 原 thread `01a14d1d-2a29-76b3-8922-9f8516e2cc68` 的前两 turn 均真实发生服务端 token rate limit，失败原件保留；原文档通知 `pm2105-current-782092fb` 的 pre-submit `not_sent` 保持，PM 已仅向同一原 thread 提交一次原请求恢复。2026-10-18T04:04:02Z 亲核恢复 turn `01a14d29-807d-7fa1-bac2-2afa36f1d036` 为 active/inProgress/error=null、Sol/high，尚未收到该版本实际集成回执或产品交付。
+
+现在必需的下级结果是唯一 Worker 的实现 commit、独立封存输入/literal、适配后的五份可运行源码和正常生产原结果；产品未集成，PM 新生产亲验、最终 current、review/merge、Issue 与资源收口均未完成。PM 独立准备与当前文档范围审查已完成，后续沿原 Worker `delivered/decision/blocked` 事件接回 `PM06-2105`：先核实际文档集成和完整随交 spec/diff/source/输入断言，再在 PM receiving module 用预封三目标/完整 literal、新 DB-key 亲跑正常 embedded SPA，判断合格后完成唯一 PR 与全部职责尾项。原接续证据在 PM `.local/dialing-sockopt/control/dependency-0404.md`；此为当前下级依赖登记，产品完成仍取实际验收。
