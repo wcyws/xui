@@ -40,8 +40,10 @@ export function OutboundSockoptEditor({ outboundsText, disabled, onSubmit }: {
     {current ? <SockoptFields source={inputs.rows[opened.index]} label="Edit outbound Sockopt fields" onCancel={() => setOpened(null)}
       onSubmit={(...edits) => { onSubmit(submitOutboundSockoptFields(outboundsText, opened.index, ...edits)); setOpened(null); }} >
       <dl className="kv">{['id', 'tag', 'protocol', 'send_through', 'dependency_outbound_id'].map((name) => <div key={name}><dt>{name} (read-only)</dt><dd><code>{originalValue(inputs.rows[opened.index], name)}</code></dd></div>)}
-        <dt>transport (read-only)</dt><dd><code>{outboundHysteriaTLSReadOnly(inputs.rows[opened.index], [inputs.rows[opened.index].protocol, 'transport', 'Kind'])}</code></dd>
-        <dt>security (read-only)</dt><dd><code>{outboundHysteriaTLSReadOnly(inputs.rows[opened.index], [inputs.rows[opened.index].protocol, 'security', 'Kind'])}</code></dd></dl>
+        {['vless', 'hysteria2'].includes(inputs.rows[opened.index].protocol) ? <>
+          <dt>transport (read-only)</dt><dd><code>{outboundHysteriaTLSReadOnly(inputs.rows[opened.index], [inputs.rows[opened.index].protocol, 'transport', 'Kind'])}</code></dd>
+          <dt>security (read-only)</dt><dd><code>{outboundHysteriaTLSReadOnly(inputs.rows[opened.index], [inputs.rows[opened.index].protocol, 'security', 'Kind'])}</code></dd>
+        </> : null}</dl>
     </SockoptFields> : null}
   </section>;
 }

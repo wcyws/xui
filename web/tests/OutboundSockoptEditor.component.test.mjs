@@ -26,7 +26,10 @@ try {
   const dialogs=()=>renderer.root.findAll(e=>e.props.role==='dialog');
   assert.equal(control('Existing local Sockopt outbound').findAllByType('option').length,5);
   for(const index of [0,1,2,3]){
-    await open(index);await click('Submit Sockopt to local Draft');assert.equal(submissions.at(-1),input);
+    await open(index);
+    const kinds=renderer.root.findAllByType('dt').filter(e=>['transport (read-only)','security (read-only)'].includes(e.children.join('')));
+    assert.equal(kinds.length,index===0?0:2);
+    await click('Submit Sockopt to local Draft');assert.equal(submissions.at(-1),input);
     await open(index);await use();await click('Submit Sockopt to local Draft');
     if(index===1||index===2){const expected=parse(input);expected[index].sockopt={};assert.deepEqual(parse(submissions.at(-1)),expected);}else assert.equal(submissions.at(-1),input);
   }
@@ -40,17 +43,17 @@ try {
   await change('tcpFastOpen action','unset');await change('tcpFastOpen action','set');assert.equal(control('tcpFastOpen value').props.value,'-1.250e+1');
   await change('happyEyeballs action','use');
   for(const [name,value] of Object.entries({prioritizeIPv6:'false',tryDelayMs:'18446744073709551615',interleave:'4294967295',maxConcurrentTry:'0'}))await set(name,value);
-  await change('happyEyeballs action','keep');await change('happyEyeballs action','use');assert.equal(control('tryDelayMs value').props.value,'18446744073709551615');
+  await change('happyEyeballs action','keep');await change('happyEyeballs action','unset');await change('happyEyeballs action','use');assert.equal(control('tryDelayMs value').props.value,'18446744073709551615');
   await change('customSockopt action','use');
   const row=index=>renderer.root.find(e=>e.type==='fieldset'&&e.props['aria-label']===`Custom socket option ${index}`);
   await change('network action','set',row(2));await change('network value','kept-on-second',row(2));await click('Remove custom socket option 1');assert.equal(control('network value',row(1)).props.value,'kept-on-second');
   const custom={system:'',network:'kept-on-second',level:' 6 ',opt:'19',value:'001.50',type:' arbitrary '};
   for(const [name,value] of Object.entries(custom)){await change(`${name} action`,'set',row(1));await change(`${name} value`,value,row(1));}
-  await change('customSockopt action','keep');await change('customSockopt action','use');assert.equal(control('value value',row(1)).props.value,'001.50');await click('Add custom socket option');
+  await change('customSockopt action','keep');await change('customSockopt action','unset');await change('customSockopt action','use');assert.equal(control('value value',row(1)).props.value,'001.50');await click('Add custom socket option');
   await change('trustedXForwardedFor action','set');await click('Remove trustedXForwardedFor row 2');await click('Add trustedXForwardedFor row');
   for(const [i,value] of ['',' same, unsplit ',' same, unsplit '].entries())await change(`trustedXForwardedFor row ${i+1}`,value);
   const details=renderer.root.findAllByType('details');await act(async()=>{for(const d of details)d.props.onToggle?.({target:{open:false}});});
-  await change('sockopt action','keep');await use();assert.equal(control('mark value').props.value,'-2147483648');
+  await change('sockopt action','keep');await change('sockopt action','unset');await use();assert.equal(control('mark value').props.value,'-2147483648');
   await click('Submit Sockopt to local Draft');
   const expected=parse(input),so=expected[0].sockopt;
   for(const [name,value] of Object.entries(scalars))so[name]=['mark','tcpKeepAliveInterval','tcpKeepAliveIdle','tcpWindowClamp','tcpMaxSeg','tcpUserTimeout'].includes(name)?parse(value):['acceptProxyProtocol','penetrate','v6only','tcpMptcp'].includes(name)?value==='true':value;
