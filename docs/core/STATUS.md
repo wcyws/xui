@@ -4,6 +4,8 @@
 
 ## 当前协调与工作方式
 
+当前 [#2113 原 Delete 独立下载引用保护](../pm/PM16/workers/outbound-download-delete-guard.md)由唯一 integrating PM16-2113 管理唯一正式 Sol/high Worker。已发布完整冻结合同并核原 helper 真实遗漏/typed provider/固定 Reference，PM 派前不同完整 Document/十二字段 literal、新 DB/key 已封存；尚待实现及 PM 正常 embedded SPA 独立亲验。唯一结果是存活一层 `vless.download_settings.sockopt.dialerProxy` 精确 tag 阻止并定位→原下载表单明确改保留 tag→原最终确认单删→原 Save/同 DB-key 新 Controller-browser 实际控件回读/完整 Compile。全部 VLESS 仍排除、普通四及原六 Copy 保持；同唯一产品 PR 交必要 current/catalog 八字段，由 PM 负责 exact-head merge 和 Worker 验收/必要原件/树收口。冻结与能力 checkpoint 非审批，旧 #2111 accepted 生命周期不恢复。
+
 [#2111普通VLESS同节点Copy](../pm/PM16/workers/outbound-vless-copy-form.md)由唯一新正式integrating PM16-2111直属稳定SUPERVISOR承接，[派前周期](https://github.com/wcyws/xui/issues/1403#issuecomment-6247357483)。PM已完整审原Copy/成熟普通reader/适用spec-provider-Reference及Worker一helper/两测试/六caller source，以派前不同四源/完整typed和十二字段literal、新生产DB与本人原新key独立首次亲跑通过，预期零修订：四成功原Copy/独立编辑及源恢复、sameDB-key三PID-profile四ID-tag/六连接-matching及rich下载advanced回读、六完整Compile/明确ID新tag路由/duplicate原失败无data与Basic恢复；31pure及启停全库保全、四Save仅三列各+1，组件/full Page/TS-normalbuild通过。原Copy增加普通四matching源、完整独立副本/现表单→原Save/同DB-key新PID-browser实际回读/完整Compile及显式ID路由；原六协议Copy行为不变，Delete仍六集合且全部VLESS排除。PM同产品PR单写必要current/catalog八字段、独占亲验/review-merge/Worker验收归档及资源；checkpoint非审批。旧#2109原seal/已交创建、#2107 own settings:null/r2两pointer/失败及六Sockopt按未改版本复用，不复活旧Role或资源。
 
 持续授权与本轮限制按 [USER_REQUIREMENTS](../user/USER_REQUIREMENTS.md#当前接管与文档维护)执行。实际能力指派、接续和暂停/恢复只取 [Supervisor tracking #1403](https://github.com/wcyws/xui/issues/1403)及消息箱当前事实；历史 #1978 手动暂停不约束新任务，文档合并也不解除显式暂停。
