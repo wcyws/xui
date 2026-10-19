@@ -124,6 +124,14 @@ The explicit VM test `TestACMEClientPrepareVM` with `XUI_ACME_CLIENT_PROOF=/YOUR
 
 Worker actually executed normal policy CLI→UDS→Agent receipt/persist, restarted the normal Agent, and read its immediate daily skip from real snapshot with0600 policy. For a safe real center Task path before external authorization, the same center profile was deliberately received with different fixed held paths. Normal Issue then failed at the immutable policy association check, **before ACME**. `task-policy-failed.json` records the genuine nine-field certificate.issue Task and known failure through real authenticated SSH/CLI/UDS; `center-facts.json` reads the actual Node receipt and policy facts. This deliberate failure proves transport wiring, not successful issue or DNS authorization.
 
+For an already accepted Task, poll its original HTTP response:
+
+```sh
+python3 tools/certificate-autonomy-proof/proof.py task-wait BASE EXISTING_TASK_ID TASK_OUTPUT_JSON
+```
+
+This entry performs only GET requests and shares the Issue/renew polling function. Its terminal HTTP statuses are `succeeded` and `failed`: the original HTTP handler maps persisted `StatusSuccess="success"` to `succeeded`. The returned nine fields and opaque payload are saved unchanged. The earlier local fixture using the internal `success` spelling does not establish HTTP consumer correctness; its raw output is retained with the correction in the Worker's `.local/certificate-autonomy-2127/proof-review-be520/task-wire-correction.json`.
+
 Once the missing external input is supplied, use a new correct saved profile and run normal Issue from the page, or:
 
 ```sh

@@ -32,11 +32,15 @@ def task(args):
     accepted = request(args.base, 'POST', '/nodes/' + args.node + '/certificates/' + args.operation,
                        {'profile_id': args.profile})
     save(args.output + '.accepted.json', accepted)
+    wait_task(args.base, accepted['id'], args.output)
+
+
+def wait_task(base, task_id, output):
     deadline = time.monotonic() + 22 * 60
     while time.monotonic() < deadline:
-        actual = request(args.base, 'GET', '/tasks/' + accepted['id'])
-        save(args.output, actual)
-        if actual['status'] in ('success', 'failed'):
+        actual = request(base, 'GET', '/tasks/' + task_id)
+        save(output, actual)
+        if actual['status'] in ('succeeded', 'failed'):
             print(json.dumps(actual))
             return
         time.sleep(1)
@@ -116,6 +120,7 @@ def owner(args):
 parser = argparse.ArgumentParser(description=__doc__)
 sub = parser.add_subparsers(dest='command', required=True)
 a = sub.add_parser('task'); a.add_argument('base'); a.add_argument('node'); a.add_argument('profile'); a.add_argument('operation', choices=['issue','renew']); a.add_argument('output'); a.set_defaults(run=task)
+a = sub.add_parser('task-wait'); a.add_argument('base'); a.add_argument('id'); a.add_argument('output'); a.set_defaults(run=lambda a: wait_task(a.base, a.id, a.output))
 a = sub.add_parser('status'); a.add_argument('base'); a.add_argument('node'); a.add_argument('output'); a.set_defaults(run=lambda a: save(a.output, request(a.base, 'GET', '/nodes/' + a.node + '/certificates')))
 a = sub.add_parser('tls'); a.add_argument('input'); a.add_argument('output'); a.set_defaults(run=tls)
 a = sub.add_parser('owner'); a.add_argument('input'); a.set_defaults(run=owner)
