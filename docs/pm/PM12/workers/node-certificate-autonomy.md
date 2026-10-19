@@ -2,7 +2,7 @@
 
 ## 目标、职责与执行顺序
 
-合同 v1，2026-10-19。产品 [#2127](https://github.com/wcyws/xui/issues/2127)，领域 [#1030](https://github.com/wcyws/xui/issues/1030)，周期 [#1403](https://github.com/wcyws/xui/issues/1403#issuecomment-6267200157)。本页是本能力唯一产品合同；Supervisor 的实现授权为 `/work/xui/.local/supervisor-certificate-autonomy-20261019/pm-assignment.md`，SHA256 `ef5de55d6d24a269f5ae88ec59b400c59a759fbe1cfe538924f5c9f0a79a3001`。Reviewer [#2126](https://github.com/wcyws/xui/issues/2126#issuecomment-6267637541)及[精化验收](https://github.com/wcyws/xui/issues/2126#issuecomment-6267737672)提供来源，不是第二个实现合同或审批层。
+合同 v1.1，2026-10-19；按 Supervisor `sup2127-freeze-1885-v1` 收窄独立公开策略入口并澄清首次安装前提。产品 [#2127](https://github.com/wcyws/xui/issues/2127)，领域 [#1030](https://github.com/wcyws/xui/issues/1030)，周期 [#1403](https://github.com/wcyws/xui/issues/1403#issuecomment-6267200157)。本页是本能力唯一产品合同；Supervisor 的实现授权为 `/work/xui/.local/supervisor-certificate-autonomy-20261019/pm-assignment.md`，SHA256 `ef5de55d6d24a269f5ae88ec59b400c59a759fbe1cfe538924f5c9f0a79a3001`。Reviewer [#2126](https://github.com/wcyws/xui/issues/2126#issuecomment-6267637541)及[精化验收](https://github.com/wcyws/xui/issues/2126#issuecomment-6267737672)提供来源，不是第二个实现合同或审批层。
 
 唯一 integrating PM `PM12-2127`，直接上级稳定 `SUPERVISOR`；唯一正式 Worker `WORKER-PM12-2127` 直属 PM。PM assigned `/work/xui/.worktrees/pm12-node-certificate-autonomy-2127`，唯一产品分支 `codex/pm12-node-certificate-autonomy-2127`，源基线 `10a327be772a4b51889450cb68c428f504767615`。Worker assigned `/work/xui/.worktrees/worker-pm12-node-certificate-autonomy-2127`，从本合同提交 detached 启动并返回提交；同一结果只用本 Issue/分支/PR，不创建辅助 agent 或逐 Function 派工。
 
@@ -44,13 +44,12 @@ PM 使用 `gpt-6.1-sol/max`；Worker 初始选择 `gpt-6.1-sol/xhigh`：连续 o
 | `POST /api/v1/certificate-profiles` | required `name, hostname_id, ca_directory, certificate_path, private_key_path`，optional `account_email`。Node/provider 从真实 hostname 关系取得并回读；显式 DNS-01，本轮不增加其他 mode。CA 为明确 ACME directory URL；路径为 Node 上固定绝对且互异文件路径。optional email 缺/null 代表未指定，不编造账号。 |
 | `GET /api/v1/certificate-profiles` | 纯读安全列表，可按实际 `node_id` filter；返回策略及时间，不含 token/key。 |
 | `POST /api/v1/nodes/{id}/certificates/issue` | required `profile_id`；核精确 profile→hostname→provider→Node 归属，冻结本次输入。返回原安全 queued Task，执行中先 policy apply、收到后才 issue。 |
-| `POST /api/v1/nodes/{id}/certificates/policy` | required `profile_id`；同一冻结/Task 链只下发策略，结果明确收到，不称签发。正常 Issue 已包含此步骤。 |
 | `POST /api/v1/nodes/{id}/certificates/renew` | required `profile_id`；显式管理员操作固定 force=true，不接受方便别名或隐式全部 profile。返回原 Task。 |
 | `GET /api/v1/nodes/{id}/certificates` | 经原 SSH snapshot/parser 读真实 Node 事实并与中心策略安全关联，分别表达未取得/已保存/Node 已收/操作/安装/加载限制/各时间。GET 不签发、补策略、安装或重建。 |
 
 required 字段缺/null/类型错误及无效值沿 common/domain invalid 失败；unknown-only 不变成有效输入。仓储保原参数 SQL、重复不覆盖、UTC 和错误 cause；读取按明确 ID 顺序，内部实体不直接作为公开 secret view。service 使用实际 Node/hostname/provider 关系，不从名称、列表首项或旧 opaque JSON 猜关联。新增 Node 引用使用 typed 持久列，与原 DeleteUnused **同事务**检查；不级联删除或清除策略。实际 SQL/索引/有限错误码由 Worker 依本域现行风格实现并在本页记录。
 
-同一 caller DB/SecretCodec/NodeRepo/TaskRepo/registry/runner/Dispatcher/SSH manager 装配，不开第二库、pool 或 Dispatcher。Task kind 冻结为 `certificate.policy.apply`、`certificate.issue`、`certificate.renew`；破坏性执行输入只存在本进程私有 admission，持久 Task payload 仅本域安全结果。九字段原样，通用页面继续视 kind/payload 为 opaque；本页可解释上述三 kind 的安全 DTO。token 不进入 Task、HTTP 返回、异常文案或日志；ACME 原始输出不直接转发公共日志。
+同一 caller DB/SecretCodec/NodeRepo/TaskRepo/registry/runner/Dispatcher/SSH manager 装配，不开第二库、pool 或 Dispatcher。Task kind 冻结为 `certificate.issue`、`certificate.renew`；C21-F06 和 Node `cert.policy.apply` 仅是 Issue 的内部策略接收步骤，不增加独立公开 REST、UI动作或独立policy Task。破坏性执行输入只存在本进程私有 admission，持久 Task payload 仅本域安全结果。九字段原样，通用页面继续视 kind/payload 为 opaque；本页可解释上述三 kind 的安全 DTO。token 不进入 Task、HTTP 返回、异常文案或日志；ACME 原始输出不直接转发公共日志。
 
 Controller 一次启动 Dispatcher 前分类本域旧 queued/running 为 interrupted/unknown，保已记录事实，不从 payload 重建授权或重放。退出沿原 cancel→Dispatcher/在途 SSH 排空→共享资源关闭→caller DB 关闭。运输或回包丢失表示未知，不表示 Node 未执行；后续显式纯读事实核对，不自动重发。
 
@@ -68,9 +67,9 @@ DNS传播/CA网络/候选生成在短 live 提交之外进行；每 profile 不�
 
 ## 同 owner 安装、当前限制与恢复
 
-提交回 `trafficRuntime.run` 的同一连续 owner。提交时重新读取当前策略/准确计数/时间、真实保留 source、实际 Core binding/API 与实际 TLS文件消费，不复用 DNS前的 Plan或旧boot收据，不建第二 Core锁/watcher。保 current A/最近B/本地expiry、cycle/lifetime/raw与原immutable source；读取/配对缺证真实失败，不以旧Bundle额度授权。
+提交回 `trafficRuntime.run` 的同一连续 owner，先按真实运行状态和实际路径消费区分首次安装与活跃更新。活跃更新/重建时重新读取当前策略/准确计数/时间、真实保留 source、实际 Core binding/API 与实际 TLS文件消费；缺source/配对/当前限制证据真实失败。不复用DNS前的Plan或旧boot收据，不建第二Core锁/watcher，保current A/最近B/本地expiry、cycle/lifetime/raw与原immutable source，不以旧Bundle额度授权。
 
-未被当前 Core 引用的首次固定文件可由 owner 调 F05 安装，结果为 installed/unloaded；管理员随后在已有 TLS 控件明确输入同一路径，经原 Save→Compile→显式 Push加载。此动作不修改 Draft、Profile resolver、Bundle或自动 Push，不把安装当加载。
+无活动Core，或首次固定文件尚未被正在运行Core消费时，由真实运行/路径事实确认后，owner可直接调F05安装，结果为installed/unloaded；这条安装分支不要求已有confirmed source或运行收据，避免先签发与随后TLS Push循环依赖。运行/路径事实未知仍保持未知，不能借缺source重建全部用户。管理员随后在已有 TLS 控件明确输入同一路径，经原 Save→Compile→显式 Push加载。此动作不修改 Draft、Profile resolver、Bundle或自动 Push，不把安装当加载。
 
 活跃 TLS 文件更新要在同一 owner中安排实际 Stop/零PID→F05安装→PM08受控当前限制重建/完整F05 的窗口，防止Core热读两次rename中间对。保原用户 `oneTimeLoading/ocspStapling` 和0600 key，复用 managed root Core 部署。只有本次实际重建/当前施限完成才形成新窗口；cert动作不延续原Push的confirmable成功、不能把旧unknown Push改applied。具体最短调用组织由Worker按现 `pairedSource/checkWindow/rebuild/recoveryWindow`及Restore/Install原语实现；旧F06 restart leaf与F05/F07 API不变。
 
