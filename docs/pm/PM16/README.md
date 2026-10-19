@@ -4,7 +4,7 @@
 
 [唯一完整合同](../PM15/workers/vless-node-reuse.md)沿正常 Templates/Nodes 复用含普通 RAW/XHTTP/WS/gRPC matching 的完整 saved Document：node模板 CRUD/current、原未配置实例化/最终确认全 Binding 空整份替换、新 NodeClone。原三事务/严格 wire/四组/ID-tag/内部 default-dependency-common-download 引用保持，仅明确 Core.APIAddress 覆写；Clone 只复制源 A quota-mode、不带 fixed/recent 计划，替换保目标 A。普通远端 id/level 与入口 GlobalClient/Binding 分开，不扩内部 Relay。
 
-PM15 独占唯一正式 detached Worker、产品集成/独立亲验/review-merge/current/catalog，PM16 永久 owner 不变。PM 派前独立十一完整 Document/八 full12 literal/安全 metadata 与新 DB-key 已封存，当前冻结/实现沿原任务推进，尚无本题产品亲验通过声明。实际页面没有额外 six source gate；复用原确认/pending/error/输入保留/code-request_id/token/迟到隔离及 target 链接。后续原 Xray controls 独立 Save、同 DB-key 新 Controller PID/profile 实际控件重开/full12，原 Clients 显式身份关联与 Compile/运行分列，不自动导航/身份/Compile/SSH/Bootstrap/Push。
+PM15 独占唯一正式 detached Worker、产品集成/独立亲验/review-merge/current/catalog，PM16 永久 owner 不变。PM 以派前不同十一完整 Document/八 full12 literal/安全 metadata 和本人新 DB-key 首次正常 embedded SPA 独立亲跑通过，二十二封存文件/作者/key 未改。原 Templates CRUD/current/两目标分支与正常 Nodes Clone 成功消费，原 Xray 四 matching-rich download 控件三目标各独立 Save，同 DB-key 新 Controller PID/profile 实际控件回读及15次完整十二字段 Compile/显式 ID 路由、全46 schema/22表54行4 BLOB 保全闭合。Clone REST 仅本方法对齐真实四键 node_policy/reset_policy严格null，缺字段/非null计划/未知字段拒绝，不扩共享quota校验或旧三键兼容。原页面没有额外 six source gate；原确认/pending/error/输入保留/code-request_id/token/迟到隔离/target链接及 Clients 显式身份关联保持，不自动导航/身份/Compile/SSH/Bootstrap/Push。完整亲验及精确 Git/Role/资源收口取原任务/Issue/消息箱。
 
 ## 已交 Templates 普通 VLESS 单出站 #2119
 

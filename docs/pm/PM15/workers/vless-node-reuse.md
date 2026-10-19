@@ -76,7 +76,7 @@ PM 独占派单内必要 current：PM15 README/PLAN/REFERENCE_NOTES、四原任�
 
 ## PM 派前独立输入与 Worker 材料
 
-PM 已本人按 spec/provider 编写并封存不同 Aspen/Begonia/Cypress/Dogwood/Elm/Fir/Ginkgo 输入、十一完整 typed Document、八份完整十二字段 Compile literal、safe metadata/关键状态预期和新 DB-key；没有产品执行或成功新模板/实例种子。作者 `.local/vless-node-reuse/author-pm-oracle.py`，原 source SHA256 `0a4d6d81e8fb182bbc713335ad599ef1d1a51d87e446b6b44dfc16d8f4593d4c`，输入与二十二文件 hashes 只取 `pm-oracle-v1/seal.json`。PM 的新 DB 尚不存在，key 受限保全；材料须消费已有本人 key，禁止替换。原 literal/source/seal/失败必须保留；真预期错误凭具体 provider 反证最小新版，不从 actual 或 Worker 新 helper 倒填。
+PM 已本人按 spec/provider 编写并封存不同 Aspen/Begonia/Cypress/Dogwood/Elm/Fir/Ginkgo 输入、十一完整 typed Document、八份完整十二字段 Compile literal、safe metadata/关键状态预期和新 DB-key；没有产品执行或成功新模板/实例种子。作者 `.local/vless-node-reuse/author-pm-oracle.py`，原 source SHA256 `0a4d6d81e8fb182bbc713335ad599ef1d1a51d87e446b6b44dfc16d8f4593d4c`，输入与二十二文件 hashes 只取 `pm-oracle-v1/seal.json`。派前封存时 PM 新 DB 尚不存在、仅已有受限 key；材料须消费已有本人 key，禁止替换。原 literal/source/seal/失败必须保留；真预期错误凭具体 provider 反证最小新版，不从 actual 或 Worker 新 helper 倒填。
 
 Worker 自己另选 source/目标和值，以独立 oracle 交可参数化 `repo/input/oracle/run/binary` 正常生产材料；不要复制 PM source/identity 作为自己的独立输入，PM 的 source/expected 只供最后复跑接口。优先复用上述原 control/full12/schema 组织，按当前生产迁移取全 schema/每表列行/BLOB，而非旧固定表数。证明不可生成 expected，观察与 oracle 分离；新 Clone ID 仅按封存 dynamic-rules 指定位置绑定，不任意 normalize 配置/顺序/整数。
 
@@ -109,4 +109,10 @@ Worker 随交全部运行 source、输入/独立 oracle、前提/实际命令/�
 
 ## PM 独立验收与交付
 
-派前材料已封存；产品实现、本人生产亲验、合并及子链收口尚未发生。精确结果由 PM 实际完成后原位填写。
+PM 已全文审适用 spec/provider-consumer/固定 Reference、两个模板产品路径及原链窄授的 Clone REST 校验、全部运行 source/input/assertion。Worker `d73bcfb7`/`a22687e2` 分别集成为 `633f975f`/`546b3038`，Worker 证据节另行集成；没有别的产品路径、fallback 删除或新 provider/schema/调用边。PM 正常二进制只取原 `web/build-production.sh`，含 TypeScript、Vite、原 SPA embed 与 Controller build，原实际 HTTP/REST/页面和三事务亲验。相关 templates/HTTP 包、app NodeTemplate/NodeClone/OrdinaryNodeReuse 定向和七 Web 导出断言通过；额外 full app 包原迁移测试复合断言仍失败：baseline2b099a47和当前都要求len7、实际log8，同时还检查版本和0/2/6位置，不凭计数宣称其余通过。只读测试/迁移未改，纠正前记录及原失败日志保留，不重跑旧矩阵。
+
+PM 以派前独立 Aspen/Begonia/Cypress/Dogwood/Elm/Fir/Ginkgo 输入、十一完整 typed Document/八完整十二字段 literal/安全 metadata/本人新 DB-key，于 assigned `.local/vless-node-reuse/pm-production-v1` 首次 fresh 正常 embedded SPA 亲跑 exit0，二十二封存文件、原作者source/hash和key零修订，没有 actual/helper 倒填或 oracle 降级。完整 node CRUD/current/source原控件Save不追随/显式Update current-v2后旧实例保全/Delete只定义、原未配置实例化和最终确认全Binding空替换、正常Nodes五输入确认Clone/新独立Node-Draft-A均闭合。普通远端id-level和原已有GlobalClient身份分开，随后三次原Clients明确关联两P0 inbound；三目标分别原控件独立代表值修改/Save，未Save仍Compile旧值，同DB-key Controller PID1665522→1666167及全新profile重开四matching和rich advanced/download实际控件、原default ID→完整图准确tag路由，15次完整十二字段逐key/type/value/order/整数比较通过。二十阶段、35 local纯动作、四次明确Draft Save、一次真实A后段写失败/HTTP500无data且全tx零partial，所有schema/表列行/BLOB阶段保全通过；最终46schema/22表54行4BLOB，源fixed/recent、替换目标A、独立身份B/水位历史/applied/revision/Task/key保持。原polling启用，fixture无sentinel连接，中心策略保存后的实际sync结果单列，不推文件/上游/Core网络/Push/applied。
+
+两个Controller SIGTERM exit0、端口51201释放，最终closed DB与全库快照逐值一致；原正常二进制bytes/hash另保为该run的normal-controller。完整首跑result/cleanup/HTTP/Document/full12/实际控件值截图trace、source/binary/manifests与独立封存审核在 assigned `.local/vless-node-reuse/{pm-pre-production-review.json,pm-independent-acceptance.json,pm-oracle-v1,pm-production-v1}`。Worker后续验证run-v2不冒首次通过；所有原source/seal/失败/两DB-key和已提交UI拒绝Clone按原报告保留，缺失的pre-fix原二进制bytes不冒称仍在，原source/hash/build/失败证据保持。
+
+Worker原turn已核自然completed/error=null、空队列；必要原件1016项518661427bytes另加原manifest，经source/destination全部SHA256核对映射到 `/work/xui/.local/vless-node-reuse/2121/worker-origin/`，唯一稳定入口 `/work/xui/.local/vless-node-reuse/2121/PATH_MAP.md`。原detached Git结果 `c9577ea5` 保在 `refs/role-results/pm15-vless-node-reuse-2121/worker`；只是必要原件保全，不是第二产品分支。精确exact-head双轴review、同一[PR2122](https://github.com/wcyws/xui/pull/2122) merge、[Issue2121](https://github.com/wcyws/xui/issues/2121)、Worker业务验收/归档与精确树回收事实落原Issue/消息箱；PM自身assigned树/唯一分支及原DB-key/材料留Supervisor准确收口。#2119及全部旧accepted证明只按未变版/原PATH_MAP复用，没有重跑或重写历史。精确结果由 PM 实际完成后原位填写。
