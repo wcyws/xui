@@ -21,7 +21,7 @@ Worker 初始 `gpt-6.1-sol/high`、never/full：普通跨前后端 consumer 的�
 
 ## 完整消费行为
 
-普通两P0入站专用显式local单删、已读Binding责任展示和原Clients明确取消单ID/原Save-同库新Controller/browser控件-完整Compile，取[当前完整合同](inbound-delete-form.md)。原typed JSON/完整assign本已能表达业务；专用入口只改local，Binding独立Save、disabled残留与Enabled悬空真实失败保持，运行仍须原显式Push；不实现C12-F03或managed来源猜测。
+普通两P0入站专用显式local单删、已读Binding责任展示和原Clients明确取消单ID/原Save-同库新Controller/browser控件-完整Compile已接通，并经PM以原派前不同完整封存/新DB-key首次正常生产独立亲验；实际实现、完整证明及准备限制取[当前完整合同与验收](inbound-delete-form.md#pm-独立验收与产品边界)。原typed JSON/完整assign本已能表达业务；专用入口只改local，Binding独立Save、最后[]保行、disabled残留与Enabled悬空真实失败保持，运行仍须原显式Push；不实现C12-F03或managed来源猜测。
 
 1. 公共 REST/动作边界：保留 `ok/request_id/data` 或 `error{code,message,details?}`；每次显式操作一次 same-origin fetch，Node ID 用路径编码，GET 无 body，PATCH JSON，validate/compile 固定 `{}`。ApiClient 返回既有 `Result<T>`，保 backend code/requestId/details，网络/无效响应显示实际错误；不应用 retry、polling、自动保存或 Push、mock fallback。选择来自真实持久 Node list（id/alias/host/ssh_port/credential_id/created_at/updated_at），不为当前缺失的 NodeDetail 造 online/region/版本。
 2. **GET**：200 `DraftView{draft,node_clients}`。`draft` 是 `{node_id,draft_version,document,created_at,updated_at,last_applied_revision}`。Document schema 固定 `xui-draft/v1`，为 `{schema_version,inbounds,outbounds,core,raw_patch}`；Core 为 `{core_type,target_version,api_address}`；RawPatch 为 `{present,value}`。缺 Draft 由 F21 创建 version1、空列表、Core 三空字段、present=false/value=null 的未配置态；不补 API、Core、版本、监听、用户或 Profile 默认。F08 后续失败可保留已经提交的初始化，不能声称 GET 全过程原子回滚。已有 Draft GET 不写。
