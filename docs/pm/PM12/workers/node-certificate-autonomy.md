@@ -203,3 +203,11 @@ PM首接缝审阅后的恢复修正：Node `result.json` 现在只保留三个�
 VM最终交回清单、单写者交回时点、当前NodeID/source/统计映射/端口/策略/进程、原备份及必要恢复入口、各材料实际执行与缺项统一在 `.local/certificate-autonomy-2127/worker-result.json`。完整外部链尚未交付；必须输入为用户授权hostname、CF zone及token受限文件/实际权限。未指定测试CA沿原合同使用明确标准staging，optional account_email不构成新增gate。外部输入到达且PM再次交清同VM单写者后，本原Worker继续实际Issue/renew与对应全链证明，不新建Role/分支/PR。
 
 材料保全补注：`current.pem` 只代表最新读取的公开PEM；首checkpoint叶与expiry恢复叶、A0叶另存 `first-owner-leaf.pem`、`expiry-recovered-leaf.pem`、`a0-installed-leaf.pem`，从本次F05保留的公开证书备份取回并按原raw SHA独立核对。最终叶另存 `leaf-final-4a75.pem`。私钥均留Node。最终owner实跑二进制 `agent-proof-runtime-4a75.test`（e160ddad…）和中断实跑/最终可运行 `agent-proof.test`（4bf2030a…）分列，不以覆盖文件冒充原执行；首checkpoint旧test二进制没有保留，固定source/raw与上述公开叶仍在，最终相同接缝已以4a75固定产物重跑并完整保全。该缺项不回写其他Issue的历史事实。
+
+### PM 交回状态（2026-10-19）
+
+冻结合同 v1.1、原 Issue/分支/PR、权限及唯一 Worker 均保持。原 Worker 返回 `be520406`，PM 已集入同一产品分支；33 项原材料 hash 匹配不代表整能力验收。PM 独立运行的本轮聚焦验证为 40 个顶层测试 / 61 个含子测试事件通过，Web 生产构建通过。Pine 使用新 DB/key、派前封存身份和路径：真实浏览器三项 Save 无 Task/远端执行，token 清空且不在安全返回/持久密文字节中；同 DB/key 重启后新浏览器纯读无写。原 VM 上 Pine 首次未消费文件安装实际 `installed=true/load_requested=false/loaded=false`，source 与 8 个既有 scope 的方向累计/cycle 保持。已有 TLS 编辑器 Save 与 Compile 通过，随后显式 Push Task `5df1b5e4c86dacfd310a1a6a34afb8ee` 实际应用 revision `00b8a8ad77ade6be8675d5e114dea2c0`；Pine 尚未实际亲跑新 TLS 连接、当前限制更新/恢复或外部链。
+
+明确未决：PM 将内部 `contracttask.StatusSuccess="success"` 错当成 HTTP 终态，要求 Worker 在 `4eac4f63` 把证明工具 `succeeded` 改成 `success`，并误认可用内部拼写的 loopback 材料。现已撤销这一认可。原 `internal/controller/httpapi/tasks/handler.go:149` 将内部成功映射为 HTTP `succeeded`；Pine 的真实 GET Task 为 `succeeded`，同 DB 的实际行是 `success`。该提交的 Task 终态修改仍在分支，须由接续 PM 沿原 Worker 正确修复材料并重新核边界；第一 PEM 块指纹与交回说明为独立改动。业务 Task 协议未改，不增 alias。依据 DELIVERY 明确偏移条款，当前 PM 停止新的业务判断/验收/合并/派工，仅保全并交原 Supervisor 安排同 Role 接续，不自行重建 PM/Worker。
+
+完整交回事实入口为 PM assigned `.local/certificate-autonomy-2127/pm-handoff.json`；它是资源/材料/剩余项索引，不替代本篇完整合同。独立输入仍为 `pm-independent-inputs.json`（SHA256 `7a411c845272544382697e7deb9d1c46109ea282c0a63adc7474cf73a2c4226d`），实际原 VM 管理 API `127.0.0.1:10085` 与 marker18437 的执行前调整另存 `pm-independent/input-adjustment-before-vm-execution.json`。当前 PM Controller 已排空停止，VM 正常 Agent/Core active、无故障触发器；VM 单写权留在 `PM12-2127` Role，原任停止业务操作，Worker 自1894交回后未取回。当前 source、Pine/保留统计映射、二进制、备份、marker 与临时产物见交回 JSON，不沿用 Worker1894旧当前值。外部输入尚未取得；current/catalog、完整 PM 亲验、Worker 验收/合并及资源/Role 收口均未完成，不 delivered/accept 腾槽。

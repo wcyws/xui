@@ -125,7 +125,9 @@
 
 [#2127](https://github.com/wcyws/xui/issues/2127) 由唯一 integrating `PM12-2127` 在 `codex/pm12-node-certificate-autonomy-2127` 交付完整正常能力；[本任务](workers/node-certificate-autonomy.md)是 Worker 唯一 route，按其执行顺序先核同 owner 提交与原 TLS 消费接缝，再贯通全链。PM 负责唯一正式 Worker、独立亲验、产品合并、current/catalog 和必要资源收口；checkpoint 用于纠偏，继续执行无需等批准。真实启动证据在 assigned `.local/certificate-autonomy-2127/pm-ready.json` 和原 Issue/消息箱，非创建请求推断。
 
-首段 Node 同 owner 安装/受限重建已接原 TLS Save/Compile/显式 Push，真实 VM 的本地 PEM 指纹及允许/B0新连接接缝证据见本任务与原 Issue；它不证明外部 ACME 或公开信任。完整中心入口、离线续签/重启状态和最终独立验收仍沿原 Worker 继续，尚未形成整个能力交付。授权 hostname/CF zone/token受限文件及指定 CA/account 尚待 Supervisor 原用户链取得，只阻依赖它们的外部执行/最终证明，开发集成继续。自动 due/skip、daily timer 和共享真实续签分别取证，不要求等数周，不把 force/now 测试称为生产墙钟自然到期。Worker材料、PM派前独立输入与亲跑路径均已冻结在同一任务。
+中心/SPA、Task/SSH/CLI、Node 同 owner 安装/受限恢复及安全读侧实现已集入原分支，仍未全能力验收。Worker 的本地 PEM/TLS 与限制材料、PM 独立 Pine Save/重开及首次未消费安装材料均保留；PM 的原 TLS 编辑器 Save/Compile/显式 Push 已产生真实成功 Task，但尚未完成 Pine 实际 TLS 连接和后续受限更新亲验。PM 误把内部 Task `success` 当成 HTTP `succeeded`，错误修改了证明脚本终态；已撤销该项材料认可，并按 DELIVERY 停止受影响判断、交原 Supervisor 安排同 Role 接续，详情见[本任务交回状态](workers/node-certificate-autonomy.md#pm-交回状态2026-10-19)。未交付、未 accept、未合 main，current/catalog 同步及最终收口仍待完成。
+
+授权 hostname/CF zone/token 受限文件及实际权限仍待 Supervisor 原用户链，只阻依赖它们的外部执行/最终证明；未指定测试 CA 使用明确标准 staging，account_email 可选。自动 due/skip、daily timer 和共享真实续签分别取证，不要求等数周，不把 force/now 测试称为生产墙钟自然到期。Worker 材料、PM 派前独立输入与亲跑路径均保留在同一任务。
 
 N09-F05 [#1369/#1370](workers/N09-F05.md) 的真实安装和恢复材料、N09-F07 [#1373/#1374](workers/N09-F07.md) 的真实 PEM/最近持久 install 读侧已交；固定验收与原 Role/Git 收口只取原任务及 [tracking #1030](https://github.com/wcyws/xui/issues/1030)。当前 RunAgent→N10-F05→snapshot/parser→Node详情已实际接 F07，不再沿旧“Agent读侧缺失”判断派工。F06 [restart leaf](workers/N09-F06.md) 保留其原边界，尚不表示完整受限续签/恢复。旧七仓储 PR 按本题需要保全适配，不整栈合入，不关闭仍未承接的 #253 UpdateHostname；DNS A/AAAA/proxy/绑定向导继续后继 owner。
 
