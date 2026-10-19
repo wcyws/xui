@@ -1,0 +1,331 @@
+package cloudflare_test
+
+import (
+	"context"
+	"database/sql"
+	"errors"
+	"path/filepath"
+	"reflect"
+	"strings"
+	"testing"
+	"time"
+
+	derrors "github.com/wcyws/xui/internal/contracts/errors"
+	"github.com/wcyws/xui/internal/controller/app"
+	certificate "github.com/wcyws/xui/internal/controller/certificates"
+	storecloudflare "github.com/wcyws/xui/internal/controller/store/cloudflare"
+	storecore "github.com/wcyws/xui/internal/controller/store/core"
+	certmigrations "github.com/wcyws/xui/migrations/controller/certificates"
+)
+
+func TestCloudflareRepositoryCreatesOpaquePayloadAndPersistsAfterReopen(t *testing.T) {
+	db, path := openCloudflareDB(t)
+	payload := []byte(`{"token":"super-secret-token","zone":"zone-id"}`)
+	input := certificate.CloudflareProvider{
+		ID:        "provider-1",
+		Name:      "primary",
+		Payload:   append([]byte(nil), payload...),
+		CreatedAt: time.Unix(7, 8),
+		UpdatedAt: time.Unix(9, 10),
+	}
+	inputBefore := cloneProvider(input)
+	repo := storecloudflare.NewRepository(db, storecore.NewTransactor(db))
+	created, err := repo.CreateProvider(context.Background(), input)
+	if err != nil {
+		t.Fatalf("CreateProvider() error = %v", err)
+	}
+	if !reflect.DeepEqual(input, inputBefore) {
+		t.Fatalf("CreateProvider() mutated input: got %#v want %#v", input, inputBefore)
+	}
+	if !bytesEqual(created.Payload, payload) {
+		t.Fatalf("returned payload = %s, want %s", created.Payload, payload)
+	}
+	if &created.Payload[0] == &input.Payload[0] {
+		t.Fatal("returned payload shares input backing array")
+	}
+	if !created.CreatedAt.Equal(created.UpdatedAt) || created.CreatedAt.Location() != time.UTC {
+		t.Fatalf("returned timestamps = (%s, %s), want same UTC instant", created.CreatedAt, created.UpdatedAt)
+	}
+	if !created.CreatedAt.After(time.Unix(9, 10)) {
+		t.Fatalf("returned CreatedAt = %s, want generated timestamp", created.CreatedAt)
+	}
+	if err := db.Close(); err != nil {
+		t.Fatalf("close initial DB: %v", err)
+	}
+	reopened, err := app.OpenControllerDB(context.Background(), app.ControllerConfig{DatabasePath: path, DatabaseBusyTimeout: time.Second})
+	if err != nil {
+		t.Fatalf("reopen DB error = %v", err)
+	}
+	defer reopened.Close()
+	var got certificate.CloudflareProvider
+	var createdAt, updatedAt string
+	if err := reopened.QueryRow(`SELECT id, name, payload, created_at, updated_at FROM dns_providers WHERE id = ?`, input.ID).Scan(
+		&got.ID, &got.Name, &got.Payload, &createdAt, &updatedAt,
+	); err != nil {
+		t.Fatalf("observe persisted provider: %v", err)
+	}
+	if got.ID != input.ID || got.Name != input.Name || !bytesEqual(got.Payload, payload) {
+		t.Fatalf("persisted provider = %#v, want input fields/payload", got)
+	}
+	parsedCreated, err := time.Parse(time.RFC3339Nano, createdAt)
+	if err != nil {
+		t.Fatalf("parse created_at %q: %v", createdAt, err)
+	}
+	parsedUpdated, err := time.Parse(time.RFC3339Nano, updatedAt)
+	if err != nil {
+		t.Fatalf("parse updated_at %q: %v", updatedAt, err)
+	}
+	if parsedCreated.Location() != time.UTC || !parsedCreated.Equal(parsedUpdated) || createdAt != updatedAt {
+		t.Fatalf("persisted timestamps = (%q, %q), want exact UTC equality", createdAt, updatedAt)
+	}
+}
+
+func TestCloudflareRepositoryRejectsInvalidInputBeforeTransaction(t *testing.T) {
+	db, _ := openCloudflareDB(t)
+	defer db.Close()
+	runner := &recordingRunner{db: db}
+	repo := storecloudflare.NewRepository(db, runner)
+	base := certificate.CloudflareProvider{ID: "id", Name: "name", Payload: []byte(`{"token":"t"}`)}
+	cases := []struct {
+		name   string
+		mutate func(*certificate.CloudflareProvider)
+	}{
+		{"empty_id", func(p *certificate.CloudflareProvider) { p.ID = "" }},
+		{"blank_id", func(p *certificate.CloudflareProvider) { p.ID = " \t" }},
+		{"trimmed_id", func(p *certificate.CloudflareProvider) { p.ID = " id" }},
+		{"empty_name", func(p *certificate.CloudflareProvider) { p.Name = "" }},
+		{"blank_name", func(p *certificate.CloudflareProvider) { p.Name = "\n" }},
+		{"trimmed_name", func(p *certificate.CloudflareProvider) { p.Name = "name " }},
+		{"empty_payload", func(p *certificate.CloudflareProvider) { p.Payload = nil }},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			candidate := cloneProvider(base)
+			tc.mutate(&candidate)
+			_, err := repo.CreateProvider(context.Background(), candidate)
+			assertCode(t, err, derrors.CodeInvalid)
+			if runner.calls != 0 {
+				t.Fatalf("WithTx calls = %d, want 0 for invalid input", runner.calls)
+			}
+		})
+	}
+}
+
+func TestCloudflareRepositoryDuplicateDoesNotOverwriteAndUsesOneTransaction(t *testing.T) {
+	db, _ := openCloudflareDB(t)
+	defer db.Close()
+	first := certificate.CloudflareProvider{ID: "duplicate-id", Name: "old", Payload: []byte(`{"token":"old"}`)}
+	firstRunner := &recordingRunner{db: db}
+	firstRepo := storecloudflare.NewRepository(db, firstRunner)
+	if _, err := firstRepo.CreateProvider(context.Background(), first); err != nil {
+		t.Fatalf("first CreateProvider() error = %v", err)
+	}
+	if firstRunner.calls != 1 {
+		t.Fatalf("successful WithTx calls = %d, want 1", firstRunner.calls)
+	}
+	second := first
+	second.Name = "new"
+	second.Payload = []byte(`{"token":"new"}`)
+	secondRunner := &recordingRunner{db: db}
+	secondRepo := storecloudflare.NewRepository(db, secondRunner)
+	created, err := secondRepo.CreateProvider(context.Background(), second)
+	if secondRunner.calls != 1 {
+		t.Fatalf("duplicate WithTx calls = %d, want 1", secondRunner.calls)
+	}
+	if !errors.Is(err, derrors.ErrConflict) {
+		t.Fatalf("duplicate CreateProvider() error = %v, want conflict", err)
+	}
+	if !reflect.DeepEqual(created, certificate.CloudflareProvider{}) {
+		t.Fatalf("duplicate result = %#v, want zero entity", created)
+	}
+	var name string
+	var stored []byte
+	if err := db.QueryRow(`SELECT name, payload FROM dns_providers WHERE id = ?`, first.ID).Scan(&name, &stored); err != nil {
+		t.Fatalf("observe duplicate row: %v", err)
+	}
+	if name != first.Name || !bytesEqual(stored, first.Payload) {
+		t.Fatalf("duplicate row = (%q, %s), want original", name, stored)
+	}
+}
+
+func TestCloudflareRepositoryRejectsNilAndTypedNilDependencies(t *testing.T) {
+	valid := certificate.CloudflareProvider{ID: "id", Name: "name", Payload: []byte(`{"token":"t"}`)}
+	var db *sql.DB
+	if _, err := storecloudflare.NewRepository(db, nil).CreateProvider(context.Background(), valid); !errors.Is(err, derrors.ErrUnavailable) {
+		t.Fatalf("nil DB error = %v, want unavailable", err)
+	}
+	opened, _ := openCloudflareDB(t)
+	defer opened.Close()
+	var typedNil *recordingRunner
+	var runner storecloudflare.TxRunner = typedNil
+	if _, err := storecloudflare.NewRepository(opened, runner).CreateProvider(context.Background(), valid); !errors.Is(err, derrors.ErrUnavailable) {
+		t.Fatalf("typed-nil runner error = %v, want unavailable", err)
+	}
+	if _, err := storecloudflare.NewRepository(opened, nil).CreateProvider(context.Background(), valid); !errors.Is(err, derrors.ErrUnavailable) {
+		t.Fatalf("nil runner error = %v, want unavailable", err)
+	}
+}
+
+func TestCloudflareRepositoryMapsTransactionFailuresAndPreservesCause(t *testing.T) {
+	db, _ := openCloudflareDB(t)
+	defer db.Close()
+	cases := []struct {
+		mode      string
+		cause     error
+		wantPhase string
+	}{
+		{mode: "begin", cause: errors.New("forced begin failure"), wantPhase: "begin"},
+		{mode: "callback", wantPhase: "insert"},
+		{mode: "commit", cause: errors.New("forced commit failure"), wantPhase: "commit"},
+	}
+	for _, tc := range cases {
+		t.Run(tc.mode, func(t *testing.T) {
+			valid := certificate.CloudflareProvider{ID: "failure-" + tc.mode, Name: "name", Payload: []byte(`{"token":"secret"}`)}
+			runner := &recordingRunner{db: db, mode: tc.mode, cause: tc.cause}
+			repo := storecloudflare.NewRepository(db, runner)
+			_, err := repo.CreateProvider(context.Background(), valid)
+			assertCode(t, err, storecloudflare.CodeCloudflareRepoCreateProviderFailed)
+			if tc.mode == "callback" {
+				if !errors.Is(err, sql.ErrTxDone) {
+					t.Fatalf("callback CreateProvider() error = %v, want sql.ErrTxDone cause", err)
+				}
+			} else if !errors.Is(err, tc.cause) {
+				t.Fatalf("%s CreateProvider() error = %v, want cause %v", tc.mode, err, tc.cause)
+			}
+			assertPhase(t, err, tc.wantPhase)
+			if runner.calls != 1 {
+				t.Fatalf("WithTx calls = %d, want 1", runner.calls)
+			}
+			var count int
+			if err := db.QueryRow(`SELECT COUNT(*) FROM dns_providers WHERE id = ?`, valid.ID).Scan(&count); err != nil {
+				t.Fatalf("observe %s row: %v", tc.mode, err)
+			}
+			if count != 0 {
+				t.Fatalf("%s failure left %d rows, want 0", tc.mode, count)
+			}
+		})
+	}
+}
+
+func TestCloudflareRepositoryCancellationClosedDBAndDiagnosticsDoNotLeakToken(t *testing.T) {
+	db, _ := openCloudflareDB(t)
+	runner := &recordingRunner{db: db}
+	repo := storecloudflare.NewRepository(db, runner)
+	ctx, cancel := context.WithCancel(context.Background())
+	cancel()
+	provider := certificate.CloudflareProvider{ID: "cancel-id", Name: "name", Payload: []byte(`{"token":"ciphertext-secret"}`)}
+	_, err := repo.CreateProvider(ctx, provider)
+	assertCode(t, err, storecloudflare.CodeCloudflareRepoCreateProviderFailed)
+	if !errors.Is(err, context.Canceled) {
+		t.Fatalf("canceled CreateProvider() error = %v, want context.Canceled cause", err)
+	}
+	if strings.Contains(err.Error(), "ciphertext-secret") {
+		t.Fatalf("canceled error leaks payload: %q", err)
+	}
+	if runner.calls != 0 {
+		t.Fatalf("canceled WithTx calls = %d, want 0", runner.calls)
+	}
+	var count int
+	if err := db.QueryRow(`SELECT COUNT(*) FROM dns_providers WHERE id = ?`, provider.ID).Scan(&count); err != nil {
+		t.Fatalf("observe canceled row: %v", err)
+	}
+	if count != 0 {
+		t.Fatalf("canceled CreateProvider() left %d rows, want 0", count)
+	}
+	if err := db.Close(); err != nil {
+		t.Fatalf("close DB: %v", err)
+	}
+	closedRepo := storecloudflare.NewRepository(db, storecore.NewTransactor(db))
+	_, err = closedRepo.CreateProvider(context.Background(), provider)
+	assertCode(t, err, storecloudflare.CodeCloudflareRepoCreateProviderFailed)
+	if strings.Contains(err.Error(), "ciphertext-secret") {
+		t.Fatalf("closed DB error leaks payload: %q", err)
+	}
+}
+
+type recordingRunner struct {
+	db    *sql.DB
+	calls int
+	mode  string
+	cause error
+}
+
+func (r *recordingRunner) WithTx(ctx context.Context, fn func(*sql.Tx) error) error {
+	r.calls++
+	if r.mode == "begin" {
+		return r.cause
+	}
+	tx, err := r.db.BeginTx(ctx, nil)
+	if err != nil {
+		return err
+	}
+	if r.mode == "callback" {
+		if err := tx.Rollback(); err != nil {
+			return err
+		}
+		return fn(tx)
+	}
+	callbackErr := fn(tx)
+	if callbackErr != nil {
+		_ = tx.Rollback()
+		return callbackErr
+	}
+	if r.mode == "commit" {
+		_ = tx.Rollback()
+		return r.cause
+	}
+	return tx.Commit()
+}
+
+func openCloudflareDB(t *testing.T) (*sql.DB, string) {
+	t.Helper()
+	path := filepath.Join(t.TempDir(), "controller.db")
+	db, err := app.OpenControllerDB(context.Background(), app.ControllerConfig{DatabasePath: path, DatabaseBusyTimeout: time.Second})
+	if err != nil {
+		t.Fatalf("OpenControllerDB() error = %v", err)
+	}
+	if _, err := storecore.NewMigrator(db, certmigrations.Definitions()).Migrate(context.Background()); err != nil {
+		db.Close()
+		t.Fatalf("Migrate() error = %v", err)
+	}
+	return db, path
+}
+
+func assertCode(t *testing.T, err error, want derrors.Code) {
+	t.Helper()
+	if err == nil {
+		t.Fatalf("error = nil, want code %q", want)
+	}
+	got, ok := derrors.CodeOf(err)
+	if !ok || got != want {
+		t.Fatalf("error code = %q (ok=%v), want %q; err=%v", got, ok, want, err)
+	}
+}
+
+func assertPhase(t *testing.T, err error, want string) {
+	t.Helper()
+	var domainErr *derrors.DomainError
+	if !errors.As(err, &domainErr) {
+		t.Fatalf("error = %v, want domain error with phase %q", err, want)
+	}
+	for _, pair := range domainErr.Context {
+		if pair.Key == "phase" {
+			if pair.Value != want {
+				t.Fatalf("error phase = %q, want %q", pair.Value, want)
+			}
+			return
+		}
+	}
+	t.Fatalf("error context has no phase, want %q", want)
+}
+
+func cloneProvider(input certificate.CloudflareProvider) certificate.CloudflareProvider {
+	input.Payload = append([]byte(nil), input.Payload...)
+	return input
+}
+
+func bytesEqual(left, right []byte) bool {
+	return reflect.DeepEqual(left, right)
+}
+
+var _ storecloudflare.TxRunner = (*recordingRunner)(nil)
