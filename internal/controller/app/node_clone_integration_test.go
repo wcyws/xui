@@ -28,7 +28,7 @@ func TestNodeCloneProductionRootCompleteDocumentPolicyAndSQLRollback(t *testing.
 	_, db, c, ids := inboundCopyFixture(t)
 	ctx := context.Background()
 	router := httpapi.BuildRouter(c.Services)
-	original := draftCompileDocument()
+	original := ordinaryNodeReuseDocument()
 	original.Outbounds[0].VLESS.ServiceUUID = "inactive-secret"
 	original.RawPatch = drafts.RawPatch{Present: true, Value: json.RawMessage(`{"max":18446744073709551615,"null":null,"zero":0}`)}
 	source := patchDraftThroughRouter(t, router, ids[0], original)

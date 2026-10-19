@@ -47,7 +47,7 @@ func TestNodeSnapshotPreservesWholeTypedDocumentAndInactiveArms(t *testing.T) {
 		}
 		d.Outbounds[0].Protocol = ir.ProtocolVLESS
 		if _, err = nodeSnapshotFrom(drafts.Draft{Document: d}, 1); err == nil {
-			t.Fatal("active VLESS accepted")
+			t.Fatal("internal VLESS accepted")
 		}
 	}
 	for _, payload := range []string{`{"schema_version":"xui-node-template/v1","type":"node","version":1,"document":null}`, `{"schema_version":"bad","type":"node","version":1}`, `{`} {

@@ -20,7 +20,7 @@ func nodeProtocols(document drafts.Document) error {
 		}
 	}
 	for _, outbound := range document.Outbounds {
-		if !supported(outbound.Protocol) {
+		if !supportedSnapshot(outbound) {
 			return derrors.New(derrors.CodeInvalid, "saved outbound protocol cannot be used as a node template")
 		}
 	}
@@ -117,6 +117,36 @@ func nodeTemplateView(v Template) (TemplateView, error) {
 		add(prefix+" send_through", c.SendThrough)
 		add(prefix+" Sockopt interface", c.Sockopt.Interface)
 		switch c.Protocol {
+		case ir.ProtocolVLESS:
+			add(prefix+" Upstream address", c.VLESS.Address)
+			add(prefix+" Upstream port", strconv.Itoa(c.VLESS.Port))
+			if tls := c.VLESS.Security.TLS; tls != nil {
+				add(prefix+" TLS serverName", tls.ServerName)
+				for j, cert := range tls.Certificates {
+					add(fmt.Sprintf("%s Certificate %d certificateFile", prefix, j+1), cert.CertificateFile)
+					add(fmt.Sprintf("%s Certificate %d keyFile", prefix, j+1), cert.KeyFile)
+				}
+			}
+			if r := c.VLESS.Security.Reality; r != nil {
+				add(prefix+" Reality serverName", r.ServerName)
+			}
+			if d := c.VLESS.DownloadSettings; d != nil {
+				add(prefix+" Download address", d.Address)
+				add(prefix+" Download port", strconv.Itoa(d.Port))
+				if d.Sockopt != nil {
+					add(prefix+" Download Sockopt interface", d.Sockopt.Interface)
+				}
+				if tls := d.Security.TLS; tls != nil {
+					add(prefix+" Download TLS serverName", tls.ServerName)
+					for j, cert := range tls.Certificates {
+						add(fmt.Sprintf("%s Download Certificate %d certificateFile", prefix, j+1), cert.CertificateFile)
+						add(fmt.Sprintf("%s Download Certificate %d keyFile", prefix, j+1), cert.KeyFile)
+					}
+				}
+				if r := d.Security.Reality; r != nil {
+					add(prefix+" Download Reality serverName", r.ServerName)
+				}
+			}
 		case ir.ProtocolSocks:
 			add(prefix+" Upstream address", c.Socks.Address)
 			add(prefix+" Upstream port", strconv.Itoa(c.Socks.Port))

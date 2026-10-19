@@ -4,7 +4,7 @@
 
 唯一产品任务 [#1995](https://github.com/wcyws/xui/issues/1995)，tracking [#1403](https://github.com/wcyws/xui/issues/1403)。integrating `PM15-1995` 直属稳定 `SUPERVISOR`（thread `01a1264a-f1e7-7302-a77d-1e1a3edde4cf`），PM thread `01a12656-016b-7af0-8f40-ed219b51cd7b`，assigned `/work/xui/.worktrees/pm15-node-clone`，唯一产品 branch `codex/pm15-node-clone`，初始 HEAD `f56685670503a104094996dca78473d43a8820aa`。原授权与逐路径审计只取 `/work/xui/.local/supervisor-node-clone-20261010/assignment.md`、`cycle-publication.md`、`path-audit.json`；`catalog-baseline.json` 是精确原行恢复材料，须与实际完整 CSV/MD 合同核对，不能覆盖 current。
 
-正常 `/nodes` 从明确已有保存源建立全新 Node 与完整独立 Document。用户明确新 alias/host/SSH port/已有 CredentialID/Core APIAddress；源存在独立 A 配置时复制 quota/mode（含 0），缺失仍缺失。之后用户原 Xray 控件独立 Save、原 Clients 显式关联已有 GlobalClient，同 DB/key 新 Controller/browser 的原 Compile 消费。本题支持两 P0 active inbound、六类 active outbound、inactive VLESS 保值；已有目标覆盖/合并、完整内部 VLESS/Relay 与默认 Freedom 集合仍后继，不能称全部 NodeClone 已交。
+正常 `/nodes` 从明确已有保存源建立全新 Node 与完整独立 Document。用户明确新 alias/host/SSH port/已有 CredentialID/Core APIAddress；源存在独立 A 配置时复制 quota/mode（含 0），缺失仍缺失。之后用户原 Xray 控件独立 Save、原 Clients 显式关联已有 GlobalClient，同 DB/key 新 Controller/browser 的原 Compile 消费。原 #1995 交付时支持两 P0 active inbound、六类 active outbound；当前 [#2121 整份普通复用](vless-node-reuse.md)在同一 nodeProtocols 接 ordinary VLESS matching，inactive VLESS 保值。原亲验仍属 #1995 时点，普通增量证据只取 #2121；已有目标覆盖/合并、完整内部 VLESS/Relay 与默认 Freedom 集合仍后继，不能称全部 NodeClone 已交。
 
 PM 冻结本文件、tracked prepare/run 与必要 current，提交推送后创建唯一正式 `WORKER-PM15-1995`。Worker assigned `/work/xui/.worktrees/worker-pm15-node-clone-1995`，detached 从该冻结提交启动，只返回连续提交，不建第二 branch/PR；实际冻结 SHA、thread/turn 与取得/集成回执留原 Issue/创建结果。初始 `gpt-6.1-sol/xhigh`、never/full、自有 capi 环境：难点是 Node/Draft/A 共用原 caller transaction、完整载体及正常 UI 消费，需要细核而无需第二协作者。无辅助 agent。Worker 只向 PM15-1995 报告；PM 管唯一 Worker、独立验收、同 PR 文档与产品合并；Supervisor 不越级。
 
@@ -48,10 +48,10 @@ alias/host/port/credential 沿原 Node Create wire/验证，保用户原值，�
 node: 原 Create 返回 Go-cased Node{ID,Alias,Host,SSHPort,CredentialID,CreatedAt,UpdatedAt}
 draft: 原 snake_case drafts.Draft{node_id,draft_version,document,created_at,updated_at,last_applied_revision}
 source: {node_id,draft_version,saved_at}；来自同 tx 实际源保存行/UpdatedAt
-node_policy: null 或 {node_id,quota_bytes,node_usage_mode}；实际新 NodeID 的独立 A readback
+node_policy: null 或精确 {node_id,quota_bytes,node_usage_mode,reset_policy:null}；实际新 NodeID 的独立 A readback，fixed/recent 计划不复制
 ```
 
-新 Node ID/数据库时间由原 create 语义产生；新 Draft envelope 不继承 source，初始化 version1 后 caller 明确保存 Version2，last_applied_revision 空，不新 revision/Task。node_policy 的 null 表示未配置，quota=0 沿现 A 原义，不当 unlimited；不是执行回执。REST 保 lossless-json 的 DraftNumber/opaque token，逐字段确认实际 new Node/Draft/source/A 对应，mock/unavailable 新方法诚实 unavailable。
+新 Node ID/数据库时间由原 create 语义产生；新 Draft envelope 不继承 source，初始化 version1 后 caller 明确保存 Version2，last_applied_revision 空，不新 revision/Task。node_policy 的 null 表示未配置，quota=0 沿现 A 原义，不当 unlimited；不是执行回执。 当前 wire 的 reset_policy 固定输出且 Clone 为 null；#2121 将原 cloneNode REST 三键校验对齐为精确四键且 reset_policy === null，缺字段/非 null 计划/未知字段仍拒绝，不加旧三键兼容；原 #1995 验收保留其历史版本。REST 保 lossless-json 的 DraftNumber/opaque token，逐字段确认实际 new Node/Draft/source/A 对应，mock/unavailable 新方法诚实 unavailable。
 
 输入/未授权 active protocol → 400 INVALID_ARGUMENT；解码失败 → 400 API_BAD_JSON；source Node/保存行/credential 缺失 → 404 NOT_FOUND；原 ID 冲突 → 409 CONFLICT；依赖缺失 → 503 UNAVAILABLE；实际 SQL/tx/编码错误 → 500 INTERNAL_ERROR。失败 zero result、HTTP 无 data、request_id 与 safe code；直接方法保 provider 原 cause/`errors.Is/As`，writer error 保原失败与写失败。日志只 event/phase/opaque IDs/版本，不吐 Document/凭据/SQL cause 到 HTTP，无自动重试。
 
@@ -59,11 +59,11 @@ node_policy: null 或 {node_id,quota_bytes,node_usage_mode}；实际新 NodeID �
 
 C08-F05 是唯一 transaction owner。一次原 `WithTx` 读 source Node、saved Draft、可选 A，并写新 Node/空 Draft/完整 Replace/可选新 A；所有仓储使用同一 caller `*sql.Tx`，无第二 DB/迁移/事务/补偿删除/CAS/重试。
 
-1. GetTx 纯读 source 保存行，原完整 typed decoder；缺行真实404，不调用带身份初始化的 F01，不补 source 空行。原 nodeProtocols 仅限制 active inbound VLESS/Hysteria2、active outbound Freedom/Blackhole/SOCKS/HTTP/Hysteria2/WireGuard；inactive VLESS、原 ProfileRefs/UI/unknown opaque 原值保持。不能 Compile 逆建、逐字段重造或悄悄清空后成功。
+1. GetTx 纯读 source 保存行，原完整 typed decoder；缺行真实404，不调用带身份初始化的 F01，不补 source 空行。当前 nodeProtocols 允许 active inbound VLESS/Hysteria2、active outbound Freedom/Blackhole/SOCKS/HTTP/Hysteria2/WireGuard 及 #2121 ordinary VLESS typed空service_uuid/四matching/none或matching TLS-REALITY；不把快照 gate 升为 id/level 认证校验，internal/dual/非string/坏matching拒绝。inactive VLESS、原 ProfileRefs/UI/unknown opaque 原值保持。不能 Compile 逆建、逐字段重造或悄悄清空后成功。
 2. C03-F09 caller-tx 记录 helper 核已有 source，通过原 NodeCreator + 窄 CreateTx adapter 取得全新 ID，明确四字段全取请求；必要新增 GetTx/CreateTx 在同包复用现 SQL、validation、时间/error，无新身份 generator。记录 helper 不读 source credential secret，不复制 trust/probe/资源/计数。选择复用原 F01，因此实际直接边 F09→F01→F06，去掉旧 F09→F06 直边；F09→F07 保留。
 3. F21 附属 GetOrCreateTx 只初始化本命令生成的新 target EmptyDocument/version1；已有行读原值，原 GetOrCreate 自身 WithTx 与纯 GetTx standalone 保持。F05 不调 C10-F01/F08，不读任何成员/身份。
 4. 新 target Draft 以初始化 envelope、显式 Version2 和独立完整 source Document 调原 `NewReplaceService(copyDraftTx{repo,tx}).ReplaceDraft` → SaveTx/readback。仅覆写 Core.APIAddress；F03 不自动建行/增版/读源，不改原 standalone。所有四组、schema、ID/tag/顺序/default/dependency/dialer、typed/opaque 大数/presence、RawPatch absent/null/value、证书/路径/端口/上游与配置秘密保值。独立拷贝不与 source 内存/后续 Save 联动。
-5. 源独立 A 存在：PM10 附属 caller-tx getter/putter/clone helper 复制 quota_bytes/mode 到实际新 NodeID、精确读回；source missing 只表示缺 policy，不吞 SQL/其他错误。F05 调 C23-F01 附属 pure-save helper，不调旧 SetNodePolicy 同步分支；不带 B/resetPolicy/cycle/lifetime/raw/watermark/history 或执行声明。原显式 SetNodePolicy 仍保存后同步，同值显式 PATCH 仍同步。
+5. 源独立 A 存在：PM10 附属 caller-tx getter/putter/clone helper 复制 quota_bytes/mode 到实际新 NodeID、精确读回；source missing 只表示缺 policy，不吞 SQL/其他错误。F05 调 C23-F01 附属 pure-save helper，不调旧 SetNodePolicy 同步分支；不带 B/resetPolicy/cycle/lifetime/raw/watermark/history 或执行声明；当前 fixed/recent 计划也不复制，Clone quota/mode 与模板替换保目标 A 是不同命令。原显式 SetNodePolicy 仍保存后同步，同值显式 PATCH 仍同步。
 6. commit 成功才返回整个结果。任意后段/commit 失败无新 Node/空 Draft/半个 A，原 source/已有 target 及全部独立状态保持。不得复制 Client/Binding/B/账本/信任/envelope/applied/revision/Task/snapshot/文件或资源，不自动 SSH/Bootstrap/关联/Compile/Push。
 
 原规划“清 IP/证书状态/revision”是新 Node/envelope/独立状态，不是清洗 Document 任意地址/路径/opaque 字串。中心保存不保证文件/证书/上游适用或 Core 可运行；原 Compile/Profile 缺 provider/renderer 方向/原 HY2Auth 首尾空白拒绝均诚实保留。

@@ -1,12 +1,18 @@
 # PM16 当前 Web 接入计划
 
-## 当前 Templates 单出站普通 VLESS：integrating PM15 #2119
+## 当前普通 VLESS 整份配置复用：integrating PM15 #2121
 
-[唯一完整合同](../PM15/workers/vless-outbound-templates.md)给原三类型Templates新增ordinary保存源单outbound资格与三映射完整独立实例化；source Save不追随、显式Update current后新实例新值/旧实例保持、Delete只定义。原七产品/六测试范围、精确wire-view/result/单Tx/pure/原Save及同库新PID-profile控件回读/full12/显式IDroute/全库保全冻结；node模板/NodeClone仍原两inbound/六outbound。PM15单写集成/亲验/review-merge/current/catalog并管理唯一Worker，PM16永久owner保持；实现和PM派前不同完整literal/新DB-key首次正常生产亲验已通过，原30文件/source/seal未变；四matching/stale-current/Delete独立性、原Save/新PID-profile六实例控件/full12/显式IDroute及全库保全闭合，精确review-merge/Worker验收归档和原件映射取原任务/Issue。
+[唯一完整合同](../PM15/workers/vless-node-reuse.md)沿正常 Templates/Nodes 复用含普通 RAW/XHTTP/WS/gRPC matching 的完整 saved Document：node模板 CRUD/current、原未配置实例化/最终确认全 Binding 空整份替换、新 NodeClone。原三事务/严格 wire/四组/ID-tag/内部 default-dependency-common-download 引用保持，仅明确 Core.APIAddress 覆写；Clone 只复制源 A quota-mode、不带 fixed/recent 计划，替换保目标 A。普通远端 id/level 与入口 GlobalClient/Binding 分开，不扩内部 Relay。
+
+PM15 独占唯一正式 detached Worker、产品集成/独立亲验/review-merge/current/catalog，PM16 永久 owner 不变。PM 以派前不同十一完整 Document/八 full12 literal/安全 metadata 和本人新 DB-key 首次正常 embedded SPA 独立亲跑通过，二十二封存文件/作者/key 未改。原 Templates CRUD/current/两目标分支与正常 Nodes Clone 成功消费，原 Xray 四 matching-rich download 控件三目标各独立 Save，同 DB-key 新 Controller PID/profile 实际控件回读及15次完整十二字段 Compile/显式 ID 路由、全46 schema/22表54行4 BLOB 保全闭合。Clone REST 仅本方法对齐真实四键 node_policy/reset_policy严格null，缺字段/非null计划/未知字段拒绝，不扩共享quota校验或旧三键兼容。原页面没有额外 six source gate；原确认/pending/error/输入保留/code-request_id/token/迟到隔离/target链接及 Clients 显式身份关联保持，不自动导航/身份/Compile/SSH/Bootstrap/Push。完整亲验及精确 Git/Role/资源收口取原任务/Issue/消息箱。
+
+## 已交 Templates 普通 VLESS 单出站 #2119
+
+[唯一完整合同](../PM15/workers/vless-outbound-templates.md)给原三类型Templates新增ordinary保存源单outbound资格与三映射完整独立实例化；source Save不追随、显式Update current后新实例新值/旧实例保持、Delete只定义。原七产品/六测试范围、精确wire-view/result/单Tx/pure/原Save及同库新PID-profile控件回读/full12/显式IDroute/全库保全冻结；该 #2119 历史时点 node/NodeClone 两inbound/六outbound；当前ordinary整份资格取 #2121。PM15单写集成/亲验/review-merge/current/catalog并管理唯一Worker，PM16永久owner保持；实现和PM派前不同完整literal/新DB-key首次正常生产亲验已通过，原30文件/source/seal未变；四matching/stale-current/Delete独立性、原Save/新PID-profile六实例控件/full12/显式IDroute及全库保全闭合，精确review-merge/Worker验收归档和原件映射取原任务/Issue。
 
 ## 当前跨节点普通 VLESS Copy：integrating PM15 #2117
 
-[完整当前合同](../PM15/workers/cross-node-vless-outbound-copy.md)只接原CrossNodeOutboundCopyEditor/原copyOutbound：保存源四matching完整typed副本，三独立目标ID/两精确tag，原四required wire+optional下载映射；source local/失败参数/原六保持；#2117时点template六gate保历史事实，当前单outbound增量取#2119。PM15独占唯一Worker、集成/独立不同派前literal-newDB-key亲验/review-merge与同PR文档/catalog，PM16永久ownership保持。PM派前不同完整literal/newDB-key首次正常生产亲验已通过、原seal零修订：原target控件独立Save、同库新PID-profile回读/full12 Compile及显式Inbound Basic ID路由、新下载失败/保dangling/写后SQLrollback与全库保全；精确证据取#2117，旧#1965/#2111证明不改写成新证明。#2117未扩普通模板，当前只单outbound模板由#2119接续；整份模板/NodeClone、内部Relay/Profile/Core网络Push不扩。
+[完整当前合同](../PM15/workers/cross-node-vless-outbound-copy.md)只接原CrossNodeOutboundCopyEditor/原copyOutbound：保存源四matching完整typed副本，三独立目标ID/两精确tag，原四required wire+optional下载映射；source local/失败参数/原六保持；#2117时点template六gate保历史事实，当前单outbound增量取#2119。PM15独占唯一Worker、集成/独立不同派前literal-newDB-key亲验/review-merge与同PR文档/catalog，PM16永久ownership保持。PM派前不同完整literal/newDB-key首次正常生产亲验已通过、原seal零修订：原target控件独立Save、同库新PID-profile回读/full12 Compile及显式Inbound Basic ID路由、新下载失败/保dangling/写后SQLrollback与全库保全；精确证据取#2117，旧#1965/#2111证明不改写成新证明。#2117未扩普通模板，当前只单outbound模板由#2119接续；ordinary整份模板/NodeClone接续见[#2121](../PM15/workers/vless-node-reuse.md)，内部Relay/Profile/Core网络Push不扩。
 
 ## 已亲验 #2115：普通 VLESS 同节点显式单删
 

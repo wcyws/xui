@@ -27,8 +27,8 @@ func TestOrdinaryTemplateSnapshotShapeAndPresence(t *testing.T) {
 					if err != nil || !reflect.DeepEqual(got.Outbound, c) {
 						t.Fatal("typed presence changed", err)
 					}
-					if supported(ir.ProtocolVLESS) || nodeProtocols(d.Document) == nil {
-						t.Fatal("shared node gate opened")
+					if supported(ir.ProtocolVLESS) || nodeProtocols(d.Document) != nil {
+						t.Fatal("ordinary shared node shape rejected or protocol-only gate opened")
 					}
 				}
 			}

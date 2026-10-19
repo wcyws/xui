@@ -53,7 +53,8 @@ func supported(p ir.ProtocolKind) bool {
 	return false
 }
 
-// Single-outbound templates use the ordinary saved shape; nodeProtocols keeps supported's six protocols.
+// Saved snapshots accept the original six protocols or ordinary VLESS matching
+// transport/security objects. Internal service credentials remain outside reuse.
 func supportedSnapshot(c drafts.OutboundConfig) bool {
 	if supported(c.Protocol) {
 		return true
