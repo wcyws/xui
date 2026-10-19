@@ -44,7 +44,7 @@ Template 原五字段 entity、3006 SQL 身份及 `xui-outbound-template/v1` 保
 
 ## 同一次事务、三引用与目标保全
 
-原一个 `WithTx` 链：TemplateRepo.GetTx(current) → target Draft.GetTx → 原保留 ID/tag 集合与显式映射 → C13-F01 → copyDraftTx 的原 Patch(full Outbounds append1) → SaveTx/readback → commit。无目标初始化、第二事务、缓存、旁路写或新真相源；成功返回原四字段 template_id/target_node_id/outbound_id/outbound_tag。失败零业务结果、无 data、原 cause/code/request_id 与整个 Tx rollback 保持。
+原一个 `WithTx` 链：TemplateRepo.GetTx(current) → target Draft.GetTx → 原保留 ID/tag 集合与显式映射 → C13-F01 → copyDraftTx 的原 Patch(full Outbounds append1) → SaveTx/readback → commit。无目标初始化、第二事务、缓存、旁路写或新真相源；outbound成功结果精确原四字段 `template_id / template_version / outbound_id / draft`，置于原成功envelope。`draft`是实际保存目标，目标NodeID/tag从其Document读取，不新增flat target_node_id/outbound_tag；源Draft version、template_version与目标Draft version分别核。inbound/node结果保持原互斥arm，REST exact validator不放宽。失败零业务结果、无 data、原 cause/code/request_id 与整个 Tx rollback 保持。
 
 三条保存非空引用分别要求独立明确的目标 outbound ID：dependency_outbound_id、common Sockopt.DialerProxy、one-level VLESS.DownloadSettings.Sockopt.DialerProxy。dependency 写精确目标 ID；两个 dialer 均在同一 Tx 从该目标 Document 按唯一 ID 取非空且唯一 tag，不能用源 tag 或事务外 reader。三者可不同，分别选择，不能默认第一个目标或共同复用一个输入。保存源为空时对应输入必须为空，不能创建原不存在的 download/sockopt；一层下载规则也适用于旧六的 inactive VLESS arm。target dangling 引用保持、不修复。
 
@@ -126,4 +126,6 @@ PM 对自然 completed/error=null、无在途/队列、交付消息及实际产�
 
 ## PM 独立验收与交付
 
-当前仅完成 startup/source读取与派前独立封存；产品实现、Worker材料、PM首次生产亲验、current/catalog完整同步、review/merge和Worker验收资源收口均尚待。尚无成功实现/运行/完成声明。
+当前完成 startup/source读取、派前独立封存及完整合同推送；唯一正式 Worker 从 d125a0b8 开始，产品实现、Worker材料、PM首次生产亲验、current/catalog完整同步、review/merge和Worker验收资源收口均尚待。尚无成功实现/运行/完成声明。
+
+主管 checkpoint1818 的窄纠正：d125a0b8合同一处误写outbound flat成功字段，本次按未改动 `types.go`/REST精确结果修正为 template_id/template_version/outbound_id/draft；原启动prompt未枚举错误flat字段，预封source/input/dynamic仅target输入、完整Document/full12配置值，无此flat响应断言，source/seal原hash不改。新Worker材料仍须完整审查相关断言；原Worker读取修正版本及取版回执后继续响应相关实现/验证，不重建Role/tree/request。
