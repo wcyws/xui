@@ -1,0 +1,158 @@
+# #2127 正常中心入口与 Node 业务证书自治
+
+## 目标、职责与执行顺序
+
+合同 v1，2026-10-19。产品 [#2127](https://github.com/wcyws/xui/issues/2127)，领域 [#1030](https://github.com/wcyws/xui/issues/1030)，周期 [#1403](https://github.com/wcyws/xui/issues/1403#issuecomment-6267200157)。本页是本能力唯一产品合同；Supervisor 的实现授权为 `/work/xui/.local/supervisor-certificate-autonomy-20261019/pm-assignment.md`，SHA256 `ef5de55d6d24a269f5ae88ec59b400c59a759fbe1cfe538924f5c9f0a79a3001`。Reviewer [#2126](https://github.com/wcyws/xui/issues/2126#issuecomment-6267637541)及[精化验收](https://github.com/wcyws/xui/issues/2126#issuecomment-6267737672)提供来源，不是第二个实现合同或审批层。
+
+唯一 integrating PM `PM12-2127`，直接上级稳定 `SUPERVISOR`；唯一正式 Worker `WORKER-PM12-2127` 直属 PM。PM assigned `/work/xui/.worktrees/pm12-node-certificate-autonomy-2127`，唯一产品分支 `codex/pm12-node-certificate-autonomy-2127`，源基线 `10a327be772a4b51889450cb68c428f504767615`。Worker assigned `/work/xui/.worktrees/worker-pm12-node-certificate-autonomy-2127`，从本合同提交 detached 启动并返回提交；同一结果只用本 Issue/分支/PR，不创建辅助 agent 或逐 Function 派工。
+
+PM 使用 `gpt-6.1-sol/max`；Worker 初始选择 `gpt-6.1-sol/xhigh`：连续 owner 的短提交、外部 ACME 作业取消、文件恢复及当前限制须一起判断，采用允许升档，范围不扩大。两者 root 自有 HOME=`/root`、CODEX_HOME=`/root/.codex`，never/full；真实启动与取版回执落各自本任务 `.local` 和原消息箱。Role/权限/模型/并发/完成责任只取 [DELIVERY](../../../core/DELIVERY.md)。
+
+1. Worker 沿下节启动链核真实环境、非空 turn/config/权限、detached/HEAD/允许路径及 cwd 过滤持久可见性，写本人 `worker-ready.json` 后普通 status 报 PM；缺项如实列出。共享调研目录与 Reference 只读。
+2. **先完成最不确定接缝**：把候选提交接入实际唯一 owner，证明 DNS 作业等待期间原 tick/到期仍推进，活跃证书文件在停止窗口安装，实际重建继续当前限制；再以原 TLS Save/Compile/显式 Push 验证首次 consumer。外部授权未到可用真实本地 PEM 只证明安装/owner/Core 接缝，明确不证明 ACME 或公开信任。首个真实集成证据 checkpoint 给 PM 后继续，不等待批准。
+3. 在同一结果中贯通正常页面、同库仓储/codec、Task/SSH、CLI/IPC、ACME、持久策略/每日检查、真实结果回读和退出。每完成可验证功能小步提交，同步任务事实；普通实现选择自主解决，反证原位修订本合同。
+4. Worker 随完整结果交固定提交、实际路径、下文可运行材料/真实输出/限制，更新“Worker 执行材料”段，delivered 后自然 final。PM 独立审 spec/diff/provider/consumer 和材料输入断言，使用派前自选输入亲跑，返修仍交原未验收 Worker。
+5. PM 完成唯一 PR 产品与 current/catalog 合并、原 Issue/tracking、Worker 验收/归档待办及必要资源交清后才向 Supervisor delivered。中间提交、安装、Ready PR 或开发完成均不等于整个目标交付。
+
+本 Role 要求：功能优先、最短完整链；读取完整适用 spec，按版本复用已验成果；普通技术/检查点不构成审批。业务代码/fallback 删除仍须沿 Worker→PM→Supervisor 说明作用/原因/影响并取得用户授权。#2119/#2121/#2124 与 accepted 不重验/唤醒；#2121 expected7/log8 migration 复合失败及被覆盖的 pre-fix Worker executable 缺项保持原事实。#2124 原件仅按 `/work/xui/.local/inbound-delete/2124/PATH_MAP.md` 引用，不复制归档。
+
+## 必读合同与真实 provider/consumer
+
+从 assigned [docs/README](../../../README.md) 唯一链进入，完整读 USER_REQUIREMENTS、DELIVERY 适用正文及本页；做 Git/Role 动作前读取 GITHUB、WORKFLOW 对应章节。本文不能替代以下正文：
+
+- PRODUCT：产品定义、P0、私钥/中心策略、保存与应用、两层限制、清零、Core、canonical AgentConfig、Node usage、不可违反边界；CONFIG_FIELDS 的 TLS/证书与计量；ARCHITECTURE 的总体框架、Node 组织、单一生成路径、注册与运行限制、依赖方向。
+- PM12 current 及 [F05](N09-F05.md)、[F06](N09-F06.md)、[F07](N09-F07.md)；PM10 current 和 [连续 owner 输入输出/生命周期](../../PM10/workers/node-traffic-autonomy.md#完整输入输出与连续生命周期)；PM08 current 全部应用/恢复/公共结果语义及 [Restore API](../../PM08/workers/n07-f04-recovery-1672.md#冻结-api-与数据流)。旧任务的模型/派遣/停派不是 current 指令。
+- PM00 Task/单 Dispatcher/退出，PM01 Agent/CLI/UDS，PM09 五段与安全扩展 parser，PM16 原 TLS 控件/Node detail，PM17 保存/冻结及 PM07 原显式 Push 的本题完整接缝；PM02 [DeleteUnused](../../PM02/workers/unused-node-delete.md#完整产品行为) 的同事务占用判定。
+- 按下方 IDs 读取 active CSV/MD 完整条目和实际直接调用边。源代码先取 `internal/node/agent/{run,traffic_runtime,node_cycle}.go`、cert F05/F07、deploy Restore/Install、现 Task service/composition/SSH、CLI/IPC、原 TLS fields/typed Save/Compiler/Push，再按直接依赖展开。源图是合同，必须核真实注册及 caller。
+
+已交边界：F05 验证本地 PEM/key/域名，产本次备份/替换材料并写同库 `cert.installations`；文件对与 SQLite 非跨介质原子，成功只表安装及记录。F07 只读真实 PEM DNSNames/NotAfter 与最近持久 **install** LastResult，错误及无记录合同不变。F07 已由 RunAgent→N10-F05→snapshot→SSH/parser→Node detail 消费，不能重复派“Agent 证书读侧”。旧 F06 仅 RestartActive leaf，保留它，完整受限恢复由本能力接入 owner 实现。
+
+生产链为 Certificates→本域 REST/service/repository；Issue→原 Task/单 Dispatcher/共享认证 SSH→xnode→UDS/RunAgent→本地 ACME 候选→同一 owner/F05/当前限制重建；原 TLS 控件→typed Draft Save→同次 CompileFrozen/IR/Compiler→显式 Push/Apply 消费固定文件；独立真实证书操作结果→snapshot 安全扩展/parser→Certificates 正常读侧。永久领域 owner 不变。
+
+## 中心保存、动作与安全投影
+
+正常 `/certificates` 提供显式 Node、CF provider 创建/安全列表、hostname、证书 profile 保存/列表，Issue、手动 Renew、状态读取及原 Xray/TLS 工作区导航。保存仅持久化中心输入，重开从同 DB/key 读取；默认不选择真实域名、wildcard、CA 或生产账号。
+
+新增 REST 请求字段在本域冻结如下，保持原 common envelope/DecodeJSON 的 unknown-field 处理，不增加别名：
+
+| 原规划入口 | 请求与结果 |
+|---|---|
+| `POST /api/v1/cloudflare/providers` | `name, zone_id, token` 三个 required 非空 string；id 由本域生成。保存前用现 SecretCodec 加密 token；safe view 只返回 id/name/zone_id/has_token/时间，不能返回 token/密文/Payload。 |
+| `GET /api/v1/cloudflare/providers` | 纯读安全列表；非 nil 空列表表示无配置，不执行 CF 请求。 |
+| `POST /api/v1/hostnames` | required `node_id, provider_id, fqdn`；校验实际 Node/provider 和明确 hostname 关系。无 address/proxied 默认或 A/AAAA 操作。安全实体含 id/三个输入/时间。 |
+| `GET /api/v1/hostnames` | 可用明确 `node_id`/`provider_id` filter；filter 必须实际生效，不保留被忽略的空 seam 冒充过滤。 |
+| `POST /api/v1/certificate-profiles` | required `name, hostname_id, ca_directory, certificate_path, private_key_path`，optional `account_email`。Node/provider 从真实 hostname 关系取得并回读；显式 DNS-01，本轮不增加其他 mode。CA 为明确 ACME directory URL；路径为 Node 上固定绝对且互异文件路径。optional email 缺/null 代表未指定，不编造账号。 |
+| `GET /api/v1/certificate-profiles` | 纯读安全列表，可按实际 `node_id` filter；返回策略及时间，不含 token/key。 |
+| `POST /api/v1/nodes/{id}/certificates/issue` | required `profile_id`；核精确 profile→hostname→provider→Node 归属，冻结本次输入。返回原安全 queued Task，执行中先 policy apply、收到后才 issue。 |
+| `POST /api/v1/nodes/{id}/certificates/policy` | required `profile_id`；同一冻结/Task 链只下发策略，结果明确收到，不称签发。正常 Issue 已包含此步骤。 |
+| `POST /api/v1/nodes/{id}/certificates/renew` | required `profile_id`；显式管理员操作固定 force=true，不接受方便别名或隐式全部 profile。返回原 Task。 |
+| `GET /api/v1/nodes/{id}/certificates` | 经原 SSH snapshot/parser 读真实 Node 事实并与中心策略安全关联，分别表达未取得/已保存/Node 已收/操作/安装/加载限制/各时间。GET 不签发、补策略、安装或重建。 |
+
+required 字段缺/null/类型错误及无效值沿 common/domain invalid 失败；unknown-only 不变成有效输入。仓储保原参数 SQL、重复不覆盖、UTC 和错误 cause；读取按明确 ID 顺序，内部实体不直接作为公开 secret view。service 使用实际 Node/hostname/provider 关系，不从名称、列表首项或旧 opaque JSON 猜关联。新增 Node 引用使用 typed 持久列，与原 DeleteUnused **同事务**检查；不级联删除或清除策略。实际 SQL/索引/有限错误码由 Worker 依本域现行风格实现并在本页记录。
+
+同一 caller DB/SecretCodec/NodeRepo/TaskRepo/registry/runner/Dispatcher/SSH manager 装配，不开第二库、pool 或 Dispatcher。Task kind 冻结为 `certificate.policy.apply`、`certificate.issue`、`certificate.renew`；破坏性执行输入只存在本进程私有 admission，持久 Task payload 仅本域安全结果。九字段原样，通用页面继续视 kind/payload 为 opaque；本页可解释上述三 kind 的安全 DTO。token 不进入 Task、HTTP 返回、异常文案或日志；ACME 原始输出不直接转发公共日志。
+
+Controller 一次启动 Dispatcher 前分类本域旧 queued/running 为 interrupted/unknown，保已记录事实，不从 payload 重建授权或重放。退出沿原 cancel→Dispatcher/在途 SSH 排空→共享资源关闭→caller DB 关闭。运输或回包丢失表示未知，不表示 Node 未执行；后续显式纯读事实核对，不自动重发。
+
+## Node 策略、ACME 与每日检查
+
+CLI 冻结为 `xnode cert policy apply --json`、`xnode cert issue --json`、`xnode cert renew --json`，JSON stdin 通过 canonical AgentConfig 的 socket 进入原 command envelope。policy 命令为 `cert.policy.apply`，payload 包含明确 profile_id/node_id/hostname/provider_id/zone_id/token/ca_directory/optional account_email/固定路径；issue 为 `cert.issue` 且只接 `profile_id`；renew 为 `cert.renew` 且接 `profile_id, force:true`。manual renew 不给 due-only 模式或隐式全部，内部 `RenewCertificates(now, profileID, force)` 给每日检查使用。复用 common response/原帧/失败 data 与非零退出语义，不修改 canonical AgentConfig。
+
+Node 验目标身份，收到策略后原子持久 root-only policy/token 与自治安排；失败不报收到。证书根目录由 canonical StateDBPath 的父目录派生为 `certificates/`，目录0700/策略0600，每 profile 独立 ACME home/state/candidate；private key/account/domain state留 Node，不上传中心。重复策略不能解除 runtime blocked、重放 Issue 或清 ACME state；同 profile 固定路径与 F05 既有路径关联保持一致。普通路径/目录及本域私有 DTO 细节可据源码调整，影响外部请求时先原位改合同并同步精确版本。
+
+采用 acme.sh 固定 `181425b3c8373ca23c0664948b97edf5ed84e9c5`。InstallACMEClient 只准备固定 client/dns_cf；可按已核原始脚本 hash下载，不执行裸安装 cron/auto-upgrade。每 profile 用明确 server、DNS-01/token/zone、独立 account/domain state；Node 本地生成业务 key/CSR。新候选只写 profile 私有工作区，不给 acme.sh 有效 TLS 目标路径/reloadcmd/deploy hook。固定 dns_cf 的 token+ZoneID 会写 domain conf，须维持 root-only 及 profile/provider隔离。CA/DNS失败保真实 code/phase/退出事实，不更换有效文件。
+
+Agent 生命周期内立即检查一次已收策略，随后实际24小时 cadence每日检查；timer/作业由 RunAgent 持有，policy与ACME state跨Agent重启恢复。内部显式 now 用于 due/skip 判定；真实 `Le_NextRenewTime`/实际 ACME状态决定 due，手动指定 force 另列。未安装/未签发 profile、缺真实状态与 not-due 分开，skip不是一次签发成功。acme.sh not-due仍可能补安装/reload，候选隔离使它不能绕过 owner。执行共享真实 renew 路径，明确记录 trigger=manual/daily；不因“中心离线”依赖中心补发，Node仍需CA/DNS网络。
+
+DNS传播/CA网络/候选生成在短 live 提交之外进行；每 profile 不并发生成互相覆盖的候选，同一 Agent 作业有有限超时和取消。取消停止并等待本次 shell/子进程，拒绝取消后的候选提交；RunAgent 关闭 DB 前取消排空证书作业、owner及handlers。profile/结果持久写有一个明确本域写者，不能从新 goroutine 无序覆盖 F05 单 key 或有效文件。
+
+## 同 owner 安装、当前限制与恢复
+
+提交回 `trafficRuntime.run` 的同一连续 owner。提交时重新读取当前策略/准确计数/时间、真实保留 source、实际 Core binding/API 与实际 TLS文件消费，不复用 DNS前的 Plan或旧boot收据，不建第二 Core锁/watcher。保 current A/最近B/本地expiry、cycle/lifetime/raw与原immutable source；读取/配对缺证真实失败，不以旧Bundle额度授权。
+
+未被当前 Core 引用的首次固定文件可由 owner 调 F05 安装，结果为 installed/unloaded；管理员随后在已有 TLS 控件明确输入同一路径，经原 Save→Compile→显式 Push加载。此动作不修改 Draft、Profile resolver、Bundle或自动 Push，不把安装当加载。
+
+活跃 TLS 文件更新要在同一 owner中安排实际 Stop/零PID→F05安装→PM08受控当前限制重建/完整F05 的窗口，防止Core热读两次rename中间对。保原用户 `oneTimeLoading/ocspStapling` 和0600 key，复用 managed root Core 部署。只有本次实际重建/当前施限完成才形成新窗口；cert动作不延续原Push的confirmable成功、不能把旧unknown Push改applied。具体最短调用组织由Worker按现 `pairedSource/checkWindow/rebuild/recoveryWindow`及Restore/Install原语实现；旧F06 restart leaf与F05/F07 API不变。
+
+失败保留本次安装材料、文件替换/持久化/运行/限制各事实和原cause。按本次 F05 Recovery恢复真实旧文件/原mode，再按**当前**限制做必要受控恢复；没有旧目标则如实表达，不能造旧安装。恢复成功仍是本次操作失败；恢复失败或未知保真实partial/unknown。沿现bounded recovery/blocked规则，timer、cert重试和重复策略不能解除blocked或每tick重启；只对新证据足够的独立原Push使用既有解除条件。F05最近install记录不改造为renewal成功或跨文件/SQLite原子回滚保证。
+
+## 持久结果与读侧
+
+PM12在Node本域持久安全独立操作结果，至少包含 profile/node、policy收到时间、本次 operation/trigger/start/end/outcome、ACME退出/skip/失败phase、安装事实、是否请求加载、本次source/revision/boot关联、实际施限/恢复结果与观察时间。仅记录真实发生步骤；缺结果/null/unknown保持。公开错误只有限安全码/phase，不输出token、业务key、认证JSON或ACME原始输出。结果类型与实际wire在Worker实现时补“Worker执行材料”，与API_COMMANDS同步。
+
+原 `certificates` 五段之一仍为F07 DTO/语义；新增独立可缺 `certificate_autonomy` snapshot段，采用既有value/duration_ns/error形状与安全parser/observation view。不能用NotAfter、PID、旧success或install时间补造续签/加载事实，不能把历史receipt当当前在线/已施限保证。缺新段明确未取得，错误不污染原五段/health/confirmation/cycle/online。正常Certificates页面区分中心保存、Node收到、最近真实操作、文件当前事实、当次加载/限制与源/观察/中心接收/读取时间。
+
+## 精确写范围与单写者
+
+Worker只改以下本能力必要文件；新增文件名在下面冻结，相关测试为同名 `_test.go`/`.test.ts(x)`及点名既有测试。需要其他文件先给PM实际反证，PM在本授权内原位调整，不另建leaf。F05/F07生产文件和旧F06 leaf只读。
+
+```text
+internal/controller/certificates/{types.go,service.go,tasks.go,status.go}
+internal/controller/store/cloudflare/repository.go
+internal/controller/store/certificates/repository.go
+migrations/controller/certificates/migrations.go
+internal/controller/httpapi/certificates/handlers.go
+internal/controller/app/{controller.go,migrations.go,start_controller.go}
+internal/controller/httpapi/router.go
+internal/controller/store/nodes/{delete_unused.go,delete_unused_test.go}
+internal/node/cert/{acme.go,policy.go,renewal.go,renewal_state.go,restore_files.go}
+internal/node/ipc/certificates/handlers.go
+internal/node/agent/{run.go,traffic_runtime.go,certificates.go,certificates_owner.go}
+internal/node/metrics/node_snapshot.go
+internal/node/ipc/telemetry/snapshot_handler.go
+internal/controller/telemetry/{parse_node_snapshot.go,observation_view.go}
+internal/controller/nodes/get.go
+cmd/xnode/{version.go,cert.go}
+web/src/{App.tsx,pages/index.ts,pages/CertificatesPage.tsx}
+web/src/features/certificates/{CertificatesManager.tsx,types.ts}
+web/src/api/{ApiClient.ts,types.ts,restApiClient.ts,unavailableApiClient.ts,mockApiClient.ts}
+tools/certificate-autonomy-proof/{README.md,proof.py,browser.mjs,node-proof.sh}
+docs/pm/PM12/workers/node-certificate-autonomy.md (Worker仅维护执行材料/实际接口与来源，行为修订先报PM)
+```
+
+既有 co-located 测试只因新增能力补对应断言/fixture；新集成入口允许 `internal/node/agent/certificates_integration_test.go`、`internal/controller/app/certificates_integration_test.go`及 `cmd/xnode/cert_test.go`。测试名不构成扩大目录权限。若同域实际文件组织更短，可由PM精确改本名单。
+
+新 Controller migration前向使用当前未占的3011/3012/3013分别创建provider/hostname/profile；合入前再核真实已用集合。保旧3008/task_logs、3009/node_proxy_probes、3010/node_traffic_history以及全部旧migration身份/SQL。Node策略/结果复用本域文件/现Meta，不修改Node schema/AgentConfig。
+
+PM单写领域README和同PR current/catalog，Worker交精确变化/实际直接边。允许PM改：PM12 README、本页；PM00/01/02/08/09/10/16各README的本题接缝及PM02原unused-node-delete新引用；STATUS对应证书缺口/owner、ARCHITECTURE对应同owner/装配事实。PRODUCT/USER_REQUIREMENTS/DELIVERY/routes不改，PM07/17只引用。
+
+Catalog仅核心 C01-F50/F51/F52/F54/F55/F56、C21-F01/F02/F05/F06/F07/F08/F09/F12/F13/F14、C02-F46/F47/F48/F65/F66/F67/F68/F69/F70、N09-F01/F02/F03/F04/F06、N02-F13/F14、C29-F12，以及实际共享 C00-F03/F04/F05、C01-F09、C02-F01、C03-F03、C22-F03、N01-F01/F03、N02-F03/F08、N07-F04、N10-F06。CSV与FUNCTION_CONTRACTS同步实际 responsibility/input/output/state_contract/calls/called_by_or_actor/debug_event/test/paths/active_worker_task；本域新增name可按签名细化，共享既有name不重命名。仅实际直接边，两端及active_call_edges一致；已交provider只因新增直接caller更新边，不改冻结合同。永久owner/module/points/kind/active_owned_paths不重分。API_COMMANDS仅本域REST/Node命令与真实扩展；module map仅事实/直接依赖；Reference manifest仅实际变化版本/采用说明。
+
+共享冲突键：continuous Node owner；xray.service binary/config/API/boot；policy/固定文件对；当前限制/计数；Controller migration/codec/Task退出；Node引用；Web API；catalog直接边。Worker为产品单写者，PM同时只写自己索引/独立材料，交回后再集成；本页交替写。VM初始由PM仅只读preflight，正式写入由PM显式交Worker，独立验收前Worker交回；不并发操作同VM。共享调研目录只读，其他Role未提交diff/全聊天、治理memory/capi认证和保全资源不读写。
+
+## Reference 与旧成果保全
+
+两人各自实读所用固定源，记录commit/path/hash与采用拒绝，不复制Reviewer结论当本人阅读：
+
+- acme.sh `181425b3c8373ca23c0664948b97edf5ed84e9c5`：`acme.sh` initpath/domain/account、issue/renew/skip/install；`dnsapi/dns_cf.sh`全文。共享只读 `/work/xui/reference_projects/acmesh-autonomy-20260912`。采用独立持久domain state/DNS-01/真实due与force；拒绝裸cron/auto-upgrade/reloadcmd。固定脚本SHA256 `b81542b4a05efa88638c727ff7185a44d996a3840c0e7d15b2200b8628301b51`，dns_cf `9628ee8238cb3f9cfa1b1a985c0e9593436a3e4f8a9d65a6f775b981be9e76c8`。
+- Xray `5ca6f4b7d4dc20a881d4330e498892697627ec0c`：`transport/internet/tls/config.go:96-139`及`infra/conf/transport_security.go:248-297`；采用真实热读/oneTimeLoading边界，原证书路径消费者不改。
+- lego `30c97b159cd7c595b01fdddecec41507cc8f75e3` reader/writer作为文件与resource分别失败/实际PEM事实对照，不换ACME框架或引入PFX/扫描。
+- X-Panel `2448d1bcbe2056e3014a6fef38ad095755fd1dd2`固定原件在共享调研目录，见 `reviewer-reference-xpanel-index.json`；实读`x-ui.sh:1406-1550`及TLS form。只采用显式域名→签发→固定路径可分步流程，拒绝打印key、自动wildcard/CA、chmod755和面板HTTPS自动重启。
+
+旧七PR按当前需要适配参数SQL/不覆盖/UTC/列表成果，记录原PR/head/blob与差异，不整栈merge/cherry-pick。原固定heads依次：#247 `25207addea74b2e9267469999ea78d0bf4a46593`，#249 `2f71c6faa0c6fbd3a7e8ef851234e963aa724d2e`，#251 `c8c0ee0511f655f8e410e1bd80f41ea5149f1c15`，#253 `a6fc94b387f152d61519c6e5bfca8657c913bdeb`，#255 `66b90f51d75e975ea88af301ec7a2136f4e86b24`，#257 `0e662e29d531721d4a5ab72471665273cc07fc04`，#259 `683feba7adbab72ecbb5732fb44991419ac7ad10`。详细八文件blob见共享 `reviewer-old-stack-index.json`，Worker对实际采用文件核Git原字节并写承接表。
+
+旧实体opaque Payload/空filter未证明typed关系或加密，旧3008/3009/3010冲突，必须按本合同适配。#253 UpdateHostname不在本轮：保留其PR/分支和唯一成果，不关闭/丢弃。旧七PR本轮均先保留，未来清理须证明唯一成果完整承接。C01-F53、C21-F03/F04/F10/F11（DNS A/AAAA/proxy/绑定向导）仍由后继PM12/PM16拥有；Relay、通用Profile resolver、ControllerHTTPS、Bootstrap重写和全局P0重选均不扩入。
+
+## Worker材料、PM独立亲跑与完成证据
+
+Worker提供 `tools/certificate-autonomy-proof/README.md` 与最小必要driver：正常生产build/Controller/SPA/原授权VM/官方Core，明确参数、前提、每步期望与实际raw路径，输出安全结果和限制。复用已有生产/浏览器入口，必要新材料仅上述proof工具和本人 `.local/certificate-autonomy-2127/`；不另造fake ACME实验室。材料能够分别运行不依赖DNS的owner接缝、正常页面保存重开和获授权后的完整外部链。Worker完整审材料source/input/assertion，并实际执行其能执行部分；未执行项保持真实缺项。
+
+PM派工前独立输入封存于 assigned `.local/certificate-autonomy-2127/pm-independent-inputs.json`，SHA256 `7a411c845272544382697e7deb9d1c46109ea282c0a63adc7474cf73a2c4226d`：新PM DB/key/浏览器，Pine显示名，固定 `/var/lib/xui/certificate-proof/pm12-2127/pine/{fullchain.pem,key.pem}`，允许/拒绝/到期三个不同literal身份，原A=4194304/sum_in_out，后改A=0，独立TLS/API端口24437/18437及marker。域名授权未到，待取得后由PM在允许范围内独立选择不同hostname并记录来源；不会复制Worker PASS或冒用其DB/key。上述输入仅用于最小一条能力路径，不要求旧全矩阵/full12。
+
+最小证据：
+
+1. 正常Certificates明确Save→同DB/key新Controller与浏览器回读安全策略，Save零远端执行，token不在HTTP/Task/log，中心无业务key。
+2. 正常Issue→原Task/认证SSH→真实CLI/UDS/Agent/acme.sh DNS-01/CA→F05；已有TLS控件Save/Compile/显式Push后，新真实TLS leaf指纹等于安装结果，允许用户新连接得到marker。只看PEM/PID/exit0不够。
+3. DNS等待期间tick/到期继续，commit消费等待后最新限制。一组已知拒绝/expiry与NodeA耗尽，在证书更新受限重建后仍拒新业务，Agent/API可管理；准确cycle/lifetime/raw与source保留。
+4. 中心停止后共享真实renew执行及安装/受限加载；Agent重启保policy/ACME state，中心回连读真实结果。manual force、公开now的due/skip和daily timer生命周期/实际接线分别取证。按Supervisor精化，不等数周自然到期；明确这些不是观察到生产墙钟证书自然due事件，force/改next-renew/fakeCA不充当该事件证据。
+5. 一个必要真实安装/重建失败证明本次旧文件恢复、当前限制及原失败/partial。新路径取消/排空、同库重开及旧Task unknown不重放取必要证据，无故障穷举。
+
+已有F05/F07/Apply/流量/TLS的未变产品按版复用，Worker交affected tests/build/真实接缝证据，PM只亲跑所需完整路径/关键转换；文档only后不重跑产品。
+
+外部依赖当前未取得：用户允许的hostname/CF zone、token受限文件路径/实际权限及任何指定CA/account。Supervisor已提问，**只gate真实外部DNS/CA执行与对应最终证明**；开发集成、独立spec review、只读VM preflight与不依赖项继续。不要搜索秘密/擅用域名。未指定测试CA采用明确的标准ACME staging并标测试信任链，生产CA仍显式输入。Node egress/解析由本任务在原VM实际核，不要求用户证明。VM入口为 [用户原记录](../../../archive/2026-10-12_USER_NODE_TEST_VM.md)及受限 `/work/xui/.local/user-resources/node-test-vm-20261012.json`，秘密不输出；不另建同类VM。
+
+普通等待在原消息箱登记原Role/thread、具体依赖、解除条件/owner与下一动作后自然结束；事件先attention，held结束，事项完成才handle，验收后close。工具 `/work/xui/tools/role-mailbox/role-mailbox`，共享DB `/work/xui/.local/role-mailbox/state.sqlite3`，root socket `/root/.codex/app-server-control/app-server-control.sock`；创建结果未知只核原ID，不重建。原目标未完不得delivered/accept腾槽。
+
+## Worker 执行材料
+
+尚未创建；精确thread/turn/config/启动回执由PM在原Issue/消息箱记一次。本节由唯一Worker在获派后维护实际实现、接口wire、Reference本人阅读、旧成果承接、命令/raw/限制和固定提交，不能预写已通过/已合并/已归档。

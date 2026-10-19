@@ -2,7 +2,7 @@
 
 - 建议波次：Wave 4
 - 范围规模：39 个 Function ID / 109 Function Points
-- PM 工作区是持久记录，具体 Agent 会话可以在里程碑间结束并重新创建，不要求长期占用同一上下文。
+- Role 与同任务恢复沿 [DELIVERY](../../core/DELIVERY.md)，领域合同保存在本页及唯一能力任务，不按 Function 重建会话。
 - Worker 按可验收结果组织任务，所涉 Function IDs 用于合同与 ownership 定位；任务粒度、跨域授权和反证处理统一见 [DELIVERY](../../core/DELIVERY.md#pm-与-worker-的实际工作方式)。
 
 ## 文档责任与恢复入口
@@ -114,23 +114,20 @@
 - 使用过 Reference 时，已记录 commit、查看文件、采用和拒绝内容。
 - 本领域 current、任务证据、接口交接与历史索引已同步，跨 ownership 文档缺口已交给 owning Role 并记录处理状态。
 
-## 当前领域合同（2026-09-12）
+## 当前领域合同
 
-- 中心持久保存证书策略并首次Push，Node自治签发/续签与重启恢复；Controller离线不停止已授权续签。
-- 证书更新引发reload/restart时继续施加PM10已知限制，不能重新启用额度停用用户；结果交给PM09观测。
-- Controller HTTPS证书来源已明确为显式PEM certificate/private-key文件，由PM00启动配置拥有；Node ACME不是其隐式provider，不再把该来源记作待用户裁决。
+- 中心显式保存 Node/DNS-01 证书策略，由明确 Issue 首次下发，Node 本地生成业务私钥、签发和安装；原 TLS 控件 Save/Compile/显式 Push 消费固定文件。保存、收到、安装和运行加载分别成立。
+- Node 持久策略与 ACME state 支持中心离线续签及 Agent 重启恢复。DNS 等待在连续 owner 的短提交之外，文件安装/重建与原 Apply/流量执行共用同一 owner；提交与失败恢复使用当前 A/最近 B/expiry，保准确计数/raw/source与既有 blocked 边界。
+- F05/F07 继续只拥有真实安装材料/最近持久 install 与 PEM 读侧；续签/加载结果从独立真实来源安全投影，不以文件、PID 或旧 success 推 ready。完整本轮行为、输入输出、权限和最小证据见 [#2127 唯一产品合同](workers/node-certificate-autonomy.md)。
+- Controller HTTPS证书来源为显式PEM certificate/private-key文件，由PM00启动配置拥有；Node ACME不是其隐式provider。
 
 ## 当前状态
 
-N09-F05 真实安装已交付：[Function #1369](https://github.com/wcyws/xui/issues/1369) / [PR #1370](https://github.com/wcyws/xui/pull/1370)。[F05 任务](workers/N09-F05.md)与[验收](https://github.com/wcyws/xui/pull/1370#issuecomment-5750128182)保留安装/恢复材料合同及证据。`NewCertificateInstaller(meta).InstallCertificateFiles(input)` 验证本地 PEM/fullchain、配对私钥与预期域名，保存旧文件备份并安装，再通过同库 Meta 生产 `cert.installations`。PM12 永久拥有 `CertificateInstallations` / `CertificateInstallation` / `InstallationResult`；只记录固定 profile 路径与最近持久安装结果，不缓存域名/到期。文件对与 SQLite 非跨介质原子，caller 负责串行安装、备份与外层恢复；成功只表示文件及相应记录成功。
+[#2127](https://github.com/wcyws/xui/issues/2127) 由唯一 integrating `PM12-2127` 在 `codex/pm12-node-certificate-autonomy-2127` 交付完整正常能力；[本任务](workers/node-certificate-autonomy.md)是 Worker 唯一 route，按其执行顺序先核同 owner 提交与原 TLS 消费接缝，再贯通全链。PM 负责唯一正式 Worker、独立亲验、产品合并、current/catalog 和必要资源收口；checkpoint 用于纠偏，继续执行无需等批准。真实启动证据在 assigned `.local/certificate-autonomy-2127/pm-ready.json` 和原 Issue/消息箱，非创建请求推断。
 
-N09-F07 真实读侧已通过 PM 独立验收：[Function #1373](https://github.com/wcyws/xui/issues/1373) / [PR #1374](https://github.com/wcyws/xui/pull/1374)，[任务合同与证据](workers/N09-F07.md)，[PM 验收及可重现 overlay](https://github.com/wcyws/xui/pull/1374#issuecomment-5750256702)。`NewCertificateSnapshotReader(meta).GetCertificateSnapshot() ([]CertificateSnapshot, error)` 一次读取同库安装索引，按 profile 排序读取关联 PEM/fullchain，返回 `ProfileID/CertificatePath/DNSNames/NotAfter/LastResult`；LastResult 复用原类型，内容事实取当前 leaf。无记录为非nil空列表；Meta/decode/read/parse 错误返回 nil 与 `CertificateSnapshotError{ProfileID,Step,Err}`，保留 cause，无部分成功。首次失败无目标、旧 success 但当前文件缺失/损坏均不折空成功。
+当前仅冻结范围，尚未取得本轮外部签发/自治交付证据。授权 hostname/CF zone/token受限文件及指定 CA/account 尚待 Supervisor 原用户链取得，只阻依赖它们的外部执行/最终证明，开发集成继续。自动 due/skip、daily timer 和共享真实续签分别取证，不要求等数周，不把 force/now 测试称为生产墙钟自然到期。Worker材料、PM派前独立输入与亲跑路径均已冻结在同一任务。
 
-本片 PM `01a0bf0f-4c9a-74d2-8a29-72f6cdf8b004`，assigned `a047/xui`，实际 Astra/medium、danger-full-access/never、自有 capi 环境，fetch 基线 `47d87c3b`。唯一 Worker `01a0bf11-a018-7c90-adfd-6e5a93676531`，assigned `898b/xui`，实际 Luna/max、同权限；产品 fixed `6ac18feaeac5ec298a8d15235e4c13d54008f533`，Worker final `9071e3deadf3bf231f09cda13339984655544d92`。Worker latest turn `01a0bf11-a2b2-7c71-a060-1fda275d6bd2` 已自然 completed/error=null，PM 已归档并回核，无活动 Worker；merge、唯一分支与工作树回收最终证据见 [tracking #1030](https://github.com/wcyws/xui/issues/1030)，本次全局 [#1371](https://github.com/wcyws/xui/issues/1371)。旧 F05 Role 不恢复。
-
-PM 独立 6 项 F07 测试 PASS，另 1 个真实 F05/SQLite/文件 overlay PASS：持久失败后新 PEM 与旧结果分离、私钥缺失仍可读、只读/reopen、文件缺失和具体 SQLite cause。读侧不扫描任意目录，不写状态/到期缓存，不重试/后台/恢复；非跨 DB/文件原子快照。最近持久结果不冒称未持久尝试、签发/续签/重载或 Core ready。没有外部 CA/DNS 或生产安装验证，授权范围内未完成债为无。
-
-后继 PM09 N10-F05 直接消费 PM12 同一 `[]cert.CertificateSnapshot` / error，保留空/失败与真实 cause，不另建 DTO、猜 Meta key 或扫描文件；该后继仍需在自身片同步现有粗粒度 catalog，当前片只改 F07。N10-F06 外层、F06 恢复/限制重施加、完整 ACME 与生产 Agent 装配仍独立；既有 restart leaf 不表示整链完成。Controller HTTPS 继续消费 PM00 显式 PEM 合同。
+N09-F05 [#1369/#1370](workers/N09-F05.md) 的真实安装和恢复材料、N09-F07 [#1373/#1374](workers/N09-F07.md) 的真实 PEM/最近持久 install 读侧已交；固定验收与原 Role/Git 收口只取原任务及 [tracking #1030](https://github.com/wcyws/xui/issues/1030)。当前 RunAgent→N10-F05→snapshot/parser→Node详情已实际接 F07，不再沿旧“Agent读侧缺失”判断派工。F06 [restart leaf](workers/N09-F06.md) 保留其原边界，尚不表示完整受限续签/恢复。旧七仓储 PR 按本题需要保全适配，不整栈合入，不关闭仍未承接的 #253 UpdateHostname；DNS A/AAAA/proxy/绑定向导继续后继 owner。
 
 ## 接口与任务证据
 
