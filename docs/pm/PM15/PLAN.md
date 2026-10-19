@@ -1,9 +1,9 @@
 # PM15 当前能力与完成边界
 
-本任唯一 [#2119 普通 VLESS 单出站模板](workers/vless-outbound-templates.md)：RAW/XHTTP/WS/gRPC matching保存源完整独立current snapshot、原CRUD/单Tx/三独立目标引用、源Save不追随与显式Update/Delete不改旧实例。原六及共享nodeProtocols/整份模板/NodeClone gate保持。默认唯一Worker Sol/high、detached树/同产品branch/Issue/PR；精确七产品、六测试及必要current/catalog名单在完整合同。
+本任唯一 [#2121 普通 VLESS 整份保存配置复用](workers/vless-node-reuse.md)：完整 Document 中普通 RAW/XHTTP/WS/gRPC matching 复用原 node 模板 CRUD/current、未配置实例化/明确全 Binding 空整份替换及新 NodeClone；仅明确 APIAddress 覆写。原三条事务/strict wire/正常 Templates-Nodes/原 Xray Save-Frozen 消费链保持，不增加页面 gate/provider/schema/生成来源。
 
-七产品/六定向测试及原生产材料已交，PM以派前不同Juniper/Marigold/Opal/Saffron/Larch、12完整Document/9份full12 literal/5snapshot和本人新DB-key首次正常embedded SPA亲验通过，原30文件/source/seal零修订。四matching实例、source Save不追随/stale→显式Update current-v2/旧实例及Delete保全、原控件独立Save/同DB-key新PID-profile六实例回读、10次完整十二字段Compile及显式ID路由、两directHTTP失败与两真实UI冲突/写后rollback全部闭合；46schema/22表49行7BLOB和非零独立A-B/身份历史/key保持。PM完成同PR的必要current/catalog语义审核，exact-head review/merge和子链资源事实取原Issue/消息箱。
+PM 已本人实读适用产品/架构/完整行为、provider-consumer/固定 Reference，派前不同 Aspen/Begonia/Cypress/Dogwood/Elm/Fir/Ginkgo、十一完整 Document/八 full12 literal/安全 metadata 与本人新 DB-key 已独立封存。当前冻结准备完成，产品实现与 PM 生产亲验尚未发生；原件/source/hash 及唯一正式 detached Worker 启动入口见本题合同与原 Issue。Worker 默认 Sol/high，PM 独占管理/集成/亲验/review-merge/current/catalog。
 
-合同冻结与真实集成checkpoint用于纠偏，非审批，无阻塞继续。完整产品/PM亲验、同PR文档/catalog、exact-head review/merge/Issue、Worker自然completed/error=null/验收/archive与必要原件bytes/hash/精确树回收后才PM delivered/自然final；仅归档pending原工具独立处理。PM自身tree/branch/DB-key和必要证据留Supervisor。
+能力冻结和真实集成 checkpoint 用于纠偏，非审批，未 gating 自动继续。完整产品/PM 独立原 controls-Save/同 DB-key 新 PID-profile-full12、同 PR 必要 current/catalog、exact-head review/merge/Issue、Worker 验收与必要原件资源交清后 PM 才 delivered/自然 final；归档机械待办独立。PM 自身 tree/branch/DB-key/证据准确交 Supervisor。
 
-已交[#2117](workers/cross-node-vless-outbound-copy.md)完整普通Copy与PM不同输入亲验/精确收口按原版本复用；该版本单出站模板六gate仅历史时点，本次补普通单出站模板，整份模板/NodeClone仍六gate。历史六类Copy、其它模板/NodeClone/导出、旧sealed/失败、六Sockopt、c002/PM17/old-stack/其它refs与trees只读保全，accepted不重启，不重跑旧证明。内部Relay/默认Freedom集合仍后继；无治理/memory改动或全局prune。
+[#2119 单出站模板](workers/vless-outbound-templates.md)的原三引用/optional 下载 wire/三 required bool/旧六 inactive-dangling、首次 PASS/三十 seal/source/失败和 DB-key 按未变版复用；其 node/Clone 六 gate 仅当时事实，不冒本题通过。旧 #2117 Copy、两 P0 inbound/其余模板-Clone-导出及六 Sockopt 证明保持，accepted 不恢复、不重跑。内部 Relay/Profile/有 Binding 替换/合并/default Freedom 集合仍后继，无产品债、治理/memory 改动或全局 prune；c002/PM17/old-stack/其它保全 refs-trees 保持。

@@ -1,8 +1,19 @@
 # PM15 Reference实读
 
+## 普通 VLESS 整份保存配置复用 #2121
+
+PM15-2121 本人在 assigned 初始 `2b099a476ed734d6276230355c025590a667a8ef` 实读本题派单、启动链、适用 spec 与真实 node snapshot/current/两实例化分支/NodeClone、PM17 Document-Patch-Replace-GetTx-SaveTx、PM02 新记录/PM10 pure Tx A、HTTP/root/REST/TemplatesPage/NodeClone/原 Xray Save-Frozen 消费链。共享两 checkout 固定 HEAD/clean 已本人核，实际文件/ranges/hash 记录在 assigned `.local/vless-node-reuse/reference-read.json`；实读不当产品运行证明。
+
+| 固定 Reference / 本人实读 | 采用与拒绝 |
+|---|---|
+| remnawave/backend `b22970cc88481a7e278b5767721672a18f8b2ada`；config-profile.service get/list/create/update/updateTransactional、repository 对应持久方法/includeInbounds/includeNodes，nodes.service createNode、repository create/findByUUID/addInboundsToNode、Nodes/ConfigProfiles/关联 schema | 配置定义、Node 元数据、成员分离与明确持久读写；不采 live Profile/finalJSON/startAllNodes/startNode/cache/cleanClients/healing/sort/trim/分步遗留；XUI 独立快照来自 PRODUCT |
+| 3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e`；完整 inbound-clone.ts/coerceInboundJsonField | 显式独立操作与原编辑器；不采 JS JSON clone/空 fallback、清 clients-listen、随机 port/disabled/流量清零 |
+
+普通 gate 的最小共享组织由 Worker 自主，不能全局 supported(protocol) 加 VLESS。PM 已在创建 Worker 前独立封存不同输入、十一完整 typed Document/八完整 full12 literal 和新 DB-key；只读复用 #2119 typed-zero/control/full12/schema 组织，不用 actual/new helper 倒填预期。完整行为、状态与运行证据唯一在 [本题合同](workers/vless-node-reuse.md)，原 #2119/其它 accepted 证明保持各自版本。
+
 ## 普通 VLESS 单出站模板 #2119
 
-PM15-2119 本人在 assigned `8711f7ee9eacb4d122aded4a0c50b8991f516306` 核五原派单、完整启动链/适用spec及实际 snapshot/Tx/HTTP/REST/TemplatesPage/pure/普通reader/原Save/Frozen/store provider。共享 `supported` 服务 nodeProtocols，单出站资格须独立 ordinary matching；原 node模板/NodeClone 两inbound/六outbound边界保持。固定 Reference 三 checkout/HEAD/适用完整函数及选择列在[唯一任务](workers/vless-outbound-templates.md#固定-reference-与选择)，实际 source hashes 在 assigned `.local/vless-outbound-templates/startup/reference-read.json`；选择明确持久定义/独立实例、目标准确tag、原编辑器，不采live profile/finalJSON/healing/rename-delete传播/JSON clone/自动Apply。
+PM15-2119 本人在 assigned `8711f7ee9eacb4d122aded4a0c50b8991f516306` 核五原派单、完整启动链/适用spec及实际 snapshot/Tx/HTTP/REST/TemplatesPage/pure/普通reader/原Save/Frozen/store provider。共享 `supported` 服务 nodeProtocols，单出站资格须独立 ordinary matching；该 #2119 时点原 node模板/NodeClone 两inbound/六outbound；当前 ordinary 整份资格取 #2121，原事务和身份边界保持。固定 Reference 三 checkout/HEAD/适用完整函数及选择列在[唯一任务](workers/vless-outbound-templates.md#固定-reference-与选择)，实际 source hashes 在 assigned `.local/vless-outbound-templates/startup/reference-read.json`；选择明确持久定义/独立实例、目标准确tag、原编辑器，不采live profile/finalJSON/healing/rename-delete传播/JSON clone/自动Apply。
 
 PM派前独立编写Juniper/Marigold/Opal/Saffron/Larch、12完整Document/9full12/5snapshot及安全metadata/current转换，封存本人新DB-key/source/hash，未从actual或新helper倒填预期。原PM随后完整审spec/finaldiff和Worker全source/input/assertion，首次正常production已通过；30封存文件及原source/seal零修订。root继任核实际版本、原audit/result/cleanup、产品与原成功运行source hash及DB-key保全，复用该首次结果，不重造首次或重跑旧矩阵。完整实际输入/证据及边界取[本任务PM验收](workers/vless-outbound-templates.md#pm-独立验收与交付)。固定Reference比较和旧#2117/全部模板/Clone证明按未变版本复用。
 
