@@ -36,7 +36,7 @@ def task(args):
     while time.monotonic() < deadline:
         actual = request(args.base, 'GET', '/tasks/' + accepted['id'])
         save(args.output, actual)
-        if actual['status'] in ('succeeded', 'failed'):
+        if actual['status'] in ('success', 'failed'):
             print(json.dumps(actual))
             return
         time.sleep(1)
@@ -46,7 +46,10 @@ def task(args):
 def tls(args):
     p = json.loads(pathlib.Path(args.input).read_text())
     context = ssl.create_default_context(cafile=p['trust_pem'])
-    expected = hashlib.sha256(ssl.PEM_cert_to_DER_cert(pathlib.Path(p['trust_pem']).read_text())).hexdigest()
+    pem = pathlib.Path(p['trust_pem']).read_text()
+    begin = pem.index('-----BEGIN CERTIFICATE-----')
+    end = pem.index('-----END CERTIFICATE-----', begin) + len('-----END CERTIFICATE-----')
+    expected = hashlib.sha256(ssl.PEM_cert_to_DER_cert(pem[begin:end])).hexdigest()
     results = []
     for identity in p['identities']:
         fact = {'identity': identity['name'], 'expected_marker': identity['expect_marker'],

@@ -2,7 +2,7 @@
 
 This material exercises the normal Controller/SPA and the original authorized VM. External issuance/renewal needs the exact allowed hostname and Cloudflare zone/token restricted input. Use the explicit standard staging directory when no test CA is specified; account email is optional. Those inputs have not been supplied for #2127. The Worker executed the local PEM/owner, saved-page, CLI receipt, daily startup check, and known policy-failure Task paths. No external DNS-01/CA success or public trust is claimed.
 
-Hold the existing VM single-writer handoff when changing it. Worker currently holds VM `10.1.2.22`; PM must receive it back before independent execution. Use the existing restricted VM profile; never print it or search for another secret. PM uses its own DB/key, Pine identities, paths, ports, and assertions from its sealed input file.
+Hold the existing VM single-writer handoff when changing it. Use the actual handoff recorded in the assigned `.local/certificate-autonomy-2127/worker-result.json` and mailbox report1894: Worker returned VM `10.1.2.22` to PM12-2127. Worker needs an explicit handback before operating it again. Use the existing restricted VM profile; never print it or search for another secret. PM uses its own DB/key, Pine identities, paths, ports, and assertions from its sealed input file.
 
 ## Build normal artifacts
 
