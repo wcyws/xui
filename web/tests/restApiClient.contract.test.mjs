@@ -10,6 +10,23 @@ const vite = await createServer({
 
 try {
   const { restApiClient } = await vite.ssrLoadModule('/src/api/restApiClient.ts?contract-test');
+  if (process.env.XUI_CROSS_NODE_VLESS_COPY_ONLY === '1') {
+    const { parse, stringify } = await import('lossless-json');
+    const draft = parse('{"node_id":"target /?","draft_version":3,"created_at":"2026-10-18T00:00:00Z","updated_at":"2026-10-18T00:00:00Z","last_applied_revision":"","document":{"schema_version":"xui-draft/v1","inbounds":[],"outbounds":[],"core":{"core_type":"xray","target_version":"explicit","api_address":"127.0.0.1:19085"},"raw_patch":{"present":true,"value":{"integer":9007199254740993123,"nil":null}}}}');
+    const calls = [];
+    globalThis.fetch = async (...args) => { calls.push(args); return new Response(stringify({ok:true,request_id:'cross-node',data:{draft,outbound_id:'outbound-4'}})); };
+    for (const download of [false, true]) {
+      const input = {target_node_id:draft.node_id,tag:' exact ',dependency_outbound_id:'dependency',dialer_proxy_outbound_id:'parent',...(download ? {download_dialer_proxy_outbound_id:'download'} : {})};
+      const result = await restApiClient.copyOutbound('source /?', 'saved /?', input);
+      assert.equal(result.ok,true);assert.equal(stringify(result.value.draft),stringify(draft));
+      assert.equal(calls.at(-1)[0],'/api/v1/nodes/source%20%2F%3F/outbounds/saved%20%2F%3F/copy');
+      assert.deepEqual(JSON.parse(calls.at(-1)[1].body),input);
+    }
+    globalThis.fetch = async (...args) => {calls.push(args);return new Response(JSON.stringify({ok:false,request_id:'download-failure',error:{code:'INVALID_ARGUMENT',message:'Invalid argument'}}),{status:400});};
+    const failure=await restApiClient.copyOutbound('source','saved',{target_node_id:draft.node_id,tag:'new',dependency_outbound_id:'dep',dialer_proxy_outbound_id:'parent',download_dialer_proxy_outbound_id:''});
+    assert.equal(failure.error.code,'INVALID_ARGUMENT');assert.equal(failure.error.requestId,'download-failure');assert.equal(calls.length,3);
+    console.log('cross-node VLESS REST contract: PASS');
+  } else {
   {
   const signal = new AbortController().signal;
   let keyCalls=[];
@@ -859,6 +876,9 @@ try {
   const failedCopy=await restApiClient.copyInbound('source','inbound',copyInput);
   assert.equal(failedCopy.error.code,'CONFLICT');assert.equal(failedCopy.error.requestId,'copy-conflict');assert.equal(calls.length,1);
   for(const client of [mockApiClient,unavailableApiClient]) assert.equal((await client.copyInbound('source','inbound',copyInput)).ok,false);
+  const downloadInput={target_node_id:draft.node_id,tag:'download-copy',dependency_outbound_id:'dep',dialer_proxy_outbound_id:'parent',download_dialer_proxy_outbound_id:'download'};
+  setFetch(stringify({ok:true,request_id:'download-result',data:{draft,outbound_id:'outbound-9'}}));
+  assert.equal((await restApiClient.copyOutbound('source','xhttp',downloadInput)).ok,true);assert.deepEqual(JSON.parse(calls[0][1].body),downloadInput);
   const outboundInput = { target_node_id: draft.node_id, tag: ' exact tag ', dependency_outbound_id: 'dep', dialer_proxy_outbound_id: 'dial' };
   setFetch(stringify({ok:true,request_id:'copy-outbound-result',data:{draft,outbound_id:'outbound-4'}}));
   const outboundResult = await restApiClient.copyOutbound('source /?', 'outbound /?', outboundInput);
@@ -952,6 +972,7 @@ try {
     for (const client of [mockApiClient, unavailableApiClient]) assert.equal((await client.applyNetworkTuning(task.node_id, 'bbr-fq-tfo')).ok, false);
   }
   console.log('restApiClient contract test: PASS');
+  }
 } finally {
   await vite.close();
 }

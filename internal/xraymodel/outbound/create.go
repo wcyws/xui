@@ -30,6 +30,8 @@ type OutboundConfig struct {
 type CreateInput struct {
 	Source                                     OutboundConfig
 	ID, Tag, DependencyOutboundID, DialerProxy string
+	// Nil keeps the saved download reference for existing non-cross-node callers.
+	DownloadDialerProxy *string
 }
 
 // CreateOutbound copies one value. Collection checks and persistence belong to the caller.
@@ -39,6 +41,25 @@ func CreateOutbound(nodeID string, input CreateInput) (OutboundConfig, error) {
 	}
 	switch input.Source.Protocol {
 	case ir.ProtocolFreedom, ir.ProtocolBlackhole, ir.ProtocolSocks, ir.ProtocolHTTP, ir.ProtocolHysteria2, ir.ProtocolWireGuard:
+	case ir.ProtocolVLESS:
+		v := input.Source.VLESS
+		matching := false
+		switch v.Transport.Kind {
+		case transport.KindRaw:
+			matching = v.Transport.Raw != nil
+		case transport.KindXHTTP:
+			matching = v.Transport.XHTTP != nil
+		case transport.KindWS:
+			matching = v.Transport.WS != nil
+		case transport.KindGRPC:
+			matching = v.Transport.GRPC != nil
+		}
+		securityMatching := v.Security.Kind == security.KindNone ||
+			(v.Security.Kind == security.KindTLS && v.Security.TLS != nil) ||
+			(v.Security.Kind == security.KindReality && v.Security.Reality != nil)
+		if v.ServiceUUID != "" || !matching || !securityMatching {
+			return OutboundConfig{}, derrors.New(derrors.CodeInvalid, "saved VLESS outbound cannot be copied")
+		}
 	default:
 		return OutboundConfig{}, derrors.New(derrors.CodeInvalid, "saved outbound protocol cannot be copied")
 	}
@@ -68,7 +89,18 @@ func CreateOutbound(nodeID string, input CreateInput) (OutboundConfig, error) {
 		r.IP = slices.Clone(r.IP)
 		r.BlockDelay = cloneFreedomRange(r.BlockDelay)
 	}
+	if c.VLESS.ID != nil {
+		id := *c.VLESS.ID
+		c.VLESS.ID = &id
+	}
+	if c.VLESS.Level != nil {
+		level := *c.VLESS.Level
+		c.VLESS.Level = &level
+	}
 	c.VLESS.DownloadSettings = cloneXHTTPDownload(c.VLESS.DownloadSettings)
+	if input.DownloadDialerProxy != nil && c.VLESS.DownloadSettings != nil && c.VLESS.DownloadSettings.Sockopt != nil {
+		c.VLESS.DownloadSettings.Sockopt.DialerProxy = *input.DownloadDialerProxy
+	}
 	c.VLESS.Transport = cloneCopyTransport(c.VLESS.Transport)
 	c.VLESS.Security = cloneCopySecurity(c.VLESS.Security)
 	c.VLESS.FinalMask = cloneVLESSFinalMask(c.VLESS.FinalMask)

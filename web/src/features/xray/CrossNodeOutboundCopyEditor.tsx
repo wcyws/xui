@@ -1,9 +1,17 @@
 import { Fragment, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import type { ApiClient, ApiError, CopyOutboundResult, DraftView, NodeSummary } from '../../api';
+import type { ApiClient, ApiError, CopyOutboundResult, DraftView, DraftOutbound, NodeSummary } from '../../api';
 import { ErrorBlock, Spinner } from '../../components';
+import { readVLESSUpstreamObjects } from './outboundVLESSUpstreamFields';
+import { type ProxyOutbound } from './outboundProxyFields';
 
 const copyProtocols = ['freedom', 'blackhole', 'socks', 'http', 'hysteria2', 'wireguard'];
+function canCopy(row: DraftOutbound) {
+  if (copyProtocols.includes(row.protocol)) return true;
+  if (row.protocol !== 'vless') return false;
+  try { readVLESSUpstreamObjects(row as unknown as ProxyOutbound); return true; }
+  catch { return false; }
+}
 
 function CopyForm({ client, view, onCancel }: { client: ApiClient; view: DraftView; onCancel: () => void }) {
   const [nodes, setNodes] = useState<NodeSummary[]>([]);
@@ -13,6 +21,7 @@ function CopyForm({ client, view, onCancel }: { client: ApiClient; view: DraftVi
   const [tag, setTag] = useState('');
   const [dependency, setDependency] = useState('');
   const [dialer, setDialer] = useState('');
+  const [downloadDialer, setDownloadDialer] = useState('');
   const [loading, setLoading] = useState(false);
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<ApiError | null>(null);
@@ -31,6 +40,7 @@ function CopyForm({ client, view, onCancel }: { client: ApiClient; view: DraftVi
   const source = view.draft.document.outbounds.find((row) => row.id === sourceId);
   const needsDependency = !!source?.dependency_outbound_id;
   const needsDialer = !!source?.sockopt?.dialerProxy;
+  const needsDownloadDialer = !!source?.vless?.download_settings?.sockopt?.dialerProxy;
   // Only named non-sensitive carrier members enter this summary. Never dump an arm.
   const environmentValues: [string, string | number | undefined][] = [
     ['send_through', source?.send_through], ['Sockopt interface', source?.sockopt?.interface],
@@ -45,6 +55,21 @@ function CopyForm({ client, view, onCancel }: { client: ApiClient; view: DraftVi
     arm?.security?.TLS?.Certificates?.forEach((certificate, index) => environmentValues.push(
       [`Certificate ${index + 1} certificateFile`, certificate.certificateFile], [`Certificate ${index + 1} keyFile`, certificate.keyFile]));
   }
+  if (source?.protocol === 'vless') {
+    const arm = source.vless;
+    environmentValues.push(['Upstream address', arm?.address], ['Upstream port', arm?.port === undefined ? undefined : String(arm.port)],
+      ['TLS serverName', arm?.security?.TLS?.ServerName], ['REALITY serverName', arm?.security?.Reality?.ServerName]);
+    arm?.security?.TLS?.Certificates?.forEach((certificate, index) => environmentValues.push(
+      [`Certificate ${index + 1} certificateFile`, certificate.certificateFile], [`Certificate ${index + 1} keyFile`, certificate.keyFile]));
+  }
+  const download = source?.vless?.download_settings;
+  if (download) {
+    environmentValues.push(['Download address', download.address], ['Download port', String(download.port)],
+      ['Download Sockopt interface', download.sockopt?.interface], ['Download TLS serverName', download.security?.TLS?.ServerName],
+      ['Download REALITY serverName', download.security?.Reality?.ServerName]);
+    download.security?.TLS?.Certificates?.forEach((certificate, index) => environmentValues.push(
+      [`Download certificate ${index + 1} certificateFile`, certificate.certificateFile], [`Download certificate ${index + 1} keyFile`, certificate.keyFile]));
+  }
   if (source?.protocol === 'wireguard') {
     environmentValues.push(['WireGuard interface (stored hint)', source.wireguard?.interface]);
     source.wireguard?.addresses?.forEach((address, index) => environmentValues.push([`WireGuard address ${index + 1}`, address]));
@@ -52,7 +77,7 @@ function CopyForm({ client, view, onCancel }: { client: ApiClient; view: DraftVi
   }
   async function selectTarget(id: string) {
     const request = ++generation.current;
-    setTargetId(id); setTargetView(null); setDependency(''); setDialer(''); setError(null); setSaved(null); setLoading(!!id);
+    setTargetId(id); setTargetView(null); setDependency(''); setDialer(''); setDownloadDialer(''); setError(null); setSaved(null); setLoading(!!id);
     if (!id) return;
     const result = await client.getDraft(id);
     if (!active.current || generation.current !== request) return;
@@ -66,6 +91,7 @@ function CopyForm({ client, view, onCancel }: { client: ApiClient; view: DraftVi
     setPending(true); setError(null); setSaved(null);
     const result = await client.copyOutbound(view.draft.node_id, sourceId, {
       target_node_id: targetId, tag, dependency_outbound_id: needsDependency ? dependency : '', dialer_proxy_outbound_id: needsDialer ? dialer : '',
+      ...(needsDownloadDialer ? { download_dialer_proxy_outbound_id: downloadDialer } : {}),
     });
     if (!active.current || generation.current !== request) return;
     if (result.ok) setSaved(result.value);
@@ -75,10 +101,10 @@ function CopyForm({ client, view, onCancel }: { client: ApiClient; view: DraftVi
   const blocked = pending || !!saved;
   return <div role="dialog" aria-label="Cross-node outbound copy" className="inbound-xhttp-form">
     <label>Saved source<select aria-label="Saved outbound copy source" disabled={blocked} value={sourceId} onChange={(event) => {
-      setSourceId(event.target.value); setDependency(''); setDialer(''); setError(null); setSaved(null);
+      setSourceId(event.target.value); setDependency(''); setDialer(''); setDownloadDialer(''); setError(null); setSaved(null);
     }}>
       <option value="">Select a saved outbound</option>
-      {view.draft.document.outbounds.filter((row) => copyProtocols.includes(row.protocol)).map((row) =>
+      {view.draft.document.outbounds.filter(canCopy).map((row) =>
         <option key={row.id} value={row.id}>{row.id} · {row.tag} · {row.protocol}</option>)}
     </select></label>
     <label>Target Node<select aria-label="Cross-node outbound copy target" disabled={blocked} value={targetId} onChange={(event) => { void selectTarget(event.target.value); }}>
@@ -96,6 +122,10 @@ function CopyForm({ client, view, onCancel }: { client: ApiClient; view: DraftVi
         <option value="">Select a target outbound explicitly</option>
         {targetView?.draft.document.outbounds.map((row, index) => <option key={index} value={row.id}>{row.id} · {row.tag} · {row.protocol}</option>)}
       </select></label> : <p>Dialer: Source has no reference; kept empty</p>}
+      {needsDownloadDialer ? <label>Target download dialer proxy outbound<select aria-label="Target download dialer proxy outbound" disabled={!targetView || blocked} value={downloadDialer} onChange={(event) => setDownloadDialer(event.target.value)}>
+        <option value="">Select a target outbound explicitly</option>
+        {targetView?.draft.document.outbounds.map((row, index) => <option key={index} value={row.id}>{row.id} · {row.tag} · {row.protocol}</option>)}
+      </select></label> : <p>Download dialer: Source has no reference; kept empty</p>}
       <p className="muted">Confirm reuse of the saved upstream authentication and connection settings. Sensitive values are hidden; inspect them in the original editor. Source IP, interfaces, upstreams and certificate/key files must fit the target environment. Files and networks are not checked or deployed.</p>
       <section aria-label="Saved outbound environment values"><dl className="kv">
         {environmentValues.filter(([, value]) => value !== undefined && value !== '').map(([label, value]) =>
@@ -106,7 +136,7 @@ function CopyForm({ client, view, onCancel }: { client: ApiClient; view: DraftVi
     {error ? <><ErrorBlock error={error} title="Cross-node outbound copy failed" /><p role="alert">{error.code} · {error.requestId}</p></> : null}
     {saved ? <p role="status">Target central Draft saved ({saved.outbound_id}). This operation did not Push. <Link to={`/nodes/${encodeURIComponent(saved.draft.node_id)}/xray`}>Open target saved Draft to edit or Compile</Link></p> : null}
     <div className="draft-actions">
-      <button type="button" disabled={blocked || loading || !source || !targetView || !tag || (needsDependency && !dependency) || (needsDialer && !dialer)} onClick={() => { void submit(); }}>Copy and save outbound to target</button>
+      <button type="button" disabled={blocked || loading || !source || !targetView || !tag || (needsDependency && !dependency) || (needsDialer && !dialer) || (needsDownloadDialer && !downloadDialer)} onClick={() => { void submit(); }}>Copy and save outbound to target</button>
       <button type="button" onClick={onCancel}>Cancel cross-node outbound copy</button>
     </div>
   </div>;

@@ -1,11 +1,9 @@
 # PM15 当前能力与完成边界
 
-本任唯一 [#1997 已有配置目标显式整份模板替换](workers/node-template-replace.md)：正常Templates明确 `replace_document:true`/最终确认，原一次WithTx/current template/已有target/全部Binding只读为空→完整独立四组仅APIAddress覆写→原Patch/一次SaveTx/version+1/readback。允许旧applied/revision但保持，独立A-B/成员身份/账本/Task/snapshot/资源不变；不初始化缺target、不新策略/身份或自动SSH/Compile/Push。原三字段node未配置/无applied/全Binding空guard及两单值arm保持。
+本任唯一 [#2117 普通 VLESS 保存源跨节点完整 Copy](workers/cross-node-vless-outbound-copy.md)：RAW/XHTTP/WS/gRPC matching普通保存源完整carrier，三独立目标引用，原一次Tx/target Patch-Save；保普通id/level指针独立、原六/模板gate、源local和全库独立非零状态。默认Worker Sol/high，唯一detached树/产品branch/Issue/PR；精确五产品、八测试及必要文档/catalog名单在完整合同。
 
-完整冻结先推送、唯一detached正式Worker Sol/xhigh已交，最多15 Worker/12 PM单写路径、唯一selector/页面确认/新proof模式取任务。PM本人完整实读固定provider-consumer/Reference/diff/runner，再以独立新literal/freshDB-key和替换前完整oracle正常亲验27阶段通过：正常页面取消零写→整份替换/原状态保全→原Xray Save/Clients已有GlobalClient→同DB-key新Controller/browser原Compile真实两P0UUID/HY2Auth/stat/default-dialer/六outbound/Core/raw，真实target UPDATE后SQL500/原cause/全15表schema零partial及显式retry。相关三Go包完整/REST-page/TS/normalbuild均exit0并止于此；原polling与snapshot保持披露，不新Core/Push专项。
+实现与完整参数化材料已交；PM独立全文审spec/provider/diff和所有source-input-assertion，用派前不同input、9完整Document/7full12 literal及新DB-key首次正常生产亲验通过、预期零修订。原页面四Copy/三不同目标引用、原控件独立Edit/Save、同库新PID-profile真实回读/full12 Compile/显式ID路由，新下载失败/冲突、pure指针下载隔离/旧模板gate、真实写后SQLrollback及全46schema/22表45行3BLOB/非零A-B保全闭合。定向Go/HTTP/REST/component/Page与正常生产TS/build通过；后续以原Issue/PR精确收口事实为准，不重跑未变历史或Core网络矩阵。
 
-原#1995新NodeClone/存在源独立A、#1993完整Document/未配置target模板、#1990两P0/#1988六outbound与Copy/静态格式均已交，按原有效合同/亲验/稳定映射复用。#1995 worker94/37604613与pm124/38497879，1993稳定163/20095113+closure11/53133、cleanup107 reuse101/new6/96376及pm/pm-p2 DB-key，1990/1988final202/1986旧manifest/normalbinary保持，不重复累计或重验accepted。
+合同冻结与真实集成checkpoint用于纠偏，非审批，无阻塞继续。完整产品/PM亲验、同PR文档/catalog、exact-head review/merge/Issue、Worker自然completed/error=null/验收/archive与必要原件bytes/hash/精确树回收后才PM delivered/自然final；仅归档pending原工具独立处理。PM自身tree/branch/DB-key和必要证据留Supervisor。
 
-完整能力已亲验；Worker自然final/completed/error=null后已accepted并精确archive原ID，81必要原件加原manifest共82项37218084bytes已实际稳定映射。同PR全部正文/catalog、唯一PR合并/Issue闭合、PM source→stable bytes/hash与树/Git/临时资源闭合后才delivered，随即自然final；最终结果取Issue1997/PR1998。PM自身clean assigned/唯一已合branch/原DB-key及必要证据留Supervisor，不备份checkout/Gitadmin/cache。有Binding目标覆盖、合并、完整内部VLESS/Relay/defaultFreedom仍后继，不称全NodeClone或全模板完成。
-
-STATUS协作与保全原bytes、1498/c002/PM17/old-stack/native/managed/role-probe/shared.local与十heads、两历史accepted未确认和paused保持。持续授权有效，普通status/ack安静，无独立工作自然结束等现事件。
+历史六类Copy与模板/NodeClone/导出按未变合同和稳定入口复用，accepted不重启；内部Relay/普通模板资格、默认Freedom集合缺口保持。#2115/#2113/#2111/#2109/#2107 own-null/r2/旧sealed失败、六Sockopt、c002/PM17/old-stack/其它refs与trees只读保全，无治理/memory改动或全局prune。

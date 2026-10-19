@@ -2,6 +2,8 @@
 
 [PM15 current](../README.md) · [产品 Issue #1965](https://github.com/wcyws/xui/issues/1965)
 
+本文为 #1965 六类历史冻结与原验收；其环境、停令、旧模型及写路径不继承。当前普通 VLESS 四 matching 与三独立引用扩展只见 [#2117 完整合同](cross-node-vless-outbound-copy.md)。未变保存/carrier/页面行为复用，本文六类排除语句均属原历史范围。
+
 ## 冻结合同 v1（2026-10-09）
 
 唯一 integrating `PM15-1965`，直属 `SUPERVISOR`。实际实施授权为只读 `/work/xui/.local/supervisor-cross-node-outbound-copy-20261009/pm-assignment.md`，同包原 `review/report.md` 第3–7节及 `facts.json` 是完整判断/路径/最小证明来源，`reviewer-acceptance.md` 是接受判断。PM本人完整读这五项及 pm-gate-comparison.json/pm-path-audit.json，不冒用Reviewer阅读回执；本合同冻结普通接口/错误/UI细节。原Reviewer1964已accepted归档，不恢复。

@@ -214,6 +214,6 @@ Zcode：本轮fresh四公开label队列为空；这是主线核心consumer，DTO
 
 [#1959](inbound-copy-form.md)在同texts.inbounds明确选已有VLESS/Hysteria2与新tag/port，首空闲inbound-n完整独立副本只改id/tag/port；原现表单/失效/Save/同DB-key新Controller-browser实际回读/现Clients显式已有身份Binding保源关联/原Compile完整配置-真实身份-maps-trace-default-route沿原链。Document不写ClientRefs，不自动关联或重写引用。完整行为/精确允许路径/随交材料和PM亲验边界只取新合同；本旧工作区历史证明不扩，不计C08-F06/C12-F01/跨节点/Relay/Core网络Push，原provider/owner保持。
 
-## 后继保存源跨节点出站Copy #1965
+## 后继保存源跨节点出站Copy #1965 / #2117
 
-[#1965](../../PM15/workers/cross-node-outbound-copy.md#pm-独立验收与交付)新增保存 `view.draft` 六非Relay源的附属中心保存命令及显式目标引用，保源local并由原目标表单独立Save/重开/Compile；本旧local Copy/workspace合同与历史证明保持。新入口、完整typed保全/默认Freedom集合缺口及本题独立生产证明只取新任务，不扩大旧网络/表单矩阵。
+[#1965](../../PM15/workers/cross-node-outbound-copy.md)新增保存view.draft六类的附属中心命令；[#2117](../../PM15/workers/cross-node-vless-outbound-copy.md)沿原入口接普通四matching完整carrier/三独立目标引用与optional下载映射，保源local/失败参数，原target表单独立Save/新PID-profile实际控件/full12 Compile和显式ID路由。当前证明只取#2117，旧local/workspace/六类历史证明保持；模板six gate/internalRelay/defaultFreedom集合缺口与Core网络矩阵不扩。
