@@ -26,7 +26,7 @@ func TestNodeTemplateReplacementPostWriteSQLCauseAndRetry(t *testing.T) {
 	_, db, c, ids := inboundCopyFixture(t)
 	ctx := context.Background()
 	router := httpapi.BuildRouter(c.Services)
-	source := patchDraftThroughRouter(t, router, ids[0], draftCompileDocument())
+	source := patchDraftThroughRouter(t, router, ids[0], ordinaryNodeReuseDocument())
 	old := source.Document
 	old.Core.APIAddress = "127.0.0.1:21997"
 	old.RawPatch = drafts.RawPatch{Present: true, Value: json.RawMessage(`{"log":{"loglevel":"error"}}`)}

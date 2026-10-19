@@ -19,14 +19,18 @@ import (
 	storedrafts "github.com/wcyws/xui/internal/controller/store/drafts"
 	storetemplates "github.com/wcyws/xui/internal/controller/store/templates"
 	"github.com/wcyws/xui/internal/controller/templates"
+	"github.com/wcyws/xui/internal/xraymodel/advanced"
 	"github.com/wcyws/xui/internal/xraymodel/ir"
+	"github.com/wcyws/xui/internal/xraymodel/outbound"
+	"github.com/wcyws/xui/internal/xraymodel/security"
+	"github.com/wcyws/xui/internal/xraymodel/transport"
 )
 
 func TestNodeTemplateRealRootWholeDocumentProfileAndSQLFailure(t *testing.T) {
 	_, db, c, ids := inboundCopyFixture(t)
 	ctx := context.Background()
 	router := httpapi.BuildRouter(c.Services)
-	source := draftCompileDocument()
+	source := ordinaryNodeReuseDocument()
 	source.Inbounds[0].ProfileRefs = []ir.ProfileRef{{ProfileID: "missing-profile"}}
 	source.Outbounds[0].VLESS.ServiceUUID = "inactive-secret"
 	source.RawPatch = drafts.RawPatch{Present: true, Value: json.RawMessage(`{"max":18446744073709551615}`)}
@@ -197,5 +201,121 @@ func TestNodeTemplateCallerCurrentTargetBindingAndSaveShareTransaction(t *testin
 	current, _ := c.Services.TemplateService.GetTemplate(ctx, view.ID)
 	if current.Version != 1 {
 		t.Fatal("current template partial commit")
+	}
+}
+
+// Four matching ordinary outbounds enter the original whole-Document transactions.
+func ordinaryNodeReuseDocument() drafts.Document {
+	d := draftCompileDocument()
+	remote := "6177afcb-e832-49b0-a6a3-489a55ba3121"
+	for n, tr := range []transport.Config{
+		{Kind: transport.KindRaw, Raw: &transport.RawSettings{}},
+		{Kind: transport.KindXHTTP, XHTTP: &transport.XHTTPSettings{Mode: "packet-up"}},
+		{Kind: transport.KindWS, WS: &transport.WSSettings{Path: "/ws"}},
+		{Kind: transport.KindGRPC, GRPC: &transport.GRPCSettings{ServiceName: "grpc-service"}},
+	} {
+		c := drafts.OutboundConfig{OutboundConfig: ir.OutboundConfig{ID: "ordinary-" + string(tr.Kind), Tag: "ordinary-tag-" + string(tr.Kind), Protocol: ir.ProtocolVLESS, ProtocolConfig: json.RawMessage(`{"integer":18446744073709551615,"order":[2,1],"nil":null}`)}, VLESS: outbound.VLESSConfig{Address: "ordinary.invalid", Port: 30121 + n, ID: &remote, Encryption: "none", Transport: tr, Security: security.SecurityConfig{Kind: security.KindNone}}}
+		if tr.Kind == transport.KindXHTTP {
+			c.DependencyOutboundID = d.Outbounds[0].ID
+			c.Sockopt.DialerProxy = d.Outbounds[0].Tag
+			c.VLESS.DownloadSettings = &outbound.XHTTPDownloadSettings{Address: "download.invalid", Port: 30129, Transport: transport.Config{Kind: transport.KindXHTTP, XHTTP: &transport.XHTTPSettings{Mode: "stream-one"}}, Security: security.SecurityConfig{Kind: security.KindNone}, Sockopt: &advanced.SockoptConfig{DialerProxy: d.Outbounds[0].Tag}}
+		}
+		d.Outbounds = append(d.Outbounds, c)
+	}
+	d.Inbounds[0].DefaultOutboundID = "ordinary-xhttp"
+	return d
+}
+
+func TestOrdinaryNodeReuseGateThroughProductionService(t *testing.T) {
+	_, db, c, ids := inboundCopyFixture(t)
+	ctx := context.Background()
+	router := httpapi.BuildRouter(c.Services)
+	valid := ordinaryNodeReuseDocument()
+	valid.Outbounds[0].VLESS = outbound.VLESSConfig{ServiceUUID: "inactive-identity-secret", Address: "inactive-environment.invalid"}
+	v := &valid.Outbounds[2]
+	v.SendThrough = "source-interface"
+	v.Sockopt.Interface = "parent-interface"
+	v.VLESS.Security.TLS = &security.TLSSettings{ServerName: "parent-tls.invalid", Certificates: []security.TLSCertificate{{CertificateFile: "/parent.pem", KeyFile: "/parent.key"}}}
+	v.VLESS.Security.Reality = &security.RealitySettings{ServerName: "parent-reality.invalid", PrivateKey: "never-in-view"}
+	download := v.VLESS.DownloadSettings
+	download.Sockopt.Interface = "download-interface"
+	download.Security.TLS = &security.TLSSettings{ServerName: "https://auth@hidden.invalid", Certificates: []security.TLSCertificate{{CertificateFile: "/download.pem", KeyFile: "/download.key"}}}
+	download.Security.Reality = &security.RealitySettings{ServerName: "download-reality.invalid", PrivateKey: "never-download-in-view"}
+	patchDraftThroughRouter(t, router, ids[0], valid)
+	input := templates.TemplateInput{Type: "node", Name: "ordinary whole", SourceNodeID: ids[0]}
+	view, err := c.Services.TemplateService.CreateTemplate(ctx, input)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if view.Counts.Outbounds != len(valid.Outbounds) {
+		t.Fatal("whole count")
+	}
+	expected := map[string]string{
+		"Outbound 3 send_through": "source-interface", "Outbound 3 Sockopt interface": "parent-interface",
+		"Outbound 3 Upstream address": "ordinary.invalid", "Outbound 3 Upstream port": "30122",
+		"Outbound 3 TLS serverName": "parent-tls.invalid", "Outbound 3 Certificate 1 certificateFile": "/parent.pem", "Outbound 3 Certificate 1 keyFile": "/parent.key",
+		"Outbound 3 Reality serverName": "parent-reality.invalid", "Outbound 3 Download address": "download.invalid", "Outbound 3 Download port": "30129",
+		"Outbound 3 Download Sockopt interface": "download-interface", "Outbound 3 Download TLS serverName": "Configured; value hidden. Inspect in the original editor.",
+		"Outbound 3 Download Certificate 1 certificateFile": "/download.pem", "Outbound 3 Download Certificate 1 keyFile": "/download.key", "Outbound 3 Download Reality serverName": "download-reality.invalid",
+	}
+	counts := map[string]int{}
+	for _, hint := range view.Environment {
+		counts[hint.Name]++
+		if want, ok := expected[hint.Name]; ok && hint.Value != want {
+			t.Fatal("environment value", hint)
+		}
+	}
+	for name := range expected {
+		if counts[name] != 1 {
+			t.Fatal("environment absent/duplicated", name, counts[name])
+		}
+	}
+	wire, _ := json.Marshal(view)
+	for _, secret := range []string{"inactive-environment.invalid", "inactive-identity-secret", "never-in-view", "never-download-in-view", "auth@hidden.invalid"} {
+		if strings.Contains(string(wire), secret) {
+			t.Fatal("unsafe node metadata", secret)
+		}
+	}
+
+	// Typed ordinary id is unfinished input, not an authentication validator.
+	for _, id := range []*string{nil, new(string)} {
+		d := ordinaryNodeReuseDocument()
+		d.Outbounds[1].VLESS.ID = id
+		patchDraftThroughRouter(t, router, ids[0], d)
+		if _, err := c.Services.TemplateService.UpdateTemplate(ctx, view.ID, input); err != nil {
+			t.Fatal(err)
+		}
+	}
+	var credential string
+	if err := db.QueryRow(`SELECT credential_id FROM nodes WHERE id=?`, ids[0]).Scan(&credential); err != nil {
+		t.Fatal(err)
+	}
+	for _, kind := range []string{"internal", "dual", "transport", "security"} {
+		t.Run(kind, func(t *testing.T) {
+			d := ordinaryNodeReuseDocument()
+			v := &d.Outbounds[1].VLESS
+			switch kind {
+			case "internal":
+				v.ServiceUUID = "internal"
+				v.ID = nil
+			case "dual":
+				v.ServiceUUID = "internal"
+			case "transport":
+				v.Transport.Raw = nil
+			case "security":
+				v.Security = security.SecurityConfig{Kind: security.KindTLS}
+			}
+			patchDraftThroughRouter(t, router, ids[0], d)
+			before := cloneNodeDraftPolicyRows(t, db)
+			if got, err := c.Services.TemplateService.CreateTemplate(ctx, input); !errors.Is(err, derrors.ErrInvalid) || !reflect.DeepEqual(got, templates.TemplateView{}) {
+				t.Fatal("node gate", err)
+			}
+			if got, err := c.Services.NodeCloner.CloneNode(ctx, ids[0], templates.CloneNodeInput{Alias: "rejected", Host: "127.0.0.1", Port: 22, Credential: credential, APIAddress: "127.0.0.1:21121"}); !errors.Is(err, derrors.ErrInvalid) || !reflect.DeepEqual(got, templates.CloneNodeResult{}) {
+				t.Fatal("clone gate", err)
+			}
+			if !reflect.DeepEqual(before, cloneNodeDraftPolicyRows(t, db)) {
+				t.Fatal("rejected reuse wrote records")
+			}
+		})
 	}
 }
