@@ -132,7 +132,19 @@ Worker 交完整产品/定向测试、本人Reference/来源/取版回执、参�
 
 ## Worker 实施证据
 
-待唯一正式 Worker 随交填写实际版本、理解/来源、实现、测试、材料和限制。冻结时未实现、未验收。
+唯一正式 Worker `WORKER-PM15-2117` 在 assigned detached 树完成产品提交 `649fb1854cc39b6d3af09a3ffd15f3d25a60f989`。启动冻结 `9fd1d19bbd13e51ea7196a5d3b5fc4a57b9033a9`；完整取得 PM 澄清 `b4c6bb4455711b6931ec9a9f3a5aacf703cbc099` 并只集成该文档为 `163a81947ebe3155a07d944f97095727b85cacb2`，`pm2117-shared-caller-v1`、恢复及材料接口审查指令均显式 handled。首核 `startup.json` 原字节保留，完成阅读/实际源码与 Reference hashes、最新 turn `01a15169-9889-7bb3-9406-fe0eeb6542cc`、Sol/high/never/full、自有 capi HOME/CODEX_HOME/detached 与实际环境另存 `.local/vless-cross-node-copy/read-resume-receipt.json`，不存在空会话或模拟核验。
+
+实现仅五产品路径：普通四 matching VLESS资格沿原 reader/pointer存在，不要求对象字段或完整认证；完整 clone补 id/level独立指针，所有已有arm/opaque/advanced/download保持。pure新增可选下载tag覆写，未传时保旧模板四参数caller的完整inactive下载；F07自己强制非空下载明确目标ID→tag，并独立于dependency/common dialer。目标tag保留集合纳入全部一层typed inactive/dangling download；原同库一次Tx/GetTx→pure→原target Outbounds Patch/SaveTx/readback不变。HTTP仅optional第五字段，省略/显式null/非string边界与原四字段保持；Web用保存源、三独立明确选择、非敏感环境摘要及原target编辑链接，保source local与旧回包失效。未改模板runtime/六gate、app/store/reader/compiler、永久owner/调用边或业务fallback。
+
+定向 Go/HTTP/app、旧模板四参数inactive下载及普通gate、pure id/level/download双向隔离和原RAW carrier检查通过；component、原REST/Page本题独立定向入口、typecheck及正常生产build通过。实际日志、命令与每份hash在 `.local/vless-cross-node-copy/verification-index.json`；原REST全文件在本题之前的旧B-policy夹具失败保留，本题入口通过，不修无关业务。实际tracked为五产品、七测试和本文Worker节；授权raw_carrier_test.go未改但定向执行。失败与 fixture/locator修正均保原件，无全仓或旧矩阵扩验。
+
+Worker自己从 typed/provider手写 Basil/Cypress/Dahlia/Fern不同输入与9份完整Document/7份full12，首次normalproduction run前封存 `worker-oracle-v1`；未读/借PM2117 oracle。v1误写WS network=ws，原compiler明确websocket；v2误写shortID，原REALITY JSON明确shortId；仅据各原provider反证最小v2/v3，原author/seal/HTTP/failure永久保留。v3完整成功；v4/v5为额外六字段presence/download dialer控件探针的selector/disclosure失败，原件保留，完整expected未改；v6通过。最终v7以省略form/download/final_mask、完整TLS/Reality描述、具名failure_cases和另一组phase验证参数化接口，预期字节只改文件名映射、不取actual倒填。各版独立新DB/key及准确变化、source/seal/run hashes见 `.local/vless-cross-node-copy/oracle-evolution.json`。
+
+最终固定短包 `.local/vless-cross-node-copy/materials/{README.md,run.py,prepare.go,audit.py,setup.sh,source-origin.json}` 支持 `--repo --input --oracle-dir --run --go`，按caller target.phase/copy_edit.phase/route.phase读完整sealed literals；form缺省upstream，rich缺省只取sealed current Document，安全控件严格原TLS13/Reality5，其server-only原值完整保全；具名或list failure均支持。旧1965/2111/2115只读必要source方法与逐字节hash在source-origin，不用旧DB/key/witness/PASS或复制checkout/cache。准备、GET-existing、trigger安装/删除分别记录；directHTTP不冒称UI错误显示。
+
+最终 `run-v7/result.json` 真实正常嵌入SPA/BuildController/SQLite通过：四保存源实际Copy（XHTTP三不同目标ID，另三原四wire），source未保存marker始终保留；每phase完整Document/full12精确比较，原六连接及matching/security/advanced/download实际控件、独立upstream Edit/未Save旧Compile/原Save、入站Basic明确副本ID。新Controller PID `1518850→1519050`、新browser profile同DB/key控件与完整Document/full12回读通过。六成功保存各仅target三列+1；46动态schema对象、22表、45行、3BLOB含非零独立A-B/watermark/history/Client/Binding/other/source/Task/revision/applied全部保持。缺下载选择UI disabled与真实HTTP400、无效目标404、inactive dangling tag真实UI409、AFTER UPDATE修改Document令SaveTx读回失败真实UI500/no data和全库rollback均通过；Go另核cause/zero result。正常polling未关闭，新key加密坏私钥在TCP前失败，sentinel零连接；两Controller SIGTERM exit0、端口释放、key原字节不变。
+
+交付必要原件逐字节清单 `.local/vless-cross-node-copy/delivery-manifest.json` 包含固定source/input/all-oracles/seals/实际失败及成功runs/schema每表列行BLOB/DB-key/binary/取版恢复与检查日志；正常cache/browser安装/profile目录仅标明可重建，不全局prune。产品无未完成实现债；本结果是中心保存/Compile/回读与保全，不声明Core网络/Node应用/Push。PM仍须独立spec/diff/source-input-assertion审查及本人不同预封input/newDB-key亲验、验收/归档保全与精确收树，Worker不代办PM职责。
 
 ## PM 独立验收与交付
 
