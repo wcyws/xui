@@ -298,6 +298,42 @@ class EventTests(unittest.TestCase):
         self.assertEqual(len(self.s.inbox('P', attention=True)), 1)
         self.assertEqual(self.s.role('W')['state'], 'working')
 
+    def test_completed_manager_with_settled_child_notifies_parent_once(self):
+        decision = self.report('W', 'decision', 'waiting for external input')
+        self.n.consume('P')
+        self.cli('handle', '--role', 'P', '--message', str(decision['message_id']), '--note', 'recorded')
+        self.report('P', 'status', 'independent work done; external input pending')
+        self.cli('check')
+        messages = self.s.inbox('S', attention=True)
+        self.assertEqual([(m['sender'], m['kind']) for m in messages], [('P', 'runtime_error')])
+        self.assertEqual(len(self.n.threads['S']['queue']), 1)
+        self.n.consume('S')
+        self.cli('handle', '--role', 'S', '--message', str(messages[0]['id']), '--note', 'correct original PM report')
+        self.cli('check')
+        self.assertEqual(self.s.inbox('S', attention=True), [])
+        self.assertEqual(self.n.threads['S']['queue'], [])
+        self.assertEqual(self.s.role('P')['state'], 'working')
+
+    def test_completed_manager_keeps_pending_child_work_quiet(self):
+        for runtime, turn, queue in [('active', 'completed', []),
+                                     ('idle', 'inProgress', []),
+                                     ('idle', 'completed', [{'id': 'user', 'input': []}])]:
+            with self.subTest(runtime=runtime, turn=turn, queue=queue):
+                self.n.threads['W']['status'] = {'type': runtime}
+                self.n.threads['W']['turns'][0]['status'] = turn
+                self.n.threads['W']['queue'] = queue
+                self.cli('check')
+                self.assertEqual(self.s.inbox('S', attention=True), [])
+
+    def test_blocked_manager_with_settled_child_stays_blocked(self):
+        self.report('W', 'blocked', 'external input missing')
+        report = self.report('P', 'blocked', 'external input missing; Supervisor owns input')
+        self.n.consume('S')
+        self.cli('handle', '--role', 'S', '--message', str(report['message_id']), '--note', 'asked user')
+        self.cli('check')
+        self.assertEqual(self.s.inbox('S', attention=True), [])
+        self.assertEqual(self.s.role('P')['state'], 'blocked')
+
     def test_archive_checks_former_binding_and_runtime_before_native_action(self):
         self.n.add_thread('S2')
         self.cli('takeover', '--role', 'S', '--thread', 'S2')
