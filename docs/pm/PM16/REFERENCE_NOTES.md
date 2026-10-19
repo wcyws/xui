@@ -1,5 +1,13 @@
 # PM16 表单 Reference
 
+## 普通两 P0 入站显式本地单删 #2124
+
+PM 本人只读核 clean 固定 3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e`：`frontend/src/pages/inbounds/InboundsPage.tsx:477` 明确对象确认后 POST；`internal/web/controller/inbound.go:188` → `service/inbound.go:1355` 在 transaction 中经 `client_link.go:307` 删真实 ClientInbound 联结、不删全局身份，再删配置/Host并清 SubBalancer；提交后 `internal/web/runtime/local.go:104` → `internal/xray/api.go:161` 按 tag 尝试 runtime 移除，失败才安排重启。中心成功与运行结果分开。
+
+同只读核 clean Remnawave backend `b22970cc88481a7e278b5767721672a18f8b2ada`：`src/modules/config-profiles/config-profile.service.ts:194/258/349` 验证配置、清内嵌clients、同 transaction 按 tag/type diff 后调用 repository `deleteManyConfigProfileInboundsByUUIDs:189`；`prisma/schema.prisma:304/410/438/461` 的 Host SetNull、Squad/Node关系 Cascade 保持用户身份。提交后 `start-all-nodes-by-profile.processor.ts:94` 对无 active inbound 清profile/disable/stop，其余用 `GetPreparedConfigWithUsers` 与 `UsersRepository.getUsersForConfigStream:732` 的真实用户/组/入站联结生成新配置并启动。
+
+采用明确单对象/独立最终确认、配置与全局身份分开及真实关联投影；不照搬自动detach/tag级联/runtime重启、FK级联/共享profile传播/自动停Node或HTTP Node拓扑。XUI 已决独立保存、允许暂未匹配和显式 Push 决定本题边界，原JSON/完整assign已可表达业务。普通交互只改 local inbounds，已读关联并非本次原子冻结；不从protocol/tag/无Client/UI/opaque猜 Relay来源，不实现C12-F03。完整行为、PM派前不同input/full12及Worker自行实读责任见[本题唯一合同](workers/inbound-delete-form.md)。
+
 ## 普通 VLESS 同节点显式单删 #2115 与原下载引用
 
 PM本人实读固定3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e` 的 OutboundsTab mutate/confirmDelete、reference-cleanup planOutboundDeletion/applyOutboundDeletion/applyCleanup；固定Xray-core `5ca6f4b7d4dc20a881d4330e498892697627ec0c` 的 outbound manager GetDefaultHandler/GetHandler/AddHandler和DialSystem。采用明确对象、影响定位、独立确认/local-Save分开、精确tag handler及首handler默认事实；拒绝tag级联清路由/balancer/dialer/observer和普通JSON克隆。

@@ -294,7 +294,7 @@ try {
   const basicChange = async (label, value) => { await act(async () => { basicControl(label).props.onChange({ target: { value } }); }); };
   const openBasic = async (index) => { await basicChange('Existing local inbound', String(index)); await click('Edit inbound basic fields'); };
   const basicDialog = () => renderer.root.findAll((entry) => entry.props.role === 'dialog' && entry.props['aria-label'] === 'Edit inbound basic fields');
-  if (process.env.XUI_VLESS_FINALMASK_ONLY === '1' || process.env.XUI_OUTBOUND_COMBINATION_ONLY === '1' || process.env.XUI_VLESS_XHTTP_ONLY === '1' || process.env.XUI_VLESS_REALITY_ONLY === '1' || process.env.XUI_VLESS_TLS_ONLY === '1' || process.env.XUI_VLESS_TRANSPORT_ONLY === '1' || process.env.XUI_VLESS_UPSTREAM_ONLY === '1' || process.env.XUI_OUTBOUND_DELETE_ONLY === '1' || process.env.XUI_COMBINATION_ONLY === '1' || process.env.XUI_OUTBOUND_COPY_ONLY === '1' || process.env.XUI_VLESS_COPY_ONLY === '1' || process.env.XUI_INBOUND_COPY_ONLY === '1') {
+  if (process.env.XUI_INBOUND_DELETE_ONLY === '1' || process.env.XUI_VLESS_FINALMASK_ONLY === '1' || process.env.XUI_OUTBOUND_COMBINATION_ONLY === '1' || process.env.XUI_VLESS_XHTTP_ONLY === '1' || process.env.XUI_VLESS_REALITY_ONLY === '1' || process.env.XUI_VLESS_TLS_ONLY === '1' || process.env.XUI_VLESS_TRANSPORT_ONLY === '1' || process.env.XUI_VLESS_UPSTREAM_ONLY === '1' || process.env.XUI_OUTBOUND_DELETE_ONLY === '1' || process.env.XUI_COMBINATION_ONLY === '1' || process.env.XUI_OUTBOUND_COPY_ONLY === '1' || process.env.XUI_VLESS_COPY_ONLY === '1' || process.env.XUI_INBOUND_COPY_ONLY === '1') {
     // Prepared carriers exercise shared lifetime, without replaying old field matrices.
     const base = {id:'',tag:'',protocol:'vless',port:443,protocol_config:{decryption:'none'},transport:{Kind:'raw',Raw:{}},security:{Kind:'none'}};
     stored.document.inbounds.push(
@@ -340,7 +340,52 @@ try {
       [async()=>{await click('Add inbound');for(const [k,v] of Object.entries({'New inbound protocol':'vless','New inbound tag':'added','New inbound port':'2345','New inbound transport':'raw','New inbound security':'none','New inbound decryption':'none'}))await basicChange(k,v);},'Add inbound to local Draft','Add inbound'],
     ];
     assert.equal(others.length,19);
-    if (process.env.XUI_OUTBOUND_COMBINATION_ONLY === '1') {
+    if (process.env.XUI_INBOUND_DELETE_ONLY === '1') {
+      const deletion=()=>dlg('Delete inbound');
+      const open=async()=>{await click('Delete inbound');assert.equal(basicControl('Local inbound delete target').props.value,'');await select('Local inbound delete target','ib-a');await click('Review inbound deletion');};
+      const remove=()=>click('Confirm inbound deletion to local Draft');
+      const originals=[[existing('Existing local VLESS RAW outbound','Edit outbound VLESS RAW fields','oraw','outbounds'),'Submit VLESS RAW to local Draft','Edit outbound VLESS RAW fields'],[existing('Existing local RAW inbound','Edit inbound RAW fields','real'),'Submit inbound RAW to local Draft','Edit inbound RAW fields'],[existing('Existing local VLESS XHTTP outbound','Edit outbound VLESS XHTTP fields','or','outbounds'),'Submit VLESS XHTTP to local Draft','Edit outbound VLESS XHTTP fields'],[existing('Existing local VLESS REALITY outbound','Edit outbound VLESS REALITY fields','or','outbounds'),'Submit VLESS REALITY to local Draft','Edit outbound VLESS REALITY fields'],[existing('Existing local VLESS TLS outbound','Edit outbound VLESS TLS fields','ou','outbounds'),'Submit VLESS TLS to local Draft','Edit outbound VLESS TLS fields'],[existing('Existing local VLESS WebSocket or gRPC outbound','Edit outbound VLESS transport fields','ou','outbounds'),'Submit VLESS transport to local Draft','Edit outbound VLESS transport fields'],[existing('Existing local VLESS upstream outbound','Edit outbound VLESS upstream fields','ou','outbounds'),'Submit VLESS upstream to local Draft','Edit outbound VLESS upstream fields'],[()=>openBasic(0),'Submit to local Draft','Edit inbound basic fields'],...others,
+        [existing('Existing local FinalMask outbound','Edit outbound FinalMask fields','ov','outbounds'),'Submit VLESS FinalMask to local Draft','Edit outbound VLESS FinalMask fields'],
+        [async()=>{await click('Copy outbound');await select('Local outbound copy source','ob-a','outbounds');await basicChange('Copied outbound tag','copy-out');},'Copy outbound to local Draft','Copy outbound'],
+        [async()=>{await click('Copy inbound');await select('Local inbound copy source','ib-a');await basicChange('Copied inbound tag','copy-in');await basicChange('Copied inbound port','8443');},'Copy inbound to local Draft','Copy inbound'],
+        [async()=>{await click('Delete outbound');await select('Local outbound delete target','ob-a','outbounds');await click('Review outbound deletion');},'Confirm deletion to local Draft','Delete outbound']];
+      const baseline=Object.fromEntries(['inbounds','outbounds','core','raw_patch'].map(g=>[g,area(g).props.value]));
+      const reset=async()=>{await edit('inbounds',baseline.inbounds);await edit('outbounds',baseline.outbounds);};
+      const submit=async(label,dialog)=>act(async()=>dlg(dialog)[0].findAllByType('button').find(e=>e.children.join('')===label).props.onClick());
+      const start=calls.length;
+      await others[4][0]();await open();await click('Cancel inbound deletion');assert.equal(dlg(others[4][2]).length,1);await click('Cancel REALITY edit');
+      for(const [openOther,label,dialog] of originals) {
+        await open();await openOther();await submit(label,dialog);assert.equal(deletion().length,0,label);
+        await reset();await openOther();await open();await remove();assert.equal(dlg(dialog).length,0,dialog);
+        assert.deepEqual(parse(area('inbounds').props.value),parse(baseline.inbounds).filter(r=>r.id!=='ib-a'));
+        for(const g of ['outbounds','core','raw_patch'])assert.equal(area(g).props.value,baseline[g]);
+        await reset();
+      }
+      assert.equal(calls.length,start,'all related old/new Submit including no-op are HTTP-free');
+      for(const [kind,label,requests] of [['pair','Generate REALITY key pair',pairRequests],['short','Generate and add one server ShortID',shortIDRequests]]) {
+        await others[4][0]();if(kind==='pair')deferPair=true;else deferShortID=true;
+        await act(async()=>{button(label).props.onClick();});const request=requests.at(-1);
+        await open();await remove();const local=area('inbounds').props.value;
+        assert.equal(request.signal.aborted,true);await act(async()=>request.resolve());assert.equal(area('inbounds').props.value,local);
+        assert.equal(dlg('Edit inbound REALITY fields').length,0);assert.doesNotMatch(local,/late-private|fedcba9876543210/);
+        if(kind==='pair')deferPair=false;else deferShortID=false;await reset();
+      }
+      await click('Validate saved Draft');await click('Compile saved Draft');await click('Compare saved Draft with last confirmed applied revision');
+      await open();await remove();assert.doesNotMatch(markup(),/Final JSON preview|Model validation failed/);
+      const local=area('inbounds').props.value;failSave=true;await click('Save Draft');
+      assert.equal(area('inbounds').props.value,local);assert.deepEqual(parse(stringify(stored.document.inbounds)),parse(baseline.inbounds));assert.match(markup(),/INTERNAL_ERROR/);assert.match(markup(),/req-failure/);failSave=false;
+      await click('Save Draft');assert.deepEqual(stored.document.inbounds,parse(local));assert.deepEqual(Object.keys(parse(calls.filter(([,o])=>o.method==='PATCH').at(-1)[1].body)),['inbounds']);
+      const remaining=async()=>{await click('Delete inbound');await select('Local inbound delete target','hy');await click('Review inbound deletion');};
+      for(const g of ['inbounds','outbounds']){await remaining();await edit(g,area(g).props.value);assert.equal(deletion().length,0);}
+      await remaining();for(const g of ['core','raw_patch'])await edit(g,area(g).props.value);assert.equal(deletion().length,1);await click('Cancel inbound deletion');
+      for(const label of ['Save Draft','Reload saved Draft','Validate saved Draft','Compile saved Draft']){await remaining();await click(label);assert.equal(deletion().length,0);}
+      deferCompile=true;await remaining();await act(async()=>{button('Compile saved Draft').props.onClick();});assert.equal(deletion().length,0);assert.equal(button('Delete inbound').props.disabled,true);await act(async()=>finishCompile());deferCompile=false;
+      await click('Load revision history');await basicChange('Historical revision','original-history');await click('Restore selected Document');await remaining();await click('Confirm restore');assert.equal(deletion().length,0);
+      await remaining();nodes.push({...nodes[0],id:'second-node'});await act(async()=>navigate('/nodes/second-node/xray'));assert.equal(deletion().length,0);
+      await act(async()=>navigate(`/nodes/${encodeURIComponent(nodeId)}/xray`));await remaining();await act(async()=>swapClient(Object.create(restApiClient)));assert.equal(deletion().length,0);
+      assert.equal(stringify(runtime),runtimeBefore);
+      console.log('Inbound deletion Page: PASS (HTTP simulated, '+originals.length+' reciprocal Submit/no-op entries, two generation guards, original Save/failure/text/Node/API/pending/reload/restore)');
+    } else if (process.env.XUI_OUTBOUND_COMBINATION_ONLY === '1') {
       const combination=()=>dlg('Edit outbound basic fields');
       const open=existing('Existing local basic outbound','Edit outbound basic fields','ou','outbounds');
       const changeCombination=async(label,value)=>act(async()=>combination()[0].find(e=>['select','input'].includes(e.type)&&e.props['aria-label']===label).props.onChange({target:{value}}));

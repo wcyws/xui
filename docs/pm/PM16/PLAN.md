@@ -1,6 +1,10 @@
 # PM16 当前 Web 接入计划
 
-## 当前普通 VLESS 整份配置复用：integrating PM15 #2121
+## 已交两 P0 入站显式本地单删与独立 Binding #2124
+
+[唯一合同及 PM 独立验收](workers/inbound-delete-form.md#pm-独立验收与产品边界)闭合当前两 P0 明确 local 单删、已读关联责任展示、原 Clients 明确单 ID 处理、原 Save/同 DB-key 新 Controller-browser 实际控件回读及完整 Compile。PM 用原派前不同完整封存首次正常生产亲验通过、预期零修订；产品与必要 current/catalog 同 PR，精确 review/merge、唯一 Worker 验收归档及必要原件映射沿 #2124/原消息箱收口。普通 JSON/完整 assign 的原能力保留；配置和 Binding 仍分开保存，最后 [] 保行、Enabled 悬空失败/disabled 残留保持，运行经原显式 Push。本段结束于该紧密能力，不追加 C12-F03/Relay/Profile/partial 或旧迁移网络；后继仍归原 owner。
+
+## 已交普通 VLESS 整份配置复用：integrating PM15 #2121
 
 [唯一完整合同](../PM15/workers/vless-node-reuse.md)沿正常 Templates/Nodes 复用含普通 RAW/XHTTP/WS/gRPC matching 的完整 saved Document：node模板 CRUD/current、原未配置实例化/最终确认全 Binding 空整份替换、新 NodeClone。原三事务/严格 wire/四组/ID-tag/内部 default-dependency-common-download 引用保持，仅明确 Core.APIAddress 覆写；Clone 只复制源 A quota-mode、不带 fixed/recent 计划，替换保目标 A。普通远端 id/level 与入口 GlobalClient/Binding 分开，不扩内部 Relay。
 
