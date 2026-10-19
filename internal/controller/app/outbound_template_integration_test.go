@@ -248,50 +248,72 @@ func TestOutboundTemplateDefinitionFailuresAndInvalidSnapshot(t *testing.T) {
 	}
 }
 
-func TestOutboundTemplateLegacyInactiveDownloadAndVLESSGate(t *testing.T) {
+func TestOutboundTemplateInactiveDownloadAndOrdinaryVLESS(t *testing.T) {
 	_, db, controller, ids := inboundCopyFixture(t)
 	router := httpapi.BuildRouter(controller.Services)
 	source := draftCompileDocument()
-	id, level := "inactive-auth", uint32(0)
-	source.Outbounds[0].VLESS = outbound.VLESSConfig{ID: &id, Level: &level, DownloadSettings: &outbound.XHTTPDownloadSettings{Address: "saved-download", Sockopt: &advanced.SockoptConfig{DialerProxy: "unmapped-original"}}}
+	id, level := "remote-auth", uint32(0)
+	source.Outbounds[0].VLESS = outbound.VLESSConfig{ID: &id, Level: &level, DownloadSettings: &outbound.XHTTPDownloadSettings{Address: "saved-download", Sockopt: &advanced.SockoptConfig{DialerProxy: "source-tag"}}}
 	original := patchDraftThroughRouter(t, router, ids[0], source)
-	patchDraftThroughRouter(t, router, ids[1], draftCompileDocument())
-	v := bindingRequest[templates.TemplateView](t, router, "POST", "/api/v1/templates", templateInput(ids[0], source.Outbounds[0].ID, "legacy-download"))
-	copied := bindingRequest[templates.InstantiateResult](t, router, "POST", "/api/v1/templates/"+v.ID+"/instantiate", instantiateInput(ids[1], "legacy-copy", "", ""))
+	target := draftCompileDocument()
+	target.Outbounds[0].VLESS.DownloadSettings = &outbound.XHTTPDownloadSettings{Sockopt: &advanced.SockoptConfig{DialerProxy: "dangling-download"}}
+	before := patchDraftThroughRouter(t, router, ids[1], target)
+	v := bindingRequest[templates.TemplateView](t, router, "POST", "/api/v1/templates", templateInput(ids[0], source.Outbounds[0].ID, "inactive-download"))
+	if v.References.DownloadDialerProxyRequired == nil || !*v.References.DownloadDialerProxyRequired {
+		t.Fatal("inactive download reference not required")
+	}
+	for _, body := range []string{instantiateInput(ids[1], "copy", "", ""), strings.TrimSuffix(instantiateInput(ids[1], "dangling-download", "", ""), "}") + fmt.Sprintf(`,"download_dialer_proxy_outbound_id":%q}`, target.Outbounds[0].ID)} {
+		rec := httptest.NewRecorder()
+		router.ServeHTTP(rec, httptest.NewRequest("POST", "/api/v1/templates/"+v.ID+"/instantiate", strings.NewReader(body)))
+		after := bindingRequest[drafts.DraftView](t, router, "GET", "/api/v1/nodes/"+ids[1]+"/draft", "")
+		if (rec.Code != 400 && rec.Code != 409) || !reflect.DeepEqual(before, after.Draft) {
+			t.Fatal("missing mapping or dangling tag was accepted", rec.Code)
+		}
+	}
+	input := templates.InstantiateInput{TargetNodeID: ids[1], Tag: "mapped", DownloadDialerProxyOutboundID: target.Outbounds[0].ID}
+	copied, err := controller.Services.TemplateService.InstantiateTemplate(context.Background(), v.ID, input)
+	if err != nil {
+		t.Fatal(err)
+	}
 	want := original.Document.Outbounds[0]
 	want.ID = copied.OutboundID
-	want.Tag = "legacy-copy"
+	want.Tag = input.Tag
+	want.VLESS.DownloadSettings.Sockopt.DialerProxy = target.Outbounds[0].Tag
 	if !reflect.DeepEqual(copied.Draft.Document.Outbounds[1], want) {
-		t.Fatal("old four-parameter caller lost inactive download")
+		t.Fatal("complete inactive download mapping differs")
 	}
 	source.Outbounds[0].Protocol = ir.ProtocolVLESS
 	source.Outbounds[0].VLESS.Transport = transport.Config{Kind: transport.KindRaw, Raw: &transport.RawSettings{}}
 	source.Outbounds[0].VLESS.Security = security.SecurityConfig{Kind: security.KindNone}
 	patchDraftThroughRouter(t, router, ids[0], source)
+	ordinary := bindingRequest[templates.TemplateView](t, router, "POST", "/api/v1/templates", templateInput(ids[0], source.Outbounds[0].ID, "ordinary"))
+	if ordinary.Protocol != ir.ProtocolVLESS {
+		t.Fatal("ordinary VLESS not opened")
+	}
+	// Same-node target is valid and maps the saved download reference explicitly.
+	same, err := controller.Services.TemplateService.InstantiateTemplate(context.Background(), ordinary.ID, templates.InstantiateInput{TargetNodeID: ids[0], Tag: "same-node", DownloadDialerProxyOutboundID: source.Outbounds[0].ID})
+	if err != nil || same.Draft.NodeID != ids[0] {
+		t.Fatal("ordinary same-node instance rejected", err)
+	}
+	source.Outbounds[0].VLESS.ServiceUUID = "internal"
+	patchDraftThroughRouter(t, router, ids[0], source)
 	rec := httptest.NewRecorder()
-	router.ServeHTTP(rec, httptest.NewRequest("POST", "/api/v1/templates", strings.NewReader(templateInput(ids[0], source.Outbounds[0].ID, "excluded"))))
+	router.ServeHTTP(rec, httptest.NewRequest("POST", "/api/v1/templates", strings.NewReader(templateInput(ids[0], source.Outbounds[0].ID, "internal"))))
 	if rec.Code != 400 {
-		t.Fatal("ordinary VLESS template source gate opened", rec.Body.String())
+		t.Fatal("internal VLESS opened")
 	}
 	var payload []byte
-	db.QueryRow(`SELECT payload FROM templates WHERE id=?`, v.ID).Scan(&payload)
-	var snapshot templates.OutboundSnapshot
-	json.Unmarshal(payload, &snapshot)
-	snapshot.Outbound.Protocol = ir.ProtocolVLESS
-	payload, _ = json.Marshal(snapshot)
-	if _, err := db.Exec(`UPDATE templates SET payload=? WHERE id=?`, payload, v.ID); err != nil {
+	db.QueryRow(`SELECT payload FROM templates WHERE id=?`, ordinary.ID).Scan(&payload)
+	var snap templates.OutboundSnapshot
+	json.Unmarshal(payload, &snap)
+	snap.Outbound.VLESS.ServiceUUID = "internal"
+	payload, _ = json.Marshal(snap)
+	if _, err := db.Exec(`UPDATE templates SET payload=? WHERE id=?`, payload, ordinary.ID); err != nil {
 		t.Fatal(err)
 	}
-	for _, path := range []string{"/api/v1/templates/" + v.ID, "/api/v1/templates/" + v.ID + "/instantiate"} {
-		method, body := "GET", ""
-		if strings.HasSuffix(path, "instantiate") {
-			method = "POST"
-			body = instantiateInput(ids[1], "excluded", "", "")
-		}
-		rec = httptest.NewRecorder()
-		router.ServeHTTP(rec, httptest.NewRequest(method, path, strings.NewReader(body)))
-		if rec.Code != 500 {
-			t.Fatal("snapshot VLESS gate opened")
-		}
+	rec = httptest.NewRecorder()
+	router.ServeHTTP(rec, httptest.NewRequest("GET", "/api/v1/templates/"+ordinary.ID, nil))
+	if rec.Code != 500 {
+		t.Fatal("invalid persisted snapshot opened")
 	}
 }

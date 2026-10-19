@@ -1,5 +1,11 @@
 # PM16 — Web Application & Operations UI
 
+## 当前 Templates 普通 VLESS 单出站：integrating PM15 #2119
+
+[完整合同](../PM15/workers/vless-outbound-templates.md)沿原 Templates/ApiClient/TemplateService，保存普通 RAW/XHTTP/WS/gRPC matching 完整current snapshot/CRUD及三独立目标引用单Tx实例化。普通reader/pure shape一致、未完成id/level保presence；原六、inbound/node arm及shared nodeProtocols/NodeClone六gate保持。仅outbound safe references新增required download bool，instantiate原四required仅加optional下载ID，原精确成功template_id/template_version/outbound_id/draft不变。
+
+PM15独占唯一Worker、集成/返修/独立生产亲验/review-merge及current/catalog，永久PM16 owner不变；本次实现和PM首次不同预封输入/新DB-key正常生产亲验已通过，30封存文件/source/seal零修订。已核四模板/四实例及stale/current两个独立实例、source Save不追随/显式Update current/旧实例与Delete保全、原target控件独立Save/同DB-key新PID-profile实际回读/10次full12/显式IDroute、下载directHTTP拒绝/真实UI旧inactive dangling冲突/target写后rollback和全46schema/22表49行7BLOB及非零A-B保全；精确材料与状态只取该任务，旧模板/Clone/Copy证明不重跑。
+
 ## 已亲验 #2115：普通 VLESS 同节点显式单删
 
 唯一 integrating `PM16-2115` 直属稳定 `SUPERVISOR`，有效 assignment 冻结 [#2115](https://github.com/wcyws/xui/issues/2115)、领域 [#5](https://github.com/wcyws/xui/issues/5)、[派前周期](https://github.com/wcyws/xui/issues/1403#issuecomment-6250277823)。唯一 [合同 v1](workers/outbound-vless-delete-form.md)给原 Delete 接成熟 reader 接受的普通 RAW/XHTTP/WS/gRPC matching 来源；内部/双源/非string service_uuid与坏matching排除，原六/全部存活 typed ID-tag含下载dialer引用/独立最终确认/单index/lossless/原Save和完整Compile保持。旧allVLESS排除是历史已交边界，本题采用指派调查后的普通来源边界。

@@ -10,7 +10,11 @@ const vite = await createServer({
 
 try {
   const { restApiClient } = await vite.ssrLoadModule('/src/api/restApiClient.ts?contract-test');
-  if (process.env.XUI_CROSS_NODE_VLESS_COPY_ONLY === '1') {
+  if (process.env.XUI_VLESS_TEMPLATES_ONLY === '1') {
+    const { testTemplatesREST } = await vite.ssrLoadModule('/src/api/templates.test.ts');
+    await testTemplatesREST(assert);
+    console.log('VLESS templates REST: PASS');
+  } else if (process.env.XUI_CROSS_NODE_VLESS_COPY_ONLY === '1') {
     const { parse, stringify } = await import('lossless-json');
     const draft = parse('{"node_id":"target /?","draft_version":3,"created_at":"2026-10-18T00:00:00Z","updated_at":"2026-10-18T00:00:00Z","last_applied_revision":"","document":{"schema_version":"xui-draft/v1","inbounds":[],"outbounds":[],"core":{"core_type":"xray","target_version":"explicit","api_address":"127.0.0.1:19085"},"raw_patch":{"present":true,"value":{"integer":9007199254740993123,"nil":null}}}}');
     const calls = [];

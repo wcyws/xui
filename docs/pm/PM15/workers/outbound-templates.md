@@ -1,5 +1,7 @@
 # 六类保存出站模板 CRUD、版本快照与显式实例化 #1988
 
+当前普通 VLESS 单outbound模板由[#2119](vless-outbound-templates.md)接续；本文六资格、两引用和原证明均是#1988历史版本，不重写其验收。新current/三独立引用映射/完整生产证明只取新任务；sharednode/整份模板/NodeClone仍原六outbound gate。
+
 ## 唯一能力、责任与取版
 
 唯一 integrating `PM15-1988` 直属稳定 `SUPERVISOR`；唯一 Issue [#1988](https://github.com/wcyws/xui/issues/1988)、tracking [#1403](https://github.com/wcyws/xui/issues/1403)、产品分支 `codex/pm15-outbound-templates-1988`。PM assigned `/work/xui/.worktrees/pm15-outbound-templates-1988`，初始 `48b69413875d407cab80ddd8285bf3e3bc33a18c`。完整原派单/精确路径/镜像差异/旧候选保全在 `/work/xui/.local/supervisor-outbound-templates-20261009/{assignment.md,path-audit.json,catalog-mirror-comparison.json,legacy-stack/preservation.json}`。本文件是唯一完整冻结，current 只说明能力与入口。

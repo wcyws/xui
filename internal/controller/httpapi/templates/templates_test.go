@@ -215,3 +215,27 @@ func TestInboundAndLegacyStrictArms(t *testing.T) {
 		})
 	}
 }
+
+func TestOutboundDownloadOptionalWire(t *testing.T) {
+	base := `{"target_node_id":" target ","tag":" tag ","dependency_outbound_id":"","dialer_proxy_outbound_id":""`
+	for _, tc := range []struct{ suffix, code string }{{`}`, ""}, {`,"download_dialer_proxy_outbound_id":" download "}`, ""}, {`,"download_dialer_proxy_outbound_id":null}`, "INVALID_ARGUMENT"}, {`,"download_dialer_proxy_outbound_id":7}`, "API_BAD_JSON"}, {`,"unknown":null,"download_dialer_proxy_outbound_id":7}`, "INVALID_ARGUMENT"}} {
+		s := &stub{}
+		r := httptest.NewRequest("POST", "/", strings.NewReader(base+tc.suffix))
+		r.SetPathValue("id", "template")
+		w := httptest.NewRecorder()
+		NewHandler(s).ServeHTTP(w, r)
+		if tc.code == "" {
+			if w.Code != 200 || s.calls != 1 || (strings.Contains(tc.suffix, "download ") && s.input.DownloadDialerProxyOutboundID != " download ") {
+				t.Fatal("optional literal lost", w.Code)
+			}
+		} else if w.Code != 400 || s.calls != 0 || !strings.Contains(w.Body.String(), tc.code) {
+			t.Fatal("bad optional reached service", w.Code, w.Body.String())
+		}
+	}
+	for _, body := range []string{`{"type":"node","target_node_id":"n","api_address":"a","download_dialer_proxy_outbound_id":null}`, `{"type":"inbound","target_node_id":"n","tag":"t","port":1,"default_outbound_id":"","dialer_proxy_outbound_id":"","download_dialer_proxy_outbound_id":null}`} {
+		var p instantiateRequest
+		if err := json.Unmarshal([]byte(body), &p); err != nil || !p.Invalid {
+			t.Fatal("download mixed into nonoutbound arm", err)
+		}
+	}
+}

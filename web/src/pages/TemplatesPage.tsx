@@ -12,6 +12,8 @@ import type {
   TemplateInstantiateResult,
   TemplateInput,
 } from "../api/types";
+import { readVLESSUpstreamObjects } from "../features/xray/outboundVLESSUpstreamFields";
+import type { ProxyOutbound } from "../features/xray/outboundProxyFields";
 import { ErrorBlock, PageHeader, Spinner } from "../components";
 
 const protocols = [
@@ -49,6 +51,7 @@ export function TemplatesWorkspace({ client }: { client: ApiClient }) {
   const [tag, setTag] = useState("");
   const [dependency, setDependency] = useState("");
   const [dialer, setDialer] = useState("");
+  const [downloadDialer, setDownloadDialer] = useState("");
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [pending, setPending] = useState("");
   const [error, setError] = useState<ApiError | null>(null);
@@ -81,6 +84,7 @@ export function TemplatesWorkspace({ client }: { client: ApiClient }) {
     setDefaultId("");
     setDependency("");
     setDialer("");
+    setDownloadDialer("");
     setPending("Reading saved nodes and templates");
     const [nodeResult, templateResult] = await Promise.all([
       client.listNodes(),
@@ -109,6 +113,7 @@ export function TemplatesWorkspace({ client }: { client: ApiClient }) {
     setDefaultId("");
     setDependency("");
     setDialer("");
+    setDownloadDialer("");
     if (!id) return;
     setPending("Reading saved source Draft");
     const result = await client.getDraft(id);
@@ -125,6 +130,7 @@ export function TemplatesWorkspace({ client }: { client: ApiClient }) {
     setDefaultId("");
     setDependency("");
     setDialer("");
+    setDownloadDialer("");
     if (!id) return;
     setPending("Reading saved target Draft");
     const result = await client.getDraft(id);
@@ -141,6 +147,7 @@ export function TemplatesWorkspace({ client }: { client: ApiClient }) {
     setDefaultId("");
     setDependency("");
     setDialer("");
+    setDownloadDialer("");
     if (!id) return;
     setPending("Reading current template");
     const result = await client.getTemplate(id);
@@ -191,6 +198,7 @@ export function TemplatesWorkspace({ client }: { client: ApiClient }) {
       setDefaultId("");
       setDependency("");
       setDialer("");
+      setDownloadDialer("");
       setTemplates((rows) =>
         [
           ...rows.filter((row) => row.id !== result.value.id),
@@ -244,6 +252,7 @@ export function TemplatesWorkspace({ client }: { client: ApiClient }) {
             tag,
             dependency_outbound_id: dependency,
             dialer_proxy_outbound_id: dialer,
+            download_dialer_proxy_outbound_id: downloadDialer,
           },
     );
     if (!current(token)) return;
@@ -258,7 +267,7 @@ export function TemplatesWorkspace({ client }: { client: ApiClient }) {
     <>
       <PageHeader
         title="Templates"
-        subtitle="Independent complete saved node configurations, VLESS/Hysteria2 inbound configurations and Freedom, Blackhole, SOCKS5, HTTP, Hysteria2 and WireGuard outbounds."
+        subtitle="Independent complete saved node configurations, VLESS/Hysteria2 inbound configurations and Freedom, Blackhole, SOCKS5, HTTP, Hysteria2, WireGuard and ordinary VLESS outbounds."
       />
       <section
         className="panel templates-workspace"
@@ -394,6 +403,7 @@ export function TemplatesWorkspace({ client }: { client: ApiClient }) {
               setAPIAddress("");
               setDependency("");
               setDialer("");
+              setDownloadDialer("");
               setDefaultId("");
               setPort("");
               setTag("");
@@ -432,6 +442,7 @@ export function TemplatesWorkspace({ client }: { client: ApiClient }) {
               setDefaultId("");
               setDependency("");
               setDialer("");
+              setDownloadDialer("");
             }}
           >
             <option value="">Select a saved {type}</option>
@@ -439,12 +450,12 @@ export function TemplatesWorkspace({ client }: { client: ApiClient }) {
               ? source?.draft.document.inbounds
               : source?.draft.document.outbounds
             )
-              ?.filter((row) =>
-                (type === "inbound"
-                  ? ["vless", "hysteria2"]
-                  : protocols
-                ).includes(row.protocol),
-              )
+              ?.filter((row) => {
+                if (type === "inbound") return ["vless", "hysteria2"].includes(row.protocol);
+                if (protocols.includes(row.protocol)) return true;
+                try { readVLESSUpstreamObjects(row as unknown as ProxyOutbound); return true; }
+                catch { return false; }
+              })
               .map((row, index) => (
                 <option key={index} value={row.id}>
                   {row.id} · {row.tag} · {row.protocol}
@@ -607,6 +618,26 @@ export function TemplatesWorkspace({ client }: { client: ApiClient }) {
         ) : (
           (view?.type ?? type) !== "node" ? <p>Dialer proxy: absent in the template; kept empty.</p> : null
         )}
+        {view?.type === "outbound" && view.references.download_dialer_proxy_required ? (
+          <label>
+            Target download dialer proxy outbound
+            <select
+              aria-label="Template target download dialer"
+              value={downloadDialer}
+              onChange={(event) => {
+                invalidate();
+                setDownloadDialer(event.target.value);
+              }}
+            >
+              <option value="">Select a target ID independently</option>
+              {target?.draft.document.outbounds.map((row, index) => (
+                <option key={index} value={row.id}>
+                  {row.id} · {row.tag}
+                </option>
+              ))}
+            </select>
+          </label>
+        ) : view?.type === "outbound" ? <p>Download dialer proxy: absent in the template; kept empty.</p> : null}
         <p className="muted">
           Instantiation saves one independent configuration centrally. It does
           not Push. Canonical sorting may change the implicit default outbound;
@@ -634,7 +665,8 @@ export function TemplatesWorkspace({ client }: { client: ApiClient }) {
                 !Number.isInteger(Number(port)) ||
                 Number(port) < 1 ||
                 Number(port) > 65535)) ||
-            (view.type !== "node" && view.references.dialer_proxy_required && !dialer)
+            (view.type !== "node" && view.references.dialer_proxy_required && !dialer) ||
+            (view.type === "outbound" && view.references.download_dialer_proxy_required && !downloadDialer)
           }
           onClick={() => {
             if (view?.type === "node" && nodeAction === "replace") {
@@ -658,6 +690,7 @@ export function TemplatesWorkspace({ client }: { client: ApiClient }) {
             setAPIAddress("");
             setDependency("");
             setDialer("");
+            setDownloadDialer("");
           }}
         >
           Cancel pending template action

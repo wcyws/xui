@@ -12,6 +12,8 @@ import (
 	"github.com/wcyws/xui/internal/controller/clients"
 	"github.com/wcyws/xui/internal/controller/drafts"
 	"github.com/wcyws/xui/internal/xraymodel/ir"
+	"github.com/wcyws/xui/internal/xraymodel/security"
+	"github.com/wcyws/xui/internal/xraymodel/transport"
 	"strconv"
 	"strings"
 )
@@ -50,12 +52,41 @@ func supported(p ir.ProtocolKind) bool {
 	}
 	return false
 }
+
+// Single-outbound templates use the ordinary saved shape; nodeProtocols keeps supported's six protocols.
+func supportedSnapshot(c drafts.OutboundConfig) bool {
+	if supported(c.Protocol) {
+		return true
+	}
+	if c.Protocol != ir.ProtocolVLESS || c.VLESS.ServiceUUID != "" {
+		return false
+	}
+	v := c.VLESS
+	matching := false
+	switch v.Transport.Kind {
+	case transport.KindRaw:
+		matching = v.Transport.Raw != nil
+	case transport.KindXHTTP:
+		matching = v.Transport.XHTTP != nil
+	case transport.KindWS:
+		matching = v.Transport.WS != nil
+	case transport.KindGRPC:
+		matching = v.Transport.GRPC != nil
+	}
+	return matching && (v.Security.Kind == security.KindNone || (v.Security.Kind == security.KindTLS && v.Security.TLS != nil) || (v.Security.Kind == security.KindReality && v.Security.Reality != nil))
+}
+func downloadDialer(c drafts.OutboundConfig) string {
+	if c.VLESS.DownloadSettings != nil && c.VLESS.DownloadSettings.Sockopt != nil {
+		return c.VLESS.DownloadSettings.Sockopt.DialerProxy
+	}
+	return ""
+}
 func readSnapshot(v Template) (OutboundSnapshot, error) {
 	var snapshot OutboundSnapshot
 	if err := json.Unmarshal(v.Payload, &snapshot); err != nil {
 		return OutboundSnapshot{}, snapshotError(err)
 	}
-	if snapshot.SchemaVersion != OutboundTemplateSchema || snapshot.Type != "outbound" || snapshot.Version < 1 || !supported(snapshot.Outbound.Protocol) {
+	if snapshot.SchemaVersion != OutboundTemplateSchema || snapshot.Type != "outbound" || snapshot.Version < 1 || !supportedSnapshot(snapshot.Outbound) {
 		return OutboundSnapshot{}, snapshotError(errors.New("unsupported template snapshot"))
 	}
 	return snapshot, nil
@@ -77,7 +108,7 @@ func snapshotFrom(draft drafts.Draft, id string, version int64) ([]byte, error) 
 	if err != nil {
 		return nil, err
 	}
-	if !supported(original.Protocol) {
+	if !supportedSnapshot(original) {
 		return nil, derrors.New(derrors.CodeInvalid, "saved outbound protocol cannot be used as a template")
 	}
 	// The original saved typed decoder is the source of truth. JSON owns this
@@ -238,6 +269,19 @@ func templateView(v Template) (TemplateView, error) {
 	add("send_through", c.SendThrough)
 	add("Sockopt interface", c.Sockopt.Interface)
 	switch c.Protocol {
+	case ir.ProtocolVLESS:
+		add("Upstream address", c.VLESS.Address)
+		add("Upstream port", strconv.Itoa(c.VLESS.Port))
+		if tls := c.VLESS.Security.TLS; tls != nil {
+			add("TLS serverName", tls.ServerName)
+			for i, cert := range tls.Certificates {
+				add(fmt.Sprintf("Certificate %d certificateFile", i+1), cert.CertificateFile)
+				add(fmt.Sprintf("Certificate %d keyFile", i+1), cert.KeyFile)
+			}
+		}
+		if r := c.VLESS.Security.Reality; r != nil {
+			add("Reality serverName", r.ServerName)
+		}
 	case ir.ProtocolSocks:
 		add("Upstream address", c.Socks.Address)
 		add("Upstream port", strconv.Itoa(c.Socks.Port))
@@ -263,5 +307,22 @@ func templateView(v Template) (TemplateView, error) {
 			add(fmt.Sprintf("WireGuard endpoint %d", i+1), peer.Endpoint)
 		}
 	}
-	return TemplateView{v.ID, v.Name, snapshot.Type, snapshot.SchemaVersion, snapshot.Version, c.Protocol, TemplateViewSource{NodeID: snapshot.Source.NodeID, OutboundID: &snapshot.Source.OutboundID, DraftVersion: snapshot.Source.DraftVersion, SavedAt: snapshot.Source.SavedAt}, v.CreatedAt, v.UpdatedAt, TemplateReferences{boolPointer(c.DependencyOutboundID != ""), c.Sockopt.DialerProxy != ""}, environment, nil}, nil
+	if d := c.VLESS.DownloadSettings; d != nil {
+		add("Download address", d.Address)
+		add("Download port", strconv.Itoa(d.Port))
+		if d.Sockopt != nil {
+			add("Download Sockopt interface", d.Sockopt.Interface)
+		}
+		if tls := d.Security.TLS; tls != nil {
+			add("Download TLS serverName", tls.ServerName)
+			for i, cert := range tls.Certificates {
+				add(fmt.Sprintf("Download Certificate %d certificateFile", i+1), cert.CertificateFile)
+				add(fmt.Sprintf("Download Certificate %d keyFile", i+1), cert.KeyFile)
+			}
+		}
+		if r := d.Security.Reality; r != nil {
+			add("Download Reality serverName", r.ServerName)
+		}
+	}
+	return TemplateView{v.ID, v.Name, snapshot.Type, snapshot.SchemaVersion, snapshot.Version, c.Protocol, TemplateViewSource{NodeID: snapshot.Source.NodeID, OutboundID: &snapshot.Source.OutboundID, DraftVersion: snapshot.Source.DraftVersion, SavedAt: snapshot.Source.SavedAt}, v.CreatedAt, v.UpdatedAt, TemplateReferences{DependencyRequired: boolPointer(c.DependencyOutboundID != ""), DialerProxyRequired: c.Sockopt.DialerProxy != "", DownloadDialerProxyRequired: boolPointer(downloadDialer(c) != "")}, environment, nil}, nil
 }

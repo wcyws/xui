@@ -1,5 +1,7 @@
 # 普通 VLESS 保存源跨节点完整 Copy — #2117
 
+本文 #2117 已交 Copy 与原 seal/失败/亲验保原版本；该时点单出站模板六 gate/旧四覆写 caller 是历史事实。当前普通单出站模板完整 CRUD/current/三引用实例化由 [#2119](vless-outbound-templates.md) 接续；共享 supported/nodeProtocols、整份 node 模板/NodeClone 仍六 gate，Copy/pure 本题不改。
+
 [PM15 current](../README.md) · [产品 Issue #2117](https://github.com/wcyws/xui/issues/2117) · [#1965 历史六类合同](cross-node-outbound-copy.md)
 
 ## 本任与完整冻结合同 v1（2026-10-18）
