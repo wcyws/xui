@@ -6,6 +6,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"log/slog"
 	"strings"
 	"time"
 
@@ -93,7 +94,7 @@ func RunAgent(ctx context.Context, cfg AgentConfig) error {
 	owner.certificateInstaller = cert.NewCertificateInstaller(meta)
 	certificateService := cert.NewService(runtimeCtx, cfg.StateDBPath, nodeID, owner.certificateInstaller, owner)
 	if err := certificateService.RecoverInterrupted(ctx); err != nil {
-		return fmt.Errorf("recover certificate results: %w", err)
+		slog.Warn("NODE_CERTIFICATE_UNAVAILABLE", "phase", "recover")
 	}
 	if err := ipccertificates.Register(registry, certificateService); err != nil {
 		return fmt.Errorf("register certificate commands: %w", err)

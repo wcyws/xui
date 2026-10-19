@@ -24,12 +24,15 @@ type Service struct {
 	root, nodeID  string
 	metaInstaller *CertificateInstaller
 	owner         CertificateCommitter
-	acme          *ACMEClient
-	ctx           context.Context
-	mu            sync.Mutex
-	busy          map[string]bool
-	wg            sync.WaitGroup
-	closing       bool
+	acme          interface {
+		Generate(context.Context, Policy, string, string, bool) (Candidate, error)
+	}
+	recoveryErr error
+	ctx         context.Context
+	mu          sync.Mutex
+	busy        map[string]bool
+	wg          sync.WaitGroup
+	closing     bool
 }
 
 func NewService(ctx context.Context, stateDBPath, nodeID string, installer *CertificateInstaller, owner CertificateCommitter) *Service {
@@ -42,6 +45,9 @@ func (s *Service) ApplyCertificatePolicy(ctx context.Context, p Policy) (PolicyR
 	var out PolicyReceipt
 	if err := ctx.Err(); err != nil {
 		return out, err
+	}
+	if s.recoveryErr != nil {
+		return out, s.recoveryErr
 	}
 	if s.closing {
 		return out, context.Canceled
@@ -91,6 +97,11 @@ func (s *Service) RenewCertificates(ctx context.Context, now time.Time, id strin
 }
 func (s *Service) execute(ctx context.Context, now time.Time, id, operation, trigger string, force bool) (OperationResult, error) {
 	s.mu.Lock()
+	if s.recoveryErr != nil {
+		err := s.recoveryErr
+		s.mu.Unlock()
+		return OperationResult{}, err
+	}
 	if s.closing || s.ctx.Err() != nil {
 		s.mu.Unlock()
 		return OperationResult{}, context.Canceled
@@ -121,9 +132,7 @@ func (s *Service) execute(ctx context.Context, now time.Time, id, operation, tri
 		cancel()
 	}
 	result := OperationResult{ProfileID: id, NodeID: s.nodeID, PolicyReceivedAt: saved.ReceivedAt, Operation: operation, Trigger: trigger, StartedAt: time.Now().UTC(), Outcome: "running"}
-	if err := s.saveResult(dir, result); err != nil {
-		return result, err
-	}
+	attempted := false
 	finish := func(phase string, cause error) (OperationResult, error) {
 		ended := time.Now().UTC()
 		result.EndedAt = &ended
@@ -135,7 +144,16 @@ func (s *Service) execute(ctx context.Context, now time.Time, id, operation, tri
 				result.Outcome = "unknown"
 			}
 		}
-		return result, errors.Join(cause, s.saveResult(dir, result))
+		return result, errors.Join(cause, s.updateOperationState(dir, func(state *operationState) {
+			if attempted {
+				state.Current = nil
+			}
+			if attempted && result.Outcome != "skipped" {
+				state.LastAttempt = &result
+			} else {
+				state.LastCheck = &result
+			}
+		}))
 	}
 	if operation == "renew" && !force {
 		next, reason, err := RenewalDue(dir, saved.Policy, now)
@@ -147,6 +165,10 @@ func (s *Service) execute(ctx context.Context, now time.Time, id, operation, tri
 			result.SkipReason = reason
 			return finish("", nil)
 		}
+	}
+	attempted = true
+	if err := s.updateOperationState(dir, func(state *operationState) { state.Current = &result }); err != nil {
+		return result, err
 	}
 	candidate, err := s.acme.Generate(jobCtx, saved.Policy, dir, operation, force)
 	result.ACMEExitCode = candidate.ExitCode
@@ -169,10 +191,22 @@ func (s *Service) execute(ctx context.Context, now time.Time, id, operation, tri
 	result.Outcome = "success"
 	return finish("", nil)
 }
-func (s *Service) saveResult(dir string, r OperationResult) error {
+
+type operationState struct {
+	LastAttempt *OperationResult `json:"last_attempt"`
+	Current     *OperationResult `json:"current"`
+	LastCheck   *OperationResult `json:"last_check"`
+}
+
+func (s *Service) updateOperationState(dir string, update func(*operationState)) error {
 	s.mu.Lock()
 	defer s.mu.Unlock()
-	return writePrivateJSON(filepath.Join(dir, "result.json"), r)
+	var state operationState
+	if err := readJSONFile(filepath.Join(dir, "result.json"), &state); err != nil && !errors.Is(err, os.ErrNotExist) {
+		return err
+	}
+	update(&state)
+	return writePrivateJSON(filepath.Join(dir, "result.json"), state)
 }
 
 // RenewalDue reads acme.sh's actual domain state, never PEM NotAfter or an
@@ -213,15 +247,17 @@ func RenewalDue(dir string, p Policy, now time.Time) (bool, string, error) {
 }
 
 type ProfileObservation struct {
-	ProfileID       string           `json:"profile_id"`
-	NodeID          string           `json:"node_id"`
-	Hostname        string           `json:"hostname"`
-	ProviderID      string           `json:"provider_id"`
-	CADirectory     string           `json:"ca_directory"`
-	CertificatePath string           `json:"certificate_path"`
-	PrivateKeyPath  string           `json:"private_key_path"`
-	ReceivedAt      time.Time        `json:"received_at"`
-	LastOperation   *OperationResult `json:"last_operation"`
+	ProfileID        string           `json:"profile_id"`
+	NodeID           string           `json:"node_id"`
+	Hostname         string           `json:"hostname"`
+	ProviderID       string           `json:"provider_id"`
+	CADirectory      string           `json:"ca_directory"`
+	CertificatePath  string           `json:"certificate_path"`
+	PrivateKeyPath   string           `json:"private_key_path"`
+	ReceivedAt       time.Time        `json:"received_at"`
+	LastOperation    *OperationResult `json:"last_operation"`
+	CurrentOperation *OperationResult `json:"current_operation"`
+	LastCheck        *OperationResult `json:"last_check"`
 }
 type AutonomyObservation struct {
 	NodeID     string               `json:"node_id"`
@@ -233,6 +269,9 @@ func (s *Service) CollectCertificateAutonomy(ctx context.Context) (AutonomyObser
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	out := AutonomyObservation{NodeID: s.nodeID, ObservedAt: time.Now().UTC(), Profiles: make([]ProfileObservation, 0)}
+	if s.recoveryErr != nil {
+		return out, s.recoveryErr
+	}
 	entries, err := os.ReadDir(s.root)
 	if errors.Is(err, os.ErrNotExist) {
 		return out, nil
@@ -256,9 +295,9 @@ func (s *Service) CollectCertificateAutonomy(ctx context.Context) (AutonomyObser
 			return out, errors.New("certificate policy target mismatch")
 		}
 		v := ProfileObservation{ProfileID: p.Policy.ProfileID, NodeID: p.Policy.NodeID, Hostname: p.Policy.Hostname, ProviderID: p.Policy.ProviderID, CADirectory: p.Policy.CADirectory, CertificatePath: p.Policy.CertificatePath, PrivateKeyPath: p.Policy.PrivateKeyPath, ReceivedAt: p.ReceivedAt}
-		var op OperationResult
-		if err := readJSONFile(filepath.Join(dir, "result.json"), &op); err == nil {
-			v.LastOperation = &op
+		var state operationState
+		if err := readJSONFile(filepath.Join(dir, "result.json"), &state); err == nil {
+			v.LastOperation, v.CurrentOperation, v.LastCheck = state.LastAttempt, state.Current, state.LastCheck
 		} else if !errors.Is(err, os.ErrNotExist) {
 			return out, err
 		}
@@ -267,18 +306,25 @@ func (s *Service) CollectCertificateAutonomy(ctx context.Context) (AutonomyObser
 	sort.Slice(out.Profiles, func(i, j int) bool { return out.Profiles[i].ProfileID < out.Profiles[j].ProfileID })
 	return out, nil
 }
-func (s *Service) RecoverInterrupted(ctx context.Context) error {
+func (s *Service) RecoverInterrupted(ctx context.Context) (err error) {
+	defer func() {
+		if err != nil {
+			s.mu.Lock()
+			s.recoveryErr = err
+			s.mu.Unlock()
+		}
+	}()
 	o, err := s.CollectCertificateAutonomy(ctx)
 	if err != nil {
 		return err
 	}
 	for _, p := range o.Profiles {
-		if p.LastOperation != nil && p.LastOperation.EndedAt == nil {
-			r := *p.LastOperation
+		if p.CurrentOperation != nil && p.CurrentOperation.EndedAt == nil {
+			r := *p.CurrentOperation
 			r.Outcome = "unknown"
 			r.FailureCode = "certificate.process_interrupted"
 			r.FailurePhase = "process_interrupted"
-			if err := s.saveResult(profileDirectory(s.root, p.ProfileID), r); err != nil {
+			if err := s.updateOperationState(profileDirectory(s.root, p.ProfileID), func(state *operationState) { state.Current = &r }); err != nil {
 				return err
 			}
 		}
