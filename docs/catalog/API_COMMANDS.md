@@ -70,12 +70,12 @@
 | GET | `/api/v1/tasks/{id}` | C02-F56 | C06-F10 | PM00 |
 | GET | `/api/v1/tasks/{id}/events` | C02-F57 | C02-F05 | PM00 |
 | GET | `/api/v1/dashboard/summary` | C02-F58 | C28-F01 | PM09 |
-| GET | `/api/v1/templates` | C02-F63 | C08-F10 | PM15；[原两类型完整合同](#保存配置模板原六类outbound-1988-新两p0inbound-1990)；[#1993 node合同与亲验](#整份保存-node-模板-1993) |
-| POST | `/api/v1/templates` | C02-F59 | C08-F01 | PM15；[原两类型完整合同](#保存配置模板原六类outbound-1988-新两p0inbound-1990)；[#1993 node合同与亲验](#整份保存-node-模板-1993) |
-| GET | `/api/v1/templates/{id}` | C02-F64 | C08-F11 | PM15；[原两类型完整合同](#保存配置模板原六类outbound-1988-新两p0inbound-1990)；[#1993 node合同与亲验](#整份保存-node-模板-1993) |
-| PATCH | `/api/v1/templates/{id}` | C02-F60 | C08-F02 | PM15；[原两类型完整合同](#保存配置模板原六类outbound-1988-新两p0inbound-1990)；[#1993 node合同与亲验](#整份保存-node-模板-1993) |
-| DELETE | `/api/v1/templates/{id}` | C02-F61 | C08-F03 | PM15；[原两类型完整合同](#保存配置模板原六类outbound-1988-新两p0inbound-1990)；[#1993 node合同与亲验](#整份保存-node-模板-1993) |
-| POST | `/api/v1/templates/{id}/instantiate` | C02-F62 | C08-F04 | PM15；[原两类型完整合同](#保存配置模板原六类outbound-1988-新两p0inbound-1990)；[#1993 node合同与亲验](#整份保存-node-模板-1993) ；[#1997显式整份替换](#已有配置目标显式整份node模板替换-1997) |
+| GET | `/api/v1/templates` | C02-F63 | C08-F10 | PM15；[#2119普通单出站current](../pm/PM15/workers/vless-outbound-templates.md)；[原两类型完整合同](#保存配置模板原六类outbound-1988-新两p0inbound-1990)；[#1993 node合同与亲验](#整份保存-node-模板-1993) |
+| POST | `/api/v1/templates` | C02-F59 | C08-F01 | PM15；[#2119普通单出站current](../pm/PM15/workers/vless-outbound-templates.md)；[原两类型完整合同](#保存配置模板原六类outbound-1988-新两p0inbound-1990)；[#1993 node合同与亲验](#整份保存-node-模板-1993) |
+| GET | `/api/v1/templates/{id}` | C02-F64 | C08-F11 | PM15；[#2119普通单出站current](../pm/PM15/workers/vless-outbound-templates.md)；[原两类型完整合同](#保存配置模板原六类outbound-1988-新两p0inbound-1990)；[#1993 node合同与亲验](#整份保存-node-模板-1993) |
+| PATCH | `/api/v1/templates/{id}` | C02-F60 | C08-F02 | PM15；[#2119普通单出站current](../pm/PM15/workers/vless-outbound-templates.md)；[原两类型完整合同](#保存配置模板原六类outbound-1988-新两p0inbound-1990)；[#1993 node合同与亲验](#整份保存-node-模板-1993) |
+| DELETE | `/api/v1/templates/{id}` | C02-F61 | C08-F03 | PM15；[#2119普通单出站current](../pm/PM15/workers/vless-outbound-templates.md)；[原两类型完整合同](#保存配置模板原六类outbound-1988-新两p0inbound-1990)；[#1993 node合同与亲验](#整份保存-node-模板-1993) |
+| POST | `/api/v1/templates/{id}/instantiate` | C02-F62 | C08-F04 | PM15；[#2119普通单出站current](../pm/PM15/workers/vless-outbound-templates.md)；[原两类型完整合同](#保存配置模板原六类outbound-1988-新两p0inbound-1990)；[#1993 node合同与亲验](#整份保存-node-模板-1993) ；[#1997显式整份替换](#已有配置目标显式整份node模板替换-1997) |
 | GET | `/api/v1/credentials` | C02-F71 | C04-F09 | PM02 |
 | POST | `/api/v1/credentials` | C02-F72 | C04-F01 | PM02 |
 | GET | `/api/v1/credentials/{id}` | C02-F73 | C04-F08 | PM02 |
@@ -369,7 +369,13 @@ data为`{node_id,scope,from,to,read_at,items,next_cursor}`；每点`{sample_id,r
 
 ## 保存配置模板原六类outbound #1988 新两P0inbound #1990
 
-原outbound完整合同见[唯一任务](../pm/PM15/workers/outbound-templates.md)，产品及PM独立新p2正常Controller/SQLite/embedded SPA亲验已通过，精确方法与可运行材料、原记录/15表比较见唯一任务，合并/Role/资源终态取#1988。六API使用正常Controller同DB/TemplateService；原outbound protocol仅 freedom/blackhole/socks/http/hysteria2/wireguard。新[#1990两P0inbound](../pm/PM15/workers/inbound-templates.md)实现及PM独立新p2正常Controller/SQLite/嵌入SPA、原Save/Clients、新进程-browser Compile与真实SQL失败已通过（48阶段完整15表/schema，精确结果取新任务），复用原五字段payload/六route/51计数，不新增迁移/版本表/第二真相。普通GET/List/Create/Update data为安全TemplateView：id/name/type/schema_version/version/protocol/source(node_id,outbound_id,draft_version,saved_at)/created_at/updated_at、两引用required bool和命名环境；无payload/完整outbound/用户名密码Auth/secretKey/PSK/pin/opaque dump。普通非敏感环境实际值保留，沿原Copy规则隐藏可能带认证的 `://` 或 `@?#` 字符串，原payload值不改变；路径/地址须由用户确认适用于目标，不探测/部署。原3006/create_templates SQL字节不变，schema_version=`xui-outbound-template/v1`/当前version/source version-time/完整typed配置放原payload，首版1，更新加1，无历史浏览/恢复/同步。
+当前普通 VLESS 单出站增量由 [#2119完整合同](../pm/PM15/workers/vless-outbound-templates.md)接续，实现/PM独立生产亲验尚待。outbound原六加typed service_uuid为空、RAW/XHTTP/WS/gRPC matching对象（{}有效）、none或TLS/Reality matching对象；id missing/null/empty、level nil/0保原typed presence，不作为Compile认证gate。Create/readSnapshot采用同一单outbound shape；shared supported/nodeProtocols、整份node模板和NodeClone仍原两inbound/六outbound。
+
+outbound安全view仍原十一top/四source字段，只在references增加required boolean download_dialer_proxy_required，false必输出，与dependency_required/dialer_proxy_required精确三bool；protocol增ordinary vless。parent/download环境只命名address/port/interface、TLS/Reality serverName、TLS cert/key file提示，沿原credential URL隐藏，不回显id/auth/privateKey/headers/opaque/payload。inbound仅原dialer bool，node十字段无protocol/references；REST精确validator不放宽。
+
+outbound instantiate保原四required/non-null strings，仅增optional string download_dialer_proxy_outbound_id：省略仅该key视为空；显式null400 INVALID_ARGUMENT、非string400 API_BAD_JSON。三source非空引用分别明确target ID，dependency写ID、common/download在同Tx由各自唯一ID取唯一非空tag；source空对应输入空，不创建download/sockopt。一层下载包括原六inactive VLESS arm；新tag保留全部outbound一层download非空tag含dangling，不修旧值或扫opaque。inbound/node禁止新key含null，type=outbound alias/unknown原拒绝；先keygate再typed。原一次WithTx/current template/target.GetTx/完整pure/原Patch append1/SaveTx/readback/commit，200 data仍精确{template_id,template_version,outbound_id,draft}。source==target可用，不重读source；源Save不追随snapshot，显式Update current再实例化得新值，旧实例和Delete后实例完整保持。只相应Draft三列+1/定义CRUD允许列，其余完整状态保全。
+
+原outbound完整合同见[唯一任务](../pm/PM15/workers/outbound-templates.md)，产品及PM独立新p2正常Controller/SQLite/embedded SPA亲验已通过，精确方法与可运行材料、原记录/15表比较见唯一任务，合并/Role/资源终态取#1988。六API使用正常Controller同DB/TemplateService；#1988时点outbound protocol仅 freedom/blackhole/socks/http/hysteria2/wireguard，当前增加ordinary VLESS及三引用按本节#2119合同。新[#1990两P0inbound](../pm/PM15/workers/inbound-templates.md)实现及PM独立新p2正常Controller/SQLite/嵌入SPA、原Save/Clients、新进程-browser Compile与真实SQL失败已通过（48阶段完整15表/schema，精确结果取新任务），复用原五字段payload/六route/51计数，不新增迁移/版本表/第二真相。普通GET/List/Create/Update data为安全TemplateView：id/name/type/schema_version/version/protocol/source(node_id,outbound_id,draft_version,saved_at)/created_at/updated_at、原两引用required bool和命名环境（当前#2119 outbound恰三required bool）；无payload/完整outbound/用户名密码Auth/secretKey/PSK/pin/opaque dump。普通非敏感环境实际值保留，沿原Copy规则隐藏可能带认证的 `://` 或 `@?#` 字符串，原payload值不改变；路径/地址须由用户确认适用于目标，不探测/部署。原3006/create_templates SQL字节不变，schema_version=`xui-outbound-template/v1`/当前version/source version-time/完整typed配置放原payload，首版1，更新加1，无历史浏览/恢复/同步。
 
 POST `/api/v1/templates` 和 PATCH `/api/v1/templates/{id}` 原outbound完整四字段保持：
 
@@ -395,7 +401,7 @@ POST `/api/v1/templates/{id}/instantiate`：
 {"target_node_id":"saved-target","tag":"new-http","dependency_outbound_id":"","dialer_proxy_outbound_id":""}
 ```
 
-四字段均required/non-null string，target/tag非空；两引用源为空则必须空，源非空则各自明确选择target唯一outbound ID，dialer再取唯一非空tag，不猜字符串同对象。一次原caller-owned WithTx读取事务中实际当前template version和已保存target，首空闲outbound-N避开target IDs/typed default/dependency悬空ID，新tag避开现tag及typed in/out DialerProxy，原C13-F01只覆写四值后原copyDraftTx/Patch仅Outbounds追加一个、Version+1/SaveTx/readback。200 data=`{template_id,template_version,outbound_id,draft}`，Draft为实际保存完整原typed值，网页仅成功摘要/原目标链接而不dump秘密。target可为原source节点，实例化不读source。无第二tx/cache/CAS/retry，失败零result/rollback保cause，无partial。
+四字段均required/non-null string，target/tag非空；当前仅增optional下载ID。三引用源为空则对应输入必须空，非空各自明确target唯一outbound ID，两个dialer同Tx各取唯一非空tag，不猜字符串同对象。一次原caller-owned WithTx读取事务中实际当前template version和已保存target，首空闲outbound-N避开target IDs/typed default/dependency悬空ID，新tag避开现tag及typed in/out DialerProxy和所有outbound一层download非空tag含inactive/dangling，C13-F01明确原四值及仅存在的download新覆写后原copyDraftTx/Patch仅Outbounds追加一个、Version+1/SaveTx/readback。200 data=`{template_id,template_version,outbound_id,draft}`，Draft为实际保存完整原typed值，网页仅成功摘要/原目标链接而不dump秘密。target可为原source节点，实例化不读source。无第二tx/cache/CAS/retry，失败零result/rollback保cause，无partial。
 
 新inbound instantiate恰六required/non-null字段：五string加JSON integer port1..65535，旧outbound请求不加type，`type:"outbound"`仍属unknown拒绝。
 
