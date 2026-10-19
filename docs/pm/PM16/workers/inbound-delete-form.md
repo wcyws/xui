@@ -93,3 +93,7 @@ Worker完整实现/接线/最小材料/本人证据小步验证提交后report d
 ## Worker 本人证据
 
 Worker仅在本节记录本人实际阅读、来源/实现、已验证commits、完整参数化材料/命令结果/原失败及限制；不改上方PM合同。
+
+- Worker 首核与本人理解：assigned `.local/inbound-delete/worker-ready.json`，真实持久 thread `01a153ed-d443-7320-baf1-b3f22a698276` / 非空 turn `01a153ed-d510-7ae0-ad6f-3aba21e30b2a`，live/本人 turn_context 核 `gpt-6.1-sol/high`、never/full、root 自有 HOME/CODEX_HOME、detached `023fd1c9` 及 cwd 过滤列表可见；无辅助 agent。
+- 首步实现新 InboundDeleteEditor/inboundDeleteFields，以原 reader 和 lossless stringify 保单 index 删除；Node/所选身份、独立 Review/最终确认、原已读相关 Binding 含 false 及 Clients 完整处理提示；不写 Binding、不加零关系 gate 或来源猜测。XrayPage 仅原 formsEditKey/editGroup/pending 接线，原 Clients 导航复用。
+- 独立组件与 `XUI_INBOUND_DELETE_ONLY=1 node web/tests/XrayPage.component.test.mjs`、`cd web && npm run typecheck` 已通过。Page 覆盖31个原入口 Submit（可 no-op 的均 no-op）双向失效、两 REALITY 迟到生成 guard、原 Save 失败保 local/code/request_id、text/Node/API/pending/Save/reload/restore。HTTP 为模拟，生产证明仍在实施。初次测试环境无 node_modules，按原 lock npm ci 后通过；Page 初版断言混用 JS number 与 LosslessNumber，原失败保 `.local/inbound-delete/page-test-first-failure.log`，仅修测试比较表示，不改产品。

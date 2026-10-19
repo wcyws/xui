@@ -38,6 +38,7 @@ import { InboundCreateEditor } from '../features/xray/InboundCreateEditor';
 import { CrossNodeOutboundCopyEditor } from '../features/xray/CrossNodeOutboundCopyEditor';
 import { CrossNodeInboundCopyEditor } from '../features/xray/CrossNodeInboundCopyEditor';
 import { InboundCopyEditor } from '../features/xray/InboundCopyEditor';
+import { InboundDeleteEditor } from '../features/xray/InboundDeleteEditor';
 import { OutboundHysteriaEditor } from '../features/xray/OutboundHysteriaEditor';
 import { OutboundHysteriaFinalMaskEditor } from '../features/xray/OutboundHysteriaFinalMaskEditor';
 import { OutboundHysteriaTLSEditor } from '../features/xray/OutboundHysteriaTLSEditor';
@@ -251,6 +252,8 @@ function DraftEditor({ nodeId, onBusy }: { nodeId: string; onBusy: (busy: boolea
           onSubmit={(text) => editGroup('inbounds', text)} />
         <InboundCopyEditor key={`inbound-copy-${formsEditKey}`} inboundsText={texts.inbounds} disabled={!!pending}
           onSubmit={(text) => editGroup('inbounds', text)} />
+        <InboundDeleteEditor key={`inbound-delete-${formsEditKey}`} nodeId={nodeId} inboundsText={texts.inbounds}
+          nodeClients={view.node_clients} disabled={!!pending} onSubmit={(text) => editGroup('inbounds', text)} />
         <Link className="link-button" to="/clients">Open Clients to associate saved inbounds</Link>
         <InboundBasicEditor key={`basic-${formsEditKey}`} inboundsText={texts.inbounds} outboundsText={texts.outbounds} disabled={!!pending}
           onSubmit={(value) => editGroup('inbounds', value)} />
