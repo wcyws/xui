@@ -52,7 +52,7 @@ CloneNode 仍一次 WithTx：source saved GetTx/node 记录/可选 A→原 C03-F
 
 node Create/Update 仍精确三 required/non-null string `{type:"node",name,source_node_id}`；Instantiate 精确三 required/non-null string `{type:"node",target_node_id,api_address}` 加可省略 `replace_document:true`。selector false/null INVALID_ARGUMENT，类型错 API_BAD_JSON；其他 unknown/mixed/null 和原错误结果保持，不加 alias/CAS。node view 恰十 top keys `id,name,type,schema_version,version,source,created_at,updated_at,counts,environment`，source 三 key、counts 两实际长度，无 singular protocol/references/payload/document。node instantiate 恰 `type/template_id/template_version/draft`。
 
-Clone 原五 required/non-null `alias/host/port/credential/api_address`；前四沿 Node Create 原值/验证，APIAddress 明确非空，不推默认或加别名。结果恰 `node/draft/source/node_policy`；node 原 Go-cased 七字段，Draft 新 ID/version2/applied 空，source 三字段来自同 tx 保存行，policy null 或新 ID/quota/mode。原输入/actual type400、missing404、guard409、seam503、坏快照/真实 SQL500及安全 common envelope保持。
+Clone 原五 required/non-null `alias/host/port/credential/api_address`；前四沿 Node Create 原值/验证，APIAddress 明确非空，不推默认或加别名。结果恰 `node/draft/source/node_policy`；node 原 Go-cased 七字段，Draft 新 ID/version2/applied 空，source 三字段来自同 tx 保存行，policy null 或精确 `{node_id,quota_bytes,node_usage_mode,reset_policy:null}` 四键；new ID/quota/mode 对应新 Node，计划不复制。REST 仅本 Clone 校验接受该四键/null，缺字段、非 null 计划、未知字段拒绝，不加旧三键兼容。原输入/actual type400、missing404、guard409、seam503、坏快照/真实 SQL500及安全 common envelope保持。
 
 新环境提示只对 **active ordinary VLESS outbound** 增加，名称前缀 `Outbound N`，原 send_through/Sockopt interface 只显示一次。parent 用 `Upstream address/port`、present TLS/Reality 的 `TLS/Reality serverName`、`Certificate N certificateFile/keyFile`；一层 present DownloadSettings 用 `Download address/port`、`Download Sockopt interface`、present TLS/Reality `Download TLS/Reality serverName`、`Download Certificate N certificateFile/keyFile`。如原 single view，present TLS/Reality arm 的白名单值可提示，包括未选 arm 的已存环境，但不改变其保存值；不为原六的 inactive VLESS arm 新增提示，原六及 inbound 原白名单保持。不枚举 id/service_uuid/password/privateKey/headers/opaque/payload；沿原 `://` 或 `@?#` 认证环境隐藏，空不输出。只提示原值，不做网络/文件探测或适用性声明。
 
@@ -60,7 +60,9 @@ Clone 原五 required/non-null `alias/host/port/credential/api_address`；前四
 
 ## 精确单写范围
 
-Worker 产品仅 `internal/controller/templates/node_template.go`；`internal/controller/templates/service.go` 仅 ordinary gate 必要共享组织/失效注释，不改原 single-outbound 行为，不造 registry。
+Worker 原产品范围 `internal/controller/templates/node_template.go`；`internal/controller/templates/service.go` 仅 ordinary gate 必要共享组织/失效注释，不改原 single-outbound 行为，不造 registry。
+
+SUPERVISOR 原链指令 `supervisor-2121-decision-1852-clone-rest-scope` 已按正常 Clone 成功结果被旧三键 decoder 拒绝的具体反证，窄补产品 `web/src/api/restApiClient.ts`：仅 cloneNode 的 node_policy 校验，null 分支保持；非空精确 node_id/quota_bytes/node_usage_mode/reset_policy 四键，保原 quota/mode/new NodeID 校验且严格 reset_policy === null。缺字段、非 null 计划、未知字段拒绝；不扩共享 isNodeQuota，不加三键兼容/fallback，不改五输入/四顶层/source/其他 REST 方法/provider/HTTP/事务/schema/页面。已有 `web/src/api/node-clone.test.ts` 补相应真实 wire、null/0/大整数和拒绝断言。原已提交后 UI 拒绝是有实际新 Node 的失败，保原 DB-key/source/seal/首次失败及原材料版本，后续准备/真实写入分列；封存预期如需改只凭具体 provider 最小新版。
 
 必要定向测试允许：
 
@@ -68,7 +70,7 @@ Worker 产品仅 `internal/controller/templates/node_template.go`；`internal/co
 - 实际有新增 consumer 证据需要时，`web/src/pages/TemplatesPage.test.tsx`、`web/src/features/nodes/NodeClone.test.tsx`、`web/src/api/{templates.test.ts,node-clone.test.ts}`、`web/tests/restApiClient.contract.test.mjs`。不要求每文件/每测试类别都新增。
 - tracked 文档仅本文件“Worker 实现与证据”节。证明 source/input/oracle/命令/输出在 Worker assigned `.local/vless-node-reuse/`，可按需用本树 ignored build/cache/browser/venv；不写 PM local。原 tools proof 及旧 #2119 source/DB-key/seal/失败只读。
 
-HTTP/REST/页面生产、instantiate_node/clone_node 事务、Draft/repo/Node/A/root/router/IR/compiler/schema/migration/package/lockfile、治理/memory 均只读。确须新路径先给具体 caller/反证，由 PM 沿直属链窄补授权。
+除上述 cloneNode policy 校验外，HTTP/REST/页面生产、instantiate_node/clone_node 事务、Draft/repo/Node/A/root/router/IR/compiler/schema/migration/package/lockfile、治理/memory 均只读。确须新路径先给具体 caller/反证，由 PM 沿直属链窄补授权。
 
 PM 独占派单内必要 current：PM15 README/PLAN/REFERENCE_NOTES、四原任务受影响 current/历史时点指针；PM05 README shared-node/Clone gate 指针；PM16 README/PLAN/WEB 本能力边界；core STATUS/ARCHITECTURE/DELIVERY_STAGES 本能力事实；API_COMMANDS 原六模板/Clone 受影响语义。catalog CSV 与 FUNCTION_CONTRACTS 精确十四行/节 C08-F01/F02/F04/F05/F10/F11、C02-F16/F59/F60/F62/F63/F64、C29-F02/F09，只 input/output/debug_event/test/paths/active_worker_task/responsibility/state_contract 八字段；其余 520 行、owners/points/calls/called_by/edges 不动，C29-F02 其余能力完整保留。源/镜像同文，不新增 Function/edge。
 

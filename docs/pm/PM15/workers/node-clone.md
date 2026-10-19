@@ -48,10 +48,10 @@ alias/host/port/credential 沿原 Node Create wire/验证，保用户原值，�
 node: 原 Create 返回 Go-cased Node{ID,Alias,Host,SSHPort,CredentialID,CreatedAt,UpdatedAt}
 draft: 原 snake_case drafts.Draft{node_id,draft_version,document,created_at,updated_at,last_applied_revision}
 source: {node_id,draft_version,saved_at}；来自同 tx 实际源保存行/UpdatedAt
-node_policy: null 或 {node_id,quota_bytes,node_usage_mode}；实际新 NodeID 的独立 A readback
+node_policy: null 或精确 {node_id,quota_bytes,node_usage_mode,reset_policy:null}；实际新 NodeID 的独立 A readback，fixed/recent 计划不复制
 ```
 
-新 Node ID/数据库时间由原 create 语义产生；新 Draft envelope 不继承 source，初始化 version1 后 caller 明确保存 Version2，last_applied_revision 空，不新 revision/Task。node_policy 的 null 表示未配置，quota=0 沿现 A 原义，不当 unlimited；不是执行回执。REST 保 lossless-json 的 DraftNumber/opaque token，逐字段确认实际 new Node/Draft/source/A 对应，mock/unavailable 新方法诚实 unavailable。
+新 Node ID/数据库时间由原 create 语义产生；新 Draft envelope 不继承 source，初始化 version1 后 caller 明确保存 Version2，last_applied_revision 空，不新 revision/Task。node_policy 的 null 表示未配置，quota=0 沿现 A 原义，不当 unlimited；不是执行回执。 当前 wire 的 reset_policy 固定输出且 Clone 为 null；#2121 将原 cloneNode REST 三键校验对齐为精确四键且 reset_policy === null，缺字段/非 null 计划/未知字段仍拒绝，不加旧三键兼容；原 #1995 验收保留其历史版本。REST 保 lossless-json 的 DraftNumber/opaque token，逐字段确认实际 new Node/Draft/source/A 对应，mock/unavailable 新方法诚实 unavailable。
 
 输入/未授权 active protocol → 400 INVALID_ARGUMENT；解码失败 → 400 API_BAD_JSON；source Node/保存行/credential 缺失 → 404 NOT_FOUND；原 ID 冲突 → 409 CONFLICT；依赖缺失 → 503 UNAVAILABLE；实际 SQL/tx/编码错误 → 500 INTERNAL_ERROR。失败 zero result、HTTP 无 data、request_id 与 safe code；直接方法保 provider 原 cause/`errors.Is/As`，writer error 保原失败与写失败。日志只 event/phase/opaque IDs/版本，不吐 Document/凭据/SQL cause 到 HTTP，无自动重试。
 
