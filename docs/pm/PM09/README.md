@@ -362,9 +362,11 @@ N05-F07 已交付；N10-F04 `NewTrafficSnapshotCollector(provider).CollectTraffi
 
 ## N10-F06 单次节点快照组合
 
-`BuildNodeSnapshot(ctx, NodeSnapshotCollectors) NodeSnapshot` 同步调用已绑定的 System/Xray/RunningConfig/Traffic/Certificates 五来源各一次，保原Value/独立Duration/Err、内部Unavailable与合法空；失败不短路其他独立段，nil外层Err不表示完整成功或ready。已绑定的ManagementHealth、RuntimeConfirmation、NodeACycle及[XrayOnline #2075](workers/node-online-observation.md)各自组合为可缺独立段；只有online段表达固定Core同代/能力/身份映射后的最近ClientID集合，不推广为整份snapshot统一观察时间。来源DTO与原cause不转换，不以在线段失败否定原计量/进程/健康。
+`BuildNodeSnapshot(ctx, NodeSnapshotCollectors) NodeSnapshot` 同步调用已绑定的 System/Xray/RunningConfig/Traffic/Certificates 五来源各一次，保原Value/独立Duration/Err、内部Unavailable与合法空；失败不短路其他独立段，nil外层Err不表示完整成功或ready。已绑定的 CertificateAutonomy、ManagementHealth、RuntimeConfirmation、NodeACycle及[XrayOnline #2075](workers/node-online-observation.md)各自组合为可缺独立段；只有online段表达固定Core同代/能力/身份映射后的最近ClientID集合，不推广为整份snapshot统一观察时间。来源DTO与原cause不转换，不以在线段失败否定原计量/进程/健康。
 
 真实生产 Node SQLite/Meta node.id→运行配置 service/collector、CounterRepo→累计出口/collector，与本机系统/Core 和真实本地证书安装→F07→证书collector，已经由三个定向用例及 PM 独立运行证明组合调用。包含原持久证书结果/时间、旧四scope累计及不同逐行时间、只读、缺 PEM、具体 SQLite cause、独立成功和一次调用/耗时证据。此 Go DTO 没有 wire/error 编码或新身份/统一时间；未改 Controller `node_id/state/observed_at` readiness，不宣称原子观察、完整遥测/Agent/ACME/Core-loaded 或真实 systemd 部署。Reference、固定提交、命令及生命周期见 [task](workers/n10-f06-build-node-snapshot.md)。
+
+[证书 #2127](../PM12/workers/node-certificate-autonomy.md)的独立可缺 `certificate_autonomy` 由 Node cert.Service 收集，沿同一 value/duration_ns/error 组合、IPC、parser及持久安全详情投影。它分别保 policy 收到时间、最近实际操作、当前/中断操作与最近 check；F07 原 PEM/install 段不变。扩展失败或 NodeID 错配只使本段不可消费，不据旧 success/NotAfter/PID确认续签或当前运行。完整 wire 与外部证明边界取该任务和 API_COMMANDS。
 
 ## N10-F07 结构化快照服务出口
 

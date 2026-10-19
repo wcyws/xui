@@ -554,6 +554,13 @@ repositories:
     default_branch: main
     latest_seen_commit: 2448d1bcbe2056e3014a6fef38ad095755fd1dd2
     latest_seen_at: '2026-06-18T15:15:13Z'
+  certificate_flow_2127:
+    commit: 2448d1bcbe2056e3014a6fef38ad095755fd1dd2
+    source_index: /work/xui/.local/supervisor-certificate-autonomy-20261019/reviewer-reference-xpanel-index.json
+    files: ['x-ui.sh:1406-1550', 'web/html/form/tls_settings.html']
+    adopted: explicit hostname and DNS-01 issuance, installation paths and separate TLS file form
+    rejected: secret printing, implicit wildcard or CA, auto-upgrade, reloadcmd and Controller HTTPS takeover, chmod755
+    checkout_fact: fixed raw files were read; no full X-Panel checkout was materialized
 - id: xray-install
   repository: XTLS/Xray-install
   local_path: reference_projects/XTLS__Xray-install
@@ -694,12 +701,16 @@ repositories:
   local_path: reference_projects/acmesh-autonomy-20260912
   classification: [node_certificate_adapter_reference]
   users: [REVIEWER, PM12]
-  reference_scope: [certificate_policy_persistence, renew_install_reload]
+  reference_scope: [certificate_policy_persistence, node_dns01_candidates, domain_due_skip, renew_install_reload]
   excluded_scope: [controller_https_provider]
   clone_when: verify existing N09 acme.sh adapter contract
   pinned_ref: 181425b3c8373ca23c0664948b97edf5ed84e9c5
   pinned_commit: 181425b3c8373ca23c0664948b97edf5ed84e9c5
+  source_sha256: {acme.sh: b81542b4a05efa88638c727ff7185a44d996a3840c0e7d15b2200b8628301b51, dns_cf.sh: 9628ee8238cb3f9cfa1b1a985c0e9593436a3e4f8a9d65a6f775b981be9e76c8}
+  implementation: internal/node/cert/acme.go
+  adopted: per-profile account/domain state and candidate isolation, explicit server/token/ZoneID and real due/force/skip
+  rejected: bare cron/installer/auto-upgrade, effective TLS targets, reloadcmd and deploy hooks, raw secret output
   license: null
   checkout_status: checked_out_branch
   checked_out_branch: master
-  last_verified: '2026-09-12'
+  last_verified: '2026-10-19'

@@ -774,7 +774,7 @@
   - C20-F09
 - pm: PM12
   title: Domain, Cloudflare & Certificate Autonomy
-  outcome: 实现域名、Cloudflare、证书 Profile/Repository、Node ACME 自治和 REST/IPC adapters。
+  outcome: "#2127本分支接入正常显式策略/Issue/Renew、Node本地候选与唯一owner当前限制提交/恢复及安全读侧；原TLS Save/Compile/显式Push消费固定文件。外部DNS-01/CA/离线renew整链尚待验收，DNS A/AAAA/proxy/绑定向导和#253仍后继保全。"
   wave: Wave 4
   function_count: 39
   function_points: 109
@@ -836,9 +836,11 @@
   - PM01 node platform
   - PM02 node inventory
   - PM03 transport
-  - PM17 draft binding
+  - PM17/PM16 existing typed TLS consumer; no new certificate-Draft binding
   - PM05/PM06 Xray contracts
-  - PM08 Xray reload
+  - PM08 current-restriction Restore/Install
+  - PM10 continuous Node owner and current A/B/expiry
+  - PM09 snapshot/parser and safe observation
   references:
   - acmesh-official/acme.sh
   - go-acme/lego

@@ -2,7 +2,7 @@
 
 ## 目标、职责与执行顺序
 
-合同 v1.1，2026-10-19；按 Supervisor `sup2127-freeze-1885-v1` 收窄独立公开策略入口并澄清首次安装前提。产品 [#2127](https://github.com/wcyws/xui/issues/2127)，领域 [#1030](https://github.com/wcyws/xui/issues/1030)，周期 [#1403](https://github.com/wcyws/xui/issues/1403#issuecomment-6267200157)。本页是本能力唯一产品合同；Supervisor 的实现授权为 `/work/xui/.local/supervisor-certificate-autonomy-20261019/pm-assignment.md`，SHA256 `ef5de55d6d24a269f5ae88ec59b400c59a759fbe1cfe538924f5c9f0a79a3001`。Reviewer [#2126](https://github.com/wcyws/xui/issues/2126#issuecomment-6267637541)及[精化验收](https://github.com/wcyws/xui/issues/2126#issuecomment-6267737672)提供来源，不是第二个实现合同或审批层。
+合同 v1.1，2026-10-19；按 Supervisor `sup2127-freeze-1885-v1` 收窄独立公开策略入口并澄清首次安装前提。产品 [#2127](https://github.com/wcyws/xui/issues/2127)，领域 [#1030](https://github.com/wcyws/xui/issues/1030)，周期 [#1403](https://github.com/wcyws/xui/issues/1403#issuecomment-6267200157)。本页是本能力唯一产品合同；Supervisor 的实现授权为 `/work/xui/.local/supervisor-certificate-autonomy-20261019/pm-assignment.md`，初始 SHA256 `ef5de55d6d24a269f5ae88ec59b400c59a759fbe1cfe538924f5c9f0a79a3001`。`sup2127-catalog1908-c06-f03` 仅补同 PR 的 C06-F03.calls/MD Calls/三条实际 handler 边权限；当前授权 SHA256 `8da779cb7e98704e06b269d376ee33d9f88ed510228ebd5901fabe077501211a`，初始冻结副本保留原事实。Reviewer [#2126](https://github.com/wcyws/xui/issues/2126#issuecomment-6267637541)及[精化验收](https://github.com/wcyws/xui/issues/2126#issuecomment-6267737672)提供来源，不是第二个实现合同或审批层。
 
 唯一 integrating PM `PM12-2127`，直接上级稳定 `SUPERVISOR`；唯一正式 Worker `WORKER-PM12-2127` 直属 PM。PM assigned `/work/xui/.worktrees/pm12-node-certificate-autonomy-2127`，唯一产品分支 `codex/pm12-node-certificate-autonomy-2127`，源基线 `10a327be772a4b51889450cb68c428f504767615`。Worker assigned `/work/xui/.worktrees/worker-pm12-node-certificate-autonomy-2127`，从本合同提交 detached 启动并返回提交；同一结果只用本 Issue/分支/PR，不创建辅助 agent 或逐 Function 派工。
 
@@ -49,7 +49,7 @@ PM 使用 `gpt-6.1-sol/max`；Worker 初始选择 `gpt-6.1-sol/xhigh`：连续 o
 
 required 字段缺/null/类型错误及无效值沿 common/domain invalid 失败；unknown-only 不变成有效输入。仓储保原参数 SQL、重复不覆盖、UTC 和错误 cause；读取按明确 ID 顺序，内部实体不直接作为公开 secret view。service 使用实际 Node/hostname/provider 关系，不从名称、列表首项或旧 opaque JSON 猜关联。新增 Node 引用使用 typed 持久列，与原 DeleteUnused **同事务**检查；不级联删除或清除策略。实际 SQL/索引/有限错误码由 Worker 依本域现行风格实现并在本页记录。
 
-同一 caller DB/SecretCodec/NodeRepo/TaskRepo/registry/runner/Dispatcher/SSH manager 装配，不开第二库、pool 或 Dispatcher。Task kind 冻结为 `certificate.issue`、`certificate.renew`；C21-F06 和 Node `cert.policy.apply` 仅是 Issue 的内部策略接收步骤，不增加独立公开 REST、UI动作或独立policy Task。破坏性执行输入只存在本进程私有 admission，持久 Task payload 仅本域安全结果。九字段原样，通用页面继续视 kind/payload 为 opaque；本页可解释上述三 kind 的安全 DTO。token 不进入 Task、HTTP 返回、异常文案或日志；ACME 原始输出不直接转发公共日志。
+同一 caller DB/SecretCodec/NodeRepo/TaskRepo/registry/runner/Dispatcher/SSH manager 装配，不开第二库、pool 或 Dispatcher。Task kind 冻结为 `certificate.issue`、`certificate.renew`；C21-F06 和 Node `cert.policy.apply` 仅是 Issue 的内部策略接收步骤，不增加独立公开 REST、UI动作或独立policy Task。破坏性执行输入只存在本进程私有 admission，持久 Task payload 仅本域安全结果。九字段原样，通用页面继续视 kind/payload 为 opaque；本页可解释上述两 kind 的安全 DTO。token 不进入 Task、HTTP 返回、异常文案或日志；ACME 原始输出不直接转发公共日志。
 
 Controller 一次启动 Dispatcher 前分类本域旧 queued/running 为 interrupted/unknown，保已记录事实，不从 payload 重建授权或重放。退出沿原 cancel→Dispatcher/在途 SSH 排空→共享资源关闭→caller DB 关闭。运输或回包丢失表示未知，不表示 Node 未执行；后续显式纯读事实核对，不自动重发。
 
@@ -115,7 +115,7 @@ docs/pm/PM12/workers/node-certificate-autonomy.md (Worker仅维护执行材料/�
 
 PM单写领域README和同PR current/catalog，Worker交精确变化/实际直接边。允许PM改：PM12 README、本页；PM00/01/02/08/09/10/16各README的本题接缝及PM02原unused-node-delete新引用；STATUS对应证书缺口/owner、ARCHITECTURE对应同owner/装配事实。PRODUCT/USER_REQUIREMENTS/DELIVERY/routes不改，PM07/17只引用。
 
-Catalog仅核心 C01-F50/F51/F52/F54/F55/F56、C21-F01/F02/F05/F06/F07/F08/F09/F12/F13/F14、C02-F46/F47/F48/F65/F66/F67/F68/F69/F70、N09-F01/F02/F03/F04/F06、N02-F13/F14、C29-F12，以及实际共享 C00-F03/F04/F05、C01-F09、C02-F01、C03-F03、C22-F03、N01-F01/F03、N02-F03/F08、N07-F04、N10-F06。CSV与FUNCTION_CONTRACTS同步实际 responsibility/input/output/state_contract/calls/called_by_or_actor/debug_event/test/paths/active_worker_task；本域新增name可按签名细化，共享既有name不重命名。仅实际直接边，两端及active_call_edges一致；已交provider只因新增直接caller更新边，不改冻结合同。永久owner/module/points/kind/active_owned_paths不重分。API_COMMANDS仅本域REST/Node命令与真实扩展；module map仅事实/直接依赖；Reference manifest仅实际变化版本/采用说明。
+Catalog仅核心 C01-F50/F51/F52/F54/F55/F56、C21-F01/F02/F05/F06/F07/F08/F09/F12/F13/F14、C02-F46/F47/F48/F65/F66/F67/F68/F69/F70、N09-F01/F02/F03/F04/F06、N02-F13/F14、C29-F12，以及实际共享 C00-F03/F04/F05、C01-F09、C02-F01、C03-F03、C22-F03、N01-F01/F03、N02-F03/F08、N07-F04、N10-F06。CSV与FUNCTION_CONTRACTS同步实际 responsibility/input/output/state_contract/calls/called_by_or_actor/debug_event/test/paths/active_worker_task；本域新增name可按签名细化，共享既有name不重命名。C06-F03 额外只允许 calls 增加 C21-F06/F07/F08、MD Calls 与三条 edge；对应同一 Service.HandleTask 的 policy/issue/renew 分支，不画 enqueue→policy 的同步调用或虚构独立 Go 方法。其余 C06-F03 字段/原 calls 和产品不改。仅实际直接边，两端及active_call_edges一致；已交provider只因新增直接caller更新边，不改冻结合同。永久owner/module/points/kind/active_owned_paths不重分。API_COMMANDS仅本域REST/Node命令与真实扩展；module map仅事实/直接依赖；Reference manifest仅实际变化版本/采用说明。
 
 共享冲突键：continuous Node owner；xray.service binary/config/API/boot；policy/固定文件对；当前限制/计数；Controller migration/codec/Task退出；Node引用；Web API；catalog直接边。Worker为产品单写者，PM同时只写自己索引/独立材料，交回后再集成；本页交替写。VM初始由PM仅只读preflight，正式写入由PM显式交Worker，独立验收前Worker交回；不并发操作同VM。共享调研目录只读，其他Role未提交diff/全聊天、治理memory/capi认证和保全资源不读写。
 
@@ -204,10 +204,17 @@ VM最终交回清单、单写者交回时点、当前NodeID/source/统计映射/
 
 材料保全补注：`current.pem` 只代表最新读取的公开PEM；首checkpoint叶与expiry恢复叶、A0叶另存 `first-owner-leaf.pem`、`expiry-recovered-leaf.pem`、`a0-installed-leaf.pem`，从本次F05保留的公开证书备份取回并按原raw SHA独立核对。最终叶另存 `leaf-final-4a75.pem`。私钥均留Node。最终owner实跑二进制 `agent-proof-runtime-4a75.test`（e160ddad…）和中断实跑/最终可运行 `agent-proof.test`（4bf2030a…）分列，不以覆盖文件冒充原执行；首checkpoint旧test二进制没有保留，固定source/raw与上述公开叶仍在，最终相同接缝已以4a75固定产物重跑并完整保全。该缺项不回写其他Issue的历史事实。
 
-### PM 交回状态（2026-10-19）
+### PM 独立亲验与剩余边界
 
-冻结合同 v1.1、原 Issue/分支/PR、权限及唯一 Worker 均保持。原 Worker 返回 `be520406`，PM 已集入同一产品分支；33 项原材料 hash 匹配不代表整能力验收。PM 独立运行的本轮聚焦验证为 40 个顶层测试 / 61 个含子测试事件通过，Web 生产构建通过。Pine 使用新 DB/key、派前封存身份和路径：真实浏览器三项 Save 无 Task/远端执行，token 清空且不在安全返回/持久密文字节中；同 DB/key 重启后新浏览器纯读无写。原 VM 上 Pine 首次未消费文件安装实际 `installed=true/load_requested=false/loaded=false`，source 与 8 个既有 scope 的方向累计/cycle 保持。已有 TLS 编辑器 Save 与 Compile 通过，随后显式 Push Task `5df1b5e4c86dacfd310a1a6a34afb8ee` 实际应用 revision `00b8a8ad77ade6be8675d5e114dea2c0`；Pine 尚未实际亲跑新 TLS 连接、当前限制更新/恢复或外部链。
+原合同 v1.1、Issue/分支/PR和唯一 Worker 保持。PM 以派前封存的 Pine 输入、新 DB/key 完成正常 Certificates 三项 Save、同 DB/key 新 Controller/浏览器纯读回读及首次未消费文件安装；原 TLS 编辑器 Save/Compile/显式 Push 实际应用 revision `00b8a8ad77ade6be8675d5e114dea2c0`。局部 40 顶层/61 含子测试事件与 Web production build 按未变产品字节复用，不重跑旧矩阵。材料分别在 assigned `.local/certificate-autonomy-2127/pm-independent/`、`pm-fixed-focused-tests.jsonl` 和 `pm-binary-manifest.json`。
 
-明确未决：PM 将内部 `contracttask.StatusSuccess="success"` 错当成 HTTP 终态，要求 Worker 在 `4eac4f63` 把证明工具 `succeeded` 改成 `success`，并误认可用内部拼写的 loopback 材料。现已撤销这一认可。原 `internal/controller/httpapi/tasks/handler.go:149` 将内部成功映射为 HTTP `succeeded`；Pine 的真实 GET Task 为 `succeeded`，同 DB 的实际行是 `success`。该提交的 Task 终态修改仍在分支，须由接续 PM 沿原 Worker 正确修复材料并重新核边界；第一 PEM 块指纹与交回说明为独立改动。业务 Task 协议未改，不增 alias。依据 DELIVERY 明确偏移条款，当前 PM 停止新的业务判断/验收/合并/派工，仅保全并交原 Supervisor 安排同 Role 接续，不自行重建 PM/Worker。
+同 Role 继任亲跑的剩余本地链入口为 `.local/certificate-autonomy-2127/pm-independent-successor/result.json`，含源版本、原输入、实际二进制和逐项 raw/hash：
 
-完整交回事实入口为 PM assigned `.local/certificate-autonomy-2127/pm-handoff.json`；它是资源/材料/剩余项索引，不替代本篇完整合同。独立输入仍为 `pm-independent-inputs.json`（SHA256 `7a411c845272544382697e7deb9d1c46109ea282c0a63adc7474cf73a2c4226d`），实际原 VM 管理 API `127.0.0.1:10085` 与 marker18437 的执行前调整另存 `pm-independent/input-adjustment-before-vm-execution.json`。当前 PM Controller 已排空停止，VM 正常 Agent/Core active、无故障触发器；VM 单写权留在 `PM12-2127` Role，原任停止业务操作，Worker 自1894交回后未取回。当前 source、Pine/保留统计映射、二进制、备份、marker 与临时产物见交回 JSON，不沿用 Worker1894旧当前值。外部输入尚未取得；current/catalog、完整 PM 亲验、Worker 验收/合并及资源/Role 收口均未完成，不 delivered/accept 腾槽。
+- 正常已应用 Pine TLS 的新连接叶与真实安装 PEM 一致；允许身份取到 marker，B0 身份取不到。新本地候选等待跨过明确 expiry，提交后仍按当前 B0/expiry 重建；无后续 Push，新叶与安装文件一致，允许身份成功、拒绝/到期身份无 marker。
+- 另一轮等待期间，在提交前独立读 Node DB：计数 tick 时间已推进、expiry 已拒绝、目标文件仍旧字节。随后本次 F05 在两个真实文件替换后遭 SQLite 持久化拒绝，恢复本次备份旧字节/0644 与0600，再按当前限制恢复运行；原操作仍 failed。恢复后的实际 TLS 叶和三个身份正负连接一致。
+- 等待后同 owner 收到 A=0，再提交候选并完成当前限制重建；三个新连接均 connect_refused，无 TLS 叶观测，Agent/DB/Core 管理健康。各 owner 区间 source 与准确方向 lifetime/cycle 相等；区间外真实连接的新 delta 单列，未清账。driver 退出后恢复正常 Agent，不并发 owner。
+- 原 Worker 修复了错误 proof 终态并提供共用 GET-only `task-wait`。PM 用正常 Controller、原 DB/key 和原已成功 Push Task `5df1b5e4c86dacfd310a1a6a34afb8ee` 实际调用：HTTP `succeeded`、DB `success`，九字段与原 GET 完全相等、退出0、零新 Task。旧内部拼写 loopback 认可已撤回，原错误 raw 保留；产品 Task wire 未改。原生产 SecretCodec 对同库保存的测试 token 回解匹配，秘密不输出。
+
+这些是本地自签 PEM/owner/Core/真实 HTTP 的局部亲验，不证明 DNS-01、CA 签发、外部续签、真实 DNS 等待或公开信任。Pine 的实际策略/ACME state 重启恢复、中心离线共享真实 renew 及完整中心回读仍随外部链完成；公开 now 的 due/skip、daily timer 接线与生产墙钟自然到期分别陈述。
+
+外部授权 hostname/CF zone/token 受限文件及实际权限仍待原 Supervisor 用户链，仅 gate 对应外部执行/最终证明。原 Worker 无 VM 权，待本 PM 明确交清同 VM 单写权后沿原任务继续；VM 最新资源、恢复与保全入口为 assigned `.local/certificate-autonomy-2127/pm-independent-successor/resource-current.json`；正常 API 已恢复正 A=4194304、保留 B0 并对齐已过 expiry，最终真实 TLS 仍允许/拒绝正确，Controller 已排空停止。旧 handoff 不替代当前值。完整能力尚未验收、未合 main，最终 fixed-head 验收、PR 合并、Worker 与必要资源收口仍归 PM，不 delivered/accept 腾槽。前任安全交回与原失败事实留原 Issue/消息箱及 `.local/certificate-autonomy-2127/pm-handoff.json`，不作为当前停令。

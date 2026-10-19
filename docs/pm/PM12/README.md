@@ -125,7 +125,7 @@
 
 [#2127](https://github.com/wcyws/xui/issues/2127) 由唯一 integrating `PM12-2127` 在 `codex/pm12-node-certificate-autonomy-2127` 交付完整正常能力；[本任务](workers/node-certificate-autonomy.md)是 Worker 唯一 route，按其执行顺序先核同 owner 提交与原 TLS 消费接缝，再贯通全链。PM 负责唯一正式 Worker、独立亲验、产品合并、current/catalog 和必要资源收口；checkpoint 用于纠偏，继续执行无需等批准。真实启动证据在 assigned `.local/certificate-autonomy-2127/pm-ready.json` 和原 Issue/消息箱，非创建请求推断。
 
-中心/SPA、Task/SSH/CLI、Node 同 owner 安装/受限恢复及安全读侧实现已集入原分支，仍未全能力验收。Worker 的本地 PEM/TLS 与限制材料、PM 独立 Pine Save/重开及首次未消费安装材料均保留；PM 的原 TLS 编辑器 Save/Compile/显式 Push 已产生真实成功 Task，但尚未完成 Pine 实际 TLS 连接和后续受限更新亲验。PM 误把内部 Task `success` 当成 HTTP `succeeded`，错误修改了证明脚本终态；已撤销该项材料认可，并按 DELIVERY 停止受影响判断、交原 Supervisor 安排同 Role 接续，详情见[本任务交回状态](workers/node-certificate-autonomy.md#pm-交回状态2026-10-19)。未交付、未 accept、未合 main，current/catalog 同步及最终收口仍待完成。
+中心/SPA、原 Task/SSH/CLI、Node 同 owner 安装/受限恢复及安全读侧实现已集入原分支。PM 同 Role 继任已完成 Pine 实际 TLS 叶/允许与拒绝连接、等待后当前 expiry/A0 更新、本次安装失败的旧文件与受限运行恢复；原 Save/重开、首次未消费安装与真实显式 Push 按版本复用。证明工具已沿原 Worker 修回 HTTP `succeeded`，PM 用真实已有 Task GET 亲核退出及九字段保真；旧内部拼写 loopback 结论撤销，产品 wire 未改。完整证据和限制见[本任务独立亲验](workers/node-certificate-autonomy.md#pm-独立亲验与剩余边界)。本分支能力尚未全验、未合 main；外部链、最终验收/合并及 Worker/资源收口仍未完成。
 
 授权 hostname/CF zone/token 受限文件及实际权限仍待 Supervisor 原用户链，只阻依赖它们的外部执行/最终证明；未指定测试 CA 使用明确标准 staging，account_email 可选。自动 due/skip、daily timer 和共享真实续签分别取证，不要求等数周，不把 force/now 测试称为生产墙钟自然到期。Worker 材料、PM 派前独立输入与亲跑路径均保留在同一任务。
 

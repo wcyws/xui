@@ -122,6 +122,8 @@
 
 `xnode deploy apply --json --bundle /absolute/path/bundle.json` 从唯一 canonical Agent config 读取 socket，发送 `command.xui/v1` 的 `deploy.apply` 和 `payload:{"bundle_path":"/absolute/path/bundle.json"}`。`RunAgent` 在原已迁移 DB 上共用 Meta target、Running/PolicyStore/CurrentPolicy/Reports/Counter、cfg.Core.APIAddress 和 production runtime；唯一连续owner串行接受Apply和traffic周期，原ApplyService保留单请求锁及私有0400 received复制，全部读取/应用/保留来源使用同次字节，结束只清自己的临时文件。原上传与confirmed来源保留。Agent退出先取消/排空owner及在途handlers，之后才关DB。
 
+[证书 #2127](../PM12/workers/node-certificate-autonomy.md)的已生成候选提交也进入同一 owner。未被运行 Core 消费的首次文件安装保持 unloaded；活跃文件先 Stop/零 PID，再 F05 安装与当前 source/限制下的 RestoreConfirmedConfig 重建。本次安装失败先按 F05 的本次材料恢复文件/原 mode，再走原有界当前限制恢复；恢复成功仍保原失败，恢复失败保持 blocked。原 Restore/Apply、F05/F07 和旧证书 restart leaf 产品合同不变，没有新 Core 锁、策略回退或计数清零；完整外部证明取该任务。
+
 binary/唯一 config 来自 `busctl --system --json=short` 读取已加载 `xray.service` 的 typed ExecStart；不拆显示文本或猜默认路径。只接受固定 env-clearing binding 或经过真实 executable/argv/confdir `/proc` 核验的运行中直接绑定；停止的直接 binding 缺 confdir 证据、多个 ExecStart、多配置或未知来源拒绝。canonical 配置、Node identity/state、binary/config/service、systemctl/busctl 与显式 API 由外部预备，绑定按每次请求读取。checker 同样排除两种 confdir 环境；时间使用本次 time.Now。
 
 公共 `data` 为 `apply`（原 bundle.ApplyResult）、`enforcement`（完整候选 quota.ApplyReport）、可省略 `recovery`（RevisionID/CoreType/CoreVersion/Core/Enforcement/FailurePhase/Restored 安全投影）和 `failure_phase`。保留原字段大小写、真实阶段、Actions/Recorded/Complete；不编码 Plan、原 Bundle、完整配置、认证或策略。有效 data 与安全 error 可并存，失败固定 `node.deploy_apply_failed` / `Bundle apply failed` / `CMD_DEPLOY_APPLY`，CLI 输出原始单帧 NDJSON 后非零退出。仅全部应用/限制/策略/来源/运行记录成功才 ok=true。
