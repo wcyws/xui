@@ -1,8 +1,14 @@
 # PM16 — Web Application & Operations UI
 
-## 当前 Templates 普通 VLESS 单出站：integrating PM15 #2119
+## 当前普通 VLESS 整份配置复用：integrating PM15 #2121
 
-[完整合同](../PM15/workers/vless-outbound-templates.md)沿原 Templates/ApiClient/TemplateService，保存普通 RAW/XHTTP/WS/gRPC matching 完整current snapshot/CRUD及三独立目标引用单Tx实例化。普通reader/pure shape一致、未完成id/level保presence；原六、inbound/node arm及shared nodeProtocols/NodeClone六gate保持。仅outbound safe references新增required download bool，instantiate原四required仅加optional下载ID，原精确成功template_id/template_version/outbound_id/draft不变。
+[唯一完整合同](../PM15/workers/vless-node-reuse.md)沿正常 Templates/Nodes 复用含普通 RAW/XHTTP/WS/gRPC matching 的完整 saved Document：node模板 CRUD/current、原未配置实例化/最终确认全 Binding 空整份替换、新 NodeClone。原三事务/严格 wire/四组/ID-tag/内部 default-dependency-common-download 引用保持，仅明确 Core.APIAddress 覆写；Clone 只复制源 A quota-mode、不带 fixed/recent 计划，替换保目标 A。普通远端 id/level 与入口 GlobalClient/Binding 分开，不扩内部 Relay。
+
+PM15 独占唯一正式 detached Worker、产品集成/独立亲验/review-merge/current/catalog，PM16 永久 owner 不变。PM 派前独立十一完整 Document/八 full12 literal/安全 metadata 与新 DB-key 已封存，当前冻结/实现沿原任务推进，尚无本题产品亲验通过声明。实际页面没有额外 six source gate；复用原确认/pending/error/输入保留/code-request_id/token/迟到隔离及 target 链接。后续原 Xray controls 独立 Save、同 DB-key 新 Controller PID/profile 实际控件重开/full12，原 Clients 显式身份关联与 Compile/运行分列，不自动导航/身份/Compile/SSH/Bootstrap/Push。
+
+## 已交 Templates 普通 VLESS 单出站 #2119
+
+[完整合同](../PM15/workers/vless-outbound-templates.md)沿原 Templates/ApiClient/TemplateService，保存普通 RAW/XHTTP/WS/gRPC matching 完整current snapshot/CRUD及三独立目标引用单Tx实例化。普通reader/pure shape一致、未完成id/level保presence；原六、inbound arm及原单出站行为保持；该 #2119 时点 node/NodeClone 六gate，当前ordinary整份资格取 #2121。仅outbound safe references新增required download bool，instantiate原四required仅加optional下载ID，原精确成功template_id/template_version/outbound_id/draft不变。
 
 PM15独占唯一Worker、集成/返修/独立生产亲验/review-merge及current/catalog，永久PM16 owner不变；本次实现和PM首次不同预封输入/新DB-key正常生产亲验已通过，30封存文件/source/seal零修订。已核四模板/四实例及stale/current两个独立实例、source Save不追随/显式Update current/旧实例与Delete保全、原target控件独立Save/同DB-key新PID-profile实际回读/10次full12/显式IDroute、下载directHTTP拒绝/真实UI旧inactive dangling冲突/target写后rollback和全46schema/22表49行7BLOB及非零A-B保全；精确材料与状态只取该任务，旧模板/Clone/Copy证明不重跑。
 
@@ -522,7 +528,7 @@ Web开发、API边界与生产构建见 [WEB.md](WEB.md)。
 
 已交raw/Base64维持正常Clients source/身份/current限制/安全runtime/原URI预览与同次Blob。默认applied保历史final认证，saved_draft标未应用；格式、选择、advertised/TLS/本地端口及身份/Binding Save沿原token使旧artifact失效，导出不初始化Draft/Save/Push。[#1978共享合同](../PM15/workers/static-links.md)保存完整DTO/来源/限制与原RAW/HY2消费证明；[#1980](../PM15/workers/vless-transport-links.md)保存VLESS RAW之外WS/gRPC/XHTTP final子集、effective extra/TrimEx/本地调优与同Blob固定原v2rayN完整生成/Xray三个marker；[#1982](../PM15/workers/subscription-file-import.md)保存完整Base64 Blob→原AddBatchServers→真实持久两Profile→导入VLESS原生成/Xray marker。既有PM独立证明、私有CA额外信任/隔离及原HY2字段转换局限按版本复用，原#1984单项证明不代替#1986集合证明，完整内部VLESS出站边界保持。
 
-[#1965原六保存源](../PM15/workers/cross-node-outbound-copy.md)及[#2117普通VLESS跨节点完整Copy](../PM15/workers/cross-node-vless-outbound-copy.md)共用C29-F04/F06附属 `CrossNodeOutboundCopyEditor`/真实 `copyOutbound`。当前普通RAW/XHTTP/WS/gRPC matching保存源完整carrier、ordinary id/level与download独立；dependency/common/download三项非空各显式目标唯一ID，两个dialer在同Tx取目标精确tag。原四required wire仅增optional下载目标ID/presence；空source保presence，source/target变化清三选择，失败保参数/code-request_id，秘密隐藏/ordinary父与下载非敏感环境值白名单。原一次target Patch-Save保持source local/旧target与一层下载dangling引用；success仅原target链接，不自动导航/Save源/Compile/Push。原target六连接/代表matching-advanced-download控件独立Edit/Save、同DB-key新PID-profile实际回读/full12 Compile/Inbound Basic显式副本ID路由由#2117独立证明，当前完成状态只取任务。#1965原六normalproduction证明按未变版保留；原模板six gate/internalRelay/defaultFreedom集合缺口不扩，不补Freedom/自动route，canonical排序implicit default提示保持。
+[#1965原六保存源](../PM15/workers/cross-node-outbound-copy.md)及[#2117普通VLESS跨节点完整Copy](../PM15/workers/cross-node-vless-outbound-copy.md)共用C29-F04/F06附属 `CrossNodeOutboundCopyEditor`/真实 `copyOutbound`。当前普通RAW/XHTTP/WS/gRPC matching保存源完整carrier、ordinary id/level与download独立；dependency/common/download三项非空各显式目标唯一ID，两个dialer在同Tx取目标精确tag。原四required wire仅增optional下载目标ID/presence；空source保presence，source/target变化清三选择，失败保参数/code-request_id，秘密隐藏/ordinary父与下载非敏感环境值白名单。原一次target Patch-Save保持source local/旧target与一层下载dangling引用；success仅原target链接，不自动导航/Save源/Compile/Push。原target六连接/代表matching-advanced-download控件独立Edit/Save、同DB-key新PID-profile实际回读/full12 Compile/Inbound Basic显式副本ID路由由#2117独立证明，当前完成状态只取任务。#1965原六normalproduction证明按未变版保留；原#2117时点模板six gate保持历史事实；当前单outbound取#2119、整份模板/NodeClone取[#2121](../PM15/workers/vless-node-reuse.md)，internalRelay/defaultFreedom集合缺口不扩，不补Freedom/自动route，canonical排序implicit default提示保持。
 
 [#1852 独立 Node 解绑](../PM04/workers/client-unassign-workspace.md#pm独立验收与交付)由integrating PM04接通C29-F08实际Client/Node/持久Binding确认与bodyless DELETE；取消和真实SQL失败保identity/Binding/B输入，成功仅清该关联展示、保全局身份/其他Node和原assign，不自动Push/重试。正常嵌入SPA/SQLite重开、原Compiler和两真实Core已验：原显式Push前目标旧认证可用，成功后拒绝，另一Node同身份仍可用。永久PM16 owner不变，唯一产品/Worker/资源终态取1852/tracking830；partial及完整Clients仍缺。
 

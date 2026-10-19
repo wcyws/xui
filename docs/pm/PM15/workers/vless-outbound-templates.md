@@ -38,7 +38,7 @@ Template 原五字段 entity、3006 SQL 身份及 `xui-outbound-template/v1` 保
 
 资格与当前普通 reader/pure matching 相同：protocol=vless，typed ServiceUUID 为空；transport Kind raw/xhttp/ws/grpc 且对应 typed 指针非 nil（空 `{}` 合法）；security none，或 tls/reality 且对应指针非 nil。id 缺失/null/空串及 level nil/0 按原 typed 保存语义保留，不能用 Compile/认证 validator 拒绝未完成普通输入。非空 internal ServiceUUID、dual、非 string ServiceUUID、未知或不 matching transport/security 拒绝。非 string ServiceUUID 原 typed decoder 失败，不新增归一化。
 
-原 Freedom/Blackhole/Socks/HTTP/HY2/WG 六资格及完整 inactive arms 保持。`supported(protocol)` 还服务 `nodeProtocols`；不得全局加 VLESS。单出站 `snapshotFrom/readSnapshot` 采用单独的普通 shape 判定；node 模板/NodeClone 仍原两 inbound/六 outbound gate。
+原 Freedom/Blackhole/Socks/HTTP/HY2/WG 六资格及完整 inactive arms 保持。`supported(protocol)` 保原六；不得全局加 VLESS。单出站 `snapshotFrom/readSnapshot` 的普通 shape 判定由 [#2121](vless-node-reuse.md#资格完整配置与版本)复用于 node 模板/NodeClone 的整份资格，仍排除 internal/dual/坏 matching；#2119 原交付时 node 为两 inbound/六 outbound 的历史事实与首次原件保持，当前增量不改原 single-outbound 行为。
 
 快照包含完整 typed Outbound：所有 protocol arms、neutral RawMessage/ProtocolConfig/UIOnlyFields、普通 id/level presence、transport/security 所有 stored fields、Sockopt/HappyEyeballs/CustomSockopt/XMUX/Mux/final_mask、一层 DownloadSettings 与 TLS/Reality/证书等 carrier。nil/false/zero/顺序/大整数按实际保存 typed normalization 保持。原 C13-F01 深副本不改；不投影到仅连接六字段、不使用普通 JS JSON clone、不重建 opaque JSON。
 

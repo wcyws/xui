@@ -22,7 +22,7 @@ PM 先提交推送本冻结及必要 current，然后仅创建正式 detached `W
 - 新分支允许 target 任意可解码的现 Document/旧 applied，但全部 `ListBindingsByNodeTx` 返回集合必须空。任一 disabled/空 InboundIDs/悬空 Binding 亦真实 409、零写；不筛 Enabled/ID、不清除/匹配/映射成员。缺保存 target 404，不初始化；GET Draft 的原独立初始化责任不扩进命令。
 - 200 common data 仍恰四字段 `{type:"node",template_id,template_version,draft}`，返回 commit 后实际保存 target/当前模板版本，无新 ID/action/身份或策略结果。失败零 result、HTTP 无 data、原 domain/SQL/writer cause 与 request_id 保留；安全 message，不回显配置秘密，不自动 retry。
 
-F04 原一次 caller-owned WithTx：原 current template → `readNodeSnapshot` → target.GetTx → 全 Binding 只读 → 完整独立 Document，仅 Core.APIAddress 覆写 → 原 `copyDraftTx`/C10-F02 四完整非 nil 组 → 一次 SaveTx/version+1/readback → commit 后原结果。Patch 原 GetTx 可再次读取同 tx，不算新事务。模板 active 仍两 P0 inbound/六非 Relay outbound，inactive VLESS 保值；四组/全部 ID/tag/顺序/default-dependency-dialer/typed opaque 大数/presence/ProfileRefs/UI/配置秘密完整保值，不逆编译、不解释 opaque、不补 Freedom/路由/旧目标片段。
+F04 原一次 caller-owned WithTx：原 current template → `readNodeSnapshot` → target.GetTx → 全 Binding 只读 → 完整独立 Document，仅 Core.APIAddress 覆写 → 原 `copyDraftTx`/C10-F02 四完整非 nil 组 → 一次 SaveTx/version+1/readback → commit 后原结果。Patch 原 GetTx 可再次读取同 tx，不算新事务。模板 active 为两 P0 inbound、原六加 [#2121 ordinary VLESS matching](vless-node-reuse.md#资格完整配置与版本)；内部 Relay 仍拒绝、inactive VLESS 保值。#1997 原亲验只证明其当时两P0/六出站，本次普通资格和完整保值亲验取 #2121；四组/全部 ID/tag/顺序/default-dependency-dialer/typed opaque 大数/presence/ProfileRefs/UI/配置秘密完整保值，不逆编译、不解释 opaque、不补 Freedom/路由/旧目标片段。
 
 只 target Document/draft_version/updated_at 改变。target NodeID/created_at/applied/revision、Node/credential/trust、源/template、独立 A/B/账本/水位、Task/snapshot/资源全部保持。不读复制源成员/身份/A/envelope；与 #1995 新 NodeClone 复制源存在 A 是不同命令。无第二 tx/DB/schema/迁移/历史备份表/CAS/cache/补偿删除/自动 SSH-Compile-Push/新增身份或策略语义。
 
