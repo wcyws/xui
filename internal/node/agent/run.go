@@ -13,6 +13,7 @@ import (
 	contractpolicy "github.com/wcyws/xui/internal/contracts/trafficpolicy"
 	"github.com/wcyws/xui/internal/node/cert"
 	"github.com/wcyws/xui/internal/node/deploy"
+	ipccertificates "github.com/wcyws/xui/internal/node/ipc/certificates"
 	"github.com/wcyws/xui/internal/node/ipc/common"
 	"github.com/wcyws/xui/internal/node/ipc/deployment"
 	"github.com/wcyws/xui/internal/node/ipc/telemetry"
@@ -31,6 +32,8 @@ import (
 // RunAgent serves snapshot and deployment from the same configured Node state.
 // The configuration has already been loaded and validated by LoadAgentConfig.
 func RunAgent(ctx context.Context, cfg AgentConfig) error {
+	runtimeCtx, stopRuntime := context.WithCancel(ctx)
+	defer stopRuntime()
 	startedAt := time.Now()
 	db, err := core.OpenStateDB(cfg.StateDBPath)
 	if err != nil {
@@ -87,7 +90,16 @@ func RunAgent(ctx context.Context, cfg AgentConfig) error {
 	}, runtime, counterRepo)
 	owner.eligibility = eligibility
 	owner.db = db
+	owner.certificateInstaller = cert.NewCertificateInstaller(meta)
+	certificateService := cert.NewService(runtimeCtx, cfg.StateDBPath, nodeID, owner.certificateInstaller, owner)
+	if err := certificateService.RecoverInterrupted(ctx); err != nil {
+		return fmt.Errorf("recover certificate results: %w", err)
+	}
+	if err := ipccertificates.Register(registry, certificateService); err != nil {
+		return fmt.Errorf("register certificate commands: %w", err)
+	}
 	snapshot := metrics.NewNodeSnapshotService(metrics.NodeSnapshotCollectors{
+		CertificateAutonomy: certificateService.CollectCertificateAutonomy,
 		XrayOnline:          owner.CollectXrayOnline,
 		ManagementHealth:    metrics.ManagementHealthCollector(nodeID, health.AgentHealth),
 		RuntimeConfirmation: owner.CollectRuntimeConfirmation,
@@ -119,10 +131,13 @@ func RunAgent(ctx context.Context, cfg AgentConfig) error {
 		return fmt.Errorf("listen on Agent IPC socket: %w", err)
 	}
 	defer listener.Close()
-	runtimeCtx, stopRuntime := context.WithCancel(ctx)
 	go owner.run(runtimeCtx)
+	certificatesDone := make(chan struct{})
+	go func() { defer close(certificatesDone); certificateService.RunDaily(runtimeCtx) }()
 	defer func() {
 		stopRuntime()
+		certificateService.Drain()
+		<-certificatesDone
 		<-owner.done
 	}()
 	if err := common.ServeCommands(ctx, listener, registry); err != nil {

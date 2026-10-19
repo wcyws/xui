@@ -154,4 +154,12 @@ PM派工前独立输入封存于 assigned `.local/certificate-autonomy-2127/pm-i
 
 ## Worker 执行材料
 
-尚未创建；精确thread/turn/config/启动回执由PM在原Issue/消息箱记一次。本节由唯一Worker在获派后维护实际实现、接口wire、Reference本人阅读、旧成果承接、命令/raw/限制和固定提交，不能预写已通过/已合并/已归档。
+Worker `01a1544c-f4ea-7870-a556-ce218f2a7789` / turn `01a1544c-f5b6-7571-baad-6f10ec5cd0e4`，实际 Sol/xhigh、never/full、root自有环境；精确启动、原detached97c40df8、已集成v1.1 a9c9735f、本人turn_context及cwd过滤持久列表在 assigned `.local/certificate-autonomy-2127/worker-ready.json`。global config默认Astra/high与本turn显式覆盖值分列。
+
+首个接缝实现：`trafficRuntime.run` 接受已生成候选的短提交，真实运行/路径分类，活跃消费时Stop/零PID后F05安装，重读source/当前限制/准确counter并经原Restore重建，产生不confirmable的新窗口；失败使用本次F05备份恢复文件/原mode并有界恢复当前限制。原F05/F07/旧F06 API与产品文件未改。Node策略/作业与原CLI/UDS注册在同RunAgent，独立`certificate_autonomy`沿原wrapper组合；中心消费仍在实现。
+
+2026-10-19首个真实集成证据：PM交清原VM单写者后，本地真实PEM `cedar.invalid` 经生产owner/F05首次安装为installed/unloaded；原正常Controller typed Draft Save→Compile→显式Push消费固定路径；随后新候选在同owner停止窗口安装/受限重建，真实TLS leaf SHA256 `ef07f55575551e7f7c4cef163416dd9f58c934c0fe409576f309ad36260f0115` 与当前安装PEM一致，允许身份新连接取得marker，B0身份无marker。活跃更新之后没有再Push。raw在本人`.local/certificate-autonomy-2127/{owner-active.json,tls-saved.json,tls-compiled.json,tls-push-task.json,tls-marker.json,current.pem}`；原VM保全/本次输入在`/var/lib/xui/certificate-proof/worker-2127/`。测试入口`TestCertificateOwnerVM`运行真实owner/原DB/官方Core，普通Agent由driver停止并在结束后启动，不引入并发owner；它不是ACME调用。
+
+证明边界：使用本地自签PEM及明确的本次客户端信任，只证明owner/Core/TLS接缝，不证明DNS-01、CA签发或公开信任。首个marker准备遗漏显式Freedom loopback allow而失败，已仅通过原typed Save/Compile/Push修正fixture；之后新候选的指纹/正负连接独立重验通过。VM原磁盘满，标准`apt-get clean`清下载缓存后继续，原DB/config/unit和精确二进制已保全，未清旧Role证据。expiry/A耗尽、准确counter/source保全、必要真实失败恢复、正常Certificates/Task/SSH及外部自治全链仍在实现/待证，不能把本检查点当交付。
+
+本人已读固定acme.sh initpath、issue本地key/CSR/DNS、renew/skip/install及dns_cf全文；同pin的lego writer/reader/PEM list、固定Xray TLS热读/Build、固定X-Panel显式DNS流程与TLS表单。采用Node本地state/候选隔离/真实文件事实，拒绝裸cron/upgrade/reloadcmd、默认wildcard/CA及key输出。固定head/blob/hash来源按上节共享索引核读，旧仓储原字节承接表随实际适配补齐，不预写采用。

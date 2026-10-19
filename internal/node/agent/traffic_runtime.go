@@ -14,6 +14,7 @@ import (
 
 	"github.com/wcyws/xui/internal/contracts/bundle"
 	"github.com/wcyws/xui/internal/contracts/trafficpolicy"
+	"github.com/wcyws/xui/internal/node/cert"
 	"github.com/wcyws/xui/internal/node/deploy"
 	"github.com/wcyws/xui/internal/node/deploy/xrayconfig"
 	"github.com/wcyws/xui/internal/node/quota"
@@ -38,23 +39,25 @@ type trafficApplyResult struct {
 // mutations in this Agent. Only run's local window holds a successful receipt;
 // independent Apply requests cannot retrieve or inherit it.
 type trafficRuntime struct {
-	db                *sql.DB
-	nodeCycleCalls    chan nodeCycleCall
-	nodeID            string
-	cfg               AgentConfig
-	input             deploy.MatchedBundleFailureOutcomeInput
-	runtime           *xray.RuntimeStatusProvider
-	apply             *deploy.ApplyService
-	counter           *counters.CounterRepo
-	calls             chan trafficApplyCall
-	eligibility       *statepolicy.EligibilityStore
-	eligibilityCalls  chan eligibilityCall
-	nodeQuotaCalls    chan nodeQuotaCall
-	nodeResetCalls    chan nodeResetCall
-	onlineCalls       chan onlineCall
-	onlineGeneration  *onlineGeneration
-	confirmationCalls chan confirmationCall
-	done              chan struct{}
+	certificateCalls     chan certificateCall
+	certificateInstaller *cert.CertificateInstaller
+	db                   *sql.DB
+	nodeCycleCalls       chan nodeCycleCall
+	nodeID               string
+	cfg                  AgentConfig
+	input                deploy.MatchedBundleFailureOutcomeInput
+	runtime              *xray.RuntimeStatusProvider
+	apply                *deploy.ApplyService
+	counter              *counters.CounterRepo
+	calls                chan trafficApplyCall
+	eligibility          *statepolicy.EligibilityStore
+	eligibilityCalls     chan eligibilityCall
+	nodeQuotaCalls       chan nodeQuotaCall
+	nodeResetCalls       chan nodeResetCall
+	onlineCalls          chan onlineCall
+	onlineGeneration     *onlineGeneration
+	confirmationCalls    chan confirmationCall
+	done                 chan struct{}
 }
 
 var errTrafficWindowInvalid = errors.New("continuous runtime window invalid")
@@ -76,7 +79,7 @@ type trafficCycleResult struct {
 }
 
 func newTrafficRuntime(nodeID string, cfg AgentConfig, input deploy.MatchedBundleFailureOutcomeInput, runtime *xray.RuntimeStatusProvider, counter *counters.CounterRepo) *trafficRuntime {
-	return &trafficRuntime{nodeID: nodeID, cfg: cfg, input: input, runtime: runtime,
+	return &trafficRuntime{certificateCalls: make(chan certificateCall), nodeID: nodeID, cfg: cfg, input: input, runtime: runtime,
 		apply: deploy.NewApplyService(input, runtime), counter: counter, calls: make(chan trafficApplyCall), done: make(chan struct{}), eligibilityCalls: make(chan eligibilityCall), nodeQuotaCalls: make(chan nodeQuotaCall), onlineCalls: make(chan onlineCall), confirmationCalls: make(chan confirmationCall), nodeResetCalls: make(chan nodeResetCall), nodeCycleCalls: make(chan nodeCycleCall)}
 }
 
@@ -179,6 +182,16 @@ func (o *trafficRuntime) run(ctx context.Context) {
 			}
 			lastUnavailable = ""
 			call.result <- trafficApplyResult{result: result, err: err}
+		case call := <-o.certificateCalls:
+			callCtx, cancel := context.WithCancel(ctx)
+			stop := context.AfterFunc(call.ctx, cancel)
+			if call.ctx.Err() != nil {
+				cancel()
+			}
+			value, err := o.installCertificate(callCtx, call.input, &window, &blocked)
+			stop()
+			cancel()
+			call.result <- certificateCommit{value: value, err: err}
 		case call := <-o.eligibilityCalls:
 			if ctx.Err() != nil {
 				call.result <- eligibilityCallResult{result: eligibilityUnavailable(call.request), err: ctx.Err()}

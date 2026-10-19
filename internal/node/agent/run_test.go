@@ -132,10 +132,10 @@ func TestRunAgentServesPersistentSnapshotAndStops(t *testing.T) {
 	if err := json.Unmarshal(response.Data, &sections); err != nil {
 		t.Fatal(err)
 	}
-	if string(sections["schema_version"]) != `"snapshot.xui/v1"` || len(sections) != 10 {
-		t.Fatalf("snapshot keys/version (want ten keys): %s", response.Data)
+	if string(sections["schema_version"]) != `"snapshot.xui/v1"` || len(sections) != 11 {
+		t.Fatalf("snapshot keys/version (want eleven keys): %s", response.Data)
 	}
-	for _, name := range []string{"system", "xray", "running_config", "traffic", "certificates", "runtime_confirmation", "management_health", "xray_online"} {
+	for _, name := range []string{"system", "xray", "running_config", "traffic", "certificates", "runtime_confirmation", "management_health", "xray_online", "certificate_autonomy"} {
 		var section map[string]json.RawMessage
 		if err := json.Unmarshal(sections[name], &section); err != nil || len(section) != 3 || section["value"] == nil || section["duration_ns"] == nil || section["error"] == nil {
 			t.Fatalf("invalid %s section: %s; %v", name, sections[name], err)
