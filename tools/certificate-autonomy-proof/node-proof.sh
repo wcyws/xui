@@ -27,8 +27,26 @@ for _ in range(50):
 else:raise RuntimeError('Agent IPC socket did not return after proof')
 WAIT
 }
-trap start_agent EXIT HUP INT TERM
-XUI_CERTIFICATE_OWNER_PROOF="$proof_input" "$proof_binary" -test.run '^TestCertificateOwnerVM$' -test.v
+proof_pid=
+cleanup() {
+  trap - EXIT HUP INT TERM
+  if [ -n "$proof_pid" ]; then
+    kill -TERM "$proof_pid" 2>/dev/null || true
+    wait "$proof_pid" || true
+  fi
+  start_agent
+}
+trap cleanup EXIT
+trap 'exit 130' INT
+trap 'exit 143' HUP TERM
+XUI_CERTIFICATE_OWNER_PROOF="$proof_input" "$proof_binary" -test.run '^TestCertificateOwnerVM$' -test.v &
+proof_pid=$!
+set +e
+wait "$proof_pid"
+proof_status=$?
+set -e
+proof_pid=
+if [ "$proof_status" -ne 0 ]; then exit "$proof_status"; fi
 python3 - "$proof_input" after <<'PY'
 import hashlib,json,os,pathlib,stat,sys
 p=json.load(open(sys.argv[1]));facts={}

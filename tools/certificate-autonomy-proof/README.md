@@ -1,6 +1,6 @@
 # Certificate autonomy: executable evidence
 
-This material exercises the normal Controller/SPA and the original authorized VM. External issuance/renewal needs the exact allowed hostname, Cloudflare zone/token file, and CA/account input. Those inputs have not been supplied for #2127. The Worker executed the local PEM/owner, saved-page, CLI receipt, daily startup check, and known policy-failure Task paths. No external DNS-01/CA success or public trust is claimed.
+This material exercises the normal Controller/SPA and the original authorized VM. External issuance/renewal needs the exact allowed hostname and Cloudflare zone/token restricted input. Use the explicit standard staging directory when no test CA is specified; account email is optional. Those inputs have not been supplied for #2127. The Worker executed the local PEM/owner, saved-page, CLI receipt, daily startup check, and known policy-failure Task paths. No external DNS-01/CA success or public trust is claimed.
 
 Hold the existing VM single-writer handoff when changing it. Worker currently holds VM `10.1.2.22`; PM must receive it back before independent execution. Use the existing restricted VM profile; never print it or search for another secret. PM uses its own DB/key, Pine identities, paths, ports, and assertions from its sealed input file.
 
@@ -51,6 +51,7 @@ Worker actual files: `browser-evidence/save-reopen.json`, `browser-evidence-seco
 Generate the local candidate on the original VM, keeping its key there:
 
 ```sh
+install -d -m 0700 /YOUR/TASK /YOUR/FIXED
 openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:P-256 -nodes \
   -days 14 -subj /CN=YOUR-LOCAL-NAME.invalid \
   -addext subjectAltName=DNS:YOUR-LOCAL-NAME.invalid \
@@ -70,7 +71,7 @@ Run **on that same VM**, with the Agent proof compiled from this checkout:
 /YOUR/TASK/node-proof.sh /YOUR/TASK/agent-proof.test /YOUR/TASK/input.json > /YOUR/TASK/owner.log 2>&1
 ```
 
-The driver stops the normal Agent, runs the exact production owner with canonical config, original DB, actual policy/counters/runtime and official Core, then starts the normal Agent again. It prevents concurrent owners and records target hashes/modes before and after. The test is an explicit operator integration entry, not a new production CLI or ACME replacement.
+On interruption, the driver cancels and collects the proof owner before restarting the normal Agent. The driver stops the normal Agent, runs the exact production owner with canonical config, original DB, actual policy/counters/runtime and official Core, then starts the normal Agent again. It prevents concurrent owners and records target hashes/modes before and after. The test is an explicit operator integration entry, not a new production CLI or ACME replacement.
 
 First, fixed paths not consumed by a genuinely running Core may install unloaded. Use the original typed TLS editor Save→Compile→explicit Push to consume them. Then generate a new local candidate and rerun the proof. Expect a stopped installation window, actual current-restriction rebuild, complete enforcement receipt/new boot, preserved immutable source and counters. Do not Push after that update when checking its effect.
 

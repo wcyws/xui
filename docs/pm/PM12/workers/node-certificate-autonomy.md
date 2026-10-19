@@ -193,3 +193,11 @@ PM首接缝审阅后的恢复修正：Node `result.json` 现在只保留三个�
 真实正常命令材料：`policy-receipt.json`、`policy-reopened-snapshot.json` 为正常xnode policy apply→UDS→Agent持久收到并重启后立即daily skip；policy0600。中心 `task-policy-failed.json` 是正常Issue Task→原认证SSH→CLI/UDS，按预备的固定路径不配对真实失败在policy阶段，未调用ACME；共享SSH非零退出仍带有效Node失败data，consumer已保留已知失败与原cause，只有丢失/无效回包为unknown。`center-facts.json` 为纯GET回读。VM安装固定client只下载核hash的acme.sh/dns_cf并执行--version（v3.1.5）；`acme-client-prepared.json` 两hash与固定Reference一致、脚本0600，不接触DNS或CA。
 
 本次最终可运行材料在 `tools/certificate-autonomy-proof/{README.md,browser.mjs,proof.py,node-proof.sh}`。新增必要验证：not_installed/not_issued/state_unavailable/not_due分开；公开now只判断实际domain时间；实际shell及其child整组取消/收集，取消后的晚到本地候选不提交；域恢复损坏时原health provider与Apply验证确实可达。局部测试fixture无managed Core时仍保原core-unhealthy事实，不能将其写成Core healthy。最终二进制/VM资源及交回权以本人 `.local/certificate-autonomy-2127/worker-result.json` 为准。真实外部DNS等待、CA issue/renew与共享真实renew完成仍未执行；不能把本地候选等待/合成domain时间/force当自然生产due或公开信任。
+
+最终产品字节固定在 `4a75eab412bcb9a30f912979a42c5362a585e215`，干净工作树构建的正常xnode/Agent/Controller与原VM二进制hash见 `binary-manifest.json`。同head构建的真实owner入口再次运行，`owner-final-4a75.json` 保留非零raw基线及准确lifetime/cycle、source；`tls-final-4a75.json` 新叶SHA256 `154601f573a2bbd935af34efb854bfd0c95e2c14ad7f9b244c6955b351f5821f` 与当前文件相同，allow新连接有marker、B0/expiry无marker。原A0证据之后仅用原Node A接口恢复A=33554432，没有额外Push；实际新连接产生的后续delta在 `final-runtime-facts.json`/最终交回状态中单列，不能把早先242083当最终冻结读数。保留旧counter来源标签是当前VM后续独立fixture的必要前提。
+
+正常生产Controller同DB/key实际重启分类旧queued Task的raw为 `controller-restart-unknown-task.json`（显式SQL准备一条旧进程queued fixture）；结果failed/unknown，payload为process_interrupted，无Node重放。最终正常SPA纯GET真实Node事实见 `browser-final-facts.{json,png}`，无JS page error，Node两策略分别显示not_installed/state_unavailable，不补造实际ACME操作或加载成功。Worker本地Controller已停止，Node仍正常运行其owner/timer。
+
+材料退出修正仅改proof/test：VM driver收到信号时先取消并收集独占测试owner，再重启正常Agent。`owner-interrupted-check.json` 是真实SIGTERM定向证据：driver143、owner context canceled、有效文件字节未变、Agent恢复active。正常产品二进制未改变；相应脚本与测试入口给PM从最终提交重建。用于关键raw的实际旧proof可执行文件另存本人 `.local` 并列hash，不拿后来重建的二进制冒充旧执行。此修正不重跑旧产品矩阵。
+
+VM最终交回清单、单写者交回时点、当前NodeID/source/统计映射/端口/策略/进程、原备份及必要恢复入口、各材料实际执行与缺项统一在 `.local/certificate-autonomy-2127/worker-result.json`。完整外部链尚未交付；必须输入为用户授权hostname、CF zone及token受限文件/实际权限。未指定测试CA沿原合同使用明确标准staging，optional account_email不构成新增gate。外部输入到达且PM再次交清同VM单写者后，本原Worker继续实际Issue/renew与对应全链证明，不新建Role/分支/PR。

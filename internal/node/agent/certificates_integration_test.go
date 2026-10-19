@@ -11,7 +11,9 @@ import (
 	"net"
 	"os"
 	"os/exec"
+	"os/signal"
 	"path/filepath"
+	"syscall"
 	"testing"
 	"time"
 
@@ -215,7 +217,9 @@ func TestCertificateOwnerVM(t *testing.T) {
 						EnforcementRuntime: runtime, Reports: enforcement.NewEnforcementRepo(db), APIAddress: cfg.Core.APIAddress},
 					PolicyStore: policy}, StateDBPath: cfg.StateDBPath}, Running: stateslots.NewRunningConfigRepo(db)}, CurrentPolicy: eligibility}, runtime, counter)
 	owner.eligibility, owner.db, owner.certificateInstaller = eligibility, db, cert.NewCertificateInstaller(meta)
-	ctx, cancel := context.WithTimeout(context.Background(), 90*time.Second)
+	processCtx, stopProcess := signal.NotifyContext(context.Background(), syscall.SIGTERM, syscall.SIGINT)
+	defer stopProcess()
+	ctx, cancel := context.WithTimeout(processCtx, 90*time.Second)
 	go owner.run(ctx)
 	defer func() { cancel(); <-owner.done }()
 	// Complete the owner's real initial tick before arming any fault. Otherwise
