@@ -99,7 +99,13 @@ Worker 随交全部运行 source、输入/独立 oracle、前提/实际命令/�
 
 ## Worker 实现与证据
 
-待唯一正式 Worker 实际交付，本节由 Worker 单写。
+唯一正式 Worker 在原 assigned detached 树完成两个小步实现：`d73bcfb7` 令 `nodeProtocols` 复用现 `supportedSnapshot` ordinary matching 并补所属 parent/一层 download 安全环境；`a22687e2` 仅按原链窄补修正 Clone REST 的精确四键、`reset_policy === null` 校验及必要 REST 测试。原六协议函数、single-outbound、三事务、HTTP/页面、Draft/Node/A/IR/compiler/schema 均未改。四 matching 已进入原未配置、显式替换与 Clone public-service/root 测试；原 SQL 后段失败零 partial、Binding guard、内部/双源/坏 matching 拒绝、完整载体和安全提示通过。PM current `6ac49325`、窄补合同 `3e83e097` 分别实际取得为本地 `11475683`、`c7a353f8`，不把这些 PM 文档副本再交 PM 重复 cherry-pick。
+
+本人正常 production embedded SPA/真实 HTTP/SQLite 最终 `run-v2` exit0：20 状态阶段、35 local pure action、15 次全十二字段逐 key/type/value/order/整数比较；source Save 不追随、显式 Update current-v2 保旧实例、Delete 仅定义，两原目标分支与正常 Nodes 新 Clone/fixed-recent 不复制均闭合。三目标各自原控件独立编辑/Save、原 Clients 明确关联同一已有 GlobalClient/两 P0 inbound，Controller PID `1660184`→`1660701`、全新 profile 的四 matching/rich advanced-download 实际控件与显式 default ID→tag 路由回读通过。阶段快照覆盖全部 46 schema 对象、22 表、54 行、4 BLOB；只各明确命令允许列/新行变化，源 fixed/recent、替换目标 A、独立身份/B/水位历史/applied/revision/Task/key 保持。两个 Controller SIGTERM exit0、端口释放、polling 保持启用且本 fixture 无 sentinel 连接。只证明中心保存/完整 Compile，不推文件、上游、Core 网络、Push 或 applied。
+
+可参数化 `repo/input/oracle/run/binary` 的六份完整 source、当前 source manifest、命令及限制在 Worker assigned `.local/vless-node-reuse/README.md`、`current-material-manifest.json`；原件与必要映射见同目录 `PATH_MAP.md`、`delivery-manifest.json`。本人预封 Alder/Birch/Camellia/Daphne/Heather/Ivy/Laurel 输入与十一完整 Document/八 full12 literal 的语义文件在 v1/v2 逐字节一致，v2 只换独立运行 DB/key 路径；PM 派前 22 文件/author/key 全部只读校验未变。所有首次失败/旧材料 source/原 DB-key 及已提交后 UI 拒绝的 Clone `acafc8f3a9168793b24436adaf8ae848` 保留，该次不是零写入。Binding 点击顺序、tcpFastOpen boolean 控件、source A provider 的计划 JSON compact 与旧 editable null RawPatch 的历史准备更正均保具体 provider/原失败，无全库 normalize 或 actual 倒填 oracle；最终 fresh 入口完整跑原 CRUD/两目标/Clone，不依赖 continuation。
+
+最终七个相关 Web 导出测试、TypeScript、正常 embedded build 通过；focused Go 及 templates/HTTP templates 包通过。额外 all-app 运行遇未改 `TestTemplateMigrationForwardFromOriginal14PreservesOldRows` 的复合断言：expected7、实际 log8，且同断言仍检查 version/位置；不声明其余条件已过，也不改或重跑旧迁移矩阵。完整 logs/实际阅读范围/固定 Reference ranges/hash/真实 startup 回执留同目录；PM 独立审验、merge、Worker accept 与资源收口尚归 PM。
 
 ## PM 独立验收与交付
 
