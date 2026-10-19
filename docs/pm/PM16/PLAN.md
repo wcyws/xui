@@ -2,7 +2,7 @@
 
 ## 当前跨节点普通 VLESS Copy：integrating PM15 #2117
 
-[完整当前合同](../PM15/workers/cross-node-vless-outbound-copy.md)只接原CrossNodeOutboundCopyEditor/原copyOutbound：保存源四matching完整typed副本，三独立目标ID/两精确tag，原四required wire+optional下载映射；source local/失败参数/原六及template gate保持。PM15独占唯一Worker、集成/独立不同派前literal-newDB-key亲验/review-merge与同PR文档/catalog，PM16永久ownership保持。原target控件独立Save、同库新PID-profile回读/full12 Compile及显式Inbound Basic ID路由、新下载失败/保dangling/写后SQLrollback/全库保全的实际完成状态取#2117，旧#1965/#2111证明不改写成新证明。普通模板/内部Relay/Profile/Core网络Push不扩。
+[完整当前合同](../PM15/workers/cross-node-vless-outbound-copy.md)只接原CrossNodeOutboundCopyEditor/原copyOutbound：保存源四matching完整typed副本，三独立目标ID/两精确tag，原四required wire+optional下载映射；source local/失败参数/原六及template gate保持。PM15独占唯一Worker、集成/独立不同派前literal-newDB-key亲验/review-merge与同PR文档/catalog，PM16永久ownership保持。PM派前不同完整literal/newDB-key首次正常生产亲验已通过、原seal零修订：原target控件独立Save、同库新PID-profile回读/full12 Compile及显式Inbound Basic ID路由、新下载失败/保dangling/写后SQLrollback与全库保全；精确证据取#2117，旧#1965/#2111证明不改写成新证明。普通模板/内部Relay/Profile/Core网络Push不扩。
 
 ## 已亲验 #2115：普通 VLESS 同节点显式单删
 

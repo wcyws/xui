@@ -148,4 +148,16 @@ Worker自己从 typed/provider手写 Basil/Cypress/Dahlia/Fern不同输入与9�
 
 ## PM 独立验收与交付
 
-派前预期已封存，产品亲验/最终diff审查、合并和子链资源尚待完成；精确状态取 Issue #2117 与 role-mailbox。
+PM 已独立审完整 spec、五产品/七改动测试与原 RAW 定向测试、真实 provider/consumer、固定 Reference、全部六份材料及各版 source-input-assertion。普通 matching 只看对象/pointer存在，空 `{}` 和未完成 id/level 原值保全；旧模板只传原四覆写字段，新增 pure 下载参数未传时完整保原 inactive download。原 template 三处 six-source gate、builder/renderer 认证/组合及唯一生成链均未改。产品集成 `cf93dd2f3e59cdbccd1c9376b1ad29047ec6bb8e`，Worker 实施节另按原提交集成；本结果唯一 [PR #2118](https://github.com/wcyws/xui/pull/2118)，current/API/catalog 同 PR、永久 owner/points/call edges 不变。
+
+派 Worker 前 PM 从 spec/原 provider 自己编写 `author-pm-oracle.py`，以 Iris/Nectar/Quartz/Topaz/Cobalt 不同输入封存 `pm-oracle-v1` 的 input、9份完整 Document/7份 full12 literal及自己的新 DB-key；seal SHA256 `4bdf12a98413507db251129fb9e3bc60cf17d481a8dfe2f425a755821623af04`。原17文件/hash、作者/方法来源和密钥原字节首次亲跑前后完全不变，预期零修订；未从 actual、Copy helper 或 Worker 输入生成 expected。参数化材料 hash 与 Worker 最终执行源码逐字节一致，完整字段比较检查 keys/types/values/数组顺序/大整数/maps/trace及config=json。
+
+PM 本人 `pm-run-v1` 第一次正常生产构建、真实 BuildController/SQLite/嵌入 SPA 全部通过。目标保留原六完整对象；四实际页面 Copy 依次生成 `outbound-2/4/5/6`。Nectar XHTTP 的 dependency/common/download 分别显式选 `outbound-1/outbound-3/target-download`，两个 dialer 取得目标精确不同 tag；另三实际请求仅原四字段。源未保存 `pm2117-source-local-UNSAVED-4829` 始终保留，源/other 持久 Document 及目标旧对象顺序不变。
+
+四副本六连接、matching/security与独立本地ID/tag、Sockopt/精确 uint64 HE、Mux/XMUX、下载endpoint/transport/security/socket/XMUX和父/下载opaque FinalMask均从原真实控件回读。仅原 upstream 表单将 Nectar 副本 address 改为 `nectar-independent-copy.pm2117.invalid`，未 Save Compile仍原持久literal；原 Save仅outbounds。原 Inbound Basic明确选 `outbound-6`，未 Save仍旧路由，原 Save仅inbounds。相同 DB-key 新 Controller PID `1523057→1524333`、新浏览器 profile重读四副本/下载控件及入站实际ID选择，完整Document及八次 Compile响应严格等于七份派前 full12 literal。
+
+缺下载选择证明原 UI disabled及直接原 HTTP400；无效下载目标为直接原 HTTP404，两者不冒称 UI 显示错误。目标旧 inactive下载dangling tag冲突经真实 UI409保留输入；真实 AFTER UPDATE修改目标Document令原SaveTx读回失败，经原UI500/no data/request_id，含trigger在内的全库快照完全rollback，Go另核原cause/zero result。trigger安装/删除为独立准备提交，原GET已有Draft零写。四Copy加两Save各仅target `document/draft_version/updated_at`、版本每次+1；纯控件/Compile/启停零业务写。动态全46schema对象、22表45行3BLOB及非零独立A-B/watermark/history、Client/Binding、source/other、Task/revision/applied/key全部保全。polling保持，新key加密故意坏私钥在TCP前失败，sentinel零连接；两Controller SIGTERM正常exit0、端口释放。
+
+PM 定向 Go（complete pure/RAW carrier、HTTP、原controller Copy/真实写后rollback、模板shared pure/gates）及原组件、REST/Page本题定向入口通过，正常生产build已包含TypeScript/Vite/Controller。原未变历史/全部字段和Core网络矩阵不重跑。Worker原B-policy夹具/各版预期及控件失败全部保原件，provider反证只支持其记录的最小版本；PM首次独立运行无预期或控件修订。没有产品实现/证明债，本题结果限定中心保存、原控件重开/Compile及保全，无新增Core/网络/Push/applied证明。
+
+必要原件已逐字节核验并保全至 `/work/xui/.local/vless-cross-node-copy/2117/`：`worker-origin`承接原1447项及原delivery-manifest，`pm-origin`承接原作者/17文件seal/新DB-key/完整执行结果和binary；`PRESERVATION.json`逐项记录原路径→稳定路径/bytes/hash，不复制checkout/cache/Gitadmin。精确最终 review head、merge、Worker自然终态/验收/archive及干净detached树回收事实落 [Issue #2117](https://github.com/wcyws/xui/issues/2117)、原role-mailbox和该稳定目录 `PATH_MAP.md`。PM自身assigned tree/branch留SUPERVISOR；旧2115/2113/2111/2109/2107/null-r2/失败/六Sockopt/c002/PM17/old-stack及其它资源保持。

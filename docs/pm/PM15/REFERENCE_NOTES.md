@@ -138,7 +138,7 @@ PM另从固定 commit 取得完整 v2rayN 原 ServiceLib，实读 CoreConfigCont
 
 本任PM实际核固定3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e` 与Xray `5ca6f4b7d4dc20a881d4330e498892697627ec0c`，只读 `OutboundsTab.tsx:175–265`、`inbound-clone.ts`，Xray `app/proxyman/outbound/outbound.go:80–130`、`transport/internet/dialer.go:250–292`、`transport/internet/splithttp/dialer.go:360–427,467`。采用显式目标候选/独立append/原编辑保存、tag精确handler查找与下载独立socket；不采JSON roundtrip、身份/端口重置、自动清引用/推送。parent penetrate的Core内存覆盖不取消一层typed保存下载引用。只代码阅读，不新增Core/网络证明。
 
-实际XUI provider/caller确认：普通reader的service_uuid空与matching shape；原CreateOutbound逐段clone尚缺id/level独立指针；saved source/target一次GetTx→pure→原Patch/SaveTx；download是一层typed aggregate，template有独立六类gate。完整边界与三映射/target dangling保留见[唯一本题合同](workers/cross-node-vless-outbound-copy.md)，具体clone/DTO组织自主。历史六类Reference和defaultFreedom集合缺口继续保留。
+实际XUI provider/caller确认：普通reader的service_uuid空与matching shape；基线CreateOutbound逐段clone缺id/level独立指针，本题已补完整独立clone；saved source/target一次GetTx→pure→原Patch/SaveTx；download是一层typed aggregate，template有独立六类gate。完整边界与三映射/target dangling保留见[唯一本题合同](workers/cross-node-vless-outbound-copy.md)，具体clone/DTO组织自主。历史六类Reference和defaultFreedom集合缺口继续保留。
 
 ## 已交两P0跨节点入站Copy #1962
 
