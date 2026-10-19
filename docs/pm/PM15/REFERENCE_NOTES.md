@@ -1,5 +1,11 @@
 # PM15 Reference实读
 
+## 普通 VLESS 单出站模板 #2119
+
+PM15-2119 本人在 assigned `8711f7ee9eacb4d122aded4a0c50b8991f516306` 核五原派单、完整启动链/适用spec及实际 snapshot/Tx/HTTP/REST/TemplatesPage/pure/普通reader/原Save/Frozen/store provider。共享 `supported` 服务 nodeProtocols，单出站资格须独立 ordinary matching；原 node模板/NodeClone 两inbound/六outbound边界保持。固定 Reference 三 checkout/HEAD/适用完整函数及选择列在[唯一任务](workers/vless-outbound-templates.md#固定-reference-与选择)，实际 source hashes 在 assigned `.local/vless-outbound-templates/startup/reference-read.json`；选择明确持久定义/独立实例、目标准确tag、原编辑器，不采live profile/finalJSON/healing/rename-delete传播/JSON clone/自动Apply。
+
+PM 派前独立编写 Juniper/Marigold/Opal/Saffron/Larch input、12完整Document/9full12/5完整snapshot及安全metadata/current转换、生成自己新DB-key并封存source/hash；没有读取actual/新helper，尚无产品运行。Worker必须本人取实际版本及完整source/不同输入/预期，PM后续审完整材料再首次正常生产亲跑。旧#2117/全部模板及Clone已验版本只读复用，阅读与派前封存不当PASS；current/实际验证只取本任务。
+
 ## 已有配置目标显式整份模板替换 #1997
 
 PM15-1997本人从assigned基线f635057c读原assignment/intake/path-audit/cycle、实际启动链/current与PRODUCT/ARCHITECTURE适用段；三行原源/MD八字段逐字核对，完整适用catalog/API与直接provider/consumer本人实读。F04/instantiateNode/readNodeSnapshot/types、现HTTP decoder、TemplatesPage/REST、Patch/copyDraftTx/GetTx/SaveTx、全部Binding ListByNodeTx、原同root/router、Xray Save/Clients Assign/CompileFrozen/BuildNodeIR已有，无新增provider/tx/迁移必要。完整范围/input-oracle/材料只有[node-template-replace](workers/node-template-replace.md)；阅读不当产品PASS，原件在本人 `.local/node-templates/replace-intake/`。
