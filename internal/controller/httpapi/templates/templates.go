@@ -102,7 +102,7 @@ func (p *instantiateRequest) UnmarshalJSON(b []byte) error {
 	node := kind != nil && *kind == "node"
 	inbound := kind != nil && *kind == "inbound"
 	for k := range fields {
-		allowed := k == "target_node_id" || k == "tag" || k == "dialer_proxy_outbound_id" || (!inbound && k == "dependency_outbound_id") || (inbound && (k == "type" || k == "port" || k == "default_outbound_id"))
+		allowed := k == "target_node_id" || k == "tag" || k == "dialer_proxy_outbound_id" || (!inbound && (k == "dependency_outbound_id" || k == "download_dialer_proxy_outbound_id")) || (inbound && (k == "type" || k == "port" || k == "default_outbound_id"))
 		if node {
 			allowed = k == "type" || k == "target_node_id" || k == "api_address" || k == "replace_document"
 		}
@@ -118,6 +118,7 @@ func (p *instantiateRequest) UnmarshalJSON(b []byte) error {
 		Tag        *string `json:"tag"`
 		Dependency *string `json:"dependency_outbound_id"`
 		Dialer     *string `json:"dialer_proxy_outbound_id"`
+		Download   *string `json:"download_dialer_proxy_outbound_id"`
 		Default    *string `json:"default_outbound_id"`
 		Port       *int    `json:"port"`
 		Replace    *bool   `json:"replace_document"`
@@ -146,6 +147,13 @@ func (p *instantiateRequest) UnmarshalJSON(b []byte) error {
 		p.Input.DefaultOutboundID = *wire.Default
 	} else {
 		p.Input.DependencyOutboundID = *wire.Dependency
+		if _, present := fields["download_dialer_proxy_outbound_id"]; present {
+			if wire.Download == nil {
+				p.Invalid = true
+				return nil
+			}
+			p.Input.DownloadDialerProxyOutboundID = *wire.Download
+		}
 	}
 	return nil
 }

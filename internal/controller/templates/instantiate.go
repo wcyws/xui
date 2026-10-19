@@ -17,10 +17,10 @@ func (s *Service) InstantiateTemplate(ctx context.Context, id string, input Inst
 		return InstantiateResult{}, derrors.New(derrors.CodeInvalid, "template instantiation input is invalid")
 	}
 	if input.Type == "node" {
-		if input.APIAddress == "" || input.Tag != "" || input.Port != 0 || input.DefaultOutboundID != "" || input.DependencyOutboundID != "" || input.DialerProxyOutboundID != "" {
+		if input.APIAddress == "" || input.Tag != "" || input.Port != 0 || input.DefaultOutboundID != "" || input.DependencyOutboundID != "" || input.DialerProxyOutboundID != "" || input.DownloadDialerProxyOutboundID != "" {
 			return InstantiateResult{}, derrors.New(derrors.CodeInvalid, "template instantiation input is invalid")
 		}
-	} else if input.ReplaceDocument || input.Tag == "" || input.APIAddress != "" || (input.Type != "" && input.Type != "inbound") || (input.Type == "inbound" && (input.Port < 1 || input.Port > 65535 || input.DependencyOutboundID != "")) || (input.Type == "" && (input.Port != 0 || input.DefaultOutboundID != "")) {
+	} else if input.ReplaceDocument || input.Tag == "" || input.APIAddress != "" || (input.Type != "" && input.Type != "inbound") || (input.Type == "inbound" && (input.Port < 1 || input.Port > 65535 || input.DependencyOutboundID != "" || input.DownloadDialerProxyOutboundID != "")) || (input.Type == "" && (input.Port != 0 || input.DefaultOutboundID != "")) {
 		return InstantiateResult{}, derrors.New(derrors.CodeInvalid, "template instantiation input is invalid")
 	}
 	if err := s.available(); err != nil {
@@ -62,7 +62,7 @@ func (s *Service) InstantiateTemplate(ctx context.Context, id string, input Inst
 		if err != nil {
 			return err
 		}
-		if (original.DependencyOutboundID == "") != (input.DependencyOutboundID == "") || (original.Sockopt.DialerProxy == "") != (input.DialerProxyOutboundID == "") {
+		if (original.DependencyOutboundID == "") != (input.DependencyOutboundID == "") || (original.Sockopt.DialerProxy == "") != (input.DialerProxyOutboundID == "") || (downloadDialer(original) == "") != (input.DownloadDialerProxyOutboundID == "") {
 			return derrors.New(derrors.CodeInvalid, "each saved reference requires its explicit target choice")
 		}
 		if input.DependencyOutboundID != "" {
@@ -70,14 +70,16 @@ func (s *Service) InstantiateTemplate(ctx context.Context, id string, input Inst
 				return err
 			}
 		}
-		dialerTag := ""
-		if input.DialerProxyOutboundID != "" {
-			dialer, err := uniqueCopyOutbound(target.Document.Outbounds, input.DialerProxyOutboundID)
+		resolveDialerTag := func(id string) (string, error) {
+			if id == "" {
+				return "", nil
+			}
+			dialer, err := uniqueCopyOutbound(target.Document.Outbounds, id)
 			if err != nil {
-				return err
+				return "", err
 			}
 			if dialer.Tag == "" {
-				return derrors.New(derrors.CodeInvalid, "selected dialer outbound has no tag")
+				return "", derrors.New(derrors.CodeInvalid, "selected dialer outbound has no tag")
 			}
 			count := 0
 			for _, v := range target.Document.Outbounds {
@@ -86,15 +88,23 @@ func (s *Service) InstantiateTemplate(ctx context.Context, id string, input Inst
 				}
 			}
 			if count != 1 {
-				return derrors.New(derrors.CodeInvalid, "selected dialer outbound tag is not unique")
+				return "", derrors.New(derrors.CodeInvalid, "selected dialer outbound tag is not unique")
 			}
-			dialerTag = dialer.Tag
+			return dialer.Tag, nil
+		}
+		dialerTag, err := resolveDialerTag(input.DialerProxyOutboundID)
+		if err != nil {
+			return err
+		}
+		downloadDialerTag, err := resolveDialerTag(input.DownloadDialerProxyOutboundID)
+		if err != nil {
+			return err
 		}
 		occupied := make(map[string]bool)
 		for _, v := range target.Document.Outbounds {
 			occupied[v.ID] = true
 			occupied[v.DependencyOutboundID] = true
-			if v.Tag == input.Tag || (v.Sockopt.DialerProxy != "" && v.Sockopt.DialerProxy == input.Tag) {
+			if v.Tag == input.Tag || (v.Sockopt.DialerProxy != "" && v.Sockopt.DialerProxy == input.Tag) || (downloadDialer(v) != "" && downloadDialer(v) == input.Tag) {
 				return derrors.New(derrors.CodeConflict, "target outbound tag is reserved")
 			}
 		}
@@ -112,7 +122,7 @@ func (s *Service) InstantiateTemplate(ctx context.Context, id string, input Inst
 			}
 		}
 		// Go checks structural correspondence with the persisted carrier, including JSON tags.
-		created, err := outbound.CreateOutbound(input.TargetNodeID, outbound.CreateInput{Source: outbound.OutboundConfig(original), ID: newID, Tag: input.Tag, DependencyOutboundID: input.DependencyOutboundID, DialerProxy: dialerTag})
+		created, err := outbound.CreateOutbound(input.TargetNodeID, outbound.CreateInput{Source: outbound.OutboundConfig(original), ID: newID, Tag: input.Tag, DependencyOutboundID: input.DependencyOutboundID, DialerProxy: dialerTag, DownloadDialerProxy: &downloadDialerTag})
 		if err != nil {
 			return err
 		}

@@ -19,7 +19,7 @@ export async function testTemplatesREST(assert: any) {
     },
     created_at: time,
     updated_at: time,
-    references: { dependency_required: false, dialer_proxy_required: false },
+    references: { dependency_required: false, dialer_proxy_required: false, download_dialer_proxy_required: false },
     environment: [],
   };
   const calls: { path: string; init?: RequestInit }[] = [];
@@ -39,6 +39,11 @@ export async function testTemplatesREST(assert: any) {
     if (get.ok) assert.equal(String(get.value.version), "9223372036854775807");
     assert.equal(calls.at(-1)?.path, "/api/v1/templates/%20id%2F%3F%20");
     assert.equal(calls.at(-1)?.init?.body, undefined);
+    respond({...view, protocol: "vless"});
+    assert.equal((await restApiClient.getTemplate(view.id)).ok,true);
+    for (const references of [{dependency_required:false,dialer_proxy_required:false},{...view.references,download_dialer_proxy_required:null},{...view.references,extra:false}]) {
+      respond({...view,references});assert.equal((await restApiClient.getTemplate(view.id)).ok,false);
+    }
     const input = {
       type: "outbound" as const,
       name: "name",
@@ -60,7 +65,7 @@ export async function testTemplatesREST(assert: any) {
     assert.equal((await restApiClient.deleteTemplate(view.id)).ok, true);
     assert.equal(calls.at(-1)?.init?.body, undefined);
     for (const data of [
-      { ...view, protocol: "vless" },
+      { ...view, protocol: "vmess" },
       { ...view, source: null },
       null,
       { payload: "secret" },
@@ -126,6 +131,16 @@ export async function testTemplatesREST(assert: any) {
         raw_patch: { present: false, value: null },
       },
     };
+    const outboundRequest = {
+      target_node_id: "target", tag: "ordinary literal", dependency_outbound_id: "dependency",
+      dialer_proxy_outbound_id: "common", download_dialer_proxy_outbound_id: "download",
+    };
+    const outboundResult = {template_id: view.id, template_version: 2, outbound_id: "outbound-2", draft: savedDraft};
+    for (const request of [outboundRequest, {target_node_id: "target", tag: "ordinary literal", dependency_outbound_id: "", dialer_proxy_outbound_id: ""}]) {
+      respond(outboundResult);
+      assert.equal((await restApiClient.instantiateTemplate(view.id, request)).ok, true);
+      assert.deepEqual(parse(String(calls.at(-1)?.init?.body)), request);
+    }
     const node = {
       id: view.id, name: "whole node", type: "node",
       schema_version: "xui-node-template/v1", version: view.version,

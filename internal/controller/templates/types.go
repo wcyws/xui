@@ -53,8 +53,9 @@ type OutboundSnapshot struct {
 	Outbound      drafts.OutboundConfig `json:"outbound"`
 }
 type TemplateReferences struct {
-	DependencyRequired  *bool `json:"dependency_required,omitempty"`
-	DialerProxyRequired bool  `json:"dialer_proxy_required"`
+	DownloadDialerProxyRequired *bool `json:"download_dialer_proxy_required,omitempty"`
+	DependencyRequired          *bool `json:"dependency_required,omitempty"`
+	DialerProxyRequired         bool  `json:"dialer_proxy_required"`
 }
 type EnvironmentValue struct {
 	Name  string `json:"name"`
@@ -101,10 +102,10 @@ type DeleteReport struct {
 	TemplateID string `json:"template_id"`
 }
 type InstantiateInput struct {
-	TargetNodeID, Tag, DependencyOutboundID, DialerProxyOutboundID, Type, DefaultOutboundID string
-	APIAddress                                                                              string
-	Port                                                                                    int
-	ReplaceDocument                                                                         bool
+	TargetNodeID, Tag, DependencyOutboundID, DialerProxyOutboundID, DownloadDialerProxyOutboundID, Type, DefaultOutboundID string
+	APIAddress                                                                                                             string
+	Port                                                                                                                   int
+	ReplaceDocument                                                                                                        bool
 }
 type InstantiateResult struct {
 	Type            string       `json:"type,omitempty"`
