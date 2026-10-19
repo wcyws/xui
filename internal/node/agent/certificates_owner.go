@@ -172,6 +172,10 @@ func consumesCertificatePaths(raw []byte, certificatePath, keyPath string) (bool
 	if err := json.Unmarshal(raw, &value); err != nil {
 		return false, err
 	}
+	if _, ok := value.(map[string]any); !ok {
+		return false, errors.New("active Core config is not an object")
+	}
+	var malformed error
 	var visit func(any) bool
 	visit = func(value any) bool {
 		switch v := value.(type) {
@@ -180,13 +184,25 @@ func consumesCertificatePaths(raw []byte, certificatePath, keyPath string) (bool
 				if k == "tlsSettings" {
 					tls, ok := item.(map[string]any)
 					if !ok {
+						if item != nil {
+							malformed = errors.New("active TLS settings shape is unknown")
+						}
 						continue
 					}
-					entries, _ := tls["certificates"].([]any)
+					entries, ok := tls["certificates"].([]any)
+					if !ok && tls["certificates"] != nil {
+						malformed = errors.New("active TLS certificate list shape is unknown")
+					}
 					for _, entry := range entries {
-						pair, _ := entry.(map[string]any)
+						pair, ok := entry.(map[string]any)
+						if !ok {
+							malformed = errors.New("active TLS certificate shape is unknown")
+						}
 						for _, field := range []string{"certificateFile", "keyFile"} {
-							path, _ := pair[field].(string)
+							path, ok := pair[field].(string)
+							if !ok && pair[field] != nil {
+								malformed = errors.New("active TLS file path shape is unknown")
+							}
 							if path != "" && (filepath.Clean(path) == filepath.Clean(certificatePath) || filepath.Clean(path) == filepath.Clean(keyPath)) {
 								return true
 							}
@@ -206,5 +222,6 @@ func consumesCertificatePaths(raw []byte, certificatePath, keyPath string) (bool
 		}
 		return false
 	}
-	return visit(value), nil
+	active := visit(value)
+	return active, malformed
 }

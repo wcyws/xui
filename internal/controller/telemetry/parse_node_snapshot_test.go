@@ -508,3 +508,24 @@ func TestRuntimeConfirmationExtensionIsIndependent(t *testing.T) {
 		t.Fatal("provider section error lost", err)
 	}
 }
+
+func TestCertificateAutonomyExtensionFailureDoesNotPoisonOriginalSnapshot(t *testing.T) {
+	for _, extension := range []string{
+		`{"value":{"node_id":"node","observed_at":"2026-10-19T13:00:00Z","profiles":[]},"duration_ns":1,"error":null}`,
+		`{"value":{"node_id":"node","observed_at":"2026-10-19T13:00:00Z","profiles":[{"node_id":"another","profile_id":"p","received_at":"2026-10-19T13:00:00Z"}]},"duration_ns":1,"error":null}`,
+		`{"value":null,"duration_ns":1,"error":"private raw failure"}`,
+	} {
+		data := strings.TrimSuffix(validParserData(), "}") + `,"certificate_autonomy":` + extension + `}`
+		observation, err := controllertelemetry.ParseNodeSnapshot([]byte(parserResponse(data)))
+		if err != nil || observation.Certificates.Error != nil || observation.Traffic.Error != nil || observation.CertificateAutonomy == nil {
+			t.Fatalf("extension poisoned original snapshot: %v", err)
+		}
+		if strings.Contains(extension, `"profiles":[]`) {
+			if observation.CertificateAutonomy.Error != nil {
+				t.Fatal("valid empty observation unavailable")
+			}
+		} else if observation.CertificateAutonomy.Error == nil || *observation.CertificateAutonomy.Error != "certificate_autonomy.unavailable" {
+			t.Fatal("invalid or unsafe extension was exposed")
+		}
+	}
+}

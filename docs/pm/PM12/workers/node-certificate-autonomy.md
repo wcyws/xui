@@ -163,3 +163,43 @@ Worker `01a1544c-f4ea-7870-a556-ce218f2a7789` / turn `01a1544c-f5b6-7571-baad-6f
 证明边界：使用本地自签PEM及明确的本次客户端信任，只证明owner/Core/TLS接缝，不证明DNS-01、CA签发或公开信任。首个marker准备遗漏显式Freedom loopback allow而失败，已仅通过原typed Save/Compile/Push修正fixture；之后新候选的指纹/正负连接独立重验通过。VM原磁盘满，标准`apt-get clean`清下载缓存后继续，原DB/config/unit和精确二进制已保全，未清旧Role证据。expiry/A耗尽、准确counter/source保全、必要真实失败恢复、正常Certificates/Task/SSH及外部自治全链仍在实现/待证，不能把本检查点当交付。
 
 本人已读固定acme.sh initpath、issue本地key/CSR/DNS、renew/skip/install及dns_cf全文；同pin的lego writer/reader/PEM list、固定Xray TLS热读/Build、固定X-Panel显式DNS流程与TLS表单。采用Node本地state/候选隔离/真实文件事实，拒绝裸cron/upgrade/reloadcmd、默认wildcard/CA及key输出。固定head/blob/hash来源按上节共享索引核读，旧仓储原字节承接表随实际适配补齐，不预写采用。
+
+PM首接缝审阅后的恢复修正：Node `result.json` 现在只保留三个有界事实 `last_attempt/current/last_check`，分别投影为安全 snapshot 的 `last_operation/current_operation/last_check`。due 判断先于实际 attempt；not-due/acme skip 不覆盖最近实际 issue/renew 的 commit/recovery；进程中断的 current 保留为 unknown，不重放旧作业。真实本地错误域名 PEM 经 F05 拒绝后，重开服务再作公开 now 的 not-due 检查仍能回读该失败及安装事实；此测试合成 domain 时间只验证状态分离，不冒充真实 CA due。证书 policy/result 恢复失败记录固定诊断并使本域 unavailable，原 Agent registry/五段 snapshot/health/独立 Apply 继续启动。对应 `TestDailySkipAndRestartPreserveRealFailedAttempt` 与 `TestCertificateRecoveryErrorKeepsOriginalAgentCommands` 通过；原持久 snapshot 启停检查通过。
+
+中心/SPA 实装：同 caller DB/SecretCodec/TaskRepo/Dispatcher/SSH manager 注册本页九条 REST；三个 Save 是纯本地保存，Issue/renew 返回原九字段 Task（202），只有 `certificate.issue/renew` 两 kind。私有 admission 保存冻结 token，持久 payload 为 `{node_id,profile_id,outcome,phase,error_code?,policy,operation}`，中断分类为 failed/unknown 而不重建 admission。`policy` 仅收到 receipt，`operation` 为上述 Node 安全事实。`GET .../certificates` 返回 `{node_id,saved_profiles,installations,installation_error,autonomy,autonomy_error,received_at,read_at,error_code}`，其中 installations 保原 F07 DTO；读操作只执行原 snapshot。新增段失败/身份不配对只降级本段。
+
+新 migration 为3011/create_dns_providers、3012/create_hostnames、3013/create_certificate_profiles；provider token 在原 codec 下加密，hostname 显式 Node/provider FK，profile 以 hostname/node 复合 FK 固定归属。DeleteUnused 在原事务增加 hostname/profile 两类占用。前向迁移/重开测试对应记录现在25条、最高3013，旧3008/3009/3010身份和SQL未变；这不是重验或改写 #2121 的原失败事实。
+
+正常生产 build 与真实 SPA 已运行：`.local/certificate-autonomy-2127/{xpanel-controller,controller.db,controller-key}` 为同一 DB/key 入口，浏览器材料 `browser-evidence/` 及 `browser-evidence-second-controller/` 含三个保存响应、fresh-browser回读与截图。输入为明确的无授权 fixture token、`cedar.invalid`、明确标准 staging URL 与 Node 固定路径；没有发送 DNS/CA 请求。Save 只产生三个 POST保存请求，HTTP无token/密文，password field保存后清空；生产 Controller 重启后原 rows 仍在。实际 VM 新二进制 SHA 与原二进制保全见后续资源清单；真实 snapshot 有自治空列表及正常 health，不用dev marker猜源码。
+
+旧成果承接（完整 head 取上节固定 heads，实际 Git 原字节与索引比对在本人 `old-adoption-blobs.json`）：
+
+| 原PR | 实读采用 blob（repository 除注明外） | 当前适配/保全 |
+|---|---|---|
+| #247 | `d91e5fd930943af386d2b90f2db12c1c06491c6b`；types `9649817f3bf7643ebe9803a5e06b8364f80ed7a3`；migration `12aa72161246bd4c00cb57e2fd5cd70de3ae6106` | 参数 INSERT/不覆盖/UTC；改为 typed zone+加密token，不复用旧3008 |
+| #249 | `e1901a81fd2a67d43ed634e86caeb91bfa8fe487` | 安全有序provider列表 |
+| #251 | `d3309162cc3349610e56d9de0b031eb7918496ff`；types `24c14f437dad6608a8481fd871100836047ab82e`；migration `da1692baad9b602522a6349e399b6f9d70e3272c` | typed hostname→Node/provider关系，不复用旧3009 |
+| #253 | `0a2c7c67008d5b5fcab2a87fe21cf5bb4feeefac` | UpdateHostname未承接；原PR/branch保留，不合入或清理 |
+| #255 | `cdc4255dccb73592ef0760258b9835771a0b6dc0`；types `069a77f81e486625bee8b2ddf206a2add8f81a3e` | 有序hostname列表；实际应用node/provider filter |
+| #257 | `c8d3595c2a0cad991d92de3585cf0d5c927f07a4`；types `e0c7fdc5b9ae37fe3942960d55b71e7d6f12b150`；migration `7e62a31da68661ef7e5c359855995fbde0481bc5` | typed profile/FK与明确CA/路径，不复用旧3010 |
+| #259 | `986c72e03361930f57f37adf466ed7dc6d9fffa6`；types `b1890812c411d905d8588471a03254b6cd2f63e6` | 精确Node filter/有序profile列表，拒绝opaque Payload |
+
+新增直接装配边供PM同步：BuildController→新CF/profile repository+certificates.Service→原codec/NodeRepo/TaskCreator/Dispatcher/SSH transport；router→certificate handlers→Service；StartController→本域RecoverInterrupted；Service.HandleTask→原transport.Run→正常CLI；status→原ReadNodeObservation→ParseNodeSnapshot；Node detail saved projection→独立自治段。没有独立 policy REST/Task 或第二Dispatcher，TLS Draft/Compile/Push源链未改。affected HTTP保存/重开/占用、前向迁移与router fixture、新段失败隔离测试及Web production build已通过；外部完整Issue/renew仍受原输入gate。
+
+后续真实 VM 材料补齐（仍无外部授权）：中心停止期间，本地候选等待18秒跨过 Node 收到的明确 expiry；正常 owner tick 继续，之后提交使用当前限制。`owner-expiry-mapped.json` 的 source 前后 SHA相同，施限回执为 allow允许、B0/quota_exhausted拒绝、expiry/expired拒绝；新连接实际 marker 正负与叶指纹一致。原 fixture 曾漏掉既有统计来源ID，原collector真实报 node_reconcile（未改计数）；经原 Save/Compile/Push补留原scope映射后，raw tick为complete、原Node方向lifetime121373/120710及cycle242083保留，之后候选更新没有额外Push。保留原不充分材料，正式计数证据采用 `owner-expiry-mapped.json` 与其 `*-checked.json`。
+
+`owner-persist-failure.json`：本次SQL触发器在两文件真实替换后使F05持久化失败；本次备份真实恢复旧字节/0644与0600，RuntimeRecovery按当前B0/expiry恢复complete，原操作仍失败，source与准确counter保留。`owner-a0.json`：候选等待后同owner收到A=0，更新重建的实际回执删除业务inbounds，三身份新连接均connect_refused，Agent DB/Core管理health正常；这时没有TLS leaf观测，材料不补造指纹。`owner-blocked.json`：另一次本次恢复施限失败留下partial/blocked；去掉故障后重复策略、后续tick及证书重试均不旁路，重试为owner_blocked且未开始F05。测试首次故障误碰owner启动tick，原失败 `owner-blocked-prebarrier.*` 保留；入口已先经owner读请求等真实初始tick结束，再只给本次恢复注入故障后通过，不把初始失败当产品通过。
+
+真实正常命令材料：`policy-receipt.json`、`policy-reopened-snapshot.json` 为正常xnode policy apply→UDS→Agent持久收到并重启后立即daily skip；policy0600。中心 `task-policy-failed.json` 是正常Issue Task→原认证SSH→CLI/UDS，按预备的固定路径不配对真实失败在policy阶段，未调用ACME；共享SSH非零退出仍带有效Node失败data，consumer已保留已知失败与原cause，只有丢失/无效回包为unknown。`center-facts.json` 为纯GET回读。VM安装固定client只下载核hash的acme.sh/dns_cf并执行--version（v3.1.5）；`acme-client-prepared.json` 两hash与固定Reference一致、脚本0600，不接触DNS或CA。
+
+本次最终可运行材料在 `tools/certificate-autonomy-proof/{README.md,browser.mjs,proof.py,node-proof.sh}`。新增必要验证：not_installed/not_issued/state_unavailable/not_due分开；公开now只判断实际domain时间；实际shell及其child整组取消/收集，取消后的晚到本地候选不提交；域恢复损坏时原health provider与Apply验证确实可达。局部测试fixture无managed Core时仍保原core-unhealthy事实，不能将其写成Core healthy。最终二进制/VM资源及交回权以本人 `.local/certificate-autonomy-2127/worker-result.json` 为准。真实外部DNS等待、CA issue/renew与共享真实renew完成仍未执行；不能把本地候选等待/合成domain时间/force当自然生产due或公开信任。
+
+最终产品字节固定在 `4a75eab412bcb9a30f912979a42c5362a585e215`，干净工作树构建的正常xnode/Agent/Controller与原VM二进制hash见 `binary-manifest.json`。同head构建的真实owner入口再次运行，`owner-final-4a75.json` 保留非零raw基线及准确lifetime/cycle、source；`tls-final-4a75.json` 新叶SHA256 `154601f573a2bbd935af34efb854bfd0c95e2c14ad7f9b244c6955b351f5821f` 与当前文件相同，allow新连接有marker、B0/expiry无marker。原A0证据之后仅用原Node A接口恢复A=33554432，没有额外Push；实际新连接产生的后续delta在 `final-runtime-facts.json`/最终交回状态中单列，不能把早先242083当最终冻结读数。保留旧counter来源标签是当前VM后续独立fixture的必要前提。
+
+正常生产Controller同DB/key实际重启分类旧queued Task的raw为 `controller-restart-unknown-task.json`（显式SQL准备一条旧进程queued fixture）；结果failed/unknown，payload为process_interrupted，无Node重放。最终正常SPA纯GET真实Node事实见 `browser-final-facts.{json,png}`，无JS page error，Node两策略分别显示not_installed/state_unavailable，不补造实际ACME操作或加载成功。Worker本地Controller已停止，Node仍正常运行其owner/timer。
+
+材料退出修正仅改proof/test：VM driver收到信号时先取消并收集独占测试owner，再重启正常Agent。`owner-interrupted-check.json` 是真实SIGTERM定向证据：driver143、owner context canceled、有效文件字节未变、Agent恢复active。正常产品二进制未改变；相应脚本与测试入口给PM从最终提交重建。用于关键raw的实际旧proof可执行文件另存本人 `.local` 并列hash，不拿后来重建的二进制冒充旧执行。此修正不重跑旧产品矩阵。
+
+VM最终交回清单、单写者交回时点、当前NodeID/source/统计映射/端口/策略/进程、原备份及必要恢复入口、各材料实际执行与缺项统一在 `.local/certificate-autonomy-2127/worker-result.json`。完整外部链尚未交付；必须输入为用户授权hostname、CF zone及token受限文件/实际权限。未指定测试CA沿原合同使用明确标准staging，optional account_email不构成新增gate。外部输入到达且PM再次交清同VM单写者后，本原Worker继续实际Issue/renew与对应全链证明，不新建Role/分支/PR。
+
+材料保全补注：`current.pem` 只代表最新读取的公开PEM；首checkpoint叶与expiry恢复叶、A0叶另存 `first-owner-leaf.pem`、`expiry-recovered-leaf.pem`、`a0-installed-leaf.pem`，从本次F05保留的公开证书备份取回并按原raw SHA独立核对。最终叶另存 `leaf-final-4a75.pem`。私钥均留Node。最终owner实跑二进制 `agent-proof-runtime-4a75.test`（e160ddad…）和中断实跑/最终可运行 `agent-proof.test`（4bf2030a…）分列，不以覆盖文件冒充原执行；首checkpoint旧test二进制没有保留，固定source/raw与上述公开叶仍在，最终相同接缝已以4a75固定产物重跑并完整保全。该缺项不回写其他Issue的历史事实。

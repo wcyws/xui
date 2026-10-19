@@ -15,3 +15,5 @@ export { ClientsPage } from './ClientsPage';
 export { TemplatesPage } from './TemplatesPage';
 
 export { StatisticsPage } from './StatisticsPage';
+
+export { CertificatesPage } from './CertificatesPage';

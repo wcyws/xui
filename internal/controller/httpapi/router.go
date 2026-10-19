@@ -5,8 +5,10 @@ import (
 	"log/slog"
 	"net/http"
 
+	domaincertificates "github.com/wcyws/xui/internal/controller/certificates"
 	controllerdashboard "github.com/wcyws/xui/internal/controller/dashboard"
 	bootstraphttp "github.com/wcyws/xui/internal/controller/httpapi/bootstrap"
+	certificatehttp "github.com/wcyws/xui/internal/controller/httpapi/certificates"
 	clienthttp "github.com/wcyws/xui/internal/controller/httpapi/clients"
 	credentialhttp "github.com/wcyws/xui/internal/controller/httpapi/credentials"
 	dashboardhttp "github.com/wcyws/xui/internal/controller/httpapi/dashboard"
@@ -25,7 +27,7 @@ const (
 	// EventRouterBuilt identifies the single construction-time router log.
 	EventRouterBuilt = "HTTP_ROUTER_BUILT"
 
-	routerRouteCount = 69
+	routerRouteCount = 78
 )
 
 // Services is the caller-owned dependency bundle for BuildRouter. It contains
@@ -33,6 +35,7 @@ const (
 // create/list/update/SSH test, Task read/list, and system operation service
 // seams, the optional dashboard summary reader, and the injected SPA handler.
 type Services struct {
+	Certificates               *domaincertificates.Service
 	NodeTrafficHistoryReader   dashboardhttp.NodeTrafficHistoryReader
 	ClientTrafficHistoryReader dashboardhttp.ClientTrafficHistoryReader
 	NodeScopeHistoryReader     dashboardhttp.NodeScopeHistoryReader
@@ -113,6 +116,14 @@ func BuildRouter(services Services) http.Handler {
 	api.Handle("POST /api/v1/nodes/{id}/system/services/remove", systemopshttp.NewProviderCleanupHandler(services.ProviderCleaner))
 	api.Handle("POST /api/v1/nodes/{id}/system/tuning", systemopshttp.NewNetworkTuningHandler(services.NetworkTuner))
 	api.Handle("POST /api/v1/nodes/{id}/commands", systemopshttp.NewCustomCommandHandler(services.CustomCommandRunner))
+	for _, entry := range []struct{ route, action string }{
+		{"POST /api/v1/cloudflare/providers", "providers.create"}, {"GET /api/v1/cloudflare/providers", "providers.list"},
+		{"POST /api/v1/hostnames", "hostnames.create"}, {"GET /api/v1/hostnames", "hostnames.list"},
+		{"POST /api/v1/certificate-profiles", "profiles.create"}, {"GET /api/v1/certificate-profiles", "profiles.list"},
+		{"POST /api/v1/nodes/{id}/certificates/issue", "issue"}, {"POST /api/v1/nodes/{id}/certificates/renew", "renew"}, {"GET /api/v1/nodes/{id}/certificates", "status"},
+	} {
+		api.Handle(entry.route, certificatehttp.NewHandler(services.Certificates, entry.action))
+	}
 	api.Handle("POST /api/v1/nodes/{id}/system/upgrade", systemopshttp.NewSystemUpgradeHandler(services.SystemUpgrader))
 	api.Handle("POST /api/v1/nodes/{id}/system/reboot", systemopshttp.NewNodeRebootHandler(services.NodeRebooter))
 	api.Handle("GET /api/v1/nodes/{id}/system/kernel/default", systemopshttp.NewKernelDefaultHandler(services.KernelDefaultReader, nil))

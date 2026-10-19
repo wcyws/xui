@@ -1125,3 +1125,5 @@ export interface ClientTrafficHistory {
  from: string; to: string; history_migration_at: string; read_at: string;
  items: ClientTrafficHistoryItem[]; next_cursor: string | null;
 }
+
+export type { CloudflareProvider, CreateCloudflareProvider, CertificateHostname, CreateCertificateHostname, CertificateProfile, CreateCertificateProfile, CertificateStatus } from '../features/certificates/types';

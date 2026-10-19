@@ -39,7 +39,7 @@ func TestPolicyPersistenceAndIndependentSafeResult(t *testing.T) {
 		t.Fatal("token exposed")
 	}
 	result, err := reopened.RenewCertificates(context.Background(), time.Now(), p.ProfileID, false)
-	if err != nil || result.Outcome != "skipped" || result.SkipReason != "not_issued" {
+	if err != nil || result.Outcome != "skipped" || result.SkipReason != "not_installed" {
 		t.Fatal(result, err)
 	}
 	p.CertificatePath = filepath.Join(root, "another.pem")

@@ -9,6 +9,7 @@ import (
 
 	traffic "github.com/wcyws/xui/internal/contracts/traffic"
 	"github.com/wcyws/xui/internal/controller/nodes"
+	"github.com/wcyws/xui/internal/node/cert"
 )
 
 // NewSavedObservationViewReader parses the same stored command bytes with the
@@ -27,6 +28,11 @@ func NewSavedObservationViewReader(reader SavedObservationReader) func(context.C
 			return nil, err
 		}
 		v := projectObservation(o)
+		if a := v.CertificateAutonomy; a != nil && a.Value != nil && a.Value.NodeID != id {
+			code := "certificate_autonomy.target_mismatch"
+			a.Value = nil
+			a.Error = &code
+		}
 		v.NodeID = id
 		v.ReceivedAt = saved.ReceivedAt
 		return &v, nil
@@ -50,6 +56,7 @@ func safeUnavailable(raw map[string]string) map[string]string {
 	for k := range raw {
 		result[k] = "unavailable"
 	}
+
 	return result
 }
 func projectObservation(o NodeObservation) nodes.SavedObservationView {
@@ -175,6 +182,19 @@ func projectObservation(o NodeObservation) nodes.SavedObservationView {
 			section.Error = &code
 		}
 		result.XrayOnline = &section
+	}
+	if a := o.CertificateAutonomy; a != nil {
+		var value *cert.AutonomyObservation
+		if a.Error == nil {
+			v := a.Value
+			value = &v
+		}
+		section := safeSection(value, a.DurationNS, a.Error)
+		if a.Error != nil {
+			code := "certificate_autonomy.unavailable"
+			section.Error = &code
+		}
+		result.CertificateAutonomy = &section
 	}
 	return result
 }
