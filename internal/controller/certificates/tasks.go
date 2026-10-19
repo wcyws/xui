@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"golang.org/x/crypto/ssh"
 	"time"
 
 	"github.com/wcyws/xui/internal/contracts/command"
@@ -128,9 +129,10 @@ func (s *Service) HandleTask(ctx context.Context, task contracttask.Task) error 
 // runCommand separates a truthful failed Node response from a lost or invalid
 // receipt. Raw stdout/stderr and Node error strings are never persisted.
 func (s *Service) runCommand(ctx context.Context, nodeID, name string, input []byte, output any) (bool, error) {
-	run, err := s.transport.Run(ctx, nodeID, name, input)
-	if err != nil {
-		return false, &commandFailure{cause: err}
+	run, runErr := s.transport.Run(ctx, nodeID, name, input)
+	var exitError *ssh.ExitError
+	if runErr != nil && (ctx.Err() != nil || !errors.As(runErr, &exitError)) {
+		return false, &commandFailure{cause: runErr}
 	}
 	var response struct {
 		Type      string          `json:"type"`
@@ -145,6 +147,9 @@ func (s *Service) runCommand(ctx context.Context, nodeID, name string, input []b
 		return false, errors.New("certificate response data unavailable")
 	}
 	if !*response.OK {
+		if runErr != nil {
+			return true, errors.Join(errors.New("certificate Node operation failed"), &commandFailure{cause: runErr})
+		}
 		return true, errors.New("certificate Node operation failed")
 	}
 	if run.ExitCode != 0 {

@@ -1,11 +1,12 @@
 package certificates
 
 import (
+	"net/http"
+
 	derrors "github.com/wcyws/xui/internal/contracts/errors"
 	"github.com/wcyws/xui/internal/contracts/result"
 	domain "github.com/wcyws/xui/internal/controller/certificates"
 	"github.com/wcyws/xui/internal/controller/httpapi/common"
-	"net/http"
 )
 
 func NewHandler(service *domain.Service, action string) http.Handler {

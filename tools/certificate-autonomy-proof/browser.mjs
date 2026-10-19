@@ -28,20 +28,24 @@ try {
   await page.goto(`${base}/certificates`);
   await page.getByRole('heading', {name:'Certificates', exact:true}).waitFor();
   await page.getByLabel('Target Node', {exact:true}).selectOption(input.node_id);
+  let profile;
+  let provider = null, hostname = null;
+  if (input.profile_id) { profile = {id:input.profile_id}; } else {
   await page.getByLabel('Provider name', {exact:true}).fill(input.name);
   await page.getByLabel('Cloudflare zone ID', {exact:true}).fill(input.zone_id);
   await page.getByLabel('Cloudflare token', {exact:true}).fill(input.token);
-  const provider = await save('Save provider', '/api/v1/cloudflare/providers');
+  provider = await save('Save provider', '/api/v1/cloudflare/providers');
   if (await page.getByLabel('Cloudflare token', {exact:true}).inputValue()) throw new Error('token retained after save');
   await page.getByLabel('Explicit hostname', {exact:true}).fill(input.hostname);
-  const hostname = await save('Save hostname', '/api/v1/hostnames');
+  hostname = await save('Save hostname', '/api/v1/hostnames');
   await page.getByLabel('Profile name', {exact:true}).fill(input.name);
   await page.getByLabel('Explicit CA directory URL', {exact:true}).fill(input.ca_directory);
   await page.getByLabel('Node certificate file path', {exact:true}).fill(input.certificate_path);
   await page.getByLabel('Node private key file path', {exact:true}).fill(input.private_key_path);
   if (input.account_email) await page.getByLabel('Account email (optional)', {exact:true}).fill(input.account_email);
-  const profile = await save('Save certificate profile', '/api/v1/certificate-profiles');
+  profile = await save('Save certificate profile', '/api/v1/certificate-profiles');
   if (writes.some(w => !['/api/v1/cloudflare/providers','/api/v1/hostnames','/api/v1/certificate-profiles'].includes(w.path))) throw new Error('save dispatched an operation');
+  }
   await page.screenshot({path:path.join(outputDirectory,'saved.png'), fullPage:true});
   await context.close();
   const reopened = await browser.newContext();
@@ -52,6 +56,6 @@ try {
   await fresh.getByText(input.ca_directory, {exact:true}).waitFor();
   if (await fresh.getByLabel('Cloudflare token', {exact:true}).inputValue()) throw new Error('reopened page received token');
   await fresh.screenshot({path:path.join(outputDirectory,'reopened.png'), fullPage:true});
-  await fs.writeFile(path.join(outputDirectory,'save-reopen.json'), JSON.stringify({provider,hostname,profile,writes,responses,proof:'real SPA Save and fresh browser read; no issue or renew executed'},null,2));
-  console.log(JSON.stringify({profile_id:profile.id, provider_id:provider.id, hostname_id:hostname.id, writes, reopened:true}));
+  await fs.writeFile(path.join(outputDirectory,'save-reopen.json'), JSON.stringify({provider,hostname,profile,writes,responses,proof:input.profile_id ? 'existing saved profile read in fresh browser; no writes' : 'real SPA Save and fresh browser read; no issue or renew executed'},null,2));
+  console.log(JSON.stringify({profile_id:profile.id, provider_id:provider?.id ?? null, hostname_id:hostname?.id ?? null, writes, reopened:true}));
 } finally { await browser.close(); }

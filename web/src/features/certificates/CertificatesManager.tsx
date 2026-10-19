@@ -9,7 +9,7 @@ import type { CloudflareProvider, CertificateHostname, CertificateProfile, Certi
 function Operation({ title, value }: { title: string; value: CertificateOperation | null }) {
   return <section aria-label={title}><h4>{title}</h4>{value ? <>
     <p>{value.operation} · {value.trigger} · {value.outcome}{value.skip_reason ? ` · ${value.skip_reason}` : ''}</p>
-    <dl><dt>Started / ended</dt><dd>{value.started_at} / {value.ended_at ?? 'unknown'}</dd>
+    <dl><dt>Policy received for this operation</dt><dd>{value.policy_received_at}</dd><dt>Started / ended</dt><dd>{value.started_at} / {value.ended_at ?? 'unknown'}</dd>
       <dt>Failure</dt><dd>{value.failure_code ?? 'none recorded'} / {value.failure_phase ?? 'none recorded'}</dd>
       <dt>ACME exit</dt><dd>{value.acme_exit_code == null ? 'not recorded' : String(value.acme_exit_code)}</dd>
     </dl>
@@ -154,7 +154,7 @@ export function CertificatesManager({ client }: { client: ApiClient }) {
         <p>Historical load and restriction receipts describe their operation. Read current Node health and traffic observations separately.</p>
         {facts && <>
           <dl><dt>Center received / read</dt><dd>{facts.received_at ?? 'not obtained'} / {facts.read_at}</dd><dt>Read error</dt><dd>{facts.error_code ?? 'none recorded'}</dd><dt>File observation</dt><dd>{facts.installation_error ?? (facts.installations === null ? 'not obtained' : 'obtained')}</dd><dt>Autonomy observation</dt><dd>{facts.autonomy_error ?? (facts.autonomy ? facts.autonomy.observed_at : 'not obtained')}</dd></dl>
-          {facts.installations?.map(i => <article key={i.profile_id}><h3>Current file · {i.profile_id}</h3><p>DNS names: {i.dns_names?.join(', ') || 'none'} · NotAfter: {i.not_after}</p><p>Latest install: {i.last_result.stage} / {i.last_result.outcome} / {i.last_result.time} / {i.last_result.failure_step || 'no failure recorded'}</p></article>)}
+          {facts.installations?.map(i => <article key={i.profile_id}><h3>Current file · {i.profile_id}</h3><p>File: {i.certificate_path}</p><p>DNS names: {i.dns_names?.join(', ') || 'none'} · NotAfter: {i.not_after}</p><p>Latest install: {i.last_result.stage} / {i.last_result.outcome} / {i.last_result.time} / {i.last_result.failure_step || 'no failure recorded'}</p></article>)}
           {facts.autonomy?.profiles.map(p => <article key={p.profile_id}><h3>{p.hostname} · {p.profile_id}</h3><p>Node received policy: {p.received_at}</p><p>{p.certificate_path} / {p.private_key_path}</p><Operation title="Latest actual issue or renew" value={p.last_operation} /><Operation title="Current or interrupted operation" value={p.current_operation} /><Operation title="Latest daily check or skip" value={p.last_check} /></article>)}
         </>}
       </section>

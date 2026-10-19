@@ -7,6 +7,7 @@ import (
 	"crypto/sha256"
 	"encoding/hex"
 	"errors"
+	"fmt"
 	"io"
 	"net/http"
 	"os"
@@ -107,23 +108,8 @@ func (a *ACMEClient) Generate(ctx context.Context, p Policy, directory, operatio
 	// acme.sh writes domain/account secrets itself. Isolated state and an
 	// inherited 077 umask protect them from their first creation.
 	cmd.Env = append(cleanACMEEnvironment(), "CF_Token="+p.Token, "CF_Zone_ID="+p.ZoneID)
-	cmd.SysProcAttr = &syscall.SysProcAttr{Setpgid: true}
-	cmd.Cancel = func() error {
-		err := syscall.Kill(-cmd.Process.Pid, syscall.SIGKILL)
-		if errors.Is(err, syscall.ESRCH) {
-			return os.ErrProcessDone
-		}
-		return err
-	}
-	cmd.WaitDelay = 5 * time.Second
-	// Raw ACME output can contain credentials or authentication JSON. It is
-	// never forwarded into logs, public errors, Task payloads, or HTTP.
-	cmd.Stdout, cmd.Stderr = io.Discard, io.Discard
-	err := cmd.Run()
-	if cmd.ProcessState != nil {
-		code := cmd.ProcessState.ExitCode()
-		result.ExitCode = &code
-	}
+	code, err := runACMEProcess(ctx, cmd)
+	result.ExitCode = code
 	if ctx.Err() != nil {
 		return result, ctx.Err()
 	}
@@ -132,7 +118,7 @@ func (a *ACMEClient) Generate(ctx context.Context, p Policy, directory, operatio
 		return result, nil
 	}
 	if err != nil {
-		return result, errors.New("ACME execution failed")
+		return result, fmt.Errorf("ACME execution failed: %w", err)
 	}
 	domainDir := filepath.Join(home, "certs", p.Hostname+"_ecc")
 	// acme.sh only knows its private workspace; it never receives the effective
@@ -152,4 +138,31 @@ func cleanACMEEnvironment() []string {
 		out = append(out, value)
 	}
 	return out
+}
+
+// runACMEProcess owns cancellation and collection of the whole shell process
+// group. The returned error never contains raw stdout/stderr.
+func runACMEProcess(ctx context.Context, cmd *exec.Cmd) (*int, error) {
+	cmd.SysProcAttr = &syscall.SysProcAttr{Setpgid: true}
+	cmd.Cancel = func() error {
+		err := syscall.Kill(-cmd.Process.Pid, syscall.SIGKILL)
+		if errors.Is(err, syscall.ESRCH) {
+			return os.ErrProcessDone
+		}
+		return err
+	}
+	cmd.WaitDelay = 5 * time.Second
+	// Raw ACME output can contain credentials or authentication JSON. It is
+	// never forwarded into logs, public errors, Task payloads, or HTTP.
+	cmd.Stdout, cmd.Stderr = io.Discard, io.Discard
+	err := cmd.Run()
+	if ctx.Err() != nil {
+		err = ctx.Err()
+	}
+	if cmd.ProcessState != nil {
+		code := cmd.ProcessState.ExitCode()
+		return &code, err
+	}
+
+	return nil, err
 }

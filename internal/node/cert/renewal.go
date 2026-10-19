@@ -215,10 +215,17 @@ func RenewalDue(dir string, p Policy, now time.Time) (bool, string, error) {
 	if now.IsZero() {
 		return false, "", errors.New("renewal time is required")
 	}
+	for _, target := range []string{p.CertificatePath, p.PrivateKeyPath} {
+		if _, err := os.Stat(target); errors.Is(err, os.ErrNotExist) {
+			return false, "not_installed", nil
+		} else if err != nil {
+			return false, "", err
+		}
+	}
 	path := filepath.Join(dir, "acme", "certs", p.Hostname+"_ecc", p.Hostname+".conf")
 	raw, err := os.ReadFile(path)
 	if errors.Is(err, os.ErrNotExist) {
-		return false, "not_issued", nil
+		return false, "state_unavailable", nil
 	}
 	if err != nil {
 		return false, "", err

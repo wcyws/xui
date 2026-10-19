@@ -4,9 +4,10 @@ package certificates
 
 import (
 	"context"
+	"time"
+
 	"github.com/wcyws/xui/internal/controller/telemetry"
 	"github.com/wcyws/xui/internal/node/cert"
-	"time"
 )
 
 type StatusView struct {

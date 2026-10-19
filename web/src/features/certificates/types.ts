@@ -37,7 +37,7 @@ export interface CertificateProfileObservation {
 }
 export interface CertificateStatus {
   node_id: string; saved_profiles: CertificateProfile[];
-  installations: Array<{ profile_id: string; dns_names: string[] | null; not_after: string;
+  installations: Array<{ profile_id: string; certificate_path: string; dns_names: string[] | null; not_after: string;
     last_result: { stage: string; outcome: string; time: string; failure_step: string } }> | null;
   installation_error: string | null;
   autonomy: { node_id: string; observed_at: string; profiles: CertificateProfileObservation[] } | null;
