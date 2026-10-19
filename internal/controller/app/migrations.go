@@ -6,6 +6,7 @@ import (
 	"log/slog"
 
 	storecore "github.com/wcyws/xui/internal/controller/store/core"
+	certificatemigrations "github.com/wcyws/xui/migrations/controller/certificates"
 	clientmigrations "github.com/wcyws/xui/migrations/controller/clients"
 	credentialmigrations "github.com/wcyws/xui/migrations/controller/credentials"
 	draftmigrations "github.com/wcyws/xui/migrations/controller/drafts"
@@ -45,6 +46,7 @@ func RunControllerMigrations(ctx context.Context, db *sql.DB) (storecore.Migrati
 	definitions = append(definitions, draftmigrations.Definitions()...)
 	definitions = append(definitions, trafficmigrations.Definitions()...)
 	definitions = append(definitions, templatemigrations.Definitions()...)
+	definitions = append(definitions, certificatemigrations.Definitions()...)
 	report, err := storecore.NewMigrator(db, definitions).Migrate(ctx)
 	if err != nil {
 		return report, err

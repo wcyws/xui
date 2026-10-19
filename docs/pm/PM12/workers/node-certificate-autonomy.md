@@ -165,3 +165,23 @@ Worker `01a1544c-f4ea-7870-a556-ce218f2a7789` / turn `01a1544c-f5b6-7571-baad-6f
 本人已读固定acme.sh initpath、issue本地key/CSR/DNS、renew/skip/install及dns_cf全文；同pin的lego writer/reader/PEM list、固定Xray TLS热读/Build、固定X-Panel显式DNS流程与TLS表单。采用Node本地state/候选隔离/真实文件事实，拒绝裸cron/upgrade/reloadcmd、默认wildcard/CA及key输出。固定head/blob/hash来源按上节共享索引核读，旧仓储原字节承接表随实际适配补齐，不预写采用。
 
 PM首接缝审阅后的恢复修正：Node `result.json` 现在只保留三个有界事实 `last_attempt/current/last_check`，分别投影为安全 snapshot 的 `last_operation/current_operation/last_check`。due 判断先于实际 attempt；not-due/acme skip 不覆盖最近实际 issue/renew 的 commit/recovery；进程中断的 current 保留为 unknown，不重放旧作业。真实本地错误域名 PEM 经 F05 拒绝后，重开服务再作公开 now 的 not-due 检查仍能回读该失败及安装事实；此测试合成 domain 时间只验证状态分离，不冒充真实 CA due。证书 policy/result 恢复失败记录固定诊断并使本域 unavailable，原 Agent registry/五段 snapshot/health/独立 Apply 继续启动。对应 `TestDailySkipAndRestartPreserveRealFailedAttempt` 与 `TestCertificateRecoveryErrorKeepsOriginalAgentCommands` 通过；原持久 snapshot 启停检查通过。
+
+中心/SPA 实装：同 caller DB/SecretCodec/TaskRepo/Dispatcher/SSH manager 注册本页九条 REST；三个 Save 是纯本地保存，Issue/renew 返回原九字段 Task（202），只有 `certificate.issue/renew` 两 kind。私有 admission 保存冻结 token，持久 payload 为 `{node_id,profile_id,outcome,phase,error_code?,policy,operation}`，中断分类为 failed/unknown 而不重建 admission。`policy` 仅收到 receipt，`operation` 为上述 Node 安全事实。`GET .../certificates` 返回 `{node_id,saved_profiles,installations,installation_error,autonomy,autonomy_error,received_at,read_at,error_code}`，其中 installations 保原 F07 DTO；读操作只执行原 snapshot。新增段失败/身份不配对只降级本段。
+
+新 migration 为3011/create_dns_providers、3012/create_hostnames、3013/create_certificate_profiles；provider token 在原 codec 下加密，hostname 显式 Node/provider FK，profile 以 hostname/node 复合 FK 固定归属。DeleteUnused 在原事务增加 hostname/profile 两类占用。前向迁移/重开测试对应记录现在25条、最高3013，旧3008/3009/3010身份和SQL未变；这不是重验或改写 #2121 的原失败事实。
+
+正常生产 build 与真实 SPA 已运行：`.local/certificate-autonomy-2127/{xpanel-controller,controller.db,controller-key}` 为同一 DB/key 入口，浏览器材料 `browser-evidence/` 及 `browser-evidence-second-controller/` 含三个保存响应、fresh-browser回读与截图。输入为明确的无授权 fixture token、`cedar.invalid`、明确标准 staging URL 与 Node 固定路径；没有发送 DNS/CA 请求。Save 只产生三个 POST保存请求，HTTP无token/密文，password field保存后清空；生产 Controller 重启后原 rows 仍在。实际 VM 新二进制 SHA 与原二进制保全见后续资源清单；真实 snapshot 有自治空列表及正常 health，不用dev marker猜源码。
+
+旧成果承接（完整 head 取上节固定 heads，实际 Git 原字节与索引比对在本人 `old-adoption-blobs.json`）：
+
+| 原PR | 实读采用 blob（repository 除注明外） | 当前适配/保全 |
+|---|---|---|
+| #247 | `d91e5fd930943af386d2b90f2db12c1c06491c6b`；types `9649817f3bf7643ebe9803a5e06b8364f80ed7a3`；migration `12aa72161246bd4c00cb57e2fd5cd70de3ae6106` | 参数 INSERT/不覆盖/UTC；改为 typed zone+加密token，不复用旧3008 |
+| #249 | `e1901a81fd2a67d43ed634e86caeb91bfa8fe487` | 安全有序provider列表 |
+| #251 | `d3309162cc3349610e56d9de0b031eb7918496ff`；types `24c14f437dad6608a8481fd871100836047ab82e`；migration `da1692baad9b602522a6349e399b6f9d70e3272c` | typed hostname→Node/provider关系，不复用旧3009 |
+| #253 | `0a2c7c67008d5b5fcab2a87fe21cf5bb4feeefac` | UpdateHostname未承接；原PR/branch保留，不合入或清理 |
+| #255 | `cdc4255dccb73592ef0760258b9835771a0b6dc0`；types `069a77f81e486625bee8b2ddf206a2add8f81a3e` | 有序hostname列表；实际应用node/provider filter |
+| #257 | `c8d3595c2a0cad991d92de3585cf0d5c927f07a4`；types `e0c7fdc5b9ae37fe3942960d55b71e7d6f12b150`；migration `7e62a31da68661ef7e5c359855995fbde0481bc5` | typed profile/FK与明确CA/路径，不复用旧3010 |
+| #259 | `986c72e03361930f57f37adf466ed7dc6d9fffa6`；types `b1890812c411d905d8588471a03254b6cd2f63e6` | 精确Node filter/有序profile列表，拒绝opaque Payload |
+
+新增直接装配边供PM同步：BuildController→新CF/profile repository+certificates.Service→原codec/NodeRepo/TaskCreator/Dispatcher/SSH transport；router→certificate handlers→Service；StartController→本域RecoverInterrupted；Service.HandleTask→原transport.Run→正常CLI；status→原ReadNodeObservation→ParseNodeSnapshot；Node detail saved projection→独立自治段。没有独立 policy REST/Task 或第二Dispatcher，TLS Draft/Compile/Push源链未改。affected HTTP保存/重开/占用、前向迁移与router fixture、新段失败隔离测试及Web production build已通过；外部完整Issue/renew仍受原输入gate。

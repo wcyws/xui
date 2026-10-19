@@ -182,6 +182,26 @@ func TestRepositoryDeleteUnusedCompleteObservationSource(t *testing.T) {
 	}
 }
 
+func TestRepositoryDeleteUnusedCertificateReferences(t *testing.T) {
+	db, repo, _ := unusedNodeFixture(t)
+	id := "exact/Node %2F"
+	if _, err := db.Exec(`INSERT INTO dns_providers VALUES('provider','Cedar','zone',X'01','2026-10-19T00:00:00Z','2026-10-19T00:00:00Z'); INSERT INTO hostnames VALUES('hostname',?,'provider','cedar.invalid','2026-10-19T00:00:00Z','2026-10-19T00:00:00Z')`, id); err != nil {
+		t.Fatal(err)
+	}
+	if err := repo.DeleteUnused(context.Background(), id); !errors.Is(err, derrors.ErrConflict) {
+		t.Fatal("hostname did not occupy Node", err)
+	}
+	if _, err := db.Exec(`INSERT INTO certificate_profiles VALUES('profile','Cedar','hostname',?,'https://ca.invalid/directory',NULL,'/cert.pem','/key.pem','2026-10-19T00:00:00Z','2026-10-19T00:00:00Z')`, id); err != nil {
+		t.Fatal(err)
+	}
+	if err := repo.DeleteUnused(context.Background(), id); !errors.Is(err, derrors.ErrConflict) {
+		t.Fatal("certificate profile did not occupy Node", err)
+	}
+	if _, err := db.Exec(`DELETE FROM nodes WHERE id=?`, id); err == nil {
+		t.Fatal("typed certificate FK did not restrict delete")
+	}
+}
+
 func TestRepositoryDeleteUnusedHistoryOnly(t *testing.T) {
 	db, repo, _ := unusedNodeFixture(t)
 	const id = "exact/Node %2F"

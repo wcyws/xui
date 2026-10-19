@@ -38,6 +38,11 @@ func StartController(ctx context.Context, controller *Controller) error {
 	defer cancel()
 
 	handler := httpapi.BuildRouter(controller.Services)
+	if controller.certificates != nil {
+		if err := controller.certificates.RecoverInterrupted(childCtx); err != nil {
+			return startControllerError(err)
+		}
+	}
 	if controller.deployment != nil {
 		if err := controller.deployment.RecoverInterrupted(childCtx); err != nil {
 			return startControllerError(err)

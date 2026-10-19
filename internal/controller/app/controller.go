@@ -11,6 +11,7 @@ import (
 	derrors "github.com/wcyws/xui/internal/contracts/errors"
 	contracttraffic "github.com/wcyws/xui/internal/contracts/traffic"
 	domainbootstrap "github.com/wcyws/xui/internal/controller/bootstrap"
+	domaincertificates "github.com/wcyws/xui/internal/controller/certificates"
 	domainclients "github.com/wcyws/xui/internal/controller/clients"
 	domaincredentials "github.com/wcyws/xui/internal/controller/credentials"
 	controllerdashboard "github.com/wcyws/xui/internal/controller/dashboard"
@@ -20,7 +21,9 @@ import (
 	"github.com/wcyws/xui/internal/controller/httpapi"
 	domainnodes "github.com/wcyws/xui/internal/controller/nodes"
 	"github.com/wcyws/xui/internal/controller/sshtransport"
+	storecertificates "github.com/wcyws/xui/internal/controller/store/certificates"
 	storeclients "github.com/wcyws/xui/internal/controller/store/clients"
+	storecloudflare "github.com/wcyws/xui/internal/controller/store/cloudflare"
 	storecore "github.com/wcyws/xui/internal/controller/store/core"
 	storecredentials "github.com/wcyws/xui/internal/controller/store/credentials"
 	storedrafts "github.com/wcyws/xui/internal/controller/store/drafts"
@@ -78,6 +81,7 @@ type Dependencies struct {
 // StartController can close the pool at process shutdown; all other
 // dependencies remain caller owned.
 type Controller struct {
+	certificates                 *domaincertificates.Service
 	proxyProber                  *telemetry.ProxyProber
 	probeService                 *domainnodes.ProbeService
 	probePoller                  *telemetry.NodeSnapshotPoller
@@ -132,6 +136,12 @@ func BuildController(deps Dependencies) (*Controller, error) {
 	previewService := domaindrafts.NewPreviewService(transactor, draftRepository, clientRepository)
 	registry := domaintasks.NewHandlerRegistry()
 	dispatcher := domaintasks.NewDispatcher(domaintasks.NewTaskRunner(taskRepository, registry))
+	certificateService := domaincertificates.NewService(storecloudflare.NewRepository(deps.DB, transactor), storecertificates.NewRepository(deps.DB, transactor), nodeRepository, deps.SecretCodec, connectionManager, domaintasks.NewTaskCreator(taskRepository), taskRepository, dispatcher)
+	for _, kind := range []string{domaincertificates.IssueTaskKind, domaincertificates.RenewTaskKind} {
+		if err := registry.RegisterHandler(kind, certificateService.HandleTask); err != nil {
+			return nil, buildControllerError("certificate-handler", err)
+		}
+	}
 	pushService := domaindeployment.NewService(
 		previewService, domaindrafts.NewRevisionService(draftRepository), trafficRepository,
 		domaintraffic.NewClientEligibilityService(trafficRepository, storetraffic.NewContributionRepository(deps.DB)),
@@ -222,6 +232,7 @@ func BuildController(deps Dependencies) (*Controller, error) {
 	}
 	nodeDetail := domainnodes.NewNodeDetailReader(nodeRepository, telemetry.NewSavedObservationViewReader(storesnapshots.NewRepository(deps.DB, transactor)))
 	services := httpapi.Services{
+		Certificates:               certificateService,
 		NodeCards:                  nodeCards,
 		NodeProber:                 probeService,
 		ProviderCleaner:            providerCleanup,
@@ -289,8 +300,9 @@ func BuildController(deps Dependencies) (*Controller, error) {
 	}
 
 	return &Controller{
-		Services:    services,
-		proxyProber: proxyProber, probeService: probeService, probePoller: probePoller,
+		certificates: certificateService,
+		Services:     services,
+		proxyProber:  proxyProber, probeService: probeService, probePoller: probePoller,
 		HTTPServer:                   deps.HTTPServer,
 		NodePollingScheduler:         deps.NodePollingScheduler,
 		nodeRepository:               nodeRepository,

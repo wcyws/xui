@@ -1,3 +1,4 @@
+import type { CloudflareProvider, CreateCloudflareProvider, CertificateHostname, CreateCertificateHostname, CertificateProfile, CreateCertificateProfile, CertificateStatus } from './types';
 import type { ClientTrafficHistory, ClientTrafficHistoryQuery } from './types';
 import type { NodeScopeHistory, NodeScopeHistoryQuery } from './types';
 import type { NodeResourceHistory, NodeResourceHistoryQuery } from './types';
@@ -44,6 +45,16 @@ const unavailable = <T>(): Promise<Result<T>> =>
   );
 
 class UnavailableApiClient implements ApiClient {
+  listCloudflareProviders(): Promise<Result<CloudflareProvider[]>> { return unavailable(); }
+  createCloudflareProvider(_input: CreateCloudflareProvider): Promise<Result<CloudflareProvider>> { return unavailable(); }
+  listCertificateHostnames(_nodeId?: string, _providerId?: string): Promise<Result<CertificateHostname[]>> { return unavailable(); }
+  createCertificateHostname(_input: CreateCertificateHostname): Promise<Result<CertificateHostname>> { return unavailable(); }
+  listCertificateProfiles(_nodeId?: string): Promise<Result<CertificateProfile[]>> { return unavailable(); }
+  createCertificateProfile(_input: CreateCertificateProfile): Promise<Result<CertificateProfile>> { return unavailable(); }
+  getCertificateStatus(_nodeId: string): Promise<Result<CertificateStatus>> { return unavailable(); }
+  issueCertificate(_nodeId: string, _profileId: string): Promise<Result<TaskRecord>> { return unavailable(); }
+  renewCertificate(_nodeId: string, _profileId: string): Promise<Result<TaskRecord>> { return unavailable(); }
+
   watchTaskRecordEvents(_taskId: string, _after: string, observer: TaskRecordObserver): () => void {
     observer.onError({ phase: 'network', cause: 'unreachable', message: 'Persistent task events are unavailable from this API source.' });
     return () => undefined;

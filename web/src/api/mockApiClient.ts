@@ -1,3 +1,4 @@
+import type { CloudflareProvider, CreateCloudflareProvider, CertificateHostname, CreateCertificateHostname, CertificateProfile, CreateCertificateProfile, CertificateStatus } from './types';
 import type { ClientTrafficHistory, ClientTrafficHistoryQuery } from './types';
 import type { NodeScopeHistory, NodeScopeHistoryQuery } from './types';
 import type { NodeResourceHistory, NodeResourceHistoryQuery } from './types';
@@ -164,6 +165,16 @@ const mockAvailableKernels: KernelPackage[] = [
 ];
 
 class MockApiClient implements ApiClient {
+  listCloudflareProviders(): Promise<Result<CloudflareProvider[]>> { return unavailableApiClient.listCloudflareProviders(); }
+  createCloudflareProvider(input: CreateCloudflareProvider): Promise<Result<CloudflareProvider>> { return unavailableApiClient.createCloudflareProvider(input); }
+  listCertificateHostnames(nodeId?: string, providerId?: string): Promise<Result<CertificateHostname[]>> { return unavailableApiClient.listCertificateHostnames(nodeId, providerId); }
+  createCertificateHostname(input: CreateCertificateHostname): Promise<Result<CertificateHostname>> { return unavailableApiClient.createCertificateHostname(input); }
+  listCertificateProfiles(nodeId?: string): Promise<Result<CertificateProfile[]>> { return unavailableApiClient.listCertificateProfiles(nodeId); }
+  createCertificateProfile(input: CreateCertificateProfile): Promise<Result<CertificateProfile>> { return unavailableApiClient.createCertificateProfile(input); }
+  getCertificateStatus(nodeId: string): Promise<Result<CertificateStatus>> { return unavailableApiClient.getCertificateStatus(nodeId); }
+  issueCertificate(nodeId: string, profileId: string): Promise<Result<TaskRecord>> { return unavailableApiClient.issueCertificate(nodeId, profileId); }
+  renewCertificate(nodeId: string, profileId: string): Promise<Result<TaskRecord>> { return unavailableApiClient.renewCertificate(nodeId, profileId); }
+
   watchTaskRecordEvents(taskId: string, after: string, observer: TaskRecordObserver): () => void {
     return unavailableApiClient.watchTaskRecordEvents(taskId, after, observer);
   }
