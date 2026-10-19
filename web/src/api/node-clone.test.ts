@@ -14,7 +14,7 @@ export async function testNodeCloneREST(assert: any) {
       raw_patch: { present: true, value: parse('{"big":18446744073709551615,"zero":0,"nil":null}') },
     } },
     source: { node_id: ' source/? ', draft_version: parse('9223372036854775807'), saved_at: time },
-    node_policy: { node_id: 'new', quota_bytes: parse('9223372036854775807'), node_usage_mode: 'max_in_out' },
+    node_policy: { node_id: 'new', quota_bytes: parse('9223372036854775807'), node_usage_mode: 'max_in_out', reset_policy: null },
   };
   let path = '', init: RequestInit | undefined;
   const respond = (value: unknown, status = 200) => {
@@ -34,8 +34,15 @@ export async function testNodeCloneREST(assert: any) {
       { ...data, node: { ...data.node, Host: 'wrong' } },
       { ...data, draft: { ...data.draft, node_id: 'wrong' } },
       { ...data, node_policy: { ...data.node_policy, node_id: 'wrong' } },
+      { ...data, node_policy: { ...data.node_policy, reset_policy: { kind: 'fixed', first_reset_at: '2035-01-02T03:04:05Z', interval_seconds: 149 } } },
+      { ...data, node_policy: { ...data.node_policy, extra: true } },
       { ...data, extra: true },
     ]) { respond(envelope(bad)); assert.equal((await restApiClient.cloneNode(data.source.node_id, input)).ok, false); }
+    for (const key of Object.keys(data.node_policy)) {
+      const policy: Record<string, unknown> = { ...data.node_policy }; delete policy[key];
+      respond(envelope({ ...data, node_policy: policy }));
+      assert.equal((await restApiClient.cloneNode(data.source.node_id, input)).ok, false);
+    }
     respond({ ok: false, request_id: 'failed-request', error: { code: 'INTERNAL_ERROR', message: 'internal error' } }, 500);
     const failed = await restApiClient.cloneNode(data.source.node_id, input); assert.equal(failed.ok, false);
     if (!failed.ok) { assert.equal(failed.error.code, 'INTERNAL_ERROR'); assert.equal(failed.error.requestId, 'failed-request'); }

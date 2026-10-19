@@ -497,7 +497,7 @@ class RestApiClient implements ApiClient {
         v.draft.last_applied_revision === '' && v.draft.document.core.api_address === input.api_address &&
         isObject(v.source) && Object.keys(v.source).length === 3 && v.source.node_id === sourceId &&
         isDiffVersion(v.source.draft_version) && isTimestamp(v.source.saved_at) &&
-        (v.node_policy === null || isNodeQuota(v.node_policy) && Object.keys(v.node_policy).length === 3 && v.node_policy.node_id === v.node.ID), input);
+        (v.node_policy === null || isNodeQuota(v.node_policy) && Object.keys(v.node_policy).length === 4 && v.node_policy.reset_policy === null && v.node_policy.node_id === v.node.ID), input);
     return result.ok ? ok({ ...result.value, node: { ...result.value.node, SSHPort: Number(String(result.value.node.SSHPort)) } }) : result;
   }
  createTemplate(input: TemplateInput) { return templateRequest('/api/v1/templates', 'POST', isTemplateView, input); }
