@@ -1,6 +1,12 @@
 # PM16 — Web Application & Operations UI
 
-## 当前普通 VLESS 整份配置复用：integrating PM15 #2121
+## 当前两 P0 入站显式本地单删：integrating PM16 #2124
+
+[完整冻结合同](workers/inbound-delete-form.md)以当前 local typed inbounds 为唯一源：明确 Node/ID/tag/protocol、空初选及独立最终确认，只减选中一个 VLESS/Hysteria2 对象，完整幸存配置/精确数值/presence/顺序和三组文本保持。展示原已读 DraftView 的相关 Client/Binding（含 disabled），说明非原子实时冻结、配置删除不撤销关联及同 ID 再用责任；管理员用现 Clients 明确取消该 ID、完整保存剩余 IDs/原 Enabled，最后 [] 仍保关系，整 Node 解绑仍是独立明确动作。原 JSON/完整 assign 已有业务表达能力，本题提供专用交互，无零 Binding gate/自动解绑级联/partial API/managed 猜测或 C12-F03 实现。
+
+唯一正式 `PM16-2124` 直属稳定 SUPERVISOR，独占唯一 detached 默认 Sol/high Worker、集成返修、完整 spec/diff/provider/全部 executed source-input-assertion 独立审查及本人亲跑、exact-head review/merge、同 PR 必要 current/catalog 八字段和 Worker 验收归档/必要原件资源收口。派前不同 Grove 输入、三完整 Document/三 full12/三 Binding 集和本人新 DB-key 已封存；材料接口与最小生产流程在原任务。原 Save 只持久改变组，Enabled 悬空沿真 Compile 失败，disabled 引用保留；同 DB-key 新 Controller/browser 实际候选/保留控件回读及完整 Compile 是完成证据，尚未声称已实现/亲验。Save/Compile 不确认监听已关闭，运行仍经原显式 Push；内部 Relay/Profile/partial/旧迁移网络与已 accepted 成果不扩。精确 Role/Git/证据取 #2124/原消息箱，PM 原树留 Supervisor。
+
+## 已交普通 VLESS 整份配置复用：integrating PM15 #2121
 
 [唯一完整合同](../PM15/workers/vless-node-reuse.md)沿正常 Templates/Nodes 复用含普通 RAW/XHTTP/WS/gRPC matching 的完整 saved Document：node模板 CRUD/current、原未配置实例化/最终确认全 Binding 空整份替换、新 NodeClone。原三事务/严格 wire/四组/ID-tag/内部 default-dependency-common-download 引用保持，仅明确 Core.APIAddress 覆写；Clone 只复制源 A quota-mode、不带 fixed/recent 计划，替换保目标 A。普通远端 id/level 与入口 GlobalClient/Binding 分开，不扩内部 Relay。
 
