@@ -4,7 +4,7 @@
 
 PM15-2119 本人在 assigned `8711f7ee9eacb4d122aded4a0c50b8991f516306` 核五原派单、完整启动链/适用spec及实际 snapshot/Tx/HTTP/REST/TemplatesPage/pure/普通reader/原Save/Frozen/store provider。共享 `supported` 服务 nodeProtocols，单出站资格须独立 ordinary matching；原 node模板/NodeClone 两inbound/六outbound边界保持。固定 Reference 三 checkout/HEAD/适用完整函数及选择列在[唯一任务](workers/vless-outbound-templates.md#固定-reference-与选择)，实际 source hashes 在 assigned `.local/vless-outbound-templates/startup/reference-read.json`；选择明确持久定义/独立实例、目标准确tag、原编辑器，不采live profile/finalJSON/healing/rename-delete传播/JSON clone/自动Apply。
 
-PM 派前独立编写 Juniper/Marigold/Opal/Saffron/Larch input、12完整Document/9full12/5完整snapshot及安全metadata/current转换、生成自己新DB-key并封存source/hash；没有读取actual/新helper，尚无产品运行。Worker必须本人取实际版本及完整source/不同输入/预期，PM后续审完整材料再首次正常生产亲跑。旧#2117/全部模板及Clone已验版本只读复用，阅读与派前封存不当PASS；current/实际验证只取本任务。
+PM派前独立编写Juniper/Marigold/Opal/Saffron/Larch、12完整Document/9full12/5snapshot及安全metadata/current转换，封存本人新DB-key/source/hash，未从actual或新helper倒填预期。原PM随后完整审spec/finaldiff和Worker全source/input/assertion，首次正常production已通过；30封存文件及原source/seal零修订。root继任核实际版本、原audit/result/cleanup、产品与原成功运行source hash及DB-key保全，复用该首次结果，不重造首次或重跑旧矩阵。完整实际输入/证据及边界取[本任务PM验收](workers/vless-outbound-templates.md#pm-独立验收与交付)。固定Reference比较和旧#2117/全部模板/Clone证明按未变版本复用。
 
 ## 已有配置目标显式整份模板替换 #1997
 

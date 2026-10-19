@@ -2,7 +2,7 @@
 
 ## 当前 Templates 单出站普通 VLESS：integrating PM15 #2119
 
-[唯一完整合同](../PM15/workers/vless-outbound-templates.md)给原三类型Templates新增ordinary保存源单outbound资格与三映射完整独立实例化；source Save不追随、显式Update current后新实例新值/旧实例保持、Delete只定义。原七产品/六测试范围、精确wire-view/result/单Tx/pure/原Save及同库新PID-profile控件回读/full12/显式IDroute/全库保全冻结；node模板/NodeClone仍原两inbound/六outbound。PM15单写集成/亲验/review-merge/current/catalog并管理唯一Worker，PM16永久owner保持；当前派前不同输入和完整literal新DB-key已封存，实现/正常生产亲验尚待，继续原授权，不以checkpoint制造审批。
+[唯一完整合同](../PM15/workers/vless-outbound-templates.md)给原三类型Templates新增ordinary保存源单outbound资格与三映射完整独立实例化；source Save不追随、显式Update current后新实例新值/旧实例保持、Delete只定义。原七产品/六测试范围、精确wire-view/result/单Tx/pure/原Save及同库新PID-profile控件回读/full12/显式IDroute/全库保全冻结；node模板/NodeClone仍原两inbound/六outbound。PM15单写集成/亲验/review-merge/current/catalog并管理唯一Worker，PM16永久owner保持；实现和PM派前不同完整literal/新DB-key首次正常生产亲验已通过，原30文件/source/seal未变；四matching/stale-current/Delete独立性、原Save/新PID-profile六实例控件/full12/显式IDroute及全库保全闭合，精确review-merge/Worker验收归档和原件映射取原任务/Issue。
 
 ## 当前跨节点普通 VLESS Copy：integrating PM15 #2117
 

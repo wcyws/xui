@@ -2,7 +2,7 @@
 
 本任唯一 [#2119 普通 VLESS 单出站模板](workers/vless-outbound-templates.md)：RAW/XHTTP/WS/gRPC matching保存源完整独立current snapshot、原CRUD/单Tx/三独立目标引用、源Save不追随与显式Update/Delete不改旧实例。原六及共享nodeProtocols/整份模板/NodeClone gate保持。默认唯一Worker Sol/high、detached树/同产品branch/Issue/PR；精确七产品、六测试及必要current/catalog名单在完整合同。
 
-PM已实读spec/provider/caller/Reference，派前独立封存Juniper/Marigold/Opal/Saffron/Larch、12完整Document/9full12/5snapshot及新DB-key；产品实施、Worker自己的不同输入和参数化材料、PM全源审查后首次正常生产亲验、current/catalog、exact-head review/merge与子链收口尚待。四模板/四实例、stale/current与旧实例保全、原控件独立Edit/Save、新PID-profile实际回读/full12/显式IDroute、三映射失败/旧inactive dangling冲突/真实写后rollback及全schema非零A-B保全是一份完整结果。
+七产品/六定向测试及原生产材料已交，PM以派前不同Juniper/Marigold/Opal/Saffron/Larch、12完整Document/9份full12 literal/5snapshot和本人新DB-key首次正常embedded SPA亲验通过，原30文件/source/seal零修订。四matching实例、source Save不追随/stale→显式Update current-v2/旧实例及Delete保全、原控件独立Save/同DB-key新PID-profile六实例回读、10次完整十二字段Compile及显式ID路由、两directHTTP失败与两真实UI冲突/写后rollback全部闭合；46schema/22表49行7BLOB和非零独立A-B/身份历史/key保持。PM完成同PR的必要current/catalog语义审核，exact-head review/merge和子链资源事实取原Issue/消息箱。
 
 合同冻结与真实集成checkpoint用于纠偏，非审批，无阻塞继续。完整产品/PM亲验、同PR文档/catalog、exact-head review/merge/Issue、Worker自然completed/error=null/验收/archive与必要原件bytes/hash/精确树回收后才PM delivered/自然final；仅归档pending原工具独立处理。PM自身tree/branch/DB-key和必要证据留Supervisor。
 

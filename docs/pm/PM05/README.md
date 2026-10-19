@@ -8,7 +8,7 @@
 [完整合同、计划、Reference 与证明入口](workers/vless-upstream-draft.md)冻结普通认证和内部 ServiceUUID 两用途，
 保原内部 RAW+REALITY/canonical UUID gate、入口 GlobalClient/Binding/stat、旧数据与原显式 Push。
 普通输入/presence/clone/诊断自主冻结，不新增表单/HTTP/schema/身份层；丰富 VLESS 编辑沿 PM16 current；DownloadSettings carrier/clone 增量取 integrating PM06 [#2095](../PM06/workers/xhttp-download-settings.md)。
-普通保存源跨节点 Copy 由 integrating PM15 [#2117](../PM15/workers/cross-node-vless-outbound-copy.md)接续 C13-F01；当前单outbound模板 [#2119](../PM15/workers/vless-outbound-templates.md)沿同一未改pure新增普通snapshot/current/三引用caller接线，实现/PM亲验尚待。sharednode/整份模板/NodeClone仍六gate，完整内部Relay保持独立边界。PM负责唯一 Worker、完整材料审核、独立生产亲验、同PR文档、review/merge及收口。
+普通保存源跨节点 Copy 由 integrating PM15 [#2117](../PM15/workers/cross-node-vless-outbound-copy.md)接续 C13-F01；当前单outbound模板 [#2119](../PM15/workers/vless-outbound-templates.md)沿同一未改pure接通普通snapshot/current/三引用caller，PM不同预封输入的首次正常生产/原Save/同库新PID-profile控件回读/full12及全库保全已通过，精确证明取该任务。sharednode/整份模板/NodeClone仍六gate，完整内部Relay保持独立边界。PM负责唯一 Worker、完整材料审核、独立生产亲验、同PR文档、review/merge及收口。
 派工前独立 gRPC+TLS 输入/oracle/新 DB-key 已在任务点名的受限本地目录封存 hash；Worker 默认 WS+TLS、材料参数化。
 唯一正式 Worker 已完整交回实现与参数化材料；PM 审固定版本并独立亲验正常 production embedded SPA 的
 gRPC+TLS/max level、新 DB-key 原 Save/同库新 Controller-browser 回读/完整 Compile、官方 Core marker 及仅错上游 id 新连接负控，结果通过。

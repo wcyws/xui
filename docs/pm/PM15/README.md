@@ -117,7 +117,7 @@ PM09执行时经app adapter调用原C24-F09，固定applied/xray_json、单selec
 
 ## 当前状态
 
-本任唯一正式 integrating `PM15-2119`，直属 `SUPERVISOR`，交付 [#2119 普通 VLESS 单出站模板](workers/vless-outbound-templates.md)。正常 Templates 从保存 RAW/XHTTP/WS/gRPC matching 建立独立 current snapshot，完整 CRUD、三独立目标引用及原一次 Tx/target Patch-Save 实例化；source Save不追随、显式 Update/Delete不改旧实例。单出站 gate 与普通 reader/pure matching一致，原六保持；共享 nodeProtocols、整份模板和NodeClone仍原两inbound/六outbound。PM已核当前spec/provider/caller/Reference并封存不同输入、12完整Document/9full12/5snapshot及新DB-key；完整合同/必要current先推送，唯一detached Worker随后实施，产品与PM独立生产亲验尚待。
+本任唯一正式 integrating `PM15-2119`，直属 `SUPERVISOR`，交付 [#2119 普通 VLESS 单出站模板](workers/vless-outbound-templates.md)。正常 Templates 从保存 RAW/XHTTP/WS/gRPC matching 建立独立 current snapshot，完整 CRUD、三独立目标引用及原一次 Tx/target Patch-Save 实例化；source Save不追随、显式 Update/Delete不改旧实例。单出站 gate 与普通 reader/pure matching一致，原六保持；共享 nodeProtocols、整份模板和NodeClone仍原两inbound/六outbound。七产品/六定向测试及原生产材料已交，PM以派前不同Juniper/Marigold/Opal/Saffron/Larch、12完整Document/9份full12 literal/5snapshot和本人新DB-key首次正常embedded SPA亲验通过，原30文件/source/seal零修订。四matching实例、source Save不追随/stale→显式Update current-v2/旧实例及Delete保全、原控件独立Save/同DB-key新PID-profile六实例回读、10次完整十二字段Compile及显式ID路由、两directHTTP失败与两真实UI冲突/写后rollback全部闭合；46schema/22表49行7BLOB和非零独立A-B/身份历史/key保持。完整输入、材料、验收和精确PR/Role/资源事实只取该任务与原Issue。
 
 已交 [#2117 普通 VLESS 保存源跨节点完整 Copy](workers/cross-node-vless-outbound-copy.md)：正常 Xray 页面从保存源 RAW/XHTTP/WS/gRPC matching，显式另 Node/新 tag/三目标引用，原一次 Tx→完整 pure carrier→原 target Patch/Save。下载一层引用独立目标 ID→精确 tag并保目标 dangling tag，普通id/level/全部nested carrier独立、源local/全库独立状态保持。该版本的普通模板六gate是历史时点，本次仅单出站模板扩展；内部Relay/默认Freedom集合/Core/网络/Push边界保持。
 
@@ -131,7 +131,7 @@ PM独占产品集成/返修/独立亲验/review-merge/current/catalog和Worker�
 
 ## 接口与任务证据
 
-- [#2119 唯一普通 VLESS 单出站模板合同](workers/vless-outbound-templates.md)：原完整 CRUD/current/单Tx/独立实例化、普通shape与三目标引用、派前独立输入/完整Document-full12及同DB-key新PID-profile/原控件/全库保全；实施与亲验尚待，当前状态取本任务。
+- [#2119 唯一普通 VLESS 单出站模板合同](workers/vless-outbound-templates.md)：原完整 CRUD/current/单Tx/独立实例化、普通shape与三目标引用、派前独立输入/完整Document-full12及同DB-key新PID-profile/原控件/全库保全；实现和PM首次独立正常生产亲验已通过，精确收口取本任务/Issue。
 - [#2117 唯一普通 VLESS 跨节点 Copy合同](workers/cross-node-vless-outbound-copy.md)：完整typed深复制、三引用/optional wire/presence、原一次目标保存、正常控件与独立新literal/全库保全；当前工作与最终证据仅此任务。
 - [#1997 唯一显式整份替换合同](workers/node-template-replace.md)：严格selector/原guard、同tx全Binding只读与四组Patch、正常确认、完整新输入/oracle/最小材料；完整实现与PM独立27阶段亲验、三Go包/REST-page/TS/normalbuild已通过；精确产品/Role/Git资源收口取Issue1997/PR1998。
 - [#1995 唯一新NodeClone合同](workers/node-clone.md)：完整请求/结果、同caller tx原记录-F21-F03及独立A、正常Nodes与原消费者、tracked输入/oracle/实际命令；有界实现及PM独立26阶段亲验已通过，精确收口取原Issue/PR。

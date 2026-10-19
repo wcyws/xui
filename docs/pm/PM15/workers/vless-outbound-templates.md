@@ -6,7 +6,7 @@
 
 唯一产品 [Issue #2119](https://github.com/wcyws/xui/issues/2119)，branch `codex/pm15-vless-outbound-templates-2119`，初始基线 `8711f7ee9eacb4d122aded4a0c50b8991f516306`。唯一 integrating `PM15-2119` 直属稳定 `SUPERVISOR`；assigned `/work/xui/.worktrees/pm15-vless-outbound-templates-2119`。主管[派前周期](https://github.com/wcyws/xui/issues/1403#issuecomment-6257785807)及五原件在 `/work/xui/.local/supervisor-vless-outbound-templates-20261019/`，原包只读。
 
-PM 独占本产品集成、返修、独立亲验、review/merge、current/catalog 及唯一正式 `WORKER-PM15-2119` 管理。Worker assigned `/work/xui/.worktrees/worker-pm15-vless-outbound-templates-2119`，用同一产品冻结提交的唯一 detached tree，不建第二产品 branch/Issue/PR、不用辅助 agent。默认 `gpt-6.1-sol/high`：现有 typed pure、模板 Tx、原表单和固定 provider 足以界定七文件有界接线；本题同时要求完整生产材料，按 DELIVERY 如需升档只在原 thread 下一 turn 记录具体原因。PM 为 `gpt-6.1-sol/max`；双方 capi HOME=/home/capi、CODEX_HOME=/home/capi/.codex、never/full。
+PM 独占本产品集成、返修、独立亲验、review/merge、current/catalog 及唯一正式 `WORKER-PM15-2119` 管理。Worker assigned `/work/xui/.worktrees/worker-pm15-vless-outbound-templates-2119`，用同一产品冻结提交的唯一 detached tree，不建第二产品 branch/Issue/PR、不用辅助 agent。默认 `gpt-6.1-sol/high`：现有 typed pure、模板 Tx、原表单和固定 provider 足以界定七文件有界接线；本题同时要求完整生产材料，按 DELIVERY 如需升档只在原 thread 下一 turn 记录具体原因。PM为`gpt-6.1-sol/max`、root自有HOME=/root/CODEX_HOME=/root/.codex、never/full；原Worker的capi执行成果已经delivered，由当前PM核已交结果收口，无需因账号迁移重做或唤醒。稳定Role/parent/assigned/唯一Issue与branch不变，旧失败与全部原证据保留。
 
 能力 freeze/集成 checkpoint 用于纠偏，非审批，未被真实 gating 自动继续。整个能力、同 PR 文档、PM 亲验/review/merge、Worker 终态/验收与必要原件及精确树收清后才 PM delivered/自然 final。归档 pending 单独准确记录；PM 自身 tree/branch 留 Supervisor 收口。accepted 不恢复；unknown 仅核原 request/thread/turn/result，不重建。
 
@@ -114,7 +114,7 @@ focused Go templates/HTTP/app、REST/Page、TypeScript及正常 embedded build�
 
 ## 通信与交付顺序
 
-入口 `/work/xui/tools/role-mailbox/role-mailbox`，共享 DB `/work/xui/.local/role-mailbox/state.sqlite3`，socket `/home/capi/.codex/app-server-control/app-server-control.sock`，RPC 用项目 venv。Worker Role `WORKER-PM15-2119`、parent `PM15-2119`；只向原直接 PM 回执/报告。本人 startup 尽早写自己的允许证据，核非空真实 thread/turn/config/cwd-filtered列表/独占树/冻结合同与缺项，随后 status；缺项如实列后继续独立可做工作。
+入口 `/work/xui/tools/role-mailbox/role-mailbox`，共享 DB `/work/xui/.local/role-mailbox/state.sqlite3`，当前PM自有socket `/root/.codex/app-server-control/app-server-control.sock`，原Worker服务由已登记thread映射保持，RPC用项目venv。Worker Role `WORKER-PM15-2119`、parent `PM15-2119`；只向原直接 PM 回执/报告。本人 startup 尽早写自己的允许证据，核非空真实 thread/turn/config/cwd-filtered列表/独占树/冻结合同与缺项，随后 status；缺项如实列后继续独立可做工作。
 
 PM 先提交推送完整合同/必要README-current与实际 independent seal，再 `worktree add --detach` 分配包含冻结合同的同产品提交，通过一次 role-mailbox create 保存唯一 request/result，完整非空启动 prompt。Worker交一个提交链及本文件自己的证据节，PM读全源/审全diff、亲跑 sealed新DB-key、必要返修给原未accepted Worker，完成同PR current/catalog与exact-head review/merge。
 
@@ -138,6 +138,14 @@ Worker实现与自己的完整production证明已交；PM审全部source/asserti
 
 ## PM 独立验收与交付
 
-当前完成 startup/source读取、派前独立封存及完整合同推送；唯一正式 Worker 从 d125a0b8 开始，产品实现、Worker材料、PM首次生产亲验、current/catalog完整同步、review/merge和Worker验收资源收口均尚待。尚无成功实现/运行/完成声明。
+原PM已完整审核适用spec、真实provider/consumer、七产品/六测试final diff及Worker全部source/input/assertion，唯一产品提交04ebd61f集成为0f4bbada。材料1837仅修snapshot文件名解析：精确五snapshot，run.py为afe46e56，其外AST与原运行源码一致，原失败、source与输入/seal均保留。普通单出站gate与reader/pure一致；shared supported/nodeProtocols、整份模板/NodeClone、pure/Copy/store/router/compiler及其它控件无改。outbound结果严格template_id/template_version/outbound_id/draft，非flat target/tag；三引用同Tx和原Patch append1/SaveTx/readback闭合，无业务fallback删除。
 
-主管 checkpoint1818 的窄纠正：d125a0b8合同一处误写outbound flat成功字段，本次按未改动 `types.go`/REST精确结果修正为 template_id/template_version/outbound_id/draft；原启动prompt未枚举错误flat字段，预封source/input/dynamic仅target输入、完整Document/full12配置值，无此flat响应断言，source/seal原hash不改。新Worker材料仍须完整审查相关断言；原Worker读取修正版本及取版回执后继续响应相关实现/验证，不重建Role/tree/request。
+原首次独立正常生产于2026-10-19 06:21 UTC完成PASS：本人派前Juniper/Marigold/Opal/Saffron/Larch、12完整Document/9份full12 literal/5snapshot及安全metadata/current规则共30文件，作者source 2b3ec442、seal fed0ef86与派前相同、expected零修订。以原pm-env-v1新DB/key运行，正常Templates四matching Create/Get/List/实例化；rich三不同目标ID。source原控件Save从2到3后template-v1及stale仍旧值；显式Update template-v2后新实例为新值、旧实例保持，Delete只删定义。目标六实例依序到版本8；独立原控件Edit未Save时Compile旧值，再Save至9；Inbound Basic明确outbound-8后Save至10。版本/原保存时间分别核，不读source重造实例。
+
+同DB-key新Controller PID及全新browser profile已从六实例原控件回读四matching/六连接及rich security/advanced/download，完整Document和10次完整十二字段Compile逐key/type/value/order/整数/json与9份原literal比较通过，显式入站ID路由指向准确新tag。缺下载映射的disabled状态与directHTTP400分别记录；无效目标directHTTP404；真实UI inactive/dangling下载tag409、真实target UPDATE后readback触发500均保inputs/code/request_id，失败无data、全Tx rollback。全46schema/22表49行7BLOB及其它Node/模板/实例/身份Binding/非零独立A-B/水位history/revision/applied/Task/key保持；准备与GET独立初始化分列。两个原Controller PID1609188/1610558正常exit0，59829端口释放、sentinel0连接/key hash保持；原polling未改，无新Core/网络/Push/applied证明。
+
+原正常结果/实际命令/源码映射只取assigned `.local/vless-outbound-templates/pm-run-v1/{commands,source-manifest,material-manifest,result,cleanup,polling-isolation}.json`、`pm-first-production-audit.json`及原HTTP/控件/完整schema材料；派前source/seal在`author-pm-oracle.py`和`pm-oracle-v1/`。原templates/HTTP完整Go包、app模板/inbound/node/Clone定向、Page/REST及正常embedded build均通过，日志保留。Worker自己的run-v3是随交结果，不替代这次PM亲验。
+
+root唯一继任thread01a1536d-e1e1-7792-9584-267bb7563767已沿原pm-successor-result完成换绑，最近Sol/max/never/full及root自有环境、assigned分支实际核验，旧PM归档complete。继任完整读原交回与首次audit/result/cleanup，对完整spec/最终调用链/current及12行catalog八字段核语义；核30封存文件、作者/材料/产品与原成功run及六控件hash、原DB/WAL/SHM/key均一致，按未变版本复用原PM首次亲验。早期pre-run review的pending/DB不存在仅属运行前；恢复时错误前置断言在copy/run前失败的原件`root-handoff-evidence/resumed-preflight-assertion.json`保持，不删DB/重建key/倒填预期或重跑已验阶段。
+
+四字段响应窄纠正f35b91a8/Worker实际e6de2dd5已闭合，原source/seal未改；旧ack/not_sent材料指令按原真实回执保留，不重发。必要current/catalog与产品同唯一PR，精确head review/merge、Worker1837/1838验收archive及原source/input/失败/DB-key/命令/结果的保全映射与精确树资源事实以[Issue #2119](https://github.com/wcyws/xui/issues/2119)和原消息箱最终回执为准，不以启动、产品commit或本段预写未来完成。PM自身tree/branch及原DB-key由Supervisor最终核用途收口；旧accepted与所有指定refs/trees/原失败保持。

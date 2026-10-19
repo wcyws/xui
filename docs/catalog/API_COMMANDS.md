@@ -369,7 +369,7 @@ data为`{node_id,scope,from,to,read_at,items,next_cursor}`；每点`{sample_id,r
 
 ## 保存配置模板原六类outbound #1988 新两P0inbound #1990
 
-当前普通 VLESS 单出站增量由 [#2119完整合同](../pm/PM15/workers/vless-outbound-templates.md)接续，实现/PM独立生产亲验尚待。outbound原六加typed service_uuid为空、RAW/XHTTP/WS/gRPC matching对象（{}有效）、none或TLS/Reality matching对象；id missing/null/empty、level nil/0保原typed presence，不作为Compile认证gate。Create/readSnapshot采用同一单outbound shape；shared supported/nodeProtocols、整份node模板和NodeClone仍原两inbound/六outbound。
+当前普通 VLESS 单出站增量由 [#2119完整合同](../pm/PM15/workers/vless-outbound-templates.md)接续，实现和PM不同预封输入/新DB-key首次独立正常生产亲验已通过；完整实际输入/材料、原Save/新PID-profile控件/full12/全库保全及精确生命周期取该任务/Issue。outbound原六加typed service_uuid为空、RAW/XHTTP/WS/gRPC matching对象（{}有效）、none或TLS/Reality matching对象；id missing/null/empty、level nil/0保原typed presence，不作为Compile认证gate。Create/readSnapshot采用同一单outbound shape；shared supported/nodeProtocols、整份node模板和NodeClone仍原两inbound/六outbound。
 
 outbound安全view仍原十一top/四source字段，只在references增加required boolean download_dialer_proxy_required，false必输出，与dependency_required/dialer_proxy_required精确三bool；protocol增ordinary vless。parent/download环境只命名address/port/interface、TLS/Reality serverName、TLS cert/key file提示，沿原credential URL隐藏，不回显id/auth/privateKey/headers/opaque/payload。inbound仅原dialer bool，node十字段无protocol/references；REST精确validator不放宽。
 

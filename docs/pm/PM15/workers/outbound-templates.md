@@ -1,6 +1,6 @@
 # 六类保存出站模板 CRUD、版本快照与显式实例化 #1988
 
-当前普通 VLESS 单outbound模板由[#2119](vless-outbound-templates.md)接续；本文六资格、两引用和原证明均是#1988历史版本，不重写其验收。新current/三下载映射/完整生产证明只取新任务；sharednode/整份模板/NodeClone仍原六outbound gate。
+当前普通 VLESS 单outbound模板由[#2119](vless-outbound-templates.md)接续；本文六资格、两引用和原证明均是#1988历史版本，不重写其验收。新current/三独立引用映射/完整生产证明只取新任务；sharednode/整份模板/NodeClone仍原六outbound gate。
 
 ## 唯一能力、责任与取版
 

@@ -4,7 +4,7 @@
 
 [完整合同](../PM15/workers/vless-outbound-templates.md)沿原 Templates/ApiClient/TemplateService，保存普通 RAW/XHTTP/WS/gRPC matching 完整current snapshot/CRUD及三独立目标引用单Tx实例化。普通reader/pure shape一致、未完成id/level保presence；原六、inbound/node arm及shared nodeProtocols/NodeClone六gate保持。仅outbound safe references新增required download bool，instantiate原四required仅加optional下载ID，原精确成功template_id/template_version/outbound_id/draft不变。
 
-PM15独占唯一Worker、集成/返修/独立生产亲验/review-merge及current/catalog，永久PM16 owner不变；本次实现与PM亲验尚待，派前不同12完整Document/9full12/5snapshot及新DB-key已封存。最小正常路径含四模板/四实例、source Save不追随/显式Update current/旧实例与Delete保全、原target控件独立Save/同DB-key新PID-profile实际回读/full12/显式IDroute、下载失败/旧inactive dangling冲突/target写后rollback与全库非零A-B保全；精确材料与状态只取该任务，旧模板/Clone/Copy证明不重跑。
+PM15独占唯一Worker、集成/返修/独立生产亲验/review-merge及current/catalog，永久PM16 owner不变；本次实现和PM首次不同预封输入/新DB-key正常生产亲验已通过，30封存文件/source/seal零修订。已核四模板/四实例及stale/current两个独立实例、source Save不追随/显式Update current/旧实例与Delete保全、原target控件独立Save/同DB-key新PID-profile实际回读/10次full12/显式IDroute、下载directHTTP拒绝/真实UI旧inactive dangling冲突/target写后rollback和全46schema/22表49行7BLOB及非零A-B保全；精确材料与状态只取该任务，旧模板/Clone/Copy证明不重跑。
 
 ## 已亲验 #2115：普通 VLESS 同节点显式单删
 
