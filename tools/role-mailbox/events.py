@@ -415,6 +415,21 @@ def check_handoff(store, role, rpc):
     return store.one('SELECT * FROM notifications WHERE id=?', (handoff['notice_id'],))
 
 
+def children_settled(store, role, rpc):
+    """Only normal, unqueued child endings invalidate a working manager's wait."""
+    children = store.db.execute("SELECT * FROM roles WHERE parent=? AND state!='accepted'", (role,)).fetchall()
+    for child in children:
+        if child['paused'] or child['handoff']:
+            return False
+        info = snapshot(rpc, child['thread_id'])
+        turn = info['turn'] or {}
+        if (info['runtime']['type'] not in ('idle', 'notLoaded')
+                or turn.get('status') != 'completed' or turn.get('error') is not None
+                or queued(rpc, child['thread_id'])):
+            return False
+    return True
+
+
 def check(store, rpc):
     """One mechanical pass. No idle timers, model reviews, or automatic task repair."""
     problems = []
@@ -444,7 +459,6 @@ def check(store, rpc):
                         store.db.execute("UPDATE roles SET paused=1,pause_reason='native archived' WHERE id=?", (role['id'],))
                     cancel_tree(store, role['id'], rpc)
                     continue
-                children = store.db.execute("SELECT 1 FROM roles WHERE parent=? AND state!='accepted' LIMIT 1", (role['id'],)).fetchone()
                 issue = None
                 if info['runtime']['type'] == 'systemError' or turn.get('status') == 'failed':
                     issue = 'native run failed'
@@ -453,7 +467,11 @@ def check(store, rpc):
                         store.db.execute("UPDATE roles SET paused=1,pause_reason='native interrupted' WHERE id=?", (role['id'],))
                     cancel_tree(store, role['id'], rpc)
                     issue = 'native turn interrupted; automatic activation paused'
-                elif turn.get('status') == 'completed' and role['state'] == 'working' and role['parent'] and not children:
+                elif (turn.get('status') == 'completed' and turn.get('error') is None
+                      and info['runtime']['type'] in ('idle', 'notLoaded')
+                      and role['state'] == 'working' and role['parent'] and not role['handoff']
+                      and not queued(rpc, role['thread_id'])
+                      and children_settled(store, role['id'], rpc)):
                     issue = 'turn ended without delivery, blocker or decision; inspect original task'
                 if issue:
                     key = json.dumps([turn.get('id'), issue, turn.get('error')], sort_keys=True)

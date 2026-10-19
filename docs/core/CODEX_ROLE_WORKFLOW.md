@@ -249,7 +249,7 @@ Reviewer以自己的身份执行，无需连接或唤醒任何原生会话：
 "$RM" check --quiet
 ```
 
-无新问题时无stdout、不调用模型；quiet日志未更新不能证明cron停止。诊断须核原cron条目、实际进程及一次定时执行/退出，不把“已安装”或手工exit0当成定时执行证据。新运行异常生成一次`runtime_error`给直属上级；普通空闲或等待下级不报警，turn completed不等于交付。
+无新问题时无stdout、不调用模型；quiet日志未更新不能证明cron停止。诊断须核原cron条目、实际进程及一次定时执行/退出，不把“已安装”或手工exit0当成定时执行证据。新运行异常生成一次`runtime_error`给直属上级；普通空闲或等待仍在执行的下级不报警。本人及全部未验收直属下级均正常completed、runtime idle/notLoaded且队列为空，又无暂停/待交接时，仍标working的有上级Role按未报告交付、阻塞或裁决的异常去重通知；存在下级本身不豁免。检查器不推断业务完成或自动替Role填写blocked，turn completed不等于交付。
 
 未accepted的delivered、未handle的decision在最新turn自然completed/error=null且runtime idle/notLoaded时，生成一次`runtime_settled`引用原报告/thread/turn。同一turn不重发；原提醒未消费时合并，已消费则接续上级。handle处理decision及关联终态提醒，accept处理交付及相关终态事项；普通status/ack保持静默。队列消费、handle、accept各自取证，不按未handle时长循环唤醒。
 
