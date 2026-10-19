@@ -201,3 +201,5 @@ PM首接缝审阅后的恢复修正：Node `result.json` 现在只保留三个�
 材料退出修正仅改proof/test：VM driver收到信号时先取消并收集独占测试owner，再重启正常Agent。`owner-interrupted-check.json` 是真实SIGTERM定向证据：driver143、owner context canceled、有效文件字节未变、Agent恢复active。正常产品二进制未改变；相应脚本与测试入口给PM从最终提交重建。用于关键raw的实际旧proof可执行文件另存本人 `.local` 并列hash，不拿后来重建的二进制冒充旧执行。此修正不重跑旧产品矩阵。
 
 VM最终交回清单、单写者交回时点、当前NodeID/source/统计映射/端口/策略/进程、原备份及必要恢复入口、各材料实际执行与缺项统一在 `.local/certificate-autonomy-2127/worker-result.json`。完整外部链尚未交付；必须输入为用户授权hostname、CF zone及token受限文件/实际权限。未指定测试CA沿原合同使用明确标准staging，optional account_email不构成新增gate。外部输入到达且PM再次交清同VM单写者后，本原Worker继续实际Issue/renew与对应全链证明，不新建Role/分支/PR。
+
+材料保全补注：`current.pem` 只代表最新读取的公开PEM；首checkpoint叶与expiry恢复叶、A0叶另存 `first-owner-leaf.pem`、`expiry-recovered-leaf.pem`、`a0-installed-leaf.pem`，从本次F05保留的公开证书备份取回并按原raw SHA独立核对。最终叶另存 `leaf-final-4a75.pem`。私钥均留Node。最终owner实跑二进制 `agent-proof-runtime-4a75.test`（e160ddad…）和中断实跑/最终可运行 `agent-proof.test`（4bf2030a…）分列，不以覆盖文件冒充原执行；首checkpoint旧test二进制没有保留，固定source/raw与上述公开叶仍在，最终相同接缝已以4a75固定产物重跑并完整保全。该缺项不回写其他Issue的历史事实。
