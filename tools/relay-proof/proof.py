@@ -367,7 +367,10 @@ class Proof(original.Proof):
             admin.connect(profile['ssh_host'],username=profile['ssh_user'],key_filename=profile['ssh_private_key'],look_for_keys=False,allow_agent=False,timeout=15)
         admin.get_transport().set_keepalive(15);self.admin=admin;self.keeper=None;self.node_host=spec['host']
         baseline='systemctl show xnode-agent.service xray.service --property=MainPID --property=ActiveState\nsha256sum /etc/xui/agent/config.json\nss -H -lntp\ndf -Pk /var/tmp\nfree -b'
-        self.remote_command(baseline,role+'-normal-before')
+        normal=self.remote_command(baseline,role+'-normal-before').decode().splitlines()
+        assert normal.count('ActiveState=active')==2, role+': normal services must be active before isolation'
+        pids=[int(line.split('=',1)[1]) for line in normal if line.startswith('MainPID=')]
+        assert len(pids)==2 and all(pid>0 for pid in pids), role+': normal service PID unavailable'
         # An existing anchor needs no host write. A missing landing anchor may
         # be created only after checking ordinary capacity on its real parent.
         anchor_check="""import os
@@ -859,6 +862,8 @@ PY"""%self.remote
         complete=(self.out/'result.json').exists() and json.loads((self.out/'result.json').read_text()).get('complete',False)
         self.save('execution-release.json',{'at':stamp(),'owner':self.f['owner'],'active_remote_instances':0,'active_local_instances':0,'hosts':released,'execution_rights_returned_to':'PM11-2143','product_complete':complete,'static_originals_preserved':True})
     def run(self):
+        for port in [self.f['http_port'],self.f['socks_port']]:
+            with socket.socket() as probe:probe.bind(('127.0.0.1',port))
         self.command(['go','version','-m',str(self.binary),str(pathlib.Path(self.args.agent).resolve()),str(pathlib.Path(self.args.xnode).resolve())],'actual-binary-build-info')
         self.command([str(pathlib.Path(self.args.core).resolve()),'version'],'fixed-official-Core')
         self.command(['ssh-keygen','-q','-t','ed25519','-N','','-f',str(self.out/'node-key')],'own-product-SSH-key')
