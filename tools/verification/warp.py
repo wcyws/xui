@@ -929,16 +929,16 @@ def remote_seam(args):
         ssh.close()
 
 
-FULL_GRANT_SHA256 = '6d977cc748c27d4122320aff3ebd9a65db05934e125fec40bcc7af08d423a446'
-FULL_PROPOSAL_SHA256 = '8a746c194f8c1f9f990912098e8a80457fa6d98fa3e7567722383a6ae16774ae'
+FULL_GRANT_SHA256 = '9cef8e0ab4bdb54486a547635f055ac8e4413952baa65231984bb56cbff4152b'
+FULL_PROPOSAL_SHA256 = '0bd29f26e0e68946fc8813bb7ce5b92d3e5a998ff56720d3b3a951056d7f85f1'
 FULL_BINARIES = {
     'xray': {'bytes': 37720190, 'sha256': CORE_SHA256},
     'xnode': {'bytes': 23244751, 'sha256': '49e4eeb3ef76427edcee1962926db2010b989efc0b8b6291c3df42c3e206abf2'},
     'xnode-agent': {'bytes': 25622851, 'sha256': '91051b0fa762424ed650e4dbb7690a8a97b0f367d82493f34d92f088ca7c0c6e'},
 }
 FULL_SCENARIOS = {
-    'WORKER-PM16-2147': ('worker-pine-full-2147-01', {'ssh': 22647, 'direct': 32641, 'warp': 32642, 'api': 32643, 'client': 34647}, 34147),
-    'PM16-2147': ('pm-maple-full-2147-01', {'ssh': 22747, 'direct': 32741, 'warp': 32742, 'api': 32743, 'client': 34747}, 34247),
+    'WORKER-PM16-2147': ('worker-pine-full-2147-02', {'ssh': 22647, 'direct': 32641, 'warp': 32642, 'api': 32643, 'client': 34647}, 34147),
+    'PM16-2147': ('pm-maple-full-2147-02', {'ssh': 22747, 'direct': 32741, 'warp': 32742, 'api': 32743, 'client': 34747}, 34247),
 }
 
 
@@ -1456,7 +1456,7 @@ print(json.dumps({'normal_state':normal,'fingerprints_match':True,'task_ports_fr
 
 def full_specification(manifest):
     assert manifest['executor'] == 'PM16-2147' and manifest['runtime_target'] == 'landing'
-    assert manifest['allowlist_revision'] == 4 and manifest['grant_sha256'] == FULL_GRANT_SHA256 and manifest['proposal_sha256'] == FULL_PROPOSAL_SHA256
+    assert manifest['allowlist_revision'] == 5 and manifest['grant_sha256'] == FULL_GRANT_SHA256 and manifest['proposal_sha256'] == FULL_PROPOSAL_SHA256
     name, ports, controller_port = FULL_SCENARIOS[manifest['scenario_owner']]
     assert (manifest['host'],manifest['root'],manifest['cgroup']) == (
         '154.36.144.141','/run/xui-warp-2147/'+name,'/sys/fs/cgroup/xui-warp-2147-'+name)
@@ -1598,7 +1598,6 @@ def full_refresh_auxiliary(run,state,spec):
 def workflow(args):
     """One scoped caller; prepare locally, PM reviews then runs once, ACK release."""
     assert args.executor == 'PM16-2147', 'full workflow remote executor is PM16-2147 only'
-    assert args.stage in ['prepare','refresh-auxiliary'], 'r4 exhausted: remote full stages disabled until a real new grant and exact binding are frozen'
     cfg = read_private(args.input);manifest = read_private(args.runtime_manifest);spec = full_specification(manifest)
     assert cfg['name'].startswith('worker-pine' if manifest['scenario_owner']=='WORKER-PM16-2147' else 'pm-maple'), 'owner input namespace differs'
     assert cfg['controller_port'] == manifest['local_controller_port']
