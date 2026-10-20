@@ -90,8 +90,8 @@ JSON 输入包含：
 | 字段 | 要求 |
 |---|---|
 | `owner`, `run_name` | 实际独占执行者；新的字母数字/短横线名称，禁止复用旧目录 |
-| `remote_prefix` | Worker `/var/tmp/xui-normal-reality-relay/pm11-2143/worker/`；PM 独立输入用同题 `/pm/` |
-| `http_port`, `socks_port` | 本地空闲端口；Worker 32400–32499，PM 32500–32599 |
+| `remote_prefix` | 仅原 `/var/tmp/xui-normal-reality-relay/pm11-2143/worker/` 或 `/pm/`；PM 在 Worker 明确交回整个 slot 后可用已存在 worker anchor 的全新 PM run |
+| `http_port`, `socks_port` | 本地空闲端口；由显式 `owner` 决定：WORKER-PM11-2144 为32400–32499，PM11-2143 为32500–32599，与 prefix 后缀无关 |
 | `source`, `landing` | 各含真实 `host`、`alias`、空闲 `ssh_port/api_port/inbound_port/marker_port`、明确 `mode`、`direct_tag` |
 | `client_id`, `client_uuid`, `client_stat_identity` | 本次普通入口身份；不得复用内部 service credential |
 | `source_inbound_id`, `source_inbound_tag` | 本次正常保存的普通入口 |

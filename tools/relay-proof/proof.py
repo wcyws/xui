@@ -306,7 +306,9 @@ class Proof(original.Proof):
         prefix=self.f['remote_prefix'].rstrip('/')+'/'
         allowed='/var/tmp/xui-normal-reality-relay/pm11-2143/'
         if prefix not in [allowed+'worker/',allowed+'pm/']: raise ValueError('use the assigned isolated role root')
-        low=32400 if prefix.endswith('/worker/') else 32500
+        ranges={'WORKER-PM11-2144':32400,'PM11-2143':32500}
+        if self.f['owner'] not in ranges:raise ValueError('use the explicitly assigned executor')
+        low=ranges[self.f['owner']]
         ports=[self.f['http_port'],self.f['socks_port']]+[self.f[r][k] for r in ['source','landing'] for k in ['ssh_port','api_port','inbound_port','marker_port']]
         if not all(low<=p<low+100 for p in ports): raise ValueError('use assigned role ports')
         if not self.f['run_name'].replace('-','').isalnum(): raise ValueError('run_name must identify one new owned directory')
