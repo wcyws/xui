@@ -1,0 +1,453 @@
+#!/usr/bin/env python3
+"""Parameterized normal Relay proof, using real Controller/SSH/Agent/Core.
+
+The command/HTTP/process helpers are called directly from the accepted
+controller-recovery.py. The isolated real-Core service bridge and Agent
+extension are taken verbatim from node_runtime.go/node-recovery.py; only
+first-start capture and a one-shot failure marker are adapted. No recovery,
+certificate, accounting or configuration implementation is duplicated.
+"""
+import argparse, ast, base64, datetime as dt, gzip, hashlib, importlib.util, json, os
+import pathlib, shlex, socket, sqlite3, subprocess, threading, time, urllib.request, uuid
+import paramiko
+
+REPO = pathlib.Path(__file__).resolve().parents[2]
+def module(name, path):
+    spec = importlib.util.spec_from_file_location(name, path)
+    value = importlib.util.module_from_spec(spec); spec.loader.exec_module(value); return value
+original = module('relay_original_helpers', REPO/'tools/verification/controller-recovery.py')
+node_original = module('relay_original_node_helpers', REPO/'tools/verification/node-recovery.py')
+wait_for, stamp = original.wait_for, original.stamp
+
+def python_command(source):
+    return '/usr/bin/python3 -c ' + shlex.quote(source)
+
+def namespace_check(identity):
+    return """import os
+from pathlib import Path
+identity=%r
+p=Path('/proc')/str(identity['pid'])
+assert p.joinpath('stat').read_text().rsplit(')',1)[1].split()[19]==identity['start'], 'keeper PID changed'
+assert os.readlink(p/'ns/mnt')==identity['namespace'], 'keeper namespace changed'
+assert identity['namespace']!=os.readlink('/proc/1/ns/mnt'), 'host namespace rejected'
+""" % identity
+
+def isolation_check(root, identity):
+    # Use mount identity, not the mere existence of canonical directories.
+    return namespace_check(identity) + """
+assert os.readlink('/proc/self/ns/mnt')==identity['namespace'], 'outside private namespace'
+root=Path(%r)
+mounts={line.split()[4]:line.split(' - ',1)[1].split()[0] for line in Path('/proc/self/mountinfo').read_text().splitlines()}
+assert mounts.get(str(root/'bin'))=='tmpfs', 'private binary tmpfs missing'
+for relative,canonical in [('etc-xui','/etc/xui'),('node-state','/var/lib/xui'),('units','/etc/systemd/system')]:
+ assert canonical in mounts, 'canonical bind mount missing: '+canonical
+ assert os.path.samestat((root/relative).stat(),Path(canonical).stat()), 'wrong canonical bind: '+canonical
+""" % root
+
+def unpack_binary(root, name, digest):
+    source=shlex.quote(root+'/bin/'+name+'.gz')
+    target=shlex.quote(root+'/bin/'+name)
+    return ('set -eu\ngzip -dc '+source+' >'+target+
+            '\nprintf \'%s  %s\\n\' '+shlex.quote(digest)+' '+target+
+            ' | sha256sum -c -\nchmod 755 '+target+'\nrm -- '+source)
+
+def drain_namespace(identity):
+    # Adapt the accepted controller-recovery namespace drain. pidfds keep a
+    # process exit/PID reuse between inspection and signalling from changing
+    # the target. No service executable or PID-file target is invoked.
+    return namespace_check(identity) + """
+import signal,time,json
+keeper=identity['pid']
+def live():
+ result=[]
+ for p in Path('/proc').iterdir():
+  if not p.name.isdigit() or int(p.name)==keeper: continue
+  try:
+   fd=os.pidfd_open(int(p.name))
+   try:
+    if os.readlink(p/'ns/mnt')==identity['namespace'] and p.joinpath('stat').read_text().rsplit(')',1)[1].split()[0]!='Z':
+     result.append((int(p.name),fd));fd=None
+   finally:
+    if fd is not None:os.close(fd)
+  except ProcessLookupError:pass
+  except FileNotFoundError:pass
+ return result
+def stop(entries,sig):
+ for pid,fd in entries:
+  try:signal.pidfd_send_signal(fd,sig)
+  except ProcessLookupError:pass
+  finally:os.close(fd)
+def remaining():
+ entries=live();ids=[pid for pid,fd in entries]
+ for pid,fd in entries:os.close(fd)
+ return ids
+before=remaining()
+# Let the real Agent drain its owner before terminating the other processes.
+agents=[]
+for pid,fd in live():
+ try:
+  args=Path('/proc',str(pid),'cmdline').read_bytes().split(bytes([0]))
+  if args and args[0].endswith(b'/bin/xnode-agent'):agents.append((pid,fd));fd=None
+ finally:
+  if fd is not None:os.close(fd)
+agent_ids=[pid for pid,fd in agents];stop(agents,signal.SIGTERM)
+deadline=time.monotonic()+15
+while set(agent_ids)&set(remaining()) and time.monotonic()<deadline:time.sleep(.05)
+stop(live(),signal.SIGTERM)
+deadline=time.monotonic()+5
+while remaining() and time.monotonic()<deadline:time.sleep(.05)
+stop(live(),signal.SIGKILL)
+deadline=time.monotonic()+5
+while remaining() and time.monotonic()<deadline:time.sleep(.05)
+after=remaining()
+print(json.dumps({'namespace':identity['namespace'],'owned_before':before,'owned_after':after}))
+assert not after, 'private processes remain'
+fd=os.pidfd_open(keeper)
+try:
+ assert Path('/proc',str(keeper),'stat').read_text().rsplit(')',1)[1].split()[19]==identity['start']
+ assert os.readlink('/proc/%d/ns/mnt'%keeper)==identity['namespace']
+ signal.pidfd_send_signal(fd,signal.SIGTERM)
+finally:os.close(fd)
+"""
+
+def bridge(root, identity):
+    source=(REPO/'tools/client-observation-proof/node_runtime.go').read_text().split('const script = `',1)[1].split('`',1)[0]
+    tree=ast.parse((REPO/'tools/verification/node-recovery.py').read_text())
+    extension=next(ast.literal_eval(n.value) for n in ast.walk(tree) if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id=='extension' for t in n.targets))
+    source=source.replace("if Path(sys.argv[0]).name=='busctl':",extension+"\nif Path(sys.argv[0]).name=='busctl':")
+    source=source.replace("elif cmd=='start':", "elif cmd=='start':\n if (r/'fail-next-core-start').exists():\n  (r/'fail-next-core-start').unlink();sys.exit(29)")
+    source=source.replace("argv=json.loads((r/'loaded.json').read_text());log=", "(r/('core-start-%d.json'%time.time_ns())).write_bytes((r.parent/'var/active.json').read_bytes())\n argv=json.loads((r/'loaded.json').read_text());log=")
+    source=source.replace("r=Path(os.environ", isolation_check(root,identity)+"\nr=Path(os.environ",1)
+    return source
+
+def check_local_isolation(output):
+    """Exercise the incident's failure paths without SSH or host services."""
+    root=pathlib.Path(output).resolve()
+    root.mkdir(mode=0o700,parents=True,exist_ok=False)
+    (root/'bin').mkdir()
+    sentinel=root/'host-service-called'
+    fake=root/'bin/systemctl'
+    fake.write_text('#!/bin/sh\ntouch '+shlex.quote(str(sentinel))+'\n')
+    fake.chmod(0o755)
+    identity={'pid':os.getpid(),
+              'start':pathlib.Path('/proc/self/stat').read_text().rsplit(')',1)[1].split()[19],
+              'namespace':os.readlink('/proc/self/ns/mnt')}
+    stale={**identity,'start':'invalid'}
+    cases={}
+    def reject(name,command):
+        result=subprocess.run(['/bin/sh','-ec',command],capture_output=True,
+                              env={**os.environ,'PATH':str(root/'bin')+':/usr/bin:/bin'})
+        (root/(name+'.stderr')).write_bytes(result.stderr)
+        cases[name]={'exit':result.returncode,'host_service_called':sentinel.exists()}
+        assert result.returncode!=0 and not sentinel.exists(),name
+    trailing='\nsystemctl stop xray.service'
+    reject('host-namespace',python_command(isolation_check(str(root),identity))+trailing)
+    reject('stale-keeper',python_command(namespace_check(stale))+trailing)
+    (root/'bin/xnode.gz').write_bytes(b'invalid gzip')
+    reject('decompression',unpack_binary(str(root),'xnode',hashlib.sha256(b'x').hexdigest())+trailing)
+    assert (root/'bin/xnode').stat().st_mode&0o111==0
+    (root/'bin/xnode.gz').write_bytes(gzip.compress(b'x'))
+    reject('digest',unpack_binary(str(root),'xnode',hashlib.sha256(b'wrong').hexdigest())+trailing)
+    # /dev/full gives the actual write error without filling any filesystem.
+    (root/'bin/xnode').unlink()
+    (root/'bin/xnode').symlink_to('/dev/full')
+    reject('storage-full',unpack_binary(str(root),'xnode',hashlib.sha256(b'x').hexdigest())+trailing)
+    process=subprocess.Popen(['/bin/sleep','60'])
+    try:
+        reject('cleanup-host-namespace',python_command(drain_namespace(identity)))
+        reject('cleanup-stale-keeper',python_command(drain_namespace(stale)))
+        assert process.poll() is None
+    finally:
+        process.terminate();process.wait()
+    script=bridge(str(root),identity)
+    compile(script,'private bridge','exec')
+    (root/'bridge').write_text(script)
+    reject('bridge-host-namespace','/usr/bin/python3 '+shlex.quote(str(root/'bridge'))+' stop xray.service')
+    (root/'result.json').write_text(json.dumps({
+        'cases':cases,'remote_connections':0,
+        'boundary':'Failure paths only; successful private mounts, Agent/Core and real two-node traffic are not proved.'
+    },indent=2)+'\n')
+    print(root/'result.json')
+
+class Proof(original.Proof):
+    def __init__(self,args):
+        self.args=args; self.f=json.loads(pathlib.Path(args.input).read_text())
+        self.out=pathlib.Path(args.out).resolve(); self.out.mkdir(mode=0o700,parents=True,exist_ok=False)
+        prefix=self.f['remote_prefix'].rstrip('/')+'/'
+        allowed='/var/tmp/xui-normal-reality-relay/pm11-2143/'
+        if prefix not in [allowed+'worker/',allowed+'pm/']: raise ValueError('use the assigned isolated role root')
+        low=32400 if prefix.endswith('/worker/') else 32500
+        ports=[self.f['http_port'],self.f['socks_port']]+[self.f[r][k] for r in ['source','landing'] for k in ['ssh_port','api_port','inbound_port','marker_port']]
+        if not all(low<=p<low+100 for p in ports): raise ValueError('use assigned role ports')
+        if not self.f['run_name'].replace('-','').isalnum(): raise ValueError('run_name must identify one new owned directory')
+        self.remote=prefix+self.f['run_name']; self.hosts=[]; self.processes=[]; self.executions=[]; self.record_lock=threading.Lock(); self.admin=None; self.keeper=None
+        self.binary=pathlib.Path(args.binary).resolve(); self.database=self.out/'controller.db'; self.key=self.out/'controller-key'
+        self.key.write_text(base64.b64encode(os.urandom(32)).decode()+'\n'); self.key.chmod(0o600)
+        self.base='http://127.0.0.1:'+str(self.f['http_port']); self.controller=None; self.client=None
+        self.save('input.json',self.f); (self.out/'actual-proof.py').write_bytes(pathlib.Path(__file__).read_bytes())
+        self.save('resource-reservation.json',{'executor':self.f['owner'],'at':stamp(),'roots':{r:self.remote for r in ['source','landing']},'ports':{r:self.f[r] for r in ['source','landing']},'local_ports':[self.f['http_port'],self.f['socks_port']],'normal_baselines':{},'isolation':'private mount namespace; own disk directory, canonical /etc/xui, /var/lib/xui including inbox, and service units bound only inside that namespace','Docker':False,'preserve':'normal Agent/Core/config,443,DNS,private keys,ACME,counter-source and all old originals'})
+    def select(self,role):
+        h=next(h for h in self.hosts if h['role']==role); self.admin=h['admin'];self.keeper=h['keeper'];self.node_host=h['host'];return h
+    def env(self):
+        h=self.select(self.role)
+        guard=python_command(isolation_check(self.remote,h['identity']))+'\n'
+        for name in ['systemctl','busctl']:
+            path=shlex.quote(self.remote+'/bin/'+name)
+            guard+='test -x '+path+'\nprintf \'%s  %s\\n\' '+h['bridge_sha256']+' '+path+' | sha256sum -c - >/dev/null\n'
+        return 'set -eu\n'+guard+'export PYTHONDONTWRITEBYTECODE=1\nexport TMPDIR='+shlex.quote(self.remote+'/tmp')+'\nexport PATH='+shlex.quote(self.remote+'/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin')+'\nexport XUI_PUSH_SERVICE_ROOT='+shlex.quote(self.remote+'/service')+'\nexport XUI_PUSH_API=127.0.0.1:'+str(self.f[self.role]['api_port'])+'\n'
+    def remote_command(self,command,name,namespace=False,check=True):
+        if namespace:
+            h=self.select(self.role)
+            command=(python_command(namespace_check(h['identity']))+'\nnsenter -t '+str(self.keeper)+
+                     ' -m -- /bin/sh -ec '+shlex.quote(command))
+        return super().remote_command('set -eu\n'+command,name,namespace=False,check=check)
+    def upload(self,relative,data,mode=0o600):
+        h=self.select(self.role)
+        self.remote_command(python_command(namespace_check(h['identity'])),self.role+'-upload-namespace-check')
+        return super().upload(relative,data,mode)
+    def command_node(self,role,command,name,check=True):
+        self.role=role;self.select(role);return self.remote_command(self.env()+command,role+'-'+name,namespace=True,check=check)
+    def prepare(self,role):
+        self.role=role;spec=self.f[role]
+        profile=json.loads(pathlib.Path(self.args.node_profile if role=='source' else self.args.landing_authorization).read_text())
+        admin=paramiko.SSHClient();admin.set_missing_host_key_policy(paramiko.AutoAddPolicy())
+        if role=='source':
+            if profile['host']!=spec['host']:raise ValueError('source host differs from authorized profile')
+            admin.connect(profile['host'],port=profile.get('ssh_port') or 22,username=profile['username'],password=profile['password'],look_for_keys=False,allow_agent=False,timeout=15)
+        else:
+            if profile['ssh_host']!=spec['host']:raise ValueError('landing host differs from authorized profile')
+            admin.connect(profile['ssh_host'],username=profile['ssh_user'],key_filename=profile['ssh_private_key'],look_for_keys=False,allow_agent=False,timeout=15)
+        admin.get_transport().set_keepalive(15);self.admin=admin;self.keeper=None;self.node_host=spec['host']
+        baseline='systemctl show xnode-agent.service xray.service --property=MainPID --property=ActiveState\nsha256sum /etc/xui/agent/config.json\nss -H -lntp\ndf -Pk /var/tmp\nfree -b'
+        self.remote_command(baseline,role+'-normal-before')
+        self.remote_command(python_command("import os\nassert os.statvfs('/var/tmp').f_bavail>0, 'no disk space for preserved config/DB/log originals'"),role+'-static-storage-precondition')
+        ports=sorted(set(spec[k] for k in ['ssh_port','api_port','inbound_port','marker_port']))
+        occupied=self.remote_command("ss -H -lnt | awk "+shlex.quote('$4 ~ /:('+'|'.join(map(str,ports))+')$/ {print}'),role+'-free-ports')
+        if occupied.strip():raise RuntimeError('assigned port occupied; no changes made')
+        reservation=json.loads((self.out/'resource-reservation.json').read_text());reservation['normal_baselines'][role]=role+'-normal-before.stdout';self.save('resource-reservation.json',reservation)
+        keeper='touch '+shlex.quote(self.remote+'/namespace.ready')+'\nexec sleep infinity'
+        self.remote_command('set -eu\ntest ! -e '+shlex.quote(self.remote)+'\ninstall -d -m 0700 '+shlex.quote(self.remote)+'\nnohup unshare --mount --propagation private /bin/sh -ec '+shlex.quote(keeper)+' >'+self.remote+'/namespace.log 2>&1 </dev/null & echo $! >'+self.remote+'/namespace.pid\n'+
+                            'for n in $(seq 1 100); do test ! -f '+self.remote+'/namespace.ready || exit 0; sleep .05; done\nexit 1',role+'-owned-namespace')
+        self.keeper=int(self.remote_command('cat '+self.remote+'/namespace.pid',role+'-namespace-pid').strip())
+        identity=json.loads(self.remote_command(python_command("import os,json\nfrom pathlib import Path\np=Path('/proc/%d')\nprint(json.dumps({'pid':%d,'start':p.joinpath('stat').read_text().rsplit(')',1)[1].split()[19],'namespace':os.readlink(p/'ns/mnt')}))"%(self.keeper,self.keeper)),role+'-namespace-identity'))
+        self.hosts.append({'role':role,'admin':admin,'keeper':self.keeper,'identity':identity,'host':spec['host'],'ports':ports,'node_id':None})
+        self.remote_command(python_command(namespace_check(identity)),role+'-private-namespace-verified')
+        self.remote_command('install -d -m 0700 '+' '.join(self.remote+'/'+p for p in ['bin','var','tmp','etc-xui/agent','node-state','units','service','fixture']),role+'-private-paths',namespace=True)
+        # Only binaries are volatile. Config/DB/log originals stay on disk.
+        total=sum(pathlib.Path(p).stat().st_size for p in [self.args.xnode,self.args.agent,self.args.core])
+        self.remote_command('mount -t tmpfs -o size='+str(total*2+1048576)+',mode=0700 tmpfs '+shlex.quote(self.remote+'/bin')+'\nmountpoint -q '+shlex.quote(self.remote+'/bin'),role+'-private-binary-tmpfs',namespace=True)
+        for name,path in [('xnode',self.args.xnode),('xnode-agent',self.args.agent),('xray',self.args.core)]:
+            data=pathlib.Path(path).read_bytes()
+            self.upload('bin/'+name+'.gz',gzip.compress(data,compresslevel=1))
+            self.remote_command(unpack_binary(self.remote,name,hashlib.sha256(data).hexdigest()),role+'-install-owned-'+name,namespace=True)
+        credential=self.http('POST','/api/v1/credentials',role+'-normal-credential',value={'name':self.f['run_name']+'-'+role,'type':'private_key','username':'root','secret':(self.out/'node-key').read_text()})
+        node=self.http('POST','/api/v1/nodes',role+'-normal-node',value={'alias':spec['alias'],'host':spec['host'],'port':spec['ssh_port'],'credential':credential['id']})
+        node_id=node['ID'];self.hosts[-1]['node_id']=node_id
+        self.upload('authorized_keys',(self.out/'node-key.pub').read_bytes())
+        self.remote_command("ssh-keygen -q -t ed25519 -N '' -f "+self.remote+'/host_key',role+'-own-host-key',namespace=True)
+        cfg={'traffic_interval':'1s','state_db_path':self.remote+'/var/state.db','ipc_socket_path':self.remote+'/agent.sock','core':{'type':'xray','api_address':'127.0.0.1:'+str(spec['api_port'])}}
+        self.upload('etc-xui/agent/config.json',json.dumps(cfg).encode())
+        initial={'log':{'loglevel':'warning'},'api':{'tag':'api','services':['HandlerService','StatsService']},'stats':{},'inbounds':[{'tag':'api-in','listen':'127.0.0.1','port':spec['api_port'],'protocol':'dokodemo-door','settings':{'address':'127.0.0.1'}}],'outbounds':[{'tag':'prepared-direct','protocol':'freedom'}],'routing':{'rules':[{'type':'field','inboundTag':['api-in'],'outboundTag':'api'}]}}
+        self.upload('var/active.json',json.dumps(initial).encode())
+        argv=['/usr/bin/env','-u','xray.location.confdir','-u','XRAY_LOCATION_CONFDIR','--',self.remote+'/bin/xray','run','-config',self.remote+'/var/active.json']
+        self.upload('service/loaded.json',json.dumps(argv).encode())
+        self.upload('units/xray.service',('[Service]\nType=simple\nExecStart='+shlex.join(argv)+'\n').encode())
+        self.upload('units/xnode-agent.service',('[Service]\nType=simple\nExecStart='+self.remote+'/bin/xnode-agent\n').encode())
+        service_bridge=bridge(self.remote,identity).encode()
+        self.hosts[-1]['bridge_sha256']=hashlib.sha256(service_bridge).hexdigest()
+        for name in ['systemctl','busctl']:self.upload('bin/'+name,service_bridge,0o755)
+        force='#!/bin/sh\n'+self.env()+'printf \'%s\\n\' "$SSH_ORIGINAL_COMMAND" >>'+self.remote+'/ssh-commands.log\nif [ "$SSH_ORIGINAL_COMMAND" = "internal-sftp" ]; then exec /usr/lib/openssh/sftp-server; fi\nexec /bin/sh -c "$SSH_ORIGINAL_COMMAND"\n'
+        self.upload('ssh-command',force.encode(),0o755)
+        sshcfg='Port '+str(spec['ssh_port'])+'\nListenAddress 0.0.0.0\nHostKey '+self.remote+'/host_key\nPidFile '+self.remote+'/sshd.pid\nAuthorizedKeysFile '+self.remote+'/authorized_keys\nPermitRootLogin yes\nPasswordAuthentication no\nPubkeyAuthentication yes\nUsePAM no\nPrintLastLog no\nStrictModes no\nSubsystem sftp internal-sftp\nForceCommand '+self.remote+'/ssh-command\n'
+        self.upload('sshd_config',sshcfg.encode())
+        setup='set -eu\nmount --bind '+self.remote+'/etc-xui /etc/xui\nmount --bind '+self.remote+'/node-state /var/lib/xui\nmount --bind '+self.remote+'/units /etc/systemd/system\n'+self.env()
+        setup+='xnode init -node-id '+shlex.quote(node_id)+' -root '+self.remote+'/bin/init -state-db '+self.remote+'/var/state.db -agent-binary '+self.remote+'/bin/xnode-agent -dry-run -json >'+self.remote+'/init.json\n'+self.remote+'/bin/systemctl start xray.service\n'+self.remote+'/bin/systemctl start xnode-agent.service\nnohup /usr/sbin/sshd -D -e -f '+self.remote+'/sshd_config >'+self.remote+'/sshd.log 2>&1 </dev/null & echo $! >'+self.remote+'/sshd-launch.pid\n'
+        self.remote_command(setup,role+'-start-real-Agent-Core-SSH',namespace=True)
+        self.http('POST','/api/v1/nodes/'+node_id+'/test-ssh',role+'-normal-SSH-test')
+        self.save('runtime-identities.json',{h['role']:{'node_id':h['node_id'],'host':h['host'],'keeper':h['keeper'],'root':self.remote,'ports':h['ports']} for h in self.hosts})
+        return node_id
+    def snapshot(self,role,name):
+        raw=self.command_node(role,'xnode snapshot --json',name)
+        response=json.loads(raw);assert response['ok'];return response['data']
+    def prepare_saved(self):
+        source=self.select('source')['node_id'];landing=self.select('landing')['node_id']
+        self.source_id,self.landing_id=source,landing
+        self.http('POST','/api/v1/clients','ordinary-client',value={'id':self.f['client_id'],'name':self.f['run_name'],'email':'relay-user@example.test','vless_uuid':self.f['client_uuid'],'hy2_auth':uuid.uuid4().hex,'xray_user_stat_identity':self.f['client_stat_identity']})
+        for role,id in [('source',source),('landing',landing)]:
+            self.http('PATCH','/api/v1/nodes/'+id+'/traffic-policy',role+'-normal-A',value={'quota_bytes':self.f['a_quota_bytes'],'node_usage_mode':self.f[role]['mode']})
+            self.http('GET','/api/v1/nodes/'+id+'/draft',role+'-initialize-empty-Draft')
+            document={'core':{'core_type':'xray','target_version':'26.7.28','api_address':'127.0.0.1:'+str(self.f[role]['api_port'])},'inbounds':[],'outbounds':[{'id':'direct','tag':self.f[role]['direct_tag'],'protocol':'freedom'}],'raw_patch':{'present':False,'value':None}}
+            if role=='source':document['inbounds']=[{'id':self.f['source_inbound_id'],'tag':self.f['source_inbound_tag'],'protocol':'vless','listen':'0.0.0.0','port':self.f['source']['inbound_port'],'default_outbound_id':'direct','protocol_config':{'decryption':'none'},'transport':{'Kind':'raw','Raw':{}},'security':{'Kind':'none'}}]
+            self.http('PATCH','/api/v1/nodes/'+id+'/draft',role+'-normal-saved-Draft',value=document)
+        self.http('PATCH','/api/v1/clients/'+self.f['client_id']+'/traffic-policy','normal-B',value={'quota_bytes':self.f['b_quota_bytes'],'enabled':True})
+        self.http('POST','/api/v1/clients/'+self.f['client_id']+'/assign','normal-Binding',value={'node_id':source,'inbound_ids':[self.f['source_inbound_id']],'enabled':True})
+    def browser(self,action,expected=200):
+        settings={'base':self.base,'source_id':self.source_id,'landing_id':self.landing_id,'input':self.f,'action':action,'expected':expected,'out':str(self.out),'module':str(pathlib.Path(self.args.playwright_module).resolve()),'chrome':self.args.chrome}
+        self.save('browser-'+action+'-settings.json',settings)
+        script=r'''
+import fs from 'node:fs/promises';import {pathToFileURL} from 'node:url';import assert from 'node:assert/strict';
+const s=JSON.parse(await fs.readFile(process.argv[2],'utf8'));
+const {chromium}=await import(pathToFileURL(s.module));
+const context=await chromium.launchPersistentContext(s.out+'/browser-'+s.action,{executablePath:s.chrome,headless:true,args:['--no-sandbox','--disable-dev-shm-usage'],viewport:{width:1440,height:1000}});
+try {
+ const page=await context.newPage();await page.goto(s.base+'/nodes/'+s.source_id+'/xray');
+ const panel=page.getByRole('region',{name:'Encrypted Relay',exact:true});await panel.waitFor();
+ await panel.getByRole('button',{name:'重读中转与最近 Task',exact:true}).waitFor({state:'visible'});
+ await page.waitForFunction(()=>!document.querySelector('[aria-label="Relay landing node"]')?.closest('fieldset')?.disabled);
+ if(s.action==='create'||s.action==='sql-failure'){
+  await panel.getByLabel('Relay landing node',{exact:true}).selectOption(s.landing_id);
+  await panel.getByLabel('Relay source inbound '+s.input.source_inbound_id,{exact:true}).check();
+  for(const [label,key]of [['落地代理地址','landing_address'],['落地监听地址','landing_listen'],['REALITY target（host:port）','reality_target'],['REALITY SNI','server_name'],['客户端 fingerprint','fingerprint'],['落地监听端口','landing_port']])await panel.getByLabel(label,{exact:true}).fill(String(s.input.connection[key]));
+  const response=page.waitForResponse(r=>r.request().method()==='POST'&&new URL(r.url()).pathname==='/api/v1/relays');
+  await panel.getByRole('button',{name:'创建并保存两端',exact:true}).click();const res=await response;assert.equal(res.status(),s.expected);const body=await res.json();
+  await fs.writeFile(s.out+'/browser-'+s.action+'-response.json',JSON.stringify(body,null,2));
+  if(s.expected>=400){assert.equal(await panel.getByLabel('落地代理地址',{exact:true}).inputValue(),s.input.connection.landing_address);assert.equal(await panel.getByLabel('Relay source inbound '+s.input.source_inbound_id,{exact:true}).isChecked(),true);}
+  else await panel.getByRole('region',{name:'Relay '+body.data.link.id,exact:true}).waitFor();
+ }else if(s.action==='reopen'){
+  await panel.getByRole('button',{name:'修改连接',exact:true}).click();assert.equal(await panel.getByLabel('落地代理地址',{exact:true}).inputValue(),s.input.connection.landing_address);assert.equal(await panel.getByLabel('Relay source inbound '+s.input.source_inbound_id,{exact:true}).isChecked(),true);
+ }else if(s.action==='deploy'){
+  const response=page.waitForResponse(r=>r.request().method()==='POST'&&new URL(r.url()).pathname.endsWith('/deploy'));
+  await panel.getByRole('button',{name:'显式部署：先落地后入口',exact:true}).click();const res=await response;assert.equal(res.status(),200);await fs.writeFile(s.out+'/browser-deploy-response.json',JSON.stringify(await res.json(),null,2));
+ }
+ await panel.screenshot({path:s.out+'/browser-'+s.action+'.png'});
+}finally{await context.close();}
+'''
+        (self.out/'browser.mjs').write_text(script)
+        self.command(['node',str(self.out/'browser.mjs'),str(self.out/('browser-'+action+'-settings.json'))],'normal-browser-'+action)
+    def marker(self):
+        role='landing';self.select(role);self.role=role
+        code="""import json,time
+from pathlib import Path
+from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
+ROOT=Path(%r)
+class Marker(BaseHTTPRequestHandler):
+ def do_POST(self):
+  body=self.rfile.read(int(self.headers.get('Content-Length','0')));response=%r+b'R'*%d
+  with (ROOT/'fixture/markers.jsonl').open('a') as f:f.write(json.dumps({'path':self.path,'request_bytes':len(body),'response_bytes':len(response),'at_ns':time.time_ns()})+'\\n')
+  self.send_response(200);self.send_header('X-Relay-Marker',%r);self.send_header('Content-Length',str(len(response)));self.end_headers()
+  if self.path.startswith('/hold'):
+   (ROOT/'fixture/hold-entered').touch()
+   while not (ROOT/'fixture/hold-release').exists():time.sleep(.05)
+  self.wfile.write(response)
+ def log_message(self,*args):pass
+ThreadingHTTPServer(('127.0.0.1',%d),Marker).serve_forever()
+"""%(self.remote,self.f['marker'].encode(),self.f['response_bytes'],self.f['marker'],self.f['landing']['marker_port'])
+        self.upload('fixture/marker.py',code.encode())
+        self.command_node(role,'nohup python3 '+self.remote+'/fixture/marker.py >'+self.remote+'/fixture/marker.log 2>&1 </dev/null & echo $! >'+self.remote+'/fixture/marker.pid','start-marker')
+    def start_client(self,wrong_service=False):
+        outbound={'tag':'proxy','protocol':'vless','settings':{'address':self.f['source']['host'],'port':self.f['source']['inbound_port'],'id':self.f['client_uuid'],'encryption':'none'},'streamSettings':{'network':'tcp','security':'none'}}
+        if wrong_service:
+            draft=self.http('GET','/api/v1/nodes/'+self.source_id+'/draft','source-read-service-public-connection')['draft']
+            v=next(o for o in draft['document']['outbounds'] if o['id']==self.link['source_outbound_id'])['vless'];r=v['security']['Reality']
+            outbound['settings'].update(address=v['address'],port=v['port']);outbound['streamSettings']={'network':'tcp','security':'reality','realitySettings':{'serverName':r['ServerName'],'fingerprint':r['Fingerprint'],'publicKey':r['PublicKey'],'shortId':r['ShortID']}}
+        name='ordinary-at-service' if wrong_service else 'ordinary-entry-client'
+        config={'log':{'loglevel':'warning'},'inbounds':[{'listen':'127.0.0.1','port':self.f['socks_port'],'protocol':'socks','settings':{'auth':'noauth','udp':False}}],'outbounds':[outbound]}
+        self.save(name+'.json',config)
+        self.client=self.command([str(pathlib.Path(self.args.core).resolve()),'run','-config',str(self.out/(name+'.json'))],name,background=True)
+        wait_for(lambda:self.socket_ready(self.f['socks_port']),10,'ordinary client SOCKS')
+    @staticmethod
+    def socket_ready(port):
+        try:s=socket.create_connection(('127.0.0.1',port),.1);s.close();return True
+        except OSError:return False
+    def stop_client(self):
+        if self.client and self.client.poll() is None:self.client.terminate();self.client.wait(timeout=10)
+        self.client=None
+    def traffic(self,name,allowed=True):
+        request=self.out/'request.bin';request.write_bytes(b'U'*self.f['request_bytes'])
+        result=subprocess.run(['curl','--silent','--show-error','--max-time','8','--socks5-hostname','127.0.0.1:'+str(self.f['socks_port']),'-D',str(self.out/(name+'.headers')),'-o',str(self.out/(name+'.body')),'--data-binary','@'+str(request),'http://127.0.0.1:'+str(self.f['landing']['marker_port'])+'/'+self.f['marker']+'-'+name],stdout=subprocess.PIPE,stderr=subprocess.PIPE)
+        (self.out/(name+'.stderr')).write_bytes(result.stderr);self.record({'name':name,'exit':result.returncode,'expected_allowed':allowed})
+        if allowed:
+            assert result.returncode==0, name+': request did not complete'
+            assert (self.out/(name+'.body')).read_bytes()==self.f['marker'].encode()+b'R'*self.f['response_bytes']
+            assert 'X-Relay-Marker: '+self.f['marker'] in (self.out/(name+'.headers')).read_text()
+        else:assert result.returncode!=0, name+': denied new connection succeeded'
+    def close(self):
+        self.stop_client()
+        if self.controller and self.controller.poll() is None:self.stop_controller(self.controller,'stop-controller');self.controller=None
+        released=[]
+        for h in self.hosts:
+            role=h['role'];self.role=role;self.select(role)
+            self.remote_command(python_command(drain_namespace(h['identity'])),role+'-drain-owned-namespace')
+            self.remote_command('systemctl show xnode-agent.service xray.service --property=MainPID --property=ActiveState\nsha256sum /etc/xui/agent/config.json\nss -H -lntp',role+'-normal-after')
+            before=(self.out/(role+'-normal-before.stdout')).read_text().splitlines();after=(self.out/(role+'-normal-after.stdout')).read_text().splitlines()
+            # Runtime listener rows can have changing SSH connections, but the
+            # normal service PIDs and canonical config identity must remain.
+            assert before[:6]==after[:6],role+': normal baseline changed'
+            occupied=self.remote_command("ss -H -lnt | awk "+shlex.quote('$4 ~ /:('+'|'.join(map(str,h['ports']))+')$/ {print}'),role+'-released-port-check')
+            assert not occupied.strip(),role+': an owned listener remains'
+            audit="""python3 - <<'PY'
+import pathlib,json
+root=%r
+active=[]
+for entry in pathlib.Path('/proc').iterdir():
+ if not entry.name.isdigit():continue
+ try:
+  args=(entry/'cmdline').read_bytes().split(bytes([0]))
+  if args and (args[0].decode().startswith(root+'/bin/') or any(a.decode()==root+'/sshd_config' or a.decode()==root+'/fixture/marker.py' for a in args)):
+   if not (entry/'stat').read_text().split(') ')[1].startswith('Z'):active.append(int(entry.name))
+ except (FileNotFoundError,PermissionError,ProcessLookupError):pass
+print(json.dumps(active))
+assert not active
+PY"""%self.remote
+            self.remote_command(audit,role+'-owned-process-drain')
+            released.append({'role':role,'host':h['host'],'namespace_closed':True,'listeners':0,'static_originals':self.remote,'normal_baseline_preserved':True});h['admin'].close()
+        for name,proc,out,err in self.processes:
+            if proc.poll() is None:proc.terminate();proc.wait(timeout=20)
+            out.close();err.close()
+        complete=(self.out/'result.json').exists() and json.loads((self.out/'result.json').read_text()).get('complete',False)
+        self.save('execution-release.json',{'at':stamp(),'owner':self.f['owner'],'active_remote_instances':0,'active_local_instances':0,'hosts':released,'execution_rights_returned_to':'PM11-2143' if complete else None,'reservation_retained_by':None if complete else self.f['owner'],'static_originals_preserved':True})
+    def run(self):
+        self.command(['go','version','-m',str(self.binary),str(pathlib.Path(self.args.agent).resolve()),str(pathlib.Path(self.args.xnode).resolve())],'actual-binary-build-info')
+        self.command([str(pathlib.Path(self.args.core).resolve()),'version'],'fixed-official-Core')
+        self.command(['ssh-keygen','-q','-t','ed25519','-N','','-f',str(self.out/'node-key')],'own-product-SSH-key')
+        self.controller=self.start_controller('normal-controller')
+        self.prepare('source');self.prepare('landing');self.prepare_saved();self.marker()
+        with sqlite3.connect(self.database) as db:
+            before=db.execute('SELECT node_id,draft_version,document FROM node_drafts ORDER BY node_id').fetchall()
+            db.execute("CREATE TRIGGER relay_proof_reject AFTER INSERT ON relay_links BEGIN SELECT RAISE(ABORT,'owned proof SQL failure'); END")
+        self.browser('sql-failure',500)
+        with sqlite3.connect(self.database) as db:
+            assert db.execute('SELECT node_id,draft_version,document FROM node_drafts ORDER BY node_id').fetchall()==before
+            assert db.execute('SELECT COUNT(*) FROM relay_links').fetchone()[0]==0
+            db.execute('DROP TRIGGER relay_proof_reject')
+        self.save('actual-SQL-rollback.json',{'same_Draft_rows':True,'relay_rows':0,'trigger':'AFTER INSERT abort, after both Draft saves'})
+        self.browser('create');created=json.loads((self.out/'browser-create-response.json').read_text());self.link=created['data']['link']
+        self.stop_controller(self.controller,'first-controller-exit');self.controller=self.start_controller('same-DB-key-new-controller');self.browser('reopen')
+        for role,id in [('source',self.source_id),('landing',self.landing_id)]:self.http('POST','/api/v1/nodes/'+id+'/draft/compile',role+'-complete-compiled',value={})
+        # The first actual landing installation must already enforce A0;
+        # a later policy update cannot substitute for this original owner seam.
+        self.http('PATCH','/api/v1/nodes/'+self.landing_id+'/traffic-policy','landing-A0-before-first-install',value={'quota_bytes':0,'node_usage_mode':self.f['landing']['mode']})
+        self.browser('deploy');accepted=json.loads((self.out/'browser-deploy-response.json').read_text())['data']
+        assert len(accepted)==2 and accepted[0]['node_id']==self.landing_id and accepted[1]['node_id']==self.source_id
+        terminal=[self.task(t,'initial-'+str(n)+'-Task',120) for n,t in enumerate(accepted)]
+        assert all(t['status']=='succeeded' and t['payload']['outcome']=='applied' for t in terminal), 'both actual applications must complete'
+        restricted=self.snapshot('landing','first-install-A0-owner')
+        confirmation=restricted['runtime_confirmation']['value']
+        assert restricted['runtime_confirmation']['error'] is None and confirmation['confirmed']
+        assert confirmation['limits']['node_quota_bytes']==0
+        effective=json.loads(self.command_node('landing','cat '+self.remote+'/var/active.json','first-install-A0-file'))
+        assert [i['tag'] for i in effective['inbounds']]==['xui-api']
+        self.start_client();self.traffic('first-install-A0-denied',allowed=False);self.stop_client()
+        self.http('PATCH','/api/v1/nodes/'+self.landing_id+'/traffic-policy','landing-A-allow',value={'quota_bytes':self.f['a_quota_bytes'],'node_usage_mode':self.f['landing']['mode']})
+        self.start_client();self.traffic('two-end-landing-marker')
+        time.sleep(2)
+        snapshots={role:self.snapshot(role,'initial-owner-snapshot') for role in ['source','landing']}
+        for role,s in snapshots.items():
+            assert s['traffic']['error'] is None and s['traffic']['value']['node']['cycle_usage']>0
+            assert s['runtime_confirmation']['error'] is None and s['runtime_confirmation']['value']['confirmed']
+        assert [v['scope_id'] for v in snapshots['source']['traffic']['value']['clients']]==[self.f['client_id']]
+        assert snapshots['landing']['traffic']['value']['clients']==[]
+        self.save('checkpoint.json',{'at':stamp(),'link_id':self.link['id'],'task_ids':[t['id'] for t in terminal],'source_revision':terminal[1]['payload']['revision_id'],'landing_revision':terminal[0]['payload']['revision_id'],'real_independent_nodes':{h['role']:h['node_id'] for h in self.hosts},'actual_marker':self.f['marker'],'service_client_contributions':0,'same_DB_trusted_projection_and_strict_policy':True,'ordinary_preserved':True,'restricted_first_install_F05':True,'scope':'original owner A0 first install, real two-end traffic and A/non-B split; further restrictions/rebuild/package/negative sequence follow'})
+        print('CHECKPOINT '+str(self.out/'checkpoint.json'),flush=True)
+        self.save('result.json',{'initial_real_chain':True,'remaining':['A0/B0/expiry/offline/rebuild','strict online service exclusion','full-package source/landing compatibility','real landing/source failure ordering','maintenance UI and final release']})
+
+def main():
+    if len(os.sys.argv)>1 and os.sys.argv[1]=='check-local-isolation':
+        p=argparse.ArgumentParser();p.add_argument('mode');p.add_argument('--out',required=True)
+        check_local_isolation(p.parse_args().out);return
+    p=argparse.ArgumentParser();p.add_argument('--input',required=True);p.add_argument('--out',required=True)
+    for name in ['binary','agent','xnode','core','node-profile','landing-authorization','playwright-module'] :p.add_argument('--'+name,required=True)
+    p.add_argument('--chrome',default='/opt/google/chrome/chrome');args=p.parse_args();proof=Proof(args)
+    try:proof.run()
+    finally:proof.close()
+if __name__=='__main__':main()
