@@ -97,3 +97,7 @@ PM 本人使用派工前封存的不同 Juniper 输入、全新 DB 与预选 key
 PM 原件为 `/work/xui/.local/node-online-observation/pm/independent-run/`，各成功阶段 `*-official-online.json`、`*-snapshot.json`、`*-stored-raw.json`、`*-http.json`、`*-browser-detail.json`、`*-correspondence.json` 及DOM/截图保全；独立 oracle 比对、原时间/raw SHA、实际持流和完整DB检查见同级 `../independent-audit.json`。Worker原件为共享 `worker/run7/`，PM审计为 `pm/worker-material-audit.json`。PM 固定官方Core/SQLite/RunAgent/UDS公共owner目标与直接受影响RunAgent检查通过（13.412s），证明未知身份整段失败、外部换代拒绝、真实配额报告失败/blocked后仍可只读可信空且无服务/SQLite变化；相关compiler、parser/guard/安全投影、同库详情、REST/组件、TS与正常生产构建通过，日志在PM分区。不宣称全仓或旧Core/Quota矩阵通过。
 
 VM 原目录、两binary、两unit已恢复；停止后与还原启动前的8个关键文件hash完全一致，原服务active、其它既有PID/端口及挂载保持，本题远端/本地端口已释放。精确资源入口见 `pm/resource-closeout.json`；旧资源和共享证据保全，无Docker。合并、Worker验收归档与最终控制权交回取原Issue/消息箱，不能从本段亲验推定其生命周期已完成。
+
+## #2143 Relay 直接兼容
+
+只排除同代可信 service map 精确匹配的官方 Core GetAllOnlineUsers key；普通用户仍准确映射 ClientID，其它未知 key 保 identity_unknown/unavailable。不得按 relay 前缀/UUID 忽略未知项，不把本段成功代替配额/确认或现在在线保证。 该直接接缝的实现及验收状态只取 [唯一 Relay 任务](../../PM11/workers/normal-reality-relay.md)；本次同步不改旧验收证据或扩大旧证明边界。

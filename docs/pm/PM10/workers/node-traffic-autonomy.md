@@ -628,3 +628,7 @@ PM 在 `d774c1af` 独立运行上列真实场景，27.83s PASS、0 Skip，日志
 来源配对定向测试 `TestReadTrafficRuntimeBundlePairsSourceAndCurrentRestrictions` 在同一 head PASS（0.033s）；同库当前 quota/B 与旧 Bundle 不同仍合法，身份/API/maps 错配拒绝，旧四字段读取业务保留。Worker 的 5 项既有入口/来源兼容检查已核日志，不重复全旧矩阵。PM 审查最小 diff、依赖方向和数据闭环：Node 不导入 Controller/compiler；原 ApplyService/Previous=nil、错误恢复及旧 collection 原语保持，收据仅连续 caller 局部存续，退出 DB defer 在 owner/handlers 排空之后。
 
 领域/ARCHITECTURE/STATUS 与 catalog 必要事实随本产品 PR 原位更新。机械核准精确 20 路径允许集内实际 17 路径、11 catalog 行的授权字段及镜像、六新边/一替换，其他行/边/永久 owner 不变；`git diff --check`通过。未授权的非 caller 镜像及 Bootstrap/F12/unknown 债仍按上文 owner 交接。Zcode 自然收口时八个公开 Issue/PR 队列仍为空；本包 composition/生命周期/enforcement 不适合外派，没有拆无独立价值的小包。角色 accept/archive、产品 merge 和资源终态在原 Issue/tracking 终包中按实际完成记录，不预写于此。
+
+## #2143 Relay 直接兼容
+
+原连续 owner 接收同源九字段 service/outbound 映射；service 只继承 Node/入站 A，不生成普通 Client enforcement/B 贡献。真实两端 tags 各自计 A，source 普通用户累计沿原 F11 水位只入 B 一次；原 raw/boot/cycle/history 与离线资格约束保持，完整实跑仍由唯一 Relay 任务给证据。 该直接接缝的实现及验收状态只取 [唯一 Relay 任务](../../PM11/workers/normal-reality-relay.md)；本次同步不改旧验收证据或扩大旧证明边界。

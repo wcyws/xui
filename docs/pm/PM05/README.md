@@ -113,6 +113,8 @@ Worker WS+TLS/level0 实跑与 PM gRPC+TLS 证明互补，RAW/XHTTP 不声明全
 
 ## 当前领域合同
 
+[#2143 正常单层 Relay](../PM11/workers/normal-reality-relay.md)由 integrating PM11 在原授权跨域路径集成：同库可信 service 投影和普通 Client/Binding 分开，经 BuildNodeIR 进入原 VLESS RAW REALITY builder；源 outbound/落地 inbound 的认证与 owned 对象必须吻合保存 link。普通 Create/Copy 的内部来源 gate 不放开。 当前为本分支实现/静态审查事实，完整双端与 PM 不同输入亲验仍待完成；永久 owner 不变。
+
 - [#2093 完整 RAW 合同](../PM06/workers/raw-transport-fields.md)扩展唯一 RawSettings 的十叶字段、可选对象、有序 Path 与多值 Headers。原 BuildVLESSInboundIR/BuildVLESSOutboundIR 和 CreateInbound/CreateOutbound 已支持 carrier 须完整深复制全部新增指针/map/每键 slice，含 inactive VLESS arm；保 nil/明确空值，不改变普通/内部认证；#2093原VLESS Copy排除保历史范围，当前pure普通资格取#2117。保存/冻结仍沿原 typed 链，不增加身份来源或业务 gate。
 
 - [#1988模板实例化](../PM15/workers/outbound-templates.md)已接新增C08-F04集合caller，消费原C13-F01六类完整pure，仅四明确覆写；ID/tag/typed悬空引用与两独立target映射检查由F04在原事务承担。原pure/七arm深副本及renderer行为不改，产品及PM独立新p2原控件Save/重开Compile/显式route消费已通过；无默认Freedom集合/自动route/新内部凭据，该#1988六类时点保历史事实，当前ordinary单outbound模板caller由[#2119](../PM15/workers/vless-outbound-templates.md)接续；历史默认Freedom集合/内部Relay缺口保持。

@@ -211,3 +211,7 @@ TMPDIR=$PWD/.local go test ./internal/node/metrics ./internal/node/ipc/telemetry
 审阅确认读取只调用 source/actual binding、纯 F01 和真实只读 tag/users/boot；无 reconcile/F05/Apply/Restore/CollectTrafficOnce 或 window/blocked 写入。完整成功 Apply 来源资格不跨独立请求或重启；恢复不补原 Push。generated tag-only proto 与固定官方 wire 配对；32 变更路径在授权内，534 catalog 行仅获准 15 行字段及同值 MD、1 新边，永久 owner/Function ID/points 不变，diff check 通过。
 
 真实 Core、SSH 与生产实现实跑；仅 systemctl/busctl 使用隔离 manager，不证明宿主 systemd/Bootstrap。公开 InitNode 建立新 counter，测试随后显式预备历史 counter/raw 并补齐映射聚合；这些不是历史真实流量采样。PM 原日志及安全摘要在 assigned `.local/runtime-confirmation-1823/pm-acceptance/`，Worker 安全交付包由 PM 保全；不导出 key/DB/config。产品合并、Worker accept/自然终态/归档及树回收只取 #1823/#805 终包，不预写未来状态。
+
+## #2143 Relay 直接兼容
+
+原有限确认的 limits 决定新增 scope.type=service，ID 为可信内部 service ID；普通 Client/B 资格不混入。仍须本 owner 亲历原 F05/同代窗口，重启不继承收据，window_invalid 不伪造 Apply 变绿；HTTP/command 外封套及其它字段保持。 该直接接缝的实现及验收状态只取 [唯一 Relay 任务](../../PM11/workers/normal-reality-relay.md)；本次同步不改旧验收证据或扩大旧证明边界。

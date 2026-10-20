@@ -165,6 +165,8 @@ UI后继 [PM16 #1861](../PM16/workers/xhttp-inbound-form.md#pm-独立验收与�
 
 ## 当前领域合同
 
+[#2143 正常单层 Relay](../PM11/workers/normal-reality-relay.md)由 integrating PM11 在原授权跨域路径集成：原 CompileNode 产物增加分离的 ServiceIdentities/RelayOutbounds 与 trace.service；strict policy 与 Bundle 同源。raw patch 保 owned/auth/REALITY 及选中入口有效 first-match 全覆盖，条件路由不可冒完整覆盖，失败无产物。 当前为本分支实现/静态审查事实，完整双端与 PM 不同输入亲验仍待完成；永久 owner 不变。
+
 - 输入 PM05规范化配置与明确 Core元数据，输出该次中心配置的目标 Core JSON、校验结果与差异，供 PM17预览和 PM07 Push。
 - 编译不连接 SSH、不修改运行状态或额度账本；配置检查成功不代表节点应用成功。P0只渲染 Xray，未实现的 Core不得伪装可用。
 - [普通 VLESS 上游 #2081](../PM05/workers/vless-upstream-draft.md)由同次已保存 typed `id`/可选 uint32 `level`进入 C17-F03 的 flat settings，复用原 transport/security/advanced renderer；内部 `service_uuid` 分支仍保 RAW+REALITY/canonical UUID 限制。普通上游认证与 GlobalClient 入口身份分开，缺/双来源或内部 level 整体失败；完整合同见 [C17-F03](workers/C17-F03.md#final-contract)。integrating PM05 已独立亲验新 DB-key 正常 JSON Save/同库新 Controller-browser/完整 Compile、未改写官方 Core gRPC+TLS/max level marker 与仅错 id 新连接负控；Worker 独立 WS+TLS/level0 证据见同题。standalone Core 消费不宣称 Node applied。

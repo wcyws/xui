@@ -115,7 +115,7 @@
 
 仓储移植及 supplied-tx/前向3014已由PM审验集成，生产组合迁移实际26条/最高3014，重跑0条。run-01隔离清理误停正常源机后已停止实验；PM本人按限定事故授权恢复原 Agent/Core并实核当前限制、原状态及管理，事故原件保留。唯一 `WORKER-PM11-2144` 已同任务换任至 Astra/medium，原任自然结束并归档，现只做代码/材料准备；PM仍保有远端权，隔离失败/cleanup与实际容量未经亲审不得续实验。完整双端结果、PM不同输入亲验和产品合并/资源收口仍未交付，状态和证据只取唯一任务及原消息箱。
 
-可信投影及正常 UI/顺序部署的两个代码提交已集成供审阅，尚未完整接受。PM在实际 CompilePreview 新库隔离数据中复现了“前置条件域名规则指向Relay、后置入口规则直连”仍被旧guard接受的反例，已沿原Worker返修；证据为PM本题 `.local/normal-reality-relay/routing-review/`。current/catalog最终实现语义与真实验收同轮闭合，不把已提交或现有测试通过当真实双端结果。
+可信投影及正常 UI/顺序部署代码已集成供审阅，尚未完整接受。PM实际新库 CompilePreview 的“前置条件域名规则指向Relay、后置入口直连”反例已由原Worker修复，原反例本人重跑 GREEN，并通过相关三包；证据在PM本题 `.local/normal-reality-relay/{routing-review,pm-routing-green.log}`。全私有 tmpfs、精确 namespace/executable/pidfd 及原件完整取回后才关 keeper 的材料已集成，PM本人14项本地失败/retention检查通过；两机实际容量只读核查在途，远端写权仍 PM。catalog source/callee/edge/MD 依授权revision8按真实方法同步，不伪造独立内部阶段、GetTask轮询或constructor边；完整运行和独立亲验未完成。
 
 ## 接口与任务证据
 

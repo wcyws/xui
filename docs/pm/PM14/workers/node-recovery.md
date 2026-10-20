@@ -166,3 +166,7 @@ PM本人先完整读最终三工具、实际输入/断言、产品接线和Worke
 PM现场只读最终核两机：本题进程/监听/namespace均0，本地产品/browser进程0，中心queued/running Task0；正常Agent/Core PID与active状态、canonical AgentConfig SHA及用户443 socket/PID与本轮baseline一致。完整原件为本轮source/replacement-owned-static.tar.gz，均0600、目录0700；正常实例/443/DNS/私钥ACME/counter-source/旧318/166/613及旧树/ref保留，无Docker操作。原件与精确资源取 `pm-final-remote-drain.json`、`pm-final-local-drain.json`，Worker静态原件仍只引用其 `execution-release.json`，不逐层复制。Worker树保当前证明原件、PM树/分支保本目标复核用途；解除保全后才沿GITHUB回收。
 
 PM负责唯一PR2141的精确版本review/merge、原Worker1975独立验收与归档、静态原件owner及执行权最终交清；最终原生/Git精确终态只落原#2139/#2140和消息箱，不为写merge SHA另造产品PR。完整能力及资源收口完成后才PM delivered；checkpoint1977是本人第一条联合能力证据而非批准门槛。
+
+## #2143 Relay 直接兼容
+
+原 xui-node-v1 增加可缺 manifest.services：source outbound 与 landing service 各自绑定 link/service/version/role/owned ID/authentication_sha256。Node 从完整源派生并核一致，Controller preview 和执行前核当前同库关联；已删/不兼容身份不能通过旧包重建。普通 members/current B/账本语义保持，无 Relay 的旧包兼容，MembersVerified 不计 services。仅补新成员兼容，不重跑 #2139/证书矩阵。 该直接接缝的实现及验收状态只取 [唯一 Relay 任务](../../PM11/workers/normal-reality-relay.md)；本次同步不改旧验收证据或扩大旧证明边界。

@@ -53,3 +53,7 @@ C17-F01 now consumes this result and checks identity maps against final raw-patc
 The first renderer delivery [#1074](https://github.com/wcyws/xui/pull/1074) accepted `2f3f174cd42375c356c297d5ba018c043ab60b23`, merged as `0f8e1fcc0ed707e63cdce5416b20fbbe743c7d08`. Its tests prove VLESS/Hysteria2 field mapping, inbound/client order, reachable renderer errors, input/output isolation and nil partial JSON. Commands `go test -count=1 ./internal/xraymodel/compiler`, `go test -count=1 ./internal/xraymodel/...`, compiler vet, gofmt and diff-check passed at that delivery. The two-argument interface above is the current contract.
 
 Protocol fields belong in settings; transport/security, Sockopt and FinalMask belong in streamSettings; XMUX belongs only in XHTTP settings. RenderVLESSEncryption has no input-driven side failure when called with the fixed inbound side; invalid UUID is checked separately.
+
+## #2143 Relay 直接兼容
+
+可信同库 RelayProjection 只在 VLESS RAW REALITY 服务成员分支形成 ServiceIdentity{ServiceID,LinkID,Version,CoreEmail} 与 InboundBinding.ServiceIDs。ordinary ClientIdentities 只含原普通用户；服务与普通 stat key 碰撞失败，JSON/maps 同次生成。 该直接接缝的实现及验收状态只取 [唯一 Relay 任务](../../PM11/workers/normal-reality-relay.md)；本次同步不改旧验收证据或扩大旧证明边界。

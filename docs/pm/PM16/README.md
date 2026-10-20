@@ -525,6 +525,8 @@ Web开发、API边界与生产构建见 [WEB.md](WEB.md)。
 
 ## 当前领域合同（2026-09-12）
 
+[#2143 正常单层 Relay](../PM11/workers/normal-reality-relay.md)由 integrating PM11 在原授权跨域路径集成：正常 Xray 页增加 RelayPanel 的真实 CRUD/保存摘要/显式双端部署；仅选已保存源入站与不同 landing，保持父 mutation busy/切换迟到隔离。原 Task 九字段及 raw progress 显示，Save/accepted/实际 applied 分开。 当前为本分支实现/静态审查事实，完整双端与 PM 不同输入亲验仍待完成；永久 owner 不变。
+
 - UI明确区分中心保存、未应用变更、Push阶段、实际运行结果与失败/恢复结果；节点页只有一套运行配置，不显示A/B Slot管理。
 - 节点A独立额度与跨节点用户B额度分开显示；呈现数据时间、离线/待补账/限制同步结果，不声称离线时实时全局硬限额。字段消费后端真实合同，不在前端计算第二套账本。 #2050 当前/最近 B fixed 计划、中心提交、那次 F12 与未记录收据在独立 ClientCyclePanel 分列；GET/Refresh不触发周期或同步，历史结果不证明当前执行。
 - 配置保存不等于生效，Task接受不等于成功；只消费真实REST DTO，未实现能力继续unavailable，禁止production mock。

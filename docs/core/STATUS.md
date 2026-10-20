@@ -4,6 +4,8 @@
 
 ## 当前协调与工作方式
 
+[#2143 正常单层 REALITY Relay](../pm/PM11/workers/normal-reality-relay.md)由唯一 PM11-2143/WORKER-PM11-2144 集成。仓储旧实现、同库可信投影、正常 UI/原顺序部署、strict service policy/online/包关联已在产品分支，PM 原条件路由反例修复后独立 GREEN；不代表完整运行验收。run-01 误停正常源机事故已按限定授权由 PM 恢复并核真实 owner/当前限制，原件保留，Available=0 仍实存。继任 Worker 的全私有 tmpfs/精确 PID/原件取回失败路径经 PM 本地复核，尚无 Relay 远端写权；正常双端与 PM 不同输入亲验、唯一 PR/current/catalog 合并及子链/资源收口仍未交付。
+
 [#2124两P0入站显式本地单删](../pm/PM16/workers/inbound-delete-form.md#pm-独立验收与产品边界)已接原local/editGroup/shared key与已读Binding责任展示；管理员通过原Clients明确取消单ID并完整保存，最后[]保关系。PM继任完整审spec/diff/provider/固定Reference及全部执行源输入断言，用原派前不同封存、新DB/原新key首次正常生产亲验通过且预期零修订：两单删、Enabled悬空真实失败/原控件修复、disabled双残留、同库新PID-profile实际控件与五次完整Compile、全库规定差量。产品和必要current/catalog同PR，精确merge/子链验收归档/原件映射取原Issue与消息箱。原JSON/完整assign已有业务表达能力；专用入口不自动改关联、不加零Binding gate，Save/Compile不确认监听关闭，仍须显式Push。C12-F03/内部Relay ownership producer、Profile/partial及旧迁移网络保持原边界。
 
 [#2121普通VLESS整份配置复用](../pm/PM15/workers/vless-node-reuse.md)已接通 node模板 CRUD/current、原未配置实例化/最终确认全 Binding 空整份替换及正常 Nodes 新 Clone。共享 ordinary 四 matching 资格与完整 Document/内部引用保值，只 APIAddress 覆写；替换保目标 A、Clone 只源 quota-mode 不带 fixed/recent 计划。仅 Clone REST 策略校验对齐实际四键/reset_policy:null，原三事务/HTTP/页面/provider/Save-Frozen 保持。PM15 完整审最终产品及全部材料，以派前不同十一 Document/八 full12 literal/本人新 DB-key 首次正常 embedded SPA 独立亲跑通过，二十二封存文件/作者/key 零修订；三目标原控件独立 Save/同 DB-key 新 PID-profile 四 matching-rich download 回读、15 次完整 Compile/明确 ID 路由、真实 SQL 后段 rollback 与全46 schema/22表54行4 BLOB/非零独立身份A-B及历史保全闭合。必要 current/catalog 十四行八字段同唯一 [PR2122](https://github.com/wcyws/xui/pull/2122)，精确 review/merge/Worker 验收及必要原件映射取任务/Issue/原消息箱；无产品债或新 Core网络/Push/applied 声明，internalRelay/Profile/有Binding替换/合并/defaultFreedom集合边界保持。
