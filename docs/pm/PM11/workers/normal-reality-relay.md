@@ -78,6 +78,8 @@ PM 单写 `grant.documentation` 全部 current/catalog、精确 primary/direct r
 
 事故后的当前执行权以 PM 上述 resource-ownership 为准：PM 已接手保全协调，正常源机服务恢复按直属链精确事故例外处理，继任未获 PM 新的独占登记前不得远端写入。原静态证据和20,116KiB不完整目录保留，不以恢复名义清理旧原件。继任先核同任务交回与已提交 `fdcb48c54a646d03b60feac979892873cbe4c958` 的来源/证明边界，完成材料内前置失败即停止、精确私有 bridge/挂载确认和仅按自有PID/状态清理的必要修正；复用已适用私有 binary tmpfs 方法，不能在已满根盘重复铺设二进制。修正实际验证且正常基线恢复后，PM 才交出本题运行时段；不增加产品行为或旧矩阵。
 
+上述事故恢复已按 Supervisor v4/v5 执行并经 v6 核定：PM逐件保全原字节后，仅移除 run-01 的失败 `bin/xnode` 与 `bin/xnode.gz`，其本地唯一原件及远端真实处置取 PM assigned `.local/normal-reality-relay/source-recovery/failed-transfer-originals/retention.json`，其余 run-01 原档保持。PM只显式启动原 Agent 一次，由原 owner 恢复受限 Core；原 revision/source/config/unit/policy、全部9项 traffic meta 和12个 scope 累计/cycle、实际成员/限制及管理健康已核，结果取同目录 `recovery-result.json`。不跨 boot 的原确认仍 false，不造新 Apply。一次性恢复/两文件权限已消耗，正常服务回到原保全边界。ordinary available仍0，约40MB root free只证明此次有界正常恢复，不能当 Relay上传、DB或打包空间；Relay远端权仍PM保有，待隔离失败/cleanup及真实写入容量亲审后才串行授本题时段。
+
 Docker如确需，10.1.2.3所有写仅 `/volume2/docker/test/`（daemon/cache/temp也在内），保原daemon/image-input；默认本题无须重跑Docker部署矩阵。旧318/166/613、Controller/Node/证书两树/ref和静态原件只取原handoff及execution-release索引保全，不重hash/复制/打包/清理。2139/证书/旧协议矩阵按未变已验版本复用，原systemd/CA/旧失败/源码封存限制原样保留。
 
 ## 首次集成、最小材料与 PM 独立亲验

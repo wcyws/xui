@@ -113,6 +113,8 @@
 
 本轮由唯一 integrating `PM11-2143` 直属稳定 SUPERVISOR，执行 [#2143 正常单层 REALITY Relay](https://github.com/wcyws/xui/issues/2143)。已 accepted/archive complete 的 Reviewer #2142 核清跨域边界；PM 管一个正式 Worker、本人不同输入亲验、同一产品 PR 的 current/catalog、review/merge及资源收口。五旧仓储 PR 直接移植并保来源，原生成/Task/运行owner与账本直接复用。无批准产品债；合同冻结和启动不代表产品已交付。
 
+仓储移植及 supplied-tx/前向3014已由PM审验集成，生产组合迁移实际26条/最高3014，重跑0条。run-01隔离清理误停正常源机后已停止实验；PM本人按限定事故授权恢复原 Agent/Core并实核当前限制、原状态及管理，事故原件保留。唯一 `WORKER-PM11-2144` 已同任务换任至 Astra/medium，原任自然结束并归档，现只做代码/材料准备；PM仍保有远端权，隔离失败/cleanup与实际容量未经亲审不得续实验。完整双端结果、PM不同输入亲验和产品合并/资源收口仍未交付，状态和证据只取唯一任务及原消息箱。
+
 ## 接口与任务证据
 
 唯一合同为 [normal-reality-relay.md](workers/normal-reality-relay.md)。真实启动、提交、亲验、合并和子链/资源终态取该任务、#2143 与消息箱；PM 启动 ready 在 assigned `.local/normal-reality-relay/pm-ready.json`。原2139/证书及旧运行证明按版复用，指定树/ref/原件不回收。
