@@ -80,50 +80,64 @@ catalog仅同步C27-F03/F04、N03-F21/F22、N12-F04/F05、N02-F20/F21的responsi
 
 ## Worker 执行材料
 
-### 实现与采用
+### 结果与采用
 
-本 Worker 保持 detached 小步提交，唯一产品分支/PR2141 由 PM 持有。已实现完整 Node 包、外部退出后恢复、当前限制首启动生效、Node 持久关联及原纯 F11、正常 System 页面。第一次联合 checkpoint 为消息1968；最终正常材料 run11 在途，尚未 delivered 或 PM accept。
+Worker 保持 detached 小步提交，唯一产品分支/PR2141 由 PM 持有。完整 Node 自治备份恢复、正常 System UI 和三份参数化材料已完成；Worker 交付不代替 PM 独立亲验、能力 accept 或 PR 合并。首次联合 checkpoint 为消息1968，原 run08 保持原件；最终完整材料为 assigned .local/node-recovery/run-13 与其 continued。
 
-Node 同库 traffic.recovery 保存 kind/node_id/restore_id/package_sha256/established_at/clients/previous，每成员保实测 S0 和原账本 H。原 TrafficSnapshotter 透传，原 ContributionRepository.IngestClientContributions 在原事务投影 E=S+(H-S0)，继续原正方向 watermark/usage/history。不改真实四 scope counter/cycle/raw，不另建账本或重试。Previous 随 Node 持久，较旧中心无需后来 Task 即可消费。
+Node 同库 traffic.recovery 保存 kind/node_id/restore_id/package_sha256/established_at/clients/previous，每成员保实测 S0 和原账本 H。原 TrafficSnapshotter 透传，原 ContributionRepository.IngestClientContributions 在原事务投影 E=S+(H-S0)，继续原正方向 watermark/usage/history。不改真实四 scope counter/cycle/raw，不另建账本或重试。Previous 随 Node 持久，较旧中心 DB 视图无需后来 Task 即可由原纯 F11 消费。
 
-SQLite 在线备份/只读 schema/原件保留/换库直接移植 XUI Controller 原语，保 MHSanaei/3x-ui 2730e4d071ae7d05225d44930463fccfa89b630e GPLv3 来源；Node 不导入 Controller。本题新复制但无 caller 的 RecoverNodeDB 按 PM 指令以9ad84ac3移除，原 Controller 业务保留。HTTP/staging/tar/gzip/digest 适配原 Controller 恢复入口；Task/Dispatcher/shared SSH/SFTP/pollMu、cert.Service、连续 owner、F01/Prepare/Install/F05/RunAgent 直接使用已有 provider。
+SQLite 在线备份/只读 schema/原件保留/换库直接移植 XUI Controller 原语，保 MHSanaei/3x-ui 2730e4d071ae7d05225d44930463fccfa89b630e GPLv3 来源；Node 不导入 Controller。本题新复制而无 caller 的 RecoverNodeDB 按 PM 指令以9ad84ac3移除，原 Controller 恢复保持。HTTP/staging/tar/gzip/digest 适配原 Controller 入口；Task/Dispatcher/shared SSH/SFTP/pollMu、cert.Service、连续 owner、F01/Prepare/Install/F05/RunAgent 直接使用已有 provider。runtime_dependencies.go 采用固定 Xray 5ca6f4b7d4dc20a881d4330e498892697627ec0c 的 asset/relative certificate 来源规则并保 MPL2，只保存实际进程环境选中依赖。
 
-runtime_dependencies.go 采用固定 Xray 5ca6f4b7d4dc20a881d4330e498892697627ec0c 的 asset/relative certificate 来源规则并保 MPL2，只保实际进程环境选中依赖。Upload 原 copy 点用固定 pkg/sftp v1.13.11 有界并发（6f490e19），保认证/池/context/cause/Close；Bytes 是 reader 真实读取量，copy/Close 失败时读满也不成功，不截数、不重试。
+备份关闭并排空证书作业，由 owner 配对采集、停 Core、复制一致 DB/完整不可变源 Bundle/实际配置/三程序/依赖/证书自治私有树，再释放 owner 并压缩。外部 CLI 停原 Agent，等待 handlers/cert jobs/owner/DB 退出，候选库写全成员当前 B 和明确关联、生成受限配置，才重建 RunAgent/Core。可读现事实先保全全部 scope/A/用量/周期/进度；灾损按包点恢复并披露缺口，当前中央身份/Binding/B/原账本保留。
 
-备份先关闭并排空证书作业，再由 owner 配对采集、停 Core、复制一致 DB/完整不可变源 Bundle/实际配置/二进制/依赖/证书自治私有树，再释放 owner 并压缩。外部 CLI 停原 Agent，等待 handlers/cert jobs/owner/DB 退出，候选库写全成员当前 B 和明确关联、生成受限配置，才重建 RunAgent/Core。可读现事实先保全全部 scope/A/用量/周期/进度，灾损从包时间点继续并披露缺口；当前中央身份/Binding/B/原账本保留。
+### 接口、UI 与临时产物
 
-### 接口与正常 UI
+HTTP 为 bodyless POST /api/v1/nodes/{id}/backup 附件；POST .../restore/preview multipart file；POST .../restore 同原文件及 previous_instance_stopped=true，202 原 Task；GET .../restore/{taskID}/state 只读核原 Node/Task/包摘要。CLI 为 xnode state inbox|export|preview|prepare|import|status|cleanup --json：preview/prepare/cleanup 用 --file ABS，prepare/status 用原 --id，import 仅 stdin 一份 StateImportPlan JSON。unknown 只核原 Task/receipt，不从旧 payload 重造或重放 import。
 
-HTTP：bodyless POST /api/v1/nodes/{id}/backup 附件；POST .../restore/preview multipart file；POST .../restore 同原文件及 previous_instance_stopped=true，202 原 Task；GET .../restore/{taskID}/state 只读核原 Node/Task/包摘要。CLI：xnode state inbox|export|preview|prepare|import|status|cleanup --json，preview/prepare/cleanup 用 --file ABS，prepare/status 用原 --id，import 仅 stdin 一份 StateImportPlan JSON。unknown 只核原 Task/receipt，不重造或重放。
+7dd72ab1 的 NodeRecoveryPanel 沿原 File/Task UI：下载、同 File 预检、一次影响确认、202、原 Task 和只读 receipt；文件/API source/目标变化清旧结果，Cancel 不恢复，没有自动重发。确认披露灾损用量/A/清零缺口、当前中央限制、旧实例停用、目标准备及实际采集/停 Core 切点。run13 的 browser-*-result.json、requests.json、正常页面文字与截图记录实际 embedded SPA，没有 route mock；restore 仅一次 POST，预检取消零 import。
 
-7dd72ab1 的 NodeRecoveryPanel 沿原 File/Task UI，下载/同 File 预检/一次影响确认/202/原 Task/只读 receipt；文件、API source、目标变化清旧结果，取消不恢复，没有自动重发。确认披露缺失时间段、灾损用量/A/清零影响、当前中央限制、旧实例停用和目标准备。
+8e54b71d 关闭请求临时产物：压缩后释放冗余 capture 原文件，下载结束/失败释放已知 Node archive；preview 完成/失败/Cancel、未接受上传失败释放已知 Node upload 和本地 staging。cleanup 仅接受 StateDB 父目录下规范 .node-capture-*/node-state.tar.gz 或 .node-upload-*/selected.tar.gz，不扫描，不加 retention/daemon。已接受 Task 的 input/candidate/original/recovery 和明确旧备份保留。run13 after-normal-download.json、after-normal-preview-cancel.json 均为空；before/after-bad-package-runtime.json 的实际文件摘要、活 Core/Agent PID/start_ticks 相同，原400/Task数/策略也不变。
 
-8e54b71d 关闭请求临时产物：成功压缩释放冗余 capture 原文件，下载结束/失败清已知 Node archive；preview 完成/失败/Cancel、未接受上传失败清 Node upload 和本地 staging。cleanup 只接受 StateDB 父目录下规范 .node-capture-*/node-state.tar.gz 或 .node-upload-*/selected.tar.gz，不扫描、不加 retention/daemon。已接受 Task 的 input/candidate/original/recovery 与明确旧备份保留。run10 和 run11 的 after-normal-download.json、after-normal-preview-cancel.json 均读回空临时路径。run11 还用实际 effective 文件摘要及 /proc 的 Core/Agent PID/start_ticks 前后核坏包无有效替换，原400/Task数/策略事实保留。实际浏览器三入口已通过，最终替代证明仍在执行。
+Upload 原 copy 点以6f490e19调用固定 pkg/sftp v1.13.11 有界并发，保认证/池/context/cause/Close；Bytes 是 reader 实际读取量，copy 或 Close 失败时读满也不成功，不截数。WAN 进度样本仅是目标文件 stat 大小，不冒持久 ACK；通过判断使用完整成员摘要、实际 Task/receipt 和真实账本。
 
-### 第一次联合证明及原件
+### 最终正常证明
 
-run05 同机原 Task 569e6b055b10472633312b469c5e1173、Agent754656→755364，原结果/输入在 assigned .local/node-recovery/run-05；它不是完整联合证明。第一次完整证明为 run08：同机 Task f9a616f88c2d602072f428ac82764215，替代 Task e7f72e1a6c479e2ad12c50ff82e4bcab，Node99b92c697101a6fe7e6c713f98278d14，Agent27221→28904、Core28926:161756753，complete 且退出/关闭/限制字段完整。
+同一逻辑 Node 为5a5dfc1d82dfaf71497358588a34d861。同机原 Task dfa4095342a02c5796f512c68b15e4ef 成功，Agent781141→782950、Core782973:67926869；真实当前四 scope/A/manual-fixed 事实保全，B0 在 Agent unit 的首次 Core 启动文件即无业务 Client，并拒绝实际新连接。
 
-run08 包 SHA256 e378c5c8c4fdb9b0f4284f5b369ad1808c4d8c6be7589e29200a2adf52c4c82c；P<W 实测 S0=(7479,33102)、H=(22440,99306)。产品 Task 已完成，独立管理 SSH 闲置失联；continuation 新通道回读同一 Task/活 Agent/Core，没有 prepare/import 重放。真实客户端新增 counter=(7476,33102)，原 B lifetime/cycle/history 精确同增，E/watermark=(29916,132408)，重复/旧段0。较旧中心真实 DB 视图仅用实际 Node wire 和原纯 F11，精确增量/另进程重复0通过。原件在 run-08/continued/checkpoint.json、additional-original-F11.json、result.json，continuation cleanup errors=[]。
+r13 初次目标 SSH test 返回500，尚未创建替代 Task，原响应和 cleanup errors=[] 保留，原因未归定。continued 沿同一 Controller DB/原包/原 source Task 接续：源业务保持停止，重新打开已保全的同一 clean 目标准备实例与正常 Controller；新 manager 的原 XUI 观察返回 SSHTrustRequired，准备侧按该实例公钥认证 true，随后正常 API409、显式确认、SSH-ready 成功。没有重新执行 source 恢复或已有 target import。
 
-按 PM 最终断言反馈补读的原件在 run-08/continued/package-point-readback/result.json，审计源为 continued/package-point-audit.py：原包 node.db、原 preparation/start 与原 before-new-real-marker wire 的四 scope 总量/周期完全相同；保全替代 DB 的 A/manual-fixed 元数据及原更新时间与包完全相同；Client/Binding/B/Node 身份与原中心 DB 相同，原替代前账本等于首次新增 marker 前。当前中心 A 保留128MiB，灾损 Node A 为包点64MiB，gap 等于原 cut 并有缺口披露。它是后补只读审计，不冒当时新的 live 观察，不覆盖原证明。
+替代原 Task fdf1dd88367037710c099b801f227fe1 成功，Agent53980→56412、Core56435:162496548，handlers/owner 排空、DB关闭和限制完成均为真。continued/replacement-package-point.json 直接核同轮原包 node.db、preparation.package/start 和实际持久读侧：四 scope 总量/周期及包点 A/manual-fixed 进度相同；当前中央 Node/Client/Binding/B/账本保留。包 A 为64MiB/sum_in_out，中心后改 A128MiB/outbound_only 保留；gap_after=2026-10-20T10:30:08.400079575Z，与原 cut 相同并有缺口披露。
 
-run-08/proof-source.py 是第一次启动封存原件，不覆盖。continuation 固定原脚本为 continued/binding/continue-run08.original.py，实际 import 当时 tools/verification/node-recovery.py；整个 module 未在 import 时封存，且与 run08 全版不同，review-snapshot 不冒原件。binding/source-binding.json 保这一缺口、固定原 Controller helper 和方法级绑定：http/start_client/marker_request/poll/pure_f11/close 与 run08 AST 相同，connect_admin 仅增加 keepalive15，continuation 自身也显式采用。
+P<W 的实测 S0=(7479,33102)、H=(22440,99306)，官方 Core/客户端新量=(7476,33102)，原 B lifetime/cycle/history 精确同增，E/watermark=(29916,132408)。continued/exact-new-directional-oracle.json、checkpoint.json 及 older-controller-*.json 证明较旧中心真实 DB 视图、原纯 F11、另进程重复0和旧段0；reopen-duplicate-book-result.json 为实际成功原 probe Task，正常 Controller 重开后无重复增加。六个原 book probe Task 均 succeeded，另存 original-probe-status-audit.json。
 
-run04 nil RunStream sink、run06 WAN 观察超时、run07 BLOB/TEXT 材料比较、run08 管理通道失联、run09 Chrome socket 路径过长均保原失败且不重放未知恢复。已对应修正原 sink 调用、单次有界观察、业务 JSON 比较、keepalive 和 assigned 内短临时路径，不把失败计通过，不重开旧矩阵或迁移。
+正常 API 又导出40725736字节完整 replacement-associated-backup.tar.gz，reexported-explicit-association.json 从其中 node.db 读回原 fdf1 关联。另一次原 Task 6e7eefb9589be535db6dd038ce1eac12 在实际安装 DB/alignment 后，唯一注入的 Core start 退出29，结果 failed/partial，previous.db 原件存在；两次原 ID state 回读不重放，目标 SSH log 总 import 恰为2（成功替代和此独立失败）。continued/post-switch-failure-boundary.json、result.json passed=true、cleanup.json errors=[] 为原结果。
 
-### 参数化入口与来源边界
+本次原包20个文件条目。固定 acme.sh 181425b3c8373ca23c0664948b97edf5ed84e9c5 的真实离线 create-account-key/create-domain-key 在实际 Service profile 内创建独立受控私有输入；private-input-provenance.json 和 same-node/replacement-private-restored.json 核 account.key、domain.key/conf 随包及恢复后的摘要/字节长度/0600一致。安装 PEM/key 为自有本地 fixture 经原 F05；真实 cert.Service issue 作业在自有 TCP 输入等待 TLS，备份实际取消/排空。它不证明账户注册、CA/DNS成功或宿主 systemd 接受；服务管理 adapter 只在私有 mount namespace 控制真实 Agent/Core。未复制318/166/613旧包，不读 PM 封存输入/密钥/私有DB。
 
-随交三工具为 tools/verification/node-recovery.py、node-recovery.browser.mjs、node-recovery.example.json。example 给完整输入/oracle/命令；外部 input/oracle 只读并封摘要，credentials 仅原授权 profile/pointer 定向读。实际 Worker 入口：
+### 第一次联合证明及版本绑定
 
-    PYTHONDONTWRITEBYTECODE=1 .local/node-recovery/venv/bin/python tools/verification/node-recovery.py --input .local/node-recovery/worker-input.json --oracle .local/node-recovery/worker-oracle.json --out .local/node-recovery/NEW_RUN --binary .local/node-recovery/bin/xpanel-controller --xnode .local/node-recovery/bin/xnode --agent .local/node-recovery/bin/xnode-agent --core .local/node-recovery/bin/xray --node-profile /work/xui/.local/user-resources/node-test-vm-20261012.json --replacement-authorization /work/xui/.local/user-resources/certificate-frt-20261020/authorization.json --playwright-module .local/node-recovery/browser-deps/node_modules/playwright-core/index.mjs --chrome /opt/google/chrome/chrome
+run05 同机原 Task569e6b055b10472633312b469c5e1173 仅为早期同机结果。首次联合 run08 的 source Task f9a616f88c2d602072f428ac82764215、target Task e7f72e1a6c479e2ad12c50ff82e4bcab、包 SHA256 e378c5c8c4fdb9b0f4284f5b369ad1808c4d8c6be7589e29200a2adf52c4c82c 保持。它已证明同样真实新增方向量/原账本/较旧中心；continued/package-point-readback/result.json 后补只读原包、原 preparation、实际 before-new-marker wire 和保全 DB，验证四 scope/A/进度/current identity/Binding/B/原账本及 gap，不冒最初时点的新 live 观察。
 
-正常生产 SPA 用 bash web/build-production.sh，并由同产品 commit 构建 CLI/Agent。嵌套 worktree 下 Go1.25 默认 VCS discovery 会取祖先 metadata，实际 GOMOD/source 仍为 assigned；旧原 build-info 保留。每次 build 显式作用域 GIT_DIR=$(git rev-parse --absolute-git-dir)、GIT_WORK_TREE=$(git rev-parse --show-toplevel) 可准确绑定。run10/run11 三产品 metadata 均为6b66627d、modified=false；actual-product-source.stdout/build-info.stdout 与 source-binding.json 保存精确版本/摘要。4aa2ce93 工具封存执行 Python/browser/原 Controller helper/实际复用 node_runtime.go adapter，且从封存 adapter/browser 读取执行。先完成两机管理准备再启动固定周期材料，完整包一次900秒 HTTP 观察（同机浏览器300秒），不重发、不减成员，close 按实际 owner 记执行权。run11 的 Worker launcher 另封 launcher-source.py/preparation-reuse-binding.json：仅只读复用 run10 本题 own storage 中摘要相同的四准备程序，复制后原函数再核解压字节；不复用旧 DB/身份/密钥/输入，完整产品包仍经原 Go SSH/SFTP 全传。PM 可直接使用正常参数化入口，不依赖 Worker cache。
+run-08/proof-source.py 不覆盖。其 continued/binding/continue-run08.original.py 原脚本实际 import 当时 tools/verification/node-recovery.py；wholemodule 未在 import 时封存且不与 run08 全版相同，review-snapshot 不冒原件。binding/source-binding.json 保这一缺口与函数级绑定：实际 http/start_client/marker_request/poll/pure_f11/close 与原 run08 AST 相同，connect_admin 仅增 keepalive15，continuation 自身也显式采用。
 
-Worker 使用独立 Wren/Siskin literal 和原 input/oracle，不读 PM 私钥/DB/封存输入。官方 Core/客户端26.7.28，真实 SSH/SFTP/CLI/IPC/Agent/cert.Service/owner/DB；服务管理 adapter 仅在私有 mount namespace 控制真实进程，未声称宿主 systemd 接受。安装 PEM/key 为自有本地 fixture 经原 F05。固定 acme.sh 181425b3c8373ca23c0664948b97edf5ed84e9c5 离线 create-account-key/create-domain-key 在实际 Service profile 目录创建独立私有输入，包与恢复核字节/0600；真实 issue 作业由自有 TCP 输入阻住 TLS，核取消/排空。未声称账号注册、CA/DNS 成功，不复用318/166/613旧包。
+最终 run13/proof-source.py 为78caa26f，continued/proof-source.py 为c93974ab；各自同时封存 browser、原 Controller helper、实际复用 node_runtime.go adapter，读取封存 adapter/browser。launcher-source.py、continuation-source.py 与 resource/preparation-reuse-binding.json 绑定实际入口。Worker 仅在准备阶段只读复用 run10 own storage 中摘要完全相同的四程序并由原函数核解压字节；旧 DB/身份/密钥/输入不复用。continued 复用同一案例已保全 clean 管理状态，操作前原 DB 证明只有 source success、无 target Task/import。辅助诊断 Go 源/binary 后封时间在 diagnostic-binding.json 明示，不用于伪补业务原件。
 
-构建/events/证书/IPC/原账本 focused/最小 Upload 检查、web typecheck 和正常生产构建已通过。Node core 既有测试依赖环、Agent 三个需指定外部环境的既有生产入口限制保留，未修旧 migration。run10 在替代预检240秒观察中超时，未创建替代恢复 Task；原 cleanup 的20秒 Controller等待错误保留，cleanup-followup.json 证原进程随后已退出、两 namespace/SSH已关闭，原源码版本6b封存不改。run11 目标完整包预检一次824秒已通过，当前实际 restore admission 在途；最终替代/重开/故障材料及排空交回待本轮结束补齐。
+最新4b14c2fe只比已执行 c939 加强原 probe succeeded 断言并把附件观察从240延至3600秒；原六个成功 Task 和238秒完成的下载已独立核对，不冒另一 wholemodule 已重跑。三产品实际 binary metadata 均为6b66627d/modified=false，此后 Git 差量仅 Worker材料和验证工具，无产品 Go/Web 差量。actual-product-build-info.stdout、source-binding.json 和实际程序摘要可复核。Go1.25 在嵌套 worktree 默认可能取祖先 VCS metadata；构建显式作用域 GIT_DIR=$(git rev-parse --absolute-git-dir)、GIT_WORK_TREE=$(git rev-parse --show-toplevel)，旧 metadata 原件保留。
 
-### 执行权
+### 正常入口与检查
 
-assigned .local/node-recovery/resources.json 与各轮 resource-reservation.json 在实际远端操作前记录路径、端口、保全和唯一执行人。仅两机 /var/tmp/xui-node-recovery/worker-pm14-2139、SSH22249/31541–31549、私有 namespace；替代0700独立 disk storage 在原根内。正常实例、用户443/DNS/私钥/ACME/counter-source及旧原件保留，Docker无操作。静态原件只在 assigned .local 受控保留，不入 Git。当前产品/远端单写仍 WORKER-PM14-2140，PM仅本地文档/只读源码；尚未交回或能力 accept。
+三份最小材料为 tools/verification/node-recovery.py、node-recovery.browser.mjs、node-recovery.example.json。example 给完整外部 input/oracle/命令，凭据仅原授权 profile/pointer 定向读。正常入口不依赖 Worker cache：
+
+    PYTHONDONTWRITEBYTECODE=1 .local/node-recovery/venv/bin/python tools/verification/node-recovery.py --input .local/node-recovery/worker-input-wan-r2.json --oracle .local/node-recovery/worker-oracle-wan-r2.json --out .local/node-recovery/NEW_RUN --binary .local/node-recovery/bin/xpanel-controller --xnode .local/node-recovery/bin/xnode --agent .local/node-recovery/bin/xnode-agent --core .local/node-recovery/bin/xray --node-profile /work/xui/.local/user-resources/node-test-vm-20261012.json --replacement-authorization /work/xui/.local/user-resources/certificate-frt-20261020/authorization.json --playwright-module .local/node-recovery/browser-deps/node_modules/playwright-core/index.mjs --chrome /opt/google/chrome/chrome
+
+先准备两机管理基础再启动固定周期材料；完整请求单次观察3600秒，同机浏览器300秒，不自动重发。target restore 自身用原 stageNode 全量预检后才创建 Task，独立 preview 已由正常 browser/Cancel 覆盖。原 worker-input/oracle 保零修订；wan-r2-fixture-binding.json 明示新 scenario 和4h首清零 horizon，业务 oracle规则、quota、请求/响应字节不改，新旧 SHA 均封存，避免慢传期间原定清零影响包点字节核对。它不是更改产品清零行为或伪改失败预期。
+
+实际先前失败均保留且不计通过：run04 nil sink、run06 WAN观察超时、run07材料BLOB/TEXT比较、run08管理通道失联、run09 Chrome socket路径长、run10的240秒预检超时和20秒退出等待、run11的900秒上传超时、run12/13原 SSH test500。run10 cleanup-followup 证原进程随后退出；run11/12/13 cleanup=[]，超时/500均无替代恢复 Task，未重放未知 import。Controller/Docker/CA旧矩阵和 migration 不重开。
+
+go build 三程序、events/证书/IPC/原账本 focused/最小 Upload 检查、web typecheck 和正常生产 SPA 构建已通过。正常 SPA 用 bash web/build-production.sh；Node core 既有测试依赖环、Agent 三个需指定外部环境的既有生产入口限制保留，未修旧 migration。Python AST/JSON与实际 browser、原 Task/完整包/持久状态/账本和故障材料完成验证。
+
+### 活动排空与交回
+
+仅两机 /var/tmp/xui-node-recovery/worker-pm14-2139、SSH22249/31541–31549、私有 namespace；实际路径/端口/原件保全/单一执行人在每次远端前的 resource-reservation.json 及 assigned resources.json。最终 continued/final-drain.json 和两 host-final-drain.json 读回：本题进程/监听均0，local product进程0，正常 Agent/Core PID/状态和 canonical AgentConfig SHA 与原 baseline 相同；Controller DB 无 queued/running Task，三 restore Task 为 source success、target success、故障 failed。
+
+静态原件保留在 run13/source-owned-static.tar.gz、run13/replacement-owned-static.tar.gz、continued/replacement-owned-static.tar.gz；完整目标状态保在原0700 storage-466e656daa，旧 own storage/失败原件保持。normal实例、用户443/DNS/私钥/ACME/counter-source及旧原件保持，Docker无操作，包/私钥原文不入 Git。产品与远端单写交回 PM14-2139，正式交回时间和边界以 assigned execution-release.json 及角色 execution-returned/delivered 报告为准；PM 后续按派前封存输入独立亲验。
