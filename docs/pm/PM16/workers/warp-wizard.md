@@ -162,6 +162,8 @@ SUPERVISOR已裁原decision2121：完整`landing-slim-runtime-grant.json` revisi
 
 原Worker只补本地准确r5 binding：FULL_GRANT_SHA256/FULL_PROPOSAL_SHA256、allowlist5和上述唯一两tuple，例件同时更新；解除已被此精确binding替代的全局r4耗尽拒绝，保原run一次性状态、collect/ACK-release同out与完整身份门。旧r4/错SHA/错root/错端口等仍须实际拒绝；不增加grant选择平台、宽松兼容或新参数。Worker交完整diff、真实本地正反例和准确callee阅读；PM审实际最终源，准备每场immutable manifest/新aux，全部门槛满足即直接执行，无第二技术审批。
 
+实际binding已集成`89ffb398`，PM完整审连续源/35项本地证据，亲核自有首场manifest接受、旧r4和前场尚未返回的PM draft拒绝；五旧REMOTE/slim boot/collect/aux及原workflow其余AST保持。首场新out仅复用Worker原两封存来源，零Generate/GET；14份原SQLite快照全schema/行/BLOB、原key/来源/full14及Save仅目标三列+1均独立核，14份新aux实际18524bytes、manifest SHA `22c81a5c6e1cf5d991e6003e66a8c2be7a27d33ce3625817744f2004427ddeaf`，逐文件及transfer/adapter/guard/新隔离key/API/client/unit关联已核。准确原件取PM `.local/normal-warp/worker-pine-slim-full-caller-01/`及`worker-pine-slim-prepared-review-safe.json`。此为本地准备事实，r5仍未分配；真实post-exec/private bootstrap、完整192MiB fit及用户业务结果仍待每场fresh门槛和实际运行，不拿本地准备冒成功。
+
 两场各复用owner原封正常UI两来源/DB-key/whole14预期，不新增Generate/GET、不改旧oracle/endpoint/最终JSON；所有compiled WG在任何config-test/start前严格userspace true。原Web Push/Task/Agent-owner/Core lifetime、真实TCP WARP on/UDP、A/B实增量与禁用/Node施限重建恢复、错误peer失败和纠正、全库声明写集、独立原件完整读/hash-ACK后精确释放均保持。每次失败停该场新步骤、保unique RPC exit/stdout/stderr及同次RSS/唯一原件，安全核读后才交回；每场报告actual consumed/remaining/active，不能重开r3/r4或用新out规避一次限额。完整独立验收/同一PR merge与Worker/资源生命周期交清后才delivered。
 
 ## 随交材料、PM 独立输入与最小验收
