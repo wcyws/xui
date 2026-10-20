@@ -1,8 +1,8 @@
 # Certificate autonomy: executable evidence
 
-This material exercises the normal Controller/SPA and the original authorized VM. External issuance/renewal needs the exact allowed hostname and Cloudflare zone/token restricted input. Use the explicit standard staging directory when no test CA is specified; account email is optional. Those inputs have not been supplied for #2127. The Worker executed the local PEM/owner, saved-page, CLI receipt, daily startup check, and known policy-failure Task paths. No external DNS-01/CA success or public trust is claimed.
+The 2026-10-19 material below records local self-signed PEM/owner, saved-page, CLI receipt, daily startup check, and known policy-failure Task evidence. After authorization arrived, the Worker completed the real Issue/DNS-01, original TLS Save/Compile/explicit Push, center-offline shared renewal, Agent restart, and center readback on 2026-10-20 for `frt.cc.cd`, using the explicit standard staging directory and omitting optional email. The published Worker entries are [RESULT.json](../../.local/certificate-autonomy-2127/frt-20261020/RESULT.json), [RUN.md](../../.local/certificate-autonomy-2127/frt-20261020/RUN.md), [resource-current.json](../../.local/certificate-autonomy-2127/frt-20261020/resource-current.json), and the [unique task contract and execution material](../../docs/pm/PM12/workers/node-certificate-autonomy.md). These Worker results do not claim PM acceptance or merge.
 
-Hold the existing VM single-writer handoff when changing it. Use the actual handoff recorded in the assigned `.local/certificate-autonomy-2127/worker-result.json` and mailbox report1894: Worker returned VM `10.1.2.22` to PM12-2127. Worker needs an explicit handback before operating it again. Use the existing restricted VM profile; never print it or search for another secret. PM uses its own DB/key, Pine identities, paths, ports, and assertions from its sealed input file.
+Both VMs and DNS execution are now held by PM12-2127. The historical `worker-result.json` and mailbox report1894 returned `10.1.2.22`; they are not current facts for the new host. The 2026-10-20 RESULT and mailbox report1919 explicitly returned `154.36.144.141` and this task's `frt.cc.cd` DNS-01 TXT execution, with no work in flight. Preserve the originals and Node-local private state/backups described in resource-current.json. Worker needs an explicit handback before operating these resources again. PM uses its own DB/key, Pine identities, paths, ports, and assertions for independent verification.
 
 ## Build normal artifacts
 
@@ -22,9 +22,9 @@ git rev-parse HEAD
 sha256sum "$proof_root/xpanel-controller" "$proof_root/xnode" "$proof_root/xnode-agent" "$proof_root/agent-proof.test"
 ```
 
-Use a new Controller DB and one persistent 32-byte base64 SecretCodec key file, mode0600. Preserve that same key when reopening the DB. Configure the ordinary binary with `XUI_CONTROLLER_DB_PATH`, `XUI_CONTROLLER_SECRET_KEY_FILE`, `XUI_CONTROLLER_HTTP_BIND_ADDRESS=127.0.0.1`, and an explicit unused `XUI_CONTROLLER_HTTP_PORT`. Use normal Nodes/Credentials preparation for the existing VM. The Worker retained the already existing VM Node ID by an explicitly recorded fixture SQL insert; that is preparation, not evidence of new Node onboarding.
+Use a new Controller DB and one persistent 32-byte base64 SecretCodec key file, mode0600. Preserve that same key when reopening the DB. Configure the ordinary binary with `XUI_CONTROLLER_DB_PATH`, `XUI_CONTROLLER_SECRET_KEY_FILE`, `XUI_CONTROLLER_HTTP_BIND_ADDRESS=127.0.0.1`, and an explicit unused `XUI_CONTROLLER_HTTP_PORT`. Use normal Nodes/Credentials preparation. In the 2026-10-19 original-VM material, the Worker retained its existing Node ID by a recorded fixture SQL insert; that is preparation, not new Node onboarding evidence. The 2026-10-20 run used normal Credential/Node HTTP, existing CLI init and the existing initial-Core/unit provider, as recorded in RUN.md; it does not claim new Bootstrap capability.
 
-Before replacing VM binaries, retain the exact installed binaries, canonical AgentConfig, actual managed Core config/unit and SQLite backup. Stop its original Agent, install these normal binaries at the actual existing service/CLI paths, and restart it. Preserve canonical `/etc/xui/agent/config.json`. Read the installed binary hashes and official Core's `version`; a dev version marker does not identify source. The Worker kept original binaries locally in `vm-original/` and DB/config/unit on the VM under its task root `original/`.
+Before replacing VM binaries, retain the exact installed binaries, canonical AgentConfig, actual managed Core config/unit and SQLite backup. Stop its original Agent, install these normal binaries at the actual existing service/CLI paths, and restart it. Preserve canonical `/etc/xui/agent/config.json`. Read the installed binary hashes and official Core's `version`; a dev version marker does not identify source. For the 2026-10-19 original-VM run, the Worker kept original binaries locally in `vm-original/` and DB/config/unit on the VM under its task root `original/`. The 2026-10-20 new-host preparation and preservation of its existing user x-ui service/config are recorded separately in RUN.md and resource-current.json.
 
 ## Normal Certificates Save and reopen
 
@@ -44,9 +44,9 @@ node tools/certificate-autonomy-proof/browser.mjs http://127.0.0.1:PORT INPUT_JS
 
 The driver saves three safe responses, observed POST paths, and screenshots. It verifies the token is absent from responses and is cleared after Save. It opens another fresh browser and reads the saved profile. Stop/reopen the ordinary Controller with the same DB/key; add `profile_id` to the input and run the same driver to perform a read-only fresh-browser check (`writes: []`). Inspect real DB encrypted-token bytes through the original codec, original Task count, and safe logs independently. Do not copy plaintext token or business private keys into evidence.
 
-Worker actual files: `browser-evidence/save-reopen.json`, `browser-evidence-second-controller/save-reopen.json`, and `browser-after-controller-restart/save-reopen.json` in its task `.local`. The first two are two independent Save runs; the last reads the first profile after a Controller restart with zero writes. The existing Task count before certificate actions remained the two earlier TLS Push Tasks. `TestCertificatesNormalSaveReadAndInterruptedTask` also checks normal HTTP saving, codec roundtrip, filters, null/unknown handling, same-DB composition, zero Save Tasks, Node deletion conflict and old certificate Task unknown classification without replay.
+2026-10-19 Worker files: `browser-evidence/save-reopen.json`, `browser-evidence-second-controller/save-reopen.json`, and `browser-after-controller-restart/save-reopen.json` in its task `.local`. The first two are two independent Save runs; the last reads the first profile after a Controller restart with zero writes. The existing Task count before certificate actions remained the two earlier TLS Push Tasks. `TestCertificatesNormalSaveReadAndInterruptedTask` also checks normal HTTP saving, codec roundtrip, filters, null/unknown handling, same-DB composition, zero Save Tasks, Node deletion conflict and old certificate Task unknown classification without replay. The separate 2026-10-20 real-provider Save/reopen and same-DB/key restart evidence is indexed in RUN.md.
 
-## Local PEM through the real owner and original TLS consumer
+## 2026-10-19 local PEM through the real owner and original TLS consumer
 
 Generate the local candidate on the original VM, keeping its key there:
 
@@ -91,7 +91,7 @@ python3 tools/certificate-autonomy-proof/proof.py owner DOWNLOADED_OWNER_JSON > 
 
 With no concurrent business traffic this verifies source equality and exact directional lifetime/cycle preservation. Read raw last-raw/boot values as actual rebase facts, not as lifetime/cycle resets.
 
-For TLS proof, keep a local HTTP marker listening on the same VM at an explicit loopback port. The ordinary Freedom outbound needs an explicit loopback allow rule for that fixture. Supply `proof.py tls` this input:
+For this historical self-signed TLS proof, keep a local HTTP marker listening on the same VM at an explicit loopback port. The ordinary Freedom outbound needs an explicit loopback allow rule for that fixture. Supply `proof.py tls` this input:
 
 ```json
 {"host":"original VM address","tls_port":24435,"hostname":"your explicit TLS name","trust_pem":"downloaded-public-installed-PEM","marker_port":18435,"marker":"your distinct marker","identities":[{"name":"allow","uuid":"your literal allowed VLESS UUID","expect_marker":true},{"name":"deny","uuid":"your literal denied UUID","expect_marker":false},{"name":"expiry","uuid":"your literal expired UUID","expect_marker":false}]}
@@ -101,7 +101,7 @@ For TLS proof, keep a local HTTP marker listening on the same VM at an explicit 
 python3 tools/certificate-autonomy-proof/proof.py tls INPUT_JSON OUTPUT_JSON
 ```
 
-It opens new real VLESS/TLS connections, compares any served leaf to the installed public PEM, and checks the marker independently for each identity. At A=0 set all expected markers false; connection refusal is recorded distinctly and does not fabricate a TLS fingerprint. Read actual management health/API separately.
+It opens new real VLESS/TLS connections, compares any served leaf to the first CERTIFICATE block of the installed public PEM, and checks the marker independently for each identity. Here `trust_pem` is the explicitly trusted local self-signed PEM and also supplies the expected leaf; this helper is not the general CA full-chain trust entry for the 2026-10-20 external run. At A=0 set all expected markers false; connection refusal is recorded distinctly and does not fabricate a TLS fingerprint. Read actual management health/API separately.
 
 Worker actual files: `owner-blocked.json` (bounded failed recovery/retry), `owner-expiry-mapped.json`, `owner-persist-failure.json`, corresponding `*-checked.json`, before/after file hashes, `tls-marker-expiry.json`, `owner-a0.json`, `tls-a0.json`, `snapshot-a0.json`. The expiry and failure recovery preserve source revision `2e75ee9ce8a61ffdb724394e2da6065f`; Node directional totals121373/120710 and cycle242083 remain intact in those captures. These are local PEM/owner facts, not external renewal results.
 
@@ -120,9 +120,9 @@ xnode cert renew --json
 
 There is no center policy Task/REST action. Only Issue internally sends policy then issue. A normal manual renewal uses the policy already received on the Node. Command failure returns safe data and a nonzero process exit. The shared SSH transport also returns an error on that exit; this consumer parses a complete valid failed response before classifying it as unknown. Transport/cancellation/invalid receipts remain unknown and are not automatically replayed.
 
-The explicit VM test `TestACMEClientPrepareVM` with `XUI_ACME_CLIENT_PROOF=/YOUR/TASK/prepared.json` prepares the two fixed scripts and runs only `--version`; actual hashes/modes and v3.1.5 are recorded in `acme-client-prepared.json`. No DNS or CA endpoint is contacted by that test.
+The historical 2026-10-19 VM test `TestACMEClientPrepareVM` with `XUI_ACME_CLIENT_PROOF=/YOUR/TASK/prepared.json` prepared the two fixed scripts and ran only `--version`; actual hashes/modes and v3.1.5 are recorded in `acme-client-prepared.json`. No DNS or CA endpoint was contacted by that test. The 2026-10-20 installer retains those script pins and downloads their same-pin LICENSE.md through the existing hash-checked flow; sources/hashes are in that run's `license-source-check.json`.
 
-Worker actually executed normal policy CLI→UDS→Agent receipt/persist, restarted the normal Agent, and read its immediate daily skip from real snapshot with0600 policy. For a safe real center Task path before external authorization, the same center profile was deliberately received with different fixed held paths. Normal Issue then failed at the immutable policy association check, **before ACME**. `task-policy-failed.json` records the genuine nine-field certificate.issue Task and known failure through real authenticated SSH/CLI/UDS; `center-facts.json` reads the actual Node receipt and policy facts. This deliberate failure proves transport wiring, not successful issue or DNS authorization.
+On 2026-10-19 the Worker executed normal policy CLI→UDS→Agent receipt/persist, restarted the normal Agent, and read its immediate daily skip from real snapshot with0600 policy. For a safe real center Task path before external authorization, the same center profile was deliberately received with different fixed held paths. Normal Issue then failed at the immutable policy association check, **before ACME**. `task-policy-failed.json` records the genuine nine-field certificate.issue Task and known failure through real authenticated SSH/CLI/UDS; `center-facts.json` reads the actual Node receipt and policy facts. This deliberate failure remains historical transport evidence, distinct from the later successful external run.
 
 For an already accepted Task, poll its original HTTP response:
 
@@ -132,14 +132,18 @@ python3 tools/certificate-autonomy-proof/proof.py task-wait BASE EXISTING_TASK_I
 
 This entry performs only GET requests and shares the Issue/renew polling function. Its terminal HTTP statuses are `succeeded` and `failed`: the original HTTP handler maps persisted `StatusSuccess="success"` to `succeeded`. The returned nine fields and opaque payload are saved unchanged. The earlier local fixture using the internal `success` spelling does not establish HTTP consumer correctness; its raw output is retained with the correction in the Worker's `.local/certificate-autonomy-2127/proof-review-be520/task-wire-correction.json`.
 
-Once the missing external input is supplied, use a new correct saved profile and run normal Issue from the page, or:
+The authorized 2026-10-20 run completed normal Issue from the saved page profile; its accepted Task and real HTTP `succeeded` result are indexed in RUN.md. The existing command entry for an authorized profile is:
 
 ```sh
 python3 tools/certificate-autonomy-proof/proof.py task BASE NODE_ID PROFILE_ID issue TASK_OUTPUT_JSON
 python3 tools/certificate-autonomy-proof/proof.py status BASE NODE_ID STATUS_OUTPUT_JSON
 ```
 
-Inspect the Task operation, actual F05 PEM facts, source/rebuild result and real TLS marker/fingerprint after original TLS Save/Compile/Push. Stop the center, perform an explicitly forced renewal on the Node with the same real command, then reconnect the center and read the actual safe operation result. Run the same TLS proof after renewal. The business key/account/domain state remains Node-local. Pinned acme.sh receives only its isolated candidate workspace, explicit CA, Cloudflare token/zone and DNS-01; it receives no effective TLS paths, deploy/reload hooks, cron, or auto-upgrade authorization.
+Inspect the Task operation, actual F05 PEM facts, source/rebuild result and real TLS marker/fingerprint after original TLS Save/Compile/Push. The 2026-10-20 run then drained/stopped the center, performed an explicitly forced renewal through the shared real Node command, restarted the Agent with policy/account/domain state preserved, and reconnected the center for safe status/page readback. The business key/account/domain state remains Node-local. Pinned acme.sh receives only its isolated candidate workspace, explicit CA, Cloudflare token/zone and DNS-01; it receives no effective TLS paths, deploy/reload hooks, cron, or auto-upgrade authorization.
+
+Actual external forwarding used the fixed official Xray 26.7.28 executable client with curl's explicit `--proxy socks5h://127.0.0.1:PORT --noproxy ''`, dialing `154.36.144.141` with SNI `frt.cc.cd`. The allowed identity reached the real Node-loopback marker; denied/expired identities were checked alongside live TLS/chain verification and actual owner restrictions. This is the external entry recorded in RUN.md, separate from the old self-signed `proof.py tls` helper. The full chain/hostname checks and official client explicitly trusted the staging root from the actual issuer's official staging hierarchy; they do not establish public production trust.
+
+The first Issue recorded a real `_acme-challenge.frt.cc.cd` TXT during the actual DNS-01 wait. Forced renewal recorded real CA work while owner ticks/expiry continued and the final installation used current restrictions. Renewal may reuse a valid authorization; no per-request Cloudflare log was captured during renewal, so final empty TXT alone does not establish its DNS actions. Raw observations and exact-content cleanup facts are retained in the published run.
 
 ## Daily state, restart, cancellation and limits
 
@@ -156,4 +160,4 @@ go test ./internal/controller/store/nodes -run TestRepositoryDeleteUnused -count
 go test ./internal/controller/httpapi -run TestBuildRouter -count=1
 ```
 
-The process test kills and collects a real local shell and child through the production process-control function. The service test rejects a late local candidate after cancellation and drains accepted work. Neither test runs an ACME simulator. The explicit-now due/skip tests use clearly synthetic state and do not count as natural production wall-clock due. Real external issue/renew, actual DNS propagation wait and external CA trust remain missing until authorized inputs arrive; no weeks-long wait or fake CA substitutes for them. Unchanged #2119/#2121/#2124 and old F05/F07/traffic matrices are not reaccepted here.
+The process test kills and collects a real local shell and child through the production process-control function. The service test rejects a late local candidate after cancellation and drains accepted work. Neither test runs an ACME simulator. The explicit-now due/skip tests use clearly synthetic state. The 2026-10-20 external run adds real Issue/DNS-01 wait, forced shared renewal, staging chain verification and restart/readback evidence; forced renewal, explicit-now due/skip, and timer lifecycle evidence remain separate from production natural wall-clock due, which was not observed. Unchanged #2119/#2121/#2124 and old F05/F07/traffic matrices are not reaccepted here.
