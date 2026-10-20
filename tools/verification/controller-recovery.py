@@ -737,9 +737,23 @@ class Proof:
         process, blocker = None, None
         try:
             process = self.start_controller('controller-linux-target', port=port, config=config)
+            prepared_id = str(uuid.uuid4())
             self.http('POST', '/api/v1/clients', 'linux-prepared-center', value={
-                'id': str(uuid.uuid4()), 'name': self.f['controller_name'] + ' prepared target', 'email': 'target@proof.test',
+                'id': prepared_id, 'name': self.f['controller_name'] + ' prepared target', 'email': 'target@proof.test',
                 'vless_uuid': str(uuid.uuid4()), 'hy2_auth': uuid.uuid4().hex, 'xray_user_stat_identity': 'prepared-target-' + uuid.uuid4().hex})
+            self.http('PATCH', '/api/v1/clients/' + prepared_id + '/traffic-policy', 'linux-prepared-center-B', value={
+                'quota_bytes': int(self.f['quota_bytes']), 'enabled': True})
+            # Preserve a second real original download from the prepared
+            # all-online target (zero managed Nodes, one policy-ready Client).
+            # Use this single fault case so reconciliation actually persists
+            # complete before the subsequent listener failure corrects it.
+            fault_package = target / 'prepared-original-download.tar.gz'
+            request = urllib.request.Request(self.base + '/api/v1/backup/controller', data=b'', method='POST')
+            with urllib.request.urlopen(request, timeout=20) as response:
+                raw = response.read(); fault_package.write_bytes(raw); fault_package.chmod(0o600)
+                self.save('reopen-failure-package-original.json', {'status': response.status, 'headers': dict(response.headers),
+                                                                'path': str(fault_package), 'sha256': sha(fault_package),
+                                                                'source': 'actual normal prepared-target download, complete reconciliation expected'})
             package = self.out / 'original-download.tar.gz'
             preview = self.upload_package(package, 'linux-original-key-preview', preview=True)
             if preview['target_config']['database_path'] != str(self.database) or preview['target_config']['https_certificate_file'] != str(cert):
@@ -774,7 +788,7 @@ class Proof:
                 failure.append('old listener did not release in time')
             watcher = threading.Thread(target=reserve_released_listener)
             watcher.start()
-            accepted = self.upload_package(package, 'real-reopen-failure-admission', expected=202)
+            accepted = self.upload_package(fault_package, 'real-reopen-failure-admission', expected=202)
             if not bound.wait(20):
                 raise AssertionError('real listener fault did not materialize')
             code = process.wait(timeout=30)
@@ -784,6 +798,9 @@ class Proof:
             with sqlite3.connect(self.database) as db:
                 row = db.execute('SELECT id,status,phase,payload,created_at FROM tasks WHERE id=?', (accepted['id'],)).fetchone()
             result = json.loads(row[3])
+            complete_fact = 'CONTROLLER_RECOVERY_RECONCILED task_id=' + accepted['id'] + ' outcome=complete'
+            if complete_fact not in (self.out / 'controller-linux-target.stderr').read_text():
+                raise AssertionError('listener fault did not exercise the actual complete-then-start path')
             if row[1] != 'failed' or result['outcome'] != 'unknown' or result['error_code'] != 'controller.restore_service_start_failed' or result['database_installed'] is not True:
                 raise AssertionError('listener failure left an unsupported complete result')
             retained = target / result['retained_copy']
@@ -794,6 +811,8 @@ class Proof:
             self.save('real-root-service-reopen-failure.json', {'normal_process_exit': code, 'same_task_id': row[0], 'original_created_at': accepted['created_at'],
                                                              'db_row': row, 'retained_online_backup': str(retained), 'retained_sha256': sha(retained),
                                                              'local_unavailable_result': local_result,
+                                                             'actual_complete_before_new_listener_start': complete_fact,
+                                                             'original_fault_package_sha256': sha(fault_package),
                                                              'boundary': 'actual normal root listener reopening failure; SQLite WAL-dir provider failure is a separate test'})
             blocker.close(); blocker = None
             process = self.start_controller('controller-linux-after-failure', port=port, config=config)
