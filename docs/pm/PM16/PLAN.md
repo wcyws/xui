@@ -1,5 +1,11 @@
 # PM16 当前 Web 接入计划
 
+## 当前任务：正常 WARP 完整能力 #2147
+
+[完整合同 v1](workers/warp-wizard.md)冻结账户 Generate/Import、原local编辑保存编译和真实入口应用出口这一个结果，准许逐文件/current/catalog范围只取原pm-allowlist revision1。PM先发布合同和独立 `pm-maple-2147` 新账户来源/DB-key-profile/预期，创建唯一正式 detached Worker。Worker初始Sol/xhigh：跨域账户→原Compiler接线及受限资源隔离需共同判断；不设辅助agent或第二产品分支。
+
+先交provider/typed runtime fields/原完整Compiler可运行材料，PM已亲证原固定3x-ui注册/GET200后，再本人用同次账户核官方Core userspace真实trace与direct；继而完成正常浏览器Generate/Import、明确Add、原控件Save/同库新PID-profile回读及完整Compile，显式ID路由/原网页Push-applied/真实用户TCP-UDP出口与最小限制、失败恢复。Worker随交同一参数化材料；PM用不同输入本人独立验收，同一PR整理必要current/catalog并merge，管理Worker业务验收/自然终态/归档请求及资源实交后，完整目标才delivered。source Available0/新tmpfs精确manifest/正常服务与旧原件保全仍是本轮运行前提；checkpoint供纠偏，无事实gate自动继续。
+
 ## 已交两 P0 入站显式本地单删与独立 Binding #2124
 
 [唯一合同及 PM 独立验收](workers/inbound-delete-form.md#pm-独立验收与产品边界)闭合当前两 P0 明确 local 单删、已读关联责任展示、原 Clients 明确单 ID 处理、原 Save/同 DB-key 新 Controller-browser 实际控件回读及完整 Compile。PM 用原派前不同完整封存首次正常生产亲验通过、预期零修订；产品与必要 current/catalog 同 PR，精确 review/merge、唯一 Worker 验收归档及必要原件映射沿 #2124/原消息箱收口。普通 JSON/完整 assign 的原能力保留；配置和 Binding 仍分开保存，最后 [] 保行、Enabled 悬空失败/disabled 残留保持，运行经原显式 Push。本段结束于该紧密能力，不追加 C12-F03/Relay/Profile/partial 或旧迁移网络；后继仍归原 owner。

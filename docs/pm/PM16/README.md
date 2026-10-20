@@ -1,5 +1,11 @@
 # PM16 — Web Application & Operations UI
 
+## 当前任务：正常 WARP 向导与真实出口 #2147
+
+唯一 integrating `PM16-2147` 直属稳定 `SUPERVISOR`，沿原 [#2147](https://github.com/wcyws/xui/issues/2147) / [#5](https://github.com/wcyws/xui/issues/5) 完成 [唯一合同 v1](workers/warp-wizard.md)：正常 Generate / 已有账户 Import → 同次 typed WG → 明确 local Add / 原控件 / Save → 同 DB-key 新 Controller-browser 控件回读 / 原完整 Compile → 显式入口 ID 路由 / 原网页 Push-applied → 真实 WARP 用户出口。一个正式 Worker 承接内聚实现与可运行材料；PM 独立不同账户来源/输入亲验、同一产品 PR 与 current/catalog、merge 及子链资源收口。无批准债，整个目标完成才 delivered。
+
+新 PM05 C13-F13 账户参数 provider 和原 WG 两个 runtime scalar 已冻结，永久领域 owner 不变。PM 已亲证固定 3x-ui v0a4005 单次注册/同账户 GET 均200及同次来源关联；完整 Compiler/userspace 隧道和正常生产 consumer 尚待实现/亲验，不能由这些 API 事实推定完成。原明文 typed Draft 只存派生运行字段，账户 token/id 不进 Document。旧普通 WG/JSON/所有编辑与原身份/两层账本保持；[计划](PLAN.md#当前任务正常-warp-完整能力-2147)与任务保存准确边界，启动/资源证据在本题 `.local/normal-warp/`。
+
 ## 已交两 P0 入站显式本地单删与独立 Binding #2124
 
 [完整冻结合同](workers/inbound-delete-form.md)以当前 local typed inbounds 为唯一源：明确 Node/ID/tag/protocol、空初选及独立最终确认，只减选中一个 VLESS/Hysteria2 对象，完整幸存配置/精确数值/presence/顺序和三组文本保持。展示原已读 DraftView 的相关 Client/Binding（含 disabled），说明非原子实时冻结、配置删除不撤销关联及同 ID 再用责任；管理员用现 Clients 明确取消该 ID、完整保存剩余 IDs/原 Enabled，最后 [] 仍保关系，整 Node 解绑仍是独立明确动作。原 JSON/完整 assign 已有业务表达能力，本题提供专用交互，无零 Binding gate/自动解绑级联/partial API/managed 猜测或 C12-F03 实现。

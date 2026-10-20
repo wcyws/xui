@@ -1,0 +1,102 @@
+# 正常 WARP 账户向导与真实用户出口 — #2147
+
+## 版本、目标与职责
+
+合同 v1（2026-10-21），原 [Issue #2147](https://github.com/wcyws/xui/issues/2147)，领域 [#5](https://github.com/wcyws/xui/issues/5)，全局 [#1403](https://github.com/wcyws/xui/issues/1403)。唯一 integrating `PM16-2147` 直属稳定 `SUPERVISOR`；唯一正式 `WORKER-PM16-2147` 直属该 PM，没有辅助 agent。PM 保持 `gpt-6.1-sol/max`；Worker 初始 `gpt-6.1-sol/xhigh`、never/full：账户到原完整 Compiler 的跨域接线与受限内存内的真实 Node 隔离需要共同判断，采用允许的一档升档。配置在创建前确定，不打断在途会话换档。
+
+一个完整结果：正常 Xray 工作区 Generate / 已有账户 Import → 同次来源的 typed WG → 明确 Add 到新 local outbound → 原 WG/Basic 控件 → 原 Save → 同 DB/key、新 Controller PID/browser profile 实际控件回读 → 原完整 Compiler → 原入站 Basic 显式选 outbound ID → 原网页显式 Push / 真实 applied → 该原用户入口经 WARP 出网。Worker 随交可运行材料；PM 独立不同输入本人亲验、同一产品 PR 合并和唯一 Worker 验收/资源交清均属于原目标。没有批准债；注册器、表单、JSON、applied 各自不能替代真实出口。
+
+唯一产品分支 `codex/pm16-warp-wizard-2147`，PM assigned `/work/xui/.worktrees/pm16-warp-wizard-2147`，产品基线 `c86f28a4b8c8df5f5992bd3afeb866e449e8a3a5`。PM 发布本合同后从其冻结提交分配 `/work/xui/.worktrees/worker-pm16-warp-wizard-2147` detached；Worker 返回连续小步提交，不建第二分支/PR。准确冻结 head、真实 thread/首 turn/config/env/cwd/list 与启动回执保存于原 Issue 及 PM `.local/normal-warp/worker-created.json`。PM 独占产品分支/current/catalog，Worker 独占其实现树；共享 `/work/xui` 不作产品写入。
+
+原任务与唯一逐文件授权：`/work/xui/.local/supervisor-warp-20261021/pm-task.md`、`pm-allowlist.json` revision1、`pm-identity.json`、`cycle.md`、`reviewer-result.md/json`、`reviewer-acceptance.md`。本合同冻结普通技术细节，不能扩大它们。Reviewer 已 accepted/归档，不唤醒或重建。新 **PM05 C13-F13 PrepareWARPParameters(ctx,input)**、两个 runtime 字段和 catalog 双边已经上级冻结；报告中的“建议/待冻结”是历史观察。
+
+## 适用读取、用户提醒与真实调用链
+
+从 assigned `docs/README.md` 唯一链读 USER_REQUIREMENTS、DELIVERY 适用完整章节，再以本文件作 Worker route；读 PM16 README 本题当前入口、WEB 的 API boundary 及 Typed Draft workspace 对应完整语义。本题 spec 取 PRODUCT 的产品定义、Controller 运行、P0、高级身份、保存与应用、两层流量/清零、Core 扩展、Agent 配置、非目标/不可违反边界；CONFIG_FIELDS 的 WireGuard/WARP 与计量；ARCHITECTURE 总体、单生成链/本题直接 consumer、依赖方向；REFERENCES 的来源与复用规则。相关 catalog 只取 C13-F08/C13-F13/C15-F05/C17-F03/C29-F04/F06/C02-F01/C00-F04 的本题合同与双方边，不加载全部 PM/旧历史。
+
+先理解后直接调用/移植，不读后重写。Worker 自己完整理解所用 source unit、调用、映射、状态、副作用和许可证，不能把 Reviewer/PM 的阅读记录当本人已读。普通技术自主，关键业务/授权冲突或未授权删除沿 Worker→PM→Supervisor；无事实 gate 自动继续，checkpoint 供纠偏，不增加批准步骤。
+
+账户链：`WarpWizard → ApiClient / 两 POST → common decoder/envelope → Services 注入的 controller/warp.C13-F13 → C15-F05 / 固定单次上游请求 → 同次 Account + outbound.WireGuardConfig`。C13-F13 有上游网络副作用，**零 DB/SSH/Compile/Apply**；C13-F08 仍是 pure builder。
+
+配置链：`appendOutbound / 原 lossless local → editGroup / 唯一 formsEditKey → PATCH / 原 PatchService / Save → 原 typed Document → CompileFrozen / outboundCarriers → BuildNodeIR / C13-F08 → 原 C17-F03 → 完整 Compiled.JSON/maps/trace`。入站 `default_outbound_id` 明确引用新 ID 才生成相应 tag 路由；原 PrepareFrozen / revision / 完整 policy / Task / Upload / Agent owner / Apply / receipt-runtime confirmation 才更新 applied。原身份、Binding、用户 B / Node A 及账本不另造来源。
+
+## 已选 Reference 与第一个不确定接缝
+
+- 固定 3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e`：完整 `internal/web/service/integration/warp.go`、`frontend/src/pages/xray/overrides/WarpModal.tsx`，其 controller `warp` action、所需 `NewProxiedHTTPClient` 与 key provider 调用。直接移植注册 61–135、GET 41–59、必要单次 HTTP 269–304、load credentials 所需检查及 modal 的同次地址/第一 peer/client_id 映射。去掉仅被移植单元自己的全局 SetWarp；改 caller ctx、直接 client、安全错误及 typed 返回，是必要适配，不删除 XUI 业务。保留 source/变更说明和完整原 GPL v3 文件 `LICENSE.3x-ui`。不移植全局 settings/代理 fallback、Plus、rotation、reset/delete、fixed tag 或最终 Xray JSON serializer。
+- 直接调用当前 `security.GenerateRealityKeyPair`（C15-F05），RawURL 解码后重编码 padded Std Base64；不复制另一套随机/curve generator。新 client 单一固定 `https://api.cloudflareclient.com/v0a4005`，注册头 `CF-Client-Version: a-6.30-3596`，body 的 key/tos/type=PC/model=x-ui/name 沿原单元；15 秒单次 HTTP、10 MiB 响应边界沿源。GET 仅用显式账户的 Bearer token/device ID，不用全局 auth client，不自动重试、换版本或注销。
+- 固定 wgcf `de6bba7147dc965a1b8e4de113a709750697ccea` 的 register/config/shared→generate→GetSourceDevice、profile 模板及 MIT 许可说明三账户字段与 GET。profile 缺账户 token/id/reserved，不是账户原件。当前真实旧 API 返回非空 endpoint.host，采用该真实 host；不引入 wgcf SDK/uTLS/endpoint fallback/依赖。若出现新的真实反证，保安全 method/version/status/category，原 PM 选择单一固定来源并沿上级扩 exact 路径，不能只换版本字符串冒成功。
+- pinned Xray `v26.7.28@5ca6f4b7d4dc20a881d4330e498892697627ec0c`：`infra/conf/wireguard.go` 完整 parser 及 `proxy/wireguard/client.go` 的 tun/resolve、bind 的 reserved/endpoint 实际 consumer。显式 true 使用 gVisor userspace；ForceIPv4v6 为 v4 有值时优先，不能称握手失败自动重试。Interface/Workers 不映射成这些字段。只复用官方二进制，不 fork Core。
+- X-Panel fixed `2448d1bcbe2056e3014a6fef38ad095755fd1dd2` 的 WARP service/modal/controller 只作显式准备/添加/保存行为对照，不采用其旧版本或 kernel 初值。完整所用单元按 Reviewer 给出的 fixed 源位置读取；不全读仓库。Cloudflare [consumer Linux](https://developers.cloudflare.com/warp-client/get-started/linux/)的 trace `warp=on` 只作出口观察标准，不作为非公开注册协议的成功证据。
+
+PM 已在 2026-10-20T18:33Z 本地以原 C15-F05 配对及上述完整单一请求亲证一次 POST **200**，同账户 GET **200**，返回 key/device/config 一致、v4/v6、真实 peer.endpoint.host 和三 reserved bytes。安全证据 `.local/normal-warp/pm-api-seam-safe.json`、`pm-api-association-safe.json`；账户/请求/原响应仅同目录 0600 保全。**尚未证明完整 Compiler / WARP 隧道。** Worker 最先交 provider、两个 typed/renderer 字段及可运行完整 Compiler→官方 Core 的最小材料/commit；PM 用自己的原账户亲跑这一接缝。先核真实隧道再堆昂贵 UI，独立 local 合同/映射/必要检查可继续。
+
+## 冻结 HTTP 与账户输入输出
+
+两条附属 POST，均正常 common `ok/request_id/data` 或 `error{code,message,details?}`，成功 HTTP200，全部响应 `Cache-Control: no-store`。生产 BuildController 构造真实单一 service 注入 Services/router（构造不发网络）；未注入为503 UNAVAILABLE。不加新的 Function ID、配置、schema、账户库或启动网络请求。
+
+| 入口 | 请求与解码 | 一次上游动作 |
+|---|---|---|
+| `POST /api/v1/warp/generate` | 正常客户端发 `{}`；DecodeJSON 到 object，顶层 null 拒绝400 INVALID_ARGUMENT；空 body/错误 JSON/非对象/尾随值400 API_BAD_JSON。无业务字段/输入别名，unknown object 字段沿现 decoder 忽略。 | 调 C15-F05 生成匹配配对，Std Base64 后一次注册 POST；无第二 GET 来混合同次响应。 |
+| `POST /api/v1/warp/import` | `{device_id:string,access_token:string,private_key:string}`；三者必须存在且非空白，missing/null/空值400 INVALID_ARGUMENT，错误成员类型/非对象/坏 JSON/尾随400 API_BAD_JSON；顶层 null400 INVALID_ARGUMENT。字段原值不 trim/别名/格式转换；unknown object 字段沿原 decoder 忽略。 | 对 PathEscape 后的显式 device ID 一次 Bearer GET；不注册、不换 key、不管理旧账户。 |
+
+Go service `PrepareWARPParameters(ctx,input)` 区分 generate/import，返回同一个 `WARPParameters{account,wireguard}`。`account` 为本次可重用账户原件，字段 `device_id/access_token/private_key/license_key/client_id`（后两项来自本次响应，空值保原义）；`wireguard` 直接用现 `outbound.WireGuardConfig`，不造第二 Draft DTO。Generate 原件三必需值取返回 id/token/本地 private key；Import 原件三必需值取明确输入，config 只取该 GET。不得从别次响应/全局状态补齐。
+
+准备完整性：注册必须有非空 id/token 和源 account/license string；两种来源均须同次 config、有至少一个实际地址、第一 peer 的真实非空 public_key/endpoint.host、可解码且恰三字节的 client_id。只取实际非空 v4/v6，各加 `/32`、`/128`；不猜固定 IP/key/endpoint/reserved。失败无参数/零结果，无 fake 部分成功。新 typed 结果 private_key 为同次本地生成/显式导入原值，peers 只第一真实 peer、reserved 原三字节，MTU1420、NoKernelTun=true、DomainStrategy=ForceIPv4v6；不混入账户 token/device ID 或 License 管理。
+
+输入错误沿 INVALID_ARGUMENT；上游 transport、非2xx、JSON/不完整 config 沿503 UNAVAILABLE，message 只含固定 operation/category/安全 HTTP status，保底层 cause 但不让 URL/device/token/raw body 泄入日志或公开错误。当前 common 泛内部故障仍500 INTERNAL_ERROR，不改 common 映射。必要诊断留受限材料，公开只发安全状态/布尔关联。不回显上游 raw error message/body。ctx 只取消本地等待，不承诺远端未注册；无自动重试/删除。
+
+## 正常向导、原控件与迟到隔离
+
+1. 在已选持久 Node 的原 Xray typed workspace 提供独立 WARP section/dialog。管理员明确 Generate 或输入三项 Import；private_key/access_token 用隐藏 input，结果只安全摘要与来源，不将原件写进普通页面摘要/URL/browser storage。生成成功提供显式本地下载 **同次 account JSON** 以便未来三字段 Import；导入原件仍由管理员保存。下载是显式本地 Blob，结束及时 revoke URL，不另造后端持久化。
+2. Prepare 成功只暂存 account+typed WG，不修改四组 local；失败/取消保旧文本和保存值。Add 前有明确 tag 输入，**明确 Add** 时复用当前 `appendOutbound(text,'wireguard',tag)` 的首空闲 outbound-n/末尾追加，只把返回 typed arm 放进这个新对象。原有对象/顺序/引用/身份不动；不自动命名固定 warp、覆盖 WG、补 Freedom/route、Save/Compile/Push。
+3. Add 只经原 `editGroup('outbounds',...)`，使用唯一 `formsEditKey`。当前文本/目标/Node/API/pending/重读恢复/所有原相关 Submit 含 no-op，以及原两 REALITY generation guard 均互相失效；取消、输入变化、模式改变、卸载、API/Node 含 ABA 等不接受旧响应覆盖新表单/local。请求 AbortSignal 用现 API 模式，不加第二套全局失效真值。Prepare 局部 pending 与原 workspace disabled 联动；任何需要写当前 local 的动作只用该时点仍有效的结果。
+4. 添加后用原 OutboundBasic / OutboundWireGuardEditor 维护；原五组 private_key、ordered addresses/peers/PSK、Base64 reserved、signed-int32 MTU 保持。原 interface/workers 仍中性只存、不编辑不输出。**两个新字段**在原 WG dialog 复用现 `XHTTPField`：no_kernel_tun boolean，domain_strategy string，均 Keep/Set/Unset、原样成员值与 lossless/presence；不建枚举转换、自动大小写或默认回填。旧 absent/null/false/空/unknown 保在 local，原 typed JSON 解码/omitempty 与 local 保真分列。
+5. 原模型只添 `NoKernelTun bool json:"no_kernel_tun,omitempty"`、`DomainStrategy string json:"domain_strategy,omitempty"`，现 struct clone 自然透传；renderer 仅 true 输出 `noKernelTun:true`、非空输出 `domainStrategy`。旧 false/空仍原省略；不改 builder 其它校验/默认/Interface/Workers 或原保存路径。错误 strategy/key/endpoint 沿原 Compiler/Core 真实错误，不借向导放宽原约束。
+6. 原 Save 成功才持久；token/device/license/client_id 账户原件不进入 Document/raw patch/SSH Credential/Cloudflare DNS store。**运行 private_key 继续现明文 typed Draft JSON 合同，不冒 SecretCodec 加密。** 同 DB/key 重开保持现 runtime 字段，Compile 只读保存内容；未 Save 的 local 不进产物。原 JSON/其它表单/history/restore/Diff、普通 WG 和错误恢复保持。
+
+## 精确写入与 current/catalog 单写
+
+Worker 仅实现原 `pm-allowlist.json revision1` 的 `paths.product`、确需的 `candidate_minimum_public_seam_checks` 及三个 `runnable_materials`。即 controller/warp 四文件、附属 httpapi/warp/handler.go、原 router/app 构造、原 WG model/renderer、Web API 六文件、新 WarpWizard/warpFields、原创建/WG 字段/editor/XrayPage，以及必要 styles/package 注册；tests 候选只取足够的公开行为，不强制逐文件造测试。Worker 不写 tracked current/catalog 文档，使用自己 `.local/normal-warp/` 提交实际阅读/采用、输入、材料和缺口给 PM。完整逐文件列表只认原 JSON，本页不新增隐含目录写权。
+
+`go.mod/go.sum` 初始只读；Draft type/patch/preview/frozen/store、migrations、Node/deployment/traffic/clients/certificates、现密钥 provider 全部只读。新 HTTP/service 不能偷改原保存/Apply/身份/限制实现，不能以测试材料改变生产行为。没有业务/fallback/历史兼容删除授权。
+
+PM 在同一产品 PR 原位整理 PM16 README/PLAN/WEB/REFERENCE_NOTES/本任务/workspace consumer；PM05 README/现 C13-F08 合同（不新建不存在的 REFERENCE_NOTES）、PM06 README/REFERENCE_NOTES/C17-F03、PM00 README、PM17 README 及 STATUS/ARCHITECTURE/CONFIG_FIELDS 的本题段。STATUS 与 PM16 当前领域合同中已经 #2143 解除的“完整 Relay/producer/计量仍缺”改为指向 [Relay 唯一合同](../../PM11/workers/normal-reality-relay.md)，不扩实现或复验。
+
+Catalog 精确授权取原 JSON：source `active_function_ownership.csv` 与 `FUNCTION_CONTRACTS.md` 镜像，新 C13-F13 完整 service 行/PM05 归属；C13-F08、C17-F03、C29-F04/F06、C02-F01/C00-F04 只改授权字段，C15-F05 仅新增 caller。`active_call_edges.csv` 新三语义边：C29-F06→C13-F13（REST）、C02-F01→C13-F13、C13-F13→C15-F05，两方 calls/caller 同步。原 Save/Frozen/Compile/Push 边复用，无 Web 直调 Go 或未调用 codec 边。API_COMMANDS 两附属 POST、active_module_map 仅 PM05 provider/ID/count、reference_manifest 本题 fixed 源/采用/许可及真实证明边界；其它 owner/点数/合同不变。PRODUCT 无需修改。
+
+## 新资源、单写者与保全
+
+本轮新授权只为必要免费账户 Generate、同账户 GET/Import 与真实隧道；不购买 Plus、不改或删用户旧账户。Worker 和 PM 各只为自己的关键证明生成必要账户；原件在各 assigned `.local/normal-warp/` 0700/0600，不进 Git/GitHub/context/image。重要失败和唯一账户/交付材料保留，公开只脱敏事实。
+
+当前 PM 本地只读资源证据 `source-capacity.json`、`source-isolation-read.json`：source `10.1.2.22` 普通盘 Available=0；正常 Agent PID810558/Core PID810606 active；MemAvailable626831360 bytes，/run tmpfs 约42.9 MB可用，namespace 工具真实存在。最早 capacity 脚本末项 cgroup 根文件不存在导致exit1，后续独立准确挂载查询exit0确认 cgroup2；不把那次exit1冒成全检查成功。新 anchor `/run/xui-warp-2147/` 当时不存在。容量必须在启动前 fresh 重核，不能把这一观察当永久承诺。
+
+精确本题 manifest 保存 PM `.local/normal-warp/resource-manifest.json`，初始执行 owner 为 PM，无新运行实例。只允许 source 的全新私有 mount namespace，在该新 anchor 下为**当次 run**挂 fresh **256 MiB tmpfs**，额外至少 **128 MiB process 预算**，启动时 MemAvailable 必须覆盖这两者并另留 **128 MiB** 正常服务余量；一次仅一个本题远端 run。全部 payload/解压临时件/DB/log/inbox/PID/socket/SSH key/service bridge 均在这份新 tmpfs，不写普通盘、不复用旧 tmpfs/anchor/payload。压缩件+展开件的真实输入 size 必须先计算且能放下；不足即停该动作，不改正常服务腾空间。普通 root 目录、原件与宿主服务不作 cleanup。
+
+端口预定（启动前核未占用）：Worker SSH22647、direct32641、WARP32642、Core API32643；PM SSH22747、direct32741、WARP32742、Core API32743。本地 Controller Worker34147 / PM34247，loopback client Worker34647 / PM34747。manifest 记录实际 run/PID/namespace/挂载/进程与端口、准确输入字节/限制、唯一执行者和退出清单；PM→Worker / Worker→PM 真实交权后才能使用远端，Worker创建本身不转交。两边可独立读/开发 local，不能同时控制一个远端实例。
+
+运行复用现官方 Core/真实 xnode-agent/xnode/SQLite/SSH 和受限 service bridge，所有 canonical路径只在私有 mount namespace 绑定新文件，正常 host mount/PID/config/路由不改。先核 bridge 真实 executable/namespace/PID配对，前置失败立即停，不能让 finally 落宿主 systemctl。清理只已登记的**本次自身**进程/PID/namespace/端口；先停机取回并核必要原件可读/hash，再结束 keeper 卸载，保账户/失败原件及唯一索引。不得全局 pkill、host systemctl cleanup、旧恢复/删除或其它Role资料回收。
+
+两机正常 Agent/Core/PID-active-config、443/DNS、私钥ACME/counter-source和旧树/ref/原档继续保全；landing `154.36.144.141` 默认只读。旧 v4/v5 恢复权限已消耗。Docker 若确需用，所有写仅 `/volume2/docker/test/` 含 daemon/cache/image/temp/log；旧 daemon/image-input 保留，本合同当前不启用 Docker。新资源冲突/不足只 gate 该动作，沿原 blocked/decision 报事实/owner/解除条件，独立工作继续，不能降 import-only。
+
+## 随交材料、PM 独立输入与最小验收
+
+Worker 随交三个参数化入口 `tools/verification/warp.py`、`warp.browser.mjs`、`warp.example.json`，加其 assigned `.local/normal-warp/DELIVERY.md` 指向准确输入/命令/原始成功失败/运行前提/限制与原件。尽量直接复用 current 正常 build/Controller/migrations/浏览器/Node隔离的适用小单元，先读所用完整单元再改必要路径/预算；不运行旧 recovery/Relay/2119矩阵。材料在真实首次集成时 report checkpoint，不把 pass 文本代替证据。
+
+PM **创建前确定**独立场景 `pm-maple-2147`：新 run `pm-maple-2147-01`、全新 Controller DB/持久随机32-byte严格 Base64 key、独立新 browser profile；Node `pm-warp-maple-2147`，现有明确 GlobalClient/Binding 与独立非零 A/B/history，保另Node/其它Draft。两个来源为 **PM 首个亲自注册原件的 Import**，以及 **PM 本人正常浏览器 Generate 得到另一新账户**；不借 Worker 成功账户/JSON/log。tag `pm-maple-generated` / `pm-maple-imported`，初始 direct `pm-maple-direct`，两原入口分别明确 direct/WARP。Worker 用不同 `worker-pine-2147`/`worker-pine-*` 与上述326xx；其输入、账户、DB/key/profile 均自有。具体身份/端口/预期封存在各方运行前 input/expected，不从实际产物反造预期。
+
+最小关键路径与断言：
+
+1. 先以同次真实账户参数，经原完整 `CompileNode`/Compiler JSON（不补改 final JSON/noKernelTun），官方 pinned Core 实际新连接取得 `trace warp=on` 与明确 direct 对照；保 userspace 日志/同次源关联。后端API成功、Core config-test/启动都不冒隧道成功。Worker 交可运行入口及首commit，PM亲跑；网络失败保真实事实，不用 direct fallback。
+2. normal production `web/build-production.sh` 嵌入SPA、原 Controller/生产 migrations/SQLite，不seed成品WARP。实际浏览器分别点击 Generate、三字段 Import，成功仅准备，再明确 Add；账户下载确是同次原件。原 WG/Basic 控件维护 key/地址/peer/reserved/MTU/两个新字段；Cancel/失败/无效 token 保 local/旧保存值。
+3. 每来源原 Save，同 DB/key **新 Controller PID/new browser profile**打开原控件，实际 inputValue 回读（秘密只内存等值布尔），原完整十二字段 compile 响应与预封 source→typed→wire规则/完整预期比较，含 maps/identity/路由；未 Save compile仍是旧保存值。两个新字段 true/ForceIPv4v6 经原控件显式操作并实际回读；旧 zero 省略由最小公开行为证明。所有其它组/对象、原 Interface/Workers/身份/Binding/非零A-B-history 保全。
+4. 原入站 Basic 明确选新 outbound ID、原 Save、原网页 Push，取同次 Task/revision/真实 applied receipt或runtime confirmation。原 Client 身份的新连接走入口得到 WARP trace/IP，对照原 direct；本正常 VLESS 用户路径支持UDP，交一个实际UDP consumer（例如经真实客户端DNS请求）最小证明，不能只看类型。用户 B / Node A 沿现口径有真实增量；最小一次当前 B禁用及 Node A受限新连接拒绝，受限后重建仍施限，再明确恢复，不重跑旧矩阵。
+5. 一次真实 invalid token GET 保原本地/旧存值；一条通过原控件设置的错误 key/peer 或受控不可达 endpoint，原 Save/Push后新连接真实失败，确认没有绕direct；原控件纠正/Save/Push恢复WARP。握手失败可能仍applied，页面不能冒WARP ready，不强求无关Apply回滚。关键取消/迟到/No-op/原两guard及Save失败保输入用必要公开组件/API证明即可。
+6. Generate/Import/Download/Add/Cancel/Submit/控件读取/Compile 是持久纯阶段：已有DB全schema/表/行/BLOB核无业务写，Save只目标node_drafts document/version/time且+1；正常 polling写入明确单列，不整表忽略。网络阶段明确允许本次Task/revision/applied与真实Node计量/中心贡献变化，按实际expected核；保持原counter-source/旧历史。材料不以循环重试掩失败，也不追加固定全库测试工程。
+
+PM 独立读完整适用 spec、final diff、真实 provider-consumer、全部随交源/输入/断言后本人执行。材料缺约定能力则返原未accepted Worker补齐，不能先accept再长期代写证明。功能证据足够后 PM 同一 PR整理上述current/catalog、实际review/merge、原Issue/#5同步；Worker 完整delivered并自然final，PM写独立验收后close/自然终态/精确archive待办及资源交清。PM原assigned树/分支留Supervisor。整个能力目标及必要收口完成才向Supervisor delivered；scope-frozen/capability-integrated按原mailbox报告。
+
+## 通信、排除与完成边界
+
+正式工具 `/work/xui/tools/role-mailbox/role-mailbox`，PM=`PM16-2147`，Worker=`WORKER-PM16-2147`，parent链如上；首次实核身份/cwd/detached/HEAD/config/env/列表后report status，按 [WORKFLOW 回执报告](../../../core/CODEX_ROLE_WORKFLOW.md#回执与报告)、管理者/收口适用小节处理。普通等待保原依赖自然final，原事件接续，不轮询、不重建、不等用户说继续。准确原读/未读、source hash、资源单写者与下一动作写自己材料，普通checkpoint无gate继续。
+
+不做 Plus/license管理、轮换/周期/重试、ZeroTrust/MASQUE、多Core、中心账户CRUD/秘密库、宿主WARP daemon/全机路由、通用transport平台、完整WG高级字段、自动Save/Push/路由或远端注销、旧Relay/恢复/2119复验与业务删除。完整授权/资源/保全只沿原pm-task，不从本合同新增未来机制或借历史扩大写权。
