@@ -222,6 +222,22 @@ VM最终交回清单、单写者交回时点、当前NodeID/source/统计映射/
 
 材料保全补注：`current.pem` 只代表最新读取的公开PEM；首checkpoint叶与expiry恢复叶、A0叶另存 `first-owner-leaf.pem`、`expiry-recovered-leaf.pem`、`a0-installed-leaf.pem`，从本次F05保留的公开证书备份取回并按原raw SHA独立核对。最终叶另存 `leaf-final-4a75.pem`。私钥均留Node。最终owner实跑二进制 `agent-proof-runtime-4a75.test`（e160ddad…）和中断实跑/最终可运行 `agent-proof.test`（4bf2030a…）分列，不以覆盖文件冒充原执行；首checkpoint旧test二进制没有保留，固定source/raw与上述公开叶仍在，最终相同接缝已以4a75固定产物重跑并完整保全。该缺项不回写其他Issue的历史事实。
 
+### Worker 2026-10-20 真实外部链与资源交回材料
+
+新版授权输入已到；本轮按 PM 明确交权仅操作 `154.36.144.141` 和 `frt.cc.cd` 本次 DNS-01 TXT，未访问 `10.1.2.22`。原源码复用对照先行，本次产品最小改动提交 `caedd2d60a8ca91fa9e2ce9d5536ca19aa3c2c4d`：既有下载表附同 pin LICENSE.md/hash，两脚本不改。三个源 hash 实算匹配，证书包仅编译检查；新正常 CLI/Agent 由干净该提交构建，SHA256 分别 `2452bc2bde68f615e937982e4230134a421cf3b2dec99481cf75fb340223f885`、`7ee587b66b275c6ab41d09791adf0a3e0cb90317acc6d5216fe6e4cb5c9c012c`。未变 Controller/Web 与旧聚焦/owner/F05/恢复矩阵按版复用，未重跑。
+
+本轮实际 raw、驱动/输入/期望与限制统一在本人 `.local/certificate-autonomy-2127/frt-20261020/RESULT.json` 和 `RUN.md`，当前资源在 `resource-current.json`；旧失败/错误工具 raw 保留。新机通过原正常 HTTP Credential/Node 创建身份，再以正常 CLI init 和既有 InstallInitialCore/unit provider 作最小安装准备，不声称新增 Bootstrap 能力。原 x-ui PID618、其捆绑 Xray PID733/443 及配置 SHA256 `0fbcff85a6992f0c7a803abc18a267fe1262622db53de36a2685755954d30128` 前后保持；本题新 Agent/xray.service/API10085/TLS24445/marker18445 独立。
+
+真实 SPA 三项 Save、fresh browser、同 DB/key Controller 重开回读完成，Save 零 Task；真实 token/SSH key 仅从授权入口入内存/正常 codec/SSH stdin，未复制到输入文件、日志或公开返回。页面显式 Issue Task `9f80a07fe96d3d39e5727c1df7e2fcda` 经原认证 SSH/CLI/UDS/固定 acme.sh 得到 HTTP `succeeded`，Node 真实操作 `01:25:15.314305766Z`—`01:25:53.887749768Z`、ACME exit0、首次 F05 installed/unloaded。实际观察到 `_acme-challenge.frt.cc.cd` TXT，本轮末为空；原 A=154.36.144.141/proxied=true/TTL1 保持。
+
+已有 TLS 控件实际 Submit→Save Draft→Compile saved Draft→显式 Push，Task `67ac9a5823ae26ff2433d1d84962994a` 为 `succeeded/applied`，revision `2698502acd093ce27b87bc5144af8703`。新连接由固定官方 Xray 客户端（SHA256 `64d46afb80adea1bf97a0d467e83f4a9ac1ebd0995891e84bca3f1a1d1affb1d`，随附 MPL2.0）与 curl 经显式 SOCKS/空 --noproxy 转发到 Node loopback marker，无新增 VLESS wire 实现。首次叶 SHA256 `f3a7e7b1fa09bb2414a7928f4e15a9a7140b261ba28e4154dbfcea0bdaf330ee` 与安装一致；允许及未到期身份有 marker，B0 无 marker且不在运行用户集。CA 为明确 staging；按实际 issuer Baloney Bulgur YE2，从官方 staging 页面取 Yearning Yucca Root YE，仅此测试客户端显式信任；首次及续签完整链/hostname 验证成功，不声称公开生产信任。
+
+Controller 已先排空停止，正常 `xnode cert renew --json` 的 force:true 调用同一真实 renew：`01:31:06.651734768Z`—`01:31:18.506174774Z`、exit0、installed/loaded、受限重建 complete。真实 CA 作业 running/旧叶未提交时采到 tick 从 `01:31:03` 推进至 `01:31:13`，当前 confirmed decisions 已将 `frt-worker-expire` 判 expired；01:31:18 提交仍按当前 B0/expiry 拒绝。source SHA256 `5cddd3a00f6f703bcdeb3b5ed06ea5c47a28beee8a192ccc02912c78b40db24a` 不变，无新业务连接区间内全部 scope 方向 lifetime/cycle 相等（Node594/434、cycle1028），raw/boot 重基事实保留。续签叶变为 `0b65dbb70bcc68ad81a08cc9aec2979a16b5508e16d274b76e7dbbc1ed18627a`，更新后没有再 Push；实际允许身份 marker 成功，B0/expiry 均无 marker且从重建运行用户集排除，同监听 TLS 链仍可验证，负例不以网络失败单独推认证拒绝。
+
+Agent 在中心仍离线时正常重启，16个 policy/account/domain/私有状态文件 hash 保持；startup `daily/not_due` 单列，最近真实 manual renew/commit 仍可回读。中心同 DB/key 重新启动后，正常 Certificates GET/页面纯读显示真实 renew success、install、加载/施限历史与独立 skip，无写请求或 JS error；Agent 重启后新连接正负仍正确。force、公开 now 的既有 due/skip、24h timer 生命周期/共享真实 renew 与生产墙钟自然 due 分别陈述，本轮不伪称观察数周自然到期。期间当前限制来自实际运行回执，磁盘 config 用户列表不能替代动态 API 施限事实。
+
+交回时本地 Controller/SSH续签/官方客户端均已排空，Node 当前作业为空，正常 Agent/Core 与 Worker marker 保留，未留故障 trigger；业务 key/account 留 Node，F05 本次备份和一致 SQLite backup 保全。最终 Node/状态/配置/unit/端口/策略/映射/准确方向计数/raw/boot/证书/state/备份/进程与各观察时间以 resource-current.json 为准，区间外实际新连接产生的 delta 单列，不把早先1028冒充最终读数。新机和 DNS 执行权只以本次 RESULT.json 与原消息箱明确交回时点为准，旧1894仅历史；PM随后用其独立 profile/状态分时亲验，不复制本 Worker PASS。完整 Worker 结果供 PM 固定 head 独立验收，不代表 PR 已合并或 PM 已验收。
+
 ### PM 独立亲验与剩余边界
 
 原 v1.1 公开产品行为、Issue/分支/PR和唯一 Worker 保持，当前 v1.2 仅补本次授权和复用约束。PM 以派前封存的 Pine 输入、新 DB/key 完成正常 Certificates 三项 Save、同 DB/key 新 Controller/浏览器纯读回读及首次未消费文件安装；原 TLS 编辑器 Save/Compile/显式 Push 实际应用 revision `00b8a8ad77ade6be8675d5e114dea2c0`。局部 40 顶层/61 含子测试事件与 Web production build 按未变产品字节复用，不重跑旧矩阵。材料分别在 assigned `.local/certificate-autonomy-2127/pm-independent/`、`pm-fixed-focused-tests.jsonl` 和 `pm-binary-manifest.json`。
