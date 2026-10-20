@@ -53,7 +53,7 @@ UI 的开发预览/测试可以使用隔离 fixture，但 production 必须消�
 
 ### Wave 5 — 恢复与运维界面
 
-- PM14：正常 Controller 备份恢复由[#2133](../pm/PM14/workers/controller-recovery.md)已接通并经PM独立亲验；Node backup/restore 与 DD/重装仍后继。
+- PM14：正常Controller备份恢复由[#2133](../pm/PM14/workers/controller-recovery.md)已接通并经PM独立亲验；正常Node完整自治恢复由当前[#2139唯一任务](../pm/PM14/workers/node-recovery.md)接续，含原生命周期、当前限制和原账本衔接；实际交付以该任务的PM亲验/合并及资源收口为准。DD/重装仍后继。
 - PM16 里程碑 C：Deployment、Statistics、Certificate、System、DD UI。
 
 ### Program Integration

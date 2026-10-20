@@ -909,7 +909,7 @@
   - C25-F01
 - pm: PM14
   title: DD/Reinstall & Backup/Restore
-  outcome: 实现 Controller/Node 备份恢复、DD 状态机、重连、重新 Bootstrap 和状态恢复。
+  outcome: "Controller完整备份恢复与正常Node完整自治包/同逻辑Node恢复；Node当前限制先施加、真实累计与原B账本以持久恢复依据衔接，原Task回读及缺失区间分列。Node结果由PM14统一集成各永久owner的直接provider，合同/实际交付只取docs/pm/PM14/workers/node-recovery.md；DD/重连/重新Bootstrap仍为独立后继目标。"
   wave: Wave 5
   function_count: 16
   function_points: 93
@@ -943,9 +943,14 @@
   - PM17 draft import/export
   - PM09 telemetry/probe
   - PM12 certificate restore where applicable
+  - PM01 actual Agent/state lifecycle and prepared trusted target
+  - PM08 original complete source and constrained runtime rebuild
+  - PM10 original contribution ledger and current A/B eligibility
   references:
   - bin456789/reinstall
   - XTLS/Xray-install
+  - MHSanaei/3x-ui (applicable SQLite/staging fragments already adapted in XUI)
+  - 1Panel-dev/1Panel (time-point recovery behavior; no whole-host framework)
   reference_policy: targeted_only
   first_three_functions:
   - C27-F01

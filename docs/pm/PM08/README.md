@@ -124,6 +124,8 @@
 
 [证书 #2127](../PM12/workers/node-certificate-autonomy.md)的已生成候选提交也进入同一 owner。未被运行 Core 消费的首次文件安装保持 unloaded；活跃文件先 Stop/零 PID，再 F05 安装与当前 source/限制下的 RestoreConfirmedConfig 重建。本次安装失败先按 F05 的本次材料恢复文件/原 mode，再走原有界当前限制恢复；恢复成功仍保原失败，恢复失败保持 blocked。原 Restore/Apply、F05/F07 和旧证书 restart leaf 产品合同不变，没有新 Core 锁、策略回退或计数清零；完整外部证明取该任务。
 
+[Node完整恢复 #2139](../PM14/workers/node-recovery.md)由进程外CLI在旧holder真实退出后换入完整状态。当前A/周期与中央资格先写候选并经F01预过滤，才允许新RunAgent沿本页原Restore/Install/F05真实重建；新PID/boot/当次施限与安装事实分列。旧Previous/confirmable/online窗口不恢复，不把Node恢复补认为旧Push成功，原有界恢复/blocked语义保持。
+
 binary/唯一 config 来自 `busctl --system --json=short` 读取已加载 `xray.service` 的 typed ExecStart；不拆显示文本或猜默认路径。只接受固定 env-clearing binding 或经过真实 executable/argv/confdir `/proc` 核验的运行中直接绑定；停止的直接 binding 缺 confdir 证据、多个 ExecStart、多配置或未知来源拒绝。canonical 配置、Node identity/state、binary/config/service、systemctl/busctl 与显式 API 由外部预备，绑定按每次请求读取。checker 同样排除两种 confdir 环境；时间使用本次 time.Now。
 
 公共 `data` 为 `apply`（原 bundle.ApplyResult）、`enforcement`（完整候选 quota.ApplyReport）、可省略 `recovery`（RevisionID/CoreType/CoreVersion/Core/Enforcement/FailurePhase/Restored 安全投影）和 `failure_phase`。保留原字段大小写、真实阶段、Actions/Recorded/Complete；不编码 Plan、原 Bundle、完整配置、认证或策略。有效 data 与安全 error 可并存，失败固定 `node.deploy_apply_failed` / `Bundle apply failed` / `CMD_DEPLOY_APPLY`，CLI 输出原始单帧 NDJSON 后非零退出。仅全部应用/限制/策略/来源/运行记录成功才 ok=true。
