@@ -105,13 +105,13 @@
 
 ## 当前领域合同（2026-09-12）
 
-- 备份/重装恢复覆盖中心保存配置、全局Client/关联及额度账本、节点本地累计与执行状态、证书；由对应owner提供内容，PM14编排而不复制业务规则。
-- 恢复节点唯一运行配置并重新施加已知A/B限制，恢复后补齐尚未入账贡献且不得重复累计或清零历史。逐阶段结果经Task返回真实可用性。
-- 破坏性动作由用户明确触发；复用PM07/08单配置结果、PM10账本及PM12证书合同，不恢复旧A/B Slot管理。
+- Controller 正常 System 导出完整 SQLite 状态包及安全配置/版本/依赖说明；目标原 SecretCodec key、listen/path/TLS 外部输入不被源配置替换。包含密文等敏感状态，导入前实际 integrity/schema/全部 SSH/CF 解密预检，preview 无 Task/live 写，明确确认再验并接受原 Task。
+- DB-owning root 实际排空旧 HTTP/SSE、Task/Dispatcher、C22、B、proxy/probe 和 SSH，再关 DB/保原件/安装/重开/全依赖重建；同一恢复 Task ID/created_at 可回读，旧 Task 不重放。整轮纯 F11 补账后原周期检查及 F12，partial/unknown 与 DB 已安装分开。用户 R1-A 以备份中心身份/Binding/启停/配额/周期为权威，接受后续中心编辑和 manual B reset 丢失。
+- Controller 恢复保持 Node 现运行配置/累计/counter-source/A/到期/ACME，不隐式 Push、清零或重装。Node backup/restore、DD/重连/Bootstrap 的原目标仍由相应 owner 后继，复用 PM07/08 单配置、PM10 账本及 PM12 证书规则；不恢复旧 A/B Slot 管理。
 
 ## 当前状态
 
-当前能力目标是 [#2133 正常 Controller 完整备份恢复](workers/controller-recovery.md)，领域 tracking [#1081](https://github.com/wcyws/xui/issues/1081)，由唯一 integrating `PM14-2133` 负责。正常 System 导出完整状态包、同原 key/目标配置明确导入、root 排空旧 holder/换库/重建、原 Task 回读和首轮纯补账后资格同步共同构成一个结果；仍待实现与独立亲验，不把旧 SQLite Artifact 计作完整交付。DD、Node backup/restore 和 Relay 保留原 owner/后继范围。
+当前能力目标是 [#2133 正常 Controller 完整备份恢复](workers/controller-recovery.md)，领域 tracking [#1081](https://github.com/wcyws/xui/issues/1081)，由唯一 integrating `PM14-2133` 负责。正常 System 导出完整状态包、同原 key/目标配置明确导入、root 排空旧 holder/换库/重建、原 Task 回读和首轮纯补账后资格同步共同构成一个结果；实现与参数材料已集成，当前待 PM 使用派前独立输入亲验并完成唯一产品 PR/Worker/资源收口；最新反证与接续只在原 #2133/正式消息链，不把旧 SQLite Artifact 或 Worker delivered 计作产品已验收。DD、Node backup/restore 和 Relay 保留原 owner/后继范围。
 
 用户 R1-A 已决：备份中的中心策略与周期恢复为新权威，先补账后下发；备份后中心编辑和手动清零记录无法保留，Node 现配置/累计不回滚。理解后直接复用适用源码、最小适配并保来源许可是本题实现优先级；3x-ui 仅为本题直接起点，不能作为全项目主要参考。完整行为、精确路径、资源保全和最小证明以唯一任务为准。
 

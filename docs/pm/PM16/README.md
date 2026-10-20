@@ -131,6 +131,12 @@ Integrating `PM16-2063` 直属 `SUPERVISOR`，唯一 [任务 #2063](https://gith
 NodeQuotaEditor明确开关、首UTC时刻及正整数秒间隔，没有默认开启/时间。计划未编辑时PATCH省略而保原计划，null明确关闭，失败保实际输入和原错误；quota/mode-only不重新起算。同一A行仅当前/最近计划，恢复相同内容保进度，不同计划需未来首边界。PolicyResults分中心保存与本次同步，NodeDetails独立历史周期区分Node已收到、cycle提交和当次施限/observed/received/read时间；关闭保历史但不称仍安排。实现及正常UI、真实VM离线施限、同DB-key正常binary新browser亲验见 [PM10 #2048](../PM10/workers/node-a-auto-cycle.md#pm-独立验收与产品收口)，Client B fixed 见下方 #2050 策略/周期入口，完整 calendar 仍后继。
 
 
+## System Controller 备份恢复 #2133
+
+System在Node区之前提供独立ControllerRecoveryPanel；Node为空、选择切换或列表失败不阻断Controller区。正常REST bodyless POST下载原Blob，选择原文件做纯preview，核对时间/来源/目标配置/外部key-TLS依赖及R1-A影响后明确确认，再重新验同一文件接受原202九字段Task/null Node。包含敏感密文；原key与目标路径/listen/TLS仍为外部输入。
+
+页面如实说明备份中心身份/Binding/策略/周期覆盖后来编辑与manual B reset，可能重新放行；Node现配置/累计/source/A/ACME保留。切换短时断连、partial/unknown分开，手动回读同原Task或原Tasks链接，202不代表完成。局部busy、Cancel/换File/source/unmount隔离迟到结果与旧receipt，unknown不自动重发，关闭不取消后台。三必需ApiClient方法在mock/unavailable都真实委托unavailable。永久Web owner不变；完整行为、参数材料、独立亲验和收口取[PM14唯一任务](../PM14/workers/controller-recovery.md)，Linux/Docker准备取[部署说明](../PM00/CONTROLLER_DEPLOYMENT.md#正常页面备份与恢复)。
+
 ## Controller Docker 生产部署 #2032
 
 Integrating PM00-2032 已交可运行 `linux/amd64` Controller Docker 镜像，永久 PM16 Web producer/SPA ownership 保持。固定 Node22/Go1.25 实际两次执行原 `web/build-production.sh`，fresh SPA内嵌到新binary、最终镜像仅Controller和CA；原脚本无需修改。PM独立正常LAN UI/API、容器原SSH外部Node/System/fixedapt、同DB-key新container/browser回读与继续控制、旧Task不重放及key/TLS失败/恢复通过。实际版本、保存加载/运行输入和Linux直接运行见[部署说明](../PM00/CONTROLLER_DEPLOYMENT.md)，独立证明与LAN/publish/public/TLS信任边界见[唯一任务](../PM00/workers/controller-docker-deployment.md)。

@@ -1,5 +1,11 @@
 # PM10 — Traffic, Quota & Node Autonomy
 
+## Controller 恢复的首次补账与策略权威 #2133
+
+[PM14完整Controller恢复](../PM14/workers/controller-recovery.md)在新DB全依赖重建后，`Controller.ReconcileControllerRecovery`对全部真实Node纯读取并直接调用原ContributionRepository；所有Node尝试结束才调用原CheckClientCycles，再对恢复中心真实Client执行原F12，随后才正常B/polling/准入。普通coordinator逐Node提交后F12不作为该首轮纯补账入口；原方向max水位/正delta、usage/watermark/history同tx及duplicate0、周期算法不改。
+
+R1-A已决：备份中心身份/Binding/enabled/额度/周期成为新权威，接受备份后中心编辑和manual B reset丢失，先补账后重发可能重新允许后来禁用的用户。Node现配置/累计/source/A/到期/ACME不回滚，不隐式Push/清零/重装。离线补账和F12的safe逐目标事实如实partial/unknown；DB已安装不冒全体执行。实现/独立亲验与收口只在原任务，不扩大为Node restore/DD。
+
 ## 当前中央 Client B 入账历史 #2071
 
 [#2071](https://github.com/wcyws/xui/issues/2071) 已接通并由 integrating PM10 本人独立亲验：原 F11 同事务记录真实正新增，PM10 同库范围 provider → PM09 C28-F03 安全投影 → bodyless/no-store GET → 正常 Statistics 独立 B 面板。显式接收时间范围内发现原 Client ID，选择单 Client 看跨 Node 精确双方向字节、来源和原时间；真实续页、显式重读及同 DB/key 新 Controller/browser 回看保持。完整合同、固定 Reference、参数化材料与 [PM 独立验收](workers/client-b-history.md#pm独立验收与产品收口) 是唯一证据入口。

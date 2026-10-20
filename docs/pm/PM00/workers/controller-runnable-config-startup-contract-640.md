@@ -93,26 +93,13 @@ The current Docker consumer [#2032](controller-docker-deployment.md) delivers th
 1. `cmd/xpanel-controller` creates a `signal.NotifyContext` for `SIGINT`/`SIGTERM` and calls `LoadControllerConfig`.
 2. Before mutable side effects, resolve/validate the SecretCodec key, load the HTTPS key pair when enabled, and construct
    the embedded SPA provider. Any hard input failure exits non-zero.
-3. Call `OpenControllerDB(ctx, cfg)`, retain caller ownership, and `defer db.Close()`.
-4. Call `RunControllerMigrations(ctx, db)` and stop on failure. The current runner composes through
-   traffic migration `2012/create_client_contribution_ledger`; the `2008/create_node_drafts` evidence remains historical.
-5. Construct the selected real HTTP/HTTPS server(s), then call `BuildController` once with the migrated DB, real
-   `SecretCodec`, concrete embedded SPA handler, real server coordinator, the persisted Node/Snapshot `DashboardSummaryReader`, and
-   optional `NodePollingScheduler`. The formal command passes nil to this optional BuildController input, then binds
-   `NewProductionNodePollingScheduler(controller, db)` to the returned Controller before startup. The constructor uses
-   BuildController's same Node repository and SSH manager plus the same migrated caller-owned DB for existing F11.
-6. `StartController(ctx, controller)` calls `BuildRouter(controller.Services)` exactly once. If a polling scheduler exists,
-   call it once with the same child context. Its absence or synchronous initialization error is logged as
-   unavailable/not-ready and does not block listeners. Then call the blocking `HTTPServer.Start` once.
-7. A listener/start/runtime failure is hard: cancel the shared child context, stop sibling transports/polling, wait for
-   their bounded exit, and return the original cause. Parent signal cancellation is normal shutdown.
-8. Context cancellation drives each concrete server's existing five-second graceful bound and final Serve wait. The
-   shared child context is cancelled before StartController closes BuildController's owned SSH manager. After
-   `StartController` returns, the command closes its caller-owned DB and exits; Controller does not close DB, codec, SPA,
-   reader, scheduler, certificate, or other caller-owned resources.
-
-No separate stateful `ShutdownController`, mutex, retry loop, process manager, or readiness framework is required. The
-blocking `StartController` plus caller-owned signal cancellation is the minimal C00-F05/C00-F06 behavior.
+3. Call `OpenControllerDB(ctx, cfg)` and `RunControllerMigrations(ctx, db)` through the original composition. The command owns the current DB pointer and closes it on exit. The registered migration identities remain authoritative; Controller package preflight supports the current exact schema/identities, without rewriting historical migrations.
+4. For each service generation, construct real HTTP/HTTPS server(s), the same-DB `RecoveryService` and `BuildController` with real codec, embedded SPA and persisted summary reader. Bind the original `NewProductionNodePollingScheduler(controller, db)` from that generation's Node repository/shared SSH/DB. Construction only injects dependencies.
+5. `StartController` classifies old unfinished Tasks without replay, builds the router once per generation, and starts the existing Dispatcher/B/proxy/polling and blocking server. Optional polling absence/synchronous failure remains nonblocking and diagnostic; nil startup return is not completion.
+6. A fresh explicit Controller import is revalidated before its original queued Task/202. Only after that HTTP response settles does `runController` receive the in-memory request and cancel/join the old generation. It waits for HTTP/SSE handlers, Dispatcher terminal writes, actual C22 `Wait()`, B loop, proxy/probe children and SSH close before the caller closes DB; original close/start causes remain errors.
+7. Recovery preserves a consistent original snapshot and carries only the current same-ID/created_at restore receipt into staging. The root directly calls `storecore.RestoreControllerDB(livePath,candidatePath,retainedDir)` to retain old main/WAL/SHM and install; root separately opens/migrates and rebuilds every dependency. On install/reopen failure it retains failed files and makes one original-snapshot recovery/open attempt, or reports unavailable with retained cause. No persistent payload authorizes another restore.
+8. Before normal admission, `Controller.ReconcileControllerRecovery` reads real Node snapshots into the original pure contribution repository for the whole round, then calls the original cycle check and eligibility synchronizer. Offline/partial is separate from installed DB. Start then runs the new generation; actual listener/start failure corrects the same Task to failed/unknown and retains a local unavailable result/cause. Target config/TLS/key remain external; the backup's center policy/cycle authority follows the decided R1-A contract.
+9. Normal parent signal cancellation still stops transports and all owned holders, then command closes DB and exits. The existing five-second concrete server grace does not mean an outstanding DB user may be bypassed. No separate stateful ShutdownController, replacement queue, automatic retry, process manager or general readiness framework is introduced. Full recovery behavior and acceptance belong to [the PM14 capability](../../PM14/workers/controller-recovery.md).
 
 ## Error and log contract
 
