@@ -178,6 +178,8 @@ PM已完整核所选`prepare_node` ForceCommand/exec单元、现full guard/colle
 
 Worker完整读以上实际使用单元后交最小连续commit和必要本地真实exec/二进制stdin-stdout/stderr/非零退出/同PID-start-ns-cgroup及信号行为；实际完整guard在host/未知live/关联不合时必须在exec前拒绝。明确正向private guard/SSH/SFTP及完整192MiB fit仍未知，不用stub假通过。新aux仅ssh-command内容变动应准确列size/hash；其它13份、guard/adapter/全部业务调用和原件不动。PM审最终源后，以本人原不同账户两来源在全新PM out生成准确新aux/immutable manifest，每场fresh门槛满足直接用唯一剩余PM02原场景亲验；无新资源、依赖、审批或Worker远端权。
 
+指令17已由原Worker连续`4802757d4a5e9fd0bd92aa0cb785dc9797f06c82`交回并集成`1e65d0f9`；完整diff仅两个材料2增6删，整个其它模块AST与原guard完整单元不变。PM在独立新out亲跑6组实际本地检查：262152bytes二进制stdin/stdout、1034bytes二进制stderr逐字节相等/native exit37、同PID-start-ns-cgroup及pidfd TERM/reap，4种实际完整guard拒绝前不执行marker。固定synthetic ssh-command为694bytes/SHA `d8f1525efc4680cdfff07a3391151663af5facb6bdeda8dd77f9e6cb0458dbc9`，不是PM实际root/key的aux。准确原件取PM`.local/normal-warp/pm-guarded-native-local-01/`；正向private native handoff/真实SSH-SFTP/完整192MiB fit仍未证，仍按上一段本人新prepare/实际aux/immutable manifest/fresh后使用唯一剩余PM02。
+
 ## 随交材料、PM 独立输入与最小验收
 
 Worker 随交三个参数化入口 `tools/verification/warp.py`、`warp.browser.mjs`、`warp.example.json`，加其 assigned `.local/normal-warp/DELIVERY.md` 指向准确输入/命令/原始成功失败/运行前提/限制与原件。尽量直接复用 current 正常 build/Controller/migrations/浏览器/Node隔离的适用小单元，先读所用完整单元再改必要路径/预算；不运行旧 recovery/Relay/2119矩阵。材料在真实首次集成时 report checkpoint，不把 pass 文本代替证据。
