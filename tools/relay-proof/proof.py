@@ -903,7 +903,12 @@ PY"""%self.remote
         assert restricted['runtime_confirmation']['error'] is None and confirmation['confirmed']
         assert confirmation['limits']['node_quota_bytes']==0
         effective=json.loads(self.command_node('landing','cat '+self.remote+'/var/active.json','first-install-A0-file'))
-        assert [i['tag'] for i in effective['inbounds']]==['xui-api']
+        # Original PrepareEffectiveConfig retains business inbound objects
+        # with no permitted users; F05 removes their live handlers for A0.
+        business=next(i for i in effective['inbounds'] if i['tag']==self.link['landing_inbound_id'])
+        assert business['settings']['clients']==[]
+        handlers=json.loads(self.command_node('landing',self.remote+'/bin/xray api lsi --server=127.0.0.1:'+str(self.f['landing']['api_port'])+' --isOnlyTags=true','first-install-A0-handlers'))
+        assert [i['tag'] for i in handlers['inbounds']]==['xui-api']
         self.start_client();self.traffic('first-install-A0-denied',allowed=False);self.stop_client()
         self.http('PATCH','/api/v1/nodes/'+self.landing_id+'/traffic-policy','landing-A-allow',value={'quota_bytes':self.f['a_quota_bytes'],'node_usage_mode':self.f['landing']['mode']})
         self.start_client();self.traffic('two-end-landing-marker')
