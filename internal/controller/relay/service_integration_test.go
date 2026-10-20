@@ -197,6 +197,7 @@ func TestRelaySavedProvenanceStrictPolicyAndExactMaintenance(t *testing.T) {
 		if len(root) != 9 {
 			t.Fatalf("Relay full policy fields = %d", len(root))
 		}
+		checkRelayWireRejections(t, frozen.Draft.NodeID, wire)
 		for _, broken := range [][]byte{[]byte(strings.Replace(string(wire), `"service_identities":`, `"unknown_service":`, 1)), []byte(strings.Replace(string(wire), `"relay_outbounds":`, `"relay_outbounds":null,"duplicate":`, 1))} {
 			var v trafficpolicy.TrafficPolicyDocument
 			if json.Unmarshal(broken, &v) == nil {
@@ -332,5 +333,82 @@ func TestRelaySavedProvenanceStrictPolicyAndExactMaintenance(t *testing.T) {
 	}
 	if _, err := f.preview.CompilePreview(ctx, "source"); err != nil {
 		t.Fatal(err)
+	}
+}
+
+// Start with actual same-DB compiler output, then exercise the public decoder
+// used by Bundle installation. A malformed service extension must never become
+// an ordinary four/seven-field policy or acquire ordinary B membership.
+func checkRelayWireRejections(t *testing.T, role string, wire []byte) {
+	t.Helper()
+	var valid trafficpolicy.TrafficPolicyDocument
+	if err := json.Unmarshal(wire, &valid); err != nil {
+		t.Fatal(err)
+	}
+	if err := valid.ValidateFull(); err != nil {
+		t.Fatal(err)
+	}
+	cases := map[string]func(map[string]any){
+		"missing-service-map":  func(v map[string]any) { delete(v, "service_identities") },
+		"missing-outbound-map": func(v map[string]any) { delete(v, "relay_outbounds") },
+		"null-services":        func(v map[string]any) { v["service_identities"] = nil },
+		"null-outbounds":       func(v map[string]any) { v["relay_outbounds"] = nil },
+		"missing-full-quota":   func(v map[string]any) { delete(v, "node_quota_bytes") },
+		"unknown-field":        func(v map[string]any) { v["service_identity"] = []any{} },
+	}
+	field := "relay_outbounds"
+	if role == "landing" {
+		field = "service_identities"
+		cases["unpaired-membership"] = func(v map[string]any) {
+			v["inbound_memberships"].([]any)[0].(map[string]any)["service_ids"] = []any{"unknown"}
+		}
+		cases["missing-membership"] = func(v map[string]any) {
+			delete(v["inbound_memberships"].([]any)[0].(map[string]any), "service_ids")
+		}
+	} else {
+		cases["ordinary-client-collision"] = func(v map[string]any) {
+			v[field].([]any)[0].(map[string]any)["service_id"] = "ordinary-client"
+		}
+		cases["unknown-outbound"] = func(v map[string]any) {
+			v[field].([]any)[0].(map[string]any)["outbound_id"] = "unknown"
+		}
+	}
+	cases["unknown-member-field"] = func(v map[string]any) {
+		v[field].([]any)[0].(map[string]any)["credential"] = "not-a-wire-field"
+	}
+	cases["null-version"] = func(v map[string]any) {
+		v[field].([]any)[0].(map[string]any)["version"] = nil
+	}
+	cases["duplicate-association"] = func(v map[string]any) {
+		items := v[field].([]any)
+		v[field] = append(items, items[0])
+	}
+	for name, mutate := range cases {
+		t.Run(role+"/"+name, func(t *testing.T) {
+			var value map[string]any
+			if err := json.Unmarshal(wire, &value); err != nil {
+				t.Fatal(err)
+			}
+			mutate(value)
+			broken, err := json.Marshal(value)
+			if err != nil {
+				t.Fatal(err)
+			}
+			var decoded trafficpolicy.TrafficPolicyDocument
+			if err := json.Unmarshal(broken, &decoded); err == nil {
+				t.Fatal("invalid Relay policy accepted by public decoder")
+			}
+		})
+	}
+	for name, broken := range map[string]string{
+		"duplicate-map":     strings.Replace(string(wire), `"service_identities":`, `"service_identities":[],"service_identities":`, 1),
+		"duplicate-version": strings.Replace(string(wire), `"version":`, `"version":1,"version":`, 1),
+	} {
+		t.Run(role+"/"+name, func(t *testing.T) {
+			var decoded trafficpolicy.TrafficPolicyDocument
+			if err := json.Unmarshal([]byte(broken), &decoded); err == nil {
+				t.Fatal("duplicate Relay wire key accepted")
+			}
+		})
 	}
 }
