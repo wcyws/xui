@@ -1157,3 +1157,28 @@ export interface ControllerRestorePreview {
   verified_encrypted_rows: number;
 }
 export interface ControllerBackup { blob: Blob; filename: string }
+
+export interface NodeBackup { blob: Blob; filename: string }
+export interface NodeRestorePreview {
+  target_node_id: string;
+  package_sha256: string;
+  compatible: true;
+  members_verified: number;
+  missing_interval_disclosure: string;
+  manifest: {
+    format: 'xui-node-v1'; node_id: string; created_at: string; cut_at: string; core_stopped_at: string;
+    architecture: string; core_version: string; agent_version: string; cli_version: string; revision_id: string;
+    contains_sensitive_data: true;
+    entries: Array<{ name: string; path: string; purpose: string; mode: number; size: number; sha256: string }>;
+    members: Array<{ client_id: string; inbound_id: string; protocol: string; stat_identity: string; authentication_sha256: string }>;
+    layout: Record<string, unknown>;
+  };
+}
+export interface NodeRestoreReceipt {
+  restore_id: string; node_id: string; package_sha256: string; outcome: string; phase: string;
+  database_installed: boolean; alignment_installed: boolean; agent_stopped: boolean;
+  handlers_drained: boolean; owner_drained: boolean; database_closed: boolean;
+  agent_pid_before: number; agent_pid_after: number; revision_id: string; core_boot_id: string;
+  enforcement_complete: boolean; current_preserved: boolean; gap_after: string; original_directory: string;
+  error_code?: string;
+}

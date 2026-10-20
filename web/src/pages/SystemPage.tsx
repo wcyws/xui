@@ -17,10 +17,12 @@ import { NetworkTuningPanel, type NetworkTuningControl } from '../features/syste
 import type { NetworkTuningPreset, CleanupSelection, CleanupPlan } from '../api/types';
 import { ProviderCleanupPanel, type ProviderCleanupControl } from '../features/system/ProviderCleanupPanel';
 import { ControllerRecoveryPanel } from '../features/system/ControllerRecoveryPanel';
+import { NodeRecoveryPanel } from '../features/system/NodeRecoveryPanel';
 import type { ReactNode } from 'react';
 
 export interface SystemPageViewProps {
   controllerRecovery?: ReactNode;
+  nodeRecovery?: ReactNode;
   nodes: AsyncState<NodeSummary[]>;
   kernels: AsyncState<KernelPackage[] | null>;
   selectedNodeId: string;
@@ -38,6 +40,7 @@ export interface SystemPageViewProps {
 
 export function SystemPageView({
   controllerRecovery,
+  nodeRecovery,
   nodes,
   kernels,
   selectedNodeId,
@@ -97,6 +100,8 @@ export function SystemPageView({
           </select>
         </section>
       ) : null}
+
+      {selectedNode && !nodes.loading && !nodes.error ? nodeRecovery : null}
 
       {selectedNode && !nodes.loading && !nodes.error && apt ? (
         <section className="panel">
@@ -415,6 +420,7 @@ export function SystemPage() {
   return (
     <SystemPageView
       controllerRecovery={<ControllerRecoveryPanel />}
+      nodeRecovery={selectedNode ? <NodeRecoveryPanel key={JSON.stringify([selectedNode.id, selectedNode.host, selectedNode.sshPort, selectedNode.credentialId, selectedNode.updatedAt])} node={selectedNode} /> : null}
       nodes={nodes}
       kernels={kernels}
       selectedNodeId={selectedNodeId}

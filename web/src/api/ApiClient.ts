@@ -12,6 +12,7 @@ import type { TemplateInput, TemplateView, TemplateDeleteReport, TemplateInstant
 import type { CloneNodeInput, CloneNodeResult } from './types';
 import type { StaticExportRequest, StaticExportResult, AllClientsExportRequest, AllClientsExportResult } from './types';
 import type { ControllerBackup, ControllerRestorePreview } from './types';
+import type { NodeBackup, NodeRestorePreview, NodeRestoreReceipt } from './types';
 /**
  * The swappable data-access boundary for XUI web.
  *
@@ -68,6 +69,10 @@ export interface ApiClient {
   backupController(signal?: AbortSignal): Promise<Result<ControllerBackup>>;
   previewControllerRestore(file: File, signal?: AbortSignal): Promise<Result<ControllerRestorePreview>>;
   restoreController(file: File): Promise<Result<TaskRecord>>;
+  backupNode(nodeId: string, signal?: AbortSignal): Promise<Result<NodeBackup>>;
+  previewNodeRestore(nodeId: string, file: File, signal?: AbortSignal): Promise<Result<NodeRestorePreview>>;
+  restoreNode(nodeId: string, file: File): Promise<Result<TaskRecord>>;
+  readNodeRestoreState(nodeId: string, taskId: string): Promise<Result<NodeRestoreReceipt>>;
   listCloudflareProviders(): Promise<Result<CloudflareProvider[]>>;
   createCloudflareProvider(input: CreateCloudflareProvider): Promise<Result<CloudflareProvider>>;
   listCertificateHostnames(nodeId?: string, providerId?: string): Promise<Result<CertificateHostname[]>>;

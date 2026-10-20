@@ -12,6 +12,7 @@ import type { TemplateInput, TemplateView, TemplateDeleteReport, TemplateInstant
 import type { CloneNodeInput, CloneNodeResult } from './types';
 import type { StaticExportRequest, StaticExportResult, AllClientsExportRequest, AllClientsExportResult } from './types';
 import type { ControllerBackup, ControllerRestorePreview, ControllerEffectiveConfig } from './types';
+import type { NodeBackup, NodeRestorePreview, NodeRestoreReceipt } from './types';
 /**
  * Production same-origin REST client.
  *
@@ -498,7 +499,29 @@ function isControllerRestorePreview(value: unknown): value is ControllerRestoreP
     typeof value.verified_encrypted_rows === 'number' && Number.isSafeInteger(value.verified_encrypted_rows) && value.verified_encrypted_rows >= 0;
 }
 
-async function controllerUpload<T>(path: string, file: File, accepts: (v: unknown) => v is T, status: number, signal?: AbortSignal): Promise<Result<T>> {
+function isNodeRestorePreview(value: unknown): value is NodeRestorePreview {
+  if (!isObject(value) || !isObject(value.manifest)) return false;
+  const m = value.manifest;
+  const hash = (v: unknown) => typeof v === 'string' && /^[a-f0-9]{64}$/.test(v);
+  return value.compatible === true && isNonEmptyString(value.target_node_id) && hash(value.package_sha256) &&
+    Number.isSafeInteger(value.members_verified) && Number(value.members_verified) >= 0 && isNonEmptyString(value.missing_interval_disclosure) &&
+    m.format === 'xui-node-v1' && m.node_id === value.target_node_id && m.contains_sensitive_data === true &&
+    isTimestamp(m.created_at) && isTimestamp(m.cut_at) && isTimestamp(m.core_stopped_at) &&
+    ['architecture', 'core_version', 'agent_version', 'cli_version', 'revision_id'].every(k => isNonEmptyString(m[k])) &&
+    isObject(m.layout) && Array.isArray(m.entries) && m.entries.every(e => isObject(e) &&
+      ['name', 'path', 'purpose'].every(k => isNonEmptyString(e[k])) && Number.isSafeInteger(e.mode) && Number.isSafeInteger(e.size) && Number(e.size) >= 0 && hash(e.sha256)) &&
+    Array.isArray(m.members) && m.members.every(c => isObject(c) &&
+      ['client_id', 'inbound_id', 'protocol', 'stat_identity'].every(k => isNonEmptyString(c[k])) && hash(c.authentication_sha256));
+}
+function isNodeRestoreReceipt(value: unknown): value is NodeRestoreReceipt {
+  return isObject(value) && ['restore_id', 'node_id', 'package_sha256', 'outcome', 'phase', 'original_directory'].every(k => isNonEmptyString(value[k])) &&
+    ['revision_id', 'core_boot_id'].every(k => typeof value[k] === 'string') && isTimestamp(value.gap_after) &&
+    ['database_installed', 'alignment_installed', 'agent_stopped', 'handlers_drained', 'owner_drained', 'database_closed', 'enforcement_complete', 'current_preserved'].every(k => typeof value[k] === 'boolean') &&
+    Number.isSafeInteger(value.agent_pid_before) && Number.isSafeInteger(value.agent_pid_after) &&
+    (value.error_code === undefined || typeof value.error_code === 'string');
+}
+
+async function controllerUpload<T>(path: string, file: File, accepts: (v: unknown) => v is T, status: number, signal?: AbortSignal, previousInstanceStopped = false): Promise<Result<T>> {
   // Adapted from MHSanaei/3x-ui, GPL-3.0, commit
   // 2730e4d071ae7d05225d44930463fccfa89b630e,
   // frontend/src/pages/index/BackupModal.tsx importDb: original File -> FormData.
@@ -506,19 +529,47 @@ async function controllerUpload<T>(path: string, file: File, accepts: (v: unknow
   // it does not import 3x-ui's keepHostSettings or restartPanel operations.
   const formData = new FormData();
   formData.append('file', file);
+  if (previousInstanceStopped) formData.append('previous_instance_stopped', 'true');
   let response: Response;
   try { response = await fetch(path, { method: 'POST', cache: 'no-store', body: formData, signal }); }
-  catch { return err('network', signal?.aborted ? 'aborted' : 'unreachable', 'Controller recovery response unavailable; an import may have an unknown result.'); }
+  catch { return err('network', signal?.aborted ? 'aborted' : 'unreachable', 'Recovery response unavailable; an import may have an unknown result.'); }
   let body: unknown;
   try { body = await response.json(); }
-  catch { return err('fetch', 'invalid_response', 'Controller recovery response is invalid; check original Tasks before another import.'); }
+  catch { return err('fetch', 'invalid_response', 'Recovery response is invalid; check original Tasks before another import.'); }
   const backendError = parseBackendError(body);
   if (backendError) return { ok: false, error: backendError };
   return response.status === status && isObject(body) && body.ok === true && isNonEmptyString(body.request_id) && accepts(body.data)
-    ? ok(body.data) : err('fetch', 'invalid_response', 'Controller recovery response is invalid; check original Tasks before another import.');
+    ? ok(body.data) : err('fetch', 'invalid_response', 'Recovery response is invalid; check original Tasks before another import.');
 }
 
 class RestApiClient implements ApiClient {
+  async backupNode(nodeId: string, signal?: AbortSignal): Promise<Result<NodeBackup>> {
+    let response: Response;
+    try { response = await fetch(`/api/v1/nodes/${encodeURIComponent(nodeId)}/backup`, { method: 'POST', cache: 'no-store', signal }); }
+    catch { return err('network', signal?.aborted ? 'aborted' : 'unreachable', 'Node backup download unavailable.'); }
+    if (response.status !== 200) {
+      try { const error = parseBackendError(await response.json()); if (error) return { ok: false, error }; } catch { /* invalid response below */ }
+      return err('fetch', 'invalid_response', 'Node backup response is invalid.');
+    }
+    if (response.headers.get('Content-Type')?.split(';')[0] !== 'application/gzip') return err('fetch', 'invalid_response', 'Node backup is not a package.');
+    try {
+      const blob = await response.blob();
+      const filename = /filename=([A-Za-z0-9._-]+)(?:;|$)/.exec(response.headers.get('Content-Disposition') ?? '')?.[1];
+      return filename && blob.size > 0 ? ok({ blob, filename }) : err('fetch', 'invalid_response', 'Node backup download is incomplete.');
+    } catch { return err('network', signal?.aborted ? 'aborted' : 'unreachable', 'Node backup download interrupted.'); }
+  }
+  previewNodeRestore(nodeId: string, file: File, signal?: AbortSignal): Promise<Result<NodeRestorePreview>> {
+    return controllerUpload(`/api/v1/nodes/${encodeURIComponent(nodeId)}/restore/preview`, file, (v): v is NodeRestorePreview => isNodeRestorePreview(v) && v.target_node_id === nodeId, 200, signal);
+  }
+  restoreNode(nodeId: string, file: File): Promise<Result<TaskRecord>> {
+    return controllerUpload(`/api/v1/nodes/${encodeURIComponent(nodeId)}/restore`, file, (v): v is TaskRecord => {
+      const task = parseTaskRecord(v);
+      return task !== null && task.kind === 'node.restore' && task.node_id === nodeId && task.status === 'queued';
+    }, 202, undefined, true);
+  }
+  readNodeRestoreState(nodeId: string, taskId: string): Promise<Result<NodeRestoreReceipt>> {
+    return onboardingRequest(`/api/v1/nodes/${encodeURIComponent(nodeId)}/restore/${encodeURIComponent(taskId)}/state`, 'GET', (v): v is NodeRestoreReceipt => isNodeRestoreReceipt(v) && v.node_id === nodeId && v.restore_id === taskId);
+  }
   async backupController(signal?: AbortSignal): Promise<Result<ControllerBackup>> {
     let response: Response;
     try { response = await fetch('/api/v1/backup/controller', { method: 'POST', cache: 'no-store', signal }); }
