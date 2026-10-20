@@ -47,12 +47,13 @@ class Proof(original.Proof):
     def http(self,method,path,name,value=None,data=None,headers=None,expected=200):
         # Direct original helper adaptation: full Node packages traverse a
         # real WAN SSH upload during preflight, so observe that one request
-        # for up to 240 seconds. This never retries a request.
+        # for up to 900 seconds. A measured 40 MB upload at about 70 KB/s
+        # exceeds 240 seconds. This observes one request and never retries it.
         headers=dict(headers or {})
         if value is not None:data=json.dumps(value).encode();headers['Content-Type']='application/json'
         request=urllib.request.Request(self.base+path,data=data,method=method,headers=headers)
         try:
-            with urllib.request.urlopen(request,timeout=240) as response:code,raw=response.status,response.read()
+            with urllib.request.urlopen(request,timeout=900) as response:code,raw=response.status,response.read()
         except urllib.error.HTTPError as error:code,raw=error.code,error.read()
         (self.out/(name+'.json')).write_bytes(raw);self.record({'name':name,'method':method,'path':path,'http_status':code})
         if code!=expected:raise AssertionError(name+': HTTP '+str(code)+'; original response retained')
@@ -209,6 +210,15 @@ if Path(sys.argv[0]).name=='systemctl' and 'xnode-agent.service' in a:
         self.save('materialized-input.json',{'node_id':self.node_id,'client_id':self.client_id,'credential_id':self.credential_id,'fixed_policy':self.fixed_policy,'source_host':self.node_host})
         self.start_client()
 
+    def prepare_nodes(self):
+        # Both management foundations precede the business/reset fixture.
+        # WAN binary preparation must not consume its fixed reset interval.
+        self.prepare_node()
+        source=self.hosts[-1]
+        self.prepare_node(replacement=True)
+        self.prepared_replacement=self.hosts[-1]
+        self.admin,self.node_host,self.keeper=source['admin'],source['host'],source['keeper']
+
     def browser(self,mode):
         # Chrome's POSIX singleton socket must fit sun_path. Keep its fresh
         # profile/temp files in a short private directory inside this assigned
@@ -344,7 +354,8 @@ if Path(sys.argv[0]).name=='systemctl' and 'xnode-agent.service' in a:
         # replacement business starts. Its complete own originals remain.
         self.remote_command('PATH='+self.remote+'/bin:/usr/bin:/bin XUI_PUSH_SERVICE_ROOT='+self.remote+'/service XUI_PUSH_API=127.0.0.1:'+str(self.api_port)+' systemctl stop xnode-agent.service\nPATH='+self.remote+'/bin:/usr/bin:/bin XUI_PUSH_SERVICE_ROOT='+self.remote+'/service XUI_PUSH_API=127.0.0.1:'+str(self.api_port)+' systemctl stop xray.service','stop-source-before-replacement',namespace=True)
         self.client.terminate();self.client.wait(timeout=10)
-        self.prepare_node(replacement=True)
+        target=self.prepared_replacement
+        self.admin,self.node_host,self.keeper=target['admin'],target['host'],target['keeper']
         self.http('PATCH','/api/v1/nodes/'+self.node_id,'normal-change-target',value={'host':self.node_host})
         challenge=self.http('POST','/api/v1/nodes/'+self.node_id+'/test-ssh','target-trust-challenge',expected=409)
         details=challenge['error']['details'] if 'error' in challenge else challenge['details']
@@ -534,7 +545,7 @@ if Path(sys.argv[0]).name=='systemctl' and 'xnode-agent.service' in a:
         errors=[]
         for name,p,out,err in reversed(self.processes):
             if p.poll() is None:
-                try:p.terminate();p.wait(timeout=20)
+                try:p.terminate();p.wait(timeout=60)
                 except Exception as e:errors.append(str(e))
             out.close();err.close()
         if hasattr(self,'marker'):self.marker.shutdown();self.marker.server_close()
@@ -575,7 +586,7 @@ def main():
     source=proof.out/'cert-fixture.go';source.write_text(FIXTURE_SOURCE);args.cert_fixture=str(proof.out/'cert-fixture')
     proof.command(['go','build','-o',args.cert_fixture,str(source)],'build-original-F05-fixture')
     try:
-        proof.controller=proof.start_controller('normal-controller');proof.prepare_node();proof.prepare_center();proof.exercise();proof.save('result.json',{'at':stamp(),'passed':True,'checkpoint':'checkpoint.json'})
+        proof.controller=proof.start_controller('normal-controller');proof.prepare_nodes();proof.prepare_center();proof.exercise();proof.save('result.json',{'at':stamp(),'passed':True,'checkpoint':'checkpoint.json'})
     except BaseException as e:
         proof.save('failure.json',{'at':stamp(),'type':type(e).__name__,'message':str(e),'traceback':traceback.format_exc()});raise
     finally:proof.close()
