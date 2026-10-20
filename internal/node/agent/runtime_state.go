@@ -158,9 +158,23 @@ func (s *runtimeStateService) capture(ctx context.Context, prepare bool) (*event
 func (s *runtimeStateService) ExportState(ctx context.Context) (command.StateExportResult, error) {
 	p, err := s.capture(ctx, false)
 	if err != nil {
+		if p != nil {
+			err = errors.Join(err, p.Cleanup())
+		}
 		return command.StateExportResult{}, err
 	}
-	return events.WriteRuntimePackage(ctx, p)
+	artifact, err := events.WriteRuntimePackage(ctx, p)
+	if err != nil {
+		return artifact, errors.Join(err, p.Cleanup())
+	}
+	// The completed archive retains every original byte. Release only these
+	// redundant private capture copies, after compression has closed its files;
+	// the live original tree and existing archives remain untouched.
+	err = errors.Join(os.RemoveAll(filepath.Join(p.Directory, "files")), os.Remove(p.Database))
+	if err != nil {
+		return command.StateExportResult{}, errors.Join(err, p.Cleanup())
+	}
+	return artifact, nil
 }
 func (s *runtimeStateService) PrepareStateImport(ctx context.Context, r command.StateRequest) (command.StateExportResult, error) {
 	if r.RestoreID == "" {

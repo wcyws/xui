@@ -72,8 +72,15 @@ func (s *NodeRecoveryService) BackupNode(ctx context.Context, id string) (artifa
 	if _, err = s.nodes.Get(ctx, id); err != nil {
 		return artifact, err
 	}
+	var exported command.StateExportResult
+	defer func() {
+		err = errors.Join(err, s.cleanupNodeArtifact(ctx, id, exported.Path))
+		if err != nil && artifact.Path != "" {
+			err = errors.Join(err, os.RemoveAll(filepath.Dir(artifact.Path)))
+			artifact = Artifact{}
+		}
+	}()
 	err = s.poller.WithRecovery(ctx, func() error {
-		var exported command.StateExportResult
 		if err := s.run(ctx, id, "xnode state export --json", &exported); err != nil {
 			return err
 		}
@@ -90,13 +97,33 @@ func (s *NodeRecoveryService) BackupNode(ctx context.Context, id string) (artifa
 	})
 	return artifact, err
 }
-func (s *NodeRecoveryService) PreviewNodeRestore(ctx context.Context, id string, input io.Reader) (NodeRestorePreview, error) {
+func (s *NodeRecoveryService) PreviewNodeRestore(ctx context.Context, id string, input io.Reader) (preview NodeRestorePreview, err error) {
 	u, err := s.stageNode(ctx, id, input)
 	if err != nil {
 		return NodeRestorePreview{}, err
 	}
-	defer u.cleanup()
+	defer func() { err = errors.Join(err, s.cleanupNodeUpload(ctx, id, u)) }()
 	return u.preview, nil
+}
+func (s *NodeRecoveryService) cleanupNodeArtifact(ctx context.Context, id, path string) error {
+	if path == "" {
+		return nil
+	}
+	cleanup, cancel := context.WithTimeout(context.WithoutCancel(ctx), 10*time.Second)
+	defer cancel()
+	var result struct {
+		Removed bool `json:"removed"`
+	}
+	if err := s.run(cleanup, id, "xnode state cleanup --json --file "+nodeShellQuote(path), &result); err != nil {
+		return err
+	}
+	if !result.Removed {
+		return errors.New("Node request artifact cleanup not confirmed")
+	}
+	return nil
+}
+func (s *NodeRecoveryService) cleanupNodeUpload(ctx context.Context, id string, u *nodeUpload) error {
+	return errors.Join(s.cleanupNodeArtifact(ctx, id, u.remotePath), u.cleanup())
 }
 func (s *NodeRecoveryService) stageNode(ctx context.Context, id string, input io.Reader) (*nodeUpload, error) {
 	if _, err := s.nodes.Get(ctx, id); err != nil {
@@ -108,7 +135,7 @@ func (s *NodeRecoveryService) stageNode(ctx context.Context, id string, input io
 	}
 	u := &nodeUpload{directory: dir, path: filepath.Join(dir, "original.tar.gz")}
 	fail := func(err error) (*nodeUpload, error) {
-		return nil, errors.Join(derrors.New(derrors.CodeInvalid, "Node package preflight failed").WithWrap(err), u.cleanup())
+		return nil, errors.Join(derrors.New(derrors.CodeInvalid, "Node package preflight failed").WithWrap(err), s.cleanupNodeUpload(ctx, id, u))
 	}
 	if err := saveUploadedFile(contextReader{ctx, input}, u.path); err != nil {
 		return fail(err)

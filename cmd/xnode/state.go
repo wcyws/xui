@@ -13,6 +13,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"strings"
 	"time"
 
 	"github.com/wcyws/xui/internal/contracts/command"
@@ -29,7 +30,7 @@ import (
 
 func cmdState(args []string) error {
 	if len(args) == 0 {
-		return errors.New("state requires inbox, export, preview, prepare, import or status")
+		return errors.New("state requires inbox, export, preview, prepare, import, status or cleanup")
 	}
 	fs := flag.NewFlagSet("state "+args[0], flag.ContinueOnError)
 	fs.SetOutput(stderr)
@@ -54,6 +55,17 @@ func cmdState(args []string) error {
 			return err
 		}
 		return stateReply(map[string]string{"path": path}, nil)
+	case "cleanup":
+		// Only an exact artifact created by this request is eligible. Accepted
+		// restore candidates/originals/recovery and existing backups are outside
+		// these two private staging shapes; there is no scan or retention policy.
+		parent, name := filepath.Dir(*file), filepath.Base(*file)
+		base := filepath.Base(parent)
+		valid := (strings.HasPrefix(base, ".node-capture-") && name == "node-state.tar.gz") || (strings.HasPrefix(base, ".node-upload-") && name == "selected.tar.gz")
+		if !filepath.IsAbs(*file) || filepath.Clean(*file) != *file || filepath.Dir(parent) != filepath.Dir(cfg.StateDBPath) || !valid {
+			return stateReply(nil, errors.New("not an exact Node request artifact"))
+		}
+		return stateReply(map[string]bool{"removed": true}, os.RemoveAll(parent))
 	case "export":
 		raw, envelope, err := forwardCommand(cfg.IPCSocketPath, command.StateExportCommand, json.RawMessage(`{}`))
 		if err != nil {

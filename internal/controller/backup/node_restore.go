@@ -36,7 +36,7 @@ func (s *NodeRecoveryService) RestoreNode(ctx context.Context, id string, input 
 	}
 	payload, err := json.Marshal(NodeRestoreResult{NodeID: id, Outcome: "queued", Source: u.preview})
 	if err != nil {
-		return contracttask.Task{}, errors.Join(err, u.cleanup())
+		return contracttask.Task{}, errors.Join(err, s.cleanupNodeUpload(ctx, id, u))
 	}
 	task, err := s.dispatcher.Enqueue(func() (contracttask.Task, error) {
 		task, err := s.creator.CreateTask(ctx, NodeRestoreTaskKind, &id, payload)
@@ -46,7 +46,7 @@ func (s *NodeRecoveryService) RestoreNode(ctx context.Context, id string, input 
 		return task, err
 	})
 	if err != nil {
-		return contracttask.Task{}, errors.Join(err, u.cleanup())
+		return contracttask.Task{}, errors.Join(err, s.cleanupNodeUpload(ctx, id, u))
 	}
 	return task, nil
 }
