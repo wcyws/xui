@@ -1562,23 +1562,47 @@ def workflow(args):
     normal=manifest['normal_baseline'];ports=list(spec['ports'].values())
     prefix='spec='+repr(spec)+'\nnormal='+repr(normal)+'\nports='+repr(ports)+'\n'
     def execute(code, inputs=(), destination=None):
-        channel=ssh.get_transport().open_session(timeout=15);channel.settimeout(120)
-        channel.exec_command('/usr/bin/python3 -B -c '+shlex.quote(prefix+code))
-        for input_path in inputs:
-            with open(input_path,'rb') as source:
-                for chunk in iter(lambda:source.read(1024*1024),b''):channel.sendall(chunk)
-        channel.shutdown_write();output=channel.makefile('rb')
-        if destination:
-            with open(destination,'xb') as target:
-                for chunk in iter(lambda:output.read(1024*1024),b''):target.write(chunk)
-            data=b''
-        else:data=output.read()
-        error=channel.makefile_stderr('rb').read();status=channel.recv_exit_status();channel.close()
-        write(run/'last-ssh.stderr',error)
+        calls=run/'ssh-calls';calls.mkdir(mode=0o700,exist_ok=True)
+        call=uuid.uuid4().hex;output=Path(destination) if destination else calls/(call+'.stdout')
+        error=calls/(call+'.stderr');channel=None;status=None;failure=None
+        record={'id':call,'operation':args.stage,'workflow_stage':state['stage'],'started_at_ns':time.time_ns(),
+                'code_sha256':hashlib.sha256((prefix+code).encode()).hexdigest()}
+        try:
+            with output.open('xb') as target,error.open('xb') as errors:
+                channel=ssh.get_transport().open_session(timeout=15);channel.settimeout(120)
+                channel.exec_command('/usr/bin/python3 -B -c '+shlex.quote(prefix+code))
+                for input_path in inputs:
+                    with open(input_path,'rb') as source:
+                        for chunk in iter(lambda:source.read(1024*1024),b''):channel.sendall(chunk)
+                channel.shutdown_write();deadline=time.monotonic()+120
+                while True:
+                    progressed=False
+                    for ready,receive,sink in [(channel.recv_ready,channel.recv,target),(channel.recv_stderr_ready,channel.recv_stderr,errors)]:
+                        while ready():
+                            chunk=receive(1024*1024)
+                            if not chunk:break
+                            sink.write(chunk);progressed=True
+                    if channel.exit_status_ready() and not channel.recv_ready() and not channel.recv_stderr_ready():
+                        status=channel.recv_exit_status();break
+                    if progressed:deadline=time.monotonic()+120
+                    remaining=deadline-time.monotonic()
+                    if remaining<=0:raise TimeoutError('SSH output idle timeout; preserve partial originals')
+                    select.select([channel],[],[],remaining)
+        except Exception as exception:
+            failure=type(exception).__name__
+            raise
+        finally:
+            if channel is not None:channel.close()
+            record.update(exit=status,exception_type=failure,completed_at_ns=time.time_ns())
+            for name,path in [('stdout',output),('stderr',error)]:
+                if path.exists():
+                    path.chmod(0o600);record[name]={'path':str(path.relative_to(run)),'bytes':path.stat().st_size,
+                                                'sha256':hashlib.sha256(path.read_bytes()).hexdigest()}
+            with (calls/(call+'.json')).open('x') as target:json.dump(record,target,indent=2);target.write('\n')
+            with (calls/'index.jsonl').open('a') as target:target.write(json.dumps(record)+'\n')
         if status:
-            write(run/'last-ssh.stdout',data)
             raise RuntimeError('full runtime stage failed; keep originals/keeper, no automatic retry; use this out --stage collect')
-        return data
+        return b'' if destination else output.read_bytes()
     def private(code, inputs=(), destination=None):
         keeper=state['keeper'];check='keeper='+repr(keeper)+'\n'+REMOTE_COMMON
         environment="os.environ.update(PATH=str(root/'bin')+':/usr/sbin:/usr/bin:/sbin:/bin',XUI_PUSH_SERVICE_ROOT=str(root/'service'),XUI_PUSH_API='127.0.0.1:'+str(spec['ports']['api']),TMPDIR=str(root),GOMEMLIMIT='64MiB',GOGC='50')\n"
