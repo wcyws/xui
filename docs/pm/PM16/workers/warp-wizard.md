@@ -8,7 +8,7 @@
 
 唯一产品分支 `codex/pm16-warp-wizard-2147`，PM assigned `/work/xui/.worktrees/pm16-warp-wizard-2147`，产品基线 `c86f28a4b8c8df5f5992bd3afeb866e449e8a3a5`。PM 发布本合同后从其冻结提交分配 `/work/xui/.worktrees/worker-pm16-warp-wizard-2147` detached；Worker 返回连续小步提交，不建第二分支/PR。准确冻结 head、真实 thread/首 turn/config/env/cwd/list 与启动回执保存于原 Issue 及 PM `.local/normal-warp/worker-created.json`。PM 独占产品分支/current/catalog，Worker 独占其实现树；共享 `/work/xui` 不作产品写入。
 
-原任务与唯一逐文件授权：`/work/xui/.local/supervisor-warp-20261021/pm-task.md`、`pm-allowlist.json` revision1、`pm-identity.json`、`cycle.md`、`reviewer-result.md/json`、`reviewer-acceptance.md`。本合同冻结普通技术细节，不能扩大它们。Reviewer 已 accepted/归档，不唤醒或重建。新 **PM05 C13-F13 PrepareWARPParameters(ctx,input)**、两个 runtime 字段和 catalog 双边已经上级冻结；报告中的“建议/待冻结”是历史观察。
+原任务与唯一逐文件授权：`/work/xui/.local/supervisor-warp-20261021/pm-task.md`、`pm-allowlist.json` revision2（保留 revision1 产品/资源边界，仅新增下述 PM_INDEX 两格）、`pm-identity.json`、`cycle.md`、`reviewer-result.md/json`、`reviewer-acceptance.md`。本合同冻结普通技术细节，不能扩大它们。Reviewer 已 accepted/归档，不唤醒或重建。新 **PM05 C13-F13 PrepareWARPParameters(ctx,input)**、两个 runtime 字段和 catalog 双边已经上级冻结；报告中的“建议/待冻结”是历史观察。
 
 ## 适用读取、用户提醒与真实调用链
 
@@ -62,7 +62,7 @@ Worker 仅实现原 `pm-allowlist.json revision1` 的 `paths.product`、确需�
 
 PM 在同一产品 PR 原位整理 PM16 README/PLAN/WEB/REFERENCE_NOTES/本任务/workspace consumer；PM05 README/现 C13-F08 合同（不新建不存在的 REFERENCE_NOTES）、PM06 README/REFERENCE_NOTES/C17-F03、PM00 README、PM17 README 及 STATUS/ARCHITECTURE/CONFIG_FIELDS 的本题段。STATUS 与 PM16 当前领域合同中已经 #2143 解除的“完整 Relay/producer/计量仍缺”改为指向 [Relay 唯一合同](../../PM11/workers/normal-reality-relay.md)，不扩实现或复验。
 
-Catalog 精确授权取原 JSON：source `active_function_ownership.csv` 与 `FUNCTION_CONTRACTS.md` 镜像，新 C13-F13 完整 service 行/PM05 归属；C13-F08、C17-F03、C29-F04/F06、C02-F01/C00-F04 只改授权字段，C15-F05 仅新增 caller。`active_call_edges.csv` 新三语义边：C29-F06→C13-F13（REST）、C02-F01→C13-F13、C13-F13→C15-F05，两方 calls/caller 同步。原 Save/Frozen/Compile/Push 边复用，无 Web 直调 Go 或未调用 codec 边。API_COMMANDS 两附属 POST、active_module_map 仅 PM05 provider/ID/count、reference_manifest 本题 fixed 源/采用/许可及真实证明边界；其它 owner/点数/合同不变。PRODUCT 无需修改。
+Catalog 精确授权取原 JSON：source `active_function_ownership.csv` 与 `FUNCTION_CONTRACTS.md` 镜像，新 C13-F13 完整 service 行/PM05 归属；C13-F08、C17-F03、C29-F04/F06、C02-F01/C00-F04 只改授权字段，C15-F05 仅新增 caller。`active_call_edges.csv` 新三语义边：C29-F06→C13-F13（REST）、C02-F01→C13-F13、C13-F13→C15-F05，两方 calls/caller 同步。原 Save/Frozen/Compile/Push 边复用，无 Web 直调 Go 或未调用 codec 边。API_COMMANDS 两附属 POST、active_module_map 仅 PM05 provider/ID/count、reference_manifest 本题 fixed 源/采用/许可及真实证明边界；其它 owner/点数/合同不变。PRODUCT 无需修改。revision2（原 decision2072）只增加 `docs/routes/PM_INDEX.md` 的 PM05 行函数数 28→29、点数 71→74 两格，与 source、map 和 PM05 README 的 29 项/74 点一致；其它行、单元格及原 revision1 产品/资源/完成边界不变。
 
 ## 新资源、单写者与保全
 
