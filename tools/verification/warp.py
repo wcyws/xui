@@ -1657,7 +1657,17 @@ def workflow(args):
             failure=type(exception).__name__
             raise
         finally:
-            if channel is not None:channel.close()
+            if channel is not None:
+                # An input/transport failure may precede the normal receive
+                # loop. Preserve already received bytes before closing it.
+                for ready,receive,path in [(channel.recv_ready,channel.recv,output),(channel.recv_stderr_ready,channel.recv_stderr,error)]:
+                    with path.open('ab') as target:
+                        while ready():
+                            chunk=receive(1024*1024)
+                            if not chunk:break
+                            target.write(chunk)
+                if status is None and channel.exit_status_ready():status=channel.recv_exit_status()
+                channel.close()
             record.update(exit=status,exception_type=failure,completed_at_ns=time.time_ns())
             for name,path in [('stdout',output),('stderr',error)]:
                 if path.exists():
