@@ -88,11 +88,7 @@
 
 ## 建议起步
 
-1. `C27-F01` — `BackupController()`
-2. `C27-F03` — `BackupNode(nodeID)`
-3. `C26-F02` — `CapturePreDDState(nodeID)`
-
-建议起步仅为原始依赖顺序；恢复前先核对真实代码和已有接口，不重复派遣已完成能力。新Worker任务在 `workers/` 下按PM路由模板落盘，完成后同步本文件与任务证据。
+当前剩余结果是 [正常 Node 完整自治备份恢复](workers/node-recovery.md)，不是已交 Controller SQLite leaf。C27-F03/F04 与必要 Node 生命周期、累计衔接和当前限制必须形成同一正常入口结果；DD/Reinstall 由后继独立承接。
 
 ## 完成定义
 
@@ -108,6 +104,15 @@
 - Controller 正常 System 导出完整 SQLite 状态包及安全配置/版本/依赖说明；目标原 SecretCodec key、listen/path/TLS 外部输入不被源配置替换。包含密文等敏感状态，导入前实际 integrity/schema/全部 SSH/CF 解密预检，preview 无 Task/live 写，明确确认再验并接受原 Task。
 - DB-owning root 实际排空旧 HTTP/SSE、Task/Dispatcher、C22、B、proxy/probe 和 SSH，再关 DB/保原件/安装/重开/全依赖重建；同一恢复 Task ID/created_at 可回读，旧 Task 不重放。整轮纯 F11 补账后原周期检查及 F12，partial/unknown 与 DB 已安装分开。用户 R1-A 以备份中心身份/Binding/启停/配额/周期为权威，接受后续中心编辑和 manual B reset 丢失。
 - Controller 恢复保持 Node 现运行配置/累计/counter-source/A/到期/ACME，不隐式 Push、清零或重装。Node backup/restore、DD/重连/Bootstrap 的原目标仍由相应 owner 后继，复用 PM07/08 单配置、PM10 账本及 PM12 证书规则；不恢复旧 A/B Slot 管理。
+- 本轮 Node 恢复按 [PRODUCT 状态权威](../../core/PRODUCT.md#node-完整备份恢复的状态权威)：当前本地事实可读先保全，真灾损从包内 A/用量/周期/进度继续并披露未保存区间；当前中心身份/Binding/B/账本保留。按包全部成员核对，首次业务重建前施加当前限制，显式持久恢复关联使旧包之后真实新增立即准确计入原账本，也供较旧 Controller 原纯 F11 消费。
+
+## 当前 Node 能力任务 #2139
+
+唯一 integrating PM14-2139 直属稳定 SUPERVISOR，负责 [#2139](https://github.com/wcyws/xui/issues/2139) 的正常包下载/预检/取消/确认、同逻辑 Node 原机或已准备替代目标、原 Task 真实结果、独立亲验、唯一产品 PR 合并与 Worker/资源交清；永久 ownership 不变。完整 Worker 合同、PM 派前不同输入/oracle、精确路径与材料要求只在 [node-recovery.md](workers/node-recovery.md)。没有获准产品债，目标未完不 delivered。
+
+用户要求优先理解后调用 XUI 或移植适用参考片段并保许可。已 accepted 的 Reviewer2136 判断/固定指纹与 #2133/#2127 成果按版本复用；原记录中的 R-N1 等待和推荐 B 已由本轮执行合同撤销，不再重复 A/B 审批，也不伪称用户逐字选 A。先同时证明真实 Agent/cert/owner/DB 退出重建与 P<W 后真实新增准确入账，再贯通网页；unknown 只读核原 Task。checkpoint 报告后继续，无额外批准门槛。
+
+PM 本人初始 `gpt-6.1-sol/max`、root 自有 HOME/CODEX_HOME、never/full；首 turn 原生身份、配置、assigned cwd/分支/基线与持久列表证据在 assigned `.local/node-recovery/pm-ready.json`。唯一正式 Worker 使用 `gpt-6.1-sol/max`：跨真实进程交回、证书作业和恢复贡献关联需共同判断，初始选择允许的 max 以减少返修；其独立 create 回执与资源写权只取原任务/消息箱，不用辅助 agent 冒正式 Role。
 
 ## 当前状态
 

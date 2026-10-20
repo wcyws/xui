@@ -15,6 +15,8 @@
 
 ## 用户原始表达
 
+- [2026-10-20 Node 恢复继续](2026-10-20_USER_NODE_RECOVERY_CONTINUE.md)：用户原文；当前恢复含义取 PRODUCT 与 PM14 唯一 Node 任务。
+
 - [2026-10-20 参考核查、提问与停止边界的最小处理](2026-10-20_USER_REFERENCE_QUESTION_BOUNDARY.md)：用户原文；现行规则只取 USER_REQUIREMENTS 的参考项目与提问顺序。
 
 - [2026-10-20 理解后直接复用优先](2026-10-20_USER_UNDERSTOOD_REUSE_FIRST.md)：已有适用代码直接复用，理解前可充分投入查读，不以参考过代替复用；稳定规则只取 USER_REQUIREMENTS。
