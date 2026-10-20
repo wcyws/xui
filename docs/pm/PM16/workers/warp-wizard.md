@@ -126,7 +126,11 @@ Worker只在自己assigned修改原一个材料文件、作无网络本地检查
 
 原Worker另已实际运行生产embedded SPA/Controller/migrations/SQLite的自有Import与一次Generate/同次原件下载、原WG/Basic显式ID路由/Save、同DB-key新Controller PID和新profile实控件回读；未Save旧产物及saved产物均与首次Compile前封存的完整14字段预期相等。PM已审全部新材料、输入/断言并独立读原SQLite/JSON/封存hash/时序：两来源9/10份快照全schema/26表/行/BLOB纯阶段保全，Save仅目标document/version/time三列且version+1。Import保持非零B/history及原credential BLOB；Generate还包含明确历史A/B/BLOB fixture和一次真实invalid-token503保输入/四组/全库。这些历史值不是实测运行增量；材料review不是PM不同输入本人执行。原件与安全review只取Worker DELIVERY和PM `.local/normal-warp/worker-local-browser-review-safe.json`。
 
-新增材料集成`d689d917`，首个REMOTE五段AST保持。r4两场完整Node场景尚未开始、剩余2/active0，Worker无远端权；原Worker继续完整workflow/adapter/准确aux材料。原Web Push/真实applied/用户TCP-UDP/A-B增量与施限恢复、错误peer纠正及PM本人不同账户/input完整独立亲验仍待实际完成，不能由本地consumer段或首个Core-on替代。
+PM本人另以派前不同账户/input、新DB-key/profile执行正常生产两来源：Import沿PM首个原账户，Generate只注册一次新账户；原控件Save/同库新PID-profile实控件回读、未Save及saved完整14与事先源值预封相等，Import真实invalid-token503保输入/四组/全库。PM独立读19份SQLite全schema/26表/行/BLOB及正常Save三列+1，实际device_id/access_token不进整库。原独立prepare第二来源在Controller启动/任何账户请求前bind探测失败，旧out/失败保留，随后只执行从未发生的Generate；已完成来源/原账户/预期不重放、不改写。原件与本人review取PM `.local/normal-warp/pm-independent-local-browser-review-safe.json`，不是Worker证据冒PM执行。
+
+完整三材料集成`bbad670a`，parent根缺失limit按实际string/null比较修正`565fe407`。PM按r4以Worker输入真实执行第一完整Node场景，全部远端executor仍PM：fresh636039168>=603979776及原normal/端口/adapter/private-bind/cgroup/三binary/准确14辅助文件17966bytes均核；原Web Compile/明确Push同Task `de303a5666fd97fa471242b935bcf870` succeeded/applied、同receipt/Core PID-start-binary-config及active全JSON==预封Compiler成立，direct off。WARP客户端阶段RSS205803520>原201326592，trace0字节，无curl_exit/UDP/A-B事实；0.5秒monitor的budget-failed:false未覆盖快速stage峰值，不能冒预算始终满足。原失败RPC stderr还被后续collect的last-ssh文件覆盖，不能冒其原件已保存，阶段RSS安全原件仍真实。
+
+57归档原件80064214bytes/SHA `d91403f8ef7ae1287cf527d325abd16afcbeb853b4892a1da7aec4a8916966cf`已PM独立完整读/hash，原3binary/base/immutable aux与本地来源账户/key保留，网络前后两份全库快照保全；独立normal/held keeper/限额核验和明确ACK后，原入口已精确释放本次keeper/private mount/new empty anchors/cgroup，端口空闲，normal Agent/Core/443 PID-start-exe-active-config、DNS及parent存在性/内容保持。原件只取PM `.local/normal-warp/worker-pine-full-caller-01/`；r4第一次数已消费，剩余1次只PM独立场景、active0，不重放失败。原Worker12–13继续普通材料RSS开销/唯一失败RPC保全/本地端口探测最小修正，未取得额外远端/预算范围；PM独立完整WARP用户TCP-UDP/A-B/施限恢复、错误peer纠正及最终验收/merge/生命周期仍未完成。
 
 ## 随交材料、PM 独立输入与最小验收
 

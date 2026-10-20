@@ -4,11 +4,11 @@
 
 [完整合同 v1.6](workers/warp-wizard.md)冻结账户 Generate/Import、原local编辑保存编译和真实入口应用出口这一个结果，逐文件/current/catalog范围取原pm-allowlist revision4，产品范围仍revision1、导航仅revision2两格；revision3一次landing对照已完成交回且耗尽，revision4现授权两个准确新root/cgroup完整Node场景串行、全部远端仅PM。原v1.4普通材料技术及v1.5完整grant澄清满足后直接运行，无第二审批；PM审actual材料/adapter/准确auxiliary manifest/fresh容量与正常身份门槛不能省略。PM先发布合同和独立 `pm-maple-2147` 新账户来源/DB-key-profile/预期，创建唯一正式 detached Worker。Worker初始Sol/xhigh：跨域账户→原Compiler接线及受限资源隔离需共同判断；不设辅助agent或第二产品分支。
 
-PM独立首接缝现有真实事实：本机/source同产物WARP超时，landing同一原bundle正常客户端direct off、WARP on；原件独立核验/ACK/精确释放及正常基线保全已完成，不预设root cause。一次Core-only landing grant已耗尽且不重开；原decision2093/revision4另授两个完整Node场景，Worker无远端权。正常页面与本地consumer证据已验，完整workflow/adapter已交回集成；PM本地prepare两来源及14个辅助文件17,966 bytes已封，parent根缺失limit的保全核验待原Worker最小修正，PM审查及fresh前提满足后先执行Worker输入场景，再本人不同账户/input独立场景；真实Push/UDP/A-B与错误peer恢复仍需实际证明，grant不冒产品验收。
+PM独立首接缝现有事实保持：source同产物WARP超时，landing Core-only同一原bundle direct off/WARP on，原件核验/ACK/精确释放及正常基线保全已完成，不预设root cause。原r4首次完整Node场景现已由PM以Worker输入执行：原WebPush同Task真实applied及Core lifetime/full Compiler JSON关联成立，direct off；WARP客户端RSS205803520>201326592，trace为空，保全并精确释放完成。r4剩余1次仅PM独立场景、active0，Worker无远端权；原Worker12正核完整链驻留开销并修唯一失败RPC证据覆盖，材料审清和fresh满足后才执行下一场。需要改变预算/重跑已消费场景或新root时沿原decision带准确proposal，独立工作继续。
 
 先交provider/typed runtime fields/原完整Compiler可运行材料，PM已亲证原固定3x-ui注册/GET200后，再本人用同次账户核官方Core userspace真实trace与direct；继而完成正常浏览器Generate/Import、明确Add、原控件Save/同库新PID-profile回读及完整Compile，显式ID路由/原网页Push-applied/真实用户TCP-UDP出口与最小限制、失败恢复。Worker随交同一参数化材料；PM用不同输入本人独立验收，同一PR整理必要current/catalog并merge，管理Worker业务验收/自然终态/归档请求及资源实交后，完整目标才delivered。source Available0/新tmpfs精确manifest/正常服务与旧原件保全仍是本轮运行前提；checkpoint供纠偏，无事实gate自动继续。
 
-正常consumer段现已接生产入口：Page定向guard/类型/正常嵌入构建通过，Worker另实际跑两来源production浏览器Add/原控件/Basic路由/Save/同DB-key新PID-profile/full14预封比对及严格全库差量，PM已核原件。该段材料集成`d689d917`；历史fixture不是运行增量，Worker本地证据不是PM不同输入独立事实。完整Node workflow/adapter材料已集成`bbad670a`，PM本人prepare复用两来源各一次原控件Save/新PID-profile/full14，WARP新增请求0；14份SQLite全schema/行/BLOB与audit相等，14辅助文件17,966 bytes已封。fresh可用内存641,916,928 bytes及正常指纹/空端口成立，root cgroup本来不存在的三个limit须原样保留absence，相关核验修正交原Worker；尚无远端分配。修正和fresh核验满足即由PM按r4执行两场完整Web Push/applied/TCP-UDP/A-B/失败恢复及独立最终验收。
+正常consumer段已由PM本人不同账户/input首次独立亲跑：原Import和一次新Generate、同次原件、Add/原WG-Basic显式ID路由/Save/同DB-key新PID-profile实控件回读、未Save及saved完整14预封比对均通过，Import含真实invalid-token503保全。19份SQLite全schema/26表/行/BLOB独立核对，Save仅目标三列+1，账户device_id/access_token不进整库；非零A/B/history是保留fixture，不冒运行增量。第二来源曾在注册前bind探测失败，原失败保留，Generate仅执行一次，已完成来源只复用。Worker早前自有两来源证据及14份runtime准备快照核验保持；首个r4实际运行的57原件/ACK-release/normal保全取PM安全交回。当前仍须完整WARP用户TCP-UDP/A-B/施限和错误peer恢复、PM独立远端最终验收，再同一PR merge/Worker生命周期与资源交清。
 
 ## 已交两 P0 入站显式本地单删与独立 Binding #2124
 
