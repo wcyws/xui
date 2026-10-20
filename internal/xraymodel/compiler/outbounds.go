@@ -457,6 +457,12 @@ func renderWireGuardSettings(config outbound.WireGuardConfig) map[string]any {
 	if config.MTU != 0 {
 		settings["mtu"] = config.MTU
 	}
+	if config.NoKernelTun {
+		settings["noKernelTun"] = true
+	}
+	if config.DomainStrategy != "" {
+		settings["domainStrategy"] = config.DomainStrategy
+	}
 	return settings
 }
 

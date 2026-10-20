@@ -1,0 +1,15 @@
+{
+  "name": "worker-pine-2147-seam",
+  "source": "generate",
+  "controller_port": 34147,
+  "direct_port": 32641,
+  "warp_port": 32642,
+  "api_port": 32643,
+  "client_port": 34647,
+  "trace_url": "https://www.cloudflare.com/cdn-cgi/trace",
+  "direct_freedom": {
+    "final_rules": [
+      { "action": "allow", "network": ["tcp"], "ip": ["198.18.0.0/15"], "port": [{"from": 443, "to": 443}] }
+    ]
+  }
+}

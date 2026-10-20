@@ -46,13 +46,15 @@ type WireGuardPeerConfig struct {
 // WARP outbound. Interface is an opaque selector or hint, and Workers is a
 // historical tuning hint; neither claims support from the pinned renderer.
 type WireGuardConfig struct {
-	PrivateKey string                `json:"private_key"`
-	Addresses  []string              `json:"addresses"`
-	Peers      []WireGuardPeerConfig `json:"peers"`
-	Reserved   []byte                `json:"reserved,omitempty"`
-	Interface  string                `json:"interface,omitempty"`
-	MTU        int32                 `json:"mtu,omitempty"`
-	Workers    int32                 `json:"workers,omitempty"`
+	PrivateKey     string                `json:"private_key"`
+	Addresses      []string              `json:"addresses"`
+	Peers          []WireGuardPeerConfig `json:"peers"`
+	Reserved       []byte                `json:"reserved,omitempty"`
+	Interface      string                `json:"interface,omitempty"`
+	MTU            int32                 `json:"mtu,omitempty"`
+	Workers        int32                 `json:"workers,omitempty"`
+	NoKernelTun    bool                  `json:"no_kernel_tun,omitempty"`
+	DomainStrategy string                `json:"domain_strategy,omitempty"`
 }
 
 // BuildWireGuardOutboundIR validates the standalone outbound combination
