@@ -15,6 +15,8 @@
 
 ## 用户原始表达
 
+- [2026-10-20 Role 停止诊断与最小修复原文](2026-10-20_USER_ROLE_IDLE_FIX.md)：本次独立修复授权；任务[#2129](https://github.com/wcyws/xui/issues/2129)，当前规则仍取 DELIVERY 与 WORKFLOW。
+
 - [2026-10-17 接替后自动推进项目原文](2026-10-17_USER_AUTOMATIC_TAKEOVER.md)：逐字保全本周期用户来源；原持续授权由唯一正式接续 Role 承接，完整能力与必要收口后自然接续。
 
 - [2026-10-17 完整 RAW 周期前的原主线同任务继任原文](2026-10-17_USER_RAW_FIELDS_SUCCESSOR.md)：逐字保全本周期来源；沿原持续授权、原 thread/配置和唯一接续，已验 #2091 按版本复用，业务完成与归档尾项分开。
