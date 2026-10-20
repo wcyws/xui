@@ -11,6 +11,7 @@ import (
 	credentialmigrations "github.com/wcyws/xui/migrations/controller/credentials"
 	draftmigrations "github.com/wcyws/xui/migrations/controller/drafts"
 	nodemigrations "github.com/wcyws/xui/migrations/controller/nodes"
+	relaymigrations "github.com/wcyws/xui/migrations/controller/relay"
 	snapshotmigrations "github.com/wcyws/xui/migrations/controller/snapshots"
 	taskmigrations "github.com/wcyws/xui/migrations/controller/tasks"
 	templatemigrations "github.com/wcyws/xui/migrations/controller/templates"
@@ -47,6 +48,7 @@ func RunControllerMigrations(ctx context.Context, db *sql.DB) (storecore.Migrati
 	definitions = append(definitions, trafficmigrations.Definitions()...)
 	definitions = append(definitions, templatemigrations.Definitions()...)
 	definitions = append(definitions, certificatemigrations.Definitions()...)
+	definitions = append(definitions, relaymigrations.Definitions()...)
 	report, err := storecore.NewMigrator(db, definitions).Migrate(ctx)
 	if err != nil {
 		return report, err

@@ -43,7 +43,10 @@ func matchApplyTargets(plan EnforcementPlan, config []byte) (applyTargets, error
 		return applyTargets{}, fmt.Errorf("complete config needs an inbounds array: %w", jsonError(err))
 	}
 	if len(plan.Inbounds) == 0 {
-		return applyTargets{}, fmt.Errorf("plan has no business inbounds")
+		if _, err := managementOnlyConfig(config); err != nil {
+			return applyTargets{}, err
+		}
+		return applyTargets{}, nil
 	}
 	type sourceInbound struct {
 		Tag      string `json:"tag"`
@@ -124,7 +127,7 @@ func matchApplyTargets(plan EnforcementPlan, config []byte) (applyTargets, error
 		seenEmails := make(map[string]bool, len(inbound.Members))
 		for _, member := range inbound.Members {
 			user, exists := byEmail[member.XrayUserStatIdentity]
-			if member.ClientID == "" || member.XrayUserStatIdentity == "" || !exists || seenEmails[member.XrayUserStatIdentity] {
+			if member.IdentityID() == "" || member.XrayUserStatIdentity == "" || !exists || seenEmails[member.XrayUserStatIdentity] {
 				return applyTargets{}, fmt.Errorf("inbound %q has unmatched or duplicate plan client %q", inbound.InboundID, member.ClientID)
 			}
 			seenEmails[member.XrayUserStatIdentity] = true
@@ -133,6 +136,14 @@ func matchApplyTargets(plan EnforcementPlan, config []byte) (applyTargets, error
 			}
 			if !plan.Node.Allowed && member.Decision != (Decision{Reason: "parent_disabled"}) {
 				return applyTargets{}, fmt.Errorf("client %q contradicts denied node", member.ClientID)
+			}
+			if member.ServiceID != "" {
+				if member.ClientID != "" || inbound.Protocol != "vless" || member.Decision != inbound.Decision {
+					return applyTargets{}, fmt.Errorf("service member contradicts its parent or identity")
+				}
+				// Services inherit A/parent; they have no ordinary Client/B
+				// enforcement row and no per-user counter or ledger.
+				continue
 			}
 			position, found := clientIndex[member.ClientID]
 			if !found {
@@ -168,6 +179,20 @@ func jsonError(err error) error {
 // matchEffectiveConfig checks that the caller's prepared candidate contains
 // exactly the users allowed by the plan, with authentication from the original.
 func matchEffectiveConfig(plan EnforcementPlan, original, effective []byte) error {
+	if len(plan.Inbounds) == 0 {
+		source, err := managementOnlyConfig(original)
+		if err != nil {
+			return err
+		}
+		candidate, err := managementOnlyConfig(effective)
+		if err != nil {
+			return err
+		}
+		if !reflect.DeepEqual(source, candidate) {
+			return fmt.Errorf("management-only effective config differs from complete source")
+		}
+		return nil
+	}
 	type inboundConfig struct {
 		Tag      string `json:"tag"`
 		Protocol string `json:"protocol"`
@@ -240,4 +265,24 @@ func matchEffectiveConfig(plan EnforcementPlan, original, effective []byte) erro
 		return fmt.Errorf("effective config is missing a planned business inbound")
 	}
 	return nil
+}
+
+// MatchRuntimeSource owns the complete management API contract. At this seam,
+// an empty business plan must still name exactly its reserved management
+// inbound. With no business users to filter, the effective candidate must
+// preserve the whole source, including its API and routing configuration.
+func managementOnlyConfig(config []byte) (map[string]any, error) {
+	var root map[string]any
+	if err := json.Unmarshal(config, &root); err != nil {
+		return nil, fmt.Errorf("empty business plan requires only the reserved management inbound")
+	}
+	inbounds, ok := root["inbounds"].([]any)
+	if !ok || len(inbounds) != 1 {
+		return nil, fmt.Errorf("empty business plan requires only the reserved management inbound")
+	}
+	inbound, ok := inbounds[0].(map[string]any)
+	if !ok || inbound["tag"] != "xui-api" || inbound["protocol"] != "dokodemo-door" {
+		return nil, fmt.Errorf("empty business plan requires only the reserved management inbound")
+	}
+	return root, nil
 }

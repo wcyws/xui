@@ -8,7 +8,7 @@ func EvaluateInboundPolicy(binding trafficpolicy.InboundMembership, parent Decis
 	if !parent.Allowed {
 		return Decision{Reason: "parent_disabled"}
 	}
-	if len(binding.ClientIDs) == 0 {
+	if len(binding.ClientIDs) == 0 && len(binding.ServiceIDs) == 0 {
 		return Decision{Reason: "no_members"}
 	}
 	return Decision{Allowed: true}

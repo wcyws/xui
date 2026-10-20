@@ -46,7 +46,12 @@ type nodeUpload struct {
 
 func (u *nodeUpload) cleanup() error { return os.RemoveAll(u.directory) }
 
+type ServicePackageVerifier interface {
+	VerifyPackageServices(context.Context, string, []events.PackageServiceMember) error
+}
+
 type NodeRecoveryService struct {
+	services    ServicePackageVerifier
 	db          *sql.DB
 	directory   string
 	nodes       *storenodes.Repository
@@ -61,12 +66,16 @@ type NodeRecoveryService struct {
 	admission   sync.Map
 }
 
-func NewNodeRecoveryService(db *sql.DB, nodes *storenodes.Repository, clients *storeclients.Repository, ssh *sshtransport.ConnectionManager, poller *telemetry.NodeSnapshotPoller, eligibility *traffic.ClientEligibilityService, creator *tasks.TaskCreator, store *storetasks.Repository, dispatcher *tasks.Dispatcher) *NodeRecoveryService {
+func NewNodeRecoveryService(db *sql.DB, nodes *storenodes.Repository, clients *storeclients.Repository, ssh *sshtransport.ConnectionManager, poller *telemetry.NodeSnapshotPoller, eligibility *traffic.ClientEligibilityService, creator *tasks.TaskCreator, store *storetasks.Repository, dispatcher *tasks.Dispatcher, services ...ServicePackageVerifier) *NodeRecoveryService {
 	var seq int
 	var name, path string
 	_ = db.QueryRow(`PRAGMA database_list`).Scan(&seq, &name, &path)
 	directory := filepath.Dir(path)
-	return &NodeRecoveryService{db: db, directory: directory, nodes: nodes, clients: clients, ssh: ssh, poller: poller, ledger: storetraffic.NewContributionRepository(db), eligibility: eligibility, creator: creator, store: store, dispatcher: dispatcher}
+	var verifier ServicePackageVerifier
+	if len(services) != 0 {
+		verifier = services[0]
+	}
+	return &NodeRecoveryService{services: verifier, db: db, directory: directory, nodes: nodes, clients: clients, ssh: ssh, poller: poller, ledger: storetraffic.NewContributionRepository(db), eligibility: eligibility, creator: creator, store: store, dispatcher: dispatcher}
 }
 func (s *NodeRecoveryService) BackupNode(ctx context.Context, id string) (artifact Artifact, err error) {
 	if _, err = s.nodes.Get(ctx, id); err != nil {
@@ -155,7 +164,7 @@ func (s *NodeRecoveryService) stageNode(ctx context.Context, id string, input io
 	if u.pack.Manifest.NodeID != id {
 		return fail(errors.New("selected package Node identity differs"))
 	}
-	if err := s.verifyMembers(ctx, id, u.pack.Manifest.Members); err != nil {
+	if err := s.verifyMembers(ctx, id, u.pack.Manifest.Members, u.pack.Manifest.Services); err != nil {
 		return fail(err)
 	}
 	digest, err := fileSHA256(ctx, u.path)
@@ -182,7 +191,7 @@ func (s *NodeRecoveryService) stageNode(ctx context.Context, id string, input io
 	u.preview = NodeRestorePreview{Manifest: u.pack.Manifest, PackageSHA256: digest, TargetNodeID: id, Compatible: true, MembersVerified: len(u.pack.Manifest.Members), MissingIntervalDisclosure: "Readable current local counters, A, cycle and reset progress are preserved. If they are lost, recovery resumes the package's time-point state: later unrecorded usage, rule edits and resets cannot be reconstructed and may allow extra usage or restrict again. Current central identity, Binding, B and accounting remain. The last collection cut and Core stop are separate; no seamless wall-clock accounting is claimed. The previous instance must be stopped before replacement business starts."}
 	return u, nil
 }
-func (s *NodeRecoveryService) verifyMembers(ctx context.Context, nodeID string, members []events.PackageMember) error {
+func (s *NodeRecoveryService) verifyMembers(ctx context.Context, nodeID string, members []events.PackageMember, services ...[]events.PackageServiceMember) error {
 	bindings, err := s.clients.ListBindingsByNode(ctx, nodeID)
 	if err != nil {
 		return err
@@ -221,6 +230,12 @@ func (s *NodeRecoveryService) verifyMembers(ctx context.Context, nodeID string, 
 		if _, err := s.eligibility.GetClientEligibility(ctx, m.ClientID, time.Now()); err != nil {
 			return err
 		}
+	}
+	if len(services) != 0 && len(services[0]) != 0 {
+		if s.services == nil {
+			return errors.New("current Relay service verifier is unavailable")
+		}
+		return s.services.VerifyPackageServices(ctx, nodeID, services[0])
 	}
 	return nil
 }

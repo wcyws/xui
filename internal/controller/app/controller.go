@@ -21,6 +21,7 @@ import (
 	domainexport "github.com/wcyws/xui/internal/controller/export"
 	"github.com/wcyws/xui/internal/controller/httpapi"
 	domainnodes "github.com/wcyws/xui/internal/controller/nodes"
+	domainrelay "github.com/wcyws/xui/internal/controller/relay"
 	"github.com/wcyws/xui/internal/controller/sshtransport"
 	storecertificates "github.com/wcyws/xui/internal/controller/store/certificates"
 	storeclients "github.com/wcyws/xui/internal/controller/store/clients"
@@ -29,6 +30,7 @@ import (
 	storecredentials "github.com/wcyws/xui/internal/controller/store/credentials"
 	storedrafts "github.com/wcyws/xui/internal/controller/store/drafts"
 	storenodes "github.com/wcyws/xui/internal/controller/store/nodes"
+	storerelay "github.com/wcyws/xui/internal/controller/store/relay"
 	storesnapshots "github.com/wcyws/xui/internal/controller/store/snapshots"
 	storetasks "github.com/wcyws/xui/internal/controller/store/tasks"
 	storetemplates "github.com/wcyws/xui/internal/controller/store/templates"
@@ -136,9 +138,11 @@ func BuildController(deps Dependencies) (*Controller, error) {
 	taskLister := domaintasks.NewTaskLister(taskRepository)
 	trafficRepository := storetraffic.NewRepository(deps.DB)
 	patchService := domaindrafts.NewPatchService(draftRepository)
-	previewService := domaindrafts.NewPreviewService(transactor, draftRepository, clientRepository)
+	relayService := domainrelay.NewService(transactor, storerelay.NewRepository(deps.DB, transactor), draftRepository, clientRepository)
+	previewService := domaindrafts.NewPreviewService(transactor, draftRepository, clientRepository, relayService)
 	registry := domaintasks.NewHandlerRegistry()
-	dispatcher := domaintasks.NewDispatcher(domaintasks.NewTaskRunner(taskRepository, registry))
+	taskRunner := domaintasks.NewTaskRunner(taskRepository, registry)
+	dispatcher := domaintasks.NewDispatcher(taskRunner)
 	certificateService := domaincertificates.NewService(storecloudflare.NewRepository(deps.DB, transactor), storecertificates.NewRepository(deps.DB, transactor), nodeRepository, deps.SecretCodec, connectionManager, domaintasks.NewTaskCreator(taskRepository), taskRepository, dispatcher)
 	for _, kind := range []string{domaincertificates.IssueTaskKind, domaincertificates.RenewTaskKind} {
 		if err := registry.RegisterHandler(kind, certificateService.HandleTask); err != nil {
@@ -152,6 +156,10 @@ func BuildController(deps Dependencies) (*Controller, error) {
 	)
 	if err := registry.RegisterHandler(domaindeployment.PushTaskKind, pushService.HandleTask); err != nil {
 		return nil, buildControllerError("push_handler", err)
+	}
+	relayDeployer := domainrelay.NewDeployer(relayService, clientRepository, pushService, domaintasks.NewTaskCreator(taskRepository), taskRunner, dispatcher)
+	if err := registry.RegisterHandler(domaindeployment.RelayPushTaskKind, relayDeployer.HandleTask); err != nil {
+		return nil, buildControllerError("relay_handler", err)
 	}
 	bootstrapService := domainbootstrap.NewService(nodeRepository, domainbootstrap.NewGitHubResolver(), connectionManager, domaintasks.NewTaskCreator(taskRepository), taskRepository, dispatcher)
 	if err := registry.RegisterHandler(domainbootstrap.TaskKind, bootstrapService.HandleTask); err != nil {
@@ -184,7 +192,7 @@ func BuildController(deps Dependencies) (*Controller, error) {
 	exporter := domainexport.NewService(clientRepository, nodeRepository, domaintraffic.NewClientNodeReader(clientRepository, ledger), domaintraffic.NewClientEligibilityService(trafficRepository, ledger), policyService, domaindrafts.NewAppliedExportSourceReader(transactor, draftRepository, draftRepository), previewService, telemetry.NewNodeObservationReader(nodeRepository, connectionManager))
 	probeRepo := storesnapshots.NewRepository(deps.DB, transactor)
 	probePoller := telemetry.NewCompleteNodeSnapshotPoller(connectionManager, telemetry.NewNodeSnapshotStore(domaintraffic.NewContributionCoordinator(ledger, domaintraffic.NewEligibilitySynchronizer(domaintraffic.NewClientEligibilityService(trafficRepository, ledger), domaintraffic.NewClientNodeReader(clientRepository, ledger), connectionManager))), probeRepo).WithManagementHealth(probeRepo).WithTrafficHistory(probeRepo)
-	nodeRecovery := backup.NewNodeRecoveryService(deps.DB, nodeRepository, clientRepository, connectionManager, probePoller, domaintraffic.NewClientEligibilityService(trafficRepository, ledger), domaintasks.NewTaskCreator(taskRepository), taskRepository, dispatcher)
+	nodeRecovery := backup.NewNodeRecoveryService(deps.DB, nodeRepository, clientRepository, connectionManager, probePoller, domaintraffic.NewClientEligibilityService(trafficRepository, ledger), domaintasks.NewTaskCreator(taskRepository), taskRepository, dispatcher, relayService)
 	if err := registry.RegisterHandler(backup.NodeRestoreTaskKind, nodeRecovery.HandleTask); err != nil {
 		return nil, buildControllerError("node_restore_handler", err)
 	}
@@ -286,10 +294,12 @@ func BuildController(deps Dependencies) (*Controller, error) {
 		DraftPatcher:               patchService,
 		RevisionLister:             domaindrafts.NewRevisionListService(draftRepository),
 		DraftResetter:              domaindrafts.NewResetService(draftRepository, patchService),
-		DraftValidator:             domaindrafts.NewValidationService(transactor, draftRepository, clientRepository),
+		DraftValidator:             domaindrafts.NewValidationService(transactor, draftRepository, clientRepository, relayService),
 		DraftCompiler:              previewService,
 		DraftDiffer:                domaindrafts.NewDiffService(previewService, draftRepository),
 		NodePusher:                 pushService,
+		Relays:                     relayService,
+		RelayDeployer:              relayDeployer,
 		NodeCreator:                domainnodes.NewNodeCreator(nodeRepository),
 		NodeListReader:             domainnodes.NewNodeListReader(nodeRepository),
 		NodeUpdater:                domainnodes.NewNodeUpdater(nodeRepository, connectionManager),

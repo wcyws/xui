@@ -41,7 +41,7 @@ reference_projects/<owner>__<repository>/
 | xray-core | `XTLS/Xray-core` | Xray 协议、字段、默认值、配置校验、Stats/API、运行时和版本语义的权威来源 |
 | 3x-ui | `MHSanaei/3x-ui` | 现代 Xray 字段覆盖、配置 round-trip、Client、流量/到期、分享链接和管理 UI |
 | remnawave | `remnawave/panel` | 用户明确确认的中心化、多节点 Xray 管理架构参考：Node/Host/Client/Config、状态聚合和 Dashboard |
-| x-panel | `xeefei/X-Panel` | 加密中转、入口/落地联动、域名、Cloudflare 和证书产品流程 |
+| x-panel | `xeefei/X-Panel` | 本地出站配置/保存/重启交互，以及域名、Cloudflare 和证书产品流程；已读中转相关源码没有证明双 Node 编排 |
 | xray-install | `XTLS/Xray-install` | Xray 版本、安装、升级、systemd、service user 和目录布局 |
 | lego | `go-acme/lego` | ACME、DNS Provider、签发、续签、撤销和错误分类 |
 | acme-sh | `acmesh-official/acme.sh` | 已选 Node ACME 适配参考：策略持久化、到期续签、安装与 reload；当前交付范围取 PM12，不作为 Controller HTTPS provider |
@@ -66,12 +66,12 @@ reference_projects/<owner>__<repository>/
 | PM08 | Node Core/单配置 Apply | Xray-core 的配置测试、进程/Stats/API；Xray-install 的 service/FHS；单配置结果按 PRODUCT，不恢复旧双 Slot |
 | PM09 | Telemetry/Dashboard | Remnawave 的多节点状态聚合；3x-ui 的常用状态与统计展示 |
 | PM10 | Traffic/Quota | Xray-core 的 Stats；Xboard 的跨节点用户累计/资格同步；3x-ui 的流量/到期表达；节点 A 须本地执行，不照搬隐藏订阅。Node A 显式 fixed 的实际固定源/采用取舍见下方及 [#2048 唯一合同](../pm/PM10/workers/node-a-auto-cycle.md#reference-实读与采用) |
-| PM11 | Relay | X-Panel 的入口/落地流程；Xray-core 的协议字段 |
+| PM11 | Relay | X-Panel 固定源码的本地出站 CRUD/template 保存/另行 restart 交互；Xray-core 协议、路由及计数事实。双端编排调用 XUI 原保存/编译/Task/owner，五旧仓储原实现直接移植，取舍见 [唯一任务](../pm/PM11/workers/normal-reality-relay.md#复用来源与必要差异) |
 | PM12 | Domain/Certificate | 已选 acme.sh 的 Node ACME 适配；lego 作 ACME/DNS 与文件读写对照；X-Panel 产品流程。Node 自治与 Controller 显式 PEM HTTPS 来源分开 |
 | PM13 | System Operations | 无默认外部项目；Debian/Linux行为及实际OpenSSH/x.crypto SSH库为依据。单次命令定向读固定OpenSSH session.c、Debian bash/dash、x.crypto session.go；React cleanup与1Panel明确host/textarea交互仅用于当前System确认，拒PTY/批量/模板/分行trim。实际版本/采用与排除见[#2041 Reference](../pm/PM13/workers/custom-command.md#reference-与取舍) |
 | PM14 | DD/Restore | reinstall 的 DD/网络/磁盘/引导；Xray-install 的重装后布局 |
 | PM15 | Template/Export | 3x-ui 的链接/导出；Remnawave 的模板/节点/配置关系 |
-| PM16 | Web UI | Remnawave 的 Dashboard；3x-ui 的 Xray/Client/Export UI；Xray-core 仅用于字段事实；X-Panel 仅用于 Relay/Certificate 页面流程 |
+| PM16 | Web UI | Remnawave 的 Dashboard；3x-ui 的 Xray/Client/Export UI；Xray-core 仅用于字段事实；X-Panel 用于 Relay 出站配置交互与 Certificate 页面流程，不据其本地 restart 推定 XUI 两端应用 |
 | PM17 | Draft/Revision | Remnawave 的 Config/Revision 关系；3x-ui 的编辑、Raw JSON 和 round-trip |
 
 每个 PM README 已进一步写明“哪些功能看哪个项目、参考什么、明确不采用什么”。

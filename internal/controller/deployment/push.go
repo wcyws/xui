@@ -21,6 +21,7 @@ import (
 )
 
 const PushTaskKind = "node.push"
+const RelayPushTaskKind = "relay.deploy"
 
 type FrozenCompiler interface {
 	CompileFrozen(context.Context, string) (drafts.FrozenCompilation, error)
@@ -48,7 +49,15 @@ type TaskStore interface {
 
 // DeploymentPlan is private execution input. Only its opaque revision identity
 // is placed in a public Task. The matched Bundle is frozen before enqueue.
+type RelayTaskRelation struct {
+	LinkID       string `json:"link_id"`
+	Version      int64  `json:"version"`
+	Role         string `json:"role"`
+	SourceTaskID string `json:"source_task_id,omitempty"`
+}
+
 type DeploymentPlan struct {
+	Relay      *RelayTaskRelation
 	Manifest   bundle.Manifest
 	APIAddress string
 	wire       []byte
@@ -68,6 +77,7 @@ type SnapshotObservation struct {
 	ErrorCode           string                       `json:"error_code,omitempty"`
 }
 type PushResult struct {
+	Relay            *RelayTaskRelation   `json:"relay,omitempty"`
 	RevisionID       string               `json:"revision_id"`
 	Outcome          string               `json:"outcome"`
 	Phase            string               `json:"phase"`
@@ -111,9 +121,13 @@ func (s *Service) Start(ctx context.Context) error {
 func (s *Service) RecoverInterrupted(ctx context.Context) error {
 	// Previous-process tasks have no trusted receipt or process-local input.
 	// Persist their uncertainty once; never dispatch or recompile them.
-	previous, err := s.store.List(ctx, contracttask.TaskFilter{Kind: PushTaskKind})
-	if err != nil {
-		return err
+	previous := []contracttask.Task{}
+	for _, kind := range []string{PushTaskKind, RelayPushTaskKind} {
+		values, err := s.store.List(ctx, contracttask.TaskFilter{Kind: kind})
+		if err != nil {
+			return err
+		}
+		previous = append(previous, values...)
 	}
 	for _, task := range previous {
 		if task.Status != contracttask.StatusQueued && task.Status != contracttask.StatusRunning {
@@ -141,6 +155,13 @@ func (s *Service) PrepareDeployment(ctx context.Context, nodeID string) (Deploym
 	if err != nil {
 		return DeploymentPlan{}, err
 	}
+	return s.PrepareFrozenDeployment(ctx, frozen)
+}
+
+// PrepareFrozenDeployment consumes already frozen production inputs. It uses
+// the same revision, A/B and Bundle providers as ordinary single-Node Push.
+func (s *Service) PrepareFrozenDeployment(ctx context.Context, frozen drafts.FrozenCompilation) (DeploymentPlan, error) {
+	nodeID := frozen.Draft.NodeID
 	revision, err := s.revisions.CreateRevision(ctx, frozen)
 	if err != nil {
 		return DeploymentPlan{}, err
@@ -165,14 +186,7 @@ func (s *Service) PushNodeConfig(ctx context.Context, nodeID string) (contractta
 	if err != nil {
 		return contracttask.Task{}, err
 	}
-	payload, _ := json.Marshal(PushResult{RevisionID: plan.Manifest.RevisionID, Outcome: "queued", Phase: "prepared"})
-	return s.dispatcher.Enqueue(func() (contracttask.Task, error) {
-		task, err := s.creator.CreateTask(ctx, PushTaskKind, &nodeID, payload)
-		if err == nil {
-			s.pending.Store(task.ID, plan)
-		}
-		return task, err
-	})
+	return s.dispatcher.Enqueue(func() (contracttask.Task, error) { return s.CreatePreparedTask(ctx, plan) })
 }
 
 // HandleTask consumes the exact input prepared for this accepted task. It does
@@ -182,8 +196,42 @@ func (s *Service) HandleTask(ctx context.Context, task contracttask.Task) error 
 	if !ok {
 		return errors.New("prepared Push input is unavailable")
 	}
-	plan := value.(DeploymentPlan)
-	result := PushResult{RevisionID: plan.Manifest.RevisionID, Outcome: "failed", Phase: "upload"}
+	return s.ExecutePrepared(ctx, task, value.(DeploymentPlan))
+}
+
+// CreatePreparedTask persists a queued ordinary Push without enqueueing it.
+// The caller either submits it through Dispatcher or runs it synchronously
+// through the original TaskRunner after its actual dependency completes.
+func (s *Service) CreatePreparedTask(ctx context.Context, plan DeploymentPlan) (contracttask.Task, error) {
+	nodeID := plan.Manifest.NodeID
+	payload, err := json.Marshal(PushResult{RevisionID: plan.Manifest.RevisionID, Outcome: "queued", Phase: "prepared", Relay: plan.Relay})
+	if err != nil {
+		return contracttask.Task{}, err
+	}
+	task, err := s.creator.CreateTask(ctx, PushTaskKind, &nodeID, payload)
+	if err == nil {
+		s.pending.Store(task.ID, plan)
+	}
+	return task, err
+}
+
+// CancelUnstartedPrepared only classifies a plan that has not been consumed.
+// It cannot overwrite an actual source execution or a partial/unknown result.
+func (s *Service) CancelUnstartedPrepared(ctx context.Context, taskID string, plan DeploymentPlan, code string) error {
+	if _, ok := s.pending.LoadAndDelete(taskID); !ok {
+		return nil
+	}
+	err := s.persistResult(ctx, taskID, PushResult{RevisionID: plan.Manifest.RevisionID, Outcome: "not_executed", Phase: "blocked", ErrorCode: code, Relay: plan.Relay})
+	persist, cancel := context.WithTimeout(context.WithoutCancel(ctx), 5*time.Second)
+	defer cancel()
+	_, statusErr := s.store.UpdateStatus(persist, taskID, contracttask.StatusFailed, "blocked", 0)
+	return errors.Join(err, statusErr)
+}
+
+// ExecutePrepared is the original Upload/Apply/Finalize handler body. It
+// returns nil only after the actual applied result was persisted successfully.
+func (s *Service) ExecutePrepared(ctx context.Context, task contracttask.Task, plan DeploymentPlan) error {
+	result := PushResult{RevisionID: plan.Manifest.RevisionID, Outcome: "failed", Phase: "upload", Relay: plan.Relay}
 	feedbackErr := s.recordPhase(ctx, task.ID, "upload", "Push entering upload.")
 	remote, transfer, err := s.UploadDeployment(ctx, plan)
 	result.TransferredBytes = transfer.Bytes

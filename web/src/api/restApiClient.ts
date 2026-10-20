@@ -1,3 +1,4 @@
+import type { RelayView, RelayCreate, RelayConnection, RelayMutation } from './types';
 import type { CloudflareProvider, CreateCloudflareProvider, CertificateHostname, CreateCertificateHostname, CertificateProfile, CreateCertificateProfile, CertificateStatus } from './types';
 import type { ClientTrafficHistory, ClientTrafficHistoryQuery } from './types';
 import type { NodeScopeHistory, NodeScopeHistoryQuery } from './types';
@@ -385,7 +386,7 @@ function isDraftValidation(value: unknown): value is DraftValidation {
 function isDraftCompilation(value: unknown): value is DraftCompilation {
   return isObject(value) && ['node_id', 'core_type', 'target_version', 'api_address'].every((key) =>
     typeof value[key] === 'string') && isObject(value.config) && isObject(value.json) &&
-    ['client_identities', 'inbound_bindings', 'outbound_identities', 'warnings'].every((key) =>
+    ['client_identities', 'inbound_bindings', 'outbound_identities', 'service_identities', 'relay_outbounds', 'warnings'].every((key) =>
       value[key] === null || Array.isArray(value[key])) && isDraftValidation(value.validation) &&
     isObject(value.trace);
 }
@@ -543,6 +544,12 @@ async function controllerUpload<T>(path: string, file: File, accepts: (v: unknow
 }
 
 class RestApiClient implements ApiClient {
+  listRelays(): Promise<Result<RelayView[]>> { return onboardingRequest('/api/v1/relays','GET',(v): v is RelayView[] => Array.isArray(v) && v.every(isRelayView)); }
+  createRelay(input: RelayCreate): Promise<Result<RelayMutation>> { return onboardingRequest('/api/v1/relays','POST',isRelayMutation,input); }
+  updateRelay(id: string, patch: Partial<RelayConnection>): Promise<Result<RelayMutation>> { return onboardingRequest('/api/v1/relays/'+encodeURIComponent(id),'PATCH',isRelayMutation,patch); }
+  deleteRelay(id: string): Promise<Result<RelayMutation>> { return onboardingRequest('/api/v1/relays/'+encodeURIComponent(id),'DELETE',isRelayMutation); }
+  deployRelay(id: string): Promise<Result<TaskRecord[]>> { return onboardingRequest('/api/v1/relays/'+encodeURIComponent(id)+'/deploy','POST',(v): v is TaskRecord[] => Array.isArray(v) && v.length===2 && v.every(t=>parseTaskRecord(t)!==null),{}); }
+
   async backupNode(nodeId: string, signal?: AbortSignal): Promise<Result<NodeBackup>> {
     let response: Response;
     try { response = await fetch(`/api/v1/nodes/${encodeURIComponent(nodeId)}/backup`, { method: 'POST', cache: 'no-store', signal }); }
@@ -1583,4 +1590,13 @@ function certificateTask(nodeId: string, profileId: string, operation: 'issue' |
     const task = parseTaskRecord(v);
     return task !== null && task.node_id === nodeId && task.kind === `certificate.${operation}`;
   }, {profile_id: profileId}, 202);
+}
+
+function isRelayView(v: unknown): v is RelayView {
+ if (!isObject(v) || v.mode!=='vless_raw_reality' || !['id','source_node_id','landing_node_id','source_outbound_id','landing_inbound_id','landing_outbound_id'].every(k=>isNonEmptyString(v[k])) || typeof v.version!=='number' || !Number.isInteger(v.version) || !Array.isArray(v.source_inbound_ids) || !v.source_inbound_ids.every(isNonEmptyString) || !isTimestamp(v.created_at) || !isTimestamp(v.updated_at) || !isObject(v.connection)) return false;
+ const c=v.connection;
+ return ['landing_address','landing_listen','reality_target','server_name','fingerprint','flow'].every(k=>typeof c[k]==='string') && typeof c.landing_port==='number' && Number.isInteger(c.landing_port);
+}
+function isRelayMutation(v: unknown): v is RelayMutation {
+ return isObject(v) && isRelayView(v.link) && Array.isArray(v.saved) && v.saved.length===2 && v.saved.every(s=>isObject(s) && isNonEmptyString(s.node_id) && typeof s.draft_version==='number' && Number.isInteger(s.draft_version) && typeof s.last_applied_revision==='string' && typeof s.requires_push==='boolean');
 }

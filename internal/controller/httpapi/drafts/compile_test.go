@@ -100,7 +100,7 @@ func TestHandleCompileDraftReturnsCompleteCompiledArtifact(t *testing.T) {
 	}
 	wantFields := []string{
 		"node_id", "core_type", "target_version", "api_address", "config", "json",
-		"client_identities", "inbound_bindings", "outbound_identities", "warnings",
+		"client_identities", "inbound_bindings", "outbound_identities", "service_identities", "relay_outbounds", "warnings",
 		"validation", "trace",
 	}
 	if len(fields) != len(wantFields) {

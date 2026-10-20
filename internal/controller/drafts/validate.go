@@ -18,11 +18,16 @@ type ValidationService struct {
 	tx      TxRunner
 	drafts  DraftReader
 	clients ClientReader
+	relays  RelayReader
 }
 
 // NewValidationService binds the caller-owned transaction and read providers.
-func NewValidationService(tx TxRunner, drafts DraftReader, clients ClientReader) *ValidationService {
-	return &ValidationService{tx: tx, drafts: drafts, clients: clients}
+func NewValidationService(tx TxRunner, drafts DraftReader, clients ClientReader, relays ...RelayReader) *ValidationService {
+	s := &ValidationService{tx: tx, drafts: drafts, clients: clients}
+	if len(relays) != 0 {
+		s.relays = relays[0]
+	}
+	return s
 }
 
 // ValidateDraft freezes the persisted Draft and PM04 inputs in one transaction,
@@ -42,7 +47,7 @@ func (s *ValidationService) ValidateDraft(ctx context.Context, nodeID string) (i
 		return ir.ValidationReport{}, validationUnavailableError(nodeID)
 	}
 
-	snapshot, err := readPreviewSnapshot(ctx, nodeID, s.tx, s.drafts, s.clients)
+	snapshot, err := readPreviewSnapshot(ctx, nodeID, s.tx, s.drafts, s.clients, s.relays)
 	if err != nil {
 		return ir.ValidationReport{}, err
 	}

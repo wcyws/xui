@@ -9,14 +9,14 @@ PM10 的直接上级为 `SUPERVISOR` / thread `01a0e235-e6c2-7941-9568-df66f5368
 从 assigned cwd 读 [唯一入口](../../../README.md) → USER_REQUIREMENTS → DELIVERY，以本文为 Worker route；按动作读 GITHUB/CODEX_ROLE_WORKFLOW 的通信、同步与收口章节。按本任务读 PRODUCT 中中心保存、两层流量、清零、Node usage 和不可违反边界，ARCHITECTURE 单一编译与依赖方向，catalog C23-F09/F12、C19-F01、N03-F23/F24、N08-F04、C09-F08 与 API_COMMANDS 策略/资格段。Worker 不读/管理/等待 Zcode，也不恢复旧 Role。
 
 - Controller caller 从同一已迁移 DB 用 `storetraffic.NewRepository(db).GetNodeQuota(ctx, revision.Frozen.Compiled.NodeID)` 取显式 A；缺行保原 `NotFound/sql.ErrNoRows`，不构造默认。真实 B reader 为 `traffic.NewClientEligibilityService(storetraffic.NewRepository(db), storetraffic.NewContributionRepository(db))`，先读 policy 再读全局 current cycle ledger；两次读取不承诺原子快照。
-- `revision` 是 caller 对已持久 Draft/Client/Binding **一次** `CompileFrozen(ctx,nodeID)` 后交 `CreateRevision(ctx,frozen)` 返回的持久 `NodeRevision`。只取该对象的 `RevisionID` 与 `Frozen.Compiled`；不读最新 C09-F08/Draft/Binding/展示身份补 map，不从 Core JSON 反推，不重编译。PM06 的同次 CompiledNode 已给最终 Core JSON、ClientID/CoreEmail、InboundID/Tag/Protocol/ClientIDs、OutboundID/Tag。
+- `revision` 是 caller 对已持久 Draft/Client/Binding 及同库可信 RelayProjection **一次** `CompileFrozen(ctx,nodeID)` 后交 `CreateRevision(ctx,frozen)` 返回的持久 `NodeRevision`。只取该对象的 `RevisionID` 与 `Frozen.Compiled`；不读最新 C09-F08/Draft/Binding/展示身份补 map，不从 Core JSON 反推，不重编译。PM06 的同次 CompiledNode 给最终 Core JSON、普通 ClientID/CoreEmail、InboundID/Tag/Protocol/ClientIDs/ServiceIDs、OutboundID/Tag，以及分离的 ServiceIdentities/RelayOutbounds。
 - PM07 将同一 revision 的 manifest/Core JSON 与本片策略经既有 `compiler.BuildDeploymentBundle` 送入现有 `bundle.xui/v2` opaque component。Node 现有 Inspect/Extract 与 PM08 `ApplyPolicyDocument` 严格 decode→PM10 单例 store。`Applied=true` 在本 leaf 只代表保存，不代表运行 Core 或限制执行。
 
 ## 目标与输入输出
 
 用上述真实 A/B provider 和 caller 同次已持久 `NodeRevision.Frozen.Compiled` 生成完整策略并接入 PM07 薄 Bundle 装配→Node codec/store，证明中心真实 A/B 信息能随同次配置到节点持久保存。
 
-保留原 mode/三组 final maps 的顺序和值；增加原 A QuotaBytes、每个 Client 的 Eligible/Reason/可空 ExpiresAt、同次 inbound 的 InboundID/Protocol/ClientIDs。每个不同 ClientID 用同一 now 调真实资格 reader 一次，不从最新绑定/展示身份或 Core JSON 反推，不重编译。缺 A/B、reader 错误或非法映射零文档/nil Bundle并保cause；拒绝用户仍保留成员映射。A 0只透传，其执行语义归后继N06；B 0沿已有判定。无policyID、B用量副本、第二truth、额外事务/回滚或隐式默认。
+保留原 mode/三组 final maps 的顺序和值；增加原 A QuotaBytes、每个普通 Client 的 Eligible/Reason/可空 ExpiresAt、同次 inbound 的 InboundID/Protocol/ClientIDs。可信 Relay 扩展另保 ServiceIdentities/RelayOutbounds 与成员 ServiceIDs，服务不混入普通身份/资格，只有普通 ClientID 用同一 now 调真实资格 reader 一次。服务只继承 Node/入站 A，不读或消耗 B。不从最新绑定/展示身份或 Core JSON 反推，不重编译。缺 A/B、reader 错误或非法映射零文档/nil Bundle并保cause；拒绝用户仍保留成员映射。A 0原样透传，执行归 N06；B 0沿已有判定。无policyID、B用量副本、第二truth、额外事务/回滚或隐式默认。
 
 现存 v5 四字段旧行保持采集读取；已有四字段 Bundle→显式 `ApplyPolicyDocument`→同一 singleton store 的业务兼容路径也保持可用。新的完整限制读侧必须识别字段不全而失败，不能填全部允许或 0 额度；旧四字段存取成功不得冒充完整限制。保留既有 `BuildCollectionPolicy`、`BuildCollectionBundle`、旧采集业务/兼容路径；如确需删除，先交作用/原因/影响，由 Supervisor 按用户规则处理。
 
@@ -31,13 +31,13 @@ func BuildMatchedPolicyBundle(ctx context.Context, revision drafts.NodeRevision,
 func (*statepolicy.Repository) CurrentTrafficPolicy(ctx context.Context) (trafficpolicy.TrafficPolicyDocument, error)
 ```
 
-`BuildTrafficPolicy` 先复用 `BuildCollectionPolicy(quota,compiled)` 的四字段严格原序投影，再加入原样 `quota.QuotaBytes`。按 `compiled.ClientIdentities` 原序，每个不同 ClientID 用**同一显式 now** 调资格 reader 一次；结果 ClientID 必须与请求完全相同。按 `compiled.InboundBindings` 原序复制 InboundID、Core Protocol、ClientIDs。新建 slice，不修改 compiled/input；被拒绝 Client 仍保留身份和成员，只保存其实际 Eligible/Reason/ExpiresAt。任一 reader 错误或缺 B 保 `errors.Is/As` cause、返回零文档；错 Node、非法 A/mode、资格身份错配、成员映射不一致同样零文档并给具体原因。不写 DB/Draft/usage/applied。
+`BuildTrafficPolicy` 先复用 `BuildCollectionPolicy(quota,compiled)` 的四字段严格原序投影，再加入原样 `quota.QuotaBytes`。按 `compiled.ClientIdentities` 原序，每个不同普通 ClientID 用**同一显式 now** 调资格 reader 一次；结果 ClientID 必须与请求完全相同。按 `compiled.InboundBindings` 原序复制 InboundID、Core Protocol、ClientIDs/ServiceIDs；有可信 Relay 来源时复制同次 ServiceIdentities/RelayOutbounds，并将两个扩展集合均显式物化。新建 slice，不修改 compiled/input；被拒绝普通 Client 仍保留身份和成员，只保存其实际 Eligible/Reason/ExpiresAt。任一 reader 错误或缺 B 保 `errors.Is/As` cause、返回零文档；错 Node、非法 A/mode、资格身份错配、成员或服务关联不一致同样零文档并给具体原因。不写 DB/Draft/usage/applied。
 
 `BuildMatchedPolicyBundle` 在现有 PM07 薄装配文件依次调用本 F09 → 策略 `MarshalJSON` → PM06 `BuildDeploymentBundle`；任段失败返回 **nil Bundle**，用 `%w` 保阶段和原 cause，不回显 Core/凭据。旧 `BuildCollectionBundle` 仍只装四字段 collection policy；不把它当完整限制。无 policyID、新 Bundle schema、B 用量副本、第二策略表/真相、额外事务/rollback/默认资格。A=0 原样输出但不解释执行；B=0 沿已交资格服务判不可用。
 
 ## 冻结 wire 与旧行兼容
 
-完整 `trafficpolicy.TrafficPolicyDocument` 根对象**恰七字段**，原四项 `node_usage_mode`、`client_identities`、`inbound_identities`、`outbound_identities` 的值/顺序/校验保持；新增 `node_quota_bytes`、`client_eligibilities`、`inbound_memberships`。示例：
+`trafficpolicy.TrafficPolicyDocument` 区分三种严格形状：旧采集根对象恰四字段；普通完整策略恰七字段；显式 Relay 扩展的完整策略恰九字段。原四项 `node_usage_mode`、`client_identities`、`inbound_identities`、`outbound_identities` 的值/顺序/校验保持。七字段增加 `node_quota_bytes`、`client_eligibilities`、`inbound_memberships`；九字段再增加成对必需的非 null 数组 `service_identities`、`relay_outbounds`，空也为 `[]`，不能丢弃后按七字段读取。普通七字段示例：
 
 ```json
 {"node_usage_mode":"sum_in_out","client_identities":[{"client_id":"client-a","xray_user_stat_identity":"core-a"}],"inbound_identities":[{"object_id":"in-a","xray_tag":"tag-a"}],"outbound_identities":[],"node_quota_bytes":0,"client_eligibilities":[{"client_id":"client-a","eligible":false,"reason":"quota_exhausted","expires_at":null}],"inbound_memberships":[{"inbound_id":"in-a","protocol":"vless","client_ids":["client-a"]}]}
@@ -45,7 +45,9 @@ func (*statepolicy.Repository) CurrentTrafficPolicy(ctx context.Context) (traffi
 
 新根字段显式必需，`node_quota_bytes` 为非负 JSON/int64 整数且 0 原样保留；两个新集合为空也必须编码为 `[]`。资格与 client identities **同 ID/同序且恰一项**；可用时 `reason=""`，不可用时仅 `disabled`/`expired`/`quota_exhausted`；`expires_at` 键必有，值为 `null` 或 RFC3339Nano 字符串，保纳秒。成员与 inbound identities **同 ID/同序且恰一项**；协议仅实际 Core `vless`/`hysteria`，每个 `client_ids` 元素须在 client identities 中、同一 inbound 内不重复，跨 inbound 可重复；所有 client identity 必须来自成员。成员顺序保持编译产物原值。不复制 B 额度/账本用量，不新加入站额度。
 
-四字段或七字段各自缺字段、未知/重复字段、null 数组/数值/bool、错类型、非法 reason/protocol、冲突/缺失身份或成员、尾随 JSON 均失败且无部分策略；七字段残缺不得回退为旧四字段。保留 `TrafficCollectionPolicy` 现有 alias 与四字段采集 wire：codec 只接受**恰四**或**恰七**字段并分别严格校验；现有 `Validate()` 保持四字段 typed policy 可用，同时严格校验带新增字段的完整文档；新 `ValidateFull()` 明确要求七字段。typed 文档区分新旧依据新增字段显式存在，不能以 A=0 推断缺失；F09 即使无 Client/Inbound 也产出两个非 nil 空集合并经 `ValidateFull()`。旧 `BuildCollectionPolicy` 的 `MarshalJSON` 仍输出严格四字段，完整 F09 输出七字段。`CurrentTrafficCollectionPolicy`/mode-only reader、`CollectTrafficOnce` 与 `ReplaceCurrentTrafficPolicy` 沿现有 `Validate()` 保留四字段；PM08 生产 `ApplyPolicyDocument` 原样 strict decode→`Validate()`→store，因此旧四字段显式 Apply/存储仍可用，`Applied=true` 只表保存。新 `CurrentTrafficPolicy` 读**同一 singleton 行**并调用 `ValidateFull()`，旧行在此失败；下游完整限制消费者只能用该完整读侧。不建 migration/新表，不改 counters。
+九字段的 `service_identities` 每项恰含 `service_id/link_id/version/xray_user_stat_identity`，`relay_outbounds` 每项恰含 `service_id/link_id/version/outbound_id`，version 为正整数。service/link/stat 不能重复或与普通身份冲突；source 的 outbound_id 必须命中同次 outbound identities。九字段的 inbound membership 可含非 null `service_ids` 数组：每个 ID 必须命中服务表且在全部成员中只用一次；有服务成员的落地入站必须为 VLESS、普通 `client_ids=[]`，所有落地服务均须有成员。旧七字段不接受 `service_ids`。这些关联不是 GlobalClient/Binding 或 B 资格。
+
+四/七/九字段各自缺字段、未知/重复字段、null 数组/数值/bool、错类型、非法 reason/protocol、冲突/缺失身份或成员、尾随 JSON 均失败且无部分策略；残缺七字段不回退为四字段，残缺 Relay 扩展不回退为七字段。`Validate()` 保持四字段 typed policy 可用，并严格校验有完整字段的七/九字段；`ValidateFull()` 要求显式 A/资格/成员，接受合法完整七字段或九字段，拒绝旧四字段。typed 判别依据字段 presence/non-nil，不能以 A=0 或空数组长度推断缺失。F09 的完整资格/成员集合即使为空仍非 nil；有 Relay 来源时两个扩展集合也显式存在。`MarshalJSON` 按上述形状输出恰四/七/九字段；旧 `BuildCollectionPolicy` 仍恰四字段。`CurrentTrafficCollectionPolicy`/mode-only reader、`CollectTrafficOnce` 与 `ReplaceCurrentTrafficPolicy` 沿 `Validate()` 保留四字段；PM08 `ApplyPolicyDocument` strict decode→`Validate()`→原 singleton store，`Applied=true` 只表保存。`CurrentTrafficPolicy` 读**同一 singleton 行**并调用 `ValidateFull()`，旧四字段行在此失败；完整限制消费者只用此读侧。不建 migration/新表，不改 counters。Relay 直接兼容的当前实现/验收状态取 [唯一任务](../../PM11/workers/normal-reality-relay.md)；下方 #1494 固定版旧验收不证明新增 Relay 运行能力。
 
 ## 精确文件 allowlist 与责任
 

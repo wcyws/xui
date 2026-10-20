@@ -89,7 +89,7 @@ func PrepareEffectiveConfig(original []byte, plan quota.EnforcementPlan) ([]byte
 		members := make(map[string]quota.MemberPlan, len(planned.Members))
 		seenClients := make(map[string]bool, len(planned.Members))
 		for _, member := range planned.Members {
-			if member.ClientID == "" || member.XrayUserStatIdentity == "" || seenClients[member.ClientID] {
+			if member.IdentityID() == "" || member.XrayUserStatIdentity == "" || seenClients[member.IdentityID()] {
 				return nil, fmt.Errorf("effective Xray config: inbound %q has missing or duplicate plan client ID %q", source.Tag, member.ClientID)
 			}
 			if _, exists := members[member.XrayUserStatIdentity]; exists {
@@ -98,7 +98,7 @@ func PrepareEffectiveConfig(original []byte, plan quota.EnforcementPlan) ([]byte
 			if member.Decision.Allowed && (!plan.Node.Allowed || !planned.Decision.Allowed) {
 				return nil, fmt.Errorf("effective Xray config: inbound %q client %q contradicts denied parent", source.Tag, member.ClientID)
 			}
-			seenClients[member.ClientID] = true
+			seenClients[member.IdentityID()] = true
 			members[member.XrayUserStatIdentity] = member
 		}
 		allowed := make([]json.RawMessage, 0, len(clients))

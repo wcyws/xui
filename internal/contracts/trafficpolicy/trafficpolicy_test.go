@@ -142,7 +142,7 @@ func TestMatchedPolicySevenFieldWireAndStrictFailures(t *testing.T) {
 		OutboundIdentities:  []TaggedTrafficIdentity{},
 		NodeQuotaBytes:      &quota,
 		ClientEligibilities: []ClientEligibility{{"client-a", true, "", &expiry}, {"client-b", false, "quota_exhausted", nil}},
-		InboundMemberships:  []InboundMembership{{"in-a", "vless", []string{"client-a", "client-b"}}, {"in-b", "hysteria", []string{"client-a"}}},
+		InboundMemberships:  []InboundMembership{{InboundID: "in-a", Protocol: "vless", ClientIDs: []string{"client-a", "client-b"}}, {InboundID: "in-b", Protocol: "hysteria", ClientIDs: []string{"client-a"}}},
 	}
 	if err := want.ValidateFull(); err != nil {
 		t.Fatal(err)

@@ -63,22 +63,34 @@ type PackageMember struct {
 	StatIdentity         string `json:"stat_identity"`
 	AuthenticationSHA256 string `json:"authentication_sha256"`
 }
+type PackageServiceMember struct {
+	LinkID               string `json:"link_id"`
+	ServiceID            string `json:"service_id"`
+	Version              int64  `json:"version"`
+	Role                 string `json:"role"`
+	InboundID            string `json:"inbound_id,omitempty"`
+	OutboundID           string `json:"outbound_id,omitempty"`
+	StatIdentity         string `json:"stat_identity,omitempty"`
+	AuthenticationSHA256 string `json:"authentication_sha256"`
+}
+
 type RuntimeManifest struct {
-	Format                string          `json:"format"`
-	NodeID                string          `json:"node_id"`
-	CreatedAt             time.Time       `json:"created_at"`
-	CutAt                 time.Time       `json:"cut_at"`
-	CoreStoppedAt         time.Time       `json:"core_stopped_at"`
-	Architecture          string          `json:"architecture"`
-	AgentVersion          string          `json:"agent_version"`
-	CLIVersion            string          `json:"cli_version"`
-	CoreVersion           string          `json:"core_version"`
-	RevisionID            string          `json:"revision_id"`
-	Layout                RuntimeLayout   `json:"layout"`
-	Schema                core.NodeSchema `json:"schema"`
-	Members               []PackageMember `json:"members"`
-	Entries               []PackageEntry  `json:"entries"`
-	ContainsSensitiveData bool            `json:"contains_sensitive_data"`
+	Services              []PackageServiceMember `json:"services,omitempty"`
+	Format                string                 `json:"format"`
+	NodeID                string                 `json:"node_id"`
+	CreatedAt             time.Time              `json:"created_at"`
+	CutAt                 time.Time              `json:"cut_at"`
+	CoreStoppedAt         time.Time              `json:"core_stopped_at"`
+	Architecture          string                 `json:"architecture"`
+	AgentVersion          string                 `json:"agent_version"`
+	CLIVersion            string                 `json:"cli_version"`
+	CoreVersion           string                 `json:"core_version"`
+	RevisionID            string                 `json:"revision_id"`
+	Layout                RuntimeLayout          `json:"layout"`
+	Schema                core.NodeSchema        `json:"schema"`
+	Members               []PackageMember        `json:"members"`
+	Entries               []PackageEntry         `json:"entries"`
+	ContainsSensitiveData bool                   `json:"contains_sensitive_data"`
 }
 
 type RuntimePackage struct {
@@ -114,7 +126,11 @@ func CaptureRuntimeState(ctx context.Context, db *sql.DB, layout RuntimeLayout, 
 	if err != nil {
 		return fail(err)
 	}
-	p.Manifest = RuntimeManifest{Format: NodePackageFormat, NodeID: source.NodeID, CreatedAt: time.Now().UTC(), CutAt: cut, CoreStoppedAt: stopped, Architecture: runtime.GOARCH, CoreVersion: source.CoreVersion, RevisionID: source.RevisionID, Layout: layout, Schema: schema, Members: members, ContainsSensitiveData: true}
+	serviceMembers, err := PackageServices(source)
+	if err != nil {
+		return fail(err)
+	}
+	p.Manifest = RuntimeManifest{Services: serviceMembers, Format: NodePackageFormat, NodeID: source.NodeID, CreatedAt: time.Now().UTC(), CutAt: cut, CoreStoppedAt: stopped, Architecture: runtime.GOARCH, CoreVersion: source.CoreVersion, RevisionID: source.RevisionID, Layout: layout, Schema: schema, Members: members, ContainsSensitiveData: true}
 	paths := map[string]string{layout.AgentConfigPath: "agent-config", layout.Core.ConfigPath: "config", layout.Core.Binary: "dependency", layout.AgentBinary: "dependency", layout.CLIBinary: "dependency", filepath.Join(layout.StateDBPath+".bundles", hex.EncodeToString([]byte(source.RevisionID))+".json"): "source"}
 	for _, path := range append(append([]string{}, layout.ServiceFiles...), layout.Dependencies...) {
 		paths[path] = "dependency"
@@ -525,4 +541,82 @@ func (r contextReader) Read(p []byte) (int, error) {
 		return 0, err
 	}
 	return r.reader.Read(p)
+}
+
+// PackageServices keeps the landing member AND the source credential
+// association, independently of ordinary Client/B membership.
+func PackageServices(source deploy.CurrentBundleConfig) ([]PackageServiceMember, error) {
+	var p policy.TrafficPolicyDocument
+	if err := json.Unmarshal(source.TrafficPolicyJSON, &p); err != nil {
+		return nil, err
+	}
+	if err := p.ValidateFull(); err != nil {
+		return nil, err
+	}
+	var root struct {
+		Inbounds []struct {
+			Tag, Protocol string
+			Settings      struct{ Clients []struct{ Email, ID string } }
+		}
+		Outbounds []struct {
+			Tag, Protocol string
+			Settings      struct{ ID string }
+		}
+	}
+	if err := json.Unmarshal(source.CompleteConfig, &root); err != nil {
+		return nil, err
+	}
+	services := map[string]policy.ServiceTrafficIdentity{}
+	tags := map[string]string{}
+	for _, v := range p.ServiceIdentities {
+		services[v.ServiceID] = v
+	}
+	for _, v := range p.InboundIdentities {
+		tags[v.ObjectID] = v.XrayTag
+	}
+	var result []PackageServiceMember
+	for _, m := range p.InboundMemberships {
+		for _, id := range m.ServiceIDs {
+			service := services[id]
+			auth := ""
+			for _, in := range root.Inbounds {
+				if in.Tag == tags[m.InboundID] && in.Protocol == "vless" {
+					for _, c := range in.Settings.Clients {
+						if c.Email == service.XrayUserStatIdentity {
+							if auth != "" {
+								return nil, errors.New("package service member is duplicated")
+							}
+							auth = c.ID
+						}
+					}
+				}
+			}
+			if auth == "" {
+				return nil, errors.New("complete Bundle service member is missing")
+			}
+			digest := sha256.Sum256([]byte(auth))
+			result = append(result, PackageServiceMember{LinkID: service.LinkID, ServiceID: service.ServiceID, Version: service.Version, Role: "landing", InboundID: m.InboundID, StatIdentity: service.XrayUserStatIdentity, AuthenticationSHA256: hex.EncodeToString(digest[:])})
+		}
+	}
+	outTags := map[string]string{}
+	for _, v := range p.OutboundIdentities {
+		outTags[v.ObjectID] = v.XrayTag
+	}
+	for _, v := range p.RelayOutbounds {
+		auth := ""
+		for _, out := range root.Outbounds {
+			if out.Tag == outTags[v.OutboundID] && out.Protocol == "vless" {
+				if auth != "" {
+					return nil, errors.New("package relay outbound is duplicated")
+				}
+				auth = out.Settings.ID
+			}
+		}
+		if auth == "" {
+			return nil, errors.New("complete Bundle relay outbound authentication is missing")
+		}
+		digest := sha256.Sum256([]byte(auth))
+		result = append(result, PackageServiceMember{LinkID: v.LinkID, ServiceID: v.ServiceID, Version: v.Version, Role: "source", OutboundID: v.OutboundID, AuthenticationSHA256: hex.EncodeToString(digest[:])})
+	}
+	return result, nil
 }

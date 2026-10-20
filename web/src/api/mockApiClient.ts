@@ -1,3 +1,4 @@
+import type { RelayView, RelayCreate, RelayConnection, RelayMutation } from './types';
 import type { CloudflareProvider, CreateCloudflareProvider, CertificateHostname, CreateCertificateHostname, CertificateProfile, CreateCertificateProfile, CertificateStatus } from './types';
 import type { ClientTrafficHistory, ClientTrafficHistoryQuery } from './types';
 import type { NodeScopeHistory, NodeScopeHistoryQuery } from './types';
@@ -167,6 +168,12 @@ const mockAvailableKernels: KernelPackage[] = [
 ];
 
 class MockApiClient implements ApiClient {
+  listRelays(): Promise<Result<RelayView[]>> { return unavailableApiClient.listRelays(); }
+  createRelay(input: RelayCreate): Promise<Result<RelayMutation>> { return unavailableApiClient.createRelay(input); }
+  updateRelay(id: string, patch: Partial<RelayConnection>): Promise<Result<RelayMutation>> { return unavailableApiClient.updateRelay(id,patch); }
+  deleteRelay(id: string): Promise<Result<RelayMutation>> { return unavailableApiClient.deleteRelay(id); }
+  deployRelay(id: string): Promise<Result<TaskRecord[]>> { return unavailableApiClient.deployRelay(id); }
+
   backupController(signal?: AbortSignal): Promise<Result<ControllerBackup>> { return unavailableApiClient.backupController(signal); }
   previewControllerRestore(file: File, signal?: AbortSignal): Promise<Result<ControllerRestorePreview>> { return unavailableApiClient.previewControllerRestore(file, signal); }
   restoreController(file: File): Promise<Result<TaskRecord>> { return unavailableApiClient.restoreController(file); }

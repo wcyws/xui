@@ -46,11 +46,11 @@
 | GET | `/api/v1/nodes/{id}/traffic` | C02-F37：bodyless/path唯一目标 | C23-F04：按需SSH持久四scope与read_at；不采集/入账 | PM10；[完整合同](../pm/PM10/workers/node-a-traffic.md) |
 | POST | `/api/v1/nodes/{id}/traffic/reset` | C02-F38：bodyless/path唯一目标 | C23-F06：HTTP202原queued九字段Task；手动读取本次commit与执行结果 | PM10；[完整合同](../pm/PM10/workers/node-a-traffic.md) |
 | GET | `/api/v1/clients/{id}/traffic` | C02-F40：bodyless/common envelope | C23-F05：同库身份检查→原Ledger；Usage空/零与全部水位 | PM10 |
-| GET | `/api/v1/relays` | C02-F41 | C20-F11 | PM11 |
-| POST | `/api/v1/relays` | C02-F42 | C20-F01 | PM11 |
-| PATCH | `/api/v1/relays/{id}` | C02-F43 | C20-F07 | PM11 |
-| DELETE | `/api/v1/relays/{id}` | C02-F44 | C20-F08 | PM11 |
-| POST | `/api/v1/relays/{id}/deploy` | C02-F45 | C20-F13 | PM11 |
+| GET | `/api/v1/relays` | C02-F41 | C20-F11 | PM11；[正常单层合同](#正常单层-vlessrawreality-relay-2143) |
+| POST | `/api/v1/relays` | C02-F42 | C20-F01 | PM11；[正常单层合同](#正常单层-vlessrawreality-relay-2143) |
+| PATCH | `/api/v1/relays/{id}` | C02-F43 | C20-F07 | PM11；[正常单层合同](#正常单层-vlessrawreality-relay-2143) |
+| DELETE | `/api/v1/relays/{id}` | C02-F44 | C20-F08 | PM11；[正常单层合同](#正常单层-vlessrawreality-relay-2143) |
+| POST | `/api/v1/relays/{id}/deploy` | C02-F45 | C20-F13 | PM11；[正常单层合同](#正常单层-vlessrawreality-relay-2143) |
 | POST | `/api/v1/nodes/{id}/certificates/issue` | C02-F46 | C21-F07 | PM12；[#2127正常入口与wire](#证书正常入口与-node-自治-2127)，本分支已注册/外部整链待验 |
 | POST | `/api/v1/nodes/{id}/certificates/renew` | C02-F47 | C21-F08 | PM12；[#2127正常入口与wire](#证书正常入口与-node-自治-2127)，本分支已注册/外部整链待验 |
 | GET | `/api/v1/nodes/{id}/certificates` | C02-F48 | C21-F09 | PM12；[#2127正常入口与wire](#证书正常入口与-node-自治-2127)，本分支已注册/外部整链待验 |
@@ -108,6 +108,16 @@
 | GET | `/api/v1/core/versions/official` | C02-F01领域adapter | C18-F02 | PM07；无 → versions |
 | DELETE | `/api/v1/nodes/{id}/core/versions/{version}` | C02-F01领域adapter | C18-F08 | PM07；version → Task |
 
+### 正常单层 VLESS+RAW+REALITY Relay #2143
+
+正常 Xray 页 `Encrypted Relay` 选择当前已保存源入站、不同现存 landing Node 和明确代理连接；不读取未 Save 的本地编辑。Create 的对象平铺为 `source_node_id/landing_node_id/source_inbound_ids/mode/landing_address/landing_listen/landing_port/reality_target/server_name/fingerprint/flow`，mode 仅 `vless_raw_reality`，flow 为空或 `xtls-rprx-vision`。地址/端口/REALITY 六项明确提供，flow 可省略为空；代理地址独立于 SSH 管理地址。PATCH 仅上述 Connection 七字段的可选 patch，Node 对/模式/选中入口固定；POST deploy 的 body 为 `{}`。create/update/deploy 拒绝非对象、null 与 unknown 字段，无输入 aliases；错误类型/非法值沿原 common/domain 映射。GET 无 filter override，DELETE 仅 path ID，不解释 body。
+
+五接口成功均为 200 common envelope。GET data 为安全 View 数组：`id/source_node_id/landing_node_id/mode/version/source_inbound_ids/source_outbound_id/landing_inbound_id/landing_outbound_id/connection/created_at/updated_at`。connection 含上述七连接字段；不含私有 service UUID、stat key、REALITY private key。Create/Update/Delete data 为 `{link,saved}`，saved 按 landing/source 给 `node_id/draft_version/last_applied_revision/requires_push`；Delete 的 link 是已删定义摘要。两端保存与 link 在同一原事务提交，失败零 partial，Save 不 Push。Update 保稳定身份；Delete 需用户先在原 Xray 控件明确解除活引用并 Save，引用/Binding blocker 返回真实 path，不自动直连、级联普通用户或清账。
+
+deploy data 是原九字段 TaskResponse 数组 `[landing,source]`：landing kind=`relay.deploy`，source kind=`node.push`。原 Task payload 的可缺 `relay` 为 `{link_id,version,role,source_task_id?}`，其它 PushResult 保持；status 的 domain `success` 仍仅投影为 `succeeded`。同库先冻结 link/两端，再原 immutable revision/full policy/Bundle；原唯一 Dispatcher/Runner 先落地实际 Apply/Finalize/result 持久 applied，才同步执行准备好的 source。落地失败 source 为 `failed` 且 `outcome=not_executed/error_code=relay.landing_not_applied`；source 失败保落地已 applied 事实。接受不表示成功，unknown 不自动重放；网页只显示原 phase/progress/payload，不造百分比或阶段。
+
+可信 service reader 从同 DB supplied Tx 核 link/两端 owned 对象及当前保存选中路由，注入 Validate/Compile/Frozen；不由 UI `service_uuid`、UUID 格式或前缀授信。普通 GlobalClient/Binding/B 只在入口，服务仅继承 Node/入站 A；真实两端、online、包兼容和 PM 不同输入验收状态只取 [唯一任务](../pm/PM11/workers/normal-reality-relay.md)，本接口同步不表示运行已验收。
+
 ### Node 完整自治包与恢复 #2139
 
 `xui-node-v1` 包含一致Node DB、实际引用的完整未过滤Bundle、准确Agent/CLI/Core/配置/service/assets、已安装PEM/key及ACME profile/account/domain/client私有原件；manifest仅安全清单、摘要、版本/架构和真实cut_at/core_stopped_at。当前可读四scope/A/周期/manual/fixed事实先保全，灾损取包点并披露未保存用量/编辑/清零缺口；当前中心身份/Binding/B/账本保留，全部包成员当前限制先写候选再首次受限启动。原件保全、DB安装、坐标和真实运行/F05各自取证，不导入Draft/LastApplied或隐式Push。产品权威和最小材料取[PM14唯一Node任务](../pm/PM14/workers/node-recovery.md)。
@@ -115,6 +125,8 @@
 正常CLI固定`xnode state <动作> --json`且只读canonical AgentConfig：`export`走原UDS；`preview --file /absolute/package`纯校验；`prepare --id <原TaskID> --file /absolute/package`在活动Agent准备交回后，于该unit外真实stop/wait并保全；`import`从stdin严格读取本次StateImportPlan，旧进程退出后才安装/启动新RunAgent；`status --id <原TaskID>`只读原安全收据。`inbox`只创建本次私有上传staging，不启动业务。`cleanup --file <本次精确路径>`仅释放StateDB父目录下规范的`.node-capture-*/node-state.tar.gz`或`.node-upload-*/selected.tar.gz`请求产物；不扫描、不清已接受Task/candidate/original/recovery或旧备份。CLI import不同于Agent IPC的state.import：后者仅准备交回，不换库或等待自己停止；干净目标无需已有业务Agent，也不能绕过中心协调。接口失败保原有效data和安全error/非零退出，不公开私密原文。
 
 StateImportPlan绑定restore_id/node_id/package_sha256，basis含`kind=explicit_node_restore`、同Node/ID/包、established_at、每历史client的真实start_uplink/start_downlink与中央booked_uplink/booked_downlink、可缺previous依据，另含全部包成员本次当前eligibilities。Node原累计不变，后续traffic可缺recovery字段随NodeDB保存；原纯F11对方向使用E=S+(H−S0)，原usage/watermark/正新增history同事务，重复/迟到不重扣，也供较旧Controller视图消费。unknown沿同Task和此原ID只读核对，持久payload不重建破坏性授权。
+
+#2143 新包的可缺 `manifest.services` 独立于普通 `members`，每项为 `link_id/service_id/version/role/authentication_sha256` 及对应 `inbound_id/stat_identity`（landing）或 `outbound_id`（source）。Node 从完整 policy/raw config 重新派生并核一致，Controller 在 preview 与执行前核当前保存 link/version/owned 关联和认证摘要；删除或不兼容即拒绝，无新 request 字段，不补造 link/Client/Binding。无 Relay 的旧包缺此字段保持原兼容；`MembersVerified` 仍只数普通 members。
 
 ### Controller 状态包与恢复 #2133
 
@@ -261,7 +273,7 @@ PM16 C29-F04网页仅显式保存改变的四组typed值并重读持久结果；
 
 F05 返回 error 且 findings 非空时，handler 运输该配置报告，直接 `HandleValidateDraft` 方法仍返回原 provider error/cause；writer 失败与其 join。error 且无 finding 的读取/事务/服务运行失败走 common error envelope，绝不伪装为成功报告。缺 Draft 404 且不创建；其他沿 common 映射，私有码/未知 500。公共 Result/envelope 不改，不新增 API_DRAFT_VALIDATE 错误码；该标识仅事件名。
 
-`BuildController` 复用同一 caller-owned DB/transactor 与 Draft/Client repositories 构造真实 ValidationService，注入 `Services.DraftValidator`；`BuildRouter` 已将 `NewValidateHandler(DraftValidator)` 注册到本 POST，生产接线见 [PM00 task](../pm/PM00/workers/draft-validate-composition.md)。只读已有保存配置，不编译、不保存/初始化、不推进 applied、不 Push；模型校验通过不表示 compiler-only Core/API/raw patch 或 Push 通过。精确接口及真实持久验证见 [PM17 F19 task](../pm/PM17/workers/c02-f19-validate-draft-http.md)。
+`BuildController` 复用同一 caller-owned DB/transactor 与 Draft/Client repositories 构造真实 ValidationService，另将与 Preview/Frozen 相同的 typed supplied-tx RelayReader 注入共用 readPreviewSnapshot→buildInput→BuildNodeIR；reader 只读当前保存 link/两端 owned 对象，不用默认伪来源。旧三参 caller 保持，HTTP request/response 不变。注入 `Services.DraftValidator`；`BuildRouter` 已将 `NewValidateHandler(DraftValidator)` 注册到本 POST，生产接线见 [PM00 task](../pm/PM00/workers/draft-validate-composition.md)。只读已有保存配置，不编译、不保存/初始化、不推进 applied、不 Push；模型校验通过不表示 compiler-only Core/API/raw patch 或 Push 通过。精确接口及真实持久验证见 [PM17 F19 task](../pm/PM17/workers/c02-f19-validate-draft-http.md)。
 
 PM16 C29-F04网页显式POST{}校验中心已保存配置；ok:true且valid:false仍显示配置失败及真实finding，不暗中保存浏览器文本。
 
@@ -269,9 +281,11 @@ PM16 C29-F04网页显式POST{}校验中心已保存配置；ok:true且valid:fals
 
 `POST /api/v1/nodes/{id}/draft/compile` 使用path id与request context，一次调用 `DraftCompiler.CompilePreview`。body `{}` 经common.DecodeJSON空struct；null及unknown字段按原生decoder接受但无override含义，空body/错误类型/尾随值为API_BAD_JSON。target/Core/API/raw patch仅来自F06同次保存Document。
 
-普通 VLESS 上游认证仅来自同次保存 `outbounds[].vless.id`/可选 `level`，由原 F06→BuildNodeIR→C17-F03 输出完整 flat settings；内部来源保持原 gate，缺/双来源或内部 level 为原 typed 构建/编译失败且无完整产物。完整行为和官方 Core 消费证明取 [#2081](../pm/PM05/workers/vless-upstream-draft.md)，HTTP 不改写最终 JSON，不生成或借用入口认证。
+普通 VLESS 上游认证仅来自同次保存 `outbounds[].vless.id`/可选 `level`，由原 F06→BuildNodeIR→C17-F03 输出完整 flat settings；普通内部来源保持原 gate，缺/双来源或内部 level 为原 typed 构建/编译失败且无完整产物；#2143 仅同库可信 RelayReader 的准确 owned 对象走专属投影，不放开普通 Copy/Create 的内部来源门禁。完整行为和官方 Core 消费证明取 [#2081](../pm/PM05/workers/vless-upstream-draft.md)，HTTP 不改写最终 JSON，不生成或借用入口认证。
 
-成功200 common envelope，data为CompileDraftResponse，顶层 `node_id/core_type/target_version/api_address/config/json/client_identities/inbound_bindings/outbound_identities/warnings/validation/trace`；`json`以RawMessage返回最终JSON对象，其余provider值与嵌套类型不重塑，不base64、不重编译。缺Draft404且不建行；其他错误沿common映射，私有码/未知错误500，直接方法保留provider/writer cause。API_DRAFT_COMPILE是事件标识而非新错误码。无保存/version/applied/Push。PM00 [#1286](https://github.com/wcyws/xui/pull/1286)已实施并通过独立验收：同一DB/transactor与真实Draft/Client repositories构造PreviewService，经Services注入`NewCompileHandler(DraftCompiler)`并由BuildRouter注册本POST；[tracking #17](https://github.com/wcyws/xui/issues/17)记录合并及生命周期终态。精确合同与验证见[PM17 F20 task](../pm/PM17/workers/c02-f20-compile-draft-http.md)。
+成功200 common envelope，data为CompileDraftResponse，顶层 `node_id/core_type/target_version/api_address/config/json/client_identities/inbound_bindings/outbound_identities/service_identities/relay_outbounds/warnings/validation/trace`；`json`以RawMessage返回最终JSON对象，其余provider值与嵌套类型不重塑，不base64、不重编译。缺Draft404且不建行；其他错误沿common映射，私有码/未知错误500，直接方法保留provider/writer cause。API_DRAFT_COMPILE是事件标识而非新错误码。无保存/version/applied/Push。PM00 [#1286](https://github.com/wcyws/xui/pull/1286)已实施并通过独立验收：同一DB/transactor与真实Draft/Client repositories构造PreviewService，经Services注入`NewCompileHandler(DraftCompiler)`并由BuildRouter注册本POST；[tracking #17](https://github.com/wcyws/xui/issues/17)记录合并及生命周期终态。精确合同与验证见[PM17 F20 task](../pm/PM17/workers/c02-f20-compile-draft-http.md)。
+
+#2143 `service_identities` 的嵌套字段原样为 `ServiceID/LinkID/Version/CoreEmail`，`relay_outbounds` 为 `ServiceID/LinkID/Version/OutboundID`；`inbound_bindings` 增加 `ServiceIDs`，`trace` 增加 `service`。Go provider 的 nil/空数组及字段大小写原样运输，不将 service 填入普通 client_identities，不重塑为新的 DTO。
 
 PM16 C29-F04网页显式POST{}预览中心已保存配置的完整后端产物；json由Compiler提供，缺Profile等真实错误保持失败。编辑/保存使旧预览失效，不捏造跨请求源Draft版本绑定，不Push。
 
@@ -623,7 +637,9 @@ Node request 为NDJSON：`schema_version:"command.xui/v1"`、`request_id`、`com
 
 [#2075](../pm/PM09/workers/node-online-observation.md)的可缺 `xray_online` 沿同一 `value/duration_ns/error`：成功value含 `node_id/source/revision_id/core_type/core_version/observed_at/client_ids`，source固定 `xray.stats.GetAllOnlineUsers`，当前Core/version为xray/26.7.28，ClientID原值排序去重且成功空为[]。只在原owner亲历安装来源、实际有效flag与同代已核且RPC成功时可消费；旧缺段/未启用/来源缺证/跨代/未知key/RPC失败独立不可用，畸形只隔离本段。安全原因限 `source_unavailable/not_enabled/unsupported/generation_changed/read_failed/identity_unknown/invalid` 的xray_online前缀，内部cause保留，不公开IP/boot/file/API/credential。原polling/同库raw/latest及历史raw自然保段，成功NodeID按完整保存/安全详情共用guard核实际目标；HTTP安全value失败为null、duration_ns为精确十进制string，CLI仍原int64。Dashboard原同份Node detail GET显示列表长度为身份数及原observed_at/received_at/read_at，不跨Node求和冒人数，该#2075来源片不新增endpoint/调度/表；当前每Node在线身份历史由[#2077](../pm/PM09/workers/node-online-history.md)沿原resource-history/Statistics资源面板消费；读取不采集/恢复/改window或blocked，不以RuntimeConfirmation/配额成功作在线定义，新flag不加入原流量/Apply gate。
 
-可缺扩展 `runtime_confirmation` 独立使用 `value/duration_ns/error`；旧缺段 unavailable，扩展畸形或 provider 错误只使确认不可消费，不污染原五段。value 安全字段为 `node_id/revision_id/core_type/core_version/core_boot_id/observed_at/confirmed/reason/limits`，时间 UTC RFC3339Nano。limits 仅含 mode/quota/cycle、ClientID 资格/原因/到期及 scope(type/id)/allowed/reason 决定；不含内部 Plan、maps、tag/email、API、配置、二进制路径或认证。缺证使用 no_live_window/window_invalid/limits_unconfirmed，未证明 revision/Core/boot 留空且 limits=null；provider 错误以固定 runtime_confirmation 阶段码导出，内部 cause 保留。完整必填/空值和可消费规则见 [#1823 合同](../pm/PM09/workers/runtime-confirmation.md)。
+#2143 online 只排除同代可信 service map 精确命中的官方 Core stat key；其它未知 key 仍为 identity_unknown/unavailable，不能按前缀或 UUID 泛化跳过。普通 client_ids 的安全 wire 与原历史观察语义不变。
+
+可缺扩展 `runtime_confirmation` 独立使用 `value/duration_ns/error`；旧缺段 unavailable，扩展畸形或 provider 错误只使确认不可消费，不污染原五段。value 安全字段为 `node_id/revision_id/core_type/core_version/core_boot_id/observed_at/confirmed/reason/limits`，时间 UTC RFC3339Nano。limits 仅含 mode/quota/cycle、ClientID 资格/原因/到期及 scope(type/id)/allowed/reason 决定；#2143 的内部服务决定 scope.type=service，与普通 client 分开，仅继承 Node/入站 A；不含内部 Plan、maps、tag/email、API、配置、二进制路径或认证。缺证使用 no_live_window/window_invalid/limits_unconfirmed，未证明 revision/Core/boot 留空且 limits=null；provider 错误以固定 runtime_confirmation 阶段码导出，内部 cause 保留。完整必填/空值和可消费规则见 [#1823 合同](../pm/PM09/workers/runtime-confirmation.md)。
 
 用户资格payload与返回严格取下方 #1809 六字段命令合同。贡献输入表达稳定node/user、累计来源、累计值及采集信息；精确编码由PM10和PM09统一，不能将未冻结的重置周期行为隐藏为字段默认值。
 

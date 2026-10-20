@@ -56,7 +56,7 @@ catalog按导航实读CSV/MD同文及差异、直接边和API：C01-F26、C19-F0
 新增值的精确字段如下（Go组织可调整，语义不变）：
 
 - `node_id`、`revision_id`、`core_type`、`core_version`、`core_boot_id`、`observed_at`（UTC RFC3339Nano），`confirmed`（bool），`reason`（稳定安全原因，成功空），`limits`（unknown时null）。unknown 时未证明的 revision/Core/boot 字段为空，不从旧行补。
-- `limits` 为本次**安全 effective 投影**：`node_usage_mode`、`node_quota_bytes`、`node_cycle_usage`；`client_eligibilities` 只含原 `client_id/eligible/reason/expires_at`（显式null或UTC时间）；`decisions` 只含 scope `{type,id}`、`allowed`、`reason`，按当前Plan投影Node/入站/Client决定。不原样编码内部Plan、maps/tag/email、API/binary/config路径、原Bundle/策略JSON或认证；不把旧 receipt.Recorded 当全量当前决定（后续F05可能没有新的Recorded）。
+- `limits` 为本次**安全 effective 投影**：`node_usage_mode`、`node_quota_bytes`、`node_cycle_usage`；`client_eligibilities` 只含原 `client_id/eligible/reason/expires_at`（显式null或UTC时间）；`decisions` 只含 scope `{type,id}`、`allowed`、`reason`，按当前 Plan 投影 Node/入站/普通 Client 决定；可信内部成员的 scope.type=service，ID 为 ServiceID，只继承 Node/入站 A，不混入普通 client_eligibilities/B。此 [Relay 直接兼容](../../PM11/workers/normal-reality-relay.md)不改变原完整 Apply/同代窗口门槛；Agent 重启仍不继承确认收据。不原样编码内部Plan、maps/tag/email、API/binary/config路径、原Bundle/策略JSON或认证；不把旧 receipt.Recorded 当全量当前决定（后续F05可能没有新的Recorded）。
 - 输入来源/完整Apply/窗口门槛不满足为正常观察 `confirmed=false`，reason限定 `no_live_window` / `window_invalid` / `limits_unconfirmed`；provider执行失败同时保 `error` 的安全 code/阶段，例如 `runtime_confirmation.source_failed`、`counter_failed`、`runtime_read_failed`、`owner_stopped`，内部 error 保cause，公共段不回显路径/配置或底层stderr。取消或协议失败同样不得确认。整体 snapshot `ok=true`仍不表示ready。
 - PM07 原 `SnapshotObservation` 增该安全typed确认值/可用性，继续保存原RequestID、实际持久标识及分段观察；`PushResult`可以记录 `confirmation` 或在 observation 内保留这一字段，Task九字段不变。只有实际读取结果才能写本段，不生成“未执行”阶段或伪日志。原Apply失败data/recovery原样保留。
 

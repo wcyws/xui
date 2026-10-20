@@ -118,7 +118,7 @@ func ParseRuntimeConfirmation(raw []byte) (RuntimeConfirmation, error) {
 			return RuntimeConfirmation{}, bad
 		}
 		d := value.Limits.Decisions[i]
-		if d.Scope.ID == "" || (d.Scope.Type != "node" && d.Scope.Type != "inbound" && d.Scope.Type != "client") || (d.Allowed && d.Reason != "") || (!d.Allowed && d.Reason == "") {
+		if d.Scope.ID == "" || (d.Scope.Type != "node" && d.Scope.Type != "inbound" && d.Scope.Type != "client" && d.Scope.Type != "service") || (d.Allowed && d.Reason != "") || (!d.Allowed && d.Reason == "") {
 			return RuntimeConfirmation{}, bad
 		}
 	}

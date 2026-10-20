@@ -14,6 +14,7 @@ import (
 // artifact produced from the same preview read. It is a per-call carrier, not
 // a second editable identity store or a deep immutable object.
 type FrozenCompilation struct {
+	Relays   []xraymodel.RelayProjection
 	Draft    Draft
 	Bindings []controllerclients.NodeClientBinding
 	Clients  []controllerclients.GlobalClient
@@ -37,7 +38,7 @@ func (s *PreviewService) CompileFrozen(ctx context.Context, nodeID string) (Froz
 		return FrozenCompilation{}, previewError(derrors.CodeUnavailable, "preview service is unavailable", "dependencies", nodeID, "service", nil)
 	}
 
-	snapshot, err := readPreviewSnapshot(ctx, nodeID, s.tx, s.drafts, s.clients)
+	snapshot, err := readPreviewSnapshot(ctx, nodeID, s.tx, s.drafts, s.clients, s.relays)
 	if err != nil {
 		return FrozenCompilation{}, err
 	}
@@ -69,6 +70,7 @@ func (s *PreviewService) CompileFrozen(ctx context.Context, nodeID string) (Froz
 	}
 
 	return FrozenCompilation{
+		Relays:   snapshot.relays,
 		Draft:    snapshot.draft,
 		Bindings: snapshot.bindings,
 		Clients:  snapshot.clients,

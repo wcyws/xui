@@ -27,11 +27,22 @@ var ErrBuildVLESSInboundIR = derr.New(CodeBuildVLESSInbound, "vless inbound inpu
 // transport/security configurations remain separate from protocol payloads.
 type ResolvedInbound struct {
 	ir.ResolvedInbound
+	Services  []ServiceMember
 	Transport transport.Config
 	Security  security.SecurityConfig
 	Sockopt   advanced.SockoptConfig
 	FinalMask advanced.FinalMaskConfig
 	XMUX      advanced.XMUXConfig
+}
+
+// ServiceMember comes only from the Controller's transaction-bound Relay
+// reader. It is never a GlobalClient or a persisted Draft membership.
+type ServiceMember struct {
+	ServiceID    string
+	LinkID       string
+	Version      int64
+	UUID         string
+	StatIdentity string
 }
 
 // InboundIR is the typed PM05 view of one VLESS or Hysteria2 inbound. It
@@ -58,6 +69,9 @@ type InboundIR struct {
 // ClientIR is one typed protocol client entry. VLESS UUID/flow and Hysteria2
 // auth remain separate fields and are never treated as server security.
 type ClientIR struct {
+	ServiceID     string `json:"service_id,omitempty"`
+	RelayLinkID   string `json:"relay_link_id,omitempty"`
+	RelayVersion  int64  `json:"relay_version,omitempty"`
 	ID            string `json:"id"`
 	UUID          string `json:"uuid"`
 	Email         string `json:"email,omitempty"`
@@ -133,6 +147,12 @@ func BuildVLESSInboundIR(inbound ResolvedInbound, clients []ir.GlobalClient) (In
 			Email: clientEmail(inbound.ClientRefs, client.ID),
 			Flow:  payload.Flow,
 		})
+	}
+	for _, service := range inbound.Services {
+		if len(clients) != 0 || inbound.Transport.Kind != transport.KindRaw || inbound.Security.Kind != security.KindReality || service.ServiceID == "" || service.LinkID == "" || service.Version < 1 || service.StatIdentity == "" || !validUUIDText(service.UUID) {
+			return InboundIR{}, buildVLESSError(inbound.ID, "relay service membership is invalid", "services")
+		}
+		out.Clients = append(out.Clients, ClientIR{ID: service.ServiceID, ServiceID: service.ServiceID, RelayLinkID: service.LinkID, RelayVersion: service.Version, UUID: service.UUID, Email: service.StatIdentity, Flow: payload.Flow})
 	}
 
 	return out, nil

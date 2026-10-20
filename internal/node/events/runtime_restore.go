@@ -259,6 +259,14 @@ func ValidateContents(ctx context.Context, p *RuntimePackage) error {
 	if !reflect.DeepEqual(members, p.Manifest.Members) {
 		return errors.New("Node package complete member evidence differs")
 	}
+	serviceMembers, err := PackageServices(source)
+	if err != nil {
+		return err
+	}
+	if !reflect.DeepEqual(serviceMembers, p.Manifest.Services) {
+		return errors.New("Node package complete service evidence differs")
+	}
+
 	assets, err := runtimeAssetNames(source.CompleteConfig)
 	if err != nil {
 		return err

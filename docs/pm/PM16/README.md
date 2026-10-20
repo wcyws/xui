@@ -527,7 +527,7 @@ Web开发、API边界与生产构建见 [WEB.md](WEB.md)。
 
 - UI明确区分中心保存、未应用变更、Push阶段、实际运行结果与失败/恢复结果；节点页只有一套运行配置，不显示A/B Slot管理。
 - 节点A独立额度与跨节点用户B额度分开显示；呈现数据时间、离线/待补账/限制同步结果，不声称离线时实时全局硬限额。字段消费后端真实合同，不在前端计算第二套账本。 #2050 当前/最近 B fixed 计划、中心提交、那次 F12 与未记录收据在独立 ClientCyclePanel 分列；GET/Refresh不触发周期或同步，历史结果不证明当前执行。
-- 配置保存不等于生效，Task接受不等于成功；只消费真实REST DTO，未实现能力继续unavailable，禁止production mock。
+- 正常 Xray 页 [RelayPanel](../PM11/workers/normal-reality-relay.md)只选已保存源入站/不同 landing，以真实五 HTTP 保存两端并显式部署；维护保稳定身份，删除须原控件先改引用/Save。父 mutation busy/Node或API切换阻迟到，失败保输入/code/request_id；原九字段 Task 和 raw progress 不造百分比/阶段。配置保存不等于生效，Task接受不等于成功；只消费真实REST DTO，未实现能力继续unavailable，禁止production mock。
 - [普通 VLESS 上游 #2081](../PM05/workers/vless-upstream-draft.md)已交显式 id/可选 uint32 level 的原 Save/重开/完整 Compile 与未改官方 Core 消费；内部 RAW+REALITY/canonical UUID gate 保持。[#2083 六连接控件](workers/outbound-vless-upstream-form.md)已接已有普通 RAW/XHTTP/WS/gRPC 上游，id absent/null/空仍可显式修复；[#2085 WS5/gRPC8](workers/outbound-vless-ws-grpc-form.md)补 matching transport 十三字段，PM 独立双目标新 DB-key 正常 embedded SPA/原 Save/同库新 Controller-browser 回读/完整 literal Compile 与原认证失败恢复已通过。原六连接/内部凭据/全部未改 arm 及身份 Binding/A-B 历史保持，非空内部/双来源不转换；local lossless、typed 规范化与 renderer/网络效果分层。[#2087客户端TLS十三字段](workers/outbound-vless-tls-form.md)与[#2089 XHTTP/gRPC客户端REALITY五字段](workers/outbound-vless-reality-form.md#pm-独立审查与生产亲验)已接同一Save/重开/完整Compile链并经PM独立亲验，旧RAW五字段保持；[#2091 XHTTP27/同级XMUX6](workers/outbound-vless-xhttp-form.md#实际实现材料与-pm-独立验收)已接相同链并经PM预封不同输入/完整literal独立亲验。独立 DownloadSettings 取上方 #2095 当前合同；普通同节点Copy取上方#2111当前合同、普通两轴切换取#2099；其余未交协议安全字段、内部VLESS-Relay Copy及完整Relay仍原owner后继；普通跨节点Copy取#2117，无新HTTP/身份来源；未改#2081 Core网络按固定版本复用。
 
 ## 当前状态

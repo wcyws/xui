@@ -81,18 +81,14 @@
 
 | 功能问题 | 项目 | 参考内容 |
 |---|---|---|
-| 一键中转流程 | `xeefei/X-Panel` | 入口/落地联动和产品步骤 |
+| 中转配置交互 | `xeefei/X-Panel` | 固定源码实际证明单面板出站 CRUD、template 保存及另行本地 restart；双 Node 编排由 XUI 原 provider 集成，完整取舍见本题任务 |
 | 协议字段 | `XTLS/Xray-core` | VLESS/RAW/REALITY/HY2 事实 |
 
 实现细节按 [USER_REQUIREMENTS 的“参考项目与提问顺序”](../../user/USER_REQUIREMENTS.md#参考项目与提问顺序)执行：先实际阅读适用参考源码、模板与调用流程，再结合 XUI 择优；记录 commit、文件及采用/不采用原因。需要本地副本时放到 `reference_projects/<owner>__<repository>/`，不把本地未缓存当作没有参考。
 
-## 建议起步
+## 生产入口
 
-1. `C01-F45` — `RelayRepo.Create(ctx, relay)`
-2. `C20-F02` — `BuildRelayPreset(mode)`
-3. `C20-F09` — `ValidateRelayEncryption(link)`
-
-建议起步仅为原始依赖顺序；恢复前先核对真实代码和已有接口，不重复派遣已完成能力。新Worker任务在 `workers/` 下按PM路由模板落盘，完成后同步本文件与任务证据。
+正常 Xray 工作区通过五个 Relay REST adapters 调用 `Service` 的 Create/List/Update/Delete 和 `Deployer.DeployRelayLink`。`BuildController` 将同一 service 注入 Validate/Preview/Frozen 与完整包成员验证；部署 handler 复用原 TaskRunner/Dispatcher/Push prepared executor。实际方法、字段和直接调用边分别取 [现行 API](../../catalog/API_COMMANDS.md#正常单层-vlessrawreality-relay-2143)、[函数合同](../../catalog/FUNCTION_CONTRACTS.md)与下方唯一任务。
 
 ## 完成定义
 
@@ -103,17 +99,18 @@
 - 使用过 Reference 时，已记录 commit、查看文件、采用和拒绝内容。
 - 本领域 current、任务证据、接口交接与历史索引已同步，跨 ownership 文档缺口已交给 owning Role 并记录处理状态。
 
-## 当前领域合同（2026-09-12）
+## 当前领域合同
 
 - Relay配置先在中心持久保存，再由显式Push按入口/落地依赖应用；部分节点失败必须报告各节点实际运行结果，不能以单一成功掩盖半完成。
 - 终端用户B在入口认证身份处计入，节点A各自计量；Relay服务身份不冒充普通用户B，避免同一用户跨跳重复记账。复用PM10身份/账本与PM07部署结果合同。
+- 当前仅单层 VLESS+RAW+REALITY。link/两端 saved Draft 同库事务，可信内部投影贯通原编译、strict policy 和连续 owner；显式先 landing 真实 applied 再 source。Update 保身份；Delete 由用户先改存活引用并 Save，不自动切直连或级联。完整输入、允许路径、材料和亲验只取下方唯一任务。
 
 ## 当前状态
 
-本轮修订中心保存/Push和Relay身份记账合同，不宣称实现或运行验收；实际能力与依赖按fresh代码/Issue核对。
+正常单层 VLESS+RAW+REALITY Relay 已由唯一 integrating `PM11-2143` 与正式 `WORKER-PM11-2144` 接通，完整合同和证据取 [#2143 唯一任务](workers/normal-reality-relay.md)。五旧仓储 PR 原实现直接移植，supplied-tx adapter 与前向3014接入原生产组合迁移，实际26条/最高3014、重跑0条。原生成、Task、连续 owner 和账本直接复用；UI Save 与显式双端应用分开，Update 保身份，Delete 先由用户解除引用并 Save，再删除精确 owned 对象及分别 Push。无批准产品债。
 
-本轮仅文档修订，没有启动正式PM/Worker或核验远端GitHub生命周期；活动任务、分支、PR与实现进度仍按唯一启动链fresh查询。
+PM 本人派前不同输入、新 DB/key/browser、325xx 完整运行已通过：同库原子失败/重开、真实双端出口、两端 A/入口 B去重、在线 service 排除、限制/离线/受限重建、真实失败顺序及完整包新成员兼容、正常维护/删除后双端 applied。前置条件路由反例与严格仅管理态 F05 均已返修并独立核验；必要 current/catalog 源、callee、edge及MD按精确授权闭合，永久 owner 与旧验收证据保持。Worker run-01 保全事故的限定恢复和 PM 初轮握手失败原件均保留，后续实验按实际容量/namespace隔离完成并排空，正常两机运行与旧资源继续保全；精确 PR/Role 及保留原件责任取原 Issue/消息箱，不以静态检查或单个 PASS 代完整验收。
 
 ## 接口与任务证据
 
-暂无本目录Worker任务文件；新任务使用PM路由模板，先落盘明确输入输出、允许路径与证据。
+唯一合同为 [normal-reality-relay.md](workers/normal-reality-relay.md)。真实启动、提交、亲验、合并和子链/资源终态取该任务、#2143 与消息箱；PM 启动 ready 在 assigned `.local/normal-reality-relay/pm-ready.json`。原2139/证书及旧运行证明按版复用，指定树/ref/原件不回收。

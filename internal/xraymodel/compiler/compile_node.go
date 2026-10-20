@@ -49,6 +49,8 @@ type OutboundIdentity struct {
 // CompiledNode is the atomic final artifact returned by CompileNode. Config,
 // JSON, identity maps, and Trace all describe the same final configuration.
 type CompiledNode struct {
+	ServiceIdentities  []ServiceIdentity
+	RelayOutbounds     []RelayOutboundIdentity
 	NodeID             string
 	CoreType           string
 	TargetVersion      string
@@ -114,6 +116,7 @@ func CompileNode(input CompileInput) (CompiledNode, error) {
 		JSON:       config,
 		APIAddress: input.APIAddress,
 		Inbounds:   compiledInbounds,
+		Relays:     input.Node.Relays,
 	}
 	final := config
 	if input.RawPatchPresent {
@@ -139,12 +142,29 @@ func CompileNode(input CompileInput) (CompiledNode, error) {
 	if err != nil {
 		return CompiledNode{}, err
 	}
+	serviceIdentities := compiledInbounds.ServiceIdentities
+	var relayOutbounds []RelayOutboundIdentity
+	if len(input.Node.Relays) != 0 {
+		serviceIdentities = append([]ServiceIdentity{}, serviceIdentities...)
+		relayOutbounds = []RelayOutboundIdentity{}
+		trace["service"] = map[string][]string{}
+		for _, r := range input.Node.Relays {
+			if r.Role == "source" {
+				relayOutbounds = append(relayOutbounds, RelayOutboundIdentity{ServiceID: r.ServiceID, LinkID: r.LinkID, Version: r.Version, OutboundID: r.OutboundID})
+				trace["service"][r.ServiceID] = append([]string{}, trace["outbound"][r.OutboundID]...)
+			} else {
+				trace["service"][r.ServiceID] = append([]string{}, trace["inbound"][r.InboundID]...)
+			}
+		}
+	}
 	jsonBytes, err := RenderCanonicalJSON(final)
 	if err != nil {
 		return CompiledNode{}, compileNodeInputError("final_json", "final JSON rendering failed", err)
 	}
 
 	return CompiledNode{
+		ServiceIdentities:  serviceIdentities,
+		RelayOutbounds:     relayOutbounds,
 		NodeID:             input.Node.Resolved.NodeID,
 		CoreType:           input.CoreType,
 		TargetVersion:      targetVersion,

@@ -131,6 +131,10 @@ func (o *trafficRuntime) observeOnline(ctx context.Context) (metrics.XrayOnline,
 	for _, identity := range policy.ClientIdentities {
 		identities["user>>>"+identity.XrayUserStatIdentity+">>>online"] = identity.ClientID
 	}
+	services := map[string]bool{}
+	for _, v := range policy.ServiceIdentities {
+		services["user>>>"+v.XrayUserStatIdentity+">>>online"] = true
+	}
 	keys, err := xray.NewStatsProvider(o.cfg.Core.APIAddress).GetAllOnlineUsers(ctx)
 	if err != nil {
 		if status.Code(err) == codes.Unimplemented {
@@ -143,6 +147,9 @@ func (o *trafficRuntime) observeOnline(ctx context.Context) (metrics.XrayOnline,
 	}
 	ids := map[string]bool{}
 	for _, key := range keys {
+		if services[key] {
+			continue
+		}
 		id, ok := identities[key]
 		if !ok {
 			return fail("identity_unknown", fmt.Errorf("online key has no paired identity"))

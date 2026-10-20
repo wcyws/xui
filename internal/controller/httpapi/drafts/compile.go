@@ -21,18 +21,20 @@ type DraftCompiler interface {
 // JSON is kept as RawMessage so the final provider-produced document is
 // transported as its JSON value rather than as a base64-encoded byte slice.
 type CompileDraftResponse struct {
-	NodeID             string                      `json:"node_id"`
-	CoreType           string                      `json:"core_type"`
-	TargetVersion      string                      `json:"target_version"`
-	APIAddress         string                      `json:"api_address"`
-	Config             map[string]any              `json:"config"`
-	JSON               json.RawMessage             `json:"json"`
-	ClientIdentities   []compiler.ClientIdentity   `json:"client_identities"`
-	InboundBindings    []compiler.InboundBinding   `json:"inbound_bindings"`
-	OutboundIdentities []compiler.OutboundIdentity `json:"outbound_identities"`
-	Warnings           []ir.Warning                `json:"warnings"`
-	Validation         ir.ValidationReport         `json:"validation"`
-	Trace              compiler.TraceMap           `json:"trace"`
+	ServiceIdentities  []compiler.ServiceIdentity       `json:"service_identities"`
+	RelayOutbounds     []compiler.RelayOutboundIdentity `json:"relay_outbounds"`
+	NodeID             string                           `json:"node_id"`
+	CoreType           string                           `json:"core_type"`
+	TargetVersion      string                           `json:"target_version"`
+	APIAddress         string                           `json:"api_address"`
+	Config             map[string]any                   `json:"config"`
+	JSON               json.RawMessage                  `json:"json"`
+	ClientIdentities   []compiler.ClientIdentity        `json:"client_identities"`
+	InboundBindings    []compiler.InboundBinding        `json:"inbound_bindings"`
+	OutboundIdentities []compiler.OutboundIdentity      `json:"outbound_identities"`
+	Warnings           []ir.Warning                     `json:"warnings"`
+	Validation         ir.ValidationReport              `json:"validation"`
+	Trace              compiler.TraceMap                `json:"trace"`
 }
 
 // CompileHandler serves the Draft compile preview endpoint. Its compiler is
@@ -74,6 +76,8 @@ func (h *CompileHandler) HandleCompileDraft(w http.ResponseWriter, r *http.Reque
 	}
 
 	response := CompileDraftResponse{
+		ServiceIdentities:  compiled.ServiceIdentities,
+		RelayOutbounds:     compiled.RelayOutbounds,
 		NodeID:             compiled.NodeID,
 		CoreType:           compiled.CoreType,
 		TargetVersion:      compiled.TargetVersion,

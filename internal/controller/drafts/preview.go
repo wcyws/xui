@@ -42,17 +42,28 @@ type ClientReader interface {
 	ListBindingsByNodeTx(context.Context, *sql.Tx, string) ([]controllerclients.NodeClientBinding, error)
 }
 
+// RelayReader freezes the privately owned service credential and both saved
+// ends using the very same Controller transaction as ordinary identities.
+type RelayReader interface {
+	ReadRelaysTx(context.Context, *sql.Tx, string) ([]xraymodel.RelayProjection, error)
+}
+
 // PreviewService freezes the persisted Draft and PM04 inputs, then delegates
 // the actual configuration build and compile to PM05 and PM06.
 type PreviewService struct {
 	tx      TxRunner
 	drafts  DraftReader
 	clients ClientReader
+	relays  RelayReader
 }
 
 // NewPreviewService binds the caller-owned transaction and read providers.
-func NewPreviewService(tx TxRunner, drafts DraftReader, clients ClientReader) *PreviewService {
-	return &PreviewService{tx: tx, drafts: drafts, clients: clients}
+func NewPreviewService(tx TxRunner, drafts DraftReader, clients ClientReader, relays ...RelayReader) *PreviewService {
+	s := &PreviewService{tx: tx, drafts: drafts, clients: clients}
+	if len(relays) != 0 {
+		s.relays = relays[0]
+	}
+	return s
 }
 
 // CompilePreview reads the Draft, bindings, and complete GlobalClient records
@@ -73,6 +84,7 @@ func readPreviewSnapshot(
 	txRunner TxRunner,
 	draftReader DraftReader,
 	clientReader ClientReader,
+	relayReaders ...RelayReader,
 ) (previewSnapshot, error) {
 	var snapshot previewSnapshot
 	if err := txRunner.WithTx(ctx, func(tx *sql.Tx) error {
@@ -101,6 +113,12 @@ func readPreviewSnapshot(
 			clients:  clients,
 			globals:  globals,
 		}
+		if len(relayReaders) != 0 && relayReaders[0] != nil {
+			snapshot.relays, err = relayReaders[0].ReadRelaysTx(ctx, tx, nodeID)
+			if err != nil {
+				return err
+			}
+		}
 		return nil
 	}); err != nil {
 		return previewSnapshot{}, err
@@ -109,6 +127,7 @@ func readPreviewSnapshot(
 }
 
 type previewSnapshot struct {
+	relays   []xraymodel.RelayProjection
 	draft    Draft
 	bindings []controllerclients.NodeClientBinding
 	clients  []controllerclients.GlobalClient
@@ -163,6 +182,14 @@ func (s previewSnapshot) buildInput(nodeID string) (xraymodel.NodeBuildInput, []
 			FinalMask: persisted.FinalMask,
 			XMUX:      persisted.XMUX,
 		})
+		for _, relay := range s.relays {
+			if relay.Role == "landing" && relay.InboundID == persisted.ID {
+				if len(projected.ClientRefs) != 0 {
+					return xraymodel.NodeBuildInput{}, nil, previewError(CodePreviewInvalid, "relay inbound cannot accept ordinary bindings", "projection", nodeID, "inbounds[id="+persisted.ID+"].clients", nil)
+				}
+				carriers[len(carriers)-1].Services = []inbound.ServiceMember{relay.Member}
+			}
+		}
 	}
 
 	outboundCarriers := make([]outbound.ResolvedOutbound, 0, len(s.draft.Document.Outbounds))
@@ -197,6 +224,7 @@ func (s previewSnapshot) buildInput(nodeID string) (xraymodel.NodeBuildInput, []
 	}
 
 	return xraymodel.NodeBuildInput{
+		Relays:    s.relays,
 		Draft:     neutral,
 		Inbounds:  carriers,
 		Outbounds: outboundCarriers,

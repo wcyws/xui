@@ -1,3 +1,4 @@
+import type { RelayView, RelayCreate, RelayConnection, RelayMutation } from './types';
 import type { CloudflareProvider, CreateCloudflareProvider, CertificateHostname, CreateCertificateHostname, CertificateProfile, CreateCertificateProfile, CertificateStatus } from './types';
 import type { ClientTrafficHistory, ClientTrafficHistoryQuery } from './types';
 import type { NodeScopeHistory, NodeScopeHistoryQuery } from './types';
@@ -47,6 +48,12 @@ const unavailable = <T>(): Promise<Result<T>> =>
   );
 
 class UnavailableApiClient implements ApiClient {
+  listRelays(): Promise<Result<RelayView[]>> { return unavailable(); }
+  createRelay(_input: RelayCreate): Promise<Result<RelayMutation>> { return unavailable(); }
+  updateRelay(_id: string, _patch: Partial<RelayConnection>): Promise<Result<RelayMutation>> { return unavailable(); }
+  deleteRelay(_id: string): Promise<Result<RelayMutation>> { return unavailable(); }
+  deployRelay(_id: string): Promise<Result<TaskRecord[]>> { return unavailable(); }
+
   backupController(_signal?: AbortSignal): Promise<Result<ControllerBackup>> { return unavailable(); }
   previewControllerRestore(_file: File, _signal?: AbortSignal): Promise<Result<ControllerRestorePreview>> { return unavailable(); }
   restoreController(_file: File): Promise<Result<TaskRecord>> { return unavailable(); }
