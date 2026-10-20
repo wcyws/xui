@@ -1,6 +1,6 @@
 # 正常 Controller 完整备份恢复 — #2133
 
-合同 v1.1，2026-10-20。能力 Issue [#2133](https://github.com/wcyws/xui/issues/2133)，领域 [#1081](https://github.com/wcyws/xui/issues/1081)。唯一原指派 `/work/xui/.local/supervisor-controller-recovery-20261020/pm-assignment.md`；R1 原裁决与 accepted Reviewer 报告同目录。本文是本结果的 Worker route；原指派给出上限，本文明确实现阶段与 PM 亲验责任。v1.1 仅加入 SUPERVISOR 原指令 `pm14-2133-mock-api-path-1935` 明确批准的 mockApiClient 三方法直接依赖路径及实际 Worker/PR 入口，产品行为不变。
+合同 v1.2，2026-10-20。能力 Issue [#2133](https://github.com/wcyws/xui/issues/2133)，领域 [#1081](https://github.com/wcyws/xui/issues/1081)。唯一原指派 `/work/xui/.local/supervisor-controller-recovery-20261020/pm-assignment.md`；R1 原裁决与 accepted Reviewer 报告同目录。本文是本结果的 Worker route；原指派给出上限，本文明确实现阶段与 PM 亲验责任。v1.1 加入 SUPERVISOR 原指令 `pm14-2133-mock-api-path-1935` 批准的 mockApiClient 三方法直接依赖路径；v1.2 将已决 R1 落 PRODUCT 并补全既有 Docker test runtime 的只读现状与保全，产品行为和28路径不变。
 
 ## 结果与责任
 
@@ -18,7 +18,7 @@
 
 3x-ui 只是本题 SQLite 恢复的直接起点，不是全项目主要或唯一 Reference。按 [REFERENCES](../../../core/REFERENCES.md) 功能映射处理必要不足：中心多节点 Remnawave，协议/字段 Xray-core 优先于面板，安装 Xray-install，跨节点流量 Xboard，证书 acme.sh/lego，Relay/CF 流程 X-Panel，节点选择/配置交互 1Panel。不为覆盖方向遍历全部仓库，不因框架不同整段自写替代适用源码。
 
-**R1-A 已由用户明确选择，不再询问：按备份恢复策略/周期，补账后重新下发；接受备份后中心修改和手动清零记录丢失。** 备份中的身份、Binding、启停、额度和周期成为新的中心权威，可能以新 F12 放宽或收紧后来收到的 B 决定。Node 当前运行配置、本地 A/expiry、counter/source/raw、ACME 状态不回滚，不隐式 Push、清零或重装。正常最终确认说明这些时间点恢复含义以及短时中心中断。不能增加 B 方案的持久隔离/第二确认系统。
+**R1-A 已由用户明确选择，不再询问：按备份恢复策略/周期，补账后重新下发；接受备份后中心修改和手动清零记录丢失。** [PRODUCT 策略权威](../../../core/PRODUCT.md#controller-备份恢复的策略权威) 已承接本裁决。备份中的身份、Binding、启停、额度和周期成为新的中心权威，可能以新 F12 放宽或收紧后来收到的 B 决定。Node 当前运行配置、本地 A/expiry、counter/source/raw、ACME 状态不回滚，不隐式 Push、清零或重装。正常最终确认说明这些时间点恢复含义以及短时中心中断。不能增加 B 方案的持久隔离/第二确认系统。
 
 只交本项完整 Controller 恢复；不接 DD、Node backup/restore、Relay、旧 migration 修复、证书变更、治理/memory 或七旧 PR 清理。无业务/fallback 删除授权。范围外删除或关键业务冲突给具体反证沿 Worker→PM→Supervisor；普通技术自主解决。
 
@@ -127,11 +127,11 @@ PM 派前固定独立不同 literal、新 DB/key 和 oracle 于 assigned `.local
 
 ## 资源与保全
 
-原授权允许使用用户测试 Node VM 和受限 Docker 宿主；本题更窄保全优先。PM 已经只读核 `10.1.2.22:22/root`：原 Agent PID624668/Core PID626384 active，canonical config hash `bd70c9ba1960885ee2e68e84cc80f381bb3c6cc8fc9add8d029326cc36e53c21`，unshare/nsenter/sshd可用。`10.1.2.3:22/wcyws` 旧 test 内独立 runtime 材料存在；当前 daemon 活跃状态尚未确证，不当可运行。
+原授权允许使用用户测试 Node VM 和受限 Docker 宿主；本题更窄保全优先。PM 已经只读核 `10.1.2.22:22/root`：原 Agent PID624668/Core PID626384 active，canonical config hash `bd70c9ba1960885ee2e68e84cc80f381bb3c6cc8fc9add8d029326cc36e53c21`，unshare/nsenter/sshd可用。`10.1.2.3:22/wcyws` 已有 test 内 rootlesskit PID3830125/dockerd3830175，exact config `/volume2/docker/test/xui-controller-2032/daemon.json`；其 data/exec/socket均在该 test root，storage-driver=vfs，唯一host `unix:///volume2/docker/test/xui-controller-2032/docker.sock`。只读原件入口为 PM assigned `.local/controller-recovery/pm-docker-runtime-readonly.json`，没有启动/构建/停止行为。
 
 本结果只可在 `.22` 新 `/var/tmp/xui-controller-recovery-2133/` 内创建自己的隔离 Agent/Core/SSH 输入和证据，预留 SSH 22243、Core/API/业务/marker 31433–31439，先核端口实际无冲突。canonical config 如需定位，仅在独立 mount namespace 内 bind 本题文件，不改宿主 `/etc/xui` 或旧 `/var/lib/xui`、units、二进制/配置/证书/原私钥/counter-source/备份。生产 command/SSH/CLI/UDS/Agent/官方 Core 均真实；服务管理 adapter 隔离到自己的 Core 进程，不冒宿主 systemd/Bootstrap 证明。离线 Node 用本题明确不可达目标，不改旧正常 Node。
 
-Docker 只写 `/volume2/docker/test/`，本题运行/DB/输入/材料放新 `xui-controller-recovery-2133/`；可复用 test 内既有独立 runtime 的工具/缓存，但必须显式独立 socket/data/exec/cache/temp 全在 test，禁止默认 daemon 的 test 外写入。Controller 开发验证本地，Docker 仅必要 smoke。两机器现状/具体 namespace/端口/动作/唯一写者先落 #2133；默认 Worker 持本题远端阶段唯一写权，PM 在其交回前只读且不并发 mutation。新资源/不能保全时带必要最小方案报 PM，不自行扩到其它机器或覆盖旧状态。
+Docker 只写 `/volume2/docker/test/`，本题运行/DB/输入/材料放新 `xui-controller-recovery-2133/`；可复用上述既有 test-only daemon/工具/缓存，无需另建同类 runtime，但必须显式 socket/data/exec/cache/temp 全在 test，禁止默认 daemon 的 test 外写入。既有 daemon/config/containers/images 保留，结束只停止/移除本题自己创建的 container/clients 与本题新启动进程，不停止或重配既有 daemon。Controller 开发验证本地，Docker 仅必要 smoke。两机器现状/具体 namespace/端口/动作/唯一写者先落 #2133；默认 Worker 持本题远端阶段唯一写权，PM 在其交回前只读且不并发 mutation。新资源/不能保全时带必要最小方案报 PM，不自行扩到其它机器或覆盖旧状态。
 
 凭据只从原公开资源页点名的 root 受限 profile 读取，不打印/进 Git/GitHub；Worker 自己的临时文件、cache、日志、秘密均在 assigned `.local/controller-recovery/`，秘密0600。原两机正常 Agent/Core、用户 x-ui/443/DNS、原件树/ref/branch、#2124 的613原件/169864158 bytes及#2127的166原件全部保留，不重核全包。#2127 staging/force/now/timer不冒生产公信/自然due；#2121 expected7/log8失败与pre-fix exe缺项继续披露。
 
