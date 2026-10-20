@@ -16,8 +16,11 @@ import { NodeRebootPanel, type NodeRebootControl } from '../features/system/Node
 import { NetworkTuningPanel, type NetworkTuningControl } from '../features/system/NetworkTuningPanel';
 import type { NetworkTuningPreset, CleanupSelection, CleanupPlan } from '../api/types';
 import { ProviderCleanupPanel, type ProviderCleanupControl } from '../features/system/ProviderCleanupPanel';
+import { ControllerRecoveryPanel } from '../features/system/ControllerRecoveryPanel';
+import type { ReactNode } from 'react';
 
 export interface SystemPageViewProps {
+  controllerRecovery?: ReactNode;
   nodes: AsyncState<NodeSummary[]>;
   kernels: AsyncState<KernelPackage[] | null>;
   selectedNodeId: string;
@@ -34,6 +37,7 @@ export interface SystemPageViewProps {
 }
 
 export function SystemPageView({
+  controllerRecovery,
   nodes,
   kernels,
   selectedNodeId,
@@ -63,6 +67,8 @@ export function SystemPageView({
           ) : null
         }
       />
+
+      {controllerRecovery}
 
       {nodes.loading ? <Spinner label="Loading nodes…" /> : null}
       {nodes.error ? <ErrorBlock error={nodes.error} title="Failed to load nodes" /> : null}
@@ -408,6 +414,7 @@ export function SystemPage() {
 
   return (
     <SystemPageView
+      controllerRecovery={<ControllerRecoveryPanel />}
       nodes={nodes}
       kernels={kernels}
       selectedNodeId={selectedNodeId}

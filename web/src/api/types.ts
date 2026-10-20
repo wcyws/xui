@@ -1127,3 +1127,33 @@ export interface ClientTrafficHistory {
 }
 
 export type { CloudflareProvider, CreateCloudflareProvider, CertificateHostname, CreateCertificateHostname, CertificateProfile, CreateCertificateProfile, CertificateStatus } from '../features/certificates/types';
+
+/** Safe deployment information; the SecretCodec key and PEM contents are external. */
+export interface ControllerEffectiveConfig {
+  database_path: string;
+  database_busy_timeout: string;
+  http_enabled: boolean;
+  http_bind_address: string;
+  http_port: number;
+  https_enabled: boolean;
+  https_bind_address: string;
+  https_port: number;
+  https_certificate_file: string;
+  https_private_key_file: string;
+}
+export interface ControllerRestorePreview {
+  manifest: {
+    format: 'xui-controller-v1';
+    created_at: string;
+    source_version: string;
+    database_sha256: string;
+    contains_sensitive_data: true;
+    external_dependencies: string[];
+  };
+  source_config: ControllerEffectiveConfig;
+  target_config: ControllerEffectiveConfig;
+  compatible: true;
+  key_check: string;
+  verified_encrypted_rows: number;
+}
+export interface ControllerBackup { blob: Blob; filename: string }
