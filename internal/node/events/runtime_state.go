@@ -45,6 +45,7 @@ type RuntimeLayout struct {
 	AgentBinary     string              `json:"agent_binary"`
 	CLIBinary       string              `json:"cli_binary"`
 	ServiceFiles    []string            `json:"service_files"`
+	Dependencies    []string            `json:"dependencies"`
 }
 type PackageEntry struct {
 	Name    string `json:"name"`
@@ -114,7 +115,7 @@ func CaptureRuntimeState(ctx context.Context, db *sql.DB, layout RuntimeLayout, 
 	}
 	p.Manifest = RuntimeManifest{Format: NodePackageFormat, NodeID: source.NodeID, CreatedAt: time.Now().UTC(), CutAt: cut, CoreStoppedAt: stopped, Architecture: runtime.GOARCH, CoreVersion: source.CoreVersion, RevisionID: source.RevisionID, Layout: layout, Schema: schema, Members: members, ContainsSensitiveData: true}
 	paths := map[string]string{layout.AgentConfigPath: "agent-config", layout.Core.ConfigPath: "config", layout.Core.Binary: "dependency", layout.AgentBinary: "dependency", layout.CLIBinary: "dependency", filepath.Join(layout.StateDBPath+".bundles", hex.EncodeToString([]byte(source.RevisionID))+".json"): "source"}
-	for _, path := range layout.ServiceFiles {
+	for _, path := range append(append([]string{}, layout.ServiceFiles...), layout.Dependencies...) {
 		paths[path] = "dependency"
 	}
 	for _, path := range certPaths {

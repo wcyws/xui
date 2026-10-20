@@ -238,6 +238,7 @@ func prepareState(ctx context.Context, cfg agent.AgentConfig, file, id string) (
 		out.CutAt = &captured.CutAt
 		out.CoreStoppedAt = &captured.CoreStoppedAt
 		out.CertificateJobsDrained = captured.CertificateJobsDrained
+		receipt.GapAfter = captured.CutAt
 		if err = events.PreserveCurrentFacts(ctx, currentPack.Database, p.Database); err != nil {
 			return out, err
 		}

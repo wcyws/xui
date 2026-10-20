@@ -20,10 +20,12 @@ import (
 
 	"github.com/wcyws/xui/internal/contracts/bundle"
 	"github.com/wcyws/xui/internal/contracts/command"
+	contracttraffic "github.com/wcyws/xui/internal/contracts/traffic"
 	policy "github.com/wcyws/xui/internal/contracts/trafficpolicy"
 	"github.com/wcyws/xui/internal/node/cert"
 	"github.com/wcyws/xui/internal/node/deploy"
 	"github.com/wcyws/xui/internal/node/deploy/xrayconfig"
+	"github.com/wcyws/xui/internal/node/install"
 	"github.com/wcyws/xui/internal/node/quota"
 	"github.com/wcyws/xui/internal/node/state/core"
 	"github.com/wcyws/xui/internal/node/state/counters"
@@ -79,6 +81,14 @@ func LoadServiceFiles(ctx context.Context) ([]string, error) {
 // migrate/replace a target DB, issue a certificate, stop or rebuild a Core.
 func ValidateTarget(ctx context.Context, p *RuntimePackage, statePath, agentConfigPath, api string) error {
 	m := p.Manifest
+	detected := install.NewEnvironmentDetector().Detect()
+	if detected.IsErr() {
+		return detected.Err()
+	}
+	env := detected.Value()
+	if env.OS != "debian" || (env.OSVersion != "12" && env.OSVersion != "13") || (env.Arch != "amd64" && env.Arch != "arm64") || !env.Systemd.Available || !env.IsRoot {
+		return errors.New("Node recovery requires a prepared Debian 12/13 target")
+	}
 	if m.Architecture != runtime.GOARCH || m.Layout.StateDBPath != statePath || m.Layout.AgentConfigPath != agentConfigPath || m.Layout.APIAddress != api {
 		return errors.New("Node package platform or canonical configuration mismatch")
 	}
@@ -139,6 +149,17 @@ func ValidateTarget(ctx context.Context, p *RuntimePackage, statePath, agentConf
 	source, err := PackageSource(p)
 	if err != nil {
 		return err
+	}
+	status, err := xray.NewRuntimeStatusProvider().GetRuntimeStatus(ctx)
+	if err != nil {
+		return err
+	}
+	dependencies, err := RuntimeDependencies(source.CompleteConfig, m.Layout.Core.Binary, status.PID)
+	if err != nil {
+		return err
+	}
+	if !reflect.DeepEqual(dependencies, m.Layout.Dependencies) {
+		return errors.New("prepared target Core dependency origins differ")
 	}
 	var config any
 	if err := json.Unmarshal(source.CompleteConfig, &config); err != nil {
@@ -222,9 +243,35 @@ func ValidateContents(ctx context.Context, p *RuntimePackage) error {
 	if !reflect.DeepEqual(members, p.Manifest.Members) {
 		return errors.New("Node package complete member evidence differs")
 	}
+	assets, err := runtimeAssetNames(source.CompleteConfig)
+	if err != nil {
+		return err
+	}
+	for _, name := range assets {
+		found := false
+		for _, path := range p.Manifest.Layout.Dependencies {
+			if strings.HasSuffix(path, "/"+filepath.Clean(name)) {
+				found = true
+			}
+		}
+		if !found {
+			return errors.New("Node package referenced Core asset missing")
+		}
+	}
+	for _, path := range p.Manifest.Layout.Dependencies {
+		found := false
+		for _, name := range assets {
+			if strings.HasSuffix(path, "/"+filepath.Clean(name)) {
+				found = true
+			}
+		}
+		if !found {
+			return errors.New("Node package unreferenced Core dependency")
+		}
+	}
 	root := filepath.Join(filepath.Dir(p.Manifest.Layout.StateDBPath), "certificates")
 	allowed := map[string]string{p.Manifest.Layout.StateDBPath: "database", p.Manifest.Layout.AgentConfigPath: "agent-config", source.Core.ConfigPath: "config", source.Core.Binary: "dependency", p.Manifest.Layout.AgentBinary: "dependency", p.Manifest.Layout.CLIBinary: "dependency", filepath.Join(p.Manifest.Layout.StateDBPath+".bundles", hex.EncodeToString([]byte(source.RevisionID))+".json"): "source"}
-	for _, path := range p.Manifest.Layout.ServiceFiles {
+	for _, path := range append(append([]string{}, p.Manifest.Layout.ServiceFiles...), p.Manifest.Layout.Dependencies...) {
 		allowed[path] = "dependency"
 	}
 	var config any
@@ -336,6 +383,27 @@ func PreserveCurrentFacts(ctx context.Context, current, candidate string) error 
 func InstallCoordinatedState(ctx context.Context, p *RuntimePackage, prep command.StatePreparation, plan command.StateImportPlan, receipt *command.StateRestoreResult) error {
 	if plan.RestoreID != prep.RestoreID || plan.NodeID != prep.NodeID || plan.PackageSHA256 != prep.PackageSHA256 || plan.Basis.RestoreID != plan.RestoreID || plan.Basis.NodeID != plan.NodeID || plan.Basis.PackageSHA256 != plan.PackageSHA256 {
 		return errors.New("Node restore plan association differs")
+	}
+	if len(plan.Basis.Clients) != len(prep.Start.Clients) || !reflect.DeepEqual(plan.Basis.Previous, prep.Start.Recovery) {
+		return errors.New("Node restore contribution baseline differs")
+	}
+	starts := map[string]contracttraffic.DirectionalTrafficObservation{}
+	for _, c := range prep.Start.Clients {
+		starts[c.ScopeID] = c
+	}
+	for _, b := range plan.Basis.Clients {
+		c, ok := starts[b.ClientID]
+		if !ok || b.StartUplink != c.UplinkTotal || b.StartDownlink != c.DownlinkTotal {
+			return errors.New("Node restore measured baseline differs")
+		}
+		up, down, err := contracttraffic.ContributionCoordinates(prep.Start, c)
+		if err != nil || b.BookedUplink < up || b.BookedDownlink < down {
+			return errors.Join(err, errors.New("Node restore booked contribution precedes proven baseline"))
+		}
+		if _, _, err := contracttraffic.ContributionCoordinates(contracttraffic.TrafficContributionSnapshot{NodeID: plan.NodeID, Recovery: &plan.Basis}, c); err != nil {
+			return err
+		}
+		delete(starts, b.ClientID)
 	}
 	db, err := core.OpenStateDB(p.Database)
 	if err != nil {
