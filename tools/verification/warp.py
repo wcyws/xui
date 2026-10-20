@@ -1598,7 +1598,7 @@ def full_refresh_auxiliary(run,state,spec):
 def workflow(args):
     """One scoped caller; prepare locally, PM reviews then runs once, ACK release."""
     assert args.executor == 'PM16-2147', 'full workflow remote executor is PM16-2147 only'
-    assert args.stage!='run', 'r4 exhausted: full run disabled until a real new grant and exact binding are frozen'
+    assert args.stage in ['prepare','refresh-auxiliary'], 'r4 exhausted: remote full stages disabled until a real new grant and exact binding are frozen'
     cfg = read_private(args.input);manifest = read_private(args.runtime_manifest);spec = full_specification(manifest)
     assert cfg['name'].startswith('worker-pine' if manifest['scenario_owner']=='WORKER-PM16-2147' else 'pm-maple'), 'owner input namespace differs'
     assert cfg['controller_port'] == manifest['local_controller_port']
