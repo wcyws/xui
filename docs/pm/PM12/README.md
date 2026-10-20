@@ -127,7 +127,7 @@
 
 中心/SPA、原 Task/SSH/CLI、Node 同 owner 安装/受限恢复及安全读侧实现已集入原分支。PM 同 Role 继任已完成 Pine 实际 TLS 叶/允许与拒绝连接、等待后当前 expiry/A0 更新、本次安装失败的旧文件与受限运行恢复；原 Save/重开、首次未消费安装与真实显式 Push 按版本复用。证明工具已沿原 Worker 修回 HTTP `succeeded`，PM 用真实已有 Task GET 亲核退出及九字段保真；旧内部拼写 loopback 结论撤销，产品 wire 未改。完整证据和限制见[本任务独立亲验](workers/node-certificate-autonomy.md#pm-独立亲验与剩余边界)。本分支能力尚未全验、未合 main；外部链、最终验收/合并及 Worker/资源收口仍未完成。
 
-授权 hostname/CF zone/token 受限文件及实际权限仍待 Supervisor 原用户链，只阻依赖它们的外部执行/最终证明；未指定测试 CA 使用明确标准 staging，account_email 可选。自动 due/skip、daily timer 和共享真实续签分别取证，不要求等数周，不把 force/now 测试称为生产墙钟自然到期。Worker 材料、PM 派前独立输入与亲跑路径均保留在同一任务。
+2026-10-20 原用户链已授权 `frt.cc.cd` 和新测试机；PM 只读核 Bearer token/精确 zone 与 DNS 读写权限，原缺输入阻塞解除，沿[同一任务 v1.2](workers/node-certificate-autonomy.md#pm-独立亲验与剩余边界)继续真实外部链。原 VM 保全、新机既有 x-ui/443 服务保持，逐机单写权由 PM 明确交给原 Worker；PM 在同 hostname 下用独立预选状态分时亲验。现成参考源码优先直接复用/最小适配，新增或修复前补简明来源对照，固定 acme.sh/dns_cf 不重写。未指定 CA 仍用 staging，email 可选；due/skip、timer、共享真实续签和生产自然到期分别陈述，不重复旧矩阵。完整验收/合并及 Worker/资源收口仍待完成。
 
 N09-F05 [#1369/#1370](workers/N09-F05.md) 的真实安装和恢复材料、N09-F07 [#1373/#1374](workers/N09-F07.md) 的真实 PEM/最近持久 install 读侧已交；固定验收与原 Role/Git 收口只取原任务及 [tracking #1030](https://github.com/wcyws/xui/issues/1030)。当前 RunAgent→N10-F05→snapshot/parser→Node详情已实际接 F07，不再沿旧“Agent读侧缺失”判断派工。F06 [restart leaf](workers/N09-F06.md) 保留其原边界，尚不表示完整受限续签/恢复。旧七仓储 PR 按本题需要保全适配，不整栈合入，不关闭仍未承接的 #253 UpdateHostname；DNS A/AAAA/proxy/绑定向导继续后继 owner。
 

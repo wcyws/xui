@@ -2,7 +2,7 @@
 
 ## 目标、职责与执行顺序
 
-合同 v1.1，2026-10-19；按 Supervisor `sup2127-freeze-1885-v1` 收窄独立公开策略入口并澄清首次安装前提。产品 [#2127](https://github.com/wcyws/xui/issues/2127)，领域 [#1030](https://github.com/wcyws/xui/issues/1030)，周期 [#1403](https://github.com/wcyws/xui/issues/1403#issuecomment-6267200157)。本页是本能力唯一产品合同；Supervisor 的实现授权为 `/work/xui/.local/supervisor-certificate-autonomy-20261019/pm-assignment.md`，初始 SHA256 `ef5de55d6d24a269f5ae88ec59b400c59a759fbe1cfe538924f5c9f0a79a3001`。`sup2127-catalog1908-c06-f03` 仅补同 PR 的 C06-F03.calls/MD Calls/三条实际 handler 边权限；当前授权 SHA256 `8da779cb7e98704e06b269d376ee33d9f88ed510228ebd5901fabe077501211a`，初始冻结副本保留原事实。Reviewer [#2126](https://github.com/wcyws/xui/issues/2126#issuecomment-6267637541)及[精化验收](https://github.com/wcyws/xui/issues/2126#issuecomment-6267737672)提供来源，不是第二个实现合同或审批层。
+合同 v1.2，2026-10-20；保留 v1.1 按 Supervisor `sup2127-freeze-1885-v1` 冻结的公开入口与首次安装行为，本次补已获授权的外部资源和直接复用源码要求。产品 [#2127](https://github.com/wcyws/xui/issues/2127)，领域 [#1030](https://github.com/wcyws/xui/issues/1030)，周期 [#1403](https://github.com/wcyws/xui/issues/1403#issuecomment-6267200157)。本页是本能力唯一产品合同；Supervisor 的实现授权为 `/work/xui/.local/supervisor-certificate-autonomy-20261019/pm-assignment.md`，初始 SHA256 `ef5de55d6d24a269f5ae88ec59b400c59a759fbe1cfe538924f5c9f0a79a3001`。`sup2127-catalog1908-c06-f03` 的精确 catalog 补授权版本为 `8da779cb7e98704e06b269d376ee33d9f88ed510228ebd5901fabe077501211a`；本次 `sup2127-user-input20261020-resume` 对应当前授权 SHA256 `a61e00f376facbf9401b25cabff3ae8bf3a9cc40edbf3784c9929c950c883fc3`，初始冻结副本保留原事实。Reviewer [#2126](https://github.com/wcyws/xui/issues/2126#issuecomment-6267637541)及[精化验收](https://github.com/wcyws/xui/issues/2126#issuecomment-6267737672)提供来源，不是第二个实现合同或审批层。
 
 唯一 integrating PM `PM12-2127`，直接上级稳定 `SUPERVISOR`；唯一正式 Worker `WORKER-PM12-2127` 直属 PM。PM assigned `/work/xui/.worktrees/pm12-node-certificate-autonomy-2127`，唯一产品分支 `codex/pm12-node-certificate-autonomy-2127`，源基线 `10a327be772a4b51889450cb68c428f504767615`。Worker assigned `/work/xui/.worktrees/worker-pm12-node-certificate-autonomy-2127`，从本合同提交 detached 启动并返回提交；同一结果只用本 Issue/分支/PR，不创建辅助 agent 或逐 Function 派工。
 
@@ -123,6 +123,8 @@ Catalog仅核心 C01-F50/F51/F52/F54/F55/F56、C21-F01/F02/F05/F06/F07/F08/F09/F
 
 两人各自实读所用固定源，记录commit/path/hash与采用拒绝，不复制Reviewer结论当本人阅读：
 
+现成源码能直接采用则原样采用并最小适配，保留许可证与出处；不能以“参考过”代替复用。继续新增实现/修复前，先在本页给简明 `upstream commit/path → 当前文件/行为 → 原样复用、最小适配或必要新增理由` 对照，聚焦实际改动，不建第二合同或大台账。固定 acme.sh/dns_cf 已是下载、核 hash 后直接运行的上游字节，不为形式重写；XUI 自有仓储/Task/registry/owner 接线是否有可直接复用实现，须按实际源码说明。必要业务删除仍沿原用户规则，不从复用偏好推导删除授权。
+
 - acme.sh `181425b3c8373ca23c0664948b97edf5ed84e9c5`：`acme.sh` initpath/domain/account、issue/renew/skip/install；`dnsapi/dns_cf.sh`全文。共享只读 `/work/xui/reference_projects/acmesh-autonomy-20260912`。采用独立持久domain state/DNS-01/真实due与force；拒绝裸cron/auto-upgrade/reloadcmd。固定脚本SHA256 `b81542b4a05efa88638c727ff7185a44d996a3840c0e7d15b2200b8628301b51`，dns_cf `9628ee8238cb3f9cfa1b1a985c0e9593436a3e4f8a9d65a6f775b981be9e76c8`。
 - Xray `5ca6f4b7d4dc20a881d4330e498892697627ec0c`：`transport/internet/tls/config.go:96-139`及`infra/conf/transport_security.go:248-297`；采用真实热读/oneTimeLoading边界，原证书路径消费者不改。
 - lego `30c97b159cd7c595b01fdddecec41507cc8f75e3` reader/writer作为文件与resource分别失败/实际PEM事实对照，不换ACME框架或引入PFX/扫描。
@@ -217,4 +219,8 @@ VM最终交回清单、单写者交回时点、当前NodeID/source/统计映射/
 
 这些是本地自签 PEM/owner/Core/真实 HTTP 的局部亲验，不证明 DNS-01、CA 签发、外部续签、真实 DNS 等待或公开信任。Pine 的实际策略/ACME state 重启恢复、中心离线共享真实 renew 及完整中心回读仍随外部链完成；公开 now 的 due/skip、daily timer 接线与生产墙钟自然到期分别陈述。
 
-外部授权 hostname/CF zone/token 受限文件及实际权限仍待原 Supervisor 用户链，仅 gate 对应外部执行/最终证明。原 Worker 无 VM 权，待本 PM 明确交清同 VM 单写权后沿原任务继续；VM 最新资源、恢复与保全入口为 assigned `.local/certificate-autonomy-2127/pm-independent-successor/resource-current.json`；正常 API 已恢复正 A=4194304、保留 B0 并对齐已过 expiry，最终真实 TLS 仍允许/拒绝正确，Controller 已排空停止。旧 handoff 不替代当前值。完整能力尚未验收、未合 main，最终 fixed-head 验收、PR 合并、Worker 与必要资源收口仍归 PM，不 delivered/accept 腾槽。前任安全交回与原失败事实留原 Issue/消息箱及 `.local/certificate-autonomy-2127/pm-handoff.json`，不作为当前停令。
+2026-10-20 原用户链已提供精确 hostname `frt.cc.cd` 和新测试机，受限入口 `/work/xui/.local/user-resources/certificate-frt-20261020/authorization.json`；原 blocked1911 的缺输入前提解除。PM 只读 API 已核账户级 Bearer token 为 active，精确匹配 zone `frt.cc.cd`、ID `243ef87eab295c54686e4682ac2e1639`，权限含 DNS read/edit；用户级 verify 的401保留，不能据此误报凭据无效或改用猜测 email/Global API Key。仅授权该 hostname 所需 DNS-01 TXT 与清理，不动原 A/AAAA/proxy/无关记录，未指定 CA 继续明确 staging。
+
+PM 已只读核新机现有 `x-ui.service` 及443 Reality服务，须保持其配置/进程/端口；本能力使用独立 XUI Agent/Core 服务与未占端口，不重置用户服务。两机在 PM 明确逐机交权前均由 PM 单写，原 Worker 无 VM 权；Worker 与 PM 在同一授权 hostname 下以独立预选输入/状态分时验证，不索要不同域名，不复用 Worker PASS。PM 新输入与只读原件入口为 assigned `.local/certificate-autonomy-2127/external-frt-20261020/`。
+
+原 VM 最新保全入口仍为 `.local/certificate-autonomy-2127/pm-independent-successor/resource-current.json`：正常 API 已恢复正 A=4194304、保留 B0/已过 expiry，实际 TLS 允许/拒绝正确，Controller 排空停止，原计数/备份/source 不清。真实外部 Issue/离线共享 renew/Node state 重启/中心回读及完整独立验收继续在原任务执行；完整能力尚未验收、未合 main，最终 fixed-head 验收、PR 合并、Worker 与必要资源收口仍归 PM，不 delivered/accept 腾槽。前任安全交回与原失败事实留原 Issue/消息箱及 `.local/certificate-autonomy-2127/pm-handoff.json`，不作为当前停令。
