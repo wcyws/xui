@@ -495,7 +495,7 @@ assert anchor.is_dir()
         self.controller=self.start_controller('accounting-same-DB-key-reopen')
     def online_services(self):
         self.start_client()
-        held=self.command(['curl','--silent','--show-error','--max-time','120','--noproxy','','--socks5-hostname','127.0.0.1:'+str(self.f['socks_port']),'--data','owned-held-request','--output',str(self.out/'online-held.body'),'http://127.0.0.1:'+str(self.f['landing']['marker_port'])+'/hold-'+self.f['marker']],'online-held-request',background=True)
+        held=self.command(['curl','--silent','--show-error','--max-time','120','--noproxy','','--socks5-hostname','127.0.0.1:'+str(self.f['socks_port']),'--data','owned-held-request','--output',str(self.out/'online-held.body'),'http://'+self.f['landing']['host']+':'+str(self.f['landing']['marker_port'])+'/hold-'+self.f['marker']],'online-held-request',background=True)
         self.command_node('landing','for n in $(seq 1 100); do test ! -e '+self.remote+'/fixture/hold-entered || exit 0; sleep .1; done; exit 1','online-held-entered')
         evidence={}
         for role in ['source','landing']:
@@ -777,18 +777,21 @@ try {
 from pathlib import Path
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 ROOT=Path(%r)
+LANDING=%r
 class Marker(BaseHTTPRequestHandler):
  def do_POST(self):
+  if self.client_address[0]!=LANDING:
+   self.send_error(403);return
   body=self.rfile.read(int(self.headers.get('Content-Length','0')));response=%r+b'R'*%d
-  with (ROOT/'fixture/markers.jsonl').open('a') as f:f.write(json.dumps({'path':self.path,'request_bytes':len(body),'response_bytes':len(response),'at_ns':time.time_ns()})+'\\n')
-  self.send_response(200);self.send_header('X-Relay-Marker',%r);self.send_header('Content-Length',str(len(response)));self.end_headers()
+  with (ROOT/'fixture/markers.jsonl').open('a') as f:f.write(json.dumps({'path':self.path,'peer':self.client_address[0],'request_bytes':len(body),'response_bytes':len(response),'at_ns':time.time_ns()})+'\\n')
+  self.send_response(200);self.send_header('X-Relay-Peer',self.client_address[0]);self.send_header('X-Relay-Marker',%r);self.send_header('Content-Length',str(len(response)));self.end_headers()
   if self.path.startswith('/hold'):
    (ROOT/'fixture/hold-entered').touch()
    while not (ROOT/'fixture/hold-release').exists():time.sleep(.05)
   self.wfile.write(response)
  def log_message(self,*args):pass
-ThreadingHTTPServer(('127.0.0.1',%d),Marker).serve_forever()
-"""%(self.remote,self.f['marker'].encode(),self.f['response_bytes'],self.f['marker'],self.f['landing']['marker_port'])
+ThreadingHTTPServer((LANDING,%d),Marker).serve_forever()
+"""%(self.remote,self.f['landing']['host'],self.f['marker'].encode(),self.f['response_bytes'],self.f['marker'],self.f['landing']['marker_port'])
         self.upload('fixture/marker.py',code.encode())
         self.command_node(role,'nohup python3 '+self.remote+'/fixture/marker.py >'+self.remote+'/fixture/marker.log 2>&1 </dev/null & echo $! >'+self.remote+'/fixture/marker.pid','start-marker')
     def start_client(self,wrong_service=False):
@@ -811,12 +814,13 @@ ThreadingHTTPServer(('127.0.0.1',%d),Marker).serve_forever()
         self.client=None
     def traffic(self,name,allowed=True):
         request=self.out/'request.bin';request.write_bytes(b'U'*self.f['request_bytes'])
-        result=subprocess.run(['curl','--silent','--show-error','--max-time','8','--socks5-hostname','127.0.0.1:'+str(self.f['socks_port']),'-D',str(self.out/(name+'.headers')),'-o',str(self.out/(name+'.body')),'--data-binary','@'+str(request),'http://127.0.0.1:'+str(self.f['landing']['marker_port'])+'/'+self.f['marker']+'-'+name],stdout=subprocess.PIPE,stderr=subprocess.PIPE)
+        result=subprocess.run(['curl','--silent','--show-error','--max-time','8','--noproxy','','--socks5-hostname','127.0.0.1:'+str(self.f['socks_port']),'-D',str(self.out/(name+'.headers')),'-o',str(self.out/(name+'.body')),'--data-binary','@'+str(request),'http://'+self.f['landing']['host']+':'+str(self.f['landing']['marker_port'])+'/'+self.f['marker']+'-'+name],stdout=subprocess.PIPE,stderr=subprocess.PIPE)
         (self.out/(name+'.stderr')).write_bytes(result.stderr);self.record({'name':name,'exit':result.returncode,'expected_allowed':allowed})
         if allowed:
             assert result.returncode==0, name+': request did not complete'
             assert (self.out/(name+'.body')).read_bytes()==self.f['marker'].encode()+b'R'*self.f['response_bytes']
             assert 'X-Relay-Marker: '+self.f['marker'] in (self.out/(name+'.headers')).read_text()
+            assert 'X-Relay-Peer: '+self.f['landing']['host'] in (self.out/(name+'.headers')).read_text()
         else:assert result.returncode!=0, name+': denied new connection succeeded'
     def close(self):
         self.stop_client()
@@ -915,9 +919,18 @@ PY"""%self.remote
         self.node_limit('landing',self.f['a_quota_bytes'],'landing-A-allow')
         # Bounded diagnostics of only this run's private data path. These
         # TCP connections are not an authenticated Relay success claim.
-        for role,host,port in [('source',self.f['landing']['host'],self.f['landing']['inbound_port']),('landing','127.0.0.1',self.f['landing']['marker_port'])]:
+        for role,host,port in [('source',self.f['landing']['host'],self.f['landing']['inbound_port']),('landing',self.f['landing']['host'],self.f['landing']['marker_port'])]:
             code='import socket\nwith socket.create_connection(('+repr(host)+','+str(port)+'),5):pass\nprint("private TCP endpoint reachable")'
             self.command_node(role,python_command(code),'private-data-path-connect')
+        code="""import urllib.request,urllib.error
+try:
+ urllib.request.build_opener(urllib.request.ProxyHandler({})).open(urllib.request.Request(%r,data=b'direct-source-must-be-denied'),timeout=5)
+except urllib.error.HTTPError as e:
+ assert e.code==403
+ print('source direct marker denied: HTTP 403')
+else:raise AssertionError('source direct marker accepted')
+"""%('http://'+self.f['landing']['host']+':'+str(self.f['landing']['marker_port'])+'/direct-source')
+        self.command_node('source',python_command(code),'source-direct-marker-denied')
         self.start_client();self.traffic('two-end-landing-marker')
         time.sleep(2)
         snapshots={role:self.snapshot(role,'initial-owner-snapshot') for role in ['source','landing']}

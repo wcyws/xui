@@ -103,8 +103,11 @@ JSON 输入包含：
 
 source 和 landing 使用两个不同主机、独立 NodeID/DB/API/Core。
 本题保存的正常 raw patch 只设 info 日志，原始运行日志留在私有证据中。A 恢复后单次检查 source→本题 landing 入口及 landing→本题 marker TCP 可达性；该检查不算认证/代理成功，仍须真实 marker。
-marker 只在 landing loopback 提供；source 同端口必须空闲，从而区分
-入口直连与经落地的真实代理。两机均需已经有可用的 Python 3、OpenSSH、
+固定官方 Core 的 VLESS→Freedom 默认拒绝 private/loopback，不能为测试修改受管 Relay 出口。
+marker 绑定输入中的 landing 地址及已登记端口，只接受 peer 等于该 landing 地址；
+source 直连必须得到真实 HTTP403，代理请求必须得到精确 marker/body 和 landing peer header，
+原始 marker 日志保留 peer。source 同端口仍须空闲，用以区分入口直连与经落地的真实代理。
+两机均需已经有可用的 Python 3、OpenSSH、
 unshare/nsenter、mount、gzip、tar、sha256sum，及足够的私有 tmpfs/进程内存；
 本地需足够保存逐文件原件与传输归档。成功隔离前置必须先在授权环境实核。
 
