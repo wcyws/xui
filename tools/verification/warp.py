@@ -1361,7 +1361,9 @@ for expected in extra['files']:
 assert any(row['path']=='/etc/resolv.conf' for row in extra['files']),'DNS fingerprint missing'
 assert extra['https_pid'] in {p['pid'] for p in extra['processes']} and owns_listener(extra['https_pid'],443),'normal443 listener changed'
 assert set(extra['parent_controls'])=={'cgroup.controllers','cgroup.subtree_control','memory.max','memory.swap.max','pids.max'},'parent control fingerprint incomplete'
-for key,value in extra['parent_controls'].items():assert cg.parent.joinpath(key).read_text()==value,'parent controls changed'
+for key,value in extra['parent_controls'].items():
+ path=cg.parent/key
+ assert (path.read_text() if path.exists() else None)==value,'parent control presence/content changed'
 print(json.dumps({'normal_state':normal,'fingerprints_match':True,'task_ports_free':not used_ports(ports)}),flush=True)
 '''
 
