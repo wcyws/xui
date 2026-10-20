@@ -2,7 +2,7 @@
 
 ## 版本、目标与职责
 
-合同 v1.2（2026-10-21；原目标不变，补冻结已授权一次 landing 同产物对照），原 [Issue #2147](https://github.com/wcyws/xui/issues/2147)，领域 [#5](https://github.com/wcyws/xui/issues/5)，全局 [#1403](https://github.com/wcyws/xui/issues/1403)。唯一 integrating `PM16-2147` 直属稳定 `SUPERVISOR`；唯一正式 `WORKER-PM16-2147` 直属该 PM，没有辅助 agent。PM 保持 `gpt-6.1-sol/max`；Worker 初始 `gpt-6.1-sol/xhigh`、never/full：账户到原完整 Compiler 的跨域接线与受限内存内的真实 Node 隔离需要共同判断，采用允许的一档升档。配置在创建前确定，不打断在途会话换档。
+合同 v1.3（2026-10-21；原目标不变，记录一次 landing 对照成功及执行权交回），原 [Issue #2147](https://github.com/wcyws/xui/issues/2147)，领域 [#5](https://github.com/wcyws/xui/issues/5)，全局 [#1403](https://github.com/wcyws/xui/issues/1403)。唯一 integrating `PM16-2147` 直属稳定 `SUPERVISOR`；唯一正式 `WORKER-PM16-2147` 直属该 PM，没有辅助 agent。PM 保持 `gpt-6.1-sol/max`；Worker 初始 `gpt-6.1-sol/xhigh`、never/full：账户到原完整 Compiler 的跨域接线与受限内存内的真实 Node 隔离需要共同判断，采用允许的一档升档。配置在创建前确定，不打断在途会话换档。
 
 一个完整结果：正常 Xray 工作区 Generate / 已有账户 Import → 同次来源的 typed WG → 明确 Add 到新 local outbound → 原 WG/Basic 控件 → 原 Save → 同 DB/key、新 Controller PID/browser profile 实际控件回读 → 原完整 Compiler → 原入站 Basic 显式选 outbound ID → 原网页显式 Push / 真实 applied → 该原用户入口经 WARP 出网。Worker 随交可运行材料；PM 独立不同输入本人亲验、同一产品 PR 合并和唯一 Worker 验收/资源交清均属于原目标。没有批准债；注册器、表单、JSON、applied 各自不能替代真实出口。
 
@@ -28,7 +28,7 @@
 - pinned Xray `v26.7.28@5ca6f4b7d4dc20a881d4330e498892697627ec0c`：`infra/conf/wireguard.go` 完整 parser 及 `proxy/wireguard/client.go` 的 tun/resolve、bind 的 reserved/endpoint 实际 consumer。显式 true 使用 gVisor userspace；ForceIPv4v6 为 v4 有值时优先，不能称握手失败自动重试。Interface/Workers 不映射成这些字段。只复用官方二进制，不 fork Core。
 - X-Panel fixed `2448d1bcbe2056e3014a6fef38ad095755fd1dd2` 的 WARP service/modal/controller 只作显式准备/添加/保存行为对照，不采用其旧版本或 kernel 初值。完整所用单元按 Reviewer 给出的 fixed 源位置读取；不全读仓库。Cloudflare [consumer Linux](https://developers.cloudflare.com/warp-client/get-started/linux/)的 trace `warp=on` 只作出口观察标准，不作为非公开注册协议的成功证据。
 
-PM 已在 2026-10-20T18:33Z 本地以原 C15-F05 配对及上述完整单一请求亲证一次 POST **200**，同账户 GET **200**，返回 key/device/config 一致、v4/v6、真实 peer.endpoint.host 和三 reserved bytes。安全证据 `.local/normal-warp/pm-api-seam-safe.json`、`pm-api-association-safe.json`；账户/请求/原响应仅同目录 0600 保全。**现已交真实provider/typed/完整Compiler材料；PM本人在本机与source新隔离核config-test/userspace/direct off，原完整JSON未改，WARP新连接均curl28超时，尚未证明隧道。** Worker 最先交 provider、两个 typed/renderer 字段及可运行完整 Compiler→官方 Core 的最小材料/commit；PM 用自己的原账户亲跑这一接缝。先核真实隧道再堆昂贵 UI，独立 local 合同/映射/必要检查可继续。
+PM 已在 2026-10-20T18:33Z 本地以原 C15-F05 配对及上述完整单一请求亲证一次 POST **200**，同账户 GET **200**，返回 key/device/config 一致、v4/v6、真实 peer.endpoint.host 和三 reserved bytes。安全证据 `.local/normal-warp/pm-api-seam-safe.json`、`pm-api-association-safe.json`；账户/请求/原响应仅同目录 0600 保全。provider/typed/完整Compiler材料已交；PM本人在本机与source新隔离核config-test/userspace/direct off，原完整JSON未改，WARP新连接均curl28超时。**其后按revision3一次授权，PM本人以同一五文件bundle在landing新隔离亲证direct off、WARP on，独立核原件/ACK并精确释放；source失败原件保持，不据此归因。** 真实账户→原完整Compiler→官方Core的首个不确定接缝已在landing成立，原Worker继续正常页面接线/完整本地链和随交材料；完整Push、用户UDP、A/B施限与独立最终亲验仍待完成，landing本次运行权已经耗尽。
 
 ## 冻结 HTTP 与账户输入输出
 
@@ -97,6 +97,8 @@ PM已完整读grant/allowlist revision3与task增量，只投影授权profile的
 原 `warp.py remote-seam` 仅作两个精确target绑定的最小适配：manifest `runtime_target` 缺省source，或明确landing；target取对应同名manifest块，host/root/cgroup只允许已列source三元组或上述landing三元组，不能成为任意主机/路径transport。normal_baseline、pm端口从所选target取，client34747沿现字段；landing还核grant的同一bundle sha及四端口。现host/username/key_file/ssh_port=22私有profile适配由PM自行从三投影字段创建，Worker不读profile/key/bundle/账户。已实跑REMOTE_*的fresh/身份/上传/运行/原件ACK/释放流程直接复用；不重写并行框架，不改服务或JSON。
 
 Worker只在自己assigned修改原一个材料文件、作无网络本地检查并交commit/精确命令；PM review/cherry-pick后本人执行。原 direct hostname与WARP numeric各一次最多25秒，失败不重试、换端点/JSON或新注册/GET；无Controller/Push/service bridge授权。依原已验流程独立核原件可读/hash、PM显式ACK，再精确释放和核正常PID-active-config/443/DNS与本题端口。完成安全结果及资源交回后本次执行权耗尽；仍不作为完整产品网络交付。需要真实新范围只沿原链给证据，无第二批准等待、无新Worker/Issue/PR/依赖。
+
+实际结果（2026-10-20T20:01–20:04Z）：PM集成材料至`2761bbcd`后fresh核MemAvailable633769984 bytes、全部正常指纹/端口/控制器，原bundle和完整编译SHA均未变。新keeper28543/start165809443/mnt4026532285只持有本次256MiB tmpfs；实际child memory.max384MiB/swap0/pids96，RSS峰值126799872 bytes、cgroup峰值99966976 bytes、OOM0。两个正常客户端curl均0，trace分别off/on，gVisor日志成立；全部本次children已停。PM独立完整读返回archive、逐字节/hash核五原件及payload，archive SHA `06a3153d60904da82d1cf4465792f28839ae657fe78ea9f376667b1efd3ecc45`，再签发ACK、精确释放keeper/private mount/new empty anchors/cgroup，端口空闲；正常Agent45295/Core45336及443 Core733的PID/start/executable/active-config、DNS和parent控制器均保持。原件与安全交回证据只取PM `.local/normal-warp/pm-maple-landing-core-seam-01/`；master manifest已无本题远端实例。一次grant剩余执行数0，无Controller/Push/service bridge扩权，完整目标未交付。
 
 ## 随交材料、PM 独立输入与最小验收
 
