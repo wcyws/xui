@@ -8,7 +8,7 @@ first-start capture and a one-shot failure marker are adapted. No recovery,
 certificate, accounting or configuration implementation is duplicated.
 """
 import argparse, ast, base64, datetime as dt, gzip, hashlib, importlib.util, json, os
-import pathlib, shlex, socket, sqlite3, subprocess, threading, time, urllib.request, uuid
+import pathlib, shlex, socket, sqlite3, subprocess, tarfile, threading, time, urllib.request, uuid
 import paramiko
 
 REPO = pathlib.Path(__file__).resolve().parents[2]
@@ -18,6 +18,7 @@ def module(name, path):
 original = module('relay_original_helpers', REPO/'tools/verification/controller-recovery.py')
 node_original = module('relay_original_node_helpers', REPO/'tools/verification/node-recovery.py')
 wait_for, stamp = original.wait_for, original.stamp
+REPRODUCIBLE_BINARIES = ['bin/'+name+suffix for name in ['xnode','xnode-agent','xray'] for suffix in ['', '.gz']] + ['bin/init/usr/local/bin/xnode-agent']
 
 def python_command(source):
     return '/usr/bin/python3 -c ' + shlex.quote(source)
@@ -32,17 +33,32 @@ assert os.readlink(p/'ns/mnt')==identity['namespace'], 'keeper namespace changed
 assert identity['namespace']!=os.readlink('/proc/1/ns/mnt'), 'host namespace rejected'
 """ % identity
 
-def isolation_check(root, identity):
+def private_storage_check(root, identity):
     # Use mount identity, not the mere existence of canonical directories.
     return namespace_check(identity) + """
 assert os.readlink('/proc/self/ns/mnt')==identity['namespace'], 'outside private namespace'
 root=Path(%r)
 mounts={line.split()[4]:line.split(' - ',1)[1].split()[0] for line in Path('/proc/self/mountinfo').read_text().splitlines()}
-assert mounts.get(str(root/'bin'))=='tmpfs', 'private binary tmpfs missing'
+assert mounts.get(str(root.parent))=='tmpfs', 'private run storage tmpfs missing'
+""" % root
+
+def isolation_check(root, identity):
+    return private_storage_check(root,identity)+"""
 for relative,canonical in [('etc-xui','/etc/xui'),('node-state','/var/lib/xui'),('units','/etc/systemd/system')]:
  assert canonical in mounts, 'canonical bind mount missing: '+canonical
  assert os.path.samestat((root/relative).stat(),Path(canonical).stat()), 'wrong canonical bind: '+canonical
-""" % root
+"""
+
+def storage_check(root, required, process_memory=0):
+    return """import os
+from pathlib import Path
+root=%r
+fs=os.statvfs(root)
+available=fs.f_bavail*fs.f_frsize
+memory=int(next(line.split()[1] for line in Path('/proc/meminfo').read_text().splitlines() if line.startswith('MemAvailable:')))*1024
+assert available>=%d, 'actual target storage capacity insufficient'
+assert memory>=%d, 'physical memory capacity insufficient'
+""" % (root,required,required+process_memory)
 
 def unpack_binary(root, name, digest):
     source=shlex.quote(root+'/bin/'+name+'.gz')
@@ -56,7 +72,7 @@ def drain_namespace(identity):
     # process exit/PID reuse between inspection and signalling from changing
     # the target. No service executable or PID-file target is invoked.
     return namespace_check(identity) + """
-import signal,time,json,select
+import signal,time,json
 keeper=identity['pid']
 def live():
  result=[]
@@ -102,6 +118,12 @@ while remaining() and time.monotonic()<deadline:time.sleep(.05)
 after=remaining()
 print(json.dumps({'namespace':identity['namespace'],'owned_before':before,'owned_after':after}))
 assert not after, 'private processes remain'
+"""
+
+def release_keeper(identity):
+    return namespace_check(identity)+"""
+import signal,select
+keeper=identity['pid']
 fd=os.pidfd_open(keeper)
 try:
  assert Path('/proc',str(keeper),'stat').read_text().rsplit(')',1)[1].split()[19]==identity['start']
@@ -111,6 +133,61 @@ try:
  assert poll.poll(5000), 'keeper did not exit'
 finally:os.close(fd)
 """
+
+def original_manifest(root):
+    return """import os,stat,json,hashlib
+from pathlib import Path
+root=Path(%r)
+excluded=%r
+files={}
+for directory,dirs,names in os.walk(root):
+ for name in dirs+names:
+  path=Path(directory)/name
+  info=path.lstat();relative=str(path.relative_to(root))
+  if relative in excluded:continue
+  if stat.S_ISREG(info.st_mode):
+   digest=hashlib.sha256()
+   with path.open('rb') as file:
+    for block in iter(lambda:file.read(1048576),b''):digest.update(block)
+   files[relative]={'kind':'file','bytes':info.st_size,'sha256':digest.hexdigest(),'mode':stat.S_IMODE(info.st_mode)}
+  elif stat.S_ISLNK(info.st_mode):
+   files[relative]={'kind':'symlink','target':os.readlink(path)}
+print(json.dumps(files,sort_keys=True))
+""" % (root,REPRODUCIBLE_BINARIES)
+
+def verify_originals(archive, manifest, destination):
+    """Read every retained byte before permitting the volatile mirror to end."""
+    destination.mkdir(mode=0o700)
+    seen=set()
+    with tarfile.open(archive,'r:gz') as source:
+        for member in source:
+            if member.isdir():continue
+            name=member.name.removeprefix('./')
+            relative=pathlib.PurePosixPath(name)
+            assert not relative.is_absolute() and '..' not in relative.parts
+            assert name not in seen and name in manifest,'unexpected retained member'
+            seen.add(name);expected=manifest[name]
+            if member.issym():
+                assert expected['kind']=='symlink' and member.linkname==expected['target']
+                continue # Preserve target in manifest; never follow archive links.
+            assert member.isfile() and expected['kind']=='file'
+            target=destination/relative
+            target.parent.mkdir(mode=0o700,parents=True,exist_ok=True)
+            digest=hashlib.sha256();count=0
+            with source.extractfile(member) as incoming, target.open('xb') as output:
+                target.chmod(0o600)
+                for block in iter(lambda:incoming.read(1048576),b''):
+                    output.write(block);digest.update(block);count+=len(block)
+                output.flush();os.fsync(output.fileno())
+            assert count==expected['bytes'] and digest.hexdigest()==expected['sha256'],'retained bytes differ'
+    assert seen==set(manifest),'retained original missing'
+    databases=0
+    for name in seen:
+        if manifest[name]['kind']=='file' and name.endswith('.db'):
+            with sqlite3.connect((destination/name).as_uri()+'?mode=ro',uri=True) as db:
+                assert db.execute('PRAGMA integrity_check').fetchall()==[('ok',)],'retained DB unreadable'
+            databases+=1
+    return databases
 
 def bridge(root, identity):
     source=(REPO/'tools/client-observation-proof/node_runtime.go').read_text().split('const script = `',1)[1].split('`',1)[0]
@@ -165,16 +242,40 @@ def check_local_isolation(output):
     compile(script,'private bridge','exec')
     (root/'bridge').write_text(script)
     reject('bridge-host-namespace','/usr/bin/python3 '+shlex.quote(str(root/'bridge'))+' stop xray.service')
+    capacity=os.statvfs(root)
+    reject('storage-capacity',python_command(storage_check(str(root),capacity.f_blocks*capacity.f_frsize+1))+trailing)
+    reject('physical-memory',python_command(storage_check(str(root),0,2**63))+trailing)
+    reject('release-host-keeper',python_command(release_keeper(identity))+trailing)
+    originals=root/'retention-source';originals.mkdir()
+    (originals/'config.json').write_text('{"owned":"retention-check"}\n')
+    with sqlite3.connect(originals/'state.db') as db:
+        db.execute('CREATE TABLE retained (value TEXT)')
+        db.execute("INSERT INTO retained VALUES ('actual-local-original')")
+    manifest=json.loads(subprocess.check_output(['/usr/bin/python3','-c',original_manifest(str(originals))]))
+    archive=root/'retention.tar.gz'
+    with tarfile.open(archive,'w:gz') as tar:tar.add(originals,arcname='.')
+    assert verify_originals(archive,manifest,root/'verified-originals')==1
+    for name,broken in [
+        ('missing-original',{**manifest,'missing.txt':manifest['config.json']}),
+        ('changed-original',{**manifest,'config.json':{**manifest['config.json'],'sha256':'0'*64}}),
+    ]:
+        try:verify_originals(archive,broken,root/name)
+        except AssertionError:cases[name]={'rejected':True,'keeper_release_attempted':False}
+        else:raise AssertionError(name+': invalid originals accepted')
     (root/'result.json').write_text(json.dumps({
         'cases':cases,'remote_connections':0,
-        'boundary':'Failure paths only; successful private mounts, Agent/Core and real two-node traffic are not proved.'
+        'retention_local_DB_verified':True,
+        'boundary':'Local failure paths and retained byte/SQLite checks only; successful private mounts, Agent/Core and real two-node traffic are not proved.'
     },indent=2)+'\n')
     print(root/'result.json')
 
 class Proof(original.Proof):
     def __init__(self,args):
         self.args=args; self.f=json.loads(pathlib.Path(args.input).read_text())
-        self.out=pathlib.Path(args.out).resolve(); self.out.mkdir(mode=0o700,parents=True,exist_ok=False)
+        self.out=pathlib.Path(args.out).resolve()
+        if self.out.parent!=REPO/'.local/normal-reality-relay' or self.out.name!=self.f['run_name']:
+            raise ValueError('new run originals must use assigned .local/normal-reality-relay/<run_name>')
+        self.out.mkdir(mode=0o700,parents=True,exist_ok=False)
         prefix=self.f['remote_prefix'].rstrip('/')+'/'
         allowed='/var/tmp/xui-normal-reality-relay/pm11-2143/'
         if prefix not in [allowed+'worker/',allowed+'pm/']: raise ValueError('use the assigned isolated role root')
@@ -183,11 +284,20 @@ class Proof(original.Proof):
         if not all(low<=p<low+100 for p in ports): raise ValueError('use assigned role ports')
         if not self.f['run_name'].replace('-','').isalnum(): raise ValueError('run_name must identify one new owned directory')
         self.remote=prefix+self.f['run_name']; self.hosts=[]; self.processes=[]; self.executions=[]; self.record_lock=threading.Lock(); self.admin=None; self.keeper=None
+        self.anchor=prefix.rstrip('/')
+        self.runtime_budget=self.f['runtime_budget_bytes'];self.package_budget=self.f['package_budget_bytes']
+        self.process_memory=self.f['process_memory_bytes'];self.tmpfs_bytes=self.f['tmpfs_bytes']
+        binaries=[pathlib.Path(p) for p in [args.xnode,args.agent,args.core]]
+        self.binary_bytes=sum(p.stat().st_size for p in binaries)
+        assert min(self.runtime_budget,self.package_budget,self.process_memory)>0
+        self.planned_bytes=2*self.binary_bytes+pathlib.Path(args.agent).stat().st_size+self.runtime_budget+self.package_budget
+        assert self.tmpfs_bytes>=self.planned_bytes+1048576
         self.binary=pathlib.Path(args.binary).resolve(); self.database=self.out/'controller.db'; self.key=self.out/'controller-key'
         self.key.write_text(base64.b64encode(os.urandom(32)).decode()+'\n'); self.key.chmod(0o600)
         self.base='http://127.0.0.1:'+str(self.f['http_port']); self.controller=None; self.client=None
         self.save('input.json',self.f); (self.out/'actual-proof.py').write_bytes(pathlib.Path(__file__).read_bytes())
-        self.save('resource-reservation.json',{'executor':self.f['owner'],'at':stamp(),'roots':{r:self.remote for r in ['source','landing']},'ports':{r:self.f[r] for r in ['source','landing']},'local_ports':[self.f['http_port'],self.f['socks_port']],'normal_baselines':{},'isolation':'private mount namespace; own disk directory, canonical /etc/xui, /var/lib/xui including inbox, and service units bound only inside that namespace','Docker':False,'preserve':'normal Agent/Core/config,443,DNS,private keys,ACME,counter-source and all old originals'})
+        self.save('resource-reservation.json',{'executor':self.f['owner'],'at':stamp(),'roots':{r:self.remote for r in ['source','landing']},'ports':{r:self.f[r] for r in ['source','landing']},'local_ports':[self.f['http_port'],self.f['socks_port']],'normal_baselines':{},'isolation':'entire new run in private tmpfs at the existing authorized anchor; canonical paths bound only in private namespace','persistent_originals':str(self.out),'remote_is_temporary_mirror':True,'tmpfs_bytes':self.tmpfs_bytes,'Docker':False,'preserve':'normal Agent/Core/config,443,DNS,private keys,ACME,counter-source and all old originals'})
+        self.save('binary-inputs.json',{name:{'path':str(p.resolve()),'bytes':p.stat().st_size,'sha256':hashlib.sha256(p.read_bytes()).hexdigest()} for name,p in zip(['xnode','xnode-agent','xray'],binaries)})
     def select(self,role):
         h=next(h for h in self.hosts if h['role']==role); self.admin=h['admin'];self.keeper=h['keeper'];self.node_host=h['host'];return h
     def env(self):
@@ -196,6 +306,7 @@ class Proof(original.Proof):
         for name in ['systemctl','busctl']:
             path=shlex.quote(self.remote+'/bin/'+name)
             guard+='test -x '+path+'\nprintf \'%s  %s\\n\' '+h['bridge_sha256']+' '+path+' | sha256sum -c - >/dev/null\n'
+        guard+=python_command(storage_check(self.remote,self.runtime_budget+self.package_budget,self.process_memory))+'\n'
         return 'set -eu\n'+guard+'export PYTHONDONTWRITEBYTECODE=1\nexport TMPDIR='+shlex.quote(self.remote+'/tmp')+'\nexport PATH='+shlex.quote(self.remote+'/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin')+'\nexport XUI_PUSH_SERVICE_ROOT='+shlex.quote(self.remote+'/service')+'\nexport XUI_PUSH_API=127.0.0.1:'+str(self.f[self.role]['api_port'])+'\n'
     def remote_command(self,command,name,namespace=False,check=True):
         if namespace:
@@ -205,7 +316,7 @@ class Proof(original.Proof):
         return super().remote_command('set -eu\n'+command,name,namespace=False,check=check)
     def upload(self,relative,data,mode=0o600):
         h=self.select(self.role)
-        self.remote_command(python_command(namespace_check(h['identity'])),self.role+'-upload-namespace-check')
+        self.remote_command(python_command(private_storage_check(self.remote,h['identity'])+storage_check(self.remote,len(data)+self.runtime_budget+self.package_budget,self.process_memory)),self.role+'-upload-namespace-capacity-check',namespace=True)
         return super().upload(relative,data,mode)
     def command_node(self,role,command,name,check=True):
         self.role=role;self.select(role);return self.remote_command(self.env()+command,role+'-'+name,namespace=True,check=check)
@@ -222,7 +333,23 @@ class Proof(original.Proof):
         admin.get_transport().set_keepalive(15);self.admin=admin;self.keeper=None;self.node_host=spec['host']
         baseline='systemctl show xnode-agent.service xray.service --property=MainPID --property=ActiveState\nsha256sum /etc/xui/agent/config.json\nss -H -lntp\ndf -Pk /var/tmp\nfree -b'
         self.remote_command(baseline,role+'-normal-before')
-        self.remote_command(python_command("import os\nassert os.statvfs('/var/tmp').f_bavail>0, 'no disk space for preserved config/DB/log originals'"),role+'-static-storage-precondition')
+        # An existing anchor needs no host write. A missing landing anchor may
+        # be created only after checking ordinary capacity on its real parent.
+        anchor_check="""import os
+from pathlib import Path
+anchor=Path(%r)
+assert anchor.resolve()==anchor, 'anchor is not the exact authorized directory'
+memory=int(next(line.split()[1] for line in Path('/proc/meminfo').read_text().splitlines() if line.startswith('MemAvailable:')))*1024
+assert memory>=%d, 'insufficient physical memory for tmpfs plus processes'
+if not anchor.exists():
+ parent=anchor.parent
+ while not parent.exists():parent=parent.parent
+ fs=os.statvfs(parent)
+ assert fs.f_bavail*fs.f_frsize>=1048576, 'no ordinary capacity for missing anchor'
+ anchor.mkdir(mode=0o700,parents=True)
+assert anchor.is_dir()
+""" % (self.anchor,self.tmpfs_bytes+self.process_memory)
+        self.remote_command(python_command(anchor_check),role+'-anchor-and-memory-precondition')
         ports=sorted(set(spec[k] for k in ['ssh_port','api_port','inbound_port','marker_port']))
         occupied=self.remote_command("ss -H -lnt | awk "+shlex.quote('$4 ~ /:('+'|'.join(map(str,ports))+')$/ {print}'),role+'-free-ports')
         if occupied.strip():raise RuntimeError('assigned port occupied; no changes made')
@@ -230,21 +357,29 @@ class Proof(original.Proof):
             occupied=self.remote_command("ss -H -lnt | awk "+shlex.quote('$4 ~ /:'+str(self.f['landing']['marker_port'])+'$/ {print}'),role+'-no-direct-marker')
             if occupied.strip():raise RuntimeError('landing marker port is occupied on source')
         reservation=json.loads((self.out/'resource-reservation.json').read_text());reservation['normal_baselines'][role]=role+'-normal-before.stdout';self.save('resource-reservation.json',reservation)
-        keeper='touch '+shlex.quote(self.remote+'/namespace.ready')+'\nexec sleep infinity'
-        self.remote_command('set -eu\ntest ! -e '+shlex.quote(self.remote)+'\ninstall -d -m 0700 '+shlex.quote(self.remote)+'\nnohup unshare --mount --propagation private /bin/sh -ec '+shlex.quote(keeper)+' >'+self.remote+'/namespace.log 2>&1 </dev/null & echo $! >'+self.remote+'/namespace.pid\n'+
-                            'for n in $(seq 1 100); do test ! -f '+self.remote+'/namespace.ready || exit 0; sleep .05; done\nexit 1',role+'-owned-namespace')
-        self.keeper=int(self.remote_command('cat '+self.remote+'/namespace.pid',role+'-namespace-pid').strip())
-        identity=json.loads(self.remote_command(python_command("import os,json\nfrom pathlib import Path\np=Path('/proc/%d')\nprint(json.dumps({'pid':%d,'start':p.joinpath('stat').read_text().rsplit(')',1)[1].split()[19],'namespace':os.readlink(p/'ns/mnt')}))"%(self.keeper,self.keeper)),role+'-namespace-identity'))
-        self.hosts.append({'role':role,'admin':admin,'keeper':self.keeper,'identity':identity,'host':spec['host'],'ports':ports,'node_id':None})
+        # Reuse the original full-private-tmpfs namespace, but carry its PID
+        # and diagnostics over SSH to local originals from the first command.
+        identity_source="import os,json\nfrom pathlib import Path\npid=os.getppid();p=Path('/proc')/str(pid)\nprint(json.dumps({'pid':pid,'start':p.joinpath('stat').read_text().rsplit(')',1)[1].split()[19],'namespace':os.readlink(p/'ns/mnt')}),flush=True)"
+        keeper=('mount -n -t tmpfs -o size='+str(self.tmpfs_bytes)+',mode=0700 tmpfs '+shlex.quote(self.anchor)+
+                '\ninstall -d -m 0700 '+shlex.quote(self.remote)+'\n'+python_command(identity_source)+'\nexec sleep infinity')
+        command='exec nohup unshare --mount --propagation private /bin/sh -ec '+shlex.quote(keeper)
+        self.record({'name':role+'-namespace-start','remote_command':command})
+        _,output,error=admin.exec_command(command,timeout=30)
+        line=output.readline()
+        (self.out/(role+'-namespace.stdout')).write_text(line)
+        if not line:
+            (self.out/(role+'-namespace.stderr')).write_bytes(error.read())
+            raise RuntimeError('private namespace failed before identity; no runtime started')
+        identity=json.loads(line);self.keeper=identity['pid']
+        self.save(role+'-namespace-identity.json',identity)
+        self.hosts.append({'role':role,'admin':admin,'keeper':self.keeper,'identity':identity,'host':spec['host'],'ports':ports,'node_id':None,'namespace_channel':output.channel,'namespace_stderr':error})
         self.remote_command(python_command(namespace_check(identity)),role+'-private-namespace-verified')
+        self.remote_command(python_command(private_storage_check(self.remote,identity)+storage_check(self.remote,self.planned_bytes,self.process_memory)),role+'-private-storage-verified',namespace=True)
         self.remote_command('install -d -m 0700 '+' '.join(self.remote+'/'+p for p in ['bin','var','tmp','etc-xui/agent','node-state','units','service','fixture']),role+'-private-paths',namespace=True)
-        # Only binaries are volatile. Config/DB/log originals stay on disk.
-        total=sum(pathlib.Path(p).stat().st_size for p in [self.args.xnode,self.args.agent,self.args.core])
-        self.remote_command('mount -t tmpfs -o size='+str(total*2+1048576)+',mode=0700 tmpfs '+shlex.quote(self.remote+'/bin')+'\nmountpoint -q '+shlex.quote(self.remote+'/bin'),role+'-private-binary-tmpfs',namespace=True)
         for name,path in [('xnode',self.args.xnode),('xnode-agent',self.args.agent),('xray',self.args.core)]:
             data=pathlib.Path(path).read_bytes()
             self.upload('bin/'+name+'.gz',gzip.compress(data,compresslevel=1))
-            self.remote_command(unpack_binary(self.remote,name,hashlib.sha256(data).hexdigest()),role+'-install-owned-'+name,namespace=True)
+            self.remote_command(python_command(storage_check(self.remote,len(data)+self.runtime_budget+self.package_budget,self.process_memory))+'\n'+unpack_binary(self.remote,name,hashlib.sha256(data).hexdigest()),role+'-install-owned-'+name,namespace=True)
         credential=self.http('POST','/api/v1/credentials',role+'-normal-credential',value={'name':self.f['run_name']+'-'+role,'type':'private_key','username':'root','secret':(self.out/'node-key').read_text()})
         node=self.http('POST','/api/v1/nodes',role+'-normal-node',value={'alias':spec['alias'],'host':spec['host'],'port':spec['ssh_port'],'credential':credential['id']})
         node_id=node['ID'];self.hosts[-1]['node_id']=node_id
@@ -265,7 +400,7 @@ class Proof(original.Proof):
         self.upload('ssh-command',force.encode(),0o755)
         sshcfg='Port '+str(spec['ssh_port'])+'\nListenAddress 0.0.0.0\nHostKey '+self.remote+'/host_key\nPidFile '+self.remote+'/sshd.pid\nAuthorizedKeysFile '+self.remote+'/authorized_keys\nPermitRootLogin yes\nPasswordAuthentication no\nPubkeyAuthentication yes\nUsePAM no\nPrintLastLog no\nStrictModes no\nSubsystem sftp internal-sftp\nForceCommand '+self.remote+'/ssh-command\n'
         self.upload('sshd_config',sshcfg.encode())
-        setup='set -eu\nmount --bind '+self.remote+'/etc-xui /etc/xui\nmount --bind '+self.remote+'/node-state /var/lib/xui\nmount --bind '+self.remote+'/units /etc/systemd/system\n'+self.env()
+        setup='set -eu\nmount -n --bind '+self.remote+'/etc-xui /etc/xui\nmount -n --bind '+self.remote+'/node-state /var/lib/xui\nmount -n --bind '+self.remote+'/units /etc/systemd/system\n'+self.env()
         setup+='xnode init -node-id '+shlex.quote(node_id)+' -root '+self.remote+'/bin/init -state-db '+self.remote+'/var/state.db -agent-binary '+self.remote+'/bin/xnode-agent -dry-run -json >'+self.remote+'/init.json\n'+self.remote+'/bin/systemctl start xray.service\n'+self.remote+'/bin/systemctl start xnode-agent.service\nnohup /usr/sbin/sshd -D -e -f '+self.remote+'/sshd_config >'+self.remote+'/sshd.log 2>&1 </dev/null & echo $! >'+self.remote+'/sshd-launch.pid\n'
         self.remote_command(setup,role+'-start-real-Agent-Core-SSH',namespace=True)
         self.http('POST','/api/v1/nodes/'+node_id+'/test-ssh',role+'-normal-SSH-test')
@@ -446,7 +581,27 @@ ThreadingHTTPServer(('127.0.0.1',%d),Marker).serve_forever()
         released=[]
         for h in self.hosts:
             role=h['role'];self.role=role;self.select(role)
+            self.save('execution-retention.json',{'at':stamp(),'stage':'drain-and-retain','current_host':role,'execution_rights_returned':False,'keepers':{v['role']:v['identity'] for v in self.hosts if not v.get('released')}})
             self.remote_command(python_command(drain_namespace(h['identity'])),role+'-drain-owned-namespace')
+            # The real owner and other runtime processes have exited; keep
+            # the exact mount alive until all unique dynamic bytes are local.
+            manifest=json.loads(self.remote_command(python_command(original_manifest(self.remote)),role+'-original-manifest',namespace=True))
+            self.save(role+'-original-manifest.json',manifest)
+            required=sum(v['bytes'] for v in manifest.values() if v['kind']=='file')
+            local=os.statvfs(self.out)
+            assert local.f_bavail*local.f_frsize>=required*3+1048576,'insufficient local retention capacity; keep remote mirror'
+            excludes=' '.join('--exclude='+shlex.quote('./'+name) for name in REPRODUCIBLE_BINARIES)
+            archive=self.remote_command('tar '+excludes+' -C '+shlex.quote(self.remote)+' -czf - .',role+'-original-archive',namespace=True)
+            path=self.out/(role+'-original-archive.stdout')
+            with path.open('rb') as retained:os.fsync(retained.fileno())
+            databases=verify_originals(path,manifest,self.out/(role+'-originals'))
+            after_manifest=json.loads(self.remote_command(python_command(original_manifest(self.remote)),role+'-original-manifest-after',namespace=True))
+            assert manifest==after_manifest,'originals changed during retention; keep remote mirror'
+            self.save(role+'-retention.json',{'originals':str(path),'sha256':hashlib.sha256(archive).hexdigest(),'manifest':role+'-original-manifest.json','verified_files':len(manifest),'verified_SQLite_databases':databases,'binary_inputs':'binary-inputs.json','excluded_reproducible_binaries':REPRODUCIBLE_BINARIES,'local_is_persistent_original':True})
+            self.remote_command(python_command(release_keeper(h['identity'])),role+'-release-retained-namespace')
+            h['released']=True
+            (self.out/(role+'-namespace.stderr')).write_bytes(h['namespace_stderr'].read())
+            h['namespace_channel'].close()
             self.remote_command('systemctl show xnode-agent.service xray.service --property=MainPID --property=ActiveState\nsha256sum /etc/xui/agent/config.json\nss -H -lntp',role+'-normal-after')
             before=(self.out/(role+'-normal-before.stdout')).read_text().splitlines();after=(self.out/(role+'-normal-after.stdout')).read_text().splitlines()
             # Runtime listener rows can have changing SSH connections, but the
@@ -469,12 +624,12 @@ print(json.dumps(active))
 assert not active
 PY"""%self.remote
             self.remote_command(audit,role+'-owned-process-drain')
-            released.append({'role':role,'host':h['host'],'namespace_closed':True,'listeners':0,'static_originals':self.remote,'normal_baseline_preserved':True});h['admin'].close()
+            released.append({'role':role,'host':h['host'],'namespace_closed':True,'listeners':0,'static_originals':str(path),'normal_baseline_preserved':True});h['admin'].close()
         for name,proc,out,err in self.processes:
             if proc.poll() is None:proc.terminate();proc.wait(timeout=20)
             out.close();err.close()
         complete=(self.out/'result.json').exists() and json.loads((self.out/'result.json').read_text()).get('complete',False)
-        self.save('execution-release.json',{'at':stamp(),'owner':self.f['owner'],'active_remote_instances':0,'active_local_instances':0,'hosts':released,'execution_rights_returned_to':'PM11-2143' if complete else None,'reservation_retained_by':None if complete else self.f['owner'],'static_originals_preserved':True})
+        self.save('execution-release.json',{'at':stamp(),'owner':self.f['owner'],'active_remote_instances':0,'active_local_instances':0,'hosts':released,'execution_rights_returned_to':'PM11-2143','product_complete':complete,'static_originals_preserved':True})
     def run(self):
         self.command(['go','version','-m',str(self.binary),str(pathlib.Path(self.args.agent).resolve()),str(pathlib.Path(self.args.xnode).resolve())],'actual-binary-build-info')
         self.command([str(pathlib.Path(self.args.core).resolve()),'version'],'fixed-official-Core')
@@ -524,6 +679,7 @@ PY"""%self.remote
         self.save('result.json',{'initial_real_chain':True,'accounting_and_live_limits':True,'remaining':['controlled restricted rebuild','strict online service exclusion','full-package source/landing compatibility','real landing/source failure ordering','maintenance UI and final release']})
 
 def main():
+    os.umask(0o077)
     if len(os.sys.argv)>1 and os.sys.argv[1]=='check-local-isolation':
         p=argparse.ArgumentParser();p.add_argument('mode');p.add_argument('--out',required=True)
         check_local_isolation(p.parse_args().out);return
