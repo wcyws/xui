@@ -115,6 +115,8 @@
 
 仓储移植及 supplied-tx/前向3014已由PM审验集成，生产组合迁移实际26条/最高3014，重跑0条。run-01隔离清理误停正常源机后已停止实验；PM本人按限定事故授权恢复原 Agent/Core并实核当前限制、原状态及管理，事故原件保留。唯一 `WORKER-PM11-2144` 已同任务换任至 Astra/medium，原任自然结束并归档，现只做代码/材料准备；PM仍保有远端权，隔离失败/cleanup与实际容量未经亲审不得续实验。完整双端结果、PM不同输入亲验和产品合并/资源收口仍未交付，状态和证据只取唯一任务及原消息箱。
 
+可信投影及正常 UI/顺序部署的两个代码提交已集成供审阅，尚未完整接受。PM在实际 CompilePreview 新库隔离数据中复现了“前置条件域名规则指向Relay、后置入口规则直连”仍被旧guard接受的反例，已沿原Worker返修；证据为PM本题 `.local/normal-reality-relay/routing-review/`。current/catalog最终实现语义与真实验收同轮闭合，不把已提交或现有测试通过当真实双端结果。
+
 ## 接口与任务证据
 
 唯一合同为 [normal-reality-relay.md](workers/normal-reality-relay.md)。真实启动、提交、亲验、合并和子链/资源终态取该任务、#2143 与消息箱；PM 启动 ready 在 assigned `.local/normal-reality-relay/pm-ready.json`。原2139/证书及旧运行证明按版复用，指定树/ref/原件不回收。

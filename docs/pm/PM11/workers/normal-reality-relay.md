@@ -76,7 +76,7 @@ PM 单写 `grant.documentation` 全部 current/catalog、精确 primary/direct r
 
 远端运行时段由 PM 在本题 `.local/normal-reality-relay/resource-ownership.json` 登记唯一执行者，仅限上述必要范围。Worker 与 PM 运行串行，Worker实际排空并交回后 PM 才运行；代码/文档仍各自单写。连接凭据从原文档受限入口最小使用，不输出、不复制到报告，Supervisor不提供或收集secret。若隔离不成立只停相应实机动作，准备/代码继续并具体报告。
 
-事故后的当前执行权以 PM 上述 resource-ownership 为准：PM 已接手保全协调，正常源机服务恢复按直属链精确事故例外处理，继任未获 PM 新的独占登记前不得远端写入。原静态证据和20,116KiB不完整目录保留，不以恢复名义清理旧原件。继任先核同任务交回与已提交 `fdcb48c54a646d03b60feac979892873cbe4c958` 的来源/证明边界，完成材料内前置失败即停止、精确私有 bridge/挂载确认和仅按自有PID/状态清理的必要修正；复用已适用私有 binary tmpfs 方法，不能在已满根盘重复铺设二进制。修正实际验证且正常基线恢复后，PM 才交出本题运行时段；不增加产品行为或旧矩阵。
+事故后的当前执行权以 PM 上述 resource-ownership 为准：PM 已接手保全协调，正常源机服务恢复按直属链精确事故例外处理，继任未获 PM 新的独占登记前不得远端写入。事故原档和失败传输文件按下段所记实际位置保留，不以恢复名义清理旧原件。继任先核同任务交回与已提交 `fdcb48c54a646d03b60feac979892873cbe4c958` 的来源/证明边界，完成材料内前置失败即停止、精确私有 bridge/挂载确认和仅按自有PID/状态清理的必要修正；复用已适用私有 binary tmpfs 方法，不能在已满根盘重复铺设二进制。修正实际验证且正常基线恢复后，PM 才交出本题运行时段；不增加产品行为或旧矩阵。
 
 上述事故恢复已按 Supervisor v4/v5 执行并经 v6 核定：PM逐件保全原字节后，仅移除 run-01 的失败 `bin/xnode` 与 `bin/xnode.gz`，其本地唯一原件及远端真实处置取 PM assigned `.local/normal-reality-relay/source-recovery/failed-transfer-originals/retention.json`，其余 run-01 原档保持。PM只显式启动原 Agent 一次，由原 owner 恢复受限 Core；原 revision/source/config/unit/policy、全部9项 traffic meta 和12个 scope 累计/cycle、实际成员/限制及管理健康已核，结果取同目录 `recovery-result.json`。不跨 boot 的原确认仍 false，不造新 Apply。一次性恢复/两文件权限已消耗，正常服务回到原保全边界。ordinary available仍0，约40MB root free只证明此次有界正常恢复，不能当 Relay上传、DB或打包空间；Relay远端权仍PM保有，待隔离失败/cleanup及真实写入容量亲审后才串行授本题时段。
 
