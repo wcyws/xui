@@ -72,6 +72,11 @@ func runController(ctx context.Context, args, environment []string) (resultErr e
 	}()
 	var controller *app.Controller
 	var recovery *backup.RecoveryService
+	// Keep the current restore receipt while its new service generation owns
+	// the listeners. A failed Start must correct that same receipt and retain
+	// an explicit local unavailable result, rather than leave complete behind.
+	var restoredTaskID, restoredDirectory string
+	var restoredResult backup.RestoreResult
 	for {
 		if controller == nil {
 			controller, recovery, err = buildControllerGeneration(ctx, cfg, codec, certificate, spaHandler, db)
@@ -86,8 +91,22 @@ func runController(ctx context.Context, args, environment []string) (resultErr e
 		select {
 		case err := <-finished:
 			cancel()
+			if restoredTaskID != "" && (err != nil || ctx.Err() == nil) {
+				if err == nil {
+					err = errors.New("restored Controller service stopped without process cancellation")
+				}
+				restoredResult.Outcome = "unknown"
+				restoredResult.ErrorCode = "controller.restore_service_start_failed"
+				persist, cancelPersistence := context.WithTimeout(context.WithoutCancel(ctx), 5*time.Second)
+				writeErr := backup.RecordRestoreResult(persist, db, restoredTaskID, restoredResult, true)
+				cancelPersistence()
+				return retainUnavailableRecovery(restoredDirectory, restoredResult, errors.Join(err, writeErr, recovery.DiscardPending()))
+			}
 			return errors.Join(err, recovery.DiscardPending())
 		case request = <-recovery.Requests():
+			// A new explicit request is admitted by the working generation;
+			// subsequent failures belong to this request, not the previous one.
+			restoredTaskID = ""
 			cancel()
 		}
 		drainErr := <-finished
@@ -176,6 +195,7 @@ func runController(ctx context.Context, args, environment []string) (resultErr e
 			return retainUnavailableRecovery(retainedDir, value, errors.Join(writeErr, cleanupErr, controller.ReleaseUnstartedResources()))
 		}
 		slog.Info("CONTROLLER_RECOVERY_RECONCILED", "task_id", request.TaskID, "outcome", value.Outcome)
+		restoredTaskID, restoredDirectory, restoredResult = request.TaskID, retainedDir, value
 		// Only now may the new generation admit HTTP/Tasks and start normal
 		// polling, fixed B and proxy checks. No old DB pointer is reused.
 	}
@@ -234,7 +254,10 @@ func controllerSourceVersion() string {
 func retainUnavailableRecovery(directory string, value backup.RestoreResult, cause error) error {
 	value.Outcome = "unknown"
 	value.ErrorCode = "controller.restore_service_unavailable"
-	data, marshalErr := json.MarshalIndent(value, "", "  ")
+	data, marshalErr := json.MarshalIndent(struct {
+		backup.RestoreResult
+		Cause string `json:"cause"`
+	}{value, cause.Error()}, "", "  ")
 	var writeErr error
 	if marshalErr == nil {
 		writeErr = os.WriteFile(filepath.Join(directory, "restore-result.json"), data, 0600)
