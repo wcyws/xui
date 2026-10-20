@@ -16,6 +16,8 @@ PM assigned `/work/xui/.worktrees/pm11-normal-reality-relay-2143`；唯一产品
 
 PM 默认 `gpt-6.1-sol/max`：跨域判断已核清，剩余有界整合。Worker 初始 `gpt-6.1-sol/max`：同一 service provenance 必须贯通严格编译/策略、受限安装重建和双端冻结部署，且需完整可运行材料，选择矩阵内的高档用于这一个内聚结果。均 root 自有 `HOME=/root CODEX_HOME=/root/.codex`、never/full。原 ID/request/result 只续不重建。
 
+run-01 保全事故已触发同任务安全交接：原 Worker 在源机根盘 Available=0 后仍准备，解压失败未阻断，finally 在私有 bridge 尚未安装时误达宿主 systemctl，正常 Agent/Core 被停。配置 hash 未变，landing 未触碰；这不是正常基线保全或 Relay checkpoint。原 Worker 已停止新增、自然结束并明确交回控制权，证据取原 assigned `.local/normal-reality-relay/{decision-normal-service-preservation.md,incident-execution-handoff.json}`，PM协调记录取 PM assigned `.local/normal-reality-relay/pm-preservation-incident.md`。唯一同级继任保持 `WORKER-PM11-2144`、原 Issue/checkout/成果与完整目标；配置升为 `gpt-6-astra/medium`，因为已暴露运行前置与隔离生命周期判断失误，且可信身份/严格策略/原 owner 的完整结果尚待实证。PM 不因此代写产品。
+
 启动从 assigned `docs/README.md` 唯一链，完整读 USER_REQUIREMENTS、DELIVERY 的适用完整章节及本任务。完整读 PRODUCT；其 Relay、两层计量/离线限制、中心保存与应用、高级 patch、Core/Agent、Node 包状态权威均适用。框架取 ARCHITECTURE 的总体/依赖、单生成来源、Bundle/连续 owner/有限确认/新 service 包成员相关完整正文。字段取 CONFIG_FIELDS C20.1。Git 及正式通信分别取 GITHUB 和 CODEX_ROLE_WORKFLOW 的连接、回执；Worker 不预读治理或接续实验。
 
 按实际接缝读 PM11 README；PM04 current/PM17 生产身份读取；PM05 current/普通内部认证边界；PM06 current、F02 stable identities/F07 patch 完整技术合同及下游编译/修订/策略交接；PM07 current/生产 Push/Task；PM08 current 同源 Apply/恢复；PM09 current、runtime-confirmation 的最短链/输入输出及 online 冻结行为；PM10 current 与 node-traffic-autonomy 完整输入输出/生命周期、c23-f09-matched-policy wire；PM14 current 与 node-recovery 的完整包/切换限制，仅为新成员直接兼容；PM16 current 工作区保存/实际页面机制。已读未变按版本复用，不展开原验收历史。
@@ -72,7 +74,9 @@ PM 单写 `grant.documentation` 全部 current/catalog、精确 primary/direct r
 
 两机 `10.1.2.22` 与 `154.36.144.141` 仅本题隔离目录、独立端口、Agent/Core/DB/实例；不得重启/替换正常服务或碰用户443/DNS/私钥/ACME/counter-source。Worker计划目录 `/var/tmp/xui-normal-reality-relay/pm11-2143/worker/`，测试管理/代理/API端口选空闲324xx并先登记；PM不同输入亲验目录相同题下 `/pm/`、空闲325xx。实际启动前在原本地资源记录登记准确目录、端口、目标、唯一执行者和正常服务保全基线；隔离方式复用现证据材料，可使用真实 Core/Agent 与明确标识的 service bridge，不冒宿主systemd验收。不能因 canonical 路径/Push inbox而写入正常实例。
 
-当前远端执行权未使用；创建 Worker 后由 PM 在本题 `.local/normal-reality-relay/resource-ownership.json` 登记 Worker 独占，仅限上述必要范围。Worker 与 PM 运行串行，Worker实际排空并交回后 PM 才运行；代码/文档仍各自单写。连接凭据从原文档受限入口最小使用，不输出、不复制到报告，Supervisor不提供或收集secret。若隔离不成立只停相应实机动作，准备/代码继续并具体报告。
+远端运行时段由 PM 在本题 `.local/normal-reality-relay/resource-ownership.json` 登记唯一执行者，仅限上述必要范围。Worker 与 PM 运行串行，Worker实际排空并交回后 PM 才运行；代码/文档仍各自单写。连接凭据从原文档受限入口最小使用，不输出、不复制到报告，Supervisor不提供或收集secret。若隔离不成立只停相应实机动作，准备/代码继续并具体报告。
+
+事故后的当前执行权以 PM 上述 resource-ownership 为准：PM 已接手保全协调，正常源机服务恢复按直属链精确事故例外处理，继任未获 PM 新的独占登记前不得远端写入。原静态证据和20,116KiB不完整目录保留，不以恢复名义清理旧原件。继任先核同任务交回与已提交 `fdcb48c54a646d03b60feac979892873cbe4c958` 的来源/证明边界，完成材料内前置失败即停止、精确私有 bridge/挂载确认和仅按自有PID/状态清理的必要修正；复用已适用私有 binary tmpfs 方法，不能在已满根盘重复铺设二进制。修正实际验证且正常基线恢复后，PM 才交出本题运行时段；不增加产品行为或旧矩阵。
 
 Docker如确需，10.1.2.3所有写仅 `/volume2/docker/test/`（daemon/cache/temp也在内），保原daemon/image-input；默认本题无须重跑Docker部署矩阵。旧318/166/613、Controller/Node/证书两树/ref和静态原件只取原handoff及execution-release索引保全，不重hash/复制/打包/清理。2139/证书/旧协议矩阵按未变已验版本复用，原systemd/CA/旧失败/源码封存限制原样保留。
 
