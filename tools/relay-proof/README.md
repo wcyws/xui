@@ -1,7 +1,8 @@
 # 正常单层 REALITY Relay 证明材料
 
 本材料对应 [PM11 唯一合同](../../docs/pm/PM11/workers/normal-reality-relay.md)。
-当前脚本覆盖完整目标，**尚未完成完整产品证明**。run-01
+当前脚本覆盖完整目标，Worker 原输入的 run-10 已通过完整真实序列并保全排空；
+PM 不同输入亲验及产品接受另由 PM 执行。run-01
 在准备阶段失败并误停源机正常服务，不能作为 Relay 成功证据。原件保存在
 assigned `.local/normal-reality-relay/run-01/`，不覆盖或清理。
 
@@ -144,7 +145,17 @@ POST body 拒绝，材料已按原 API 修正为 `{}`。run-08 进一步通过�
 两端完整包、UI 修改/重开/旧包拒绝、当前 B0 受限重建与离线拒绝、UI 解除引用/删除
 及已删包拒绝；最后 landing 普通 Push 因 F05 拒绝零业务计划而恢复旧运行配置，
 故没有完整 `result.json`。两次原件分别保留在 assigned `.local/normal-reality-relay/`
-对应 run 目录；run-08 已完整保全排空，最后删除后的运行闭环仍待修正与真实验证。
+对应 run 目录。原授权 F05 修复 `efdb14da`/`2319f50a` 后，run-10 已通过完整序列：
+最后两端正常 Push 的 requested/running revision 一致且均 applied，landing active 配置
+和固定官方 Core `lsi` 实际 handler 均仅 `xui-api`。原 run-08 失败仍保留，不改写为成功。
+
+run-10 的唯一持久原件为 assigned `.local/normal-reality-relay/worker-20261020-10/`：
+`result.json` 记录完整产品断言，`execution-release.json` 记录零实例/端口与正常基线保持，
+`source-retention.json` / `landing-retention.json` 关联已核摘要、完整 manifest 和 SQLite；
+构建实际源码、命令、三 binary 大小/hash及输入预算取同级 `build-successor-10/provenance.json`。
+产品源码为 `2319f50a`，后续仅同步 PM 文档；不能拿 Go worktree 的父仓 VCS metadata
+代替实际构建来源。整个 slot 的显式交回另取原 role-mailbox 交付报告及同级
+`worker-slot-handback.json`，单次 run release 不代交权。
 
 在线阶段保持一条实际 Relay 请求，直接读取固定官方 Core 的
 `statsgetallonlineusers`：source 是普通 stat key，landing 是内部 service key；
