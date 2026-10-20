@@ -520,7 +520,7 @@ Web开发、API边界与生产构建见 [WEB.md](WEB.md)。
 
 ## 当前状态
 
-[证书 #2127](../PM12/workers/node-certificate-autonomy.md)在本产品分支将正常 `/certificates` 接入显式 provider/hostname/profile Save/列表、Issue/Force renew、原九字段 Task 手动读取与真实 Node 证书事实。保存只中心持久，成功清 token；Issue 的策略接收是内部步骤，无独立公开 policy 动作。页面区分保存/Node 收到/实际操作/文件 install/当次加载施限与时间，不据历史值推当前 ready。原 TLS 控件仍由用户显式 Save/Compile/Push 消费固定文件。正常保存重开、局部 Task/owner/TLS 已独立证明，外部 DNS-01/CA/离线续签及整能力合并尚未完成，永久 Web owner 不变。
+[证书 #2127](../PM12/workers/node-certificate-autonomy.md)在本产品分支将正常 `/certificates` 接入显式 provider/hostname/profile Save/列表、Issue/Force renew、原九字段 Task 手动读取与真实 Node 证书事实。保存只中心持久，成功清 token；Issue 的策略接收是内部步骤，无独立公开 policy 动作。页面区分保存/Node 收到/实际操作/文件 install/当次加载施限与时间，不据历史值推当前 ready。原 TLS 控件仍由用户显式 Save/Compile/Push 消费固定文件。正常保存/同 DB-key 新 Controller 与浏览器重开、页面 Issue/真实 DNS-01 与 CA、原 TLS 控件显式 Push、新叶正负连接、中心离线续签和 Agent state 重启后的真实纯读回看已由 PM 独立证明；只显式信任 staging，永久 Web owner 不变，精确生命周期留原任务。
 
 [#2001已有Node元数据编辑](workers/node-edit.md#pm-独立验收与交付)已接正常持久目标四字段/presence PATCH、真实刷新/同DB-key新进程控件回读，并通过PM本人不同literal/freshDB-key亲验。Cancel/no-change零写、alias-only/credential-only保持trust、host/port仅trust两列变化、完整15表/schema保全；管理互斥/API来源隔离/旧SSH前提失效/旧Task关联及受影响组件、TS/normalbuild通过。原NodeUpdater/trust/pool不改，保存与运行分离；完整 Node CRUD 仍后继；同 ID 后端认证失效已由 [#2003](../PM02/workers/credential-invalidation.md#pm-独立验收与交付)交付，现 [#2005](workers/credential-edit.md#pm-独立验收与交付)网页凭据编辑与关联管理状态已接通且独立亲验通过。
 

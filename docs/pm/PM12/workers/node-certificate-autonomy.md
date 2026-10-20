@@ -172,6 +172,8 @@ PM派工前独立输入封存于 assigned `.local/certificate-autonomy-2127/pm-i
 
 ## Worker 执行材料
 
+以下至“Worker 2026-10-20 真实外部链与资源交回材料”之前为 2026-10-19 本地阶段的执行历史，保留当时成果、失败及未执行项；当前授权和完整外部证明取本页相应正文。
+
 Worker `01a1544c-f4ea-7870-a556-ce218f2a7789` / turn `01a1544c-f5b6-7571-baad-6f10ec5cd0e4`，实际 Sol/xhigh、never/full、root自有环境；精确启动、原detached97c40df8、已集成v1.1 a9c9735f、本人turn_context及cwd过滤持久列表在 assigned `.local/certificate-autonomy-2127/worker-ready.json`。global config默认Astra/high与本turn显式覆盖值分列。
 
 首个接缝实现：`trafficRuntime.run` 接受已生成候选的短提交，真实运行/路径分类，活跃消费时Stop/零PID后F05安装，重读source/当前限制/准确counter并经原Restore重建，产生不confirmable的新窗口；失败使用本次F05备份恢复文件/原mode并有界恢复当前限制。原F05/F07/旧F06 API与产品文件未改。Node策略/作业与原CLI/UDS注册在同RunAgent，独立`certificate_autonomy`沿原wrapper组合；中心消费仍在实现。
@@ -218,7 +220,7 @@ PM首接缝审阅后的恢复修正：Node `result.json` 现在只保留三个�
 
 材料退出修正仅改proof/test：VM driver收到信号时先取消并收集独占测试owner，再重启正常Agent。`owner-interrupted-check.json` 是真实SIGTERM定向证据：driver143、owner context canceled、有效文件字节未变、Agent恢复active。正常产品二进制未改变；相应脚本与测试入口给PM从最终提交重建。用于关键raw的实际旧proof可执行文件另存本人 `.local` 并列hash，不拿后来重建的二进制冒充旧执行。此修正不重跑旧产品矩阵。
 
-VM最终交回清单、单写者交回时点、当前NodeID/source/统计映射/端口/策略/进程、原备份及必要恢复入口、各材料实际执行与缺项统一在 `.local/certificate-autonomy-2127/worker-result.json`。完整外部链尚未交付；必须输入为用户授权hostname、CF zone及token受限文件/实际权限。未指定测试CA沿原合同使用明确标准staging，optional account_email不构成新增gate。外部输入到达且PM再次交清同VM单写者后，本原Worker继续实际Issue/renew与对应全链证明，不新建Role/分支/PR。
+VM最终交回清单、单写者交回时点、当前NodeID/source/统计映射/端口/策略/进程、原备份及必要恢复入口、各材料实际执行与缺项统一在 `.local/certificate-autonomy-2127/worker-result.json`。2026-10-19 此次交回时完整外部链尚未执行，当时缺用户授权hostname、CF zone及token受限文件/实际权限。该历史缺项随后由原用户链解除，原 Worker 在同任务继续实际 Issue/renew，见下方 2026-10-20 原件。未指定测试 CA 沿明确标准 staging，optional account_email 不构成新增 gate；未新建 Role/分支/PR。
 
 材料保全补注：`current.pem` 只代表最新读取的公开PEM；首checkpoint叶与expiry恢复叶、A0叶另存 `first-owner-leaf.pem`、`expiry-recovered-leaf.pem`、`a0-installed-leaf.pem`，从本次F05保留的公开证书备份取回并按原raw SHA独立核对。最终叶另存 `leaf-final-4a75.pem`。私钥均留Node。最终owner实跑二进制 `agent-proof-runtime-4a75.test`（e160ddad…）和中断实跑/最终可运行 `agent-proof.test`（4bf2030a…）分列，不以覆盖文件冒充原执行；首checkpoint旧test二进制没有保留，固定source/raw与上述公开叶仍在，最终相同接缝已以4a75固定产物重跑并完整保全。该缺项不回写其他Issue的历史事实。
 
@@ -249,10 +251,21 @@ Agent 在中心仍离线时正常重启，16个 policy/account/domain/私有状�
 - 等待后同 owner 收到 A=0，再提交候选并完成当前限制重建；三个新连接均 connect_refused，无 TLS 叶观测，Agent/DB/Core 管理健康。各 owner 区间 source 与准确方向 lifetime/cycle 相等；区间外真实连接的新 delta 单列，未清账。driver 退出后恢复正常 Agent，不并发 owner。
 - 原 Worker 修复了错误 proof 终态并提供共用 GET-only `task-wait`。PM 用正常 Controller、原 DB/key 和原已成功 Push Task `5df1b5e4c86dacfd310a1a6a34afb8ee` 实际调用：HTTP `succeeded`、DB `success`，九字段与原 GET 完全相等、退出0、零新 Task。旧内部拼写 loopback 认可已撤回，原错误 raw 保留；产品 Task wire 未改。原生产 SecretCodec 对同库保存的测试 token 回解匹配，秘密不输出。
 
-这些是本地自签 PEM/owner/Core/真实 HTTP 的局部亲验，不证明 DNS-01、CA 签发、外部续签、真实 DNS 等待或公开信任。Pine 的实际策略/ACME state 重启恢复、中心离线共享真实 renew 及完整中心回读仍随外部链完成；公开 now 的 due/skip、daily timer 接线与生产墙钟自然到期分别陈述。
+这些是本地自签 PEM/owner/Core/真实 HTTP 的局部亲验，不证明 DNS-01、CA 签发、外部续签、真实 DNS 等待或公开信任。Pine 阶段当时未执行的真实策略/ACME state 重启、中心离线共享 renew 及中心回读现由下述独立 frt 外部链证明；旧输入和未执行原件不回写。公开 now 的 due/skip、daily timer 接线与生产墙钟自然到期仍分别陈述。
 
 2026-10-20 原用户链已提供精确 hostname `frt.cc.cd` 和新测试机，受限入口 `/work/xui/.local/user-resources/certificate-frt-20261020/authorization.json`；原 blocked1911 的缺输入前提解除。PM 只读 API 已核账户级 Bearer token 为 active，精确匹配 zone `frt.cc.cd`、ID `243ef87eab295c54686e4682ac2e1639`，权限含 DNS read/edit；用户级 verify 的401保留，不能据此误报凭据无效或改用猜测 email/Global API Key。仅授权该 hostname 所需 DNS-01 TXT 与清理，不动原 A/AAAA/proxy/无关记录，未指定 CA 继续明确 staging。
 
-PM 已只读核新机现有 `x-ui.service` 及443 Reality服务，须保持其配置/进程/端口；本能力使用独立 XUI Agent/Core 服务与未占端口，不重置用户服务。两机在 PM 明确逐机交权前均由 PM 单写，原 Worker 无 VM 权；Worker 与 PM 在同一授权 hostname 下以独立预选输入/状态分时验证，不索要不同域名，不复用 Worker PASS。PM 新输入与只读原件入口为 assigned `.local/certificate-autonomy-2127/external-frt-20261020/`。
+PM 已只读核新机现有 `x-ui.service` 及443 Reality服务，须保持其配置/进程/端口；本能力使用独立 XUI Agent/Core 服务与未占端口，不重置用户服务。Worker 与 PM 已按明确逐机交权在同一授权 hostname 下以独立预选输入/状态分时验证，不索要不同域名、不复用 Worker PASS；Worker 明确交回后由 PM 单写，两机均无 Worker 在途操作。PM 新输入与只读原件入口为 assigned `.local/certificate-autonomy-2127/external-frt-20261020/`。
 
-原 VM 最新保全入口仍为 `.local/certificate-autonomy-2127/pm-independent-successor/resource-current.json`：正常 API 已恢复正 A=4194304、保留 B0/已过 expiry，实际 TLS 允许/拒绝正确，Controller 排空停止，原计数/备份/source 不清。真实外部 Issue/离线共享 renew/Node state 重启/中心回读及完整独立验收继续在原任务执行；完整能力尚未验收、未合 main，最终 fixed-head 验收、PR 合并、Worker 与必要资源收口仍归 PM，不 delivered/accept 腾槽。前任安全交回与原失败事实留原 Issue/消息箱及 `.local/certificate-autonomy-2127/pm-handoff.json`，不作为当前停令。
+原 VM 最新保全入口仍为 `.local/certificate-autonomy-2127/pm-independent-successor/resource-current.json`：正常 API 已恢复正 A=4194304、保留 B0/已过 expiry，实际 TLS 允许/拒绝正确，Controller 排空停止，原计数/备份/source 不清。同一任务的 PM 独立真实外部链现已完成如下；完整 fixed-head 判断、PR 合并与 Worker/资源精确生命周期由 PM 落原 #2127/#1030 和消息箱，不以 checkpoint 或旧局部证明代替最终交付。前任安全交回与原失败事实留原 Issue/消息箱及 `.local/certificate-autonomy-2127/pm-handoff.json`，不作为当前停令。
+
+
+2026-10-20 PM 独立外部亲验使用执行前预选 `pm-independent-inputs-frt.json`（SHA256 `a13d68b83947ea9151027148d2e2b9edb6b6fbca15436a348ae671f3880d75d6`）及 `pm-execution-addendum.json`（`75dc3586338cae362201daf8d03b3e446e7466a71361708dd361804a96f5581b`）。产品为 `caedd2d60a8ca91fa9e2ce9d5536ca19aa3c2c4d`；PM 从干净源码独立构建正常 Controller/CLI/Agent，实际 hash、逐步命令/输入/期望、原始回包和限制统一在 assigned `.local/certificate-autonomy-2127/external-frt-20261020/RESULT.json` 与 `RUN.md`，未复制 Worker PASS。与 Worker 分时使用相同授权 hostname，独立中心 DB/key、Node `af039415af5fd9d9180c38cd2805a0c5`、Node StateDB `/var/lib/xui/certificate-frt-2127/pm/state.db`、profile `8fb358ed015225c4b4a14c72a62fc3db`、三个预选身份及 TLS24447/marker18447。
+
+- 正常生产 SPA 三项 Save 仅三 POST、零 Task；同 DB/key 新 Controller 与新浏览器重新读出真实策略，token 输入清空、回读不含凭据。中心无业务私钥；token/SSH key 只从授权文件引用进入内存及正常 codec/SSH，Node 私有 state 保留本机。PM 的 init 首次保护拒绝覆盖 Worker 配置，原件/失败保全后移开本题已有配置，再以同一 Node ID/独立 StateDB 正常 init 成功，未重置用户服务或已有计数。
+- 为观察首次真实 DNS 等待而先用正常 typed Save/Compile/Push 建立独立 loopback 流量 source，未配置 TLS 文件、未提前安装证书。页面 Issue Task `16b3644db4ba20a593e9bdf9f6987dbe` 保原九字段、HTTP `succeeded`，真实 Node Issue `02:07:13.078122957Z`—`02:07:50.858258506Z`、ACME exit0、首次 installed/unloaded。PM 直接 GET 观察到本次 TXT；当前 Issue running、目标文件仍不存在时，tick 推进且当前 confirmed decision 已从允许变 `expired`。不把收到的静态 eligibility 值冒充到期时的当前 decision。
+- 既有 TLS 控件实际 Submit→Save Draft→Compile→显式 Push Task `5c5c1fedf8ab3f4181b669d341f14c54` succeeded/applied，revision `028d2054524122ec63dffdaf5adef093`。固定官方 Xray 客户端及 curl 经显式 SOCKS/空 --noproxy 到 PM marker；初始新叶 SHA256 `9a6a90cd0aa6ea5ac4caf7e7bc7821dd46f596d9d6eb711fac1530f68c247f4c` 等于安装叶，allow 成功、B0/expiry 均拒绝，结合实际当前限制及受限用户集判断。实际 staging issuer 为 Artificial Amaranth YE1，官方 Yearning Yucca Root YE 仅作该测试客户端显式信任，完整链及 hostname 验证成功。
+- 中心正常 SIGTERM 排空停止后，正常 `xnode cert renew --json`/force:true 执行共享真实 renew，`02:10:02.945108475Z`—`02:10:14.747300754Z`、exit0、installed/loaded、当前限制重建 complete。真实 CA running 且旧叶未提交时，tick 推进、expiry 从允许变 expired；提交仍按当前 B0/expiry 拒绝。无新业务连接区间各 scope 双向 lifetime/cycle 严格相等（Node459/223、cycle682），两份 immutable source hash 保持。续签叶变为 `a8de84c7738978244577106eef9321ff7214282b42506061006096a1593f3e1d`，之后没有再 Push；官方客户端仍 allow 成功、B0/expiry 拒绝。续签可能复用有效 ACME authorization，不宣称该次独立发生 DNS 传播等待；真实 TXT 等待证据来自首次 Issue。
+- 中心仍离线时正常重启 Agent，16 份 policy/account/domain/私有 state 的 hash/mode 保持；立即 daily/not_due 单列，最近真实 renew 不被 skip 抹掉，当前无作业。重启后新连接仍验证续签叶与正负结果；同 DB/key 新 Controller/新浏览器正常 Certificates 纯 GET 于 `02:12:43Z` 回读真实策略、F07/install、renew/加载施限历史、skip 与原时间，零写、零 JS error。公开 now 的既有 due/skip、24h timer 生命周期及共享 renew 实际接线按版复用；没有观察数周生产墙钟自然 due，也不以 force/改时钟冒充。
+
+当前资源原件为 `external-frt-20261020/resource-current.json`：两台正常 Agent/Core 保留；PM/Worker 临时 marker、官方客户端及本地 Controller 均停止/排空，无故障 trigger、queued/running Task 或当前证书作业。新机 x-ui PID618、bundled Xray PID733/443 及原配置 hash 保持；本次 TXT 已空，A/IP/proxy/TTL 未改。Worker 独立 StateDB 原累计保留，PM 后续真实连接 delta 单列最终 Node1377/669、cycle2046，不把续签区间682冒充最终值；原 VM 准确计数/source/原备份未清。PM 当前配置、两份 Node 一致 SQLite backup、本次 F05 证书/key 恢复材料与所有私有 ACME state 留 Node、0600 原件与失败 raw 保全。产品独立验证通过，精确最终 head、合并、Role/Git/资源交接终态见原 #2127/#1030。

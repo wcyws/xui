@@ -188,7 +188,7 @@ integrating `PM10-1809` 从 `d165a104` 在唯一 `codex/pm10-client-eligibility-
 
 ## 当前领域合同
 
-[证书 #2127](../PM12/workers/node-certificate-autonomy.md)把候选文件提交接入既有连续 owner；DNS/CA 等待与生成在 owner 外，提交和必要恢复重新读取当前 source、准确 counter、A/最近 B/expiry。活跃 TLS 文件在停止窗口安装并复用原受限重建，不消费等待前 Plan 或跨 boot 收据；计数/raw/source不清。新证书窗口不确认旧 unknown Push，既有 blocked/有界恢复不被 timer、重试或重复策略解除。分支已有本地 PEM/TLS 和 PM 独立当前限制/恢复证明，外部自治仍待本任务完成。
+[证书 #2127](../PM12/workers/node-certificate-autonomy.md)把候选文件提交接入既有连续 owner；DNS/CA 等待与生成在 owner 外，提交和必要恢复重新读取当前 source、准确 counter、A/最近 B/expiry。活跃 TLS 文件在停止窗口安装并复用原受限重建，不消费等待前 Plan 或跨 boot 收据；计数/raw/source不清。新证书窗口不确认旧 unknown Push，既有 blocked/有界恢复不被 timer、重试或重复策略解除。本地当前限制/必要失败恢复与 PM 独立真实 DNS-01/CA、TLS 消费、中心离线共享 renew、Agent 重启和中心回读均已取证；CA 等待中 tick/expiry 继续，受限重建保准确方向累计/cycle/source，生产自然 due 未观察。
 
 - [#1995 源A配置克隆](../PM15/workers/node-clone.md)按原C03-F09默认策略与当前独立A模型：source存在中心Node A行则原quota_bytes/mode复制到新NodeID，0仍耗尽、missing仍missing。附属GetNodeQuotaTx/PutNodeQuotaTx与pure clone helper使用F05同一caller tx，只中心保存/readback，不调用SetNodePolicy同步分支，不复制B/Binding/账本/cycle/lifetime/raw/水位或执行状态。原显式SetNodePolicy仍保存后同步，同值显式PATCH亦同步；source后来变动不追随，结果及原A GET给真实新策略。实现及PM独立正常消费者亲验已通过：正quota/0/missing精确独立、source后续显式保存不追随，新Node写后真实SQL失败全15表/schema零partial/retry；相关九Go包完整无skip通过，原三个陈旧迁移报告断言仅按Supervisor decision1068窄扩修正。完整输入/oracle/命令与收口取原Issue #1995/PR #1996。
 - Node用量模式保留已决的 `max_in_out`、`sum_in_out`、`outbound_only` 三种；精确定义以 PRODUCT/CONFIG_FIELDS 为准。
