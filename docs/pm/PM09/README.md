@@ -195,11 +195,9 @@ Integrating `PM09-2011` 直属 SUPERVISOR，唯一 [#2011](https://github.com/wc
 
 ## 当前领域合同（2026-09-12）
 
-[#2143 正常单层 Relay](../PM11/workers/normal-reality-relay.md)由 integrating PM11 在原授权跨域路径集成：原 runtime_confirmation 内部决定 scope.type 可为 service；online 仅排除同代可信 service map 精确命中的 Core key，其余未知仍 unavailable。普通 client_ids、来源/时间/独立缺错及旧观察保全。 当前为本分支实现/静态审查事实，完整双端与 PM 不同输入亲验仍待完成；永久 owner 不变。
-
 - [Node完整自治恢复 #2139](../PM14/workers/node-recovery.md)由唯一integrating PM14贯通本域N03-F21/F22、N12-F04/F05、N02-F20/F21与直接消费者，永久ownership不变。包保存实际完整原件；state.import活动handler仅准备交回，真正换库在外层CLI。原同一manual/scheduled probePoller.WithRecovery排空Read→F11→F12后恢复caller使用原纯贡献repo，完成后回正常poll/store/观察；traffic可缺recovery仅搬运Node持久坐标依据，不改真实scope/cycle/time或建立第二账本。
 - [PM10 #2016](../PM10/workers/client-observation.md)已接通并经PM独立生产亲验最近持久观察的新只读 consumer：当前 Binding（含disabled）节点的原 C03-F04 安全详情，仅取精确 Client 的可用确认 `client_eligibilities` 三字段、原 observed_at/received_at 与本次 read_at，和中心当前 B 比较历史值。缺观察/可用确认/Client 未知，真实存储/完整解析失败保原错误；不从 decisions/traffic/running 行推 B，不改本域 parser/poller/完整 writer/F11-F12，不建立第二账本或当前执行保证。正常嵌入SPA/同key重开、真读取失败恢复、16表纯读及原positive raw来源/hash的PM亲验原件与限制取该任务。
-- 采集和传送节点实际运行配置标识、状态、用量观察与来源/时间；为 PM07未知回执提供真实状态核对，为 PM10补账提供节点持久累计观察。
+- 采集和传送节点实际运行配置标识、状态、用量观察与来源/时间；[正常 Relay](../PM11/workers/normal-reality-relay.md)的 runtime_confirmation 决定 scope.type=service，与普通 Client B 分开；online 仅排除同代可信 service map 精确命中的 Core key，其它未知 key 仍 unavailable，安全 client_ids/时间/历史语义保持；为 PM07未知回执提供真实状态核对，为 PM10补账提供节点持久累计观察。
 - 本次 Push 丢回执复用一次真实 SSH snapshot/parser；原 running_config 持久行和日常 StoreNodeSnapshot traffic 入账不推进 applied。#1823 独立运行确认须来自本人整体成功 Apply 的有效连续 owner 窗口，完整证明当前 revision 与已执行限制才由 PM07 推进 applied；重启/恢复、失效或限制未执行仍 unknown，不扫描历史或重放。完整门槛与证明见 [当前任务](workers/runtime-confirmation.md)，[#1789 原债](../PM07/workers/center-push-1789.md#首轮-provider-反证与-unknown-边界)保留历史。
 - PM10是全局B账本与去重归并唯一owner；PM09不建立第二份可裁决额度账本。中心离线后的旧快照不能显示成实时全局额度或节点已执行的新限制。 [#2050 B fixed](../PM10/workers/client-b-auto-cycle.md)由 PM10/PM00 正常 root 独立中央检查 current Client/plan；不由本域 NodeList/poll/SSH 成功驱动。原 F11/manual/due 沿同 DB 成功写提交顺序，晚到 delta 入当前 cycle，原 F11→F12→独立 raw 保持；普通 F12 不修改旧自动周期结果。
 - Dashboard消费真实 read model；provider缺失返回unavailable，单节点离线可报告可信not_ready，不阻塞Controller或其他节点服务。

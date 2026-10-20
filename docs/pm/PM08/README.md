@@ -97,17 +97,15 @@
 
 ## 当前领域合同
 
-[#2143 正常单层 Relay](../PM11/workers/normal-reality-relay.md)由 integrating PM11 在原授权跨域路径集成：原 Install/有效配置/Restore/F05 识别同源服务成员，当前 Node/入站 A 与普通 B 仍先过滤受控候选再启动；原 source/running/失败恢复和确认窗口不变，无新运行 owner。 当前为本分支实现/静态审查事实，完整双端与 PM 不同输入亲验仍待完成；永久 owner 不变。
-
 本节按行为保存当前合同；完整类型字段、接口细节由对应链接的技术章节定位，调用时只读适用部分及实际代码。旧任务中的模型、Session、路径授权、最薄粒度、必读历史与停派指令不再作为当前执行规则；原始证据从文末按需取得，不默认逐轮重读。
 
 ### 产品边界与状态来源
 
 - 按 [PRODUCT 中心保存与节点应用](../../core/PRODUCT.md#中心保存与节点应用)消费 PM07 唯一 `bundle.xui/v2`：目标 Node、本次 revision、Core 元数据/完整配置和独立策略。检查通过前不提交有效配置或策略，允许应用时短暂断流；文件写入、命令接受、正 PID 和单个阶段成功均不代表整次应用成功。
 - PM08维护唯一运行配置、实际应用/必要恢复与运行结果；PM07拥有共享 Bundle 类型，PM10拥有策略/账本，PM09读取运行结果。`slots` 目录保留既有 ownership、承载单运行状态，不恢复 A/B 产品流程。N08-F02只接受当前 schema/目标 Node，见[目标校验](workers/n08-f02-validate-bundle-target.md)和[PM07 Bundle 迁移](../PM07/workers/bundle-single-config-1171.md)。
-- 配置应用、Core重建与恢复后必须重新施加当前限制，确认后才成功；不能因Push恢复被额度停用的用户。PM08不重置或回退 traffic策略、累计用量、周期计数或raw baseline。`Plan` 是决定与真实tag/统计身份，不是认证来源或执行回报。
+- 配置应用、Core重建与恢复后必须重新施加当前限制，确认后才成功；不能因Push恢复被额度停用的用户。PM08不重置或回退 traffic策略、累计用量、周期计数或raw baseline。`Plan` 是决定与真实 tag/统计身份，不是认证来源或执行回报；[Relay typed service](../PM11/workers/normal-reality-relay.md)由同源完整配置/maps确定，原 effective 候选按普通或服务 IdentityID 过滤，仍先当前限制再 Install/F05，不新建 owner。
 - [单运行状态](workers/running-state-1182.md)的 N03-F07/F08、N07-F01、N02-F10及PM09读取只返回持久事实，不重新证明当前Core或revision。旧行、原始文件、有效配置或PID均不独立证明当前运行身份。
-- 七字段策略由PM10持有：原 `mode`/三映射，加 `node_quota_bytes/client_eligibilities/inbound_memberships`。`ApplyPolicyDocument` strict decode/`Validate()`仍接受旧四字段或完整七字段，旧四字段显式写入与采集读取保持；`CurrentTrafficPolicy`用`ValidateFull()`拒绝缺Node A/Client B/成员的旧行，不补默认资格或A=0。`Applied=true`仅证保存。见[匹配策略合同](../PM10/workers/c23-f09-matched-policy.md)与[验收](https://github.com/wcyws/xui/pull/1497#issuecomment-5854995440)。
+- 策略由 PM10 持有：普通完整七字段为原 mode/三映射加 `node_quota_bytes/client_eligibilities/inbound_memberships`；可信 Relay 扩展的严格九字段再成对带 `service_identities/relay_outbounds` 和合法 service_ids。`ApplyPolicyDocument` strict decode/`Validate()`分别接受合法四/七/九字段，旧四字段显式写入与采集读取保持；`CurrentTrafficPolicy`用`ValidateFull()`拒绝缺Node A/Client B/成员的旧行，不补默认资格或A=0。`Applied=true`仅证保存。见[匹配策略合同](../PM10/workers/c23-f09-matched-policy.md)与[验收](https://github.com/wcyws/xui/pull/1497#issuecomment-5854995440)。
 
 ### Core 与候选配置 provider
 
@@ -138,7 +136,7 @@ binary/唯一 config 来自 `busctl --system --json=short` 读取已加载 `xray
 
 caller从**同一已迁移Node DB**构造Running、PolicyStore、CurrentPolicy、Reports、Counter，StateDBPath指向同库；显式提供真实Node target、同次不可变ReceivedPath、实际Core binary/唯一config path/API、Now及运行provider。内部函数的这些前提由上述生产 caller 提供，内部函数本身不持应用锁或跨调用身份缓存。
 
-1. `InstallMatchedBundleConfig(ctx, MatchedBundleInstallInput{ReceivedPath,Target,Counter,Runtime,Core,Now,Eligibility})`一次读PM07同版manifest、完整原始Core JSON与七字段策略；经真实Meta target和`ValidateFull()`，先经非nil独立策略resolver以同库已收A/mode与F12覆盖本Bundle对应种子，再用**本次effective策略**、准确node `CycleUsage`和显式Now调用F01，运行替换前生成过滤候选。读取失败在替换前终止；未收到独立A key或对应F12成员key才使用各自合法匹配种子。返回`ReceivedPath/Manifest/CompleteConfig/TrafficPolicyJSON/TrafficPolicy/EffectivePolicyJSON/EffectivePolicy/Plan/Install/FailurePhase`；不以旧singleton评估候选、不提前存新策略。安装错保同次来源/Plan和已发生的动作、cause。见[Bundle安装](workers/n08-f06-matched-bundle-install-1637.md)。
+1. `InstallMatchedBundleConfig(ctx, MatchedBundleInstallInput{ReceivedPath,Target,Counter,Runtime,Core,Now,Eligibility})`一次读PM07同版manifest、完整原始 Core JSON 与普通七字段/Relay 九字段策略；经真实Meta target和`ValidateFull()`，先经非nil独立策略resolver以同库已收A/mode与F12覆盖本Bundle对应种子，再用**本次effective策略**、准确node `CycleUsage`和显式Now调用F01，运行替换前生成过滤候选。读取失败在替换前终止；未收到独立A key或对应F12成员key才使用各自合法匹配种子。返回`ReceivedPath/Manifest/CompleteConfig/TrafficPolicyJSON/TrafficPolicy/EffectivePolicyJSON/EffectivePolicy/Plan/Install/FailurePhase`；不以旧singleton评估候选、不提前存新策略。安装错保同次来源/Plan和已发生的动作、cause。见[Bundle安装](workers/n08-f06-matched-bundle-install-1637.md)。
 2. `xrayconfig.PrepareEffectiveConfig(original []byte, plan quota.EnforcementPlan) ([]byte,error)`将同次完整未过滤JSON与F01 Plan匹配，按Node A/入站/成员过滤双协议；认证取原配置，允许用户原对象及其他配置保持，空clients明确为`[]`，可观察错配零产物。`InstallEffectiveConfig(ctx,runtime,input)`真实检查通过后Stop并核零PID、原子置入唯一文件、Start；成功返回可交F05的实际RebuiltStatus，失败保检查/停止/置入/启动部分事实。见[准备](workers/n07-f04-effective-core-config.md)、[安装](workers/n07-f04-effective-install-1628.md)。
 3. `InstallMatchedBundleWithEnforcement(ctx, MatchedBundleEnforcementInput)`仅安装成功后，将同次Plan、原始CompleteConfig、有效Install.EffectiveConfig、manifest revision/Core type、实际Core/RebuiltStatus及显式API/caller-owned EnforcementRepo交F05一次。返回安装和ApplyReport，错误保原cause/部分事实；不重复评估、不提前提交策略。F05 Complete仅确认本次限制。见[限制消费](workers/n08-f06-bundle-enforcement-1644.md)。
 4. `InstallMatchedBundleWithPolicyCommit(ctx, MatchedBundlePolicyCommitInput{Enforcement,PolicyStore})`先核同库store，原Install→F05均无错后，以同次实际执行的完整EffectivePolicyJSON调用ApplyPolicyDocument一次；返回`Matched/Enforcement/Policy/FailurePhase`。input/install/enforcement/policy错误保前段事实、旧策略/计数和cause，策略写错不伪造恢复。见[策略提交](workers/n08-f06-policy-commit-1651.md)。
@@ -147,13 +145,13 @@ caller从**同一已迁移Node DB**构造Running、PolicyStore、CurrentPolicy�
 
 `RetainAppliedBundle(receivedPath,stateDBPath,observed,actualCore)`保留已确认观察对应的Bundle v2原始wire；`ReadCurrentBundle(stateDBPath,running,actualCore)`按生产RunningRevisionID选不可变源、核manifest和实际Core绑定，返回原manifest NodeID、TrafficPolicyJSON及完整未过滤JSON/Core/revision。连续owner核Meta身份、当前三maps/成员与原来源相同，并核显式canonical API与受保护xui-api片段；当前额度/资格始终取当前policy，旧Bundle策略只参与结构配对。持久状态仅选择版本，源读取不探测Core、不推进applied/ready；后继清理不能删当前源。见[原始来源](workers/n08-f06-current-bundle-source.md)。Extract物化`core/config.json`及`policy/traffic-policy.json`；旧N02-F09-shaped harness仅测试helper，catalog registry边也不证明生产接线。
 
-独立资格保存leaf由同owner调用，保存成功不等于执行；执行失败不回滚资格。当前完整reader在原七字段结构/maps上投影同库已收A/mode及F12，恢复沿同一reader，raw Bundle/source字节保留；不是资格或成功收据cache。旧四/七字段primitive保持。完整来源顺序与安全结果见[#1809唯一合同](../PM10/workers/client-eligibility-sync.md)。
+独立资格保存leaf由同owner调用，保存成功不等于执行；执行失败不回滚资格。当前完整 reader 在普通七字段或 Relay 九字段结构/maps上投影同库已收 A/mode及F12，服务仅继承 Node/入站 A，不混入普通B，恢复沿同一reader，raw Bundle/source字节保留；不是资格或成功收据cache。严格旧四/七字段 primitive 保持，Relay 九字段不得丢来源降级。完整来源顺序与安全结果见[#1809唯一合同](../PM10/workers/client-eligibility-sync.md)。
 
 ### 失败、恢复与 Previous 门槛
 
 `InstallMatchedBundleWithFailureOutcome`一次消费成功链，保留完整结果与原应用error。候选检查成功、后续可能改变Core时才调用`RestoreConfirmedConfig`至多一次；未实际检查或检查拒绝不恢复。各阶段cause和部分事实保留，不能把失败结果记录或恢复成功改写成整次应用成功。
 
-`RestoreConfirmedConfig(ctx, ConfirmedConfigRecoveryInput) (ConfirmedConfigRecoveryResult,error)`在caller独占窗口内，通过ReadCurrentBundle取旧已确认revision的完整原始配置，读取**当前同库完整七字段策略和准确周期计数**评估F01，再Install、F05重新施加限制；只在F05无错后`Restored=true`。input/source/evaluate/install/enforcement错误保阶段、原cause和实际动作/已提交报告；不使用旧Bundle策略授权、不从有效过滤文件反造认证、不写策略/counter/raw或running。前段已经提交的新策略继续有效，恢复不回退。完整输入输出与绑定见[恢复API与数据流](workers/n07-f04-recovery-1672.md#冻结-api-与数据流)。Agent连续owner在新进程/窗口失效时也复用该入口，但必须先核严格原来源/当前策略/API/maps；只有本人亲历真实重建与F05完成才有新窗口。F05 partial撤销收据，有有效输入时最多恢复一次，恢复失败停止该未知窗口自动mutation；缺输入仍提供snapshot/独立Apply，不强行收敛unknown。
+`RestoreConfirmedConfig(ctx, ConfirmedConfigRecoveryInput) (ConfirmedConfigRecoveryResult,error)`在caller独占窗口内，通过ReadCurrentBundle取旧已确认revision的完整原始配置，读取**当前同库完整七字段或 Relay 九字段策略和准确周期计数**评估F01，再Install、F05重新施加限制；只在F05无错后`Restored=true`。input/source/evaluate/install/enforcement错误保阶段、原cause和实际动作/已提交报告；不使用旧Bundle策略授权、不从有效过滤文件反造认证、不写策略/counter/raw或running。前段已经提交的新策略继续有效，恢复不回退。完整输入输出与绑定见[恢复API与数据流](workers/n07-f04-recovery-1672.md#冻结-api-与数据流)。Agent连续owner在新进程/窗口失效时也复用该入口，但必须先核严格原来源/当前策略/API/maps；只有本人亲历真实重建与F05完成才有新窗口。F05 partial撤销收据，有有效输入时最多恢复一次，恢复失败停止该未知窗口自动mutation；缺输入仍提供snapshot/独立Apply，不强行收敛unknown。
 
 - **restored**：真实恢复无错后返回旧running ID，以本次requested/旧running/旧Core元数据一次原Upsert保存restored/failed，成功才FailureRecorded非nil；写错保恢复事实、原应用cause及restored-record cause。恢复选源前不覆盖旧行。见[失败记录](workers/n08-f06-restored-failure-record-1686.md)。
 - **unavailable/unknown**：仅一次恢复返回错误后读固定xray.service状态，零MainPID才即时unavailable/空running；正PID或读取错仍unknown，读取错加入observe cause及原应用/恢复cause。unknown/unavailable不拿旧行补ID，也不写会清空confirmed恢复选源的失败单例。见[不可用观察](workers/n08-f06-unavailable-observation-1693.md)。

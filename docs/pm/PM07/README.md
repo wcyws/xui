@@ -115,15 +115,13 @@
 
 ## 当前领域合同
 
-[#2143 正常单层 Relay](../PM11/workers/normal-reality-relay.md)由 integrating PM11 在原授权跨域路径集成：原 Push 提供 PrepareFrozenDeployment/CreatePreparedTask/ExecutePrepared；同库先冻结两端，再原 TaskRunner/单 Dispatcher 先 landing 实际 applied/result 持久成功后 source。两端保各自事实，unknown 不重放，无子队列等待自己。 当前为本分支实现/静态审查事实，完整双端与 PM 不同输入亲验仍待完成；永久 owner 不变。
-
 - 输入为目标 Node、中心本次配置标识、Core类型与目标配置、需要同步的独立策略；PM17提供持久化内容，PM05/PM06编译，PM03传输，PM08检查并应用。
-- 保存与 Push分开。Push冻结本次内容后才发起部署，节点只有一套运行配置；不提供用户 A/B Slot选择、切换或双槽管理流程。
+- 保存与 Push分开。Push冻结本次内容后才发起部署；[正常 Relay](../PM11/workers/normal-reality-relay.md)在同库一个 Tx 冻结 link/两端，通过 PrepareFrozenDeployment/CreatePreparedTask/ExecutePrepared 复用原 TaskRunner/单 Dispatcher/shared SSH。landing 实际 Apply/Finalize/result 持久 applied 后才同步 source；不排子队列等待自己，source 失败保 landing 事实，unknown 不重放。节点只有一套运行配置；不提供用户 A/B Slot选择、切换或双槽管理流程。
 - PM07唯一维护 `internal/contracts/bundle`。Bundle不再以 Node/Slot A/B与 `SwitchAfterApply`定义目标；v2 精确 wire、目标校验及结果词汇见 [#1171 接口与交付证据](workers/bundle-single-config-1171.md)，旧协议不兼容。
 - 结果至少表达目标 Node、本次配置标识、实际运行配置标识、阶段及真实应用/恢复结果；检查失败不提交有效配置或策略，确认运行结果与已知限制后才能成功。本轮 #1789 正常回包按本次 node/revision/运行/限制配对推进 applied；丢回包通过既有 PM09 snapshot/parser 读取并保存本次待核标识与观察/错误，持续 unknown，不据旧 confirmed 行确认成功、不自动重放。此为 #1789 原交付边界；当前有限确认由本页 #1823 合同承接，原获准债及退出条件见 [task](workers/center-push-1789.md#首轮-provider-反证与-unknown-边界)。
 - PM10唯一提供策略文档；重复Push、切换Core进程或应用失败不得清零用量或绕过已知节点/用户限制。
 - #1474 的既有子片 `BuildCollectionBundle` 只从已持久 `NodeRevision.RevisionID/Frozen.Compiled` 和显式 `NodeQuotaPolicy` 组装同次 Core+四字段 collection Bundle；策略原 mode 与三组 final maps 保持原序。该固定历史证据不承担完整资格/额度或 Push 成功证明，兼容入口继续保留。
-- #1494 已交新 `BuildMatchedPolicyBundle(ctx, revision, quota, eligibility, now)`：同一已持久 revision 的 Compiled、显式 `GetNodeQuota` 结果与 PM10 真实 `ClientEligibilityService` → `BuildTrafficPolicy` 七字段严格 JSON → 既有 `BuildDeploymentBundle`/Bundle v2。旧 `BuildCollectionBundle(revision,quota)` 保持四字段采集兼容及原显式 Apply/store 可用，不作为完整限制；新完整读侧拒绝四字段。新函数只做薄装配、失败 nil Bundle/%w；无 DB/SSH/重编译/第二策略真相。PM10 为本片唯一 integrating owner，永久 PM07 owner 不变；Node Apply 之后仍需运行与执行确认。
+- #1494 已交新 `BuildMatchedPolicyBundle(ctx, revision, quota, eligibility, now)`：同一已持久 revision 的 Compiled、显式 `GetNodeQuota` 结果与 PM10 真实 `ClientEligibilityService` → `BuildTrafficPolicy` 普通七字段、可信 Relay 扩展九字段的严格 JSON → 既有 `BuildDeploymentBundle`/Bundle v2。旧 `BuildCollectionBundle(revision,quota)` 保持四字段采集兼容及原显式 Apply/store 可用，不作为完整限制；新完整读侧拒绝四字段。新函数只做薄装配、失败 nil Bundle/%w；无 DB/SSH/重编译/第二策略真相。PM10 为本片唯一 integrating owner，永久 PM07 owner 不变；Node Apply 之后仍需运行与执行确认。
 - #1789 的 `Service.PrepareDeployment(ctx,nodeID)` 一次消费保存的 Draft/身份并持久 revision，以同库 A/B 生成匹配 Bundle；`PushNodeConfig` 接受前冻结私有执行输入，持久 `node.push` queued Task 后由生产进程执行，后续编辑不改变本次输入。Task 公共九字段保持，payload 只存安全结果；正常进程退出取消并收完已接受任务，再关闭共享 SSH/DB，遗留任务写 unknown 而不重放。接口见 [API_COMMANDS](../../catalog/API_COMMANDS.md#c02-f22-中心-push-生产入口1789)。
 
 ## 当前状态

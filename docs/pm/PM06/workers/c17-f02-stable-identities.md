@@ -2,19 +2,23 @@
 
 PM06 / [Function #1211](https://github.com/wcyws/xui/issues/1211) / [product PR #1212](https://github.com/wcyws/xui/pull/1212) / [tracking #298](https://github.com/wcyws/xui/issues/298).
 
-## Delivered contract
+## Current contract
 
 ```go
 func CompileInbounds(inputs []inbound.InboundIR, identities []ClientStatIdentity) (CompiledInbounds, error)
 // ClientStatIdentity{ClientID, XrayUserStatIdentity}
-// CompiledInbounds{JSON []map[string]any, ClientIdentities []ClientIdentity, InboundBindings []InboundBinding}
+// CompiledInbounds{JSON []map[string]any, ClientIdentities []ClientIdentity,
+//                  ServiceIdentities []ServiceIdentity, InboundBindings []InboundBinding}
 // ClientIdentity{ClientID, CoreEmail}
-// InboundBinding{InboundID, Tag, Protocol, ClientIDs}
+// ServiceIdentity{ServiceID, LinkID, Version, CoreEmail}
+// InboundBinding{InboundID, Tag, Protocol, ClientIDs, ServiceIDs}
 ```
 
-PM17 CompilePreview projects protocol credentials and statistics identities from full PM04 records read with the Draft and bindings in one transaction; C09-F08 is a separate credential-free read view. The compiler joins exact ClientIR.ID, copies client slices, renders original identity spelling as Core email, and preserves input labels/credentials. JSON, deduplicated client identities and actual inbound members/tags/Core protocols come from one compilation. Wire protocols are `vless` and `hysteria`.
+The two-argument CompileInbounds signature is unchanged. For ordinary clients, PM17 projects protocol credentials and statistics identities from full PM04 records read with the Draft and bindings in one transaction; C09-F08 remains a separate credential-free read view. The compiler joins exact ClientIR.ID with ClientStatIdentity, copies slices, renders the original statistics identity as Core email, and preserves labels/credentials. Ordinary ClientIdentities/ClientIDs contain only GlobalClients.
 
-Missing required identity/tag, contradictory mappings, renderer failure, and repeated lower-email members within one VLESS inbound return a zero CompiledInbounds. Case-folding is not a global identity convention. Duplicate identical identity-table rows may deduplicate. There is no identity generation, fallback, managed parallel API, DB or SSH operation.
+For [normal Relay #2143](../../PM11/workers/normal-reality-relay.md), the same supplied-tx reader first verifies the saved link and both owned ends. BuildNodeIR then supplies a separate typed VLESS RAW REALITY service member with ServiceID/RelayLinkID/RelayVersion and its own authentication/stat identity. CompileInbounds produces ServiceIdentities and InboundBinding.ServiceIDs from that member; a UUID, UI field or tag prefix alone cannot supply it. JSON, both distinct identity maps and actual members/tags/Core protocols come from one compilation. Ordinary wire protocols remain `vless` and `hysteria`; the service branch supports only VLESS RAW REALITY.
+
+Missing required identity/tag, contradictory mappings, ordinary/service stat-key collisions, renderer failure, and repeated lower-email members within one VLESS inbound return a zero CompiledInbounds. Case-folding is not a global identity convention. Duplicate identical ordinary identity-table rows may deduplicate. There is no identity generation, fallback, parallel managed API, DB or SSH operation.
 
 [#1865 Hysteria2 inbound masquerade](hysteria-inbound-masquerade.md) extends the original typed Hysteria settings with eight optional fields. This compiler consumes the complete C14-F08 result directly; authentication remains the original PM04 identity/Binding projection into `settings.clients`. Scalar pointers and headers do not alias source Draft data or another rendering. The real Save/same-DB reopen/Compile path retains all eight fields, identity maps and Trace; PM independently verified the original browser Push, actual HTTP/3 responses and valid/invalid identity tunnels. Evidence and prepared runtime boundaries are in [the task acceptance](hysteria-inbound-masquerade.md#pm-独立验收与交付).
 
@@ -46,14 +50,10 @@ All seven xraymodel packages passed; real pinned Core integration passed in 0.40
 
 ## Downstream boundary
 
-C17-F01 now consumes this result and checks identity maps against final raw-patched JSON. PM17 CompilePreview actually calls F01; current save/HTTP integration and remaining eligibility, Agent, Bundle/Apply and revision gaps are in [PM06 downstream handoff](../README.md#下游交接). PM10 must consume the same compiled artifact plus frozen qualification, without recompilation or a client×inbound cross-product. No established-connection termination or HY2 enforcement is proved by the focused VLESS test.
+C17-F01 consumes this result and checks ordinary/service identity maps against final raw-patched JSON. CompileNode additionally carries source RelayOutbounds from the same trusted NodeIR; that source association is not an extra CompileInbounds argument or output. PM17 Preview/Frozen use the same artifact, and immutable revisions retain it. PM10 consumes ordinary identities for B qualification and ServiceIdentities/ServiceIDs/RelayOutbounds for the strict nine-field full policy; services inherit Node/inbound A only. No recompilation or client×inbound cross-product is allowed. Current integration and proof boundaries are in [PM06 downstream handoff](../README.md#下游交接) and the Relay task. The fixed #1211 acceptance below predates the service extension and does not prove Relay runtime, established-connection termination or HY2 enforcement.
 
 ## Earlier renderer evidence
 
-The first renderer delivery [#1074](https://github.com/wcyws/xui/pull/1074) accepted `2f3f174cd42375c356c297d5ba018c043ab60b23`, merged as `0f8e1fcc0ed707e63cdce5416b20fbbe743c7d08`. Its tests prove VLESS/Hysteria2 field mapping, inbound/client order, reachable renderer errors, input/output isolation and nil partial JSON. Commands `go test -count=1 ./internal/xraymodel/compiler`, `go test -count=1 ./internal/xraymodel/...`, compiler vet, gofmt and diff-check passed at that delivery. The two-argument interface above is the current contract.
+The first renderer delivery [#1074](https://github.com/wcyws/xui/pull/1074) accepted `2f3f174cd42375c356c297d5ba018c043ab60b23`, merged as `0f8e1fcc0ed707e63cdce5416b20fbbe743c7d08`. Its tests prove VLESS/Hysteria2 field mapping, inbound/client order, reachable renderer errors, input/output isolation and nil partial JSON. Commands `go test -count=1 ./internal/xraymodel/compiler`, `go test -count=1 ./internal/xraymodel/...`, compiler vet, gofmt and diff-check passed at that delivery. The current interface keeps the same two arguments; the current result shape is defined at the top, while these commands remain evidence for their recorded historical versions.
 
 Protocol fields belong in settings; transport/security, Sockopt and FinalMask belong in streamSettings; XMUX belongs only in XHTTP settings. RenderVLESSEncryption has no input-driven side failure when called with the fixed inbound side; invalid UUID is checked separately.
-
-## #2143 Relay 直接兼容
-
-可信同库 RelayProjection 只在 VLESS RAW REALITY 服务成员分支形成 ServiceIdentity{ServiceID,LinkID,Version,CoreEmail} 与 InboundBinding.ServiceIDs。ordinary ClientIdentities 只含原普通用户；服务与普通 stat key 碰撞失败，JSON/maps 同次生成。 该直接接缝的实现及验收状态只取 [唯一 Relay 任务](../../PM11/workers/normal-reality-relay.md)；本次同步不改旧验收证据或扩大旧证明边界。

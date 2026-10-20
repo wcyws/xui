@@ -165,10 +165,8 @@ UI后继 [PM16 #1861](../PM16/workers/xhttp-inbound-form.md#pm-独立验收与�
 
 ## 当前领域合同
 
-[#2143 正常单层 Relay](../PM11/workers/normal-reality-relay.md)由 integrating PM11 在原授权跨域路径集成：原 CompileNode 产物增加分离的 ServiceIdentities/RelayOutbounds 与 trace.service；strict policy 与 Bundle 同源。raw patch 保 owned/auth/REALITY 及选中入口有效 first-match 全覆盖，条件路由不可冒完整覆盖，失败无产物。 当前为本分支实现/静态审查事实，完整双端与 PM 不同输入亲验仍待完成；永久 owner 不变。
-
-- 输入 PM05规范化配置与明确 Core元数据，输出该次中心配置的目标 Core JSON、校验结果与差异，供 PM17预览和 PM07 Push。
-- 编译不连接 SSH、不修改运行状态或额度账本；配置检查成功不代表节点应用成功。P0只渲染 Xray，未实现的 Core不得伪装可用。
+- 输入 PM05规范化配置、明确 Core 元数据及同库可信 RelayProjection，输出同次 final JSON、普通 ClientIdentities、独立 ServiceIdentities/RelayOutbounds、InboundBinding.ClientIDs/ServiceIDs、校验/trace，供 PM17 Preview/Frozen/revision 与 PM07 Push。原 CompileInbounds 两参数保持；PM10 从同一产物生成严格七/九字段 full policy，服务只继承 A。实际 [Relay 实现/验收](../PM11/workers/normal-reality-relay.md)不由旧编译测试替代。
+- raw patch 保准确 owned/auth/REALITY 和选中源入口最终 first-match 全覆盖，条件规则不能冒完整覆盖，冲突返回准确 path/零产物；非 Relay 原 advanced 语义保持。编译不连接 SSH、不修改运行状态或额度账本；配置检查成功不代表节点应用成功。P0只渲染 Xray，未实现的 Core不得伪装可用。
 - [普通 VLESS 上游 #2081](../PM05/workers/vless-upstream-draft.md)由同次已保存 typed `id`/可选 uint32 `level`进入 C17-F03 的 flat settings，复用原 transport/security/advanced renderer；内部 `service_uuid` 分支仍保 RAW+REALITY/canonical UUID 限制。普通上游认证与 GlobalClient 入口身份分开，缺/双来源或内部 level 整体失败；完整合同见 [C17-F03](workers/C17-F03.md#final-contract)。integrating PM05 已独立亲验新 DB-key 正常 JSON Save/同库新 Controller-browser/完整 Compile、未改写官方 Core gRPC+TLS/max level marker 与仅错 id 新连接负控；Worker 独立 WS+TLS/level0 证据见同题。standalone Core 消费不宣称 Node applied。
 
 ## C17-F09 交付
@@ -181,7 +179,7 @@ C17-F09 的历史 Worker/PM 与原分支已收口，精确自然 final、验收/
 
 ## 已交付能力
 
-[C17-F01 CompileNode](workers/c17-f01-compile-node.md) 已通过 PM 独立验收：[Function #1245](https://github.com/wcyws/xui/issues/1245) / [PR #1246](https://github.com/wcyws/xui/pull/1246) / [tracking #298](https://github.com/wcyws/xui/issues/298)。`CompileNode(CompileInput) (CompiledNode,error)` 消费同次 PM05 聚合与显式身份/Core/version/APIAddress/patch presence/value，返回同一 final Config/JSON、ClientIdentities、InboundBindings、OutboundIdentities、Warnings/Validation 与 Trace。当前renderer支持并验证26.7.28（接受v前缀），不代表产品永久版本限制。
+[C17-F01 CompileNode](workers/c17-f01-compile-node.md) 已通过 PM 独立验收：[Function #1245](https://github.com/wcyws/xui/issues/1245) / [PR #1246](https://github.com/wcyws/xui/pull/1246) / [tracking #298](https://github.com/wcyws/xui/issues/298)。`CompileNode(CompileInput) (CompiledNode,error)` 消费同次 PM05 聚合与显式身份/Core/version/APIAddress/patch presence/value，当前返回同一 final Config/JSON、普通 ClientIdentities、独立 ServiceIdentities/RelayOutbounds、InboundBindings（ClientIDs/ServiceIDs）、OutboundIdentities、Warnings/Validation 与 Trace；原 #1245 固定版验收不包含后来的 Relay 扩展。当前renderer支持并验证26.7.28（接受v前缀），不代表产品永久版本限制。
 
 C17-F01 的[独立验收](https://github.com/wcyws/xui/pull/1246#issuecomment-5653496362)保留 Go1.27.1 定向验证、官方 Xray 26.7.28 完整配置检查、binary hash、命令与局限；接受 compiler subtree `522424634439410d8a1053e2254cf22e3e678388`。
 
@@ -191,7 +189,7 @@ ZSB-R06 [#291](https://github.com/wcyws/xui/issues/291) / [PR #1265](https://git
 
 - [C17-F10 BuildCompileTrace](workers/c17-f10-compile-trace.md)：#1233 / #1231，按同次Resolved与final JSON定位稳定ID对应RFC6901路径；现由F01实际调用，不输出凭据或applied maps。独立验收见任务。
 
-- [C17-F02 stable identities](workers/c17-f02-stable-identities.md)：#1212 / #1211，`CompileInbounds` 同次返回 JSON、ClientIdentities 和 InboundBindings，真实 SQLite/view 到官方Core统计/认证移除证据见任务。
+- [C17-F02 stable identities](workers/c17-f02-stable-identities.md)：#1212 / #1211，`CompileInbounds` 保两参数，同次返回 JSON、普通 ClientIdentities、独立 ServiceIdentities 和含 ClientIDs/ServiceIDs 的 InboundBindings；#1211 固定版 SQLite/view 到官方 Core 统计/认证移除旧证据仍取该任务，当前 service 扩展不借此冒运行验收。
 - [C17-F06 local API](workers/c17-f06-local-api.md)：#1216 / #1215，显式loopback地址生成管理API/入站/前置规则，官方Core实际StatsService/HandlerService验证见任务。
 - [C17-F05 CompilePolicyStats](workers/C17-F05.md) 为新产物开启 level0 用户 uplink/downlink/online 与四方向系统计量；[C17-F07 ApplyRawPatch](workers/c17-f07-raw-patch.md) 消费同次JSON、显式APIAddress与CompiledInbounds，唯一RFC7396 helper后保护必需API、所有最终实际managed level三flag与身份。冲突报原字段错误，合法高级字段保留、缺省patch与null区分。[最近在线身份 #2075](../PM09/workers/node-online-observation.md) 只扩新编译能力，旧revision/Bundle不重写/自动Push，Node旧配置只让独立online观察unavailable，不改旧计量/Apply gate。原#1228/#1159固定验收保持其历史版本。
 
@@ -205,9 +203,9 @@ ZSB-R06 [#291](https://github.com/wcyws/xui/issues/291) / [PR #1265](https://git
 
 [PM16 #1898](../PM16/workers/inbound-sockopt-form.md)已接已有两P0同级Sockopt完整20字段、HE4和custom6的直接Web表单消费；UI间接沿原local Submit/Save/typed Draft/CompileFrozen/BuildNodeIR/CompileInbounds调用本RenderSockopt，provider合同和direct消费者仍不变。HE absent保持nil、present0输出1/4，uint64精确与TFO bool-number/store float64边界由新consumer明确；新正常embedded SPA/14migrations/SQLite两P0完整表单Save、同DB新进程新页面实际控件回读与Compile由integrating PM16独立亲验通过，Save仅Draft/Compile纯读及原字段身份保全；预备输入/normal polling与sentinel边界取任务。没有新平台调优、HE竞速、Node/Push或旧fixture矩阵要求，完整合同/证明边界见本题，永久owner与独立任务不变。
 
-PM05 [#1242](https://github.com/wcyws/xui/pull/1242) 的 `BuildNodeIR(NodeBuildInput) (NodeIR,error)` 已由 C17-F01 实际消费。父包返回同次 Resolved neutral、typed Inbounds/Outbounds、Warnings/Validation 和仅覆盖 neutral 的 fingerprint；neutral 不能替代 typed 列表，也不能作为完整配置缓存键。Draft/carrier 来源规则见 [C11-F04 合同](../PM05/workers/C11-F04.md)。
+PM05 [#1242](https://github.com/wcyws/xui/pull/1242) 的 `BuildNodeIR(NodeBuildInput) (NodeIR,error)` 已由 C17-F01 实际消费。父包当前返回同次 Resolved neutral、typed Inbounds/Outbounds/Relays、Warnings/Validation 和仅覆盖 neutral 的 fingerprint；neutral 不能替代 typed 列表，也不能作为完整配置缓存键。Draft/carrier 来源规则见 [C11-F04 合同](../PM05/workers/C11-F04.md)。
 
-PM17 [C10-F06 / #1264](https://github.com/wcyws/xui/pull/1264) 已在一次短事务读取持久 Document、PM04 binding/完整凭据/独立统计身份，结束事务后按实际入站与协议投影，真实调用 BuildNodeIR→CompileNode，直接返回同一 final Config/JSON、maps、Warnings/Validation 与 Trace。Core/target/API 与 patch presence/value 来自持久 Document；初始 Core 明确未配置，不补默认元数据。C09-F08 是无凭据只读视图，不能代替这个编译快照。PM06 不读 DB、不生成身份或默认端口，不从 opaque profile 猜 typed 配置。
+PM17 [C10-F06 / #1264](https://github.com/wcyws/xui/pull/1264) 当前在一次短事务读取持久 Document、PM04 binding/完整凭据/独立统计身份及 supplied-tx reader 核两端 owned 对象后的可信 Relays，结束事务后按实际入站与协议分别投影普通和内部服务，真实调用 BuildNodeIR→CompileNode，直接返回同一 final Config/JSON、maps、Warnings/Validation 与 Trace。Core/target/API 与 patch presence/value 来自持久 Document；初始 Core 明确未配置，不补默认元数据。C09-F08 是无凭据只读视图，不能代替这个编译快照。PM06 不读 DB、不生成身份或默认端口，不从 opaque profile 猜 typed 配置。
 
 | 中心能力 | 已交付与真实消费 |
 |---|---|
@@ -234,7 +232,7 @@ return compiler.BuildDeploymentBundle(revision.RevisionID, revision.Frozen.Compi
 
 此处只展示 builder 的调用形状。当前 C19-F01/Push 已由同库 `BuildController` 实际构造 PreviewService、RevisionService、策略与资格 provider、Bundle 和 Task/SSH；完整生产编排与应用确认见 [PM07](../PM07/workers/center-push-1789.md)。同次 Compiled.Validation 仍由 caller 使用，builder 不另做业务校验。
 
-独立 policy 由 caller 显式传入。原四字段 collection 只表达采集 mode/maps；当前 PM10 七字段匹配策略、A/B来源与资格同步由真实 provider 提供，不能由 C09-F08 关系视图或 opaque policy 猜测。`nil` 仅表达容器未提供策略，不授权缺所需策略部署或补全放行；字段/运行界限取 [PM10](../PM10/README.md) 与 [PM07生产链](../PM07/workers/center-push-1789.md)。原 [Reviewer](https://github.com/wcyws/xui/issues/1330#issuecomment-5748645629) 是当时依赖证据，不再据其旧缺口认定当前 Push 未实现。
+独立 policy 由 caller 显式传入。原四字段 collection 只表达采集 mode/maps；当前 PM10 普通七字段或可信 Relay 九字段匹配策略、A/B来源与资格同步由真实 provider 提供，不能由 C09-F08 关系视图或 opaque policy 猜测。`nil` 仅表达容器未提供策略，不授权缺所需策略部署或补全放行；字段/运行界限取 [PM10](../PM10/README.md) 与 [PM07生产链](../PM07/workers/center-push-1789.md)。原 [Reviewer](https://github.com/wcyws/xui/issues/1330#issuecomment-5748645629) 是当时依赖证据，不再据其旧缺口认定当前 Push 未实现。
 
 实际消费代码：`internal/controller/drafts/{preview,frozen_compilation,get,replace,patch}.go`、`internal/controller/httpapi/drafts/{handler,get,compile}.go`、`internal/controller/deployment/`、`internal/controller/app/controller.go` 与 `internal/controller/httpapi/router.go`。F01 组装片段并保护首条管理 API rule，区分 absent patch 与 null，核对 final maps，调用 F10，失败零产物。C10-F06 不重调 F10；生产 Push 的策略/Bundle 消费同次 frozen compiled artifact。
 

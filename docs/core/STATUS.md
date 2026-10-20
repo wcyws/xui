@@ -4,7 +4,7 @@
 
 ## 当前协调与工作方式
 
-[#2143 正常单层 REALITY Relay](../pm/PM11/workers/normal-reality-relay.md)由唯一 PM11-2143/WORKER-PM11-2144 集成。仓储旧实现、同库可信投影、正常 UI/原顺序部署、strict service policy/online/包关联已在产品分支，PM 原条件路由反例修复后独立 GREEN；不代表完整运行验收。run-01 误停正常源机事故已按限定授权由 PM 恢复并核真实 owner/当前限制，原件保留，Available=0 仍实存。继任 Worker 的全私有 tmpfs/精确 PID/原件取回失败路径经 PM 本地复核，尚无 Relay 远端写权；正常双端与 PM 不同输入亲验、唯一 PR/current/catalog 合并及子链/资源收口仍未交付。
+[#2143 正常单层 REALITY Relay](../pm/PM11/workers/normal-reality-relay.md)由唯一 PM11-2143/WORKER-PM11-2144 集成。仓储旧实现、同库可信投影、正常 UI/原顺序部署、strict service policy/online/包关联已在产品分支，PM 原条件路由反例修复后独立 GREEN；不代表完整运行验收。run-01 误停正常源机事故已按限定授权由 PM 恢复并核真实 owner/当前限制，原件保留，Available=0 仍实存。继任 Worker 的全私有 tmpfs/精确 PID/原件取回失败路径经 PM 本地复核，已按实际输入/原 provider 工作集收紧预算并交唯一 Worker 原两机隔离时段，启动及每阶段须 fresh 证明目标容量/正常服务保全，PM不并发操作；正常双端与 PM 不同输入亲验、唯一 PR/current/catalog 合并及子链/资源收口仍未交付。
 
 [#2124两P0入站显式本地单删](../pm/PM16/workers/inbound-delete-form.md#pm-独立验收与产品边界)已接原local/editGroup/shared key与已读Binding责任展示；管理员通过原Clients明确取消单ID并完整保存，最后[]保关系。PM继任完整审spec/diff/provider/固定Reference及全部执行源输入断言，用原派前不同封存、新DB/原新key首次正常生产亲验通过且预期零修订：两单删、Enabled悬空真实失败/原控件修复、disabled双残留、同库新PID-profile实际控件与五次完整Compile、全库规定差量。产品和必要current/catalog同PR，精确merge/子链验收归档/原件映射取原Issue与消息箱。原JSON/完整assign已有业务表达能力；专用入口不自动改关联、不加零Binding gate，Save/Compile不确认监听关闭，仍须显式Push。C12-F03/内部Relay ownership producer、Profile/partial及旧迁移网络保持原边界。
 

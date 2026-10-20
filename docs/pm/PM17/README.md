@@ -121,8 +121,6 @@
 
 ## 当前领域合同
 
-[#2143 正常单层 Relay](../PM11/workers/normal-reality-relay.md)由 integrating PM11 在原授权跨域路径集成：Validation/Preview/Frozen 共用同次 supplied-tx RelayReader 与 snapshot/buildInput，实际注入来自 BuildController；同库只读核两端 owned 对象后 typed 投影。Frozen.Relays 沿原不可变 JSON revision 保留，Validate 不 Compile/Save/改 applied，旧三参 caller 保持。 当前为本分支实现/静态审查事实，完整双端与 PM 不同输入亲验仍待完成；永久 owner 不变。
-
 - [#2095 独立 DownloadSettings](../PM06/workers/xhttp-download-settings.md#实际实现材料与-pm-独立验收)已复用原 typed Document Save/Get、CompileFrozen→BuildNodeIR 的 VLESS 聚合传递；one-level download_settings用原叶类型，不改 Save/Frozen/schema/API/身份来源。PM独立正常表单全authored保存、新Controller/profile回读和完整十二成员Compile已通过；全46schema/22表42行含BLOB保持，Save仅目标document/version/time各+1。原short transaction/applied/revision/Client-Binding/独立A-B/历史保持，nil/null按原typed规范化；空对象保存后的空Kind可经明确Use正常恢复。TLS下载正负控不推Node applied，旧QUIC wire未修边界取任务。
 - [#2093 完整 RAW 合同](../PM06/workers/raw-transport-fields.md)沿原 typed Document Save/Get、同库重开、CompileFrozen→BuildNodeIR→C17-F02/F03→C14-F04 消费新增 RAW 十叶/多值 headers。可选 nil/null 由 typed 编码省略，明确 false/空串/[]/{} 保留；local 词法保真不等于 DB 原文保真。无新保存 API/schema/迁移/身份来源；身份/Binding、独立 A-B、历史/applied/revision/Task 及 Save≠Compile≠Push 保持。
 
@@ -139,7 +137,7 @@
 
 - 中心服务持久保存Node配置与修订，UI缓存不是唯一来源；保存返回已保存内容/标识但不更改节点运行配置。
 - PM17 保存并向 PM05 提供按 stable ID 对齐的完整 typed inbound/outbound carrier，包括实际 transport/security/advanced 及协议 arm；opaque Profile.Config 不自动成为字段 provider，不发明 profile 覆盖优先级。[普通 VLESS 上游 #2081](../PM05/workers/vless-upstream-draft.md)的显式 id/可选 uint32 level 与原内部 service_uuid 由同一 VLESSConfig 保存、回读并直接交 Frozen/BuildNodeIR，入口 GlobalClient 仍由 PM04 独立提供。PM05 独立正常生产新 DB-key 原 Save/同库新 Controller-browser/完整 Compile 和未改写官方 Core gRPC+TLS marker/错 id 负控已通过，22 表/schema及原状态保全证据见同题。原 Save 三列写入、短事务/版本/applied 与来源含义保持；没有新凭据来源或 schema。
-- 本次编译冻结 PM04 凭据、绑定与统计身份。按实际 inbound/protocol 投影 VLESS `Identity.uuid` 或 HY2 `Identity.hy2_auth`，保持 ClientID；同次 `ClientStatIdentity` 另传 PM06。C09-F08 不含凭据且不是跨 Draft/Client 原子快照，所需读接口由 PM04 提供，不让 compiler 再查 DB。
+- 本次编译冻结 PM04 普通凭据、绑定与统计身份；同 Tx 由 [RelayReader](../PM11/workers/normal-reality-relay.md)核 link/两端 owned 对象再给 typed Relays。Validation/Preview/Frozen 共用 snapshot→buildInput→BuildNodeIR，BuildController 真实注入，旧三参 caller 保持。Frozen.Relays 沿原不可变 JSON revision 保留；Validate 只读不 Compile/Save/改 applied，HTTP request/response 保持。按实际 inbound/protocol 投影 VLESS `Identity.uuid` 或 HY2 `Identity.hy2_auth`，保持 ClientID；同次 `ClientStatIdentity` 另传 PM06。C09-F08 不含凭据且不是跨 Draft/Client 原子快照，所需读接口由 PM04 提供，不让 compiler 再查 DB。
 - 配置/编译输入所属持久记录承载显式 Core type、target version、APIAddress 与 raw patch presence/value（未提供不同于 JSON null）；PM07 Push 固定这些值。API 地址同源交 PM03→PM01 写入 canonical Agent config，不补默认端口、不扩张 PM02 Node patch 字段。
 - 向PM07提供本次Push所选的确定配置内容与标识，编译/差异由PM05/PM06提供；已保存目标与节点实际运行标识分开，应用结果不能覆盖未Push的新编辑。
 - #1789 applied直接接入采用前向2013迁移：Draft增加 `last_applied_revision`，既有GET/PATCH返回该持久字段。`SetAppliedRevision(ctx,nodeID,revisionID)`同事务核revision归属后仅更新标识，不改Document/version/编辑时间；保存忽略caller该字段且保库内原值。成功证据由PM07本次整体回包判断，失败/unknown不推进；接口/真实链证据见 [PM07 task](../PM07/workers/center-push-1789.md)，唯一产品 [PR #1790](https://github.com/wcyws/xui/pull/1790)。

@@ -2,7 +2,7 @@
 
 [Function #1227](https://github.com/wcyws/xui/issues/1227) / [PR #1228](https://github.com/wcyws/xui/pull/1228) / [tracking #298](https://github.com/wcyws/xui/issues/298).
 
-User approved the managed identity protection through Supervisor: advanced config cannot add/delete users or change authentication information; use normal central management for those changes. Connection/encryption/routing options remain allowed. No new UI work is included.
+User approved the managed identity protection through Supervisor: advanced config cannot add/delete users or change authentication information; use normal central management for those changes. Connection/encryption/routing options remain allowed outside the exact owned Relay objects and selected-entry route contract described below. This compiler function does not own UI work.
 
 ## Frozen contract
 
@@ -10,6 +10,7 @@ Concrete signature:
 
 ```go
 type RawPatchConfig struct {
+    Relays []xraymodel.RelayProjection
     JSON any
     APIAddress string
     Inbounds CompiledInbounds
@@ -25,7 +26,7 @@ Check final stats object, policy.system four inbound/outbound flags, policy.leve
 
 Approved identity boundary: final business inbounds must have exactly the same managed tags/protocols/membership as the same C17-F02 input. Each VLESS id or HY2 auth remains paired with its exact stable CoreEmail; additions, removals, credential swaps, email changes, duplicate tags/users or extra unmanaged authentication inbounds fail with a field path. Inbound/client order may change. HY2 retains version 2. Effective Core clients must be checked (Xray accepts clients/users alias, with non-nil clients taking precedence); do not validate an ignored array or permit an alternate spelling of protected JSON fields to bypass checks. Use the smallest direct handling needed for actual Core JSON semantics, not a full schema or security framework.
 
-Preserve supported advanced non-identity fields such as log, business route, stream/security, flow, policy timeouts, and changed user level when its actual policy keeps required statistics enabled. Validate final JSON, not stale maps. Inbounds input is from the same compiled snapshot, including JSON and identity/binding evidence; validate its relationship with final managed users rather than treating maps as a final output. No output maps and no full C17-F01 consistency claim.
+Preserve supported advanced non-identity fields such as log, ordinary business routes, stream/security, flow, policy timeouts, and changed user level when its actual policy keeps required statistics enabled. For [normal Relay #2143](../../PM11/workers/normal-reality-relay.md), Relays comes from the same trusted snapshot: preserve each exact owned source outbound/landing inbound/Freedom, authentication/REALITY and effective first-match coverage of every selected source entry. A conditional domain/IP/port rule cannot prove complete entry coverage. Conflicts return the precise path and nil; ordinary non-Relay routes retain their prior freedom. Validate final JSON, not stale maps. Inbounds contains the same ordinary/service identity and binding evidence as the compiled JSON. No output maps or full C17-F01 consistency claim is added. The PM fresh-DB conditional-rule counterexample is GREEN after correction; full Relay runtime acceptance remains in the Relay task, separate from the historical acceptance below.
 
 Errors use existing DomainError style with operation compiler.ApplyRawPatch, code xray.compiler.raw_patch_invalid, and context path containing the failed final JSON field; retain helper causes without logging config/credential values. All failures return nil and inputs stay unchanged. No best-effort partial output, silent overwriting or fallback.
 
@@ -45,7 +46,3 @@ Minimal proof: actual compiled API/inbounds/policy/routing/outbounds fixture -> 
 - PM read all three added code/test files and the eight-path PR diff, verified the single real helper call, actual effective user lookup, stable credential/email association, nil failures, input isolation, and advanced fields retained. Pre-acceptance corrections covered Core case-insensitive duplicate field handling, actual users alias error paths, required service duplication, and removal of unnecessary restrictions on subsequent business rules. No existing business/fallback/compatibility code was deleted.
 - PM independently ran `XRAY_BINARY=/tmp/xui-pm06-c17-f02/core/xray /home/capi/.local/go1.27.1/bin/go test -count=1 -v ./internal/xraymodel/compiler -run '^TestApplyRawPatch'`: PASS, including the real-Core test (not skipped). Log: `/tmp/xui-pm06-c17-f07/pm-acceptance.log`. Official binary version 26.7.28/5ca6f4b and SHA-256 `64d46afb80adea1bf97a0d467e83f4a9ac1ebd0995891e84bca3f1a1d1affb1d` verified by the test. Actual compiled fragments -> ApplyRawPatch -> canonical JSON passed Core configuration check; temporary loopback Core returned xui-api traffic counters and the stable managed VLESS user via HandlerService. gofmt and diff checks passed.
 - C17-F07 only validates its required compiler invariants; it is not a complete Xray schema validator. C17-F01 assembles the whole configuration, owns final client/inbound/outbound map consistency and downstream validation, and must pass the same snapshot plus explicit APIAddress. Missing patch is represented by the caller and skips this function; nil passed to this function is JSON null and rejected. No revision/Bundle/Apply, Agent, quota, systemd or established-connection termination claim. No in-scope workaround/debt.
-
-## #2143 Relay 直接兼容
-
-owned source outbound/landing inbound/Freedom 的完整对象、认证/REALITY 和选中源入口最终有效 first-match 路由受保护。域名/IP/端口等条件规则不能证明全部入口经 Relay；准确 path 失败且无最终产物。PM 原新库 CompilePreview 条件前置+后置 direct 反例已从 RED 转 GREEN，非 Relay 原 patch 语义保持。 该直接接缝的实现及验收状态只取 [唯一 Relay 任务](../../PM11/workers/normal-reality-relay.md)；本次同步不改旧验收证据或扩大旧证明边界。

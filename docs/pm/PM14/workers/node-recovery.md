@@ -25,7 +25,7 @@ PM assigned `/work/xui/.worktrees/pm14-node-recovery-2139`，初始基线 `630ae
 - 包保存整个一致 Node SQLite（含schema/Meta/全部scope counter、cycle/raw/boot、A/B收到状态、manual/fixed进度、running），其实际引用的完整不可变未过滤 Bundle、实际有效文件及 canonical AgentConfig，准确 Core/Agent/CLI版本/架构/路径/service binding、运行所需精确依赖，已安装 PEM/key 和证书自治 private account/domain/policy/state/client 原件/权限。不是整机、SSH secret 或 Controller key 导出。真实认证JSON、CF token、PEM/key/账户原文不进preview/Task/log/Issue/Git。
 - 复用既有包格式/私有staging/tar/gzip/digest/HTTP/FormData原语，Node SQLite适用代码移植到Node state层，保3x-ui来源/GPL，Node不导入Controller。原件树/旧备份保留；当前Bundle只读来源不能从有效过滤JSON反造用户。
 - 正常入口沿既定 `POST /api/v1/nodes/{id}/backup` 下载实际附件；`POST /api/v1/nodes/{id}/restore/preview` 与 restore 使用所选同一 multipart `file`。preview实际校验包成员/摘要/schema/平台/精确依赖、Node身份/当前完整成员认证与Binding、配置来源/Core/TLS/ACME及目标准备，不创建Task/换库/签发/重建。确认再次校验同文件和当前事实；普通DTO/CLI细节由Worker据真实接口决定并原位记执行材料/API_COMMANDS，不加输入aliases或第二确认系统。
-- 包全部成员须与当前中心身份/Binding核对；已删除、认证不兼容、解绑不凭空造资格/reason，不用当前F12目标枚举代替全部包成员。旧包时间早、revision旧或累计低本身不能拒绝；不回退中心Draft/revision/LastApplied、不隐式Push。干净目标支持已有可信管理基础的Debian12/13、同受支持架构/版本；同一NodeID，旧实例明确停用后才允许替代目标业务启动，不把初始化零counter/直接start的bootstrap原封当恢复。
+- 包的全部普通 members 须与当前中心身份/Binding核对；[正常 Relay](../../PM11/workers/normal-reality-relay.md)另在可缺 manifest.services 保存 source outbound 与 landing service 的 link_id/service_id/version/role、owned inbound_id/stat_identity 或 outbound_id、authentication_sha256。Node 从完整 policy/raw config 重派生并核一致，Controller 在 preview 与执行前核当前同库 link/version/owned 关联和认证摘要。已删除/不兼容服务拒绝，不补造 link/Client/Binding；无 Relay 的旧包缺此项保持兼容，MembersVerified 仍只数普通 members。普通身份已删除、认证不兼容、解绑亦不凭空造资格/reason，不用当前 F12 目标枚举代替全部包成员。旧包时间早、revision旧或累计低本身不能拒绝；不回退中心Draft/revision/LastApplied、不隐式Push。干净目标支持已有可信管理基础的Debian12/13、同受支持架构/版本；同一NodeID，旧实例明确停用后才允许替代目标业务启动，不把初始化零counter/直接start的bootstrap原封当恢复。
 
 ## 切换、累计与限制
 
@@ -166,7 +166,3 @@ PM本人先完整读最终三工具、实际输入/断言、产品接线和Worke
 PM现场只读最终核两机：本题进程/监听/namespace均0，本地产品/browser进程0，中心queued/running Task0；正常Agent/Core PID与active状态、canonical AgentConfig SHA及用户443 socket/PID与本轮baseline一致。完整原件为本轮source/replacement-owned-static.tar.gz，均0600、目录0700；正常实例/443/DNS/私钥ACME/counter-source/旧318/166/613及旧树/ref保留，无Docker操作。原件与精确资源取 `pm-final-remote-drain.json`、`pm-final-local-drain.json`，Worker静态原件仍只引用其 `execution-release.json`，不逐层复制。Worker树保当前证明原件、PM树/分支保本目标复核用途；解除保全后才沿GITHUB回收。
 
 PM负责唯一PR2141的精确版本review/merge、原Worker1975独立验收与归档、静态原件owner及执行权最终交清；最终原生/Git精确终态只落原#2139/#2140和消息箱，不为写merge SHA另造产品PR。完整能力及资源收口完成后才PM delivered；checkpoint1977是本人第一条联合能力证据而非批准门槛。
-
-## #2143 Relay 直接兼容
-
-原 xui-node-v1 增加可缺 manifest.services：source outbound 与 landing service 各自绑定 link/service/version/role/owned ID/authentication_sha256。Node 从完整源派生并核一致，Controller preview 和执行前核当前同库关联；已删/不兼容身份不能通过旧包重建。普通 members/current B/账本语义保持，无 Relay 的旧包兼容，MembersVerified 不计 services。仅补新成员兼容，不重跑 #2139/证书矩阵。 该直接接缝的实现及验收状态只取 [唯一 Relay 任务](../../PM11/workers/normal-reality-relay.md)；本次同步不改旧验收证据或扩大旧证明边界。

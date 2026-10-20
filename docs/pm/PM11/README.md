@@ -113,9 +113,9 @@
 
 本轮由唯一 integrating `PM11-2143` 直属稳定 SUPERVISOR，执行 [#2143 正常单层 REALITY Relay](https://github.com/wcyws/xui/issues/2143)。已 accepted/archive complete 的 Reviewer #2142 核清跨域边界；PM 管一个正式 Worker、本人不同输入亲验、同一产品 PR 的 current/catalog、review/merge及资源收口。五旧仓储 PR 直接移植并保来源，原生成/Task/运行owner与账本直接复用。无批准产品债；合同冻结和启动不代表产品已交付。
 
-仓储移植及 supplied-tx/前向3014已由PM审验集成，生产组合迁移实际26条/最高3014，重跑0条。run-01隔离清理误停正常源机后已停止实验；PM本人按限定事故授权恢复原 Agent/Core并实核当前限制、原状态及管理，事故原件保留。唯一 `WORKER-PM11-2144` 已同任务换任至 Astra/medium，原任自然结束并归档，现只做代码/材料准备；PM仍保有远端权，隔离失败/cleanup与实际容量未经亲审不得续实验。完整双端结果、PM不同输入亲验和产品合并/资源收口仍未交付，状态和证据只取唯一任务及原消息箱。
+仓储移植及 supplied-tx/前向3014已由PM审验集成，生产组合迁移实际26条/最高3014，重跑0条。run-01隔离清理误停正常源机后已停止实验；PM本人按限定事故授权恢复原 Agent/Core并实核当前限制、原状态及管理，事故原件保留。唯一 `WORKER-PM11-2144` 已同任务换任至 Astra/medium，原任自然结束并归档，隔离失败/cleanup/原件保留材料及新版实际工作集预算已由 PM 审查，现以 pm11-isolated-runtime-slot-02 明确交出原两机 worker目录/324xx 私有 tmpfs 单写时段；启动/每阶段仍须 fresh 核实际容量和正常服务保全，PM不并发操作远端。完整双端结果、PM不同输入亲验和产品合并/资源收口仍未交付，状态和证据只取唯一任务及原消息箱。
 
-可信投影及正常 UI/顺序部署代码已集成供审阅，尚未完整接受。PM实际新库 CompilePreview 的“前置条件域名规则指向Relay、后置入口直连”反例已由原Worker修复，原反例本人重跑 GREEN，并通过相关三包；证据在PM本题 `.local/normal-reality-relay/{routing-review,pm-routing-green.log}`。全私有 tmpfs、精确 namespace/executable/pidfd 及原件完整取回后才关 keeper 的材料已集成，PM本人14项本地失败/retention检查通过；两机实际容量只读核查在途，远端写权仍 PM。catalog source/callee/edge/MD 依授权revision8按真实方法同步，不伪造独立内部阶段、GetTask轮询或constructor边；完整运行和独立亲验未完成。
+可信投影及正常 UI/顺序部署代码已集成供审阅，尚未完整接受。PM实际新库 CompilePreview 的“前置条件域名规则指向Relay、后置入口直连”反例已由原Worker修复，原反例本人重跑 GREEN，并通过相关三包；证据在PM本题 `.local/normal-reality-relay/{routing-review,pm-routing-green.log}`。全私有 tmpfs、精确 namespace/executable/pidfd 及原件完整取回后才关 keeper 的材料已集成，PM本人14项本地失败/retention检查通过；两机只读容量已核，新预算可执行判断和精确隔离权交出不代表实际挂载/峰值或产品成功；当前文档按原位wire/maps语义返修。catalog source/callee/edge/MD 依授权revision8按真实方法同步，不伪造独立内部阶段、GetTask轮询或constructor边；完整运行和独立亲验未完成。
 
 ## 接口与任务证据
 

@@ -56,7 +56,7 @@ catalog按导航实读CSV/MD同文及差异、直接边和API：C01-F26、C19-F0
 新增值的精确字段如下（Go组织可调整，语义不变）：
 
 - `node_id`、`revision_id`、`core_type`、`core_version`、`core_boot_id`、`observed_at`（UTC RFC3339Nano），`confirmed`（bool），`reason`（稳定安全原因，成功空），`limits`（unknown时null）。unknown 时未证明的 revision/Core/boot 字段为空，不从旧行补。
-- `limits` 为本次**安全 effective 投影**：`node_usage_mode`、`node_quota_bytes`、`node_cycle_usage`；`client_eligibilities` 只含原 `client_id/eligible/reason/expires_at`（显式null或UTC时间）；`decisions` 只含 scope `{type,id}`、`allowed`、`reason`，按当前Plan投影Node/入站/Client决定。不原样编码内部Plan、maps/tag/email、API/binary/config路径、原Bundle/策略JSON或认证；不把旧 receipt.Recorded 当全量当前决定（后续F05可能没有新的Recorded）。
+- `limits` 为本次**安全 effective 投影**：`node_usage_mode`、`node_quota_bytes`、`node_cycle_usage`；`client_eligibilities` 只含原 `client_id/eligible/reason/expires_at`（显式null或UTC时间）；`decisions` 只含 scope `{type,id}`、`allowed`、`reason`，按当前 Plan 投影 Node/入站/普通 Client 决定；可信内部成员的 scope.type=service，ID 为 ServiceID，只继承 Node/入站 A，不混入普通 client_eligibilities/B。此 [Relay 直接兼容](../../PM11/workers/normal-reality-relay.md)不改变原完整 Apply/同代窗口门槛；Agent 重启仍不继承确认收据。不原样编码内部Plan、maps/tag/email、API/binary/config路径、原Bundle/策略JSON或认证；不把旧 receipt.Recorded 当全量当前决定（后续F05可能没有新的Recorded）。
 - 输入来源/完整Apply/窗口门槛不满足为正常观察 `confirmed=false`，reason限定 `no_live_window` / `window_invalid` / `limits_unconfirmed`；provider执行失败同时保 `error` 的安全 code/阶段，例如 `runtime_confirmation.source_failed`、`counter_failed`、`runtime_read_failed`、`owner_stopped`，内部 error 保cause，公共段不回显路径/配置或底层stderr。取消或协议失败同样不得确认。整体 snapshot `ok=true`仍不表示ready。
 - PM07 原 `SnapshotObservation` 增该安全typed确认值/可用性，继续保存原RequestID、实际持久标识及分段观察；`PushResult`可以记录 `confirmation` 或在 observation 内保留这一字段，Task九字段不变。只有实际读取结果才能写本段，不生成“未执行”阶段或伪日志。原Apply失败data/recovery原样保留。
 
@@ -211,7 +211,3 @@ TMPDIR=$PWD/.local go test ./internal/node/metrics ./internal/node/ipc/telemetry
 审阅确认读取只调用 source/actual binding、纯 F01 和真实只读 tag/users/boot；无 reconcile/F05/Apply/Restore/CollectTrafficOnce 或 window/blocked 写入。完整成功 Apply 来源资格不跨独立请求或重启；恢复不补原 Push。generated tag-only proto 与固定官方 wire 配对；32 变更路径在授权内，534 catalog 行仅获准 15 行字段及同值 MD、1 新边，永久 owner/Function ID/points 不变，diff check 通过。
 
 真实 Core、SSH 与生产实现实跑；仅 systemctl/busctl 使用隔离 manager，不证明宿主 systemd/Bootstrap。公开 InitNode 建立新 counter，测试随后显式预备历史 counter/raw 并补齐映射聚合；这些不是历史真实流量采样。PM 原日志及安全摘要在 assigned `.local/runtime-confirmation-1823/pm-acceptance/`，Worker 安全交付包由 PM 保全；不导出 key/DB/config。产品合并、Worker accept/自然终态/归档及树回收只取 #1823/#805 终包，不预写未来状态。
-
-## #2143 Relay 直接兼容
-
-原有限确认的 limits 决定新增 scope.type=service，ID 为可信内部 service ID；普通 Client/B 资格不混入。仍须本 owner 亲历原 F05/同代窗口，重启不继承收据，window_invalid 不伪造 Apply 变绿；HTTP/command 外封套及其它字段保持。 该直接接缝的实现及验收状态只取 [唯一 Relay 任务](../../PM11/workers/normal-reality-relay.md)；本次同步不改旧验收证据或扩大旧证明边界。
