@@ -1,0 +1,88 @@
+{
+  "instructions": [
+    "Extract input and oracle into separate files. Prepare two different external strict padded-Base64 32-byte key files, mode 0600. Do not use another Role's sealed files.",
+    "Build the normal embedded SPA/executable: CGO_ENABLED=0 bash web/build-production.sh. Build normal ./cmd/xnode and ./cmd/xnode-agent separately. Supply the normal official Xray 26.7.28 client. The proof does not create an alternative product server.",
+    "The proof requires Python paramiko, Node playwright-core, Chrome, ssh-keygen and openssl. Install caches/dependencies only in your assigned .local directory; pass the actual module and browser paths.",
+    "Node resource writes require the original exclusive handoff: only /var/tmp/xui-controller-recovery-2133 in a new mount namespace, SSH22243 and 31433-31439. The existing full VM disk is preserved by a private 160MiB tmpfs at that new directory. Raw own files are transferred before release.",
+    "Docker requires the original exclusive handoff and the existing exact test-only docker-test wrapper/socket. This minimum smoke reuses the observed fixed probe-2056 base image for the official client/CA and adds only this normal new executable; it does not rebuild the release toolchain or use the default daemon. The existing compatibility root needs one temporary bind of the new owned test directory; the proof verifies its actual device/inode, then removes only that new bind after its own container stops. The existing daemon/config/mounts/containers remain intact.",
+    "The output directory must be new. It contains sensitive whole DBs, original downloaded package bytes and private test inputs; retain restricted permissions. Keep failed attempts. Never interpret only a PASS line as acceptance.",
+    "The native target uses second_instance_port and second_instance_port+1 for HTTP/HTTPS; the Docker host uses second_instance_port+2 and +3. Ports are checked before use. The Node range belongs to the specified Node host.",
+    "The original ordered Dispatcher serializes accepted Tasks: an actual long custom Task is observed during root drain, then released through its external FIFO input; the queued manual probe is collected without executing old work. A real official proxy client, SSE, C22 poll and actual due B transaction are observed separately in the same generation.",
+    "TLS uses a newly prepared explicit test certificate with 127.0.0.1 and the authorized Docker LAN IP SAN, verified with that PEM as the explicit CA. This is not a public CA/DNS trust test. No canonical Node config/Core/A/counters/source/ACME or existing Docker daemon/container/image is changed.",
+    "PM must read the full assertions and original provider-consumer source, then run this same entry with PM's own presealed different literals, DB/key and oracle. The Worker must not alter or use those sealed inputs for its own run."
+  ],
+  "reference_reuse": {
+    "project": "MHSanaei/3x-ui",
+    "commit": "2730e4d071ae7d05225d44930463fccfa89b630e",
+    "license": "GNU GPL version 3",
+    "license_source": "https://github.com/MHSanaei/3x-ui/blob/2730e4d071ae7d05225d44930463fccfa89b630e/LICENSE",
+    "ports": [
+      {"source": "internal/web/service/server.go:2127-2160 saveUploadedFile/stageSQLiteUpload", "target": "internal/controller/backup/controller_package.go:saveUploadedFile", "copied_scope": "open destination, io.Copy upload, close/error path", "adaptation": "unique private package staging, io.Reader, O_EXCL/0600, joined close errors; SQLite package entry only"},
+      {"source": "internal/database/db.go:2567-2588 ValidateSQLiteDB", "target": "internal/controller/store/core/restore.go:ValidateControllerDB", "copied_scope": "stat candidate, open SQLite, PRAGMA integrity_check, reject non-ok result", "adaptation": "original XUI database/sql driver and read-only candidate, exact supported schema/migration identities, returned handle for checking every original SSH/CF ciphertext"},
+      {"source": "internal/web/service/server.go:1701 ImportDB SQLite close/retain/rename/reopen section", "target": "internal/controller/store/core/restore.go and cmd/xpanel-controller/main.go:runController recovery continuation", "copied_scope": "stage and validate before stopping, keep prior DB, rename staged DB, reopen; preserve original on failure", "adaptation": "caller-owned DB and original XUI background/SSH owners must drain; unique online backup plus old main/WAL/SHM retained, fresh Open/Migrate/Build, actual same Task, explicit partial/unknown; no local Core restart/host setting merge"},
+      {"source": "internal/web/controller/server.go:342-357 getDb and 379-397 importDB", "target": "internal/controller/httpapi/recovery/controller.go", "copied_scope": "attachment headers/write and FormFile/Close/Import sequence", "adaptation": "original online XUI artifact streamed as tar.gz; strict one file field, original common envelopes and Task202; preview is pure"},
+      {"source": "frontend/src/pages/index/BackupModal.tsx:importDb and IndexPage.tsx actual BackupModal composition", "target": "web/src/api/restApiClient.ts:controllerUpload and web/src/features/system/ControllerRecoveryPanel.tsx", "copied_scope": "selected original File -> new FormData -> append -> POST and explicit backup/import control composition", "adaptation": "native XUI controls and Result/ApiClient, exact file field, bodyless POST Blob download, pure preview/R1-A confirmation, same Task readback and cancellation/source isolation; no keepHostSettings/restartPanel/reload"}
+    ],
+    "existing_xui_direct_calls": ["backup.NewController(..., store/core.BackupControllerDB).BackupController", "store/traffic.ContributionRepository.IngestClientContributions for the whole first round", "ClientCycleService.CheckClientCycles after the complete round", "original EligibilitySynchronizer.SyncClientEligibility after that round"]
+  },
+  "input": {
+    "version": 1,
+    "scenario": "independent-controller-recovery-example",
+    "owner": "YOUR_AUTHORIZED_ROLE",
+    "controller_name": "Amber independent center",
+    "credential_name": "Finch original SSH credential",
+    "credential_after": "Finch later SSH credential",
+    "client_name": "Robin original identity",
+    "client_after": "Robin later identity",
+    "node_alias": "Juniper original Node",
+    "node_after": "Juniper later Node",
+    "inbound_tag": "amber-independent-in",
+    "outbound_tag": "amber-independent-direct",
+    "quota_bytes": "9234567",
+    "fixed_interval_seconds": "173",
+    "first_reset_offset_seconds": 86400,
+    "codec_key_file": "/YOUR_ASSIGNED/.local/controller-recovery/original-key.b64",
+    "wrong_codec_key_file": "/YOUR_ASSIGNED/.local/controller-recovery/different-key.b64",
+    "controller_directory": "/YOUR_ASSIGNED/.local/controller-recovery/independent-run-01",
+    "http_port": 18353,
+    "second_instance_port": 18354,
+    "remote_root": "/var/tmp/xui-controller-recovery-2133/independent-example",
+    "remote_ssh_port": 22243,
+    "remote_port_range": [31433, 31434, 31435, 31436, 31437, 31438, 31439]
+  },
+  "oracle": {
+    "version": 1,
+    "scenario": "independent-controller-recovery-example",
+    "expected_restored_literals": {
+      "credential_name": "Finch original SSH credential",
+      "client_name": "Robin original identity",
+      "node_alias": "Juniper original Node",
+      "inbound_tag": "amber-independent-in",
+      "outbound_tag": "amber-independent-direct",
+      "quota_bytes": "9234567",
+      "fixed_interval_seconds": "173"
+    },
+    "must_not_remain_after_restore": ["Finch later SSH credential", "Robin later identity", "Juniper later Node"],
+    "task_invariants": ["same original Task ID and created_at", "exact original nine fields", "no old Task side effect replay", "all old holders completed before DB close/install"],
+    "ledger_oracle": {
+      "directional_delta": "max(actual current Node directional total - exported directional high watermark, 0)",
+      "usage": "exported lifetime/cycle directional usage + delta while the original primary plan remains future",
+      "duplicate": "same actual snapshot books zero new usage/history",
+      "ordering": "the entire original pure contribution round finishes before original CheckClientCycles and F12",
+      "R1_A": "post-backup center edits/manual B reset/disabled state are lost; Node current config/counters/source are preserved"
+    },
+    "failure_oracle": ["wrong original key and corrupt package refuse preview without Task or central mutation", "actual normal root listener reopening failure retains original copy/cause and the same failed/unknown receipt", "actual offline Node produces partial/unknown"],
+    "deployment_oracle": ["new prepared Linux target keeps explicit original key/config/TLS", "normal Docker target uses only the existing test daemon and new owned directory"]
+  },
+  "argv": [
+    "python3", "tools/verification/controller-recovery.py",
+    "--input", "/YOUR_ASSIGNED/.local/controller-recovery/input.json",
+    "--oracle", "/YOUR_ASSIGNED/.local/controller-recovery/oracle.json",
+    "--binary", "web/xpanel-controller",
+    "--xnode", "/YOUR_ASSIGNED/.local/controller-recovery/bin/xnode",
+    "--agent", "/YOUR_ASSIGNED/.local/controller-recovery/bin/xnode-agent",
+    "--core", "/usr/local/lib/xui/xray",
+    "--playwright-module", "/YOUR_ASSIGNED/.local/controller-recovery/browser-deps/node_modules/playwright-core/index.mjs",
+    "--chrome", "/opt/google/chrome/chrome"
+  ]
+}

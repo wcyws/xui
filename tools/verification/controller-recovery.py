@@ -8,6 +8,7 @@ Requires paramiko, OpenSSH tools, and the normal built product binaries.
 """
 import argparse
 import base64
+import concurrent.futures
 import datetime as dt
 import hashlib
 import http.client
@@ -19,6 +20,8 @@ import shlex
 import signal
 import socket
 import sqlite3
+import ssl
+import stat
 import struct
 import subprocess
 import tarfile
@@ -65,17 +68,24 @@ class Proof:
         self.out = pathlib.Path(args.out or self.f['controller_directory']).resolve()
         self.out.mkdir(mode=0o700, parents=True, exist_ok=False)
         self.executions = []
+        self.record_lock = threading.Lock()
         self.processes = []
         self.admin = None
         self.keeper = None
         self.node_running = False
         self.remote = self.f['remote_root']
-        if not self.remote.startswith(REMOTE_BASE + '/'):
+        if not self.remote.startswith(REMOTE_BASE + '/') or '..' in pathlib.PurePosixPath(self.remote).parts:
             raise ValueError('Node material must use the task-owned remote directory')
+        if self.f['remote_ssh_port'] != 22243 or self.f['remote_port_range'] != list(range(31433, 31440)):
+            raise ValueError('the assigned Node SSH/port reservation must be preserved exactly')
+        if self.f['scenario'] != self.oracle['scenario']:
+            raise ValueError('external input and oracle belong to different scenarios')
         self.base = 'http://127.0.0.1:' + str(self.f['http_port'])
         self.database = self.out / 'controller.db'
         self.binary = pathlib.Path(args.binary).resolve()
         self.key = pathlib.Path(self.f['codec_key_file']).resolve()
+        self.cf_zone = uuid.uuid4().hex
+        self.cf_token = 'own-not-live-token-' + uuid.uuid4().hex
         self.save('input.json', self.f)
         self.save('oracle.json', self.oracle)
         self.save('sealed-inputs.json', {'input': str(self.input_path), 'input_sha256': sha(self.input_path),
@@ -88,13 +98,15 @@ class Proof:
         path.chmod(0o600)
 
     def record(self, entry):
-        self.executions.append({'at': stamp(), **entry})
-        self.save('executions.json', self.executions)
+        with self.record_lock:
+            self.executions.append({'at': stamp(), **entry})
+            self.save('executions.json', self.executions)
 
     def command(self, argv, name, env=None, background=False):
         out = open(self.out / (name + '.stdout'), 'wb')
         err = open(self.out / (name + '.stderr'), 'wb')
-        proc = subprocess.Popen(argv, cwd=REPO, env={**os.environ, 'TMPDIR': str(self.out), **(env or {})}, stdout=out, stderr=err)
+        environment = {k: v for k, v in os.environ.items() if not k.startswith('XUI_CONTROLLER_')}
+        proc = subprocess.Popen(argv, cwd=REPO, env={**environment, 'TMPDIR': str(self.out), **(env or {})}, stdout=out, stderr=err)
         self.record({'name': name, 'argv': argv, 'pid': proc.pid})
         if background:
             self.processes.append((name, proc, out, err))
@@ -158,14 +170,15 @@ class Proof:
         return self.http('POST', '/api/v1/restore/controller' + ('/preview' if preview else ''), name,
                          data=data, headers={'Content-Type': 'multipart/form-data; boundary=' + boundary}, expected=expected)
 
-    def start_controller(self, name, database=None, key=None, port=None):
-        proc = self.command([str(self.binary)], name, env={
+    def start_controller(self, name, database=None, key=None, port=None, config=None):
+        environment = {
             'XUI_CONTROLLER_DB_PATH': str(database or self.database),
             'XUI_CONTROLLER_SECRET_KEY_FILE': str(key or self.key),
             'XUI_CONTROLLER_HTTP_BIND_ADDRESS': '127.0.0.1',
             'XUI_CONTROLLER_HTTP_PORT': str(port or self.f['http_port']),
             'XUI_CONTROLLER_HTTPS_ENABLED': 'false',
-        }, background=True)
+        } if config is None else {}
+        proc = self.command([str(self.binary)] + (['-config', str(config)] if config else []), name, env=environment, background=True)
         base = 'http://127.0.0.1:' + str(port or self.f['http_port'])
         def ready():
             if proc.poll() is not None:
@@ -177,6 +190,13 @@ class Proof:
                 return False
         wait_for(ready, 20, 'normal embedded SPA')
         return proc
+
+    def stop_controller(self, process, name):
+        process.terminate()
+        code = process.wait(timeout=30)
+        self.record({'name': name, 'pid': process.pid, 'exit': code})
+        if code != 0:
+            raise AssertionError(name + ': normal process did not finish cleanly')
 
     def task(self, accepted, name, seconds=60):
         def terminal():
@@ -238,14 +258,12 @@ class Proof:
         self.remote_command('ssh-keygen -q -t ed25519 -N \'\' -f ' + shlex.quote(self.remote + '/host_key'), 'new-owned-host-key', namespace=True)
         ports = self.f['remote_port_range']
         self.api_port, self.inbound_port = ports[0], ports[1]
-        credential = self.http('POST', '/api/v1/credentials', 'prepare-credential', value={
-            'name': self.f['credential_name'], 'type': 'private_key', 'username': 'root', 'secret': key_path.read_text()})
-        self.credential_id = credential['id']
-        node = self.http('POST', '/api/v1/nodes', 'prepare-node', value={
-            'alias': self.f['node_alias'], 'host': self.node_host, 'port': self.f['remote_ssh_port'], 'credential': self.credential_id})
-        self.node_id = node['ID']
         self.client_id = str(uuid.uuid4())
         self.client_uuid = str(uuid.uuid4())
+        self.hy2_auth = uuid.uuid4().hex
+        self.browser('identities')
+        created = json.loads((self.out / 'browser-created.json').read_text())
+        self.credential_id, self.node_id = created['credential_id'], created['node_id']
         self.save('fixture-identities.json', {'node_id_from_normal_create': self.node_id, 'client_id_before_client_actions': self.client_id, 'vless_uuid': self.client_uuid})
         api = '127.0.0.1:' + str(self.api_port)
         config = {'traffic_interval': '1s', 'state_db_path': self.remote + '/var/state.db', 'ipc_socket_path': self.remote + '/agent.sock',
@@ -302,17 +320,34 @@ class Proof:
             raise RuntimeError('real Node snapshot failed; original output retained')
         return value['data']
 
+    def browser(self, mode):
+        self.save('browser-input.json', {
+            'node_host': self.node_host, 'node_id': getattr(self, 'node_id', None),
+            'credential_id': getattr(self, 'credential_id', None),
+            'ssh_key_file': str(self.out / 'node-ssh-key'), 'client_id': self.client_id,
+            'client_uuid': self.client_uuid, 'hy2_auth': self.hy2_auth,
+            'draft': getattr(self, 'draft', None), 'fixed_policy': getattr(self, 'fixed_policy', None),
+            'cf_zone': self.cf_zone, 'cf_token': self.cf_token,
+            'coordinated_restore': getattr(self, 'coordinated_restore', False),
+        })
+        # Chrome's Unix socket has a 108-byte path limit. This short /proc
+        # alias resolves to this owned evidence directory; every temporary
+        # byte still lives in assigned .local, without a global /tmp alias.
+        directory = os.open(self.out, os.O_RDONLY | os.O_DIRECTORY)
+        try:
+            self.command(['node', str(REPO / 'tools/verification/controller-recovery.browser.mjs'),
+                          '--input', str(self.input_path), '--oracle', str(self.oracle_path),
+                          '--out', str(self.out), '--base', self.base, '--mode', mode,
+                          '--module', str(pathlib.Path(self.args.playwright_module).resolve()),
+                          '--chrome', self.args.chrome], 'browser-' + mode,
+                         env={'TMPDIR': '/proc/' + str(os.getpid()) + '/fd/' + str(directory)})
+        finally:
+            os.close(directory)
+
     def prepare_center(self):
-        self.http('POST', '/api/v1/clients', 'prepare-client', value={
-            'id': self.client_id, 'name': self.f['client_name'], 'email': self.client_id + '@proof.test',
-            'vless_uuid': self.client_uuid, 'hy2_auth': uuid.uuid4().hex, 'xray_user_stat_identity': self.client_id + '@stats.test'})
-        self.http('POST', '/api/v1/clients/' + self.client_id + '/assign', 'prepare-binding', value={
-            'node_id': self.node_id, 'inbound_ids': ['recovery-inbound'], 'enabled': True})
         anchor = dt.datetime.now(UTC) + dt.timedelta(seconds=self.f['first_reset_offset_seconds'])
         self.fixed_policy = {'kind': 'fixed', 'first_reset_at': anchor.isoformat().replace('+00:00', 'Z'),
                              'interval_seconds': int(self.f['fixed_interval_seconds'])}
-        self.http('PATCH', '/api/v1/clients/' + self.client_id + '/traffic-policy', 'prepare-client-B', value={
-            'quota_bytes': int(self.f['quota_bytes']), 'enabled': True, 'reset_policy': self.fixed_policy})
         self.http('PATCH', '/api/v1/nodes/' + self.node_id + '/traffic-policy', 'prepare-node-A', value={
             'quota_bytes': int(self.f['quota_bytes']) * 10, 'node_usage_mode': 'sum_in_out'})
         route = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
@@ -335,17 +370,23 @@ class Proof:
             'inbounds': [{'id': 'recovery-inbound', 'tag': self.f['inbound_tag'], 'protocol': 'vless', 'listen': '0.0.0.0',
                           'port': self.inbound_port, 'default_outbound_id': 'recovery-direct', 'protocol_config': {'decryption': 'none'},
                           'transport': {'Kind': 'raw', 'Raw': {}}, 'security': {'Kind': 'none'}}],
-            'outbounds': [{'ID': 'recovery-direct', 'Tag': self.f['outbound_tag'], 'Protocol': 'freedom', 'Freedom': {'domain_strategy': 'UseIPv4'}}],
-            'raw_patch': {'Present': True, 'Value': {'log': {'loglevel': 'warning'}, 'outbounds': [
+            'outbounds': [{'id': 'recovery-direct', 'tag': self.f['outbound_tag'], 'protocol': 'freedom', 'freedom': {'domain_strategy': 'UseIPv4'}}],
+            'raw_patch': {'present': True, 'value': {'log': {'loglevel': 'warning'}, 'outbounds': [
                 {'tag': self.f['outbound_tag'], 'protocol': 'freedom', 'settings': {'domainStrategy': 'UseIPv4', 'finalRules': [
                     {'action': 'allow', 'network': 'tcp', 'ip': [self.traffic_host + '/32']}]}}]}}}
-        self.http('PATCH', '/api/v1/nodes/' + self.node_id + '/draft', 'prepare-draft', value=self.draft)
+        self.browser('configuration')
+        self.witness_id = str(uuid.uuid4())
+        self.http('POST', '/api/v1/clients', 'prepare-probe-witness', value={
+            'id': self.witness_id, 'name': self.f['client_name'] + ' probe witness', 'email': self.witness_id + '@proof.test',
+            'vless_uuid': str(uuid.uuid4()), 'hy2_auth': uuid.uuid4().hex, 'xray_user_stat_identity': self.witness_id + '@stats.test'})
+        self.http('POST', '/api/v1/clients/' + self.witness_id + '/assign', 'prepare-probe-witness-binding', value={
+            'node_id': self.node_id, 'inbound_ids': ['recovery-inbound'], 'enabled': True})
+        self.http('PATCH', '/api/v1/clients/' + self.witness_id + '/traffic-policy', 'prepare-probe-witness-B', value={
+            'quota_bytes': int(self.f['quota_bytes']) * 2, 'enabled': True, 'reset_policy': self.fixed_policy})
         pushed = self.http('POST', '/api/v1/nodes/' + self.node_id + '/push', 'prepare-push', value={}, expected=202)
         result = self.task(pushed, 'push-result')
         if result['status'] != 'succeeded':
             raise AssertionError('normal Push failed; original result retained')
-        self.http('POST', '/api/v1/cloudflare/providers', 'prepare-encrypted-CF-provider', value={
-            'name': self.f['controller_name'], 'zone_id': uuid.uuid4().hex, 'token': 'own-not-live-token-' + uuid.uuid4().hex})
         # This exact target was checked closed locally. It is an intentionally
         # offline test Node, not a change to any existing managed Node.
         with socket.socket() as closed:
@@ -396,6 +437,127 @@ class Proof:
                     'watermarks': db.execute('SELECT node_id,uplink_high_watermark,downlink_high_watermark,source,source_updated_at,received_at FROM client_contribution_watermarks WHERE client_id=? ORDER BY node_id', (self.client_id,)).fetchall(),
                     'history': db.execute('SELECT * FROM client_contribution_history WHERE client_id=? ORDER BY event_id', (self.client_id,)).fetchall()}
 
+    def start_active_holders(self):
+        # The endpoint is a real deliberately silent TCP peer in the owned
+        # Node namespace. The official short-lived Core must actually start,
+        # connect, and be collected; no probe executor is replaced.
+        silent = ('#!/usr/bin/python3\nimport socket,threading,time,json\n'
+                  's=socket.socket();s.setsockopt(socket.SOL_SOCKET,socket.SO_REUSEADDR,1);s.bind(("0.0.0.0",' + str(self.f['remote_port_range'][2]) + '));s.listen()\n'
+                  'def handle(c):\n'
+                  ' with open(' + repr(self.remote + '/silent-peer.jsonl') + ',"a") as f:f.write(json.dumps({"accepted_at_ns":time.time_ns()})+"\\n")\n'
+                  ' try:\n  while c.recv(4096):pass\n'
+                  ' finally:\n  c.close()\n  with open(' + repr(self.remote + '/silent-peer.jsonl') + ',"a") as f:f.write(json.dumps({"closed_at_ns":time.time_ns()})+"\\n")\n'
+                  'while True:\n c,_=s.accept();threading.Thread(target=handle,args=(c,),daemon=True).start()\n')
+        self.upload('silent-peer', silent.encode(), 0o755)
+        self.remote_command('nohup ' + self.remote + '/silent-peer >' + self.remote + '/silent-peer.log 2>&1 </dev/null & echo $! >' + self.remote + '/silent-peer.pid', 'start-owned-probe-peer', namespace=True)
+        # Observe a real due B transaction in the original production loop.
+        due = dt.datetime.now(UTC) + dt.timedelta(seconds=1.5)
+        self.http('PATCH', '/api/v1/clients/' + self.witness_id + '/traffic-policy', 'actual-due-B-plan', value={
+            'reset_policy': {'kind': 'fixed', 'first_reset_at': due.isoformat().replace('+00:00', 'Z'), 'interval_seconds': 86400}})
+        self.remote_command('mkfifo ' + self.remote + '/active-task.fifo', 'prepare-long-task-input', namespace=True)
+        self.active_fifo = True
+        self.long_task = self.http('POST', '/api/v1/nodes/' + self.node_id + '/commands', 'active-long-task-admission', value={
+            'command': 'printf running > ' + self.remote + '/active-task-started; read release < ' + self.remote + '/active-task.fifo; printf finished > ' + self.remote + '/active-task-finished'}, expected=202)
+        wait_for(lambda: self.http('GET', '/api/v1/tasks/' + self.long_task['id'], 'active-long-task')['status'] == 'running', 10, 'actual long Task running')
+        self.sse_first, self.sse_ended = threading.Event(), threading.Event()
+        def stream():
+            try:
+                with urllib.request.urlopen(self.base + '/api/v1/tasks/' + self.long_task['id'] + '/events?after=0', timeout=90) as response, open(self.out / 'active-sse.original', 'wb') as output:
+                    self.save('active-sse-open.json', {'at': stamp(), 'http_status': response.status, 'headers': dict(response.headers)})
+                    while True:
+                        line = response.readline()
+                        if not line:
+                            break
+                        output.write(line); output.flush()
+                        if line.startswith(b'event: task'):
+                            self.sse_first.set()
+                self.save('active-sse-end.json', {'at': stamp(), 'normal_eof': True})
+            finally:
+                self.sse_ended.set()
+        self.sse_thread = threading.Thread(target=stream, daemon=True)
+        self.sse_thread.start()
+        if not self.sse_first.wait(10):
+            raise RuntimeError('real SSE did not deliver the running original Task')
+        # Wait for an actual C22 snapshot while no manual probe exists yet.
+        # This observes the original scheduler; it does not change its clock.
+        def active_poll():
+            code = ('import json;rows=[json.loads(x) for x in open(' + repr(self.remote + '/ssh-commands.jsonl') + ')];'
+                    'ended={x["pid"] for x in rows if x["event"]=="end"};'
+                    'print(json.dumps([x for x in rows if x["event"]=="start" and x["pid"] not in ended and x["command"]=="xnode snapshot --json"]))')
+            values = json.loads(self.remote_command('python3 -c ' + shlex.quote(code), 'active-production-poll', namespace=True))
+            return values or False
+        poll = wait_for(active_poll, 35, 'original C22 snapshot actually in flight')
+        self.http('PUT', '/api/v1/nodes/' + self.node_id + '/probe-selections', 'active-probe-selection', value={'selections': [{
+            'node_id': self.node_id, 'inbound_id': 'recovery-inbound', 'client_id': self.witness_id,
+            'advertised': {'host': self.node_host, 'port': self.f['remote_port_range'][2]}, 'tls': {'server_name': ''}}]})
+        def official_children():
+            rows = []
+            for proc in pathlib.Path('/proc').glob('[0-9]*/cmdline'):
+                try:
+                    argv = proc.read_bytes().split(b'\0')
+                    if argv[0] == str(pathlib.Path(self.args.core).resolve()).encode() and b'run' in argv and any(str(self.out).encode() in v for v in argv):
+                        rows.append({'pid': int(proc.parent.name), 'argv': [x.decode() for x in argv if x]})
+                except (OSError, IndexError):
+                    pass
+            return rows or False
+        self.old_proxy_children = wait_for(official_children, 8, 'actual official proxy client process')
+        self.manual_probe = self.http('POST', '/api/v1/nodes/' + self.node_id + '/probe', 'active-manual-probe-admission', data=b'', expected=202)
+        probe = self.http('GET', '/api/v1/tasks/' + self.manual_probe['id'], 'active-manual-probe')
+        if probe['status'] != 'queued':
+            raise AssertionError('original ordered Dispatcher did not retain the probe behind the actual long Task')
+        with sqlite3.connect(self.database) as db:
+            cycle = db.execute('SELECT * FROM client_cycle_state WHERE client_id=?', (self.witness_id,)).fetchone()
+        if cycle is None or cycle[3] is None:
+            raise AssertionError('actual original due B loop did not commit')
+        self.save('active-holders-at-admission.json', {'at': stamp(), 'c22_snapshot': poll, 'long_task': self.long_task,
+                                                    'sse_received_actual_task': self.sse_first.is_set(), 'sse_ended': self.sse_ended.is_set(),
+                                                    'original_due_B_state': cycle, 'official_proxy_children': self.old_proxy_children, 'manual_probe': self.manual_probe})
+
+    def release_long_task_after_observing_drain_wait(self):
+        # The original SSH primitive waits for the actual command exit. Prove
+        # the DB-owning root has not bypassed it, then supply the real command's
+        # external input. This is not a replacement session/Task implementation.
+        log = self.out / 'controller-initial.stderr'
+        wait_for(lambda: self.sse_ended.is_set() and 'CONTROLLER_HOLDER_DRAINED holder=client_cycles' in log.read_text(), 10, 'old service begins draining with real long Task still in flight')
+        text = log.read_text()
+        if 'CONTROLLER_RECOVERY_DB_CLOSED' in text:
+            raise AssertionError('root closed DB while original long Task was still in flight')
+        with sqlite3.connect(self.database) as db:
+            row = db.execute('SELECT id,status,payload FROM tasks WHERE id=?', (self.long_task['id'],)).fetchone()
+            name = db.execute('SELECT name FROM clients WHERE id=?', (self.client_id,)).fetchone()[0]
+        if row[1] != 'running' or name != self.f['client_after']:
+            raise AssertionError('old DB/Task did not remain owned through drain wait')
+        self.save('actual-drain-wait-before-long-task-exit.json', {'at': stamp(), 'actual_old_task': row,
+                                                               'center_literal_still_post_backup': name, 'db_not_closed': True,
+                                                               'log_prefix': text})
+        self.remote_command('printf release > ' + self.remote + '/active-task.fifo', 'finish-real-long-task-during-drain', namespace=True)
+        self.active_fifo = False
+
+    def verify_drained_holders(self, result):
+        if not self.sse_ended.wait(10):
+            raise AssertionError('old SSE did not end')
+        self.sse_thread.join(timeout=1)
+        for child in self.old_proxy_children:
+            if pathlib.Path('/proc/' + str(child['pid'])).exists():
+                raise AssertionError('old official proxy client was not collected')
+        snapshot = self.out / result['payload']['retained_copy']
+        with sqlite3.connect(snapshot) as db:
+            tasks = {row[0]: row for row in db.execute('SELECT id,status,phase,payload FROM tasks WHERE id IN (?,?)', (self.long_task['id'], self.manual_probe['id']))}
+        if len(tasks) != 2 or any(row[1] not in ('success', 'failed') for row in tasks.values()):
+            raise AssertionError('old accepted Task/probe terminal persistence did not finish before retained backup')
+        text = (self.out / 'controller-initial.stderr').read_text()
+        before_switch = text[:text.index('CONTROLLER_RECOVERY_DB_CLOSED')]
+        for holder in ['http_sse', 'node_polling', 'client_cycles', 'tasks', 'proxy_probe', 'ssh']:
+            if 'holder=' + holder not in before_switch:
+                raise AssertionError('actual holder completion was not observed before DB close: ' + holder)
+        first_round = text.index('CONTROLLER_RECOVERY_CONTRIBUTION_ROUND_DONE')
+        if text.index('CONTROLLER_RECOVERY_ELIGIBILITY') < first_round:
+            raise AssertionError('first F12 preceded the full contribution round')
+        self.save('actual-holder-drain.json', {'old_tasks_from_retained_online_backup': tasks,
+                                             'old_proxy_child_pids_gone': [c['pid'] for c in self.old_proxy_children],
+                                             'sse_original': 'active-sse.original', 'log': 'controller-initial.stderr',
+                                             'all_holder_completion_before_db_close': True, 'full_contribution_round_before_first_F12': True})
+
     def exercise_root(self):
         self.traffic(16384, 'before-backup-real-traffic')
         # Node was created after the Controller's initial empty list. Wait for
@@ -408,13 +570,9 @@ class Proof:
         old_command = 'printf ' + shlex.quote(self.f['scenario'] + ':before\n') + ' >> ' + self.remote + '/old-task-marker; read token < ' + self.remote + '/old-task.fifo; printf ' + shlex.quote(self.f['scenario'] + ':after\n') + ' >> ' + self.remote + '/old-task-marker'
         old_task = self.http('POST', '/api/v1/nodes/' + self.node_id + '/commands', 'old-task-admission', value={'command': old_command}, expected=202)
         wait_for(lambda: self.http('GET', '/api/v1/tasks/' + old_task['id'], 'old-task-running')['status'] == 'running', 10, 'actual old Task running')
-        request = urllib.request.Request(self.base + '/api/v1/backup/controller', data=b'', method='POST')
-        with urllib.request.urlopen(request, timeout=40) as response:
-            archive = response.read()
-            self.save('download-response.json', {'status': response.status, 'headers': dict(response.headers), 'bytes': len(archive)})
+        self.browser('export')
         package = self.out / 'original-download.tar.gz'
-        package.write_bytes(archive); package.chmod(0o600)
-        self.save('download-sha256.json', {'path': str(package), 'sha256': sha(package)})
+        package.chmod(0o600)
         with tarfile.open(package, 'r:gz') as tar:
             exported = self.out / 'exported-controller.db'
             exported.write_bytes(tar.extractfile('controller.db').read()); exported.chmod(0o600)
@@ -427,20 +585,20 @@ class Proof:
         old_marker = self.remote_command('cat ' + self.remote + '/old-task-marker', 'old-task-marker-before', namespace=True)
         # A real post-backup Push creates a distinct current Node revision.
         # Restoring the center must leave this current Node configuration.
-        self.draft['raw_patch']['Value']['log']['access'] = self.remote + '/post-backup-access.log'
+        self.draft['raw_patch']['value']['log']['access'] = self.remote + '/post-backup-access.log'
         self.http('PATCH', '/api/v1/nodes/' + self.node_id + '/draft', 'post-backup-draft', value=self.draft)
         post_push = self.http('POST', '/api/v1/nodes/' + self.node_id + '/push', 'post-backup-push', value={}, expected=202)
         if self.task(post_push, 'post-backup-push-result')['status'] != 'succeeded':
             raise AssertionError('post-backup configuration preparation failed')
         self.traffic(24576, 'post-backup-real-traffic')
-        self.http('PATCH', '/api/v1/clients/' + self.client_id, 'post-backup-client-name', value={'name': self.f['client_after']})
+        self.browser('mutate')
         self.http('PATCH', '/api/v1/credentials/' + self.credential_id, 'post-backup-credential-name', value={'name': self.f['credential_after']})
         self.http('PATCH', '/api/v1/nodes/' + self.node_id, 'post-backup-node-alias', value={'alias': self.f['node_after']})
-        reset = self.http('POST', '/api/v1/clients/' + self.client_id + '/traffic/reset', 'post-backup-manual-reset', data=b'', expected=202)
+        reset = json.loads((self.out / 'browser-manual-reset-admission.json').read_text())
         reset_result = self.task(reset, 'post-backup-manual-reset-result')
         if reset_result['payload']['reset_committed'] is not True:
             raise AssertionError('manual reset did not really commit')
-        self.http('PATCH', '/api/v1/clients/' + self.client_id + '/traffic-policy', 'post-backup-disabled', value={'enabled': False})
+        self.browser('disable')
         self.traffic(1024, 'post-backup-denied-new-connection', allowed=False)
         time.sleep(1.2)
         current_node = self.node_snapshot('node-current-before-restore')
@@ -449,13 +607,25 @@ class Proof:
             raise AssertionError('actual Node traffic is unavailable')
         client_counter = next(c for c in traffic['value']['clients'] if c['scope_id'] == self.client_id)
         current_config = self.remote_command('sha256sum ' + self.remote + '/var/active.json', 'node-config-before-restore', namespace=True)
-        self.upload_package(package, 'normal-preview', preview=True)
+        self.browser('preview')
         self.db_snapshot('center-before-restore')
-        accepted = self.upload_package(package, 'restore-admission', expected=202)
+        self.coordinated_restore = True
+        with concurrent.futures.ThreadPoolExecutor(max_workers=1) as pool:
+            browser_restore = pool.submit(self.browser, 'restore')
+            wait_for(lambda: (self.out / 'browser-restore-ready.json').exists() or browser_restore.done(), 30, 'browser confirmation ready')
+            if browser_restore.done():
+                browser_restore.result()
+                raise AssertionError('browser restore ended before explicit confirmation coordination')
+            self.start_active_holders()
+            self.save('browser-restore-release.json', {'at': stamp(), 'reason': 'actual old holders observed; now click the explicit normal confirmation'})
+            self.release_long_task_after_observing_drain_wait()
+            browser_restore.result(timeout=120)
+        accepted = json.loads((self.out / 'restore-admission.json').read_text())['data']
         result = self.task(accepted, 'restore-result')
         if len(result) != 9 or result['id'] != accepted['id'] or result['created_at'] != accepted['created_at']:
             raise AssertionError('original nine-field Task receipt changed across replacement')
         value = result['payload']
+        self.verify_drained_holders(result)
         if value['database_installed'] is not True or value['outcome'] != 'partial' or result['status'] != 'failed':
             raise AssertionError('offline reconciliation was not reported separately as partial')
         nodes = {row['node_id']: row for row in value['reconciliation']['nodes']}
@@ -488,24 +658,374 @@ class Proof:
         if after_duplicate != actual:
             raise AssertionError('duplicate actual snapshot rebooked contributions')
         self.traffic(2048, 'restored-allow-new-connection')
+        time.sleep(1.2)
+        after_node = self.node_snapshot('node-current-after-restore')['traffic']
+        if after_node['error'] is not None:
+            raise AssertionError('post-recovery real Node counters unavailable')
+        counter_after = next(c for c in after_node['value']['clients'] if c['scope_id'] == self.client_id)
+        if after_node['value']['source'] != traffic['value']['source'] or any(counter_after[k] < client_counter[k] for k in ['uplink_total', 'downlink_total']):
+            raise AssertionError('Node cumulative counters or original source rolled back')
+        if any(after_node['value']['node'][k] < traffic['value']['node'][k] for k in ['inbound_total', 'outbound_total', 'cycle_usage']):
+            raise AssertionError('Node A/current counters rolled back')
+        self.save('node-counter-preservation.json', {'before': traffic['value'], 'after': after_node['value'],
+                                                   'same_source': True, 'client_and_node_cumulative_non_decreasing': True,
+                                                   'current_node_config_sha256_originals': ['node-config-before-restore.stdout', 'node-config-after-restore.stdout']})
+        self.browser('inspect')
         self.db_snapshot('center-after-restore')
         self.save('first-real-root-checkpoint.json', {'task_id': result['id'], 'accepted_created_at': accepted['created_at'],
                                                    'normal_executable_sha256': sha(self.binary), 'package_sha256': sha(package),
                                                    'actual_outcome': value['outcome'], 'online_and_offline': nodes,
                                                    'same_task_receipt': True, 'first_contribution_round_before_sync': value['reconciliation']['contribution_round_finished_at'],
-                                                   'proof_scope': 'real root/Task/Node/ledger seam; UI/full holder/deployment cases are completed separately'})
+                                                   'proof_scope': 'real normal executable/embedded SPA, original Task/Node/ledger, active holder collection; deployment/failure observations have separate originals'})
+
+    def exercise_preflight(self):
+        package = self.out / 'original-download.tar.gz'
+        bad = self.out / 'corrupt-original-input.tar.gz'
+        bad.write_bytes(b'actual invalid controller package\n'); bad.chmod(0o600)
+        self.db_snapshot('bad-package-before')
+        self.upload_package(bad, 'bad-package-preview-refused', preview=True, expected=400)
+        self.db_snapshot('bad-package-after')
+        with sqlite3.connect(self.out / 'bad-package-before.db') as before, sqlite3.connect(self.database) as after:
+            for table in ['clients', 'ssh_credentials', 'dns_providers', 'tasks']:
+                if before.execute('SELECT * FROM ' + table).fetchall() != after.execute('SELECT * FROM ' + table).fetchall():
+                    raise AssertionError('bad package changed central state or Tasks')
+        original_db, original_base = self.database, self.base
+        target = self.out / 'wrong-key-target'
+        target.mkdir(mode=0o700)
+        self.database = target / 'controller.db'
+        self.base = 'http://127.0.0.1:' + str(self.f['second_instance_port'])
+        process = None
+        try:
+            process = self.start_controller('wrong-key-target', key=pathlib.Path(self.f['wrong_codec_key_file']), port=self.f['second_instance_port'])
+            before = self.db_snapshot('wrong-key-before')
+            self.upload_package(package, 'wrong-key-preview-refused', preview=True, expected=400)
+            after = self.db_snapshot('wrong-key-after')
+            with sqlite3.connect(before) as first, sqlite3.connect(after) as second:
+                names = [r[0] for r in first.execute("SELECT name FROM sqlite_schema WHERE type='table' AND name NOT LIKE 'sqlite_%'")]
+                for name in names:
+                    if first.execute('SELECT * FROM "' + name + '"').fetchall() != second.execute('SELECT * FROM "' + name + '"').fetchall():
+                        raise AssertionError('wrong key preflight changed target DB')
+            with urllib.request.urlopen(self.base + '/system', timeout=3) as response:
+                if response.status != 200:
+                    raise AssertionError('wrong key preflight damaged current service')
+            self.save('preflight-rejection.json', {'package_sha256': sha(package), 'wrong_key_http': 400, 'corrupt_package_http': 400,
+                                                 'wrong_key_target_all_tables_unchanged': True, 'corrupt_package_center_and_tasks_unchanged': True,
+                                                 'real_service_still_serving_embedded_spa': True})
+        finally:
+            if process and process.poll() is None:
+                self.stop_controller(process, 'wrong-key-target-stopped')
+            self.database, self.base = original_db, original_base
+
+    def exercise_linux_and_reopen_failure(self):
+        target = self.out / 'linux-target'
+        target.mkdir(mode=0o700)
+        cert, private = target / 'certificate.pem', target / 'private.pem'
+        self.command(['openssl', 'req', '-x509', '-newkey', 'rsa:2048', '-nodes', '-days', '1',
+                      '-keyout', str(private), '-out', str(cert), '-subj', '/CN=controller-recovery.test',
+                      '-addext', 'subjectAltName=IP:127.0.0.1,IP:10.1.2.3'], 'prepare-explicit-test-TLS')
+        private.chmod(0o600)
+        original_db, original_base = self.database, self.base
+        self.database = target / 'controller.db'
+        port = self.f['second_instance_port']
+        self.base = 'http://127.0.0.1:' + str(port)
+        config = target / 'controller.json'
+        value = {'database': {'path': str(self.database), 'busy_timeout': '5s'},
+                 'http': {'enabled': True, 'bind_address': '127.0.0.1', 'port': port},
+                 'https': {'enabled': True, 'bind_address': '127.0.0.1', 'port': port + 1, 'certificate_file': str(cert), 'private_key_file': str(private)},
+                 'secret_codec': {'key_file': str(self.key)}}
+        config.write_text(json.dumps(value, indent=2) + '\n'); config.chmod(0o600)
+        process, blocker = None, None
+        try:
+            process = self.start_controller('controller-linux-target', port=port, config=config)
+            self.http('POST', '/api/v1/clients', 'linux-prepared-center', value={
+                'id': str(uuid.uuid4()), 'name': self.f['controller_name'] + ' prepared target', 'email': 'target@proof.test',
+                'vless_uuid': str(uuid.uuid4()), 'hy2_auth': uuid.uuid4().hex, 'xray_user_stat_identity': 'prepared-target-' + uuid.uuid4().hex})
+            package = self.out / 'original-download.tar.gz'
+            preview = self.upload_package(package, 'linux-original-key-preview', preview=True)
+            if preview['target_config']['database_path'] != str(self.database) or preview['target_config']['https_certificate_file'] != str(cert):
+                raise AssertionError('target explicit config/TLS were replaced by package source paths')
+            admitted = self.upload_package(package, 'linux-restore-admission', expected=202)
+            terminal = self.task(admitted, 'linux-original-task-result')
+            if terminal['created_at'] != admitted['created_at'] or len(terminal) != 9:
+                raise AssertionError('Linux new-instance original Task receipt changed')
+            live = next(r for r in terminal['payload']['reconciliation']['nodes'] if r['node_id'] == self.node_id)
+            if live['outcome'] != 'complete':
+                raise AssertionError('original encrypted SSH credential was not consumed by actual new Linux root')
+            context = ssl.create_default_context(cafile=str(cert))
+            with urllib.request.urlopen('https://127.0.0.1:' + str(port + 1) + '/system', context=context, timeout=5) as response:
+                raw = response.read()
+                (self.out / 'linux-explicit-CA-system.html').write_bytes(raw)
+                self.save('linux-explicit-CA-HTTPS.json', {'status': response.status, 'pem_sha256': sha(cert), 'html_sha256': hashlib.sha256(raw).hexdigest(), 'trust_scope': 'explicit own test PEM; no public CA claim'})
+            self.db_snapshot('linux-new-instance-restored')
+            # A public, real listener conflict after old HTTP drains but before
+            # the new generation starts. No private open hook or replacement
+            # executable participates. Actual root/Task/local result are read.
+            blocker = socket.socket()
+            blocker.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+            bound, abort = threading.Event(), threading.Event()
+            failure = []
+            def reserve_released_listener():
+                deadline = time.monotonic() + 20
+                while not abort.is_set() and time.monotonic() < deadline:
+                    try:
+                        blocker.bind(('127.0.0.1', port)); blocker.listen(); bound.set(); return
+                    except OSError:
+                        time.sleep(.002)
+                failure.append('old listener did not release in time')
+            watcher = threading.Thread(target=reserve_released_listener)
+            watcher.start()
+            accepted = self.upload_package(package, 'real-reopen-failure-admission', expected=202)
+            if not bound.wait(20):
+                raise AssertionError('real listener fault did not materialize')
+            code = process.wait(timeout=30)
+            watcher.join(timeout=1)
+            if failure or code != 1:
+                raise AssertionError('normal root did not report actual service reopening failure')
+            with sqlite3.connect(self.database) as db:
+                row = db.execute('SELECT id,status,phase,payload,created_at FROM tasks WHERE id=?', (accepted['id'],)).fetchone()
+            result = json.loads(row[3])
+            if row[1] != 'failed' or result['outcome'] != 'unknown' or result['error_code'] != 'controller.restore_service_start_failed' or result['database_installed'] is not True:
+                raise AssertionError('listener failure left an unsupported complete result')
+            retained = target / result['retained_copy']
+            local = retained.parent.parent / 'restore-result.json'
+            local_result = json.loads(local.read_text())
+            if not retained.is_file() or 'address already in use' not in local_result['cause']:
+                raise AssertionError('real listener cause or original online backup was not retained')
+            self.save('real-root-service-reopen-failure.json', {'normal_process_exit': code, 'same_task_id': row[0], 'original_created_at': accepted['created_at'],
+                                                             'db_row': row, 'retained_online_backup': str(retained), 'retained_sha256': sha(retained),
+                                                             'local_unavailable_result': local_result,
+                                                             'boundary': 'actual normal root listener reopening failure; SQLite WAL-dir provider failure is a separate test'})
+            blocker.close(); blocker = None
+            process = self.start_controller('controller-linux-after-failure', port=port, config=config)
+            readback = self.http('GET', '/api/v1/tasks/' + accepted['id'], 'real-reopen-failure-original-task-readback')
+            if readback['status'] != 'failed' or readback['payload']['outcome'] != 'unknown' or readback['created_at'] != accepted['created_at']:
+                raise AssertionError('same failed original receipt was not readable on normal restart')
+            self.save('linux-deployment-smoke.json', {'normal_executable': str(self.binary), 'normal_executable_sha256': sha(self.binary),
+                                                    'explicit_target_config': str(config), 'original_key_file': str(self.key), 'original_package_sha256': sha(package),
+                                                    'online_ssh_key_consumed_by_real_snapshot': live, 'same_Task_id': terminal['id'], 'tls': 'linux-explicit-CA-HTTPS.json'})
+        finally:
+            if blocker:
+                blocker.close()
+            if process and process.poll() is None:
+                self.stop_controller(process, 'linux-target-stopped')
+            self.database, self.base = original_db, original_base
+
+    def exercise_docker(self):
+        # Reuse only the exact pre-existing test daemon. Its wrapper fixes
+        # socket/config/temp/cache under test; no default Docker invocation.
+        profile_path = pathlib.Path(self.args.docker_profile)
+        if profile_path.stat().st_mode & 0o077:
+            raise ValueError('Docker administrative profile must be owner-restricted')
+        profile = json.loads(profile_path.read_text())
+        client = paramiko.SSHClient(); client.set_missing_host_key_policy(paramiko.AutoAddPolicy())
+        client.connect(profile['host'], port=profile.get('ssh_port') or 22, username=profile['username'], password=profile['password'], look_for_keys=False, allow_agent=False, timeout=15)
+        wrapper = '/volume2/docker/test/xui-controller-2032/docker-test'
+        daemon_config = '/volume2/docker/test/xui-controller-2032/daemon.json'
+        run = '/volume2/docker/test/xui-controller-recovery-2133/' + uuid.uuid4().hex[:12]
+        # The authorized Synology host exposes the same shared folder through
+        # SFTP's virtual root /docker (confirmed by stat), while SSH/Docker use
+        # the canonical /volume2/docker path. Both resolve to the owned test dir.
+        transfer_root = run.removeprefix('/volume2')
+        name = 'xui-recovery-2133-' + uuid.uuid4().hex[:10]
+        image = 'xui-controller:recovery-2133-' + uuid.uuid4().hex[:10]
+        base_image = 'xui-controller:probe-2056'
+        base_identity = 'sha256:c44b54d1a18e2a2f3e325f0e0dbf013e47c355d7adc6e8f79d5bee3ed60fab7b'
+        port = self.f['second_instance_port'] + 2
+        created = False
+        mapped = False
+        original_base = self.base
+        def execute(command, label, check=True, timeout=120):
+            stdin, stdout, stderr = client.exec_command("sudo -S -p '' -- /bin/sh -c " + shlex.quote(command), timeout=timeout)
+            stdin.write(profile['password'] + '\n'); stdin.flush(); stdin.channel.shutdown_write()
+            raw, error = stdout.read(), stderr.read(); code = stdout.channel.recv_exit_status()
+            (self.out / ('docker-' + label + '.stdout')).write_bytes(raw)
+            (self.out / ('docker-' + label + '.stderr')).write_bytes(error)
+            self.record({'name': 'docker-' + label, 'exact_test_wrapper': wrapper, 'remote_command': command, 'exit': code})
+            if check and code:
+                raise RuntimeError('docker-' + label + ': exit ' + str(code) + '; original output retained')
+            return raw
+        def docker(arguments, label, **options):
+            return execute(shlex.quote(wrapper) + ' ' + shlex.join(arguments), label, **options)
+        try:
+            config = json.loads(execute('cat ' + daemon_config, 'original-daemon-config'))
+            if config['hosts'] != ['unix:///volume2/docker/test/xui-controller-2032/docker.sock'] or any(not config[key].startswith('/volume2/docker/test/') for key in ['data-root', 'exec-root']):
+                raise AssertionError('test-only daemon preservation boundary is not satisfied')
+            original_containers = docker(['ps', '-aq', '--no-trunc'], 'original-container-ids').decode().split()
+            old_images = docker(['image', 'ls', '-q', '--no-trunc'], 'original-image-ids').decode().split()
+            actual_base = docker(['image', 'inspect', '--format', '{{.Id}}', base_image], 'base-image-identity').decode().strip()
+            if actual_base != base_identity:
+                raise AssertionError('existing test runtime base identity changed')
+            execute('test -z "$(ss -H -lnt | awk \'$4 ~ /:(' + str(port) + '|' + str(port + 1) + ')$/ {print}\')"', 'ports-free')
+            owned_parent = '/volume2/docker/test/xui-controller-recovery-2133'
+            execute('mkdir -p ' + shlex.join([run + '/context', run + '/data', run + '/secrets']) +
+                    '\nchown 1000:100 ' + owned_parent + '\nchmod 700 ' + owned_parent +
+                    '\nchown -R 1000:100 ' + shlex.quote(run) + '\nchmod 700 ' + shlex.join([run, run + '/data', run + '/secrets']), 'prepare-owned-directories')
+            # The pre-existing daemon uses a private compatibility root with
+            # only its original runtime mounted in. Add one temporary bind at
+            # the new task path; the DB/key/data remain the host's new owned
+            # directory. No original mount/config/process is changed.
+            execute('nsenter -t 3830175 -m -p -- /bin/sh -c ' + shlex.quote('test ! -e ' + owned_parent), 'new-daemon-mountpoint-free')
+            mapped = True
+            # Clone the one owned directory before entering the private
+            # mount namespace, then attach that detached mount. A pathname
+            # bind would resolve against the compatibility root, not the host.
+            # open_tree/move_mount are available on this host's observed 6.18.
+            mapping = '''import os,ctypes,json
+p=b'/volume2/docker/test/xui-controller-recovery-2133'
+lib=ctypes.CDLL(None,use_errno=True);lib.syscall.restype=ctypes.c_long
+source=os.stat(p)
+tree=lib.syscall(428,-100,ctypes.c_char_p(p),1|os.O_CLOEXEC)
+if tree<0:raise OSError(ctypes.get_errno(),'open_tree')
+root=os.open('/proc/3830175/root',os.O_RDONLY|os.O_DIRECTORY)
+namespace=os.open('/proc/3830175/ns/mnt',os.O_RDONLY)
+if lib.setns(namespace,0x00020000):raise OSError(ctypes.get_errno(),'setns')
+os.fchdir(root);os.chroot('.');os.chdir('/')
+os.mkdir(p,0o700)
+if lib.syscall(429,tree,ctypes.c_char_p(b''),-100,ctypes.c_char_p(p),4)<0:raise OSError(ctypes.get_errno(),'move_mount')
+actual=os.stat(p);os.close(tree)
+print(json.dumps({'source':[source.st_dev,source.st_ino],'target':[actual.st_dev,actual.st_ino]}))
+'''
+            observed = json.loads(execute('python3 -c ' + shlex.quote(mapping), 'map-only-owned-task-directory'))
+            if observed['source'] != observed['target']:
+                raise AssertionError('Docker private path does not identify the actual owned host directory')
+            with client.open_sftp() as sftp:
+                def put(local, relative, mode=0o600):
+                    sftp.put(str(local), transfer_root + '/' + relative); sftp.chmod(transfer_root + '/' + relative, mode)
+                put(self.binary, 'context/xpanel-controller', 0o755)
+                put(self.key, 'secrets/controller-key.b64')
+                put(self.out / 'linux-target/certificate.pem', 'secrets/certificate.pem')
+                put(self.out / 'linux-target/private.pem', 'secrets/private.pem')
+                config = {'database': {'path': '/var/lib/xui/controller.db', 'busy_timeout': '5s'},
+                          'http': {'enabled': True, 'bind_address': '0.0.0.0', 'port': port},
+                          'https': {'enabled': True, 'bind_address': '0.0.0.0', 'port': port + 1, 'certificate_file': '/run/secrets/certificate.pem', 'private_key_file': '/run/secrets/private.pem'},
+                          'secret_codec': {'key_file': '/run/secrets/controller-key.b64'}}
+                with sftp.file(transfer_root + '/secrets/controller.json', 'w') as target:
+                    target.write(json.dumps(config, indent=2) + '\n')
+                sftp.chmod(transfer_root + '/secrets/controller.json', 0o600)
+                dockerfile = 'FROM ' + base_image + '\nCOPY xpanel-controller /usr/local/bin/xpanel-controller\n'
+                with sftp.file(transfer_root + '/context/Dockerfile', 'w') as target:
+                    target.write(dockerfile)
+            self.save('docker-new-image-source.json', {'normal_executable': str(self.binary), 'sha256': sha(self.binary), 'base_image': base_image,
+                                                      'base_image_id': actual_base, 'Dockerfile': dockerfile, 'context': run + '/context', 'SFTP_virtual_root': transfer_root,
+                                                      'scope': 'minimal normal-runtime recovery smoke, reusing the existing official client/CA base; not a new full release rebuild'})
+            docker(['build', '--pull=false', '--network=none', '-t', image, run + '/context'], 'build-own-image')
+            docker(['image', 'inspect', image], 'own-image-inspect')
+            docker(['run', '-d', '--name', name, '--network', 'host', '--security-opt', 'apparmor=unconfined',
+                    '--mount', 'type=bind,source=' + run + '/data,target=/var/lib/xui',
+                    '--mount', 'type=bind,source=' + run + '/secrets,target=/run/secrets,readonly', image, '-config', '/run/secrets/controller.json'], 'run-own-container')
+            created = True
+            self.base = 'http://' + profile['host'] + ':' + str(port)
+            def serving():
+                try:
+                    with urllib.request.urlopen(self.base + '/system', timeout=1) as response:
+                        return response.status == 200
+                except OSError:
+                    return False
+            wait_for(serving, 25, 'normal Docker executable and embedded SPA')
+            self.http('POST', '/api/v1/clients', 'docker-prepared-center', value={
+                'id': str(uuid.uuid4()), 'name': self.f['controller_name'] + ' prepared Docker target', 'email': 'docker-target@proof.test',
+                'vless_uuid': str(uuid.uuid4()), 'hy2_auth': uuid.uuid4().hex, 'xray_user_stat_identity': 'docker-target-' + uuid.uuid4().hex})
+            package = self.out / 'original-download.tar.gz'
+            preview = self.upload_package(package, 'docker-preview-original-package', preview=True)
+            if preview['target_config']['database_path'] != '/var/lib/xui/controller.db' or preview['target_config']['https_certificate_file'] != '/run/secrets/certificate.pem':
+                raise AssertionError('Docker target config/TLS were replaced by source package paths')
+            admitted = self.upload_package(package, 'docker-restore-admission', expected=202)
+            result = self.task(admitted, 'docker-restored-original-task')
+            if result['created_at'] != admitted['created_at'] or len(result) != 9:
+                raise AssertionError('Docker original Task receipt changed')
+            live = next(r for r in result['payload']['reconciliation']['nodes'] if r['node_id'] == self.node_id)
+            if live['outcome'] != 'complete':
+                raise AssertionError('Docker did not consume original key with real external SSH/Node snapshot')
+            context = ssl.create_default_context(cafile=str(self.out / 'linux-target/certificate.pem'))
+            with urllib.request.urlopen('https://' + profile['host'] + ':' + str(port + 1) + '/system', context=context, timeout=5) as response:
+                raw = response.read(); (self.out / 'docker-explicit-CA-system.html').write_bytes(raw)
+                self.save('docker-explicit-CA-HTTPS.json', {'status': response.status, 'html_sha256': hashlib.sha256(raw).hexdigest(), 'trust_scope': 'explicit own test PEM with LAN IP SAN; no public CA claim'})
+            docker(['exec', name, 'sha256sum', '/usr/local/bin/xpanel-controller', '/usr/local/lib/xui/xray'], 'actual-runtime-binary-hashes')
+            self.save('docker-deployment-smoke.json', {'container_name': name, 'image': image, 'remote_directory': run,
+                                                     'exact_test_socket': 'unix:///volume2/docker/test/xui-controller-2032/docker.sock',
+                                                     'original_package_sha256': sha(package), 'normal_executable_sha256': sha(self.binary),
+                                                     'original_key_file': str(self.key), 'same_original_task': result, 'live_external_node': live,
+                                                     'TLS': 'docker-explicit-CA-HTTPS.json', 'network_scope': 'original restricted-host host network/AppArmor setting; normal executable, no public trust claim'})
+        finally:
+            self.base = original_base
+            if created:
+                docker(['logs', name], 'own-container-original-logs', check=False)
+                docker(['stop', '-t', '30', name], 'stop-own-container')
+                inspected = json.loads(docker(['inspect', name], 'stopped-own-container-inspect'))[0]
+                if inspected['State']['Running'] or inspected['State']['Pid'] != 0 or inspected['State']['ExitCode'] != 0:
+                    raise AssertionError('owned Docker Controller did not drain with exit0')
+                local = self.out / 'docker-retained-data'; local.mkdir(mode=0o700)
+                with client.open_sftp() as sftp:
+                    # Recursively retain only this task's data directory,
+                    # including retained old/failed DBs and original sidecars.
+                    def retain(remote, destination):
+                        destination.mkdir(mode=0o700, exist_ok=True)
+                        for entry in sftp.listdir_attr(remote):
+                            if stat.S_ISDIR(entry.st_mode):
+                                retain(remote + '/' + entry.filename, destination / entry.filename)
+                            elif stat.S_ISREG(entry.st_mode):
+                                sftp.get(remote + '/' + entry.filename, str(destination / entry.filename)); (destination / entry.filename).chmod(0o600)
+                    retain(transfer_root + '/data', local)
+                docker(['rm', name], 'remove-own-stopped-container')
+                current = docker(['ps', '-aq', '--no-trunc'], 'after-container-ids').decode().split()
+                images = docker(['image', 'ls', '-q', '--no-trunc'], 'after-image-ids').decode().split()
+                if not set(original_containers).issubset(current) or not set(old_images).issubset(images):
+                    raise AssertionError('an original Docker container or image was removed')
+                execute('test -S /volume2/docker/test/xui-controller-2032/docker.sock\nps -p 3830125,3830175 -o pid=,comm=', 'original-daemon-preserved')
+                self.save('docker-resource-release.json', {'owned_container_stopped_and_removed': name, 'exit': inspected['State']['ExitCode'],
+                                                         'original_container_ids_retained': original_containers, 'original_image_ids_retained': old_images,
+                                                         'existing_daemon_preserved': True, 'raw_data_retained_local': str(local), 'raw_remote_inputs_and_data_retained': run})
+            if mapped:
+                release = 'if mountpoint -q /volume2/docker/test/xui-controller-recovery-2133; then umount /volume2/docker/test/xui-controller-recovery-2133; fi; rmdir /volume2/docker/test/xui-controller-recovery-2133'
+                execute('nsenter -t 3830175 -m -p -- /bin/sh -ec ' + shlex.quote(release), 'release-only-owned-temporary-bind')
+            client.close()
 
     def cleanup_node(self):
         if self.admin is None or self.keeper is None:
             return
         if self.node_running:
             self.remote_command('set -eu\nif test -f ' + self.remote + '/agent.pid; then kill -TERM $(cat ' + self.remote + '/agent.pid); fi\n'
+                                'if test -f ' + self.remote + '/silent-peer.pid; then kill -TERM $(cat ' + self.remote + '/silent-peer.pid); fi\n'
                                 'if test -f ' + self.remote + '/sshd-launch.pid; then kill -TERM $(cat ' + self.remote + '/sshd-launch.pid); fi\n'
                                 'XUI_PUSH_SERVICE_ROOT=' + self.remote + '/service XUI_PUSH_API=127.0.0.1:' + str(self.api_port) + ' ' + self.remote + '/bin/systemctl stop xray.service\n',
                                 'stop-owned-node', namespace=True, check=False)
             self.remote_command('for i in $(seq 1 100); do p=$(cat ' + self.remote + '/agent.pid); test ! -e /proc/$p/stat && exit 0; '
                                 'test "$(awk \'{print $3}\' /proc/$p/stat)" = Z && exit 0; sleep .1; done; exit 1',
                                 'owned-agent-finished', namespace=True)
+        # OpenSSH sessions may have remote children after their transport has
+        # closed. Collect only processes in the exact newly created mount
+        # namespace; the original host Agent/Core cannot match this inode.
+        collect = '''import os,signal,time,json
+keeper=KEEPER
+namespace=os.readlink('/proc/%d/ns/mnt'%keeper)
+excluded={keeper}; current=os.getpid()
+while current>1:
+ excluded.add(current)
+ try: current=int(open('/proc/%d/stat'%current).read().rsplit(')',1)[1].split()[1])
+ except (OSError,ValueError,IndexError): break
+def live():
+ found=[]
+ for name in os.listdir('/proc'):
+  if not name.isdigit() or int(name) in excluded: continue
+  try:
+   if os.readlink('/proc/'+name+'/ns/mnt')==namespace and open('/proc/'+name+'/stat').read().rsplit(')',1)[1].split()[0]!='Z': found.append(int(name))
+  except OSError: pass
+ return found
+before=live()
+for pid in before:
+ try: os.kill(pid,signal.SIGTERM)
+ except ProcessLookupError: pass
+deadline=time.monotonic()+5
+while live() and time.monotonic()<deadline: time.sleep(.05)
+remaining=live()
+for pid in remaining:
+ try: os.kill(pid,signal.SIGKILL)
+ except ProcessLookupError: pass
+deadline=time.monotonic()+5
+while live() and time.monotonic()<deadline: time.sleep(.05)
+after=live(); print(json.dumps({'namespace':namespace,'owned_before':before,'required_kill':remaining,'owned_after':after})); assert not after
+'''.replace('KEEPER', str(self.keeper))
+        self.remote_command('python3 -c ' + shlex.quote(collect), 'owned-namespace-children-finished', namespace=True)
         # Preserve all task-created source/DB/failed/successful raw material
         # before releasing the private memory filesystem. Binaries are already
         # identified and retained locally, so they are not duplicated here.
@@ -523,6 +1043,9 @@ class Proof:
 
     def close(self):
         errors = []
+        if getattr(self, 'active_fifo', False) and self.admin and self.keeper:
+            self.remote_command('timeout 2 /bin/sh -c ' + shlex.quote('printf cleanup > ' + self.remote + '/active-task.fifo'), 'release-owned-long-task-on-cleanup', namespace=True, check=False)
+            self.active_fifo = False
         for name, process, out, err in reversed(self.processes):
             if process.poll() is None:
                 process.terminate()
@@ -554,7 +1077,10 @@ def main():
     parser.add_argument('--xnode', required=True)
     parser.add_argument('--agent', required=True)
     parser.add_argument('--core', required=True)
+    parser.add_argument('--playwright-module', required=True)
+    parser.add_argument('--chrome', default='/opt/google/chrome/chrome')
     parser.add_argument('--node-profile', default='/work/xui/.local/user-resources/node-test-vm-20261012.json')
+    parser.add_argument('--docker-profile', default='/work/xui/.local/user-resources/controller-docker-host-2032.json')
     args = parser.parse_args()
     os.umask(0o077)
     proof = Proof(args)
@@ -563,6 +1089,9 @@ def main():
         proof.prepare_node()
         proof.prepare_center()
         proof.exercise_root()
+        proof.exercise_preflight()
+        proof.exercise_linux_and_reopen_failure()
+        proof.exercise_docker()
     finally:
         proof.close()
 
