@@ -130,3 +130,81 @@ func RuntimeDependencies(config []byte, binary string, pid int) ([]string, error
 	sort.Strings(paths)
 	return paths, nil
 }
+
+func relativeCertificateNames(config []byte) ([]string, error) {
+	var root any
+	if err := json.Unmarshal(config, &root); err != nil {
+		return nil, err
+	}
+	names := map[string]bool{}
+	var walk func(any)
+	walk = func(value any) {
+		switch v := value.(type) {
+		case map[string]any:
+			for key, x := range v {
+				if key == "certificateFile" || key == "keyFile" {
+					if name, ok := x.(string); ok && name != "" && !filepath.IsAbs(name) {
+						names[name] = true
+					}
+				}
+				walk(x)
+			}
+		case []any:
+			for _, x := range v {
+				walk(x)
+			}
+		}
+	}
+	walk(root)
+	out := make([]string, 0, len(names))
+	for name := range names {
+		out = append(out, name)
+	}
+	sort.Strings(out)
+	return out, nil
+}
+
+// RuntimeCertificates applies the same pinned platform.GetCertLocation rule
+// to relative certificate/key inputs. Only the selected path flags are read;
+// the Core process environment itself is never retained or exported.
+func RuntimeCertificates(config []byte, binary string, pid int) (map[string]string, error) {
+	names, err := relativeCertificateNames(config)
+	if err != nil {
+		return nil, err
+	}
+	files := map[string]string{}
+	if len(names) == 0 {
+		return files, nil
+	}
+	if pid <= 0 {
+		return nil, errors.New("Core certificate origins unavailable")
+	}
+	raw, err := os.ReadFile(fmt.Sprintf("/proc/%d/environ", pid))
+	if err != nil {
+		return nil, err
+	}
+	values := map[string]string{}
+	for _, item := range bytes.Split(raw, []byte{0}) {
+		key, value, ok := strings.Cut(string(item), "=")
+		if ok && (key == "xray.location.cert" || key == "XRAY_LOCATION_CERT") {
+			values[key] = value
+		}
+	}
+	root := filepath.Dir(binary)
+	if value, ok := values["xray.location.cert"]; ok {
+		root = value
+	} else if value, ok := values["XRAY_LOCATION_CERT"]; ok {
+		root = value
+	}
+	if !filepath.IsAbs(root) {
+		cwd, err := os.Readlink(fmt.Sprintf("/proc/%d/cwd", pid))
+		if err != nil {
+			return nil, err
+		}
+		root = filepath.Join(cwd, root)
+	}
+	for _, name := range names {
+		files[name] = filepath.Join(root, name)
+	}
+	return files, nil
+}

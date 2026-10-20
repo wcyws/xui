@@ -211,9 +211,13 @@ func (s *NodeRecoveryService) ReadNodeRestore(ctx context.Context, nodeID, taskI
 	if task.Kind != NodeRestoreTaskKind || task.NodeID == nil || *task.NodeID != nodeID {
 		return command.StateRestoreResult{}, errors.New("Node restore Task association differs")
 	}
+	var original NodeRestoreResult
+	if err := json.Unmarshal(task.Payload, &original); err != nil {
+		return command.StateRestoreResult{}, err
+	}
 	var receipt command.StateRestoreResult
 	err = s.run(ctx, nodeID, "xnode state status --json --id "+nodeShellQuote(taskID), &receipt)
-	if err == nil && (receipt.RestoreID != taskID || receipt.NodeID != nodeID) {
+	if err == nil && (receipt.RestoreID != taskID || receipt.NodeID != nodeID || receipt.PackageSHA256 != original.Source.PackageSHA256) {
 		err = errors.New("Node restore result association differs")
 	}
 	return receipt, err

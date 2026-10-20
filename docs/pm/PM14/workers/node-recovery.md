@@ -86,7 +86,7 @@ Node `traffic.recovery` 元数据保存明确恢复的 `kind/node_id/restore_id/
 
 直接复用 `ContributionRepository.IngestClientContributions` 和 `TrafficSnapshotter`，只增加本题 carrier/换算；未另建账本或采集。`TestNodeRestoreCoordinatesUseOriginalLedgerAndOlderController` 用真实生产迁移 SQLite、Worker 自选 W=(181,293)、P=(109,307)、新增(17,29)，核先补(0,14)、新量精确入账、重复/旧段0、缺后来中心记录的较旧视图原纯 F11 及原history；focused检查通过。它是接点行为证据，尚不证明真实 Core/SSH/退出重建。
 
-Node SQLite `backup.go/restore.go` 正在按同版本 XUI Controller 原函数直接移植，Node 不导入 Controller；原 `ValidateSQLiteDB/ImportDB` 的 3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e` GPLv3 来源注释保留。最终 CLI/DTO、真实证明、限制与执行权交回在完成时原位补齐。PM独立结果及产品/生命周期终态不在本节代报。
+Node SQLite `backup.go/restore.go` 已按同版本 XUI Controller 原函数直接移植，Node 不导入 Controller；原 `ValidateSQLiteDB/ImportDB` 的 3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e` GPLv3 来源注释保留。HTTP、私有staging、tar/gzip、digest直接适配原Controller恢复入口；证书作业、限制重建、Task、SSH池及账本直接调用XUI已有provider。`runtime_dependencies.go` 采用固定Xray `5ca6f4b7d4dc20a881d4330e498892697627ec0c` 的asset/relative certificate解析与文件查找规则，保MPL2来源：只保实际依赖，不下载更新。PM独立结果及产品/生命周期终态不在本节代报。
 
 ### 已验证同机闭环与实际接口（未到联合 checkpoint）
 
@@ -98,6 +98,6 @@ Worker原结果在 assigned `.local/node-recovery/run-05/`：`same-node-result.j
 
 此结果尚未完成 P<W 后新量精确B入账、较旧中心视图、完整UI与最终材料，不代报能力交付。run04真实RunStream调用未给sink导致Controller退出，原请求原件保留且不重放；现已按原接口给非nil sink，run05通过。run05替代机仅到可信二进制准备，未提交替代恢复Task；慢上传中止后两机本题静态原件分别保在 `source-owned-static-final.tar.gz`/`replacement-owned-static-final.tar.gz`，`cleanup-final.json`记两个namespace已关闭，宿主正常服务未动。任务远端单写仍属Worker。
 
-本步 `go build ./cmd/xpanel-controller ./cmd/xnode ./cmd/xnode-agent`、cert/IPC测试及原账本focused测试通过；events当前没有单测。Agent包普通测试通过，但三个既有生产集成入口因未提供其指定环境变量失败，本题不借此重跑旧矩阵。Node core既有内部测试依赖环保持原样，未修旧migration。
+本步 `go build ./cmd/xpanel-controller ./cmd/xnode ./cmd/xnode-agent`、events/cert/IPC测试及原账本focused测试通过；events核真实进程环境选中的精确asset与relative certificate来源。Agent包普通测试通过，但三个既有生产集成入口因未提供其指定环境变量失败，本题不借此重跑旧矩阵。Node core既有内部测试依赖环保持原样，未修旧migration。
 
-正在形成的参数化入口为 `tools/verification/node-recovery.py --input INPUT --oracle ORACLE --out NEW_DIR --binary CONTROLLER --xnode CLI --agent AGENT --core OFFICIAL_CORE --cert-fixture LOCAL_F05_HELPER --node-profile AUTH_PROFILE --replacement-authorization AUTH_POINTER`，当前helper源码/实际二进制只在Worker `.local/node-recovery/`；最终会内置最小构建入口并补浏览器/示例，不能将当前草稿当成已齐交材料。PM可读本题Worker源码和上述实际输入/原结果，不需远端执行权。
+正在形成的参数化入口为 `tools/verification/node-recovery.py --input INPUT --oracle ORACLE --out NEW_DIR --binary CONTROLLER --xnode CLI --agent AGENT --core OFFICIAL_CORE --node-profile AUTH_PROFILE --replacement-authorization AUTH_POINTER`。最小F05/helper源码已内置工具并只在调用者NEW_DIR构建；不再需外置`--cert-fixture`。工具只读外部input/oracle，每轮保实际脚本原件`proof-source.py`及全部原stdout/stderr。完整包WAN预检使用一次180秒HTTP观察，不重发；可信二进制准备仅压缩传输、解压后核原字节摘要，实际产品恢复包不删成员。原Upload在授权copy点用固定pkg/sftp有界并发，真实Bytes是reader读取量，copy或Close失败均不能因读满而成功；最小Upload行为检查通过，提交`6f490e19`。最终仍需补浏览器/示例并完整亲跑，当前草稿未冒齐交材料。PM可本地读本题Worker源码和实际输入/原结果，不需远端执行权。

@@ -23,7 +23,7 @@ import (
 type stateCall struct {
 	ctx     context.Context
 	prepare bool
-	capture func(context.Context, deploy.CurrentBundleConfig, time.Time, time.Time, []string) (*events.RuntimePackage, error)
+	capture func(context.Context, deploy.CurrentBundleConfig, time.Time, time.Time, []string, map[string]string) (*events.RuntimePackage, error)
 	result  chan stateCallResult
 }
 type stateCallResult struct {
@@ -36,7 +36,7 @@ type runtimeStateService struct {
 	certificates *cert.Service
 }
 
-func (o *trafficRuntime) captureState(ctx context.Context, prepare bool, capture func(context.Context, deploy.CurrentBundleConfig, time.Time, time.Time, []string) (*events.RuntimePackage, error)) (*events.RuntimePackage, error) {
+func (o *trafficRuntime) captureState(ctx context.Context, prepare bool, capture func(context.Context, deploy.CurrentBundleConfig, time.Time, time.Time, []string, map[string]string) (*events.RuntimePackage, error)) (*events.RuntimePackage, error) {
 	call := stateCall{ctx: ctx, prepare: prepare, capture: capture, result: make(chan stateCallResult, 1)}
 	select {
 	case o.stateCalls <- call:
@@ -69,6 +69,10 @@ func (o *trafficRuntime) receiveState(ctx context.Context, call stateCall, windo
 	if err != nil {
 		return nil, err
 	}
+	certificateFiles, err := events.RuntimeCertificates(source.CompleteConfig, source.Core.Binary, running.PID)
+	if err != nil {
+		return nil, err
+	}
 	cut := time.Now().UTC()
 	status, err := o.runtime.StopActive(ctx)
 	if err != nil || status.PID != 0 {
@@ -76,7 +80,7 @@ func (o *trafficRuntime) receiveState(ctx context.Context, call stateCall, windo
 	}
 	stopped := time.Now().UTC()
 	*window = nil
-	pack, captureErr := call.capture(ctx, source, cut, stopped, dependencies)
+	pack, captureErr := call.capture(ctx, source, cut, stopped, dependencies, certificateFiles)
 	if call.prepare && captureErr == nil {
 		o.stateFrozen = true
 		return pack, nil
@@ -112,7 +116,7 @@ func (s *runtimeStateService) capture(ctx context.Context, prepare bool) (*event
 	if err != nil {
 		return nil, err
 	}
-	pack, err := s.owner.captureState(ctx, prepare, func(ctx context.Context, source deploy.CurrentBundleConfig, cut, stopped time.Time, dependencies []string) (*events.RuntimePackage, error) {
+	pack, err := s.owner.captureState(ctx, prepare, func(ctx context.Context, source deploy.CurrentBundleConfig, cut, stopped time.Time, dependencies []string, certificateFiles map[string]string) (*events.RuntimePackage, error) {
 		agentBinary, err := os.Executable()
 		if err != nil {
 			return nil, err
@@ -129,7 +133,7 @@ func (s *runtimeStateService) capture(ctx context.Context, prepare bool) (*event
 		if err != nil {
 			return nil, err
 		}
-		layout := events.RuntimeLayout{StateDBPath: s.owner.cfg.StateDBPath, AgentConfigPath: AgentConfigPath, APIAddress: s.owner.cfg.Core.APIAddress, Core: source.Core, AgentBinary: agentBinary, CLIBinary: cli, ServiceFiles: files, Dependencies: dependencies}
+		layout := events.RuntimeLayout{StateDBPath: s.owner.cfg.StateDBPath, AgentConfigPath: AgentConfigPath, APIAddress: s.owner.cfg.Core.APIAddress, Core: source.Core, AgentBinary: agentBinary, CLIBinary: cli, ServiceFiles: files, Dependencies: dependencies, CertificateFiles: certificateFiles}
 		p, err := events.CaptureRuntimeState(ctx, s.owner.db, layout, source, paths, cut, stopped)
 		if err != nil {
 			return nil, err

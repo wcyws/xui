@@ -161,6 +161,18 @@ func ValidateTarget(ctx context.Context, p *RuntimePackage, statePath, agentConf
 	if !reflect.DeepEqual(dependencies, m.Layout.Dependencies) {
 		return errors.New("prepared target Core dependency origins differ")
 	}
+	certificateFiles, err := RuntimeCertificates(source.CompleteConfig, m.Layout.Core.Binary, status.PID)
+	if err != nil {
+		return err
+	}
+	if len(certificateFiles) != len(m.Layout.CertificateFiles) {
+		return errors.New("prepared target certificate origins differ")
+	}
+	for name, path := range certificateFiles {
+		if m.Layout.CertificateFiles[name] != path {
+			return errors.New("prepared target certificate origins differ")
+		}
+	}
 	var config any
 	if err := json.Unmarshal(source.CompleteConfig, &config); err != nil {
 		return err
@@ -181,8 +193,12 @@ func rewritePackagePaths(value any, p *RuntimePackage) {
 	switch v := value.(type) {
 	case map[string]any:
 		for key, x := range v {
-			if s, ok := x.(string); ok && p.PathFor(s) != "" {
-				v[key] = p.PathFor(s)
+			if s, ok := x.(string); ok && (p.PathFor(s) != "" || p.PathFor(p.Manifest.Layout.CertificateFiles[s]) != "") {
+				path := p.PathFor(s)
+				if path == "" {
+					path = p.PathFor(p.Manifest.Layout.CertificateFiles[s])
+				}
+				v[key] = path
 			} else {
 				rewritePackagePaths(x, p)
 			}
@@ -273,6 +289,20 @@ func ValidateContents(ctx context.Context, p *RuntimePackage) error {
 	allowed := map[string]string{p.Manifest.Layout.StateDBPath: "database", p.Manifest.Layout.AgentConfigPath: "agent-config", source.Core.ConfigPath: "config", source.Core.Binary: "dependency", p.Manifest.Layout.AgentBinary: "dependency", p.Manifest.Layout.CLIBinary: "dependency", filepath.Join(p.Manifest.Layout.StateDBPath+".bundles", hex.EncodeToString([]byte(source.RevisionID))+".json"): "source"}
 	for _, path := range append(append([]string{}, p.Manifest.Layout.ServiceFiles...), p.Manifest.Layout.Dependencies...) {
 		allowed[path] = "dependency"
+	}
+	relative, err := relativeCertificateNames(source.CompleteConfig)
+	if err != nil {
+		return err
+	}
+	if len(relative) != len(p.Manifest.Layout.CertificateFiles) {
+		return errors.New("Node package certificate origins incomplete")
+	}
+	for _, name := range relative {
+		path := p.Manifest.Layout.CertificateFiles[name]
+		if !filepath.IsAbs(path) {
+			return errors.New("Node package relative certificate origin unavailable")
+		}
+		allowed[path] = "config-file"
 	}
 	var config any
 	if err := json.Unmarshal(source.CompleteConfig, &config); err != nil {

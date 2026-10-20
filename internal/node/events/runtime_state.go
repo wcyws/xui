@@ -38,14 +38,15 @@ import (
 const NodePackageFormat = "xui-node-v1"
 
 type RuntimeLayout struct {
-	StateDBPath     string              `json:"state_db_path"`
-	AgentConfigPath string              `json:"agent_config_path"`
-	APIAddress      string              `json:"api_address"`
-	Core            xray.ConfiguredCore `json:"core"`
-	AgentBinary     string              `json:"agent_binary"`
-	CLIBinary       string              `json:"cli_binary"`
-	ServiceFiles    []string            `json:"service_files"`
-	Dependencies    []string            `json:"dependencies"`
+	StateDBPath      string              `json:"state_db_path"`
+	AgentConfigPath  string              `json:"agent_config_path"`
+	APIAddress       string              `json:"api_address"`
+	Core             xray.ConfiguredCore `json:"core"`
+	AgentBinary      string              `json:"agent_binary"`
+	CLIBinary        string              `json:"cli_binary"`
+	ServiceFiles     []string            `json:"service_files"`
+	Dependencies     []string            `json:"dependencies"`
+	CertificateFiles map[string]string   `json:"certificate_files,omitempty"`
 }
 type PackageEntry struct {
 	Name    string `json:"name"`
@@ -117,6 +118,9 @@ func CaptureRuntimeState(ctx context.Context, db *sql.DB, layout RuntimeLayout, 
 	paths := map[string]string{layout.AgentConfigPath: "agent-config", layout.Core.ConfigPath: "config", layout.Core.Binary: "dependency", layout.AgentBinary: "dependency", layout.CLIBinary: "dependency", filepath.Join(layout.StateDBPath+".bundles", hex.EncodeToString([]byte(source.RevisionID))+".json"): "source"}
 	for _, path := range append(append([]string{}, layout.ServiceFiles...), layout.Dependencies...) {
 		paths[path] = "dependency"
+	}
+	for _, path := range layout.CertificateFiles {
+		paths[path] = "config-file"
 	}
 	for _, path := range certPaths {
 		if err := filepath.WalkDir(path, func(path string, d os.DirEntry, err error) error {
