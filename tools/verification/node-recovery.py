@@ -362,6 +362,9 @@ if Path(sys.argv[0]).name=='systemctl' and 'xnode-agent.service' in a:
         observed=details['observed'];trusted=details['trusted']
         self.http('POST','/api/v1/nodes/'+self.node_id+'/ssh-host-key/confirm','normal-confirm-target-key',value={'expected_version':trusted['version'],'endpoint':observed['endpoint'],'algorithm':observed['algorithm'],'fingerprint':observed['fingerprint']})
         self.http('POST','/api/v1/nodes/'+self.node_id+'/test-ssh','target-SSH-ready')
+        self.restore_replacement()
+
+    def restore_replacement(self):
         authority=self.central_authority()
         # Restore's original stageNode performs the complete target preflight
         # before it creates a Task. The separate preview endpoint has already
