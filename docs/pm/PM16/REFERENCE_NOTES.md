@@ -8,7 +8,7 @@ fixed wgcf `de6bba7147dc965a1b8e4de113a709750697ccea` 的 config、generate、pr
 
 pinned Xray `5ca6f4b7d4dc20a881d4330e498892697627ec0c` 的完整WG parser及client tun/resolve、bind reserved/endpoint实际consumer确定两独立scalar：true走gVisor userspace，ForceIPv4v6先选存在v4而非握手失败重试，原完整Compiler JSON自身输出；Interface/Workers原义保持。官方linux64包SHA256/版本实核，复用官方二进制不fork Core。Cloudflare [consumer Linux trace](https://developers.cloudflare.com/warp-client/get-started/linux/)仅为warp=on观察口径，不证明非公开注册协议。
 
-PM初始亲证同一固定3x-ui单一注册POST200/同账户GET200、公钥设备配置关联与三reserved字节；其后自己的原账户经原完整Compiler未改JSON，在本机/source的WARP新连接超时，而同原五文件bundle获准landing对照为direct off/WARP on、gVisor成立。原件独立核验ACK及精确释放完成，不据环境差异归因；此为首接缝证明，正常Web Push/applied/UDP/A-B及不同输入最终亲验仍未完成。`69ae2082`正常Page已接原formsEditKey/Add，定向Page模拟HTTP/类型/正常生产嵌入构建通过，不能充真实浏览器/完整产品证明。旧#1911/#1946/#2105证明不扩大；精确原件、真实采用文件与产品证据只在本题原Issue/assigned受限材料，不复制全部Reference仓库或老验收。
+PM初始亲证同一固定3x-ui单一注册POST200/同账户GET200、公钥设备配置关联与三reserved字节；其后自己的原账户经原完整Compiler未改JSON，在本机/source的WARP新连接超时，而同原五文件bundle获准landing对照为direct off/WARP on、gVisor成立。原件独立核验ACK及精确释放完成，不据环境差异归因；此为首接缝证明，正常Web Push/applied/UDP/A-B及不同输入最终亲验仍未完成。正常Page已接原formsEditKey/Add，其定向模拟HTTP/类型/正常嵌入构建通过；Worker另有两来源真实production浏览器原Add/控件/Save/同库新PID-profile/full14预封比对与全库差量实证，PM已核原件。该本地段不充PM本人不同输入或完整Push/用户UDP/A-B运行证明。旧#1911/#1946/#2105证明不扩大；精确原件、真实采用文件与产品证据只在本题原Issue/assigned受限材料，不复制全部Reference仓库或老验收。
 
 ## 普通两 P0 入站显式本地单删 #2124
 

@@ -118,9 +118,13 @@ Worker只在自己assigned修改原一个材料文件、作无网络本地检查
 
 本地普通检查继续，实际完整运行在PM审材料/准确manifest/fresh前提满足时直接执行。每场景各一次，先Worker输入再PM本人不同账户/input；两者实际remote executor均PM，不能冒Worker SSH亲跑或用前场景代独立PM证明。1200秒/单请求25秒是阶段边界，不是丢弃原件的权限；失败/超时立即停精确own activity并保失败/唯一证据，不自动注册/换endpoint/改JSON/盲重试。结束先停精确own children、取回全部必要DB/配置/原件/SSH-runtime日志，PM独立全读及hash/可读ACK后再释放精确keeper/private mounts/new empty anchors/child cgroup，核正常PID-active-config/443/DNS/parent controls/端口；每次checkpoint交实际安全结果/active与剩余次数/原件索引，两次完成交回后grant耗尽。需要改parent controls或实际身份/容量/材料不满足只停对应动作、沿原链保准确事实与解除条件，独立工作继续；不得借Core-on或grant冒完整交付。
 
-### 页面接线阶段事实（不作完整验收）
+### 正常 consumer 接线与证明边界（仍非完整验收）
 
-原Worker `dcb2ab99`已由PM完整审新diff/相关parent与Wizard单元/公开断言并集成为`69ae2082`。向导挂原XrayPage，Add只经原editGroup/formsEditKey；稳定onPending不反馈own disabled，原两REALITY guard、Cancel/Node-API ABA/no-op/reload/restore/text及Save失败、旧对象顺序/presence/四组保值的定向Page检查通过。PM本树类型检查及`CGO_ENABLED=0 bash web/build-production.sh`正常生产嵌入构建exit0；Page检查使用模拟HTTP，不是实际production浏览器，完整Save/重开/full14/Push/UDP/A-B/recovery和PM不同输入最终亲验仍待材料/实际执行。受限review和原日志只取PM `.local/normal-warp/pm-parent-integration-review-safe.json`。r4两场景尚未开始、剩余2/active0，Worker无远端权。
+向导已挂原XrayPage，Add只经原editGroup/formsEditKey；稳定onPending不反馈own disabled，原两REALITY guard、取消/ABA/no-op与Save失败/lossless保值有定向公开组件检查，类型及正常production嵌入构建通过。该组件检查的HTTP为模拟，不能与下面实际浏览器证据混称。
+
+原Worker另已实际运行生产embedded SPA/Controller/migrations/SQLite的自有Import与一次Generate/同次原件下载、原WG/Basic显式ID路由/Save、同DB-key新Controller PID和新profile实控件回读；未Save旧产物及saved产物均与首次Compile前封存的完整14字段预期相等。PM已审全部新材料、输入/断言并独立读原SQLite/JSON/封存hash/时序：两来源9/10份快照全schema/26表/行/BLOB纯阶段保全，Save仅目标document/version/time三列且version+1。Import保持非零B/history及原credential BLOB；Generate还包含明确历史A/B/BLOB fixture和一次真实invalid-token503保输入/四组/全库。这些历史值不是实测运行增量；材料review不是PM不同输入本人执行。原件与安全review只取Worker DELIVERY和PM `.local/normal-warp/worker-local-browser-review-safe.json`。
+
+新增材料集成`d689d917`，首个REMOTE五段AST保持。r4两场完整Node场景尚未开始、剩余2/active0，Worker无远端权；原Worker继续完整workflow/adapter/准确aux材料。原Web Push/真实applied/用户TCP-UDP/A-B增量与施限恢复、错误peer纠正及PM本人不同账户/input完整独立亲验仍待实际完成，不能由本地consumer段或首个Core-on替代。
 
 ## 随交材料、PM 独立输入与最小验收
 
