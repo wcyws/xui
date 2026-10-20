@@ -82,6 +82,7 @@
 |---|---|---|
 | DD/Reinstall | `bin456789/reinstall` | 网络、磁盘、引导和重连 |
 | 重装后 Xray 布局 | `XTLS/Xray-install` | 目录和 systemd |
+| Controller SQLite 备份恢复 | `MHSanaei/3x-ui` | 本题固定源码的上传暂存、校验、保原库与失败重开、附件与文件上传 UI；XUI 原在线备份直接调用，必要不足按 REFERENCES 功能映射取其它来源 |
 
 实现细节按 [USER_REQUIREMENTS 的“参考项目与提问顺序”](../../user/USER_REQUIREMENTS.md#参考项目与提问顺序)执行：先实际阅读适用参考源码、模板与调用流程，再结合 XUI 择优；记录 commit、文件及采用/不采用原因。需要本地副本时放到 `reference_projects/<owner>__<repository>/`，不把本地未缓存当作没有参考。
 
@@ -110,9 +111,11 @@
 
 ## 当前状态
 
-本轮补齐单配置、账本与限制恢复责任，不宣称备份/重装主链已实现或运行验收。
+当前能力目标是 [#2133 正常 Controller 完整备份恢复](workers/controller-recovery.md)，领域 tracking [#1081](https://github.com/wcyws/xui/issues/1081)，由唯一 integrating `PM14-2133` 负责。正常 System 导出完整状态包、同原 key/目标配置明确导入、root 排空旧 holder/换库/重建、原 Task 回读和首轮纯补账后资格同步共同构成一个结果；仍待实现与独立亲验，不把旧 SQLite Artifact 计作完整交付。DD、Node backup/restore 和 Relay 保留原 owner/后继范围。
 
-本轮仅文档修订，没有启动正式PM/Worker或核验远端GitHub生命周期；活动任务、分支、PR与实现进度仍按唯一启动链fresh查询。
+用户 R1-A 已决：备份中的中心策略与周期恢复为新权威，先补账后下发；备份后中心编辑和手动清零记录无法保留，Node 现配置/累计不回滚。理解后直接复用适用源码、最小适配并保来源许可是本题实现优先级；3x-ui 仅为本题直接起点，不能作为全项目主要参考。完整行为、精确路径、资源保全和最小证明以唯一任务为准。
+
+唯一未收口 Worker 由 PM 从冻结提交分配 `/work/xui/.worktrees/worker-pm14-controller-recovery-2133` 干净 detached 树，使用 `WORKER-PM14-2133`；启动元数据与 materialization 回执入口为 PM assigned `.local/controller-recovery/pm-worker-create-result.json`、`pm-worker-startup.json` 及 Worker 自己的 `worker-ready.json`。正式创建前不冒报 Active；缺项持续补齐并在 #2133/消息箱保存当前事实。Worker 独占任务产品/材料路径，PM 独占 current/catalog；同一产品分支/PR，PM 亲验、合并及子链/资源收口完成才交完整能力。
 
 ## 接口与任务证据
 
