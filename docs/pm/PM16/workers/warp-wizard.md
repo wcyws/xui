@@ -2,7 +2,7 @@
 
 ## 版本、目标与职责
 
-合同 v1.6（2026-10-21；原目标/r4授权不变，补完整运行fixture的userspace前置），原 [Issue #2147](https://github.com/wcyws/xui/issues/2147)，领域 [#5](https://github.com/wcyws/xui/issues/5)，全局 [#1403](https://github.com/wcyws/xui/issues/1403)。唯一 integrating `PM16-2147` 直属稳定 `SUPERVISOR`；唯一正式 `WORKER-PM16-2147` 直属该 PM，没有辅助 agent。PM 保持 `gpt-6.1-sol/max`；Worker 初始 `gpt-6.1-sol/xhigh`、never/full：账户到原完整 Compiler 的跨域接线与受限内存内的真实 Node 隔离需要共同判断，采用允许的一档升档。配置在创建前确定，不打断在途会话换档。
+合同 v1.7（2026-10-21；原目标不变，冻结r4交回后的本地材料修正；r4次数已耗尽，新增运行未授权），原 [Issue #2147](https://github.com/wcyws/xui/issues/2147)，领域 [#5](https://github.com/wcyws/xui/issues/5)，全局 [#1403](https://github.com/wcyws/xui/issues/1403)。唯一 integrating `PM16-2147` 直属稳定 `SUPERVISOR`；唯一正式 `WORKER-PM16-2147` 直属该 PM，没有辅助 agent。PM 保持 `gpt-6.1-sol/max`；Worker 初始 `gpt-6.1-sol/xhigh`、never/full：账户到原完整 Compiler 的跨域接线与受限内存内的真实 Node 隔离需要共同判断，采用允许的一档升档。配置在创建前确定，不打断在途会话换档。
 
 一个完整结果：正常 Xray 工作区 Generate / 已有账户 Import → 同次来源的 typed WG → 明确 Add 到新 local outbound → 原 WG/Basic 控件 → 原 Save → 同 DB/key、新 Controller PID/browser profile 实际控件回读 → 原完整 Compiler → 原入站 Basic 显式选 outbound ID → 原网页显式 Push / 真实 applied → 该原用户入口经 WARP 出网。Worker 随交可运行材料；PM 独立不同输入本人亲验、同一产品 PR 合并和唯一 Worker 验收/资源交清均属于原目标。没有批准债；注册器、表单、JSON、applied 各自不能替代真实出口。
 
@@ -131,6 +131,19 @@ PM本人另以派前不同账户/input、新DB-key/profile执行正常生产两�
 完整三材料集成`bbad670a`，parent根缺失limit按实际string/null比较修正`565fe407`。PM按r4以Worker输入真实执行第一完整Node场景，全部远端executor仍PM：fresh636039168>=603979776及原normal/端口/adapter/private-bind/cgroup/三binary/准确14辅助文件17966bytes均核；原Web Compile/明确Push同Task `de303a5666fd97fa471242b935bcf870` succeeded/applied、同receipt/Core PID-start-binary-config及active全JSON==预封Compiler成立，direct off。WARP客户端阶段RSS205803520>原201326592，trace0字节，无curl_exit/UDP/A-B事实；0.5秒monitor的budget-failed:false未覆盖快速stage峰值，不能冒预算始终满足。原失败RPC stderr还被后续collect的last-ssh文件覆盖，不能冒其原件已保存，阶段RSS安全原件仍真实。
 
 57归档原件80064214bytes/SHA `d91403f8ef7ae1287cf527d325abd16afcbeb853b4892a1da7aec4a8916966cf`已PM独立完整读/hash，原3binary/base/immutable aux与本地来源账户/key保留，网络前后两份全库快照保全；独立normal/held keeper/限额核验和明确ACK后，原入口已精确释放本次keeper/private mount/new empty anchors/cgroup，端口空闲，normal Agent/Core/443 PID-start-exe-active-config、DNS及parent存在性/内容保持。原件只取PM `.local/normal-warp/worker-pine-full-caller-01/`；r4第一次数已消费，剩余1次只PM独立场景、active0，不重放失败。原Worker12–13继续普通材料RSS开销/唯一失败RPC保全/本地端口探测最小修正，未取得额外远端/预算范围；PM独立完整WARP用户TCP-UDP/A-B/施限恢复、错误peer纠正及最终验收/merge/生命周期仍未完成。
+
+
+### r4交回后的本地技术冻结与待决资源（v1.7）
+
+原12–14修正已集成`dfac94a6`：每RPC唯一exit/stdout/stderr/index，3处本地探测只加SO_REUSEADDR并保持真实listener拒绝；full common延后归档imports、同次逐PID RSS峰在raise前保存。PM对最终实际函数/真实socket/峰值门亲核通过，复用本人两原来源的8份新纯全库快照与原full14预期不变，零新增账户/GET请求；5旧REMOTE常量、三pinned binary、原业务polling/用户流程及192MiB RSS/448MiB总内存限额保持。
+
+PM随后真实执行第二个原r4 PM独立不同输入场景：同Task `b760010b1709ecd227b9a9417a3e588f`原WebPush succeeded/applied、同Core lifetime和active全JSON==原完整14成立；首个direct阶段RSS205553664>201326592即停，trace为空，WARP/UDP/A-B尚未到达。同次10PID完整峰保留，其中已核keeper Python占16302080 bytes；不能用异时数据或本地import差值推完整上限。自动collect遇已退出`/proc/43751/stat`，PM只读核实名下cgroup仅已知keeper、未有归档后，从原out显式collect成功，无来源/Push/网络重放及原件覆盖。56原件80064158bytes/SHA `2041b1d50d8eae58bec781612affbfe5f2bd0f232d17827f9d13b91d71b3fa9b`、14份received RPC完整记录及两实际全库快照独立读/hash，RSS与collect失败原stderr完整保存；PM明确ACK后精确释放，正常Agent/Core/443 PID-start-exe-active-config、DNS、parent存在性/内容保持。准确原件只取PM `.local/normal-warp/pm-maple-full-caller-02/`。r4两个准确root次数均已消费、remaining0/active0，不能继续或重开它们。
+
+唯一Worker下一步仅在原三个材料做本地最小修正：完整复用已选`controller-recovery.py:Proof.prepare_node`所用`exec sleep infinity`持有namespace单元，替代full场景空闲Python keeper；保5旧REMOTE常量，完整PID/start/真实executable/namespace/cgroup/tmpfs与keeper记录关联不降低。仅使用现有`/usr/bin/sleep`（landing只读已核GNU9.1、43888bytes、SHA `4add4bb89d8ca0e3b1bd861130ddd7ae0fd9617a8055de0a38c8d2ca1ac95723`），不安装/上传依赖。bootstrap确认同PID/start/namespace已经exec到准确sleep及正确cgroup后，再形成准确keeper记录/receipt；必要写入只取该精确子进程的private-root视图，核真实tmpfs，不能写host同名路径或猜PID。后续guard/bridge/adapter/收集/ACK-release仍只认真实完整身份；初始化未知/不合即保留事实，不fallback。使用原完整调用/guard单元做最小适配，不引入可选keeper平台、业务参数或新正常服务。
+
+full收集只在读取已枚举PID身份/开启pidfd时处理真实已消失的FileNotFoundError/ProcessLookupError；仍存活但PID/start/executable/namespace/cgroup不符须fail-stop保keeper，不能扩大忽略范围或猜杀。用本地真实exec/PID生命周期、已消失PID及未知存活关联的行为验证；不执行SSH/VM/远端Push/新账户，不能冒本地减载证明完整RSS已fit。原Agent、30秒生产polling、Core/client、普通WG保值、全14、UDP/A-B/施限重建/peer恢复及全部限额保持。
+
+后续资源仅是拟向原Supervisor请求的新两场范围：Worker输入`worker-pine-full-2147-02`先，PM不同原账户/input `pm-maple-full-2147-02`后；对应同名新child cgroup，沿原两组端口/本地Controller，全部远端仍仅PM。拟维持tmpfs256MiB、RSS192MiB、memory.max448MiB/swap0/pids96、normal128MiB、fresh576MiB、1200秒/请求25秒、aux64KiB/runtime8MiB/archive96MiB及原精确三binary base；来源/原whole14/失败原件均复用，不注册/GET/改endpoint或最终JSON，不重用旧root/树/挂载。**这些新root/count当前未授权**；完整proposal及原Supervisor明确grant后，才可在Worker本地材料、PM完整review、准确新aux/manifest/fresh门槛满足时执行，无另一技术审批。原两来源完整UI证明与完整用户出口/独立最终验收/merge/Worker生命周期目标保持。
 
 ## 随交材料、PM 独立输入与最小验收
 
