@@ -1,4 +1,4 @@
-/** System page: select a persisted node and read its available kernels. */
+/** Controller recovery plus management of an explicitly selected persisted Node. */
 
 import { useEffect, useRef, useState } from 'react';
 import { useAvailableKernels, useKernelDefault, useSystemNodes } from '../hooks/useApiData';
@@ -58,7 +58,7 @@ export function SystemPageView({
     <div className="page">
       <PageHeader
         title="System"
-        subtitle="Debian installed kernels, GRUB defaults, package indexes, system upgrade, Node reboot, commands, network tuning and selected component cleanup"
+        subtitle="Controller backup and recovery; Debian kernels, GRUB defaults, package indexes, system upgrade, Node reboot, commands, network tuning and selected component cleanup"
         actions={
           selectedNode && !nodes.loading && !nodes.error ? (
             <button className="link-button" type="button" onClick={onRefresh}>

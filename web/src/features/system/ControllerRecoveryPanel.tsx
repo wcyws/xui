@@ -98,7 +98,7 @@ export function ControllerRecoveryPanel() {
     <input ref={fileInput} id="controller-recovery-file" type="file" accept=".tar.gz,application/gzip" disabled={state.operation === 'restore' || state.operation === 'read'} onChange={event => {
       cancel();
       const file = event.target.files?.[0] ?? null;
-      setState(s => ({ ...s, source: client, file }));
+      setState(s => ({ ...s, source: client, file, task: null }));
     }} />
     {state.file ? <p>已选择：{state.file.name} · {state.file.size} bytes</p> : null}
     <button type="button" disabled={busy || !state.file} onClick={preview}>{state.operation === 'preview' ? '正在预检…' : '预检备份包'}</button>

@@ -73,6 +73,8 @@ try {
   await act(async () => { button('回读原恢复任务').props.onClick(); });
   assert.match(JSON.stringify(renderer.toJSON()), /partial/);
   assert.match(JSON.stringify(renderer.toJSON()), /restore-original/);
+  await select();
+  assert.doesNotMatch(JSON.stringify(renderer.toJSON()), /restore-original/, 'another file must not inherit a previous recovery receipt');
   await act(async () => { renderer.update(view(unavailableApiClient)); });
   assert.doesNotMatch(JSON.stringify(renderer.toJSON()), /restore-original|original-build/);
   await act(async () => { renderer.unmount(); });
