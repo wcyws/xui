@@ -353,7 +353,7 @@ repositories:
     document: docs/pm/PM16/workers/warp-wizard.md
     commit: 5ca6f4b7d4dc20a881d4330e498892697627ec0c
     full_files_read: [infra/conf/wireguard.go]
-    partial_units_read: ["proxy/wireguard/client.go:86-139,344-411", "proxy/wireguard/bind.go:94-146"]
+    partial_units_read: ["proxy/wireguard/client.go:48-170,344-411", "proxy/wireguard/bind.go:94-146", "proxy/wireguard/tun_linux.go:51-235,272-286", "main/run.go:74-109,216-230"]
     adopted: original parser/runtime semantics and official v26.7.28 binary; independent noKernelTun userspace and domainStrategy typed mapping; old Interface and Workers unchanged
     code_copied: false
     runtime_boundary: official asset digest and binary version verified; PM own complete unchanged Compiler artifact gave direct off and WARP on with gVisor in one granted landing comparison, originals independently ACKed and exact resources released; source timeout preserved, full normal Web Push and UDP-accounting acceptance still pending

@@ -2,7 +2,7 @@
 
 ## 版本、目标与职责
 
-合同 v1.5（2026-10-21；原目标不变，集成原decision2093/revision4两个串行完整Node场景授权），原 [Issue #2147](https://github.com/wcyws/xui/issues/2147)，领域 [#5](https://github.com/wcyws/xui/issues/5)，全局 [#1403](https://github.com/wcyws/xui/issues/1403)。唯一 integrating `PM16-2147` 直属稳定 `SUPERVISOR`；唯一正式 `WORKER-PM16-2147` 直属该 PM，没有辅助 agent。PM 保持 `gpt-6.1-sol/max`；Worker 初始 `gpt-6.1-sol/xhigh`、never/full：账户到原完整 Compiler 的跨域接线与受限内存内的真实 Node 隔离需要共同判断，采用允许的一档升档。配置在创建前确定，不打断在途会话换档。
+合同 v1.6（2026-10-21；原目标/r4授权不变，补完整运行fixture的userspace前置），原 [Issue #2147](https://github.com/wcyws/xui/issues/2147)，领域 [#5](https://github.com/wcyws/xui/issues/5)，全局 [#1403](https://github.com/wcyws/xui/issues/1403)。唯一 integrating `PM16-2147` 直属稳定 `SUPERVISOR`；唯一正式 `WORKER-PM16-2147` 直属该 PM，没有辅助 agent。PM 保持 `gpt-6.1-sol/max`；Worker 初始 `gpt-6.1-sol/xhigh`、never/full：账户到原完整 Compiler 的跨域接线与受限内存内的真实 Node 隔离需要共同判断，采用允许的一档升档。配置在创建前确定，不打断在途会话换档。
 
 一个完整结果：正常 Xray 工作区 Generate / 已有账户 Import → 同次来源的 typed WG → 明确 Add 到新 local outbound → 原 WG/Basic 控件 → 原 Save → 同 DB/key、新 Controller PID/browser profile 实际控件回读 → 原完整 Compiler → 原入站 Basic 显式选 outbound ID → 原网页显式 Push / 真实 applied → 该原用户入口经 WARP 出网。Worker 随交可运行材料；PM 独立不同输入本人亲验、同一产品 PR 合并和唯一 Worker 验收/资源交清均属于原目标。没有批准债；注册器、表单、JSON、applied 各自不能替代真实出口。
 
@@ -113,6 +113,8 @@ Worker只在自己assigned修改原一个材料文件、作无网络本地检查
 必要适配只围绕本题安全身份：每个service命令先核keeper PID-start-exe/namespace、child cgroup/private mount、adapter真实path/hash及Core binary/config、已记录task PID-start-exe-ns；缺失/不符即fail-stop，不落宿主systemctl/busctl、猜PID或清正常服务。只在私有namespace绑定本题新`/etc/xui`、`/var/lib/xui`、`/etc/systemd/system`和`/usr/bin/systemctl`、`/usr/bin/busctl`，并在Agent/SSH启动前核实际bind身份与tool解析；host挂载保持。仅移植原adapter的真实start/stop/restart/daemon-reload/show/is-active与busctl消费，补上述身份核验，不另造service平台。ForceCommand所用PATH只选本题xnode/adapter和必要系统工具；新Node SSH credential/hostkey仅本题生成，normal admin key仅正常SSH客户端读取，绝不上传。
 
 授权限额：新tmpfs256MiB、全部task memory.max448MiB/swap0/pids96、RSS192MiB、正常reserve128MiB、fresh MemAvailable至少576MiB；增加process余量容纳真实Agent/sshd，parent controls不改。三个已构建真实binary压缩40,141,389、展开86,587,792 bytes，SHA取manifest。静态辅助输入最多64KiB，runtime config/DB/log总量8MiB、独立归档96MiB，两类分列；总worst-case235,781,085+64KiB小于256MiB。启动前封准确auxiliary输入size/hash和完整manifest，运行读回限制、同cgroup全部child、逐个PID与监听关联，顺序单client；每run最多1200秒，每单次网络最多25秒，不自动重试。容量/隔离/正常reserve不成立即停受影响动作并保原件，不改正常服务腾空间。
+
+完整运行fixture必须全部userspace：固定Xray `proxy/wireguard/client.go:48–131`的NewClient在构造时即分支创建tun，`tun_linux.go:51–235`的kernel分支会写全局sysctl、创建接口/地址和route/rule；`main/run.go:74–109,216–230`的config-test也先core.New再检查test flag。两个r4完整场景的ordinary WG保全fixture因此在正常typed初始fixture/原控件Save阶段显式设置`no_kernel_tun:true`；Generate/Import仍自然使用同次provider返回true，不事后改Compiler/server JSON。每份server产物在任何Core config-test/start之前，核全部wireguard settings.noKernelTun严格true，客户端保持正常VLESS。旧local-browser absent/false/zero保真与renderer省略证据保持，不改产品默认、用户真实旧配置或复跑已注册场景；这是新隔离fixture的必要安全输入，未扩大原r4授权、路径或预算，不以host缺CAP_NET_ADMIN赌安全。
 
 原VLESS用户路径的UDP最小consumer使用同一正常Core客户端SOCKS5 UDP ASSOCIATE，发一次明确DNS A查询到1.1.1.1:53，核实际transaction/RCODE/answer，沿同一入口/Client身份与WARP路由；使用Python现标准库，不加依赖。direct/WARP trace、必要计量增量、当前B禁用/Node A受限重建拒绝和恢复、错误peer原控件Save/Push失败及纠正恢复按原最小步骤执行；失败保原始结果，不循环换端点。所建DB/身份/非零历史仅本题隔离fixture，运行A/B增量必须来自真实正常计量链，旧counter-source保持。
 
