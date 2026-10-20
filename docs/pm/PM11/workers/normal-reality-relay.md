@@ -64,6 +64,8 @@ Supervisor 一次性 grant 为 `/work/xui/.local/supervisor-relay-20261020/pm-al
 
 PM 单写 `grant.documentation` 全部 current/catalog、精确 primary/direct rows/列及真实直接边；Worker 不写 README/current/catalog，也暂不写本 task，先在自己 `.local/normal-reality-relay/` 交可引用材料与文档差量，PM整理。若需 Worker 填任务证据，必须 PM 明确交出单写时段。生产代码先小步 commit；PM在唯一产品分支集成这些 commits 与当前文档，Worker继续其 detached 提交，不拉入未验产品或另造PR。
 
+原 grant revision3 已由 Supervisor补齐正常 Validate 的直接依赖：`internal/controller/drafts/validate.go` 只转发同一 typed supplied-tx service reader，保原三参 caller/短事务/只读；完整适用技术正文取 [F05 冻结合同与当前实现](../../PM17/workers/c10-f05-validate-draft.md#冻结合同)，不恢复其旧派遣/路径。C10-F05 五字段及 C00-F03 四字段 override、API 来源叙述/真实 reader 直边只取原 grant。此为同题遗漏补齐，Worker产品/PM文档单写不变，HTTP/业务行为和证明范围不扩张。
+
 原件/日志只入本题 `.local/normal-reality-relay/`，不进 Git。Worker 随交 committed 参数化材料仅 `tools/relay-proof/{README.md,proof.py}`，不建设长期实验框架。原已适用 proof/process/provider 脚本可直接调用/最小移植，保出处，不修改旧矩阵。
 
 ## 运行资源及保全
