@@ -336,7 +336,9 @@ class Proof(original.Proof):
         for name in ['systemctl','busctl']:
             path=shlex.quote(self.remote+'/bin/'+name)
             guard+='test -x '+path+'\nprintf \'%s  %s\\n\' '+h['bridge_sha256']+' '+path+' | sha256sum -c - >/dev/null\n'
-        guard+=python_command(storage_check(self.remote,self.runtime_budget+self.package_budget,self.process_memory))+'\n'
+        # Reserve package workspace at package admission, not again for every
+        # SSH status/cleanup while that same workspace is already allocated.
+        guard+=python_command(storage_check(self.remote,self.runtime_budget,self.process_memory))+'\n'
         return 'set -eu\n'+guard+'export PYTHONDONTWRITEBYTECODE=1\nexport TMPDIR='+shlex.quote(self.remote+'/tmp')+'\nexport PATH='+shlex.quote(self.remote+'/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin')+'\nexport XUI_PUSH_SERVICE_ROOT='+shlex.quote(self.remote+'/service')+'\nexport XUI_PUSH_API=127.0.0.1:'+str(self.f[self.role]['api_port'])+'\n'
     def remote_command(self,command,name,namespace=False,check=True):
         if namespace:
@@ -576,8 +578,10 @@ required=3*size
 assert required<=%d, 'declared package budget does not cover current complete input'
 fs=os.statvfs(root)
 assert fs.f_bavail*fs.f_frsize>=required+%d, 'actual tmpfs lacks complete package workspace'
+memory=int(next(line.split()[1] for line in Path('/proc/meminfo').read_text().splitlines() if line.startswith('MemAvailable:')))*1024
+assert memory>=required+%d, 'physical memory lacks complete package workspace plus runtime/process reserve'
 print(json.dumps({'current_files_bytes':size,'required_package_workspace':required,'available':fs.f_bavail*fs.f_frsize}))
-"""%(self.remote,self.package_budget,self.runtime_budget)
+"""%(self.remote,self.package_budget,self.runtime_budget,self.runtime_budget+self.process_memory)
         self.command_node(role,python_command(code),name+'-capacity')
         local=os.statvfs(self.out)
         assert local.f_bavail*local.f_frsize>=self.package_budget*3,'local full-package retention capacity insufficient'

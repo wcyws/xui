@@ -49,7 +49,7 @@ keeper 由原 `unshare` 方法启动，其 PID/starttime/namespace 和原始命�
 输入显式给出 tmpfs 总容量、runtime/包暂存预算和进程物理内存预算。
 总容量取 `max(2×三个 binary 总量, binary 总量+Agent bootstrap 副本+runtime预算+package预算)`，另留1MiB。压缩传输逐件解压、核hash后删除，故不与后续包峰值叠加。挂载前检查
 实际 MemAvailable，挂载后与每次上传/服务命令再次核实际 tmpfs 可用字节和
-物理内存。不能以 tmpfs 上限或宿主 root free 代替可用容量。预算不足即失败，
+物理内存。包的实际三倍工作集在每次 backup/preview/restore admission 前单独核 tmpfs 和物理内存；普通 SSH status/cleanup 只保留 runtime/process 预算，不能把已占用的包暂存再次当作待分配容量。不能以 tmpfs 上限或宿主 root free 代替可用容量。预算不足即失败，
 不改 reserved、不清 cache/log/旧原件。
 
 清理不调用 systemctl/busctl，也不按 PID 文件直接发信号。它复用原材料的
