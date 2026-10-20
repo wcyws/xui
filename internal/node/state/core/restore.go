@@ -5,7 +5,6 @@ import (
 	"database/sql"
 	"errors"
 	"fmt"
-	"io"
 	"net/url"
 	"os"
 	"path/filepath"
@@ -107,34 +106,6 @@ func RestoreNodeDB(livePath, candidatePath, retainedDir string) error {
 		return fmt.Errorf("install Node database: %w", err)
 	}
 	return nil
-}
-
-// RecoverNodeDB retains the failed installed files, then restores the
-// consistent online pre-switch snapshot. No previous copy is overwritten.
-// The root makes one explicit attempt to reopen this original database.
-func RecoverNodeDB(livePath, snapshotPath, retainedDir string) error {
-	for _, suffix := range []string{"", "-wal", "-shm"} {
-		path := livePath + suffix
-		if _, err := os.Lstat(path); errors.Is(err, os.ErrNotExist) {
-			continue
-		} else if err != nil {
-			return err
-		}
-		if err := os.Rename(path, filepath.Join(retainedDir, "failed.db"+suffix)); err != nil {
-			return err
-		}
-	}
-	source, err := os.Open(snapshotPath)
-	if err != nil {
-		return err
-	}
-	defer source.Close()
-	dst, err := os.OpenFile(livePath, os.O_CREATE|os.O_EXCL|os.O_WRONLY, 0600)
-	if err != nil {
-		return err
-	}
-	_, copyErr := io.Copy(dst, source)
-	return errors.Join(copyErr, dst.Close())
 }
 
 // SupportedNodeSchema uses the original production migration composition on a
