@@ -114,13 +114,13 @@
 
 PM 本人初始 `gpt-6.1-sol/max`、root 自有 HOME/CODEX_HOME、never/full；首 turn 原生身份、配置、assigned cwd/分支/基线与持久列表证据在 assigned `.local/node-recovery/pm-ready.json`。唯一正式 Worker 使用 `gpt-6.1-sol/max`：跨真实进程交回、证书作业和恢复贡献关联需共同判断，初始选择允许的 max 以减少返修；其独立 create 回执与资源写权只取原任务/消息箱，不用辅助 agent 冒正式 Role。
 
-## 当前状态
+## 已交 Controller 能力与证据
 
 [#2133 正常 Controller 完整备份恢复](workers/controller-recovery.md#pm-独立验收与交付)已接通并经PM派前不同literal/新DB-key/oracle独立亲验：正常System原包下载/预检/确认、root真实排空/换库/重建、同原Task、整轮纯补账后周期/F12，错key/坏包拒绝和真实listener失败保原件，以及Linux/Docker新实例原key/目标配置TLS均有原件。离线partial/unknown、安装与执行分开，旧Task不重放；源码/许可/最小材料/四旧Go失败的基线复现边界取唯一任务。
 
 R1-A已决并落PRODUCT/确认页：备份中心身份/Binding/启停/额度/周期成为新权威，接受后续中心编辑/manual reset丢失及可能重允，Node现配置/累计/source/A/ACME保持。XUI provider直接调用；适用3x-ui片段实际移植并保GPL来源/必要差异，3x-ui仅本题起点。DD、Node backup/restore及Relay仍原owner后继。
 
-领域tracking[#1081](https://github.com/wcyws/xui/issues/1081)，唯一Worker[#2134](https://github.com/wcyws/xui/issues/2134)、唯一产品[PR#2135](https://github.com/wcyws/xui/pull/2135)，integrating PM14负责产品/文档及Worker收口。产品与远端写权已交回PM，本题活动已排空、旧资源及证据树保全；精确Session和最终Git/验收/归档回执只在原Issue/正式消息箱，不将其复制为current阶段流水。
+Controller结果的Worker[#2134](https://github.com/wcyws/xui/issues/2134)、产品[PR#2135](https://github.com/wcyws/xui/pull/2135)及原件保全、实际验收归档和资源交回事实只取原[#2133](https://github.com/wcyws/xui/issues/2133)终包/正式消息箱，不构成本轮Node执行权。领域tracking仍为[#1081](https://github.com/wcyws/xui/issues/1081)；当前Node目标与唯一Worker/产品PR沿上方[#2139任务](workers/node-recovery.md)及其原Issue，远端由PM分时交付该Worker，明确排空交回后才转PM亲验。
 
 ## 接口与任务证据
 
