@@ -297,7 +297,9 @@ if Path(sys.argv[0]).name=='systemctl' and 'xnode-agent.service' in a:
 
     def poll(self,name):
         task=self.http('POST','/api/v1/nodes/'+self.node_id+'/probe',name+'-accepted',expected=202)
-        return self.task(task,name+'-result')
+        result=self.task(task,name+'-result')
+        if result['status']!='succeeded':raise AssertionError(name+': original probe Task did not succeed; result retained')
+        return result
 
     def package_post(self,path,name,preview=False,expected=200):
         boundary='node-recovery-'+uuid.uuid4().hex
@@ -308,7 +310,7 @@ if Path(sys.argv[0]).name=='systemctl' and 'xnode-agent.service' in a:
 
     def download(self,name):
         request=urllib.request.Request(self.base+'/api/v1/nodes/'+self.node_id+'/backup',data=b'',method='POST')
-        with urllib.request.urlopen(request,timeout=240) as response:raw=response.read();headers=dict(response.headers)
+        with urllib.request.urlopen(request,timeout=3600) as response:raw=response.read();headers=dict(response.headers)
         path=self.out/(name+'.tar.gz');path.write_bytes(raw);path.chmod(0o600)
         self.save(name+'.json',{'path':str(path),'bytes':len(raw),'sha256':sha(path),'headers':headers})
         return path
