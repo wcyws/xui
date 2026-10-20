@@ -88,6 +88,7 @@ func TestApplyEnforcementPlanAfterLastRelayRemoval(t *testing.T) {
 		`{"inbounds":[{"tag":"xui-api","protocol":"dokodemo-door"},{"tag":"extra","protocol":"socks"}]}`,
 		strings.ReplaceAll(string(config), "10085", "10086"),
 		strings.ReplaceAll(string(config), "127.0.0.1", "0.0.0.0"),
+		`{"api":{"tag":"changed"},"inbounds":[{"tag":"xui-api","protocol":"dokodemo-door","listen":"127.0.0.1","port":10085,"settings":{"address":"127.0.0.1","network":"tcp"}}]}`,
 	} {
 		request = valid
 		request.EffectiveConfig = []byte(candidate)
