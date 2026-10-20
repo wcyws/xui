@@ -11,8 +11,10 @@ remote-seam is a separate PM-executed entrypoint for the frozen resource
 manifest. It retains its private tmpfs until verified preservation and an
 explicit owner ACK; it never invokes a service bridge or service control.
 
-workflow adds the granted full Node caller: local prepare, PM material review,
-one run, preserved collection, then an independent owner ACK and release.
+workflow adds the granted full Node caller: local prepare, optional guard-only
+refresh-auxiliary without account actions, PM review, one run, preserved
+collection, then an independent owner ACK and release. Every SSH call retains
+unique exit/stdout/stderr originals before any failure collection.
 seam --browser and --runtime-fixture-from remain local-only preparations.
 """
 import argparse
@@ -940,6 +942,30 @@ FULL_SCENARIOS = {
 }
 
 
+# Full workflow keeps the proved common unit; archive imports belong only to
+# setup/collection, not every keeper/monitor/bridge/guard resident interpreter.
+# The five original Core-seam REMOTE_* constants remain unchanged.
+FULL_COMMON = REMOTE_COMMON.replace(',socket,tarfile','')
+FULL_COMMON = FULL_COMMON.replace(REMOTE_COMMON.split('def task_rss():',1)[1].split('def owns_listener',1)[0], r'''
+ global full_rss_peak
+ started=time.monotonic_ns();rows=[]
+ for pid in set(cg.joinpath('cgroup.procs').read_text().split()):
+  try:
+   me=identity(int(pid))
+   for line in Path('/proc',pid,'status').read_text().splitlines():
+    if line.startswith('VmRSS:'):
+     rows.append({**me,'rss_bytes':int(line.split()[1])*1024});break
+  except FileNotFoundError:pass
+ total=sum(row['rss_bytes'] for row in rows)
+ if total>globals().get('full_rss_peak',-1):
+  full_rss_peak=total;sampler=identity(os.getpid())
+  dump('rss-peak-'+str(sampler['pid'])+'-'+sampler['start']+'.json',{'sampler':sampler,'sample_started_ns':started,
+       'sample_finished_ns':time.monotonic_ns(),'total_rss_bytes':total,'rss_limit_bytes':spec['process_rss_budget_bytes'],
+       'over_budget':total>spec['process_rss_budget_bytes'],'processes':rows})
+ return total
+''')
+
+
 FULL_SERVICE_GUARD = r'''
 def in_cgroup(pid):
  return Path('/proc',str(pid),'cgroup').read_text().strip()=='0::/'+cg.name
@@ -1024,6 +1050,10 @@ def full_service_adapter():
     return script.encode()
 
 
+def full_guard_source():
+    return "import os,json\nfrom pathlib import Path\nroot=Path(os.environ['XUI_PUSH_SERVICE_ROOT']).parent\nbinding=json.loads((root/'runtime-binding.json').read_text())\nspec=binding['spec'];keeper=binding['keeper'];normal={};ports=[]\n"+FULL_COMMON+FULL_SERVICE_GUARD
+
+
 def full_auxiliary(run, local, cfg, spec):
     """Scoped prepare_node transplant: files only, no SSH or service action."""
     directory = run/'auxiliary';directory.mkdir(mode=0o700)
@@ -1038,7 +1068,7 @@ def full_auxiliary(run, local, cfg, spec):
                'outbounds': [{'tag': 'prepared-direct', 'protocol': 'freedom'}],
                'routing': {'rules': [{'type': 'field', 'inboundTag': ['api-in'], 'outboundTag': 'api'}]}}
     argv = ['/usr/bin/env','-u','xray.location.confdir','-u','XRAY_LOCATION_CONFDIR','--',root+'/bin/xray','run','-config',root+'/var/active.json']
-    guard = "import os,json\nfrom pathlib import Path\nroot=Path(os.environ['XUI_PUSH_SERVICE_ROOT']).parent\nbinding=json.loads((root/'runtime-binding.json').read_text())\nspec=binding['spec'];keeper=binding['keeper'];normal={};ports=[]\n"+REMOTE_COMMON+FULL_SERVICE_GUARD
+    guard = full_guard_source()
     # Complete ForceCommand shell execution/recording unit from prepare_node.
     # The recovery-only snapshot-hold feature is unused. Task guards are run
     # before each command, including the actual SFTP subsystem.
@@ -1083,7 +1113,7 @@ def full_userspace_artifact(response):
 
 
 FULL_SETUP = r'''
-import base64,runpy
+import base64,runpy,tarfile
 check_private(keeper)
 assert os.getpid() in {int(v) for v in cg.joinpath('cgroup.procs').read_text().split()}
 capacity=os.statvfs(root);assert capacity.f_blocks*capacity.f_frsize==spec['tmpfs_limit_bytes'],'actual tmpfs limit differs'
@@ -1222,6 +1252,7 @@ while not (root/'collecting').exists():
 '''
 
 FULL_COLLECT = r'''
+import tarfile
 check_private(keeper)
 if (root/'collection-receipt.json').exists():
  receipt=json.loads((root/'collection-receipt.json').read_text())
@@ -1483,6 +1514,34 @@ def local_runtime_fixture(args, source, run, cfg):
     return run
 
 
+def full_refresh_auxiliary(run,state,spec):
+    """Update only the generated guard of an unstarted, owner-sealed prepare."""
+    assert state['stage']=='prepared_not_started' and state['keeper'] is None, 'never refresh an attempted/consumed run'
+    raw=full_guard_source().encode();compile(raw,'service-guard.py','exec')
+    files=spec['auxiliary']['files'];name='service-guard.py'
+    wanted={'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest()}
+    if files[name]==wanted:
+        print(json.dumps({'auxiliary_changed':False,'account_requests':0,'remote_execution':False}),flush=True);return
+    manifest=read_private(run/'auxiliary-manifest.json');transfer=read_private(run/'auxiliary-transfer.json')
+    assert manifest['files']==files and set(transfer)==set(files)
+    for key in files:assert base64.b64decode(transfer[key],validate=True)==(run/'auxiliary'/key).read_bytes()
+    backup=run/('auxiliary-refresh-'+uuid.uuid4().hex);backup.mkdir(mode=0o700)
+    for key in ['auxiliary/service-guard.py','auxiliary-manifest.json','auxiliary-transfer.json','prepared-spec.json','workflow-state.json']:
+        target=backup/key;target.parent.mkdir(mode=0o700,parents=True,exist_ok=True);write(target,(run/key).read_bytes())
+    old=files[name];files[name]=wanted;manifest['files']=files
+    manifest['total_bytes']=sum(row['bytes'] for row in files.values());assert manifest['total_bytes']<=65536
+    transfer[name]=base64.b64encode(raw).decode()
+    assert len((json.dumps(transfer,indent=2)+'\n').encode())<=65536
+    write(run/'auxiliary'/name,raw);write(run/'auxiliary-manifest.json',manifest);write(run/'auxiliary-transfer.json',transfer)
+    write(run/'prepared-spec.json',spec)
+    state['auxiliary_manifest_sha256']=hashlib.sha256((run/'auxiliary-manifest.json').read_bytes()).hexdigest()
+    write(run/'workflow-state.json',state)
+    result={'changed_auxiliary':{name:{'before':old,'after':wanted}},'auxiliary_manifest_sha256':state['auxiliary_manifest_sha256'],
+            'preserved_previous_material':str(backup),'account_requests':0,'browser_or_Controller_started':False,'remote_execution':False,
+            'source_input_oracle_unchanged':True,'PM_review_new_source_and_auxiliary_hash_required':True}
+    write(backup/'refresh-safe.json',result);print(json.dumps(result),flush=True)
+
+
 def workflow(args):
     """One scoped caller; prepare locally, PM reviews then runs once, ACK release."""
     assert args.executor == 'PM16-2147', 'full workflow remote executor is PM16-2147 only'
@@ -1554,6 +1613,8 @@ def workflow(args):
     for name,wanted in spec['auxiliary']['files'].items():
         file=run/'auxiliary'/name
         assert file.stat().st_size==wanted['bytes'] and hashlib.sha256(file.read_bytes()).hexdigest()==wanted['sha256']
+    if args.stage=='refresh-auxiliary':
+        full_refresh_auxiliary(run,state,spec);return
     assert manifest['review']['source_reviewed'] and manifest['review']['adapter_identity_reviewed'] and manifest['review']['auxiliary_manifest_sha256']==state['auxiliary_manifest_sha256'], 'PM material review missing'
     profile = read_private(args.profile)
     assert set(profile) <= {'host','username','key_file','ssh_port'} and profile['host']==manifest['host'] and profile.get('ssh_port',22)==22
@@ -1608,7 +1669,7 @@ def workflow(args):
             raise RuntimeError('full runtime stage failed; keep originals/keeper, no automatic retry; use this out --stage collect')
         return b'' if destination else output.read_bytes()
     def private(code, inputs=(), destination=None):
-        keeper=state['keeper'];check='keeper='+repr(keeper)+'\n'+REMOTE_COMMON
+        keeper=state['keeper'];check='keeper='+repr(keeper)+'\n'+FULL_COMMON
         environment="os.environ.update(PATH=str(root/'bin')+':/usr/sbin:/usr/bin:/sbin:/bin',XUI_PUSH_SERVICE_ROOT=str(root/'service'),XUI_PUSH_API='127.0.0.1:'+str(spec['ports']['api']),TMPDIR=str(root),GOMEMLIMIT='64MiB',GOGC='50')\n"
         entry="me=identity(os.getpid())\nassert all(me[k]==bridge[k] for k in ['pid','start','executable']) and me['namespace']==keeper['namespace'] and bridge['namespace']!=me['namespace'],'namespace bridge/PID association differs'\ncg.joinpath('cgroup.procs').write_text(str(os.getpid()))\ncheck_private(keeper)\nif not (root/'collection-receipt.json').exists():\n with (root/'namespace-bridge-ledger.jsonl').open('a') as target:target.write(json.dumps({'before':bridge,'after':me})+'\\n')\n"
         inner=prefix+check+entry+environment+code
@@ -1624,9 +1685,9 @@ def workflow(args):
             # Preserve the verified bootstrap unit, adding only the full-run
             # timer receipt so upload/setup also count toward1200 seconds.
             boot_code=REMOTE_BOOT.replace('print(json.dumps(receipt),flush=True)',"receipt['full_started_monotonic']=full_started_monotonic\nprint(json.dumps(receipt),flush=True)")
-            boot=json.loads(execute('common='+repr(REMOTE_COMMON)+'\n'+REMOTE_COMMON+'\nfull_started_monotonic=time.monotonic()\n'+boot_code))
+            boot=json.loads(execute('common='+repr(FULL_COMMON)+'\n'+FULL_COMMON+'\nfull_started_monotonic=time.monotonic()\n'+boot_code))
             state.update(keeper=boot['keeper'],full_started_monotonic=boot['full_started_monotonic'],stage='keeper_held');write(run/'workflow-state.json',state)
-            setup='common='+repr(REMOTE_COMMON)+'\nfull_started_monotonic='+repr(state['full_started_monotonic'])+'\nmonitor_code='+repr(FULL_MONITOR)+'\n'+FULL_SETUP
+            setup='common='+repr(FULL_COMMON)+'\nfull_started_monotonic='+repr(state['full_started_monotonic'])+'\nmonitor_code='+repr(FULL_MONITOR)+'\n'+FULL_SETUP
             ready=json.loads(private(setup,[archive,run/'auxiliary-transfer.json']))
             write(run/'ready-safe.json',ready);state['stage']='node_running';write(run/'workflow-state.json',state)
             full_normal_consumer(args,run,cfg,spec,state,private)
@@ -1864,7 +1925,7 @@ def main():
     full = commands.add_parser('workflow', help='full original production caller; PM-only execution, explicit prepare/run/collect/ACK release')
     for name in ('input','oracle','controller','core','xnode','agent','module','chrome','account','runtime-manifest','profile','executor','out'):
         full.add_argument('--'+name, required=True)
-    full.add_argument('--stage', choices=['prepare','run','collect','release'], required=True)
+    full.add_argument('--stage', choices=['prepare','refresh-auxiliary','run','collect','release'], required=True)
     full.add_argument('--preservation-ack', help='independent PM full archive/hash ACK, required for release')
     args = parser.parse_args()
     if args.command == 'remote-seam':
