@@ -56,7 +56,7 @@ def drain_namespace(identity):
     # process exit/PID reuse between inspection and signalling from changing
     # the target. No service executable or PID-file target is invoked.
     return namespace_check(identity) + """
-import signal,time,json
+import signal,time,json,select
 keeper=identity['pid']
 def live():
  result=[]
@@ -107,6 +107,8 @@ try:
  assert Path('/proc',str(keeper),'stat').read_text().rsplit(')',1)[1].split()[19]==identity['start']
  assert os.readlink('/proc/%d/ns/mnt'%keeper)==identity['namespace']
  signal.pidfd_send_signal(fd,signal.SIGTERM)
+ poll=select.poll();poll.register(fd,select.POLLIN)
+ assert poll.poll(5000), 'keeper did not exit'
 finally:os.close(fd)
 """
 
@@ -224,6 +226,9 @@ class Proof(original.Proof):
         ports=sorted(set(spec[k] for k in ['ssh_port','api_port','inbound_port','marker_port']))
         occupied=self.remote_command("ss -H -lnt | awk "+shlex.quote('$4 ~ /:('+'|'.join(map(str,ports))+')$/ {print}'),role+'-free-ports')
         if occupied.strip():raise RuntimeError('assigned port occupied; no changes made')
+        if role=='source':
+            occupied=self.remote_command("ss -H -lnt | awk "+shlex.quote('$4 ~ /:'+str(self.f['landing']['marker_port'])+'$/ {print}'),role+'-no-direct-marker')
+            if occupied.strip():raise RuntimeError('landing marker port is occupied on source')
         reservation=json.loads((self.out/'resource-reservation.json').read_text());reservation['normal_baselines'][role]=role+'-normal-before.stdout';self.save('resource-reservation.json',reservation)
         keeper='touch '+shlex.quote(self.remote+'/namespace.ready')+'\nexec sleep infinity'
         self.remote_command('set -eu\ntest ! -e '+shlex.quote(self.remote)+'\ninstall -d -m 0700 '+shlex.quote(self.remote)+'\nnohup unshare --mount --propagation private /bin/sh -ec '+shlex.quote(keeper)+' >'+self.remote+'/namespace.log 2>&1 </dev/null & echo $! >'+self.remote+'/namespace.pid\n'+

@@ -24,9 +24,25 @@ PID/starttime/mount inode，并与宿主不同；canonical `/etc/xui`、
 配置、DB、日志和失败原件保存在本次磁盘目录。根盘无可用空间时准备立即失败，
 不会清理任何旧原件或更改保留策略。
 
+当前实现的写入去向如下，不能只按二进制容量判断可运行：
+
+| 写入 | 实际位置 |
+|---|---|
+| Core/Agent/CLI、压缩传输及 bootstrap Agent 副本 | 私有 `bin` tmpfs，包括 `bin/init` |
+| Agent DB/WAL、active config、Apply 收件临时文件 | 本次磁盘目录 `var`；Apply 临时文件与状态 DB 同目录 |
+| canonical Push inbox | `/var/lib/xui/inbox`，绑定本次磁盘目录 `node-state/inbox` |
+| config、units、bridge 状态、SSH key/日志、marker 原件 | 本次磁盘目录的对应子目录 |
+| Node 通用临时文件 | 环境 `TMPDIR` 指向本次磁盘目录 `tmp` |
+| Node 完整包 capture/preview/安装临时文件 | 原 provider 使用 DB 或目标文件的同目录，仍是本次磁盘目录 |
+| Controller Bundle 临时文件、浏览器、编译辅助材料 | 本地 `--out`；原进程 helper 显式设置该进程 `TMPDIR` |
+
+PM 已报告正常源机恢复，但 ordinary available 仍为 0；上述磁盘前置目前会
+拒绝该主机。正常服务恢复不代表本材料存储前置已满足。未获原链明确存储安排前，
+不改用 root 保留块、不清旧文件、不把完整实验数据转入另一个未授权位置。
+
 清理不调用 systemctl/busctl，也不按 PID 文件直接发信号。它复用原材料的
 私有 namespace 排空方法，先让实际 Agent 退出，再排空同 namespace 其余进程，
-以 pidfd 固定信号目标；只有 keeper 身份仍匹配才终止 keeper。
+以 pidfd 固定信号目标；只有 keeper 身份仍匹配才终止 keeper，并等待其实际退出。
 正常服务状态、配置摘要、任务端口及剩余进程分别核对；失败不输出成功交清。
 这是一套实际进程的隔离 service bridge，不能称为宿主 systemd 验收。
 
