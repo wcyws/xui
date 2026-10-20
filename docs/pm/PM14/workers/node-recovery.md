@@ -141,3 +141,28 @@ go build 三程序、events/证书/IPC/原账本 focused/最小 Upload 检查、
 仅两机 /var/tmp/xui-node-recovery/worker-pm14-2139、SSH22249/31541–31549、私有 namespace；实际路径/端口/原件保全/单一执行人在每次远端前的 resource-reservation.json 及 assigned resources.json。最终 continued/final-drain.json 和两 host-final-drain.json 读回：本题进程/监听均0，local product进程0，正常 Agent/Core PID/状态和 canonical AgentConfig SHA 与原 baseline 相同；Controller DB 无 queued/running Task，三 restore Task 为 source success、target success、故障 failed。
 
 静态原件保留在 run13/source-owned-static.tar.gz、run13/replacement-owned-static.tar.gz、continued/replacement-owned-static.tar.gz；完整目标状态保在原0700 storage-466e656daa，旧 own storage/失败原件保持。normal实例、用户443/DNS/私钥/ACME/counter-source及旧原件保持，Docker无操作，包/私钥原文不入 Git。产品与远端单写交回 PM14-2139，正式交回时间和边界以 assigned execution-release.json 及角色 execution-returned/delivered 报告为准；PM 后续按派前封存输入独立亲验。
+
+
+## PM 独立验收与交付
+
+PM本人先完整读最终三工具、实际输入/断言、产品接线和Worker原件，按合同与工程约定分别审查。固定产品比较基线为630ae089；PM三程序由13e272cd、显式GIT_DIR/GIT_WORK_TREE构建，后续至本PR最终文档的Go/Web产品文件零差量。实际执行工具为最终4b14c2fe内容，在PM集成c353e415启动时同时封存self/browser/原Controller helper/实际adapter；不是复述Worker PASS。原Worker9b8f78f2及1975交付仍保独立来源与run08 wholemodule限制。
+
+本人派前原seal输入/oracle零修订：Otter/Junco、A83886080/B125829120、227秒与准备UTC+911秒、请求9967/响应45751字节，新外置key/DB/browser，实际业务输入不冒Core字节。字段adapter只改形状、不改literal或oracle。PM原件均在assigned `.local/node-recovery/pm-run-01/`，launcher/原封存和源码/构建绑定取其父目录 `pm-run-01-launch.json`、`pm-independent-seal.json`、`pm-material-read-13e272cd.json`、`pm-final-scope-and-build-binding.json`；无Worker DB/身份/key复用。
+
+正常embedded SPA实测完整下载、同File预检/Cancel零restore、确认一次202、原Task及只读state回读；原包20个文件条目、1个业务成员，固定acme.sh离线创建的3项account/domain私有输入在包与两处恢复后摘要/长度/0600相同，PEM/key经原F05的自有fixture来源与真实cert.Service等待/取消/排空边界明确，无CA/DNS或宿主systemd新声明。
+
+| 真实步骤 | PM独立结果与原件 |
+|---|---|
+| 同机原Task | 58b3bbd645b88360187d820254fb5975 succeeded/complete；Agent788595→792427，原始四scope/A/manual-fixed事实保全，首次Core文件即B0无业务成员且新连接拒绝。`browser-*-result.json`、`same-node-result.json`、`current-*-restore.stdout`、`first-business-start-denied.json` |
+| 已准备替代目标 | 正常API改原Node host、首次409/显式confirm/200，无额外Controller重开或import重放。Task29c369c835596bb57be54bd714ffaac0 succeeded/complete；Agent680→2281，Core2304:162748061。`replacement-accepted.json`、`replacement-result.json` |
+| 灾损包点与权威 | 直接从原包SQLite、原preparation/start与恢复持久读侧核真实四scope总量/周期、80MiB/sum_in_out与包点进度；当前中央Node/Client/Binding/B/中央A及原账本保留，gap_after=2026-10-20T11:27:16.138716357Z与cut一致。`pm-raw-before-target-oracle.json`、`pm-independent-package-point-verdict.json` |
+| 第一条联合准确新增 | 实测S0/P=(10134,45866)<H=(30404,137598)，新marker真实ΔS=(10131,45866)，原B lifetime/cycle/正历史精确同增，E/水位=(40535,183464)。PM从实际Node wire和只读中心SQLite独立重算。`pm-independent-first-joint-proof.json` |
+| 较旧中心与幂等 | 原备份中心JSON/真实DB视图没有后来node.restore Task，原纯F11消费实际Node carrier差为(30401,137598)；另进程重复、旧段迟到及正常Controller重开均零新增。原wire、DB和`older-controller-*.json`/`old-segment-arrives-late.json`保留 |
+| 关联再备份与原fixed | 正常API完整再备份后从node.db读回29c369c8关联。派前+911秒计划在11:42:20.446275Z真实到期、原owner完成并保留进度；没有延长horizon或改预期。`reexported-explicit-association.json`、`pm-original-fixed-plan-readback.json` |
+| 拒绝与真实安装后失败 | 坏包400无Task/有效替换，实际文件摘要和活Core/Agent PID/start代相同。另Task108bf98759cfe06accf6270fa9a95a17在DB/alignment安装后注入一次Core start29，结果failed/partial；静态原件previous.db完整性ok、保原29c关联。两次原IDstate相同，目标总import恰2次（明确成功与此独立故障），不重放。`pm-independent-final-fault-and-authority.json` |
+
+完整正常工具一次通过、进程exit0，`result.json passed=true`及`cleanup.json errors=[]`。正常生产SPA/三程序构建、原账本/依赖/Upload定向检查、Node events/cert/IPC及SystemPage检查通过；原广泛REST的既有B fixture在基线630ae089同公开方法精确复现invalid_response，未改旧合同。旧Node core测试依赖环、Agent三个需外部环境的既有生产入口、#2133旧四Go失败、通用500及证书公信/证书自然due的原证明边界按原版本保留，不扩旧矩阵。
+
+PM现场只读最终核两机：本题进程/监听/namespace均0，本地产品/browser进程0，中心queued/running Task0；正常Agent/Core PID与active状态、canonical AgentConfig SHA及用户443 socket/PID与本轮baseline一致。完整原件为本轮source/replacement-owned-static.tar.gz，均0600、目录0700；正常实例/443/DNS/私钥ACME/counter-source/旧318/166/613及旧树/ref保留，无Docker操作。原件与精确资源取 `pm-final-remote-drain.json`、`pm-final-local-drain.json`，Worker静态原件仍只引用其 `execution-release.json`，不逐层复制。Worker树保当前证明原件、PM树/分支保本目标复核用途；解除保全后才沿GITHUB回收。
+
+PM负责唯一PR2141的精确版本review/merge、原Worker1975独立验收与归档、静态原件owner及执行权最终交清；最终原生/Git精确终态只落原#2139/#2140和消息箱，不为写merge SHA另造产品PR。完整能力及资源收口完成后才PM delivered；checkpoint1977是本人第一条联合能力证据而非批准门槛。

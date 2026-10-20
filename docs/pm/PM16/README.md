@@ -139,9 +139,9 @@ System在Node区之前提供独立ControllerRecoveryPanel；Node为空、选择�
 
 ## System Node 完整备份恢复 #2139
 
-本产品分支在明确持久 Node 下接入 NodeRecoveryPanel：下载完整自治包，选择原 File 纯预检，全成员、来源、准确依赖与目标准备摘要核对后可取消；只有明确核对目标并停用将被替代的旧实例，才向原 REST 发送同文件和 `previous_instance_stopped=true`。可读本地事实保全与灾损包时间点的 A/用量/周期/进度及缺失风险分开说明，当前中心身份、Binding、B 和账本保留。
+正常 System 在明确持久 Node 下提供 NodeRecoveryPanel：下载完整自治包，选择原 File 纯预检，全成员、来源、准确依赖与目标准备摘要核对后可取消；只有明确核对目标并停用将被替代的旧实例，才向原 REST 发送同文件和 `previous_instance_stopped=true`。可读本地事实保全与灾损包时间点的 A/用量/周期/进度及缺失风险分开说明，当前中心身份、Binding、B 和账本保留。
 
-确认只接受原 `node.restore` 九字段 Task；手动回读匹配原 ID/created_at/Node/kind，及原 Task 对应此次安装、alignment、新代运行和施限 receipt。202、上传完成或 PID 本身不代表恢复完成；unknown 不自动重发 import。File、API source、保存的 Node 连接身份、列表刷新卸载和 Cancel 使旧预检/确认与迟到结果失效，关页不取消已接受任务。Controller 区仍独立。Worker 最终正常材料已交回并明确排空远端活动、交回执行权；PM 正以派前封存的不同输入、新 DB/key/browser 独立亲验，之后完成 review/merge 与资源验收；当前合同、真实证据及最终状态只取[PM14 唯一 Node 任务](../PM14/workers/node-recovery.md)。
+确认只接受原 `node.restore` 九字段 Task；手动回读匹配原 ID/created_at/Node/kind，及原 Task 对应此次安装、alignment、新代运行和施限 receipt。202、上传完成或 PID 本身不代表恢复完成；unknown 不自动重发 import。File、API source、保存的 Node 连接身份、列表刷新卸载和 Cancel 使旧预检/确认与迟到结果失效，关页不取消已接受任务。Controller 区仍独立。Worker 最终材料已交回，PM 已以派前封存的不同输入、新 DB/key/browser 独立亲验正常控件、原 Task、真实退出重建/首次限制、旧包后新增准确入原账本、灾损包点与实际 partial/只读无重放，并核两机活动排空/正常资源保全；当前合同、真实证据及产品与子链最终状态只取[PM14 唯一 Node 任务](../PM14/workers/node-recovery.md)。
 
 ## Controller Docker 生产部署 #2032
 
