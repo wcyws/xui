@@ -27,12 +27,13 @@ type Candidate struct {
 	Skipped                         bool
 }
 
-// InstallACMEClient prepares only the two pinned sources. It never invokes
+// InstallACMEClient prepares the two pinned scripts and their license. It never invokes
 // acme.sh's installer, cron, upgrade, or service hooks.
 func (a *ACMEClient) InstallACMEClient(ctx context.Context) error {
 	for _, source := range []struct{ path, digest string }{
 		{"acme.sh", "b81542b4a05efa88638c727ff7185a44d996a3840c0e7d15b2200b8628301b51"},
 		{"dnsapi/dns_cf.sh", "9628ee8238cb3f9cfa1b1a985c0e9593436a3e4f8a9d65a6f775b981be9e76c8"},
+		{"LICENSE.md", "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"},
 	} {
 		path := filepath.Join(a.Root, source.path)
 		raw, err := os.ReadFile(path)
