@@ -12,6 +12,7 @@ import { pathToFileURL } from 'node:url';
 import { createRequire } from 'node:module';
 import { createHash, randomUUID } from 'node:crypto';
 import { isDeepStrictEqual } from 'node:util';
+import { createInterface } from 'node:readline';
 
 const require = createRequire(new URL('../../web/package.json', import.meta.url));
 const { parse, stringify } = require('lossless-json');
@@ -29,6 +30,12 @@ const input = JSON.parse(await fs.readFile(options.input, 'utf8'));
 const compileFields = ['service_identities', 'relay_outbounds', 'node_id', 'core_type', 'target_version', 'api_address',
   'config', 'json', 'client_identities', 'inbound_bindings', 'outbound_identities', 'warnings', 'validation', 'trace'].sort();
 const same = (actual, expected, label) => assert.ok(isDeepStrictEqual(actual, expected), label);
+const acknowledgements = options.coordinated === 'true' ? createInterface({ input: process.stdin })[Symbol.asyncIterator]() : null;
+async function checkpoint(name) {
+  if (!acknowledgements) return;
+  console.log(JSON.stringify({ checkpoint: name }));
+  assert.equal((await acknowledgements.next()).value, 'continue', 'caller audit did not acknowledge phase');
+}
 let oracle, oracleBytes;
 if (options.mode === 'reread') {
   assert.ok(options.oracle, 'reread requires a presealed complete14-field oracle');
@@ -52,6 +59,7 @@ const profile = path.join(out, 'profile-'+options.mode+'-'+randomUUID());
 const browser = await chromium.launchPersistentContext(profile, { executablePath: options.chrome, headless: true,
   args: ['--no-sandbox', '--disable-dev-shm-usage'], downloadsPath: path.join(out, 'downloads'),
   viewport: { width: 1440, height: 1100 }, acceptDownloads: true });
+process.once('SIGTERM', async () => { await browser.close(); process.exit(143); });
 const page = await browser.newPage();
 page.setDefaultTimeout(20000);
 const requests = [], errors = [];
@@ -116,6 +124,25 @@ async function readControls(outboundID, expected, submit = false) {
   }
   await dialog.getByRole('button', { name: submit ? 'Submit WireGuard to local Draft' : 'Cancel WireGuard edit', exact: true }).click();
 }
+async function routeInbound(inboundID, outboundID) {
+  const rows = parse(await page.getByLabel('inbounds', { exact: true }).inputValue());
+  const outboundRows = parse(await page.getByLabel('outbounds', { exact: true }).inputValue());
+  await page.getByLabel('Existing local inbound', { exact: true }).selectOption(String(rows.findIndex(row => row.id === inboundID)));
+  await click('Edit inbound basic fields');
+  const dialog = page.getByRole('dialog', { name: 'Edit inbound basic fields', exact: true });
+  await dialog.getByLabel('Inbound default outbound', { exact: true }).selectOption(String(outboundRows.findIndex(row => row.id === outboundID)));
+  await dialog.getByRole('button', { name: 'Submit to local Draft', exact: true }).click();
+}
+async function compile(expectedFile, filename) {
+  const expectedBytes = await fs.readFile(expectedFile);
+  const expected = parse(expectedBytes.toString());
+  same(Object.keys(expected).sort(), compileFields, 'presealed oracle must contain all14 fields');
+  await save(filename+'-oracle-seal.json', { sha256: createHash('sha256').update(expectedBytes).digest('hex') });
+  const compiled = await action('POST', draftPath+'/compile', () => click('Compile saved Draft'));
+  await save(filename+'.json', compiled);
+  same(Object.keys(compiled).sort(), compileFields, 'Compile response must retain all14 original fields');
+  same(compiled, expected, 'complete Compile response differs from presealed oracle');
+}
 try {
   await page.goto(input.base_url + `/nodes/${encodeURIComponent(input.node_id)}/xray`);
   const outbounds = page.getByLabel('outbounds', { exact: true });
@@ -125,6 +152,26 @@ try {
     const originals = parse(before);
     await click('Prepare WARP outbound');
     const dialog = page.getByRole('dialog', { name: 'Prepare WARP outbound', exact: true });
+    if (input.invalid_token_check) {
+      assert.ok(options.account, 'invalid-token proof needs the owner original');
+      assert.equal((await fs.stat(options.account)).mode & 0o077, 0);
+      const account = JSON.parse(await fs.readFile(options.account, 'utf8'));
+      const wrong = { ...account, access_token: 'invalid-token-for-explicit-2147-proof' };
+      const groups = ['inbounds', 'outbounds', 'core', 'raw_patch'];
+      const texts = await Promise.all(groups.map(name => page.getByLabel(name, { exact: true }).inputValue()));
+      await dialog.getByLabel('WARP account source', { exact: true }).selectOption('import');
+      for (const key of ['device_id', 'access_token', 'private_key']) await dialog.getByLabel('WARP '+key, { exact: true }).fill(wrong[key]);
+      const responseReady = page.waitForResponse(response => response.request().method() === 'POST' && new URL(response.url()).pathname === '/api/v1/warp/import');
+      await click('Import WARP parameters');
+      const response = await responseReady, body = parse(await response.text());
+      assert.equal(response.status(), 503); assert.equal(body.ok, false);
+      await dialog.getByRole('alert').waitFor();
+      for (const key of ['device_id', 'access_token', 'private_key']) same(await dialog.getByLabel('WARP '+key, { exact: true }).inputValue(), wrong[key], 'failed Import changed field');
+      same(await Promise.all(groups.map(name => page.getByLabel(name, { exact: true }).inputValue())), texts, 'invalid token changed local groups');
+      await save('invalid-token-safe.json', { http_status: response.status(), error: body.error, local_groups_preserved: true, input_preserved: true });
+      await checkpoint('invalid-token');
+      await dialog.getByLabel('WARP account source', { exact: true }).selectOption(input.source);
+    }
     let parameters;
     if (input.source === 'generate') {
       parameters = await action('POST', '/api/v1/warp/generate', () => click('Generate WARP parameters'));
@@ -145,6 +192,7 @@ try {
     await save('parameters.json', parameters);
     same(await outbounds.inputValue(), before, 'Prepare must not edit local text');
     assert.equal(requests.some(row => row.method === 'PATCH' && row.path === draftPath), false);
+    await checkpoint('prepared');
     await dialog.getByLabel('WARP outbound tag', { exact: true }).fill(input.tag);
     await click('Add WARP to local Draft');
     const local = parse(await outbounds.inputValue()), added = local.at(-1);
@@ -154,17 +202,23 @@ try {
     assert.equal(requests.some(row => row.method === 'PATCH' && row.path === draftPath), false);
     await save('added.json', { outbound_id: added.id, tag: input.tag, wireguard: parameters.wireguard });
     await readControls(added.id, parameters.wireguard, true);
+    if (input.route_inbound_id) await routeInbound(input.route_inbound_id, added.id);
+    await checkpoint('local-ready');
+    if (acknowledgements) {
+      await compile(input.baseline_oracle, 'unsaved-compiled-response');
+      await checkpoint('unsaved-compile');
+    }
     const saved = await action('PATCH', draftPath, () => click('Save Draft'));
     await save('saved.json', saved);
     same(saved.document.outbounds.find(row => row.id === added.id).wireguard, parameters.wireguard, 'Save changed prepared WireGuard');
+    await checkpoint('saved');
   } else {
     assert.equal(options.mode, 'reread');
     const added = parse(await fs.readFile(path.join(out, 'added.json'), 'utf8'));
     await readControls(added.outbound_id, added.wireguard);
-    const compiled = await action('POST', draftPath+'/compile', () => click('Compile saved Draft'));
-    await save('browser-compiled-response.json', compiled);
-    same(Object.keys(compiled).sort(), compileFields, 'Compile response must retain all14 original fields');
-    same(compiled, oracle, 'complete Compile response differs from presealed oracle');
+    await checkpoint('reread-controls');
+    await compile(options.oracle, 'browser-compiled-response');
+    await checkpoint('compiled');
   }
   assert.equal(errors.length, 0, 'browser page errors; see restricted evidence');
   await save('browser-'+options.mode+'-safe.json', { passed: true, fresh_profile: true,
@@ -173,4 +227,5 @@ try {
 } finally {
   await save('browser-'+options.mode+'-requests.json', requests);
   await browser.close();
+  if (acknowledgements) process.stdin.destroy();
 }

@@ -13,13 +13,17 @@ explicit owner ACK; it never invokes a service bridge or service control.
 """
 import argparse
 import base64
+import copy
 import hashlib
 import json
 import os
 from pathlib import Path
 import shlex
+import select
 import socket
+import sqlite3
 import subprocess
+import sys
 import tarfile
 import time
 import urllib.error
@@ -228,6 +232,214 @@ def seam(args):
         result['processes'] = [{'pid': process.pid, 'exit_code': process.poll()} for process in processes]
         write(run / 'result-safe.json', result)
         print(json.dumps(result), flush=True)
+
+
+def browser_oracle(fixture, document):
+    """Independent literal oracle for this declared RAW/VLESS/WG fixture.
+
+    Built from the pre-Compile fixture and source preparation, never from a
+    Compile response. It is verification data, never a server configuration.
+    """
+    sockopt = dict(mark=0, tcpFastOpen=None, tproxy='', acceptProxyProtocol=False,
+                   domainStrategy='', dialerProxy='', tcpKeepAliveInterval=0,
+                   tcpKeepAliveIdle=0, tcpCongestion='', tcpWindowClamp=0,
+                   tcpMaxSeg=0, penetrate=False, tcpUserTimeout=0, v6only=False,
+                   interface='', tcpMptcp=False, customSockopt=None,
+                   addressPortStrategy='', happyEyeballs=None, trustedXForwardedFor=None)
+    mux = dict(enabled=False, concurrency=0, xudpConcurrency=0, xudpProxyUDP443='reject')
+    inbound_rows = sorted(document['inbounds'], key=lambda r: (r['tag'], r['id'], r['port']))
+    outbound_rows = sorted(document['outbounds'], key=lambda r: (r['tag'], r['id']))
+    api = document['core']['api_address']; host, port = api.rsplit(':', 1)
+    wire = {'api': {'tag': 'xui-api', 'services': ['StatsService', 'HandlerService']},
+            'inbounds': [{'tag': 'xui-api', 'listen': host, 'port': int(port), 'protocol': 'dokodemo-door',
+                          'settings': {'address': host, 'network': 'tcp'}}],
+            'outbounds': [], 'routing': {'rules': [{'type': 'field', 'inboundTag': ['xui-api'], 'outboundTag': 'xui-api'}]},
+            'policy': {'levels': {'0': {'statsUserUplink': True, 'statsUserDownlink': True, 'statsUserOnline': True}},
+                       'system': dict(statsInboundUplink=True, statsInboundDownlink=True, statsOutboundUplink=True, statsOutboundDownlink=True)},
+            'stats': {}, 'log': {'loglevel': 'info'}}
+    trace = {'node': {fixture['node_id']: ['']}, 'inbound': {}, 'outbound': {}, 'client': {fixture['client_id']: []}}
+    bindings = []
+    for index, row in enumerate(inbound_rows, 1):
+        wire['inbounds'].append({'listen': row['listen'], 'port': row['port'], 'tag': row['tag'], 'protocol': 'vless',
+              'settings': {'clients': [{'id': fixture['uuid'], 'email': fixture['stat']}], 'decryption': 'none'},
+              'streamSettings': {'network': 'tcp', 'security': 'none', 'tcpSettings': {}, 'sockopt': copy.deepcopy(sockopt), 'finalmask': {}}})
+        tag = next(r['tag'] for r in outbound_rows if r['id'] == row['default_outbound_id'])
+        wire['routing']['rules'].append({'type': 'field', 'inboundTag': [row['tag']], 'outboundTag': tag})
+        trace['inbound'][row['id']] = [f'/inbounds/{index}']
+        trace['client'][fixture['client_id']].append(f'/inbounds/{index}/settings/clients/0')
+        bindings.append({'ServiceIDs': None, 'InboundID': row['id'], 'Tag': row['tag'], 'Protocol': 'vless', 'ClientIDs': [fixture['client_id']]})
+    identities = []
+    for index, row in enumerate(outbound_rows):
+        settings = {}
+        if row['protocol'] == 'wireguard':
+            wg = row['wireguard']
+            settings = {'secretKey': wg['private_key'], 'address': wg['addresses'], 'peers': [
+                {'endpoint': peer['endpoint'], 'publicKey': peer['public_key'], **({'preSharedKey': peer['pre_shared_key']} if peer.get('pre_shared_key') else {})} for peer in wg['peers']]}
+            for source, target in [('reserved', 'reserved'), ('mtu', 'mtu'), ('no_kernel_tun', 'noKernelTun'), ('domain_strategy', 'domainStrategy')]:
+                if wg.get(source): settings[target] = wg[source]
+        else:
+            assert row['protocol'] == 'freedom', 'oracle fixture supports only the declared protocols'
+            rules = row['freedom'].get('final_rules')
+            if rules:
+                settings['finalRules'] = [{**{key: value for key, value in r.items() if key != 'port'},
+                    'port': ','.join(str(v['from']) if v['from'] == v['to'] else str(v['from'])+'-'+str(v['to']) for v in r['port'])} for r in rules]
+        wire['outbounds'].append({'tag': row['tag'], 'protocol': row['protocol'], 'settings': settings,
+                                  'mux': copy.deepcopy(mux), 'streamSettings': {'sockopt': copy.deepcopy(sockopt)}})
+        identities.append({'OutboundID': row['id'], 'Tag': row['tag'], 'Protocol': row['protocol']})
+        trace['outbound'][row['id']] = [f'/outbounds/{index}']
+    referenced = {row['default_outbound_id'] for row in inbound_rows}
+    findings = [{'severity': 'warning', 'code': 'validation.unreachable_outbound',
+                 'message': 'outbound is not referenced by any inbound and is not an implicit default',
+                 'object_id': row['id'], 'object_type': 'outbound', 'path': 'outbounds[id='+row['id']+']'}
+                for row in outbound_rows if row['protocol'] == 'wireguard' and row['id'] not in referenced]
+    return {'service_identities': None, 'relay_outbounds': None, 'node_id': fixture['node_id'], 'core_type': 'xray',
+            'target_version': '26.7.28', 'api_address': api, 'config': wire, 'json': copy.deepcopy(wire),
+            'client_identities': [{'ClientID': fixture['client_id'], 'CoreEmail': fixture['stat']}],
+            'inbound_bindings': bindings, 'outbound_identities': identities, 'warnings': None,
+            'validation': {'valid': True, 'findings': findings}, 'trace': trace}
+
+
+def browser_snapshot(database, run, label):
+    # Transplant of controller-recovery.py Proof.db_snapshot. Include SQLite's
+    # sequence table too; deterministic row ordering only changes the evidence.
+    destination = run / ('db-'+label+'.sqlite')
+    with sqlite3.connect('file:'+str(database)+'?mode=ro', uri=True) as source, sqlite3.connect(destination) as target:
+        source.backup(target)
+    destination.chmod(0o600)
+    with sqlite3.connect(destination) as db:
+        value = {'schema': db.execute('SELECT type,name,tbl_name,sql FROM sqlite_schema ORDER BY type,name').fetchall(), 'tables': {}}
+        for (table,) in db.execute("SELECT name FROM sqlite_schema WHERE type='table' ORDER BY name"):
+            columns = [r[1] for r in db.execute('PRAGMA table_info("'+table+'")')]
+            records = [[{'blob_base64': base64.b64encode(v).decode()} if isinstance(v, bytes) else v for v in row]
+                       for row in db.execute('SELECT * FROM "'+table+'"')]
+            records.sort(key=lambda row: json.dumps(row, sort_keys=True))
+            value['tables'][table] = {'columns': columns, 'rows': records}
+    write(run/('db-'+label+'.json'), value)
+    return value
+
+
+def local_browser(args):
+    cfg = read_private(args.input)
+    run = Path(args.out).resolve();run.mkdir(mode=0o700, parents=True, exist_ok=False)
+    controller = str(Path(args.controller).resolve())
+    write(run/'input.json', cfg);write(run/'controller.key', base64.b64encode(os.urandom(32)))
+    database = run/'controller.db'
+    write(run/'controller.json', {'database': {'path': str(database)}, 'http': {'enabled': True, 'bind_address': '127.0.0.1', 'port': cfg['controller_port']},
+                                'https': {'enabled': False}, 'secret_codec': {'key_file': str(run/'controller.key')}})
+    processes = []; browser_processes = []; audit = []; result = {'success': False, 'remote_execution': False}
+    key_hash = hashlib.sha256((run/'controller.key').read_bytes()).hexdigest()
+    def launch(label):
+        process = start([controller, '-config', str(run/'controller.json')], run/(label+'.log'), processes, run)
+        wait_port(cfg['controller_port'], process);return process
+    def stop(process):
+        if process.poll() is None: process.terminate();process.wait(timeout=15)
+    def unchanged(before, after):
+        assert before == after, 'pure phase changed database; inspect restricted complete snapshots'
+    try:
+        with socket.socket() as probe: probe.bind(('127.0.0.1', cfg['controller_port']))
+        first = launch('controller-first');base = f'http://127.0.0.1:{cfg["controller_port"]}'
+        credential = request(base, 'POST', '/credentials', {'name': cfg['name']+'-unused-local', 'type': 'password', 'username': 'unused', 'secret': str(uuid.uuid4())})
+        node = request(base, 'POST', '/nodes', {'alias': cfg['name'], 'host': '127.0.0.1', 'port': 9, 'credential': credential['id']})
+        other = request(base, 'POST', '/nodes', {'alias': cfg['name']+'-other', 'host': '127.0.0.1', 'port': 9, 'credential': credential['id']})
+        request(base, 'GET', '/nodes/'+other['ID']+'/draft')
+        fixture = {'node_id': node['ID'], 'other_node_id': other['ID'], 'client_id': cfg['name']+'-client', 'uuid': str(uuid.uuid4()), 'stat': cfg['name']+'-stat'}
+        request(base, 'POST', '/clients', {'id': fixture['client_id'], 'name': cfg['name'], 'email': cfg['name']+'@example.test', 'vless_uuid': fixture['uuid'], 'hy2_auth': str(uuid.uuid4()), 'xray_user_stat_identity': fixture['stat']})
+        old_wg = {'private_key': base64.b64encode(bytes(range(32))).decode(), 'addresses': ['172.16.0.7/32'],
+                  'peers': [{'endpoint': '127.0.0.1:9', 'public_key': base64.b64encode(bytes(range(32,64))).decode()}],
+                  'reserved': 'BwgJ', 'mtu': 1281, 'interface': 'preserved-interface', 'workers': 7}
+        patch = {'inbounds': [{'id': arm+'-in', 'tag': cfg['name']+'-'+arm+'-in', 'protocol': 'vless', 'listen': '127.0.0.1', 'port': cfg[arm+'_port'],
+                    'default_outbound_id': 'direct-out' if arm == 'direct' else 'outbound-2', 'protocol_config': {'decryption': 'none'},
+                    'transport': {'Kind': 'raw', 'Raw': {}}, 'security': {'Kind': 'none'}} for arm in ('direct','warp')],
+                 'outbounds': [{'id': 'direct-out', 'tag': cfg['name']+'-direct', 'protocol': 'freedom', 'freedom': cfg['direct_freedom']},
+                               {'id': 'outbound-2', 'tag': cfg['name']+'-ordinary-wg', 'protocol': 'wireguard', 'wireguard': old_wg}],
+                 'core': {'core_type': 'xray', 'target_version': '26.7.28', 'api_address': f'127.0.0.1:{cfg["api_port"]}'},
+                 'raw_patch': {'present': True, 'value': {'log': {'loglevel': 'info'}}}}
+        saved = request(base, 'PATCH', '/nodes/'+fixture['node_id']+'/draft', patch)
+        request(base, 'POST', '/clients/'+fixture['client_id']+'/assign', {'node_id': fixture['node_id'], 'inbound_ids': ['direct-in','warp-in'], 'enabled': True})
+        # Declared independent nonzero history fixture, before the first audit.
+        # Runtime accounting increments are a later real Node stage.
+        with sqlite3.connect(database) as db:
+            db.execute('INSERT INTO node_quota_policies(node_id,quota_bytes,mode) VALUES(?,?,?)', (fixture['node_id'], 987654321, 'sum_in_out'))
+            db.execute('INSERT INTO client_quota_policies(client_id,quota_bytes,enabled) VALUES(?,?,?)', (fixture['client_id'], 876543219, 1))
+            db.execute('INSERT INTO client_traffic_usage VALUES(?,?,?,?,?,?)', (fixture['client_id'],93,17,9,2,'2026-10-01T01:02:03Z'))
+            db.execute('INSERT INTO client_contribution_watermarks VALUES(?,?,?,?,?,?,?)', (fixture['node_id'],fixture['client_id'],93,17,'persisted_node_counters','2026-10-01T01:02:03Z','2026-10-01T01:02:04Z'))
+            db.execute('INSERT INTO client_contribution_history(node_id,client_id,uplink_delta,downlink_delta,source,source_updated_at,received_at) VALUES(?,?,?,?,?,?,?)',
+                       (fixture['node_id'],fixture['client_id'],93,17,'persisted_node_counters','2026-10-01T01:02:03Z','2026-10-01T01:02:04Z'))
+            historical = {'schema_version': 'snapshot.xui/v1', **{name: {'value': value, 'duration_ns': 0, 'error': 'declared historical fixture'}
+                          for name,value in [('system',{}),('xray',{}),('running_config',None),('certificates',[])]},
+                          'traffic': {'duration_ns': 0, 'error': None, 'value': {'node_id': fixture['node_id'], 'source': 'persisted_node_counters',
+                                      'node': {'inbound_total': 193, 'outbound_total': 117, 'cycle_usage': 31, 'updated_at': '2026-10-01T01:02:03Z'},
+                                      'clients': [], 'inbounds': [], 'outbounds': []}}}
+            historical_raw = json.dumps({'type': 'response', 'request_id': 'declared-history-fixture', 'ok': True, 'data': historical}).encode()
+            db.execute('INSERT INTO node_observations VALUES(?,?,?)', (fixture['node_id'],'2026-10-01T01:02:04.000000000Z',historical_raw))
+            db.execute('INSERT INTO node_traffic_history(node_id,received_at,raw) VALUES(?,?,?)', (fixture['node_id'],'2026-10-01T01:02:04.000000000Z',historical_raw))
+        fixture['document'] = saved['document'];write(run/'fixture.json', fixture)
+        baseline_oracle = browser_oracle(fixture, fixture['document']);write(run/'baseline-oracle.json', baseline_oracle)
+        last = browser_snapshot(database, run, 'prepared-fixture')
+        browser_input = {**cfg, 'base_url': base, 'node_id': fixture['node_id'], 'out': str(run/'browser'),
+                         'baseline_oracle': str(run/'baseline-oracle.json'), 'expected_compile': str(run/'saved-oracle.json'),
+                         'route_inbound_id': 'warp-in'}
+        write(run/'browser-input.json', browser_input)
+        expected_document = None
+        def browser(mode):
+            nonlocal last, expected_document
+            command = ['node', str(Path(__file__).with_name('warp.browser.mjs').resolve()), '--input', str(run/'browser-input.json'),
+                       '--module', args.module, '--chrome', args.chrome, '--mode', mode, '--coordinated', 'true']
+            if args.account: command += ['--account', str(Path(args.account).resolve())]
+            if mode == 'reread': command += ['--oracle', str(run/'saved-oracle.json')]
+            with (run/('browser-'+mode+'.stderr')).open('wb') as log:
+                child = subprocess.Popen(command, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=log, text=True, bufsize=1)
+                browser_processes.append(child)
+                while True:
+                    assert select.select([child.stdout], [], [], 90)[0], 'browser checkpoint deadline exceeded'
+                    line = child.stdout.readline()
+                    if not line: break
+                    with (run/('browser-'+mode+'.stdout')).open('a') as output: output.write(line)
+                    if not line.startswith('{'): continue
+                    event = json.loads(line)
+                    if 'checkpoint' not in event: continue
+                    label = mode+'-'+event['checkpoint'];current = browser_snapshot(database, run, label)
+                    if event['checkpoint'] == 'prepared':
+                        unchanged(last, current)
+                        parameters = read_private(run/'browser'/'parameters.json');wg = parameters['wireguard']
+                        assert wg['private_key'] == parameters['account']['private_key'] and wg['reserved'] == parameters['account']['client_id'], 'source association differs'
+                        expected_document = copy.deepcopy(fixture['document'])
+                        new = copy.deepcopy(expected_document['outbounds'][1]);new.update(id='outbound-1', tag=cfg['tag'], protocol='wireguard', wireguard=wg)
+                        expected_document['outbounds'].append(new)
+                        next(r for r in expected_document['inbounds'] if r['id'] == 'warp-in')['default_outbound_id'] = 'outbound-1'
+                        write(run/'expected-document.json', expected_document)
+                        write(run/'saved-oracle.json', browser_oracle(fixture, expected_document))
+                        write(run/'oracle-seal.json', {name: hashlib.sha256((run/name).read_bytes()).hexdigest() for name in ['baseline-oracle.json','saved-oracle.json','expected-document.json']})
+                    elif event['checkpoint'] == 'saved':
+                        assert last['schema'] == current['schema']
+                        old_rows = last['tables']['node_drafts'];new_rows = current['tables']['node_drafts'];cols = old_rows['columns']
+                        before = next(r for r in old_rows['rows'] if r[cols.index('node_id')] == fixture['node_id'])
+                        after = next(r for r in new_rows['rows'] if r[cols.index('node_id')] == fixture['node_id'])
+                        changed = {key for key,a,b in zip(cols,before,after) if a != b}
+                        assert changed == {'document','draft_version','updated_at'}, 'Save changed unexpected Draft columns'
+                        assert after[cols.index('draft_version')] == before[cols.index('draft_version')]+1
+                        assert json.loads(after[cols.index('document')]) == expected_document, 'saved Document differs from presealed typed expectation'
+                        normalized = copy.deepcopy(current);target = next(r for r in normalized['tables']['node_drafts']['rows'] if r[cols.index('node_id')] == fixture['node_id'])
+                        for key in changed: target[cols.index(key)] = before[cols.index(key)]
+                        unchanged(last, normalized)
+                    else: unchanged(last, current)
+                    audit.append({'phase': label, 'passed': True, 'allowed_write': event['checkpoint'] == 'saved'})
+                    last = current;child.stdin.write('continue\n');child.stdin.flush()
+                assert child.wait(timeout=10) == 0, 'normal browser stage failed; restricted logs retained'
+        browser('prepare-save')
+        stop(first);after_stop = browser_snapshot(database, run, 'first-stopped');unchanged(last, after_stop);last = after_stop
+        second = launch('controller-second');assert second.pid != first.pid
+        assert hashlib.sha256((run/'controller.key').read_bytes()).hexdigest() == key_hash
+        browser('reread');stop(second)
+        unchanged(last, browser_snapshot(database, run, 'second-stopped'))
+        result.update(success=True, controller_pids=[first.pid,second.pid], new_profile_each_stage=True, full14_presealed=True,
+                      snapshots=len(audit)+3, audit=audit, source=cfg['source'], network_push_accounting_proven=False)
+    finally:
+        for child in browser_processes:
+            if child.poll() is None: child.terminate();child.wait(timeout=15)
+        for process in reversed(processes): stop(process)
+        result['local_processes_stopped'] = all(p.poll() is not None for p in processes+browser_processes)
+        write(run/'result-safe.json', result);print(json.dumps(result), flush=True)
 
 
 # The namespace identity checks below transplant the small, already used
@@ -702,6 +914,9 @@ def main():
         command.add_argument('--'+name, required=True)
     command.add_argument('--account', help='owner-only original JSON, required for import')
     command.add_argument('--prepare-only', action='store_true', help='Compile/config-test only; no tunnel success claim')
+    command.add_argument('--browser', action='store_true', help='normal local embedded-SPA/Save/restart/full14 chain; no remote or Push')
+    command.add_argument('--module', help='existing Playwright module for --browser')
+    command.add_argument('--chrome', help='existing Chromium executable for --browser')
     remote = commands.add_parser('remote-seam', help='PM-owned frozen remote Core seam; retains keeper until explicit preservation ACK/release')
     for name in ('profile', 'manifest', 'executor', 'out'):
         remote.add_argument('--'+name, required=True)
@@ -717,7 +932,11 @@ def main():
         if args.release and not args.preservation_ack:
             parser.error('remote-seam --release requires --preservation-ack')
     os.umask(0o077)
-    if args.command == 'seam': seam(args)
+    if args.command == 'seam':
+        if args.browser:
+            if not args.module or not args.chrome: parser.error('--browser requires --module and --chrome')
+            local_browser(args)
+        else: seam(args)
     else: remote_seam(args)
 
 
