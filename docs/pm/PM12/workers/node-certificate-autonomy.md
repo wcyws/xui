@@ -154,7 +154,7 @@ Catalog仅核心 C01-F50/F51/F52/F54/F55/F56、C21-F01/F02/F05/F06/F07/F08/F09/F
 
 Worker提供 `tools/certificate-autonomy-proof/README.md` 与最小必要driver：正常生产build/Controller/SPA/原授权VM/官方Core，明确参数、前提、每步期望与实际raw路径，输出安全结果和限制。复用已有生产/浏览器入口，必要新材料仅上述proof工具和本人 `.local/certificate-autonomy-2127/`；不另造fake ACME实验室。材料能够分别运行不依赖DNS的owner接缝、正常页面保存重开和获授权后的完整外部链。Worker完整审材料source/input/assertion，并实际执行其能执行部分；未执行项保持真实缺项。
 
-PM派工前独立输入封存于 assigned `.local/certificate-autonomy-2127/pm-independent-inputs.json`，SHA256 `7a411c845272544382697e7deb9d1c46109ea282c0a63adc7474cf73a2c4226d`：新PM DB/key/浏览器，Pine显示名，固定 `/var/lib/xui/certificate-proof/pm12-2127/pine/{fullchain.pem,key.pem}`，允许/拒绝/到期三个不同literal身份，原A=4194304/sum_in_out，后改A=0，独立TLS/API端口24437/18437及marker。域名授权未到，待取得后由PM在允许范围内独立选择不同hostname并记录来源；不会复制Worker PASS或冒用其DB/key。上述输入仅用于最小一条能力路径，不要求旧全矩阵/full12。
+PM派工前独立输入封存于 assigned `.local/certificate-autonomy-2127/pm-independent-inputs.json`，SHA256 `7a411c845272544382697e7deb9d1c46109ea282c0a63adc7474cf73a2c4226d`：新PM DB/key/浏览器，Pine显示名，固定 `/var/lib/xui/certificate-proof/pm12-2127/pine/{fullchain.pem,key.pem}`，允许/拒绝/到期三个不同literal身份，原A=4194304/sum_in_out，后改A=0，独立TLS/API端口24437/18437及marker。这份派前封存记录形成时尚未取得域名授权，保留原输入和当时未执行项，不回写封存文件。2026-10-20 原用户链已授权唯一 hostname `frt.cc.cd`；当前外部亲验以 assigned `.local/certificate-autonomy-2127/external-frt-20261020/pm-independent-inputs-frt.json` 预选输入及执行前 addendum 为准，在同一 hostname 下使用独立 PM DB/key、Node StateDB、profile、身份、路径和端口，与 Worker 分时执行，不复制其 PASS。只走最小能力路径，不要求不同 hostname 或旧全矩阵/full12。
 
 最小证据：
 
@@ -166,7 +166,7 @@ PM派工前独立输入封存于 assigned `.local/certificate-autonomy-2127/pm-i
 
 已有F05/F07/Apply/流量/TLS的未变产品按版复用，Worker交affected tests/build/真实接缝证据，PM只亲跑所需完整路径/关键转换；文档only后不重跑产品。
 
-外部依赖当前未取得：用户允许的hostname/CF zone、token受限文件路径/实际权限及任何指定CA/account。Supervisor已提问，**只gate真实外部DNS/CA执行与对应最终证明**；开发集成、独立spec review、只读VM preflight与不依赖项继续。不要搜索秘密/擅用域名。未指定测试CA采用明确的标准ACME staging并标测试信任链，生产CA仍显式输入。Node egress/解析由本任务在原VM实际核，不要求用户证明。VM入口为 [用户原记录](../../../archive/2026-10-12_USER_NODE_TEST_VM.md)及受限 `/work/xui/.local/user-resources/node-test-vm-20261012.json`，秘密不输出；不另建同类VM。
+当前外部输入已取得并由 PM 实核：唯一 hostname `frt.cc.cd`、匹配 CF zone 及账户级 Bearer token 的实际认证/权限来自受限 `/work/xui/.local/user-resources/certificate-frt-20261020/authorization.json`，凭据仅按该入口引用读取，秘密不输出。原缺输入 blocked1911 及先前未执行记录保留为历史，不再构成当前执行 gate。未指定测试 CA 沿明确标准 ACME staging并标测试信任链；optional account_email 未指定，不编造账号或索要新增输入。新机 `154.36.144.141` 的已有 x-ui/443 服务必须保全，本能力使用独立 Agent/Core/端口；PM 与原 Worker 按明确逐机交权在同 hostname 下独立状态分时亲验。原 `10.1.2.22` 仍由 PM 单写保全，其入口为 [用户原记录](../../../archive/2026-10-12_USER_NODE_TEST_VM.md)及受限 `/work/xui/.local/user-resources/node-test-vm-20261012.json`。仅改本 hostname 所需 DNS-01 TXT，不改无关 DNS；Node egress/解析由本任务实核，不要求用户另备同类环境。
 
 普通等待在原消息箱登记原Role/thread、具体依赖、解除条件/owner与下一动作后自然结束；事件先attention，held结束，事项完成才handle，验收后close。工具 `/work/xui/tools/role-mailbox/role-mailbox`，共享DB `/work/xui/.local/role-mailbox/state.sqlite3`，root socket `/root/.codex/app-server-control/app-server-control.sock`；创建结果未知只核原ID，不重建。原目标未完不得delivered/accept腾槽。
 
