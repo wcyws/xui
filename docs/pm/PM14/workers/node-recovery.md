@@ -87,3 +87,17 @@ Node `traffic.recovery` 元数据保存明确恢复的 `kind/node_id/restore_id/
 直接复用 `ContributionRepository.IngestClientContributions` 和 `TrafficSnapshotter`，只增加本题 carrier/换算；未另建账本或采集。`TestNodeRestoreCoordinatesUseOriginalLedgerAndOlderController` 用真实生产迁移 SQLite、Worker 自选 W=(181,293)、P=(109,307)、新增(17,29)，核先补(0,14)、新量精确入账、重复/旧段0、缺后来中心记录的较旧视图原纯 F11 及原history；focused检查通过。它是接点行为证据，尚不证明真实 Core/SSH/退出重建。
 
 Node SQLite `backup.go/restore.go` 正在按同版本 XUI Controller 原函数直接移植，Node 不导入 Controller；原 `ValidateSQLiteDB/ImportDB` 的 3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e` GPLv3 来源注释保留。最终 CLI/DTO、真实证明、限制与执行权交回在完成时原位补齐。PM独立结果及产品/生命周期终态不在本节代报。
+
+### 已验证同机闭环与实际接口（未到联合 checkpoint）
+
+当前实现直接移植 Node SQLite 在线备份/只读schema核验/原DB-WAL-SHM保留和原子换库原语，复用实际 `cert.Service`、连续 traffic owner、F01/Prepare/Install/F05、`RunAgent` 和中央 Task/Dispatcher/shared SSH/SFTP/pollMu/原纯F11。备份先取消并排空证书写者，再由owner配对采集、停Core、复制DB及完整文件，释放owner后压缩。恢复由外部 `xnode` 停原Agent后换库，不由活handler停止自身；首启动前候选库写全成员当前B及明确恢复关联，并先生成受限有效配置。
+
+实际HTTP为 bodyless `POST /api/v1/nodes/{id}/backup` 附件；`POST .../restore/preview` multipart `file`；`POST .../restore` 同文件及 `previous_instance_stopped=true`，202返回原Task；`GET .../restore/{taskID}/state` 只读核原ID。CLI为 `xnode state inbox|export|preview|prepare|import|status --json`：preview/prepare用 `--file ABS`，prepare/status用原 `--id`，import仅stdin单份 `StateImportPlan` JSON，不从历史payload重造请求。普通预览/结果只含安全manifest、成员认证摘要和实际receipt；包本身含敏感原件，仅保受限目录。
+
+Worker原结果在 assigned `.local/node-recovery/run-05/`：`same-node-result.json`、`same-node-original-Task.json`、`original-download.tar.gz`、`normal-preview.json`、`materialized-input.json`、`input.json`/`oracle.json`及逐命令原stdout/stderr。实际原Task `569e6b055b10472633312b469c5e1173`，Node `ffc6ff05ad78d4d7e00cd9104d32bccc`，原Agent 754656退出后新Agent 755364，真实Core boot `755387:67047497`，原Task succeeded/complete且DB/alignment安装、handlers/owner排空/DB关闭/限制完成。包后当前A/累计/周期保全，当前B0在首业务重建即拒绝真实新连接，随后正常B放行。固定官方Xray 26.7.28与真实官方客户端/SOCKS/HTTP marker；服务管理adapter只在私有mount namespace控制真实进程，未声称宿主systemd或公信CA验证。
+
+此结果尚未完成 P<W 后新量精确B入账、较旧中心视图、完整UI与最终材料，不代报能力交付。run04真实RunStream调用未给sink导致Controller退出，原请求原件保留且不重放；现已按原接口给非nil sink，run05通过。run05替代机仅到可信二进制准备，未提交替代恢复Task；慢上传中止后两机本题静态原件分别保在 `source-owned-static-final.tar.gz`/`replacement-owned-static-final.tar.gz`，`cleanup-final.json`记两个namespace已关闭，宿主正常服务未动。任务远端单写仍属Worker。
+
+本步 `go build ./cmd/xpanel-controller ./cmd/xnode ./cmd/xnode-agent`、cert/IPC测试及原账本focused测试通过；events当前没有单测。Agent包普通测试通过，但三个既有生产集成入口因未提供其指定环境变量失败，本题不借此重跑旧矩阵。Node core既有内部测试依赖环保持原样，未修旧migration。
+
+正在形成的参数化入口为 `tools/verification/node-recovery.py --input INPUT --oracle ORACLE --out NEW_DIR --binary CONTROLLER --xnode CLI --agent AGENT --core OFFICIAL_CORE --cert-fixture LOCAL_F05_HELPER --node-profile AUTH_PROFILE --replacement-authorization AUTH_POINTER`，当前helper源码/实际二进制只在Worker `.local/node-recovery/`；最终会内置最小构建入口并补浏览器/示例，不能将当前草稿当成已齐交材料。PM可读本题Worker源码和上述实际输入/原结果，不需远端执行权。

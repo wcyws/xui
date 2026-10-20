@@ -29,6 +29,8 @@ type Service struct {
 	}
 	recoveryErr error
 	ctx         context.Context
+	jobs        context.Context
+	cancelJobs  context.CancelFunc
 	mu          sync.Mutex
 	busy        map[string]bool
 	wg          sync.WaitGroup
@@ -37,7 +39,8 @@ type Service struct {
 
 func NewService(ctx context.Context, stateDBPath, nodeID string, installer *CertificateInstaller, owner CertificateCommitter) *Service {
 	root := filepath.Join(filepath.Dir(stateDBPath), "certificates")
-	return &Service{root: root, nodeID: nodeID, metaInstaller: installer, owner: owner, acme: &ACMEClient{Root: filepath.Join(root, "client")}, ctx: ctx, busy: make(map[string]bool)}
+	jobs, cancelJobs := context.WithCancel(ctx)
+	return &Service{jobs: jobs, cancelJobs: cancelJobs, root: root, nodeID: nodeID, metaInstaller: installer, owner: owner, acme: &ACMEClient{Root: filepath.Join(root, "client")}, ctx: ctx, busy: make(map[string]bool)}
 }
 func (s *Service) ApplyCertificatePolicy(ctx context.Context, p Policy) (PolicyReceipt, error) {
 	s.mu.Lock()
@@ -122,9 +125,10 @@ func (s *Service) execute(ctx context.Context, now time.Time, id, operation, tri
 	}
 	s.busy[id] = true
 	s.wg.Add(1)
+	jobParent := s.jobs
 	s.mu.Unlock()
 	defer func() { s.mu.Lock(); delete(s.busy, id); s.mu.Unlock(); s.wg.Done() }()
-	jobCtx, cancel := context.WithTimeout(s.ctx, 20*time.Minute)
+	jobCtx, cancel := context.WithTimeout(jobParent, 20*time.Minute)
 	defer cancel()
 	stop := context.AfterFunc(ctx, cancel)
 	defer stop()
@@ -363,4 +367,4 @@ func (s *Service) RunDaily(ctx context.Context) {
 		}
 	}
 }
-func (s *Service) Drain() { s.mu.Lock(); s.closing = true; s.mu.Unlock(); s.wg.Wait() }
+func (s *Service) Drain() { s.PauseForRecovery() }

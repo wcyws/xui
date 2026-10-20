@@ -39,6 +39,8 @@ type trafficApplyResult struct {
 // mutations in this Agent. Only run's local window holds a successful receipt;
 // independent Apply requests cannot retrieve or inherit it.
 type trafficRuntime struct {
+	stateCalls           chan stateCall
+	stateFrozen          bool
 	certificateCalls     chan certificateCall
 	certificateInstaller *cert.CertificateInstaller
 	db                   *sql.DB
@@ -79,7 +81,7 @@ type trafficCycleResult struct {
 }
 
 func newTrafficRuntime(nodeID string, cfg AgentConfig, input deploy.MatchedBundleFailureOutcomeInput, runtime *xray.RuntimeStatusProvider, counter *counters.CounterRepo) *trafficRuntime {
-	return &trafficRuntime{certificateCalls: make(chan certificateCall), nodeID: nodeID, cfg: cfg, input: input, runtime: runtime,
+	return &trafficRuntime{stateCalls: make(chan stateCall), certificateCalls: make(chan certificateCall), nodeID: nodeID, cfg: cfg, input: input, runtime: runtime,
 		apply: deploy.NewApplyService(input, runtime), counter: counter, calls: make(chan trafficApplyCall), done: make(chan struct{}), eligibilityCalls: make(chan eligibilityCall), nodeQuotaCalls: make(chan nodeQuotaCall), onlineCalls: make(chan onlineCall), confirmationCalls: make(chan confirmationCall), nodeResetCalls: make(chan nodeResetCall), nodeCycleCalls: make(chan nodeCycleCall)}
 }
 
@@ -123,6 +125,7 @@ func (o *trafficRuntime) run(ctx context.Context) {
 	lastUnavailable := ""
 	if o.db != nil && o.cfg.TrafficInterval > 0 {
 		result := o.scheduledTick(ctx, &window, &blocked)
+		o.recordStateRestoreStartup(result)
 		if result.err != nil && window != nil {
 			window.confirmable = false
 		}
@@ -139,7 +142,14 @@ func (o *trafficRuntime) run(ctx context.Context) {
 		if ctx.Err() != nil {
 			return
 		}
+		if o.stateFrozen {
+			<-ctx.Done()
+			return
+		}
 		select {
+		case call := <-o.stateCalls:
+			value, err := o.receiveState(call.ctx, call, &window, &blocked)
+			call.result <- stateCallResult{pack: value, err: err}
 		case <-ctx.Done():
 			return
 		case call := <-o.calls:
