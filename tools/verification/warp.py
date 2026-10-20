@@ -1486,6 +1486,9 @@ def workflow(args):
     assert all(cfg[key+'_port'] == spec['ports'][key] for key in ['direct','warp','api','client'])
     run = Path(args.out).resolve()
     if args.stage == 'prepare':
+        primary_source=cfg.get('source_runs',{}).get(cfg['source']) or cfg.get('prepared_local_run')
+        if cfg.get('source_runs',{}).get(cfg['source']) and cfg.get('prepared_local_run'):
+            assert Path(primary_source).resolve()==Path(cfg['prepared_local_run']).resolve(), 'conflicting primary source proof paths; no account action'
         other_source='import' if cfg['source']=='generate' else 'generate'
         assert cfg.get('source_runs',{}).get(other_source) or cfg.get('other_source_tag'), 'declare the second source input/tag before any account action'
         # Fail binary prerequisites before any new local account action.
@@ -1496,9 +1499,9 @@ def workflow(args):
         write(run/'input.json',cfg)
         # Reuse an already genuinely completed owner-local browser chain
         # without replaying its registration. The PM writes only this new out.
-        if cfg.get('prepared_local_run'):
+        if primary_source:
             local_args=argparse.Namespace(**vars(args));local_args.oracle_destination=args.oracle
-            local=local_runtime_fixture(local_args,cfg['prepared_local_run'],run/'local',cfg)
+            local=local_runtime_fixture(local_args,primary_source,run/'local',cfg)
         else:
             local = run/'local'
             assert cfg.get('ordinary_wireguard_userspace') is True, 'full new typed fixture requires explicit ordinary_wireguard_userspace=true'
