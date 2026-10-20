@@ -20,6 +20,8 @@ Task、SSH/SFTP、进程与结果保存方法；service bridge 取自
 PID/starttime/mount inode，并与宿主不同；canonical `/etc/xui`、
 `/var/lib/xui`、`/etc/systemd/system` 必须分别绑定本次私有目录。
 每次运行命令核对 bridge 文件摘要，bridge 自身也拒绝宿主 namespace。
+bridge 内原 Agent/Core 停止操作也以 pidfd 固定信号目标，先核该进程确属
+本次 namespace 且 executable 是本次 Agent/Core；私有 PID 文件本身不构成授权。
 按 PM 的 `pm11-storage-private-tmpfs-scope` 决定，整个新 run 放在私有 tmpfs：
 挂载锚点是原授权 `.../worker/` 或 `.../pm/`，新 run 是其中的子目录。
 宿主旧 run-01 被私有挂载遮盖，材料不读取、搬迁或修改它。已有锚点无宿主写入；
@@ -133,7 +135,15 @@ landing authorization 使用已有 `ssh_host/ssh_user/ssh_private_key`，
 source A0、landing A0、入口 B0/expiry，并用新连接验证；中心离线 B0 亦检查。
 这些新增阶段尚未获授权实跑；静态语法检查不是其结果。
 
+在线阶段保持一条实际 Relay 请求，直接读取固定官方 Core 的
+`statsgetallonlineusers`：source 是普通 stat key，landing 是内部 service key；
+同时原 owner snapshot 只把 source 普通 ID 投影到 Client 在线列表。
+部署失败阶段仅让本次私有 bridge 的下一次 Core start 返回失败，检查落地失败时
+source Apply 命令零新增、source 失败时 landing 原 applied Task 保持；恢复采用
+脚本明确的新 Deploy 请求，不冒充产品自动重试。UI 更新/显式解除引用/删除的
+浏览器操作已准备，完整包和受限重建组合仍待完成。
+
 `checkpoint.json` 只证明实际完成的首链；`result.json.remaining` 继续列出
-未完项目。完整维护 UI、受限重建、在线精确排除、两端完整包兼容及双向部署
-失败还须补齐并实际执行。没有 `complete:true`
+未完项目。完整维护 UI、受限重建、两端完整包兼容还须补齐；所有新增场景均须
+获独占时段后实际执行。没有 `complete:true`
 不得称完整交付；PM 的不同输入亲验由 PM 本人执行。

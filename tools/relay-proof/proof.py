@@ -189,6 +189,29 @@ def verify_originals(archive, manifest, destination):
             databases+=1
     return databases
 
+def bridge_process_guard(root,identity):
+    return """import os,signal
+from pathlib import Path
+def owned_pid_value(pid):
+ if not pid:return 0
+ p=Path('/proc')/str(pid)
+ try:
+  if p.joinpath('stat').read_text().rsplit(')',1)[1].split()[0]=='Z':return 0
+  assert os.readlink(p/'ns/mnt')==%r, 'service PID is outside owned namespace'
+  assert os.readlink(p/'exe').removesuffix(' (deleted)') in %r, 'service PID is not owned Agent/Core'
+  return pid
+ except FileNotFoundError:return 0
+def owned_pid(file):
+ return owned_pid_value(int(file.read_text())) if file.exists() else 0
+def owned_signal(pid,sig):
+ try:fd=os.pidfd_open(pid)
+ except ProcessLookupError:return
+ try:
+  if owned_pid_value(pid):signal.pidfd_send_signal(fd,sig)
+ except ProcessLookupError:pass
+ finally:os.close(fd)
+""" % (identity['namespace'],[root+'/bin/xray',root+'/bin/xnode-agent'])
+
 def bridge(root, identity):
     source=(REPO/'tools/client-observation-proof/node_runtime.go').read_text().split('const script = `',1)[1].split('`',1)[0]
     tree=ast.parse((REPO/'tools/verification/node-recovery.py').read_text())
@@ -197,6 +220,9 @@ def bridge(root, identity):
     source=source.replace("elif cmd=='start':", "elif cmd=='start':\n if (r/'fail-next-core-start').exists():\n  (r/'fail-next-core-start').unlink();sys.exit(29)")
     source=source.replace("argv=json.loads((r/'loaded.json').read_text());log=", "(r/('core-start-%d.json'%time.time_ns())).write_bytes((r.parent/'var/active.json').read_bytes())\n argv=json.loads((r/'loaded.json').read_text());log=")
     source=source.replace("r=Path(os.environ", isolation_check(root,identity)+"\nr=Path(os.environ",1)
+    source=source.replace("def pid(): return int((r/'pid').read_text()) if (r/'pid').exists() else 0",bridge_process_guard(root,identity)+"\ndef pid(): return owned_pid(r/'pid')")
+    source=source.replace("old=int(pfile.read_text()) if pfile.exists() else 0","old=owned_pid(pfile)")
+    source=source.replace("os.kill(old,signal.SIGTERM)","owned_signal(old,signal.SIGTERM)")
     return source
 
 def check_local_isolation(output):
@@ -235,6 +261,7 @@ def check_local_isolation(output):
     try:
         reject('cleanup-host-namespace',python_command(drain_namespace(identity)))
         reject('cleanup-stale-keeper',python_command(drain_namespace(stale)))
+        reject('bridge-unowned-service-pid',python_command(bridge_process_guard(str(root),identity)+'\nowned_signal('+str(process.pid)+',signal.SIGTERM)'))
         assert process.poll() is None
     finally:
         process.terminate();process.wait()
@@ -320,6 +347,9 @@ class Proof(original.Proof):
         return super().upload(relative,data,mode)
     def command_node(self,role,command,name,check=True):
         self.role=role;self.select(role);return self.remote_command(self.env()+command,role+'-'+name,namespace=True,check=check)
+    def http(self,method,path,name,value=None,data=None,headers=None,expected=200):
+        provider=node_original.Proof if '/restore' in path else original.Proof
+        return provider.http(self,method,path,name,value=value,data=data,headers=headers,expected=expected)
     def prepare(self,role):
         self.role=role;spec=self.f[role]
         profile=json.loads(pathlib.Path(self.args.node_profile if role=='source' else self.args.landing_authorization).read_text())
@@ -448,6 +478,29 @@ assert anchor.is_dir()
             evidence[role]={'mode':mode,'node':node,'ordinary_clients':value['clients'],'duplicate_updates':duplicate['ingest']['Updates']}
         self.save('accounting-exact.json',evidence)
         self.controller=self.start_controller('accounting-same-DB-key-reopen')
+    def online_services(self):
+        self.start_client()
+        held=self.command(['curl','--silent','--show-error','--max-time','120','--noproxy','','--socks5-hostname','127.0.0.1:'+str(self.f['socks_port']),'--data','owned-held-request','--output',str(self.out/'online-held.body'),'http://127.0.0.1:'+str(self.f['landing']['marker_port'])+'/hold-'+self.f['marker']],'online-held-request',background=True)
+        self.command_node('landing','for n in $(seq 1 100); do test ! -e '+self.remote+'/fixture/hold-entered || exit 0; sleep .1; done; exit 1','online-held-entered')
+        evidence={}
+        for role in ['source','landing']:
+            raw=self.command_node(role,'xray api statsgetallonlineusers --server=127.0.0.1:'+str(self.f[role]['api_port']),'online-official-keys')
+            keys=json.loads(raw)['users']
+            if role=='source':
+                assert keys==['user>>>'+self.f['client_stat_identity']+'>>>online']
+            else:
+                config=json.loads(self.command_node(role,'cat '+self.remote+'/var/active.json','online-active-config'))
+                inbound=next(i for i in config['inbounds'] if i['tag']==self.link['landing_inbound_id'])
+                stat=inbound['settings']['clients'][0]['email']
+                assert stat!=self.f['client_stat_identity'] and keys==['user>>>'+stat+'>>>online']
+            observed=self.snapshot(role,'online-owner-observation')['xray_online']
+            assert observed['error'] is None
+            assert observed['value']['client_ids']==([self.f['client_id']] if role=='source' else [])
+            evidence[role]={'actual_Core_keys':keys,'owner_online':observed['value']}
+        self.command_node('landing','touch '+self.remote+'/fixture/hold-release','online-release-held')
+        assert held.wait(timeout=15)==0
+        assert (self.out/'online-held.body').read_bytes()==self.f['marker'].encode()+b'R'*self.f['response_bytes']
+        self.stop_client();self.save('online-service-exclusion.json',evidence)
     def node_limit(self,role,quota,name):
         node=self.select(role)['node_id']
         result=self.http('PATCH','/api/v1/nodes/'+node+'/traffic-policy',name,value={'quota_bytes':quota,'node_usage_mode':self.f[role]['mode']})
@@ -483,6 +536,32 @@ assert anchor.is_dir()
         self.client_limit({'expires_at':None},'source-expiry-cleared')
         self.new_connection('source-expiry-cleared-marker',True)
         self.save('limits.json',{'node_A0':['source','landing'],'entry_B0':True,'entry_expiry':True,'center_offline_B0':True,'controlled_rebuild':'still pending; these checks do not prove reconstruction'})
+    def deploy_pair(self,name):
+        accepted=self.http('POST','/api/v1/relays/'+self.link['id']+'/deploy',name+'-accepted')
+        assert len(accepted)==2 and [t['node_id'] for t in accepted]==[self.landing_id,self.source_id]
+        return [self.task(t,name+'-'+role,120) for role,t in zip(['landing','source'],accepted)]
+    def apply_count(self,role,name):
+        code="from pathlib import Path\nprint(sum(line.startswith('xnode deploy apply ') for line in Path("+repr(self.remote+'/ssh-commands.log')+").read_text().splitlines()))"
+        return int(self.command_node(role,python_command(code),name))
+    def deployment_failures(self):
+        before=self.apply_count('source','before-landing-failure-apply-count')
+        self.command_node('landing','touch '+self.remote+'/service/fail-next-core-start','arm-landing-owned-start-failure')
+        landing,source=self.deploy_pair('landing-real-start-failure')
+        assert landing['status']=='failed' and landing['payload']['outcome']!='applied'
+        assert source['status']=='failed' and source['payload']['outcome']=='not_executed'
+        assert source['payload']['error_code']=='relay.landing_not_applied'
+        assert self.apply_count('source','after-landing-failure-apply-count')==before
+        restored=self.deploy_pair('explicit-deploy-after-landing-failure')
+        assert all(t['status']=='succeeded' and t['payload']['outcome']=='applied' for t in restored)
+        self.new_connection('marker-after-explicit-redeploy',True)
+        self.command_node('source','touch '+self.remote+'/service/fail-next-core-start','arm-source-owned-start-failure')
+        landing,source=self.deploy_pair('source-real-start-failure')
+        assert landing['status']=='succeeded' and landing['payload']['outcome']=='applied'
+        assert source['status']=='failed' and source['payload']['outcome']!='applied'
+        self.save('deployment-failure-order.json',{'landing_failure_source_apply_calls':0,'source_failure_landing_task':landing,'source_failure_source_task':source,'automatic_retry':False})
+        restored=self.deploy_pair('explicit-deploy-after-source-failure')
+        assert all(t['status']=='succeeded' and t['payload']['outcome']=='applied' for t in restored)
+        self.new_connection('marker-after-source-redeploy',True)
     def prepare_saved(self):
         source=self.select('source')['node_id'];landing=self.select('landing')['node_id']
         self.source_id,self.landing_id=source,landing
@@ -517,8 +596,27 @@ try {
   await fs.writeFile(s.out+'/browser-'+s.action+'-response.json',JSON.stringify(body,null,2));
   if(s.expected>=400){assert.equal(await panel.getByLabel('落地代理地址',{exact:true}).inputValue(),s.input.connection.landing_address);assert.equal(await panel.getByLabel('Relay source inbound '+s.input.source_inbound_id,{exact:true}).isChecked(),true);}
   else await panel.getByRole('region',{name:'Relay '+body.data.link.id,exact:true}).waitFor();
- }else if(s.action==='reopen'){
+ }else if(s.action==='reopen'||s.action==='reopen-updated'){
   await panel.getByRole('button',{name:'修改连接',exact:true}).click();assert.equal(await panel.getByLabel('落地代理地址',{exact:true}).inputValue(),s.input.connection.landing_address);assert.equal(await panel.getByLabel('Relay source inbound '+s.input.source_inbound_id,{exact:true}).isChecked(),true);
+  if(s.action==='reopen-updated')assert.equal(await panel.getByLabel('客户端 fingerprint',{exact:true}).inputValue(),s.input.maintenance_fingerprint);
+ }else if(s.action==='update'){
+  await panel.getByRole('button',{name:'修改连接',exact:true}).click();
+  await panel.getByLabel('客户端 fingerprint',{exact:true}).fill(s.input.maintenance_fingerprint);
+  const response=page.waitForResponse(r=>r.request().method()==='PATCH'&&new URL(r.url()).pathname.startsWith('/api/v1/relays/'));
+  await panel.getByRole('button',{name:'保存中转修改',exact:true}).click();const res=await response;assert.equal(res.status(),200);
+  await fs.writeFile(s.out+'/browser-update-response.json',JSON.stringify(await res.json(),null,2));
+ }else if(s.action==='detach'){
+  const editor=page.getByRole('textbox',{name:'inbounds',exact:true});
+  const inbounds=JSON.parse(await editor.inputValue());const selected=inbounds.find(i=>i.id===s.input.source_inbound_id);assert.ok(selected);selected.default_outbound_id='direct';
+  await editor.fill(JSON.stringify(inbounds,null,2));
+  const response=page.waitForResponse(r=>r.request().method()==='PATCH'&&new URL(r.url()).pathname==='/api/v1/nodes/'+s.source_id+'/draft');
+  await page.getByRole('button',{name:'Save Draft',exact:true}).click();const res=await response;assert.equal(res.status(),200);
+  await fs.writeFile(s.out+'/browser-detach-response.json',JSON.stringify(await res.json(),null,2));
+ }else if(s.action==='delete'||s.action==='delete-blocked'){
+  await panel.getByRole('button',{name:'删除中转',exact:true}).click();
+  const response=page.waitForResponse(r=>r.request().method()==='DELETE'&&new URL(r.url()).pathname.startsWith('/api/v1/relays/'));
+  await panel.getByRole('button',{name:'确认删除此中转',exact:true}).click();const res=await response;assert.equal(res.status(),s.expected);
+  await fs.writeFile(s.out+'/browser-'+s.action+'-response.json',JSON.stringify(await res.json(),null,2));
  }else if(s.action==='deploy'){
   const response=page.waitForResponse(r=>r.request().method()==='POST'&&new URL(r.url()).pathname.endsWith('/deploy'));
   await panel.getByRole('button',{name:'显式部署：先落地后入口',exact:true}).click();const res=await response;assert.equal(res.status(),200);await fs.writeFile(s.out+'/browser-deploy-response.json',JSON.stringify(await res.json(),null,2));
@@ -675,8 +773,8 @@ PY"""%self.remote
         print('CHECKPOINT '+str(self.out/'checkpoint.json'),flush=True)
         self.stop_client();self.start_client(wrong_service=True)
         self.traffic('ordinary-credential-at-service-denied',allowed=False);self.stop_client()
-        self.accounting();self.limits()
-        self.save('result.json',{'initial_real_chain':True,'accounting_and_live_limits':True,'remaining':['controlled restricted rebuild','strict online service exclusion','full-package source/landing compatibility','real landing/source failure ordering','maintenance UI and final release']})
+        self.online_services();self.accounting();self.limits();self.deployment_failures()
+        self.save('result.json',{'initial_real_chain':True,'accounting_and_live_limits':True,'online_service_exclusion':True,'actual_deployment_failure_order':True,'remaining':['controlled restricted rebuild','full-package source/landing compatibility','maintenance UI and final release']})
 
 def main():
     os.umask(0o077)
