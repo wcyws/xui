@@ -901,6 +901,7 @@ func validateRelayPatch(final map[string]any, config RawPatchConfig) error {
 					return err
 				}
 				mayMatch := !exists || scoped == nil
+				selectsInbound := false
 				if exists && scoped != nil {
 					values, err := rawPatchArrayValue(scoped, path+"/inboundTag")
 					if err != nil {
@@ -910,13 +911,17 @@ func validateRelayPatch(final map[string]any, config RawPatchConfig) error {
 					for _, v := range values {
 						if v == tag {
 							mayMatch = true
+							selectsInbound = true
 						}
 					}
 				}
 				if !mayMatch {
 					continue
 				}
-				if len(rule) != 3 || rule["type"] != "field" || rule["outboundTag"] != outboundTags[relay.OutboundID] {
+				// Three fields alone do not prove full entry coverage: the
+				// third field could be a domain/port/IP condition. Require
+				// the selected inbound, type and owned outbound exactly.
+				if !selectsInbound || len(rule) != 3 || rule["type"] != "field" || rule["outboundTag"] != outboundTags[relay.OutboundID] {
 					return rawPatchError(path, "rule precedes or changes the managed relay route", nil)
 				}
 				matched = true
