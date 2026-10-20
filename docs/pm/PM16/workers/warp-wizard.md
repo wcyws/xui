@@ -130,7 +130,7 @@ PM本人另以派前不同账户/input、新DB-key/profile执行正常生产两�
 
 完整三材料集成`bbad670a`，parent根缺失limit按实际string/null比较修正`565fe407`。PM按r4以Worker输入真实执行第一完整Node场景，全部远端executor仍PM：fresh636039168>=603979776及原normal/端口/adapter/private-bind/cgroup/三binary/准确14辅助文件17966bytes均核；原Web Compile/明确Push同Task `de303a5666fd97fa471242b935bcf870` succeeded/applied、同receipt/Core PID-start-binary-config及active全JSON==预封Compiler成立，direct off。WARP客户端阶段RSS205803520>原201326592，trace0字节，无curl_exit/UDP/A-B事实；0.5秒monitor的budget-failed:false未覆盖快速stage峰值，不能冒预算始终满足。原失败RPC stderr还被后续collect的last-ssh文件覆盖，不能冒其原件已保存，阶段RSS安全原件仍真实。
 
-57归档原件80064214bytes/SHA `d91403f8ef7ae1287cf527d325abd16afcbeb853b4892a1da7aec4a8916966cf`已PM独立完整读/hash，原3binary/base/immutable aux与本地来源账户/key保留，网络前后两份全库快照保全；独立normal/held keeper/限额核验和明确ACK后，原入口已精确释放本次keeper/private mount/new empty anchors/cgroup，端口空闲，normal Agent/Core/443 PID-start-exe-active-config、DNS及parent存在性/内容保持。原件只取PM `.local/normal-warp/worker-pine-full-caller-01/`；r4第一次数已消费，剩余1次只PM独立场景、active0，不重放失败。原Worker12–13继续普通材料RSS开销/唯一失败RPC保全/本地端口探测最小修正，未取得额外远端/预算范围；PM独立完整WARP用户TCP-UDP/A-B/施限恢复、错误peer纠正及最终验收/merge/生命周期仍未完成。
+57归档原件80064214bytes/SHA `d91403f8ef7ae1287cf527d325abd16afcbeb853b4892a1da7aec4a8916966cf`已PM独立完整读/hash，原3binary/base/immutable aux与本地来源账户/key保留，网络前后两份全库快照保全；独立normal/held keeper/限额核验和明确ACK后，原入口已精确释放本次keeper/private mount/new empty anchors/cgroup，端口空闲，normal Agent/Core/443 PID-start-exe-active-config、DNS及parent存在性/内容保持。原件只取PM `.local/normal-warp/worker-pine-full-caller-01/`；该阶段r4第一次数已消费；其后第二场及最终剩余次数只取下一节v1.7，不重放失败。原Worker12–13当时继续普通材料RSS开销/唯一失败RPC保全/本地端口探测最小修正，未取得额外远端/预算范围；PM独立完整WARP用户TCP-UDP/A-B/施限恢复、错误peer纠正及最终验收/merge/生命周期仍未完成。
 
 
 ### r4交回后的本地技术冻结与待决资源（v1.7）

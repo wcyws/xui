@@ -2,7 +2,7 @@
 
 ## 当前任务：正常 WARP 完整能力 #2147
 
-[完整合同 v1.7](workers/warp-wizard.md)冻结账户 Generate/Import、原local编辑保存编译和真实入口应用出口这一个结果，逐文件/current/catalog范围取原pm-allowlist revision4，产品范围仍revision1、导航仅revision2两格；revision3一次landing对照已完成交回且耗尽，revision4现授权两个准确新root/cgroup完整Node场景串行、全部远端仅PM。原v1.4普通材料技术及v1.5完整grant澄清满足后直接运行，无第二审批；PM审actual材料/adapter/准确auxiliary manifest/fresh容量与正常身份门槛不能省略。PM先发布合同和独立 `pm-maple-2147` 新账户来源/DB-key-profile/预期，创建唯一正式 detached Worker。Worker初始Sol/xhigh：跨域账户→原Compiler接线及受限资源隔离需共同判断；不设辅助agent或第二产品分支。
+[完整合同 v1.7](workers/warp-wizard.md)冻结账户 Generate/Import、原local编辑保存编译和真实入口应用出口这一个结果，逐文件/current/catalog范围取原pm-allowlist revision4，产品范围仍revision1、导航仅revision2两格；revision3一次landing对照已完成交回且耗尽，revision4原授权的两个准确新root/cgroup完整Node场景现均已消费并交回，全部远端仅PM；拟后续运行未授权。原v1.4普通材料技术及v1.5完整grant澄清满足后直接运行，无第二审批；PM审actual材料/adapter/准确auxiliary manifest/fresh容量与正常身份门槛不能省略。PM先发布合同和独立 `pm-maple-2147` 新账户来源/DB-key-profile/预期，创建唯一正式 detached Worker。Worker初始Sol/xhigh：跨域账户→原Compiler接线及受限资源隔离需共同判断；不设辅助agent或第二产品分支。
 
 PM独立首接缝事实保持：source同产物WARP超时，landing Core-only同一原bundle direct off/WARP on，原件核验/ACK/精确释放完成，不预设root cause。原r4两场完整Node现均已执行交回：Worker输入场景在direct off后WARP阶段RSS205803520>192MiB停止；PM不同输入场景在首个direct阶段RSS205553664>192MiB停止；两场原WebPush同Task真实applied及Core lifetime/full Compiler JSON关联成立，完整用户出口仍未证。第二场同次逐PID峰和两个失败RPC stderr保全，消失/proc PID的collect错误经只读精确核实后原out收集成功；57/56原件独立hash/ACK后精确释放、normal全指纹保持。r4剩余0/active0，不能借新out重用已消费root。原Worker继续v1.7本地exec sleep holder/已消失PID收集最小修正，保持原预算/生产链/5旧REMOTE；拟新两准确root/count沿原Supervisor decision，当前无新增runtime权。
 
