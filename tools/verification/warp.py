@@ -1264,13 +1264,20 @@ rows=[]
 for pid in {int(v) for v in cg.joinpath('cgroup.procs').read_text().split()}-{keeper['pid'],os.getpid()}:
  try:
   me=identity(pid);assert me['namespace']==keeper['namespace'],'unassociated child; keeper retained'
+  assert Path('/proc',str(pid),'cgroup').read_text().strip()=='0::/'+cg.name,'child cgroup changed; keeper retained'
   fd=os.pidfd_open(pid)
- except ProcessLookupError:continue
+ except (FileNotFoundError,ProcessLookupError):
+  assert not Path('/proc',str(pid)).exists(),'PID still present with unknown identity; keeper retained'
+  continue
  try:
-  check_identity(me);signal.pidfd_send_signal(fd,signal.SIGTERM)
+  check_identity(me)
+  assert Path('/proc',str(pid),'cgroup').read_text().strip()=='0::/'+cg.name,'child cgroup changed; keeper retained'
+  signal.pidfd_send_signal(fd,signal.SIGTERM)
   poll=select.poll();poll.register(fd,select.POLLIN)
   if not poll.poll(5000):
-   check_identity(me);signal.pidfd_send_signal(fd,signal.SIGKILL);assert poll.poll(5000)
+   check_identity(me)
+   assert Path('/proc',str(pid),'cgroup').read_text().strip()=='0::/'+cg.name,'child cgroup changed; keeper retained'
+   signal.pidfd_send_signal(fd,signal.SIGKILL);assert poll.poll(5000)
   rows.append(me)
  finally:os.close(fd)
 assert {int(v) for v in cg.joinpath('cgroup.procs').read_text().split()}<={keeper['pid'],os.getpid()},'task children remain'
