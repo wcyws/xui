@@ -10,6 +10,7 @@ import (
 
 	derrors "github.com/wcyws/xui/internal/contracts/errors"
 	contracttraffic "github.com/wcyws/xui/internal/contracts/traffic"
+	"github.com/wcyws/xui/internal/controller/backup"
 	domainbootstrap "github.com/wcyws/xui/internal/controller/bootstrap"
 	domaincertificates "github.com/wcyws/xui/internal/controller/certificates"
 	domainclients "github.com/wcyws/xui/internal/controller/clients"
@@ -66,6 +67,7 @@ type NodePollingScheduler interface {
 // compose a Controller plus the optional dashboard summary reader and
 // NodePollingScheduler. The caller owns every resource's lifecycle.
 type Dependencies struct {
+	ControllerRecovery     *backup.RecoveryService
 	DB                     *sql.DB
 	SecretCodec            domaincredentials.SecretCodec
 	DashboardSummaryReader controllerdashboard.SummaryReader
@@ -232,6 +234,7 @@ func BuildController(deps Dependencies) (*Controller, error) {
 	}
 	nodeDetail := domainnodes.NewNodeDetailReader(nodeRepository, telemetry.NewSavedObservationViewReader(storesnapshots.NewRepository(deps.DB, transactor)))
 	services := httpapi.Services{
+		ControllerRecovery:         deps.ControllerRecovery,
 		Certificates:               certificateService,
 		NodeCards:                  nodeCards,
 		NodeProber:                 probeService,

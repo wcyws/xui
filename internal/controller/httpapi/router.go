@@ -5,6 +5,7 @@ import (
 	"log/slog"
 	"net/http"
 
+	"github.com/wcyws/xui/internal/controller/backup"
 	domaincertificates "github.com/wcyws/xui/internal/controller/certificates"
 	controllerdashboard "github.com/wcyws/xui/internal/controller/dashboard"
 	bootstraphttp "github.com/wcyws/xui/internal/controller/httpapi/bootstrap"
@@ -16,6 +17,7 @@ import (
 	httpdrafts "github.com/wcyws/xui/internal/controller/httpapi/drafts"
 	exporthttp "github.com/wcyws/xui/internal/controller/httpapi/export"
 	nodehttp "github.com/wcyws/xui/internal/controller/httpapi/nodes"
+	recoveryhttp "github.com/wcyws/xui/internal/controller/httpapi/recovery"
 	securityhttp "github.com/wcyws/xui/internal/controller/httpapi/security"
 	systemopshttp "github.com/wcyws/xui/internal/controller/httpapi/systemops"
 	taskhttp "github.com/wcyws/xui/internal/controller/httpapi/tasks"
@@ -27,7 +29,7 @@ const (
 	// EventRouterBuilt identifies the single construction-time router log.
 	EventRouterBuilt = "HTTP_ROUTER_BUILT"
 
-	routerRouteCount = 78
+	routerRouteCount = 81
 )
 
 // Services is the caller-owned dependency bundle for BuildRouter. It contains
@@ -35,6 +37,7 @@ const (
 // create/list/update/SSH test, Task read/list, and system operation service
 // seams, the optional dashboard summary reader, and the injected SPA handler.
 type Services struct {
+	ControllerRecovery         *backup.RecoveryService
 	Certificates               *domaincertificates.Service
 	NodeTrafficHistoryReader   dashboardhttp.NodeTrafficHistoryReader
 	ClientTrafficHistoryReader dashboardhttp.ClientTrafficHistoryReader
@@ -108,6 +111,9 @@ type Services struct {
 // services, repositories, databases, or other process dependencies.
 func BuildRouter(services Services) http.Handler {
 	api := http.NewServeMux()
+	api.Handle("POST /api/v1/backup/controller", recoveryhttp.NewControllerHandler(services.ControllerRecovery, "backup"))
+	api.Handle("POST /api/v1/restore/controller/preview", recoveryhttp.NewControllerHandler(services.ControllerRecovery, "preview"))
+	api.Handle("POST /api/v1/restore/controller", recoveryhttp.NewControllerHandler(services.ControllerRecovery, "restore"))
 	api.Handle("GET /api/v1/nodes/{id}/scope-history", dashboardhttp.NewNodeScopeHistoryHandler(services.NodeScopeHistoryReader))
 	api.Handle("GET /api/v1/nodes/{id}/resource-history", dashboardhttp.NewNodeResourceHistoryHandler(services.NodeResourceHistoryReader))
 	api.Handle("GET /api/v1/nodes/{id}/traffic-history", dashboardhttp.NewNodeTrafficHistoryHandler(services.NodeTrafficHistoryReader))
