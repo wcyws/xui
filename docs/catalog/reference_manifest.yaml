@@ -349,6 +349,14 @@ repositories:
     commit: 5ca6f4b7d4dc20a881d4330e498892697627ec0c
     files: [infra/conf/log.go, infra/conf/transport_method.go, infra/conf/transport_internet.go, transport/internet/memory_settings.go, transport/internet/config.go, transport/internet/splithttp/dialer.go, transport/internet/splithttp/client.go, transport/internet/splithttp/config.go, transport/internet/splithttp/hub.go, transport/internet/dialer.go, transport/internet/system_dialer.go]
 
+  normal_warp_2147:
+    document: docs/pm/PM16/workers/warp-wizard.md
+    commit: 5ca6f4b7d4dc20a881d4330e498892697627ec0c
+    full_files_read: [infra/conf/wireguard.go]
+    partial_units_read: ["proxy/wireguard/client.go:86-139,344-411", "proxy/wireguard/bind.go:94-146"]
+    adopted: original parser/runtime semantics and official v26.7.28 binary; independent noKernelTun userspace and domainStrategy typed mapping; old Interface and Workers unchanged
+    code_copied: false
+    runtime_boundary: official asset digest and binary version verified; complete unmodified compiler output and actual WARP egress still require this task proof
 - id: 3x-ui
   repository: MHSanaei/3x-ui
   local_path: reference_projects/MHSanaei__3x-ui
@@ -491,6 +499,17 @@ repositories:
     commit: 2730e4d071ae7d05225d44930463fccfa89b630e
     files: [frontend/src/schemas/protocols/stream/xhttp.ts, frontend/src/schemas/protocols/stream/index.ts, frontend/src/pages/xray/outbounds/transport/xhttp.tsx, frontend/src/schemas/forms/outbound-form.ts, frontend/src/lib/xray/stream-wire-normalize.ts, frontend/src/lib/xray/outbound-form-adapter.ts]
 
+  normal_warp_2147:
+    document: docs/pm/PM16/workers/warp-wizard.md
+    commit: 2730e4d071ae7d05225d44930463fccfa89b630e
+    license: GPL-3.0
+    full_files_read: [internal/web/service/integration/warp.go, frontend/src/pages/xray/overrides/WarpModal.tsx, internal/util/wireguard/wireguard.go]
+    partial_units_read: ["internal/web/controller/xray_setting.go:181-220", "internal/web/service/setting.go:547-559"]
+    transplanted_units: ["warp.go:41-135,251-304 registration and credentialed GET/request units", "WarpModal.tsx:53-66,128-158 same-response mapping"]
+    necessary_adaptations: caller context, safe errors and direct client, original XUI key provider plus Std Base64 adaptation, typed WG return and explicit local Add; no upstream global SetWarp
+    license_retention: internal/controller/warp/LICENSE.3x-ui
+    rejected: global setting or proxy fallback, raw error-secret output, Plus or rotation, fixed tag and final-JSON serializer, duplicate key generator
+    actual_api_fact: PM direct single v0a4005 POST and same-account GET both 200 with key-device-config association; not a compiler or tunnel proof
 - id: remnawave
   repository: remnawave/panel
   local_path: reference_projects/remnawave__panel
@@ -605,6 +624,14 @@ repositories:
     adopted: explicit hostname and DNS-01 issuance, installation paths and separate TLS file form
     rejected: secret printing, implicit wildcard or CA, auto-upgrade, reloadcmd and Controller HTTPS takeover, chmod755
     checkout_fact: fixed raw files were read; no full X-Panel checkout was materialized
+  normal_warp_2147:
+    document: docs/pm/PM16/workers/warp-wizard.md
+    commit: 2448d1bcbe2056e3014a6fef38ad095755fd1dd2
+    full_files_read: [web/service/warp.go, web/html/modals/warp_modal.html, web/controller/xray_setting.go]
+    adopted: preparation and explicit local Add separate from template save, behavior comparison only
+    rejected: v0a2158 client, ForceIP with noKernelTun false, string final-JSON writer, global credential store and ignored errors
+    code_copied: false
+    checkout_fact: fixed raw files read only; no clone or product-network proof from this Reference
 - id: xray-install
   repository: XTLS/Xray-install
   local_path: reference_projects/XTLS__Xray-install
@@ -771,3 +798,18 @@ repositories:
   checkout_status: checked_out_branch
   checked_out_branch: master
   last_verified: '2026-10-19'
+
+- id: wgcf-warp-2147
+  repository: ViRb3/wgcf
+  local_path: null
+  pinned_commit: de6bba7147dc965a1b8e4de113a709750697ccea
+  license: MIT
+  checkout_status: fixed_source_read_only
+  users: [PM05, PM16]
+  document: docs/pm/PM16/workers/warp-wizard.md
+  full_files_read: [config/config.go, cmd/generate/generate.go, wireguard/profile.go, LICENSE]
+  partial_units_read: ["cmd/shared/shared.go:63-91", "cloudflare/api.go:1-137,273-290"]
+  adopted: existing account device_id-access_token-private_key input and authenticated GET flow; profile is not account original
+  rejected: full SDK or CLI, global auth client, unproven uTLS/version fallback or dependency, profile-derived guessed reserved
+  code_copied: false
+  external_api_boundary: XUI uses the separately proven fixed 3x-ui single API; wgcf transport was read for difference only and not executed

@@ -73,4 +73,4 @@
 
 ## 当前 consumer 与保留字段
 
-C11-F04 已调用本 builder；PM06 C17-F03 已消费 WireGuard arm。`Interface` 为 opaque selector/hint，不是 `noKernelTun` 或 runtime tun 名；`Workers int32` 为中性 tuning hint，0 表示未设置，负值拒绝。二者仍保留在 typed IR；当前 `compiler/outbounds.go:renderWireGuardSettings` 不输出这两个字段，不能宣称目标 Core 支持。是否需要额外产品处理已报 Supervisor，本轮不删除字段或改变运行行为。
+C11-F04 已调用本 builder；PM06 C17-F03 已消费 WireGuard arm。[#2147 的当前合同](../../PM16/workers/warp-wizard.md)只新增 typed `NoKernelTun bool/no_kernel_tun`、`DomainStrategy string/domain_strategy`，沿原 struct clone、Save/Frozen/BuildNodeIR 传入 renderer；true/非空分别输出对应 Core 字段，旧 zero 保原省略。账户生成/导入归独立 C13-F13 网络 service，本 builder 不连接外部 API、DB 或 SSH。`Interface` 为 opaque selector/hint，不是 `noKernelTun` 或 runtime tun 名；`Workers int32` 为中性 tuning hint，0 表示未设置，负值拒绝。二者仍保留在 typed IR；当前 `compiler/outbounds.go:renderWireGuardSettings` 不输出这两个字段，不能宣称目标 Core 支持。是否需要额外产品处理已报 Supervisor，本轮不删除字段或改变运行行为。

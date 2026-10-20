@@ -1,5 +1,15 @@
 # PM16 表单 Reference
 
+## 正常 WARP 向导 #2147
+
+[唯一合同](workers/warp-wizard.md)记录所用完整单元、必要适配与真实证明边界。PM本人完整读 fixed 3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e` 的 integration/warp.go、WarpModal.tsx、Go WireGuard util，并读 controller warp action / NewProxiedHTTPClient；所用核心文件/GPL原件与pinned Git blob逐一实核相同。直接移植注册/GET/单次HTTP及同次映射，调用现C15-F05改Std Base64；只去被移植单元自己的全局SetWarp，改ctx/安全错误/typed返回。GPL v3原许可随provider保留。不采用Plus/rotation/全局setting-proxy-fallback/fixed tag或最终JSON序列化，不删除XUI业务。
+
+fixed wgcf `de6bba7147dc965a1b8e4de113a709750697ccea` 的 config、generate、profile、shared账户三字段检查/上下文及GetSourceDevice用于已有账户Import：三原件字段→一次GET，profile不是账户原件。MIT全文已读；未复制其SDK/CLI/全局auth client/uTLS或endpoint fallback。PM的所选旧API实际返回endpoint.host，无需另加helper或依赖。fixed X-Panel `2448d1bcbe2056e3014a6fef38ad095755fd1dd2` 的 WARP service/modal/controller完整只读比较：采用准备-Add-保存分离，不采用旧v0a2158/ForceIP/noKernelTun:false/字符串拼JSON或忽略错误；没有复制该方向代码。
+
+pinned Xray `5ca6f4b7d4dc20a881d4330e498892697627ec0c` 的完整WG parser及client tun/resolve、bind reserved/endpoint实际consumer确定两独立scalar：true走gVisor userspace，ForceIPv4v6先选存在v4而非握手失败重试，原完整Compiler JSON自身输出；Interface/Workers原义保持。官方linux64包SHA256/版本实核，复用官方二进制不fork Core。Cloudflare [consumer Linux trace](https://developers.cloudflare.com/warp-client/get-started/linux/)仅为warp=on观察口径，不证明非公开注册协议。
+
+PM初始亲证同一固定3x-ui单一注册POST200/同账户GET200、公钥设备配置关联与三reserved字节；完整Compiler/userspace实际出口与正常UI消费仍须本题Worker材料/PM独立新输入实证。旧#1911/#1946/#2105证明不扩大；精确原件、真实采用文件与产品证据只在本题原Issue/assigned受限材料，不复制全部Reference仓库或老验收。
+
 ## 普通两 P0 入站显式本地单删 #2124
 
 PM 本人只读核 clean 固定 3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e`：`frontend/src/pages/inbounds/InboundsPage.tsx:477` 明确对象确认后 POST；`internal/web/controller/inbound.go:188` → `service/inbound.go:1355` 在 transaction 中经 `client_link.go:307` 删真实 ClientInbound 联结、不删全局身份，再删配置/Host并清 SubBalancer；提交后 `internal/web/runtime/local.go:104` → `internal/xray/api.go:161` 按 tag 尝试 runtime 移除，失败才安排重启。中心成功与运行结果分开。

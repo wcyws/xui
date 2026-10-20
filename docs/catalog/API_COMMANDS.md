@@ -9,6 +9,8 @@
 | Method | Route | Handler/registry | Service | Owner |
 |---|---|---|---|---|
 | POST | `/api/v1/security/reality/short-id` | C15-F06 附属 NewRealityShortIDHandler（无新 Function ID） | GenerateRealityShortID | PM06；integrating writer only，永久PM00/PM16 owner不变 |
+| POST | `/api/v1/warp/generate` | C13-F13附属WARP handler；C02-F01注册，无新ID | PrepareWARPParameters generate | PM05 provider / PM00 HTTP；integrating PM16 #2147 |
+| POST | `/api/v1/warp/import` | C13-F13附属WARP handler；C02-F01注册，无新ID | PrepareWARPParameters import | PM05 provider / PM00 HTTP；integrating PM16 #2147 |
 | GET | `/api/v1/nodes` | C02-F08 | C03-F05 | PM02 |
 | POST | `/api/v1/nodes` | C02-F09 | C03-F01 | PM02 |
 | GET | `/api/v1/nodes/{id}` | C02-F10：bodyless/no-store | C03-F04：同库Node及可空已保存完整观察，含可缺xray_online安全身份/时间段，零SSH/零写 | PM02；[#2011合同](../pm/PM09/workers/node-latest-details.md)，C29-F01 [Dashboard资源](../pm/PM16/workers/dashboard-node-resources.md)及[最近在线身份 #2075](../pm/PM09/workers/node-online-observation.md)同份GET消费 |
@@ -650,3 +652,16 @@ Node request 为NDJSON：`schema_version:"command.xui/v1"`、`request_id`、`com
 公开 `xnode init --json --node-id ... --agent-binary ... --core-type xray --api-address ...` 写同源canonical配置；缺新增Core/API时仍保旧init行为并明确config未写。内部 `xnode bootstrap-managed --json` 仅消费Controller冻结stdin，负责已校验资产、归属冲突、原新库counter、官方config test、实际启动和fresh health/snapshot。管理成功不是业务revision/策略ready，缺source自治仍unavailable。
 
 `tools/release/xnode/build-artifacts.sh <version> <outDir>` 同head构建linux amd64/arm64的xnode和xnode-agent四资产，以及含source_commit的manifest.json与SHA256SUMS。PM在clean精确实现H运行 `tools/release/xnode/publish.sh <new-vTag> <H>`：仅Contents API新增公共 `wcyws/xui-releases/releases/<tag>.json` 为manifest原字节，取得metadata R→新tag指向R→draft附六资产/API digest核验→公开显式prerelease；不push私有Git对象/源码/历史；真实HTTP→节点自下载验收后PM用 `gh release edit <tag> --repo wcyws/xui-releases --prerelease=false --latest=false` 原资产转正式。禁止替换同tag资产；失败候选保留诊断，新修复用新tag。Worker只代码/构建，不执行发布。
+
+## 正常 WARP 账户参数 #2147
+
+完整 [唯一合同](../pm/PM16/workers/warp-wizard.md#冻结-http-与账户输入输出)冻结两附属入口；接口表不代表生产已经亲验。原 common Result、request_id、Cache-Control:no-store，成功HTTP200 `{account,wireguard}`。account原件为device_id/access_token/private_key/license_key/client_id；wireguard直接复用typed WireGuardConfig，不能把账户token/id放进Document或raw patch。
+
+| 路由 | 唯一业务输入 | 实际动作与错误 |
+|---|---|---|
+| POST `/api/v1/warp/generate` | 正常JSON `{}`，无业务字段/别名；unknown object字段沿原decoder忽略 | 原C15-F05生成配对/Std Base64后一次固定3x-ui注册POST，返回同次原件/config映射；不再GET另一份配置 |
+| POST `/api/v1/warp/import` | 精确三非空白string：`device_id/access_token/private_key`；原值不trim/改编码，无输入别名，unknown object字段沿原decoder忽略 | 一次path-escaped device ID的Bearer GET，无注册/换key/旧账户管理 |
+
+顶层null均400 INVALID_ARGUMENT；import三项missing/null/空白400 INVALID_ARGUMENT；空body/错误JSON/非对象/错误成员类型/尾随400 API_BAD_JSON。服务缺失或上游transport/非2xx/无效或不完整同次配置503 UNAVAILABLE，安全operation/category/status不回显raw body/token/key/device URL；普通内部失败沿原500 INTERNAL_ERROR，无假参数或partial成功。
+
+生成需同次id/token/account license string，配置需至少一实际地址、第一peer真实key/endpoint.host、client_id正好三解码字节；返回v4/32-v6/128、原private key、Base64 reserved、MTU1420、no_kernel_tun=true/domain_strategy=ForceIPv4v6。零DB/SSH/Task/Save/Compile/Apply，ctx只取消本地等待，不承诺远端未注册，不自动重试/轮换/注销。正常向导先Prepare，明确Add才新local，原Save才中心持久；显式账户本地下载、原控件重开/完整Compile、入口IDroute/网页Push-applied/真实WARP分别实证，旧private_key明文typed存储合同不改。

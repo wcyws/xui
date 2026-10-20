@@ -195,7 +195,7 @@ ZSB-R06 [#291](https://github.com/wcyws/xui/issues/291) / [PR #1265](https://git
 
 现有 C17-F03/04/05/08 及 Transport/Security/Advanced 能力按真实源码与 current Function 合同使用；早期有效基础证据：[C14-F01](workers/c14-f01-create-transport-299.md)、[C14-F03](workers/c14-f03-validate-transport-337.md)、[C15-F06](workers/c15-f06-generate-reality-short-id-305.md)。
 
-[C17-F03 WireGuard 字段边界](workers/C17-F03.md#wireguard-neutral-and-output-boundary)：PM05 typed neutral IR 保留 `Interface`/`Workers`，当前 renderer 不输出二者，也不映射为 `noKernelTun` 或 Sockopt `Interface`。持久预览链已接通不代表这两个字段获得目标 Core 输出支持；有效模型字段和原 Reference 证据继续保留。
+[C17-F03 WireGuard 字段边界](workers/C17-F03.md#wireguard-neutral-and-output-boundary)沿 [#2147 合同](../PM16/workers/warp-wizard.md)增加独立 `NoKernelTun`/`DomainStrategy` typed→wire 接缝，true/非空输出 `noKernelTun/domainStrategy`，旧 zero 保持省略；原完整 Compiler 输出是唯一运行产物，探针不补写最终 JSON。账户 producer 调现 C15-F05并由调用方作 RawURL→Std Base64，C15 provider 行为不变；实际隧道证明只取新任务。PM05 typed neutral IR 保留 `Interface`/`Workers`，当前 renderer 不输出二者，也不映射为 `noKernelTun` 或 Sockopt `Interface`。持久预览链已接通不代表这两个字段获得目标 Core 输出支持；有效模型字段和原 Reference 证据继续保留。
 
 ## 下游交接
 

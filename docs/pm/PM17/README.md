@@ -121,6 +121,8 @@
 
 ## 当前领域合同
 
+- [#2147 WARP 合同](../PM16/workers/warp-wizard.md)复用原 `outbound.WireGuardConfig` 在 Document、Patch、Save/Get、CompileFrozen/outboundCarriers 中透传 NoKernelTun bool / DomainStrategy string；无需第二 DTO、schema 或迁移。账户 token/device_id 不进 Document，派生运行 private_key 仍按现 typed 明文 JSON 保存，不冒 SecretCodec 加密；原 Save≠Compile≠Push、身份/Binding/A-B/历史及 applied 保持。
+
 - [#2095 独立 DownloadSettings](../PM06/workers/xhttp-download-settings.md#实际实现材料与-pm-独立验收)已复用原 typed Document Save/Get、CompileFrozen→BuildNodeIR 的 VLESS 聚合传递；one-level download_settings用原叶类型，不改 Save/Frozen/schema/API/身份来源。PM独立正常表单全authored保存、新Controller/profile回读和完整十二成员Compile已通过；全46schema/22表42行含BLOB保持，Save仅目标document/version/time各+1。原short transaction/applied/revision/Client-Binding/独立A-B/历史保持，nil/null按原typed规范化；空对象保存后的空Kind可经明确Use正常恢复。TLS下载正负控不推Node applied，旧QUIC wire未修边界取任务。
 - [#2093 完整 RAW 合同](../PM06/workers/raw-transport-fields.md)沿原 typed Document Save/Get、同库重开、CompileFrozen→BuildNodeIR→C17-F02/F03→C14-F04 消费新增 RAW 十叶/多值 headers。可选 nil/null 由 typed 编码省略，明确 false/空串/[]/{} 保留；local 词法保真不等于 DB 原文保真。无新保存 API/schema/迁移/身份来源；身份/Binding、独立 A-B、历史/applied/revision/Task 及 Save≠Compile≠Push 保持。
 
