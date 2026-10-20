@@ -1125,11 +1125,7 @@ def full_auxiliary(run, local, cfg, spec):
              'g=runpy.run_path('+repr(root+'/service-guard.py')+');g["service_guard"]()\n'
              'command=os.environ["SSH_ORIGINAL_COMMAND"]\n'
              'def record(event,code=None):\n with open('+repr(root+'/ssh-commands.jsonl')+',"a") as f:f.write(json.dumps({"at_ns":time.time_ns(),"pid":os.getpid(),"event":event,"command":command,"exit":code})+"\\n")\n'
-             'record("start")\np=subprocess.Popen(command,shell=True,executable="/bin/sh",start_new_session=True)\n'
-             'try:g["record_process"](p.pid)\nexcept FileNotFoundError:\n if p.poll() is None:raise\n'
-             'def stop(sig,frame):\n g["terminate_command"](p.pid)\n'
-             'signal.signal(signal.SIGTERM,stop)\nsignal.signal(signal.SIGHUP,stop)\n'
-             'code=p.wait()\nrecord("end",code)\nraise SystemExit(code)\n')
+             'record("start")\nos.execv(\'/bin/sh\',[\'sh\',\'-c\',command])\n')
     ssh_config = ('Port '+str(port['ssh'])+'\nListenAddress 0.0.0.0\nHostKey '+root+'/host_key\nPidFile '+root+'/sshd.pid\nAuthorizedKeysFile '+root+'/authorized_keys\n'
                   'PermitRootLogin yes\nPasswordAuthentication no\nPubkeyAuthentication yes\nUsePAM no\nStrictModes no\n'
                   'Subsystem sftp /usr/lib/openssh/sftp-server\nForceCommand '+root+'/ssh-command\n')
