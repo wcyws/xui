@@ -310,6 +310,9 @@ class Proof(original.Proof):
         ports=[self.f['http_port'],self.f['socks_port']]+[self.f[r][k] for r in ['source','landing'] for k in ['ssh_port','api_port','inbound_port','marker_port']]
         if not all(low<=p<low+100 for p in ports): raise ValueError('use assigned role ports')
         if not self.f['run_name'].replace('-','').isalnum(): raise ValueError('run_name must identify one new owned directory')
+        if self.f['source']['host']==self.f['landing']['host']:raise ValueError('two independent authorized hosts required')
+        if self.f['connection']['landing_port']!=self.f['landing']['inbound_port']:raise ValueError('advertised port must match the reserved landing inlet')
+        if self.f['maintenance_fingerprint']==self.f['connection']['fingerprint']:raise ValueError('maintenance must use a different explicit fingerprint')
         self.remote=prefix+self.f['run_name']; self.hosts=[]; self.processes=[]; self.executions=[]; self.record_lock=threading.Lock(); self.admin=None; self.keeper=None
         self.anchor=prefix.rstrip('/')
         self.runtime_budget=self.f['runtime_budget_bytes'];self.package_budget=self.f['package_budget_bytes']
@@ -317,7 +320,7 @@ class Proof(original.Proof):
         binaries=[pathlib.Path(p) for p in [args.xnode,args.agent,args.core]]
         self.binary_bytes=sum(p.stat().st_size for p in binaries)
         assert min(self.runtime_budget,self.package_budget,self.process_memory)>0
-        self.planned_bytes=2*self.binary_bytes+pathlib.Path(args.agent).stat().st_size+self.runtime_budget+self.package_budget
+        self.planned_bytes=max(2*self.binary_bytes, self.binary_bytes+pathlib.Path(args.agent).stat().st_size+self.runtime_budget+self.package_budget)
         assert self.tmpfs_bytes>=self.planned_bytes+1048576
         self.binary=pathlib.Path(args.binary).resolve(); self.database=self.out/'controller.db'; self.key=self.out/'controller-key'
         self.key.write_text(base64.b64encode(os.urandom(32)).decode()+'\n'); self.key.chmod(0o600)
@@ -562,6 +565,129 @@ assert anchor.is_dir()
         restored=self.deploy_pair('explicit-deploy-after-source-failure')
         assert all(t['status']=='succeeded' and t['payload']['outcome']=='applied' for t in restored)
         self.new_connection('marker-after-source-redeploy',True)
+    def package_capacity(self,role,name):
+        code="""import os,json
+from pathlib import Path
+root=Path(%r)
+size=sum(p.stat().st_size for p in root.rglob('*') if p.is_file() and not p.is_symlink())
+# Original capture copies full dependencies and DB, then writes compressed
+# output; preview stages an uploaded archive and its expanded members.
+required=3*size
+assert required<=%d, 'declared package budget does not cover current complete input'
+fs=os.statvfs(root)
+assert fs.f_bavail*fs.f_frsize>=required+%d, 'actual tmpfs lacks complete package workspace'
+print(json.dumps({'current_files_bytes':size,'required_package_workspace':required,'available':fs.f_bavail*fs.f_frsize}))
+"""%(self.remote,self.package_budget,self.runtime_budget)
+        self.command_node(role,python_command(code),name+'-capacity')
+        local=os.statvfs(self.out)
+        assert local.f_bavail*local.f_frsize>=self.package_budget*3,'local full-package retention capacity insufficient'
+    def packages(self,name):
+        result={}
+        for role in ['source','landing']:
+            self.node_id=self.select(role)['node_id'];self.role=role
+            self.package_capacity(role,name+'-'+role)
+            path=node_original.Proof.download(self,name+'-'+role)
+            with tarfile.open(path,'r:gz') as archive:
+                manifest=json.load(archive.extractfile('manifest.json'))
+            services=manifest['services']
+            assert len(services)==1 and services[0]['role']==role
+            assert services[0]['link_id']==self.link['id'] and services[0]['version']==self.link['version']
+            assert len(manifest['members'])==(1 if role=='source' else 0)
+            preview=node_original.Proof.package_post(self,path,name+'-'+role+'-compatible',preview=True)
+            assert preview['compatible'] and preview['manifest']['services']==services
+            result[role]=path
+        return result
+    def reject_packages(self,packages,name):
+        with sqlite3.connect(self.database) as db:
+            before=db.execute('SELECT COUNT(*) FROM tasks').fetchone()[0]
+        for role,path in packages.items():
+            self.node_id=self.select(role)['node_id'];self.role=role
+            node_original.Proof.package_post(self,path,name+'-'+role,preview=True,expected=400)
+        with sqlite3.connect(self.database) as db:
+            assert db.execute('SELECT COUNT(*) FROM tasks').fetchone()[0]==before
+    def restricted_package_rebuild(self,path):
+        self.client_limit({'quota_bytes':0},'package-current-B0')
+        self.new_connection('package-current-B0-denied',False)
+        self.role='source';self.node_id=self.source_id;self.select('source')
+        before=node_original.Proof.current_counters(self,'source-before-restricted-rebuild')
+        source_before=json.loads(self.command_node('source',python_command(original_manifest(self.remote+'/var/state.db.bundles')),'source-before-rebuild-bundles'))
+        ledger=self.ledger()
+        self.package_capacity('source','restricted-rebuild')
+        accepted=node_original.Proof.package_post(self,path,'restricted-rebuild-admission',expected=202)
+        result=self.task(accepted,'restricted-rebuild-task',120)
+        assert result['status']=='succeeded' and result['payload']['outcome']=='complete'
+        assert result['payload']['installed']['current_preserved']
+        after=node_original.Proof.current_counters(self,'source-after-restricted-rebuild')
+        current=result['payload']['preparation']['current']
+        expected={('node',self.source_id):[current['node']['inbound_total'],current['node']['outbound_total'],current['node']['cycle_usage']]}
+        for scope,field in [('client','clients'),('inbound','inbounds'),('outbound','outbounds')]:
+            for row in current[field]:expected[(scope,row['scope_id'])]=[row['uplink_total'],row['downlink_total'],row['cycle_usage']]
+        assert expected=={tuple(row[:2]):row[2:5] for row in after['counters']}
+        def document(value):
+            try:return json.loads(value)
+            except ValueError:return json.loads(base64.b64decode(value))
+        assert before['policy'][0][:2]==after['policy'][0][:2]
+        assert document(before['policy'][0][2])==document(after['policy'][0][2])
+        keys=['traffic.node_cycle_epoch','traffic.node_a_cycle','traffic.node_quota']
+        assert {r[0]:r[1] for r in before['traffic_meta'] if r[0] in keys}=={r[0]:r[1] for r in after['traffic_meta'] if r[0] in keys}
+        source_after=json.loads(self.command_node('source',python_command(original_manifest(self.remote+'/var/state.db.bundles')),'source-after-rebuild-bundles'))
+        assert source_before and all(source_after.get(key)==value for key,value in source_before.items())
+        booked=self.ledger()
+        assert booked['history'][:len(ledger['history'])]==ledger['history']
+        assert all(new>=old for new,old in zip(booked['usage'],ledger['usage']))
+        # Direct adaptation of node-recovery.first_rebuild_denied: observe
+        # every actual first-start file after the original stop boundary.
+        cut=result['payload']['preparation']['core_stopped_at']
+        cutoff=int(dt.datetime.fromisoformat(cut.replace('Z','+00:00')).timestamp()*1_000_000_000)
+        code="import json\nfrom pathlib import Path\nr=Path("+repr(self.remote+'/service')+")\nprint(json.dumps([{'file':p.name,'config':json.loads(p.read_text())} for p in sorted(r.glob('core-start-*.json')) if int(p.stem.split('-')[-1])>="+str(cutoff)+"]))"
+        starts=json.loads(self.command_node('source',python_command(code),'restricted-first-starts'))
+        assert starts
+        for start in starts:
+            inbound=next(i for i in start['config']['inbounds'] if i['tag']==self.f['source_inbound_tag'])
+            assert inbound['settings']['clients']==[]
+        self.new_connection('restricted-rebuild-denied',False)
+        self.stop_controller(self.controller,'restricted-rebuild-center-offline');self.controller=None
+        self.new_connection('restricted-rebuild-offline-denied',False)
+        confirmation=self.snapshot('source','restricted-rebuild-owner')['runtime_confirmation']
+        assert confirmation['error'] is None and not confirmation['value']['confirmed']
+        self.save('restricted-rebuild.json',{'Task':result['id'],'first_start_files':[v['file'] for v in starts],'counters_and_policy_semantics_preserved':True,'source_bundle_bytes_preserved':True,'offline_new_connection_denied':True,'confirmation':confirmation['value']})
+        self.controller=self.start_controller('restricted-rebuild-center-reopen')
+        self.client_limit({'quota_bytes':self.f['b_quota_bytes']},'after-rebuild-B-allow')
+        self.new_connection('after-rebuild-allowed-marker',True)
+    def maintenance_and_packages(self):
+        original_link=dict(self.link)
+        with sqlite3.connect(self.database) as db:
+            private_before=json.loads(db.execute('SELECT payload FROM relay_links WHERE id=?',(self.link['id'],)).fetchone()[0])
+            ordinary_before=db.execute('SELECT * FROM clients WHERE id=?',(self.f['client_id'],)).fetchone()
+        version_one=self.packages('package-v1')
+        self.browser('delete-blocked',409)
+        self.browser('update')
+        self.link=json.loads((self.out/'browser-update-response.json').read_text())['data']['link']
+        assert self.link['version']==original_link['version']+1
+        for key in ['id','source_node_id','landing_node_id','source_inbound_ids','source_outbound_id','landing_inbound_id','landing_outbound_id']:
+            assert self.link[key]==original_link[key]
+        with sqlite3.connect(self.database) as db:
+            private_after=json.loads(db.execute('SELECT payload FROM relay_links WHERE id=?',(self.link['id'],)).fetchone()[0])
+        for key in ['service_id','stat_identity','credential','reality_pair','short_id']:
+            assert private_before[key]==private_after[key]
+        self.stop_controller(self.controller,'maintenance-controller-exit')
+        self.controller=self.start_controller('maintenance-same-DB-key-reopen');self.browser('reopen-updated')
+        self.reject_packages(version_one,'incompatible-old-service-package')
+        deployed=self.deploy_pair('maintenance-v2-deploy')
+        assert all(t['status']=='succeeded' and t['payload']['outcome']=='applied' for t in deployed)
+        version_two=self.packages('package-v2')
+        self.restricted_package_rebuild(version_two['source'])
+        self.browser('detach');self.browser('delete')
+        self.reject_packages(version_two,'deleted-service-package')
+        for role in ['source','landing']:
+            node=self.select(role)['node_id']
+            accepted=self.http('POST','/api/v1/nodes/'+node+'/push','deleted-'+role+'-ordinary-push',value={},expected=202)
+            terminal=self.task(accepted,'deleted-'+role+'-ordinary-push-task',120)
+            assert terminal['status']=='succeeded' and terminal['payload']['outcome']=='applied'
+        with sqlite3.connect(self.database) as db:
+            assert db.execute('SELECT COUNT(*) FROM relay_links').fetchone()[0]==0
+            assert db.execute('SELECT * FROM clients WHERE id=?',(self.f['client_id'],)).fetchone()==ordinary_before
+        self.save('maintenance-and-package-services.json',{'normal_UI_update_and_reopen':True,'stable_owned_ids':True,'delete_blocked_until_explicit_UI_detach':True,'compatible_complete_packages':['source','landing'],'incompatible_and_deleted_packages_rejected':['source','landing'],'ordinary_identity_preserved':True,'deleted_Drafts_both_applied':True})
     def prepare_saved(self):
         source=self.select('source')['node_id'];landing=self.select('landing')['node_id']
         self.source_id,self.landing_id=source,landing
@@ -773,8 +899,8 @@ PY"""%self.remote
         print('CHECKPOINT '+str(self.out/'checkpoint.json'),flush=True)
         self.stop_client();self.start_client(wrong_service=True)
         self.traffic('ordinary-credential-at-service-denied',allowed=False);self.stop_client()
-        self.online_services();self.accounting();self.limits();self.deployment_failures()
-        self.save('result.json',{'initial_real_chain':True,'accounting_and_live_limits':True,'online_service_exclusion':True,'actual_deployment_failure_order':True,'remaining':['controlled restricted rebuild','full-package source/landing compatibility','maintenance UI and final release']})
+        self.online_services();self.accounting();self.limits();self.deployment_failures();self.maintenance_and_packages()
+        self.save('result.json',{'complete':True,'initial_real_chain':True,'accounting_and_live_limits':True,'online_service_exclusion':True,'actual_deployment_failure_order':True,'current_B0_restricted_rebuild':True,'source_landing_package_compatibility':True,'normal_UI_maintenance':True,'resource_release':'separate execution-release.json required','PM_independent_acceptance':'not performed by Worker'})
 
 def main():
     os.umask(0o077)

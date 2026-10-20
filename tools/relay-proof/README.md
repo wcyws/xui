@@ -47,7 +47,7 @@ keeper 由原 `unshare` 方法启动，其 PID/starttime/namespace 和原始命�
 | Controller Bundle 临时文件、浏览器、编译辅助材料 | 本地 `--out`；原进程 helper 显式设置该进程 `TMPDIR` |
 
 输入显式给出 tmpfs 总容量、runtime/包暂存预算和进程物理内存预算。
-总容量须覆盖 binary/压缩传输/Agent bootstrap 副本及两项动态预算；挂载前检查
+总容量取 `max(2×三个 binary 总量, binary 总量+Agent bootstrap 副本+runtime预算+package预算)`，另留1MiB。压缩传输逐件解压、核hash后删除，故不与后续包峰值叠加。挂载前检查
 实际 MemAvailable，挂载后与每次上传/服务命令再次核实际 tmpfs 可用字节和
 物理内存。不能以 tmpfs 上限或宿主 root free 代替可用容量。预算不足即失败，
 不改 reserved、不清 cache/log/旧原件。
@@ -97,6 +97,7 @@ JSON 输入包含：
 | `source_inbound_id`, `source_inbound_tag` | 本次正常保存的普通入口 |
 | `a_quota_bytes`, `b_quota_bytes` | 正常 A/B 初始值，不以默认值替代缺失输入 |
 | `connection` | `landing_address/landing_listen/landing_port/reality_target/server_name/fingerprint/flow`；flow 空或 vision；广告地址与管理地址分别明确 |
+| `maintenance_fingerprint` | 与初始 fingerprint 不同的显式维护值 |
 | `marker`, `request_bytes`, `response_bytes` | 本次独立 marker 和实际请求/响应大小 |
 | `tmpfs_bytes`, `runtime_budget_bytes`, `package_budget_bytes`, `process_memory_bytes` | 正整数；按实际 binary、运行数据和本次包暂存确定，物理内存前置不得跳过 |
 
@@ -141,9 +142,8 @@ source A0、landing A0、入口 B0/expiry，并用新连接验证；中心离线
 部署失败阶段仅让本次私有 bridge 的下一次 Core start 返回失败，检查落地失败时
 source Apply 命令零新增、source 失败时 landing 原 applied Task 保持；恢复采用
 脚本明确的新 Deploy 请求，不冒充产品自动重试。UI 更新/显式解除引用/删除的
-浏览器操作已准备，完整包和受限重建组合仍待完成。
+浏览器操作与完整包、受限重建组合已接入：两端正常下载/预览完整包，UI 修改后旧版本包拒绝；新版 source 包在当前 B0 下走原 restore Task，核首次启动拒绝、当前计数/规则/source 保留及中心离线拒绝。最后 UI 显式解除引用再删除，两端旧包拒绝，正常单 Node Push 移除已删除 service。包暂存容量在每次调用前按实际输入大小核验，不能跳过不足前置。
 
-`checkpoint.json` 只证明实际完成的首链；`result.json.remaining` 继续列出
-未完项目。完整维护 UI、受限重建、两端完整包兼容还须补齐；所有新增场景均须
-获独占时段后实际执行。没有 `complete:true`
+`checkpoint.json` 只证明实际完成的首链；所有新增场景均须
+获独占时段后实际执行。仅全部断言通过才写 `result.json` 的 `complete:true`；还必须核对独立的原件取回和执行权交还结果。没有 `complete:true`
 不得称完整交付；PM 的不同输入亲验由 PM 本人执行。
