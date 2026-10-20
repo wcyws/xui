@@ -342,7 +342,9 @@ def local_browser(args):
     def unchanged(before, after):
         assert before == after, 'pure phase changed database; inspect restricted complete snapshots'
     try:
-        with socket.socket() as probe: probe.bind(('127.0.0.1', cfg['controller_port']))
+        with socket.socket() as probe:
+            probe.setsockopt(socket.SOL_SOCKET,socket.SO_REUSEADDR,1)
+            probe.bind(('127.0.0.1',cfg['controller_port']))
         first = launch('controller-first');base = f'http://127.0.0.1:{cfg["controller_port"]}'
         credential = request(base, 'POST', '/credentials', {'name': cfg['name']+'-unused-local', 'type': 'password', 'username': 'unused', 'secret': str(uuid.uuid4())})
         alias=cfg.get('node_alias',cfg['name'])
@@ -1439,7 +1441,9 @@ def local_runtime_fixture(args, source, run, cfg):
     result={'success':False,'remote_execution':False,'WARP_requests':0,'source_reused_without_registration':str(source)}
     try:
         for mode in (['reread'] if already_userspace else ['runtime-fixture','reread']):
-            with socket.socket() as probe:probe.bind(('127.0.0.1',cfg['controller_port']))
+            with socket.socket() as probe:
+                probe.setsockopt(socket.SOL_SOCKET,socket.SO_REUSEADDR,1)
+                probe.bind(('127.0.0.1',cfg['controller_port']))
             controller=start([str(Path(args.controller).resolve()),'-config',str(run/'controller.json')],run/(mode+'-controller.log'),processes,run)
             wait_port(cfg['controller_port'],controller)
             command=['node',str(Path(__file__).with_name('warp.browser.mjs').resolve()),'--input',str(run/'browser-input.json'),'--module',args.module,'--chrome',args.chrome,
@@ -1688,7 +1692,9 @@ def full_normal_consumer(args,run,cfg,spec,state,private):
                                 'https':{'enabled':False},'secret_codec':{'key_file':str(local/'controller.key')}})
     browser_input={**cfg,'base_url':'http://127.0.0.1:'+str(cfg['controller_port']),'node_id':node,'out':str(local/'browser')}
     write(run/'browser-input.json',browser_input)
-    with socket.socket() as probe:probe.bind(('127.0.0.1',cfg['controller_port']))
+    with socket.socket() as probe:
+        probe.setsockopt(socket.SOL_SOCKET,socket.SO_REUSEADDR,1)
+        probe.bind(('127.0.0.1',cfg['controller_port']))
     processes=[];controller=start([str(Path(args.controller).resolve()),'-config',str(run/'controller.json')],run/'controller-runtime.log',processes,run)
     base=browser_input['base_url'];proof={'executor':'PM16-2147','scenario_owner':state['scenario_owner'],'success':False,'network':[]}
     def browser(mode,label):
