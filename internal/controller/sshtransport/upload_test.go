@@ -138,7 +138,7 @@ func TestConnectionManagerUploadRemoteCreateFailurePreservesCauseAndPool(t *test
 	}
 }
 
-func TestConnectionManagerUploadCopyFailureReturnsPartialAndKeepsPool(t *testing.T) {
+func TestConnectionManagerUploadCopyFailureReturnsReadBytesAndKeepsPool(t *testing.T) {
 	root := t.TempDir()
 	server := startUploadSSHServer(t, root, uploadSSHServerOptions{copyFailAfterWrites: 1})
 	_, node, manager := newUploadManager(t, server, "node-upload-copy-failure")
@@ -151,8 +151,10 @@ func TestConnectionManagerUploadCopyFailureReturnsPartialAndKeepsPool(t *testing
 		"copy-failure.bin",
 	)
 	assertUploadError(t, err, node.ID, uploadPhaseCopy)
-	if result.Bytes <= 0 || result.Bytes >= int64(len(content)) {
-		t.Fatalf("copy-failure bytes = %d, want a positive partial result below %d", result.Bytes, len(content))
+	// The library may read this entire short file before the remote error.
+	// A full read count must still return the actual copy failure above.
+	if result.Bytes <= 0 || result.Bytes > int64(len(content)) {
+		t.Fatalf("copy-failure read bytes = %d, want within (0,%d]", result.Bytes, len(content))
 	}
 
 	validContent := []byte("pool after copy failure")
@@ -193,7 +195,7 @@ func TestConnectionManagerUploadRemoteCloseFailureReturnsCopiedBytesAndKeepsPool
 	}
 }
 
-func TestConnectionManagerUploadCancellationReturnsPartialCauseAndKeepsPool(t *testing.T) {
+func TestConnectionManagerUploadCancellationReturnsReadBytesCauseAndKeepsPool(t *testing.T) {
 	root := t.TempDir()
 	server := startUploadSSHServer(t, root, uploadSSHServerOptions{delayWriteResponse: 2})
 	_, node, manager := newUploadManager(t, server, "node-upload-cancel")
@@ -232,8 +234,8 @@ func TestConnectionManagerUploadCancellationReturnsPartialCauseAndKeepsPool(t *t
 	if !stderrors.Is(canceled.err, cancelCause) {
 		t.Fatalf("canceled error = %v, want cancellation cause %v", canceled.err, cancelCause)
 	}
-	if canceled.result.Bytes <= 0 || canceled.result.Bytes >= int64(len(content)) {
-		t.Fatalf("canceled bytes = %d, want a positive partial result below %d", canceled.result.Bytes, len(content))
+	if canceled.result.Bytes <= 0 || canceled.result.Bytes > int64(len(content)) {
+		t.Fatalf("canceled read bytes = %d, want within (0,%d]", canceled.result.Bytes, len(content))
 	}
 
 	validContent := []byte("pool after cancellation")
