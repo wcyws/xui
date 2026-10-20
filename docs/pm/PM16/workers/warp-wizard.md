@@ -2,13 +2,13 @@
 
 ## 版本、目标与职责
 
-合同 v1.1（2026-10-21；原目标不变，补冻结首个远端 Core 接缝材料），原 [Issue #2147](https://github.com/wcyws/xui/issues/2147)，领域 [#5](https://github.com/wcyws/xui/issues/5)，全局 [#1403](https://github.com/wcyws/xui/issues/1403)。唯一 integrating `PM16-2147` 直属稳定 `SUPERVISOR`；唯一正式 `WORKER-PM16-2147` 直属该 PM，没有辅助 agent。PM 保持 `gpt-6.1-sol/max`；Worker 初始 `gpt-6.1-sol/xhigh`、never/full：账户到原完整 Compiler 的跨域接线与受限内存内的真实 Node 隔离需要共同判断，采用允许的一档升档。配置在创建前确定，不打断在途会话换档。
+合同 v1.2（2026-10-21；原目标不变，补冻结已授权一次 landing 同产物对照），原 [Issue #2147](https://github.com/wcyws/xui/issues/2147)，领域 [#5](https://github.com/wcyws/xui/issues/5)，全局 [#1403](https://github.com/wcyws/xui/issues/1403)。唯一 integrating `PM16-2147` 直属稳定 `SUPERVISOR`；唯一正式 `WORKER-PM16-2147` 直属该 PM，没有辅助 agent。PM 保持 `gpt-6.1-sol/max`；Worker 初始 `gpt-6.1-sol/xhigh`、never/full：账户到原完整 Compiler 的跨域接线与受限内存内的真实 Node 隔离需要共同判断，采用允许的一档升档。配置在创建前确定，不打断在途会话换档。
 
 一个完整结果：正常 Xray 工作区 Generate / 已有账户 Import → 同次来源的 typed WG → 明确 Add 到新 local outbound → 原 WG/Basic 控件 → 原 Save → 同 DB/key、新 Controller PID/browser profile 实际控件回读 → 原完整 Compiler → 原入站 Basic 显式选 outbound ID → 原网页显式 Push / 真实 applied → 该原用户入口经 WARP 出网。Worker 随交可运行材料；PM 独立不同输入本人亲验、同一产品 PR 合并和唯一 Worker 验收/资源交清均属于原目标。没有批准债；注册器、表单、JSON、applied 各自不能替代真实出口。
 
 唯一产品分支 `codex/pm16-warp-wizard-2147`，PM assigned `/work/xui/.worktrees/pm16-warp-wizard-2147`，产品基线 `c86f28a4b8c8df5f5992bd3afeb866e449e8a3a5`。PM 发布本合同后从其冻结提交分配 `/work/xui/.worktrees/worker-pm16-warp-wizard-2147` detached；Worker 返回连续小步提交，不建第二分支/PR。准确冻结 head、真实 thread/首 turn/config/env/cwd/list 与启动回执保存于原 Issue 及 PM `.local/normal-warp/worker-created.json`。PM 独占产品分支/current/catalog，Worker 独占其实现树；共享 `/work/xui` 不作产品写入。
 
-原任务与唯一逐文件授权：`/work/xui/.local/supervisor-warp-20261021/pm-task.md`、`pm-allowlist.json` revision2（保留 revision1 产品/资源边界，仅新增下述 PM_INDEX 两格）、`pm-identity.json`、`cycle.md`、`reviewer-result.md/json`、`reviewer-acceptance.md`。本合同冻结普通技术细节，不能扩大它们。Reviewer 已 accepted/归档，不唤醒或重建。新 **PM05 C13-F13 PrepareWARPParameters(ctx,input)**、两个 runtime 字段和 catalog 双边已经上级冻结；报告中的“建议/待冻结”是历史观察。
+原任务与唯一逐文件授权：`/work/xui/.local/supervisor-warp-20261021/pm-task.md`、`pm-allowlist.json` revision3（保留 revision1 产品范围、revision2 PM_INDEX 两格；资源仅增加下述一次 landing grant）、`pm-identity.json`、`cycle.md`、`reviewer-result.md/json`、`reviewer-acceptance.md`。本合同冻结普通技术细节，不能扩大它们。Reviewer 已 accepted/归档，不唤醒或重建。新 **PM05 C13-F13 PrepareWARPParameters(ctx,input)**、两个 runtime 字段和 catalog 双边已经上级冻结；报告中的“建议/待冻结”是历史观察。
 
 ## 适用读取、用户提醒与真实调用链
 
@@ -28,7 +28,7 @@
 - pinned Xray `v26.7.28@5ca6f4b7d4dc20a881d4330e498892697627ec0c`：`infra/conf/wireguard.go` 完整 parser 及 `proxy/wireguard/client.go` 的 tun/resolve、bind 的 reserved/endpoint 实际 consumer。显式 true 使用 gVisor userspace；ForceIPv4v6 为 v4 有值时优先，不能称握手失败自动重试。Interface/Workers 不映射成这些字段。只复用官方二进制，不 fork Core。
 - X-Panel fixed `2448d1bcbe2056e3014a6fef38ad095755fd1dd2` 的 WARP service/modal/controller 只作显式准备/添加/保存行为对照，不采用其旧版本或 kernel 初值。完整所用单元按 Reviewer 给出的 fixed 源位置读取；不全读仓库。Cloudflare [consumer Linux](https://developers.cloudflare.com/warp-client/get-started/linux/)的 trace `warp=on` 只作出口观察标准，不作为非公开注册协议的成功证据。
 
-PM 已在 2026-10-20T18:33Z 本地以原 C15-F05 配对及上述完整单一请求亲证一次 POST **200**，同账户 GET **200**，返回 key/device/config 一致、v4/v6、真实 peer.endpoint.host 和三 reserved bytes。安全证据 `.local/normal-warp/pm-api-seam-safe.json`、`pm-api-association-safe.json`；账户/请求/原响应仅同目录 0600 保全。**尚未证明完整 Compiler / WARP 隧道。** Worker 最先交 provider、两个 typed/renderer 字段及可运行完整 Compiler→官方 Core 的最小材料/commit；PM 用自己的原账户亲跑这一接缝。先核真实隧道再堆昂贵 UI，独立 local 合同/映射/必要检查可继续。
+PM 已在 2026-10-20T18:33Z 本地以原 C15-F05 配对及上述完整单一请求亲证一次 POST **200**，同账户 GET **200**，返回 key/device/config 一致、v4/v6、真实 peer.endpoint.host 和三 reserved bytes。安全证据 `.local/normal-warp/pm-api-seam-safe.json`、`pm-api-association-safe.json`；账户/请求/原响应仅同目录 0600 保全。**现已交真实provider/typed/完整Compiler材料；PM本人在本机与source新隔离核config-test/userspace/direct off，原完整JSON未改，WARP新连接均curl28超时，尚未证明隧道。** Worker 最先交 provider、两个 typed/renderer 字段及可运行完整 Compiler→官方 Core 的最小材料/commit；PM 用自己的原账户亲跑这一接缝。先核真实隧道再堆昂贵 UI，独立 local 合同/映射/必要检查可继续。
 
 ## 冻结 HTTP 与账户输入输出
 
@@ -85,6 +85,18 @@ Catalog 精确授权取原 JSON：source `active_function_ownership.csv` 与 `FU
 唯一 `tools/verification/warp.py` 材料增加参数化远端 seam；Worker 只在自己 assigned 开发和用自己输入本地核材料，PM 审查后本人执行。远端单写者仍 PM，Worker 不读 PM 私密 bundle/账户/产物内容。准确文件大小/hash、所选端口、路径和前置见 PM `.local/normal-warp/resource-manifest.json` revision2，执行前 fresh 重核。只建 `/run/xui-warp-2147/pm-maple-2147-01` 新 private-mount tmpfs 256MiB 和新 `/sys/fs/cgroup/xui-warp-2147-pm-maple-2147-01` 控制目录；parent memory/pids 已启用，不改 parent 控制。所有任务进程/页缓存总上限384MiB、swap0、pids96，任务 RSS 上限128MiB，正常服务留128MiB，fresh MemAvailable 至少512MiB。普通盘 Available0，不传输普通盘，不复用旧挂载/树。
 
 SSH stdin 传精确 bundle（官方 Core、原 compiled.json、两原客户端和 input）；只在新 tmpfs 解包，校验五文件全量大小/hash，Core JSON 不改。先 direct trace=off，再同一真实用户入口的数字 Cloudflare trace=on，各最多25秒，不循环注册/网络重试。实例 PID/namespace/root/端口实关联，异常 fail-stop，始终不用 host systemctl。停精确子进程后回传受限原件/日志/结果；PM 验 archive hash、可读及原件 hash 后明确 preservation ACK，才可释放 keeper/mount；仅移除自己新建的空 anchors/cgroup，并 fresh 核正常 PID/active 与本题端口。完整网页 Push 仍须原合同的独立 bridge/真实 applied、同库重开和全部最终亲验，不由本 seam 替代。
+
+### 一次 landing 同产物对照（v1.2；原 decision2082 / allowlist revision3）
+
+source PM 本人同产物运行已实际完成：direct off、WARP numeric curl28，config-test/userspace成立但隧道未证；同次原件独立可读/hash核验及 PM ACK 后已精确释放，正常 Agent/Core PID-active保持、task端口空闲、新空anchors/cgroup移除。旧 source run 不能当作新的运行授权。上级新增且仅新增 `/work/xui/.local/supervisor-warp-20261021/landing-runtime-grant.json` revision1 的一次 landing 对照，不扩产品/current/catalog路径或完整Push权限。
+
+PM已完整读grant/allowlist revision3与task增量，只投影授权profile的 ssh_host/ssh_user/ssh_private_key；私钥只由正常SSH客户端用于该host认证，不复制/输出，不读profile其它Cloudflare/DNS业务字段。fresh只读核实154.36.144.141/root/x86_64、MemAvailable637124608、parent memory/pids已启用、swap限制可用、新路径/所选端口无冲突；正常Agent45295/Core45336 active及443 Core733、active-config/DNS hash已封存。准确manifest入口为PM `.local/normal-warp/landing-runtime-manifest.json`；实际执行前仍fresh验证门槛。
+
+只用原sha `588c279e555e2f880465193aac1a0b1c2e4b996c1c63dae08cca437b2437198a` 五文件bundle（13,995,357 bytes压缩、37,728,204 bytes展开），新root `/run/xui-warp-2147/pm-maple-landing-2147-01`、新child cgroup `/sys/fs/cgroup/xui-warp-2147-pm-maple-landing-2147-01`，四端口32741/32742/32743/34747。限额与已验source流程相同：tmpfs256MiB、全任务memory.max384MiB/swap0/pids96、RSS128MiB、正常留128MiB、fresh MemAvailable至少512MiB。禁止修改parent controls、普通盘payload、正常Agent/Core/PID-config/443/DNS/route/firewall/ACME/私钥/counter-source和旧树/ref。
+
+原 `warp.py remote-seam` 仅作两个精确target绑定的最小适配：manifest `runtime_target` 缺省source，或明确landing；target取对应同名manifest块，host/root/cgroup只允许已列source三元组或上述landing三元组，不能成为任意主机/路径transport。normal_baseline、pm端口从所选target取，client34747沿现字段；landing还核grant的同一bundle sha及四端口。现host/username/key_file/ssh_port=22私有profile适配由PM自行从三投影字段创建，Worker不读profile/key/bundle/账户。已实跑REMOTE_*的fresh/身份/上传/运行/原件ACK/释放流程直接复用；不重写并行框架，不改服务或JSON。
+
+Worker只在自己assigned修改原一个材料文件、作无网络本地检查并交commit/精确命令；PM review/cherry-pick后本人执行。原 direct hostname与WARP numeric各一次最多25秒，失败不重试、换端点/JSON或新注册/GET；无Controller/Push/service bridge授权。依原已验流程独立核原件可读/hash、PM显式ACK，再精确释放和核正常PID-active-config/443/DNS与本题端口。完成安全结果及资源交回后本次执行权耗尽；仍不作为完整产品网络交付。需要真实新范围只沿原链给证据，无第二批准等待、无新Worker/Issue/PR/依赖。
 
 ## 随交材料、PM 独立输入与最小验收
 
