@@ -1054,6 +1054,52 @@ def full_guard_source():
     return "import os,json\nfrom pathlib import Path\nroot=Path(os.environ['XUI_PUSH_SERVICE_ROOT']).parent\nbinding=json.loads((root/'runtime-binding.json').read_text())\nspec=binding['spec'];keeper=binding['keeper'];normal={};ports=[]\n"+FULL_COMMON+FULL_SERVICE_GUARD
 
 
+def full_boot_source():
+    # Reuse prepare_node's exec sleep infinity and the complete proved boot
+    # unit. Only full workflow replaces the idle interpreter, never REMOTE_*.
+    code=REMOTE_BOOT.replace(" dump('keeper.json',me)\n os.write(writer,(json.dumps({'keeper':me,'normal_before':before})+'\\n').encode());os.close(writer)\n signal.signal(signal.SIGTERM,lambda *_:sys.exit(0))\n while True:signal.pause()",
+        " os.write(writer,(json.dumps({'mounted':me,'normal_before':before})+'\\n').encode())\n os.set_inheritable(writer,False)\n os.execv('/usr/bin/sleep',['sleep','infinity'])")
+    finish=r'''
+try:
+ assert 'mounted' in receipt and receipt['mounted']['pid']==process.pid,'unknown mounted child; retain exact resources'
+ mounted=receipt['mounted'];deadline=time.monotonic()+5
+ fd=os.pidfd_open(process.pid)
+ try:
+  while True:
+   assert process.poll() is None,'mounted child exited before sleep identity'
+   me=identity(process.pid)
+   assert all(me[k]==mounted[k] for k in ['pid','start','namespace']),'keeper PID/start/namespace changed'
+   if me['executable']=='/usr/bin/sleep':break
+   assert me['executable']==mounted['executable'] and time.monotonic()<deadline,'keeper did not exec exact sleep'
+   time.sleep(.01)
+  check_identity(me)
+  assert digest(Path('/proc',str(me['pid']),'exe'))==sleep_sha,'running sleep image differs'
+  member=Path('/proc',str(me['pid']),'cgroup')
+  assert member.read_text().strip()=='0::/'+cg.name,'keeper outside exact child cgroup'
+  mounts=[line.split() for line in Path('/proc',str(me['pid']),'mountinfo').read_text().splitlines() if line.split()[4]==str(root)]
+  assert len(mounts)==1 and mounts[0][mounts[0].index('-')+1]=='tmpfs','keeper private tmpfs association missing'
+  view=Path('/proc',str(me['pid']),'root')/str(root).lstrip('/')
+  info=view.stat();capacity=os.statvfs(view)
+  assert str(os.major(info.st_dev))+':'+str(os.minor(info.st_dev))==mounts[0][2],'private-root mount device differs'
+  assert info.st_dev!=root.stat().st_dev and capacity.f_blocks*capacity.f_frsize==spec['tmpfs_limit_bytes'],'host view or wrong tmpfs capacity'
+  check_identity(me)
+  assert member.read_text().strip()=='0::/'+cg.name,'keeper cgroup changed before private write'
+  with (view/'keeper.json').open('x') as target:target.write(json.dumps(me,indent=2)+'\n')
+  check_identity(me)
+  assert json.loads((view/'keeper.json').read_text())==me,'private keeper record differs'
+  receipt={'keeper':me,'normal_before':receipt['normal_before'],'full_started_monotonic':full_started_monotonic}
+ finally:os.close(fd)
+except Exception as error:
+ print(json.dumps({'setup_unknown':True,'launcher_pid':process.pid,'mounted':receipt.get('mounted'),
+       'root':str(root),'cgroup':str(cg),'failure_type':type(error).__name__}),flush=True)
+ raise
+print(json.dumps(receipt),flush=True)
+'''
+    code=code.replace("assert 'keeper' in receipt, 'keeper setup failed; retain allocated resources'\ncheck_identity(receipt['keeper'])\nprint(json.dumps(receipt),flush=True)",finish)
+    assert 'os.execv(\'/usr/bin/sleep\'' in code and "view/'keeper.json'" in code and 'signal.pause()' not in code
+    return "sleep_sha='4add4bb89d8ca0e3b1bd861130ddd7ae0fd9617a8055de0a38c8d2ca1ac95723'\nsleep=Path('/usr/bin/sleep')\nassert os.path.realpath(sleep)==str(sleep) and os.access(sleep,os.X_OK) and sleep.stat().st_size==43888 and digest(sleep)==sleep_sha,'existing exact sleep tool required before allocation'\n"+code
+
+
 def full_auxiliary(run, local, cfg, spec):
     """Scoped prepare_node transplant: files only, no SSH or service action."""
     directory = run/'auxiliary';directory.mkdir(mode=0o700)
@@ -1552,6 +1598,7 @@ def full_refresh_auxiliary(run,state,spec):
 def workflow(args):
     """One scoped caller; prepare locally, PM reviews then runs once, ACK release."""
     assert args.executor == 'PM16-2147', 'full workflow remote executor is PM16-2147 only'
+    assert args.stage!='run', 'r4 exhausted: full run disabled until a real new grant and exact binding are frozen'
     cfg = read_private(args.input);manifest = read_private(args.runtime_manifest);spec = full_specification(manifest)
     assert cfg['name'].startswith('worker-pine' if manifest['scenario_owner']=='WORKER-PM16-2147' else 'pm-maple'), 'owner input namespace differs'
     assert cfg['controller_port'] == manifest['local_controller_port']
@@ -1701,7 +1748,7 @@ def workflow(args):
             state.update(stage='bootstrap_requested');write(run/'workflow-state.json',state)
             # Preserve the verified bootstrap unit, adding only the full-run
             # timer receipt so upload/setup also count toward1200 seconds.
-            boot_code=REMOTE_BOOT.replace('print(json.dumps(receipt),flush=True)',"receipt['full_started_monotonic']=full_started_monotonic\nprint(json.dumps(receipt),flush=True)")
+            boot_code=full_boot_source()
             boot=json.loads(execute('common='+repr(FULL_COMMON)+'\n'+FULL_COMMON+'\nfull_started_monotonic=time.monotonic()\n'+boot_code))
             state.update(keeper=boot['keeper'],full_started_monotonic=boot['full_started_monotonic'],stage='keeper_held');write(run/'workflow-state.json',state)
             setup='common='+repr(FULL_COMMON)+'\nfull_started_monotonic='+repr(state['full_started_monotonic'])+'\nmonitor_code='+repr(FULL_MONITOR)+'\n'+FULL_SETUP
