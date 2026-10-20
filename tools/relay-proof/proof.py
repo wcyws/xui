@@ -441,6 +441,11 @@ assert anchor.is_dir()
         setup='set -eu\nmount -n --bind '+self.remote+'/etc-xui /etc/xui\nmount -n --bind '+self.remote+'/node-state /var/lib/xui\nmount -n --bind '+self.remote+'/units /etc/systemd/system\n'+self.env()
         setup+='xnode init -node-id '+shlex.quote(node_id)+' -root '+self.remote+'/bin/init -state-db '+self.remote+'/var/state.db -agent-binary '+self.remote+'/bin/xnode-agent -dry-run -json >'+self.remote+'/init.json\n'+self.remote+'/bin/systemctl start xray.service\n'+self.remote+'/bin/systemctl start xnode-agent.service\nnohup /usr/sbin/sshd -D -e -f '+self.remote+'/sshd_config >'+self.remote+'/sshd.log 2>&1 </dev/null & echo $! >'+self.remote+'/sshd-launch.pid\n'
         self.remote_command(setup,role+'-start-real-Agent-Core-SSH',namespace=True)
+        def ssh_ready():
+            try:
+                with socket.create_connection((spec['host'],spec['ssh_port']),.5):return True
+            except OSError:return False
+        wait_for(ssh_ready,15,role+' private SSH listener')
         self.http('POST','/api/v1/nodes/'+node_id+'/test-ssh',role+'-normal-SSH-test')
         self.save('runtime-identities.json',{h['role']:{'node_id':h['node_id'],'host':h['host'],'keeper':h['keeper'],'root':self.remote,'ports':h['ports']} for h in self.hosts})
         return node_id
@@ -860,7 +865,7 @@ PY"""%self.remote
             if proc.poll() is None:proc.terminate();proc.wait(timeout=20)
             out.close();err.close()
         complete=(self.out/'result.json').exists() and json.loads((self.out/'result.json').read_text()).get('complete',False)
-        self.save('execution-release.json',{'at':stamp(),'owner':self.f['owner'],'active_remote_instances':0,'active_local_instances':0,'hosts':released,'execution_rights_returned_to':'PM11-2143','product_complete':complete,'static_originals_preserved':True})
+        self.save('execution-release.json',{'at':stamp(),'owner':self.f['owner'],'active_remote_instances':0,'active_local_instances':0,'hosts':released,'execution_rights':'held by Worker until explicit role-mailbox handback to PM11-2143','product_complete':complete,'static_originals_preserved':True})
     def run(self):
         for port in [self.f['http_port'],self.f['socks_port']]:
             with socket.socket() as probe:probe.bind(('127.0.0.1',port))
