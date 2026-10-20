@@ -45,6 +45,7 @@ import { OutboundHysteriaFinalMaskEditor } from '../features/xray/OutboundHyster
 import { OutboundHysteriaTLSEditor } from '../features/xray/OutboundHysteriaTLSEditor';
 import { OutboundProxyEditor } from '../features/xray/OutboundProxyEditor';
 import { OutboundWireGuardEditor } from '../features/xray/OutboundWireGuardEditor';
+import { WarpWizard } from '../features/xray/WarpWizard';
 import { OutboundDirectEditor } from '../features/xray/OutboundDirectEditor';
 import { DraftDiffPanel } from '../features/xray/DraftDiffPanel';
 import { Link, useNavigate, useParams } from 'react-router-dom';
@@ -112,6 +113,10 @@ function DraftEditor({ nodeId, onBusy }: { nodeId: string; onBusy: (busy: boolea
   const [saved, setSaved] = useState(false);
   const [relayBusy, setRelayBusy] = useState(false);
   const relayPending = useCallback((busy: boolean) => { setRelayBusy(busy); onBusy(busy); }, [onBusy]);
+  const [warpBusy, setWarpBusy] = useState(false);
+  const warpPending = useCallback((busy: boolean) => setWarpBusy(busy), []);
+  const editorDisabled = !!pending || relayBusy || warpBusy;
+  useEffect(() => { onBusy(editorDisabled); }, [editorDisabled, onBusy]);
 
   function acceptView(next: DraftView) {
     setView(next);
@@ -225,15 +230,15 @@ function DraftEditor({ nodeId, onBusy }: { nodeId: string; onBusy: (busy: boolea
   return (
     <div className="draft-editor">
       <div className="draft-actions">
-        <button type="button" disabled={(!!pending || relayBusy)} onClick={reload}>Reload saved Draft</button>
-        <button type="button" disabled={(!!pending || relayBusy) || !view || Object.keys(edits.errors).length > 0} onClick={save}>Save Draft</button>
-        <button type="button" disabled={(!!pending || relayBusy) || !view} onClick={validate}>Validate saved Draft</button>
-        <button type="button" disabled={(!!pending || relayBusy) || !view} onClick={compile}>Compile saved Draft</button>
-        <button type="button" disabled={(!!pending || relayBusy) || !view} onClick={compare}>Compare saved Draft with last confirmed applied revision</button>
+        <button type="button" disabled={editorDisabled} onClick={reload}>Reload saved Draft</button>
+        <button type="button" disabled={editorDisabled || !view || Object.keys(edits.errors).length > 0} onClick={save}>Save Draft</button>
+        <button type="button" disabled={editorDisabled || !view} onClick={validate}>Validate saved Draft</button>
+        <button type="button" disabled={editorDisabled || !view} onClick={compile}>Compile saved Draft</button>
+        <button type="button" disabled={editorDisabled || !view} onClick={compare}>Compare saved Draft with last confirmed applied revision</button>
         <Link className="link-button" to="/deployments">Open explicit Push</Link>
       </div>
-      {view ? <RelayPanel client={client} view={view} disabled={!!pending || changed.length > 0} onBusy={relayPending} onSaved={acceptView} /> : null}
-      {view ? <DraftRevisionsPanel nodeId={nodeId} disabled={(!!pending || relayBusy)} onRestore={restore} /> : null}
+      {view ? <RelayPanel client={client} view={view} disabled={!!pending || warpBusy || changed.length > 0} onBusy={relayPending} onSaved={acceptView} /> : null}
+      {view ? <DraftRevisionsPanel nodeId={nodeId} disabled={editorDisabled} onRestore={restore} /> : null}
       {pending ? <Spinner label={`${pending}…`} /> : null}
       {error ? <>
         <ErrorBlock error={error} title="Draft operation failed" />
@@ -250,75 +255,77 @@ function DraftEditor({ nodeId, onBusy }: { nodeId: string; onBusy: (busy: boolea
           <dt>last_applied_revision</dt><dd className="mono">{view.draft.last_applied_revision || 'None confirmed'}</dd>
         </dl>
         <p className="muted">The last applied identifier does not prove that the current Draft has been applied.</p>
-        <CrossNodeInboundCopyEditor client={client} view={view} disabled={(!!pending || relayBusy)} />
-        <CrossNodeOutboundCopyEditor client={client} view={view} disabled={(!!pending || relayBusy)} />
-        <InboundCreateEditor key={`inbound-create-${formsEditKey}`} inboundsText={texts.inbounds} disabled={(!!pending || relayBusy)}
+        <CrossNodeInboundCopyEditor client={client} view={view} disabled={editorDisabled} />
+        <CrossNodeOutboundCopyEditor client={client} view={view} disabled={editorDisabled} />
+        <InboundCreateEditor key={`inbound-create-${formsEditKey}`} inboundsText={texts.inbounds} disabled={editorDisabled}
           onSubmit={(text) => editGroup('inbounds', text)} />
-        <InboundCopyEditor key={`inbound-copy-${formsEditKey}`} inboundsText={texts.inbounds} disabled={(!!pending || relayBusy)}
+        <InboundCopyEditor key={`inbound-copy-${formsEditKey}`} inboundsText={texts.inbounds} disabled={editorDisabled}
           onSubmit={(text) => editGroup('inbounds', text)} />
         <InboundDeleteEditor key={`inbound-delete-${formsEditKey}`} nodeId={nodeId} inboundsText={texts.inbounds}
-          nodeClients={view.node_clients} disabled={(!!pending || relayBusy)} onSubmit={(text) => editGroup('inbounds', text)} />
+          nodeClients={view.node_clients} disabled={editorDisabled} onSubmit={(text) => editGroup('inbounds', text)} />
         <Link className="link-button" to="/clients">Open Clients to associate saved inbounds</Link>
-        <InboundBasicEditor key={`basic-${formsEditKey}`} inboundsText={texts.inbounds} outboundsText={texts.outbounds} disabled={(!!pending || relayBusy)}
+        <InboundBasicEditor key={`basic-${formsEditKey}`} inboundsText={texts.inbounds} outboundsText={texts.outbounds} disabled={editorDisabled}
           onSubmit={(value) => editGroup('inbounds', value)} />
-        <InboundRawEditor key={`inbound-raw-${formsEditKey}`} inboundsText={texts.inbounds} disabled={(!!pending || relayBusy)}
+        <InboundRawEditor key={`inbound-raw-${formsEditKey}`} inboundsText={texts.inbounds} disabled={editorDisabled}
           onSubmit={(value) => editGroup('inbounds', value)} />
-        <OutboundVLESSRawEditor key={`outbound-vless-raw-${formsEditKey}`} outboundsText={texts.outbounds} disabled={(!!pending || relayBusy)}
+        <OutboundVLESSRawEditor key={`outbound-vless-raw-${formsEditKey}`} outboundsText={texts.outbounds} disabled={editorDisabled}
           onSubmit={(value) => editGroup('outbounds', value)} />
-        <InboundXHTTPEditor key={`xhttp-${formsEditKey}`} inboundsText={texts.inbounds} disabled={(!!pending || relayBusy)}
+        <InboundXHTTPEditor key={`xhttp-${formsEditKey}`} inboundsText={texts.inbounds} disabled={editorDisabled}
           onSubmit={(value) => editGroup('inbounds', value)} />
-        <InboundTransportEditor key={`transport-${formsEditKey}`} inboundsText={texts.inbounds} disabled={(!!pending || relayBusy)}
+        <InboundTransportEditor key={`transport-${formsEditKey}`} inboundsText={texts.inbounds} disabled={editorDisabled}
           onSubmit={(value) => editGroup('inbounds', value)} />
-        <InboundHysteriaEditor key={`hysteria-${formsEditKey}`} inboundsText={texts.inbounds} disabled={(!!pending || relayBusy)}
+        <InboundHysteriaEditor key={`hysteria-${formsEditKey}`} inboundsText={texts.inbounds} disabled={editorDisabled}
           onSubmit={(value) => editGroup('inbounds', value)} />
-        <InboundTLSEditor key={`tls-${formsEditKey}`} inboundsText={texts.inbounds} disabled={(!!pending || relayBusy)}
+        <InboundTLSEditor key={`tls-${formsEditKey}`} inboundsText={texts.inbounds} disabled={editorDisabled}
           onSubmit={(value) => editGroup('inbounds', value)} />
-        <InboundRealityEditor key={`reality-${formsEditKey}`} client={client} inboundsText={texts.inbounds} disabled={(!!pending || relayBusy)}
+        <InboundRealityEditor key={`reality-${formsEditKey}`} client={client} inboundsText={texts.inbounds} disabled={editorDisabled}
           onSubmit={(value) => editGroup('inbounds', value)} />
-        <InboundSockoptEditor key={`sockopt-${formsEditKey}`} inboundsText={texts.inbounds} disabled={(!!pending || relayBusy)}
+        <InboundSockoptEditor key={`sockopt-${formsEditKey}`} inboundsText={texts.inbounds} disabled={editorDisabled}
           onSubmit={(value) => editGroup('inbounds', value)} />
-        <InboundFinalMaskEditor key={`finalmask-${formsEditKey}`} inboundsText={texts.inbounds} disabled={(!!pending || relayBusy)}
+        <InboundFinalMaskEditor key={`finalmask-${formsEditKey}`} inboundsText={texts.inbounds} disabled={editorDisabled}
           onSubmit={(value) => editGroup('inbounds', value)} />
-        <OutboundCreateEditor key={`outbound-create-${formsEditKey}`} outboundsText={texts.outbounds} disabled={(!!pending || relayBusy)}
+        <WarpWizard key={`warp-${formsEditKey}`} client={client} outboundsText={texts.outbounds}
+          disabled={!!pending || relayBusy} onPending={warpPending} onSubmit={(text) => editGroup('outbounds', text)} />
+        <OutboundCreateEditor key={`outbound-create-${formsEditKey}`} outboundsText={texts.outbounds} disabled={editorDisabled}
           onSubmit={(text) => editGroup('outbounds', text)} />
-        <OutboundCopyEditor key={`outbound-copy-${formsEditKey}`} outboundsText={texts.outbounds} disabled={(!!pending || relayBusy)}
+        <OutboundCopyEditor key={`outbound-copy-${formsEditKey}`} outboundsText={texts.outbounds} disabled={editorDisabled}
           onSubmit={(text) => editGroup('outbounds', text)} />
-        <OutboundDeleteEditor key={`outbound-delete-${formsEditKey}`} nodeId={nodeId} inboundsText={texts.inbounds} outboundsText={texts.outbounds} disabled={(!!pending || relayBusy)}
+        <OutboundDeleteEditor key={`outbound-delete-${formsEditKey}`} nodeId={nodeId} inboundsText={texts.inbounds} outboundsText={texts.outbounds} disabled={editorDisabled}
           onSubmit={(text) => editGroup('outbounds', text)} />
-        <OutboundBasicEditor key={`outbound-basic-${formsEditKey}`} outboundsText={texts.outbounds} disabled={(!!pending || relayBusy)}
+        <OutboundBasicEditor key={`outbound-basic-${formsEditKey}`} outboundsText={texts.outbounds} disabled={editorDisabled}
           onSubmit={(text) => editGroup('outbounds', text)} />
-        <OutboundSockoptEditor key={`outbound-sockopt-${formsEditKey}`} outboundsText={texts.outbounds} disabled={(!!pending || relayBusy)}
+        <OutboundSockoptEditor key={`outbound-sockopt-${formsEditKey}`} outboundsText={texts.outbounds} disabled={editorDisabled}
           onSubmit={(text) => editGroup('outbounds', text)} />
-        <OutboundVLESSConnectionEditor key={`outbound-vless-connection-${formsEditKey}`} outboundsText={texts.outbounds} disabled={(!!pending || relayBusy)}
+        <OutboundVLESSConnectionEditor key={`outbound-vless-connection-${formsEditKey}`} outboundsText={texts.outbounds} disabled={editorDisabled}
           onSubmit={(text) => editGroup('outbounds', text)} />
-        <OutboundVLESSUpstreamEditor key={`outbound-vless-upstream-${formsEditKey}`} outboundsText={texts.outbounds} disabled={(!!pending || relayBusy)}
+        <OutboundVLESSUpstreamEditor key={`outbound-vless-upstream-${formsEditKey}`} outboundsText={texts.outbounds} disabled={editorDisabled}
           onSubmit={(text) => editGroup('outbounds', text)} />
-        <OutboundVLESSXHTTPEditor key={`outbound-vless-xhttp-${formsEditKey}`} outboundsText={texts.outbounds} disabled={(!!pending || relayBusy)}
+        <OutboundVLESSXHTTPEditor key={`outbound-vless-xhttp-${formsEditKey}`} outboundsText={texts.outbounds} disabled={editorDisabled}
           onSubmit={(text) => editGroup('outbounds', text)} />
-        <OutboundVLESSTLSEditor key={`outbound-vless-tls-${formsEditKey}`} outboundsText={texts.outbounds} disabled={(!!pending || relayBusy)}
+        <OutboundVLESSTLSEditor key={`outbound-vless-tls-${formsEditKey}`} outboundsText={texts.outbounds} disabled={editorDisabled}
           onSubmit={(text) => editGroup('outbounds', text)} />
-        <OutboundVLESSRealityEditor key={`outbound-vless-reality-${formsEditKey}`} outboundsText={texts.outbounds} disabled={(!!pending || relayBusy)}
+        <OutboundVLESSRealityEditor key={`outbound-vless-reality-${formsEditKey}`} outboundsText={texts.outbounds} disabled={editorDisabled}
           onSubmit={(text) => editGroup('outbounds', text)} />
-        <OutboundVLESSTransportEditor key={`outbound-vless-transport-${formsEditKey}`} outboundsText={texts.outbounds} disabled={(!!pending || relayBusy)}
+        <OutboundVLESSTransportEditor key={`outbound-vless-transport-${formsEditKey}`} outboundsText={texts.outbounds} disabled={editorDisabled}
           onSubmit={(text) => editGroup('outbounds', text)} />
-        <OutboundMuxEditor key={`outbound-mux-${formsEditKey}`} outboundsText={texts.outbounds} disabled={(!!pending || relayBusy)}
+        <OutboundMuxEditor key={`outbound-mux-${formsEditKey}`} outboundsText={texts.outbounds} disabled={editorDisabled}
           onSubmit={(text) => editGroup('outbounds', text)} />
-        <OutboundProxyEditor key={`proxy-${formsEditKey}`} outboundsText={texts.outbounds} disabled={(!!pending || relayBusy)}
+        <OutboundProxyEditor key={`proxy-${formsEditKey}`} outboundsText={texts.outbounds} disabled={editorDisabled}
           onSubmit={(value) => editGroup('outbounds', value)} />
-        <OutboundDirectEditor key={`direct-${formsEditKey}`} outboundsText={texts.outbounds} disabled={(!!pending || relayBusy)}
+        <OutboundDirectEditor key={`direct-${formsEditKey}`} outboundsText={texts.outbounds} disabled={editorDisabled}
           onSubmit={(value) => editGroup('outbounds', value)} />
-        <OutboundHysteriaEditor key={`outbound-hysteria-${formsEditKey}`} outboundsText={texts.outbounds} disabled={(!!pending || relayBusy)}
+        <OutboundHysteriaEditor key={`outbound-hysteria-${formsEditKey}`} outboundsText={texts.outbounds} disabled={editorDisabled}
           onSubmit={(value) => editGroup('outbounds', value)} />
-        <OutboundHysteriaTLSEditor key={`outbound-hysteria-tls-${formsEditKey}`} outboundsText={texts.outbounds} disabled={(!!pending || relayBusy)}
+        <OutboundHysteriaTLSEditor key={`outbound-hysteria-tls-${formsEditKey}`} outboundsText={texts.outbounds} disabled={editorDisabled}
           onSubmit={(value) => editGroup('outbounds', value)} />
-        <OutboundHysteriaFinalMaskEditor key={`outbound-hysteria-finalmask-${formsEditKey}`} outboundsText={texts.outbounds} disabled={(!!pending || relayBusy)}
+        <OutboundHysteriaFinalMaskEditor key={`outbound-hysteria-finalmask-${formsEditKey}`} outboundsText={texts.outbounds} disabled={editorDisabled}
           onSubmit={(value) => editGroup('outbounds', value)} />
-        <OutboundWireGuardEditor key={`wireguard-${formsEditKey}`} outboundsText={texts.outbounds} disabled={(!!pending || relayBusy)}
+        <OutboundWireGuardEditor key={`wireguard-${formsEditKey}`} outboundsText={texts.outbounds} disabled={editorDisabled}
           onSubmit={(value) => editGroup('outbounds', value)} />
         <div className="draft-groups">
           {draftGroups.map((group) => <label className="draft-group" key={group}>
             <span>{group}{changed.includes(group) ? ' · unsaved' : ''}</span>
-            <textarea aria-label={group} spellCheck={false} disabled={(!!pending || relayBusy)} value={texts[group]}
+            <textarea aria-label={group} spellCheck={false} disabled={editorDisabled} value={texts[group]}
               onChange={(event) => editGroup(group, event.target.value)} />
             {edits.errors[group] ? <span role="alert" className="draft-edit-error">JSON edit error: {edits.errors[group]}</span> : null}
           </label>)}
