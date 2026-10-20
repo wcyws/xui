@@ -43,7 +43,10 @@ func matchApplyTargets(plan EnforcementPlan, config []byte) (applyTargets, error
 		return applyTargets{}, fmt.Errorf("complete config needs an inbounds array: %w", jsonError(err))
 	}
 	if len(plan.Inbounds) == 0 {
-		return applyTargets{}, fmt.Errorf("plan has no business inbounds")
+		if _, err := managementOnlyInbound(config); err != nil {
+			return applyTargets{}, err
+		}
+		return applyTargets{}, nil
 	}
 	type sourceInbound struct {
 		Tag      string `json:"tag"`
@@ -176,6 +179,20 @@ func jsonError(err error) error {
 // matchEffectiveConfig checks that the caller's prepared candidate contains
 // exactly the users allowed by the plan, with authentication from the original.
 func matchEffectiveConfig(plan EnforcementPlan, original, effective []byte) error {
+	if len(plan.Inbounds) == 0 {
+		source, err := managementOnlyInbound(original)
+		if err != nil {
+			return err
+		}
+		candidate, err := managementOnlyInbound(effective)
+		if err != nil {
+			return err
+		}
+		if !reflect.DeepEqual(source, candidate) {
+			return fmt.Errorf("management-only effective inbound differs from complete source")
+		}
+		return nil
+	}
 	type inboundConfig struct {
 		Tag      string `json:"tag"`
 		Protocol string `json:"protocol"`
@@ -248,4 +265,21 @@ func matchEffectiveConfig(plan EnforcementPlan, original, effective []byte) erro
 		return fmt.Errorf("effective config is missing a planned business inbound")
 	}
 	return nil
+}
+
+// MatchRuntimeSource owns the complete management API contract. At this seam,
+// an empty business plan must still name exactly its reserved management
+// inbound, and the effective candidate must preserve that entire object.
+func managementOnlyInbound(config []byte) (map[string]any, error) {
+	var root struct {
+		Inbounds []map[string]any `json:"inbounds"`
+	}
+	if err := json.Unmarshal(config, &root); err != nil || len(root.Inbounds) != 1 {
+		return nil, fmt.Errorf("empty business plan requires only the reserved management inbound")
+	}
+	inbound := root.Inbounds[0]
+	if inbound["tag"] != "xui-api" || inbound["protocol"] != "dokodemo-door" {
+		return nil, fmt.Errorf("empty business plan requires only the reserved management inbound")
+	}
+	return inbound, nil
 }

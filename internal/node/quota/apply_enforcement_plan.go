@@ -102,6 +102,16 @@ func ApplyEnforcementPlan(ctx context.Context, runtime EnforcementRuntime, repor
 		return result, fmt.Errorf("quota: ApplyEnforcementPlan: controlled rebuild required for current Core boot")
 	}
 
+	if len(targets.inbounds) == 0 {
+		// Explicit deletion may leave only the original management inbound.
+		// There are no business handlers to disable or restore for either A
+		// decision; still verify the actual file and record the current Node.
+		if err := checkEffectiveFile(request.Core.ConfigPath, request.EffectiveConfig); err != nil {
+			return result, err
+		}
+		return recordFullAllowed(ctx, runtime, reports, request, targets, result)
+	}
+
 	users := xray.NewUserProvider(request.APIAddress)
 	if result.CoreRebuilt {
 		if err := checkEffectiveFile(request.Core.ConfigPath, request.EffectiveConfig); err != nil {
