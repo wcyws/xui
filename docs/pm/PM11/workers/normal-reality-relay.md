@@ -42,6 +42,8 @@ raw patch 后验证可信内部认证/REALITY/owned inbound-outbound/所选入�
 
 原 RunAgent 唯一 owner、MatchRuntimeSource、F01→Prepare/Install→F05、受控恢复/重建、A/F12 resolver、partial失效/有界恢复全部复用，仅贯通 service 对应结构。A0、入口 B0/expiry、中心离线和重建不放行，不清 counter/source/raw/cycle，不持久化或跨 boot 补收据。
 
+Delete 后 landing 最后一个 service 被移除、完整来源和有效候选均只剩同一保留的 `xui-api` 管理入站时，正常 Push 必须能实际应用这个无业务状态。F05 只对这一精确配对接受空业务 Plan，沿原 Core binding、boot、实际有效文件及重建事实或同 boot 完整收据核验，只记录当前 Node A 的真实决定；不为不存在的业务 handler 调 F10 或额外重建，不生成 Client/B 结果。空配置、缺管理入站、额外或遗漏业务、候选/来源失配仍在动作前拒绝，非空计划和原 partial/失败语义保持；本题适配限已授权两个 F05 文件与直接同包行为测试，实际删除后的双端 Push 仍须实证。
+
 只对新成员补两个直接消费者：online 精确识别同次可信 service key 并排除普通 Client 在线列表，其余 unknown 仍 unavailable；完整 Node 包有独立 service 关联，旧 verifier 按当前 RelayLink/credential 核全部 service，不能恢复已删/不兼容成员。原包/恢复/计量算法按已验版本复用，不重验 #2139/证书矩阵。
 
 ## 显式部署、Task 与 UI
