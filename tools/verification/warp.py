@@ -198,6 +198,9 @@ def seam(args):
             server = start([core, 'run', '-c', str(final)], run / 'core.log', processes, run)
             wait_port(cfg['warp_port'], server)
             direct = trace(core, run, cfg, 'direct', cfg['direct_port'], identity, processes)
+            result['direct_warp'] = direct.get('warp')
+            result['userspace'] = 'Using gVisor TUN' in (run / 'core.log').read_text()
+            assert direct.get('warp') == 'off'
             tunnel = trace(core, run, cfg, 'warp', cfg['warp_port'], identity, processes)
             assert direct.get('warp') == 'off' and tunnel.get('warp') == 'on'
             assert 'Using gVisor TUN' in (run / 'core.log').read_text()
