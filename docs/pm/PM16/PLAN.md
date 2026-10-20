@@ -2,9 +2,9 @@
 
 ## 当前任务：正常 WARP 完整能力 #2147
 
-[完整合同 v1.4](workers/warp-wizard.md)冻结账户 Generate/Import、原local编辑保存编译和真实入口应用出口这一个结果，逐文件/current/catalog范围取原pm-allowlist revision3，产品范围仍revision1、导航仅revision2两格；资源仅增加已完成并交回的一次landing同产物对照。剩余完整Node运行材料的本地技术开发按v1.4继续，新的landing完整运行范围尚待原链裁决。PM先发布合同和独立 `pm-maple-2147` 新账户来源/DB-key-profile/预期，创建唯一正式 detached Worker。Worker初始Sol/xhigh：跨域账户→原Compiler接线及受限资源隔离需共同判断；不设辅助agent或第二产品分支。
+[完整合同 v1.5](workers/warp-wizard.md)冻结账户 Generate/Import、原local编辑保存编译和真实入口应用出口这一个结果，逐文件/current/catalog范围取原pm-allowlist revision4，产品范围仍revision1、导航仅revision2两格；revision3一次landing对照已完成交回且耗尽，revision4现授权两个准确新root/cgroup完整Node场景串行、全部远端仅PM。原v1.4普通材料技术及v1.5完整grant澄清满足后直接运行，无第二审批；PM审actual材料/adapter/准确auxiliary manifest/fresh容量与正常身份门槛不能省略。PM先发布合同和独立 `pm-maple-2147` 新账户来源/DB-key-profile/预期，创建唯一正式 detached Worker。Worker初始Sol/xhigh：跨域账户→原Compiler接线及受限资源隔离需共同判断；不设辅助agent或第二产品分支。
 
-PM独立首接缝现有真实事实：本机/source同产物WARP超时，landing同一原bundle正常客户端direct off、WARP on；原件独立核验/ACK/精确释放及正常基线保全已完成，不预设root cause。一次landing grant已耗尽且未含Controller/Push/service bridge。原Worker继续正常页面/迟到guard/原Save与重开完整Compile材料，完整真实Push/UDP/A-B与PM最终不同输入亲验仍按原目标完成；需要新增实际运行范围只沿原链交精确资源事实，独立实现继续。
+PM独立首接缝现有真实事实：本机/source同产物WARP超时，landing同一原bundle正常客户端direct off、WARP on；原件独立核验/ACK/精确释放及正常基线保全已完成，不预设root cause。一次Core-only landing grant已耗尽且不重开；原decision2093/revision4另授两个完整Node场景，Worker无远端权。原Worker继续正常页面/迟到guard/原Save与重开完整Compile及原Node完整workflow材料，PM审查及fresh前提满足后先执行Worker输入场景，再本人不同账户/input独立场景；真实Push/UDP/A-B与错误peer恢复仍需实际证明，grant不冒产品验收。
 
 先交provider/typed runtime fields/原完整Compiler可运行材料，PM已亲证原固定3x-ui注册/GET200后，再本人用同次账户核官方Core userspace真实trace与direct；继而完成正常浏览器Generate/Import、明确Add、原控件Save/同库新PID-profile回读及完整Compile，显式ID路由/原网页Push-applied/真实用户TCP-UDP出口与最小限制、失败恢复。Worker随交同一参数化材料；PM用不同输入本人独立验收，同一PR整理必要current/catalog并merge，管理Worker业务验收/自然终态/归档请求及资源实交后，完整目标才delivered。source Available0/新tmpfs精确manifest/正常服务与旧原件保全仍是本轮运行前提；checkpoint供纠偏，无事实gate自动继续。
 

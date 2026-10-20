@@ -2,13 +2,13 @@
 
 ## 版本、目标与职责
 
-合同 v1.4（2026-10-21；原目标不变，首接缝已证并冻结完整运行材料的本地开发；新 landing 运行范围仍待原链裁决），原 [Issue #2147](https://github.com/wcyws/xui/issues/2147)，领域 [#5](https://github.com/wcyws/xui/issues/5)，全局 [#1403](https://github.com/wcyws/xui/issues/1403)。唯一 integrating `PM16-2147` 直属稳定 `SUPERVISOR`；唯一正式 `WORKER-PM16-2147` 直属该 PM，没有辅助 agent。PM 保持 `gpt-6.1-sol/max`；Worker 初始 `gpt-6.1-sol/xhigh`、never/full：账户到原完整 Compiler 的跨域接线与受限内存内的真实 Node 隔离需要共同判断，采用允许的一档升档。配置在创建前确定，不打断在途会话换档。
+合同 v1.5（2026-10-21；原目标不变，集成原decision2093/revision4两个串行完整Node场景授权），原 [Issue #2147](https://github.com/wcyws/xui/issues/2147)，领域 [#5](https://github.com/wcyws/xui/issues/5)，全局 [#1403](https://github.com/wcyws/xui/issues/1403)。唯一 integrating `PM16-2147` 直属稳定 `SUPERVISOR`；唯一正式 `WORKER-PM16-2147` 直属该 PM，没有辅助 agent。PM 保持 `gpt-6.1-sol/max`；Worker 初始 `gpt-6.1-sol/xhigh`、never/full：账户到原完整 Compiler 的跨域接线与受限内存内的真实 Node 隔离需要共同判断，采用允许的一档升档。配置在创建前确定，不打断在途会话换档。
 
 一个完整结果：正常 Xray 工作区 Generate / 已有账户 Import → 同次来源的 typed WG → 明确 Add 到新 local outbound → 原 WG/Basic 控件 → 原 Save → 同 DB/key、新 Controller PID/browser profile 实际控件回读 → 原完整 Compiler → 原入站 Basic 显式选 outbound ID → 原网页显式 Push / 真实 applied → 该原用户入口经 WARP 出网。Worker 随交可运行材料；PM 独立不同输入本人亲验、同一产品 PR 合并和唯一 Worker 验收/资源交清均属于原目标。没有批准债；注册器、表单、JSON、applied 各自不能替代真实出口。
 
 唯一产品分支 `codex/pm16-warp-wizard-2147`，PM assigned `/work/xui/.worktrees/pm16-warp-wizard-2147`，产品基线 `c86f28a4b8c8df5f5992bd3afeb866e449e8a3a5`。PM 发布本合同后从其冻结提交分配 `/work/xui/.worktrees/worker-pm16-warp-wizard-2147` detached；Worker 返回连续小步提交，不建第二分支/PR。准确冻结 head、真实 thread/首 turn/config/env/cwd/list 与启动回执保存于原 Issue 及 PM `.local/normal-warp/worker-created.json`。PM 独占产品分支/current/catalog，Worker 独占其实现树；共享 `/work/xui` 不作产品写入。
 
-原任务与唯一逐文件授权：`/work/xui/.local/supervisor-warp-20261021/pm-task.md`、`pm-allowlist.json` revision3（保留 revision1 产品范围、revision2 PM_INDEX 两格；资源仅增加下述一次 landing grant）、`pm-identity.json`、`cycle.md`、`reviewer-result.md/json`、`reviewer-acceptance.md`。本合同冻结普通技术细节，不能扩大它们。Reviewer 已 accepted/归档，不唤醒或重建。新 **PM05 C13-F13 PrepareWARPParameters(ctx,input)**、两个 runtime 字段和 catalog 双边已经上级冻结；报告中的“建议/待冻结”是历史观察。
+原任务与唯一逐文件授权：`/work/xui/.local/supervisor-warp-20261021/pm-task.md`、`pm-allowlist.json` revision4（保留 revision1 产品范围、revision2 PM_INDEX 两格；资源增加revision3一次Core对照及revision4两个完整Node场景grant）、`pm-identity.json`、`cycle.md`、`reviewer-result.md/json`、`reviewer-acceptance.md`。本合同冻结普通技术细节，不能扩大它们。Reviewer 已 accepted/归档，不唤醒或重建。新 **PM05 C13-F13 PrepareWARPParameters(ctx,input)**、两个 runtime 字段和 catalog 双边已经上级冻结；报告中的“建议/待冻结”是历史观察。
 
 ## 适用读取、用户提醒与真实调用链
 
@@ -100,23 +100,23 @@ Worker只在自己assigned修改原一个材料文件、作无网络本地检查
 
 实际结果（2026-10-20T20:01–20:04Z）：PM集成材料至`2761bbcd`后fresh核MemAvailable633769984 bytes、全部正常指纹/端口/控制器，原bundle和完整编译SHA均未变。新keeper28543/start165809443/mnt4026532285只持有本次256MiB tmpfs；实际child memory.max384MiB/swap0/pids96，RSS峰值126799872 bytes、cgroup峰值99966976 bytes、OOM0。两个正常客户端curl均0，trace分别off/on，gVisor日志成立；全部本次children已停。PM独立完整读返回archive、逐字节/hash核五原件及payload，archive SHA `06a3153d60904da82d1cf4465792f28839ae657fe78ea9f376667b1efd3ecc45`，再签发ACK、精确释放keeper/private mount/new empty anchors/cgroup，端口空闲；正常Agent45295/Core45336及443 Core733的PID/start/executable/active-config、DNS和parent控制器均保持。原件与安全交回证据只取PM `.local/normal-warp/pm-maple-landing-core-seam-01/`；master manifest已无本题远端实例。一次grant剩余执行数0，无Controller/Push/service bridge扩权，完整目标未交付。
 
-### 剩余完整运行材料的技术冻结（v1.4；仅本地开发，不授远端执行）
+### 剩余完整运行材料的技术冻结与授权（v1.4技术；v1.5集成revision4）
 
-原剩余目标需要完整原Node链，Core-only grant已经耗尽。准确范围草案取PM `.local/normal-warp/landing-full-runtime-proposal.json`、三个真实二进制的`landing-full-runtime-base-manifest.json`；它们是原链裁决材料，**未获新grant不能执行**。原Worker继续只在原三个材料及产品allowlist内开发，不读PM profile/key/account/bundle；PM另行交安全metadata/必要运行输入。本节冻结普通技术，不能替代上级授权。
+原剩余目标需要完整原Node链，Core-only grant已经耗尽。原decision2093现已通过pm-allowlist revision4/pm-task末节及`/work/xui/.local/supervisor-warp-20261021/landing-full-runtime-grant.json` revision1明确授权，grant SHA `6d977cc748c27d4122320aff3ebd9a65db05934e125fec40bcc7af08d423a446`绑定原proposal SHA `8a746c194f8c1f9f990912098e8a80457fa6d98fa3e7567722383a6ae16774ae`及`6d8e50b0`技术合同。PM完整读grant全部字段/八条clarifications、revision4全本及task增量。三个真实二进制清单取PM `.local/normal-warp/landing-full-runtime-base-manifest.json`；准确auxiliary hash/size、实际adapter/executable/namespace/cgroup完整身份、PM材料review及fresh容量/normal/端口manifest满足即执行，无第二技术/资源审批。grant不冒未完成材料已合格。原Worker继续只在原三个材料及产品allowlist内开发，不读PM profile/key/account/bundle，无远端权；PM保持唯一执行者。
 
 正常本地Caller入口在原`warp.py`增加`workflow`，显式参数`--input/--oracle/--controller/--core/--xnode/--agent/--module/--chrome/--account/--runtime-manifest/--profile/--executor/--out`；input/oracle/account各归scenario owner，out必须全新，执行者只PM16-2147。复用当前`warp.browser.mjs`正常动作，增加原Basic显式ID路由及Web Push/Task观察、原限制/错误peer恢复所需动作；不Mock生产route、不改最终server JSON、不以REST Save替代原按钮、不重放注册或旧矩阵。源码/接口内部函数组织由Worker沿现风格最小实现。首次真实Generate/Import原件始终保全，完整14预期按本合同在首次实际Compile前封存。
 
-远端完整场景仅拟landing两个全新root：`/run/xui-warp-2147/worker-pine-full-2147-01`、`/run/xui-warp-2147/pm-maple-full-2147-01`，child cgroup分别`/sys/fs/cgroup/xui-warp-2147-worker-pine-full-2147-01`、`/sys/fs/cgroup/xui-warp-2147-pm-maple-full-2147-01`。沿原326xx/327xx端口，Worker SSH22647/client34647，PM SSH22747/client34747；本地Controller34147/34247。两个scenario顺序、一次一个远端实例，全部远端动作由PM执行原材料，Worker无远端权；Worker输入场景先跑、PM本人不同账户/input场景另跑，不把PM执行记成Worker SSH亲跑或借第一场景充独立证明。
+远端完整场景仅授权landing两个全新root：`/run/xui-warp-2147/worker-pine-full-2147-01`、`/run/xui-warp-2147/pm-maple-full-2147-01`，child cgroup分别`/sys/fs/cgroup/xui-warp-2147-worker-pine-full-2147-01`、`/sys/fs/cgroup/xui-warp-2147-pm-maple-full-2147-01`。沿原326xx/327xx端口，Worker SSH22647/client34647，PM SSH22747/client34747；本地Controller34147/34247。两个scenario顺序、一次一个远端实例，全部远端动作由PM执行原材料，Worker无远端权；Worker输入场景先跑、PM本人不同账户/input场景另跑，不把PM执行记成Worker SSH亲跑或借第一场景充独立证明。
 
 原`REMOTE_COMMON`精确身份/private-mount/cgroup/normal/ports/pidfd与独立原件ACK释放流程直接复用，首个`remote-seam`入口不重写。完整Node准备直接移植`tools/verification/controller-recovery.py:Proof.prepare_node`所用完整隔离准备单元及`tools/client-observation-proof/node_runtime.go:pushServiceTools`完整service adapter；不移植恢复/ACME/Docker/旧fixture。真实xnode init `-dry-run`只准备本题Node metadata，真实xnode-agent/IPC/SQLite、官方Core、新高端口OpenSSH/SFTP，Controller原上传bundle/Apply/receipt/runtime-confirmation调用保持。
 
 必要适配只围绕本题安全身份：每个service命令先核keeper PID-start-exe/namespace、child cgroup/private mount、adapter真实path/hash及Core binary/config、已记录task PID-start-exe-ns；缺失/不符即fail-stop，不落宿主systemctl/busctl、猜PID或清正常服务。只在私有namespace绑定本题新`/etc/xui`、`/var/lib/xui`、`/etc/systemd/system`和`/usr/bin/systemctl`、`/usr/bin/busctl`，并在Agent/SSH启动前核实际bind身份与tool解析；host挂载保持。仅移植原adapter的真实start/stop/restart/daemon-reload/show/is-active与busctl消费，补上述身份核验，不另造service平台。ForceCommand所用PATH只选本题xnode/adapter和必要系统工具；新Node SSH credential/hostkey仅本题生成，normal admin key仅正常SSH客户端读取，绝不上传。
 
-预算草案：新tmpfs256MiB、全部task memory.max448MiB/swap0/pids96、RSS192MiB、正常reserve128MiB、fresh MemAvailable至少576MiB；增加process余量容纳真实Agent/sshd，parent controls不改。三个已构建真实binary压缩40,141,389、展开86,587,792 bytes，SHA取manifest。静态辅助输入最多64KiB，runtime config/DB/log总量8MiB、独立归档96MiB，两类分列；总worst-case235,781,085+64KiB小于256MiB。启动前封准确auxiliary输入size/hash和完整manifest，运行读回限制、同cgroup全部child、逐个PID与监听关联，顺序单client；每run最多1200秒，每单次网络最多25秒，不自动重试。容量/隔离/正常reserve不成立即停受影响动作并保原件，不改正常服务腾空间。
+授权限额：新tmpfs256MiB、全部task memory.max448MiB/swap0/pids96、RSS192MiB、正常reserve128MiB、fresh MemAvailable至少576MiB；增加process余量容纳真实Agent/sshd，parent controls不改。三个已构建真实binary压缩40,141,389、展开86,587,792 bytes，SHA取manifest。静态辅助输入最多64KiB，runtime config/DB/log总量8MiB、独立归档96MiB，两类分列；总worst-case235,781,085+64KiB小于256MiB。启动前封准确auxiliary输入size/hash和完整manifest，运行读回限制、同cgroup全部child、逐个PID与监听关联，顺序单client；每run最多1200秒，每单次网络最多25秒，不自动重试。容量/隔离/正常reserve不成立即停受影响动作并保原件，不改正常服务腾空间。
 
 原VLESS用户路径的UDP最小consumer使用同一正常Core客户端SOCKS5 UDP ASSOCIATE，发一次明确DNS A查询到1.1.1.1:53，核实际transaction/RCODE/answer，沿同一入口/Client身份与WARP路由；使用Python现标准库，不加依赖。direct/WARP trace、必要计量增量、当前B禁用/Node A受限重建拒绝和恢复、错误peer原控件Save/Push失败及纠正恢复按原最小步骤执行；失败保原始结果，不循环换端点。所建DB/身份/非零历史仅本题隔离fixture，运行A/B增量必须来自真实正常计量链，旧counter-source保持。
 
-本地普通检查可先完成；实际完整运行只待原Supervisor精确grant及PM审材料/fresh前提，不请求另一技术批准。结束先停精确own children、取回全部必要DB/配置/原件/SSH-runtime日志，PM独立全读及hash/可读ACK后再释放精确keeper/private mounts/new empty anchors/child cgroup，核正常PID-active-config/443/DNS/parent controls/端口。无新grant或材料不满足时保具体gate与owner，不能借Core-on冒完整交付。
+本地普通检查继续，实际完整运行在PM审材料/准确manifest/fresh前提满足时直接执行。每场景各一次，先Worker输入再PM本人不同账户/input；两者实际remote executor均PM，不能冒Worker SSH亲跑或用前场景代独立PM证明。1200秒/单请求25秒是阶段边界，不是丢弃原件的权限；失败/超时立即停精确own activity并保失败/唯一证据，不自动注册/换endpoint/改JSON/盲重试。结束先停精确own children、取回全部必要DB/配置/原件/SSH-runtime日志，PM独立全读及hash/可读ACK后再释放精确keeper/private mounts/new empty anchors/child cgroup，核正常PID-active-config/443/DNS/parent controls/端口；每次checkpoint交实际安全结果/active与剩余次数/原件索引，两次完成交回后grant耗尽。需要改parent controls或实际身份/容量/材料不满足只停对应动作、沿原链保准确事实与解除条件，独立工作继续；不得借Core-on或grant冒完整交付。
 
 ## 随交材料、PM 独立输入与最小验收
 
