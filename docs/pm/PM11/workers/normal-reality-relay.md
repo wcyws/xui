@@ -12,7 +12,7 @@
 
 ## 启动、唯一 Git 与必读范围
 
-PM assigned `/work/xui/.worktrees/pm11-normal-reality-relay-2143`；唯一产品分支 `codex/pm11-normal-reality-relay-2143`，基线 `6f3025b95a0cd70ae99312ed481477c569e64b68`。Worker 由 PM 在 `/work/xui/.worktrees/worker-pm11-normal-reality-relay-2143` 分配 detached checkout，从包含本合同的冻结提交启动，交小步 commits，不另建 branch/PR、不 merge。Worker 只读本 assigned checkout、指定同源固定 Git 对象和原安全交接包，不读其他 Role 的聊天或未提交 diff。
+PM assigned `/work/xui/.worktrees/pm11-normal-reality-relay-2143`；唯一产品分支 `codex/pm11-normal-reality-relay-2143`、[唯一产品PR #2145](https://github.com/wcyws/xui/pull/2145)（当前Draft，完整亲验未完成），基线 `6f3025b95a0cd70ae99312ed481477c569e64b68`。Worker 由 PM 在 `/work/xui/.worktrees/worker-pm11-normal-reality-relay-2143` 分配 detached checkout，从包含本合同的冻结提交启动，交小步 commits，不另建 branch/PR、不 merge。Worker 只读本 assigned checkout、指定同源固定 Git 对象和原安全交接包，不读其他 Role 的聊天或未提交 diff。
 
 PM 默认 `gpt-6.1-sol/max`：跨域判断已核清，剩余有界整合。Worker 初始 `gpt-6.1-sol/max`：同一 service provenance 必须贯通严格编译/策略、受限安装重建和双端冻结部署，且需完整可运行材料，选择矩阵内的高档用于这一个内聚结果。均 root 自有 `HOME=/root CODEX_HOME=/root/.codex`、never/full。原 ID/request/result 只续不重建。
 
@@ -72,13 +72,13 @@ PM 单写 `grant.documentation` 全部 current/catalog、精确 primary/direct r
 
 ## 运行资源及保全
 
-两机 `10.1.2.22` 与 `154.36.144.141` 仅本题隔离目录、独立端口、Agent/Core/DB/实例；不得重启/替换正常服务或碰用户443/DNS/私钥/ACME/counter-source。Worker计划目录 `/var/tmp/xui-normal-reality-relay/pm11-2143/worker/`，测试管理/代理/API端口选空闲324xx并先登记；PM不同输入亲验目录相同题下 `/pm/`、空闲325xx。实际启动前在原本地资源记录登记准确目录、端口、目标、唯一执行者和正常服务保全基线；隔离方式复用现证据材料，可使用真实 Core/Agent 与明确标识的 service bridge，不冒宿主systemd验收。不能因 canonical 路径/Push inbox而写入正常实例。
+两机 `10.1.2.22` 与 `154.36.144.141` 仅本题隔离目录、独立端口、Agent/Core/DB/实例；不得重启/替换正常服务或碰用户443/DNS/私钥/ACME/counter-source。Worker计划目录 `/var/tmp/xui-normal-reality-relay/pm11-2143/worker/`，测试管理/代理/API端口选空闲324xx并先登记；PM不同输入亲验使用空闲325xx、全新PM命名run及私有namespace；优先原计划 `/pm/`，其anchor不存在且source ordinary available=0时，串行复用本题已存在且已授权的 `/worker/` anchor，全新PM run不与旧run共用DB/进程。端口域由现有明确owner确定，Worker仍只324xx、PM只325xx；不新增宿主root目录、保留空间操作、路径fallback或正常服务权。实际启动前在原本地资源记录登记准确目录、端口、目标、唯一执行者和正常服务保全基线；隔离方式复用现证据材料，可使用真实 Core/Agent 与明确标识的 service bridge，不冒宿主systemd验收。不能因 canonical 路径/Push inbox而写入正常实例。
 
 远端运行时段由 PM 在本题 `.local/normal-reality-relay/resource-ownership.json` 登记唯一执行者，仅限上述必要范围。Worker 与 PM 运行串行，Worker实际排空并交回后 PM 才运行；代码/文档仍各自单写。连接凭据从原文档受限入口最小使用，不输出、不复制到报告，Supervisor不提供或收集secret。若隔离不成立只停相应实机动作，准备/代码继续并具体报告。
 
 事故后的当前执行权以 PM 上述 resource-ownership 为准：PM 已接手保全协调，正常源机服务恢复按直属链精确事故例外处理，继任未获 PM 新的独占登记前不得远端写入。事故原档和失败传输文件按下段所记实际位置保留，不以恢复名义清理旧原件。继任先核同任务交回与已提交 `fdcb48c54a646d03b60feac979892873cbe4c958` 的来源/证明边界，完成材料内前置失败即停止、精确私有 bridge/挂载确认和仅按自有PID/状态清理的必要修正；复用已适用私有 binary tmpfs 方法，不能在已满根盘重复铺设二进制。修正实际验证且正常基线恢复后，PM 才交出本题运行时段；不增加产品行为或旧矩阵。
 
-上述事故恢复已按 Supervisor v4/v5 执行并经 v6 核定：PM逐件保全原字节后，仅移除 run-01 的失败 `bin/xnode` 与 `bin/xnode.gz`，其本地唯一原件及远端真实处置取 PM assigned `.local/normal-reality-relay/source-recovery/failed-transfer-originals/retention.json`，其余 run-01 原档保持。PM只显式启动原 Agent 一次，由原 owner 恢复受限 Core；原 revision/source/config/unit/policy、全部9项 traffic meta 和12个 scope 累计/cycle、实际成员/限制及管理健康已核，结果取同目录 `recovery-result.json`。不跨 boot 的原确认仍 false，不造新 Apply。一次性恢复/两文件权限已消耗，正常服务回到原保全边界。ordinary available仍0，约40MB root free只证明此次有界正常恢复，不能当 Relay上传、DB或打包空间；Relay远端权仍PM保有，待隔离失败/cleanup及真实写入容量亲审后才串行授本题时段。
+上述事故恢复已按 Supervisor v4/v5 执行并经 v6 核定：PM逐件保全原字节后，仅移除 run-01 的失败 `bin/xnode` 与 `bin/xnode.gz`，其本地唯一原件及远端真实处置取 PM assigned `.local/normal-reality-relay/source-recovery/failed-transfer-originals/retention.json`，其余 run-01 原档保持。PM只显式启动原 Agent 一次，由原 owner 恢复受限 Core；原 revision/source/config/unit/policy、全部9项 traffic meta 和12个 scope 累计/cycle、实际成员/限制及管理健康已核，结果取同目录 `recovery-result.json`。不跨 boot 的原确认仍 false，不造新 Apply。一次性恢复/两文件权限已消耗，正常服务回到原保全边界。ordinary available仍0，约40MB root free只证明此次有界正常恢复，不能当 Relay上传、DB或打包空间；修正后的全私有tmpfs/namespace和精确pidfd/原件保全材料已由PM审查，真实输入预算及每阶段目标statvfs/MemAvailable前置保持；原pm11-isolated-runtime-slot-02已明确授唯一Worker隔离时段，PM不并发。Worker整体排空且显式交回slot后PM才登记本人不同输入的新run；单次run排空JSON不冒整段执行权交回。
 
 Docker如确需，10.1.2.3所有写仅 `/volume2/docker/test/`（daemon/cache/temp也在内），保原daemon/image-input；默认本题无须重跑Docker部署矩阵。旧318/166/613、Controller/Node/证书两树/ref和静态原件只取原handoff及execution-release索引保全，不重hash/复制/打包/清理。2139/证书/旧协议矩阵按未变已验版本复用，原systemd/CA/旧失败/源码封存限制原样保留。
 
