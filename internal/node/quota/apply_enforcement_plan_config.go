@@ -124,7 +124,7 @@ func matchApplyTargets(plan EnforcementPlan, config []byte) (applyTargets, error
 		seenEmails := make(map[string]bool, len(inbound.Members))
 		for _, member := range inbound.Members {
 			user, exists := byEmail[member.XrayUserStatIdentity]
-			if member.ClientID == "" || member.XrayUserStatIdentity == "" || !exists || seenEmails[member.XrayUserStatIdentity] {
+			if member.IdentityID() == "" || member.XrayUserStatIdentity == "" || !exists || seenEmails[member.XrayUserStatIdentity] {
 				return applyTargets{}, fmt.Errorf("inbound %q has unmatched or duplicate plan client %q", inbound.InboundID, member.ClientID)
 			}
 			seenEmails[member.XrayUserStatIdentity] = true
@@ -133,6 +133,14 @@ func matchApplyTargets(plan EnforcementPlan, config []byte) (applyTargets, error
 			}
 			if !plan.Node.Allowed && member.Decision != (Decision{Reason: "parent_disabled"}) {
 				return applyTargets{}, fmt.Errorf("client %q contradicts denied node", member.ClientID)
+			}
+			if member.ServiceID != "" {
+				if member.ClientID != "" || inbound.Protocol != "vless" || member.Decision != inbound.Decision {
+					return applyTargets{}, fmt.Errorf("service member contradicts its parent or identity")
+				}
+				// Services inherit A/parent; they have no ordinary Client/B
+				// enforcement row and no per-user counter or ledger.
+				continue
 			}
 			position, found := clientIndex[member.ClientID]
 			if !found {

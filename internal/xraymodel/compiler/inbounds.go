@@ -40,19 +40,35 @@ type ClientIdentity struct {
 
 // InboundBinding records the actual tag, Core protocol, and client members of
 // one compiled inbound.
+type ServiceIdentity struct {
+	ServiceID string
+	LinkID    string
+	Version   int64
+	CoreEmail string
+}
+
+type RelayOutboundIdentity struct {
+	ServiceID  string
+	LinkID     string
+	Version    int64
+	OutboundID string
+}
+
 type InboundBinding struct {
-	InboundID string
-	Tag       string
-	Protocol  string
-	ClientIDs []string
+	ServiceIDs []string
+	InboundID  string
+	Tag        string
+	Protocol   string
+	ClientIDs  []string
 }
 
 // CompiledInbounds is the atomic result of one inbound compilation. JSON and
 // the identity/binding mappings are produced from the same rendered values.
 type CompiledInbounds struct {
-	JSON             []map[string]any
-	ClientIdentities []ClientIdentity
-	InboundBindings  []InboundBinding
+	ServiceIdentities []ServiceIdentity
+	JSON              []map[string]any
+	ClientIdentities  []ClientIdentity
+	InboundBindings   []InboundBinding
 }
 
 // CompileInbounds consumes PM05's typed inbound IR in caller order and returns
@@ -97,6 +113,13 @@ func CompileInbounds(inputs []inbound.InboundIR, identities []ClientStatIdentity
 			return CompiledInbounds{}, compileInboundError(input.ID, "renderer failed", err)
 		}
 
+		serviceIDs := []string(nil)
+		for _, member := range clientIdentities {
+			if member.ServiceID != "" {
+				serviceIDs = append(serviceIDs, member.ServiceID)
+				compiled.ServiceIdentities = append(compiled.ServiceIdentities, ServiceIdentity{ServiceID: member.ServiceID, LinkID: member.RelayLinkID, Version: member.RelayVersion, CoreEmail: member.Email})
+			}
+		}
 		compiled.JSON = append(compiled.JSON, value)
 		for _, clientID := range clientIDs {
 			if _, exists := seenClients[clientID]; exists {
@@ -111,10 +134,11 @@ func CompileInbounds(inputs []inbound.InboundIR, identities []ClientStatIdentity
 
 		protocol := value["protocol"].(string)
 		compiled.InboundBindings = append(compiled.InboundBindings, InboundBinding{
-			InboundID: input.ID,
-			Tag:       input.Tag,
-			Protocol:  protocol,
-			ClientIDs: clientIDs,
+			ServiceIDs: serviceIDs,
+			InboundID:  input.ID,
+			Tag:        input.Tag,
+			Protocol:   protocol,
+			ClientIDs:  clientIDs,
 		})
 	}
 
@@ -155,6 +179,12 @@ func applyClientStatIdentities(
 	for i := range clients {
 		clientID := clients[i].ID
 		coreEmail, ok := identityByClient[clientID]
+		if clients[i].ServiceID != "" {
+			if clients[i].ServiceID != clientID || clients[i].RelayLinkID == "" || clients[i].RelayVersion < 1 || ok {
+				return nil, nil, compileInboundError(input.ID, "service identity is ambiguous", nil)
+			}
+			coreEmail, ok = clients[i].Email, true
+		}
 		if !ok || coreEmail == "" {
 			return nil, nil, compileInboundError(input.ID, "client statistics identity is missing", nil).
 				WithContext("client_id", clientID)
@@ -176,7 +206,9 @@ func applyClientStatIdentities(
 		}
 
 		clients[i].Email = coreEmail
-		clientIDs = append(clientIDs, clientID)
+		if clients[i].ServiceID == "" {
+			clientIDs = append(clientIDs, clientID)
+		}
 	}
 	return clientIDs, clients, nil
 }

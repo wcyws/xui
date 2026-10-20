@@ -24,7 +24,9 @@ func MatchRuntimeSource(complete []byte, original, current trafficpolicy.Traffic
 	if !reflect.DeepEqual(original.ClientIdentities, current.ClientIdentities) ||
 		!reflect.DeepEqual(original.InboundIdentities, current.InboundIdentities) ||
 		!reflect.DeepEqual(original.OutboundIdentities, current.OutboundIdentities) ||
-		!reflect.DeepEqual(original.InboundMemberships, current.InboundMemberships) {
+		!reflect.DeepEqual(original.InboundMemberships, current.InboundMemberships) ||
+		!reflect.DeepEqual(original.ServiceIdentities, current.ServiceIdentities) ||
+		!reflect.DeepEqual(original.RelayOutbounds, current.RelayOutbounds) {
 		return fmt.Errorf("current identity maps or memberships differ from original Bundle")
 	}
 	host, portText, err := net.SplitHostPort(apiAddress)

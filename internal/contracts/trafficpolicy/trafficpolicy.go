@@ -25,13 +25,15 @@ const (
 // TrafficPolicyDocument carries the four-field collection policy or the
 // seven-field matched policy. ValidateFull distinguishes complete restrictions.
 type TrafficPolicyDocument struct {
-	NodeUsageMode       NodeUsageMode           `json:"node_usage_mode"`
-	ClientIdentities    []ClientTrafficIdentity `json:"client_identities"`
-	InboundIdentities   []TaggedTrafficIdentity `json:"inbound_identities"`
-	OutboundIdentities  []TaggedTrafficIdentity `json:"outbound_identities"`
-	NodeQuotaBytes      *int64                  `json:"node_quota_bytes,omitempty"`
-	ClientEligibilities []ClientEligibility     `json:"client_eligibilities,omitempty"`
-	InboundMemberships  []InboundMembership     `json:"inbound_memberships,omitempty"`
+	ServiceIdentities   []ServiceTrafficIdentity `json:"service_identities,omitempty"`
+	RelayOutbounds      []RelayOutboundIdentity  `json:"relay_outbounds,omitempty"`
+	NodeUsageMode       NodeUsageMode            `json:"node_usage_mode"`
+	ClientIdentities    []ClientTrafficIdentity  `json:"client_identities"`
+	InboundIdentities   []TaggedTrafficIdentity  `json:"inbound_identities"`
+	OutboundIdentities  []TaggedTrafficIdentity  `json:"outbound_identities"`
+	NodeQuotaBytes      *int64                   `json:"node_quota_bytes,omitempty"`
+	ClientEligibilities []ClientEligibility      `json:"client_eligibilities,omitempty"`
+	InboundMemberships  []InboundMembership      `json:"inbound_memberships,omitempty"`
 }
 
 // ClientEligibility is one center B decision for a compiled client identity.
@@ -44,9 +46,10 @@ type ClientEligibility struct {
 
 // InboundMembership retains the compiled inbound protocol and client order.
 type InboundMembership struct {
-	InboundID string   `json:"inbound_id"`
-	Protocol  string   `json:"protocol"`
-	ClientIDs []string `json:"client_ids"`
+	ServiceIDs []string `json:"service_ids,omitempty"`
+	InboundID  string   `json:"inbound_id"`
+	Protocol   string   `json:"protocol"`
+	ClientIDs  []string `json:"client_ids"`
 }
 
 // TrafficCollectionPolicy is the typed collection-policy name used by the
@@ -71,7 +74,7 @@ func (d TrafficPolicyDocument) Validate() error {
 	if err := d.validateCollection(); err != nil {
 		return err
 	}
-	if d.NodeQuotaBytes != nil || d.ClientEligibilities != nil || d.InboundMemberships != nil {
+	if d.NodeQuotaBytes != nil || d.ClientEligibilities != nil || d.InboundMemberships != nil || d.ServiceIdentities != nil || d.RelayOutbounds != nil {
 		return d.validateMatched()
 	}
 	return nil
@@ -159,7 +162,7 @@ func (d TrafficPolicyDocument) validateMatched() error {
 			return fmt.Errorf("client_id %q has no inbound membership", clientID)
 		}
 	}
-	return nil
+	return d.validateRelays()
 }
 
 func decodeClientEligibilities(data json.RawMessage) ([]ClientEligibility, error) {
@@ -214,7 +217,7 @@ func decodeClientEligibilities(data json.RawMessage) ([]ClientEligibility, error
 	return result, nil
 }
 
-func decodeInboundMemberships(data json.RawMessage) ([]InboundMembership, error) {
+func decodeInboundMemberships(data json.RawMessage, relay bool) ([]InboundMembership, error) {
 	items, err := decodeArrayItems(data, "inbound_memberships")
 	if err != nil {
 		return nil, err
@@ -226,7 +229,12 @@ func decodeInboundMemberships(data json.RawMessage) ([]InboundMembership, error)
 		if err != nil {
 			return nil, err
 		}
-		if err := requireObjectFields(fields, name, "inbound_id", "protocol", "client_ids"); err != nil {
+		required := []string{"inbound_id", "protocol", "client_ids"}
+		_, hasServices := fields["service_ids"]
+		if relay && hasServices {
+			required = append(required, "service_ids")
+		}
+		if err := requireObjectFields(fields, name, required...); err != nil {
 			return nil, err
 		}
 		inboundID, err := decodeRequiredString(fields["inbound_id"], name+".inbound_id")
@@ -249,9 +257,22 @@ func decodeInboundMemberships(data json.RawMessage) ([]InboundMembership, error)
 			}
 			clientIDs = append(clientIDs, clientID)
 		}
-		result = append(result, InboundMembership{
-			InboundID: inboundID, Protocol: protocol, ClientIDs: clientIDs,
-		})
+		var serviceIDs []string
+		if hasServices {
+			services, err := decodeArrayItems(fields["service_ids"], name+".service_ids")
+			if err != nil {
+				return nil, err
+			}
+			serviceIDs = make([]string, 0, len(services))
+			for _, item := range services {
+				id, err := decodeRequiredString(item, name+".service_ids")
+				if err != nil {
+					return nil, err
+				}
+				serviceIDs = append(serviceIDs, id)
+			}
+		}
+		result = append(result, InboundMembership{InboundID: inboundID, Protocol: protocol, ClientIDs: clientIDs, ServiceIDs: serviceIDs})
 	}
 	return result, nil
 }
@@ -286,6 +307,19 @@ func (d TrafficPolicyDocument) MarshalJSON() ([]byte, error) {
 		outbounds = []TaggedTrafficIdentity{}
 	}
 
+	if d.ServiceIdentities != nil || d.RelayOutbounds != nil {
+		return json.Marshal(struct {
+			NodeUsageMode       NodeUsageMode            `json:"node_usage_mode"`
+			ClientIdentities    []ClientTrafficIdentity  `json:"client_identities"`
+			InboundIdentities   []TaggedTrafficIdentity  `json:"inbound_identities"`
+			OutboundIdentities  []TaggedTrafficIdentity  `json:"outbound_identities"`
+			NodeQuotaBytes      int64                    `json:"node_quota_bytes"`
+			ClientEligibilities []ClientEligibility      `json:"client_eligibilities"`
+			InboundMemberships  []InboundMembership      `json:"inbound_memberships"`
+			ServiceIdentities   []ServiceTrafficIdentity `json:"service_identities"`
+			RelayOutbounds      []RelayOutboundIdentity  `json:"relay_outbounds"`
+		}{d.NodeUsageMode, clients, inbounds, outbounds, *d.NodeQuotaBytes, d.ClientEligibilities, d.InboundMemberships, d.ServiceIdentities, d.RelayOutbounds})
+	}
 	if d.NodeQuotaBytes != nil {
 		return json.Marshal(struct {
 			NodeUsageMode       NodeUsageMode           `json:"node_usage_mode"`
@@ -322,9 +356,16 @@ func (d *TrafficPolicyDocument) UnmarshalJSON(data []byte) error {
 		return err
 	}
 	full := len(fields) != 4
+	_, relay := fields["service_identities"]
+	if _, has := fields["relay_outbounds"]; has {
+		relay = true
+	}
 	required := []string{"node_usage_mode", "client_identities", "inbound_identities", "outbound_identities"}
 	if full {
 		required = append(required, "node_quota_bytes", "client_eligibilities", "inbound_memberships")
+	}
+	if relay {
+		required = append(required, "service_identities", "relay_outbounds")
 	}
 	if err := requireObjectFields(fields, "traffic policy document", required...); err != nil {
 		return err
@@ -368,7 +409,15 @@ func (d *TrafficPolicyDocument) UnmarshalJSON(data []byte) error {
 		if document.ClientEligibilities, err = decodeClientEligibilities(fields["client_eligibilities"]); err != nil {
 			return err
 		}
-		if document.InboundMemberships, err = decodeInboundMemberships(fields["inbound_memberships"]); err != nil {
+		if document.InboundMemberships, err = decodeInboundMemberships(fields["inbound_memberships"], relay); err != nil {
+			return err
+		}
+	}
+	if relay {
+		if document.ServiceIdentities, err = decodeServiceIdentities(fields["service_identities"]); err != nil {
+			return err
+		}
+		if document.RelayOutbounds, err = decodeRelayOutbounds(fields["relay_outbounds"]); err != nil {
 			return err
 		}
 	}
@@ -598,4 +647,133 @@ func requireEndOfJSON(decoder *json.Decoder, name string) error {
 		return err
 	}
 	return nil
+}
+
+// Relay service maps are distinct from ordinary Client statistics and B.
+// Source outbound associations also survive in the immutable Node package.
+type ServiceTrafficIdentity struct {
+	ServiceID            string `json:"service_id"`
+	LinkID               string `json:"link_id"`
+	Version              int64  `json:"version"`
+	XrayUserStatIdentity string `json:"xray_user_stat_identity"`
+}
+type RelayOutboundIdentity struct {
+	ServiceID  string `json:"service_id"`
+	LinkID     string `json:"link_id"`
+	Version    int64  `json:"version"`
+	OutboundID string `json:"outbound_id"`
+}
+
+func (d TrafficPolicyDocument) validateRelays() error {
+	extended := d.ServiceIdentities != nil || d.RelayOutbounds != nil
+	if extended && (d.ServiceIdentities == nil || d.RelayOutbounds == nil) {
+		return errors.New("service_identities and relay_outbounds are required together")
+	}
+	clients, emails := map[string]bool{}, map[string]bool{}
+	for _, c := range d.ClientIdentities {
+		clients[c.ClientID] = true
+		emails[c.XrayUserStatIdentity] = true
+	}
+	services, links, used := map[string]bool{}, map[string]bool{}, map[string]bool{}
+	for _, v := range d.ServiceIdentities {
+		if v.ServiceID == "" || v.LinkID == "" || v.Version < 1 || v.XrayUserStatIdentity == "" || clients[v.ServiceID] || services[v.ServiceID] || links[v.LinkID] || emails[v.XrayUserStatIdentity] {
+			return errors.New("service identity is incomplete, duplicate or conflicts with ordinary identity")
+		}
+		services[v.ServiceID] = true
+		links[v.LinkID] = true
+		emails[v.XrayUserStatIdentity] = true
+	}
+	for _, m := range d.InboundMemberships {
+		if !extended && m.ServiceIDs != nil {
+			return errors.New("legacy policy cannot contain service membership")
+		}
+		if len(m.ServiceIDs) > 0 && (m.Protocol != "vless" || len(m.ClientIDs) > 0) {
+			return errors.New("relay landing accepts only its VLESS service")
+		}
+		for _, id := range m.ServiceIDs {
+			if !services[id] || used[id] {
+				return errors.New("service membership is unknown or duplicated")
+			}
+			used[id] = true
+		}
+	}
+	if len(services) != len(used) {
+		return errors.New("service identity has no matching inbound membership")
+	}
+	outbounds := map[string]bool{}
+	usedOutbounds := map[string]bool{}
+	for _, v := range d.OutboundIdentities {
+		outbounds[v.ObjectID] = true
+	}
+	for _, v := range d.RelayOutbounds {
+		if v.ServiceID == "" || v.LinkID == "" || v.Version < 1 || clients[v.ServiceID] || services[v.ServiceID] || links[v.LinkID] || !outbounds[v.OutboundID] || usedOutbounds[v.OutboundID] {
+			return errors.New("relay outbound association is incomplete, duplicate or unmatched")
+		}
+		services[v.ServiceID] = true
+		links[v.LinkID] = true
+		usedOutbounds[v.OutboundID] = true
+	}
+	return nil
+}
+func decodeServiceIdentities(raw json.RawMessage) ([]ServiceTrafficIdentity, error) {
+	items, err := decodeArrayItems(raw, "service_identities")
+	if err != nil {
+		return nil, err
+	}
+	values := make([]ServiceTrafficIdentity, 0, len(items))
+	for _, item := range items {
+		fields, err := decodeObjectFields(item, "service identity")
+		if err != nil {
+			return nil, err
+		}
+		if err := requireObjectFields(fields, "service identity", "service_id", "link_id", "version", "xray_user_stat_identity"); err != nil {
+			return nil, err
+		}
+		v := ServiceTrafficIdentity{}
+		if v.ServiceID, err = decodeRequiredString(fields["service_id"], "service_id"); err != nil {
+			return nil, err
+		}
+		if v.LinkID, err = decodeRequiredString(fields["link_id"], "link_id"); err != nil {
+			return nil, err
+		}
+		if v.XrayUserStatIdentity, err = decodeRequiredString(fields["xray_user_stat_identity"], "xray_user_stat_identity"); err != nil {
+			return nil, err
+		}
+		if err = json.Unmarshal(fields["version"], &v.Version); err != nil || v.Version < 1 {
+			return nil, errors.New("service version must be a positive integer")
+		}
+		values = append(values, v)
+	}
+	return values, nil
+}
+func decodeRelayOutbounds(raw json.RawMessage) ([]RelayOutboundIdentity, error) {
+	items, err := decodeArrayItems(raw, "relay_outbounds")
+	if err != nil {
+		return nil, err
+	}
+	values := make([]RelayOutboundIdentity, 0, len(items))
+	for _, item := range items {
+		fields, err := decodeObjectFields(item, "relay outbound")
+		if err != nil {
+			return nil, err
+		}
+		if err := requireObjectFields(fields, "relay outbound", "service_id", "link_id", "version", "outbound_id"); err != nil {
+			return nil, err
+		}
+		v := RelayOutboundIdentity{}
+		if v.ServiceID, err = decodeRequiredString(fields["service_id"], "service_id"); err != nil {
+			return nil, err
+		}
+		if v.LinkID, err = decodeRequiredString(fields["link_id"], "link_id"); err != nil {
+			return nil, err
+		}
+		if v.OutboundID, err = decodeRequiredString(fields["outbound_id"], "outbound_id"); err != nil {
+			return nil, err
+		}
+		if err = json.Unmarshal(fields["version"], &v.Version); err != nil || v.Version < 1 {
+			return nil, errors.New("relay version must be a positive integer")
+		}
+		values = append(values, v)
+	}
+	return values, nil
 }

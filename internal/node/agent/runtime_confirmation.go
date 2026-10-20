@@ -149,7 +149,11 @@ func (o *trafficRuntime) observeRuntime(ctx context.Context, w *trafficWindow) (
 	for _, inbound := range plan.Inbounds {
 		add("inbound", inbound.InboundID, inbound.Decision)
 		for _, member := range inbound.Members {
-			add("client", member.ClientID, member.Decision)
+			if member.ServiceID != "" {
+				add("service", member.ServiceID, member.Decision)
+			} else {
+				add("client", member.ClientID, member.Decision)
+			}
 		}
 	}
 	return metrics.RuntimeConfirmation{NodeID: o.nodeID, RevisionID: source.RevisionID, CoreType: source.CoreType, CoreVersion: source.CoreVersion,

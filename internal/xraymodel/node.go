@@ -30,6 +30,7 @@ var ErrNodeInputInvalid = derr.New(CodeNodeInputInvalid, "node build input is in
 // embedded neutral fields are aligned by stable ID and replaced by the
 // normalized/resolved Draft values during the build.
 type NodeBuildInput struct {
+	Relays    []RelayProjection
 	Draft     ir.NodeDraft
 	Profiles  []ir.Profile
 	Inbounds  []inbound.ResolvedInbound
@@ -40,12 +41,30 @@ type NodeBuildInput struct {
 // same resolution. NeutralFingerprint covers only Resolved's neutral model;
 // typed stream/security/API/raw-patch data is intentionally outside its scope.
 type NodeIR struct {
+	Relays             []RelayProjection
 	Resolved           ir.NodeIR
 	Inbounds           []inbound.InboundIR
 	Outbounds          []outbound.OutboundIR
 	Warnings           []ir.Warning
 	Validation         ir.ValidationReport
 	NeutralFingerprint string
+}
+
+// RelayProjection is the same-transaction provenance for exactly owned
+// objects and routing. ServiceUUID and UI fields cannot produce this value.
+type RelayProjection struct {
+	LinkID           string
+	ServiceID        string
+	Version          int64
+	SourceNodeID     string
+	LandingNodeID    string
+	Role             string
+	InboundID        string
+	OutboundID       string
+	InboundTag       string
+	OutboundTag      string
+	SourceInboundIDs []string
+	Member           inbound.ServiceMember
 }
 
 // BuildNodeIR normalizes and resolves the complete Draft, validates its graph,
@@ -129,6 +148,7 @@ func BuildNodeIR(input NodeBuildInput) (NodeIR, error) {
 	}
 
 	return NodeIR{
+		Relays:             input.Relays,
 		Resolved:           resolvedNode,
 		Inbounds:           typedInbounds,
 		Outbounds:          typedOutbounds,

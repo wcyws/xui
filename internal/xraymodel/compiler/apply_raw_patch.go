@@ -3,6 +3,8 @@ package compiler
 import (
 	"encoding/json"
 	"fmt"
+	"github.com/wcyws/xui/internal/xraymodel"
+	"reflect"
 	"sort"
 	"strconv"
 	"strings"
@@ -25,6 +27,7 @@ var ErrApplyRawPatch = derr.New(CodeApplyRawPatch, "raw patch is invalid")
 // RawPatchConfig contains the same assembled JSON and compiled inbound
 // snapshot that the caller passes to the final raw-patch seam.
 type RawPatchConfig struct {
+	Relays     []xraymodel.RelayProjection
 	JSON       any
 	APIAddress string
 	Inbounds   CompiledInbounds
@@ -61,6 +64,9 @@ type rawPatchManagedClient struct {
 }
 
 func validateRawPatchFinal(final map[string]any, config RawPatchConfig) error {
+	if err := validateRelayPatch(final, config); err != nil {
+		return err
+	}
 	host, port, err := parseLocalAPIAddress(config.APIAddress)
 	if err != nil {
 		return rawPatchError("/api", "API address is invalid", err)
@@ -106,8 +112,18 @@ func rawPatchManagedExpectations(compiled CompiledInbounds) ([]rawPatchManagedIn
 		emailOwners[identity.CoreEmail] = identity.ClientID
 	}
 
+	for _, service := range compiled.ServiceIdentities {
+		if service.ServiceID == "" || service.LinkID == "" || service.Version < 1 || service.CoreEmail == "" || clientEmails[service.ServiceID] != "" || emailOwners[service.CoreEmail] != "" {
+			return nil, rawPatchError("/inbounds", "compiled service identity is ambiguous", nil)
+		}
+		clientEmails[service.ServiceID] = service.CoreEmail
+		emailOwners[service.CoreEmail] = service.ServiceID
+	}
 	bindingByTag := make(map[string]InboundBinding, len(compiled.InboundBindings))
 	for _, binding := range compiled.InboundBindings {
+		// A local validation view covers both categories. The returned ordinary
+		// maps and B membership remain separate from service membership.
+		binding.ClientIDs = append(append([]string{}, binding.ClientIDs...), binding.ServiceIDs...)
 		if binding.Tag == "" || binding.Tag == localAPITag || !rawPatchSupportedProtocol(binding.Protocol) {
 			return nil, rawPatchError("/inbounds", "compiled inbound binding is invalid", nil)
 		}
@@ -781,4 +797,135 @@ func rawPatchIndexPath(path string, index int) string {
 
 func rawPatchFieldPath(path, field string) string {
 	return path + "/" + field
+}
+
+// Relay-owned objects are immutable to raw patches. Other business objects keep
+// the original advanced-patch contract. Rules are checked in actual Core order.
+func validateRelayPatch(final map[string]any, config RawPatchConfig) error {
+	if len(config.Relays) == 0 {
+		return nil
+	}
+	base, err := canonicalJSONTree(config.JSON.(map[string]any))
+	if err != nil {
+		return rawPatchError("/", "relay source is invalid", err)
+	}
+	find := func(root map[string]any, field, tag string) (map[string]any, string, error) {
+		values, err := rawPatchRequiredArray(root, field, "")
+		if err != nil {
+			return nil, "", err
+		}
+		var found map[string]any
+		path := "/" + field
+		for i, value := range values {
+			object, ok := rawPatchObject(value)
+			if !ok {
+				return nil, path, rawPatchError(rawPatchIndexPath(path, i), "relay object is invalid", nil)
+			}
+			value, exists, err := rawPatchCheckedField(object, "tag", rawPatchIndexPath(path, i))
+			if err != nil {
+				return nil, path, err
+			}
+			if exists && value == tag {
+				if found != nil {
+					return nil, path, rawPatchError(path, "relay object tag is duplicated", nil)
+				}
+				found, path = object, rawPatchIndexPath("/"+field, i)
+			}
+		}
+		if found == nil {
+			return nil, path, rawPatchError(path, "relay owned object is missing", nil)
+		}
+		return found, path, nil
+	}
+	tags := map[string]string{}
+	for _, binding := range config.Inbounds.InboundBindings {
+		tags[binding.InboundID] = binding.Tag
+	}
+	outboundTags := map[string]string{}
+	for _, relay := range config.Relays {
+		// Stable IDs are resolved through the compiler's model. Owned tags are
+		// recorded by the trusted reader, never inferred from naming prefixes.
+		outboundTags[relay.OutboundID] = relay.OutboundTag
+		if relay.Role == "landing" {
+			tags[relay.InboundID] = relay.InboundTag
+		}
+	}
+	for _, relay := range config.Relays {
+		for _, object := range []struct{ field, tag string }{{"outbounds", outboundTags[relay.OutboundID]}} {
+			expected, _, err := find(base, object.field, object.tag)
+			if err != nil {
+				return err
+			}
+			actual, path, err := find(final, object.field, object.tag)
+			if err != nil {
+				return err
+			}
+			if !reflect.DeepEqual(expected, actual) {
+				return rawPatchError(path, "relay owned outbound changed", nil)
+			}
+		}
+		ids := relay.SourceInboundIDs
+		if relay.Role == "landing" {
+			ids = []string{relay.InboundID}
+			expected, _, err := find(base, "inbounds", relay.InboundTag)
+			if err != nil {
+				return err
+			}
+			actual, path, err := find(final, "inbounds", relay.InboundTag)
+			if err != nil {
+				return err
+			}
+			if !reflect.DeepEqual(expected, actual) {
+				return rawPatchError(path, "relay owned inbound changed", nil)
+			}
+		}
+		routing, err := rawPatchRequiredObject(final, "routing", "")
+		if err != nil {
+			return err
+		}
+		rules, err := rawPatchRequiredArray(routing, "rules", "/routing")
+		if err != nil {
+			return err
+		}
+		for _, id := range ids {
+			tag := tags[id]
+			matched := false
+			for i, value := range rules {
+				path := rawPatchIndexPath("/routing/rules", i)
+				rule, ok := rawPatchObject(value)
+				if !ok {
+					return rawPatchError(path, "relay routing rule is invalid", nil)
+				}
+				scoped, exists, err := rawPatchCheckedField(rule, "inboundTag", path)
+				if err != nil {
+					return err
+				}
+				mayMatch := !exists || scoped == nil
+				if exists && scoped != nil {
+					values, err := rawPatchArrayValue(scoped, path+"/inboundTag")
+					if err != nil {
+						return err
+					}
+					mayMatch = len(values) == 0
+					for _, v := range values {
+						if v == tag {
+							mayMatch = true
+						}
+					}
+				}
+				if !mayMatch {
+					continue
+				}
+				if len(rule) != 3 || rule["type"] != "field" || rule["outboundTag"] != outboundTags[relay.OutboundID] {
+					return rawPatchError(path, "rule precedes or changes the managed relay route", nil)
+				}
+				matched = true
+				break
+			}
+			if !matched {
+				return rawPatchError("/routing/rules", "managed relay route is missing", nil)
+			}
+		}
+	}
+	return nil
 }

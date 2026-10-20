@@ -51,8 +51,19 @@ func BuildTrafficPolicy(ctx context.Context, quota NodeQuotaPolicy, compiled com
 	for _, binding := range compiled.InboundBindings {
 		policy.InboundMemberships = append(policy.InboundMemberships, trafficpolicy.InboundMembership{
 			InboundID: binding.InboundID, Protocol: binding.Protocol,
-			ClientIDs: append([]string{}, binding.ClientIDs...),
+			ClientIDs:  append([]string{}, binding.ClientIDs...),
+			ServiceIDs: append([]string(nil), binding.ServiceIDs...),
 		})
+	}
+	if compiled.RelayOutbounds != nil || compiled.ServiceIdentities != nil {
+		policy.ServiceIdentities = make([]trafficpolicy.ServiceTrafficIdentity, 0, len(compiled.ServiceIdentities))
+		policy.RelayOutbounds = make([]trafficpolicy.RelayOutboundIdentity, 0, len(compiled.RelayOutbounds))
+		for _, v := range compiled.ServiceIdentities {
+			policy.ServiceIdentities = append(policy.ServiceIdentities, trafficpolicy.ServiceTrafficIdentity{ServiceID: v.ServiceID, LinkID: v.LinkID, Version: v.Version, XrayUserStatIdentity: v.CoreEmail})
+		}
+		for _, v := range compiled.RelayOutbounds {
+			policy.RelayOutbounds = append(policy.RelayOutbounds, trafficpolicy.RelayOutboundIdentity{ServiceID: v.ServiceID, LinkID: v.LinkID, Version: v.Version, OutboundID: v.OutboundID})
+		}
 	}
 	if err := policy.ValidateFull(); err != nil {
 		return trafficpolicy.TrafficPolicyDocument{}, fmt.Errorf("matched traffic policy: %w", err)

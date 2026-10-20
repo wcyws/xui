@@ -36,9 +36,17 @@ type InboundPlan struct {
 }
 
 type MemberPlan struct {
+	ServiceID            string
 	ClientID             string
 	XrayUserStatIdentity string
 	Decision             Decision
+}
+
+func (m MemberPlan) IdentityID() string {
+	if m.ServiceID != "" {
+		return m.ServiceID
+	}
+	return m.ClientID
 }
 
 // EvaluateAllPolicies combines one complete policy and the exact persisted
@@ -65,6 +73,10 @@ func EvaluateAllPolicies(ctx context.Context, nodeID string, policyReader FullTr
 	for _, identity := range policy.ClientIdentities {
 		clientIdentities[identity.ClientID] = identity.XrayUserStatIdentity
 	}
+	serviceIdentities := map[string]string{}
+	for _, v := range policy.ServiceIdentities {
+		serviceIdentities[v.ServiceID] = v.XrayUserStatIdentity
+	}
 	inboundTags := make(map[string]string, len(policy.InboundIdentities))
 	for _, identity := range policy.InboundIdentities {
 		inboundTags[identity.ObjectID] = identity.XrayTag
@@ -88,6 +100,9 @@ func EvaluateAllPolicies(ctx context.Context, nodeID string, policyReader FullTr
 			inbound.Members = append(inbound.Members, MemberPlan{
 				ClientID: clientID, XrayUserStatIdentity: clientIdentities[clientID], Decision: decision,
 			})
+		}
+		for _, id := range binding.ServiceIDs {
+			inbound.Members = append(inbound.Members, MemberPlan{ServiceID: id, XrayUserStatIdentity: serviceIdentities[id], Decision: parent})
 		}
 		plan.Inbounds = append(plan.Inbounds, inbound)
 	}
