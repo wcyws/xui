@@ -81,7 +81,7 @@
 
 | 功能问题 | 项目 | 参考内容 |
 |---|---|---|
-| 一键中转流程 | `xeefei/X-Panel` | 入口/落地联动和产品步骤 |
+| 中转配置交互 | `xeefei/X-Panel` | 固定源码实际证明单面板出站 CRUD、template 保存及另行本地 restart；双 Node 编排由 XUI 原 provider 集成，完整取舍见本题任务 |
 | 协议字段 | `XTLS/Xray-core` | VLESS/RAW/REALITY/HY2 事实 |
 
 实现细节按 [USER_REQUIREMENTS 的“参考项目与提问顺序”](../../user/USER_REQUIREMENTS.md#参考项目与提问顺序)执行：先实际阅读适用参考源码、模板与调用流程，再结合 XUI 择优；记录 commit、文件及采用/不采用原因。需要本地副本时放到 `reference_projects/<owner>__<repository>/`，不把本地未缓存当作没有参考。
@@ -103,17 +103,16 @@
 - 使用过 Reference 时，已记录 commit、查看文件、采用和拒绝内容。
 - 本领域 current、任务证据、接口交接与历史索引已同步，跨 ownership 文档缺口已交给 owning Role 并记录处理状态。
 
-## 当前领域合同（2026-09-12）
+## 当前领域合同
 
 - Relay配置先在中心持久保存，再由显式Push按入口/落地依赖应用；部分节点失败必须报告各节点实际运行结果，不能以单一成功掩盖半完成。
 - 终端用户B在入口认证身份处计入，节点A各自计量；Relay服务身份不冒充普通用户B，避免同一用户跨跳重复记账。复用PM10身份/账本与PM07部署结果合同。
+- 当前仅单层 VLESS+RAW+REALITY。link/两端 saved Draft 同库事务，可信内部投影贯通原编译、strict policy 和连续 owner；显式先 landing 真实 applied 再 source。Update 保身份；Delete 由用户先改存活引用并 Save，不自动切直连或级联。完整输入、允许路径、材料和亲验只取下方唯一任务。
 
 ## 当前状态
 
-本轮修订中心保存/Push和Relay身份记账合同，不宣称实现或运行验收；实际能力与依赖按fresh代码/Issue核对。
-
-本轮仅文档修订，没有启动正式PM/Worker或核验远端GitHub生命周期；活动任务、分支、PR与实现进度仍按唯一启动链fresh查询。
+本轮由唯一 integrating `PM11-2143` 直属稳定 SUPERVISOR，执行 [#2143 正常单层 REALITY Relay](https://github.com/wcyws/xui/issues/2143)。已 accepted/archive complete 的 Reviewer #2142 核清跨域边界；PM 管一个正式 Worker、本人不同输入亲验、同一产品 PR 的 current/catalog、review/merge及资源收口。五旧仓储 PR 直接移植并保来源，原生成/Task/运行owner与账本直接复用。无批准产品债；合同冻结和启动不代表产品已交付。
 
 ## 接口与任务证据
 
-暂无本目录Worker任务文件；新任务使用PM路由模板，先落盘明确输入输出、允许路径与证据。
+唯一合同为 [normal-reality-relay.md](workers/normal-reality-relay.md)。真实启动、提交、亲验、合并和子链/资源终态取该任务、#2143 与消息箱；PM 启动 ready 在 assigned `.local/normal-reality-relay/pm-ready.json`。原2139/证书及旧运行证明按版复用，指定树/ref/原件不回收。
