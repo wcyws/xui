@@ -115,7 +115,7 @@
 
 用户 R1-A 已决：备份中的中心策略与周期恢复为新权威，先补账后下发；备份后中心编辑和手动清零记录无法保留，Node 现配置/累计不回滚。理解后直接复用适用源码、最小适配并保来源许可是本题实现优先级；3x-ui 仅为本题直接起点，不能作为全项目主要参考。完整行为、精确路径、资源保全和最小证明以唯一任务为准。
 
-唯一未收口 Worker 由 PM 从冻结提交分配 `/work/xui/.worktrees/worker-pm14-controller-recovery-2133` 干净 detached 树，使用 `WORKER-PM14-2133`；启动元数据与 materialization 回执入口为 PM assigned `.local/controller-recovery/pm-worker-create-result.json`、`pm-worker-startup.json` 及 Worker 自己的 `worker-ready.json`。正式创建前不冒报 Active；缺项持续补齐并在 #2133/消息箱保存当前事实。Worker 独占任务产品/材料路径，PM 独占 current/catalog；同一产品分支/PR，PM 亲验、合并及子链/资源收口完成才交完整能力。
+唯一未收口 Worker [#2134](https://github.com/wcyws/xui/issues/2134) 为正式 `WORKER-PM14-2133`，由 PM 从冻结提交分配 `/work/xui/.worktrees/worker-pm14-controller-recovery-2133` 干净 detached 树。原 create 的真实 thread/非空turn、max/never/full 和 cwd 过滤持久可见性已核；启动元数据与本人后续回执入口为 PM assigned `.local/controller-recovery/pm-worker-create-result.json`、`pm-worker-startup.json` 及 Worker 自己的 `worker-ready.json`，缺项与当前事实留 #2133/消息箱。Worker 独占任务产品/材料路径，PM 独占 current/catalog；唯一产品 [PR #2135](https://github.com/wcyws/xui/pull/2135)，PM 亲验、合并及子链/资源收口完成才交完整能力。
 
 ## 接口与任务证据
 

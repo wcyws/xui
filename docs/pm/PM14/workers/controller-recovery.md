@@ -1,6 +1,6 @@
 # 正常 Controller 完整备份恢复 — #2133
 
-合同 v1，2026-10-20。能力 Issue [#2133](https://github.com/wcyws/xui/issues/2133)，领域 [#1081](https://github.com/wcyws/xui/issues/1081)。唯一原指派 `/work/xui/.local/supervisor-controller-recovery-20261020/pm-assignment.md`；R1 原裁决与 accepted Reviewer 报告同目录。本文是本结果的 Worker route；原指派给出上限，本文明确实现阶段与 PM 亲验责任。
+合同 v1.1，2026-10-20。能力 Issue [#2133](https://github.com/wcyws/xui/issues/2133)，领域 [#1081](https://github.com/wcyws/xui/issues/1081)。唯一原指派 `/work/xui/.local/supervisor-controller-recovery-20261020/pm-assignment.md`；R1 原裁决与 accepted Reviewer 报告同目录。本文是本结果的 Worker route；原指派给出上限，本文明确实现阶段与 PM 亲验责任。v1.1 仅加入 SUPERVISOR 原指令 `pm14-2133-mock-api-path-1935` 明确批准的 mockApiClient 三方法直接依赖路径及实际 Worker/PR 入口，产品行为不变。
 
 ## 结果与责任
 
@@ -8,7 +8,7 @@
 
 - integrating PM `PM14-2133`，直属稳定 `SUPERVISOR`，当前 thread `01a15732-1688-7ab0-adc9-d5d723913a58`。PM thread `01a15757-865b-7c62-9c67-9b6ddb19a1d1`，root 自有 HOME/CODEX_HOME，`gpt-6.1-sol/max`、never/full。
 - PM assigned `/work/xui/.worktrees/pm14-controller-recovery`，唯一产品 branch `codex/pm14-controller-recovery`，原基线 `47c0e608bee0a6b69893e2e392b5ea7db429b946`。产品只一个 PR，PM 负责集成、独立亲验、review/merge、current/catalog、Worker 和必要资源收口；整个能力完成才 delivered。
-- 唯一正式 Worker `WORKER-PM14-2133`，直属 `PM14-2133`；任务 Issue/真实 thread/turn 和启动回执在 #2133 与 PM README 指向的原启动包中维护。assigned `/work/xui/.worktrees/worker-pm14-controller-recovery-2133`，从本文冻结提交创建干净 detached worktree，不另建产品 branch/PR。
+- 唯一正式 Worker `WORKER-PM14-2133`，直属 `PM14-2133`，任务 [#2134](https://github.com/wcyws/xui/issues/2134)，唯一产品 [PR #2135](https://github.com/wcyws/xui/pull/2135)；真实 thread/turn 和启动回执在 #2133 与 PM README 指向的原启动包中维护。assigned `/work/xui/.worktrees/worker-pm14-controller-recovery-2133`，从本文冻结提交创建干净 detached worktree，不另建产品 branch/PR。
 - Worker 初始 `gpt-6.1-sol/max`、never/full：同一恢复状态转换涉及真实 root drain/rebuild、Task 跨库、首轮纯补账和适用源码移植，选择 max 以保持跨接缝判断完整；不是新增审查层。只管理这个正式 Worker，不创建辅助 agent。
 - Worker 按最小内聚结果实现、接线、小步提交并交完整可运行材料；完成后 report delivered、自然 final，PM 继续亲验和收口。普通阻塞、纠偏及后续返修仍沿原任务/会话；checkpoint 纠偏不是审批。
 
@@ -103,6 +103,7 @@ web/src/api/ApiClient.ts
 web/src/api/restApiClient.ts
 web/src/api/types.ts
 web/src/api/unavailableApiClient.ts
+web/src/api/mockApiClient.ts
 web/tests/ControllerRecoveryPanel.component.test.mjs
 tools/verification/controller-recovery.py
 tools/verification/controller-recovery.browser.mjs
@@ -110,6 +111,8 @@ tools/verification/controller-recovery.example.json
 ```
 
 额外文件确有直接 consumer 需要时给 PM 精确文件/原因/影响，PM 沿原指派申请一次窄增；不能改 go.mod、migration、Node 产品代码或整目录。PM 文档上限和 catalog 精确字段/19 ID 只取原指派，不改 owner/points，不把构造当业务 calls。原 Task DTO/来源限制不放宽。
+
+`mockApiClient.ts` 为 v1.1 唯一补充路径，仅本次 backup/preview/restore 三方法及必要准确类型 import，各方法委托现 `unavailableApiClient`，真实返回 unavailable。该类显式 implements ApiClient，补其必需接口以通过现有编译；不造恢复数据、不把新必需方法改 optional、不改无关方法或删除业务。开始此文件前实际取得并集成 v1.1 提交，向 PM 回执读取版本与实际集成 HEAD；原已允许工作继续。永久 PM16/原单写者不变。
 
 ## 最小随交材料与 PM 独立亲验
 
