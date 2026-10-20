@@ -881,7 +881,7 @@ PY"""%self.remote
             if proc.poll() is None:proc.terminate();proc.wait(timeout=20)
             out.close();err.close()
         complete=(self.out/'result.json').exists() and json.loads((self.out/'result.json').read_text()).get('complete',False)
-        self.save('execution-release.json',{'at':stamp(),'owner':self.f['owner'],'active_remote_instances':0,'active_local_instances':0,'hosts':released,'execution_rights':'held by Worker until explicit role-mailbox handback to PM11-2143','product_complete':complete,'static_originals_preserved':True})
+        self.save('execution-release.json',{'at':stamp(),'owner':self.f['owner'],'active_remote_instances':0,'active_local_instances':0,'hosts':released,'execution_rights':'held by '+self.f['owner']+(' until explicit role-mailbox handback to PM11-2143' if self.f['owner']=='WORKER-PM11-2144' else ' as sole owner; run drain does not transfer execution rights'),'product_complete':complete,'static_originals_preserved':True})
     def run(self):
         for port in [self.f['http_port'],self.f['socks_port']]:
             with socket.socket() as probe:probe.bind(('127.0.0.1',port))
