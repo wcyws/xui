@@ -128,7 +128,23 @@ Catalog仅核心 C01-F50/F51/F52/F54/F55/F56、C21-F01/F02/F05/F06/F07/F08/F09/F
 - acme.sh `181425b3c8373ca23c0664948b97edf5ed84e9c5`：`acme.sh` initpath/domain/account、issue/renew/skip/install；`dnsapi/dns_cf.sh`全文。共享只读 `/work/xui/reference_projects/acmesh-autonomy-20260912`。采用独立持久domain state/DNS-01/真实due与force；拒绝裸cron/auto-upgrade/reloadcmd。固定脚本SHA256 `b81542b4a05efa88638c727ff7185a44d996a3840c0e7d15b2200b8628301b51`，dns_cf `9628ee8238cb3f9cfa1b1a985c0e9593436a3e4f8a9d65a6f775b981be9e76c8`。
 - Xray `5ca6f4b7d4dc20a881d4330e498892697627ec0c`：`transport/internet/tls/config.go:96-139`及`infra/conf/transport_security.go:248-297`；采用真实热读/oneTimeLoading边界，原证书路径消费者不改。
 - lego `30c97b159cd7c595b01fdddecec41507cc8f75e3` reader/writer作为文件与resource分别失败/实际PEM事实对照，不换ACME框架或引入PFX/扫描。
+
 - X-Panel `2448d1bcbe2056e3014a6fef38ad095755fd1dd2`固定原件在共享调研目录，见 `reviewer-reference-xpanel-index.json`；实读`x-ui.sh:1406-1550`及TLS form。只采用显式域名→签发→固定路径可分步流程，拒绝打印key、自动wildcard/CA、chmod755和面板HTTPS自动重启。
+
+本次源码复用核对如下。上游完整 pin 取上列；B 为原 XUI `97c40df84728976ff946b5170069e44c1802aa1f`。PM 已本人核当前 ACME 调用、固定 license hash 及八个原 Task/SSH/registry/F05/F07/Restore 文件的 B/当前 blob 相同；前次实际读过且 pin 未变的 Xray/lego/X-Panel 源按版复用。Worker 本人逐项源码材料为其 assigned `.local/certificate-autonomy-2127/frt-20261020/source-reuse-prep.md`，PM 核对原件为 PM assigned `.local/certificate-autonomy-2127/external-frt-20261020/pm-source-reuse-check.json`。
+
+| 上游 commit/path | 当前文件/行为 | 复用或必要适配 |
+|---|---|---|
+| acme.sh `181425b3`：`acme.sh`、`dnsapi/dns_cf.sh` | `internal/node/cert/acme.go` 固定下载/hash/执行；key/CSR/ACME/DNS TXT 与本次 content 清理由原脚本完成 | 原样源码执行，没有 Go 重写协议。补同 pin `LICENSE.md`（SHA256 `3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986`）到既有下载表，保 GPLv3/出处，不改脚本。 |
+| 同 pin `_initpath`、issue/renew/domain conf；lego `30c97b15` storage reader/writer | `cert/acme.go` 调脚本持久 account/domain state；`policy.go/renewal_state.go` 管本域收到/attempt/check | ACME state 直接交脚本；Node/profile 绑定与安全结果为必要 XUI 适配，私有 JSON 复用 F05 的 `stageFile`。lego 的逐文件 WriteFile/resource 不具有本题 Meta/owner/恢复合同，未复制。 |
+| 同 pin renew/force/exit2；X-Panel `2448d1bc` 的 `x-ui.sh:1406-1550` | `cert/renewal.go` 与 `agent/run.go` | 真实续签仍是原 `--renew`；due/skip 分离、24h timer/进程组取消排空接现 Agent 生命周期。X-Panel 的安装/cron/面板重启不适合 Node 当前限制提交，没有照搬。 |
+| B `controller/tasks/{dispatcher,registry}.go`、`controller/sshtransport/{manager,run}.go`、`node/ipc/common/command_registry.go` | `controller/certificates/tasks.go`、cert IPC/CLI | 直接调用原队列/SSH stdin/registry/UDS，只新增 policy→issue 顺序、私有冻结输入与安全结果适配；不再造平台。 |
+| B `node/cert/{install_certificate_files,get_certificate_snapshot}.go`、`node/deploy/restore_confirmed_config.go`；Xray `5ca6f4b7` TLS hot-read/Build | `agent/certificates_owner.go`、原 traffic owner | 直接调用 F05/F07/Restore；必要桥接让活跃文件在停止窗口提交并按当前限制恢复。上游面板 restart 不含本合同，不改 loading flag 或另造 watcher/锁。 |
+| 旧七 PR 固定 head/blob（下表）；B 原 DB/Tx/SecretCodec | `store/{cloudflare,certificates}`、本域迁移 | 旧参数 SQL/UTC/有序 Scan 最小适配 typed 关联、实际 filter 与新3011-3013；直接使用原 codec/事务。旧 payload 与占用版本不能直接沿用，未采用 #253 不删除。 |
+| X-Panel `2448d1bc` 的 `web/html/form/tls_settings.html`；现 XUI React/ApiClient | `CertificatesManager.tsx`、原 TLS 工作区 | 直接用现组件/API；上游 Vue/Go-template 没有本题 Node/provider/profile/Task React consumer，必要新增本域薄 UI，TLS Save/Compile/Push 原样消费。X-Panel 仅流程对照，未复制代码。 |
+| B snapshot wrapper/F07；Xray `5ca6f4b7` 正常可执行客户端 | 独立 `certificate_autonomy` 与外部 TLS 证明 | snapshot/SSH 原出口直接用，安全段为必要投影，不能暴露原 ACME secret conf。外部转发证明直接用该固定 Xray 客户端，不再新增 VLESS wire 实现；旧局部 proof helper/raw 保留。 |
+
+本步没有发现上述固定源可原样替代 XUI 专用 Task/owner/安全 DTO 的实现，结论限这些已读源。复制到运行机时须给 acme.sh/dns_cf 随附同 pin GPLv3，给固定 Xray 可执行文件随附同 pin MPL2.0。只作对照的 lego/X-Panel 不虚称代码采用，不为形式重写现有正确复用。
 
 旧七PR按当前需要适配参数SQL/不覆盖/UTC/列表成果，记录原PR/head/blob与差异，不整栈merge/cherry-pick。原固定heads依次：#247 `25207addea74b2e9267469999ea78d0bf4a46593`，#249 `2f71c6faa0c6fbd3a7e8ef851234e963aa724d2e`，#251 `c8c0ee0511f655f8e410e1bd80f41ea5149f1c15`，#253 `a6fc94b387f152d61519c6e5bfca8657c913bdeb`，#255 `66b90f51d75e975ea88af301ec7a2136f4e86b24`，#257 `0e662e29d531721d4a5ab72471665273cc07fc04`，#259 `683feba7adbab72ecbb5732fb44991419ac7ad10`。详细八文件blob见共享 `reviewer-old-stack-index.json`，Worker对实际采用文件核Git原字节并写承接表。
 
@@ -208,7 +224,7 @@ VM最终交回清单、单写者交回时点、当前NodeID/source/统计映射/
 
 ### PM 独立亲验与剩余边界
 
-原合同 v1.1、Issue/分支/PR和唯一 Worker 保持。PM 以派前封存的 Pine 输入、新 DB/key 完成正常 Certificates 三项 Save、同 DB/key 新 Controller/浏览器纯读回读及首次未消费文件安装；原 TLS 编辑器 Save/Compile/显式 Push 实际应用 revision `00b8a8ad77ade6be8675d5e114dea2c0`。局部 40 顶层/61 含子测试事件与 Web production build 按未变产品字节复用，不重跑旧矩阵。材料分别在 assigned `.local/certificate-autonomy-2127/pm-independent/`、`pm-fixed-focused-tests.jsonl` 和 `pm-binary-manifest.json`。
+原 v1.1 公开产品行为、Issue/分支/PR和唯一 Worker 保持，当前 v1.2 仅补本次授权和复用约束。PM 以派前封存的 Pine 输入、新 DB/key 完成正常 Certificates 三项 Save、同 DB/key 新 Controller/浏览器纯读回读及首次未消费文件安装；原 TLS 编辑器 Save/Compile/显式 Push 实际应用 revision `00b8a8ad77ade6be8675d5e114dea2c0`。局部 40 顶层/61 含子测试事件与 Web production build 按未变产品字节复用，不重跑旧矩阵。材料分别在 assigned `.local/certificate-autonomy-2127/pm-independent/`、`pm-fixed-focused-tests.jsonl` 和 `pm-binary-manifest.json`。
 
 同 Role 继任亲跑的剩余本地链入口为 `.local/certificate-autonomy-2127/pm-independent-successor/result.json`，含源版本、原输入、实际二进制和逐项 raw/hash：
 
