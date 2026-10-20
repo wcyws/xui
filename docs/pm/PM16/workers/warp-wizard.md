@@ -2,7 +2,7 @@
 
 ## 版本、目标与职责
 
-合同 v1（2026-10-21），原 [Issue #2147](https://github.com/wcyws/xui/issues/2147)，领域 [#5](https://github.com/wcyws/xui/issues/5)，全局 [#1403](https://github.com/wcyws/xui/issues/1403)。唯一 integrating `PM16-2147` 直属稳定 `SUPERVISOR`；唯一正式 `WORKER-PM16-2147` 直属该 PM，没有辅助 agent。PM 保持 `gpt-6.1-sol/max`；Worker 初始 `gpt-6.1-sol/xhigh`、never/full：账户到原完整 Compiler 的跨域接线与受限内存内的真实 Node 隔离需要共同判断，采用允许的一档升档。配置在创建前确定，不打断在途会话换档。
+合同 v1.1（2026-10-21；原目标不变，补冻结首个远端 Core 接缝材料），原 [Issue #2147](https://github.com/wcyws/xui/issues/2147)，领域 [#5](https://github.com/wcyws/xui/issues/5)，全局 [#1403](https://github.com/wcyws/xui/issues/1403)。唯一 integrating `PM16-2147` 直属稳定 `SUPERVISOR`；唯一正式 `WORKER-PM16-2147` 直属该 PM，没有辅助 agent。PM 保持 `gpt-6.1-sol/max`；Worker 初始 `gpt-6.1-sol/xhigh`、never/full：账户到原完整 Compiler 的跨域接线与受限内存内的真实 Node 隔离需要共同判断，采用允许的一档升档。配置在创建前确定，不打断在途会话换档。
 
 一个完整结果：正常 Xray 工作区 Generate / 已有账户 Import → 同次来源的 typed WG → 明确 Add 到新 local outbound → 原 WG/Basic 控件 → 原 Save → 同 DB/key、新 Controller PID/browser profile 实际控件回读 → 原完整 Compiler → 原入站 Basic 显式选 outbound ID → 原网页显式 Push / 真实 applied → 该原用户入口经 WARP 出网。Worker 随交可运行材料；PM 独立不同输入本人亲验、同一产品 PR 合并和唯一 Worker 验收/资源交清均属于原目标。没有批准债；注册器、表单、JSON、applied 各自不能替代真实出口。
 
@@ -77,6 +77,14 @@ Catalog 精确授权取原 JSON：source `active_function_ownership.csv` 与 `FU
 运行复用现官方 Core/真实 xnode-agent/xnode/SQLite/SSH 和受限 service bridge，所有 canonical路径只在私有 mount namespace 绑定新文件，正常 host mount/PID/config/路由不改。先核 bridge 真实 executable/namespace/PID配对，前置失败立即停，不能让 finally 落宿主 systemctl。清理只已登记的**本次自身**进程/PID/namespace/端口；先停机取回并核必要原件可读/hash，再结束 keeper 卸载，保账户/失败原件及唯一索引。不得全局 pkill、host systemctl cleanup、旧恢复/删除或其它Role资料回收。
 
 两机正常 Agent/Core/PID-active-config、443/DNS、私钥ACME/counter-source和旧树/ref/原档继续保全；landing `154.36.144.141` 默认只读。旧 v4/v5 恢复权限已消耗。Docker 若确需用，所有写仅 `/volume2/docker/test/` 含 daemon/cache/image/temp/log；旧 daemon/image-input 保留，本合同当前不启用 Docker。新资源冲突/不足只 gate 该动作，沿原 blocked/decision 报事实/owner/解除条件，独立工作继续，不能降 import-only。
+
+### 首个远端 Core 接缝材料（v1.1 普通技术冻结）
+
+本机原完整产物已通过 Core 检查并启动 userspace；PM 不同原账户的新连接仍超时，own-PID 网络观测见三次 148-byte UDP 握手发出、未见回应，尚不作服务端或网络归因。为区分运行网络，复用同一完整未改产物在已授权 source VM 的新隔离运行；无 Controller/API/注册重放，无 service-control 调用。本阶段不是完整 Push 或最终出口证明。
+
+唯一 `tools/verification/warp.py` 材料增加参数化远端 seam；Worker 只在自己 assigned 开发和用自己输入本地核材料，PM 审查后本人执行。远端单写者仍 PM，Worker 不读 PM 私密 bundle/账户/产物内容。准确文件大小/hash、所选端口、路径和前置见 PM `.local/normal-warp/resource-manifest.json` revision2，执行前 fresh 重核。只建 `/run/xui-warp-2147/pm-maple-2147-01` 新 private-mount tmpfs 256MiB 和新 `/sys/fs/cgroup/xui-warp-2147-pm-maple-2147-01` 控制目录；parent memory/pids 已启用，不改 parent 控制。所有任务进程/页缓存总上限384MiB、swap0、pids96，任务 RSS 上限128MiB，正常服务留128MiB，fresh MemAvailable 至少512MiB。普通盘 Available0，不传输普通盘，不复用旧挂载/树。
+
+SSH stdin 传精确 bundle（官方 Core、原 compiled.json、两原客户端和 input）；只在新 tmpfs 解包，校验五文件全量大小/hash，Core JSON 不改。先 direct trace=off，再同一真实用户入口的数字 Cloudflare trace=on，各最多25秒，不循环注册/网络重试。实例 PID/namespace/root/端口实关联，异常 fail-stop，始终不用 host systemctl。停精确子进程后回传受限原件/日志/结果；PM 验 archive hash、可读及原件 hash 后明确 preservation ACK，才可释放 keeper/mount；仅移除自己新建的空 anchors/cgroup，并 fresh 核正常 PID/active 与本题端口。完整网页 Push 仍须原合同的独立 bridge/真实 applied、同库重开和全部最终亲验，不由本 seam 替代。
 
 ## 随交材料、PM 独立输入与最小验收
 
