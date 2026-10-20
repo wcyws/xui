@@ -15,6 +15,8 @@
 
 ## 用户原始表达
 
+- [2026-10-20 参考核查、提问与停止边界的最小处理](2026-10-20_USER_REFERENCE_QUESTION_BOUNDARY.md)：用户原文；现行规则只取 USER_REQUIREMENTS 的参考项目与提问顺序。
+
 - [2026-10-20 理解后直接复用优先](2026-10-20_USER_UNDERSTOOD_REUSE_FIRST.md)：已有适用代码直接复用，理解前可充分投入查读，不以参考过代替复用；稳定规则只取 USER_REQUIREMENTS。
 
 - [2026-10-20 Role 停止诊断与最小修复原文](2026-10-20_USER_ROLE_IDLE_FIX.md)：本次独立修复授权；任务[#2129](https://github.com/wcyws/xui/issues/2129)，当前规则仍取 DELIVERY 与 WORKFLOW。
