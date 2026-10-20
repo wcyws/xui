@@ -237,6 +237,7 @@ def seam(args):
 REMOTE_COMMON = r'''
 import os,sys,json,hashlib,subprocess,time,signal,socket,tarfile,select
 from pathlib import Path
+os.umask(0o077)
 root=Path(spec['root']);cg=Path(spec['new_cgroup'])
 def identity(pid):
  p=Path('/proc')/str(pid)
