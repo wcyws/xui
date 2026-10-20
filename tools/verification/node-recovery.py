@@ -37,6 +37,7 @@ class Proof(original.Proof):
         (self.out/'browser-source.mjs').write_text((REPO/'tools/verification/node-recovery.browser.mjs').read_text())
         (self.out/'original-controller-source.py').write_text((REPO/'tools/verification/controller-recovery.py').read_text())
         self.save('source-binding.json',{name:sha(self.out/name) for name in ['proof-source.py','browser-source.mjs','original-controller-source.py']})
+        self.command(['git','rev-parse','HEAD','HEAD^{tree}'],'actual-product-source')
         self.command(['go','version','-m',str(self.binary),str(pathlib.Path(args.xnode).resolve()),str(pathlib.Path(args.agent).resolve())],'actual-product-build-info')
         self.save('sealed-inputs.json',{'input_sha256':sha(self.input_path),'oracle_sha256':sha(self.oracle_path)})
         self.replacement_storage=self.remote+'/storage-'+uuid.uuid4().hex[:10]
@@ -208,7 +209,11 @@ if Path(sys.argv[0]).name=='systemctl' and 'xnode-agent.service' in a:
         self.start_client()
 
     def browser(self,mode):
-        self.command(['node',str(self.out/'browser-source.mjs'),'--input',str(self.input_path),'--oracle',str(self.oracle_path),'--out',str(self.out),'--base',self.base,'--mode',mode,'--module',str(pathlib.Path(self.args.playwright_module).resolve()),'--chrome',self.args.chrome],'browser-'+mode)
+        # Chrome's POSIX singleton socket must fit sun_path. Keep its fresh
+        # profile/temp files in a short private directory inside this assigned
+        # checkout, rather than the longer evidence run directory.
+        temporary=REPO/'.local/nr';temporary.mkdir(mode=0o700,parents=True,exist_ok=True)
+        self.command(['node',str(self.out/'browser-source.mjs'),'--input',str(self.input_path),'--oracle',str(self.oracle_path),'--out',str(self.out),'--base',self.base,'--mode',mode,'--module',str(pathlib.Path(self.args.playwright_module).resolve()),'--chrome',self.args.chrome],'browser-'+mode,env={'TMPDIR':str(temporary)})
 
     def certificate_wait_input(self):
         root=self.remote+'/var/certificates';profile=hashlib.sha256(self.f['profile_id'].encode()).hexdigest()
@@ -216,6 +221,16 @@ if Path(sys.argv[0]).name=='systemctl' and 'xnode-agent.service' in a:
         for rel in ['acme.sh','dnsapi/dns_cf.sh','LICENSE.md']:
             self.upload('var/certificates/client/'+rel,(pathlib.Path('/work/xui/reference_projects/acmesh-autonomy-20260912')/rel).read_bytes())
         ca='https://127.0.0.1:'+str(self.f['remote_port_range'][6])+'/directory'
+        # Use the fixed client's real offline primitives in the exact profile
+        # workspace selected by ACMEClient.Generate. These are independent
+        # controlled private inputs, with no account registration/CA response.
+        common=['sh',root+'/client/acme.sh','--home',root+'/client','--config-home',root+'/'+profile+'/acme/state','--cert-home',root+'/'+profile+'/acme/certs','--server',ca]
+        self.remote_command('set -eu\numask 077\n'+shlex.join(common+['--create-account-key','--accountkeylength','ec-256'])+'\n'+shlex.join(common+['--create-domain-key','--domain',self.f['tls_hostname'],'--keylength','ec-256']),'fixed-client-offline-private-inputs',namespace=True)
+        find="import pathlib,json\nr=pathlib.Path("+repr(root+'/'+profile+'/acme')+")\nprint(json.dumps([str(p) for p in sorted(r.rglob('*')) if p.is_file()]))\n"
+        self.private_paths=json.loads(self.remote_command('python3 -c '+shlex.quote(find),'offline-private-paths',namespace=True))
+        assert any(p.endswith('/account.key') for p in self.private_paths)
+        assert any(p.endswith('/'+self.f['tls_hostname']+'.key') for p in self.private_paths)
+        assert any(p.endswith('/'+self.f['tls_hostname']+'.conf') for p in self.private_paths)
         policy={'profile_id':self.f['profile_id'],'node_id':self.node_id,'hostname':self.f['tls_hostname'],'provider_id':'own-wait-input','zone_id':'own-fixture-zone','token':'own-fixture-token-not-live','ca_directory':ca,'certificate_path':self.remote+'/var/installed.pem','private_key_path':self.remote+'/var/installed.key'}
         self.upload('fixture/policy.json',json.dumps(policy).encode());self.upload('fixture/profile.json',json.dumps({'profile_id':self.f['profile_id']}).encode())
         env='PATH='+self.remote+'/bin:/usr/bin:/bin '
@@ -230,6 +245,29 @@ if Path(sys.argv[0]).name=='systemctl' and 'xnode-agent.service' in a:
         self.remote_command('nohup /bin/sh -c '+shlex.quote(run)+' >'+self.remote+'/fixture/cert-wrapper.stdout 2>'+self.remote+'/fixture/cert-wrapper.stderr </dev/null & echo $! >'+self.remote+'/fixture/cert-job.pid','start-normal-cert-issue',namespace=True)
         wait_for(lambda:self.remote_command('test -s '+root+'/'+profile+'/result.json && echo started','cert-operation-started',namespace=True,check=False).strip()==b'started',10,'real cert.Service job admission')
         self.save('cert-wait-boundary.json',{'profile_id':self.f['profile_id'],'actual_client':'fixed acme.sh '+ '181425b3c8373ca23c0664948b97edf5ed84e9c5','operation':'normal cert.issue','network_input':'owned TCP listener withholds TLS handshake; actual process cancellation/drain is observed','CA_or_DNS_success_claim':False})
+
+    def private_facts(self,name):
+        code="import pathlib,json,hashlib\npaths="+repr(self.private_paths)+"\nprint(json.dumps({p:{'sha256':hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest(),'mode':pathlib.Path(p).stat().st_mode & 0o777,'size':pathlib.Path(p).stat().st_size} for p in paths}))\n"
+        value=json.loads(self.remote_command('python3 -c '+shlex.quote(code),name,namespace=True))
+        self.save(name+'.json',value);return value
+
+    def private_package(self):
+        self.private_expected={}
+        live=self.private_facts('private-inputs-after-download')
+        with tarfile.open(self.package,'r:gz') as archive:
+            manifest=json.load(archive.extractfile('manifest.json'))
+            self.save('original-package-manifest.json',manifest)
+            entries={e['path']:e for e in manifest['entries']}
+            for path in self.private_paths:
+                e=entries[path];member=archive.getmember(e['name']);content=archive.extractfile(member).read()
+                facts={'sha256':hashlib.sha256(content).hexdigest(),'mode':member.mode,'size':len(content)}
+                assert facts==live[path] and e['sha256']==facts['sha256'] and e['mode']==facts['mode']
+                assert facts['mode']==0o600
+                self.private_expected[path]=facts
+        self.save('private-input-provenance.json',{'installed_PEM_key':'own local fixture installed through original F05; no public CA issuance','ACME_private_inputs':'fixed acme.sh offline create-account-key/create-domain-key at actual Service profile paths; no CA registration or DNS success','actual_job':'normal cert.Service issue with owned withheld TLS input; real cancellation/drain','packaged_exact_bytes_and_modes':self.private_expected,'CA_success_claim':False})
+
+    def private_restored(self,name):
+        assert self.private_facts(name)==self.private_expected
 
     def start_client(self):
         self.client_port=self.f['client_port']
@@ -272,6 +310,7 @@ if Path(sys.argv[0]).name=='systemctl' and 'xnode-agent.service' in a:
         self.marker_request(self.f['before_marker']);time.sleep(1.3);self.poll('before-book')
         self.certificate_wait_input()
         self.browser('export');self.package=self.out/'original-download.tar.gz'
+        self.private_package()
         assert self.request_artifacts('after-normal-download')==[], 'download must release its Node export artifact'
         self.browser('preview-cancel')
         assert self.request_artifacts('after-normal-preview-cancel')==[], 'preview/cancel must release its Node upload artifact'
@@ -291,6 +330,7 @@ if Path(sys.argv[0]).name=='systemctl' and 'xnode-agent.service' in a:
         self.save('same-node-result.json',result)
         self.marker_request('deny-after-first-business-rebuild',allowed=False)
         self.assert_current_preserved(result)
+        self.private_restored('same-node-private-restored')
         self.first_rebuild_denied(result)
         self.bad_package()
         self.http('PATCH','/api/v1/clients/'+self.client_id+'/traffic-policy','allow-after-real-denied-rebuild',value={'quota_bytes':self.f['b_quota_bytes'],'enabled':True})
@@ -318,6 +358,7 @@ if Path(sys.argv[0]).name=='systemctl' and 'xnode-agent.service' in a:
         receipt=result['payload']['installed'];prep=result['payload']['preparation'];basis=result['payload']['alignment']
         assert prep['current_readable'] is False and receipt['agent_pid_before']!=receipt['agent_pid_after']
         assert receipt['handlers_drained'] and receipt['owner_drained'] and receipt['database_closed'] and receipt['enforcement_complete']
+        self.private_restored('replacement-private-restored')
         assert any(b['booked_uplink']>b['start_uplink'] or b['booked_downlink']>b['start_downlink'] for b in basis['clients'])
         self.start_client();before=self.ledger();snapshot_before=self.node_snapshot('before-new-real-marker')['traffic']['value']
         self.marker_request(self.f['new_marker']);time.sleep(1.3)
