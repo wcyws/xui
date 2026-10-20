@@ -145,9 +145,9 @@ go build 三程序、events/证书/IPC/原账本 focused/最小 Upload 检查、
 
 ## PM 独立验收与交付
 
-PM本人先完整读最终三工具、实际输入/断言、产品接线和Worker原件，按合同与工程约定分别审查。固定产品比较基线为630ae089；PM三程序由13e272cd、显式GIT_DIR/GIT_WORK_TREE构建，后续至本PR最终文档的Go/Web产品文件零差量。实际执行工具为最终4b14c2fe内容，在PM集成c353e415启动时同时封存self/browser/原Controller helper/实际adapter；不是复述Worker PASS。原Worker9b8f78f2及1975交付仍保独立来源与run08 wholemodule限制。
+PM本人先完整读最终三工具、实际输入/断言、产品接线和Worker原件，按合同与工程约定分别审查。固定产品比较基线为630ae089；PM完整业务亲验的三程序由13e272cd、显式GIT_DIR/GIT_WORK_TREE构建，后续Go/Node业务文件零差量。最终截图发现大Task JSON撑宽4507px，PM仅在NodeRecoveryPanel复用现有task-payload换行并折叠原记录；5748e924最终生产构建通过，实际原Task内容的独立布局检查在1440/390px、展开/折叠均无横溢且文本不变（这是呈现检查，不冒充另一轮API/Core实证）。实际执行工具为最终4b14c2fe内容，在PM集成c353e415启动时同时封存self/browser/原Controller helper/实际adapter；不是复述Worker PASS。原Worker9b8f78f2及1975交付仍保独立来源与run08 wholemodule限制。
 
-本人派前原seal输入/oracle零修订：Otter/Junco、A83886080/B125829120、227秒与准备UTC+911秒、请求9967/响应45751字节，新外置key/DB/browser，实际业务输入不冒Core字节。字段adapter只改形状、不改literal或oracle。PM原件均在assigned `.local/node-recovery/pm-run-01/`，launcher/原封存和源码/构建绑定取其父目录 `pm-run-01-launch.json`、`pm-independent-seal.json`、`pm-material-read-13e272cd.json`、`pm-final-scope-and-build-binding.json`；无Worker DB/身份/key复用。
+本人派前原seal输入/oracle零修订：Otter/Junco、A83886080/B125829120、227秒与准备UTC+911秒、请求9967/响应45751字节，新外置key/DB/browser，实际业务输入不冒Core字节。字段adapter只改形状、不改literal或oracle。PM原件均在assigned `.local/node-recovery/pm-run-01/`，launcher/原封存和源码/构建绑定取其父目录 `pm-run-01-launch.json`、`pm-independent-seal.json`、`pm-material-read-13e272cd.json`、`pm-final-scope-and-build-binding.json`、`pm-final-ui-binding.json`；无Worker DB/身份/key复用。
 
 正常embedded SPA实测完整下载、同File预检/Cancel零restore、确认一次202、原Task及只读state回读；原包20个文件条目、1个业务成员，固定acme.sh离线创建的3项account/domain私有输入在包与两处恢复后摘要/长度/0600相同，PEM/key经原F05的自有fixture来源与真实cert.Service等待/取消/排空边界明确，无CA/DNS或宿主systemd新声明。
 
