@@ -47,13 +47,13 @@ class Proof(original.Proof):
     def http(self,method,path,name,value=None,data=None,headers=None,expected=200):
         # Direct original helper adaptation: full Node packages traverse a
         # real WAN SSH upload during preflight, so observe that one request
-        # for up to 900 seconds. A measured 40 MB upload at about 70 KB/s
-        # exceeds 240 seconds. This observes one request and never retries it.
+        # for up to 3600 seconds. Measured full WAN transfers have exceeded
+        # 900 seconds. This observes one request and never retries it.
         headers=dict(headers or {})
         if value is not None:data=json.dumps(value).encode();headers['Content-Type']='application/json'
         request=urllib.request.Request(self.base+path,data=data,method=method,headers=headers)
         try:
-            with urllib.request.urlopen(request,timeout=900) as response:code,raw=response.status,response.read()
+            with urllib.request.urlopen(request,timeout=3600) as response:code,raw=response.status,response.read()
         except urllib.error.HTTPError as error:code,raw=error.code,error.read()
         (self.out/(name+'.json')).write_bytes(raw);self.record({'name':name,'method':method,'path':path,'http_status':code})
         if code!=expected:raise AssertionError(name+': HTTP '+str(code)+'; original response retained')
@@ -363,7 +363,9 @@ if Path(sys.argv[0]).name=='systemctl' and 'xnode-agent.service' in a:
         self.http('POST','/api/v1/nodes/'+self.node_id+'/ssh-host-key/confirm','normal-confirm-target-key',value={'expected_version':trusted['version'],'endpoint':observed['endpoint'],'algorithm':observed['algorithm'],'fingerprint':observed['fingerprint']})
         self.http('POST','/api/v1/nodes/'+self.node_id+'/test-ssh','target-SSH-ready')
         authority=self.central_authority()
-        self.package_post(self.package,'replacement-preview',preview=True)
+        # Restore's original stageNode performs the complete target preflight
+        # before it creates a Task. The separate preview endpoint has already
+        # been exercised through the normal browser, including Cancel.
         accepted=self.package_post(self.package,'replacement-accepted',expected=202)
         result=self.task(accepted,'replacement-original-Task',seconds=90)
         if result['status']!='succeeded' or result['payload']['outcome']!='complete':raise AssertionError('replacement restore failed; original Task retained')
