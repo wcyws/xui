@@ -1,6 +1,10 @@
 {
   "name": "worker-pine-2147-seam",
   "source": "generate",
+  "base_url": "http://127.0.0.1:34147",
+  "node_id": "REPLACE_WITH_OPAQUE_ID_FROM_NORMAL_POST_NODES",
+  "tag": "worker-pine-generated",
+  "out": ".local/normal-warp/worker-pine-browser-generated-01",
   "controller_port": 34147,
   "direct_port": 32641,
   "warp_port": 32642,
