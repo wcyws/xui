@@ -12,6 +12,7 @@ import type { TemplateInput, TemplateView, TemplateDeleteReport, TemplateInstant
 import type { CloneNodeInput, CloneNodeResult } from './types';
 import type { StaticExportRequest, StaticExportResult, AllClientsExportRequest, AllClientsExportResult } from './types';
 import type { ControllerBackup, ControllerRestorePreview } from './types';
+import type { NodeBackup, NodeRestorePreview, NodeRestoreReceipt } from './types';
 /**
  * Mock implementation of `ApiClient`.
  *
@@ -169,6 +170,10 @@ class MockApiClient implements ApiClient {
   backupController(signal?: AbortSignal): Promise<Result<ControllerBackup>> { return unavailableApiClient.backupController(signal); }
   previewControllerRestore(file: File, signal?: AbortSignal): Promise<Result<ControllerRestorePreview>> { return unavailableApiClient.previewControllerRestore(file, signal); }
   restoreController(file: File): Promise<Result<TaskRecord>> { return unavailableApiClient.restoreController(file); }
+  backupNode(nodeId: string, signal?: AbortSignal): Promise<Result<NodeBackup>> { return unavailableApiClient.backupNode(nodeId, signal); }
+  previewNodeRestore(nodeId: string, file: File, signal?: AbortSignal): Promise<Result<NodeRestorePreview>> { return unavailableApiClient.previewNodeRestore(nodeId, file, signal); }
+  restoreNode(nodeId: string, file: File): Promise<Result<TaskRecord>> { return unavailableApiClient.restoreNode(nodeId, file); }
+  readNodeRestoreState(nodeId: string, taskId: string): Promise<Result<NodeRestoreReceipt>> { return unavailableApiClient.readNodeRestoreState(nodeId, taskId); }
   listCloudflareProviders(): Promise<Result<CloudflareProvider[]>> { return unavailableApiClient.listCloudflareProviders(); }
   createCloudflareProvider(input: CreateCloudflareProvider): Promise<Result<CloudflareProvider>> { return unavailableApiClient.createCloudflareProvider(input); }
   listCertificateHostnames(nodeId?: string, providerId?: string): Promise<Result<CertificateHostname[]>> { return unavailableApiClient.listCertificateHostnames(nodeId, providerId); }

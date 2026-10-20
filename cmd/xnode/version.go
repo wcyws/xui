@@ -65,6 +65,8 @@ func run(args []string) error {
 		return cmdSnapshot(args[1:])
 	case "traffic":
 		return cmdTraffic(args[1:])
+	case "state":
+		return cmdState(args[1:])
 	case "cert":
 		return cmdCert(args[1:])
 	case "deploy":
@@ -91,6 +93,7 @@ commands:
   version                print the xnode version
   agent health --json    query Agent and Core management health
   snapshot --json        forward the Agent snapshot response
+  state <action> --json   complete Node package export/preview/prepare/import/status
   cert policy apply --json
                          receive certificate policy from JSON stdin
   cert issue --json      issue the explicitly selected certificate profile

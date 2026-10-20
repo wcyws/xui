@@ -397,6 +397,14 @@ repositories:
     existing_xui_direct_calls: original online BackupControllerDB through backup.Controller; pure ContributionRepository for whole first round; original CheckClientCycles and EligibilitySynchronizer afterward
     not_adopted: Postgres/dump, keepHostSettings merge, ignored Close errors, deleting previous fallback, local Xray restart, restartPanel/sleep/reload and whole-host framework
     reference_boundary: concrete Controller SQLite source starting point only; use REFERENCES functional directions for other needs, not a primary or exclusive project reference
+  node_recovery_2139_evidence:
+    contract: docs/pm/PM14/workers/node-recovery.md
+    commit: 2730e4d071ae7d05225d44930463fccfa89b630e
+    license: GPL-3.0
+    source_functions: [ImportDB, saveUploadedFile, stageSQLiteUpload, ValidateSQLiteDB]
+    actual_reuse: existing XUI upload and package helpers called by Controller; applicable Node SQLite backup/validation/retain-rename pieces ported into internal/node/state/core and Node package staging, preserving original source and GPL notices
+    necessary_difference: Node state schema and real Agent/cert/owner exit-rebuild replace global GORM and panel restart; installed PEM and actual ACME originals are part of the Node package
+    rejected: Postgres/dump/keepHostSettings, ignored close-stop errors, deleting previous fallback, restartPanel/sleep, single-machine counters as a global ledger algorithm
   revision_restore_evidence:
     document: docs/pm/PM17/REFERENCE_NOTES.md
     read_only_checkout: /work/xui/reference_projects/MHSanaei__3x-ui
@@ -715,6 +723,14 @@ repositories:
   license: null
   checkout_status: checked_out_detached
   last_verified: '2026-09-12'
+  node_recovery_2139_evidence:
+    contract: docs/pm/PM14/workers/node-recovery.md
+    commit: e7ef35740ccd5ea026e091ee15168a2ba35ab923
+    source_files: [agent/app/service/snapshot_create.go, agent/app/service/snapshot_recover.go]
+    read_functions: [backupBeforeRecover, recoverDBData, cleanOrphanSQLiteSidecars]
+    adopted_behavior: preserve current originals and recover time-point state; XUI current readable local facts and central identity-B-ledger remain authoritative as specified in PRODUCT
+    actual_code_choice: existing XUI Node package/SQLite/private staging primitives are shorter; no 1Panel framework code copied
+    rejected: whole-machine Docker/application recovery, global stages/retry/Cron/RestartPanel, claiming an active CopyDir is a cross-DB-ACME consistency proof
 
 - id: acme-sh
   repository: acmesh-official/acme.sh
@@ -730,6 +746,11 @@ repositories:
   implementation: internal/node/cert/acme.go
   adopted: per-profile account/domain state and candidate isolation, explicit server/token/ZoneID and real due/force/skip
   rejected: bare cron/installer/auto-upgrade, effective TLS targets, reloadcmd and deploy hooks, raw secret output
+  node_recovery_2139_evidence:
+    contract: docs/pm/PM14/workers/node-recovery.md
+    fixed_commit: 181425b3c8373ca23c0664948b97edf5ed84e9c5
+    actual_reuse: existing cert.Service and its installed profile/account/domain/client files, with cancellation-drain before the original owner capture; no new ACME implementation or CA/DNS matrix
+    rejected: regenerating lost account or business keys, issuing again as restore, installed PEM alone as complete autonomy state, public trust or natural-due claims from byte preservation
   license: null
   checkout_status: checked_out_branch
   checked_out_branch: master

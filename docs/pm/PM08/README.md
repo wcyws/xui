@@ -91,7 +91,7 @@
 
 [#1779](https://github.com/wcyws/xui/issues/1779) / [产品 PR #1782](https://github.com/wcyws/xui/pull/1782) 提供真实 Node Apply 入口。正式 integrating PM08-1779 从 `be460b29fd674cc11579e7cfa96a046079a2cf27` 集成一个内聚结果；本次冻结及实际链路见 [生产入口任务](workers/node-deploy-entry-1779.md)，能力计划见 [PLAN](PLAN.md)。PM 实际 `gpt-6.1-sol/max`，唯一 Worker 实际 `gpt-6.1-sol/xhigh`；独立验收、合并、会话与资源终态统一由 [tracking #41](https://github.com/wcyws/xui/issues/41) 和目标 Issue 保存。
 
-`RunAgent`已注册真实CLI→UDS→同库/实际Core Apply，原snapshot保留；中心同次编译/Prepare/Push/Finalize已由#1790接入。现[#1805](../PM10/workers/node-traffic-autonomy.md)由PM10整合唯一连续运行owner，串行原Apply与traffic周期。新请求先结束旧日常窗口，每请求Previous=nil；前置拒绝仍可unknown/空ID，失败阶段、候选/恢复partial报告保持。完整source/Core/API/maps配对与当前限制真实重建才建立日常窗口，不新增持久或跨独立调用成功cache。Bootstrap writer、health/cert/cleanup/reset仍未交；#1809独立资格同步已接现owner，原#1779手动交接不约束新目标。
+`RunAgent`已注册真实CLI→UDS→同库/实际Core Apply，原snapshot保留；中心同次编译/Prepare/Push/Finalize已由#1790接入。现[#1805](../PM10/workers/node-traffic-autonomy.md)由PM10整合唯一连续运行owner，串行原Apply与traffic周期。新请求先结束旧日常窗口，每请求Previous=nil；前置拒绝仍可unknown/空ID，失败阶段、候选/恢复partial报告保持。完整source/Core/API/maps配对与当前限制真实重建才建立日常窗口，不新增持久或跨独立调用成功cache。Bootstrap/health基础由#1813、A reset由#1831、fixed由#2048、证书候选同owner提交及作业排空由#2127接通；cleanup等其余Agent入口仍按原领域后继。#1809独立资格同步已接现owner，原#1779手动交接不约束新目标。正常Node整包恢复由[PM14 #2139](../PM14/workers/node-recovery.md)统一集成，复用本页原来源/当前限制重建，尚不能以局部Restore leaf称完整恢复已交付。
 
 [#1770](https://github.com/wcyws/xui/issues/1770)/[PR #1772](https://github.com/wcyws/xui/pull/1772) 已完成，不重启原 accepted PM/Worker；其证据见 [原终包](https://github.com/wcyws/xui/issues/41#issuecomment-5950207030)。指定资源按 [STATUS 保全边界](../../core/STATUS.md#协作与保全)。本次 Apply/composition/shared contract/concurrency 禁投 Zcode；规划 fresh 四公开 label 的 Issue/PR 均空，无独立低风险真实交付包，不为填队列拆分。
 
@@ -123,6 +123,8 @@
 `xnode deploy apply --json --bundle /absolute/path/bundle.json` 从唯一 canonical Agent config 读取 socket，发送 `command.xui/v1` 的 `deploy.apply` 和 `payload:{"bundle_path":"/absolute/path/bundle.json"}`。`RunAgent` 在原已迁移 DB 上共用 Meta target、Running/PolicyStore/CurrentPolicy/Reports/Counter、cfg.Core.APIAddress 和 production runtime；唯一连续owner串行接受Apply和traffic周期，原ApplyService保留单请求锁及私有0400 received复制，全部读取/应用/保留来源使用同次字节，结束只清自己的临时文件。原上传与confirmed来源保留。Agent退出先取消/排空owner及在途handlers，之后才关DB。
 
 [证书 #2127](../PM12/workers/node-certificate-autonomy.md)的已生成候选提交也进入同一 owner。未被运行 Core 消费的首次文件安装保持 unloaded；活跃文件先 Stop/零 PID，再 F05 安装与当前 source/限制下的 RestoreConfirmedConfig 重建。本次安装失败先按 F05 的本次材料恢复文件/原 mode，再走原有界当前限制恢复；恢复成功仍保原失败，恢复失败保持 blocked。原 Restore/Apply、F05/F07 和旧证书 restart leaf 产品合同不变，没有新 Core 锁、策略回退或计数清零；完整外部证明取该任务。
+
+[Node完整恢复 #2139](../PM14/workers/node-recovery.md)由进程外CLI在旧holder真实退出后换入完整状态。当前A/周期与中央资格先写候选并经F01预过滤，才允许新RunAgent沿本页原Restore/Install/F05真实重建；新PID/boot/当次施限与安装事实分列。旧Previous/confirmable/online窗口不恢复，不把Node恢复补认为旧Push成功，原有界恢复/blocked语义保持。
 
 binary/唯一 config 来自 `busctl --system --json=short` 读取已加载 `xray.service` 的 typed ExecStart；不拆显示文本或猜默认路径。只接受固定 env-clearing binding 或经过真实 executable/argv/confdir `/proc` 核验的运行中直接绑定；停止的直接 binding 缺 confdir 证据、多个 ExecStart、多配置或未知来源拒绝。canonical 配置、Node identity/state、binary/config/service、systemctl/busctl 与显式 API 由外部预备，绑定按每次请求读取。checker 同样排除两种 confdir 环境；时间使用本次 time.Now。
 

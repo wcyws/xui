@@ -110,7 +110,11 @@ func (m *ConnectionManager) Upload(
 		return result, newUploadError(uploadPhaseRemoteCreate, nodeID, err)
 	}
 
-	result.Bytes, err = io.Copy(remote, uploadContextReader{ctx: ctx, reader: local})
+	// The context reader deliberately hides *os.File's optimizations. Select
+	// the fixed library's bounded concurrent copy explicitly so each packet
+	// does not wait for a separate round trip. Bytes remains bytes read, even
+	// when a later write or Close fails.
+	result.Bytes, err = remote.ReadFromWithConcurrency(uploadContextReader{ctx: ctx, reader: local}, 32)
 	remoteCloseErr := remote.Close()
 	if cause := uploadContextCause(ctx); cause != nil {
 		return result, newUploadError(uploadPhaseCopy, nodeID, cause)

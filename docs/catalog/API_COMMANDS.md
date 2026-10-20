@@ -100,11 +100,21 @@
 | POST | `/api/v1/backup/controller` | C02-F01 recovery adapter | C27-F01 | bodyless/no query → 200原tar.gz附件，完整SQLite及安全配置/manifest |
 | POST | `/api/v1/restore/controller/preview` | C02-F01 recovery adapter | C27-F02附属纯预检 | multipart恰一file/no query → 200安全源/目标/兼容/key检查摘要，零Task/live写 |
 | POST | `/api/v1/restore/controller` | C02-F01 recovery adapter | C27-F02 | 同一原file重新预检 → 202原queued九字段Task，node_id=null；最终结果沿原Task回读 |
-| POST | `/api/v1/nodes/{id}/backup` | C02-F01领域adapter | C27-F03 | PM14；无 → artifact |
-| POST | `/api/v1/nodes/{id}/restore` | C02-F01领域adapter | C27-F04 | PM14；备份 → Task |
+| POST | `/api/v1/nodes/{id}/backup` | C02-F01 recovery adapter | C27-F03 | bodyless/no query → 原完整Node tar.gz附件，包敏感，切点/停止时间分列 |
+| POST | `/api/v1/nodes/{id}/restore/preview` | C02-F01 recovery adapter | C27-F04附属预检 | multipart恰一file/no query → 只读完整包/目标/全部成员身份Binding/依赖核对与缺口说明，零Task/有效状态替换 |
+| POST | `/api/v1/nodes/{id}/restore` | C02-F01 recovery adapter | C27-F04 | 同一原file及唯一文本previous_instance_stopped=true，重新预检 → 202原node.restore九字段Task、准确NodeID |
+| GET | `/api/v1/nodes/{id}/restore/{taskID}/state` | C02-F01 recovery adapter | C27-F04附属原结果读取 | bodyless/no query → 按原Task/Node/包hash核对的Node安全收据；只读，不重放prepare/import，不改旧Task历史 |
 | GET | `/api/v1/core/versions` | C02-F01领域adapter | C18-F01 | PM07；无 → versions |
 | GET | `/api/v1/core/versions/official` | C02-F01领域adapter | C18-F02 | PM07；无 → versions |
 | DELETE | `/api/v1/nodes/{id}/core/versions/{version}` | C02-F01领域adapter | C18-F08 | PM07；version → Task |
+
+### Node 完整自治包与恢复 #2139
+
+`xui-node-v1` 包含一致Node DB、实际引用的完整未过滤Bundle、准确Agent/CLI/Core/配置/service/assets、已安装PEM/key及ACME profile/account/domain/client私有原件；manifest仅安全清单、摘要、版本/架构和真实cut_at/core_stopped_at。当前可读四scope/A/周期/manual/fixed事实先保全，灾损取包点并披露未保存用量/编辑/清零缺口；当前中心身份/Binding/B/账本保留，全部包成员当前限制先写候选再首次受限启动。原件保全、DB安装、坐标和真实运行/F05各自取证，不导入Draft/LastApplied或隐式Push。产品权威和最小材料取[PM14唯一Node任务](../pm/PM14/workers/node-recovery.md)。
+
+正常CLI固定`xnode state <动作> --json`且只读canonical AgentConfig：`export`走原UDS；`preview --file /absolute/package`纯校验；`prepare --id <原TaskID> --file /absolute/package`在活动Agent准备交回后，于该unit外真实stop/wait并保全；`import`从stdin严格读取本次StateImportPlan，旧进程退出后才安装/启动新RunAgent；`status --id <原TaskID>`只读原安全收据。`inbox`只创建本次私有上传staging，不启动业务。`cleanup --file <本次精确路径>`仅释放StateDB父目录下规范的`.node-capture-*/node-state.tar.gz`或`.node-upload-*/selected.tar.gz`请求产物；不扫描、不清已接受Task/candidate/original/recovery或旧备份。CLI import不同于Agent IPC的state.import：后者仅准备交回，不换库或等待自己停止；干净目标无需已有业务Agent，也不能绕过中心协调。接口失败保原有效data和安全error/非零退出，不公开私密原文。
+
+StateImportPlan绑定restore_id/node_id/package_sha256，basis含`kind=explicit_node_restore`、同Node/ID/包、established_at、每历史client的真实start_uplink/start_downlink与中央booked_uplink/booked_downlink、可缺previous依据，另含全部包成员本次当前eligibilities。Node原累计不变，后续traffic可缺recovery字段随NodeDB保存；原纯F11对方向使用E=S+(H−S0)，原usage/watermark/正新增history同事务，重复/迟到不重扣，也供较旧Controller视图消费。unknown沿同Task和此原ID只读核对，持久payload不重建破坏性授权。
 
 ### Controller 状态包与恢复 #2133
 
@@ -495,8 +505,8 @@ commit后HTTP200 common data精确四字段：`node`为原Go-cased `{ID,Alias,Ho
 | `system.upgrade` | N02-F17 | N11-F02 | System upgrade |
 | `system.reboot` | N02-F18 | N11-F08 | Reboot |
 | `system.command` | N02-F19 | N11-F09 | Custom command |
-| `state.export` | N02-F20 | N12-F04 | Export node state |
-| `state.import` | N02-F21 | N12-F05 | Restore node state |
+| `state.export` | N02-F20 | N12-F04 | 空payload → 同owner一致捕获后释放窗口，返回私有包路径与真实切点；压缩在owner外 |
+| `state.import` | N02-F21 | N12-F04准备交回 | restore_id/package_path → 当前一致staging并冻结；handler不停止/等待自己的Agent，最终N12-F05离线安装由外层CLI执行 |
 | `events.list` | N02-F22 | N12-F02 | Read events |
 | `events.ack` | N02-F23 | N12-F03 | Ack events |
 | `core.install` | N02-F03领域adapter | N07-F02 | version/source → InstallResult |

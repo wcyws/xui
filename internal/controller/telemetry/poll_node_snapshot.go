@@ -105,3 +105,15 @@ func ReadNodeSnapshot(ctx context.Context, runner NodeSnapshotRunner, nodeID str
 	}
 	return observation, nil
 }
+
+// WithRecovery drains/excludes the original complete Read -> F11 -> F12
+// sequence. The recovery callback uses the same authenticated SSH and pure
+// ledger; it never calls PollNode while holding this original mutex.
+func (p *NodeSnapshotPoller) WithRecovery(ctx context.Context, fn func() error) error {
+	p.pollMu.Lock()
+	defer p.pollMu.Unlock()
+	if err := ctx.Err(); err != nil {
+		return err
+	}
+	return fn()
+}

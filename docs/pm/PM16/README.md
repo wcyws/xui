@@ -137,6 +137,12 @@ System在Node区之前提供独立ControllerRecoveryPanel；Node为空、选择�
 
 页面如实说明备份中心身份/Binding/策略/周期覆盖后来编辑与manual B reset，可能重新放行；Node现配置/累计/source/A/ACME保留。切换短时断连、partial/unknown分开，手动回读同原Task或原Tasks链接，202不代表完成。局部busy、Cancel/换File/source/unmount隔离迟到结果与旧receipt，unknown不自动重发，关闭不取消后台。三必需ApiClient方法在mock/unavailable都真实委托unavailable。永久Web owner不变；完整行为、参数材料、独立亲验和收口取[PM14唯一任务](../PM14/workers/controller-recovery.md)，Linux/Docker准备取[部署说明](../PM00/CONTROLLER_DEPLOYMENT.md#正常页面备份与恢复)。
 
+## System Node 完整备份恢复 #2139
+
+正常 System 在明确持久 Node 下提供 NodeRecoveryPanel：下载完整自治包，选择原 File 纯预检，全成员、来源、准确依赖与目标准备摘要核对后可取消；只有明确核对目标并停用将被替代的旧实例，才向原 REST 发送同文件和 `previous_instance_stopped=true`。可读本地事实保全与灾损包时间点的 A/用量/周期/进度及缺失风险分开说明，当前中心身份、Binding、B 和账本保留。
+
+确认只接受原 `node.restore` 九字段 Task；手动回读匹配原 ID/created_at/Node/kind，及原 Task 对应此次安装、alignment、新代运行和施限 receipt。202、上传完成或 PID 本身不代表恢复完成；unknown 不自动重发 import。File、API source、保存的 Node 连接身份、列表刷新卸载和 Cancel 使旧预检/确认与迟到结果失效，关页不取消已接受任务。Controller 区仍独立。Worker 最终材料已交回，PM 已以派前封存的不同输入、新 DB/key/browser 独立亲验正常控件、原 Task、真实退出重建/首次限制、旧包后新增准确入原账本、灾损包点与实际 partial/只读无重放，并核两机活动排空/正常资源保全；当前合同、真实证据及产品与子链最终状态只取[PM14 唯一 Node 任务](../PM14/workers/node-recovery.md)。
+
 ## Controller Docker 生产部署 #2032
 
 Integrating PM00-2032 已交可运行 `linux/amd64` Controller Docker 镜像，永久 PM16 Web producer/SPA ownership 保持。固定 Node22/Go1.25 实际两次执行原 `web/build-production.sh`，fresh SPA内嵌到新binary、最终镜像仅Controller和CA；原脚本无需修改。PM独立正常LAN UI/API、容器原SSH外部Node/System/fixedapt、同DB-key新container/browser回读与继续控制、旧Task不重放及key/TLS失败/恢复通过。实际版本、保存加载/运行输入和Linux直接运行见[部署说明](../PM00/CONTROLLER_DEPLOYMENT.md)，独立证明与LAN/publish/public/TLS信任边界见[唯一任务](../PM00/workers/controller-docker-deployment.md)。

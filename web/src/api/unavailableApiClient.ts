@@ -12,6 +12,7 @@ import type { TemplateInput, TemplateView, TemplateDeleteReport, TemplateInstant
 import type { CloneNodeInput, CloneNodeResult } from './types';
 import type { StaticExportRequest, StaticExportResult, AllClientsExportRequest, AllClientsExportResult } from './types';
 import type { ControllerBackup, ControllerRestorePreview } from './types';
+import type { NodeBackup, NodeRestorePreview, NodeRestoreReceipt } from './types';
 /**
  * Honest production default while no real REST provider exists.
  *
@@ -49,6 +50,10 @@ class UnavailableApiClient implements ApiClient {
   backupController(_signal?: AbortSignal): Promise<Result<ControllerBackup>> { return unavailable(); }
   previewControllerRestore(_file: File, _signal?: AbortSignal): Promise<Result<ControllerRestorePreview>> { return unavailable(); }
   restoreController(_file: File): Promise<Result<TaskRecord>> { return unavailable(); }
+  backupNode(_nodeId: string, _signal?: AbortSignal): Promise<Result<NodeBackup>> { return unavailable(); }
+  previewNodeRestore(_nodeId: string, _file: File, _signal?: AbortSignal): Promise<Result<NodeRestorePreview>> { return unavailable(); }
+  restoreNode(_nodeId: string, _file: File): Promise<Result<TaskRecord>> { return unavailable(); }
+  readNodeRestoreState(_nodeId: string, _taskId: string): Promise<Result<NodeRestoreReceipt>> { return unavailable(); }
   listCloudflareProviders(): Promise<Result<CloudflareProvider[]>> { return unavailable(); }
   createCloudflareProvider(_input: CreateCloudflareProvider): Promise<Result<CloudflareProvider>> { return unavailable(); }
   listCertificateHostnames(_nodeId?: string, _providerId?: string): Promise<Result<CertificateHostname[]>> { return unavailable(); }

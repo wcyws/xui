@@ -1,0 +1,71 @@
+{
+  "instructions": [
+    "Use only the active task's assigned directory, remote execution right, exact temporary roots and reserved ports. Preserve normal host services and original resources. Never share a running instance with another executor.",
+    "Write input and oracle to separate external files before running. The proof reads them, seals their hashes and keeps each failed run in its own new output directory. Choose your own literals and body lengths; do not reuse another Role's private inputs or key/DB.",
+    "The proof freezes its actual Python/browser/original Controller helper and reused node_runtime.go adapter source before preparation. It reads the adapter from that frozen copy. Each run records its own caller/owner's execution right until explicit release.",
+    "Both isolated management foundations are prepared before the business fixed-reset fixture starts. Measured full WAN transfers have exceeded fifteen minutes; HTTP observes each original request for at most 3600 seconds, without retry. The replacement restore POST itself performs the complete target preflight before Task creation. Leave enough time before the fixture's first reset to inspect the restored package point.",
+    "Build the normal executable with its embedded SPA using bash web/build-production.sh; build cmd/xnode and cmd/xnode-agent from the same product commit. In a nested detached worktree, scope GIT_DIR from git rev-parse --absolute-git-dir and GIT_WORK_TREE from git rev-parse --show-toplevel to each build, so Go VCS metadata names the actual worktree rather than its ancestor checkout. Supply the pinned official Xray 26.7.28 / 5ca6f4b binary. The tool records actual source, build metadata and binary hashes.",
+    "Install Python paramiko and Node playwright-core only in the caller's assigned .local directory. The installed Chrome executable is /opt/google/chrome/chrome. Supply actual module and executable paths to the final browser entry.",
+    "Use a caller-owned mode-0600 base64 SecretCodec key file. Administrative profiles are read directly at the original authorized credential pointers; no password/private key/token belongs in this example or Git.",
+    "The fixture calls original Node F05 once to install an operator-owned local test certificate and original BindXrayService for the isolated management foundation. The official Core/client, SSH/SFTP, CLI, IPC, Agent, certificate job, owner and SQLite are real. Only service management is an adapter in a private mount namespace. It proves neither host systemd acceptance nor public CA/DNS issuance.",
+    "The pinned acme.sh client's offline account/domain key commands create independent private inputs in the actual Service profile workspace. The proof checks original-package and both restored file bytes/modes without printing secrets. Account registration, CA issuance and DNS validation are not claimed.",
+    "The business marker runs on loopback in each owned Node namespace, reachable through the real official Core/client. Request/response body lengths are business inputs, not invented Core traffic counters. Directional accounting assertions use the actual nonreset persisted counters.",
+    "The proof stops its own former Agent/Core before replacement business starts, retains static originals before namespace closure and leaves the normal host units/configuration/443/DNS/ACME/counter-source untouched. Execution rights remain with the caller until explicitly handed back through the original task."
+  ],
+  "input": {
+    "scenario": "operator-node-recovery-r1",
+    "owner": "PM14-2139",
+    "source_host": "10.1.2.22",
+    "replacement_host": "154.36.144.141",
+    "node_alias": "YOUR independent source",
+    "client_name": "YOUR independent client",
+    "credential_name": "YOUR isolated SSH",
+    "profile_id": "YOUR-independent-TLS-profile",
+    "tls_hostname": "your-independent-fixture.test",
+    "inbound_tag": "your-independent-in",
+    "outbound_tag": "your-independent-direct",
+    "a_quota_bytes": 50331648,
+    "b_quota_bytes": 100663296,
+    "fixed_interval_seconds": 191,
+    "first_reset_offset_seconds": 14400,
+    "request_bytes": 8017,
+    "response_bytes": 35129,
+    "before_marker": "your-before",
+    "between_marker": "your-between",
+    "new_marker": "your-new",
+    "codec_key_file": "/YOUR_ASSIGNED/.local/node-recovery/own-key.b64",
+    "http_port": 31961,
+    "client_port": 31962,
+    "remote_root": "/var/tmp/xui-node-recovery/pm14-2139",
+    "remote_ssh_port": 22251,
+    "remote_port_range": [31561, 31562, 31563, 31564, 31565, 31566, 31567, 31568, 31569]
+  },
+  "oracle": {
+    "scenario": "operator-node-recovery-r1",
+    "rules": [
+      "The package P predates later measured W; a low package lifetime alone is accepted.",
+      "Readable current state preserves the final actual four-scope totals, cycles, current local A and manual/fixed progress; it does not compare BLOB and TEXT serialization as different business values.",
+      "A clean prepared replacement starts at the package's genuine A/counters/progress and discloses the missing interval. Current central identities, Binding, B and the original ledger remain.",
+      "Compare the same package node.db directly with preparation/start and the restored persistent four-scope/A/manual-fixed read side before new business. Record exact central authority and positive-accounting coordinates across that restore.",
+      "H is the original directional watermark after every proven catchup; S0 is the candidate's measured baseline. E = S + (H-S0). No Node counter is changed to make this equation true.",
+      "The new official-client marker produces positive real directional delta S. Original B lifetime, current cycle, watermark and positive history advance by that exact delta; duplicate and old-segment arrival add zero.",
+      "A real earlier Controller DB view lacking later restore Tasks consumes the same actual Node carrier with original pure F11. Its exact delta is max(E-W_old,0) and another opened process books zero.",
+      "The old Agent/handlers/certificate jobs/owner/DB actually exit, a new Agent/Core generation is observed and B0 blocks new connections at the first business rebuild.",
+      "Bad package preflight creates no restore Task; before/after actual effective-file bytes and live Core/Agent process generations remain equal. A separate actual post-switch start failure retains originals and partial results; original-ID state reads do not replay import."
+    ]
+  },
+  "command": [
+    "python3", "tools/verification/node-recovery.py",
+    "--input", "/YOUR_ASSIGNED/.local/node-recovery/independent-input.json",
+    "--oracle", "/YOUR_ASSIGNED/.local/node-recovery/independent-oracle.json",
+    "--out", "/YOUR_ASSIGNED/.local/node-recovery/new-run",
+    "--binary", "/YOUR_ASSIGNED/web/xpanel-controller",
+    "--xnode", "/YOUR_ASSIGNED/.local/node-recovery/bin/xnode",
+    "--agent", "/YOUR_ASSIGNED/.local/node-recovery/bin/xnode-agent",
+    "--core", "/YOUR_ASSIGNED/.local/node-recovery/bin/xray",
+    "--node-profile", "/ORIGINAL_AUTHORIZED_PROFILE.json",
+    "--replacement-authorization", "/ORIGINAL_AUTHORIZED_REPLACEMENT_POINTER.json",
+    "--playwright-module", "/YOUR_ASSIGNED/.local/node-recovery/browser-deps/node_modules/playwright-core/index.mjs",
+    "--chrome", "/opt/google/chrome/chrome"
+  ]
+}

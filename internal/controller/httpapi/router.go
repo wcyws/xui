@@ -37,6 +37,7 @@ const (
 // create/list/update/SSH test, Task read/list, and system operation service
 // seams, the optional dashboard summary reader, and the injected SPA handler.
 type Services struct {
+	NodeRecovery               *backup.NodeRecoveryService
 	ControllerRecovery         *backup.RecoveryService
 	Certificates               *domaincertificates.Service
 	NodeTrafficHistoryReader   dashboardhttp.NodeTrafficHistoryReader
@@ -111,6 +112,10 @@ type Services struct {
 // services, repositories, databases, or other process dependencies.
 func BuildRouter(services Services) http.Handler {
 	api := http.NewServeMux()
+	api.Handle("POST /api/v1/nodes/{id}/backup", recoveryhttp.NewNodeHandler(services.NodeRecovery, "backup"))
+	api.Handle("POST /api/v1/nodes/{id}/restore/preview", recoveryhttp.NewNodeHandler(services.NodeRecovery, "preview"))
+	api.Handle("POST /api/v1/nodes/{id}/restore", recoveryhttp.NewNodeHandler(services.NodeRecovery, "restore"))
+	api.Handle("GET /api/v1/nodes/{id}/restore/{taskID}/state", recoveryhttp.NewNodeHandler(services.NodeRecovery, "state"))
 	api.Handle("POST /api/v1/backup/controller", recoveryhttp.NewControllerHandler(services.ControllerRecovery, "backup"))
 	api.Handle("POST /api/v1/restore/controller/preview", recoveryhttp.NewControllerHandler(services.ControllerRecovery, "preview"))
 	api.Handle("POST /api/v1/restore/controller", recoveryhttp.NewControllerHandler(services.ControllerRecovery, "restore"))

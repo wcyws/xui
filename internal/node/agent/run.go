@@ -10,6 +10,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/wcyws/xui/internal/contracts/command"
 	contracttraffic "github.com/wcyws/xui/internal/contracts/traffic"
 	contractpolicy "github.com/wcyws/xui/internal/contracts/trafficpolicy"
 	"github.com/wcyws/xui/internal/node/cert"
@@ -60,7 +61,7 @@ func RunAgent(ctx context.Context, cfg AgentConfig) error {
 		nodeslots.NewRunningConfigService(runningRepo),
 	)
 	traffic := metrics.NewTrafficSnapshotCollector(
-		nodetraffic.NewTrafficSnapshotter(nodeID, counterRepo),
+		nodetraffic.NewTrafficSnapshotter(nodeID, counterRepo).WithRecovery(trafficpolicy.NewRecoveryStore(meta)),
 	)
 	certificates := metrics.NewCertificateSnapshotCollector(cert.NewCertificateSnapshotReader(meta))
 	registry := common.NewCommandRegistry()
@@ -95,6 +96,12 @@ func RunAgent(ctx context.Context, cfg AgentConfig) error {
 	certificateService := cert.NewService(runtimeCtx, cfg.StateDBPath, nodeID, owner.certificateInstaller, owner)
 	if err := certificateService.RecoverInterrupted(ctx); err != nil {
 		slog.Warn("NODE_CERTIFICATE_UNAVAILABLE", "phase", "recover")
+	}
+	stateService := &runtimeStateService{owner: owner, certificates: certificateService}
+	for name, prepare := range map[string]bool{command.StateExportCommand: false, command.StateImportCommand: true} {
+		if err := registry.RegisterCommand(name, telemetry.NewStateHandler(stateService, prepare)); err != nil {
+			return err
+		}
 	}
 	if err := ipccertificates.Register(registry, certificateService); err != nil {
 		return fmt.Errorf("register certificate commands: %w", err)

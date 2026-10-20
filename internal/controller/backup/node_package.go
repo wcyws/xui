@@ -1,0 +1,245 @@
+package backup
+
+import (
+	"context"
+	"crypto/sha256"
+	"database/sql"
+	"encoding/hex"
+	"encoding/json"
+	"errors"
+	"io"
+	"os"
+	"path/filepath"
+	"strings"
+	"sync"
+	"time"
+
+	"github.com/wcyws/xui/internal/contracts/command"
+	derrors "github.com/wcyws/xui/internal/contracts/errors"
+	"github.com/wcyws/xui/internal/controller/clients"
+	"github.com/wcyws/xui/internal/controller/sshtransport"
+	storeclients "github.com/wcyws/xui/internal/controller/store/clients"
+	storenodes "github.com/wcyws/xui/internal/controller/store/nodes"
+	storetasks "github.com/wcyws/xui/internal/controller/store/tasks"
+	storetraffic "github.com/wcyws/xui/internal/controller/store/traffic"
+	"github.com/wcyws/xui/internal/controller/tasks"
+	"github.com/wcyws/xui/internal/controller/telemetry"
+	"github.com/wcyws/xui/internal/controller/traffic"
+	"github.com/wcyws/xui/internal/node/events"
+)
+
+const NodeRestoreTaskKind = "node.restore"
+
+type NodeRestorePreview struct {
+	Manifest                  events.RuntimeManifest `json:"manifest"`
+	PackageSHA256             string                 `json:"package_sha256"`
+	TargetNodeID              string                 `json:"target_node_id"`
+	Compatible                bool                   `json:"compatible"`
+	MembersVerified           int                    `json:"members_verified"`
+	MissingIntervalDisclosure string                 `json:"missing_interval_disclosure"`
+}
+type nodeUpload struct {
+	directory, path, remotePath string
+	pack                        *events.RuntimePackage
+	preview                     NodeRestorePreview
+}
+
+func (u *nodeUpload) cleanup() error { return os.RemoveAll(u.directory) }
+
+type NodeRecoveryService struct {
+	db          *sql.DB
+	directory   string
+	nodes       *storenodes.Repository
+	clients     *storeclients.Repository
+	ssh         *sshtransport.ConnectionManager
+	poller      *telemetry.NodeSnapshotPoller
+	ledger      *storetraffic.ContributionRepository
+	eligibility *traffic.ClientEligibilityService
+	creator     *tasks.TaskCreator
+	store       *storetasks.Repository
+	dispatcher  *tasks.Dispatcher
+	admission   sync.Map
+}
+
+func NewNodeRecoveryService(db *sql.DB, nodes *storenodes.Repository, clients *storeclients.Repository, ssh *sshtransport.ConnectionManager, poller *telemetry.NodeSnapshotPoller, eligibility *traffic.ClientEligibilityService, creator *tasks.TaskCreator, store *storetasks.Repository, dispatcher *tasks.Dispatcher) *NodeRecoveryService {
+	var seq int
+	var name, path string
+	_ = db.QueryRow(`PRAGMA database_list`).Scan(&seq, &name, &path)
+	directory := filepath.Dir(path)
+	return &NodeRecoveryService{db: db, directory: directory, nodes: nodes, clients: clients, ssh: ssh, poller: poller, ledger: storetraffic.NewContributionRepository(db), eligibility: eligibility, creator: creator, store: store, dispatcher: dispatcher}
+}
+func (s *NodeRecoveryService) BackupNode(ctx context.Context, id string) (artifact Artifact, err error) {
+	if _, err = s.nodes.Get(ctx, id); err != nil {
+		return artifact, err
+	}
+	var exported command.StateExportResult
+	defer func() {
+		err = errors.Join(err, s.cleanupNodeArtifact(ctx, id, exported.Path))
+		if err != nil && artifact.Path != "" {
+			err = errors.Join(err, os.RemoveAll(filepath.Dir(artifact.Path)))
+			artifact = Artifact{}
+		}
+	}()
+	err = s.poller.WithRecovery(ctx, func() error {
+		if err := s.run(ctx, id, "xnode state export --json", &exported); err != nil {
+			return err
+		}
+		dir, err := os.MkdirTemp(s.directory, "node-backup-")
+		if err != nil {
+			return err
+		}
+		path := filepath.Join(dir, "node-state.tar.gz")
+		if _, err := s.ssh.Download(ctx, id, exported.Path, path); err != nil {
+			return errors.Join(err, os.RemoveAll(dir))
+		}
+		artifact = Artifact{Path: path, Filename: "node-state-" + exported.CreatedAt.Format("20060102T150405Z") + ".tar.gz", MediaType: "application/gzip"}
+		return nil
+	})
+	return artifact, err
+}
+func (s *NodeRecoveryService) PreviewNodeRestore(ctx context.Context, id string, input io.Reader) (preview NodeRestorePreview, err error) {
+	u, err := s.stageNode(ctx, id, input)
+	if err != nil {
+		return NodeRestorePreview{}, err
+	}
+	defer func() { err = errors.Join(err, s.cleanupNodeUpload(ctx, id, u)) }()
+	return u.preview, nil
+}
+func (s *NodeRecoveryService) cleanupNodeArtifact(ctx context.Context, id, path string) error {
+	if path == "" {
+		return nil
+	}
+	cleanup, cancel := context.WithTimeout(context.WithoutCancel(ctx), 10*time.Second)
+	defer cancel()
+	var result struct {
+		Removed bool `json:"removed"`
+	}
+	if err := s.run(cleanup, id, "xnode state cleanup --json --file "+nodeShellQuote(path), &result); err != nil {
+		return err
+	}
+	if !result.Removed {
+		return errors.New("Node request artifact cleanup not confirmed")
+	}
+	return nil
+}
+func (s *NodeRecoveryService) cleanupNodeUpload(ctx context.Context, id string, u *nodeUpload) error {
+	return errors.Join(s.cleanupNodeArtifact(ctx, id, u.remotePath), u.cleanup())
+}
+func (s *NodeRecoveryService) stageNode(ctx context.Context, id string, input io.Reader) (*nodeUpload, error) {
+	if _, err := s.nodes.Get(ctx, id); err != nil {
+		return nil, err
+	}
+	dir, err := os.MkdirTemp(s.directory, ".node-restore-")
+	if err != nil {
+		return nil, err
+	}
+	u := &nodeUpload{directory: dir, path: filepath.Join(dir, "original.tar.gz")}
+	fail := func(err error) (*nodeUpload, error) {
+		return nil, errors.Join(derrors.New(derrors.CodeInvalid, "Node package preflight failed").WithWrap(err), s.cleanupNodeUpload(ctx, id, u))
+	}
+	if err := saveUploadedFile(contextReader{ctx, input}, u.path); err != nil {
+		return fail(err)
+	}
+	f, err := os.Open(u.path)
+	if err != nil {
+		return fail(err)
+	}
+	u.pack, err = events.StageRuntimePackage(ctx, f, dir)
+	err = errors.Join(err, f.Close())
+	if err != nil {
+		return fail(err)
+	}
+	if err := events.ValidateContents(ctx, u.pack); err != nil {
+		return fail(err)
+	}
+	if u.pack.Manifest.NodeID != id {
+		return fail(errors.New("selected package Node identity differs"))
+	}
+	if err := s.verifyMembers(ctx, id, u.pack.Manifest.Members); err != nil {
+		return fail(err)
+	}
+	digest, err := fileSHA256(ctx, u.path)
+	if err != nil {
+		return fail(err)
+	}
+	var inbox struct {
+		Path string `json:"path"`
+	}
+	if err := s.run(ctx, id, "xnode state inbox --json", &inbox); err != nil {
+		return fail(err)
+	}
+	u.remotePath = filepath.Join(inbox.Path, "selected.tar.gz")
+	if _, err := s.ssh.Upload(ctx, id, u.path, u.remotePath); err != nil {
+		return fail(err)
+	}
+	var remote events.RuntimeManifest
+	if err := s.run(ctx, id, "xnode state preview --json --file "+nodeShellQuote(u.remotePath), &remote); err != nil {
+		return fail(err)
+	}
+	if remote.NodeID != id || remote.Format != events.NodePackageFormat {
+		return fail(errors.New("Node target preview association differs"))
+	}
+	u.preview = NodeRestorePreview{Manifest: u.pack.Manifest, PackageSHA256: digest, TargetNodeID: id, Compatible: true, MembersVerified: len(u.pack.Manifest.Members), MissingIntervalDisclosure: "Readable current local counters, A, cycle and reset progress are preserved. If they are lost, recovery resumes the package's time-point state: later unrecorded usage, rule edits and resets cannot be reconstructed and may allow extra usage or restrict again. Current central identity, Binding, B and accounting remain. The last collection cut and Core stop are separate; no seamless wall-clock accounting is claimed. The previous instance must be stopped before replacement business starts."}
+	return u, nil
+}
+func (s *NodeRecoveryService) verifyMembers(ctx context.Context, nodeID string, members []events.PackageMember) error {
+	bindings, err := s.clients.ListBindingsByNode(ctx, nodeID)
+	if err != nil {
+		return err
+	}
+	byID := map[string]clients.NodeClientBinding{}
+	for _, b := range bindings {
+		byID[b.ClientID] = b
+	}
+	for _, m := range members {
+		current, err := s.clients.Get(ctx, m.ClientID)
+		if err != nil {
+			return err
+		}
+		b, found := byID[m.ClientID]
+		if !found || !b.Enabled {
+			return errors.New("package member is no longer bound and enabled")
+		}
+		hasInbound := false
+		for _, id := range b.InboundIDs {
+			if id == m.InboundID {
+				hasInbound = true
+				break
+			}
+		}
+		if !hasInbound {
+			return errors.New("package member inbound is no longer bound")
+		}
+		auth := current.VLESSUUID
+		if m.Protocol == "hysteria" {
+			auth = current.HY2Auth
+		}
+		hash := sha256.Sum256([]byte(auth))
+		if m.StatIdentity != current.XrayUserStatIdentity || m.AuthenticationSHA256 != hex.EncodeToString(hash[:]) {
+			return errors.New("package member authentication is incompatible with current identity")
+		}
+		if _, err := s.eligibility.GetClientEligibility(ctx, m.ClientID, time.Now()); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+func nodeShellQuote(s string) string { return "'" + strings.ReplaceAll(s, "'", "'\\''") + "'" }
+func (s *NodeRecoveryService) run(ctx context.Context, nodeID, cmd string, out any) error {
+	result, runErr := s.ssh.Run(ctx, nodeID, cmd, nil)
+	parseErr := decodeNodeState(result.Stdout, out)
+	if runErr != nil || result.ExitCode != 0 {
+		return errors.Join(runErr, parseErr, errors.New("Node state command did not complete"))
+	}
+	return parseErr
+}
+func decodeNodeState(raw []byte, out any) error {
+	var response command.CommandResponse
+	if err := json.Unmarshal(raw, &response); err != nil {
+		return err
+	}
+	if response.Type != command.ResponseType || response.RequestID == "" || !response.OK {
+		return errors.New("Node state response failed or unassociated")
+	}
+	return json.Unmarshal(response.Data, out)
+}

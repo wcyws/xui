@@ -153,26 +153,31 @@ func (r *ContributionRepository) IngestClientContributions(
 	phase := "transaction"
 	err := r.tx.WithTx(ctx, func(tx *sql.Tx) error {
 		for _, client := range snapshot.Clients {
+			phase = "recovery_basis"
+			uplink, downlink, err := trafficcontract.ContributionCoordinates(snapshot, client)
+			if err != nil {
+				return err
+			}
 			phase = "watermark_read"
 			watermark, found, err := readContributionWatermark(ctx, tx, snapshot.NodeID, client.ScopeID)
 			if err != nil {
 				return err
 			}
 
-			uplinkHighWatermark := client.UplinkTotal
+			uplinkHighWatermark := uplink
 			if found && watermark.UplinkHighWatermark > uplinkHighWatermark {
 				uplinkHighWatermark = watermark.UplinkHighWatermark
 			}
-			downlinkHighWatermark := client.DownlinkTotal
+			downlinkHighWatermark := downlink
 			if found && watermark.DownlinkHighWatermark > downlinkHighWatermark {
 				downlinkHighWatermark = watermark.DownlinkHighWatermark
 			}
 			var uplinkDelta, downlinkDelta int64
-			if !found || client.UplinkTotal > watermark.UplinkHighWatermark {
-				uplinkDelta = client.UplinkTotal - watermark.UplinkHighWatermark
+			if !found || uplink > watermark.UplinkHighWatermark {
+				uplinkDelta = uplink - watermark.UplinkHighWatermark
 			}
-			if !found || client.DownlinkTotal > watermark.DownlinkHighWatermark {
-				downlinkDelta = client.DownlinkTotal - watermark.DownlinkHighWatermark
+			if !found || downlink > watermark.DownlinkHighWatermark {
+				downlinkDelta = downlink - watermark.DownlinkHighWatermark
 			}
 			progressed := !found || uplinkDelta > 0 || downlinkDelta > 0
 			if progressed {

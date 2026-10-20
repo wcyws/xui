@@ -194,6 +194,8 @@ integrating `PM10-1809` 从 `d165a104` 在唯一 `codex/pm10-client-eligibility-
 
 ## 当前领域合同
 
+[Node完整恢复 #2139](../PM14/workers/node-recovery.md)保留当前中央B/usage/history/水位/cycle。恢复caller在共享poller排空窗口先纯F11补真实可证明贡献，再以真实S0与中央H建立一次显式恢复坐标；Node原累计/raw不变，依据随同Node DB和snapshot持久保全，较旧Controller原纯F11也可消费。正常F11对明确载体先投影E=S+(H−S0)，其余正方向增量/原同事务/当前B周期规则不变，重复或迟到不重扣。当前可读A/manual/fixed/准确周期保全，灾损从包点继续并披露缺口；全部包成员的当前中心身份/Binding与本次资格须先核对/落候选，不能仅跑普通F12目标枚举后补救已经无约束启动的业务。
+
 [证书 #2127](../PM12/workers/node-certificate-autonomy.md)把候选文件提交接入既有连续 owner；DNS/CA 等待与生成在 owner 外，提交和必要恢复重新读取当前 source、准确 counter、A/最近 B/expiry。活跃 TLS 文件在停止窗口安装并复用原受限重建，不消费等待前 Plan 或跨 boot 收据；计数/raw/source不清。新证书窗口不确认旧 unknown Push，既有 blocked/有界恢复不被 timer、重试或重复策略解除。本地当前限制/必要失败恢复与 PM 独立真实 DNS-01/CA、TLS 消费、中心离线共享 renew、Agent 重启和中心回读均已取证；CA 等待中 tick/expiry 继续，受限重建保准确方向累计/cycle/source，生产自然 due 未观察。
 
 - [#1995 源A配置克隆](../PM15/workers/node-clone.md)按原C03-F09默认策略与当前独立A模型：source存在中心Node A行则原quota_bytes/mode复制到新NodeID，0仍耗尽、missing仍missing。附属GetNodeQuotaTx/PutNodeQuotaTx与pure clone helper使用F05同一caller tx，只中心保存/readback，不调用SetNodePolicy同步分支，不复制B/Binding/账本/cycle/lifetime/raw/水位或执行状态。原显式SetNodePolicy仍保存后同步，同值显式PATCH亦同步；source后来变动不追随，结果及原A GET给真实新策略。实现及PM独立正常消费者亲验已通过：正quota/0/missing精确独立、source后续显式保存不追随，新Node写后真实SQL失败全15表/schema零partial/retry；相关九Go包完整无skip通过，原三个陈旧迁移报告断言仅按Supervisor decision1068窄扩修正。完整输入/oracle/命令与收口取原Issue #1995/PR #1996。

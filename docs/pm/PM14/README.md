@@ -86,13 +86,9 @@
 
 实现细节按 [USER_REQUIREMENTS 的“参考项目与提问顺序”](../../user/USER_REQUIREMENTS.md#参考项目与提问顺序)执行：先实际阅读适用参考源码、模板与调用流程，再结合 XUI 择优；记录 commit、文件及采用/不采用原因。需要本地副本时放到 `reference_projects/<owner>__<repository>/`，不把本地未缓存当作没有参考。
 
-## 建议起步
+## Node 完整能力与后续边界
 
-1. `C27-F01` — `BackupController()`
-2. `C27-F03` — `BackupNode(nodeID)`
-3. `C26-F02` — `CapturePreDDState(nodeID)`
-
-建议起步仅为原始依赖顺序；恢复前先核对真实代码和已有接口，不重复派遣已完成能力。新Worker任务在 `workers/` 下按PM路由模板落盘，完成后同步本文件与任务证据。
+[正常 Node 完整自治备份恢复](workers/node-recovery.md#pm-独立验收与交付)已形成同一正常入口结果：C27-F03/F04、真实 Node 生命周期、累计衔接和首次当前限制均由 PM 以派前不同输入独立亲验。DD/Reinstall 仍由相应 owner 独立承接。
 
 ## 完成定义
 
@@ -107,15 +103,24 @@
 
 - Controller 正常 System 导出完整 SQLite 状态包及安全配置/版本/依赖说明；目标原 SecretCodec key、listen/path/TLS 外部输入不被源配置替换。包含密文等敏感状态，导入前实际 integrity/schema/全部 SSH/CF 解密预检，preview 无 Task/live 写，明确确认再验并接受原 Task。
 - DB-owning root 实际排空旧 HTTP/SSE、Task/Dispatcher、C22、B、proxy/probe 和 SSH，再关 DB/保原件/安装/重开/全依赖重建；同一恢复 Task ID/created_at 可回读，旧 Task 不重放。整轮纯 F11 补账后原周期检查及 F12，partial/unknown 与 DB 已安装分开。用户 R1-A 以备份中心身份/Binding/启停/配额/周期为权威，接受后续中心编辑和 manual B reset 丢失。
-- Controller 恢复保持 Node 现运行配置/累计/counter-source/A/到期/ACME，不隐式 Push、清零或重装。Node backup/restore、DD/重连/Bootstrap 的原目标仍由相应 owner 后继，复用 PM07/08 单配置、PM10 账本及 PM12 证书规则；不恢复旧 A/B Slot 管理。
+- Controller 恢复保持 Node 现运行配置/累计/counter-source/A/到期/ACME，不隐式 Push、清零或重装。Node backup/restore由本轮#2139统一集成；DD/重连/Bootstrap的剩余目标仍由相应owner后继，复用PM07/08单配置、PM10账本及PM12证书规则，不恢复旧A/B Slot管理。
+- 本轮 Node 恢复按 [PRODUCT 状态权威](../../core/PRODUCT.md#node-完整备份恢复的状态权威)：当前本地事实可读先保全，真灾损从包内 A/用量/周期/进度继续并披露未保存区间；当前中心身份/Binding/B/账本保留。按包全部成员核对，首次业务重建前施加当前限制，显式持久恢复关联使旧包之后真实新增立即准确计入原账本，也供较旧 Controller 原纯 F11 消费。
 
-## 当前状态
+## 当前 Node 能力任务 #2139
+
+唯一 integrating PM14-2139 直属稳定 SUPERVISOR，负责 [#2139](https://github.com/wcyws/xui/issues/2139) 的正常包下载/预检/取消/确认、同逻辑 Node 原机或已准备替代目标、原 Task 真实结果、独立亲验、唯一产品 PR 合并与 Worker/资源交清；永久 ownership 不变。完整 Worker 合同、PM 派前不同输入/oracle、精确路径与材料要求只在 [node-recovery.md](workers/node-recovery.md)。没有获准产品债，目标未完不 delivered。
+
+用户要求优先理解后调用 XUI 或移植适用参考片段并保许可。已 accepted 的 Reviewer2136 判断/固定指纹与 #2133/#2127 成果按版本复用；原记录中的 R-N1 等待和推荐 B 已由本轮执行合同撤销，不再重复 A/B 审批，也不伪称用户逐字选 A。先同时证明真实 Agent/cert/owner/DB 退出重建与 P<W 后真实新增准确入账，再贯通网页；unknown 只读核原 Task。checkpoint 报告后继续，无额外批准门槛。
+
+PM 本人初始 `gpt-6.1-sol/max`、root 自有 HOME/CODEX_HOME、never/full；首 turn 原生身份、配置、assigned cwd/分支/基线与持久列表证据在 assigned `.local/node-recovery/pm-ready.json`。唯一正式 Worker 使用 `gpt-6.1-sol/max`：跨真实进程交回、证书作业和恢复贡献关联需共同判断，初始选择允许的 max 以减少返修；其独立 create 回执与资源写权只取原任务/消息箱，不用辅助 agent 冒正式 Role。
+
+## 已交 Controller 能力与证据
 
 [#2133 正常 Controller 完整备份恢复](workers/controller-recovery.md#pm-独立验收与交付)已接通并经PM派前不同literal/新DB-key/oracle独立亲验：正常System原包下载/预检/确认、root真实排空/换库/重建、同原Task、整轮纯补账后周期/F12，错key/坏包拒绝和真实listener失败保原件，以及Linux/Docker新实例原key/目标配置TLS均有原件。离线partial/unknown、安装与执行分开，旧Task不重放；源码/许可/最小材料/四旧Go失败的基线复现边界取唯一任务。
 
-R1-A已决并落PRODUCT/确认页：备份中心身份/Binding/启停/额度/周期成为新权威，接受后续中心编辑/manual reset丢失及可能重允，Node现配置/累计/source/A/ACME保持。XUI provider直接调用；适用3x-ui片段实际移植并保GPL来源/必要差异，3x-ui仅本题起点。DD、Node backup/restore及Relay仍原owner后继。
+R1-A已决并落PRODUCT/确认页：备份中心身份/Binding/启停/额度/周期成为新权威，接受后续中心编辑/manual reset丢失及可能重允，Node现配置/累计/source/A/ACME保持。XUI provider直接调用；适用3x-ui片段实际移植并保GPL来源/必要差异，3x-ui仅本题起点。该#2133时点不含Node备份恢复；当前正常Node能力由上方#2139接续，DD与Relay仍相应owner后继。
 
-领域tracking[#1081](https://github.com/wcyws/xui/issues/1081)，唯一Worker[#2134](https://github.com/wcyws/xui/issues/2134)、唯一产品[PR#2135](https://github.com/wcyws/xui/pull/2135)，integrating PM14负责产品/文档及Worker收口。产品与远端写权已交回PM，本题活动已排空、旧资源及证据树保全；精确Session和最终Git/验收/归档回执只在原Issue/正式消息箱，不将其复制为current阶段流水。
+Controller结果的Worker[#2134](https://github.com/wcyws/xui/issues/2134)、产品[PR#2135](https://github.com/wcyws/xui/pull/2135)及原件保全、实际验收归档和资源交回事实只取原[#2133](https://github.com/wcyws/xui/issues/2133)终包/正式消息箱，不构成本轮Node执行权。领域tracking仍为[#1081](https://github.com/wcyws/xui/issues/1081)；当前Node目标与唯一Worker/产品PR沿上方[#2139任务](workers/node-recovery.md)及其原Issue，本题唯一Worker已在原记录明确排空交回，PM以派前封存的独立输入完成正常入口、真实进程/原账本/限制/灾损与故障亲验，本题活动已排空且正常资源保全。产品review/merge、Worker验收归档及静态原件/执行权的最终交清由PM负责，精确事实只取#2139终包/正式消息箱，不与#2133混写。
 
 ## 接口与任务证据
 

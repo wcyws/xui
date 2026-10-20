@@ -18,8 +18,18 @@ type CounterLister interface {
 // TrafficSnapshotter exports one read-only snapshot of the Node-local
 // persisted traffic counters.
 type TrafficSnapshotter struct {
-	nodeID string
-	lister CounterLister
+	nodeID   string
+	lister   CounterLister
+	recovery interface {
+		ReadRecoveryBasis() (*trafficcontract.NodeRecoveryBasis, error)
+	}
+}
+
+func (s *TrafficSnapshotter) WithRecovery(r interface {
+	ReadRecoveryBasis() (*trafficcontract.NodeRecoveryBasis, error)
+}) *TrafficSnapshotter {
+	s.recovery = r
+	return s
 }
 
 // NewTrafficSnapshotter binds the caller-owned Node identity and counter
@@ -101,6 +111,13 @@ func (s *TrafficSnapshotter) SnapshotTraffic() (trafficcontract.TrafficContribut
 		}
 	}
 
+	if s.recovery != nil {
+		var err error
+		snapshot.Recovery, err = s.recovery.ReadRecoveryBasis()
+		if err != nil {
+			return trafficcontract.TrafficContributionSnapshot{}, snapshotTrafficError("recovery", err)
+		}
+	}
 	return snapshot, nil
 }
 

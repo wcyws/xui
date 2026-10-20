@@ -83,6 +83,7 @@ type Dependencies struct {
 // StartController can close the pool at process shutdown; all other
 // dependencies remain caller owned.
 type Controller struct {
+	nodeRecovery                 *backup.NodeRecoveryService
 	certificates                 *domaincertificates.Service
 	proxyProber                  *telemetry.ProxyProber
 	probeService                 *domainnodes.ProbeService
@@ -183,6 +184,10 @@ func BuildController(deps Dependencies) (*Controller, error) {
 	exporter := domainexport.NewService(clientRepository, nodeRepository, domaintraffic.NewClientNodeReader(clientRepository, ledger), domaintraffic.NewClientEligibilityService(trafficRepository, ledger), policyService, domaindrafts.NewAppliedExportSourceReader(transactor, draftRepository, draftRepository), previewService, telemetry.NewNodeObservationReader(nodeRepository, connectionManager))
 	probeRepo := storesnapshots.NewRepository(deps.DB, transactor)
 	probePoller := telemetry.NewCompleteNodeSnapshotPoller(connectionManager, telemetry.NewNodeSnapshotStore(domaintraffic.NewContributionCoordinator(ledger, domaintraffic.NewEligibilitySynchronizer(domaintraffic.NewClientEligibilityService(trafficRepository, ledger), domaintraffic.NewClientNodeReader(clientRepository, ledger), connectionManager))), probeRepo).WithManagementHealth(probeRepo).WithTrafficHistory(probeRepo)
+	nodeRecovery := backup.NewNodeRecoveryService(deps.DB, nodeRepository, clientRepository, connectionManager, probePoller, domaintraffic.NewClientEligibilityService(trafficRepository, ledger), domaintasks.NewTaskCreator(taskRepository), taskRepository, dispatcher)
+	if err := registry.RegisterHandler(backup.NodeRestoreTaskKind, nodeRecovery.HandleTask); err != nil {
+		return nil, buildControllerError("node_restore_handler", err)
+	}
 	proxyProber := &telemetry.ProxyProber{Repository: probeRepo, Source: productionProbeSource(exporter)}
 	nodeCards := &controllerdashboard.NodeCards{Nodes: nodeRepository, Snapshots: probeRepo, Probes: probeRepo, Candidates: productionProbeCandidates(transactor, nodeRepository, draftRepository, clientRepository)}
 	probeService := &domainnodes.ProbeService{Nodes: nodeRepository, Creator: domaintasks.NewTaskCreator(taskRepository), Store: taskRepository, Dispatcher: dispatcher, Check: func(ctx context.Context, id string) error {
@@ -234,6 +239,7 @@ func BuildController(deps Dependencies) (*Controller, error) {
 	}
 	nodeDetail := domainnodes.NewNodeDetailReader(nodeRepository, telemetry.NewSavedObservationViewReader(storesnapshots.NewRepository(deps.DB, transactor)))
 	services := httpapi.Services{
+		NodeRecovery:               nodeRecovery,
 		ControllerRecovery:         deps.ControllerRecovery,
 		Certificates:               certificateService,
 		NodeCards:                  nodeCards,
@@ -303,6 +309,7 @@ func BuildController(deps Dependencies) (*Controller, error) {
 	}
 
 	return &Controller{
+		nodeRecovery: nodeRecovery,
 		certificates: certificateService,
 		Services:     services,
 		proxyProber:  proxyProber, probeService: probeService, probePoller: probePoller,

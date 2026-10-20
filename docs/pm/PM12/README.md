@@ -120,6 +120,7 @@
 - Node 持久策略与 ACME state 支持中心离线续签及 Agent 重启恢复。DNS 等待在连续 owner 的短提交之外，文件安装/重建与原 Apply/流量执行共用同一 owner；提交与失败恢复使用当前 A/最近 B/expiry，保准确计数/raw/source与既有 blocked 边界。
 - F05/F07 继续只拥有真实安装材料/最近持久 install 与 PEM 读侧；续签/加载结果从独立真实来源安全投影，不以文件、PID 或旧 success 推 ready。完整本轮行为、输入输出、权限和最小证据见 [#2127 唯一产品合同](workers/node-certificate-autonomy.md)。
 - Controller HTTPS证书来源为显式PEM certificate/private-key文件，由PM00启动配置拥有；Node ACME不是其隐式provider。
+- [Node完整自治包 #2139](../PM14/workers/node-recovery.md)通过原cert.Service先关闭准入、取消/排空实际作业及结果写入，owner仍可接最后提交，之后才同owner一致复制。已安装PEM/key、完整profile/account/domain私有原件与固定client随包，恢复不重新Issue/Renew或生成替代账户；压缩/下载在维护窗口外。原#2127 DNS/CA与公信/自然due证明边界保持，不由文件回放推CA成功。
 
 ## 当前状态
 

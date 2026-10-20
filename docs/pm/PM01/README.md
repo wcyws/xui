@@ -118,6 +118,7 @@ RunAgent把同库原HealthService绑定为可缺 `management_health` collector�
 - Agent 生命周期承载当前节点运行配置、本地持久状态及领域调度；中心离线仍继续本地服务、额度执行和证书续签，连接恢复后由 PM09/PM10完成用量补齐与限制同步。
 - Node state core 只拥有 DB/事务/Meta 基础；PM10拥有流量策略与账本语义，PM08拥有运行配置应用状态，不能由基础层另造业务 schema。
 - 新启动/重启不得绕过 PM10 已知的节点和用户限制。command DTO/framing 由 PM01统一，领域 payload与handler留给对应 PM。
+- [Node完整恢复 #2139](../PM14/workers/node-recovery.md)复用同RunAgent/registry与DB core：state.import的活动handler仅准备交回，进程外CLI取得回执后实际停止旧Agent/handler/owner/DB，再安装并用新RunAgent重建全部holder。首次业务启动前已有当前限制与显式恢复依据，原Agent配置来源/未知Task不重放保持；本域基础路径授权不改变永久owner。
 
 ## 当前状态
 
