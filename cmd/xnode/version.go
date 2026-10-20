@@ -65,6 +65,8 @@ func run(args []string) error {
 		return cmdSnapshot(args[1:])
 	case "traffic":
 		return cmdTraffic(args[1:])
+	case "cert":
+		return cmdCert(args[1:])
 	case "deploy":
 		return cmdDeploy(args[1:])
 	case "detect":
@@ -89,6 +91,10 @@ commands:
   version                print the xnode version
   agent health --json    query Agent and Core management health
   snapshot --json        forward the Agent snapshot response
+  cert policy apply --json
+                         receive certificate policy from JSON stdin
+  cert issue --json      issue the explicitly selected certificate profile
+  cert renew --json      force renew the explicitly selected profile
   traffic policy apply --json
                          apply Node quota from JSON stdin through the Agent
   traffic eligibility apply --json

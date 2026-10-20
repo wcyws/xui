@@ -5,6 +5,7 @@ import (
 	"time"
 
 	derrors "github.com/wcyws/xui/internal/contracts/errors"
+	"github.com/wcyws/xui/internal/node/cert"
 )
 
 // ObservationSection exposes fixed safe values and a safe failure indicator.
@@ -183,18 +184,19 @@ type ObservedXrayOnline struct {
 // SavedObservationView is an explicit allowlist, independent of internal raw
 // material, current readiness and currently applied configuration.
 type SavedObservationView struct {
-	XrayOnline          *ObservationSection[*ObservedXrayOnline]   `json:"xray_online"`
-	NodeID              string                                     `json:"node_id"`
-	ReceivedAt          time.Time                                  `json:"received_at"`
-	SchemaVersion       string                                     `json:"schema_version"`
-	RequestID           string                                     `json:"request_id"`
-	System              ObservationSection[ObservedSystem]         `json:"system"`
-	Xray                ObservationSection[ObservedXray]           `json:"xray"`
-	RunningConfig       ObservationSection[*ObservedRunningConfig] `json:"running_config"`
-	Traffic             ObservationSection[ObservedTraffic]        `json:"traffic"`
-	Certificates        ObservationSection[[]ObservedCertificate]  `json:"certificates"`
-	NodeACycle          *ObservationSection[*ObservedNodeACycle]   `json:"node_a_cycle"`
-	RuntimeConfirmation *ObservationSection[*ObservedConfirmation] `json:"runtime_confirmation"`
+	CertificateAutonomy *ObservationSection[*cert.AutonomyObservation] `json:"certificate_autonomy"`
+	XrayOnline          *ObservationSection[*ObservedXrayOnline]       `json:"xray_online"`
+	NodeID              string                                         `json:"node_id"`
+	ReceivedAt          time.Time                                      `json:"received_at"`
+	SchemaVersion       string                                         `json:"schema_version"`
+	RequestID           string                                         `json:"request_id"`
+	System              ObservationSection[ObservedSystem]             `json:"system"`
+	Xray                ObservationSection[ObservedXray]               `json:"xray"`
+	RunningConfig       ObservationSection[*ObservedRunningConfig]     `json:"running_config"`
+	Traffic             ObservationSection[ObservedTraffic]            `json:"traffic"`
+	Certificates        ObservationSection[[]ObservedCertificate]      `json:"certificates"`
+	NodeACycle          *ObservationSection[*ObservedNodeACycle]       `json:"node_a_cycle"`
+	RuntimeConfirmation *ObservationSection[*ObservedConfirmation]     `json:"runtime_confirmation"`
 }
 type DetailNode struct {
 	ID           string    `json:"id"`

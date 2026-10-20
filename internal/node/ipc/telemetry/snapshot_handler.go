@@ -45,6 +45,7 @@ type snapshotSection[T any] struct {
 }
 
 type snapshotResponse struct {
+	CertificateAutonomy *snapshotSection[cert.AutonomyObservation]                   `json:"certificate_autonomy,omitempty"`
 	XrayOnline          *snapshotSection[metrics.XrayOnline]                         `json:"xray_online,omitempty"`
 	ManagementHealth    *snapshotSection[metrics.ManagementHealth]                   `json:"management_health,omitempty"`
 	NodeACycle          *snapshotSection[trafficpolicy.NodeACycleObservation]        `json:"node_a_cycle,omitempty"`
@@ -112,7 +113,18 @@ func NewSnapshotHandler(provider NodeSnapshotProvider) command.Handler {
 			}
 			online = &section
 		}
+		var autonomy *snapshotSection[cert.AutonomyObservation]
+		if snapshot.CertificateAutonomy != nil {
+			section := wireSnapshotSection(*snapshot.CertificateAutonomy)
+			if section.Error != nil {
+				code := "certificate_autonomy.read_failed"
+				section.Error = &code
+				section.Value = cert.AutonomyObservation{}
+			}
+			autonomy = &section
+		}
 		response, err := json.Marshal(snapshotResponse{
+			CertificateAutonomy: autonomy,
 			XrayOnline:          online,
 			ManagementHealth:    management,
 			NodeACycle:          cycle,

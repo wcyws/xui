@@ -1,3 +1,4 @@
+import type { CloudflareProvider, CreateCloudflareProvider, CertificateHostname, CreateCertificateHostname, CertificateProfile, CreateCertificateProfile, CertificateStatus } from './types';
 import type { ClientTrafficHistory, ClientTrafficHistoryQuery } from './types';
 import type { NodeScopeHistory, NodeScopeHistoryQuery } from './types';
 import type { NodeResourceHistory, NodeResourceHistoryQuery } from './types';
@@ -484,6 +485,25 @@ async function clientRequest<T>(path: string, accepts: (value: unknown) => value
 }
 
 class RestApiClient implements ApiClient {
+  listCloudflareProviders() { return certificateRequest('/api/v1/cloudflare/providers', 'GET', (v): v is CloudflareProvider[] => Array.isArray(v) && v.every(isCertificateProvider)); }
+  createCloudflareProvider(input: CreateCloudflareProvider) { return certificateRequest('/api/v1/cloudflare/providers', 'POST', isCertificateProvider, input); }
+  listCertificateHostnames(nodeId = '', providerId = '') {
+    return certificateRequest(`/api/v1/hostnames?${new URLSearchParams({node_id: nodeId, provider_id: providerId})}`, 'GET', (v): v is CertificateHostname[] => Array.isArray(v) && v.every(isCertificateHostname));
+  }
+  createCertificateHostname(input: CreateCertificateHostname) { return certificateRequest('/api/v1/hostnames', 'POST', isCertificateHostname, input); }
+  listCertificateProfiles(nodeId = '') {
+    return certificateRequest(`/api/v1/certificate-profiles?${new URLSearchParams({node_id: nodeId})}`, 'GET', (v): v is CertificateProfile[] => Array.isArray(v) && v.every(isCertificateProfile));
+  }
+  createCertificateProfile(input: CreateCertificateProfile) { return certificateRequest('/api/v1/certificate-profiles', 'POST', isCertificateProfile, input); }
+  getCertificateStatus(nodeId: string) {
+    return certificateRequest(`/api/v1/nodes/${encodeURIComponent(nodeId)}/certificates`, 'GET', (v): v is CertificateStatus =>
+      isObject(v) && v.node_id === nodeId && Array.isArray(v.saved_profiles) && v.saved_profiles.every(isCertificateProfile) &&
+      (v.installations === null || Array.isArray(v.installations)) &&
+      (v.autonomy === null || isObject(v.autonomy) && v.autonomy.node_id === nodeId && Array.isArray(v.autonomy.profiles)) && isTimestamp(v.read_at));
+  }
+  issueCertificate(nodeId: string, profileId: string) { return certificateTask(nodeId, profileId, 'issue'); }
+  renewCertificate(nodeId: string, profileId: string) { return certificateTask(nodeId, profileId, 'renew'); }
+
   watchTaskRecordEvents(taskId: string, after: string, observer: TaskRecordObserver): () => void {
     return watchTaskRecordEvents(taskId, after, observer, parseTaskRecord);
   }
@@ -1424,4 +1444,34 @@ function isClientTrafficHistory(value: unknown, query: ClientTrafficHistoryQuery
  const text = (v: unknown) => typeof v === 'string' && v.length > 0;
  if (!isObject(value) || !utc(value.from) || !utc(value.to) || !utc(value.read_at) || !utc(value.history_migration_at) || !isTimestamp(query.from) || !isTimestamp(query.to) || resourceTime(value.from) !== resourceTime(query.from) || resourceTime(value.to) !== resourceTime(query.to) || resourceTime(value.from) >= resourceTime(value.to) || !Array.isArray(value.items) || value.items.length > query.limit || !(value.next_cursor === null || isNonEmptyString(value.next_cursor))) return false;
  return value.items.every(i => isObject(i) && integer(i.event_id) && BigInt(i.event_id) > 0n && text(i.client_id) && text(i.node_id) && text(i.source) && integer(i.uplink_delta) && integer(i.downlink_delta) && (BigInt(i.uplink_delta) > 0n || BigInt(i.downlink_delta) > 0n) && utc(i.source_updated_at) && utc(i.received_at) && resourceTime(i.received_at) >= resourceTime(value.from as string) && resourceTime(i.received_at) < resourceTime(value.to as string));
+}
+
+function isCertificateProvider(v: unknown): v is CloudflareProvider {
+  return isObject(v) && ['id', 'name', 'zone_id'].every(k => isNonEmptyString(v[k])) && typeof v.has_token === 'boolean' &&
+    isTimestamp(v.created_at) && isTimestamp(v.updated_at) && !('token' in v) && !('encrypted_token' in v);
+}
+function isCertificateHostname(v: unknown): v is CertificateHostname {
+  return isObject(v) && ['id', 'node_id', 'provider_id', 'fqdn'].every(k => isNonEmptyString(v[k])) && isTimestamp(v.created_at) && isTimestamp(v.updated_at);
+}
+function isCertificateProfile(v: unknown): v is CertificateProfile {
+  return isObject(v) && ['id', 'name', 'hostname_id', 'node_id', 'ca_directory', 'certificate_path', 'private_key_path'].every(k => isNonEmptyString(v[k])) &&
+    (v.account_email === null || typeof v.account_email === 'string') && isTimestamp(v.created_at) && isTimestamp(v.updated_at);
+}
+async function certificateRequest<T>(path: string, method: 'GET' | 'POST', accepts: (v: unknown) => v is T,
+  input?: object, status = 200): Promise<Result<T>> {
+  let response: Response;
+  try { response = await fetch(path, {method, cache: 'no-store', ...(input === undefined ? {} : {headers: {'Content-Type': 'application/json'}, body: stringify(input)})}); }
+  catch { return err('network', 'unreachable', 'Certificate response unavailable; any requested operation has an unknown result.'); }
+  let body: unknown;
+  try { body = parse(await response.text()); } catch { return err('fetch', 'invalid_response', 'Certificate response invalid; any requested operation has an unknown result.'); }
+  const backend = parseBackendError(body); if (backend) return {ok: false, error: backend};
+  if (status === 202 && isObject(body) && isObject(body.data) && isLosslessNumber(body.data.progress)) body.data.progress = Number(String(body.data.progress));
+  return response.status === status && isObject(body) && body.ok === true && isNonEmptyString(body.request_id) && accepts(body.data)
+    ? ok(body.data) : err('fetch', 'invalid_response', 'Certificate response invalid; any requested operation has an unknown result.');
+}
+function certificateTask(nodeId: string, profileId: string, operation: 'issue' | 'renew') {
+  return certificateRequest(`/api/v1/nodes/${encodeURIComponent(nodeId)}/certificates/${operation}`, 'POST', (v): v is TaskRecord => {
+    const task = parseTaskRecord(v);
+    return task !== null && task.node_id === nodeId && task.kind === `certificate.${operation}`;
+  }, {profile_id: profileId}, 202);
 }

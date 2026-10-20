@@ -34,11 +34,12 @@ type NodeObservationSection[T any] struct {
 // snapshot response. RequestID is association data from the response; Raw
 // does not claim that the response matched the request that produced it.
 type NodeObservation struct {
-	XrayOnline       *NodeObservationSection[metrics.XrayOnline]
-	ManagementHealth *NodeObservationSection[metrics.ManagementHealth]
-	SchemaVersion    string
-	RequestID        string
-	Raw              json.RawMessage
+	CertificateAutonomy *NodeObservationSection[cert.AutonomyObservation]
+	XrayOnline          *NodeObservationSection[metrics.XrayOnline]
+	ManagementHealth    *NodeObservationSection[metrics.ManagementHealth]
+	SchemaVersion       string
+	RequestID           string
+	Raw                 json.RawMessage
 
 	System              NodeObservationSection[metrics.SystemMetrics]
 	Xray                NodeObservationSection[metrics.XrayMetrics]
@@ -198,6 +199,27 @@ func parseSnapshotData(raw json.RawMessage) (NodeObservation, string, error) {
 			section = NodeObservationSection[metrics.XrayOnline]{Error: &code}
 		}
 		observation.XrayOnline = &section
+	}
+	if _, present := fields["certificate_autonomy"]; present {
+		section, sectionErr := decodeObservationSection[cert.AutonomyObservation](fields, "certificate_autonomy")
+		if sectionErr == nil && section.Error == nil {
+			if section.Value.NodeID == "" || section.Value.ObservedAt.IsZero() || section.Value.Profiles == nil {
+				sectionErr = errors.New("certificate autonomy missing identity or observation")
+			}
+			for _, p := range section.Value.Profiles {
+				if p.NodeID != section.Value.NodeID || p.ProfileID == "" || p.ReceivedAt.IsZero() {
+					sectionErr = errors.New("certificate autonomy profile mismatch")
+				}
+			}
+			if observation.Traffic.Error == nil && observation.Traffic.Value.NodeID != "" && section.Value.NodeID != observation.Traffic.Value.NodeID {
+				sectionErr = errors.New("certificate autonomy target mismatch")
+			}
+		}
+		if sectionErr != nil || section.Error != nil {
+			code := "certificate_autonomy.unavailable"
+			section = NodeObservationSection[cert.AutonomyObservation]{Error: &code}
+		}
+		observation.CertificateAutonomy = &section
 	}
 	return observation, schemaVersion, nil
 }

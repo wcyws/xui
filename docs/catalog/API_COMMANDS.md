@@ -51,15 +51,15 @@
 | PATCH | `/api/v1/relays/{id}` | C02-F43 | C20-F07 | PM11 |
 | DELETE | `/api/v1/relays/{id}` | C02-F44 | C20-F08 | PM11 |
 | POST | `/api/v1/relays/{id}/deploy` | C02-F45 | C20-F13 | PM11 |
-| POST | `/api/v1/nodes/{id}/certificates/issue` | C02-F46 | C21-F07 | PM12 |
-| POST | `/api/v1/nodes/{id}/certificates/renew` | C02-F47 | C21-F08 | PM12 |
-| GET | `/api/v1/nodes/{id}/certificates` | C02-F48 | C21-F09 | PM12 |
-| GET | `/api/v1/cloudflare/providers` | C02-F65 | C21-F12 | PM12 |
-| POST | `/api/v1/cloudflare/providers` | C02-F66 | C21-F01 | PM12 |
-| GET | `/api/v1/hostnames` | C02-F67 | C21-F13 | PM12 |
-| POST | `/api/v1/hostnames` | C02-F68 | C21-F02 | PM12 |
-| GET | `/api/v1/certificate-profiles` | C02-F69 | C21-F14 | PM12 |
-| POST | `/api/v1/certificate-profiles` | C02-F70 | C21-F05 | PM12 |
+| POST | `/api/v1/nodes/{id}/certificates/issue` | C02-F46 | C21-F07 | PM12；[#2127正常入口与wire](#证书正常入口与-node-自治-2127)，本分支已注册/外部整链待验 |
+| POST | `/api/v1/nodes/{id}/certificates/renew` | C02-F47 | C21-F08 | PM12；[#2127正常入口与wire](#证书正常入口与-node-自治-2127)，本分支已注册/外部整链待验 |
+| GET | `/api/v1/nodes/{id}/certificates` | C02-F48 | C21-F09 | PM12；[#2127正常入口与wire](#证书正常入口与-node-自治-2127)，本分支已注册/外部整链待验 |
+| GET | `/api/v1/cloudflare/providers` | C02-F65 | C21-F12 | PM12；[#2127正常入口与wire](#证书正常入口与-node-自治-2127)，本分支已注册/外部整链待验 |
+| POST | `/api/v1/cloudflare/providers` | C02-F66 | C21-F01 | PM12；[#2127正常入口与wire](#证书正常入口与-node-自治-2127)，本分支已注册/外部整链待验 |
+| GET | `/api/v1/hostnames` | C02-F67 | C21-F13 | PM12；[#2127正常入口与wire](#证书正常入口与-node-自治-2127)，本分支已注册/外部整链待验 |
+| POST | `/api/v1/hostnames` | C02-F68 | C21-F02 | PM12；[#2127正常入口与wire](#证书正常入口与-node-自治-2127)，本分支已注册/外部整链待验 |
+| GET | `/api/v1/certificate-profiles` | C02-F69 | C21-F14 | PM12；[#2127正常入口与wire](#证书正常入口与-node-自治-2127)，本分支已注册/外部整链待验 |
+| POST | `/api/v1/certificate-profiles` | C02-F70 | C21-F05 | PM12；[#2127正常入口与wire](#证书正常入口与-node-自治-2127)，本分支已注册/外部整链待验 |
 | POST | `/api/v1/nodes/{id}/system/upgrade` | C02-F49严格mode；C29-F13明确Node/mode/影响确认 | C25-F03原Task/单Dispatcher/认证SSH标准apt | 恰一个required非null string mode=upgrade/dist-upgrade → 原202匹配Node/kind node.system.upgrade的queued九字段Task；重复/unknown/missing/null/类型400，missing404/runtime503/create500。真实退出与dpkg before/after/changes、具名kernel重启提示分列，不改sources/自动索引刷新或重启，exit0不冒所有最新，见[#2035唯一合同](../pm/PM13/workers/system-upgrade.md) |
 | GET | `/api/v1/nodes/{id}/system/kernels` | C02-F50 | C25-F04 | PM13 |
 | POST | `/api/v1/nodes/{id}/system/kernel/install` | C02-F51；C29-F13原列表选择/显式确认 | C25-F05 | PM13；已接准确name/version/architecture → 原202 queued node.kernel.install；真实apt/dpkg及同库Task回看见[#2022](../pm/PM13/workers/kernel-install.md) |
@@ -89,7 +89,6 @@
 | GET | `/api/v1/clients/{id}/traffic/cycle` | C02-F40附属handler | C23-F05附属reader | bodyless exact Client，同 DB 一个已提交只读视图的 nullable current/recent plan、last-next/commit、最近自动周期/有限失败与那次 safe F12/未知收据；common/no-store，不写/SSH/due |
 | GET | `/api/v1/nodes/{id}/traffic-policy` | C02-F01领域adapter | C23-F01 | 仅中心A quota/mode及当前reset_policy或null；缺身份/策略404，不下发/执行 |
 | PATCH | `/api/v1/nodes/{id}/traffic-policy` | C02-F01领域adapter | C23-F01 | 显式A额度/mode与可选reset_policy：absent保留/null关闭/明确fixed → saved/policy/sync/sync_error；保存不清cycle、不保证未来执行 |
-| POST | `/api/v1/nodes/{id}/certificates/policy` | C02-F01领域adapter | C21-F06 | PM12；profileID → Task |
 | POST | `/api/v1/nodes/{id}/system/apt-update` | C02-F01领域adapter；C29-F13显式consumer | C25-F02 | 已接bodyless/queryless固定索引刷新 → HTTP202匹配Node/kind `node.apt.update` 的queued九字段Task；真实退出/双流/unknown不重放见[#2020](../pm/PM13/workers/apt-update.md) |
 | GET | `/api/v1/nodes/{id}/system/kernel/default` | C02-F01领域adapter；C29-F13明确Node读侧 | C25-F06 | 200实际installed/image/有效标准GRUB菜单、持久default/next/prev与确认snapshot，支持外明确reason/不可提交；只读无Task或配置生成，见[#2024](../pm/PM13/workers/kernel-default.md) |
 | POST | `/api/v1/nodes/{id}/system/kernel/default` | C02-F01领域adapter；C29-F13准确菜单影响确认 | C25-F06 | 恰entry_id/snapshot两个required非null string → 202匹配原Node/kind node.kernel.default的queued九字段Task；标准默认写入/生成及有效回读分别存原payload，设置不等于运行，见[#2024](../pm/PM13/workers/kernel-default.md) |
@@ -453,6 +452,24 @@ commit后HTTP200 common data精确四字段：`node`为原Go-cased `{ID,Alias,Ho
 
 缺字段/null/unknown/非法值或未授权active protocol400 INVALID_ARGUMENT，JSON结构/错误类型/尾值400 API_BAD_JSON；source Node/saved row/credential缺404 NOT_FOUND，原ID冲突409 CONFLICT，seam缺503 UNAVAILABLE，SQL/编码/tx500 INTERNAL_ERROR安全message且不回显配置/cause；domain cause与writer错误保留。正常Nodes确认显示source、新五字段与源A实际值/缺失，取消零写，结果摘要与原Xray/Clients链接/列表刷新，失败保input/code/request_id，source/input/ApiClient/cancel/unmount沿原token拒迟到。用户独立原Xray Save/Clients显式已有GlobalClient/同DB-key新Controller-browser Compile；原polling及全15表/schema含snapshot保持披露。零Binding已有配置替换由#1997实现并通过PM独立亲验；有Binding覆盖、合并、完整内部VLESS/Relay/defaultFreedom仍后继，不称全NodeClone已交。
 
+### 证书正常入口与 Node 自治 #2127
+
+本分支的生产链由同 DB/SecretCodec/原 Task/单 Dispatcher/共享认证 SSH 装配；完整行为、来源与尚未完成的外部证明取 [唯一产品合同](../pm/PM12/workers/node-certificate-autonomy.md)。正常 `/certificates` 只增加上表九条 REST，策略接收仅是 Issue 内部步骤。原 TLS 控件仍须明确 Save→Compile→Push 消费固定文件，Save/收到/install/当次loaded各自成立。
+
+| 输入 | 当前 wire / 安全输出 |
+|---|---|
+| provider POST | required 非空 string `name,zone_id,token`；id由本域生成。原codec加密后持久；返回 `id,name,zone_id,has_token,created_at,updated_at`，没有token/密文。GET非nil有序列表，不执行CF。 |
+| hostname POST / GET | required `node_id,provider_id,fqdn`，精确核已有Node/provider；保存实体 `id,node_id,provider_id,fqdn,created_at,updated_at`。GET可按真实 `node_id,provider_id` 过滤，无address/proxied/A/AAAA操作。 |
+| profile POST / GET | required `name,hostname_id,ca_directory,certificate_path,private_key_path`，optional `account_email` absent/null表示未指定。返回 `id,name,hostname_id,node_id,ca_directory,account_email,certificate_path,private_key_path,created_at,updated_at`；Node来自真实hostname关系，CA明确HTTPS directory、双路径绝对且互异。GET可按真实 `node_id` 过滤。 |
+| Issue / Renew POST | required `profile_id`与精确path Node；原common DecodeJSON的unknown策略保持，不加alias。HTTP202返回原queued九字段Task；kind仅 `certificate.issue` / `certificate.renew`。持久payload是本域 `node_id,profile_id,outcome,phase,error_code?,policy,operation`，token仅本进程admission和SSH stdin。 |
+| Node certificate GET | `node_id,saved_profiles,installations,installation_error,autonomy,autonomy_error,received_at,read_at,error_code`。经原ReadNodeObservation/snapshot/parser纯读；installations保原F07，autonomy独立，缺源/null/错误分开，不触发签发/补策略或恢复。 |
+
+正常CLI是 `xnode cert policy apply --json` / `xnode cert issue --json` / `xnode cert renew --json`，JSON stdin经canonical AgentConfig的socket和原NDJSON envelope。Policy字段为 `profile_id,node_id,hostname,provider_id,zone_id,token,ca_directory,account_email?,certificate_path,private_key_path`；Receipt恰 `profile_id,node_id,received_at,received`。issue只接 `profile_id`，renew必须明确 `profile_id,force:true`，Node领域strict拒未知/无效required输入，沿原有效失败data/安全error与非零CLI退出语义。
+
+可缺 snapshot `certificate_autonomy` 采用原 `value/duration_ns/error`。value含 `node_id,observed_at,profiles`；每profile含安全 `profile_id,node_id,hostname,provider_id,ca_directory,certificate_path,private_key_path,received_at,last_operation,current_operation,last_check`。OperationResult字段为 `profile_id,node_id,policy_received_at,operation,trigger,started_at,ended_at,outcome,failure_phase?,failure_code?,acme_exit_code,skip_reason?,commit`；commit保本次真实安装/备份路径、是否请求加载、source/revision/boot、施限与恢复，不含key/token/ACME raw。Node error固定 `certificate_autonomy.read_failed`；parser畸形仅该段invalid，安全持久详情错Node时该段null/error。原F07 install LastResult及五段不变，旧操作/PEM/时间不确认当前运行。
+
+旧进程证书queued/running仅记failed/unknown与process_interrupted，不恢复私有admission或重放；丢回包仍unknown，显式纯读核事实。HTTP Task成功拼写继续 `succeeded`，与Node OperationResult的 `success`、内部Task存储 `success`各属原合同，不增别名。
+
 ## Node commands
 
 统一走SSH → xnode → `/run/xui/agent.sock` → 注册handler。PM01拥有公共registry，领域PM拥有参数与副作用；不增加Node HTTP。下面列目标消费函数，具体Go方法签名由领域实施保持同等语义。
@@ -464,8 +481,8 @@ commit后HTTP200 common data精确四字段：`node`为原Go-cased `{ID,Alias,Ho
 | `deploy.apply` | N02-F09 | N01-F03连续owner→N08-F06 | `payload:{"bundle_path":"/absolute/path/bundle.json"}` → 安全 apply/enforcement/recovery?/failure_phase；RunAgent 真实注册，CLI 原 NDJSON/整体失败非零 |
 | `runtime.status` | N02-F10 | N07-F01 | 单例 RunningConfigState 或 null；区分未核实 source 与 confirmed running，读取错误按公共 IPC 映射 |
 | `traffic.reset` | N02-F12：`xnode traffic reset --json`，stdin精确node_id | N01-F03同owner→N05-F08 | 准确Node A cycle/epoch同事务；当前限制重施加；原失败data保留，[八字段收据](../pm/PM10/workers/node-a-traffic.md) |
-| `cert.issue` | N02-F13 | N09-F03 | Issue certificate |
-| `cert.renew` | N02-F14 | N09-F04 | profileID + force=true；周期调用由scheduler按due执行 |
+| `cert.issue` | N02-F13 | N09-F03 | `{profile_id}` → 安全OperationResult；Node本地产key/DNS-01候选，同owner提交 |
+| `cert.renew` | N02-F14 | N09-F04 | `{profile_id,force:true}` → OperationResult；每日检查由RunAgent内部调用同Service的due路径 |
 | `system.kernel-list` | N02-F15 | N11-F03 | Kernel list |
 | `system.kernel-install` | N02-F16 | N11-F04 | Kernel install |
 | `system.upgrade` | N02-F17 | N11-F02 | System upgrade |
@@ -479,7 +496,7 @@ commit后HTTP200 common data精确四字段：`node`为原Go-cased `{ID,Alias,Ho
 | `core.version-delete` | N02-F03领域adapter | N07-F07 | version → result |
 | `traffic.policy.apply` | N02-F03领域adapter | N08-F04 | 独立A额度/mode及明确reset_policy五字段请求（严格旧四字段仍读且保计划）→ 原八字段安全保存/适用/执行结果；B沿独立eligibility命令 |
 | `traffic.eligibility.apply` | N02-F03领域adapter | N01-F03连续owner→N08-F04/F01/F05 | 精确六字段 → 独立资格保存/当前source适用性/本次执行事实，详见下方#1809合同 |
-| `cert.policy.apply` | N02-F03领域adapter | N09-F02 | profile/token/timer → result |
+| `cert.policy.apply` | N02-F03领域adapter | N09-F02 | 明确Policy → PolicyReceipt；root-only持久收到，RunAgent持立即/24h检查，无timer输入 |
 | `system.apt-update` | N02-F03领域adapter | N11-F01 | 无 → exit/stdout/stderr |
 | `system.kernel-default` | N02-F03领域adapter | N11-F05 | kernel → result |
 | `system.tuning` | N02-F03领域adapter | N11-F06 | preset → result |
@@ -503,7 +520,7 @@ safe data仍精确 `node_id/policy_id/saved/applicability/execution/enforcement/
 
 `traffic.policy.apply` / `traffic.eligibility.apply` 的领域adapter顺序为 N08-F04 持久化最新策略 → N06-F01 评估 → N06-F05 实际执行。普通配置Apply在检查成功后才提交本次匹配策略；不能借该独立策略入口提前提交尚未通过检查的Bundle。节点返回真实执行结果，失败不冒充已限制。
 
-中心C23-F12 → C05-F04 Run（固定命令与JSON stdin）→ traffic.eligibility.apply；C21-F06 → C05-F06/C05-F05 → cert.policy.apply。C21-F07先下发profile再cert.issue；C21-F08携profile/force执行cert.renew。系统模板C25-F10在中心解析已选模板后复用system.command，不增加通用执行框架。
+中心C23-F12 → C05-F04 Run（固定命令与JSON stdin）→ traffic.eligibility.apply；证书 Issue 的原Task handler内策略分支C21-F06 → C05-F04 Run → cert.policy.apply，收到后同handler再执行cert.issue；Renew仅携profile_id/force:true执行cert.renew。没有证书SFTP上传或独立policy REST/Task。系统模板C25-F10在中心解析已选模板后复用system.command，不增加通用执行框架。
 
 ### deploy.apply 生产入口（#1779）
 

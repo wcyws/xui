@@ -7,6 +7,7 @@ import { createBrowserRouter, RouterProvider } from 'react-router-dom';
 import { AppShell } from './AppShell';
 import {
   ClientsPage,
+  CertificatesPage,
   DashboardPage,
   DeploymentsPage,
   NodesPage,
@@ -35,7 +36,7 @@ const router = createBrowserRouter([
       { path: 'deployments', element: <DeploymentsPage /> },
       { path: 'tasks', element: <TasksPage /> },
       { path: 'statistics', element: <StatisticsPage /> },
-      { path: 'certificates', element: <PlaceholderPage title="Certificates" wave="Wave 5" /> },
+      { path: 'certificates', element: <CertificatesPage /> },
       { path: 'system', element: <SystemPage /> },
       { path: '*', element: <NotFoundPage /> },
     ],

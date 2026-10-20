@@ -1,3 +1,4 @@
+import type { CloudflareProvider, CreateCloudflareProvider, CertificateHostname, CreateCertificateHostname, CertificateProfile, CreateCertificateProfile, CertificateStatus } from './types';
 import type { ClientTrafficHistory, ClientTrafficHistoryQuery } from './types';
 import type { NodeScopeHistory, NodeScopeHistoryQuery } from './types';
 import type { NodeResourceHistory, NodeResourceHistoryQuery } from './types';
@@ -63,6 +64,16 @@ export interface TaskRecordObserver {
 }
 
 export interface ApiClient {
+  listCloudflareProviders(): Promise<Result<CloudflareProvider[]>>;
+  createCloudflareProvider(input: CreateCloudflareProvider): Promise<Result<CloudflareProvider>>;
+  listCertificateHostnames(nodeId?: string, providerId?: string): Promise<Result<CertificateHostname[]>>;
+  createCertificateHostname(input: CreateCertificateHostname): Promise<Result<CertificateHostname>>;
+  listCertificateProfiles(nodeId?: string): Promise<Result<CertificateProfile[]>>;
+  createCertificateProfile(input: CreateCertificateProfile): Promise<Result<CertificateProfile>>;
+  getCertificateStatus(nodeId: string): Promise<Result<CertificateStatus>>;
+  issueCertificate(nodeId: string, profileId: string): Promise<Result<TaskRecord>>;
+  renewCertificate(nodeId: string, profileId: string): Promise<Result<TaskRecord>>;
+
  getClientTrafficHistory(query: ClientTrafficHistoryQuery): Promise<Result<ClientTrafficHistory>>;
  getNodeScopeHistory(id: string, query: NodeScopeHistoryQuery): Promise<Result<NodeScopeHistory>>;
  getNodeResourceHistory(id: string, query: NodeResourceHistoryQuery): Promise<Result<NodeResourceHistory>>;

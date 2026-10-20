@@ -15,6 +15,7 @@ import (
 // NodeSnapshotCollectors contains the five existing Node-local snapshot
 // collectors composed by BuildNodeSnapshot.
 type NodeSnapshotCollectors struct {
+	CertificateAutonomy func(context.Context) (cert.AutonomyObservation, error)
 	XrayOnline          func(context.Context) (XrayOnline, error)
 	ManagementHealth    func(context.Context) (ManagementHealth, error)
 	System              func() SystemMetrics
@@ -37,6 +38,7 @@ type SnapshotSection[T any] struct {
 // NodeSnapshot is the typed composition of the five independent Node-local
 // observations. It does not add identity, readiness, or a shared timestamp.
 type NodeSnapshot struct {
+	CertificateAutonomy *SnapshotSection[cert.AutonomyObservation]
 	XrayOnline          *SnapshotSection[XrayOnline]
 	ManagementHealth    *SnapshotSection[ManagementHealth]
 	System              SnapshotSection[SystemMetrics]
@@ -92,6 +94,11 @@ func BuildNodeSnapshot(ctx context.Context, collectors NodeSnapshotCollectors) N
 		startedAt = time.Now()
 		value, err := collectors.XrayOnline(ctx)
 		snapshot.XrayOnline = &SnapshotSection[XrayOnline]{Value: value, Err: err, Duration: time.Since(startedAt)}
+	}
+	if collectors.CertificateAutonomy != nil {
+		startedAt = time.Now()
+		value, err := collectors.CertificateAutonomy(ctx)
+		snapshot.CertificateAutonomy = &SnapshotSection[cert.AutonomyObservation]{Value: value, Err: err, Duration: time.Since(startedAt)}
 	}
 	return snapshot
 }

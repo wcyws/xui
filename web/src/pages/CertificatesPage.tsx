@@ -1,0 +1,10 @@
+import { useRef } from 'react';
+import { useApiClient } from '../api';
+import { CertificatesManager } from '../features/certificates/CertificatesManager';
+
+export function CertificatesPage() {
+  const client = useApiClient();
+  const identity = useRef({client, key: 0});
+  if (identity.current.client !== client) identity.current = {client, key: identity.current.key + 1};
+  return <CertificatesManager key={identity.current.key} client={client} />;
+}
