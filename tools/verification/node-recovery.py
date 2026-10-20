@@ -36,7 +36,8 @@ class Proof(original.Proof):
         (self.out/'proof-source.py').write_text(pathlib.Path(__file__).read_text())
         (self.out/'browser-source.mjs').write_text((REPO/'tools/verification/node-recovery.browser.mjs').read_text())
         (self.out/'original-controller-source.py').write_text((REPO/'tools/verification/controller-recovery.py').read_text())
-        self.save('source-binding.json',{name:sha(self.out/name) for name in ['proof-source.py','browser-source.mjs','original-controller-source.py']})
+        (self.out/'adapter-source.go').write_text((REPO/'tools/client-observation-proof/node_runtime.go').read_text())
+        self.save('source-binding.json',{name:sha(self.out/name) for name in ['proof-source.py','browser-source.mjs','original-controller-source.py','adapter-source.go']})
         self.command(['git','rev-parse','HEAD','HEAD^{tree}'],'actual-product-source')
         self.command(['go','version','-m',str(self.binary),str(pathlib.Path(args.xnode).resolve()),str(pathlib.Path(args.agent).resolve())],'actual-product-build-info')
         self.save('sealed-inputs.json',{'input_sha256':sha(self.input_path),'oracle_sha256':sha(self.oracle_path)})
@@ -124,7 +125,7 @@ class Proof(original.Proof):
         self.upload('service/loaded.json',json.dumps(argv).encode())
         self.upload('units/xray.service',('[Unit]\nDescription=Owned Node recovery Core\n[Service]\nType=simple\nExecStart='+shlex.join(argv)+'\n').encode())
         self.upload('units/xnode-agent.service',('[Unit]\nDescription=Owned Node recovery Agent\nWants=xray.service\nAfter=xray.service\n[Service]\nType=simple\nExecStart='+self.remote+'/bin/xnode-agent\n').encode())
-        source=(REPO/'tools/client-observation-proof/node_runtime.go').read_text().split('const script = `',1)[1].split('`',1)[0]
+        source=(self.out/'adapter-source.go').read_text().split('const script = `',1)[1].split('`',1)[0]
         # Reuse the real-Core service adapter; add the actual Agent lifecycle
         # and immutable observations of each first configuration at start.
         extension='''
@@ -350,6 +351,7 @@ if Path(sys.argv[0]).name=='systemctl' and 'xnode-agent.service' in a:
         observed=details['observed'];trusted=details['trusted']
         self.http('POST','/api/v1/nodes/'+self.node_id+'/ssh-host-key/confirm','normal-confirm-target-key',value={'expected_version':trusted['version'],'endpoint':observed['endpoint'],'algorithm':observed['algorithm'],'fingerprint':observed['fingerprint']})
         self.http('POST','/api/v1/nodes/'+self.node_id+'/test-ssh','target-SSH-ready')
+        authority=self.central_authority()
         self.package_post(self.package,'replacement-preview',preview=True)
         accepted=self.package_post(self.package,'replacement-accepted',expected=202)
         result=self.task(accepted,'replacement-original-Task',seconds=90)
@@ -359,6 +361,7 @@ if Path(sys.argv[0]).name=='systemctl' and 'xnode-agent.service' in a:
         assert prep['current_readable'] is False and receipt['agent_pid_before']!=receipt['agent_pid_after']
         assert receipt['handlers_drained'] and receipt['owner_drained'] and receipt['database_closed'] and receipt['enforcement_complete']
         self.private_restored('replacement-private-restored')
+        self.assert_package_point(result,authority)
         assert any(b['booked_uplink']>b['start_uplink'] or b['booked_downlink']>b['start_downlink'] for b in basis['clients'])
         self.start_client();before=self.ledger();snapshot_before=self.node_snapshot('before-new-real-marker')['traffic']['value']
         self.marker_request(self.f['new_marker']);time.sleep(1.3)
@@ -407,12 +410,54 @@ if Path(sys.argv[0]).name=='systemctl' and 'xnode-agent.service' in a:
         assert result['payload']['installed']['current_preserved']
         self.save('current-preserved.json',{'all_scope_totals_cycle':True,'current_A_mode':True,'manual_fixed_progress':True})
 
+    def central_authority(self):
+        with sqlite3.connect(self.database) as db:
+            queries={
+                'Node':('SELECT id,credential_id,host,ssh_port FROM nodes WHERE id=?',self.node_id),
+                'Client':('SELECT * FROM clients WHERE id=?',self.client_id),
+                'Binding':('SELECT * FROM node_client_bindings WHERE client_id=? ORDER BY node_id',self.client_id),
+                'B':('SELECT * FROM client_quota_policies WHERE client_id=?',self.client_id),
+                'central_A':('SELECT * FROM node_quota_policies WHERE node_id=?',self.node_id)}
+            facts={name:hashlib.sha256(json.dumps(db.execute(query,(identity,)).fetchall()).encode()).hexdigest() for name,(query,identity) in queries.items()}
+        ledger=self.ledger()
+        facts['ledger']={'usage':ledger['usage'],'watermarks':[row[:4] for row in ledger['watermarks']],'history':ledger['history']}
+        return facts
+
+    def assert_package_point(self,result,authority):
+        current=self.current_counters('replacement-package-point-persisted')
+        path=self.out/'original-package-node.db'
+        with tarfile.open(self.package,'r:gz') as archive:path.write_bytes(archive.extractfile('node.db').read())
+        path.chmod(0o600)
+        keys=['traffic.node_cycle_epoch','traffic.node_a_cycle','traffic.node_quota']
+        with sqlite3.connect('file:'+str(path)+'?mode=ro',uri=True) as db:
+            counters=db.execute('SELECT * FROM traffic_counters ORDER BY scope_type,scope_id').fetchall()
+            progress={key:json.loads(value) for key,value in db.execute("SELECT key,value FROM node_meta WHERE key LIKE 'traffic.%'") if key in keys}
+        assert [list(row[:5]) for row in counters]==[row[:5] for row in current['counters']]
+        actual={row[0]:json.loads(row[1]) for row in current['traffic_meta'] if row[0] in keys}
+        assert actual==progress
+        prep=result['payload']['preparation'];assert prep['package']==prep['start']
+        snapshot=prep['start'];expected={('node',self.node_id):[snapshot['node']['inbound_total'],snapshot['node']['outbound_total'],snapshot['node']['cycle_usage']]}
+        for scope,field in [('client','clients'),('inbound','inbounds'),('outbound','outbounds')]:
+            for row in snapshot[field]:expected[(scope,row['scope_id'])]=[row['uplink_total'],row['downlink_total'],row['cycle_usage']]
+        assert expected=={tuple(row[:2]):list(row[2:5]) for row in counters}
+        assert self.central_authority()==authority
+        assert result['payload']['installed']['gap_after']==result['payload']['source']['manifest']['cut_at']
+        assert result['payload']['source']['missing_interval_disclosure']
+        self.save('replacement-package-point.json',{'package_database':str(path),'four_scope_totals_cycles':True,'package_A_manual_fixed_progress':progress,'preparation_package_equals_start':True,'central_authority_before_after':authority,'gap_after':result['payload']['installed']['gap_after'],'read_before_any_new_business_marker':True})
+
+    def runtime_facts(self,name):
+        code="import pathlib,json,hashlib\nr=pathlib.Path("+repr(self.remote)+")\ndef process(name):\n p=int((r/'service'/name).read_text());s=pathlib.Path('/proc/%d/stat'%p).read_text().split(') ')[1].split();return {'pid':p,'state':s[0],'start_ticks':s[19]}\np=r/'var/active.json'\nprint(json.dumps({'effective_sha256':hashlib.sha256(p.read_bytes()).hexdigest(),'effective_size':p.stat().st_size,'Core':process('pid'),'Agent':process('agent.pid')}))\n"
+        value=json.loads(self.remote_command('python3 -c '+shlex.quote(code),name,namespace=True))
+        self.save(name+'.json',value);return value
+
     def bad_package(self):
         before=self.current_counters('before-bad-package')
+        runtime=self.runtime_facts('before-bad-package-runtime')
         with sqlite3.connect(self.database) as db:tasks=db.execute("SELECT COUNT(*) FROM tasks WHERE kind='node.restore'").fetchone()[0]
         bad=self.out/'invalid-package.tar.gz';bad.write_bytes(b'owned corrupt input')
         self.package_post(bad,'bad-package-rejection',preview=True,expected=400)
         assert self.current_counters('after-bad-package')['policy']==before['policy']
+        assert self.runtime_facts('after-bad-package-runtime')==runtime
         with sqlite3.connect(self.database) as db:assert db.execute("SELECT COUNT(*) FROM tasks WHERE kind='node.restore'").fetchone()[0]==tasks
         self.save('bad-package-boundary.json',{'http':400,'restore_Task_created':False,'effective_replacement':False})
 
@@ -514,7 +559,7 @@ if Path(sys.argv[0]).name=='systemctl' and 'xnode-agent.service' in a:
                 self.remote_command('kill '+str(self.keeper),'cleanup-'+host['label']+'-namespace',check=False)
                 self.admin.close()
             except Exception as e:errors.append(type(e).__name__+': '+str(e))
-        self.save('cleanup.json',{'at':stamp(),'errors':errors,'execution_rights':'remain Worker until explicit complete release','normal_host_resources':'preserved'})
+        self.save('cleanup.json',{'at':stamp(),'errors':errors,'execution_rights':self.f['owner']+' until its explicit release through the original task','normal_host_resources':'preserved'})
         if errors:raise RuntimeError('owned resource cleanup failed; see retained records')
 
 def socket_probe(host,port):

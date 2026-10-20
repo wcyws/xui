@@ -2,6 +2,7 @@
   "instructions": [
     "Use only the active task's assigned directory, remote execution right, exact temporary roots and reserved ports. Preserve normal host services and original resources. Never share a running instance with another executor.",
     "Write input and oracle to separate external files before running. The proof reads them, seals their hashes and keeps each failed run in its own new output directory. Choose your own literals and body lengths; do not reuse another Role's private inputs or key/DB.",
+    "The proof freezes its actual Python/browser/original Controller helper and reused node_runtime.go adapter source before preparation. It reads the adapter from that frozen copy. Each run records its own caller/owner's execution right until explicit release.",
     "Build the normal executable with its embedded SPA using bash web/build-production.sh; build cmd/xnode and cmd/xnode-agent from the same product commit. In a nested detached worktree, scope GIT_DIR from git rev-parse --absolute-git-dir and GIT_WORK_TREE from git rev-parse --show-toplevel to each build, so Go VCS metadata names the actual worktree rather than its ancestor checkout. Supply the pinned official Xray 26.7.28 / 5ca6f4b binary. The tool records actual source, build metadata and binary hashes.",
     "Install Python paramiko and Node playwright-core only in the caller's assigned .local directory. The installed Chrome executable is /opt/google/chrome/chrome. Supply actual module and executable paths to the final browser entry.",
     "Use a caller-owned mode-0600 base64 SecretCodec key file. Administrative profiles are read directly at the original authorized credential pointers; no password/private key/token belongs in this example or Git.",
@@ -44,11 +45,12 @@
       "The package P predates later measured W; a low package lifetime alone is accepted.",
       "Readable current state preserves the final actual four-scope totals, cycles, current local A and manual/fixed progress; it does not compare BLOB and TEXT serialization as different business values.",
       "A clean prepared replacement starts at the package's genuine A/counters/progress and discloses the missing interval. Current central identities, Binding, B and the original ledger remain.",
+      "Compare the same package node.db directly with preparation/start and the restored persistent four-scope/A/manual-fixed read side before new business. Record exact central authority and positive-accounting coordinates across that restore.",
       "H is the original directional watermark after every proven catchup; S0 is the candidate's measured baseline. E = S + (H-S0). No Node counter is changed to make this equation true.",
       "The new official-client marker produces positive real directional delta S. Original B lifetime, current cycle, watermark and positive history advance by that exact delta; duplicate and old-segment arrival add zero.",
       "A real earlier Controller DB view lacking later restore Tasks consumes the same actual Node carrier with original pure F11. Its exact delta is max(E-W_old,0) and another opened process books zero.",
       "The old Agent/handlers/certificate jobs/owner/DB actually exit, a new Agent/Core generation is observed and B0 blocks new connections at the first business rebuild.",
-      "Bad package preflight creates no restore Task or effective replacement. A separate actual post-switch start failure retains originals and partial results; original-ID state reads do not replay import."
+      "Bad package preflight creates no restore Task; before/after actual effective-file bytes and live Core/Agent process generations remain equal. A separate actual post-switch start failure retains originals and partial results; original-ID state reads do not replay import."
     ]
   },
   "command": [
