@@ -97,7 +97,7 @@ export function NodeRecoveryPanel({ node }: { node: NodeSummary }) {
       <p>同一逻辑 Node：{state.preview.target_node_id} · 包时间：{state.preview.manifest.created_at}</p>
       <p>Core {state.preview.manifest.core_version} · {state.preview.manifest.architecture} · revision {state.preview.manifest.revision_id}</p>
       <p>完整包 SHA256：<code>{state.preview.package_sha256}</code> · 已核对全部 {state.preview.members_verified} 个成员。</p>
-      <details><summary>包成员、文件、来源和目标准备信息</summary><pre>{JSON.stringify(state.preview, null, 2)}</pre></details>
+      <details><summary>包成员、文件、来源和目标准备信息</summary><pre className="task-payload">{JSON.stringify(state.preview, null, 2)}</pre></details>
       <p>预检不创建恢复任务或替换运行状态。确认时会重新核对同一原文件与当前事实。</p>
       <button type="button" disabled={busy} onClick={() => setState(s => ({ ...s, confirming: true, stopped: false }))}>核对 Node 恢复影响</button>
       <button type="button" disabled={busy} onClick={cancel}>取消 Node 恢复</button>
@@ -118,8 +118,8 @@ export function NodeRecoveryPanel({ node }: { node: NodeSummary }) {
       <a href={`/tasks?task_id=${encodeURIComponent(state.task.id)}`}>查看原恢复任务 {state.task.id}</a>
       <button type="button" disabled={busy} onClick={() => read(false)}>回读原 Node 恢复任务</button>
       <button type="button" disabled={busy} onClick={() => read(true)}>只读核对此次 Node 恢复</button>
-      <pre>{JSON.stringify(state.task, null, 2)}</pre>
-      {state.receipt ? <div><p>此次实际状态：{state.receipt.outcome} · {state.receipt.phase} · 缺口起点 {state.receipt.gap_after}</p><pre>{JSON.stringify(state.receipt, null, 2)}</pre></div> : null}
+      <details><summary>原恢复任务记录</summary><pre className="task-payload">{JSON.stringify(state.task, null, 2)}</pre></details>
+      {state.receipt ? <div><p>此次实际状态：{state.receipt.outcome} · {state.receipt.phase} · 缺口起点 {state.receipt.gap_after}</p><pre className="task-payload">{JSON.stringify(state.receipt, null, 2)}</pre></div> : null}
     </div> : null}
   </section>;
 }
