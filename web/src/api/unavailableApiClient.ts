@@ -1,3 +1,4 @@
+import type { WARPImportInput, WARPParameters } from './types';
 import type { RelayView, RelayCreate, RelayConnection, RelayMutation } from './types';
 import type { CloudflareProvider, CreateCloudflareProvider, CertificateHostname, CreateCertificateHostname, CertificateProfile, CreateCertificateProfile, CertificateStatus } from './types';
 import type { ClientTrafficHistory, ClientTrafficHistoryQuery } from './types';
@@ -79,6 +80,8 @@ class UnavailableApiClient implements ApiClient {
   exportStaticSubscription(_input: StaticExportRequest): Promise<Result<StaticExportResult>> { return unavailable(); }
   readonly kind = 'unavailable' as const;
   generateRealityShortID(_signal?: AbortSignal): Promise<Result<RealityShortID>> { return unavailable(); }
+  generateWARPParameters(_signal?: AbortSignal): Promise<Result<WARPParameters>> { return unavailable(); }
+  importWARPParameters(_input: WARPImportInput, _signal?: AbortSignal): Promise<Result<WARPParameters>> { return unavailable(); }
   generateRealityKeyPair(_signal?: AbortSignal): Promise<Result<RealityKeyPair>> { return unavailable(); }
 
   listCredentials(): Promise<Result<CredentialView[]>> { return unavailable(); }

@@ -535,6 +535,24 @@ export interface DraftWireGuardConfig {
   interface?: string;
   mtu?: DraftNumber;
   workers?: DraftNumber;
+  no_kernel_tun?: boolean;
+  domain_strategy?: string;
+}
+
+export interface WARPImportInput {
+  device_id: string;
+  access_token: string;
+  private_key: string;
+}
+
+export interface WARPAccount extends WARPImportInput {
+  license_key: string;
+  client_id: string;
+}
+
+export interface WARPParameters {
+  account: WARPAccount;
+  wireguard: DraftWireGuardConfig;
 }
 
 export interface DraftWireGuardPeerConfig {

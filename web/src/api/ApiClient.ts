@@ -1,3 +1,4 @@
+import type { WARPImportInput, WARPParameters } from './types';
 import type { RelayView, RelayCreate, RelayConnection, RelayMutation } from './types';
 import type { CloudflareProvider, CreateCloudflareProvider, CertificateHostname, CreateCertificateHostname, CertificateProfile, CreateCertificateProfile, CertificateStatus } from './types';
 import type { ClientTrafficHistory, ClientTrafficHistoryQuery } from './types';
@@ -109,6 +110,8 @@ export interface ApiClient {
   exportAllClients(input: AllClientsExportRequest): Promise<Result<AllClientsExportResult>>;
   exportStaticSubscription(input: StaticExportRequest): Promise<Result<StaticExportResult>>;
   generateRealityShortID(signal?: AbortSignal): Promise<Result<RealityShortID>>;
+  generateWARPParameters(signal?: AbortSignal): Promise<Result<WARPParameters>>;
+  importWARPParameters(input: WARPImportInput, signal?: AbortSignal): Promise<Result<WARPParameters>>;
   generateRealityKeyPair(signal?: AbortSignal): Promise<Result<RealityKeyPair>>;
   readonly kind: 'mock' | 'rest' | 'unavailable';
   getNodeQuota(id: string): Promise<Result<NodeQuotaPolicy>>;

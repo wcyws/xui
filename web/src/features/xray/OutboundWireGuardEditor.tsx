@@ -121,6 +121,9 @@ function WireGuardForm({ outbound, onCancel, onSubmit }: { outbound: WireGuardOu
       <WireGuardFields definitions={[wireGuardFields[1]]} original={value} edits={edit.fields}
         onChange={(name, field) => setEdit((current) => ({ ...current, fields: { ...current.fields, [name]: field } }))} />
     </details>
+    <h4>Runtime fields</h4>
+    <WireGuardFields definitions={wireGuardFields.slice(2)} original={value} edits={edit.fields}
+      onChange={(name, field) => setEdit((current) => ({ ...current, fields: { ...current.fields, [name]: field } }))} />
     <p className="muted">interface and workers stay in the original JSON; the current renderer does not output them. Compile does not prove tunnel behavior.</p>
     <div className="draft-actions">
       <button type="button" disabled={wireGuardInvalid(edit)} onClick={() => onSubmit(edit)}>Submit WireGuard to local Draft</button>
