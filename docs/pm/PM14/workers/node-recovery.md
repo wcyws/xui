@@ -80,4 +80,10 @@ catalog仅同步C27-F03/F04、N03-F21/F22、N12-F04/F05、N02-F20/F21的responsi
 
 ## Worker 执行材料
 
-待原Worker按实际实现补：所用函数/固定来源/许可/必要差异、最终DTO/CLI与生命周期/账本关联、正常命令与输入/原始结果、真实失败及限制、提交和执行权交回。PM独立结果及产品/生命周期终态只据实际证据追加，不预记完成。
+### 已实现的原账本接点（尚非真实集成 checkpoint）
+
+Node `traffic.recovery` 元数据保存明确恢复的 `kind/node_id/restore_id/package_sha256/established_at/clients/previous`；每成员保实测起点 S0 和原已入账 H，原始四 scope counter/cycle/raw 不变。原 `TrafficSnapshotter` 通过同库可选 reader 透传，原纯 F11 在原事务内先投影 E=S+(H-S0)，继续原正方向差、watermark/usage/history 同事务。Previous 原依据随 Node 保留，不以 source 或时钟发现新恢复段。未知/错误关联拒绝，不猜零。
+
+直接复用 `ContributionRepository.IngestClientContributions` 和 `TrafficSnapshotter`，只增加本题 carrier/换算；未另建账本或采集。`TestNodeRestoreCoordinatesUseOriginalLedgerAndOlderController` 用真实生产迁移 SQLite、Worker 自选 W=(181,293)、P=(109,307)、新增(17,29)，核先补(0,14)、新量精确入账、重复/旧段0、缺后来中心记录的较旧视图原纯 F11 及原history；focused检查通过。它是接点行为证据，尚不证明真实 Core/SSH/退出重建。
+
+Node SQLite `backup.go/restore.go` 正在按同版本 XUI Controller 原函数直接移植，Node 不导入 Controller；原 `ValidateSQLiteDB/ImportDB` 的 3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e` GPLv3 来源注释保留。最终 CLI/DTO、真实证明、限制与执行权交回在完成时原位补齐。PM独立结果及产品/生命周期终态不在本节代报。

@@ -60,7 +60,7 @@ func RunAgent(ctx context.Context, cfg AgentConfig) error {
 		nodeslots.NewRunningConfigService(runningRepo),
 	)
 	traffic := metrics.NewTrafficSnapshotCollector(
-		nodetraffic.NewTrafficSnapshotter(nodeID, counterRepo),
+		nodetraffic.NewTrafficSnapshotter(nodeID, counterRepo).WithRecovery(trafficpolicy.NewRecoveryStore(meta)),
 	)
 	certificates := metrics.NewCertificateSnapshotCollector(cert.NewCertificateSnapshotReader(meta))
 	registry := common.NewCommandRegistry()
