@@ -709,7 +709,7 @@ print(json.dumps({'current_files_bytes':size,'required_package_workspace':requir
         for role,id in [('source',source),('landing',landing)]:
             self.http('PATCH','/api/v1/nodes/'+id+'/traffic-policy',role+'-normal-A',value={'quota_bytes':self.f['a_quota_bytes'],'node_usage_mode':self.f[role]['mode']})
             self.http('GET','/api/v1/nodes/'+id+'/draft',role+'-initialize-empty-Draft')
-            document={'core':{'core_type':'xray','target_version':'26.7.28','api_address':'127.0.0.1:'+str(self.f[role]['api_port'])},'inbounds':[],'outbounds':[{'id':'direct','tag':self.f[role]['direct_tag'],'protocol':'freedom'}],'raw_patch':{'present':False,'value':None}}
+            document={'core':{'core_type':'xray','target_version':'26.7.28','api_address':'127.0.0.1:'+str(self.f[role]['api_port'])},'inbounds':[],'outbounds':[{'id':'direct','tag':self.f[role]['direct_tag'],'protocol':'freedom'}],'raw_patch':{'present':True,'value':{'log':{'loglevel':'info'}}}}
             if role=='source':document['inbounds']=[{'id':self.f['source_inbound_id'],'tag':self.f['source_inbound_tag'],'protocol':'vless','listen':'0.0.0.0','port':self.f['source']['inbound_port'],'default_outbound_id':'direct','protocol_config':{'decryption':'none'},'transport':{'Kind':'raw','Raw':{}},'security':{'Kind':'none'}}]
             self.http('PATCH','/api/v1/nodes/'+id+'/draft',role+'-normal-saved-Draft',value=document)
         self.http('PATCH','/api/v1/clients/'+self.f['client_id']+'/traffic-policy','normal-B',value={'quota_bytes':self.f['b_quota_bytes'],'enabled':True})
@@ -798,7 +798,7 @@ ThreadingHTTPServer(('127.0.0.1',%d),Marker).serve_forever()
             v=next(o for o in draft['document']['outbounds'] if o['id']==self.link['source_outbound_id'])['vless'];r=v['security']['Reality']
             outbound['settings'].update(address=v['address'],port=v['port']);outbound['streamSettings']={'network':'tcp','security':'reality','realitySettings':{'serverName':r['ServerName'],'fingerprint':r['Fingerprint'],'publicKey':r['PublicKey'],'shortId':r['ShortID']}}
         name='ordinary-at-service' if wrong_service else 'ordinary-entry-client'
-        config={'log':{'loglevel':'warning'},'inbounds':[{'listen':'127.0.0.1','port':self.f['socks_port'],'protocol':'socks','settings':{'auth':'noauth','udp':False}}],'outbounds':[outbound]}
+        config={'log':{'loglevel':'info'},'inbounds':[{'listen':'127.0.0.1','port':self.f['socks_port'],'protocol':'socks','settings':{'auth':'noauth','udp':False}}],'outbounds':[outbound]}
         self.save(name+'.json',config)
         self.client=self.command([str(pathlib.Path(self.args.core).resolve()),'run','-config',str(self.out/(name+'.json'))],name,background=True)
         wait_for(lambda:self.socket_ready(self.f['socks_port']),10,'ordinary client SOCKS')
@@ -912,7 +912,12 @@ PY"""%self.remote
         handlers=json.loads(self.command_node('landing',self.remote+'/bin/xray api lsi --server=127.0.0.1:'+str(self.f['landing']['api_port'])+' --isOnlyTags=true','first-install-A0-handlers'))
         assert [i['tag'] for i in handlers['inbounds']]==['xui-api']
         self.start_client();self.traffic('first-install-A0-denied',allowed=False);self.stop_client()
-        self.http('PATCH','/api/v1/nodes/'+self.landing_id+'/traffic-policy','landing-A-allow',value={'quota_bytes':self.f['a_quota_bytes'],'node_usage_mode':self.f['landing']['mode']})
+        self.node_limit('landing',self.f['a_quota_bytes'],'landing-A-allow')
+        # Bounded diagnostics of only this run's private data path. These
+        # TCP connections are not an authenticated Relay success claim.
+        for role,host,port in [('source',self.f['landing']['host'],self.f['landing']['inbound_port']),('landing','127.0.0.1',self.f['landing']['marker_port'])]:
+            code='import socket\nwith socket.create_connection(('+repr(host)+','+str(port)+'),5):pass\nprint("private TCP endpoint reachable")'
+            self.command_node(role,python_command(code),'private-data-path-connect')
         self.start_client();self.traffic('two-end-landing-marker')
         time.sleep(2)
         snapshots={role:self.snapshot(role,'initial-owner-snapshot') for role in ['source','landing']}

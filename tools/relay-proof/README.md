@@ -102,6 +102,7 @@ JSON 输入包含：
 | `tmpfs_bytes`, `runtime_budget_bytes`, `package_budget_bytes`, `process_memory_bytes` | 正整数；按实际 binary、运行数据和本次包暂存确定，物理内存前置不得跳过 |
 
 source 和 landing 使用两个不同主机、独立 NodeID/DB/API/Core。
+本题保存的正常 raw patch 只设 info 日志，原始运行日志留在私有证据中。A 恢复后单次检查 source→本题 landing 入口及 landing→本题 marker TCP 可达性；该检查不算认证/代理成功，仍须真实 marker。
 marker 只在 landing loopback 提供；source 同端口必须空闲，从而区分
 入口直连与经落地的真实代理。两机均需已经有可用的 Python 3、OpenSSH、
 unshare/nsenter、mount、gzip、tar、sha256sum，及足够的私有 tmpfs/进程内存；
