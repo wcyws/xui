@@ -1,8 +1,9 @@
 /** Real embedded-SPA actions. No route mocks, seeded WARP outbound or API Save.
- * Browser integration is a later stage, after the real tunnel seam is proved.
+ * Normal local browser integration is proved separately from PM full runtime.
  * --input is a restricted JSON containing base_url/node_id/source/tag/out.
  * --module and --chrome explicitly select the installed Playwright/Chromium.
- * --mode prepare-save|reread. Import also requires --account (owner-only JSON).
+ * --mode prepare-save|reread|runtime-fixture|push|bad-peer|restore-peer.
+ * Import also requires --account (owner-only JSON).
  * Reread requires --oracle: all14 fields authored/sealed before actual Compile.
  */
 import assert from 'node:assert/strict';
@@ -17,14 +18,14 @@ import { createInterface } from 'node:readline';
 const require = createRequire(new URL('../../web/package.json', import.meta.url));
 const { parse, stringify } = require('lossless-json');
 if (process.argv.includes('--help')) {
-  console.log('node warp.browser.mjs --input INPUT --module PLAYWRIGHT --chrome CHROMIUM --mode prepare-save|reread [--account OWNER_ONLY_JSON] [--oracle PRESEALED_FULL14_JSON]');
+  console.log('node warp.browser.mjs --input INPUT --module PLAYWRIGHT --chrome CHROMIUM --mode prepare-save|reread|runtime-fixture|push|bad-peer|restore-peer [--account OWNER_ONLY_JSON] [--oracle PRESEALED_FULL14_JSON]');
   process.exit(0);
 }
 assert.equal((process.argv.length-2)%2, 0, 'flags require explicit values');
 const options = Object.fromEntries(process.argv.slice(2).reduce((rows, value, index, all) =>
   index % 2 === 0 ? [...rows, [value.replace(/^--/, ''), all[index + 1]]] : rows, []));
 for (const name of ['input', 'module', 'chrome', 'mode']) assert.ok(options[name], `--${name} required`);
-assert.ok(['prepare-save', 'reread'].includes(options.mode), 'unknown browser mode');
+assert.ok(['prepare-save', 'reread', 'runtime-fixture', 'push', 'bad-peer', 'restore-peer'].includes(options.mode), 'unknown browser mode');
 process.umask(0o077);
 const input = JSON.parse(await fs.readFile(options.input, 'utf8'));
 const compileFields = ['service_identities', 'relay_outbounds', 'node_id', 'core_type', 'target_version', 'api_address',
@@ -72,12 +73,12 @@ const draftPath = `/api/v1/nodes/${encodeURIComponent(input.node_id)}/draft`;
 const click = name => page.getByRole('button', { name, exact: true }).click();
 // Response observation/click unit transplanted from the current normal
 // controller-recovery.browser.mjs action; adapted to lossless full responses.
-async function action(method, pathname, operation) {
+async function action(method, pathname, operation, status = 200) {
   const observation = page.waitForResponse(response => response.request().method() === method &&
     new URL(response.url()).pathname === pathname);
   await operation();
   const response = await observation, body = parse(await response.text());
-  assert.equal(response.status(), 200); assert.equal(body.ok, true);
+  assert.equal(response.status(), status); assert.equal(body.ok, true);
   return body.data;
 }
 async function openWG(outboundID) {
@@ -142,6 +143,34 @@ async function compile(expectedFile, filename) {
   await save(filename+'.json', compiled);
   same(Object.keys(compiled).sort(), compileFields, 'Compile response must retain all14 original fields');
   same(compiled, expected, 'complete Compile response differs from presealed oracle');
+}
+async function pushSaved() {
+  assert.ok(options.oracle, 'full Push needs its presealed whole14 oracle');
+  await compile(options.oracle, 'push-'+options.mode+'-compiled-response');
+  const compiled = parse(await fs.readFile(path.join(out, 'push-'+options.mode+'-compiled-response.json'), 'utf8'));
+  assert.ok(compiled.json.outbounds.filter(row => row.protocol === 'wireguard').every(row => row.settings.noKernelTun === true),
+    'all WireGuard runtime outbounds must already be userspace in original full Compile');
+  await page.getByRole('link', { name: 'Open explicit Push', exact: true }).click();
+  const panel = page.getByRole('region', { name: 'Saved configuration Push', exact: true });
+  await panel.getByLabel('Select a node', { exact: true }).selectOption(input.node_id);
+  const queued = await action('POST', `/api/v1/nodes/${encodeURIComponent(input.node_id)}/push`,
+    () => panel.getByRole('button', { name: 'Push saved configuration', exact: true }).click(), 202);
+  await save('push-'+options.mode+'-accepted.json', queued);
+  const section = panel.getByRole('region', { name: 'Saved Push Task '+queued.id, exact: true });
+  const deadline = Date.now()+90000;
+  let task;
+  do {
+    assert.ok(Date.now()<deadline, 'accepted Task deadline; do not resubmit Push');
+    task = await action('GET', `/api/v1/tasks/${encodeURIComponent(queued.id)}`,
+      () => section.getByRole('button', { name: 'Refresh', exact: true }).click());
+    if (!['succeeded','failed'].includes(task.status)) await new Promise(resolve => setTimeout(resolve, 500));
+  } while (!['succeeded','failed'].includes(task.status));
+  await save('push-'+options.mode+'-task.json', task);
+  assert.equal(task.status, 'succeeded'); assert.equal(task.phase, 'applied');
+  assert.equal(task.node_id, input.node_id); assert.equal(task.payload.outcome, 'applied');
+  assert.ok(task.payload.revision_id, 'same Task must identify its applied revision');
+  assert.ok(task.payload.receipt?.ok || task.payload.observation?.runtime_confirmation, 'actual Apply receipt/runtime confirmation required');
+  await section.getByRole('status').filter({ hasText: 'Application completed.' }).waitFor();
 }
 try {
   await page.goto(input.base_url + `/nodes/${encodeURIComponent(input.node_id)}/xray`);
@@ -212,13 +241,43 @@ try {
     await save('saved.json', saved);
     same(saved.document.outbounds.find(row => row.id === added.id).wireguard, parameters.wireguard, 'Save changed prepared WireGuard');
     await checkpoint('saved');
-  } else {
+  } else if (options.mode === 'reread') {
     assert.equal(options.mode, 'reread');
     const added = parse(await fs.readFile(path.join(out, 'added.json'), 'utf8'));
     await readControls(added.outbound_id, added.wireguard);
+    if (input.read_ordinary_userspace) {
+      const ordinary = await openWG('outbound-2');
+      await ordinary.getByLabel('no_kernel_tun action', { exact: true }).selectOption('set');
+      assert.equal(await ordinary.getByLabel('no_kernel_tun value', { exact: true }).inputValue(), 'true');
+      await ordinary.getByRole('button', { name: 'Cancel WireGuard edit', exact: true }).click();
+    }
     await checkpoint('reread-controls');
     await compile(options.oracle, 'browser-compiled-response');
     await checkpoint('compiled');
+  } else if (options.mode === 'runtime-fixture') {
+    const dialog = await openWG('outbound-2');
+    await dialog.getByLabel('no_kernel_tun action', { exact: true }).selectOption('set');
+    await dialog.getByLabel('no_kernel_tun value', { exact: true }).selectOption('true');
+    await dialog.getByRole('button', { name: 'Submit WireGuard to local Draft', exact: true }).click();
+    await checkpoint('local-ready');
+    const saved = await action('PATCH', draftPath, () => click('Save Draft'));
+    await save('saved-runtime-fixture.json', saved);
+    assert.equal(saved.document.outbounds.find(row => row.id === 'outbound-2').wireguard.no_kernel_tun, true);
+    await checkpoint('saved');
+  } else {
+    if (options.mode !== 'push') {
+      const added = parse(await fs.readFile(path.join(out, 'added.json'), 'utf8'));
+      const dialog = await openWG(added.outbound_id);
+      await dialog.locator('summary').filter({ hasText: 'Peers' }).click();
+      await dialog.getByLabel('peers action', { exact: true }).selectOption('use');
+      const peer = dialog.getByRole('group', { name: 'Peer 1', exact: true });
+      await peer.getByLabel('endpoint action', { exact: true }).selectOption('set');
+      await peer.getByLabel('endpoint value', { exact: true }).fill(options.mode === 'bad-peer' ? '127.0.0.1:9' : added.wireguard.peers[0].endpoint);
+      await dialog.getByRole('button', { name: 'Submit WireGuard to local Draft', exact: true }).click();
+      const saved = await action('PATCH', draftPath, () => click('Save Draft'));
+      await save('saved-'+options.mode+'.json', saved);
+    }
+    await pushSaved();
   }
   assert.equal(errors.length, 0, 'browser page errors; see restricted evidence');
   await save('browser-'+options.mode+'-safe.json', { passed: true, fresh_profile: true,

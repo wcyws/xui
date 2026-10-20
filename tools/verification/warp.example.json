@@ -14,7 +14,109 @@
   "trace_url": "https://www.cloudflare.com/cdn-cgi/trace",
   "direct_freedom": {
     "final_rules": [
-      { "action": "allow", "network": ["tcp"], "ip": ["198.18.0.0/15"], "port": [{"from": 443, "to": 443}] }
+      {
+        "action": "allow",
+        "network": [
+          "tcp"
+        ],
+        "ip": [
+          "198.18.0.0/15"
+        ],
+        "port": [
+          {
+            "from": 443,
+            "to": 443
+          }
+        ]
+      }
     ]
-  }
+  },
+  "ordinary_wireguard_userspace": true,
+  "prepared_local_run": null,
+  "metering_fixture": {
+    "node_quota_bytes": 987654321,
+    "client_quota_bytes": 876543219,
+    "client_usage": [
+      93,
+      17,
+      9,
+      2
+    ],
+    "node_usage": [
+      193,
+      117,
+      31
+    ]
+  },
+  "workflow_manifest_example": {
+    "executor": "PM16-2147",
+    "runtime_target": "landing",
+    "scenario_owner": "WORKER-PM16-2147",
+    "allowlist_revision": 4,
+    "grant_sha256": "6d977cc748c27d4122320aff3ebd9a65db05934e125fec40bcc7af08d423a446",
+    "proposal_sha256": "8a746c194f8c1f9f990912098e8a80457fa6d98fa3e7567722383a6ae16774ae",
+    "host": "154.36.144.141",
+    "root": "/run/xui-warp-2147/worker-pine-full-2147-01",
+    "cgroup": "/sys/fs/cgroup/xui-warp-2147-worker-pine-full-2147-01",
+    "ports": {
+      "ssh": 22647,
+      "direct": 32641,
+      "warp": 32642,
+      "api": 32643,
+      "client": 34647
+    },
+    "local_controller_port": 34147,
+    "max_active_remote_task_runs": 1,
+    "authorized_executions": 1,
+    "other_task_instances": [],
+    "preceding_scenarios_returned": [],
+    "limits": {
+      "tmpfs_limit_bytes": 268435456,
+      "cgroup_memory_max_bytes": 469762048,
+      "cgroup_memory_swap_max_bytes": 0,
+      "cgroup_pids_max": 96,
+      "process_rss_budget_bytes": 201326592,
+      "normal_service_reserve_bytes": 134217728,
+      "fresh_MemAvailable_minimum_bytes": 603979776,
+      "runtime_bytes_max": 8388608,
+      "evidence_bytes_max": 100663296
+    },
+    "archive": {
+      "path": "/REPLACE/PM_OWN_FROZEN_BASE_BUNDLE.tar.gz",
+      "compressed_bytes": 40141389,
+      "expanded_file_bytes": 86587792,
+      "sha256": "ad42da5273ca8acd1fcdbbc53f815a68dba184436230d3e20416ef1a2f14808a",
+      "files": {
+        "xray": {
+          "bytes": 37720190,
+          "sha256": "64d46afb80adea1bf97a0d467e83f4a9ac1ebd0995891e84bca3f1a1d1affb1d"
+        },
+        "xnode": {
+          "bytes": 23244751,
+          "sha256": "49e4eeb3ef76427edcee1962926db2010b989efc0b8b6291c3df42c3e206abf2"
+        },
+        "xnode-agent": {
+          "bytes": 25622851,
+          "sha256": "91051b0fa762424ed650e4dbb7690a8a97b0f367d82493f34d92f088ca7c0c6e"
+        }
+      }
+    },
+    "normal_baseline": {},
+    "normal_fingerprints": {
+      "processes": [],
+      "files": [],
+      "https_pid": 0,
+      "parent_controls": {}
+    },
+    "review": {
+      "source_reviewed": false,
+      "adapter_identity_reviewed": false,
+      "auxiliary_manifest_sha256": "REPLACE_AFTER_PREPARE"
+    }
+  },
+  "_workflow_usage": "Copy workflow_manifest_example into a separate0600 runtime manifest and fill actual PM fresh normal fingerprints/archive path. prepare creates fresh out and seals oracle before Compile, auxiliary sizes/hashes; PM reviews them, records review, then run/collect/release use SAME out/manifest/oracle. All remote executor PM16-2147 only. prepared_local_run may reuse the owner sealed browser chain without any account request, via an explicit ordinary-WG control Save and new PID/profile. Never run this placeholder manifest.",
+  "other_source_tag": "worker-pine-imported",
+  "source_runs": {},
+  "node_alias": "worker-warp-pine-2147",
+  "direct_tag": "worker-pine-direct"
 }
