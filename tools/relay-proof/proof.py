@@ -552,7 +552,7 @@ assert anchor.is_dir()
         self.new_connection('source-expiry-cleared-marker',True)
         self.save('limits.json',{'node_A0':['source','landing'],'entry_B0':True,'entry_expiry':True,'center_offline_B0':True,'controlled_rebuild':'still pending; these checks do not prove reconstruction'})
     def deploy_pair(self,name):
-        accepted=self.http('POST','/api/v1/relays/'+self.link['id']+'/deploy',name+'-accepted')
+        accepted=self.http('POST','/api/v1/relays/'+self.link['id']+'/deploy',name+'-accepted',value={})
         assert len(accepted)==2 and [t['node_id'] for t in accepted]==[self.landing_id,self.source_id]
         return [self.task(t,name+'-'+role,120) for role,t in zip(['landing','source'],accepted)]
     def apply_count(self,role,name):
