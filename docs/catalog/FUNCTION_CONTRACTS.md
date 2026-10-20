@@ -6680,7 +6680,7 @@
 | Calls | C02-F46;C02-F47;C02-F48;C02-F65;C02-F66;C02-F67;C02-F68;C02-F69;C02-F70;C02-F08;C02-F56 |
 | State / side effect | Save只中心，成功清token；无默认真实域名/CA/账号，无独立policy动作；Node/API/卸载generation失效迟到结果。Task手动GET九字段不变，本域只解释冻结safe结果；不把NotAfter/PID/旧success推ready。原TLS控件Save/Compile/显式Push独立。 |
 | Result / debug | 真实loading/error/notice和历史时间；无secret返回。 |
-| Minimal verification | 正常production浏览器Save/同DB-key重开材料；PM真实Task GET/owner/TLS；外部完整链尚未验收。 |
+| Minimal verification | 正常production浏览器Save/同DB-key新Controller与浏览器纯GET；PM独立真实Task/SSH/CLI/Issue-DNS01-CA→原TLS显式Push→中心离线共享renew→Agent state重启/中心回读；staging与自然due边界取唯一任务。 |
 | Paths | web/src/pages/CertificatesPage.tsx; web/src/features/certificates; web/src/api |
 | Worker task | docs/pm/PM12/workers/node-certificate-autonomy.md |
 
@@ -8463,7 +8463,7 @@ applied 必须 succeeded 且 requested=running 非空；失败 unchanged/restore
 | Calls | — |
 | State / side effect | pin181425b3；两脚本与LICENSE.md三项SHA256均核实，既有字节核hash，缺才下载核hash后0600安装，许可证随原源码保留。生成私钥/account/candidate在profile私有workspace，不接有效TLS路径/reloadcmd。 |
 | Result / debug | 原始ACME输出不转公共日志；进程组取消并收集。 |
-| Minimal verification | TestACMEClientPrepareVM真实source/hash/--version；TestACMEProcessCancellationCollectsShellAndChild。 |
+| Minimal verification | TestACMEClientPrepareVM真实source/hash/--version；TestACMEProcessCancellationCollectsShellAndChild；PM正常外部Issue实核同pin两脚本与许可证hash并执行原字节。 |
 | Paths | internal/node/cert/acme.go |
 | Worker task | docs/pm/PM12/workers/node-certificate-autonomy.md |
 
@@ -8497,7 +8497,7 @@ applied 必须 succeeded 且 requested=running 非空；失败 unchanged/restore
 | Calls | N09-F01;N01-F03 |
 | State / side effect | ACME网络在owner外，20分钟有限作业、per-profile admission；候选隔离，取消收集shell/children并拒绝晚到提交。实际owner.InstallCertificateFiles是N01-F03；不直接调F05或旧F06。last_attempt/current/last_check独立持久，原始secret/ACME输出不回中心。 |
 | Result / debug | OperationResult有限failure_code/phase，不输出token/key/ACME raw。 |
-| Minimal verification | 取消/持久结果局部测试及原VM owner/TLS；真实DNS-01/CA待授权输入，不能以本地PEM替代。 |
+| Minimal verification | 取消/持久结果聚焦证明及原VM owner/TLS按未变版本复用；PM正常页面→原Task/SSH/CLI/UDS→固定acme.sh真实DNS-01/CA首次installed/unloaded，实际TXT等待中tick/expiry与原TLS消费见唯一任务；staging不冒生产信任。 |
 | Paths | internal/node/cert/acme.go; internal/node/cert/renewal.go |
 | Worker task | docs/pm/PM12/workers/node-certificate-autonomy.md |
 
@@ -8514,7 +8514,7 @@ applied 必须 succeeded 且 requested=running 非空；失败 unchanged/restore
 | Calls | N09-F01;N01-F03 |
 | State / side effect | RenewalDue读Le_CertCreateTime/Le_NextRenewTime，区分not_installed/not_issued/state_unavailable/not_due；skip不覆盖最近实际失败/commit。RunAgent立即及24h检查，旧current中断标unknown不重放；Drain关闭admission并等待作业。collector只读安全policy/last_operation/current_operation/last_check，F07 install结果独立。公开now/force与timer接线不冒生产墙钟自然到期。 |
 | Result / debug | 有限安全OperationResult；恢复损坏使本域unavailable，原Agent命令保留。 |
-| Minimal verification | TestDailySkipAndRestartPreserveRealFailedAttempt、TestRenewalDueUsesExplicitNowAndDistinctMissingFacts、TestCancellationDrainsWithoutSubmittingLateCandidate；外部shared real renew仍待证。 |
+| Minimal verification | TestDailySkipAndRestartPreserveRealFailedAttempt、TestRenewalDueUsesExplicitNowAndDistinctMissingFacts、TestCancellationDrainsWithoutSubmittingLateCandidate；PM独立中心停止后正常CLI force共享真实renew安装/受限加载、等待中tick/expiry和counter/source保全、Agent state重启/中心纯读回看；force/公开now/timer与未观察生产自然due分列。 |
 | Paths | internal/node/cert/renewal.go; internal/node/cert/renewal_state.go |
 | Worker task | docs/pm/PM12/workers/node-certificate-autonomy.md |
 
