@@ -110,7 +110,7 @@ docker rm xui-controller
 
 先选择原包并预检，服务端实际检查 integrity、当前支持 schema/migration identities 和全部 SSH/CF 密文解密，预检不改当前 DB 或创建 Task。核对包时间、来源与目标配置及恢复影响后明确确认；服务端重新验同一原文件，202 仅为接受，沿原 Task ID 手动回读或打开 Tasks。短时切换断连不自动重发，关闭页面不取消已接受恢复。
 
-恢复排空旧 HTTP/SSE、Task、poll/B/proxy 与 SSH，保切换前一致原副本及旧 main/WAL/SHM，关旧 DB 后安装、按目标配置重开并重建全部依赖。新库安装/重开失败保原件并报告；原服务同样无法重开时退出非0，在目标 DB 相邻 `controller-recovery-*` 内留 `restore-result.json` 及 cause。新服务 listener 失败会将同一 Task 改为 failed/unknown；正常重新启动可回读原记录。`retained_copy` 给出相对目标 DB 目录的原副本位置。
+恢复排空旧 HTTP/SSE、Task、poll/B/proxy 与 SSH，保切换前一致原副本，关旧 DB 后保旧 main/WAL/SHM并安装、按目标配置重开及重建全部依赖。新库安装/重开失败保原件并报告；原服务同样无法重开时退出非0，在目标 DB 相邻 `controller-recovery-*` 内留 `restore-result.json` 及 cause。新服务 listener 失败会将同一 Task 改为 failed/unknown；正常重新启动可回读原记录。`retained_copy` 给出相对目标 DB 目录的原副本位置。
 
 备份中的中心身份/Binding/enabled/额度/周期重新成为权威，后续中心编辑与手动 B 清零丢失，备份后禁用者可能重新允许。先对全部 Node 纯补账，再运行原周期检查及 F12；重复贡献为零，离线/同步失败如实 partial/unknown。Node 当前运行配置、累计/source/A/到期及 ACME 保持，无隐式 Push/重置/重装。只支持当前兼容状态包；DD/Node restore 和全部历史 migration 恢复不在本能力内。独立亲验和实际命令/限制以原任务为准。
 

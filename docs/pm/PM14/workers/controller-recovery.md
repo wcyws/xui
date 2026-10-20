@@ -1,16 +1,14 @@
 # 正常 Controller 完整备份恢复 — #2133
 
-合同 v1.2，2026-10-20。能力 Issue [#2133](https://github.com/wcyws/xui/issues/2133)，领域 [#1081](https://github.com/wcyws/xui/issues/1081)。唯一原指派 `/work/xui/.local/supervisor-controller-recovery-20261020/pm-assignment.md`；R1 原裁决与 accepted Reviewer 报告同目录。本文是本结果的 Worker route；原指派给出上限，本文明确实现阶段与 PM 亲验责任。v1.1 加入 SUPERVISOR 原指令 `pm14-2133-mock-api-path-1935` 批准的 mockApiClient 三方法直接依赖路径；v1.2 将已决 R1 落 PRODUCT 并补全既有 Docker test runtime 的只读现状与保全，产品行为和28路径不变。
+合同 v1.2，2026-10-20。能力 Issue [#2133](https://github.com/wcyws/xui/issues/2133)，领域 [#1081](https://github.com/wcyws/xui/issues/1081)。唯一原指派 `/work/xui/.local/supervisor-controller-recovery-20261020/pm-assignment.md`；R1 原裁决与 accepted Reviewer 报告同目录。本文保存已实现的行为合同、源码采用及 PM 独立亲验证据；原冻结/授权版本见本文件的31cc40e3、89e31648及b32ea2fd历史，实际合并与Role收口取原Issue/消息箱。v1.1 加入 SUPERVISOR 原指令 `pm14-2133-mock-api-path-1935` 批准的 mockApiClient 三方法直接依赖路径；v1.2 将已决 R1 落 PRODUCT 并补全既有 Docker test runtime 的只读现状与保全，产品行为和28路径不变。
 
 ## 结果与责任
 
 正常 System 页面不选择 Node 也能导出完整 Controller 状态包、预检所选原文件、明确确认恢复。相同实例，或按原 Docker/Linux 合同准备的同支持版本目标，使用原 SecretCodec key、目标显式配置/TLS 恢复后，可从正常 UI 和原 Task ID 回读时间点中心状态及每 Node 补账/资格同步的真实结果。数据库安装成功、服务重新可访问、各 Node 补账和执行是分别取证的事实。
 
-- integrating PM `PM14-2133`，直属稳定 `SUPERVISOR`，当前 thread `01a15732-1688-7ab0-adc9-d5d723913a58`。PM thread `01a15757-865b-7c62-9c67-9b6ddb19a1d1`，root 自有 HOME/CODEX_HOME，`gpt-6.1-sol/max`、never/full。
-- PM assigned `/work/xui/.worktrees/pm14-controller-recovery`，唯一产品 branch `codex/pm14-controller-recovery`，原基线 `47c0e608bee0a6b69893e2e392b5ea7db429b946`。产品只一个 PR，PM 负责集成、独立亲验、review/merge、current/catalog、Worker 和必要资源收口；整个能力完成才 delivered。
-- 唯一正式 Worker `WORKER-PM14-2133`，直属 `PM14-2133`，任务 [#2134](https://github.com/wcyws/xui/issues/2134)，唯一产品 [PR #2135](https://github.com/wcyws/xui/pull/2135)；真实 thread/turn 和启动回执在 #2133 与 PM README 指向的原启动包中维护。assigned `/work/xui/.worktrees/worker-pm14-controller-recovery-2133`，从本文冻结提交创建干净 detached worktree，不另建产品 branch/PR。
-- Worker 初始 `gpt-6.1-sol/max`、never/full：同一恢复状态转换涉及真实 root drain/rebuild、Task 跨库、首轮纯补账和适用源码移植，选择 max 以保持跨接缝判断完整；不是新增审查层。只管理这个正式 Worker，不创建辅助 agent。
-- Worker 按最小内聚结果实现、接线、小步提交并交完整可运行材料；完成后 report delivered、自然 final，PM 继续亲验和收口。普通阻塞、纠偏及后续返修仍沿原任务/会话；checkpoint 纠偏不是审批。
+- integrating PM14-2133负责这一完整Controller结果的集成、独立亲验、唯一产品[PR #2135](https://github.com/wcyws/xui/pull/2135)及Worker/资源收口，领域永久owner不变。
+- 唯一正式Worker的产品与材料在[#2134](https://github.com/wcyws/xui/issues/2134)交回；产品代码固定48442200，完整材料6830620e，三证明文件返修a1ac97e6由PM集成为8885052c，未修改产品provider。具体thread/turn、原派工与收口回执只在原Issue/正式消息箱，不从本技术合同重开旧Role。
+- PM已用派工前独立新literal/DB/key和oracle亲跑完整正常入口。下方保留真实结果、失败原件、证明边界及资源owner；不以内部provider、202、Worker摘要或PR Ready代替完整能力。
 
 ## 用户要求与已决边界
 
@@ -22,7 +20,7 @@
 
 只交本项完整 Controller 恢复；不接 DD、Node backup/restore、Relay、旧 migration 修复、证书变更、治理/memory 或七旧 PR 清理。无业务/fallback 删除授权。范围外删除或关键业务冲突给具体反证沿 Worker→PM→Supervisor；普通技术自主解决。
 
-## 必须直接阅读
+## 技术合同来源
 
 从 [docs/README](../../../README.md) 唯一链，完整 USER_REQUIREMENTS、DELIVERY 的通用及本角色/创建通信/验收/交接适用章节，再读本文及 PM14 当前合同。GITHUB、CODEX_ROLE_WORKFLOW 的连接、回执报告/管理者操作/收口适用章是正式通信入口，socket `/root/.codex/app-server-control/app-server-control.sock`。
 
@@ -77,7 +75,7 @@ catalog 按原指派的 19 ID 读完整原行；CSV 与 FUNCTION_CONTRACTS 同�
 
 ## 单写者与精确允许路径
 
-PM 冻结期间持有产品/current 写权；Worker 启动后独占下列产品/随交材料路径，PM 不并发编辑或试改 Worker 工作树。Worker 不写 current/catalog/PM README，只在自己的 `.local/controller-recovery/` 给证据和必要文档建议。PM 集成后亲验并单写原指派授权文档，与产品同一个 PR。
+本题原指派的允许上限如下，实际产品/材料改动26文件，永久owner/points不变。Worker只写限定产品/材料，PM单写current/catalog；材料返修后产品、三证明文件及本题远端执行权均明确交回PM，完整亲验已完成。原版本保留精确授权和真实取版回执；原任务外路径/业务行为不因本交付获得授权。
 
 ```text
 internal/controller/backup/controller_package.go
@@ -131,14 +129,30 @@ PM 派前固定独立不同 literal、新 DB/key 和 oracle 于 assigned `.local
 
 本结果只可在 `.22` 新 `/var/tmp/xui-controller-recovery-2133/` 内创建自己的隔离 Agent/Core/SSH 输入和证据，预留 SSH 22243、Core/API/业务/marker 31433–31439，先核端口实际无冲突。canonical config 如需定位，仅在独立 mount namespace 内 bind 本题文件，不改宿主 `/etc/xui` 或旧 `/var/lib/xui`、units、二进制/配置/证书/原私钥/counter-source/备份。生产 command/SSH/CLI/UDS/Agent/官方 Core 均真实；服务管理 adapter 隔离到自己的 Core 进程，不冒宿主 systemd/Bootstrap 证明。离线 Node 用本题明确不可达目标，不改旧正常 Node。
 
-Docker 只写 `/volume2/docker/test/`，本题运行/DB/输入/材料放新 `xui-controller-recovery-2133/`；可复用上述既有 test-only daemon/工具/缓存，无需另建同类 runtime，但必须显式 socket/data/exec/cache/temp 全在 test，禁止默认 daemon 的 test 外写入。既有 daemon/config/containers/images 保留，结束只停止/移除本题自己创建的 container/clients 与本题新启动进程，不停止或重配既有 daemon。Controller 开发验证本地，Docker 仅必要 smoke。两机器现状/具体 namespace/端口/动作/唯一写者先落 #2133；默认 Worker 持本题远端阶段唯一写权，PM 在其交回前只读且不并发 mutation。新资源/不能保全时带必要最小方案报 PM，不自行扩到其它机器或覆盖旧状态。
+Docker 只写 `/volume2/docker/test/`，本题运行/DB/输入/材料放新 `xui-controller-recovery-2133/`；可复用上述既有 test-only daemon/工具/缓存，无需另建同类 runtime，但必须显式 socket/data/exec/cache/temp 全在 test，禁止默认 daemon 的 test 外写入。既有 daemon/config/containers/images 保留，结束只停止/移除本题自己创建的 container/clients 与本题新启动进程，不停止或重配既有 daemon。Controller 开发验证本地，Docker 仅必要 smoke。两机器现状/具体 namespace/端口/动作/唯一写者已先落 #2133；Worker原阶段后明确交回，PM亲验阶段独占远端写入，未并发mutation。新资源/不能保全时带必要最小方案报 PM，不自行扩到其它机器或覆盖旧状态。
 
 凭据只从原公开资源页点名的 root 受限 profile 读取，不打印/进 Git/GitHub；Worker 自己的临时文件、cache、日志、秘密均在 assigned `.local/controller-recovery/`，秘密0600。原两机正常 Agent/Core、用户 x-ui/443/DNS、原件树/ref/branch、#2124 的613原件/169864158 bytes及#2127的166原件全部保留，不重核全包。#2127 staging/force/now/timer不冒生产公信/自然due；#2121 expected7/log8失败与pre-fix exe缺项继续披露。
 
-结束关闭本题 Controller/SSH/client/隔离 Agent-Core/测试容器与独立 daemon 的本次活动；保原 DB/key、包、失败/成功原件并给精确引用。Worker 产品结果交回后 PM 接受资源单写权用于亲验，最终合并/Worker验收归档/必要资源收口完成，才向 Supervisor delivered。
+本题Controller/浏览器/SSH/client/隔离Agent-Core/namespace与测试容器均已结束；既有test daemon/config/旧containers/images仍保留，只有本题新bind卸载。PM和Worker assigned证据树、原包/DB/key/失败/成功原件与本题新image/remote输入继续保全，由PM14-2133管理并交直属Supervisor留存；不为Role归档删除这些有证明用途的树。旧保全入口及#2121失败边界保持。
 
-## 通信与下一动作
+## PM 独立验收与交付
 
-唯一正式工具 `/work/xui/tools/role-mailbox/role-mailbox`，本人 `WORKER-PM14-2133`、上级 `PM14-2133`；首次写真实 thread/非空turn、model/effort、权限、root环境、assigned detached HEAD/allowlist、cwd过滤持久列表、实际取得的规则/合同版本及缺项，再 report status。第一条真实 root/Task/首轮接缝证据 report checkpoint 后继续原授权。
+2026-10-20，PM本人完整审查实际provider-consumer、固定3x-ui适用源码及移植差异，并用正常 `CGO_ENABLED=0 bash web/build-production.sh` 新建嵌入SPA/executable，物理binary SHA256 `a73b34b2a331ecb383623e4a2dd2fb9b7b02b459a4f614ffdeec737d677ce0d9`。代码与固定产品48442200相同；最终仅文档/证明材料变化。此环境Go对`.git`文件worktree给出父checkout的47c0e608 VCS信息，manifest保原值；它不是本次产品source SHA。实际source由固定Git tree、逐文件hash、原构建命令/log和物理binary共同定位，没有修改元数据冒来源。
 
-普通 status/ack不等上级；blocked/decision/checkpoint/delivered按 WORKFLOW 持久报告和直接链处理。真正依赖且无独立工作时登记具体对象/解除条件/接续owner后自然结束，不自造轮询/短等循环或重建。PM 的冻结/能力集成 checkpoint 同样不是审批。Worker不得将内部 provider/下载页/202/PR Ready当整项完成。
+首轮真实Node root检查点的原exe也已核实际文件：Worker `.local/controller-recovery/bin/first-root-ee493ee1/xpanel-controller` SHA256 `5485a5e395072cb60b9ca54aef61cca439e1d6f529801a0afc2f3e88bdbaeba4`，源码ee493ee1，真实Node原件node-root-attempt02；其独立zero-Node smoke仅保该范围。最终Worker及PM自己的normal binary、原构建日志和失败原件均继续保全。
+
+本人派前封存 `pm-independent-input.json` SHA256 `3c4568a418a1056921038b24b815db14f770fdbac7a51a5c1aa56280a4762acb`、`pm-independent-oracle.json` SHA256 `2d86622281cd37e0d0b401f0166b5b37ceec306692c7751530eec8a810e200e6`，使用Sable/Ibis/Kestrel/Cedar2133、B额度213312345及191秒未来计划、新DB/不同key。原文件未改；单独adapter只把封存端口范围两个端点机械展开为同一7端口，未改变业务literal/oracle。
+
+正常完整独立 `pm-independent-run-02` exit0、cleanup.errors=[]，原件在PM assigned `.local/controller-recovery/pm-independent-run-02/`；实际命令/退出取executions.json，构建来源取pm-normal-build-provenance.json，完整库对比取pm-independent-db-comparison.json。本人核原HTTP/DOM/PNG/SQLite/Node命令及以下事实：
+
+- 正常页面保存Client/Binding/Draft/B未来计划、SSH私钥与CF fixture密文，原System下载14648字节包，SHA256 `b63ec453b2ab95418ae30130c83bfce13ecb48a3326f4944342a8b42f177d7ac`，三entry及内DB hash重算相符。整库24表，身份/Binding/凭据/CF/Node/Draft/revisions/host-key/policy/cycle/migrations等16表全行值相同；只8个预期ledger、telemetry、Task/log表由真实入账/采集/分类推进。
+- 恢复原Task `0af0d36350250aab9065e6e53fc2f639`，原九字段、同ID/created_at；DB安装true，在线Nodecomplete、明确离线Nodeunknown，整体failed/partial如实回读。Node方向累计124/41190减原水位62/16499，仅补62/24691，中心lifetime/cycle124/41190，重复原snapshot的usage/watermark/history全部不变。整轮纯F11结束在首F12之前，原周期算法未改。
+- 原manual reset与disabled真实提交，备份后明确关闭主自动计划；恢复回原191秒未来计划/启用状态。原new connection被拒，恢复后同官方Core2048字节marker可消费；Node当前config hash不变，累计/source/A不回滚。旧running Task仅failed/unknown，原side-effect marker字节相同、不重放。
+- 原真实C22命令已输出未改快照/exit0，仅一次外部输入保持SSH退出回执；准备边界实读零active plans/unfinished Tasks/probes，单次PUT200。随后真实官方proxy、长Task/SSE及真实due B最后sync receipt已观察。HTTP/SSE停后先释放C22，原poll/B真实join时长Task仍running且旧DB未关闭，再释放该Task；所有holder事件在DB_CLOSED之前，旧proxy进程已收完。没有替代poller/Node输出、no-op synchronizer或写重试。
+- 坏包/错有效key预检400且当前表/Task/服务保持；真实正常root先记录complete后遭listener bind冲突，进程exit1，同Task `40e16f5eb9f0cc2ef5183aa0a356f6a9` 改failed/unknown，原副本与address-already-in-use cause保留，正常重新启动可按原ID回读。原core WAL-dir重开失败回归单列，不互相冒称。
+- prepared Linux同原key/目标JSON/TLS以及Docker正常新executable/image/容器均用原下载恢复；Docker原Task `21f73796ab8881e53169fd85d67eb6be`及真实外部Node补账可回读，目标路径/TLS保持，HTTP/显式本题PEM验证HTTPS200。Docker复用固定probe-2056的official-client/CA基底，仅最小恢复smoke，不冒全release重建/public CA。
+- 新增3个public-seam Go回归、Panel/REST组件与正常TypeScript/生产build通过。较广5包Go命令4项旧失败已从冻结47c0e608定向同样复现（backup migration行数、production polling migration版本、Dashboard旧观察、template旧前向预期），原输出/比较保留，未改旧migration/test，未报全绿。
+
+原Worker full-attempt11及preparation-500-diagnosis的原件继续保全。 后者normal-ssh-04曾错误地在释放C22外部输入前等root退出，导致仅其自有root最终exit-9；补release后无活动遗留，normal-ssh-05按真实defer顺序纠正并exit0，原失败与补释放记录保留。PM run01在restore前probe-selections generic500阻断，原cause未公开，仍不归因；首browser动作/两张DOM-PNG完成后close拖住，PM仅给该own Chrome SIGTERM后driverexit0，原干预事实保留。返修用原repository的受控交错实测517只证明一种可发生的准备竞争，按明确quiet边界修材料；run02没有fresh碰运气、写重试或浏览器人工信号。TLS只本题显式测试CA；CF为非live fixture，未变DNS/ACME；服务管理adapter隔离真实官方Core，不冒宿主systemd/Bootstrap。DD/Node restore/Relay及旧provider矩阵保持原边界。
+
+PM和Worker本题活动均已排空：Node原Agent624668/Core626384、canonical config hash不变且预留端口空；本题namespace无存活子进程、无需SIGKILL。Docker旧daemon3830125/3830175、原配置/2旧stopped容器/旧images保留，本题新容器exit0并移除，新bind卸载。PM新image `xui-controller:recovery-2133-0586ed550a`及原输入/DB保在 `/volume2/docker/test/xui-controller-recovery-2133/3c2766e67725`，raw数据已取回；新image/输入为本题重现保留，不作为活跃服务。最终PR合并、Issue、正式Worker accept/archive和PM交付只取原[#2133](https://github.com/wcyws/xui/issues/2133)/[#2134](https://github.com/wcyws/xui/issues/2134)及消息箱的真实回执。

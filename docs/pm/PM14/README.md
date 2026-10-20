@@ -103,7 +103,7 @@
 - 使用过 Reference 时，已记录 commit、查看文件、采用和拒绝内容。
 - 本领域 current、任务证据、接口交接与历史索引已同步，跨 ownership 文档缺口已交给 owning Role 并记录处理状态。
 
-## 当前领域合同（2026-09-12）
+## 当前领域合同（2026-10-20）
 
 - Controller 正常 System 导出完整 SQLite 状态包及安全配置/版本/依赖说明；目标原 SecretCodec key、listen/path/TLS 外部输入不被源配置替换。包含密文等敏感状态，导入前实际 integrity/schema/全部 SSH/CF 解密预检，preview 无 Task/live 写，明确确认再验并接受原 Task。
 - DB-owning root 实际排空旧 HTTP/SSE、Task/Dispatcher、C22、B、proxy/probe 和 SSH，再关 DB/保原件/安装/重开/全依赖重建；同一恢复 Task ID/created_at 可回读，旧 Task 不重放。整轮纯 F11 补账后原周期检查及 F12，partial/unknown 与 DB 已安装分开。用户 R1-A 以备份中心身份/Binding/启停/配额/周期为权威，接受后续中心编辑和 manual B reset 丢失。
@@ -111,11 +111,11 @@
 
 ## 当前状态
 
-当前能力目标是 [#2133 正常 Controller 完整备份恢复](workers/controller-recovery.md)，领域 tracking [#1081](https://github.com/wcyws/xui/issues/1081)，由唯一 integrating `PM14-2133` 负责。正常 System 导出完整状态包、同原 key/目标配置明确导入、root 排空旧 holder/换库/重建、原 Task 回读和首轮纯补账后资格同步共同构成一个结果；实现与参数材料已集成，当前待 PM 使用派前独立输入亲验并完成唯一产品 PR/Worker/资源收口；最新反证与接续只在原 #2133/正式消息链，不把旧 SQLite Artifact 或 Worker delivered 计作产品已验收。DD、Node backup/restore 和 Relay 保留原 owner/后继范围。
+[#2133 正常 Controller 完整备份恢复](workers/controller-recovery.md#pm-独立验收与交付)已接通并经PM派前不同literal/新DB-key/oracle独立亲验：正常System原包下载/预检/确认、root真实排空/换库/重建、同原Task、整轮纯补账后周期/F12，错key/坏包拒绝和真实listener失败保原件，以及Linux/Docker新实例原key/目标配置TLS均有原件。离线partial/unknown、安装与执行分开，旧Task不重放；源码/许可/最小材料/四旧Go失败的基线复现边界取唯一任务。
 
-用户 R1-A 已决：备份中的中心策略与周期恢复为新权威，先补账后下发；备份后中心编辑和手动清零记录无法保留，Node 现配置/累计不回滚。理解后直接复用适用源码、最小适配并保来源许可是本题实现优先级；3x-ui 仅为本题直接起点，不能作为全项目主要参考。完整行为、精确路径、资源保全和最小证明以唯一任务为准。
+R1-A已决并落PRODUCT/确认页：备份中心身份/Binding/启停/额度/周期成为新权威，接受后续中心编辑/manual reset丢失及可能重允，Node现配置/累计/source/A/ACME保持。XUI provider直接调用；适用3x-ui片段实际移植并保GPL来源/必要差异，3x-ui仅本题起点。DD、Node backup/restore及Relay仍原owner后继。
 
-唯一未收口 Worker [#2134](https://github.com/wcyws/xui/issues/2134) 为正式 `WORKER-PM14-2133`，由 PM 从冻结提交分配 `/work/xui/.worktrees/worker-pm14-controller-recovery-2133` 干净 detached 树。原 create 的真实 thread/非空turn、max/never/full 和 cwd 过滤持久可见性已核；启动元数据与本人后续回执入口为 PM assigned `.local/controller-recovery/pm-worker-create-result.json`、`pm-worker-startup.json` 及 Worker 自己的 `worker-ready.json`，缺项与当前事实留 #2133/消息箱。Worker 独占任务产品/材料路径，PM 独占 current/catalog；唯一产品 [PR #2135](https://github.com/wcyws/xui/pull/2135)，PM 亲验、合并及子链/资源收口完成才交完整能力。
+领域tracking[#1081](https://github.com/wcyws/xui/issues/1081)，唯一Worker[#2134](https://github.com/wcyws/xui/issues/2134)、唯一产品[PR#2135](https://github.com/wcyws/xui/pull/2135)，integrating PM14负责产品/文档及Worker收口。产品与远端写权已交回PM，本题活动已排空、旧资源及证据树保全；精确Session和最终Git/验收/归档回执只在原Issue/正式消息箱，不将其复制为current阶段流水。
 
 ## 接口与任务证据
 
