@@ -139,10 +139,12 @@ landing authorization 使用已有 `ssh_host/ssh_user/ssh_private_key`，
 无 landing watermark。`max_in_out` 是逐采集 max 的累加，材料只按真实累计
 上下界核验，不把 lifetime max 当作其精确值。随后正常 A/F12 API 分别施加
 source A0、landing A0、入口 B0/expiry，并用新连接验证；中心离线 B0 亦检查。
-run-07 已实际通过上述首链、在线、计量去重及限制阶段，原件在 assigned
-`.local/normal-reality-relay/worker-20261020-07/`；其后失败方向请求被空 POST body
-拒绝，未完成完整包/重建/维护组合。材料现按原 API 发送 `{}`，后续结果须取新 run，
-不能覆盖该失败或把静态语法检查写成运行结果。
+run-07 已实际通过上述首链、在线、计量去重及限制阶段；其后失败方向请求被空
+POST body 拒绝，材料已按原 API 修正为 `{}`。run-08 进一步通过真实失败方向、
+两端完整包、UI 修改/重开/旧包拒绝、当前 B0 受限重建与离线拒绝、UI 解除引用/删除
+及已删包拒绝；最后 landing 普通 Push 因 F05 拒绝零业务计划而恢复旧运行配置，
+故没有完整 `result.json`。两次原件分别保留在 assigned `.local/normal-reality-relay/`
+对应 run 目录；run-08 已完整保全排空，最后删除后的运行闭环仍待修正与真实验证。
 
 在线阶段保持一条实际 Relay 请求，直接读取固定官方 Core 的
 `statsgetallonlineusers`：source 是普通 stat key，landing 是内部 service key；
