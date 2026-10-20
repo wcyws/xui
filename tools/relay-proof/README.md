@@ -1,12 +1,13 @@
 # 正常单层 REALITY Relay 证明材料
 
 本材料对应 [PM11 唯一合同](../../docs/pm/PM11/workers/normal-reality-relay.md)。
-当前脚本准备了首链、计量与在线限制检查，**尚未完成完整产品证明**。run-01
+当前脚本覆盖完整目标，**尚未完成完整产品证明**。run-01
 在准备阶段失败并误停源机正常服务，不能作为 Relay 成功证据。原件保存在
 assigned `.local/normal-reality-relay/run-01/`，不覆盖或清理。
 
-当前远端执行权属于 PM11-2143。正常源机恢复、修正后的隔离路径实际核验、
-PM 明确交出独占实验时段以前，不运行下方双机命令。
+远端执行权取 PM 的实时资源记录和明确 handover。`pm11-isolated-runtime-slot-02`
+已授 Worker 本题隔离时段；单次 run 排空不等于整个 slot 交回，PM 须在 Worker
+显式交回后才运行不同输入。正常实例恢复权不随隔离时段授出。
 
 ## 来源和执行边界
 
@@ -138,7 +139,10 @@ landing authorization 使用已有 `ssh_host/ssh_user/ssh_private_key`，
 无 landing watermark。`max_in_out` 是逐采集 max 的累加，材料只按真实累计
 上下界核验，不把 lifetime max 当作其精确值。随后正常 A/F12 API 分别施加
 source A0、landing A0、入口 B0/expiry，并用新连接验证；中心离线 B0 亦检查。
-这些新增阶段尚未获授权实跑；静态语法检查不是其结果。
+run-07 已实际通过上述首链、在线、计量去重及限制阶段，原件在 assigned
+`.local/normal-reality-relay/worker-20261020-07/`；其后失败方向请求被空 POST body
+拒绝，未完成完整包/重建/维护组合。材料现按原 API 发送 `{}`，后续结果须取新 run，
+不能覆盖该失败或把静态语法检查写成运行结果。
 
 在线阶段保持一条实际 Relay 请求，直接读取固定官方 Core 的
 `statsgetallonlineusers`：source 是普通 stat key，landing 是内部 service key；
