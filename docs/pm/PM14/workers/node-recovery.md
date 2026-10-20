@@ -1,6 +1,6 @@
 # #2139 正常 Node 完整自治备份恢复
 
-合同 v1.0，2026-10-20。能力 [#2139](https://github.com/wcyws/xui/issues/2139)，领域 [#1081](https://github.com/wcyws/xui/issues/1081)。唯一 integrating `PM14-2139` 直属 `SUPERVISOR`；唯一正式 `WORKER-PM14-2140` / [#2140](https://github.com/wcyws/xui/issues/2140)、唯一产品分支 `codex/pm14-node-recovery-2139` 和一个产品 PR。永久领域 owner/Function 数量不变。
+合同 v1.1，2026-10-20。能力 [#2139](https://github.com/wcyws/xui/issues/2139)，领域 [#1081](https://github.com/wcyws/xui/issues/1081)。唯一 integrating `PM14-2139` 直属 `SUPERVISOR`；唯一正式 `WORKER-PM14-2140` / [#2140](https://github.com/wcyws/xui/issues/2140)、唯一产品分支 `codex/pm14-node-recovery-2139` 和一个产品 PR。永久领域 owner/Function 数量不变。v1.1 依原指令 `node-recovery-upload-scope1963` 追加现 Upload 两个精确路径，产品状态权威和完整结果不变。
 
 ## 结果、权威与本人要求
 
@@ -63,6 +63,8 @@ Worker交 `tools/verification/node-recovery.py`、`.browser.mjs`、`.example.jso
 ## 精确允许路径及文档单写者
 
 唯一授权全集是原执行合同点名的 `reviewer-result.json.proposed_allowlist` 与 reviewer-result.md 第五节（已逐项定位），不是整个目录写权。包括34个已核现有代码文件、拟新增Node包/CLI/IPC/Node state/恢复关联及必要同目录本题文件和对应行为测试；只为本结果直接适配。没有列出的现有文件或迁移目录先报具体路径/调用理由，独立工作继续。新增建议落点不要求照造全框架。
+
+原任务 decision1963 的 Supervisor 指令 `node-recovery-upload-scope1963` 另授权现有 `internal/controller/sshtransport/upload.go`、`internal/controller/sshtransport/upload_test.go`：仅原copy点直接调用现固定`pkg/sftp`有界并发上传原语，保认证/pool/context/cause/错误阶段/Close及真实Bytes语义，不升级依赖、不加栈/重试/配置或裁包。Bytes是实际读取量，错误时短文件也可能读满，不能伪造partial或据满额判成功。直接验证精确内容、取消/复制失败的实际错误/计数与原池仍可用即可，不扩性能专项/旧矩阵。原执行合同已同步追加；永久PM03 ownership不变。
 
 Worker写产品代码、必要测试与随交三个工具，以及本文“Worker执行材料”章节；PM单写PM14 README、PRODUCT/ARCHITECTURE/STATUS/DELIVERY_STAGES与其余已授权PM README、catalog和两archive路径，Worker给精确接口/字段差量，PM同唯一产品PR整理，不夹第二PR。
 
