@@ -20,7 +20,7 @@ function RelayTask({ accepted }: { accepted: TaskRecord }) {
     <p>{relation(accepted)?.role === 'landing' ? '落地' : '入口'} · {accepted.node_id}</p>
     {observed.loading ? <Spinner label="读取原 Task…" /> : null}
     {observed.error ? <ErrorBlock error={observed.error} title="Task 结果读取失败" /> : null}
-    {task ? <p>Task：{task.status} · {task.phase} · {task.progress}%<br />该次实际结果：{typeof payload?.outcome === 'string' ? payload.outcome : '未取得'}<br />配置标识：{typeof payload?.revision_id === 'string' ? payload.revision_id : '未取得'}</p> : null}
+    {task ? <p>Task：{task.status} · {task.phase} · {task.progress}<br />该次实际结果：{typeof payload?.outcome === 'string' ? payload.outcome : '未取得'}<br />配置标识：{typeof payload?.revision_id === 'string' ? payload.revision_id : '未取得'}</p> : null}
     <Link to={`/tasks?task_id=${encodeURIComponent(accepted.id)}`}>查看原任务 {accepted.id} 的完整结果与日志</Link>
     <button type="button" onClick={observed.reconnect}>重读此 Task</button>
   </div>;
