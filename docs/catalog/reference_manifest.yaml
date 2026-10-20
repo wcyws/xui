@@ -265,15 +265,22 @@ repositories:
   clone_when: an active function needs source-level Xray semantics
   pinned_ref: v26.7.28
   pinned_commit: 5ca6f4b7d4dc20a881d4330e498892697627ec0c
-  license: null
+  license: MPL-2.0
   checkout_status: checked_out_detached
-  last_verified: '2026-09-13'
+  last_verified: '2026-10-20'
   verification:
     verified_at: '2026-08-06'
     archived: false
     default_branch: main
     latest_seen_commit: 5ca6f4b7d4dc20a881d4330e498892697627ec0c
     latest_seen_at: '2026-07-28T07:59:48Z'
+  normal_relay_2143:
+    document: docs/pm/PM11/workers/normal-reality-relay.md
+    commit: 5ca6f4b7d4dc20a881d4330e498892697627ec0c
+    files: [infra/conf/vless.go, infra/conf/transport_internet.go, infra/conf/transport_security.go, app/router/router.go, app/proxyman/outbound/outbound.go, app/proxyman/inbound/always.go, app/proxyman/outbound/handler.go, app/dispatcher/default.go, app/stats/command/command.go]
+    adopted: official pinned binary and existing XUI VLESS-RAW-REALITY builders, first-match explicit routing, actual user and tag statistics through existing non-reset adapters
+    rejected: second renderer or Core fork, treating a service identity as a global Client, reset counters or global first-outbound reorder as Relay orchestration
+    checkout_fact: same detached commit and MPL-2.0 LICENSE verified; only relevant functions read, no complete Core audit or new runtime proof claimed
   c01_f21_evidence:
     document: docs/pm/PM17/workers/c01-f21-persistent-draft.md
     commit: 5ca6f4b7d4dc20a881d4330e498892697627ec0c
@@ -565,23 +572,32 @@ repositories:
   - PM12
   - PM16
   reference_scope:
-  - encrypted relay product flow
-  - entry and landing coordination
+  - local VLESS-REALITY outbound configuration interaction
+  - template save and separate local process restart
   - domain Cloudflare and certificate interactions
   excluded_scope:
   - adopting its entire communication architecture
   clone_when: relay or certificate product-flow functions enter implementation
   pinned_ref: null
-  pinned_commit: null
-  license: null
+  pinned_commit: 2448d1bcbe2056e3014a6fef38ad095755fd1dd2
+  license: GPL-3.0
   checkout_status: not_cloned
-  last_verified: null
+  last_verified: '2026-10-20'
   verification:
     verified_at: '2026-08-06'
     archived: false
     default_branch: main
     latest_seen_commit: 2448d1bcbe2056e3014a6fef38ad095755fd1dd2
     latest_seen_at: '2026-06-18T15:15:13Z'
+  normal_relay_2143:
+    document: docs/pm/PM11/workers/normal-reality-relay.md
+    commit: 2448d1bcbe2056e3014a6fef38ad095755fd1dd2
+    files: [web/html/xray.html, web/html/settings/xray/outbounds.html, web/assets/js/model/outbound.js, web/controller/xray_setting.go, web/service/xray_setting.go, web/service/setting.go, web/service/xray.go, web/service/outbound.go, xray/api.go, xray/process.go]
+    established: one local panel outbound CRUD and ordering, template persistence, explicit local restart and reset-based outbound accumulation; no two-Node save or deployment dependency established by this flow
+    adopted: source behavior checked against XUI requirements; existing XUI typed save, compiler, accounting and Task providers directly reused instead of copying incompatible external code
+    rejected: final-JSON serializer, splice or first-outbound routing, reset-true accounting, full configuration debug logging, local restart as cross-Node applied proof
+    code_copied: false
+    checkout_fact: fixed raw files and GPL version3 LICENSE read from supervisor-relay-20261020 reviewer-xpanel sources; no full checkout or runtime validation claimed
   certificate_flow_2127:
     commit: 2448d1bcbe2056e3014a6fef38ad095755fd1dd2
     source_index: /work/xui/.local/supervisor-certificate-autonomy-20261019/reviewer-reference-xpanel-index.json
