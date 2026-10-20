@@ -763,7 +763,12 @@ try {
 }finally{await context.close();}
 '''
         (self.out/'browser.mjs').write_text(script)
-        self.command(['node',str(self.out/'browser.mjs'),str(self.out/('browser-'+action+'-settings.json'))],'normal-browser-'+action)
+        # Reuse controller-recovery.browser's short /proc directory alias;
+        # Chrome's singleton socket must fit sun_path without leaving .local.
+        directory=os.open(self.out,os.O_RDONLY|os.O_DIRECTORY)
+        try:
+            self.command(['node',str(self.out/'browser.mjs'),str(self.out/('browser-'+action+'-settings.json'))],'normal-browser-'+action,env={'TMPDIR':'/proc/'+str(os.getpid())+'/fd/'+str(directory)})
+        finally:os.close(directory)
     def marker(self):
         role='landing';self.select(role);self.role=role
         code="""import json,time
