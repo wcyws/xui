@@ -1,7 +1,7 @@
 # 正常单层 REALITY Relay 证明材料
 
 本材料对应 [PM11 唯一合同](../../docs/pm/PM11/workers/normal-reality-relay.md)。
-当前脚本只实现首个真实链检查点，**尚未完成完整产品证明**。run-01
+当前脚本准备了首链、计量与在线限制检查，**尚未完成完整产品证明**。run-01
 在准备阶段失败并误停源机正常服务，不能作为 Relay 成功证据。原件保存在
 assigned `.local/normal-reality-relay/run-01/`，不覆盖或清理。
 
@@ -105,7 +105,15 @@ landing authorization 使用已有 `ssh_host/ssh_user/ssh_private_key`，
 经正常 API 建 Node/普通 Client/Binding/A/B/保存 Draft，浏览器创建 Relay，
 同 DB/key 重开，原 Compile/显式双端 Task、A0 首安装和真实 marker。
 
+首链后材料继续检查普通身份不能认证 service 入口、正常 probe 入账、原
+`node-recovery.py` 的 F11 同份 wire 重读零增量、landing 零普通贡献；
+两端 A 记录各自 mode/实际累计，B 精确等于 source 普通 client 方向累计，
+无 landing watermark。`max_in_out` 是逐采集 max 的累加，材料只按真实累计
+上下界核验，不把 lifetime max 当作其精确值。随后正常 A/F12 API 分别施加
+source A0、landing A0、入口 B0/expiry，并用新连接验证；中心离线 B0 亦检查。
+这些新增阶段尚未获授权实跑；静态语法检查不是其结果。
+
 `checkpoint.json` 只证明实际完成的首链；`result.json.remaining` 继续列出
-未完项目。完整维护 UI、B 去重、逐端 A0/B0/expiry、离线重建、在线精确排除、
-两端完整包兼容及双向部署失败还须补齐并实际执行。没有 `complete:true`
+未完项目。完整维护 UI、受限重建、在线精确排除、两端完整包兼容及双向部署
+失败还须补齐并实际执行。没有 `complete:true`
 不得称完整交付；PM 的不同输入亲验由 PM 本人执行。

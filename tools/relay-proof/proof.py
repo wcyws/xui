@@ -274,6 +274,80 @@ class Proof(original.Proof):
     def snapshot(self,role,name):
         raw=self.command_node(role,'xnode snapshot --json',name)
         response=json.loads(raw);assert response['ok'];return response['data']
+    def accounting(self):
+        # Reuse the original public probe and pure F11 replay material; do not
+        # insert ledger/counter rows or implement a second ingestion algorithm.
+        self.stop_client();self.client_id=self.f['client_id']
+        for role in ['source','landing']:
+            self.node_id=self.select(role)['node_id']
+            node_original.Proof.poll(self,'accounting-'+role+'-normal-probe')
+        self.stop_controller(self.controller,'accounting-controller-drain');self.controller=None
+        evidence={}
+        for role in ['source','landing']:
+            snapshot=self.snapshot(role,'accounting-fixed-wire')
+            assert snapshot['traffic']['error'] is None
+            value=snapshot['traffic']['value']
+            node=value['node'];mode=self.f[role]['mode']
+            assert node['cycle_usage']>0
+            limits=snapshot['runtime_confirmation']['value']['limits']
+            assert limits['node_usage_mode']==mode
+            if mode=='max_in_out':
+                # The existing owner sums per-collection maxima; a maximum
+                # of lifetime totals is only a lower bound, not that sum.
+                assert max(node['inbound_total'],node['outbound_total'])<=node['cycle_usage']<=node['inbound_total']+node['outbound_total']
+            else:
+                expected={'sum_in_out':node['inbound_total']+node['outbound_total'],
+                          'outbound_only':node['outbound_total']}[mode]
+                assert node['cycle_usage']==expected
+            first=node_original.Proof.pure_f11(self,self.database,role+'-accounting-fixed-wire','accounting-'+role+'-F11')
+            duplicate=node_original.Proof.pure_f11(self,self.database,role+'-accounting-fixed-wire','accounting-'+role+'-duplicate')
+            assert not duplicate['ingest']['Updates'] and duplicate['before']==duplicate['after']
+            if role=='landing':
+                assert value['clients']==[] and not first['ingest']['Updates'] and first['before']==first['after']
+            else:
+                assert [c['scope_id'] for c in value['clients']]==[self.client_id]
+                client=value['clients'][0]
+                ledger=self.ledger()
+                assert tuple(ledger['usage'])==(client['uplink_total'],client['downlink_total'])*2
+                assert [row[0] for row in ledger['watermarks']]==[self.source_id]
+            evidence[role]={'mode':mode,'node':node,'ordinary_clients':value['clients'],'duplicate_updates':duplicate['ingest']['Updates']}
+        self.save('accounting-exact.json',evidence)
+        self.controller=self.start_controller('accounting-same-DB-key-reopen')
+    def node_limit(self,role,quota,name):
+        node=self.select(role)['node_id']
+        result=self.http('PATCH','/api/v1/nodes/'+node+'/traffic-policy',name,value={'quota_bytes':quota,'node_usage_mode':self.f[role]['mode']})
+        assert result['saved'] and not result.get('sync_error')
+        received=result['sync']['received']
+        assert received['saved'] and received['execution']=='complete'
+    def client_limit(self,patch,name):
+        result=self.http('PATCH','/api/v1/clients/'+self.f['client_id']+'/traffic-policy',name,value=patch)
+        assert result['saved'] and not result.get('sync_error')
+        nodes=result['sync']['nodes']
+        assert len(nodes)==1 and nodes[0]['node_id']==self.source_id
+        assert nodes[0]['received']['saved'] and nodes[0]['received']['execution']=='complete'
+    def new_connection(self,name,allowed):
+        self.stop_client();self.start_client();self.traffic(name,allowed);self.stop_client()
+    def limits(self):
+        # The actual normal A/F12 endpoints synchronously report the owner
+        # execution. Saved=true alone cannot authorize the next assertion.
+        for role in ['source','landing']:
+            self.node_limit(role,0,role+'-A0')
+            self.new_connection(role+'-A0-denied',False)
+            self.node_limit(role,self.f['a_quota_bytes'],role+'-A-restored')
+            self.new_connection(role+'-A-restored-marker',True)
+        self.client_limit({'quota_bytes':0},'source-B0')
+        self.new_connection('source-B0-denied',False)
+        self.stop_controller(self.controller,'B0-center-offline');self.controller=None
+        self.new_connection('B0-center-offline-denied',False)
+        self.controller=self.start_controller('B0-center-reopen')
+        self.client_limit({'quota_bytes':self.f['b_quota_bytes'],'expires_at':None},'source-B-restored')
+        self.new_connection('source-B-restored-marker',True)
+        expiry=(dt.datetime.now(dt.timezone.utc)-dt.timedelta(seconds=1)).isoformat()
+        self.client_limit({'expires_at':expiry},'source-expired')
+        self.new_connection('source-expiry-denied',False)
+        self.client_limit({'expires_at':None},'source-expiry-cleared')
+        self.new_connection('source-expiry-cleared-marker',True)
+        self.save('limits.json',{'node_A0':['source','landing'],'entry_B0':True,'entry_expiry':True,'center_offline_B0':True,'controlled_rebuild':'still pending; these checks do not prove reconstruction'})
     def prepare_saved(self):
         source=self.select('source')['node_id'];landing=self.select('landing')['node_id']
         self.source_id,self.landing_id=source,landing
@@ -444,7 +518,10 @@ PY"""%self.remote
         assert snapshots['landing']['traffic']['value']['clients']==[]
         self.save('checkpoint.json',{'at':stamp(),'link_id':self.link['id'],'task_ids':[t['id'] for t in terminal],'source_revision':terminal[1]['payload']['revision_id'],'landing_revision':terminal[0]['payload']['revision_id'],'real_independent_nodes':{h['role']:h['node_id'] for h in self.hosts},'actual_marker':self.f['marker'],'service_client_contributions':0,'same_DB_trusted_projection_and_strict_policy':True,'ordinary_preserved':True,'restricted_first_install_F05':True,'scope':'original owner A0 first install, real two-end traffic and A/non-B split; further restrictions/rebuild/package/negative sequence follow'})
         print('CHECKPOINT '+str(self.out/'checkpoint.json'),flush=True)
-        self.save('result.json',{'initial_real_chain':True,'remaining':['A0/B0/expiry/offline/rebuild','strict online service exclusion','full-package source/landing compatibility','real landing/source failure ordering','maintenance UI and final release']})
+        self.stop_client();self.start_client(wrong_service=True)
+        self.traffic('ordinary-credential-at-service-denied',allowed=False);self.stop_client()
+        self.accounting();self.limits()
+        self.save('result.json',{'initial_real_chain':True,'accounting_and_live_limits':True,'remaining':['controlled restricted rebuild','strict online service exclusion','full-package source/landing compatibility','real landing/source failure ordering','maintenance UI and final release']})
 
 def main():
     if len(os.sys.argv)>1 and os.sys.argv[1]=='check-local-isolation':
