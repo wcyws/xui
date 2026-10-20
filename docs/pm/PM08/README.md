@@ -91,7 +91,7 @@
 
 [#1779](https://github.com/wcyws/xui/issues/1779) / [产品 PR #1782](https://github.com/wcyws/xui/pull/1782) 提供真实 Node Apply 入口。正式 integrating PM08-1779 从 `be460b29fd674cc11579e7cfa96a046079a2cf27` 集成一个内聚结果；本次冻结及实际链路见 [生产入口任务](workers/node-deploy-entry-1779.md)，能力计划见 [PLAN](PLAN.md)。PM 实际 `gpt-6.1-sol/max`，唯一 Worker 实际 `gpt-6.1-sol/xhigh`；独立验收、合并、会话与资源终态统一由 [tracking #41](https://github.com/wcyws/xui/issues/41) 和目标 Issue 保存。
 
-`RunAgent`已注册真实CLI→UDS→同库/实际Core Apply，原snapshot保留；中心同次编译/Prepare/Push/Finalize已由#1790接入。现[#1805](../PM10/workers/node-traffic-autonomy.md)由PM10整合唯一连续运行owner，串行原Apply与traffic周期。新请求先结束旧日常窗口，每请求Previous=nil；前置拒绝仍可unknown/空ID，失败阶段、候选/恢复partial报告保持。完整source/Core/API/maps配对与当前限制真实重建才建立日常窗口，不新增持久或跨独立调用成功cache。Bootstrap writer、health/cert/cleanup/reset仍未交；#1809独立资格同步已接现owner，原#1779手动交接不约束新目标。
+`RunAgent`已注册真实CLI→UDS→同库/实际Core Apply，原snapshot保留；中心同次编译/Prepare/Push/Finalize已由#1790接入。现[#1805](../PM10/workers/node-traffic-autonomy.md)由PM10整合唯一连续运行owner，串行原Apply与traffic周期。新请求先结束旧日常窗口，每请求Previous=nil；前置拒绝仍可unknown/空ID，失败阶段、候选/恢复partial报告保持。完整source/Core/API/maps配对与当前限制真实重建才建立日常窗口，不新增持久或跨独立调用成功cache。Bootstrap/health基础由#1813、A reset由#1831、fixed由#2048、证书候选同owner提交及作业排空由#2127接通；cleanup等其余Agent入口仍按原领域后继。#1809独立资格同步已接现owner，原#1779手动交接不约束新目标。正常Node整包恢复由[PM14 #2139](../PM14/workers/node-recovery.md)统一集成，复用本页原来源/当前限制重建，尚不能以局部Restore leaf称完整恢复已交付。
 
 [#1770](https://github.com/wcyws/xui/issues/1770)/[PR #1772](https://github.com/wcyws/xui/pull/1772) 已完成，不重启原 accepted PM/Worker；其证据见 [原终包](https://github.com/wcyws/xui/issues/41#issuecomment-5950207030)。指定资源按 [STATUS 保全边界](../../core/STATUS.md#协作与保全)。本次 Apply/composition/shared contract/concurrency 禁投 Zcode；规划 fresh 四公开 label 的 Issue/PR 均空，无独立低风险真实交付包，不为填队列拆分。
 
