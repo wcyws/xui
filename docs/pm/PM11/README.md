@@ -86,13 +86,9 @@
 
 实现细节按 [USER_REQUIREMENTS 的“参考项目与提问顺序”](../../user/USER_REQUIREMENTS.md#参考项目与提问顺序)执行：先实际阅读适用参考源码、模板与调用流程，再结合 XUI 择优；记录 commit、文件及采用/不采用原因。需要本地副本时放到 `reference_projects/<owner>__<repository>/`，不把本地未缓存当作没有参考。
 
-## 建议起步
+## 生产入口
 
-1. `C01-F45` — `RelayRepo.Create(ctx, relay)`
-2. `C20-F02` — `BuildRelayPreset(mode)`
-3. `C20-F09` — `ValidateRelayEncryption(link)`
-
-建议起步仅为原始依赖顺序；恢复前先核对真实代码和已有接口，不重复派遣已完成能力。新Worker任务在 `workers/` 下按PM路由模板落盘，完成后同步本文件与任务证据。
+正常 Xray 工作区通过五个 Relay REST adapters 调用 `Service` 的 Create/List/Update/Delete 和 `Deployer.DeployRelayLink`。`BuildController` 将同一 service 注入 Validate/Preview/Frozen 与完整包成员验证；部署 handler 复用原 TaskRunner/Dispatcher/Push prepared executor。实际方法、字段和直接调用边分别取 [现行 API](../../catalog/API_COMMANDS.md#正常单层-vlessrawreality-relay-2143)、[函数合同](../../catalog/FUNCTION_CONTRACTS.md)与下方唯一任务。
 
 ## 完成定义
 
@@ -111,11 +107,9 @@
 
 ## 当前状态
 
-本轮由唯一 integrating `PM11-2143` 直属稳定 SUPERVISOR，执行 [#2143 正常单层 REALITY Relay](https://github.com/wcyws/xui/issues/2143)。已 accepted/archive complete 的 Reviewer #2142 核清跨域边界；PM 管一个正式 Worker、本人不同输入亲验、同一产品 PR 的 current/catalog、review/merge及资源收口。五旧仓储 PR 直接移植并保来源，原生成/Task/运行owner与账本直接复用。无批准产品债；合同冻结和启动不代表产品已交付。
+正常单层 VLESS+RAW+REALITY Relay 已由唯一 integrating `PM11-2143` 与正式 `WORKER-PM11-2144` 接通，完整合同和证据取 [#2143 唯一任务](workers/normal-reality-relay.md)。五旧仓储 PR 原实现直接移植，supplied-tx adapter 与前向3014接入原生产组合迁移，实际26条/最高3014、重跑0条。原生成、Task、连续 owner 和账本直接复用；UI Save 与显式双端应用分开，Update 保身份，Delete 先由用户解除引用并 Save，再删除精确 owned 对象及分别 Push。无批准产品债。
 
-仓储移植及 supplied-tx/前向3014已由PM审验集成，生产组合迁移实际26条/最高3014，重跑0条。run-01隔离清理误停正常源机后已停止实验；PM本人按限定事故授权恢复原 Agent/Core并实核当前限制、原状态及管理，事故原件保留。唯一 `WORKER-PM11-2144` 已同任务换任至 Astra/medium，原任自然结束并归档，隔离失败/cleanup/原件保留材料及新版实际工作集预算已由 PM 审查，现以 pm11-isolated-runtime-slot-02 明确交出原两机 worker目录/324xx 私有 tmpfs 单写时段；启动/每阶段仍须 fresh 核实际容量和正常服务保全，PM不并发操作远端。完整双端结果、PM不同输入亲验和产品合并/资源收口仍未交付，状态和证据只取唯一任务及原消息箱。
-
-可信投影及正常 UI/顺序部署代码已集成供审阅，尚未完整接受。PM实际新库 CompilePreview 的“前置条件域名规则指向Relay、后置入口直连”反例已由原Worker修复，原反例本人重跑 GREEN，并通过相关三包；证据在PM本题 `.local/normal-reality-relay/{routing-review,pm-routing-green.log}`。全私有 tmpfs、精确 namespace/executable/pidfd 及原件完整取回后才关 keeper 的材料已集成，PM本人14项本地失败/retention检查通过；两机只读容量已核，新预算可执行判断和精确隔离权交出不代表实际挂载/峰值或产品成功；当前文档按原位wire/maps语义返修。catalog source/callee/edge/MD 依授权revision8按真实方法同步，不伪造独立内部阶段、GetTask轮询或constructor边；完整运行和独立亲验未完成。
+PM 本人派前不同输入、新 DB/key/browser、325xx 完整运行已通过：同库原子失败/重开、真实双端出口、两端 A/入口 B去重、在线 service 排除、限制/离线/受限重建、真实失败顺序及完整包新成员兼容、正常维护/删除后双端 applied。前置条件路由反例与严格仅管理态 F05 均已返修并独立核验；必要 current/catalog 源、callee、edge及MD按精确授权闭合，永久 owner 与旧验收证据保持。Worker run-01 保全事故的限定恢复和 PM 初轮握手失败原件均保留，后续实验按实际容量/namespace隔离完成并排空，正常两机运行与旧资源继续保全；精确 PR/Role 及保留原件责任取原 Issue/消息箱，不以静态检查或单个 PASS 代完整验收。
 
 ## 接口与任务证据
 

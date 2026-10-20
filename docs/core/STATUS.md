@@ -4,7 +4,7 @@
 
 ## 当前协调与工作方式
 
-[#2143 正常单层 REALITY Relay](../pm/PM11/workers/normal-reality-relay.md)由唯一 PM11-2143/WORKER-PM11-2144 集成。仓储旧实现、同库可信投影、正常 UI/原顺序部署、strict service policy/online/包关联已在产品分支，PM 原条件路由反例修复后独立 GREEN；不代表完整运行验收。run-01 误停正常源机事故已按限定授权由 PM 恢复并核真实 owner/当前限制，原件保留，Available=0 仍实存。继任 Worker 的全私有 tmpfs/精确 PID/原件取回失败路径经 PM 本地复核，已按实际输入/原 provider 工作集收紧预算并交唯一 Worker 原两机隔离时段，启动及每阶段须 fresh 证明目标容量/正常服务保全，PM不并发操作；正常双端与 PM 不同输入亲验、唯一 PR/current/catalog 合并及子链/资源收口仍未交付。
+[#2143 正常单层 REALITY Relay](../pm/PM11/workers/normal-reality-relay.md)已接通现 Xray UI、同库 link/私有凭据/双端 Draft、可信编译/strict service policy，以及原 Task/owner 先 landing 实际 applied 再 source。PM 本人以派前不同身份、配额、325xx、新 DB/key/browser 完整亲验：真实双机出口、B仅入口且去重、两端 A、在线 service 排除、A0/B0/expiry/离线与受限重建、失败阻断顺序、新成员完整包兼容、维护及删除后双端 applied 均通过；精确证据与唯一产品 PR 取原任务。Worker run-01 误停正常源机事故已按限定授权恢复并核真实 owner/当前限制，事故和 PM 首轮失败原件保留；后续完整运行使用实际容量前置的全私有 tmpfs/namespace，PM亲核两机正常基线保持，本题进程/端口/namespace已归零。原恢复/两文件处置权限已消耗；Available=0 不提供普通测试空间，旧树/ref/原件、正常服务、443/DNS/私钥ACME/counter-source继续保全，Role/Git收口只按原 Issue/消息箱实际终态。
 
 [#2124两P0入站显式本地单删](../pm/PM16/workers/inbound-delete-form.md#pm-独立验收与产品边界)已接原local/editGroup/shared key与已读Binding责任展示；管理员通过原Clients明确取消单ID并完整保存，最后[]保关系。PM继任完整审spec/diff/provider/固定Reference及全部执行源输入断言，用原派前不同封存、新DB/原新key首次正常生产亲验通过且预期零修订：两单删、Enabled悬空真实失败/原控件修复、disabled双残留、同库新PID-profile实际控件与五次完整Compile、全库规定差量。产品和必要current/catalog同PR，精确merge/子链验收归档/原件映射取原Issue与消息箱。原JSON/完整assign已有业务表达能力；专用入口不自动改关联、不加零Binding gate，Save/Compile不确认监听关闭，仍须显式Push。C12-F03/内部Relay ownership producer、Profile/partial及旧迁移网络保持原边界。
 

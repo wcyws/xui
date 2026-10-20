@@ -12,11 +12,11 @@
 
 ## 启动、唯一 Git 与必读范围
 
-PM assigned `/work/xui/.worktrees/pm11-normal-reality-relay-2143`；唯一产品分支 `codex/pm11-normal-reality-relay-2143`、[唯一产品PR #2145](https://github.com/wcyws/xui/pull/2145)（当前Draft，完整亲验未完成），基线 `6f3025b95a0cd70ae99312ed481477c569e64b68`。Worker 由 PM 在 `/work/xui/.worktrees/worker-pm11-normal-reality-relay-2143` 分配 detached checkout，从包含本合同的冻结提交启动，交小步 commits，不另建 branch/PR、不 merge。Worker 只读本 assigned checkout、指定同源固定 Git 对象和原安全交接包，不读其他 Role 的聊天或未提交 diff。
+PM assigned `/work/xui/.worktrees/pm11-normal-reality-relay-2143`；唯一产品分支 `codex/pm11-normal-reality-relay-2143`、[唯一产品PR #2145](https://github.com/wcyws/xui/pull/2145)（精确head及Git终态取原PR），基线 `6f3025b95a0cd70ae99312ed481477c569e64b68`。Worker 由 PM 在 `/work/xui/.worktrees/worker-pm11-normal-reality-relay-2143` 分配 detached checkout，从包含本合同的冻结提交启动，交小步 commits，不另建 branch/PR、不 merge。Worker 只读本 assigned checkout、指定同源固定 Git 对象和原安全交接包，不读其他 Role 的聊天或未提交 diff。
 
 PM 默认 `gpt-6.1-sol/max`：跨域判断已核清，剩余有界整合。Worker 初始 `gpt-6.1-sol/max`：同一 service provenance 必须贯通严格编译/策略、受限安装重建和双端冻结部署，且需完整可运行材料，选择矩阵内的高档用于这一个内聚结果。均 root 自有 `HOME=/root CODEX_HOME=/root/.codex`、never/full。原 ID/request/result 只续不重建。
 
-run-01 保全事故已触发同任务安全交接：原 Worker 在源机根盘 Available=0 后仍准备，解压失败未阻断，finally 在私有 bridge 尚未安装时误达宿主 systemctl，正常 Agent/Core 被停。配置 hash 未变，landing 未触碰；这不是正常基线保全或 Relay checkpoint。原 Worker 已停止新增、自然结束并明确交回控制权，证据取原 assigned `.local/normal-reality-relay/{decision-normal-service-preservation.md,incident-execution-handoff.json}`，PM协调记录取 PM assigned `.local/normal-reality-relay/pm-preservation-incident.md`。唯一同级继任保持 `WORKER-PM11-2144`、原 Issue/checkout/成果与完整目标；配置升为 `gpt-6-astra/medium`，因为已暴露运行前置与隔离生命周期判断失误，且可信身份/严格策略/原 owner 的完整结果尚待实证。PM 不因此代写产品。
+run-01 保全事故已触发同任务安全交接：原 Worker 在源机根盘 Available=0 后仍准备，解压失败未阻断，finally 在私有 bridge 尚未安装时误达宿主 systemctl，正常 Agent/Core 被停。配置 hash 未变，landing 未触碰；这不是正常基线保全或 Relay checkpoint。原 Worker 已停止新增、自然结束并明确交回控制权，证据取原 assigned `.local/normal-reality-relay/{decision-normal-service-preservation.md,incident-execution-handoff.json}`，PM协调记录取 PM assigned `.local/normal-reality-relay/pm-preservation-incident.md`。唯一同级继任保持 `WORKER-PM11-2144`、原 Issue/checkout/成果与完整目标；配置升为 `gpt-6-astra/medium`，因为已暴露运行前置与隔离生命周期判断失误，且当时可信身份/严格策略/原 owner 的完整结果尚待实证。PM 不因此代写产品。
 
 启动从 assigned `docs/README.md` 唯一链，完整读 USER_REQUIREMENTS、DELIVERY 的适用完整章节及本任务。完整读 PRODUCT；其 Relay、两层计量/离线限制、中心保存与应用、高级 patch、Core/Agent、Node 包状态权威均适用。框架取 ARCHITECTURE 的总体/依赖、单生成来源、Bundle/连续 owner/有限确认/新 service 包成员相关完整正文。字段取 CONFIG_FIELDS C20.1。Git 及正式通信分别取 GITHUB 和 CODEX_ROLE_WORKFLOW 的连接、回执；Worker 不预读治理或接续实验。
 
@@ -42,7 +42,7 @@ raw patch 后验证可信内部认证/REALITY/owned inbound-outbound/所选入�
 
 原 RunAgent 唯一 owner、MatchRuntimeSource、F01→Prepare/Install→F05、受控恢复/重建、A/F12 resolver、partial失效/有界恢复全部复用，仅贯通 service 对应结构。A0、入口 B0/expiry、中心离线和重建不放行，不清 counter/source/raw/cycle，不持久化或跨 boot 补收据。
 
-Delete 后 landing 最后一个 service 被移除、完整来源和有效候选整份JSON语义相等且均只剩同一保留的 `xui-api` 管理入站时，正常 Push 必须能实际应用这个无业务状态。F05 只对这一精确配对接受空业务 Plan，沿原 Core binding、boot、实际有效文件及重建事实或同 boot 完整收据核验，只记录当前 Node A 的真实决定；不为不存在的业务 handler 调 F10 或额外重建，不生成 Client/B 结果。空配置、缺管理入站、额外或遗漏业务、候选/来源失配仍在动作前拒绝，非空计划和原 partial/失败语义保持；本题适配限已授权两个 F05 文件与直接同包行为测试，实际删除后的双端 Push 仍须实证。
+Delete 后 landing 最后一个 service 被移除、完整来源和有效候选整份JSON语义相等且均只剩同一保留的 `xui-api` 管理入站时，正常 Push 必须能实际应用这个无业务状态。F05 只对这一精确配对接受空业务 Plan，沿原 Core binding、boot、实际有效文件及重建事实或同 boot 完整收据核验，只记录当前 Node A 的真实决定；不为不存在的业务 handler 调 F10 或额外重建，不生成 Client/B 结果。空配置、缺管理入站、额外或遗漏业务、候选/来源失配仍在动作前拒绝，非空计划和原 partial/失败语义保持；本题适配限已授权两个 F05 文件与直接同包行为测试，实际删除后的双端 Push 已由 Worker 完整结果及下方 PM 本人运行核实，landing 生效配置与官方 live handler 均只剩管理入站。
 
 只对新成员补两个直接消费者：online 精确识别同次可信 service key 并排除普通 Client 在线列表，其余 unknown 仍 unavailable；完整 Node 包有独立 service 关联，旧 verifier 按当前 RelayLink/credential 核全部 service，不能恢复已删/不兼容成员。原包/恢复/计量算法按已验版本复用，不重验 #2139/证书矩阵。
 
@@ -78,9 +78,9 @@ PM 单写 `grant.documentation` 全部 current/catalog、精确 primary/direct r
 
 远端运行时段由 PM 在本题 `.local/normal-reality-relay/resource-ownership.json` 登记唯一执行者，仅限上述必要范围。Worker 与 PM 运行串行，Worker实际排空并交回后 PM 才运行；代码/文档仍各自单写。连接凭据从原文档受限入口最小使用，不输出、不复制到报告，Supervisor不提供或收集secret。若隔离不成立只停相应实机动作，准备/代码继续并具体报告。
 
-事故后的当前执行权以 PM 上述 resource-ownership 为准：PM 已接手保全协调，正常源机服务恢复按直属链精确事故例外处理，继任未获 PM 新的独占登记前不得远端写入。事故原档和失败传输文件按下段所记实际位置保留，不以恢复名义清理旧原件。继任先核同任务交回与已提交 `fdcb48c54a646d03b60feac979892873cbe4c958` 的来源/证明边界，完成材料内前置失败即停止、精确私有 bridge/挂载确认和仅按自有PID/状态清理的必要修正；复用已适用私有 binary tmpfs 方法，不能在已满根盘重复铺设二进制。修正实际验证且正常基线恢复后，PM 才交出本题运行时段；不增加产品行为或旧矩阵。
+隔离材料沿同任务已提交 `fdcb48c54a646d03b60feac979892873cbe4c958` 及原私有 binary tmpfs 方法修正：前置失败即停止、精确私有 bridge/挂载确认、namespace/executable/pidfd 配对、动态原件逐件取回并核可读后才关 keeper。PM 已亲核14项本地失败/retention反证，并在完整双端运行中核实际目标容量与正常服务保全；所有运行只在已存在且授权的 anchor 内使用新私有run，没有在已满根盘铺设新binary。事故原档与失败传输文件保留位置及已消耗恢复权限取下段。
 
-上述事故恢复已按 Supervisor v4/v5 执行并经 v6 核定：PM逐件保全原字节后，仅移除 run-01 的失败 `bin/xnode` 与 `bin/xnode.gz`，其本地唯一原件及远端真实处置取 PM assigned `.local/normal-reality-relay/source-recovery/failed-transfer-originals/retention.json`，其余 run-01 原档保持。PM只显式启动原 Agent 一次，由原 owner 恢复受限 Core；原 revision/source/config/unit/policy、全部9项 traffic meta 和12个 scope 累计/cycle、实际成员/限制及管理健康已核，结果取同目录 `recovery-result.json`。不跨 boot 的原确认仍 false，不造新 Apply。一次性恢复/两文件权限已消耗，正常服务回到原保全边界。ordinary available仍0，约40MB root free只证明此次有界正常恢复，不能当 Relay上传、DB或打包空间；修正后的全私有tmpfs/namespace和精确pidfd/原件保全材料已由PM审查，真实输入预算及每阶段目标statvfs/MemAvailable前置保持；原pm11-isolated-runtime-slot-02已明确授唯一Worker隔离时段，PM不并发。Worker整体排空且显式交回slot后PM才登记本人不同输入的新run；单次run排空JSON不冒整段执行权交回。
+上述事故恢复已按 Supervisor v4/v5 执行并经 v6 核定：PM逐件保全原字节后，仅移除 run-01 的失败 `bin/xnode` 与 `bin/xnode.gz`，其本地唯一原件及远端真实处置取 PM assigned `.local/normal-reality-relay/source-recovery/failed-transfer-originals/retention.json`，其余 run-01 原档保持。PM只显式启动原 Agent 一次，由原 owner 恢复受限 Core；原 revision/source/config/unit/policy、全部9项 traffic meta 和12个 scope 累计/cycle、实际成员/限制及管理健康已核，结果取同目录 `recovery-result.json`。不跨 boot 的原确认仍 false，不造新 Apply。一次性恢复/两文件权限已消耗，正常服务回到原保全边界。ordinary available仍0，约40MB root free只证明此次有界正常恢复，不能当 Relay上传、DB或打包空间；修正后的全私有tmpfs/namespace和精确pidfd/原件保全材料已由PM审查，真实输入预算及每阶段目标statvfs/MemAvailable前置保持；原 pm11-isolated-runtime-slot-02 为 Worker 的历史隔离时段；Worker 完整 run10 排空后已以消息2057及 worker-slot-handback.json 显式交回整个slot。此后仅 PM 登记并执行本人325xx/全新私有run，Worker无远端权；PM完整亲验后该run的两端namespace、进程与端口均已排空，当前执行权及原件owner只取PM原resource-ownership.json。单次run排空与整段执行权交回各自取证。
 
 Docker如确需，10.1.2.3所有写仅 `/volume2/docker/test/`（daemon/cache/temp也在内），保原daemon/image-input；默认本题无须重跑Docker部署矩阵。旧318/166/613、Controller/Node/证书两树/ref和静态原件只取原handoff及execution-release索引保全，不重hash/复制/打包/清理。2139/证书/旧协议矩阵按未变已验版本复用，原systemd/CA/旧失败/源码封存限制原样保留。
 
@@ -100,3 +100,13 @@ Worker交一个参数化正常Controller/UI/REST及双Node证明入口，点名�
 PM派前保留不同输入/预封marker，亲审全部材料的输入/断言和生产provider，使用不同NodeIDs/端口/普通身份或预封marker，在独立实例亲跑：正常Save→同DB-key重开→双端Push/真实代理→B仅入口/A双端→一个当前限制下重建反证及landing失败source零执行。PM可调用Worker材料，不以Worker PASS代验收，不另写长期PM框架。
 
 相关源码/兼容测试及正常Web production build足够后收口，不扩大全库矩阵。完整用户链、PM不同输入亲验、同PR current/catalog闭合、产品merge、Worker accepted/归档请求及资源交清后PM才delivered。Worker完成自己完整实现/材料及执行权交回后正常delivered/final，PM继续独立验收。实际阻塞用原消息箱blocked/decision保具体对象、解除条件、接续人；不靠final代登记。
+
+## PM 本人独立亲验与证据入口
+
+PM 审完整源、原 provider/输入断言和 Worker run10 原件后，以派前不同 alias/普通身份/统计身份/UUID/配额/流量及325xx，在本人新 DB/key/browser 和两台独立 Agent/Core/NodeDB 运行 `tools/relay-proof/proof.py`。`pm-spruce-2143-02` 全序列 exit0；同库原子回滚及重开、landing A0首次安装、真实先landing applied再source、可区别出口marker、A/B/去重、在线service排除、A0/B0/expiry/中心离线、两方向真实Core失败、四份新成员完整包及旧/删除拒绝、当前B0受限重建和维护删除均已实核。受限重建两个实际首启动配置均无允许用户，五个scope当前counter、policy/A元信息和四份旧source原字节保持；最终两端普通Push requested=running/applied，landing官方handler仅 `xui-api`。
+
+PM初轮 `pm-spruce-2143-01` 的 Microsoft target/SNI 握手失败未算成功，原件与完整排空记录保留，未声称确切外部或上游原因。原派前seal的SHA256 `8e7b24b0de4ba0f71fed9df3c159b448e661ddbd5a54e1756feef4bc9fb16b80` 未改；下一派生只调整target/SNI为明确Cloudflare值及新run/marker后缀，保本人其余独立输入和原六项断言。实际成功输入SHA256为 `cce2f4c835638e312f88de0d544dc44e3f636344bf9a26eb7bcc8d8a8642e440`，不冒零修订首次成功。
+
+PM assigned `.local/normal-reality-relay/PM-independent-full-review.json` 汇合本人实际进程/输入/二进制来源、关键原始Task/计量/在线/重建/包/维护及保全结果；原始文件在 `pm-spruce-2143-02/`。PM另逐件核全部 source81项/3SQLite、landing57项/1SQLite的hash/模式/可读性，两个namespace与本题本地/远端实例端口归零，正常Agent/Core PID、active/config前后相同。旧原件中的交权固定Worker文字原样保留，并由current唯一PM owner记录澄清；材料现按输入owner生成正确文字，产品/runtime无变。
+
+相关Go/strict/routing/repository/migrations与正常Web production build、F05公开RED→GREEN及14项隔离失败材料按已验版复用；原两个Node完整test package的既有import cycle仍属setup失败，未记GREEN，也未为本题扩修旧矩阵。完整源码/current的fixed-head review、合并/main与Worker accepted/归档及保留资源责任在原 [#2143](https://github.com/wcyws/xui/issues/2143)、[#2144](https://github.com/wcyws/xui/issues/2144)、[PR2145](https://github.com/wcyws/xui/pull/2145)及消息箱记录实际终态，不预写未来收口。

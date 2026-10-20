@@ -66,7 +66,7 @@ QUIC Params：
 
 ### C20.1 中转预设
 
-[#2143 正常 Relay](../pm/PM11/workers/normal-reality-relay.md)当前只消费 `vless_raw_reality`：管理员明确不同 Node 对、已保存源入站及代理地址/监听/端口/REALITY target/SNI/fingerprint/flow，SSH 地址独立。link 私有协议凭据/稳定 service 身份由同库 owned reader 授信；不成为普通 GlobalClient/B。Update 固定 Node/模式/入口集合，Delete 须先显式解除活引用并 Save；不自动直连、补默认或级联用户。实际 HTTP 字段取 [现行五接口](../catalog/API_COMMANDS.md#正常单层-vlessrawreality-relay-2143)，完整运行验收仍未完成。
+[#2143 正常 Relay](../pm/PM11/workers/normal-reality-relay.md)当前只消费 `vless_raw_reality`：管理员明确不同 Node 对、已保存源入站及代理地址/监听/端口/REALITY target/SNI/fingerprint/flow，SSH 地址独立。link 私有协议凭据/稳定 service 身份由同库 owned reader 授信；不成为普通 GlobalClient/B。Update 固定 Node/模式/入口集合，Delete 须先显式解除活引用并 Save；不自动直连、补默认或级联用户。实际 HTTP 字段取 [现行五接口](../catalog/API_COMMANDS.md#正常单层-vlessrawreality-relay-2143)，真实双端运行与 PM 不同输入亲验的证据及边界取该唯一任务。
 
 1. `vless_raw_reality`（默认）
    - Protocol：VLESS
