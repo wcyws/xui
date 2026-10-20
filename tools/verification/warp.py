@@ -581,11 +581,17 @@ def validate_evidence(file, receipt, archive, bundle=None):
 
 def remote_seam(args):
     manifest = json.loads(Path(args.manifest).read_text())
-    spec = manifest['source']['first_remote_core_seam']
+    runtime_target = manifest.get('runtime_target', 'source')
+    assert runtime_target in ('source', 'landing'), 'unsupported runtime target'
+    target = manifest[runtime_target]
+    spec = target['first_remote_core_seam']
     assert args.executor == manifest['execution_owner'] == spec['owner'], 'remote execution owner differs'
     assert manifest['task'] == '2147' and manifest['revision'] >= 2
-    assert spec['root'] == '/run/xui-warp-2147/pm-maple-2147-01'
-    assert spec['new_cgroup'] == '/sys/fs/cgroup/xui-warp-2147-pm-maple-2147-01'
+    bindings = {
+        'source': ('10.1.2.22', '/run/xui-warp-2147/pm-maple-2147-01', '/sys/fs/cgroup/xui-warp-2147-pm-maple-2147-01'),
+        'landing': ('154.36.144.141', '/run/xui-warp-2147/pm-maple-landing-2147-01', '/sys/fs/cgroup/xui-warp-2147-pm-maple-landing-2147-01'),
+    }
+    assert (target['host'], spec['root'], spec['new_cgroup']) == bindings[runtime_target], 'runtime target binding differs'
     assert (spec['tmpfs_limit_bytes'], spec['cgroup_memory_max_bytes'], spec['cgroup_memory_swap_max_bytes'], spec['cgroup_pids_max'],
             spec['process_rss_budget_bytes'], spec['normal_service_reserve_bytes'], spec['fresh_MemAvailable_minimum_bytes']) == (
                 256*1024**2, 384*1024**2, 0, 96, 128*1024**2, 128*1024**2, 512*1024**2)
@@ -595,12 +601,17 @@ def remote_seam(args):
         {'arm': 'direct', 'url': 'https://www.cloudflare.com/cdn-cgi/trace', 'expected_warp': 'off', 'max_seconds': 25},
         {'arm': 'warp', 'url': 'https://1.1.1.1/cdn-cgi/trace', 'expected_warp': 'on', 'max_seconds': 25}]
     profile = read_private(args.profile)
-    assert profile['host'] == manifest['source']['host'] == '10.1.2.22', 'wrong remote target'
-    ports_by_name = manifest['source']['ports']['pm']
+    assert profile['host'] == target['host'], 'wrong remote target'
+    ports_by_name = target['ports']['pm']
     client_port = manifest['local']['client_ports']['pm']
+    if runtime_target == 'landing':
+        assert manifest['revision'] >= 3 and manifest['allowlist_revision'] >= 3, 'landing grant revision missing'
+        assert target['authorized_executions'] == 1, 'landing grant must be the single execution'
+        assert spec['archive']['sha256'] == '588c279e555e2f880465193aac1a0b1c2e4b996c1c63dae08cca437b2437198a', 'landing original bundle differs'
+        assert ports_by_name == {'direct': 32741, 'warp': 32742, 'api': 32743} and client_port == 34747, 'landing ports differ'
     ports = [*ports_by_name.values(), client_port]
     server_ports = [ports_by_name[k] for k in ('direct', 'warp', 'api')]
-    normal = manifest['source']['normal_baseline']
+    normal = target['normal_baseline']
     out = Path(args.out).resolve()
     if not args.release and not args.collect:
         assert spec['state'] == 'prepared_not_started', 'remote seam already started'
