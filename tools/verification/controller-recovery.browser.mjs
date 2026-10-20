@@ -113,6 +113,11 @@ try {
     await capture('post-backup-manual-reset');
   } else if (mode === 'disable') {
     await openClient();
+    // A future plan still acquires the original B write lock every second.
+    // Explicitly close this post-backup center plan through the normal UI;
+    // R1-A must restore the original downloaded future plan unchanged.
+    assert.equal(await page.getByLabel('启用 B 固定自动周期', { exact: true }).isChecked(), true);
+    await page.getByLabel('启用 B 固定自动周期', { exact: true }).uncheck();
     await page.getByLabel('B enabled', { exact: true }).selectOption('false');
     await action('PATCH', '/api/v1/clients/' + fixture.client_id + '/traffic-policy', () => page.getByRole('button', { name: '保存并同步策略', exact: true }).click());
     await capture('post-backup-disabled');

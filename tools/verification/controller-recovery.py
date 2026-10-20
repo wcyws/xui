@@ -293,7 +293,16 @@ class Proof:
                        'record("start")\np=subprocess.Popen(command,shell=True,executable="/bin/sh",start_new_session=True)\n'
                        'def stop(sig,frame):\n try:os.killpg(p.pid,signal.SIGTERM)\n except ProcessLookupError:pass\n'
                        'signal.signal(signal.SIGTERM,stop)\nsignal.signal(signal.SIGHUP,stop)\n'
-                       'code=p.wait()\nrecord("end",code)\nraise SystemExit(code)\n')
+                       'code=p.wait()\n'
+                       '# One real snapshot has completed; forward its unchanged output but hold only the SSH exit acknowledgement.\n'
+                       'if command=="xnode snapshot --json" and code==0:\n'
+                       ' try:os.unlink(' + repr(self.remote + '/hold-next-snapshot') + ');hold=True\n'
+                       ' except FileNotFoundError:hold=False\n'
+                       ' if hold:\n'
+                       '  record("snapshot_result_ready",code)\n'
+                       '  with open(' + repr(self.remote + '/snapshot-release.fifo') + ') as gate:gate.read(1)\n'
+                       '  record("snapshot_result_released",code)\n'
+                       'record("end",code)\nraise SystemExit(code)\n')
         self.upload('ssh-command', ssh_command.encode(), 0o755)
         ssh_config = ('Port ' + str(self.f['remote_ssh_port']) + '\nListenAddress 0.0.0.0\nHostKey ' + self.remote + '/host_key\n'
                       'PidFile ' + self.remote + '/sshd.pid\nAuthorizedKeysFile ' + self.remote + '/authorized_keys\n'
@@ -382,7 +391,7 @@ class Proof:
         self.http('POST', '/api/v1/clients/' + self.witness_id + '/assign', 'prepare-probe-witness-binding', value={
             'node_id': self.node_id, 'inbound_ids': ['recovery-inbound'], 'enabled': True})
         self.http('PATCH', '/api/v1/clients/' + self.witness_id + '/traffic-policy', 'prepare-probe-witness-B', value={
-            'quota_bytes': int(self.f['quota_bytes']) * 2, 'enabled': True, 'reset_policy': self.fixed_policy})
+            'quota_bytes': int(self.f['quota_bytes']) * 2, 'enabled': True, 'reset_policy': None})
         pushed = self.http('POST', '/api/v1/nodes/' + self.node_id + '/push', 'prepare-push', value={}, expected=202)
         result = self.task(pushed, 'push-result')
         if result['status'] != 'succeeded':
@@ -437,6 +446,32 @@ class Proof:
                     'watermarks': db.execute('SELECT node_id,uplink_high_watermark,downlink_high_watermark,source,source_updated_at,received_at FROM client_contribution_watermarks WHERE client_id=? ORDER BY node_id', (self.client_id,)).fetchall(),
                     'history': db.execute('SELECT * FROM client_contribution_history WHERE client_id=? ORDER BY event_id', (self.client_id,)).fetchall()}
 
+    def pending_snapshot(self):
+        code = ('import json;rows=[json.loads(x) for x in open(' + repr(self.remote + '/ssh-commands.jsonl') + ')];'
+                'ended={x["pid"] for x in rows if x["event"]=="end"};'
+                'print(json.dumps([x for x in rows if x["event"]=="snapshot_result_ready" and x["pid"] not in ended]))')
+        return json.loads(self.remote_command('python3 -c ' + shlex.quote(code), 'pending-production-snapshot', namespace=True))
+
+    def hold_next_snapshot(self):
+        # The normal scheduled C22 command runs the actual xnode/Agent and
+        # forwards its bytes. Only its SSH exit acknowledgement waits on this
+        # one-use external input. No F11/storage has run for that observation.
+        self.remote_command('mkfifo ' + self.remote + '/snapshot-release.fifo\ntouch ' + self.remote + '/hold-next-snapshot',
+                            'prepare-one-snapshot-exit-input', namespace=True)
+        self.snapshot_fifo = True
+        held = wait_for(self.pending_snapshot, 35, 'actual scheduled snapshot completed with SSH caller still pending')
+        self.save('actual-pending-c22-before-preparation.json', {'at': stamp(), 'commands': held,
+                                                               'boundary': 'original Node bytes/exit0; only SSH exit acknowledgement held by external FIFO'})
+
+    def release_snapshot(self, name):
+        # Atomic unlink distinguishes an unconsumed input from an actual
+        # pending acknowledgement, including cleanup before C22 has run.
+        code = ('import os\ntry:os.unlink(' + repr(self.remote + '/hold-next-snapshot') + ')\n'
+                'except FileNotFoundError:\n'
+                ' with open(' + repr(self.remote + '/snapshot-release.fifo') + ',"w") as gate:gate.write("release")\n')
+        self.remote_command('timeout 2 python3 -c ' + shlex.quote(code), name, namespace=True)
+        self.snapshot_fifo = False
+
     def start_active_holders(self):
         # The endpoint is a real deliberately silent TCP peer in the owned
         # Node namespace. The official short-lived Core must actually start,
@@ -450,10 +485,33 @@ class Proof:
                   'while True:\n c,_=s.accept();threading.Thread(target=handle,args=(c,),daemon=True).start()\n')
         self.upload('silent-peer', silent.encode(), 0o755)
         self.remote_command('nohup ' + self.remote + '/silent-peer >' + self.remote + '/silent-peer.log 2>&1 </dev/null & echo $! >' + self.remote + '/silent-peer.pid', 'start-owned-probe-peer', namespace=True)
-        # Observe a real due B transaction in the original production loop.
-        due = dt.datetime.now(UTC) + dt.timedelta(seconds=1.5)
-        self.http('PATCH', '/api/v1/clients/' + self.witness_id + '/traffic-policy', 'actual-due-B-plan', value={
-            'reset_policy': {'kind': 'fixed', 'first_reset_at': due.isoformat().replace('+00:00', 'Z'), 'interval_seconds': 86400}})
+        # A future B plan is still a writer: resetDue locks its policy before
+        # checking its due time. Explicit normal post-backup edits leave no
+        # active plans here. C22 is pending before its storage stage, and no
+        # accepted unfinished Task exists. Do the single selection write now.
+        with sqlite3.connect(self.database) as db:
+            plans = db.execute('SELECT client_id,reset_policy FROM client_quota_policies WHERE reset_policy IS NOT NULL').fetchall()
+            unfinished = db.execute("SELECT id,kind,status FROM tasks WHERE status IN ('queued','running')").fetchall()
+            probes = db.execute('SELECT node_id,inbound_id,attempt_at FROM node_proxy_probes').fetchall()
+        pending = self.pending_snapshot()
+        self.save('probe-selection-preparation-boundary.json', {'at': stamp(), 'active_fixed_plans': plans,
+                                                              'unfinished_tasks': unfinished, 'existing_probes': probes, 'pending_c22': pending})
+        if plans or unfinished or probes or len(pending) != 1:
+            raise AssertionError('single probe selection write lacks its observed preparation boundary')
+        self.http('PUT', '/api/v1/nodes/' + self.node_id + '/probe-selections', 'active-probe-selection', value={'selections': [{
+            'node_id': self.node_id, 'inbound_id': 'recovery-inbound', 'client_id': self.witness_id,
+            'advertised': {'host': self.node_host, 'port': self.f['remote_port_range'][2]}, 'tls': {'server_name': ''}}]})
+        def official_children():
+            rows = []
+            for proc in pathlib.Path('/proc').glob('[0-9]*/cmdline'):
+                try:
+                    argv = proc.read_bytes().split(b'\0')
+                    if argv[0] == str(pathlib.Path(self.args.core).resolve()).encode() and b'run' in argv and any(str(self.out).encode() in v for v in argv):
+                        rows.append({'pid': int(proc.parent.name), 'argv': [x.decode() for x in argv if x]})
+                except (OSError, IndexError):
+                    pass
+            return rows or False
+        self.old_proxy_children = wait_for(official_children, 8, 'actual official proxy client process')
         self.remote_command('mkfifo ' + self.remote + '/active-task.fifo', 'prepare-long-task-input', namespace=True)
         self.active_fifo = True
         self.long_task = self.http('POST', '/api/v1/nodes/' + self.node_id + '/commands', 'active-long-task-admission', value={
@@ -478,38 +536,32 @@ class Proof:
         self.sse_thread.start()
         if not self.sse_first.wait(10):
             raise RuntimeError('real SSE did not deliver the running original Task')
-        # Wait for an actual C22 snapshot while no manual probe exists yet.
-        # This observes the original scheduler; it does not change its clock.
-        def active_poll():
-            code = ('import json;rows=[json.loads(x) for x in open(' + repr(self.remote + '/ssh-commands.jsonl') + ')];'
-                    'ended={x["pid"] for x in rows if x["event"]=="end"};'
-                    'print(json.dumps([x for x in rows if x["event"]=="start" and x["pid"] not in ended and x["command"]=="xnode snapshot --json"]))')
-            values = json.loads(self.remote_command('python3 -c ' + shlex.quote(code), 'active-production-poll', namespace=True))
-            return values or False
-        poll = wait_for(active_poll, 35, 'original C22 snapshot actually in flight')
-        self.http('PUT', '/api/v1/nodes/' + self.node_id + '/probe-selections', 'active-probe-selection', value={'selections': [{
-            'node_id': self.node_id, 'inbound_id': 'recovery-inbound', 'client_id': self.witness_id,
-            'advertised': {'host': self.node_host, 'port': self.f['remote_port_range'][2]}, 'tls': {'server_name': ''}}]})
-        def official_children():
-            rows = []
-            for proc in pathlib.Path('/proc').glob('[0-9]*/cmdline'):
-                try:
-                    argv = proc.read_bytes().split(b'\0')
-                    if argv[0] == str(pathlib.Path(self.args.core).resolve()).encode() and b'run' in argv and any(str(self.out).encode() in v for v in argv):
-                        rows.append({'pid': int(proc.parent.name), 'argv': [x.decode() for x in argv if x]})
-                except (OSError, IndexError):
-                    pass
-            return rows or False
-        self.old_proxy_children = wait_for(official_children, 8, 'actual official proxy client process')
+        # Only after the real proxy and long Task are established, enable one
+        # actual due B plan. Wait for its complete original sync receipt, not
+        # just the earlier reset commit; no write is retried.
+        due = dt.datetime.now(UTC) + dt.timedelta(seconds=1.5)
+        self.http('PATCH', '/api/v1/clients/' + self.witness_id + '/traffic-policy', 'actual-due-B-plan', value={
+            'reset_policy': {'kind': 'fixed', 'first_reset_at': due.isoformat().replace('+00:00', 'Z'), 'interval_seconds': 86400}})
+        def finished_cycle():
+            with sqlite3.connect(self.database) as db:
+                row = db.execute('SELECT * FROM client_cycle_state WHERE client_id=?', (self.witness_id,)).fetchone()
+            if row and row[5]:
+                receipt = json.loads(row[5])
+                if receipt.get('sync_recorded_at') and receipt.get('sync_error') is None and row[6] is None:
+                    return row
+            return False
+        cycle = wait_for(finished_cycle, 10, 'actual original due B loop reset and final sync receipt')
         self.manual_probe = self.http('POST', '/api/v1/nodes/' + self.node_id + '/probe', 'active-manual-probe-admission', data=b'', expected=202)
         probe = self.http('GET', '/api/v1/tasks/' + self.manual_probe['id'], 'active-manual-probe')
         if probe['status'] != 'queued':
             raise AssertionError('original ordered Dispatcher did not retain the probe behind the actual long Task')
-        with sqlite3.connect(self.database) as db:
-            cycle = db.execute('SELECT * FROM client_cycle_state WHERE client_id=?', (self.witness_id,)).fetchone()
-        if cycle is None or cycle[3] is None:
-            raise AssertionError('actual original due B loop did not commit')
-        self.save('active-holders-at-admission.json', {'at': stamp(), 'c22_snapshot': poll, 'long_task': self.long_task,
+        poll = self.pending_snapshot()
+        live_proxy = official_children() or []
+        long_task = self.http('GET', '/api/v1/tasks/' + self.long_task['id'], 'active-long-task-at-admission')
+        if (len(poll) != 1 or not {p['pid'] for p in self.old_proxy_children}.issubset({p['pid'] for p in live_proxy})
+                or self.sse_ended.is_set() or long_task['status'] != 'running'):
+            raise AssertionError('actual old C22/proxy/SSE/Task did not remain active at restore admission')
+        self.save('active-holders-at-admission.json', {'at': stamp(), 'c22_snapshot': poll, 'long_task': long_task,
                                                     'sse_received_actual_task': self.sse_first.is_set(), 'sse_ended': self.sse_ended.is_set(),
                                                     'original_due_B_state': cycle, 'official_proxy_children': self.old_proxy_children, 'manual_probe': self.manual_probe})
 
@@ -518,7 +570,7 @@ class Proof:
         # the DB-owning root has not bypassed it, then supply the real command's
         # external input. This is not a replacement session/Task implementation.
         log = self.out / 'controller-initial.stderr'
-        wait_for(lambda: self.sse_ended.is_set() and 'CONTROLLER_HOLDER_DRAINED holder=client_cycles' in log.read_text(), 10, 'old service begins draining with real long Task still in flight')
+        wait_for(lambda: self.sse_ended.is_set() and 'APP_SHUTDOWN component=http' in log.read_text(), 10, 'old HTTP/SSE stops with real C22 and long Task still pending')
         text = log.read_text()
         if 'CONTROLLER_RECOVERY_DB_CLOSED' in text:
             raise AssertionError('root closed DB while original long Task was still in flight')
@@ -530,6 +582,17 @@ class Proof:
         self.save('actual-drain-wait-before-long-task-exit.json', {'at': stamp(), 'actual_old_task': row,
                                                                'center_literal_still_post_backup': name, 'db_not_closed': True,
                                                                'log_prefix': text})
+        self.release_snapshot('finish-real-c22-exit-during-drain')
+        wait_for(lambda: 'CONTROLLER_HOLDER_DRAINED holder=node_polling' in log.read_text()
+                 and 'CONTROLLER_HOLDER_DRAINED holder=client_cycles' in log.read_text(), 10, 'original C22 and B owners finish before releasing the long Task')
+        if 'CONTROLLER_RECOVERY_DB_CLOSED' in log.read_text():
+            raise AssertionError('root bypassed the original long Task after C22 completed')
+        with sqlite3.connect(self.database) as db:
+            after_poll = db.execute('SELECT id,status,payload FROM tasks WHERE id=?', (self.long_task['id'],)).fetchone()
+        if after_poll[1] != 'running':
+            raise AssertionError('original long Task ended before receiving its external input')
+        self.save('actual-drain-wait-after-c22-before-long-task-exit.json', {'at': stamp(), 'actual_old_task': after_poll,
+                                                                        'log_prefix': log.read_text(), 'db_not_closed': True})
         self.remote_command('printf release > ' + self.remote + '/active-task.fifo', 'finish-real-long-task-during-drain', namespace=True)
         self.active_fifo = False
 
@@ -592,8 +655,6 @@ class Proof:
             raise AssertionError('post-backup configuration preparation failed')
         self.traffic(24576, 'post-backup-real-traffic')
         self.browser('mutate')
-        self.http('PATCH', '/api/v1/credentials/' + self.credential_id, 'post-backup-credential-name', value={'name': self.f['credential_after']})
-        self.http('PATCH', '/api/v1/nodes/' + self.node_id, 'post-backup-node-alias', value={'alias': self.f['node_after']})
         reset = json.loads((self.out / 'browser-manual-reset-admission.json').read_text())
         reset_result = self.task(reset, 'post-backup-manual-reset-result')
         if reset_result['payload']['reset_committed'] is not True:
@@ -601,6 +662,9 @@ class Proof:
         self.browser('disable')
         self.traffic(1024, 'post-backup-denied-new-connection', allowed=False)
         time.sleep(1.2)
+        self.hold_next_snapshot()
+        self.http('PATCH', '/api/v1/credentials/' + self.credential_id, 'post-backup-credential-name', value={'name': self.f['credential_after']})
+        self.http('PATCH', '/api/v1/nodes/' + self.node_id, 'post-backup-node-alias', value={'alias': self.f['node_after']})
         current_node = self.node_snapshot('node-current-before-restore')
         traffic = current_node['traffic']
         if traffic['error'] is not None:
@@ -1062,6 +1126,11 @@ after=live(); print(json.dumps({'namespace':namespace,'owned_before':before,'req
 
     def close(self):
         errors = []
+        if getattr(self, 'snapshot_fifo', False) and self.admin and self.keeper:
+            try:
+                self.release_snapshot('release-owned-c22-exit-on-cleanup')
+            except Exception as error:
+                errors.append(str(error))
         if getattr(self, 'active_fifo', False) and self.admin and self.keeper:
             self.remote_command('timeout 2 /bin/sh -c ' + shlex.quote('printf cleanup > ' + self.remote + '/active-task.fifo'), 'release-owned-long-task-on-cleanup', namespace=True, check=False)
             self.active_fifo = False
