@@ -2,7 +2,7 @@
 
 ## 版本、目标与职责
 
-合同 v1.8（2026-10-21；原目标不变，准确集成revision5两个新root各一次串行授权；r3/r4保持耗尽，实际材料与fresh门槛仍先满足），原 [Issue #2147](https://github.com/wcyws/xui/issues/2147)，领域 [#5](https://github.com/wcyws/xui/issues/5)，全局 [#1403](https://github.com/wcyws/xui/issues/1403)。唯一 integrating `PM16-2147` 直属稳定 `SUPERVISOR`；唯一正式 `WORKER-PM16-2147` 直属该 PM，没有辅助 agent。PM 保持 `gpt-6.1-sol/max`；Worker 初始 `gpt-6.1-sol/xhigh`、never/full：账户到原完整 Compiler 的跨域接线与受限内存内的真实 Node 隔离需要共同判断，采用允许的一档升档。配置在创建前确定，不打断在途会话换档。
+合同 v1.9（2026-10-21；原目标/r5授权不变，首场消费后已安全交回，冻结普通ForceCommand持有者修正；仅PM独立场景余1次，实际材料与fresh门槛仍先满足），原 [Issue #2147](https://github.com/wcyws/xui/issues/2147)，领域 [#5](https://github.com/wcyws/xui/issues/5)，全局 [#1403](https://github.com/wcyws/xui/issues/1403)。唯一 integrating `PM16-2147` 直属稳定 `SUPERVISOR`；唯一正式 `WORKER-PM16-2147` 直属该 PM，没有辅助 agent。PM 保持 `gpt-6.1-sol/max`；Worker 初始 `gpt-6.1-sol/xhigh`、never/full：账户到原完整 Compiler 的跨域接线与受限内存内的真实 Node 隔离需要共同判断，采用允许的一档升档。配置在创建前确定，不打断在途会话换档。
 
 一个完整结果：正常 Xray 工作区 Generate / 已有账户 Import → 同次来源的 typed WG → 明确 Add 到新 local outbound → 原 WG/Basic 控件 → 原 Save → 同 DB/key、新 Controller PID/browser profile 实际控件回读 → 原完整 Compiler → 原入站 Basic 显式选 outbound ID → 原网页显式 Push / 真实 applied → 该原用户入口经 WARP 出网。Worker 随交可运行材料；PM 独立不同输入本人亲验、同一产品 PR 合并和唯一 Worker 验收/资源交清均属于原目标。没有批准债；注册器、表单、JSON、applied 各自不能替代真实出口。
 
@@ -162,9 +162,21 @@ SUPERVISOR已裁原decision2121：完整`landing-slim-runtime-grant.json` revisi
 
 原Worker只补本地准确r5 binding：FULL_GRANT_SHA256/FULL_PROPOSAL_SHA256、allowlist5和上述唯一两tuple，例件同时更新；解除已被此精确binding替代的全局r4耗尽拒绝，保原run一次性状态、collect/ACK-release同out与完整身份门。旧r4/错SHA/错root/错端口等仍须实际拒绝；不增加grant选择平台、宽松兼容或新参数。Worker交完整diff、真实本地正反例和准确callee阅读；PM审实际最终源，准备每场immutable manifest/新aux，全部门槛满足即直接执行，无第二技术审批。
 
-实际binding已集成`89ffb398`，PM完整审连续源/35项本地证据，亲核自有首场manifest接受、旧r4和前场尚未返回的PM draft拒绝；五旧REMOTE/slim boot/collect/aux及原workflow其余AST保持。首场新out仅复用Worker原两封存来源，零Generate/GET；14份原SQLite快照全schema/行/BLOB、原key/来源/full14及Save仅目标三列+1均独立核，14份新aux实际18524bytes、manifest SHA `22c81a5c6e1cf5d991e6003e66a8c2be7a27d33ce3625817744f2004427ddeaf`，逐文件及transfer/adapter/guard/新隔离key/API/client/unit关联已核。准确原件取PM `.local/normal-warp/worker-pine-slim-full-caller-01/`及`worker-pine-slim-prepared-review-safe.json`。此为本地准备事实，r5仍未分配；真实post-exec/private bootstrap、完整192MiB fit及用户业务结果仍待每场fresh门槛和实际运行，不拿本地准备冒成功。
+实际binding已集成`89ffb398`，PM完整审连续源/35项本地证据，亲核自有首场manifest接受、旧r4和前场尚未返回的PM draft拒绝；五旧REMOTE/slim boot/collect/aux及原workflow其余AST保持。首场新out仅复用Worker原两封存来源，零Generate/GET；14份原SQLite快照全schema/行/BLOB、原key/来源/full14及Save仅目标三列+1均独立核，14份新aux实际18524bytes、manifest SHA `22c81a5c6e1cf5d991e6003e66a8c2be7a27d33ce3625817744f2004427ddeaf`，逐文件及transfer/adapter/guard/新隔离key/API/client/unit关联已核。准确原件取PM `.local/normal-warp/worker-pine-slim-full-caller-01/`及`worker-pine-slim-prepared-review-safe.json`。这是当时的派前准备事实；其后实际运行和当前次数取下节v1.9，不能用准备结果冒完整成功。
 
 两场各复用owner原封正常UI两来源/DB-key/whole14预期，不新增Generate/GET、不改旧oracle/endpoint/最终JSON；所有compiled WG在任何config-test/start前严格userspace true。原Web Push/Task/Agent-owner/Core lifetime、真实TCP WARP on/UDP、A/B实增量与禁用/Node施限重建恢复、错误peer失败和纠正、全库声明写集、独立原件完整读/hash-ACK后精确释放均保持。每次失败停该场新步骤、保unique RPC exit/stdout/stderr及同次RSS/唯一原件，安全核读后才交回；每场报告actual consumed/remaining/active，不能重开r3/r4或用新out规避一次限额。完整独立验收/同一PR merge与Worker/资源生命周期交清后才delivered。
+
+### r5首场结果与普通命令持有者修正（v1.9）
+
+首场Worker-input已由PM真实执行：sleep keeper的post-exec/private tmpfs/cgroup完整身份成立，原正常WebPush同Task及Core lifetime/初始完整Compiler JSON关联成立；原用户direct off、WARP TCP on和同路UDP-DNS成功。Node A/用户B/中心cycle真实增长，B禁用拒绝/恢复、A施限拒绝/原Push重建仍拒绝及policy恢复成立。错误peer经原控件Save/Push真实applied，但client-ready同次12PID RSS208359424>201326592即停，尚无错误peer拒绝和纠正恢复。初始完整JSON等原Compiler；受限重建仅按原`quota.matchEffectiveConfig`过滤两VLESS入站用户，不能误要求它等未施限配置。
+
+84归档原件80086271bytes/SHA `2efb7a545013653667702b948c5aadf802b867eb1cc7c8484044fbf57bf7cef7`、21收到RPC记录及两份全schema/行/BLOB网络快照已独立核读/hash；原账户/key/三binary/base/immutable aux保全，实际device_id/access_token不进整库。PM明确0600 ACK后已精确释放全部新资源，normal PID-start-exe-config/443/DNS/parent存在和值保持。准确安全交回取该out的`pm-safety-return-safe.json`；r5 consumed1/remaining1仅PM独立input/active0，不重放Worker02。旧本地审计中对受限effective配置和合并curl stderr的两项过强断言，均已保留原checker/失败说明，按完整原provider/调用单元核清，不改产品或原件。
+
+PM已完整核所选`prepare_node` ForceCommand/exec单元、现full guard/collect/RPC及原`sshtransport.Run`完整stdout/stderr/SSH session.Wait/ExitStatus链。峰值PID51483与原SSH命令记录对应，其Python占17395712bytes；不把derived kind=other解释成snapshot。`-S`本地3对实测仅噪声差，排除。复用同一原native exec原语的本地实测约16.6MB Python→1.9MB dash、同PID/start/ns/cgroup，二进制流/退出37及pidfd TERM语义可核；这只证明本地原语，不冒真实SSH/SFTP或完整fit。
+
+唯一Worker只在原`full_auxiliary`生成的ForceCommand做最小采用：保原PATH/API、完整`service_guard()`和真实自身身份记录、原`SSH_ORIGINAL_COMMAND`及start记录；通过全部guard后用`os.execv('/bin/sh',['sh','-c',command])`接续原同一shell命令，stdio和退出状态交给原OpenSSH/Controller provider。不要再保留一个Python Popen/wait/转发signal的中间持有者；原start是exec前事实，不能伪造native命令的end或post-exec身份，正常SSH返回仍是原Run的完整输出/exit。保Core owner/adapter/guard、monitor、原RPC唯一原件、strict RSS、pidfd精确collect和独立ACK-release全部不变；不新写launcher/daemon/可选平台，不停生产polling、不移client、不调Go/Python参数或放松预算，不改五旧REMOTE/现slim boot/用户编译/政策/peer业务和r5精确tuple。原guard完整单元保留，不借此清理其它代码。
+
+Worker完整读以上实际使用单元后交最小连续commit和必要本地真实exec/二进制stdin-stdout/stderr/非零退出/同PID-start-ns-cgroup及信号行为；实际完整guard在host/未知live/关联不合时必须在exec前拒绝。明确正向private guard/SSH/SFTP及完整192MiB fit仍未知，不用stub假通过。新aux仅ssh-command内容变动应准确列size/hash；其它13份、guard/adapter/全部业务调用和原件不动。PM审最终源后，以本人原不同账户两来源在全新PM out生成准确新aux/immutable manifest，每场fresh门槛满足直接用唯一剩余PM02原场景亲验；无新资源、依赖、审批或Worker远端权。
 
 ## 随交材料、PM 独立输入与最小验收
 
