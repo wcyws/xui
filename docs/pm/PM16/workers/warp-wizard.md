@@ -2,13 +2,13 @@
 
 ## 版本、目标与职责
 
-合同 v1.9（2026-10-21；原目标/r5授权不变，首场消费后已安全交回，冻结普通ForceCommand持有者修正；仅PM独立场景余1次，实际材料与fresh门槛仍先满足），原 [Issue #2147](https://github.com/wcyws/xui/issues/2147)，领域 [#5](https://github.com/wcyws/xui/issues/5)，全局 [#1403](https://github.com/wcyws/xui/issues/1403)。唯一 integrating `PM16-2147` 直属稳定 `SUPERVISOR`；唯一正式 `WORKER-PM16-2147` 直属该 PM，没有辅助 agent。PM 保持 `gpt-6.1-sol/max`；Worker 初始 `gpt-6.1-sol/xhigh`、never/full：账户到原完整 Compiler 的跨域接线与受限内存内的真实 Node 隔离需要共同判断，采用允许的一档升档。配置在创建前确定，不打断在途会话换档。
+合同 v1.10（2026-10-21；原目标不变，r5两场已消费并安全交回、remaining0/active0；准确后续资源提案待原owner裁决，不是运行授权），原 [Issue #2147](https://github.com/wcyws/xui/issues/2147)，领域 [#5](https://github.com/wcyws/xui/issues/5)，全局 [#1403](https://github.com/wcyws/xui/issues/1403)。唯一 integrating `PM16-2147` 直属稳定 `SUPERVISOR`；唯一正式 `WORKER-PM16-2147` 直属该 PM，没有辅助 agent。PM 保持 `gpt-6.1-sol/max`；Worker 初始 `gpt-6.1-sol/xhigh`、never/full：账户到原完整 Compiler 的跨域接线与受限内存内的真实 Node 隔离需要共同判断，采用允许的一档升档。配置在创建前确定，不打断在途会话换档。
 
 一个完整结果：正常 Xray 工作区 Generate / 已有账户 Import → 同次来源的 typed WG → 明确 Add 到新 local outbound → 原 WG/Basic 控件 → 原 Save → 同 DB/key、新 Controller PID/browser profile 实际控件回读 → 原完整 Compiler → 原入站 Basic 显式选 outbound ID → 原网页显式 Push / 真实 applied → 该原用户入口经 WARP 出网。Worker 随交可运行材料；PM 独立不同输入本人亲验、同一产品 PR 合并和唯一 Worker 验收/资源交清均属于原目标。没有批准债；注册器、表单、JSON、applied 各自不能替代真实出口。
 
 唯一产品分支 `codex/pm16-warp-wizard-2147`，PM assigned `/work/xui/.worktrees/pm16-warp-wizard-2147`，产品基线 `c86f28a4b8c8df5f5992bd3afeb866e449e8a3a5`。PM 发布本合同后从其冻结提交分配 `/work/xui/.worktrees/worker-pm16-warp-wizard-2147` detached；Worker 返回连续小步提交，不建第二分支/PR。准确冻结 head、真实 thread/首 turn/config/env/cwd/list 与启动回执保存于原 Issue 及 PM `.local/normal-warp/worker-created.json`。PM 独占产品分支/current/catalog，Worker 独占其实现树；共享 `/work/xui` 不作产品写入。
 
-原任务与唯一逐文件授权：`/work/xui/.local/supervisor-warp-20261021/pm-task.md`、`pm-allowlist.json` revision5（保留 revision1 产品范围、revision2 PM_INDEX 两格；revision3/4运行均已耗尽交回，现仅revision5两个精确新完整Node场景grant）、`pm-identity.json`、`cycle.md`、`reviewer-result.md/json`、`reviewer-acceptance.md`。本合同冻结普通技术细节，不能扩大它们。Reviewer 已 accepted/归档，不唤醒或重建。新 **PM05 C13-F13 PrepareWARPParameters(ctx,input)**、两个 runtime 字段和 catalog 双边已经上级冻结；报告中的“建议/待冻结”是历史观察。
+原任务与唯一逐文件授权：`/work/xui/.local/supervisor-warp-20261021/pm-task.md`、`pm-allowlist.json` revision5（保留 revision1 产品范围、revision2 PM_INDEX 两格；revision3/4/5运行均已耗尽交回，尚无新运行权）、`pm-identity.json`、`cycle.md`、`reviewer-result.md/json`、`reviewer-acceptance.md`。本合同冻结普通技术细节，不能扩大它们。Reviewer 已 accepted/归档，不唤醒或重建。新 **PM05 C13-F13 PrepareWARPParameters(ctx,input)**、两个 runtime 字段和 catalog 双边已经上级冻结；报告中的“建议/待冻结”是历史观察。
 
 ## 适用读取、用户提醒与真实调用链
 
@@ -179,6 +179,18 @@ PM已完整核所选`prepare_node` ForceCommand/exec单元、现full guard/colle
 Worker完整读以上实际使用单元后交最小连续commit和必要本地真实exec/二进制stdin-stdout/stderr/非零退出/同PID-start-ns-cgroup及信号行为；实际完整guard在host/未知live/关联不合时必须在exec前拒绝。明确正向private guard/SSH/SFTP及完整192MiB fit仍未知，不用stub假通过。新aux仅ssh-command内容变动应准确列size/hash；其它13份、guard/adapter/全部业务调用和原件不动。PM审最终源后，以本人原不同账户两来源在全新PM out生成准确新aux/immutable manifest，每场fresh门槛满足直接用唯一剩余PM02原场景亲验；无新资源、依赖、审批或Worker远端权。
 
 指令17已由原Worker连续`4802757d4a5e9fd0bd92aa0cb785dc9797f06c82`交回并集成`1e65d0f9`；完整diff仅两个材料2增6删，整个其它模块AST与原guard完整单元不变。PM在独立新out亲跑6组实际本地检查：262152bytes二进制stdin/stdout、1034bytes二进制stderr逐字节相等/native exit37、同PID-start-ns-cgroup及pidfd TERM/reap，4种实际完整guard拒绝前不执行marker。固定synthetic ssh-command为694bytes/SHA `d8f1525efc4680cdfff07a3391151663af5facb6bdeda8dd77f9e6cb0458dbc9`，不是PM实际root/key的aux。准确原件取PM`.local/normal-warp/pm-guarded-native-local-01/`；正向private native handoff/真实SSH-SFTP/完整192MiB fit仍未证，仍按上一段本人新prepare/实际aux/immutable manifest/fresh后使用唯一剩余PM02。
+
+### r5本人独立结果、原件交回与后续资源提案（v1.10）
+
+指令17最小源/current已`8bb168a9`发布。PM本人原不同账户/input的PM02正常新prepare复用旧Import/Generate来源，零账户请求；8份原SQLite快照全schema/行/BLOB、原DB-key及预封whole14 SHA `6a23c489173ba5b72f3cb073b23abf3102e70bf041feaae4e0d348c53001f053`保持，实际14份aux18178bytes/manifest SHA `8f49178ee6f2971676e4aecbb49a4f73a07b8552192664169ed116a007987ef5`和immutable清单完整核验。fresh645451776>=603979776及正常/parent存在和值/空闲端口/root/工具/隔离门均满足后，仅本人执行一次原PM02。真实sleep57122/start167139174/private namespace4026532285，原网页3Task/applied、相同Core lifetime及各阶段完整配置关联成立；direct off、WARP TCP on/UDP-DNS、A/B/center增量、B禁用拒绝/恢复、A施限及重建仍拒绝/政策恢复均成立。PM派前非零history `[141,61,37,19]`/`[351,249,101]`与两quota954321876/845321769保留，实际center为 `[1600,7980,1496,7938]`。
+
+错误peer原控件Save/Push已applied；请求已spawn curl，在wait同次12PID RSS203640832>201326592停止，trace为空、无请求exit/peer拒绝和纠正恢复证明，不能套用首场“curl前停止”的描述。真实SSH start PID58182/start167148976在同次内核峰为dash，历史guard记录是同PID/start/ns的Python；完整原native handoff及正常SSH/SFTP Push已亲证。另有任务内Python58232的准确身份/关联记录，但无cmdline/PPID原件证明其语义调用者，不冒snapshot或root cause；完整192MiB fit仍未证。
+
+85归档原件80085017bytes/SHA `548242d59070bc487e6079bda215b98ec70858e96107b5358685f249e5f27ef4`、21收到RPC（含唯一失败8af8de7991174ddfb185eda836c75690完整stderr）和两网络全库快照已独立全读/hash；原quota、历史、账户/key/base/三binary/immutable aux保全。明确四字段0600 ACK后原release exit0；normal Agent/Core/443 PID-start-exe-config、DNS及parent存在和值保持，新root/cgroup/端口全清。准确结果为PM`.local/normal-warp/pm-maple-slim-full-caller-01/pm-safety-return-safe.json`；r3/r4/r5均耗尽、remaining0/active0。完整peer拒绝/纠正恢复与PM独立全链、accept/同PR merge/Worker生命周期仍未完成。
+
+原owner `SUPERVISOR` 待裁资源提案为PM`.local/normal-warp/landing-budget-full-runtime-proposal.json` revision1/SHA `0667d41e7e95d2b600dfad21596df81e1c27e993c2e8393e0d5c222401c99366`：仅两个新`worker-pine-full-2147-03`后`pm-maple-full-2147-03`精确root/cgroup，各一次串行，端口/原封来源/whole14/三binary/base/sleep/全部业务步骤保持，远端仍仅PM。RSS提案208MiB218103808、child memory464MiB486539264、fresh592MiB620756992；tmpfs256MiB/normal余量128MiB/swap0/pids96/aux64KiB/runtime8MiB/archive96MiB/1200s/单请求25s/无自动重试均不变。256+208=464，+128=592，static235846621<=268435456；释放后实际Mem623693824只比提案门槛多2936832bytes，不能预设未来容量或完整fit。每场仍须fresh门槛全部成立，低于阈值停对应分配，不改parent或循环等资源。
+
+普通材料技术已核清并冻结：若原任务取得上述明确新grant/revision6，仅在原两个材料做新grant/proposal SHA、revision、-03两tuple和`full_specification`中208/464/592三个精确数值绑定；其它完整guard/adapter/monitor/strict RSS/unique RPC/collect/ACK-release、五旧REMOTE和业务调用不变，无新launcher、参数、依赖或账户动作。新grant前现代码仍rev5、无-03运行权；新grant后原Worker本地交准确绑定及正反例，PM完整审源、各自新prepare实际aux/immutable manifest和fresh门满足即自主执行，不再索技术审批。资源裁决的解除条件为原SUPERVISOR明确更新原allowlist/task及准确grant，或给同一完整生产链的另一有界资源；只停受影响runtime，独立工作继续。
 
 ## 随交材料、PM 独立输入与最小验收
 

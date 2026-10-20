@@ -2,15 +2,15 @@
 
 ## 当前任务：正常 WARP 完整能力 #2147
 
-[完整合同 v1.9](workers/warp-wizard.md)冻结账户 Generate/Import、原local编辑保存编译和真实入口应用出口这一个结果，逐文件/current/catalog范围取原pm-allowlist revision5，产品范围仍revision1、导航仅revision2两格；revision3/4运行均已消费并交回，现仅revision5两个精确新root/cgroup各一次串行，全部远端仅PM。准确scope/限额/原grant绑定取合同v1.8；PM审actual材料/adapter/新auxiliary immutable manifest及每场fresh容量/正常身份门槛仍须先满足，满足后直接运行，无第二技术审批。PM先发布合同和独立 `pm-maple-2147` 新账户来源/DB-key-profile/预期，创建唯一正式 detached Worker。Worker初始Sol/xhigh：跨域账户→原Compiler接线及受限资源隔离需共同判断；不设辅助agent或第二产品分支。
+[完整合同 v1.10](workers/warp-wizard.md)保持正常WARP账户Generate/Import、原typed编辑保存/同库新PID-profile回读/完整14编译、显式路由/原WebPush-applied/真实用户出口这一个结果。产品逐文件范围仍原pm-allowlist revision1，导航仅revision2两格；唯一PM/原正式Worker/产品PR2148不变，无辅助agent。PM Sol/max，Worker Sol/xhigh/never-full、原detached连续提交，所有远端始终仅PM。
 
-PM独立首接缝事实保持：source同产物WARP超时，landing Core-only同一原bundle direct off/WARP on，原件核验/ACK/精确释放完成，不预设root cause。原r4两场完整Node现均已执行交回：Worker输入场景在direct off后WARP阶段RSS205803520>192MiB停止；PM不同输入场景在首个direct阶段RSS205553664>192MiB停止；两场原WebPush同Task真实applied及Core lifetime/full Compiler JSON关联成立，完整用户出口仍未证。第二场同次逐PID峰和两个失败RPC stderr保全，消失/proc PID的collect错误经只读精确核实后原out收集成功；57/56原件独立hash/ACK后精确释放、normal全指纹保持。r4剩余0/active0，不能借新out重用已消费root。指令15本地修正已集成`7ecd6ab7`且PM独立9+7+3项通过，原预算/生产链/5旧REMOTE及aux生成单元保持；r5精确binding已89ffb398集成，首场正常Generate来源经原WebPush已真实用户WARP TCP/UDP、A/B增量与禁用/施限重建拒绝/政策恢复；错误peer client-ready RSS208359424>192MiB停，peer拒绝/纠正未达。84原件/21RPC及两网络全库快照独立核读、ACK后精确释放，normal全指纹保持。仅PM独立input原场景余1/active0；原Worker按v1.9仅本地做guard后native exec去等待解释器，严格预算/原生产链/身份和保全保持。PM审新源/新aux/immutable manifest/fresh后自主用原剩余场景亲验，不重放Worker或另审批。
+正常provider/typed字段/Wizard和Page已集成并有定向检查/production构建；PM本人不同账户/input的Import、一次Generate、invalid-token保全、Save/同DB-key新PID-profile实控件和whole14、19份全SQLite核验已完成。runtime仅复用各自原两封存来源，不重复账户请求或改oracle/最终JSON；所有compiled WG在config-test/start前均显式userspace true。
 
-v1.9最小材料已集成`1e65d0f9`（原Worker连续`4802757d`），PM独立新out的6组真实本地检查通过，二进制透明/非零exit/同PID-start-ns-cgroup及pidfd退出、完整guard拒绝均有原件。完整其它模块AST与13份aux生成代码不变；正向private native handoff/真实SSH-SFTP/完整192MiB fit仍未知。PM以自己原两封存来源/DB-key/whole14新prepare，核实际新aux和immutable manifest及每场fresh后直接执行唯一剩余PM02，不重放Worker输入或账户动作。
+r5首场Worker输入和随后PM独立输入均已实证原WebPush同Task/applied/Core lifetime及阶段完整配置、WARP TCP/UDP、真实A/B/center增量和B禁用/A施限受限重建拒绝及政策恢复。首场错误peer ready RSS208359424>192MiB；本人场景已spawn curl，在wait RSS203640832>192MiB，均停止后续新步骤，无peer拒绝/纠正恢复证明。native命令接续材料已集成且本地6组和远端同PID/start/ns/原SSH-SFTP链已核，完整192MiB fit未证。两场84/85归档及各21RPC、全库原件已独立全读/hash、明确ACK后精确释放，normal全指纹和parent存在和值保持。r3/r4/r5全耗尽、remaining0/active0。
 
-先交provider/typed runtime fields/原完整Compiler可运行材料，PM已亲证原固定3x-ui注册/GET200后，再本人用同次账户核官方Core userspace真实trace与direct；继而完成正常浏览器Generate/Import、明确Add、原控件Save/同库新PID-profile回读及完整Compile，显式ID路由/原网页Push-applied/真实用户TCP-UDP出口与最小限制、失败恢复。Worker随交同一参数化材料；PM用不同输入本人独立验收，同一PR整理必要current/catalog并merge，管理Worker业务验收/自然终态/归档请求及资源实交后，完整目标才delivered。source Available0/新tmpfs精确manifest/正常服务与旧原件保全仍是本轮运行前提；checkpoint供纠偏，无事实gate自动继续。
+下一资源依赖沿原SUPERVISOR裁决：提案SHA0667d41e仅两个新-03 root/cgroup，各一次串行、RSS208MiB+tmpfs256MiB=child464MiB，再保128MiB正常余量=fresh592MiB；其它所有限额/账户/网络/依赖/业务/原件边界保持。实际post Mem623693824距提案门槛仅2936832bytes，每场仍须真实fresh，不循环等资源或改parent。提案不是授权；新grant后原Worker只补合同冻结的精确SHA/revision/tuple及208/464/592三值绑定，PM审最终源、新prepare实际aux/immutable manifest和fresh满足即自主执行，无第二技术审批。
 
-正常consumer段已由PM本人不同账户/input首次独立亲跑：原Import和一次新Generate、同次原件、Add/原WG-Basic显式ID路由/Save/同DB-key新PID-profile实控件回读、未Save及saved完整14预封比对均通过，Import含真实invalid-token503保全。19份SQLite全schema/26表/行/BLOB独立核对，Save仅目标三列+1，账户device_id/access_token不进整库；非零A/B/history是保留fixture，不冒运行增量。第二来源曾在注册前bind探测失败，原失败保留，Generate仅执行一次，已完成来源只复用。Worker早前自有两来源证据及14份runtime准备快照核验保持；首个r4实际运行的57原件/ACK-release/normal保全取PM安全交回。当前仍须完整WARP用户TCP-UDP/A-B/施限和错误peer恢复、PM独立远端最终验收，再同一PR merge/Worker生命周期与资源交清。
+完整peer失败纠正恢复、PM本人不同输入全链最终验收仍须实证，随后同一PR整理必要current/catalog、merge及原Worker业务验收/自然终态/归档请求和资源实交，完整目标才delivered。只停受影响runtime，独立源/材料审阅和原链状态工作继续；准备、applied、部分WARP成功或资源交回各自不冒完整交付。历次完整事实和准确原件只取唯一合同及本题`.local/normal-warp/`。
 
 ## 已交两 P0 入站显式本地单删与独立 Binding #2124
 
