@@ -2,7 +2,7 @@
 
 ## 当前任务：正常 WARP 向导与真实出口 #2147
 
-唯一 integrating `PM16-2147` 直属稳定 `SUPERVISOR`，沿原 [#2147](https://github.com/wcyws/xui/issues/2147) / [#5](https://github.com/wcyws/xui/issues/5) 完成 [唯一合同 v1.3](workers/warp-wizard.md)：正常 Generate / 已有账户 Import → 同次 typed WG → 明确 local Add / 原控件 / Save → 同 DB-key 新 Controller-browser 控件回读 / 原完整 Compile → 显式入口 ID 路由 / 原网页 Push-applied → 真实 WARP 用户出口。一个正式 Worker 承接内聚实现与可运行材料；PM 独立不同账户来源/输入亲验、同一产品 PR 与 current/catalog、merge 及子链资源收口。无批准债，整个目标完成才 delivered。
+唯一 integrating `PM16-2147` 直属稳定 `SUPERVISOR`，沿原 [#2147](https://github.com/wcyws/xui/issues/2147) / [#5](https://github.com/wcyws/xui/issues/5) 完成 [唯一合同 v1.4](workers/warp-wizard.md)：正常 Generate / 已有账户 Import → 同次 typed WG → 明确 local Add / 原控件 / Save → 同 DB-key 新 Controller-browser 控件回读 / 原完整 Compile → 显式入口 ID 路由 / 原网页 Push-applied → 真实 WARP 用户出口。一个正式 Worker 承接内聚实现与可运行材料；PM 独立不同账户来源/输入亲验、同一产品 PR 与 current/catalog、merge 及子链资源收口。无批准债，整个目标完成才 delivered。
 
 新 PM05 C13-F13 账户参数 provider 和原 WG 两个 runtime scalar 已冻结，永久领域 owner 不变。PM 已亲证固定 3x-ui v0a4005 单次注册/同账户 GET 均200及同次来源关联；provider、typed字段、完整Compiler与standalone向导/原控件材料已集成。PM不同原账户在本机及source新隔离的原完整JSON通过Core检查并启动userspace，direct off而WARP超时；同一完整产物其后按revision3一次授权在landing得到direct off、WARP on。PM独立核五原件/归档、ACK及精确释放完成，正常PID-active-config/443/DNS保持；本次landing运行权已耗尽，Worker仍无远端权。原Worker继续正常页面接线及完整本地链/材料；完整consumer/Push出口、UDP/A-B施限和最终亲验仍待完成，不由Core对照冒完整交付。原明文 typed Draft 只存派生运行字段，账户 token/id 不进 Document。旧普通 WG/JSON/所有编辑与原身份/两层账本保持；[计划](PLAN.md#当前任务正常-warp-完整能力-2147)与任务保存准确边界，启动/资源证据在本题 `.local/normal-warp/`。
 

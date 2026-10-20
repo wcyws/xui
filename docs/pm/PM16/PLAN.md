@@ -2,7 +2,7 @@
 
 ## 当前任务：正常 WARP 完整能力 #2147
 
-[完整合同 v1.3](workers/warp-wizard.md)冻结账户 Generate/Import、原local编辑保存编译和真实入口应用出口这一个结果，逐文件/current/catalog范围取原pm-allowlist revision3，产品范围仍revision1、导航仅revision2两格；资源仅增加已完成并交回的一次landing同产物对照。PM先发布合同和独立 `pm-maple-2147` 新账户来源/DB-key-profile/预期，创建唯一正式 detached Worker。Worker初始Sol/xhigh：跨域账户→原Compiler接线及受限资源隔离需共同判断；不设辅助agent或第二产品分支。
+[完整合同 v1.4](workers/warp-wizard.md)冻结账户 Generate/Import、原local编辑保存编译和真实入口应用出口这一个结果，逐文件/current/catalog范围取原pm-allowlist revision3，产品范围仍revision1、导航仅revision2两格；资源仅增加已完成并交回的一次landing同产物对照。剩余完整Node运行材料的本地技术开发按v1.4继续，新的landing完整运行范围尚待原链裁决。PM先发布合同和独立 `pm-maple-2147` 新账户来源/DB-key-profile/预期，创建唯一正式 detached Worker。Worker初始Sol/xhigh：跨域账户→原Compiler接线及受限资源隔离需共同判断；不设辅助agent或第二产品分支。
 
 PM独立首接缝现有真实事实：本机/source同产物WARP超时，landing同一原bundle正常客户端direct off、WARP on；原件独立核验/ACK/精确释放及正常基线保全已完成，不预设root cause。一次landing grant已耗尽且未含Controller/Push/service bridge。原Worker继续正常页面/迟到guard/原Save与重开完整Compile材料，完整真实Push/UDP/A-B与PM最终不同输入亲验仍按原目标完成；需要新增实际运行范围只沿原链交精确资源事实，独立实现继续。
 
