@@ -27,6 +27,7 @@ import (
 	"github.com/wcyws/xui/internal/controller/traffic"
 	"github.com/wcyws/xui/internal/node/deploy"
 	"github.com/wcyws/xui/internal/node/deploy/xrayconfig"
+	"github.com/wcyws/xui/internal/node/events"
 	"github.com/wcyws/xui/internal/node/quota"
 	nodestate "github.com/wcyws/xui/internal/node/state/core"
 	"github.com/wcyws/xui/internal/node/state/counters"
@@ -163,6 +164,7 @@ func TestRelaySavedProvenanceStrictPolicyAndExactMaintenance(t *testing.T) {
 		t.Fatal(err)
 	}
 	eligibility := traffic.NewClientEligibilityService(repository, storetraffic.NewContributionRepository(f.db))
+	packageServiceSets := map[string][]events.PackageServiceMember{}
 	for _, frozen := range []drafts.FrozenCompilation{source, landing} {
 		p, err := traffic.BuildTrafficPolicy(ctx, traffic.NodeQuotaPolicy{NodeID: frozen.Draft.NodeID, QuotaBytes: 1000000, Mode: trafficpolicy.NodeUsageModeSumInOut}, frozen.Compiled, eligibility, time.Now())
 		if err != nil {
@@ -172,6 +174,22 @@ func TestRelaySavedProvenanceStrictPolicyAndExactMaintenance(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
+		packageSource := deploy.CurrentBundleConfig{NodeID: frozen.Draft.NodeID, CompleteConfig: frozen.Compiled.JSON, TrafficPolicyJSON: wire}
+		packageServices, err := events.PackageServices(packageSource)
+		if err != nil {
+			t.Fatal(err)
+		}
+		ordinaryMembers, err := events.PackageMembers(packageSource)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if len(packageServices) != 1 || len(ordinaryMembers) != len(frozen.Compiled.ClientIdentities) {
+			t.Fatal("complete package conflated ordinary and service associations")
+		}
+		if err := f.service.VerifyPackageServices(ctx, frozen.Draft.NodeID, packageServices); err != nil {
+			t.Fatal(err)
+		}
+		packageServiceSets[frozen.Draft.NodeID] = packageServices
 		var root map[string]json.RawMessage
 		if err := json.Unmarshal(wire, &root); err != nil {
 			t.Fatal(err)
@@ -277,6 +295,11 @@ func TestRelaySavedProvenanceStrictPolicyAndExactMaintenance(t *testing.T) {
 			t.Fatal("update rebuilt stable internal state")
 		}
 	}
+	for nodeID, members := range packageServiceSets {
+		if err := f.service.VerifyPackageServices(ctx, nodeID, members); err == nil {
+			t.Fatal("old package revived an incompatible relay version")
+		}
+	}
 	if updated.Link.Version != 2 {
 		t.Fatal("link version did not advance")
 	}
@@ -291,6 +314,11 @@ func TestRelaySavedProvenanceStrictPolicyAndExactMaintenance(t *testing.T) {
 	}
 	if _, err := f.service.DeleteRelayLink(ctx, result.Link.ID); err != nil {
 		t.Fatal(err)
+	}
+	for nodeID, members := range packageServiceSets {
+		if err := f.service.VerifyPackageServices(ctx, nodeID, members); err == nil {
+			t.Fatal("old package revived a deleted relay")
+		}
 	}
 	if len(f.document(t, "source").Document.Outbounds) != 1 || len(f.document(t, "landing").Document.Inbounds) != 0 {
 		t.Fatal("exact owned deletion failed")

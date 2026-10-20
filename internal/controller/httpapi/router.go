@@ -18,18 +18,20 @@ import (
 	exporthttp "github.com/wcyws/xui/internal/controller/httpapi/export"
 	nodehttp "github.com/wcyws/xui/internal/controller/httpapi/nodes"
 	recoveryhttp "github.com/wcyws/xui/internal/controller/httpapi/recovery"
+	relayhttp "github.com/wcyws/xui/internal/controller/httpapi/relay"
 	securityhttp "github.com/wcyws/xui/internal/controller/httpapi/security"
 	systemopshttp "github.com/wcyws/xui/internal/controller/httpapi/systemops"
 	taskhttp "github.com/wcyws/xui/internal/controller/httpapi/tasks"
 	templatehttp "github.com/wcyws/xui/internal/controller/httpapi/templates"
 	traffichttp "github.com/wcyws/xui/internal/controller/httpapi/traffic"
+	domainrelay "github.com/wcyws/xui/internal/controller/relay"
 )
 
 const (
 	// EventRouterBuilt identifies the single construction-time router log.
 	EventRouterBuilt = "HTTP_ROUTER_BUILT"
 
-	routerRouteCount = 81
+	routerRouteCount = 86
 )
 
 // Services is the caller-owned dependency bundle for BuildRouter. It contains
@@ -37,6 +39,8 @@ const (
 // create/list/update/SSH test, Task read/list, and system operation service
 // seams, the optional dashboard summary reader, and the injected SPA handler.
 type Services struct {
+	Relays                     *domainrelay.Service
+	RelayDeployer              *domainrelay.Deployer
 	NodeRecovery               *backup.NodeRecoveryService
 	ControllerRecovery         *backup.RecoveryService
 	Certificates               *domaincertificates.Service
@@ -115,6 +119,11 @@ func BuildRouter(services Services) http.Handler {
 	api.Handle("POST /api/v1/nodes/{id}/backup", recoveryhttp.NewNodeHandler(services.NodeRecovery, "backup"))
 	api.Handle("POST /api/v1/nodes/{id}/restore/preview", recoveryhttp.NewNodeHandler(services.NodeRecovery, "preview"))
 	api.Handle("POST /api/v1/nodes/{id}/restore", recoveryhttp.NewNodeHandler(services.NodeRecovery, "restore"))
+	api.Handle("GET /api/v1/relays", relayhttp.NewHandler(services.Relays, services.RelayDeployer, "list"))
+	api.Handle("POST /api/v1/relays", relayhttp.NewHandler(services.Relays, services.RelayDeployer, "create"))
+	api.Handle("PATCH /api/v1/relays/{id}", relayhttp.NewHandler(services.Relays, services.RelayDeployer, "update"))
+	api.Handle("DELETE /api/v1/relays/{id}", relayhttp.NewHandler(services.Relays, services.RelayDeployer, "delete"))
+	api.Handle("POST /api/v1/relays/{id}/deploy", relayhttp.NewHandler(services.Relays, services.RelayDeployer, "deploy"))
 	api.Handle("GET /api/v1/nodes/{id}/restore/{taskID}/state", recoveryhttp.NewNodeHandler(services.NodeRecovery, "state"))
 	api.Handle("POST /api/v1/backup/controller", recoveryhttp.NewControllerHandler(services.ControllerRecovery, "backup"))
 	api.Handle("POST /api/v1/restore/controller/preview", recoveryhttp.NewControllerHandler(services.ControllerRecovery, "preview"))

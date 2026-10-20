@@ -1,3 +1,4 @@
+import type { RelayView, RelayCreate, RelayConnection, RelayMutation } from './types';
 import type { CloudflareProvider, CreateCloudflareProvider, CertificateHostname, CreateCertificateHostname, CertificateProfile, CreateCertificateProfile, CertificateStatus } from './types';
 import type { ClientTrafficHistory, ClientTrafficHistoryQuery } from './types';
 import type { NodeScopeHistory, NodeScopeHistoryQuery } from './types';
@@ -66,6 +67,12 @@ export interface TaskRecordObserver {
 }
 
 export interface ApiClient {
+  listRelays(): Promise<Result<RelayView[]>>;
+  createRelay(input: RelayCreate): Promise<Result<RelayMutation>>;
+  updateRelay(id: string, patch: Partial<RelayConnection>): Promise<Result<RelayMutation>>;
+  deleteRelay(id: string): Promise<Result<RelayMutation>>;
+  deployRelay(id: string): Promise<Result<TaskRecord[]>>;
+
   backupController(signal?: AbortSignal): Promise<Result<ControllerBackup>>;
   previewControllerRestore(file: File, signal?: AbortSignal): Promise<Result<ControllerRestorePreview>>;
   restoreController(file: File): Promise<Result<TaskRecord>>;

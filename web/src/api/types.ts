@@ -688,7 +688,9 @@ export interface DraftCompilation {
   config: DraftJSONObject;
   json: DraftJSONObject;
   client_identities: { ClientID: string; CoreEmail: string }[] | null;
-  inbound_bindings: { InboundID: string; Tag: string; Protocol: string; ClientIDs: string[] | null }[] | null;
+  service_identities: { ServiceID: string; LinkID: string; Version: number; CoreEmail: string }[] | null;
+  relay_outbounds: { ServiceID: string; LinkID: string; Version: number; OutboundID: string }[] | null;
+  inbound_bindings: { ServiceIDs?: string[] | null; InboundID: string; Tag: string; Protocol: string; ClientIDs: string[] | null }[] | null;
   outbound_identities: { OutboundID: string; Tag: string; Protocol: string }[] | null;
   warnings: { code: string; message: string; object_id?: string; path?: string }[] | null;
   validation: DraftValidation;
@@ -1181,4 +1183,24 @@ export interface NodeRestoreReceipt {
   agent_pid_before: number; agent_pid_after: number; revision_id: string; core_boot_id: string;
   enforcement_complete: boolean; current_preserved: boolean; gap_after: string; original_directory: string;
   error_code?: string;
+}
+
+/** Safe Relay association; internal authentication and REALITY keys are omitted. */
+export interface RelayConnection {
+ landing_address: string; landing_listen: string; landing_port: number;
+ reality_target: string; server_name: string; fingerprint: string; flow: string;
+}
+export interface RelayCreate extends RelayConnection {
+ source_node_id: string; landing_node_id: string; source_inbound_ids: string[];
+ mode: 'vless_raw_reality';
+}
+export interface RelayView {
+ id: string; source_node_id: string; landing_node_id: string;
+ mode: 'vless_raw_reality'; version: number; source_inbound_ids: string[];
+ source_outbound_id: string; landing_inbound_id: string; landing_outbound_id: string;
+ connection: RelayConnection; created_at: string; updated_at: string;
+}
+export interface RelayMutation {
+ link: RelayView;
+ saved: { node_id: string; draft_version: number; last_applied_revision: string; requires_push: boolean }[];
 }

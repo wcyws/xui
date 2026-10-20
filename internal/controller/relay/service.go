@@ -367,6 +367,19 @@ func (s *Service) ReadRelaysTx(ctx context.Context, tx *sql.Tx, nodeID string) (
 	return result, nil
 }
 func checkOwned(link RelayLink, p linkPayload, source, landing drafts.Draft) error {
+	if err := checkOwnedObjects(link, p, source, landing); err != nil {
+		return err
+	}
+	for _, id := range p.SourceInboundIDs {
+		i := slices.IndexFunc(source.Document.Inbounds, func(v drafts.InboundConfig) bool { return v.ID == id })
+		if i < 0 || source.Document.Inbounds[i].DefaultOutboundID != p.SourceOutboundID {
+			return relayError(derrors.CodeConflict, "saved source inbound no longer selects this relay", source.NodeID, "inbounds[id="+id+"].default_outbound_id")
+		}
+	}
+	return nil
+}
+
+func checkOwnedObjects(link RelayLink, p linkPayload, source, landing drafts.Draft) error {
 	in, proxy, direct, err := ownedConfigs(link, p)
 	if err != nil {
 		return err
@@ -384,12 +397,7 @@ func checkOwned(link RelayLink, p linkPayload, source, landing drafts.Draft) err
 	if i < 0 || !reflect.DeepEqual(landing.Document.Inbounds[i], in) {
 		return relayError(derrors.CodeConflict, "saved relay owned inbound differs", landing.NodeID, "inbounds[id="+in.ID+"]")
 	}
-	for _, id := range p.SourceInboundIDs {
-		i := slices.IndexFunc(source.Document.Inbounds, func(v drafts.InboundConfig) bool { return v.ID == id })
-		if i < 0 || source.Document.Inbounds[i].DefaultOutboundID != proxy.ID {
-			return relayError(derrors.CodeConflict, "saved source inbound no longer selects this relay", source.NodeID, "inbounds[id="+id+"].default_outbound_id")
-		}
-	}
+
 	return nil
 }
 func (s *Service) ListRelayLinks(ctx context.Context, filter RelayFilter) ([]View, error) {
@@ -508,7 +516,7 @@ func (s *Service) UpdateRelayLink(ctx context.Context, id string, patch UpdateIn
 		if err != nil {
 			return err
 		}
-		result = MutationResult{Link: view(link, p), Saved: []SavedNode{saved(landing, landingChanged), saved(source, sourceChanged)}}
+		result = MutationResult{Link: view(link, p), Saved: []SavedNode{saved(landing, true), saved(source, true)}}
 		return nil
 	})
 	if err != nil {
@@ -530,6 +538,9 @@ func (s *Service) DeleteRelayLink(ctx context.Context, id string) (MutationResul
 		}
 		source, landing, err := s.ends(ctx, tx, link.SourceNodeID, link.LandingNodeID)
 		if err != nil {
+			return err
+		}
+		if err := checkOwnedObjects(link, p, source, landing); err != nil {
 			return err
 		}
 		// Do not use checkOwned here: normal explicit detachment is a prerequisite

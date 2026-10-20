@@ -64,7 +64,7 @@ func (s *NodeRecoveryService) HandleTask(ctx context.Context, task contracttask.
 		return err
 	}
 	err := s.poller.WithRecovery(ctx, func() error {
-		if err := s.verifyMembers(ctx, result.NodeID, u.pack.Manifest.Members); err != nil {
+		if err := s.verifyMembers(ctx, result.NodeID, u.pack.Manifest.Members, u.pack.Manifest.Services); err != nil {
 			result.Outcome = "failed"
 			result.ErrorCode = "node.restore_identity_changed"
 			return err
@@ -121,7 +121,7 @@ func (s *NodeRecoveryService) HandleTask(ctx context.Context, task contracttask.
 			return err
 		}
 		result.Alignment = &basis
-		if err := s.verifyMembers(ctx, result.NodeID, u.pack.Manifest.Members); err != nil {
+		if err := s.verifyMembers(ctx, result.NodeID, u.pack.Manifest.Members, u.pack.Manifest.Services); err != nil {
 			return err
 		}
 		plan := command.StateImportPlan{RestoreID: task.ID, NodeID: result.NodeID, PackageSHA256: prep.PackageSHA256, Basis: basis, Eligibilities: []policy.ReceivedEligibility{}}
