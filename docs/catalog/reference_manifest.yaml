@@ -356,7 +356,7 @@ repositories:
     partial_units_read: ["proxy/wireguard/client.go:86-139,344-411", "proxy/wireguard/bind.go:94-146"]
     adopted: original parser/runtime semantics and official v26.7.28 binary; independent noKernelTun userspace and domainStrategy typed mapping; old Interface and Workers unchanged
     code_copied: false
-    runtime_boundary: official asset digest and binary version verified; complete unmodified compiler output and actual WARP egress still require this task proof
+    runtime_boundary: official asset digest and binary version verified; PM own complete unchanged Compiler artifact gave direct off and WARP on with gVisor in one granted landing comparison, originals independently ACKed and exact resources released; source timeout preserved, full normal Web Push and UDP-accounting acceptance still pending
 - id: 3x-ui
   repository: MHSanaei/3x-ui
   local_path: reference_projects/MHSanaei__3x-ui

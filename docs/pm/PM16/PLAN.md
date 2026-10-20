@@ -8,6 +8,8 @@ PM独立首接缝现有真实事实：本机/source同产物WARP超时，landing
 
 先交provider/typed runtime fields/原完整Compiler可运行材料，PM已亲证原固定3x-ui注册/GET200后，再本人用同次账户核官方Core userspace真实trace与direct；继而完成正常浏览器Generate/Import、明确Add、原控件Save/同库新PID-profile回读及完整Compile，显式ID路由/原网页Push-applied/真实用户TCP-UDP出口与最小限制、失败恢复。Worker随交同一参数化材料；PM用不同输入本人独立验收，同一PR整理必要current/catalog并merge，管理Worker业务验收/自然终态/归档请求及资源实交后，完整目标才delivered。source Available0/新tmpfs精确manifest/正常服务与旧原件保全仍是本轮运行前提；checkpoint供纠偏，无事实gate自动继续。
 
+当前页面接线已在`69ae2082`集成：原editGroup/formsEditKey、两原REALITY guard及WARP pending双向隔离，Page定向公开组件/类型/正常production嵌入构建在PM本树通过；HTTP为模拟，真实浏览器Save/重开/full14/完整Node workflow仍待原Worker材料和PM执行，不冒完整capability或最终亲验。
+
 ## 已交两 P0 入站显式本地单删与独立 Binding #2124
 
 [唯一合同及 PM 独立验收](workers/inbound-delete-form.md#pm-独立验收与产品边界)闭合当前两 P0 明确 local 单删、已读关联责任展示、原 Clients 明确单 ID 处理、原 Save/同 DB-key 新 Controller-browser 实际控件回读及完整 Compile。PM 用原派前不同完整封存首次正常生产亲验通过、预期零修订；产品与必要 current/catalog 同 PR，精确 review/merge、唯一 Worker 验收归档及必要原件映射沿 #2124/原消息箱收口。普通 JSON/完整 assign 的原能力保留；配置和 Binding 仍分开保存，最后 [] 保行、Enabled 悬空失败/disabled 残留保持，运行经原显式 Push。本段结束于该紧密能力，不追加 C12-F03/Relay/Profile/partial 或旧迁移网络；后继仍归原 owner。

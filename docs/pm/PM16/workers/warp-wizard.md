@@ -118,6 +118,10 @@ Worker只在自己assigned修改原一个材料文件、作无网络本地检查
 
 本地普通检查继续，实际完整运行在PM审材料/准确manifest/fresh前提满足时直接执行。每场景各一次，先Worker输入再PM本人不同账户/input；两者实际remote executor均PM，不能冒Worker SSH亲跑或用前场景代独立PM证明。1200秒/单请求25秒是阶段边界，不是丢弃原件的权限；失败/超时立即停精确own activity并保失败/唯一证据，不自动注册/换endpoint/改JSON/盲重试。结束先停精确own children、取回全部必要DB/配置/原件/SSH-runtime日志，PM独立全读及hash/可读ACK后再释放精确keeper/private mounts/new empty anchors/child cgroup，核正常PID-active-config/443/DNS/parent controls/端口；每次checkpoint交实际安全结果/active与剩余次数/原件索引，两次完成交回后grant耗尽。需要改parent controls或实际身份/容量/材料不满足只停对应动作、沿原链保准确事实与解除条件，独立工作继续；不得借Core-on或grant冒完整交付。
 
+### 页面接线阶段事实（不作完整验收）
+
+原Worker `dcb2ab99`已由PM完整审新diff/相关parent与Wizard单元/公开断言并集成为`69ae2082`。向导挂原XrayPage，Add只经原editGroup/formsEditKey；稳定onPending不反馈own disabled，原两REALITY guard、Cancel/Node-API ABA/no-op/reload/restore/text及Save失败、旧对象顺序/presence/四组保值的定向Page检查通过。PM本树类型检查及`CGO_ENABLED=0 bash web/build-production.sh`正常生产嵌入构建exit0；Page检查使用模拟HTTP，不是实际production浏览器，完整Save/重开/full14/Push/UDP/A-B/recovery和PM不同输入最终亲验仍待材料/实际执行。受限review和原日志只取PM `.local/normal-warp/pm-parent-integration-review-safe.json`。r4两场景尚未开始、剩余2/active0，Worker无远端权。
+
 ## 随交材料、PM 独立输入与最小验收
 
 Worker 随交三个参数化入口 `tools/verification/warp.py`、`warp.browser.mjs`、`warp.example.json`，加其 assigned `.local/normal-warp/DELIVERY.md` 指向准确输入/命令/原始成功失败/运行前提/限制与原件。尽量直接复用 current 正常 build/Controller/migrations/浏览器/Node隔离的适用小单元，先读所用完整单元再改必要路径/预算；不运行旧 recovery/Relay/2119矩阵。材料在真实首次集成时 report checkpoint，不把 pass 文本代替证据。
