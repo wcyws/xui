@@ -97,13 +97,20 @@
 | POST | `/api/v1/nodes/{id}/system/services/remove` | C02-F01领域adapter；C29-F13实际影响最终确认 | C25-F09 | 恰services/packages/snapshot三个required非null字段→原common202/no-store匹配Node-kind `node.provider.cleanup` queued九字段Task；stop和准确APT remove后分别保存真实观察/退出及partial/unknown，不重放；见[#2046](#c25-f09-明确服务停止与软件包移除-2046) |
 | POST | `/api/v1/nodes/{id}/command-templates/{template}/run` | C02-F01领域adapter | C25-F10 | PM13；params → Task |
 | POST | `/api/v1/tasks/{id}/dd/resume` | C02-F01领域adapter | C26-F09 | PM14；taskID → Task |
-| POST | `/api/v1/backup/controller` | C02-F01领域adapter | C27-F01 | PM14；无 → artifact |
-| POST | `/api/v1/restore/controller` | C02-F01领域adapter | C27-F02 | PM14；备份 → restore result |
+| POST | `/api/v1/backup/controller` | C02-F01 recovery adapter | C27-F01 | bodyless/no query → 200原tar.gz附件，完整SQLite及安全配置/manifest |
+| POST | `/api/v1/restore/controller/preview` | C02-F01 recovery adapter | C27-F02附属纯预检 | multipart恰一file/no query → 200安全源/目标/兼容/key检查摘要，零Task/live写 |
+| POST | `/api/v1/restore/controller` | C02-F01 recovery adapter | C27-F02 | 同一原file重新预检 → 202原queued九字段Task，node_id=null；最终结果沿原Task回读 |
 | POST | `/api/v1/nodes/{id}/backup` | C02-F01领域adapter | C27-F03 | PM14；无 → artifact |
 | POST | `/api/v1/nodes/{id}/restore` | C02-F01领域adapter | C27-F04 | PM14；备份 → Task |
 | GET | `/api/v1/core/versions` | C02-F01领域adapter | C18-F01 | PM07；无 → versions |
 | GET | `/api/v1/core/versions/official` | C02-F01领域adapter | C18-F02 | PM07；无 → versions |
 | DELETE | `/api/v1/nodes/{id}/core/versions/{version}` | C02-F01领域adapter | C18-F08 | PM07；version → Task |
+
+### Controller 状态包与恢复 #2133
+
+System经同一REST边界下载`xui-controller-v1`原tar.gz，恰含`controller.db/config.json/manifest.json`。完整库含SSH/CF密文，整包敏感；安全effective配置/构建版本与外部依赖仅来源说明，原SecretCodec key/目标listen-path/TLS PEM独立提供。preview和import各自实际integrity/当前schema-migration identities/全部密文解密预检，非法包或错key拒绝而不损live库；只收唯一multipart `file`，无alias/持久token。
+
+import的202仅接受；同ID/created_at Task经root排空/换库/重开/全依赖重建、全部Node纯贡献→原周期/F12之后回读complete/partial/unknown，domain success沿原HTTP映射succeeded。C27-F02 admission只直接CreateTask；真正直接C01-F04的caller是C00-F06所述`cmd/xpanel-controller.runController`，provider不调用Build/Start。旧Task不重放；安装/重开/新listener失败保原副本与cause，不能以202或已安装DB冒全部可用。R1-A中心时间点恢复、Node保全及完整字段/失败行为取[唯一合同](../pm/PM14/workers/controller-recovery.md)。
 
 ### C02-F55 静态文件、native JSON与多Client ZIP（#1978/#1982/#1984/#1986）
 

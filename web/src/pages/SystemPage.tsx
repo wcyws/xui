@@ -1,4 +1,4 @@
-/** System page: select a persisted node and read its available kernels. */
+/** Controller recovery plus management of an explicitly selected persisted Node. */
 
 import { useEffect, useRef, useState } from 'react';
 import { useAvailableKernels, useKernelDefault, useSystemNodes } from '../hooks/useApiData';
@@ -16,8 +16,11 @@ import { NodeRebootPanel, type NodeRebootControl } from '../features/system/Node
 import { NetworkTuningPanel, type NetworkTuningControl } from '../features/system/NetworkTuningPanel';
 import type { NetworkTuningPreset, CleanupSelection, CleanupPlan } from '../api/types';
 import { ProviderCleanupPanel, type ProviderCleanupControl } from '../features/system/ProviderCleanupPanel';
+import { ControllerRecoveryPanel } from '../features/system/ControllerRecoveryPanel';
+import type { ReactNode } from 'react';
 
 export interface SystemPageViewProps {
+  controllerRecovery?: ReactNode;
   nodes: AsyncState<NodeSummary[]>;
   kernels: AsyncState<KernelPackage[] | null>;
   selectedNodeId: string;
@@ -34,6 +37,7 @@ export interface SystemPageViewProps {
 }
 
 export function SystemPageView({
+  controllerRecovery,
   nodes,
   kernels,
   selectedNodeId,
@@ -54,7 +58,7 @@ export function SystemPageView({
     <div className="page">
       <PageHeader
         title="System"
-        subtitle="Debian installed kernels, GRUB defaults, package indexes, system upgrade, Node reboot, commands, network tuning and selected component cleanup"
+        subtitle="Controller backup and recovery; Debian kernels, GRUB defaults, package indexes, system upgrade, Node reboot, commands, network tuning and selected component cleanup"
         actions={
           selectedNode && !nodes.loading && !nodes.error ? (
             <button className="link-button" type="button" onClick={onRefresh}>
@@ -63,6 +67,8 @@ export function SystemPageView({
           ) : null
         }
       />
+
+      {controllerRecovery}
 
       {nodes.loading ? <Spinner label="Loading nodes…" /> : null}
       {nodes.error ? <ErrorBlock error={nodes.error} title="Failed to load nodes" /> : null}
@@ -408,6 +414,7 @@ export function SystemPage() {
 
   return (
     <SystemPageView
+      controllerRecovery={<ControllerRecoveryPanel />}
       nodes={nodes}
       kernels={kernels}
       selectedNodeId={selectedNodeId}

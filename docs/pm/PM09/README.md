@@ -287,8 +287,8 @@ httpapi/dashboard.NewSummaryHandler(reader)
 
 - 构造器只绑定调用方给出的持久 Node 全集 source 与现 F02 poller；同步首次 List 失败保 cause 且不启动。成功后首轮立即异步，后续固定每 30 秒重读全集并串行 PollNode；运行 List/poll 失败用 `NODE_POLL_SCHEDULE` 的 `phase`、`node_id`（poll）及原 `cause` 诊断，单节点失败继续，取消停止。真实双 Node/同库 F11 入账与读回、重复不重计见 [#1447 task](workers/c22-f01-schedule-node-polling.md)。
 - `ScheduleNodePolling(context.Context) error` 使用 caller-owned lifecycle context；provider 观察取消，不取得额外生命周期所有权。
-- 返回 nil 只表示真实 node source/poll dependency 完成同步初始化/注册、后台工作开始并随 context 取消停止；不表示已有 Snapshot、节点 online、telemetry fresh 或 Dashboard ready。
-- 缺失或 typed-nil scheduler、同步初始化失败均不阻塞 Controller HTTP/API/SPA；PM00 diagnostics 保留原始 cause。HTTP lifecycle/cancel/wait/resource close 仍由 PM00 管理，不新增 handle。
+- 返回 nil 只表示真实 node source/poll dependency 完成同步初始化/注册、后台工作开始并随 context 取消停止；不表示已有 Snapshot、节点 online、telemetry fresh 或 Dashboard ready。成功启动后，具体 scheduler 的 `Wait()` 等待 done 真正关闭，`StartController` 在取消后实际 join，再关共享 SSH/交 caller 关闭 DB；[#2133 Controller 恢复](../PM14/workers/controller-recovery.md)沿此屏障换库，不把 cancel 或 nil 当工作已完成。
+- 缺失或 typed-nil scheduler、同步初始化失败均不阻塞 Controller HTTP/API/SPA；PM00 diagnostics 保留原始 cause。HTTP lifecycle/cancel/wait/resource close 仍由 PM00 管理；完成屏障只供实际已启动 scheduler 使用，不新增生命周期 owner。
 - C22-F02 仍需形成真实单节点 offline/not_ready 观察并继续其他节点；provider-wide 故障若导致持久 read model 不可信或过期，读侧按实际数据返回 unavailable。scheduler 初始化结果不能代替独立 reader 的可信性判断。
 - 已交可调用 scheduler 的默认 30 秒周期不同于 reader 的 90 秒 freshness。本节不新增 retry/backoff 或冻结额外恢复策略，也不宣称 full polling 已实现。 #2050 的 1 秒中央 B loop 为独立消费者，不新增 C22→reset 调用；本域原 cadence/provider 及最近观察历史本义保持。
 
@@ -392,6 +392,8 @@ N05-F07 已交付；N10-F04 `NewTrafficSnapshotCollector(provider).CollectTraffi
 完整Raw和RequestID供关联，不宣称已与发出request匹配。NodeObservation不合成node_id/observed_at/ready/applied/confirmed-zero，不改变三字段readiness。保PM10旧/解绑累计与逐行UpdatedAt、PM12当前PEM和完整LastResult.Time，多源非原子；duration不是采样时间。真实生产五源/F07→版本化F08→registry→parser已独立验证，具体签名、Reference、错误与固定证据见[本片task](workers/c22-f03-parse-node-snapshot.md)。C22-F04成功traffic段已直接消费既有PM10 F11 repository；C22-F02 单节点 SSH caller 已在 #1439 接续；#1447 的 C22-F01 可调用调度已消费 F02，PM00 #1456 已接入正式命令。C03-F08 production caller、applied与其余Agent命令仍按各自合同；完整latest及正常详情由#2011独立保存/只读consumer接通，#2065复用原parser补独立Node接收历史与正常Statistics，[系统/Xray历史 #2067](workers/node-resource-history.md)与[三类scope历史 #2069](workers/node-scope-history.md)继续复用同份raw与原完整校验，不改parser。
 
 ## C22-F02 单节点 SSH snapshot→既有 traffic 入账子片
+
+Controller恢复首轮复用从原PollNode提取的 `ReadNodeSnapshot`：真实SSH/exit/parser/目标匹配的纯读取；普通PollNode继续原F04/完整观察/history调用。恢复caller直接把所有Node的成功traffic交原纯ContributionRepository，整轮后才周期/F12，不能用逐Node普通coordinator或no-op synchronizer替代。该新增consumer的实际partial/unknown与换库生命周期取[PM14合同](../PM14/workers/controller-recovery.md)，本域原采集/失败/可选启动语义保持。
 
 `NewNodeSnapshotPoller(runner NodeSnapshotRunner, store *NodeSnapshotStore).PollNode(ctx, nodeID) (NodeObservation, error)` 使用与真实 `*sshtransport.ConnectionManager.Run` 匹配的 `Run(context.Context, string, string, []byte) (sshtransport.CommandResult, error)`。每次对持久 Node 只运行一次固定 `xnode snapshot --json`、nil stdin；先处理 transport error 和 ExitCode，再将原 stdout 一次交 F03，随后将原观察、ctx 与真实目标 nodeID 一次交 F04。成功返回原完整观察；失败返回零观察、保留原 cause，不从失败 stdout 补成功，不生成未发出的 Controller request ID。CLI 自核本次 request_id；F04 再核 traffic NodeID 与真实目标，其他段的原 Error/Unavailable 不阻断成功 traffic。
 

@@ -4,6 +4,8 @@ import (
 	"context"
 	"errors"
 	"log/slog"
+	"net/http"
+	"sync"
 
 	derrors "github.com/wcyws/xui/internal/contracts/errors"
 	"github.com/wcyws/xui/internal/controller/httpapi"
@@ -32,12 +34,18 @@ var errNodePollingUnavailable = errors.New("node polling scheduler is unavailabl
 // exits. HTTP, polling and accepted Push execution share the derived process
 // context. Push tasks are collected before the shared SSH manager is closed;
 // the caller can then close its database.
-func StartController(ctx context.Context, controller *Controller) error {
+func StartController(ctx context.Context, controller *Controller) (resultErr error) {
 	childCtx, cancel := context.WithCancel(ctx)
-	defer closeControllerConnectionManager(controller)
+	defer func() { resultErr = errors.Join(resultErr, closeControllerConnectionManager(controller)) }()
 	defer cancel()
 
-	handler := httpapi.BuildRouter(controller.Services)
+	handler := &controllerHTTPRequests{handler: httpapi.BuildRouter(controller.Services), ctx: childCtx, accepting: true}
+	defer func() { cancel(); handler.stopAndWait(); slog.Info("CONTROLLER_HOLDER_DRAINED", "holder", "http_sse") }()
+	if controller.Services.ControllerRecovery != nil {
+		if err := controller.Services.ControllerRecovery.RecoverInterrupted(childCtx); err != nil {
+			return startControllerError(err)
+		}
+	}
 	if controller.certificates != nil {
 		if err := controller.certificates.RecoverInterrupted(childCtx); err != nil {
 			return startControllerError(err)
@@ -71,7 +79,7 @@ func StartController(ctx context.Context, controller *Controller) error {
 	if controller.proxyProber != nil {
 		done := make(chan struct{})
 		go func() { defer close(done); controller.proxyProber.Run(childCtx) }()
-		defer func() { cancel(); <-done }()
+		defer func() { cancel(); <-done; slog.Info("CONTROLLER_HOLDER_DRAINED", "holder", "proxy_probe") }()
 	}
 	if controller.dispatcher != nil {
 		if controller.providerCleanup != nil {
@@ -115,22 +123,30 @@ func StartController(ctx context.Context, controller *Controller) error {
 			}
 		}
 		controller.dispatcher.Start(childCtx)
-		defer func() { cancel(); controller.dispatcher.Shutdown() }()
+		defer func() {
+			cancel()
+			controller.dispatcher.Shutdown()
+			slog.Info("CONTROLLER_HOLDER_DRAINED", "holder", "tasks")
+		}()
 	}
 
 	if controller.clientCycles != nil {
 		done := make(chan struct{})
 		go func() { defer close(done); controller.clientCycles.Run(childCtx) }()
-		defer func() { cancel(); <-done }()
+		defer func() { cancel(); <-done; slog.Info("CONTROLLER_HOLDER_DRAINED", "holder", "client_cycles") }()
 	}
 
 	if isNilLike(controller.NodePollingScheduler) {
 		logNodePollingUnavailable(errNodePollingUnavailable)
 	} else if cause := controller.NodePollingScheduler.ScheduleNodePolling(childCtx); cause != nil {
 		logNodePollingUnavailable(cause)
+	} else if waiter, ok := controller.NodePollingScheduler.(interface{ Wait() }); ok {
+		defer func() { cancel(); waiter.Wait(); slog.Info("CONTROLLER_HOLDER_DRAINED", "holder", "node_polling") }()
 	}
 
 	serverErr := controller.HTTPServer.Start(childCtx, handler)
+	cancel()
+	handler.stopAndWait()
 	if ctx.Err() != nil {
 		if serverErr == nil {
 			slog.Info(EventAppShutdown, "component", "http")
@@ -148,16 +164,56 @@ func StartController(ctx context.Context, controller *Controller) error {
 	return startControllerError(serverErr)
 }
 
-func closeControllerConnectionManager(controller *Controller) {
+func closeControllerConnectionManager(controller *Controller) error {
 	if controller == nil {
-		return
+		return nil
 	}
 	if controller.unbindCredentialInvalidation != nil {
 		controller.unbindCredentialInvalidation()
 	}
 	if controller.connectionManager != nil {
-		_ = controller.connectionManager.Close()
+		err := controller.connectionManager.Close()
+		if err == nil {
+			slog.Info("CONTROLLER_HOLDER_DRAINED", "holder", "ssh")
+		}
+		return err
 	}
+	return nil
+}
+
+// ReleaseUnstartedResources is for the root's failed recovery first round or
+// receipt write, before StartController has acquired lifecycle ownership.
+func (c *Controller) ReleaseUnstartedResources() error { return closeControllerConnectionManager(c) }
+
+// Server.Shutdown may close sockets after its bound without waiting for the
+// handler goroutines themselves. The DB owner requires actual completion.
+// Admission and WaitGroup.Add share the lock so no late handler borrows the
+// old generation after stopAndWait begins.
+type controllerHTTPRequests struct {
+	handler   http.Handler
+	ctx       context.Context
+	mu        sync.Mutex
+	accepting bool
+	active    sync.WaitGroup
+}
+
+func (h *controllerHTTPRequests) ServeHTTP(w http.ResponseWriter, r *http.Request) {
+	h.mu.Lock()
+	if !h.accepting || h.ctx.Err() != nil {
+		h.mu.Unlock()
+		http.Error(w, "Controller is stopping", http.StatusServiceUnavailable)
+		return
+	}
+	h.active.Add(1)
+	h.mu.Unlock()
+	defer h.active.Done()
+	h.handler.ServeHTTP(w, r)
+}
+func (h *controllerHTTPRequests) stopAndWait() {
+	h.mu.Lock()
+	h.accepting = false
+	h.mu.Unlock()
+	h.active.Wait()
 }
 
 func logNodePollingUnavailable(cause error) {

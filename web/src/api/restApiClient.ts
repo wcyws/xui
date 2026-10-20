@@ -11,6 +11,7 @@ import type { SavedNodeDetail, SavedObservation } from './types';
 import type { TemplateInput, TemplateView, TemplateDeleteReport, TemplateInstantiateInput, TemplateInstantiateResult } from './types';
 import type { CloneNodeInput, CloneNodeResult } from './types';
 import type { StaticExportRequest, StaticExportResult, AllClientsExportRequest, AllClientsExportResult } from './types';
+import type { ControllerBackup, ControllerRestorePreview, ControllerEffectiveConfig } from './types';
 /**
  * Production same-origin REST client.
  *
@@ -484,7 +485,64 @@ async function clientRequest<T>(path: string, accepts: (value: unknown) => value
   return ok(body.data);
 }
 
+function isControllerRestorePreview(value: unknown): value is ControllerRestorePreview {
+  const config = (v: unknown): v is ControllerEffectiveConfig => isObject(v) &&
+    ['database_path', 'database_busy_timeout', 'http_bind_address', 'https_bind_address', 'https_certificate_file', 'https_private_key_file'].every(k => typeof v[k] === 'string') &&
+    typeof v.http_enabled === 'boolean' && typeof v.https_enabled === 'boolean' && isPort(v.http_port) && isPort(v.https_port);
+  if (!isObject(value) || !isObject(value.manifest)) return false;
+  const manifest = value.manifest;
+  return manifest.format === 'xui-controller-v1' && isTimestamp(manifest.created_at) && isNonEmptyString(manifest.source_version) &&
+    typeof manifest.database_sha256 === 'string' && /^[a-f0-9]{64}$/.test(manifest.database_sha256) && manifest.contains_sensitive_data === true &&
+    Array.isArray(manifest.external_dependencies) && manifest.external_dependencies.every(v => typeof v === 'string') &&
+    config(value.source_config) && config(value.target_config) && value.compatible === true && isNonEmptyString(value.key_check) &&
+    typeof value.verified_encrypted_rows === 'number' && Number.isSafeInteger(value.verified_encrypted_rows) && value.verified_encrypted_rows >= 0;
+}
+
+async function controllerUpload<T>(path: string, file: File, accepts: (v: unknown) => v is T, status: number, signal?: AbortSignal): Promise<Result<T>> {
+  // Adapted from MHSanaei/3x-ui, GPL-3.0, commit
+  // 2730e4d071ae7d05225d44930463fccfa89b630e,
+  // frontend/src/pages/index/BackupModal.tsx importDb: original File -> FormData.
+  // XUI has one exact file field and explicit preview/confirmation/Task, so
+  // it does not import 3x-ui's keepHostSettings or restartPanel operations.
+  const formData = new FormData();
+  formData.append('file', file);
+  let response: Response;
+  try { response = await fetch(path, { method: 'POST', cache: 'no-store', body: formData, signal }); }
+  catch { return err('network', signal?.aborted ? 'aborted' : 'unreachable', 'Controller recovery response unavailable; an import may have an unknown result.'); }
+  let body: unknown;
+  try { body = await response.json(); }
+  catch { return err('fetch', 'invalid_response', 'Controller recovery response is invalid; check original Tasks before another import.'); }
+  const backendError = parseBackendError(body);
+  if (backendError) return { ok: false, error: backendError };
+  return response.status === status && isObject(body) && body.ok === true && isNonEmptyString(body.request_id) && accepts(body.data)
+    ? ok(body.data) : err('fetch', 'invalid_response', 'Controller recovery response is invalid; check original Tasks before another import.');
+}
+
 class RestApiClient implements ApiClient {
+  async backupController(signal?: AbortSignal): Promise<Result<ControllerBackup>> {
+    let response: Response;
+    try { response = await fetch('/api/v1/backup/controller', { method: 'POST', cache: 'no-store', signal }); }
+    catch { return err('network', signal?.aborted ? 'aborted' : 'unreachable', 'Controller backup download unavailable.'); }
+    if (response.status !== 200) {
+      try { const error = parseBackendError(await response.json()); if (error) return { ok: false, error }; } catch { /* report the actual invalid response below */ }
+      return err('fetch', 'invalid_response', 'Controller backup response is invalid.');
+    }
+    if (response.headers.get('Content-Type')?.split(';')[0] !== 'application/gzip') return err('fetch', 'invalid_response', 'Controller backup is not a package.');
+    try {
+      const blob = await response.blob();
+      const filename = /filename=([A-Za-z0-9._-]+)(?:;|$)/.exec(response.headers.get('Content-Disposition') ?? '')?.[1];
+      return filename && blob.size > 0 ? ok({ blob, filename }) : err('fetch', 'invalid_response', 'Controller backup download is incomplete.');
+    } catch { return err('network', signal?.aborted ? 'aborted' : 'unreachable', 'Controller backup download interrupted.'); }
+  }
+  previewControllerRestore(file: File, signal?: AbortSignal): Promise<Result<ControllerRestorePreview>> {
+    return controllerUpload('/api/v1/restore/controller/preview', file, isControllerRestorePreview, 200, signal);
+  }
+  restoreController(file: File): Promise<Result<TaskRecord>> {
+    return controllerUpload('/api/v1/restore/controller', file, (value): value is TaskRecord => {
+      const task = parseTaskRecord(value);
+      return task !== null && task.kind === 'controller.restore' && task.node_id === null && task.status === 'queued';
+    }, 202);
+  }
   listCloudflareProviders() { return certificateRequest('/api/v1/cloudflare/providers', 'GET', (v): v is CloudflareProvider[] => Array.isArray(v) && v.every(isCertificateProvider)); }
   createCloudflareProvider(input: CreateCloudflareProvider) { return certificateRequest('/api/v1/cloudflare/providers', 'POST', isCertificateProvider, input); }
   listCertificateHostnames(nodeId = '', providerId = '') {

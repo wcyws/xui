@@ -354,6 +354,7 @@ repositories:
   - PM06
   - PM09
   - PM10
+  - PM14
   - PM15
   - PM16
   - PM17
@@ -377,6 +378,25 @@ repositories:
     default_branch: main
     latest_seen_commit: 2730e4d071ae7d05225d44930463fccfa89b630e
     latest_seen_at: '2026-10-04T06:11:00Z'
+  controller_recovery_2133_evidence:
+    document: docs/pm/PM14/workers/controller-recovery.md
+    material: tools/verification/controller-recovery.example.json
+    verified_at: '2026-10-20'
+    read_only_checkout: /work/xui/reference_projects/MHSanaei__3x-ui
+    commit: 2730e4d071ae7d05225d44930463fccfa89b630e
+    license: GPL-3.0
+    license_source: https://github.com/MHSanaei/3x-ui/blob/2730e4d071ae7d05225d44930463fccfa89b630e/LICENSE
+    source_files: [internal/web/service/server.go, internal/database/db.go, internal/web/controller/server.go, frontend/src/pages/index/BackupModal.tsx, frontend/src/pages/index/IndexPage.tsx]
+    transplanted:
+    - saveUploadedFile/stageSQLiteUpload destination-open, io.Copy and close/error path into backup/controller_package.go
+    - ValidateSQLiteDB stat, SQLite open, integrity_check and non-ok rejection into store/core/restore.go
+    - ImportDB stage-before-stop, retain/rename/reopen and preserve-original-on-failure sequence into store/core/restore.go and the actual runController root continuation
+    - getDb attachment/write and importDB FormFile/close/import sequence into httpapi/recovery/controller.go
+    - BackupModal selected original File/FormData/append/POST and actual composition into restApiClient.controllerUpload and the System ControllerRecoveryPanel
+    necessary_adaptations: XUI database/sql and explicit DI replace global GORM/Gin; complete versioned package/current schema/all-cipher original-key validation; all old holders join before DB close; same original Task and safe partial/unknown; native ApiClient/Result/UI preview and R1-A confirmation
+    existing_xui_direct_calls: original online BackupControllerDB through backup.Controller; pure ContributionRepository for whole first round; original CheckClientCycles and EligibilitySynchronizer afterward
+    not_adopted: Postgres/dump, keepHostSettings merge, ignored Close errors, deleting previous fallback, local Xray restart, restartPanel/sleep/reload and whole-host framework
+    reference_boundary: concrete Controller SQLite source starting point only; use REFERENCES functional directions for other needs, not a primary or exclusive project reference
   revision_restore_evidence:
     document: docs/pm/PM17/REFERENCE_NOTES.md
     read_only_checkout: /work/xui/reference_projects/MHSanaei__3x-ui

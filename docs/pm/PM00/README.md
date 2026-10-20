@@ -4,6 +4,12 @@
 
 Integrating PM00-2032 已交可 save/load/run 的 `linux/amd64` Controller 镜像 `xui-controller:2033-b43c6f15`，原生产单程序/API/嵌入SPA/SQLite/加密凭据/共享出站SSH和Linux直接运行合同保持，永久ownership不变。PM独立正常LAN UI/API、外部Node SSH/System/两次固定apt、同整DB/key新容器/新browser回读与继续控制、旧Task/log不重放、key/TLS拒绝及原key恢复和SIGTERMexit0已通过。实际版本、原件及[build/save/load/run说明](CONTROLLER_DEPLOYMENT.md)、[唯一合同与亲验](workers/controller-docker-deployment.md)是入口。实测LAN；普通-p/public/生产证书信任未实测，受限host runtime不成为产品部署平台要求；本轮完成后的用户手动root接续取任务正文。
 
+## Controller 正常备份恢复 #2133
+
+Integrating PM14-2133 负责同一产品 PR 的完整 System→包/预检/原 Task→DB-owning root→纯补账/F12 链；永久平台 owner 不变。`runController` 按代管理 caller-owned DB：旧服务真实结束后保一致原副本及当前 Task，关 DB 后直接 `storecore.RestoreControllerDB` 安装，再分别 Open/Migrate/Build。Start 真实 join C22/B/Dispatcher/proxy/HTTP-SSE/SSH，构造仅注入，无新队列或进程管理器。新 listener 失败纠正同 Task failed/unknown 并保 cause/原副本。
+
+原 SecretCodec、目标 config/TLS 与嵌入 SPA 保持原输入；原 generic Task.Create 不改，只另设本次精确 receipt carry，旧 Task 不重放。HTTP success→succeeded 和九字段 DTO 保持。行为及当前独立验收/收口状态取 [PM14 唯一任务](../PM14/workers/controller-recovery.md)，操作取 [部署说明](CONTROLLER_DEPLOYMENT.md#正常页面备份与恢复)。
+
 ## 当前 Node 最近完整观察与正常详情 #2011
 
 由 integrating PM09-2011 交付，永久领域 ownership 不变。原30秒polling复用共享SSH/CLI/Agent/parser，把实际目标完整五段与可空确认的原stdout和中心received_at保存同库node_observations（3007）。先完成原F11及提交后F12，再独立保存；任一阶段失败保各自cause和已提交事实，traffic错误不抹掉其他成功段。正常Nodes明确选择/重读经bodyless GET只读Node与已存观察，精确64位十进制字符串、逐行旧时间、段error/unavailable与历史确认分开呈现；不SSH、不写、不据ok推ready或据旧runtime推当前执行。完整合同、独立输入/正常生产亲验和收口见 [Node 最近完整观察与正常详情 #2011](../PM09/workers/node-latest-details.md)。

@@ -102,6 +102,18 @@ docker rm xui-controller
 
 停止后再用同一整data目录、同一key和所需TLS/config执行原 run 命令，可从保存的同image load启动新容器。新浏览器回读同Node/凭据/Task ID及日志；新显式SSH/System/fixedapt证明原凭据仍可解密。原Task不会重放；真实被中断任务按原域分类回读，不从旧payload恢复执行授权。不同有效key会使已有密码的解密/认证失败；恢复原key，不修改原DB凭据。
 
+## 正常页面备份与恢复
+
+[#2133 Controller 恢复](../PM14/workers/controller-recovery.md)沿本部署合同运行：构建含此实现的正常 executable/镜像，目标保持自己的持久 DB 目录、原 SecretCodec key、listen/config 和所需 TLS PEM。上方 #2032 是历史镜像身份，新增能力须从当前源码正常构建。直接 Linux 与 Docker 的部署输入、固定官方代理检查客户端和系统 CA 依赖保持。
+
+在 System 的独立 Controller 区下载原 `.tar.gz`，不需要先选择 Node。包恰含 `controller.db`、`config.json`、`manifest.json`；完整 SQLite 包括身份/Binding/密文、账本水位/历史/周期、Task/log 和 migration identities。安全 effective config 与构建版本/依赖是来源说明，整包仍含敏感数据；不包含 SecretCodec key 或 TLS PEM 内容。
+
+先选择原包并预检，服务端实际检查 integrity、当前支持 schema/migration identities 和全部 SSH/CF 密文解密，预检不改当前 DB 或创建 Task。核对包时间、来源与目标配置及恢复影响后明确确认；服务端重新验同一原文件，202 仅为接受，沿原 Task ID 手动回读或打开 Tasks。短时切换断连不自动重发，关闭页面不取消已接受恢复。
+
+恢复排空旧 HTTP/SSE、Task、poll/B/proxy 与 SSH，保切换前一致原副本，关旧 DB 后保旧 main/WAL/SHM并安装、按目标配置重开及重建全部依赖。新库安装/重开失败保原件并报告；原服务同样无法重开时退出非0，在目标 DB 相邻 `controller-recovery-*` 内留 `restore-result.json` 及 cause。新服务 listener 失败会将同一 Task 改为 failed/unknown；正常重新启动可回读原记录。`retained_copy` 给出相对目标 DB 目录的原副本位置。
+
+备份中的中心身份/Binding/enabled/额度/周期重新成为权威，后续中心编辑与手动 B 清零丢失，备份后禁用者可能重新允许。先对全部 Node 纯补账，再运行原周期检查及 F12；重复贡献为零，离线/同步失败如实 partial/unknown。Node 当前运行配置、累计/source/A/到期及 ACME 保持，无隐式 Push/重置/重装。只支持当前兼容状态包；DD/Node restore 和全部历史 migration 恢复不在本能力内。独立亲验和实际命令/限制以原任务为准。
+
 ## Linux executable
 
 已交镜像提取 binary 在 Linux `10.1.2.4:18036` 实际 SPA/API200、SIGTERM exit0。可使用上表保存原件，或在有权限的 Docker Engine 上从同镜像复制（只创建而不启动）：

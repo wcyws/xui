@@ -82,6 +82,7 @@
 |---|---|---|
 | DD/Reinstall | `bin456789/reinstall` | 网络、磁盘、引导和重连 |
 | 重装后 Xray 布局 | `XTLS/Xray-install` | 目录和 systemd |
+| Controller SQLite 备份恢复 | `MHSanaei/3x-ui` | 本题固定源码的上传暂存、校验、保原库与失败重开、附件与文件上传 UI；XUI 原在线备份直接调用，必要不足按 REFERENCES 功能映射取其它来源 |
 
 实现细节按 [USER_REQUIREMENTS 的“参考项目与提问顺序”](../../user/USER_REQUIREMENTS.md#参考项目与提问顺序)执行：先实际阅读适用参考源码、模板与调用流程，再结合 XUI 择优；记录 commit、文件及采用/不采用原因。需要本地副本时放到 `reference_projects/<owner>__<repository>/`，不把本地未缓存当作没有参考。
 
@@ -102,17 +103,19 @@
 - 使用过 Reference 时，已记录 commit、查看文件、采用和拒绝内容。
 - 本领域 current、任务证据、接口交接与历史索引已同步，跨 ownership 文档缺口已交给 owning Role 并记录处理状态。
 
-## 当前领域合同（2026-09-12）
+## 当前领域合同（2026-10-20）
 
-- 备份/重装恢复覆盖中心保存配置、全局Client/关联及额度账本、节点本地累计与执行状态、证书；由对应owner提供内容，PM14编排而不复制业务规则。
-- 恢复节点唯一运行配置并重新施加已知A/B限制，恢复后补齐尚未入账贡献且不得重复累计或清零历史。逐阶段结果经Task返回真实可用性。
-- 破坏性动作由用户明确触发；复用PM07/08单配置结果、PM10账本及PM12证书合同，不恢复旧A/B Slot管理。
+- Controller 正常 System 导出完整 SQLite 状态包及安全配置/版本/依赖说明；目标原 SecretCodec key、listen/path/TLS 外部输入不被源配置替换。包含密文等敏感状态，导入前实际 integrity/schema/全部 SSH/CF 解密预检，preview 无 Task/live 写，明确确认再验并接受原 Task。
+- DB-owning root 实际排空旧 HTTP/SSE、Task/Dispatcher、C22、B、proxy/probe 和 SSH，再关 DB/保原件/安装/重开/全依赖重建；同一恢复 Task ID/created_at 可回读，旧 Task 不重放。整轮纯 F11 补账后原周期检查及 F12，partial/unknown 与 DB 已安装分开。用户 R1-A 以备份中心身份/Binding/启停/配额/周期为权威，接受后续中心编辑和 manual B reset 丢失。
+- Controller 恢复保持 Node 现运行配置/累计/counter-source/A/到期/ACME，不隐式 Push、清零或重装。Node backup/restore、DD/重连/Bootstrap 的原目标仍由相应 owner 后继，复用 PM07/08 单配置、PM10 账本及 PM12 证书规则；不恢复旧 A/B Slot 管理。
 
 ## 当前状态
 
-本轮补齐单配置、账本与限制恢复责任，不宣称备份/重装主链已实现或运行验收。
+[#2133 正常 Controller 完整备份恢复](workers/controller-recovery.md#pm-独立验收与交付)已接通并经PM派前不同literal/新DB-key/oracle独立亲验：正常System原包下载/预检/确认、root真实排空/换库/重建、同原Task、整轮纯补账后周期/F12，错key/坏包拒绝和真实listener失败保原件，以及Linux/Docker新实例原key/目标配置TLS均有原件。离线partial/unknown、安装与执行分开，旧Task不重放；源码/许可/最小材料/四旧Go失败的基线复现边界取唯一任务。
 
-本轮仅文档修订，没有启动正式PM/Worker或核验远端GitHub生命周期；活动任务、分支、PR与实现进度仍按唯一启动链fresh查询。
+R1-A已决并落PRODUCT/确认页：备份中心身份/Binding/启停/额度/周期成为新权威，接受后续中心编辑/manual reset丢失及可能重允，Node现配置/累计/source/A/ACME保持。XUI provider直接调用；适用3x-ui片段实际移植并保GPL来源/必要差异，3x-ui仅本题起点。DD、Node backup/restore及Relay仍原owner后继。
+
+领域tracking[#1081](https://github.com/wcyws/xui/issues/1081)，唯一Worker[#2134](https://github.com/wcyws/xui/issues/2134)、唯一产品[PR#2135](https://github.com/wcyws/xui/pull/2135)，integrating PM14负责产品/文档及Worker收口。产品与远端写权已交回PM，本题活动已排空、旧资源及证据树保全；精确Session和最终Git/验收/归档回执只在原Issue/正式消息箱，不将其复制为current阶段流水。
 
 ## 接口与任务证据
 

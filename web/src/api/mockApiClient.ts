@@ -11,6 +11,7 @@ import type { SavedNodeDetail } from './types';
 import type { TemplateInput, TemplateView, TemplateDeleteReport, TemplateInstantiateInput, TemplateInstantiateResult } from './types';
 import type { CloneNodeInput, CloneNodeResult } from './types';
 import type { StaticExportRequest, StaticExportResult, AllClientsExportRequest, AllClientsExportResult } from './types';
+import type { ControllerBackup, ControllerRestorePreview } from './types';
 /**
  * Mock implementation of `ApiClient`.
  *
@@ -165,6 +166,9 @@ const mockAvailableKernels: KernelPackage[] = [
 ];
 
 class MockApiClient implements ApiClient {
+  backupController(signal?: AbortSignal): Promise<Result<ControllerBackup>> { return unavailableApiClient.backupController(signal); }
+  previewControllerRestore(file: File, signal?: AbortSignal): Promise<Result<ControllerRestorePreview>> { return unavailableApiClient.previewControllerRestore(file, signal); }
+  restoreController(file: File): Promise<Result<TaskRecord>> { return unavailableApiClient.restoreController(file); }
   listCloudflareProviders(): Promise<Result<CloudflareProvider[]>> { return unavailableApiClient.listCloudflareProviders(); }
   createCloudflareProvider(input: CreateCloudflareProvider): Promise<Result<CloudflareProvider>> { return unavailableApiClient.createCloudflareProvider(input); }
   listCertificateHostnames(nodeId?: string, providerId?: string): Promise<Result<CertificateHostname[]>> { return unavailableApiClient.listCertificateHostnames(nodeId, providerId); }

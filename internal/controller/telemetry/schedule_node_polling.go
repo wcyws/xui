@@ -18,6 +18,7 @@ const EventNodePollSchedule = "NODE_POLL_SCHEDULE"
 type NodePollingScheduler struct {
 	source nodes.NodeLister
 	poller *NodeSnapshotPoller
+	done   chan struct{}
 }
 
 func NewNodePollingScheduler(source nodes.NodeLister, poller *NodeSnapshotPoller) *NodePollingScheduler {
@@ -45,12 +46,22 @@ func (s *NodePollingScheduler) ScheduleNodePolling(ctx context.Context) error {
 		return fmt.Errorf("schedule node polling: %w", err)
 	}
 
+	s.done = make(chan struct{})
 	go func() {
+		defer close(s.done)
 		ticker := time.NewTicker(30 * time.Second)
 		defer ticker.Stop()
 		s.run(ctx, first, ticker.C)
 	}()
 	return nil
+}
+
+// Wait is the completion barrier after the caller cancels the scheduling
+// context. Schedule returning nil alone only means the loop was started.
+func (s *NodePollingScheduler) Wait() {
+	if s != nil && s.done != nil {
+		<-s.done
+	}
 }
 
 func (s *NodePollingScheduler) run(ctx context.Context, first []nodes.Node, ticks <-chan time.Time) {

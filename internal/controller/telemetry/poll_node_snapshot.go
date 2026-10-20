@@ -52,17 +52,9 @@ func (p *NodeSnapshotPoller) PollNode(ctx context.Context, nodeID string) (obser
 			resultErr = errors.Join(resultErr, p.management.InvalidateManagementHealth(ctx, nodeID))
 		}
 	}()
-	result, err := p.runner.Run(ctx, nodeID, "xnode snapshot --json", nil)
+	observation, err := ReadNodeSnapshot(ctx, p.runner, nodeID)
 	if err != nil {
-		return NodeObservation{}, fmt.Errorf("poll node %q snapshot: %w", nodeID, err)
-	}
-	if result.ExitCode != 0 {
-		return NodeObservation{}, fmt.Errorf("poll node %q snapshot: remote command exited with code %d", nodeID, result.ExitCode)
-	}
-
-	observation, err := ParseNodeSnapshot(result.Stdout)
-	if err != nil {
-		return NodeObservation{}, fmt.Errorf("poll node %q snapshot: %w", nodeID, err)
+		return NodeObservation{}, err
 	}
 	parsed = true
 	managementErr := p.saveManagement(ctx, nodeID, observation)
@@ -91,6 +83,24 @@ func (p *NodeSnapshotPoller) PollNode(ctx context.Context, nodeID string) (obser
 		}
 	}
 	if err := errors.Join(trafficErr, savedErr, managementErr, historyErr); err != nil {
+		return NodeObservation{}, fmt.Errorf("poll node %q snapshot: %w", nodeID, err)
+	}
+	return observation, nil
+}
+
+// ReadNodeSnapshot shares the real SSH/CLI/parser stage with recovery. It
+// performs no storage or synchronization, so recovery can book a full round
+// through the original pure repository before any F12 is allowed to run.
+func ReadNodeSnapshot(ctx context.Context, runner NodeSnapshotRunner, nodeID string) (NodeObservation, error) {
+	result, err := runner.Run(ctx, nodeID, "xnode snapshot --json", nil)
+	if err != nil {
+		return NodeObservation{}, fmt.Errorf("poll node %q snapshot: %w", nodeID, err)
+	}
+	if result.ExitCode != 0 {
+		return NodeObservation{}, fmt.Errorf("poll node %q snapshot: remote command exited with code %d", nodeID, result.ExitCode)
+	}
+	observation, err := ParseNodeSnapshot(result.Stdout)
+	if err != nil {
 		return NodeObservation{}, fmt.Errorf("poll node %q snapshot: %w", nodeID, err)
 	}
 	return observation, nil
