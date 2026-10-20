@@ -8456,12 +8456,12 @@ applied 必须 succeeded 且 requested=running 非空；失败 unchanged/restore
 |---|---|
 | Owner | PM12 / Domain, Cloudflare & Certificate Autonomy |
 | Kind / points | service / 3 |
-| Responsibility | 只准备固定acme.sh与dns_cf，不运行裸installer/cron/upgrade。 |
+| Responsibility | 只准备固定acme.sh、dns_cf及原GPLv3许可证，不运行裸installer/cron/upgrade。 |
 | Input | caller context、Node本域client Root |
-| Output | error；两固定源准备/核hash |
+| Output | error；两固定脚本及同 pin LICENSE.md 准备/核hash |
 | Caller / actor | N09-F03;N09-F04 |
 | Calls | — |
-| State / side effect | pin181425b3及两SHA256；既有字节核hash，缺才下载核hash后0600安装；生成私钥/account/candidate在profile私有workspace，不接有效TLS路径/reloadcmd。 |
+| State / side effect | pin181425b3；两脚本与LICENSE.md三项SHA256均核实，既有字节核hash，缺才下载核hash后0600安装，许可证随原源码保留。生成私钥/account/candidate在profile私有workspace，不接有效TLS路径/reloadcmd。 |
 | Result / debug | 原始ACME输出不转公共日志；进程组取消并收集。 |
 | Minimal verification | TestACMEClientPrepareVM真实source/hash/--version；TestACMEProcessCancellationCollectsShellAndChild。 |
 | Paths | internal/node/cert/acme.go |
