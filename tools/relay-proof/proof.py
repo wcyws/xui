@@ -698,6 +698,11 @@ print(json.dumps({'current_files_bytes':size,'required_package_workspace':requir
             accepted=self.http('POST','/api/v1/nodes/'+node+'/push','deleted-'+role+'-ordinary-push',value={},expected=202)
             terminal=self.task(accepted,'deleted-'+role+'-ordinary-push-task',120)
             assert terminal['status']=='succeeded' and terminal['payload']['outcome']=='applied'
+            assert terminal['payload']['receipt']['data']['apply']['runningRevisionId']==terminal['payload']['revision_id']
+        active=json.loads(self.command_node('landing','cat '+self.remote+'/var/active.json','deleted-landing-active-config'))
+        assert [i['tag'] for i in active['inbounds']]==['xui-api']
+        handlers=json.loads(self.command_node('landing',self.remote+'/bin/xray api lsi --server=127.0.0.1:'+str(self.f['landing']['api_port'])+' --isOnlyTags=true','deleted-landing-live-handlers'))
+        assert [i['tag'] for i in handlers['inbounds']]==['xui-api']
         with sqlite3.connect(self.database) as db:
             assert db.execute('SELECT COUNT(*) FROM relay_links').fetchone()[0]==0
             assert db.execute('SELECT * FROM clients WHERE id=?',(self.f['client_id'],)).fetchone()==ordinary_before
