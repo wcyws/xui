@@ -2,15 +2,15 @@
 
 ## 当前任务：正常 WARP 向导与真实出口 #2147
 
-[完整合同 v1.18](workers/warp-wizard.md)保持正常Generate/已有账户Import→typed WG→明确Add/原控件Save→同DB-key新Controller-browser重开/whole14→显式入口路由/原WebPush-applied→真实WARP用户出口。唯一Role/Issue2147/Draft PR2148/产品分支和完整验收merge/生命周期责任保持；当前目标未交付。
+[完整合同 v1.19](workers/warp-wizard.md)保持正常Generate/已有账户Import→typed WG→明确Add/原控件Save→同DB-key新Controller-browser重开/whole14→显式入口路由/原WebPush-applied→真实WARP用户出口。唯一Role/Issue2147/Draft PR2148/产品分支和完整验收merge/生命周期责任保持；当前目标未交付。
 
-用户最新明确“等待PM返回, 无论结果立即进行安全交接, 交给capi用户处理”，按原指令`warp-2147-capi-handoff-after-return`本次返回即安全交回，不等完整目标或merge/子链归档。root停新增产品/材料/返修/场景、不给原Worker发尚未开始的21；原Worker已收到`warp-2147-worker-safe-return-capi`停新增交清指令，不强停已发工具、不pause、不创建root继任。精确返回/控制权与未处理对象见本题.local/normal-warp/capi-handoff.md及原消息箱，当前篇不冒已归档或已验收。
+用户要求的capi接续已履行：PM沿唯一原result实际绑定thread `01a15c54-e9ce-7cc1-b44f-79dd9dda5ca6`，直属稳定SUPERVISOR当前 `01a15c50-f220-7f10-b3e0-8b32a86a71aa`；PM管理的唯一Worker沿本次唯一result实际绑定 `01a15c6a-a62f-7560-b431-19ddf808c22d`。两原root会话最新turn均自然completed/error=null、空队列，执行权已交清，独立归档complete；暂停均0，目标未业务验收。各自capi自有环境和最近Sol-max/Sol-xhigh、never/full保持。自己的启动回执及实际接续只取 `.local/normal-warp/capi-successor-ready.json`、`.local/capi-worker-successor-result.json` 和原mailbox；原 `capi-handoff.md`/旧safe-return指令保留交回时点，不阻断现任原授权。
 
 已得成果：原API/向导/typed WG控件及current/catalog已集成，PM05 29/74；PM不同原UI来源/invalid-token保全/Save同库新PID-profile/whole14与r5/r6 WebPush/applied/TCPUDP/A-B按版保留。Worker20源1e60aefd已PM核145原件及本人36检查、769aa02b集成；最终框架实际PM38f5ab7e/Worker15c7eaaa已核，不重做。r6错误peer请求因RSS止，实际拒绝与纠正恢复未证，完整fit/独立全链仍未完成；原件均已独立读/hash ACK并精确释放，正常/parent/旧树ref保持。
 
-当前第一旧guard out为LOCAL PREPARED，14全SQLite/whole14/14aux18408独立审阅通过，远端UNALLOCATED；旧fresh门槛不足已停止且未轮询。r8 grant1178963d/allowlist8/task8已完整读、合同授权已f0efc464发布，仅修订原r7同余两次-04，**consumed0/remaining2/active0、新增0**；248MiB tmpfs/RSS224/child472/fresh600/normal128和其它限制保持。源码仍已审r7 84bc2047，Worker21 r8绑定尚未派发；新compact out/prepare/fresh/远端均未启动，旧prepared原样保留，不把grant读取冒源码/fit已完成。
+当前第一旧guard out为LOCAL PREPARED，14全SQLite/whole14/14aux18408原独立审阅保持，远端UNALLOCATED；旧fresh不足已停止且未轮询。r8 grant1178963d/allowlist8/task8及实际接续增量已读，仅修订原r7同余两次-04，**consumed0/remaining2/active0、新增0**；248MiB tmpfs/RSS224/child472/fresh600/normal128及其它限制保持。原Worker21 `warp-2147-worker-21-r8-compact-binding-capi`已向新绑定Worker实际接受，仅两材料六binding点；本状态时源码仍r7，材料回交待PM独立审，新compact prepare/fresh/远端均未开始。旧prepared保持，授权与材料合格不证明完整fit。
 
-capi同任务继任由原创建权接续原Role/Issue/PR/成果和剩余权限，不复制root Codex认证、不得重置已用次数或重跑已验链。继任安排r8必要literal绑定/源审、新compact准确aux/immutable/每场fresh后按同两次严格串行亲验；完整peer拒绝无direct绕过及原控件纠正Save-Push恢复、PM独立不同原账户/input全链、唯一PR最终验收merge和唯一Worker业务accept/自然终态/归档及资源生命周期仍归后续PM。root本次仅decision安全交回后自然final，不以未完能力延长本任；完整资源/原件入口及实际待办取原交回包。
+capi PM继续r8材料审阅、原prepare的新compact实际aux/immutable与每场一次fresh，满足门槛便沿同两次串行亲验，先Worker原输入安全返回再本人不同原账户/input。工具PR2152 def882d05/main501f9393已在PM assigned正常merge为 `8f0a345fa6dc7e8613b48702c4a00d62156358cc`并push，本树实际request-handoff help exit0、九路径完整差量已读，PM05 29/74和产品成果保持；Worker实际集成/read/help待汇总给Supervisor，不并写共享sync回执。完整peer拒绝无direct绕过、原控件纠正Save-Push恢复、224MiB fit、PM独立全链、同PR验收merge及Worker业务accept/资源生命周期仍未完成，原证明按版复用，不重置次数或重跑已验链。
 
 ## 已交两 P0 入站显式本地单删与独立 Binding #2124
 

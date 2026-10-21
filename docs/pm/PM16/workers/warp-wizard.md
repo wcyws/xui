@@ -2,7 +2,7 @@
 
 ## 版本、目标与职责
 
-合同 v1.18（2026-10-21；用户明确本次返回后交capi，root停新增安全交回；r8已读、原两次0/2/0，Worker21未派，旧local prepared/远端未分配；完整能力未交付），原 [Issue #2147](https://github.com/wcyws/xui/issues/2147)，领域 [#5](https://github.com/wcyws/xui/issues/5)，全局 [#1403](https://github.com/wcyws/xui/issues/1403)。唯一 integrating `PM16-2147` 直属稳定 `SUPERVISOR`；唯一正式 `WORKER-PM16-2147` 直属该 PM，没有辅助 agent。PM 保持 `gpt-6.1-sol/max`；Worker 初始 `gpt-6.1-sol/xhigh`、never/full：账户到原完整 Compiler 的跨域接线与受限内存内的真实 Node 隔离需要共同判断，采用允许的一档升档。配置在创建前确定，不打断在途会话换档。
+合同 v1.19（2026-10-21；capi PM与唯一Worker已真实换绑，旧任独立归档complete；原Worker21已向新绑定接受，r8两材料待回交/独立审，原两次0/2/0，新compact未prepare/fresh/分配；完整能力未交付），原 [Issue #2147](https://github.com/wcyws/xui/issues/2147)，领域 [#5](https://github.com/wcyws/xui/issues/5)，全局 [#1403](https://github.com/wcyws/xui/issues/1403)。唯一 integrating `PM16-2147` 直属稳定 `SUPERVISOR`；唯一正式 `WORKER-PM16-2147` 直属该 PM，没有辅助 agent。PM 保持 `gpt-6.1-sol/max`；Worker 沿最近已核 `gpt-6.1-sol/xhigh`、never/full：账户到原完整 Compiler 的跨域接线与受限内存内的真实 Node 隔离需要共同判断，采用允许的一档升档。配置在创建前确定，不打断在途会话换档。
 
 完整能力目标（必要换任仍沿同任务接续）：正常 Xray 工作区 Generate / 已有账户 Import → 同次来源的 typed WG → 明确 Add 到新 local outbound → 原 WG/Basic 控件 → 原 Save → 同 DB/key、新 Controller PID/browser profile 实际控件回读 → 原完整 Compiler → 原入站 Basic 显式选 outbound ID → 原网页显式 Push / 真实 applied → 该原用户入口经 WARP 出网。Worker 随交可运行材料；PM 独立不同输入本人亲验、同一产品 PR 合并和唯一 Worker 验收/资源交清均属于原目标。没有批准债；注册器、表单、JSON、applied 各自不能替代真实出口。
 
@@ -11,6 +11,10 @@
 原任务与唯一逐文件授权：`/work/xui/.local/supervisor-warp-20261021/pm-task.md`、`pm-allowlist.json` revision8（原revision1产品路径、revision2 PM05两格及六路径框架同步授权保持；r3-r6耗尽交回，r8仅修订原r7尚未使用两次-04的预算和local out，当前同一份0/2/0、新增0；旧grant为历史，不能各跑两次）、`pm-identity.json`、`cycle.md`、`reviewer-result.md/json`、`reviewer-acceptance.md`。Reviewer已accepted/归档，不唤醒或重建；新PM05 C13-F13、两个runtime字段及catalog双边已经冻结。
 
 ## 当前交回与capi接续
+
+本次实际接续：capi PM thread `01a15c54-e9ce-7cc1-b44f-79dd9dda5ca6`沿原唯一 `/work/xui/.local/supervisor-warp-20261021/capi-pm-successor-result.json`完成换绑；直属SUPERVISOR当前 `01a15c50-f220-7f10-b3e0-8b32a86a71aa`。PM以唯一 `.local/capi-worker-successor-result.json`创建并核原同Role Worker接续 `01a15c6a-a62f-7560-b431-19ddf808c22d`，其首turn已换绑并一次decision2184报告；原PM/Worker均最新turn自然completed/error=null、空队列/无在途职责，独立archive complete，暂停0，未业务accept。新旧各自env/config/持久列表/Git与完整已读/缺项只取各自 `.local/normal-warp/capi-successor-ready.json`；旧指令receipt不替前任ack。
+
+原第21条 `warp-2147-worker-21-r8-compact-binding-capi`已向新绑定Worker实际接受，合入PM接续人及原授权，仅在原两材料六binding点做r8；不唤醒旧Role、不新增次数/资源。工具PR2152九路径正常取版由两assigned继任承担，PM已正常merge501f9393为8f0a345f并push、实际本树help通过；Worker实际read/merge/help待汇总给Supervisor。新compact prepare/fresh/远端尚未开始，材料与真实fit分别核。**下列root停新增/Worker21未派事实为原安全交回时点，已由上述实际接管接续；原授权和保全继续。**
 
 最新用户原文“等待PM返回, 无论结果立即进行安全交接, 交给capi用户处理”，直属指令`warp-2147-capi-handoff-after-return`明确本次返回无论结果立即安全交回，不等完整目标/merge/子链归档。root PM停止新增产品/材料/返修、Worker21、新compact prepare/fresh或后续场景；仅收完已发工具、准确保全及交清。不是按阶段/时长自动换任，是用户明确账号及时点安排；此前“完整周期后手动交接”的时点已被更新，不创建root继任，不以pause阻断安全返回。
 
@@ -280,7 +284,7 @@ SUPERVISOR指令`warp-2147-guard-budget-runtime-r7`已经授权原同一提案�
 
 原SUPERVISOR已沿decision2170批准唯一修订。当前只取`landing-compact-runtime-grant.json` revision1/SHA `1178963d362a4220f28f47cf98228a058d2b42472ebf48a7c966027215303aa1`，完整继承旧grant SHA2605a3b3未变正文；allowlist8/SHA `65bb0a602f55785b2a784123ccc7d7c32e1f89b7b4bcc488f9606227b71fff45`、task8增量/SHA `70b6af5b9ed09001277e880306232a606ad966d83eff58bd0bb938a00e491d73`已完整核读并与proposal8791e3d7/bed518c0共同字段一致。准确读取入口为PM `.local/normal-warp/r8-grant-complete-read-and-match-safe.json`；旧read哈希保其版本含义。r7/r8共用原两次未用-04，consumed0/remaining2/active0、新增0；root/ports/order/账户input/whole14/base/三binary/sleep/所有guard和完整目标保持。
 
-此项由capi原任务继任PM安排，root尚未派Worker21；原唯一Worker须沿已审源84bc2047及其final merge15c7eaaa，仅`warp.py`/`warp.example.json`绑定新grant SHA1178963d、proposal SHA8791e3d7、revision8和`full_specification`tmpfs248/child472/fresh600三个数字；RSS224/normal128、两-04 tuple及其它完整源码/guard/direct loader/native/monitor/RPC/collect/ACK/业务原字节保持，无新参数/CLI/依赖/flags/验证平台。复用已验完整源及36检查，只核本次必要literal差量/既有gate行为与语法，不为ready摘要或框架新增测试/检查点。PM独立审后，以原prepare入口、原封来源生成新`worker-pine-compact-full-caller-01`、首场安全返回后才`pm-maple-compact-full-caller-01`，旧guard prepared out/spec/input/oracle/JSON保持；不得手改旧spec或把guard out当compact。
+此项由已绑定capi原任务PM安排，原Worker21已送新绑定；原唯一Worker沿已审源84bc2047及其final merge15c7eaaa，仅`warp.py`/`warp.example.json`绑定新grant SHA1178963d、proposal SHA8791e3d7、revision8和`full_specification`tmpfs248/child472/fresh600三个数字；示例已有usage只同步这六点对应值及原计数含义。RSS224/normal128、两-04 tuple及其它完整源码/guard/direct loader/native/monitor/RPC/collect/ACK/业务原字节保持，无新参数/CLI/依赖/flags/验证平台。复用已验完整源及36检查，只核本次必要literal差量/既有gate行为与语法，不为ready摘要或框架新增测试/检查点。PM独立审后，以原prepare入口、原封来源生成新`worker-pine-compact-full-caller-01`、首场安全返回后才`pm-maple-compact-full-caller-01`，旧guard prepared out/spec/input/oracle/JSON保持；不得手改旧spec或把guard out当compact。
 
 实际每场新aux/hash及immutable manifest、fresh>=629145600和原全部身份/normal/parent存在和值/端口/新root-cgroup门槛满足便PM直接串行执行，无第二审批；不足停分配、不轮询/重试或改服务/parent。旧634028032仅历史，不当新scope fresh。所有compiled WG仍在config-test/start前userspace true，失败保unique RPC双流exit/同次RSS/全部原件，本人独立完整读/hash明确ACK后精确释放，按同一原余2次逐场报consumed/remaining/active。
 
