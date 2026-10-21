@@ -93,7 +93,7 @@ PM 确定边界 oracle 在编程前冻结：monthly `2027-01-31T19:23:41.1234567
 
 本段由唯一正式 Worker 在自己的 detached tree 单写，记录真实启动/取得冻结版本、最终修改链、实际 commands/results/原 input-output、失败与修复边界、资源释放及准确提交。PM 集成后在下段独立核验，不以本段代替 PM 判断。
 
-唯一 `WORKER-PM10-2160` 已于本题创建并核真实 ready：assigned detached `/work/xui/.worktrees/worker-pm10-calendar-cycle-2160`，thread `01a15db3-ae9b-7943-97f4-d42763855cdb`、首非空 turn `01a15db3-af61-7643-8b66-8884e5b0d788`、实际 Sol/high never/full，自有 capi 配置及 cwd 持久列表已核；初始冻结提交 `be45e02cb926351575b64aac6bfaf14ed2e0df9f`，8 份 current/catalog 同步源 `98b12f48e17adb798f0e7df13019392a12c7263c` 已取得/read/integrate 并逐字核同。创建结果/原生回执仍在 PM `.local/worker-request.json` / `.local/worker-created.json` / `.local/worker-startup-receipt.json` 和原 Issue/消息箱。首 shared/真实 SQLite 检查点已返回，UI/Core/PM 终验仍未完成。本次 v2 更新前 Worker 明确无 task 在途写并临时交回 PM；发布后只重交本段，不并发改整份 task。
+唯一 `WORKER-PM10-2160` 已于本题创建并核真实 ready：assigned detached `/work/xui/.worktrees/worker-pm10-calendar-cycle-2160`，thread `01a15db3-ae9b-7943-97f4-d42763855cdb`、首非空 turn `01a15db3-af61-7643-8b66-8884e5b0d788`、实际 Sol/high never/full，自有 capi 配置及 cwd 持久列表已核；初始冻结提交 `be45e02cb926351575b64aac6bfaf14ed2e0df9f`，8 份 current/catalog 同步源 `98b12f48e17adb798f0e7df13019392a12c7263c` 已取得/read/integrate 并逐字核同。创建结果/原生回执仍在 PM `.local/worker-request.json` / `.local/worker-created.json` / `.local/worker-startup-receipt.json` 和原 Issue/消息箱。该启动事实保留；后续固定实现和完整 Worker/PM 证明取下文，不能把启动回执当验收。本次 v2 更新前 Worker 明确无 task 在途写并临时交回 PM；发布后只重交本段，不并发改整份 task。
 
 Worker 本次实现及本人验证已完成，PM 独立产品验收仍待本人不同输入亲跑。doc-only `80013ae83b36985da48fed7a56769bf834da7546` 的实际三文件差分已取得/read/cherry-pick，产品提交共同基底为 detached `be1243f7dcf4337d8f1e17f281b8648570ce7a50`（此前 current 同步为本树 `722374bf`）。实际 allowlist v2 SHA 同首部；仅 26 个必需 code/verification 候选及本 Worker 段改变。最终提交 SHA 由原消息箱 delivered 给出，不 push、不另建 PR；交付后本段写权交回 PM。
 
@@ -109,4 +109,22 @@ Worker 本次实现及本人验证已完成，PM 独立产品验收仍待本人�
 
 ## PM 独立验收与产品收口
 
-当前为已冻结合同和真实最小资源前提；新日历产品尚待 Worker 实现、PM 独立亲验与唯一 PR 集成。最终本段将按实际固定 head、不同 inputs、新 DB/key、正常入口/原 SQL-HTTP-DOM-Core、恢复载体证明边界及剩余项更新。精确 merge、Worker 自然终态/accept/archive、远端分支和 own 资源回收只记原 Issue/消息箱，不预写未来收口。
+PM 本人已独立核固定 Worker 产品 `630ff97d8fc22868a5f50293ff9d8366b558407c`，仅将其 26 个实现/验证路径及 Worker 段集成为 `8a61b868b0b154c577ab267256b18b90847931ef`，27 文件逐字相同；两份先前 doc-only 同步提交没有重复集成。完整适用 spec、18 行合同/直接 providers 和固定 Reference 已按原链核，源码/diff、输入、HTTP/SQL/DOM/截图和实际 Core/Agent 收据分别取证。3x-ui `daysInMonth` 原函数体及完整 GPLv3 许可逐字相同，月候选与 calendarDay 只作明确 UTC/原 anchor 纳秒的必要适配；没有新增 owner、ticker、schema、恢复 writer 或改 manual/F11/F12。
+
+派工前封存 Ibis 模板于 `2026-10-21T09:00:13.016561Z`，SHA256 `55e525115c4de44bfadd8098eec25f10be747aa666476ca840d5ad090320e1be`；Node/Client、A720896/B458752、98304 下载和日期 literal 均不同于 Worker。PM 共享真实 provider 独立 oracle 通过 31→28/29→31、跨周/年、漏多月最新边界、完整 UTC 纳秒、严格两键和原 fixed 已知 wire/ID。原 A SQLite 同真实 counter 写入后 progress 触发器 ABORT 全回滚；same boundary/回拨后新19、关闭恢复及重开不二清，原 `events.PreserveCurrentFacts` 把全部 measured counters 与 `traffic.%` 精确带入新候选。B 原真实 SQLite/事务/ledger 的独立 quota、23/41 迟报、缺 Usage/null、孤立 Client、current/recent、manual 和实际 receipt 写错均通过；final 新增 unknown 收据重开段已在 `b-03` 新数据库上补验，不把旧 test 文件 hash 当最终相同。
+
+PM 正常独立运行 `.local/runtime-pm-ibis-01/` 于 Worker 真释放之后执行，普通 Controller/Agent/CLI/SPA 在固定实现 head 一次构建，只有 GET 观察窗口复用原行为不变的 SQL/SSH observer overlay。TypeScript、原两组件/REST 入口和正常 SPA build 通过；正常 CLI/Agent/helper/Controller build 与原件哈希在 `.local/pm-build-ibis-01/`。运行前新 DB/key、Ibis identity/Binding/Draft 由原 helper 实际创建，alias/inbound 由薄参数 overlay 真消费。A origin=`10:19:31.230147Z`，首 UTC=`10:22:01Z`；B 在其独立阶段 origin=`10:22:07.426977Z`，首 UTC=`10:24:37Z`，分别在二进制/资源 ready 后、业务动作之前明确物化且保 input/oracle/SHA，两者均至少未来120秒。
+
+A 原正常 Controller PID `2335155` 于 `10:19:35.021372Z` 真实 exit=0；官方 Xray 的正98304下载令准确 Node cycle 达788040≥720896，耗尽后三身份连接拒绝。中心离线时原 Agent owner commit=`10:22:01.684224525Z`、next=`2026-10-22T10:22:01Z`、execution=complete，允许身份新连接返回98304，disabled/expired 均仍拒绝；原 lifetime/其他 scope 和 source 规则保持。独立 B 正常 Start cadence 在原短事务 commit=`10:24:37.906472742Z`、next=`2026-11-21T10:24:37Z`；原 F12 `add_vless_user` 对 exact Ibis Client/inbound 的 complete 收据记录于 `10:24:38.592128897Z`。原 SQL 证明只清 B cycle868/1378202→0/0，lifetime1426/2264189、水位/source/原 received time 和 A 设置保持；新连接恢复，disabled/expired、随后当前 A0 仍拒绝，显式恢复 A 后再可用。逻辑提交与那次执行分列，不把这些历史事实当当前全局保证。
+
+四条纯 GET 原栈分别命中 Node detail2、A policy2、B cycle1、B policy2 条 SELECT，业务写/SSH=0。74 条原 trace 和全部26表/schema/精确列/整数/BLOB 前后读取完成：正常 PollNode/F11 导致 history/usage/watermark/observation/snapshot 的具体变化，与原 SQL/stack 逐列关联；两个 AUTOINCREMENT seq7→8、2→3 各对应唯一原 INSERT 和新最大ID。原 Nodes 页按需 NodeTraffic SSH 单列为已有独立入口，未分类 SSH/未归属变更为零，不声称后台运行时全 DB 相同。真实 detail500保编辑1234567，原 table 复原后200；随后无 overlay 正常 Controller 中两页 daily/weekly/monthly 六次原 PATCH Saved/GET 与实际控件回读均通过，仅 fixed 显示秒值。
+
+同一 DB/key，原正常 PID `2337932` exit=0 后新 PID `2338794` 与新 browser 实际回读最终 monthly 控件。原 Controller 状态包仅 manifest/config/DB，外部原 key 校验通过；原 restore Task `5be4186e3e167031c13114a94c77ad62` succeeded/complete，数据库安装后整 Node 纯 F11→原 cycle→三个实际 Client 的 F12 顺序与原日志/payload核同。恢复后 current monthly 两键、旧 B 已提交逻辑边界及 complete 收据逐字保留，迟报新增继续原当前 B。此为新增 calendar 载体在原持久/保全/恢复读链的薄证明，既有 PM14 权威保持，不扩灾损/WARP全矩阵或宣称任意混版本恢复；旧严格 Node 的拒绝语义由真实 handler/SQLite加显式失败 seam证明，未运行旧 Node 二进制。
+
+材料根全部受限在 assigned `.local/`：`fixed-head-integration.json`、`pm-shared-oracle/`、`pm-sqlite-intake/`（首个 PM orphan SQL literal 修正的新run保留原失败；b-03补 final未知收据重开）、`pm-build-ibis-01/commands.json`、`pm-runtime-ibis-01-command.json`、`runtime-pm-ibis-01/`、`pm-independent-raw-acceptance.json`。原 failed literal/hash 检查在构建前真实阻断，已定向读出仅测试新增重开和空白，未把失败说成通过。Worker plover01–04原失败/input/oracle/DB/释放保原件，05成功原件与独立 intake 在其 assigned `.local/`；无需复制旧保全包或 root 配置。
+
+本题针对性 shared/真实SQLite/HTTP/clock/owner/safe DTO与Web检查通过；扩大包的原三项 migration旧端点断言、旧Agent矩阵缺指定环境、quota原in-package import cycle如实保留，未称全仓/全包PASS，也未为其改越界文件。PM源码亲验及原 provider版本无变化者复用，不重跑accepted矩阵。
+
+PM实际 source Available0、MemAvailable624336896，依据真实库存使用最小184549376字节（176MiB）私有 tmpfs，read-only系统挂载及本题私有 wrapper/unit/inbox/配置；host正常资源与两机原 refs/包只沿原 ledger保全。PM运行 exit=0，于 `2026-10-21T10:25:12.518033Z` 精确停止本题 Core/Agent/本地 Controller/source、32861/32862/32660与namespace，移除 exact anchor/boot/log；正常 Core810606/Agent810558、Active/SubState及启动时间逐字同原值。Worker五次run各自释放事实独立保留。保成功失败原件的两assigned `.local/`由本题PM持续负责证据，后续沿原Issue/消息箱交SUPERVISOR；没有运行资源或额外机器写权待办。
+
+本轮实现及授权 current/catalog 在唯一 [PR #2161](https://github.com/wcyws/xui/pull/2161) 交付，18ID、永久owner/points/calls/callers/edges和无关MD映射保持。精确最后head/merge、Worker自然completed/error=null与accept/archive、远端分支及保全引用的最终实际状态只记原Issue/消息箱，不预写未来收口。

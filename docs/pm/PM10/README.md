@@ -2,11 +2,9 @@
 
 ## 当前 A/B 显式 UTC 日历周期 #2160
 
-新的正式 integrating `PM10-2160` 直属稳定 `SUPERVISOR`，在原 [#2160](https://github.com/wcyws/xui/issues/2160)、唯一分支承接正常 Nodes/Clients 的 daily/weekly/monthly 完整结果。用户要求真实 ready 后自动冻结、创建管理唯一正式 Worker、独立亲验、同 PR 集成 current/catalog、合并与收口，不等待新批准；原 accepted 角色与旧 WARP/恢复额度保持结束。完整行为、18 行合同及直接 providers、固定 Reference、允许路径（v2 仅补原 PolicyResults 保存回执显示）、最小证明和 PM 派工前不同 oracle 在 [唯一合同 v2](workers/calendar-auto-cycle.md)。
+[#2160](https://github.com/wcyws/xui/issues/2160) 已接通正常 Nodes/Clients 的 daily/weekly/monthly 显式首 UTC，并由 integrating `PM10-2160` 本人不同派工前 Ibis 日期/额度/流量、新 DB/key 正常生产独立亲验。日/周保完整 UTC 时刻，月保原首日并夹短月末后恢复；原 fixed wire/ID、current/recent/absent/null、两 owner/短事务、manual/迟报及提交/那次收据语义保持。A 中心真实退出后离线跨界、B 正常 cadence/F12、官方 Core拒绝/恢复及当前限制、四纯GET、两页三kind/读错恢复、同DB-key新PID-browser和原恢复载体均有原件，完整合同/直接providers、来源/许可、最小材料及 [PM独立验收](workers/calendar-auto-cycle.md#pm-独立验收与产品收口) 是唯一入口。
 
-新计划仅明确 kind/首 UTC 两键，日/周保完整首时刻、月保原日并短月夹末后恢复；原 fixed wire/ID/秒算法、current/recent/absent/null、两原 owner/短事务、ledger/manual/迟报与提交/当次收据语义保持。PM 已核 shared codec → 原 A/B 消费与 B 读侧边界校验、A 安全二次投影；现场源盘 Available0，独占 tmpfs/private root/SSH/SFTP/SQLite 探针已成功、正常 Agent/Core 未变且探针已释放。新产品仍需 Worker 实现和 PM 新 DB/key/输入的正常亲验；最小材料不扩恢复/WARP 全矩阵。
-
-PM Sol/max，Worker 按已核有界接点选择 Sol/high，capi 自有配置 never/full。唯一 Worker 创建/非空 turn/实际配置及取得冻结提交回执保在本题本地启动结果和原 Issue/消息箱；PM 对集成/验收/返修/合并和子链单写者负责，整个目标完成才 delivered。
+实现、授权 current/catalog 同唯一 [PR #2161](https://github.com/wcyws/xui/pull/2161)；原 decision2209/v2仅补现 PolicyResults 的 kind/首 UTC显示，fixed才显示秒。源盘Available0下本题仅用最小176MiB私有tmpfs，两正常Agent/Core及指定原件/refs保持，Worker与PM临时进程/端口/namespace已分别真实释放。只证明新calendar经原持久/事实保全/恢复链，不扩PM14/WARP矩阵，不承诺任意混版本读取或当前全局执行。PM对独立终验、返修、合并和唯一Worker生命周期负责；精确Git/accept/archive及本题证据保全承接只取原Issue/消息箱，accepted旧角色和旧额度不重开。
 
 ## Controller 恢复的首次补账与策略权威 #2133
 
