@@ -929,8 +929,8 @@ def remote_seam(args):
         ssh.close()
 
 
-FULL_GRANT_SHA256 = '2605a3b3d00ce72cb2ca40c1d79a752fa3e637beda9607eac6ec7446a4203ecd'
-FULL_PROPOSAL_SHA256 = '199aa3249a979bd3039d0f509b2b5c4f414283229e4106f43fbf9f5fccecec12'
+FULL_GRANT_SHA256 = '1178963d362a4220f28f47cf98228a058d2b42472ebf48a7c966027215303aa1'
+FULL_PROPOSAL_SHA256 = '8791e3d749a688ee029978c6e4c7fcaf25a376e856f144e2763a7840407fec80'
 FULL_BINARIES = {
     'xray': {'bytes': 37720190, 'sha256': CORE_SHA256},
     'xnode': {'bytes': 23244751, 'sha256': '49e4eeb3ef76427edcee1962926db2010b989efc0b8b6291c3df42c3e206abf2'},
@@ -1452,7 +1452,7 @@ print(json.dumps({'normal_state':normal,'fingerprints_match':True,'task_ports_fr
 
 def full_specification(manifest):
     assert manifest['executor'] == 'PM16-2147' and manifest['runtime_target'] == 'landing'
-    assert manifest['allowlist_revision'] == 7 and manifest['grant_sha256'] == FULL_GRANT_SHA256 and manifest['proposal_sha256'] == FULL_PROPOSAL_SHA256
+    assert manifest['allowlist_revision'] == 8 and manifest['grant_sha256'] == FULL_GRANT_SHA256 and manifest['proposal_sha256'] == FULL_PROPOSAL_SHA256
     name, ports, controller_port = FULL_SCENARIOS[manifest['scenario_owner']]
     assert (manifest['host'],manifest['root'],manifest['cgroup']) == (
         '154.36.144.141','/run/xui-warp-2147/'+name,'/sys/fs/cgroup/xui-warp-2147-'+name)
@@ -1461,10 +1461,10 @@ def full_specification(manifest):
     assert manifest['other_task_instances'] == [], 'another task instance recorded'
     assert manifest['preceding_scenarios_returned'] == ([] if manifest['scenario_owner']=='WORKER-PM16-2147' else ['WORKER-PM16-2147']), 'full scenario order/return differs'
     spec = {'root': manifest['root'], 'new_cgroup': manifest['cgroup'], 'ports': ports,
-            'tmpfs_limit_bytes': 256*1024**2, 'cgroup_memory_max_bytes': 480*1024**2,
+            'tmpfs_limit_bytes': 248*1024**2, 'cgroup_memory_max_bytes': 472*1024**2,
             'cgroup_memory_swap_max_bytes': 0, 'cgroup_pids_max': 96,
             'process_rss_budget_bytes': 224*1024**2, 'normal_service_reserve_bytes': 128*1024**2,
-            'fresh_MemAvailable_minimum_bytes': 608*1024**2, 'runtime_bytes_max': 8*1024**2, 'evidence_bytes_max': 96*1024**2,
+            'fresh_MemAvailable_minimum_bytes': 600*1024**2, 'runtime_bytes_max': 8*1024**2, 'evidence_bytes_max': 96*1024**2,
             'binaries': FULL_BINARIES, 'normal_fingerprints': manifest['normal_fingerprints'], 'normal_baseline':manifest['normal_baseline']}
     spec['archive'] = manifest['archive']
     assert manifest['limits'] == {k:spec[k] for k in ['tmpfs_limit_bytes','cgroup_memory_max_bytes','cgroup_memory_swap_max_bytes','cgroup_pids_max',
