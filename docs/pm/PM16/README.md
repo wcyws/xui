@@ -2,15 +2,15 @@
 
 ## 当前任务：正常 WARP 向导与真实出口 #2147
 
-唯一 integrating `PM16-2147` 直属稳定 `SUPERVISOR`，沿原 [#2147](https://github.com/wcyws/xui/issues/2147) / [#5](https://github.com/wcyws/xui/issues/5) 和[唯一合同 v1.11](workers/warp-wizard.md)完成正常 Generate/已有账户 Import → 同次 typed WG → 明确 Add/原控件/Save → 同 DB-key 新 Controller-browser 控件回读/完整 Compile → 显式入口 ID 路由/原网页 Push-applied → 真实 WARP 用户出口。一个正式 Worker 交内聚实现与可运行材料；PM 独立不同账户/input亲验、同一产品 PR/current/catalog、merge及Worker/资源收口，完整目标完成才delivered。
+[完整合同 v1.12](workers/warp-wizard.md)保持正常Generate/已有账户Import→同次typed WG→明确Add/原WG-Basic控件/Save→同DB-key新Controller-browser实际回读/完整14 Compile→显式入口ID路由/原WebPush-applied→真实WARP用户出口这一完整目标。唯一PM16-2147/原正式Worker/产品分支和Draft PR2148，PM Sol/max，Worker Sol/xhigh/never-full；全部远端仅PM，完整能力亲验、merge和Worker/资源交清才delivered。
 
-PM05 C13-F13 provider、两个 runtime scalar、typed映射/正常向导和Page接线已集成，必要catalog及PM05索引29项/74点一致。固定Reference完整采用单元、源码/定向Page guard/类型/正常production嵌入构建已核。PM本人原不同账户/input的正常Import和一次Generate、真实invalid-token503保全、原控件Save/同DB-key新PID-profile实回读和完整14预封比对已通过；19份原SQLite全schema/26表/行/BLOB核对，Save仅目标三列+1，device_id/access_token不进整库。后续runtime只复用这两原封存来源，未重复账户动作。
+PM05 C13-F13、两个runtime字段、原向导/Page及必要current/catalog已集成，PM05索引29项/74点一致。定向组件/guard/REST/类型/正常production构建已核；PM本人不同账户/input正常Import和一次Generate、invalid-token保全、原控件Save/同DB-key新PID-profile实际回读/完整14预封和19份原全SQLite已亲验。后续只复用各owner两原封来源和whole14，无新账户请求/改oracle或最终JSON；所有compiled WG在config-test/start前严格userspace true。r5完整事实按合同v1.9/v1.10保留，不重放。
 
-r5两场都由PM执行并安全交回；Worker输入与PM独立输入均已亲证正常WebPush同Task/applied/Core lifetime/阶段完整JSON、真实WARP TCP/UDP、A/B/center增长、B禁用拒绝和A施限/受限重建仍拒绝及政策恢复。首场在错误peer client-ready RSS208359424>192MiB停；本人独立场景则已spawn curl，在wait RSS203640832>192MiB停，均未证明错误peer拒绝/纠正恢复。v1.9 native handoff已`1e65d0f9`集成，PM本地6组真实检查及远端同SSH PID/start/ns由Python变dash、正常SSH/SFTP链均已核；完整192MiB fit仍未证，不推断API/网络root cause。
+**r6两场已由PM严格串行各执行一次并安全交回，consumed2/remaining0/active0；r3-r6全部耗尽。** Worker03及PM本人独立不同原输入PM03均实证原WebPush/三Task-applied/同Core lifetime与完整阶段配置、WARP TCP/UDP、A/B/center增量、B禁用和A施限/受限重建拒绝及政策恢复。错误peer均已原控件Save/Push applied且spawn curl，在wait同次13PID RSS226033664及229052416>218103808停止，无请求exit/trace/peer拒绝或纠正恢复，完整208MiB fit仍未证；未知Python语义不猜，不推断API/网络root cause。
 
-本人独立场景85原件80085017bytes/SHA548242d5、21RPC及两网络全库快照独立全读/hash，明确ACK后原release exit0；首场84原件/21RPC同样已核并交回。normal Agent/Core/443 PID-start-exe-config、DNS及parent存在和值保持，新root/cgroup/端口全清。**r3/r4/r5均耗尽；r6 consumed0/remaining2/active0**，旧授权/root/out不重用；准确原件及历次结果只取[合同v1.9/v1.10](workers/warp-wizard.md#r5本人独立结果原件交回与后续资源提案v110)和本题`.local/normal-warp/`。
+每场85归档原件/21最终收到RPC及两网络全库快照已PM独立完整读/hash、明确ACK后精确释放；normal Agent/Core/443 PID-start-exe-config/DNS及parent存在和值保持，root/cgroup/端口全清。准确原件只取[合同v1.12](workers/warp-wizard.md#r6实际结果完整交回与固定guard加载适配v112)及本题.local；正常服务/旧树ref/原件不变。原链已报次数耗尽，仅停新增远端；任何后续资源需准确新原链范围和每次actual fresh，历史容量不作未来fit。
 
-原decision2136已由原SUPERVISOR在revision6/grant SHA1a3896dd精确授权提案SHA0667d41e：仅Worker输入`worker-pine-full-2147-03`后PM独立输入`pm-maple-full-2147-03`，各一次串行、远端仍仅PM，RSS208MiB/child464MiB/fresh592MiB；原正常余量128MiB及其它范围和完整业务步骤保持。旧post Mem623693824仅比新门槛多2936832bytes，不冒未来容量或fit；原Worker18精确binding已c23e5660集成、PM33项加2实际draft检查通过；PM核新prepare实际aux/immutable manifest和每场fresh满足即直接执行，无第二技术审批。错误peer拒绝/纠正恢复、PM独立完整全链、唯一Draft [PR #2148](https://github.com/wcyws/xui/pull/2148) merge及原Worker验收生命周期仍待完成，无批准产品债。
+原Worker19仅本地按已冻结最小差量，把service adapter加载固定完整guard由runpy.run_path改为独立字典compile/exec，原guard/Reference adapter行为和其它全部源保持；交真实加载成本/原完整guard拒绝证据，本地3.12测量不冒landing3.11或未知PID角色。PM先独立审源/材料，当前无新运行权。完整错误peer拒绝与原控件纠正恢复、PM独立完整链、同一PR最终验收merge和唯一Worker业务验收/自然终态/归档与资源交清仍待完成，无批准产品债。
 
 ## 已交两 P0 入站显式本地单删与独立 Binding #2124
 
