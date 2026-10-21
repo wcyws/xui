@@ -2,7 +2,7 @@
 
 本索引仅在追溯裁决、解决冲突或恢复具体残留时按关键词查阅，非每次启动全文必读。只保存仍有用的用户原文与技术/验证证据入口，不收容已失效的角色指令、旧状态锁或重复合同；当前规则、行为与进度返回对应current。
 
-- [2026-10-21 Role交接与任务切片](2026-10-21_USER_ROLE_JOB_SLICING.md)：授权核整个框架及mailbox；明确仅在影响理解或有具体跑偏风险时交接，保护任务连续性，不以压缩或阶段到界换任，并要求完成实际有效性核验；独立任务[#2149](https://github.com/wcyws/xui/issues/2149)。
+- [2026-10-21 Role交接与任务切片](2026-10-21_USER_ROLE_JOB_SLICING.md)：授权核整个框架及mailbox；明确仅在影响理解或有具体跑偏风险时交接，保护任务连续性，不以压缩或阶段到界换任，要求实际有效性核验，补充参考提问偏差实例并禁止再让 root 用户工作；独立任务[#2149](https://github.com/wcyws/xui/issues/2149)。
 
 - [2026-10-03 手动接续、最大自动化与临时 Role 自评原文](2026-10-03_USER_AUTOMATIC_RESUME.md)
 - 2026-10-03 自动继任与 Draft 工作区：[本任完整用户原文](https://github.com/wcyws/xui/issues/1403#issuecomment-5961132472)、[fresh能力选择](https://github.com/wcyws/xui/issues/1403#issuecomment-5961174589)、[PM独立验收与产品终包](https://github.com/wcyws/xui/issues/1797#issuecomment-5962009155)、[全局收口与自动接续](https://github.com/wcyws/xui/issues/1799)。只证明本次typed Draft消费与对应生命周期；当前执行仍取STATUS/DELIVERY。
