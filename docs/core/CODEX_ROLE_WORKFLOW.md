@@ -182,6 +182,8 @@ PM 以自己的标识执行同样命令管理 Worker。运行中自动 `turn/ste
 读取边界按DELIVERY：日常status/inbox/outbox/attention只看摘要。明确异常或证据不足时先`status --live`取最新turn的ID/status/error，
 需要细节再用 `rpc thread/items/list` 限定 threadId/turnId/分页；不默认 `thread/read(includeTurns=true)`。
 
+原生cwd与登记assigned不符时，先定向核原turn的配置变更，保留原assigned与未送达指令；不能把登记改成错误目录来绕过检查。由本人或直属管理者在原turn自然结束、确认无在途执行且原队列为空后，用`rpc thread/resume`传原`threadId`、`excludeTurns=true`及明确的原assigned `cwd`恢复默认目录，再fresh核cwd、原turn与model/effort。该操作不解除暂停、不代表发出了指令；结果未明先查原ID，运行中不试改目录或强停凑条件。恢复后仍由原管理者通过`send`发送剩余工作；原`not_sent`已证实未提交的指令保留原回执，用新ID说明接续，`unknown`仍只核原请求。实际下一turn的cwd另核，不以恢复响应代替。
+
 ## Reviewer有界只读核查
 
 仅用于明确的[具体治理问题核查](../routes/REVIEWER.md#具体治理问题核查)，不用于周期到界后的续任审核。Supervisor在原Reviewer任务写明问题、来源区间及为何需要读取自己的控制链；创建请求顶层可加：
