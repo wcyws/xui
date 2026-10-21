@@ -2,15 +2,15 @@
 
 ## 当前任务：正常 WARP 完整能力 #2147
 
-[完整能力合同 v1.16](workers/warp-wizard.md)保持正常Generate/已有账户Import→同次typed WG→明确Add/原WG-Basic控件/Save→同DB-key新Controller-browser实际回读/完整14 Compile→显式入口ID路由/原WebPush-applied→真实WARP用户出口。唯一PM16-2147/WORKER-PM16-2147、原产品分支/Issue2147/Draft PR2148及完整独立验收merge/生命周期责任保持。
+[完整能力合同 v1.17](workers/warp-wizard.md)保持正常Generate/已有账户Import→同次typed WG→明确Add/原WG-Basic控件/Save→同DB-key新Controller-browser实际回读/完整14 Compile→显式入口ID路由/原WebPush-applied→真实WARP用户出口。唯一PM16-2147/WORKER-PM16-2147、原产品分支/Issue2147/Draft PR2148及完整独立验收merge/生命周期责任保持。
 
 已得成果：PM05 C13-F13、原向导/API/typed WG控件及必要current/catalog已集成，PM05索引29/74；PM本人不同原输入正常UI来源、invalid-token保全、Save/同DB-key新PID-profile和whole14已亲验。r5/r6两owner原封输入均有真实WebPush/applied、同Core lifetime、WARP TCPUDP及A/B/center增长和限制拒绝/政策恢复证据；r6错误peer请求wait因RSS止，无实际请求exit/peer拒绝或纠正恢复，完整fit仍未证。既有运行全部唯一原件已独立完整读/hash ACK并精确释放，正常服务/parent/旧树ref保持；固定guard loader源6990b9b6已审，本地测量不冒landing/private成功。准确证据按[原合同](workers/warp-wizard.md)对应版本及本题.local入口复用。
 
 最终框架文档35f43e55/main90b74557已完整取读并正常merge38f5ab7e，保未提交current和PM05 29/74；原Worker前版实际merge264d0007/纠正ack2161已核，最终稳定取版ID`framework-2149-worker-final-35f43e55`仅一次投递、实际merge15c7eaaa已PM核六路径与binding保留、ack2167。当前理解可靠、无已识别具体风险，沿原会话继续；只有具体理解受损/漂移风险或定向恢复仍不可靠才安全交回，阶段/环境材料/压缩/时长不单独换任。用户手动Supervisor时点/方式保持，不为取版拆任务/新增验证。
 
-原Worker20已交1e60aefd两材料r7绑定及36本地检查，PM完整核145份原件并本人新36检查通过、769aa02b集成；Worker无在途工具/进程或资源，仍持其detached实现树写权；PM持产品/current/catalog和全部远端执行权，无继任创建或执行权release。r3-r6耗尽交回；r7 grant2605a3b3/proposal199aa324现**consumed0/remaining2/active0**，第一场Worker04本人local prepare及14份全SQLite/14aux18408独立审阅完成，但01:49:11Z fresh634028032<637534208、差3506176，已停分配，不轮询/重试或改normal/parent；远端未创建，第二场未prepare。先Worker-input04后PM独立不同input04，各一次串行、全远端PM；224MiB RSS/480MiB child/fresh608MiB及原256MiB tmpfs/128MiB正常余量/swap0/pids96和文件时间限额不变，取版不新增/重置/撤销次数，所有保全边界保持。
+原Worker20已交1e60aefd两材料r7绑定及36本地检查，PM核145份原件并本人新36检查通过、769aa02b集成；两方最终框架已核，无在途Worker资源。第一场旧guard out本人local prepared，14份全SQLite/whole14/14aux18408独立核验通过，远端未分配；01:49:11Z旧fresh差3506176已停止且未轮询。现唯一r8 grant1178963d完整继承旧grant，只修订原r7尚未用两次-04，**同一份consumed0/remaining2/active0、新增0**；tmpfs248MiB260046848/child472MiB494927872/fresh600MiB629145600，RSS224/normal128及其它限制保持，旧grant不能另跑两次。
 
-原blocked2168后按原资源链仅提一个未授权缩减：proposal SHA8791e3d7把原未使用两次-04的tmpfs改248MiB、child472MiB/fresh600MiB，RSS224/normal128及其它上限保持，不增加次数。全部静态上限235846621之外另留16MiB开销后仍余7423011；实际历史组合charge与局限及精确差量取合同v1.16，不以静态字节冒真实内存。当前grant/封存prepared原样，待原owner裁准确修订后再新范围fresh，无第二技术审批。完整peer拒绝无direct绕过与原控件纠正Save-Push恢复、PM独立全链、唯一PR最终验收merge和原Worker业务验收/自然终态/归档及资源生命周期仍待完成，不accept/delivered。只有出现具体理解/漂移风险时才原decision安全交回、按原创建权同任务接续；准确在途/取版/授权事实见原合同、本题.local/normal-warp/framework-2149-receipt.json及原消息箱，不造阈值/PASS台账或重验已证成果。
+原decision2170/proposal8791e3d7已获准确r8修订；全部静态上限外另16MiB开销仍余7423011及旧观测局限取合同v1.17，不冒future fit。当前原Worker21仅绑定两材料SHA/rev8/248-472-600；PM审必要差量后用原prepare入口/原封来源生成grant指定新compact out，旧guard prepared不改，实际新aux/immutable及每场fresh全部门槛满足即直接执行，无第二审批，零新Generate/GET。完整peer拒绝无direct绕过与原控件纠正Save-Push恢复、PM独立全链、唯一PR最终验收merge和原Worker业务验收/自然终态/归档及资源生命周期仍待完成，不accept/delivered。只有出现具体理解/漂移风险时才原decision安全交回、按原创建权同任务接续；准确在途/取版/授权事实见原合同、本题.local/normal-warp/framework-2149-receipt.json及原消息箱，不造阈值/PASS台账或重验已证成果。
 
 ## 已交两 P0 入站显式本地单删与独立 Binding #2124
 
