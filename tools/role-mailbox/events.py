@@ -100,11 +100,12 @@ def pending(store, role, unassigned=False):
     if unassigned:
         sql += ' AND notification_id IS NULL'
     messages = [dict(r) for r in store.db.execute(sql + ' ORDER BY id', (role, *IMPORTANT))]
-    handoff = store.role(role)['handoff']
-    if unassigned and handoff:
-        intent = json.loads(handoff)
-        if intent.get('mode') == 'manual':
-            messages = [m for m in messages if m['id'] != intent.get('request_message_id')]
+    if unassigned:
+        # The deciding Supervisor already owns this action. Queueing it back to
+        # itself can start a new predecessor turn and invalidate its release.
+        # Keep it visible to attention, including after the successor binds.
+        messages = [m for m in messages if not (
+            m['sender'] == role and m['kind'] == 'decision' and m['phase'] == 'handoff_requested')]
     return messages
 
 

@@ -299,7 +299,7 @@ PM对Worker、Supervisor对Reviewer相同。`close`先核本地证据文件存�
 "$RM" request-handoff --from ROLE --role ROLE --reason '具体理解风险及受影响动作' --evidence /path/to/original-task.md --mode auto
 ```
 
-管理者代直属下级登记时`--from`为管理者、`--role`为下级；只有本人与直属管理者有权决定。当前交接明确由用户手动完成时用`--mode manual`。工具沿原parent生成decision，无parent则保留本人事项；manual不自动唤醒本人或允许自动create继任，但不暂停原链。它不判断文本风险、不按压缩/时长触发，也不创建继任。
+管理者代直属下级登记时`--from`为管理者、`--role`为下级；只有本人与直属管理者有权决定。当前交接明确由用户手动完成时用`--mode manual`。工具沿原parent生成并通知decision；无parent的决定保留在本人attention/inbox，auto和manual均不把已知决定排回本人线程，换绑后由继任读取并handle。manual不允许自动create继任，但不暂停原链。它不判断文本风险、不按压缩/时长触发，也不创建继任。
 
 决定复用原handoff记录，普通status/checkpoint保留`needs_decision`和风险来源，不能用delivered、handle或创建新子任务替代交接。attention/status及报告返回待交接事实；真实换绑完成后才能handle原decision，新任继续原任务。重复登记复用原消息，投递unknown只核原请求。已进入交接的同一结果沿下方接续，不重复登记风险或另建台账。
 
