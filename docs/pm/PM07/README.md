@@ -1,5 +1,11 @@
 # PM07 — Controller Deployment & Push Planning
 
+## 正常 Xray 版本安装与显式更新 #2165
+
+integrating PM07-2165 直属稳定 SUPERVISOR，唯一结果合同 [normal-core-update](workers/normal-core-update.md)。保持26.7.28，限定新增26.9.9；安装、局部目标/Save、实际Push分别有来源。共享Apply在原连续owner选择可信已装目标，保持唯一cfg和当前A/最近B/expiry；跨binary先取得旧可信pair/source，失败仅原一次旧pair恢复。实现、材料、PM不同输入亲验、同一产品PR/current/catalog及资源收口全部完成才交付。
+
+唯一 Worker `WORKER-PM07-2165` 初始Sol/high，已核清有界接缝使用默认；分配detached树 `/work/xui/.worktrees/worker-pm07-core-update-2165`，启动结果和真实startup证据在 `/work/xui/.local/pm07-core-update-2165/worker-created-result.json` 与原消息箱。当前合同已冻结，Worker尚待实际创建与startup核验，未称产品或测试通过。原allowlist v2/decision2228包含一项基线测试包依赖修正；精确范围与必要证明见唯一合同。
+
 ## Task反馈生产接入 #2018
 
 原Push在upload/apply/有限observation/finalize及结果写入处调用共享Feedback，安全system记录与Task阶段持久到同caller库。反馈失败保cause，仍尝试原必要Apply/Finalize/结果，不回滚已应用事实；runner最后写终态。原#1789/#1823整体回包、failed/unknown、有限确认及恢复边界保持。正常Tasks/SSE与真实双Node/新DB-key亲验由 [PM00唯一任务](../PM00/workers/task-feedback.md#pm独立验收)记录；未接远端stdout/stderr，永久ownership不变。
