@@ -2,7 +2,7 @@
 
 ## 版本、目标与职责
 
-合同 v1.15（2026-10-21；最终框架main90b74557已正常集成，最新用户纠正以具体理解受损/漂移风险判断交接；当前沿原会话继续r7材料，尚未使用0/2/0、r3-r6耗尽；完整peer拒绝/纠正恢复仍未证），原 [Issue #2147](https://github.com/wcyws/xui/issues/2147)，领域 [#5](https://github.com/wcyws/xui/issues/5)，全局 [#1403](https://github.com/wcyws/xui/issues/1403)。唯一 integrating `PM16-2147` 直属稳定 `SUPERVISOR`；唯一正式 `WORKER-PM16-2147` 直属该 PM，没有辅助 agent。PM 保持 `gpt-6.1-sol/max`；Worker 初始 `gpt-6.1-sol/xhigh`、never/full：账户到原完整 Compiler 的跨域接线与受限内存内的真实 Node 隔离需要共同判断，采用允许的一档升档。配置在创建前确定，不打断在途会话换档。
+合同 v1.16（2026-10-21；最终框架已双方实际集成，r7材料已独立核验；第一场fresh差3506176bytes、未分配0/2/0；仅提248MiB tmpfs/472MiB child/fresh600MiB缩减，尚未授权），原 [Issue #2147](https://github.com/wcyws/xui/issues/2147)，领域 [#5](https://github.com/wcyws/xui/issues/5)，全局 [#1403](https://github.com/wcyws/xui/issues/1403)。唯一 integrating `PM16-2147` 直属稳定 `SUPERVISOR`；唯一正式 `WORKER-PM16-2147` 直属该 PM，没有辅助 agent。PM 保持 `gpt-6.1-sol/max`；Worker 初始 `gpt-6.1-sol/xhigh`、never/full：账户到原完整 Compiler 的跨域接线与受限内存内的真实 Node 隔离需要共同判断，采用允许的一档升档。配置在创建前确定，不打断在途会话换档。
 
 完整能力目标（必要换任仍沿同任务接续）：正常 Xray 工作区 Generate / 已有账户 Import → 同次来源的 typed WG → 明确 Add 到新 local outbound → 原 WG/Basic 控件 → 原 Save → 同 DB/key、新 Controller PID/browser profile 实际控件回读 → 原完整 Compiler → 原入站 Basic 显式选 outbound ID → 原网页显式 Push / 真实 applied → 该原用户入口经 WARP 出网。Worker 随交可运行材料；PM 独立不同输入本人亲验、同一产品 PR 合并和唯一 Worker 验收/资源交清均属于原目标。没有批准债；注册器、表单、JSON、applied 各自不能替代真实出口。
 
@@ -12,13 +12,13 @@
 
 ## 当前理解、框架取版与接续
 
-最终框架取版取独立 [#2149/PR2151](https://github.com/wcyws/xui/pull/2151)及[完整用户原文](../../../archive/2026-10-21_USER_ROLE_JOB_SLICING.md)，文档commit35f43e55053a37285872bc3878648e0e34d066f0、main90b7455721655689977c232b1d29f2861531511e。PM已完整读适用生命周期/防漂移/自查/任务决策、GITHUB同步与生命周期、两route和原文/索引，正常merge38f5ab7ed7fa8697f688554e8a94eea718225b61；保三份未提交current原字节及PM05 29/74，六框架路径无冲突。原Worker前版实际merge264d0007与risk纠正ack2161均已PM核；最终稳定取版指令`framework-2149-worker-final-35f43e55`已同原会话仅投递一次，实际最终集成commit仍pending，准确事实只存PM `.local/normal-warp/framework-2149-receipt.json`。
+最终框架取版取独立 [#2149/PR2151](https://github.com/wcyws/xui/pull/2151)及[完整用户原文](../../../archive/2026-10-21_USER_ROLE_JOB_SLICING.md)，文档commit35f43e55053a37285872bc3878648e0e34d066f0、main90b7455721655689977c232b1d29f2861531511e。PM已完整读适用生命周期/防漂移/自查/任务决策、GITHUB同步与生命周期、两route和原文/索引，正常merge38f5ab7ed7fa8697f688554e8a94eea718225b61；保三份未提交current原字节及PM05 29/74，六框架路径无冲突。原Worker前版实际merge264d0007与risk纠正ack2161均已PM核；最终稳定取版指令`framework-2149-worker-final-35f43e55`已同原会话仅投递一次，实际最终merge15c7eaaa202674a0346d5863adfad92d82fd19c6已由PM核六路径及binding保留、原ack2167，准确事实只存PM `.local/normal-warp/framework-2149-receipt.json`。
 
 当前规则只取[最终DELIVERY](../../../core/DELIVERY.md#role-的防漂移与交接)：任务切片、阶段完成、环境材料、压缩和时长都不单独换任；目标/约束/事实/下一动作可靠则原会话继续，缺单条事实定向恢复，仍不能可靠判断或已有具体理解受损/漂移风险才原decision安全交回。原纠正实际已收到并沿原ID传Worker，没有继任创建或执行权release。用户明确的手动Supervisor时点/方式保持；取版不拆产品任务/新增验证或重置资源次数。
 
 当前PM能够可靠理解完整目标、输入来源、边界、已验与未验事实及下一动作，未识别具体理解受损或判断漂移风险，沿原会话继续。正常页面/API/typed WG接线、不同原UI来源/invalid-token/Save重开/whole14及r5/r6 TCPUDP/A-B证据按版本复用；仍未证明完整错误peer真实拒绝无direct绕过、原控件纠正Save-Push恢复、完整fit及最终独立全链。完整目标、唯一Role/Issue2147/PR2148、最终独立验收merge和Worker/资源生命周期责任保持，不因框架取版重验或重跑产品。
 
-原Worker20 `warp-2147-worker-20-r7-exact-binding`已checkpoint2162交回1e60aefd3c2675b809ad8a098a37d098c514a431，PM完整核145份原件/32独立gate双流exit及整源八literal归一化byte/AST，通过本人新目录36检查后以769aa02b3fe37d85eb90683b8cff9a32a5ec4441集成；其余guard/direct loader/native/五REMOTE/monitor/RPC/collect/ACK及业务不变。Worker没有在途工具/进程或资源，框架和纠正仍同原thread01a15a9f-1f43-7951-b76a-25858502d8be；不强停或重派。Worker为其detached实现树唯一写者，无远端/PM私有输入权；PM独占产品/current/catalog/GitHub及全部远端执行权。未创建继任、未发布执行权release；第一场Worker04本人local prepare及全14份SQLite/实际aux独立审阅已完成，远端实例/挂载/cgroup均尚未分配，r7 consumed0/remaining2/active0，取版不新增/重置/撤销次数。
+原Worker20 `warp-2147-worker-20-r7-exact-binding`已checkpoint2162交回1e60aefd3c2675b809ad8a098a37d098c514a431，PM完整核145份原件/32独立gate双流exit及整源八literal归一化byte/AST，通过本人新目录36检查后以769aa02b3fe37d85eb90683b8cff9a32a5ec4441集成；其余guard/direct loader/native/五REMOTE/monitor/RPC/collect/ACK及业务不变。Worker没有在途工具/进程或资源，框架和纠正仍同原thread01a15a9f-1f43-7951-b76a-25858502d8be；不强停或重派。Worker为其detached实现树唯一写者，无远端/PM私有输入权；PM独占产品/current/catalog/GitHub及全部远端执行权。未创建继任、未发布执行权release；第一场Worker04本人local prepare及14份全SQLite/14实际aux18408bytes已独立审；01:49:11Z fresh634028032<637534208、差3506176，已停止分配且不轮询，远端实例/挂载/cgroup均未创建，r7 consumed0/remaining2/active0，取版不新增/重置/撤销次数。
 
 原20源/本地证据已独立审，准确入口为PM `.local/normal-warp/pm-r7-material-review-safe.json`；下一动作按各owner原封input/account/DB-key/whole14新out实际prepare，核完整aux含两个adapter/immutable manifest及每场fresh，条件真满足便依r7直接串行执行Worker04→PM独立04，无第二技术审批。若今后有具体理解/漂移风险，沿原decision交清已有成果、未完、在途写入/资源控制和单写者，由有权创建者按同任务规则安排继任，不能提前accept。用户明确的手动Supervisor交接时点/方式保持，本次纠正不重新解释；PM/Worker交接仍按原创建权，不能把阶段完成当成强制换任。
 
@@ -267,6 +267,18 @@ SUPERVISOR指令`warp-2147-guard-budget-runtime-r7`已经授权原同一提案�
 完整peer真实拒绝无direct绕过、原控件纠正Save/Push恢复及PM独立全链仍待证明；同一PR独立验收merge和原Worker业务accept/自然终态/归档请求/资源生命周期交清后才delivered。完整目标与Session交回分开：当前理解可靠且无具体漂移风险则沿原会话继续；只有具体风险才按上方原decision安全交回，剩余目标和授权由同任务接续。用户手动Supervisor交接时点/方式保持，PM/Worker按原创建权。
 
 未来每场仍完整走正常UI来源、原控件/Save/同DB-key新PID-profile/whole14、显式IDroute/WebPush/Task-receipt/Agent-owner/Core lifetime、真实WARP TCPUDP/A-B和完整错误peer拒绝/无direct绕过、原控件纠正Save-Push恢复及全DB声明写集。先Worker原输入场景，再PM本人不同原账户/input场景，executor两者都是PM；旧来源/oracle/JSON/正常端点不改，无新注册GET。失败停本场新步骤、保unique RPC/stdout-stderr-exit/同次RSS及全部原件，PM独立全读/hash明确ACK后精确释放；不能到1200s丢唯一证据。每场actual consumed/remaining/active，fresh不足停分配报告事实不循环等资源；正常服务/parent/443/DNS/sysctl/route/firewall/ACME/counter-source/旧树ref保持。当前仅取上述r7准确范围，材料或fresh门槛未满足只停受影响远端分配，独立工作继续；完整目标、同一PR2148最终验收merge及唯一Worker资源生命周期交清才delivered。
+
+### 当前容量门槛与单一缩减提案（v1.16，未授权）
+
+第一场r7 new out `worker-pine-guard-full-caller-01`已正常prepare：复用owner原封Generate/Import来源，无新账户请求；PM独立核14份完整SQLite/schema/rows/BLOB、原DB-key、pure/Save三列+1及whole14，所有compiled WG userspace true。14实际aux共18408bytes，manifest SHA `a2454921e34f4e78b194e2c13124d3898e37742139182154e77b030f3f0c0096`；两生成adapter各2483/SHA0fc2a515、guard7647/SHA1772c53e与真实源/transfer逐字节一致。实际prepared/runtime manifest及所有账户/输入/oracle/旧原件保持，准确入口为PM `.local/normal-warp/worker-pine-guard-prepared-review-safe.json`及`worker-pine-guard-prelaunch-review-safe.json`。
+
+原门槛实际观察2026-10-21T01:49:11.254608Z MemAvailable634028032<637534208，差3506176bytes；其它架构/工具/sleep/normal Agent-Core-443 PID-start-exe-active-config/DNS/parent存在和值/端口/新root-cgroup门均符合。已停第一场分配，不轮询容量或重跑fresh碰运气，不改normal/parent/预算；第二场尚未prepare或运行。r7仍consumed0/remaining2/active0，原blocked2168已沿资源链报告，不把read-only观察或prepared状态冒已执行。
+
+依`warp-2147-capacity-2168`只核现有资源账：固定compressed40141389+expanded86587792+aux上限65536+runtime8388608+archive100663296=235846621bytes。两份已保全r6原件在keeper-only时，全部原文件+archive+receipt逻辑207227151/207319170，按每文件4KiB取整207466496/207556608；**实际整个child memory.current**208326656/208404480，含tmpfs、keeper及kernel，不能冒纯tmpfs statvfs实测。页取整差239345/237438、取整外charge860160/847872；旧run memory.peak211582976/211648512及budget原件按版保留，不作未来224MiB full-fit上界。
+
+唯一提案取PM `.local/normal-warp/landing-compact-runtime-proposal.json` revision1/SHA `8791e3d749a688ee029978c6e4c7fcaf25a376e856f144e2763a7840407fec80`：只将**尚未分配的原两次-04** tmpfs256→248MiB260046848、child480→472MiB494927872、fresh608→600MiB629145600；RSS224MiB234881024和normal128MiB134217728、swap0/pids96、全部文件时间/原sealed输入/base/三binary/业务和保全不变，新增次数0，不能把旧r7余2和修订后余2叠成4。新tmpfs比全部原文件最大值多24200227bytes；另明确保留16MiB16777216给page padding/inode/目录/collection metadata/charge余量后仍余7423011。此余量不是静态字节等于实际内存；两历史观测只作依据，不保证未来fit。init临时duplicate agent仅在archive前，已核该阶段全部文件含runtime上限和duplicate为160806176，新tmpfs仍余99240672，duplicate必须按原单元校验move后才进入运行/归档。
+
+原SUPERVISOR须先裁准确资源修订；当前grant/spec和已封prepared out不改、不运行。若批准，仅原Worker在两材料以已审84bc2047源绑定实际新grant/proposal SHA、revision及248/472/600三个literal，RSS224/两-04/root/order/guards/native/monitor/RPC/collect/ACK/业务原字节保持，无新CLI/平台/依赖/flags。旧prepared out不可手改spec/oracle/JSON；只按批准范围复用原sealed来源与既有prepare入口形成准确新scope out/aux/immutable manifest，零Generate/GET、不重跑产品矩阵。每场新范围fresh真满足才直接执行，仍不循环等资源。只改原余2次的资源条件，不增加运行数、不改用户手动安排，不降完整peer拒绝/纠正恢复及独立全链/唯一PRmerge/Worker生命周期目标。
 
 ## 随交材料、PM 独立输入与最小验收
 
