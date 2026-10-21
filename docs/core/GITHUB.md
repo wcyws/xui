@@ -39,7 +39,7 @@ Issue至少写owner/Function（纯文档不虚构Function）、目标、输入�
 
 ## 分支生命周期与回收
 
-- 创建前有Issue及owner/基线/允许路径；活动任务的README/tracking、当前承接Session、branch/PR一致。同任务分段交回保留原Role、Issue与branch/PR，按[DELIVERY](DELIVERY.md#role-的防漂移与交接)换任，不以新建任务或提前验收替代交回。未返回或异常待处理任务继续占槽，不能以idle或排队ID当结束/成功。
+- 创建前有Issue及owner/基线/允许路径；活动任务的README/tracking、当前承接Session、branch/PR一致。因理解或偏移风险确需交回时保留原Role、Issue与branch/PR，按[DELIVERY](DELIVERY.md#role-的防漂移与交接)换任，不以新建任务或提前验收替代交回。未返回或异常待处理任务继续占槽，不能以idle或排队ID当结束/成功。
 - 验收以PR exact head及其合同为准；main旧副本不是重派依据。产品合并后PM同步Issue/领域current并作业务验收；会话归档按WORKFLOW独立登记、核终态及读回，不挡原目标中可执行的工作。确认远端head删除后，只有该工作树已无执行、写入或保全用途时才回收干净工作树/已合并本地分支；尚需使用的目录保留具体owner与解除条件。PM仍承担同一能力目标时保留原任务和所需assigned工作区，会话交回按DELIVERY处理；目标完成后的PM归档由Supervisor负责。
 - 文档任务沿同一唯一性和证据规则，归指定集成者，不虚构Worker。Supervisor收口后同步共享main。
 - 远端允许main、Open PR分支、tracking记录具体blocker的暂停分支，以及用户明确保全引用。无PR/无负责人/无阻塞的未合分支是孤儿，Supervisor新批次前及收口后核对；自动依赖分支只在PR Open时保留。
