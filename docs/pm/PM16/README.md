@@ -2,15 +2,15 @@
 
 ## 当前任务：正常 WARP 向导与真实出口 #2147
 
-[完整合同 v1.13](workers/warp-wizard.md)保持正常Generate/已有账户Import→同次typed WG→明确Add/原WG-Basic控件/Save→同DB-key新Controller-browser实际回读/完整14 Compile→显式入口ID路由/原WebPush-applied→真实WARP用户出口这一完整目标。唯一PM16-2147/原正式Worker/产品分支和Draft PR2148，PM Sol/max，Worker Sol/xhigh/never-full；全部远端仅PM，完整能力亲验、merge和Worker/资源交清才delivered。
+[完整合同 v1.14](workers/warp-wizard.md)保持正常Generate/已有账户Import→同次typed WG→明确Add/原WG-Basic控件/Save→同DB-key新Controller-browser实际回读/完整14 Compile→显式入口ID路由/原WebPush-applied→真实WARP用户出口这一完整目标。唯一PM16-2147/原正式Worker/产品分支和Draft PR2148，PM Sol/max，Worker Sol/xhigh/never-full；全部远端仅PM，完整能力亲验、merge和Worker/资源交清才delivered。
 
 PM05 C13-F13、两个runtime字段、原向导/Page及必要current/catalog已集成，PM05索引29项/74点一致。定向组件/guard/REST/类型/正常production构建已核；PM本人不同账户/input正常Import和一次Generate、invalid-token保全、原控件Save/同DB-key新PID-profile实际回读/完整14预封和19份原全SQLite已亲验。后续只复用各owner两原封来源和whole14，无新账户请求/改oracle或最终JSON；所有compiled WG在config-test/start前严格userspace true。r5完整事实按合同v1.9/v1.10保留，不重放。
 
 **r6两场已由PM严格串行各执行一次并安全交回，consumed2/remaining0/active0；r3-r6全部耗尽。** Worker03及PM本人独立不同原输入PM03均实证原WebPush/三Task-applied/同Core lifetime与完整阶段配置、WARP TCP/UDP、A/B/center增量、B禁用和A施限/受限重建拒绝及政策恢复。错误peer均已原控件Save/Push applied且spawn curl，在wait同次13PID RSS226033664及229052416>218103808停止，无请求exit/trace/peer拒绝或纠正恢复，完整208MiB fit仍未证；未知Python语义不猜，不推断API/网络root cause。
 
-每场85归档原件/21最终收到RPC及两网络全库快照已PM独立完整读/hash、明确ACK后精确释放；normal Agent/Core/443 PID-start-exe-config/DNS及parent存在和值保持，root/cgroup/端口全清。准确原件只取[合同v1.12](workers/warp-wizard.md#r6实际结果完整交回与固定guard加载适配v112)及本题.local；正常服务/旧树ref/原件不变。原链已报次数耗尽，仅停新增远端；任何后续资源需准确新原链范围和每次actual fresh，历史容量不作未来fit。
+每场85归档原件/21最终收到RPC及两网络全库快照已PM独立完整读/hash、明确ACK后精确释放；normal Agent/Core/443 PID-start-exe-config/DNS及parent存在和值保持，root/cgroup/端口全清。准确原件只取[合同v1.12](workers/warp-wizard.md#r6实际结果完整交回与固定guard加载适配v112)及本题.local；正常服务/旧树ref/原件不变。r6交回时原链已报其次数耗尽；当前新r7范围见下段，每次actual fresh仍须满足，历史容量不作未来fit。
 
-原唯一Worker指令19单loader修改已6990b9b6集成，PM完整核源/67份原件并在自己的新目录亲跑五组真实加载/完整guard拒绝、14自建进程全回收；17函数/36业务全局绑定等价，旧runpy copy identity差异明确。本地两进程仅少843776bytes，不冒landing3.11、未知PID角色或208MiB完整fit。当前仍无新运行权。原链完整提案SHA199aa324仅请求两个新-04场景各一次串行/远端PM，RSS224MiB+tmpfs256MiB=child480MiB，另正常余量128MiB=fresh608MiB，其它范围/原封输入/限额保持；原SUPERVISOR未授权，提案观察Mem644202496仅较门槛多6668288bytes，不冒future容量或自动重跑。准确字段/普通绑定冻结只取合同v1.13。完整错误peer拒绝与原控件纠正恢复、PM独立完整链、同一PR最终验收merge和唯一Worker业务验收/自然终态/归档与资源交清仍待完成，无批准产品债。
+原唯一Worker指令19单loader修改已6990b9b6集成；PM完整核源/67份原件并在自己的新目录亲跑五组真实加载/完整guard拒绝、14自建进程全回收。旧runpy copy identity差异明确，本地两进程仅少843776bytes，不冒landing3.11、未知PID角色或完整fit。原SUPERVISOR已以r7 grant SHA2605a3b3授权同proposal SHA199aa324两个新-04场景，先Worker-input再PM独立不同input，各一次串行、全部远端PM；当前consumed0/remaining2/active0，材料精确绑定尚待交回审阅。RSS224MiB+tmpfs256MiB=child480MiB，正常余量128MiB=fresh608MiB，其它范围/原封输入/限额保持。每owner新out实际aux（含两个生成adapter）/immutable manifest、实际keeper与private身份及每场fresh全部门槛先满足，满足即执行，无第二技术审批。历史Mem644202496仅较门槛多6668288bytes，不冒future容量，资源不足停该场不循环等待或改parent/正常服务。准确grant/冻结差量与保全只取合同v1.14。完整错误peer拒绝与原控件纠正Save-Push恢复、PM独立全链、唯一PR验收merge及原Worker业务accept/自然终态/归档和资源交清仍待完成，无批准产品债。本周期完整收口后由用户手动交接，本任不另启产品周期或创建继任。
 
 ## 已交两 P0 入站显式本地单删与独立 Binding #2124
 

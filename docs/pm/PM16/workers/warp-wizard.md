@@ -2,13 +2,13 @@
 
 ## 版本、目标与职责
 
-合同 v1.13（2026-10-21；固定guard加载最小适配已独立核验并集成6990b9b6；r3-r6耗尽、r6 consumed2/remaining0/active0；精确两个新-04资源提案未授权，完整peer拒绝/纠正恢复仍未证），原 [Issue #2147](https://github.com/wcyws/xui/issues/2147)，领域 [#5](https://github.com/wcyws/xui/issues/5)，全局 [#1403](https://github.com/wcyws/xui/issues/1403)。唯一 integrating `PM16-2147` 直属稳定 `SUPERVISOR`；唯一正式 `WORKER-PM16-2147` 直属该 PM，没有辅助 agent。PM 保持 `gpt-6.1-sol/max`；Worker 初始 `gpt-6.1-sol/xhigh`、never/full：账户到原完整 Compiler 的跨域接线与受限内存内的真实 Node 隔离需要共同判断，采用允许的一档升档。配置在创建前确定，不打断在途会话换档。
+合同 v1.14（2026-10-21；原r7 grant已完整核读，精确两个新-04串行场景当前consumed0/remaining2/active0；普通材料绑定及每场实际aux/manifest/fresh门槛待核，r3-r6耗尽；完整peer拒绝/纠正恢复仍未证），原 [Issue #2147](https://github.com/wcyws/xui/issues/2147)，领域 [#5](https://github.com/wcyws/xui/issues/5)，全局 [#1403](https://github.com/wcyws/xui/issues/1403)。唯一 integrating `PM16-2147` 直属稳定 `SUPERVISOR`；唯一正式 `WORKER-PM16-2147` 直属该 PM，没有辅助 agent。PM 保持 `gpt-6.1-sol/max`；Worker 初始 `gpt-6.1-sol/xhigh`、never/full：账户到原完整 Compiler 的跨域接线与受限内存内的真实 Node 隔离需要共同判断，采用允许的一档升档。配置在创建前确定，不打断在途会话换档。
 
 一个完整结果：正常 Xray 工作区 Generate / 已有账户 Import → 同次来源的 typed WG → 明确 Add 到新 local outbound → 原 WG/Basic 控件 → 原 Save → 同 DB/key、新 Controller PID/browser profile 实际控件回读 → 原完整 Compiler → 原入站 Basic 显式选 outbound ID → 原网页显式 Push / 真实 applied → 该原用户入口经 WARP 出网。Worker 随交可运行材料；PM 独立不同输入本人亲验、同一产品 PR 合并和唯一 Worker 验收/资源交清均属于原目标。没有批准债；注册器、表单、JSON、applied 各自不能替代真实出口。
 
 唯一产品分支 `codex/pm16-warp-wizard-2147`，PM assigned `/work/xui/.worktrees/pm16-warp-wizard-2147`，产品基线 `c86f28a4b8c8df5f5992bd3afeb866e449e8a3a5`。PM 发布本合同后从其冻结提交分配 `/work/xui/.worktrees/worker-pm16-warp-wizard-2147` detached；Worker 返回连续小步提交，不建第二分支/PR。准确冻结 head、真实 thread/首 turn/config/env/cwd/list 与启动回执保存于原 Issue 及 PM `.local/normal-warp/worker-created.json`。PM 独占产品分支/current/catalog，Worker 独占其实现树；共享 `/work/xui` 不作产品写入。
 
-原任务与唯一逐文件授权：`/work/xui/.local/supervisor-warp-20261021/pm-task.md`、`pm-allowlist.json` revision6（保留 revision1 产品范围、revision2 PM_INDEX 两格；revision3/4/5运行均已耗尽交回，revision6两个精确新-03场景也已各消费一次并交回，当前无剩余运行次数；不得重用旧root/out）、`pm-identity.json`、`cycle.md`、`reviewer-result.md/json`、`reviewer-acceptance.md`。本合同冻结普通技术细节，不能扩大它们。Reviewer 已 accepted/归档，不唤醒或重建。新 **PM05 C13-F13 PrepareWARPParameters(ctx,input)**、两个 runtime 字段和 catalog 双边已经上级冻结；报告中的“建议/待冻结”是历史观察。
+原任务与唯一逐文件授权：`/work/xui/.local/supervisor-warp-20261021/pm-task.md`、`pm-allowlist.json` revision7（保留 revision1 产品范围、revision2 PM_INDEX 两格；revision3至6运行均已耗尽交回，revision7仅下述两个新-04场景各一次，当前0/2/0；不得重用旧root/out）、`pm-identity.json`、`cycle.md`、`reviewer-result.md/json`、`reviewer-acceptance.md`。本合同冻结普通技术细节，不能扩大它们。Reviewer 已 accepted/归档，不唤醒或重建。新 **PM05 C13-F13 PrepareWARPParameters(ctx,input)**、两个 runtime 字段和 catalog 双边已经上级冻结；报告中的“建议/待冻结”是历史观察。
 
 ## 适用读取、用户提醒与真实调用链
 
@@ -228,7 +228,7 @@ Worker先完整读当前full_service_adapter/full_guard_source/FULL_COMMON/FULL_
 
 Worker仅其原detached连续76487f68、自己.local/DELIVERY和这一个材料文件，仍Sol/xhigh/never-full，无SSH/VM/PM私有输入/Browser/Controller/账户请求/完整aux或真实key生成权。交连续小步commit、完整diff/read记录、本地实际用法/正反例/stdout-stderr-exit/资源返回，checkpoint后普通自然结束；不delivered/accept。PM独立审完整实际源/本地证据后才集成，完整源/新aux/manifest和任何未来准确资源提案均需落原链；所有r6根/次数已消费，不能借此适配复跑。完整peer拒绝/原控件纠正Save-Push恢复、PM独立完整链、唯一PR2148验收merge及Worker生命周期仍须完成。
 
-### 固定guard加载独立审阅与精确后续资源提案（v1.13）
+### 固定guard加载独立审阅与精确后续资源提案（v1.13历史观察，授权现取v1.14）
 
 原唯一Worker指令19连续`4101472e6cc0963ca5fab529d0e3af6fa2ec8e4c`已完整核源/采用阅读记录/67份本地原件，PM集成`6990b9b619f128b6766361fec07ad8b11917cd44`；仅`full_service_adapter`一处loader literal（1增1删），归一化后整源byte/AST全等，五旧REMOTE/完整guard/原native ForceCommand/其它FULL单位/全部生产业务与example保持。实际源SHA `50a14c770e2b5d1d87d2047b7b239bdf7ced14620675c12543492988863c47f5`。PM自己的全新目录亲跑五组本地真实加载/完整guard拒绝检查，14个本人新进程全部回收；准确材料`.local/normal-warp/pm-fixed-guard-loader-01/`及`pm-fixed-guard-loader-review-safe.json`。
 
@@ -240,7 +240,21 @@ Worker仅其原detached连续76487f68、自己.local/DELIVERY和这一个材料�
 
 普通材料已完整冻结，**仅取得原任务准确新grant/revision7后**，原唯一Worker才在原`warp.py`/`warp.example.json`作实际grant/proposal SHA、revision7、两个-04 tuple及`full_specification`224/480/608三个精确数值绑定；以6990b9b6为普通源基线，完整guard/已核direct loader/原native ForceCommand/monitor/strict RSS/unique RPC/collect/pidfd/ACK-release及全部业务保持，旧grant/root/role/顺序/端口/限额仍拒绝，不加多grant框架/launcher/参数/依赖/flags或停polling。交完整差量及必要本地正反例/compile，PM独立审后各owner原封来源新out准确prepare实际全部aux大小/hash与immutable manifest，每场现场fresh全部条件实际成立便直接执行，无第二技术审批。当前仍绑定已耗尽r6，没有-04运行权，不先派新绑定或制造运行。
 
-未来每场仍完整走正常UI来源、原控件/Save/同DB-key新PID-profile/whole14、显式IDroute/WebPush/Task-receipt/Agent-owner/Core lifetime、真实WARP TCPUDP/A-B和完整错误peer拒绝/无direct绕过、原控件纠正Save-Push恢复及全DB声明写集。先Worker原输入场景，再PM本人不同原账户/input场景，executor两者都是PM；旧来源/oracle/JSON/正常端点不改，无新注册GET。失败停本场新步骤、保unique RPC/stdout-stderr-exit/同次RSS及全部原件，PM独立全读/hash明确ACK后精确释放；不能到1200s丢唯一证据。每场actual consumed/remaining/active，fresh不足停分配报告事实不循环等资源；正常服务/parent/443/DNS/sysctl/route/firewall/ACME/counter-source/旧树ref保持。新原链范围前只停远端分配，独立工作继续；完整目标、同一PR2148最终验收merge及唯一Worker资源生命周期交清才delivered。
+### r7准确授权与原Worker精确绑定（v1.14，当前）
+
+SUPERVISOR指令`warp-2147-guard-budget-runtime-r7`已经授权原同一提案，原decision2152只续本grant，不增加次数。PM完整读`landing-guard-budget-runtime-grant.json` revision1/SHA `2605a3b3d00ce72cb2ca40c1d79a752fa3e637beda9607eac6ec7446a4203ecd`、allowlist revision7/SHA `8ee51755a49948d8b822c4b4065e65ab61842417a13c1e4b1fcab17d9be5bcf8`及task revision7增量/SHA `ce7ffb306e8d41bf796a1da4a36e871393debafe6579e3e2484cbd8fabf6e426`；与proposal SHA199aa3249a979bd3039d0f509b2b5c4f414283229e4106f43fbf9f5fccecec12、v1.13提交7a0c24f81716c1c09548773a4e71d5d67cd49910全部共同字段一致。准确读取及原封input/whole14 SHA核验入口为PM`.local/normal-warp/r7-grant-complete-read-and-match-safe.json`，旧read哈希保留其版本含义。
+
+只先Worker-input `worker-pine-full-2147-04`，交回后PM独立不同账户/input `pm-maple-full-2147-04`，各一次、严格串行、max_active1，**所有远端执行者均PM16-2147**。root分别`/run/xui-warp-2147/<场景名>`，child cgroup分别`/sys/fs/cgroup/xui-warp-2147-<场景名>`；Worker SSH/direct/WARP/API/client/local Controller端口22647/32641/32642/32643/34647/34147，PM22747/32741/32742/32743/34747/34247。新PM-local out分别`worker-pine-guard-full-caller-01`及`pm-maple-guard-full-caller-01`；原sealed来源、账户、DB-key、whole14及原endpoint/base/三binary/sleep不变，零新Generate/GET、手改JSON、换endpoint或重试。旧r3-r6耗尽交回；本r7此版本发布时consumed0/remaining2/active0，尚未分配。
+
+准确限额RSS224MiB234881024、child480MiB503316480、fresh608MiB637534208；tmpfs256MiB268435456、正常余量128MiB134217728、swap0/pids96、aux65536/runtime8388608/archive100663296、1200s/每请求25s/零自动重试保持。历史Mem644202496仅较新门槛多6668288bytes，不作未来分配或完整fit证明；每场分配前实际fresh>=637534208及架构/工具/base/sleep/normal PID-start-exe-active-config/DNS443/parent存在和值/端口/新root-cgroup/单写者全部门槛满足才执行，不足停该场报准确事实，不循环等资源或改parent/正常服务/预算。
+
+原唯一Worker沿其连续4101472e实现树，仅`tools/verification/warp.py`与`warp.example.json`绑定实际新grant SHA2605a3b3、proposal SHA199aa324、revision7、两-04 tuple以及`full_specification`224/480/608三个精确数值；其源与PM已审6990b9b6字节相同，不cherry-pick PM文档。除这些绑定外整源/五旧REMOTE/guard/direct loader/native ForceCommand/monitor/strict RSS/unique RPC/collect/pidfd/ACK-release/全部业务保持。本地正反例覆盖准确grant/proposal/rev/owner/root-cgroup/顺序/端口/三限额及旧范围拒绝，语法/embedded编译；不重跑未变loader测量或造private正例，不生成账户/SSHkey/fullaux/浏览器/Controller，不访问PM私有来源或远端。PM审完整实际差量和本地证据后本人按每owner原封来源prepare新out，独立核所有实际aux大小/hash，尤其两个bin adapter各真实SHA/大小及完整immutable manifest；原adapter2483/0fc2a515和guard7647/1772c53e仅待实物对应核验，不能套旧完整aux总数/hash。所有compiled WG userspace true须在config-test/start前确认。
+
+材料审阅、实际keeper post-exec PID/start/exe/ns/cgroup、private binds与adapter/Core身份及每场fresh满足后直接执行，无第二技术/资源审批。未知live身份严格拒绝，不推断未知PID角色。每场失败停止新步骤，保独立RPC stdout/stderr/exit与同样本RSS及全部唯一原件；PM独立完整读/hash明确ACK后才精确释放并核正常基线，超时不销毁唯一证据，逐场记consumed/remaining/active，两场耗尽无更多次数。正常Agent/Core/PID-config/443/DNS/sysctl/routes/firewall/parent/秘密/ACME/counter-source/旧树ref与原件保持；Docker不用，无普通远端盘payload/cache。
+
+完整peer真实拒绝无direct绕过、原控件纠正Save/Push恢复及PM独立全链仍待证明；同一PR独立验收merge和原Worker业务accept/自然终态/归档请求/资源生命周期交清后才delivered。本WARP周期完整收口后由用户手动交接，本任不另启产品周期或自行创建继任；这一安排不缩小当前目标或新增审批。
+
+未来每场仍完整走正常UI来源、原控件/Save/同DB-key新PID-profile/whole14、显式IDroute/WebPush/Task-receipt/Agent-owner/Core lifetime、真实WARP TCPUDP/A-B和完整错误peer拒绝/无direct绕过、原控件纠正Save-Push恢复及全DB声明写集。先Worker原输入场景，再PM本人不同原账户/input场景，executor两者都是PM；旧来源/oracle/JSON/正常端点不改，无新注册GET。失败停本场新步骤、保unique RPC/stdout-stderr-exit/同次RSS及全部原件，PM独立全读/hash明确ACK后精确释放；不能到1200s丢唯一证据。每场actual consumed/remaining/active，fresh不足停分配报告事实不循环等资源；正常服务/parent/443/DNS/sysctl/route/firewall/ACME/counter-source/旧树ref保持。当前仅取上述r7准确范围，材料或fresh门槛未满足只停受影响远端分配，独立工作继续；完整目标、同一PR2148最终验收merge及唯一Worker资源生命周期交清才delivered。
 
 ## 随交材料、PM 独立输入与最小验收
 
