@@ -1,8 +1,8 @@
 # 正常 Xray 固定版本安装与显式运行更新（#2165）
 
-本页是一个完整可验收结果的唯一合同。integrating PM07-2165 直属稳定 SUPERVISOR；唯一正式 Worker `WORKER-PM07-2165` 直属本 PM。永久领域 owner 不变。产品分支 `codex/pm07-core-update-2165`，Issue [#2165](https://github.com/wcyws/xui/issues/2165)，原始基线 `873414e9ca205962c9a8547d3a4bb2f999a078d5`。合同 v1，2026-10-21；实现与亲验尚未交付。
+本页是一个完整可验收结果的唯一合同。integrating PM07-2165 直属稳定 SUPERVISOR；唯一正式 Worker `WORKER-PM07-2165` 直属本 PM。永久领域 owner 不变。产品分支 `codex/pm07-core-update-2165`，Issue [#2165](https://github.com/wcyws/xui/issues/2165)，原始基线 `873414e9ca205962c9a8547d3a4bb2f999a078d5`。合同 v2，2026-10-21；同步上级资源 v3，实现与亲验尚未交付。
 
-来源是 `/work/xui/.local/supervisor-core-update-20261021/pm-task.md`（SHA256 `3b5ca9f0b44b4e11017a6b99058e1641ef9dd77a74c5b3ff6c185de601a30b41`）、`pm-allowlist.json` v2（`e542d5e27e64b2415f6f16962ff543d067f7bcda0426b0116bbf388460eb30cd`），及已 accepted 的 [Reviewer2164 原完整判断](https://github.com/wcyws/xui/issues/2164#issuecomment-6315369064)（report SHA256 `c8324b912c3804e2f6906e3e27fec28bece28db4b338b165f3b30e94bd919344`）。Reviewer/旧 Worker 不运行或重开，旧 Worker 私有原件不访问。公开固定 Reference 按其 JSON evidence 精确路径读取。
+来源是 `/work/xui/.local/supervisor-core-update-20261021/pm-task.md`（SHA256 `d25e92671b366908513c4dd24e7109e035ca9a2ef7f65a505f0b5f78325e0a39`）、`pm-allowlist.json` v3（`77fa92b4f00e74668ad9657664416c291244c067502e8c0f40fd49bc33ef097c`），及已 accepted 的 [Reviewer2164 原完整判断](https://github.com/wcyws/xui/issues/2164#issuecomment-6315369064)（report SHA256 `c8324b912c3804e2f6906e3e27fec28bece28db4b338b165f3b30e94bd919344`）。decision2228 的验证补项与 decision2231 的精确资源条件已纳入。Reviewer/旧 Worker 不运行或重开，旧 Worker 私有原件不访问。公开固定 Reference 按其 JSON evidence 精确路径读取。
 
 Worker 初始 `gpt-6.1-sol/high`、never/full：有界 Reviewer 已核清共享接缝，使用 DELIVERY 默认完成这一内聚结果；如实返回接口反证。不得辅助 agent、另建产品分支/PR或拆成无真实后续 consumer 的 provider 交付。PM 独写领域/全局文档、catalog 与验收判断；Worker 独写本合同授权代码和验证材料。
 
@@ -68,7 +68,7 @@ TLS `allowInsecure=true` 保原 typed unsupported，显式 false、pin/name 原�
 
 ## 单写路径与必要材料
 
-Worker detached assigned `/work/xui/.worktrees/worker-pm07-core-update-2165`；精确代码/验证列表由 PM 在 `/work/xui/.local/pm07-core-update-2165/worker-allowlist.json` 冻结，完全属于上级 v2 上限。不得修改文档/catalog/go.mod/router 以外未列路径；现 router 等只作本题接线。Worker 私有输入/原件/产物在 assigned `.local/` 或共享新根下 `worker/`，不得读取 PM independent oracle 或旧 Worker 私有资料。新路径必要先给真实 provider/consumer 与精确项，由 PM 沿原链报告后才改。
+Worker detached assigned `/work/xui/.worktrees/worker-pm07-core-update-2165`；精确代码/验证列表由 PM 在 `/work/xui/.local/pm07-core-update-2165/worker-allowlist.json` 冻结，完全属于上级 v3 上限。不得修改文档/catalog/go.mod/router 以外未列路径；现 router 等只作本题接线。Worker 私有输入/原件/产物在 assigned `.local/` 或共享新根下 `worker/`，不得读取 PM independent oracle 或旧 Worker 私有资料。新路径必要先给真实 provider/consumer 与精确项，由 PM 沿原链报告后才改。
 
 唯一参数化生产证明入口 `tools/verification/core-update.py`、`core-update.browser.mjs`、无秘密 `core-update.example.json` 随实现交付。只读复用公开现 `tools/verification/warp.py`/`node-recovery.py`/`tools/relay-proof/proof.py` 中适用 namespace/SSH/服务/HTTP/SQLite helper 的小单元，不复制旧 raw/fixture/额度或建新实验室。参数接受新 root/端口/Node/Client/marker/A/B/expiry、本题 artifact 及受限 profile 路径；所有认证临时消费，不在输出/Git/GitHub保存。CLI/UDS/真实 provider 不可换为测试专用生产分支。
 
@@ -88,10 +88,14 @@ PM使用另一个 fresh 生产 DB/持久 key、不同 Node/Client/ports/marker/A
 
 ## 资源条件与收口
 
-唯一远端 `10.1.2.22` 新独占 `/run/xui-core-update-2165/`，本题新私有 namespace/holder 与现场确定空闲非保护端口。PM唯一资源协调 owner，Worker和PM串行。只读 preflight 已实核 Debian12/root/amd64、新root不存在、正常服务在线、source Available0；这不等于远端运行完成。运行前还须实际 fresh capacity、new root归属/独占、官方资产可下载、holder/私有可执行 tmpfs/端口及预算核验；条件满足自主执行，无新审批。
+唯一远端 `10.1.2.22` 新独占 `/run/xui-core-update-2165/`，本题新私有 namespace/holder 与现场确定空闲非保护端口。新控制路径仅 `/sys/fs/cgroup/xui-core-update-2165`：不得接管已存在的未知 child；只创建此 child 并写 `memory.max<=469762048`（448MiB）、`memory.swap.max=0`、`pids.max=96`、`cgroup.procs`（只本题新 holder/写入者/后代），读取其 current/peak/events/procs；不改 parent/subtree_control/其它 group，不迁移正常 SSH/Agent/Core 主服务或已有共享进程。PM唯一资源协调 owner，Worker和PM串行。
+
+tmpfs 最多234881024bytes（224MiB），首写前 fresh MemAvailable 至少603979776bytes（576MiB）；128MiB只是启动余量。每次用 final 产物实测字节重算文件/进程峰值。限制先设置生效，所有 tmpfs 填充/上传落盘/下载/解压写入者在首写前进入此 child，后代保持归属；实核 page charging、memory.current/peak/events 和进程归属。外部未纳管 SFTP 写入产生的 page charge 不能冒充受此硬限，不迁移共享 sshd 来补证明。
+
+只读 preflight 已实核 Debian12/root/amd64、新root不存在、正常服务在线、source Available0；这不等于远端运行完成。运行前还须实际 fresh capacity、new root/child归属与独占、官方资产可下载、holder/私有可执行 tmpfs/端口及预算核验；条件满足自主执行，无新审批。
 
 根盘不得写，不能全局改mount/service/network/package/DNS或停服务腾空间；正常两机Agent/Core/443/DNS/ACME私钥/counter-source/旧trees/refs/raw/public wrapper/unit/inbox/binary/config 保全。.3无新增写权；旧WARP/恢复票耗尽不重开。授权仅新资源，旧private原件不扫描。私有服务桥要明确证明其真实边界，不能冒 host systemd/正常服务验证。
 
-预算或准确路径条件不满足只停受影响 runtime，给真实所需字节/控制范围/可选项沿原链报告，本地实现继续。释放只对本题创建资源：先完整私有证据安全持久至本地，再核PID/start/namespace/mount/端口和正常服务前后，保失败输入，交唯一精确 resource ledger，无活动远端/后台执行/未交写权。
+预算或准确路径条件不满足只停受影响 runtime，给真实所需字节/控制范围/可选项沿原链报告，本地实现继续。释放只对本题创建资源：先完整私有证据安全持久至本地，再核PID/start/namespace/mount/端口和正常服务前后，保失败输入；实核此 child 精确归属且真正空后仅 rmdir 此 child。交唯一精确 resource ledger，无活动远端/后台执行/未交写权。
 
 完整实现、材料、PM亲验、同一产品 PR（含全部获准 current/catalog/source镜像）、实际合并/main、Worker close 与资源保全全部完成才 PM delivered。checkpoint仅纠偏不增加审批。用户 `user-manual-handoff.md` 仅指定本 #2165 全部收口后 SUPERVISOR 不再派下一独立能力、用户手动安排其继任；此时无继任/换绑/执行权交回，稳定上级和当前任务保持，不等待用户继续。
