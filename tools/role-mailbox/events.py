@@ -99,7 +99,13 @@ def pending(store, role, unassigned=False):
     sql = "SELECT * FROM messages WHERE recipient=? AND handled_at IS NULL AND kind IN (?,?,?,?,?,?)"
     if unassigned:
         sql += ' AND notification_id IS NULL'
-    return [dict(r) for r in store.db.execute(sql + ' ORDER BY id', (role, *IMPORTANT))]
+    messages = [dict(r) for r in store.db.execute(sql + ' ORDER BY id', (role, *IMPORTANT))]
+    handoff = store.role(role)['handoff']
+    if unassigned and handoff:
+        intent = json.loads(handoff)
+        if intent.get('mode') == 'manual':
+            messages = [m for m in messages if m['id'] != intent.get('request_message_id')]
+    return messages
 
 
 def push(store, role, rpc):
@@ -146,7 +152,7 @@ def push(store, role, rpc):
                 store.db.executemany('UPDATE messages SET notification_id=? WHERE id=?', [(key, m['id']) for m in work])
             notice = store.one('SELECT * FROM notifications WHERE id=?', (key,))
             command = store.command()
-            text = (marker(notice) + '\n直属下级有待处理事项。先执行 ' + command + ' attention --role ' + shlex.quote(role)
+            text = (marker(notice) + '\n原Role有待处理事项。先执行 ' + command + ' attention --role ' + shlex.quote(role)
                     + '；若返回 held，结束本 turn；否则一次读取当前事项，沿原目标处理并逐条 handle。'
                     'checkpoint 是纠偏证据，不是新增审批。交付仍须独立验收后 accept。'
                     '按 docs/core/DELIVERY.md 的“空闲、等待与唤醒”按消息类型处理；'
@@ -269,7 +275,10 @@ def attention(store, role):
         store.actor(role)
         if reason := local_gate(store, role):
             return {'state': 'held', 'reason': reason, 'messages': []}
-        return {'state': 'ready', 'messages': pending(store, role)}
+        result = {'state': 'ready', 'messages': pending(store, role)}
+        if handoff := store.role(role)['handoff']:
+            result['handoff'] = json.loads(handoff)
+        return result
 
 
 def record_settled(store, role, info):
@@ -350,6 +359,8 @@ def check_handoff(store, role, rpc):
         if handoff['notice_id']:
             cancel_notifications(store, role, rpc, notice_id=handoff['notice_id'])
         return {'state': 'held', 'reason': reason}
+    if not new:
+        return {'state': 'requested', 'message_id': handoff['request_message_id']}
     if record['thread_id'] == new:
         from closeout import request_archive
         previous = snapshot(rpc, old)
