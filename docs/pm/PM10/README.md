@@ -2,7 +2,7 @@
 
 ## 当前 A/B 显式 UTC 日历周期 #2160
 
-新的正式 integrating `PM10-2160` 直属稳定 `SUPERVISOR`，在原 [#2160](https://github.com/wcyws/xui/issues/2160)、唯一分支承接正常 Nodes/Clients 的 daily/weekly/monthly 完整结果。用户要求真实 ready 后自动冻结、创建管理唯一正式 Worker、独立亲验、同 PR 集成 current/catalog、合并与收口，不等待新批准；原 accepted 角色与旧 WARP/恢复额度保持结束。完整行为、18 行合同及直接 providers、固定 Reference、允许路径、最小证明和 PM 派工前不同 oracle 在 [唯一合同 v1](workers/calendar-auto-cycle.md)。
+新的正式 integrating `PM10-2160` 直属稳定 `SUPERVISOR`，在原 [#2160](https://github.com/wcyws/xui/issues/2160)、唯一分支承接正常 Nodes/Clients 的 daily/weekly/monthly 完整结果。用户要求真实 ready 后自动冻结、创建管理唯一正式 Worker、独立亲验、同 PR 集成 current/catalog、合并与收口，不等待新批准；原 accepted 角色与旧 WARP/恢复额度保持结束。完整行为、18 行合同及直接 providers、固定 Reference、允许路径（v2 仅补原 PolicyResults 保存回执显示）、最小证明和 PM 派工前不同 oracle 在 [唯一合同 v2](workers/calendar-auto-cycle.md)。
 
 新计划仅明确 kind/首 UTC 两键，日/周保完整首时刻、月保原日并短月夹末后恢复；原 fixed wire/ID/秒算法、current/recent/absent/null、两原 owner/短事务、ledger/manual/迟报与提交/当次收据语义保持。PM 已核 shared codec → 原 A/B 消费与 B 读侧边界校验、A 安全二次投影；现场源盘 Available0，独占 tmpfs/private root/SSH/SFTP/SQLite 探针已成功、正常 Agent/Core 未变且探针已释放。新产品仍需 Worker 实现和 PM 新 DB/key/输入的正常亲验；最小材料不扩恢复/WARP 全矩阵。
 
@@ -18,7 +18,7 @@ R1-A已决：备份中心身份/Binding/enabled/额度/周期成为新权威，�
 
 [#2071](https://github.com/wcyws/xui/issues/2071) 已接通并由 integrating PM10 本人独立亲验：原 F11 同事务记录真实正新增，PM10 同库范围 provider → PM09 C28-F03 安全投影 → bodyless/no-store GET → 正常 Statistics 独立 B 面板。显式接收时间范围内发现原 Client ID，选择单 Client 看跨 Node 精确双方向字节、来源和原时间；真实续页、显式重读及同 DB/key 新 Controller/browser 回看保持。完整合同、固定 Reference、参数化材料与 [PM 独立验收](workers/client-b-history.md#pm独立验收与产品收口) 是唯一证据入口。
 
-保原 F11 高水位/时间/同 tx、提交后 distinct F12 与 manual/due；history 写错整次回滚，F12 失败保已入账历史，reset 只清 cycle。历史只含启用后实际正新增，不从 raw/lifetime 回填，不按当前 Client/Node/Binding 裁剪；页面不依赖 Node 列表或选择。BigInt 保精度，有后页仅已加载小计，耗尽才是本范围、本次记录上界内的已记录合计；不冒 Node 发生期消费、当前 cycle、未上报已追平或当前执行。[#2073 总览](../PM16/workers/client-b-overview.md)由 integrating PM16 直接消费同一分页 provider/GET，在相同已加载事件上展示全体、按精确原 ClientID、按精确来源 NodeID 的双向 BigInt 合计，原 ID 字符串升序/无 topN，分组与全体求和一致；保原单 Client 明细/后页新组/历史身份。三视图未读完或续页失败只称小计，耗尽才为本范围本次记录上界内全部已记录入账，重读清旧组取新上界；Node 分组不冒 Node A/接口/服务商或 Node 发生期，无新 backend/writer/API。其运行材料与 PM 独立亲验取该总览合同。永久 ownership 不变，reset 轨迹/calendar、人数和当前全局执行仍归原 owner 后继。唯一 [PR #2072](https://github.com/wcyws/xui/pull/2072)、Worker/Git/资源终态取原 Issue/消息箱，不恢复已交 accepted Role。
+保原 F11 高水位/时间/同 tx、提交后 distinct F12 与 manual/due；history 写错整次回滚，F12 失败保已入账历史，reset 只清 cycle。历史只含启用后实际正新增，不从 raw/lifetime 回填，不按当前 Client/Node/Binding 裁剪；页面不依赖 Node 列表或选择。BigInt 保精度，有后页仅已加载小计，耗尽才是本范围、本次记录上界内的已记录合计；不冒 Node 发生期消费、当前 cycle、未上报已追平或当前执行。[#2073 总览](../PM16/workers/client-b-overview.md)由 integrating PM16 直接消费同一分页 provider/GET，在相同已加载事件上展示全体、按精确原 ClientID、按精确来源 NodeID 的双向 BigInt 合计，原 ID 字符串升序/无 topN，分组与全体求和一致；保原单 Client 明细/后页新组/历史身份。三视图未读完或续页失败只称小计，耗尽才为本范围本次记录上界内全部已记录入账，重读清旧组取新上界；Node 分组不冒 Node A/接口/服务商或 Node 发生期，无新 backend/writer/API。其运行材料与 PM 独立亲验取该总览合同。永久 ownership 不变，完整 reset 轨迹、人数和当前全局执行仍归原 owner 后继；A/B 显式 UTC 日历由本题 #2160 承接。唯一 [PR #2072](https://github.com/wcyws/xui/pull/2072)、Worker/Git/资源终态取原 Issue/消息箱，不恢复已交 accepted Role。
 
 ## 当前 Client B 显式固定中央周期 #2050
 

@@ -1,10 +1,10 @@
 # A/B 显式 UTC 日历自动周期 #2160
 
-合同 v1，2026-10-21。唯一能力 [Issue #2160](https://github.com/wcyws/xui/issues/2160)，tracking [#1403](https://github.com/wcyws/xui/issues/1403) / [#715](https://github.com/wcyws/xui/issues/715)。Integrating `PM10-2160` 直属稳定 `SUPERVISOR`，完整承担本题集成、独立终验、返修、合并及唯一正式 `WORKER-PM10-2160` 生命周期。PM assigned `/work/xui/.worktrees/pm10-calendar-cycle-2160`，唯一分支 `codex/pm10-calendar-cycle-2160`，产品基线 `170af633865f39c516d1ad19f2f4c90bcd75cbab`。Worker 由 PM 分配 detached 工作树，返回提交，沿本 Issue/唯一 PR，不另开任务、分支或 PR。
+合同 v2，2026-10-21；原 decision 2209 只补正常保存回执消费者 `PolicyResults.tsx`。唯一能力 [Issue #2160](https://github.com/wcyws/xui/issues/2160)，tracking [#1403](https://github.com/wcyws/xui/issues/1403) / [#715](https://github.com/wcyws/xui/issues/715)。Integrating `PM10-2160` 直属稳定 `SUPERVISOR`，完整承担本题集成、独立终验、返修、合并及唯一正式 `WORKER-PM10-2160` 生命周期。PM assigned `/work/xui/.worktrees/pm10-calendar-cycle-2160`，唯一分支 `codex/pm10-calendar-cycle-2160`，产品基线 `170af633865f39c516d1ad19f2f4c90bcd75cbab`。Worker 由 PM 分配 detached 工作树，返回提交，沿本 Issue/唯一 PR，不另开任务、分支或 PR。
 
 ## 用户要求与已决来源
 
-用户要求新的正式 capi PM 完整读取并执行 `/work/xui/.local/supervisor-calendar-20261021/pm-task.md`、`pm-allowlist.json` v1，先真实 ready/status，再自动冻结、派唯一正式 Worker、独立完整交付，不等待上级或用户再批准。PM 初始 `gpt-6.1-sol/max`；Worker 初始 `gpt-6.1-sol/high`：共享合同、两原 owner 和最小证明已核清，属于有界实现。两者 `never` / full，自有 capi 配置；不复制 root 配置、不借旧模型或已消耗额度。模型、升档与生命周期只取现行 [DELIVERY](../../../core/DELIVERY.md)。
+用户要求新的正式 capi PM 完整读取并执行 `/work/xui/.local/supervisor-calendar-20261021/pm-task.md`、`pm-allowlist.json` v2（SHA256 `5764249e721025159bb48566f093717ef915b7c74b98bad24ddae66542e59561`；仅新增 `web/src/features/traffic/PolicyResults.tsx`，其余行为/权限保持），先真实 ready/status，再自动冻结、派唯一正式 Worker、独立完整交付，不等待上级或用户再批准。PM 初始 `gpt-6.1-sol/max`；Worker 初始 `gpt-6.1-sol/high`：共享合同、两原 owner 和最小证明已核清，属于有界实现。两者 `never` / full，自有 capi 配置；不复制 root 配置、不借旧模型或已消耗额度。模型、升档与生命周期只取现行 [DELIVERY](../../../core/DELIVERY.md)。
 
 Supervisor 已接受的判断为同目录 `reviewer-result.md` 全文、`reviewer-result.json` 的 sources/integration/actual_chains、`reviewer-acceptance.md` 及原 [#2159](https://github.com/wcyws/xui/issues/2159)。接受的是判断，不是产品 PASS；其中最小证明与资源精化优先于候选建议。原 Reviewer/PM/Worker accepted 角色不重启。本题目标已选，不再扩全局选题、恢复或 WARP 全矩阵。
 
@@ -46,6 +46,7 @@ cycle 提交与该次实际执行/收据分列。A 提交后沿当前 A/最近 B
 - Node `quota/scheduled_resets.go`、`state/trafficpolicy/node_quota.go` / `node_cycle.go`：原准确 counter + 原 meta 事务、current/recent、结果持久与读观察；不改 scheduled 生产算法或新增 owner。
 - Controller `traffic/schedule_client_cycles.go`、`store/traffic/client_cycle.go`：原 due 事务、事务外 F12/exact receipt；后者读取会用 LatestDue 检查 next/last 边界，必须同步新 kind。
 - `controller/telemetry/observation_view.go` → `nodes/get.go`：A plan 二次安全投影；Web 两个 REST plan guard、B panel 和 NodeDetails 不能硬编码 fixed。
+- v2 精确补项：正常 `NodeQuotaEditor` → 已有 `PolicyResults.tsx:21` 保存回执直接消费同一 union；该行显示实际 kind/明确首 UTC，仅 fixed 显示 interval 秒。原 Saved/Node 收到/执行与 fallback 保持，不加接口或组件；两处已有 API 测试的 kind 窄化在原验证候选内。
 - `node/events/runtime_restore.go:PreserveCurrentFacts` 原选择 `traffic.%` 和 counters；`controller/app/production_polling.go:ReconcileControllerRecovery` 原整轮顺序与同库 cycle carrier。只读这些原业务，不重做恢复。
 
 PM 已先运行原 `TestFixedPlanAndLegacyWire`、`TestScheduledOwnerBlockedAndOutcomeFailure`、`TestClientCycleReadStoredFactsAndParseCause`、`TestClientCyclesRealTransactionAndPolicyMerge`，全部真实 Go/SQLite PASS。它们是未改基线事实，不代替本题新日历验证。Worker 第一个实现检查点应先完成共享 codec 与 A/B 两个真实持久消费者 smoke，再继续网页/运行材料。
@@ -60,7 +61,7 @@ PM live HEAD 及适用源码 scoped diff 均核净：
 
 ## 允许路径与单写者
 
-完整上限是 PM 原 allowlist v1 的 21 code + 17 verification；Worker 可在这 38 个候选内自主取最小实际文件，不要求建满。本文件仅末尾“Worker 实现与证据”段由 Worker 写；创建冻结提交后至 Worker 交回，PM 不并发改这个文件。其余 12 文档路径由 PM 在集成阶段独占。额外必要路径先报 PM 实际调用依赖和精确文件，再由 PM 沿原上级取授权，禁止先写后报。
+完整上限是 PM 原 allowlist v2 的 22 code + 17 verification；Worker 可在这 39 个候选内自主取最小实际文件，不要求建满。本文件仅末尾“Worker 实现与证据”段由 Worker 写；创建冻结提交后至 Worker 交回，PM 不并发改这个文件。其余 12 文档路径由 PM 在集成阶段独占。额外必要路径先报 PM 实际调用依赖和精确文件，再由 PM 沿原上级取授权，禁止先写后报。
 
 禁止改 migrations/go.mod/package manifests/router/Build/Start/scheduler/manual/F11/F12/Core/restore 生产业务及原 proof helpers，不删除已有业务/fallback。必要 tests 可以消费原 seam，不因许可候选不存在就扩建生产验证框架。catalog 仅原 18 行 8 指定字段；C29-F08 name 可同步，debug_event 仅实际诊断变化。永久 owner/ID/points/calls/called_by/edges 原样保持。四个 unrelated MD mapping 漏项由 Supervisor 持有，不作本题 gate。
 
@@ -92,7 +93,7 @@ PM 确定边界 oracle 在编程前冻结：monthly `2027-01-31T19:23:41.1234567
 
 本段由唯一正式 Worker 在自己的 detached tree 单写，记录真实启动/取得冻结版本、最终修改链、实际 commands/results/原 input-output、失败与修复边界、资源释放及准确提交。PM 集成后在下段独立核验，不以本段代替 PM 判断。
 
-尚未创建 Worker；创建结果和原生回执落 PM `.local/worker-request.json` / `.local/worker-created.json`，首次真实 status 后再记录实际对象，不预写 Active 或完成。
+唯一 `WORKER-PM10-2160` 已于本题创建并核真实 ready：assigned detached `/work/xui/.worktrees/worker-pm10-calendar-cycle-2160`，thread `01a15db3-ae9b-7943-97f4-d42763855cdb`、首非空 turn `01a15db3-af61-7643-8b66-8884e5b0d788`、实际 Sol/high never/full，自有 capi 配置及 cwd 持久列表已核；初始冻结提交 `be45e02cb926351575b64aac6bfaf14ed2e0df9f`，8 份 current/catalog 同步源 `98b12f48e17adb798f0e7df13019392a12c7263c` 已取得/read/integrate 并逐字核同。创建结果/原生回执仍在 PM `.local/worker-request.json` / `.local/worker-created.json` / `.local/worker-startup-receipt.json` 和原 Issue/消息箱。首 shared/真实 SQLite 检查点已返回，UI/Core/PM 终验仍未完成。本次 v2 更新前 Worker 明确无 task 在途写并临时交回 PM；发布后只重交本段，不并发改整份 task。
 
 ## PM 独立验收与产品收口
 
