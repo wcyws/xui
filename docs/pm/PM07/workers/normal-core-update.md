@@ -1,8 +1,8 @@
 # 正常 Xray 固定版本安装与显式运行更新（#2165）
 
-本页是一个完整可验收结果的唯一合同。integrating PM07-2165 直属稳定 SUPERVISOR；唯一正式 Worker `WORKER-PM07-2165` 直属本 PM。永久领域 owner 不变。产品分支 `codex/pm07-core-update-2165`，Issue [#2165](https://github.com/wcyws/xui/issues/2165)，原始基线 `873414e9ca205962c9a8547d3a4bb2f999a078d5`。合同 v2，2026-10-21；同步上级资源 v3，实现与亲验尚未交付。
+本页是一个完整可验收结果的唯一合同。integrating PM07-2165 直属稳定 SUPERVISOR；唯一正式 Worker `WORKER-PM07-2165` 直属本 PM。永久领域 owner 不变。产品分支 `codex/pm07-core-update-2165`，Issue [#2165](https://github.com/wcyws/xui/issues/2165)，原始基线 `873414e9ca205962c9a8547d3a4bb2f999a078d5`。合同 v3，2026-10-21；同步上级验证 v4/资源 v3，实现与亲验尚未交付。
 
-来源是 `/work/xui/.local/supervisor-core-update-20261021/pm-task.md`（SHA256 `d25e92671b366908513c4dd24e7109e035ca9a2ef7f65a505f0b5f78325e0a39`）、`pm-allowlist.json` v3（`77fa92b4f00e74668ad9657664416c291244c067502e8c0f40fd49bc33ef097c`），及已 accepted 的 [Reviewer2164 原完整判断](https://github.com/wcyws/xui/issues/2164#issuecomment-6315369064)（report SHA256 `c8324b912c3804e2f6906e3e27fec28bece28db4b338b165f3b30e94bd919344`）。decision2228 的验证补项与 decision2231 的精确资源条件已纳入。Reviewer/旧 Worker 不运行或重开，旧 Worker 私有原件不访问。公开固定 Reference 按其 JSON evidence 精确路径读取。
+来源是 `/work/xui/.local/supervisor-core-update-20261021/pm-task.md`（SHA256 `00a80769087477ea0eb0609082e72f076417b7f1fdd6572cbf9e223b1fa22115`）、`pm-allowlist.json` v4（`bd539856b6e751c79028bf7fa7604513c69d4d0e8f3d051b5fce5b904699acfe`），及已 accepted 的 [Reviewer2164 原完整判断](https://github.com/wcyws/xui/issues/2164#issuecomment-6315369064)（report SHA256 `c8324b912c3804e2f6906e3e27fec28bece28db4b338b165f3b30e94bd919344`）。decision2237 明确替代 decision2228 的外部测试包修复方式；decision2231 精确资源条件保持。Reviewer/旧 Worker 不运行或重开，旧 Worker 私有原件不访问。公开固定 Reference 按其 JSON evidence 精确路径读取。
 
 Worker 初始 `gpt-6.1-sol/high`、never/full：有界 Reviewer 已核清共享接缝，使用 DELIVERY 默认完成这一内聚结果；如实返回接口反证。不得辅助 agent、另建产品分支/PR或拆成无真实后续 consumer 的 provider 交付。PM 独写领域/全局文档、catalog 与验收判断；Worker 独写本合同授权代码和验证材料。
 
@@ -68,11 +68,11 @@ TLS `allowInsecure=true` 保原 typed unsupported，显式 false、pin/name 原�
 
 ## 单写路径与必要材料
 
-Worker detached assigned `/work/xui/.worktrees/worker-pm07-core-update-2165`；精确代码/验证列表由 PM 在 `/work/xui/.local/pm07-core-update-2165/worker-allowlist.json` 冻结，完全属于上级 v3 上限。不得修改文档/catalog/go.mod/router 以外未列路径；现 router 等只作本题接线。Worker 私有输入/原件/产物在 assigned `.local/` 或共享新根下 `worker/`，不得读取 PM independent oracle 或旧 Worker 私有资料。新路径必要先给真实 provider/consumer 与精确项，由 PM 沿原链报告后才改。
+Worker detached assigned `/work/xui/.worktrees/worker-pm07-core-update-2165`；精确代码/验证列表由 PM 在 `/work/xui/.local/pm07-core-update-2165/worker-allowlist.json` 冻结，完全属于上级 v4 上限。不得修改文档/catalog/go.mod/router 以外未列路径；现 router 等只作本题接线。Worker 私有输入/原件/产物在 assigned `.local/` 或共享新根下 `worker/`，不得读取 PM independent oracle 或旧 Worker 私有资料。新路径必要先给真实 provider/consumer 与精确项，由 PM 沿原链报告后才改。
 
 唯一参数化生产证明入口 `tools/verification/core-update.py`、`core-update.browser.mjs`、无秘密 `core-update.example.json` 随实现交付。只读复用公开现 `tools/verification/warp.py`/`node-recovery.py`/`tools/relay-proof/proof.py` 中适用 namespace/SSH/服务/HTTP/SQLite helper 的小单元，不复制旧 raw/fixture/额度或建新实验室。参数接受新 root/端口/Node/Client/marker/A/B/expiry、本题 artifact 及受限 profile 路径；所有认证临时消费，不在输出/Git/GitHub保存。CLI/UDS/真实 provider 不可换为测试专用生产分支。
 
-v2 decision2228 只许 `internal/node/deploy/current_bundle_source_integration_test.go` 的 package deploy→deploy_test、显式 import 与五个已有 exported deploy 调用限定；所有原场景/断言/helper/旧 pinned 前提保留，不 skip/删测试、不动 production 依赖。现 setup 导入环真实失败保留，修复后核必要 source/pair 测试可运行。
+v4 decision2237 的六个既有验证路径为 `internal/node/deploy/current_bundle_source_integration_test.go`、`install_matched_bundle_config_integration_test.go`、`install_matched_bundle_failure_outcome_integration_test.go`、`install_matched_bundle_unchanged_integration_test.go`、同域 `xrayconfig/effective_core_config_test.go` 与 `internal/controller/deployment/task_feedback_test.go`。前四项保 `package deploy`、所有原断言/共享helper/unexported source路径；原第一文件外包形式撤回。只解除测试建库fixture对app composition-root的依赖：直接现 sql.Open(sqlite)、storecore Health/Migrator 与同十组现migration Definitions，tiny helper放原config integration文件供同包复用，保每连接busy_timeout=1000/foreign_keys=ON/WAL与caller关闭。不复制SQL/业务或新增生产入口/测试框架。xrayconfig同一文件最小fixture适配，旧私有binary硬编码改显式XRAY_BINARY并核旧26.7.28@5ca6f4b；使用本题独立verified公开binary，不新增缺环境skip。feedbackMatchedReceipt只为check/apply detail补core_version/binary_path/binary_sha256、配原manifest/Enforcement.Core，保三原真实SQLite Feedback失败/applied/终态顺序场景。先核setup和共享helpers，再运行原必要source/effective/recovery/strict receipt；旧失败/未执行保持，不弱化production gate或扩大矩阵。
 
 Worker交：exact commits/changed paths，源与 license 对照、执行命令/入口/前提，真实运行输入与 safe results、before/after 与失败原件、已执行/未执行/限制、资源控制权及无活动执行。中间 commit/provider/材料准备不是 delivered。PM发现缺约定证明材料返原未accepted Worker补齐，不提前 accept 后自行长期开发表证明。
 

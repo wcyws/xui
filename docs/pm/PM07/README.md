@@ -4,7 +4,7 @@
 
 integrating PM07-2165 直属稳定 SUPERVISOR，唯一结果合同 [normal-core-update](workers/normal-core-update.md)。保持26.7.28，限定新增26.9.9；安装、局部目标/Save、实际Push分别有来源。共享Apply在原连续owner选择可信已装目标，保持唯一cfg和当前A/最近B/expiry；跨binary先取得旧可信pair/source，失败仅原一次旧pair恢复。实现、材料、PM不同输入亲验、同一产品PR/current/catalog及资源收口全部完成才交付。
 
-唯一 Worker `WORKER-PM07-2165` 实际 `gpt-6.1-sol/high`、never/full，已核清有界接缝使用默认；detached树 `/work/xui/.worktrees/worker-pm07-core-update-2165`，thread `01a15e9f-50ed-7b92-b73b-cfb6627241c7`。启动原结果在 `/work/xui/.local/pm07-core-update-2165/worker-created-result.json` 与原消息箱，真实 runtime 已核为进行中；startup与完整交付另按原证据验收，未称产品或测试通过。上级allowlist v3保持decision2228的一项基线测试包修正，并补明本题唯一cgroup及首写前限制/真实计费；精确范围与必要证明见唯一合同。
+唯一 Worker `WORKER-PM07-2165` 实际 `gpt-6.1-sol/high`、never/full，已核清有界接缝使用默认；detached树 `/work/xui/.worktrees/worker-pm07-core-update-2165`，thread `01a15e9f-50ed-7b92-b73b-cfb6627241c7`。创建结果在 `/work/xui/.local/pm07-core-update-2165/worker-created-result.json`，assigned `.local/startup-ready.json` 的真实startup已独立核验，准确合同获取回执在原消息箱；完整产品尚未通过。上级allowlist v4/decision2237按完整helper反证替代旧外包方式，仅六个原测试fixture/strict pair适配；资源v3的唯一cgroup/首写前限制/真实计费保持。精确范围与必要证明见唯一合同。
 
 ## Task反馈生产接入 #2018
 
