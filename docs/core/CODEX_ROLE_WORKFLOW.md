@@ -182,7 +182,7 @@ PM 以自己的标识执行同样命令管理 Worker。运行中自动 `turn/ste
 读取边界按DELIVERY：日常status/inbox/outbox/attention只看摘要。明确异常或证据不足时先`status --live`取最新turn的ID/status/error，
 需要细节再用 `rpc thread/items/list` 限定 threadId/turnId/分页；不默认 `thread/read(includeTurns=true)`。
 
-原生cwd与登记assigned不符时，先定向核原turn的配置变更，保留原assigned与未送达指令；不能把登记改成错误目录来绕过检查。由本人或直属管理者在原turn自然结束、确认无在途执行且原队列为空后，用`rpc thread/resume`传原`threadId`、`excludeTurns=true`及明确的原assigned `cwd`恢复默认目录，再fresh核cwd、原turn与model/effort。该操作不解除暂停、不代表发出了指令；结果未明先查原ID，运行中不试改目录或强停凑条件。恢复后仍由原管理者通过`send`发送剩余工作；原`not_sent`已证实未提交的指令保留原回执，用新ID说明接续，`unknown`仍只核原请求。实际下一turn的cwd另核，不以恢复响应代替。
+原生cwd与登记assigned不符时，先定向核原turn的配置变更，保留原assigned与未送达指令；不能把登记改成错误目录来绕过检查。由本人或直属管理者在原turn已终止、确认无在途执行且原队列为空后，用`rpc thread/resume`传原`threadId`、`excludeTurns=true`及明确的原assigned `cwd`恢复默认目录，再fresh核cwd、原turn与model/effort。已加载线程可能忽略resume覆盖；若响应仍为旧cwd，在同一无执行/空队列前提下，可经统一入口对原ID archive→unarchive使其卸载，再显式cwd resume并读回。保存修复前暂停标记；仅由此次archive产生的本地暂停按原值恢复，用户既有暂停保持。failed/interrupted仍保留真实终态，不把目录修复当作额度恢复或业务续跑。该操作不代表发出了指令；结果未明先查原ID，运行中不试改目录或强停凑条件。恢复后仍由原管理者通过`send`发送剩余工作；原`not_sent`已证实未提交的指令保留原回执，用新ID说明接续，`unknown`仍只核原请求。实际下一turn的cwd另核，不以恢复响应代替。
 
 ## Reviewer有界只读核查
 
@@ -299,7 +299,7 @@ PM对Worker、Supervisor对Reviewer相同。`close`先核本地证据文件存�
 "$RM" request-handoff --from ROLE --role ROLE --reason '具体理解风险及受影响动作' --evidence /path/to/original-task.md --mode auto
 ```
 
-管理者代直属下级登记时`--from`为管理者、`--role`为下级；只有本人与直属管理者有权决定。当前交接明确由用户手动完成时用`--mode manual`。工具沿原parent生成decision，无parent则保留本人事项；manual不自动唤醒本人或允许自动create继任，但不暂停原链。它不判断文本风险、不按压缩/时长触发，也不创建继任。
+管理者代直属下级登记时`--from`为管理者、`--role`为下级；只有本人与直属管理者有权决定。当前交接明确由用户手动完成时用`--mode manual`。工具沿原parent生成并通知decision；无parent的决定保留在本人attention/inbox，auto和manual均不把已知决定排回本人线程，换绑后由继任读取并handle。manual不允许自动create继任，但不暂停原链。它不判断文本风险、不按压缩/时长触发，也不创建继任。
 
 决定复用原handoff记录，普通status/checkpoint保留`needs_decision`和风险来源，不能用delivered、handle或创建新子任务替代交接。attention/status及报告返回待交接事实；真实换绑完成后才能handle原decision，新任继续原任务。重复登记复用原消息，投递unknown只核原请求。已进入交接的同一结果沿下方接续，不重复登记风险或另建台账。
 

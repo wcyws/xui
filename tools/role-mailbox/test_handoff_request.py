@@ -24,7 +24,6 @@ class HandoffRequestTests(unittest.TestCase):
             self.n.threads[tid]['status'] = {'type': 'active'}
             self.n.threads[tid]['turns'][0]['status'] = 'inProgress'
         first = self.request()
-        self.n.consume('S')
         self.cli('report', '--role', 'S', '--kind', 'status', '--phase', 'checkpoint',
                  '--summary', 'PM local repair completed; goal incomplete')
         self.s.db.close(); self.s = Store(self.db)
@@ -35,11 +34,42 @@ class HandoffRequestTests(unittest.TestCase):
         intent = json.loads(role['handoff'])
         self.assertIsNone(intent['thread_id'])
         self.assertEqual(intent['request_message_id'], first['message_id'])
-        self.assertEqual(len(self.n.activations), 1)
+        self.assertEqual(len(self.n.activations), 0)
         self.assertEqual(self.n.threads['S']['queue'], [])
         self.assertEqual(self.cli('attention', '--role', 'S')['messages'][0]['id'], first['message_id'])
         self.assertFalse(self.s.role('P')['paused'])
         self.assertEqual(self.n.threads['W']['status']['type'], 'active')
+
+    def test_self_handoff_does_not_requeue_predecessor_or_successor(self):
+        for tid in ('S', 'P', 'W'):
+            self.n.threads[tid]['status'] = {'type': 'active'}
+            self.n.threads[tid]['turns'][0]['status'] = 'inProgress'
+        first = self.request()
+        self.assertEqual(self.n.threads['S']['queue'], [])
+        self.assertEqual(first['notification']['state'], 'quiet')
+        self.n.add_thread('S2')
+        self.s.remember_runtime('S2', self.n.socket_path)
+        result = self.db.parent/'self-successor.json'
+        result.write_text(json.dumps({'role': 'S', 'successor': True,
+                          'previous_thread_id': 'S', 'thread_id': 'S2', 'stage': 'turn_started'}))
+        evidence = self.db.parent/'released.md'
+        evidence.write_text('Original goal unfinished; all execution handed to S2.\n')
+        with patch.dict(os.environ, CODEX_THREAD_ID='S'):
+            self.cli('defer-handoff', '--file', str(result), '--release', '--evidence', str(evidence))
+            self.cli('report', '--role', 'S', '--kind', 'status', '--phase', 'released',
+                     '--summary', 'Only final reply remains')
+        self.cli('check')
+        self.assertEqual(self.n.threads['S']['queue'], [])
+        with patch.dict(os.environ, CODEX_THREAD_ID='S2'):
+            done = self.cli('finish-handoff', '--file', str(result))
+            self.assertEqual(done['role']['thread_id'], 'S2')
+            self.assertEqual(done['archive']['state'], 'pending')
+            self.assertEqual(self.cli('attention', '--role', 'S')['messages'][0]['id'], first['message_id'])
+            self.cli('push', '--role', 'S')
+            self.assertEqual(self.n.threads['S2']['queue'], [])
+            self.cli('handle', '--role', 'S', '--message', str(first['message_id']),
+                     '--note', 'Same goal now continued by S2')
+        self.assertEqual(self.n.activations, [])
 
     def test_child_and_manager_can_request_only_along_original_chain(self):
         with patch.dict(os.environ, CODEX_THREAD_ID='P'):
@@ -157,11 +187,11 @@ class HandoffRequestTests(unittest.TestCase):
 
     def test_unknown_request_notice_keeps_original_input_and_decision(self):
         self.n.lose_add_reply = True
-        first = self.request()
+        first = self.request('P')
         self.assertEqual(first['notification']['state'], 'unknown')
         self.n.lose_add_reply = False
         original = self.n.threads['S']['queue'][0]['clientUserMessageId']
-        self.assertEqual(self.request()['message_id'], first['message_id'])
+        self.assertEqual(self.request('P')['message_id'], first['message_id'])
         self.cli('check')
         self.assertEqual([q['clientUserMessageId'] for q in self.n.threads['S']['queue']], [original])
 
