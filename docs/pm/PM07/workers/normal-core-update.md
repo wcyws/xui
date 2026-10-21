@@ -1,8 +1,8 @@
 # 正常 Xray 固定版本安装与显式运行更新（#2165）
 
-本页是一个完整可验收结果的唯一合同。integrating PM07-2165 直属稳定 SUPERVISOR；唯一正式 Worker `WORKER-PM07-2165` 直属本 PM。永久领域 owner 不变。产品分支 `codex/pm07-core-update-2165`，Issue [#2165](https://github.com/wcyws/xui/issues/2165)，原始基线 `873414e9ca205962c9a8547d3a4bb2f999a078d5`。合同 v4，2026-10-21；同步上级验证 v5/资源 v3，实现与亲验尚未交付。
+本页是一个完整可验收结果的唯一合同。integrating PM07-2165 直属稳定 SUPERVISOR；唯一正式 Worker `WORKER-PM07-2165` 直属本 PM。永久领域 owner 不变。产品分支 `codex/pm07-core-update-2165`，Issue [#2165](https://github.com/wcyws/xui/issues/2165)，原始基线 `873414e9ca205962c9a8547d3a4bb2f999a078d5`。合同 v5，2026-10-21；同步上级catalog v6/验证 v5/资源 v3，实现与亲验尚未交付。
 
-来源是 `/work/xui/.local/supervisor-core-update-20261021/pm-task.md`（SHA256 `0d10633dec15e2a9c85f3bbc1e54b3e01d316b7fb742c73ea7a70898e4bc2dad`）、`pm-allowlist.json` v5（`6d230e4f0165b6918d62765d13acc05cb42b3a2d9db70f9f6d4ec0758b7b569d`），及已 accepted 的 [Reviewer2164 原完整判断](https://github.com/wcyws/xui/issues/2164#issuecomment-6315369064)（report SHA256 `c8324b912c3804e2f6906e3e27fec28bece28db4b338b165f3b30e94bd919344`）。decision2237 明确替代 decision2228 的外部测试包修复方式；decision2243 仅补原重开DB末场的资格fixture，decision2231 精确资源条件保持。Reviewer/旧 Worker 不运行或重开，旧 Worker 私有原件不访问。公开固定 Reference 按其 JSON evidence 精确路径读取。
+来源是 `/work/xui/.local/supervisor-core-update-20261021/pm-task.md`（SHA256 `50f866b5d2f3f8576ba62c5fcfd09d3fbfdd1a26e2207e03dc5e5f3275d0eb14`）、`pm-allowlist.json` v6（`7f25d14a1e2b716584c5bdfa7998d3c841ca49f2d9a2c0a443eb59eb63c27090`），及已 accepted 的 [Reviewer2164 原完整判断](https://github.com/wcyws/xui/issues/2164#issuecomment-6315369064)（report SHA256 `c8324b912c3804e2f6906e3e27fec28bece28db4b338b165f3b30e94bd919344`）。decision2237 明确替代 decision2228 的外部测试包修复方式；decision2243 仅补原重开DB末场的资格fixture，decision2231 精确资源条件保持。Reviewer/旧 Worker 不运行或重开，旧 Worker 私有原件不访问。公开固定 Reference 按其 JSON evidence 精确路径读取。
 
 Worker 初始 `gpt-6.1-sol/high`、never/full：有界 Reviewer 已核清共享接缝，使用 DELIVERY 默认完成这一内聚结果；如实返回接口反证。不得辅助 agent、另建产品分支/PR或拆成无真实后续 consumer 的 provider 交付。PM 独写领域/全局文档、catalog 与验收判断；Worker 独写本合同授权代码和验证材料。
 
@@ -20,10 +20,10 @@ Worker 初始 `gpt-6.1-sol/high`、never/full：有界 Reviewer 已核清共享�
 |---|---|
 | C18-F01，GET `/api/v1/core/versions` | `{versions:[{version,tag,source_commit,prerelease,release_id}],read_at}`，两固定目标的支持元数据，无执行参数/SSH/缓存/DB。9.9 仅在结果完成亲验后称已交。 |
 | C18-F02，GET `/api/v1/core/versions/official` | 本次 GitHub 默认一页 `{repository:"XTLS/Xray-core",versions:[{tag,prerelease,published_at,supported}],read_at}`；supported 仅固定集合相交。手动刷新，失败 safe error，不使用缓存兜底/分页/history/latest 选择。 |
-| C02-F34→C18-F04→C18-F03/C05-F05，POST `/api/v1/nodes/{id}/core/install` | body 严格只有 `{version:"26.9.9"}`。先核真实 Node/精确参数/私有依赖，再原 202 queued Task，一次 Dispatcher 与共享 authenticated/trust SSH；private plan 在受理前冻结。 |
+| C02-F34→C18-F04→C18-F03/C05-F04，POST `/api/v1/nodes/{id}/core/install` | body 严格只有 `{version:"26.9.9"}`。先核真实 Node/精确参数/私有依赖，再原 202 queued Task，一次 Dispatcher 与共享 authenticated/trust SSH；private plan 在受理前冻结。 |
 | CLI/UDS→N07-F02 | `xnode core install --json` 从 private stdin 消费两目标 frozen plan，Node root/Debian12或13/native uname amd64/arm64自下载固定官方 archive；下载在连续 traffic owner 外。原 UDS `core.install` 薄注册调用 `slots.InstallCore`。先 SHA 后候选执行，可信实际版本后独占发布 `/opt/xui/cores/xray/<version>/xray`；相同可信文件复用，异值已有文件拒绝，旧文件保留。 |
 
-安装 kind/log source 统一 `node.core.install`，原 Task 九字段、queued/running/success/failed 不变，不新增 schema/store/replay/retry。payload 仅 `node_id/core_type/version/release_id/source_commit/plan_id/phase/outcome/architecture/archive_sha256/binary_path/binary_sha256/actual_version/installed/ssh_exit_code/error_code`。未观察的 arch/hash/path/version/installed/exit 为 null。phase `probe/download/verify_archive/install/complete`；outcome `queued/installed/reused/failed/partial/unknown`。完整成功才确认 installed：true 新独占发布，false 可信原文件复用。缺失/错配 receipt 不确认成功；已知安装成功而反馈/持久化后失败，保安装事实及原 cause。原 stdout/stderr Feedback 按 stream/sequence，safe system 只写阶段/目标/结果，不记录 private stdin/config/policy/auth。
+安装 kind/log source 统一 `node.core.install`，原 Task 九字段、queued/running/success/failed 不变，不新增 schema/store/replay/retry。payload 仅 `node_id/core_type/version/release_id/source_commit/plan_id/phase/outcome/architecture/archive_sha256/binary_path/binary_sha256/actual_version/installed/ssh_exit_code/error_code`。未观察的 arch/hash/path/version/installed/exit 为 null。phase `probe/download/verify_archive/install/complete`；outcome `queued/installed/reused/failed/partial/unknown`。完整成功才确认 installed：true 新独占发布，false 可信原文件复用。缺失/错配 receipt 不确认成功；已知安装成功而反馈/持久化后失败，保安装事实及原 cause。C05-F04 `Run(ctx,nodeID,command,stdin)` 返回完整分离stdout/stderr，反馈仅据实际回包；不冒实时RunStream sink，不以缺exit的结构默认0推成功。原 stdout/stderr Feedback 按 stream/sequence，safe system 只写阶段/目标/结果，不记录 private stdin/config/policy/auth。
 
 | 失败来源 | 稳定公开结果 |
 |---|---|
@@ -64,11 +64,11 @@ TLS `allowInsecure=true` 保原 typed unsupported，显式 false、pin/name 原�
 
 先读相关完整函数再复用。优先现 Bootstrap native/self-download 部分、InstallCore/TestConfig/GetLoadedCore/Bind/Start/Apply/Restore/source/writer。3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e` 的 GetXrayVersions JSON/list 逻辑必要直接移植，适配 context/direct HTTP/safe errors 与固定集合，不移植其15min cache/失败 fallback、任意数值 minimum、Stop-before-download/覆盖/forceRestart/StatsLastValues清空。移植保完整 GPL-3.0 license 至 `internal/controller/coreversions/LICENSE.3x-ui` 和来源/修改说明。Xray-install `e741a4f56d368afbb9e5be3361b40c4552d3710d` 的固定公开脚本只作相关 env/download/安装比较，不移植全脚本/unit/dropin/enable/retries。Xray-core 源只用于固定目标差异判断，不复制/编译 Core。
 
-本题 catalog IDs 是 C02-F01/F10/F34/F56、C17-F01、C18-F01..04、C19-F03/F04/F06、C29-F04、N01-F03、N02-F03、N07-F02、N08-F06/F07、N10-F02。真实直接 C02-F01→C18-F01/F02，C02-F34→C18-F04→C18-F03/C05-F05，N02-F03→N07-F02，C19-F03→C05-F05 与原 Push/Apply provider 链保留。UI 新 direct edges 只 C29-F04→C18-F01/F02/C02-F34/F10/F56；跨 SSH 不伪造 C19→Node direct edge。永久 ownership/Function 数量不变；planned C18-F07/C02-F33/C18-F08/N07-F07 仍未交。
+本题 catalog IDs 是 C02-F01/F10/F34/F56、C17-F01、C18-F01..04、C19-F03/F04/F06、C29-F04、N01-F03、N02-F03、N07-F02、N08-F06/F07、N10-F02；decision2247另补C05-F04/F05仅caller字段。真实直接 C02-F01→C18-F01/F02，C02-F34→C18-F04→C18-F03/C05-F04，N02-F03→N07-F02，C19-F03→C05-F05 与原 Push/Apply provider 链保留。UI 新 direct edges 只 C29-F04→C18-F01/F02/C02-F34/F10/F56；跨 SSH 不伪造 C19→Node direct edge。decision2247修正原planned SSH边：C05-F04 caller只加C18-F04，C05-F05 caller只去该项；其余provider字段/调用方保持，不改SSH代码/API或造文件通道。永久 ownership/Function 数量不变；planned C18-F07/C02-F33/C18-F08/N07-F07 仍未交。
 
 ## 单写路径与必要材料
 
-Worker detached assigned `/work/xui/.worktrees/worker-pm07-core-update-2165`；精确代码/验证列表由 PM 在 `/work/xui/.local/pm07-core-update-2165/worker-allowlist.json` 冻结，完全属于上级 v5 上限。不得修改文档/catalog/go.mod/router 以外未列路径；现 router 等只作本题接线。Worker 私有输入/原件/产物在 assigned `.local/` 或共享新根下 `worker/`，不得读取 PM independent oracle 或旧 Worker 私有资料。新路径必要先给真实 provider/consumer 与精确项，由 PM 沿原链报告后才改。
+Worker detached assigned `/work/xui/.worktrees/worker-pm07-core-update-2165`；精确代码/验证列表由 PM 在 `/work/xui/.local/pm07-core-update-2165/worker-allowlist.json` 冻结，完全属于上级 v6 上限。不得修改文档/catalog/go.mod/router 以外未列路径；现 router 等只作本题接线。Worker 私有输入/原件/产物在 assigned `.local/` 或共享新根下 `worker/`，不得读取 PM independent oracle 或旧 Worker 私有资料。新路径必要先给真实 provider/consumer 与精确项，由 PM 沿原链报告后才改。
 
 唯一参数化生产证明入口 `tools/verification/core-update.py`、`core-update.browser.mjs`、无秘密 `core-update.example.json` 随实现交付。只读复用公开现 `tools/verification/warp.py`/`node-recovery.py`/`tools/relay-proof/proof.py` 中适用 namespace/SSH/服务/HTTP/SQLite helper 的小单元，不复制旧 raw/fixture/额度或建新实验室。参数接受新 root/端口/Node/Client/marker/A/B/expiry、本题 artifact 及受限 profile 路径；所有认证临时消费，不在输出/Git/GitHub保存。CLI/UDS/真实 provider 不可换为测试专用生产分支。
 
