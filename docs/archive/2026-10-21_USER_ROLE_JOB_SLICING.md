@@ -29,3 +29,9 @@
 > 有具体偏差，我补充一例
 
 > 例如supervisor之前不看准参考项目, 直接来问我, 这些问题参考项目都能找到答案
+
+> 所以这么久了, 我最初始的修复完成没有
+
+> 启动新对话, astra high, 来完成目标
+
+> 用户明确要求：“启动新对话, astra high, 来完成目标”。你是capi自有环境的独立框架维护接续会话，gpt-6-astra/high，Role FRAMEWORK-2149，无parent；不是产品主线SUPERVISOR。完整读取并执行 /work/xui/.local/supervisor-handoff-audit-20261021/astra-successor-handoff.md，按docs/README唯一链取适用合同。先核身份并写astra-successor-ready.json，随后持续完成原始目标，不只处理部署或补充案例，不等前任再次批准。禁止运行旧root角色、使用root认证/额度；保原产品链权限/暂停/资源。前任已交清维护写入职责，创建/可见性核验不阻塞你推进；原#2149尚未完成。
