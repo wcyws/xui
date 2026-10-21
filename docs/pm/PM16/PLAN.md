@@ -2,15 +2,11 @@
 
 ## 当前任务：正常 WARP 完整能力 #2147
 
-[完整合同 v1.18](workers/warp-wizard.md)保持正常Generate/已有账户Import→typed WG→明确Add/原控件Save→同DB-key新Controller-browser重开/whole14→显式入口路由/原WebPush-applied→真实WARP用户出口。唯一Role/Issue2147/Draft PR2148/产品分支和完整验收merge/生命周期责任保持；当前目标未交付。
+[完整合同 v1.21](workers/warp-wizard.md)的正常Generate/三字段Import、同次typed WG、明确local Add/原控件Save、同DB-key新Controller/browser回读、完整14字段Compile、显式ID路由/原网页Push-applied和真实WARP TCP/UDP已由PM独立亲验；A-B正向/限制/受限重建拒绝/恢复及错误peer拒绝无direct绕过、原控件纠正Save-Push恢复闭合，无批准债。
 
-用户最新明确“等待PM返回, 无论结果立即进行安全交接, 交给capi用户处理”，按原指令`warp-2147-capi-handoff-after-return`本次返回即安全交回，不等完整目标或merge/子链归档。root停新增产品/材料/返修/场景、不给原Worker发尚未开始的21；原Worker已收到`warp-2147-worker-safe-return-capi`停新增交清指令，不强停已发工具、不pause、不创建root继任。精确返回/控制权与未处理对象见本题.local/normal-warp/capi-handoff.md及原消息箱，当前篇不冒已归档或已验收。
+现任capi PM16-2147直属稳定SUPERVISOR，管理原唯一capi Worker；原创建结果、真实身份/权限、已交与精确生命周期只取合同当前单元、原Issue2147/唯一PR2148和消息箱。PM承担产品集成/独立终审/同PRmerge/Worker验收归档与资源收口，交回历史只留原capi-handoff.md/capi-final-delta.json入口，用户原文与原件保持。
 
-已得成果：原API/向导/typed WG控件及current/catalog已集成，PM05 29/74；PM不同原UI来源/invalid-token保全/Save同库新PID-profile/whole14与r5/r6 WebPush/applied/TCPUDP/A-B按版保留。Worker20源1e60aefd已PM核145原件及本人36检查、769aa02b集成；最终框架实际PM38f5ab7e/Worker15c7eaaa已核，不重做。r6错误peer请求因RSS止，实际拒绝与纠正恢复未证，完整fit/独立全链仍未完成；原件均已独立读/hash ACK并精确释放，正常/parent/旧树ref保持。
-
-当前第一旧guard out为LOCAL PREPARED，14全SQLite/whole14/14aux18408独立审阅通过，远端UNALLOCATED；旧fresh门槛不足已停止且未轮询。r8 grant1178963d/allowlist8/task8已完整读、合同授权已f0efc464发布，仅修订原r7同余两次-04，**consumed0/remaining2/active0、新增0**；248MiB tmpfs/RSS224/child472/fresh600/normal128和其它限制保持。源码仍已审r7 84bc2047，Worker21 r8绑定尚未派发；新compact out/prepare/fresh/远端均未启动，旧prepared原样保留，不把grant读取冒源码/fit已完成。
-
-capi同任务继任由原创建权接续原Role/Issue/PR/成果和剩余权限，不复制root Codex认证、不得重置已用次数或重跑已验链。继任安排r8必要literal绑定/源审、新compact准确aux/immutable/每场fresh后按同两次严格串行亲验；完整peer拒绝无direct绕过及原控件纠正Save-Push恢复、PM独立不同原账户/input全链、唯一PR最终验收merge和唯一Worker业务accept/自然终态/归档及资源生命周期仍归后续PM。root本次仅decision安全交回后自然final，不以未完能力延长本任；完整资源/原件入口及实际待办取原交回包。
+原21两材料六literal已交并PM独立审集成。原r7/r8同两次最终2/0/0、新增0；Worker原场后PM不同原账户/input场均完整通过224MiB限额，各场92原件核读/hash ACK后精确释放。正常Agent/Core/443/DNS/parent/旧树refs与原件保全；框架九路径真实取版/集成/help和原2186/2187汇总已完成，PM05 29/74保持。完整证据只取PM `.local/normal-warp/capi-PM-final-runtime-proof-safe.json` 及合同原件入口，不重跑或新派实现。
 
 ## 已交两 P0 入站显式本地单删与独立 Binding #2124
 

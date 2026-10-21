@@ -4,7 +4,7 @@
 
 ## 当前协调与工作方式
 
-[#2147 正常 WARP](../pm/PM16/workers/warp-wizard.md)由唯一 integrating PM16 承接完整 Generate/账户Import→typed原控件Save/同库重开/完整Compile→显式入口路由与原网页Push-applied→真实用户出口，管理一个正式Worker、独立不同输入亲验和同PR current/catalog/merge/资源收口，无批准债。完整合同已发布；PM已亲证固定3x-ui单一注册/同账户GET200及配置关联，完整Compiler/userspace隧道与正常生产consumer仍待本题实证。正常两机/旧资源保全及source Available0保持，新隔离运行必须fresh容量与准确manifest/单写交权，不继承旧tmpfs或已消耗恢复权限。
+[#2147 正常 WARP](../pm/PM16/workers/warp-wizard.md)已由唯一integrating PM16独立亲验正常Generate/三字段Import→同次typed WG→明确Add/原控件Save→同DB-key新Controller-browser回读/完整14字段Compile→显式ID路由/原网页Push-applied→真实WARP TCP与UDP。A-B正向/限制/受限重建拒绝/恢复、错误peer真实拒绝无direct绕过及原控件纠正Save-Push恢复闭合；PM不同原账户/input全链通过，无批准债。原r7/r8同两次2/0/0、新增0，严格串行全程RSS峰207699968/205975552bytes低于224MiB，每场92原件核读/hash ACK后精确释放，题内进程/端口/new anchors/cgroups归零。PM负责唯一PR2148最终review/merge和唯一Worker验收/自然终态/归档/资源收口，精确事实取原Issue/消息箱及PM安全终包。正常两机/443/DNS/parent controls、私钥ACME/counter-source、旧树refs及全部原件继续保全，source普通Available0、旧已用权限不重置。
 
 [#2143 正常单层 REALITY Relay](../pm/PM11/workers/normal-reality-relay.md)已接通现 Xray UI、同库 link/私有凭据/双端 Draft、可信编译/strict service policy，以及原 Task/owner 先 landing 实际 applied 再 source。PM 本人以派前不同身份、配额、325xx、新 DB/key/browser 完整亲验：真实双机出口、B仅入口且去重、两端 A、在线 service 排除、A0/B0/expiry/离线与受限重建、失败阻断顺序、新成员完整包兼容、维护及删除后双端 applied 均通过；精确证据与唯一产品 PR 取原任务。Worker run-01 误停正常源机事故已按限定授权恢复并核真实 owner/当前限制，事故和 PM 首轮失败原件保留；后续完整运行使用实际容量前置的全私有 tmpfs/namespace，PM亲核两机正常基线保持，本题进程/端口/namespace已归零。原恢复/两文件处置权限已消耗；Available=0 不提供普通测试空间，旧树/ref/原件、正常服务、443/DNS/私钥ACME/counter-source继续保全，Role/Git收口只按原 Issue/消息箱实际终态。
 

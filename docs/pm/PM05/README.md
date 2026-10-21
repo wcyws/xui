@@ -2,7 +2,7 @@
 
 ## WARP 账户参数 provider 与 typed 接缝 #2147
 
-[PM16 唯一合同](../PM16/workers/warp-wizard.md)冻结永久 PM05 的新 C13-F13 `PrepareWARPParameters(ctx,input)`，在 `internal/controller/warp` 直接移植固定 3x-ui 的单次注册/GET，调用原 C15-F05 并作 Std Base64 适配，返回同次账户原件与原 WireGuardConfig。provider 有上游网络副作用、零 DB/SSH/Compile/Apply；C13-F08 仍 pure，typed 只增 NoKernelTun/domain_strategy 两 scalar，经原 Save/Frozen/BuildNodeIR 透传。账户 token/device_id 不存 Document；运行 private_key 沿原 typed 明文 JSON，不声称 SecretCodec 加密。PM16 单写集成/独立亲验/同 PR current/catalog 与唯一 Worker，永久 owner 不变；注册/GET200已由PM亲证，真实生产consumer/完整隧道仍按该任务实证，不把固定源码冒产品完成。
+[PM16 唯一合同](../PM16/workers/warp-wizard.md)冻结永久 PM05 的新 C13-F13 `PrepareWARPParameters(ctx,input)`，在 `internal/controller/warp` 直接移植固定 3x-ui 的单次注册/GET，调用原 C15-F05 并作 Std Base64 适配，返回同次账户原件与原 WireGuardConfig。provider 有上游网络副作用、零 DB/SSH/Compile/Apply；C13-F08 仍 pure，typed 只增 NoKernelTun/domain_strategy 两 scalar，经原 Save/Frozen/BuildNodeIR 透传。账户 token/device_id 不存 Document；运行 private_key 沿原 typed 明文 JSON，不声称 SecretCodec 加密。PM16 单写集成/独立亲验/同 PR current/catalog 与唯一 Worker，永久 owner 不变；注册/GET200、正常生产consumer/原Save重开/完整14字段Compile/显式Push-applied及真实WARP TCP与UDP、错误peer拒绝纠正恢复和PM不同账户全链已由PM16独立亲证；完整运行与原件保全取该唯一合同，永久PM05仍为29/74。
 
 ## 当前能力：普通 VLESS 上游 #2081
 
