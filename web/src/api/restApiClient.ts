@@ -1,3 +1,4 @@
+import type { CoreVersions, OfficialCoreVersions } from './types';
 import type { WARPImportInput, WARPParameters } from './types';
 import type { RelayView, RelayCreate, RelayConnection, RelayMutation } from './types';
 import type { CloudflareProvider, CreateCloudflareProvider, CertificateHostname, CreateCertificateHostname, CertificateProfile, CreateCertificateProfile, CertificateStatus } from './types';
@@ -166,7 +167,7 @@ function isSavedXrayOnlineSection(c: unknown, id: string): boolean {
   if (!isObject(c) || !('value' in c) || typeof c.duration_ns !== 'string' || !/^-?\d+$/.test(c.duration_ns)) return false;
   if (c.error === null) {
     const v = c.value;
-    return isObject(v) && v.node_id === id && v.source === 'xray.stats.GetAllOnlineUsers' && v.core_type === 'xray' && v.core_version === '26.7.28' && isNonEmptyString(v.revision_id) && isTimestamp(v.observed_at) && Array.isArray(v.client_ids) && v.client_ids.every(isNonEmptyString) && new Set(v.client_ids).size === v.client_ids.length;
+    return isObject(v) && v.node_id === id && v.source === 'xray.stats.GetAllOnlineUsers' && v.core_type === 'xray' && (v.core_version === '26.7.28' || v.core_version === '26.9.9') && isNonEmptyString(v.revision_id) && isTimestamp(v.observed_at) && Array.isArray(v.client_ids) && v.client_ids.every(isNonEmptyString) && new Set(v.client_ids).size === v.client_ids.length;
   }
   return ['source_unavailable','not_enabled','unsupported','generation_changed','read_failed','identity_unknown','invalid'].some(reason => c.error === `xray_online.${reason}`) && c.value === null;
 }
@@ -817,6 +818,15 @@ class RestApiClient implements ApiClient {
   testNodeSSH(nodeId: string): Promise<Result<SSHTestResult>> { return onboardingRequest(`${NODES_PATH}/${encodeURIComponent(nodeId)}/test-ssh`, 'POST', isSSHTestResult); }
   confirmHostKey(nodeId: string, input: ConfirmHostKeyInput): Promise<Result<HostKeyConfirmation>> {
     return onboardingRequest(`${NODES_PATH}/${encodeURIComponent(nodeId)}/ssh-host-key/confirm`, 'POST', (v): v is HostKeyConfirmation => isObject(v) && v.node_id === nodeId && isSSHTrust(v.trusted) && v.trusted.confirmed, input);
+  }
+  getCoreVersions(): Promise<Result<CoreVersions>> {
+    return onboardingRequest('/api/v1/core/versions', 'GET', (v): v is CoreVersions => isObject(v) && isTimestamp(v.read_at) && Array.isArray(v.versions) && v.versions.length === 2 && v.versions.every(r => isObject(r) && (r.version === '26.7.28' || r.version === '26.9.9') && r.tag === `v${r.version}` && isNonEmptyString(r.source_commit) && typeof r.prerelease === 'boolean' && typeof r.release_id === 'number'));
+  }
+  getOfficialCoreVersions(): Promise<Result<OfficialCoreVersions>> {
+    return onboardingRequest('/api/v1/core/versions/official', 'GET', (v): v is OfficialCoreVersions => isObject(v) && v.repository === 'XTLS/Xray-core' && isTimestamp(v.read_at) && Array.isArray(v.versions) && v.versions.every(r => isObject(r) && isNonEmptyString(r.tag) && typeof r.prerelease === 'boolean' && isTimestamp(r.published_at) && typeof r.supported === 'boolean'));
+  }
+  installCore(nodeId: string, version: string): Promise<Result<TaskRecord>> {
+    return onboardingRequest(`${NODES_PATH}/${encodeURIComponent(nodeId)}/core/install`, 'POST', (v): v is TaskRecord => { const t = parseTaskRecord(v); return t !== null && t.node_id === nodeId && t.kind === 'node.core.install' && t.status === 'queued'; }, { version }, 202);
   }
   bootstrapNode(nodeId: string, input: BootstrapInput): Promise<Result<TaskRecord>> {
     return onboardingRequest(`${NODES_PATH}/${encodeURIComponent(nodeId)}/bootstrap`, 'POST', (v): v is TaskRecord => { const task = parseTaskRecord(v); return task !== null && task.node_id === nodeId && task.status === 'queued'; }, input, 202);

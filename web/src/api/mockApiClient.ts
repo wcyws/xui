@@ -1,3 +1,4 @@
+import type { CoreVersions, OfficialCoreVersions } from './types';
 import type { WARPImportInput } from './types';
 import type { RelayView, RelayCreate, RelayConnection, RelayMutation } from './types';
 import type { CloudflareProvider, CreateCloudflareProvider, CertificateHostname, CreateCertificateHostname, CertificateProfile, CreateCertificateProfile, CertificateStatus } from './types';
@@ -213,6 +214,9 @@ class MockApiClient implements ApiClient {
   createNode(input: CreateNodeInput): Promise<Result<CreatedNode>> { return unavailableApiClient.createNode(input); }
   testNodeSSH(nodeId: string): Promise<Result<SSHTestResult>> { return unavailableApiClient.testNodeSSH(nodeId); }
   confirmHostKey(nodeId: string, input: ConfirmHostKeyInput): Promise<Result<HostKeyConfirmation>> { return unavailableApiClient.confirmHostKey(nodeId, input); }
+  getCoreVersions(): Promise<Result<CoreVersions>> { return unavailableApiClient.getCoreVersions(); }
+  getOfficialCoreVersions(): Promise<Result<OfficialCoreVersions>> { return unavailableApiClient.getOfficialCoreVersions(); }
+  installCore(nodeId: string, version: string): Promise<Result<TaskRecord>> { return unavailableApiClient.installCore(nodeId, version); }
   bootstrapNode(nodeId: string, input: BootstrapInput): Promise<Result<TaskRecord>> { return unavailableApiClient.bootstrapNode(nodeId, input); }
 
   async getNodeQuota(_id: string): Promise<Result<NodeQuotaPolicy>> { return err('network', 'unreachable', 'Traffic policy provider unavailable'); }

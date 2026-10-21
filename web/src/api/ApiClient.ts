@@ -1,3 +1,4 @@
+import type { CoreVersions, OfficialCoreVersions } from './types';
 import type { WARPImportInput, WARPParameters } from './types';
 import type { RelayView, RelayCreate, RelayConnection, RelayMutation } from './types';
 import type { CloudflareProvider, CreateCloudflareProvider, CertificateHostname, CreateCertificateHostname, CertificateProfile, CreateCertificateProfile, CertificateStatus } from './types';
@@ -68,6 +69,9 @@ export interface TaskRecordObserver {
 }
 
 export interface ApiClient {
+  getCoreVersions(): Promise<Result<CoreVersions>>;
+  getOfficialCoreVersions(): Promise<Result<OfficialCoreVersions>>;
+  installCore(nodeId: string, version: string): Promise<Result<TaskRecord>>;
   listRelays(): Promise<Result<RelayView[]>>;
   createRelay(input: RelayCreate): Promise<Result<RelayMutation>>;
   updateRelay(id: string, patch: Partial<RelayConnection>): Promise<Result<RelayMutation>>;

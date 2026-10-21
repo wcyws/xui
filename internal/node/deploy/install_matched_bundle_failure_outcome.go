@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"time"
 
 	"github.com/wcyws/xui/internal/contracts/bundle"
 	"github.com/wcyws/xui/internal/node/quota"
@@ -12,6 +13,8 @@ import (
 )
 
 type MatchedBundleFailureOutcomeInput struct {
+	RecoveryCore  *xray.ConfiguredCore
+	RecoveryNow   func() time.Time
 	RunningRecord MatchedBundleRunningRecordInput
 	CurrentPolicy quota.FullTrafficPolicyReader
 	// Previous is the original successful running-record result, held in the
@@ -105,14 +108,21 @@ func InstallMatchedBundleWithFailureOutcome(ctx context.Context, input MatchedBu
 	policy := source.PolicyCommit
 	enforcement := policy.Enforcement
 	install := enforcement.Install
+	recoveryCore, recoveryNow := install.Core, install.Now
+	if input.RecoveryCore != nil {
+		recoveryCore = *input.RecoveryCore
+	}
+	if input.RecoveryNow != nil {
+		recoveryNow = input.RecoveryNow()
+	}
 	recovery, recoveryErr := RestoreConfirmedConfig(ctx, ConfirmedConfigRecoveryInput{
 		StateDBPath:        source.StateDBPath,
 		Running:            input.RunningRecord.Running,
-		Core:               install.Core,
+		Core:               recoveryCore,
 		NodeID:             matched.Manifest.NodeID,
 		PolicyReader:       input.CurrentPolicy,
 		Counter:            install.Counter,
-		Now:                install.Now,
+		Now:                recoveryNow,
 		Runtime:            install.Runtime,
 		EnforcementRuntime: enforcement.EnforcementRuntime,
 		Reports:            enforcement.Reports,

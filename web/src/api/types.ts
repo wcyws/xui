@@ -1222,3 +1222,7 @@ export interface RelayMutation {
  link: RelayView;
  saved: { node_id: string; draft_version: number; last_applied_revision: string; requires_push: boolean }[];
 }
+
+export interface CoreVersion { version: string; tag: string; source_commit: string; prerelease: boolean; release_id: number }
+export interface CoreVersions { versions: CoreVersion[]; read_at: string }
+export interface OfficialCoreVersions { repository: 'XTLS/Xray-core'; versions: { tag: string; prerelease: boolean; published_at: string; supported: boolean }[]; read_at: string }

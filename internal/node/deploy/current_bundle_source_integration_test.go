@@ -22,7 +22,6 @@ import (
 
 	"github.com/wcyws/xui/internal/contracts/bundle"
 	"github.com/wcyws/xui/internal/contracts/trafficpolicy"
-	"github.com/wcyws/xui/internal/controller/app"
 	controllerdeployment "github.com/wcyws/xui/internal/controller/deployment"
 	controllerdrafts "github.com/wcyws/xui/internal/controller/drafts"
 	storecore "github.com/wcyws/xui/internal/controller/store/core"
@@ -81,12 +80,12 @@ func TestCurrentBundleSourceThroughMatchedBundleAndHysteriaReplacement(t *testin
 	if err != nil {
 		t.Fatal(err)
 	}
-	controllerDB, err := app.OpenControllerDB(ctx, app.ControllerConfig{DatabasePath: filepath.Join(root, "controller.db"), DatabaseBusyTimeout: time.Second})
+	controllerDB, err := matchedTestControllerDB(ctx, filepath.Join(root, "controller.db"))
 	if err != nil {
 		t.Fatal(err)
 	}
 	defer controllerDB.Close()
-	if _, err := app.RunControllerMigrations(ctx, controllerDB); err != nil {
+	if _, err := matchedTestMigrate(ctx, controllerDB); err != nil {
 		t.Fatal(err)
 	}
 	compiled := compiler.CompiledNode{

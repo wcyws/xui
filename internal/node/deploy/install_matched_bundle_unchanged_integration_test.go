@@ -20,7 +20,6 @@ import (
 	"github.com/wcyws/xui/internal/contracts/bundle"
 	derrors "github.com/wcyws/xui/internal/contracts/errors"
 	contractpolicy "github.com/wcyws/xui/internal/contracts/trafficpolicy"
-	"github.com/wcyws/xui/internal/controller/app"
 	controllerdeployment "github.com/wcyws/xui/internal/controller/deployment"
 	controllerdrafts "github.com/wcyws/xui/internal/controller/drafts"
 	storecore "github.com/wcyws/xui/internal/controller/store/core"
@@ -65,12 +64,12 @@ func TestInstallMatchedBundleWithFailureOutcomeProductionUnchanged(t *testing.T)
 		t.Fatal("new revision Core JSON must differ")
 	}
 
-	controllerDB, err := app.OpenControllerDB(ctx, app.ControllerConfig{DatabasePath: filepath.Join(root, "controller.db"), DatabaseBusyTimeout: time.Second})
+	controllerDB, err := matchedTestControllerDB(ctx, filepath.Join(root, "controller.db"))
 	if err != nil {
 		t.Fatal(err)
 	}
 	defer controllerDB.Close()
-	if _, err := app.RunControllerMigrations(ctx, controllerDB); err != nil {
+	if _, err := matchedTestMigrate(ctx, controllerDB); err != nil {
 		t.Fatal(err)
 	}
 	revisions := storedrafts.NewRepository(controllerDB, storecore.NewTransactor(controllerDB))

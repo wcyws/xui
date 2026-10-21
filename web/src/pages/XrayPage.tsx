@@ -12,6 +12,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { parse, stringify } from 'lossless-json';
 import { useApiClient, type ApiError, type DraftView, type NodeDraft, type DraftPatch, type DraftValidation, type DraftCompilation, type DraftDiff } from '../api';
 import { RelayPanel } from '../features/relay/RelayPanel';
+import { CoreVersionPanel } from '../features/xray/CoreVersionPanel';
 import { DraftRevisionsPanel } from '../features/xray/DraftRevisionsPanel';
 import { InboundRawEditor } from '../features/xray/InboundRawEditor';
 import { OutboundVLESSRawEditor } from '../features/xray/OutboundVLESSRawEditor';
@@ -93,13 +94,14 @@ function DraftWorkspace({ nodeId }: { nodeId: string | undefined }) {
 
 function ApiDraftEditor({ client, nodeId, onBusy }: { client: ReturnType<typeof useApiClient>; nodeId: string; onBusy: (busy: boolean) => void }) {
   const target = useRef({ client, nodeId, key: 0 });
+  const [coreBusy, setCoreBusy] = useState(false);
   if (target.current.client !== client || target.current.nodeId !== nodeId) {
     target.current = { client, nodeId, key: target.current.key + 1 };
   }
-  return <DraftEditor key={target.current.key} nodeId={nodeId} onBusy={onBusy} />;
+  return <DraftEditor key={target.current.key} nodeId={nodeId} onBusy={onBusy} coreBusy={coreBusy} onCorePending={setCoreBusy} />;
 }
 
-function DraftEditor({ nodeId, onBusy }: { nodeId: string; onBusy: (busy: boolean) => void }) {
+function DraftEditor({ nodeId, onBusy, coreBusy, onCorePending }: { nodeId: string; onBusy: (busy: boolean) => void; coreBusy: boolean; onCorePending: (busy: boolean) => void }) {
   const client = useApiClient();
   const [view, setView] = useState<DraftView | null>(null);
   const [texts, setTexts] = useState<DraftTexts | null>(null);
@@ -115,7 +117,7 @@ function DraftEditor({ nodeId, onBusy }: { nodeId: string; onBusy: (busy: boolea
   const relayPending = useCallback((busy: boolean) => { setRelayBusy(busy); onBusy(busy); }, [onBusy]);
   const [warpBusy, setWarpBusy] = useState(false);
   const warpPending = useCallback((busy: boolean) => setWarpBusy(busy), []);
-  const editorDisabled = !!pending || relayBusy || warpBusy;
+  const editorDisabled = !!pending || relayBusy || warpBusy || coreBusy;
   useEffect(() => { onBusy(editorDisabled); }, [editorDisabled, onBusy]);
 
   function acceptView(next: DraftView) {
@@ -245,7 +247,8 @@ function DraftEditor({ nodeId, onBusy }: { nodeId: string; onBusy: (busy: boolea
         <pre className="draft-json">{jsonText({ code: error.code, request_id: error.requestId, details: error.details })}</pre>
       </> : null}
       {view && texts ? <>
-        <p role="status">{changed.length ? 'Local changes are not saved.' : saved ? 'Central Draft saved; explicit Push is still required.' : 'Central Draft loaded; node application is not confirmed by this workspace.'}</p>
+        <CoreVersionPanel client={client} nodeId={nodeId} coreText={texts.core} savedTarget={view.draft.document.core.target_version} disabled={!!pending || relayBusy || warpBusy || coreBusy} onPending={onCorePending} onSubmit={(text) => editGroup('core', text)} />
+ <p role="status">{changed.length ? 'Local changes are not saved.' : saved ? 'Central Draft saved; explicit Push is still required.' : 'Central Draft loaded; node application is not confirmed by this workspace.'}</p>
         <p className="muted">Reload replaces local edits. Save replaces only changed groups. Validate and Compile each read the backend saved Draft; they do not save local edits.</p>
         <dl className="kv">
           <dt>node_id</dt><dd className="mono">{view.draft.node_id}</dd>

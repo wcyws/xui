@@ -134,6 +134,9 @@ func RunAgent(ctx context.Context, cfg AgentConfig) error {
 		return fmt.Errorf("register deploy.apply command: %w", err)
 	}
 
+	if err := registry.RegisterCommand(deployment.CommandCoreInstall, deployment.NewCoreInstallHandler(nodeID)); err != nil {
+		return fmt.Errorf("register core.install: %w", err)
+	}
 	listener, err := common.ListenUnixSocket(cfg.IPCSocketPath)
 	if err != nil {
 		return fmt.Errorf("listen on Agent IPC socket: %w", err)

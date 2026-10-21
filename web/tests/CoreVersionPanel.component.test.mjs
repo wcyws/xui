@@ -1,0 +1,42 @@
+import assert from 'node:assert/strict';
+import {fileURLToPath} from 'node:url';
+import React from 'react';
+import {MemoryRouter} from 'react-router-dom';
+import {act,create} from 'react-test-renderer';
+import {createServer} from 'vite';
+const vite=await createServer({root:fileURLToPath(new URL('..',import.meta.url)),server:{middlewareMode:true},optimizeDeps:{noDiscovery:true,include:[]},appType:'custom'});
+let renderer;
+try {
+ globalThis.IS_REACT_ACT_ENVIRONMENT=true;
+ const {CoreVersionPanel}=await vite.ssrLoadModule('/src/features/xray/CoreVersionPanel.tsx');
+ const {submitCoreVersion}=await vite.ssrLoadModule('/src/features/xray/coreVersionFields.ts');
+ const core='{"core_type":"xray","target_version":"26.7.28","api_address":"127.0.0.1:32511","extra":900719925474099312345,"decimal":2.370}';
+ const changed=submitCoreVersion(core,'v26.9.9');
+ assert.match(changed,/900719925474099312345/);assert.match(changed,/2\.370/);assert.match(changed,/127.0.0.1:32511/);assert.match(changed,/26.9.9/);
+ const requests=[],busy=[],submits=[];let resolveVersions,resolvePost,resolveOfficial;
+ const client={getCoreVersions:()=>new Promise(r=>resolveVersions=r),getOfficialCoreVersions:()=>new Promise(r=>resolveOfficial=r),installCore:(node,version)=>{requests.push({node,version});return new Promise(r=>resolvePost=r)}};
+ const versions={ok:true,value:{versions:[{version:'26.7.28',tag:'v26.7.28',prerelease:true},{version:'26.9.9',tag:'v26.9.9',prerelease:true}],read_at:'fixed-read'}};
+ let props={client,nodeId:'worker-fir-node',coreText:core,savedTarget:'26.7.28',disabled:false,onSubmit:s=>submits.push(s),onPending:b=>busy.push(b)};
+ const tree=()=>React.createElement(MemoryRouter,null,React.createElement(CoreVersionPanel,props));
+ await act(async()=>{renderer=create(tree())});
+ const button=label=>renderer.root.findAllByType('button').find(n=>n.children.includes(label));
+ const click=async label=>{assert.equal(button(label).props.disabled??false,false,label);await act(async()=>{button(label).props.onClick()})};
+ const select=async value=>{await act(async()=>renderer.root.findByProps({'aria-label':'Target version'}).props.onChange({target:{value}}))};
+ const markup=()=>JSON.stringify(renderer.toJSON());
+ await select('26.9.9');await act(async()=>resolveVersions(versions));
+ await click('Review Core installation');await click('Cancel installation');assert.equal(requests.length,0);
+ await click('Submit target to local Draft');assert.equal(submits.length,1);assert.equal(submits[0],changed);assert.equal(requests.length,0);
+ await click('Review Core installation');await select('26.7.28');await select('26.9.9');assert.equal(button('Confirm installation'),undefined);
+ await click('Review Core installation');await click('Confirm installation');assert.deepEqual(requests,[{node:'worker-fir-node',version:'26.9.9'}]);assert.deepEqual(busy,[true]);assert.equal(button('Review Core installation').props.disabled,true);
+ await select('26.7.28');await select('26.9.9');assert.deepEqual(busy,[true]);
+ await act(async()=>resolvePost({ok:true,value:{id:'late-old-task',status:'queued',phase:'probe',payload:{}}}));assert.deepEqual(busy,[true,false]);assert.doesNotMatch(markup(),/late-old-task/);
+ await click('Review Core installation');await click('Refresh official releases');await select('26.7.28');await select('26.9.9');await act(async()=>resolveOfficial({ok:true,value:{repository:'late-page',versions:[],read_at:'old'}}));assert.doesNotMatch(markup(),/late-page/);assert.equal(button('Confirm installation'),undefined);
+ await click('Review Core installation');await click('Confirm installation');const post=resolvePost;
+ await act(async()=>{props={...props,nodeId:'worker-fir-other',client:{...client}};renderer.update(tree())});
+ await act(async()=>{props={...props,nodeId:'worker-fir-node',client};renderer.update(tree());resolveVersions(versions)});
+ await act(async()=>post({ok:true,value:{id:'ABA-task',status:'queued',phase:'probe',payload:{}}}));assert.doesNotMatch(markup(),/ABA-task/);
+ // Pending ends only at the original POST settle, even after unmount.
+ await act(async()=>resolveVersions(versions));await select('26.9.9');await click('Review Core installation');await click('Confirm installation');const finalPost=resolvePost;assert.equal(busy.at(-1),true);
+ await act(async()=>renderer.unmount());renderer=null;assert.equal(busy.at(-1),true);await act(async()=>finalPost({ok:true,value:{id:'closed-task'}}));assert.equal(busy.at(-1),false);
+ console.log('CoreVersionPanel cancellation, lossless local Submit, selection/API/Node ABA and settled POST: PASS');
+}finally{if(renderer)await act(async()=>renderer.unmount());delete globalThis.IS_REACT_ACT_ENVIRONMENT;await vite.close()}

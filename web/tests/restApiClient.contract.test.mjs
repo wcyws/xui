@@ -34,7 +34,21 @@ try {
       assert.equal((await client.importWARPParameters(input)).ok, false);
     }
   }
-  if (process.env.XUI_WARP_ONLY === '1') {
+  {
+    const calls = [], versions = { versions: [{ version: '26.7.28', tag: 'v26.7.28', source_commit: 'old', prerelease: true, release_id: 360920780 }, { version: '26.9.9', tag: 'v26.9.9', source_commit: 'new', prerelease: true, release_id: 385102732 }], read_at: '2026-10-21T00:00:00Z' };
+    globalThis.fetch = async (...args) => { calls.push(args); return new Response(JSON.stringify({ ok: true, request_id: 'core-list', data: versions })); };
+    assert.deepEqual(await restApiClient.getCoreVersions(), { ok: true, value: versions });
+    assert.equal(calls[0][0], '/api/v1/core/versions');
+    const task = { id: 'core-task', kind: 'node.core.install', node_id: 'worker/fir', payload: { version: '26.9.9' }, status: 'queued', phase: '', progress: 0, created_at: '2026-10-21T00:00:00Z', updated_at: '2026-10-21T00:00:00Z' };
+    globalThis.fetch = async (...args) => { calls.push(args); return new Response(JSON.stringify({ ok: true, request_id: 'core-install', data: task }), { status: 202 }); };
+    assert.deepEqual(await restApiClient.installCore(task.node_id, '26.9.9'), { ok: true, value: task });
+    assert.equal(calls.at(-1)[0], '/api/v1/nodes/worker%2Ffir/core/install');assert.deepEqual(JSON.parse(calls.at(-1)[1].body), { version: '26.9.9' });
+    globalThis.fetch = async () => new Response(JSON.stringify({ ok: true, request_id: 'bad-core', data: { ...task, node_id: 'other' } }), { status: 202 });
+    assert.equal((await restApiClient.installCore(task.node_id, '26.9.9')).ok, false);
+  }
+  if (process.env.XUI_CORE_UPDATE_ONLY === '1') {
+    console.log('Core update REST contract: PASS (exact paths/body/202/identity validation)');
+  } else if (process.env.XUI_WARP_ONLY === '1') {
     console.log('WARP REST contract: PASS (two exact POSTs, same-response typed values, safe error/request_id, abort and honest unavailable)');
   } else if (process.env.XUI_VLESS_TEMPLATES_ONLY === '1') {
     const { testTemplatesREST } = await vite.ssrLoadModule('/src/api/templates.test.ts');

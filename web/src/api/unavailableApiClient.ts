@@ -1,3 +1,4 @@
+import type { CoreVersions, OfficialCoreVersions } from './types';
 import type { WARPImportInput, WARPParameters } from './types';
 import type { RelayView, RelayCreate, RelayConnection, RelayMutation } from './types';
 import type { CloudflareProvider, CreateCloudflareProvider, CertificateHostname, CreateCertificateHostname, CertificateProfile, CreateCertificateProfile, CertificateStatus } from './types';
@@ -94,6 +95,9 @@ class UnavailableApiClient implements ApiClient {
   cloneNode(_sourceId: string, _input: CloneNodeInput): Promise<Result<CloneNodeResult>> { return unavailable(); }
   testNodeSSH(_nodeId: string): Promise<Result<SSHTestResult>> { return unavailable(); }
   confirmHostKey(_nodeId: string, _input: ConfirmHostKeyInput): Promise<Result<HostKeyConfirmation>> { return unavailable(); }
+  getCoreVersions(): Promise<Result<CoreVersions>> { return unavailable(); }
+  getOfficialCoreVersions(): Promise<Result<OfficialCoreVersions>> { return unavailable(); }
+  installCore(_nodeId: string, _version: string): Promise<Result<TaskRecord>> { return unavailable(); }
   bootstrapNode(_nodeId: string, _input: BootstrapInput): Promise<Result<TaskRecord>> { return unavailable(); }
 
   async getNodeQuota(_id: string): Promise<Result<NodeQuotaPolicy>> { return unavailable(); }

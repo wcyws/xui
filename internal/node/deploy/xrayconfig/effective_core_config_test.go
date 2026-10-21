@@ -1,6 +1,23 @@
 package xrayconfig
 
 import (
+	"database/sql"
+	"errors"
+	storecore "github.com/wcyws/xui/internal/controller/store/core"
+	certificatemigrations "github.com/wcyws/xui/migrations/controller/certificates"
+	clientmigrations "github.com/wcyws/xui/migrations/controller/clients"
+	credentialmigrations "github.com/wcyws/xui/migrations/controller/credentials"
+	draftmigrations "github.com/wcyws/xui/migrations/controller/drafts"
+	nodemigrations "github.com/wcyws/xui/migrations/controller/nodes"
+	relaymigrations "github.com/wcyws/xui/migrations/controller/relay"
+	snapshotmigrations "github.com/wcyws/xui/migrations/controller/snapshots"
+	taskmigrations "github.com/wcyws/xui/migrations/controller/tasks"
+	templatemigrations "github.com/wcyws/xui/migrations/controller/templates"
+	trafficmigrations "github.com/wcyws/xui/migrations/controller/traffic"
+	_ "modernc.org/sqlite"
+	"os/exec"
+	"strings"
+
 	"bytes"
 	"context"
 	"crypto/ecdsa"
@@ -19,7 +36,6 @@ import (
 	"time"
 
 	"github.com/wcyws/xui/internal/contracts/trafficpolicy"
-	"github.com/wcyws/xui/internal/controller/app"
 	storetraffic "github.com/wcyws/xui/internal/controller/store/traffic"
 	controllertraffic "github.com/wcyws/xui/internal/controller/traffic"
 	"github.com/wcyws/xui/internal/node/quota"
@@ -29,7 +45,15 @@ import (
 	"github.com/wcyws/xui/internal/xraymodel/compiler"
 )
 
-const officialXray = "/work/xui/.local/pm08-n04-f07-1524/xray"
+var officialXray = os.Getenv("XRAY_BINARY")
+
+func TestMain(m *testing.M) {
+	out, err := exec.Command(officialXray, "version").Output()
+	if err != nil || !strings.Contains(string(out), "Xray 26.7.28") || !strings.Contains(string(out), "5ca6f4b") {
+		panic("XRAY_BINARY must name the verified official 26.7.28@5ca6f4b Core")
+	}
+	os.Exit(m.Run())
+}
 
 type samePolicyValue struct {
 	value trafficpolicy.TrafficPolicyDocument
@@ -84,12 +108,12 @@ func TestPrepareEffectiveConfigFromBuiltPolicyAndPersistedNodeCycle(t *testing.T
 		},
 		OutboundIdentities: []compiler.OutboundIdentity{{OutboundID: "out-direct", Tag: "direct", Protocol: "freedom"}},
 	}
-	controllerDB, err := app.OpenControllerDB(ctx, app.ControllerConfig{DatabasePath: filepath.Join(root, "controller.db"), DatabaseBusyTimeout: time.Second})
+	controllerDB, err := matchedTestControllerDB(ctx, filepath.Join(root, "controller.db"))
 	if err != nil {
 		t.Fatal(err)
 	}
 	t.Cleanup(func() { _ = controllerDB.Close() })
-	if _, err := app.RunControllerMigrations(ctx, controllerDB); err != nil {
+	if _, err := matchedTestMigrate(ctx, controllerDB); err != nil {
 		t.Fatal(err)
 	}
 	policies := storetraffic.NewRepository(controllerDB)
@@ -222,4 +246,35 @@ func testCertificate(t *testing.T, root string) (string, string) {
 		t.Fatal(err)
 	}
 	return cert, key
+}
+
+// The original fixture connection policy and migration groups, without the
+// app composition root's dependency back into this same deploy package.
+func matchedTestControllerDB(ctx context.Context, path string) (*sql.DB, error) {
+	db, err := sql.Open("sqlite", path+"?_pragma=busy_timeout%3D1000&_pragma=foreign_keys%3DON")
+	if err != nil {
+		return nil, err
+	}
+	closeFailure := func(err error) (*sql.DB, error) { return nil, errors.Join(err, db.Close()) }
+	if _, err := db.ExecContext(ctx, "PRAGMA journal_mode=WAL"); err != nil {
+		return closeFailure(err)
+	}
+	if _, err := storecore.NewHealthChecker(db).Health(ctx); err != nil {
+		return closeFailure(err)
+	}
+	return db, nil
+}
+func matchedTestMigrate(ctx context.Context, db *sql.DB) (storecore.MigrationReport, error) {
+	definitions := make([]storecore.Migration, 0)
+	definitions = append(definitions, credentialmigrations.Definitions()...)
+	definitions = append(definitions, nodemigrations.Definitions()...)
+	definitions = append(definitions, clientmigrations.Definitions()...)
+	definitions = append(definitions, taskmigrations.Definitions()...)
+	definitions = append(definitions, snapshotmigrations.Definitions()...)
+	definitions = append(definitions, draftmigrations.Definitions()...)
+	definitions = append(definitions, trafficmigrations.Definitions()...)
+	definitions = append(definitions, templatemigrations.Definitions()...)
+	definitions = append(definitions, certificatemigrations.Definitions()...)
+	definitions = append(definitions, relaymigrations.Definitions()...)
+	return storecore.NewMigrator(db, definitions).Migrate(ctx)
 }

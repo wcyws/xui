@@ -11,6 +11,7 @@ import (
 	bootstraphttp "github.com/wcyws/xui/internal/controller/httpapi/bootstrap"
 	certificatehttp "github.com/wcyws/xui/internal/controller/httpapi/certificates"
 	clienthttp "github.com/wcyws/xui/internal/controller/httpapi/clients"
+	coreversionshttp "github.com/wcyws/xui/internal/controller/httpapi/coreversions"
 	credentialhttp "github.com/wcyws/xui/internal/controller/httpapi/credentials"
 	dashboardhttp "github.com/wcyws/xui/internal/controller/httpapi/dashboard"
 	deploymenthttp "github.com/wcyws/xui/internal/controller/httpapi/deployment"
@@ -33,7 +34,7 @@ const (
 	// EventRouterBuilt identifies the single construction-time router log.
 	EventRouterBuilt = "HTTP_ROUTER_BUILT"
 
-	routerRouteCount = 88
+	routerRouteCount = 91
 )
 
 // Services is the caller-owned dependency bundle for BuildRouter. It contains
@@ -41,6 +42,7 @@ const (
 // create/list/update/SSH test, Task read/list, and system operation service
 // seams, the optional dashboard summary reader, and the injected SPA handler.
 type Services struct {
+	CoreVersions               coreversionshttp.Provider
 	WARP                       *domainwarp.Service
 	Relays                     *domainrelay.Service
 	RelayDeployer              *domainrelay.Deployer
@@ -169,6 +171,9 @@ func BuildRouter(services Services) http.Handler {
 	api.Handle("GET /api/v1/nodes/{id}", nodehttp.NewGetHandler(services.NodeDetailReader))
 	api.Handle("GET /api/v1/nodes/{id}/traffic", traffichttp.NewNodeTrafficHandler(services.NodeTrafficReader))
 	api.Handle("POST /api/v1/nodes/{id}/traffic/reset", traffichttp.NewNodeResetHandler(services.NodeTrafficResetter))
+	api.Handle("GET /api/v1/core/versions", coreversionshttp.NewHandler(services.CoreVersions, "versions"))
+	api.Handle("GET /api/v1/core/versions/official", coreversionshttp.NewHandler(services.CoreVersions, "official"))
+	api.Handle("POST /api/v1/nodes/{id}/core/install", coreversionshttp.NewHandler(services.CoreVersions, "install"))
 	api.Handle("POST /api/v1/nodes/{id}/bootstrap", bootstraphttp.NewHandler(services.NodeBootstrapper))
 	api.Handle("GET /api/v1/nodes/{id}/traffic-policy", traffichttp.NewPolicyHandler(services.TrafficPolicy, true))
 	api.Handle("PATCH /api/v1/nodes/{id}/traffic-policy", traffichttp.NewPolicyHandler(services.TrafficPolicy, true))

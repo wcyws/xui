@@ -20,6 +20,8 @@ type EligibilityResolver interface {
 }
 
 type MatchedBundleInstallInput struct {
+	Received     *bundle.Bundle
+	CoreSHA256   string
 	Eligibility  EligibilityResolver
 	ReceivedPath string
 	Target       *BundleTargetValidator
@@ -30,6 +32,7 @@ type MatchedBundleInstallInput struct {
 }
 
 type MatchedBundleInstallResult struct {
+	CoreSHA256          string
 	ReceivedPath        string
 	Manifest            bundle.Manifest
 	CompleteConfig      json.RawMessage
@@ -52,18 +55,22 @@ func InstallMatchedBundleConfig(ctx context.Context, input MatchedBundleInstallI
 	if strings.TrimSpace(input.ReceivedPath) == "" {
 		return fail("read", errors.New("received Bundle path is required"))
 	}
-	wire, err := os.ReadFile(input.ReceivedPath)
-	if err != nil {
-		return fail("read", err)
-	}
 	var received bundle.Bundle
-	if err := json.Unmarshal(wire, &received); err != nil {
-		return fail("read", err)
+	if input.Received != nil {
+		received = *input.Received
+	} else {
+		wire, err := os.ReadFile(input.ReceivedPath)
+		if err != nil {
+			return fail("read", err)
+		}
+		if err := json.Unmarshal(wire, &received); err != nil {
+			return fail("read", err)
+		}
+		if err := input.Target.ValidateBundleTarget(received.Manifest()); err != nil {
+			return fail("target", err)
+		}
 	}
 	manifest := received.Manifest()
-	if err := input.Target.ValidateBundleTarget(manifest); err != nil {
-		return fail("target", err)
-	}
 	if manifest.CoreType != "xray" {
 		return fail("input", ErrBundleCoreUnsupported)
 	}
@@ -105,7 +112,7 @@ func InstallMatchedBundleConfig(ctx context.Context, input MatchedBundleInstallI
 		return fail("evaluate", err)
 	}
 	result := MatchedBundleInstallResult{
-		ReceivedPath: input.ReceivedPath, Manifest: manifest, CompleteConfig: complete,
+		CoreSHA256: input.CoreSHA256, ReceivedPath: input.ReceivedPath, Manifest: manifest, CompleteConfig: complete,
 		TrafficPolicyJSON: policyJSON, TrafficPolicy: policy, EffectivePolicyJSON: effectiveJSON, EffectivePolicy: effectivePolicy, Plan: plan,
 	}
 	result.Install, err = InstallEffectiveConfig(ctx, input.Runtime, EffectiveInstallInput{

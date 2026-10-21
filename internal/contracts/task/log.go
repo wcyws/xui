@@ -14,6 +14,7 @@ const (
 
 	SourceRunner          = "task.runner"
 	SourceNodePush        = "node.push"
+	SourceCoreInstall     = "node.core.install"
 	SourceAptUpdate       = "node.apt.update"
 	SourceKernelInstall   = "node.kernel.install"
 	SourceKernelDefault   = "node.kernel.default"
@@ -43,6 +44,6 @@ type TaskLog struct {
 func (l TaskLog) ValidInput(messageLimit int) bool {
 	return l.TaskID != "" && utf8.ValidString(l.TaskID) &&
 		(l.Stream == StreamStdout || l.Stream == StreamStderr || l.Stream == StreamSystem) &&
-		(l.Source == SourceRunner || l.Source == SourceNodePush || l.Source == SourceAptUpdate || l.Source == SourceKernelInstall || l.Source == SourceKernelDefault || l.Source == SourceNodeReboot || l.Source == SourceSystemUpgrade || l.Source == SourceCustomCommand || l.Source == SourceNetworkTuning || l.Source == SourceProviderCleanup) &&
+		(l.Source == SourceRunner || l.Source == SourceNodePush || l.Source == SourceCoreInstall || l.Source == SourceAptUpdate || l.Source == SourceKernelInstall || l.Source == SourceKernelDefault || l.Source == SourceNodeReboot || l.Source == SourceSystemUpgrade || l.Source == SourceCustomCommand || l.Source == SourceNetworkTuning || l.Source == SourceProviderCleanup) &&
 		utf8.ValidString(l.Message) && len(l.Message) <= messageLimit
 }

@@ -100,6 +100,7 @@ try {
       if(deferPair)return new Promise(resolve=>pairRequests.push({signal:options.signal,resolve:()=>resolve(response(envelope({private_key:'late-private',public_key:'late-public'})))}));
       return response(envelope({private_key:'api-private',public_key:'api-public'}));
     }
+    if (url === '/api/v1/core/versions') return response(envelope({ versions: [{ version: '26.7.28', tag: 'v26.7.28', source_commit: 'old', prerelease: true, release_id: 360920780 }, { version: '26.9.9', tag: 'v26.9.9', source_commit: 'new', prerelease: true, release_id: 385102732 }], read_at: timestamp }));
     if (url === '/api/v1/nodes') return response(envelope(nodes));
     if (url === path && options.method === 'GET') {
       return failRead ? response(backendError, 500) : response(envelope({ draft: stored, node_clients: nodeClients }));
@@ -2212,7 +2213,7 @@ try {
   assert.equal(xhttpDialog().length, 0);
   assert.equal(pendingPair.signal.aborted,true);await act(async()=>pendingPair.resolve());deferPair=false;
   let finishNewRead;
-  const newClient = { ...restApiClient, generateRealityKeyPair:signal=>restApiClient.generateRealityKeyPair(signal), getDraft: () => new Promise((resolve) => { finishNewRead = () => resolve({ ok: true, value: { draft: stored, node_clients: nodeClients } }); }) };
+  const newClient = Object.assign(Object.create(restApiClient), { generateRealityKeyPair:signal=>restApiClient.generateRealityKeyPair(signal), getDraft: () => new Promise((resolve) => { finishNewRead = () => resolve({ ok: true, value: { draft: stored, node_clients: nodeClients } }); }) });
   await act(async () => { swapClient(newClient); });
   assert.match(markup(), /Loading saved Draft/);
   await act(async () => { finishSave(); await oldSave; });
