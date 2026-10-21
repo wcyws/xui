@@ -1041,7 +1041,7 @@ def full_service_adapter():
     source = (Path(__file__).resolve().parents[1]/'client-observation-proof/node_runtime.go').read_text()
     unit = source.split('func pushServiceTools(', 1)[1].split('\n}\n', 1)[0]
     script = unit.split('const script = `', 1)[1].split('`', 1)[0]
-    script = script.replace("r=Path(os.environ['XUI_PUSH_SERVICE_ROOT']);a=sys.argv[1:]", "r=Path(os.environ['XUI_PUSH_SERVICE_ROOT']);a=sys.argv[1:]\nimport runpy\ng=runpy.run_path(str(r.parent/'service-guard.py'));g['service_guard']()")
+    script = script.replace("r=Path(os.environ['XUI_PUSH_SERVICE_ROOT']);a=sys.argv[1:]", "r=Path(os.environ['XUI_PUSH_SERVICE_ROOT']);a=sys.argv[1:]\nguard_path=r.parent/'service-guard.py'\ng={'__name__':'<run_path>','__file__':str(guard_path)}\nexec(compile(guard_path.read_bytes(),str(guard_path),'exec'),g)\ng['service_guard']()")
     script = script.replace(" (r/'loaded.json').write_text(json.dumps(argv))", " g['guard_argv'](argv)\n (r/'loaded.json').write_text(json.dumps(argv))")
     script = script.replace('  os.kill(old,signal.SIGTERM)', "  g['terminate_core'](old)")
     script = script.replace(' process=subprocess.Popen(argv,stdout=log,stderr=log,start_new_session=True)', " process=subprocess.Popen(argv,stdout=log,stderr=log,start_new_session=True)\n g['capture_core'](process)")
