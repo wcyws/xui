@@ -1,0 +1,99 @@
+# A/B 显式 UTC 日历自动周期 #2160
+
+合同 v1，2026-10-21。唯一能力 [Issue #2160](https://github.com/wcyws/xui/issues/2160)，tracking [#1403](https://github.com/wcyws/xui/issues/1403) / [#715](https://github.com/wcyws/xui/issues/715)。Integrating `PM10-2160` 直属稳定 `SUPERVISOR`，完整承担本题集成、独立终验、返修、合并及唯一正式 `WORKER-PM10-2160` 生命周期。PM assigned `/work/xui/.worktrees/pm10-calendar-cycle-2160`，唯一分支 `codex/pm10-calendar-cycle-2160`，产品基线 `170af633865f39c516d1ad19f2f4c90bcd75cbab`。Worker 由 PM 分配 detached 工作树，返回提交，沿本 Issue/唯一 PR，不另开任务、分支或 PR。
+
+## 用户要求与已决来源
+
+用户要求新的正式 capi PM 完整读取并执行 `/work/xui/.local/supervisor-calendar-20261021/pm-task.md`、`pm-allowlist.json` v1，先真实 ready/status，再自动冻结、派唯一正式 Worker、独立完整交付，不等待上级或用户再批准。PM 初始 `gpt-6.1-sol/max`；Worker 初始 `gpt-6.1-sol/high`：共享合同、两原 owner 和最小证明已核清，属于有界实现。两者 `never` / full，自有 capi 配置；不复制 root 配置、不借旧模型或已消耗额度。模型、升档与生命周期只取现行 [DELIVERY](../../../core/DELIVERY.md)。
+
+Supervisor 已接受的判断为同目录 `reviewer-result.md` 全文、`reviewer-result.json` 的 sources/integration/actual_chains、`reviewer-acceptance.md` 及原 [#2159](https://github.com/wcyws/xui/issues/2159)。接受的是判断，不是产品 PASS；其中最小证明与资源精化优先于候选建议。原 Reviewer/PM/Worker accepted 角色不重启。本题目标已选，不再扩全局选题、恢复或 WARP 全矩阵。
+
+Worker 的唯一启动链是 assigned `docs/README.md` → `docs/user/USER_REQUIREMENTS.md` → `docs/core/DELIVERY.md` 全部本次必读 → 本文件作为 Worker route；动作需要时读 GITHUB/CODEX_ROLE_WORKFLOW 对应单元。完整读适用 PRODUCT/ARCHITECTURE、下述 current catalog 合同、直接 provider/consumer 与固定 Reference；不递归历史任务权限。首次真实核自有用户、非空 thread/turn、实际模型权限、assigned HEAD/clean、cwd 持久列表及原任务，再 `report --kind status`，自动继续。
+
+## 完整行为合同
+
+共享计划是有限 kind 分支，不引入 scheduler engine、接口、额外配置、第二真相或新的 A+B 事务。优先保留原 Go carrier 和调用签名，在原验证/严格编解码/ID/Next/LatestDue 增加 kind 分派；实际必需的安全 DTO/网页 union 同交。不要为类型名字重命名全链。
+
+| kind | 精确启用 JSON | 边界 |
+|---|---|---|
+| fixed | `kind/first_reset_at/interval_seconds` 三键 | 原正整数秒算法、规范 wire 与内容 ID 原样保持 |
+| daily | `kind/first_reset_at` 两键 | 以明确首 UTC 的时分秒/纳秒逐 UTC 日延续 |
+| weekly | 同上两键 | 保首 UTC 的星期和完整时刻，每七天 |
+| monthly | 同上两键 | 每月保原首时刻的日与完整时刻；短月夹末，长月恢复原日 |
+
+管理员明确首 UTC RFC3339Nano；首时刻自身就是首边界。日历不写 `interval_seconds:0`，不接受 interval、day、time、weekday、timezone、默认时刻或 expiry/套餐推导。月例：2027-01-31 → 2027-02-28 → 2027-03-31；闰年 → 02-29 → 03-31。严格拒绝缺/null 子字段、重复/未知字段、非法 kind、非 UTC；保现 canonical UTC 纳秒与无损整数。
+
+新增或不同计划只在原 PolicyService 的实际合并点要求未来首边界；同当前或唯一最近内容可在首时刻过去后重复保存、关闭后恢复，保原 anchor/进度。PATCH absent 保、null 关；quota/mode/enabled/expiry 非计划编辑不改 plan ID。保存、关闭不清 cycle，manual 不移动 automatic 进度/epoch。只保原当前/最近一个计划，不新增历史列表。Clone 保原只复制 quota/mode 且无计划的规则。
+
+A/B 两 owner 独立。A 只执行已真实收到计划；同 RunAgent 连续 owner 首个及普通 tick 在 blocked/source/collect 前经原 scheduled provider 处理。B 沿正常 Controller Start 已有立即及内部一秒 cadence，当前真实 Client 候选；无 Binding/Node/Usage、enabled/expiry 不挡中央周期，orphan policy/history 不当现身份。两者从 shared LatestDue 得到不晚于 now 的最新边界，仅严格晚于原 last 时处理一次，多遗漏只补最新，不补多份额度。
+
+准确 cycle、边界/实际 commit/next/pending 在各自原短事务一起提交；后段真实 SQL 失败全部回滚。A counter 缺行保原错误，不 upsert 零；B Usage 缺行保 null，同时可提交进度。history/lifetime/raw/source/原时间/方向水位/身份/Binding/其他 scope 都保持。未采集 A 增量与 B 迟报按原收到/提交顺序进入当前周期，不称墙钟分桶。重复 tick/同步、重启、时钟回拨不重清已提交边界后的新量。
+
+cycle 提交与该次实际执行/收据分列。A 提交后沿当前 A/最近 B/本地到期及原 source/blocked 规则实际 F01/F05；B 整轮中央短事务之后调用原 F12/SSH/CLI/UDS/同 Node owner，再保存 exact Client/plan/boundary 的安全有限结果。清零不能无条件解禁 disabled/expired/B0/A0 或解除未知窗口。失败、partial/unavailable/unknown 按原真实事实；已 commit 无收据不回滚、不重清、不 replay。普通后续 F11/setter/manual 同步不补写旧 automatic receipt。
+
+正常 Nodes/Clients 均能显式选择三个日历 kind、保存并回读首 UTC；原 fixed 与全部身份/Binding/manual 入口保持。GET 策略、Node A 最近独立安全观察、B current/recent/last/failure 经原纯读链支持全部 kinds；日历值只两键，A fixed 的安全 interval 仍精确十进制 string，B 原 lossless int64 保持。未发生为 null；旧 complete 只说明历史那次，不能确认当前在线、同步或执行。读取/刷新零业务写、零 SSH、零 due；前端独立请求、失败保编辑、目标/API ABA/卸载迟到隔离按原合同，不新增 timer/retry/cache。
+
+旧严格 Node 拒绝新 kind 时，中心 Saved 仍是真实保存，received/sync 保真实失败；不降级 fixed 或重发旧 wire 冒成功。新版本原 fixed 三键、legacy A 四字段请求/三字段 received、原内容 ID 与 absent 保计划语义保持。备份恢复仅证明新 JSON 通过原持久与状态载体：Node `events.PreserveCurrentFacts` 原 `traffic.%` 元数据与全部 counters，Controller 原数据库载体/当前周期只读及 `ReconcileControllerRecovery` 整轮纯 F11 → 原 cycle → F12 顺序。复用未改 PM14 权威/原验证，不新增恢复字段/schema/ledger/流程，不宣称新完整灾难恢复或任意混版本可恢复。
+
+## 实际接点与适用合同
+
+按 [catalog 唯一链](../../../catalog/README.md)完整读 18 行：`N06-F11 C23-F01 C23-F03 C23-F05 C23-F08 N03-F23 N08-F04 N01-F01 N01-F03 N02-F08 N10-F06 N10-F07 C22-F03 C03-F04 C02-F10 C02-F40 C29-F02 C29-F08`。catalog CSV 的 current 字段与 MD 镜像为同一合同；无需重复读取相同长文，但不能把任务摘要替代原合同。
+
+直接 provider 只读核 `C00-F04/F05 C02-F01 C01-F02/F07/F12 C05-F04 C23-F11/F12 N03-F03/F14 C27-F04 N02-F21` 的适用完整单元及真实实现。关键接点已由 PM 核：
+
+- `internal/contracts/trafficpolicy/node_cycle.go`：严格 plan codec/内容 ID/Next/LatestDue；`node_quota.go`：legacy/current wire 与 quota ID。
+- `traffic/policy_service.go`：A 原 saved/sync；B 原 WithTx 写权/GetTx/当时计划合并及未来校验。两 policy repository 原 JSON 保存/读回。
+- Node `quota/scheduled_resets.go`、`state/trafficpolicy/node_quota.go` / `node_cycle.go`：原准确 counter + 原 meta 事务、current/recent、结果持久与读观察；不改 scheduled 生产算法或新增 owner。
+- Controller `traffic/schedule_client_cycles.go`、`store/traffic/client_cycle.go`：原 due 事务、事务外 F12/exact receipt；后者读取会用 LatestDue 检查 next/last 边界，必须同步新 kind。
+- `controller/telemetry/observation_view.go` → `nodes/get.go`：A plan 二次安全投影；Web 两个 REST plan guard、B panel 和 NodeDetails 不能硬编码 fixed。
+- `node/events/runtime_restore.go:PreserveCurrentFacts` 原选择 `traffic.%` 和 counters；`controller/app/production_polling.go:ReconcileControllerRecovery` 原整轮顺序与同库 cycle carrier。只读这些原业务，不重做恢复。
+
+PM 已先运行原 `TestFixedPlanAndLegacyWire`、`TestScheduledOwnerBlockedAndOutcomeFailure`、`TestClientCycleReadStoredFactsAndParseCause`、`TestClientCyclesRealTransactionAndPolicyMerge`，全部真实 Go/SQLite PASS。它们是未改基线事实，不代替本题新日历验证。Worker 第一个实现检查点应先完成共享 codec 与 A/B 两个真实持久消费者 smoke，再继续网页/运行材料。
+
+## 固定 Reference 与直接移植
+
+PM live HEAD 及适用源码 scoped diff 均核净：
+
+- 3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e`，`reference_projects/MHSanaei__3x-ui/internal/web/service/calendar_renew.go` 全文，真实 periodic job、serialized writer、client validation/query/reset、inbound autoRenew/reset 调用、模型 day/reset 持久字段与 setting/cron 时区单元。直接移植 `calendarDay`、`daysInMonth` 和 `nextCalendarRenewal` 的月候选选择；只适配明确 UTC anchor 时分秒/纳秒、原日保留及 XUI 所需有界逆向 LatestDue。源 GPLv3，保来源/固定 commit、修改日期 2026-10-21、必要差异说明与原完整 `LICENSE.3x-ui`。不复制 GORM/全局 writer/cron/联清/自动 reenable/续期/重放。
+- Xboard `4f48e61a2cbc6db5338872b6bdb45ef954ec1256`，`TrafficResetService.php` 全文、真实 User/Plan/PlanSave/PlanController/Kernel/ResetTraffic/UserService 调用及 `config/app.php`，MIT。只比较，不移植 expiry/系统默认/Asia-Shanghai、读 GET reset/cache/hooks/Carbon 先规范 31 日的问题。
+- Remnawave backend `b22970cc88481a7e278b5767721672a18f8b2ada`，64 行 reset util、day/week/month cron task、interval/enqueue、144 行 processor，package 的 AGPL-3.0-only 声明。只比较，不复制进程时区、Monday/5-15-20 分钟默认、createdAt 相位/BullMQ/Redis/自动 reenable。backend SHA 不得填入 panel manifest。
+
+## 允许路径与单写者
+
+完整上限是 PM 原 allowlist v1 的 21 code + 17 verification；Worker 可在这 38 个候选内自主取最小实际文件，不要求建满。本文件仅末尾“Worker 实现与证据”段由 Worker 写；创建冻结提交后至 Worker 交回，PM 不并发改这个文件。其余 12 文档路径由 PM 在集成阶段独占。额外必要路径先报 PM 实际调用依赖和精确文件，再由 PM 沿原上级取授权，禁止先写后报。
+
+禁止改 migrations/go.mod/package manifests/router/Build/Start/scheduler/manual/F11/F12/Core/restore 生产业务及原 proof helpers，不删除已有业务/fallback。必要 tests 可以消费原 seam，不因许可候选不存在就扩建生产验证框架。catalog 仅原 18 行 8 指定字段；C29-F08 name 可同步，debug_event 仅实际诊断变化。永久 owner/ID/points/calls/called_by/edges 原样保持。四个 unrelated MD mapping 漏项由 Supervisor 持有，不作本题 gate。
+
+## 最小运行资源与保护
+
+PM 唯一协调资源。现场源机 `10.1.2.22` `/`、`/tmp`、`/var/lib/xui` Available 0，正常 Core PID 810606/Agent PID 810558 正在运行，正常 `/etc/xui`、wrapper/unit/inbox 均已被占用。最新两机正常服务、443/DNS、私钥 ACME/counter-source、指定旧树/refs/原件保护优先；不得继承旧 WARP 两次/恢复删除或运行额度。无 `10.1.2.3` 新写权或默认 Docker cache 权限。
+
+PM 已以独占 `/run/pm10-calendar-2160-feasibility-*` 内新 16MiB tmpfs、private mount namespace/chroot、只读 `/usr /lib /lib64`、私有 `/usr/local/bin /etc /run /tmp /var` 和独立 SSH 32660 验证：真实 SSH/SFTP/SQLite 写成功，正常两进程/启动时间不变，探针 namespace/进程/路径已释放。早先 `/dev/shm` 祖目录不满足 OpenSSH 的失败原件保在 PM `.local/runtime-feasibility-failed-shm-chroot.json`；成功原件 `.local/runtime-feasibility-run.json`，启动脚本 `.local/runtime-feasibility.sh`。不改正常祖目录权限。
+
+Worker 新运行以同一已验私有根，精确新 `/run/pm10-calendar-2160-worker-<run>` anchor/boot/log，一场串行；独立 SSH 32660、VLESS 32761、API 127.0.0.1:32762。PM 新 run 用 `pm10-calendar-2160-pm-<run>`、32861/32862，待 Worker 真实释放后运行。tmpfs 先按实际文件库存量和进程容量计最小足够上限，不超过 256MiB；当前 MemAvailable 约 605MB、/run Available 42.9MB，tmpfs 不写源盘。复用原公开 preparation/InitNode/Draft seed/真正 Coreprobe；服务管理 adapter 从原 `tools/client-observation-proof/node_runtime.go` 原字符串取，私有 PATH 驱动真实 Core/PID/loaded file，不改宿主 systemctl、不另写管理框架。正常 unit/wrapper/config/inbox/二进制绝不覆盖，既有服务不停止。
+
+本地一次 build，复用现 Go、`/work/xui/web/node_modules`、Playwright、官方 pinned Xray 和 Paramiko 依赖；仅建立 own symlink/cache/materials。原 profile `/work/xui/.local/user-resources/node-test-vm-20261012.json` 只临时内存读秘密，不复制 Git/GitHub/log。全部新原件在 assigned `.local/` 或 `/work/xui/.local/pm10-calendar-cycle-2160/`。原件保全只引用 `/work/xui/.local/supervisor-warp-20261021/capi-pm-acceptance-2201.md` 末节原 ledger，不打开/重 hash 旧 bundle。
+
+资源真实不足时仅停依赖 runtime，报具体 bytes/path/写范围与最小选项，本地实现/静态检查继续，不无限容量轮询。释放只清本人这次新建 exact 路径/进程；先本地保成功失败输入、DB/key、命令/raw/HTTP/DOM/SQL/Core 输出和日志，再 stop 自有并证明正常服务/新端口/namespace/anchor 归位。失败 run 不改原 input/oracle；新 run 必须新 input/output。
+
+## 完成材料与 PM 派工前独立 oracle
+
+必需 shared 真实 provider：三个新 kind、31→28/29→31、跨周/年、多遗漏 latest/时钟回退，原 fixed 已知 bytes/ID。原 SQLite A/B consumer：准确 cycle+progress/pending、先有真实 write 后后段 SQL 失败 rollback，同边界新量保留，mixed fixed/calendar 关闭/同 recent 恢复及重开。HTTP strict/save/sync-failure/read 与 A safe DTO、B finite 读侧关联完整；不拿 fake counter 或全量 coverage 替代。
+
+薄运行入口在允许的新四文件 `tools/calendar-cycle-proof/{run.py,browser.mjs,input.example.json,README.md}` 内，可更薄：接受替换输入、正常两页实际控件、原 InitNode/Push/SSH/Agent/官方 Core、新独立 root/output、正常 Controller/SPA 和释放。A 一次近期首 UTC 在 Controller 真实退出后沿原 owner 跨界；真实耗尽拒绝→周期后新连接恢复，仍有效 B/expiry/disabled 拒绝。B 另一次近期首 UTC 由正常 Start cadence/F12，真实 B 耗尽拒绝→reset 新连接恢复，A/disabled/expiry 等保限制。三种 kind 都在两页显式保存回读，同 DB/key 新 PID/新 browser 实际控件回读。日/月后继用确定 provider/原 SQLite，不改宿主时钟/生产 clock 配置，不真等日/月。
+
+PM 在派工前选择如下不同输入，并保受限 literal 模板 `.local/pm-independent-input.template.json`。Worker 自选不同非这些值：Worker 推荐 Plover/327xx、A524288/B393216、65536 受控下载；PM 使用 Ibis/328xx、A720896/B458752、98304 受控下载，三个实际身份含明确 enabled/disabled/expiry 控制。PM NodeID `calendar-pm-ibis-2160`，ClientID 前缀 `calendar-pm-ibis-`，inbound `calendar-pm-ibis-in`；配额耗尽以真实 Core/Stats/SQLite 已收 positive 字节为准，重复新连接到超过明确额度，不通过直接写 cycle 冒耗尽。
+
+PM 确定边界 oracle 在编程前冻结：monthly `2027-01-31T19:23:41.123456789Z`→`2027-02-28T19:23:41.123456789Z`→`2027-03-31T19:23:41.123456789Z`；leap `2028-01-31T04:17:29.987654321Z`→`2028-02-29T04:17:29.987654321Z`→`2028-03-31T04:17:29.987654321Z`；weekly `2026-12-30T05:11:37.222333444Z`→`2027-01-06T05:11:37.222333444Z`；daily `2026-12-31T07:13:43.444333222Z`→`2027-01-01T07:13:43.444333222Z`。漏多月 now `2027-06-15T00:00:00Z` 的 latest=`2027-05-31T19:23:41.123456789Z`、next=`2027-06-30T19:23:41.123456789Z`；回拨至 prior last 之前不再清，新增精确 directional/cycle 量保留。
+
+真实近期输入仅在 build/私有资源 ready 后、该 run 业务动作之前物化：A 首边界至少 now+120 秒，B 在其实际阶段开始前另物化至少 now+120 秒；管理员输入值/物化UTC/原期望保原文件。若已过期按真实失败保存，新 run 新文件，不回改 failed oracle。PM 在 Worker 释放后本人新 DB/key/output 用上述不同 inputs 亲跑，独立审 fixed diff/spec/providers、脚本/源输入/原 SQL、HTTP/DOM/Core 与当次 commit/receipt。PM 不仅检查 PASS/result JSON；所有未核缺项留原未 accepted Worker 补，完整目标达成才 delivered。
+
+## Worker 实现与证据
+
+本段由唯一正式 Worker 在自己的 detached tree 单写，记录真实启动/取得冻结版本、最终修改链、实际 commands/results/原 input-output、失败与修复边界、资源释放及准确提交。PM 集成后在下段独立核验，不以本段代替 PM 判断。
+
+尚未创建 Worker；创建结果和原生回执落 PM `.local/worker-request.json` / `.local/worker-created.json`，首次真实 status 后再记录实际对象，不预写 Active 或完成。
+
+## PM 独立验收与产品收口
+
+当前为已冻结合同和真实最小资源前提；新日历产品尚待 Worker 实现、PM 独立亲验与唯一 PR 集成。最终本段将按实际固定 head、不同 inputs、新 DB/key、正常入口/原 SQL-HTTP-DOM-Core、恢复载体证明边界及剩余项更新。精确 merge、Worker 自然终态/accept/archive、远端分支和 own 资源回收只记原 Issue/消息箱，不预写未来收口。

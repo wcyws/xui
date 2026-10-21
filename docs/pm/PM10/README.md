@@ -1,5 +1,13 @@
 # PM10 — Traffic, Quota & Node Autonomy
 
+## 当前 A/B 显式 UTC 日历周期 #2160
+
+新的正式 integrating `PM10-2160` 直属稳定 `SUPERVISOR`，在原 [#2160](https://github.com/wcyws/xui/issues/2160)、唯一分支承接正常 Nodes/Clients 的 daily/weekly/monthly 完整结果。用户要求真实 ready 后自动冻结、创建管理唯一正式 Worker、独立亲验、同 PR 集成 current/catalog、合并与收口，不等待新批准；原 accepted 角色与旧 WARP/恢复额度保持结束。完整行为、18 行合同及直接 providers、固定 Reference、允许路径、最小证明和 PM 派工前不同 oracle 在 [唯一合同 v1](workers/calendar-auto-cycle.md)。
+
+新计划仅明确 kind/首 UTC 两键，日/周保完整首时刻、月保原日并短月夹末后恢复；原 fixed wire/ID/秒算法、current/recent/absent/null、两原 owner/短事务、ledger/manual/迟报与提交/当次收据语义保持。PM 已核 shared codec → 原 A/B 消费与 B 读侧边界校验、A 安全二次投影；现场源盘 Available0，独占 tmpfs/private root/SSH/SFTP/SQLite 探针已成功、正常 Agent/Core 未变且探针已释放。新产品仍需 Worker 实现和 PM 新 DB/key/输入的正常亲验；最小材料不扩恢复/WARP 全矩阵。
+
+PM Sol/max，Worker 按已核有界接点选择 Sol/high，capi 自有配置 never/full。唯一 Worker 创建/非空 turn/实际配置及取得冻结提交回执保在本题本地启动结果和原 Issue/消息箱；PM 对集成/验收/返修/合并和子链单写者负责，整个目标完成才 delivered。
+
 ## Controller 恢复的首次补账与策略权威 #2133
 
 [PM14完整Controller恢复](../PM14/workers/controller-recovery.md)在新DB全依赖重建后，`Controller.ReconcileControllerRecovery`对全部真实Node纯读取并直接调用原ContributionRepository；所有Node尝试结束才调用原CheckClientCycles，再对恢复中心真实Client执行原F12，随后才正常B/polling/准入。普通coordinator逐Node提交后F12不作为该首轮纯补账入口；原方向max水位/正delta、usage/watermark/history同tx及duplicate0、周期算法不改。
@@ -16,7 +24,7 @@ R1-A已决：备份中心身份/Binding/enabled/额度/周期成为新权威，�
 
 Integrating `PM10-2050` 已实现并由 PM 独立亲验正常 Clients 的显式 B fixed：用户明确首 UTC 时刻和正整数秒间隔，计划存同 DB；正常 Controller 独立检查当前真实 Client，最新到期边界只处理一次，两 cycle 列、进度与本次未确认结果同短事务。事务结束后复用原 F12/认证 SSH/CLI/UDS/Agent/官方 Core，再保存 exact Client/plan/boundary 的安全结果。正常页面和同 DB/key 新进程/browser 读回当前/最近计划、逻辑边界、实际提交、那次 F12 与未知收据，历史结果不冒充当前执行。完整行为与亲验见 [Client B fixed #2050](workers/client-b-auto-cycle.md#pm独立验收与产品收口)。
 
-计划 absent 保留、null 关闭；相同当前或最近内容恢复保进度，不同内容须未来首边界。F03 在原 caller WithTx 取得写权后 GetTx 核身份并合并当时 policy/进度；保存与 manual 不清或移动自动周期。中央候选不依赖 Binding/Node/SSH、B 启用或到期，缺 Usage 保 null，保留的孤立 policy/history 不再处理。F11/manual/due 沿成功写提交顺序，迟报增量入当前 cycle；原 A、history/lifetime/raw/水位/source 与完整 manual Task/admission 保持。自动不建 Task/重放/重试/同步历史；完整日历及当前全局执行保证仍后继。
+计划 absent 保留、null 关闭；相同当前或最近内容恢复保进度，不同内容须未来首边界。F03 在原 caller WithTx 取得写权后 GetTx 核身份并合并当时 policy/进度；保存与 manual 不清或移动自动周期。中央候选不依赖 Binding/Node/SSH、B 启用或到期，缺 Usage 保 null，保留的孤立 policy/history 不再处理。F11/manual/due 沿成功写提交顺序，迟报增量入当前 cycle；原 A、history/lifetime/raw/水位/source 与完整 manual Task/admission 保持。自动不建 Task/重放/重试/同步历史；日历扩展由本题 [#2160](workers/calendar-auto-cycle.md) 承接，当前全局执行保证仍后继。
 
 唯一产品 [#2050](https://github.com/wcyws/xui/issues/2050) / [PR #2051](https://github.com/wcyws/xui/pull/2051)，tracking [#715](https://github.com/wcyws/xui/issues/715)。派工前预选 Heron/173 秒/B786432 与新 DB/key 的 PM 独立输入、成功失败原件、固定版本和限制见唯一合同；完整 current/catalog 与产品同 PR。唯一正式 Worker 的自然终态、验收/归档及本题资源回收取原 Issue/消息箱，旧 accepted Role 保持结束。
 
@@ -26,7 +34,7 @@ Integrating `PM10-2048` 已实现并独立亲验正常 Nodes 显式首 UTC 时�
 
 PM 用派工前预选的新 Node/身份/A/149秒输入和全新 DB/key，亲跑正常 UI、原 SSH/CLI/IPC、用户 VM 与官方 Core：耗尽后离线跨界的允许/拒绝控、同边界新量、关闭恢复/重启/manual、真实 counter 先写后的进度失败回滚、遗漏边界与已提交 unavailable 均有原件。原 default raw、GET 零写零 SSH、同库新进程/browser通过；另用正常无观察 overlay binary 重读，全部表/schema/raw保持。行为、入口及必要失败/环境限制见 [唯一任务与 PM 验收](workers/node-a-auto-cycle.md#pm-独立验收与产品收口)。
 
-唯一 [#2048](https://github.com/wcyws/xui/issues/2048) / [PR #2049](https://github.com/wcyws/xui/pull/2049)，tracking [#715](https://github.com/wcyws/xui/issues/715)；产品、授权 current/catalog 同 PR，Client B fixed 已由 [Client B fixed #2050](workers/client-b-auto-cycle.md#pm独立验收与产品收口) 接通，完整日历周期仍后继。精确 Git/Worker 自然终态及收口取原 Issue/消息箱。
+唯一 [#2048](https://github.com/wcyws/xui/issues/2048) / [PR #2049](https://github.com/wcyws/xui/pull/2049)，tracking [#715](https://github.com/wcyws/xui/issues/715)；产品、授权 current/catalog 同 PR，Client B fixed 已由 [Client B fixed #2050](workers/client-b-auto-cycle.md#pm独立验收与产品收口) 接通，日历扩展取本题 [#2160](workers/calendar-auto-cycle.md)。精确 Git/Worker 自然终态及收口取原 Issue/消息箱。
 
 ## 当前 Client B 持久观察视图 #2016
 
