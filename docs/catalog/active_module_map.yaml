@@ -626,7 +626,7 @@
   - N10-F01
 - pm: PM10
   title: Traffic, Quota & Node Autonomy
-  outcome: "节点A本地计量/执行，中心用户B跨节点账本/资格同步、离线继续限制并恢复补账。#2016当前B/Binding最近持久观察保原边界；#2071沿原F11同tx保存正新增来源历史，供C28-F03/正常Statistics独立单Client跨Node范围/精确B/真实续页；manual/due保历史，不从raw回填或冒当前执行。#2073复用相同已加载事件做全体/Client/来源Node精确总览，非Node A或发生期；reset轨迹/calendar、人数与当前全局执行仍后继。"
+  outcome: "节点A本地计量/执行，中心用户B跨节点账本/资格同步、离线继续限制并恢复补账。#2016当前B/Binding最近持久观察保原边界；#2071沿原F11同tx保存正新增来源历史，供C28-F03/正常Statistics独立单Client跨Node范围/精确B/真实续页；manual/due保历史，不从raw回填或冒当前执行。#2073复用相同已加载事件做全体/Client/来源Node精确总览，非Node A或发生期。#2160冻结显式UTC日周月沿原shared plan、A离线owner/B正常cadence、准确cycle/progress事务及safe readback；实现与PM终验取calendar-auto-cycle任务当前结果。完整reset轨迹、人数与当前全局执行仍后继。"
   wave: Wave 3
   function_count: 45
   function_points: 131
@@ -700,6 +700,7 @@
   - internal/contracts/traffic
   - internal/contracts/trafficpolicy
   - internal/node/state/trafficpolicy
+  - tools/calendar-cycle-proof
   implementation_dependencies:
   - PM01 node state core
   - PM04 client contract
