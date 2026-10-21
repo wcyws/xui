@@ -22,7 +22,7 @@ PM-local `worker-pine-compact-full-caller-01` 与 `pm-maple-compact-full-caller-
 
 工具PR2152 def882d05/main501f9393已整链正常fetch/read/integrate，PM实际merge `8f0a345fa6dc7e8613b48702c4a00d62156358cc`，Worker实际merge `d920442d9ad6342bd97c8fea894211ddb38a43fc`，两assigned实际request-handoff help均exit0；九路径hash/ancestry和PM05 29/74保持。原Worker回执2186、PM decision2187及PM `.local/capi-framework-tool-receipt.json` 为原入口，Supervisor已更新原sync-receipt/#2149，无剩余工具owner或旧Role唤醒。
 
-PM独占原产品分支/current/catalog/GitHub集成、独立终审、唯一PR2148合并、Worker业务验收/自然终态/归档及资源收口；Worker独占原detached实现树、已交实现和完整材料，无SSH/VM/Push、新Controller/browser/账户或PM私有原件访问权。唯一Role/Issue2147/PR2148、原分支与精确allowlist保持，共享根不作产品写。精确当前turn/cwd、完整交付、merge/accept/archive及本地原件保全owner/解除条件取原Issue/消息箱与各自启动回执；当前能力证明不预写这些生命周期终态。PM产品工具始终在assigned，桌面恢复后native cwd `/work/xui` 与登记assigned不符，官方resume未改变该元数据；原消息由PM直接attention消费，绑定和权限未扩大，该定位异常保留在PM安全终包交直属处理。
+PM独占原产品分支/current/catalog/GitHub集成、独立终审、唯一PR2148合并、Worker业务验收/自然终态/归档及资源收口；Worker独占原detached实现树、已交实现和完整材料，无SSH/VM/Push、新Controller/browser/账户或PM私有原件访问权。唯一Role/Issue2147/PR2148、原分支与精确allowlist保持，共享根不作产品写。精确当前turn/cwd、完整交付、merge/accept/archive及本地原件保全owner/解除条件取原Issue/消息箱与各自启动回执；当前能力证明不预写这些生命周期终态。PM产品工具始终在assigned；桌面恢复后的原生cwd定位已通过 `thread/settings/update` 核正并读回与assigned一致，原消息已直接attention收妥，绑定和权限保持。定位历史与实际修正证据只取PM启动回执和原安全终包。
 
 ## 适用读取、用户提醒与真实调用链
 
