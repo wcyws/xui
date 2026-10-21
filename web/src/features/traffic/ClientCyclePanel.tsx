@@ -23,7 +23,7 @@ export function ClientCyclePanel({clientId}: {clientId: string}) {
   {pending ? <Spinner label="读取 B 自动周期"/> : null}
   {error ? <ErrorBlock error={error} title="自动周期读取失败"/> : null}
   {value ? <>
-   <p>当前计划：{value.reset_policy ? `fixed · 首 UTC ${value.reset_policy.first_reset_at} · 间隔 ${value.reset_policy.interval_seconds} 秒` : '关闭或未配置'}</p>
+   <p>当前计划：{value.reset_policy ? `${value.reset_policy.kind} · 首 UTC ${value.reset_policy.first_reset_at}${value.reset_policy.kind === 'fixed' ? ' · 间隔 ' + value.reset_policy.interval_seconds + ' 秒' : ''}` : '关闭或未配置'}</p>
    <p>当前计划 ID：{value.plan_id ?? '无'} · 最近可复用计划：{value.recent_plan_id ?? '无'}</p>
    <p>下一边界：{value.next_reset_at ?? '无'} · 最近计划成功边界：{value.last_reset_at ?? '尚未发生'} · 提交记录时间：{value.last_committed_at ?? '尚未发生'}</p>
    {cycle ? <section aria-label="最近自动周期结果">

@@ -1,0 +1,61 @@
+{
+  "node_id": "calendar-worker-plover-2160",
+  "alias": "Calendar Worker Plover",
+  "inbound_id": "calendar-worker-plover-in",
+  "clients": [
+    {
+      "id": "calendar-worker-plover-open",
+      "uuid": "cbe31dc7-d179-4ae7-b85d-f377b82b4160",
+      "enabled": true,
+      "expires_at": null
+    },
+    {
+      "id": "calendar-worker-plover-disabled",
+      "uuid": "cbe31dc7-d179-4ae7-b85d-f377b82b4161",
+      "enabled": false,
+      "expires_at": null
+    },
+    {
+      "id": "calendar-worker-plover-expired",
+      "uuid": "cbe31dc7-d179-4ae7-b85d-f377b82b4162",
+      "enabled": true,
+      "expires_at": "2020-01-02T03:04:05.123456789Z"
+    }
+  ],
+  "quota_bytes": 524288,
+  "b_quota_bytes": 393216,
+  "probe_bytes": 65536,
+  "inbound_port": 32761,
+  "api_address": "127.0.0.1:32762",
+  "ssh_port": 32660,
+  "first_reset_offset_seconds": 150,
+  "a_kind": "daily",
+  "b_kind": "monthly",
+  "calendar_oracles": [
+    {
+      "kind": "monthly",
+      "first": "2027-01-31T04:05:06.123456789Z",
+      "next": "2027-02-28T04:05:06.123456789Z",
+      "after_next": "2027-03-31T04:05:06.123456789Z",
+      "now": "2027-06-15T00:00:00Z",
+      "latest": "2027-05-31T04:05:06.123456789Z",
+      "latest_next": "2027-06-30T04:05:06.123456789Z"
+    },
+    {
+      "kind": "monthly",
+      "first": "2028-01-31T14:15:16.987654321Z",
+      "next": "2028-02-29T14:15:16.987654321Z",
+      "after_next": "2028-03-31T14:15:16.987654321Z"
+    },
+    {
+      "kind": "weekly",
+      "first": "2026-12-29T08:09:10.222333444Z",
+      "next": "2027-01-05T08:09:10.222333444Z"
+    },
+    {
+      "kind": "daily",
+      "first": "2026-12-31T09:10:11.444333222Z",
+      "next": "2027-01-01T09:10:11.444333222Z"
+    }
+  ]
+}

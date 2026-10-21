@@ -10,10 +10,11 @@ export function ClientPolicyEditor({ clientId }: { clientId: string }) {
   const [enabled, setEnabled] = useState('');
   const [expiry, setExpiry] = useState('');
   const [resetEnabled, setResetEnabled] = useState(false);
+  const [resetKind, setResetKind] = useState<'fixed' | 'daily' | 'weekly' | 'monthly'>('fixed');
   const [firstReset, setFirstReset] = useState('');
   const [interval, setInterval] = useState('');
   const [resetDirty, setResetDirty] = useState(false);
-  function loadReset(p: ClientTrafficSave['policy']) { const r=p.reset_policy; setResetEnabled(!!r); setFirstReset(r?.first_reset_at ?? ''); setInterval(r ? String(r.interval_seconds) : ''); setResetDirty(false); }
+  function loadReset(p: ClientTrafficSave['policy']) { const r=p.reset_policy; setResetEnabled(!!r); setFirstReset(r?.first_reset_at ?? ''); setResetKind(r?.kind ?? 'fixed'); setInterval(r?.kind === 'fixed' ? String(r.interval_seconds) : ''); setResetDirty(false); }
   const [ready, setReady] = useState(false);
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<ApiError | null>(null);
@@ -26,18 +27,18 @@ export function ClientPolicyEditor({ clientId }: { clientId: string }) {
     const result = await api.getClientTrafficPolicy(clientId);
     if (token !== request.current) return;
     if (result.ok) { setQuota(String(result.value.quota_bytes)); setEnabled(String(result.value.enabled)); setExpiry(result.value.expires_at ?? ''); loadReset(result.value); setReady(true); setMessage('中心策略已读取；远端执行状态未查询。'); }
-    else if (result.error.code === 'NOT_FOUND') { setQuota(''); setEnabled(''); setExpiry(''); setResetEnabled(false); setFirstReset(''); setInterval(''); setResetDirty(false); setReady(true); setMessage('此已有 Client 尚未配置策略，请显式初建。'); }
+    else if (result.error.code === 'NOT_FOUND') { setQuota(''); setEnabled(''); setExpiry(''); setResetEnabled(false); setResetKind('fixed'); setFirstReset(''); setInterval(''); setResetDirty(false); setReady(true); setMessage('此已有 Client 尚未配置策略，请显式初建。'); }
     else setError(result.error);
     setPending(false);
   }
   useEffect(() => { void reload(); return () => { request.current++; }; }, [api, clientId]);
   function edit() { request.current++; setReceipt(null); setMessage(''); setError(null); setPending(false); }
   const valid = /^\d+$/.test(quota) && BigInt(quota) <= 9223372036854775807n;
-  const resetValid = !resetEnabled || (/^\d+$/.test(interval) && BigInt(interval) > 0n && BigInt(interval) <= 9223372036854775807n && /(?:Z|\+00:00)$/.test(firstReset) && Number.isFinite(Date.parse(firstReset)));
+  const resetValid = !resetEnabled || (/(?:Z|\+00:00)$/.test(firstReset) && Number.isFinite(Date.parse(firstReset)) && (resetKind !== 'fixed' || /^\d+$/.test(interval) && BigInt(interval) > 0n && BigInt(interval) <= 9223372036854775807n));
   async function save(event: FormEvent) {
     event.preventDefault(); if (!valid || !resetValid || enabled === '') return;
     const token = begin();
-    const result = await api.patchClientTrafficPolicy(clientId, { quota_bytes: new LosslessNumber(BigInt(quota).toString()), enabled: enabled === 'true', expires_at: expiry === '' ? null : expiry, ...(resetDirty ? {reset_policy: resetEnabled ? {kind: 'fixed' as const, first_reset_at: firstReset, interval_seconds: new LosslessNumber(BigInt(interval).toString())} : null} : {}) });
+    const result = await api.patchClientTrafficPolicy(clientId, { quota_bytes: new LosslessNumber(BigInt(quota).toString()), enabled: enabled === 'true', expires_at: expiry === '' ? null : expiry, ...(resetDirty ? {reset_policy: resetEnabled ? (resetKind === 'fixed' ? { kind: resetKind, first_reset_at: firstReset, interval_seconds: new LosslessNumber(BigInt(interval).toString()) } : { kind: resetKind, first_reset_at: firstReset }) : null} : {}) });
     if (token !== request.current) return;
     if (result.ok) { setReceipt(result.value); setQuota(String(result.value.policy.quota_bytes)); setEnabled(String(result.value.policy.enabled)); setExpiry(result.value.policy.expires_at ?? ''); loadReset(result.value.policy); }
     else { setError(result.error); setMessage('本次保存或执行未确认；重新读取仅核中心事实，不自动重发。'); }
@@ -54,12 +55,12 @@ export function ClientPolicyEditor({ clientId }: { clientId: string }) {
         <option value="">明确选择启用或停用</option><option value="true">启用</option><option value="false">停用</option>
       </select></label>
       <label>到期时间（RFC3339，留空无到期）<input aria-label="B expires at" value={expiry} disabled={pending} placeholder="2026-12-31T00:00:00.123456789Z" onChange={(e) => { edit(); setExpiry(e.target.value); }} /></label>
-      <label><input type="checkbox" aria-label="启用 B 固定自动周期" checked={resetEnabled} disabled={pending} onChange={e => {edit();setResetDirty(true);setResetEnabled(e.target.checked);}} />启用 B 固定自动周期</label>
-      {resetEnabled ? <><label>首次重置（UTC）<input aria-label="B 首次重置 UTC" value={firstReset} disabled={pending} placeholder="YYYY-MM-DDTHH:mm:ssZ" onChange={e => {edit();setResetDirty(true);setFirstReset(e.target.value);}} /></label><label>固定间隔（秒）<input aria-label="B 固定间隔秒" inputMode="numeric" value={interval} disabled={pending} onChange={e => {edit();setResetDirty(true);setInterval(e.target.value);}} /></label></> : <p>自动周期关闭；恢复相同最近计划保留已提交进度。</p>}
+      <label><input type="checkbox" aria-label="启用 B 自动周期" checked={resetEnabled} disabled={pending} onChange={e => {edit();setResetDirty(true);setResetEnabled(e.target.checked);}} />启用 B 自动周期</label>
+      {resetEnabled ? <><label>周期类型<select aria-label="B 自动周期类型" value={resetKind} disabled={pending} onChange={e => { edit(); setResetDirty(true); setResetKind(e.target.value as typeof resetKind); }}><option value="fixed">fixed · 固定秒数</option><option value="daily">daily · 每 UTC 日</option><option value="weekly">weekly · 每七日</option><option value="monthly">monthly · 每月</option></select></label><label>首次重置（UTC）<input aria-label="B 首次重置 UTC" value={firstReset} disabled={pending} placeholder="YYYY-MM-DDTHH:mm:ssZ" onChange={e => {edit();setResetDirty(true);setFirstReset(e.target.value);}} /></label>{resetKind === 'fixed' ? <label>固定间隔（秒）<input aria-label="B 固定间隔秒" inputMode="numeric" value={interval} disabled={pending} onChange={e => {edit();setResetDirty(true);setInterval(e.target.value);}} /></label> : <p>按首 UTC 的完整时刻延续；daily 每日，weekly 保首日星期，monthly 保首日月日，短月取月底、长月恢复原日。相位：{firstReset || '请明确输入首 UTC'}。</p>}</> : <p>自动周期关闭；恢复相同最近计划保留已提交进度。</p>}
       <p>保存不清零；新计划首次 UTC 必须在未来。中心运行时自动检查，清零后仍按其他有效限制判断。</p>
       <p>B enabled 与 Node Binding enabled 独立；额度 0 不可用。</p>
       <button type="submit" disabled={pending || !valid || !resetValid || enabled === ''}>保存并同步策略</button>
     </form> : null}
-    {receipt ? <><p>中心 B 自动周期：{receipt.policy.reset_policy ? `fixed · 首 UTC ${receipt.policy.reset_policy.first_reset_at} · 间隔 ${receipt.policy.reset_policy.interval_seconds} 秒` : '关闭'}</p><PolicyResults value={receipt} /></> : null}
+    {receipt ? <><p>中心 B 自动周期：{receipt.policy.reset_policy ? `${receipt.policy.reset_policy.kind} · 首 UTC ${receipt.policy.reset_policy.first_reset_at}${receipt.policy.reset_policy.kind === 'fixed' ? ' · 间隔 ' + receipt.policy.reset_policy.interval_seconds + ' 秒' : ''}` : '关闭'}</p><PolicyResults value={receipt} /></> : null}
   </section>;
 }

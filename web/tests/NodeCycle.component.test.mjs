@@ -17,5 +17,10 @@ try{
  await act(async()=>checkbox().props.onChange({target:{checked:true}}));assert.equal(first().props.value,'');assert.equal(interval().props.value,'');
  await act(async()=>{first().props.onChange({target:{value:'2026-12-01T00:00:00Z'}});interval().props.onChange({target:{value:'100'}});});
  await act(async()=>renderer.root.findByType('form').props.onSubmit({preventDefault(){}}));assert.equal(saved.length,1);assert.equal(saved[0].reset_policy.first_reset_at,'2026-12-01T00:00:00Z');assert.equal(first().props.value,'2026-12-01T00:00:00Z');assert.match(JSON.stringify(renderer.toJSON()),/策略操作失败/);
+ for(const kind of ['daily','weekly','monthly']) {
+  const select=renderer.root.findByProps({'aria-label':'自动周期类型'});
+  await act(async()=>select.props.onChange({target:{value:kind}}));assert.equal(inputs().some(x=>x.props['aria-label']==='固定间隔秒'),false);
+  await act(async()=>renderer.root.findByType('form').props.onSubmit({preventDefault(){}}));assert.deepEqual(saved.at(-1).reset_policy,{kind,first_reset_at:'2026-12-01T00:00:00Z'});
+ }
  console.log('NodeCycle explicit input, failed-save retention, exact saved interval and target PASS');
 }finally{if(renderer)renderer.unmount();await vite.close();}
