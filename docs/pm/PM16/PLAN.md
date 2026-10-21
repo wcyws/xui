@@ -8,7 +8,7 @@
 
 r5首场Worker输入和随后PM独立输入均已实证原WebPush同Task/applied/Core lifetime及阶段完整配置、WARP TCP/UDP、真实A/B/center增量和B禁用/A施限受限重建拒绝及政策恢复。首场错误peer ready RSS208359424>192MiB；本人场景已spawn curl，在wait RSS203640832>192MiB，均停止后续新步骤，无peer拒绝/纠正恢复证明。native命令接续材料已集成且本地6组和远端同PID/start/ns/原SSH-SFTP链已核，完整192MiB fit未证。两场84/85归档及各21RPC、全库原件已独立全读/hash、明确ACK后精确释放，normal全指纹和parent存在和值保持。r3/r4/r5全耗尽；r6未分配、remaining2/active0。
 
-原decision2136已由revision6/grant SHA1a3896dd精确授予提案SHA0667d41e：两个新-03 root/cgroup按Worker输入后PM独立输入各一次串行，RSS208MiB+tmpfs256MiB=child464MiB，再保128MiB正常余量=fresh592MiB；其它所有限额/账户/网络/依赖/业务/原件边界保持。历史post Mem623693824距门槛仅2936832bytes，每场仍须真实fresh，不循环等资源或改parent。原Worker本地仅补精确SHA/revision/tuple及208/464/592三值绑定；PM完整审实际源/正反例、新prepare实际aux/immutable manifest和fresh满足即自主执行，无第二技术审批，不预写fit或新运行成功。
+原decision2136已由revision6/grant SHA1a3896dd精确授予提案SHA0667d41e：两个新-03 root/cgroup按Worker输入后PM独立输入各一次串行，RSS208MiB+tmpfs256MiB=child464MiB，再保128MiB正常余量=fresh592MiB；其它所有限额/账户/网络/依赖/业务/原件边界保持。历史post Mem623693824距门槛仅2936832bytes，每场仍须真实fresh，不循环等资源或改parent。原Worker18精确SHA/revision/tuple及208/464/592绑定已c23e5660集成，PM独立33项与2实际draft检查通过；新prepare实际aux/immutable manifest和fresh满足即自主执行，无第二技术审批，不预写fit或新运行成功。
 
 完整peer失败纠正恢复、PM本人不同输入全链最终验收仍须实证，随后同一PR整理必要current/catalog、merge及原Worker业务验收/自然终态/归档请求和资源实交，完整目标才delivered。只停受影响runtime，独立源/材料审阅和原链状态工作继续；准备、applied、部分WARP成功或资源交回各自不冒完整交付。历次完整事实和准确原件只取唯一合同及本题`.local/normal-warp/`。
 

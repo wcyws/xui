@@ -10,7 +10,7 @@ r5两场都由PM执行并安全交回；Worker输入与PM独立输入均已亲�
 
 本人独立场景85原件80085017bytes/SHA548242d5、21RPC及两网络全库快照独立全读/hash，明确ACK后原release exit0；首场84原件/21RPC同样已核并交回。normal Agent/Core/443 PID-start-exe-config、DNS及parent存在和值保持，新root/cgroup/端口全清。**r3/r4/r5均耗尽；r6 consumed0/remaining2/active0**，旧授权/root/out不重用；准确原件及历次结果只取[合同v1.9/v1.10](workers/warp-wizard.md#r5本人独立结果原件交回与后续资源提案v110)和本题`.local/normal-warp/`。
 
-原decision2136已由原SUPERVISOR在revision6/grant SHA1a3896dd精确授权提案SHA0667d41e：仅Worker输入`worker-pine-full-2147-03`后PM独立输入`pm-maple-full-2147-03`，各一次串行、远端仍仅PM，RSS208MiB/child464MiB/fresh592MiB；原正常余量128MiB及其它范围和完整业务步骤保持。旧post Mem623693824仅比新门槛多2936832bytes，不冒未来容量或fit；原Worker只本地补已冻结的精确binding，PM审实际源/新aux/immutable manifest和每场fresh满足即直接执行，无第二技术审批。错误peer拒绝/纠正恢复、PM独立完整全链、唯一Draft [PR #2148](https://github.com/wcyws/xui/pull/2148) merge及原Worker验收生命周期仍待完成，无批准产品债。
+原decision2136已由原SUPERVISOR在revision6/grant SHA1a3896dd精确授权提案SHA0667d41e：仅Worker输入`worker-pine-full-2147-03`后PM独立输入`pm-maple-full-2147-03`，各一次串行、远端仍仅PM，RSS208MiB/child464MiB/fresh592MiB；原正常余量128MiB及其它范围和完整业务步骤保持。旧post Mem623693824仅比新门槛多2936832bytes，不冒未来容量或fit；原Worker18精确binding已c23e5660集成、PM33项加2实际draft检查通过；PM核新prepare实际aux/immutable manifest和每场fresh满足即直接执行，无第二技术审批。错误peer拒绝/纠正恢复、PM独立完整全链、唯一Draft [PR #2148](https://github.com/wcyws/xui/pull/2148) merge及原Worker验收生命周期仍待完成，无批准产品债。
 
 ## 已交两 P0 入站显式本地单删与独立 Binding #2124
 

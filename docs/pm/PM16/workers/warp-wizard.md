@@ -204,6 +204,8 @@ Worker完整读以上实际使用单元后交最小连续commit和必要本地�
 
 Worker本地绑定交回后PM本人审最终源/正反例，按各owner原封input/account/DB-key/whole14新prepare、核准确实际新aux大小/hash和immutable manifest、每场全部现场身份/私有挂载/normal/parent/工具/端口/root/cgroup/容量门槛满足后直接执行，无第二技术审批。所有compiled WG userspace true在config-test/start前核；先Worker输入场景安全返回再PM本人不同原输入。失败停新步骤，独立读全原件/hash明确ACK后精确释放，逐场报实际consumed/remaining/active；两次消费即耗尽。完整peer实际拒绝/无direct绕过、原控件纠正Save/Push恢复、PM独立完整全链/同一PRmerge/Worker资源生命周期仍须实证才交付。
 
+指令18连续`76487f684d085a2e7abdeb821d23cdd80b8a36ce`已完整审阅并集成`c23e5660`；源仅8处固定替换，两材料17增17删，源SHA `f4579489886cf1781ed3b1c3cacda1daf6bc21a024f92698b161e9823407e790`。PM独立新out亲跑33项本地检查，再核自有实际Worker draft接受、前场未返回的PM draft拒绝；两个review在实际aux前仍false。原input/oracle四SHA和所有WG userspace、未变production Controller均实核保持；准确原件取PM`.local/normal-warp/pm-r6-binding-local-01/`及`pm-r6-material-review-safe.json`。尚未生成新aux或核本场fresh，r6 consumed0/remaining2/active0，下一步是PM新prepare及实际门槛，不能用本地35项冒完整fit。
+
 ## 随交材料、PM 独立输入与最小验收
 
 Worker 随交三个参数化入口 `tools/verification/warp.py`、`warp.browser.mjs`、`warp.example.json`，加其 assigned `.local/normal-warp/DELIVERY.md` 指向准确输入/命令/原始成功失败/运行前提/限制与原件。尽量直接复用 current 正常 build/Controller/migrations/浏览器/Node隔离的适用小单元，先读所用完整单元再改必要路径/预算；不运行旧 recovery/Relay/2119矩阵。材料在真实首次集成时 report checkpoint，不把 pass 文本代替证据。
