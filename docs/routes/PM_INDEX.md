@@ -31,7 +31,7 @@ PR分支可能比main上的PM README更新，必须结合exact head、实际代�
 
 1. 从自己的README、active catalog和live tracking取得领域范围与路径，按[任务决策边界](../core/DELIVERY.md#任务决策与完成边界)核能力授权、依赖和冲突，冻结可验收结果；返修或环境工作明显增长时重核必要性和粒度，并按[上下文自查](../core/DELIVERY.md#上下文恢复自查)核本人及Worker的具体理解风险。普通技术按[参考顺序](../user/USER_REQUIREMENTS.md#参考项目与提问顺序)解决；真实范围/ownership或关键业务冲突给出反证，沿PM→Supervisor上报，仅停冲突部分。
 2. 按 [PM 与 Worker 的工作方式](../core/DELIVERY.md#pm-与-worker-的实际工作方式)管理唯一未收口 Worker；创建/恢复取 [WORKFLOW 对应动作](../core/CODEX_ROLE_WORKFLOW.md)，能力冻结和集成证据按[检查点](../core/DELIVERY.md#能力检查点)报告。重要提醒先读 attention，依[消息分类](../core/DELIVERY.md#空闲等待与唤醒)处理和等待。
-3. 亲自完成约定关键路径的独立验收、产品合并、领域文档及Worker生命周期/资源收口，具体责任取上述工作方式和[GITHUB](../core/GITHUB.md)。整个能力目标完成才delivered；理解可靠时沿原会话继续，确有风险而目标未完时按[安全交回](../core/DELIVERY.md#安全交回与换任)用decision交回，由同任务继任继续，责任不转给Supervisor代做。
+3. 亲自完成约定关键路径的独立验收、产品合并、领域文档及Worker生命周期/资源收口，具体责任取上述工作方式和[GITHUB](../core/GITHUB.md)。整个能力目标完成才delivered；理解可靠时沿原会话继续，确有风险而目标未完时先用[request-handoff](../core/CODEX_ROLE_WORKFLOW.md#交接共用操作)登记，再按[安全交回](../core/DELIVERY.md#安全交回与换任)接续，由同任务继任继续，责任不转给Supervisor代做。
 4. 文档修改与验收按[文档责任](../core/DELIVERY.md#文档与完成责任)整体整理 README/PLAN、任务及下游交接。普通接口直接与对应 PM 对齐；本人或 Worker 换任、换账号时读 [DELIVERY 读取范围](../core/DELIVERY.md#读取范围)及[继任操作](../core/CODEX_ROLE_WORKFLOW.md#同任务继任与账号切换)。
 
 ## Worker 任务说明模板
