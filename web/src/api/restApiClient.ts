@@ -1259,7 +1259,9 @@ function isQuota(value: unknown): boolean {
   return /^\d+$/.test(raw) && BigInt(raw) <= 9223372036854775807n;
 }
 function isFixedReset(value: unknown): boolean {
- return isObject(value) && value.kind === 'fixed' && isTimestamp(value.first_reset_at) && /(?:Z|\+00:00)$/.test(String(value.first_reset_at)) && (isQuota(value.interval_seconds) || typeof value.interval_seconds === 'string' && /^[1-9]\d*$/.test(value.interval_seconds) && BigInt(value.interval_seconds) <= 9223372036854775807n) && BigInt(String(value.interval_seconds)) > 0n;
+ if (!isObject(value) || !isTimestamp(value.first_reset_at) || !/(?:Z|\+00:00)$/.test(value.first_reset_at)) return false;
+ if (['daily', 'weekly', 'monthly'].includes(String(value.kind))) return Object.keys(value).length === 2 && Object.hasOwn(value, 'kind') && Object.hasOwn(value, 'first_reset_at');
+ return Object.keys(value).length === 3 && value.kind === 'fixed' && (isQuota(value.interval_seconds) || typeof value.interval_seconds === 'string' && /^[1-9]\d*$/.test(value.interval_seconds) && BigInt(value.interval_seconds) <= 9223372036854775807n) && BigInt(String(value.interval_seconds)) > 0n;
 }
 function isNodeQuota(value: unknown): value is NodeQuotaPolicy {
   return isObject(value) && isNonEmptyString(value.node_id) && isQuota(value.quota_bytes) &&
@@ -1512,7 +1514,9 @@ function isClientObservation(value: unknown, id: string): value is ClientObserva
 }
 
 function isClientFixedReset(v: unknown): boolean {
- return isObject(v) && Object.keys(v).length === 3 && v.kind === 'fixed' && isTimestamp(v.first_reset_at) && /(?:Z|\+00:00)$/.test(v.first_reset_at) && isQuota(v.interval_seconds) && BigInt(String(v.interval_seconds)) > 0n;
+ if (!isObject(v) || !isTimestamp(v.first_reset_at) || !/(?:Z|\+00:00)$/.test(v.first_reset_at)) return false;
+ if (['daily', 'weekly', 'monthly'].includes(String(v.kind))) return Object.keys(v).length === 2 && Object.hasOwn(v, 'kind') && Object.hasOwn(v, 'first_reset_at');
+ return Object.keys(v).length === 3 && v.kind === 'fixed' && isQuota(v.interval_seconds) && BigInt(String(v.interval_seconds)) > 0n;
 }
 function isClientCycle(v: unknown, id: string): v is ClientCycle {
  const time = (t: unknown) => isTimestamp(t) && t.endsWith('Z');

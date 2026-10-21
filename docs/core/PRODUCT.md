@@ -74,8 +74,9 @@ XUI/XPanel 是通过 SSH/SFTP 管理通常不超过 5 台 Debian 12/13 Xray 节�
 - A 耗尽禁用该节点全部业务用户，B 耗尽限制该用户所有相关节点；Agent/SSH 保持可管理。任何配置应用或 Core 重建均须重新施加当前限制，不能因持久化状态未变而跳过；重置也须重新判断其他有效限制，不能无条件放行。
 - 中心离线时继续服务，节点执行本地 A 和最近收到的用户限制；恢复后补齐贡献、重新汇总 B、同步限制。接受统计延迟及离线可能超额，不引入预算分片，不因离线自动解禁已受限用户。
 - A 与 B 的周期重置互不清零，历史累计和 raw baseline 遵循下文既有裁决。B 重置后在中心收到的离线迟报用量按收到时间计入新周期；无需保存分时记录，迟报可能占用新周期额度。
-- [Node A fixed #2048](../pm/PM10/workers/node-a-auto-cycle.md)由用户在正常 Nodes 明确开启、首UTC时刻和正整数秒间隔，没有默认计划。独立A保存/同步后Node只执行已收到计划；PATCH省略保留、null关闭。中心仅保当前/最近一个计划：新增或更换需未来首边界，相同计划编辑/关闭后恢复复用原边界及进度。保存或关闭不清cycle，Clone只复制原quota/mode且不带计划；Client B fixed 取下段，完整日历周期仍后继。
+- [Node A fixed #2048](../pm/PM10/workers/node-a-auto-cycle.md)由用户在正常 Nodes 明确开启、首UTC时刻和正整数秒间隔，没有默认计划。独立A保存/同步后Node只执行已收到计划；PATCH省略保留、null关闭。中心仅保当前/最近一个计划：新增或更换需未来首边界，相同计划编辑/关闭后恢复复用原边界及进度。保存或关闭不清cycle，Clone只复制原quota/mode且不带计划；Client B fixed 取下段，日历扩展取 [#2160](../pm/PM10/workers/calendar-auto-cycle.md)。
 - [Client B fixed #2050](../pm/PM10/workers/client-b-auto-cycle.md)由用户在正常 Clients 明确设置首 UTC 和正整数秒间隔，无默认计划。absent 保留、null 关闭，相同当前/最近内容恢复保成功进度，不同计划须未来首边界。正常 Controller 独立检查当前真实 Client；启用/到期、无 Binding/Usage 或 Node 离线不挡中央周期，孤立历史不执行。保存/关闭/manual 不清或移动自动进度；中央离线期间 Node 继续最近收到 B，恢复后遗漏边界仅处理最新一次，不补多份额度。
+- [A/B 日历周期 #2160](../pm/PM10/workers/calendar-auto-cycle.md)在相同显式 UTC 基础上增加 daily/weekly/monthly。日历启用值精确为 kind/first_reset_at 两键；fixed 保原三键和正整数秒，无新增默认、时区、月日或星期字段。首时刻自身是首边界，daily/weekly 保首 UTC 的时分秒/纳秒和日/星期相位；monthly 以原首时刻的日夹短月末，随后恢复原日，例如 01-31→02-28/29→03-31。两侧 current/recent、presence、未来新首边界与保存不清 cycle 的规则相同，A 仍只执行已收到计划，B 仍由正常中央 cadence 执行。原 fixed wire/内容 ID 保持，旧严格 Node 拒绝新 kind 时保中心真实 Saved 与接收失败，不降级重发。新载体通过原持久/状态读链，恢复权威、计数保全及整轮纯 F11→cycle→F12 不变，不由此保证任意混版本可恢复。
 - 节点沿既有明确计量模式展示口径；用户使用用户计数。网卡速率、节点代理计数与服务商账单不等同。Relay 的 managed service identity 与终端用户身份分开，终端用户 B 只在入口认证点计入，两端 A 各自计量，不重复扣同一用户 B。
 
 ## 流量计数清零语义
@@ -85,9 +86,9 @@ XUI/XPanel 是通过 SSH/SFTP 管理通常不超过 5 台 Debian 12/13 Xray 节�
   加到既有累计值。
 - 用户主动重置流量周期是独立操作：只清 XUI 的本周期用量，不清历史累计，不要求重置 Xray 原始 counter，
   也不修改用于后续增量计算的 raw baseline。
-- 已收到的Node A fixed由唯一traffic owner在首个及正常tick处理：准确A cycle与最新已到期逻辑边界、实际commit/next及pending同短事务。错过多个边界只补最近一次，重复同步/tick、重启或时间回退不重清已提交边界后的新量；准确counter缺行返回原错误，不补零。只清已持久cycle，未采集raw增量沿原非reset算法记入当前周期，不承诺精确墙钟分桶。
+- 已收到的Node A fixed/daily/weekly/monthly由唯一traffic owner在首个及正常tick处理：准确A cycle与最新已到期逻辑边界、实际commit/next及pending同短事务。错过多个边界只补最近一次，重复同步/tick、重启或时间回退不重清已提交边界后的新量；准确counter缺行返回原错误，不补零。只清已持久cycle，未采集raw增量沿原非reset算法记入当前周期，不承诺精确墙钟分桶。
 - 自动提交与Core执行分开，随后按当前A/最近B/本地expiry实际施限，source缺失/blocked/失败保当次unavailable/partial，不因清零放行或解除blocked。普通后续成功不覆盖那次失败历史；manual保持原独立epoch、不移动自动计划。正常详情分中心保存、Node收到、提交/那次执行及观察/接收/读取时间，旧complete不确认当前在线或执行。
-- Client B fixed 的最新逻辑边界、实际事务记录时刻、next 与两 cycle 列在同一中央短事务提交；无 Usage 保 null，历史累计/水位/source/raw 不变。F11/manual/due 沿成功写提交顺序，due 后的新增及迟报进入当前 cycle，重复边界/重启/时钟回拨不二清。事务后原 F12 读取当前 B/ledger/Binding；中心 commit 和该次安全收据分列，disabled/expiry/B0/A 等当前限制继续有效。已提交但收据未记录只表示那次未知，普通后续同步不改旧记录或重放；正常页面仅纯读当前/最近计划与有限关联结果，不承诺当前全局执行。
+- Client B fixed/daily/weekly/monthly 的最新逻辑边界、实际事务记录时刻、next 与两 cycle 列在同一中央短事务提交；无 Usage 保 null，历史累计/水位/source/raw 不变。F11/manual/due 沿成功写提交顺序，due 后的新增及迟报进入当前 cycle，重复边界/重启/时钟回拨不二清。事务后原 F12 读取当前 B/ledger/Binding；中心 commit 和该次安全收据分列，disabled/expiry/B0/A 等当前限制继续有效。已提交但收据未记录只表示那次未知，普通后续同步不改旧记录或重放；正常页面仅纯读当前/最近计划与有限关联结果，不承诺当前全局执行。
 
 ## Controller 备份恢复的策略权威
 

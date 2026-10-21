@@ -160,7 +160,10 @@ func projectObservation(o NodeObservation) nodes.SavedObservationView {
 			v := c.Value
 			cycle = &nodes.ObservedNodeACycle{NodeID: v.NodeID, PlanID: v.PlanID, NextResetAt: v.NextResetAt, LastResetAt: v.LastResetAt, LastCommittedAt: v.LastCommittedAt, Execution: v.Execution, FailurePhase: v.FailurePhase, ObservedAt: v.ObservedAt}
 			if p := v.ResetPolicy; p != nil {
-				cycle.ResetPolicy = &nodes.ObservedFixedReset{Kind: p.Kind, FirstResetAt: p.FirstResetAt, IntervalSeconds: signed(p.IntervalSeconds)}
+				cycle.ResetPolicy = &nodes.ObservedFixedReset{Kind: p.Kind, FirstResetAt: p.FirstResetAt}
+				if p.Kind == "fixed" {
+					cycle.ResetPolicy.IntervalSeconds = signed(p.IntervalSeconds)
+				}
 			}
 		}
 		section := safeSection(cycle, c.DurationNS, c.Error)

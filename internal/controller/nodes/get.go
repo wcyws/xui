@@ -157,7 +157,7 @@ type ObservedConfirmation struct {
 type ObservedFixedReset struct {
 	Kind            string    `json:"kind"`
 	FirstResetAt    time.Time `json:"first_reset_at"`
-	IntervalSeconds string    `json:"interval_seconds"`
+	IntervalSeconds string    `json:"interval_seconds,omitempty"`
 }
 type ObservedNodeACycle struct {
 	NodeID          string              `json:"node_id"`

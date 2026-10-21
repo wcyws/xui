@@ -82,6 +82,16 @@ func (s *cycleSync) SyncClientEligibility(_ context.Context, id string) (d.Clien
 	return r, nil
 }
 func TestClientCyclesRealTransactionAndPolicyMerge(t *testing.T) {
+	testClientCyclesRealTransactionAndPolicyMerge(t, "fixed")
+}
+
+func TestCalendarBRealSQLite(t *testing.T) {
+	for _, kind := range []string{"daily", "weekly", "monthly"} {
+		t.Run(kind, func(t *testing.T) { testClientCyclesRealTransactionAndPolicyMerge(t, kind) })
+	}
+}
+
+func testClientCyclesRealTransactionAndPolicyMerge(t *testing.T, kind string) {
 	ctx := context.Background()
 	db := openClientCycleTestDB(t)
 	tx := core.NewTransactor(db)
@@ -97,7 +107,10 @@ func TestClientCyclesRealTransactionAndPolicyMerge(t *testing.T) {
 	quota := int64(100)
 	enabled := true
 	anchor := time.Now().UTC().Add(180 * time.Millisecond)
-	plan := &policy.FixedResetPolicy{Kind: "fixed", FirstResetAt: anchor, IntervalSeconds: 61}
+	plan := &policy.FixedResetPolicy{Kind: kind, FirstResetAt: anchor}
+	if kind == "fixed" {
+		plan.IntervalSeconds = 61
+	}
 	for _, id := range []string{"cycle-main", "cycle-empty", "cycle-failure", "cycle-orphan"} {
 		if _, err := setter.SetClientPolicy(ctx, id, d.ClientPolicyPatch{QuotaBytes: &quota, Enabled: &enabled, ResetPolicyPresent: true, ResetPolicy: plan}); err != nil {
 			t.Fatal(err)
@@ -194,6 +207,18 @@ func TestClientCyclesRealTransactionAndPolicyMerge(t *testing.T) {
 	if err != nil || !manual.NextResetAt.Equal(*resumed.NextResetAt) {
 		t.Fatal("manual moved plan", manual, err)
 	}
+	// Mix a new fixed plan with retained calendar history through the real setter.
+	if kind != "fixed" {
+		mixed := &policy.FixedResetPolicy{Kind: "fixed", FirstResetAt: time.Now().UTC().Add(time.Hour), IntervalSeconds: 149}
+		if _, err := setter.SetClientPolicy(ctx, "cycle-main", d.ClientPolicyPatch{ResetPolicyPresent: true, ResetPolicy: mixed}); err != nil {
+			t.Fatal(err)
+		}
+		view, err := pr.GetClientCycle(ctx, "cycle-main")
+		if err != nil || view.ResetPolicy.Kind != "fixed" || view.LastCycle.PlanID != plan.ID() || view.LastResetAt != nil {
+			t.Fatal(view, err)
+		}
+	}
+	t.Logf("kind=%s plan=%s boundary=%s next=%s real_sql_rollback=after-cycle-update late_delta=13/17 usage_empty=null", kind, plan.ID(), main.LastResetAt.Format(time.RFC3339Nano), main.NextResetAt.Format(time.RFC3339Nano))
 	// Receipt failure after real commit remains unknown, without a replay.
 	if _, err := db.Exec(`CREATE TRIGGER cycle_receipt_abort BEFORE UPDATE ON client_cycle_state WHEN NEW.client_id='cycle-empty' AND NEW.last_cycle IS NOT OLD.last_cycle AND json_extract(NEW.last_cycle,'$.sync_recorded_at') IS NOT NULL BEGIN SELECT RAISE(ABORT,'receipt-write-cause'); END`); err != nil {
 		t.Fatal(err)
@@ -226,6 +251,28 @@ func TestClientCyclesRealTransactionAndPolicyMerge(t *testing.T) {
 	if err != nil || !reflect.DeepEqual(unknown.LastCycle, again.LastCycle) || !reflect.DeepEqual(unknown.LastFailure, again.LastFailure) {
 		t.Fatal("ordinary sync rewrote cycle", again, err)
 	}
+	if kind != "fixed" {
+		var seq int
+		var name, path string
+		if err := db.QueryRow(`PRAGMA database_list`).Scan(&seq, &name, &path); err != nil {
+			t.Fatal(err)
+		}
+		if err := db.Close(); err != nil {
+			t.Fatal(err)
+		}
+		reopened := openControllerDB(t, path)
+		defer reopened.Close()
+		r := st.NewRepository(reopened)
+		view, err := r.GetClientCycle(ctx, "cycle-empty")
+		if err != nil || !reflect.DeepEqual(unknown.LastCycle, view.LastCycle) || !reflect.DeepEqual(unknown.LastFailure, view.LastFailure) {
+			t.Fatal("unknown reopened", view, err)
+		}
+		tx := core.NewTransactor(reopened)
+		calls := sync.calls
+		if err := d.NewClientCycleService(tx, sc.NewRepository(reopened, tx), r, sync).CheckClientCycles(ctx); err != nil || sync.calls != calls {
+			t.Fatal("unknown replayed after reopen", err, sync.calls, calls)
+		}
+	}
 }
 func containsError(err error, text string) bool {
 	return err != nil && strings.Contains(err.Error(), text)
@@ -244,4 +291,87 @@ func seedClientCycleTestClient(t *testing.T, db *sql.DB, id string) {
 	t.Helper()
 	now := time.Now().UTC().Format(time.RFC3339Nano)
 	execClientPolicyFixture(t, db, `INSERT INTO clients(id,name,email,vless_uuid,hy2_auth,xray_user_stat_identity,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?)`, id, id, id+"@test", id+"-uuid", id+"-auth", id+"-stat", now, now)
+}
+
+func TestCalendarBMissedBoundariesAndReopenedCarrier(t *testing.T) {
+	ctx := context.Background()
+	path := filepath.Join(t.TempDir(), "controller.db")
+	db := openControllerDB(t, path)
+	if _, e := app.RunControllerMigrations(ctx, db); e != nil {
+		t.Fatal(e)
+	}
+	tx := core.NewTransactor(db)
+	r := st.NewRepository(db)
+	cr := sc.NewRepository(db, tx)
+	sync := &cycleSync{}
+	first := time.Date(2020, 1, 31, 4, 5, 6, 123456789, time.UTC)
+	for _, kind := range []string{"daily", "weekly", "monthly"} {
+		id := "plover-" + kind
+		seedClientCycleTestClient(t, db, id)
+		p := &policy.FixedResetPolicy{Kind: kind, FirstResetAt: first}
+		// Original repository accepts persisted/restored past anchors; the normal
+		// administrator setter retains its future-new-plan gate.
+		if e := tx.WithTx(ctx, func(tx *sql.Tx) error {
+			_, err := r.PutClientPolicyTx(ctx, tx, d.GlobalClientPolicy{ClientID: id, QuotaBytes: 393216, Enabled: true, ResetPolicy: p, RecentResetPolicy: p})
+			return err
+		}); e != nil {
+			t.Fatal(e)
+		}
+		if _, e := st.NewContributionRepository(db).IngestClientContributions(ctx, contract.TrafficContributionSnapshot{NodeID: "plover", Source: "persisted_node_counters", Clients: []contract.DirectionalTrafficObservation{{ScopeID: id, UplinkTotal: 19, DownlinkTotal: 29, UpdatedAt: first}}}); e != nil {
+			t.Fatal(e)
+		}
+	}
+	s := d.NewClientCycleService(tx, cr, r, sync)
+	before := time.Now().UTC()
+	if e := s.CheckClientCycles(ctx); e != nil {
+		t.Fatal(e)
+	}
+	after := time.Now().UTC()
+	views := map[string]d.ClientCycleView{}
+	for _, kind := range []string{"daily", "weekly", "monthly"} {
+		id := "plover-" + kind
+		v, e := r.GetClientCycle(ctx, id)
+		if e != nil {
+			t.Fatal(e)
+		}
+		expected, ok := v.ResetPolicy.LatestDue(before)
+		end, _ := v.ResetPolicy.LatestDue(after)
+		next, e := v.ResetPolicy.Next(expected)
+		if !ok || e != nil || !expected.Equal(end) || v.LastResetAt == nil || !v.LastResetAt.Equal(expected) || !v.NextResetAt.Equal(next) || v.LastCycle.SyncRecordedAt == nil {
+			t.Fatal(v, e)
+		}
+		views[id] = v
+		var plan, state string
+		if e = db.QueryRow(`SELECT reset_policy FROM client_quota_policies WHERE client_id=?`, id).Scan(&plan); e != nil {
+			t.Fatal(e)
+		}
+		if e = db.QueryRow(`SELECT json_object('next',next_reset_at,'last',last_reset_at,'committed',last_committed_at,'result',json(last_cycle)) FROM client_cycle_state WHERE client_id=?`, id).Scan(&state); e != nil {
+			t.Fatal(e)
+		}
+		t.Logf("real original SQLite kind=%s plan=%s state=%s", kind, plan, state)
+	}
+	if e := db.Close(); e != nil {
+		t.Fatal(e)
+	}
+	db = openControllerDB(t, path)
+	defer db.Close()
+	r = st.NewRepository(db)
+	for id, original := range views {
+		v, e := r.GetClientCycle(ctx, id)
+		if e != nil {
+			t.Fatal(e)
+		}
+		v.ReadAt = original.ReadAt
+		if !reflect.DeepEqual(original, v) {
+			t.Fatal("reopened state carrier", id, v)
+		}
+	}
+	// A repeated normal check on the reopened database retains all committed facts.
+	tx = core.NewTransactor(db)
+	cr = sc.NewRepository(db, tx)
+	sync.calls = 0
+	s = d.NewClientCycleService(tx, cr, r, sync)
+	if e := s.CheckClientCycles(ctx); e != nil || sync.calls != 0 {
+		t.Fatal("replayed reopened carrier", e, sync.calls)
+	}
 }

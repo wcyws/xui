@@ -84,6 +84,12 @@ Integrating PM10 实读并核固定源：3x-ui `2730e4d071ae7d05225d44930463fccf
 
 Integrating PM10 实读同固定 Xboard TrafficResetService、User、Kernel 及补充 ResetTraffic 命令，采用独立 central dispatch、同 DB cycle/last-next 短事务和 per-client 失败继续；due 必须在取得写权后重读，不照抄事务外预筛为防重复。拒绝套餐/banned/expired 过滤、expiry/default/calendar anchor、manual 挪 next、cache/hooks/force-fix。同固定 3x-ui traffic_writer/periodic_reset_job 采用真实 Start/Stop 排空和网络事务外分工，不引入 global queue/Postgres fallback、不重路由 F11/manual/setter、不联清其他 scope 或自动 re-enable。B 只复用 A 的 pure fixed 时间/内容 provider，Node A 生产保持；源/hash/实际读段与取舍取 [唯一 B 合同](../pm/PM10/workers/client-b-auto-cycle.md#必读-provider-与-reference-采用)。
 
+### A/B 显式 UTC 日历的直接移植 #2160
+
+PM10 实际核 3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e` 的 `internal/web/service/calendar_renew.go` 全文及真实 periodic job/serialized writer、client 输入持久/查询/reset、inbound autoRenew/reset 和 setting/cron 时区单元。直接移植 `calendarDay`、`daysInMonth` 及 `nextCalendarRenewal` 月候选选择，必要适配为 XUI 明确 UTC anchor 时分秒/纳秒、短月之后仍用原日及有界逆向 LatestDue。GPLv3 来源/固定 commit/修改日期与必要差异保在新 shared 文件及完整 `internal/contracts/trafficpolicy/LICENSE.3x-ui`；不移植全局 GORM/writer、cron、联清、自动 reenable/续期/replay。
+
+Xboard `4f48e61a2cbc6db5338872b6bdb45ef954ec1256` 的完整 TrafficResetService/真实 User-Plan 输入与 save/Kernel-ResetTraffic-UserService、时区来源，以及 Remnawave backend `b22970cc88481a7e278b5767721672a18f8b2ada` 的 reset util/day-week-month task/interval/enqueue/processor 已定向比较且 scoped diff 核净；均不复制代码。Xboard MIT、backend package 声明 AGPL-3.0-only；不采用 expiry/系统默认/Carbon 先规范日、GET 副作用/cache/hooks，也不采用进程时区/Monday/偏移分钟/createdAt/BullMQ/Redis。backend 的版本和读取事实单列，不能写成 panel SHA。完整源码单元、采用差异和证明边界取 [唯一合同](../pm/PM10/workers/calendar-auto-cycle.md#固定-reference-与直接移植)。
+
 ## 什么时候拉源码
 
 先实际读适用源码；可以在线读取固定版本，也可以使用已核对的本地副本，不强制为每次读取 clone。需要本地定位或验证时再拉取，例如：

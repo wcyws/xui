@@ -53,4 +53,30 @@ func TestNodeCycleOptionalSectionAndTarget(t *testing.T) {
 	if safe.NodeACycle == nil || safe.NodeACycle.Value.NodeID != "n" {
 		t.Fatal(safe)
 	}
+	for _, kind := range []string{"daily", "weekly", "monthly", "fixed"} {
+		p := &policy.FixedResetPolicy{Kind: kind, FirstResetAt: now}
+		if kind == "fixed" {
+			p.IntervalSeconds = 61
+		}
+		id := p.ID()
+		fields["node_a_cycle"] = section(policy.NodeACycleObservation{NodeID: "n", ObservedAt: now, ResetPolicy: p, PlanID: &id, NextResetAt: &now})
+		parsed, err := ParseNodeSnapshot(build())
+		if err != nil || parsed.NodeACycle.Error != nil {
+			t.Fatal(parsed, err)
+		}
+		v := projectObservation(parsed)
+		raw, err := json.Marshal(v.NodeACycle.Value.ResetPolicy)
+		if err != nil {
+			t.Fatal(err)
+		}
+		var keys map[string]json.RawMessage
+		json.Unmarshal(raw, &keys)
+		if kind == "fixed" {
+			if string(keys["interval_seconds"]) != `"61"` || len(keys) != 3 {
+				t.Fatal(string(raw))
+			}
+		} else if len(keys) != 2 || keys["interval_seconds"] != nil {
+			t.Fatal(string(raw))
+		}
+	}
 }

@@ -9,7 +9,16 @@ export async function testNodeCycleREST(assert: any) {
  try {
   globalThis.fetch=async()=>new Response(JSON.stringify({ok:true,request_id:'read',data:{node,observation,read_at:at}}));
   const result=await restApiClient.getNodeDetail('cycle');assert.equal(result.ok,true);
-  if(result.ok) assert.equal(result.value.observation?.node_a_cycle?.value?.reset_policy?.interval_seconds,plan.interval_seconds);
+  if(result.ok) {const p=result.value.observation?.node_a_cycle?.value?.reset_policy;assert.equal(p?.kind,'fixed');if(p?.kind==='fixed') assert.equal(p.interval_seconds,plan.interval_seconds);}
+  for(const kind of ['daily','weekly','monthly']) {
+   const reset_policy={kind,first_reset_at:at};
+   globalThis.fetch=async()=>new Response(JSON.stringify({ok:true,request_id:'read',data:{node,observation:{...observation,node_a_cycle:section({...cycle,reset_policy})},read_at:at}}));
+   const calendar=await restApiClient.getNodeDetail('cycle');assert.equal(calendar.ok,true);if(calendar.ok) assert.deepEqual(calendar.value.observation?.node_a_cycle?.value?.reset_policy,reset_policy);
+   for(const extra of [{interval_seconds:0},{interval_seconds:null},{timezone:'UTC'}]) {
+    globalThis.fetch=async()=>new Response(JSON.stringify({ok:true,request_id:'read',data:{node,observation:{...observation,node_a_cycle:section({...cycle,reset_policy:{...reset_policy,...extra}})},read_at:at}}));
+    assert.equal((await restApiClient.getNodeDetail('cycle')).ok,false);
+   }
+  }
   globalThis.fetch=async()=>new Response(JSON.stringify({ok:true,request_id:'read',data:{node,observation:{...observation,node_a_cycle:section({...cycle,node_id:'wrong'})},read_at:at}}));
   assert.equal((await restApiClient.getNodeDetail('cycle')).ok,false);
  }finally{globalThis.fetch=old;}

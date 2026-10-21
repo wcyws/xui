@@ -420,6 +420,19 @@ repositories:
     actual_reuse: existing XUI upload and package helpers called by Controller; applicable Node SQLite backup/validation/retain-rename pieces ported into internal/node/state/core and Node package staging, preserving original source and GPL notices
     necessary_difference: Node state schema and real Agent/cert/owner exit-rebuild replace global GORM and panel restart; installed PEM and actual ACME originals are part of the Node package
     rejected: Postgres/dump/keepHostSettings, ignored close-stop errors, deleting previous fallback, restartPanel/sleep, single-machine counters as a global ledger algorithm
+  calendar_cycle_2160:
+    document: docs/pm/PM10/workers/calendar-auto-cycle.md
+    verified_at: '2026-10-21'
+    commit: 2730e4d071ae7d05225d44930463fccfa89b630e
+    scoped_diff: clean
+    license: GPL-3.0
+    full_files_read: [internal/web/service/calendar_renew.go, internal/web/job/periodic_traffic_reset_job.go, internal/web/service/traffic_writer.go]
+    partial_units_read: [internal/web/web.go cron registration and location, internal/web/service/setting.go GetTimeLocation and persisted default, internal/database/model/model.go reset/day fields, internal/web/service/client_crud.go validation and GetClientsByTrafficReset, internal/web/service/client_traffic.go ResetTrafficByEmail, 'internal/web/service/inbound_traffic.go:330-552,643-796,838-866']
+    direct_transplant: [calendarDay, daysInMonth, nextCalendarRenewal month candidate selection]
+    necessary_adaptations: explicit UTC anchor time and nanoseconds; original anchor day after short months; bounded reverse LatestDue for the original XUI two owners
+    license_retention: internal/contracts/trafficpolicy/LICENSE.3x-ui
+    modification_date: '2026-10-21'
+    rejected: whole GORM service and serialized writer, cron, joint inbound-client clearing, automatic reenable, expiry renewal and replay
   revision_restore_evidence:
     document: docs/pm/PM17/REFERENCE_NOTES.md
     read_only_checkout: /work/xui/reference_projects/MHSanaei__3x-ui
@@ -581,6 +594,18 @@ repositories:
     backend_files: [Dockerfile, docker-compose-prod.yml]
     adopted: staged toolchains and runtime artifact, explicit persistent input boundary
     rejected: latest frontend download, PM2, Postgres and Valkey, loopback-only service topology
+  calendar_cycle_2160_backend_comparison:
+    document: docs/pm/PM10/workers/calendar-auto-cycle.md
+    verified_at: '2026-10-21'
+    backend_repository: remnawave/backend
+    backend_read_only_checkout: /work/xui/reference_projects/remnawave__backend
+    backend_commit: b22970cc88481a7e278b5767721672a18f8b2ada
+    scoped_diff: clean
+    license: AGPL-3.0-only declaration in package.json
+    full_files_read: [src/common/utils/get-next-traffic-reset-at.util.ts, src/queue/_users/processors/reset-user-traffic.processor.ts, src/scheduler/enqueue/reset-user-traffic-jobs/reset-user-traffic-day/reset-user-traffic-day.task.ts, src/scheduler/enqueue/reset-user-traffic-jobs/reset-user-traffic-week/reset-user-traffic-week.task.ts, src/scheduler/enqueue/reset-user-traffic-jobs/reset-user-traffic-month/reset-user-traffic-month.task.ts]
+    partial_units_read: [src/scheduler/intervals.ts reset intervals, src/queue/_users/users-queues.service.ts actual reset enqueue, package.json license]
+    code_copied: false
+    rejected: process timezone, Monday and minute offsets, createdAt phase, BullMQ and Redis, automatic reenable
 - id: x-panel
   repository: xeefei/X-Panel
   local_path: reference_projects/xeefei__X-Panel
@@ -752,6 +777,16 @@ repositories:
     files: [app/Protocols/SingBox.php, app/Protocols/Clash.php]
     adopted: separate template and central identity data in client subscription output
     rejected: treating client subscription templates as Xray server patch contracts
+  calendar_cycle_2160_comparison:
+    document: docs/pm/PM10/workers/calendar-auto-cycle.md
+    verified_at: '2026-10-21'
+    commit: 4f48e61a2cbc6db5338872b6bdb45ef954ec1256
+    scoped_diff: clean
+    license: MIT
+    full_files_read: [app/Services/TrafficResetService.php, app/Console/Kernel.php, LICENSE]
+    partial_units_read: [app/Models/User.php isActive and shouldResetTraffic, app/Console/Commands/ResetTraffic.php normal handle and query, app/Models/Plan.php reset enum and field, app/Http/Requests/Admin/PlanSave.php reset validation, app/Http/Controllers/V2/Admin/PlanController.php save, app/Services/UserService.php calculation and access reset caller, 'config/app.php:60-71']
+    code_copied: false
+    rejected: expiry and plan or system defaults, Asia-Shanghai timezone, access GET reset, cache and hooks, Carbon day normalization before clamp
 
 - id: 1panel
   repository: 1Panel-dev/1Panel

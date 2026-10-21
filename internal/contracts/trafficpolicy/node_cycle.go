@@ -8,7 +8,8 @@ import (
 	"time"
 )
 
-// FixedResetPolicy is an explicit UTC anchor and whole-second interval.
+// FixedResetPolicy retains the original carrier for fixed and calendar plans.
+// Calendar plans contain only kind and the explicit UTC anchor on the wire.
 type FixedResetPolicy struct {
 	Kind            string    `json:"kind"`
 	FirstResetAt    time.Time `json:"first_reset_at"`
@@ -16,7 +17,22 @@ type FixedResetPolicy struct {
 }
 
 func (p FixedResetPolicy) Validate() error {
-	if p.Kind != "fixed" || p.FirstResetAt.IsZero() || p.FirstResetAt.Year() < 1 || p.FirstResetAt.Year() > 9999 || p.IntervalSeconds <= 0 {
+	_, offset := p.FirstResetAt.Zone()
+	if p.FirstResetAt.IsZero() || p.FirstResetAt.Year() < 1 || p.FirstResetAt.Year() > 9999 || offset != 0 {
+		return errors.New("reset requires an explicit UTC time")
+	}
+	switch p.Kind {
+	case "daily", "weekly", "monthly":
+		if p.IntervalSeconds != 0 {
+			return errors.New("calendar reset must not contain interval seconds")
+		}
+		_, err := p.Next(p.FirstResetAt)
+		return err
+	case "fixed":
+	default:
+		return errors.New("invalid reset kind")
+	}
+	if p.IntervalSeconds <= 0 {
 		return errors.New("fixed reset requires an explicit UTC time and positive integer seconds")
 	}
 	if p.IntervalSeconds > time.Date(9999, 12, 31, 23, 59, 59, 0, time.UTC).Unix()-p.FirstResetAt.Unix() {
@@ -29,8 +45,12 @@ func (p *FixedResetPolicy) UnmarshalJSON(raw []byte) error {
 	if err != nil {
 		return err
 	}
-	if len(fields) != 3 {
-		return errors.New("all fixed reset fields are required")
+	var kind string
+	if err = json.Unmarshal(fields["kind"], &kind); err != nil {
+		return err
+	}
+	if fields["first_reset_at"] == nil || kind == "fixed" && len(fields) != 3 || kind != "fixed" && (len(fields) != 2 || fields["interval_seconds"] != nil) {
+		return errors.New("reset fields do not match kind")
 	}
 	for _, v := range fields {
 		if bytes.Equal(bytes.TrimSpace(v), []byte("null")) {
@@ -38,6 +58,7 @@ func (p *FixedResetPolicy) UnmarshalJSON(raw []byte) error {
 		}
 	}
 	type plain FixedResetPolicy
+	*p = FixedResetPolicy{}
 	if err = json.Unmarshal(raw, (*plain)(p)); err != nil {
 		return err
 	}
@@ -48,14 +69,30 @@ func (p *FixedResetPolicy) UnmarshalJSON(raw []byte) error {
 	p.FirstResetAt = p.FirstResetAt.UTC()
 	return p.Validate()
 }
+func (p FixedResetPolicy) MarshalJSON() ([]byte, error) {
+	if p.Kind == "fixed" {
+		type plain FixedResetPolicy
+		return json.Marshal(plain(p))
+	}
+	return json.Marshal(struct {
+		Kind         string    `json:"kind"`
+		FirstResetAt time.Time `json:"first_reset_at"`
+	}{p.Kind, p.FirstResetAt.UTC()})
+}
 func (p *FixedResetPolicy) ID() string {
 	if p == nil {
 		return ""
 	}
-	return contentID([]any{p.Kind, p.FirstResetAt.UTC(), p.IntervalSeconds})
+	if p.Kind == "fixed" {
+		return contentID([]any{p.Kind, p.FirstResetAt.UTC(), p.IntervalSeconds})
+	}
+	return contentID([]any{p.Kind, p.FirstResetAt.UTC()})
 }
 func SameResetPolicy(a, b *FixedResetPolicy) bool { return a.ID() == b.ID() }
 func (p FixedResetPolicy) Next(after time.Time) (time.Time, error) {
+	if p.Kind != "fixed" {
+		return p.nextCalendar(after.UTC())
+	}
 	t := time.Unix(after.Unix()+p.IntervalSeconds, int64(after.Nanosecond())).UTC()
 	if t.Year() > 9999 {
 		return time.Time{}, errors.New("next reset exceeds representable UTC time")
@@ -65,6 +102,9 @@ func (p FixedResetPolicy) Next(after time.Time) (time.Time, error) {
 func (p FixedResetPolicy) LatestDue(now time.Time) (time.Time, bool) {
 	if now.Before(p.FirstResetAt) {
 		return time.Time{}, false
+	}
+	if p.Kind != "fixed" {
+		return p.latestCalendarDue(now.UTC())
 	}
 	seconds := now.Unix() - p.FirstResetAt.Unix()
 	if now.Nanosecond() < p.FirstResetAt.Nanosecond() {

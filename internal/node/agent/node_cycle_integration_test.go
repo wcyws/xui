@@ -18,6 +18,14 @@ import (
 // The production owner must commit before its blocked/source gates, and a
 // failed outcome write must leave pending without re-clearing new usage.
 func TestScheduledOwnerBlockedAndOutcomeFailure(t *testing.T) {
+	testScheduledOwnerBlockedAndOutcomeFailure(t, "fixed")
+}
+func TestCalendarScheduledOwnerBlockedAndOutcomeFailure(t *testing.T) {
+	for _, kind := range []string{"daily", "weekly", "monthly"} {
+		t.Run(kind, func(t *testing.T) { testScheduledOwnerBlockedAndOutcomeFailure(t, kind) })
+	}
+}
+func testScheduledOwnerBlockedAndOutcomeFailure(t *testing.T, kind string) {
 	db, e := core.OpenStateDB(t.TempDir() + "/state.db")
 	if e != nil {
 		t.Fatal(e)
@@ -31,7 +39,10 @@ func TestScheduledOwnerBlockedAndOutcomeFailure(t *testing.T) {
 		t.Fatal(e)
 	}
 	store := statepolicy.NewEligibilityStore(meta, statepolicy.NewRepository(db))
-	p := &policy.FixedResetPolicy{Kind: "fixed", FirstResetAt: time.Now().UTC().Add(-time.Second), IntervalSeconds: 86400}
+	p := &policy.FixedResetPolicy{Kind: kind, FirstResetAt: time.Now().UTC().Add(-time.Second)}
+	if kind == "fixed" {
+		p.IntervalSeconds = 86400
+	}
 	r := policy.NodeQuotaRequest{NodeID: "n", ReceivedNodeQuota: policy.ReceivedNodeQuota{NodeQuotaBytes: 50, NodeUsageMode: policy.NodeUsageModeOutboundOnly, ResetPolicy: p, ResetPolicyPresent: true}}
 	r.PolicyID = policy.NodeQuotaContentID(50, r.NodeUsageMode, p)
 	if e = store.SaveNodeQuota(context.Background(), r); e != nil {
