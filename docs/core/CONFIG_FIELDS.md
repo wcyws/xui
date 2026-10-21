@@ -143,7 +143,8 @@ QUIC Params：
 ### WireGuard / WARP
 
 - privateKey、addresses、peers、endpoint、publicKey、preSharedKey、reserved、MTU、workers 等目标 Xray 主流字段。
-- WARP 向导负责生成/导入 Cloudflare WARP 账户参数。
+- [WARP 向导 #2147](../pm/PM16/workers/warp-wizard.md)负责显式生成或以 device_id/access_token/private_key 导入 Cloudflare 账户，返回同次 typed WG；Prepare/明确本地 Add、中心 Save、完整 Compile、显式 Push/applied 与实际 WARP 出口分别证明，账户 token不进入Draft。
+- 独立 typed no_kernel_tun bool / domain_strategy string 映射 noKernelTun / domainStrategy；新向导 true/ForceIPv4v6，旧 false/空保原省略。Interface/Workers 保原中性含义，不映射为这两个字段；真实 pinned Core userspace运行只用原完整编译产物。
 - 可作为入站的默认出站，隐藏源站出口 IP。
 
 ### SOCKS5 / HTTP

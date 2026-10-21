@@ -299,8 +299,8 @@
   title: Xray Domain & Protocol Model
   outcome: 定义 Xray Neutral IR、Inbound、Outbound 和协议组合校验；不连接 SSH。
   wave: Wave 1
-  function_count: 28
-  function_points: 71
+  function_count: 29
+  function_points: 74
   function_ids_by_module:
     C11:
     - C11-F01
@@ -333,10 +333,12 @@
     - C13-F10
     - C13-F11
     - C13-F12
+    - C13-F13
   owned_paths:
   - internal/xraymodel/ir
   - internal/xraymodel/inbound
   - internal/xraymodel/outbound
+  - internal/controller/warp
   - internal/xraymodel/node.go
   - internal/xraymodel/node_test.go
   implementation_dependencies:

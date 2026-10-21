@@ -5,6 +5,7 @@
   "type": "module",
   "description": "XUI web shell - React + TypeScript + Vite API-client boundary with an unavailable production default.",
   "scripts": {
+    "test:warp": "node tests/WarpWizard.component.test.mjs",
     "test:outbound-vless-upstream": "node tests/OutboundVLESSUpstreamEditor.component.test.mjs",
     "dev": "vite",
     "build": "tsc -b && vite build",

@@ -1,3 +1,4 @@
+import type { WARPImportInput, WARPParameters } from './types';
 import type { RelayView, RelayCreate, RelayConnection, RelayMutation } from './types';
 import type { CloudflareProvider, CreateCloudflareProvider, CertificateHostname, CreateCertificateHostname, CertificateProfile, CreateCertificateProfile, CertificateStatus } from './types';
 import type { ClientTrafficHistory, ClientTrafficHistoryQuery } from './types';
@@ -59,6 +60,18 @@ function isObject(value: unknown): value is JsonObject {
 
 function isNonEmptyString(value: unknown): value is string {
   return typeof value === 'string' && value.trim().length > 0;
+}
+
+function isWARPParameters(value: unknown): value is WARPParameters {
+  if (!isObject(value) || !isObject(value.account) || !isObject(value.wireguard)) return false;
+  const a = value.account, w = value.wireguard;
+  return ['device_id', 'access_token', 'private_key', 'license_key', 'client_id'].every((key) => typeof a[key] === 'string') &&
+    ['device_id', 'access_token', 'private_key', 'client_id'].every((key) => isNonEmptyString(a[key])) &&
+    w.private_key === a.private_key && w.reserved === a.client_id &&
+    Array.isArray(w.addresses) && w.addresses.length > 0 && w.addresses.every((v) => typeof v === 'string') &&
+    Array.isArray(w.peers) && w.peers.length === 1 && isObject(w.peers[0]) &&
+    isNonEmptyString(w.peers[0].endpoint) && isNonEmptyString(w.peers[0].public_key) &&
+    w.mtu === 1420 && w.no_kernel_tun === true && w.domain_strategy === 'ForceIPv4v6';
 }
 
 function isTimestamp(value: unknown): value is string {
@@ -707,6 +720,33 @@ class RestApiClient implements ApiClient {
     return ok(body.data);
   }
   readonly kind = 'rest' as const;
+
+  generateWARPParameters(signal?: AbortSignal): Promise<Result<WARPParameters>> {
+    return this.prepareWARP('generate', {}, signal);
+  }
+  importWARPParameters(input: WARPImportInput, signal?: AbortSignal): Promise<Result<WARPParameters>> {
+    return this.prepareWARP('import', { device_id: input.device_id, access_token: input.access_token, private_key: input.private_key }, signal);
+  }
+  private async prepareWARP(source: 'generate' | 'import', input: object, signal?: AbortSignal): Promise<Result<WARPParameters>> {
+    let response: Response;
+    try {
+      response = await fetch(`/api/v1/warp/${source}`, { method: 'POST', signal,
+        headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(input) });
+    } catch (cause) {
+      return signal?.aborted || (cause instanceof Error && cause.name === 'AbortError') ?
+        err('network', 'aborted', 'WARP request was cancelled; remote registration may still have occurred') :
+        err('network', 'unreachable', 'WARP request is unreachable; operation result is unknown');
+    }
+    let body: unknown;
+    try { body = await response.json(); }
+    catch { return err('fetch', 'invalid_response', 'WARP response is invalid; operation result is unknown'); }
+    const backend = parseBackendError(body);
+    if (backend) return { ok: false, error: backend };
+    if (response.status !== 200 || !isObject(body) || body.ok !== true || !isNonEmptyString(body.request_id) || !isWARPParameters(body.data)) {
+      return err('fetch', 'invalid_response', 'WARP response is invalid; operation result is unknown');
+    }
+    return ok(body.data);
+  }
 
   async generateRealityKeyPair(signal?: AbortSignal): Promise<Result<RealityKeyPair>> {
     let response: Response;

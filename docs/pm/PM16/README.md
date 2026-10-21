@@ -1,5 +1,15 @@
 # PM16 — Web Application & Operations UI
 
+## 当前任务：正常 WARP 向导与真实出口 #2147
+
+[完整合同 v1.21](workers/warp-wizard.md)的正常Generate/三字段Import→同次typed WG→明确local Add/原WG-Basic控件Save→同DB-key新Controller-browser回读/完整14字段Compile→显式ID路由/原网页Push-applied→真实WARP TCP与UDP已由PM独立亲验；A-B正向、限制/受限重建拒绝及原策略恢复，错误peer真实拒绝且无direct绕过、原控件纠正Save-Push恢复均闭合，无批准产品债。
+
+现任capi PM `01a15c54-e9ce-7cc1-b44f-79dd9dda5ca6` 直属稳定SUPERVISOR `01a15c50-f220-7f10-b3e0-8b32a86a71aa`，管理唯一capi Worker `01a15c6a-a62f-7560-b431-19ddf808c22d`；只沿原创建结果接续，旧任执行权交清且独立归档。交回历史只取原 `capi-handoff.md`/`capi-final-delta.json`，原件和用户原文保留。PM负责唯一PR2148最终review/merge、Worker验收/自然终态/归档及资源收口，精确生命周期取原Issue/消息箱，不据能力证明预写accept/archive。
+
+原21两材料六literal `8e9a4fe6` 已PM完整独立审并 `643e40d1` 集成；原r7/r8同一两次最终**consumed2/remaining0/active0、新增0**，旧r3-r6耗尽不重置。原Worker场和PM本人不同原账户/input场严格串行完成，各一次fresh、全程RSS峰207699968/205975552bytes低于224MiB；每场92原件核读/hash ACK后精确释放，正常服务/443/DNS/parent/旧树refs及全部原件保持。完整证明只取PM `.local/normal-warp/capi-PM-final-runtime-proof-safe.json` 和合同指定两个out，敏感材料不公开。
+
+框架PR2152九路径已整链实际fetch/read/integrate，两assigned真实help exit0、PM05 29/74及产品成果保持；Worker原回执2186/PM decision2187/PM `.local/capi-framework-tool-receipt.json` 为入口，Supervisor原sync-receipt/#2149已汇总。没有工具取版待办，不唤醒旧Role或重跑已验链。
+
 ## 已交两 P0 入站显式本地单删与独立 Binding #2124
 
 [完整冻结合同](workers/inbound-delete-form.md)以当前 local typed inbounds 为唯一源：明确 Node/ID/tag/protocol、空初选及独立最终确认，只减选中一个 VLESS/Hysteria2 对象，完整幸存配置/精确数值/presence/顺序和三组文本保持。展示原已读 DraftView 的相关 Client/Binding（含 disabled），说明非原子实时冻结、配置删除不撤销关联及同 ID 再用责任；管理员用现 Clients 明确取消该 ID、完整保存剩余 IDs/原 Enabled，最后 [] 仍保关系，整 Node 解绑仍是独立明确动作。原 JSON/完整 assign 已有业务表达能力，本题提供专用交互，无零 Binding gate/自动解绑级联/partial API/managed 猜测或 C12-F03 实现。
@@ -528,7 +538,7 @@ Web开发、API边界与生产构建见 [WEB.md](WEB.md)。
 - UI明确区分中心保存、未应用变更、Push阶段、实际运行结果与失败/恢复结果；节点页只有一套运行配置，不显示A/B Slot管理。
 - 节点A独立额度与跨节点用户B额度分开显示；呈现数据时间、离线/待补账/限制同步结果，不声称离线时实时全局硬限额。字段消费后端真实合同，不在前端计算第二套账本。 #2050 当前/最近 B fixed 计划、中心提交、那次 F12 与未记录收据在独立 ClientCyclePanel 分列；GET/Refresh不触发周期或同步，历史结果不证明当前执行。
 - 正常 Xray 页 [RelayPanel](../PM11/workers/normal-reality-relay.md)只选已保存源入站/不同 landing，以真实五 HTTP 保存两端并显式部署；维护保稳定身份，删除须原控件先改引用/Save。父 mutation busy/Node或API切换阻迟到，失败保输入/code/request_id；原九字段 Task 和 raw progress 不造百分比/阶段。配置保存不等于生效，Task接受不等于成功；只消费真实REST DTO，未实现能力继续unavailable，禁止production mock。
-- [普通 VLESS 上游 #2081](../PM05/workers/vless-upstream-draft.md)已交显式 id/可选 uint32 level 的原 Save/重开/完整 Compile 与未改官方 Core 消费；内部 RAW+REALITY/canonical UUID gate 保持。[#2083 六连接控件](workers/outbound-vless-upstream-form.md)已接已有普通 RAW/XHTTP/WS/gRPC 上游，id absent/null/空仍可显式修复；[#2085 WS5/gRPC8](workers/outbound-vless-ws-grpc-form.md)补 matching transport 十三字段，PM 独立双目标新 DB-key 正常 embedded SPA/原 Save/同库新 Controller-browser 回读/完整 literal Compile 与原认证失败恢复已通过。原六连接/内部凭据/全部未改 arm 及身份 Binding/A-B 历史保持，非空内部/双来源不转换；local lossless、typed 规范化与 renderer/网络效果分层。[#2087客户端TLS十三字段](workers/outbound-vless-tls-form.md)与[#2089 XHTTP/gRPC客户端REALITY五字段](workers/outbound-vless-reality-form.md#pm-独立审查与生产亲验)已接同一Save/重开/完整Compile链并经PM独立亲验，旧RAW五字段保持；[#2091 XHTTP27/同级XMUX6](workers/outbound-vless-xhttp-form.md#实际实现材料与-pm-独立验收)已接相同链并经PM预封不同输入/完整literal独立亲验。独立 DownloadSettings 取上方 #2095 当前合同；普通同节点Copy取上方#2111当前合同、普通两轴切换取#2099；其余未交协议安全字段、内部VLESS-Relay Copy及完整Relay仍原owner后继；普通跨节点Copy取#2117，无新HTTP/身份来源；未改#2081 Core网络按固定版本复用。
+- [普通 VLESS 上游 #2081](../PM05/workers/vless-upstream-draft.md)已交显式 id/可选 uint32 level 的原 Save/重开/完整 Compile 与未改官方 Core 消费；内部 RAW+REALITY/canonical UUID gate 保持。[#2083 六连接控件](workers/outbound-vless-upstream-form.md)已接已有普通 RAW/XHTTP/WS/gRPC 上游，id absent/null/空仍可显式修复；[#2085 WS5/gRPC8](workers/outbound-vless-ws-grpc-form.md)补 matching transport 十三字段，PM 独立双目标新 DB-key 正常 embedded SPA/原 Save/同库新 Controller-browser 回读/完整 literal Compile 与原认证失败恢复已通过。原六连接/内部凭据/全部未改 arm 及身份 Binding/A-B 历史保持，非空内部/双来源不转换；local lossless、typed 规范化与 renderer/网络效果分层。[#2087客户端TLS十三字段](workers/outbound-vless-tls-form.md)与[#2089 XHTTP/gRPC客户端REALITY五字段](workers/outbound-vless-reality-form.md#pm-独立审查与生产亲验)已接同一Save/重开/完整Compile链并经PM独立亲验，旧RAW五字段保持；[#2091 XHTTP27/同级XMUX6](workers/outbound-vless-xhttp-form.md#实际实现材料与-pm-独立验收)已接相同链并经PM预封不同输入/完整literal独立亲验。独立 DownloadSettings 取上方 #2095 当前合同；普通同节点Copy取上方#2111当前合同、普通两轴切换取#2099；其余未交协议安全字段、内部VLESS-Relay Copy仍原owner后继；完整正常Relay的producer/应用/计量由 [#2143唯一合同](../PM11/workers/normal-reality-relay.md)接通，证明范围取该任务；普通跨节点Copy取#2117，无新HTTP/身份来源；未改#2081 Core网络按固定版本复用。
 
 ## 当前状态
 

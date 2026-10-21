@@ -5,6 +5,7 @@ import type { PresenceAction, Row } from './finalMaskFields';
 export type WireGuardOutbound = Row & { id: string; tag: string; protocol: string };
 export const wireGuardFields: FieldDefinition[] = [
   { name: 'private_key', kind: 'string', sensitive: true }, { name: 'mtu', kind: 'int32' },
+  { name: 'no_kernel_tun', kind: 'boolean' }, { name: 'domain_strategy', kind: 'string' },
 ];
 export const wireGuardPeerFields: FieldDefinition[] = [
   { name: 'endpoint', kind: 'string' }, { name: 'public_key', kind: 'string' },

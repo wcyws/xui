@@ -40,6 +40,7 @@ import (
 	"github.com/wcyws/xui/internal/controller/telemetry"
 	"github.com/wcyws/xui/internal/controller/templates"
 	domaintraffic "github.com/wcyws/xui/internal/controller/traffic"
+	domainwarp "github.com/wcyws/xui/internal/controller/warp"
 	"github.com/wcyws/xui/internal/xraymodel/security"
 )
 
@@ -247,6 +248,7 @@ func BuildController(deps Dependencies) (*Controller, error) {
 	}
 	nodeDetail := domainnodes.NewNodeDetailReader(nodeRepository, telemetry.NewSavedObservationViewReader(storesnapshots.NewRepository(deps.DB, transactor)))
 	services := httpapi.Services{
+		WARP:                       domainwarp.NewService(),
 		NodeRecovery:               nodeRecovery,
 		ControllerRecovery:         deps.ControllerRecovery,
 		Certificates:               certificateService,

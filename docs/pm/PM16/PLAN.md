@@ -1,5 +1,13 @@
 # PM16 当前 Web 接入计划
 
+## 当前任务：正常 WARP 完整能力 #2147
+
+[完整合同 v1.21](workers/warp-wizard.md)的正常Generate/三字段Import、同次typed WG、明确local Add/原控件Save、同DB-key新Controller/browser回读、完整14字段Compile、显式ID路由/原网页Push-applied和真实WARP TCP/UDP已由PM独立亲验；A-B正向/限制/受限重建拒绝/恢复及错误peer拒绝无direct绕过、原控件纠正Save-Push恢复闭合，无批准债。
+
+现任capi PM16-2147直属稳定SUPERVISOR，管理原唯一capi Worker；原创建结果、真实身份/权限、已交与精确生命周期只取合同当前单元、原Issue2147/唯一PR2148和消息箱。PM承担产品集成/独立终审/同PRmerge/Worker验收归档与资源收口，交回历史只留原capi-handoff.md/capi-final-delta.json入口，用户原文与原件保持。
+
+原21两材料六literal已交并PM独立审集成。原r7/r8同两次最终2/0/0、新增0；Worker原场后PM不同原账户/input场均完整通过224MiB限额，各场92原件核读/hash ACK后精确释放。正常Agent/Core/443/DNS/parent/旧树refs与原件保全；框架九路径真实取版/集成/help和原2186/2187汇总已完成，PM05 29/74保持。完整证据只取PM `.local/normal-warp/capi-PM-final-runtime-proof-safe.json` 及合同原件入口，不重跑或新派实现。
+
 ## 已交两 P0 入站显式本地单删与独立 Binding #2124
 
 [唯一合同及 PM 独立验收](workers/inbound-delete-form.md#pm-独立验收与产品边界)闭合当前两 P0 明确 local 单删、已读关联责任展示、原 Clients 明确单 ID 处理、原 Save/同 DB-key 新 Controller-browser 实际控件回读及完整 Compile。PM 用原派前不同完整封存首次正常生产亲验通过、预期零修订；产品与必要 current/catalog 同 PR，精确 review/merge、唯一 Worker 验收归档及必要原件映射沿 #2124/原消息箱收口。普通 JSON/完整 assign 的原能力保留；配置和 Binding 仍分开保存，最后 [] 保行、Enabled 悬空失败/disabled 残留保持，运行经原显式 Push。本段结束于该紧密能力，不追加 C12-F03/Relay/Profile/partial 或旧迁移网络；后继仍归原 owner。

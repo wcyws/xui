@@ -1,5 +1,9 @@
 # PM05 — Xray Domain & Protocol Model
 
+## WARP 账户参数 provider 与 typed 接缝 #2147
+
+[PM16 唯一合同](../PM16/workers/warp-wizard.md)冻结永久 PM05 的新 C13-F13 `PrepareWARPParameters(ctx,input)`，在 `internal/controller/warp` 直接移植固定 3x-ui 的单次注册/GET，调用原 C15-F05 并作 Std Base64 适配，返回同次账户原件与原 WireGuardConfig。provider 有上游网络副作用、零 DB/SSH/Compile/Apply；C13-F08 仍 pure，typed 只增 NoKernelTun/domain_strategy 两 scalar，经原 Save/Frozen/BuildNodeIR 透传。账户 token/device_id 不存 Document；运行 private_key 沿原 typed 明文 JSON，不声称 SecretCodec 加密。PM16 单写集成/独立亲验/同 PR current/catalog 与唯一 Worker，永久 owner 不变；注册/GET200、正常生产consumer/原Save重开/完整14字段Compile/显式Push-applied及真实WARP TCP与UDP、错误peer拒绝纠正恢复和PM不同账户全链已由PM16独立亲证；完整运行与原件保全取该唯一合同，永久PM05仍为29/74。
+
 ## 当前能力：普通 VLESS 上游 #2081
 
 唯一 integrating `PM05-2081` 直属稳定 `SUPERVISOR`，沿原 [#1403](https://github.com/wcyws/xui/issues/1403)
@@ -17,7 +21,7 @@ Worker WS+TLS/level0 实跑与 PM gRPC+TLS 证明互补，RAW/XHTTP 不声明全
 启动/config/取版及精确提交状态取原Issue与消息箱，证据根已在合同点名。
 
 - 建议波次：Wave 1
-- 范围规模：28 个 Function ID / 71 Function Points
+- 范围规模：29 个 Function ID / 74 Function Points
 - PM 工作区是持久记录，具体 Agent 会话可以在里程碑间结束并重新创建，不要求长期占用同一上下文。
 - Worker 按可验收结果组织任务，所涉 Function IDs 用于合同与 ownership 定位；任务粒度、跨域授权和反证处理统一见 [DELIVERY](../../core/DELIVERY.md#pm-与-worker-的实际工作方式)。
 
@@ -42,6 +46,7 @@ Worker WS+TLS/level0 实跑与 PM gRPC+TLS 证明互补，RAW/XHTTP 不声明全
 - `internal/xraymodel/ir`
 - `internal/xraymodel/inbound`
 - `internal/xraymodel/outbound`
+- `internal/controller/warp`：仅 C13-F13 账户参数 producer，不扩中心账户库
 - `internal/xraymodel/node.go`、`internal/xraymodel/node_test.go`：C11-F04 已交付薄聚合；不扩大到父目录其他文件
 
 **不负责：**
@@ -70,7 +75,7 @@ Worker WS+TLS/level0 实跑与 PM gRPC+TLS 证明互补，RAW/XHTTP 不声明全
 
 1. **Neutral IR 与图校验** — C11-F01, C11-F02, C11-F03, C11-F04, C11-F05, C11-F06, C11-F07
 2. **Inbound 模型** — C12-F01, C12-F02, C12-F03, C12-F04, C12-F05, C12-F06, C12-F08, C12-F09, C12-F10
-3. **Outbound 与最小路由模型** — C13-F01, C13-F02, C13-F03, C13-F04, C13-F05, C13-F06, C13-F07, C13-F08, C13-F09, C13-F10, C13-F11, C13-F12
+3. **Outbound、最小路由与 WARP 参数来源** — C13-F01, C13-F02, C13-F03, C13-F04, C13-F05, C13-F06, C13-F07, C13-F08, C13-F09, C13-F10, C13-F11, C13-F12, C13-F13
 
 这些分段是推荐顺序。代码现状允许时可以交错，但同一时间保持一个清晰的 Active Worker。
 
@@ -80,7 +85,7 @@ Worker WS+TLS/level0 实跑与 PM gRPC+TLS 证明互补，RAW/XHTTP 不声明全
 |---|---:|---|
 | C11 | 7 | C11-F01, C11-F02, C11-F03, C11-F04, C11-F05, C11-F06, C11-F07 |
 | C12 | 9 | C12-F01, C12-F02, C12-F03, C12-F04, C12-F05, C12-F06, C12-F08, C12-F09, C12-F10 |
-| C13 | 12 | C13-F01, C13-F02, C13-F03, C13-F04, C13-F05, C13-F06, C13-F07, C13-F08, C13-F09, C13-F10, C13-F11, C13-F12 |
+| C13 | 13 | C13-F01, C13-F02, C13-F03, C13-F04, C13-F05, C13-F06, C13-F07, C13-F08, C13-F09, C13-F10, C13-F11, C13-F12, C13-F13 |
 
 详细签名、输入输出、调用关系、错误语义和active/历史字段区别见 [catalog导航](../../catalog/README.md)；按本表Function ID定位，旧source仅作按需证据，不覆盖current合同。
 
@@ -171,6 +176,7 @@ PM06 C17-F01 已消费聚合，另由 caller 提供同次 `ClientStatIdentity`�
 - [C13-F10 — BuildHTTPOutboundIR](workers/c13-f10-build-http-outbound-ir-945.md)
 - [C13-F11 — BuildBlackholeOutboundIR](workers/c13-f11-build-blackhole-outbound-ir-920.md)
 - [C13-F12 — ValidateOutboundCombination](workers/c13-f12-validate-outbound-combination-910.md)
+- [C13-F13 — PrepareWARPParameters](../PM16/workers/warp-wizard.md#冻结-http-与账户输入输出)
 - [PM05 inbound advanced-stream carrier correction](workers/inbound-advanced-stream-carrier-1071.md)
 - [C11 Neutral IR基础接口](workers/neutral-ir-foundation.md)
 - [PM05 shared outbound typed carrier correction](workers/outbound-typed-carrier-1087.md)

@@ -24,14 +24,16 @@ import (
 	taskhttp "github.com/wcyws/xui/internal/controller/httpapi/tasks"
 	templatehttp "github.com/wcyws/xui/internal/controller/httpapi/templates"
 	traffichttp "github.com/wcyws/xui/internal/controller/httpapi/traffic"
+	warphttp "github.com/wcyws/xui/internal/controller/httpapi/warp"
 	domainrelay "github.com/wcyws/xui/internal/controller/relay"
+	domainwarp "github.com/wcyws/xui/internal/controller/warp"
 )
 
 const (
 	// EventRouterBuilt identifies the single construction-time router log.
 	EventRouterBuilt = "HTTP_ROUTER_BUILT"
 
-	routerRouteCount = 86
+	routerRouteCount = 88
 )
 
 // Services is the caller-owned dependency bundle for BuildRouter. It contains
@@ -39,6 +41,7 @@ const (
 // create/list/update/SSH test, Task read/list, and system operation service
 // seams, the optional dashboard summary reader, and the injected SPA handler.
 type Services struct {
+	WARP                       *domainwarp.Service
 	Relays                     *domainrelay.Service
 	RelayDeployer              *domainrelay.Deployer
 	NodeRecovery               *backup.NodeRecoveryService
@@ -116,6 +119,8 @@ type Services struct {
 // services, repositories, databases, or other process dependencies.
 func BuildRouter(services Services) http.Handler {
 	api := http.NewServeMux()
+	api.Handle("POST /api/v1/warp/generate", warphttp.NewHandler(services.WARP, domainwarp.Generate))
+	api.Handle("POST /api/v1/warp/import", warphttp.NewHandler(services.WARP, domainwarp.Import))
 	api.Handle("POST /api/v1/nodes/{id}/backup", recoveryhttp.NewNodeHandler(services.NodeRecovery, "backup"))
 	api.Handle("POST /api/v1/nodes/{id}/restore/preview", recoveryhttp.NewNodeHandler(services.NodeRecovery, "preview"))
 	api.Handle("POST /api/v1/nodes/{id}/restore", recoveryhttp.NewNodeHandler(services.NodeRecovery, "restore"))

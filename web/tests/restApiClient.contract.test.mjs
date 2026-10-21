@@ -10,7 +10,33 @@ const vite = await createServer({
 
 try {
   const { restApiClient } = await vite.ssrLoadModule('/src/api/restApiClient.ts?contract-test');
-  if (process.env.XUI_VLESS_TEMPLATES_ONLY === '1') {
+  {
+    const signal = new AbortController().signal, calls = [];
+    const account = { device_id: 'device /?', access_token: ' token ', private_key: ' private ', license_key: '', client_id: 'AQID' };
+    const parameters = { account, wireguard: { private_key: account.private_key, addresses: ['172.16.0.8/32'],
+      peers: [{ public_key: 'peer', endpoint: 'actual.example:2408' }], reserved: 'AQID', mtu: 1420, no_kernel_tun: true, domain_strategy: 'ForceIPv4v6' } };
+    globalThis.fetch = async (...args) => { calls.push(args); return new Response(JSON.stringify({ ok: true, request_id: 'warp-success', data: parameters })); };
+    assert.deepEqual(await restApiClient.generateWARPParameters(signal), { ok: true, value: parameters });
+    const input = { device_id: account.device_id, access_token: account.access_token, private_key: account.private_key };
+    assert.deepEqual(await restApiClient.importWARPParameters(input, signal), { ok: true, value: parameters });
+    assert.deepEqual(calls, [['/api/v1/warp/generate', { method: 'POST', signal, headers: { 'Content-Type': 'application/json' }, body: '{}' }],
+      ['/api/v1/warp/import', { method: 'POST', signal, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(input) }]]);
+    globalThis.fetch = async () => new Response(JSON.stringify({ ok: false, request_id: 'warp-failure', error: { code: 'UNAVAILABLE', message: 'WARP import: http (HTTP 403)' } }), { status: 503 });
+    const failed = await restApiClient.importWARPParameters(input);
+    assert.equal(failed.error.code, 'UNAVAILABLE'); assert.equal(failed.error.requestId, 'warp-failure');
+    globalThis.fetch = async () => { throw new DOMException('secret raw cause', 'AbortError'); };
+    const cancelled = await restApiClient.generateWARPParameters(signal);
+    assert.equal(cancelled.error.cause, 'aborted'); assert.ok(!JSON.stringify(cancelled).includes('secret raw cause'));
+    const { mockApiClient } = await vite.ssrLoadModule('/src/api/mockApiClient.ts');
+    const { unavailableApiClient } = await vite.ssrLoadModule('/src/api/unavailableApiClient.ts');
+    for (const client of [mockApiClient, unavailableApiClient]) {
+      assert.equal((await client.generateWARPParameters()).ok, false);
+      assert.equal((await client.importWARPParameters(input)).ok, false);
+    }
+  }
+  if (process.env.XUI_WARP_ONLY === '1') {
+    console.log('WARP REST contract: PASS (two exact POSTs, same-response typed values, safe error/request_id, abort and honest unavailable)');
+  } else if (process.env.XUI_VLESS_TEMPLATES_ONLY === '1') {
     const { testTemplatesREST } = await vite.ssrLoadModule('/src/api/templates.test.ts');
     await testTemplatesREST(assert);
     console.log('VLESS templates REST: PASS');

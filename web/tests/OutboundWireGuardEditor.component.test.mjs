@@ -131,6 +131,20 @@ try {
     assert.equal(button('Edit outbound WireGuard fields').props.disabled, true); assert.equal(dialogs().length, 0);
   }
   assert.equal(submissions.length, beforeBad);
+  for (const original of [{}, { no_kernel_tun: null, domain_strategy: null }, { no_kernel_tun: false, domain_strategy: 'unknown strategy' }]) {
+    const rows = parse(input); Object.assign(rows[0].wireguard, original);
+    const text = stringify(rows);
+    await update({ outboundsText: text, disabled: false }); await open(); await click(submit);
+    assert.equal(submissions.at(-1), text);
+    await open(); await set('no_kernel_tun', 'false'); await set('domain_strategy', ' ForceIPv4v6 '); await click(submit);
+    assert.equal(submitted()[0].wireguard.no_kernel_tun, false);
+    assert.equal(submitted()[0].wireguard.domain_strategy, ' ForceIPv4v6 ');
+    assert.equal(submitted()[0].wireguard.interface, 'hint');
+    assert.ok(submissions.at(-1).includes('9007199254740993123'));
+    await open(); await change('no_kernel_tun action', 'unset'); await change('domain_strategy action', 'unset'); await click(submit);
+    assert.equal(Object.hasOwn(submitted()[0].wireguard, 'no_kernel_tun'), false);
+    assert.equal(Object.hasOwn(submitted()[0].wireguard, 'domain_strategy'), false);
+  }
   console.log('OutboundWireGuardEditor public interactions: PASS (five groups, stable lists, Base64 bytes/int32, presence/tokens, hidden secrets, no-op/cancel and shapes/lifecycle)');
 } finally {
   if (renderer) await act(async () => renderer.unmount());

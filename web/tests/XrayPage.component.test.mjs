@@ -24,6 +24,7 @@ try {
   const calls = [];
   const nodes = [{ id: nodeId, alias: 'Alpha', host: 'example.test', ssh_port: 22,
     credential_id: 'credential', created_at: timestamp, updated_at: timestamp }];
+  if (process.env.XUI_WARP_ONLY === '1') nodes.push({ ...nodes[0], id: 'warp-beta', alias: 'Beta' });
   let stored = parse(`{
     "node_id":"${nodeId}","draft_version":4,"created_at":"${timestamp}","updated_at":"${timestamp}",
     "last_applied_revision":"old-applied-id",
@@ -56,6 +57,14 @@ try {
   let failCompile = false;
   let finishCompile;
   let deferCompile = false;
+  let deferWarp = false, failWarp = false;
+  const warpRequests = [];
+  const warpParameters = {
+    account: { device_id: 'private-device', access_token: 'private-token', private_key: 'source-private', license_key: '', client_id: 'AQID' },
+    wireguard: { private_key: 'source-private', addresses: ['172.16.0.8/32'],
+      peers: [{ endpoint: 'actual.test:2408', public_key: 'actual-peer' }], reserved: 'AQID', mtu: 1420,
+      no_kernel_tun: true, domain_strategy: 'ForceIPv4v6' },
+  };
   let report = { valid: false, findings: [{ severity: 'error', code: 'model.invalid',
     message: 'model failed', object_id: 'ib-a', object_type: 'inbound', path: 'inbounds[0].tag' }] };
   const compiled = () => ({ node_id: nodeId, core_type: 'xray', target_version: 'explicit',
@@ -64,11 +73,23 @@ try {
     client_identities: [{ ClientID: 'client-a', CoreEmail: 'stable-stat' }],
     inbound_bindings: [{ InboundID: 'ib-a', Tag: 'input', Protocol: 'vless', ClientIDs: ['client-a'] }],
     outbound_identities: [{ OutboundID: 'ob-a', Tag: 'direct', Protocol: 'freedom' }],
+    service_identities: null, relay_outbounds: null,
     warnings: [{ code: 'warning', message: 'keep warning', object_id: 'ib-a', path: 'path-original' }],
     validation: { valid: true, findings: [] }, trace: { 'ib-a': { field: ['/inbounds/0'] } },
   });
   globalThis.fetch = async (url, options) => {
     calls.push([url, options]);
+    if (url === '/api/v1/warp/generate' || url === '/api/v1/warp/import') {
+      const result = () => failWarp ? response({ ok: false, request_id: 'warp-import-denied',
+        error: { code: 'UNAVAILABLE', message: 'WARP import: http (HTTP 401)' } }, 503) : response(envelope(warpParameters));
+      const row = { url, body: JSON.parse(options.body), signal: options.signal, resolve: null };
+      warpRequests.push(row);
+      if (deferWarp) return new Promise(resolve => { row.resolve = () => resolve(result()); });
+      return result();
+    }
+    if (process.env.XUI_WARP_ONLY === '1' && url === '/api/v1/nodes/warp-beta/draft') {
+      return response(envelope({ draft: { ...stored, node_id: 'warp-beta' }, node_clients: [] }));
+    }
     if (url === '/api/v1/security/reality/short-id') {
       assert.equal(options.method,'POST');assert.equal(Object.hasOwn(options,'body'),false);
       if(deferShortID)return new Promise(resolve=>shortIDRequests.push({signal:options.signal,resolve:()=>resolve(response(envelope({short_id:'fedcba9876543210'})))}));
@@ -136,7 +157,105 @@ try {
   assert.doesNotMatch(markup(), /online|region|xrayVersion/);
 
 
-  if (process.env.XUI_CROSS_NODE_VLESS_COPY_ONLY === '1') {
+  if (process.env.XUI_WARP_ONLY === '1') {
+    stored.document.inbounds.push({ id: 'warp-reality', tag: 'warp-reality', protocol: 'vless', port: 8443,
+      protocol_config: { decryption: 'none' }, transport: { Kind: 'raw', Raw: {} },
+      security: { Kind: 'reality', Reality: { Target: 'keep.test:443', PrivateKey: 'kept-private', ServerNames: ['keep.test'], ShortIDs: ['aabb'] } } });
+    stored.document.outbounds.push({ id: 'outbound-2', tag: 'ordinary-wg', protocol: 'wireguard',
+      wireguard: { private_key: 'ordinary-private', addresses: null, peers: [], reserved: null, mtu: parse('1.00e+3'),
+        no_kernel_tun: false, domain_strategy: '', interface: 'keep-interface', workers: 7 }, unknown: parse('9007199254740993123') });
+    await click('Reload saved Draft');
+    const textValues = () => Object.fromEntries(['inbounds', 'outbounds', 'core', 'raw_patch'].map(g => [g, area(g).props.value]));
+    const baselineTexts = textValues(), baselineStored = stringify(stored);
+    const control = label => renderer.root.find(n => ['input', 'select'].includes(n.type) && n.props['aria-label'] === label);
+    const change = async (label, value) => { await act(async () => { control(label).props.onChange({ target: { value } }); }); };
+    const startClick = async label => {
+      assert.equal(button(label).props.disabled ?? false, false, label);
+      await act(async () => { button(label).props.onClick(); });
+    };
+    const prepare = async () => {
+      await click('Prepare WARP outbound'); await change('WARP account source', 'generate'); await startClick('Generate WARP parameters');
+    };
+    const basicNoop = async () => {
+      await change('Existing local inbound', '0'); await click('Edit inbound basic fields'); await click('Submit to local Draft');
+    };
+    const reality = async () => { await change('Existing local REALITY inbound', '1'); await click('Edit inbound REALITY fields'); };
+    deferWarp = true;
+    await prepare();
+    assert.equal(warpRequests.at(-1).signal.aborted, false, 'own pending must not self-cancel');
+    assert.equal(button('Save Draft').props.disabled, true);
+    assert.equal(area('outbounds').props.disabled, true);
+    assert.equal(renderer.root.findAllByType('select').find(n => !n.props['aria-label']).props.disabled, true);
+    await click('Cancel WARP preparation');
+    assert.equal(warpRequests.at(-1).signal.aborted, true);
+    await act(async () => warpRequests.at(-1).resolve());
+    assert.equal(button('Add WARP to local Draft'), undefined); assert.deepEqual(textValues(), baselineTexts);
+
+    for (const sourceChange of ['node', 'api']) {
+      await prepare(); const request = warpRequests.at(-1);
+      if (sourceChange === 'node') {
+        await act(async () => navigate('/nodes/warp-beta/xray'));
+        await act(async () => navigate('/nodes/'+encodeURIComponent(nodeId)+'/xray'));
+      } else {
+        await act(async () => swapClient(Object.create(restApiClient)));
+        await act(async () => swapClient(restApiClient));
+      }
+      assert.equal(request.signal.aborted, true, sourceChange+' ABA abort');
+      await act(async () => request.resolve());
+      assert.equal(button('Add WARP to local Draft'), undefined); assert.deepEqual(textValues(), baselineTexts);
+    }
+    deferWarp = false;
+    await prepare(); assert.ok(button('Add WARP to local Draft'));
+    await basicNoop(); assert.equal(button('Add WARP to local Draft'), undefined); assert.deepEqual(textValues(), baselineTexts);
+    await prepare(); await click('Reload saved Draft');
+    assert.equal(button('Add WARP to local Draft'), undefined); assert.deepEqual(textValues(), baselineTexts);
+    await click('Load revision history'); await change('Historical revision', 'original-history');
+    await prepare(); await click('Restore selected Document'); await click('Confirm restore');
+    assert.equal(button('Add WARP to local Draft'), undefined); assert.deepEqual(textValues(), baselineTexts);
+    await prepare(); await edit('core', baselineTexts.core+' '); await edit('core', baselineTexts.core);
+    assert.ok(button('Add WARP to local Draft'), 'independent core edits keep preparation');
+    await edit('outbounds', baselineTexts.outbounds+' '); await edit('outbounds', baselineTexts.outbounds);
+    assert.equal(button('Add WARP to local Draft'), undefined); assert.deepEqual(textValues(), baselineTexts);
+
+    // Both original async consumers are invalidated through the page lock
+    // when WARP starts, and through the same formsEditKey when WARP adds.
+    deferPair = true; deferShortID = true;
+    for (const [label, requests] of [['Generate REALITY key pair', pairRequests], ['Generate and add one server ShortID', shortIDRequests]]) {
+      await reality(); await startClick(label); const old = requests.at(-1);
+      deferWarp = true; await prepare();
+      assert.equal(old.signal.aborted, true, label+' versus WARP pending');
+      await act(async () => old.resolve()); await act(async () => warpRequests.at(-1).resolve());
+      assert.ok(button('Add WARP to local Draft')); assert.deepEqual(textValues(), baselineTexts);
+      await reality(); await startClick(label); const stale = requests.at(-1);
+      await change('WARP outbound tag', 'page-warp'); await click('Add WARP to local Draft');
+      assert.equal(stale.signal.aborted, true, label+' versus WARP Add');
+      const addedTexts = textValues(); await act(async () => stale.resolve()); assert.deepEqual(textValues(), addedTexts);
+      const rows = parse(addedTexts.outbounds);
+      assert.deepEqual(rows.slice(0, -1), parse(baselineTexts.outbounds));
+      assert.equal(rows.at(-1).id, 'outbound-1'); assert.equal(rows.at(-1).tag, 'page-warp');
+      assert.deepEqual(rows.at(-1).wireguard, parse(stringify(warpParameters.wireguard)));
+      assert.equal(addedTexts.inbounds, baselineTexts.inbounds); assert.equal(addedTexts.core, baselineTexts.core); assert.equal(addedTexts.raw_patch, baselineTexts.raw_patch);
+      assert.equal(stringify(stored), baselineStored, 'Prepare/Add must not Save');
+      await click('Reload saved Draft'); deferWarp = false;
+    }
+    await click('Prepare WARP outbound'); await change('WARP account source', 'import');
+    for (const [key, value] of Object.entries({ device_id: ' exact device ', access_token: ' invalid token ', private_key: ' explicit private ' })) await change('WARP '+key, value);
+    failWarp = true; await startClick('Import WARP parameters');
+    assert.deepEqual(warpRequests.at(-1).body, { device_id: ' exact device ', access_token: ' invalid token ', private_key: ' explicit private ' });
+    assert.equal(control('WARP access_token').props.value, ' invalid token '); assert.match(markup(), /warp-import-denied/);
+    assert.deepEqual(textValues(), baselineTexts); assert.equal(stringify(stored), baselineStored);
+    await click('Cancel WARP preparation'); failWarp = false;
+    await prepare(); await change('WARP outbound tag', 'final-page-warp'); await click('Add WARP to local Draft');
+    const unsaved = textValues(); failSave = true; await click('Save Draft');
+    assert.deepEqual(textValues(), unsaved); assert.equal(stringify(stored), baselineStored); assert.match(markup(), /req-failure/);
+    failSave = false; await click('Save Draft');
+    assert.deepEqual(stored.document.outbounds.slice(0, -1), parse(baselineTexts.outbounds));
+    assert.equal(stringify(stored.document.inbounds), stringify(parse(baselineTexts.inbounds))); assert.deepEqual(stored.document.core, parse(baselineTexts.core));
+    assert.deepEqual(stored.document.raw_patch, parse(baselineTexts.raw_patch));
+    assert.equal(stored.draft_version, 5); assert.equal(stringify(runtime), runtimeBefore);
+    assert.equal(calls.some(([url]) => /\/push$|\/warp\/delete/.test(url)), false);
+    console.log('WARP public parent Page: PASS (stable pending, two reciprocal REALITY guards, cancel/Node-API ABA/no-op/reload/restore/text, exact invalid-token error, lossless Add and failed Save retention)');
+  } else if (process.env.XUI_CROSS_NODE_VLESS_COPY_ONLY === '1') {
     stored.document.outbounds.push({id:'saved-xhttp',tag:'saved-xhttp',protocol:'vless',dependency_outbound_id:'old-dep',sockopt:{dialerProxy:'old-parent'},vless:{address:'saved.example',port:9443,id:'saved-account',encryption:'none',transport:{Kind:'xhttp',XHTTP:{}},security:{Kind:'tls',TLS:{}},download_settings:{sockopt:{dialerProxy:'old-download'}}}});
     await click('Reload saved Draft');
     const saved=area('outbounds').props.value;await edit('outbounds',saved.replace('saved.example','unsaved-local.example'));

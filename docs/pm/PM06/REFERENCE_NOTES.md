@@ -1,5 +1,9 @@
 # PM06 当前 Reference
 
+## WARP 两 runtime scalar #2147
+
+[唯一当前合同](../PM16/workers/warp-wizard.md)复用 pinned Xray `5ca6f4b7d4dc20a881d4330e498892697627ec0c` 完整 `infra/conf/wireguard.go` 与实际 `proxy/wireguard/client.go` tun/resolve、bind reserved/endpoint。NoKernelTun true 明确gVisor userspace；ForceIPv4v6是有v4先选v4，不承诺连接失败重试。原C17-F03只映射独立两scalar、旧zero保省略，Interface/Workers不映射。C15-F05原clamped X25519/RawURL provider直接调用，WARP service只做Std Base64编码适配，不复制第二key generator。原完整Compiler产物不由probe补字段，实际Core/隧道边界取新任务；旧WG/Sockopt证明保持原版本，不以参考面板强改探针JSON的成功代替生产消费。
+
 ## SOCKS5 / HTTP / WireGuard 同级 Sockopt #2105
 
 PM06 本题实核只读 Xray-core `5ca6f4b7d4dc20a881d4330e498892697627ec0c`：完整 `infra/conf/transport_sockopt.go` 20/HE4/Build 与 `infra/conf/xray.go` sender stream Build；SOCKS/HTTP client 经 proxyman outbound handler 原 dialer/stream，WireGuard client 外层 UDP 经 `DialSystem(...SocketSettings)`。三协议都使用同级 Sockopt，采用原 helper 与仅 `{sockopt}` 的 stream，保持原协议 settings/身份。Blackhole 原 `proxy/blackhole/blackhole.go` 仅响应/丢弃无拨号，不增加 Sockopt consumer。

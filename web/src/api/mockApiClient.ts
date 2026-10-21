@@ -1,3 +1,4 @@
+import type { WARPImportInput } from './types';
 import type { RelayView, RelayCreate, RelayConnection, RelayMutation } from './types';
 import type { CloudflareProvider, CreateCloudflareProvider, CertificateHostname, CreateCertificateHostname, CertificateProfile, CreateCertificateProfile, CertificateStatus } from './types';
 import type { ClientTrafficHistory, ClientTrafficHistoryQuery } from './types';
@@ -199,6 +200,8 @@ class MockApiClient implements ApiClient {
   exportStaticSubscription(input: StaticExportRequest): Promise<Result<StaticExportResult>> { return unavailableApiClient.exportStaticSubscription(input); }
   readonly kind = 'mock' as const;
   generateRealityShortID(signal?: AbortSignal) { return unavailableApiClient.generateRealityShortID(signal); }
+  generateWARPParameters(signal?: AbortSignal) { return unavailableApiClient.generateWARPParameters(signal); }
+  importWARPParameters(input: WARPImportInput, signal?: AbortSignal) { return unavailableApiClient.importWARPParameters(input, signal); }
   generateRealityKeyPair(signal?: AbortSignal) { return unavailableApiClient.generateRealityKeyPair(signal); }
 
   listCredentials(): Promise<Result<CredentialView[]>> { return unavailableApiClient.listCredentials(); }
