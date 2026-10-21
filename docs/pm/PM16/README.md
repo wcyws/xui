@@ -2,7 +2,7 @@
 
 ## 当前任务：正常 WARP 向导与真实出口 #2147
 
-[完整合同 v1.12](workers/warp-wizard.md)保持正常Generate/已有账户Import→同次typed WG→明确Add/原WG-Basic控件/Save→同DB-key新Controller-browser实际回读/完整14 Compile→显式入口ID路由/原WebPush-applied→真实WARP用户出口这一完整目标。唯一PM16-2147/原正式Worker/产品分支和Draft PR2148，PM Sol/max，Worker Sol/xhigh/never-full；全部远端仅PM，完整能力亲验、merge和Worker/资源交清才delivered。
+[完整合同 v1.13](workers/warp-wizard.md)保持正常Generate/已有账户Import→同次typed WG→明确Add/原WG-Basic控件/Save→同DB-key新Controller-browser实际回读/完整14 Compile→显式入口ID路由/原WebPush-applied→真实WARP用户出口这一完整目标。唯一PM16-2147/原正式Worker/产品分支和Draft PR2148，PM Sol/max，Worker Sol/xhigh/never-full；全部远端仅PM，完整能力亲验、merge和Worker/资源交清才delivered。
 
 PM05 C13-F13、两个runtime字段、原向导/Page及必要current/catalog已集成，PM05索引29项/74点一致。定向组件/guard/REST/类型/正常production构建已核；PM本人不同账户/input正常Import和一次Generate、invalid-token保全、原控件Save/同DB-key新PID-profile实际回读/完整14预封和19份原全SQLite已亲验。后续只复用各owner两原封来源和whole14，无新账户请求/改oracle或最终JSON；所有compiled WG在config-test/start前严格userspace true。r5完整事实按合同v1.9/v1.10保留，不重放。
 
@@ -10,7 +10,7 @@ PM05 C13-F13、两个runtime字段、原向导/Page及必要current/catalog已�
 
 每场85归档原件/21最终收到RPC及两网络全库快照已PM独立完整读/hash、明确ACK后精确释放；normal Agent/Core/443 PID-start-exe-config/DNS及parent存在和值保持，root/cgroup/端口全清。准确原件只取[合同v1.12](workers/warp-wizard.md#r6实际结果完整交回与固定guard加载适配v112)及本题.local；正常服务/旧树ref/原件不变。原链已报次数耗尽，仅停新增远端；任何后续资源需准确新原链范围和每次actual fresh，历史容量不作未来fit。
 
-原Worker19仅本地按已冻结最小差量，把service adapter加载固定完整guard由runpy.run_path改为独立字典compile/exec，原guard/Reference adapter行为和其它全部源保持；交真实加载成本/原完整guard拒绝证据，本地3.12测量不冒landing3.11或未知PID角色。PM先独立审源/材料，当前无新运行权。完整错误peer拒绝与原控件纠正恢复、PM独立完整链、同一PR最终验收merge和唯一Worker业务验收/自然终态/归档与资源交清仍待完成，无批准产品债。
+原唯一Worker指令19单loader修改已6990b9b6集成，PM完整核源/67份原件并在自己的新目录亲跑五组真实加载/完整guard拒绝、14自建进程全回收；17函数/36业务全局绑定等价，旧runpy copy identity差异明确。本地两进程仅少843776bytes，不冒landing3.11、未知PID角色或208MiB完整fit。当前仍无新运行权。原链完整提案SHA199aa324仅请求两个新-04场景各一次串行/远端PM，RSS224MiB+tmpfs256MiB=child480MiB，另正常余量128MiB=fresh608MiB，其它范围/原封输入/限额保持；原SUPERVISOR未授权，提案观察Mem644202496仅较门槛多6668288bytes，不冒future容量或自动重跑。准确字段/普通绑定冻结只取合同v1.13。完整错误peer拒绝与原控件纠正恢复、PM独立完整链、同一PR最终验收merge和唯一Worker业务验收/自然终态/归档与资源交清仍待完成，无批准产品债。
 
 ## 已交两 P0 入站显式本地单删与独立 Binding #2124
 
