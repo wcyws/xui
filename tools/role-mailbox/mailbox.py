@@ -270,6 +270,8 @@ class Store:
             owner = self.actor(parent)
             if owner["state"] == "accepted":
                 raise ValueError("Manager task already accepted; no new child task")
+            if owner['handoff'] and json.loads(owner['handoff']).get('request_message_id'):
+                raise ValueError('Manager has a pending handoff; finish it before assigning a new task')
             if events.local_gate(self, parent):
                 raise ValueError("Manager chain is paused or closed; no new child task")
             expected = "PM" if kind == "Worker" else "Supervisor"
@@ -286,7 +288,13 @@ class Store:
             if events.local_gate(self, role):
                 raise ValueError("Role chain is paused or closed; no automatic successor")
             if record['handoff']:
-                raise ValueError('Original successor already recorded; inspect that request instead of creating another')
+                pending = json.loads(record['handoff'])
+                if pending['thread_id']:
+                    raise ValueError('Original successor already recorded; inspect that request instead of creating another')
+                if pending['result_path']:
+                    raise ValueError('Original successor request already recorded; inspect its original result')
+                if pending.get('mode') == 'manual':
+                    raise ValueError('Original handoff is manual; use the user-created successor')
             kind, parent = record["kind"], record["parent"]
             if kind == "Supervisor":
                 self.actor(role)
@@ -341,6 +349,11 @@ class Store:
         turn_attempted = False
         try:
             save()
+            if successor and record['handoff']:
+                pending = json.loads(record['handoff'])
+                pending['result_path'] = str(result_path)
+                with self.db:
+                    self.db.execute('UPDATE roles SET handoff=? WHERE id=?', (encoded(pending), role))
             created = rpc.call("thread/start", create)
             result["thread_id"] = created["thread"]["id"]
             result["rollout_path"] = created["thread"].get("path")
@@ -486,6 +499,9 @@ class Store:
     @serialized
     def report(self, role, kind, phase, summary, evidence):
         record = self.actor(role)
+        handoff = json.loads(record['handoff']) if record['handoff'] else None
+        if handoff and handoff.get('request_message_id') and kind == 'delivered':
+            raise ValueError('Pending risk handoff must transfer before delivering the goal')
         if not record["parent"] and kind != "status":
             raise ValueError("Supervisor reports decisions/delivery to the user; mailbox status is local")
         if record["state"] == "accepted":
@@ -493,6 +509,8 @@ class Store:
         if kind == "delivered" and not evidence:
             raise ValueError("Delivery needs an evidence reference for manager review")
         state = {"status": "working", "checkpoint": "working", "blocked": "blocked", "decision": "needs_decision", "delivered": "delivered"}[kind]
+        if handoff and handoff.get('request_message_id'):
+            state = 'needs_decision'
         with self.db:
             self.db.execute(
                 "UPDATE roles SET state=?,phase=?,summary=?,blocker=?,decision=?,evidence=?,updated_at=? WHERE id=?",
@@ -508,6 +526,31 @@ class Store:
                 else:
                     mid = self.message(role, record["parent"], kind, summary, evidence, phase=phase)
         return {"role": self.role(role), "message_id": mid}
+
+    @serialized
+    def request_handoff(self, sender, role, reason, evidence, mode):
+        """Persist an explicit risk decision before a successor is created."""
+        record = self.actor(role) if sender == role else self.child(sender, role)
+        if record['state'] == 'accepted':
+            raise ValueError('Task already accepted; no handoff for a completed goal')
+        if not reason.strip() or not evidence:
+            raise ValueError('A handoff decision needs its concrete reason and evidence reference')
+        recipient = record['parent'] or role
+        if record['handoff']:
+            pending = json.loads(record['handoff'])
+            if not pending.get('request_message_id'):
+                raise ValueError('Original successor already exists; continue its handoff')
+            if (pending['reason'], pending['evidence'], pending['mode']) != (reason, evidence, mode):
+                raise ValueError('Original handoff decision is pending; do not replace it with progress')
+            return {'role': record, 'message_id': pending['request_message_id'], 'recipient': recipient}
+        with self.db:
+            mid = self.message(role, recipient, 'decision', reason, evidence, phase='handoff_requested')
+            pending = {'previous_thread_id': record['thread_id'], 'thread_id': None,
+                       'result_path': None, 'notice_id': None, 'observed_turn': None,
+                       'request_message_id': mid, 'reason': reason, 'evidence': evidence, 'mode': mode}
+            self.db.execute('UPDATE roles SET handoff=?,state=?,decision=?,updated_at=? WHERE id=?',
+                            (encoded(pending), 'needs_decision', reason, now(), role))
+        return {'role': self.role(role), 'message_id': mid, 'recipient': recipient}
 
     def inbox(self, role, attention=False, current=False):
         self.actor(role)
@@ -530,6 +573,13 @@ class Store:
         record = self.role(role)
         if record['handoff']:
             existing = json.loads(record['handoff'])
+            if not existing['thread_id'] and existing['previous_thread_id'] == old:
+                if existing['result_path'] not in (None, pending['result_path']):
+                    raise ValueError('Use the original handoff creation result')
+                pending = {**existing, **pending}
+                with self.db:
+                    self.db.execute('UPDATE roles SET handoff=? WHERE id=?', (encoded(pending), role))
+                return pending
             if any(existing[k] != pending[k] for k in ('previous_thread_id', 'thread_id', 'result_path')):
                 raise ValueError('Another handoff is pending; inspect its original result')
             return existing
@@ -577,6 +627,11 @@ class Store:
     @serialized
     def handle(self, role, mid, note):
         actor = self.actor(role)
+        message = self.one('SELECT * FROM messages WHERE id=? AND recipient=?', (mid, role))
+        source = self.role(message['sender'])
+        handoff = json.loads(source['handoff']) if source['handoff'] else {}
+        if handoff.get('request_message_id') == mid:
+            raise ValueError('Complete the original handoff before handling its decision')
         with self.db:
             self.db.execute(
                 "UPDATE messages SET handled_at=?,handled_by_thread=?,handling_note=? "
@@ -640,8 +695,11 @@ class Store:
             return {'previous_thread': record['thread_id'], 'role': record}
         if self.db.execute('SELECT 1 FROM roles WHERE thread_id=?', (thread_id,)).fetchone():
             raise ValueError('Successor thread is already bound to a role')
-        if record['handoff'] and json.loads(record['handoff'])['thread_id'] != thread_id:
+        handoff = json.loads(record['handoff']) if record['handoff'] else {}
+        if handoff and handoff['thread_id'] not in (None, thread_id):
             raise ValueError('Use the original recorded successor')
+        if handoff and not handoff['thread_id'] and handoff['result_path']:
+            raise ValueError('Inspect the original handoff creation result before takeover')
         previous = closeout.require_transfer(self, role, rpc)
         if (previous['turn'] or {}).get('status') == 'interrupted':
             with self.db:
@@ -657,6 +715,12 @@ class Store:
         with self.db:
             self.db.execute("UPDATE roles SET thread_id=?,cwd=?,updated_at=? WHERE id=?",
                             (info["id"], info["cwd"], now(), role))
+            if handoff and not handoff['thread_id']:
+                # A user-created successor has no create-result file to defer.
+                handoff['thread_id'] = thread_id
+                self.db.execute('UPDATE roles SET handoff=? WHERE id=?', (encoded(handoff), role))
+        if handoff and not handoff.get('result_path'):
+            events.clear_handoff(self, role, rpc, record['thread_id'], thread_id)
         events.push(self, role, rpc)
         return {"previous_thread": record["thread_id"], "role": self.role(role)}
 
@@ -806,6 +870,12 @@ def main():
     p.add_argument("--phase", required=True)
     p.add_argument("--summary", required=True)
     p.add_argument("--evidence", action="append", default=[])
+    p = sub.add_parser('request-handoff', help='Record a concrete risk decision before creating its successor')
+    p.add_argument('--from', dest='sender', required=True)
+    p.add_argument('--role', required=True)
+    p.add_argument('--reason', required=True)
+    p.add_argument('--evidence', action='append', required=True)
+    p.add_argument('--mode', choices=['auto', 'manual'], required=True)
     for name in ("status", "inbox", "outbox", "instructions", "wait", "handle", "accept", "close", "takeover", "attention", "push", "pause", "unpause", "notifications", "review-evidence"):
         p = sub.add_parser(name)
         p.add_argument("--role", required=True)
@@ -897,6 +967,13 @@ def main():
                         result = store.reconcile(args.id, rpc)
             elif args.cmd == "ack":
                 result = store.ack(args.role, args.id, args.stage, args.summary)
+            elif args.cmd == 'request-handoff':
+                result = store.request_handoff(args.sender, args.role, args.reason, args.evidence, args.mode)
+                try:
+                    with RoutedRPC(store.runtime_for, RPC) as rpc:
+                        result['notification'] = events.push(store, result['recipient'], rpc)
+                except (RuntimeError, OSError) as error:
+                    result['notification'] = {'state': 'held', 'reason': str(error)}
             elif args.cmd == "report":
                 result = store.report(args.role, args.kind, args.phase, args.summary, args.evidence)
                 if result["message_id"] and not events.local_gate(store, result["role"]["parent"]):
@@ -975,9 +1052,12 @@ def main():
         finally:
             store.db.close()
     # Write receipts confirm the operation; full text stays in the read surfaces.
-    if args.cmd == 'report':
+    if args.cmd in ('report', 'request-handoff'):
+        handoff = result['role']['handoff']
         result['role'] = {key: result['role'][key] for key in
                           ('id', 'parent', 'thread_id', 'state', 'phase', 'paused', 'updated_at')}
+        if handoff:
+            result['role']['handoff'] = json.loads(handoff)
     elif args.cmd == 'send':
         result = {key: value for key, value in result.items() if key != 'body'}
     elif args.cmd == 'handle':

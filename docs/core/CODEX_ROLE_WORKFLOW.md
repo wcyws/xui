@@ -291,14 +291,25 @@ PM对Worker、Supervisor对Reviewer相同。`close`先核本地证据文件存�
 
 ### 交接共用操作
 
-1. **核原任务与创建权。** 读取稳定Role、原ID/service、合同/Git成果、暂停、原请求/结果与已有继任。PM/Reviewer继任由Supervisor创建，Worker由PM创建，无parent的Supervisor由可运行前任或获授权人工终端创建。用户已创建或已有结果时只核原对象，不create/register替代。执行权、单写者与交回条件只取[DELIVERY](DELIVERY.md#安全交回与换任)。
+1. **核原任务并保留交接决定。** 读取稳定Role、原ID/service、合同/Git成果、暂停、原请求/结果与已有继任。已按[DELIVERY](DELIVERY.md#role-的防漂移与交接)确认当前需要交接、尚无继任结果时，本人或直属管理者先登记；正常自查和将来的手动交接安排不登记：
+
+```sh
+"$RM" request-handoff --from ROLE --role ROLE --reason '具体理解风险及受影响动作' --evidence /path/to/original-task.md --mode auto
+```
+
+管理者代直属下级登记时`--from`为管理者、`--role`为下级；只有本人与直属管理者有权决定。当前交接明确由用户手动完成时用`--mode manual`。工具沿原parent生成decision，无parent则保留本人事项；manual不自动唤醒本人或允许自动create继任，但不暂停原链。它不判断文本风险、不按压缩/时长触发，也不创建继任。
+
+决定复用原handoff记录，普通status/checkpoint保留`needs_decision`和风险来源，不能用delivered、handle或创建新子任务替代交接。attention/status及报告返回待交接事实；真实换绑完成后才能handle原decision，新任继续原任务。重复登记复用原消息，投递unknown只核原请求。已进入交接的同一结果沿下方接续，不重复登记风险或另建台账。
+
+PM/Reviewer继任由Supervisor创建，Worker由PM创建，无parent的Supervisor由可运行前任或获授权人工终端创建。用户已创建或已有结果时只核原对象，不create/register替代。执行权、单写者与交回条件只取[DELIVERY](DELIVERY.md#安全交回与换任)。
+
 2. **创建并登记原接续。** 请求包含原`role`及[创建与启动](#创建与启动)的`create/start`，显式使用允许的最近配置；提示带同一原包、允许路径、停止位置及核验后动作。
 
 ```sh
 "$RM" create --successor --file successor.json --result /path/to/new-successor-result.json
 ```
 
-同一连接创建并启动首turn；原ID先独占落盘，再在消息箱登记旧/新ID与result入口。此时不换绑，不证明准备完成或前任已交回。已有待交接禁止换结果路径再次创建；失败或unknown保留原请求/ID，退出码2含义见创建章节。首turn临时重叠计入并发，不扩PM/Worker业务槽。
+同一连接创建并启动首turn；原ID先独占落盘，再将已登记决定接入旧/新ID与result入口，风险和原decision保留。此时不换绑，不证明准备完成或前任已交回。已记录创建尝试后禁止换结果路径再次创建；失败或unknown保留原请求/ID，退出码2含义见创建章节。首turn临时重叠计入并发，不扩PM/Worker业务槽。
 
 继任按唯一启动链核适用来源、环境、model/effort/权限、真实turn及持久列表，写回原包指定位置。元数据用`thread/read(includeTurns=false)`，最新turn用限定页数的`thread/turns/list`，仅有缺项时定向取items；不加载全量聊天。旧资料只读，不resume旧模型。未换绑前不得冒用稳定Role的report/ack。
 
@@ -329,7 +340,7 @@ PM对Worker、Supervisor对Reviewer相同。`close`先核本地证据文件存�
 
 换绑后单独持久登记旧ID归档、完成本次接续登记，返回实际绑定及`archive.state`。`pending/unknown`只保留归档尾项；继任立即通知直属未收口下级、承接消息并沿原目标继续，不等待归档读回才续派。归档按前节核原ID/cwd/service/终态/队列，原命令重调和checker只续剩余，不以当前新绑定推算旧ID。归档pending不妨碍后续必要换任，原归档对象仍单独保留。
 
-用户已创建且没有create结果时，可显式`takeover --role ROLE --thread NEW_ID`保持暂停；不伪造结果。未有已记录执行权交回的活动前任不能强行接管。该命令只换绑与迁移未处理提醒，不创建下级或默认请求归档，旧ID归档仍需显式请求和读回。原服务/清理不可核时保留原绑定及未知结果；旧元数据因已归档不可访问时由有权者显式unarchive恢复可见性，不改DB绕过。
+用户已创建且没有create结果时，可显式`takeover --role ROLE --thread NEW_ID`保持暂停；尚无继任ID的交接决定在实际换绑后完成，不伪造结果。未有已记录执行权交回的活动前任不能强行接管。该命令只换绑与迁移未处理提醒，不创建下级或默认请求归档，旧ID归档仍需显式请求和读回。原服务/清理不可核时保留原绑定及未知结果；旧元数据因已归档不可访问时由有权者显式unarchive恢复可见性，不改DB绕过。
 
 `instructions`返回原指令、接收thread与回执，新任不得替旧任ack；unknown由原直接上级reconcile，仍找不到就保留。新指令只表达剩余工作，不重放已执行部分。上级换任由稳定Role承接outbox和下级消息，下级照常report原parent，不查或私发历史thread。
 
