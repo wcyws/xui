@@ -6,11 +6,11 @@
 
 已得成果：PM05 C13-F13、原向导/API/typed WG控件及必要current/catalog已集成，PM05索引29/74；PM本人不同原输入正常UI来源、invalid-token保全、Save/同DB-key新PID-profile和whole14已亲验。r5/r6两owner原封输入均有真实WebPush/applied、同Core lifetime、WARP TCPUDP及A/B/center增长和限制拒绝/政策恢复证据；r6错误peer请求wait因RSS止，无实际请求exit/peer拒绝或纠正恢复，完整fit仍未证。既有运行全部唯一原件已独立完整读/hash ACK并精确释放，正常服务/parent/旧树ref保持；固定guard loader源6990b9b6已审，本地测量不冒landing/private成功。准确证据按[原合同](workers/warp-wizard.md)对应版本及本题.local入口复用。
 
-框架main83074c3c已正常集成，PM实际merge35e3141a保六框架路径及PM05 29/74；原Worker稳定取版ID`framework-2149-worker-dea52536`的实际集成commit待回件。最新用户`framework-2149-risk-correction`已纠正“工作段到界/环境形成新段必须换任”，PM以`framework-2149-worker-risk-correction`立即传原Worker；本任无已识别的具体理解受损或判断漂移风险，目标/边界/事实/下一动作可靠，沿原会话继续。阶段、环境材料、压缩或时长不单独触发交接，不拆产品任务/新开验证工作。精确框架修正版发布后按GITHUB继续取版；用户手动Supervisor交接时点/方式保持。
+最终框架文档35f43e55/main90b74557已完整取读并正常merge38f5ab7e，保未提交current和PM05 29/74；原Worker前版实际merge264d0007/纠正ack2161已核，最终稳定取版ID`framework-2149-worker-final-35f43e55`仅一次投递、实际集成commit待原事件。当前理解可靠、无已识别具体风险，沿原会话继续；只有具体理解受损/漂移风险或定向恢复仍不可靠才安全交回，阶段/环境材料/压缩/时长不单独换任。用户手动Supervisor时点/方式保持，不为取版拆任务/新增验证。
 
-原Worker20两材料r7绑定和本地正反例在途，Worker仍持其detached实现树写权；PM持产品/current/catalog和全部远端执行权，无继任创建或执行权release。r3-r6耗尽交回；r7 grant2605a3b3/proposal199aa324现**consumed0/remaining2/active0**，尚无-04 prepare或远端资源。先Worker-input04后PM独立不同input04，各一次串行、全远端PM；224MiB RSS/480MiB child/fresh608MiB及原256MiB tmpfs/128MiB正常余量/swap0/pids96和文件时间限额不变，取版不新增/重置/撤销次数，所有保全边界保持。
+原Worker20已交1e60aefd两材料r7绑定及36本地检查，PM完整核145份原件并本人新36检查通过、769aa02b集成；Worker无在途工具/进程或资源，仍持其detached实现树写权；PM持产品/current/catalog和全部远端执行权，无继任创建或执行权release。r3-r6耗尽交回；r7 grant2605a3b3/proposal199aa324现**consumed0/remaining2/active0**，第一场Worker04本人local prepare及14份全SQLite/实际aux独立审阅已完成，远端尚未分配。先Worker-input04后PM独立不同input04，各一次串行、全远端PM；224MiB RSS/480MiB child/fresh608MiB及原256MiB tmpfs/128MiB正常余量/swap0/pids96和文件时间限额不变，取版不新增/重置/撤销次数，所有保全边界保持。
 
-下一步原20回件由PM独立审真实源/本地证据，再核每owner原封来源新out实际aux含两adapter/immutable manifest及每场fresh，真满足依原r7直接执行，无第二技术审批。完整peer拒绝无direct绕过与原控件纠正Save-Push恢复、PM独立全链、唯一PR最终验收merge和原Worker业务验收/自然终态/归档及资源生命周期仍待完成，不accept/delivered。只有出现具体理解/漂移风险时才原decision安全交回、按原创建权同任务接续；准确在途/取版/授权事实见原合同、本题.local/normal-warp/framework-2149-receipt.json及原消息箱，不造阈值/PASS台账或重验已证成果。
+下一步PM核每owner原封来源新out实际aux含两adapter/immutable manifest及每场fresh，真满足依原r7直接执行，无第二技术审批。完整peer拒绝无direct绕过与原控件纠正Save-Push恢复、PM独立全链、唯一PR最终验收merge和原Worker业务验收/自然终态/归档及资源生命周期仍待完成，不accept/delivered。只有出现具体理解/漂移风险时才原decision安全交回、按原创建权同任务接续；准确在途/取版/授权事实见原合同、本题.local/normal-warp/framework-2149-receipt.json及原消息箱，不造阈值/PASS台账或重验已证成果。
 
 ## 已交两 P0 入站显式本地单删与独立 Binding #2124
 

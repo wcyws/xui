@@ -2,7 +2,7 @@
 
 ## 版本、目标与职责
 
-合同 v1.15（2026-10-21；框架main83074c3c已正常集成，最新用户纠正以具体理解受损/漂移风险判断交接；当前沿原会话继续r7材料，尚未使用0/2/0、r3-r6耗尽；完整peer拒绝/纠正恢复仍未证），原 [Issue #2147](https://github.com/wcyws/xui/issues/2147)，领域 [#5](https://github.com/wcyws/xui/issues/5)，全局 [#1403](https://github.com/wcyws/xui/issues/1403)。唯一 integrating `PM16-2147` 直属稳定 `SUPERVISOR`；唯一正式 `WORKER-PM16-2147` 直属该 PM，没有辅助 agent。PM 保持 `gpt-6.1-sol/max`；Worker 初始 `gpt-6.1-sol/xhigh`、never/full：账户到原完整 Compiler 的跨域接线与受限内存内的真实 Node 隔离需要共同判断，采用允许的一档升档。配置在创建前确定，不打断在途会话换档。
+合同 v1.15（2026-10-21；最终框架main90b74557已正常集成，最新用户纠正以具体理解受损/漂移风险判断交接；当前沿原会话继续r7材料，尚未使用0/2/0、r3-r6耗尽；完整peer拒绝/纠正恢复仍未证），原 [Issue #2147](https://github.com/wcyws/xui/issues/2147)，领域 [#5](https://github.com/wcyws/xui/issues/5)，全局 [#1403](https://github.com/wcyws/xui/issues/1403)。唯一 integrating `PM16-2147` 直属稳定 `SUPERVISOR`；唯一正式 `WORKER-PM16-2147` 直属该 PM，没有辅助 agent。PM 保持 `gpt-6.1-sol/max`；Worker 初始 `gpt-6.1-sol/xhigh`、never/full：账户到原完整 Compiler 的跨域接线与受限内存内的真实 Node 隔离需要共同判断，采用允许的一档升档。配置在创建前确定，不打断在途会话换档。
 
 完整能力目标（必要换任仍沿同任务接续）：正常 Xray 工作区 Generate / 已有账户 Import → 同次来源的 typed WG → 明确 Add 到新 local outbound → 原 WG/Basic 控件 → 原 Save → 同 DB/key、新 Controller PID/browser profile 实际控件回读 → 原完整 Compiler → 原入站 Basic 显式选 outbound ID → 原网页显式 Push / 真实 applied → 该原用户入口经 WARP 出网。Worker 随交可运行材料；PM 独立不同输入本人亲验、同一产品 PR 合并和唯一 Worker 验收/资源交清均属于原目标。没有批准债；注册器、表单、JSON、applied 各自不能替代真实出口。
 
@@ -12,15 +12,15 @@
 
 ## 当前理解、框架取版与接续
 
-框架取版依据为独立 [#2149/PR2150](https://github.com/wcyws/xui/pull/2150)及[用户原文](../../../archive/2026-10-21_USER_ROLE_JOB_SLICING.md)。文档commit dea52536e73d94ccc1bbdaee369f87b0e2c14eb4已合main83074c3cf270a4a1f0f7d09fd87d7528f0c9daff；PM实际正常merge35e3141a39fc2547ff3ed4ef0b4bb1911cc9aca9，六框架路径完整引入、PM_INDEX产品PM05仍29/74，无冲突或产品覆盖。适用完整语义已读，实际取版回执为PM `.local/normal-warp/framework-2149-receipt.json`；原Worker稳定取版指令`framework-2149-worker-dea52536`已同会话投递，实际集成commit待其原事件核实。
+最终框架取版取独立 [#2149/PR2151](https://github.com/wcyws/xui/pull/2151)及[完整用户原文](../../../archive/2026-10-21_USER_ROLE_JOB_SLICING.md)，文档commit35f43e55053a37285872bc3878648e0e34d066f0、main90b7455721655689977c232b1d29f2861531511e。PM已完整读适用生命周期/防漂移/自查/任务决策、GITHUB同步与生命周期、两route和原文/索引，正常merge38f5ab7ed7fa8697f688554e8a94eea718225b61；保三份未提交current原字节及PM05 29/74，六框架路径无冲突。原Worker前版实际merge264d0007与risk纠正ack2161均已PM核；最终稳定取版指令`framework-2149-worker-final-35f43e55`已同原会话仅投递一次，实际最终集成commit仍pending，准确事实只存PM `.local/normal-warp/framework-2149-receipt.json`。
 
-**最新用户纠正优先：** `framework-2149-risk-correction`明确PR2150“工作段到界直接交接/环境形成新段由继任承接”过强，精确框架修正版待发布。任务切片、阶段完成、环境材料变多、压缩和时长均不单独触发换任；只有具体理解受损、判断失真或漂移风险时才安全交回。PM已用稳定指令`framework-2149-worker-risk-correction`传原Worker，撤回仅据工作段/环境增多就必须交回或拆验证工作的要求。此前自动交回文字仅在PM本树未提交，已原位纠正，取版事实保留；无新任务/PR/继任或审批。
+当前规则只取[最终DELIVERY](../../../core/DELIVERY.md#role-的防漂移与交接)：任务切片、阶段完成、环境材料、压缩和时长都不单独换任；目标/约束/事实/下一动作可靠则原会话继续，缺单条事实定向恢复，仍不能可靠判断或已有具体理解受损/漂移风险才原decision安全交回。原纠正实际已收到并沿原ID传Worker，没有继任创建或执行权release。用户明确的手动Supervisor时点/方式保持；取版不拆产品任务/新增验证或重置资源次数。
 
 当前PM能够可靠理解完整目标、输入来源、边界、已验与未验事实及下一动作，未识别具体理解受损或判断漂移风险，沿原会话继续。正常页面/API/typed WG接线、不同原UI来源/invalid-token/Save重开/whole14及r5/r6 TCPUDP/A-B证据按版本复用；仍未证明完整错误peer真实拒绝无direct绕过、原控件纠正Save-Push恢复、完整fit及最终独立全链。完整目标、唯一Role/Issue2147/PR2148、最终独立验收merge和Worker/资源生命周期责任保持，不因框架取版重验或重跑产品。
 
-具体在途仍是原Worker20 `warp-2147-worker-20-r7-exact-binding`，已接受turn01a15c13-9243-7af1-805e-e6425e30718d，源/本地正反例待原事件交回；框架取版与纠正均沿同原thread01a15a9f-1f43-7951-b76a-25858502d8be，不强停工具或重派。Worker为其detached实现树唯一写者，无远端/PM私有输入权；PM独占产品/current/catalog/GitHub及全部远端执行权。未创建继任、未发布执行权release；没有已开始的-04 prepare、远端实例、挂载/cgroup或资源控制待回收，r7 consumed0/remaining2/active0，取版不新增/重置/撤销次数。
+原Worker20 `warp-2147-worker-20-r7-exact-binding`已checkpoint2162交回1e60aefd3c2675b809ad8a098a37d098c514a431，PM完整核145份原件/32独立gate双流exit及整源八literal归一化byte/AST，通过本人新目录36检查后以769aa02b3fe37d85eb90683b8cff9a32a5ec4441集成；其余guard/direct loader/native/五REMOTE/monitor/RPC/collect/ACK及业务不变。Worker没有在途工具/进程或资源，框架和纠正仍同原thread01a15a9f-1f43-7951-b76a-25858502d8be；不强停或重派。Worker为其detached实现树唯一写者，无远端/PM私有输入权；PM独占产品/current/catalog/GitHub及全部远端执行权。未创建继任、未发布执行权release；第一场Worker04本人local prepare及全14份SQLite/实际aux独立审阅已完成，远端实例/挂载/cgroup均尚未分配，r7 consumed0/remaining2/active0，取版不新增/重置/撤销次数。
 
-下一动作仍是PM独立审原20实际源和本地证据，再按各owner原封input/account/DB-key/whole14新out实际prepare，核完整aux含两个adapter/immutable manifest及每场fresh，条件真满足便依r7直接串行执行Worker04→PM独立04，无第二技术审批。若今后有具体理解/漂移风险，沿原decision交清已有成果、未完、在途写入/资源控制和单写者，由有权创建者按同任务规则安排继任，不能提前accept。用户明确的手动Supervisor交接时点/方式保持，本次纠正不重新解释；PM/Worker交接仍按原创建权，不能把阶段完成当成强制换任。
+原20源/本地证据已独立审，准确入口为PM `.local/normal-warp/pm-r7-material-review-safe.json`；下一动作按各owner原封input/account/DB-key/whole14新out实际prepare，核完整aux含两个adapter/immutable manifest及每场fresh，条件真满足便依r7直接串行执行Worker04→PM独立04，无第二技术审批。若今后有具体理解/漂移风险，沿原decision交清已有成果、未完、在途写入/资源控制和单写者，由有权创建者按同任务规则安排继任，不能提前accept。用户明确的手动Supervisor交接时点/方式保持，本次纠正不重新解释；PM/Worker交接仍按原创建权，不能把阶段完成当成强制换任。
 
 ## 适用读取、用户提醒与真实调用链
 
