@@ -357,6 +357,27 @@ repositories:
     adopted: original parser/runtime semantics and official v26.7.28 binary; independent noKernelTun userspace and domainStrategy typed mapping; old Interface and Workers unchanged
     code_copied: false
     runtime_boundary: official asset digest and binary version verified; PM own complete unchanged Compiler artifact gave direct off and WARP on with gVisor in one granted landing comparison, originals independently ACKed and exact resources released; source timeout preserved, full normal Web Push and UDP-accounting acceptance still pending
+
+  normal_core_update_2165:
+    document: docs/pm/PM07/workers/normal-core-update.md
+    verified_at: '2026-10-21'
+    source_index: /work/xui/.worktrees/reviewer-core-update-2164/.local/reference/source-evidence-index.json
+    accepted_source: https://github.com/wcyws/xui/issues/2164#issuecomment-6315369064
+    retained_pinned: {version: '26.7.28', commit: 5ca6f4b7d4dc20a881d4330e498892697627ec0c}
+    additional_fixed_target:
+      version: '26.9.9'
+      tag: v26.9.9
+      commit: 52a412d9e2f5c2a5142b1b4e2ab3771dacb8b120
+      release_id: 385102732
+      prerelease: true
+      linux_amd64: {archive_sha256: 1eb9175d0f0a8f8149c9230a7fc5ae66ce332ed20a53155ce61fe62e3f58b7df, binary_sha256: c4ae6798c38e0e5343b192406746333cd0ba7ff3eb984f8c4b9939dcb68c3f8a}
+      linux_arm64: {archive_sha256: 3e38d72dfc5eb65c91df0e5583e9b6676c32232041da47de6ae73946b526d66c, binary_sha256: c1defe42b6db958a97c5e049a02a00a4baaedaca7b51c1c229f0830e288acef5}
+      verification: fixed public source and official archive-member hashes independently checked; local amd64 version exit0 observed; complete product and network proof pending
+    actual_units: [infra/conf/transport_finalmask.go UDPHop and QuicParamsConfig, infra/conf/transport_security.go REALITY default, infra/conf/wireguard.go Build and ParseWireGuardKey, fixed scoped API and authenticated protocol differences]
+    adopted: one final canonical-and-raw target mapping, meaningful legacy UDP-hop and proxySettings or Freedom strategy rejection, preserved explicit TLS-pin and REALITY inputs, unchanged complete WireGuard model
+    rejected: latest target or arbitrary support, Core-source copy or fork, remoteDNS or new UI defaults, configuration-test as full network or field-consumption proof
+    code_copied: false
+
 - id: 3x-ui
   repository: MHSanaei/3x-ui
   local_path: reference_projects/MHSanaei__3x-ui
@@ -367,6 +388,7 @@ repositories:
   - PM04
   - PM05
   - PM06
+  - PM07
   - PM09
   - PM10
   - PM14
@@ -523,6 +545,23 @@ repositories:
     license_retention: internal/controller/warp/LICENSE.3x-ui
     rejected: global setting or proxy fallback, raw error-secret output, Plus or rotation, fixed tag and final-JSON serializer, duplicate key generator
     actual_api_fact: PM direct single v0a4005 POST and same-account GET both 200 with key-device-config association; not a compiler or tunnel proof
+
+  normal_core_update_2165:
+    document: docs/pm/PM07/workers/normal-core-update.md
+    verified_at: '2026-10-21'
+    commit: 2730e4d071ae7d05225d44930463fccfa89b630e
+    license: GPL-3.0
+    read_only_checkout: /work/xui/reference_projects/MHSanaei__3x-ui
+    complete_functions_read: [internal/web/service/server.go GetXrayVersions, GetXrayVersionsCached, downloadXRay, digest, UpdateXray, internal/web/service/xray.go RestartXray]
+    ui_units_read: [VersionModal and original version-update HTTP handlers]
+    adopted: GetXrayVersions direct request and JSON-buffer release loop adapted to caller context, direct HTTP and exact supported intersection
+    rejected: numeric minimum as compatibility, 15-minute cache or failed-read fallback, arbitrary install or Stop-before-download, force restart and StatsLastValues reset
+    code_copied: true
+    copied_file: internal/controller/coreversions/releases.go
+    license_retained: internal/controller/coreversions/LICENSE.3x-ui
+    license_sha256: 3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986
+    verification: fixed source and complete retained-license byte identity checked against Worker candidate; product integration and independent runtime pending
+
 - id: remnawave
   repository: remnawave/panel
   local_path: reference_projects/remnawave__panel
@@ -703,6 +742,19 @@ repositories:
     systemd_file: src/systemctl/systemctl.c:595-617
     systemd_finding: explicit --property includes empty values; no parser fallback needed
     evidence: docs/pm/PM01/workers/n00-f03-xray-service-1188.md
+
+  normal_core_update_2165:
+    document: docs/pm/PM07/workers/normal-core-update.md
+    verified_at: '2026-10-21'
+    commit: e741a4f56d368afbb9e5be3361b40c4552d3710d
+    license: GPL-3.0
+    fixed_public_file: /work/xui/.worktrees/reviewer-core-update-2164/.local/reference/install-release.sh
+    complete_functions_read: [root_and_os_arch_checks, get_latest_version, download_xray, decompression, install_xray, start_xray, stop_xray, main]
+    adopted: environment and native-architecture or fixed-download comparison; existing XUI Bootstrap, InstallCore, TestConfig, Bind and Start providers reused
+    rejected: entire installer, latest selection, overwrite and stop-before-download, geodata or systemd-dropin changes, auto-enable or restart and retry
+    code_copied: false
+    verification: fixed public script relevant complete functions read; no script execution or host-global installation claimed
+
 - id: lego
   repository: go-acme/lego
   local_path: reference_projects/lego-autonomy-20260912

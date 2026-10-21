@@ -44,7 +44,7 @@
 | PATCH | `/api/v1/nodes/{node}/clients/{client}` | C02-F31 | C09-F05 | PM04 |
 | POST | `/api/v1/clients/{id}/traffic/reset` | C02-F32：bodyless，path唯一目标/common envelope | C23-F08：HTTP202真实queued九字段Task（client.traffic.reset）；提交后原F12，原Task GET手动读本次安全结果 | PM10；[完整reset/Task合同](../pm/PM10/workers/client-b-reset.md) |
 | GET | `/api/v1/nodes/{id}/runtime` | C02-F33 | C18-F07 | PM07 |
-| POST | `/api/v1/nodes/{id}/core/install` | C02-F34 | C18-F04 | PM07 |
+| POST | `/api/v1/nodes/{id}/core/install` | C02-F34，strict `{version}` | C18-F04，受理前fixed plan/真实Node/依赖，原202 queued Task | PM07；[#2165 正常版本合同](#正常-core-版本更新-2165)，与Save/Push分开 |
 | GET | `/api/v1/nodes/{id}/traffic` | C02-F37：bodyless/path唯一目标 | C23-F04：按需SSH持久四scope与read_at；不采集/入账 | PM10；[完整合同](../pm/PM10/workers/node-a-traffic.md) |
 | POST | `/api/v1/nodes/{id}/traffic/reset` | C02-F38：bodyless/path唯一目标 | C23-F06：HTTP202原queued九字段Task；手动读取本次commit与执行结果 | PM10；[完整合同](../pm/PM10/workers/node-a-traffic.md) |
 | GET | `/api/v1/clients/{id}/traffic` | C02-F40：bodyless/common envelope | C23-F05：同库身份检查→原Ledger；Usage空/零与全部水位 | PM10 |
@@ -106,9 +106,19 @@
 | POST | `/api/v1/nodes/{id}/restore/preview` | C02-F01 recovery adapter | C27-F04附属预检 | multipart恰一file/no query → 只读完整包/目标/全部成员身份Binding/依赖核对与缺口说明，零Task/有效状态替换 |
 | POST | `/api/v1/nodes/{id}/restore` | C02-F01 recovery adapter | C27-F04 | 同一原file及唯一文本previous_instance_stopped=true，重新预检 → 202原node.restore九字段Task、准确NodeID |
 | GET | `/api/v1/nodes/{id}/restore/{taskID}/state` | C02-F01 recovery adapter | C27-F04附属原结果读取 | bodyless/no query → 按原Task/Node/包hash核对的Node安全收据；只读，不重放prepare/import，不改旧Task历史 |
-| GET | `/api/v1/core/versions` | C02-F01领域adapter | C18-F01 | PM07；无 → versions |
-| GET | `/api/v1/core/versions/official` | C02-F01领域adapter | C18-F02 | PM07；无 → versions |
+| GET | `/api/v1/core/versions` | C02-F01领域adapter，bodyless | C18-F01 | PM07；fixed两目标 `{versions,read_at}`，完整字段见[#2165](#正常-core-版本更新-2165) |
+| GET | `/api/v1/core/versions/official` | C02-F01领域adapter，bodyless | C18-F02 | PM07；本次默认一页 `{repository,versions,read_at}`，完整字段见[#2165](#正常-core-版本更新-2165) |
 | DELETE | `/api/v1/nodes/{id}/core/versions/{version}` | C02-F01领域adapter | C18-F08 | PM07；version → Task |
+
+### 正常 Core 版本更新 #2165
+
+唯一完整行为/错误/材料与PM独立亲验取 [normal-core-update](../pm/PM07/workers/normal-core-update.md)，当前进度以该合同为准。支持GET返回 `{versions:[{version,tag,source_commit,prerelease,release_id}],read_at}`，只固定26.7.28@5ca6f4b7与26.9.9@52a412d9；官方GET为本次GitHub默认一页 `{repository:"XTLS/Xray-core",versions:[{tag,prerelease,published_at,supported}],read_at}`，supported仅固定集合相交，无cache/fallback/分页/任意URL。官方标签不是运行支持证据。
+
+安装POST严格单对象 `{version:"26.9.9"}` 或同两fixed bare/v-tag；非法shape/null/unknown/目标沿原400，缺真实Node404/依赖503，在受理前零Task/SSH。正常同DB/Task/Dispatcher/shared authenticated-trust SSH冻结private plan给 `xnode core install --json` stdin；Node原生root/Debian12或13/amd64或arm64自下载fixed archive，先digest后候选exec/实际version、原InstallCore独占发布。安装不Stop/Bind/Save/Apply或推进applied，旧不同文件不覆盖；正常Node须已有本题原release脚本构建的CLI/Agent，旧端不支持真实失败。
+
+原九字段Task kind/log source为 `node.core.install`；payload仅 `node_id/core_type/version/release_id/source_commit/plan_id/phase/outcome/architecture/archive_sha256/binary_path/binary_sha256/actual_version/installed/ssh_exit_code/error_code`。未观察字段null，phase `probe/download/verify_archive/install/complete`、outcome `queued/installed/reused/failed/partial/unknown`；完整成功installed=true新发布/false可信复用，缺/错receipt不成功，已知安装后反馈或持久失败保事实与cause。原存储success仍由HTTP GET投影succeeded，unknown不重放。安全stage/error映射与Feedback原stream/sequence取完整合同，不记录private stdin/auth/config。
+
+正常面板局部Submit只 `core.target_version`，保core.type/APIAddress及其它字段；原显式Save保存，原显式Push编译并在同一owner选择可信已装目标与真实loaded唯一cfg。check/apply真实version/path/hash配本次Enforcement/boot/revision，跨binary先核旧trusted pair/full confirmed source；失败仅原一次旧pair/恢复时当前limits/now Restore，unknown不覆原source。Cancel确认前零POST，Node/API/selection/ABA/unmount隔离迟到，pending至POST实际settle；接受后关闭只UI失效。原Task/Node detail/GET Draft按各自来源回看，runtime.status/删除版本等planned条目不由本题宣称已交。
 
 ### 正常单层 VLESS+RAW+REALITY Relay #2143
 
@@ -525,7 +535,7 @@ commit后HTTP200 common data精确四字段：`node`为原Go-cased `{ID,Alias,Ho
 | `state.import` | N02-F21 | N12-F04准备交回 | restore_id/package_path → 当前一致staging并冻结；handler不停止/等待自己的Agent，最终N12-F05离线安装由外层CLI执行 |
 | `events.list` | N02-F22 | N12-F02 | Read events |
 | `events.ack` | N02-F23 | N12-F03 | Ack events |
-| `core.install` | N02-F03领域adapter | N07-F02 | version/source → InstallResult |
+| `core.install` | N02-F03薄领域adapter | N07-F02 | 本题CLI从private frozen stdin准备两fixed native archive/摘要；原信封返回可信version/path/hash及installed，失败原cause/data保留；下载在连续owner外，零Apply/Stop |
 | `core.version-delete` | N02-F03领域adapter | N07-F07 | version → result |
 | `traffic.policy.apply` | N02-F03领域adapter | N08-F04 | 独立A额度/mode及明确reset_policy五字段请求（严格旧四字段仍读且保计划）→ 原八字段安全保存/适用/执行结果；B沿独立eligibility命令 |
 | `traffic.eligibility.apply` | N02-F03领域adapter | N01-F03连续owner→N08-F04/F01/F05 | 精确六字段 → 独立资格保存/当前source适用性/本次执行事实，详见下方#1809合同 |
@@ -639,7 +649,7 @@ Node request 为NDJSON：`schema_version:"command.xui/v1"`、`request_id`、`com
 
 `snapshot` 的实际返回 `data.schema_version="snapshot.xui/v1"` 版本化整个五段观察；它与请求的 `command.xui/v1` 独立。C22-F03 只接受实际返回的已支持版本，缺/未知版本报错，不以请求版本补齐。五段 `value/duration_ns/error` 保留来源类型、int64 纳秒、null或原错误文本；NodeObservation 与三字段 readiness 分离，解析成功不代表 ready/applied。公共 CommandResponse 信封不变。
 
-[#2075](../pm/PM09/workers/node-online-observation.md)的可缺 `xray_online` 沿同一 `value/duration_ns/error`：成功value含 `node_id/source/revision_id/core_type/core_version/observed_at/client_ids`，source固定 `xray.stats.GetAllOnlineUsers`，当前Core/version为xray/26.7.28，ClientID原值排序去重且成功空为[]。只在原owner亲历安装来源、实际有效flag与同代已核且RPC成功时可消费；旧缺段/未启用/来源缺证/跨代/未知key/RPC失败独立不可用，畸形只隔离本段。安全原因限 `source_unavailable/not_enabled/unsupported/generation_changed/read_failed/identity_unknown/invalid` 的xray_online前缀，内部cause保留，不公开IP/boot/file/API/credential。原polling/同库raw/latest及历史raw自然保段，成功NodeID按完整保存/安全详情共用guard核实际目标；HTTP安全value失败为null、duration_ns为精确十进制string，CLI仍原int64。Dashboard原同份Node detail GET显示列表长度为身份数及原observed_at/received_at/read_at，不跨Node求和冒人数，该#2075来源片不新增endpoint/调度/表；当前每Node在线身份历史由[#2077](../pm/PM09/workers/node-online-history.md)沿原resource-history/Statistics资源面板消费；读取不采集/恢复/改window或blocked，不以RuntimeConfirmation/配额成功作在线定义，新flag不加入原流量/Apply gate。
+[#2075](../pm/PM09/workers/node-online-observation.md)的可缺 `xray_online` 沿同一 `value/duration_ns/error`：成功value含 `node_id/source/revision_id/core_type/core_version/observed_at/client_ids`，source固定 `xray.stats.GetAllOnlineUsers`；#2165限定增加xray/26.9.9@52a412d9，旧26.7.28@5ca6f4b7保持，实际新目标支持进度取唯一合同。ClientID原值排序去重且成功空为[]。只在原owner亲历安装来源、实际有效flag与同代已核且RPC成功时可消费；旧缺段/未启用/来源缺证/跨代/未知key/RPC失败独立不可用，畸形只隔离本段。安全原因限 `source_unavailable/not_enabled/unsupported/generation_changed/read_failed/identity_unknown/invalid` 的xray_online前缀，内部cause保留，不公开IP/boot/file/API/credential。原polling/同库raw/latest及历史raw自然保段，成功NodeID按完整保存/安全详情共用guard核实际目标；HTTP安全value失败为null、duration_ns为精确十进制string，CLI仍原int64。Dashboard原同份Node detail GET显示列表长度为身份数及原observed_at/received_at/read_at，不跨Node求和冒人数，该#2075来源片不新增endpoint/调度/表；当前每Node在线身份历史由[#2077](../pm/PM09/workers/node-online-history.md)沿原resource-history/Statistics资源面板消费；读取不采集/恢复/改window或blocked，不以RuntimeConfirmation/配额成功作在线定义，新flag不加入原流量/Apply gate。
 
 #2143 online 只排除同代可信 service map 精确命中的官方 Core stat key；其它未知 key 仍为 identity_unknown/unavailable，不能按前缀或 UUID 泛化跳过。普通 client_ids 的安全 wire 与原历史观察语义不变。
 

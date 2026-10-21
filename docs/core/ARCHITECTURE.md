@@ -241,6 +241,8 @@ Bootstrap、普通 Push、Core 重启、证书重载和状态恢复均须重施�
 
 #1823 运行确认由同 owner 串行只读处理，只承认本人整体成功 Apply 的有效连续窗口；正常无错周期/A/B 可延续，重启、失效或恢复窗口不补原 Push。以当前 effective 策略、已提交准确 counter 和 now 纯 F01 比对已执行 plan，再核真实 Core/boot/文件/API/handler/用户及结束 now/boot；读取不采集、执行或安排恢复。PM09 经 snapshot 独立 typed 扩展、CLI/SSH/parser 提供安全事实，PM07 仅在本次 observeUnknown 完整匹配私有 plan 时调用原 applied writer 并返回 nil。原回包、真实失败/partial 和五段观察保持独立；无持久或跨调用成功 cache。合同与验收进度见 [唯一任务](../pm/PM09/workers/runtime-confirmation.md)。
 
+[#2165 正常 Core 更新](../pm/PM07/workers/normal-core-update.md)保持这一个 owner。下载/可信安装在窗口外，由原 SSH→CLI→UDS→InstallCore 完成，安装不绑定/重启服务。独立 Apply 在原收到 Bundle 验证后选择两固定可信已装目标，仍使用真实 loaded config；跨 binary 先核旧 loaded pair 与完整 confirmed source/Running 配对。原 check/apply receipt 记录实际目标 version/path/hash，成功整体回包须与 Enforcement.Core、boot 和 requested revision 相符。check 成功后失败只原一次 Restore，传旧 pair/source 与恢复时当前限制/now；unknown 不补旧 ID 或覆盖旧 source。Compiler 目标映射集中于 final canonical/raw 后、maps/trace/JSON 前，原保存模型与旧目标 wire 保留；不加入下载到 Apply、第二配置库或新 mutation owner。当前实现/亲验进度取唯一合同。
+
 生产贡献polling在原F11事务成功后，以snapshot distinct ClientID（含duplicate/迟报）读取当前全局B和全部当前Binding候选，经共享SSH Run固定命令+JSON stdin、CLI/UDS进入同owner。资格按成功保存顺序存在同NodeDB精确metadata key，内容ID仅关联；保存和执行分开。effective reader/新Push安装前resolver覆盖已收F12，未接者才用匹配Bundle种子；raw Bundle/source保留，同次effective执行成功后才提交完整策略。逐Node保存/适用/执行或partial/error/未知回到production Store，失败不丢已入账及其他节点事实；无新账本/序号/outbox/成功cache。完整合同与证明见[#1809任务](../pm/PM10/workers/client-eligibility-sync.md)。
 
 `go.mod` 由 PM00 维护整体一致性，但其他 Go PM 可以为本领域加入必要的直接依赖，不需要等待专门审批；避免顺手升级无关依赖即可。`web/package.json` 由 PM16 维护。

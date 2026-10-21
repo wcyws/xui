@@ -125,6 +125,8 @@ Xray 专有配置与 API 只能留在 Xray adapter 内。为未来 sing-box 保�
 Bundle 的共享边界使用 Core 类型判别和通用 Core 配置组件，不以 `XrayJSON` 作为跨模块 API；现有 Xray
 compiler/runtime Function 仍是 P0 adapter 的实现，不因此改名或扩大为完整多 Core 能力。
 
+正常 Xray 版本更新按 [#2165 唯一合同](../pm/PM07/workers/normal-core-update.md)冻结，当前实现与亲验尚在进行。保留固定 `26.7.28@5ca6f4b7`，限定新增 `26.9.9@52a412d9`：支持列表与本次官方发布列表分开，官方 tag 不推导兼容。已有 Node 的可信安装由本题 CLI/Agent 经节点原生架构自下载、摘要/实际版本验证与独占发布完成；安装、原局部目标 Submit/显式 Save、显式 Push 分开。Push 只选可信已装 binary，保唯一运行 cfg、完整原 source 与当前 A/最近 B/expiry；跨 binary 前核旧可信 pair/source，失败沿原一次旧 pair/current limits 恢复。没有自动升级/Save/Push、任意版本/URL/架构或第二安装/部署状态源。完整错误、兼容与证明范围取合同，未完成部分不称已支持。
+
 ## Agent 配置合同
 
 `xnode-agent` 必须从 `/etc/xui/agent/config.json` 读取配置；文件缺失、不可读或无效时启动失败，不从环境
@@ -237,12 +239,12 @@ health adapter 仍检查 `xray.service`。
 
 - 原始 v2.0 要求保留 `allowInsecure`，因此 XUI 的 TLS 保存模型必须继续承载该字段，不能删除、改名或在
   round-trip 中静默丢失。
-- 当前唯一 pinned runtime 是 Xray-core `v26.7.28@5ca6f4b7`。该版本仍解析 `allowInsecure`，但值为
+- 原 pinned runtime 是 Xray-core `v26.7.28@5ca6f4b7`；#2165 的新增固定 `v26.9.9@52a412d9` 同样保留此保存字段。两版仍解析 `allowInsecure`，但值为
   `true` 时明确返回 removed-feature error，并要求改用显式 `pinnedPeerCertSha256` 或
   `verifyPeerCertByName`；两种替代字段不是 `allowInsecure` 的等价默认值，XUI 不得自动生成、代填或改写。
 - 因此 C15-F03 对当前 pinned runtime 的映射固定为：`false` 不输出旧 wire field；`true` 返回稳定 typed
   unsupported/version-mapping error 和零输出。renderer 仍分别保留显式 pin/name、证书路径及其他已授权 TLS
-  字段，不得静默忽略、伪装成功或放宽证书验证。若未来新增其他 Xray target version，再由版本 capability
+  字段，不得静默忽略、伪装成功或放宽证书验证。其他 Xray target version 再由版本 capability
   映射决定其 wire 行为。
 
 这是既有产品保存合同到 pinned runtime 的技术版本映射，不是新的用户业务选择。

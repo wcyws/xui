@@ -62,7 +62,7 @@ reference_projects/<owner>__<repository>/
 | PM04 | Client/Binding | Remnawave 的多节点 Client 关系；3x-ui 的 Client 字段和交互 |
 | PM05 | Xray IR/Protocol | Xray-core 为权威；3x-ui 用于字段覆盖查漏 |
 | PM06 | Stream/Security/Compiler | Xray-core 的最终语义；3x-ui 的现代字段呈现和 round-trip |
-| PM07 | Controller Deployment | Xray-install 的版本/目录；Xray-core 的配置测试和进程参数 |
+| PM07 | Controller Deployment | 3x-ui 固定源码的官方release JSON列表（直接移植保GPL，拒cache/fallback/Stop-first）；Xray-install 的env/download/目录比较；Xray-core 两固定目标的配置/进程与版本差异；准确采用取[#2165](../pm/PM07/workers/normal-core-update.md#reference-与直接依赖) |
 | PM08 | Node Core/单配置 Apply | Xray-core 的配置测试、进程/Stats/API；Xray-install 的 service/FHS；单配置结果按 PRODUCT，不恢复旧双 Slot |
 | PM09 | Telemetry/Dashboard | Remnawave 的多节点状态聚合；3x-ui 的常用状态与统计展示 |
 | PM10 | Traffic/Quota | Xray-core 的 Stats；Xboard 的跨节点用户累计/资格同步；3x-ui 的流量/到期表达；节点 A 须本地执行，不照搬隐藏订阅。Node A 显式 fixed 的实际固定源/采用取舍见下方及 [#2048 唯一合同](../pm/PM10/workers/node-a-auto-cycle.md#reference-实读与采用) |

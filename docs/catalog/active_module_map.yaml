@@ -416,7 +416,7 @@
   - C15-F01
 - pm: PM07
   title: Controller Deployment & Push Planning
-  outcome: 中心固定本次配置并编译上传，显式Push唯一运行配置，按实际应用结果记录状态。
+  outcome: "中心固定本次配置并编译上传，显式Push唯一运行配置，按实际应用结果记录状态。#2165正常Core两fixed支持/官方观察/可信安装、局部目标Save与显式Push实际pair-current limits-必要恢复为一个结果，永久owner不变，当前交付进度取normal-core-update合同。"
   wave: Wave 3
   function_count: 18
   function_points: 66
@@ -446,6 +446,7 @@
   - internal/contracts/bundle
   - internal/controller/coreversions
   - internal/controller/deployment
+  - internal/controller/httpapi/coreversions
   - internal/controller/httpapi/deployment
   - internal/controller/httpapi/slots
   implementation_dependencies:
@@ -458,6 +459,7 @@
   references:
   - XTLS/Xray-install
   - XTLS/Xray-core
+  - MHSanaei/3x-ui
   reference_policy: targeted_only
   first_three_functions:
   - C18-F01
