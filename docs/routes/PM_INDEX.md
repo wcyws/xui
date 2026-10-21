@@ -29,9 +29,9 @@ PR分支可能比main上的PM README更新，必须结合exact head、实际代�
 
 ## PM 执行责任
 
-1. 从自己的 README、active catalog 和 live tracking 取得领域范围与路径，按 [DELIVERY 的任务决策与完成边界](../core/DELIVERY.md#任务决策与完成边界)核能力授权、依赖和冲突，冻结可验收结果。普通技术按[参考顺序](../user/USER_REQUIREMENTS.md#参考项目与提问顺序)解决；真实范围/ownership或关键业务冲突给出反证，沿 PM→Supervisor 上报，仅停冲突部分。
+1. 从自己的README、active catalog和live tracking取得领域范围与路径，按[任务决策边界](../core/DELIVERY.md#任务决策与完成边界)核能力授权、依赖和冲突，冻结可验收结果，并按[工作段规则](../core/DELIVERY.md#role-的防漂移与交接)安排本人及Worker交回点；返修或环境工作改变原切片时原位重划。普通技术按[参考顺序](../user/USER_REQUIREMENTS.md#参考项目与提问顺序)解决；真实范围/ownership或关键业务冲突给出反证，沿PM→Supervisor上报，仅停冲突部分。
 2. 按 [PM 与 Worker 的工作方式](../core/DELIVERY.md#pm-与-worker-的实际工作方式)管理唯一未收口 Worker；创建/恢复取 [WORKFLOW 对应动作](../core/CODEX_ROLE_WORKFLOW.md)，能力冻结和集成证据按[检查点](../core/DELIVERY.md#能力检查点)报告。重要提醒先读 attention，依[消息分类](../core/DELIVERY.md#空闲等待与唤醒)处理和等待。
-3. 亲自完成约定关键路径的独立验收、产品合并、领域文档及 Worker 生命周期/资源收口，具体责任取上述工作方式和 [GITHUB](../core/GITHUB.md)。整个能力目标完成才 delivered；中间结果沿原目标继续。
+3. 承担约定关键路径的独立验收、产品合并、领域文档及Worker生命周期/资源收口，具体责任取上述工作方式和[GITHUB](../core/GITHUB.md)。整个能力目标完成才delivered；本任工作段到界但目标未完时按[安全交回](../core/DELIVERY.md#安全交回与换任)用decision交回，由同任务继任继续，责任不转给Supervisor代做。
 4. 文档修改与验收按[文档责任](../core/DELIVERY.md#文档与完成责任)整体整理 README/PLAN、任务及下游交接。普通接口直接与对应 PM 对齐；本人或 Worker 换任、换账号时读 [DELIVERY 读取范围](../core/DELIVERY.md#读取范围)及[继任操作](../core/CODEX_ROLE_WORKFLOW.md#同任务继任与账号切换)。
 
 ## Worker 任务说明模板
@@ -39,7 +39,7 @@ PR分支可能比main上的PM README更新，必须结合exact head、实际代�
 在 `docs/pm/<PM>/workers/` 保存可独立执行的行为合同，实现方法交Worker；收到反证按DELIVERY明确决定并原位修订，不另开任务逃避纠偏。不粘贴通用规则或全部历史。模板按任务删去不适用项：
 
 ```text
-本Role用户要求/提醒摘要及来源 / 可验收结果 / Function IDs / 对能力目标的作用 / 后继owner与未完成边界：
+本Role用户要求/提醒摘要及来源 / 可验收结果 / Function IDs / 对能力目标的作用 / 本任工作段与交回点 / 后继owner与未完成边界：
 直接上级 / Issue与tracking / 唯一branch或PR / 已分配cwd、branch或detached、冻结基线：
 运行证据入口（配置/理由、启动、暂停/恢复、取版回执） / 本人、上级消息箱标识：
 输入输出 / 真实provider-consumer / 完整适用合同 / PRODUCT与ARCHITECTURE章节：
