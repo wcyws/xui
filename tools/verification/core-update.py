@@ -504,6 +504,7 @@ with sqlite3.connect(%r,timeout=1) as d:
         starts=[r for r in calls if r['command']=='start'];stops=[r for r in calls if r['command']=='stop']
         assert len(starts)==2 and len(stops)==2 and starts[0]['loaded'][-4]==('/opt/xui/cores/xray/'+NEW+'/xray') and starts[1]['loaded'][-4]==runtime['executable'],'not exactly one candidate Start and one original Restore'
         assert self.command_node('cat '+shlex.quote(source_path),'old-recovery-source-after')==old_source
+        self.assert_recovered_effective(runtime,json.loads(old_source),recovery['Enforcement'])
         db=self.node_db('old-pair-recovery-record');assert db['running_config']==[{'singleton_id':1,'source_revision_id':'','requested_revision_id':result['payload']['revision_id'],'running_revision_id':old_revision,'core_type':'xray','core_version':OLD,'binary_path':runtime['executable'],'config_path':self.remote+'/var/active.json','runtime_state':'restored','status':'failed'}]
         self.accounting('after-old-pair-recovery');self.save('recovery-exact-window.json',{'started_at':started,'finished_at':stamp(),'calls':calls,'requested_revision':result['payload']['revision_id'],'restored_revision':old_revision,'original_failure':receipt['error'],'source_sha256':hashlib.sha256(old_source).hexdigest(),'enforcement':recovery['Enforcement']})
         meta={r['key']:r['value'] for r in db['node_meta']}
@@ -514,6 +515,16 @@ with sqlite3.connect(%r,timeout=1) as d:
         for proto in ['vless','hy2']:self.connection(proto,proto+'-recovery-B0-denied',False)
         self.limits('B',{'quota_bytes':self.f['b_quota_bytes']},'clear-recovery-B0');self.push('new-after-recovery')
         self.assert_pair(self.task_from_last('new-after-recovery'),'new-after-recovery')
+    def assert_recovered_effective(self,runtime,source,enforced):
+        assert source['manifest']['components']==source['components'] and source['manifest']['core_version']==OLD
+        components={r['kind']:r['json'] for r in source['components']};assert set(components)=={'core-config','traffic-policy'}
+        effective=copy.deepcopy(components['core-config'])
+        identities={r['xray_user_stat_identity']:r['client_id'] for r in components['traffic-policy']['client_identities']}
+        allowed={r['Scope']['ID']:r['Allowed'] for r in enforced['Recorded'] if r['Scope']['Type']=='client'}
+        for inbound in effective['inbounds']:
+            if inbound['protocol'] in ['vless','hysteria']:inbound['settings']['clients']=[r for r in inbound['settings']['clients'] if allowed[identities[r['email']]]]
+        assert runtime['effective_config']==effective,'restored unique cfg differs from complete old source and recovery-time restrictions'
+        assert enforced['Core']=={'Binary':runtime['executable'],'ConfigPath':self.remote+'/var/active.json'} and enforced['RevisionID']==source['manifest']['revisionId'] and enforced['Complete']
     def task_from_last(self,name):return json.loads((self.out/(name+'-result.json')).read_text())
     def service_calls(self,name):
         raw=self.command_node('cat '+shlex.quote(self.remote+'/service/calls.jsonl'),name);return [json.loads(line) for line in raw.splitlines()]
