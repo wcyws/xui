@@ -638,6 +638,7 @@ try {
     method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}',
   }]]);
   const compilation = {
+    service_identities: null, relay_outbounds: null,
     node_id: nodeId, core_type: 'xray', target_version: 'explicit', api_address: '127.0.0.1:19085',
     config: rawValue, json: rawValue,
     client_identities: [{ ClientID: 'client-a', CoreEmail: 'stat-a' }],
