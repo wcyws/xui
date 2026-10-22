@@ -413,15 +413,22 @@ with sqlite3.connect(%r,timeout=1) as d:
             raw=self.command_node(quoted_python(ready),'lifecycle-Core-ready',check=False)
             if not raw.strip():return False
             snapshot=json.loads(self.command_node('xnode snapshot --json','lifecycle-Agent-ready',check=False))
-            confirmation=snapshot.get('data',{}).get('runtime_confirmation',{}).get('value')
-            return snapshot.get('ok') and confirmation and confirmation['confirmed'] and confirmation['core_boot_id'].startswith(str(int(raw))+':') and confirmation['limits']['node_quota_bytes']==0
+            data=snapshot.get('data',{});live=data.get('xray',{}).get('value');online=data.get('xray_online',{}).get('value')
+            # Automatic recovery intentionally is not a newly confirmed Push.
+            # Require live Core and rebuilt online source, then check actual
+            # persisted current A/decisions and effective users below.
+            return snapshot.get('ok') and live and live['runtime']['pid']==int(raw) and online and online['core_version']==NEW and online['revision_id']
         wait_for(rebuilt,15,'Agent rebuilt a real Core')
         actual=self.runtime('A0-after-lifecycle-runtime');assert actual['pid']!=before_runtime['pid'] and actual['binary_sha256']==NEW_HASH
         self.command_node('/opt/xui/cores/xray/'+NEW+'/xray api statsquery --server=127.0.0.1:'+str(self.f['api_port']),'lifecycle-live-nonreset-api')
         self.snapshot('lifecycle-current-observation')
         for proto in ['vless','hy2']:self.connection(proto,proto+'-lifecycle-A0-denied',False)
         after=self.node_db('A0-after-lifecycle')
-        assert before['current_traffic_policy']==after['current_traffic_policy'];self.accounting('after-Agent-lifecycle')
+        assert before['current_traffic_policy']==after['current_traffic_policy']
+        meta={r['key']:r['value'] for r in after['node_meta']};assert json.loads(meta['traffic.node_quota'])['node_quota_bytes']==0
+        assert all(r['allowed']==0 for r in after['enforcement_states'] if r['scope_type'] in ['node','inbound','client'])
+        assert all(not r['settings']['clients'] for r in actual['effective_config']['inbounds'] if r['protocol'] in ['vless','hysteria'])
+        self.accounting('after-Agent-lifecycle')
         self.limits('A',{'quota_bytes':self.f['a_quota_bytes'],'node_usage_mode':'sum_in_out'},'restore-A')
         for proto in ['vless','hy2']:self.connection(proto,proto+'-restored-allowed')
     def failures(self):
