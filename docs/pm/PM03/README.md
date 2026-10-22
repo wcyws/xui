@@ -97,6 +97,8 @@
 
 ## 当前领域合同
 
+- [#2165 已有Node Core安装](../PM07/workers/normal-core-update.md#httptasknode-安装)复用原authenticated/trust C05-F04 Run（stdin及完整分离stdout/stderr回包，非实时RunStream sink）与一次Task Dispatcher，private frozen plan经stdin交本题 `xnode core install --json`；native架构在Node自下载固定官方archive、执行前校验。安装不更新CLI/Agent、不Stop/Save/Push；旧command不支持与反馈/receipt失配按真实阶段失败/partial/unknown保留。正常Node须先有本题正常release脚本构建的CLI/Agent；PM用该正式产物独立核真实stdin/SSH exit0与原Task生产链，旧端unsupported和unknown不重放边界保持。
+
 - Bootstrap二进制由节点自行下载并校验，按已决 `amd64`/`arm64` 产物选择；PM01提供构建产物，PM03通过远程命令执行节点侧下载/校验，不将SFTP上传改为Bootstrap主流程。
 
 - Bootstrap只完成节点接管和运行基础，配置由中心保存并经 PM07显式 Push；SSH/SFTP是传输，不反向把节点手工配置合并回中心。

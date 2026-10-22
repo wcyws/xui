@@ -22,18 +22,21 @@ type CoreInstallInput struct {
 	Version       string
 	Archive       string
 	ArchiveSHA256 string
+	BinarySHA256  string
 	// Root relocates the installation for isolated tests; empty is production.
 	Root string
 }
 type CoreInstallResult struct {
-	Binary    string
-	SHA256    string
-	Installed bool
+	ArchiveSHA256 string
+	Binary        string
+	SHA256        string
+	Installed     bool
+	ActualVersion string
 }
 
 func InstallCore(ctx context.Context, input CoreInstallInput) (CoreInstallResult, error) {
 	var out CoreInstallResult
-	if input.Type != "xray" || input.Version != "26.7.28" {
+	if input.Type != "xray" || (input.Version != "26.7.28" && input.Version != "26.9.9") {
 		return out, errors.New("unsupported Core/version")
 	}
 	want, err := hex.DecodeString(input.ArchiveSHA256)
@@ -49,8 +52,9 @@ func InstallCore(ctx context.Context, input CoreInstallInput) (CoreInstallResult
 	if _, err := io.Copy(digest, f); err != nil {
 		return out, err
 	}
+	out.ArchiveSHA256 = hex.EncodeToString(digest.Sum(nil))
 	if !bytes.Equal(digest.Sum(nil), want) {
-		return out, errors.New("core_archive_digest_mismatch")
+		return out, ErrCoreArchiveDigestMismatch
 	}
 	info, err := f.Stat()
 	if err != nil {
@@ -58,19 +62,19 @@ func InstallCore(ctx context.Context, input CoreInstallInput) (CoreInstallResult
 	}
 	archive, err := zip.NewReader(f, info.Size())
 	if err != nil {
-		return out, err
+		return out, fmt.Errorf("%w: %w", ErrCoreArchiveInvalid, err)
 	}
 	var entry *zip.File
 	for _, file := range archive.File {
 		if file.Name == "xray" {
 			if entry != nil {
-				return out, errors.New("duplicate Core executable")
+				return out, fmt.Errorf("%w: duplicate Core executable", ErrCoreArchiveInvalid)
 			}
 			entry = file
 		}
 	}
 	if entry == nil || !entry.Mode().IsRegular() {
-		return out, errors.New("Core archive lacks regular executable")
+		return out, fmt.Errorf("%w: missing regular executable", ErrCoreArchiveInvalid)
 	}
 	dir := filepath.Join(input.Root, "/opt/xui/cores/xray", input.Version)
 	if err := os.MkdirAll(dir, 0755); err != nil {
@@ -84,32 +88,36 @@ func InstallCore(ctx context.Context, input CoreInstallInput) (CoreInstallResult
 	reader, err := entry.Open()
 	if err != nil {
 		candidate.Close()
-		return out, err
+		return out, fmt.Errorf("%w: %w", ErrCoreArchiveInvalid, err)
 	}
 	hash := sha256.New()
 	_, copyErr := io.Copy(io.MultiWriter(candidate, hash), reader)
 	closeErr := errors.Join(reader.Close(), candidate.Close())
 	if err := errors.Join(copyErr, closeErr); err != nil {
-		return out, err
+		return out, fmt.Errorf("%w: %w", ErrCoreArchiveInvalid, err)
+	}
+	if input.BinarySHA256 != "" && hex.EncodeToString(hash.Sum(nil)) != input.BinarySHA256 {
+		return out, ErrCoreArchiveInvalid
 	}
 	if err := os.Chmod(candidate.Name(), 0755); err != nil {
 		return out, err
 	}
 	version, err := exec.CommandContext(ctx, candidate.Name(), "version").Output()
 	if err != nil {
-		return out, err
+		return out, fmt.Errorf("%w: %w", ErrCoreArchiveInvalid, err)
 	}
 	fields := strings.Fields(string(version))
 	if len(fields) < 2 || fields[0] != "Xray" || fields[1] != input.Version {
-		return out, errors.New("Core executable version mismatch")
+		return out, ErrCoreVersionMismatch
 	}
+	out.ActualVersion = fields[1]
 	out.Binary = filepath.Join(dir, "xray")
 	out.SHA256 = hex.EncodeToString(hash.Sum(nil))
 	existing, err := os.ReadFile(out.Binary)
 	if err == nil {
 		sum := sha256.Sum256(existing)
 		if hex.EncodeToString(sum[:]) != out.SHA256 {
-			return out, errors.New("existing Core executable differs")
+			return out, ErrCoreExistingConflict
 		}
 		return out, nil
 	}
@@ -123,3 +131,10 @@ func InstallCore(ctx context.Context, input CoreInstallInput) (CoreInstallResult
 	out.Installed = true
 	return out, nil
 }
+
+var (
+	ErrCoreArchiveDigestMismatch = errors.New("core_archive_digest_mismatch")
+	ErrCoreArchiveInvalid        = errors.New("core_archive_invalid")
+	ErrCoreVersionMismatch       = errors.New("core_version_mismatch")
+	ErrCoreExistingConflict      = errors.New("core_existing_binary_conflict")
+)

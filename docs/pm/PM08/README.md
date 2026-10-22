@@ -97,6 +97,8 @@
 
 ## 当前领域合同
 
+- [#2165 正常版本更新](../PM07/workers/normal-core-update.md#同次-apply旧-pair限制与确认)在原Apply service/唯一连续owner中选择两固定trusted installed binary，使用实际loaded唯一cfg；跨binary前核旧pair/完整confirmed source/Running，不下载或改变其它owner。check/apply detail以实际version/path/hash配本次Enforcement/boot/revision；原check成功后失败仅一次旧pair/current A/最近B/expiry/恢复时now Restore，unknown不覆盖原source。InstallCore仍先SHA/实际version、同值复用/异值拒绝，安装不Apply。正常生产和PM不同冻结输入亲验通过：完整source/当前限制/record/strict receipt、check失败零Stop及一次旧pair恢复已核；原件与限制取同一合同。
+
 本节按行为保存当前合同；完整类型字段、接口细节由对应链接的技术章节定位，调用时只读适用部分及实际代码。旧任务中的模型、Session、路径授权、最薄粒度、必读历史与停派指令不再作为当前执行规则；原始证据从文末按需取得，不默认逐轮重读。
 
 ### 产品边界与状态来源

@@ -2,6 +2,8 @@ package deploy
 
 import (
 	"context"
+	"encoding/json"
+	"errors"
 	"fmt"
 	"io"
 	"os"
@@ -28,9 +30,10 @@ func NewApplyService(input MatchedBundleFailureOutcomeInput, runtime *xray.Runti
 func (s *ApplyService) Apply(ctx context.Context, bundlePath string) (MatchedBundleApplyResult, error) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
+	var manifest bundle.Manifest
 	fail := func(phase string, cause error) (MatchedBundleApplyResult, error) {
 		return MatchedBundleApplyResult{
-			Apply: bundle.ApplyResult{Status: bundle.StatusFailed, RuntimeState: bundle.RuntimeStateUnknown},
+			Apply: bundle.ApplyResult{NodeID: manifest.NodeID, RevisionID: manifest.RevisionID, CoreType: manifest.CoreType, Status: bundle.StatusFailed, RuntimeState: bundle.RuntimeStateUnknown},
 			Outcome: MatchedBundleFailureOutcomeResult{
 				RuntimeState:  bundle.RuntimeStateUnknown,
 				RunningRecord: MatchedBundleRunningRecordResult{FailurePhase: phase},
@@ -52,7 +55,52 @@ func (s *ApplyService) Apply(ctx context.Context, bundlePath string) (MatchedBun
 	input := s.input
 	input.Previous = nil
 	install := &input.RunningRecord.SourceRetention.PolicyCommit.Enforcement.Install
-	install.ReceivedPath, install.Core, install.Now = received, configured, time.Now()
+	wire, err := os.ReadFile(received)
+	if err != nil {
+		return fail("read", err)
+	}
+	var decoded bundle.Bundle
+	if err := json.Unmarshal(wire, &decoded); err != nil {
+		return fail("read", err)
+	}
+	manifest = decoded.Manifest()
+	if err := install.Target.ValidateBundleTarget(manifest); err != nil {
+		return fail("target", err)
+	}
+	if manifest.CoreType != "xray" {
+		return fail("input", ErrBundleCoreUnsupported)
+	}
+	// Keep a trusted already-loaded target at its real path. In particular,
+	// the first old-target Push establishes source without a path migration.
+	target, err := xray.VerifyInstalledCore(ctx, configured, manifest.CoreVersion)
+	if err != nil {
+		target, err = xray.ReadInstalledCore(ctx, manifest.CoreVersion, configured.ConfigPath)
+	}
+	if err != nil {
+		return fail("core", err)
+	}
+	if target.Core.Binary != configured.Binary {
+		source, err := ReadCurrentBundle(input.RunningRecord.SourceRetention.StateDBPath, input.RunningRecord.Running, configured)
+		if err != nil {
+			return fail("source", fmt.Errorf("Push the old saved target first to establish its complete confirmed source: %w", err))
+		}
+		if source.NodeID != manifest.NodeID {
+			return fail("source", ErrCurrentBundleSourceMismatch)
+		}
+		if _, err := xray.VerifyInstalledCore(ctx, configured, source.CoreVersion); err != nil {
+			return fail("source", err)
+		}
+		status, err := s.runtime.GetRuntimeStatus(ctx)
+		if err != nil {
+			return fail("source", err)
+		}
+		if status.PID <= 0 {
+			return fail("source", errors.New("old confirmed Core is not running"))
+		}
+	}
+	input.RecoveryCore = &configured
+	input.RecoveryNow = time.Now
+	install.ReceivedPath, install.Received, install.Core, install.CoreSHA256, install.Now = received, &decoded, target.Core, target.SHA256, time.Now()
 	return ApplyMatchedBundle(ctx, input)
 }
 

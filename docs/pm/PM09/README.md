@@ -195,6 +195,8 @@ Integrating `PM09-2011` 直属 SUPERVISOR，唯一 [#2011](https://github.com/wc
 
 ## 当前领域合同（2026-09-12）
 
+- [#2165](../PM07/workers/normal-core-update.md#同次-apply旧-pair限制与确认)只扩26.7.28/26.9.9与对应fixed commit的在线段身份核验及API DTO；原采样/完整raw/历史时间/计量与段隔离保持。Task/Node detail/GET Draft回看安装与原Push来源，最近观察不冒当前确认；重启/恢复不补旧window，无新观测writer或第二部署真相。PM独立核新目标实际online身份和新Agent生命周期，原同库保存观察按其时间/来源回看，最后原probe持久真实新版本；完整原件与边界取同一合同。
+
 - [Node完整自治恢复 #2139](../PM14/workers/node-recovery.md)由唯一integrating PM14贯通本域N03-F21/F22、N12-F04/F05、N02-F20/F21与直接消费者，永久ownership不变。包保存实际完整原件；state.import活动handler仅准备交回，真正换库在外层CLI。原同一manual/scheduled probePoller.WithRecovery排空Read→F11→F12后恢复caller使用原纯贡献repo，完成后回正常poll/store/观察；traffic可缺recovery仅搬运Node持久坐标依据，不改真实scope/cycle/time或建立第二账本。
 - [PM10 #2016](../PM10/workers/client-observation.md)已接通并经PM独立生产亲验最近持久观察的新只读 consumer：当前 Binding（含disabled）节点的原 C03-F04 安全详情，仅取精确 Client 的可用确认 `client_eligibilities` 三字段、原 observed_at/received_at 与本次 read_at，和中心当前 B 比较历史值。缺观察/可用确认/Client 未知，真实存储/完整解析失败保原错误；不从 decisions/traffic/running 行推 B，不改本域 parser/poller/完整 writer/F11-F12，不建立第二账本或当前执行保证。正常嵌入SPA/同key重开、真读取失败恢复、16表纯读及原positive raw来源/hash的PM亲验原件与限制取该任务。
 - 采集和传送节点实际运行配置标识、状态、用量观察与来源/时间；[正常 Relay](../PM11/workers/normal-reality-relay.md)的 runtime_confirmation 决定 scope.type=service，与普通 Client B 分开；online 仅排除同代可信 service map 精确命中的 Core key，其它未知 key 仍 unavailable，安全 client_ids/时间/历史语义保持；为 PM07未知回执提供真实状态核对，为 PM10补账提供节点持久累计观察。

@@ -1,0 +1,234 @@
+package coreversions
+
+import (
+	"context"
+	"database/sql"
+	"encoding/json"
+	"errors"
+	derrors "github.com/wcyws/xui/internal/contracts/errors"
+	contracttask "github.com/wcyws/xui/internal/contracts/task"
+	"github.com/wcyws/xui/internal/controller/credentials"
+	"github.com/wcyws/xui/internal/controller/nodes"
+	"github.com/wcyws/xui/internal/controller/sshtransport"
+	storecore "github.com/wcyws/xui/internal/controller/store/core"
+	storetasks "github.com/wcyws/xui/internal/controller/store/tasks"
+	"github.com/wcyws/xui/internal/controller/tasks"
+	"github.com/wcyws/xui/internal/node/xray"
+	migrations "github.com/wcyws/xui/migrations/controller/tasks"
+	"io"
+	_ "modernc.org/sqlite"
+	"net/http"
+	"strings"
+	"testing"
+	"time"
+)
+
+type coreTestNode struct{ missing bool }
+
+func (n coreTestNode) Get(context.Context, string) (nodes.Node, error) {
+	if n.missing {
+		return nodes.Node{}, derrors.New(derrors.CodeNotFound, "Node absent")
+	}
+	return nodes.Node{}, nil
+}
+
+type coreTestAuth struct{}
+
+func (coreTestAuth) ResolveAuth(context.Context, credentials.CredentialRef) (credentials.AuthMaterial, error) {
+	return credentials.AuthMaterial{}, nil
+}
+
+type coreTestRunner struct {
+	calls int
+	mode  string
+	plan  Plan
+}
+
+func (r *coreTestRunner) Run(_ context.Context, _ string, cmd string, stdin []byte) (sshtransport.CommandResult, error) {
+	r.calls++
+	if cmd != "/usr/local/bin/xnode core install --json" {
+		return sshtransport.CommandResult{}, errors.New("wrong command")
+	}
+	if err := json.Unmarshal(stdin, &r.plan); err != nil {
+		return sshtransport.CommandResult{}, err
+	}
+	rcp := resultFor(r.plan)
+	a := r.plan.Assets["amd64"]
+	arch, path, actual, installed := "amd64", "/opt/xui/cores/xray/"+r.plan.Version+"/xray", r.plan.Version, true
+	rcp.Phase = "complete"
+	rcp.Outcome = "installed"
+	rcp.Architecture = &arch
+	rcp.ArchiveSHA256 = &a.ArchiveSHA256
+	rcp.BinarySHA256 = &a.BinarySHA256
+	rcp.BinaryPath = &path
+	rcp.ActualVersion = &actual
+	rcp.Installed = &installed
+	if r.mode == "wrong" {
+		rcp.Version = "26.10.17"
+	}
+	if r.mode == "failed" {
+		code := "core_existing_binary_conflict"
+		rcp.Phase, rcp.Outcome, rcp.ErrorCode, rcp.Installed = "install", "failed", &code, nil
+	}
+	raw, _ := json.Marshal(rcp)
+	if r.mode == "unknown" {
+		return sshtransport.CommandResult{}, errors.New("private transport cause")
+	}
+	if r.mode == "nonzero" {
+		return sshtransport.CommandResult{Stdout: raw, ExitCode: 17}, nil
+	}
+	if r.mode == "failed" {
+		return sshtransport.CommandResult{Stdout: raw, ExitCode: 1}, nil
+	}
+	return sshtransport.CommandResult{Stdout: raw}, nil
+}
+func TestCoreInstallUsesOriginalTaskSQLiteAndFrozenPrivateInput(t *testing.T) {
+	for _, mode := range []string{"success", "wrong", "unknown", "feedback", "nonzero", "record", "failed"} {
+		t.Run(mode, func(t *testing.T) {
+			ctx := context.Background()
+			db, err := sql.Open("sqlite", t.TempDir()+"/controller.db")
+			if err != nil {
+				t.Fatal(err)
+			}
+			defer db.Close()
+			db.SetMaxOpenConns(1)
+			if _, err := storecore.NewMigrator(db, migrations.Definitions()).Migrate(ctx); err != nil {
+				t.Fatal(err)
+			}
+			repo := storetasks.NewRepository(db, storecore.NewTransactor(db))
+			reg := tasks.NewHandlerRegistry()
+			disp := tasks.NewDispatcher(tasks.NewTaskRunner(repo, reg))
+			runner := &coreTestRunner{mode: mode}
+			s := NewService(coreTestNode{}, runner, tasks.NewTaskCreator(repo), repo, disp, coreTestAuth{})
+			if err := reg.RegisterHandler(TaskKind, s.HandleTask); err != nil {
+				t.Fatal(err)
+			}
+			if mode == "feedback" {
+				if _, err := db.Exec("CREATE TRIGGER core_feedback_fail AFTER INSERT ON task_logs WHEN NEW.source='node.core.install' BEGIN SELECT RAISE(ABORT,'feedback cause'); END;"); err != nil {
+					t.Fatal(err)
+				}
+			}
+			if mode == "record" {
+				if _, err := db.Exec(`CREATE TRIGGER core_result_fail BEFORE UPDATE OF payload ON tasks WHEN json_extract(NEW.payload,'$.outcome')='installed' BEGIN SELECT RAISE(ABORT,'result record cause'); END;`); err != nil {
+					t.Fatal(err)
+				}
+			}
+			disp.Start(ctx)
+			defer disp.Shutdown()
+			task, err := s.Install(ctx, "worker-fir-node", "v26.9.9")
+			if err != nil || task.Kind != TaskKind || task.Status != contracttask.StatusQueued {
+				t.Fatal(task, err)
+			}
+			deadline := time.Now().Add(5 * time.Second)
+			var got contracttask.Task
+			for time.Now().Before(deadline) {
+				got, err = repo.Get(ctx, task.ID)
+				if err != nil {
+					t.Fatal(err)
+				}
+				if got.Status != contracttask.StatusQueued && got.Status != contracttask.StatusRunning {
+					break
+				}
+				time.Sleep(time.Millisecond)
+			}
+			var r Result
+			if json.Unmarshal(got.Payload, &r) != nil {
+				t.Fatal(string(got.Payload))
+			}
+			if runner.calls != 1 {
+				t.Fatal("replayed", runner.calls)
+			}
+			if mode == "success" {
+				if got.Status != contracttask.StatusSuccess || r.Outcome != "installed" || r.Installed == nil || !*r.Installed {
+					t.Fatal(got, r)
+				}
+			} else {
+				if got.Status != contracttask.StatusFailed {
+					t.Fatal(got)
+				}
+				if mode == "feedback" && (r.Outcome != "partial" || r.Installed == nil || !*r.Installed || *r.ErrorCode != "core_feedback_failed") {
+					t.Fatal(r)
+				}
+				if mode == "unknown" && (r.Outcome != "unknown" || r.SSHExitCode != nil) {
+					t.Fatal(r)
+				}
+				if mode == "nonzero" && (r.Outcome != "partial" || r.Installed == nil || !*r.Installed || r.SSHExitCode == nil || *r.SSHExitCode != 17 || r.ErrorCode == nil || *r.ErrorCode != "core_install_failed") {
+					t.Fatal(r)
+				}
+				if mode == "record" && (r.Outcome != "partial" || r.Installed == nil || !*r.Installed || r.ErrorCode == nil || *r.ErrorCode != "core_result_record_failed") {
+					t.Fatal("record failure lost original installed fact", r)
+				}
+				if mode == "failed" && (r.Outcome != "failed" || r.Installed != nil || r.ErrorCode == nil || *r.ErrorCode != "core_existing_binary_conflict") {
+					t.Fatal(r)
+				}
+			}
+			expected, err := xray.BuildCoreInstallPlan("worker-fir-node", "26.9.9")
+			if err != nil {
+				t.Fatal(err)
+			}
+			praw, _ := json.Marshal(runner.plan)
+			nraw, _ := json.Marshal(expected)
+			if string(praw) != string(nraw) {
+				t.Fatal("Controller/Node trust plan differs")
+			}
+			if strings.Contains(string(got.Payload), "assets") || strings.Contains(string(got.Payload), "https:") {
+				t.Fatal("private plan persisted")
+			}
+			logs, err := repo.ListLogs(ctx, task.ID, 0)
+			if err != nil {
+				t.Fatal(err)
+			}
+			for i, l := range logs {
+				if l.Sequence != int64(i+1) || strings.Contains(l.Message, "private transport cause") {
+					t.Fatal(l)
+				}
+			}
+			if err := s.RecoverInterrupted(ctx); err != nil {
+				t.Fatal(err)
+			}
+			if runner.calls != 1 {
+				t.Fatal("recovery replay")
+			}
+		})
+	}
+}
+
+type releasesTransport struct {
+	calls int
+	fail  bool
+}
+
+func (r *releasesTransport) RoundTrip(req *http.Request) (*http.Response, error) {
+	r.calls++
+	if req.URL.String() != "https://api.github.com/repos/XTLS/Xray-core/releases" {
+		return nil, errors.New("not default page")
+	}
+	if r.fail {
+		return nil, errors.New("private failure")
+	}
+	return &http.Response{StatusCode: 200, Body: io.NopCloser(strings.NewReader(`[{"tag_name":"v26.10.17","prerelease":true,"published_at":"2026-10-17T00:00:00Z"},{"tag_name":"v26.9.9","prerelease":true,"published_at":"2026-09-09T00:00:00Z"},{"tag_name":"not-version"}]`))}, nil
+}
+func TestExactTargetsAndOfficialObservationHaveNoFallback(t *testing.T) {
+	for _, raw := range []string{`{"version":"26.10.17"}`, `{"version":" 26.9.9"}`, `{"version":"26.9.9","arch":"amd64"}`, `{"version":9}`, `null`} {
+		if _, err := ParseVersion([]byte(raw)); err == nil {
+			t.Fatal(raw)
+		}
+	}
+	if v, err := ParseVersion([]byte(`{"version":"v26.9.9"}`)); err != nil || v != "26.9.9" {
+		t.Fatal(v, err)
+	}
+	if len(GetVersions().Versions) != 2 {
+		t.Fatal("support set expanded")
+	}
+	r := &releasesTransport{}
+	c := &http.Client{Transport: r}
+	got, err := GetOfficialVersions(context.Background(), c)
+	if err != nil || len(got.Versions) != 2 || got.Versions[0].Supported || !got.Versions[1].Supported {
+		t.Fatal(got, err)
+	}
+	r.fail = true
+	got, err = GetOfficialVersions(context.Background(), c)
+	if err == nil || len(got.Versions) != 0 || r.calls != 2 {
+		t.Fatal("cached fallback", got, err)
+	}
+}

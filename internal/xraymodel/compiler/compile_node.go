@@ -134,6 +134,9 @@ func CompileNode(input CompileInput) (CompiledNode, error) {
 		}
 	}
 
+	if err := mapTargetVersion(final, targetVersion); err != nil {
+		return CompiledNode{}, err
+	}
 	finalMaps, err := buildFinalMaps(final, compiledInbounds, input.Node.Outbounds)
 	if err != nil {
 		return CompiledNode{}, err
@@ -182,6 +185,8 @@ func CompileNode(input CompileInput) (CompiledNode, error) {
 
 func normalizeTargetVersion(value string) (string, error) {
 	switch value {
+	case "26.9.9", "v26.9.9":
+		return "26.9.9", nil
 	case currentXrayTargetVersion, currentXrayTargetVersionTag:
 		return currentXrayTargetVersion, nil
 	default:

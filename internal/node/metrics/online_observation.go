@@ -52,7 +52,7 @@ func ParseXrayOnline(raw []byte) (XrayOnline, error) {
 	if err := d.Decode(&v); err != nil {
 		return v, err
 	}
-	if v.NodeID == "" || v.RevisionID == "" || v.Source != XrayOnlineSource || v.CoreType != "xray" || v.CoreVersion != "26.7.28" || v.ObservedAt.IsZero() || v.ClientIDs == nil || !sort.StringsAreSorted(v.ClientIDs) {
+	if v.NodeID == "" || v.RevisionID == "" || v.Source != XrayOnlineSource || v.CoreType != "xray" || (v.CoreVersion != "26.7.28" && v.CoreVersion != "26.9.9") || v.ObservedAt.IsZero() || v.ClientIDs == nil || !sort.StringsAreSorted(v.ClientIDs) {
 		return XrayOnline{}, fmt.Errorf("invalid online observation")
 	}
 	for i, id := range v.ClientIDs {

@@ -113,6 +113,8 @@ RunAgent把同库原HealthService绑定为可缺 `management_health` collector�
 
 ## 当前领域合同（2026-09-12）
 
+- [#2165](../PM07/workers/normal-core-update.md)只为本题CLI `core install --json`与原UDS `core.install`接薄installer注册，RunAgent原DB/registry/退出和连续traffic owner保持；下载/InstallCore不占Apply窗口、不改canonical配置或runtime来源。本题CLI/Agent由原release脚本构建，旧端unsupported真实可见；新Agent沿原完整source/当前限制重建、旧Push确认不继承的正常独立现场已核；原root/chroot环境失败保留，amd64实际运行与arm64构建边界取合同。
+
 - Bootstrap二进制由节点自行下载并校验，按已决 `amd64`/`arm64` 产物选择；PM01提供构建产物，PM03通过远程命令执行节点侧下载/校验，不将SFTP上传改为Bootstrap主流程。
 
 - Agent 生命周期承载当前节点运行配置、本地持久状态及领域调度；中心离线仍继续本地服务、额度执行和证书续签，连接恢复后由 PM09/PM10完成用量补齐与限制同步。

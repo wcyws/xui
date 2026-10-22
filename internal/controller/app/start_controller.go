@@ -66,6 +66,11 @@ func StartController(ctx context.Context, controller *Controller) (resultErr err
 			return startControllerError(err)
 		}
 	}
+	if controller.coreVersions != nil {
+		if err := controller.coreVersions.RecoverInterrupted(childCtx); err != nil {
+			return startControllerError(err)
+		}
+	}
 	if controller.clientReset != nil {
 		if err := controller.clientReset.RecoverInterrupted(childCtx); err != nil {
 			return startControllerError(err)

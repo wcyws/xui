@@ -143,6 +143,8 @@ BuildController沿同库Node/Task repo、原加密credential/hostkey/SSH manager
 
 ## 当前领域合同（2026-09-12）
 
+- [#2165](../PM07/workers/normal-core-update.md#httptasknode-安装)在原Controller同DB/codec/Task/单Dispatcher/shared SSH装配固定支持/官方列表及Core安装handler，沿原九字段Task和system/stdout/stderr Feedback。受理前参数/真实Node/依赖失败零Task/SSH；已安装而反馈或持久失败保安装事实/cause，旧unknown无重放。本题router88→91/production root接线已由PM正常Controller独立核；同DB/原Task与唯一Dispatcher重开通过，无新schema、队列或第二安装库。
+
 - [#2147 WARP 附属 HTTP](../PM16/workers/warp-wizard.md#冻结-http-与账户输入输出)复用 C02-F01 注册 `/api/v1/warp/generate`、`/api/v1/warp/import`，经原 DecodeJSON/common no-store Result 调永久 PM05 C13-F13。C00-F04只构造并注入真实 provider，不在启动生成账户；无新 handler ID、DB/SSH/Task/Apply 或生命周期改动。输入 null/unknown 与安全上游错误取唯一合同，不复用 Cloudflare DNS token/SSH Credential。
 
 - [#1995 新NodeClone](../PM15/workers/node-clone.md)在唯一同库root使用现transactor/NodeRepo/DraftRepo/trafficRepo构造NodeCloner并注入Services；原planned POST /api/v1/nodes/{id}/clone真实接C02-F16→一次F05，route_count从51到52。构建仅装配，不执行source读取/创建/策略/SSH或启动consumer，不新增DB/migration/Dispatcher；原polling、资源/进程生命周期与standalone保持。新Tx接缝已随本真实consumer实现；PM独立正常Controller/embeddedSPA新库完整关键链及九Go包/REST-page/TS/normalbuild通过，输入/oracle/命令与精确收口取原任务Issue #1995/PR #1996。

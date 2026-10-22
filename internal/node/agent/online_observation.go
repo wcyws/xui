@@ -82,7 +82,7 @@ func (o *trafficRuntime) observeOnline(ctx context.Context) (metrics.XrayOnline,
 	if err != nil {
 		return fail("source_unavailable", err)
 	}
-	if source.CoreType != "xray" || source.CoreVersion != "26.7.28" {
+	if source.CoreType != "xray" || (source.CoreVersion != "26.7.28" && source.CoreVersion != "26.9.9") {
 		return fail("unsupported", errors.New("unsupported Core"))
 	}
 	if source.Core != g.source.Core || source.RevisionID != g.source.RevisionID || !bytes.Equal(source.CompleteConfig, g.source.CompleteConfig) || !bytes.Equal(source.TrafficPolicyJSON, g.source.TrafficPolicyJSON) {
@@ -121,7 +121,11 @@ func (o *trafficRuntime) observeOnline(ctx context.Context) (metrics.XrayOnline,
 	if err != nil {
 		return fail("read_failed", err)
 	}
-	if !bytes.Contains(version, []byte("Xray 26.7.28")) || !bytes.Contains(version, []byte("5ca6f4b")) {
+	commit := "5ca6f4b"
+	if source.CoreVersion == "26.9.9" {
+		commit = "52a412d"
+	}
+	if !bytes.Contains(version, []byte("Xray "+source.CoreVersion+" ")) || !bytes.Contains(version, []byte(commit)) {
 		return fail("unsupported", errors.New("running Core version differs"))
 	}
 	if err := onlineCapability(g.file); err != nil {

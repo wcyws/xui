@@ -165,6 +165,8 @@ UI后继 [PM16 #1861](../PM16/workers/xhttp-inbound-form.md#pm-独立验收与�
 
 ## 当前领域合同
 
+- [#2165 两固定目标](../PM07/workers/normal-core-update.md#唯一-compiler-目标映射)保旧26.7.28，限定新增26.9.9。C17-F01在final canonical/raw后集中映射一次：新目标有意义udpHop、raw proxySettings及Freedom非None addressPortStrategy以准确path/typed error零产物拒绝，保存模型和旧wire保留；TLS原true拒绝与显式pin/name不变，REALITY显式raw保留、无显式值用所选官方行为。完整14字段、两目标必要兼容映射/官方新Core检查与tiny WG真实连接已独立核；正常两P0新目标现场通过，原历史矩阵不重开，精确边界见唯一合同。
+
 - 输入 PM05规范化配置、明确 Core 元数据及同库可信 RelayProjection，输出同次 final JSON、普通 ClientIdentities、独立 ServiceIdentities/RelayOutbounds、InboundBinding.ClientIDs/ServiceIDs、校验/trace，供 PM17 Preview/Frozen/revision 与 PM07 Push。原 CompileInbounds 两参数保持；PM10 从同一产物生成严格七/九字段 full policy，服务只继承 A。实际 [Relay 实现/验收](../PM11/workers/normal-reality-relay.md)不由旧编译测试替代。
 - raw patch 保准确 owned/auth/REALITY 和选中源入口最终 first-match 全覆盖，条件规则不能冒完整覆盖，冲突返回准确 path/零产物；非 Relay 原 advanced 语义保持。编译不连接 SSH、不修改运行状态或额度账本；配置检查成功不代表节点应用成功。P0只渲染 Xray，未实现的 Core不得伪装可用。
 - [普通 VLESS 上游 #2081](../PM05/workers/vless-upstream-draft.md)由同次已保存 typed `id`/可选 uint32 `level`进入 C17-F03 的 flat settings，复用原 transport/security/advanced renderer；内部 `service_uuid` 分支仍保 RAW+REALITY/canonical UUID 限制。普通上游认证与 GlobalClient 入口身份分开，缺/双来源或内部 level 整体失败；完整合同见 [C17-F03](workers/C17-F03.md#final-contract)。integrating PM05 已独立亲验新 DB-key 正常 JSON Save/同库新 Controller-browser/完整 Compile、未改写官方 Core gRPC+TLS/max level marker 与仅错 id 新连接负控；Worker 独立 WS+TLS/level0 证据见同题。standalone Core 消费不宣称 Node applied。

@@ -280,6 +280,7 @@ func TestInstallMatchedBundleWithRunningRecordProductionBundleAndCore(t *testing
 	nextInput.SourceRetention.PolicyCommit.Enforcement.Install.ReceivedPath = nextReceived
 	nextInput.SourceRetention.PolicyCommit.Enforcement.Install.Target = NewBundleTargetValidator(core.NewMetaRepository(reopened))
 	nextInput.SourceRetention.PolicyCommit.Enforcement.Install.Counter = counters.NewCounterRepo(reopened)
+	nextInput.SourceRetention.PolicyCommit.Enforcement.Install.Eligibility = statepolicy.NewEligibilityStore(core.NewMetaRepository(reopened), statepolicy.NewRepository(reopened))
 	nextInput.SourceRetention.PolicyCommit.Enforcement.Reports = enforcement.NewEnforcementRepo(reopened)
 	nextInput.SourceRetention.PolicyCommit.PolicyStore = statepolicy.NewRepository(reopened)
 	if _, err := reopened.Exec(`CREATE TRIGGER reject_running_config_update

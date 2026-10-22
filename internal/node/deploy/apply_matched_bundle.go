@@ -66,6 +66,11 @@ func ApplyMatchedBundle(ctx context.Context, input MatchedBundleFailureOutcomeIn
 				stage.Error = checkErr.Error()
 			}
 		}
+		if matched.CoreSHA256 != "" {
+			stage.Detail["core_version"] = manifest.CoreVersion
+			stage.Detail["binary_path"] = install.Core.Binary
+			stage.Detail["binary_sha256"] = matched.CoreSHA256
+		}
 		stages = append(stages, stage)
 		if check.TestResult.Started && check.TestResult.ExitCode == 0 {
 			applyStage := bundle.StageResult{
@@ -88,6 +93,11 @@ func ApplyMatchedBundle(ctx context.Context, input MatchedBundleFailureOutcomeIn
 					failedError = joined.Unwrap()[0]
 				}
 				applyStage.Error = failedError.Error()
+			}
+			if matched.CoreSHA256 != "" {
+				applyStage.Detail["core_version"] = manifest.CoreVersion
+				applyStage.Detail["binary_path"] = install.Core.Binary
+				applyStage.Detail["binary_sha256"] = matched.CoreSHA256
 			}
 			stages = append(stages, applyStage)
 		}

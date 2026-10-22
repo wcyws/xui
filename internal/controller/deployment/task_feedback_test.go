@@ -122,6 +122,11 @@ func feedbackMatchedReceipt(plan DeploymentPlan) ApplyReceipt {
 		{}, {"started": "true", "exit_code": "0"}, {"config_replaced": "true", "rebuilt_pid": "1"},
 		{"complete": "true", "core_boot_id": "1:2"}, {"applied": "true"}, {"recorded": "true", "running_revision_id": m.RevisionID, "runtime_state": "applied"},
 	}
+	for _, detail := range details[1:3] {
+		detail["core_version"] = m.CoreVersion
+		detail["binary_path"] = "/unit/xray"
+		detail["binary_sha256"] = "64d46afb80adea1bf97a0d467e83f4a9ac1ebd0995891e84bca3f1a1d1affb1d"
+	}
 	names := []bundle.StageName{bundle.StageValidate, bundle.StageCheckConfig, bundle.StageApplyConfig, bundle.StageReconcileLimits, bundle.StageApplyPolicy, bundle.StageRecord}
 	var stages []bundle.StageResult
 	for i, name := range names {

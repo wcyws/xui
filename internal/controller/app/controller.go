@@ -14,6 +14,7 @@ import (
 	domainbootstrap "github.com/wcyws/xui/internal/controller/bootstrap"
 	domaincertificates "github.com/wcyws/xui/internal/controller/certificates"
 	domainclients "github.com/wcyws/xui/internal/controller/clients"
+	domaincoreversions "github.com/wcyws/xui/internal/controller/coreversions"
 	domaincredentials "github.com/wcyws/xui/internal/controller/credentials"
 	controllerdashboard "github.com/wcyws/xui/internal/controller/dashboard"
 	domaindeployment "github.com/wcyws/xui/internal/controller/deployment"
@@ -99,6 +100,7 @@ type Controller struct {
 	unbindCredentialInvalidation func()
 	deployment                   *domaindeployment.Service
 	bootstrap                    *domainbootstrap.Service
+	coreVersions                 *domaincoreversions.Service
 	clientReset                  *domaintraffic.ClientResetService
 	clientCycles                 *domaintraffic.ClientCycleService
 	nodeReset                    *domaintraffic.NodeResetService
@@ -165,6 +167,10 @@ func BuildController(deps Dependencies) (*Controller, error) {
 	bootstrapService := domainbootstrap.NewService(nodeRepository, domainbootstrap.NewGitHubResolver(), connectionManager, domaintasks.NewTaskCreator(taskRepository), taskRepository, dispatcher)
 	if err := registry.RegisterHandler(domainbootstrap.TaskKind, bootstrapService.HandleTask); err != nil {
 		return nil, buildControllerError("bootstrap_handler", err)
+	}
+	coreVersions := domaincoreversions.NewService(nodeRepository, connectionManager, domaintasks.NewTaskCreator(taskRepository), taskRepository, dispatcher, authResolver)
+	if err := registry.RegisterHandler(domaincoreversions.TaskKind, coreVersions.HandleTask); err != nil {
+		return nil, buildControllerError("core_install_handler", err)
 	}
 	ledger := storetraffic.NewContributionRepository(deps.DB)
 	eligibilitySync := domaintraffic.NewEligibilitySynchronizer(domaintraffic.NewClientEligibilityService(trafficRepository, ledger), domaintraffic.NewClientNodeReader(clientRepository, ledger), connectionManager)
@@ -273,6 +279,7 @@ func BuildController(deps Dependencies) (*Controller, error) {
 		RealityShortIDGenerator:    security.GenerateRealityShortID,
 		NodeTrafficReader:          nodeTraffic,
 		NodeTrafficResetter:        nodeReset,
+		CoreVersions:               coreVersions,
 		NodeBootstrapper:           bootstrapService,
 		TrafficPolicy:              policyService,
 		ClientTrafficReader:        domaintraffic.NewClientTrafficReader(clientRepository, ledger),
@@ -331,6 +338,7 @@ func BuildController(deps Dependencies) (*Controller, error) {
 		connectionManager:            connectionManager,
 		unbindCredentialInvalidation: WireCredentialInvalidation(credentialChanges, connectionManager),
 		deployment:                   pushService,
+		coreVersions:                 coreVersions,
 		bootstrap:                    bootstrapService,
 		clientReset:                  clientReset,
 		clientCycles:                 clientCycles,

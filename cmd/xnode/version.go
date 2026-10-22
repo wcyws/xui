@@ -69,6 +69,8 @@ func run(args []string) error {
 		return cmdState(args[1:])
 	case "cert":
 		return cmdCert(args[1:])
+	case "core":
+		return cmdCore(args[1:])
 	case "deploy":
 		return cmdDeploy(args[1:])
 	case "detect":
@@ -104,6 +106,7 @@ commands:
                          apply eligibility from JSON stdin through the Agent
   deploy apply --json --bundle <absolute-path>
                          apply an uploaded Bundle through the Agent
+  core install --json    install a fixed trusted Core from private stdin
   detect                 detect and print the node environment (read-only)
   init                   initialize the node and persist its exact identity
   bootstrap              compatibility alias for init
