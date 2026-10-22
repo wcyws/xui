@@ -231,13 +231,14 @@ with sqlite3.connect('file:'+%r+'?mode=ro',uri=True) as d:
         self.push('first-old-target-source')
         # Declared nonzero fixture, preserving original columns and current
         # raw state. Later increments are produced only by real traffic.
-        code="import sqlite3,json\np=%r\nwith sqlite3.connect(p) as d:\n d.execute(\"UPDATE traffic_counters SET uplink_total=?,downlink_total=?,cycle_usage=? WHERE scope_type='node'\",%r)\n"%(self.remote+'/var/state.db',tuple(f['historical_node_usage']))
+        history=f['historical_node_usage']
+        code="import sqlite3,json\np=%r\nwith sqlite3.connect(p) as d:\n d.execute(\"UPDATE traffic_counters SET uplink_total=?,downlink_total=?,cycle_usage=? WHERE scope_type='node'\",%r)\n for scope,id,up in %r:\n  d.execute(\"INSERT INTO traffic_counters(scope_type,scope_id,uplink_total,downlink_total,cycle_usage,updated_at) VALUES(?,?,?,0,0,CURRENT_TIMESTAMP) ON CONFLICT(scope_type,scope_id) DO UPDATE SET uplink_total=excluded.uplink_total\",(scope,id,up))\n"%(self.remote+'/var/state.db',tuple(history),[('inbound',f['run_name']+'-vless',history[0]),('outbound',f['run_name']+'-direct',history[1])])
         self.command_node(quoted_python(code),'declared-historical-node-input')
         up,down,cu,cd=f['historical_client_usage']
         with sqlite3.connect(self.database) as db:
             db.execute('INSERT INTO client_traffic_usage VALUES(?,?,?,?,?,?)',(f['client_id'],up,down,cu,cd,'2026-10-20T01:02:03Z'))
             db.execute('INSERT INTO client_contribution_history(node_id,client_id,uplink_delta,downlink_delta,source,source_updated_at,received_at) VALUES(?,?,?,?,?,?,?)',(self.node_id,f['client_id'],up,down,'persisted_node_counters','2026-10-20T01:02:03Z','2026-10-20T01:02:04Z'))
-        self.save('declared-history.json',{'node':f['historical_node_usage'],'client':f['historical_client_usage'],'fixed':self.fixed,'runtime_increment':'subsequent actual Core traffic only'})
+        self.save('declared-history.json',{'node':f['historical_node_usage'],'mapped_source_history':{'inbound_vless_total':history[0],'outbound_direct_total':history[1]},'client':f['historical_client_usage'],'fixed':self.fixed,'runtime_increment':'subsequent actual Core traffic only; raw/boot fields untouched'})
         # Establish nonzero raw baselines from real authenticated traffic;
         # never synthesize/reset a raw sample or boot identity.
         for proto in ['vless','hy2']:self.connection(proto,'old-raw-baseline-'+proto)
@@ -341,7 +342,8 @@ with sqlite3.connect('file:'+%r+'?mode=ro',uri=True) as d:
                 assert member['id' if inbound['protocol']=='vless' else 'auth']==c['client_uuid' if inbound['protocol']=='vless' else 'hy2_auth'] and member.get('level',0)==0
         self.save(name+'-sources.json',source)
         db=self.node_db(name+'-running-record');assert db['running_config']==[{'singleton_id':1,'source_revision_id':'','requested_revision_id':revision,'running_revision_id':revision,'core_type':'xray','core_version':version,'binary_path':runtime['executable'],'config_path':pair['ConfigPath'],'runtime_state':'applied','status':'succeeded'}]
-        current=json.loads(db['current_traffic_policy'][0]['policy_json'])
+        raw_policy=db['current_traffic_policy'][0]['policy_json']
+        current=json.loads(base64.b64decode(raw_policy['blob']) if isinstance(raw_policy,dict) else raw_policy)
         for key in ['client_identities','inbound_identities','outbound_identities','inbound_memberships']:assert current[key]==policy[key]
         effective=copy.deepcopy(complete);allowed={r['Scope']['ID']:r['Allowed'] for r in enforced['Recorded'] if r['Scope']['Type']=='client'}
         for inbound in effective['inbounds']:
