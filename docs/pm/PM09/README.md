@@ -195,7 +195,7 @@ Integrating `PM09-2011` 直属 SUPERVISOR，唯一 [#2011](https://github.com/wc
 
 ## 当前领域合同（2026-09-12）
 
-- [#2165](../PM07/workers/normal-core-update.md#同次-apply旧-pair限制与确认)只扩26.7.28/26.9.9与对应fixed commit的在线段身份核验及API DTO；原采样/完整raw/历史时间/计量与段隔离保持。Task/Node detail/GET Draft回看安装与原Push来源，最近观察不冒当前确认；重启/恢复不补旧window，无新观测writer或第二部署真相。新增目标的实际证明归同一合同。
+- [#2165](../PM07/workers/normal-core-update.md#同次-apply旧-pair限制与确认)只扩26.7.28/26.9.9与对应fixed commit的在线段身份核验及API DTO；原采样/完整raw/历史时间/计量与段隔离保持。Task/Node detail/GET Draft回看安装与原Push来源，最近观察不冒当前确认；重启/恢复不补旧window，无新观测writer或第二部署真相。PM独立核新目标实际online身份和新Agent生命周期，原同库保存观察按其时间/来源回看，最后原probe持久真实新版本；完整原件与边界取同一合同。
 
 - [Node完整自治恢复 #2139](../PM14/workers/node-recovery.md)由唯一integrating PM14贯通本域N03-F21/F22、N12-F04/F05、N02-F20/F21与直接消费者，永久ownership不变。包保存实际完整原件；state.import活动handler仅准备交回，真正换库在外层CLI。原同一manual/scheduled probePoller.WithRecovery排空Read→F11→F12后恢复caller使用原纯贡献repo，完成后回正常poll/store/观察；traffic可缺recovery仅搬运Node持久坐标依据，不改真实scope/cycle/time或建立第二账本。
 - [PM10 #2016](../PM10/workers/client-observation.md)已接通并经PM独立生产亲验最近持久观察的新只读 consumer：当前 Binding（含disabled）节点的原 C03-F04 安全详情，仅取精确 Client 的可用确认 `client_eligibilities` 三字段、原 observed_at/received_at 与本次 read_at，和中心当前 B 比较历史值。缺观察/可用确认/Client 未知，真实存储/完整解析失败保原错误；不从 decisions/traffic/running 行推 B，不改本域 parser/poller/完整 writer/F11-F12，不建立第二账本或当前执行保证。正常嵌入SPA/同key重开、真读取失败恢复、16表纯读及原positive raw来源/hash的PM亲验原件与限制取该任务。

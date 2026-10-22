@@ -1,6 +1,6 @@
 # 正常 Xray 固定版本安装与显式运行更新（#2165）
 
-本页是一个完整可验收结果的唯一合同。integrating PM07-2165 直属稳定 SUPERVISOR；唯一正式 Worker `WORKER-PM07-2165` 直属本 PM。永久领域 owner 不变。产品分支 `codex/pm07-core-update-2165`，Issue [#2165](https://github.com/wcyws/xui/issues/2165)，原始基线 `873414e9ca205962c9a8547d3a4bb2f999a078d5`。合同 v6，2026-10-22；原Worker执行合同v5保留，新增资源v7配对收紧，代码/验证/catalog路径与业务断言未变。Worker已完整交付；PM独立现场未通过，产品仍未验收合并，准确状态见下方当前验证。
+本页是一个完整可验收结果的唯一合同。integrating PM07-2165 直属稳定 SUPERVISOR；唯一正式 Worker `WORKER-PM07-2165` 直属本 PM。永久领域 owner 不变。产品分支 `codex/pm07-core-update-2165`，Issue [#2165](https://github.com/wcyws/xui/issues/2165)，原始基线 `873414e9ca205962c9a8547d3a4bb2f999a078d5`。合同 v6，2026-10-22；原Worker执行合同v5保留，新增资源v7配对收紧，代码/验证/catalog路径与业务断言未变。Worker已完整交付，PM以事前另一组冻结输入和自己的正式构建完成完整独立现场；产品与文档同一PR收口，精确合并/Worker验收归档终态取原Issue与消息箱。
 
 来源是 `/work/xui/.local/supervisor-core-update-20261021/pm-task.md`（SHA256 `c1f462548b0a428d98509beb660434447f121be273ed3f07bec3268dd6d7ce64`）、`pm-allowlist.json` v7（`560bfb19b17dfa7c8e6db5b34aafb790871f2561c165c909afc6a00553603a8c`），及已 accepted 的 [Reviewer2164 原完整判断](https://github.com/wcyws/xui/issues/2164#issuecomment-6315369064)（report SHA256 `c8324b912c3804e2f6906e3e27fec28bece28db4b338b165f3b30e94bd919344`）。decision2237 明确替代 decision2228 的外部测试包修复方式；decision2243 仅补原重开DB末场的资格fixture，decision2231 的准确控制路径/首写保全保持，decision2274 配对收紧之后新运行的硬限和fresh门槛。Reviewer/旧 Worker 不运行或重开，旧 Worker 私有原件不访问。公开固定 Reference 按其 JSON evidence 精确路径读取。
 
@@ -18,7 +18,7 @@ Worker 初始 `gpt-6.1-sol/high`、never/full：有界 Reviewer 已核清共享�
 
 | 原领域入口 | 完整输入/输出与行为 |
 |---|---|
-| C18-F01，GET `/api/v1/core/versions` | `{versions:[{version,tag,source_commit,prerelease,release_id}],read_at}`，两固定目标的支持元数据，无执行参数/SSH/缓存/DB。9.9 仅在结果完成亲验后称已交。 |
+| C18-F01，GET `/api/v1/core/versions` | `{versions:[{version,tag,source_commit,prerelease,release_id}],read_at}`，两固定目标的支持元数据，无执行参数/SSH/缓存/DB。26.9.9正常生产与独立亲验已通过，实际架构/OS边界见验证记录。 |
 | C18-F02，GET `/api/v1/core/versions/official` | 本次 GitHub 默认一页 `{repository:"XTLS/Xray-core",versions:[{tag,prerelease,published_at,supported}],read_at}`；supported 仅固定集合相交。手动刷新，失败 safe error，不使用缓存兜底/分页/history/latest 选择。 |
 | C02-F34→C18-F04→C18-F03/C05-F04，POST `/api/v1/nodes/{id}/core/install` | body 严格只有 `{version:"26.9.9"}`。先核真实 Node/精确参数/私有依赖，再原 202 queued Task，一次 Dispatcher 与共享 authenticated/trust SSH；private plan 在受理前冻结。 |
 | CLI/UDS→N07-F02 | `xnode core install --json` 从 private stdin 消费两目标 frozen plan，Node root/Debian12或13/native uname amd64/arm64自下载固定官方 archive；下载在连续 traffic owner 外。原 UDS `core.install` 薄注册调用 `slots.InstallCore`。先 SHA 后候选执行，可信实际版本后独占发布 `/opt/xui/cores/xray/<version>/xray`；相同可信文件复用，异值已有文件拒绝，旧文件保留。 |
@@ -102,9 +102,9 @@ tmpfs 最多234881024bytes（224MiB），首写前 fresh MemAvailable 至少5872
 
 完整实现、材料、PM亲验、同一产品 PR（含全部获准 current/catalog/source镜像）、实际合并/main、Worker close 与资源保全全部完成才 PM delivered。checkpoint仅纠偏不增加审批。用户 `user-manual-handoff.md` 仅指定本 #2165 全部收口后 SUPERVISOR 不再派下一独立能力、用户手动安排其继任；此时无继任/换绑/执行权交回，稳定上级和当前任务保持，不等待用户继续。
 
-## 当前验证与未完门槛
+## 当前验证与收口边界
 
-2026-10-22，唯一Worker交付 `676136a1969d981e1066ac8ab470cf2e8aa4800d`，生产/正式构建来源 `f9430dacdf4cd091ebef879cbc60a432a5faf1b1`，其后仅授权验证材料修正。原消息箱delivery2272及自然退出实核，尚未产品验收。PM集成该完整结果并独立审全部32个生产变更路径、生产注册/providers、原完整判断和材料断言；[唯一产品PR2166](https://github.com/wcyws/xui/pull/2166)仍为Draft。
+2026-10-22，唯一Worker交付 `676136a1969d981e1066ac8ab470cf2e8aa4800d`，生产/正式构建来源 `f9430dacdf4cd091ebef879cbc60a432a5faf1b1`，其后仅授权验证材料修正。原消息箱delivery2272及自然completed/error=null、idle/无队列实核。PM集成该完整结果并独立审全部32个生产变更路径、生产注册/providers、原完整判断和材料断言，再以派前不同业务输入和自己的正常构建完成完整现场；代码、材料和全部获准current/catalog在[唯一产品PR2166](https://github.com/wcyws/xui/pull/2166)交付。实际merge/main/Worker正式验收归档的精确终态落原Issue和消息箱，不预写未来SHA或另开文档PR。
 
 Worker run15通过正常UI Cancel零POST、一次安装与可信复用、旧运行/Draft/applied保持、精确局部Submit/原Save、显式新目标Push的真实binary/hash/proc/inode/loaded cfg/完整source/maps/Running/同次receipt、两P0认证/非reset API、当前A/B/expiry与受限重建、new Agent不继承旧确认、checker失败零Stop、checker0后的原一次旧pair恢复当前限制、同DB-key新Controller/browser回看。失败Task窗口与其后的独立owner tick分别留原调用，未重放Task。最后完整旧source/manifest与恢复时有效配置断言使用同次保留原件核过，不重写run1–14原失败。
 
@@ -114,4 +114,10 @@ PM必要Go验证覆盖原source/effective/current limits/失败恢复/record reo
 
 PM在Worker前封存的另一组Node/Client/ports/marker/A/B/expiry输入未改变。首次本人独立正常入口尝试在2026-10-22T02:43:28Z首写前实测MemAvailable591904768bytes，低于原603979776bytes，短12075008bytes；final安装/复用文件窗口195503731bytes、文件+进程预算426190451bytes虽在原限内，不替代fresh门槛。该次未建child/root/holder、远端零写，临时Controller退出0，原输入/失败/预算/source绑定/正常基线留本人 `.local/independent-originals/`，精确ledger在该目录 `resource-ledger.json`。
 
-decision2274/v7根据实测最终产物和完整Worker峰值，将之后新运行的memory.max与fresh gate配对收紧为432MiB/560MiB，原128MiB余量及全部保全/断言不减。PM仅改现runner资源guard、example两个数值，自己的lease和新尝试资源字段/对应seal，保原业务输入和原失败；不重建不变产物、不唤醒已自然结束Worker、不重做原完整Worker现场。新限距总计划26794381bytes；原Worker448MiB结果按历史数值保留，不当作v7现场。新尝试仍须实际fresh容量/first-write纳管/charging/OOM/normal核验及完整PM独立断言；旧快照不冒已满足。独立现场、最终accept/merge/main/Worker close仍未完成，不能以Worker PASS或编译局部PASS提前交付。
+decision2274/v7根据实测最终产物和完整Worker峰值，将之后新运行的memory.max与fresh gate配对收紧为432MiB/560MiB，原128MiB余量及全部保全/断言不减。PM仅改现runner资源guard、example两个数值，自己的lease和新尝试资源字段/对应seal，保原业务输入和原失败；不重建不变产物、不唤醒已自然结束Worker、不重做原完整Worker现场。新限距总计划26794381bytes；原Worker448MiB结果按历史数值保留，不当作v7现场。
+
+PM实际新场 `.local/independent-originals-v7` 从正常Controller/嵌入SPA、原Task/SSH Run(stdin)/CLI/UDS/Agent/官方Core贯通完整结果，exit0。首写fresh620556288bytes高于587202560，实际设限452984832/swap0/pids96先于所有写入者；fixture21927820bytes、setup146614419bytes、install/reuse195503731bytes、总预算426190451bytes。498真实样本peak347303936bytes，max/oom/oom_kill/oom_group_kill0，全部后代在唯一child，私有可执行mount/五canonical私有binds真实核过。Controller先退出0、原Agent owner排空、144独有原件逐份原mode/bytes/SHA及双SQLite所有表/fullschema核读和fsync后，精确holder/mount/root/实空child释放；最终只读核Worker/PM题内TCP/UDP端口空，正常服务/配置/DNS/保护监听相同，无活动远端写入。
+
+本人完整断言通过：旧PID/唯一cfg/Running/policy/Draft/applied保持，Save仅target且大整数/false/zero/null精确保值；五次whole Push各配full14 CompiledNode/原uploaded wire与immutable完整source/auth/maps/当前限制/运行receipt；24次两P0真实正负连接、非resetAPI和14账本边界保历史/计划；新Agent受限重建且旧confirmation false/window_invalid/ID空/limitsnull；实际checker23零Stop与完整旧source/currentB0/expiry一次旧pair恢复，失败Task仍failed，Task窗口与之后原owner tick分别保留。最后新Push成功，同DB-key新Controller/browser回读保存目标和按原时间的历史观察，原fresh probe随后持久真实新26.9.9/positivePID/本次revision，不冒历史观察当前保证或重放原Task。
+
+派前业务seal `c1b3474e5465395b8ca99a4e23624f79430a4ba5b00724e340f418e7d95b1901` 未改；新input seal `67d3096fb8c0115029016f74450fc1e975d7a14187e5a688b34c5033a91239c2` 与原输入只差两资源字段。PM archive89449bytes SHA `24f5a5c62ae8b5d8e930fd3db396cbce8adf569a27e36c4a1f54194844e4a902`，独立完整核验 `.local/independent-PM-complete-verification.json` 和实际资源终账 `.local/final-runtime-resource-ledger.json`，安全复现/原命令见原Issue的PM终包。无获准产品未完成债；原失败和未测Debian13/arm64现场如实保留，全部任务只有实际合并/正式Worker close/资源保全完成才delivered。

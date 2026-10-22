@@ -125,7 +125,7 @@ Xray 专有配置与 API 只能留在 Xray adapter 内。为未来 sing-box 保�
 Bundle 的共享边界使用 Core 类型判别和通用 Core 配置组件，不以 `XrayJSON` 作为跨模块 API；现有 Xray
 compiler/runtime Function 仍是 P0 adapter 的实现，不因此改名或扩大为完整多 Core 能力。
 
-正常 Xray 版本更新按 [#2165 唯一合同](../pm/PM07/workers/normal-core-update.md)冻结，当前实现与亲验尚在进行。保留固定 `26.7.28@5ca6f4b7`，限定新增 `26.9.9@52a412d9`：支持列表与本次官方发布列表分开，官方 tag 不推导兼容。已有 Node 的可信安装由本题 CLI/Agent 经节点原生架构自下载、摘要/实际版本验证与独占发布完成；安装、原局部目标 Submit/显式 Save、显式 Push 分开。Push 只选可信已装 binary，保唯一运行 cfg、完整原 source 与当前 A/最近 B/expiry；跨 binary 前核旧可信 pair/source，失败沿原一次旧 pair/current limits 恢复。没有自动升级/Save/Push、任意版本/URL/架构或第二安装/部署状态源。完整错误、兼容与证明范围取合同，未完成部分不称已支持。
+正常 Xray 版本更新已按 [#2165 唯一合同](../pm/PM07/workers/normal-core-update.md)完成正常生产与PM不同输入的独立亲验。保留固定 `26.7.28@5ca6f4b7`，限定新增 `26.9.9@52a412d9`：支持列表与本次官方发布列表分开，官方 tag 不推导兼容。已有 Node 的可信安装由本题 CLI/Agent 经节点原生架构自下载、摘要/实际版本验证与独占发布完成；安装、原局部目标 Submit/显式 Save、显式 Push 分开。Push 只选可信已装 binary，保唯一运行 cfg、完整原 source 与当前 A/最近 B/expiry；跨 binary 前核旧可信 pair/source，失败沿原一次旧 pair/current limits 恢复。没有自动升级/Save/Push、任意版本/URL/架构或第二安装/部署状态源。完整错误、兼容与证明范围取合同；现场已验Debian12/amd64，arm64正式产物已构建，Debian13/arm64现场未验证。
 
 ## Agent 配置合同
 

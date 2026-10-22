@@ -372,7 +372,7 @@ repositories:
       prerelease: true
       linux_amd64: {archive_sha256: 1eb9175d0f0a8f8149c9230a7fc5ae66ce332ed20a53155ce61fe62e3f58b7df, binary_sha256: c4ae6798c38e0e5343b192406746333cd0ba7ff3eb984f8c4b9939dcb68c3f8a}
       linux_arm64: {archive_sha256: 3e38d72dfc5eb65c91df0e5583e9b6676c32232041da47de6ae73946b526d66c, binary_sha256: c1defe42b6db958a97c5e049a02a00a4baaedaca7b51c1c229f0830e288acef5}
-      verification: fixed public source and official archive-member hashes independently checked; local amd64 version exit0 observed; complete product and network proof pending
+      verification: fixed source and four official archive-member hashes independently checked; normal install and explicit target Push plus PM different sealed input full production proof passed; amd64 live, arm64 official release build only; original failures retained
     actual_units: [infra/conf/transport_finalmask.go UDPHop and QuicParamsConfig, infra/conf/transport_security.go REALITY default, infra/conf/wireguard.go Build and ParseWireGuardKey, fixed scoped API and authenticated protocol differences]
     adopted: one final canonical-and-raw target mapping, meaningful legacy UDP-hop and proxySettings or Freedom strategy rejection, preserved explicit TLS-pin and REALITY inputs, unchanged complete WireGuard model
     rejected: latest target or arbitrary support, Core-source copy or fork, remoteDNS or new UI defaults, configuration-test as full network or field-consumption proof
@@ -560,7 +560,7 @@ repositories:
     copied_file: internal/controller/coreversions/releases.go
     license_retained: internal/controller/coreversions/LICENSE.3x-ui
     license_sha256: 3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986
-    verification: fixed source and complete retained-license byte identity checked against Worker candidate; product integration and independent runtime pending
+    verification: fixed source and complete retained-license byte identity independently checked; direct release JSON function integrated, normal Task and PM distinct-input full runtime passed; cache/fallback/restart behavior not copied
 
 - id: remnawave
   repository: remnawave/panel

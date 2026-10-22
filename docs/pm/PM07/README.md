@@ -4,7 +4,9 @@
 
 integrating PM07-2165 直属稳定 SUPERVISOR，唯一结果合同 [normal-core-update](workers/normal-core-update.md)。保持26.7.28，限定新增26.9.9；安装、局部目标/Save、实际Push分别有来源。共享Apply在原连续owner选择可信已装目标，保持唯一cfg和当前A/最近B/expiry；跨binary先取得旧可信pair/source，失败仅原一次旧pair恢复。实现、材料、PM不同输入亲验、同一产品PR/current/catalog及资源收口全部完成才交付。
 
-唯一 `WORKER-PM07-2165` 已完整交付实现和材料，原 thread 自然 completed/error=null、idle、无排队，私有运行资源控制已交回 PM。PM实读完整代码/生产接线与材料，核144份独有原件、双SQLite、run15真实完整链和旧source恢复时有效配置；必要Go/CLI转发/完整REST/Web与正式两架构CLI/Agent构建通过。PM本人事前另一组冻结输入的首次独立现场容量门槛失败，远端零写；上级v7将后续硬限/门槛配对收紧432MiB/560MiB，保原余量/业务输入/产物/断言和失败，PM同步现材料与lease后fresh核再亲跑。未accept/merge，准确条件及结果见[当前验收记录](workers/normal-core-update.md#当前验证与未完门槛)。同包fixture/重开DB/准确SSH stdin边、原控制路径/保全保持；[唯一PR2166](https://github.com/wcyws/xui/pull/2166)仍为Draft。
+正常生产链和PM独立现场已通过：一次可信安装/复用保旧运行，原Save仅改目标，显式Push配真实binary/hash/loaded唯一cfg、完整source/maps/三身份/Running/同次receipt；两P0当前A/B/expiry、受限重建/新Agent不继承旧确认、checker失败零Stop、一次旧pair恢复当前限制及同DB-key新Controller/browser回看闭合。必要Go/CLI转发/完整REST/Web、正常嵌入SPA与两架构CLI/Agent构建通过；amd64现场、arm64仅构建，原root/chroot和材料失败保留。完整验证与复现入口见[唯一合同](workers/normal-core-update.md#当前验证与收口边界)，产品/current/catalog由[唯一PR2166](https://github.com/wcyws/xui/pull/2166)交付。
+
+本题原件和正常服务保全已独立核：Worker和PM各144份独有原件/双SQLite，私有运行串行、先限后写、零OOM、精确释放。上级v7配对432MiB/560MiB门槛与128MiB启动余量，PM实际498样本peak347303936bytes；Worker原448MiB记录按历史保留。唯一Worker已完整交付并自然退出，PM负责实际合并、正式验收与归档；精确终态落原Issue/消息箱，不从历史阶段推完成。当前稳定SUPERVISOR不变，本题全部收口后不另派独立能力，用户手动安排Supervisor继任。
 
 ## Task反馈生产接入 #2018
 
