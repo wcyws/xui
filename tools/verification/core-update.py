@@ -292,7 +292,7 @@ with sqlite3.connect(%r,timeout=1) as d:
     def install_and_save(self):
         before=self.runtime('before-install-runtime');db=self.node_db('before-install-node-db');draft=self.http('GET','/api/v1/nodes/'+self.node_id+'/draft','before-install-draft')
         self.browser('install-save')
-        installed_draft=json.loads((self.out/'browser-installed-before-submit-draft.json').read_text())
+        installed_draft=json.loads((self.out/'browser-installed-before-submit-draft.json').read_text())['data']
         assert installed_draft['draft']==draft['draft'],'install changed saved Draft/applied before Submit'
         self.accounting('after-install-submit-save')
         result=json.loads((self.out/'browser-install-terminal.json').read_text());assert result['status']=='succeeded' and result['payload']['outcome']=='installed'

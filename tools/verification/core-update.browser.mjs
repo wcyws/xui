@@ -32,14 +32,14 @@ try{
   let task=accepted;const deadline=Date.now()+120000;
   while(['queued','running'].includes(task.status)&&Date.now()<deadline){await page.getByRole('button',{name:'Read installation Task',exact:true}).waitFor();task=await action('GET','/api/v1/tasks/'+accepted.id,()=>page.getByRole('button',{name:'Read installation Task',exact:true}).click());if(['queued','running'].includes(task.status))await new Promise(r=>setTimeout(r,200));}
   await save('browser-install-terminal.json',task);assert.equal(task.status,'succeeded');
-  const read=async url=>{const r=await page.request.get(o.base+url);const v=await r.json();assert.equal(v.ok,true);return v.data};
-  const installedDraft=await read(route+'/draft');await save('browser-installed-before-submit-draft.json',installedDraft);
+  const read=async(url,name)=>{const r=await page.request.get(o.base+url);const raw=await r.text();if(name)await fs.writeFile(path.join(o.out,name),raw,{mode:0o600});const v=JSON.parse(raw);assert.equal(v.ok,true);return v.data};
+  const installedDraft=await read(route+'/draft','browser-installed-before-submit-draft.json');
   const installedNode=await read(route);await save('browser-installed-before-submit-node.json',installedNode);
   assert.equal(JSON.parse(before.core).target_version,installedDraft.draft.document.core.target_version);
   await page.getByRole('button',{name:'Submit target to local Draft',exact:true}).click();
   for(const group of ['inbounds','outbounds','raw_patch'])assert.equal(await page.getByRole('textbox',{name:group,exact:true}).inputValue(),before[group]);
   const changed=JSON.parse(await page.getByRole('textbox',{name:'core',exact:true}).inputValue()),old=JSON.parse(before.core);old.target_version='26.9.9';assert.deepEqual(changed,old);
-  const localDraft=await read(route+'/draft');await save('browser-local-submit-before-save-draft.json',localDraft);assert.deepEqual(localDraft,installedDraft);
+  const localDraft=await read(route+'/draft','browser-local-submit-before-save-draft.json');assert.deepEqual(localDraft,installedDraft);
   const saved=await action('PATCH',route+'/draft',()=>page.getByRole('button',{name:'Save Draft',exact:true}).click());await save('browser-save-result.json',saved);
   assert.equal(requests.filter(r=>r.method==='POST'&&r.path.endsWith('/push')).length,0);assert.equal(requests.filter(r=>r.method==='POST'&&r.path.endsWith('/core/install')).length,1);
   await capture('explicit-install-local-submit-save');
