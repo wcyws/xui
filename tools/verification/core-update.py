@@ -209,11 +209,13 @@ with sqlite3.connect('file:'+%r+'?mode=ro',uri=True) as d:
         self.clients=[{k:f[k] for k in ['client_id','client_name','client_uuid','hy2_auth','client_stat_identity']}]+f['restricted_clients']
         for c in self.clients:self.http('POST','/api/v1/clients','normal-client-'+c['client_id'],value={'id':c['client_id'],'name':c['client_name'],'email':c['client_id']+'@proof.test','vless_uuid':c['client_uuid'],'hy2_auth':c['hy2_auth'],'xray_user_stat_identity':c['client_stat_identity']})
         self.fixed={'kind':'fixed','first_reset_at':(dt.datetime.now(dt.timezone.utc)+dt.timedelta(days=1)).isoformat(),'interval_seconds':f['fixed_interval_seconds']}
-        self.limits('A',{'quota_bytes':f['a_quota_bytes'],'node_usage_mode':'sum_in_out','reset_policy':self.fixed},'initial-current-A')
+        initial_A=self.http('PATCH','/api/v1/nodes/'+self.node_id+'/traffic-policy','initial-current-A',value={'quota_bytes':f['a_quota_bytes'],'node_usage_mode':'sum_in_out','reset_policy':self.fixed})
+        assert initial_A['saved'] and initial_A['sync']['received']['saved'] and initial_A['sync']['received']['failure_phase']=='source','first A must save with no paired source yet'
         for c in self.clients:
             policy={'quota_bytes':0 if c.get('restriction')=='B0' else f['b_quota_bytes'],'enabled':True,'reset_policy':self.fixed}
             if c.get('restriction')=='expired':policy['expires_at']=(dt.datetime.now(dt.timezone.utc)+dt.timedelta(seconds=c['expiry_offset_seconds'])).isoformat()
-            self.limits('B',policy,'initial-center-B-'+c['client_id'],c['client_id'])
+            initial_B=self.http('PATCH','/api/v1/clients/'+c['client_id']+'/traffic-policy','initial-center-B-'+c['client_id'],value=policy)
+            assert initial_B['saved'] and not initial_B.get('sync_error') and initial_B['sync']['nodes']==[],'unbound initial B must persist without claiming Node execution'
         self.draft={'core':{'core_type':'xray','target_version':OLD,'api_address':'127.0.0.1:'+str(f['api_port'])},'inbounds':[
             {'id':f['run_name']+'-vless','tag':f['run_name']+'-vless','protocol':'vless','listen':'0.0.0.0','port':f['vless_port'],'default_outbound_id':f['run_name']+'-direct','protocol_config':{'decryption':'none'},'transport':{'Kind':'raw','Raw':{}},'security':{'Kind':'none'}},
             {'id':f['run_name']+'-hy2','tag':f['run_name']+'-hy2','protocol':'hysteria2','listen':'0.0.0.0','port':f['hy2_port'],'default_outbound_id':f['run_name']+'-direct','protocol_config':{'version':2},'transport':{'Kind':'hysteria','Hysteria':{'Version':2}},'security':{'Kind':'tls','TLS':{'ServerName':f['tls_hostname'],'Certificates':[{'certificateFile':self.remote+'/var/installed.pem','keyFile':self.remote+'/var/installed.key','oneTimeLoading':True}]}}}],
@@ -491,7 +493,7 @@ with sqlite3.connect('file:'+%r+'?mode=ro',uri=True) as d:
         self.prepare();self.prepare_center();self.install_and_save()
         result=self.push('explicit-new-target-Push');self.assert_pair(result,'explicit-new-target-Push')
         self.restrictions();self.failures();self.reopen()
-        self.save('actual-result.json',{'completed':True,'proof':'actual production HTTP/Task/SSH/CLI/UDS/Agent/Core, private service bridge, no host systemd claim'})
+        self.save('actual-result.json',{'completed':False,'proof_completed':True,'cleanup':'pending','proof':'actual production HTTP/Task/SSH/CLI/UDS/Agent/Core, private service bridge, no host systemd claim'})
 
 def main():
     os.umask(0o077)
@@ -511,5 +513,13 @@ def main():
     finally:
         # Collection failure intentionally keeps the private namespace alive
         # and reports ownership; never discard untransferred original bytes.
-        if args.mode=='run':proof.cleanup()
+        if args.mode=='run':
+            try:proof.cleanup()
+            except BaseException as error:
+                proof.save('cleanup-failure.json',{'type':type(error).__name__,'message':str(error),'traceback':traceback.format_exc(),'namespace_identity':proof.identity,'created':proof.created,'completed':False})
+                raise
+    if args.mode=='run':
+        ledger=json.loads((proof.out/'resource-ledger.json').read_text())
+        assert ledger['released'] and ledger['normal_preserved'] and ledger['no_active_remote_execution']
+        proof.save('actual-result.json',{'completed':True,'proof_completed':True,'resources_released':True,'proof':'actual production HTTP/Task/SSH/CLI/UDS/Agent/Core, private service bridge, no host systemd claim'})
 if __name__=='__main__':main()
