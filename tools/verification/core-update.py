@@ -409,8 +409,12 @@ with sqlite3.connect(%r,timeout=1) as d:
         # Denial is valid only after an actual new Core is online and its
         # management endpoint/loaded pair/current restrictions were rebuilt.
         def rebuilt():
-            raw=self.command_node("test -s "+self.remote+"/service/pid && cat "+self.remote+"/service/pid",'lifecycle-Core-ready',check=False)
-            return raw.strip() and int(raw)>0
+            ready="import os,json\nfrom pathlib import Path\npid=int(Path(%r).read_text());p=Path('/proc')/str(pid)\nassert pid!=%d and os.readlink(p/'exe')==%r\nassert p.joinpath('cmdline').read_bytes().split(b'\\0')[:-1]==[%r,b'run',b'-config',%r]\nprint(pid)\n"%(self.remote+'/service/pid',before_runtime['pid'],'/opt/xui/cores/xray/'+NEW+'/xray',('/opt/xui/cores/xray/'+NEW+'/xray').encode(),(self.remote+'/var/active.json').encode())
+            raw=self.command_node(quoted_python(ready),'lifecycle-Core-ready',check=False)
+            if not raw.strip():return False
+            snapshot=json.loads(self.command_node('xnode snapshot --json','lifecycle-Agent-ready',check=False))
+            confirmation=snapshot.get('data',{}).get('runtime_confirmation',{}).get('value')
+            return snapshot.get('ok') and confirmation and confirmation['confirmed'] and confirmation['core_boot_id'].startswith(str(int(raw))+':') and confirmation['limits']['node_quota_bytes']==0
         wait_for(rebuilt,15,'Agent rebuilt a real Core')
         actual=self.runtime('A0-after-lifecycle-runtime');assert actual['pid']!=before_runtime['pid'] and actual['binary_sha256']==NEW_HASH
         self.command_node('/opt/xui/cores/xray/'+NEW+'/xray api statsquery --server=127.0.0.1:'+str(self.f['api_port']),'lifecycle-live-nonreset-api')
