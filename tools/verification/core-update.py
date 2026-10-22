@@ -39,7 +39,7 @@ class Proof(original.Proof):
         self.out=pathlib.Path(args.out).resolve();self.out.mkdir(mode=0o700,parents=True,exist_ok=False)
         self.remote=self.f['remote_root'].rstrip('/');self.cg=self.f['control_group']
         if self.remote!='/run/xui-core-update-2165' or self.cg!='/sys/fs/cgroup/xui-core-update-2165':raise ValueError('use the exact new task root/control group')
-        if self.f['tmpfs_bytes']>234881024 or self.f['memory_max']>469762048 or self.f['fresh_mem_available_min']<603979776:raise ValueError('resource ceiling differs from grant')
+        if self.f['tmpfs_bytes']>234881024 or self.f['memory_max']>452984832 or self.f['fresh_mem_available_min']<587202560:raise ValueError('resource ceiling differs from grant')
         self.executions=[];self.record_lock=threading.Lock();self.processes=[];self.admin=None;self.identity=None;self.keeper=None;self.controller=None;self.boundaries=[];self.created=False
         self.binary=pathlib.Path(args.binary).resolve() if args.binary else None
         self.database=self.out/'controller.db';self.key=self.out/'controller.key';self.base='http://127.0.0.1:'+str(self.f['http_port'])

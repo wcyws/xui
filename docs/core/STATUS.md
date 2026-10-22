@@ -4,7 +4,7 @@
 
 ## 当前协调与工作方式
 
-[#2165 正常 Xray 版本更新](../pm/PM07/workers/normal-core-update.md)由正式 integrating PM07-2165 直属稳定 SUPERVISOR，管理唯一 WORKER-PM07-2165。完整产品合同已冻结；真实 PM/Worker startup 与准确合同/allowlist v6文档获取已核，固定两目标安装/Save/Push、当前限制和必要失败恢复仍在实现、材料与独立亲验阶段，不以准备或构建称完成。PM负责同一产品PR、获准current/catalog镜像与精确资源收口；只有新.22私有root/单child、首写前限制和真实charging，source盘0/旧票耗尽/.3无新写及正常服务/旧原件保全保持。本 #2165 全收口后不附加下一独立能力，由用户手动安排Supervisor继任；当前稳定上级与执行权不变。
+[#2165 正常 Xray 版本更新](../pm/PM07/workers/normal-core-update.md#当前验证与未完门槛)由正式 integrating PM07-2165 直属稳定 SUPERVISOR，唯一Worker已完整交付并自然退出，资源控制交回PM。固定两目标可信安装/精确Save/显式Push、当前限制/生命周期与必要失败恢复/同库重开在Worker run15完整通过；PM完整审代码/材料并核144原件/双SQLite/精确资源释放，必要本地验证与正式构建通过。PM本人不同冻结输入首次现场首写前MemAvailable591904768<原603979776，短12075008bytes，远端零写、Controller退出，原失败保留；原链v7将后续硬限/门槛配对收紧432MiB/560MiB，保128MiB余量与全部断言，PM仅同步两个材料常量/例子和自己新输入/lease后实际fresh核继续亲跑，独立现场与产品验收/合并/Worker close未完成，[唯一PR2166](https://github.com/wcyws/xui/pull/2166)仍Draft。上级v7、新.22私有root/单child首写前限制/实际charging、source0/旧票耗尽/.3零新写和正常服务/原件保全保持。本题全收口后由用户手动安排Supervisor继任，不附加下一独立能力；当前稳定上级与执行权不变。
 
 [#2147 正常 WARP](../pm/PM16/workers/warp-wizard.md)已由唯一integrating PM16独立亲验正常Generate/三字段Import→同次typed WG→明确Add/原控件Save→同DB-key新Controller-browser回读/完整14字段Compile→显式ID路由/原网页Push-applied→真实WARP TCP与UDP。A-B正向/限制/受限重建拒绝/恢复、错误peer真实拒绝无direct绕过及原控件纠正Save-Push恢复闭合；PM不同原账户/input全链通过，无批准债。原r7/r8同两次2/0/0、新增0，严格串行全程RSS峰207699968/205975552bytes低于224MiB，每场92原件核读/hash ACK后精确释放，题内进程/端口/new anchors/cgroups归零。PM负责唯一PR2148最终review/merge和唯一Worker验收/自然终态/归档/资源收口，精确事实取原Issue/消息箱及PM安全终包。正常两机/443/DNS/parent controls、私钥ACME/counter-source、旧树refs及全部原件继续保全，source普通Available0、旧已用权限不重置。
 

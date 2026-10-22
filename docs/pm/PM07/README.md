@@ -4,7 +4,7 @@
 
 integrating PM07-2165 直属稳定 SUPERVISOR，唯一结果合同 [normal-core-update](workers/normal-core-update.md)。保持26.7.28，限定新增26.9.9；安装、局部目标/Save、实际Push分别有来源。共享Apply在原连续owner选择可信已装目标，保持唯一cfg和当前A/最近B/expiry；跨binary先取得旧可信pair/source，失败仅原一次旧pair恢复。实现、材料、PM不同输入亲验、同一产品PR/current/catalog及资源收口全部完成才交付。
 
-唯一 Worker `WORKER-PM07-2165` 实际 `gpt-6.1-sol/high`、never/full，已核清有界接缝使用默认；detached树 `/work/xui/.worktrees/worker-pm07-core-update-2165`，thread `01a15e9f-50ed-7b92-b73b-cfb6627241c7`。创建结果在 `/work/xui/.local/pm07-core-update-2165/worker-created-result.json`，assigned `.local/startup-ready.json` 的真实startup已独立核验，准确合同获取回执在原消息箱；完整产品尚未通过。上级allowlist v6：decision2237同包fixture替代旧外包方式、decision2243仅补重开DB Eligibility、decision2247仅准确SSH stdin边和两provider caller；资源v3的唯一cgroup/首写前限制/真实计费保持。精确范围与必要证明见唯一合同。
+唯一 `WORKER-PM07-2165` 已完整交付实现和材料，原 thread 自然 completed/error=null、idle、无排队，私有运行资源控制已交回 PM。PM实读完整代码/生产接线与材料，核144份独有原件、双SQLite、run15真实完整链和旧source恢复时有效配置；必要Go/CLI转发/完整REST/Web与正式两架构CLI/Agent构建通过。PM本人事前另一组冻结输入的首次独立现场容量门槛失败，远端零写；上级v7将后续硬限/门槛配对收紧432MiB/560MiB，保原余量/业务输入/产物/断言和失败，PM同步现材料与lease后fresh核再亲跑。未accept/merge，准确条件及结果见[当前验收记录](workers/normal-core-update.md#当前验证与未完门槛)。同包fixture/重开DB/准确SSH stdin边、原控制路径/保全保持；[唯一PR2166](https://github.com/wcyws/xui/pull/2166)仍为Draft。
 
 ## Task反馈生产接入 #2018
 

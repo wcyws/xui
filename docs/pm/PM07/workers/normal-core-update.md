@@ -1,8 +1,8 @@
 # 正常 Xray 固定版本安装与显式运行更新（#2165）
 
-本页是一个完整可验收结果的唯一合同。integrating PM07-2165 直属稳定 SUPERVISOR；唯一正式 Worker `WORKER-PM07-2165` 直属本 PM。永久领域 owner 不变。产品分支 `codex/pm07-core-update-2165`，Issue [#2165](https://github.com/wcyws/xui/issues/2165)，原始基线 `873414e9ca205962c9a8547d3a4bb2f999a078d5`。合同 v5，2026-10-21；同步上级catalog v6/验证 v5/资源 v3，实现与亲验尚未交付。
+本页是一个完整可验收结果的唯一合同。integrating PM07-2165 直属稳定 SUPERVISOR；唯一正式 Worker `WORKER-PM07-2165` 直属本 PM。永久领域 owner 不变。产品分支 `codex/pm07-core-update-2165`，Issue [#2165](https://github.com/wcyws/xui/issues/2165)，原始基线 `873414e9ca205962c9a8547d3a4bb2f999a078d5`。合同 v6，2026-10-22；原Worker执行合同v5保留，新增资源v7配对收紧，代码/验证/catalog路径与业务断言未变。Worker已完整交付；PM独立现场未通过，产品仍未验收合并，准确状态见下方当前验证。
 
-来源是 `/work/xui/.local/supervisor-core-update-20261021/pm-task.md`（SHA256 `50f866b5d2f3f8576ba62c5fcfd09d3fbfdd1a26e2207e03dc5e5f3275d0eb14`）、`pm-allowlist.json` v6（`7f25d14a1e2b716584c5bdfa7998d3c841ca49f2d9a2c0a443eb59eb63c27090`），及已 accepted 的 [Reviewer2164 原完整判断](https://github.com/wcyws/xui/issues/2164#issuecomment-6315369064)（report SHA256 `c8324b912c3804e2f6906e3e27fec28bece28db4b338b165f3b30e94bd919344`）。decision2237 明确替代 decision2228 的外部测试包修复方式；decision2243 仅补原重开DB末场的资格fixture，decision2231 精确资源条件保持。Reviewer/旧 Worker 不运行或重开，旧 Worker 私有原件不访问。公开固定 Reference 按其 JSON evidence 精确路径读取。
+来源是 `/work/xui/.local/supervisor-core-update-20261021/pm-task.md`（SHA256 `c1f462548b0a428d98509beb660434447f121be273ed3f07bec3268dd6d7ce64`）、`pm-allowlist.json` v7（`560bfb19b17dfa7c8e6db5b34aafb790871f2561c165c909afc6a00553603a8c`），及已 accepted 的 [Reviewer2164 原完整判断](https://github.com/wcyws/xui/issues/2164#issuecomment-6315369064)（report SHA256 `c8324b912c3804e2f6906e3e27fec28bece28db4b338b165f3b30e94bd919344`）。decision2237 明确替代 decision2228 的外部测试包修复方式；decision2243 仅补原重开DB末场的资格fixture，decision2231 的准确控制路径/首写保全保持，decision2274 配对收紧之后新运行的硬限和fresh门槛。Reviewer/旧 Worker 不运行或重开，旧 Worker 私有原件不访问。公开固定 Reference 按其 JSON evidence 精确路径读取。
 
 Worker 初始 `gpt-6.1-sol/high`、never/full：有界 Reviewer 已核清共享接缝，使用 DELIVERY 默认完成这一内聚结果；如实返回接口反证。不得辅助 agent、另建产品分支/PR或拆成无真实后续 consumer 的 provider 交付。PM 独写领域/全局文档、catalog 与验收判断；Worker 独写本合同授权代码和验证材料。
 
@@ -90,9 +90,9 @@ PM使用另一个 fresh 生产 DB/持久 key、不同 Node/Client/ports/marker/A
 
 ## 资源条件与收口
 
-唯一远端 `10.1.2.22` 新独占 `/run/xui-core-update-2165/`，本题新私有 namespace/holder 与现场确定空闲非保护端口。新控制路径仅 `/sys/fs/cgroup/xui-core-update-2165`：不得接管已存在的未知 child；只创建此 child 并写 `memory.max<=469762048`（448MiB）、`memory.swap.max=0`、`pids.max=96`、`cgroup.procs`（只本题新 holder/写入者/后代），读取其 current/peak/events/procs；不改 parent/subtree_control/其它 group，不迁移正常 SSH/Agent/Core 主服务或已有共享进程。PM唯一资源协调 owner，Worker和PM串行。
+唯一远端 `10.1.2.22` 新独占 `/run/xui-core-update-2165/`，本题新私有 namespace/holder 与现场确定空闲非保护端口。新控制路径仅 `/sys/fs/cgroup/xui-core-update-2165`：不得接管已存在的未知 child；只创建此 child 并写 `memory.max<=452984832`（432MiB）、`memory.swap.max=0`、`pids.max=96`、`cgroup.procs`（只本题新 holder/写入者/后代），读取其 current/peak/events/procs；不改 parent/subtree_control/其它 group，不迁移正常 SSH/Agent/Core 主服务或已有共享进程。PM唯一资源协调 owner，Worker和PM串行。
 
-tmpfs 最多234881024bytes（224MiB），首写前 fresh MemAvailable 至少603979776bytes（576MiB）；128MiB只是启动余量。每次用 final 产物实测字节重算文件/进程峰值。限制先设置生效，所有 tmpfs 填充/上传落盘/下载/解压写入者在首写前进入此 child，后代保持归属；实核 page charging、memory.current/peak/events 和进程归属。外部未纳管 SFTP 写入产生的 page charge 不能冒充受此硬限，不迁移共享 sshd 来补证明。
+tmpfs 最多234881024bytes（224MiB），首写前 fresh MemAvailable 至少587202560bytes（560MiB）；与432MiB硬限配对保持128MiB启动余量，该余量不是系统硬保留。原220MiB进程估计和12MiB动态余量不减，每次用 final 产物实测字节重算文件/进程峰值。限制先设置生效，所有 tmpfs 填充/上传落盘/下载/解压写入者在首写前进入此 child，后代保持归属；实核 page charging、memory.current/peak/events 和进程归属。外部未纳管 SFTP 写入产生的 page charge 不能冒充受此硬限，不迁移共享 sshd 来补证明。
 
 只读 preflight 已实核 Debian12/root/amd64、新root不存在、正常服务在线、source Available0；这不等于远端运行完成。运行前还须实际 fresh capacity、new root/child归属与独占、官方资产可下载、holder/私有可执行 tmpfs/端口及预算核验；条件满足自主执行，无新审批。
 
@@ -101,3 +101,17 @@ tmpfs 最多234881024bytes（224MiB），首写前 fresh MemAvailable 至少6039
 预算或准确路径条件不满足只停受影响 runtime，给真实所需字节/控制范围/可选项沿原链报告，本地实现继续。释放只对本题创建资源：先完整私有证据安全持久至本地，再核PID/start/namespace/mount/端口和正常服务前后，保失败输入；实核此 child 精确归属且真正空后仅 rmdir 此 child。交唯一精确 resource ledger，无活动远端/后台执行/未交写权。
 
 完整实现、材料、PM亲验、同一产品 PR（含全部获准 current/catalog/source镜像）、实际合并/main、Worker close 与资源保全全部完成才 PM delivered。checkpoint仅纠偏不增加审批。用户 `user-manual-handoff.md` 仅指定本 #2165 全部收口后 SUPERVISOR 不再派下一独立能力、用户手动安排其继任；此时无继任/换绑/执行权交回，稳定上级和当前任务保持，不等待用户继续。
+
+## 当前验证与未完门槛
+
+2026-10-22，唯一Worker交付 `676136a1969d981e1066ac8ab470cf2e8aa4800d`，生产/正式构建来源 `f9430dacdf4cd091ebef879cbc60a432a5faf1b1`，其后仅授权验证材料修正。原消息箱delivery2272及自然退出实核，尚未产品验收。PM集成该完整结果并独立审全部32个生产变更路径、生产注册/providers、原完整判断和材料断言；[唯一产品PR2166](https://github.com/wcyws/xui/pull/2166)仍为Draft。
+
+Worker run15通过正常UI Cancel零POST、一次安装与可信复用、旧运行/Draft/applied保持、精确局部Submit/原Save、显式新目标Push的真实binary/hash/proc/inode/loaded cfg/完整source/maps/Running/同次receipt、两P0认证/非reset API、当前A/B/expiry与受限重建、new Agent不继承旧确认、checker失败零Stop、checker0后的原一次旧pair恢复当前限制、同DB-key新Controller/browser回看。失败Task窗口与其后的独立owner tick分别留原调用，未重放Task。最后完整旧source/manifest与恢复时有效配置断言使用同次保留原件核过，不重写run1–14原失败。
+
+PM已逐份核144份独有原件的archive摘要/字节/原mode与双SQLite完整读回；实际518次资源采样peak342069248bytes、max/oom/oom_kill0，全部后代在先设限的新child。原正常Agent/Core/SSH PID/start/hash/config、DNS及保护端口保持，私有holder/mount/root与实空child精确释放，远端执行归零。控制已交PM，旧票/source盘0/.3无新写保持。公开完整代码与最小材料是复现入口；受限原件映射保存在PM本地 `.local/worker-final-delivery-verification.json` 与Worker本题 `.local/final-delivery/`。
+
+PM必要Go验证覆盖原source/effective/current limits/失败恢复/record reopen trigger及严格receipt、固定计划/Task SQLite/partial/unknown、两目标映射/精确path零产物/TLS/REALITY/新官方Core检查与tiny WG连接、可信slot失败；原CLI UDS转发、完整REST、CorePanel/XrayPage/类型/生产构建通过。PM用自己的固定tracked源快照经 `web/build-production.sh` 和 `tools/release/xnode/build-artifacts.sh` 构建正常嵌入SPA及amd64/arm64 CLI/Agent，四产物摘要与候选一致。现场只有amd64；不称arm64或Debian13现场通过。原本地root/chroot能力与长UDS等失败完整保留，不新增skip或借全局host路径冒全部CLI测试通过；Worker私有正常CLI生产链已真跑。
+
+PM在Worker前封存的另一组Node/Client/ports/marker/A/B/expiry输入未改变。首次本人独立正常入口尝试在2026-10-22T02:43:28Z首写前实测MemAvailable591904768bytes，低于原603979776bytes，短12075008bytes；final安装/复用文件窗口195503731bytes、文件+进程预算426190451bytes虽在原限内，不替代fresh门槛。该次未建child/root/holder、远端零写，临时Controller退出0，原输入/失败/预算/source绑定/正常基线留本人 `.local/independent-originals/`，精确ledger在该目录 `resource-ledger.json`。
+
+decision2274/v7根据实测最终产物和完整Worker峰值，将之后新运行的memory.max与fresh gate配对收紧为432MiB/560MiB，原128MiB余量及全部保全/断言不减。PM仅改现runner资源guard、example两个数值，自己的lease和新尝试资源字段/对应seal，保原业务输入和原失败；不重建不变产物、不唤醒已自然结束Worker、不重做原完整Worker现场。新限距总计划26794381bytes；原Worker448MiB结果按历史数值保留，不当作v7现场。新尝试仍须实际fresh容量/first-write纳管/charging/OOM/normal核验及完整PM独立断言；旧快照不冒已满足。独立现场、最终accept/merge/main/Worker close仍未完成，不能以Worker PASS或编译局部PASS提前交付。
