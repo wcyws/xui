@@ -21,7 +21,7 @@
   "hy2_auth": "worker-fir-fresh-local-fixture",
   "restricted_clients": [
     {"client_id":"worker-fir-B0","client_name":"worker-fir-B0","client_uuid":"215fca13-751d-433f-b789-f9cb863da9cd","client_stat_identity":"worker-fir-B0@proof.test","hy2_auth":"worker-fir-B0-fixture","restriction":"B0"},
-    {"client_id":"worker-fir-expired","client_name":"worker-fir-expired","client_uuid":"45c0991c-8a52-4655-82fb-51bcb373b503","client_stat_identity":"worker-fir-expired@proof.test","hy2_auth":"worker-fir-expired-fixture","restriction":"expired"}
+    {"client_id":"worker-fir-expired","client_name":"worker-fir-expired","client_uuid":"45c0991c-8a52-4655-82fb-51bcb373b503","client_stat_identity":"worker-fir-expired@proof.test","hy2_auth":"worker-fir-expired-fixture","restriction":"expired","expiry_offset_seconds":-17}
   ],
   "tls_hostname": "worker-fir.proof.test",
   "marker": "worker-fir-marker",
@@ -33,6 +33,7 @@
   "fixed_interval_seconds": 86400,
   "historical_client_usage": [191, 97, 13, 7],
   "historical_node_usage": [293, 179, 31],
+  "raw_sequence_seed": 13,
   "dynamic_reserve_bytes": 12582912,
   "process_budget_bytes": 230686720
 }

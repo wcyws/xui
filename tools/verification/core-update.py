@@ -212,7 +212,7 @@ with sqlite3.connect('file:'+%r+'?mode=ro',uri=True) as d:
         self.limits('A',{'quota_bytes':f['a_quota_bytes'],'node_usage_mode':'sum_in_out','reset_policy':self.fixed},'initial-current-A')
         for c in self.clients:
             policy={'quota_bytes':0 if c.get('restriction')=='B0' else f['b_quota_bytes'],'enabled':True,'reset_policy':self.fixed}
-            if c.get('restriction')=='expired':policy['expires_at']=(dt.datetime.now(dt.timezone.utc)-dt.timedelta(seconds=17)).isoformat()
+            if c.get('restriction')=='expired':policy['expires_at']=(dt.datetime.now(dt.timezone.utc)+dt.timedelta(seconds=c['expiry_offset_seconds'])).isoformat()
             self.limits('B',policy,'initial-center-B-'+c['client_id'],c['client_id'])
         self.draft={'core':{'core_type':'xray','target_version':OLD,'api_address':'127.0.0.1:'+str(f['api_port'])},'inbounds':[
             {'id':f['run_name']+'-vless','tag':f['run_name']+'-vless','protocol':'vless','listen':'0.0.0.0','port':f['vless_port'],'default_outbound_id':f['run_name']+'-direct','protocol_config':{'decryption':'none'},'transport':{'Kind':'raw','Raw':{}},'security':{'Kind':'none'}},
@@ -243,6 +243,10 @@ with sqlite3.connect('file:'+%r+'?mode=ro',uri=True) as d:
             for table in ['client_traffic_usage','client_contribution_history','client_contribution_watermarks','client_cycle_state','node_quota_policies','client_quota_policies']:
                 cur=db.execute('SELECT * FROM '+table);keys=[d[0] for d in cur.description];center[table]=[dict(zip(keys,r)) for r in cur]
         value={'node':node_db,'center':center,'at':stamp()};self.save(name+'-accounting.json',value)
+        if not self.boundaries:
+            raw=next(r for r in node_db['traffic_counters'] if r['scope_type']=='node' and r['scope_id']==self.node_id)
+            assert raw['last_raw_uplink']>=self.f['raw_sequence_seed'] and raw['last_raw_downlink']>=self.f['raw_sequence_seed'],'real nonreset raw sample below declared observation floor'
+            self.save('real-raw-observation-floor.json',{'input_raw_sequence_seed':self.f['raw_sequence_seed'],'meaning':'minimum independently declared real sample value, not a raw sequence/schema or injected baseline','actual_node_row':raw,'observed_after':'fresh authenticated P0 traffic and original Agent sample'})
         if self.boundaries:
             old=self.boundaries[-1]
             for before in old['node']['traffic_counters']:
@@ -493,7 +497,7 @@ def main():
     os.umask(0o077)
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('mode',choices=['budget','preflight','run']);parser.add_argument('--input',required=True);parser.add_argument('--out',required=True)
-    for name in ['binary','xnode','agent','old-core','new-core','node-profile','playwright','chrome']:parser.add_argument('--'+name,required=name in ['xnode','agent','old-core','new-core'])
+    for name in ['binary','xnode','agent','old-core','new-core','node-profile','playwright','chrome','fixture']:parser.add_argument('--'+name,required=name in ['xnode','agent','old-core','new-core'])
     parser.add_argument('--serial-lease',help='exact PM-issued serial lease receipt identifier')
     args=parser.parse_args();proof=Proof(args)
     if args.mode=='budget':proof.budget();return
