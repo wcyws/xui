@@ -485,7 +485,10 @@ with sqlite3.connect(%r,timeout=1) as d:
         receipt=result['payload']['receipt'];assert not receipt['ok'] and receipt['error']['code']=='node.deploy_apply_failed'
         data=receipt['data'];assert data['apply']['runtimeState']=='restored' and data['apply']['runningRevisionId']==old_revision and old_revision!=result['payload']['revision_id'] and data['failure_phase']=='install'
         recovery=data['recovery'];assert recovery['Restored'] and recovery['RevisionID']==old_revision and recovery['CoreVersion']==OLD and recovery['Core']=={'Binary':runtime['executable'],'ConfigPath':self.remote+'/var/active.json'} and recovery['Enforcement']['Complete']
-        calls=self.service_calls('after-old-pair-recovery-calls')[len(calls_before):];starts=[r for r in calls if r['command']=='start'];stops=[r for r in calls if r['command']=='stop']
+        all_calls=self.service_calls('after-old-pair-recovery-calls')[len(calls_before):]
+        calls=[r for r in all_calls if timestamp_ns(result['created_at'])<=r['at_ns']<=timestamp_ns(result['updated_at'])]
+        self.save('recovery-task-calls.json',{'task_id':result['id'],'accepted_at':result['created_at'],'terminal_updated_at':result['updated_at'],'task_window_calls':calls,'outside_task_window_calls':[r for r in all_calls if r not in calls]})
+        starts=[r for r in calls if r['command']=='start'];stops=[r for r in calls if r['command']=='stop']
         assert len(starts)==2 and len(stops)==2 and starts[0]['loaded'][-4]==('/opt/xui/cores/xray/'+NEW+'/xray') and starts[1]['loaded'][-4]==runtime['executable'],'not exactly one candidate Start and one original Restore'
         assert self.command_node('cat '+shlex.quote(source_path),'old-recovery-source-after')==old_source
         db=self.node_db('old-pair-recovery-record');assert db['running_config']==[{'singleton_id':1,'source_revision_id':'','requested_revision_id':result['payload']['revision_id'],'running_revision_id':old_revision,'core_type':'xray','core_version':OLD,'binary_path':runtime['executable'],'config_path':self.remote+'/var/active.json','runtime_state':'restored','status':'failed'}]
