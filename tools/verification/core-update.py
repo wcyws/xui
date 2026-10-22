@@ -229,20 +229,28 @@ with sqlite3.connect('file:'+%r+'?mode=ro',uri=True) as d:
         self.http('PATCH','/api/v1/nodes/'+self.node_id+'/draft','initial-save',value=self.draft)
         for c in self.clients:self.http('POST','/api/v1/clients/'+c['client_id']+'/assign','normal-binding-'+c['client_id'],value={'node_id':self.node_id,'inbound_ids':[f['run_name']+'-vless',f['run_name']+'-hy2'],'enabled':True})
         self.push('first-old-target-source')
-        # Declared nonzero fixture, preserving original columns and current
-        # raw state. Later increments are produced only by real traffic.
+        # Obtain real raw/boot baselines before adding the declared history.
+        for proto in ['vless','hy2']:self.connection(proto,'old-raw-baseline-'+proto)
+        def observed():
+            db=self.node_db('first-real-sample')
+            row=next((r for r in db['traffic_counters'] if r['scope_type']=='node' and r['scope_id']==self.node_id),None)
+            return row and row['last_raw_uplink']>=f['raw_sequence_seed'] and row['last_raw_downlink']>=f['raw_sequence_seed']
+        wait_for(observed,8,'first actual nonreset Node sample reaches declared floor')
         history=f['historical_node_usage']
-        code="import sqlite3,json\np=%r\nwith sqlite3.connect(p) as d:\n d.execute(\"UPDATE traffic_counters SET uplink_total=?,downlink_total=?,cycle_usage=? WHERE scope_type='node'\",%r)\n for scope,id,up in %r:\n  d.execute(\"INSERT INTO traffic_counters(scope_type,scope_id,uplink_total,downlink_total,cycle_usage,updated_at) VALUES(?,?,?,0,0,CURRENT_TIMESTAMP) ON CONFLICT(scope_type,scope_id) DO UPDATE SET uplink_total=excluded.uplink_total\",(scope,id,up))\n"%(self.remote+'/var/state.db',tuple(history),[('inbound',f['run_name']+'-vless',history[0]),('outbound',f['run_name']+'-direct',history[1])])
+        code="""import sqlite3,datetime
+with sqlite3.connect(%r,timeout=1) as d:
+ d.execute("UPDATE traffic_counters SET uplink_total=uplink_total+?,downlink_total=downlink_total+?,cycle_usage=cycle_usage+? WHERE scope_type='node' AND scope_id=?",%r)
+ for scope,id,up in %r:
+  d.execute("UPDATE traffic_counters SET uplink_total=uplink_total+? WHERE scope_type=? AND scope_id=?",(up,scope,id))
+  assert d.execute("SELECT changes()").fetchone()[0]==1,'actual mapped sample row missing'
+"""%(self.remote+'/var/state.db',tuple(history)+ (self.node_id,),[('inbound',f['run_name']+'-vless',history[0]),('outbound',f['run_name']+'-direct',history[1])])
         self.command_node(quoted_python(code),'declared-historical-node-input')
         up,down,cu,cd=f['historical_client_usage']
         with sqlite3.connect(self.database) as db:
-            db.execute('INSERT INTO client_traffic_usage VALUES(?,?,?,?,?,?)',(f['client_id'],up,down,cu,cd,'2026-10-20T01:02:03Z'))
+            db.execute('INSERT INTO client_traffic_usage VALUES(?,?,?,?,?,?) ON CONFLICT(client_id) DO UPDATE SET lifetime_uplink=lifetime_uplink+excluded.lifetime_uplink,lifetime_downlink=lifetime_downlink+excluded.lifetime_downlink,cycle_uplink=cycle_uplink+excluded.cycle_uplink,cycle_downlink=cycle_downlink+excluded.cycle_downlink',(f['client_id'],up,down,cu,cd,'2026-10-20T01:02:03Z'))
             db.execute('INSERT INTO client_contribution_history(node_id,client_id,uplink_delta,downlink_delta,source,source_updated_at,received_at) VALUES(?,?,?,?,?,?,?)',(self.node_id,f['client_id'],up,down,'persisted_node_counters','2026-10-20T01:02:03Z','2026-10-20T01:02:04Z'))
-        self.save('declared-history.json',{'node':f['historical_node_usage'],'mapped_source_history':{'inbound_vless_total':history[0],'outbound_direct_total':history[1]},'client':f['historical_client_usage'],'fixed':self.fixed,'runtime_increment':'subsequent actual Core traffic only; raw/boot fields untouched'})
-        # Establish nonzero raw baselines from real authenticated traffic;
-        # never synthesize/reset a raw sample or boot identity.
-        for proto in ['vless','hy2']:self.connection(proto,'old-raw-baseline-'+proto)
-        time.sleep(1.2);self.poll('old-raw-baseline-ledger');self.accounting('initial-history-and-real-raw')
+        self.save('declared-history.json',{'node':history,'mapped_source_history':{'inbound_vless_total_added':history[0],'outbound_direct_total_added':history[1]},'client':f['historical_client_usage'],'fixed':self.fixed,'runtime_increment':'declared history added after actual first sample; existing raw/boot/timestamps retained; all subsequent growth actual traffic only'})
+        self.poll('old-raw-baseline-ledger');self.accounting('initial-history-and-real-raw')
 
     def accounting(self,name):
         node_db=self.node_db(name+'-node')
