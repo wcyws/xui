@@ -401,10 +401,10 @@ with sqlite3.connect('file:'+%r+'?mode=ro',uri=True) as d:
         self.limits('A',{'quota_bytes':self.f['a_quota_bytes'],'node_usage_mode':'sum_in_out'},'restore-A')
         for proto in ['vless','hy2']:self.connection(proto,proto+'-restored-allowed')
     def failures(self):
-        # Config checker is real new Core; a known bad log level reaches the
+        # Config checker is real new Core; a wrong log-level JSON type reaches the
         # checker without compiler ownership changes. Stop count stays fixed.
         draft=self.http('GET','/api/v1/nodes/'+self.node_id+'/draft','failure-basis-draft')['draft']['document']
-        bad=copy.deepcopy(draft['raw_patch']);bad['value']['log']={'loglevel':'invalid-owned-level'}
+        bad=copy.deepcopy(draft['raw_patch']);bad['value']['log']={'loglevel':{'invalid':self.f['run_name']}}
         before=self.runtime('before-check-failure')
         self.accounting('before-check-failure')
         calls_before=self.service_calls('before-check-failure-calls')
@@ -480,6 +480,15 @@ with sqlite3.connect('file:'+%r+'?mode=ro',uri=True) as d:
             for protocol in ['tcp_ports','udp_ports']:
                 for line in after[protocol].splitlines():assert not any(line.split()[3].endswith(':'+str(p)) for p in ports),'task port remains after release'
             self.save('resource-ledger.json',{'owner':self.f['owner'],'root':self.remote,'control_group':self.cg,'namespace':self.keeper,'released':True,'normal_preserved':True,'original_archive':str(path),'no_active_remote_execution':True})
+        elif self.created:
+            # Before holder identity there are no uploaded originals. Release
+            # only an actually empty own child/root; active or mounted state
+            # remains owned and is reported for PM control.
+            empty="from pathlib import Path\ng=Path(%r);r=Path(%r)\nassert not (g/'cgroup.procs').read_text().strip(),'unidentified task descendants remain'\nassert not any(x.split()[4]==str(r) for x in Path('/proc/self/mountinfo').read_text().splitlines())\nassert not list(r.iterdir()),'unexpected pre-holder bytes require retention'\ng.rmdir();r.rmdir()\n"%(self.cg,self.remote)
+            self.remote_command(quoted_python(empty),'release-empty-pre-holder-resources')
+            after=self.normal('normal-after-pre-holder')
+            for key in ['services','canonical_targets','config_sha256','dns_config_sha256','protected_listeners']:assert after[key]==self.before[key]
+            self.save('resource-ledger.json',{'owner':self.f['owner'],'root':self.remote,'control_group':self.cg,'released':True,'normal_preserved':True,'no_active_remote_execution':True,'pre_holder_failure':True})
         if self.controller:self.stop_controller(self.controller,'final-controller-drain');self.controller=None
         for name,p,out,err in self.processes:
             if p.poll() is None:p.terminate();p.wait(timeout=15)
