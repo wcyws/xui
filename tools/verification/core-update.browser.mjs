@@ -7,6 +7,9 @@ const o=Object.fromEntries(process.argv.slice(2).reduce((a,v,i,all)=>i%2?a:[...a
 const input=JSON.parse(await fs.readFile(o.input,'utf8'));
 const fixture=JSON.parse(await fs.readFile(path.join(o.out,'browser-input.json'),'utf8'));
 const {chromium}=await import(pathToFileURL(o.module));
+// Chromium's singleton Unix socket needs a short spelling of the same owned
+// local output directory. This process remains alive until browser cleanup.
+process.chdir(o.out);process.env.TMPDIR='/proc/'+process.pid+'/cwd';
 const browser=await chromium.launch({executablePath:o.chrome,headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});
 const page=await browser.newPage({viewport:{width:1440,height:1100}});page.setDefaultTimeout(30000);
 const requests=[],errors=[];page.on('pageerror',e=>errors.push(String(e)));
