@@ -20,7 +20,7 @@ const capture=async name=>{await fs.writeFile(path.join(o.out,'browser-'+name+'.
 const action=async(method,url,click)=>{const promise=page.waitForResponse(r=>r.request().method()===method&&new URL(r.url()).pathname===url);await click();const r=await promise;const v=await r.json();assert.equal(v.ok,true);return v.data};
 try{
  await page.goto(o.base+'/nodes/'+encodeURIComponent(fixture.node_id)+'/xray');
- const version=page.getByRole('textbox',{name:'Target version',exact:true});await version.waitFor();
+ const version=page.getByLabel('Target version',{exact:true});await version.waitFor();
  await page.getByText(/Supported targets:.*26.9.9/).waitFor();
  if(o.mode==='install-save'){
   const before={};for(const group of ['inbounds','outbounds','core','raw_patch'])before[group]=await page.getByRole('textbox',{name:group,exact:true}).inputValue();
