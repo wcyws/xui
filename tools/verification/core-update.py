@@ -481,7 +481,20 @@ with sqlite3.connect(%r,timeout=1) as d:
         self.accounting('before-old-pair-recovery');calls_before=self.service_calls('before-old-pair-recovery-calls');started=stamp()
         self.command_node('touch '+self.remote+'/service/fail-next-core-start','one-shot-private-start-fault')
         result=self.push('one-old-pair-recovery',False)
-        runtime=self.runtime('actual-recovered-old-pair');assert runtime['binary_sha256']==OLD_HASH
+        # A subsequent owner tick can independently rebuild the old source.
+        # Observe its real live pair; never replay the failed Task or mistake
+        # its transient zero PID for the enclosing recovery receipt.
+        attempt=0
+        def recovered_pair():
+            nonlocal attempt
+            attempt+=1
+            try:runtime=self.runtime('actual-recovered-old-pair-observation-'+str(attempt))
+            except RuntimeError:return False
+            assert runtime['binary_sha256']==OLD_HASH and runtime['executable']=='/opt/xui/cores/xray/'+OLD+'/xray'
+            observation=self.snapshot('recovered-old-management-'+str(attempt))
+            health=observation['management_health'];live=observation['xray']['value']
+            return runtime if health['error'] is None and health['value']['health']['db_healthy'] and health['value']['health']['core_healthy'] and live and live['runtime']['pid']==runtime['pid'] else False
+        runtime=wait_for(recovered_pair,15,'actual healthy recovered old pair');self.save('actual-recovered-old-pair.json',runtime)
         receipt=result['payload']['receipt'];assert not receipt['ok'] and receipt['error']['code']=='node.deploy_apply_failed'
         data=receipt['data'];assert data['apply']['runtimeState']=='restored' and data['apply']['runningRevisionId']==old_revision and old_revision!=result['payload']['revision_id'] and data['failure_phase']=='install'
         recovery=data['recovery'];assert recovery['Restored'] and recovery['RevisionID']==old_revision and recovery['CoreVersion']==OLD and recovery['Core']=={'Binary':runtime['executable'],'ConfigPath':self.remote+'/var/active.json'} and recovery['Enforcement']['Complete']
