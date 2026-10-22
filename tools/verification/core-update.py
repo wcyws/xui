@@ -24,6 +24,9 @@ OLD='26.7.28';NEW='26.9.9'
 OLD_HASH='64d46afb80adea1bf97a0d467e83f4a9ac1ebd0995891e84bca3f1a1d1affb1d'
 NEW_HASH='c4ae6798c38e0e5343b192406746333cd0ba7ff3eb984f8c4b9939dcb68c3f8a'
 def sha(path):return hashlib.sha256(pathlib.Path(path).read_bytes()).hexdigest()
+def timestamp_ns(value):
+    match=re.fullmatch(r'(.+T\d{2}:\d{2}:\d{2})(?:\.(\d+))?(Z|[+-]\d{2}:\d{2})',value)
+    return int(dt.datetime.fromisoformat(match[1]+match[3].replace('Z','+00:00')).timestamp())*1000000000+int((match[2] or '').ljust(9,'0'))
 def quoted_python(source):return '/usr/bin/python3 -c '+shlex.quote(source)
 def probe(host,port):
     try:
@@ -421,16 +424,27 @@ with sqlite3.connect(%r,timeout=1) as d:
         wait_for(rebuilt,15,'Agent rebuilt a real Core')
         actual=self.runtime('A0-after-lifecycle-runtime');assert actual['pid']!=before_runtime['pid'] and actual['binary_sha256']==NEW_HASH
         self.command_node('/opt/xui/cores/xray/'+NEW+'/xray api statsquery --server=127.0.0.1:'+str(self.f['api_port']),'lifecycle-live-nonreset-api')
-        self.snapshot('lifecycle-current-observation')
+        observation=self.snapshot('lifecycle-current-observation')
+        self.assert_rebuilt_observation(observation,actual)
         for proto in ['vless','hy2']:self.connection(proto,proto+'-lifecycle-A0-denied',False)
         after=self.node_db('A0-after-lifecycle')
         assert before['current_traffic_policy']==after['current_traffic_policy']
+        assert before['running_config']==after['running_config'],'Agent inherited a different Running source'
         meta={r['key']:r['value'] for r in after['node_meta']};assert json.loads(meta['traffic.node_quota'])['node_quota_bytes']==0
         assert all(r['allowed']==0 for r in after['enforcement_states'] if r['scope_type'] in ['node','inbound','client'])
         assert all(not r['settings']['clients'] for r in actual['effective_config']['inbounds'] if r['protocol'] in ['vless','hysteria'])
         self.accounting('after-Agent-lifecycle')
         self.limits('A',{'quota_bytes':self.f['a_quota_bytes'],'node_usage_mode':'sum_in_out'},'restore-A')
         for proto in ['vless','hy2']:self.connection(proto,proto+'-restored-allowed')
+    def assert_rebuilt_observation(self,data,runtime):
+        confirmation=data['runtime_confirmation'];assert confirmation['error'] is None
+        value=confirmation['value'];assert value['node_id']==self.node_id and value['confirmed'] is False and value['reason']=='window_invalid'
+        assert all(value[key]=='' for key in ['revision_id','core_type','core_version','core_boot_id']) and value['limits'] is None,'new Agent inherited old Push confirmation'
+        health=data['management_health'];assert health['error'] is None and health['value']['node_id']==self.node_id
+        assert health['value']['health']['db_healthy'] and health['value']['health']['core_healthy'] and health['value']['health']['core_type']=='xray'
+        running=data['running_config']['value'];online=data['xray_online']['value']
+        assert running['binaryPath']==runtime['executable'] and running['configPath']==self.remote+'/var/active.json' and running['coreVersion']==NEW
+        assert online['revision_id']==running['runningRevisionId'] and online['core_version']==NEW and data['xray']['value']['runtime']['pid']==runtime['pid']
     def failures(self):
         # Config checker is real new Core; a wrong log-level JSON type reaches the
         # checker without compiler ownership changes. Stop count stays fixed.
@@ -439,9 +453,20 @@ with sqlite3.connect(%r,timeout=1) as d:
         before=self.runtime('before-check-failure')
         self.accounting('before-check-failure')
         calls_before=self.service_calls('before-check-failure-calls')
+        running=self.node_db('before-check-failure-record')['running_config'][0]
+        source_path=self.remote+'/var/state.db.bundles/'+running['running_revision_id'].encode().hex()+'.json'
+        source_before=self.command_node('cat '+shlex.quote(source_path),'before-check-failure-source')
         self.http('PATCH','/api/v1/nodes/'+self.node_id+'/draft','save-bad-check',value={'raw_patch':bad})
-        self.push('actual-check-failure',False);assert self.runtime('after-check-failure')==before
-        assert not any(r['command'] in ['stop','start'] for r in self.service_calls('after-check-failure-calls')[len(calls_before):]),'check failure mutated runtime'
+        result=self.push('actual-check-failure',False);assert self.runtime('after-check-failure')==before
+        assert self.command_node('cat '+shlex.quote(source_path),'after-check-failure-source')==source_before,'check failure changed retained Running source'
+        calls=self.service_calls('after-check-failure-calls')[len(calls_before):]
+        terminal_at=next(r['at'] for r in reversed(self.executions) if r['name']=='actual-check-failure-terminal')
+        window=[r for r in calls if timestamp_ns(result['created_at'])<=r['at_ns']<=timestamp_ns(terminal_at)]
+        self.save('check-failure-exact-window.json',{'task_id':result['id'],'accepted_at':result['created_at'],'terminal_updated_at':result['updated_at'],'terminal_observed_at':terminal_at,'task_window_calls':window,'outside_task_window_calls':[r for r in calls if r not in window],'runtime_before_after_exact':True,'retained_source_sha256':hashlib.sha256(source_before).hexdigest(),'receipt':result['payload']['receipt']})
+        assert not any(r['command'] in ['stop','start'] for r in window),'check failure mutated runtime within its Task window'
+        stages=result['payload']['receipt']['data']['apply']['stages'];check=next(r for r in stages if r['name']=='check-config')
+        assert check['status']=='failed' and check['detail']['started']=='true' and check['detail']['exit_code']!='0' and check['detail']['binary_sha256']==NEW_HASH
+        assert not any(r['name']=='apply-config' for r in stages),'failed checker entered apply-config'
         self.accounting('after-check-failure')
         self.http('PATCH','/api/v1/nodes/'+self.node_id+'/draft','restore-saved-raw',value={'raw_patch':draft['raw_patch']})
         self.push('restore-valid-target')
