@@ -156,7 +156,7 @@ print(json.dumps({'services':services,'canonical_targets':targets,'config_sha256
         self.command(['openssl','req','-x509','-newkey','ec','-pkeyopt','ec_paramgen_curve:P-256','-nodes','-days','7','-subj','/CN='+self.f['tls_hostname'],'-addext','subjectAltName=DNS:'+self.f['tls_hostname'],'-keyout',str(self.out/'fixture.key'),'-out',str(self.out/'fixture.pem')],'own-tls-fixture')
         self.upload('fixture/leaf.pem',(self.out/'fixture.pem').read_bytes());self.upload('fixture/leaf.key',(self.out/'fixture.key').read_bytes())
         setup='mount -n --bind '+self.remote+'/etc-xui /etc/xui\nmount -n --bind '+self.remote+'/units /etc/systemd/system\nmount -n --bind '+self.remote+'/node-state /var/lib/xui\nmount -n --bind '+self.remote+'/cores /opt/xui/cores\nmount -n --bind '+self.remote+'/bin/xnode /usr/local/bin/xnode\n'+self.env()
-        setup+='ln '+self.remote+'/bin/xray /opt/xui/cores/xray/'+OLD+'/xray\nxnode init -node-id '+shlex.quote(self.node_id)+' -root '+self.remote+'/init -state-db '+self.remote+'/var/state.db -agent-binary '+self.remote+'/bin/xnode-agent -dry-run -json >'+self.remote+'/init.json\n'
+        setup+='ln '+self.remote+'/bin/xray '+self.remote+'/cores/xray/'+OLD+'/xray\nxnode init -node-id '+shlex.quote(self.node_id)+' -root '+self.remote+'/init -state-db '+self.remote+'/var/state.db -agent-binary '+self.remote+'/bin/xnode-agent -dry-run -json >'+self.remote+'/init.json\n'
         setup+=self.remote+'/bin/fixture '+self.remote+'/var/state.db '+self.f['run_name']+' '+self.f['tls_hostname']+' '+self.remote+'/fixture/leaf.pem '+self.remote+'/fixture/leaf.key '+self.remote+'/var/installed.pem '+self.remote+'/var/installed.key\n'
         setup+='rm -- '+self.remote+'/init/usr/local/bin/xnode-agent '+self.remote+'/bin/fixture\nsystemctl start xray.service\nsystemctl start xnode-agent.service\nnohup /usr/sbin/sshd -D -e -f '+self.remote+'/sshd_config >'+self.remote+'/sshd.log 2>&1 </dev/null & echo $! >'+self.remote+'/sshd-launch.pid\n'
         self.remote_command(setup,'start-private-production-foundation',namespace=True)
@@ -471,10 +471,16 @@ with sqlite3.connect('file:'+%r+'?mode=ro',uri=True) as d:
                     key=member.name.removeprefix('./')
                     if member.isfile():assert member.mode==manifest[key]['mode'],'archive original mode changed'
             relay.verify_originals(path,manifest,self.out/'retained-originals');self.save('retained-manifest.json',manifest)
-            samples=[json.loads(x) for x in (self.out/'retained-originals/fixture/resource-samples.jsonl').read_text().splitlines()]
-            assert samples and all(s['peak']<=self.f['memory_max'] and 'oom_kill 0' in s['events'] and 'oom 0' in s['events'] for s in samples)
-            assert all('0::/xui-core-update-2165' in r['cgroup'] for s in samples for r in s['rows'])
-            self.save('actual-resource-peaks.json',{'peak':max(s['peak'] for s in samples),'samples':len(samples),'all_descendants_in_child':True})
+            sample_path=self.out/'retained-originals/fixture/resource-samples.jsonl'
+            if sample_path.exists():
+                samples=[json.loads(x) for x in sample_path.read_text().splitlines()]
+                assert samples and all(s['peak']<=self.f['memory_max'] and 'oom_kill 0' in s['events'] and 'oom 0' in s['events'] for s in samples)
+                assert all('0::/xui-core-update-2165' in r['cgroup'] for s in samples for r in s['rows'])
+                self.save('actual-resource-peaks.json',{'peak':max(s['peak'] for s in samples),'samples':len(samples),'all_descendants_in_child':True})
+            else:
+                assert (self.out/'failure.json').exists(),'completed proof requires resource sampler'
+                memory=self.charging('failed-setup-before-sampler-charging')
+                self.save('actual-resource-peaks.json',{'peak':int(memory['memory']['memory.peak']),'events':memory['memory']['memory.events'],'sampler_not_started':True,'completed':False})
             self.remote_command(quoted_python(relay.release_keeper(self.identity)),'release-own-holder')
             self.namespace_channel.close();self.identity=None
             self.remote_command(quoted_python("from pathlib import Path\ng=Path(%r);r=Path(%r)\nassert not (g/'cgroup.procs').read_text().strip()\ng.rmdir();r.rmdir()\n"%(self.cg,self.remote)),'release-empty-new-child-root')
