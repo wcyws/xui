@@ -278,7 +278,12 @@ with sqlite3.connect(%r,timeout=1) as d:
             old_meta={r['key']:r['value'] for r in old['node']['node_meta']}
             new_meta={r['key']:r['value'] for r in node_db['node_meta']}
             for key,val in old_meta.items():
-                if 'cycle' in key:assert new_meta.get(key)==val,name+': Node automatic cycle state changed'
+                if 'cycle' in key:
+                    before_cycle=json.loads(val);after_cycle=json.loads(new_meta[key])
+                    # Receipt binding follows explicit current A changes; the
+                    # fixed plan and reset progress must remain exact.
+                    for field in ['plan','last_reset_at','last_committed_at','next_reset_at','execution','failure_phase']:assert after_cycle[field]==before_cycle[field],name+': Node automatic cycle state changed'
+                    assert after_cycle['receipt_policy_id']==json.loads(new_meta['traffic.node_quota'])['policy_id'],name+': cycle receipt not bound to actual current A'
             for table in ['node_quota_policies','client_quota_policies']:
                 for before in old['center'][table]:
                     idkey='node_id' if table.startswith('node') else 'client_id';after=next(r for r in center[table] if r[idkey]==before[idkey])
