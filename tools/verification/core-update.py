@@ -84,12 +84,17 @@ class Proof(original.Proof):
         source="""import json,subprocess,hashlib,os,stat,re
 from pathlib import Path
 units=['xnode-agent.service','xray.service','ssh.service']
+def file_hash(path):
+ digest=hashlib.sha256()
+ with Path(path).open('rb') as f:
+  for b in iter(lambda:f.read(1048576),b''):digest.update(b)
+ return digest.hexdigest()
 services={}
 for unit in units:
  text=subprocess.check_output(['systemctl','show',unit,'--property=MainPID','--property=ActiveState','--property=ExecMainStartTimestampMonotonic','--property=FragmentPath']).decode()
  fields=dict(line.split('=',1) for line in text.splitlines());pid=int(fields['MainPID'])
  assert fields['ActiveState']=='active' and pid>0
- p=Path('/proc')/str(pid);fields.update(start_ticks=p.joinpath('stat').read_text().rsplit(')',1)[1].split()[19],executable=os.readlink(p/'exe'),sha256=hashlib.sha256(p.joinpath('exe').read_bytes()).hexdigest())
+ p=Path('/proc')/str(pid);fields.update(start_ticks=p.joinpath('stat').read_text().rsplit(')',1)[1].split()[19],executable=os.readlink(p/'exe'),sha256=file_hash(p/'exe'))
  services[unit]=fields
 targets={}
 for path in ['/etc/xui','/etc/systemd/system','/var/lib/xui','/opt/xui/cores','/usr/local/bin/xnode']:

@@ -735,7 +735,7 @@ try {
   assert.equal(aSaved.value.sync_error.code, 'traffic.policy_sync_failed');
   assert.equal(calls.at(-1)[1].body, '{"quota_bytes":9223372036854775807}');
   const expiry = '2030-01-02T03:04:05.123456789Z';
-  const bPolicy = { client_id: 'client', quota_bytes: 1, enabled: false, expires_at: expiry };
+  const bPolicy = { client_id: 'client', quota_bytes: 1, enabled: false, expires_at: expiry, reset_policy: null };
   setFetch({ ok: true, request_id: 'policy', data: { saved: true, policy: bPolicy, sync: { client_id: 'client', policy_id: 'id', nodes: [] } } });
   const bSaved = await restApiClient.patchClientTrafficPolicy('client', { enabled: false, expires_at: expiry });
   assert.equal(bSaved.value.policy.expires_at, expiry);
