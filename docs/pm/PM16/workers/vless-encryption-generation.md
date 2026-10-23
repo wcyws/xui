@@ -116,6 +116,8 @@ decision2355 已实际接管且前任归档 complete，原 instructions/inbox/ou
 
 本次新增材料已触发重核：本任继续只到上述固定依赖对比及单case材料是否闭合的判断，随后再决定最终源审/PM亲验。具体收益是本人刚读原构建recipe、并发probe全源码与两方seal/负控约束，可直接审“只换依赖”是否成立，避免重新混入产品变更；可靠依据是原资源授权、完整probe结果和现有首链原件，v3精确因果仍明确未知，Cedarwave不改。若固定版本仍有异常、需要第二版本/新资源边界/新失败矩阵或恢复负担继续增长，此理由立即失效，安全交回；不因已有一次全绿或目标未完滚动扩大。
 
+2371到件与PM安全交回：Worker固定efda1c3c报告完整链/最小tests/build已交；PM已完整读verification/manifest并机械核41条hash，读固定probe及最终receipts，未亲审最终46行runner改动/两test新增及新观察probe，也未作Cedarwave运行，未accepted。材料在模板恢复之后新增并发代理与观察代码half-close纠正，已超本任前次有界固定依赖判断，继续完整源审/亲验缺乏充分连续性依据；当次安全交回同一2174，不以首全绿替验收或以目标未完滚动续任。本人无构建/运行/在途业务写入，停止新增产品动作。完整已决/已读/未核/失败保全及首接续点取PM题内 `.local/vless-encryption-generation/handoff-worker-2371.md`；2371保留待独立验收，原Worker不重建、不accept。后续由稳定Supervisor安排唯一PM同任务继任。
+
 PM剩余为最终spec/全部新增source-input-assertion与RED恢复审核、原Cedarwave自构建独立亲验；获准current及catalog三行CSV/MD最终正文、唯一PR/review/merge、Worker验收归档、新资源退出及Issue2174/#5收口。原阶段source-review仅代表已读范围，不冒最终通过；全部旧资源保全。
 
 ## Worker 实施与原件
