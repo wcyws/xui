@@ -1,5 +1,7 @@
 # PM10 当前能力计划
 
+当前 [#2168](https://github.com/wcyws/xui/issues/2168) 交付最近已成功登记的普通 B 同步尝试回看，由 integrating PM10 贯通原 F12/同库载体→纯 GET→实际 Clients，并独立验证正常 Node 收据与同 DB/key 重开。范围、不同派前输入、最小证据、唯一 Worker/现场 lease 和收口责任只取[唯一合同](workers/client-sync-readback.md)。原 Task/automatic/raw 历史各自保留，当前全局执行保证仍后继；此时仅接缝先证通过，尚无产品验收。
+
 [#2160](https://github.com/wcyws/xui/issues/2160) 正常 Nodes/Clients 显式UTC日周月沿原shared carrier、A离线owner/B中央cadence、准确cycle/progress事务与安全读侧已接通，并由 integrating `PM10-2160` 不同派工前Ibis literal、新DB-key正常生产独立亲验。fixed兼容、31→28/29→31、真实后段SQL回滚/同边界新量、官方Core耗尽拒绝/跨界恢复/当前限制、四纯GET/真读错恢复、六控件保存回读、同key新PID及原calendar恢复载体均通过。实现与授权current/catalog同唯一 [PR #2161](https://github.com/wcyws/xui/pull/2161)，完整事实/适用范围与运行入口取 [唯一合同v2与PM验收](workers/calendar-auto-cycle.md#pm-独立验收与产品收口)。源盘Available0下最小176MiB私有运行已释放，正常两机服务与指定refs保全；旧accepted角色/额度不重开，不扩恢复/WARP全矩阵。精确merge/唯一Worker验收归档和材料承接取原Issue/消息箱，整个目标收口才PM delivered。
 
 [#2071](https://github.com/wcyws/xui/issues/2071) 已接通中央 Client B 入账历史完整入口，并由 PM 用派工前不同 Kestrel/Osprey 输入及新 DB/key 正常生产亲验：原 F11 同 tx 正新增 → 同库范围 provider/API → 独立 Statistics 历史 ID 发现、单 Client 跨 Node 精确字节/真实续页与重读 → 同库新 Controller/browser 回看。真实 SQL 回滚/重收、读错保页恢复、历史身份、reset 迟报和完整纯 GET 保全已核；合同、可运行材料及限制见 [唯一验收](workers/client-b-history.md#pm独立验收与产品收口)。产品和必要 current/catalog 同 [PR #2072](https://github.com/wcyws/xui/pull/2072)，精确生命周期取原 Issue/消息箱；完整全用户/Node 聚合、reset 轨迹及当前执行仍保后继；日历由本题 #2160 承接，不从 raw 回填过去。

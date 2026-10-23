@@ -1,5 +1,9 @@
 # PM10 — Traffic, Quota & Node Autonomy
 
+## 当前 Client B 最近同步尝试回看 #2168
+
+Integrating `PM10-2168` 按[唯一合同](workers/client-sync-readback.md)推进普通 F12 的同库有限记录、纯 GET 与正常 Clients 历史读区；原 Task、自动周期和 Node 观察各自保持，same/complete 不表示当前执行。已核四处真实构造及跨独立 F12/真实 SQLite 的登记顺序和记录错误分工，派前不同输入/预期已封存；该接缝原型不作产品 PASS。一个正式 Worker 负责实现、接线与正常生产材料，PM 独占独立亲验、同 PR 授权 current/catalog、合并及子链/资源收口。永久 owner 不变，旧 accepted Role/票/原件保持；现场仅题内新资源且严格串行，完整边界取任务。
+
 ## 当前 A/B 显式 UTC 日历周期 #2160
 
 [#2160](https://github.com/wcyws/xui/issues/2160) 已接通正常 Nodes/Clients 的 daily/weekly/monthly 显式首 UTC，并由 integrating `PM10-2160` 本人不同派工前 Ibis 日期/额度/流量、新 DB/key 正常生产独立亲验。日/周保完整 UTC 时刻，月保原首日并夹短月末后恢复；原 fixed wire/ID、current/recent/absent/null、两 owner/短事务、manual/迟报及提交/那次收据语义保持。A 中心真实退出后离线跨界、B 正常 cadence/F12、官方 Core拒绝/恢复及当前限制、四纯GET、两页三kind/读错恢复、同DB-key新PID-browser和原恢复载体均有原件，完整合同/直接providers、来源/许可、最小材料及 [PM独立验收](workers/calendar-auto-cycle.md#pm-独立验收与产品收口) 是唯一入口。
