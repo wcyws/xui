@@ -16,8 +16,11 @@ PM16-2174 直属稳定 SUPERVISOR，唯一 integrating PM；唯一正式 WORKER-
 
 ## 实际身份、版本和通信
 
-PM thread `01a16790-8d74-77a1-a296-cf5b19e59fdb`；原 Sol/max turn `01a16790-8e68-73d2-a72a-3cf0e2e104a9` serverOverloaded 原失败保留。依 Supervisor capacity2325 本次 turn `01a16795-665f-7990-8524-498b95601f81` 实核 `gpt-6-astra/medium`、never/full、root 自有环境，不自动降回默认。Worker 默认 `gpt-6.1-sol/high` never/full；仅原链遇真实服务故障时处理，不预判降档/重派。
+当前 PM thread `01a167b9-f391-79d2-9711-044bd320edd1`，首 turn `01a167b9-f3fe-75f1-939d-6deb0cdce2cb`，沿 decision2328 唯一结果实际换绑，旧 PM 已归档。实际 `gpt-6-astra/medium`、never/full、root 自有环境，沿 capacity2325 不自动降回默认；旧 Sol/max 容量失败原件保留。身份/非辅助/持久列表及三字段区间见 assigned 根 `successor-identity.json` 与 `successor-understanding.md`。本任已核原区间，无新能力授权。
 
+框架 `7d80a3cae944fe392bf24f05e423272109c17bb1` 已在原分支 merge 为 `7a644cde200edeb888e8e0fd993c2e2c2b79f3be`，变化适用章节已完整读；只明确所有Role及独立根会话的提示覆盖，未声称hook信任/注入，不依赖hook执行区间规则。
+
+唯一 Worker 原 thread 已 completed/空队列，decision2334 同任务交回，未验WIP `6e7c6674` 保全在原detached树；两新场仅IPC readiness失败，未到生成API/Save/Push。完整交回及资源原件取Worker `.local/vless-encryption-generation/handoff.json` 和 `resource-manifest.json`。PM fresh核原进程PID退出、两方端口可绑定、题内UDS无监听及alias已移除，见本人 `successor-resource-preflight.json`；不是未来运行准入。按2334安排唯一同任务 `gpt-6.1-sol/high` 继任，最近配置无能力问题证据、失败为原环境接缝，保持档位和原区间。原Worker实际换绑后才handle2334，不能接受未验WIP。
 首次按 docs/README→USER_REQUIREMENTS→DELIVERY→PM_INDEX/PM16/本合同读取；完整适用 PRODUCT 的中心 Draft/显式 Save-Push/身份不变、CONFIG_FIELDS VLESS 协议字段、ARCHITECTURE 单一生成链、原 [Basic](inbound-basic-form.md)、[VLESS 协议](inbound-vless-protocol-form.md)、[REALITY](inbound-reality-form.md)、[provider](../../PM06/workers/reality-keypair-form.md)、[原导出](../../PM15/workers/vless-encryption-export.md) 的当前合同和已接受结果。catalog 精确 C29-F04/F05、C15-F05/F08、C12-F09、C24-F02/F06 及既有调用边；只读依赖，不全量扫旧史。
 
 首次核实际 thread/非空 turn/model/权限、root HOME/CODEX_HOME、assigned detached/HEAD/clean 和按 cwd 的持久列表后 report status。通信仅统一 `/work/xui/tools/role-mailbox/role-mailbox --db /work/xui/.local/role-mailbox/state.sqlite3`；双方以本人 role 对稳定 parent，WORKFLOW 回执/报告/管理者/创建规则生效，禁止私发旧 thread/直读 DB。Worker 首 checkpoint 为真实生成完整主链首证据，继续必要余项，不等审批。普通技术按固定 Reference 自主，真实越权/关键业务沿 Worker→PM→SUPERVISOR。

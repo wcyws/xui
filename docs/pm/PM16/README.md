@@ -4,10 +4,9 @@
 
 唯一 integrating PM16-2174 直属 SUPERVISOR，完整授权、唯一 Worker 和永久 owner 取[本题合同](workers/vless-encryption-generation.md)。原 keypair API/C15-F05 → Basic pending decryption → 原 Submit/Save/同库回读/Compile/显式 Push → 原 native Blob/固定 Core 实际消费；新随机链尚未验证，旧2171不充当本题证据。
 
-本任 scope 仅2174完整能力的合同、唯一Worker、PM独立新随机链亲验、同一PR/current/catalog及子链新资源收口；end_condition 为完整delivered且原件/剩余owner交清，不承接另一能力，续任依据不足则同任务安全交回；review_triggers 为证明或失败矩阵扩张、反复返修/恢复、provider/资源变化、长对话多轮判断/上下文承压、混淆2171或owner。已集成框架 `a5dc5e13b006f100b2a2bdc49c81702e96548fe3`。本次仅有界续到首冻结/唯一Worker实际启动：刚完成的固定来源/旧proof断点与独立模板封存直接决定派工适配，授权与未验边界可核、尚无产品执行；到点重新反思，出现关键矛盾/证明扩张提前失效。具体依据及Worker区间在合同，不因目标未完惯性续任。
+本任 scope 仅2174完整能力的合同、唯一Worker、PM独立新随机链亲验、同一PR/current/catalog及子链新资源收口；end_condition 为完整delivered且原件/剩余owner交清，不承接另一能力，续任依据不足则同任务安全交回；review_triggers 为证明或失败矩阵扩张、反复返修/恢复、provider/资源变化、长对话多轮判断/上下文承压、混淆2171或owner。已集成框架 `7d80a3cae944fe392bf24f05e423272109c17bb1`（本分支merge `7a644cde`）。
 
-
-原首冻结/唯一Worker启动已完成；PM已登记同任务交接 decision2328，不是delivered。实际Worker ID、原件、未验边界及下一动作取[当前段交回](workers/vless-encryption-generation.md#pm-当前段交回decision2328)；原Worker继续运行，继任不重派。
+PM沿decision2328已实际换绑并归档旧任，身份/区间及唯一Worker2334接续安排见[原任务](workers/vless-encryption-generation.md#实际身份版本和通信)。原Worker两场停在IPC readiness，未验WIP保全，不是delivered；同任务继任先核原接缝后继续首真实随机主链，PM保持独立验收及current/catalog单写。
 
 ## 已交结果：正常 WARP 向导与真实出口 #2147
 
