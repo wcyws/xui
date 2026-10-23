@@ -16,12 +16,14 @@ PM16-2174 直属稳定 SUPERVISOR，唯一 integrating PM；唯一正式 WORKER-
 
 ## 实际身份、版本和通信
 
-当前 PM thread `01a1680c-860d-7a32-a890-6a711f619b04`，首 turn `01a1680c-8677-75d0-9839-6bf0a25f315e`，沿decision2372唯一result实际换绑；前任最新对应turn自然completed/error=null、队列空、archive complete。稳定parent SUPERVISOR现`01a167e1-261b-7012-b604-d1854bd1fd8e`。实际Astra/medium、never/full、root自有环境及独立持久列表已核；入口为本人题内`pm-successor-2372-{identity.json,understanding.md,binding.json}`。本任三字段与创建者一致：仅2174剩余完整源审/原Cedarwave本人亲验、唯一PR/current/catalog及原Worker/资源/Issue收口；能力delivered且尾项交清结束，材料恢复/亲验扩张、反复返修、依赖资源变化或上下文承压须提前反思，不因目标未完无限续任。
+当前 PM 为 capi thread `01a16825-f1e0-7c91-b8a6-62e83748d5f2`，首 turn `01a16825-f239-7641-8334-0d0dd3c55a37`，沿原decision2377唯一result实际换绑；稳定parent SUPERVISOR现为capi `01a16821-e570-7e52-bbb8-a680a60a8215`。本人自有HOME=/home/capi、CODEX_HOME=/home/capi/.codex及daemon，实际Astra/medium never/full、非ephemeral持久列表已核。原PM对应最新turn自然completed/error=null、空队列且archive complete。接管身份、阅读范围/具体剩余与绑定原件为 `/work/xui/.local/supervisor-capi-succession-2174-20261023/pm-succession-2377/successor-{identity.json,understanding.md,binding.json}`；首次status确认创建区间，takeover-complete2381已通知直属Supervisor。原2372接管及其历史本任记录属于前任，不作为本任执行事实。
 
-框架 `7d80a3cae944fe392bf24f05e423272109c17bb1` 已在原分支 merge 为 `7a644cde200edeb888e8e0fd993c2e2c2b79f3be`。唯一 Worker 已沿2334实际换绑至 `01a167be-1ea7-79e1-af51-0eac13cc0cb7`，旧Worker归档，保持Sol/high；原WIP `6e7c6674`未集成/未验。Worker已实际merge PM `0e06d92d`为`8718ab31`、`2a7e16b8`为`44b892fe`，末节证据提交`297dfdc9`。原两个失败场仅到IPC readiness；其blocked2344及本任资源路径决定见下方，不当生成主链证明。
-首次按 docs/README→USER_REQUIREMENTS→DELIVERY→PM_INDEX/PM16/本合同读取；完整适用 PRODUCT 的中心 Draft/显式 Save-Push/身份不变、CONFIG_FIELDS VLESS 协议字段、ARCHITECTURE 单一生成链、原 [Basic](inbound-basic-form.md)、[VLESS 协议](inbound-vless-protocol-form.md)、[REALITY](inbound-reality-form.md)、[provider](../../PM06/workers/reality-keypair-form.md)、[原导出](../../PM15/workers/vless-encryption-export.md) 的当前合同和已接受结果。catalog 精确 C29-F04/F05、C15-F05/F08、C12-F09、C24-F02/F06 及既有调用边；只读依赖，不全量扫旧史。
+本任创建区间保持：仅接续2174，复用固定已核成果并补最新源审包精确缺项，先核Worker2371已交结果，仅确需剩余执行才迁移唯一capi同任务Worker；随后原Cedarwave独立亲验、唯一产品PR/current/catalog及Worker/新资源/Issue2174/#5收口。完整能力交付或材料恢复/返修/上下文负担使连续性依据不足时交清本段，不接另一能力；来源矛盾、多代恢复、反复返修、账号/工具/资源边界变化及混淆两方封存/已交未验提前反思。旧root不续业务，不复制旧认证；sudo只定向必要材料或系统访问。
 
-首次核实际 thread/非空 turn/model/权限、root HOME/CODEX_HOME、assigned detached/HEAD/clean 和按 cwd 的持久列表后 report status。通信仅统一 `/work/xui/tools/role-mailbox/role-mailbox --db /work/xui/.local/role-mailbox/state.sqlite3`；双方以本人 role 对稳定 parent，WORKFLOW 回执/报告/管理者/创建规则生效，禁止私发旧 thread/直读 DB。Worker 首 checkpoint 为真实生成完整主链首证据，继续必要余项，不等审批。普通技术按固定 Reference 自主，真实越权/关键业务沿 Worker→PM→SUPERVISOR。
+以下为原2334/2344阶段历史事实，非本capi任期新执行；当前Worker以“PM当前接续”所列2363继任为准。框架 `7d80a3cae944fe392bf24f05e423272109c17bb1` 已在原分支 merge 为 `7a644cde200edeb888e8e0fd993c2e2c2b79f3be`。唯一 Worker 已沿2334实际换绑至 `01a167be-1ea7-79e1-af51-0eac13cc0cb7`，旧Worker归档，保持Sol/high；原WIP `6e7c6674`未集成/未验。Worker已实际merge PM `0e06d92d`为`8718ab31`、`2a7e16b8`为`44b892fe`，末节证据提交`297dfdc9`。原两个失败场仅到IPC readiness；其blocked2344及本任资源路径决定见下方，不当生成主链证明。
+原首次PM的阅读记录如下，本任实际阅读/复用/缺项以successor-understanding及最新source-review-handoff为准：按 docs/README→USER_REQUIREMENTS→DELIVERY→PM_INDEX/PM16/本合同读取；完整适用 PRODUCT 的中心 Draft/显式 Save-Push/身份不变、CONFIG_FIELDS VLESS 协议字段、ARCHITECTURE 单一生成链、原 [Basic](inbound-basic-form.md)、[VLESS 协议](inbound-vless-protocol-form.md)、[REALITY](inbound-reality-form.md)、[provider](../../PM06/workers/reality-keypair-form.md)、[原导出](../../PM15/workers/vless-encryption-export.md) 的当前合同和已接受结果。catalog 精确 C29-F04/F05、C15-F05/F08、C12-F09、C24-F02/F06 及既有调用边；只读依赖，不全量扫旧史。
+
+首次启动与继任均核实际 thread/非空 turn/model/权限、各自用户 HOME/CODEX_HOME、assigned branch或detached/HEAD/clean及按cwd持久列表后 report status。通信仅统一 `/work/xui/tools/role-mailbox/role-mailbox --db /work/xui/.local/role-mailbox/state.sqlite3`；双方以本人 role 对稳定 parent，WORKFLOW 回执/报告/管理者/创建规则生效，禁止私发旧 thread/直读 DB。Worker 首 checkpoint 为真实生成完整主链首证据，继续必要余项，不等审批。普通技术按固定 Reference 自主，真实越权/关键业务沿 Worker→PM→SUPERVISOR。
 
 ## 冻结行为与真实调用链
 
@@ -100,7 +102,13 @@ PM独立审最终spec/diff/provider及全部新增source/input/assertion，使�
 
 ## PM 当前接续与剩余项
 
-decision2372已实际接管且前任归档complete，原instructions/inbox/outbox已承接；原handled指令不重发、不代旧任ACK。唯一Worker现`01a167ea-7efe-7b40-8ef0-d34f80b9eb71`，固定clean detached `efda1c3cb5051c61e6a86a4fa787e0247804dd04`，delivered2371未accepted/未集成，无产品PR。首接续是最终spec及所有新增source/input/assertion和失败保全审查，随后本人原Cedarwave新环境亲验。前任已核/未核与原交回事实完整保留于`.local/vless-encryption-generation/handoff-worker-2371.md`，41项hash和阶段source-review均不作为最终通过。
+本任已沿decision2377完成capi接管，前任归档complete；原instructions/inbox/outbox已承接，旧handled指令不重放、不代旧任ACK。唯一Worker仍root `01a167ea-7efe-7b40-8ef0-d34f80b9eb71`，固定clean detached `efda1c3cb5051c61e6a86a4fa787e0247804dd04`，delivered2371未accepted/未集成，无产品PR。最新live为自然completed/error=null；迁移不重做成果或默认替换Worker，仅确需剩余执行/补材料时由本PM按原链安排唯一capi同任务继任。本任启动所取唯一原source-review为`.local/vless-encryption-generation/handoff-pm2372-source-review.md`，其中前任已读结论按版本和证明边界复用，不能称本任全读；具体补核记录在本次successor-understanding.md。
+
+本任补齐原Cedarwave完整input/template/oracle及预定差异机械核，C29-F05八相关字段全文、七catalog行六行为字段镜像同文，最终Agent28行全文/service分类及Page失败源码从旧Worker原turn字面量恢复逐字验证。F04剩余完整适用语义/spec-caller及必要build receipts最终判断仍未完成；F04 MD paths少四个既有WARP/CoreVersion路径且任务字段重复，F04 paths超本题写权限，未顺手修改。精确差异、独立已读/继承已核/仍未核与下一Cedarwave入口已整体交清于 `/work/xui/.local/supervisor-capi-succession-2174-20261023/pm-succession-2377/source-review-handoff.md`，作为下一任唯一最新接续包。
+
+本次材料恢复扩展到超长catalog镜像差异和旧turn精确取证，继续新构建运行须同时重建未闭合spec/caller及失败/运行来源判断；当前具体连续性收益已完成于上述可复用核验，没有充分依据延伸到首次新依赖构建/亲验和全部PR收口。本任按原区间已登记decision2385同任务安全交回，停止新增产品判断/派遣；不是按时长或目标未完机械换任。本人无产品构建/运行/API写入/子进程，Worker2371未accepted未集成、无产品PR，封存/旧资源零改；下一继任由直属Supervisor沿新decision唯一安排，不复用旧2377 result。
+
+下列2352至2377为对应历史PM任期的已决/阅读与交回事实，“本任”指该记录当时作者，不转称本capi任期亲验。
 
 **2352最小材料决定：** 本任独立读Worker反证、原author/比较调用与compiler `renderTransport`、native exporter映射，核原seal六项未变；未Save处确实比较 `compiled_config_initial`。原服务端RAW renderer返回tcp/tcpSettings，native独立映射raw。仅把原initial目标transport两项改为tcp/tcpSettings，完整Config与实际响应相等；此比较仅定位错误，不用实际产品输出构造预期。允许同一Worker另版完整template，只改 `compiled_config_initial/x/y.inbounds[1].streamSettings.network` 为tcp并把rawSettings键改tcpSettings，值保持；其余native/Document/随机位/输入/key/oracle不变。旧author、input、template、seal和全部失败原样保留，新版记录机械精确diff/独立修订来源、新seal及显式参数；不得覆盖旧封存、豁免字段或归一化输出。PM Cedarwave三compiled原本正确，原封存零修订。
 

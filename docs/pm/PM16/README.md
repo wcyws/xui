@@ -6,7 +6,7 @@
 
 本任 scope 仅2174完整能力的合同、唯一Worker、PM独立新随机链亲验、同一PR/current/catalog及子链新资源收口；end_condition 为完整delivered且原件/剩余owner交清，不承接另一能力，续任依据不足则同任务安全交回；review_triggers 为证明或失败矩阵扩张、反复返修/恢复、provider/资源变化、长对话多轮判断/上下文承压、混淆2171或owner。已集成框架 `7d80a3cae944fe392bf24f05e423272109c17bb1`（本分支merge `7a644cde`）。
 
-PM已沿decision2372实际换绑，前任归档complete；唯一Worker沿2363接续并delivered2371，固定efda1c3c未accepted/未集成。当前接续为最终spec/source/input/assertion及全部失败保全审查、原Cedarwave本人独立亲验，之后同一产品PR/current/catalog与子链资源收口，详见[当前接续与剩余项](workers/vless-encryption-generation.md#pm-当前接续与剩余项)。Maple获准另版修订、原RED恢复和原Cedarwave零修订保持；Worker全链报告不替PM亲验，旧2171不冒本题证据。 本任2372完成最终增量/实际源码来源阶段核验后，因恢复负担增长且仍有精确spec/input缺项，已登记decision2377同任务安全交回；准确接续点取本题`.local/vless-encryption-generation/handoff-pm2372-source-review.md`，无PM运行或在途业务写入，不提前接受Worker。
+PM已沿decision2377实际换绑至capi `01a16825-f1e0-7c91-b8a6-62e83748d5f2`，直属稳定SUPERVISOR为capi `01a16821-e570-7e52-bbb8-a680a60a8215`，Astra/medium never/full和原assigned/唯一branch保持，旧PM归档complete。唯一Worker仍原root角色，固定efda1c3c delivered2371未accepted/未集成；先核已交成果，只有确需剩余执行才由本PM迁移唯一capi同任务Worker，不唤醒旧root续业务。本任已补齐原Cedarwave完整输入、Page失败精确来源、最终Agent日志及部分catalog缺项；F04完整适用语义/spec-caller和必要build判断、本人独立亲验及最终收口仍未完成。材料恢复与镜像差异判断已增加上下文负担，按原区间已登记decision2385安全交回，未集成/接受Worker或创建产品PR。Maple另版/proot既定决定与Cedarwave原封零修订保持；原件、具体续任判断和下一任唯一最新接续见[当前合同](workers/vless-encryption-generation.md#pm-当前接续与剩余项)中的capi2377 source-review-handoff入口。整链迁移尚未完成。
 
 ## 已交结果：正常 WARP 向导与真实出口 #2147
 
