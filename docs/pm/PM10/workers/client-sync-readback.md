@@ -154,4 +154,6 @@ Worker 候选 SSH35200/inbound35201/API35202/local echo35203/Controller35204；P
 
 `local-normal-smoke-01` 已实跑正常无overlay executable、新DB/key的正常HTTP保存→原F12真实空目标登记→纯GET→同DB/key新正常PID回读，全部27实际表/schema/typed值/BLOB前后零差量。新Chrome实际嵌入SPA选择该Client、读取/显式刷新持久区并保未保存身份/B输入通过，PNG/DOM/HTTP原件及正常PID退出0保在同目录；该本地证明明确无Node/SSH，不冒远端成功。
 
-远端 lease 尚未持有，未发生本题 Node 写入；以上本地 SQL/装配与正常 build 不当 Node 现场验收。剩余：PM fresh交lease后运行正常生产/UI/真实Node链与同库重开、保存全部原件并精确排空/交回lease，再填写最终交付。
+PM以 `pm10-2168-worker-lease-01` 授出串行现场后，`run-01` 完成首写fresh gate、child先纳管/真实charge、隔离初始化和原正常Push，但Chrome因长TMPDIR的Unix socket路径过长启动失败，未报B现场PASS。全部失败、DB、HTTP/命令和远端独有动态原件已保全为该run的private-originals.tar.gz/retained-manifest.json/retained-originals；正常Controller退出0、精确holder1283110释放、空child/root删除，正常Agent/Core/SSH和actual Core配置前后相同。foundation峰值134713344、退出前峰值143302656 bytes，oom/max均0。工具报告2287已明确交回lease-01，其后无远端写。
+
+材料修正 `09603c99` 使用本进程dirfd短 `/proc/<pid>/fd/<fd>` 指向assigned本run browser-tmp；真实Chrome启动/页面/退出通过，并以原DB只读复制、全部Node endpoint改loopback:1的本地fixture亲跑完整production browser read/refresh和三个原编辑保留通过（browser-local-fixture-01）。此材料验证不冒Node产品证据。首写preflight另显式断言memory/pids controllers。当前剩余仅PM fresh交下一lease后跑新现场、原件保全/精确退出与交回，再完成最终交付；无delivered/accepted声明。
