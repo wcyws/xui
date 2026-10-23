@@ -188,6 +188,8 @@ PM00使用同一已迁移DB/transactor及真实Draft/Client repositories，经Se
 
 静态导出在同一个生成/读侧接入Clients persisted Binding IDs与显式advertised/TLS：C02-F55→C24-F09一次C24-F01准备；raw原F04，base64经F05调用F04一次包装完整UTF8/LF列表；xray_json经F06消费同次prepared及显式local_socks_port，调用原F04一次取得受限URI并投影单loopback SOCKS/唯一proxy完整配置；F08只投影同结果给预览/原Blob。F06不再F01/DB/SSH/Compile、不导入任意用户URI，Web不重建JSON，无第二身份来源、DNS/routing/direct/block/模板。
 
+[#2171 VLESS Encryption](../pm/PM15/workers/vless-encryption-export.md)只在原RenderVLESS消费所选PreparedEndpoint.Final.settings.decryption，按固定官方解析/标准库派生公开encryption，原F06从本次URI原值映射native，F05/F07与Web复用原字节。保模式/认证顺序、官方0rtt/default client padding；server key/seed/seconds/响应padding不进成品，坏源准确unsupported且artifact=null。没有paired store、新API/生成器/UI或新调用边；PM09原productionProbeSource自然消费同F09支持范围，选择/调度/GET及观察时间含义不变，无新增监测成功声明。
+
 [#1986集合/ZIP](../pm/PM15/workers/all-clients-export.md)已接通同一链组合，并由PM独立新p2正常Controller/SQLite/原Push/SPA同ZIP解出原文件直接固定Xray两marker亲验：正常Clients临时原请求集合→C02-F55附属POST→C24-F07按序逐Client原F09一次。每项仍自己读原source/current事实、read_at独立，不共享source/cache/事务或原子快照；逐Client原完整结果保持，全部artifact可用才把同次原content字节写入内存标准ZIP，Close成功后发布。任一selected blocked/unsupported整包null、mandatory原cause零结果；Web仅解明确外层Base64为同次ZIP Blob，无第二POST/文件重建/持久URL。root仅同一exporter实例双注入，原source/renderer/身份/限制边不变。
 
 applied经C10-F06 get-only薄读LastAppliedRevision/原不可变Frozen，不Compile当前Draft或换历史final认证；saved_draft一次原CompileFrozen并标未应用。当前Client/完整Binding/B/A分离读取，C22-F03薄Node/SSH adapter一次未改parser，安全关联实际revision/core/有效窗口/所选入站组及时间；unknown不造执行，任一已知限制/来源冲突/unsupported无partial。root复用同DB/repos/SSH，不初始化/保存、建revision/Task、入账、自动Push/同步或缓存；安全中心/Node策略差异仅提示待同步，各侧限制仍独立。VLESS RAW/WS/gRPC/XHTTP及HY2原F04子集保持，XHTTP effective extra替换/外层覆盖、lossless数值及gRPC本地调优按原合同；native不为Core配置接受而放宽旧URI范围。

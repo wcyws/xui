@@ -411,6 +411,7 @@ The ancillary all-clients POST returns ordered Client ID/entry-name/original com
 
 The [shared source/DTO/identity contract](../PM15/workers/static-links.md) defines the connected static export;
 [#1980](../PM15/workers/vless-transport-links.md) adds VLESS WS/gRPC/XHTTP to the existing RAW subset.
+[#2171](../PM15/workers/vless-encryption-export.md) projects valid VLESS Encryption from the selected final server source into public client parameters. The existing raw/Base64/native/ZIP previews and same-response Blob consume that result without new controls, API or paired storage. Server keys, seeds, duration and response padding do not enter the client artifact. Invalid sources keep the precise original unsupported reason and null artifact; applied Frozen and saved_draft provenance, current restrictions and the existing transport/TLS/flow subset remain unchanged. New fixed-Core consumption evidence belongs to #2171; old none/HY2 proof remains scoped to its original version.
 Transport fields come from the final patched compiled member. XHTTP effective extra replaces outer advanced fields,
 then outer host/path/mode takes priority. Client TrimEx changes and parameters outside the declared subset yield precise unsupported;
 gRPC local tuning comes from real client Config and need not equal server tuning.
