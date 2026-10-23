@@ -18,6 +18,8 @@ BuildController只装配同DB/transactor的NodeDetailReader；生产polling注�
 
 [PM10 #2016](../PM10/workers/client-observation.md)已接通同 caller DB 原 ClientNodeReader/ClientEligibilityService/安全 NodeDetailReader 的薄组合与 `Services.ClientObservationReader`：附属 bodyless `GET /api/v1/clients/{id}/observation` 接 C02-F40，新路由54→55，constructor仅注入不执行业务。原 `/traffic`、Node detail、default polling/共享SSH、DB/migration/Dispatcher与资源生命周期保持；正常生产/嵌入SPA、同key新进程-browser/真读失败恢复、16表及GET零写零SSH的PM本人亲验已通过，原件与限制取任务，永久 PM00 ownership 不变。
 
+[PM10 #2168](../PM10/workers/client-sync-readback.md)在同代 caller DB 为 setter/manual/cycle、共用 probePoller、production fallback 和 Controller 恢复四处 F12 构造显式注入真实 recorder；`Services.ClientSyncReader` 复用原资格/完整 Binding 和同库最近尝试 repository，附属 bodyless GET `/api/v1/clients/{id}/traffic/sync` 由 C02-F40 消费，本题 route_count 91→92。2018 只前向增加每 Client 一行有限 carrier；constructor 仅装配，不打开新 DB/资源或启动 loop。恢复换代取新 DB，原纯 F11→cycle→F12 及退出屏障保持。历史结果、当前资格/目标与 Node 执行分清，完整行为和实际验收只取该唯一任务。
+
 ## 中心 REALITY ShortID 附属 HTTP 装配 #1896
 
 [PM06 #1896](../PM06/workers/reality-shortid-form.md#pm-独立验收与交付)新增 `Services.RealityShortIDGenerator` 直绑既有 `security.GenerateRealityShortID`，BuildController仅注入，BuildRouter注册bodyless POST `/api/v1/security/reality/short-id`，计数40→41。原common Result/no-store返回一个short_id，缺seam503/生成失败500；生成无DB/SSH/保存或应用。PM独立生产嵌入SPA/新SQLite生成、原Save、同库新进程新页面重开/Compile通过；精确合同、材料和限制取任务，永久平台owner不变。

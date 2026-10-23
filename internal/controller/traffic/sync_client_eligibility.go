@@ -3,9 +3,12 @@ package traffic
 import (
 	"bytes"
 	"context"
+	"crypto/rand"
+	"encoding/hex"
 	"encoding/json"
 	"errors"
 	"fmt"
+	"log/slog"
 	"time"
 
 	"github.com/wcyws/xui/internal/contracts/command"
@@ -34,10 +37,18 @@ type EligibilitySynchronizer struct {
 	eligibility ClientEligibilityReader
 	nodes       EligibilityNodeReader
 	runner      EligibilityRunner
+	recorder    ClientSyncRecorder
 }
 
 func NewEligibilitySynchronizer(eligibility ClientEligibilityReader, nodes EligibilityNodeReader, runner EligibilityRunner) *EligibilitySynchronizer {
-	return &EligibilitySynchronizer{eligibility, nodes, runner}
+	return &EligibilitySynchronizer{eligibility: eligibility, nodes: nodes, runner: runner}
+}
+
+// NewRecordedEligibilitySynchronizer binds the recorder owned by this caller's DB.
+func NewRecordedEligibilitySynchronizer(e ClientEligibilityReader, n EligibilityNodeReader, r EligibilityRunner, recorder ClientSyncRecorder) *EligibilitySynchronizer {
+	s := NewEligibilitySynchronizer(e, n, r)
+	s.recorder = recorder
+	return s
 }
 
 type eligibilitySyncError struct{ cause error }
@@ -45,11 +56,45 @@ type eligibilitySyncError struct{ cause error }
 func (e *eligibilitySyncError) Error() string { return "client eligibility synchronization failed" }
 func (e *eligibilitySyncError) Unwrap() error { return e.cause }
 
-func (s *EligibilitySynchronizer) SyncClientEligibility(ctx context.Context, clientID string) (ClientEligibilitySyncResult, error) {
-	result := ClientEligibilitySyncResult{ClientID: clientID, Nodes: []PerNodeEnforcementResult{}}
+func (s *EligibilitySynchronizer) SyncClientEligibility(ctx context.Context, clientID string) (result ClientEligibilitySyncResult, syncErr error) {
+	result = ClientEligibilitySyncResult{ClientID: clientID, Nodes: []PerNodeEnforcementResult{}}
+	var attempt *ClientSyncAttempt
+	register := func(e *policy.ReceivedEligibility, targets []string) {
+		if s.recorder == nil {
+			return
+		}
+		var token [16]byte
+		if _, err := rand.Read(token[:]); err != nil {
+			slog.ErrorContext(ctx, "CONTROLLER_CLIENT_SYNC_RECORD", "client_id", clientID, "phase", "begin", "code", "traffic.client_sync_begin_failed", "cause", err)
+			return
+		}
+		a := ClientSyncAttempt{AttemptID: hex.EncodeToString(token[:]), AttemptedAt: time.Now().UTC(), Eligibility: e, TargetNodeIDs: targets}
+		if err := s.recorder.BeginClientSync(ctx, clientID, a); err != nil {
+			slog.ErrorContext(ctx, "CONTROLLER_CLIENT_SYNC_RECORD", "client_id", clientID, "phase", "begin", "code", "traffic.client_sync_begin_failed", "cause", err)
+			return
+		}
+		attempt = &a
+	}
+	defer func() {
+		if attempt == nil {
+			return
+		}
+		attempt.Sync = &result
+		at := time.Now().UTC()
+		attempt.SyncRecordedAt = &at
+		if syncErr != nil {
+			attempt.SyncError = &PolicySyncError{Code: "traffic.policy_sync_failed", Message: "policy synchronization failed"}
+		}
+		finish, cancel := context.WithTimeout(context.WithoutCancel(ctx), 5*time.Second)
+		defer cancel()
+		if err := s.recorder.FinishClientSync(finish, clientID, *attempt); err != nil {
+			slog.ErrorContext(ctx, "CONTROLLER_CLIENT_SYNC_RECORD", "client_id", clientID, "phase", "finish", "code", "traffic.client_sync_finish_failed", "cause", err)
+		}
+	}()
 	eligible, err := s.eligibility.GetClientEligibility(ctx, clientID, time.Now())
 	if err != nil {
 		result.FailurePhase = "eligibility"
+		register(nil, nil)
 		return result, &eligibilitySyncError{err}
 	}
 	value := policy.ClientEligibility{ClientID: eligible.ClientID, Eligible: eligible.Eligible, Reason: string(eligible.Reason), ExpiresAt: eligible.ExpiresAt}
@@ -58,11 +103,14 @@ func (s *EligibilitySynchronizer) SyncClientEligibility(ctx context.Context, cli
 		value.ExpiresAt = &utc
 	}
 	result.PolicyID = policy.EligibilityContentID(value)
+	input := &policy.ReceivedEligibility{ClientID: clientID, PolicyID: result.PolicyID, Eligible: value.Eligible, Reason: value.Reason, ExpiresAt: value.ExpiresAt}
 	nodes, err := s.nodes.ListClientNodes(ctx, clientID)
 	if err != nil {
 		result.FailurePhase = "bindings"
+		register(input, nil)
 		return result, &eligibilitySyncError{err}
 	}
+	register(input, clientSyncTargets(nodes))
 	seen := map[string]bool{}
 	var failures []error
 	for _, candidate := range nodes {

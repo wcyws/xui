@@ -58,6 +58,8 @@ Browser
 
 - [PM02 #2009未使用Node受限删除](../pm/PM02/workers/unused-node-delete.md)当前接入正常Nodes→新bodyless exact-ID C02-F12→C03-F03→同DB C01-F09附属受限入口；一原tx核存在及Draft/Revision/Binding/trust/snapshot/A-policy/watermark/Task原八表加node_observations/node_traffic_history十来源任意行无，才只删Node并回同ID单字段report，empty/disabled/zero/历史Task也409，missing404，SQL原500/cause/request_id。原genericDelete/schema/sharedSSH/polling/Task资源不改，root只同库注入、router52→53。局部exactNode/source双向实际settle互斥、失败原confirm显式恢复/unknown不重放、真实list与提交分列、迟到隔离和幸存Clone/Task原关联/独立A-history保留；无解绑/删凭据附属行/远端卸载/新pool失效或自动SSH-Compile-Push。完整级联仍后继；PM本人独立正常SPA-HTTP-SQLite与同key新Controller-browser验收通过，40结果/19完整快照/15非空表全schema及行列BLOB仅明确Node差量，true AFTER DELETE先写后ABORT零partial/原confirm恢复已核。实际source/外部预先输入/命令与限制取本题，旧accepted矩阵按未改provider复用。
 
+- [Client B 最近成功登记尝试 #2168](../pm/PM10/workers/client-sync-readback.md)由原公开 F12 在原预读后、网络前写同代 DB 的 2018 单行 carrier；exact Client/attempt 条件完成，旧完成不覆盖后登记未知。四个生产构造仅注入真实 recorder，不新建 DB/后台 owner；记录故障保原业务 cause 和中央提交。C23-F05 纯读当前资格/完整 Binding/最近尝试 → C02-F40 bodyless no-store GET → 正常 Clients 独立 panel。Task/exact cycle/raw 各自保留，读取不 SSH/重放，历史 same/complete 不成为当前执行真相。
+
 ### Node接收观察历史与Statistics #2065/#2067/#2069
 
 原BuildController共用probePoller（含原production_polling fallback）在一次SSH/CLI/parser、同次received_at上，保独立health/F04-F11-F12/latest后分别尝试history。snapshots.Definitions前向3010在同callerDB新增node_traffic_history/raw与固定宽度UTC时间/稳定sample_id，不改latest为MAX(history)，各阶段错误不撤销其它成功。telemetry复用原parser与完整目标校验/安全投影，经dashboard Node范围reader与C02-F01附属history GET给正常Statistics；Node.Get→范围keyset纯读，初页sample-ID上界固定本次快照，不触发SSH/Task/写入。原DeleteUnused同tx多加history第十来源/FK RESTRICT，不级联清历史。

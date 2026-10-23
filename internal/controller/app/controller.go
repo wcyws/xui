@@ -173,7 +173,7 @@ func BuildController(deps Dependencies) (*Controller, error) {
 		return nil, buildControllerError("core_install_handler", err)
 	}
 	ledger := storetraffic.NewContributionRepository(deps.DB)
-	eligibilitySync := domaintraffic.NewEligibilitySynchronizer(domaintraffic.NewClientEligibilityService(trafficRepository, ledger), domaintraffic.NewClientNodeReader(clientRepository, ledger), connectionManager)
+	eligibilitySync := domaintraffic.NewRecordedEligibilitySynchronizer(domaintraffic.NewClientEligibilityService(trafficRepository, ledger), domaintraffic.NewClientNodeReader(clientRepository, ledger), connectionManager, trafficRepository)
 	clientReset := domaintraffic.NewClientResetService(clientRepository, ledger, eligibilitySync, domaintasks.NewTaskCreator(taskRepository), taskRepository, dispatcher)
 	if err := registry.RegisterHandler(domaintraffic.ClientResetTaskKind, clientReset.HandleTask); err != nil {
 		return nil, buildControllerError("client_reset_handler", err)
@@ -198,7 +198,7 @@ func BuildController(deps Dependencies) (*Controller, error) {
 		eligibilitySync, transactor)
 	exporter := domainexport.NewService(clientRepository, nodeRepository, domaintraffic.NewClientNodeReader(clientRepository, ledger), domaintraffic.NewClientEligibilityService(trafficRepository, ledger), policyService, domaindrafts.NewAppliedExportSourceReader(transactor, draftRepository, draftRepository), previewService, telemetry.NewNodeObservationReader(nodeRepository, connectionManager))
 	probeRepo := storesnapshots.NewRepository(deps.DB, transactor)
-	probePoller := telemetry.NewCompleteNodeSnapshotPoller(connectionManager, telemetry.NewNodeSnapshotStore(domaintraffic.NewContributionCoordinator(ledger, domaintraffic.NewEligibilitySynchronizer(domaintraffic.NewClientEligibilityService(trafficRepository, ledger), domaintraffic.NewClientNodeReader(clientRepository, ledger), connectionManager))), probeRepo).WithManagementHealth(probeRepo).WithTrafficHistory(probeRepo)
+	probePoller := telemetry.NewCompleteNodeSnapshotPoller(connectionManager, telemetry.NewNodeSnapshotStore(domaintraffic.NewContributionCoordinator(ledger, domaintraffic.NewRecordedEligibilitySynchronizer(domaintraffic.NewClientEligibilityService(trafficRepository, ledger), domaintraffic.NewClientNodeReader(clientRepository, ledger), connectionManager, trafficRepository))), probeRepo).WithManagementHealth(probeRepo).WithTrafficHistory(probeRepo)
 	nodeRecovery := backup.NewNodeRecoveryService(deps.DB, nodeRepository, clientRepository, connectionManager, probePoller, domaintraffic.NewClientEligibilityService(trafficRepository, ledger), domaintasks.NewTaskCreator(taskRepository), taskRepository, dispatcher, relayService)
 	if err := registry.RegisterHandler(backup.NodeRestoreTaskKind, nodeRecovery.HandleTask); err != nil {
 		return nil, buildControllerError("node_restore_handler", err)
@@ -287,6 +287,7 @@ func BuildController(deps Dependencies) (*Controller, error) {
 		ClientObservationReader:    domaintraffic.NewClientObservationReader(domaintraffic.NewClientNodeReader(clientRepository, ledger), domaintraffic.NewClientEligibilityService(trafficRepository, ledger), nodeDetail),
 		ClientTrafficResetter:      clientReset,
 		ClientCycleReader:          clientCycles,
+		ClientSyncReader:           domaintraffic.NewClientSyncReader(domaintraffic.NewClientNodeReader(clientRepository, ledger), domaintraffic.NewClientEligibilityService(trafficRepository, ledger), trafficRepository),
 		ClientListReader:           domainclients.NewClientListReader(clientRepository),
 		ClientReader:               domainclients.NewClientReader(clientRepository),
 		ClientCreator:              domainclients.NewClientCreator(clientRepository),

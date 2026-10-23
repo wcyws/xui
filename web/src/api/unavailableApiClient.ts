@@ -9,7 +9,7 @@ import type { NodeTrafficHistory, NodeTrafficHistoryQuery } from './types';
 import type { NodeHealthCard, ProbeRecord, ProbeSelection } from './types';
 import type { NetworkTuningPreset, SystemUpgradeMode } from './types';
 import type { CleanupSelection, CleanupRequest, CleanupPlan } from './types';
-import type { ClientObservation, ClientCycle } from './types';
+import type { ClientObservation, ClientCycle, ClientSync } from './types';
 import type { SavedNodeDetail } from './types';
 import type { TemplateInput, TemplateView, TemplateDeleteReport, TemplateInstantiateInput, TemplateInstantiateResult } from './types';
 import type { CloneNodeInput, CloneNodeResult } from './types';
@@ -105,6 +105,7 @@ class UnavailableApiClient implements ApiClient {
   resetClientTraffic(_clientId: string): Promise<Result<TaskRecord>> { return unavailable(); }
   getNodeTraffic(_nodeId: string): Promise<Result<NodeTraffic>> { return unavailable(); }
   resetNodeTraffic(_nodeId: string): Promise<Result<TaskRecord>> { return unavailable(); }
+  getClientSync(_clientId: string): Promise<Result<ClientSync>> { return unavailable(); }
   getClientCycle(_clientId: string): Promise<Result<ClientCycle>> { return unavailable(); }
  getClientObservation(_clientId: string): Promise<Result<ClientObservation>> { return unavailable(); }
   getClientTraffic(_clientId: string): Promise<Result<ClientTraffic>> { return unavailable(); }

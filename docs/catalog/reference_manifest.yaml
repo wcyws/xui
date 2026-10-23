@@ -379,6 +379,16 @@ repositories:
     code_copied: false
 
 - id: 3x-ui
+  client_sync_2168_evidence:
+    document: docs/pm/PM10/workers/client-sync-readback.md
+    verified_at: '2026-10-23'
+    commit: 2730e4d071ae7d05225d44930463fccfa89b630e
+    license: GPL-3.0
+    units_read: [ClientController.update, ClientService.UpdateByEmail, ClientService.Update, ClientService.UpdateInboundClient, NodeService.MarkNodeDirtyTx, NodeService.ClearNodeDirty, NodeService.NodeSyncState, NodeService.IsNodePending, InboundService.ReconcileNode, NodeTrafficSyncJob.syncOne]
+    source_files: [internal/web/controller/client.go, internal/web/service/client_crud.go, internal/web/service/client_inbound_apply.go, internal/web/service/node.go, internal/web/service/inbound_node.go, internal/web/job/node_traffic_sync_job.go]
+    adopted: conditional association protects later saved state; XUI reuses its existing exact cycle receipt SQL
+    rejected: millisecond dirty identity, whole-Node reconcile and retry, online admission, process running as per-Client execution receipt
+    code_copied: false
   repository: MHSanaei/3x-ui
   local_path: reference_projects/MHSanaei__3x-ui
   classification:
@@ -563,6 +573,18 @@ repositories:
     verification: fixed source and complete retained-license byte identity independently checked; direct release JSON function integrated, normal Task and PM distinct-input full runtime passed; cache/fallback/restart behavior not copied
 
 - id: remnawave
+  client_sync_2168_evidence:
+    document: docs/pm/PM10/workers/client-sync-readback.md
+    verified_at: '2026-10-23'
+    panel_commit_metadata_only: 79a7542f5929734a67b8bfb5c381261aff0d9584
+    implementation_repository: remnawave/backend
+    implementation_local_path: reference_projects/remnawave__backend
+    implementation_commit: b22970cc88481a7e278b5767721672a18f8b2ada
+    implementation_license: AGPL-3.0-only
+    units_read: [UsersService.updateUser, AddUserToNodeHandler.handle, RemoveUserFromNodeHandler.handle, NodesQueuesService.addUserToNode, NodesQueuesService.removeUserFromNode, NodeUsersQueueProcessor, AxiosService.request, AxiosService.addUser, AxiosService.deleteUser, start-node result persistence]
+    adopted: central save, queue dispatch and remote result are separate facts; XUI uses its existing F12 safe result and same-DB repository
+    rejected: BullMQ and Redis or event topology, connected and start state as per-Client execution proof
+    code_copied: false
   repository: remnawave/panel
   local_path: reference_projects/remnawave__panel
   classification:
@@ -810,6 +832,16 @@ repositories:
     latest_seen_at: '2026-08-04T13:10:05Z'
 
 - id: xboard
+  client_sync_2168_evidence:
+    document: docs/pm/PM10/workers/client-sync-readback.md
+    verified_at: '2026-10-23'
+    commit: 4f48e61a2cbc6db5338872b6bdb45ef954ec1256
+    license: MIT
+    units_read: [UniProxyController, ServerService.getAvailableUsers, ServerService.processTraffic, ServerService.touchNode, User.isActive, User.isAvailable, Server.lastCheckAt, Server.lastPushAt, Server.getAvailableStatusAttribute]
+    source_files: [app/Http/Controllers/V1/Server/UniProxyController.php, app/Services/ServerService.php, app/Models/User.php, app/Models/Server.php]
+    adopted: central eligibility, target relations and communication or traffic times remain distinct
+    rejected: cache and ETag as durable per-Client execution receipt, commercial model, node callback transport
+    code_copied: false
   repository: cedar2025/Xboard
   local_path: reference_projects/xboard-20260912-4f48e61
   classification: [user_requested_reference]

@@ -1,6 +1,6 @@
 import type { PolicyNodeResult, NodeQuotaSave, ClientTrafficSave } from '../../api/types';
 
-function NodeResult({ result }: { result: PolicyNodeResult }) {
+export function NodeResult({ result }: { result: PolicyNodeResult }) {
   const r = result.received;
   const complete = r?.saved && r.applicability === 'applicable' && r.execution === 'complete' && r.enforcement?.complete && !!r.enforcement.core_boot_id;
   return <li>

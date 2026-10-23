@@ -9,7 +9,7 @@ import type { NodeTrafficHistory, NodeTrafficHistoryQuery } from './types';
 import type { NodeHealthCard, ProbeRecord, ProbeSelection } from './types';
 import type { NetworkTuningPreset, SystemUpgradeMode } from './types';
 import type { CleanupSelection, CleanupRequest, CleanupPlan } from './types';
-import type { ClientObservation, ClientCycle } from './types';
+import type { ClientObservation, ClientCycle, ClientSync } from './types';
 import type { SavedNodeDetail, SavedObservation } from './types';
 import type { TemplateInput, TemplateView, TemplateDeleteReport, TemplateInstantiateInput, TemplateInstantiateResult } from './types';
 import type { CloneNodeInput, CloneNodeResult } from './types';
@@ -1149,6 +1149,18 @@ class RestApiClient implements ApiClient {
       ? ok(task) : err('fetch', 'invalid_response', 'Reset response is invalid; acceptance and commit are unknown.');
   }
 
+  async getClientSync(clientId: string): Promise<Result<ClientSync>> {
+    let response: Response;
+    try { response = await fetch(`/api/v1/clients/${encodeURIComponent(clientId)}/traffic/sync`, {method: 'GET', cache: 'no-store'}); }
+    catch { return err('network','unreachable','Client B synchronization is unavailable'); }
+    let body: unknown;
+    try { body = parse(await response.text()); } catch { return err('fetch','invalid_response','Client B synchronization response is invalid'); }
+    const backendError = parseBackendError(body);
+    if (backendError) return {ok: false, error: backendError};
+    return response.status === 200 && isObject(body) && body.ok === true && isNonEmptyString(body.request_id) && isClientSync(body.data,clientId)
+      ? ok(body.data) : err('fetch','invalid_response','Client B synchronization response is invalid');
+  }
+
   async getClientCycle(clientId: string): Promise<Result<ClientCycle>> {
     let response: Response;
     try { response = await fetch(`/api/v1/clients/${encodeURIComponent(clientId)}/traffic/cycle`, {method: 'GET', cache: 'no-store'}); }
@@ -1653,4 +1665,47 @@ function isRelayView(v: unknown): v is RelayView {
 }
 function isRelayMutation(v: unknown): v is RelayMutation {
  return isObject(v) && isRelayView(v.link) && Array.isArray(v.saved) && v.saved.length===2 && v.saved.every(s=>isObject(s) && isNonEmptyString(s.node_id) && typeof s.draft_version==='number' && Number.isInteger(s.draft_version) && typeof s.last_applied_revision==='string' && typeof s.requires_push==='boolean');
+}
+
+function isClientSync(v: unknown, id: string): v is ClientSync {
+  const exact = (o: unknown, keys: string[]) => isObject(o) && Object.keys(o).length === keys.length && keys.every(k => Object.hasOwn(o, k));
+  const utc = (t: unknown): t is string => isTimestamp(t) && t.endsWith('Z');
+  const nullableTime = (t: unknown) => t === null || utc(t);
+  const content = (p: unknown) => typeof p === 'string' && /^[a-f0-9]{64}$/.test(p);
+  const targets = (t: unknown): t is string[] => Array.isArray(t) && t.every(isNonEmptyString) && new Set(t).size === t.length;
+  const b = (e: unknown) => isObject(e) && typeof e.eligible === 'boolean' && (e.eligible ? e.reason === '' : ['disabled','expired','quota_exhausted'].includes(String(e.reason))) && nullableTime(e.expires_at);
+  const comparison = (c: unknown) => c === 'same' || c === 'different' || c === 'unknown';
+  if (!isObject(v) || !exact(v,['client_id','center_b','current_target_node_ids','last_attempt','eligibility_comparison','targets_comparison','read_at']) || v.client_id !== id || !utc(v.read_at) || !targets(v.current_target_node_ids) || !comparison(v.eligibility_comparison) || !comparison(v.targets_comparison)) return false;
+  const center=v.center_b;
+  if (!isObject(center) || !exact(center,['value','unknown_reason','read_at']) || !utc(center.read_at) || (center.value === null ? center.unknown_reason !== 'client_policy_missing' : !exact(center.value,['eligible','reason','expires_at']) || !b(center.value) || center.unknown_reason !== null)) return false;
+  const a=v.last_attempt;
+  if (a === null) return v.eligibility_comparison === 'unknown' && v.targets_comparison === 'unknown';
+  if (!isObject(a) || !exact(a,['attempt_id','attempted_at','eligibility','target_node_ids','sync','sync_recorded_at','sync_error']) || !isNonEmptyString(a.attempt_id) || !utc(a.attempted_at) || !nullableTime(a.sync_recorded_at) || !(a.target_node_ids === null || targets(a.target_node_ids))) return false;
+  const e=a.eligibility;
+  if (e !== null && (!isObject(e) || !exact(e,['client_id','policy_id','eligible','reason','expires_at']) || e.client_id !== id || !content(e.policy_id) || !b(e))) return false;
+  if ((e === null || center.value === null) ? v.eligibility_comparison !== 'unknown' : v.eligibility_comparison === 'unknown') return false;
+  if (a.target_node_ids === null ? v.targets_comparison !== 'unknown' : v.targets_comparison === 'unknown') return false;
+  if (e === null && a.target_node_ids !== null) return false;
+  if (a.sync === null) return a.sync_recorded_at === null && a.sync_error === null;
+  const s=a.sync;
+  if (!isObject(s) || !utc(a.sync_recorded_at) || resourceTime(a.sync_recorded_at) < resourceTime(a.attempted_at) || s.client_id !== id || !Array.isArray(s.nodes) || !Object.keys(s).every(k => ['client_id','policy_id','nodes','failure_phase'].includes(k)) || s.failure_phase !== undefined && !['eligibility','bindings','synchronize'].includes(String(s.failure_phase))) return false;
+  if (e === null) {
+    if (s.policy_id !== '' || s.failure_phase !== 'eligibility' || a.target_node_ids !== null || s.nodes.length) return false;
+  } else {
+    if (!isObject(e) || s.policy_id !== e.policy_id) return false;
+    if (a.target_node_ids === null) { if (s.failure_phase !== 'bindings' || s.nodes.length) return false; }
+    else if (s.failure_phase !== undefined && s.failure_phase !== 'synchronize' || !Array.isArray(a.target_node_ids) || s.nodes.length !== a.target_node_ids.length || !targets(s.nodes.map(n => isObject(n) ? n.node_id : null)) || !s.nodes.every(n => isObject(n) && (a.target_node_ids as string[]).includes(String(n.node_id)))) return false;
+  }
+  if (!(a.sync_error === null || isObject(a.sync_error) && exact(a.sync_error,['code','message']) && a.sync_error.code === 'traffic.policy_sync_failed' && a.sync_error.message === 'policy synchronization failed')) return false;
+  return s.nodes.every(n => {
+    if (!isObject(n) || !isPolicyNode(n) || !Object.hasOwn(n,'received') || !Object.keys(n).every(k => ['node_id','received','transport_error'].includes(k)) || n.transport_error !== undefined && !['eligibility.protocol_failed','eligibility.transport_failed'].includes(String(n.transport_error))) return false;
+    const r=n.received;
+    if (r === null) return n.transport_error !== undefined;
+    if (!isObject(r) || !exact(r,['node_id','client_id','policy_id','saved','applicability','execution','enforcement','recovery','failure_phase']) || r.client_id !== id || r.policy_id !== s.policy_id || !['','owner','save','source','unavailable','collection','pairing','evaluate','enforcement','recovery'].includes(String(r.failure_phase))) return false;
+    if (r.recovery !== null && (!isObject(r.recovery) || !exact(r.recovery,['restored','enforcement','failure_phase']) || !['','input','source','evaluate','install','enforcement'].includes(String(r.recovery.failure_phase)))) return false;
+    if (![r.enforcement, isObject(r.recovery) ? r.recovery.enforcement : null].every(report => report === null || isObject(report) && exact(report,['node_id','revision_id','core_type','core_boot_id','complete','core_rebuilt','config_replaced','actions','recorded']) && report.node_id === n.node_id && report.core_type === 'xray' && isNonEmptyString(report.revision_id))) return false;
+    if (r.execution === 'complete' && (!r.saved || r.applicability !== 'applicable' || r.failure_phase !== '' || !isObject(r.enforcement) || !r.enforcement.complete || !isNonEmptyString(r.enforcement.core_boot_id))) return false;
+    if (r.execution === 'not_applicable' && (!r.saved || r.applicability !== 'not_applicable' || r.enforcement !== null || r.failure_phase !== '')) return false;
+    return true;
+  });
 }

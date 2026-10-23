@@ -9,7 +9,7 @@ import type { NodeTrafficHistory, NodeTrafficHistoryQuery } from './types';
 import type { NodeHealthCard, ProbeRecord, ProbeSelection } from './types';
 import type { NetworkTuningPreset, SystemUpgradeMode } from './types';
 import type { CleanupSelection, CleanupRequest, CleanupPlan } from './types';
-import type { ClientObservation, ClientCycle } from './types';
+import type { ClientObservation, ClientCycle, ClientSync } from './types';
 import type { SavedNodeDetail } from './types';
 import type { TemplateInput, TemplateView, TemplateDeleteReport, TemplateInstantiateInput, TemplateInstantiateResult } from './types';
 import type { CloneNodeInput, CloneNodeResult } from './types';
@@ -328,6 +328,7 @@ class MockApiClient implements ApiClient {
   resetClientTraffic(clientId: string) { return unavailableApiClient.resetClientTraffic(clientId); }
   getNodeTraffic(nodeId: string) { return unavailableApiClient.getNodeTraffic(nodeId); }
   resetNodeTraffic(nodeId: string) { return unavailableApiClient.resetNodeTraffic(nodeId); }
+  getClientSync(clientId: string): Promise<Result<ClientSync>> { return unavailableApiClient.getClientSync(clientId); }
   getClientCycle(clientId: string): Promise<Result<ClientCycle>> { return unavailableApiClient.getClientCycle(clientId); }
  getClientObservation(clientId: string): Promise<Result<ClientObservation>> { return unavailableApiClient.getClientObservation(clientId); }
   getClientTraffic(clientId: string) { return unavailableApiClient.getClientTraffic(clientId); }

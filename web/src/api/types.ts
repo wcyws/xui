@@ -1226,3 +1226,21 @@ export interface RelayMutation {
 export interface CoreVersion { version: string; tag: string; source_commit: string; prerelease: boolean; release_id: number }
 export interface CoreVersions { versions: CoreVersion[]; read_at: string }
 export interface OfficialCoreVersions { repository: 'XTLS/Xray-core'; versions: { tag: string; prerelease: boolean; published_at: string; supported: boolean }[]; read_at: string }
+
+/** Latest successfully registered central attempt; historical facts, not current execution. */
+export interface ClientSync {
+ client_id: string;
+ center_b: ClientObservation['center_b'];
+ current_target_node_ids: string[];
+ last_attempt: {
+  attempt_id: string; attempted_at: string;
+  eligibility: {client_id: string; policy_id: string; eligible: boolean; reason: string; expires_at: string | null} | null;
+  target_node_ids: string[] | null;
+  sync: ClientTrafficSave['sync'] | null;
+  sync_recorded_at: string | null;
+  sync_error: {code: 'traffic.policy_sync_failed'; message: 'policy synchronization failed'} | null;
+ } | null;
+ eligibility_comparison: 'same' | 'different' | 'unknown';
+ targets_comparison: 'same' | 'different' | 'unknown';
+ read_at: string;
+}

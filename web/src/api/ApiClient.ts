@@ -9,7 +9,7 @@ import type { NodeTrafficHistory, NodeTrafficHistoryQuery } from './types';
 import type { NodeHealthCard, ProbeRecord, ProbeSelection } from './types';
 import type { NetworkTuningPreset, SystemUpgradeMode } from './types';
 import type { CleanupSelection, CleanupRequest, CleanupPlan } from './types';
-import type { ClientObservation, ClientCycle } from './types';
+import type { ClientObservation, ClientCycle, ClientSync } from './types';
 import type { SavedNodeDetail } from './types';
 import type { TemplateInput, TemplateView, TemplateDeleteReport, TemplateInstantiateInput, TemplateInstantiateResult } from './types';
 import type { CloneNodeInput, CloneNodeResult } from './types';
@@ -121,6 +121,7 @@ export interface ApiClient {
   getNodeQuota(id: string): Promise<Result<NodeQuotaPolicy>>;
   patchNodeQuota(id: string, patch: NodeQuotaPatch): Promise<Result<NodeQuotaSave>>;
   getClientObservation(clientId: string): Promise<Result<ClientObservation>>;
+ getClientSync(clientId: string): Promise<Result<ClientSync>>;
  getClientCycle(clientId: string): Promise<Result<ClientCycle>>;
   getClientTraffic(clientId: string): Promise<Result<ClientTraffic>>;
   resetClientTraffic(clientId: string): Promise<Result<TaskRecord>>;
