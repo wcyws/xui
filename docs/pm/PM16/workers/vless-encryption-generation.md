@@ -97,6 +97,22 @@ PM以同入口换本人32741、alias、intake和Cedarwave，不长期重写实�
 
 PM独立审最终spec/diff/provider及全部新增source/input/assertion，使用派前本人封存与新profile/DB/key自构建，完成上列关键链。唯一产品PR精确head review/merge、Worker accept/归档、题内资源退出、Issue/#5及获准current/catalog同PR闭合后向SUPERVISOR delivered；checkpoint不等待审批。原失败/旧2171接受范围准确保留。远端产品head合并后核删除，本地树/refs有原件用途保留owner与解除条件。无独立工作且确需Worker结果时按DELIVERY登记依赖自然结束turn，由原消息箱接续，不轮询/重派。
 
+## PM 当前段交回（decision2328）
+
+2026-10-23，首冻结/实际启动接续点已完成，PM已按新DELIVERY登记同任务交接decision2328，原因是长对话跨合同/Reference/资源/模板及框架切换多轮判断；原派前关联均已落盘，下一实现监督/current/catalog/亲验段没有必须由本任连续判断的充分收益。不是产品失败、取消或delivered，不能撤回交接后继续新验收。
+
+当前唯一产品提交 `276057d1` 已push；其父框架 `a5dc5e13`，产品仍原 `ad273e10`。只改PM README和本合同。唯一create原件在PM `.local/vless-encryption-generation/worker-create-{request,result}.json`；Worker真实thread `01a167a7-7b7a-7e41-afb2-8cd804325a3b`、首turn `01a167a7-7c63-7bc1-a810-d4bf5a412d37`，实际Sol/high never/full、rollout_exists=true；fresh live active/inProgress/error=null，持久列表本人匹配non-ephemeral/nextCursor=null见worker-persistent-list.json。没有第二create/替代任务/产品PR。
+
+已交的是完整合同、固定Reference实读/来源、fresh资源前置、本人独立派前封存与正式Worker启动；**新产品实现/生成运行证明/Worker交付/PM独立验收均尚无结论**。#2171只复用接受范围与原proof骨架。PM预封模板为独立按源码手写的完整native和Config，没有执行产品来反填；未来如发现真实预期矛盾须留原seal并核来源，不能静默改模板或把prepare通过当随机主链证据。
+
+继任下一动作：沿原包核当前Git/Role/唯一Worker配置、原inbox/outbox/instructions，核Worker首status对框架276057d1/a5dc5e13和有限区间回执；通知原Worker稳定PM换绑而不重派。继续审其首真实主链/最小材料；PM可独立完成尚未修改的获准current/catalog。随后完整审最终spec/diff/所有新增source-input-assertion、用原封存自构建亲跑、唯一PR/review/merge/Worker业务接受与归档/新资源退出/Issue及#5收口，全部完成才delivered。Supervisor负责PM继任创建与旧PM归档，仍不越级管理Worker。
+
+来源与未完：assignment/allowlist/report/acceptance完整读且hash如上，适用PRODUCT/CONFIG_FIELDS/ARCHITECTURE及Basic/REALITY/provider、固定Reference相关单元已实读。大型PM16历史不重读；current下次只补所改对应段。catalog-baseline.json保存C29-F04/F05、C15-F05/F08、C12-F09、C24-F02/F06原行；相关行为已读，但巨大C29行全部字段/CSV-MD镜像机械一致性还需继任在实际修改时精确核对，不宣称全catalog全文读。PM16 PLAN/WEB/REFERENCE_NOTES必要相关段已取，未改；old1953无生成范围待原位更新保历史。初次GitHub插件404已改用root自有gh，Issue2174已读取；尚未由PM向Issue/#5发布冻结/启动评论，也未创建PR。
+
+本题目前无已启动运行服务、端口、UDS、alias；只存在两assigned树、唯一产品分支、PM私有intake和preflight/Reference/catalog/启动原件。Worker新资源由其原任务报告决定，不推定仍空；旧VM/lease/树/refs/fixtures全保留。PM下一任仍唯一产品docs/catalog写者，Worker独占八代码路径与本合同末节。PM本任无在途产品写入或命令、未提交产品diff；交回记录的提交/push和通信完成后自然结束，不再执行已交判断。所有原件仍在PM assigned，secret/key不贴Issue。
+
+原capacity2325指令已handled2326，framework2176指令已handled2327；原Sol/max首turn容量失败保留。新框架hook只有定义被发现，信任/注入没有证据、不bypass。交接决定保持，后续任何新消息由原链交同任务继任，不能用checkpoint或普通状态解除。
+
 ## Worker 实施与原件
 
-本节为 Worker 唯一文档写区。尚未创建；原创建结果、实际配置/取版/区间确认、提交/命令/首生成接缝、完整材料和退出由 Worker 如实补充，不预写通过。
+本节为 Worker 唯一文档写区。已由PM仅create一次（ID见上节）；原创建结果、实际配置/取版/区间确认、提交/命令/首生成接缝、完整材料和退出由 Worker 如实补充，不预写通过。
