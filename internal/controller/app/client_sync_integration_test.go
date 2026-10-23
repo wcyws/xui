@@ -90,3 +90,56 @@ func TestClientSyncProductionComposition(t *testing.T) {
 		t.Fatal(v, err)
 	}
 }
+
+func TestClientSyncRecordingFailureKeepsSavedAndRecoveryUsesCurrentDB(t *testing.T) {
+	ctx := context.Background()
+	deps, db, _, _, _ := buildControllerTestDependencies(t)
+	c, err := BuildController(deps)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer c.connectionManager.Close()
+	cr := sc.NewRepository(db, core.NewTransactor(db))
+	if _, err = cr.Create(ctx, clients.GlobalClient{ID: "exact", Name: "exact", Email: "e", VLESSUUID: "v", HY2Auth: "h", XrayUserStatIdentity: "s"}); err != nil {
+		t.Fatal(err)
+	}
+	yes := true
+	quota := int64(17)
+	for _, trigger := range []string{`CREATE TRIGGER record_fault BEFORE INSERT ON client_sync_state BEGIN SELECT RAISE(ABORT,'registration SQL cause');END`, `CREATE TRIGGER record_fault BEFORE UPDATE ON client_sync_state WHEN NEW.attempt_id=OLD.attempt_id BEGIN SELECT RAISE(ABORT,'finish SQL cause');END`} {
+		if _, err = db.Exec(trigger); err != nil {
+			t.Fatal(err)
+		}
+		saved, err := c.Services.TrafficPolicy.SetClientPolicy(ctx, "exact", d.ClientPolicyPatch{Enabled: &yes, QuotaBytes: &quota})
+		if err != nil || !saved.Saved || saved.SyncError != nil || saved.Policy.QuotaBytes != quota {
+			t.Fatal("recorder changed original Saved semantics", saved, err)
+		}
+		db.Exec(`DROP TRIGGER record_fault`)
+		quota++
+	}
+	r := st.NewRepository(db)
+	before, err := r.GetClientSyncAttempt(ctx, "exact")
+	if err != nil || before == nil || before.Sync != nil {
+		t.Fatal(before, err)
+	}
+	// Recovery constructs its own recorded F12 from the supplied generation DB,
+	// after the complete pure-contribution round and original cycle check.
+	result, err := c.ReconcileControllerRecovery(ctx, db)
+	if err != nil || len(result.Clients) != 1 || result.ContributionRoundFinishedAt == nil {
+		t.Fatal(result, err)
+	}
+	after, err := r.GetClientSyncAttempt(ctx, "exact")
+	if err != nil || after.AttemptID == before.AttemptID || after.Sync == nil {
+		t.Fatal(after, err)
+	}
+	// The fallback's construction itself performs no reads or writes.
+	c.probePoller = nil
+	var initial, final int
+	db.QueryRow(`SELECT total_changes()`).Scan(&initial)
+	if NewProductionNodePollingScheduler(c, db) == nil {
+		t.Fatal("missing fallback")
+	}
+	db.QueryRow(`SELECT total_changes()`).Scan(&final)
+	if initial != final {
+		t.Fatal("fallback constructor executed business", initial, final)
+	}
+}
