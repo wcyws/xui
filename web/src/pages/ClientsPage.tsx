@@ -5,6 +5,7 @@ import { ClientDeletePanel } from '../features/clients/ClientDeletePanel';
 import { ClientUnassignPanel } from '../features/clients/ClientUnassignPanel';
 import type { ClientDeleteReport, StaticExportRequest } from '../api/types';
 import { ClientResetPanel } from '../features/traffic/ClientResetPanel';
+import { ClientSyncPanel } from '../features/traffic/ClientSyncPanel';
 import { ClientCyclePanel } from '../features/traffic/ClientCyclePanel';
 import { ClientObservationPanel } from '../features/traffic/ClientObservationPanel';
 import { ClientTrafficPanel } from '../features/traffic/ClientTrafficPanel';
@@ -186,6 +187,7 @@ export function ClientsPage() {
       void reloadList();
     }} /></div> : null}
     {identity ? <ClientResetPanel key={`reset:${identity.id}`} clientId={identity.id} /> : null}
+    {identity ? <ClientSyncPanel clientId={identity.id} /> : null}
     {identity ? <ClientCyclePanel clientId={identity.id} /> : null}
     {identity ? <ClientObservationPanel clientId={identity.id} /> : null}
     {identity ? <ClientTrafficPanel key={`traffic:${identity.id}`} clientId={identity.id} /> : null}

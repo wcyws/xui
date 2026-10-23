@@ -157,5 +157,13 @@ func Definitions() []storecore.Migration {
 			_, err := tx.Exec(`CREATE INDEX client_contribution_history_range ON client_contribution_history(received_at,event_id)`)
 			return err
 		}},
+		{Version: 2018, Name: "create_client_sync_state", Up: func(tx *sql.Tx) error {
+			_, err := tx.Exec(`CREATE TABLE client_sync_state (
+    client_id TEXT NOT NULL PRIMARY KEY,
+    attempt_id TEXT NOT NULL,
+    attempt TEXT NOT NULL
+   )`)
+			return err
+		}},
 	}
 }

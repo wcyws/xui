@@ -135,6 +135,7 @@ func TestRunControllerMigrations_RealCallerBoundaryIsIdempotentAcrossReopen(t *t
 			{Version: 2015, Name: "add_node_a_fixed_reset"},
 			{Version: 2016, Name: "add_client_b_fixed_cycle"},
 			{Version: 2017, Name: "create_client_contribution_history"},
+			{Version: 2018, Name: "create_client_sync_state"},
 			{Version: 3006, Name: "create_templates"},
 			{Version: 3007, Name: "create_node_observations"},
 			{Version: 3008, Name: "create_task_logs"},
@@ -149,7 +150,7 @@ func TestRunControllerMigrations_RealCallerBoundaryIsIdempotentAcrossReopen(t *t
 	}); !reflect.DeepEqual(first, want) {
 		t.Fatalf("first migration report = %#v, want %#v", first, want)
 	}
-	if tables := controllerTables(t, db); !reflect.DeepEqual(tables, []string{"certificate_profiles", "client_contribution_history", "client_contribution_watermarks", "client_cycle_state", "client_quota_policies", "client_traffic_usage", "clients", "dns_providers", "hostnames", "node_client_bindings", "node_drafts", "node_observations", "node_proxy_probes", "node_quota_policies", "node_revisions", "node_snapshots", "node_ssh_host_keys", "node_traffic_history", "nodes", "relay_links", coremigrations.SchemaMigrationsTable, "ssh_credentials", "task_logs", "tasks", "templates"}) {
+	if tables := controllerTables(t, db); !reflect.DeepEqual(tables, []string{"certificate_profiles", "client_contribution_history", "client_contribution_watermarks", "client_cycle_state", "client_quota_policies", "client_sync_state", "client_traffic_usage", "clients", "dns_providers", "hostnames", "node_client_bindings", "node_drafts", "node_observations", "node_proxy_probes", "node_quota_policies", "node_revisions", "node_snapshots", "node_ssh_host_keys", "node_traffic_history", "nodes", "relay_links", coremigrations.SchemaMigrationsTable, "ssh_credentials", "task_logs", "tasks", "templates"}) {
 		t.Fatalf("first tables = %#v, want controller tables including node_drafts and node_revisions", tables)
 	}
 	if got := countRows(t, db, "ssh_credentials"); got != 0 {
@@ -176,6 +177,7 @@ func TestRunControllerMigrations_RealCallerBoundaryIsIdempotentAcrossReopen(t *t
 		{Version: 2015, Name: "add_node_a_fixed_reset"},
 		{Version: 2016, Name: "add_client_b_fixed_cycle"},
 		{Version: 2017, Name: "create_client_contribution_history"},
+		{Version: 2018, Name: "create_client_sync_state"},
 		{Version: 3006, Name: "create_templates"},
 		{Version: 3007, Name: "create_node_observations"},
 		{Version: 3008, Name: "create_task_logs"},
@@ -256,12 +258,12 @@ func TestRunControllerMigrations_LogsSafeLifecycleForSuccess(t *testing.T) {
 		if err != nil {
 			t.Fatalf("RunControllerMigrations() error = %v", err)
 		}
-		if report.CurrentVersion != wantAppliedVersion || len(report.Applied) != 26 {
-			t.Fatalf("migration report = %#v, want twenty-six applied/current 3014", report)
+		if report.CurrentVersion != wantAppliedVersion || len(report.Applied) != 27 {
+			t.Fatalf("migration report = %#v, want twenty-seven applied/current 3014", report)
 		}
 	})
 	assertLifecycleLog(t, output, 1, 1)
-	if !strings.Contains(output, "applied_count=26") || !strings.Contains(output, "current_version=3014") {
+	if !strings.Contains(output, "applied_count=27") || !strings.Contains(output, "current_version=3014") {
 		t.Fatalf("success log = %q, want safe report counters", output)
 	}
 	assertNoSensitiveMigrationLogData(t, output)
@@ -375,6 +377,7 @@ func TestRunControllerMigrations_RecordedNameConflictPreservesMetadata(t *testin
 		{Version: 2015, Name: "add_node_a_fixed_reset"},
 		{Version: 2016, Name: "add_client_b_fixed_cycle"},
 		{Version: 2017, Name: "create_client_contribution_history"},
+		{Version: 2018, Name: "create_client_sync_state"},
 		{Version: 3006, Name: "create_templates"},
 		{Version: 3007, Name: "create_node_observations"},
 		{Version: 3008, Name: "create_task_logs"},

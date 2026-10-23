@@ -28,7 +28,7 @@ func NewProductionNodePollingScheduler(controller *Controller, db *sql.DB) NodeP
 	ledger := storetraffic.NewContributionRepository(db)
 	eligibility := traffic.NewClientEligibilityService(storetraffic.NewRepository(db), ledger)
 	bindings := traffic.NewClientNodeReader(storeclients.NewRepository(db, storecore.NewTransactor(db)), ledger)
-	sync := traffic.NewEligibilitySynchronizer(eligibility, bindings, controller.connectionManager)
+	sync := traffic.NewRecordedEligibilitySynchronizer(eligibility, bindings, controller.connectionManager, storetraffic.NewRepository(db))
 	store := telemetry.NewNodeSnapshotStore(traffic.NewContributionCoordinator(ledger, sync))
 	poller := telemetry.NewCompleteNodeSnapshotPoller(controller.connectionManager, store, storesnapshots.NewRepository(db, storecore.NewTransactor(db))).WithManagementHealth(storesnapshots.NewRepository(db, storecore.NewTransactor(db))).WithTrafficHistory(storesnapshots.NewRepository(db, storecore.NewTransactor(db)))
 	return telemetry.NewNodePollingScheduler(controller.nodeRepository, poller)
@@ -86,7 +86,7 @@ func (c *Controller) ReconcileControllerRecovery(ctx context.Context, db *sql.DB
 	if err != nil {
 		return result, errors.Join(errors.Join(failures...), err)
 	}
-	synchronizer := traffic.NewEligibilitySynchronizer(traffic.NewClientEligibilityService(storetraffic.NewRepository(db), ledger), traffic.NewClientNodeReader(clientRepo, ledger), c.connectionManager)
+	synchronizer := traffic.NewRecordedEligibilitySynchronizer(traffic.NewClientEligibilityService(storetraffic.NewRepository(db), ledger), traffic.NewClientNodeReader(clientRepo, ledger), c.connectionManager, storetraffic.NewRepository(db))
 	for _, client := range clientList {
 		cycle, err := c.clientCycles.GetClientCycle(ctx, client.ID)
 		if err == nil {

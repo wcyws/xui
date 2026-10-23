@@ -226,29 +226,35 @@ func decodeClientCycle(raw []byte, c *domain.ClientCycle, id string) error {
 	if c.SyncRecordedAt == nil || c.SyncRecordedAt.IsZero() || c.SyncRecordedAt.Before(c.CommittedAt) {
 		return errors.New("synchronization recording time required")
 	}
-	sf, err := policy.StrictObject(fields["sync"], "client_id", "policy_id", "nodes", "failure_phase")
+	if c.SyncError != nil && (c.SyncError.Code != "traffic.client_cycle_sync_failed" || c.SyncError.Message != "client cycle synchronization failed") {
+		return errors.New("invalid cycle synchronization error")
+	}
+	return decodeClientSyncResult(fields["sync"], c.Sync, id)
+}
+
+// decodeClientSyncResult shares the original safe receipt decoder and exact
+// Node/Client/content association with ordinary synchronization readback.
+func decodeClientSyncResult(raw []byte, sync *domain.ClientEligibilitySyncResult, id string) error {
+	sf, err := policy.StrictObject(raw, "client_id", "policy_id", "nodes", "failure_phase")
 	if err != nil {
 		return err
 	}
-	if len(sf) < 3 || sf["client_id"] == nil || sf["policy_id"] == nil || sf["nodes"] == nil || c.Sync.ClientID != id || c.Sync.Nodes == nil {
+	if len(sf) < 3 || sf["client_id"] == nil || sf["policy_id"] == nil || sf["nodes"] == nil || sync.ClientID != id || sync.Nodes == nil {
 		return errors.New("incomplete client cycle synchronization")
 	}
-	switch c.Sync.FailurePhase {
+	switch sync.FailurePhase {
 	case "", "eligibility", "bindings", "synchronize":
 	default:
 		return errors.New("invalid cycle synchronization phase")
 	}
-	if c.Sync.FailurePhase != "eligibility" && !cyclePlanID(c.Sync.PolicyID) {
+	if sync.FailurePhase != "eligibility" && !cyclePlanID(sync.PolicyID) {
 		return errors.New("synchronization content ID required")
-	}
-	if c.SyncError != nil && (c.SyncError.Code != "traffic.client_cycle_sync_failed" || c.SyncError.Message != "client cycle synchronization failed") {
-		return errors.New("invalid cycle synchronization error")
 	}
 	var nodes []json.RawMessage
 	if err = json.Unmarshal(sf["nodes"], &nodes); err != nil {
 		return err
 	}
-	for i, n := range c.Sync.Nodes {
+	for i, n := range sync.Nodes {
 		nf, err := policy.StrictObject(nodes[i], "node_id", "received", "transport_error")
 		if err != nil {
 			return err
@@ -308,7 +314,7 @@ func decodeClientCycle(raw []byte, c *domain.ClientCycle, id string) error {
 			}
 		}
 
-		if r.NodeID != n.NodeID || r.ClientID != id || r.PolicyID != c.Sync.PolicyID {
+		if r.NodeID != n.NodeID || r.ClientID != id || r.PolicyID != sync.PolicyID {
 			return errors.New("synchronization receipt target/content mismatch")
 		}
 		switch r.Applicability {
