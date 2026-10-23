@@ -6,6 +6,8 @@
 
 固定3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e` 的GetNewVlessEnc、mode/auth解析和真实modal调用仅用于行为比较：采用显式生成→待提交编辑→用户保存，不复制GPL代码、后台CLI、六选项、paired encryption、clear=none或默认seed。实际新随机链的验收与失败边界只取本题；旧#1953手填与#2171导出证明不扩大。
 
+本任PM2418另亲读同一固定Core的VLESS入站Name上下文、Freedom默认finalRule/用户规则优先与dial前block，以及common/geodata私网127/8 matcher。采用只对独立fixture的TCP127.0.0.1:32744作用户批准的六项allow，不改生产默认策略；静态冲突成立，原两次curl28动态精确原因仍未证实。修订版完整独立亲验通过不追认旧curl52或原封Cedarwave通过。
+
 ## 正常 WARP 向导 #2147
 
 [唯一合同](workers/warp-wizard.md)记录所用完整单元、必要适配与真实证明边界。PM本人完整读 fixed 3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e` 的 integration/warp.go、WarpModal.tsx、Go WireGuard util，并读 controller warp action / NewProxiedHTTPClient；所用核心文件/GPL原件与pinned Git blob逐一实核相同。直接移植注册/GET/单次HTTP及同次映射，调用现C15-F05改Std Base64；只去被移植单元自己的全局SetWarp，改ctx/安全错误/typed返回。GPL v3原许可随provider保留。不采用Plus/rotation/全局setting-proxy-fallback/fixed tag或最终JSON序列化，不删除XUI业务。

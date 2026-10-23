@@ -2,11 +2,11 @@
 
 ## 当前任务：原 Basic 显式 X25519 VLESS Encryption #2174
 
-唯一 integrating PM16-2174 直属 SUPERVISOR，完整授权、唯一 Worker 和永久 owner 取[本题合同](workers/vless-encryption-generation.md)。原 keypair API/C15-F05 → Basic pending decryption → 原 Submit/Save/同库回读/Compile/显式 Push → 原 native Blob/固定 Core 实际消费；新随机链尚未验证，旧2171不充当本题证据。
+唯一 integrating PM16-2174 直属 SUPERVISOR，完整授权、唯一 Worker 和永久 owner 取[本题合同](workers/vless-encryption-generation.md)。原 keypair API/C15-F05 → Basic pending decryption → 原 Submit/Save/同库回读/Compile/显式 Push → 原 native Blob/固定 Core 实际消费；PM已完成获准Cedarwave marker-allow-v2独立完整新随机链，旧2171不充当本题证据。
 
 本任 scope 仅2174完整能力的合同、唯一Worker、PM独立新随机链亲验、同一PR/current/catalog及子链新资源收口；end_condition 为完整delivered且原件/剩余owner交清，不承接另一能力，续任依据不足则同任务安全交回；review_triggers 为证明或失败矩阵扩张、反复返修/恢复、provider/资源变化、长对话多轮判断/上下文承压、混淆2171或owner。已集成框架 `7d80a3cae944fe392bf24f05e423272109c17bb1`（本分支merge `7a644cde`）。
 
-当前PM2418已实际接管原2174，前任自然终态/空queue及归档交清；唯一Worker2420已返回原Maple全链GREEN和观察材料，2371仍未accepted。PM原Cedarwave两场首Blob28尚未亲验通过；最新完整配置差异表明其Freedom缺本机marker allow，固定官方Core默认阻断VLESS到127/8，这与封存零改要求存在具体证明前提冲突。源/原件及最小另版建议已沿decision2425交直属处理，不擅改封存/生产策略，不新实验矩阵；[原合同当前接续](workers/vless-encryption-generation.md#pm-当前接续与剩余项)保留完整独立亲验/唯一产品PR/current/catalog/Worker资源及Issue2174/#5收口。
+当前PM2418已独立验收获用户批准的六Pointer Cedarwave marker-allow-v2：Generate-Cancel/X原Save、同DB-key新PID/profile回读、14字段Compile、网页Push、原Blob首/第二/恢复literal、独立wrong-public无marker、Y-onlySave savedY/appliedX及全库/normal poll均通过，两定向组件tests与独立build通过。本场进程/端口/UDS已退出，原封存/两场curl28和旧curl52保全且不追认动态因果。源码/观察与Worker最终材料准确版本已审，唯一产品PR/current/catalog、2371正式接受归档及Issue2174/#5收口事实取[本题验收](workers/vless-encryption-generation.md#pm-独立验收与产品收口)与原Issue；无新能力、无待用户批准项。
 
 ## 已交结果：正常 WARP 向导与真实出口 #2147
 

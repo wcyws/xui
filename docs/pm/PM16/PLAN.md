@@ -2,7 +2,7 @@
 
 ## 当前任务：原 Basic 显式 X25519 VLESS Encryption #2174
 
-[唯一合同](workers/vless-encryption-generation.md)冻结原 keypair API/C15-F05 → Basic pending decryption → 原 Submit/Save/同库新 Controller-browser 回读/完整 Compile/网页显式 Push → 原 native Blob/Core。PM16-2174 负责唯一 Worker、本人派前独立封存亲验、同一产品 PR/current/catalog 及子链新资源收口；永久领域 owner 不变。当前仍未交付，原2171已接受证明不替代新随机链；Worker保全WIP及同任务继任见原合同，不重派或接受未验材料。
+[唯一合同](workers/vless-encryption-generation.md)冻结原 keypair API/C15-F05 → Basic pending decryption → 原 Submit/Save/同库新 Controller-browser 回读/完整 Compile/网页显式 Push → 原 native Blob/Core。PM16-2174 负责唯一 Worker、本人派前独立封存亲验、同一产品 PR/current/catalog 及子链新资源收口；永久领域 owner 不变。PM获准Cedarwave marker-allow-v2完整独立链、两定向tests及独立build已通过；原2171不替代本题证据。产品合入及Worker/资源/Issue收口按[验收入口](workers/vless-encryption-generation.md#pm-独立验收与产品收口)和原Issue记录，旧失败及原件保全，不重派已完成任务。
 
 本任仅2174，结束条件及提前反思信号取原合同与创建请求；无充分连续性理由时同任务安全交回，不承接另一能力。
 

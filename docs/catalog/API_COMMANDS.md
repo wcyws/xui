@@ -223,6 +223,7 @@ POST /api/v1/nodes/{id}/test-ssh无body，成功六字段不变；每次显式fr
 
 网页新增链仍复用C02-F15精确node_release/core和原九字段getTaskRecord；首版可明确选择已固定v0.1.3/xray/26.7.28，api_address必须用户填写。手动只读本次接受的exact Task ID；关联Bootstrap succeeded/completed才称管理完成，failed与phase=unknown原样显示，kind/payload不解释为新协议。完整目标与最小生产证明见唯一PM02任务；原1813/1815安装、发行和retry_of合同保持。
 
+
 ### 已有 Node 元数据 PATCH #2001
 
 现 C02-F11 已注册于正常 Controller，path 为 exact persisted NodeID；body 的四个可选字段为 alias/host/ssh_port/credential_id，缺失保原值、显式 null 拒绝，不使用 Create 的 port/credential 别名。HTTP200 返回原大写完整 persisted Node `ID/Alias/Host/SSHPort/CredentialID/CreatedAt/UpdatedAt`，common envelope/code/request_id保持；provider做原 Get→presence merge→Update→实际连接变化后 CloseConnection，close失败不撤销持久成功。host/port变更仅原事务改既有trust confirmed=false/version+1；credentialID-only只清pool不改host trust，alias-only保持。

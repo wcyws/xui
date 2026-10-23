@@ -246,11 +246,11 @@ repositories:
     reviewed_at: '2026-10-23'
     commit: 5ca6f4b7d4dc20a881d4330e498892697627ec0c
     license: MPL-2.0
-    files: [main/commands/all/vlessenc.go, main/commands/all/curve25519.go, proxy/vless/encryption/server.go, proxy/vless/encryption/common.go, infra/conf/vless.go]
-    units_read: [executeVLESSEnc, generateDotConfig, genCurve25519, ServerInstance.Init, ParsePadding, CreatPadding, inbound_decryption_parse_branch]
+    files: [main/commands/all/vlessenc.go, main/commands/all/curve25519.go, proxy/vless/encryption/server.go, proxy/vless/encryption/common.go, infra/conf/vless.go, proxy/vless/inbound/inbound.go, proxy/freedom/freedom.go, common/geodata/consts.go]
+    units_read: [executeVLESSEnc, generateDotConfig, genCurve25519, ServerInstance.Init, ParsePadding, CreatPadding, inbound_decryption_parse_branch, inbound_vless_context, getDefaultFinalRule, user_finalRules_priority, pre_dial_block, private_network_matcher]
     adopted: existing XUI keypair provider plus official X25519 native/600s dot profile and omitted tuple for default padding
     rejected: duplicated keygen, browser cryptography, CLI dependency, paired store, additional authentication or mode options
-    proof_boundary: fixed source review only; new random API to original Basic and native Blob/Core acceptance belongs to task 2174
+    proof_boundary: prior reviewed units reused at unchanged commit; PM2418 independently read VLESS context and private-network block; user-approved six-addition Cedarwave marker-allow-v2 passed full normal API-Basic-Save-readback-Compile-Push-native Blob proof; original two curl28 and old curl52 preserved without dynamic root-cause claim
   vless_encryption_export_2171_evidence:
     document: docs/pm/PM15/workers/vless-encryption-export.md
     verified_at: '2026-10-23'
