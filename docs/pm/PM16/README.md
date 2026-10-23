@@ -6,7 +6,7 @@
 
 本任 scope 仅2174完整能力的合同、唯一Worker、PM独立新随机链亲验、同一PR/current/catalog及子链新资源收口；end_condition 为完整delivered且原件/剩余owner交清，不承接另一能力，续任依据不足则同任务安全交回；review_triggers 为证明或失败矩阵扩张、反复返修/恢复、provider/资源变化、长对话多轮判断/上下文承压、混淆2171或owner。已集成框架 `7d80a3cae944fe392bf24f05e423272109c17bb1`（本分支merge `7a644cde`）。
 
-PM已沿原decision2385实际换绑capi `01a16883-0500-7502-b805-4ff07c4b0652`，直属稳定SUPERVISOR capi01a16821，原assigned/唯一branch/Astra-medium保持，旧PM归档complete。Worker固定efda1c3c七代码文件已集成待验，2371未accepted。本人补F04/spec-caller/build来源并首次用原Cedarwave自构建：Generate-Cancel/X Save、新PID-profile密码控件/完整Compile、网页202 Push及原Blob-oracle已走过，首次原Blob curl28超时无marker；后续负控恢复/Y Save-only未跑，完整产品未通过。全部原封存和失败保留，进程/32740..32747/UDS退出，仅本题alias移除。新的运行诊断超本次已闭合来源的连续性依据，已登记decision2389安全交回；下一任从本次失败继续，不重审已核历史，不重建任务或唤醒root。精确已核/未验、补授F04 MD Paths及原件/下一动作取[本题当前接续](workers/vless-encryption-generation.md#pm-当前接续与剩余项)。无产品PR，最终亲验/必要current/catalog/Worker与资源Issue收口仍待，整链尚未完成。
+PM已沿2389接管capi `01a16892-2fa9-7ac2-9f25-eb7d65fc600f`，原PM自然终态/空队列/归档complete。固定efda1c3c七源已集成待验，Worker2371未accepted。PM2385原Cedarwave自构建真实生成Save/新PID-profile/完整Compile/网页Push及原Blob-oracle通过，首Blob curl28无marker，后续负控恢复/Y Save-only未完。本任直接据原失败核执行前提，需原约定运行材料诊断，按当前继续/capi迁移授权安排唯一同任务Worker2393，root不续业务。原题内deps/cache核版本复用，全部原封存/失败保留；具体判断、有限续任依据和完整剩余取[本题当前接续](workers/vless-encryption-generation.md#pm-当前接续与剩余项)。无产品PR，完整本人亲验、唯一PR/current/catalog、Worker/新资源/Issue收口仍待，普通checkpoint不等审批。
 
 ## 已交结果：正常 WARP 向导与真实出口 #2147
 
