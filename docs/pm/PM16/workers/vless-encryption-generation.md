@@ -106,9 +106,7 @@ blocked2344的独立判断：本人完整读Worker finding/check/probe及探针�
 
 本次反思触发为接手后的首UDS接缝/具体资源路径修正；只续到该最小决定送达与首真实生成主链判断。连续性收益是刚核原合同、proot/IPC与精确路径，修正无需拆断或重建运行入口；当前授权/单写者/未验WIP/旧2171证明边界清楚，尚未运行或接受产品。若修正仍失败导致环境/矩阵扩张，或需改变provider/授权、反复恢复/上下文承压，此理由失效，当时重核或交回，不把未完成当续任依据。
 
-下一动作：同一Worker按修订合同继续首真实随机主链及完整可运行材料，PM独立审最终spec/diff/provider与全部新增source/input/assertion，使用派前Cedarwave唯一input/template/oracle新环境亲验。缺材料交同一未accepted Worker补，不由PM长期重写入口。初步`wip-review.md`不是最终接受，catalog大输出未全文核，须按本题字段/语义单元补完整审核。
-
-PM剩余current包括WEB、PM06 README、STATUS/ARCHITECTURE、catalog三行CSV/MD、API_COMMANDS和reference_manifest；已改合同/PLAN/Reference/provider窄引用仍须最终正文核对。唯一产品PR尚未建，Issue2174 open，Issue/#5进度待同步。最终完成独立新随机API/原Basic-Submit-Save/同DB-key新PID-profile实际控件/完整Compile/网页Push/原nativeBlob-Core、错public负控恢复/Y仅Save，精确head唯一PR review/merge、Worker接受归档、题内资源退出及current/Issue/#5闭合后才delivered。旧2171/2173范围不扩，新运行前容量/端口/UDS fresh核、PM/Worker重构建串行，旧全部资源保全。
+**本次PM当前段交回（2352）：** 原有界续任已到首真实主链判断点。Worker首场已到未Save的完整Compile比较，发现Worker预封服务端模板误用raw/rawSettings；本人核源码及实际response/expected，目标transport改为tcp/tcpSettings后initial整Config相等。PM Cedarwave三份compiled模板本来即tcp/tcpSettings，原hash/seal不变，无需修订。尚未Save/Push/全链接受。进入另一轮模板修订与恢复，前述UDS连续性理由不再足够；登记同任务交回，不擅自批准或重开。完整唯一当前包为本人`.local/vless-encryption-generation/handoff-worker-2352.md`，包含原件、已读边界、已送指令、最终current及验收/收口剩余；既有历史仅按该包具体缺项展开。Worker唯一保留，既有新旧原件/资源保全，无PM在途构建运行。下一接续点为独立判断Worker2352最小另版模板请求，PM原封材料保持，并继续同一未accepted Worker首真实全链。
 
 ## Worker 实施与原件
 
