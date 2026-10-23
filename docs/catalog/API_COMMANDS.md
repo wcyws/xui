@@ -147,7 +147,9 @@ System经同一REST边界下载`xui-controller-v1`原tar.gz，恰含`controller.
 
 import的202仅接受；同ID/created_at Task经root排空/换库/重开/全依赖重建、全部Node纯贡献→原周期/F12之后回读complete/partial/unknown，domain success沿原HTTP映射succeeded。C27-F02 admission只直接CreateTask；真正直接C01-F04的caller是C00-F06所述`cmd/xpanel-controller.runController`，provider不调用Build/Start。旧Task不重放；安装/重开/新listener失败保原副本与cause，不能以202或已安装DB冒全部可用。R1-A中心时间点恢复、Node保全及完整字段/失败行为取[唯一合同](../pm/PM14/workers/controller-recovery.md)。
 
-### C02-F55 静态文件、native JSON与多Client ZIP（#1978/#1982/#1984/#1986）
+### C02-F55 静态文件、native JSON与多Client ZIP（#1978/#1982/#1984/#1986/#2171）
+
+[#2171](../pm/PM15/workers/vless-encryption-export.md)扩展原F04的有效VLESS Encryption来源：从所选final服务端decryption派生公开client encryption，原raw/Base64/native/ZIP及Clients同次Blob消费；无wire/router/API变更。none及既有transport/TLS/flow范围、applied Frozen/saved_draft未应用和当前身份/Binding/A-B/unknown保持。无效或不可表示源仍200精确compiled.inbounds[i].settings.decryption的unsupported_parameter/无artifact，不返回server key/seed或原decryption。两固定官方Core消费与新材料只取本题合同，旧证明保持原版本。
 
 [#1986唯一集合/ZIP合同](../pm/PM15/workers/all-clients-export.md)已实现并由PM独立新p2亲验通过，完整产品和Role终态取#1986。附属 POST `/api/v1/subscriptions/export/all-clients` 接受 `{clients: ExportRequest[]}`：非空、精确ClientID唯一，每项原source/格式/同Node selection/native单选与显式端口保持。C02-F55薄适配F07，按序每项原F09一次，不直接F01/共享source。data为 `{clients:[{client_id,entry_name,result:原完整ExportResult}],artifact:ZIP|null}`；自己的artifact=null则entry_name=null，其他原结果保持。全部原artifact可用才有 `xui-all-clients.zip/application/zip/encoding=base64`，内存标准ZIP成功Close再发布，编号目录加原固定filename，每entry字节等于同次原content。任一selected blocked/unsupported仍读全部Client但整包null，mandatory保cause/零整体结果；无跳过/partial。正常Clients临时集合、完整逐Client预览及同次ZIP Blob，Web只解外层Base64一次不另POST或重建内层文件。完整字段/文件名/失效/最小材料及独立新输入只在新任务；下列原单项/source/身份/限制/消费者信任合同不变。
 

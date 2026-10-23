@@ -5852,15 +5852,15 @@
 | Owner | PM15 / Reuse, Static Export & Template Repository |
 | Kind / points | pure_or_adapter / 2 |
 | Responsibility | 生成实际可表达的 VLESS RAW/WS/gRPC/XHTTP 静态 URI，保持源身份与有效 final 参数。 |
-| Input | 所选 patch 后最终 VLESS compiled endpoint/有效 method-network-config、源成员认证与显式 advertised/TLS；不以 Draft 端口或当前 Client 覆盖源。 |
-| Output | VLESS URI 或 typed unsupported reason（含有效最终 compiled 字段 path）；私钥/下载流/无关身份不出结果。 |
+| Input | 所选patch后最终VLESS compiled endpoint及其settings.decryption/有效method-network-config、源成员认证与显式advertised/TLS；只从本次final派生公开参数，不以Draft/其他revision/当前Client覆盖源。 |
+| Output | VLESS URI（仅公开client encryption）或typed unsupported reason及准确最终compiled字段path；server私钥/seed/原decryption、下载流及无关身份不出结果。 |
 | Caller / actor | C24-F04 |
 | Calls | — |
-| State / side effect | 纯渲染；decryption 恰 none→encryption=none，有效 method/network/config 取 Core 优先级，raw/tcp/WS/gRPC/XHTTP、源 UUID、per-client flow 优先否则最终 settings.flow，空 flow；vision 仅 RAW TLS/REALITY；TLS 显式 SNI/fp=chrome/有序普通 ALPN/可选单叶 pin。REALITY 从最终 32byte X25519 privateKey 派生 pbk，显式 SNI/sid 属于最终候选，min/max 容纳 pinned Xray26.7.28。userinfo/query/fragment 各一次 RFC3986 编解码，空格 %20、字面 +/%/Unicode 保真；无法完整表达的传输、mask、握手参数给精确 unsupported，不丢字段/改认证。 WS host/path、gRPC serviceName/authority/multiMode 按真实消费者表达；gRPC 本地调优取客户端 Config，不要求服务器相等。XHTTP extra 替换外层高级字段后只保外层 host/path/mode，公开字段 lossless JSON 表达；TrimEx 改值、有效 headers/downloadSettings/未知字段等精准 unsupported。 |
-| Result / debug | 保留源 UUID、有效端口/transport/TLS/REALITY 公开参数及精准 unsupported；XHTTP effective extra 优先级、TrimEx 和 gRPC 本地调优取唯一任务，不输出服务器秘密/完整 StreamSettings。 |
-| Minimal verification | WS/gRPC/XHTTP 下载同行经固定 v2rayN7.25.4 原 Resolve→InitApp/真实 Config/ContextBuilder/Generator→Xray26.7.28 三 marker、extra 优先级/TrimEx/once decode/precise unsupported 见 docs/pm/PM15/workers/vless-transport-links.md；RAW/TLS/REALITY 原证明见 docs/pm/PM15/workers/static-links.md。 |
-| Implementation paths | internal/controller/export/vless.go; internal/controller/export/vless_transport.go; internal/controller/export/vless_transport_test.go; internal/controller/export/static_integration_test.go |
-| Worker task | docs/pm/PM15/workers/vless-transport-links.md |
+| State / side effect | 纯渲染；final decryption恰none→encryption=none，有效mlkem768x25519plus按固定官方解析保native/xorpub/random与实际认证顺序，32-byte X25519 private派生public、64-byte ML-KEM768 seed派生1184-byte encapsulation key；用官方0rtt/default client padding，不复制server seconds/响应padding。无效或不可表示源准确compiled.inbounds[i].settings.decryption的unsupported_parameter，所有格式artifact=null、不降级none。有效 method/network/config 取 Core 优先级，raw/tcp/WS/gRPC/XHTTP、源 UUID、per-client flow 优先否则最终 settings.flow，空 flow；vision 仅 RAW TLS/REALITY；TLS 显式 SNI/fp=chrome/有序普通 ALPN/可选单叶 pin。REALITY 从最终 32byte X25519 privateKey 派生 pbk，显式 SNI/sid 属于最终候选，min/max 容纳 pinned Xray26.7.28。userinfo/query/fragment 各一次 RFC3986 编解码，空格 %20、字面 +/%/Unicode 保真；无法完整表达的传输、mask、握手参数给精确 unsupported，不丢字段/改认证。 WS host/path、gRPC serviceName/authority/multiMode 按真实消费者表达；gRPC 本地调优取客户端 Config，不要求服务器相等。XHTTP extra 替换外层高级字段后只保外层 host/path/mode，公开字段 lossless JSON 表达；TrimEx 改值、有效 headers/downloadSettings/未知字段等精准 unsupported。 |
+| Result / debug | 保留源UUID、有效端口/transport/TLS/REALITY及VLESS Encryption公开参数和精准unsupported；只从所选final派生，不输出server key/seed/原decryption或完整StreamSettings。XHTTP effective extra、TrimEx及gRPC本地调优仍取原唯一合同。 |
+| Minimal verification | WS/gRPC/XHTTP 下载同行经固定 v2rayN7.25.4 原 Resolve→InitApp/真实 Config/ContextBuilder/Generator→Xray26.7.28 三 marker、extra 优先级/TrimEx/once decode/precise unsupported 见 docs/pm/PM15/workers/vless-transport-links.md；RAW/TLS/REALITY 原证明见 docs/pm/PM15/workers/static-links.md。 新增final两认证类型/三mode/有序key、精确unsupported与无secret、applied X/saved Y及原native Blob两固定官方Core真实marker/错public负控/同DB-key重开，PM派前不同输入和完整native oracle见docs/pm/PM15/workers/vless-encryption-export.md。 |
+| Implementation paths | internal/controller/export/vless.go; internal/controller/export/vless_transport.go; internal/controller/export/vless_transport_test.go; internal/controller/export/static_integration_test.go; internal/controller/export/vless_encryption.go; internal/controller/export/vless_encryption_test.go |
+| Worker task | docs/pm/PM15/workers/vless-encryption-export.md |
 
 
 ## C24-F03 — `BuildHysteria2ShareLink(endpoint, client)`
@@ -5928,11 +5928,11 @@
 | Output | ExportResult{rows,artifact}：保原 F04 URI/安全诊断，成功为 xui-xray-client.json、application/json、完整单SOCKS/单proxy JSON；blocked/unsupported 保 artifact=null。 |
 | Caller / actor | C24-F09 |
 | Calls | C24-F04 |
-| State / side effect | 仅调用原F04一次并投影同次唯一URI；一个127.0.0.1 SOCKS noauth/UDP inbound与唯一selected proxy，Core默认出口，不加routing/DNS/direct/block/模板。VLESS RAW/WS/gRPC/XHTTP与原TLS/REALITY/flow、HY2 v2/hysteria/TLS/h3/标准Salamander原子集，保lossless extra/完整auth/PSK。HY2 auth位于streamSettings.hysteriaSettings；native leaf pin命中先于CA/SNI、无pin正常CA/SNI，不输出allowInsecure=true。无F01/DB/SSH/Compile/第二身份或通用用户URI importer。 #2056由app注入原链给逐入口执行器，固定applied/native唯一selection，不改变本合同；GET卡片/选择不调用本链。 |
+| State / side effect | 仅调用原F04一次并投影同次唯一URI，VLESS settings.encryption原值消费F04接受的公开参数（含none与#2171有效加密源），不再读source或复制server decryption；一个127.0.0.1 SOCKS noauth/UDP inbound与唯一selected proxy，Core默认出口，不加routing/DNS/direct/block/模板。VLESS RAW/WS/gRPC/XHTTP与原TLS/REALITY/flow、HY2 v2/hysteria/TLS/h3/标准Salamander原子集，保lossless extra/完整auth/PSK。HY2 auth位于streamSettings.hysteriaSettings；native leaf pin命中先于CA/SNI、无pin正常CA/SNI，不输出allowInsecure=true。无F01/DB/SSH/Compile/第二身份或通用用户URI importer。 #2056由app注入原链给逐入口执行器，固定applied/native唯一selection，不改变本合同；GET卡片/选择不调用本链。 |
 | Result / debug | 同次原 URI 的受限 native 映射；保 source/auth/endpoint/extra 与原 reasons，不泄服务端 key/证书路径，native leaf pin 与官方 HY2 URI 的 CA/SNI 边界分开。 |
-| Minimal verification | 真实SQLite/HTTP/REST/dialog回归已覆盖一次F01/F04、端口/单选读取前拒绝、applied/saved/限制/unsupported/mandatory零结果；十个native分支由固定Core实际config-test。PM独立新p2正常Clients完整preview/原Blob直接Xray26.7.28运行VLESS/HY2两marker退出0，auth/PSK/int64/false/0/null保持；不重跑旧accepted矩阵，见 docs/pm/PM15/workers/xray-client-json.md。 #2056公共seam/真实双入口/Task/纯读/重开及发行证据见 docs/pm/PM09/workers/node-health-probe.md。 |
+| Minimal verification | 真实SQLite/HTTP/REST/dialog回归已覆盖一次F01/F04、端口/单选读取前拒绝、applied/saved/限制/unsupported/mandatory零结果；十个native分支由固定Core实际config-test。PM独立新p2正常Clients完整preview/原Blob直接Xray26.7.28运行VLESS/HY2两marker退出0，auth/PSK/int64/false/0/null保持；不重跑旧accepted矩阵，见 docs/pm/PM15/workers/xray-client-json.md。 #2056公共seam/真实双入口/Task/纯读/重开及发行证据见 docs/pm/PM09/workers/node-health-probe.md。 #2171原native公开encryption、正常Clients同Blob直接两固定Core真实消费及applied/saved来源隔离的独立新输入证明见docs/pm/PM15/workers/vless-encryption-export.md。 |
 | Implementation paths | internal/controller/export/xray_client.go; internal/controller/export/xray_client_test.go; internal/controller/export/static_integration_test.go |
-| Worker task | docs/pm/PM15/workers/xray-client-json.md;docs/pm/PM09/workers/node-health-probe.md |
+| Worker task | docs/pm/PM15/workers/xray-client-json.md;docs/pm/PM09/workers/node-health-probe.md;docs/pm/PM15/workers/vless-encryption-export.md |
 
 
 ## C24-F07 — `ExportAllClients(ctx, ExportAllClientsRequest) (ExportAllClientsResult,error)`
@@ -6762,9 +6762,9 @@
 | Calls | C02-F55 |
 | State / side effect | #1986实现与PM独立新p2亲验已通过；原单项POST/Blob/token保持。集合仅临时请求状态，一次all-clients POST，任一blocked/unsupported整ZIP禁下载；mandatory无partial。Client/Node/source/format/selection/endpoint/TLS/local port、身份Binding Save/Unassign/Delete/Reload和集合编辑使旧结果失效，token拒迟到；API变更清集合。无前端ZIP/JSON生成、新GetOrCreate/Save/Push/同步/身份快照/持久URL，原BindingEditor GET及mock/unavailable保持。 |
 | Result / debug | 显示逐Client source/未应用、身份变化/current限制/runtime和精准原reasons；整体ZIP缺失不造partial或公网下载。 |
-| Minimal verification | 旧三格式同Blob/native显式端口和source/current事实证明按未改版本复用；#1986已验证正常加入两不同Client/替换移除清空、原facts与完整文件、one POST/ZIP Blob精确字节、lossless int64、输入/身份Binding/API及迟到失效；PM独立新p2同SQLite原Push/ZIP解出原native真实消费见 docs/pm/PM15/workers/all-clients-export.md。 |
+| Minimal verification | 旧三格式同Blob/native显式端口和source/current事实证明按未改版本复用；#1986已验证正常加入两不同Client/替换移除清空、原facts与完整文件、one POST/ZIP Blob精确字节、lossless int64、输入/身份Binding/API及迟到失效；PM独立新p2同SQLite原Push/ZIP解出原native真实消费见 docs/pm/PM15/workers/all-clients-export.md。 #2171用原控件/preview/同Blob消费VLESS Encryption公开参数，格式字节、两固定Core、来源隔离与同库重开材料见docs/pm/PM15/workers/vless-encryption-export.md。 |
 | Implementation paths | web/src/features/export/SubscriptionExportDialog.tsx; web/src/features/export/SubscriptionExportDialog.test.tsx; web/src/features/export/AllClientsExportDialog.tsx; web/src/features/export/AllClientsExportDialog.test.tsx; web/src/pages/ClientsPage.tsx; web/src/api/types.ts; web/src/api/ApiClient.ts; web/src/api/restApiClient.ts; web/src/api/unavailableApiClient.ts; web/src/api/mockApiClient.ts; web/src/api/staticExportAllClients.test.ts |
-| Worker task | docs/pm/PM15/workers/all-clients-export.md |
+| Worker task | docs/pm/PM15/workers/all-clients-export.md;docs/pm/PM15/workers/vless-encryption-export.md |
 
 
 ## C29-F16 — `RawConfigDebugPanel()`

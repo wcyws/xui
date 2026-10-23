@@ -185,6 +185,8 @@ Integrating `PM09-2056` 直属 SUPERVISOR，唯一 [#2056](https://github.com/wc
 
 管理health writer、全Node卡片、逐入口10分钟真实代理检查及手动Task已实现，PM已以独立新DB/key/用户身份、Lantern/Harbor、真实VM与正常浏览器亲验成功/端口及协议失败/恢复、unknown summary不遮卡、纯读和重开，并核正常Docker及Linux依赖。完整能力/未交范围与验收证据见[唯一任务](workers/node-health-probe.md#pm独立验收与交付)；精确产品合并、唯一Worker验收归档及资源状态取原Issue/消息箱，不据旧会话元数据重派。
 
+原productionProbeSource已实际调用同一C24-F09的applied/xray_json，故消费[#2171](../PM15/workers/vless-encryption-export.md)所补F04有效VLESS Encryption公开参数范围；本域不另编协议或存artifact/认证。入口选择、10分钟/手动调度、GET纯读和来源/时间/unknown含义保持。#2171证明的是原导出文件的固定官方Core消费，不据此声明本域新增监测运行成功或当前全局可用。
+
 ## 已交：Node 最近完整观察与正常详情 #2011
 
 Integrating `PM09-2011` 直属 SUPERVISOR，唯一 [#2011](https://github.com/wcyws/xui/issues/2011) / [tracking #805](https://github.com/wcyws/xui/issues/805)，唯一分支 `codex/pm09-node-latest-details`。完整结果、授权路径、生产阶段与安全投影、派工前独立 oracle 和必要亲验材料见 [唯一任务](workers/node-latest-details.md)。本次已接通原 30 秒 polling/共享 SSH/CLI/Agent/parser → 同库最近完整观察 → 只读 GET → 正常 Nodes 详情与同 DB/key 重开；原 readiness、F11/F12 及历史运行确认语义保持。Integrating PM16 的 [#2061 Dashboard资源](../PM16/workers/dashboard-node-resources.md)与 [#2063 最近计量/中心A](../PM16/workers/dashboard-node-traffic.md)复用同份安全GET的system/Xray及traffic四scope，按原30秒纯读显示原精确值/单位、逐行updated_at和received_at/read_at、独立未知/错误；A设置另从原中心纯GET读取，历史cycle不与当前quota相减。Node client行不冒中心B或人数，不改本域采集/投影、健康代理或永久ownership，旧值不证明现在执行。

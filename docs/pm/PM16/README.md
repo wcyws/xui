@@ -559,6 +559,8 @@ Web开发、API边界与生产构建见 [WEB.md](WEB.md)。
 
 已交raw/Base64维持正常Clients source/身份/current限制/安全runtime/原URI预览与同次Blob。默认applied保历史final认证，saved_draft标未应用；格式、选择、advertised/TLS/本地端口及身份/Binding Save沿原token使旧artifact失效，导出不初始化Draft/Save/Push。[#1978共享合同](../PM15/workers/static-links.md)保存完整DTO/来源/限制与原RAW/HY2消费证明；[#1980](../PM15/workers/vless-transport-links.md)保存VLESS RAW之外WS/gRPC/XHTTP final子集、effective extra/TrimEx/本地调优与同Blob固定原v2rayN完整生成/Xray三个marker；[#1982](../PM15/workers/subscription-file-import.md)保存完整Base64 Blob→原AddBatchServers→真实持久两Profile→导入VLESS原生成/Xray marker。既有PM独立证明、私有CA额外信任/隔离及原HY2字段转换局限按版本复用，原#1984单项证明不代替#1986集合证明，完整内部VLESS出站边界保持。
 
+[#2171 VLESS Encryption导出](../PM15/workers/vless-encryption-export.md)由integrating PM15在原F04投影所选最终服务端配置的公开客户端参数，正常Clients现有raw/Base64/native/ZIP预览和同次Blob原样消费，无新Web控件、paired store或API。原applied Frozen与saved_draft/未应用、身份/Binding/A-B/unknown及transport/TLS/flow范围保持；错误源仍精确reason/artifact=null，成品不含server key/seed。新固定官方Core消费、独立输入和生命周期只取该任务，旧none/HY2证明不冒本题新证明，C29-F15永久owner仍PM16。
+
 [#1965原六保存源](../PM15/workers/cross-node-outbound-copy.md)及[#2117普通VLESS跨节点完整Copy](../PM15/workers/cross-node-vless-outbound-copy.md)共用C29-F04/F06附属 `CrossNodeOutboundCopyEditor`/真实 `copyOutbound`。当前普通RAW/XHTTP/WS/gRPC matching保存源完整carrier、ordinary id/level与download独立；dependency/common/download三项非空各显式目标唯一ID，两个dialer在同Tx取目标精确tag。原四required wire仅增optional下载目标ID/presence；空source保presence，source/target变化清三选择，失败保参数/code-request_id，秘密隐藏/ordinary父与下载非敏感环境值白名单。原一次target Patch-Save保持source local/旧target与一层下载dangling引用；success仅原target链接，不自动导航/Save源/Compile/Push。原target六连接/代表matching-advanced-download控件独立Edit/Save、同DB-key新PID-profile实际回读/full12 Compile/Inbound Basic显式副本ID路由由#2117独立证明，当前完成状态只取任务。#1965原六normalproduction证明按未变版保留；原#2117时点模板six gate保持历史事实；当前单outbound取#2119、整份模板/NodeClone取[#2121](../PM15/workers/vless-node-reuse.md)，internalRelay/defaultFreedom集合缺口不扩，不补Freedom/自动route，canonical排序implicit default提示保持。
 
 [#1852 独立 Node 解绑](../PM04/workers/client-unassign-workspace.md#pm独立验收与交付)由integrating PM04接通C29-F08实际Client/Node/持久Binding确认与bodyless DELETE；取消和真实SQL失败保identity/Binding/B输入，成功仅清该关联展示、保全局身份/其他Node和原assign，不自动Push/重试。正常嵌入SPA/SQLite重开、原Compiler和两真实Core已验：原显式Push前目标旧认证可用，成功后拒绝，另一Node同身份仍可用。永久PM16 owner不变，唯一产品/Worker/资源终态取1852/tracking830；partial及完整Clients仍缺。
@@ -604,6 +606,7 @@ Node添加/SSH/确认/Bootstrap网页链已实现，最终生产浏览器与独�
 - [inbound-templates（#1990两P0新增类型完整冻结/最小材料与原Save-Clients-Compile消费；PM15 integrating，C29-F09永久归PM16，实现与PM独立新p2亲验已通过）](../PM15/workers/inbound-templates.md)
 - [outbound-templates（#1988六类outbound完整合同与有效独立证明，持久/wire保持）](../PM15/workers/outbound-templates.md)
 - [all-clients-export（#1986集合/ZIP；PM15 integrating，C29-F15仍归PM16，实现与PM新p2亲验已通过）](../PM15/workers/all-clients-export.md)
+- [vless-encryption-export（#2171最终源公开派生与原文件消费；PM15 integrating，Web原控件/Blob与C29-F15永久owner保持）](../PM15/workers/vless-encryption-export.md)
 - [subscription-file-import（#1982 整体文件；PM15 integrating，C29-F15 仍归 PM16）](../PM15/workers/subscription-file-import.md)
 - [vless-transport-links（#1980；PM15 integrating，C29-F15 仍归 PM16）](../PM15/workers/vless-transport-links.md)
 - [static-links（共享 DTO/source/限制与原 #1978 证明）](../PM15/workers/static-links.md)

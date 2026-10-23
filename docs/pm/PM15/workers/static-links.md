@@ -1,8 +1,10 @@
-# 静态链接共享合同与两P0 raw原证明 — #1978/#1982/#1984/#1986
+# 静态链接共享合同与两P0 raw原证明 — #1978/#1982/#1984/#1986/#2171
 
 [PM15 current](../README.md) · [唯一产品Issue](https://github.com/wcyws/xui/issues/1978)
 
 本文件是 source/身份/限制/URI/一次结果的完整共享合同。单连接native格式由 [#1984唯一任务](xray-client-json.md)补齐完整文件与PM独立新p2原Blob/Core两marker，完整例子/native pin与最小亲验材料只在新任务；本页只原位接共享入口和调用边。#1978 的 raw 原证明及历史执行保持；raw/Base64 分发和整份文件导入合同/证明取 [#1982 唯一任务](subscription-file-import.md)。#1982 已接通完整文件链，PM在独立新fixture核同Blob→原AddBatchServers→真实持久VLESS/HY2 Profiles及导入VLESS原生成/Xray marker，具体结果与原consumer局限只在该任务。
+
+有效 VLESS Encryption 的公开参数投影取 [#2171 唯一合同](vless-encryption-export.md)，只扩下述 decryption 范围并复用原文件链。#1978/#1984 的 none 源原证明保历史版本，不能当成本题两认证类型/两固定 Core 的新证明。
 
 ## 冻结与执行
 
@@ -86,7 +88,8 @@ PM10新纯 `ExplainUnavailable(UnavailabilityInput) []Reason`仅调用方已读�
 
 | 分支 | 此次支持 | 精准unsupported边界 |
 |---|---|---|
-| VLESS RAW none/TLS/REALITY | decryption恰none→encryption=none；vless源UUID；raw/tcp→type=tcp；per-client非空flow优先，否则final settings.flow；空或xtls-rprx-vision，vision限TLS/REALITY RAW | 缺/空/非none decryption含MLKEM不能照抄encryption；RAW HTTP header、TCP/UDP mask/testseed/reverse等给final字段path。WS/gRPC/XHTTP 原 #1978 未交边界由 [#1980 唯一 transport 合同](vless-transport-links.md)接续，共享 DTO/source/身份/限制/HTTP/root/同 artifact 规则保持。 |
+| VLESS RAW none/TLS/REALITY | final decryption恰none→encryption=none；有效加密源取下一行；vless源UUID；raw/tcp→type=tcp；per-client非空flow优先，否则final settings.flow；空或xtls-rprx-vision，vision限TLS/REALITY RAW | 缺/空/无效或无法完整表示的decryption给准确settings.decryption；RAW HTTP header、TCP/UDP mask/testseed/reverse等给final字段path。WS/gRPC/XHTTP 原 #1978 未交边界由 [#1980 唯一 transport 合同](vless-transport-links.md)接续，共享 DTO/source/身份/限制/HTTP/root/同 artifact 规则保持。 |
+| VLESS Encryption | 只从所选 final decryption 的有效mlkem768x25519plus派生公开encryption；保native/xorpub/random及实际认证顺序，32-byte X25519 private→public、64-byte ML-KEM768 seed→1184-byte encapsulation key；官方0rtt/default client padding。完整官方解析语义见[#2171](vless-encryption-export.md)，不复制服务端seconds/响应padding | 无效源或无法完整表达均unsupported_parameter，准确compiled.inbounds[i].settings.decryption，所有格式artifact=null；不降级none、不带server key/seed/原decryption。原transport/TLS/mask/flow范围不扩大。 |
 | VLESS TLS | 显式SNI/security=tls/fp=chrome；final ALPN普通token源顺序逗号，缺/空省略；可选pin→native pcs叶pin语义 | token自身逗号、客户端额外CA/mTLS/ECH/不能表示握手要求，服务端cert/key/path不输出 |
 | VLESS REALITY | final 32byte RawURL Base64 privateKey→标准crypto/ecdh.X25519 NewPrivateKey.PublicKey→pbk RawURL Base64；显式SNI属于final serverNames；sid属于shortIds；fp/flow；final min/maxClientVer需容纳pinned26.7.28 | storedpublicKey/target不作pbk，privateKey不出response/file/log；附加不可表示握手字段精准reason |
 | HY2 Hysteria TLS | finalversion2；selected成员原完整HY2Auth userinfo；hysteria2显式host/port/SNI、insecure=0；ALPN缺/空按WithNextProto h3或显式仅[h3]，可输出alpn=h3 | customALPN官方不消费；UUID/stat/transportAuth不代auth，不抄客户端默认带宽/congestion |

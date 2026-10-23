@@ -6,7 +6,7 @@
 
 正常 Clients 选择一个 persisted Binding 连接，显式给本地端口，预览并下载同次完整 Xray 客户端 JSON；固定 Xray26.7.28 直接运行原 Blob 文件，分别经 VLESS 和 HY2 到真实 marker。实现与 PM 独立新 p2 亲验已通过：正常 Clients/原 HTTP/原 Push/同次完整预览与原 Blob，两个原文件直接运行固定 Core 分别命中 marker。完整行为、最小复跑材料和 PM 亲验见下文；唯一产品 PR/Issue、Worker accepted/archive 与资源的精确终态取原 #1984，不由运行成功推定。
 
-[#1978 共享 source/身份/限制/HTTP/root/只读合同](static-links.md)、[#1980 VLESS transport 子集](vless-transport-links.md)、[#1982 raw/Base64 同文件及原批量消费](subscription-file-import.md)已 accepted，按版本复用。原证据已按 incoming handoff 迁入 `/work/xui/.local/role-resources/`，旧 PM 树回收不表示材料丢失。本题不重跑旧完整矩阵，不改旧消费者来造成功；Template/Relay、all-clients、完整内部 VLESS 出站编辑、新身份来源仍未交。
+[#1978 共享 source/身份/限制/HTTP/root/只读合同](static-links.md)、[#1980 VLESS transport 子集](vless-transport-links.md)、[#1982 raw/Base64 同文件及原批量消费](subscription-file-import.md)已 accepted，按版本复用。原证据已按 incoming handoff 迁入 `/work/xui/.local/role-resources/`，旧 PM 树回收不表示材料丢失。本题不重跑旧完整矩阵，不改旧消费者来造成功。多Client ZIP取已交[#1986](all-clients-export.md)；本页#1984原VLESS none源证明保持原时点，新增有效VLESS Encryption公开参数与两固定Core真实消费只取[#2171](vless-encryption-export.md)，不新增身份来源或扩大完整协议转换。
 
 ## 完整 wire 与同文件行为
 
@@ -155,7 +155,7 @@
 
 | F04 已接受的 URI/事实 | 固定 Xray26.7.28 native 投影 |
 |---|---|
-| VLESS URI userinfo、host/port、encryption=none、可用 flow | protocol=vless，settings.address/port/id/encryption，非空 flow 原值；使用 Core 支持的单服务器简式字段，不建 server clients |
+| VLESS URI userinfo、host/port、F04本次接受的公开encryption（含none与#2171有效加密源）、可用 flow | protocol=vless，settings.address/port/id/encryption，encryption原值及非空flow原值；使用Core支持的单服务器简式字段，不建server clients、不再读源或复制服务端decryption |
 | type=tcp/raw、ws、grpc、xhttp | streamSettings.network 分别 raw/ws/grpc/xhttp；原非法 security/flow/transport 组合仍由 F04 精准拒绝 |
 | ws host/path | wsSettings.host/path；不复制服务端 acceptProxy/headers/heartbeat 或猜默认 endpoint |
 | grpc serviceName/authority、mode=gun/multi | grpcSettings.serviceName/authority，multiMode=(mode==multi)；本地 timeout/window 等用 Core 本地默认，不复制入站调优 |

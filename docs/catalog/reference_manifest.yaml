@@ -241,6 +241,16 @@ repositories:
     rejected: per-read uuid, SSH reconnect or changed kernel release alone as reboot proof, writing boot markers, direct QEMU kernel boot as GRUB-default proof, operating-system boot as Core or limit readiness
     verification: fixed Linux and current SSH source read; independent dated Debian12 qcow2 and exact Linux50 deb verified against official SHA512 and SHA256; original pre-dispatch cloud input and verified downloads retained; updated pre-operation caller VM input used actual installed52 and original GRUB default UI, real kernel boot IDs53-to52 and a later same52 boot independently observed through normal System-Task-SSH; old boot at300seconds remained unknown with actual exit0, no replay; full same-boot SystemInfo, canonical Node-state and center preservation proven, no Core or Docker readiness claim
 - id: xray-core
+  vless_encryption_export_2171_evidence:
+    document: docs/pm/PM15/workers/vless-encryption-export.md
+    verified_at: '2026-10-23'
+    commits: [5ca6f4b7d4dc20a881d4330e498892697627ec0c, 52a412d9e2f5c2a5142b1b4e2ab3771dacb8b120]
+    license: MPL-2.0
+    files: [main/commands/all/vlessenc.go, main/commands/all/curve25519.go, main/commands/all/mlkem768.go, infra/conf/vless.go, proxy/vless/encryption/server.go, proxy/vless/encryption/client.go, proxy/vless/encryption/common.go, proxy/vless/inbound/inbound.go, proxy/vless/outbound/outbound.go, infra/conf/xray.go]
+    units_read: [executeVLESSEnc, generateDotConfig, genCurve25519, genMLKEM768, VLessInboundConfig.Build, VLessOutboundConfig.Build, ServerInstance.Init, ClientInstance.Init, ParsePadding, actual_handler_Init_callers, new_target_transport_security_validation]
+    adopted: minimal official parsing and standard crypto/ecdh or crypto/mlkem public derivation; ordered authentication and original mode; official 0rtt and default client padding
+    rejected: full Core dependency, custom cryptography, server seconds or response padding as client profile, paired store or generator endpoint, wider flow or transport subset
+    source_boundary: six key files identical across fixed targets; conf difference passes legacy vnext fields to transport checks; file hashes identify sources and only specified complete units were read
   repository: XTLS/Xray-core
   local_path: reference_projects/Xray-core
   classification:
@@ -379,6 +389,16 @@ repositories:
     code_copied: false
 
 - id: 3x-ui
+  vless_encryption_export_2171_evidence:
+    document: docs/pm/PM15/workers/vless-encryption-export.md
+    verified_at: '2026-10-23'
+    commit: 2730e4d071ae7d05225d44930463fccfa89b630e
+    license: GPL-3.0
+    files: [internal/web/service/server.go, internal/web/controller/server.go, internal/sub/service.go, internal/sub/json_service.go, frontend/src/pages/inbounds/form/InboundFormModal.tsx]
+    units_read: [GetNewVlessEnc, deriveVlessEncModes, parseVlessEncAuths, actual_route_and_handler, getNewVlessEnc_and_clearVlessEnc_pair_callers, genVlessLink, SubJsonService.genVless]
+    adopted: existing share and native consumers use public client encryption; XUI retains final-source renderer and original file chain
+    rejected: paired store, generation API or UI, GPL business code copy, extra Vision or transport expansion
+    code_copied: false
   client_sync_2168_evidence:
     document: docs/pm/PM10/workers/client-sync-readback.md
     verified_at: '2026-10-23'

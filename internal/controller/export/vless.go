@@ -172,7 +172,8 @@ func uri(scheme, auth string, e PreparedEndpoint, q url.Values) string {
 func RenderVLESS(e PreparedEndpoint) (string, *Reason, error) {
 	settings := object(e.Final["settings"])
 	stream := object(e.Final["streamSettings"])
-	if text(settings["decryption"]) != "none" {
+	encryption, ok := vlessClientEncryption(text(settings["decryption"]))
+	if !ok || encryption != "none" && settings["fallbacks"] != nil {
 		return "", unsupported(e.Path + ".settings.decryption"), nil
 	}
 	network, networkField := vlessNetwork(stream)
@@ -202,7 +203,7 @@ func RenderVLESS(e PreparedEndpoint) (string, *Reason, error) {
 	if auth == "" {
 		return "", unsupported(e.Path + ".settings.clients.id"), nil
 	}
-	q := url.Values{"encryption": {"none"}, "type": {network}}
+	q := url.Values{"encryption": {encryption}, "type": {network}}
 	if network == "ws" && text(stream["security"]) == "reality" {
 		return "", unsupported(e.Path + ".streamSettings.security"), nil
 	}
