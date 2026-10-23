@@ -171,7 +171,7 @@ class HandoffRequestTests(unittest.TestCase):
     def test_requested_successor_creation_preserves_intent_and_cannot_duplicate(self):
         first = self.request()
         request = test_mailbox.MailboxTests.create_request(self)
-        request = {k: v for k, v in request.items() if k in ('create', 'start')}
+        request = {k: v for k, v in request.items() if k in ('create', 'start', 'work_interval')}
         request['role'] = 'S'
         server = test_mailbox.CreationServer(self.db, self.db.parent/'rollout.jsonl')
         server.expected_role, server.expected_binding = 'S', 'S'
@@ -198,7 +198,7 @@ class HandoffRequestTests(unittest.TestCase):
     def test_lost_creation_reply_keeps_original_attempt_before_successor_id_exists(self):
         self.request()
         request = test_mailbox.MailboxTests.create_request(self)
-        request = {k: v for k, v in request.items() if k in ('create', 'start')}
+        request = {k: v for k, v in request.items() if k in ('create', 'start', 'work_interval')}
         request['role'] = 'S'
         server = test_mailbox.CreationServer(self.db, self.db.parent/'rollout.jsonl')
         result_path = self.db.parent/'original.json'

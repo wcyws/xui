@@ -72,7 +72,7 @@ JSON 从文件或 `--file -` 的 stdin 读取；输出原响应且不重试。�
 
 ## 创建与启动
 
-创建前评估任务并按 DELIVERY 的默认/允许升档选定 model/effort，连同完整非空提示、已分配 `cwd`、Role/上级/目标/合同写入一个 `request.json`。保存初始配置；后续默认沿用最近已核值，新 turn 升档按 DELIVERY 和下方通信章节，不在运行中修改：
+创建前按 DELIVERY 明确[本任工作区间](DELIVERY.md#本任工作区间)，再按默认/允许升档选定 model/effort，连同完整非空提示、已分配 `cwd`、Role/上级/目标/合同写入一个 `request.json`。保存初始配置；后续默认沿用最近已核值，新 turn 升档按 DELIVERY 和下方通信章节，不在运行中修改：
 
 ```json
 {
@@ -81,6 +81,11 @@ JSON 从文件或 `--file -` 的 stdin 读取；输出原响应且不重试。�
   "parent": "SUPERVISOR",
   "goal": "冻结领域目标",
   "contract": "/path/to/task.md",
+  "work_interval": {
+    "scope": "本任完成已选能力的合同冻结、集成及验收",
+    "end_condition": "本能力交付及必要收口完成，在承接另一能力前复议",
+    "review_triggers": "证明材料或返修明显增长、依赖变更、上下文负担增加"
+  },
   "create": {
     "cwd": "/path/to/assigned/worktree",
     "model": "DELIVERY_MODEL",
@@ -105,6 +110,8 @@ Worker 将 `kind` 设为 `Worker`、`parent` 设为自己的 PM 标识；Reviewe
 "$RM" create --file request.json --result /path/to/new-created-result.json
 ```
 
+新Role和同任务继任都须提供`work_interval`的三个非空文本字段；工具在原生创建前校验，将区间与交接反思指针附入首turn并保存到原结果文件。它校验材料是否齐全，具体范围是否合理仍由创建者与本人判断。已登记会话在原任务补区间，用首次适用status引用，不重复register/create。
+
 工具在**同一 App Server 连接**中执行 `thread/start`、立即把返回的 threadId 写入独占结果文件并同步落盘、登记 Role、
 对该原 ID 执行首个非空 `turn/start`。成功结果含真实 `thread_id`、`turn_id` 和 `rollout_exists=true`；
 之后可用 `rpc thread/name/set` 给原 ID 命名。提示按 DELIVERY 的最小上下文清单，要求首次核验后 `report --kind status`；
@@ -128,7 +135,7 @@ App Server 0.158.0 尚无创建时强制落盘参数，底层发布至首次 tur
 
 ## 回执与报告
 
-`send`只附原指令标识、可执行回执命令及本节指针；报告用法以本节为准，不随每条指令重发。下级理解后明确填写安排；未处理可先 received，处理后 handled：
+`send`附原指令标识、可执行回执命令、本节指针及本任区间复核提示；报告用法以本节为准，不随每条指令重发。下级理解后明确填写安排；未处理可先 received，处理后 handled：
 
 ```sh
 "$RM" ack --role PM04-1411 --id priority-A-001 --stage handled --summary 'A 正在执行，B 尚未启动，已调整安排'
@@ -142,7 +149,7 @@ App Server 0.158.0 尚无创建时强制落盘参数，底层发布至首次 tur
 每次 report 替换当前阶段、摘要、阻塞/待决策项、证据及更新时间；普通阶段变化才用 status，不定时汇报。
 `report/send/handle`仅返回精简执行回执，错误、unknown及投递结果仍保留，不证明业务完成。完整原文与证据已持久保存，按需从status、attention/inbox、instructions及获授权review-evidence读取，不为核回执额外查询一遍。
 `status`输出将初始目标放在`registration.goal`，当前任务事实在`role.summary/contract_ref/evidence`；历史诊断在`diagnostics.last_runtime_anomaly/last_check_error`。存储记录保持完整。只有`--live`的`live`及`observed_at`是本次原生核验；未查询不推断恢复。旧诊断没有可靠发生时间/thread时不补造，按原异常turn定向取证；新绑定健康不删除旧问题或消息，也不把旧503当当前失败。
-PM同一能力目标内的中间任务/PR完成用`status`携带结果证据并继续，整个获派目标完成才`delivered`；Worker/Reviewer按各自独立任务交付。[能力检查点](DELIVERY.md#能力检查点)用`checkpoint`，不把普通取版回执或每次提交转成检查点。
+PM同一能力目标内的中间任务/PR完成用`status`携带结果证据，在本任区间内继续，整个获派目标完成才`delivered`；Worker/Reviewer按各自独立任务交付。[能力检查点](DELIVERY.md#能力检查点)用`checkpoint`，不把普通取版回执或每次提交转成检查点。
 
 ## 管理者指令与事项处理
 
@@ -166,7 +173,7 @@ PM 以自己的标识执行同样命令管理 Worker。运行中自动 `turn/ste
 "$RM" handle --role SUPERVISOR --message MESSAGE_ID --note '处理结论或所发后续指令ID'
 ```
 
-`attention`一次读取当前未处理重要事项；本Role或上级链paused/accepted时返回`state=held`及空事项，结束本turn。正常返回后按[DELIVERY消息分类](DELIVERY.md#空闲等待与唤醒)处理；事项完成才handle，交付仍须独立验收后accept。普通回执用`inbox`读取，查看本身不处理消息。
+`attention`一次读取当前未处理重要事项；本Role或上级链paused/accepted时返回`state=held`及空事项，结束本turn。正常返回附`continuation_review`提醒，先核本任区间及续任依据的有效性；已有有效判断复用，不把每条消息当作续任审批。随后按[DELIVERY消息分类](DELIVERY.md#空闲等待与唤醒)处理；事项完成才handle，交付仍须独立验收后accept。普通回执用`inbox`读取，查看本身不处理消息。
 
 `outbox`默认省略已验收任务中传输accepted且回执handled的旧指令流水；未收口下级的指令及未确认传输/回执仍返回。`inbox`始终保留未handle的回执及重要消息，包括accepted任务的ack_handled。`task_state`标明所属任务状态，旧任务的未确认记录不表示应重启accepted Role。查询不删除、handle或推定动作完成；追溯旧流水时显式加`--all`，inbox仍只返回未handle消息。已有`--current`调用与默认相同。同任务继任的`instructions`仍返回完整原指令，已handle但动作未完的事项仍按DELIVERY交接包承接。
 
@@ -296,22 +303,22 @@ PM对Worker、Supervisor对Reviewer相同。`close`先核本地证据文件存�
 1. **核原任务并保留交接决定。** 读取稳定Role、原ID/service、合同/Git成果、暂停、原请求/结果与已有继任。已按[DELIVERY](DELIVERY.md#role-的防漂移与交接)确认当前需要交接、尚无继任结果时，本人或直属管理者先登记；正常自查和将来的手动交接安排不登记：
 
 ```sh
-"$RM" request-handoff --from ROLE --role ROLE --reason '具体理解风险及受影响动作' --evidence /path/to/original-task.md --mode auto
+"$RM" request-handoff --from ROLE --role ROLE --reason '本次到界或承压事实、缺少充分续任依据或具体偏移，以及接续点' --evidence /path/to/original-task.md --mode auto
 ```
 
-管理者代直属下级登记时`--from`为管理者、`--role`为下级；只有本人与直属管理者有权决定。当前交接明确由用户手动完成时用`--mode manual`。工具沿原parent生成并通知decision；无parent的决定保留在本人attention/inbox，auto和manual均不把已知决定排回本人线程，换绑后由继任读取并handle。manual不允许自动create继任，但不暂停原链。它不判断文本风险、不按压缩/时长触发，也不创建继任。
+管理者代直属下级登记时`--from`为管理者、`--role`为下级；只有本人与直属管理者有权决定。当前交接明确由用户手动完成时用`--mode manual`。工具沿原parent生成并通知decision；无parent的决定保留在本人attention/inbox，auto和manual均不把已知决定排回本人线程，换绑后由继任读取并handle。manual不允许自动create继任，但不暂停原链。它不判断续任理由是否充分、不按压缩/时长触发，也不创建继任。
 
-决定复用原handoff记录，普通status/checkpoint保留`needs_decision`和风险来源，不能用delivered、handle或创建新子任务替代交接。attention/status及报告返回待交接事实；真实换绑完成后才能handle原decision，新任继续原任务。重复登记复用原消息，投递unknown只核原请求。已进入交接的同一结果沿下方接续，不重复登记风险或另建台账。
+决定复用原handoff记录，普通status/checkpoint保留`needs_decision`和交接依据，不能用delivered、handle或创建新子任务替代交接。attention/status及报告返回待交接事实；真实换绑完成后才能handle原decision，新任继续原任务。重复登记复用原消息，投递unknown只核原请求。已进入交接的同一结果沿下方接续，不重复登记决定或另建台账。
 
 PM/Reviewer继任由Supervisor创建，Worker由PM创建，无parent的Supervisor由可运行前任或获授权人工终端创建。用户已创建或已有结果时只核原对象，不create/register替代。执行权、单写者与交回条件只取[DELIVERY](DELIVERY.md#安全交回与换任)。
 
-2. **创建并登记原接续。** 请求包含原`role`及[创建与启动](#创建与启动)的`create/start`，显式使用允许的最近配置；提示带同一原包、允许路径、停止位置及核验后动作。
+2. **创建并登记原接续。** 请求包含原`role`及[创建与启动](#创建与启动)的`create/start/work_interval`，按剩余任务重新确定继任本任区间，显式使用允许的最近配置；提示带同一原包、允许路径、停止位置及核验后动作。
 
 ```sh
 "$RM" create --successor --file successor.json --result /path/to/new-successor-result.json
 ```
 
-同一连接创建并启动首turn；原ID先独占落盘，再将已登记决定接入旧/新ID与result入口，风险和原decision保留。此时不换绑，不证明准备完成或前任已交回。已记录创建尝试后禁止换结果路径再次创建；失败或unknown保留原请求/ID，退出码2含义见创建章节。首turn临时重叠计入并发，不扩PM/Worker业务槽。
+同一连接创建并启动首turn；原ID先独占落盘，再将已登记决定接入旧/新ID与result入口，交接依据和原decision保留。此时不换绑，不证明准备完成或前任已交回。已记录创建尝试后禁止换结果路径再次创建；失败或unknown保留原请求/ID，退出码2含义见创建章节。首turn临时重叠计入并发，不扩PM/Worker业务槽。
 
 继任按唯一启动链核适用来源、环境、model/effort/权限、真实turn及持久列表，写回原包指定位置。元数据用`thread/read(includeTurns=false)`，最新turn用限定页数的`thread/turns/list`，仅有缺项时定向取items；不加载全量聊天。旧资料只读，不resume旧模型。未换绑前不得冒用稳定Role的report/ack。
 
@@ -381,9 +388,11 @@ PM/Reviewer继任由Supervisor创建，Worker由PM创建，无parent的Superviso
 
 ## 压缩后软提醒
 
-项目定义在[`.codex/hooks.json`](../../.codex/hooks.json)，只用`SessionStart`的`^compact$`输出一条静态提示；自查内容唯一见[DELIVERY](DELIVERY.md#上下文恢复自查)。不读transcript/DB、不调用模型或mailbox、不计数、不阻断工具，不因提示创建Reviewer或继任。它提供根会话压缩后的检查机会，不保证提前压力提示、辅助agent覆盖或识别全部误解。
+项目定义在[`.codex/hooks.json`](../../.codex/hooks.json)，只用`SessionStart`的`^compact$`给出一次静态提示。其唯一作用是在同一长turn内、没有消息或派工入口时补一个复核机会：核原工作区间与续任依据是否仍有效，未变复用，失效按[DELIVERY](DELIVERY.md#上下文恢复自查)重新决定。每次压缩不要求重写理由、重读未变文档或汇报；本任到界、扩段、长对话及实际偏移的判断不依赖钩子。
 
-启用由实际用户/项目维护者按[官方Hooks流程](https://developers.openai.com/codex/hooks)操作：先取得指定版本，在实际cwd用公开`/hooks`或`hooks/list`核source、定义和精确hash，再通过公开界面审核信任该定义。项目层信任与hook信任分别核，不全局默装、不用bypass或直接修改信任存储。当前0.160.0在linked worktree的实测与[固定源码](https://github.com/openai/codex/blob/7f892275e31002f0422477c6219189284560e689/codex-rs/config/src/loader/mod.rs#L1787)表明hook声明来自主checkout对应的`.codex`；仅在worktree写文件不代表已加载。共享根取版由有权维护者处理，不能借启用越过assigned写入边界。
+不读transcript/DB、不调用模型或mailbox、不计数、不自动换任或阻断工具，不扩展到每次工具调用/每条消息。创建、send和重要事件入口同时指向同一规则，工具不判断语义。钩子只覆盖宿主实际支持并已启用的根会话压缩，不保证提前压力提示、辅助agent覆盖或识别全部误解。
+
+启用由实际用户/项目维护者按[官方Hooks流程](https://developers.openai.com/codex/hooks)操作：先取得指定版本，在实际cwd用公开`/hooks`或`hooks/list`核source、定义和精确hash，再通过公开界面审核信任该定义。项目层信任与hook信任分别核，不全局默装、不用bypass或直接修改信任存储。历史0.160.0在linked worktree的实测与[固定源码](https://github.com/openai/codex/blob/7f892275e31002f0422477c6219189284560e689/codex-rs/config/src/loader/mod.rs#L1787)表明hook声明来自主checkout对应的`.codex`；仅在worktree写文件不代表已加载。共享根取版由有权维护者处理，不能借启用越过assigned写入边界。
 
 配置交付、列表发现、信任启用和实际注入分别取证。在独立TEST核一次手动压缩后的下一模型请求，以及一次turn内自动压缩后的同turn续跑：应能找到本提示进入上下文的真实记录，并沿原thread继续。手动compact API不算auto样本，静态JSON/printf成功不算注入；测试不诱发生产Role压缩。原thread是否刷新配置以实际记录为准，不为加载提醒强制换任；未信任、失败或未加载的覆盖如实记未验证。合并后的精确版本与各用户实际加载/覆盖回执落原Issue，按[GITHUB](GITHUB.md#相关文档的及时同步)沿直属链同步，不借取版解除暂停。
 

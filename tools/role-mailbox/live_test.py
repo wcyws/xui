@@ -105,6 +105,9 @@ def main():
                 cwd.mkdir()
                 request = {'role': role, 'kind': kind, 'parent': parent, 'goal': 'TEST event push',
                     'contract': str(root / 'contract.md'),
+                    'work_interval': {'scope': 'Isolated event test',
+                                      'end_condition': 'Requested test response returned',
+                                      'review_triggers': 'Input beyond this test contract'},
                     'create': {'cwd': str(cwd), 'model': args.model, 'config': {'model_reasoning_effort': args.effort},
                                'approvalPolicy': 'never', 'sandbox': 'danger-full-access'},
                     'start': {'model': args.model, 'effort': args.effort, 'approvalPolicy': 'never',
@@ -113,7 +116,8 @@ def main():
                         '后续收到 role-mailbox 通知时按通知运行 attention，逐条 handle，note 填 TEST inspected；'
                         '不 accept、不 report、不派遣或管理任何其他会话，不读写本测试目录之外的项目文件。'}]}}
                 if role == 'S2':
-                    request = {'role': 'S', 'create': request['create'], 'start': request['start']}
+                    request = {'role': 'S', 'create': request['create'], 'start': request['start'],
+                               'work_interval': request['work_interval']}
                 path = root / (role + '-request.json')
                 path.write_text(json.dumps(request, ensure_ascii=False))
                 created = command('create', *(['--successor'] if role == 'S2' else []), '--file', str(path), '--result', str(root / (role + '-created.json')))

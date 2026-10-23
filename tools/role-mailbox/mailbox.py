@@ -331,9 +331,21 @@ class Store:
                 start.get("sandboxPolicy", {}).get("type") != sandbox_types.get(create["sandbox"])):
             raise ValueError("First turn approval and sandbox must match thread/start")
 
+        interval = request.get('work_interval')
+        if not isinstance(interval, dict) or any(
+                not isinstance(interval.get(key), str) or not interval[key].strip()
+                for key in ('scope', 'end_condition', 'review_triggers')):
+            raise ValueError('work_interval needs scope, end_condition and review_triggers before creation')
+        interval_prompt = (
+            '本任工作区间（创建者确定；首个业务动作前核对原任务，不合适沿直属链纠正）：\n'
+            + encoded(interval) + '\n' + events.CONTINUATION_REVIEW
+        )
+        start = {**start, 'input': [*start['input'], {'type': 'text', 'text': interval_prompt}]}
+
         result_path = Path(result_path).resolve()
         fd = os.open(result_path, os.O_CREAT | os.O_EXCL | os.O_RDWR, 0o600)
-        result = {"role": role, "stage": "pending", "thread_id": None, "turn_id": None}
+        result = {"role": role, "stage": "pending", "thread_id": None, "turn_id": None,
+                  'work_interval': interval}
         if successor:
             result.update(successor=True, previous_thread_id=record["thread_id"])
 
@@ -404,7 +416,7 @@ class Store:
                 "--stage handled --summary '你已理解并采取的安排'\n"
                 "尚未处理时可先用 --stage received；回执不代表任务完成。\n"
                 "回执与报告按 docs/core/CODEX_ROLE_WORKFLOW.md#回执与报告；"
-                "已读且版本未变则复用。\n")
+                "已读且版本未变则复用。\n" + events.CONTINUATION_REVIEW + "\n")
 
     def command(self):
         root = project_root()
