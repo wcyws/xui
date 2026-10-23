@@ -6,7 +6,7 @@
 
 本任 scope 仅2174完整能力的合同、唯一Worker、PM独立新随机链亲验、同一PR/current/catalog及子链新资源收口；end_condition 为完整delivered且原件/剩余owner交清，不承接另一能力，续任依据不足则同任务安全交回；review_triggers 为证明或失败矩阵扩张、反复返修/恢复、provider/资源变化、长对话多轮判断/上下文承压、混淆2171或owner。已集成框架 `7d80a3cae944fe392bf24f05e423272109c17bb1`（本分支merge `7a644cde`）。
 
-PM本任capi01a16892已接管2389并整理授权catalog/current，固定efda七源待验，2371未accepted。原Cedarwave前半真实生成/保存/Compile/网页Push/Blob-oracle通过，首Blob curl28仍未知；两代capi Worker的三新场只到chmod/Git/IPC父目录业务前RED，没有新的Blob观察。当前Worker89fd9694安全交回2406，原uds root-owned ACL stat0770不满足既有IPC mode/有效UID合同；PM访问ACL准备不足已准确交清，不改产品检查、不据此归因VLESS。当前再次环境恢复命中本任有界续任失效点，停止新增并同任务交回；第一接续、已核原件与资源只取[本题当前接续](workers/vless-encryption-generation.md#pm-当前接续与剩余项)及PM题内pm2389-handoff.md。尚无2406继任结果，无产品PR/完整PM亲验/产品接受，原封存与全部失败、deps/capi缓存保持。
+PM当前capi01a168ae已沿原2408实际接管，旧PM自然completed/error=null、空queue及归档complete。原Cedarwave首Blob curl28仍未知，完整产品未验；固定efda七源已集成，2371未accepted，Worker观察WIP未集成。原2406 IPC前提已由PM在既有题内资源解决：仅uds与s.lock改为UID1002、0700/0600，inode/内容及74原件保持；以capi实际调用原ListenUnixSocket/Close通过。原2406唯一Worker继任已创建、准备中，实际换绑前不执行业务。完整结果仍需原Cedarwave同runner全链、唯一产品PR/current/catalog及Worker/新资源/Issue2174/#5收口；最新接续取[本题当前段](workers/vless-encryption-generation.md#pm-当前接续与剩余项)和PM题内pm2408-ipc-premise.md，全部失败/旧树/key/deps保全。
 
 ## 已交结果：正常 WARP 向导与真实出口 #2147
 
