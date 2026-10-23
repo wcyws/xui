@@ -179,6 +179,9 @@ class RuntimeTests(unittest.TestCase):
 
     def successor(self, role, result_name=None):
         request = {'role': role,
+                   'work_interval': {'scope': 'Continue original remaining result',
+                                     'end_condition': 'Original result handed back',
+                                     'review_triggers': 'Changed scope or context burden'},
                    'create': {'cwd': self.tmp.name, 'model': 'test-model',
                               'config': {'model_reasoning_effort': 'high'},
                               'approvalPolicy': 'never', 'sandbox': 'danger-full-access'},

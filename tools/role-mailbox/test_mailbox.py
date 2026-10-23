@@ -417,6 +417,9 @@ class MailboxTests(unittest.TestCase):
     def create_request(self):
         return {"role": "W", "kind": "Worker", "parent": "P", "goal": "test task",
                 "contract": "contract.md",
+                "work_interval": {"scope": "Original task integration",
+                                  "end_condition": "Accepted consumer result handed back",
+                                  "review_triggers": "New capability or unexpected proof work"},
                 "create": {"cwd": "/tmp/test-role", "model": "selected-model",
                            "config": {"model_reasoning_effort": "high"},
                            "approvalPolicy": "never", "sandbox": "danger-full-access"},
@@ -439,7 +442,7 @@ class MailboxTests(unittest.TestCase):
     def test_successor_cli_keeps_original_mailbox_until_explicit_takeover(self):
         self.store.report("P", "blocked", "waiting", "Need manager decision", ["contract.md"])
         before = self.store.inbox("S")
-        request = {k: v for k, v in self.create_request().items() if k in ("create", "start")}
+        request = {k: v for k, v in self.create_request().items() if k in ("create", "start", "work_interval")}
         request["role"] = "S"
         server = CreationServer(self.path, Path(self.temp.name) / "rollout.jsonl")
         server.expected_role, server.expected_binding = "S", "s-thread"
@@ -470,7 +473,7 @@ class MailboxTests(unittest.TestCase):
             self.store.inbox("S")
 
     def test_pm_successor_is_created_only_by_its_supervisor(self):
-        request = {k: v for k, v in self.create_request().items() if k in ("create", "start")}
+        request = {k: v for k, v in self.create_request().items() if k in ("create", "start", "work_interval")}
         request["role"] = "P"
         server = CreationServer(self.path, Path(self.temp.name) / "rollout.jsonl")
         server.expected_role, server.expected_binding = "P", "pm-thread"
@@ -485,7 +488,7 @@ class MailboxTests(unittest.TestCase):
         self.assertEqual(self.store.role("P")["thread_id"], "pm-thread")
 
     def test_successor_unknown_first_turn_preserves_original_manager(self):
-        request = {k: v for k, v in self.create_request().items() if k in ("create", "start")}
+        request = {k: v for k, v in self.create_request().items() if k in ("create", "start", "work_interval")}
         request["role"] = "S"
         server = CreationServer(self.path, Path(self.temp.name) / "rollout.jsonl")
         server.expected_role, server.expected_binding = "S", "s-thread"
@@ -557,7 +560,7 @@ class MailboxTests(unittest.TestCase):
         worker_result = Path(self.temp.name) / "worker-created.json"
         with self.assertRaisesRegex(ValueError, "accepted"):
             self.invoke_create(self.create_request(), server, worker_result)
-        successor = {k: v for k, v in self.create_request().items() if k in ("create", "start")}
+        successor = {k: v for k, v in self.create_request().items() if k in ("create", "start", "work_interval")}
         successor["role"] = "P"
         successor_result = Path(self.temp.name) / "successor-created.json"
         with self.assertRaisesRegex(ValueError, "accepted"):

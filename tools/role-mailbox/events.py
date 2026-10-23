@@ -9,6 +9,13 @@ from rpc import RPC, RoutedRPC, Rejected, snapshot, require_unarchived
 IMPORTANT = ('blocked', 'decision', 'delivered', 'checkpoint', 'runtime_error', 'runtime_settled')
 HANDOFF_PREFIX = 'rm-handoff-'
 
+# Entry-point reminder; the decision criteria live only in DELIVERY.
+CONTINUATION_REVIEW = (
+    '先核本任工作区间。到界、准备扩段或上下文承压时，'
+    '按 docs/core/DELIVERY.md#role-的防漂移与交接 留下具体续任依据及下一接续点；'
+    '无充分依据则优先交接，不等实际出错，不以时长或压缩次数自动换任。'
+)
+
 
 def local_gate(store, role):
     while role:
@@ -157,7 +164,8 @@ def push(store, role, rpc):
                     + '；若返回 held，结束本 turn；否则一次读取当前事项，沿原目标处理并逐条 handle。'
                     'checkpoint 是纠偏证据，不是新增审批。交付仍须独立验收后 accept。'
                     '按 docs/core/DELIVERY.md 的“空闲、等待与唤醒”按消息类型处理；'
-                    '最终收尾可用 settle 静默短等一次，普通工作等待自然结束 turn。')
+                    '最终收尾可用 settle 静默短等一次，普通工作等待自然结束 turn。'
+                    'attention 同时返回本任工作区间复核提示，依原依据有效性决定续任或交接。')
             result = rpc.call('thread/queue/add', {'threadId': record['thread_id'], 'clientUserMessageId': key,
                               'input': [{'type': 'text', 'text': text}]})
             added = True
@@ -276,7 +284,8 @@ def attention(store, role):
         store.actor(role)
         if reason := local_gate(store, role):
             return {'state': 'held', 'reason': reason, 'messages': []}
-        result = {'state': 'ready', 'messages': pending(store, role)}
+        result = {'state': 'ready', 'messages': pending(store, role),
+                  'continuation_review': CONTINUATION_REVIEW}
         if handoff := store.role(role)['handoff']:
             result['handoff'] = json.loads(handoff)
         return result

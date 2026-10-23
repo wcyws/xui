@@ -16,3 +16,6 @@ Reviewer读取管理者控制链时取[有界只读核查](../../docs/core/CODEX
 收口与继任分别取[close](../../docs/core/CODEX_ROLE_WORKFLOW.md#收口与自动交接)和[同任务继任](../../docs/core/CODEX_ROLE_WORKFLOW.md#同任务继任与账号切换)；参数与行为不在此重复。
 `test_handoff_check.py`、`test_closeout.py`、`test_runtimes.py`覆盖接续登记、active交回、真实冲突、暂停、队列未知结果与归档分离；
 原生验证及发布证据见[#2052](https://github.com/wcyws/xui/issues/2052)，协议替身测试不当作实际唤醒。
+
+创建请求的本任区间及续任提醒取[创建与启动](../../docs/core/CODEX_ROLE_WORKFLOW.md#创建与启动)；
+`test_work_interval.py`覆盖缺区间时零创建、首turn/原结果传递和消息入口提示，语义判断仍归Role。
