@@ -117,7 +117,9 @@ PM09执行时经app adapter调用原C24-F09，固定applied/xray_json、单selec
 
 ## 当前状态
 
-本任唯一正式 integrating `PM15-2121` 已接通 [#2121 普通 VLESS 整份 node 配置复用](workers/vless-node-reuse.md)：完整保存 Document 含 RAW/XHTTP/WS/gRPC matching，经 node 模板 CRUD/current、原未配置实例化/最终确认全 Binding 空整份替换和正常 Nodes 新 Clone 复用；只明确 APIAddress 覆写。替换保目标 A，Clone 只源 quota/mode、不带 fixed/recent 计划；Clone REST 精确四键/reset_policy:null 消费与实际 provider 对齐。唯一 detached Sol/high Worker 已交，PM 完整审 spec/provider/固定 Reference/最终产品与全部材料，以派前不同十一完整 Document/八 full12 literal/本人新 DB-key 首次正常 embedded SPA 独立亲跑通过，原二十二封存文件/作者/key 零修订。source Save/current/旧实例与 Delete 保全、三目标原控件独立 Save/新 PID-profile 四 matching-rich download 回读、15 次完整十二字段 Compile/显式 ID 路由和 46 schema/22 表54行4 BLOB 保全闭合，原三事务/身份/其余状态保持。三产品路径、定向验证、十四行八字段 current/catalog、精确 review/merge/Worker 验收及必要原件映射只取完整任务、[Issue2121](https://github.com/wcyws/xui/issues/2121)/[PR2122](https://github.com/wcyws/xui/pull/2122)和原消息箱；旧成果按未变版复用。
+当前唯一正式 integrating `PM15-2171` 推进 [#2171 既有 VLESS Encryption 静态导出与真实消费](workers/vless-encryption-export.md)。冻结所选 final decryption → 公开 encryption → 原 URI/native/Base64/ZIP/Clients Blob；保 none、原身份/限制与 immutable applied。唯一 detached Sol/high Worker 先证两 key 类型的官方 Core 真实握手/负控，再交正常 Save/Push/Blob、applied X 与 saved Y/同库重开材料；PM 已派前封存不同输入/完整 native oracle 与新本地资源预算，独占独立验收、产品合并、current/catalog 和 Worker 子链收口。此为在途能力，尚未宣称交付；精确配置/提交/运行及生命周期取该唯一任务、Issue #2171 和消息箱。#2165/#2168 不重开，无新 VM/source lease 或 Zcode 派工。
+
+已交 [#2121 普通 VLESS 整份 node 配置复用](workers/vless-node-reuse.md)：完整保存 Document 含 RAW/XHTTP/WS/gRPC matching，经 node 模板 CRUD/current、原未配置实例化/最终确认全 Binding 空整份替换和正常 Nodes 新 Clone 复用；只明确 APIAddress 覆写。替换保目标 A，Clone 只源 quota/mode、不带 fixed/recent 计划；Clone REST 精确四键/reset_policy:null 消费与实际 provider 对齐。唯一 detached Sol/high Worker 已交，PM 完整审 spec/provider/固定 Reference/最终产品与全部材料，以派前不同十一完整 Document/八 full12 literal/本人新 DB-key 首次正常 embedded SPA 独立亲跑通过，原二十二封存文件/作者/key 零修订。source Save/current/旧实例与 Delete 保全、三目标原控件独立 Save/新 PID-profile 四 matching-rich download 回读、15 次完整十二字段 Compile/显式 ID 路由和 46 schema/22 表54行4 BLOB 保全闭合，原三事务/身份/其余状态保持。三产品路径、定向验证、十四行八字段 current/catalog、精确 review/merge/Worker 验收及必要原件映射只取完整任务、[Issue2121](https://github.com/wcyws/xui/issues/2121)/[PR2122](https://github.com/wcyws/xui/pull/2122)和原消息箱；旧成果按未变版复用。
 
 已交 [#2119 普通 VLESS 单出站模板](workers/vless-outbound-templates.md)。正常 Templates 从保存 RAW/XHTTP/WS/gRPC matching 建立独立 current snapshot，完整 CRUD、三独立目标引用及原一次 Tx/target Patch-Save 实例化；source Save不追随、显式 Update/Delete不改旧实例。单出站 gate 与普通 reader/pure matching一致，原六保持；该 #2119 历史时点 shared nodeProtocols/整份模板/NodeClone 为两inbound/六outbound；当前增量由下列 #2121 承接。七产品/六定向测试及原生产材料已交，PM以派前不同Juniper/Marigold/Opal/Saffron/Larch、12完整Document/9份full12 literal/5snapshot和本人新DB-key首次正常embedded SPA亲验通过，原30文件/source/seal零修订。四matching实例、source Save不追随/stale→显式Update current-v2/旧实例及Delete保全、原控件独立Save/同DB-key新PID-profile六实例回读、10次完整十二字段Compile及显式ID路由、两directHTTP失败与两真实UI冲突/写后rollback全部闭合；46schema/22表49行7BLOB和非零独立A-B/身份历史/key保持。完整输入、材料、验收和精确PR/Role/资源事实只取该任务与原Issue。
 
@@ -132,6 +134,8 @@ PM09执行时经app adapter调用原C24-F09，固定applied/xray_json、单selec
 PM独占产品集成/返修/独立亲验/review-merge/current/catalog和Worker子链收口；同PR必要文档、完整能力、Worker自然终态/验收/archive/原件映射/精确干净树回收后才delivered并自然final，PM自身tree/branch留Supervisor。原#2115/#2113/#2111/#2109/#2107 own-null/r2/失败证据及六Sockopt、c002/PM17/old-stack/其它refs与trees保持，不改治理/memory、不全局prune；仅归档pending独立待办。
 
 ## 接口与任务证据
+
+- [#2171 唯一 VLESS Encryption 导出合同](workers/vless-encryption-export.md)：最终来源公开派生、默认 client profile、原文件真实消费与来源隔离，派前独立输入/最小材料/精确路径和新本地资源边界。
 
 - [#2121 唯一普通 VLESS 整份复用合同](workers/vless-node-reuse.md)：node current/两原目标分支/新 NodeClone、完整配置及内部引用保值、独立 A 边界与原 controls-Save/重开-full12 消费；PM 派前独立输入封存，具体实现/亲验与生命周期按实际记录。
 
