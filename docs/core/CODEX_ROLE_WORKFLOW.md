@@ -390,7 +390,7 @@ PM/Reviewer继任由Supervisor创建，Worker由PM创建，无parent的Superviso
 
 项目定义在[`.codex/hooks.json`](../../.codex/hooks.json)，只用`SessionStart`的`^compact$`给出一次静态提示。其唯一作用是在同一长turn内、没有消息或派工入口时补一个复核机会：核原工作区间与续任依据是否仍有效，未变复用，失效按[DELIVERY](DELIVERY.md#上下文恢复自查)重新决定。每次压缩不要求重写理由、重读未变文档或汇报；本任到界、扩段、长对话及实际偏移的判断不依赖钩子。
 
-不读transcript/DB、不调用模型或mailbox、不计数、不自动换任或阻断工具，不扩展到每次工具调用/每条消息。创建、send和重要事件入口同时指向同一规则，工具不判断语义。钩子只覆盖宿主实际支持并已启用的根会话压缩，不保证提前压力提示、辅助agent覆盖或识别全部误解。
+不读transcript/DB、不调用模型或mailbox、不计数、不自动换任或阻断工具，不扩展到每次工具调用/每条消息。创建、send和重要事件入口同时指向同一规则，工具不判断语义。钩子不按Role筛选，只覆盖宿主实际支持并已启用的根会话压缩；根会话指独立会话，不专指Supervisor，也不指Linux root用户。不保证提前压力提示、辅助agent覆盖或识别全部误解。
 
 启用由实际用户/项目维护者按[官方Hooks流程](https://developers.openai.com/codex/hooks)操作：先取得指定版本，在实际cwd用公开`/hooks`或`hooks/list`核source、定义和精确hash，再通过公开界面审核信任该定义。项目层信任与hook信任分别核，不全局默装、不用bypass或直接修改信任存储。历史0.160.0在linked worktree的实测与[固定源码](https://github.com/openai/codex/blob/7f892275e31002f0422477c6219189284560e689/codex-rs/config/src/loader/mod.rs#L1787)表明hook声明来自主checkout对应的`.codex`；仅在worktree写文件不代表已加载。共享根取版由有权维护者处理，不能借启用越过assigned写入边界。
 
