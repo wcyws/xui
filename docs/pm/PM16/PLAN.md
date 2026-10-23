@@ -1,10 +1,16 @@
 # PM16 当前 Web 接入计划
 
-## 当前任务：正常 WARP 完整能力 #2147
+## 当前任务：原 Basic 显式 X25519 VLESS Encryption #2174
+
+[唯一合同](workers/vless-encryption-generation.md)冻结原 keypair API/C15-F05 → Basic pending decryption → 原 Submit/Save/同库新 Controller-browser 回读/完整 Compile/网页显式 Push → 原 native Blob/Core。PM16-2174 负责唯一 Worker、本人派前独立封存亲验、同一产品 PR/current/catalog 及子链新资源收口；永久领域 owner 不变。当前仍未交付，原2171已接受证明不替代新随机链；Worker保全WIP及同任务继任见原合同，不重派或接受未验材料。
+
+本任仅2174，结束条件及提前反思信号取原合同与创建请求；无充分连续性理由时同任务安全交回，不承接另一能力。
+
+## 已交正常 WARP 完整能力 #2147
 
 [完整合同 v1.21](workers/warp-wizard.md)的正常Generate/三字段Import、同次typed WG、明确local Add/原控件Save、同DB-key新Controller/browser回读、完整14字段Compile、显式ID路由/原网页Push-applied和真实WARP TCP/UDP已由PM独立亲验；A-B正向/限制/受限重建拒绝/恢复及错误peer拒绝无direct绕过、原控件纠正Save-Push恢复闭合，无批准债。
 
-现任capi PM16-2147直属稳定SUPERVISOR，管理原唯一capi Worker；原创建结果、真实身份/权限、已交与精确生命周期只取合同当前单元、原Issue2147/唯一PR2148和消息箱。PM承担产品集成/独立终审/同PRmerge/Worker验收归档与资源收口，交回历史只留原capi-handoff.md/capi-final-delta.json入口，用户原文与原件保持。
+原PM16-2147/唯一Worker的创建结果、已交与精确生命周期只取合同、原Issue2147/唯一PR2148及消息箱；原capi-handoff.md/capi-final-delta.json、用户原文与原件保持，不据历史接管状态重启旧任务。
 
 原21两材料六literal已交并PM独立审集成。原r7/r8同两次最终2/0/0、新增0；Worker原场后PM不同原账户/input场均完整通过224MiB限额，各场92原件核读/hash ACK后精确释放。正常Agent/Core/443/DNS/parent/旧树refs与原件保全；框架九路径真实取版/集成/help和原2186/2187汇总已完成，PM05 29/74保持。完整证据只取PM `.local/normal-warp/capi-PM-final-runtime-proof-safe.json` 及合同原件入口，不重跑或新派实现。
 
