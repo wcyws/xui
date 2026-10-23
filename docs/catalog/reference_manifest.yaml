@@ -241,6 +241,16 @@ repositories:
     rejected: per-read uuid, SSH reconnect or changed kernel release alone as reboot proof, writing boot markers, direct QEMU kernel boot as GRUB-default proof, operating-system boot as Core or limit readiness
     verification: fixed Linux and current SSH source read; independent dated Debian12 qcow2 and exact Linux50 deb verified against official SHA512 and SHA256; original pre-dispatch cloud input and verified downloads retained; updated pre-operation caller VM input used actual installed52 and original GRUB default UI, real kernel boot IDs53-to52 and a later same52 boot independently observed through normal System-Task-SSH; old boot at300seconds remained unknown with actual exit0, no replay; full same-boot SystemInfo, canonical Node-state and center preservation proven, no Core or Docker readiness claim
 - id: xray-core
+  vless_generation_2174_reference:
+    document: docs/pm/PM16/workers/vless-encryption-generation.md
+    reviewed_at: '2026-10-23'
+    commit: 5ca6f4b7d4dc20a881d4330e498892697627ec0c
+    license: MPL-2.0
+    files: [main/commands/all/vlessenc.go, main/commands/all/curve25519.go, proxy/vless/encryption/server.go, proxy/vless/encryption/common.go, infra/conf/vless.go]
+    units_read: [executeVLESSEnc, generateDotConfig, genCurve25519, ServerInstance.Init, ParsePadding, CreatPadding, inbound_decryption_parse_branch]
+    adopted: existing XUI keypair provider plus official X25519 native/600s dot profile and omitted tuple for default padding
+    rejected: duplicated keygen, browser cryptography, CLI dependency, paired store, additional authentication or mode options
+    proof_boundary: fixed source review only; new random API to original Basic and native Blob/Core acceptance belongs to task 2174
   vless_encryption_export_2171_evidence:
     document: docs/pm/PM15/workers/vless-encryption-export.md
     verified_at: '2026-10-23'
@@ -389,6 +399,16 @@ repositories:
     code_copied: false
 
 - id: 3x-ui
+  vless_generation_2174_reference:
+    document: docs/pm/PM16/workers/vless-encryption-generation.md
+    reviewed_at: '2026-10-23'
+    commit: 2730e4d071ae7d05225d44930463fccfa89b630e
+    license: GPL-3.0
+    files: [internal/web/service/server.go, frontend/src/pages/inbounds/form/InboundFormModal.tsx, frontend/src/pages/inbounds/form/protocols/vless.tsx]
+    units_read: [GetNewVlessEnc, deriveVlessEncModes, parseVlessEncAuths, vlessEncAuthID, getNewVlessEnc, clearVlessEnc, VlessFields]
+    adopted: explicit generation updates pending editing before a separate user save
+    rejected: backend CLI, six-option expansion, paired encryption store, clear-to-none or seeded defaults, GPL code copying
+    code_copied: false
   vless_encryption_export_2171_evidence:
     document: docs/pm/PM15/workers/vless-encryption-export.md
     verified_at: '2026-10-23'

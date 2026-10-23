@@ -171,7 +171,9 @@ C29-F05经 `ApiClient.generateRealityShortID(signal?)` 只在当前有效VLESS/R
 
 新授权 **bodyless POST `/api/v1/security/reality/keypair`**，无Node/target/seed/选项输入；HTTP200 common envelope的data精确`private_key/public_key`两字符串、32字节Raw URL Base64/43字符无填充，`Cache-Control: no-store`。缺generator503 UNAVAILABLE、生成失败500 INTERNAL_ERROR且无配对数据，沿原request_id与cause。C00-F04仅绑定真实security.GenerateRealityKeyPair函数，C02-F01注册附属handler，route count39→40；无新Function ID/DB/SSH/保存或应用。
 
-现C29-F05经ApiClient.generateRealityKeyPair(signal?)显式消费，仅当前有效表单PrivateKey/PublicKey编辑置Set；取消/手改/目标/text/pending/Node/API失效与迟到响应保输入。原Submit/local、Save、同库Compile和显式Push独立；无ShortID/扫描/自动SavePush。真实生成/production DI/REST/异步隔离及PM独立正常embedded SPA/SQLite生成、原Save/同DB重开/Compile/原网页显式Push/官方Core新配对正负控已通过，完整新增合同和限制在 [PM06唯一task](../pm/PM06/workers/reality-keypair-form.md#pm-独立验收与交付)；旧#1889零HTTP说明及已验矩阵仅按历史范围复用。
+现C29-F05的REALITY表单经ApiClient.generateRealityKeyPair(signal?)显式消费，将当前有效表单PrivateKey/PublicKey编辑置Set；取消/手改/目标/text/pending/Node/API失效与迟到响应保输入。原Submit/local、Save、同库Compile和显式Push独立；无ShortID/扫描/自动SavePush。真实生成/production DI/REST/异步隔离及PM独立正常embedded SPA/SQLite生成、原Save/同DB重开/Compile/原网页显式Push/官方Core新配对正负控已通过，完整新增合同和限制在 [PM06唯一task](../pm/PM06/workers/reality-keypair-form.md#pm-独立验收与交付)；旧#1889零HTTP说明及已验矩阵仅按历史范围复用。
+
+[#2174 Basic VLESS Encryption](../pm/PM16/workers/vless-encryption-generation.md)复用此原路由及Result，无新增body/query/seed/options或route：成功仅把private_key按固定X25519/native/600s写入当前decryption pending Set，public_key不存Draft或paired store。原Submit/Save/Compile/显式Push保持分离；新生成消费的亲验/交付只取该任务，原provider验收不扩大。
 
 ### Client/Binding网页消费与C02-F30冻结（#1801）
 
@@ -220,7 +222,6 @@ POST /api/v1/nodes/{id}/test-ssh无body，成功六字段不变；每次显式fr
 前向2014迁移保留旧key，endpoint=NULL/confirmed=false/trust_version=1；绝不用nodes当前地址回填为确认或删旧行冒first-seen。现表无trust行才自动记录首次key/current endpoint。已有Node实际endpoint变化与待确认标记在同一Update事务；变回旧地址仍待确认。pool借用/发布校验同DB当前trust，invalidate generation拦截late dial；变更前已借出的命令可能失败/unknown，不撤销或自动重放。
 
 网页新增链仍复用C02-F15精确node_release/core和原九字段getTaskRecord；首版可明确选择已固定v0.1.3/xray/26.7.28，api_address必须用户填写。手动只读本次接受的exact Task ID；关联Bootstrap succeeded/completed才称管理完成，failed与phase=unknown原样显示，kind/payload不解释为新协议。完整目标与最小生产证明见唯一PM02任务；原1813/1815安装、发行和retry_of合同保持。
-
 
 ### 已有 Node 元数据 PATCH #2001
 
