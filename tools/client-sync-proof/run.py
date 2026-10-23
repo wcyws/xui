@@ -78,7 +78,7 @@ print(json.dumps({'cmdline':cmd,'config':str(config),'mode':stat.S_IMODE(s.st_mo
         planned=max(setup,running)+processes
         result={'assets':assets,'setup_peak_file_bytes':setup,'running_file_bytes':running,'dynamic_reserve_bytes':dynamic,'process_budget_bytes':processes,'planned_memory_bytes':planned,'tmpfs_bytes':self.f['tmpfs_bytes'],'memory_max':self.f['memory_max'],'process_budget_is_estimate':True,'all_direct_writers':'move to child, assert actual membership and charged memory, then nsenter before first runtime write; private sshd and its descendants inherit child'}
         assert setup<=self.f['tmpfs_bytes'] and planned<=self.f['memory_max'];self.save('budget.json',result)
-        self.save('binary-hashes.json',{n:core.sha(self.bins/n) for n in ['driver','xnode','xnode-agent','xpanel-normal'] }|{'core':core.sha(self.args.core)})
+        self.save('binary-hashes.json',{n:core.sha(self.bins/n) for n in ['driver','xnode','xnode-agent','xpanel-normal','xpanel-observed'] }|{'core':core.sha(self.args.core)})
         self.save('setup-cleanup-source.json',{name:inspect.getsource(getattr(type(self),name)) for name in ['setup','cleanup','upload','enter','charging','normal']})
         return result
     def preflight(self):
