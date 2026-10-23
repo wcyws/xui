@@ -15,6 +15,11 @@ if(process.argv[2]==='--tests') {
  const [root,base,action,modulePath,chrome]=process.argv.slice(2);
  const f=JSON.parse(fs.readFileSync(root+'/input.json','utf8'));
  const {chromium}=await import(pathToFileURL(modulePath));
+ // Chromium's singleton socket has a Unix path limit. This short descriptor
+ // path still writes exclusively inside the assigned run directory.
+ fs.mkdirSync(root+'/browser-tmp',{recursive:true});
+ const tmpFD=fs.openSync(root+'/browser-tmp','r');
+ process.env.TMPDIR='/proc/'+process.pid+'/fd/'+tmpFD;
  const browser=await chromium.launch({executablePath:chrome,headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});
  const label=action+'-'+Date.now();const events=[];
  try {
@@ -59,6 +64,6 @@ if(process.argv[2]==='--tests') {
   fs.writeFileSync(root+'/browser-'+label+'.txt',await page.locator('body').innerText());
   await page.screenshot({path:root+'/browser-'+label+'.png',fullPage:true});
  }finally {
-  fs.writeFileSync(root+'/browser-'+label+'.json',JSON.stringify(events,null,2));await browser.close();
+  fs.writeFileSync(root+'/browser-'+label+'.json',JSON.stringify(events,null,2));await browser.close();fs.closeSync(tmpFD);
  }
 }

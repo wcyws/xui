@@ -87,7 +87,8 @@ print(json.dumps({'cmdline':cmd,'config':str(config),'mode':stat.S_IMODE(s.st_mo
         ports=[self.f[k] for k in ['ssh_port','inbound_port','traffic_port','offline_ssh_port']]+[int(self.f['api_address'].split(':')[-1])]
         for protocol in ['tcp_ports','udp_ports']:
             for line in self.before[protocol].splitlines():assert not any(line.split()[3].endswith(':'+str(p)) for p in ports),'candidate port occupied'
-        self.remote_command('test ! -e '+self.remote+'\ntest ! -e '+self.cg+'\ncat /sys/fs/cgroup/cgroup.controllers','fresh-resource-preflight')
+        controllers=self.remote_command('test ! -e '+self.remote+'\ntest ! -e '+self.cg+'\ncat /sys/fs/cgroup/cgroup.controllers','fresh-resource-preflight')
+        assert all(c in controllers.decode().split() for c in ['memory','pids'])
     def setup(self):
         assert self.args.serial_lease,'PM serial lease required'
         self.preflight();self.budget()
