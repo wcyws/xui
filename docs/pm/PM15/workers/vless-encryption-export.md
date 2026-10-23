@@ -97,4 +97,21 @@ PM 自己完整读最终产品 diff、spec/provider/固定 Reference、全部本
 
 ## Worker 实施与原始证据
 
-待唯一正式 Worker 在自己允许范围内记录实际取得版本、实现/Reference 采用、材料格式/命令、实际结果/反证及资源退出。此占位不代表产品已实现或验收。
+Worker 首核实测 thread `01a16736-7d47-75b2-afbf-32b529d67489`、非空 turn `01a16736-7e5d-7150-b5cc-dc66876c619f`、Sol/high/never/full、自有 root HOME/CODEX_HOME；clean assigned detached `aae3bdd2`，fresh fetch/Issue2171 OPEN/无本题PR。本人写入只在七代码材料路径、本节和本树 `.local/pm15-vless-encryption-2171/`。首写容量原件 `capacity-before-first-write.json`：约7.65GB可用RAM、1.92TB磁盘，32171..32178全可bind。无下级/第二branch/Issue/PR。
+
+本人实读固定 Xray 两 commit 的 vlessenc/curve25519/mlkem768、VLessInbound/OutboundConfig.Build、inbound/outbound.New→Init、Server/ClientInstance.Init、ParsePadding。两固定对象 diff 核相关 Init/派生相同，conf差异为legacy vnext传参；采用最小 MPL 配置解析及标准 crypto/ecdh/mlkem 公钥派生，客户端跟官方 vlessenc 的0rtt/默认padding，不复制seconds/响应padding。Build先统计短padding后按字节切前缀，再由实际New解码→Init解释keys；不按文本长度猜认证，不增加比官方更严的Base64词法。新文件保MPL标准声明/URL及精确commit/文件/方法。本人实读3x-ui固定2730e4d的GetNewVlessEnc/deriveVlessEncModes/parseVlessEncAuths、controller和InboundFormModal真实pair caller、SubService.genVlessLink与SubJsonService.genVless：采用公开encryption消费形状，拒绝GPL代码/UI、paired store/endpoint/生成器及额外flow范围。读取使用git show，不改Reference checkout；3x-ui dubious ownership只用命令级safe.directory。
+
+已将final decryption公开投影接到原RenderVLESS，原F04/F06/Base64/ZIP不改来源。公共seam测试覆盖两认证/三mode/有序多key、CRLF解码语义、无效padding/来源的精确unsupported/null、原source不变与所有文件无服务端secret；export整包通过，原none/HY2/transport/TLS/flow回归同时通过。
+
+首接缝原件：本树私有 `seam-cedar-r5/`（X25519/26.7.28）和 `seam-indigo-r1/`（ML-KEM/26.9.9），各 `seam-proof.json`、`prepared-frozen.json`、`prepared-core.json`、`seam-result.json`、原native、wrong-native、curl命令/stdout/stderr/status、PID/log和cleanup。两个均为真实CompileFrozen最终JSON→原F01 saved_draft→F04→F06完整native，逐对象等独立oracle→官方Core实际marker；只换public的实际curl失败、恢复同一路径原native字节后marker成功。当前首证据仅直接Core服务端接缝，正常生产Save/Binding/Push/SPA Blob/重开仍在继续，未delivered。
+
+Worker不同身份为Cedar/Indigo，ports32171..32178顺序运行。标准库独立 `.local/.../oracle.go` 无XUI import；实际输入/oracle在 `intake-v2/{input,expected}.json`、seal.sha256。第一份生成器v1的Freedom typed字段形状在执行前核出错误，原input/expected/source/seal全保；v2按真实typed contract重建且未改封存输入。第一次prepare因直接decode无JSON tags的GlobalClient漏snake_case字段失败，保 `seam-cedar/`及log，改成显式外部DTO映射后用新root成功。首runner r3/r4同步curl阻塞同Node事件循环marker而超时，失败阻断负控/成功声明且已清进程；独立线程诊断原件 `diagnostic-r3/` 实证配置可通，runner改异步后r5及Indigo通过。公共seam第一次测试误把非法Base64尾!当完整32bytes，实际解码仅30bytes，保失败log，纠正测试输入为官方接受CRLF后通过；生产解析未为此放宽。全部失败原件保留。
+
+首接缝可复跑命令（ROOT必须是本树本任务下不存在的新目录，两case串行）：
+
+```sh
+node tools/static-links-proof/run.mjs ve-seam ROOT http://127.0.0.1:32172 INPUT_JSON ORACLE_JSON cedar-x25519
+node tools/static-links-proof/run.mjs ve-seam OTHER_NEW_ROOT http://127.0.0.1:32172 INPUT_JSON ORACLE_JSON indigo-mlkem
+```
+
+每场首跑fresh容量/端口/PID-owner证据，finally退出全部本题子进程并重bind端口；原件含两官方zip/binary保在私有deps。首接缝成功不等于正常Push/浏览器验收；后续复用原serve/prepare装配继续。

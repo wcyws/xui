@@ -5,7 +5,16 @@ import { resolve } from 'node:path';
 import { createHash } from 'node:crypto';
 import { pathToFileURL } from 'node:url';
 
-const [mode, rootArgument, baseArgument, fixtureArgument] = process.argv.slice(2);
+const [mode, rootArgument, baseArgument, fixtureArgument, oracleArgument, caseArgument] = process.argv.slice(2);
+const encryptionProof = mode?.startsWith('ve-') ?? false;
+const veInputPath = encryptionProof && fixtureArgument ? resolve(fixtureArgument) : null;
+const veInput = veInputPath ? JSON.parse(await readFile(veInputPath, 'utf8')) : null;
+const veCase = veInput?.cases.find(c => c.case_id === caseArgument);
+const veOraclePath = encryptionProof && oracleArgument ? resolve(oracleArgument) : null;
+const veOracle = veOraclePath ? JSON.parse(await readFile(veOraclePath, 'utf8')).cases[caseArgument] : null;
+if (encryptionProof && mode !== 've-deps') {
+ assert.equal(veInput?.schema, 'xui-ve-proof/v1'); assert.ok(veCase && veOracle, 'explicit fixture/oracle/case required');
+}
 const allClientsProof = mode?.startsWith('all-clients-') ?? false;
 const fixturePath = allClientsProof && fixtureArgument ? resolve(fixtureArgument) : null;
 const fixture = fixturePath ? JSON.parse(await readFile(fixturePath, 'utf8')) : null;
@@ -18,7 +27,7 @@ if (nativeProof) assert.ok(root.startsWith(resolve('.local/xray-client-json') + 
 if (fileProof) assert.ok(root.startsWith(resolve('.local/subscription-file-import') + '/'), 'file materials must stay in this task directory');
 if (transportProof) assert.ok(root.startsWith(resolve('.local/vless-transport-links-1980') + '/'), 'transport materials must stay in this task directory');
 if (allClientsProof) assert.ok(root.startsWith(resolve('.local/all-clients-export') + '/'), 'batch materials stay in this task directory');
-const deps = resolve(allClientsProof ? '.local/all-clients-export/deps' : nativeProof ? '.local/xray-client-json/deps' : fileProof ? '.local/subscription-file-import/deps' : transportProof ? '.local/vless-transport-links-1980/deps' : '.local/static-links-1978/deps');
+const deps = resolve(encryptionProof ? '.local/pm15-vless-encryption-2171/deps' : allClientsProof ? '.local/all-clients-export/deps' : nativeProof ? '.local/xray-client-json/deps' : fileProof ? '.local/subscription-file-import/deps' : transportProof ? '.local/vless-transport-links-1980/deps' : '.local/static-links-1978/deps');
 const nodeID = allClientsProof ? fixture?.node_id : nativeProof ? 'xray-client-node-1984' : fileProof ? 'subscription-file-node-1982' : transportProof ? 'vless-transport-node-1980' : 'static-proof-node-1978';
 const apiPort = allClientsProof ? 23286 : nativeProof ? 23284 : fileProof ? 23282 : transportProof ? 23380 : 23278;
 const markerPort = allClientsProof ? 23386 : nativeProof ? 23384 : fileProof ? 23382 : transportProof ? 23480 : 23378;
@@ -53,6 +62,7 @@ const browserScript = "import { chromium } from '../deps/browser/node_modules/pl
 const v2rayNProgram = "using ServiceLib;\nvar root=Path.GetFullPath(args[0]);\nDirectory.SetCurrentDirectory(root);\nvar data=Path.Combine(root,\"v2rayn-data\");Directory.CreateDirectory(data);\nEnvironment.SetEnvironmentVariable(\"XDG_DATA_HOME\",data);\nEnvironment.SetEnvironmentVariable(Global.LocalAppData,\"1\");\nvar uri=File.ReadAllLines(Path.Combine(root,\"browser-links.txt\"))[0];\nvar node=VLESSFmt.Resolve(uri,out var message) ?? throw new Exception(message);\nif(node.Password!=\"11111111-1111-4111-8111-111111111111\"||node.Address!=\"127.0.0.1\"||node.Port!=23078||node.GetProtocolExtra().Flow!=\"xtls-rprx-vision\"||node.StreamSecurity!=\"tls\"||node.Sni!=\"static-links-1978.xui.test\"||node.Alpn!=\"http/1.1\"||node.CertSha==\"\") throw new Exception(\"literal consumed profile mismatch\");\nnode.IndexId=\"static-proof\";\nif(!AppManager.Instance.InitApp())throw new Exception(\"InitApp failed\");\nvar config=AppManager.Instance.Config;\nconfig.Inbound[0].LocalPort=23478;\nconfig.GuiItem.EnableStatistics=false;\nconfig.GuiItem.DisplayRealTimeSpeed=false;\nvar built=await CoreConfigContextBuilder.Build(config,node);\nif(!built.Success)throw new Exception(\"CoreConfigContextBuilder failed\");\nvar generated=new CoreConfigV2rayService(built.Context).GenerateClientConfigContent();\nif(!generated.Success)throw new Exception(generated.Msg);\nvar text=generated.Data?.ToString()??throw new Exception(\"empty generated config\");\nFile.WriteAllText(Path.Combine(root,\"v2rayN-config.json\"),text);\nFile.WriteAllText(Path.Combine(root,\"v2rayN-profile.json\"),JsonUtils.Serialize(node));\nConsole.WriteLine(\"pinned v2rayN VLESSFmt.Resolve -> InitApp/real Config -> CoreConfigContextBuilder.Build -> GenerateClientConfigContent: PASS\");\n";
 const hysteriaTest = "package cmd\nimport (\n \"context\"\n \"encoding/json\"\n \"io\"\n \"net\"\n \"net/http\"\n \"os\"\n \"path/filepath\"\n \"strings\"\n \"testing\"\n \"time\"\n \"github.com/apernet/hysteria/core/v2/client\"\n)\nfunc TestStaticProof1978(t *testing.T) {\n root:=os.Getenv(\"STATIC_PROOF_ROOT\");if root==\"\" {t.Fatal(\"STATIC_PROOF_ROOT required\")}\n data,err:=os.ReadFile(filepath.Join(root,\"browser-links.txt\"));if err!=nil{t.Fatal(err)}\n lines:=strings.Split(strings.TrimSuffix(string(data),\"\\n\"),\"\\n\")\n c:=clientConfig{Server:lines[1],TLS:clientConfigTLS{CA:filepath.Join(root,\"proof-ca.crt\")}}\n cfg,err:=c.Config();if err!=nil{t.Fatal(err)}\n if c.Auth!=\"proof:%41:@/?#+ 空格/用户\"||c.Obfs.Salamander.Password!=\" psk:%41+ 空格/用户 \"||c.Server!=\"127.0.0.1:23178\"||c.TLS.SNI!=\"static-links-1978.xui.test\"||c.TLS.Insecure||c.TLS.PinSHA256==\"\" {t.Fatal(\"literal consumed HY2 fields mismatch\")}\n b,_:=json.Marshal(map[string]any{\"auth\":c.Auth,\"password\":c.Obfs.Salamander.Password,\"server\":c.Server,\"sni\":c.TLS.SNI,\"insecure\":c.TLS.Insecure,\"pin\":c.TLS.PinSHA256,\"obfs\":c.Obfs.Type,\"extra_ca\":c.TLS.CA});os.WriteFile(filepath.Join(root,\"hysteria-consumed.json\"),b,0600)\n hy,_,err:=client.NewClient(cfg);if err!=nil{t.Fatal(err)};defer hy.Close()\n httpc:=http.Client{Timeout:10*time.Second,Transport:&http.Transport{DialContext:func(_ context.Context,_,address string)(net.Conn,error){return hy.TCP(address)}}}\n response,err:=httpc.Get(\"http://127.0.0.1:23378/marker\");if err!=nil{t.Fatal(err)};defer response.Body.Close();marker,err:=io.ReadAll(response.Body);if err!=nil||string(marker)!=\"xui-static-links-proof-1978\"{t.Fatal(\"marker mismatch\",err)}\n os.WriteFile(filepath.Join(root,\"hysteria-marker.txt\"),marker,0600)\n t.Log(\"official server URI -> Config -> client.NewClient -> real marker PASS; extra private CA trust disclosed\")\n}\n";
 
+if (mode === 've-seam') { await veSeam(); process.exit(0); }
 if (mode === 'all-clients-deps') { await allClientsWebDependencies(); await nativeDependencies(); process.exit(0); }
 if (mode === 'all-clients-source-receipt') { await allClientsPersistentSourceReceipt(); process.exit(0); }
 if (mode === 'all-clients-test-ui') { await testUI(); process.exit(0); }
@@ -1055,4 +1065,63 @@ print(json.dumps({'node_id':draft['node_id'],'revision_id':revision,'draft_versi
   const result=spawnSync('python3',['-c',script,root],{encoding:'utf8'});
   await writeFile(resolve(root,'persistent-source.log'),result.stdout+result.stderr);assert.equal(result.status,0);
   await writeFile(resolve(root,'persistent-source.json'),result.stdout);
+}
+
+
+// External VE input and oracle are independent. This stage exercises the
+// original final-source/F04/F06 seam before building the normal-browser proof.
+async function veCapacity(stage) {
+ const { freemem } = await import('node:os');
+ const { statfs } = await import('node:fs/promises');
+ const disk = await statfs(resolve('.local/pm15-vless-encryption-2171'));
+ const available = Number((await readFile('/proc/meminfo','utf8')).match(/MemAvailable:\s+(\d+)/)[1])*1024;
+ assert.ok(available >= 3*1024**3 && disk.bavail*disk.bsize >= 5*1024**3, 'VE resource budget unavailable');
+ const {createServer} = await import('node:net');
+ const ports=Object.values(veCase.ports);
+ for (const port of ports) { const server=createServer();await new Promise((ok,reject)=>{server.once('error',reject);server.listen(port,'127.0.0.1',ok)});await new Promise(ok=>server.close(ok)); }
+ assert.ok(root.startsWith(resolve('.local/pm15-vless-encryption-2171')+'/'));
+ return {stage,at:new Date().toISOString(),available_memory:available,free_memory:freemem(),disk_free:disk.bavail*disk.bsize,ports,uds:['/tmp/xui-ve-2171-worker/s','/tmp/xui-ve-2171-worker/cm'],pid:process.pid,uid:process.getuid(),purpose:'private VE proof; stop tracked processes before next case',build_ram_budget:3*1024**3,runtime_ram_budget:1536*1024**2,disk_budget:5*1024**3};
+}
+async function veCapture(program,args,name,options={}) {
+ const child=spawn(program,args,{...options,stdio:['ignore','pipe','pipe']});
+ let stdout='',stderr='';child.stdout.on('data',b=>stdout+=b);child.stderr.on('data',b=>stderr+=b);
+ const status=await new Promise((ok,reject)=>{child.once('error',reject);child.once('exit',ok)});
+ const result={stdout,stderr,status,signal:child.signalCode};
+ await writeFile(resolve(root,name+'.stdout'),result.stdout??'');await writeFile(resolve(root,name+'.stderr'),result.stderr??'');
+ await writeFile(resolve(root,name+'.command.json'),JSON.stringify({program,args,status:result.status,signal:result.signal,error:result.error?.message,at:new Date().toISOString()},null,2));
+ return result;
+}
+async function veTraffic(nativeFile, prefix, launch, stop) {
+ const child=await launch(resolve(deps,veCase.core_version,'xray'),['run','-config',nativeFile],prefix);
+ await veWaitPort(veCase.ports.socks);
+ const result=await veCapture('curl',['--fail','--silent','--show-error','--max-time','5','--noproxy','','--proxy',`socks5h://127.0.0.1:${veCase.ports.socks}`,`http://127.0.0.1:${veCase.ports.marker}/marker`],prefix+'-curl');
+ await stop(child);return result;
+}
+async function veWaitPort(port) {
+ for(let n=0;n<100;n++) {try{const {createConnection}=await import('node:net');await new Promise((ok,reject)=>{const s=createConnection({host:'127.0.0.1',port},()=>{s.end();ok()});s.once('error',reject)});return}catch{await new Promise(r=>setTimeout(r,50))}}
+ throw Error('VE port did not become ready: '+port);
+}
+async function veSeam() {
+ const capacity=await veCapacity('before-seam');
+ await command('/usr/local/go/bin/go',['run','./tools/static-links-proof/prepare.go','ve-prepare',root,veInputPath,veCase.case_id]);
+ await writeFile(resolve(root,'capacity.json'),JSON.stringify(capacity,null,2));
+ await copyFile(veInputPath,resolve(root,'input.json'));await copyFile(veOraclePath,resolve(root,'oracle.json'));
+ const nativeFile=resolve(root,'seam-native.json');const nativeBytes=await readFile(nativeFile);
+ assert.deepEqual(JSON.parse(nativeBytes),veOracle.x.native);
+ const children=[];
+ const launch=async (program,args,name)=>{const {open}=await import('node:fs/promises');const log=await open(resolve(root,name+'.log'),'a',0o600);const p=spawn(program,args,{stdio:['ignore',log.fd,log.fd],detached:true});await log.close();children.push(p);await writeFile(resolve(root,name+'.pid.json'),JSON.stringify({pid:p.pid,uid:process.getuid(),program,args,purpose:name}));return p};
+ const stop=async p=>{if(p.exitCode!==null||p.signalCode!==null)return;process.kill(-p.pid,'SIGTERM');await new Promise(r=>p.once('exit',r))};
+ const {createServer}=await import('node:http');let hits=0;
+ const marker=createServer((req,res)=>{assert.equal(req.url,'/marker');hits++;res.end(veCase.marker)});
+ try {
+  await new Promise(r=>marker.listen(veCase.ports.marker,'127.0.0.1',r));
+  await launch(resolve(deps,veCase.core_version,'xray'),['run','-config',resolve(root,'prepared-core.json')],'server');
+  await veWaitPort(veCase.ports.inbound);
+  const good=await veTraffic(nativeFile,'original',launch,stop);assert.equal(good.status,0);assert.equal(good.stdout,veOracle.marker);
+  const wrong=JSON.parse(nativeBytes);wrong.outbounds[0].settings.encryption=veCase.wrong_public_encryption;
+  await writeFile(resolve(root,'wrong-native.json'),JSON.stringify(wrong,null,2)+'\n');await copyFile(resolve(root,'wrong-native.json'),nativeFile);
+  const beforeWrong=hits;const bad=await veTraffic(nativeFile,'wrong-public',launch,stop);assert.notEqual(bad.status,0);assert.equal(hits,beforeWrong);
+  await writeFile(nativeFile,nativeBytes);const restored=await veTraffic(nativeFile,'restored',launch,stop);assert.equal(restored.status,0);assert.equal(restored.stdout,veOracle.marker);assert.deepEqual(await readFile(nativeFile),nativeBytes);
+  await writeFile(resolve(root,'seam-proof.json'),JSON.stringify({case_id:veCase.case_id,core:veCase.core_version,original_status:good.status,wrong_status:bad.status,restored_status:restored.status,marker_hits:hits,native_sha256:createHash('sha256').update(nativeBytes).digest('hex'),only_public_key_changed:true,oracle_matches:true,scope:'real Compiled.JSON final through original F04/F06 native; direct Core server, normal Push/browser proof follows'},null,2));
+ } finally {for(const p of children.reverse())await stop(p);await new Promise(r=>marker.close(r));await writeFile(resolve(root,'cleanup.json'),JSON.stringify({...await veCapacity('after-seam'),children:children.map(p=>({pid:p.pid,exit:p.exitCode,signal:p.signalCode}))},null,2))}
 }

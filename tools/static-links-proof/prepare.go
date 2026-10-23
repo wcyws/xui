@@ -38,6 +38,7 @@ import (
 	"github.com/wcyws/xui/internal/controller/clients"
 	"github.com/wcyws/xui/internal/controller/credentials"
 	"github.com/wcyws/xui/internal/controller/drafts"
+	ex "github.com/wcyws/xui/internal/controller/export"
 	"github.com/wcyws/xui/internal/controller/nodes"
 	storeclients "github.com/wcyws/xui/internal/controller/store/clients"
 	storecore "github.com/wcyws/xui/internal/controller/store/core"
@@ -160,6 +161,10 @@ func nativeExpected(pin string) map[string]any {
 }
 
 func main() {
+	if len(os.Args) == 5 && strings.HasPrefix(os.Args[1], "ve-") {
+		veMain()
+		return
+	}
 	if len(os.Args) == 4 && strings.HasPrefix(os.Args[1], "all-clients-") {
 		allClientsFixture = true
 		input, err := os.ReadFile(os.Args[3])
@@ -644,4 +649,148 @@ func (s *proofSSH) session(channel ssh.Channel, requests <-chan *ssh.Request) {
 func (s *proofSSH) Filewrite(request *sftp.Request) (io.WriterAt, error) {
 	s.record("upload", request.Filepath)
 	return os.OpenFile(filepath.Join(s.root, "node", strings.TrimPrefix(request.Filepath, "/")), os.O_CREATE|os.O_WRONLY|os.O_TRUNC, 0600)
+}
+
+// VECase is an external, literal input; expected public/native bytes live in a
+// separate oracle and are never computed by this preparation executable.
+type VECase struct {
+	CaseID      string `json:"case_id"`
+	CoreVersion string `json:"core_version"`
+	NodeID      string `json:"node_id"`
+	NodeAlias   string `json:"node_alias"`
+	Client      struct {
+		ID                   string `json:"id"`
+		Name                 string `json:"name"`
+		Email                string `json:"email"`
+		VLESSUUID            string `json:"vless_uuid"`
+		HY2Auth              string `json:"hy2_auth"`
+		XrayUserStatIdentity string `json:"xray_user_stat_identity"`
+	} `json:"client"`
+	InboundID   string                                               `json:"inbound_id"`
+	Ports       struct{ SSH, HTTP, Inbound, API, Marker, Socks int } `json:"ports"`
+	DecryptionX string                                               `json:"decryption_x"`
+	DecryptionY string                                               `json:"decryption_y"`
+	WrongPublic string                                               `json:"wrong_public_encryption"`
+	Marker      string                                               `json:"marker"`
+	Document    drafts.Document                                      `json:"document"`
+	SecretKey   string                                               `json:"secret_key_base64"`
+}
+
+func veMain() {
+	mode, root, inputPath, caseID := os.Args[1], os.Args[2], os.Args[3], os.Args[4]
+	var input struct {
+		Schema string   `json:"schema"`
+		Cases  []VECase `json:"cases"`
+	}
+	data, err := os.ReadFile(inputPath)
+	must(err)
+	must(json.Unmarshal(data, &input))
+	if input.Schema != "xui-ve-proof/v1" {
+		panic("VE fixture schema required")
+	}
+	var c VECase
+	for _, item := range input.Cases {
+		if item.CaseID == caseID {
+			c = item
+		}
+	}
+	if c.CaseID == "" {
+		panic("VE case missing")
+	}
+	proofNode, proofClient, proofUUID, proofAuth, proofStat = c.NodeID, c.Client.ID, c.Client.VLESSUUID, c.Client.HY2Auth, c.Client.XrayUserStatIdentity
+	proofSSHPort, proofHTTPPort, proofAPIPort, proofMarkerPort = c.Ports.SSH, c.Ports.HTTP, c.Ports.API, c.Ports.Marker
+	proofCredential, proofSSHPassword = "ve-credential-"+c.CaseID, "ve-local-"+c.CaseID
+	root, err = filepath.Abs(root)
+	must(err)
+	if mode == "ve-ssh" {
+		serveProofSSH(root)
+		return
+	}
+	if mode == "ve-node-init" {
+		result := install.NewBootstrapper().InitNode(install.InitNodeConfig{Root: filepath.Join(root, "node"), NodeID: c.NodeID, StateDBPath: filepath.Join(root, "node/var/lib/xui/state.db"), AgentBinary: filepath.Join(root, "xnode-agent"), DryRun: true})
+		must(result.Err())
+		return
+	}
+	cwd, err := os.Getwd()
+	must(err)
+	if !strings.HasPrefix(root, filepath.Join(cwd, ".local/pm15-vless-encryption-2171")+string(os.PathSeparator)) {
+		panic("VE materials must stay in assigned task root")
+	}
+	ctx := context.Background()
+	if mode == "ve-prepare" {
+		if _, err := os.Lstat(root); !os.IsNotExist(err) {
+			panic("VE root must be new")
+		}
+		must(os.MkdirAll(filepath.Join(root, "node/var/lib/xui"), 0700))
+	}
+	cfg := app.ControllerConfig{DatabasePath: filepath.Join(root, "controller.db"), DatabaseBusyTimeout: 5 * time.Second}
+	db, err := app.OpenControllerDB(ctx, cfg)
+	must(err)
+	defer db.Close()
+	tx := storecore.NewTransactor(db)
+	cr := storeclients.NewRepository(db, tx)
+	dr := storedrafts.NewRepository(db, tx)
+	if mode == "ve-receipt" {
+		source, err := drafts.NewAppliedExportSourceReader(tx, dr, dr).ReadAppliedExportSource(ctx, c.NodeID)
+		must(err)
+		saved, err := drafts.NewPreviewService(tx, dr, cr).CompileFrozen(ctx, c.NodeID)
+		must(err)
+		writeJSON(filepath.Join(root, "persistent-applied.json"), source)
+		writeJSON(filepath.Join(root, "persistent-saved.json"), saved)
+		return
+	}
+	if mode != "ve-prepare" {
+		panic("unknown VE prepare mode")
+	}
+	_, err = app.RunControllerMigrations(ctx, db)
+	must(err)
+	key, err := base64.StdEncoding.DecodeString(c.SecretKey)
+	must(err)
+	codec := credentials.NewSecretCodec(key)
+	must(codec.Err())
+	write(filepath.Join(root, "secret-key"), []byte(c.SecretKey+"\n"))
+	secret := codec.Value().Encode([]byte(proofSSHPassword))
+	must(secret.Err())
+	_, err = storecredentials.NewRepository(db, tx).Create(ctx, credentials.SSHCredential{ID: proofCredential, Name: "VE local proof", Kind: credentials.CredentialKindPassword, Username: "static-proof", EncryptedSecret: secret.Value()})
+	must(err)
+	_, err = storenodes.NewRepository(db, tx).Create(ctx, nodes.Node{ID: c.NodeID, Alias: c.NodeAlias, Host: "127.0.0.1", SSHPort: c.Ports.SSH, CredentialID: proofCredential})
+	must(err)
+	_, err = clients.NewClientCreator(cr).CreateClient(ctx, clients.GlobalClient{ID: c.Client.ID, Name: c.Client.Name, Email: c.Client.Email, VLESSUUID: c.Client.VLESSUUID, HY2Auth: c.Client.HY2Auth, XrayUserStatIdentity: c.Client.XrayUserStatIdentity})
+	must(err)
+	binding := clients.NodeClientBinding{NodeID: c.NodeID, ClientID: c.Client.ID, InboundIDs: []string{c.InboundID}, Enabled: true}
+	_, err = clients.NewClientAssigner(cr).AssignClientToNode(ctx, binding)
+	must(err)
+	pr := storetraffic.NewRepository(db)
+	_, err = pr.PutNodeQuota(ctx, traffic.NodeQuotaPolicy{NodeID: c.NodeID, QuotaBytes: 1073741824, Mode: trafficpolicy.NodeUsageModeSumInOut})
+	must(err)
+	_, err = pr.PutClientPolicy(ctx, traffic.GlobalClientPolicy{ClientID: c.Client.ID, QuotaBytes: 1073741824, Enabled: true})
+	must(err)
+	doc := c.Document
+	_, err = drafts.NewPatchService(dr).PatchDraft(ctx, c.NodeID, drafts.Patch{Inbounds: &doc.Inbounds, Outbounds: &doc.Outbounds, Core: &doc.Core, RawPatch: &doc.RawPatch})
+	must(err)
+	preview := drafts.NewPreviewService(tx, dr, cr)
+	frozen, err := preview.CompileFrozen(ctx, c.NodeID)
+	must(err)
+	if frozen.Draft.LastAppliedRevision != "" {
+		panic("VE prepare must not mark applied")
+	}
+	writeJSON(filepath.Join(root, "prepared-frozen.json"), frozen)
+	write(filepath.Join(root, "prepared-core.json"), frozen.Compiled.JSON)
+	selection := ex.Selection{NodeID: c.NodeID, InboundID: c.InboundID, Advertised: ex.Advertised{Host: "127.0.0.1", Port: c.Ports.Inbound}}
+	request := ex.ExportRequest{ClientID: c.Client.ID, Source: "saved_draft", Format: "xray_json", LocalSOCKSPort: &c.Ports.Socks, Selection: []ex.Selection{selection}}
+	nr := storenodes.NewRepository(db, tx)
+	ledger := storetraffic.NewContributionRepository(db)
+	exporter := ex.NewService(cr, nr, traffic.NewClientNodeReader(cr, ledger), traffic.NewClientEligibilityService(pr, ledger), traffic.NewPolicyService(pr, nr, cr, nil, nil), nil, preview, nil)
+	result, err := exporter.ExportStaticSubscription(ctx, request)
+	must(err)
+	writeJSON(filepath.Join(root, "seam-result.json"), result)
+	if result.Artifact == nil {
+		panic("VE seam artifact missing")
+	}
+	write(filepath.Join(root, "seam-native.json"), []byte(result.Artifact.Content))
+	request.Source = "applied"
+	writeJSON(filepath.Join(root, "request.json"), request)
+	writeJSON(filepath.Join(root, "binding.json"), binding)
+	writeJSON(filepath.Join(root, "controller.json"), map[string]any{"database": map[string]any{"path": cfg.DatabasePath, "busy_timeout": "5s"}, "http": map[string]any{"enabled": true, "bind_address": "127.0.0.1", "port": c.Ports.HTTP}, "https": map[string]any{"enabled": false}, "secret_codec": map[string]any{"key_file": filepath.Join(root, "secret-key")}})
+	fmt.Println("VE external fixture compiled through original source/renderer/native; no revision/applied/Push")
 }
