@@ -1,5 +1,11 @@
 # PM16 表单 Reference
 
+## 原 Basic 显式 X25519 VLESS Encryption #2174
+
+本题来源取[唯一合同](workers/vless-encryption-generation.md)及catalog现有Xray/3x-ui条目的`vless_generation_2174_reference`。固定Xray `5ca6f4b7d4dc20a881d4330e498892697627ec0c` 的vlessenc/curve25519、ServerInstance.Init、ParsePadding/CreatPadding和conf真实caller已由本题原作者定向读取并按未变版本复用；当前继任不冒全文重读。直接调用XUI现有C15-F05，只采用官方X25519认证的native/600s dot格式及省略tuple的默认padding，消费处保MPL-2.0来源；不复制keygen/引Core库、不在浏览器做密码算法、无public twin。600s不是到期，省略tuple不是禁用padding。
+
+固定3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e` 的GetNewVlessEnc、mode/auth解析和真实modal调用仅用于行为比较：采用显式生成→待提交编辑→用户保存，不复制GPL代码、后台CLI、六选项、paired encryption、clear=none或默认seed。实际新随机链的验收与失败边界只取本题；旧#1953手填与#2171导出证明不扩大。
+
 ## 正常 WARP 向导 #2147
 
 [唯一合同](workers/warp-wizard.md)记录所用完整单元、必要适配与真实证明边界。PM本人完整读 fixed 3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e` 的 integration/warp.go、WarpModal.tsx、Go WireGuard util，并读 controller warp action / NewProxiedHTTPClient；所用核心文件/GPL原件与pinned Git blob逐一实核相同。直接移植注册/GET/单次HTTP及同次映射，调用现C15-F05改Std Base64；只去被移植单元自己的全局SetWarp，改ctx/安全错误/typed返回。GPL v3原许可随provider保留。不采用Plus/rotation/全局setting-proxy-fallback/fixed tag或最终JSON序列化，不删除XUI业务。
