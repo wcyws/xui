@@ -153,3 +153,27 @@ Push X后只正常Save Y，applied仍X完整native oracle，saved_draft为Y/unap
 首写容量原件`capacity-before-first-write.json`，每场capacity/每场运行前capacity-before-run及PID-owner记录；总预算5GiB磁盘、顺序build3GiB RAM、运行1536MiB，实际全包约1.4GiB。只使用本人新本地loopback资源，未连接两VM、动正常服务/旧lease或读取其他Role私有材料。各场process-cleanup/cleanup记录全部本题子进程终态、TCP/UDP32171..32178重bind及UDS无监听；最后`/tmp/xui-ve-2171-worker`残余lock/Chrome scratch完整移入本任务`short-root-retained/`，短alias已移除，`short-root-cleanup.json`保映射。DB/key/input/oracle/失败/source/binary全部原件保持。
 
 资源与树现交PM15-2171保全，目的为独立验收/必要返修/归档原件映射；解除条件由PM在验收合并及材料保全安排后精确处理本Worker树，不回收共享根/他Role资源。固定Core本地proot/service-command bridge只证明真实原链消费，不是宿主systemd/Bootstrap、公网部署、CA信任或新监测交付。PM独立验收、同产品分支/PR集成/current/catalog/merge/archive仍由PM负责，本Worker不预写其完成。
+
+## PM 独立验收结果
+
+PM15-2171 本人完整审最终产品、适用 spec/直接 provider、固定 Reference 相关方法及真实 caller、全部新增/改动 runnable source/input/assertion 与共同 serve/SSH/UDS/Core 路径；原 Worker 最终 clean detached `98c328ac32945f8da4552b55c77be303dc5bbb6e` 的首接缝与全部最终正常材料已逐项核对。首证据审查为 PM 本题 ignored 目录 `first-seam-review.json`，最终 Worker 原件审查为 `acceptance/worker-material-review.json`；两者不替代 PM 自己运行。
+
+派前标准库 oracle、独立 input 与完整 native expected 原封存零修订：input SHA256 `091dcaeefe9058fe875dccbfc6885b782f0eb4a5ce722a880cf8c000190f2f09`、expected SHA256 `85d93a0bccd9259e8fc2ba779d94a00268bf44b5486d059815fc9bb38338ff9d`。PM 使用不同 Node/Client/stat/key/marker 与 32271..32278 新本地端口，对调两认证的 Core 版本，在 clean 产品 `9318738b8081898f24478e661d235bb3df6fc761` 自构建完整正常 SPA/Controller/CLI/Agent 顺序亲跑。后续只整理文档；固定 head 审查核对实际运行的五代码材料原文/hash，精确最终 head/merge/main 取原 Issue/PR/消息箱。
+
+| PM 原件目录 | 官方 Core / 认证 | 实际 Push revision | 原 Blob SHA256 | export / 持久写 / 独立 poll 写 |
+|---|---|---|---|---|
+| `pm-juniper/` | 26.9.9 / X25519 | `3c2a5da61f33254ab0d3c59f14e35cba` | `8fb61abc6d922cb30da08ea182057dd614d4b70ed6cc4c68a9c37f43c7e872b5` | 13 / 0 / 11 |
+| `pm-saffron/` | 26.7.28 / ML-KEM768 | `f5390eb971e685da1423112ca5c781ea` | `34e747958de5390554d7eeb92ca386aa244461c50d7d4a7de2919114973bbd31` | 13 / 0 / 16 |
+
+两组均实际整体退出 0：正常 Xray Save/Compile、Clients 完整 Binding 与原显式 Push succeeded；完整 native 对象等独立 oracle、同次 preview/artifact/Blob 原字节相等，原 Blob 直接对应固定官方 Core 获各自 literal marker。只换 encryption 的 public key 后 curl 56 且无 marker，恢复原文件 curl 0/marker。Push X 后正常 Save Y，applied 仍 X Frozen/原 revision，saved_draft 为 Y/unapplied；同 DB-key 新 Controller PID 与每次新 browser/profile 回读仍保持。raw/Base64 与同次 URI 字节、标准 ZIP reader 解出的原 inner artifact bytes 一致；当前 Binding 禁用后所有格式/ZIP artifact 与 URI 均 null，精确 binding_disabled。每组只有一次原显式部署；export-stack 与 HTTP-goroutine 零持久写，默认 production poll 的独立写保持并单列，不用总写数推导导出副作用。服务端私钥/seed/decryption 未进入导出或诊断。
+
+PM 实际检查 `/usr/local/go/bin/go test ./internal/controller/export ./internal/controller/httpapi/export -count=1` 与 `node --check tools/static-links-proof/run.mjs` 均退出 0；两正常 proof 自构建包含完整 SPA、Go binary 与观察构建。完整命令、开始/结束与退出取 PM `acceptance/commands.json`/各 log。复跑仍用 Worker 已交参数入口，不手造 Blob 或从 renderer 倒填预期：
+
+```sh
+XUI_VE_SHORT_ROOT=/tmp/xui-ve-2171-pm node tools/static-links-proof/run.mjs ve-proof .local/pm15-vless-encryption-2171/pm-juniper http://127.0.0.1:32272 .local/pm15-vless-encryption-2171/intake/input.json .local/pm15-vless-encryption-2171/intake/expected.json Juniper
+XUI_VE_SHORT_ROOT=/tmp/xui-ve-2171-pm node tools/static-links-proof/run.mjs ve-proof .local/pm15-vless-encryption-2171/pm-saffron http://127.0.0.1:32272 .local/pm15-vless-encryption-2171/intake/input.json .local/pm15-vless-encryption-2171/intake/expected.json Saffron
+```
+
+上述是实际原运行命令；复跑须另选新输出目录并重新核本题容量/端口，不能覆盖已保原件。PM 汇总 `acceptance/pm-proof-summary.json` 逐项引用正常 Save/Compile/Binding/Push、五次原 native 与 Blob、wrong/restored 文件、immutable Frozen/saved、ZIP、trace、真实 source/binary manifest 和 cleanup；原始 input/oracle/source、失败材料、DB/key/binary/profile 全部留在各 assigned `.local/pm15-vless-encryption-2171/`。Worker/PM 题内进程均已退出，两套八 TCP/UDP 端口及 UDS 已核无本题监听；两个短 alias 的 scratch/lock 已原样移到各自 `short-root-retained/`，alias 已移除。
+
+PM 负责原 Worker 的业务 accept、原 thread 终态/archive、唯一 [PR2172](https://github.com/wcyws/xui/pull/2172)固定 head review/merge 与原件/树 owner 收口，完成事实和资源解除条件保存在原 Issue/消息箱及 PM `delivery.json`/`resource-retention.json`，不由本文预写。保留本地 proot/service-command bridge 的真实 SSH→CLI/UDS Agent→官方 Core 证明边界；没有 VM/旧 lease、宿主 systemd/Bootstrap、公共 CA/信任或新监测执行声明，原 none/HY2/transport/TLS/flow 与 Profile 等未交边界保持。

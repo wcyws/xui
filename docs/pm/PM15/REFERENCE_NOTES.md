@@ -9,7 +9,7 @@ PM15-2171 本人按 [唯一合同](workers/vless-encryption-export.md) 读取 fi
 | Xray26.7.28 `5ca6f4b7d4dc20a881d4330e498892697627ec0c` 与26.9.9 `52a412d9e2f5c2a5142b1b4e2ab3771dacb8b120`；vlessenc/curve25519/mlkem768 CLI、infra/conf/vless.go 两 Build 加密分支、ServerInstance.Init/ClientInstance.Init/ParsePadding、两 handler 的实际 Init caller | 直接采用官方解析及标准 crypto/ecdh、crypto/mlkem 公开派生；保模式和实际 key 顺序，采用官方0rtt/default client padding，不复制服务端 seconds/响应 padding。六个关键文件两版本同文；conf 差异只补 legacy vnext 向 transport 检查传值，本 native 用 flat settings。不引整个 Core 或自写密码算法。 |
 | 3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e`；GetNewVlessEnc/deriveVlessEncModes/parseVlessEncAuths、controller route/handler、InboundFormModal pair caller、SubService.genVlessLink/SubJsonService.genVless | 已有分享/native 消费 public encryption；XUI 从本次 final 派生即可。拒绝 paired store、新 generator endpoint/UI、GPL 业务/UI 复制、额外 Vision/transport 范围。 |
 
-PM 派前不同 Juniper/Saffron input/完整 native oracle 由独立标准库程序生成并封存；两个新官方发行包经 GitHub asset digest、实际 binary version/hash 核验，官方 CLI 的四次确定输入派生与原封存 public oracle 一致。此项只证明独立预期与来源，不替代最终产品握手、正常 Save/Push/原 Blob 或 PM 独立验收；运行与限制只在本题合同/Issue 记录。旧 raw/transport/native/ZIP 证据保持原版本，不冒充本题证明。
+PM 派前不同 Juniper/Saffron input/完整 native oracle 由独立标准库程序生成并封存；两个新官方发行包经 GitHub asset digest、实际 binary version/hash 核验，官方 CLI 的四次确定输入派生与原封存 public oracle 一致。源码实读与预期来源核对之外，PM 已以原封存输入、新 DB-key/profile 和自构建正常生产独立亲跑两组 Save/Push/原 Blob、真实握手/负控及同库重开通过，原 seal 零修订；实际原件、命令及限制只在[本题 PM 验收](workers/vless-encryption-export.md#pm-独立验收结果)/Issue 记录。旧 raw/transport/native/ZIP 证据保持原版本，不冒充本题证明。
 
 ## 普通 VLESS 整份保存配置复用 #2121
 
