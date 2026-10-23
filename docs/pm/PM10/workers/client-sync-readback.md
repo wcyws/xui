@@ -142,4 +142,12 @@ Worker 候选 SSH35200/inbound35201/API35202/local echo35203/Controller35204；P
 
 ## Worker 实现与证据
 
-待唯一 Worker 按实际提交、运行和限制填写；本句不表示已交付。
+本地实现 `89da8780`：原公开 F12 在原预读后登记一次，命名返回值的有限收尾按 exact Client/attempt 完成；每 Client 单行 2018 carrier。四处生产构造显式注入本代同库 Repository，旧三参数独立 caller 保持。原 safe cycle decoder 仅抽出 receipt/Node-Client-content 关联单元，原周期 codec/history 不变。附属纯 GET、REST guard、独立 ClientSyncPanel 挂正常 identity，直接导出/复用 PolicyResults.NodeResult，无伪 Saved wrapper。
+
+本次直接复用原资格 getter/C09-F07/原 F12 Run 与安全解析、观察的资格比较/精确 expiry、cycle 条件 SQL 与安全 decoder、正常 renderer。固定 Reference 实际 HEAD/逐文件 hash 与 Reviewer sources 完全匹配，原件 `.local/client-sync-worker-2168/reference-verification.json`：Xboard MIT `4f48e61a2cbc6db5338872b6bdb45ef954ec1256` 的 UniProxyController user/push/status、ServerService getAvailableUsers/processTraffic/touchNode、User isActive/isAvailable、Server lastCheckAt/lastPushAt/status；Remnawave backend AGPL-3.0-only `b22970cc88481a7e278b5767721672a18f8b2ada` 的 updateUser→Add/Remove handler→enqueue→node-users processor→Axios request/add/delete 及 start-node 结果状态段；3x-ui GPLv3 `2730e4d071ae7d05225d44930463fccfa89b630e` 的 update→UpdateByEmail/Update→UpdateInboundClient 完整方法、Node dirty/sync-state/pending、ReconcileNode/syncOne。外部无同拓扑有限逐 Client carrier 可直接移植，采用保存/通信/远端结果分工与 captured 条件更新比较，未复制外部代码；不移 cache/商业资格/在线 gate/BullMQ/Redis/dirty-retry。SQLite 官方 UPSERT/RETURNING 核到语句完成与结果发出/事务提交分开，本实现用 Exec 完成而非把 RETURNING 行当 commit。
+
+本地定向验证：正式 SQLite 两独立连接/F12 的 A晚完成/B complete与unknown、真实登记/完成 trigger失败及原 transport cause/诊断分工、原 Saved保留与 recovery本代同库、null/[]、纳秒 expiry/完整旧目标、存储严格解码/关联/重开、旧非零库2018前向迁移、HTTP500无data/明确恢复、GET query_only、REST与组件Client/API ABA/卸载、原PolicyEntry组件/TypeScript/normal Web及嵌入正常 Controller build 均已通过。全部命令/退出与 stdout/stderr 在 `.local/client-sync-worker-2168/validation/`、`assets/`。开发中 ApiError 测试字段错误、异步 act 等待方式错误、首次缺 tsc/paramiko已修复；失败原件/环境安装记录保留，未混作产品成功。router原基线78断言按 PM 指令窄修为本题92，迁移精确list/table仅加2018/本表。
+
+可运行材料四文件在 `tools/client-sync-proof/`：原 preparation/正常 binary 与完整 schema-typed-row-BLOB snapshot直接复用，资源只用新 child/私有 mount；所有 direct writer 先入 child、核 membership/charge 后首写，private SSH后代继承。独立 Tern input/oracle/binary/source hashes、实际文件/过程预算及完整 setup/cleanup源码在本树 `.local/client-sync-worker-2168/budget-*`。本地预算：setup文件峰值122918158 bytes、动态16MiB、过程估算144MiB，合计273913102 bytes，选384MiB memory/192MiB tmpfs/swap0/pids96；真实现场须 fresh MemAvailable至少536870912 bytes并测实际charge/峰值。
+
+远端 lease 尚未持有，未发生本题 Node 写入；以上本地 SQL/装配与正常 build 不当 Node 现场验收。剩余：PM fresh交lease后运行正常生产/UI/真实Node链与同库重开、保存全部原件并精确排空/交回lease，再填写最终交付。
