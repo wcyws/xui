@@ -16,9 +16,9 @@ PM16-2174 直属稳定 SUPERVISOR，唯一 integrating PM；唯一正式 WORKER-
 
 ## 实际身份、版本和通信
 
-当前PM为capi thread `01a168ae-07e5-7293-b6c2-0c1732ac39cf`，沿原decision2408唯一result实际换绑；稳定parent SUPERVISOR为capi `01a16821-e570-7e52-bbb8-a680a60a8215`。自有HOME=/home/capi、CODEX_HOME=/home/capi/.codex，Astra/medium never/full；首status确认原创建区间，takeover-complete2410已由直属处理。原PM01a16892自然completed/error=null、空队列、archive complete。身份/理解/绑定取 `/work/xui/.local/supervisor-capi-succession-2174-20261023/pm-succession-2408/`，原2174/唯一branch不变。
+当前PM为capi thread `01a168c0-4475-73e3-859b-480c9c71cfe2`，沿原decision2418唯一result实际换绑；稳定parent SUPERVISOR为capi `01a16821-e570-7e52-bbb8-a680a60a8215`。自有HOME=/home/capi、CODEX_HOME=/home/capi/.codex，Astra/medium never/full；首status确认创建区间，takeover-complete2423及原2418由直属据实处理。原PM01a168ae latest01a168c2自然completed/error=null、空queue、archive complete；原请求/身份/理解入口为 `/work/xui/.local/supervisor-capi-succession-2174-20261023/pm-succession-2418/`，不得重用旧2408 result或重复finish。
 
-本任第一可交清点原IPC前提及2406唯一Worker接管已闭合，亲验前有界续任已记录；Cedarwave新场首Blob RED触发其失效点，现登记2418同任务安全交回，完整结果和收口目标不缩减。原2406继任capi01a168b4已实际换绑，旧任自然completed/error=null、空queue及archive complete；PM已用原生产入口核原uds/lock的mode和UID，详情取下方当前接续。2371仍未accepted，无产品PR或delivered，root旧任无新业务。
+本任首接续是原Cedarwave新首Blob28的原件差异判断，完整独立亲验/唯一PR/current/catalog/下级资源及Issue收口目标保持。原IPC及2406唯一Worker接管按准确版本复用。Worker01a168b4已以2420交回同runner观察材料/控制权，本任明确不再新增诊断；latest01a168b4-7795自然completed/error=null、原指令handled。2371仍未accepted，未建产品PR；不因换PM机械创建Worker，必要新增约定材料才按其区间和原链决定同任务接续。
 
 以下为原2334/2344阶段历史事实，非本capi任期新执行；当前Worker只以“PM当前接续”中的2406实际绑定为准。框架 `7d80a3cae944fe392bf24f05e423272109c17bb1` 已在原分支 merge 为 `7a644cde200edeb888e8e0fd993c2e2c2b79f3be`。唯一 Worker 已沿2334实际换绑至 `01a167be-1ea7-79e1-af51-0eac13cc0cb7`，旧Worker归档，保持Sol/high；原WIP `6e7c6674`未集成/未验。Worker已实际merge PM `0e06d92d`为`8718ab31`、`2a7e16b8`为`44b892fe`，末节证据提交`297dfdc9`。原两个失败场仅到IPC readiness；其blocked2344及本任资源路径决定见下方，不当生成主链证明。
 原首次PM的阅读记录如下，本任实际阅读/复用/缺项以successor-understanding及最新source-review-handoff为准：按 docs/README→USER_REQUIREMENTS→DELIVERY→PM_INDEX/PM16/本合同读取；完整适用 PRODUCT 的中心 Draft/显式 Save-Push/身份不变、CONFIG_FIELDS VLESS 协议字段、ARCHITECTURE 单一生成链、原 [Basic](inbound-basic-form.md)、[VLESS 协议](inbound-vless-protocol-form.md)、[REALITY](inbound-reality-form.md)、[provider](../../PM06/workers/reality-keypair-form.md)、[原导出](../../PM15/workers/vless-encryption-export.md) 的当前合同和已接受结果。catalog 精确 C29-F04/F05、C15-F05/F08、C12-F09、C24-F02/F06 及既有调用边；只读依赖，不全量扫旧史。
@@ -102,19 +102,19 @@ PM独立审最终spec/diff/provider及全部新增source/input/assertion，使�
 
 ## PM 当前接续与剩余项
 
-最新唯一接续为PM题内 `.local/vless-encryption-generation/pm2408-handoff.md`，含本任精确已核范围/新RED/控制权及下一动作；旧源审仍按指定2385/source-review-handoff准确未变范围复用，不重列已闭合Cedarwave/Page/F04/spec-caller/build/proot源审缺项。334仅归档文件数，双方固定proot源码均25dc6a3134891f98a79f57ce1c2c1b23ff15cad1、各自题内deps。原Cedarwave输入/template/oracle/key本任六seal再次全hash一致。
+原2408交回事实取题内 `pm2408-handoff.md`；本任2418首接续判断取 `pm2418-difference-decision.md` 与 `pm2418-original-differences.json`。已验来源按2385/source-review-handoff准确未变范围复用，不重读历代包；固定proot25dc6a3134891f98a79f57ce1c2c1b23ff15cad1的334为源文件数。Cedarwave全部原封存/两场RED和WorkerMaple旧成果保持。
 
-本任完成原IPC前提：只改原Worker uds/s.lock为UID1002/0700与0600，GID/inode/内容及74原件不变，capi实际原ListenUnixSocket/Close通过。2406唯一Worker01a168b4实际接管/旧01a168a2自然completed/error=null空queue/archive complete已核，2406与2413已handle。Maple唯一新场全链及最小观察exit0，PM核原argv/source与23fbfc10/真实curl literal及负控56/cleanup，checkpoint2415已处理；文档1b6e4359已由Worker正常merge2748c4c并回执2417。新任仅收束当前原件/文档/资源，pm2418-finish-current-material-only明确不为PM新RED扩诊断或新场；最终交付/自然终态由下一PM沿原事件核，2371未accepted。
+2420完整verification/reflection/handoff/source/resources已读，最新manifest实际1506项逐size/hash一致（此前摘要1505仅历史数量）。原Maple同runnerGREEN、首/第二/恢复Blob0、独立wrong-public56无marker、Y-onlySave/全库/normal poll按原件及准确版本复用，不是PM Cedarwave已验。原IPC parent/lock修复只证明准入，不解释业务超时。
 
-PM已审并集成23fbfc10相对efda的27行同runner观察，其余六源保持。本人唯一pm-2408-cedarwave-01正常embedded SPA/Controller/CLI/Agent构建、真实Generate-Cancel/X Set/Submit-Save/同DB-key新PID-profile密码回读/完整Compile/网页Push/原applied native Blob oracle通过；首Blob curl28无marker，后续第二Blob/独立wrong-public与原Blob恢复/Y-onlySave/最终receipt未运行，两定向tests与独立npm build未做。direct marker0，代理SOCKS grant后GET5002ms/0bytes，marker仅direct事件、loop最大gap97ms；有新增观察但原因未知，不能用Maple成功或IPC准入冒完整PM亲验/解释旧v3 curl52。
+本任将两方完整active.json与各自Compile-X逐对象核相等，并比较active/native全部结构：除身份/tag/端口/随机参数外，额外配置结构差异是Freedom finalRules。Cedarwave为settings={}，Maple明确allow本场TCP127.0.0.1:32844。PM49次TCP观察显示双向字节而marker仅direct事件、loop97ms；这些不能推定VLESS握手/路由成功。原curl28与旧v3 curl52不混同。
 
-本人新RED已触发下方亲验前明确失效点，继续需新差异定位/可能材料返修，缺充分依据将长链源审/资源/接续/运行上下文扩成新实验；登记decision2418并停新增，唯一下级控制权及原件交下一可靠PM。新150非profile原件manifest、源码/argv/env/构建/失败/前后metadata与资源均在pm2408-handoff入口；fresh全部recordedPID/Core、32740..32747 TCPUDP/UDS已退出，仅移除本次alias，key/profile/deps/旧树全保留。无PR/接受/delivered，旧失败与2352/2369决定不重开。
+本人定向亲读固定Core5ca6f4b7：VLESS上下文Name=vless，Freedom默认block私网且含127/8，用户finalRules优先；命中block在dial前静默丢数据30..90秒。因此原封Cedarwave正常链也会阻断其TCP127.0.0.1:32744 marker；静态行为足以揭示封存输入与必达marker的冲突，但本场warning日志没有命中分支，尚未动态验证根因。准确源段/hash及原件差异均在上述判断入口，不能冒新运行GREEN。
 
-最后仍需根据本场新连接/users/marker/loop观察完成必要材料，再原Cedarwave同runner完整独立亲验/两tests和独立build；原唯一产品PR/current/catalog/review/merge、Worker验收归档/新资源/Issue2174及永久tracking5收口后PM才delivered。10917f94三catalog授权字段/F04四Paths镜像和单task有效，CSV永久owner/active_owned_paths/C15-F05 task不变。manual2384非PM停令/审批条件，原目标持续由同任务接续完成。
+decision2425沿直属请求处理明确“Cedarwave input/template/oracle/key零改”与此必要前提的冲突：建议保留所有原封存/RED，另版仅在同一Freedom增精确marker allow及派前独立template对应Document/compiled镜像，key/native/oracle/生成随机位置/产品源不变。收到该例外明确决定前不改封存、不新场、不改Core默认策略；其余不依赖输入的最小checks可继续。无新API/ID/public twin/自动SavePush/业务删除，无第二环境/版本/矩阵；原F04四Paths已补，不增运行门槛。
 
-**2408第一接续点反思：** IPC原parent/lock真实准入及2406唯一换绑已闭合，达到创建者要求的首个可交清点。本任有界续到当前唯一Maple场的观察/必要材料判断，不预先延伸到本人新运行。连续性收益是刚亲核原生产检查、两个原对象的精确修复及27行同runner观察，能直接对照此场是否越过前提及其新证据，避免拆开这条短核验链。可靠性依据是原授权/八路径/两方封存/固定proot版本/真实binding均对齐，PM未运行新Blob、2371未accepted，旧curl28/curl52与业务前RED仍分清；334文件数歧义已原位纠正，无第二依赖版本。失效点是再次业务前环境修复、新增版本/范围或明显材料增长、观察仍需多轮无结论实验、上下文承压；到点准确同任务交回。收到本场材料后、进入原Cedarwave亲验前重核具体连续性，不以本次理由无限续任。
+**2418第一接续点反思：** 已交清最新观察与完整实际配置差异、固定官方默认分支及下一必要动作，只有界继续该冲突的准确处理及独立最小组件checks结果，不先扩新实验。具体收益是刚读两方完整active/native结构和官方默认分支，可直接保留唯一语义差量与未动态验证边界，避免恢复时混同IPC/Maple/旧curl52；原授权/单写者/封存/Worker已交回与2371未accepted均对齐，没有多轮恢复或新环境。新的封存例外须直属明确，进入本人亲验前再核适任性；若需多环境/版本或无结论材料增长、上下文不能可靠承载，则准确同任务交回，不以完整目标未完无限续任。
 
-**2408亲验前反思：** 本次Maple唯一观察场exit0，PM已核实际原三份成功curl的literal marker、wrong-public exit56/空输出、原调用argv/source receipt与23fbfc10一致及cleanup；原curl28/curl52未复现且因果未知，不据此宣称修复。新增仅既审27行观察，无新产品源/输入/版本，Worker只做材料收口。原第一段已完成，本任继续只到原封Cedarwave同runner一场完整亲验及其最小tests/build结果判断。具体收益是刚完成原IPC/同runner新观察的源核与版本衔接，并已确认本人六封存/efda七源/原deps与UDS前提，可将这条短核验链直接接到独立反证，避免交回后重复恢复刚确认的准入和证据边界。可靠性依据是仅局部新增观察、没有第二环境修复/输入变化，原PM首场半链与Worker新全链/PM未验边界明确。只在Worker运行退出、资源/构建不冲突且原版本核实后执行；若本人新场RED、需要新环境或材料返修、来源矛盾/上下文承压则停止扩展，保全并按实际失效点安全交回，不盲重复取GREEN。亲验与最小checks通过后，再核最终PR/current收口的本任适任性。
+本任两定向组件tests与独立`npm run build`已串行exit0，精确命令/日志见题内`pm2418-checks.json`；未修改产品源，不替代Cedarwave运行。最终仍需完整Cedarwave独立亲验（原Blob literal、第二连接、独立wrong-public及原Blob恢复、Y仅Save savedY/appliedX、全库差量/normal poll）、同唯一产品PR/current/catalog/review/merge、Worker接受归档/题内资源/Issue2174及5收口后PM delivered；Supervisor独立接受。manual2384不构成PM停令/审批门槛。
 
 下列2352至2377为对应历史PM任期的已决/阅读与交回事实，“本任”指该记录当时作者，不转称本capi任期亲验。
 

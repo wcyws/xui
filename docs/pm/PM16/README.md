@@ -6,7 +6,7 @@
 
 本任 scope 仅2174完整能力的合同、唯一Worker、PM独立新随机链亲验、同一PR/current/catalog及子链新资源收口；end_condition 为完整delivered且原件/剩余owner交清，不承接另一能力，续任依据不足则同任务安全交回；review_triggers 为证明或失败矩阵扩张、反复返修/恢复、provider/资源变化、长对话多轮判断/上下文承压、混淆2171或owner。已集成框架 `7d80a3cae944fe392bf24f05e423272109c17bb1`（本分支merge `7a644cde`）。
 
-PM当前capi01a168ae本任已闭合原IPC parent/lock准入与2406唯一Worker实际接管；Maple同runner新场全链通过，2371仍未accepted。PM原封Cedarwave新场正常生成/保存/回读/Compile/网页Push/Blob-oracle后首Blob再次curl28，无marker；direct marker0且已保全新增连接/users/loop观察，精确原因未知，不与旧v3 curl52或三业务前RED混同。本人新场RED命中亲验前明确失效点，已登记同任务交回2418，停止新增诊断/运行/接受。全部进程/端口/UDS退出，仅本次alias移除，150非profile原件及key/profile/deps/旧树保持。最新唯一接续为题内pm2408-handoff.md；[原合同当前接续](workers/vless-encryption-generation.md#pm-当前接续与剩余项)保持完整Cedarwave亲验/唯一产品PR/current/catalog/Worker与资源/Issue2174及5收口目标，未delivered，无用户审批缺项。
+当前PM2418已实际接管原2174，前任自然终态/空queue及归档交清；唯一Worker2420已返回原Maple全链GREEN和观察材料，2371仍未accepted。PM原Cedarwave两场首Blob28尚未亲验通过；最新完整配置差异表明其Freedom缺本机marker allow，固定官方Core默认阻断VLESS到127/8，这与封存零改要求存在具体证明前提冲突。源/原件及最小另版建议已沿decision2425交直属处理，不擅改封存/生产策略，不新实验矩阵；[原合同当前接续](workers/vless-encryption-generation.md#pm-当前接续与剩余项)保留完整独立亲验/唯一产品PR/current/catalog/Worker资源及Issue2174/#5收口。
 
 ## 已交结果：正常 WARP 向导与真实出口 #2147
 
