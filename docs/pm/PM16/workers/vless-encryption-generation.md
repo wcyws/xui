@@ -16,11 +16,9 @@ PM16-2174 直属稳定 SUPERVISOR，唯一 integrating PM；唯一正式 WORKER-
 
 ## 实际身份、版本和通信
 
-当前 PM thread `01a167b9-f391-79d2-9711-044bd320edd1`，首 turn `01a167b9-f3fe-75f1-939d-6deb0cdce2cb`，沿 decision2328 唯一结果实际换绑，旧 PM 已归档。实际 `gpt-6-astra/medium`、never/full、root 自有环境，沿 capacity2325 不自动降回默认；旧 Sol/max 容量失败原件保留。身份/非辅助/持久列表及三字段区间见 assigned `.local/vless-encryption-generation/successor-identity.json` 与同目录 `successor-understanding.md`。本任已核原区间，无新能力授权。
+当前 PM thread `01a167c5-6924-7360-8c3d-df8a2a02941c`，首 turn `01a167c5-698d-7060-a752-64a614d77c3b`，沿 decision2341 唯一结果实际换绑，旧 PM 归档 complete；稳定 parent SUPERVISOR。实际 `gpt-6-astra/medium`、never/full、root 自有环境，沿最近配置不降档。身份/非辅助/持久列表、理解与本任区间、实际绑定及归档分别取 assigned `.local/vless-encryption-generation/pm-successor-2341-{identity.json,understanding.md,binding.json}`。
 
-框架 `7d80a3cae944fe392bf24f05e423272109c17bb1` 已在原分支 merge 为 `7a644cde200edeb888e8e0fd993c2e2c2b79f3be`，变化适用章节已完整读；只明确所有Role及独立根会话的提示覆盖，未声称hook信任/注入，不依赖hook执行区间规则。
-
-唯一 Worker 原 thread 已 completed/空队列，decision2334 同任务交回，未验WIP `6e7c6674` 保全在原detached树；两新场仅IPC readiness失败，未到生成API/Save/Push。完整交回及资源原件取Worker `.local/vless-encryption-generation/handoff.json` 和 `resource-manifest.json`。PM fresh核原进程PID退出、两方端口可绑定、题内UDS无监听及alias已移除，见本人 `successor-resource-preflight.json`；不是未来运行准入。按2334安排唯一同任务 `gpt-6.1-sol/high` 继任，最近配置无能力问题证据、失败为原环境接缝，保持档位和原区间。原Worker实际换绑后才handle2334，不能接受未验WIP。
+框架 `7d80a3cae944fe392bf24f05e423272109c17bb1` 已在原分支 merge 为 `7a644cde200edeb888e8e0fd993c2e2c2b79f3be`。唯一 Worker 已沿2334实际换绑至 `01a167be-1ea7-79e1-af51-0eac13cc0cb7`，旧Worker归档，保持Sol/high；原WIP `6e7c6674`未集成/未验。Worker已实际merge PM `0e06d92d`为`8718ab31`、`2a7e16b8`为`44b892fe`，末节证据提交`297dfdc9`。原两个失败场仅到IPC readiness；其blocked2344及本任资源路径决定见下方，不当生成主链证明。
 首次按 docs/README→USER_REQUIREMENTS→DELIVERY→PM_INDEX/PM16/本合同读取；完整适用 PRODUCT 的中心 Draft/显式 Save-Push/身份不变、CONFIG_FIELDS VLESS 协议字段、ARCHITECTURE 单一生成链、原 [Basic](inbound-basic-form.md)、[VLESS 协议](inbound-vless-protocol-form.md)、[REALITY](inbound-reality-form.md)、[provider](../../PM06/workers/reality-keypair-form.md)、[原导出](../../PM15/workers/vless-encryption-export.md) 的当前合同和已接受结果。catalog 精确 C29-F04/F05、C15-F05/F08、C12-F09、C24-F02/F06 及既有调用边；只读依赖，不全量扫旧史。
 
 首次核实际 thread/非空 turn/model/权限、root HOME/CODEX_HOME、assigned detached/HEAD/clean 和按 cwd 的持久列表后 report status。通信仅统一 `/work/xui/tools/role-mailbox/role-mailbox --db /work/xui/.local/role-mailbox/state.sqlite3`；双方以本人 role 对稳定 parent，WORKFLOW 回执/报告/管理者/创建规则生效，禁止私发旧 thread/直读 DB。Worker 首 checkpoint 为真实生成完整主链首证据，继续必要余项，不等审批。普通技术按固定 Reference 自主，真实越权/关键业务沿 Worker→PM→SUPERVISOR。
@@ -68,7 +66,7 @@ PM 同唯一产品 PR 维护 allowlist 指定的 PM16 README/PLAN/REFERENCE_NOTE
 
 2026-10-23T07:16:46Z PM 新核 root uid0、MemAvailable 6770348kB、可用磁盘1919649112064bytes；PM 32740..32747、Worker32840..32847各TCP/UDP可绑定，系统 go/node/npm/proot/google-chrome/ssh/curl/unzip可用。完整进程归属及事实在 PM `.local/vless-encryption-generation/resource-preflight.json`，不是未来运行准入；Worker/PM各运行前重核，重构建/运行串行，不能占旧端口/资源。
 
-两方依次端口为 SSH/HTTP/Inbound/API/Marker/Socks、后两为本骨架辅助。短 alias 仅 `/work/xui/.local/vg2174p`、`/work/xui/.local/vg2174w`，目标各自 assigned `.local/vless-encryption-generation/short`，全新创建、UDS s/cm小于108bytes；严禁旧/tmp短根或复用旧deps。输出 `runs/<new-name>` 必须全新，失败原件保留，不覆盖；依赖 `.local/vless-encryption-generation/deps`，Core仅26.7.28，官方zip既有SHA256 `8195d909f1109b8f3d99eefe401a3c451d7bf4af71f24d3815420f77e5dd2a40`。任何容量不足先原链收敛，不借旧VM。
+两方依次端口为 SSH/HTTP/Inbound/API/Marker/Socks、后两为本骨架辅助。短 alias 仅 `/work/xui/.local/vg2174p`、`/work/xui/.local/vg2174w`：PM目标仍为本人 assigned `.local/vless-encryption-generation/short`；Worker目标按blocked2344最小修正为本人 assigned `.local/vless-encryption-generation` 根。UDS均放目标下真实 `uds/` 目录，socket名 `s`/`cm`；核展开真实路径小于108bytes（Worker106/107，PM105/106）。Worker旧short与全部失败原件保留，不移动删除；仅在无本题活动监听/进程后更换本题alias。严禁旧/tmp短根或复用旧deps。输出 `runs/<new-name>` 必须全新，失败原件保留，不覆盖；依赖 `.local/vless-encryption-generation/deps`，Core仅26.7.28，官方zip既有SHA256 `8195d909f1109b8f3d99eefe401a3c451d7bf4af71f24d3815420f77e5dd2a40`。任何容量不足先原链收敛，不借旧VM。
 
 PM 独立 Cedarwave 完整 input/Document/Client/stat/Binding/marker/ports/新32字节DB key、native完整模板和 compiled Config完整literal、手填合法Y均已在派前封存，初始decryption=none。地址为 PM assigned `.local/vless-encryption-generation/intake/`：input.json `d53b5b166dd63b676f23316c3a3e542f5ff1f87d9523efa9b221b93732cab3b5`；expected-template.json `bcd2915459486c6930d6e57359b511c25e401ea043c64b942cff9264056c4c1e`；oracle.go `cac33d6967b661e34bb6bb80ae08460bd8bb04b8c35cb7239a7b8e43357a37fa`。seal.json含全部作者材料hash。原输入基线ad273e10；框架ff无产品变化、不重新生成key或修订预期。
 
@@ -100,21 +98,17 @@ PM以同入口换本人32741、alias、intake和Cedarwave，不长期重写实�
 
 PM独立审最终spec/diff/provider及全部新增source/input/assertion，使用派前本人封存与新profile/DB/key自构建，完成上列关键链。唯一产品PR精确head review/merge、Worker accept/归档、题内资源退出、Issue/#5及获准current/catalog同PR闭合后向SUPERVISOR delivered；checkpoint不等待审批。原失败/旧2171接受范围准确保留。远端产品head合并后核删除，本地树/refs有原件用途保留owner与解除条件。无独立工作且确需Worker结果时按DELIVERY登记依赖自然结束turn，由原消息箱接续，不轮询/重派。
 
-## PM 当前段交回
+## PM 当前接续与剩余项
 
-2026-10-23 本任 `01a167b9-f391-79d2-9711-044bd320edd1` 已完成原decision2328实际接手、旧PM归档、原Worker2334唯一同任务继任及框架真实接入。本次跨两级执行权/配置/资源核验、合同与初步WIP审阅，较大历史输出曾截断，已按语义单元补必要来源但完整终审尚未开始。此时反思原区间：下一大段是Worker首主链判断、全source/input/assertion终审、current/catalog及PM亲验；没有未落盘且必须本任连续处理的设计或在途实验。已核与未核可清楚交开，现优先同任务安全交回，不以目标未完或Worker运行延长本任。停止新增业务判断，保全后由SUPERVISOR安排唯一PM继任；不是delivered或产品失败。
+decision2341已实际换绑及旧PM归档，前任完整交回保于`2a7e16b8`的本节及本地`handoff-worker-2344.md`，不复制历代流水。原2328/2334交接及旧任归档已交；原WIP、Cedarwave/Maple seal、旧两失败和全部资源按原入口保全。本人首状态核对创建请求三字段：仅2174原能力，完整delivered或无充分续任依据时交回，不接另一能力。
 
-本任原件在 assigned `.local/vless-encryption-generation/`：successor-identity.json/understanding.md为本人身份和区间；worker-succession-2334/request.json与result.json为唯一Worker接续；persistent-list.json和archive-verification.json证明新任持久列表及旧Worker精确归档。原PM2328唯一result仍位于Supervisor原目录，takeover-complete2337已报告，原PM归档complete。新Worker真实thread `01a167be-1ea7-79e1-af51-0eac13cc0cb7`、首turn `01a167be-1f1a-7c20-8b7d-a4610492a012`，实核Sol/high never/full、active/error=null；其2339换绑回执已核，2334/2339已handle，未accept。
+blocked2344的独立判断：本人完整读Worker finding/check/probe及探针源码，测得Worker旧short/uds/s、cm为112/113字节，short/s、cm仍108/109；仅alias目标移至本人题内根并保真实uds目录即106/107。亲读官方PRoot v5.1.0 `src/syscall/socket.c`完整translate_socketcall_enter：超过sun_path容量会临时映射路径；原IPC `validateParent`/`validateParentInfo`要求直接parent真实目录。批准上述本题新路径最小修正，不改IPC产品、不增端口/依赖/VM或旧资源权限；Worker先fresh资源核及同接缝成功后继续首主链。探针反证尚不证明修正后运行成功。独立证据见本人 `.local/vless-encryption-generation/pm-2344-decision.md`。
 
-PM框架merge `7a644cde` 含main `7d80a3ca`，Worker实际merge `30ebf0e` 含PM `8c713533`与该框架。PM后续 `54ce2336`修正证据路由/PLAN当前任务、`0e06d92d`整理原1953及provider窄合同引用，已push；指令 `pm2174-current-0e06d92d` 已向新Worker accepted/steer，尚待本人handled/实际集成，不把投递当集成。最新工作区间/提醒及PM接手身份已在同指令告知，不需唤醒旧任。原旧2329/2331回执未handle只是旧取版记录，其0dc0c339已由Git与原2331核实。
+本次反思触发为接手后的首UDS接缝/具体资源路径修正；只续到该最小决定送达与首真实生成主链判断。连续性收益是刚核原合同、proot/IPC与精确路径，修正无需拆断或重建运行入口；当前授权/单写者/未验WIP/旧2171证明边界清楚，尚未运行或接受产品。若修正仍失败导致环境/矩阵扩张，或需改变provider/授权、反复恢复/上下文承压，此理由失效，当时重核或交回，不把未完成当续任依据。
 
-原Worker未验WIP `6e7c6674` 未cherry-pick或接受；原两失败/Maple seal全部保全。本人本轮已读该提交完整diff、真实keypair provider/HTTP全文、REST方法/装配/路由，固定Xray26.7.28 vlessenc.go/curve25519.go全文；初步意见在 `wip-review.md`。这不等于所有运行source全文、全部Reference相关方法或catalog审核。下一任先核新Worker当前状态/首真实主链与完整材料，再完整审最终spec/diff/provider及所有新增source/input/assertion；缺材料交同一未accepted Worker补，不重建或由PM长期补实验室。普通技术由Worker先处理原proot/UDS接缝，资源/路径冲突仍报稳定PM。
+下一动作：同一Worker按修订合同继续首真实随机主链及完整可运行材料，PM独立审最终spec/diff/provider与全部新增source/input/assertion，使用派前Cedarwave唯一input/template/oracle新环境亲验。缺材料交同一未accepted Worker补，不由PM长期重写入口。初步`wip-review.md`不是最终接受，catalog大输出未全文核，须按本题字段/语义单元补完整审核。
 
-PM派前Cedarwave input/template/oracle/seal未修改，intake仍唯一原件；只用本次API随机private与独立ecdh public替换预封随机位，禁止产品反填expected。本人没有产品运行或新生成证据，没有新build进程/alias/UDS/业务API；fresh资源前置见successor-resource-preflight.json，不当未来运行许可。Worker运行资源按其新manifest，重构建串行；旧VM/443/DNS/CA/ACME/fixtures/lease/trees/refs全保全。
-
-PM剩余current包括WEB、PM06 README、STATUS/ARCHITECTURE、catalog三行CSV/MD、API_COMMANDS和reference_manifest准确更新；已经修改的合同/PLAN/Reference/provider窄引用仍需最终正文核对。未读全catalog/大历史文档，不据截断输出宣称完成。唯一产品PR未建，Issue2174仍open；Issue/#5冻结/进度评论尚未补。最终必须本人独立派前输入/新DB-key-profile自构建亲跑、精确head唯一PR/review/merge、Worker业务接受与归档、题内新资源退出及current/Issue/#5闭合，全部完成才delivered。2171/2173接受范围不重开。
-
-本人当前仅完成本交回文件提交/push与通知，随后自然结束，无未提交产品写入或运行命令。新Worker独占原八路径/合同末节继续在途工作；PM侧current/catalog及验收控制权交同任务PM继任。前任历史交回保留在0dc0c339及原handoff-worker-delta.md，不重新复制成第二权威。归档机械尾项不阻已交清执行权后的推进。
+PM剩余current包括WEB、PM06 README、STATUS/ARCHITECTURE、catalog三行CSV/MD、API_COMMANDS和reference_manifest；已改合同/PLAN/Reference/provider窄引用仍须最终正文核对。唯一产品PR尚未建，Issue2174 open，Issue/#5进度待同步。最终完成独立新随机API/原Basic-Submit-Save/同DB-key新PID-profile实际控件/完整Compile/网页Push/原nativeBlob-Core、错public负控恢复/Y仅Save，精确head唯一PR review/merge、Worker接受归档、题内资源退出及current/Issue/#5闭合后才delivered。旧2171/2173范围不扩，新运行前容量/端口/UDS fresh核、PM/Worker重构建串行，旧全部资源保全。
 
 ## Worker 实施与原件
 

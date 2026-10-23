@@ -6,7 +6,7 @@
 
 本任 scope 仅2174完整能力的合同、唯一Worker、PM独立新随机链亲验、同一PR/current/catalog及子链新资源收口；end_condition 为完整delivered且原件/剩余owner交清，不承接另一能力，续任依据不足则同任务安全交回；review_triggers 为证明或失败矩阵扩张、反复返修/恢复、provider/资源变化、长对话多轮判断/上下文承压、混淆2171或owner。已集成框架 `7d80a3cae944fe392bf24f05e423272109c17bb1`（本分支merge `7a644cde`）。
 
-PM沿decision2328已实际换绑并归档旧任，Worker2334也已唯一同任务换绑/旧任归档且实际集成框架。当前PM完成这段接续和初步WIP审阅后安全交回，具体触发、证据、在途新Worker及下一动作见[当前段交回](workers/vless-encryption-generation.md#pm-当前段交回)。新随机主链仍未验，不能以旧2171、构建或交接完成冒交付；原Worker继续执行，不中断或重建。
+PM沿decision2341已实际换绑并归档前任，唯一Worker沿2334接续且已实际集成原PM文档。当前新随机主链仍未验；Worker blocked2344的本题UDS展开路径问题已由PM独立核证并窄修正alias目标，按[当前接续与剩余项](workers/vless-encryption-generation.md#pm-当前接续与剩余项)继续首主链及本人独立验收。原WIP/旧失败/派前seal保全，不中断或重建Worker，不以旧2171、构建或交接完成冒交付。
 
 ## 已交结果：正常 WARP 向导与真实出口 #2147
 
