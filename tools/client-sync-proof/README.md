@@ -21,6 +21,8 @@ npm --prefix web run typecheck
 
 `xpanel-observed` 只复用原 append-only SQL/SSH stack/time observer，无替代 provider、scheduler 或业务行为。正常无 overlay binary 也会用同 DB/key 重开并由新 browser 消费。完整 schema、实际全部表/列/typed 值/BLOB 前后快照直接复用 `tools/client-observation-proof/db.py`，不排除新表、Task 或 raw。
 
+原 preparation driver 的 VLESS probe 向本题 child 内 `127.0.0.1:traffic_port` 的受控 HTTP source 读取4096字节，产生真实官方 Core Client counter，供原30秒 default polling 自动走 F11→F12。无流量时 snapshot Clients 可以为空，不能据此要求 F12。source 进程继承已纳管 namespace/child，其内存计入160MiB过程估算；不写 counter/receipt fixture。
+
 ```sh
 "$TASK_ROOT/venv/bin/python" tools/client-sync-proof/run.py \
   --input tools/client-sync-proof/input.example.json \

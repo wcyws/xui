@@ -70,7 +70,7 @@ print(json.dumps({'cmdline':cmd,'config':str(config),'mode':stat.S_IMODE(s.st_mo
     def budget(self):
         assets={n:(self.bins/n).stat().st_size for n in ['driver','xnode','xnode-agent']};assets['xray']=pathlib.Path(self.args.core).stat().st_size
         assert core.sha(self.args.core)==core.OLD_HASH
-        dynamic=16*1024*1024;processes=144*1024*1024
+        dynamic=16*1024*1024;processes=160*1024*1024
         # InitNode copies the Agent once; that copy and driver are removed
         # before normal Agent/Core/private SSH are started.
         setup=sum(assets.values())+assets['xnode-agent']+dynamic
@@ -117,6 +117,8 @@ print(json.dumps({'cmdline':cmd,'config':str(config),'mode':stat.S_IMODE(s.st_mo
         self.upload('sshd_config',sshcfg.encode())
         setup='mount -n --bind '+self.remote+'/etc-xui /etc/xui\nmount -n --bind '+self.remote+'/units /etc/systemd/system\nmount -n --bind '+self.remote+'/node-state /var/lib/xui\nmount -n --bind '+self.remote+'/bin/xnode /usr/local/bin/xnode\n'+self.env()
         setup+="ssh-keygen -q -t ed25519 -N '' -f "+self.remote+'/host_key\nsystemctl start xray.service\nsystemctl start xnode-agent.service\nnohup /usr/sbin/sshd -D -e -f '+self.remote+'/sshd_config >'+self.remote+'/sshd.log 2>&1 </dev/null &\n'
+        traffic="from http.server import BaseHTTPRequestHandler,HTTPServer\nclass Handler(BaseHTTPRequestHandler):\n def do_GET(self):\n  body=b'T'*4096;self.send_response(200);self.send_header('Content-Length',str(len(body)));self.end_headers();self.wfile.write(body)\nHTTPServer(('127.0.0.1',%d),Handler).serve_forever()\n"%self.f['traffic_port']
+        setup+='nohup '+quote(traffic)+' >'+self.remote+'/traffic.log 2>&1 </dev/null &\n'
         self.save('foundation-setup-source.json',{'source':setup});self.remote_command(setup,'start-private-foundation',namespace=True)
         wait_for(lambda:core.probe(self.node_host,self.f['ssh_port']),15,'private SSH')
         self.charging('foundation-charge')
@@ -168,6 +170,10 @@ print(json.dumps({'cmdline':cmd,'config':str(config),'mode':stat.S_IMODE(s.st_mo
         self.browser('unknown')
         self.sql('DROP TRIGGER reject_sync_finish')
         self.browser('save')
+        # The real snapshot has no Client counters until actual Core traffic.
+        # Feed the original VLESS probe through this run's controlled source;
+        # the unchanged default scheduler then performs F11 -> F12 itself.
+        self.command([str(self.bins/'driver'),'probe',str(self.out),self.node_host,str(self.f['inbound_port']),self.f['uuid'],'127.0.0.1',str(self.f['traffic_port']),'4096'],'real-Core-traffic-for-default-poll')
         # Normal manual Task and automatic cadence both pass the same writer.
         manual=self.http('POST','/api/v1/clients/'+self.f['client_id']+'/traffic/reset','manual-reset',expected=202);manual=self.task(manual,'manual-result');self.save('manual-before-ordinary.json',manual)
         anchor=(dt.datetime.now(dt.timezone.utc).replace(microsecond=0)+dt.timedelta(seconds=self.f['first_reset_offset_seconds'])).isoformat().replace('+00:00','Z')
@@ -186,17 +192,23 @@ print(json.dumps({'cmdline':cmd,'config':str(config),'mode':stat.S_IMODE(s.st_mo
         assert any(x['kind']=='sql-exec' and any('SyncClientEligibility' in f for f in x['stack']) and any('PollNode' in f for f in x['stack']) for x in trace),'no real polling F12 writer observed'
         self.save('default-poll-source-proof.json',{'poll_F12_writes':[x for x in trace if x['kind']=='sql-exec' and any('SyncClientEligibility' in f for f in x['stack']) and any('PollNode' in f for f in x['stack'])]})
         self.http('PATCH','/api/v1/clients/'+self.f['client_id']+'/traffic-policy','close-plan',value={'reset_policy':None})
-        self.http('PATCH','/api/v1/clients/'+self.f['client_id']+'/traffic-policy','later-ordinary',value={'quota_bytes':self.f['changed_quota_bytes']})
+        self.http('DELETE','/api/v1/clients/'+self.f['client_id']+'/bindings/'+self.f['offline_node_id'],'remove-offline-binding')
+        later=self.http('PATCH','/api/v1/clients/'+self.f['client_id']+'/traffic-policy','later-ordinary',value={'quota_bytes':self.f['changed_quota_bytes']})
+        assert later['saved'] and 'sync_error' not in later and len(later['sync']['nodes'])==1 and later['sync']['nodes'][0]['received']['execution']=='complete'
         after=self.http('GET',cycle_path,'auto-after-ordinary');assert after['last_cycle']==cycle['last_cycle']
         after_manual=self.http('GET','/api/v1/tasks/'+manual['id'],'manual-after-ordinary');assert after_manual==manual
         # Freeze subsequent write sources by draining this run's private Node.
         self.command_node('systemctl stop xnode-agent.service','stop-owned-agent-for-pure-read')
         self.command_node('systemctl stop xray.service','stop-owned-core-for-pure-read')
+        def failed_poll_drained():
+            with sqlite3.connect(self.database) as db:return db.execute('SELECT COUNT(*) FROM node_snapshots WHERE node_id=?',(self.f['node_id'],)).fetchone()[0]==0
+        wait_for(failed_poll_drained,40,'default poll invalidates stopped Node health')
         # Change current facts directly only to test read comparison, never the
         # stored attempt. Nanosecond precision survives both SQLite and REST.
         self.sql('UPDATE client_quota_policies SET expires_at=? WHERE client_id=?',(self.f['changed_expires_at'],self.f['client_id']))
-        self.sql('DELETE FROM node_client_bindings WHERE node_id=? AND client_id=?',(self.f['offline_node_id'],self.f['client_id']))
-        changed=self.view('changed-current-read');assert changed['eligibility_comparison']=='different' and changed['targets_comparison']=='different';assert len(changed['last_attempt']['sync']['nodes'])==2
+        at='2026-10-23T00:00:00Z'
+        self.sql('INSERT INTO node_client_bindings(node_id,client_id,inbound_ids,enabled,created_at,updated_at) VALUES(?,?,?,?,?,?)',(self.f['offline_node_id'],self.f['client_id'],'[]',0,at,at))
+        changed=self.view('changed-current-read');assert changed['eligibility_comparison']=='different' and changed['targets_comparison']=='different';assert len(changed['last_attempt']['sync']['nodes'])==1
         self.pure_reads('observed')
         self.stop_controller(self.controller,'observed-controller-drained');self.controller=None
         self.binary=self.bins/'xpanel-normal';self.controller=self.start_controller('controller-normal-reopen')
@@ -216,6 +228,7 @@ print(json.dumps({'cmdline':cmd,'config':str(config),'mode':stat.S_IMODE(s.st_mo
         trace_path=self.out/'runtime-trace.jsonl'
         trace=[json.loads(line) for line in trace_path.read_text().splitlines()[offset:]] if trace_path.exists() else []
         reads=[x for x in trace if any('GetClientSync' in f for f in x['stack'])]
+        if self.binary.name=='xpanel-observed':assert reads,'no actual GET source trace'
         assert all(x['kind']=='sql-query' for x in reads),'GET made a write or SSH call'
         self.save(name+'-pure-proof.json',{'all_actual_tables':list(before['tables']),'full_schema_typed_values_and_BLOB_equal':True,'instrumented':self.binary.name=='xpanel-observed','GET_stacks':reads,'background_separate':[x for x in trace if x not in reads]})
     def cleanup(self):
