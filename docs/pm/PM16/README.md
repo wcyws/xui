@@ -138,7 +138,7 @@ Integrating `PM16-2063` 直属 `SUPERVISOR`，唯一 [任务 #2063](https://gith
 
 ## 正常 Nodes 显式 A fixed 周期 #2048
 
-NodeQuotaEditor明确开关、首UTC时刻及正整数秒间隔，没有默认开启/时间。计划未编辑时PATCH省略而保原计划，null明确关闭，失败保实际输入和原错误；quota/mode-only不重新起算。同一A行仅当前/最近计划，恢复相同内容保进度，不同计划需未来首边界。PolicyResults分中心保存与本次同步，NodeDetails独立历史周期区分Node已收到、cycle提交和当次施限/observed/received/read时间；关闭保历史但不称仍安排。实现及正常UI、真实VM离线施限、同DB-key正常binary新browser亲验见 [PM10 #2048](../PM10/workers/node-a-auto-cycle.md#pm-独立验收与产品收口)，Client B fixed 见下方 #2050 策略/周期入口，完整 calendar 仍后继。
+NodeQuotaEditor 明确开关、四 kind 和首 UTC 时刻，仅 fixed 另需正整数秒间隔，没有默认开启/时间。计划未编辑时PATCH省略而保原计划，null明确关闭，失败保实际输入和原错误；quota/mode-only不重新起算。同一A行仅当前/最近计划，恢复相同内容保进度，不同计划需未来首边界。PolicyResults分中心保存与本次同步，NodeDetails独立历史周期区分Node已收到、cycle提交和当次施限/observed/received/read时间；关闭保历史但不称仍安排。实现及正常UI、真实VM离线施限、同DB-key正常binary新browser亲验见 [PM10 #2048](../PM10/workers/node-a-auto-cycle.md#pm-独立验收与产品收口)，Client B fixed 见下方 #2050 策略/周期入口，fixed/daily/weekly/monthly 已由 [#2160](../PM10/workers/calendar-auto-cycle.md#完整行为合同) 沿原两 owner 交付。
 
 
 ## System Controller 备份恢复 #2133
@@ -427,9 +427,9 @@ PM独立嵌入SPA/真实Controller/SQLite验证成功、缺策略提交后 sync_
 
 ## 显式策略入口 #1811
 
-真实Nodes页选择已有Node编辑A额度/mode，Clients页精确读取已有身份后编辑B额度、显式enabled及纳秒到期。REST四接口保持lossless int64与absent/null；展示中心保存、逐Node保存/适用/执行与partial/unknown，GET重读清除上次执行回执。无Binding显示未执行，首次无source保存后仍走原显式Push。完整统计仍按相应来源合同；Node A读取/manual见#1831、fixed见#2048，显式Client B reset见#1829，B fixed 与纯读有限结果由 [#2050](../PM10/workers/client-b-auto-cycle.md#pm独立验收与产品收口)接通，完整 calendar 仍缺；永久owner仍PM16，合同与生产嵌入SPA证明见[唯一任务](../PM10/workers/explicit-policy-entry.md)。
+真实Nodes页选择已有Node编辑A额度/mode，Clients页精确读取已有身份后编辑B额度、显式enabled及纳秒到期。REST四接口保持lossless int64与absent/null；展示中心保存、逐Node保存/适用/执行与partial/unknown，editor 的 GET 重读清除该编辑器局部上次执行回执；独立持久回看由当前 [#2168](../PM10/workers/client-sync-readback.md) 交付，二者生命周期分开。无Binding显示未执行，首次无source保存后仍走原显式Push。完整统计仍按相应来源合同；Node A读取/manual见#1831、fixed见#2048，显式Client B reset见#1829，B fixed 与纯读有限结果由 [#2050](../PM10/workers/client-b-auto-cycle.md#pm独立验收与产品收口)接通，fixed/daily/weekly/monthly 四 kind 已由 [#2160](../PM10/workers/calendar-auto-cycle.md#完整行为合同) 交付，当前全局执行保证仍后继；永久owner仍PM16，合同与生产嵌入SPA证明见[唯一任务](../PM10/workers/explicit-policy-entry.md)。
 
-ClientPolicyEditor 给实际已读 identity.id 显式 fixed 开关、首 UTC 纳秒和正 int64 秒输入，不预填产品计划。plan 未编辑 PATCH absent、明确关闭 null，相同当前/最近恢复保进度，保存不清 B。独立 ClientCyclePanel 首次/手动 Refresh 调 getClientCycle bodyless GET，显示 current/recent plan、next/last/actual commit、Usage presence、最近自动周期的 safe F12/unknown 与有限失败；旧计划结果明示历史，receipt 不确认当前执行。API/Client ABA/卸载隔离迟到响应，失败和刷新保未保存 B/身份/Binding，原 manual Task、traffic 和 observation 保持；无前端 timer/retry/autosync，不为 renderer 伪造 SavedPolicy。固定实现通过 PM 定向 Go/REST/组件/类型检查；派工前 Heron173 不同输入、新 DB/key 的正常 VM/Core、真实回滚/收据未知/遗漏边界/纯 GET 失败恢复与同 key 新正常进程/browser 已由 PM 独立亲验，原件与限制取 #2050。
+ClientPolicyEditor 给实际已读 identity.id 显式周期开关、fixed/daily/weekly/monthly 选择和首 UTC 纳秒输入，仅 fixed 另需正 int64 秒，不预填产品计划。plan 未编辑 PATCH absent、明确关闭 null，相同当前/最近恢复保进度，保存不清 B。独立 ClientCyclePanel 首次/手动 Refresh 调 getClientCycle bodyless GET，显示 current/recent plan、next/last/actual commit、Usage presence、最近自动周期的 safe F12/unknown 与有限失败；旧计划结果明示历史，receipt 不确认当前执行。API/Client ABA/卸载隔离迟到响应，失败和刷新保未保存 B/身份/Binding，原 manual Task、traffic 和 observation 保持；无前端 timer/retry/autosync，不为 renderer 伪造 SavedPolicy。固定实现通过 PM 定向 Go/REST/组件/类型检查；派工前 Heron173 不同输入、新 DB/key 的正常 VM/Core、真实回滚/收据未知/遗漏边界/纯 GET 失败恢复与同 key 新正常进程/browser 已由 PM 独立亲验，原件与限制取 #2050。
 
 ## Client B 账本与节点贡献读取 #1827
 

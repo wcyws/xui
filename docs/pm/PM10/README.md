@@ -2,7 +2,7 @@
 
 ## 当前 Client B 最近同步尝试回看 #2168
 
-Integrating `PM10-2168` 按[唯一合同](workers/client-sync-readback.md)推进普通 F12 的同库有限记录、纯 GET 与正常 Clients 历史读区；原 Task、自动周期和 Node 观察各自保持，same/complete 不表示当前执行。已核四处真实构造及跨独立 F12/真实 SQLite 的登记顺序和记录错误分工，派前不同输入/预期已封存；该接缝原型不作产品 PASS。一个正式 Worker 负责实现、接线与正常生产材料，PM 独占独立亲验、同 PR 授权 current/catalog、合并及子链/资源收口。永久 owner 不变，旧 accepted Role/票/原件保持；现场仅题内新资源且严格串行，完整边界取任务。
+Integrating `PM10-2168` 按[唯一合同](workers/client-sync-readback.md)推进普通 F12 的同库有限记录、纯 GET 与正常 Clients 历史读区；原 Task、自动周期和 Node 观察各自保持，same/complete 不表示当前执行。已核四处真实构造及跨独立 F12/真实 SQLite 的登记顺序和记录错误分工，派前不同输入/预期已封存；该接缝原型不作产品 PASS。唯一正式 `WORKER-PM10-2168` 已从本合同 head 启动，负责实现、接线与正常生产材料；[Draft PR #2169](https://github.com/wcyws/xui/pull/2169) 是唯一产品集成入口，实际启动回执/配置/原件只取 [#2168](https://github.com/wcyws/xui/issues/2168#issuecomment-6356313584)。PM 独占独立亲验、同 PR 授权 current/catalog、合并及子链/资源收口。永久 owner 不变，旧 accepted Role/票/原件保持；现场仅题内新资源且严格串行，完整边界取任务。
 
 ## 当前 A/B 显式 UTC 日历周期 #2160
 
@@ -393,7 +393,7 @@ Zcode: none（派遣前与本 Function 收口 fresh 查询公开 `zcode-ready`/`
 
 PM04 C09-F08 仅提供关系/身份；四字段 collection policy 仅 mode 与三组 maps，不含完整 A/B 额度、到期或资格。C23-F09 已可从显式 Node A 与 caller 同次 CompiledNode 投影四字段，#1482 已交全局 B 资格只读来源；#1494 已从同次已持久 revision 组合真实 A/B 和成员/协议并送现有 Bundle/Node 单例，通过 PM 固定 head 验收；实际Core与完整Apply限制执行已由PM08/中心Push消费，持续本地计量和限制由#1805连续owner接通。PM17 Frozen/typed revision/创建服务及PM06 Bundle builder已交，不重新开发。
 
-已闭合：正常中心同次编译/匹配策略Push→完整Node Apply→生产Agent连续owner；owner严格配对完整原来源/实际Core/API/maps，周期真实采集→当前A/最近B/本地到期评估→F05，重启按当前限制真实受控重建，partial失效且恢复有界，退出排空后关DB。Controller离线继续执行最近下发限制，不推算其他节点新消费。本连续owner子片不独立证明Bootstrap或其他Agent命令；后续F11→F12、A/B管理UI和显式Client B reset分别由#1809/#1811/#1829接入，丢回执后的有限现场确认由 #1823 在原 owner 接通，完整门槛见本页当前合同。正式 Controller 已按 PM00 #1459 经 F04/F11 每 30 秒消费持久贡献；单独入账不证明节点实际执行，当前F12返回逐Node事实。中心离线继续服务、恢复补账并同步限制；正新增只加当前 B cycle，#1829 reset保history/raw/水位并复用当前限制执行，Node A manual/fixed分别由#1831/#2048接入同owner，Client B fixed由#2050中央独立处理，完整日历周期仍缺。
+已闭合：正常中心同次编译/匹配策略Push→完整Node Apply→生产Agent连续owner；owner严格配对完整原来源/实际Core/API/maps，周期真实采集→当前A/最近B/本地到期评估→F05，重启按当前限制真实受控重建，partial失效且恢复有界，退出排空后关DB。Controller离线继续执行最近下发限制，不推算其他节点新消费。本连续owner子片不独立证明Bootstrap或其他Agent命令；后续F11→F12、A/B管理UI和显式Client B reset分别由#1809/#1811/#1829接入，丢回执后的有限现场确认由 #1823 在原 owner 接通，完整门槛见本页当前合同。正式 Controller 已按 PM00 #1459 经 F04/F11 每 30 秒消费持久贡献；单独入账不证明节点实际执行，当前F12返回逐Node事实。中心离线继续服务、恢复补账并同步限制；正新增只加当前 B cycle，#1829 reset保history/raw/水位并复用当前限制执行，Node A manual/fixed分别由#1831/#2048接入同owner，Client B fixed由#2050中央独立处理，fixed/daily/weekly/monthly 已由 [#2160](workers/calendar-auto-cycle.md#完整行为合同) 沿原两 owner 交付；历史结果不保证当前全局执行。
 
 热移除只改变认证用户，不保证存量连接立即终止；本叶子 nil 或 policy Applied=true 不代表全部用户限制、运行确认或完整 Apply 成功。
 
