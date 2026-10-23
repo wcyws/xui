@@ -89,6 +89,7 @@
 | GET | `/api/v1/clients/{id}/traffic-policy` | C02-F01领域adapter | C23-F03 | 仅中心 B 四字段及明确 reset_policy fixed/null；缺身份/策略404，不处理 due/F12 |
 | PATCH | `/api/v1/clients/{id}/traffic-policy` | C02-F01领域adapter | C23-F03 | 显式 B quota/enabled/expiry 与 reset_policy presence → saved/policy/sync/sync_error；同 caller 短事务合并当前计划/进度，保存不清 cycle；automatic fixed 由正常 root 独立处理，manual POST保持 |
 | GET | `/api/v1/clients/{id}/traffic/cycle` | C02-F40附属handler | C23-F05附属reader | bodyless exact Client，同 DB 一个已提交只读视图的 nullable current/recent plan、last-next/commit、最近自动周期/有限失败与那次 safe F12/未知收据；common/no-store，不写/SSH/due |
+| GET | `/api/v1/clients/{id}/traffic/sync` | C02-F40附属handler | C23-F05附属reader | bodyless exact Client；最近成功登记的普通F12尝试、当前资格/完整候选及两种比较，null/空/历史安全收据分开；common/no-store，零业务写/SSH/同步/重放 |
 | GET | `/api/v1/nodes/{id}/traffic-policy` | C02-F01领域adapter | C23-F01 | 仅中心A quota/mode及当前reset_policy或null；缺身份/策略404，不下发/执行 |
 | PATCH | `/api/v1/nodes/{id}/traffic-policy` | C02-F01领域adapter | C23-F01 | 显式A额度/mode与可选reset_policy：absent保留/null关闭/明确fixed → saved/policy/sync/sync_error；保存不清cycle、不保证未来执行 |
 | POST | `/api/v1/nodes/{id}/system/apt-update` | C02-F01领域adapter；C29-F13显式consumer | C25-F02 | 已接bodyless/queryless固定索引刷新 → HTTP202匹配Node/kind `node.apt.update` 的queued九字段Task；真实退出/双流/unknown不重放见[#2020](../pm/PM13/workers/apt-update.md) |
@@ -398,6 +399,12 @@ data为`{node_id,scope,from,to,read_at,items,next_cursor}`；每点`{sample_id,r
 `GET /api/v1/traffic/client-history` 为独立 bodyless/no-store 附属入口，完整合同只取[中央B历史](../pm/PM10/workers/client-b-history.md#provider范围读模型和-http)。from/to必需带时区RFC3339/Nano，正规化UTC `[from,to)`；limit缺省200/显式1..500，可选非空独立kind/version cursor绑定范围、初始event上界和最后接收时间-ID。读PM10原F11同tx正新增事件，不读当前Client/Node/Binding/readiness；旧 `/clients/{id}/traffic` 缺当前身份404保持。
 
 安全data为 `{from,to,history_migration_at,read_at,items,next_cursor}`，items仅 `{event_id,client_id,node_id,uplink_delta,downlink_delta,source,source_updated_at,received_at}`；event_id/delta精确decimal string。成功空[]、invalid400、provider缺失503、真实SQL/parse500/generic无partial分别保真，内部cause/common request_id保持。history_migration_at仅本库2017 metadata applied_at的UTC秒精度记录；启用前不回填，接收范围不冒Node发生期/当前cycle或执行。正常Statistics独立历史ID发现/单Client跨Node、已加载小计与本次上界读完合计/显式续页重读，实际材料与亲验只在唯一合同，不在本导航重复冻结。
+
+### Client 最近成功登记 B 同步尝试 GET #2168
+
+bodyless `GET /api/v1/clients/{id}/traffic/sync` 属 C02-F40→C23-F05，只取 native PathValue id/request context；无新别名、业务 query/body 或 DecodeJSON。common envelope/request_id/no-store；空目标400、真实身份缺404、缺依赖503、实际 SQL/解码/关联错500无data并保cause，无记录200且last_attempt=null。
+
+固定 data 为 client_id/center_b/current_target_node_ids/last_attempt/eligibility_comparison/targets_comparison/read_at；last_attempt严格attempt_id/attempted_at/eligibility/target_node_ids/sync/sync_recorded_at/sync_error七键。未知null与真实空[]、原UTC纳秒时刻、原safe资格/逐Node结果保持。两种比较仅指资格内容/候选集合，非全局原子快照、配置版本或当前执行；GET零业务写/SSH/F11/F12/周期/Task/Push/reset，不重放未知。完整DTO、记录次序/错误分工及正常Clients消费者只取[唯一合同](../pm/PM10/workers/client-sync-readback.md#纯-get-与完整-wire)；原traffic/observation/cycle接口保持。
 
 ### Client 中心当前 B 与最近持久观察 GET #2016
 
