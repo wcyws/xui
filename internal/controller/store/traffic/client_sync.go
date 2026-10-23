@@ -84,6 +84,9 @@ func decodeClientSyncAttempt(raw []byte, a *domain.ClientSyncAttempt, id, token 
 		}
 		targets[node] = true
 	}
+	if a.Eligibility == nil && a.TargetNodeIDs != nil {
+		return errors.New("known targets without synchronization eligibility")
+	}
 	if a.Sync == nil {
 		if a.SyncRecordedAt != nil || a.SyncError != nil {
 			return errors.New("client synchronization facts without result")
@@ -115,6 +118,9 @@ func decodeClientSyncAttempt(raw []byte, a *domain.ClientSyncAttempt, id, token 
 				return errors.New("unknown synchronization targets association mismatch")
 			}
 		} else {
+			if a.Sync.FailurePhase != "" && a.Sync.FailurePhase != "synchronize" {
+				return errors.New("synchronization target phase mismatch")
+			}
 			if len(a.Sync.Nodes) != len(targets) {
 				return errors.New("incomplete synchronization target results")
 			}

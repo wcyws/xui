@@ -8,6 +8,7 @@ No old task runner or old input is executed.
 import argparse, inspect, base64, datetime as dt, hashlib, importlib.util, json, os, pathlib
 import shlex, socket, sqlite3, subprocess, sys, tarfile, threading, time, traceback
 os.umask(0o077)
+sys.dont_write_bytecode=True
 REPO=pathlib.Path(__file__).resolve().parents[2]
 def module(name,path):
     spec=importlib.util.spec_from_file_location(name,path);m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m);return m

@@ -1685,6 +1685,7 @@ function isClientSync(v: unknown, id: string): v is ClientSync {
   if (e !== null && (!isObject(e) || !exact(e,['client_id','policy_id','eligible','reason','expires_at']) || e.client_id !== id || !content(e.policy_id) || !b(e))) return false;
   if ((e === null || center.value === null) ? v.eligibility_comparison !== 'unknown' : v.eligibility_comparison === 'unknown') return false;
   if (a.target_node_ids === null ? v.targets_comparison !== 'unknown' : v.targets_comparison === 'unknown') return false;
+  if (e === null && a.target_node_ids !== null) return false;
   if (a.sync === null) return a.sync_recorded_at === null && a.sync_error === null;
   const s=a.sync;
   if (!isObject(s) || !utc(a.sync_recorded_at) || resourceTime(a.sync_recorded_at) < resourceTime(a.attempted_at) || s.client_id !== id || !Array.isArray(s.nodes) || !Object.keys(s).every(k => ['client_id','policy_id','nodes','failure_phase'].includes(k)) || s.failure_phase !== undefined && !['eligibility','bindings','synchronize'].includes(String(s.failure_phase))) return false;
@@ -1693,7 +1694,7 @@ function isClientSync(v: unknown, id: string): v is ClientSync {
   } else {
     if (!isObject(e) || s.policy_id !== e.policy_id) return false;
     if (a.target_node_ids === null) { if (s.failure_phase !== 'bindings' || s.nodes.length) return false; }
-    else if (!Array.isArray(a.target_node_ids) || s.nodes.length !== a.target_node_ids.length || !targets(s.nodes.map(n => isObject(n) ? n.node_id : null)) || !s.nodes.every(n => isObject(n) && (a.target_node_ids as string[]).includes(String(n.node_id)))) return false;
+    else if (s.failure_phase !== undefined && s.failure_phase !== 'synchronize' || !Array.isArray(a.target_node_ids) || s.nodes.length !== a.target_node_ids.length || !targets(s.nodes.map(n => isObject(n) ? n.node_id : null)) || !s.nodes.every(n => isObject(n) && (a.target_node_ids as string[]).includes(String(n.node_id)))) return false;
   }
   if (!(a.sync_error === null || isObject(a.sync_error) && exact(a.sync_error,['code','message']) && a.sync_error.code === 'traffic.policy_sync_failed' && a.sync_error.message === 'policy synchronization failed')) return false;
   return s.nodes.every(n => {

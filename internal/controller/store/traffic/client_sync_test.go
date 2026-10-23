@@ -42,11 +42,12 @@ func TestClientSyncStoredShapeAssociationReopen(t *testing.T) {
 	}
 	raw, _ := json.Marshal(a)
 	cases := map[string]func(map[string]any){
-		"missing field":           func(v map[string]any) { delete(v, "target_node_ids") },
-		"attempt association":     func(v map[string]any) { v["attempt_id"] = "other" },
-		"eligibility association": func(v map[string]any) { v["eligibility"].(map[string]any)["client_id"] = "other" },
-		"target association":      func(v map[string]any) { v["target_node_ids"] = []string{"new-target"} },
-		"duplicate targets":       func(v map[string]any) { v["target_node_ids"] = []string{"old-target", "old-target"} },
+		"missing field":                          func(v map[string]any) { delete(v, "target_node_ids") },
+		"attempt association":                    func(v map[string]any) { v["attempt_id"] = "other" },
+		"eligibility association":                func(v map[string]any) { v["eligibility"].(map[string]any)["client_id"] = "other" },
+		"unknown eligibility with known targets": func(v map[string]any) { v["eligibility"] = nil; v["sync"] = nil; v["sync_recorded_at"] = nil },
+		"target association":                     func(v map[string]any) { v["target_node_ids"] = []string{"new-target"} },
+		"duplicate targets":                      func(v map[string]any) { v["target_node_ids"] = []string{"old-target", "old-target"} },
 		"Node association": func(v map[string]any) {
 			v["sync"].(map[string]any)["nodes"].([]any)[0].(map[string]any)["received"].(map[string]any)["node_id"] = "other"
 		},
