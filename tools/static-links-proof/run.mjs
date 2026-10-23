@@ -178,7 +178,9 @@ async function serve() {
     await veSourceReceipt();
     await copyFile(veInputPath,resolve(root,'input.json'));await copyFile(veOraclePath,resolve(root,'oracle.json'));
     if(generationProof){const target=resolve(veTaskRoot,veShort.endsWith('vg2174w')?'.':'short');await mkdir(target,{recursive:true,mode:0o700});const {readlink}=await import('node:fs/promises');try{assert.equal(await readlink(veShort),target)}catch(e){if(e.code!=='ENOENT')throw e;await symlink(target,veShort)}await mkdir(veSocketRoot,{recursive:true,mode:0o700});for(const name of ['s','cm'])assert.ok(Buffer.byteLength(resolve(target,'uds',name))<108,'expanded UDS path must fit the kernel and proot');}
-    else await mkdir(veShort,{recursive:true,mode:0o700});const {chmod}=await import('node:fs/promises');await chmod(veShort,0o700);
+    else await mkdir(veShort,{recursive:true,mode:0o700});
+    const {chmod,stat}=await import('node:fs/promises');
+    if(generationProof)assert.equal((await stat(veShort)).mode&0o007,0,'task directory must remain private; preserve its assigned ACL');else await chmod(veShort,0o700);
   }
   if (allClientsProof || nativeProof || transportProof || fileProof) {
     await copyFile(resolve(deps, 'versions.json'), resolve(root, 'versions.json'));
@@ -316,7 +318,10 @@ r=json.loads(data);sys.stdout.write(r['stdout']);sys.stderr.write(r['stderr']);s
     await waitFor(() => exists(resolve(root, 'ssh-ready')));
     const { createServer } = await import('node:http');
     marker = createServer((req, res) => {
-      if (encryptionProof && req.url === '/marker') {res.end(veCase.marker);return;}
+      if (encryptionProof && req.url === '/marker') {
+        if(generationProof){appendFileSync(resolve(root,'marker-events.jsonl'),JSON.stringify({event:'request',at:new Date().toISOString(),remote_port:req.socket.remotePort})+'\n');res.once('finish',()=>appendFileSync(resolve(root,'marker-events.jsonl'),JSON.stringify({event:'finish',at:new Date().toISOString(),remote_port:req.socket.remotePort})+'\n'));}
+        res.end(veCase.marker);return;
+      }
       if ((nativeProof || allClientsProof) && ['/marker/vless', '/marker/hy2'].includes(req.url)) {
         const name = req.url.split('/').at(-1);
         writeFile(resolve(root, `marker-server-${name}.json`), JSON.stringify({ url: req.url, at: new Date().toISOString(), remote: req.socket.remoteAddress }));
@@ -329,6 +334,7 @@ r=json.loads(data);sys.stdout.write(r['stdout']);sys.stderr.write(r['stderr']);s
       }
       if (req.url !== '/marker') { res.writeHead(404);res.end();return; } res.end(fileProof ? 'xui-subscription-file-proof-1982' : 'xui-static-links-proof-1978');
     });
+    if(generationProof)marker.on('connection',socket=>appendFileSync(resolve(root,'marker-events.jsonl'),JSON.stringify({event:'connection',at:new Date().toISOString(),remote_port:socket.remotePort})+'\n'));
     await new Promise(r => marker.listen(markerPort, '127.0.0.1', r));
     let controllerProcess = await start(resolve(root, generationProof ? 'controller' : 'controller-trace'), ['-config', resolve(root, 'controller.json')], 'controller', { env });
     await waitFor(async () => { try { return (await fetch(`${base}/api/v1/clients`)).status === 200; } catch { return false; } });
@@ -1194,9 +1200,24 @@ async function veCapture(program,args,name,options={}) {
 }
 async function veTraffic(nativeFile, prefix, launch, stop) {
  if(generationProof)await vgCoreObservation(prefix+'-before');
+ if(generationProof){const direct=await veCapture('curl',['--fail','--silent','--show-error','--max-time','5','--noproxy','*',`http://127.0.0.1:${veCase.ports.marker}/marker`],prefix+'-direct-marker');assert.equal(direct.status,0);assert.equal(direct.stdout,veCase.marker);}
  const child=await launch(resolve(deps,veCase.core_version,'xray'),['run','-config',nativeFile],prefix);
  await veWaitPort(veCase.ports.socks);
- const result=await veCapture('curl',['--fail','--silent','--show-error','--max-time','5','--noproxy','','--proxy',`socks5h://127.0.0.1:${veCase.ports.socks}`,`http://127.0.0.1:${veCase.ports.marker}/marker`],prefix+'-curl');
+ let observer,loop,maxLoopGap=0,lastTick=Date.now();
+ if(generationProof){
+  await veCapture(resolve(deps,veCase.core_version,'xray'),['api','inbounduser',`--server=127.0.0.1:${veCase.ports.api}`,`-tag=${veCase.document.inbounds.find(i=>i.id===veCase.inbound_id).tag}`],prefix+'-users-before');
+  observer=await launch('python3',['-u','-c',`import datetime,subprocess,time
+while True:
+ print(datetime.datetime.now(datetime.timezone.utc).isoformat(),flush=True)
+ subprocess.run(['ss','-tinp',${JSON.stringify(`( sport = :${veCase.ports.socks} or dport = :${veCase.ports.socks} or sport = :${veCase.ports.inbound} or dport = :${veCase.ports.inbound} or sport = :${veCase.ports.marker} or dport = :${veCase.ports.marker} )`)}])
+ time.sleep(.1)
+`],prefix+'-connections');
+  loop=setInterval(()=>{const now=Date.now();maxLoopGap=Math.max(maxLoopGap,now-lastTick);lastTick=now;},50);
+ }
+ let result;
+ try{result=await veCapture('curl',['--fail','--silent','--show-error',...(generationProof?['--verbose','--trace-time']:[]),'--max-time','5','--noproxy','','--proxy',`socks5h://127.0.0.1:${veCase.ports.socks}`,`http://127.0.0.1:${veCase.ports.marker}/marker`],prefix+'-curl');}
+ finally{if(generationProof){clearInterval(loop);await stop(observer);await writeFile(resolve(root,prefix+'-event-loop.json'),JSON.stringify({max_tick_gap_ms:Math.max(maxLoopGap,Date.now()-lastTick),interval_ms:50}));}}
+ if(generationProof)await veCapture(resolve(deps,veCase.core_version,'xray'),['api','inbounduser',`--server=127.0.0.1:${veCase.ports.api}`,`-tag=${veCase.document.inbounds.find(i=>i.id===veCase.inbound_id).tag}`],prefix+'-users-after');
  if(generationProof)await vgCoreObservation(prefix+'-after');
  await stop(child);return result;
 }
