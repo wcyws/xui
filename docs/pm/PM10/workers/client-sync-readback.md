@@ -150,4 +150,8 @@ Worker 候选 SSH35200/inbound35201/API35202/local echo35203/Controller35204；P
 
 可运行材料四文件在 `tools/client-sync-proof/`：原 preparation/正常 binary 与完整 schema-typed-row-BLOB snapshot直接复用，资源只用新 child/私有 mount；所有 direct writer 先入 child、核 membership/charge 后首写，private SSH后代继承。独立 Tern input/oracle/binary/source hashes、实际文件/过程预算及完整 setup/cleanup源码在本树 `.local/client-sync-worker-2168/budget-*`。本地预算：setup文件峰值122918158 bytes、动态16MiB、过程估算144MiB，合计273913102 bytes，选384MiB memory/192MiB tmpfs/swap0/pids96；真实现场须 fresh MemAvailable至少536870912 bytes并测实际charge/峰值。
 
+后续自查提交 `df14c50d` 仅拒绝未知资格/已知候选及结果phase的存储关联矛盾，并禁止 runner 自动生成 helper 目录 bytecode；对应 Go/REST/TS 已过，正常/observed binaries均从此产品重建。最新预算/source/binary hash和完整将运行 setup/cleanup 为 `budget-04`。只读 `preflight-01` exit0：MemAvailable596357120 bytes、rootAvailable0、正常Agent810558/Core810606/SSH352及实际Core cmdline的5323-byte配置hash均符合冻结基线。
+
+`local-normal-smoke-01` 已实跑正常无overlay executable、新DB/key的正常HTTP保存→原F12真实空目标登记→纯GET→同DB/key新正常PID回读，全部27实际表/schema/typed值/BLOB前后零差量。新Chrome实际嵌入SPA选择该Client、读取/显式刷新持久区并保未保存身份/B输入通过，PNG/DOM/HTTP原件及正常PID退出0保在同目录；该本地证明明确无Node/SSH，不冒远端成功。
+
 远端 lease 尚未持有，未发生本题 Node 写入；以上本地 SQL/装配与正常 build 不当 Node 现场验收。剩余：PM fresh交lease后运行正常生产/UI/真实Node链与同库重开、保存全部原件并精确排空/交回lease，再填写最终交付。
