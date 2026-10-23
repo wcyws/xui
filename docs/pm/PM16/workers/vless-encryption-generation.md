@@ -16,9 +16,9 @@ PM16-2174 直属稳定 SUPERVISOR，唯一 integrating PM；唯一正式 WORKER-
 
 ## 实际身份、版本和通信
 
-当前 PM 为 capi thread `01a16825-f1e0-7c91-b8a6-62e83748d5f2`，首 turn `01a16825-f239-7641-8334-0d0dd3c55a37`，沿原decision2377唯一result实际换绑；稳定parent SUPERVISOR现为capi `01a16821-e570-7e52-bbb8-a680a60a8215`。本人自有HOME=/home/capi、CODEX_HOME=/home/capi/.codex及daemon，实际Astra/medium never/full、非ephemeral持久列表已核。原PM对应最新turn自然completed/error=null、空队列且archive complete。接管身份、阅读范围/具体剩余与绑定原件为 `/work/xui/.local/supervisor-capi-succession-2174-20261023/pm-succession-2377/successor-{identity.json,understanding.md,binding.json}`；首次status确认创建区间，takeover-complete2381已通知直属Supervisor。原2372接管及其历史本任记录属于前任，不作为本任执行事实。
+当前PM为capi thread `01a16883-0500-7502-b805-4ff07c4b0652`，首turn `01a16883-0557-7861-a5cd-37cf7206dc08`，沿原decision2385唯一result实际换绑；稳定parent SUPERVISOR为capi `01a16821-e570-7e52-bbb8-a680a60a8215`。本人自有HOME=/home/capi、CODEX_HOME=/home/capi/.codex及daemon，Astra/medium never/full、非ephemeral持久列表已核。旧PM01a16825自然completed/error=null、空队列且archive complete。身份/理解/绑定原件在 `/work/xui/.local/supervisor-capi-succession-2174-20261023/pm-succession-2385/successor-{identity.json,understanding.md,binding.json}`；首次status确认创建区间，takeover-complete2387和窄补授回执2388已交直属Supervisor。
 
-本任创建区间保持：仅接续2174，复用固定已核成果并补最新源审包精确缺项，先核Worker2371已交结果，仅确需剩余执行才迁移唯一capi同任务Worker；随后原Cedarwave独立亲验、唯一产品PR/current/catalog及Worker/新资源/Issue2174/#5收口。完整能力交付或材料恢复/返修/上下文负担使连续性依据不足时交清本段，不接另一能力；来源矛盾、多代恢复、反复返修、账号/工具/资源边界变化及混淆两方封存/已交未验提前反思。旧root不续业务，不复制旧认证；sudo只定向必要材料或系统访问。
+本任只接续2174完整能力，复用有效源审、补F04/spec-caller/build缺项并完成原Cedarwave首次运行，原Blob首curl28使完整亲验尚未成功。当前按decision2389安全交回；原完整结果由同任务继任继续，不扩大目标，不借旧root模型/认证，不把已交未验成果当accepted。具体事实/剩余/单写者与资源入口在下方“PM当前接续”，前任阅读记录与旧失败只按未变版本复用。
 
 以下为原2334/2344阶段历史事实，非本capi任期新执行；当前Worker以“PM当前接续”所列2363继任为准。框架 `7d80a3cae944fe392bf24f05e423272109c17bb1` 已在原分支 merge 为 `7a644cde200edeb888e8e0fd993c2e2c2b79f3be`。唯一 Worker 已沿2334实际换绑至 `01a167be-1ea7-79e1-af51-0eac13cc0cb7`，旧Worker归档，保持Sol/high；原WIP `6e7c6674`未集成/未验。Worker已实际merge PM `0e06d92d`为`8718ab31`、`2a7e16b8`为`44b892fe`，末节证据提交`297dfdc9`。原两个失败场仅到IPC readiness；其blocked2344及本任资源路径决定见下方，不当生成主链证明。
 原首次PM的阅读记录如下，本任实际阅读/复用/缺项以successor-understanding及最新source-review-handoff为准：按 docs/README→USER_REQUIREMENTS→DELIVERY→PM_INDEX/PM16/本合同读取；完整适用 PRODUCT 的中心 Draft/显式 Save-Push/身份不变、CONFIG_FIELDS VLESS 协议字段、ARCHITECTURE 单一生成链、原 [Basic](inbound-basic-form.md)、[VLESS 协议](inbound-vless-protocol-form.md)、[REALITY](inbound-reality-form.md)、[provider](../../PM06/workers/reality-keypair-form.md)、[原导出](../../PM15/workers/vless-encryption-export.md) 的当前合同和已接受结果。catalog 精确 C29-F04/F05、C15-F05/F08、C12-F09、C24-F02/F06 及既有调用边；只读依赖，不全量扫旧史。
@@ -62,7 +62,7 @@ Worker 仅可改：
 
 其余产品源、internal/cmd/backend/schema/migration/go.mod/sum、Web API/types/shared XHTTP/其他 forms/pages/styles/package/lock、PRODUCT/CONFIG_FIELDS/Role 规则全部 forbidden。无业务/fallback/兼容删除授权；无 VM/旧 lease/旧 fixtures/key/Reference checkout 写运行回收权。
 
-PM 同唯一产品 PR 维护 allowlist 指定的 PM16 README/PLAN/REFERENCE_NOTES/WEB、原 VLESS 当前无生成条款（保1953历史）、PM06 provider窄交叉引用、STATUS/ARCHITECTURE、catalog CSV/MD 三行、API_COMMANDS 原路由、reference_manifest 两既有条目。CSV仅 C29-F05 input/output/responsibility/state_contract/debug_event/test/paths/active_worker_task；C29-F04 input/state_contract/test/active_worker_task；C15-F05 responsibility/state_contract/test，provider active_worker_task 不改。永久 owner/签名/IDs/points/active_owned_paths/module_map/call_edges不改，+0 ID/+0 points/+0 route。
+PM 同唯一产品 PR 维护 allowlist 指定的 PM16 README/PLAN/REFERENCE_NOTES/WEB、原 VLESS 当前无生成条款（保1953历史）、PM06 provider窄交叉引用、STATUS/ARCHITECTURE、catalog CSV/MD 三行、API_COMMANDS 原路由、reference_manifest 两既有条目。Supervisor经指令 pm2385-takeover-f04-mirror-2387 窄补授：`/work/xui/.local/supervisor-capi-succession-2174-20261023/pm-succession-2385/f04-paths-mirror-decision.md`（SHA256 `e42d06ab395dd4c3c86e759486210f384d3d9c3e6d75ff2ae80d6eea25d2b286`），仅同产品PR把F04 MD Paths补到未改CSV原值，四缺项为WarpWizard/CoreVersionPanel/coreVersionFields及CoreVersionPanel组件测试；原CSV paths/owner/active_owned_paths/代码不变，不增加测试或运行前置。CSV仅 C29-F05 input/output/responsibility/state_contract/debug_event/test/paths/active_worker_task；C29-F04 input/state_contract/test/active_worker_task；C15-F05 responsibility/state_contract/test，provider active_worker_task 不改。永久 owner/签名/IDs/points/active_owned_paths/module_map/call_edges不改，+0 ID/+0 points/+0 route。
 
 ## 新资源与派前独立封存
 
@@ -102,11 +102,13 @@ PM独立审最终spec/diff/provider及全部新增source/input/assertion，使�
 
 ## PM 当前接续与剩余项
 
-本任已沿decision2377完成capi接管，前任归档complete；原instructions/inbox/outbox已承接，旧handled指令不重放、不代旧任ACK。唯一Worker仍root `01a167ea-7efe-7b40-8ef0-d34f80b9eb71`，固定clean detached `efda1c3cb5051c61e6a86a4fa787e0247804dd04`，delivered2371未accepted/未集成，无产品PR。最新live为自然completed/error=null；迁移不重做成果或默认替换Worker，仅确需剩余执行/补材料时由本PM按原链安排唯一capi同任务继任。本任启动所取唯一原source-review为`.local/vless-encryption-generation/handoff-pm2372-source-review.md`，其中前任已读结论按版本和证明边界复用，不能称本任全读；具体补核记录在本次successor-understanding.md。
+本任沿2385实际接管，补齐F04本题完整适用语义/镜像及必要spec-caller、build/selected-proot/正常SPA receipts；41项Worker交付hash、7源对efda/run source、原Cedarwave六seal及固定proot归档/binary均未变。前任已核Cedarwave/Page原turn/Agent/service等按版本复用。F04 MD Paths四缺项已获Supervisor窄补授并引用，尚未实际修改最终catalog。唯一最新交回包：`/work/xui/.local/supervisor-capi-succession-2174-20261023/pm-succession-2385/source-review-handoff.md`，本题F04完整句子原件为同目录f04-applicable-read.json；不重载历代包。
 
-本任补齐原Cedarwave完整input/template/oracle及预定差异机械核，C29-F05八相关字段全文、七catalog行六行为字段镜像同文，最终Agent28行全文/service分类及Page失败源码从旧Worker原turn字面量恢复逐字验证。F04剩余完整适用语义/spec-caller及必要build receipts最终判断仍未完成；F04 MD paths少四个既有WARP/CoreVersion路径且任务字段重复，F04 paths超本题写权限，未顺手修改。精确差异、独立已读/继承已核/仍未核与下一Cedarwave入口已整体交清于 `/work/xui/.local/supervisor-capi-succession-2174-20261023/pm-succession-2377/source-review-handoff.md`，作为下一任唯一最新接续包。
+Worker efda1c3c的七个变更代码文件已集成本人原branch待验（代码逐字未改），原Worker2371未accepted、root模型未唤醒。本人capi自有环境新deps/cache、新DB/profile、原Cedarwave input/template/oracle/key跑 `runs/pm-2385-cedarwave-01`：typecheck/正常嵌入SPA与Controller/CLI/Agent构建通过，真实Generate-Cancel再X→pending Set→Submit/Save→同DB-key新PID/profile password回读→完整14字段Compile→原网页202 Push succeeded→原applied native Blob/oracle已走过。随后原Blob首次curl28超时5001ms/0bytes，无marker，run exit1；Core同PID仍活、Agent无重建或拒绝动作，原因未知，不套旧v3 curl52/proot原因。
 
-本次材料恢复扩展到超长catalog镜像差异和旧turn精确取证，继续新构建运行须同时重建未闭合spec/caller及失败/运行来源判断；当前具体连续性收益已完成于上述可复用核验，没有充分依据延伸到首次新依赖构建/亲验和全部PR收口。本任按原区间已登记decision2385同任务安全交回，停止新增产品判断/派遣；不是按时长或目标未完机械换任。本人无产品构建/运行/API写入/子进程，Worker2371未accepted未集成、无产品PR，封存/旧资源零改；下一继任由直属Supervisor沿新decision唯一安排，不复用旧2377 result。
+首次marker成功、第二Blob/独立错public负控及恢复、Y只Save savedY/appliedX、最终persistent receipt未执行；两定向组件tests/独立npm run build尚未跑。完整失败、137非profile原件hash、真实成功边界与cleanup见PM题内 `pm2385-first-run-result.json`、`pm2385-proof-01.log`。所有记录子PID/Core已不存在，32740..32747 TCP/UDP可绑定、UDS无监听；本次vg2174p symlink已移除，short/scratch/新deps/失败/key全部保留。旧资源零改，Cedarwave全seal原样。
+
+本次续任收益已实现于来源闭合至首次运行；未知新RED使下一段转为新的运行诊断/可能Worker迁移补材料，当前已跨大合同/源版本/账号资源/运行恢复，没有既建诊断链需本人保持，缺充分依据将阅读负担继续扩展。按原区间登记decision2389安全交回，停止新增产品判断/实验/派遣，仅保全提交。完整能力未delivered、无产品PR、Worker未accepted。继任由直属Supervisor沿2389唯一安排；先据本场curl28判断执行前提或约定材料返修，确需执行才迁唯一capi同任务Worker，不能唤醒root或重做已核历史。随后仍需完整Cedarwave亲验、唯一PR/current/catalog/review/merge、Worker/新资源及Issue2174/#5收口，由Supervisor独立接受。
 
 下列2352至2377为对应历史PM任期的已决/阅读与交回事实，“本任”指该记录当时作者，不转称本capi任期亲验。
 

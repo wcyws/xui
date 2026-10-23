@@ -22,7 +22,9 @@ try {
     {"id":"other","tag":"other","protocol":"other","port":12}
   ]`;
   const outbounds = '[{"id":" direct/opaque ? ","tag":"actual-direct","protocol":"freedom"},{"id":"block","tag":"actual-block","protocol":"blackhole"}]';
-  let props = { inboundsText: input, outboundsText: outbounds, disabled: false,
+  const requests = [];
+  const generationClient = { generateRealityKeyPair: signal => new Promise(resolve => requests.push({ signal, resolve })) };
+  let props = { client: generationClient, inboundsText: input, outboundsText: outbounds, disabled: false,
     onSubmit: (text) => submissions.push(text) };
   const submissions = [];
   await act(async () => { renderer = create(React.createElement(InboundBasicEditor, props)); });
@@ -34,6 +36,58 @@ try {
   const open = async (index) => { await change('Existing local inbound', String(index)); await click('Edit inbound basic fields'); };
   const update = async (patch) => { props = { ...props, ...patch }; await act(async () => { renderer.update(React.createElement(InboundBasicEditor, props)); }); };
   const dialog = () => renderer.root.findAll((entry) => entry.props.role === 'dialog');
+  // #2174: only failure/late results are simulated here. The successful
+  // random response -> pending Set -> Submit/Save chain is the real vg-proof.
+  const failedGeneration = { ok: false, error: { code: 'INTERNAL_ERROR', message: 'Generation failed safely', requestId: 'vg-failure' } };
+  const lateGeneration = { ok: true, value: { private_key: 'late-private', public_key: 'late-public' } };
+  await open(0);
+  await change('Inbound tag', 'explicit-before-failure');
+  await change('decryption action', 'set'); await change('decryption value', 'manual-before-failure');
+  await change('flow action', 'set'); await change('flow value', 'kept-flow');
+  await click('Generate X25519 VLESS Encryption');
+  assert.equal(requests.length, 1);
+  assert.equal(button('Generate X25519 VLESS Encryption').props.disabled, true);
+  assert.equal(button('Submit to local Draft').props.disabled, true);
+  assert.equal(button('Cancel basic edit').props.disabled ?? false, false);
+  assert.equal(submissions.length, 0);
+  await act(async () => requests.at(-1).resolve(failedGeneration));
+  assert.match(markup(), /Generation failed safely.*INTERNAL_ERROR.*vg-failure/);
+  assert.equal(control('Inbound tag').props.value, 'explicit-before-failure');
+  assert.equal(control('decryption value').props.value, 'manual-before-failure');
+  assert.equal(control('decryption value').props.type, 'password');
+  assert.equal(control('flow value').props.value, 'kept-flow');
+  await click('Submit to local Draft');
+  const failedSubmit = parse(input);
+  failedSubmit[0].tag = 'explicit-before-failure';
+  Object.assign(failedSubmit[0].protocol_config, { decryption: 'manual-before-failure', flow: 'kept-flow' });
+  assert.deepEqual(parse(submissions.at(-1)), failedSubmit);
+  for (const [label, value] of [['Inbound tag', 'kept-manual'], ['flow action', 'set'], ['Inbound transport', 'grpc']]) {
+    await open(0); await click('Generate X25519 VLESS Encryption'); const request = requests.at(-1);
+    await change(label, value); assert.equal(request.signal.aborted, true);
+    assert.equal(button('Submit to local Draft').props.disabled, false);
+    await act(async () => request.resolve(lateGeneration));
+    assert.equal(control(label).props.value, value);
+    assert.equal(control('decryption action').props.value, 'keep');
+    assert.doesNotMatch(markup(), /late-private|Generation failed safely/);
+    await click('Cancel basic edit');
+  }
+  const invalidations = [
+    [() => click('Cancel basic edit'), failedGeneration],
+    [() => change('Existing local inbound', '1'), lateGeneration],
+    [() => update({ client: { ...generationClient } }), failedGeneration],
+    [() => update({ inboundsText: input + ' ' }), lateGeneration],
+    [() => update({ outboundsText: outbounds + ' ' }), failedGeneration],
+    [() => update({ disabled: true }), lateGeneration],
+  ];
+  for (const [invalidate, result] of invalidations) {
+    await update({ inboundsText: input, outboundsText: outbounds, disabled: false, client: generationClient });
+    await open(0); await click('Generate X25519 VLESS Encryption'); const request = requests.at(-1);
+    await invalidate(); assert.equal(request.signal.aborted, true); assert.equal(dialog().length, 0);
+    await act(async () => request.resolve(result));
+    assert.equal(dialog().length, 0); assert.doesNotMatch(markup(), /late-private|Generation failed safely/);
+  }
+  await update({ inboundsText: input, outboundsText: outbounds, disabled: false, client: generationClient });
+  submissions.length = 0;
   // Combination changes replace only explicitly changed known arms.
   const combinationText = `[{"id":"combination","tag":"existing","protocol":"vless","port":443,
     "protocol_config":{"decryption":"none","flow":"kept-flow","huge":9007199254740993123},
@@ -170,12 +224,14 @@ try {
     const text = shape === 'absent' ? stringify(rows) : stringify(rows).replace('"port":0', `"port":0,"protocol_config":${shape}`);
     await update({ inboundsText: text }); await open(0);
     assert.match(markup(), /Protocol parameters are not editable/);
+    assert.equal(button('Generate X25519 VLESS Encryption'), undefined);
     assert.equal(renderer.root.findAll(e => e.props['aria-label'] === 'decryption action').length, 0);
     await change('Inbound tag', 'basic-still-works'); await click('Submit to local Draft');
     const expected = parse(text); expected[0].tag = 'basic-still-works';
     assert.equal(stringify(parse(submissions.at(-1))), stringify(expected));
   }
   await update({ inboundsText: input }); await open(1);
+  assert.equal(button('Generate X25519 VLESS Encryption'), undefined);
   assert.equal(renderer.root.findAll(e => e.props['aria-label'] === 'flow action').length, 0);
   await click('Cancel basic edit');
   submissions.length = 0;
