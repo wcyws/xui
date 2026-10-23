@@ -1,6 +1,13 @@
 # PM16 — Web Application & Operations UI
 
-## 当前任务：正常 WARP 向导与真实出口 #2147
+## 当前任务：原 Basic 显式 X25519 VLESS Encryption #2174
+
+唯一 integrating PM16-2174 直属 SUPERVISOR，完整授权、唯一 Worker 和永久 owner 取[本题合同](workers/vless-encryption-generation.md)。原 keypair API/C15-F05 → Basic pending decryption → 原 Submit/Save/同库回读/Compile/显式 Push → 原 native Blob/固定 Core 实际消费；新随机链尚未验证，旧2171不充当本题证据。
+
+本任 scope 仅2174完整能力的合同、唯一Worker、PM独立新随机链亲验、同一PR/current/catalog及子链新资源收口；end_condition 为完整delivered且原件/剩余owner交清，不承接另一能力，续任依据不足则同任务安全交回；review_triggers 为证明或失败矩阵扩张、反复返修/恢复、provider/资源变化、长对话多轮判断/上下文承压、混淆2171或owner。已集成框架 `a5dc5e13b006f100b2a2bdc49c81702e96548fe3`。本次仅有界续到首冻结/唯一Worker实际启动：刚完成的固定来源/旧proof断点与独立模板封存直接决定派工适配，授权与未验边界可核、尚无产品执行；到点重新反思，出现关键矛盾/证明扩张提前失效。具体依据及Worker区间在合同，不因目标未完惯性续任。
+
+
+## 已交结果：正常 WARP 向导与真实出口 #2147
 
 [完整合同 v1.21](workers/warp-wizard.md)的正常Generate/三字段Import→同次typed WG→明确local Add/原WG-Basic控件Save→同DB-key新Controller-browser回读/完整14字段Compile→显式ID路由/原网页Push-applied→真实WARP TCP与UDP已由PM独立亲验；A-B正向、限制/受限重建拒绝及原策略恢复，错误peer真实拒绝且无direct绕过、原控件纠正Save-Push恢复均闭合，无批准产品债。
 
