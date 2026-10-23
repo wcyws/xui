@@ -16,7 +16,7 @@ PM16-2174 直属稳定 SUPERVISOR，唯一 integrating PM；唯一正式 WORKER-
 
 ## 实际身份、版本和通信
 
-当前 PM thread `01a167c5-6924-7360-8c3d-df8a2a02941c`，首 turn `01a167c5-698d-7060-a752-64a614d77c3b`，沿 decision2341 唯一结果实际换绑，旧 PM 归档 complete；稳定 parent SUPERVISOR。实际 `gpt-6-astra/medium`、never/full、root 自有环境，沿最近配置不降档。身份/非辅助/持久列表、理解与本任区间、实际绑定及归档分别取 assigned `.local/vless-encryption-generation/pm-successor-2341-{identity.json,understanding.md,binding.json}`。
+当前 PM thread `01a167d9-9c48-7802-892d-1182d595a723`，首 turn `01a167d9-9cb9-76c0-8ee8-2407eec42340`，沿 decision2355 唯一结果实际换绑，前任最新 completed/error=null、空队列及归档 complete；稳定 parent SUPERVISOR。实际 `gpt-6-astra/medium`、never/full、root 自有环境，沿最近配置不降档。身份/非辅助/持久列表、本任三字段与理解、实际绑定及归档分别取 assigned `.local/vless-encryption-generation/pm-successor-2355-{identity.json,understanding.md,binding.json}`。本任三字段已核与原能力一致：独立判断2352并沿同一Worker取得完整新随机链、最终审查与Cedarwave亲验、唯一PR/current/catalog及子链资源收口；能力delivered并交清尾项为结束条件，材料恢复扩张/反复返修/授权或owner变化/上下文承压时提前反思，不以单个接缝或时长机械换任。
 
 框架 `7d80a3cae944fe392bf24f05e423272109c17bb1` 已在原分支 merge 为 `7a644cde200edeb888e8e0fd993c2e2c2b79f3be`。唯一 Worker 已沿2334实际换绑至 `01a167be-1ea7-79e1-af51-0eac13cc0cb7`，旧Worker归档，保持Sol/high；原WIP `6e7c6674`未集成/未验。Worker已实际merge PM `0e06d92d`为`8718ab31`、`2a7e16b8`为`44b892fe`，末节证据提交`297dfdc9`。原两个失败场仅到IPC readiness；其blocked2344及本任资源路径决定见下方，不当生成主链证明。
 首次按 docs/README→USER_REQUIREMENTS→DELIVERY→PM_INDEX/PM16/本合同读取；完整适用 PRODUCT 的中心 Draft/显式 Save-Push/身份不变、CONFIG_FIELDS VLESS 协议字段、ARCHITECTURE 单一生成链、原 [Basic](inbound-basic-form.md)、[VLESS 协议](inbound-vless-protocol-form.md)、[REALITY](inbound-reality-form.md)、[provider](../../PM06/workers/reality-keypair-form.md)、[原导出](../../PM15/workers/vless-encryption-export.md) 的当前合同和已接受结果。catalog 精确 C29-F04/F05、C15-F05/F08、C12-F09、C24-F02/F06 及既有调用边；只读依赖，不全量扫旧史。
@@ -100,13 +100,15 @@ PM独立审最终spec/diff/provider及全部新增source/input/assertion，使�
 
 ## PM 当前接续与剩余项
 
-decision2341已实际换绑及旧PM归档，前任完整交回保于`2a7e16b8`的本节及本地`handoff-worker-2344.md`，不复制历代流水。原2328/2334交接及旧任归档已交；原WIP、Cedarwave/Maple seal、旧两失败和全部资源按原入口保全。本人首状态核对创建请求三字段：仅2174原能力，完整delivered或无充分续任依据时交回，不接另一能力。
+decision2355 已实际接管且前任归档 complete，原 instructions/inbox/outbox 已承接；原2344 alias修正及两条handled指令保持，不重发、不重开。原handoff-worker-2352.md保留本次交回事实，历代包只按缺项追溯。WIP `6e7c6674`/`8190ac53` 尚未集成或accepted。
 
-blocked2344的独立判断：本人完整读Worker finding/check/probe及探针源码，测得Worker旧short/uds/s、cm为112/113字节，short/s、cm仍108/109；仅alias目标移至本人题内根并保真实uds目录即106/107。亲读官方PRoot v5.1.0 `src/syscall/socket.c`完整translate_socketcall_enter：超过sun_path容量会临时映射路径；原IPC `validateParent`/`validateParentInfo`要求直接parent真实目录。批准上述本题新路径最小修正，不改IPC产品、不增端口/依赖/VM或旧资源权限；Worker先fresh资源核及同接缝成功后继续首主链。探针反证尚不证明修正后运行成功。独立证据见本人 `.local/vless-encryption-generation/pm-2344-decision.md`。
+**2352最小材料决定：** 本任独立读Worker反证、原author/比较调用与compiler `renderTransport`、native exporter映射，核原seal六项未变；未Save处确实比较 `compiled_config_initial`。原服务端RAW renderer返回tcp/tcpSettings，native独立映射raw。仅把原initial目标transport两项改为tcp/tcpSettings，完整Config与实际响应相等；此比较仅定位错误，不用实际产品输出构造预期。允许同一Worker另版完整template，只改 `compiled_config_initial/x/y.inbounds[1].streamSettings.network` 为tcp并把rawSettings键改tcpSettings，值保持；其余native/Document/随机位/输入/key/oracle不变。旧author、input、template、seal和全部失败原样保留，新版记录机械精确diff/独立修订来源、新seal及显式参数；不得覆盖旧封存、豁免字段或归一化输出。PM Cedarwave三compiled原本正确，原封存零修订。
 
-本次反思触发为接手后的首UDS接缝/具体资源路径修正；只续到该最小决定送达与首真实生成主链判断。连续性收益是刚核原合同、proot/IPC与精确路径，修正无需拆断或重建运行入口；当前授权/单写者/未验WIP/旧2171证明边界清楚，尚未运行或接受产品。若修正仍失败导致环境/矩阵扩张，或需改变provider/授权、反复恢复/上下文承压，此理由失效，当时重核或交回，不把未完成当续任依据。
+同一Worker按原合同每场fresh容量/端口/UDS准入，独占下一串行构建运行，以新目录继续完整API→Basic→原Save→同DB-key新PID/profile控件→完整Compile→网页Push→原Blob/Core、错public负控恢复和Y只Save。原2352失败仅到未Save Compile，不接受为全链。原探针RED恢复及GREEN独立保全仍须最终原件审核，声明不替代核验。
 
-**本次PM当前段交回（2352）：** 原有界续任已到首真实主链判断点。Worker首场已到未Save的完整Compile比较，发现Worker预封服务端模板误用raw/rawSettings；本人核源码及实际response/expected，目标transport改为tcp/tcpSettings后initial整Config相等。PM Cedarwave三份compiled模板本来即tcp/tcpSettings，原hash/seal不变，无需修订。尚未Save/Push/全链接受。进入另一轮模板修订与恢复，前述UDS连续性理由不再足够；登记同任务交回，不擅自批准或重开。完整唯一当前包为本人`.local/vless-encryption-generation/handoff-worker-2352.md`，包含原件、已读边界、已送指令、最终current及验收/收口剩余；既有历史仅按该包具体缺项展开。Worker唯一保留，既有新旧原件/资源保全，无PM在途构建运行。下一接续点为独立判断Worker2352最小另版模板请求，PM原封材料保持，并继续同一未accepted Worker首真实全链。
+本次恢复触发反思：只发生Worker服务端literal与native混用的两项明确错值，原授权/provider/资源和PM封存未变。连续性收益是本人刚核原author、完整initial差异和两条映射，下一步可直接审核另版精确diff并继续原首链，不需重建实验入口；证据见 `.local/vless-encryption-generation/pm-2352-comparison.json`。本任仍覆盖完整2174，当前继续到Worker本次修订后完整材料及源审；若再出现超该两项的模板矛盾、证明入口扩张或反复恢复/上下文压力，先重新判断，不沿本理由无限续任。
+
+PM剩余为最终spec/全部新增source-input-assertion与RED恢复审核、原Cedarwave自构建独立亲验；获准current及catalog三行CSV/MD最终正文、唯一PR/review/merge、Worker验收归档、新资源退出及Issue2174/#5收口。原阶段source-review仅代表已读范围，不冒最终通过；全部旧资源保全。
 
 ## Worker 实施与原件
 
