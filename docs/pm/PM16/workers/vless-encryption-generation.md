@@ -112,6 +112,10 @@ decision2355 已实际接管且前任归档 complete，原 instructions/inbox/ou
 
 2363同任务接续已完成：稳定WORKER-PM16-2174现绑定独立root `01a167ea-7efe-7b40-8ef0-d34f80b9eb71`，Sol/high；前任自然completed/error=null、空队列、archive complete。唯一结果为PM题内 `worker-succession-2363/successor-result.json`，身份/完整理解/绑定已核，原任务、detached成果和封存保留。PM已亲核v3首curl0/literal、原Blob hash及第二curl52原件，原因仍待Worker独立判断；源审另要求原Blob始终原封、独立负控文件直接消费，已合入接管通知 `pm2174-2363-takeover-blob-preserve`。当前有界接续及本批固定材料审查已交清，记录见PM题内 `pm-2355-source-review.md`；等待Worker剩余完整材料，暂无PM构建运行。收到新诊断/材料后先据真实变化重核续任依据，再决定后续源审/亲验，不把本次依据自动扩至运行或全部交付。
 
+2369环境待决与本任反思：Worker新诊断场完整链一次exit0不等于v3 curl52原因已确定；新增并发probe源码及result经PM核，native90成功而系统proot28/90信号异常，GOMAXPROCS1仍11/90失败，native服务命令本身均成功。原assignment允许本题新依赖，原runner已有固定proot `25dc6a3134891f98a79f57ce1c2c1b23ff15cad1` recipe；允许Worker在本人题内deps新取源码/构建，先以同一并发probe只换proot binary验证，保全部RED。若该probe通过，再原单case全链且核整个service/Agent日志及真实Core PID，不把单次curl成功当环境修复；失败则保全交回，不再试版本/参数。仅vg显式使用该固定binary，保旧ve模式，无产品poll/IPC/重试/吞错/owner改变，不借旧deps/VM/Reference。每场fresh资源、串行构建，新源码/归档/产物hash及实际路径版本入receipt。
+
+本次新增材料已触发重核：本任继续只到上述固定依赖对比及单case材料是否闭合的判断，随后再决定最终源审/PM亲验。具体收益是本人刚读原构建recipe、并发probe全源码与两方seal/负控约束，可直接审“只换依赖”是否成立，避免重新混入产品变更；可靠依据是原资源授权、完整probe结果和现有首链原件，v3精确因果仍明确未知，Cedarwave不改。若固定版本仍有异常、需要第二版本/新资源边界/新失败矩阵或恢复负担继续增长，此理由立即失效，安全交回；不因已有一次全绿或目标未完滚动扩大。
+
 PM剩余为最终spec/全部新增source-input-assertion与RED恢复审核、原Cedarwave自构建独立亲验；获准current及catalog三行CSV/MD最终正文、唯一PR/review/merge、Worker验收归档、新资源退出及Issue2174/#5收口。原阶段source-review仅代表已读范围，不冒最终通过；全部旧资源保全。
 
 ## Worker 实施与原件
