@@ -267,7 +267,7 @@ function DraftEditor({ nodeId, onBusy, coreBusy, onCorePending }: { nodeId: stri
         <InboundDeleteEditor key={`inbound-delete-${formsEditKey}`} nodeId={nodeId} inboundsText={texts.inbounds}
           nodeClients={view.node_clients} disabled={editorDisabled} onSubmit={(text) => editGroup('inbounds', text)} />
         <Link className="link-button" to="/clients">Open Clients to associate saved inbounds</Link>
-        <InboundBasicEditor key={`basic-${formsEditKey}`} inboundsText={texts.inbounds} outboundsText={texts.outbounds} disabled={editorDisabled}
+        <InboundBasicEditor key={`basic-${formsEditKey}`} client={client} inboundsText={texts.inbounds} outboundsText={texts.outbounds} disabled={editorDisabled}
           onSubmit={(value) => editGroup('inbounds', value)} />
         <InboundRawEditor key={`inbound-raw-${formsEditKey}`} inboundsText={texts.inbounds} disabled={editorDisabled}
           onSubmit={(value) => editGroup('inbounds', value)} />

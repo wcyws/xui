@@ -1,5 +1,13 @@
 # PM16 表单 Reference
 
+## 原 Basic 显式 X25519 VLESS Encryption #2174
+
+本题来源取[唯一合同](workers/vless-encryption-generation.md)及catalog现有Xray/3x-ui条目的`vless_generation_2174_reference`。固定Xray `5ca6f4b7d4dc20a881d4330e498892697627ec0c` 的vlessenc/curve25519、ServerInstance.Init、ParsePadding/CreatPadding和conf真实caller已由本题原作者定向读取并按未变版本复用；当前继任不冒全文重读。直接调用XUI现有C15-F05，只采用官方X25519认证的native/600s dot格式及省略tuple的默认padding，消费处保MPL-2.0来源；不复制keygen/引Core库、不在浏览器做密码算法、无public twin。600s不是到期，省略tuple不是禁用padding。
+
+固定3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e` 的GetNewVlessEnc、mode/auth解析和真实modal调用仅用于行为比较：采用显式生成→待提交编辑→用户保存，不复制GPL代码、后台CLI、六选项、paired encryption、clear=none或默认seed。实际新随机链的验收与失败边界只取本题；旧#1953手填与#2171导出证明不扩大。
+
+本任PM2418另亲读同一固定Core的VLESS入站Name上下文、Freedom默认finalRule/用户规则优先与dial前block，以及common/geodata私网127/8 matcher。采用只对独立fixture的TCP127.0.0.1:32744作用户批准的六项allow，不改生产默认策略；静态冲突成立，原两次curl28动态精确原因仍未证实。修订版完整独立亲验通过不追认旧curl52或原封Cedarwave通过。
+
 ## 正常 WARP 向导 #2147
 
 [唯一合同](workers/warp-wizard.md)记录所用完整单元、必要适配与真实证明边界。PM本人完整读 fixed 3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e` 的 integration/warp.go、WarpModal.tsx、Go WireGuard util，并读 controller warp action / NewProxiedHTTPClient；所用核心文件/GPL原件与pinned Git blob逐一实核相同。直接移植注册/GET/单次HTTP及同次映射，调用现C15-F05改Std Base64；只去被移植单元自己的全局SetWarp，改ctx/安全错误/typed返回。GPL v3原许可随provider保留。不采用Plus/rotation/全局setting-proxy-fallback/fixed tag或最终JSON序列化，不删除XUI业务。
@@ -158,7 +166,7 @@ PM16-1955 本人于 2026-10-09 核 manifest 与只读 checkout：3x-ui `2730e4d0
 
 PM16-1953 本人于 2026-10-08 实际核共享只读 checkout HEAD/字节：3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e` 的完整 `frontend/src/pages/inbounds/form/protocols/vless.tsx`；Xray-core `5ca6f4b7d4dc20a881d4330e498892697627ec0c` 的 `infra/conf/vless.go` inbound Build/decryption 与 client.flow 至 fallback 边界。本人 digest/范围在 `.local/inbound-vless-protocol-form/pm/reference-read.json`，没有冒用上级阅读。
 
-采用原 Basic 内清楚的协议参数组、明确 decryption 编辑与 protocol/transport/security 分层；拒绝面板 encryption 副本、生成 API/none/testseed 默认、协议转换或普通 UUID 输入。Core 服务端 decryption 与 client.flow 分开且支持性依版本；XUI 当前 protocol_config 只接受两个 string，unknown/null 原失败、原 renderer 空值省略且不校验所有 Core 值。复用现 Keep/Set/Unset/lossless/隐藏敏感输入，不 trim/seed/枚举改写，不建另一身份来源。非对象协议组如实不可编辑而保持原 Basic 四字段可用。
+采用原 Basic 内清楚的协议参数组、明确 decryption 编辑与 protocol/transport/security 分层；拒绝面板 encryption 副本、新生成 API/none/testseed 默认、协议转换或普通 UUID 输入。#1953当时无生成能力；后继[#2174](workers/vless-encryption-generation.md)的显式X25519动作复用原keypair API，其固定来源、采用范围及新证明边界取该任务，不重写本段历史阅读/验收。Core 服务端 decryption 与 client.flow 分开且支持性依版本；XUI 当前 protocol_config 只接受两个 string，unknown/null 原失败、原 renderer 空值省略且不校验所有 Core 值。复用现 Keep/Set/Unset/lossless/隐藏敏感输入，不 trim/seed/枚举改写，不建另一身份来源。非对象协议组如实不可编辑而保持原 Basic 四字段可用。
 
 实际 XUI Basic/共享 XHTTPField/fieldEdits/applyFields、XrayPage editGroup/formsEditKey、Draft types/preview.projectInbound、VLESS builder、CompileInbounds/renderProtocol/RenderVLESSEncryption 已本人实读；原身份经 Enabled Binding 投影，flow 用于每个实际绑定用户，不编辑 UUID/stat/Binding。共享 Reference 不改、不复制外部业务代码，Worker 须自己实读追加取舍。完整行为与材料/证明边界见 [本题合同](workers/inbound-vless-protocol-form.md)。
 

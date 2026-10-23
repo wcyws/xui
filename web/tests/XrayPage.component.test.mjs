@@ -48,7 +48,7 @@ try {
   const backendError = { ok: false, request_id: 'req-failure', error: { code: 'INTERNAL_ERROR',
     message: 'Profile resolver failed', details: { path: 'profile_refs', phase: 'resolve' } } };
   let pairRequests=[];
-  let deferPair=false;
+  let deferPair=false, failPair=false;
   let shortIDRequests=[], deferShortID=false;
   let failSave = false;
   let failXHTTPTransport = false;
@@ -97,7 +97,8 @@ try {
     }
     if (url === '/api/v1/security/reality/keypair') {
       assert.equal(options.method,'POST');assert.equal(Object.hasOwn(options,'body'),false);
-      if(deferPair)return new Promise(resolve=>pairRequests.push({signal:options.signal,resolve:()=>resolve(response(envelope({private_key:'late-private',public_key:'late-public'})))}));
+      if(deferPair)return new Promise(resolve=>pairRequests.push({signal:options.signal,resolve:(success=true)=>resolve(success?response(envelope({private_key:'late-private',public_key:'late-public'})):response(backendError,500))}));
+      if(failPair)return response(backendError,500);
       return response(envelope({private_key:'api-private',public_key:'api-public'}));
     }
     if (url === '/api/v1/core/versions') return response(envelope({ versions: [{ version: '26.7.28', tag: 'v26.7.28', source_commit: 'old', prerelease: true, release_id: 360920780 }, { version: '26.9.9', tag: 'v26.9.9', source_commit: 'new', prerelease: true, release_id: 385102732 }], read_at: timestamp }));
@@ -1314,6 +1315,51 @@ try {
   savedBasicVersion=Number(stored.draft_version);
   console.log('REALITY form -> same local -> original REST Save and original-form invalidation: PASS (HTTP simulated)');
   console.log('TLS form -> same local text -> original REST Save: PASS (component HTTP simulated)');
+
+  // #2174 failure/lifetime integration; real successful generation is vg-proof.
+  const vgBaseline = Object.fromEntries(['inbounds','outbounds','core','raw_patch'].map(g=>[g,area(g).props.value]));
+  const vgStored = stringify(stored);
+  await openBasic(0); await basicChange('decryption action','set'); await basicChange('decryption value','manual-encryption-kept');
+  await basicChange('flow action','set'); await basicChange('flow value','manual-flow-kept');
+  failPair=true; await click('Generate X25519 VLESS Encryption'); failPair=false;
+  assert.match(markup(),/Profile resolver failed.*INTERNAL_ERROR.*req-failure/);
+  assert.equal(basicControl('decryption value').props.value,'manual-encryption-kept');
+  assert.equal(basicControl('flow value').props.value,'manual-flow-kept');
+  for(const [g,value] of Object.entries(vgBaseline))assert.equal(area(g).props.value,value);
+  await click('Submit to local Draft'); const vgLocal=area('inbounds').props.value;
+  const vgExpected=parse(vgBaseline.inbounds);Object.assign(vgExpected[0].protocol_config,{decryption:'manual-encryption-kept',flow:'manual-flow-kept'});
+  assert.deepEqual(parse(vgLocal),vgExpected);
+  failSave=true;await click('Save Draft');failSave=false;
+  assert.equal(area('inbounds').props.value,vgLocal);assert.equal(stringify(stored),vgStored);
+  for(const g of ['outbounds','core','raw_patch'])assert.equal(area(g).props.value,vgBaseline[g]);
+  await click('Reload saved Draft');
+  const beginVG = async () => {await openBasic(0);deferPair=true;await act(async()=>{button('Generate X25519 VLESS Encryption').props.onClick();});return pairRequests.at(-1);};
+  const finishVG = async (request,success=true) => {assert.equal(request.signal.aborted,true);await act(async()=>request.resolve(success));deferPair=false;assert.equal(basicDialog().length,0);assert.doesNotMatch(markup(),/late-private|req-failure/);};
+  for(const [action,success] of [['Reload saved Draft',true],['Compile saved Draft',false],['Confirm restore',true],['noop-tls',false]]){
+    const request=await beginVG();
+    if(action==='noop-tls'){await openTLS();await click('Submit TLS to local Draft');}
+    else {if(action==='Confirm restore')await click('Restore selected Document');await click(action);}
+    await finishVG(request,success);assert.equal(area('inbounds').props.value,vgBaseline.inbounds);
+  }
+  const pendingVG=await beginVG();deferSave=true;let vgSave;
+  await act(async()=>{vgSave=button('Save Draft').props.onClick();});
+  assert.equal(button('Save Draft').props.disabled,true);await finishVG(pendingVG,false);
+  await act(async()=>{finishSave();await vgSave;});deferSave=false;
+  const apiVG=await beginVG();await act(async()=>swapClient(Object.create(restApiClient)));await finishVG(apiVG);
+  await act(async()=>swapClient(restApiClient));
+  const nodeVG=await beginVG();await act(async()=>navigate('/nodes/vg-other-node/xray'));await finishVG(nodeVG,false);
+  await act(async()=>navigate(`/nodes/${encodeURIComponent(nodeId)}/xray`));
+  // Basic Submit and byte-exact no-op continue to invalidate both REALITY guards.
+  for(const [kind,label,requests] of [['pair','Generate REALITY key pair',pairRequests],['short','Generate and add one server ShortID',shortIDRequests]]){
+    await openReality();if(kind==='pair')deferPair=true;else deferShortID=true;
+    await act(async()=>{button(label).props.onClick();});const request=requests.at(-1);
+    const before=area('inbounds').props.value;await openBasic(0);await click('Submit to local Draft');
+    assert.equal(request.signal.aborted,true);await act(async()=>request.resolve());deferPair=false;deferShortID=false;
+    assert.equal(area('inbounds').props.value,before);assert.equal(realityDialog().length,0);
+  }
+  await click('Load revision history');await act(async()=>{renderer.root.find(e=>e.props['aria-label']==='Historical revision').props.onChange({target:{value:'original-history'}});});
+  savedBasicVersion=Number(stored.draft_version);
+  console.log('VLESS generation failure/Save-local retention, pending/no-op/Node/API late-result isolation and both REALITY guards: PASS (only failure/late generation HTTP simulated)');
 
   const openSockopt = async () => { await basicChange('Existing local Sockopt inbound','0'); await click('Edit inbound Sockopt fields'); };
   const sockoptDialog = () => renderer.root.findAll(e=>e.props.role==='dialog'&&e.props['aria-label']==='Edit inbound Sockopt fields');

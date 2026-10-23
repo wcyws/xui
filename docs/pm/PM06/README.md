@@ -50,6 +50,8 @@ PM已在固定产品提交独立核HTTP/函数注入与现consumer，亲跑正�
 
 [#1892](https://github.com/wcyws/xui/issues/1892) / [PR #1893](https://github.com/wcyws/xui/pull/1893)及旧Role/资源已 accepted收口，不恢复。现 `GenerateRealityKeyPair`→bodyless POST `/api/v1/security/reality/keypair`→当前REALITY PrivateKey/PublicKey编辑→原Submit/local/Save/Compile/显式Push可用；PM已独立在正常embedded SPA/SQLite生成、原Save、同库重开/Compile和原网页显式Push/官方Core配对正负控亲验。有效合同与证明见 [原task](workers/reality-keypair-form.md#pm-独立验收与交付)。新ShortID任务复用现HTTP和失效机制，不重跑旧SQL500/九字段/身份/TLS矩阵或旧VM；target扫描/扩字段/出站/Profile仍后继。
 
+当前 [PM16 Basic VLESS Encryption #2174](../PM16/workers/vless-encryption-generation.md)获准复用同一C15-F05及bodyless HTTP，只将private_key按官方X25519/native/600s写入decryption待提交项，不保存public twin；原provider/wire、REALITY已验范围及永久owner不变。本题新随机链与交付状态取PM16合同，不把旧配对证明扩大。
+
 ## 已交 Hysteria2 入站 masquerade #1865
 
 integrating PM `PM06-1865` 直属 `SUPERVISOR`，承接 [#1865](https://github.com/wcyws/xui/issues/1865) / [tracking #298](https://github.com/wcyws/xui/issues/298)。本能力扩充原 Hysteria transport 的 typed masquerade 八字段，沿原 JSON 工作区 Save、同库重开、Compile 与网页显式 Push 到固定官方 Core，证明实际 HTTP/3 响应及原合法身份隧道保持。精确输入/presence/side/最小验证、唯一 Worker 产品路径与 PM 单写文档见 [冻结任务](workers/hysteria-inbound-masquerade.md)，步骤见 [PLAN](PLAN.md)，实际参考取舍见 [REFERENCE_NOTES](REFERENCE_NOTES.md#hysteria2-masquerade)。

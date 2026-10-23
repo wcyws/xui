@@ -161,7 +161,7 @@ func nativeExpected(pin string) map[string]any {
 }
 
 func main() {
-	if len(os.Args) == 5 && strings.HasPrefix(os.Args[1], "ve-") {
+	if len(os.Args) == 5 && (strings.HasPrefix(os.Args[1], "ve-") || strings.HasPrefix(os.Args[1], "vg-")) {
 		veMain()
 		return
 	}
@@ -654,6 +654,20 @@ func (s *proofSSH) Filewrite(request *sftp.Request) (io.WriterAt, error) {
 // VECase is an external, literal input; expected public/native bytes live in a
 // separate oracle and are never computed by this preparation executable.
 type VECase struct {
+	Binding struct {
+		NodeID     string   `json:"node_id"`
+		ClientID   string   `json:"client_id"`
+		InboundIDs []string `json:"inbound_ids"`
+		Enabled    bool     `json:"enabled"`
+	} `json:"binding"`
+	NodePolicy struct {
+		QuotaBytes int64                       `json:"quota_bytes"`
+		Mode       trafficpolicy.NodeUsageMode `json:"mode"`
+	} `json:"node_policy"`
+	ClientPolicy struct {
+		QuotaBytes int64 `json:"quota_bytes"`
+		Enabled    bool  `json:"enabled"`
+	} `json:"client_policy"`
 	CaseID      string `json:"case_id"`
 	CoreVersion string `json:"core_version"`
 	NodeID      string `json:"node_id"`
@@ -678,6 +692,12 @@ type VECase struct {
 
 func veMain() {
 	mode, root, inputPath, caseID := os.Args[1], os.Args[2], os.Args[3], os.Args[4]
+	generation := strings.HasPrefix(mode, "vg-")
+	taskRoot, schema := ".local/pm15-vless-encryption-2171", "xui-ve-proof/v1"
+	if generation {
+		mode = "ve-" + strings.TrimPrefix(mode, "vg-")
+		taskRoot, schema = ".local/vless-encryption-generation", "xui-vless-generation/v1"
+	}
 	var input struct {
 		Schema string   `json:"schema"`
 		Cases  []VECase `json:"cases"`
@@ -685,7 +705,7 @@ func veMain() {
 	data, err := os.ReadFile(inputPath)
 	must(err)
 	must(json.Unmarshal(data, &input))
-	if input.Schema != "xui-ve-proof/v1" {
+	if input.Schema != schema {
 		panic("VE fixture schema required")
 	}
 	var c VECase
@@ -713,7 +733,7 @@ func veMain() {
 	}
 	cwd, err := os.Getwd()
 	must(err)
-	if !strings.HasPrefix(root, filepath.Join(cwd, ".local/pm15-vless-encryption-2171")+string(os.PathSeparator)) {
+	if !strings.HasPrefix(root, filepath.Join(cwd, taskRoot)+string(os.PathSeparator)) {
 		panic("VE materials must stay in assigned task root")
 	}
 	ctx := context.Background()
@@ -758,12 +778,23 @@ func veMain() {
 	_, err = clients.NewClientCreator(cr).CreateClient(ctx, clients.GlobalClient{ID: c.Client.ID, Name: c.Client.Name, Email: c.Client.Email, VLESSUUID: c.Client.VLESSUUID, HY2Auth: c.Client.HY2Auth, XrayUserStatIdentity: c.Client.XrayUserStatIdentity})
 	must(err)
 	binding := clients.NodeClientBinding{NodeID: c.NodeID, ClientID: c.Client.ID, InboundIDs: []string{c.InboundID}, Enabled: true}
+	if generation {
+		binding = clients.NodeClientBinding{NodeID: c.Binding.NodeID, ClientID: c.Binding.ClientID, InboundIDs: c.Binding.InboundIDs, Enabled: c.Binding.Enabled}
+	}
 	_, err = clients.NewClientAssigner(cr).AssignClientToNode(ctx, binding)
 	must(err)
 	pr := storetraffic.NewRepository(db)
-	_, err = pr.PutNodeQuota(ctx, traffic.NodeQuotaPolicy{NodeID: c.NodeID, QuotaBytes: 1073741824, Mode: trafficpolicy.NodeUsageModeSumInOut})
+	nodePolicy := traffic.NodeQuotaPolicy{NodeID: c.NodeID, QuotaBytes: 1073741824, Mode: trafficpolicy.NodeUsageModeSumInOut}
+	if generation {
+		nodePolicy = traffic.NodeQuotaPolicy{NodeID: c.NodeID, QuotaBytes: c.NodePolicy.QuotaBytes, Mode: c.NodePolicy.Mode}
+	}
+	_, err = pr.PutNodeQuota(ctx, nodePolicy)
 	must(err)
-	_, err = pr.PutClientPolicy(ctx, traffic.GlobalClientPolicy{ClientID: c.Client.ID, QuotaBytes: 1073741824, Enabled: true})
+	clientPolicy := traffic.GlobalClientPolicy{ClientID: c.Client.ID, QuotaBytes: 1073741824, Enabled: true}
+	if generation {
+		clientPolicy = traffic.GlobalClientPolicy{ClientID: c.Client.ID, QuotaBytes: c.ClientPolicy.QuotaBytes, Enabled: c.ClientPolicy.Enabled}
+	}
+	_, err = pr.PutClientPolicy(ctx, clientPolicy)
 	must(err)
 	doc := c.Document
 	_, err = drafts.NewPatchService(dr).PatchDraft(ctx, c.NodeID, drafts.Patch{Inbounds: &doc.Inbounds, Outbounds: &doc.Outbounds, Core: &doc.Core, RawPatch: &doc.RawPatch})

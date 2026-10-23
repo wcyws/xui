@@ -1,22 +1,32 @@
 import assert from 'node:assert/strict';
 import { spawn, spawnSync } from 'node:child_process';
 import { readFile, writeFile, mkdir, access, copyFile, cp, symlink } from 'node:fs/promises';
+import { appendFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { createHash } from 'node:crypto';
 import { pathToFileURL } from 'node:url';
 
 const [mode, rootArgument, baseArgument, fixtureArgument, oracleArgument, caseArgument] = process.argv.slice(2);
 let veBrowserNumber=0;
-const encryptionProof = mode?.startsWith('ve-') ?? false;
+const generationProof = mode?.startsWith('vg-') ?? false;
+if(generationProof)process.umask(0o077);
+const encryptionProof = generationProof || (mode?.startsWith('ve-') ?? false);
+const vePrefix = generationProof ? 'vg-' : 've-';
+const veTaskRoot = generationProof ? '.local/vless-encryption-generation' : '.local/pm15-vless-encryption-2171';
 const veInputPath = encryptionProof && fixtureArgument ? resolve(fixtureArgument) : null;
 const veInput = veInputPath ? JSON.parse(await readFile(veInputPath, 'utf8')) : null;
 const veCase = veInput?.cases.find(c => c.case_id === caseArgument);
 const veOraclePath = encryptionProof && oracleArgument ? resolve(oracleArgument) : null;
-const veShort = process.env.XUI_VE_SHORT_ROOT ?? (veCase?.ports.ssh===32271 ? '/tmp/xui-ve-2171-pm' : '/tmp/xui-ve-2171-worker');
-if (encryptionProof) assert.ok(['/tmp/xui-ve-2171-worker','/tmp/xui-ve-2171-pm'].includes(veShort));
-const veOracle = veOraclePath ? JSON.parse(await readFile(veOraclePath, 'utf8')).cases[caseArgument] : null;
-if (encryptionProof && mode !== 've-deps') {
- assert.equal(veInput?.schema, 'xui-ve-proof/v1'); assert.ok(veCase && veOracle, 'explicit fixture/oracle/case required');
+const veShort = generationProof ? process.env.XUI_VG_SHORT_ROOT : process.env.XUI_VE_SHORT_ROOT ?? (veCase?.ports.ssh===32271 ? '/tmp/xui-ve-2171-pm' : '/tmp/xui-ve-2171-worker');
+if (generationProof) assert.ok(['/work/xui/.local/vg2174w','/work/xui/.local/vg2174p'].includes(veShort));
+if (encryptionProof && !generationProof) assert.ok(['/tmp/xui-ve-2171-worker','/tmp/xui-ve-2171-pm'].includes(veShort));
+const veSocketRoot = generationProof ? resolve(veShort, 'uds') : veShort;
+const vgTemplate = generationProof && veOraclePath ? JSON.parse(await readFile(veOraclePath, 'utf8')) : null;
+let vgExpected = null;
+let veOracle = !generationProof && veOraclePath ? JSON.parse(await readFile(veOraclePath, 'utf8')).cases[caseArgument] : null;
+if (encryptionProof && !['ve-deps','vg-deps'].includes(mode)) {
+ assert.equal(veInput?.schema, generationProof ? 'xui-vless-generation/v1' : 'xui-ve-proof/v1'); assert.ok(veCase && (generationProof ? vgTemplate : veOracle), 'explicit fixture/oracle/case required');
+ if(generationProof){assert.equal(vgTemplate.schema,'xui-vless-generation-expected/v1');assert.equal(vgTemplate.case_id,caseArgument);assert.equal(veCase.core_version,'26.7.28');}
 }
 const allClientsProof = mode?.startsWith('all-clients-') ?? false;
 const fixturePath = allClientsProof && fixtureArgument ? resolve(fixtureArgument) : null;
@@ -30,7 +40,9 @@ if (nativeProof) assert.ok(root.startsWith(resolve('.local/xray-client-json') + 
 if (fileProof) assert.ok(root.startsWith(resolve('.local/subscription-file-import') + '/'), 'file materials must stay in this task directory');
 if (transportProof) assert.ok(root.startsWith(resolve('.local/vless-transport-links-1980') + '/'), 'transport materials must stay in this task directory');
 if (allClientsProof) assert.ok(root.startsWith(resolve('.local/all-clients-export') + '/'), 'batch materials stay in this task directory');
-const deps = resolve(encryptionProof ? '.local/pm15-vless-encryption-2171/deps' : allClientsProof ? '.local/all-clients-export/deps' : nativeProof ? '.local/xray-client-json/deps' : fileProof ? '.local/subscription-file-import/deps' : transportProof ? '.local/vless-transport-links-1980/deps' : '.local/static-links-1978/deps');
+const deps = resolve(encryptionProof ? veTaskRoot+'/deps' : allClientsProof ? '.local/all-clients-export/deps' : nativeProof ? '.local/xray-client-json/deps' : fileProof ? '.local/subscription-file-import/deps' : transportProof ? '.local/vless-transport-links-1980/deps' : '.local/static-links-1978/deps');
+const vgProotCommit='25dc6a3134891f98a79f57ce1c2c1b23ff15cad1';
+const vgProot=resolve(deps,'proot-'+vgProotCommit,'src/proot');
 const nodeID = encryptionProof ? veCase?.node_id : allClientsProof ? fixture?.node_id : nativeProof ? 'xray-client-node-1984' : fileProof ? 'subscription-file-node-1982' : transportProof ? 'vless-transport-node-1980' : 'static-proof-node-1978';
 const apiPort = encryptionProof ? veCase?.ports.api : allClientsProof ? 23286 : nativeProof ? 23284 : fileProof ? 23282 : transportProof ? 23380 : 23278;
 const markerPort = encryptionProof ? veCase?.ports.marker : allClientsProof ? 23386 : nativeProof ? 23384 : fileProof ? 23382 : transportProof ? 23480 : 23378;
@@ -66,6 +78,8 @@ const v2rayNProgram = "using ServiceLib;\nvar root=Path.GetFullPath(args[0]);\nD
 const hysteriaTest = "package cmd\nimport (\n \"context\"\n \"encoding/json\"\n \"io\"\n \"net\"\n \"net/http\"\n \"os\"\n \"path/filepath\"\n \"strings\"\n \"testing\"\n \"time\"\n \"github.com/apernet/hysteria/core/v2/client\"\n)\nfunc TestStaticProof1978(t *testing.T) {\n root:=os.Getenv(\"STATIC_PROOF_ROOT\");if root==\"\" {t.Fatal(\"STATIC_PROOF_ROOT required\")}\n data,err:=os.ReadFile(filepath.Join(root,\"browser-links.txt\"));if err!=nil{t.Fatal(err)}\n lines:=strings.Split(strings.TrimSuffix(string(data),\"\\n\"),\"\\n\")\n c:=clientConfig{Server:lines[1],TLS:clientConfigTLS{CA:filepath.Join(root,\"proof-ca.crt\")}}\n cfg,err:=c.Config();if err!=nil{t.Fatal(err)}\n if c.Auth!=\"proof:%41:@/?#+ 空格/用户\"||c.Obfs.Salamander.Password!=\" psk:%41+ 空格/用户 \"||c.Server!=\"127.0.0.1:23178\"||c.TLS.SNI!=\"static-links-1978.xui.test\"||c.TLS.Insecure||c.TLS.PinSHA256==\"\" {t.Fatal(\"literal consumed HY2 fields mismatch\")}\n b,_:=json.Marshal(map[string]any{\"auth\":c.Auth,\"password\":c.Obfs.Salamander.Password,\"server\":c.Server,\"sni\":c.TLS.SNI,\"insecure\":c.TLS.Insecure,\"pin\":c.TLS.PinSHA256,\"obfs\":c.Obfs.Type,\"extra_ca\":c.TLS.CA});os.WriteFile(filepath.Join(root,\"hysteria-consumed.json\"),b,0600)\n hy,_,err:=client.NewClient(cfg);if err!=nil{t.Fatal(err)};defer hy.Close()\n httpc:=http.Client{Timeout:10*time.Second,Transport:&http.Transport{DialContext:func(_ context.Context,_,address string)(net.Conn,error){return hy.TCP(address)}}}\n response,err:=httpc.Get(\"http://127.0.0.1:23378/marker\");if err!=nil{t.Fatal(err)};defer response.Body.Close();marker,err:=io.ReadAll(response.Body);if err!=nil||string(marker)!=\"xui-static-links-proof-1978\"{t.Fatal(\"marker mismatch\",err)}\n os.WriteFile(filepath.Join(root,\"hysteria-marker.txt\"),marker,0600)\n t.Log(\"official server URI -> Config -> client.NewClient -> real marker PASS; extra private CA trust disclosed\")\n}\n";
 
 if (mode === 've-receipt') { await vePersistentReceipt(); await veBinaryReceipt(); await writeFile(resolve(root,'receipt-completion.json'),JSON.stringify({...await veCapacity('receipt-complete'),read_existing_source_originals:true},null,2)); process.exit(0); }
+if (mode === 'vg-deps') { await veDependencies(); process.exit(0); }
+if (mode === 'vg-proof') { await serve(); process.exit(0); }
 if (mode === 've-proof') { await serve(); }
 if (mode === 've-deps') { await veDependencies(); process.exit(0); }
 if (mode === 've-seam') { await veSeam(); process.exit(0); }
@@ -158,12 +172,15 @@ async function serve() {
     await cp(resolve('web/dist'), resolve('internal/controller/app/spa/dist'), { recursive: true });
     await command('/usr/local/go/bin/go', ['build', '-o', resolve('web/xpanel-controller'), './cmd/xpanel-controller']);
   }
-  run('/usr/local/go/bin/go', ['run', './tools/static-links-proof/prepare.go', ...(encryptionProof ? ['ve-prepare'] : allClientsProof ? ['all-clients-prepare'] : nativeProof ? ['native-prepare'] : fileProof ? ['file-prepare'] : transportProof ? ['transport-prepare'] : mode === 'proof-identity' ? ['identity'] : []), root, ...(encryptionProof ? [veInputPath,veCase.case_id] : allClientsProof ? [fixturePath] : [])]);
+  run('/usr/local/go/bin/go', ['run', './tools/static-links-proof/prepare.go', ...(encryptionProof ? [vePrefix+'prepare'] : allClientsProof ? ['all-clients-prepare'] : nativeProof ? ['native-prepare'] : fileProof ? ['file-prepare'] : transportProof ? ['transport-prepare'] : mode === 'proof-identity' ? ['identity'] : []), root, ...(encryptionProof ? [veInputPath,veCase.case_id] : allClientsProof ? [fixturePath] : [])]);
   if (encryptionProof) {
     await writeFile(resolve(root,'capacity.json'),JSON.stringify(veBudget,null,2));
     await veSourceReceipt();
     await copyFile(veInputPath,resolve(root,'input.json'));await copyFile(veOraclePath,resolve(root,'oracle.json'));
-    await mkdir(veShort,{recursive:true,mode:0o700});const {chmod}=await import('node:fs/promises');await chmod(veShort,0o700);
+    if(generationProof){const target=resolve(veTaskRoot,veShort.endsWith('vg2174w')?'.':'short');await mkdir(target,{recursive:true,mode:0o700});const {readlink}=await import('node:fs/promises');try{assert.equal(await readlink(veShort),target)}catch(e){if(e.code!=='ENOENT')throw e;await symlink(target,veShort)}await mkdir(veSocketRoot,{recursive:true,mode:0o700});for(const name of ['s','cm'])assert.ok(Buffer.byteLength(resolve(target,'uds',name))<108,'expanded UDS path must fit the kernel and proot');}
+    else await mkdir(veShort,{recursive:true,mode:0o700});
+    const {chmod,stat}=await import('node:fs/promises');
+    if(generationProof)assert.equal((await stat(veShort)).mode&0o007,0,'task directory must remain private; preserve its assigned ACL');else await chmod(veShort,0o700);
   }
   if (allClientsProof || nativeProof || transportProof || fileProof) {
     await copyFile(resolve(deps, 'versions.json'), resolve(root, 'versions.json'));
@@ -177,10 +194,10 @@ async function serve() {
   await writeFile(resolve(root, 'proof-head.json'), JSON.stringify({ head: gitHead.stdout.trim(), tracked_status: gitStatus.stdout, mode, started_at: new Date().toISOString() }, null, 2));
   for (const name of ['xnode', 'xnode-agent']) run('/usr/local/go/bin/go', ['build', '-o', resolve(root, name), `./cmd/${name}`], { env: { ...process.env, CGO_ENABLED: '0' } });
   run('/usr/local/go/bin/go', ['build', '-o', resolve(root, 'prepare'), './tools/static-links-proof/prepare.go']);
-  run(resolve(root, 'prepare'), [encryptionProof ? 've-node-init' : allClientsProof ? 'all-clients-node-init' : nativeProof ? 'native-node-init' : fileProof ? 'file-node-init' : transportProof ? 'transport-node-init' : 'node-init', root, ...(encryptionProof ? [veInputPath,veCase.case_id] : allClientsProof ? [fixturePath] : [])]);
+  run(resolve(root, 'prepare'), [encryptionProof ? vePrefix+'node-init' : allClientsProof ? 'all-clients-node-init' : nativeProof ? 'native-node-init' : fileProof ? 'file-node-init' : transportProof ? 'transport-node-init' : 'node-init', root, ...(encryptionProof ? [veInputPath,veCase.case_id] : allClientsProof ? [fixturePath] : [])]);
   const nodeRoot = resolve(root, 'node');
   await mkdir(resolve(nodeRoot, 'etc/xui/agent'), { recursive: true });
-  const cfg = { traffic_interval: '1s', state_db_path: resolve(nodeRoot, 'var/lib/xui/state.db'), ipc_socket_path: encryptionProof ? resolve(veShort,'s') : resolve(nodeRoot, 's'), core: { type: 'xray', api_address: `127.0.0.1:${apiPort}` } };
+  const cfg = { traffic_interval: '1s', state_db_path: resolve(nodeRoot, 'var/lib/xui/state.db'), ipc_socket_path: encryptionProof ? resolve(veSocketRoot,'s') : resolve(nodeRoot, 's'), core: { type: 'xray', api_address: `127.0.0.1:${apiPort}` } };
   await writeFile(resolve(nodeRoot, 'etc/xui/agent/config.json'), JSON.stringify(cfg), { mode: 0o600 });
   await mkdir(resolve(root, 'service/native'), { recursive: true });
   const core = encryptionProof ? resolve(deps, veCase.core_version, 'xray') : resolve(deps, 'xray/xray');
@@ -232,7 +249,7 @@ elif cmd=='start':
  process.kill();sys.exit(9)
 else: sys.exit(11)
 `;
-  const env = { ...process.env, GODEBUG: 'asyncpreemptoff=1', PATH: `${resolve(deps, 'proot-25dc6a3134891f98a79f57ce1c2c1b23ff15cad1/src')}:${resolve(root, 'service')}:/usr/local/go/bin:${process.env.PATH}`, XUI_STATIC_SERVICE_ROOT: resolve(root, 'service'), XUI_STATIC_UNIT: resolve(nodeRoot, 'etc/systemd/system/xray.service'), XUI_STATIC_COMMAND_SOCKET: encryptionProof ? resolve(veShort,'cm') : resolve(root, 'cm') };
+  const env = { ...process.env, GODEBUG: 'asyncpreemptoff=1', PATH: `${resolve(deps, 'proot-25dc6a3134891f98a79f57ce1c2c1b23ff15cad1/src')}:${resolve(root, 'service')}:/usr/local/go/bin:${process.env.PATH}`, XUI_STATIC_SERVICE_ROOT: resolve(root, 'service'), XUI_STATIC_UNIT: resolve(nodeRoot, 'etc/systemd/system/xray.service'), XUI_STATIC_COMMAND_SOCKET: encryptionProof ? resolve(veSocketRoot,'cm') : resolve(root, 'cm') };
   const proxyScript = `#!/usr/bin/python3
 import json,os,socket,sys
 from pathlib import Path
@@ -255,7 +272,9 @@ r=json.loads(data);sys.stdout.write(r['stdout']);sys.stderr.write(r['stderr']);s
     socket.on('end', () => {
       const [name, args] = JSON.parse(data);
       assert.ok(['systemctl', 'busctl'].includes(name));
+      const began = new Date().toISOString();
       const command = spawnSync(resolve(root, 'service/native', name), args, { env, encoding: 'utf8' });
+      if(generationProof)appendFileSync(resolve(root,'service-commands.jsonl'),JSON.stringify({began,ended:new Date().toISOString(),name,args,status:command.status,signal:command.signal,stdout:command.stdout,stderr:command.stderr})+'\n');
       socket.end(JSON.stringify({ status: command.status ?? 1, stdout: command.stdout, stderr: command.stderr }));
     });
   });
@@ -287,19 +306,22 @@ r=json.loads(data);sys.stdout.write(r['stdout']);sys.stderr.write(r['stderr']);s
   }
   if (encryptionProof) {const productionReplace={...replace};delete productionReplace[originalMain];await writeFile(resolve(root,'normal-overlay.json'),JSON.stringify({Replace:productionReplace}));await command('/usr/local/go/bin/go',['build','-overlay',resolve(root,'normal-overlay.json'),'-o',resolve(root,'controller'),'./cmd/xpanel-controller']);}
   const overlay = resolve(root, 'overlay.json'); await writeFile(overlay, JSON.stringify({ Replace: replace }));
-  await command('/usr/local/go/bin/go', ['build', '-overlay', overlay, '-o', resolve(root, 'controller-trace'), './cmd/xpanel-controller']);
+  if(!generationProof)await command('/usr/local/go/bin/go', ['build', '-overlay', overlay, '-o', resolve(root, 'controller-trace'), './cmd/xpanel-controller']);
   env.XUI_STATIC_TRACE = resolve(root, 'db-trace.jsonl');
   let marker;
   try {
     if(encryptionProof) await writeFile(resolve(root,'capacity-before-run.json'),JSON.stringify(await veCapacity('before-run'),null,2));
     await new Promise(r => commandServer.listen(env.XUI_STATIC_COMMAND_SOCKET, r));
-    await start('proot', [...binds, resolve(root, 'xnode-agent')], 'agent', { env });
+    await start(generationProof?vgProot:'proot', [...binds, resolve(root, 'xnode-agent')], 'agent', { env });
     await waitFor(() => exists(cfg.ipc_socket_path));
-    await start(resolve(root, 'prepare'), [encryptionProof ? 've-ssh' : allClientsProof ? 'all-clients-ssh' : nativeProof ? 'native-ssh' : fileProof ? 'file-ssh' : transportProof ? 'transport-ssh' : 'ssh', root, ...(encryptionProof ? [veInputPath,veCase.case_id] : allClientsProof ? [fixturePath] : [])], 'ssh', { env });
+    await start(resolve(root, 'prepare'), [encryptionProof ? vePrefix+'ssh' : allClientsProof ? 'all-clients-ssh' : nativeProof ? 'native-ssh' : fileProof ? 'file-ssh' : transportProof ? 'transport-ssh' : 'ssh', root, ...(encryptionProof ? [veInputPath,veCase.case_id] : allClientsProof ? [fixturePath] : [])], 'ssh', { env });
     await waitFor(() => exists(resolve(root, 'ssh-ready')));
     const { createServer } = await import('node:http');
     marker = createServer((req, res) => {
-      if (encryptionProof && req.url === '/marker') {res.end(veCase.marker);return;}
+      if (encryptionProof && req.url === '/marker') {
+        if(generationProof){appendFileSync(resolve(root,'marker-events.jsonl'),JSON.stringify({event:'request',at:new Date().toISOString(),remote_port:req.socket.remotePort})+'\n');res.once('finish',()=>appendFileSync(resolve(root,'marker-events.jsonl'),JSON.stringify({event:'finish',at:new Date().toISOString(),remote_port:req.socket.remotePort})+'\n'));}
+        res.end(veCase.marker);return;
+      }
       if ((nativeProof || allClientsProof) && ['/marker/vless', '/marker/hy2'].includes(req.url)) {
         const name = req.url.split('/').at(-1);
         writeFile(resolve(root, `marker-server-${name}.json`), JSON.stringify({ url: req.url, at: new Date().toISOString(), remote: req.socket.remoteAddress }));
@@ -312,14 +334,24 @@ r=json.loads(data);sys.stdout.write(r['stdout']);sys.stderr.write(r['stderr']);s
       }
       if (req.url !== '/marker') { res.writeHead(404);res.end();return; } res.end(fileProof ? 'xui-subscription-file-proof-1982' : 'xui-static-links-proof-1978');
     });
+    if(generationProof)marker.on('connection',socket=>appendFileSync(resolve(root,'marker-events.jsonl'),JSON.stringify({event:'connection',at:new Date().toISOString(),remote_port:socket.remotePort})+'\n'));
     await new Promise(r => marker.listen(markerPort, '127.0.0.1', r));
-    let controllerProcess = await start(resolve(root, 'controller-trace'), ['-config', resolve(root, 'controller.json')], 'controller', { env });
+    let controllerProcess = await start(resolve(root, generationProof ? 'controller' : 'controller-trace'), ['-config', resolve(root, 'controller.json')], 'controller', { env });
     await waitFor(async () => { try { return (await fetch(`${base}/api/v1/clients`)).status === 200; } catch { return false; } });
     const before = await (await fetch(`${base}/api/v1/subscriptions/export`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: await readFile(resolve(root, 'request.json'), 'utf8') })).json();
     if (allClientsProof || nativeProof || fileProof) await writeFile(resolve(root,'before-applied-response.json'),JSON.stringify(before,null,2));
     assert.equal(before.data.artifact, null);assert.equal(before.data.rows[0].source, null);
-    if (encryptionProof) await veBrowserSave('x');
-    const accepted = await (await fetch(`${base}/api/v1/nodes/${nodeID}/push`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' })).json();
+    if(generationProof) {
+      await vgBrowserSave('x');
+      await new Promise((ok,reject)=>{controllerProcess.once('exit',ok);controllerProcess.once('error',reject);process.kill(-controllerProcess.pid,'SIGTERM')});
+      const previousPID=controllerProcess.pid;
+      controllerProcess=await start(resolve(root,'controller'),['-config',resolve(root,'controller.json')],'controller-reopened',{env});
+      assert.notEqual(controllerProcess.pid,previousPID);
+      await waitFor(async()=>{try{return (await fetch(`${base}/api/v1/clients`)).status===200}catch{return false}});
+      await vgReread();
+    }
+    else if (encryptionProof) await veBrowserSave('x');
+    const accepted = generationProof ? await vgBrowserPush() : await (await fetch(`${base}/api/v1/nodes/${nodeID}/push`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' })).json();
     await writeFile(resolve(root, 'push-accepted.json'), JSON.stringify(accepted, null, 2));
     assert.equal(accepted.ok, true);
     const taskID = accepted.data.id;
@@ -335,6 +367,17 @@ r=json.loads(data);sys.stdout.write(r['stdout']);sys.stderr.write(r['stderr']);s
     console.log('Private proot isolates canonical Agent config/unit paths; native service-command server controls actual Core/proc/API. Not host systemd/Bootstrap proof.');
     if (encryptionProof) {
       const stop = async p => {if(p.exitCode!==null||p.signalCode!==null)return;process.kill(-p.pid,'SIGTERM');await new Promise(r=>p.once('exit',r));};
+      if(generationProof){
+        await veBrowserExport('x','applied','browser-x');
+        const first=await veTraffic(resolve(root,'browser-x.json'),'blob-first',start,stop);assert.equal(first.status,0);assert.equal(first.stdout,veCase.marker);
+        await writeFile(resolve(root,'first-seam.json'),JSON.stringify({random_response:true,original_basic_save_compile:true,web_push:taskID,blob_sha256:createHash('sha256').update(await readFile(resolve(root,'browser-x.json'))).digest('hex'),core:veCase.core_version,marker:true}));
+        console.log('vg first real random Basic/Save/Compile/web Push/Blob/Core marker: PASS');
+        await veNativeConsumption(start,stop);
+        await vgBrowserSave('y');
+        await veBrowserExport('x','applied','after-save-applied-x');await veBrowserExport('y','saved_draft','after-save-draft-y');
+        await vgCoreObservation('after-save-y');
+        await writeFile(resolve(root,'production-proof.json'),JSON.stringify({case_id:veCase.case_id,normal_controller:true,web_push:taskID,new_controller_pid:controllerProcess.pid,source_separation:true}));
+      } else {
       await veBrowserExport('x','applied','browser-x');
       await veNativeConsumption(start,stop);
       await veBrowserSave('y');
@@ -348,6 +391,7 @@ r=json.loads(data);sys.stdout.write(r['stdout']);sys.stderr.write(r['stderr']);s
       await veBrowserExport('y','saved_draft','reopened-draft-y');
       await veBlockedProof();
       await writeFile(resolve(root,'production-proof.json'),JSON.stringify({case_id:veCase.case_id,normal_save_compile_binding:true,original_push_task:taskID,push_status:task.data.status,original_blob_consumed:true,source_separation:true,new_controller_pid:controllerProcess.pid,new_browser_per_read:true,db_key_reused:true},null,2));
+      }
     }
     else if (allClientsProof) { await allClientsBrowserProof(); await nativeConsumers(); }
     else if (nativeProof) { await nativeBrowserProof(); await nativeConsumers(); }
@@ -356,7 +400,7 @@ r=json.loads(data);sys.stdout.write(r['stdout']);sys.stderr.write(r['stderr']);s
     else if (mode === 'proof') { await browserProof(); await consumers(); await identityProof(false); }
     else if (mode === 'proof-identity') { await identityProof(true); }
     else { await stopped; }
-    if (mode === 'proof' || allClientsProof || nativeProof || transportProof || fileProof || encryptionProof) await waitFor(async () => (await readFile(env.XUI_STATIC_TRACE, 'utf8')).split('\n').filter(Boolean).map(v => JSON.parse(v)).some(v => v.kind === 'write' && v.stack.some(s => s.includes('NodeSnapshotPoller).PollNode'))));
+    if (!generationProof && (mode === 'proof' || allClientsProof || nativeProof || transportProof || fileProof || encryptionProof)) await waitFor(async () => (await readFile(env.XUI_STATIC_TRACE, 'utf8')).split('\n').filter(Boolean).map(v => JSON.parse(v)).some(v => v.kind === 'write' && v.stack.some(s => s.includes('NodeSnapshotPoller).PollNode'))));
     marker.close();
   } finally {
     marker?.close();
@@ -365,6 +409,11 @@ r=json.loads(data);sys.stdout.write(r['stdout']);sys.stderr.write(r['stderr']);s
     try { const pid = Number(await readFile(resolve(root, 'service/pid'), 'utf8'));if (pid) process.kill(pid, 'SIGTERM'); } catch {}
     await Promise.all(children.map(child => child.exitCode !== null || child.signalCode !== null ? undefined : new Promise(r => child.once('exit', r))));
     if(encryptionProof) await writeFile(resolve(root,'process-cleanup.json'),JSON.stringify({at:new Date().toISOString(),...await veCapacity('process-cleanup'),children:children.map(c=>({pid:c.pid,exit:c.exitCode,signal:c.signalCode}))},null,2));
+  }
+  if(generationProof){
+    await command(resolve(root,'prepare'),['vg-receipt',root,veInputPath,veCase.case_id]);
+    await vgPersistentReceipt();await veBinaryReceipt();
+    await writeFile(resolve(root,'cleanup.json'),JSON.stringify({...await veCapacity('after-production'),children:children.map(c=>({pid:c.pid,exit:c.exitCode,signal:c.signalCode}))},null,2));return;
   }
   const trace = (await readFile(env.XUI_STATIC_TRACE, 'utf8')).trim().split('\n').map(v => JSON.parse(v));
   const writes = trace.filter(v => v.kind === 'write');
@@ -1122,7 +1171,7 @@ print(json.dumps({'node_id':draft['node_id'],'revision_id':revision,'draft_versi
 async function veCapacity(stage) {
  const { freemem } = await import('node:os');
  const { statfs } = await import('node:fs/promises');
- const disk = await statfs(resolve('.local/pm15-vless-encryption-2171'));
+ const disk = await statfs(resolve(veTaskRoot));
  const available = Number((await readFile('/proc/meminfo','utf8')).match(/MemAvailable:\s+(\d+)/)[1])*1024;
  assert.ok(available >= 3*1024**3 && disk.bavail*disk.bsize >= 5*1024**3, 'VE resource budget unavailable');
  const {createServer} = await import('node:net');
@@ -1132,13 +1181,13 @@ async function veCapacity(stage) {
  for(const port of ports){const socket=createSocket('udp4');await new Promise((ok,reject)=>{socket.once('error',reject);socket.bind(port,'127.0.0.1',ok)});await new Promise(ok=>socket.close(ok));}
  const {createConnection}=await import('node:net');
  const {unlink}=await import('node:fs/promises');
- for(const path of [resolve(veShort,'s'),resolve(veShort,'cm')]) {
+ for(const path of [resolve(veSocketRoot,'s'),resolve(veSocketRoot,'cm')]) {
   const listening=await new Promise((ok,reject)=>{const sock=createConnection(path,()=>{sock.destroy();ok(true)});sock.once('error',e=>['ENOENT','ECONNREFUSED'].includes(e.code)?ok(false):reject(e))});
   assert.equal(listening,false,'task UDS already listening');
   try {await unlink(path)}catch(e){if(e.code!=='ENOENT')throw e}
  }
- assert.ok(root.startsWith(resolve('.local/pm15-vless-encryption-2171')+'/'));
- return {stage,at:new Date().toISOString(),available_memory:available,free_memory:freemem(),disk_free:disk.bavail*disk.bsize,ports,udp_bindable_ports:ports,uds:[resolve(veShort,'s'),resolve(veShort,'cm')],pid:process.pid,uid:process.getuid(),purpose:'private VE proof; stop tracked processes before next case',build_ram_budget:3*1024**3,runtime_ram_budget:1536*1024**2,disk_budget:5*1024**3};
+ assert.ok(root.startsWith(resolve(veTaskRoot)+'/'));
+ return {stage,at:new Date().toISOString(),available_memory:available,free_memory:freemem(),disk_free:disk.bavail*disk.bsize,ports,udp_bindable_ports:ports,uds:[resolve(veSocketRoot,'s'),resolve(veSocketRoot,'cm')],pid:process.pid,uid:process.getuid(),purpose:'private VE proof; stop tracked processes before next case',build_ram_budget:3*1024**3,runtime_ram_budget:1536*1024**2,disk_budget:5*1024**3};
 }
 async function veCapture(program,args,name,options={}) {
  const child=spawn(program,args,{...options,stdio:['ignore','pipe','pipe']});
@@ -1150,10 +1199,33 @@ async function veCapture(program,args,name,options={}) {
  return result;
 }
 async function veTraffic(nativeFile, prefix, launch, stop) {
+ if(generationProof)await vgCoreObservation(prefix+'-before');
+ if(generationProof){const direct=await veCapture('curl',['--fail','--silent','--show-error','--max-time','5','--noproxy','*',`http://127.0.0.1:${veCase.ports.marker}/marker`],prefix+'-direct-marker');assert.equal(direct.status,0);assert.equal(direct.stdout,veCase.marker);}
  const child=await launch(resolve(deps,veCase.core_version,'xray'),['run','-config',nativeFile],prefix);
  await veWaitPort(veCase.ports.socks);
- const result=await veCapture('curl',['--fail','--silent','--show-error','--max-time','5','--noproxy','','--proxy',`socks5h://127.0.0.1:${veCase.ports.socks}`,`http://127.0.0.1:${veCase.ports.marker}/marker`],prefix+'-curl');
+ let observer,loop,maxLoopGap=0,lastTick=Date.now();
+ if(generationProof){
+  await veCapture(resolve(deps,veCase.core_version,'xray'),['api','inbounduser',`--server=127.0.0.1:${veCase.ports.api}`,`-tag=${veCase.document.inbounds.find(i=>i.id===veCase.inbound_id).tag}`],prefix+'-users-before');
+  observer=await launch('python3',['-u','-c',`import datetime,subprocess,time
+while True:
+ print(datetime.datetime.now(datetime.timezone.utc).isoformat(),flush=True)
+ subprocess.run(['ss','-tinp',${JSON.stringify(`( sport = :${veCase.ports.socks} or dport = :${veCase.ports.socks} or sport = :${veCase.ports.inbound} or dport = :${veCase.ports.inbound} or sport = :${veCase.ports.marker} or dport = :${veCase.ports.marker} )`)}])
+ time.sleep(.1)
+`],prefix+'-connections');
+  loop=setInterval(()=>{const now=Date.now();maxLoopGap=Math.max(maxLoopGap,now-lastTick);lastTick=now;},50);
+ }
+ let result;
+ try{result=await veCapture('curl',['--fail','--silent','--show-error',...(generationProof?['--verbose','--trace-time']:[]),'--max-time','5','--noproxy','','--proxy',`socks5h://127.0.0.1:${veCase.ports.socks}`,`http://127.0.0.1:${veCase.ports.marker}/marker`],prefix+'-curl');}
+ finally{if(generationProof){clearInterval(loop);await stop(observer);await writeFile(resolve(root,prefix+'-event-loop.json'),JSON.stringify({max_tick_gap_ms:Math.max(maxLoopGap,Date.now()-lastTick),interval_ms:50}));}}
+ if(generationProof)await veCapture(resolve(deps,veCase.core_version,'xray'),['api','inbounduser',`--server=127.0.0.1:${veCase.ports.api}`,`-tag=${veCase.document.inbounds.find(i=>i.id===veCase.inbound_id).tag}`],prefix+'-users-after');
+ if(generationProof)await vgCoreObservation(prefix+'-after');
  await stop(child);return result;
+}
+async function vgCoreObservation(label) {
+ const pid=Number(await readFile(resolve(root,'service/pid'),'utf8'));
+ let stat=null;try{stat=await readFile(`/proc/${pid}/stat`,'utf8')}catch(e){if(e.code!=='ENOENT')throw e}
+ await writeFile(resolve(root,label+'-core.json'),JSON.stringify({at:new Date().toISOString(),pid,stat}));
+ assert.ok(pid>0&&stat&&!stat.split(') ')[1].startsWith('Z'),'the actual service Core must still be running');
 }
 async function veWaitPort(port) {
  for(let n=0;n<100;n++) {try{const {createConnection}=await import('node:net');await new Promise((ok,reject)=>{const s=createConnection({host:'127.0.0.1',port},()=>{s.end();ok()});s.once('error',reject)});return}catch{await new Promise(r=>setTimeout(r,50))}}
@@ -1186,6 +1258,7 @@ async function veSeam() {
 
 async function veDependencies() {
  await mkdir(deps,{recursive:true});
+ if(generationProof)await vgProotDependency();
  const web=resolve(deps,'web');await mkdir(web,{recursive:true});
  for(const f of ['package.json','package-lock.json'])await copyFile(resolve('web',f),resolve(web,f));
  await command('npm',['ci','--prefix',web]);
@@ -1193,6 +1266,7 @@ async function veDependencies() {
  await command('npm',['install','--prefix',resolve(deps,'browser'),'--no-save','playwright@1.64.0']);
  const versions={};
  for(const [version,commit,hash] of [['26.7.28','5ca6f4b7d4dc20a881d4330e498892697627ec0c','8195d909f1109b8f3d99eefe401a3c451d7bf4af71f24d3815420f77e5dd2a40'],['26.9.9','52a412d9e2f5c2a5142b1b4e2ab3771dacb8b120','1eb9175d0f0a8f8149c9230a7fc5ae66ce332ed20a53155ce61fe62e3f58b7df']]) {
+  if(generationProof && version!=='26.7.28')continue;
   const directory=resolve(deps,version);await mkdir(directory,{recursive:true});const zip=resolve(directory,'xray.zip');
   try{await access(zip)}catch{await command('curl',['-fL',`https://github.com/XTLS/Xray-core/releases/download/v${version}/Xray-linux-64.zip`,'-o',zip])}
   assert.equal(createHash('sha256').update(await readFile(zip)).digest('hex'),hash);
@@ -1211,10 +1285,10 @@ async function veWithBrowser(label,fn) {
  const page=context.pages()[0]??await context.newPage();page.setDefaultTimeout(30000);
  try{return await fn(page)}finally{await context.close()}
 }
-async function veRecordResponse(response,name) {
+async function veRecordResponse(response,name,expectedStatus=200) {
  const text=await response.text();await writeFile(resolve(root,name+'-response.json'),text);
  await writeFile(resolve(root,name+'-request.json'),JSON.stringify({url:response.url(),method:response.request().method(),body:response.request().postDataJSON(),http_status:response.status()},null,2));
- assert.equal(response.status(),200);const value=JSON.parse(text);assert.equal(value.ok,true);return value.data;
+ assert.equal(response.status(),expectedStatus);const value=JSON.parse(text);assert.equal(value.ok,true);return value.data;
 }
 async function veBrowserSave(which) {
  return veWithBrowser('save-'+which,async page=>{
@@ -1267,9 +1341,11 @@ async function veBrowserExport(which,source,label) {
 async function veNativeConsumption(start,stop) {
  const path=resolve(root,'browser-x.json'),original=await readFile(path);
  const first=await veTraffic(path,'blob-original',start,stop);assert.equal(first.status,0);assert.equal(first.stdout,veOracle.marker);
- const wrong=JSON.parse(original);wrong.outbounds[0].settings.encryption=veCase.wrong_public_encryption;await writeFile(resolve(root,'blob-wrong-native.json'),JSON.stringify(wrong,null,2)+'\n');await copyFile(resolve(root,'blob-wrong-native.json'),path);
- const bad=await veTraffic(path,'blob-wrong-public',start,stop);assert.notEqual(bad.status,0);
- await writeFile(path,original);const restored=await veTraffic(path,'blob-restored',start,stop);assert.equal(restored.status,0);assert.equal(restored.stdout,veOracle.marker);assert.deepEqual(await readFile(path),original);
+ const wrong=JSON.parse(original);wrong.outbounds[0].settings.encryption=veCase.wrong_public_encryption;const wrongPath=resolve(root,'blob-wrong-native.json');await writeFile(wrongPath,JSON.stringify(wrong,null,2)+'\n');
+ if(!generationProof)await copyFile(wrongPath,path);
+ const bad=await veTraffic(generationProof?wrongPath:path,'blob-wrong-public',start,stop);assert.notEqual(bad.status,0);
+ if(generationProof)assert.deepEqual(await readFile(path),original);else await writeFile(path,original);
+ const restored=await veTraffic(path,'blob-restored',start,stop);assert.equal(restored.status,0);assert.equal(restored.stdout,veOracle.marker);assert.deepEqual(await readFile(path),original);
  await writeFile(resolve(root,'blob-consumption.json'),JSON.stringify({sha256:createHash('sha256').update(original).digest('hex'),original_exit:first.status,wrong_exit:bad.status,restored_exit:restored.status,only_public_encryption_changed:true,original_blob_restored:true},null,2));
 }
 async function veHTTP(path,request,name) {
@@ -1328,14 +1404,219 @@ async function vePersistentReceipt() {
  await writeFile(resolve(root,'persistent-proof.json'),JSON.stringify({revision:applied.RevisionID,applied_version:x.Draft.draft_version,saved_version:y.Draft.draft_version,immutable_applied_x:true,saved_draft_y:true,applied_binding_enabled:true,current_binding_disabled:true,explicit_deploy_commands:pushes.length,db_key_sha256:createHash('sha256').update(key).digest('hex'),source_json_config_equal:true,original_member_stat_uuid:true},null,2));
 }
 async function veBinaryReceipt() {
- const binaries={};for(const name of ['controller','controller-trace','xnode','xnode-agent','prepare']){const b=await readFile(resolve(root,name));binaries[name]={bytes:b.length,sha256:createHash('sha256').update(b).digest('hex')}}
+ const binaries={};for(const name of (generationProof ? ['controller','xnode','xnode-agent','prepare'] : ['controller','controller-trace','xnode','xnode-agent','prepare'])){const b=await readFile(resolve(root,name));binaries[name]={bytes:b.length,sha256:createHash('sha256').update(b).digest('hex')}}
  const files={};for(const [name,path] of [['input',veInputPath],['oracle',veOraclePath]])files[name]=createHash('sha256').update(await readFile(path)).digest('hex');
  await writeFile(resolve(root,'binary-manifest.json'),JSON.stringify({binaries,files,versions:JSON.parse(await readFile(resolve(deps,'versions.json'),'utf8'))},null,2));
+ if(generationProof){const selected=JSON.parse(await readFile(resolve(deps,'fixed-proot.json'),'utf8'));assert.equal(selected.binary,vgProot);assert.equal(selected.binary_sha256,createHash('sha256').update(await readFile(vgProot)).digest('hex'));await writeFile(resolve(root,'selected-proot.json'),JSON.stringify(selected,null,2));}
+}
+
+async function vgProotDependency() {
+ const source=resolve(deps,'proot-'+vgProotCommit),archive=resolve(deps,'proot-'+vgProotCommit+'.tar.gz');
+ const url='https://codeload.github.com/proot-me/proot/tar.gz/'+vgProotCommit;
+ try{await access(vgProot)}catch{
+  await command('curl',['-fL',url,'-o',archive]);await mkdir(source,{recursive:true});
+  await command('tar',['-xzf',archive,'--strip-components=1','-C',source]);await command('make',['-C',resolve(source,'src'),'-j4']);
+ }
+ const version=spawnSync(vgProot,['--version'],{encoding:'utf8'});assert.equal(version.status,0);
+ await writeFile(resolve(deps,'fixed-proot.json'),JSON.stringify({source_commit:vgProotCommit,url,archive,archive_sha256:createHash('sha256').update(await readFile(archive)).digest('hex'),binary:vgProot,binary_sha256:createHash('sha256').update(await readFile(vgProot)).digest('hex'),version:version.stdout,build:['make','-C',resolve(source,'src'),'-j4']},null,2));
 }
 
 async function veSourceReceipt() {
- const files=['internal/controller/export/vless.go','internal/controller/export/vless_encryption.go','internal/controller/export/vless_encryption_test.go','tools/static-links-proof/prepare.go','tools/static-links-proof/run.mjs'];
+ const files=generationProof ? ['web/src/features/xray/InboundBasicEditor.tsx','web/src/pages/XrayPage.tsx','web/tests/InboundBasicEditor.component.test.mjs','web/tests/XrayPage.component.test.mjs','tools/static-links-proof/prepare.go','tools/static-links-proof/run.mjs','tools/static-links-proof/vless_generation_oracle.go'] : ['internal/controller/export/vless.go','internal/controller/export/vless_encryption.go','internal/controller/export/vless_encryption_test.go','tools/static-links-proof/prepare.go','tools/static-links-proof/run.mjs'];
  const hashes={};await mkdir(resolve(root,'source'),{recursive:true});
  for(const file of files){const bytes=await readFile(file);hashes[file]=createHash('sha256').update(bytes).digest('hex');await writeFile(resolve(root,'source',file.replaceAll('/','__')),bytes)}
  await writeFile(resolve(root,'source-receipt.json'),JSON.stringify(hashes,null,2));
+}
+
+// #2174 keeps the original server/SSH/CLI/UDS/Agent/Core scaffold. Only its
+// authored fixture, real Basic interaction and browser Push differ from #2171.
+async function vgSnapshot(label) {
+ const script = `import sqlite3,json,base64,sys
+c=sqlite3.connect('file:'+sys.argv[1]+'?mode=ro',uri=True);c.execute('BEGIN')
+def cell(x):return {'blob_base64':base64.b64encode(x).decode()} if isinstance(x,bytes) else x
+schema=c.execute("SELECT type,name,tbl_name,sql FROM sqlite_master ORDER BY type,name").fetchall();out={'schema':schema,'tables':{}}
+for (t,) in c.execute("SELECT name FROM sqlite_master WHERE type='table' ORDER BY name").fetchall():
+ q='"'+t.replace('"','""')+'"';cols=[x[1] for x in c.execute('PRAGMA table_info('+q+')')];rows=[[cell(x) for x in row] for row in c.execute('SELECT * FROM '+q)];rows.sort(key=lambda x:json.dumps(x,sort_keys=True));out['tables'][t]={'columns':cols,'rows':rows}
+print(json.dumps(out,sort_keys=True))`;
+ const result=await veCapture('python3',['-c',script,resolve(root,'controller.db')],'db-'+label);
+ assert.equal(result.status,0);return JSON.parse(result.stdout);
+}
+async function vgCompareDB(before,label,save=false) {
+ const after=await vgSnapshot(label),poll=[];
+ assert.deepEqual(after.schema,before.schema);
+ // PollNode writes only these observation columns through snapshots/{upsert,
+ // observation,traffic_history}.go. Record cell/append deltas, never exempt a
+ // whole table, another Node, an existing history row, or the traffic ledger.
+ for(const [table,old] of Object.entries(before.tables)){
+  const current=after.tables[table];
+  if(JSON.stringify(current)===JSON.stringify(old))continue;
+  assert.deepEqual(current.columns,old.columns);
+  if(['node_snapshots','node_observations'].includes(table)){
+   const node=old.columns.indexOf('node_id');assert.ok(node>=0);
+   assert.deepEqual(current.rows.filter(r=>r[node]!==veCase.node_id),old.rows.filter(r=>r[node]!==veCase.node_id));
+   const previous=old.rows.filter(r=>r[node]===veCase.node_id),next=current.rows.filter(r=>r[node]===veCase.node_id);
+   assert.ok(previous.length<=1);assert.equal(next.length,1);
+   const allowed=table==='node_snapshots'?['state','observed_at']:['received_at','raw'];
+   assert.deepEqual([...old.columns].sort(),['node_id',...allowed].sort());
+   const changes=[];
+   for(let i=0;i<old.columns.length;i++)if(!previous.length||JSON.stringify(previous[0][i])!==JSON.stringify(next[0][i])){
+    assert.ok(allowed.includes(old.columns[i])||(!previous.length&&old.columns[i]==='node_id'));
+    changes.push({column:old.columns[i],before:previous[0]?.[i]??null,after:next[0][i]});
+   }
+   poll.push({table,node_id:veCase.node_id,operation:previous.length?'update':'insert',changes});continue;
+  }
+  if(table==='node_traffic_history'){
+   assert.deepEqual([...old.columns].sort(),['sample_id','node_id','received_at','raw'].sort());
+   const id=old.columns.indexOf('sample_id'),node=old.columns.indexOf('node_id');
+   const oldIDs=new Set(old.rows.map(r=>r[id]));
+   assert.deepEqual(current.rows.filter(r=>oldIDs.has(r[id])),old.rows);
+   const added=current.rows.filter(r=>!oldIDs.has(r[id]));assert.ok(added.length>0);
+   for(const row of added){assert.equal(row[node],veCase.node_id);assert.ok(row[id]>Math.max(0,...oldIDs));}
+   poll.push({table,operation:'append',columns:current.columns,rows:added});continue;
+  }
+  if(table==='sqlite_sequence'){
+   const name=old.columns.indexOf('name'),seq=old.columns.indexOf('seq');
+   assert.deepEqual(current.rows.filter(r=>r[name]!=='node_traffic_history'),old.rows.filter(r=>r[name]!=='node_traffic_history'));
+   const next=current.rows.find(r=>r[name]==='node_traffic_history');assert.ok(next);
+   const history=after.tables.node_traffic_history,id=history.columns.indexOf('sample_id');
+   assert.equal(next[seq],Math.max(...history.rows.map(r=>r[id])));
+   poll.push({table,name:'node_traffic_history',column:'seq',before:old.rows.find(r=>r[name]==='node_traffic_history')?.[seq]??null,after:next[seq]});continue;
+  }
+  if(save && table==='node_drafts'){
+   assert.deepEqual(current.columns,old.columns);assert.equal(current.rows.length,old.rows.length);
+   const col=Object.fromEntries(old.columns.map((x,i)=>[x,i]));
+   for(let r=0;r<old.rows.length;r++){
+    if(old.rows[r][col.node_id]!==veCase.node_id){assert.deepEqual(current.rows[r],old.rows[r]);continue;}
+    const changed=old.columns.filter((_,i)=>JSON.stringify(old.rows[r][i])!==JSON.stringify(current.rows[r][i]));
+    assert.deepEqual(changed.sort(),['document','draft_version','updated_at']);
+    assert.equal(current.rows[r][col.draft_version],old.rows[r][col.draft_version]+1);
+    const oldDoc=JSON.parse(old.rows[r][col.document]),newDoc=JSON.parse(current.rows[r][col.document]);
+    oldDoc.inbounds.find(i=>i.id===veCase.inbound_id).protocol_config.decryption=newDoc.inbounds.find(i=>i.id===veCase.inbound_id).protocol_config.decryption;
+    assert.deepEqual(newDoc,oldDoc,'Save preserves every other typed persistent field');
+   }
+  }else assert.deepEqual(current,old,'unexpected persistent mutation: '+table);
+ }
+ await writeFile(resolve(root,'db-'+label+'-comparison.json'),JSON.stringify({save,draft_columns:save?['document','draft_version','updated_at']:[],independent_poll_changes:poll},null,2));
+ return after;
+}
+async function vgOpen(page) {
+ await page.goto(base+`/nodes/${encodeURIComponent(veCase.node_id)}/xray`);
+ await page.getByLabel('Existing local inbound',{exact:true}).selectOption('0');
+ await page.getByRole('button',{name:'Edit inbound basic fields',exact:true}).click();
+}
+function vgCheckCompile(compiled,which) {
+ const config=(vgExpected??vgTemplate)['compiled_config_'+which];
+ assert.deepEqual(compiled.config,config);assert.deepEqual(compiled.json,config);
+ assert.deepEqual(Object.keys(compiled).sort(),['service_identities','relay_outbounds','node_id','core_type','target_version','api_address','config','json','client_identities','inbound_bindings','outbound_identities','warnings','validation','trace'].sort());
+ assert.equal(compiled.node_id,veCase.node_id);assert.equal(compiled.core_type,'xray');assert.equal(compiled.target_version,veCase.core_version);assert.equal(compiled.api_address,veCase.document.core.api_address);
+ assert.deepEqual(compiled.client_identities,[{ClientID:veCase.client.id,CoreEmail:veCase.client.xray_user_stat_identity}]);
+ const inbound=veCase.document.inbounds[0],outbound=veCase.document.outbounds[0];
+ assert.deepEqual(compiled.inbound_bindings,[{ServiceIDs:null,InboundID:inbound.id,Tag:inbound.tag,Protocol:'vless',ClientIDs:[veCase.client.id]}]);
+ assert.deepEqual(compiled.outbound_identities,[{OutboundID:outbound.id,Tag:outbound.tag,Protocol:'freedom'}]);
+ assert.equal(compiled.service_identities,null);assert.equal(compiled.relay_outbounds,null);
+ assert.equal(compiled.warnings,null);assert.deepEqual(compiled.validation,{valid:true,findings:[]});
+ assert.deepEqual(compiled.trace,{node:{[veCase.node_id]:['']},inbound:{[inbound.id]:['/inbounds/1']},outbound:{[outbound.id]:['/outbounds/0']},client:{[veCase.client.id]:['/inbounds/1/settings/clients/0']}});
+}
+async function vgCompile(page,which,label) {
+ const before=await vgSnapshot(label+'-before');
+ const [response]=await Promise.all([page.waitForResponse(r=>r.url().endsWith('/draft/compile')),page.getByRole('button',{name:'Compile saved Draft',exact:true}).click()]);
+ const compiled=await veRecordResponse(response,label);vgCheckCompile(compiled,which);await vgCompareDB(before,label+'-after');return compiled;
+}
+async function vgGenerate(page,label) {
+ const button=page.getByRole('button',{name:'Generate X25519 VLESS Encryption',exact:true});
+ const [response]=await Promise.all([page.waitForResponse(r=>r.url().endsWith('/security/reality/keypair')),button.click()]);
+ assert.equal(response.request().method(),'POST');assert.equal(response.request().postData(),null);assert.equal(new URL(response.url()).search,'');assert.equal(response.headers()['cache-control'],'no-store');
+ const envelope=await response.json();assert.equal(response.status(),200);assert.equal(envelope.ok,true);assert.ok(envelope.request_id);
+ await writeFile(resolve(root,label+'-response.json'),JSON.stringify(envelope,null,2),{mode:0o600});
+ await writeFile(resolve(root,label+'-request.json'),JSON.stringify({url:response.url(),method:'POST',body:null,status:response.status(),cache_control:response.headers()['cache-control'],request_id:envelope.request_id}));
+ const value='mlkem768x25519plus.native.600s.'+envelope.data.private_key;
+ await page.getByLabel('decryption value',{exact:true}).waitFor();assert.equal(await page.getByLabel('decryption value',{exact:true}).inputValue(),value);
+ assert.equal(await page.getByLabel('decryption value',{exact:true}).getAttribute('type'),'password');return envelope;
+}
+async function vgBrowserSave(which) {
+ return veWithBrowser('basic-save-'+which,async page=>{
+  let generations=0;page.on('request',r=>{if(r.url().endsWith('/security/reality/keypair'))generations++});
+  await vgOpen(page);
+  const before=await vgSnapshot('basic-'+which+'-before'),initialTexts={};
+  for(const group of ['inbounds','outbounds','core','raw_patch'])initialTexts[group]=await page.getByLabel(group,{exact:true}).inputValue();
+  if(which==='x'){
+   await vgGenerate(page,'cancelled-generation');assert.equal(generations,1);
+   for(const group of Object.keys(initialTexts))assert.equal(await page.getByLabel(group,{exact:true}).inputValue(),initialTexts[group]);
+   await page.getByRole('button',{name:'Cancel basic edit',exact:true}).click();await vgCompareDB(before,'generation-cancel');
+   await page.getByRole('button',{name:'Edit inbound basic fields',exact:true}).click();
+   await vgGenerate(page,'generation-x');assert.equal(generations,2);
+   const result=await veCapture('/usr/local/go/bin/go',['run',resolve(veInputPath,'../oracle.go'),resolve(root,'generation-x-response.json'),veOraclePath,resolve(root,'expected.json')],'independent-oracle');assert.equal(result.status,0);
+   vgExpected=JSON.parse(await readFile(resolve(root,'expected.json'),'utf8'));veCase.decryption_x=vgExpected.decryption_x;
+   veOracle={x:{native:vgExpected.native_x,encryption:vgExpected.native_x.outbounds[0].settings.encryption},y:{native:vgExpected.native_y,encryption:vgExpected.native_y.outbounds[0].settings.encryption},marker:vgExpected.marker};
+  }else{
+   await page.getByLabel('decryption action',{exact:true}).selectOption('set');await page.getByLabel('decryption value',{exact:true}).fill(veCase.decryption_y);assert.equal(generations,0);
+  }
+  await vgCompareDB(before,'generated-'+which);
+  await page.getByRole('button',{name:'Submit to local Draft',exact:true}).click();
+  const expectedLocal=JSON.parse(initialTexts.inbounds);expectedLocal.find(i=>i.id===veCase.inbound_id).protocol_config.decryption=veCase['decryption_'+which];
+  assert.deepEqual(JSON.parse(await page.getByLabel('inbounds',{exact:true}).inputValue()),expectedLocal);
+  for(const group of ['outbounds','core','raw_patch'])assert.equal(await page.getByLabel(group,{exact:true}).inputValue(),initialTexts[group]);
+  await vgCompareDB(before,'submitted-'+which);
+  // Compile saved source before Save proves generation/Submit did not persist.
+  await vgCompile(page,which==='x'?'initial':'x','unsaved-compile-'+which);
+  const [response]=await Promise.all([page.waitForResponse(r=>r.url().endsWith('/draft')&&r.request().method()==='PATCH'),page.getByRole('button',{name:'Save Draft',exact:true}).click()]);
+  const saved=await veRecordResponse(response,'save-'+which);assert.equal(saved.document.inbounds.find(i=>i.id===veCase.inbound_id).protocol_config.decryption,veCase['decryption_'+which]);
+  await vgCompareDB(before,'saved-'+which,true);await vgCompile(page,which,'compile-'+which);
+  await writeFile(resolve(root,'basic-save-'+which+'-proof.json'),JSON.stringify({generations,original_basic_submit:true,local_only_before_save:true,save_version:saved.draft_version,other_values_preserved:true}));
+ });
+}
+async function vgBrowserPush() {
+ return veWithBrowser('explicit-push',async page=>{
+  await page.goto(base+'/deployments');await page.getByLabel('Select a node',{exact:true}).selectOption(veCase.node_id);
+  const [response]=await Promise.all([page.waitForResponse(r=>r.url().endsWith('/push')&&r.request().method()==='POST'),page.getByRole('button',{name:'Push saved configuration',exact:true}).click()]);
+  const task=await veRecordResponse(response,'web-push',202);assert.deepEqual(response.request().postDataJSON(),{});
+  const panel=page.getByRole('region',{name:'Saved Push Task '+task.id,exact:true});
+  for(let n=0;n<100;n++){
+   const [read]=await Promise.all([page.waitForResponse(r=>r.url().endsWith('/tasks/'+task.id)),panel.getByRole('button',{name:'Refresh',exact:true}).click()]);
+   const result=await read.json();if(['succeeded','failed'].includes(result.data.status)){
+    await writeFile(resolve(root,'web-push-result.json'),JSON.stringify(result,null,2));assert.equal(result.data.status,'succeeded');assert.equal(result.data.phase,'applied');await panel.getByText('Application completed.',{exact:true}).waitFor();return {ok:true,data:task};
+   }await page.waitForTimeout(100);
+  }throw Error('explicit Push result did not finish');
+ });
+}
+async function vgReread() {
+ return veWithBrowser('same-db-controls',async page=>{
+  const before=await vgSnapshot('reread-before');await vgOpen(page);
+  assert.equal(await page.getByLabel('decryption action',{exact:true}).inputValue(),'keep');
+  await page.getByLabel('decryption action',{exact:true}).selectOption('set');assert.equal(await page.getByLabel('decryption value',{exact:true}).inputValue(),veCase.decryption_x);assert.equal(await page.getByLabel('decryption value',{exact:true}).getAttribute('type'),'password');
+  assert.equal(await page.getByLabel('Inbound tag',{exact:true}).inputValue(),veCase.document.inbounds[0].tag);
+  await page.getByRole('button',{name:'Cancel basic edit',exact:true}).click();await vgCompareDB(before,'reread-after');await vgCompile(page,'x','reopened-compile-x');
+  await writeFile(resolve(root,'reread-proof.json'),JSON.stringify({same_db_key:true,new_profile:true,actual_password_control:true,cancel_without_save:true}));
+ });
+}
+async function vgPersistentReceipt() {
+ const agent=await readFile(resolve(root,'agent.log'),'utf8');assert.doesNotMatch(agent,/signal: (segmentation fault|aborted)|phase=recovery|recovery_restored=/,'service observation must not trigger Core recovery');
+ const service=(await readFile(resolve(root,'service-commands.jsonl'),'utf8')).trim().split('\n').map(s=>JSON.parse(s));
+ assert.ok(service.every(c=>!c.signal));
+ assert.deepEqual(service.filter(c=>c.name==='systemctl'&&['stop','daemon-reload','start','restart'].includes(c.args[0])).map(c=>c.args[0]),['stop','daemon-reload','start'],'only the original Push may install/start Core');
+ const observations=[];for(const label of ['blob-first-before','blob-first-after','blob-original-before','blob-original-after','blob-wrong-public-before','blob-wrong-public-after','blob-restored-before','blob-restored-after','after-save-y'])observations.push(JSON.parse(await readFile(resolve(root,label+'-core.json'),'utf8')));
+ assert.equal(new Set(observations.map(o=>o.pid)).size,1,'Core must stay the same through Blob controls and Save-only Y');
+ await writeFile(resolve(root,'service-observation-proof.json'),JSON.stringify({no_signal_fault_or_recovery:true,service_commands:service.length,only_original_push_installs:true,core_pid:observations[0].pid,core_observations:observations.length}));
+ const applied=JSON.parse(await readFile(resolve(root,'persistent-applied.json'),'utf8')),saved=JSON.parse(await readFile(resolve(root,'persistent-saved.json'),'utf8'));
+ assert.equal(applied.Reason,'');assert.equal(saved.Draft.last_applied_revision,applied.RevisionID);
+ assert.deepEqual(applied.Frozen.Compiled.Config,vgExpected.compiled_config_x);assert.deepEqual(saved.Compiled.Config,vgExpected.compiled_config_y);
+ for(const frozen of [applied.Frozen,saved]){
+  assert.deepEqual(JSON.parse(Buffer.from(frozen.Compiled.JSON,'base64')),frozen.Compiled.Config);
+  const binding=frozen.Bindings.find(b=>b.ClientID===veCase.client.id);assert.equal(binding.Enabled,true);assert.deepEqual(binding.InboundIDs,veCase.binding.inbound_ids);
+ }
+ const calls=(await readFile(resolve(root,'transport.jsonl'),'utf8')).trim().split('\n').map(v=>JSON.parse(v));assert.equal(calls.filter(v=>v.kind==='exec'&&v.command.startsWith('xnode deploy apply --json --bundle ')).length,1);
+ const seal=JSON.parse(await readFile(resolve(veInputPath,'../seal.json'),'utf8'));
+ const sealed=seal.sha256??seal.files;
+ assert.ok(sealed&&Object.keys(sealed).length>0,'original Worker or PM seal entries required');
+ for(const [file,hash] of Object.entries(sealed))assert.equal(createHash('sha256').update(await readFile(resolve(veInputPath,'..',file))).digest('hex'),hash,'sealed intake changed');
+ const templateHash=createHash('sha256').update(await readFile(veOraclePath)).digest('hex');
+ assert.equal(templateHash,createHash('sha256').update(await readFile(resolve(root,'oracle.json'))).digest('hex'),'active template changed since pre-API copy');
+ const originalTemplate=Object.entries(sealed).find(([file])=>resolve(veInputPath,'..',file)===veOraclePath);
+ if(originalTemplate)assert.equal(templateHash,originalTemplate[1]);
+ else {
+  const revision=JSON.parse(await readFile(resolve(veInputPath,'../..','template-v2-seal.json'),'utf8'));
+  assert.equal(veOraclePath,revision.new_template.path);assert.equal(templateHash,revision.new_template.sha256);
+  assert.equal(createHash('sha256').update(await readFile(resolve(veInputPath,'../seal.json'))).digest('hex'),revision.original_seal_sha256);
+ }
+ await writeFile(resolve(root,'persistent-proof.json'),JSON.stringify({applied_x_revision:applied.RevisionID,saved_y_unapplied:true,one_web_push:true,bindings_and_original_identity_preserved:true,sealed_intake_unchanged:true,original_seal_format:seal.sha256?'sha256':'files',active_template_path:veOraclePath,active_template_sha256:templateHash,expected_sha256:createHash('sha256').update(await readFile(resolve(root,'expected.json'))).digest('hex')}));
 }
