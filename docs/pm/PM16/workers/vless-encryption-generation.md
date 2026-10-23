@@ -18,9 +18,9 @@ PM16-2174 直属稳定 SUPERVISOR，唯一 integrating PM；唯一正式 WORKER-
 
 当前PM为capi thread `01a168ae-07e5-7293-b6c2-0c1732ac39cf`，沿原decision2408唯一result实际换绑；稳定parent SUPERVISOR为capi `01a16821-e570-7e52-bbb8-a680a60a8215`。自有HOME=/home/capi、CODEX_HOME=/home/capi/.codex，Astra/medium never/full；首status确认原创建区间，takeover-complete2410已由直属处理。原PM01a16892自然completed/error=null、空队列、archive complete。身份/理解/绑定取 `/work/xui/.local/supervisor-capi-succession-2174-20261023/pm-succession-2408/`，原2174/唯一branch不变。
 
-本任第一可交清点为原IPC前提及2406唯一Worker接管，进入亲验前复核连续性；完整结果和收口目标不缩减。原2406继任capi01a168b4已创建、准备中，尚未实际换绑；PM已用原生产入口核原uds/lock的mode和UID，详情取下方当前接续。2371仍未accepted，无产品PR或delivered，root旧任无新业务。
+本任第一可交清点为原IPC前提及2406唯一Worker接管，进入亲验前复核连续性；完整结果和收口目标不缩减。原2406继任capi01a168b4已实际换绑，旧任自然completed/error=null、空queue及archive complete；PM已用原生产入口核原uds/lock的mode和UID，详情取下方当前接续。2371仍未accepted，无产品PR或delivered，root旧任无新业务。
 
-以下为原2334/2344阶段历史事实，非本capi任期新执行；当前Worker以“PM当前接续”所列2363继任为准。框架 `7d80a3cae944fe392bf24f05e423272109c17bb1` 已在原分支 merge 为 `7a644cde200edeb888e8e0fd993c2e2c2b79f3be`。唯一 Worker 已沿2334实际换绑至 `01a167be-1ea7-79e1-af51-0eac13cc0cb7`，旧Worker归档，保持Sol/high；原WIP `6e7c6674`未集成/未验。Worker已实际merge PM `0e06d92d`为`8718ab31`、`2a7e16b8`为`44b892fe`，末节证据提交`297dfdc9`。原两个失败场仅到IPC readiness；其blocked2344及本任资源路径决定见下方，不当生成主链证明。
+以下为原2334/2344阶段历史事实，非本capi任期新执行；当前Worker只以“PM当前接续”中的2406实际绑定为准。框架 `7d80a3cae944fe392bf24f05e423272109c17bb1` 已在原分支 merge 为 `7a644cde200edeb888e8e0fd993c2e2c2b79f3be`。唯一 Worker 已沿2334实际换绑至 `01a167be-1ea7-79e1-af51-0eac13cc0cb7`，旧Worker归档，保持Sol/high；原WIP `6e7c6674`未集成/未验。Worker已实际merge PM `0e06d92d`为`8718ab31`、`2a7e16b8`为`44b892fe`，末节证据提交`297dfdc9`。原两个失败场仅到IPC readiness；其blocked2344及本任资源路径决定见下方，不当生成主链证明。
 原首次PM的阅读记录如下，本任实际阅读/复用/缺项以successor-understanding及最新source-review-handoff为准：按 docs/README→USER_REQUIREMENTS→DELIVERY→PM_INDEX/PM16/本合同读取；完整适用 PRODUCT 的中心 Draft/显式 Save-Push/身份不变、CONFIG_FIELDS VLESS 协议字段、ARCHITECTURE 单一生成链、原 [Basic](inbound-basic-form.md)、[VLESS 协议](inbound-vless-protocol-form.md)、[REALITY](inbound-reality-form.md)、[provider](../../PM06/workers/reality-keypair-form.md)、[原导出](../../PM15/workers/vless-encryption-export.md) 的当前合同和已接受结果。catalog 精确 C29-F04/F05、C15-F05/F08、C12-F09、C24-F02/F06 及既有调用边；只读依赖，不全量扫旧史。
 
 首次启动与继任均核实际 thread/非空 turn/model/权限、各自用户 HOME/CODEX_HOME、assigned branch或detached/HEAD/clean及按cwd持久列表后 report status。通信仅统一 `/work/xui/tools/role-mailbox/role-mailbox --db /work/xui/.local/role-mailbox/state.sqlite3`；双方以本人 role 对稳定 parent，WORKFLOW 回执/报告/管理者/创建规则生效，禁止私发旧 thread/直读 DB。Worker 首 checkpoint 为真实生成完整主链首证据，继续必要余项，不等审批。普通技术按固定 Reference 自主，真实越权/关键业务沿 Worker→PM→SUPERVISOR。
@@ -106,9 +106,11 @@ PM独立审最终spec/diff/provider及全部新增source/input/assertion，使�
 
 本任2408已亲读最新Worker succession-2399四原件、原N02-F01/实际Agent caller及parent/lock生产检查，74原件逐hash无变化。仅原Worker题内uds和s.lock的owner/mode由UID0/0770及0660精确改为UID1002/0700及0600，GID/inode/lock内容保持；以capi实际调用未修改common.ListenUnixSocket(original uds/s)和Close均通过，socket正常退出、原lock保留。不是新Agent/Blob全链证明。前后元数据/真实命令及原件核验取题内 `pm2408-ipc-premise.md`、`pm2408-ipc-{before,after}.json`、`pm2408-ipc-check.log`；无生产安全检查修改、新版本或整树重建。
 
-原Worker clean detached89fd9694、23fbfc10仅27行同runner观察WIP；PM已读该完整diff，未集成或验收运行。原2406唯一capi继任01a168b4-7728-7ec1-9b5c-f90044f011a8、Sol/high（已有明确环境反证，无模型升档依据）已于题内 `worker-succession-2406/successor-request.json`/`successor-result.json`创建。原01a168a2自然completed/error=null、queue空、paused0、无产品进程；新任先准备核理解后沿唯一result实际换绑，当前不先handle2406或accept2371。原任务/assigned/八路径/Maple封存及固定proot保持；新任仅原同runner新场最小观察，不能盲重试/扩矩阵，第一观察或新反证须复核连续性。
+原Worker clean detached89fd9694、23fbfc10仅27行同runner观察WIP；PM已读该完整diff，未集成或验收运行。原2406唯一capi继任01a168b4-7728-7ec1-9b5c-f90044f011a8、Sol/high（已有明确环境反证，无模型升档依据）已于题内 `worker-succession-2406/successor-request.json`/`successor-result.json`创建。原01a168a2自然completed/error=null、queue空、paused0、无产品进程；新任已核理解并沿唯一result实际换绑，PM全文核identity/understanding/准备及finish实际返回、fresh live同绑定，旧任archive complete；2406与takeover2413已handle，2371未accepted。原指令pm2406-takeover-observe-2413已送达新任，要求原Maple单场及安全点实际取得/集成文档1b6e4359，未唤醒旧任。原任务/assigned/八路径/Maple封存及固定proot保持；新任仅原同runner新场最小观察，不能盲重试/扩矩阵，第一观察或新反证须复核连续性。
 
 本任Git fresh clean f0be606f/upstream同值、main7d80a3ca，Issue2174及永久tracking5开放、原branch无产品PR。10917f94已整理三catalog授权字段/F04 MD四Paths镜像与单task，CSV永久owner/active_owned_paths/C15-F05 task保持。最终仍待本人Cedarwave原Blob marker/第二连接/独立wrong-public负控及原Blob恢复/Y只Save/全库差量与normal poll、两tests和独立build；同产品PR最终current/catalog/review/merge、Worker接受归档、新资源退出及Issue2174/#5收口后才delivered。manual2384不是PM停令或审批条件，未变封存/所有失败/旧资源按原入口保全。
+
+**2408第一接续点反思：** IPC原parent/lock真实准入及2406唯一换绑已闭合，达到创建者要求的首个可交清点。本任有界续到当前唯一Maple场的观察/必要材料判断，不预先延伸到本人新运行。连续性收益是刚亲核原生产检查、两个原对象的精确修复及27行同runner观察，能直接对照此场是否越过前提及其新证据，避免拆开这条短核验链。可靠性依据是原授权/八路径/两方封存/固定proot版本/真实binding均对齐，PM未运行新Blob、2371未accepted，旧curl28/curl52与业务前RED仍分清；334文件数歧义已原位纠正，无第二依赖版本。失效点是再次业务前环境修复、新增版本/范围或明显材料增长、观察仍需多轮无结论实验、上下文承压；到点准确同任务交回。收到本场材料后、进入原Cedarwave亲验前重核具体连续性，不以本次理由无限续任。
 
 下列2352至2377为对应历史PM任期的已决/阅读与交回事实，“本任”指该记录当时作者，不转称本capi任期亲验。
 
