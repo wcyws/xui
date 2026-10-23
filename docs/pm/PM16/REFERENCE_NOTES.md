@@ -158,7 +158,7 @@ PM16-1955 本人于 2026-10-09 核 manifest 与只读 checkout：3x-ui `2730e4d0
 
 PM16-1953 本人于 2026-10-08 实际核共享只读 checkout HEAD/字节：3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e` 的完整 `frontend/src/pages/inbounds/form/protocols/vless.tsx`；Xray-core `5ca6f4b7d4dc20a881d4330e498892697627ec0c` 的 `infra/conf/vless.go` inbound Build/decryption 与 client.flow 至 fallback 边界。本人 digest/范围在 `.local/inbound-vless-protocol-form/pm/reference-read.json`，没有冒用上级阅读。
 
-采用原 Basic 内清楚的协议参数组、明确 decryption 编辑与 protocol/transport/security 分层；拒绝面板 encryption 副本、生成 API/none/testseed 默认、协议转换或普通 UUID 输入。Core 服务端 decryption 与 client.flow 分开且支持性依版本；XUI 当前 protocol_config 只接受两个 string，unknown/null 原失败、原 renderer 空值省略且不校验所有 Core 值。复用现 Keep/Set/Unset/lossless/隐藏敏感输入，不 trim/seed/枚举改写，不建另一身份来源。非对象协议组如实不可编辑而保持原 Basic 四字段可用。
+采用原 Basic 内清楚的协议参数组、明确 decryption 编辑与 protocol/transport/security 分层；拒绝面板 encryption 副本、新生成 API/none/testseed 默认、协议转换或普通 UUID 输入。#1953当时无生成能力；后继[#2174](workers/vless-encryption-generation.md)的显式X25519动作复用原keypair API，其固定来源、采用范围及新证明边界取该任务，不重写本段历史阅读/验收。Core 服务端 decryption 与 client.flow 分开且支持性依版本；XUI 当前 protocol_config 只接受两个 string，unknown/null 原失败、原 renderer 空值省略且不校验所有 Core 值。复用现 Keep/Set/Unset/lossless/隐藏敏感输入，不 trim/seed/枚举改写，不建另一身份来源。非对象协议组如实不可编辑而保持原 Basic 四字段可用。
 
 实际 XUI Basic/共享 XHTTPField/fieldEdits/applyFields、XrayPage editGroup/formsEditKey、Draft types/preview.projectInbound、VLESS builder、CompileInbounds/renderProtocol/RenderVLESSEncryption 已本人实读；原身份经 Enabled Binding 投影，flow 用于每个实际绑定用户，不编辑 UUID/stat/Binding。共享 Reference 不改、不复制外部业务代码，Worker 须自己实读追加取舍。完整行为与材料/证明边界见 [本题合同](workers/inbound-vless-protocol-form.md)。
 

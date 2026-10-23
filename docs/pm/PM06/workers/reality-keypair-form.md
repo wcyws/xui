@@ -22,6 +22,8 @@ Worker 初始选择 `gpt-6.1-sol/xhigh`、never/full：算法本身明确，新�
 
 随机源/派生失败返回零 KeyPair 并保 cause；必要的 unexported reader seam 可在同新文件内用 `io.ReadFull` 证明随机失败，不改全局随机源、不重试、不引入新依赖。错误/日志不含随机字节或 key 值。provider 不读 DB、不连接 SSH、不保存、编译、生成身份或 ShortID；原 renderer/validator 只读。
 
+当前 [Basic VLESS Encryption #2174](../../PM16/workers/vless-encryption-generation.md)获准复用同一 C15-F05/HTTP：只把返回 private_key 按官方 X25519/native/600s 格式写入 decryption 待提交编辑，不保存 public twin；Submit/Save/Compile/Push仍分离。provider与原REALITY合同不变，#2174新随机主链的状态和证明只取其原任务，本节旧验收不扩大。
+
 ## 附属生成 HTTP 与实际装配
 
 唯一入口 **bodyless `POST /api/v1/security/reality/keypair`**，无 Node、target、seed 或生成选项。handler 不解码或消费 body/query；没有请求 DTO/default/扫描。其他方法由现 ServeMux 保持405，API不落到SPA。使用现 `common.WriteAPIResultContext` 和原 request context/correlation：

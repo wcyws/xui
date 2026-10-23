@@ -21,7 +21,7 @@ PM 已亲读原 Basic/转换器、共享 XHTTPField/fieldEdits/applyFields、Xra
 输入来自当前 local 文本，不从旧 GET 重建目标。不切协议/transport/security 或任何组合，不新增并列目标选择器。id/protocol 和 transport/security 实际值只读，保持原缺省/null/非法表示的真实显示，不自动补形状。原 tag/listen/port/default_outbound_id 四字段及候选/missing/port 规则、Hysteria2 行为照旧。
 
 - 仅目标 `protocol=vless` 且 `protocol_config` 为普通对象（非 null/数组/lossless number）显示可编辑协议组。其他形状/absent 原 JSON 保持，组明确不可编辑；原基础四字段仍可用，不自动创建对象，不让新增组阻止原 Basic Submit。
-- 两个 string 成员复用现 `XHTTPField`/`FieldEdits` Keep/Set/Unset。默认 Keep 完全不写，保 absent/null/unknown/数字 token/空/空白；Set 写用户明确原 string，含空或空白，已有非 string/null 可经 Set 显式替换；Unset 只移除该成员，保其他键。无 trim、seed、自动 none、规范化、生成/扫描/校验服务。原非法/未知其他键不得被偷偷清理。
+- 两个 string 成员复用现 `XHTTPField`/`FieldEdits` Keep/Set/Unset。默认 Keep 完全不写，保 absent/null/unknown/数字 token/空/空白；Set 写用户明确原 string，含空或空白，已有非 string/null 可经 Set 显式替换；Unset 只移除该成员，保其他键。无 trim、seed、自动 none、规范化、扫描或新增校验服务。显式 X25519 生成的当前增量由 [#2174](vless-encryption-generation.md)冻结：只调用原 keypair API，将原 decryption 待提交项设为 Set；未点击保持本段手填行为。#2174新随机链的交付状态只取其原任务，#1953历史证明不扩张。原非法/未知其他键不得被偷偷清理。
 - decryption 可能含敏感材料，按现敏感控件隐藏原摘要并用 password 输入，不进日志或公开证据。原 JSON/Compile 显式查看继续按原行为；证明只用披露的 synthetic 值。flow 可提示空/xtls-rprx-vision，保其他原 string，不强制枚举；简短说明用于该入站实际绑定用户。不能编辑 UUID/HY2Auth/stat/Binding，不能把 decryption 当 security.Kind 或普通 Client 凭据。
 - 同一次原 Submit 应用目标基础与协议明确差异，保目标其他全部键/高级 arms、其他入站/顺序/presence/全部数值 token 和其他三组文本。若无实际差异，返回原文本逐字保持；取消零写。协议 Set 相同原 string、Unset 原 absent 均不制造差异。
 - 原 `editGroup/formsEditKey`、target/text/Node/API/pending/Save/重读/恢复与两 REALITY 生成 guard 直接复用，包括相关其他表单的 no-op Submit；不另造全局失效机制。core/raw 仍独立，Save 失败保已提交 local；Submit 无 HTTP，原 Save 才持久，Validate/Compile 只读保存值，原显式 Push 才应用。
@@ -50,7 +50,7 @@ PM 单写 `docs/pm/PM16/{README.md,PLAN.md,WEB.md,REFERENCE_NOTES.md}`、本合�
 
 PM 本人于 2026-10-08 核真实 HEAD 并实际读：3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e` 的完整 `frontend/src/pages/inbounds/form/protocols/vless.tsx`；Xray-core `5ca6f4b7d4dc20a881d4330e498892697627ec0c` 的 `infra/conf/vless.go` inbound Build 至 decryption/fallback 边界。共享 checkout `/work/xui/reference_projects/{MHSanaei__3x-ui,Xray-core}` 只读；逐文件 digest 记 PM local `reference-read.json`，取舍见 [Reference](../REFERENCE_NOTES.md#原-basic-已有-vless-协议参数-1953)。
 
-采用明确协议分组/decryption 编辑及 protocol 与 transport/security 分离；拒绝面板 encryption 副本、生成 API/default none/testseed、协议重建、普通用户 UUID 控件。Core 将服务端 decryption 与实际 client.flow 分开，按版本解释支持性；XUI 当前字段/身份投影/renderer 省略合同优先。Worker 必须自己实读适用源码并追加采用/拒绝理由，不冒用 PM/Supervisor 回执，不复制外部业务代码。
+采用明确协议分组/decryption 编辑及 protocol 与 transport/security 分离；拒绝面板 encryption 副本、新生成 API/default none/testseed、协议重建、普通用户 UUID 控件。#1953当时未实现生成；后继[#2174](vless-encryption-generation.md)仅复用已有 keypair provider，原历史验收保持。Core 将服务端 decryption 与实际 client.flow 分开，按版本解释支持性；XUI 当前字段/身份投影/renderer 省略合同优先。Worker 必须自己实读适用源码并追加采用/拒绝理由，不冒用 PM/Supervisor 回执，不复制外部业务代码。
 
 ## Worker 随交材料与 PM 最小亲验
 
