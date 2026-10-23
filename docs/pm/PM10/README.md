@@ -1,8 +1,10 @@
 # PM10 — Traffic, Quota & Node Autonomy
 
-## 当前 Client B 最近同步尝试回看 #2168
+## Client B 最近同步尝试持久回看 #2168
 
-Integrating `PM10-2168` 按[唯一合同](workers/client-sync-readback.md)推进普通 F12 的同库有限记录、纯 GET 与正常 Clients 历史读区；原 Task、自动周期和 Node 观察各自保持，same/complete 不表示当前执行。已核四处真实构造及跨独立 F12/真实 SQLite 的登记顺序和记录错误分工，派前不同输入/预期已封存；该接缝原型不作产品 PASS。唯一正式 `WORKER-PM10-2168` 已从本合同 head 启动，负责实现、接线与正常生产材料；[Draft PR #2169](https://github.com/wcyws/xui/pull/2169) 是唯一产品集成入口，实际启动回执/配置/原件只取 [#2168](https://github.com/wcyws/xui/issues/2168#issuecomment-6356313584)。PM 独占独立亲验、同 PR 授权 current/catalog、合并及子链/资源收口。永久 owner 不变，旧 accepted Role/票/原件保持；现场仅题内新资源且严格串行，完整边界取任务。
+正常 Clients 已接通原 F12 的同库最近成功登记尝试、独立纯 GET 与历史读区；PM本人以派工前不同 Lark input/oracle、自构建正常程序、新DB/key和真实Node独立亲验。原Saved/业务cause与记录SQL故障分列，后登记unknown不退回旧完成；逐Node安全结果和本次资格/完整候选比较可在同DB/key新normalPID/browser回看，same/complete不确认当前执行。原Task/exact cycle/raw各自保持，无重放或新增后台。完整行为、固定Reference/实际复用、四运行材料、独立证明和限制只取[唯一合同与PM验收](workers/client-sync-readback.md#pm-独立验收与产品收口)。
+
+产品及13项授权current和11个指定catalog行的获准字段同唯一[PR #2169](https://github.com/wcyws/xui/pull/2169)。正式唯一Worker的实际交付/接受/归档、Git/Issue和资源终态只取[#2168](https://github.com/wcyws/xui/issues/2168)及原消息箱；PM负责全链收口。两次Worker失败和前任交接错误保留，未冒产品PASS；本题.22新root/child/namespace/端口已排空，正常服务及actualCore保持，全部原件/既有trees-refs由原链保全。当前全局执行保证仍后继，不恢复旧accepted任务。
 
 ## 当前 A/B 显式 UTC 日历周期 #2160
 

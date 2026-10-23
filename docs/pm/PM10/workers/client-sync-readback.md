@@ -143,7 +143,7 @@ Worker 候选 SSH35200/inbound35201/API35202/local echo35203/Controller35204；P
 ## Worker 实现与证据
 
 
-完整实现与可运行材料已由唯一原 Worker 交付，生产代码固定 `df14c50d` 等价，最新材料固定 `af4f13da`。18 production＋14 validation 候选内实际修改，冻结正文逐字保持；PM current/catalog、Node/Core业务与依赖均未写。PM尚须独立fixed-head审查、派前Lark亲验与同PR收口，Worker结果不作accepted。
+完整实现与可运行材料已由唯一原 Worker 交付，生产代码固定 `df14c50d` 等价，最新材料固定 `af4f13da`。18 production＋14 validation 候选内实际修改，冻结正文逐字保持；PM current/catalog、Node/Core业务与依赖均未写。本节保留Worker交付时刻的证明边界；PM独立亲验与产品判断见下节，角色接受/归档只认原Issue与消息箱。
 
 原公开F12在原资格/完整distinct候选预读后登记一次，有限收尾按exact Client/attempt完成；每Client单行2018 carrier，B后登记含unknown均不被A晚完成覆盖。登记/完成错误独立安全诊断，不改变原Saved/cause/返回shape或回滚B/ledger/reset。四处生产构造均注入本代同库Repository，旧三参数独立caller保留。原safe cycle decoder只窄抽receipt/Node-Client-content关联单元，周期codec/history保持。新纯GET/REST、正常Clients独立ClientSyncPanel直接复用NodeResult，首读/显式刷新及ABA/卸载隔离，不清原编辑。
 
@@ -160,3 +160,15 @@ Worker 候选 SSH35200/inbound35201/API35202/local echo35203/Controller35204；P
 前两轮失败原件全部保留且不计完整PASS：`run-01`因Chrome长TMPDIR socket路径失败，lease01交回；`09603c99`用assigned run目录的dirfd短/proc路径修正，真实launcher及本地browser编辑保持已证。`run-02`真实B收据/unknown/manual/auto已成，但无流量导致snapshot Clients为空，default polling F12断言失败exit1，lease02交回；完整分析在polling-failure-analysis.json。`af4f13da`补真实流量、普通成功保旧史、原poll health失效后纯读及非空GET来源断言。旧失败DB/raw/动态归档/资源历史未覆盖。
 
 `provenance-lease02`复建原件证明normal/observed/Node/Agent与当前生产源码逐hash相同；prepare driver共享包调整后已重建，实际使用740003c7 hash，未误用旧assets/driver49333。Go1.25 VCS检测只认.git目录而跳过worktree文件，故内嵌vcs旧base不能作为Worker源码版本，依据assigned构建argv/模块路径/固定源码及复建hash绑定。私有service bridge证明真实Core/Agent链，不宣称宿主systemd或未测Node/Core其它矩阵。`local-normal-smoke-01`的空目标本地证明独立保留，不冒Node证据。最终原件索引为`.local/client-sync-worker-2168/delivery-2168.json`；全部原件由PM原链接管，后续资源写须新的明确lease。
+
+## PM 独立验收与产品收口
+
+正式 integrating PM 在同任务换绑后独立对照高层授权、完整适用产品/owner合同、固定产品与全部本题材料及实际 provider/consumer。前任范围断言失败后仍 cherry-pick 的错误保留于原交接/decision2289，不由补救取消换任；本次先核32变更路径及冻结正文，再按实际exit继续。Worker十提交按固定 `092c3ed6` 交付内容集成；产品源码等价 `df14c50d` / PM `89f66aaa`，后续仅材料/文档变更。相关 Go 六包、REST/组件、原 PolicyEntry、TypeScript、正常 Web/嵌入正常 Controller/CLI/Agent 与 observer build 均由PM实际运行通过，完整命令/退出在 assigned `.local/pm10-client-sync-2168/validation/`。
+
+PM 使用派工前封存的不同 Lark 输入和 oracle，hash分别 `2a9634eb54523d4ad917320236adb1c45497b494e0bfb51800f3227349e8183d` / `1b2e82b136ad8cc05f116d34fce214f0dd39a08cfb9091841f76037515baaca9`，全程未修改预期。自构建二进制、新 DB/key、35220系列、正常生产/嵌入SPA亲跑 `pm-run-01` exit0：真实保存→原F12→认证SSH/CLI/UDS/Agent/官方26.7.28 Core的精确Client/Node/content与boot/complete安全收据，并列失联目标；真实SQL完成失败保新attempt unknown与原Saved；4096字节真实流量使默认poll产生6条F12登记/完成SQL来源。manual失败Task和一个auto失败cycle在后续普通真成功后逐字段保持，原raw按snapshot时点独立保留；精确expiry变动1ns和候选变化只影响比较。
+
+observed纯GET覆盖全部27实际表/schema/列/typed值/BLOB，前后零差；18条实际GET来源仅query，24条后台来源分列。observed PID3128995退出0后，同DB/key新无overlay正常PID3131199和新browser保原attempt及历史时间，再次全表保持；真实存储解码错500无data、显式修复/刷新恢复和身份/Binding/B三个未保存编辑均通过。PM实际浏览器PNG/DOM和HTTP/SQLite/原Node raw均保留；这些是最近成功登记的历史结果，不确认当前在线、配置或全局执行。只观察overlay不替换provider/default scheduler，正常无overlay消费已单独证明；私有service bridge不冒宿主systemd或未测Core/Node全矩阵。
+
+PM本题实际文件/setup预算122479454、160MiB过程估算、计划290251614 bytes，memory.max384MiB/tmpfs192MiB/swap0/pids96；实测peak186437632 bytes，oom/max为0。28个独有动态文件逐hash保全后，Controller/Agent/Core/privateSSH/namespace及holder1289616精确排空，空child/root与候选端口释放。PM最后独立只读再次核原正常Agent/Core/SSH PID/start/binary/config/DNS/保护监听，以及实际Core配置 `/etc/xui/core/config.json` 的root0600/5323bytes/原hash完全保持；该namespace无进程。仅使用本题.22新资源，旧票、source/.3和正常资源无新增写授权。
+
+原件唯一入口为PM assigned `.local/pm10-client-sync-2168/pm-independent-result.json`、`pm-pre-run-manifest.json`、`pm-run-01-evidence-hashes.json`及`pm-run-01/{executions.json,private-originals.tar.gz,retained-manifest.json,retained-originals,resource-release.json}`；1040份PM原件索引与Worker931份索引分别由本题PM保全。Worker run01/run02全部失败/raw/退出及前任错误原件保持，未改写成通过。唯一PR #2169同交授权current/catalog；合并、Issue关闭/远端head与唯一Worker实际accept/archive的精确终态保留原Issue/消息箱，不在合同预写。两assigned树及refs因这些明确原件保全用途由PM原链持有，后续只有接管owner确认保全不再需要时才回收；当前没有现场writer或lease。
