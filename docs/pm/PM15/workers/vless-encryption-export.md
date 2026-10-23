@@ -115,3 +115,8 @@ node tools/static-links-proof/run.mjs ve-seam OTHER_NEW_ROOT http://127.0.0.1:32
 ```
 
 每场首跑fresh容量/端口/PID-owner证据，finally退出全部本题子进程并重bind端口；原件含两官方zip/binary保在私有deps。首接缝成功不等于正常Push/浏览器验收；后续复用原serve/prepare装配继续。
+
+
+正常生产材料已取得第一组 Cedar 的完整成功原件 `production-cedar-r4/`（总体退出0）：正常Xray原Save/Compile/Clients完整Binding、原Push Task succeeded、同次原native预览/Blob/官方Core marker及wrong-public56/恢复0；Save-only Y后applied X和saved_draft Y均匹配独立完整native oracle，新Controller PID/新独立browser profiles读回保持。raw/Base64解码与同次rows URI完整LF字节相等；正常Add to ZIP→同次ZIP Blob→Python标准zipfile解出逐项原artifact bytes，当前Binding disabled时三格式和ZIP全null。原trace将export请求goroutine零持久写与生产poll写分开；没有禁用poll。后续第二key组和最终原件索引仍在继续，不据第一组完整运行提前delivered。
+
+本题原serve共享装配新增ve模式，无第二实验室；overlay仅增加HTTP边界/SQLite pre-update观察和标准SPA资产嵌入，另构建无trace正常Controller binary。旧runner固定main import/StartController anchor已过时，第一次生产r1构建失败，已按当前main真实caller只在runner选择缺失import/当前启动位置，不改cmd。r2发现新短UDS父目录默认0770被Agent真实拒绝，r3修至0700；r3随后遇JS let初始化顺序错误，runner移动首部后r4整链成功。r1/r2/r3全部原件和退出保留，失败均阻断依赖动作。短UDS通过`XUI_VE_SHORT_ROOT`仅允许 `/tmp/xui-ve-2171-worker` / `/tmp/xui-ve-2171-pm`，capacity按实际alias记录/核监听并清本题stale socket；PM可在本人assigned本题目录用自己的不同input/oracle运行，未读取或修改PM封存原件。PM的first-seam-001指令已handled回执，current/catalog仍由PM独占。
