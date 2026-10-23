@@ -18,7 +18,7 @@ PM16-2174 直属稳定 SUPERVISOR，唯一 integrating PM；唯一正式 WORKER-
 
 当前PM为capi thread `01a168c0-4475-73e3-859b-480c9c71cfe2`，沿原decision2418唯一result实际换绑；稳定parent SUPERVISOR为capi `01a16821-e570-7e52-bbb8-a680a60a8215`。自有HOME=/home/capi、CODEX_HOME=/home/capi/.codex，Astra/medium never/full；首status确认创建区间，takeover-complete2423及原2418由直属据实处理。原PM01a168ae latest01a168c2自然completed/error=null、空queue、archive complete；原请求/身份/理解入口为 `/work/xui/.local/supervisor-capi-succession-2174-20261023/pm-succession-2418/`，不得重用旧2408 result或重复finish。
 
-本任首接续是原Cedarwave新首Blob28的原件差异判断，完整独立亲验/唯一PR/current/catalog/下级资源及Issue收口目标保持。原IPC及2406唯一Worker接管按准确版本复用。Worker01a168b4已以2420交回同runner观察材料/控制权，本任明确不再新增诊断；latest01a168b4-7795自然completed/error=null、原指令handled。2371仍未accepted，未建产品PR；不因换PM机械创建Worker，必要新增约定材料才按其区间和原链决定同任务接续。
+本任首接续是原Cedarwave新首Blob28的原件差异判断，完整独立亲验/唯一PR/current/catalog/下级资源及Issue收口目标保持。原IPC及2406唯一Worker接管按准确版本复用。Worker01a168b4已以2420交回同runner观察材料/控制权，本任明确不再新增诊断；latest01a168b4-7795自然completed/error=null、原指令handled。该材料交回时2371尚未accepted；后续完整PM亲验已通过，唯一产品PR为[#2179](https://github.com/wcyws/xui/pull/2179)。原Worker仅补最终delivered2431承接2371与2420，未新增业务运行；正式accept/archive只取原消息箱与最终验收包，不因换PM机械创建Worker。
 
 以下为原2334/2344阶段历史事实，非本capi任期新执行；当前Worker只以“PM当前接续”中的2406实际绑定为准。框架 `7d80a3cae944fe392bf24f05e423272109c17bb1` 已在原分支 merge 为 `7a644cde200edeb888e8e0fd993c2e2c2b79f3be`。唯一 Worker 已沿2334实际换绑至 `01a167be-1ea7-79e1-af51-0eac13cc0cb7`，旧Worker归档，保持Sol/high；原WIP `6e7c6674`未集成/未验。Worker已实际merge PM `0e06d92d`为`8718ab31`、`2a7e16b8`为`44b892fe`，末节证据提交`297dfdc9`。原两个失败场仅到IPC readiness；其blocked2344及本任资源路径决定见下方，不当生成主链证明。
 原首次PM的阅读记录如下，本任实际阅读/复用/缺项以successor-understanding及最新source-review-handoff为准：按 docs/README→USER_REQUIREMENTS→DELIVERY→PM_INDEX/PM16/本合同读取；完整适用 PRODUCT 的中心 Draft/显式 Save-Push/身份不变、CONFIG_FIELDS VLESS 协议字段、ARCHITECTURE 单一生成链、原 [Basic](inbound-basic-form.md)、[VLESS 协议](inbound-vless-protocol-form.md)、[REALITY](inbound-reality-form.md)、[provider](../../PM06/workers/reality-keypair-form.md)、[原导出](../../PM15/workers/vless-encryption-export.md) 的当前合同和已接受结果。catalog 精确 C29-F04/F05、C15-F05/F08、C12-F09、C24-F02/F06 及既有调用边；只读依赖，不全量扫旧史。
@@ -115,6 +115,8 @@ PM capi独立完成 `pm-2418-cedarwave-marker-allow-v2-01`，2026-10-23T12:59:22
 精确命令/退出、独立复核和资源入口为本人assigned题内`pm2418-run-command.json`、`pm2418-run-exit.json`、`pm2418-independent-audit.json`、`pm2418-checks.json`、`pm2418-resources-final.json`与`pm2418-verification.md`。已核旧source/spec/input按2385的准确未变版本复用，本任亲审新增观察和批准六项差量；不把hash核对称全文亲读。Worker原delivered2371与2420材料接收分别取原消息，最终accept/archive、唯一PR exact head/merge/main和Issue2174/#5事实取原Issue及最终验收包，不以本文预先冒完成。
 
 ## PM 当前接续与剩余项
+
+本节保留2418亲验前判断与各历史接续依据；当前已验能力取上方“PM独立验收与产品收口”，Git/Role尾项取唯一PR2179、Issue2174和最终验收包。下述准备/未验措辞均指各记录当时，不覆盖最新亲验结果。
 
 原2408交回事实取题内 `pm2408-handoff.md`；本任2418首接续判断取 `pm2418-difference-decision.md` 与 `pm2418-original-differences.json`。已验来源按2385/source-review-handoff准确未变范围复用，不重读历代包；固定proot25dc6a3134891f98a79f57ce1c2c1b23ff15cad1的334为源文件数。Cedarwave全部原封存/两场RED和WorkerMaple旧成果保持。
 
