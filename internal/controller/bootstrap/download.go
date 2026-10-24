@@ -33,7 +33,13 @@ done
 		}
 	}
 	fmt.Fprintf(&b, "stage=%s\nmkdir -m 700 -- \"$stage\" || fail staging_conflict\ntrap 'rm -rf -- \"$stage\"' EXIT\n", shellSingleQuote(stage))
-	b.WriteString("phase=download\ncase \"$arch\" in\n")
+	b.WriteString(`phase=download
+if ! command -v curl >/dev/null 2>&1 || [ ! -s /etc/ssl/certs/ca-certificates.crt ]; then
+ apt-get update >&2 || fail download_dependency_failed
+ DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends curl ca-certificates >&2 || fail download_dependency_failed
+fi
+case "$arch" in
+`)
 	for _, arch := range []string{"amd64", "arm64"} {
 		cli, agent, core := plan.Release.CLI[arch], plan.Release.Agent[arch], plan.CoreAssets[arch]
 		fmt.Fprintf(&b, "%s)\n", arch)
