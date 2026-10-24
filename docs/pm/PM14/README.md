@@ -126,9 +126,11 @@ PM已沿原2531实际换绑至capi同任务继任，旧PM最新turn自然complet
 
 本任已完整核正常DD直接provider/consumer、固定5c697ad的适用boot/network/helper/GPL，九份实际采用字节与源核对（七份原样、reinstall.sh/debian.cfg必要适配），完整采用、生产缺口、最小材料和单写安排原位记在唯一[合同执行段](workers/dd-reinstall.md#本任2531worker2533的capi接续与采用)。真实HTTP/resume/System/node.dd handler仍由唯一Worker实现，首本地证据待交；现管理计划/最终包/同步恢复/Bootstrap provider直接复用，single Dispatcher/provider pollMu一次、原public输入和shared权保持。
 
+首本地实现的必需ApiClient方法触发TS2420/TS2739：现mock实现者不在原名单。PM已独立核并准备三行最小diff，稳定Supervisor decision2552只补mockApiClient.ts一行type import及两个unavailable同名委托；无模拟DD/删除或其它mock行为改变。原v1.3授权原件/SHA及其它名单保留，该单文件窄授已原位纳合同，由PM正常发布/让原Worker实际取版后实施；前端类型检查/正常构建与首结果review继续，不以授权冒通过。
+
 现场writer none、旧grant耗尽。本任strict SSH fresh读仍Node9ace、Agent1486613/Core1486652正常active/NRestarts0、原Debian12/boot，x86_64/BIOS/KVM、约1GB RAM、5GiB vda/持久vda1、root可用1093660672B，CLI DB/Core healthy；B0复用2529原已验，不把health改写旧unknown。accepted previous.db/WAL/SHM与upload704304641的plan/c266包已只读离盘收存，5/5 size/SHA与2529相符，保远端原mode且私有副本统一0600，SSH关闭；原远端静态原件不删除/重放，该观察时点不代新现场准入。用户[原问答](https://github.com/wcyws/xui/issues/1403#issuecomment-6379491398)已授权.22必要清盘/重装及PM/Worker分时亲验，实际盘/boot/network/救援、保全和单写安排归PM，不重问同项许可；其它机器/.3/旧树refs与原件保全。当前仅本地工程权，下一独立现场阶段先核Supervisor有界区间，再由PMfresh/排空并发后发唯一新grant，不复用Agent0/空管理。
 
-仍欠正常System Cancel/确认、HTTP/resume/单node.dd Task生产装配与本地/现场证明、安全结果与原事实回看、实际固定installer运行/配套依赖、本次真正最终OS/installation_id/root/boot、changed-key四字段CAS/fresh test/显式继续、恢复后真实新贡献/去重、正常Controller/Task/browser中断、本PM不同输入独立亲验/正式发行/main review-merge/必要current/catalog与完整生命周期。原公共Bootstrap严格26.7.28、ValidateTarget、single Dispatcher/provider pollMu一次、同Node/全成员/Binding/B/原账本和预封oracle保持；精确v1.3 allowlist不扩，不从facts补执行准入。
+仍欠正常System Cancel/确认、HTTP/resume/单node.dd Task生产装配与本地/现场证明、安全结果与原事实回看、实际固定installer运行/配套依赖、本次真正最终OS/installation_id/root/boot、changed-key四字段CAS/fresh test/显式继续、恢复后真实新贡献/去重、正常Controller/Task/browser中断、本PM不同输入独立亲验/正式发行/main review-merge/必要current/catalog与完整生命周期。原公共Bootstrap严格26.7.28、ValidateTarget、single Dispatcher/provider pollMu一次、同Node/全成员/Binding/B/原账本和预封oracle保持；精确原v1.3名单及decision2552单文件三行窄权之外不扩，不从facts补执行准入。
 
 ## 已交 Controller 能力与证据
 

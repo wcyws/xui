@@ -1,6 +1,6 @@
 # #2184 完整 DD/Reinstall
 
-合同 v1.3，2026-10-24。能力 [#2184](https://github.com/wcyws/xui/issues/2184)，领域 [#1081](https://github.com/wcyws/xui/issues/1081)，持续目标 [#1403](https://github.com/wcyws/xui/issues/1403)。唯一 integrating `PM14-2184` 直属 `SUPERVISOR`，唯一正式 Worker `WORKER-PM14-2185` / [#2185](https://github.com/wcyws/xui/issues/2185)，唯一产品分支 `codex/pm14-dd-reinstall-2184`，初始基线 `3ab61c57ec2298a519a4d548588156a80cfa80b1`。永久 ownership 不变。上级完整授权为 `/work/xui/.local/supervisor-dd-selection-20261024/pm14/authorization.md` v1.3，SHA256 `382a7886f0a2d6cd09b11a5321cf6f5a0f178ca3c5731af17d0f08ef4dfda5f5`；保留decision2442/2451窄授权，decision2472仅补下列两个state CLI文件的DD最终冻结包组合入口，不扩Agent、恢复校验或账本。
+合同 v1.3，2026-10-24。能力 [#2184](https://github.com/wcyws/xui/issues/2184)，领域 [#1081](https://github.com/wcyws/xui/issues/1081)，持续目标 [#1403](https://github.com/wcyws/xui/issues/1403)。唯一 integrating `PM14-2184` 直属 `SUPERVISOR`，唯一正式 Worker `WORKER-PM14-2185` / [#2185](https://github.com/wcyws/xui/issues/2185)，唯一产品分支 `codex/pm14-dd-reinstall-2184`，初始基线 `3ab61c57ec2298a519a4d548588156a80cfa80b1`。永久 ownership 不变。上级完整授权为 `/work/xui/.local/supervisor-dd-selection-20261024/pm14/authorization.md` v1.3，SHA256 `382a7886f0a2d6cd09b11a5321cf6f5a0f178ca3c5731af17d0f08ef4dfda5f5`；保留decision2442/2451窄授权，decision2472仅补下列两个state CLI文件的DD最终冻结包组合入口，不扩Agent、恢复校验或账本。该原件/SHA保持；稳定Supervisor `dd2184-mock-interface-scope2552` 另只补下方现mockApiClient.ts的三行必要接口接线，非目录权或其它文件/语义扩权。
 
 ## 结果与执行顺序
 
@@ -120,6 +120,7 @@ Worker 可写代码/材料仅下列文件；相应测试只证本次公开seam�
 - 现 `tools/release/xnode/build-artifacts.sh`、`publish.sh`、`build-artifacts_test.sh` 仅必需差异；Worker只构建，PM独占发布。
 - 新 `tools/verification/dd-reinstall.py`、`dd-reinstall.browser.mjs`、`dd-reinstall.example.json`：只读外部input/oracle、准确前提/正常API-UI-现场/原件和失败边界。可按问题复用既有node-recovery材料函数，不复制整个旧矩阵或新建常驻平台。
 - 新 `web/src/features/system/NodeDDPanel.tsx`；现 `web/src/pages/SystemPage.tsx`、`web/tests/SystemPage.component.test.mjs`、`web/src/api/ApiClient.ts`、`types.ts`、`restApiClient.ts`、`unavailableApiClient.ts`、`web/tests/restApiClient.contract.test.mjs`；新 `web/tests/NodeDDPanel.component.test.mjs`。旧恢复/Bootstrap wire不变。共享pending如确需额外文件先给反证，不靠页面独立锁冒互斥。
+- 现 `web/src/api/mockApiClient.ts`：仅decision2552三行补授，一行type import引入NodeDDInput/NodeDDResumeInput、ddNode(nodeId,input)及resumeNodeDD(taskId,input)按原Promise<Result<TaskRecord>>直接委托unavailableApiClient同名方法。无删除，不模拟DD成功，不改mockData/fixtures/Tasks/watchers/旧方法或新增降级；由原唯一Worker实际取版本后实施，只按原类型检查/正常构建及首结果review核，不加矩阵。
 - 仅新增DD安全日志producer时，现 `internal/contracts/task/log.go`、`log_test.go` 增明确 node.dd source；原schema/分页保持，不转发raw安装输出。
 
 Worker只更新本文的实际接口/Reference差异/执行材料及本人Issue，不改PM索引、catalog或全局current。PM在同产品PR单写以下唯一落点：
@@ -160,7 +161,7 @@ amd64现场与arm64构建分列。测试按实际改变的公开seam选最小有
 
 ### 本任2531／Worker2533的capi接续与采用
 
-PM与唯一Worker原链已实际接续，旧任自然终态/交回、原finish结果和归档complete均已核。PM原位执行事实已以26413a36推送，Worker实际取得该版；后续本合同版本仍由PM正常commit/push，经原消息箱让Worker实际fetch/read/integrate，不另建权威副本。本文v1.3有效合同与精确名单不变。
+PM与唯一Worker原链已实际接续，旧任自然终态/交回、原finish结果和归档complete均已核。PM原位执行事实已以26413a36推送，Worker实际取得该版，之后已真实取得b4353f56/28a50b9c；后续本合同版本仍由PM正常commit/push，经原消息箱让Worker实际fetch/read/integrate，不另建权威副本。本文v1.3有效合同/原授权SHA保留，精确名单仅另纳decision2552的一个现存mock文件三行必要委托。
 
 PM独立核固定repo HEAD及以下9份实际采用字节，均来自5c697ad66f686ced595a556bfc0691732e7db4fa；7份原样、2份必要适配。当前Worker资产仍属实现中，原始/adopted SHA和定向diff在PM `.local/dd-reinstall/capi-scope-2531/fixed-reference-review.json`、`fixed-reference-adaptation.patch`，与Worker原2533 `reference-adoption.json` 9/9相符；正式提交时复核实际差量，源码核读不冒运行或DD验收。
 
