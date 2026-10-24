@@ -64,7 +64,7 @@ Xray-install 固定 `e741a4f56d368afbb9e5be3361b40c4552d3710d`；本地登记目
 
 直接消费 BackupNode 的一致完整包，Controller 自有 DB 邻近0700私有持久目录保存原包/计划/阶段，文件0600，包 SHA 与计划绑定；HTTP请求结束不能删唯一副本。保完整数据库、未过滤 source、准确 dependencies/units/AgentConfig、证书/ACME原件/权限。清盘前把还能读到的真实累计、A/周期/manual/自动进度及实际停止切点保全在可恢复材料；初次capture后仍有变化就保最终可读事实，不把早包、空管理DB零或中心A替代这些事实。最晚计数切点与停止间不可证明部分如实披露。
 
-### DD最终冻结包CLI（v1.3，尚待实现）
+### DD最终冻结包CLI（v1.3）
 
 普通`state export`保持capture(false)、复制后按当前限制重建业务；早包只作完整预检/保全，不能当最终清盘点。DD在确认目标、早包及精确管理来源后，执行一次`xnode state dd-freeze --json --id <原DD关联ID> --file <已校验的早包绝对路径>`；仅这三个flags，无别名/任意目录或配置输入。先原stageStateFile/ValidateTarget核候选和同Node，再复用StateImportCommand→PrepareStateImport/capture(true)取得原完整staging，外层StopAgent确认旧Agent/handlers/owner/DB真正退出，最后原WriteRuntimePackage归档完整staging，不合并早包冒最终原件。冻结成功后owner不再接受普通mutation，不能向它发常规命令并等待。
 
@@ -163,3 +163,5 @@ PM预发行 `v0.1.4` 的实际source H=`ba1ed2a501068eee3b707b07e962b14e42aaa7c5
 PM已独立核该运行原件：完整包40,772,760 bytes的9个成员SHA/size及原私有tar header模式、原manifest实际安装模式、源配置1个业务client；两次fresh managed回执、实际下载后取回CLI/Agent的SHA/VCS、两unit0644；干净target无running_config/计数为0，同包preview compatible，原restore complete且database/alignment/enforcement为真，当前B0有效配置clients=0及首次curl52。两份退役静态archive的SHA/完整读取与无错误cleanup也已核；PM assigned `.local/dd-reinstall/worker-first-seam-review.json`和同名核读脚本保存依据。该段为Worker真实运行加PM原件核读，PM派前不同输入的完整独立亲验仍待后续完成。
 
 首checkpoint后的原恢复消费接缝：`backup.NodeRecoveryService.ExecuteRestore(ctx, nodeID, restoreID, input, save)`先走原stage/真实target preview，再与原public handler共用同一个prepare/alignment/import执行体；原WithRecovery只在provider内，不enqueue子Task。`ReadRestoreReceipt(ctx,nodeID,restoreID,packageSHA)`只读原ID并精确核三项关联；旧ReadNodeRestore仍先核原node.restore Task再调用它，旧public准入/interrupted/unknown不变。backup原测试及recovery编译通过；对本次实际原e7b917eb receipt的两次只读status，正确关联complete、错包SHA拒绝，材料`read-original-restore.*`。未重导包；DD正式caller和单Task端到端仍未接线，不能由该抽取冒完整运行。
+
+继任v1.3最终冻结入口：`xnode state dd-freeze --json --id ID --file ABS`只在原stageStateFile/ValidateTarget通过后，以`state.db.dd-freeze/ID`独占私有请求记录原早包摘要/attempt；原StateImportCommand返回完整capture后仅外层StopAgent，确认原Agent代际退出，再由原WriteRuntimePackage归档该完整staging并记录独立最终SHA。没有合并早包、读取活DB拼包、普通owner后续命令或失败自动start。`dd-freeze-status --json --id ID`只读原精确request/result；重复ID拒绝freeze，capture/停止/归档失败保unknown/partial与已知目录。两入口局部结果保持原CommandResponse，未改shared IPC/Agent/原export或restore。`go test -count=1 -mod=readonly ./cmd/xnode -run '^TestDDStateCLI'`通过：精确输入拒绝及真实chroot CLI对unknown/frozen原receipt两次纯读、重复freeze拒绝，原request/archive字节保持；隔离中无Agent/IPC/systemctl或活DB。证据`.local/dd-reinstall/final-freeze-cli-checks.json`，仅证明CLI输入/只读不重放；本次真实最后capture/停止/取回仍待新公开Node发行后运行，不能冒完整DD。
