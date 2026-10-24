@@ -18,9 +18,9 @@ Worker 是一个内聚结果：必要 provider 适配、DD 编排、生产注册
 
 PM assigned `/work/xui/.worktrees/pm14-dd-reinstall-2184`，稳定parent=`SUPERVISOR`，已沿原decision2531实际接管为capi同任务继任；原PM最新turn自然completed/error=null、归档complete，原结果与本任身份/理解入口为 `/work/xui/.local/supervisor-dd-capi-20261024/pm14-2531/`。原Issue2184/branch/PR2186和完整DD目标保持。正式Role使用capi自有 `/home/capi`、`/home/capi/.codex` 和daemon `/home/capi/.codex/app-server-control/app-server-control.sock`，`gpt-6.1-sol/max`、never/full沿最近已核值，不读或复制旧账号认证，不使用辅助agent。
 
-Worker assigned `/work/xui/.worktrees/worker-pm14-dd-reinstall-2184`，保持detached、小步提交交PM，不另建分支/PR。唯一 `WORKER-PM14-2185` / Issue2185已沿原decision2533实际换绑至capi `01a16d5f-0256-77d3-add8-67a77b145f51`，首turn非空、sol/max never/full、parent=`PM14-2184`与assigned保持，实际取得PM `26413a36a6d533d1ff01d6da82d1fa42ffa68904`。旧Worker最新移交turn自然completed/error=null、无产品/现场控制在途，归档complete；完整任务未delivered/accepted。创建、实际身份/理解、取版和换绑只取PM assigned `.local/dd-reinstall/worker-successor-2533/request.json`、`result.json`、`successor-identity.json`、`successor-understanding.md`和原消息箱；不重复登记或复用2502结果。当前Worker已开展本地生产接线，迁移不降档。
+Worker assigned `/work/xui/.worktrees/worker-pm14-dd-reinstall-2184`，保持detached、小步提交交PM，不另建分支/PR。唯一 `WORKER-PM14-2185` / Issue2185先沿2533完成capi账号接续并交首提交1cd68/返修1999；该任首本地区间到界后登记唯一auto2558。当前已沿原2558实际换绑至capi `01a16db7-6006-7462-8f79-01fbe50b47c8`，首turn非空、sol/max never/full、parent=`PM14-2184`与assigned保持，clean detached1999保原成果；前任对应turn自然completed/error=null、空队列、原ID归档complete。创建、实际身份/理解和换绑只取PM assigned `.local/dd-reinstall/worker-successor-2558/request.json`、`result.json`、`successor-identity.json`、`successor-understanding.md`和原消息箱；2533目录保历史，不重复登记/创建或复用其release。完整任务未delivered/accepted，当前仅下方有限本地接续。
 
-从assigned `docs/README.md` 唯一链启动，Worker route为本文。正式通信只用 `/work/xui/tools/role-mailbox/role-mailbox`，parent=`PM14-2184`；连接、回执与报告、管理者通信取[WORKFLOW](../../../core/CODEX_ROLE_WORKFLOW.md)，职责/模型/并发/交接只取[DELIVERY](../../../core/DELIVERY.md)，提交发布取[GITHUB](../../../core/GITHUB.md)。继任完整读本次原交回包、本文与授权；首turn核真实用户/HOME-CODEX_HOME/权限/非空turn/持久列表/assigned detached/HEAD与本任区间，写原2533目录身份/理解，核对应旧turn交回或自然终态后finish同一result，实际换绑后报告，不冒旧任ack。
+从assigned `docs/README.md` 唯一链启动，Worker route为本文。正式通信只用 `/work/xui/tools/role-mailbox/role-mailbox`，parent=`PM14-2184`；连接、回执与报告、管理者通信取[WORKFLOW](../../../core/CODEX_ROLE_WORKFLOW.md)，职责/模型/并发/交接只取[DELIVERY](../../../core/DELIVERY.md)，提交发布取[GITHUB](../../../core/GITHUB.md)。继任完整读本次原交回包、本文与授权；首turn核真实用户/HOME-CODEX_HOME/权限/非空turn/持久列表/assigned detached/HEAD与本任区间，写本次原2558目录身份/理解，核对应旧turn交回或自然终态后finish同一result，实际换绑后报告，不冒旧任ack。
 
 PM2531启动区间由稳定Supervisor在原创建request/result确定，已由2544首scope-frozen checkpoint交清，原创建边界保留：
 - scope：承接原Issue2184完整DD和c266首次正常恢复证据，完成PM与唯一Worker的capi账号同任务接续；完整核剩余正常System/单node.dd Task/固定reinstall适用合同、真实provider/consumer和boot/network/helper/GPL采用，形成并落地首个正常生产接缝的明确工程及单写现场安排。
@@ -34,10 +34,15 @@ PM2531启动区间由稳定Supervisor在原创建request/result确定，已由25
 
 具体续任收益是刚核固定适用源码/采用差量和同一HTTP/Task/恢复消费链的PM直接审唯一Worker首提交，避免拆断必要配对；失效点是上述首本地结果或新反证，不把完整DD未完当续任理由。Supervisor本任到点自动capi接续不停止PM/Worker原段，不由Supervisor越级控制Worker；继续稳定Role消息箱，下一独立现场由接续Supervisor据真实本地结果/具体方案明确有界区间。
 
-原唯一Worker2533继任本任区间：
+Worker2533已结束的首本地区间（历史）：
 - scope：实际接续capi原Role/Issue/成果、取得本合同版本；完整核剩余正常System/单node.dd Task及固定reinstall的boot/network/helper/GPL和配套pin，沿精确allowlist完成首正常生产接缝所需实现与最小本地运行材料。先核真实HTTP/Task/单Dispatcher→现管理计划/最终包provider的生产装配和同步消费，不重做已集成接缝。
 - end_condition：向PM交首正常生产接缝可review提交/本地真实HTTP-同SQLite-单Dispatcher证据，以及完整installer采用/必要patch/后续现场安排checkpoint；到点先反思并由PM确定下一有界段。完整DD实现、现场结果/正常中断、新贡献、全部随交材料和返修仍归原Worker，本段不提前delivered。
 - review_triggers：需要新增未授shared路径/状态含义、disk/boot/network/救援变化、证明明显扩大或理解/上下文压力；停相应部分沿Worker→PM，不用旧unknown补managed，不延长旧一次restore区间。
+
+当前唯一Worker2558区间由PM在原request/result确定：
+- scope：承接原Issue2185完整DD及已提交1cd68/1999，完成唯一capi Worker原2558同任务接续；在PM2544有限本地review内完整核已提交生产链、已授原prepare后未import安全续行的最短provider消费及正常System恢复面板请求门的具体额外路径提案，补首normal DD现场材料的可运行前提。已授同域普通工程自主；未授路径只准备确切proposal，仍无VM grant。
+- end_condition：原2558实际接续、已授本地必要短处/最小证据或明确原producer关键问题，以及两个实际缺口的确切提案与首现场材料/未验边界交PM可review；到点反思由PM明确下一有界段，不滚动到installer现场、独立终验或完整delivered。
+- review_triggers：新未授shared/start/verify/ValidateTarget/owner/迁移/账本语义、缺失原prepare/unknown证据、额外文件或证明/返修明显扩大、实际disk/boot/network/救援变化或上下文不可靠；沿Worker→PM，不扩v1.3/2552，不增加fallback/retry或VM动作。
 
 本阶段Worker有代码/本地构建与证据材料权，VM writer仍none；继任准备、取版、换绑都不授现场mutation。下一独立现场阶段先由直属链明确有界区间，PM fresh核实际目标/排空并发唯一新grant；正常旧Agent/Core保恢复active，不当残留清理。PM当前只做不冲突的现场fresh读/发行/文档，Worker正式持现场grant期间PM不同时操作同机；归还后PM以原不同预封输入独立亲验。全部旧preview/restore/diagnostic grant耗尽，不复用。
 
@@ -55,7 +60,7 @@ PM2531启动区间由稳定Supervisor在原创建request/result确定，已由25
 
 原PM已完整读其上级 continuation-handover.md、2183 report.md/summary.json/acceptance-2440.md；本次继任只读当前指派的精确包，未变判断按原版本/证明边界复用；其资源旧前提被最新 .22 授权覆盖。读取起点在 `/work/xui/.local/supervisor-dd-selection-20261024/reviewer/sources/reading-manifest.json`，只定位本题源码，不递归历代包/全 catalog/全部 PM。Worker 须实际展开采用的完整源码单元，并在本文执行材料段记录文件/commit/实际采用/必要差异；hash不代替阅读。
 
-固定 reinstall `5c697ad66f686ced595a556bfc0691732e7db4fa`，共享只读 `/work/xui/reference_projects/reinstall-autonomy-20260912`。本任PM和唯一capi Worker已完整读各自采用的适用单元：reinstall的Debian12/13 setos、完整准备main、common helpers、root/RAM/native架构、find_main_disk/现target-disk、collect_netconf/get_ip_conf_cmd、build_cmdline、驱动/firmware/initrd、BIOS/UEFI与GRUB；trans的common/net helpers、find_xda/extract_env/ttys、Debian入口及完整create_ifupdown_config；全部debian.cfg/initrd-network/get-xda/fix-eth-name/ttys和GPLv3 LICENSE。采用/字节核对与必要差异见下方本任执行材料，不用hash代替阅读。最小适配仅：固定配套字节/来源、现credential短暂非交互输入且不输出秘密、嵌入本次preseed/成功late最终安装关联、安全输出。保留原Debian分区/驱动/网络/GRUB逻辑及未调用的其它OS分支，不自行写分区器或增加fallback，不开放Windows/任意镜像/云生命周期。
+固定 reinstall `5c697ad66f686ced595a556bfc0691732e7db4fa`，共享只读 `/work/xui/reference_projects/reinstall-autonomy-20260912`。本任PM和Worker2533已完整读各自采用的适用单元：reinstall的Debian12/13 setos、完整准备main、common helpers、root/RAM/native架构、find_main_disk/现target-disk、collect_netconf/get_ip_conf_cmd、build_cmdline、驱动/firmware/initrd、BIOS/UEFI与GRUB；trans的common/net helpers、find_xda/extract_env/ttys、Debian入口及完整create_ifupdown_config；全部debian.cfg/initrd-network/get-xda/fix-eth-name/ttys和GPLv3 LICENSE。Worker2558不承袭前任亲读声明，涉及采用/准备前补齐本人完整适用阅读。采用/字节核对与必要差异见下方本任执行材料，不用hash代替阅读。最小适配仅：固定配套字节/来源、现credential短暂非交互输入且不输出秘密、嵌入本次preseed/成功late最终安装关联、安全输出。保留原Debian分区/驱动/网络/GRUB逻辑及未调用的其它OS分支，不自行写分区器或增加fallback，不开放Windows/任意镜像/云生命周期。
 
 原脚本 confhome/confhome_cn 指 main，--commit 并未使禁用的 init_confhome pin 生效；顶层 SHA 不代表配套固定。把下方精确资源随同领域嵌入/受限暂存供原脚本调用，preseed 与安装完成标记嵌入 initrd，避免依赖一个新的公共 XUI 服务。原 curl --insecure、密码输出/错误行回显、installer 可选 raw logviewer 不能泄露到 Task/公开面；必要定向适配在本文列出 diff 原因，不借适配重写安装器。Debian实际 kernel/initrd/包及EFI运行时依赖如实记录身份与限制，不冒全部下载已固定。
 
@@ -158,6 +163,18 @@ Worker提供从准确环境前提出发的实际命令/原始结果、源码与�
 amd64现场与arm64构建分列。测试按实际改变的公开seam选最小有效范围，正常生产SPA和三程序构建；旧已验内容未改不重跑。Worker首次真实集成给PM checkpoint后继续，完整产品/材料/题内执行权交回后delivered/final；PM独立亲验、产品review-merge、同轮current/catalog、Worker接受/归档和资源交清后才向Supervisor delivered。Zcode暂无独立冻结机械结果，不填队列或阻主线。
 
 ## 实际执行与交付材料
+
+### PM2531首提交独立本地review与Worker2558接续
+
+PM已完整独立review并原分支ff集成首生产提交 `1cd68be66a9d4ff24de4779a1a9bc3b49efae1b3` 和DD-only信任错误返修 `1999c8394e5dcd655c2785c34b7a2a6257980f08`。31个首提交文件均在精确名单内；9份实际嵌入资产逐项与固定Reference和提交字节核对，七份原样，两份必要patch完整已读，debian.cfg最新460b的诊断密码过滤也已核。未改shared启动/恢复校验/owner/迁移/账本或旧Node源码；Node/shared对公开H0541零差量，v0.1.5仍预发行。
+
+PM用新的DB/WAL/SHM/key/早包私有副本与已保全c266最终包，亲跑1999的最小生产装配；输入入口为PM `.local/dd-reinstall/capi-scope-2531/first-production-PM-local/input.json`，结果同目录 `result.json`。真实本地HTTP/同SQLite/唯一Dispatcher及同步provider、隔离SSH/SFTP与发行命令fixture运行通过：Task数4→6，root `a31813fb0f18c0f8047a91cc9567e14f`、resume `d30618042346aa55169e2566a2acce2b` 保同root/installation_id与原unknown，prepare仍仅1、reboot未attempt；正常Controller context取消排空后同DB/key新Controller GET零Node调用。原恢复/VM无重放，本地副本已写Task，不复用该副本重新启动一次DD。
+
+PM的typecheck、REST/System/NodeDD组件、DD/HTTP包检查、正常SPA/Controller生产构建及Node/Agent构建通过，Go1.27.1；三个本地产物VCS均1999/modified=false。原完整app包检查仍有 `TestTemplateMigrationForwardFromOriginal14PreservesOldRows` 的旧7条/当前13条断言失败；迁移生产者/definitions/core与该测试在1371→1999零差量，定向原app overlay独立复现同一失败，不改migration或未授文件。实际日志、构建摘要与原PATH失败保留在 `capi-scope-2531/PM-local-checks/`，不称全包PASS。
+
+PM另独立解析原Debian12/amd64 upstream initrd cb24a28a的CPIO并对rdisc6、解释器软链/实际解释器和libc逐项核size/SHA，readelf核解释器与sole NEEDED；结果 `capi-scope-2531/initrd-input-review/review.json`。只证原输入成员，未运行ELF、修改initrd或准备installer/VM网络；实际udeb/firmware/条件EFI来源及准备后成员仍待下一阶段核。
+
+原2558唯一Worker已实际接续，PM完整核其identity/understanding、native权限/非空turn/持久列表、原parent/assigned/source1999、旧任自然终态/空队列/归档complete，已处理2558/2561；下方2533是前任结果。当前仍在2544有限本地review中核原prepare之后、确定未attempt import的最短消费与两旧恢复面板精确共享pending提案，以及首现场材料的可运行前提。两panel未授只提案；本地fixture、正常请求门和产物不证明实际最终OS/boot、changed-key、完整恢复/新贡献、真浏览器中断或本PM不同预封输入终验。准确缺口/首材料/下一候选交清即反思，不延至现场，writer none/无新grant。
 
 ### Worker2533 首本地生产接缝
 
