@@ -28,6 +28,8 @@ v1.2新的纯renderer/mode反证再次触发复核：已独立实读原xray_unit
 
 第一真实checkpoint 2463后PM重新核原区间：实际公开H/R、同包`125da071`、原恢复`e7b917eb`及首次B0原件已核，原实例/本地进程退出，.22仍Worker单写、仍旧OS且完整DD/PM不同输入亲验未交。本次有界续任至原BackupNode/恢复执行体可由单DD Task消费、持久事实/原receipt接口闭合和固定installer适用源码读取结论：同包来源、当前B权威、原恢复关联与单Dispatcher/pollMu判断正直接耦合，立即换任会拆开这组刚核实的输入/结果配对；现授权和source/target/原件边界可由上述原始记录定向复核，未重建历史或将其冒作最终验收。到该接口checkpoint重新决定；新Node/ValidateTarget/迁移/共享路径反证、实际disk/boot/network/救援变化、证明扩大或上下文负担使该依据提前失效，不能把本段理由沿用到实际破坏boot。完整能力结束条件与原上级区间不变。
 
+随后2465最终冻结capture来源反证要求新增Node组合入口/新tag及停止恢复证明，明确命中上述失效点；Worker已按2466登记同任务交接，PM已按2472登记同PM14-2184/Issue2184接续，不以目标未完继续扩段。申请的`cmd/xnode/state.go`/`state_test.go`尚未获授，原最终事实不能由早包或新管理零替代；最后Controller同步恢复提交`40c0b26b`仍待可靠PM审查/集成。原Worker包括后到文档通知唤醒的新turn均已fresh交回，无在途mutation/unknown，.22处于零写交接；完整目标不缩、已验第一接缝和全部原件保留。PM assigned `.local/dd-reinstall/pm-handover.md`为本次准确成果/未决/执行权入口，继任核最新授权并沿唯一Worker原Role接续，原decision不得由普通同步/handle撤销。
+
 ## Spec、provider 与 Reference
 
 完整读取 [PRODUCT](../../../core/PRODUCT.md) 的产品定义、P0、Controller交付、中心保存/节点应用、两层流量/清零、Node完整恢复、Core/Agent配置、自下载、SSH信任和不可违反边界；[ARCHITECTURE](../../../core/ARCHITECTURE.md)总体、共享内核/领域、适配器、单 Dispatcher、连续 owner/恢复及依赖方向。直接合同是 [Node恢复](node-recovery.md) 的完整适用语义与 [Bootstrap](../../PM03/workers/bootstrap-managed-node.md) 的 v2/有效输入、下载/安装、归属、重试/unknown、Task合同。历史启动指令不作为本任授权。
