@@ -114,7 +114,9 @@
 
 唯一 integrating `PM14-2184` 直属稳定 `SUPERVISOR`，在 [#2184](https://github.com/wcyws/xui/issues/2184) 交付正常System单Node的整盘确认、完整包与计划持久保存、一次安装/重启、真正最终系统识别、现Nodes信任确认及可信匹配管理基础/同Node恢复；首次业务即当前限制，原Task/缺口与显式安全继续闭合。唯一完整行为、精确代码/文档名单、材料/PM亲验及本任区间在 [dd-reinstall.md](workers/dd-reinstall.md)，永久owner不变。唯一正式 Worker任务为 [#2185](https://github.com/wcyws/xui/issues/2185)，创建/非空turn/配置/cwd/list的实际回执取原任务及PM assigned `.local/dd-reinstall/worker-result.json`，未核前不冒Active。当前尚未完成运行/产品验收，不把第一兼容接缝或PR Ready当交付。
 
-首兼容候选已在唯一[产品PR #2186](https://github.com/wcyws/xui/pull/2186)保历史集成，PM从clean H=`ba1ed2a501068eee3b707b07e962b14e42aaa7c5`发布新显式[v0.1.4预发行](https://github.com/wcyws/xui-releases/releases/tag/v0.1.4)，metadata R=`647578a6e14884cca9ad0f3fb9bd5b3f431d69c3`；匿名六资产/H/摘要/架构/版本已核，尚未转正式或合main。Worker在.22独占实证两次可信管理、同包preview/原restore complete及首次B0，PM已核包/两程序与unit摘要/原receipt/有效clients0和离机原件；仍旧OS，完整DD及PM不同输入亲验尚未交付。下一有界接口段、执行权和原件入口取唯一任务及原消息箱。
+当前新Node组合入口已由PM独立review/窄返修/fresh CLI检查并正常集成，从clean H=`0541cc2f1145ec0e5c712c8089c40fb12f258c2b`按原脚本发布[v0.1.5显式预发行](https://github.com/wcyws/xui-releases/releases/tag/v0.1.5)，metadata R=`825e36d5cd653859f34671aa161fceea64de5d28`。六资产实际匿名下载与PM clean build字节/API摘要、四架构VCS/版本/CGO已核；amd64版本实际运行，arm64仅构建。仍prerelease，尚无新最终冻结/完整DD或PM独立终验事实，唯一[产品PR #2186](https://github.com/wcyws/xui/pull/2186)保持Draft。
+
+原[v0.1.4首接缝](https://github.com/wcyws/xui-releases/releases/tag/v0.1.4)及Hba1/R647资产保留。Worker两次可信管理、同包125da071 target preview/原restore complete和首次B0，以及原PM完整原件核读，仍只证明该历史接缝；不能冒新v0.1.5/OS重装或不同输入PM终验。准确原件与当前接续只取唯一合同和PM assigned安全绑定/交回入口。
 
 最终冻结capture反证已由Supervisor v1.3窄授`cmd/xnode/state.go`与新`state_test.go`组合原capture(true)/StopAgent/完整包writer，具体CLI/同ID只读结果、失败不重放及boot前最终包实际取回边界已冻结在唯一合同；CLI局部入口/原ID只读结果已实现并通过PM独立chroot检查，Controller持久取回/正常DD仍待。原PM2472已换绑，旧归档独立；继任PM已审查并正常merge原40c0同步恢复/只读receipt，fresh backup测试与recovery编译通过，未冒新共享体完整现场运行。原Worker2466唯一同任务继任已实际换绑并集成v1.3；PM fresh核.22盘/原boot/网络/内存和七类离机原件后，已向唯一Worker交本题现场写权，PM独立亲验须其排空交回；准确旧成果及原件取PM assigned `.local/dd-reinstall/pm-handover.md`。
 

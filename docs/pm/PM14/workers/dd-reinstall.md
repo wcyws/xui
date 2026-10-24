@@ -24,7 +24,9 @@ PM assigned `/work/xui/.worktrees/pm14-dd-reinstall-2184`。Worker assigned `/wo
 
 Worker同任务继任区间为余下完整DD实现、生产接线、最小材料及原任务返修，先闭合最终冻结包/新公开发行接缝，再正常System/单Task/真实最终OS、恢复/新增/中断/回看；完整产品和原件交付、活动排空并交回执行权后delivered，不承接另一能力。上述新共享路径/恢复/现场/证明和上下文变化同样提前反思；到最终冻结包关键证据接续点先核本段依据，不把本次两路径授权延用到新范围。最近已核gpt-6.1-sol/max保持，不用辅助agent。
 
-原PM2472已沿唯一result换绑，旧PM只归档尾项；原Worker2466保持唯一同Role接续，最近原turn自然completed、无在途mutation/unknown。准确旧成果、未验边界及原件取PM assigned `.local/dd-reinstall/pm-handover.md`、`worker-first-seam-review.json`与`public-v0.1.4/anonymous-binding.json`，不递归旧包。第一接缝不是OS重装或PM独立终验。原40c0同步恢复/原receipt接口已由继任PM完整review并正常merge为7fd18c9c，fresh backup测试与recovery编译通过；未新跑完整共享体现场restore，证据在`.local/dd-reinstall/pm-pending40c0-review.json`。原2465反证已由Supervisor v1.3精确解决范围；实现仍待唯一Worker接续，现场原lease为writer none，须实际换绑/排空和PM新明确单写交接才可操作，不能沿用旧现场grant。
+原PM2472已沿唯一result换绑，旧PM已自然completed并归档；原Worker2466保持唯一同Role接续，最近原turn自然completed、无在途mutation/unknown。准确旧成果、未验边界及原件取PM assigned `.local/dd-reinstall/pm-handover.md`、`worker-first-seam-review.json`与`public-v0.1.4/anonymous-binding.json`，不递归旧包。第一接缝不是OS重装或PM独立终验。原40c0同步恢复/原receipt接口已由继任PM完整review并正常merge为7fd18c9c，fresh backup测试与recovery编译通过；未新跑完整共享体现场restore，证据在`.local/dd-reinstall/pm-pending40c0-review.json`。原2465反证已由Supervisor v1.3精确解决范围；实现仍待唯一Worker接续，现场原lease为writer none，须实际换绑/排空和PM新明确单写交接才可操作，不能沿用旧现场grant。
+
+新公开v0.1.5前置闭合后，本任在原范围内有界续至最终冻结完整包关键证据：本人刚完整审同一CLI/capture(true)/StopAgent/writer及收据顺序，已核clean H0541cc2f/R825e36d5六资产和早包/最终包区别；下一小段必须把这些精确依赖与Worker同计划取回、停止切点原件核成一条链，立即交接会重复这组必要配对。当前授权仍v1.3、唯一Worker/.22单写、PM原预封三文件未变，已验v0.1.4与新发行前置、未验真实最终capture/全部DD可分别指到原件；未重建旧历史或把局部PASS当现场。该依据只到最终包/原ID只读接续checkpoint，不沿用至未整体验证的installer boot；若涉及新Node owner/ValidateTarget/迁移/其它路径、实际disk/boot/network/救援变化、证明返修扩大或上下文压力即提前失效，按DELIVERY重新决定或同任务交接，完整DD结束条件不变。
 
 ## Spec、provider 与 Reference
 
@@ -45,10 +47,10 @@ Xray-install 固定 `e741a4f56d368afbb9e5be3361b40c4552d3710d`；本地登记目
 `POST /api/v1/nodes/{id}/dd` 的 JSON 精确为：
 
 ```json
-{"os_version":"12","target_disk":"/dev/vda","bootstrap":{"node_release":"v0.1.4","core":{"type":"xray","version":"26.7.28","api_address":"127.0.0.1:10085"}},"confirm":true}
+{"os_version":"12","target_disk":"/dev/vda","bootstrap":{"node_release":"v0.1.5","core":{"type":"xray","version":"26.7.28","api_address":"127.0.0.1:10085"}},"confirm":true}
 ```
 
-示例 tag 不是已发布事实。os_version 只12/13；整 disk 由本次实际 root/块设备身份核对，不给架构、URL、checksum、任意script/command、credential secret 或 retry_of 输入。bootstrap 是本 DD 精确管理计划，core 只上述两版本/显式 loopback API；所选发行、AgentConfig、Core路径/精确依赖须与完整包逐项相配，任何不相配在 boot/清盘前拒绝，不悄悄转换包。确认必须 true；拒绝 missing/null/unknown/重复/尾JSON/类型错，无别名。path id 是唯一已保存 Node；执行前重新核当前 endpoint/credential 和实际盘与已展示计划一致，root/systemd/支持平台及非交互访问实际可用。
+示例tag须解析到真实公开精确发行，不能把示例或旧发行当最终包匹配事实。os_version 只12/13；整 disk 由本次实际 root/块设备身份核对，不给架构、URL、checksum、任意script/command、credential secret 或 retry_of 输入。bootstrap 是本 DD 精确管理计划，core 只上述两版本/显式 loopback API；所选发行、AgentConfig、Core路径/精确依赖须与完整包逐项相配，任何不相配在 boot/清盘前拒绝，不悄悄转换包。确认必须 true；拒绝 missing/null/unknown/重复/尾JSON/类型错，无别名。path id 是唯一已保存 Node；执行前重新核当前 endpoint/credential 和实际盘与已展示计划一致，root/systemd/支持平台及非交互访问实际可用。
 
 接受202 common envelope + kind=`node.dd` 的原九字段 Task。安全 payload 保存 node_id、root_task_id、可缺 resume_of、目标安全投影、包 SHA/安全 manifest、source H/metadata R/release/依赖摘要、已发生步骤、before/final OS/arch/boot/本次 installation_id、Bootstrap 与原 restoreID/Node/hash receipt、安全阶段/错误、缺失区间及可继续说明；不含私有路径原文、完整配置、认证、PEM/key、ACME/token或原脚本stdout/stderr。普通列表 payload 保持 opaque；DD 页面按本域 DTO读结果，原 Tasks 链接/TaskLog 分页不变。
 
@@ -164,4 +166,4 @@ PM已独立核该运行原件：完整包40,772,760 bytes的9个成员SHA/size�
 
 首checkpoint后的原恢复消费接缝：`backup.NodeRecoveryService.ExecuteRestore(ctx, nodeID, restoreID, input, save)`先走原stage/真实target preview，再与原public handler共用同一个prepare/alignment/import执行体；原WithRecovery只在provider内，不enqueue子Task。`ReadRestoreReceipt(ctx,nodeID,restoreID,packageSHA)`只读原ID并精确核三项关联；旧ReadNodeRestore仍先核原node.restore Task再调用它，旧public准入/interrupted/unknown不变。backup原测试及recovery编译通过；对本次实际原e7b917eb receipt的两次只读status，正确关联complete、错包SHA拒绝，材料`read-original-restore.*`。未重导包；DD正式caller和单Task端到端仍未接线，不能由该抽取冒完整运行。
 
-继任v1.3最终冻结入口：`xnode state dd-freeze --json --id ID --file ABS`只在原stageStateFile/ValidateTarget通过后，以`state.db.dd-freeze/ID`独占私有请求记录原早包摘要/attempt；原StateImportCommand返回完整capture后仅外层StopAgent，确认原Agent代际退出，再由原WriteRuntimePackage归档该完整staging并记录独立最终SHA。没有合并早包、读取活DB拼包、普通owner后续命令或失败自动start。`dd-freeze-status --json --id ID`只读原精确request/result；重复ID拒绝freeze，capture/停止/归档失败保unknown/partial与已知目录。两入口局部结果保持原CommandResponse，未改shared IPC/Agent/原export或restore。`go test -count=1 -mod=readonly ./cmd/xnode -run '^TestDDStateCLI'`通过：精确输入拒绝及真实chroot CLI对unknown/frozen原receipt两次纯读、重复freeze拒绝，原request/archive字节保持；隔离中无Agent/IPC/systemctl或活DB。证据`.local/dd-reinstall/final-freeze-cli-checks.json`，仅证明CLI输入/只读不重放；本次真实最后capture/停止/取回仍待新公开Node发行后运行，不能冒完整DD。
+继任v1.3最终冻结入口：`xnode state dd-freeze --json --id ID --file ABS`只在原stageStateFile/ValidateTarget通过后，以`state.db.dd-freeze/ID`独占私有请求记录原早包摘要/attempt；原StateImportCommand返回完整capture后仅外层StopAgent，确认原Agent代际退出，再由原WriteRuntimePackage归档该完整staging并记录独立最终SHA。没有合并早包、读取活DB拼包、普通owner后续命令或失败自动start。`dd-freeze-status --json --id ID`只读原精确request/result；重复ID拒绝freeze，capture/停止/归档失败保unknown/partial与已知目录。两入口局部结果保持原CommandResponse，未改shared IPC/Agent/原export或restore。`go test -count=1 -mod=readonly ./cmd/xnode -run '^TestDDStateCLI'`通过：精确输入拒绝及真实chroot CLI对unknown/frozen原receipt两次纯读、重复freeze拒绝，原request/archive字节保持；隔离中无Agent/IPC/systemctl或活DB。证据`.local/dd-reinstall/final-freeze-cli-checks.json`，仅证明CLI输入/只读不重放；PM已审原候选及代际收据修正、fresh CLI检查后正常集成，从clean H0541cc2f发布真实v0.1.5显式预发行/R825e36d5并独立核匿名六资产与H/R；完整绑定在PM assigned `.local/dd-reinstall/public-v0.1.5/anonymous-binding.json`。本次真实最后capture/停止/取回仍待证实，不能冒完整DD。

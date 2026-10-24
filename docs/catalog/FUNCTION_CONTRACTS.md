@@ -8934,7 +8934,7 @@ applied 必须 succeeded 且 requested=running 非空；失败 unchanged/restore
 | Calls | N03-F21 |
 | State / side effect | cert作业先在owner外取消/排空，owner仍可收最后提交；同owner最后配对非reset采集并停止Core，仅一致staging复制期占窗口。完整DB/未过滤Bundle、准确Core/Agent/CLI/配置/service与assets、PEM/key/ACME profile/client/account/domain原件和权限全保；压缩不持owner。普通backup随后沿当前限制受控重建，prepare冻结至外层CLI停止本Agent；handler不等待自己退出。 服务成员不作为普通Clients，完整配置/DB/assets仍原件；旧nil services包按原兼容行为。 DD CLI在capture(true)后只从owner外确认旧Agent退出并归档完整原staging，未取回校验最终包不得进入boot；失败保原目录/unknown或partial，不重放冻结或自动恢复源。原Agent/provider不改。 |
 | Result / debug | 安全manifest和切点，不公开私有配置/token/key/account原文，不冒公信CA或无缝计量。 |
-| Minimal verification | 真实cert作业取消/同owner复制及备份后受限运行；字段/依赖与当次材料指向原任务。 v1.3 TestDDStateCLI仅证明原ID回看/重复拒绝，真实最终capture/停止/取回和新公开发行仍待本题完成。 |
+| Minimal verification | 真实cert作业取消/同owner复制及备份后受限运行；字段/依赖与当次材料指向原任务。v1.3 TestDDStateCLI仅证明原ID回看/重复拒绝；新发行绑定见DD合同，真实最终capture/停止/取回仍待本题证实。 |
 | Paths | internal/node/events/runtime_state.go;internal/node/events/runtime_dependencies.go;internal/node/agent/runtime_state.go;internal/node/cert/recovery_state.go;cmd/xnode/state.go;cmd/xnode/state_test.go |
 | Worker task | docs/pm/PM14/workers/node-recovery.md;docs/pm/PM14/workers/dd-reinstall.md |
 
