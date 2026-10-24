@@ -18,7 +18,7 @@ Worker 是一个内聚结果：必要 provider 适配、DD 编排、生产注册
 
 PM assigned `/work/xui/.worktrees/pm14-dd-reinstall-2184`，稳定parent=`SUPERVISOR`，已沿原decision2531实际接管为capi同任务继任；原PM最新turn自然completed/error=null、归档complete，原结果与本任身份/理解入口为 `/work/xui/.local/supervisor-dd-capi-20261024/pm14-2531/`。原Issue2184/branch/PR2186和完整DD目标保持。正式Role使用capi自有 `/home/capi`、`/home/capi/.codex` 和daemon `/home/capi/.codex/app-server-control/app-server-control.sock`，`gpt-6.1-sol/max`、never/full沿最近已核值，不读或复制旧账号认证，不使用辅助agent。
 
-Worker assigned `/work/xui/.worktrees/worker-pm14-dd-reinstall-2184`，保持detached、小步提交交PM，不另建分支/PR。唯一 `WORKER-PM14-2185` / Issue2185先沿2533完成capi账号接续并交首提交1cd68/返修1999；该任首本地区间到界后登记唯一auto2558。当前已沿原2558实际换绑至capi `01a16db7-6006-7462-8f79-01fbe50b47c8`，首turn非空、sol/max never/full、parent=`PM14-2184`与assigned保持，启动clean detached1999，后已实际取PM15e2cb并交生产提交168ef2ac，原成果保持；前任对应turn自然completed/error=null、空队列、原ID归档complete。创建、实际身份/理解和换绑只取PM assigned `.local/dd-reinstall/worker-successor-2558/request.json`、`result.json`、`successor-identity.json`、`successor-understanding.md`和原消息箱；2533目录保历史，不重复登记/创建或复用其release。完整任务未delivered/accepted，当前仅下方有限本地接续。
+Worker assigned `/work/xui/.worktrees/worker-pm14-dd-reinstall-2184`，保持detached、小步提交交PM，不另建分支/PR。唯一 `WORKER-PM14-2185` / Issue2185先沿2533完成capi账号接续并交首提交1cd68/返修1999；该任首本地区间到界后登记唯一auto2558。当前已沿原2558实际换绑至capi `01a16db7-6006-7462-8f79-01fbe50b47c8`，首turn非空、sol/max never/full、parent=`PM14-2184`与assigned保持，启动clean detached1999，后实际取PM15e2cb/5054858e并交168/39286/667e0c50，原成果保持；前任对应turn自然completed/error=null、空队列、原ID归档complete。创建、实际身份/理解和换绑只取PM assigned `.local/dd-reinstall/worker-successor-2558/request.json`、`result.json`、`successor-identity.json`、`successor-understanding.md`和原消息箱；2533目录保历史，不重复登记/创建或复用其release。完整任务未delivered/accepted，当前仅下方有限本地接续。
 
 从assigned `docs/README.md` 唯一链启动，Worker route为本文。正式通信只用 `/work/xui/tools/role-mailbox/role-mailbox`，parent=`PM14-2184`；连接、回执与报告、管理者通信取[WORKFLOW](../../../core/CODEX_ROLE_WORKFLOW.md)，职责/模型/并发/交接只取[DELIVERY](../../../core/DELIVERY.md)，提交发布取[GITHUB](../../../core/GITHUB.md)。继任完整读本次原交回包、本文与授权；首turn核真实用户/HOME-CODEX_HOME/权限/非空turn/持久列表/assigned detached/HEAD与本任区间，写本次原2558目录身份/理解，核对应旧turn交回或自然终态后finish同一result，实际换绑后报告，不冒旧任ack。
 
@@ -27,12 +27,12 @@ PM2531启动区间由稳定Supervisor在原创建request/result确定，已由25
 - end_condition：首可交清结果为capi PM/Worker原链实际接续及正常DD/固定installer完整合同、精确采用与首生产接缝安排的scope-frozen能力checkpoint；到点反思，由Supervisor核下一独立现场阶段的有界区间。完整DD、本人不同预封输入亲验、正式发行/main/current及Worker生命周期目标保留，不提前delivered。
 - review_triggers：新shared Node/启动或恢复校验/owner/迁移/账本语义、实际disk/boot/network/救援变化、证明材料或返修扩大、上下文压力/理解偏移；扩段须直属Supervisor明确，无具体充分有界收益则同任务交接。
 
-当前PM有限本地区间由稳定Supervisor `dd2184-local-production-interval2544` 明确，已handled2546；仍同PM/Worker/Issue/PR，保原v1.3及2552/2566精确补授，不授VM mutation：
+PM2544有限本地区间由稳定Supervisor `dd2184-local-production-interval2544` 明确，已handled2546；下方首实际本地结果及可review首材料已具备，当前只做本段交清与交接反思；仍同PM/Worker/Issue/PR，保原v1.3及2552/2566精确补授，不授VM mutation：
 - scope：PM独立review唯一Worker首正常DD生产提交、对应适用spec/生产调用和实际固定资产差量；亲核最小本地HTTP—同SQLite—单Dispatcher及System Cancel/确认/只读继续证据、原合同要求的SPA/程序构建，以及首现场材料的可运行前提和已知未验边界。普通原范围实现/返修归PM与Worker，不加新审批层。
 - end_condition：首生产接缝提交完成PM review/必要本地验证，首现场材料可review，准确缺口与下一现场候选安排交清；或真实shared冲突/不可自主解决的关键问题交回。到点即反思，不滚动延至installer现场或独立PM终验。
 - review_triggers：新未授shared/start/verify/ValidateTarget/owner/迁移/账本语义，实际disk/boot/network/救援变化，证明/返修明显扩大或上下文不可靠。扩段由稳定Supervisor明确，理由不足则同任务capi交接。
 
-具体续任收益是刚核固定适用源码/采用差量和同一HTTP/Task/恢复消费链的PM直接审唯一Worker首提交，避免拆断必要配对；失效点是上述首本地结果或新反证，不把完整DD未完当续任理由。Supervisor本任到点自动capi接续不停止PM/Worker原段，不由Supervisor越级控制Worker；继续稳定Role消息箱，下一独立现场由接续Supervisor据真实本地结果/具体方案明确有界区间。
+本段复用的续任收益是刚核固定适用源码/采用差量和同一HTTP/Task/恢复消费链的PM直接审唯一Worker首提交，避免拆断必要配对；首本地结果/材料现在已到点，该依据不用于下一段，不把完整DD未完当续任理由。Supervisor本任到点自动capi接续不停止PM/Worker原段，不由Supervisor越级控制Worker；继续稳定Role消息箱，下一独立现场由接续Supervisor据真实本地结果/具体方案明确有界区间。
 
 Worker2533已结束的首本地区间（历史）：
 - scope：实际接续capi原Role/Issue/成果、取得本合同版本；完整核剩余正常System/单node.dd Task及固定reinstall的boot/network/helper/GPL和配套pin，沿精确allowlist完成首正常生产接缝所需实现与最小本地运行材料。先核真实HTTP/Task/单Dispatcher→现管理计划/最终包provider的生产装配和同步消费，不重做已集成接缝。
@@ -44,7 +44,7 @@ Worker2558创建区间由PM在原request/result确定，原记录保留；168代
 - end_condition：原2558实际接续、已授本地必要短处/最小证据或明确原producer关键问题，以及两个实际缺口的确切提案与首现场材料/未验边界交PM可review；到点反思由PM明确下一有界段，不滚动到installer现场、独立终验或完整delivered。
 - review_triggers：新未授shared/start/verify/ValidateTarget/owner/迁移/账本语义、缺失原prepare/unknown证据、额外文件或证明/返修明显扩大、实际disk/boot/network/救援变化或上下文不可靠；沿Worker→PM，不扩v1.3/2552，不增加fallback/retry或VM动作。
 
-PM在2566后明确当前唯一Worker的有限本地实施/材料段，不以额外文件授权自动延长创建区间：
+PM在2566后明确的唯一Worker有限本地实施/材料段（667实际实现/材料现已PM核，到点按下方反思，不开新增），不以额外文件授权自动延长创建区间：
 - scope：实际取得本合同新版本后，仅按下方2566窄权实施两恢复面板及原SystemPage请求接线，复用原System组件材料证明互斥、实际Promise settle释放及迟到隔离；交实际提交、原类型检查/正常构建结果，并补首正常DD现场材料的可运行前提和未验边界。168与前任已集成成果不重做，仍无VM grant。
 - end_condition：实际面板生产提交/最小既有组件证据、原类型/正常构建和首现场材料交PM可review，或新原producer关键问题交清；到点先反思，由PM明确下一有界段或同任务capi交接，不滚动到installer现场、独立终验或完整delivered。
 - review_triggers：新未授路径/共享请求或API/Task含义、start/verify/ValidateTarget/owner/迁移/账本、证明或返修明显扩大、实际disk/boot/network/救援变化或理解不可靠；立即沿Worker→PM。
@@ -182,7 +182,7 @@ PM的typecheck、REST/System/NodeDD组件、DD/HTTP包检查、正常SPA/Control
 
 PM另独立解析原Debian12/amd64 upstream initrd cb24a28a的CPIO并对rdisc6、解释器软链/实际解释器和libc逐项核size/SHA，readelf核解释器与sole NEEDED；结果 `capi-scope-2531/initrd-input-review/review.json`。只证原输入成员，未运行ELF、修改initrd或准备installer/VM网络；实际udeb/firmware/条件EFI来源及准备后成员仍待下一阶段核。
 
-原2558唯一Worker已实际接续，PM完整核其identity/understanding、native权限/非空turn/持久列表、原parent/assigned/source1999、旧任自然终态/空队列/归档complete，已处理2558/2561；下方2533是前任结果。当前仍在2544有限本地review；原prepare之后确定未attempt import的168最短消费已PM审/核，稳定Supervisor2566已精确补授两旧恢复面板共用System既有pending，实际接线与首现场材料仍待交。本地fixture、正常请求门和产物不证明实际最终OS/boot、changed-key、完整恢复/新贡献、真浏览器中断或本PM不同预封输入终验。准确缺口/首材料/下一候选交清即反思，不延至现场，writer none/无新grant。
+原2558唯一Worker已实际接续，PM完整核其identity/understanding、native权限/非空turn/持久列表、原parent/assigned/source1999、旧任自然终态/空队列/归档complete，已处理2558/2561；下方2533是前任结果。当前2544首本地结果已可交清：原prepare后未attempt import的168/39286消费已PM审/亲核，667两恢复面板共用System既有pending已实际集成/验证；首现场三材料及必要producer已PM完整核，实际prepare产物保全的具体缺口见下方到点段。本地fixture、正常请求门和产物不证明实际最终OS/boot、changed-key、完整恢复/新贡献、真浏览器中断或本PM不同预封输入终验。准确缺口/首材料/下一候选交清即反思，不延至现场，writer none/无新grant。
 
 ### Worker2558 原prepare之后的首次import
 
@@ -207,6 +207,18 @@ PM的DD/backup检查、该新副本用例和Controller构建通过，Go1.27.1、
 只在既有 `web/tests/SystemPage.component.test.mjs` 增本次最小实际消费者证据：Node预检同tick阻断DD/Controller/旧System，Cancel及原Node面板卸载后仍待原Promise settle，迟到预检不回填；DD和原apt请求分别阻断两恢复面板；DD接受queued后请求门释放；Controller下载不依赖Node，source ABA/新Node选择不能提前释放，迟到下载不回填。该组件、原NodeDD组件、独立Controller恢复组件和REST合同检查通过，生产typecheck通过，日志在 `worker-successor-2558/panel-5054858e/`。不以虚拟typecheck代实际接线，不另建矩阵/平台。
 
 正常SPA/Controller生产构建沿原 `web/build-production.sh`；实际最终源码H、Go1.27.1、产物摘要及VCS信息以本任 `build-5054858e/build-manifest.json` 和 `checkpoint.json` 为准。Node/Agent源码未变，复用原真实构建，不重做168/provider成果、不冒全包PASS或新发行。首正常DD现场材料为本任 `first-site.md`、`first-site-start.example.json` 和 `first-site-reference-reading.json`：初次接受后prepare成功即一次reboot，原raw输入/逐包udeb及firmware/条件EFI缺同次保存取回点是具体producer缺口，仅交材料；不新增Task gate、installer/network patch或提前VM取证。当前writer none/无新grant，完整DD、正常中断/新贡献和PM不同预封输入独立亲验仍未交；本段结果/材料可review即反思，由PM定下一有界段或同任务capi接续。
+
+### PM2544首实际本地结果与到点反思
+
+PM完整审/ff集成 `667e0c50af0d3f2afa54c92e492de57f6a7e4e20`，三个生产文件与Supervisor2566完整328行提案逐字节相同；只多原System组件94行最小证据及本文执行事实。原busy/File/Cancel/source/token/mounted与Node/独立consumer语义保留，无其它路径或public/shared/owner/账本变化。PM亲跑typecheck、真实System组件、NodeDD组件、原独立Controller恢复组件、REST合同及正常 `web/build-production.sh` 全通过，Go1.27.1、Controller VCS667/modified=false、实际四SPA成员与staging字节一致，原件 `capi-scope-2531/PM-checks-667/results.json`。不存在独立Node恢复测试文件，PM误用该入口的命令失败完整保留为invalid_check_attempts，未跑产品用例、不作通过；实际Node consumer由原System材料覆盖，不新增矩阵。Worker最初apt按钮定位失败仅纠正原pending文案，生产三文件不变。
+
+已证同页DD/Node与Controller恢复/原System请求互相阻断，Cancel或Node卸载/source ABA后待原Promise真实settle才释放，迟到结果隔离；queued后台Task不占HTTP请求窗，Controller不依赖选中Node。原53119新副本首次import续行、原Alignment/贡献/不重放/unknown边界与Controller构建按后端零差量复用，原件 `PM-checks-53119`、`prepared-restore-PM-53119`。1999最小HTTP—同SQLite—单Dispatcher及正常Controller取消/只读GET证据仍按其fixture边界复用；原app迁移/Bootstrap失败不冒全包PASS。无VM、真实installer/最终OS或PM不同预封输入终验。
+
+PM完整核本次first-site.md/格式例子/本人固定适用阅读manifest，以及prepare/hash/parse、原下载/index/tmp.deb、mod_initrd覆盖和紧接reboot的实际producer。首现场材料可review而非现场已可执行：raw initrd/逐包输入已覆盖，mod后实际产物/必要helper-RA/driver成员尚未在同次reboot前取回；结束后同URL重下、抢SSH窗口或重跑prepare不能补原bytes。固定9源/bundle及原cb24/rdisc6只证原边界。现 `sshtransport.ConnectionManager.Download`/原SFTP manager真实存在，DD私有Transport尚只CommandRunner/CloseConnection；下一最短候选为既授DD下载/重打包点同次保存适用输入与mod产物，用该原provider在原一次reboot前私有取回并关联root/installation/SHA。只补实际选中firmware/EFI，不改七原样helper/原网络分区GRUB、公有wire/Task或增加平台。该新有限本地工程尚未开始，须直属链明确下一区间。完整PM材料结论/准确缺口和owner取 `capi-scope-2531/first-site-review.json`/`.md`，快照只是证据，不是新合同。
+
+本任已到2544约定结束点。首提交/两个真实缺口/local验证/首材料判断现在可准确交清，没有在途产品/VM、必须由本任持续持有的未完控制或设计选择；下一产物保全段需要新的实现证据。本任刚读的producer位置/原SFTP能力已在短包和本文交清，不能仅据相关、完整目标未完或下级仍运行延任。决定沿稳定Supervisor登记唯一capi同PM原任务交接，交清此段后仅机械创建/理解核验/对应turn交回/final；不提前展开下一工程或现场，不要求Worker先归档，不以时长/压缩次数换任。
+
+唯一Worker仍2558/Issue2185完整任务未delivered/accepted；其667有限本地结果已到点，后续区间/反思由PM管理，已有交接须沿原ID接续，不重复登记或Supervisor越级创建。接续PM先核本段原件/当前Git-消息箱、Worker实际终态/交回/已有handoff，在Supervisor明确的下一有界本地段内沿原allowlist最短补同次产物保全；独立installer/boot及PM不同预封输入终验仍须之后有界区间、PM fresh/排空/唯一新grant。.22原授权不重问，当前writer none/旧grant耗尽，原active Node/c266/unknown/晚8192/全成员Binding-B账本及原mode/私有0600区别保全。完整DD、正常中断/新贡献、正式发行/main/current/catalog与资源生命周期保留原PM/Worker责任。
 
 ### Worker2533 首本地生产接缝
 
