@@ -18,7 +18,7 @@ Worker 是一个内聚结果：必要 provider 适配、DD 编排、生产注册
 
 PM assigned `/work/xui/.worktrees/pm14-dd-reinstall-2184`，稳定parent=`SUPERVISOR`，已沿原decision2531实际接管为capi同任务继任；原PM最新turn自然completed/error=null、归档complete，原结果与本任身份/理解入口为 `/work/xui/.local/supervisor-dd-capi-20261024/pm14-2531/`。原Issue2184/branch/PR2186和完整DD目标保持。正式Role使用capi自有 `/home/capi`、`/home/capi/.codex` 和daemon `/home/capi/.codex/app-server-control/app-server-control.sock`，`gpt-6.1-sol/max`、never/full沿最近已核值，不读或复制旧账号认证，不使用辅助agent。
 
-Worker assigned `/work/xui/.worktrees/worker-pm14-dd-reinstall-2184`，保持detached、小步提交交PM，不另建分支/PR。唯一 `WORKER-PM14-2185` / Issue2185的同任务交接decision2533已登记；旧Worker最新移交turn自然completed/error=null、无产品/现场控制在途，完整任务未delivered/accepted。继任创建、实际thread/turn/config/cwd/取版与换绑只取PM assigned `.local/dd-reinstall/worker-successor-2533/request.json`、`result.json`和原消息箱；不重复登记或复用2502结果，不预写Active。Worker沿最近已核sol/max：完整installer、生产Task接线与原恢复/账本必须共同判断；当前账号迁移不降档。
+Worker assigned `/work/xui/.worktrees/worker-pm14-dd-reinstall-2184`，保持detached、小步提交交PM，不另建分支/PR。唯一 `WORKER-PM14-2185` / Issue2185已沿原decision2533实际换绑至capi `01a16d5f-0256-77d3-add8-67a77b145f51`，首turn非空、sol/max never/full、parent=`PM14-2184`与assigned保持，实际取得PM `26413a36a6d533d1ff01d6da82d1fa42ffa68904`。旧Worker最新移交turn自然completed/error=null、无产品/现场控制在途，归档complete；完整任务未delivered/accepted。创建、实际身份/理解、取版和换绑只取PM assigned `.local/dd-reinstall/worker-successor-2533/request.json`、`result.json`、`successor-identity.json`、`successor-understanding.md`和原消息箱；不重复登记或复用2502结果。当前Worker已开展本地生产接线，迁移不降档。
 
 从assigned `docs/README.md` 唯一链启动，Worker route为本文。正式通信只用 `/work/xui/tools/role-mailbox/role-mailbox`，parent=`PM14-2184`；连接、回执与报告、管理者通信取[WORKFLOW](../../../core/CODEX_ROLE_WORKFLOW.md)，职责/模型/并发/交接只取[DELIVERY](../../../core/DELIVERY.md)，提交发布取[GITHUB](../../../core/GITHUB.md)。继任完整读本次原交回包、本文与授权；首turn核真实用户/HOME-CODEX_HOME/权限/非空turn/持久列表/assigned detached/HEAD与本任区间，写原2533目录身份/理解，核对应旧turn交回或自然终态后finish同一result，实际换绑后报告，不冒旧任ack。
 
@@ -48,7 +48,7 @@ Worker assigned `/work/xui/.worktrees/worker-pm14-dd-reinstall-2184`，保持det
 
 原PM已完整读其上级 continuation-handover.md、2183 report.md/summary.json/acceptance-2440.md；本次继任只读当前指派的精确包，未变判断按原版本/证明边界复用；其资源旧前提被最新 .22 授权覆盖。读取起点在 `/work/xui/.local/supervisor-dd-selection-20261024/reviewer/sources/reading-manifest.json`，只定位本题源码，不递归历代包/全 catalog/全部 PM。Worker 须实际展开采用的完整源码单元，并在本文执行材料段记录文件/commit/实际采用/必要差异；hash不代替阅读。
 
-固定 reinstall `5c697ad66f686ced595a556bfc0691732e7db4fa`，共享只读 `/work/xui/reference_projects/reinstall-autonomy-20260912`。原PM已读 Debian setos、main 的 Debian 安装选择/准备/boot/reboot提示、find_main_disk、collect_netconf/get_ip_conf_cmd、build_cmdline、mod_initrd/mod_initrd_debian_kali、完整 debian.cfg/initrd-network/get-xda/fix-eth-name/ttys，以及 trans.create_ifupdown_config。Worker 进一步完整展开自己采用的 boot/网络/helper 单元。原样移植适用脚本及 GPLv3 LICENSE，最小适配仅：固定配套字节/来源、现 credential 非交互输入且不输出秘密、嵌入本次 preseed/最终安装关联、安全输出。保留原 Debian 分区/驱动/网络/GRUB逻辑；不自行写分区器，不开放 Windows/任意镜像/云生命周期。
+固定 reinstall `5c697ad66f686ced595a556bfc0691732e7db4fa`，共享只读 `/work/xui/reference_projects/reinstall-autonomy-20260912`。本任PM和唯一capi Worker已完整读各自采用的适用单元：reinstall的Debian12/13 setos、完整准备main、common helpers、root/RAM/native架构、find_main_disk/现target-disk、collect_netconf/get_ip_conf_cmd、build_cmdline、驱动/firmware/initrd、BIOS/UEFI与GRUB；trans的common/net helpers、find_xda/extract_env/ttys、Debian入口及完整create_ifupdown_config；全部debian.cfg/initrd-network/get-xda/fix-eth-name/ttys和GPLv3 LICENSE。采用/字节核对与必要差异见下方本任执行材料，不用hash代替阅读。最小适配仅：固定配套字节/来源、现credential短暂非交互输入且不输出秘密、嵌入本次preseed/成功late最终安装关联、安全输出。保留原Debian分区/驱动/网络/GRUB逻辑及未调用的其它OS分支，不自行写分区器或增加fallback，不开放Windows/任意镜像/云生命周期。
 
 原脚本 confhome/confhome_cn 指 main，--commit 并未使禁用的 init_confhome pin 生效；顶层 SHA 不代表配套固定。把下方精确资源随同领域嵌入/受限暂存供原脚本调用，preseed 与安装完成标记嵌入 initrd，避免依赖一个新的公共 XUI 服务。原 curl --insecure、密码输出/错误行回显、installer 可选 raw logviewer 不能泄露到 Task/公开面；必要定向适配在本文列出 diff 原因，不借适配重写安装器。Debian实际 kernel/initrd/包及EFI运行时依赖如实记录身份与限制，不冒全部下载已固定。
 
@@ -150,6 +150,36 @@ Worker提供从准确环境前提出发的实际命令/原始结果、源码与�
 amd64现场与arm64构建分列。测试按实际改变的公开seam选最小有效范围，正常生产SPA和三程序构建；旧已验内容未改不重跑。Worker首次真实集成给PM checkpoint后继续，完整产品/材料/题内执行权交回后delivered/final；PM独立亲验、产品review-merge、同轮current/catalog、Worker接受/归档和资源交清后才向Supervisor delivered。Zcode暂无独立冻结机械结果，不填队列或阻主线。
 
 ## 实际执行与交付材料
+
+### 本任2531／Worker2533的capi接续与采用
+
+PM与唯一Worker原链已实际接续，旧任自然终态/交回、原finish结果和归档complete均已核。PM原位执行事实已以26413a36推送，Worker实际取得该版；后续本合同版本仍由PM正常commit/push，经原消息箱让Worker实际fetch/read/integrate，不另建权威副本。本文v1.3有效合同与精确名单不变。
+
+PM独立核固定repo HEAD及以下9份实际采用字节，均来自5c697ad66f686ced595a556bfc0691732e7db4fa；7份原样、2份必要适配。当前Worker资产仍属实现中，原始/adopted SHA和定向diff在PM `.local/dd-reinstall/capi-scope-2531/fixed-reference-review.json`、`fixed-reference-adaptation.patch`，与Worker原2533 `reference-adoption.json` 9/9相符；正式提交时复核实际差量，源码核读不冒运行或DD验收。
+
+| 文件 | 完整适用与实际采用 | 必要差异 |
+| --- | --- | --- |
+| reinstall.sh | common/root/RAM、Debian12/13 installer、整盘/网络采集、驱动/initrd与BIOS/UEFI/GRUB、完整准备main | 配套改领域嵌入字节；preseed和关联入initrd；凭据短暂输入；CA校验、安全输出及实际来源receipt |
+| trans.sh | Debian入口只调用原create_ifupdown_config；完整DHCP/static/SLAAC/RA/DNS与相关helpers | 源码原样，沿原Debian initrd转换；其它OS入口不调用 |
+| initrd-network.sh | 同MAC网络识别、DHCP/SLAAC和原静态/onlink fallback、DNS与/dev/netconf | 原样 |
+| debian.cfg | 完整partman/BIOS或EFI、访问与网络保留、原early/late流程 | 本次内嵌preseed；停用未认证raw logviewer；成功late最后写本次installation_id关联 |
+| get-xda.sh | 原disk_id识别和目标盘选择 | 原样 |
+| fix-eth-name.sh | 原MAC对应名称与安装后网络修正 | 原样 |
+| fix-eth-name.service | 原最终系统首次启动网络修正unit | 原样 |
+| ttys.sh | 原console参数/installer终端 | 原样 |
+| LICENSE | 完整GPLv3，随对应完整原/修改源码交付，改动注明来源与日期 | 原样 |
+
+原--commit不固定禁用的confhome pin，不能依赖main配套；本次同包嵌入实际需要的脚本/配置。原prepare仅下载/改initrd和一次GRUB next entry，没有真实reboot，二者分别在调用前持久attempt。最终关联在成功late写入持久目标root，原bootstrap-input不能代替；prepare0、installer SSH或旧OS新boot都不冒最终OS。原Debian kernel/initrd/udeb/firmware及条件EFI下载仍有mirror/current输入，如实记录实际URL、摘要与限制；本地准备材料还须核实际initrd中的网络工具/成员（包括原RA helper依赖），缺少反证不先重写网络或扩shared。
+
+首正常生产接缝的工程落点是正常System NodeDDPanel／ApiClient → 严格原dd/resume HTTP → 同Controller DB的DD Service／原TaskCreator → 原唯一Dispatcher的node.dd handler，内联消费已审合BuildManagementPlan／FinalCapture／NodeRecovery和Bootstrap.ExecutePlan。当前PM产品树尚无这些DD routes/handler/UI生产消费者，Worker正在补实际装配及最小本地HTTP—同SQLite—单Dispatcher证据；不以provider存在或新Role建立冒完整能力。handler同步调用已有域执行体，不排Bootstrap/Restore子Task自等，WithRecovery只由原provider持pollMu一次；启动只分类旧node.dd为原失败/unknown，持久payload和GET不授执行准入。
+
+System确认保持一个saved Node与当前endpoint/credential、整盘和Debian12/13选择，Cancel零请求；选择/source/list/refresh/ABA/卸载隔离迟到响应，POST未settled不能再接受。安装后key变化仍由原HostKeyConfirmer重观察endpoint/algorithm/fingerprint和expected_version CAS、排旧连接；确认仅保存trust，下一fresh SSH test后再显式继续原DD，不能自动Bootstrap/import。原Task九字段/common envelope和succeeded/failed语义保持，安全域结果只记真实attempt/receipt、最后阶段和缺口。
+
+最小随交入口仍为原tools/verification/dd-reinstall.py、dd-reinstall.browser.mjs、dd-reinstall.example.json，接受各自外部input/oracle；附对应source/H-R/bundle/依赖/unit mode、定向GPL差异、真实HTTP/原Task/阶段/安全日志、私有capture/installation/原restore关联及同DB账本读回、一次正常中断/只读/显式继续和准确资源交回。不同输入验收由PM本人在Worker排空后用原PM seal另建独立Controller DB/key/browser执行；三份私有input/oracle/key摘要已核原封存不变，不把其literal或oracle交给Worker。此处采用核读、旧c266首恢复或helper中断都不代替本人终验。
+
+本任PM只读fresh现场为Node9ace、Agent1486613/Core1486652正常active/NRestarts0，原Debian12/x86_64/BIOS、原boot ca7561ae、KVM/ens3、约1GB RAM、5GiB vda与持久vda1，root可用1093660672B；原CLI DB/Core healthy。B0按2529已验边界保留，晚时点8192未归因，不借health补原be5938dd managed。原previous.db/WAL/SHM及upload704304641的plan/c266包已通过strict SSH只读取回离盘0700/0600，5/5 size/SHA/mode与2529原记录相符；入口PM `.local/dd-reinstall/capi-scope-2531/accepted-c266-originals/manifest.json`。初次材料仅在SSH前误解析known_hosts注释退出，原失败保留；修正注释处理未改信任，成功取回后SSH全关。原远端静态accepted文件不删除/不重放。
+
+首现场单写安排已固定：当前writer none，所有旧grant耗尽，Worker只有本地工程权。进入下一独立现场阶段前先由Supervisor明确有界区间；PM再核实际代码/发行/包、目标盘/boot/network、完整离盘保全、当前trust/全成员/Binding/B及无冲突，排空自身SSH后给唯一Worker一个明确新grant。Worker自身复核后仅走该段正常产品入口，保真实unknown/partial，不增加安装/freeze/import次数；按准确PID/listener/SSH/request排空交回原PM，正常恢复服务保留。之后PM持自己的新段、不同封存输入亲验，两者不并行同机。当前未授任何installer准备、boot或清盘调用；首scope-frozen checkpoint到点反思，完整DD/正式发行/main/current/catalog和Worker生命周期继续归PM。
 
 已验历史：decision2502同任务继任完成真实换绑、旧任自然completed/error=null与归档，原assigned clean detached正常ff-only集成PM `4f52101188043ebb320d01bd0fb11e59a0be1273`。已核创建scope/end/review_triggers，首接续点为一次同c266原场target preview及首次恢复资格判断，完整DD目标保持；本任身份/理解取assigned `.local/dd-reinstall/worker-successor-2502/successor-identity.json`和`successor-understanding.md`。原隔离probe已审合，不重新诊断或补原Bootstrap成功。
 

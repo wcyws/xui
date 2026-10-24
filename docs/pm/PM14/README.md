@@ -114,7 +114,7 @@
 
 唯一integrating `PM14-2184`直属稳定`SUPERVISOR`，在[#2184](https://github.com/wcyws/xui/issues/2184)负责正常System单Node整盘确认、完整包/计划持久保存、一次安装重启、真正最终系统识别、现Nodes信任确认、可信匹配管理基础/同Node恢复及首次当前限制。唯一完整行为/精确代码文档名单/材料与本人独立亲验合同在[dd-reinstall.md](workers/dd-reinstall.md)。原Issue/分支/唯一[PR2186](https://github.com/wcyws/xui/pull/2186)保持，仍Draft/未合main，完整DD未delivered。
 
-PM已沿原2531实际换绑至capi同任务继任，旧PM最新turn自然completed/error=null且归档complete；身份/区间与原request/result取`/work/xui/.local/supervisor-dd-capi-20261024/pm14-2531/`。唯一Worker仍[Issue2185](https://github.com/wcyws/xui/issues/2185)，原2533交接决定已登记，由实际PM按原创建权接续唯一capi继任，保原assigned detached/成果/完整任务/pause。启动、实际取版、换绑与归档取PM assigned `.local/dd-reinstall/worker-successor-2533/`及消息箱，不复用2502结果或唤醒accepted Role。
+PM已沿原2531实际换绑至capi同任务继任，旧PM最新turn自然completed/error=null且归档complete；身份/区间与原request/result取`/work/xui/.local/supervisor-dd-capi-20261024/pm14-2531/`。唯一Worker仍[Issue2185](https://github.com/wcyws/xui/issues/2185)，已沿原2533实际换绑至capi01a16d5f-0256-77d3-add8-67a77b145f51，parent/assigned detached/sol-max never-full/原成果与完整任务保持，旧任自然终态、交回及archive complete，实际取得PM26413a36并开始本地生产接线。原request/result/身份理解取PM assigned `.local/dd-reinstall/worker-successor-2533/`及消息箱，不重复创建、复用2502结果或唤醒accepted Role。
 
 本任首可交清结果是capi PM/Worker原链实际接续，及剩余正常DD/固定installer完整合同、精确复用/必要patch、首正常生产接缝和单写现场安排的scope-frozen能力checkpoint；到点反思，下一独立现场阶段先由Supervisor明确有界区间。原范围工程/取版自主继续，checkpoint不另设审批。完整DD、本PM不同预封输入亲验、正式发行/main/current与Worker生命周期仍归本PM，不把接管、局部接缝或PR Ready当完整交付。
 
@@ -124,9 +124,11 @@ PM已沿原2531实际换绑至capi同任务继任，旧PM最新turn自然complet
 
 同c266/Node9ace正常preview一次compatible后，原2520一次首恢复Task e71 complete、首次B0配置clients0/真实curl52、原F11补10591/41024到21170/82048和同snapshot重复Updates空，PM原件/活owner/SQL核读在assigned `.local/dd-reinstall/first-restore-review-2529/review.json`。该结果不是PM不同预封输入终验。晚时点Node/inbound各8192、Client/outbound未增，未归因；previous.db/WAL/SHM、完整source/owner与upload704304641/c266/plan静态accepted原件保留，不删不重放。
 
-现场writer none、旧grant耗尽、题内Controller/client/fixture/SSH排空，Node Agent1486613/Core1486652保正常active/B0、仍原Debian12/boot；下一动作须fresh核，不能复用Agent0/空管理。用户[原问答](https://github.com/wcyws/xui/issues/1403#issuecomment-6379491398)已授权.22必要清盘/重装及PM/Worker分时亲验，实际盘/boot/network/救援、保全和单写安排归PM，不重问同项许可；其它机器/.3/旧树refs与原件保全。当前仅本地工程权，下一独立现场阶段另核有界区间和唯一新grant。
+本任已完整核正常DD直接provider/consumer、固定5c697ad的适用boot/network/helper/GPL，九份实际采用字节与源核对（七份原样、reinstall.sh/debian.cfg必要适配），完整采用、生产缺口、最小材料和单写安排原位记在唯一[合同执行段](workers/dd-reinstall.md#本任2531worker2533的capi接续与采用)。真实HTTP/resume/System/node.dd handler仍由唯一Worker实现，首本地证据待交；现管理计划/最终包/同步恢复/Bootstrap provider直接复用，single Dispatcher/provider pollMu一次、原public输入和shared权保持。
 
-仍欠正常System Cancel/确认、HTTP/resume/单node.dd Task装配、安全结果与原事实回看、固定reinstall5c697ad完整boot/network/helper/GPL和配套pin采用、真正最终OS/installation_id/root/boot、changed-key四字段CAS/fresh test/显式继续、恢复后真实新贡献/去重、正常Controller/Task/browser中断、本PM不同输入独立亲验/正式发行/main review-merge/必要current/catalog与完整生命周期。原公共Bootstrap严格26.7.28、ValidateTarget、single Dispatcher/provider pollMu一次、同Node/全成员/Binding/B/原账本和预封oracle保持；精确v1.3 allowlist不扩，不从facts补执行准入。
+现场writer none、旧grant耗尽。本任strict SSH fresh读仍Node9ace、Agent1486613/Core1486652正常active/NRestarts0、原Debian12/boot，x86_64/BIOS/KVM、约1GB RAM、5GiB vda/持久vda1、root可用1093660672B，CLI DB/Core healthy；B0复用2529原已验，不把health改写旧unknown。accepted previous.db/WAL/SHM与upload704304641的plan/c266包已只读离盘收存，5/5摘要与原2529相符，SSH关闭；原远端静态原件不删除/重放。用户[原问答](https://github.com/wcyws/xui/issues/1403#issuecomment-6379491398)已授权.22必要清盘/重装及PM/Worker分时亲验，实际盘/boot/network/救援、保全和单写安排归PM，不重问同项许可；其它机器/.3/旧树refs与原件保全。当前仅本地工程权，下一独立现场阶段先核Supervisor有界区间，再由PMfresh/排空并发后发唯一新grant，不复用Agent0/空管理。
+
+仍欠正常System Cancel/确认、HTTP/resume/单node.dd Task生产装配与本地/现场证明、安全结果与原事实回看、实际固定installer运行/配套依赖、本次真正最终OS/installation_id/root/boot、changed-key四字段CAS/fresh test/显式继续、恢复后真实新贡献/去重、正常Controller/Task/browser中断、本PM不同输入独立亲验/正式发行/main review-merge/必要current/catalog与完整生命周期。原公共Bootstrap严格26.7.28、ValidateTarget、single Dispatcher/provider pollMu一次、同Node/全成员/Binding/B/原账本和预封oracle保持；精确v1.3 allowlist不扩，不从facts补执行准入。
 
 ## 已交 Controller 能力与证据
 
