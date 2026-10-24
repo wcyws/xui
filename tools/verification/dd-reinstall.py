@@ -579,14 +579,15 @@ class TargetPreviewProof(Proof):
                     result[category][table] = {'rows': len(rows), 'sha256': hashlib.sha256('\n'.join(encoded).encode()).hexdigest()}
             node = db.execute('SELECT host,ssh_port,credential_id FROM nodes WHERE id=?', (self.node_id,)).fetchone()
             assert node[:2] == (self.f['host'], self.f['ssh_port'])
-            trust = db.execute('SELECT fingerprint,endpoint,confirmed,trust_version FROM node_ssh_host_keys WHERE node_id=?', (self.node_id,)).fetchone()
+            trust = db.execute('SELECT fingerprint,endpoint,confirmed,trust_version,algorithm FROM node_ssh_host_keys WHERE node_id=?', (self.node_id,)).fetchone()
             assert trust and trust[2] == 1
             assert node[2] == json.loads((self.previous / 'materialized-input.json').read_text())['credential_id']
             keys = paramiko.HostKeys(str(self.known_hosts)).lookup(node[0])
             # Admin SSH and the shared manager can pin different server key
             # algorithms. Each connection verifies its own original trust.
             result['admin_known_hosts'] = {algorithm: 'SHA256:' + base64.b64encode(hashlib.sha256(key.asbytes()).digest()).decode().rstrip('=') for algorithm, key in keys.items()}
-            result['node'], result['trust'] = node, trust
+            result['node'] = node
+            result['trust'] = dict(zip(['fingerprint', 'endpoint', 'confirmed', 'trust_version', 'algorithm'], trust))
             result['current_B'] = db.execute('SELECT quota_bytes,enabled,expires_at FROM client_quota_policies WHERE client_id=?', (self.client_id,)).fetchone()
         self.save(name + '.json', result)
         return result
@@ -653,6 +654,11 @@ print(json.dumps(result))
                 errors.append(str(error))
             finally:
                 out.close(); err.close()
+        if self.processes:
+            try:
+                self.central_state('central-after-controller')
+            except Exception as error:
+                errors.append(str(error))
         if self.admin is not None:
             try:
                 after = self.target_state('target-after')
