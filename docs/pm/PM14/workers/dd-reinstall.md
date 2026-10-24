@@ -24,6 +24,11 @@ PM assigned `/work/xui/.worktrees/pm14-dd-reinstall-2184`。Worker assigned `/wo
 
 首接续点为原unknown原因/必要路径和安全接续证据。新shared Node/启动语义/恢复校验/owner/迁移、实际disk/boot/network/救援变化、证明返修扩大或上下文负担触发反思；续任须有具体连续性收益、可靠上下文及明确失效点，否则同任务交接，不因目标未完或时长/压缩数延长。旧PM仅续至最终包关键证据的依据已到点，不沿用为新范围授权。
 
+checkpoint2498已核原底层cause缺口及最小独立探针，尚未证明原历史根因。本任PM有界续至这一次真实诊断结果/最小必要范围判断：本人刚独立核完整最终原包、原unknown当前文件/进程、真实start/status/renderer和SSH错误返回链，下一单次probe需保持两处unit常量隔离与原unknown不重放，立即换任会重复这组必要配对；当前v1.3/原精确权限、唯一Worker及writer none准确，未混入旧40c0待审或active补成功前提。该依据只到一次probe原始结果/清理交回及精确处置建议，不沿用到共享修法/新发行/installer boot；若需第二probe/新增资源、shared启动语义/unknown业务接续、实际boot网络救援变化、证明扩大或上下文压力，先按DELIVERY重核并沿直属链明确范围，不能先改后补授权。
+
+Worker2489本段获PM明确继续至独立`xui-dd-diagnosis-2489.service`的一次真实provider诊断及原件/清理交回。仅在本地`.local` overlay把`runtime_status.go`的runtimeStatusUnit和`install/xray_unit.go`的xrayServiceUnit两常量重定向该同名unit，原tracked shared源码、Type=simple/env及验证逻辑不变；本段不授shared产品行为写权。现场只新独占`/var/tmp/xui-dd-reinstall/worker-successor-2489/probe-01/`、该临时unit和loopback API33185，原官方26.9.9只读执行、原typed Compiler生成独立空业务管理配置，不调用Bootstrap/freeze/prepare/import/Agent/DB。逐项核新目录/unit/API空闲、原boot/owner/文件/服务及Core SHA后，一次start保完整实际cause，最多一秒有限纯读；只停/清本次临时unit并交回。原unknown的xray.service/Agent/owner/配置/DB/原包全保全，不enable、不重放、不加等待/retry，不把新探针结果追认为原历史cause或managed。实际单写grant取PM resource-lease和原指令，未满足准入即停。到原始结果/最小范围checkpoint重新反思，完整DD目标与结束条件不变。
+
+
 Worker2489唯一同任务继任由当前PM创建/管理，保原Issue2185/assigned detached/唯一产品PR2186；原Worker已自然completed、排空并交回执行权，尚未delivered/accepted。继任本任区间保余下完整DD实现、生产接线、最小随交材料及原任务返修；首动作只读核同包target原unknown及真实provider/consumer，已授独立工程可继续。完整产品/原件交付、题内活动排空并交回执行权后delivered，不承接另一能力；到根因/必要路径接续点及上述新共享/现场/证明/上下文信号先反思，不以原完整目标无限延长。本任务最近gpt-6.1-sol/max never/full保持，无辅助agent。
 
 原40c0同步恢复/原receipt已完整review并正常merge7fd18c9c，Node CLI及代际收据顺序修正已审合并，从clean H0541cc2f公开v0.1.5/R825e36d5六资产；a798/f38 Controller最终包持久取回/只读接口与材料已审合e05b5110，不重列待审。旧v0.1.4首接缝按原版本/证明边界复用；当前最终freeze c266原件、原unknown与交回入口取PM assigned `.local/dd-reinstall/pm-handover.md` 和原Worker `final-freeze-01/checkpoint.json`。原0faf8691仅真实证据正文已由PM正常merge保双边历史。
