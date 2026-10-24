@@ -454,7 +454,9 @@ class Proof(original.Proof):
             finally:
                 connection.close()
         assert summaries['early']['manifest']['cut_at'] < summaries['final']['manifest']['cut_at']
-        assert summaries['early']['counters'] != summaries['final']['counters']
+        early_client = next(row for row in summaries['early']['counters'] if row[:2] == ('client', self.client_id))
+        final_client = next(row for row in summaries['final']['counters'] if row[:2] == ('client', self.client_id))
+        assert final_client[2] > early_client[2] and final_client[3] > early_client[3]
         assert summaries['early']['node_a'] == summaries['final']['node_a']
         self.save('final-frozen-package.json', {'operation_id': operation, 'early_package_sha256': original.sha(early), 'final_package_sha256': original.sha(package), 'receipt': receipt, 'management_plan_id': state['management']['bootstrap']['ID'], 'actual_facts': summaries, 'os_reinstall_executed': False, 'boundary': 'real final capture/Agent stop/Controller retrieval and same final package; no complete DD claim'})
         return package
