@@ -51,7 +51,7 @@ func main() {
 }
 func run() error {
  ctx,cancel:=context.WithTimeout(context.Background(),20*time.Minute);defer cancel()
- var in struct { Database,KeyFile,NodeID,OperationID,PackagePath,ExpectedPlanID string; CheckOnly bool; Options bootstrap.Options }
+ var in struct { Database,KeyFile,NodeID,OperationID,PackagePath,ExpectedPlanID,ReleaseBinding string; CheckOnly bool; Options bootstrap.Options }
  raw,err:=os.ReadFile(os.Args[1]);if err!=nil{return err};if err=json.Unmarshal(raw,&in);err!=nil{return err}
  cfg:=app.ControllerConfig{DatabasePath:in.Database,DatabaseBusyTimeout:time.Second,SecretKeyFile:in.KeyFile}
  codec,err:=app.LoadControllerSecretCodec(cfg);if err!=nil{return err}
@@ -68,6 +68,12 @@ func run() error {
  } else { plan,err=bootstrap.BuildReinstallPlan(ctx,in.NodeID,in.Options,resolver);if err!=nil{return err} }
  if in.ExpectedPlanID!="" && plan.ID!=in.ExpectedPlanID {return errors.New("frozen management plan changed")}
  frozen,err:=json.Marshal(plan);if err!=nil{return err};if err=os.WriteFile(os.Args[2]+".plan.json",frozen,0600);err!=nil{return err}
+ var published struct { Tag string `json:"tag"`; SourceCommit string `json:"source_commit"`; MetadataCommit string `json:"metadata_commit"`; ReleaseID int64 `json:"release_id"`; Assets map[string]bootstrap.Asset `json:"assets"` }
+ binding,err:=os.ReadFile(in.ReleaseBinding);if err!=nil{return err};if err=json.Unmarshal(binding,&published);err!=nil{return err}
+ if plan.Release.Tag!=published.Tag || plan.Release.Commit!=published.SourceCommit || plan.Release.MetadataCommit!=published.MetadataCommit || plan.Release.ID!=published.ReleaseID {return errors.New("resolved release differs from the sealed PM publication")}
+ for _,assets:=range []map[string]bootstrap.Asset{plan.Release.CLI,plan.Release.Agent} {
+  for _,actual:=range assets {expected,ok:=published.Assets[actual.Name];if !ok || actual!=expected {return errors.New("resolved asset differs from the sealed PM publication")}}
+ }
  if in.CheckOnly {return json.NewEncoder(os.Stdout).Encode(map[string]any{"outcome":"planned","plan_id":plan.ID,"package_sha256":packageSHA,"source_commit":plan.Release.Commit,"metadata_commit":plan.Release.MetadataCommit})}
  service:=bootstrap.NewService(nr,resolver,manager,nil,nil,nil)
  result,err:=service.ExecutePlan(ctx,in.OperationID,plan,func(r bootstrap.Result,_ int) error {
@@ -108,12 +114,30 @@ class Proof(original.Proof):
         self.save('input.json', self.f)
         self.save('oracle.json', self.oracle)
         self.save('sealed-inputs.json', {'input_sha256': original.sha(self.input_path), 'oracle_sha256': original.sha(self.oracle_path)})
+        self.release_path = self.out / 'pm-release-binding.json'
+        self.release_path.write_bytes(pathlib.Path(args.release_binding).read_bytes())
+        self.release_path.chmod(0o600)
+        self.published = json.loads(self.release_path.read_text())
+        self.known_hosts = self.out / 'admin-known-hosts'
+        self.known_hosts.write_bytes(pathlib.Path(args.known_hosts).read_bytes())
+        self.known_hosts.chmod(0o600)
+        trusted = paramiko.HostKeys(str(self.known_hosts)).lookup(self.f['host'])
+        assert trusted, 'the pinned known_hosts does not cover this exact host'
+        self.save('runtime-binding-seal.json', {'pm_release_binding_sha256': original.sha(self.release_path), 'known_hosts_sha256': original.sha(self.known_hosts), 'known_hosts_source': str(pathlib.Path(args.known_hosts).resolve()), 'host': self.f['host'], 'trusted_fingerprints': {kind: 'SHA256:' + base64.b64encode(hashlib.sha256(key.asbytes()).digest()).decode().rstrip('=') for kind, key in trusted.items()}})
+        self.verify_publication()
         for name in ['dd-reinstall.py', 'controller-recovery.py', 'node-recovery.py']:
             target = self.out / name
             target.write_bytes((REPO / 'tools/verification' / name).read_bytes())
         self.save('source-binding.json', {name: original.sha(self.out / name) for name in ['dd-reinstall.py', 'controller-recovery.py', 'node-recovery.py']})
         self.command(['git', 'rev-parse', 'HEAD', 'HEAD^{tree}'], 'actual-source')
         self.command(['go', 'version', '-m', str(self.binary)], 'actual-controller-build')
+        metadata = (self.out / 'actual-controller-build.stdout').read_text()
+        controller_commit = next(line.split('vcs.revision=', 1)[1] for line in metadata.splitlines() if '\tvcs.revision=' in line)
+        assert '\tvcs.modified=false\n' in metadata
+        # This first seam uses the unchanged Controller product tree. Preserve
+        # its real build H, including the equivalent pre-merge history.
+        self.command(['git', 'diff', '--exit-code', self.published['source_commit'], controller_commit], 'controller-release-source-difference')
+        self.save('actual-controller-binding.json', {'binary_sha256': original.sha(self.binary), 'controller_source_commit': controller_commit, 'public_node_source_commit': self.published['source_commit'], 'product_tree_difference': 'empty', 'modified': False})
         self.node_host = self.f['host']
         self.client_id = uuid.uuid4().hex
         self.client_uuid = str(uuid.uuid4())
@@ -121,11 +145,54 @@ class Proof(original.Proof):
         self.client_port = self.f['client_port']
         self.traffic_host, self.marker_port = '127.0.0.1', self.f['marker_port']
 
+    def verify_release(self, release):
+        assert release['tag'] == self.published['tag']
+        assert release['commit'] == self.published['source_commit']
+        assert release['metadata_commit'] == self.published['metadata_commit']
+        assert release['id'] == self.published['release_id']
+        for architecture in ['amd64', 'arm64']:
+            for kind in ['cli', 'agent']:
+                actual = release[kind][architecture]
+                assert actual == self.published['assets'][actual['name']]
+
+    def verify_publication(self):
+        # This is independent, anonymous evidence, before any host operation.
+        tag = self.f['bootstrap']['node_release']
+        assert self.published['tag'] == tag
+        prefix = 'https://github.com/wcyws/xui-releases/releases/download/' + tag + '/'
+        request = urllib.request.Request('https://api.github.com/repos/wcyws/xui-releases/releases/tags/' + tag, headers={'Accept': 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28'})
+        with urllib.request.urlopen(request, timeout=30) as response:
+            raw = response.read()
+        (self.out / 'anonymous-release.json').write_bytes(raw)
+        release = json.loads(raw)
+        assert not release['draft'] and release['tag_name'] == tag and release['id'] == self.published['release_id']
+        assets = {asset['name']: asset for asset in release['assets']}
+        assert assets.keys() == self.published['assets'].keys()
+        for name, expected in self.published['assets'].items():
+            actual = assets[name]
+            assert expected == {'id': actual['id'], 'name': name, 'url': actual['browser_download_url'], 'sha256': actual['digest'].removeprefix('sha256:'), 'size': actual['size']}
+            assert expected['url'] == prefix + name
+        for name in ['manifest.json', 'SHA256SUMS']:
+            with urllib.request.urlopen(prefix + name, timeout=30) as response:
+                raw = response.read()
+            (self.out / ('anonymous-' + name)).write_bytes(raw)
+            assert hashlib.sha256(raw).hexdigest() == self.published['assets'][name]['sha256']
+            assert len(raw) == self.published['assets'][name]['size']
+        manifest = json.loads((self.out / 'anonymous-manifest.json').read_text())
+        assert manifest['version'] == tag and manifest['source_commit'] == self.published['source_commit']
+        binaries = {asset['name']: asset['sha256'] for asset in manifest['assets']}
+        assert len(binaries) == 4
+        assert {line.split()[1]: line.split()[0] for line in (self.out / 'anonymous-SHA256SUMS').read_text().splitlines()} == binaries
+        for name, digest in binaries.items():
+            assert self.published['assets'][name]['sha256'] == digest
+        self.save('anonymous-publication-binding.json', {'tag': tag, 'source_commit': self.published['source_commit'], 'metadata_commit': self.published['metadata_commit'], 'release_id': release['id'], 'manifest_sha256': self.published['assets']['manifest.json']['sha256'], 'anonymous': True})
+
     def connect(self):
         profile = json.loads(pathlib.Path(self.args.node_profile).read_text())
         assert profile['host'] == self.f['host']
         self.admin = paramiko.SSHClient()
-        self.admin.set_missing_host_key_policy(paramiko.AutoAddPolicy())
+        self.admin.load_host_keys(str(self.known_hosts))
+        self.admin.set_missing_host_key_policy(paramiko.RejectPolicy())
         self.admin.connect(profile['host'], port=self.f['ssh_port'], username=profile['username'], password=profile['password'], look_for_keys=False, allow_agent=False, timeout=15)
         self.admin.get_transport().set_keepalive(15)
         return profile
@@ -164,14 +231,38 @@ class Proof(original.Proof):
     def management(self, name, package=None, check_only=False, expected_plan_id=None):
         operation = uuid.uuid4().hex
         request = self.out / (name + '-input.json')
-        self.save(request.name, {'Database': str(self.database), 'KeyFile': str(self.key), 'NodeID': self.node_id, 'OperationID': operation, 'Options': self.f['bootstrap'], 'PackagePath': str(package) if package else '', 'CheckOnly': check_only, 'ExpectedPlanID': expected_plan_id or ''})
+        self.save(request.name, {'Database': str(self.database), 'KeyFile': str(self.key), 'NodeID': self.node_id, 'OperationID': operation, 'Options': self.f['bootstrap'], 'PackagePath': str(package) if package else '', 'CheckOnly': check_only, 'ExpectedPlanID': expected_plan_id or '', 'ReleaseBinding': str(self.release_path)})
         self.command([str(self.management_binary), str(request), str(self.out / (name + '-receipt.json'))], name)
         result = json.loads((self.out / (name + '.stdout')).read_text())
+        plan = json.loads((self.out / (name + '-receipt.json.plan.json')).read_text())
+        self.verify_release(plan['Release'])
+        assert result['source_commit'] == self.published['source_commit']
+        assert result['metadata_commit'] == self.published['metadata_commit']
+        assert result['plan_id'] == plan['ID']
         if check_only:
             assert result['outcome'] == 'planned' and result['package_sha256'] == original.sha(package)
             return result
         assert result['outcome'] == self.oracle['management_outcome']
         assert result['node_release'] == self.f['bootstrap']['node_release']
+        assert result['release_id'] == self.published['release_id']
+        architecture = result['receipt']['arch']
+        actual_binaries = {}
+        for binary in ['xnode', 'xnode-agent']:
+            asset_name = binary + '-' + self.published['tag'] + '-linux-' + architecture
+            expected = self.published['assets'][asset_name]
+            receipt_asset = result['assets'][binary]
+            assert receipt_asset == expected
+            local = self.out / (name + '-' + binary)
+            with self.admin.open_sftp() as sftp:
+                sftp.get('/usr/local/bin/' + binary, str(local))
+            local.chmod(0o600)
+            assert original.sha(local) == expected['sha256'] and local.stat().st_size == expected['size']
+            self.command(['go', 'version', '-m', str(local)], name + '-' + binary + '-metadata')
+            metadata = (self.out / (name + '-' + binary + '-metadata.stdout')).read_text()
+            assert '\tvcs.revision=' + self.published['source_commit'] + '\n' in metadata
+            assert '\tvcs.modified=false\n' in metadata and '\tGOARCH=' + architecture + '\n' in metadata
+            actual_binaries[binary] = {'sha256': original.sha(local), 'source_commit': self.published['source_commit'], 'architecture': architecture, 'modified': False}
+        self.save(name + '-installed-binding.json', actual_binaries)
         self.save(name + '-safe-binding.json', {'operation_id': operation, 'source_H': result['source_commit'], 'metadata_R': result['metadata_commit'], 'receipt': result})
         raw = self.remote_command("python3 - <<'UNIT_READ'\nimport os,json\nprint(json.dumps({p:os.stat(p).st_mode & 0o777 for p in ['/etc/systemd/system/xnode-agent.service','/etc/systemd/system/xray.service']}))\nUNIT_READ", name + '-unit-modes')
         modes = json.loads(raw)
@@ -282,6 +373,8 @@ class Proof(original.Proof):
                 errors.append(str(error))
         assert original.sha(self.input_path) == json.loads((self.out / 'sealed-inputs.json').read_text())['input_sha256']
         assert original.sha(self.oracle_path) == json.loads((self.out / 'sealed-inputs.json').read_text())['oracle_sha256']
+        assert original.sha(self.release_path) == json.loads((self.out / 'runtime-binding-seal.json').read_text())['pm_release_binding_sha256']
+        assert original.sha(self.known_hosts) == json.loads((self.out / 'runtime-binding-seal.json').read_text())['known_hosts_sha256']
         self.save('cleanup.json', {'errors': errors, 'remote_management': 'left in its actual recorded state; no replay or guessed rollback', 'execution_rights': self.f['owner'] + ' until explicit return to PM'})
         if errors:
             raise RuntimeError('proof cleanup did not finish; retained original output')
@@ -299,6 +392,8 @@ def main():
     parser = argparse.ArgumentParser()
     for name in ['input', 'oracle', 'out', 'binary', 'core', 'node-profile']:
         parser.add_argument('--' + name, required=True)
+    parser.add_argument('--release-binding', required=True, help='read-only actual PM publication: tag/source_commit/metadata_commit/release_id and six exact Asset records keyed by name')
+    parser.add_argument('--known-hosts', default='/work/xui/.worktrees/pm14-dd-reinstall-2184/.local/dd-reinstall/vm22-known-hosts')
     args = parser.parse_args()
     proof = Proof(args)
     source = proof.out / 'management-provider.go'
