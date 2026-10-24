@@ -116,7 +116,7 @@
 
 首兼容候选已在唯一[产品PR #2186](https://github.com/wcyws/xui/pull/2186)保历史集成，PM从clean H=`ba1ed2a501068eee3b707b07e962b14e42aaa7c5`发布新显式[v0.1.4预发行](https://github.com/wcyws/xui-releases/releases/tag/v0.1.4)，metadata R=`647578a6e14884cca9ad0f3fb9bd5b3f431d69c3`；匿名六资产/H/摘要/架构/版本已核，尚未转正式或合main。Worker在.22独占实证两次可信管理、同包preview/原restore complete及首次B0，PM已核包/两程序与unit摘要/原receipt/有效clients0和离机原件；仍旧OS，完整DD及PM不同输入亲验尚未交付。下一有界接口段、执行权和原件入口取唯一任务及原消息箱。
 
-最终冻结capture反证已由Supervisor v1.3窄授`cmd/xnode/state.go`与新`state_test.go`组合原capture(true)/StopAgent/完整包writer，具体CLI/同ID只读结果、失败不重放及boot前最终包实际取回边界已冻结在唯一合同，仍待实现。原PM2472已换绑，旧归档独立；继任PM已审查并正常merge原40c0同步恢复/只读receipt，fresh backup测试与recovery编译通过，未冒新共享体完整现场运行。沿原Worker2466唯一同任务接续，.22保持writer none直至明确新单写交接；准确旧成果及原件取PM assigned `.local/dd-reinstall/pm-handover.md`。
+最终冻结capture反证已由Supervisor v1.3窄授`cmd/xnode/state.go`与新`state_test.go`组合原capture(true)/StopAgent/完整包writer，具体CLI/同ID只读结果、失败不重放及boot前最终包实际取回边界已冻结在唯一合同，仍待实现。原PM2472已换绑，旧归档独立；继任PM已审查并正常merge原40c0同步恢复/只读receipt，fresh backup测试与recovery编译通过，未冒新共享体完整现场运行。原Worker2466唯一同任务继任已实际换绑并集成v1.3；PM fresh核.22盘/原boot/网络/内存和七类离机原件后，已向唯一Worker交本题现场写权，PM独立亲验须其排空交回；准确旧成果及原件取PM assigned `.local/dd-reinstall/pm-handover.md`。
 
 [最新用户原问答](https://github.com/wcyws/xui/issues/1403#issuecomment-6379491398)授权10.1.2.22本题必要清盘/重装及PM/Worker分时亲验，覆盖旧保全冲突；其它机器/.3/全部旧树refs及原件继续保全。PM已只读核root、实际系统盘/boot/网络并开始离机保全，现场写权按原任务资源记录单写交接。只有实际缺的外部动作才沿PM→Supervisor请求，不重问同项许可或等待新目标票。
 
