@@ -6382,15 +6382,15 @@
 | Owner | PM14 / DD/Reinstall & Backup/Restore |
 | Kind / points | service / 3 |
 | Responsibility | 完整包纯预检、明确确认后沿原Task/SSH编排同逻辑Node准备交回、原账本对齐、离线安装和当前限制重建。 |
-| Input | 同NodeID和所选同一原包；preview仅multipart file，确认重新预检并要求previous_instance_stopped=true。目标为受支持且已准备的原机或干净替代实例。 #2143原包services当前关联由RelayService.VerifyPackageServices在preview及实际执行前复核；无新HTTP字段或恢复授权。 |
-| Output | 原node.restore queued九字段Task；安全payload分preparation/alignment/contributions/installed/缺失区间与failed/partial/unknown。附属GET按原Task/Node/包hash只读Node结果。 |
+| Input | 同NodeID和所选同一原包；preview仅multipart file，确认重新预检并要求previous_instance_stopped=true。目标为受支持且已准备的原机或干净替代实例。 #2143原包services当前关联由RelayService.VerifyPackageServices在preview及实际执行前复核；无新HTTP字段或恢复授权。 内部ExecuteRestore接caller本次新鲜内存准入、显式NodeID/restoreID/原包reader及save，不接受持久payload作为许可。 |
+| Output | 原node.restore queued九字段Task；安全payload分preparation/alignment/contributions/installed/缺失区间与failed/partial/unknown。附属GET按原Task/Node/包hash只读Node结果。 内部同步体返回同一NodeRestoreResult/error，由caller保存到原DD Task，不创建子Task；ReadRestoreReceipt显式核Node/原restoreID/包hash。 |
 | Caller / actor | C02-F01；C26-F07仍是未接DD规划。 |
 | Calls | C05-F04;C05-F05;C05-F06;C22-F03;C23-F11;C23-F12;C20-F12 |
-| State / side effect | 核包全部成员当前身份/统计认证和Binding，不能用F12当前目标枚举冒覆盖。排空原pollMu后先纯F11补真实贡献，建立随Node持久的显式恢复坐标，再逐成员读取当前B，首次业务重建前保存并过滤。当前本地计数/A/周期/进度可读先保全，灾损取包时间点并披露缺口；当前中心身份/Binding/B/usage/history/水位/cycle保留。旧Agent/cert/handler/owner/DB真实退出后安装重建；不导入Draft/LastApplied、不隐式Push。unknown只读原Task/Node状态，不从payload重建admission或重放import。 旧普通成员验证保持；源outbound和落地service任一删除/不兼容或认证摘要不符均拒绝，不补造link/GlobalClient/Binding，不重放旧恢复矩阵。 |
+| State / side effect | 核包全部成员当前身份/统计认证和Binding，不能用F12当前目标枚举冒覆盖。排空原pollMu后先纯F11补真实贡献，建立随Node持久的显式恢复坐标，再逐成员读取当前B，首次业务重建前保存并过滤。当前本地计数/A/周期/进度可读先保全，灾损取包时间点并披露缺口；当前中心身份/Binding/B/usage/history/水位/cycle保留。旧Agent/cert/handler/owner/DB真实退出后安装重建；不导入Draft/LastApplied、不隐式Push。unknown只读原Task/Node状态，不从payload重建admission或重放import。 旧普通成员验证保持；源outbound和落地service任一删除/不兼容或认证摘要不符均拒绝，不补造link/GlobalClient/Binding，不重放旧恢复矩阵。 public HandleTask与ExecuteRestore共用原prepare/alignment/import体，WithRecovery仅provider持一次；DD正式caller仍待接线，不冒单DD Task现场通过。 |
 | Result / debug | 原Task ID/Node/created_at与包SHA256关联；安装、alignment、当次运行/施限、原件保全与缺失边界分别表达。 |
 | Minimal verification | 同机当前事实/B0、干净替代旧包P<W后真实新增与重复/重开/旧中心纯F11、前置拒绝与切换后失败；PM不同封存输入亲验结果只取原任务实际证据。 |
 | Paths | internal/controller/backup/node_package.go;internal/controller/backup/node_restore.go;internal/controller/backup/node_tasks.go;internal/controller/httpapi/recovery/node.go |
-| Worker task | docs/pm/PM14/workers/node-recovery.md |
+| Worker task | docs/pm/PM14/workers/node-recovery.md;docs/pm/PM14/workers/dd-reinstall.md |
 
 
 ## C27-F05 — `ExportNodeDraft(nodeID)`
@@ -7324,15 +7324,15 @@
 | Owner | PM09 / Telemetry, Events & Dashboard Read Models |
 | Kind / points | transport / 3 |
 | Responsibility | 活动Agent的state.import仅准备交回：同owner捕获可读现事实并冻结，返回外层CLI。 |
-| Input | command.xui/v1的state.import，payload为restore_id和package_path；外层已校验候选。 |
-| Output | StateExportResult指向当前一致staging；最终StatePreparation/安装与新代结果由外层CLI完成。 |
-| Caller / actor | N02-F03;N01-F01；xnode state prepare外层CLI。 |
+| Input | command.xui/v1的state.import，payload为restore_id和package_path；外层已校验候选。原prepare与DD专用dd-freeze均先stageStateFile/ValidateTarget，不新增IPC字段。 |
+| Output | 原StateExportResult只指当前完整一致staging。原StatePreparation/安装与新代结果由普通restore CLI完成；DD CLI在外层StopAgent后用原writer归档，以CLI局部receipt区分早包/最终SHA、真实停止及unknown/partial/frozen。 |
+| Caller / actor | N02-F03;N01-F01；xnode state prepare和DD专用dd-freeze外层CLI。 |
 | Calls | N12-F04 |
-| State / side effect | handler不停止或等待自己的Agent/DB。外层xnode state prepare取得回执后真实stop/wait并保全，xnode state import在旧进程之外调用N12-F05；干净目标即使无旧Agent也沿离线准备/同ID状态，不绕过当前中心协调。 |
+| State / side effect | handler不停止或等待自己的Agent/DB。普通prepare取得回执后真实stop/wait并保全，普通import在旧进程之外调用N12-F05；干净目标仍沿原离线准备。DD dd-freeze只组合原capture(true)/StopAgent/writer，原ID独占attempt，原代际核实后才记停止成功，dd-freeze-status只读精确结果；unknown不重冻、不扫目录、不自动start，普通export/restore/shared载体/ValidateTarget不变。 |
 | Result / debug | CMD_STATE_IMPORT / node.state_failed；准备交回、DB安装和业务结果分别表示。 |
-| Minimal verification | 活动handler返回后真实旧Agent退出/新代重建，干净目标不依赖可运行旧Agent；无handler等自身死锁。 |
-| Paths | internal/node/ipc/telemetry/state_handler.go;internal/contracts/command/state.go;cmd/xnode/state.go |
-| Worker task | docs/pm/PM14/workers/node-recovery.md |
+| Minimal verification | 原活动handler交回/旧Agent真实退出/新代重建边界保持；TestDDStateCLI核精确输入、真实chroot CLI对unknown/frozen原receipt纯读和重复ID拒绝，原件不变。新最终capture/停机/取回现场证据尚待。 |
+| Paths | internal/node/ipc/telemetry/state_handler.go;internal/contracts/command/state.go;cmd/xnode/state.go;cmd/xnode/state_test.go |
+| Worker task | docs/pm/PM14/workers/node-recovery.md;docs/pm/PM14/workers/dd-reinstall.md |
 
 
 ## N02-F22 — `HandleEventList(req)`
@@ -8929,14 +8929,14 @@ applied 必须 succeeded 且 requested=running 非空；失败 unchanged/restore
 | Kind / points | service / 3 |
 | Responsibility | 同owner一致捕获Node全部自治原件，并在释放维护窗口后写完整包。 |
 | Input | 原Node DB/Meta、严格完整Bundle/source、实际Core/API/binding/文件依赖，已排空证书作业。 |
-| Output | RuntimePackage及StateExportResult：private路径、created_at/cut_at/core_stopped_at与真实作业排空事实。 #2143 RuntimeManifest.Services可缺扩展；新包从完整policy+raw config推导source outbound与landing service两类关联，含link/service/version/role/owned ID及authentication_sha256。 |
-| Caller / actor | N02-F20;N02-F21;N01-F03 |
+| Output | RuntimePackage及StateExportResult：private路径、created_at/cut_at/core_stopped_at与真实作业排空事实。 #2143 RuntimeManifest.Services可缺扩展；新包从完整policy+raw config推导source outbound与landing service两类关联，含link/service/version/role/owned ID及authentication_sha256。 DD CLI仅组合原prepare完整staging和WriteRuntimePackage，不改变原StateExportResult；CLI局部结果另保最终archive SHA和原ID。 |
+| Caller / actor | N02-F20;N02-F21;N01-F03；DD专用xnode state dd-freeze复用原完整writer。 |
 | Calls | N03-F21 |
-| State / side effect | cert作业先在owner外取消/排空，owner仍可收最后提交；同owner最后配对非reset采集并停止Core，仅一致staging复制期占窗口。完整DB/未过滤Bundle、准确Core/Agent/CLI/配置/service与assets、PEM/key/ACME profile/client/account/domain原件和权限全保；压缩不持owner。普通backup随后沿当前限制受控重建，prepare冻结至外层CLI停止本Agent；handler不等待自己退出。 服务成员不作为普通Clients，完整配置/DB/assets仍原件；旧nil services包按原兼容行为。 |
+| State / side effect | cert作业先在owner外取消/排空，owner仍可收最后提交；同owner最后配对非reset采集并停止Core，仅一致staging复制期占窗口。完整DB/未过滤Bundle、准确Core/Agent/CLI/配置/service与assets、PEM/key/ACME profile/client/account/domain原件和权限全保；压缩不持owner。普通backup随后沿当前限制受控重建，prepare冻结至外层CLI停止本Agent；handler不等待自己退出。 服务成员不作为普通Clients，完整配置/DB/assets仍原件；旧nil services包按原兼容行为。 DD CLI在capture(true)后只从owner外确认旧Agent退出并归档完整原staging，未取回校验最终包不得进入boot；失败保原目录/unknown或partial，不重放冻结或自动恢复源。原Agent/provider不改。 |
 | Result / debug | 安全manifest和切点，不公开私有配置/token/key/account原文，不冒公信CA或无缝计量。 |
-| Minimal verification | 真实cert作业取消/同owner复制及备份后受限运行；字段/依赖与当次材料指向原任务。 |
-| Paths | internal/node/events/runtime_state.go;internal/node/events/runtime_dependencies.go;internal/node/agent/runtime_state.go;internal/node/cert/recovery_state.go |
-| Worker task | docs/pm/PM14/workers/node-recovery.md |
+| Minimal verification | 真实cert作业取消/同owner复制及备份后受限运行；字段/依赖与当次材料指向原任务。 v1.3 TestDDStateCLI仅证明原ID回看/重复拒绝，真实最终capture/停止/取回和新公开发行仍待本题完成。 |
+| Paths | internal/node/events/runtime_state.go;internal/node/events/runtime_dependencies.go;internal/node/agent/runtime_state.go;internal/node/cert/recovery_state.go;cmd/xnode/state.go;cmd/xnode/state_test.go |
+| Worker task | docs/pm/PM14/workers/node-recovery.md;docs/pm/PM14/workers/dd-reinstall.md |
 
 
 ## N12-F05 — `ImportRuntimeState(package)`

@@ -64,7 +64,7 @@ Xray-install 固定 `e741a4f56d368afbb9e5be3361b40c4552d3710d`；本地登记目
 
 直接消费 BackupNode 的一致完整包，Controller 自有 DB 邻近0700私有持久目录保存原包/计划/阶段，文件0600，包 SHA 与计划绑定；HTTP请求结束不能删唯一副本。保完整数据库、未过滤 source、准确 dependencies/units/AgentConfig、证书/ACME原件/权限。清盘前把还能读到的真实累计、A/周期/manual/自动进度及实际停止切点保全在可恢复材料；初次capture后仍有变化就保最终可读事实，不把早包、空管理DB零或中心A替代这些事实。最晚计数切点与停止间不可证明部分如实披露。
 
-### DD最终冻结包CLI（v1.3，尚待实现）
+### DD最终冻结包CLI（v1.3）
 
 普通`state export`保持capture(false)、复制后按当前限制重建业务；早包只作完整预检/保全，不能当最终清盘点。DD在确认目标、早包及精确管理来源后，执行一次`xnode state dd-freeze --json --id <原DD关联ID> --file <已校验的早包绝对路径>`；仅这三个flags，无别名/任意目录或配置输入。先原stageStateFile/ValidateTarget核候选和同Node，再复用StateImportCommand→PrepareStateImport/capture(true)取得原完整staging，外层StopAgent确认旧Agent/handlers/owner/DB真正退出，最后原WriteRuntimePackage归档完整staging，不合并早包冒最终原件。冻结成功后owner不再接受普通mutation，不能向它发常规命令并等待。
 
