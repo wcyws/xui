@@ -678,6 +678,170 @@ print(json.dumps(result))
             raise RuntimeError('preview cleanup incomplete; retained original request and evidence')
 
 
+class FirstRestoreProof(TargetPreviewProof):
+    """One original restore admission, followed by its B0/accounting evidence."""
+
+    def prepare_local(self):
+        self.restore_id, self.marker_pid = None, None
+        self.remote = self.f['remote_root'] + '/first-restore-01'
+        self.client_port = self.f['client_port']
+        self.save('official-client.json', json.loads((self.previous / 'official-client.json').read_text()))
+        source = self.out / 'pure-f11.go'
+        source.write_text(node_original.F11_SOURCE)
+        self.command(['go', 'build', '-mod=readonly', '-o', str(self.out / 'pure-f11'), str(source)], 'build-original-pure-F11')
+        self.command([str(pathlib.Path(self.args.core).resolve()), 'version'], 'official-client-version')
+        center = self.central_state('central-local-preparation')
+        ledger = self.ledger()
+        frozen = json.loads((self.previous / 'checkpoint.json').read_text())
+        self.package_totals = frozen['final_directional_totals']
+        watermark = next(w for w in ledger['watermarks'] if w[0] == self.node_id)
+        missing = [max(self.package_totals[i] - watermark[i + 1], 0) for i in range(2)]
+        for name, script in [('b0-marker.py', self.b0_fixture_source()), ('restored-facts-template.py', self.restored_facts_source())]:
+            compile(script, name, 'exec')
+            (self.out / name).write_text(script)
+        self.save('restore-local-plan.json', {'node_id': self.node_id, 'package_sha256': self.package_sha, 'database': str(self.database), 'original_ledger': ledger, 'package_client_totals': self.package_totals, 'proven_missing_contribution': missing, 'current_B': center['current_B'], 'request': 'one POST /api/v1/nodes/{id}/restore; multipart file and previous_instance_stopped=true; no independent preview', 'unknown': 'retain original request/Task; original state GET only, never another POST or import', 'ports': {'Controller': self.f['http_port'], 'official_client': self.client_port, 'remote_loopback_marker': self.f['marker_port']}, 'remote_fixture': self.remote, 'fixture_scope': 'one loopback HTTP control and one B0 denied request; no quota edit or allowed-business matrix', 'duplicate': 'original pure F11 consumes one real restored Node snapshot twice; second Updates must be empty', 'pure_F11_source_sha256': original.sha(source), 'pure_F11_binary_sha256': original.sha(self.out / 'pure-f11'), 'client_config_sha256': original.sha(self.out / 'official-client.json'), 'client_binary_sha256': original.sha(pathlib.Path(self.args.core).resolve()), 'VM_execution_granted': False})
+
+    def b0_fixture_source(self):
+        # Reuse the original proof's HTTP marker behavior. Bind before forking,
+        # so the returned child PID already owns this exact loopback listener.
+        source = 'from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer\nimport os,json,pathlib\n'
+        source += 'class H(BaseHTTPRequestHandler):\n def do_POST(self):\n  self.rfile.read(int(self.headers["Content-Length"]));b=b"R"*' + str(self.f['response_bytes']) + '\n  self.send_response(200);self.send_header("Content-Length",str(len(b)));self.end_headers();self.wfile.write(b)\n def log_message(self,*args):pass\n'
+        source += 'server=ThreadingHTTPServer(("127.0.0.1",' + str(self.f['marker_port']) + '),H)\npid=os.fork()\nif pid:\n pathlib.Path(' + repr(self.remote + '/marker.pid') + ').write_text(str(pid));print(json.dumps({"pid":pid}));server.server_close()\nelse:\n os.setsid()\n for fd in [0,1,2]:\n  handle=os.open(os.devnull,os.O_RDWR);os.dup2(handle,fd);os.close(handle)\n server.serve_forever()\n'
+        return source
+
+    def start_b0_fixture(self):
+        source = (self.out / 'b0-marker.py').read_text()
+        self.remote_command('umask 077\nmkdir -m 0700 ' + shlex.quote(self.remote), 'own-b0-fixture')
+        with self.admin.open_sftp() as sftp:
+            with sftp.file(self.remote + '/marker.py', 'w') as target:
+                target.write(source)
+            sftp.chmod(self.remote + '/marker.py', 0o600)
+        self.marker_pid = json.loads(self.remote_command('python3 ' + shlex.quote(self.remote + '/marker.py'), 'start-b0-fixture'))['pid']
+        control = 'import urllib.request,json\nr=urllib.request.urlopen(urllib.request.Request("http://127.0.0.1:' + str(self.f['marker_port']) + '/direct-control",data=b"Q"*' + str(self.f['request_bytes']) + '),timeout=5);b=r.read();assert r.status==200 and b==b"R"*' + str(self.f['response_bytes']) + ';print(json.dumps({"status":r.status,"response_bytes":len(b),"scope":"fixture control, outside proxy business"}))'
+        self.remote_command('python3 -c ' + shlex.quote(control), 'b0-fixture-control')
+
+    def restored_facts_source(self):
+        layout = self.capture['management']['manifest']['layout']
+        retained = layout['state_db_path'] + '.recovery/' + self.restore_id if self.restore_id else None
+        paths = [e['path'] for e in self.capture['management']['manifest']['entries']]
+        paths += ['/var/lib/xui/bootstrap-input.json']
+        if retained:
+            paths += [retained + '/previous.db' + suffix for suffix in ['', '-wal', '-shm']]
+        script = 'import pathlib,hashlib,json,subprocess\npaths=' + repr(sorted(set(paths))) + '\n'
+        script += 'r={"files":{},"services":{},"boot":pathlib.Path("/proc/sys/kernel/random/boot_id").read_text().strip(),"xnode_cli_processes":[]}\n'
+        script += 'for n in paths:\n p=pathlib.Path(n);r["files"][n]={"sha256":hashlib.sha256(p.read_bytes()).hexdigest(),"size":p.stat().st_size,"mode":p.stat().st_mode&0o777} if p.is_file() else None\n'
+        script += 'for u in ["xray.service","xnode-agent.service"]:\n r["services"][u]=dict(x.split("=",1) for x in subprocess.check_output(["systemctl","show",u,"--property=MainPID,ActiveState,NRestarts"],text=True).splitlines())\n'
+        script += 'for p in pathlib.Path("/proc").iterdir():\n if p.name.isdigit():\n  try:\n   if (p/"comm").read_text().strip()=="xnode":r["xnode_cli_processes"].append(int(p.name))\n  except FileNotFoundError:pass\n'
+        script += 'r["fixture_listener"]=subprocess.check_output(["ss","-H","-ltn","sport = :' + str(self.f['marker_port']) + '"],text=True)\n'
+        script += 'p=pathlib.Path(' + repr(layout['core']['ConfigPath']) + ');c=json.loads(p.read_bytes());r["business_clients"]=sum(len(i.get("settings",{}).get("clients",[])) for i in c.get("inbounds",[]) if i.get("tag")!="xui-api")\nprint(json.dumps(r))\n'
+        return script
+
+    def restored_facts(self, name):
+        script = self.restored_facts_source()
+        compile(script, name + '.py', 'exec')
+        (self.out / (name + '.py')).write_text(script)
+        return json.loads(self.remote_command('python3 -c ' + shlex.quote(script), name))
+
+    def first_restore(self):
+        lease = json.loads(pathlib.Path('/work/xui/.worktrees/pm14-dd-reinstall-2184/.local/dd-reinstall/resource-lease.json').read_text())
+        assert lease['grant_instruction'] == self.args.resource_grant
+        assert lease['writer'] == self.f['owner'] + ' thread' + os.environ['CODEX_THREAD_ID']
+        assert lease['current_worker']['thread_id'] == os.environ['CODEX_THREAD_ID']
+        self.save('grant.json', lease)
+        assert not port_ready(self.f['http_port']) and not port_ready(self.client_port)
+        self.connect()
+        self.before_target = self.target_state('target-before')
+        before = self.central_state('central-before-restore')
+        assert before['current_B'][0] == 0
+        before_ledger = self.ledger()
+        self.save('ledger-before-restore.json', before_ledger)
+        self.controller = self.start_controller('controller-first-restore')
+        boundary = 'dd-original-restore-' + uuid.uuid4().hex
+        body = ('--' + boundary + '\r\nContent-Disposition: form-data; name="file"; filename="original-final.tar.gz"\r\nContent-Type: application/gzip\r\n\r\n').encode() + self.package.read_bytes()
+        body += ('\r\n--' + boundary + '\r\nContent-Disposition: form-data; name="previous_instance_stopped"\r\n\r\ntrue\r\n--' + boundary + '--\r\n').encode()
+        self.save('restore-attempt.json', {'at': original.stamp(), 'path': '/api/v1/nodes/' + self.node_id + '/restore', 'body_sha256': hashlib.sha256(body).hexdigest(), 'package_sha256': self.package_sha, 'POSTs': 1, 'replay_permitted': False})
+        accepted = self.http('POST', '/api/v1/nodes/' + self.node_id + '/restore', 'restore-accepted', data=body, headers={'Content-Type': 'multipart/form-data; boundary=' + boundary}, expected=202)
+        self.restore_id = accepted['id']
+        self.save('restore-admission.json', accepted)
+        result = self.task(accepted, 'original-restore-Task', seconds=180)
+        self.save('original-restore-result.json', result)
+        receipt = self.http('GET', '/api/v1/nodes/' + self.node_id + '/restore/' + self.restore_id + '/state', 'original-restore-state')
+        assert receipt['restore_id'] == self.restore_id and receipt['node_id'] == self.node_id and receipt['package_sha256'] == self.package_sha
+        if result['status'] != 'succeeded' or result['payload']['outcome'] != self.oracle['restore_outcome']:
+            self.save('first-restore-result.json', {'Task': result, 'original_receipt': receipt, 'B0_and_accounting_checks': 'not run after non-complete result; no replay'})
+            return
+        assert all(receipt[k] for k in ['database_installed', 'alignment_installed', 'enforcement_complete', 'agent_stopped', 'handlers_drained', 'owner_drained', 'database_closed'])
+        first = self.restored_facts('first-business-facts')
+        assert first['boot'] == self.before_target['boot']
+        assert int(first['services']['xray.service']['MainPID']) > 0
+        assert first['services']['xnode-agent.service']['MainPID'] == str(receipt['agent_pid_after'])
+        assert first['business_clients'] == self.oracle['b0_business_clients']
+        self.start_b0_fixture()
+        self.command([str(pathlib.Path(self.args.core).resolve()), 'run', '-config', str(self.out / 'official-client.json')], 'official-client-B0', background=True)
+        original.wait_for(lambda: port_ready(self.client_port), 10, 'original official client')
+        self.marker_request('denied-first-business', allowed=False)
+        wire = self.snapshot('restored-snapshot')
+        assert wire['traffic']['error'] is None and wire['traffic']['value']['node_id'] == self.node_id
+        basis = wire['traffic']['value']['recovery']
+        assert basis['restore_id'] == self.restore_id and basis['package_sha256'] == self.package_sha
+        node_original.Proof.pure_f11(self, self.database, 'restored-snapshot', 'book-real-restored-snapshot')
+        booked = self.ledger()
+        duplicate = node_original.Proof.pure_f11(self, self.database, 'restored-snapshot', 'duplicate-same-real-snapshot')
+        assert not duplicate['ingest']['Updates'] and self.ledger() == booked
+        observed = next(c for c in wire['traffic']['value']['clients'] if c['scope_id'] == self.client_id)
+        coordinate = next(c for c in basis['clients'] if c['client_id'] == self.client_id)
+        watermark = next(w for w in before_ledger['watermarks'] if w[0] == self.node_id)
+        effective = [observed['uplink_total'] + coordinate['booked_uplink'] - coordinate['start_uplink'], observed['downlink_total'] + coordinate['booked_downlink'] - coordinate['start_downlink']]
+        expected = [max(effective[i] - watermark[i + 1], 0) for i in range(2)]
+        assert [booked['usage'][i] - before_ledger['usage'][i] for i in range(2)] == expected
+        assert [booked['usage'][i + 2] - before_ledger['usage'][i + 2] for i in range(2)] == expected
+        with sqlite3.connect('file:' + str(self.database) + '?mode=ro', uri=True) as db:
+            history = db.execute('SELECT SUM(uplink_delta),SUM(downlink_delta) FROM client_contribution_history WHERE client_id=?', (self.client_id,)).fetchone()
+        assert tuple(history) == tuple(booked['usage'][:2])
+        updates = [u for ingest in result['payload']['contributions'] for u in (ingest['Updates'] or []) if u['ClientID'] == self.client_id]
+        missing = [max(self.package_totals[i] - watermark[i + 1], 0) for i in range(2)]
+        assert [sum(u[k] for u in updates) for k in ['UplinkDelta', 'DownlinkDelta']] == missing
+        after = self.central_state('central-after-restore')
+        changed = {'tasks', 'client_traffic_usage', 'client_contribution_history', 'client_contribution_watermarks'}
+        assert all(after['authority'][k] == v for k, v in before['authority'].items() if k not in changed)
+        assert after['authority']['tasks']['rows'] == before['authority']['tasks']['rows'] + 1
+        assert after['current_B'][0] == 0
+        self.save('first-restore-result.json', {'Task': result, 'original_receipt': receipt, 'first_business': first, 'ledger_before': before_ledger, 'ledger_after': booked, 'package_client_totals': self.package_totals, 'proven_missing_booked': missing, 'actual_new_after_package': [observed['uplink_total'] - self.package_totals[0], observed['downlink_total'] - self.package_totals[1]], 'effective': effective, 'total_booked_delta': expected, 'history_sums': history, 'same_snapshot_duplicate_updates': [], 'central_saved_state_unchanged': True, 'bootstrap_history': 'original unknown remains; no Bootstrap replay', 'OS_reinstalled': False})
+
+    def close(self):
+        errors = []
+        for name, process, out, err in reversed(self.processes):
+            try:
+                if process.poll() is None:
+                    self.stop_controller(process, 'stop-' + name)
+            except Exception as error:
+                errors.append(str(error))
+            finally:
+                out.close(); err.close()
+        if self.admin is not None:
+            try:
+                if self.marker_pid is not None:
+                    script = 'import os,pathlib,signal,time\npid=' + str(self.marker_pid) + '\np=pathlib.Path("/proc")/str(pid)\nassert ' + repr(self.remote + '/marker.py') + ' in (p/"cmdline").read_bytes().decode()\nos.kill(pid,signal.SIGTERM)\nfor i in range(50):\n if not p.exists() or (p/"stat").read_text().split(") ",1)[1].startswith("Z"):break\n time.sleep(.02)\nelse:raise RuntimeError("own marker still active")\n'
+                    self.remote_command('python3 -c ' + shlex.quote(script), 'stop-own-B0-fixture')
+                after = self.restored_facts('target-after')
+                if after['xnode_cli_processes'] or after['fixture_listener']:
+                    errors.append('original CLI or own fixture not drained')
+            except Exception as error:
+                errors.append(str(error))
+            finally:
+                self.admin.close()
+        if self.processes:
+            self.central_state('central-after-controller')
+        for name, digest in self.sealed.items():
+            if original.sha(pathlib.Path(name)) != digest:
+                errors.append('original seal changed: ' + name)
+        if port_ready(self.f['http_port']) or port_ready(self.client_port):
+            errors.append('own local listener remains')
+        self.save('cleanup.json', {'errors': errors, 'Controller_and_client_exits': {n: p.poll() for n, p, _, _ in self.processes}, 'SSH_closed': True, 'writer_returned_to': 'PM14-2184' if not errors else None, 'inflight_requests': [] if not errors else 'inspect original restore admission', 'restore_id': self.restore_id, 'retained_originals': True, 'grant': self.args.resource_grant, 'Node_services': 'left in actual recorded restore state; no manual start/stop or guessed rollback'})
+        if errors:
+            raise RuntimeError('restore proof cleanup incomplete; original operation retained')
+
+
 def port_ready(port):
     try:
         with socket.create_connection(('127.0.0.1', port), .1):
@@ -692,10 +856,29 @@ def main():
         parser.add_argument('--' + name, required=True)
     parser.add_argument('--release-binding', required=True, help='read-only actual PM publication: tag/source_commit/metadata_commit/release_id and six exact Asset records keyed by name')
     parser.add_argument('--known-hosts', default='/work/xui/.worktrees/pm14-dd-reinstall-2184/.local/dd-reinstall/vm22-known-hosts')
-    parser.add_argument('--stage', choices=['first-seam', 'final-freeze', 'target-preview'], default='first-seam')
+    parser.add_argument('--stage', choices=['first-seam', 'final-freeze', 'target-preview', 'first-restore'], default='first-seam')
+    parser.add_argument('--prepare-only', action='store_true', help='first-restore local binding/build/ledger only; no Controller or SSH')
     parser.add_argument('--resume-run', help='original retained final-freeze run; target-preview never creates a source')
     parser.add_argument('--resource-grant', help='actual current single-writer instruction; original sealed input is not edited')
     args = parser.parse_args()
+    if args.prepare_only and args.stage != 'first-restore':
+        parser.error('--prepare-only applies only to --stage first-restore')
+    if args.stage == 'first-restore':
+        if not args.resume_run or (not args.prepare_only and not args.resource_grant):
+            parser.error('first-restore requires --resume-run and an execution grant unless --prepare-only')
+        os.umask(0o077)
+        proof = FirstRestoreProof(args)
+        proof.prepare_local()
+        if args.prepare_only:
+            return
+        try:
+            proof.first_restore()
+        except BaseException as error:
+            proof.save('failure.json', {'type': type(error).__name__, 'message': str(error), 'traceback': traceback.format_exc()})
+            raise
+        finally:
+            proof.close()
+        return
     if args.stage == 'target-preview':
         if not args.resume_run or not args.resource_grant:
             parser.error('target-preview requires --resume-run and the current --resource-grant')
