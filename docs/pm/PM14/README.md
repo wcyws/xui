@@ -116,7 +116,7 @@
 
 [最新用户原问答](https://github.com/wcyws/xui/issues/1403#issuecomment-6379491398)授权10.1.2.22本题必要清盘/重装及PM/Worker分时亲验，覆盖旧保全冲突；其它机器/.3/全部旧树refs及原件继续保全。PM已只读核root、实际系统盘/boot/网络并开始离机保全，现场写权按原任务资源记录单写交接。只有实际缺的外部动作才沿PM→Supervisor请求，不重问同项许可或等待新目标票。
 
-先证可信公开精确发行→真实干净管理基础→同包target preview→首次B0拒绝。原公共Bootstrap严格26.7.28与ValidateTarget/原恢复准入保持；上级v1.1仅补授既有bootstrap-managed两固定Core适配。发行只由PM依PM03 v2公开四binary/manifest/SHA256SUMS及metadata，H/R分开、新tag不覆旧，Worker不发布。Worker随完整结果交可运行最小材料，PM派前独立input/oracle已封存；PM本人独立发行/亲验/review-merge/必要current及Worker生命周期负责到底。checkpoint报告后继续原授权，无新增审批等待。
+先证可信公开精确发行→真实干净管理基础→同包target preview→首次B0拒绝。原公共Bootstrap严格26.7.28与ValidateTarget/原恢复准入保持；上级v1.2保留既有bootstrap-managed两固定Core窄适配，补授同源纯unit renderer供DD预检及本次已拥有两unit原0644保证；原安装/恢复/旧输入保持。发行只由PM依PM03 v2公开四binary/manifest/SHA256SUMS及metadata，H/R分开、新tag不覆旧，Worker不发布。Worker随完整结果交可运行最小材料，PM派前独立input/oracle已封存；PM本人独立发行/亲验/review-merge/必要current及Worker生命周期负责到底。checkpoint报告后继续原授权，无新增审批等待。
 
 ## 已交 Controller 能力与证据
 
