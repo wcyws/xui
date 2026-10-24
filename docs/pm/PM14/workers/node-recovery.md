@@ -88,11 +88,11 @@ Node 同库 traffic.recovery 保存 kind/node_id/restore_id/package_sha256/estab
 
 SQLite 在线备份/只读 schema/原件保留/换库直接移植 XUI Controller 原语，保 MHSanaei/3x-ui 2730e4d071ae7d05225d44930463fccfa89b630e GPLv3 来源；Node 不导入 Controller。本题新复制而无 caller 的 RecoverNodeDB 按 PM 指令以9ad84ac3移除，原 Controller 恢复保持。HTTP/staging/tar/gzip/digest 适配原 Controller 入口；Task/Dispatcher/shared SSH/SFTP/pollMu、cert.Service、连续 owner、F01/Prepare/Install/F05/RunAgent 直接使用已有 provider。runtime_dependencies.go 采用固定 Xray 5ca6f4b7d4dc20a881d4330e498892697627ec0c 的 asset/relative certificate 来源规则并保 MPL2，只保存实际进程环境选中依赖。
 
-备份关闭并排空证书作业，由 owner 配对采集、停 Core、复制一致 DB/完整不可变源 Bundle/实际配置/三程序/依赖/证书自治私有树，再释放 owner 并压缩。外部 CLI 停原 Agent，等待 handlers/cert jobs/owner/DB 退出，候选库写全成员当前 B 和明确关联、生成受限配置，才重建 RunAgent/Core。可读现事实先保全全部 scope/A/用量/周期/进度；灾损按包点恢复并披露缺口，当前中央身份/Binding/B/原账本保留。
+普通备份关闭并排空证书作业，由 owner 配对采集、停 Core、复制一致 DB/完整不可变源 Bundle/实际配置/三程序/依赖/证书自治私有树，随后沿当前限制重建业务，释放窗口后压缩；它不保持最终清盘冻结。普通恢复由外部 CLI 停原 Agent，等待 handlers/cert jobs/owner/DB 退出，候选库写全成员当前 B 和明确关联、生成受限配置，才重建 RunAgent/Core。可读现事实先保全全部 scope/A/用量/周期/进度；灾损按包点恢复并披露缺口，当前中央身份/Binding/B/原账本保留。
 
 ### 接口、UI 与临时产物
 
-HTTP 为 bodyless POST /api/v1/nodes/{id}/backup 附件；POST .../restore/preview multipart file；POST .../restore 同原文件及 previous_instance_stopped=true，202 原 Task；GET .../restore/{taskID}/state 只读核原 Node/Task/包摘要。CLI 为 xnode state inbox|export|preview|prepare|import|status|cleanup --json：preview/prepare/cleanup 用 --file ABS，prepare/status 用原 --id，import 仅 stdin 一份 StateImportPlan JSON。unknown 只核原 Task/receipt，不从旧 payload 重造或重放 import。
+HTTP 为 bodyless POST /api/v1/nodes/{id}/backup 附件；POST .../restore/preview multipart file；POST .../restore 同原文件及 previous_instance_stopped=true，202 原 Task；GET .../restore/{taskID}/state 只读核原 Node/Task/包摘要。CLI 为 xnode state inbox|export|preview|prepare|import|status|cleanup --json：preview/prepare/cleanup 用 --file ABS，prepare/status 用原 --id，import 仅 stdin 一份 StateImportPlan JSON。unknown 只核原 Task/receipt，不从旧 payload 重造或重放 import。 #2184复用的`ExecuteRestore(ctx,nodeID,restoreID,reader,save)`先原stage/target preview，再与public handler共用原同步恢复体；`ReadRestoreReceipt`只读精确Node/原ID/包hash。DD caller持新鲜内存准入、调用前保存attempt，不enqueue子Task或外套pollMu；public准入和已验2139边界保持。DD专用最终冻结CLI的v1.3合同见[唯一DD任务](dd-reinstall.md)，普通export/prepare行为不由该授权改变。
 
 7dd72ab1 的 NodeRecoveryPanel 沿原 File/Task UI：下载、同 File 预检、一次影响确认、202、原 Task 和只读 receipt；文件/API source/目标变化清旧结果，Cancel 不恢复，没有自动重发。确认披露灾损用量/A/清零缺口、当前中央限制、旧实例停用、目标准备及实际采集/停 Core 切点。run13 的 browser-*-result.json、requests.json、正常页面文字与截图记录实际 embedded SPA，没有 route mock；restore 仅一次 POST，预检取消零 import。
 

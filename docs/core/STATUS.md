@@ -4,7 +4,7 @@
 
 ## 当前协调与工作方式
 
-[#2184 完整 DD/Reinstall](../pm/PM14/workers/dd-reinstall.md)由唯一 integrating PM14-2184在一项能力内交付。PM已独立审查、发布并匿名绑定新显式v0.1.4预发行；唯一Worker在.22实证可信干净管理、同包target preview/原restore complete和首次B0，PM已核完整包/实际binary-unit摘要/原receipt与有效配置原件。最终冻结capture新增Node/停止恢复证明反证使有界依据失效，PM与Worker已登记同任务接续，.22零写交接；现仍旧OS，正常System/实际清盘启动/信任/完整恢复及PM不同输入亲验尚未闭合。原公共Bootstrap/恢复校验及#2139原账本/当前限制保持。最新[用户原问答](https://github.com/wcyws/xui/issues/1403#issuecomment-6379491398)解除10.1.2.22本题必要清盘/重装和PM/Worker分时验收旧保全冲突；实际环境、原件保全和单写者由PM核实，具体缺外部动作沿原链请求，非等待使用许可。
+[#2184 完整 DD/Reinstall](../pm/PM14/workers/dd-reinstall.md)由唯一 integrating PM14-2184交付。已验仅v0.1.4公开预发行和Worker两次可信管理/同包preview/原restore complete及首次B0，原PM核完整原件；仍旧OS，完整DD与PM不同预封输入独立亲验未交。最终capture反证现由Supervisor v1.3窄授两state CLI组合，唯一合同已冻结最终完整包实际取回持久绑定后才可boot、unknown不重放；实现/新Node发行及真实重装仍待。原PM2472已换绑、归档独立，继任PM已review/正常集成40c0同步恢复接口并fresh局部测试，沿原Worker2466唯一同任务接续，.22暂writer none。single Dispatcher/pollMu、原public Bootstrap/ValidateTarget、#2139原账本/当前限制及已验边界保持。[用户原问答](https://github.com/wcyws/xui/issues/1403#issuecomment-6379491398)已授权.22本题必要清盘/重装及PM/Worker分时验收；盘boot网络救援fresh核、原件保全和单写交接由PM负责，实际缺外部动作才沿链请求，不重问许可。
 
 [#2174 Basic显式X25519 VLESS Encryption](../pm/PM16/workers/vless-encryption-generation.md#pm-独立验收与产品收口)已接通原bodyless keypair→pending decryption→原Submit/Save/Compile/显式Push→Clients原native Blob。PM本人对获用户批准的Cedarwave marker-allow-v2独立自构建亲验通过：新随机生成/Cancel、同DB-key新PID/profile回读、完整14字段Compile、原Blob首/第二/恢复literal、独立wrong-public拒绝、Y仅Save savedY/appliedX及全库/normal poll，两定向tests与独立build均通过。六项另版只放行本场TCP127.0.0.1:32744，原封存和两curl28/旧curl52保全，不冒原封零改通过或已证旧动态根因。无新API/ID/public twin/自动SavePush，none/手填/KeepSetUnset/lossless及两REALITY guard保持。题内运行资源已退出，原件/旧资源由原PM链保全；唯一产品PR、Worker正式接受归档及Issue/tracking收口只取原Issue和验收包。
 
