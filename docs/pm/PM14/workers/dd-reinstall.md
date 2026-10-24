@@ -137,6 +137,8 @@ Bootstrap 现提供 DD 内部 `BuildReinstallPlan`（只两固定Core、无publi
 
 Reference 实读为固定 Xray-install `e741a4f5` 的完整 `install_startup_service_file` 与路径声明；用于比较单配置/明确unit。实际继续调用XUI原install/runtime provider，不运行上游安装器、不采用多confdir或删除drop-in。reinstall 尚未进入实现，其boot/网络/helper采用前继续实际完整读取，不以2183阅读清单代替。本次第一兼容反证的有界续任依据和失效点在 `.local/dd-reinstall/first-seam-findings.md`；只续到候选、真实同步provider和最小首接缝材料，第一真实接缝后重新反思，完整产品/材料/资源交回后才delivered。
 
+PM已独立读固定候选的全部产品diff/首接缝材料，普通merge保留Worker `d9a8b672` 与PM `bb1ca0be` 两边历史，clean H=`ba1ed2a501068eee3b707b07e962b14e42aaa7c5`的tree与Worker候选完全相同。PM独立两版CLI、原public严格输入/版本/unknown、单Dispatcher内联、pure renderer/Bind和固定官方26.9.9 archive实际两unit0644/归属摘要检查通过。随后本人原PM-only脚本发布新显式[v0.1.4预发行](https://github.com/wcyws/xui-releases/releases/tag/v0.1.4)，metadata R=`647578a6e14884cca9ad0f3fb9bd5b3f431d69c3`仅新增manifest；六资产真实匿名下载与本人build字节/API摘要相同，四ELF/CGO0/VCS H/modified=false及linked版本值已核，amd64两程序实际执行版本、arm64未现场执行。原件在PM assigned `.local/dd-reinstall/public-v0.1.4/anonymous-binding.json`及同目录，原publish请求仅一次、旧tag/资产未覆盖、源码未公开。实际H/R/摘要已沿唯一Worker原链发送；其材料严格host-key及动态绑定核验后一次现场首接缝。该发行通知时未有现场通过声明；当前仍未转正式、未合main。随后的Worker第一接缝见下列原始运行，完整DD仍未完成。
+
 
 PM预发行 `v0.1.4` 的实际source H=`ba1ed2a501068eee3b707b07e962b14e42aaa7c5`、metadata R=`647578a6e14884cca9ad0f3fb9bd5b3f431d69c3`。Worker detached ff至H，材料修正 `7037c316` 仅SSH/发行断言与示例：PM指定host-only known_hosts加载+RejectPolicy，不接受/写入新key；公开实际H/R/六资产独立封存。真实匿名API/manifest/SHA256SUMS与PM绑定吻合，真实resolver正确plan通过，错H/CLI摘要副本均管理前拒绝；`binding-preflight-01/`保原结果。Controller实际clean H=`d9a8b672`，完整tree与公开H相同；其后只有材料改动，不把早先d9构建资产冒作ba1公开资产。Worker原字面input/oracle未改。
 
