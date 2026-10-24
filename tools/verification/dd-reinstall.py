@@ -10,6 +10,7 @@ import base64
 import hashlib
 import importlib.util
 import json
+import os
 import pathlib
 import shlex
 import socket
@@ -510,6 +511,162 @@ class Proof(original.Proof):
             raise RuntimeError('proof cleanup did not finish; retained original output')
 
 
+class TargetPreviewProof(Proof):
+    """Continue one retained final capture through the original HTTP preview."""
+
+    def __init__(self, args):
+        self.args = args
+        self.input_path, self.oracle_path = pathlib.Path(args.input).resolve(), pathlib.Path(args.oracle).resolve()
+        self.f, self.oracle = json.loads(self.input_path.read_text()), json.loads(self.oracle_path.read_text())
+        self.previous = pathlib.Path(args.resume_run).resolve()
+        sealed = json.loads((self.previous / 'sealed-inputs.json').read_text())
+        assert original.sha(self.input_path) == sealed['input_sha256']
+        assert original.sha(self.oracle_path) == sealed['oracle_sha256']
+        checkpoint = json.loads((self.previous / 'checkpoint.json').read_text())
+        capture_input = json.loads((self.previous / 'final-capture-input.json').read_text())
+        self.capture_path = self.previous / 'node-dd' / capture_input['OperationID'] / 'capture.json'
+        self.capture = json.loads(self.capture_path.read_text())
+        self.package = pathlib.Path(self.capture['package_path'])
+        self.node_id, self.client_id = checkpoint['node_id'], checkpoint['client_id']
+        assert self.capture['node_id'] == capture_input['NodeID'] == self.node_id
+        assert self.capture['operation_id'] == checkpoint['operation_id'] == capture_input['OperationID']
+        assert self.capture['receipt']['outcome'] == 'frozen'
+        self.package_sha = original.sha(self.package)
+        assert self.package_sha == checkpoint['final_package_sha256'] == self.capture['management']['package_sha256'] == self.capture['receipt']['package_sha256']
+        self.database, self.key = pathlib.Path(capture_input['Database']), pathlib.Path(capture_input['KeyFile'])
+        assert self.database == self.previous / 'controller.db'
+        assert self.key == pathlib.Path(self.f['codec_key_file']).resolve()
+        self.out = pathlib.Path(args.out).resolve()
+        self.out.mkdir(mode=0o700, parents=True, exist_ok=False)
+        self.executions, self.processes, self.admin = [], [], None
+        self.target_unchanged = None
+        self.record_lock = threading.Lock()
+        self.binary = pathlib.Path(args.binary).resolve()
+        self.base = 'http://127.0.0.1:' + str(self.f['http_port'])
+        self.known_hosts, self.release_path = self.out / 'admin-known-hosts', self.out / 'pm-release-binding.json'
+        self.known_hosts.write_bytes(pathlib.Path(args.known_hosts).read_bytes())
+        self.release_path.write_bytes(pathlib.Path(args.release_binding).read_bytes())
+        self.known_hosts.chmod(0o600); self.release_path.chmod(0o600)
+        self.published = json.loads(self.release_path.read_text())
+        self.verify_release(self.capture['management']['bootstrap']['Release'])
+        assert self.published['source_commit'] == checkpoint['source_H'] and self.published['metadata_commit'] == checkpoint['metadata_R']
+        # Actual run options are separate from the unchanged literal inputs.
+        self.f = {**self.f, 'bootstrap': capture_input['Options']}
+        self.verify_publication()
+        self.command(['go', 'version', '-m', str(self.binary)], 'actual-controller-build')
+        metadata = (self.out / 'actual-controller-build.stdout').read_text()
+        commit = next(line.split('vcs.revision=', 1)[1] for line in metadata.splitlines() if '\tvcs.revision=' in line)
+        assert '\tvcs.modified=false\n' in metadata
+        self.command(['git', 'diff', '--exit-code', commit, 'HEAD', '--', 'cmd', 'internal', 'migrations', 'web', 'go.mod', 'go.sum'], 'controller-current-product-difference')
+        self.command(['git', 'diff', '--exit-code', self.published['source_commit'], 'HEAD', '--', 'cmd/xnode', 'cmd/xnode-agent', 'internal/node', 'internal/contracts', 'migrations/node'], 'node-release-product-difference')
+        self.sealed = {str(p): original.sha(p) for p in [self.input_path, self.oracle_path, self.capture_path, self.package, self.key, self.known_hosts, self.release_path]}
+        self.save('actual-run-binding.json', {'at': original.stamp(), 'resource_grant': args.resource_grant, 'original_run': str(self.previous), 'node_id': self.node_id, 'client_id': self.client_id, 'freeze_id': self.capture['operation_id'], 'package_path': str(self.package), 'package_sha256': self.package_sha, 'management_plan_id': self.capture['management']['bootstrap']['ID'], 'source_H': checkpoint['source_H'], 'metadata_R': checkpoint['metadata_R'], 'controller_source': commit, 'controller_sha256': original.sha(self.binary), 'sealed_files': self.sealed, 'proof_source_sha256': original.sha(pathlib.Path(__file__)), 'restore_admitted': False})
+        for name in ['dd-reinstall.py', 'controller-recovery.py', 'node-recovery.py']:
+            path = self.out / name
+            path.write_bytes((REPO / 'tools/verification' / name).read_bytes())
+            path.chmod(0o600)
+
+    def central_state(self, name):
+        authority = ['nodes', 'node_ssh_host_keys', 'clients', 'node_client_bindings', 'client_quota_policies', 'client_traffic_usage', 'client_contribution_watermarks', 'client_contribution_history', 'client_cycle_state', 'node_quota_policies', 'node_drafts', 'node_revisions', 'tasks']
+        observation = ['node_observations', 'node_snapshots', 'node_traffic_history', 'node_proxy_probes']
+        with sqlite3.connect('file:' + str(self.database) + '?mode=ro', uri=True) as db:
+            db.execute('BEGIN')
+            result = {'authority': {}, 'background_observation': {}}
+            for category, tables in [('authority', authority), ('background_observation', observation)]:
+                for table in tables:
+                    rows = db.execute('SELECT * FROM "' + table + '"').fetchall()
+                    encoded = sorted(json.dumps(row, default=lambda x: {'base64': base64.b64encode(x).decode()}, separators=(',', ':')) for row in rows)
+                    result[category][table] = {'rows': len(rows), 'sha256': hashlib.sha256('\n'.join(encoded).encode()).hexdigest()}
+            node = db.execute('SELECT host,ssh_port,credential_id FROM nodes WHERE id=?', (self.node_id,)).fetchone()
+            assert node[:2] == (self.f['host'], self.f['ssh_port'])
+            trust = db.execute('SELECT fingerprint,endpoint,confirmed,trust_version FROM node_ssh_host_keys WHERE node_id=?', (self.node_id,)).fetchone()
+            assert trust and trust[2] == 1
+            assert node[2] == json.loads((self.previous / 'materialized-input.json').read_text())['credential_id']
+            keys = paramiko.HostKeys(str(self.known_hosts)).lookup(node[0])
+            assert keys and trust[0] in ['SHA256:' + base64.b64encode(hashlib.sha256(k.asbytes()).digest()).decode().rstrip('=') for k in keys.values()]
+            result['node'], result['trust'] = node, trust
+            result['current_B'] = db.execute('SELECT quota_bytes,enabled,expires_at FROM client_quota_policies WHERE client_id=?', (self.client_id,)).fetchone()
+        self.save(name + '.json', result)
+        return result
+
+    def target_state(self, name):
+        paths = [e['path'] for e in self.capture['management']['manifest']['entries']]
+        paths += ['/var/lib/xui/bootstrap-input.json', '/var/lib/xui/state.db-wal', '/var/lib/xui/state.db-shm', '/var/lib/xui/state.db-journal']
+        script = 'import json,pathlib,hashlib,subprocess,sqlite3\npaths=' + repr(sorted(set(paths))) + '\n'
+        script += '''result={"boot":pathlib.Path("/proc/sys/kernel/random/boot_id").read_text().strip(),"files":{}}
+for name in paths:
+ p=pathlib.Path(name);result["files"][name]={"sha256":hashlib.sha256(p.read_bytes()).hexdigest(),"mode":p.stat().st_mode & 0o777,"size":p.stat().st_size} if p.is_file() else None
+result["services"]={}
+for unit in ["xray.service","xnode-agent.service"]:
+ result["services"][unit]=dict(line.split("=",1) for line in subprocess.check_output(["systemctl","show",unit,"--property=MainPID,ActiveState,NRestarts,FragmentPath,DropInPaths"],text=True).splitlines())
+result["request_staging"]=sorted(str(p) for pattern in [".node-upload-*",".node-preview-*"] for p in pathlib.Path("/var/lib/xui").glob(pattern))
+db=sqlite3.connect("file:/var/lib/xui/state.db?mode=ro&immutable=1",uri=True)
+result["management_database"]={"node_id":db.execute("SELECT value FROM node_meta WHERE key='node.id'").fetchone()[0],"rows":{table:db.execute("SELECT COUNT(*) FROM "+table).fetchone()[0] for table in ["running_config","current_traffic_policy","traffic_counters"]}}
+db.close()
+print(json.dumps(result))
+'''
+        return json.loads(self.remote_command('python3 -c ' + shlex.quote(script), name))
+
+    def target_preview(self):
+        lease_path = pathlib.Path('/work/xui/.worktrees/pm14-dd-reinstall-2184/.local/dd-reinstall/resource-lease.json')
+        lease = json.loads(lease_path.read_text())
+        assert lease['grant_instruction'] == self.args.resource_grant == lease['preview_grant']['id']
+        assert lease['writer'] == self.f['owner'] + ' thread' + os.environ['CODEX_THREAD_ID']
+        assert lease['current_worker']['thread_id'] == os.environ['CODEX_THREAD_ID']
+        assert lease['preview_grant']['node_id'] == self.node_id and lease['preview_grant']['package_sha256'] == self.package_sha
+        self.save('grant.json', lease)
+        assert not port_ready(self.f['http_port']), 'original Controller port is already owned'
+        self.connect()
+        self.before_target = self.target_state('target-before')
+        previous = json.loads((self.previous.parent / 'worker-successor-2489' / 'isolated-probe-checkpoint.json').read_text())['original']
+        assert self.before_target['boot'] == previous['boot']
+        assert self.before_target['services']['xray.service']['MainPID'] == previous['core_pid']
+        assert self.before_target['services']['xray.service']['NRestarts'] == previous['core_restarts']
+        assert self.before_target['services']['xnode-agent.service']['MainPID'] == previous['agent_pid']
+        assert self.before_target['files']['/var/lib/xui/bootstrap-input.json']['sha256'] == previous['owner_sha256']
+        assert self.before_target['management_database'] == {'node_id': self.node_id, 'rows': {'running_config': 0, 'current_traffic_policy': 0, 'traffic_counters': 0}}
+        before = self.central_state('central-before-controller')
+        self.controller = self.start_controller('controller-preview')
+        ready = self.central_state('central-before-preview')
+        boundary = 'dd-retained-preview-' + uuid.uuid4().hex
+        body = ('--' + boundary + '\r\nContent-Disposition: form-data; name="file"; filename="original-final.tar.gz"\r\nContent-Type: application/gzip\r\n\r\n').encode() + self.package.read_bytes() + ('\r\n--' + boundary + '--\r\n').encode()
+        self.save('preview-attempt.json', {'at': original.stamp(), 'method': 'POST', 'path': '/api/v1/nodes/' + self.node_id + '/restore/preview', 'body_sha256': hashlib.sha256(body).hexdigest(), 'body_size': len(body), 'package_sha256': self.package_sha, 'requests': 1, 'replay_permitted': False})
+        preview = self.http('POST', '/api/v1/nodes/' + self.node_id + '/restore/preview', 'target-preview', data=body, headers={'Content-Type': 'multipart/form-data; boundary=' + boundary})
+        after = self.central_state('central-after-preview')
+        assert before['authority'] == ready['authority'] == after['authority'], 'central authority or Task changed; inspect originals'
+        assert preview['compatible'] and preview['target_node_id'] == self.node_id and preview['package_sha256'] == self.package_sha
+        assert preview['members_verified'] == len(self.capture['management']['manifest']['members'])
+        self.save('preview-result.json', {'at': original.stamp(), 'preview': preview, 'current_B': after['current_B'], 'authority_and_tasks_unchanged': True, 'background_observation': {'startup': {k: [before['background_observation'][k], ready['background_observation'][k]] for k in before['background_observation'] if before['background_observation'][k] != ready['background_observation'][k]}, 'request_window': {k: [ready['background_observation'][k], after['background_observation'][k]] for k in ready['background_observation'] if ready['background_observation'][k] != after['background_observation'][k]}}, 'bootstrap_history': 'original core-start unknown remains', 'restore_admitted': False, 'restore_or_reinstall_executed': False})
+
+    def close(self):
+        errors = []
+        for name, process, out, err in reversed(self.processes):
+            try:
+                if process.poll() is None:
+                    self.stop_controller(process, 'stop-' + name)
+            except Exception as error:
+                errors.append(str(error))
+            finally:
+                out.close(); err.close()
+        if self.admin is not None:
+            try:
+                after = self.target_state('target-after')
+                assert after == self.before_target, 'original target state or request staging changed'
+                self.target_unchanged = True
+            except Exception as error:
+                errors.append(str(error))
+            finally:
+                self.admin.close()
+        for name, digest in self.sealed.items():
+            if original.sha(pathlib.Path(name)) != digest:
+                errors.append('sealed file changed: ' + name)
+        if port_ready(self.f['http_port']):
+            errors.append('Controller port is still listening')
+        self.save('cleanup.json', {'errors': errors, 'Controller_exits': {name: process.poll() for name, process, _, _ in self.processes}, 'SSH_closed': True, 'original_target_unchanged': self.target_unchanged, 'writer_returned_to': 'PM14-2184' if not errors else None, 'inflight_requests': [] if not errors else 'inspect original attempt', 'retained_originals': True, 'grant': self.args.resource_grant})
+        if errors:
+            raise RuntimeError('preview cleanup incomplete; retained original request and evidence')
+
+
 def port_ready(port):
     try:
         with socket.create_connection(('127.0.0.1', port), .1):
@@ -524,9 +681,22 @@ def main():
         parser.add_argument('--' + name, required=True)
     parser.add_argument('--release-binding', required=True, help='read-only actual PM publication: tag/source_commit/metadata_commit/release_id and six exact Asset records keyed by name')
     parser.add_argument('--known-hosts', default='/work/xui/.worktrees/pm14-dd-reinstall-2184/.local/dd-reinstall/vm22-known-hosts')
-    parser.add_argument('--stage', choices=['first-seam', 'final-freeze'], default='first-seam')
+    parser.add_argument('--stage', choices=['first-seam', 'final-freeze', 'target-preview'], default='first-seam')
+    parser.add_argument('--resume-run', help='original retained final-freeze run; target-preview never creates a source')
     parser.add_argument('--resource-grant', help='actual current single-writer instruction; original sealed input is not edited')
     args = parser.parse_args()
+    if args.stage == 'target-preview':
+        if not args.resume_run or not args.resource_grant:
+            parser.error('target-preview requires --resume-run and the current --resource-grant')
+        proof = TargetPreviewProof(args)
+        try:
+            proof.target_preview()
+        except BaseException as error:
+            proof.save('failure.json', {'type': type(error).__name__, 'message': str(error), 'traceback': traceback.format_exc()})
+            raise
+        finally:
+            proof.close()
+        return
     proof = Proof(args)
     source = proof.out / 'management-provider.go'
     source.write_text(MANAGEMENT_SOURCE)
