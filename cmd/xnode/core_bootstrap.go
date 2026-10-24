@@ -213,6 +213,11 @@ func runManagedBootstrap(ctx context.Context, in managedInput) (out managedRecei
 			path = "/etc/systemd/system/xnode-agent.service"
 		}
 		if path != "" {
+			if step == "units" {
+				if err := os.Chmod(path, 0644); err != nil {
+					return out, errors.Join(initErr, err)
+				}
+			}
 			if err := owner.RecordFile(path); err != nil {
 				return out, errors.Join(initErr, err)
 			}
@@ -356,7 +361,22 @@ func (s initialStart) StartConfiguredCore(ctx context.Context, c xray.Configured
 	if err := s.owner.Save(); err != nil {
 		return xray.RuntimeStatus{}, err
 	}
-	return s.provider.StartConfiguredCore(ctx, c)
+	status, startErr := s.provider.StartConfiguredCore(ctx, c)
+	// The original provider created this unit in our owned installation
+	// window. Keep a failed start's real result and record any generated unit;
+	// a missing unit after an earlier failure is not synthesized.
+	const unit = "/etc/systemd/system/xray.service"
+	if _, err := os.Lstat(unit); err == nil {
+		if err := os.Chmod(unit, 0644); err != nil {
+			return status, errors.Join(startErr, err)
+		}
+		if err := s.owner.RecordFile(unit); err != nil {
+			return status, errors.Join(startErr, err)
+		}
+	} else if !os.IsNotExist(err) {
+		return status, errors.Join(startErr, err)
+	}
+	return status, startErr
 }
 func shaText(b []byte) string { sum := sha256.Sum256(b); return hex.EncodeToString(sum[:]) }
 func installVerifiedCLI(source, hash string) error {
