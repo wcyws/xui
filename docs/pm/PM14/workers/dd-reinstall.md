@@ -18,21 +18,21 @@ Worker 是一个内聚结果：必要 provider 适配、DD 编排、生产注册
 
 PM assigned `/work/xui/.worktrees/pm14-dd-reinstall-2184`，直属稳定 `SUPERVISOR`。原auto2573已实际换绑至capi `01a16e1a-75c3-7e93-832c-1a7817670cfd`，parent当前 `01a16e15-97c0-7fb1-8666-1edd4ff8b9e6`；前任最新turn `01a16e10-5fa4-7420-a35a-3043365aa34f` 已fresh核自然completed/error=null/idle、空队列并原ID归档complete。原request/result及本任identity/understanding唯一入口为 `/work/xui/.local/supervisor-dd-artifacts-20261024/pm14-2573/`，直属2576已确认实际绑定和以下原区间。原Issue2184/branch/PR2186保持，创建基线clean/pushed29d，产品667已验边界保持，完整DD未delivered/accepted。
 
-唯一Worker仍 `WORKER-PM14-2185` / Issue2185，parent=`PM14-2184`，assigned `/work/xui/.worktrees/worker-pm14-dd-reinstall-2184`，detached小步提交交PM，不另建Role/Issue/branch/PR/worktree。上一任capi `01a16db7-6006-7462-8f79-01fbe50b47c8` 已交667与局部checkpoint2569并登记唯一auto2570；PM已fresh核其对应最新turn自然completed/error=null/idle、空队列、clean detached667，无在途产品/runner/SSH/VM。PM已发布f891合同并沿原2570独占创建/核同任务capi继任 `01a16e2a-41bb-7db2-8f2d-f1b96e281201`，非空first turn41ea、sol/max never/full/parentPM14实际绑定和对应旧任assigned cwd原ID归档已独立核；继任实际fetch/ff取得cdac来源版本并完整回执两文档SHA。唯一request/result、身份/理解及PM机械review使用PM assigned `.local/dd-reinstall/worker-successor-2570/`。不得复用2533/2558结果、重复登记或唤醒旧Worker补新取版ack；实际新绑定/首turn与取版以原2570结果、消息箱和原生核验为准，未发生不预称完成。
+唯一Worker仍 `WORKER-PM14-2185` / Issue2185，parent=`PM14-2184`，assigned `/work/xui/.worktrees/worker-pm14-dd-reinstall-2184`，detached小步提交交PM，不另建Role/Issue/branch/PR/worktree。PM已沿原2570独占创建/核同任务capi继任 `01a16e2a-41bb-7db2-8f2d-f1b96e281201`，非空first turn41ea、sol/max never/full/parentPM14实际绑定和对应旧任assigned cwd原ID归档已独立核；Worker实际取得ad194cab完整合同/README并handled2587，交clean detached0f30881d和checkpoint2588，PM已独立review/亲核本地材料。本次fresh其first41ea自然completed/error=null/idle，无产品/runner/SSH-SFTP/build在途；到界auto2589已登记，当前继任/result均未产生，原请求交唯一PM按下一明确有界段接续。原2570创建request/result、身份/理解和机械review只取PM assigned `.local/dd-reinstall/worker-successor-2570/`；本次实现、原2589决定只取Worker assigned同目录。不得复用2533/2558/2570结果、重登记2589或唤醒旧Worker补新文档ack；实际新绑定/首turn/取版只据对应新结果与原生事实，未发生不预称完成。
 
-两正式Role用capi自有 `/home/capi`、`/home/capi/.codex` 和daemon `/home/capi/.codex/app-server-control/app-server-control.sock`，`gpt-6.1-sol/max`、never/full沿最近已核值，不读/复制root认证，不使用辅助agent。从assigned `docs/README.md` 唯一链启动，Worker route为本文；通信/动作取[WORKFLOW](../../../core/CODEX_ROLE_WORKFLOW.md)，职责/账号/区间/交接取[DELIVERY](../../../core/DELIVERY.md)，Git/GitHub与保全取[GITHUB](../../../core/GITHUB.md)。继任完整读当前原交回包、本文、原v1.3与本次直接补授，核本任区间、own配置/非空turn/按cwd持久列表/直属parent/assigned/HEAD，尽早在原2570目录写identity/understanding；核对应旧turn交回或自然终态、无冲突后finish同一result，实际换绑后报告与取版，不沿用旧release。
+两正式Role用capi自有 `/home/capi`、`/home/capi/.codex` 和daemon `/home/capi/.codex/app-server-control/app-server-control.sock`，`gpt-6.1-sol/max`、never/full沿最近已核值，不读/复制root认证，不使用辅助agent。从assigned `docs/README.md` 唯一链启动，Worker route为本文；通信/动作取[WORKFLOW](../../../core/CODEX_ROLE_WORKFLOW.md)，职责/账号/区间/交接取[DELIVERY](../../../core/DELIVERY.md)，Git/GitHub与保全取[GITHUB](../../../core/GITHUB.md)。继任完整读当前原交回包、本文、原v1.3与直接补授，先核创建者给本次的有界区间、own配置/非空turn/按cwd持久列表/直属parent/assigned/HEAD，尽早在对应唯一request/result目录写identity/understanding；原2570只为已发生创建事实，不能作为2589新结果。核对应旧turn交回或自然终态、无冲突后finish同一新result，实际换绑后报告与取得当前合同，不沿用旧release或把下方已到界区间当新段授权。
 
-本任PM区间由直属在原2573 request/result及 `pm-interval-2573.md` 明确，2576确认原安排，不是新增审批或完整验收：
+原2573 PM区间由直属在原2573 request/result及 `pm-interval-2573.md` 明确，2576确认原安排；本地结果/独立review/必要证据与首现场准确缺口owner已交清，现已到界，以下保原创建区间而不授下一现场：
 - scope：沿原auto2573承接PM14-2184与2572已验首本地成果，在原Issue2184/PR2186下管理唯一Worker沿2570同任务capi接续；冻结并集成同一次prepare实际适用输入和modified产物在原一次reboot前私有保存取回的最小本地实现，独立review并亲核必要同次/传输取消证据，交清第一现场可执行条件。
 - end_condition：最小保存取回实现与PM独立review/必要本地证据、第一现场材料或准确缺口及下一owner可交清即反思；实际installer/boot/VM或不同预封输入终验前由直属SUPERVISOR重新确定有界段，无充分续任依据则同任务capi交接。完整DD/独立亲验/正式发行/main/current/catalog/Worker生命周期目标不缩减。
 - review_triggers：新增未授shared start/status/verify/renderer/ValidateTarget/owner/迁移/账本语义，真实disk/boot/network/救援变化、必要证明或返修明显扩大、区间到点或上下文压力/理解偏移。普通现范围选择自主，扩段先取得直属决定，不以目标未完或下级active无限续任。
 
-PM为原2570继任确定本次Worker区间，写入唯一创建request/result；不是另拆prepare/provider专项：
+PM为原2570继任确定的Worker区间已随checkpoint2588交清并触发原auto2589，原创建request/result保留，不是另拆prepare/provider专项或2589新段：
 - scope：承接原Issue2185/完整DD及667已交本地成果，沿原auto2570完成同任务capi实际接续、取得本合同新版本；在下方精确名单内实现原一次prepare实际输入/mod产物的私有保存取回和原生产执行接线，随交最小同次/真实SFTP取消证明、可review提交及第一现场前提或准确缺口。仍无VM grant，不重做已验恢复/panel/provider。
 - end_condition：最小实现、接线、必要同次/取消证据与首现场材料一并交PM可独立review，普通本段返修归原任务；到交清点先反思，由PM决定有界返修或同任务接续，不滚动进入installer/boot/VM、不同预封终验或完整delivered。
 - review_triggers：新未授路径或shared/wire/准入/owner/迁移/账本语义，原prepare/传输事实无法确定，真实disk/boot/network/救援改变，证明/返修明显扩大或理解负担；停相应部分沿Worker→PM，不增加fallback、第二prepare/provider/锁或VM动作。
 
-writer当前none、旧grant耗尽、无新VM grant。Node9ace/Agent1486613/Core1486652/B0/原Debian12 boot仅既有观察；下一现场须直属明确新有界段，PMfresh目标/信任/全成员/保全/排空后发唯一新grant。原2531/2544与Worker2533/2558已结束区间仅按原request/checkpoint版本保历史，不能覆盖本次2573/2570。本次上下文恢复续任只为把已定位的下载覆盖点、私有DD记录与现SFTP配成这一最小实现/review链；到本地结果与现场条件可交清即失效，扩大或理解失稳提前反思，不因完整目标未完延任。
+writer当前none、旧grant耗尽、无新VM grant。Node9ace/Agent1486613/Core1486652/B0/原Debian12 boot仅既有观察；下一现场须直属明确新有界段，PMfresh目标/信任/全成员/保全/排空后发唯一新grant。原2531/2544与Worker2533/2558已结束区间仅按原request/checkpoint版本保历史，不能覆盖原2573/2570。本次下载覆盖点→私有DD记录→同SFTP取消/持久确认→原reboot的续任收益已兑现为0f30881d及PM独立review；本地结果和首现场缺口owner交清即原理由失效，PM据结束条件决定同任务capi交接，不因完整目标未完或子链未归档延任。下一正式PM承接已验结果，并独占沿原2589确定有实际收益的Worker有界段；不为角色创建重复本地证明或启动未授现场。
 
 ## 本段同一次 prepare 产物保存取回
 
@@ -167,7 +167,21 @@ amd64现场与arm64构建分列。测试按实际改变的公开seam选最小有
 
 ## 实际执行与交付材料
 
-下方2531/2533至2572为已发生版本与旧区间的执行证据，按其实际边界复用；当前授权、Role与下一动作只取上方2573/2570两节，不沿历史“本任/待确立区间”扩段。
+当前最小保存取回实现与PM独立本地结论只取下方PM2573/Worker2570及上方原区间到界说明。其后2531/2533至2572为已发生版本与旧区间的执行证据，按实际边界复用；下一授权取直属明确的新区间，不沿历史“本任/待确立区间”扩段。
+
+### PM2573 同次产物保存取回独立本地review
+
+PM完整独立审ad194cab→0f30881d的12个允许文件及实际provider调用，逐项核原件/日志/构建产物SHA-size-mode，ff集成原分支；完整结论和原件入口为PM assigned `.local/dd-reinstall/capi-scope-2573/PM-review-0f30881d/review.json`。原七helper、debian.cfg460b、Node/Web/Agent/shared及原VM工具入口未变，完整采用及权限/known prepare/原record/同Download/取消/一次reboot链已审，无本地返修项，不作完整DD accept。
+
+本人以未运行私有basis创建每case新的0600 DB/WAL/SHM-key/早-final包副本，11条DD及实际HTTP(S)/curl/索引/ar-tar/mod/cpio/wrapper切片通过；每个选中URL一次，未选firmware/EFI/包零下载。归档143360B、raw39/modified54成员、同原wrapper关联/manifest/helper-preseed-marker/实际trans变换匹配，原mode和私有副本mode分列。rdisc6/ELF为空、driver是fixture，实际ABI/RA/网络/boot仍需本题下一有界现场。
+
+四个真实normal HTTP/同SQLite/单Dispatcher/原provider/认证SSH-SFTP case亲跑通过：成功prepare1/download1/reboot1；传输中取消保2097152B部分原件和原known prepare，原Task durable failed、reboot未attempt。新同DB-key Controller startup/GET零Node，原latest显式resume只下载同archive、prepare仍1/reboot总1，SHA/size/Retrieved持久先于reboot，旧Task及部分文件保持。确认持久化内取消保cause/零reboot和取回后Trust变化零reboot另由最小DD调用核验；private路径/SHA/产物未进入public Task。
+
+旧Bundle为PM独立从ad194cab九Git原件重建的bff2de5d…da9a，实际ResumeDDTask核未attempt拒绝409且零新增Task/Node，attempted unknown不重prepare/不重绑；旧reboot/finalSystem artifact-free继续原首次import1，原Alignment含EstablishedAt/贡献及旧Task历史保持、下一次不重放，缺Alignment零Node及unknown仅原ID只读。Node installer/archive contents/最终OS/Bootstrap仍隔离fixture，恢复停verify/partial，不冒不同预封终验或真实新贡献。
+
+正常Controller构建为Go1.27.1、VCS0f30881d/modified=false、产物私有0700；未变667正常SPA/组件与Node/Agent按原版本复用。全部未运行basis六件SHA-size仍一致；原迁移7vs13、三个Bootstrap失败与不存在入口invalid保原结论，不冒全包PASS。首现场准确材料/缺口/owner取本review和Worker `first-site.md`：正常首次DD接受会自动沿一次prepare/reboot/Bootstrap/restore到自然结果，新grant须覆盖该链。
+
+本任反思触发为原2573结束条件已达到，原具体耦合收益已落实，无必须跨未授installer/boot/VM或不同预封终验的控制权/充分续任收益，决定同任务capi交接。下一正式PM沿原Task取本已验结果，直属先给新有界段，PM独占管理原Worker2589接续、fresh保全/信任/Source-allmembers/Binding-B/排空后发唯一新grant；.22原用户许可复用。完整DD/正式发行/main/current/catalog及全生命周期保持未delivered/accepted。
 
 ### Worker2570 同次prepare私有产物保存取回
 
