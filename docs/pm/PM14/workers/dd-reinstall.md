@@ -192,11 +192,21 @@ PM另独立解析原Debian12/amd64 upstream initrd cb24a28a的CPIO并对rdisc6�
 
 入口为 `XUI_DD_LOCAL_INPUT=/absolute/path/to/fresh-isolated-input.json go test ./internal/controller/app -run '^TestDDReinstallPreparedRestoreContinuation$' -count=1 -v`；输入shape沿下方原生产装配，运行过的DB副本不复用。原装配用另一个新副本复跑 `TestDDReinstallProductionComposition` 通过，DD/backup包通过。扩检Bootstrap有三条未变SSH集成用例失败；以精确15e2cb1c原DD/node_restore文件的Go overlay定向复现相同失败，原测试/生产文件不改，日志取 `domain-tests.log`、`bootstrap-baseline/test.log`。PM已记的迁移基线仍保持，不冒全包PASS。
 
-两旧恢复panel的精确三文件私有patch、原SHA及三虚拟文件TypeScript零错误在 `panel-request-gate/`；PM已完整审提案并沿Supervisor2566取得上方两现存文件窄权。此时提案尚未应用，不以虚拟typecheck冒实际生产接线证明；唯一Worker须取新合同版本后实施，原Cancel/file/source/token/mounted隔离与实际settle释放保持。现场产物/首次真实最终系统与changed-key、新贡献/正常中断、PM不同预封输入独立亲验仍未交，不扩大本任有限本地review。
+两旧恢复panel的精确三文件私有patch、原SHA及三虚拟文件TypeScript零错误在 `panel-request-gate/`；PM已完整审提案并沿Supervisor2566取得上方两现存文件窄权。这是取5054858e前的提案记录，虚拟typecheck不代表实际生产接线；取版后的实际实施见下方本任段。原Cancel/file/source/token/mounted隔离与实际settle释放保持。现场产物/首次真实最终系统与changed-key、新贡献/正常中断、PM不同预封输入独立亲验仍未交，不扩大本任有限本地review。
 
 PM已完整独立review并ff集成 `168ef2acfcaca5e515d78ccd8ecd3c46f20a5658` 的四文件差量。原Node producer在prepared/alignment保存原candidate/preparation和排空事实，import前保存installing/install；本次只消费这些原事实与同一Alignment，不改producer/shared/账本。PM另建新的私有DB/WAL/SHM副本，亲跑同一本地provider/HTTP—同SQLite—单Dispatcher首次import：root `1c1016385ae02d902dca400e3b9d1a1f`、resume `38c282743a0acbf82df12ad19beaa7e2`，prepare1/import1，原basis（含EstablishedAt）与贡献记录保持；后续显式resume不重放，缺Alignment零Node调用，unknown只读原ID一次且零上传。原始结果在PM `capi-scope-2531/prepared-restore-PM-local/prepared-restore-result.json`，副本来源/字节与权限见同目录 `readonly-copies.json`。
 
 PM的DD/backup检查、该新副本用例和Controller构建通过，Go1.27.1、Controller VCS168/modified=false，结果取 `capi-scope-2531/PM-checks-168/results.json`。Node命令及先前最终OS/Bootstrap是隔离fixture，最终停verify/partial；本地首次import不冒真实VM prepare/import、完整DD或PM不同预封输入终验。1999的SPA/Node/Agent结果按未变源码复用，原app迁移/Bootstrap失败边界保留，不冒全包PASS。原运行过的DB副本不用于重启首次DD。
+
+### Worker2558 System既有请求门实际接线
+
+本任实际fetch/read `5054858ebcf7897197b2333c0b3e34f3b1495894` 的正式Role/当前有限段、精确名单/执行段及PM14 DD current，正常merge为 `53119a783b367280e8c6bc7ab3f855692383ff9f`，保39286d51、168、1999和首1cd68全部历史，仍原detached任务。两文档原件/SHA、集成SHA和回执2568在 `worker-successor-2558/contract-5054858e/receipt.json`；v1.3/SHA与2552不变。按PM明确的新有限本地实施/材料段续任，具体收益、失效点和终点保存在 `continuation-basis.md`，不因新文件权自动滚动现场。
+
+只实施Supervisor2566/PM核过的328行私有patch，SHA256 `2ed8c8ecc7ce1c0b0958bffe2d091d26da1ee9311ccefd5d87216c9426211e3b`，三个生产文件字节与该提案完整文件相等。两个恢复panel通过可选pending/beginRequest同步取得System现有pending，取得失败零API；每个原async仅在实际Promise settle的finally归还本次占用，请求按钮结合pending。原busy、File/预检/Cancel、source/token/mounted/Node隔离保持，独立consumer不必传请求门，Controller不依赖Node选择。Cancel、来源/Node变化或卸载只使迟到结果失效，不提前归还；不增hook/另一锁/owner、API/wire/公共Task语义或业务删除。
+
+只在既有 `web/tests/SystemPage.component.test.mjs` 增本次最小实际消费者证据：Node预检同tick阻断DD/Controller/旧System，Cancel及原Node面板卸载后仍待原Promise settle，迟到预检不回填；DD和原apt请求分别阻断两恢复面板；DD接受queued后请求门释放；Controller下载不依赖Node，source ABA/新Node选择不能提前释放，迟到下载不回填。该组件、原NodeDD组件、独立Controller恢复组件和REST合同检查通过，生产typecheck通过，日志在 `worker-successor-2558/panel-5054858e/`。不以虚拟typecheck代实际接线，不另建矩阵/平台。
+
+正常SPA/Controller生产构建沿原 `web/build-production.sh`；实际最终源码H、Go1.27.1、产物摘要及VCS信息以本任 `build-5054858e/build-manifest.json` 和 `checkpoint.json` 为准。Node/Agent源码未变，复用原真实构建，不重做168/provider成果、不冒全包PASS或新发行。首正常DD现场材料为本任 `first-site.md`、`first-site-start.example.json` 和 `first-site-reference-reading.json`：初次接受后prepare成功即一次reboot，原raw输入/逐包udeb及firmware/条件EFI缺同次保存取回点是具体producer缺口，仅交材料；不新增Task gate、installer/network patch或提前VM取证。当前writer none/无新grant，完整DD、正常中断/新贡献和PM不同预封输入独立亲验仍未交；本段结果/材料可review即反思，由PM定下一有界段或同任务capi接续。
 
 ### Worker2533 首本地生产接缝
 

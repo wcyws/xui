@@ -508,6 +508,100 @@ try {
   assert.equal(read.read.signal.aborted, true);
   await act(async () => read.settle({ ok: true, value: readyCleanup(read.read.selection) }));
   assert.equal(cleanups.length, finalCount);
+
+  // The two recovery consumers use the existing System request window. Abort,
+  // Node unmount and source ABA invalidate results but cannot settle a Promise.
+  {
+    const deferred = () => { let resolve; const promise = new Promise(r => { resolve = r; }); return { promise, resolve }; };
+    const previewRequest = deferred(), ddRequest = deferred(), aptRequest = deferred(), controllerRequest = deferred();
+    const calls = { preview: 0, node: 0, controller: 0, apt: 0, dd: 0 };
+    const failure = message => ({ ok: false, error: { phase: 'network', cause: 'unreachable', message } });
+    const file = new File(['component fixture only'], 'node-original.tar.gz', { type: 'application/gzip' });
+    const ddInput = { os_version: '13', target_disk: '/dev/vda', bootstrap: { node_release: 'v0.1.5', core: { type: 'xray', version: '26.9.9', api_address: '127.0.0.1:10085' } }, confirm: true };
+    const ddTask = { id: 'shared-dd-accepted', kind: 'node.dd', node_id: node.id, status: 'queued', phase: 'capture', progress: 0, created_at: node.createdAt, updated_at: node.updatedAt,
+      payload: { node_id: node.id, root_task_id: 'shared-dd-accepted', installation_id: 'shared-installation', options: ddInput, phase: 'capture', outcome: 'queued', missing_interval: 'fixture has no real cut', continuation: 'explicit_confirmation_required', continue_without_backup: false,
+        attempts: Object.fromEntries(['capture', 'freeze', 'prepare', 'reboot', 'bootstrap', 'restore'].map(name => [name, { id: 'shared-dd-accepted', attempted: false, completed: false, outcome: '' }])) } };
+    let previewSignal, controllerSignal;
+    const source = { ...client,
+      listNodes: async () => ({ ok: true, value: [node, { ...node, id: 'node/beta', alias: 'Beta' }] }),
+      previewNodeRestore: (id, value, signal) => { calls.preview += 1; assert.equal(id, node.id); assert.equal(value, file); previewSignal = signal; return previewRequest.promise; },
+      backupNode: async () => { calls.node += 1; return failure('current-node-download'); },
+      backupController: signal => { calls.controller += 1; controllerSignal = signal; return controllerRequest.promise; },
+      runAptUpdate: () => { calls.apt += 1; return aptRequest.promise; },
+      ddNode: (id, value) => { calls.dd += 1; assert.equal(id, node.id); assert.deepEqual(value, ddInput); return ddRequest.promise; },
+    };
+    const wrap = api => React.createElement(ApiProvider, { client: api }, React.createElement(SystemPage));
+    const view = () => JSON.stringify(renderer.toJSON());
+    const sharedAptButton = () => button('刷新 apt 索引') ?? button('正在提交…');
+    const fillDD = async () => {
+      for (const [id, value] of [['dd-os', '13'], ['dd-disk', '/dev/vda'], ['dd-release', 'v0.1.5'], ['dd-core', '26.9.9'], ['dd-api', '127.0.0.1:10085']]) {
+        await act(async () => renderer.root.findByProps({ id }).props.onChange({ target: { value } }));
+      }
+      await act(async () => button('核对重装影响').props.onClick());
+    };
+    await act(async () => { renderer = TestRenderer.create(wrap(source)); });
+    await act(async () => select().props.onChange({ target: { value: node.id } }));
+    await fillDD();
+    await act(async () => renderer.root.findByProps({ id: 'node-recovery-file' }).props.onChange({ target: { files: [file] } }));
+    const confirmBeforePreview = button('确认 DD').props.onClick;
+    const controllerBeforePreview = button('下载 Controller 备份包').props.onClick;
+    const aptBeforePreview = sharedAptButton().props.onClick;
+    await act(async () => {
+      const preview = button('预检 Node 备份包').props.onClick;
+      preview(); preview(); controllerBeforePreview(); aptBeforePreview(); confirmBeforePreview();
+    });
+    assert.deepEqual(calls, { preview: 1, node: 0, controller: 0, apt: 0, dd: 0 }, 'same-tick contenders send zero API requests');
+    for (const name of ['下载 Controller 备份包', '下载 Node 备份包']) assert.equal(button(name).props.disabled, true, name);
+    assert.equal(sharedAptButton().props.disabled, true);
+    await act(async () => button('取消 Node 预检').props.onClick());
+    assert.equal(previewSignal.aborted, true);
+    await act(async () => { button('下载 Node 备份包').props.onClick(); controllerBeforePreview(); aptBeforePreview(); confirmBeforePreview(); });
+    await act(async () => select().props.onChange({ target: { value: 'node/beta' } }));
+    await act(async () => { button('下载 Node 备份包').props.onClick(); button('下载 Controller 备份包').props.onClick(); sharedAptButton().props.onClick(); });
+    assert.deepEqual(calls, { preview: 1, node: 0, controller: 0, apt: 0, dd: 0 }, 'Cancel and original Node panel unmount keep the unsettled request window');
+    await act(async () => previewRequest.resolve(failure('late-node-preview')));
+    assert.doesNotMatch(view(), /late-node-preview/);
+    assert.equal(button('下载 Node 备份包').props.disabled, false);
+
+    await act(async () => select().props.onChange({ target: { value: node.id } }));
+    await fillDD();
+    const confirm = button('确认 DD').props.onClick, nodeBeforeDD = button('下载 Node 备份包').props.onClick;
+    const controllerBeforeDD = button('下载 Controller 备份包').props.onClick, aptBeforeDD = sharedAptButton().props.onClick;
+    await act(async () => { confirm(); confirm(); nodeBeforeDD(); controllerBeforeDD(); aptBeforeDD(); });
+    assert.deepEqual(calls, { preview: 1, node: 0, controller: 0, apt: 0, dd: 1 }, 'DD excludes both recovery consumers and the original System action');
+    for (const name of ['下载 Node 备份包', '下载 Controller 备份包']) assert.equal(button(name).props.disabled, true, name);
+    assert.equal(sharedAptButton().props.disabled, true);
+    await act(async () => ddRequest.resolve({ ok: true, value: ddTask }));
+    assert.match(view(), /shared-dd-accepted.*queued/);
+    assert.equal(button('下载 Node 备份包').props.disabled, false, 'a queued background Task does not retain the HTTP request window');
+    const nodeBeforeApt = button('下载 Node 备份包').props.onClick, controllerBeforeApt = button('下载 Controller 备份包').props.onClick;
+    await act(async () => { sharedAptButton().props.onClick(); nodeBeforeApt(); controllerBeforeApt(); button('核对重装影响').props.onClick(); });
+    assert.deepEqual(calls, { preview: 1, node: 0, controller: 0, apt: 1, dd: 1 }, 'the original System request excludes both panels and DD');
+    for (const name of ['下载 Node 备份包', '下载 Controller 备份包', '核对重装影响']) assert.equal(button(name).props.disabled, true, name);
+    await act(async () => aptRequest.resolve(failure('current-apt')));
+    await act(async () => button('下载 Node 备份包').props.onClick());
+    assert.equal(calls.node, 1, 'the next real request is admitted after the Promise settles');
+
+    await act(async () => select().props.onChange({ target: { value: '' } }));
+    assert.equal(button('下载 Controller 备份包').props.disabled, false, 'Controller recovery does not require a selected Node');
+    await act(async () => { const download = button('下载 Controller 备份包').props.onClick; download(); download(); });
+    assert.equal(calls.controller, 1);
+    await act(async () => renderer.update(wrap({ ...source })));
+    await act(async () => renderer.update(wrap(source)));
+    assert.equal(controllerSignal.aborted, true);
+    await act(async () => select().props.onChange({ target: { value: node.id } }));
+    await act(async () => {
+      button('下载 Controller 备份包').props.onClick(); button('下载 Node 备份包').props.onClick(); sharedAptButton().props.onClick(); button('核对重装影响').props.onClick();
+    });
+    assert.deepEqual(calls, { preview: 1, node: 1, controller: 1, apt: 1, dd: 1 }, 'source ABA and a new Node choice do not release the original Controller Promise');
+    assert.equal(button('下载 Controller 备份包').props.disabled, true);
+    await act(async () => controllerRequest.resolve(failure('late-controller-download')));
+    assert.doesNotMatch(view(), /late-controller-download/);
+    assert.equal(button('下载 Controller 备份包').props.disabled, false);
+    assert.equal(button('下载 Node 备份包').props.disabled, false);
+    await act(async () => renderer.unmount());
+    console.log('System request window: DD/recovery/System exclusion, Promise settle and late-result isolation verified.');
+  }
   console.log('SystemPage component test: PASS');
 } finally {
   await vite.close();

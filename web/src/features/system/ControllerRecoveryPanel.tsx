@@ -17,7 +17,7 @@ type State = {
 const empty = (source: ApiClient): State => ({ source, file: null, preview: null, confirming: false, operation: null, error: null, task: null });
 
 /** Controller scope deliberately has no Node selection or Node-list dependency. */
-export function ControllerRecoveryPanel() {
+export function ControllerRecoveryPanel({ pending = false, beginRequest }: { pending?: boolean; beginRequest?: () => (() => void) | null } = {}) {
   const client = useApiClient();
   const [stored, setState] = useState<State>(() => empty(client));
   const state = stored.source === client ? stored : empty(client);
@@ -41,10 +41,13 @@ export function ControllerRecoveryPanel() {
     setState(s => ({ ...s, source: client, preview: null, confirming: false, operation: null, error: null }));
   };
   const begin = (operation: State['operation']) => {
+    if (scope.current.busy || pending) return null;
+    const release = beginRequest?.();
+    if (beginRequest && !release) return null;
     scope.current.busy = true;
     const token = ++scope.current.token;
     setState(s => ({ ...(s.source === client ? s : empty(client)), operation, error: null, confirming: false }));
-    return token;
+    return { token, release };
   };
   const finish = (token: number, patch: Partial<State>) => {
     if (!active(token)) return;
@@ -53,47 +56,72 @@ export function ControllerRecoveryPanel() {
   };
   const download = async () => {
     if (scope.current.busy) return;
-    const token = begin('export');
-    abort.current = new AbortController();
-    const result = await client.backupController(abort.current.signal);
-    if (!active(token)) return;
-    if (result.ok) {
-      const url = URL.createObjectURL(result.value.blob);
-      const link = document.createElement('a');
-      link.href = url; link.download = result.value.filename;
-      document.body.appendChild(link); link.click(); link.remove();
-      URL.revokeObjectURL(url);
+    const request = begin('export');
+    if (!request) return;
+    const { token, release } = request;
+    try {
+      abort.current = new AbortController();
+      const result = await client.backupController(abort.current.signal);
+      if (!active(token)) return;
+      if (result.ok) {
+        const url = URL.createObjectURL(result.value.blob);
+        const link = document.createElement('a');
+        link.href = url; link.download = result.value.filename;
+        document.body.appendChild(link); link.click(); link.remove();
+        URL.revokeObjectURL(url);
+      }
+      finish(token, { error: result.ok ? null : result.error });
+    } finally {
+      release?.();
     }
-    finish(token, { error: result.ok ? null : result.error });
   };
   const preview = async () => {
     if (scope.current.busy || !state.file) return;
-    const token = begin('preview');
-    setState(s => ({ ...s, preview: null }));
-    abort.current = new AbortController();
-    const result = await client.previewControllerRestore(state.file, abort.current.signal);
-    finish(token, result.ok ? { preview: result.value } : { error: result.error });
+    const request = begin('preview');
+    if (!request) return;
+    const { token, release } = request;
+    try {
+      setState(s => ({ ...s, preview: null }));
+      abort.current = new AbortController();
+      const result = await client.previewControllerRestore(state.file, abort.current.signal);
+      finish(token, result.ok ? { preview: result.value } : { error: result.error });
+    } finally {
+      release?.();
+    }
   };
   const confirm = async () => {
     if (scope.current.busy || !state.file || !state.preview || !state.confirming) return;
-    const token = begin('restore');
-    // The exact selected File is uploaded again. Preview is not authorization
-    // and no server-side preview cache participates in this operation.
-    const result = await client.restoreController(state.file);
-    finish(token, result.ok ? { task: result.value, preview: null } : { error: result.error, preview: null });
+    const request = begin('restore');
+    if (!request) return;
+    const { token, release } = request;
+    try {
+      // The exact selected File is uploaded again. Preview is not authorization
+      // and no server-side preview cache participates in this operation.
+      const result = await client.restoreController(state.file);
+      finish(token, result.ok ? { task: result.value, preview: null } : { error: result.error, preview: null });
+    } finally {
+      release?.();
+    }
   };
   const readTask = async () => {
     if (scope.current.busy || !state.task) return;
-    const token = begin('read');
-    const result = await client.getTaskRecord(state.task.id);
-    finish(token, result.ok ? { task: result.value } : { error: result.error });
+    const request = begin('read');
+    if (!request) return;
+    const { token, release } = request;
+    try {
+      const result = await client.getTaskRecord(state.task.id);
+      finish(token, result.ok ? { task: result.value } : { error: result.error });
+    } finally {
+      release?.();
+    }
   };
   const busy = state.operation !== null;
+  const requestBusy = busy || pending;
   return <section className="panel controller-recovery" aria-labelledby="controller-recovery-title">
     <h2 id="controller-recovery-title">Controller 备份与恢复</h2>
     <p>下载整个 Controller SQLite 状态和安全配置说明。包包含敏感数据，请妥善保管。</p>
     <p>原加密 key 必须由目标部署单独提供；监听、数据库路径与 TLS PEM 使用目标实例配置。包不包含 key 或 PEM 内容。</p>
-    <button type="button" disabled={busy} onClick={download}>{state.operation === 'export' ? '正在下载…' : '下载 Controller 备份包'}</button>
+    <button type="button" disabled={requestBusy} onClick={download}>{state.operation === 'export' ? '正在下载…' : '下载 Controller 备份包'}</button>
     <label htmlFor="controller-recovery-file">选择原 Controller 备份包</label>
     <input ref={fileInput} id="controller-recovery-file" type="file" accept=".tar.gz,application/gzip" disabled={state.operation === 'restore' || state.operation === 'read'} onChange={event => {
       cancel();
@@ -101,7 +129,7 @@ export function ControllerRecoveryPanel() {
       setState(s => ({ ...s, source: client, file, task: null }));
     }} />
     {state.file ? <p>已选择：{state.file.name} · {state.file.size} bytes</p> : null}
-    <button type="button" disabled={busy || !state.file} onClick={preview}>{state.operation === 'preview' ? '正在预检…' : '预检备份包'}</button>
+    <button type="button" disabled={requestBusy || !state.file} onClick={preview}>{state.operation === 'preview' ? '正在预检…' : '预检备份包'}</button>
     {state.operation === 'preview' ? <button type="button" onClick={cancel}>取消预检</button> : null}
     {state.preview ? <div className="controller-recovery-preview">
       <h3>预检结果</h3>
@@ -121,14 +149,14 @@ export function ControllerRecoveryPanel() {
       <p>Node 当前配置、累计计数、counter-source、本机 A/到期和 ACME 状态保留。恢复后先整轮补账，再检查周期并重新下发 Client 策略；不会隐式 Push 或重置 Node。</p>
       <p>服务会收完旧 HTTP/SSE、Task、轮询和 SSH 后换库。离线或同步失败可能产生 partial/unknown；202 只表示已接受，以同一原 Task 回读为准。关闭页面不会取消已接受的恢复。</p>
       <button type="button" disabled={busy} onClick={cancel}>取消</button>
-      <button type="button" disabled={busy} onClick={confirm}>确认恢复 Controller</button>
+      <button type="button" disabled={requestBusy} onClick={confirm}>确认恢复 Controller</button>
     </div> : null}
     {state.operation === 'restore' ? <p>正在提交恢复，请勿重复提交…</p> : null}
     {state.error ? <><ErrorBlock error={state.error} title="Controller 备份恢复响应未确认" /><p>页面不会自动重发导入。若响应中断，先在 Tasks 检查是否已接受及实际结果。</p></> : null}
     {state.task ? <div className="controller-recovery-task">
       <p>原恢复 Task：{state.task.id} · {state.task.status} · {state.task.phase}</p>
       <a href={`/tasks?task_id=${encodeURIComponent(state.task.id)}`}>查看原恢复任务 {state.task.id}</a>
-      <button type="button" disabled={busy} onClick={readTask}>回读原恢复任务</button>
+      <button type="button" disabled={requestBusy} onClick={readTask}>回读原恢复任务</button>
       <pre>{JSON.stringify(state.task, null, 2)}</pre>
     </div> : null}
   </section>;

@@ -268,6 +268,15 @@ export function SystemPage() {
   const invalidateDD = () => { ddReadToken.current += 1; ddCurrent.current.selection = null; setDDSelection(null); setDDReading(false); };
   useEffect(() => () => { ddReadToken.current += 1; ddCurrent.current.selection = null; }, []);
   const pending = useRef(false);
+  const beginRecoveryRequest = () => {
+    if (!current.current.mounted || pending.current) return null;
+    pending.current = true;
+    setAptState(s => ({ ...s, pending: true }));
+    return () => {
+      pending.current = false;
+      if (current.current.mounted) setAptState(s => ({ ...s, pending: false }));
+    };
+  };
   useEffect(() => { current.current.mounted = true; return () => { current.current.mounted = false; }; }, []);
   const start = async () => {
     if (!selectedNode || pending.current) return;
@@ -507,8 +516,8 @@ export function SystemPage() {
 
   return (
     <SystemPageView
-      controllerRecovery={<ControllerRecoveryPanel />}
-      nodeRecovery={selectedNode ? <NodeRecoveryPanel key={JSON.stringify([selectedNode.id, selectedNode.host, selectedNode.sshPort, selectedNode.credentialId, selectedNode.updatedAt])} node={selectedNode} /> : null}
+      controllerRecovery={<ControllerRecoveryPanel pending={aptState.pending} beginRequest={beginRecoveryRequest} />}
+      nodeRecovery={selectedNode ? <NodeRecoveryPanel key={JSON.stringify([selectedNode.id, selectedNode.host, selectedNode.sshPort, selectedNode.credentialId, selectedNode.updatedAt])} node={selectedNode} pending={aptState.pending} beginRequest={beginRecoveryRequest} /> : null}
       nodeDD={{ ...ddFields, pending: aptState.pending, reading: ddReading, review: selectedDD?.review ?? null, task: ddTask, error: ddError?.source === client && ddError.generation === current.current.generation ? ddError.error : null,
         onOS: osVersion => changeDD({ osVersion }), onDisk: disk => changeDD({ disk }), onRelease: release => changeDD({ release }), onCore: coreVersion => changeDD({ coreVersion }), onAPI: apiAddress => changeDD({ apiAddress }), onTaskID: taskId => changeDD({ taskId }, true), onWithoutBackup: withoutBackup => changeDD({ withoutBackup }),
         onRead: readDD, onReview: () => reviewDD(false), onReviewResume: () => reviewDD(true), onCancel: () => { if (!pending.current) invalidateDD(); }, onConfirm: confirmDD }}
