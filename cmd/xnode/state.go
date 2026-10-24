@@ -32,6 +32,9 @@ func cmdState(args []string) error {
 	if len(args) == 0 {
 		return errors.New("state requires inbox, export, preview, prepare, import, status or cleanup")
 	}
+	if args[0] == "dd-freeze" || args[0] == "dd-freeze-status" {
+		return cmdDDFreezeState(args)
+	}
 	fs := flag.NewFlagSet("state "+args[0], flag.ContinueOnError)
 	fs.SetOutput(stderr)
 	asJSON := fs.Bool("json", false, "return safe execution JSON")
@@ -117,6 +120,202 @@ func cmdState(args []string) error {
 		return errors.New("unknown state command")
 	}
 }
+
+// This receipt belongs to the CLI, outside the Agent's frozen owner. It is
+// deliberately not a new command/IPC contract or an import permission.
+type ddFreezeResult struct {
+	OperationID            string     `json:"operation_id"`
+	NodeID                 string     `json:"node_id"`
+	SourcePackageSHA256    string     `json:"source_package_sha256"`
+	PackageSHA256          string     `json:"package_sha256,omitempty"`
+	Phase                  string     `json:"phase"`
+	Outcome                string     `json:"outcome"`
+	Path                   string     `json:"path,omitempty"`
+	CutAt                  *time.Time `json:"cut_at,omitempty"`
+	CoreStoppedAt          *time.Time `json:"core_stopped_at,omitempty"`
+	CertificateJobsDrained bool       `json:"certificate_jobs_drained"`
+	AgentPIDBefore         int        `json:"agent_pid_before"`
+	AgentStopped           bool       `json:"agent_stopped"`
+	HandlersDrained        bool       `json:"handlers_drained"`
+	OwnerDrained           bool       `json:"owner_drained"`
+	DatabaseClosed         bool       `json:"database_closed"`
+	ErrorCode              string     `json:"error_code,omitempty"`
+}
+
+type ddFreezeRequest struct {
+	SourceFile string                    `json:"source_file"`
+	Captured   command.StateExportResult `json:"captured"`
+	Result     ddFreezeResult            `json:"result"`
+}
+
+func cmdDDFreezeState(args []string) error {
+	fs := flag.NewFlagSet("state "+args[0], flag.ContinueOnError)
+	fs.SetOutput(stderr)
+	asJSON := fs.Bool("json", false, "return private DD receipt")
+	id := fs.String("id", "", "original DD operation ID")
+	file := ""
+	if args[0] == "dd-freeze" {
+		fs.StringVar(&file, "file", "", "validated original Node package")
+	}
+	// DD has one exact input. In particular, repeated flags cannot silently
+	// change the operation or package selected by the Controller.
+	seen := map[string]bool{}
+	for i := 1; i < len(args); i++ {
+		name, _, hasValue := strings.Cut(args[i], "=")
+		if !strings.HasPrefix(name, "--") || seen[name] || (name != "--json" && name != "--id" && !(name == "--file" && args[0] == "dd-freeze")) {
+			return errors.New("invalid or repeated DD state flag")
+		}
+		seen[name] = true
+		if name != "--json" && !hasValue {
+			i++ // flag.Parse checks the actual required value below.
+		}
+	}
+	if err := fs.Parse(args[1:]); err != nil {
+		return err
+	}
+	if !*asJSON || fs.NArg() != 0 || *id == "" || (args[0] == "dd-freeze" && !filepath.IsAbs(file)) {
+		return errors.New("DD state requires --json --id and freeze requires --file ABS")
+	}
+	cfg, err := agent.LoadAgentConfig()
+	if err != nil {
+		return err
+	}
+	if args[0] == "dd-freeze-status" {
+		result, err := readDDFreeze(cfg, *id)
+		return stateReply(result, err)
+	}
+	result, err := freezeDDState(context.Background(), cfg, file, *id)
+	return stateReply(result, err)
+}
+
+func ddFreezeDirectory(cfg agent.AgentConfig, id string) (string, error) {
+	// Reuse the existing operation ID rule, with a separate CLI-local receipt
+	// namespace so a later restore cannot overwrite the freeze attempt.
+	if _, err := events.RestoreDirectory(cfg.StateDBPath, id); err != nil {
+		return "", err
+	}
+	return filepath.Join(cfg.StateDBPath+".dd-freeze", id), nil
+}
+
+func readDDFreeze(cfg agent.AgentConfig, id string) (ddFreezeResult, error) {
+	dir, err := ddFreezeDirectory(cfg, id)
+	if err != nil {
+		return ddFreezeResult{}, err
+	}
+	var request ddFreezeRequest
+	if err := events.ReadJSON(filepath.Join(dir, "request.json"), &request); err != nil {
+		return ddFreezeResult{}, err
+	}
+	if request.Result.OperationID != id {
+		return ddFreezeResult{}, errors.New("DD freeze association differs")
+	}
+	return request.Result, nil
+}
+
+func freezeDDState(ctx context.Context, cfg agent.AgentConfig, file, id string) (out ddFreezeResult, err error) {
+	dir, err := ddFreezeDirectory(cfg, id)
+	if err != nil {
+		return out, err
+	}
+	if _, statErr := os.Stat(dir); statErr == nil || !errors.Is(statErr, os.ErrNotExist) {
+		return out, errors.New("DD freeze already attempted; read original status, do not replay")
+	}
+	p, err := stageStateFile(ctx, cfg, file)
+	if err != nil {
+		return out, err
+	}
+	defer func() { err = errors.Join(err, p.Cleanup()) }()
+	if err = os.MkdirAll(filepath.Dir(dir), 0700); err != nil {
+		return out, err
+	}
+	if err = os.Mkdir(dir, 0700); err != nil {
+		return out, err
+	}
+	r := ddFreezeRequest{SourceFile: file, Result: ddFreezeResult{OperationID: id, NodeID: p.Manifest.NodeID, SourcePackageSHA256: p.SHA256, Phase: "capture", Outcome: "unknown"}}
+	save := func() error { return events.WriteJSON(filepath.Join(dir, "request.json"), r) }
+	defer func() {
+		if err != nil {
+			r.Result.ErrorCode = "node.dd_freeze_failed"
+			err = errors.Join(err, save())
+		}
+		out = r.Result
+	}()
+	r.Result.AgentPIDBefore, err = events.AgentServicePID(ctx)
+	if err != nil {
+		return out, err
+	}
+	if r.Result.AgentPIDBefore <= 0 {
+		return out, errors.New("DD final capture requires the original live Agent")
+	}
+	// An exclusive request and its attempt are durable before the one capture.
+	if err = save(); err != nil {
+		return out, err
+	}
+	payload, _ := json.Marshal(command.StateRequest{RestoreID: id, PackagePath: file})
+	raw, envelope, err := forwardCommand(cfg.IPCSocketPath, command.StateImportCommand, payload)
+	if err != nil {
+		return out, err
+	}
+	if !*envelope.OK {
+		return out, errors.New("original owner did not confirm final capture")
+	}
+	var response command.CommandResponse
+	if err = json.Unmarshal(raw, &response); err != nil {
+		return out, err
+	}
+	if err = json.Unmarshal(response.Data, &r.Captured); err != nil {
+		return out, err
+	}
+	r.Result.Phase, r.Result.Outcome = "stop-agent", "partial"
+	r.Result.CutAt, r.Result.CoreStoppedAt = &r.Captured.CutAt, &r.Captured.CoreStoppedAt
+	r.Result.CertificateJobsDrained = r.Captured.CertificateJobsDrained
+	if err = save(); err != nil {
+		return out, err
+	}
+	// No ordinary owner command may follow capture(true): the owner is frozen.
+	before, err := events.StopAgent(ctx)
+	if err != nil {
+		return out, err
+	}
+	r.Result.AgentStopped, r.Result.HandlersDrained, r.Result.OwnerDrained, r.Result.DatabaseClosed = true, true, true, true
+	r.Result.Phase = "archive"
+	if err = save(); err != nil {
+		return out, err
+	}
+	if before != r.Result.AgentPIDBefore {
+		return out, errors.New("original Agent generation changed during capture")
+	}
+	if !filepath.IsAbs(r.Captured.Path) {
+		return out, errors.New("final capture path unavailable")
+	}
+	var manifest events.RuntimeManifest
+	if err = events.ReadJSON(filepath.Join(r.Captured.Path, "manifest.json"), &manifest); err != nil {
+		return out, err
+	}
+	if manifest.NodeID != r.Result.NodeID || manifest.CutAt.IsZero() || manifest.CoreStoppedAt.IsZero() || !manifest.CutAt.Equal(r.Captured.CutAt) || !manifest.CoreStoppedAt.Equal(r.Captured.CoreStoppedAt) || !r.Captured.CertificateJobsDrained {
+		return out, errors.New("final capture association or stop evidence differs")
+	}
+	final := &events.RuntimePackage{Directory: r.Captured.Path, Database: filepath.Join(r.Captured.Path, "node.db"), Manifest: manifest}
+	if err = events.ValidateContents(ctx, final); err != nil {
+		return out, err
+	}
+	archive, err := events.WriteRuntimePackage(ctx, final)
+	if err != nil {
+		return out, err
+	}
+	r.Result.Path = archive.Path
+	r.Result.PackageSHA256, err = events.FileSHA256(ctx, archive.Path)
+	if err != nil {
+		return out, err
+	}
+	r.Result.Phase, r.Result.Outcome = "complete", "frozen"
+	if err = save(); err != nil {
+		r.Result.Phase, r.Result.Outcome = "archive", "partial"
+		return out, err
+	}
+	return r.Result, nil
+}
+
 func stateReply(value any, cause error) error {
 	raw, err := json.Marshal(value)
 	if err != nil {
