@@ -2,6 +2,8 @@
   "instructions": [
     "Read the current DD contract and acquire the exact single writer grant before using the host. This initial material proves only the first management/package/B0 seam; full DD, browser and post-restore accounting are not implemented here yet.",
     "The PM alone publishes an immutable public release from clean H. Supply that exact explicit tag; Node binaries are downloaded by the real Bootstrap provider. No dev binary is uploaded.",
+    "Before any host operation seal the PM actual publication as --release-binding. Use the six exact public API Asset records keyed by name; bind tag, source_commit H, metadata_commit R and release_id to the PM anonymous evidence, not to an earlier local candidate. Both real resolver plans, receipts and installed binary digests/VCS metadata must agree. The actual Controller build H and its empty product-tree difference from published H are retained for this first seam.",
+    "Use the authorized host-only known_hosts with --known-hosts. The material loads this fixed file and RejectPolicy; it never accepts or writes a new host key. Product key changes still use normal Nodes confirmation and fresh SSH test.",
     "Create independent input and oracle files, then leave them read-only. The proof seals their hashes, preserves every failed run and keeps originals off the target disk before retiring its own source.",
     "Use a caller-owned 0600 Base64 SecretCodec key. Password is read only from the authorized profile and sent only to the original encrypted Credential API. Do not put any secret in these files.",
     "The first source/target run uses the real host systemd and original Bootstrap/restore/ledger providers. Retirement preserves canonical management files, does not reinstall the OS and never creates a second VM or concurrent copy of the contribution identity.",
@@ -65,6 +67,25 @@
     "--core",
     "YOUR_ASSIGNED/.local/dd-reinstall/xray-26.9.9",
     "--node-profile",
-    "/ORIGINAL_AUTHORIZED_PROFILE.json"
-  ]
+    "/ORIGINAL_AUTHORIZED_PROFILE.json",
+    "--release-binding",
+    "YOUR_ASSIGNED/.local/dd-reinstall/actual-pm-release-binding.json",
+    "--known-hosts",
+    "/work/xui/.worktrees/pm14-dd-reinstall-2184/.local/dd-reinstall/vm22-known-hosts"
+  ],
+  "release_binding_shape": {
+    "tag": "ACTUAL_EXPLICIT_TAG",
+    "source_commit": "ACTUAL_PM_SOURCE_H",
+    "metadata_commit": "ACTUAL_PM_METADATA_R",
+    "release_id": "ACTUAL_PUBLIC_API_INTEGER",
+    "assets": {
+      "EACH_OF_SIX_ACTUAL_NAMES": {
+        "id": "ACTUAL_PUBLIC_API_INTEGER",
+        "name": "ACTUAL_NAME",
+        "url": "ACTUAL_FIXED_PUBLIC_DOWNLOAD_URL",
+        "sha256": "ACTUAL_PM_AND_API_SHA256",
+        "size": "ACTUAL_INTEGER"
+      }
+    }
+  }
 }
