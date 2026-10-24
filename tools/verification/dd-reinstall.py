@@ -37,7 +37,7 @@ node_spec.loader.exec_module(node_original)
 # retained with each run; it is proof material, not another product command.
 MANAGEMENT_SOURCE = r'''package main
 import (
- "context"; "encoding/json"; "os"; "path/filepath"; "time"; "errors"
+ "context"; "crypto/sha256"; "encoding/json"; "fmt"; "os"; "path/filepath"; "time"; "errors"
  "github.com/wcyws/xui/internal/controller/app"
  "github.com/wcyws/xui/internal/controller/backup"
  "github.com/wcyws/xui/internal/controller/bootstrap"
@@ -55,6 +55,24 @@ import (
  "github.com/wcyws/xui/internal/controller/telemetry"
  "github.com/wcyws/xui/internal/controller/traffic"
 )
+// Preserve the real SSH result privately before ExecutePlan consumes its safe
+// receipt. This wrapper never retries and returns the original result/error.
+type privateSSHRunner struct {
+ bootstrap.CommandRunner
+ directory string
+ identity map[string]any
+ saveErr error
+}
+func (r *privateSSHRunner) Run(ctx context.Context,nodeID,command string,stdin []byte) (sshtransport.CommandResult,error) {
+ started:=time.Now().UTC()
+ result,err:=r.CommandRunner.Run(ctx,nodeID,command,stdin)
+ record:=map[string]any{"identity":r.identity,"node_id":nodeID,"started_at":started,"finished_at":time.Now().UTC(),"command_sha256":fmt.Sprintf("%x",sha256.Sum256([]byte(command))),"stdin_sha256":fmt.Sprintf("%x",sha256.Sum256(stdin)),"stdout_base64":result.Stdout,"stderr_base64":result.Stderr,"exit_code":result.ExitCode}
+ if err!=nil {record["transport_error"]=err.Error()}
+ raw,e:=json.Marshal(record)
+ if e==nil {e=os.WriteFile(filepath.Join(r.directory,"result.json"),raw,0600)}
+ r.saveErr=e
+ return result,err
+}
 func main() {
  if err:=run(); err!=nil { os.Stderr.WriteString(err.Error()+"\n");os.Exit(1) }
 }
@@ -96,11 +114,16 @@ func run() error {
   for _,actual:=range assets {expected,ok:=published.Assets[actual.Name];if !ok || actual!=expected {return errors.New("resolved asset differs from the sealed PM publication")}}
  }
  if in.CheckOnly {return json.NewEncoder(os.Stdout).Encode(map[string]any{"outcome":"planned","plan_id":plan.ID,"package_sha256":packageSHA,"source_commit":plan.Release.Commit,"metadata_commit":plan.Release.MetadataCommit})}
- service:=bootstrap.NewService(nr,resolver,manager,nil,nil,nil)
+ // Only a newly admitted execution reaches here. A check-only plan creates no
+ // raw-output directory; an existing directory is never overwritten/reused.
+ privateDirectory:=os.Args[2]+".ssh"
+ if err=os.Mkdir(privateDirectory,0700);err!=nil{return err}
+ runner:=&privateSSHRunner{CommandRunner:manager,directory:privateDirectory,identity:map[string]any{"operation_id":in.OperationID,"node_id":plan.NodeID,"plan_id":plan.ID,"source_commit":plan.Release.Commit,"metadata_commit":plan.Release.MetadataCommit,"node_release":plan.Release.Tag,"release_id":plan.Release.ID,"package_sha256":packageSHA}}
+ service:=bootstrap.NewService(nr,resolver,runner,nil,nil,nil)
  result,err:=service.ExecutePlan(ctx,in.OperationID,plan,func(r bootstrap.Result,_ int) error {
   data,e:=json.Marshal(r);if e!=nil{return e};return os.WriteFile(os.Args[2],data,0600)
  })
- if e:=json.NewEncoder(os.Stdout).Encode(result);e!=nil{return e};return err
+ if e:=json.NewEncoder(os.Stdout).Encode(result);e!=nil{return errors.Join(err,runner.saveErr,e)};return errors.Join(err,runner.saveErr)
 }
 '''
 
