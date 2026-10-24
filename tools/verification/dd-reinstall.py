@@ -685,6 +685,7 @@ class FirstRestoreProof(TargetPreviewProof):
         self.restore_id, self.marker_pid = None, None
         self.remote = self.f['remote_root'] + '/first-restore-01'
         self.client_port = self.f['client_port']
+        self.marker_port = self.f['marker_port']
         self.save('official-client.json', json.loads((self.previous / 'official-client.json').read_text()))
         source = self.out / 'pure-f11.go'
         source.write_text(node_original.F11_SOURCE)
