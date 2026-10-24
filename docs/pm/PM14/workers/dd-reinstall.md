@@ -176,6 +176,16 @@ PM另独立解析原Debian12/amd64 upstream initrd cb24a28a的CPIO并对rdisc6�
 
 原2558唯一Worker已实际接续，PM完整核其identity/understanding、native权限/非空turn/持久列表、原parent/assigned/source1999、旧任自然终态/空队列/归档complete，已处理2558/2561；下方2533是前任结果。当前仍在2544有限本地review中核原prepare之后、确定未attempt import的最短消费与两旧恢复面板精确共享pending提案，以及首现场材料的可运行前提。两panel未授只提案；本地fixture、正常请求门和产物不证明实际最终OS/boot、changed-key、完整恢复/新贡献、真浏览器中断或本PM不同预封输入终验。准确缺口/首材料/下一候选交清即反思，不延至现场，writer none/无新grant。
 
+### Worker2558 原prepare之后的首次import
+
+本任实际fetch/read并detached ff集成PM `15e2cb1c9dfb3a358e3650108580301e3f57a805`，保1cd68/1999及原v1.3/SHA和2552边界。DD显式resume继续使用原root/restoreID：只有私有Preparation与Alignment齐全、原import未attempt，且原Node receipt仍为prepared/alignment并已停Agent/handlers/owner/DB、未安装时，才调用 `NodeRecovery.ExecutePreparedRestore` 首次消费。原包重新走stage/ValidateTarget、全当前members/services和首次业务前eligibility；原prepare、贡献入账和Alignment（含EstablishedAt）保持，不重做，仍只有原provider一次WithRecovery。installing持久回调先记import attempt，再调用原import；已attempt/unknown或缺原件只读原ID，不从旧payload重建准入，不改public恢复/共享校验或账本语义。
+
+最小实际证据在assigned `.local/dd-reinstall/worker-successor-2558/`：`prepared-restore-red/test.log` 在1999产品行为上复现prepare1/import0、dd.restore_original_unknown；`prepared-restore-final/input.json` 和 `prepared-restore-result.json` 使用另一份原DB/key/完整包副本，真实原prepare/alignment后故意让SFTP plan上传失败，HTTP显式resume首次import1/prepare仍1，原basis/贡献记录相等，下一次显式resume不重放。缺Alignment零Node调用；unknown receipt只读一次原ID且零上传/prepare/import。最终遥测fixture不可用时停verify/partial，不称DD完成。先前installer/最终OS/Bootstrap事实和Node命令回执是隔离fixture，本任无VM动作。
+
+入口为 `XUI_DD_LOCAL_INPUT=/absolute/path/to/fresh-isolated-input.json go test ./internal/controller/app -run '^TestDDReinstallPreparedRestoreContinuation$' -count=1 -v`；输入shape沿下方原生产装配，运行过的DB副本不复用。原装配用另一个新副本复跑 `TestDDReinstallProductionComposition` 通过，DD/backup包通过。扩检Bootstrap有三条未变SSH集成用例失败；以精确15e2cb1c原DD/node_restore文件的Go overlay定向复现相同失败，原测试/生产文件不改，日志取 `domain-tests.log`、`bootstrap-baseline/test.log`。PM已记的迁移基线仍保持，不冒全包PASS。
+
+两旧恢复panel仍未授写；精确三文件私有patch、原SHA及三虚拟文件TypeScript零错误在 `panel-request-gate/`，只提案共用System现pending，在实际Promise settle的finally释放，旧Cancel/file/source/token/mounted隔离保持。现场产物/首次真实最终系统与changed-key、新贡献/正常中断、PM不同预封输入独立亲验仍未交，不扩大本任有限本地review。
+
 ### Worker2533 首本地生产接缝
 
 本次源码以实际取得的1371e2b00cb7d711f74a34be42115a42f4686b12为基线，原v1.3/SHA与本任区间保持；mockApiClient只加decision2552提案的三行。可review提交、程序/SPA产物摘要和准确运行入口交在Worker原 `.local/dd-reinstall/worker-successor-2533/checkpoint.json`，由原PM审查，不是新的合同权威。
@@ -207,7 +217,7 @@ bash web/build-production.sh
 
 - 尚未准备真实installer，Debian13/arm64、mod后工具、网络/驱动/GRUB和最终OS未验。代码已有实际kernel/initrd URL和最终hash receipt，udeb/firmware/条件EFI各运行输入的完整来源/摘要仍须补；mirror/current可变部分未固定。
 - 正常Controller中断及原GET/显式继续已在本地装配核，完整DD的真浏览器/真机中断、新贡献与旧段去重、不同预封输入终验未交。
-- 原restore preparation已attempt而import尚未attempt时，当前DD只核原restore receipt，不能完整接续到首次import；必须保原prepare/alignment与账本事实，在原授权provider范围补最短安全续行并验证，不重prepare/import或拿旧unknown补managed。
+- 2533交清时原restore preparation已attempt而import尚未attempt只能读receipt；本任2558已按上节补原已知prepared/alignment且未attempt import的首次消费及最小本地证据，真实现场接续仍未验，不拿旧unknown补managed。
 - DD已复用SystemPage原pending；旧NodeRecoveryPanel和ControllerRecoveryPanel仍各持独立busy，未纳入该pending，不把DD/原System动作验证说成所有恢复面板互斥。需要一并接入时先向PM给精确额外文件反证，不加页面独立锁冒互斥。
 
 下一接续点先由PM完成首提交/spec/产物及这些缺口的有限本地review，再明确Worker下一有界段。首现场候选必须先闭合上述installer/安全继续前提，PM→Supervisor核区间、PM fresh确认原active Node/无并发/目标disk与访问条件，另绑定实际新Task/installation_id、可信H/R与原包并发唯一新grant；当前writer none，全部旧grant耗尽，无VM mutation。原Node/全成员/Binding/B/账本/原件及PM私人输入保持，本段不delivered。

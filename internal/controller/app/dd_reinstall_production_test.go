@@ -18,6 +18,7 @@ import (
 	"net/url"
 	"os"
 	"path/filepath"
+	"reflect"
 	"strconv"
 	"strings"
 	"sync"
@@ -31,9 +32,22 @@ import (
 	"github.com/wcyws/xui/internal/controller/bootstrap"
 	"github.com/wcyws/xui/internal/controller/dd"
 	"github.com/wcyws/xui/internal/controller/nodes"
+	storecore "github.com/wcyws/xui/internal/controller/store/core"
+	storetasks "github.com/wcyws/xui/internal/controller/store/tasks"
 	"github.com/wcyws/xui/internal/node/events"
 	"golang.org/x/crypto/ssh"
 )
+
+type ddLocalInput struct {
+	Database string            `json:"database"`
+	KeyFile  string            `json:"key_file"`
+	Early    string            `json:"early_package"`
+	Final    string            `json:"final_package"`
+	NodeID   string            `json:"node_id"`
+	Release  bootstrap.Release `json:"release"`
+	Options  dd.Options        `json:"options"`
+	Evidence string            `json:"evidence_directory"`
+}
 
 // The opt-in input is a caller-owned COPY of a DB/key and two complete packages.
 // Only the loopback fixture's Node endpoint/trust is changed. Build/StartController,
@@ -45,16 +59,7 @@ func TestDDReinstallProductionComposition(t *testing.T) {
 	if path == "" {
 		t.Skip("set XUI_DD_LOCAL_INPUT to isolated DB/key/package copies; never use a live Controller DB")
 	}
-	var input struct {
-		Database string            `json:"database"`
-		KeyFile  string            `json:"key_file"`
-		Early    string            `json:"early_package"`
-		Final    string            `json:"final_package"`
-		NodeID   string            `json:"node_id"`
-		Release  bootstrap.Release `json:"release"`
-		Options  dd.Options        `json:"options"`
-		Evidence string            `json:"evidence_directory"`
-	}
+	var input ddLocalInput
 	raw, err := os.ReadFile(path)
 	if err != nil || json.Unmarshal(raw, &input) != nil || input.Database == "" || input.NodeID == "" || input.Evidence == "" {
 		t.Fatal("external isolated input required")
@@ -300,6 +305,249 @@ func TestDDReinstallProductionComposition(t *testing.T) {
 	}
 }
 
+// Only the prior DD install/bootstrap facts are arranged here. The initial
+// restore really runs the original provider through SSH/SFTP and fails the plan
+// upload after preparation/alignment. HTTP resume must perform the first import
+// with that exact basis, without a second prepare or contribution ingestion.
+// Neither the arranged final system nor Node receipts prove a real VM install.
+func TestDDReinstallPreparedRestoreContinuation(t *testing.T) {
+	path := os.Getenv("XUI_DD_LOCAL_INPUT")
+	if path == "" {
+		t.Skip("set XUI_DD_LOCAL_INPUT to isolated DB/key/package copies")
+	}
+	var input ddLocalInput
+	raw, err := os.ReadFile(path)
+	if err != nil || json.Unmarshal(raw, &input) != nil {
+		t.Fatal("external isolated input required")
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), 60*time.Second)
+	defer cancel()
+	cfg := ControllerConfig{DatabasePath: input.Database, DatabaseBusyTimeout: 5 * time.Second, SecretKeyFile: input.KeyFile}
+	db, err := OpenControllerDB(ctx, cfg)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer db.Close()
+	if _, err = RunControllerMigrations(ctx, db); err != nil {
+		t.Fatal(err)
+	}
+	codec, err := LoadControllerSecretCodec(cfg)
+	if err != nil {
+		t.Fatal(err)
+	}
+	fixture := ddStartLocalSSH(t, input.NodeID, input.Early, input.Final)
+	fixture.mu.Lock()
+	fixture.restoreEnabled = true
+	fixture.mu.Unlock()
+	oldTransport := http.DefaultTransport
+	defer func() { http.DefaultTransport = oldTransport }()
+	build := func(server *ddLocalHTTPServer) *Controller {
+		http.DefaultTransport = oldTransport
+		c, err := BuildController(Dependencies{DB: db, SecretCodec: codec, SPA: http.NotFoundHandler(), HTTPServer: server, NodePollingScheduler: &buildControllerScheduler{}})
+		http.DefaultTransport = ddReleaseFixture(input.Release, oldTransport)
+		if err != nil {
+			t.Fatal(err)
+		}
+		return c
+	}
+	c := build(&ddLocalHTTPServer{ready: make(chan struct{})})
+	host, portText, _ := net.SplitHostPort(fixture.listener.Addr().String())
+	port, _ := strconv.Atoi(portText)
+	if _, err = c.Services.NodeUpdater.UpdateNode(ctx, input.NodeID, nodes.UpdateNodePatch{Host: &host, SSHPort: &port}); err != nil {
+		t.Fatal(err)
+	}
+	observed, err := c.connectionManager.ObserveHostKey(ctx, input.NodeID)
+	if err != nil {
+		t.Fatal(err)
+	}
+	trust, err := c.nodeRepository.ReadSSHTrust(ctx, input.NodeID)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err = c.Services.NodeHostKeyConfirmer.ConfirmHostKey(ctx, input.NodeID, nodes.ConfirmHostKeyInput{ExpectedVersion: trust.Version, Endpoint: observed.Endpoint, Algorithm: observed.Algorithm, Fingerprint: observed.Fingerprint}); err != nil {
+		t.Fatal(err)
+	}
+	if _, err = c.Services.NodeSSHTester.TestNodeSSH(ctx, input.NodeID); err != nil {
+		t.Fatal(err)
+	}
+	c.dispatcher.Start(ctx)
+	first, err := c.nodeDD.StartDD(ctx, input.NodeID, input.Options)
+	if err != nil {
+		c.dispatcher.Shutdown()
+		t.Fatal(err)
+	}
+	fixture.releaseOnce.Do(func() { close(fixture.release) })
+	taskStore := storetasks.NewRepository(db, storecore.NewTransactor(db))
+	for {
+		observed, readErr := taskStore.Get(ctx, first.ID)
+		if readErr != nil || observed.Status == contracttask.StatusFailed || ctx.Err() != nil {
+			break
+		}
+		time.Sleep(10 * time.Millisecond)
+	}
+	c.dispatcher.Shutdown()
+	var result dd.Result
+	json.Unmarshal(first.Payload, &result)
+	file, err := os.Open(input.Final)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var original backup.NodeRestoreResult
+	_, restoreErr := c.nodeRecovery.ExecuteRestore(ctx, input.NodeID, result.Attempts.Restore.ID, file, func(value backup.NodeRestoreResult) error { original = value; return nil })
+	file.Close()
+	if restoreErr == nil || original.Preparation == nil || original.Alignment == nil || original.Installed != nil || fixture.imports() != 0 {
+		t.Fatalf("expected original preparation/alignment before failed plan upload: %v", restoreErr)
+	}
+	// Missing original alignment cannot authorize a first import. An unknown
+	// Node receipt permits only the one original-ID observation, before upload.
+	unavailable := original
+	unavailable.Alignment = nil
+	calls := fixture.calls()
+	_, err = c.nodeRecovery.ExecutePreparedRestore(ctx, input.NodeID, original.Preparation.RestoreID, nil, unavailable, func(backup.NodeRestoreResult) error { t.Fatal("missing original was consumed"); return nil })
+	if err == nil || fixture.calls() != calls {
+		t.Fatal("missing alignment reached the Node")
+	}
+	fixture.mu.Lock()
+	fixture.restoreReceipt.Outcome = "unknown"
+	fixture.mu.Unlock()
+	_, err = c.nodeRecovery.ExecutePreparedRestore(ctx, input.NodeID, original.Preparation.RestoreID, nil, original, func(backup.NodeRestoreResult) error { t.Fatal("unknown original was consumed"); return nil })
+	if err == nil || fixture.calls() != calls+1 || fixture.imports() != 0 || fixture.restorePrepares() != 1 {
+		t.Fatal("unknown preparation did more than read its original receipt")
+	}
+	fixture.mu.Lock()
+	fixture.restoreReceipt.Outcome = "prepared"
+	fixture.mu.Unlock()
+	plan, err := dd.BuildManagementPlan(ctx, input.NodeID, input.Options.Bootstrap, input.Final, filepath.Dir(input.Database), bootstrap.NewGitHubResolver())
+	if err != nil {
+		t.Fatal(err)
+	}
+	// Save only this isolated fixture's preceding DD facts in its actual plan.
+	planPath := filepath.Join(filepath.Dir(input.Database), "node-dd-plans", first.ID, "plan.json")
+	raw, err = os.ReadFile(planPath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var record map[string]json.RawMessage
+	json.Unmarshal(raw, &record)
+	for _, step := range []*dd.Step{&result.Attempts.Capture, &result.Attempts.Freeze, &result.Attempts.Prepare, &result.Attempts.Reboot, &result.Attempts.Bootstrap} {
+		step.Attempted, step.Completed, step.Outcome = true, true, "complete"
+	}
+	result.Attempts.Restore.Attempted, result.Attempts.Restore.Outcome = true, "partial"
+	result.Outcome, result.Phase, result.ErrorCode = "unknown", "restore", "dd.restore_not_complete"
+	fixture.mu.Lock()
+	fixture.installationID = result.InstallationID
+	fixture.finalSystem, fixture.allowPlanUpload = true, true
+	fixture.mu.Unlock()
+	for key, value := range map[string]any{"result": result, "management": plan, "early_path": input.Early, "final_path": input.Final, "restore_result": original, "restore_preparation_attempted": true, "import_attempted": false} {
+		record[key], _ = json.Marshal(value)
+	}
+	raw, _ = json.Marshal(record)
+	if err = os.WriteFile(planPath, raw, 0600); err != nil {
+		t.Fatal(err)
+	}
+	raw, _ = json.Marshal(result)
+	if err = taskStore.UpdatePayload(ctx, first.ID, raw, "restore", 60); err != nil {
+		t.Fatal(err)
+	}
+	if _, err = taskStore.UpdateStatus(ctx, first.ID, contracttask.StatusFailed, "restore", 60); err != nil {
+		t.Fatal(err)
+	}
+	first, _ = taskStore.Get(ctx, first.ID)
+	if err = c.connectionManager.CloseConnection(input.NodeID); err != nil {
+		t.Fatal(err)
+	}
+	// A new composition cannot reuse the initial in-memory admission.
+	server := &ddLocalHTTPServer{ready: make(chan struct{})}
+	c = build(server)
+	run, stop := context.WithCancel(ctx)
+	done := make(chan error, 1)
+	go func() { done <- StartController(run, c) }()
+	select {
+	case <-server.ready:
+	case err := <-done:
+		stop()
+		t.Fatalf("start: %v", err)
+	case <-ctx.Done():
+		stop()
+		<-done
+		t.Fatal(ctx.Err())
+	}
+	defer func() { stop(); <-done }()
+	request := func(method, path string, body string, want int) contracttask.Task {
+		req, _ := http.NewRequestWithContext(ctx, method, server.server.URL+path, strings.NewReader(body))
+		req.Header.Set("Content-Type", "application/json")
+		resp, err := http.DefaultClient.Do(req)
+		if err != nil {
+			t.Fatal(err)
+		}
+		defer resp.Body.Close()
+		var envelope struct {
+			Data contracttask.Task `json:"data"`
+		}
+		if resp.StatusCode != want || json.NewDecoder(resp.Body).Decode(&envelope) != nil {
+			t.Fatalf("%s %s: status=%d", method, path, resp.StatusCode)
+		}
+		return envelope.Data
+	}
+	calls = fixture.calls()
+	request("GET", "/api/v1/tasks/"+first.ID, "", 200)
+	if fixture.calls() != calls {
+		t.Fatal("GET replayed a Node operation")
+	}
+	resume := request("POST", "/api/v1/tasks/"+first.ID+"/dd/resume", `{"confirm":true}`, 202)
+	wait := func(id string) contracttask.Task {
+		for {
+			task, err := taskStore.Get(ctx, id)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if task.Status == contracttask.StatusFailed || task.Status == contracttask.StatusSuccess {
+				return task
+			}
+			select {
+			case <-ctx.Done():
+				t.Fatal(ctx.Err())
+			case <-time.After(10 * time.Millisecond):
+			}
+		}
+	}
+	completed := wait(resume.ID)
+	if fixture.imports() != 1 || fixture.restorePrepares() != 1 {
+		json.Unmarshal(completed.Payload, &result)
+		t.Fatalf("prepared DD resume must import once without reprepare: imports=%d prepares=%d phase=%s code=%s", fixture.imports(), fixture.restorePrepares(), result.Phase, result.ErrorCode)
+	}
+	fixture.mu.Lock()
+	importPlan := fixture.importPlan
+	fixture.mu.Unlock()
+	if !reflect.DeepEqual(importPlan.Basis, *original.Alignment) || importPlan.RestoreID != original.Preparation.RestoreID || importPlan.PackageSHA256 != original.Source.PackageSHA256 {
+		t.Fatal("first import changed original basis/association")
+	}
+	raw, _ = os.ReadFile(planPath)
+	json.Unmarshal(raw, &record)
+	var continued backup.NodeRestoreResult
+	json.Unmarshal(record["restore_result"], &continued)
+	if !reflect.DeepEqual(continued.Contributions, original.Contributions) || !reflect.DeepEqual(continued.Alignment, original.Alignment) {
+		t.Fatal("continuation recomputed original alignment or ingested contributions again")
+	}
+	json.Unmarshal(completed.Payload, &result)
+	if completed.Status != contracttask.StatusFailed || result.Phase != "verify" || result.Outcome != "partial" {
+		t.Fatal("fixture without telemetry must not claim complete DD")
+	}
+	next := request("POST", "/api/v1/tasks/"+resume.ID+"/dd/resume", `{"confirm":true}`, 202)
+	wait(next.ID)
+	if fixture.imports() != 1 || fixture.restorePrepares() != 1 {
+		t.Fatal("later explicit continuation replayed an attempted operation")
+	}
+	preserved, _ := taskStore.Get(ctx, first.ID)
+	if !bytes.Equal(preserved.Payload, first.Payload) {
+		t.Fatal("original failed Task history changed")
+	}
+	raw, _ = json.MarshalIndent(map[string]any{"proof_boundary": "real local restore provider/HTTP/SQLite/Dispatcher/SSH-SFTP; prior final system/bootstrap and Node command outcomes are isolated fixtures; no VM/full DD proof", "root_task_id": first.ID, "resume_task_id": resume.ID, "next_task_id": next.ID, "prepare_calls": fixture.restorePrepares(), "import_calls": fixture.imports(), "original_restore": original, "continued_restore": continued, "import_plan": importPlan, "missing_alignment": "no Node calls", "unknown_preparation": "one original-ID status read; no prepare/upload/import", "outcome": result.Outcome}, "", "  ")
+	if err = os.WriteFile(filepath.Join(input.Evidence, "prepared-restore-result.json"), append(raw, '\n'), 0600); err != nil {
+		t.Fatal(err)
+	}
+}
+
 type ddLocalHTTPServer struct {
 	ready  chan struct{}
 	server *httptest.Server
@@ -363,6 +611,12 @@ type ddLocalSSH struct {
 	preparing, release                                  chan struct{}
 	releaseOnce                                         sync.Once
 	connections                                         map[net.Conn]bool
+	restoreEnabled, allowPlanUpload, finalSystem        bool
+	installationID                                      string
+	restorePrepareCount, importCount                    int
+	preparation                                         command.StatePreparation
+	importPlan                                          command.StateImportPlan
+	restoreReceipt                                      command.StateRestoreResult
 }
 
 func ddStartLocalSSH(t *testing.T, nodeID, early, final string) *ddLocalSSH {
@@ -403,6 +657,11 @@ func ddStartLocalSSH(t *testing.T, nodeID, early, final string) *ddLocalSSH {
 		t.Fatal(err)
 	}
 	s.finalManifest = pack.Manifest
+	snapshot, err := events.SnapshotPackage(pack)
+	if err != nil {
+		t.Fatal(err)
+	}
+	s.preparation = command.StatePreparation{NodeID: nodeID, PackageSHA256: s.finalSHA, Package: snapshot, Start: snapshot, CutAt: &pack.Manifest.CutAt, CoreStoppedAt: &pack.Manifest.CoreStoppedAt, CertificateJobsDrained: true}
 	pack.Cleanup()
 	_, key, err := ed25519.GenerateKey(rand.Reader)
 	if err != nil {
@@ -448,6 +707,12 @@ func ddStartLocalSSH(t *testing.T, nodeID, early, final string) *ddLocalSSH {
 }
 func (s *ddLocalSSH) calls() int    { s.mu.Lock(); defer s.mu.Unlock(); return len(s.commands) }
 func (s *ddLocalSSH) prepares() int { s.mu.Lock(); defer s.mu.Unlock(); return s.prepareCount }
+func (s *ddLocalSSH) imports() int  { s.mu.Lock(); defer s.mu.Unlock(); return s.importCount }
+func (s *ddLocalSSH) restorePrepares() int {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	return s.restorePrepareCount
+}
 func (s *ddLocalSSH) serve(conn net.Conn) {
 	defer conn.Close()
 	defer func() { s.mu.Lock(); delete(s.connections, conn); s.mu.Unlock() }()
@@ -494,6 +759,7 @@ func (s *ddLocalSSH) session(ch ssh.Channel, requests <-chan *ssh.Request) {
 		req.Reply(true, nil)
 		s.mu.Lock()
 		s.commands = append(s.commands, p.Command)
+		restoreEnabled, installationID := s.restoreEnabled, s.installationID
 		s.mu.Unlock()
 		var value any
 		status := 0
@@ -506,7 +772,14 @@ func (s *ddLocalSSH) session(ch ssh.Channel, requests <-chan *ssh.Request) {
 		case p.Command == "/bin/sh -s":
 			b, _ := io.ReadAll(ch)
 			if bytes.Contains(b, []byte("XUI_DD_TARGET")) {
-				io.WriteString(ch, "XUI_DD_TARGET\t12\tamd64\t/dev/vda\tfixture-disk\t/dev/vda1\tfixture-old-boot\tBIOS\n")
+				s.mu.Lock()
+				final := s.finalSystem
+				s.mu.Unlock()
+				if final {
+					io.WriteString(ch, "XUI_DD_TARGET\t13\tamd64\t/dev/vda\tfixture-final-disk\t/dev/vda1\tfixture-final-boot\tBIOS\n")
+				} else {
+					io.WriteString(ch, "XUI_DD_TARGET\t12\tamd64\t/dev/vda\tfixture-disk\t/dev/vda1\tfixture-old-boot\tBIOS\n")
+				}
 			} else if bytes.Contains(b, []byte("XUI_DD_PREPARED")) {
 				s.mu.Lock()
 				s.prepareCount++
@@ -528,7 +801,40 @@ func (s *ddLocalSSH) session(ch ssh.Channel, requests <-chan *ssh.Request) {
 			os.MkdirAll(path, 0700)
 			value = map[string]string{"path": path}
 		case strings.HasPrefix(p.Command, "xnode state preview --json --file "):
-			value = s.manifest
+			if restoreEnabled {
+				value = s.finalManifest
+			} else {
+				value = s.manifest
+			}
+		case p.Command == "cat /var/lib/xui/dd-installation.json" && restoreEnabled:
+			b, _ := json.Marshal(map[string]string{"installation_id": installationID, "node_id": s.nodeID, "os_version": "13", "architecture": "amd64", "disk": "/dev/vda", "installer_commit": dd.InstallerCommit})
+			ch.Write(b)
+		case strings.HasPrefix(p.Command, "xnode state prepare --json --id ") && restoreEnabled:
+			fields := strings.Fields(p.Command)
+			s.mu.Lock()
+			s.restorePrepareCount++
+			s.preparation.RestoreID = strings.Trim(fields[5], "'")
+			s.restoreReceipt = command.StateRestoreResult{RestoreID: s.preparation.RestoreID, NodeID: s.nodeID, PackageSHA256: s.finalSHA, Outcome: "prepared", Phase: "alignment", AgentStopped: true, HandlersDrained: true, OwnerDrained: true, DatabaseClosed: true}
+			value = s.preparation
+			s.mu.Unlock()
+		case strings.HasPrefix(p.Command, "xnode state status --json --id ") && restoreEnabled:
+			s.mu.Lock()
+			value = s.restoreReceipt
+			s.mu.Unlock()
+		case strings.HasPrefix(p.Command, "xnode state import --json < ") && restoreEnabled:
+			raw, err := os.ReadFile(filepath.Join(s.directory, "inbox", "plan.json"))
+			if err != nil {
+				status = 1
+				break
+			}
+			s.mu.Lock()
+			json.Unmarshal(raw, &s.importPlan)
+			s.importCount++
+			s.restoreReceipt.Outcome, s.restoreReceipt.Phase = "complete", "complete"
+			s.restoreReceipt.DatabaseInstalled, s.restoreReceipt.AlignmentInstalled, s.restoreReceipt.EnforcementComplete = true, true, true
+			s.restoreReceipt.RevisionID, s.restoreReceipt.AgentPIDAfter, s.restoreReceipt.CoreBootID = s.finalManifest.RevisionID, 2, "fixture-core-boot"
+			value = s.restoreReceipt
+			s.mu.Unlock()
 		case strings.HasPrefix(p.Command, "xnode state dd-freeze --json --id ") || strings.HasPrefix(p.Command, "xnode state dd-freeze-status --json --id "):
 			fields := strings.Fields(p.Command)
 			id := ""
@@ -562,7 +868,10 @@ func (d ddLocalDisk) Fileread(r *sftp.Request) (io.ReaderAt, error) {
 	return os.Open(r.Filepath)
 }
 func (d ddLocalDisk) Filewrite(r *sftp.Request) (io.WriterAt, error) {
-	if r.Filepath != filepath.Join(d.s.directory, "inbox", "selected.tar.gz") {
+	d.s.mu.Lock()
+	planAllowed := d.s.allowPlanUpload
+	d.s.mu.Unlock()
+	if r.Filepath != filepath.Join(d.s.directory, "inbox", "selected.tar.gz") && !(planAllowed && r.Filepath == filepath.Join(d.s.directory, "inbox", "plan.json")) {
 		return nil, os.ErrPermission
 	}
 	return os.OpenFile(r.Filepath, os.O_CREATE|os.O_TRUNC|os.O_WRONLY, 0600)

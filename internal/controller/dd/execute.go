@@ -318,7 +318,8 @@ func (s *Service) execute(ctx context.Context, a admission) error {
 		return err
 	}
 	if !steps.Restore.Completed {
-		if r.PreparationAttempted || r.ImportAttempted {
+		prepared := r.PreparationAttempted && !r.ImportAttempted && r.Restore != nil && r.Restore.Preparation != nil && r.Restore.Alignment != nil
+		if (r.PreparationAttempted || r.ImportAttempted) && !prepared {
 			receipt, err := s.recovery.ReadRestoreReceipt(ctx, node.ID, steps.Restore.ID, r.Management.PackageSHA256)
 			if err != nil || !restoreComplete(receipt, r) {
 				return s.fail(ctx, r, "dd.restore_original_unknown", "unknown", 60, err)
@@ -340,7 +341,7 @@ func (s *Service) execute(ctx context.Context, a admission) error {
 			if err != nil {
 				return s.fail(ctx, r, "dd.final_package_unavailable", "failed", 60, err)
 			}
-			_, restoreErr := s.recovery.ExecuteRestore(ctx, node.ID, steps.Restore.ID, input, func(value backup.NodeRestoreResult) error {
+			save := func(value backup.NodeRestoreResult) error {
 				r.Restore = &value
 				if value.Outcome == "preparing" {
 					r.PreparationAttempted = true
@@ -353,7 +354,13 @@ func (s *Service) execute(ctx context.Context, a admission) error {
 					complete(&steps.Restore)
 				}
 				return s.save(ctx, r, 80)
-			})
+			}
+			var restoreErr error
+			if prepared {
+				_, restoreErr = s.recovery.ExecutePreparedRestore(ctx, node.ID, steps.Restore.ID, input, *r.Restore, save)
+			} else {
+				_, restoreErr = s.recovery.ExecuteRestore(ctx, node.ID, steps.Restore.ID, input, save)
+			}
 			err = errors.Join(restoreErr, input.Close())
 			if err != nil {
 				return s.fail(ctx, r, "dd.restore_not_complete", "unknown", 80, err)
