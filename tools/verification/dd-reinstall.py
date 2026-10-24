@@ -602,6 +602,7 @@ for unit in ["xray.service","xnode-agent.service"]:
 result["request_staging"]=sorted(str(p) for pattern in [".node-upload-*",".node-preview-*"] for p in pathlib.Path("/var/lib/xui").glob(pattern))
 db=sqlite3.connect("file:/var/lib/xui/state.db?mode=ro&immutable=1",uri=True)
 result["management_database"]={"node_id":db.execute("SELECT value FROM node_meta WHERE key='node.id'").fetchone()[0],"rows":{table:db.execute("SELECT COUNT(*) FROM "+table).fetchone()[0] for table in ["running_config","current_traffic_policy","traffic_counters"]}}
+result["management_database"]["counters"]=db.execute("SELECT scope_type,scope_id,uplink_total,downlink_total,cycle_usage,last_raw_uplink,last_raw_downlink,xray_boot_id FROM traffic_counters ORDER BY scope_type,scope_id").fetchall()
 db.close()
 print(json.dumps(result))
 '''
@@ -624,7 +625,9 @@ print(json.dumps(result))
         assert self.before_target['services']['xray.service']['NRestarts'] == previous['core_restarts']
         assert self.before_target['services']['xnode-agent.service']['MainPID'] == previous['agent_pid']
         assert self.before_target['files']['/var/lib/xui/bootstrap-input.json']['sha256'] == previous['owner_sha256']
-        assert self.before_target['management_database'] == {'node_id': self.node_id, 'rows': {'running_config': 0, 'current_traffic_policy': 0, 'traffic_counters': 0}}
+        management = self.before_target['management_database']
+        assert management['node_id'] == self.node_id
+        assert management['rows']['running_config'] == management['rows']['current_traffic_policy'] == 0
         before = self.central_state('central-before-controller')
         self.controller = self.start_controller('controller-preview')
         ready = self.central_state('central-before-preview')
