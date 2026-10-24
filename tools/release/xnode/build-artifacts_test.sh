@@ -63,6 +63,10 @@ python3 - "$out_dir" "$version" <<'PY'
 import json,pathlib,struct,sys,hashlib
 root=pathlib.Path(sys.argv[1]);m=json.loads((root/'manifest.json').read_text())
 assert m['version']==sys.argv[2] and len(m['source_commit'])==40 and len(m['assets'])==4
+import subprocess
+for a in m['assets']:
+ metadata=subprocess.check_output(['go','version','-m',str(root/a['name'])],text=True)
+ assert '\tvcs.revision='+m['source_commit']+'\n' in metadata,metadata
 for a in m['assets']:
  data=(root/a['name']).read_bytes()
  assert hashlib.sha256(data).hexdigest()==a['sha256']

@@ -120,4 +120,10 @@ amd64现场与arm64构建分列。测试按实际改变的公开seam选最小有
 
 ## 实际执行与交付材料
 
-尚未创建Worker、发行候选、运行第一接缝或执行重装。本节由原Worker/PM按各自责任原位维护事实和证据入口，不提前写通过、合并或归档。
+正式 Worker 已按冻结 `074caeee` 在 assigned detached 树启动；实际持久thread/非空turn、root自有环境、gpt-6.1-sol/max、never/full及原本任区间见 assigned `.local/dd-reinstall/worker-ready.json`。完整目标与结束条件不变；尚未取得现场写租约，没有操作 `.22`、发行或执行DD。
+
+已实际完整读取 Bootstrap plan/service/download/verify、`core_bootstrap.go`、`slots/core_install.go`、`install/bootstrap_ownership.go`、Node恢复两个Controller provider和 `events.ValidateTarget`。组合入口只扩为26.7.28/26.9.9，直接复用原 `slots.InstallCore`；按 PM `dd2185-selected-core-ownership-v11-2446` 在已授CLI内补第二版 selected Core path 的原所有权检查，fresh未知/非regular/摘要不配拒绝，重试仍受原停止态和Started未知约束。旧公共 Bootstrap、ValidateTarget、账本与恢复来源未改。公开chroot CLI 对两版均通过digest/版本后到真实坏archive拒绝，并保持CLI0755；第二版未知既有Core在CLI安装前拒绝。原输出在 `.local/dd-reinstall/cli-fixed-core-test.log`，这不代表真实管理/preview/B0已通过。
+
+构建在linked worktree默认错误取祖先 `3ab61c57` VCS metadata的反证保留为 `.local/dd-reinstall/baseline-cli`；原release builder已显式绑定该树GIT_DIR/GIT_WORK_TREE，原构建检查核四binary metadata的H与manifest相同。clean候选固定后另给PM精确H/四资产/modified=false，不执行publish。
+
+Reference 实读为固定 Xray-install `e741a4f5` 的完整 `install_startup_service_file` 与路径声明；用于比较单配置/明确unit。实际继续调用XUI原install/runtime provider，不运行上游安装器、不采用多confdir或删除drop-in。reinstall 尚未进入实现，其boot/网络/helper采用前继续实际完整读取，不以2183阅读清单代替。本次第一兼容反证的有界续任依据和失效点在 `.local/dd-reinstall/first-seam-findings.md`；只续到候选、真实同步provider和最小首接缝材料，第一真实接缝后重新反思，完整产品/材料/资源交回后才delivered。

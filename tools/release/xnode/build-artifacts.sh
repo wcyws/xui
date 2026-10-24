@@ -17,6 +17,10 @@ for arch in amd64 arm64; do
   [[ $binary != xnode-agent ]] || version_var=agentVersion
   (
    cd "$repo_root"
+   # Go otherwise discovers the enclosing shared checkout in linked worktrees.
+   export GIT_DIR GIT_WORK_TREE
+   GIT_DIR=$(git rev-parse --absolute-git-dir)
+   GIT_WORK_TREE=$repo_root
    CGO_ENABLED=0 GOOS=linux GOARCH="$arch" go build -mod=readonly -trimpath \
     -ldflags "-X main.${version_var}=${version}" \
     -o "$stage_dir/${binary}-${version}-linux-${arch}" "./cmd/$binary"
