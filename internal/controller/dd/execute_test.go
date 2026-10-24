@@ -45,6 +45,10 @@ func (r *ddReadFailure) Run(_ context.Context, _ string, command string, stdin [
 	return sshtransport.CommandResult{}, r.err
 }
 func (r *ddReadFailure) CloseConnection(string) error { r.closes++; return nil }
+func (r *ddReadFailure) Download(context.Context, string, string, string) (sshtransport.TransferResult, error) {
+	r.other++
+	return sshtransport.TransferResult{}, errors.New("unexpected download")
+}
 
 func ddUnchangedTrust() ddSavedNode {
 	node := nodes.Node{ID: "saved-node", Host: "saved.invalid", SSHPort: 22, CredentialID: "saved-credential"}

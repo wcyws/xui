@@ -84,6 +84,10 @@ func (r *forbiddenReplay) Run(context.Context, string, string, []byte) (sshtrans
 	return sshtransport.CommandResult{}, errors.New("no admission")
 }
 func (r *forbiddenReplay) CloseConnection(string) error { r.calls++; return nil }
+func (r *forbiddenReplay) Download(context.Context, string, string, string) (sshtransport.TransferResult, error) {
+	r.calls++
+	return sshtransport.TransferResult{}, errors.New("no admission")
+}
 
 func TestDDStartupClassifiesWithoutAdmissionOrReplay(t *testing.T) {
 	old := Result{RootTaskID: "original", InstallationID: "installation", NodeID: "node", Outcome: "unknown", Phase: "prepare", ErrorCode: "dd.prepare_unknown", Attempts: Attempts{Prepare: Step{ID: "installation", Attempted: true, Outcome: "unknown"}}}

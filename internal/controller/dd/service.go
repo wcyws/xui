@@ -133,6 +133,7 @@ func invalidInput() error { return derrors.New(derrors.CodeInvalid, "invalid DD 
 type Transport interface {
 	bootstrap.CommandRunner
 	CloseConnection(string) error
+	Download(context.Context, string, string, string) (sshtransport.TransferResult, error)
 }
 
 type Step struct {
@@ -259,6 +260,7 @@ type record struct {
 	Restore              *backup.NodeRestoreResult `json:"restore_result,omitempty"`
 	PreparationAttempted bool                      `json:"restore_preparation_attempted"`
 	ImportAttempted      bool                      `json:"import_attempted"`
+	Artifacts            *installerArtifacts       `json:"installer_artifacts,omitempty"`
 }
 
 type admission struct {

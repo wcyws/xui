@@ -169,6 +169,18 @@ amd64现场与arm64构建分列。测试按实际改变的公开seam选最小有
 
 下方2531/2533至2572为已发生版本与旧区间的执行证据，按其实际边界复用；当前授权、Role与下一动作只取上方2573/2570两节，不沿历史“本任/待确立区间”扩段。
 
+### Worker2570 同次prepare私有产物保存取回
+
+原2570已实际完成同任务capi换绑、旧turn自然终态/原ID归档核验及原result finish，稳定Worker/parent/assigned detached保持。本人实际取得f891、cdac来源修正和PM界决ad194cab；最终取版合同SHA643bc8c9、PM README SHA2dd45313与PM一致，handled2587不代表审批。创建/身份/取版事实只在PMassigned原2570目录；下述实现证据只在Workerassigned `.local/dd-reinstall/worker-successor-2570/`，不复制另一身份truth。
+
+本任亲读固定5c697ad的完整适用Debian12/13准备main、common/curl、kernel/raw下载、索引/逐包提取、mod/driver/firmware/EFI/GRUB单元、trans网络及Debian变换、六配套helper/preseed和完整GPLv3；前任阅读不署本人。`reference-reading-and-adoption.json` 记录实际文件、源/采用SHA及差量，两份完整采用diff与 `retention-since-ad194cab.patch` 区分原适配和本次保全。原七helper及debian.cfg未改；本次嵌入Bundle为 `5cba44ce3e99b0bd096e7fc5842bafceac5724b165b28aefebcfd21fb1c8253f`，镜像输入仍不因fixed helper commit成为固定版本。
+
+实际新增原下载/覆盖前私有复制、同份完整压缩索引消费、mod成员表/最终压缩件及同work的0600 tar。原wrapper分别回执已知prepare和私有archive，原同一ConnectionManager.Download将原关联/目标先保存到root plan，再取回核SHA/size并持久确认，沿原admittedNode再核当前endpoint/credential/Trust，才原一次reboot。失败/取消保cause、原prepare和部分文件；取消发生在确认持久化内也零reboot，完整副本的显式继续只核原件，取回后Trust变化亦零reboot。公开PreparedInstaller/HTTP九字段/Task投影不增私有材料；GET/startup零Node调用，unknown不重prepare，已reboot/finalSystem不追补归档。Bundle比较仅在原 `!Prepare.Attempted`，其它原Source/全成员/Trust/显式latest确认仍无条件保持。
+
+`dd-tests-final-reviewed.log`、`slice/` 与 `transport-success-final/`、`transport-canceled-final/` 保存实际通过的最小证明：原下载/索引/提取/mod/cpio/wrapper切片每个选中URL一次、未选firmware/EFI/包零下载；正常HTTP—同SQLite—单Dispatcher—认证SSH/SFTP成功prepare1/download1/reboot1，传输取消先零reboot并保部分原件，显式继续仅同archive第二次取回、prepare仍1/reboot总1，确认先于reboot且旧Task历史保持。`unknown-old-bundle/` 核未attempt+旧Bundle拒绝零Task/Node、attempted unknown不重prepare；`restore-old-bundle/` 核旧Bundle/artifact-free继续首次import1及原basis/贡献、下一次不重放。旧Bundle为ad194cab实际资产 `bff2de5d…da9a`，不是虚构allowlist。Node命令/OS/Bootstrap为fixture，旧恢复停verify/partial；不称VM、全DD或新贡献终验。失败尝试、取消部分文件和原7/13迁移、三个Bootstrap失败边界保留，不冒全包PASS。
+
+现 `dd-reinstall.py artifacts --archive … [--record 原plan.json]` 只离线读归档/manifest/同次CPIO、helper/preseed/marker与实际trans diff；原现场入口/grant字节不变。`slice/offline-materials.json` 核raw39/modified54成员和原字节/权限，但切片无rdisc6/ELF，选中盘/NIC驱动及kernel ABI、真实网络/boot仍准确缺口，不能借宿主库或额外下载补材料。实际提交/正常新H Controller构建摘要及首现场条件以 `checkpoint.json`、`build-manifest.json`、`first-site.md` 为准。Node/Web/Agent/shared和原provider未改、不发行；本段可review结果交PM后反思，PM独立审/亲核及明确下一有界现场段/新单writer grant，完整任务未delivered/accepted。
+
 ### PM2531首提交独立本地review与Worker2558接续
 
 PM已完整独立review并原分支ff集成首生产提交 `1cd68be66a9d4ff24de4779a1a9bc3b49efae1b3` 和DD-only信任错误返修 `1999c8394e5dcd655c2785c34b7a2a6257980f08`。31个首提交文件均在精确名单内；9份实际嵌入资产逐项与固定Reference和提交字节核对，七份原样，两份必要patch完整已读，debian.cfg最新460b的诊断密码过滤也已核。未改shared启动/恢复校验/owner/迁移/账本或旧Node源码；Node/shared对公开H0541零差量，v0.1.5仍预发行。

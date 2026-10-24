@@ -7,8 +7,12 @@ private binary upload, installer or DD UI is introduced by this first stage.
 """
 import argparse
 import base64
+import csv
+import difflib
+import gzip
 import hashlib
 import importlib.util
+import io
 import json
 import os
 import pathlib
@@ -16,13 +20,110 @@ import shlex
 import socket
 import signal
 import sqlite3
+import stat
 import subprocess
+import sys
 import tarfile
 import threading
 import time
 import traceback
 import urllib.request
 import uuid
+
+
+def artifact_newc(raw):
+    """Read the retained newc bytes without extracting or executing members."""
+    members, offset = {}, 0
+    while True:
+        header = raw[offset:offset + 110]
+        if len(header) != 110 or header[:6] != b'070701':
+            raise ValueError('retained initrd is not complete newc')
+        mode = int(header[14:22], 16)
+        size, namesize = int(header[54:62], 16), int(header[94:102], 16)
+        start = offset + 110
+        name = raw[start:start + namesize - 1].decode()
+        start = (start + namesize + 3) & ~3
+        if name == 'TRAILER!!!':
+            return members
+        data = raw[start:start + size]
+        if len(data) != size:
+            raise ValueError('retained initrd member is truncated')
+        members[name] = {'mode': mode, 'data': data}
+        offset = (start + size + 3) & ~3
+
+
+def artifacts_main():
+    """Local material read only; never imports the original VM proof providers."""
+    parser = argparse.ArgumentParser(description='Read one same-prepare private archive; no Node calls')
+    parser.add_argument('--archive', required=True)
+    parser.add_argument('--record', help='optional original private node-dd-plans/<root>/plan.json')
+    args = parser.parse_args(sys.argv[2:])
+    path = pathlib.Path(args.archive)
+    archive = path.read_bytes()
+    digest = hashlib.sha256(archive).hexdigest()
+    if stat.S_IMODE(path.stat().st_mode) != 0o600:
+        raise ValueError('private archive mode differs from 0600')
+    if stat.S_IMODE(path.parent.stat().st_mode) != 0o700:
+        raise ValueError('private archive directory mode differs from 0700')
+    files = {}
+    with tarfile.open(fileobj=io.BytesIO(archive), mode='r:') as retained:
+        for member in retained:
+            if member.isdir() and member.mode == 0o700:
+                continue
+            if not member.isfile() or member.mode != 0o600:
+                raise ValueError('retained archive member type/private mode differs')
+            files[member.name] = retained.extractfile(member).read()
+    association = json.loads(files['artifacts/association.json'])
+    manifest = list(csv.DictReader(io.StringIO(files['artifacts/manifest.tsv'].decode()), delimiter='\t'))
+    for item in manifest:
+        data = files['artifacts/' + item['path']]
+        if hashlib.sha256(data).hexdigest() != item['sha256'] or len(data) != int(item['size']) or item['private_mode'] != '600':
+            raise ValueError('retained manifest digest/size/private mode differs')
+    if set(files) != {'artifacts/association.json', 'artifacts/manifest.tsv'} | {'artifacts/' + x['path'] for x in manifest}:
+        raise ValueError('archive contains unlisted files')
+    if args.record:
+        record = json.loads(pathlib.Path(args.record).read_bytes())
+        receipt = record['installer_artifacts']
+        if association != receipt['association'] or digest != receipt['sha256'] or len(archive) != receipt['size']:
+            raise ValueError('original private receipt/archive association differs')
+        prepared = record['result']['preparation']
+        for name, field in [('inputs/kernel', 'kernel_sha256'), ('outputs/initrd.modified.gz', 'initrd_sha256')]:
+            if hashlib.sha256(files['artifacts/' + name]).hexdigest() != prepared[field]:
+                raise ValueError('retained bytes differ from original prepared installer')
+    raw = artifact_newc(gzip.decompress(files['artifacts/inputs/initrd.raw.gz']))
+    modified = artifact_newc(gzip.decompress(files['artifacts/outputs/initrd.modified.gz']))
+    if list(modified) != files['artifacts/outputs/initrd-members.txt'].decode().splitlines():
+        raise ValueError('retained member table differs from modified CPIO')
+    assets = pathlib.Path(__file__).resolve().parents[2] / 'internal/controller/dd/assets'
+    bundle = hashlib.sha256()
+    for asset in sorted(assets.iterdir()):
+        bundle.update(asset.name.encode() + b'\0' + hashlib.sha256(asset.read_bytes()).hexdigest().encode() + b'\0')
+    if bundle.hexdigest() != association['source_bundle_sha256']:
+        raise ValueError('use the original associated source checkout for helper comparison')
+    helpers = {}
+    for name in ['initrd-network.sh', 'get-xda.sh', 'fix-eth-name.sh', 'fix-eth-name.service', 'ttys.sh', 'preseed.cfg']:
+        expected = (assets / ('debian.cfg' if name == 'preseed.cfg' else name)).read_bytes()
+        actual = modified[name]
+        if actual['data'] != expected:
+            raise ValueError('retained helper/preseed differs: ' + name)
+        helpers[name] = {'sha256': hashlib.sha256(actual['data']).hexdigest(), 'mode': oct(stat.S_IMODE(actual['mode']))}
+    marker = json.loads(modified['configs/xui-dd-installation.json']['data'])
+    if marker != {k: v for k, v in association.items() if k not in ('root_task_id', 'source_bundle_sha256')}:
+        raise ValueError('retained installation marker differs')
+    trans = modified['trans.sh']['data']
+    trans_diff = ''.join(difflib.unified_diff((assets / 'trans.sh').read_text().splitlines(True), trans.decode().splitlines(True), 'adopted/trans.sh', 'modified-initrd/trans.sh'))
+    modules = {name: {'sha256': hashlib.sha256(value['data']).hexdigest(), 'mode': oct(stat.S_IMODE(value['mode']))} for name, value in modified.items() if name.startswith('lib/modules/') and stat.S_ISREG(value['mode'])}
+    elf = [name for name, value in modified.items() if value['data'].startswith(b'\x7fELF')]
+    rdisc = [name for name in modified if name.endswith('/rdisc6') or name == 'rdisc6']
+    report = {'archive': {'path': str(path.resolve()), 'sha256': digest, 'size': len(archive), 'mode': '0600'}, 'association': association, 'manifest': manifest, 'archive_integrity': 'matched', 'raw_members': len(raw), 'modified_members': len(modified), 'helpers': helpers, 'trans_sha256': hashlib.sha256(trans).hexdigest(), 'trans_adopted_transform_diff': trans_diff, 'installation_marker': marker, 'elf_members': elf, 'rdisc6_members': rdisc, 'module_material': modules, 'proof_boundary': 'read-only same-prepare bytes and helper comparison; ELF interpreter/DT_NEEDED closure, selected NIC/disk driver/kernel ABI and network/boot execution require their actual material and independent examination'}
+    print(json.dumps(report, indent=2, sort_keys=True))
+
+
+# Keep the original granted VM entry byte-for-byte below this branch. The local
+# reader needs no input/oracle/key/DB/browser, SSH dependency or resource grant.
+if len(sys.argv) > 1 and sys.argv[1] == 'artifacts':
+    artifacts_main()
+    raise SystemExit(0)
 
 import paramiko
 

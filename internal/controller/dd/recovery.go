@@ -268,6 +268,74 @@ func (s *Service) save(ctx context.Context, r *record, progress int) error {
 	return s.store.UpdatePayload(persist, r.LatestTaskID, payload, r.Result.Phase, progress)
 }
 
+// Called only after known preparation and before the original reboot attempt.
+// Explicit continuation retrieves this same archive; it never prepares again.
+func (s *Service) retrieveInstallerArtifacts(ctx context.Context, r *record) error {
+	a := r.Artifacts
+	if a == nil || a.Association != artifactAssociationFor(r) {
+		return errors.New("original prepared installer has no matching artifact receipt")
+	}
+	if a.Retrieved {
+		return verifyInstallerArtifacts(ctx, a)
+	}
+	path, err := s.recordPath(r.RootTaskID)
+	if err != nil {
+		return err
+	}
+	// Each explicit attempt keeps its partial predecessor file intact.
+	dir, err := os.MkdirTemp(filepath.Dir(path), "installer-artifacts-")
+	if err != nil {
+		return err
+	}
+	a.LocalPath = filepath.Join(dir, "artifacts.tar")
+	file, err := os.OpenFile(a.LocalPath, os.O_CREATE|os.O_EXCL|os.O_WRONLY, 0600)
+	if err != nil {
+		return err
+	}
+	if err := file.Close(); err != nil {
+		return err
+	}
+	a.Downloads = append(a.Downloads, a.LocalPath)
+	if err := s.save(ctx, r, 30); err != nil {
+		return err
+	}
+	if _, err := s.transport.Download(ctx, r.Result.NodeID, a.RemotePath, a.LocalPath); err != nil {
+		return err
+	}
+	if err := verifyInstallerArtifacts(ctx, a); err != nil {
+		return err
+	}
+	a.Retrieved = true
+	if err := s.save(ctx, r, 30); err != nil {
+		return err
+	}
+	return context.Cause(ctx)
+}
+
+func verifyInstallerArtifacts(ctx context.Context, a *installerArtifacts) error {
+	if cause := context.Cause(ctx); cause != nil {
+		return cause
+	}
+	info, err := os.Stat(a.LocalPath)
+	if err != nil {
+		return err
+	}
+	if info.Size() != a.Size {
+		return errors.New("original installer archive size differs")
+	}
+	digest, err := events.FileSHA256(ctx, a.LocalPath)
+	if cause := context.Cause(ctx); cause != nil {
+		return cause
+	}
+	if err != nil {
+		return err
+	}
+	if digest != a.SHA256 {
+		return errors.New("original installer archive SHA256 differs")
+	}
+	return nil
+}
+
 func (s *Service) enqueue(ctx context.Context, r *record, resume bool) (contracttask.Task, error) {
 	return s.dispatcher.Enqueue(func() (contracttask.Task, error) {
 		payload, err := json.Marshal(r.Result)
@@ -402,7 +470,7 @@ func (s *Service) ResumeDDTask(ctx context.Context, taskID string, options Resum
 		return contracttask.Task{}, err
 	}
 	fresh, err := bootstrap.BuildReinstallPlan(ctx, node.ID, r.Result.Options.Bootstrap, s.resolver)
-	if err != nil || fresh.ID != r.Initial.ID || r.Result.Installer.BundleSHA256 != installerReference().BundleSHA256 {
+	if err != nil || fresh.ID != r.Initial.ID || (!r.Result.Attempts.Prepare.Attempted && r.Result.Installer.BundleSHA256 != installerReference().BundleSHA256) {
 		return contracttask.Task{}, derrors.New(derrors.CodeConflict, "original DD source or installer binding changed")
 	}
 	if r.Management != nil {

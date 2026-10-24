@@ -10,6 +10,7 @@ import (
 	"errors"
 	"fmt"
 	"sort"
+	"strconv"
 	"strings"
 
 	"github.com/wcyws/xui/internal/controller/credentials"
@@ -91,6 +92,33 @@ type installationMarker struct {
 	InstallerCommit string `json:"installer_commit"`
 }
 
+// These facts stay in the original private DD record and artifact archive.
+// PreparedInstaller remains the public projection of installer completion.
+type artifactAssociation struct {
+	RootTaskID         string `json:"root_task_id"`
+	NodeID             string `json:"node_id"`
+	InstallationID     string `json:"installation_id"`
+	OSVersion          string `json:"os_version"`
+	Architecture       string `json:"architecture"`
+	Disk               string `json:"disk"`
+	InstallerCommit    string `json:"installer_commit"`
+	SourceBundleSHA256 string `json:"source_bundle_sha256"`
+}
+
+type installerArtifacts struct {
+	Association artifactAssociation `json:"association"`
+	RemotePath  string              `json:"remote_path"`
+	SHA256      string              `json:"sha256"`
+	Size        int64               `json:"size"`
+	Downloads   []string            `json:"downloads,omitempty"`
+	LocalPath   string              `json:"local_path,omitempty"`
+	Retrieved   bool                `json:"retrieved"`
+}
+
+func artifactAssociationFor(r *record) artifactAssociation {
+	return artifactAssociation{RootTaskID: r.RootTaskID, NodeID: r.Result.NodeID, InstallationID: r.InstallationID, OSVersion: r.Result.Options.OSVersion, Architecture: r.Result.Target.Architecture, Disk: r.Result.Target.Disk, InstallerCommit: InstallerCommit, SourceBundleSHA256: r.Result.Installer.BundleSHA256}
+}
+
 func installerCredential(auth credentials.AuthMaterial) ([]byte, []byte, error) {
 	if auth.Username != "root" {
 		return nil, nil, errors.New("DD requires the saved root credential")
@@ -134,8 +162,12 @@ func prepareScript(r *record, node nodes.Node, auth credentials.AuthMaterial) ([
 	if err != nil {
 		return nil, err
 	}
+	association, err := json.Marshal(artifactAssociationFor(r))
+	if err != nil {
+		return nil, err
+	}
 	var script strings.Builder
-	fmt.Fprintf(&script, "set -eu\numask 077\nwork=%s\nmkdir -p /var/tmp/xui-dd\nmkdir \"$work\"\nmkdir \"$work/assets\"\ntrap 'rm -f \"$work/password\" \"$work/ssh-keys\"' EXIT\n", shellQuote("/var/tmp/xui-dd/"+r.InstallationID))
+	fmt.Fprintf(&script, "set -eu\numask 077\nwork=%s\nmkdir -p /var/tmp/xui-dd\nmkdir \"$work\"\nmkdir \"$work/assets\" \"$work/artifacts\"\ntrap 'rm -f \"$work/password\" \"$work/ssh-keys\"' EXIT\n", shellQuote("/var/tmp/xui-dd/"+r.InstallationID))
 	write := func(path string, raw []byte) {
 		fmt.Fprintf(&script, "printf %%s %s | base64 -d > %s\n", shellQuote(base64.StdEncoding.EncodeToString(raw)), path)
 	}
@@ -149,7 +181,8 @@ func prepareScript(r *record, node nodes.Node, auth credentials.AuthMaterial) ([
 		fmt.Fprintf(&script, "printf '%%s  %%s\\n' %s %s | sha256sum -c - >/dev/null\n", shellQuote(file.SHA256), path)
 	}
 	write("\"$work/installation.json\"", marker)
-	fmt.Fprint(&script, "export XUI_DD_ASSETS=\"$work/assets\" XUI_DD_MARKER_FILE=\"$work/installation.json\" XUI_DD_SOURCES_FILE=\"$work/sources\"\n")
+	write("\"$work/artifacts/association.json\"", association)
+	fmt.Fprint(&script, "printf 'path\\turl\\tsha256\\tsize\\tsource_mode\\tprivate_mode\\n' >\"$work/artifacts/manifest.tsv\"\nexport XUI_DD_ARTIFACTS=\"$work/artifacts\" XUI_DD_ASSETS=\"$work/assets\" XUI_DD_MARKER_FILE=\"$work/installation.json\" XUI_DD_SOURCES_FILE=\"$work/sources\"\n")
 	if len(password) != 0 {
 		write("\"$work/password\"", password)
 		fmt.Fprint(&script, "export XUI_DD_PASSWORD_FILE=\"$work/password\"\n")
@@ -160,12 +193,17 @@ func prepareScript(r *record, node nodes.Node, auth credentials.AuthMaterial) ([
 	fmt.Fprintf(&script, "if sh \"$work/assets/reinstall.sh\" debian %s --installer --target-disk %s --username root --ssh-port %d >\"$work/prepare.log\" 2>&1; then\n", shellQuote(r.Result.Options.OSVersion), shellQuote(r.Result.Target.Disk), node.SSHPort)
 	fmt.Fprint(&script, "  chmod 600 /reinstall-initrd\n  kernel_hash=$(sha256sum /reinstall-vmlinuz | cut -d' ' -f1)\n  initrd_hash=$(sha256sum /reinstall-initrd | cut -d' ' -f1)\n")
 	fmt.Fprintf(&script, "  printf 'XUI_DD_PREPARED\\t%%s\\t%%s\\t%%s\\t%%s\\t%%s\\t' %s %s %s \"$kernel_hash\" \"$initrd_hash\"\n", shellQuote(r.InstallationID), shellQuote(InstallerCommit), shellQuote(r.Result.Installer.BundleSHA256))
-	fmt.Fprint(&script, "  cat \"$work/sources\"\nelse\n  printf 'XUI_DD_PREPARE_FAILED\\n'\n  exit 1\nfi\n")
+	// Emit known prepare completion before archiving. A failed archive/transfer
+	// must retain that fact and stop before reboot, rather than prepare again.
+	script.WriteString("  cat \"$work/sources\"\n  tar -cf \"$work/artifacts.tar\" -C \"$work\" artifacts\n  chmod 600 \"$work/artifacts.tar\"\n  archive_hash=$(sha256sum \"$work/artifacts.tar\" | cut -d' ' -f1)\n  archive_size=$(stat -c %s \"$work/artifacts.tar\")\n")
+	fmt.Fprintf(&script, "  printf 'XUI_DD_ARTIFACTS\\t%%s\\t%%s\\t%%s\\n' %s \"$archive_hash\" \"$archive_size\"\n", shellQuote(base64.StdEncoding.EncodeToString(association)))
+	fmt.Fprint(&script, "else\n  printf 'XUI_DD_PREPARE_FAILED\\n'\n  exit 1\nfi\n")
 	return []byte(script.String()), nil
 }
 
 func parsePrepared(raw []byte, r *record) (*PreparedInstaller, error) {
-	fields := strings.Split(strings.TrimSuffix(string(raw), "\n"), "\t")
+	line, _, _ := strings.Cut(string(raw), "\n")
+	fields := strings.Split(line, "\t")
 	if len(fields) != 9 || fields[0] != "XUI_DD_PREPARED" || fields[1] != r.InstallationID || fields[2] != InstallerCommit || fields[3] != r.Result.Installer.BundleSHA256 || !isSHA256(fields[4]) || !isSHA256(fields[5]) || !strings.HasPrefix(fields[6], "https://") || !strings.HasPrefix(fields[7], "https://") {
 		return nil, errors.New("installer preparation is not confirmed")
 	}
@@ -175,6 +213,24 @@ func parsePrepared(raw []byte, r *record) (*PreparedInstaller, error) {
 		}
 	}
 	return &PreparedInstaller{InstallationID: fields[1], Commit: fields[2], BundleSHA256: fields[3], KernelSHA256: fields[4], InitrdSHA256: fields[5], KernelURL: fields[6], InitrdURL: fields[7], FirmwareURL: fields[8], Command: fmt.Sprintf("reinstall.sh debian %s --installer --target-disk %s --username root --ssh-port (saved Node port)", r.Result.Options.OSVersion, r.Result.Target.Disk)}, nil
+}
+
+func parseInstallerArtifacts(raw []byte, r *record) (*installerArtifacts, error) {
+	_, line, _ := strings.Cut(string(raw), "\n")
+	fields := strings.Split(strings.TrimSuffix(line, "\n"), "\t")
+	association := artifactAssociationFor(r)
+	encoded, err := json.Marshal(association)
+	if err != nil {
+		return nil, err
+	}
+	if len(fields) != 4 || fields[0] != "XUI_DD_ARTIFACTS" || fields[1] != base64.StdEncoding.EncodeToString(encoded) || !isSHA256(fields[2]) {
+		return nil, errors.New("original installer artifact receipt is not confirmed")
+	}
+	size, err := strconv.ParseInt(fields[3], 10, 64)
+	if err != nil || size <= 0 {
+		return nil, errors.New("original installer archive size is not confirmed")
+	}
+	return &installerArtifacts{Association: association, RemotePath: "/var/tmp/xui-dd/" + r.InstallationID + "/artifacts.tar", SHA256: fields[2], Size: size}, nil
 }
 
 func isSHA256(value string) bool {

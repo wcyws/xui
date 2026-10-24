@@ -231,17 +231,32 @@ func (s *Service) execute(ctx context.Context, a admission) error {
 		output, runErr := s.transport.Run(ctx, node.ID, "/bin/sh -s", script)
 		clear(script)
 		prepared, parseErr := parsePrepared(output.Stdout, r)
-		if runErr != nil || output.ExitCode != 0 || parseErr != nil {
+		if parseErr != nil {
 			steps.Prepare.Outcome = "unknown"
 			return s.fail(ctx, r, "dd.prepare_unknown", "unknown", 20, errors.Join(runErr, parseErr))
 		}
 		r.Result.Preparation = prepared
 		complete(&steps.Prepare)
+		artifacts, archiveErr := parseInstallerArtifacts(output.Stdout, r)
+		r.Artifacts = artifacts
 		if err := s.save(ctx, r, 30); err != nil {
 			return err
 		}
+		if runErr != nil || output.ExitCode != 0 || archiveErr != nil {
+			if runErr == nil && output.ExitCode != 0 {
+				runErr = errors.New("installer artifact archive command did not complete")
+			}
+			return s.fail(ctx, r, "dd.prepare_artifacts_not_preserved", "partial", 30, errors.Join(runErr, archiveErr))
+		}
 	}
 	if steps.Prepare.Completed && !steps.Reboot.Attempted && r.Result.FinalSystem == nil {
+		node, err = s.admittedNode(ctx, r)
+		if err != nil {
+			return s.fail(ctx, r, "dd.trust_confirmation_required", "failed", 30, err)
+		}
+		if err := s.retrieveInstallerArtifacts(ctx, r); err != nil {
+			return s.fail(ctx, r, "dd.prepare_artifacts_not_preserved", "partial", 30, err)
+		}
 		node, err = s.admittedNode(ctx, r)
 		if err != nil {
 			return s.fail(ctx, r, "dd.trust_confirmation_required", "failed", 30, err)

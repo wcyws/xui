@@ -1,6 +1,7 @@
 package app
 
 import (
+	"archive/tar"
 	"bytes"
 	"context"
 	"crypto/ed25519"
@@ -11,6 +12,7 @@ import (
 	"encoding/hex"
 	"encoding/json"
 	"errors"
+	"fmt"
 	"io"
 	"net"
 	"net/http"
@@ -19,6 +21,7 @@ import (
 	"os"
 	"path/filepath"
 	"reflect"
+	"regexp"
 	"strconv"
 	"strings"
 	"sync"
@@ -39,14 +42,338 @@ import (
 )
 
 type ddLocalInput struct {
-	Database string            `json:"database"`
-	KeyFile  string            `json:"key_file"`
-	Early    string            `json:"early_package"`
-	Final    string            `json:"final_package"`
-	NodeID   string            `json:"node_id"`
-	Release  bootstrap.Release `json:"release"`
-	Options  dd.Options        `json:"options"`
-	Evidence string            `json:"evidence_directory"`
+	Database          string            `json:"database"`
+	KeyFile           string            `json:"key_file"`
+	Early             string            `json:"early_package"`
+	Final             string            `json:"final_package"`
+	NodeID            string            `json:"node_id"`
+	Release           bootstrap.Release `json:"release"`
+	Options           dd.Options        `json:"options"`
+	Evidence          string            `json:"evidence_directory"`
+	OriginalInstaller *dd.Reference     `json:"original_installer,omitempty"`
+	CancelArtifact    bool              `json:"cancel_artifact,omitempty"`
+}
+
+// A real composed Controller executes its normal HTTP DD handler and single
+// Dispatcher against the original providers and authenticated SSH/SFTP. Only
+// the Node installer/OS responses and once-created archive contents are fixtures.
+func TestDDReinstallArtifactTransport(t *testing.T) {
+	path := os.Getenv("XUI_DD_LOCAL_INPUT")
+	if path == "" {
+		t.Skip("set XUI_DD_LOCAL_INPUT to isolated DB/key/package copies")
+	}
+	var input ddLocalInput
+	raw, err := os.ReadFile(path)
+	if err != nil || json.Unmarshal(raw, &input) != nil || input.Evidence == "" {
+		t.Fatal("external isolated input required")
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), 90*time.Second)
+	defer cancel()
+	cfg := ControllerConfig{DatabasePath: input.Database, DatabaseBusyTimeout: 5 * time.Second, SecretKeyFile: input.KeyFile}
+	db, err := OpenControllerDB(ctx, cfg)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer db.Close()
+	if _, err := RunControllerMigrations(ctx, db); err != nil {
+		t.Fatal(err)
+	}
+	codec, err := LoadControllerSecretCodec(cfg)
+	if err != nil {
+		t.Fatal(err)
+	}
+	fixture := ddStartLocalSSH(t, input.NodeID, input.Early, input.Final)
+	fixture.artifactPrepare, fixture.artifactBlocking, fixture.controllerDirectory = true, input.CancelArtifact, filepath.Dir(input.Database)
+	fixture.releaseOnce.Do(func() { close(fixture.release) })
+	oldTransport := http.DefaultTransport
+	defer func() { http.DefaultTransport = oldTransport }()
+	build := func(server *ddLocalHTTPServer) *Controller {
+		http.DefaultTransport = oldTransport
+		c, err := BuildController(Dependencies{DB: db, SecretCodec: codec, SPA: http.NotFoundHandler(), HTTPServer: server, NodePollingScheduler: &buildControllerScheduler{}})
+		http.DefaultTransport = ddReleaseFixture(input.Release, oldTransport)
+		if err != nil {
+			t.Fatal(err)
+		}
+		return c
+	}
+	server := &ddLocalHTTPServer{ready: make(chan struct{})}
+	c := build(server)
+	host, portText, _ := net.SplitHostPort(fixture.listener.Addr().String())
+	port, _ := strconv.Atoi(portText)
+	if _, err := c.Services.NodeUpdater.UpdateNode(ctx, input.NodeID, nodes.UpdateNodePatch{Host: &host, SSHPort: &port}); err != nil {
+		t.Fatal(err)
+	}
+	observed, err := c.connectionManager.ObserveHostKey(ctx, input.NodeID)
+	if err != nil {
+		t.Fatal(err)
+	}
+	trust, err := c.nodeRepository.ReadSSHTrust(ctx, input.NodeID)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := c.Services.NodeHostKeyConfirmer.ConfirmHostKey(ctx, input.NodeID, nodes.ConfirmHostKeyInput{ExpectedVersion: trust.Version, Endpoint: observed.Endpoint, Algorithm: observed.Algorithm, Fingerprint: observed.Fingerprint}); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := c.Services.NodeSSHTester.TestNodeSSH(ctx, input.NodeID); err != nil {
+		t.Fatal(err)
+	}
+	var stop context.CancelCauseFunc
+	var done <-chan error
+	shutdown := func(cause error) {
+		if stop != nil {
+			stop(cause)
+			err := <-done
+			stop = nil
+			if err != nil {
+				t.Fatal(err)
+			}
+		}
+	}
+	defer shutdown(context.Canceled)
+	start := func() {
+		run, halt := context.WithCancelCause(ctx)
+		stop = halt
+		finished := make(chan error, 1)
+		done = finished
+		go func() { finished <- StartController(run, c) }()
+		select {
+		case <-server.ready:
+		case err := <-done:
+			t.Fatalf("start: %v", err)
+		case <-ctx.Done():
+			t.Fatal(ctx.Err())
+		}
+	}
+	request := func(method, route string, value any, want int) contracttask.Task {
+		var body io.Reader
+		if value != nil {
+			raw, _ := json.Marshal(value)
+			body = bytes.NewReader(raw)
+		}
+		req, _ := http.NewRequestWithContext(ctx, method, server.server.URL+route, body)
+		req.Header.Set("Content-Type", "application/json")
+		resp, err := http.DefaultClient.Do(req)
+		if err != nil {
+			t.Fatal(err)
+		}
+		raw, err := io.ReadAll(resp.Body)
+		resp.Body.Close()
+		if err != nil || resp.StatusCode != want {
+			t.Fatalf("%s: status=%d %s", route, resp.StatusCode, raw)
+		}
+		var envelope struct {
+			OK   bool            `json:"ok"`
+			Data json.RawMessage `json:"data"`
+		}
+		if json.Unmarshal(raw, &envelope) != nil {
+			t.Fatal("invalid HTTP envelope")
+		}
+		if want != 200 && want != 202 {
+			return contracttask.Task{}
+		}
+		var fields map[string]json.RawMessage
+		var task contracttask.Task
+		if json.Unmarshal(envelope.Data, &fields) != nil || len(fields) != 9 || !envelope.OK || json.Unmarshal(envelope.Data, &task) != nil {
+			t.Fatal("original nine-field Task changed")
+		}
+		if err := os.WriteFile(filepath.Join(input.Evidence, "artifact-http-"+method+"-"+task.ID+".json"), raw, 0600); err != nil {
+			t.Fatal(err)
+		}
+		return task
+	}
+	start()
+	var before int
+	if err := db.QueryRow("SELECT count(*) FROM tasks").Scan(&before); err != nil {
+		t.Fatal(err)
+	}
+	first := request("POST", "/api/v1/nodes/"+url.PathEscape(input.NodeID)+"/dd", input.Options, 202)
+	planPath := filepath.Join(filepath.Dir(input.Database), "node-dd-plans", first.ID, "plan.json")
+	type artifacts struct {
+		Association map[string]string `json:"association"`
+		RemotePath  string            `json:"remote_path"`
+		LocalPath   string            `json:"local_path"`
+		SHA256      string            `json:"sha256"`
+		Size        int64             `json:"size"`
+		Retrieved   bool              `json:"retrieved"`
+		Downloads   []string          `json:"downloads"`
+	}
+	read := func() (*artifacts, dd.Result) {
+		raw, err := os.ReadFile(planPath)
+		if err != nil {
+			t.Fatal(err)
+		}
+		var record struct {
+			Artifacts *artifacts `json:"installer_artifacts"`
+			Result    dd.Result  `json:"result"`
+		}
+		if json.Unmarshal(raw, &record) != nil {
+			t.Fatal("private record differs")
+		}
+		return record.Artifacts, record.Result
+	}
+	waitReboot := func() {
+		for {
+			fixture.mu.Lock()
+			count := fixture.rebootCount
+			fixture.mu.Unlock()
+			if count == 1 {
+				break
+			}
+			select {
+			case <-ctx.Done():
+				t.Fatal(ctx.Err())
+			case <-time.After(10 * time.Millisecond):
+			}
+		}
+		for {
+			task, err := c.Services.TaskReader.GetTask(ctx, first.ID)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if task.Phase == "wait-system" {
+				break
+			}
+			select {
+			case <-ctx.Done():
+				t.Fatal(ctx.Err())
+			case <-time.After(10 * time.Millisecond):
+			}
+		}
+	}
+	var partialPath, partialSHA string
+	var partialSize int64
+	var resumeID string
+	if input.CancelArtifact {
+		select {
+		case <-fixture.artifactBlocked:
+		case <-ctx.Done():
+			t.Fatal(ctx.Err())
+		}
+		for {
+			a, _ := read()
+			info, err := os.Stat(a.LocalPath)
+			if err == nil && info.Size() > 0 {
+				partialPath, partialSize = a.LocalPath, info.Size()
+				break
+			}
+			select {
+			case <-ctx.Done():
+				t.Fatal("SFTP cancellation requires actual received bytes")
+			case <-time.After(10 * time.Millisecond):
+			}
+		}
+		calls := fixture.calls()
+		request("GET", "/api/v1/tasks/"+first.ID, nil, 200)
+		if fixture.calls() != calls {
+			t.Fatal("GET made a Node/SFTP call")
+		}
+		cause := errors.New("original fixture SFTP transfer cancellation")
+		stop(cause)
+		fixture.mu.Lock()
+		fixture.artifactBlocking = false
+		prepares, reboots := fixture.prepareCount, fixture.rebootCount
+		fixture.mu.Unlock()
+		fixture.artifactReleaseOnce.Do(func() { close(fixture.artifactRelease) })
+		shutdown(cause)
+		a, result := read()
+		partial, _ := os.ReadFile(partialPath)
+		hash := sha256.Sum256(partial)
+		partialSHA, partialSize = hex.EncodeToString(hash[:]), int64(len(partial))
+		if a.Retrieved || partialSize == 0 || partialSize >= a.Size || prepares != 1 || reboots != 0 || !result.Attempts.Prepare.Completed || result.Attempts.Reboot.Attempted || result.ErrorCode != "dd.prepare_artifacts_not_preserved" {
+			t.Fatal("canceled SFTP lost known prepare/partial bytes or rebooted")
+		}
+		original, err := c.Services.TaskReader.GetTask(ctx, first.ID)
+		if err != nil || original.Status != contracttask.StatusFailed {
+			t.Fatal("canceled original Task not durable")
+		}
+		calls = fixture.calls()
+		server = &ddLocalHTTPServer{ready: make(chan struct{})}
+		c = build(server)
+		start()
+		request("GET", "/api/v1/tasks/"+first.ID, nil, 200)
+		if fixture.calls() != calls {
+			t.Fatal("startup/GET retried prepare or SFTP")
+		}
+		resume := request("POST", "/api/v1/tasks/"+first.ID+"/dd/resume", dd.ResumeOptions{Confirm: true}, 202)
+		resumeID = resume.ID
+		for {
+			task, err := c.Services.TaskReader.GetTask(ctx, resume.ID)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if task.Phase == "wait-system" {
+				break
+			}
+			select {
+			case <-ctx.Done():
+				t.Fatal(ctx.Err())
+			case <-time.After(10 * time.Millisecond):
+			}
+		}
+		preserved, _ := c.Services.TaskReader.GetTask(ctx, first.ID)
+		if !bytes.Equal(preserved.Payload, original.Payload) || preserved.Status != original.Status {
+			t.Fatal("resume rewrote original Task history")
+		}
+	} else {
+		waitReboot()
+	}
+	a, result := read()
+	fixture.mu.Lock()
+	prepares, reboots, downloads, observedBeforeReboot := fixture.prepareCount, fixture.rebootCount, fixture.artifactDownloads, fixture.rebootAfterPreserved
+	remoteSHA, remoteSize := fixture.artifactSHA, fixture.artifactSize
+	fixture.mu.Unlock()
+	wantDownloads := 1
+	if input.CancelArtifact {
+		wantDownloads = 2
+	}
+	if !a.Retrieved || a.SHA256 != remoteSHA || a.Size != remoteSize || a.Association["root_task_id"] != first.ID || a.Association["node_id"] != input.NodeID || a.Association["installation_id"] != result.InstallationID || a.Association["source_bundle_sha256"] != result.Installer.BundleSHA256 || prepares != 1 || reboots != 1 || downloads != wantDownloads || !observedBeforeReboot {
+		t.Fatal("same archive was not durably verified before original once reboot")
+	}
+	for _, path := range a.Downloads {
+		file, _ := os.Stat(path)
+		dir, _ := os.Stat(filepath.Dir(path))
+		if file.Mode().Perm() != 0600 || dir.Mode().Perm() != 0700 {
+			t.Fatal("retrieval is not private")
+		}
+	}
+	local, _ := os.ReadFile(a.LocalPath)
+	hash := sha256.Sum256(local)
+	if hex.EncodeToString(hash[:]) != remoteSHA || int64(len(local)) != remoteSize {
+		t.Fatal("actual SFTP bytes differ from original archive")
+	}
+	if input.CancelArtifact {
+		original, _ := os.ReadFile(partialPath)
+		hash := sha256.Sum256(original)
+		if partialPath == a.LocalPath || len(a.Downloads) != 2 || hex.EncodeToString(hash[:]) != partialSHA {
+			t.Fatal("explicit resume overwrote the original partial archive")
+		}
+	}
+	var after int
+	db.QueryRow("SELECT count(*) FROM tasks").Scan(&after)
+	if after != before+wantDownloads {
+		t.Fatal("unexpected subordinate/replayed Task")
+	}
+	shutdown(context.Canceled)
+	for _, id := range []string{first.ID, resumeID} {
+		if id == "" {
+			continue
+		}
+		var payload string
+		db.QueryRow("SELECT payload FROM tasks WHERE id=?", id).Scan(&payload)
+		for _, private := range []string{a.LocalPath, a.RemotePath, remoteSHA, "installer_artifacts"} {
+			if strings.Contains(payload, private) {
+				t.Fatal("private archive facts escaped into public Task")
+			}
+		}
+	}
+	originalCause, startupGET := "no transfer cancellation in this case", "not separately exercised; see cancellation case"
+	if input.CancelArtifact {
+		originalCause, startupGET = "original fixture SFTP transfer cancellation; DD errors.Is closure checked in recovery_test", "zero Node/SFTP calls"
+	}
+	report, _ := json.MarshalIndent(map[string]any{"boundary": "real normal HTTP/same SQLite/single Dispatcher/original providers/authenticated SSH-SFTP; Node installer/archive content/final OS responses are fixtures; no boot/VM/Bootstrap/full DD proof", "root_task_id": first.ID, "resume_task_id": resumeID, "prepare_calls": prepares, "reboot_calls": reboots, "artifact_downloads": downloads, "private_archive": a, "confirmed_before_reboot": observedBeforeReboot, "partial_path": partialPath, "partial_sha256": partialSHA, "partial_size": partialSize, "cancellation": input.CancelArtifact, "original_cause": originalCause, "startup_get": startupGET, "tasks_before": before, "tasks_after": after, "controller_shutdown": "natural cancellation; StartController drained"}, "", "  ")
+	if err := os.WriteFile(filepath.Join(input.Evidence, "artifact-transport-result.json"), append(report, '\n'), 0600); err != nil {
+		t.Fatal(err)
+	}
 }
 
 // The opt-in input is a caller-owned COPY of a DB/key and two complete packages.
@@ -252,6 +579,47 @@ func TestDDReinstallProductionComposition(t *testing.T) {
 	if after != before+1 {
 		t.Fatal("DD created subordinate Tasks")
 	}
+	var originalBundleHistory []byte
+	if input.OriginalInstaller != nil {
+		// Arrange this caller-owned fixture as an old installer record. The
+		// complete original reference comes from the preserved baseline source.
+		planPath := filepath.Join(filepath.Dir(input.Database), "node-dd-plans", first.ID, "plan.json")
+		raw, err := os.ReadFile(planPath)
+		if err != nil {
+			t.Fatal(err)
+		}
+		var private map[string]json.RawMessage
+		if json.Unmarshal(raw, &private) != nil {
+			t.Fatal("original private plan differs")
+		}
+		result.Installer = *input.OriginalInstaller
+		oldStep := result.Attempts.Prepare
+		persistFixture := func() {
+			private["result"], _ = json.Marshal(result)
+			raw, _ := json.Marshal(private)
+			if err := os.WriteFile(planPath, raw, 0600); err != nil {
+				t.Fatal(err)
+			}
+		}
+		persistFixture()
+		payload, _ := json.Marshal(result)
+		taskStore := storetasks.NewRepository(db, storecore.NewTransactor(db))
+		if err := taskStore.UpdatePayload(ctx, first.ID, payload, failed.Phase, failed.Progress); err != nil {
+			t.Fatal(err)
+		}
+		originalBundleHistory = append([]byte(nil), payload...)
+		result.Attempts.Prepare = dd.Step{ID: oldStep.ID}
+		persistFixture()
+		calls := fixture.calls()
+		request(server, "POST", "/api/v1/tasks/"+first.ID+"/dd/resume", dd.ResumeOptions{Confirm: true}, 409)
+		var count int
+		db.QueryRow("SELECT count(*) FROM tasks").Scan(&count)
+		if count != before+1 || fixture.calls() != calls {
+			t.Fatal("unattempted old Bundle mismatch created a Task or reached the Node")
+		}
+		result.Attempts.Prepare = oldStep
+		persistFixture()
+	}
 	resumed := request(server, "POST", "/api/v1/tasks/"+first.ID+"/dd/resume", dd.ResumeOptions{Confirm: true}, 202)
 	if resumed.Kind != dd.TaskKind {
 		t.Fatal("resume kind differs")
@@ -269,6 +637,9 @@ func TestDDReinstallProductionComposition(t *testing.T) {
 		t.Fatal(err)
 	}
 	json.Unmarshal(latest.Payload, &result)
+	if input.OriginalInstaller != nil && (!reflect.DeepEqual(result.Installer, *input.OriginalInstaller) || result.Attempts.Prepare.Outcome != "unknown") {
+		t.Fatal("attempted unknown rebound/replayed its original installer")
+	}
 	if latest.Status != contracttask.StatusFailed || result.Outcome != "unknown" || result.RootTaskID != first.ID || result.PreviousTaskID != first.ID || result.FinalSystem != nil {
 		t.Fatal("normal Controller interruption lost DD associations")
 	}
@@ -292,6 +663,12 @@ func TestDDReinstallProductionComposition(t *testing.T) {
 	if after != before+2 {
 		t.Fatal("expected only the two explicitly accepted DD Tasks")
 	}
+	if originalBundleHistory != nil {
+		old, err := c.Services.TaskReader.GetTask(ctx, first.ID)
+		if err != nil || !bytes.Equal(old.Payload, originalBundleHistory) {
+			t.Fatal("old installer Task history changed")
+		}
+	}
 	for _, id := range []string{first.ID, resumed.ID} {
 		var payload string
 		db.QueryRow("SELECT payload FROM tasks WHERE id=?", id).Scan(&payload)
@@ -299,7 +676,7 @@ func TestDDReinstallProductionComposition(t *testing.T) {
 			t.Fatal("private installer/source escaped into Task")
 		}
 	}
-	b, _ := json.MarshalIndent(map[string]any{"proof_boundary": "real local HTTP/SQLite/Dispatcher/providers with isolated SSH/SFTP command fixture; no VM or full DD proof", "root_task_id": first.ID, "resume_task_id": resumed.ID, "tasks_before": before, "tasks_after": after, "prepare_calls": fixture.prepares(), "final_package_sha256": fixture.finalSHA, "controller_shutdown": "natural context cancellation; all StartController holders drained", "new_controller_get": "no Node calls/replay; original unknown preserved"}, "", "  ")
+	b, _ := json.MarshalIndent(map[string]any{"proof_boundary": "real local HTTP/SQLite/Dispatcher/providers with isolated SSH/SFTP command fixture; no VM or full DD proof", "root_task_id": first.ID, "resume_task_id": resumed.ID, "tasks_before": before, "tasks_after": after, "prepare_calls": fixture.prepares(), "final_package_sha256": fixture.finalSHA, "controller_shutdown": "natural context cancellation; all StartController holders drained", "new_controller_get": "no Node calls/replay; original unknown preserved", "bundle_stage_cases": input.OriginalInstaller != nil, "preserved_installer_bundle": result.Installer.BundleSHA256}, "", "  ")
 	if err = os.WriteFile(filepath.Join(input.Evidence, "result.json"), append(b, '\n'), 0600); err != nil {
 		t.Fatal(err)
 	}
@@ -432,6 +809,9 @@ func TestDDReinstallPreparedRestoreContinuation(t *testing.T) {
 	for _, step := range []*dd.Step{&result.Attempts.Capture, &result.Attempts.Freeze, &result.Attempts.Prepare, &result.Attempts.Reboot, &result.Attempts.Bootstrap} {
 		step.Attempted, step.Completed, step.Outcome = true, true, "complete"
 	}
+	if input.OriginalInstaller != nil {
+		result.Installer = *input.OriginalInstaller
+	}
 	result.Attempts.Restore.Attempted, result.Attempts.Restore.Outcome = true, "partial"
 	result.Outcome, result.Phase, result.ErrorCode = "unknown", "restore", "dd.restore_not_complete"
 	fixture.mu.Lock()
@@ -530,6 +910,12 @@ func TestDDReinstallPreparedRestoreContinuation(t *testing.T) {
 		t.Fatal("continuation recomputed original alignment or ingested contributions again")
 	}
 	json.Unmarshal(completed.Payload, &result)
+	if input.OriginalInstaller != nil && !reflect.DeepEqual(result.Installer, *input.OriginalInstaller) {
+		t.Fatal("old reboot/final-system record was rebound to current installer")
+	}
+	if len(record["installer_artifacts"]) != 0 || fixture.artifactDownloads != 0 || fixture.prepares() != 1 {
+		t.Fatal("old reboot/final-system continuation retrofitted artifacts or prepared again")
+	}
 	if completed.Status != contracttask.StatusFailed || result.Phase != "verify" || result.Outcome != "partial" {
 		t.Fatal("fixture without telemetry must not claim complete DD")
 	}
@@ -542,7 +928,7 @@ func TestDDReinstallPreparedRestoreContinuation(t *testing.T) {
 	if !bytes.Equal(preserved.Payload, first.Payload) {
 		t.Fatal("original failed Task history changed")
 	}
-	raw, _ = json.MarshalIndent(map[string]any{"proof_boundary": "real local restore provider/HTTP/SQLite/Dispatcher/SSH-SFTP; prior final system/bootstrap and Node command outcomes are isolated fixtures; no VM/full DD proof", "root_task_id": first.ID, "resume_task_id": resume.ID, "next_task_id": next.ID, "prepare_calls": fixture.restorePrepares(), "import_calls": fixture.imports(), "original_restore": original, "continued_restore": continued, "import_plan": importPlan, "missing_alignment": "no Node calls", "unknown_preparation": "one original-ID status read; no prepare/upload/import", "outcome": result.Outcome}, "", "  ")
+	raw, _ = json.MarshalIndent(map[string]any{"proof_boundary": "real local restore provider/HTTP/SQLite/Dispatcher/SSH-SFTP; prior final system/bootstrap and Node command outcomes are isolated fixtures; no VM/full DD proof", "root_task_id": first.ID, "resume_task_id": resume.ID, "next_task_id": next.ID, "prepare_calls": fixture.restorePrepares(), "import_calls": fixture.imports(), "original_restore": original, "continued_restore": continued, "import_plan": importPlan, "missing_alignment": "no Node calls", "unknown_preparation": "one original-ID status read; no prepare/upload/import", "outcome": result.Outcome, "old_installer_bundle": result.Installer.BundleSHA256, "artifact_downloads": fixture.artifactDownloads, "old_task_history": "preserved"}, "", "  ")
 	if err = os.WriteFile(filepath.Join(input.Evidence, "prepared-restore-result.json"), append(raw, '\n'), 0600); err != nil {
 		t.Fatal(err)
 	}
@@ -600,23 +986,31 @@ func ddReleaseFixture(release bootstrap.Release, local http.RoundTripper) http.R
 }
 
 type ddLocalSSH struct {
-	listener                                            net.Listener
-	config                                              *ssh.ServerConfig
-	directory, nodeID, early, final, finalSHA, earlySHA string
-	manifest                                            events.RuntimeManifest
-	finalManifest                                       events.RuntimeManifest
-	mu                                                  sync.Mutex
-	commands                                            []string
-	prepareCount                                        int
-	preparing, release                                  chan struct{}
-	releaseOnce                                         sync.Once
-	connections                                         map[net.Conn]bool
-	restoreEnabled, allowPlanUpload, finalSystem        bool
-	installationID                                      string
-	restorePrepareCount, importCount                    int
-	preparation                                         command.StatePreparation
-	importPlan                                          command.StateImportPlan
-	restoreReceipt                                      command.StateRestoreResult
+	listener                                              net.Listener
+	config                                                *ssh.ServerConfig
+	directory, nodeID, early, final, finalSHA, earlySHA   string
+	manifest                                              events.RuntimeManifest
+	finalManifest                                         events.RuntimeManifest
+	mu                                                    sync.Mutex
+	commands                                              []string
+	prepareCount                                          int
+	preparing, release                                    chan struct{}
+	releaseOnce                                           sync.Once
+	connections                                           map[net.Conn]bool
+	restoreEnabled, allowPlanUpload, finalSystem          bool
+	installationID                                        string
+	restorePrepareCount, importCount                      int
+	preparation                                           command.StatePreparation
+	importPlan                                            command.StateImportPlan
+	restoreReceipt                                        command.StateRestoreResult
+	artifactPrepare, artifactBlocking                     bool
+	artifactRemote, artifactPath, artifactSHA             string
+	artifactSize                                          int64
+	artifactBlocked, artifactRelease                      chan struct{}
+	artifactBlockOnce, artifactReleaseOnce                sync.Once
+	artifactDownloads, rebootCount, sftpReads, sftpWrites int
+	controllerDirectory, artifactRoot                     string
+	rebootAfterPreserved                                  bool
 }
 
 func ddStartLocalSSH(t *testing.T, nodeID, early, final string) *ddLocalSSH {
@@ -633,7 +1027,7 @@ func ddStartLocalSSH(t *testing.T, nodeID, early, final string) *ddLocalSSH {
 		}
 		return p
 	}
-	s := &ddLocalSSH{directory: dir, nodeID: nodeID, early: copy(early, "export.tar.gz"), final: copy(final, "final.tar.gz"), preparing: make(chan struct{}), release: make(chan struct{}), connections: map[net.Conn]bool{}}
+	s := &ddLocalSSH{directory: dir, nodeID: nodeID, early: copy(early, "export.tar.gz"), final: copy(final, "final.tar.gz"), preparing: make(chan struct{}), release: make(chan struct{}), artifactBlocked: make(chan struct{}), artifactRelease: make(chan struct{}), connections: map[net.Conn]bool{}}
 	s.earlySHA, _ = events.FileSHA256(context.Background(), s.early)
 	s.finalSHA, _ = events.FileSHA256(context.Background(), s.final)
 	f, err := os.Open(s.early)
@@ -684,6 +1078,7 @@ func ddStartLocalSSH(t *testing.T, nodeID, early, final string) *ddLocalSSH {
 	}
 	t.Cleanup(func() {
 		s.releaseOnce.Do(func() { close(s.release) })
+		s.artifactReleaseOnce.Do(func() { close(s.artifactRelease) })
 		s.listener.Close()
 		s.mu.Lock()
 		defer s.mu.Unlock()
@@ -705,7 +1100,11 @@ func ddStartLocalSSH(t *testing.T, nodeID, early, final string) *ddLocalSSH {
 	}()
 	return s
 }
-func (s *ddLocalSSH) calls() int    { s.mu.Lock(); defer s.mu.Unlock(); return len(s.commands) }
+func (s *ddLocalSSH) calls() int {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	return len(s.commands) + s.sftpReads + s.sftpWrites
+}
 func (s *ddLocalSSH) prepares() int { s.mu.Lock(); defer s.mu.Unlock(); return s.prepareCount }
 func (s *ddLocalSSH) imports() int  { s.mu.Lock(); defer s.mu.Unlock(); return s.importCount }
 func (s *ddLocalSSH) restorePrepares() int {
@@ -786,9 +1185,21 @@ func (s *ddLocalSSH) session(ch ssh.Channel, requests <-chan *ssh.Request) {
 				s.mu.Unlock()
 				close(s.preparing)
 				<-s.release
-				io.WriteString(ch, "XUI_DD_PREPARE_FAILED\n")
-				io.WriteString(ch.Stderr(), "private-installer-output\n")
-				status = 1
+				s.mu.Lock()
+				artifacts := s.artifactPrepare
+				s.mu.Unlock()
+				if artifacts {
+					reply, err := s.artifactReply(b)
+					if err != nil {
+						status = 1
+					} else {
+						ch.Write(reply)
+					}
+				} else {
+					io.WriteString(ch, "XUI_DD_PREPARE_FAILED\n")
+					io.WriteString(ch.Stderr(), "private-installer-output\n")
+					status = 1
+				}
 			} else {
 				status = 1
 			}
@@ -809,6 +1220,35 @@ func (s *ddLocalSSH) session(ch ssh.Channel, requests <-chan *ssh.Request) {
 		case p.Command == "cat /var/lib/xui/dd-installation.json" && restoreEnabled:
 			b, _ := json.Marshal(map[string]string{"installation_id": installationID, "node_id": s.nodeID, "os_version": "13", "architecture": "amd64", "disk": "/dev/vda", "installer_commit": dd.InstallerCommit})
 			ch.Write(b)
+		case p.Command == "systemctl reboot --no-block":
+			s.mu.Lock()
+			s.rebootCount++
+			artifacts := s.artifactPrepare
+			directory, root, digest, size := s.controllerDirectory, s.artifactRoot, s.artifactSHA, s.artifactSize
+			s.mu.Unlock()
+			if !artifacts {
+				status = 1
+			}
+			if artifacts {
+				// Observe the actual original private record when reboot reaches
+				// the SSH server. This observation does not gate the product.
+				var record struct {
+					Artifacts struct {
+						Retrieved bool   `json:"retrieved"`
+						LocalPath string `json:"local_path"`
+						SHA256    string `json:"sha256"`
+						Size      int64  `json:"size"`
+					} `json:"installer_artifacts"`
+				}
+				raw, err := os.ReadFile(filepath.Join(directory, "node-dd-plans", root, "plan.json"))
+				if err == nil && json.Unmarshal(raw, &record) == nil {
+					local, err := os.ReadFile(record.Artifacts.LocalPath)
+					hash := sha256.Sum256(local)
+					s.mu.Lock()
+					s.rebootAfterPreserved = err == nil && record.Artifacts.Retrieved && record.Artifacts.SHA256 == digest && record.Artifacts.Size == size && int64(len(local)) == size && hex.EncodeToString(hash[:]) == digest
+					s.mu.Unlock()
+				}
+			}
 		case strings.HasPrefix(p.Command, "xnode state prepare --json --id ") && restoreEnabled:
 			fields := strings.Fields(p.Command)
 			s.mu.Lock()
@@ -862,6 +1302,21 @@ func (s *ddLocalSSH) session(ch ssh.Channel, requests <-chan *ssh.Request) {
 type ddLocalDisk struct{ s *ddLocalSSH }
 
 func (d ddLocalDisk) Fileread(r *sftp.Request) (io.ReaderAt, error) {
+	d.s.mu.Lock()
+	d.s.sftpReads++
+	artifact := r.Filepath == d.s.artifactRemote && d.s.artifactRemote != ""
+	path := d.s.artifactPath
+	if artifact {
+		d.s.artifactDownloads++
+	}
+	d.s.mu.Unlock()
+	if artifact {
+		f, err := os.Open(path)
+		if err != nil {
+			return nil, err
+		}
+		return ddArtifactReader{File: f, s: d.s}, nil
+	}
 	if r.Filepath != d.s.early && r.Filepath != d.s.final {
 		return nil, os.ErrPermission
 	}
@@ -869,10 +1324,80 @@ func (d ddLocalDisk) Fileread(r *sftp.Request) (io.ReaderAt, error) {
 }
 func (d ddLocalDisk) Filewrite(r *sftp.Request) (io.WriterAt, error) {
 	d.s.mu.Lock()
+	d.s.sftpWrites++
 	planAllowed := d.s.allowPlanUpload
 	d.s.mu.Unlock()
 	if r.Filepath != filepath.Join(d.s.directory, "inbox", "selected.tar.gz") && !(planAllowed && r.Filepath == filepath.Join(d.s.directory, "inbox", "plan.json")) {
 		return nil, os.ErrPermission
 	}
 	return os.OpenFile(r.Filepath, os.O_CREATE|os.O_TRUNC|os.O_WRONLY, 0600)
+}
+
+// The Node command is an explicit fixture. Only the once-created private tar,
+// associated receipt and authenticated SFTP byte transfer are real here.
+func (s *ddLocalSSH) artifactReply(stdin []byte) ([]byte, error) {
+	match := regexp.MustCompile(`printf %s '([A-Za-z0-9+/=]+)' \| base64 -d > "\$work/artifacts/association.json"`).FindSubmatch(stdin)
+	if len(match) != 2 {
+		return nil, errors.New("same prepare association missing")
+	}
+	association, err := base64.StdEncoding.DecodeString(string(match[1]))
+	if err != nil {
+		return nil, err
+	}
+	var fields map[string]string
+	if json.Unmarshal(association, &fields) != nil || fields["node_id"] != s.nodeID {
+		return nil, errors.New("fixture association differs")
+	}
+	kernel := bytes.Repeat([]byte("same prepared fixture kernel bytes\n"), 160000)
+	initrd := []byte("fixture modified initrd; no installer or ABI proof\n")
+	kernelHash, initrdHash := sha256.Sum256(kernel), sha256.Sum256(initrd)
+	manifest := fmt.Sprintf("path\turl\tsha256\tsize\tsource_mode\tprivate_mode\ninputs/kernel\thttps://fixture.invalid/linux\t%x\t%d\t644\t600\noutputs/initrd.modified.gz\t-\t%x\t%d\t644\t600\n", kernelHash, len(kernel), initrdHash, len(initrd))
+	var archive bytes.Buffer
+	w := tar.NewWriter(&archive)
+	for _, dir := range []string{"artifacts/", "artifacts/inputs/", "artifacts/outputs/"} {
+		if err := w.WriteHeader(&tar.Header{Name: dir, Typeflag: tar.TypeDir, Mode: 0700}); err != nil {
+			return nil, err
+		}
+	}
+	for _, file := range []struct {
+		name string
+		raw  []byte
+	}{{"artifacts/association.json", association}, {"artifacts/manifest.tsv", []byte(manifest)}, {"artifacts/inputs/kernel", kernel}, {"artifacts/outputs/initrd.modified.gz", initrd}} {
+		if err := w.WriteHeader(&tar.Header{Name: file.name, Typeflag: tar.TypeReg, Mode: 0600, Size: int64(len(file.raw))}); err != nil {
+			return nil, err
+		}
+		if _, err := w.Write(file.raw); err != nil {
+			return nil, err
+		}
+	}
+	if err := w.Close(); err != nil {
+		return nil, err
+	}
+	path := filepath.Join(s.directory, "artifacts.tar")
+	if err := os.WriteFile(path, archive.Bytes(), 0600); err != nil {
+		return nil, err
+	}
+	hash := sha256.Sum256(archive.Bytes())
+	s.mu.Lock()
+	s.artifactRemote, s.artifactPath, s.artifactSHA, s.artifactSize = "/var/tmp/xui-dd/"+fields["installation_id"]+"/artifacts.tar", path, hex.EncodeToString(hash[:]), int64(archive.Len())
+	s.artifactRoot = fields["root_task_id"]
+	s.mu.Unlock()
+	return []byte(fmt.Sprintf("XUI_DD_PREPARED\t%s\t%s\t%s\t%x\t%x\thttps://fixture.invalid/linux\thttps://fixture.invalid/initrd.gz\t\nXUI_DD_ARTIFACTS\t%s\t%x\t%d\n", fields["installation_id"], dd.InstallerCommit, fields["source_bundle_sha256"], kernelHash, initrdHash, match[1], hash, archive.Len())), nil
+}
+
+type ddArtifactReader struct {
+	*os.File
+	s *ddLocalSSH
+}
+
+func (r ddArtifactReader) ReadAt(p []byte, offset int64) (int, error) {
+	r.s.mu.Lock()
+	block := r.s.artifactBlocking
+	r.s.mu.Unlock()
+	if block && offset >= 2*1024*1024 {
+		r.s.artifactBlockOnce.Do(func() { close(r.s.artifactBlocked) })
+		<-r.s.artifactRelease
+		return 0, io.ErrClosedPipe
+	}
+	return r.File.ReadAt(p, offset)
 }

@@ -3237,6 +3237,24 @@ download_or_copy_file() {
     fi
 }
 
+# XUI GPL-3.0 adaptation, 2026-10-24: retain the bytes this prepare consumes.
+# The wrapper supplies a private directory; source files and their modes stay
+# unchanged. Do not redownload mutable mirror inputs to construct evidence.
+xui_dd_save_artifact() {
+    local source=$1
+    local relative=$2
+    local url=$3
+    local target=${XUI_DD_ARTIFACTS:?}/$relative
+
+    mkdir -p "$(dirname "$target")"
+    cp "$source" "$target"
+    chmod 600 "$target"
+    printf '%s\t%s\t%s\t%s\t%s\t600\n' "$relative" "$url" \
+        "$(sha256sum "$target" | cut -d' ' -f1)" \
+        "$(stat -c %s "$source")" "$(stat -c %a "$source")" \
+        >>"$XUI_DD_ARTIFACTS/manifest.tsv"
+}
+
 add_efi_entry_in_linux() {
     local source=$1
 
@@ -3317,6 +3335,7 @@ install_grub_linux_efi() {
         fi
 
         curl -Lo $tmp/$grub_efi $mirror/releases/$fedora_ver/Everything/$basearch/os/EFI/BOOT/$grub_efi
+        xui_dd_save_artifact "$tmp/$grub_efi" "inputs/efi/$grub_efi" "$mirror/releases/$fedora_ver/Everything/$basearch/os/EFI/BOOT/$grub_efi"
     else
         if is_in_china; then
             mirror=https://mirror.nju.edu.cn/opensuse
@@ -3327,6 +3346,7 @@ install_grub_linux_efi() {
         [ "$basearch" = x86_64 ] && ports='' || ports=/ports/$basearch
 
         curl -Lo $tmp/$grub_efi $mirror$ports/tumbleweed/repo/oss/EFI/BOOT/grub.efi
+        xui_dd_save_artifact "$tmp/$grub_efi" "inputs/efi/$grub_efi" "$mirror$ports/tumbleweed/repo/oss/EFI/BOOT/grub.efi"
     fi
 
     add_efi_entry_in_linux $tmp/$grub_efi
@@ -3879,12 +3899,16 @@ EOF
         # 获取 deb/udeb 列表
         deb_list=$tmp/${type}_list
         if ! [ -f $deb_list ]; then
-            curl -L "$url" | zcat | grep 'Filename:' | awk '{print $2}' >$deb_list
+            local index=$tmp/$type.Packages.gz
+            curl -L "$url" >"$index"
+            xui_dd_save_artifact "$index" "inputs/indexes/$type.Packages.gz" "$url"
+            zcat "$index" | grep 'Filename:' | awk '{print $2}' >$deb_list
         fi
 
         # 下载 deb/udeb
         deb_path=$(grep -F "/${package}_" "$deb_list")
         curl -Lo $tmp/tmp.deb http://$mirror/"$deb_path"
+        xui_dd_save_artifact "$tmp/tmp.deb" "inputs/packages/$type/${deb_path##*/}" "http://$mirror/$deb_path"
 
         if false; then
             # 使用 dpkg
@@ -4445,7 +4469,10 @@ This script is outdated, please download reinstall.sh again.
     # -c    Identical to "-H newc", use the new (SVR4)
     #       portable format.If you wish the old portable
     #       (ASCII) archive format, use "-H odc" instead.
+    find . | sed 's|^\./||' >"$tmp/xui-dd-initrd-members.txt"
+    xui_dd_save_artifact "$tmp/xui-dd-initrd-members.txt" outputs/initrd-members.txt -
     find . | cpio --quiet -o -H newc -R 0:0 | gzip -1 >/reinstall-initrd
+    xui_dd_save_artifact /reinstall-initrd outputs/initrd.modified.gz -
     cd - >/dev/null
 }
 
@@ -5284,9 +5311,12 @@ else
     # 下载 nextos 内核
     info download vmlnuz and initrd
     curl -Lo /reinstall-vmlinuz $nextos_vmlinuz
+    xui_dd_save_artifact /reinstall-vmlinuz inputs/kernel "$nextos_vmlinuz"
     curl -Lo /reinstall-initrd $nextos_initrd
+    xui_dd_save_artifact /reinstall-initrd inputs/initrd.raw.gz "$nextos_initrd"
     if is_use_firmware; then
         curl -Lo /reinstall-firmware $nextos_firmware
+        xui_dd_save_artifact /reinstall-firmware inputs/firmware.cpio.gz "$nextos_firmware"
     fi
 fi
 
