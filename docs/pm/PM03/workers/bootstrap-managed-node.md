@@ -103,6 +103,9 @@ Xray不自己编译；采用官方 `XTLS/Xray-core v26.7.28`，本次fresh API�
 
 远端下载步骤由C07-F03通过原SSH Run下发固定脚本和冻结manifest；脚本`uname -m`自行映射x86_64/amd64、aarch64/arm64，其他架构下载前拒绝。只在本次私有staging下载，完整文件sha256匹配后才chmod/执行/安装；不curl|sh，不让Controller SFTP上传二进制。下载/架构/asset/digest/安装失败各返回安全阶段事实；C07-F07的配置JSON经C05-F04 Run的stdin传（补该双端edge）；C07-F06显式Core/API flags仍可沿原RunStream。原通用SFTP保留但不是此二进制链。
 
+[#2184 当前最小下载前提](../../PM14/workers/dd-reinstall.md#本段最小正常下载前提)由integrating PM14沿唯一PR2186维护，永久Bootstrap owner PM03保持。正常downloadScript在原root/Debian12|13/native arch/systemd/安装冲突和私有staging检查后、第一固定资产下载前检查curl；已有curl零APT，缺失只一次 `apt-get update` 与 `DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends curl`。包管理器输出去stderr，已知准备失败在原download阶段返回单个安全 `download_dependency_failed` 回执并停止，零资产下载/安装；未知SSH/坏receipt仍unknown，不自动重试。固定HTTPS/redirect、asset/digest逐件执行前校验和原安装/健康/不重放保持。只消费curl，不增加unzip/rdisc6、公共输入、平台或共享执行语义；本地正常链证明、现场实际准备/来源和完整DD结果分别记，不能以手工预装后的成功冒产品链已补齐。
+
+
 ## 4. 安装、权限、启动、健康与已有节点
 
 生产路径采用现布局：`/usr/local/bin/xnode`、`/usr/local/bin/xnode-agent`、`/etc/xui/agent/config.json`、`/var/lib/xui/state.db`、`/run/xui/agent.sock`；新Core版本目录`/opt/xui/cores/xray/<version>/xray`，唯一配置`/etc/xui/core/config.json`。路径是安装细节不是用户可切换slot；后续Push从实际loaded binding取路径。新建配置0600、二进制0755、unit0644，持久/运行目录按现layout；不递归chown已有业务目录。
