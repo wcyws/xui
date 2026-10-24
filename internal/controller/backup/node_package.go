@@ -350,6 +350,12 @@ func (s *NodeRecoveryService) verifyMembers(ctx context.Context, nodeID string, 
 	}
 	return nil
 }
+
+// ValidatePackageMembers is DD's read-only current-qualification seam. It uses
+// the same complete member/service checks as preview and first restoration.
+func (s *NodeRecoveryService) ValidatePackageMembers(ctx context.Context, nodeID string, manifest events.RuntimeManifest) error {
+	return s.verifyMembers(ctx, nodeID, manifest.Members, manifest.Services)
+}
 func nodeShellQuote(s string) string { return "'" + strings.ReplaceAll(s, "'", "'\\''") + "'" }
 func (s *NodeRecoveryService) run(ctx context.Context, nodeID, cmd string, out any) error {
 	result, runErr := s.ssh.Run(ctx, nodeID, cmd, nil)

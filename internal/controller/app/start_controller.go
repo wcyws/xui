@@ -51,6 +51,11 @@ func StartController(ctx context.Context, controller *Controller) (resultErr err
 			return err
 		}
 	}
+	if controller.nodeDD != nil {
+		if err := controller.nodeDD.RecoverInterrupted(childCtx); err != nil {
+			return startControllerError(err)
+		}
+	}
 	if controller.certificates != nil {
 		if err := controller.certificates.RecoverInterrupted(childCtx); err != nil {
 			return startControllerError(err)

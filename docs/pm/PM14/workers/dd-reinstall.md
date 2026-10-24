@@ -159,6 +159,40 @@ amd64现场与arm64构建分列。测试按实际改变的公开seam选最小有
 
 ## 实际执行与交付材料
 
+### Worker2533 首本地生产接缝
+
+本次源码以实际取得的1371e2b00cb7d711f74a34be42115a42f4686b12为基线，原v1.3/SHA与本任区间保持；mockApiClient只加decision2552提案的三行。可review提交、程序/SPA产物摘要和准确运行入口交在Worker原 `.local/dd-reinstall/worker-successor-2533/checkpoint.json`，由原PM审查，不是新的合同权威。
+
+实际装配为 `SystemPage/NodeDDPanel → RestApiClient → 两个严格DD POST → 同SQLite TaskCreator → 唯一Dispatcher/node.dd → 原BackupNode、BuildManagementPlan、FinalCapture、Bootstrap.ExecutePlan、NodeRecovery.ExecuteRestore`。不排子Task自等、不改原pollMu/provider owner。私有完整计划/包在DB邻近独占目录；Task九字段只投影安全摘要与真实attempt。prepare和reboot分别在调用前持久记attempt，只有成功late标记加本次installation_id、期望Debian/native arch、root/systemd/持久目标root及新boot才证明最终OS。GET不恢复执行准入；显式resume新建关联原root/previous的Task，保历史unknown，不重放已attempt的步骤。
+
+首本地运行的入口是 `first-production-01/input.json` 和 `result.json`，均在上述原2533目录。原Worker自有DB/WAL/SHM、Controller key和两包只定向离盘复制，原件与literal/oracle不改。实际Build/StartController、HTTP、SQLite、单Dispatcher及原包/管理provider运行；SSH认证/SFTP也是真实本地协议，但Node命令回应与发行HTTP输入是隔离fixture，未执行脚本、freeze、reboot或VM。Task数4→6：首Task `7d404625d5c737a1a31d1b8e3848ca5d` 原准备unknown，显式继续Task `a6637151dc19f0198d3dcae0e51148bc` 保同root，准备调用仍1；正常Controller context cancellation排空后，同DB/key新Controller的GET零Node调用且无重放。最终包摘要仍为原c266；这不证明本次真实cut、最终OS或恢复。
+
+最小复跑使用一个新的、独立可写的DB/WAL/SHM/key副本及其匹配的完整早/最终包。`database`、`key_file`、`early_package`、`final_package`、`node_id`、完整已固定 `bootstrap.Release` 值 `release`、严格DD `options` 和新的 `evidence_directory` 从调用者私有JSON传入；测试会改该副本的loopback endpoint/trust并写Task，不能指向原件/运行库或复用已留unknown的上次副本。原PM可用自己的外部输入，不把Worker字面值改成PM预期。
+
+```sh
+XUI_DD_LOCAL_INPUT=/absolute/path/to/fresh-isolated-input.json go test ./internal/controller/app -run '^TestDDReinstallProductionComposition$' -count=1 -v
+npm --prefix web run typecheck
+node web/tests/restApiClient.contract.test.mjs
+node web/tests/SystemPage.component.test.mjs
+node web/tests/NodeDDPanel.component.test.mjs
+bash web/build-production.sh
+```
+
+当前System/REST组件核Cancel零DD请求、确认一次、POST settled前持续busy、DD与原System pending、选择/source/list/refresh/ABA/卸载迟到隔离、手动GET与关联resume；使用组件API fixture，未冒真浏览器现场。现Tasks消费原九字段安全payload，不更改公共Task/parser语义。
+
+固定5c697ad66f686ced595a556bfc0691732e7db4fa的9文件与完整GPL随领域嵌入并在私有准备输入中提供，七份逐字原样，两份必要适配。完整适用阅读与采用单元为上方9文件表；Debian `setos/main/mod_initrd/build_cmdline/collect_netconf`、整盘选择、驱动和BIOS/UEFI GRUB保原逻辑，`trans.create_ifupdown_config`及四个helper保原字节。其它OS入口不调用但源码保留，不运行Xray-install覆盖XUI原provider，不自写分区/网络或新增fallback/retry。正式提交复核的bundle SHA为 `bff2de5dc0a287ab69700a57c07132dca41d6b0963fd5c2146c11e35c903da9a`；reinstall.sh adopted `b755cd2983e1dec2819db541010343a02ef55c8903e1679ecebffe4b44e274bb`，debian.cfg adopted `460b88c9f66e9064e2e98f2fc45b5ac6f7c3b807931e9959c7ce3ce3df1bdc6c`。后者在PM先前核读版本后增加了诊断selections文件的密码过滤，实际debconf输入保持，须审这项新差量；旧adopted `bd10b85b…`只代表此前版本。完整原/adopted摘要和必要patch存原2533 `reference-adoption.json`、`reference-adaptation.patch`，不以顶层SHA或--commit冒confhome配套pin。
+
+只读下载的Debian12/amd64 upstream initrd为40810276B，SHA `cb24a28a5ba13dfb22e6e75bdd8ab997dbdee6e3ec6c1102f6c7f93044bd817d`，2387成员中有bin/rdisc6；其ELF解释器和libc也在同CPIO，定向记录在 `ra-dependency-input.json`。原Debian mod_initrd去apk语句，不据此猜缺工具或改网络；这些只证下载输入，不证mod后installer或VM RA。嵌入preseed/成功late关联、私有凭据输入与raw输出隔离为必要适配，原四helper由旧OS的mod_initrd下载进unpacked initrd，不新增installer下载路径。
+
+首结果保留以下实际未验/未完成边界：
+
+- 尚未准备真实installer，Debian13/arm64、mod后工具、网络/驱动/GRUB和最终OS未验。代码已有实际kernel/initrd URL和最终hash receipt，udeb/firmware/条件EFI各运行输入的完整来源/摘要仍须补；mirror/current可变部分未固定。
+- 正常Controller中断及原GET/显式继续已在本地装配核，完整DD的真浏览器/真机中断、新贡献与旧段去重、不同预封输入终验未交。
+- 原restore preparation已attempt而import尚未attempt时，当前DD只核原restore receipt，不能完整接续到首次import；必须保原prepare/alignment与账本事实，在原授权provider范围补最短安全续行并验证，不重prepare/import或拿旧unknown补managed。
+- DD已复用SystemPage原pending；旧NodeRecoveryPanel和ControllerRecoveryPanel仍各持独立busy，未纳入该pending，不把DD/原System动作验证说成所有恢复面板互斥。需要一并接入时先向PM给精确额外文件反证，不加页面独立锁冒互斥。
+
+下一接续点先由PM完成首提交/spec/产物及这些缺口的有限本地review，再明确Worker下一有界段。首现场候选必须先闭合上述installer/安全继续前提，PM→Supervisor核区间、PM fresh确认原active Node/无并发/目标disk与访问条件，另绑定实际新Task/installation_id、可信H/R与原包并发唯一新grant；当前writer none，全部旧grant耗尽，无VM mutation。原Node/全成员/Binding/B/账本/原件及PM私人输入保持，本段不delivered。
+
 ### 本任2531／Worker2533的capi接续与采用
 
 PM与唯一Worker原链已实际接续，旧任自然终态/交回、原finish结果和归档complete均已核。PM原位执行事实已以26413a36推送，Worker实际取得该版，之后已真实取得b4353f56/28a50b9c；后续本合同版本仍由PM正常commit/push，经原消息箱让Worker实际fetch/read/integrate，不另建权威副本。本文v1.3有效合同/原授权SHA保留，精确名单仅另纳decision2552的一个现存mock文件三行必要委托。

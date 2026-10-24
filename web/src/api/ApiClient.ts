@@ -16,6 +16,7 @@ import type { CloneNodeInput, CloneNodeResult } from './types';
 import type { StaticExportRequest, StaticExportResult, AllClientsExportRequest, AllClientsExportResult } from './types';
 import type { ControllerBackup, ControllerRestorePreview } from './types';
 import type { NodeBackup, NodeRestorePreview, NodeRestoreReceipt } from './types';
+import type { NodeDDInput, NodeDDResumeInput } from './types';
 /**
  * The swappable data-access boundary for XUI web.
  *
@@ -145,6 +146,8 @@ export interface ApiClient {
   testNodeSSH(nodeId: string): Promise<Result<SSHTestResult>>;
   confirmHostKey(nodeId: string, input: ConfirmHostKeyInput): Promise<Result<HostKeyConfirmation>>;
   bootstrapNode(nodeId: string, input: BootstrapInput): Promise<Result<TaskRecord>>;
+  ddNode(nodeId: string, input: NodeDDInput): Promise<Result<TaskRecord>>;
+  resumeNodeDD(taskId: string, input: NodeDDResumeInput): Promise<Result<TaskRecord>>;
   getNodeDetail(id: string): Promise<Result<SavedNodeDetail>>;
   listNodes(): Promise<Result<NodeSummary[]>>;
   listAvailableKernels(nodeId: string): Promise<Result<KernelPackage[]>>;

@@ -2,12 +2,22 @@ package dd
 
 import (
 	"context"
+	"crypto/rand"
+	"encoding/hex"
+	"encoding/json"
 	"errors"
 	"os"
 	"path/filepath"
+	"time"
 
+	"github.com/wcyws/xui/internal/contracts/command"
+	derrors "github.com/wcyws/xui/internal/contracts/errors"
+	contracttask "github.com/wcyws/xui/internal/contracts/task"
+	contracttraffic "github.com/wcyws/xui/internal/contracts/traffic"
 	"github.com/wcyws/xui/internal/controller/backup"
 	"github.com/wcyws/xui/internal/controller/bootstrap"
+	"github.com/wcyws/xui/internal/controller/nodes"
+	"github.com/wcyws/xui/internal/controller/traffic"
 	"github.com/wcyws/xui/internal/node/events"
 )
 
@@ -137,4 +147,325 @@ func retrieveFinalCapture(ctx context.Context, out FinalCapture, dir string, res
 		return out, err
 	}
 	return out, nil
+}
+
+type FreezeSummary struct {
+	OperationID            string     `json:"operation_id"`
+	NodeID                 string     `json:"node_id"`
+	SourceSHA256           string     `json:"source_package_sha256"`
+	SHA256                 string     `json:"package_sha256"`
+	Phase                  string     `json:"phase"`
+	Outcome                string     `json:"outcome"`
+	CutAt                  *time.Time `json:"cut_at"`
+	CoreStoppedAt          *time.Time `json:"core_stopped_at"`
+	CertificateJobsDrained bool       `json:"certificate_jobs_drained"`
+	AgentPIDBefore         int        `json:"agent_pid_before"`
+	AgentStopped           bool       `json:"agent_stopped"`
+	HandlersDrained        bool       `json:"handlers_drained"`
+	OwnerDrained           bool       `json:"owner_drained"`
+	DatabaseClosed         bool       `json:"database_closed"`
+}
+
+type RestoreSummary struct {
+	NodeID        string                             `json:"node_id"`
+	Outcome       string                             `json:"outcome"`
+	PackageSHA256 string                             `json:"package_sha256"`
+	Preparation   *command.StatePreparation          `json:"preparation,omitempty"`
+	Alignment     *contracttraffic.NodeRecoveryBasis `json:"alignment,omitempty"`
+	Contributions []traffic.ContributionIngestResult `json:"contributions"`
+	Installed     *command.StateRestoreResult        `json:"installed,omitempty"`
+}
+
+func publicBootstrap(value *bootstrap.Result) *bootstrap.Result {
+	if value == nil {
+		return nil
+	}
+	out := *value
+	if value.Receipt != nil {
+		receipt := *value.Receipt
+		receipt.Snapshot = nil
+		out.Receipt = &receipt
+	}
+	return &out
+}
+
+func publicRestore(value *backup.NodeRestoreResult) *RestoreSummary {
+	if value == nil {
+		return nil
+	}
+	out := &RestoreSummary{NodeID: value.NodeID, Outcome: value.Outcome, PackageSHA256: value.Source.PackageSHA256, Alignment: value.Alignment, Contributions: value.Contributions}
+	if value.Preparation != nil {
+		prep := *value.Preparation
+		prep.OriginalDirectory = ""
+		out.Preparation = &prep
+	}
+	if value.Installed != nil {
+		installed := *value.Installed
+		installed.OriginalDirectory = ""
+		out.Installed = &installed
+	}
+	return out
+}
+
+func freezeSummary(value backup.NodeFreezeResult) *FreezeSummary {
+	return &FreezeSummary{OperationID: value.OperationID, NodeID: value.NodeID, SourceSHA256: value.SourcePackageSHA256, SHA256: value.PackageSHA256, Phase: value.Phase, Outcome: value.Outcome, CutAt: value.CutAt, CoreStoppedAt: value.CoreStoppedAt, CertificateJobsDrained: value.CertificateJobsDrained, AgentPIDBefore: value.AgentPIDBefore, AgentStopped: value.AgentStopped, HandlersDrained: value.HandlersDrained, OwnerDrained: value.OwnerDrained, DatabaseClosed: value.DatabaseClosed}
+}
+
+func newInstallationID() (string, error) {
+	var raw [16]byte
+	if _, err := rand.Read(raw[:]); err != nil {
+		return "", err
+	}
+	return hex.EncodeToString(raw[:]), nil
+}
+
+func (s *Service) recordPath(id string) (string, error) {
+	if _, err := events.RestoreDirectory("unused", id); err != nil {
+		return "", err
+	}
+	return filepath.Join(s.directory, "node-dd-plans", id, "plan.json"), nil
+}
+
+func (s *Service) readRecord(id string) (*record, error) {
+	path, err := s.recordPath(id)
+	if err != nil {
+		return nil, err
+	}
+	var out record
+	if err := events.ReadJSON(path, &out); err != nil {
+		return nil, err
+	}
+	if out.RootTaskID != id || out.Result.RootTaskID != id || out.Result.NodeID != out.Initial.NodeID || out.InstallationID != out.Result.InstallationID || out.LatestTaskID == "" {
+		return nil, errors.New("original DD plan association differs")
+	}
+	return &out, nil
+}
+
+func (s *Service) save(ctx context.Context, r *record, progress int) error {
+	r.Result.Bootstrap, r.Result.Restore = publicBootstrap(r.Bootstrap), publicRestore(r.Restore)
+	path, err := s.recordPath(r.RootTaskID)
+	if err != nil {
+		return err
+	}
+	raw, err := json.Marshal(r)
+	if err != nil {
+		return err
+	}
+	// One atomic private fact file; the original SQLite Task is its safe
+	// consumer projection, not a second source of execution permission.
+	if err := os.WriteFile(path+".next", raw, 0600); err != nil {
+		return err
+	}
+	if err := os.Rename(path+".next", path); err != nil {
+		return err
+	}
+	payload, err := json.Marshal(r.Result)
+	if err != nil {
+		return err
+	}
+	persist, cancel := context.WithTimeout(context.WithoutCancel(ctx), 5*time.Second)
+	defer cancel()
+	return s.store.UpdatePayload(persist, r.LatestTaskID, payload, r.Result.Phase, progress)
+}
+
+func (s *Service) enqueue(ctx context.Context, r *record, resume bool) (contracttask.Task, error) {
+	return s.dispatcher.Enqueue(func() (contracttask.Task, error) {
+		payload, err := json.Marshal(r.Result)
+		if err != nil {
+			return contracttask.Task{}, err
+		}
+		task, err := s.creator.CreateTask(ctx, TaskKind, &r.Result.NodeID, payload)
+		if err != nil {
+			return task, err
+		}
+		if r.RootTaskID == "" {
+			r.RootTaskID, r.Result.RootTaskID = task.ID, task.ID
+			path, err := s.recordPath(task.ID)
+			if err != nil {
+				return task, err
+			}
+			if err := os.MkdirAll(filepath.Dir(filepath.Dir(path)), 0700); err != nil {
+				return task, err
+			}
+			if err := os.Mkdir(filepath.Dir(path), 0700); err != nil {
+				return task, err
+			}
+			r.Result.Attempts.Capture.ID = task.ID
+			r.Result.Attempts.Freeze.ID = task.ID
+			r.Result.Attempts.Prepare.ID = r.InstallationID
+			r.Result.Attempts.Reboot.ID = r.InstallationID
+			r.Result.Attempts.Bootstrap.ID = task.ID
+			r.Result.Attempts.Restore.ID = task.ID
+		}
+		r.LatestTaskID = task.ID
+		if err := s.save(ctx, r, 0); err != nil {
+			return task, err
+		}
+		task, err = s.store.Get(ctx, task.ID)
+		if err == nil {
+			s.pending.Store(task.ID, admission{plan: r, resume: resume})
+		}
+		return task, err
+	})
+}
+
+func (s *Service) currentNode(ctx context.Context, id string, expected *Target) (nodes.Node, nodes.SSHTrustSnapshot, error) {
+	node, err := s.nodes.Get(ctx, id)
+	if err != nil {
+		return node, nodes.SSHTrustSnapshot{}, err
+	}
+	trust, err := s.trust.ReadSSHTrust(ctx, id)
+	if err != nil {
+		return node, trust, err
+	}
+	if !trust.Confirmed || trust.Endpoint != nodes.NodeEndpoint(node) || trust.TrustEndpoint != trust.Endpoint || trust.CredentialID != node.CredentialID {
+		return node, trust, derrors.New(derrors.CodeConflict, "confirm the saved Node SSH key and test SSH before explicitly continuing DD")
+	}
+	if expected != nil && (node.ID != expected.NodeID || nodes.NodeEndpoint(node) != expected.Endpoint || node.CredentialID != expected.CredentialID) {
+		return node, trust, derrors.New(derrors.CodeConflict, "saved DD target or credential changed")
+	}
+	return node, trust, nil
+}
+
+func (s *Service) checkNewStart(ctx context.Context, nodeID string) error {
+	list, err := s.store.List(ctx, contracttask.TaskFilter{NodeID: nodeID, Kind: TaskKind})
+	if err != nil {
+		return err
+	}
+	for _, task := range list {
+		if task.Status == contracttask.StatusQueued || task.Status == contracttask.StatusRunning {
+			return derrors.New(derrors.CodeConflict, "read the existing DD Task before continuing")
+		}
+		if task.Status != contracttask.StatusFailed {
+			continue
+		}
+		var value Result
+		if json.Unmarshal(task.Payload, &value) != nil || value.RootTaskID == "" {
+			return derrors.New(derrors.CodeConflict, "original DD state is unknown; read the original Task")
+		}
+		original, err := s.readRecord(value.RootTaskID)
+		if err != nil {
+			return derrors.New(derrors.CodeConflict, "original DD plan is unavailable")
+		}
+		if original.LatestTaskID != task.ID {
+			continue
+		}
+		a := original.Result.Attempts
+		if value.Outcome == "unknown" || original.Result.Outcome == "unknown" || a.Freeze.Attempted || a.Prepare.Attempted || a.Reboot.Attempted || a.Bootstrap.Attempted || a.Restore.Attempted {
+			return derrors.New(derrors.CodeConflict, "explicitly continue the original DD Task; do not start another installation")
+		}
+	}
+	return nil
+}
+
+func canForce(r *record) bool {
+	a := r.Result.Attempts
+	return a.Capture.Outcome == "failed" && !a.Freeze.Attempted && !a.Prepare.Attempted && !a.Reboot.Attempted && !a.Bootstrap.Attempted && !a.Restore.Attempted && r.FinalPath == ""
+}
+
+// ResumeDDTask creates a new original nine-field Task only after a new explicit
+// confirmation and current target/trust/source/member checks. Persisted facts
+// can rule out replay, but cannot re-create a pending handler admission.
+func (s *Service) ResumeDDTask(ctx context.Context, taskID string, options ResumeOptions) (contracttask.Task, error) {
+	if !options.Confirm {
+		return contracttask.Task{}, invalidInput()
+	}
+	task, err := s.store.Get(ctx, taskID)
+	if err != nil {
+		return task, err
+	}
+	var previous Result
+	if task.Kind != TaskKind || task.NodeID == nil || task.Status != contracttask.StatusFailed || json.Unmarshal(task.Payload, &previous) != nil {
+		return contracttask.Task{}, derrors.New(derrors.CodeConflict, "only the original failed DD Task can be explicitly continued")
+	}
+	r, err := s.readRecord(previous.RootTaskID)
+	if err != nil || r.LatestTaskID != taskID || r.Result.NodeID != *task.NodeID || r.InstallationID != previous.InstallationID {
+		return contracttask.Task{}, derrors.New(derrors.CodeConflict, "original DD association or private plan is unavailable")
+	}
+	if options.ContinueWithoutBackup && !canForce(r) {
+		return contracttask.Task{}, derrors.New(derrors.CodeConflict, "only confirmed capture failure before destructive steps permits continuing without backup")
+	}
+	if canForce(r) && !options.ContinueWithoutBackup {
+		return contracttask.Task{}, derrors.New(derrors.CodeConflict, "capture failed; explicitly confirm loss of all Node state to continue without backup")
+	}
+	if _, busy := s.active.LoadOrStore(r.Result.NodeID, true); busy {
+		return contracttask.Task{}, derrors.New(derrors.CodeConflict, "this Node already has an admitted DD task")
+	}
+	accepted := false
+	defer func() {
+		if !accepted {
+			s.active.Delete(r.Result.NodeID)
+		}
+	}()
+	node, trust, err := s.currentNode(ctx, r.Result.NodeID, &r.Result.Target)
+	if err != nil {
+		return contracttask.Task{}, err
+	}
+	fresh, err := bootstrap.BuildReinstallPlan(ctx, node.ID, r.Result.Options.Bootstrap, s.resolver)
+	if err != nil || fresh.ID != r.Initial.ID || r.Result.Installer.BundleSHA256 != installerReference().BundleSHA256 {
+		return contracttask.Task{}, derrors.New(derrors.CodeConflict, "original DD source or installer binding changed")
+	}
+	if r.Management != nil {
+		path := r.EarlyPath
+		if r.FinalPath != "" {
+			path = r.FinalPath
+		}
+		plan, err := BuildManagementPlan(ctx, node.ID, r.Result.Options.Bootstrap, path, s.directory, s.resolver)
+		if err != nil || plan.PackageSHA256 != r.Management.PackageSHA256 || plan.Bootstrap.ID != r.Management.Bootstrap.ID {
+			return contracttask.Task{}, derrors.New(derrors.CodeConflict, "original DD package or management binding changed")
+		}
+		if err := s.recovery.ValidatePackageMembers(ctx, node.ID, plan.Manifest); err != nil {
+			return contracttask.Task{}, derrors.New(derrors.CodeConflict, "current DD package members or service bindings differ")
+		}
+	}
+	if err := s.transport.CloseConnection(node.ID); err != nil {
+		return contracttask.Task{}, err
+	}
+	// This is a fresh authenticated read, after any independent Nodes CAS/test;
+	// it does not confirm a candidate key or invoke an installer.
+	if _, err := s.readTarget(ctx, node, r.Result.Target.Disk); err != nil {
+		return contracttask.Task{}, err
+	}
+	r.Trust = trust
+	r.Result.WithoutBackup = r.Result.WithoutBackup || options.ContinueWithoutBackup
+	r.Result.PreviousTaskID, r.Result.Outcome, r.Result.ErrorCode = task.ID, "queued", ""
+	next, err := s.enqueue(ctx, r, true)
+	accepted = err == nil
+	return next, err
+}
+
+func (s *Service) interruptedTask(ctx context.Context, task contracttask.Task) error {
+	var value Result
+	if err := json.Unmarshal(task.Payload, &value); err != nil {
+		return err
+	}
+	value.Outcome, value.ErrorCode, value.Continuation = "unknown", "dd.process_interrupted", "explicit_confirmation_required"
+	payload, err := json.Marshal(value)
+	if err != nil {
+		return err
+	}
+	persist, cancel := context.WithTimeout(context.WithoutCancel(ctx), 5*time.Second)
+	defer cancel()
+	return s.store.UpdatePayload(persist, task.ID, payload, task.Phase, task.Progress)
+}
+
+func (s *Service) RecoverInterrupted(ctx context.Context) error {
+	list, err := s.store.List(ctx, contracttask.TaskFilter{Kind: TaskKind})
+	if err != nil {
+		return err
+	}
+	for _, task := range list {
+		if task.Status != contracttask.StatusQueued && task.Status != contracttask.StatusRunning {
+			continue
+		}
+		// Classification is local-only; no original request is put back on the
+		// Dispatcher and no private fact file is converted into permission.
+		if err := s.interruptedTask(ctx, task); err != nil {
+			return err
+		}
+		if _, err := s.store.UpdateStatus(ctx, task.ID, contracttask.StatusFailed, task.Phase, task.Progress); err != nil {
+			return err
+		}
+	}
+	return nil
 }
