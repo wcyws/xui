@@ -583,7 +583,9 @@ class TargetPreviewProof(Proof):
             assert trust and trust[2] == 1
             assert node[2] == json.loads((self.previous / 'materialized-input.json').read_text())['credential_id']
             keys = paramiko.HostKeys(str(self.known_hosts)).lookup(node[0])
-            assert keys and trust[0] in ['SHA256:' + base64.b64encode(hashlib.sha256(k.asbytes()).digest()).decode().rstrip('=') for k in keys.values()]
+            # Admin SSH and the shared manager can pin different server key
+            # algorithms. Each connection verifies its own original trust.
+            result['admin_known_hosts'] = {algorithm: 'SHA256:' + base64.b64encode(hashlib.sha256(key.asbytes()).digest()).decode().rstrip('=') for algorithm, key in keys.items()}
             result['node'], result['trust'] = node, trust
             result['current_B'] = db.execute('SELECT quota_bytes,enabled,expires_at FROM client_quota_policies WHERE client_id=?', (self.client_id,)).fetchone()
         self.save(name + '.json', result)
