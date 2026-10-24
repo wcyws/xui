@@ -86,7 +86,9 @@ func (s *NodeRecoveryService) ExecutePreparedRestore(ctx context.Context, nodeID
 	if err != nil {
 		return original, err
 	}
-	if receipt.Outcome != "prepared" || receipt.Phase != "alignment" || !receipt.AgentStopped || !receipt.HandlersDrained || !receipt.OwnerDrained || !receipt.DatabaseClosed || receipt.DatabaseInstalled || receipt.AlignmentInstalled || receipt.EnforcementComplete {
+	// Match the original Node import's persisted-receipt condition. Its
+	// preparation/candidate validation and install semantics remain authoritative.
+	if receipt.Outcome != "prepared" || receipt.DatabaseInstalled {
 		return original, errors.New("original Node restore is not confirmed prepared before its first import")
 	}
 	u, err := s.stageNode(ctx, nodeID, input)

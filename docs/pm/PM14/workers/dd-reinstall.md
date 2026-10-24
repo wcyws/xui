@@ -178,7 +178,7 @@ PM另独立解析原Debian12/amd64 upstream initrd cb24a28a的CPIO并对rdisc6�
 
 ### Worker2558 原prepare之后的首次import
 
-本任实际fetch/read并detached ff集成PM `15e2cb1c9dfb3a358e3650108580301e3f57a805`，保1cd68/1999及原v1.3/SHA和2552边界。DD显式resume继续使用原root/restoreID：只有私有Preparation与Alignment齐全、原import未attempt，且原Node receipt仍为prepared/alignment并已停Agent/handlers/owner/DB、未安装时，才调用 `NodeRecovery.ExecutePreparedRestore` 首次消费。原包重新走stage/ValidateTarget、全当前members/services和首次业务前eligibility；原prepare、贡献入账和Alignment（含EstablishedAt）保持，不重做，仍只有原provider一次WithRecovery。installing持久回调先记import attempt，再调用原import；已attempt/unknown或缺原件只读原ID，不从旧payload重建准入，不改public恢复/共享校验或账本语义。
+本任实际fetch/read并detached ff集成PM `15e2cb1c9dfb3a358e3650108580301e3f57a805`，保1cd68/1999及原v1.3/SHA和2552边界。DD显式resume继续使用原root/restoreID：只有私有Preparation与Alignment齐全、原import未attempt，且原Node receipt仍为prepared、DatabaseInstalled为false（与原CLI import条件相同）时，才调用 `NodeRecovery.ExecutePreparedRestore` 首次消费。原包重新走stage/ValidateTarget、全当前members/services和首次业务前eligibility；原prepare、贡献入账和Alignment（含EstablishedAt）保持，不重做，仍只有原provider一次WithRecovery。installing持久回调先记import attempt，再调用原import；已attempt/unknown或缺原件只读原ID，不从旧payload重建准入，不改public恢复/共享校验或账本语义。
 
 最小实际证据在assigned `.local/dd-reinstall/worker-successor-2558/`：`prepared-restore-red/test.log` 在1999产品行为上复现prepare1/import0、dd.restore_original_unknown；`prepared-restore-final/input.json` 和 `prepared-restore-result.json` 使用另一份原DB/key/完整包副本，真实原prepare/alignment后故意让SFTP plan上传失败，HTTP显式resume首次import1/prepare仍1，原basis/贡献记录相等，下一次显式resume不重放。缺Alignment零Node调用；unknown receipt只读一次原ID且零上传/prepare/import。最终遥测fixture不可用时停verify/partial，不称DD完成。先前installer/最终OS/Bootstrap事实和Node命令回执是隔离fixture，本任无VM动作。
 
