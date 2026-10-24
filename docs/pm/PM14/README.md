@@ -114,6 +114,8 @@
 
 唯一 integrating `PM14-2184` 直属稳定 `SUPERVISOR`，在 [#2184](https://github.com/wcyws/xui/issues/2184) 交付正常System单Node的整盘确认、完整包与计划持久保存、一次安装/重启、真正最终系统识别、现Nodes信任确认及可信匹配管理基础/同Node恢复；首次业务即当前限制，原Task/缺口与显式安全继续闭合。唯一完整行为、精确代码/文档名单、材料/PM亲验及本任区间在 [dd-reinstall.md](workers/dd-reinstall.md)，永久owner不变。唯一正式 Worker任务为 [#2185](https://github.com/wcyws/xui/issues/2185)，创建/非空turn/配置/cwd/list的实际回执取原任务及PM assigned `.local/dd-reinstall/worker-result.json`，未核前不冒Active。当前尚未完成运行/产品验收，不把第一兼容接缝或PR Ready当交付。
 
+首兼容候选已在唯一[产品PR #2186](https://github.com/wcyws/xui/pull/2186)保历史集成，PM从clean H=`ba1ed2a501068eee3b707b07e962b14e42aaa7c5`发布新显式[v0.1.4预发行](https://github.com/wcyws/xui-releases/releases/tag/v0.1.4)，metadata R=`647578a6e14884cca9ad0f3fb9bd5b3f431d69c3`；匿名六资产/H/摘要/架构/版本已核，尚未转正式或合main。Worker独占.22执行第一真实管理/同包preview/B0，进展和原件入口取唯一任务及原消息箱；完整DD尚未交付。
+
 [最新用户原问答](https://github.com/wcyws/xui/issues/1403#issuecomment-6379491398)授权10.1.2.22本题必要清盘/重装及PM/Worker分时亲验，覆盖旧保全冲突；其它机器/.3/全部旧树refs及原件继续保全。PM已只读核root、实际系统盘/boot/网络并开始离机保全，现场写权按原任务资源记录单写交接。只有实际缺的外部动作才沿PM→Supervisor请求，不重问同项许可或等待新目标票。
 
 先证可信公开精确发行→真实干净管理基础→同包target preview→首次B0拒绝。原公共Bootstrap严格26.7.28与ValidateTarget/原恢复准入保持；上级v1.2保留既有bootstrap-managed两固定Core窄适配，补授同源纯unit renderer供DD预检及本次已拥有两unit原0644保证；原安装/恢复/旧输入保持。发行只由PM依PM03 v2公开四binary/manifest/SHA256SUMS及metadata，H/R分开、新tag不覆旧，Worker不发布。Worker随完整结果交可运行最小材料，PM派前独立input/oracle已封存；PM本人独立发行/亲验/review-merge/必要current及Worker生命周期负责到底。checkpoint报告后继续原授权，无新增审批等待。

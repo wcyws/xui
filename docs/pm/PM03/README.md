@@ -113,6 +113,8 @@ PM已在隔离Debian12 amd64真实systemd验证公共[v0.1.2正式发行](https:
 
 权限纠偏已由[#1815](workers/bootstrap-cli-mode.md)/PR1816补齐：[v0.1.3正式发行](https://github.com/wcyws/xui-releases/releases/tag/v0.1.3)在同次真实HTTP/systemd验收中逐项断言CLI/Agent/Core0755、配置0600及managed终态。仅新建CLI显式chmod，原Push证明复用。v0.1.2在umask077下CLI0700及PM合并后才发现权限遗漏的事实保留；旧版本资产不变，未增加已有安装修权限能力。
 
+[#2184 DD](../PM14/workers/dd-reinstall.md)新增私有两固定Core版本plan及原Task内联执行接缝，纯renderer复用和本次自有两unit0644边界见[本合同](workers/bootstrap-managed-node.md#2-初始输入与唯一来源采用现-compiler-的空业务-typed-输入)。公共Bootstrap仍严格26.7.28。PM14已发布并匿名核对新显式[v0.1.4预发行](https://github.com/wcyws/xui-releases/releases/tag/v0.1.4)；真实干净管理/同包target preview/首次B0及完整DD验收仍取该当前任务，预发行不证明闭合。
+
 ## 当前状态
 
 2026-10-03核对实际源码与独立验收；下列边界按当前接口和消费者记实，具体生命周期取原任务终包。

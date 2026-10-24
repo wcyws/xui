@@ -55,6 +55,8 @@ PM03 README当前合同；PM00 README当前领域合同/Task；PM01 README当前
 
 C07-F01的私有冻结 plan：NodeID；精确Node release tag/解析commit/release ID及两架构xnode/Agent asset ID、URL、SHA256；Core type/version、两架构官方asset/digest；显式API；同次Compiled.JSON及其SHA256；由同次Core/API生成的canonical Agent JSON；生产固定路径。冻结后本Task不重选版本/重编译，也不在执行中重新读取可变release元数据改变目标。
 
+[#2184 DD私有消费](../../PM14/workers/dd-reinstall.md)使用 `BuildReinstallPlan` 接受现已支持的26.7.28/26.9.9及精确公开Node发行，不接受public `retry_of`。原公共 `ParseOptions` / `BuildBootstrapPlan` 请求仍严格26.7.28。DD先用完整原包核CLI/Agent/Core、canonical AgentConfig及固定依赖，纯 `install.RenderXrayUnit` 复用原模板/转义/绝对路径校验比较unit，预检不调用Bind写盘或systemd。`ExecutePlan` 在caller新鲜准入后内联执行同一下载/安装/验证体，由原DD Task保存事实，不创建等待单Dispatcher的子Task；持久payload不构成执行许可。本次 `bootstrap-managed` 仅对已拥有且实际生成的Agent/Xray两unit保证原0644合同；不改共享installer/global umask、旧init/fallback、已有安装或恢复 `ValidateTarget`。
+
 最短生成链由PM03持有caller，PM05/06现provider不改算法：
 
 ```text
