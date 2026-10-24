@@ -22,10 +22,17 @@ Worker assigned `/work/xui/.worktrees/worker-pm14-dd-reinstall-2184`，保持det
 
 从assigned `docs/README.md` 唯一链启动，Worker route为本文。正式通信只用 `/work/xui/tools/role-mailbox/role-mailbox`，parent=`PM14-2184`；连接、回执与报告、管理者通信取[WORKFLOW](../../../core/CODEX_ROLE_WORKFLOW.md)，职责/模型/并发/交接只取[DELIVERY](../../../core/DELIVERY.md)，提交发布取[GITHUB](../../../core/GITHUB.md)。继任完整读本次原交回包、本文与授权；首turn核真实用户/HOME-CODEX_HOME/权限/非空turn/持久列表/assigned detached/HEAD与本任区间，写原2533目录身份/理解，核对应旧turn交回或自然终态后finish同一result，实际换绑后报告，不冒旧任ack。
 
-本任PM区间由稳定Supervisor在2531创建request/result确定，已经实际确认：
+PM2531启动区间由稳定Supervisor在原创建request/result确定，已由2544首scope-frozen checkpoint交清，原创建边界保留：
 - scope：承接原Issue2184完整DD和c266首次正常恢复证据，完成PM与唯一Worker的capi账号同任务接续；完整核剩余正常System/单node.dd Task/固定reinstall适用合同、真实provider/consumer和boot/network/helper/GPL采用，形成并落地首个正常生产接缝的明确工程及单写现场安排。
 - end_condition：首可交清结果为capi PM/Worker原链实际接续及正常DD/固定installer完整合同、精确采用与首生产接缝安排的scope-frozen能力checkpoint；到点反思，由Supervisor核下一独立现场阶段的有界区间。完整DD、本人不同预封输入亲验、正式发行/main/current及Worker生命周期目标保留，不提前delivered。
 - review_triggers：新shared Node/启动或恢复校验/owner/迁移/账本语义、实际disk/boot/network/救援变化、证明材料或返修扩大、上下文压力/理解偏移；扩段须直属Supervisor明确，无具体充分有界收益则同任务交接。
+
+当前PM有限本地区间由稳定Supervisor `dd2184-local-production-interval2544` 明确，已handled2546；仍同PM/Worker/Issue/PR，v1.3名单不变，不授VM mutation：
+- scope：PM独立review唯一Worker首正常DD生产提交、对应适用spec/生产调用和实际固定资产差量；亲核最小本地HTTP—同SQLite—单Dispatcher及System Cancel/确认/只读继续证据、原合同要求的SPA/程序构建，以及首现场材料的可运行前提和已知未验边界。普通原范围实现/返修归PM与Worker，不加新审批层。
+- end_condition：首生产接缝提交完成PM review/必要本地验证，首现场材料可review，准确缺口与下一现场候选安排交清；或真实shared冲突/不可自主解决的关键问题交回。到点即反思，不滚动延至installer现场或独立PM终验。
+- review_triggers：新未授shared/start/verify/ValidateTarget/owner/迁移/账本语义，实际disk/boot/network/救援变化，证明/返修明显扩大或上下文不可靠。扩段由稳定Supervisor明确，理由不足则同任务capi交接。
+
+具体续任收益是刚核固定适用源码/采用差量和同一HTTP/Task/恢复消费链的PM直接审唯一Worker首提交，避免拆断必要配对；失效点是上述首本地结果或新反证，不把完整DD未完当续任理由。Supervisor本任到点自动capi接续不停止PM/Worker原段，不由Supervisor越级控制Worker；继续稳定Role消息箱，下一独立现场由接续Supervisor据真实本地结果/具体方案明确有界区间。
 
 原唯一Worker2533继任本任区间：
 - scope：实际接续capi原Role/Issue/成果、取得本合同版本；完整核剩余正常System/单node.dd Task及固定reinstall的boot/network/helper/GPL和配套pin，沿精确allowlist完成首正常生产接缝所需实现与最小本地运行材料。先核真实HTTP/Task/单Dispatcher→现管理计划/最终包provider的生产装配和同步消费，不重做已集成接缝。
@@ -177,9 +184,9 @@ System确认保持一个saved Node与当前endpoint/credential、整盘和Debian
 
 最小随交入口仍为原tools/verification/dd-reinstall.py、dd-reinstall.browser.mjs、dd-reinstall.example.json，接受各自外部input/oracle；附对应source/H-R/bundle/依赖/unit mode、定向GPL差异、真实HTTP/原Task/阶段/安全日志、私有capture/installation/原restore关联及同DB账本读回、一次正常中断/只读/显式继续和准确资源交回。不同输入验收由PM本人在Worker排空后用原PM seal另建独立Controller DB/key/browser执行；三份私有input/oracle/key摘要已核原封存不变，不把其literal或oracle交给Worker。此处采用核读、旧c266首恢复或helper中断都不代替本人终验。
 
-本任PM只读fresh现场为Node9ace、Agent1486613/Core1486652正常active/NRestarts0，原Debian12/x86_64/BIOS、原boot ca7561ae、KVM/ens3、约1GB RAM、5GiB vda与持久vda1，root可用1093660672B；原CLI DB/Core healthy。B0按2529已验边界保留，晚时点8192未归因，不借health补原be5938dd managed。原previous.db/WAL/SHM及upload704304641的plan/c266包已通过strict SSH只读取回离盘0700/0600，5/5 size/SHA/mode与2529原记录相符；入口PM `.local/dd-reinstall/capi-scope-2531/accepted-c266-originals/manifest.json`。初次材料仅在SSH前误解析known_hosts注释退出，原失败保留；修正注释处理未改信任，成功取回后SSH全关。原远端静态accepted文件不删除/不重放。
+本任PM只读fresh现场为Node9ace、Agent1486613/Core1486652正常active/NRestarts0，原Debian12/x86_64/BIOS、原boot ca7561ae、KVM/ens3、约1GB RAM、5GiB vda与持久vda1，root可用1093660672B；原CLI DB/Core healthy。B0按2529已验边界保留，晚时点8192未归因，不借health补原be5938dd managed。原previous.db/WAL/SHM及upload704304641的plan/c266包已通过strict SSH只读取回离盘0700目录，5/5 size/SHA与2529相符；记录远端原mode（previous三份0600、upload两份0644）保持，Controller私有副本统一0600，不称全部原件/副本mode相等。入口PM `.local/dd-reinstall/capi-scope-2531/accepted-c266-originals/manifest.json`。初次材料仅在SSH前误解析known_hosts注释退出，原失败保留；修正注释处理未改信任，成功取回后SSH全关。原远端静态accepted文件不删除/不重放，fresh观察时点不代下一现场准入。
 
-首现场单写安排已固定：当前writer none，所有旧grant耗尽，Worker只有本地工程权。进入下一独立现场阶段前先由Supervisor明确有界区间；PM再核实际代码/发行/包、目标盘/boot/network、完整离盘保全、当前trust/全成员/Binding/B及无冲突，排空自身SSH后给唯一Worker一个明确新grant。Worker自身复核后仅走该段正常产品入口，保真实unknown/partial，不增加安装/freeze/import次数；按准确PID/listener/SSH/request排空交回原PM，正常恢复服务保留。之后PM持自己的新段、不同封存输入亲验，两者不并行同机。当前未授任何installer准备、boot或清盘调用；首scope-frozen checkpoint到点反思，完整DD/正式发行/main/current/catalog和Worker生命周期继续归PM。
+首现场单写安排已固定：当前writer none，所有旧grant耗尽，Worker只有本地工程权。进入下一独立现场阶段前先由Supervisor明确有界区间；PM再核实际代码/发行/包、目标盘/boot/network、完整离盘保全、当前trust/全成员/Binding/B及无冲突，排空自身SSH后给唯一Worker一个明确新grant。Worker自身复核后仅走该段正常产品入口，保真实unknown/partial，不增加安装/freeze/import次数；按准确PID/listener/SSH/request排空交回原PM，正常恢复服务保留。之后PM持自己的新段、不同封存输入亲验，两者不并行同机。当前未授任何installer准备、boot或清盘调用；首scope-frozen checkpoint2544已获范围/工程安排核对，未验收未提交资产或实际installer。现PM只续上述有限本地review，到点再反思；完整DD/正式发行/main/current/catalog和Worker生命周期继续归PM。
 
 已验历史：decision2502同任务继任完成真实换绑、旧任自然completed/error=null与归档，原assigned clean detached正常ff-only集成PM `4f52101188043ebb320d01bd0fb11e59a0be1273`。已核创建scope/end/review_triggers，首接续点为一次同c266原场target preview及首次恢复资格判断，完整DD目标保持；本任身份/理解取assigned `.local/dd-reinstall/worker-successor-2502/successor-identity.json`和`successor-understanding.md`。原隔离probe已审合，不重新诊断或补原Bootstrap成功。
 
