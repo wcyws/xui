@@ -6270,7 +6270,7 @@
 | Calls | C07-F09;N00-F03 |
 | State / side effect | BuildManagementPlan只读StageRuntimePackage/ValidateContents后，核同Node/架构/CLI-Agent-Core版本、canonical配置、固定路径及全部dependency SHA/mode；直接复用N00-F03纯renderer，无Bind副作用，不相配在破坏boot前拒绝。真正目标仍调用原preview/ValidateTarget；完整DD状态机/重启/恢复当前尚未接线。 |
 | Result / debug | 复用 Bootstrap 模块 |
-| Minimal verification | 固定公开发行/同步provider/CLI/renderer接缝已核；真实同包target preview和首次B0由tools/verification/dd-reinstall.py随交材料验证，当前尚无现场通过声明。 |
+| Minimal verification | 固定公开发行/同步provider/CLI/renderer接缝已核；tools/verification/dd-reinstall.py已在真实.22完成同包target preview和首次B0，原包/两次managed与原restore complete由PM核读。完整DD Task/真正重装及PM不同输入亲验仍待。 |
 | Paths | internal/controller/dd/plan.go;internal/controller/bootstrap/plan.go;internal/controller/bootstrap/service.go |
 | Worker task | docs/pm/PM14/workers/dd-reinstall.md |
 
@@ -6812,7 +6812,7 @@
 | Calls | N03-F01;N03-F02;N03-F04;N03-F05;N03-F12;N00-F02;N00-F03;N00-F04;N00-F05 |
 | State / side effect | 原InitNode生产SQLite生命周期中，仅本次可证明新建的状态建立准确Node scope合法零directional/cycle/raw与空boot（未采样）。已有库保持原open/migrate/身份/关闭与成功语义，不新增counter读取gate、不补缺行、不改变既有counter任何字段；新建失败不报成功，不覆盖已有目标或历史sidecar。无通用初始化/修复框架；具体实现与证明见本任务。 旧无Core/API init行为和initial_counter原规则保持；Bootstrap外层拥有冲突/停止态归属门槛。 DD私有组合继续由原归属/停止态门槛约束，两固定Core复用slots.InstallCore；旧init、counter及version fallback不变。 |
 | Result / debug | 可证明新建的状态初始化成功后同库准确Node counter可读；合法零/空boot不表示Core运行或限制执行。已有库沿原语义，缺counter不补0；canonical Agent配置writer仍未交。 |
-| Minimal verification | 见PM03 bootstrap-managed-node唯一任务：官方Core/同源health、真实systemd由PM验证；公开发行及HTTP→自下载最终验收分开记实。 本次两固定Core公开CLI/chroot、selected Core未知归属拒绝已核；真实同包preview/首次B0仍待现场，入口见PM14 DD合同。 |
+| Minimal verification | 原init/counter/旧public Bootstrap检查按原任务保持；本次两固定Core CLI/chroot、未知selected Core归属拒绝及真实公开自下载管理已核，Worker同包preview/首次B0原件已由PM核读。完整DD与PM不同输入亲验仍待。 |
 | Paths | cmd/xnode; internal/node/install;internal/node/install/initial_counter.go;cmd/xnode/core_bootstrap.go;cmd/xnode/core_bootstrap_test.go |
 | Worker task | docs/pm/PM03/workers/bootstrap-managed-node.md;docs/pm/PM14/workers/dd-reinstall.md |
 
@@ -6847,7 +6847,7 @@
 | Calls | — |
 | State / side effect | Xray绑定只写unit、daemon-reload并核对FragmentPath及无DropInPaths；不启停/enable，不下载/生成配置或写运行状态；Agent路径保持。 Bootstrap的Agent显式root，After/Wants=xray，无Requires/PartOf；保既有默认unit语义。 DD BuildManagementPlan直接调用原纯renderer比较unit字节/摘要，不以Bind作预检。本次bootstrap-managed仅将自有且实际生成的Agent/Xray两unit显式0644；共享installer/global umask、原Bind及旧安装启停语义不变。 |
 | Result / debug | 固定 xray.service；env -u 清除 xray.location.confdir 与 XRAY_LOCATION_CONFDIR 后 exec binary run -config path。加载 FragmentPath 必须匹配写入文件且 DropInPaths 为空；拒绝 DryRun 与已有 drop-in，保留覆盖文件不删除。写入/reload/show 失败保留 cause；失败可能已写 unit/reload，不承诺回滚。 |
-| Minimal verification | 见PM03 bootstrap-managed-node唯一任务：官方Core/同源health、真实systemd由PM验证；公开发行及HTTP→自下载最终验收分开记实。 本次原renderer转义/路径/systemd-analyze/Bind及官方archive真实CLI两unit0644/归属摘要检查通过；实际管理/preview/B0独立记实。 |
+| Minimal verification | 本次原renderer转义/绝对路径/systemd-analyze/Bind与官方archive实际CLI两unit0644/归属摘要检查通过；Worker两次真实管理的unit0644及同包target preview原件已由PM核读，完整DD与PM独立亲验仍待。 |
 | Paths | cmd/xnode; internal/node/install;internal/node/install/xray_unit.go;internal/node/install/xray_unit_test.go |
 | Worker task | docs/pm/PM03/workers/bootstrap-managed-node.md;docs/pm/PM14/workers/dd-reinstall.md |
 

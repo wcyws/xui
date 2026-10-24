@@ -4,7 +4,7 @@
 
 ## 当前协调与工作方式
 
-[#2184 完整 DD/Reinstall](../pm/PM14/workers/dd-reinstall.md)由唯一 integrating PM14-2184 在一项能力内冻结/实施/独立发行亲验及收口。先证可信精确公开发行、真实干净管理基础、同包target preview和首次B0，再接正常System/实际清盘启动/信任/恢复/显式安全继续；当前尚无产品闭合声明。原公共Bootstrap/恢复校验及#2139原账本/当前限制保持。最新[用户原问答](https://github.com/wcyws/xui/issues/1403#issuecomment-6379491398)解除10.1.2.22本题必要清盘/重装和PM/Worker分时验收旧保全冲突；实际环境、原件保全和单写者由PM核实，具体缺外部动作沿原链请求，非等待使用许可。
+[#2184 完整 DD/Reinstall](../pm/PM14/workers/dd-reinstall.md)由唯一 integrating PM14-2184在一项能力内交付。PM已独立审查、发布并匿名绑定新显式v0.1.4预发行；唯一Worker在.22实证可信干净管理、同包target preview/原restore complete和首次B0，PM已核完整包/实际binary-unit摘要/原receipt与有效配置原件。现仍旧OS，继续原恢复执行体/持久事实接口与固定installer来源；正常System/实际清盘启动/信任/完整恢复及PM不同输入亲验尚未闭合。原公共Bootstrap/恢复校验及#2139原账本/当前限制保持。最新[用户原问答](https://github.com/wcyws/xui/issues/1403#issuecomment-6379491398)解除10.1.2.22本题必要清盘/重装和PM/Worker分时验收旧保全冲突；实际环境、原件保全和单写者由PM核实，具体缺外部动作沿原链请求，非等待使用许可。
 
 [#2174 Basic显式X25519 VLESS Encryption](../pm/PM16/workers/vless-encryption-generation.md#pm-独立验收与产品收口)已接通原bodyless keypair→pending decryption→原Submit/Save/Compile/显式Push→Clients原native Blob。PM本人对获用户批准的Cedarwave marker-allow-v2独立自构建亲验通过：新随机生成/Cancel、同DB-key新PID/profile回读、完整14字段Compile、原Blob首/第二/恢复literal、独立wrong-public拒绝、Y仅Save savedY/appliedX及全库/normal poll，两定向tests与独立build均通过。六项另版只放行本场TCP127.0.0.1:32744，原封存和两curl28/旧curl52保全，不冒原封零改通过或已证旧动态根因。无新API/ID/public twin/自动SavePush，none/手填/KeepSetUnset/lossless及两REALITY guard保持。题内运行资源已退出，原件/旧资源由原PM链保全；唯一产品PR、Worker正式接受归档及Issue/tracking收口只取原Issue和验收包。
 

@@ -26,6 +26,8 @@ PM 区间是这一项完整 DD：合同和首接缝/资源准备、唯一 Worker
 
 v1.2新的纯renderer/mode反证再次触发复核：已独立实读原xray_unit/UnitInstaller/所有权及原合同，下一小段继续保有同一精确依赖、两固定Core与原unit字节/模式的连续判断，立即换任会拆开候选发行前这组必要来源配对。当前能清楚区分唯一Worker/.22单写、已离机原件/扩容和未发行未preview未B0；未把修gate或私有temp模式探针当运行证明。本次只续到第一真实发行/preview/B0 checkpoint；再涉及Node状态/恢复校验/迁移、新现场条件或证明返修扩大/上下文压力即失效并按DELIVERY重新决定续任或同任务交接，完整能力结束条件不改。
 
+第一真实checkpoint 2463后PM重新核原区间：实际公开H/R、同包`125da071`、原恢复`e7b917eb`及首次B0原件已核，原实例/本地进程退出，.22仍Worker单写、仍旧OS且完整DD/PM不同输入亲验未交。本次有界续任至原BackupNode/恢复执行体可由单DD Task消费、持久事实/原receipt接口闭合和固定installer适用源码读取结论：同包来源、当前B权威、原恢复关联与单Dispatcher/pollMu判断正直接耦合，立即换任会拆开这组刚核实的输入/结果配对；现授权和source/target/原件边界可由上述原始记录定向复核，未重建历史或将其冒作最终验收。到该接口checkpoint重新决定；新Node/ValidateTarget/迁移/共享路径反证、实际disk/boot/network/救援变化、证明扩大或上下文负担使该依据提前失效，不能把本段理由沿用到实际破坏boot。完整能力结束条件与原上级区间不变。
+
 ## Spec、provider 与 Reference
 
 完整读取 [PRODUCT](../../../core/PRODUCT.md) 的产品定义、P0、Controller交付、中心保存/节点应用、两层流量/清零、Node完整恢复、Core/Agent配置、自下载、SSH信任和不可违反边界；[ARCHITECTURE](../../../core/ARCHITECTURE.md)总体、共享内核/领域、适配器、单 Dispatcher、连续 owner/恢复及依赖方向。直接合同是 [Node恢复](node-recovery.md) 的完整适用语义与 [Bootstrap](../../PM03/workers/bootstrap-managed-node.md) 的 v2/有效输入、下载/安装、归属、重试/unknown、Task合同。历史启动指令不作为本任授权。
@@ -146,5 +148,6 @@ PM预发行 `v0.1.4` 的实际source H=`ba1ed2a501068eee3b707b07e962b14e42aaa7c5
 
 原Agent/Core与本次源均停止后移动保原，静态archive及完整包已在Controller侧核SHA；未重启/清盘/重装。当前Debian12原boot，target正常Agent/Core、公开v0.1.4/26.9.9、原Node身份和B0保留；本次本地Controller/官方client/远端marker均已退出，cleanup无错误，.22单写仍属Worker。只读末态取证曾因profile端口字段0在建立SSH前拒绝，原失败单列；后用原封存输入22读取成功，无任何mutation重放。完整DD、正常System、真正最终系统/changed-key路径、恢复后准确新增及中断继续仍待同原任务完成。此为能力checkpoint，不是完整交付。
 
+PM已独立核该运行原件：完整包40,772,760 bytes的9个成员SHA/size及原私有tar header模式、原manifest实际安装模式、源配置1个业务client；两次fresh managed回执、实际下载后取回CLI/Agent的SHA/VCS、两unit0644；干净target无running_config/计数为0，同包preview compatible，原restore complete且database/alignment/enforcement为真，当前B0有效配置clients=0及首次curl52。两份退役静态archive的SHA/完整读取与无错误cleanup也已核；PM assigned `.local/dd-reinstall/worker-first-seam-review.json`和同名核读脚本保存依据。该段为Worker真实运行加PM原件核读，PM派前不同输入的完整独立亲验仍待后续完成。
 
 首checkpoint后的原恢复消费接缝：`backup.NodeRecoveryService.ExecuteRestore(ctx, nodeID, restoreID, input, save)`先走原stage/真实target preview，再与原public handler共用同一个prepare/alignment/import执行体；原WithRecovery只在provider内，不enqueue子Task。`ReadRestoreReceipt(ctx,nodeID,restoreID,packageSHA)`只读原ID并精确核三项关联；旧ReadNodeRestore仍先核原node.restore Task再调用它，旧public准入/interrupted/unknown不变。backup原测试及recovery编译通过；对本次实际原e7b917eb receipt的两次只读status，正确关联complete、错包SHA拒绝，材料`read-original-restore.*`。未重导包；DD正式caller和单Task端到端仍未接线，不能由该抽取冒完整运行。
