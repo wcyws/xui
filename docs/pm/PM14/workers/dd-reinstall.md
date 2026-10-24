@@ -16,31 +16,29 @@ Worker 是一个内聚结果：必要 provider 适配、DD 编排、生产注册
 
 ## 正式 Role、本任区间与单写者
 
-PM assigned `/work/xui/.worktrees/pm14-dd-reinstall-2184`。Worker assigned `/work/xui/.worktrees/worker-pm14-dd-reinstall-2184`，从本合同的冻结提交建立 detached 工作树，向 PM 返回小步提交，不另建分支/PR。唯一 Worker 的实际标识、任务 Issue、thread/turn 与冻结 HEAD 以 PM assigned `.local/dd-reinstall/worker-request.json`、`worker-result.json` 和原 Issue 为准；创建前不预写 Active。Worker 初始 `gpt-6.1-sol/max`：公开发行字节配对、真实清盘/启动、旧准入与恢复账本需共同判断，使用矩阵允许的 max；never/full、root 自有 `/root` 和 `/root/.codex`。不使用辅助 agent。
+PM assigned `/work/xui/.worktrees/pm14-dd-reinstall-2184`，稳定parent=`SUPERVISOR`，已沿原decision2531实际接管为capi同任务继任；原PM最新turn自然completed/error=null、归档complete，原结果与本任身份/理解入口为 `/work/xui/.local/supervisor-dd-capi-20261024/pm14-2531/`。原Issue2184/branch/PR2186和完整DD目标保持。正式Role使用capi自有 `/home/capi`、`/home/capi/.codex` 和daemon `/home/capi/.codex/app-server-control/app-server-control.sock`，`gpt-6.1-sol/max`、never/full沿最近已核值，不读或复制旧账号认证，不使用辅助agent。
 
-从 assigned `docs/README.md` 唯一链启动，Worker route 为本文；正式通信只用 `/work/xui/tools/role-mailbox/role-mailbox`，parent=`PM14-2184`。首 turn 核真实非空 turn/config/权限/cwd/detached/HEAD/持久列表，写 assigned `.local/dd-reinstall/worker-ready.json` 并 status。连接、回执与报告、管理者通信取 [WORKFLOW](../../../core/CODEX_ROLE_WORKFLOW.md)，职责/模型/并发/交接只取 [DELIVERY](../../../core/DELIVERY.md)，提交发布取 [GITHUB](../../../core/GITHUB.md)。
+Worker assigned `/work/xui/.worktrees/worker-pm14-dd-reinstall-2184`，保持detached、小步提交交PM，不另建分支/PR。唯一 `WORKER-PM14-2185` / Issue2185的同任务交接decision2533已登记；旧Worker最新移交turn自然completed/error=null、无产品/现场控制在途，完整任务未delivered/accepted。继任创建、实际thread/turn/config/cwd/取版与换绑只取PM assigned `.local/dd-reinstall/worker-successor-2533/request.json`、`result.json`和原消息箱；不重复登记或复用2502结果，不预写Active。Worker沿最近已核sol/max：完整installer、生产Task接线与原恢复/账本必须共同判断；当前账号迁移不降档。
 
-本任PM已核decision2492创建区间：承接同Issue2184完整DD剩余结果，先完整核v0.1.5最终freeze原件与be5938dd原Bootstrap unknown的真实原因、适用spec及最小必要范围，接续原Worker2489；按已授范围完成同包target兼容/恢复、正常System/单DD Task/真实重装、本人不同预封输入独立发行亲验、产品main review-merge/current及Worker生命周期。结束条件为完整DD、匹配正式发行、必要current/原文索引和题内资源交清并delivered；下一独立能力前重核，不提前把局部接缝或新PR当完成。
+从assigned `docs/README.md` 唯一链启动，Worker route为本文。正式通信只用 `/work/xui/tools/role-mailbox/role-mailbox`，parent=`PM14-2184`；连接、回执与报告、管理者通信取[WORKFLOW](../../../core/CODEX_ROLE_WORKFLOW.md)，职责/模型/并发/交接只取[DELIVERY](../../../core/DELIVERY.md)，提交发布取[GITHUB](../../../core/GITHUB.md)。继任完整读本次原交回包、本文与授权；首turn核真实用户/HOME-CODEX_HOME/权限/非空turn/持久列表/assigned detached/HEAD与本任区间，写原2533目录身份/理解，核对应旧turn交回或自然终态后finish同一result，实际换绑后报告，不冒旧任ack。
 
-首接续点为原unknown原因/必要路径和安全接续证据。新shared Node/启动语义/恢复校验/owner/迁移、实际disk/boot/network/救援变化、证明返修扩大或上下文负担触发反思；续任须有具体连续性收益、可靠上下文及明确失效点，否则同任务交接，不因目标未完或时长/压缩数延长。旧PM仅续至最终包关键证据的依据已到点，不沿用为新范围授权。
+本任PM区间由稳定Supervisor在2531创建request/result确定，已经实际确认：
+- scope：承接原Issue2184完整DD和c266首次正常恢复证据，完成PM与唯一Worker的capi账号同任务接续；完整核剩余正常System/单node.dd Task/固定reinstall适用合同、真实provider/consumer和boot/network/helper/GPL采用，形成并落地首个正常生产接缝的明确工程及单写现场安排。
+- end_condition：首可交清结果为capi PM/Worker原链实际接续及正常DD/固定installer完整合同、精确采用与首生产接缝安排的scope-frozen能力checkpoint；到点反思，由Supervisor核下一独立现场阶段的有界区间。完整DD、本人不同预封输入亲验、正式发行/main/current及Worker生命周期目标保留，不提前delivered。
+- review_triggers：新shared Node/启动或恢复校验/owner/迁移/账本语义、实际disk/boot/network/救援变化、证明材料或返修扩大、上下文压力/理解偏移；扩段须直属Supervisor明确，无具体充分有界收益则同任务交接。
 
-本任PM在checkpoint2501已独立核完一次隔离probe：原provider返回nil，raw/overlay/产物与前后原安装保全相配，临时unit已排空清理、writer none；未重现失败。首Xray输出晚于核验成功也能出现，因此原journal时序不足以定因，原be5938dd历史cause保持unknown，不据此改shared/等待/retry/Type或补managed。具体证据在原Worker诊断材料和PM assigned `.local/dd-reinstall/isolated-probe-review-2501/`。
+原唯一Worker2533继任本任区间：
+- scope：实际接续capi原Role/Issue/成果、取得本合同版本；完整核剩余正常System/单node.dd Task及固定reinstall的boot/network/helper/GPL和配套pin，沿精确allowlist完成首正常生产接缝所需实现与最小本地运行材料。先核真实HTTP/Task/单Dispatcher→现管理计划/最终包provider的生产装配和同步消费，不重做已集成接缝。
+- end_condition：向PM交首正常生产接缝可review提交/本地真实HTTP-同SQLite-单Dispatcher证据，以及完整installer采用/必要patch/后续现场安排checkpoint；到点先反思并由PM确定下一有界段。完整DD实现、现场结果/正常中断、新贡献、全部随交材料和返修仍归原Worker，本段不提前delivered。
+- review_triggers：需要新增未授shared路径/状态含义、disk/boot/network/救援变化、证明明显扩大或理解/上下文压力；停相应部分沿Worker→PM，不用旧unknown补managed，不延长旧一次restore区间。
 
-原#2139正常预检已在checkpoint2518实际接受同一c266完整包/Node9ace：唯一POST返回200/ok、compatible=true、members_verified=1。PM亲核原响应、四边界13项权威/Task摘要与目标前后原件；主DB/既有配置/owner/boot/Core1471565/Agent0及管理scope值保持，新增canonical WAL0B/SHM32768B均0600。原cleanup因该真实差量exit1，原失败保留；后续纯读证实Controller正常exit0、CLI/staging/监听/在途归零并交回，lease writer none。不能称全部sidecar不变、不能把preview补为原be5938dd成功或首次B0；具体创建者尚未区分，不删除sidecar或据此改shared。
+本阶段Worker有代码/本地构建与证据材料权，VM writer仍none；继任准备、取版、换绑都不授现场mutation。下一独立现场阶段先由直属链明确有界区间，PM fresh核实际目标/排空并发唯一新grant；正常旧Agent/Core保恢复active，不当残留清理。PM当前只做不冲突的现场fresh读/发行/文档，Worker正式持现场grant期间PM不同时操作同机；归还后PM以原不同预封输入独立亲验。全部旧preview/restore/diagnostic grant耗尽，不复用。
 
-稳定SUPERVISOR decision2520及`dd2184-first-restore-interval-2520`明确的一次同c266首次正常恢复，现已在checkpoint2529完成。PM亲核一次正常restore202的原Task e71c2f93f1a67f5a71408846bf82d672/同Node/包hash，succeeded/complete/100、同ID Node receipt的database/alignment/enforcement和旧Agent/handlers/owner/DB退出事实；包点/start相同，空管理零未覆盖原source，原import启动Agent1486613/Core1486652，boot仍ca7561ae。首次有效配置clients0、fixture可达后原官方client实际curl52拒绝；原F11补10591/41024，原水位/lifetime/cycle到21170/82048，旧history保留，同真snapshot重复Updates空。PM另以活owner snapshot和一致只读SQL核原A/周期/已收B值及policy保持、previous.db/WAL/SHM与恢复前精确相同，完整source与bootstrap owner保持。精确方法、原件和证明边界在PM assigned `.local/dd-reinstall/first-restore-review-2529/review.json`，不是不同预封输入终验。
+已验结果按版本复用：原40c0同步恢复及a798/f38 Controller最终包持久取回/只读接口已审合；v0.1.5 clean H0541cc2f/R825e36d5仍显式预发行。最终c266完整10成员/两SQLite/source/A/实际cycle和cut/stop、原ID取回见PM `.local/dd-reinstall/final-freeze-review-2492/review.json`；helper中断不冒正常DD Task/Controller/browser中断。原be5938dd core-start unknown/cause原件缺失、一次隔离probe未重现；后恢复不补原Bootstrap managed，也不授shared start/status/verify/renderer语义。
 
-本任区间的原restore结果/首次B0/账本/原件及排空交回已到点。后续正常System/单DD Task/固定installer与最终OS要展开另一组尚未闭合provider/Reference和现场阶段；刚核包/目标/账本的连续性已形成可交清结果，不足以继续扩大本任，现按DELIVERY登记同PM14-2184、原Issue2184/branch/PR2186的交接，旧任仅收尾移交。下一可靠PM先据本合同及当前原件核完整DD剩余真实provider/consumer、固定reinstall适用完整单元和最短正常生产路径，再由直属链确定有界安排；不因换任重做已验freeze/预检/首次恢复，不把原unknown或当前active当新许可。
+原decision2520一次同c266首恢复额度已耗尽，原Task e71c2f93 succeeded/complete、首次clients0/fixture可达后curl52、F11补10591/41024到21170/82048及同snapshot重复Updates空，PM原件/活owner/SQL核读见 `.local/dd-reinstall/first-restore-review-2529/review.json`；不是本人不同预封输入终验。晚时点Node/inbound各新增8192而Client/outbound未增，未归因。previous.db/WAL/SHM、upload704304641同c266/plan是静态accepted原件，保留不删不重放。恢复后的Node9ace原Debian12/boot、Agent1486613/Core1486652 active/B0是下一fresh输入，不能复用早Agent0/空管理或已停源前提。
 
-唯一正式Worker2502仍为WORKER-PM14-2185/Issue2185、thread01a16cd5-73e4-7450-a0db-ebada13a90df、原assigned detached；本段材料与结果已由PM独立review并正常集成，完整DD未delivered/accepted。其原一次恢复区间同样已到点，当前只收本段原件/自身合同，不执行下一段。Worker当前turn/交回/是否已有同任务handoff只取原消息箱与PM assigned精确结果，由可靠PM管理；Supervisor不越级控制Worker，不唤醒已交回旧代，不为换任新建产品任务/分支/PR。
-
-原独立preview与本次首次restore额度均已消耗，现场lease writer none；PM全部SSH已关闭。恢复后的实际Node active及原source/B0状态须作为下一次fresh输入，不能复用Agent0/空管理准备前提。PM晚于Worker的读取观察Node/inbound各有8192上行和cycle增量，Client/outbound仍0新增，原A/周期规则/policy不变，尚未归因；不把Node A与Client B混为一数。`/var/lib/xui/.node-upload-704304641`是原accepted restore保留的同c266 selected.tar.gz和绑定原ID的plan，目录0700，非活跃请求，保留不删除。原Controller/client/fixture和CLI均排空、服务保持实际恢复状态；任何下一动作都要新明确区间与fresh单写准入。本次未installer/重装/新发行/新shared语义，不重放原be5938dd/freeze/import，unknown只读原ID。
-
-唯一正式Worker的同任务继任由当前PM创建/管理，保原WORKER-PM14-2185/Issue2185/assigned detached/唯一产品PR2186；运行、交回、归档和最新继任结果取原消息箱与PM assigned的精确请求/result，不复用旧结果、不唤醒交回旧任实现，尚未delivered/accepted。继任本任区间保余下完整DD实现、生产接线、最小随交材料及原任务返修；首动作只读核同包target原unknown及真实provider/consumer，已授独立工程可继续。完整产品/原件交付、题内活动排空并交回执行权后delivered，不承接另一能力；到根因/必要路径接续点及上述新共享/现场/证明/上下文信号先反思，不以原完整目标无限延长。本任务最近gpt-6.1-sol/max never/full保持，无辅助agent。
-
-原40c0同步恢复/原receipt已完整review并正常merge7fd18c9c，Node CLI及代际收据顺序修正已审合并，从clean H0541cc2f公开v0.1.5/R825e36d5六资产；a798/f38 Controller最终包持久取回/只读接口与材料已审合e05b5110，不重列待审。旧v0.1.4首接缝按原版本/证明边界复用；当前最终freeze c266原件、原unknown与交回入口取PM assigned `.local/dd-reinstall/pm-handover.md` 和原Worker `final-freeze-01/checkpoint.json`。原0faf8691仅真实证据正文已由PM正常merge保双边历史。
-
-现场resource-lease当前writer none；旧dd2185-v13 grant不复用。新PM核实际排空和单写者后再明确交接，继任Worker准备/只读定位不自动取得VM写权。原unknown是历史业务状态，不是活跃请求；禁止新ID重放Bootstrap/freeze/import、手动start Agent补managed，不能从Core后来active或持久facts补许可。v1.3未授shared `internal/node/xray/start_configured_core.go`/`runtime_status.go`或其它未列路径；需要时以原件、真实底层原因、最小文件/行为影响沿Worker→PM→Supervisor裁定，不能先改共享启动/通用等待或retry。
+完整正常System Cancel/确认、唯一node.dd Task、固定installer/最终OS/installation_id/root/boot、changed-key四字段CAS/fresh test/显式继续、新贡献/正常中断与本人不同输入亲验、正式发行/main review-merge/current/catalog和Worker/资源生命周期均未交清，责任不转给Supervisor。事实非准入、unknown只核原ID、single Dispatcher/provider-owned pollMu一次，同Node/全部当前成员/Binding/B/原账本和PM原预封oracle保持。v1.3只既有两Core/两unit/纯renderer和两state CLI组合窄权；新shared反证沿原链，不先改或重试。
 
 ## Spec、provider 与 Reference
 
@@ -153,9 +151,9 @@ amd64现场与arm64构建分列。测试按实际改变的公开seam选最小有
 
 ## 实际执行与交付材料
 
-本任decision2502唯一同任务继任已完成真实换绑、旧任自然completed/error=null与归档，原assigned clean detached正常ff-only集成PM `4f52101188043ebb320d01bd0fb11e59a0be1273`。已核创建scope/end/review_triggers，首接续点为一次同c266原场target preview及首次恢复资格判断，完整DD目标保持；本任身份/理解取assigned `.local/dd-reinstall/worker-successor-2502/successor-identity.json`和`successor-understanding.md`。原隔离probe已审合，不重新诊断或补原Bootstrap成功。
+已验历史：decision2502同任务继任完成真实换绑、旧任自然completed/error=null与归档，原assigned clean detached正常ff-only集成PM `4f52101188043ebb320d01bd0fb11e59a0be1273`。已核创建scope/end/review_triggers，首接续点为一次同c266原场target preview及首次恢复资格判断，完整DD目标保持；本任身份/理解取assigned `.local/dd-reinstall/worker-successor-2502/successor-identity.json`和`successor-understanding.md`。原隔离probe已审合，不重新诊断或补原Bootstrap成功。
 
-PM按稳定Supervisor decision2520明确同任接续一次首次正常恢复后，本任在原assigned detached正常ff-only实际取得`6913e4337854f4a315937575d042e46bdf3755ca`，完整读本次合同/current变更；当前turn/实际取版/新有界区间已记原session-state和identity。仍是原2502同Role/Issue/thread，无handoff决定；连续性是同c266/Node9ace/原DB-key/实际信任及刚核预检差量直接成为restore输入，当前准确保留材料失败、HTTP成功、sidecar保护失败及完整未交项。只到一次原restore settled或unknown/partial原ID只读、首次B0拒绝、原贡献补差/无新增重复和排空交回；新目标/包/trust/owner/shared/证明扩大或上下文不可靠提前失效，不含installer/发行/解限业务矩阵。原有未变provider全文按版本复用，新完整读`RestoreNodeDB`的原DB/WAL/SHM保留rename及实际command/贡献结果字段；未改共享合同、owner或校验。
+原2502按稳定Supervisor decision2520同任接续一次首次正常恢复，在原assigned detached正常ff-only实际取得`6913e4337854f4a315937575d042e46bdf3755ca`，完整读本次合同/current变更；当前turn/实际取版/新有界区间已记原session-state和identity。当时仍是原2502同Role/Issue/thread，尚无handoff决定；其该次连续性是同c266/Node9ace/原DB-key/实际信任及刚核预检差量直接成为restore输入，当前准确保留材料失败、HTTP成功、sidecar保护失败及完整未交项。只到一次原restore settled或unknown/partial原ID只读、首次B0拒绝、原贡献补差/无新增重复和排空交回；新目标/包/trust/owner/shared/证明扩大或上下文不可靠提前失效，不含installer/发行/解限业务矩阵。原有未变provider全文按版本复用，新完整读`RestoreNodeDB`的原DB/WAL/SHM保留rename及实际command/贡献结果字段；未改共享合同、owner或校验。
 
 新增材料入口`--stage first-restore --prepare-only --resume-run <原final-freeze-01>`只做本地原件/发行/原Controller产品树绑定、必要中央状态/原账本读、原`node-recovery.py`的F11_SOURCE构建和拟用远端Python脚本语法检查；该flag只适用于first-restore，不能使旧first_seam被误当本地准备。执行分支必须另有PM当前单写grant，恰一次原HTTP multipart `file`加`previous_instance_stopped=true`，原restore内部stage/preview保持，不另发preview；原Task/同ID state GET读取真实结果，非complete不进入B0或补充证明，不重发导入。完成后只用本场原官方客户端做B0拒绝：原32051 Controller/32052 SOCKS，拟用远端`127.0.0.1:32053`和私有`/var/tmp/xui-dd-reinstall/worker-2185/first-restore-01`保存一个HTTP fixture/准确PID，先直连控制证实fixture可达，再一次原用户经Core的新连接拒绝；不解限或允许业务。运行后通过原Node snapshot读活owner事实，不用immutable读取活库冒当前值；同一真实snapshot沿原pure F11两次消费，记录已证明补差、任何实际新量与第二次Updates为空及原ledger不变，history/usage/cycle/水位分列。只清本次Controller/client/fixture进程，Node服务及已接受恢复原件保持，原previous.db/WAL/SHM和实际文件/服务/receipt读回，原输入/oracle/capture/包/信任不写。
 

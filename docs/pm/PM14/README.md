@@ -112,18 +112,21 @@
 
 ## 当前 DD/Reinstall 能力 #2184
 
-唯一 integrating `PM14-2184` 直属稳定 `SUPERVISOR`，在 [#2184](https://github.com/wcyws/xui/issues/2184) 交付正常System单Node的整盘确认、完整包与计划持久保存、一次安装/重启、真正最终系统识别、现Nodes信任确认及可信匹配管理基础/同Node恢复；首次业务即当前限制，原Task/缺口与显式安全继续闭合。唯一完整行为、精确代码/文档名单、材料/PM亲验及本任区间在 [dd-reinstall.md](workers/dd-reinstall.md)，永久owner不变。唯一正式 Worker任务为 [#2185](https://github.com/wcyws/xui/issues/2185)，创建/非空turn/配置/cwd/list的实际回执取原任务及PM assigned `.local/dd-reinstall/worker-result.json`，未核前不冒Active。当前尚未完成运行/产品验收，不把第一兼容接缝或PR Ready当交付。
+唯一integrating `PM14-2184`直属稳定`SUPERVISOR`，在[#2184](https://github.com/wcyws/xui/issues/2184)负责正常System单Node整盘确认、完整包/计划持久保存、一次安装重启、真正最终系统识别、现Nodes信任确认、可信匹配管理基础/同Node恢复及首次当前限制。唯一完整行为/精确代码文档名单/材料与本人独立亲验合同在[dd-reinstall.md](workers/dd-reinstall.md)。原Issue/分支/唯一[PR2186](https://github.com/wcyws/xui/pull/2186)保持，仍Draft/未合main，完整DD未delivered。
 
-当前已有可信[v0.1.5显式预发行](https://github.com/wcyws/xui-releases/releases/tag/v0.1.5)，clean source H=`0541cc2f1145ec0e5c712c8089c40fb12f258c2b`、metadata R=`825e36d5cd653859f34671aa161fceea64de5d28`，PM已独立核匿名六资产与build/API/manifest/VCS/版本/CGO配对；amd64版本实跑，arm64仅构建。最终冻结CLI/代际收据、Controller持久取回及同步恢复provider均已review正常集成，唯一[PR #2186](https://github.com/wcyws/xui/pull/2186)仍Draft、未合main/未晋级正式。
+PM已沿原2531实际换绑至capi同任务继任，旧PM最新turn自然completed/error=null且归档complete；身份/区间与原request/result取`/work/xui/.local/supervisor-dd-capi-20261024/pm14-2531/`。唯一Worker仍[Issue2185](https://github.com/wcyws/xui/issues/2185)，原2533交接决定已登记，由实际PM按原创建权接续唯一capi继任，保原assigned detached/成果/完整任务/pause。启动、实际取版、换绑与归档取PM assigned `.local/dd-reinstall/worker-successor-2533/`及消息箱，不复用2502结果或唤醒accepted Role。
 
-真实 `final-freeze-01` 原freeze0623取得完整包c2668c8e，早包fc0aa15d后两方向新增10591/41024，保真实cut/stop与旧Agent退出，原ID只读取回且Controller持久绑定。PM继任已独立核最终包全部10个archive成员、每项SHA/size、两SQLite integrity/schema/计数及A/可读cycle保全；两退役静态archive全部成员已读取/hash。准确输入、方法与边界在PM assigned `.local/dd-reinstall/final-freeze-review-2492/review.json`，不是不同预封输入独立终验。该Controller provider helper中断不冒正常DD Task/Controller/browser中断，manual/automatic非空进度未造矩阵。
+本任首可交清结果是capi PM/Worker原链实际接续，及剩余正常DD/固定installer完整合同、精确复用/必要patch、首正常生产接缝和单写现场安排的scope-frozen能力checkpoint；到点反思，下一独立现场阶段先由Supervisor明确有界区间。原范围工程/取版自主继续，checkpoint不另设审批。完整DD、本PM不同预封输入亲验、正式发行/main/current与Worker生命周期仍归本PM，不把接管、局部接缝或PR Ready当完整交付。
 
-同包target原be5938dd Bootstrap unknown和未证cause保留；隔离原provider未重现，shared start/verify未改。原正常preview已一次200/compatible/members1；新增WAL0/SHM32768与原cleanup失败已保留并排空。后续经decision2520和PM明确新准入，同包首次正常restore原Task e71c2f93已complete，首次业务B0配置clients0/真实拒绝、原贡献10591/41024精确补入、重复零新增，原DB/WAL/SHM/完整source/owner保全；PM原件审查及活owner/持久读回在assigned `.local/dd-reinstall/first-restore-review-2529/review.json`。PM晚一时点Node/inbound新增8192，Client/outbound未增，原A/周期规则/policy保持，未指认来源；accepted上传包/plan为原ID静态原件保留。现场活动排空、writer none，Node服务保恢复active，仍原OS。当前一次首恢复区间已到点，PM同Role/原Issue/唯一PR交接后由可靠继任安排正常DD/installer剩余，不把本段当完整DD或原Bootstrap managed成功；唯一Worker生命周期未accept。
+已审合的原40c0恢复同步执行体、CLI最终冻结/代际收据和Controller取回/只读provider不重做。[v0.1.5显式预发行](https://github.com/wcyws/xui-releases/releases/tag/v0.1.5)的clean H=`0541cc2f1145ec0e5c712c8089c40fb12f258c2b`、metadata R=`825e36d5cd653859f34671aa161fceea64de5d28`，匿名六资产/build/API/manifest/VCS/CGO配对已核，amd64版本实跑、arm64仅构建。新Node产品须新clean H/new tag，不覆盖原资产；正式晋级与产品main尚未完成。原v0.1.4首接缝只按其历史版本/证明边界复用。
 
-原[v0.1.4首接缝](https://github.com/wcyws/xui-releases/releases/tag/v0.1.4)及Hba1/R647保留；其两次managed/同包125da071 preview/restore complete及首次B0是历史Worker实跑+原PM核原件，不能冒新最终包恢复/OS重装。完整正常System、单DD Task、真实最终OS/changed-key、原恢复及准确新增去重/正常中断回看、PM不同输入独立亲验、正式发行/main merge/current/catalog与Worker/资源生命周期均待完整交清。
-[最新用户原问答](https://github.com/wcyws/xui/issues/1403#issuecomment-6379491398)授权10.1.2.22本题必要清盘/重装及PM/Worker分时亲验，覆盖旧保全冲突；其它机器/.3/全部旧树refs及原件继续保全。PM已只读核root、实际系统盘/boot/网络并开始离机保全，现场写权按原任务资源记录单写交接。只有实际缺的外部动作才沿PM→Supervisor请求，不重问同项许可或等待新目标票。
+最终freeze0623原c266完整10成员/两SQLite/source/A/可读cycle、早包后10591/41024、真实cut/stop/旧Agent退出和原ID持久取回已PM完整原件核读；入口为assigned `.local/dd-reinstall/final-freeze-review-2492/review.json`。原be5938dd Bootstrap core-start unknown/cause原件缺失，隔离probe未重现，shared start/status/verify未扩；后来的active/恢复不补原managed成功。helper SIGKILL不冒正常DD Task/Controller/browser中断。
 
-上述最终包兼容/首次B0接缝已核；完整正常DD/installer及PM不同输入终验仍按唯一合同推进。原公共Bootstrap严格26.7.28与ValidateTarget/原恢复准入保持；上级v1.3保留既有bootstrap-managed两固定Core、纯unit renderer及本次原0644保证，新增DD专用最终冻结CLI组合；原安装/恢复/旧输入保持。发行只由PM依PM03 v2公开四binary/manifest/SHA256SUMS及metadata，H/R分开、新tag不覆旧，Worker不发布。Worker随完整结果交可运行最小材料，PM派前独立input/oracle已封存；PM本人独立发行/亲验/review-merge/必要current及Worker生命周期负责到底。checkpoint报告后继续原授权，无新增审批等待。
+同c266/Node9ace正常preview一次compatible后，原2520一次首恢复Task e71 complete、首次B0配置clients0/真实curl52、原F11补10591/41024到21170/82048和同snapshot重复Updates空，PM原件/活owner/SQL核读在assigned `.local/dd-reinstall/first-restore-review-2529/review.json`。该结果不是PM不同预封输入终验。晚时点Node/inbound各8192、Client/outbound未增，未归因；previous.db/WAL/SHM、完整source/owner与upload704304641/c266/plan静态accepted原件保留，不删不重放。
+
+现场writer none、旧grant耗尽、题内Controller/client/fixture/SSH排空，Node Agent1486613/Core1486652保正常active/B0、仍原Debian12/boot；下一动作须fresh核，不能复用Agent0/空管理。用户[原问答](https://github.com/wcyws/xui/issues/1403#issuecomment-6379491398)已授权.22必要清盘/重装及PM/Worker分时亲验，实际盘/boot/network/救援、保全和单写安排归PM，不重问同项许可；其它机器/.3/旧树refs与原件保全。当前仅本地工程权，下一独立现场阶段另核有界区间和唯一新grant。
+
+仍欠正常System Cancel/确认、HTTP/resume/单node.dd Task装配、安全结果与原事实回看、固定reinstall5c697ad完整boot/network/helper/GPL和配套pin采用、真正最终OS/installation_id/root/boot、changed-key四字段CAS/fresh test/显式继续、恢复后真实新贡献/去重、正常Controller/Task/browser中断、本PM不同输入独立亲验/正式发行/main review-merge/必要current/catalog与完整生命周期。原公共Bootstrap严格26.7.28、ValidateTarget、single Dispatcher/provider pollMu一次、同Node/全成员/Binding/B/原账本和预封oracle保持；精确v1.3 allowlist不扩，不从facts补执行准入。
 
 ## 已交 Controller 能力与证据
 
