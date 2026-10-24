@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""DD's first real seam on the assigned host; external input/oracle are read-only.
+"""DD's real package seams on the assigned host; external inputs are read-only.
 
 Uses the original Controller proof's HTTP, Task and process helpers and the
 production Bootstrap/Node recovery providers. No service shim, second VM,
@@ -13,6 +13,8 @@ import json
 import pathlib
 import shlex
 import socket
+import signal
+import sqlite3
 import subprocess
 import tarfile
 import threading
@@ -37,6 +39,7 @@ MANAGEMENT_SOURCE = r'''package main
 import (
  "context"; "encoding/json"; "os"; "path/filepath"; "time"; "errors"
  "github.com/wcyws/xui/internal/controller/app"
+ "github.com/wcyws/xui/internal/controller/backup"
  "github.com/wcyws/xui/internal/controller/bootstrap"
  "github.com/wcyws/xui/internal/controller/credentials"
  "github.com/wcyws/xui/internal/controller/dd"
@@ -45,14 +48,21 @@ import (
  storecredentials "github.com/wcyws/xui/internal/controller/store/credentials"
  storecore "github.com/wcyws/xui/internal/controller/store/core"
  storenodes "github.com/wcyws/xui/internal/controller/store/nodes"
+ storeclients "github.com/wcyws/xui/internal/controller/store/clients"
+ storetasks "github.com/wcyws/xui/internal/controller/store/tasks"
+ storetraffic "github.com/wcyws/xui/internal/controller/store/traffic"
+ "github.com/wcyws/xui/internal/controller/tasks"
+ "github.com/wcyws/xui/internal/controller/telemetry"
+ "github.com/wcyws/xui/internal/controller/traffic"
 )
 func main() {
  if err:=run(); err!=nil { os.Stderr.WriteString(err.Error()+"\n");os.Exit(1) }
 }
 func run() error {
  ctx,cancel:=context.WithTimeout(context.Background(),20*time.Minute);defer cancel()
- var in struct { Database,KeyFile,NodeID,OperationID,PackagePath,ExpectedPlanID,ReleaseBinding string; CheckOnly bool; Options bootstrap.Options }
+ var in struct { Database,KeyFile,NodeID,OperationID,PackagePath,ExpectedPlanID,ReleaseBinding,Mode string; CheckOnly bool; Options bootstrap.Options }
  raw,err:=os.ReadFile(os.Args[1]);if err!=nil{return err};if err=json.Unmarshal(raw,&in);err!=nil{return err}
+ if in.Mode=="read" { result,e:=dd.ReadFinalCapture(filepath.Dir(in.Database),in.OperationID);if e!=nil{return e};return json.NewEncoder(os.Stdout).Encode(result) }
  cfg:=app.ControllerConfig{DatabasePath:in.Database,DatabaseBusyTimeout:time.Second,SecretKeyFile:in.KeyFile}
  codec,err:=app.LoadControllerSecretCodec(cfg);if err!=nil{return err}
  db,err:=app.OpenControllerDB(ctx,cfg);if err!=nil{return err};defer db.Close()
@@ -60,6 +70,17 @@ func run() error {
  auth:=credentials.NewAuthResolver(storecredentials.NewRepository(db,tx),codec)
  manager:=sshtransport.NewConnectionManager(nr,auth,nodes.NewHostKeyProvider(nr),10*time.Second);defer manager.Close()
  resolver:=bootstrap.NewGitHubResolver()
+ if in.Mode=="capture" || in.Mode=="retrieve" {
+  clients:=storeclients.NewRepository(db,tx);tr:=storetraffic.NewRepository(db);ledger:=storetraffic.NewContributionRepository(db)
+  eligibility:=traffic.NewClientEligibilityService(tr,ledger)
+  syncer:=traffic.NewRecordedEligibilitySynchronizer(eligibility,traffic.NewClientNodeReader(clients,ledger),manager,tr)
+  poller:=telemetry.NewNodeSnapshotPoller(manager,telemetry.NewNodeSnapshotStore(traffic.NewContributionCoordinator(ledger,syncer)))
+  taskStore:=storetasks.NewRepository(db,tx);dispatcher:=tasks.NewDispatcher(tasks.NewTaskRunner(taskStore,tasks.NewHandlerRegistry()))
+  recovery:=backup.NewNodeRecoveryService(db,nr,clients,manager,poller,eligibility,tasks.NewTaskCreator(taskStore),taskStore,dispatcher)
+  var result dd.FinalCapture
+  if in.Mode=="capture" { result,err=dd.CaptureFinalPackage(ctx,in.NodeID,in.OperationID,in.PackagePath,filepath.Dir(in.Database),in.Options,resolver,recovery) } else { result,err=dd.RetrieveFinalPackage(ctx,filepath.Dir(in.Database),in.OperationID,resolver,recovery) }
+  if e:=json.NewEncoder(os.Stdout).Encode(result);e!=nil{return e};return err
+ }
  var plan bootstrap.Plan
  var packageSHA string
  if in.PackagePath!="" {
@@ -118,6 +139,13 @@ class Proof(original.Proof):
         self.release_path.write_bytes(pathlib.Path(args.release_binding).read_bytes())
         self.release_path.chmod(0o600)
         self.published = json.loads(self.release_path.read_text())
+        if args.stage == 'final-freeze':
+            assert args.resource_grant == 'dd2185-v13-single-writer-f7912b96'
+            # The original literal input/oracle remain sealed. Only the new
+            # actual release and this run's operation/location are bound here.
+            self.f['bootstrap']['node_release'] = self.published['tag']
+            self.remote += '/final-freeze-' + uuid.uuid4().hex
+            self.save('actual-run-binding.json', {'resource_grant': args.resource_grant, 'bootstrap': self.f['bootstrap'], 'remote_root': self.remote, 'base_input_sha256': original.sha(self.input_path), 'base_oracle_sha256': original.sha(self.oracle_path)})
         self.known_hosts = self.out / 'admin-known-hosts'
         self.known_hosts.write_bytes(pathlib.Path(args.known_hosts).read_bytes())
         self.known_hosts.chmod(0o600)
@@ -136,8 +164,12 @@ class Proof(original.Proof):
         assert '\tvcs.modified=false\n' in metadata
         # This first seam uses the unchanged Controller product tree. Preserve
         # its real build H, including the equivalent pre-merge history.
-        self.command(['git', 'diff', '--exit-code', self.published['source_commit'], controller_commit], 'controller-release-source-difference')
-        self.save('actual-controller-binding.json', {'binary_sha256': original.sha(self.binary), 'controller_source_commit': controller_commit, 'public_node_source_commit': self.published['source_commit'], 'product_tree_difference': 'empty', 'modified': False})
+        diff = ['git', 'diff', '--exit-code', self.published['source_commit'], controller_commit]
+        if args.stage == 'final-freeze':
+            diff += ['--', 'cmd/xnode', 'cmd/xnode-agent', 'internal/node', 'internal/contracts', 'migrations/node']
+        self.command(diff, 'controller-release-source-difference')
+        self.command(['git', 'diff', '--name-only', self.published['source_commit'], controller_commit], 'controller-release-all-changed-paths')
+        self.save('actual-controller-binding.json', {'binary_sha256': original.sha(self.binary), 'controller_source_commit': controller_commit, 'public_node_source_commit': self.published['source_commit'], 'node_product_tree_difference': 'empty', 'all_changed_paths': (self.out / 'controller-release-all-changed-paths.stdout').read_text().splitlines(), 'modified': False})
         self.node_host = self.f['host']
         self.client_id = uuid.uuid4().hex
         self.client_uuid = str(uuid.uuid4())
@@ -331,9 +363,18 @@ class Proof(original.Proof):
             manifest = json.load(archive.extractfile('manifest.json'))
         self.save('source-package.json', {'sha256': original.sha(package), 'manifest': manifest})
         matching = self.management('package-management-plan', package=package, check_only=True)
+        if self.args.stage == 'final-freeze':
+            self.marker_request(self.f['before_marker'] + '-after-early')
+            time.sleep(1.2)
+            probe = self.http('POST', '/api/v1/nodes/' + self.node_id + '/probe', 'book-after-early', expected=202)
+            assert self.task(probe, 'book-after-early-result')['status'] == 'succeeded'
+            self.snapshot('last-readable-before-freeze')
         self.http('PATCH', '/api/v1/clients/' + self.client_id + '/traffic-policy', 'current-B0', value={'quota_bytes': 0, 'enabled': True})
         self.marker_request('denied-before-retirement', allowed=False)
         self.stop_controller(self.controller, 'stop-before-target')
+        if self.args.stage == 'final-freeze':
+            package = self.final_capture(package)
+            matching = self.management('final-package-management-plan', package=package, check_only=True)
         self.retire_management('own-source-retired')
         self.management('target-public-management', package=package, expected_plan_id=matching['plan_id'])
         self.snapshot('clean-target-snapshot')
@@ -353,6 +394,72 @@ class Proof(original.Proof):
         effective = json.loads(self.remote_command('python3 - <<\'NODE_READ\'\nimport json,pathlib,hashlib\np=pathlib.Path("/etc/xui/core/config.json");r=json.loads(p.read_bytes());print(json.dumps({"sha256":hashlib.sha256(p.read_bytes()).hexdigest(),"business_clients":sum(len(i.get("settings",{}).get("clients",[])) for i in r.get("inbounds",[]) if i.get("tag")!="xui-api")}))\nNODE_READ', 'first-business-config'))
         assert effective['business_clients'] == self.oracle['b0_business_clients']
         self.save('first-seam-result.json', {'passed': True, 'node_id': self.node_id, 'source_package_sha256': original.sha(package), 'source_H': json.loads((self.out / 'source-public-management-receipt.json').read_text())['source_commit'], 'target_preview': preview, 'restore_task': restored, 'effective': effective, 'boundary': 'real host systemd/official Core/original providers; no reinstall has run; first-business B0 also depends on reviewed prefilter-before-start production chain'})
+
+    def final_capture(self, early):
+        operation = uuid.uuid4().hex
+        request = {'Database': str(self.database), 'KeyFile': str(self.key), 'NodeID': self.node_id, 'OperationID': operation, 'Options': self.f['bootstrap'], 'PackagePath': str(early), 'ReleaseBinding': str(self.release_path), 'Mode': 'capture'}
+        self.save('final-capture-input.json', request)
+        capture_file = self.out / 'node-dd' / operation / 'capture.json'
+        process = self.command([str(self.management_binary), str(self.out / 'final-capture-input.json'), str(self.out / 'final-capture-receipt.json')], 'final-capture', background=True)
+        # Interrupt the actual Controller-side provider after the real Node has
+        # completed freeze, before retrieval settles. There is no mock receipt
+        # or extra freeze request. A missed observation never retries capture.
+        interrupted = False
+        deadline = time.monotonic() + 180
+        while process.poll() is None and time.monotonic() < deadline:
+            if capture_file.exists():
+                state = json.loads(capture_file.read_text())
+                if state['receipt'].get('outcome') == 'frozen':
+                    process.send_signal(signal.SIGKILL)
+                    interrupted = process.wait(timeout=10) == -signal.SIGKILL
+                    break
+            time.sleep(.001)
+        if process.poll() is None:
+            raise RuntimeError('original final capture not settled; do not replay')
+        assert interrupted, 'original capture retained; no capture retry if interruption was missed'
+        self.save('final-capture-interruption.json', {'operation_id': operation, 'pid': process.pid, 'exit': process.returncode, 'signal': 'SIGKILL', 'scope': 'real Controller-side provider process; full normal DD Task interruption still requires production wiring', 'freeze_replayed': False, 'boot_started': False})
+        request['Mode'] = 'read'
+        self.save('final-capture-read-input.json', request)
+        before = original.sha(capture_file)
+        for i in range(2):
+            self.command([str(self.management_binary), str(self.out / 'final-capture-read-input.json'), str(self.out / 'unused')], 'final-capture-read-' + str(i))
+            assert original.sha(capture_file) == before
+        request['Mode'] = 'retrieve'
+        self.save('final-capture-retrieve-input.json', request)
+        self.command([str(self.management_binary), str(self.out / 'final-capture-retrieve-input.json'), str(self.out / 'unused')], 'final-capture-retrieve')
+        state = json.loads(capture_file.read_text())
+        assert state['operation_id'] == operation and state['node_id'] == self.node_id and state['freeze_attempted']
+        receipt = state['receipt']
+        assert receipt['operation_id'] == operation and receipt['node_id'] == self.node_id and receipt['source_package_sha256'] == original.sha(early)
+        assert receipt['outcome'] == 'frozen' and receipt['phase'] == 'complete'
+        assert all(receipt[k] for k in ['certificate_jobs_drained', 'agent_stopped', 'handlers_drained', 'owner_drained', 'database_closed'])
+        package = pathlib.Path(state['package_path'])
+        assert original.sha(package) == receipt['package_sha256'] == state['management']['package_sha256']
+        assert package.stat().st_mode & 0o777 == 0o600
+        assert capture_file.parent.stat().st_mode & 0o777 == 0o700
+        self.verify_release(state['management']['bootstrap']['Release'])
+        summaries = {}
+        for name, path in [('early', early), ('final', package)]:
+            with tarfile.open(path) as archive:
+                manifest = json.load(archive.extractfile('manifest.json'))
+                for entry in manifest['entries']:
+                    data = archive.extractfile(entry['name']).read()
+                    assert hashlib.sha256(data).hexdigest() == entry['sha256'] and len(data) == entry['size']
+                dbpath = self.out / (name + '-frozen-node.db')
+                dbpath.write_bytes(archive.extractfile('node.db').read())
+                dbpath.chmod(0o600)
+            connection = sqlite3.connect('file:' + str(dbpath) + '?mode=ro', uri=True)
+            try:
+                summaries[name] = {'manifest': manifest, 'counters': connection.execute('SELECT * FROM traffic_counters ORDER BY scope_type,scope_id').fetchall(), 'node_a': connection.execute("SELECT key,value FROM node_meta WHERE key IN ('traffic.node_quota','traffic.node_a_cycle') ORDER BY key").fetchall()}
+            finally:
+                connection.close()
+        assert summaries['early']['manifest']['cut_at'] < summaries['final']['manifest']['cut_at']
+        early_client = next(row for row in summaries['early']['counters'] if row[:2] == ('client', self.client_id))
+        final_client = next(row for row in summaries['final']['counters'] if row[:2] == ('client', self.client_id))
+        assert final_client[2] > early_client[2] and final_client[3] > early_client[3]
+        assert summaries['early']['node_a'] == summaries['final']['node_a']
+        self.save('final-frozen-package.json', {'operation_id': operation, 'early_package_sha256': original.sha(early), 'final_package_sha256': original.sha(package), 'receipt': receipt, 'management_plan_id': state['management']['bootstrap']['ID'], 'actual_facts': summaries, 'os_reinstall_executed': False, 'boundary': 'real final capture/Agent stop/Controller retrieval and same final package; no complete DD claim'})
+        return package
 
     def close(self):
         errors = []
@@ -394,6 +501,8 @@ def main():
         parser.add_argument('--' + name, required=True)
     parser.add_argument('--release-binding', required=True, help='read-only actual PM publication: tag/source_commit/metadata_commit/release_id and six exact Asset records keyed by name')
     parser.add_argument('--known-hosts', default='/work/xui/.worktrees/pm14-dd-reinstall-2184/.local/dd-reinstall/vm22-known-hosts')
+    parser.add_argument('--stage', choices=['first-seam', 'final-freeze'], default='first-seam')
+    parser.add_argument('--resource-grant', help='actual current single-writer instruction; original sealed input is not edited')
     args = parser.parse_args()
     proof = Proof(args)
     source = proof.out / 'management-provider.go'
