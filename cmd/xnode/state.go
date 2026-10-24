@@ -277,13 +277,13 @@ func freezeDDState(ctx context.Context, cfg agent.AgentConfig, file, id string) 
 	if err != nil {
 		return out, err
 	}
+	if before != r.Result.AgentPIDBefore {
+		return out, errors.New("original Agent generation changed during capture")
+	}
 	r.Result.AgentStopped, r.Result.HandlersDrained, r.Result.OwnerDrained, r.Result.DatabaseClosed = true, true, true, true
 	r.Result.Phase = "archive"
 	if err = save(); err != nil {
 		return out, err
-	}
-	if before != r.Result.AgentPIDBefore {
-		return out, errors.New("original Agent generation changed during capture")
 	}
 	if !filepath.IsAbs(r.Captured.Path) {
 		return out, errors.New("final capture path unavailable")
