@@ -1,6 +1,6 @@
 # #2184 完整 DD/Reinstall
 
-合同 v1.1，2026-10-24。能力 [#2184](https://github.com/wcyws/xui/issues/2184)，领域 [#1081](https://github.com/wcyws/xui/issues/1081)，持续目标 [#1403](https://github.com/wcyws/xui/issues/1403)。唯一 integrating `PM14-2184` 直属 `SUPERVISOR`，唯一正式 Worker `WORKER-PM14-2185` / [#2185](https://github.com/wcyws/xui/issues/2185)，唯一产品分支 `codex/pm14-dd-reinstall-2184`，初始基线 `3ab61c57ec2298a519a4d548588156a80cfa80b1`。永久 ownership 不变。上级完整授权为 `/work/xui/.local/supervisor-dd-selection-20261024/pm14/authorization.md` v1.1，SHA256 `1887174c024140c2c7963d0141a570d74fc0abcc12b9a86b66b2fabfbc73c6a8`；decision2442 补授两个既有 CLI 文件，已纳入下方名单。
+合同 v1.2，2026-10-24。能力 [#2184](https://github.com/wcyws/xui/issues/2184)，领域 [#1081](https://github.com/wcyws/xui/issues/1081)，持续目标 [#1403](https://github.com/wcyws/xui/issues/1403)。唯一 integrating `PM14-2184` 直属 `SUPERVISOR`，唯一正式 Worker `WORKER-PM14-2185` / [#2185](https://github.com/wcyws/xui/issues/2185)，唯一产品分支 `codex/pm14-dd-reinstall-2184`，初始基线 `3ab61c57ec2298a519a4d548588156a80cfa80b1`。永久 ownership 不变。上级完整授权为 `/work/xui/.local/supervisor-dd-selection-20261024/pm14/authorization.md` v1.2，SHA256 `2ebfaebae5144e2add48f2d71ebd83f8a0bcce490fe83d16edce706424b57835`；保留decision2442两个CLI文件，decision2451新增两个原unit纯renderer文件及本次unit原0644保证，均纳入下方精确名单。
 
 ## 结果与执行顺序
 
@@ -23,6 +23,8 @@ PM assigned `/work/xui/.worktrees/pm14-dd-reinstall-2184`。Worker assigned `/wo
 PM 区间是这一项完整 DD：合同和首接缝/资源准备、唯一 Worker、PM 发行/独立亲验/review-merge/current 和 Worker/资源交清；完整结果才 delivered，第一接缝或一个 PR 不结束。Worker 区间为本合同的一项完整实现/接线/材料及原任务返修，结束于完整交付和执行权交回；不承接下一能力。首兼容反证、新共享路径/业务边界、实际盘/boot/网络/救援变化、证明返修扩大或上下文压力触发区间反思；按原任务记录有界续任依据/失效点，否则当次 request-handoff 同任务接续，不等出错，不按时长/压缩次数机械换任。
 
 本次已发生的 CLI 接缝反证由 decision2442 解决；当前继续到合同冻结和第一接缝有直接连续性收益：同一包依赖/公共 Bootstrap 与 DD 私有输入的差别已实读，尚无重复执行者，未将旧公开发行或离机 tar 当运行证明。到第一接缝 checkpoint，或出现上述新信号时重新判断，不把本段依据无限延用。
+
+v1.2新的纯renderer/mode反证再次触发复核：已独立实读原xray_unit/UnitInstaller/所有权及原合同，下一小段继续保有同一精确依赖、两固定Core与原unit字节/模式的连续判断，立即换任会拆开候选发行前这组必要来源配对。当前能清楚区分唯一Worker/.22单写、已离机原件/扩容和未发行未preview未B0；未把修gate或私有temp模式探针当运行证明。本次只续到第一真实发行/preview/B0 checkpoint；再涉及Node状态/恢复校验/迁移、新现场条件或证明返修扩大/上下文压力即失效并按DELIVERY重新决定续任或同任务交接，完整能力结束条件不改。
 
 ## Spec、provider 与 Reference
 
@@ -78,7 +80,8 @@ Worker 可写代码/材料仅下列文件；相应测试只证本次公开seam�
 - 新 `internal/controller/httpapi/recovery/dd.go`、`dd_test.go`。
 - 现 `internal/controller/app/controller.go`、`start_controller.go`、`controller_test.go`、`start_controller_test.go`，新 `dd_reinstall_production_test.go`；现 `internal/controller/httpapi/router.go`、`router_test.go`。仅真实依赖注入、node.dd注册、旧Task分类和正常生命周期。
 - 现 `internal/controller/bootstrap/service.go`、`plan.go`、`download.go`、`bootstrap_integration_test.go`、`plan_test.go`、`download_test.go`，必要新 `service_test.go`；提取真实同步执行体，public旧输入/准入不变。`releases.go` 未授写。
-- 现 `cmd/xnode/core_bootstrap.go`、`core_bootstrap_test.go`，仅 decision2442 两固定Core窄适配；其余Node/CLI/ValidateTarget/迁移不授写。
+- 现 `cmd/xnode/core_bootstrap.go`、`core_bootstrap_test.go`：decision2442两固定Core及原selected path所有权窄适配；v1.2明确允许本次已取得所有权、实际生成的Agent/Xray两unit显式保持原0644合同，不改全局umask、旧安装或其它文件权限。
+- 现 `internal/node/install/xray_unit.go`、`xray_unit_test.go`：decision2451仅薄export原纯renderer，复用唯一模板、原转义和绝对路径校验；原Bind写盘/reload/show保持，Controller预检只调用纯入口。共享templates/UnitInstaller/fs与其余Node/CLI/ValidateTarget/迁移不授写。
 - 现 `internal/controller/backup/node_package.go`、`node_restore.go`；仅实际启动分类需要时 `node_tasks.go`；必要新 `node_package_test.go`、`node_restore_test.go`、`node_tasks_test.go`。保原public restore准入/unknown边界，供DD复用真实执行和只读原结果。
 - 现 `tools/release/xnode/build-artifacts.sh`、`publish.sh`、`build-artifacts_test.sh` 仅必需差异；Worker只构建，PM独占发布。
 - 新 `tools/verification/dd-reinstall.py`、`dd-reinstall.browser.mjs`、`dd-reinstall.example.json`：只读外部input/oracle、准确前提/正常API-UI-现场/原件和失败边界。可按问题复用既有node-recovery材料函数，不复制整个旧矩阵或新建常驻平台。
@@ -88,9 +91,9 @@ Worker 可写代码/材料仅下列文件；相应测试只证本次公开seam�
 Worker只更新本文的实际接口/Reference差异/执行材料及本人Issue，不改PM索引、catalog或全局current。PM在同产品PR单写以下唯一落点：
 
 - 本文、`docs/pm/PM14/README.md`；`workers/node-recovery.md`仅共享执行接口真实改变，不改2139已验边界。
-- `docs/pm/PM03/README.md`、`workers/bootstrap-managed-node.md`仅DD私有执行/精确兼容来源；`docs/pm/PM01/README.md`仅实际发行职责；`docs/pm/PM16/README.md`、`WEB.md`仅System/DD消费。
+- `docs/pm/PM03/README.md`、`workers/bootstrap-managed-node.md`仅DD私有执行/精确兼容来源；`docs/pm/PM01/README.md`仅实际发行职责/本次纯renderer消费及两unit原0644保证；`docs/pm/PM16/README.md`、`WEB.md`仅System/DD消费。
 - `docs/core/STATUS.md`当前安排/DD事实和.22本题例外；`ARCHITECTURE.md`仅DD装配/恢复调用；`DELIVERY_STAGES.md`仅Wave5/DD链；`docs/archive/README.md`索引已有1403#6379491398，不重存原问答；`docs/user/USER_REQUIREMENTS.md`仅资源段例外准确路由。保留其它资源保全和已交语义。
-- `docs/catalog/active_function_ownership.csv`及`FUNCTION_CONTRACTS.md`同ID：C02-F54/C26-F01…F09的input/output/responsibility/state_contract/debug_event/test/paths/active_worker_task及真实调用变化；C07-F09/C27-F03/F04的input/output/state_contract/paths/active_worker_task/test与真实DD双端关系；C00-F04/F05/C02-F01仅DD装配注册分类route；C29-F13仅正常DD consumer；C26-F05及C05-F03/F04/F10仅实际Run/Close替代规划Ping、F10未交事实保留。N00-F01仅input/output/state_contract/paths/test/active_worker_task描述实际组合输入/consumer，不改变旧init/counter/fallback。`active_call_edges.csv`限这些实际双端边。
+- `docs/catalog/active_function_ownership.csv`及`FUNCTION_CONTRACTS.md`同ID：C02-F54/C26-F01…F09的input/output/responsibility/state_contract/debug_event/test/paths/active_worker_task及真实调用变化；C07-F09/C27-F03/F04的input/output/state_contract/paths/active_worker_task/test与真实DD双端关系；C00-F04/F05/C02-F01仅DD装配注册分类route；C29-F13仅正常DD consumer；C26-F05及C05-F03/F04/F10仅实际Run/Close替代规划Ping、F10未交事实保留。N00-F01仅input/output/state_contract/paths/test/active_worker_task描述实际组合输入/consumer，不改变旧init/counter/fallback。N00-F03仅input/output/state_contract/paths/test/active_worker_task/called_by_or_actor区分纯renderer实际DD消费与原安装绑定，真实双端关系在既授DD/Bootstrap行及`active_call_edges.csv`同步；不改永久owner/ID数/原安装启停职责。`active_call_edges.csv`限这些实际双端边。
 - `API_COMMANDS.md`两原DD路径的本合同wire/安全结果/继续；`active_module_map.yaml`仅PM14 outcome/临时集成路径与直接依赖；`reference_manifest.yaml`仅reinstall/xray-install本次pin/许可/实读/采用与patch。永久owner/Function数保持。
 
 SSH信任/repo/manager、TaskRunner/Dispatcher、Node runtime_restore/import、traffic原账本/continuous owner/cert均只读直接调用。无go.mod、旧migration、新migration、其它共享contract、治理、memory、旧树/ref/证据清理或其它能力写权。
@@ -120,7 +123,7 @@ amd64现场与arm64构建分列。测试按实际改变的公开seam选最小有
 
 ## 实际执行与交付材料
 
-正式 Worker 已按冻结 `074caeee` 在 assigned detached 树启动；实际持久thread/非空turn、root自有环境、gpt-6.1-sol/max、never/full及原本任区间见 assigned `.local/dd-reinstall/worker-ready.json`。完整目标与结束条件不变；已按 `dd2185-vm22-writer-grant-v1` 接受 `.22` 单写权，租约见 assigned `.local/dd-reinstall/worker-resource-lease.json`；尚未现场操作、发行或执行DD。
+唯一正式WORKER-PM14-2185已从074caeee独立启动，真实非空turn/config/cwd/detached/list已核，原create/live/list入口在PM assigned `.local/dd-reinstall/`；唯一产品PR为[#2186](https://github.com/wcyws/xui/pull/2186)，仍Draft。PM离机保全与标准扩容完成，7类原件manifest/一致DB/容量读回及单写现场交接在同目录preservation/、capacity-grow.json、resource-lease.json；Worker已明确接收且目前尚未现场操作。第一接缝的selected Core归属、Go build VCS H、unit纯renderer及本次0644反证已原位处理，普通技术仍由原Worker实现。尚无公开新发行、真实target preview/首次B0或重装通过声明；后续按各自责任维护真实材料，不预写验收/merge/archive。
 
 已实际完整读取 Bootstrap plan/service/download/verify、`core_bootstrap.go`、`slots/core_install.go`、`install/bootstrap_ownership.go`、Node恢复两个Controller provider和 `events.ValidateTarget`。组合入口只扩为26.7.28/26.9.9，直接复用原 `slots.InstallCore`；按 PM `dd2185-selected-core-ownership-v11-2446` 在已授CLI内补第二版 selected Core path 的原所有权检查，fresh未知/非regular/摘要不配拒绝，重试仍受原停止态和Started未知约束。旧公共 Bootstrap、ValidateTarget、账本与恢复来源未改。公开chroot CLI 对两版均通过digest/版本后到真实坏archive拒绝，并保持CLI0755；第二版未知既有Core在CLI安装前拒绝。原输出在 `.local/dd-reinstall/cli-fixed-core-test.log`，这不代表真实管理/preview/B0已通过。
 
