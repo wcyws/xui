@@ -18,7 +18,7 @@ func TestRenderXrayUnit_UsesEnvExecAndSystemdPathEscaping(t *testing.T) {
 	binary := `/opt/x ray\bin/"xray"'$%.bin`
 	config := `/etc/x ray\config/"active"'$%.json`
 
-	tmpl, err := renderXrayUnit(binary, config)
+	tmpl, err := RenderXrayUnit(binary, config)
 	if err != nil {
 		t.Fatalf("renderXrayUnit error: %v", err)
 	}
@@ -54,7 +54,7 @@ func TestRenderXrayUnit_RejectsNonAbsoluteAndControlPaths(t *testing.T) {
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			if _, err := renderXrayUnit(tt.binary, tt.config); err == nil {
+			if _, err := RenderXrayUnit(tt.binary, tt.config); err == nil {
 				t.Fatal("renderXrayUnit succeeded, want path validation error")
 			}
 		})
@@ -87,7 +87,7 @@ func TestUnitInstaller_BindXrayService_WritesReloadsAndVerifies(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	want, err := renderXrayUnit(binary, config)
+	want, err := RenderXrayUnit(binary, config)
 	if err != nil {
 		t.Fatal(err)
 	}

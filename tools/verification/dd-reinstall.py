@@ -35,10 +35,11 @@ node_spec.loader.exec_module(node_original)
 # retained with each run; it is proof material, not another product command.
 MANAGEMENT_SOURCE = r'''package main
 import (
- "context"; "encoding/json"; "os"; "time"
+ "context"; "encoding/json"; "os"; "path/filepath"; "time"; "errors"
  "github.com/wcyws/xui/internal/controller/app"
  "github.com/wcyws/xui/internal/controller/bootstrap"
  "github.com/wcyws/xui/internal/controller/credentials"
+ "github.com/wcyws/xui/internal/controller/dd"
  "github.com/wcyws/xui/internal/controller/nodes"
  "github.com/wcyws/xui/internal/controller/sshtransport"
  storecredentials "github.com/wcyws/xui/internal/controller/store/credentials"
@@ -50,7 +51,7 @@ func main() {
 }
 func run() error {
  ctx,cancel:=context.WithTimeout(context.Background(),20*time.Minute);defer cancel()
- var in struct { Database,KeyFile,NodeID,OperationID string; Options bootstrap.Options }
+ var in struct { Database,KeyFile,NodeID,OperationID,PackagePath,ExpectedPlanID string; CheckOnly bool; Options bootstrap.Options }
  raw,err:=os.ReadFile(os.Args[1]);if err!=nil{return err};if err=json.Unmarshal(raw,&in);err!=nil{return err}
  cfg:=app.ControllerConfig{DatabasePath:in.Database,DatabaseBusyTimeout:time.Second,SecretKeyFile:in.KeyFile}
  codec,err:=app.LoadControllerSecretCodec(cfg);if err!=nil{return err}
@@ -59,8 +60,15 @@ func run() error {
  auth:=credentials.NewAuthResolver(storecredentials.NewRepository(db,tx),codec)
  manager:=sshtransport.NewConnectionManager(nr,auth,nodes.NewHostKeyProvider(nr),10*time.Second);defer manager.Close()
  resolver:=bootstrap.NewGitHubResolver()
- plan,err:=bootstrap.BuildReinstallPlan(ctx,in.NodeID,in.Options,resolver);if err!=nil{return err}
+ var plan bootstrap.Plan
+ var packageSHA string
+ if in.PackagePath!="" {
+  matched,e:=dd.BuildManagementPlan(ctx,in.NodeID,in.Options,in.PackagePath,filepath.Dir(os.Args[2]),resolver);if e!=nil{return e}
+  plan=matched.Bootstrap;packageSHA=matched.PackageSHA256
+ } else { plan,err=bootstrap.BuildReinstallPlan(ctx,in.NodeID,in.Options,resolver);if err!=nil{return err} }
+ if in.ExpectedPlanID!="" && plan.ID!=in.ExpectedPlanID {return errors.New("frozen management plan changed")}
  frozen,err:=json.Marshal(plan);if err!=nil{return err};if err=os.WriteFile(os.Args[2]+".plan.json",frozen,0600);err!=nil{return err}
+ if in.CheckOnly {return json.NewEncoder(os.Stdout).Encode(map[string]any{"outcome":"planned","plan_id":plan.ID,"package_sha256":packageSHA,"source_commit":plan.Release.Commit,"metadata_commit":plan.Release.MetadataCommit})}
  service:=bootstrap.NewService(nr,resolver,manager,nil,nil,nil)
  result,err:=service.ExecutePlan(ctx,in.OperationID,plan,func(r bootstrap.Result,_ int) error {
   data,e:=json.Marshal(r);if e!=nil{return e};return os.WriteFile(os.Args[2],data,0600)
@@ -153,12 +161,15 @@ class Proof(original.Proof):
         assert stream.channel.recv_exit_status() == 0
         self.save(name + '-originals.json', {'archive': str(archive), 'sha256': original.sha(archive), 'remote_retained': retained, 'old_instances_stopped': True})
 
-    def management(self, name):
+    def management(self, name, package=None, check_only=False, expected_plan_id=None):
         operation = uuid.uuid4().hex
         request = self.out / (name + '-input.json')
-        self.save(request.name, {'Database': str(self.database), 'KeyFile': str(self.key), 'NodeID': self.node_id, 'OperationID': operation, 'Options': self.f['bootstrap']})
+        self.save(request.name, {'Database': str(self.database), 'KeyFile': str(self.key), 'NodeID': self.node_id, 'OperationID': operation, 'Options': self.f['bootstrap'], 'PackagePath': str(package) if package else '', 'CheckOnly': check_only, 'ExpectedPlanID': expected_plan_id or ''})
         self.command([str(self.management_binary), str(request), str(self.out / (name + '-receipt.json'))], name)
         result = json.loads((self.out / (name + '.stdout')).read_text())
+        if check_only:
+            assert result['outcome'] == 'planned' and result['package_sha256'] == original.sha(package)
+            return result
         assert result['outcome'] == self.oracle['management_outcome']
         assert result['node_release'] == self.f['bootstrap']['node_release']
         self.save(name + '-safe-binding.json', {'operation_id': operation, 'source_H': result['source_commit'], 'metadata_R': result['metadata_commit'], 'receipt': result})
@@ -228,11 +239,12 @@ class Proof(original.Proof):
         with tarfile.open(package) as archive:
             manifest = json.load(archive.extractfile('manifest.json'))
         self.save('source-package.json', {'sha256': original.sha(package), 'manifest': manifest})
+        matching = self.management('package-management-plan', package=package, check_only=True)
         self.http('PATCH', '/api/v1/clients/' + self.client_id + '/traffic-policy', 'current-B0', value={'quota_bytes': 0, 'enabled': True})
         self.marker_request('denied-before-retirement', allowed=False)
         self.stop_controller(self.controller, 'stop-before-target')
         self.retire_management('own-source-retired')
-        self.management('target-public-management')
+        self.management('target-public-management', package=package, expected_plan_id=matching['plan_id'])
         self.snapshot('clean-target-snapshot')
         self.controller = self.start_controller('controller-target')
         boundary = 'dd-first-seam-' + uuid.uuid4().hex
