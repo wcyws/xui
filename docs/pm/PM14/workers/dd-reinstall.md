@@ -32,7 +32,7 @@ PM assigned `/work/xui/.worktrees/pm14-dd-reinstall-2184`。Worker assigned `/wo
 
 Worker本段仅获准既授`tools/verification/dd-reinstall.py`和自身合同的最小原场接续材料、同一逻辑Node/原Controller DB-key/原c266包的一次正常`POST /api/v1/nodes/{id}/restore/preview`。必须核原已保存Node/trust/全部成员资格、实际原包路径/hash与H/R/依赖，不重演first_seam/Bootstrap/freeze，不换literal/oracle或空管理零作源。只用原public preview→stageNode→CLI preview/ValidateTarget；允许该请求自有inbox/upload/staging及精确cleanup，原业务配置/DB/owner保持；原Task不增加，Controller普通后台写与预检分列。只读预检实际通过才称compatible，local BuildManagementPlan不能代替。preview不意味着恢复准入；本段不授prepare/import、手工start Agent、第二probe、重装或其它Node/shared写权。实际现场单写按PM新grant，回包丢失保原请求不盲重发；完成排空后交回PM给下一明确安排。
 
-Worker2489唯一同任务继任由当前PM创建/管理，保原Issue2185/assigned detached/唯一产品PR2186；原Worker已自然completed、排空并交回执行权，尚未delivered/accepted。继任本任区间保余下完整DD实现、生产接线、最小随交材料及原任务返修；首动作只读核同包target原unknown及真实provider/consumer，已授独立工程可继续。完整产品/原件交付、题内活动排空并交回执行权后delivered，不承接另一能力；到根因/必要路径接续点及上述新共享/现场/证明/上下文信号先反思，不以原完整目标无限延长。本任务最近gpt-6.1-sol/max never/full保持，无辅助agent。
+唯一正式Worker的同任务继任由当前PM创建/管理，保原WORKER-PM14-2185/Issue2185/assigned detached/唯一产品PR2186；运行、交回、归档和最新继任结果取原消息箱与PM assigned的精确请求/result，不复用旧结果、不唤醒交回旧任实现，尚未delivered/accepted。继任本任区间保余下完整DD实现、生产接线、最小随交材料及原任务返修；首动作只读核同包target原unknown及真实provider/consumer，已授独立工程可继续。完整产品/原件交付、题内活动排空并交回执行权后delivered，不承接另一能力；到根因/必要路径接续点及上述新共享/现场/证明/上下文信号先反思，不以原完整目标无限延长。本任务最近gpt-6.1-sol/max never/full保持，无辅助agent。
 
 原40c0同步恢复/原receipt已完整review并正常merge7fd18c9c，Node CLI及代际收据顺序修正已审合并，从clean H0541cc2f公开v0.1.5/R825e36d5六资产；a798/f38 Controller最终包持久取回/只读接口与材料已审合e05b5110，不重列待审。旧v0.1.4首接缝按原版本/证明边界复用；当前最终freeze c266原件、原unknown与交回入口取PM assigned `.local/dd-reinstall/pm-handover.md` 和原Worker `final-freeze-01/checkpoint.json`。原0faf8691仅真实证据正文已由PM正常merge保双边历史。
 

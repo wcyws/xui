@@ -118,7 +118,7 @@
 
 真实 `final-freeze-01` 原freeze0623取得完整包c2668c8e，早包fc0aa15d后两方向新增10591/41024，保真实cut/stop与旧Agent退出，原ID只读取回且Controller持久绑定。PM继任已独立核最终包全部10个archive成员、每项SHA/size、两SQLite integrity/schema/计数及A/可读cycle保全；两退役静态archive全部成员已读取/hash。准确输入、方法与边界在PM assigned `.local/dd-reinstall/final-freeze-review-2492/review.json`，不是不同预封输入独立终验。该Controller provider helper中断不冒正常DD Task/Controller/browser中断，manual/automatic非空进度未造矩阵。
 
-同包target唯一Bootstrap be5938dd在core-start unknown/start_attempted=true，未target preview/restore/import，仍原OS；后来Core active/Agent0不补managed或首次B0。原底层cause未保存在Bootstrap安全receipt，启动/verify瞬态只是待核假设。当前先只读核原件/spec/provider与最小必要范围；v1.3未授shared start/verify，具体新范围沿PM→Supervisor，不重放原请求或手动start Agent。现场writer none，新PM核排空后再授唯一继任。原Worker2489沿同Role/Issue2185/assigned detached接续，不新产品任务/分支/PR。
+同包target唯一Bootstrap be5938dd在core-start unknown/start_attempted=true，未target preview/restore/import，仍原OS；后来Core active/Agent0不补managed或首次B0。原底层cause未保存在Bootstrap安全receipt，启动/verify瞬态只是待核假设。当前先只读核原件/spec/provider与最小必要范围；v1.3未授shared start/verify，具体新范围沿PM→Supervisor，不重放原请求或手动start Agent。现场按原resource-lease分时单写，接续前核实际排空与明确新grant。唯一Worker按消息箱沿同Role/Issue2185/assigned detached接续，不新产品任务/分支/PR。
 
 原[v0.1.4首接缝](https://github.com/wcyws/xui-releases/releases/tag/v0.1.4)及Hba1/R647保留；其两次managed/同包125da071 preview/restore complete及首次B0是历史Worker实跑+原PM核原件，不能冒新最终包恢复/OS重装。完整正常System、单DD Task、真实最终OS/changed-key、原恢复及准确新增去重/正常中断回看、PM不同输入独立亲验、正式发行/main merge/current/catalog与Worker/资源生命周期均待完整交清。
 [最新用户原问答](https://github.com/wcyws/xui/issues/1403#issuecomment-6379491398)授权10.1.2.22本题必要清盘/重装及PM/Worker分时亲验，覆盖旧保全冲突；其它机器/.3/全部旧树refs及原件继续保全。PM已只读核root、实际系统盘/boot/网络并开始离机保全，现场写权按原任务资源记录单写交接。只有实际缺的外部动作才沿PM→Supervisor请求，不重问同项许可或等待新目标票。
