@@ -4,6 +4,8 @@
 
 ## 当前协调与工作方式
 
+[#2184 完整 DD/Reinstall](../pm/PM14/workers/dd-reinstall.md)由唯一 integrating PM14-2184 在一项能力内冻结/实施/独立发行亲验及收口。先证可信精确公开发行、真实干净管理基础、同包target preview和首次B0，再接正常System/实际清盘启动/信任/恢复/显式安全继续；当前尚无产品闭合声明。原公共Bootstrap/恢复校验及#2139原账本/当前限制保持。最新[用户原问答](https://github.com/wcyws/xui/issues/1403#issuecomment-6379491398)解除10.1.2.22本题必要清盘/重装和PM/Worker分时验收旧保全冲突；实际环境、原件保全和单写者由PM核实，具体缺外部动作沿原链请求，非等待使用许可。
+
 [#2174 Basic显式X25519 VLESS Encryption](../pm/PM16/workers/vless-encryption-generation.md#pm-独立验收与产品收口)已接通原bodyless keypair→pending decryption→原Submit/Save/Compile/显式Push→Clients原native Blob。PM本人对获用户批准的Cedarwave marker-allow-v2独立自构建亲验通过：新随机生成/Cancel、同DB-key新PID/profile回读、完整14字段Compile、原Blob首/第二/恢复literal、独立wrong-public拒绝、Y仅Save savedY/appliedX及全库/normal poll，两定向tests与独立build均通过。六项另版只放行本场TCP127.0.0.1:32744，原封存和两curl28/旧curl52保全，不冒原封零改通过或已证旧动态根因。无新API/ID/public twin/自动SavePush，none/手填/KeepSetUnset/lossless及两REALITY guard保持。题内运行资源已退出，原件/旧资源由原PM链保全；唯一产品PR、Worker正式接受归档及Issue/tracking收口只取原Issue和验收包。
 
 [#2171既有VLESS Encryption静态导出与真实消费](../pm/PM15/workers/vless-encryption-export.md#pm-独立验收结果)已接通final source公开派生与原URI/native/Base64/ZIP/Clients Blob。唯一Worker先证两认证的官方Core真实接缝/负控，integrating PM15-2171以派前不同输入/完整oracle、新DB-key/profile自构建正常生产独立亲验通过：X25519/26.9.9与ML-KEM768/26.7.28均正常Save/Compile/完整Binding/原Push succeeded，原Blob握手、仅换公钥失败/恢复成功，applied X与Save-only Y/同库重开及各格式字节、当前Binding阻断闭合。每组13次export零持久写与原poll独立写分开；指定current/三catalog行同[唯一PR2172](https://github.com/wcyws/xui/pull/2172)，精确merge/main/Worker验收归档及原件保全取原Issue/消息箱。本题新进程/端口/UDS已退出，全部原件保留；无VM/旧lease、新监测执行或公网信任声明，#2165/#2168不重开。
@@ -120,6 +122,8 @@
 外部研究或实现成果可从[历史协作记录 #260](https://github.com/wcyws/xui/issues/260)定位，适用性按当前任务核实。
 
 资源保全与任务是否结束分开处理；恢复角色不授权回收或改变这些资源：
+
+- 10.1.2.22仅在上述#2184合同内获新的必要清盘/重装和分时真机验收授权；题内旧原件先离机保全，现场单写者由PM交接。其它机器、10.1.2.3及以下旧树refs/原件保全不变，不消费旧lease或据此清理本地资源。
 
 - [#1498](https://github.com/wcyws/xui/issues/1498)资源待项仍 OPEN。既有证据记录：旧 PM managed artifact 已归档，但 clean detached `bbb43709` 目录/Git 登记仍在；hysteria-consumer 的 attachment `01a0e685-60d9-7681-a30c-a5a8baf8b206` 已由 native 工具归档，`8b90087e` 目录/Git 登记及 local 分支当时仍在、远端已删。后续 chat 未取得旧 artifact identity，未完成物理回收；不能把归档等同目录消失，也不 shell 强删或复用归档树。实际残留使用前核验，不阻塞产品。
 - c002 曾缺失，已从完整校验归档恢复；保留其锁、原 HEAD/ref、完整归档及旧 bundle 校验材料，不改写为目录始终存在。PM17 六个 preservation refs、旧 stack/#222/#223、role-probe、共享 `.local/`、历史 native 树、指定保留 PM 树与明确 heads 继续保全。精确资源见[既有保全证据](https://github.com/wcyws/xui/issues/1253#issuecomment-5653647172)和[最近终包](https://github.com/wcyws/xui/issues/1769#issuecomment-5950342086)。

@@ -1,0 +1,123 @@
+# #2184 完整 DD/Reinstall
+
+合同 v1.1，2026-10-24。能力 [#2184](https://github.com/wcyws/xui/issues/2184)，领域 [#1081](https://github.com/wcyws/xui/issues/1081)，持续目标 [#1403](https://github.com/wcyws/xui/issues/1403)。唯一 integrating `PM14-2184` 直属 `SUPERVISOR`，唯一正式 Worker `WORKER-PM14-2185` / [#2185](https://github.com/wcyws/xui/issues/2185)，唯一产品分支 `codex/pm14-dd-reinstall-2184`，初始基线 `3ab61c57ec2298a519a4d548588156a80cfa80b1`。永久 ownership 不变。上级完整授权为 `/work/xui/.local/supervisor-dd-selection-20261024/pm14/authorization.md` v1.1，SHA256 `1887174c024140c2c7963d0141a570d74fc0abcc12b9a86b66b2fabfbc73c6a8`；decision2442 补授两个既有 CLI 文件，已纳入下方名单。
+
+## 结果与执行顺序
+
+正常 System 明确一个已保存 Node、整目标盘、Debian 12/13 和安装后访问/恢复影响，Cancel 零 DD 请求，确认一次接受。Controller 私有持久保存完整自治包、摘要与安装计划后，执行一次准备和重启，确认本次真正最终系统；变化的 SSH key 沿现 Nodes UI 明确确认、fresh test，再显式继续可信匹配管理基础和同一逻辑 Node 恢复。第一次业务重建已有当前限制；原 Task、实际 receipt、缺失区间在同 DB/key 新 Controller/browser 可回看，安全继续保持已发生及 unknown 历史。
+
+Worker 是一个内聚结果：必要 provider 适配、DD 编排、生产注册、正常 UI 和可运行材料一起交，不拆空状态机、按钮或验证专项。先完成并实际证明下列第一接缝，再展开依赖它的整条 DD：
+
+`PM 发布可信精确 Node 发行 → 真实干净管理基础 → 同包 target preview → 原恢复 prepare/alignment/import → 首次业务 B0 拒绝`。
+
+初始公开仅 v0.1.2/v0.1.3，旧 v0.1.3 源无 state；当前 Controller 和 Node Bootstrap 都固定26.7.28。decision2442 只允许已有 bootstrap-managed 组合入口再接受26.9.9，复用原 slots.InstallCore；原公共 Bootstrap ParseOptions/BuildBootstrapPlan 的严格26.7.28输入不变。DD 私有计划支持这两个已支持固定版本的精确包来源；新版本 gate 通过、build、离机 tar 或 SSH 通都不算第一接缝完成。ValidateTarget 的 canonical/loaded binding/每项依赖 SHA256 和 mode 保持。
+
+已接受 #2139/#2174/#2180/#2183 按未变版复用，不唤醒或重做。2180 五文档已合并；2183 Issue 原关闭表单由 Supervisor 机械承接，不挡本产品。无获准产品债或业务/fallback 删除授权；普通技术由 Worker 选最短复用方式，具体新路径/产品矛盾经 Worker→PM→Supervisor，仅停相应部分。
+
+## 正式 Role、本任区间与单写者
+
+PM assigned `/work/xui/.worktrees/pm14-dd-reinstall-2184`。Worker assigned `/work/xui/.worktrees/worker-pm14-dd-reinstall-2184`，从本合同的冻结提交建立 detached 工作树，向 PM 返回小步提交，不另建分支/PR。唯一 Worker 的实际标识、任务 Issue、thread/turn 与冻结 HEAD 以 PM assigned `.local/dd-reinstall/worker-request.json`、`worker-result.json` 和原 Issue 为准；创建前不预写 Active。Worker 初始 `gpt-6.1-sol/max`：公开发行字节配对、真实清盘/启动、旧准入与恢复账本需共同判断，使用矩阵允许的 max；never/full、root 自有 `/root` 和 `/root/.codex`。不使用辅助 agent。
+
+从 assigned `docs/README.md` 唯一链启动，Worker route 为本文；正式通信只用 `/work/xui/tools/role-mailbox/role-mailbox`，parent=`PM14-2184`。首 turn 核真实非空 turn/config/权限/cwd/detached/HEAD/持久列表，写 assigned `.local/dd-reinstall/worker-ready.json` 并 status。连接、回执与报告、管理者通信取 [WORKFLOW](../../../core/CODEX_ROLE_WORKFLOW.md)，职责/模型/并发/交接只取 [DELIVERY](../../../core/DELIVERY.md)，提交发布取 [GITHUB](../../../core/GITHUB.md)。
+
+PM 区间是这一项完整 DD：合同和首接缝/资源准备、唯一 Worker、PM 发行/独立亲验/review-merge/current 和 Worker/资源交清；完整结果才 delivered，第一接缝或一个 PR 不结束。Worker 区间为本合同的一项完整实现/接线/材料及原任务返修，结束于完整交付和执行权交回；不承接下一能力。首兼容反证、新共享路径/业务边界、实际盘/boot/网络/救援变化、证明返修扩大或上下文压力触发区间反思；按原任务记录有界续任依据/失效点，否则当次 request-handoff 同任务接续，不等出错，不按时长/压缩次数机械换任。
+
+本次已发生的 CLI 接缝反证由 decision2442 解决；当前继续到合同冻结和第一接缝有直接连续性收益：同一包依赖/公共 Bootstrap 与 DD 私有输入的差别已实读，尚无重复执行者，未将旧公开发行或离机 tar 当运行证明。到第一接缝 checkpoint，或出现上述新信号时重新判断，不把本段依据无限延用。
+
+## Spec、provider 与 Reference
+
+完整读取 [PRODUCT](../../../core/PRODUCT.md) 的产品定义、P0、Controller交付、中心保存/节点应用、两层流量/清零、Node完整恢复、Core/Agent配置、自下载、SSH信任和不可违反边界；[ARCHITECTURE](../../../core/ARCHITECTURE.md)总体、共享内核/领域、适配器、单 Dispatcher、连续 owner/恢复及依赖方向。直接合同是 [Node恢复](node-recovery.md) 的完整适用语义与 [Bootstrap](../../PM03/workers/bootstrap-managed-node.md) 的 v2/有效输入、下载/安装、归属、重试/unknown、Task合同。历史启动指令不作为本任授权。
+
+其它 owning current 只取直接 provider：PM01 Node/Agent生命周期，PM02 node-onboarding 第2–4节信任与四字段 CAS，PM03 当前合同，PM08 当前生产恢复/完整 source/失败与 Previous，PM09 WithRecovery/纯 Read→F11→F12，PM10 当前原账本/资格/周期与恢复关联，PM12 同 cert.Service 作业退出/重建，PM16 System/Task消费。按 [catalog 导航](../../../catalog/README.md)读取 C02-F54/C26-F01…F09、C27-F03/F04、C07-F09 与直接 provider 的完整适用字段/双端边；DD 十行 CSV/MD 已核八合同字段同文，规划边不冒生产事实。
+
+PM已完整读上级 continuation-handover.md、2183 report.md/summary.json/acceptance-2440.md；其资源旧前提被最新 .22 授权覆盖。读取起点在 `/work/xui/.local/supervisor-dd-selection-20261024/reviewer/sources/reading-manifest.json`，只定位本题源码，不递归历代包/全 catalog/全部 PM。Worker 须实际展开采用的完整源码单元，并在本文执行材料段记录文件/commit/实际采用/必要差异；hash不代替阅读。
+
+固定 reinstall `5c697ad66f686ced595a556bfc0691732e7db4fa`，共享只读 `/work/xui/reference_projects/reinstall-autonomy-20260912`。PM已读 Debian setos、main 的 Debian 安装选择/准备/boot/reboot提示、find_main_disk、collect_netconf/get_ip_conf_cmd、build_cmdline、mod_initrd/mod_initrd_debian_kali、完整 debian.cfg/initrd-network/get-xda/fix-eth-name/ttys，以及 trans.create_ifupdown_config。Worker 进一步完整展开自己采用的 boot/网络/helper 单元。原样移植适用脚本及 GPLv3 LICENSE，最小适配仅：固定配套字节/来源、现 credential 非交互输入且不输出秘密、嵌入本次 preseed/最终安装关联、安全输出。保留原 Debian 分区/驱动/网络/GRUB逻辑；不自行写分区器，不开放 Windows/任意镜像/云生命周期。
+
+原脚本 confhome/confhome_cn 指 main，--commit 并未使禁用的 init_confhome pin 生效；顶层 SHA 不代表配套固定。把下方精确资源随同领域嵌入/受限暂存供原脚本调用，preseed 与安装完成标记嵌入 initrd，避免依赖一个新的公共 XUI 服务。原 curl --insecure、密码输出/错误行回显、installer 可选 raw logviewer 不能泄露到 Task/公开面；必要定向适配在本文列出 diff 原因，不借适配重写安装器。Debian实际 kernel/initrd/包及EFI运行时依赖如实记录身份与限制，不冒全部下载已固定。
+
+Xray-install 固定 `e741a4f56d368afbb9e5be3361b40c4552d3710d`；本地登记目录缺失，原2183缓存 `/work/xui/.local/supervisor-dd-selection-20261024/reviewer/reference-files/xray-install-install-release.sh` 的完整 install_startup_service_file 及 GPL 标识已读。只比较单配置/systemd布局；实际调用 XUI 原管理/运行 provider，不另运行上游安装器覆盖 XUI 布局。
+
+## 唯一公开请求与 Task 结果
+
+`POST /api/v1/nodes/{id}/dd` 的 JSON 精确为：
+
+```json
+{"os_version":"12","target_disk":"/dev/vda","bootstrap":{"node_release":"v0.1.4","core":{"type":"xray","version":"26.7.28","api_address":"127.0.0.1:10085"}},"confirm":true}
+```
+
+示例 tag 不是已发布事实。os_version 只12/13；整 disk 由本次实际 root/块设备身份核对，不给架构、URL、checksum、任意script/command、credential secret 或 retry_of 输入。bootstrap 是本 DD 精确管理计划，core 只上述两版本/显式 loopback API；所选发行、AgentConfig、Core路径/精确依赖须与完整包逐项相配，任何不相配在 boot/清盘前拒绝，不悄悄转换包。确认必须 true；拒绝 missing/null/unknown/重复/尾JSON/类型错，无别名。path id 是唯一已保存 Node；执行前重新核当前 endpoint/credential 和实际盘与已展示计划一致，root/systemd/支持平台及非交互访问实际可用。
+
+接受202 common envelope + kind=`node.dd` 的原九字段 Task。安全 payload 保存 node_id、root_task_id、可缺 resume_of、目标安全投影、包 SHA/安全 manifest、source H/metadata R/release/依赖摘要、已发生步骤、before/final OS/arch/boot/本次 installation_id、Bootstrap 与原 restoreID/Node/hash receipt、安全阶段/错误、缺失区间及可继续说明；不含私有路径原文、完整配置、认证、PEM/key、ACME/token或原脚本stdout/stderr。普通列表 payload 保持 opaque；DD 页面按本域 DTO读结果，原 Tasks 链接/TaskLog 分页不变。
+
+阶段表达实际顺序：capture → prepare → reboot → wait-system → bootstrap → restore → verify → complete；需要信任/超时/失败/unknown 使用原 failed Task 加领域 outcome/实际最后阶段，不新增公共 Task 状态。progress 只表示本域真实已完成步骤，只有完整结果才100。后台在原单 Dispatcher 中执行、关闭页面不取消；有界观察后交回显式继续，不能把人工确认或安装等待变成无限循环。
+
+`POST /api/v1/tasks/{id}/dd/resume` body 精确 `{"confirm":true}`；仅原 capture 确认失败且未开始任何破坏步骤时，可另加 `"continue_without_backup":true`。其余 null/unknown/重复/尾值拒绝。正常GET/开页/Task刷新均只读；无自动 resume 或通用 RetryTask。resume 创建新的同kind九字段 Task，关联原root/上次Task，保原失败/unknown历史；一次新请求在内存建立一次领域准入，重新核目标/trust、原私有计划及包摘要/当前发行依赖和当前成员资格。持久阶段只用于判断已发生事实，不把 Task payload 当许可。
+
+脚本、reboot、Bootstrap、Node prepare/import 均在实际调用前持久记录 attempt 与关联，真实结果另记。已完成不重跑；已开始/unknown的脚本或Bootstrap不以重试补证明。final installation 只读事实可证明已进入后续时才继续后续；未执行且本次明确准入的步骤才可首次执行。已开始/unknown import 只读原 restoreID/Node/hash receipt，绝不另造ID重导。原件/恢复receipt缺失就保 unknown/partial，不能猜未发生。原Handler内同步消费域执行体，不 enqueue Bootstrap/Restore 子Task并自等；WithRecovery由原备份/恢复 provider 控制，DD不外层套同pollMu。
+
+备份失败默认停止，正常UI显示原失败/无有效包及全部状态丢失风险，只在本次明确额外确认后走 force 分支。force 仍核目标/来源、一次安装与可信管理基础，但没有有效包时只报告 reinstalled_without_restore/partial、无完整恢复，不显示 complete/100；该已决能力保留，不能静默删除或先默认跳过备份。
+
+## 包、最终系统、信任与恢复权威
+
+直接消费 BackupNode 的一致完整包，Controller 自有 DB 邻近0700私有持久目录保存原包/计划/阶段，文件0600，包 SHA 与计划绑定；HTTP请求结束不能删唯一副本。保完整数据库、未过滤 source、准确 dependencies/units/AgentConfig、证书/ACME原件/权限。清盘前把还能读到的真实累计、A/周期/manual/自动进度及实际停止切点保全在可恢复材料；初次capture后仍有变化就保最终可读事实，不把早包、空管理DB零或中心A替代这些事实。最晚计数切点与停止间不可证明部分如实披露。
+
+调用固定安装器准备后只说明 boot 准备完成；原OS重启、installer的SSH或新boot_id都不足。最终系统必须同时匹配本次私有计划/installation_id在 installer 成功late阶段写入的安全关联、预期Debian12/13、native架构、root/systemd/真实持久root及新boot；标记不复用 bootstrap-input.json。保持同NodeID/已保存 credential，password沿现原秘密短暂输入，private_key只派生授权公钥给installer，不恢复SSH host私钥。
+
+共享 manager/原 node_ssh_host_keys 始终为唯一信任。原key/endpoint变化先停止任何后续 mutation，正常Nodes显示候选、四字段CAS确认，再fresh SSH test；DD页面提供该入口和明确继续，不自动替换key、删trust行、忽略验证或在确认时自动安装。installer与最终OS可能各有不同key，按实际处理。读到installer不是失败完成，也不能在其上Bootstrap。
+
+新最终系统先原受校验管理执行体；只管理、无业务Draft/配置/策略。随后用**同一原包**真正 target preview，再调用原 Node 恢复 prepare/alignment/import/同 owner 当前限制重建。全部普通 members/Relay services 在 preview 和首次业务前按现身份/Binding/link/version/认证复核。当前中心身份/Binding/B/usage/history/watermark/cycle、Draft/revision/LastApplied保留；无隐式Push/Previous或旧Push成功认定。
+
+干净管理DB没有业务 running，恢复从包内A/用量/周期/进度起点继续；原账本以2139显式恢复依据连接，当前B/expiry/A在第一次业务重建前落候选并执行，恢复后真实新增立即准确入原B，重复旧段不双扣。installed/alignment/enforcement/boot/source/缺口分别表示，最后实际原snapshot/原ID receipt核对完整结果；health/managed/import exit0任何单项不冒complete。证书调用原作业排空/同owner重建，不重新Issue/Renew或重做CA/DNS。
+
+## 精确代码、材料与文档名单
+
+Worker 可写代码/材料仅下列文件；相应测试只证本次公开seam行为，不加理论矩阵。普通同域文件拆分先由PM在此原位替换具体名字，现存未列路径带反证报PM。
+
+- 新 `internal/controller/dd/service.go`、`plan.go`、`execute.go`、`recovery.go`、`reference.go` 与各自 `_test.go`；新 `assets/reinstall.sh`、`trans.sh`、`initrd-network.sh`、`debian.cfg`、`get-xda.sh`、`fix-eth-name.sh`、`fix-eth-name.service`、`ttys.sh`、`LICENSE`。
+- 新 `internal/controller/httpapi/recovery/dd.go`、`dd_test.go`。
+- 现 `internal/controller/app/controller.go`、`start_controller.go`、`controller_test.go`、`start_controller_test.go`，新 `dd_reinstall_production_test.go`；现 `internal/controller/httpapi/router.go`、`router_test.go`。仅真实依赖注入、node.dd注册、旧Task分类和正常生命周期。
+- 现 `internal/controller/bootstrap/service.go`、`plan.go`、`download.go`、`bootstrap_integration_test.go`、`plan_test.go`、`download_test.go`，必要新 `service_test.go`；提取真实同步执行体，public旧输入/准入不变。`releases.go` 未授写。
+- 现 `cmd/xnode/core_bootstrap.go`、`core_bootstrap_test.go`，仅 decision2442 两固定Core窄适配；其余Node/CLI/ValidateTarget/迁移不授写。
+- 现 `internal/controller/backup/node_package.go`、`node_restore.go`；仅实际启动分类需要时 `node_tasks.go`；必要新 `node_package_test.go`、`node_restore_test.go`、`node_tasks_test.go`。保原public restore准入/unknown边界，供DD复用真实执行和只读原结果。
+- 现 `tools/release/xnode/build-artifacts.sh`、`publish.sh`、`build-artifacts_test.sh` 仅必需差异；Worker只构建，PM独占发布。
+- 新 `tools/verification/dd-reinstall.py`、`dd-reinstall.browser.mjs`、`dd-reinstall.example.json`：只读外部input/oracle、准确前提/正常API-UI-现场/原件和失败边界。可按问题复用既有node-recovery材料函数，不复制整个旧矩阵或新建常驻平台。
+- 新 `web/src/features/system/NodeDDPanel.tsx`；现 `web/src/pages/SystemPage.tsx`、`web/tests/SystemPage.component.test.mjs`、`web/src/api/ApiClient.ts`、`types.ts`、`restApiClient.ts`、`unavailableApiClient.ts`、`web/tests/restApiClient.contract.test.mjs`；新 `web/tests/NodeDDPanel.component.test.mjs`。旧恢复/Bootstrap wire不变。共享pending如确需额外文件先给反证，不靠页面独立锁冒互斥。
+- 仅新增DD安全日志producer时，现 `internal/contracts/task/log.go`、`log_test.go` 增明确 node.dd source；原schema/分页保持，不转发raw安装输出。
+
+Worker只更新本文的实际接口/Reference差异/执行材料及本人Issue，不改PM索引、catalog或全局current。PM在同产品PR单写以下唯一落点：
+
+- 本文、`docs/pm/PM14/README.md`；`workers/node-recovery.md`仅共享执行接口真实改变，不改2139已验边界。
+- `docs/pm/PM03/README.md`、`workers/bootstrap-managed-node.md`仅DD私有执行/精确兼容来源；`docs/pm/PM01/README.md`仅实际发行职责；`docs/pm/PM16/README.md`、`WEB.md`仅System/DD消费。
+- `docs/core/STATUS.md`当前安排/DD事实和.22本题例外；`ARCHITECTURE.md`仅DD装配/恢复调用；`DELIVERY_STAGES.md`仅Wave5/DD链；`docs/archive/README.md`索引已有1403#6379491398，不重存原问答；`docs/user/USER_REQUIREMENTS.md`仅资源段例外准确路由。保留其它资源保全和已交语义。
+- `docs/catalog/active_function_ownership.csv`及`FUNCTION_CONTRACTS.md`同ID：C02-F54/C26-F01…F09的input/output/responsibility/state_contract/debug_event/test/paths/active_worker_task及真实调用变化；C07-F09/C27-F03/F04的input/output/state_contract/paths/active_worker_task/test与真实DD双端关系；C00-F04/F05/C02-F01仅DD装配注册分类route；C29-F13仅正常DD consumer；C26-F05及C05-F03/F04/F10仅实际Run/Close替代规划Ping、F10未交事实保留。N00-F01仅input/output/state_contract/paths/test/active_worker_task描述实际组合输入/consumer，不改变旧init/counter/fallback。`active_call_edges.csv`限这些实际双端边。
+- `API_COMMANDS.md`两原DD路径的本合同wire/安全结果/继续；`active_module_map.yaml`仅PM14 outcome/临时集成路径与直接依赖；`reference_manifest.yaml`仅reinstall/xray-install本次pin/许可/实读/采用与patch。永久owner/Function数保持。
+
+SSH信任/repo/manager、TaskRunner/Dispatcher、Node runtime_restore/import、traffic原账本/continuous owner/cert均只读直接调用。无go.mod、旧migration、新migration、其它共享contract、治理、memory、旧树/ref/证据清理或其它能力写权。
+
+## 现场资源与发行
+
+用户[最新原问答](https://github.com/wcyws/xui/issues/1403#issuecomment-6379491398)已解除 `.22` 本题必要清盘/重装和PM/Worker分时亲验旧保全冲突；不等新目标票，不重问同项许可。原受限profile `/work/xui/.local/user-resources/node-test-vm-20261012.json` 只按需读、不输出秘密。其它机器/`.3`、全部旧树refs/旧原件继续保全，不用第二VM或旧lease。
+
+PM只读实查 `.22`：root、Debian12/amd64、systemd、KVM、唯一5GB `/dev/vda`、BIOS；root `/dev/vda1` 为2.9GB且已满，ens3 MAC `52:54:00:f0:d0:29`，静态10.1.2.22/27、网关10.1.2.1，Debian镜像HTTPS可达。真实运行原Agent/Core及原件仍存在。PM离机保全整个live root到 assigned `.local/dd-reinstall/preservation/`（archive/hash/限制在该目录），不能把它当一致自治包/系统可恢复证明；后续一致DB、boot/EFI原件及必要空间准备各自取证。无已给console URL；原用户外部帮助链可经PM→Supervisor请求，仅实际需要外部操作时提出具体动作。
+
+现场写权以 PM assigned `.local/dd-reinstall/resource-lease.json` 的明确交回为准。Worker首次只有代码/本地构建权，PM完成原件核对/必要容量准备并明确发给Worker现场权之前，不改 `.22`。此后Worker独占本题现场，PM只做明确不冲突的发行/文档；Worker交回并核活动排空后，PM用自己的输入独立亲验，不同时操作同机。结束交清实际OS/发行/正常服务、题内进程/端口/临时资源及原件owner；保全静态原件不机械删树。
+
+发行只由PM按 [PM03 v2](../../PM03/workers/bootstrap-managed-node.md#v2-发行来源裁决sup1813-public-artifacts-01)执行现脚本：固定私有clean H构建四binary/manifest/SHA256SUMS，公开 xui-releases 只有最小metadata R/tag/六资产，H/R分开；新tag、不覆盖旧资产，不公开源码/history/fixtures/秘密。PM先公开显式预发行、核真实匿名下载及摘要，实际第一接缝/完整亲验后同资产转正式，保H可追溯合并。Worker早期兼容适配提交须供PM固定发行候选；后续材料/Controller-only改动与该发行源差量如实绑定，改Node产品即新tag，不能冒同资产重跑。
+
+## 随交材料、PM独立验收与完成
+
+PM在Worker创建前已封存不同身份/marker/配额/包与计数来源规则、Controller key/DB路径和browser输入、完整oracle，入口 `.local/dd-reinstall/pm-independent-seal.json`；Worker不读取或修改PM私有输入/oracle/key/DB/browser。Worker使用自己的literal/原件；工具接受独立外部输入，不重写预期取PASS。真实ID/新公开release-H/R/源包摘要在各自执行前关联封存，既有literal与oracle不改。
+
+Worker提供从准确环境前提出发的实际命令/原始结果、源码与产物绑定、固定脚本适配diff/许可、HTTP/九字段Task/安全日志、旧OS/installer/最终OS和boot关联、包预检/真实恢复receipt、原DB/ledger读回、一次真实中断/显式继续无重放、资源交回。PM本人先审spec/diff/输入与每条关键断言，再亲跑四条：
+
+1. 可信公开精确发行→真实干净管理基础→同包target preview，原恢复第一次业务启动即B0拒绝；架构/units/每依赖字节和mode、同Node身份及当前中央事实可核。
+2. 正常System Cancel零DD请求，确认一次准备/重启，真实本次最终系统，变化key经正常Nodes确认和fresh test后显式继续；实际恢复和同DB/key新Controller/browser回看原Task。
+3. 复用2139方向oracle：恢复后一个真实非零新marker的每方向ΔS精确进入原B lifetime/cycle/正history及原watermark，重复旧段不二扣；包点A/周期/进度/完整原件、当前中心身份/Binding/B及缺口保持。HTTP body长度不是Core counter断言。
+4. 一次真实Controller中断/丢回包，重开仅只读原事实；显式继续接未执行后续，原script/reboot/import次数不增加，未确认key零后续mutation，unknown/partial保原件。可组合在主路径，不另铺全部故障/协议/CA/DNS矩阵。
+
+amd64现场与arm64构建分列。测试按实际改变的公开seam选最小有效范围，正常生产SPA和三程序构建；旧已验内容未改不重跑。Worker首次真实集成给PM checkpoint后继续，完整产品/材料/题内执行权交回后delivered/final；PM独立亲验、产品review-merge、同轮current/catalog、Worker接受/归档和资源交清后才向Supervisor delivered。Zcode暂无独立冻结机械结果，不填队列或阻主线。
+
+## 实际执行与交付材料
+
+尚未创建Worker、发行候选、运行第一接缝或执行重装。本节由原Worker/PM按各自责任原位维护事实和证据入口，不提前写通过、合并或归档。
