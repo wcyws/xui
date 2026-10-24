@@ -1,0 +1,70 @@
+{
+  "instructions": [
+    "Read the current DD contract and acquire the exact single writer grant before using the host. This initial material proves only the first management/package/B0 seam; full DD, browser and post-restore accounting are not implemented here yet.",
+    "The PM alone publishes an immutable public release from clean H. Supply that exact explicit tag; Node binaries are downloaded by the real Bootstrap provider. No dev binary is uploaded.",
+    "Create independent input and oracle files, then leave them read-only. The proof seals their hashes, preserves every failed run and keeps originals off the target disk before retiring its own source.",
+    "Use a caller-owned 0600 Base64 SecretCodec key. Password is read only from the authorized profile and sent only to the original encrypted Credential API. Do not put any secret in these files.",
+    "The first source/target run uses the real host systemd and original Bootstrap/restore/ledger providers. Retirement preserves canonical management files, does not reinstall the OS and never creates a second VM or concurrent copy of the contribution identity.",
+    "Build the normal embedded SPA and Controller from the current candidate with explicit worktree GIT_DIR/GIT_WORK_TREE. Supply the pinned official Core binary only for the local real client.",
+    "Every original POST/import is executed once. On an unknown result inspect the retained original Task/receipt; do not rerun this scenario as an implicit resume."
+  ],
+  "input": {
+    "scenario": "worker2185-swift-juniper-first",
+    "owner": "WORKER-PM14-2185",
+    "resource_grant": "dd2185-vm22-writer-grant-v1",
+    "host": "10.1.2.22",
+    "ssh_port": 22,
+    "node_alias": "Swift DD source 2185",
+    "client_name": "Juniper first rebuild 2185",
+    "credential_name": "Swift existing root SSH",
+    "inbound_tag": "swift-dd-in",
+    "outbound_tag": "swift-dd-direct",
+    "bootstrap": {
+      "node_release": "v0.1.4",
+      "core": {
+        "type": "xray",
+        "version": "26.9.9",
+        "api_address": "127.0.0.1:10085"
+      }
+    },
+    "a_quota_bytes": 100663296,
+    "b_quota_bytes": 167772160,
+    "request_bytes": 10411,
+    "response_bytes": 40909,
+    "before_marker": "swift-before-2185",
+    "codec_key_file": "YOUR_ASSIGNED/.local/dd-reinstall/own-key.b64",
+    "http_port": 32051,
+    "client_port": 32052,
+    "marker_port": 32053,
+    "business_port": 32054,
+    "remote_root": "/var/tmp/xui-dd-reinstall/worker-2185"
+  },
+  "oracle": {
+    "scenario": "worker2185-swift-juniper-first",
+    "management_outcome": "managed",
+    "restore_outcome": "complete",
+    "b0_business_clients": 0,
+    "a_quota_bytes": 100663296,
+    "b_quota_bytes": 167772160,
+    "request_bytes": 10411,
+    "response_bytes": 40909,
+    "unit_mode": 420,
+    "counter_oracle": "Use actual persisted nonreset directional observations; request/response body sizes never stand for Core counters. Full DD and post-restore exact delta remain subsequent work."
+  },
+  "command": [
+    ".local/dd-reinstall/venv/bin/python",
+    "tools/verification/dd-reinstall.py",
+    "--input",
+    "YOUR_ASSIGNED/.local/dd-reinstall/independent-input.json",
+    "--oracle",
+    "YOUR_ASSIGNED/.local/dd-reinstall/independent-oracle.json",
+    "--out",
+    "YOUR_ASSIGNED/.local/dd-reinstall/new-run",
+    "--binary",
+    "YOUR_ASSIGNED/web/xpanel-controller",
+    "--core",
+    "YOUR_ASSIGNED/.local/dd-reinstall/xray-26.9.9",
+    "--node-profile",
+    "/ORIGINAL_AUTHORIZED_PROFILE.json"
+  ]
+}

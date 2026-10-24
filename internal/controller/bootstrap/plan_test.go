@@ -129,3 +129,28 @@ func TestParseBootstrapExactInput(t *testing.T) {
 		}
 	}
 }
+
+func TestDDManagementPlanPreservesPublicVersionBoundary(t *testing.T) {
+	for _, version := range []string{"26.7.28", "26.9.9"} {
+		options := Options{NodeRelease: "v0.1.4", Core: CoreOptions{Type: "xray", Version: version, APIAddress: "127.0.0.1:19815"}}
+		plan, err := BuildReinstallPlan(context.Background(), "dd-node", options, downloadRelease{})
+		if err != nil {
+			t.Fatal(err)
+		}
+		if !strings.Contains(plan.CoreAssets["amd64"].URL, "/v"+version+"/") || len(plan.CoreConfig) == 0 || len(plan.AgentConfig) == 0 {
+			t.Fatalf("management source differs: %#v", plan)
+		}
+		public, err := BuildBootstrapPlan(context.Background(), "dd-node", options, downloadRelease{})
+		if version == "26.9.9" {
+			if err == nil {
+				t.Fatal("public Bootstrap accepted the DD-only version")
+			}
+		} else if err != nil || public.ID != plan.ID {
+			t.Fatalf("old public plan identity changed: %v", err)
+		}
+		options.RetryOf = "old-bootstrap-task"
+		if _, err := BuildReinstallPlan(context.Background(), "dd-node", options, downloadRelease{}); err == nil {
+			t.Fatal("DD accepted public Bootstrap retry input")
+		}
+	}
+}

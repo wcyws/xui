@@ -124,3 +124,15 @@ amd64现场与arm64构建分列。测试按实际改变的公开seam选最小有
 ## 实际执行与交付材料
 
 唯一正式WORKER-PM14-2185已从074caeee独立启动，真实非空turn/config/cwd/detached/list已核，原create/live/list入口在PM assigned `.local/dd-reinstall/`；唯一产品PR为[#2186](https://github.com/wcyws/xui/pull/2186)，仍Draft。PM离机保全与标准扩容完成，7类原件manifest/一致DB/容量读回及单写现场交接在同目录preservation/、capacity-grow.json、resource-lease.json；Worker已明确接收且目前尚未现场操作。第一接缝的selected Core归属、Go build VCS H、unit纯renderer及本次0644反证已原位处理，普通技术仍由原Worker实现。尚无公开新发行、真实target preview/首次B0或重装通过声明；后续按各自责任维护真实材料，不预写验收/merge/archive。
+
+已实际完整读取 Bootstrap plan/service/download/verify、`core_bootstrap.go`、`slots/core_install.go`、`install/bootstrap_ownership.go`、Node恢复两个Controller provider和 `events.ValidateTarget`。组合入口只扩为26.7.28/26.9.9，直接复用原 `slots.InstallCore`；按 PM `dd2185-selected-core-ownership-v11-2446` 在已授CLI内补第二版 selected Core path 的原所有权检查，fresh未知/非regular/摘要不配拒绝，重试仍受原停止态和Started未知约束。旧公共 Bootstrap、ValidateTarget、账本与恢复来源未改。公开chroot CLI 对两版均通过digest/版本后到真实坏archive拒绝，并保持CLI0755；第二版未知既有Core在CLI安装前拒绝。原输出在 `.local/dd-reinstall/cli-fixed-core-test.log`，这不代表真实管理/preview/B0已通过。
+
+v1.2纯文档 `bb1ca0be` 已在Worker树实际集成为 `9414360b`，冲突仅执行材料末节，保PM最新事实与本人已提交原证据。`install.RenderXrayUnit` 仅薄调原renderer，原模板/转义/Bind不变；原renderer/真实systemd-analyze及Bind行为检查通过。CLI仅对本次已拥有且实际生成两unit显式0644；固定官方26.9.9 archive经公开chroot CLI实际生成Agent/Xray unit、读回0644和原owner摘要，故意start失败仍unknown，原件 `cli-unit-mode-test.log`。没有修改共享templates/units/fs或ValidateTarget。
+
+新 `dd.BuildManagementPlan` 直接 StageRuntimePackage/ValidateContents，同一次公共resolver/BuildReinstallPlan核Node/架构/两程序版本、canonical AgentConfig字节、Core/path/真实纯renderer两unit及每个dependency SHA/mode；不相配在破坏boot前拒绝，不转换包，真实目标仍调用原preview。首接缝材料 `tools/verification/dd-reinstall.py` / `.example.json` 读取外部input/oracle，复用原Node完整包HTTP和Controller Task/process helper，薄Go入口直接调用同步管理provider；包与管理plan在退役源前本地固定，target使用同包及同plan，不用shim/第二VM/私有binary上传。材料当前仅第一接缝，完整DD/浏览器/准确新增证明在真实第一checkpoint后接续；尚未现场执行，不以编译代替该证明。
+
+构建在linked worktree默认错误取祖先 `3ab61c57` VCS metadata的反证保留为 `.local/dd-reinstall/baseline-cli`；原release builder已显式绑定该树GIT_DIR/GIT_WORK_TREE，原构建检查核四binary metadata的H与manifest相同。clean候选固定后另给PM精确H/四资产/modified=false，不执行publish。
+
+Bootstrap 现提供 DD 内部 `BuildReinstallPlan`（只两固定Core、无public retry_of）与 `ExecutePlan(ctx, operationID, plan, save)`：公共 `BuildBootstrapPlan` 的旧版本门槛和plan identity保持，官方Core资产直接调用原 `xray.BuildCoreInstallPlan`。原Bootstrap handler与DD caller共用一个真实同步执行体，save由原Task持久化，不新建Bootstrap子Task。最小真实SQLite/单Dispatcher案例证明内联执行可结束、丢回执仍unknown，原public HTTP unknown/拒重试/架构下载digest测试通过；不冒现场通过。bootstrap包三项旧SSH fixture失败已用冻结074caeee两provider overlay原样复现，原始当前/基线日志分别保留为 `bootstrap-test.log` / `bootstrap-baseline-failures.log`，不修未变环境/旧合同。
+
+Reference 实读为固定 Xray-install `e741a4f5` 的完整 `install_startup_service_file` 与路径声明；用于比较单配置/明确unit。实际继续调用XUI原install/runtime provider，不运行上游安装器、不采用多confdir或删除drop-in。reinstall 尚未进入实现，其boot/网络/helper采用前继续实际完整读取，不以2183阅读清单代替。本次第一兼容反证的有界续任依据和失效点在 `.local/dd-reinstall/first-seam-findings.md`；只续到候选、真实同步provider和最小首接缝材料，第一真实接缝后重新反思，完整产品/材料/资源交回后才delivered。

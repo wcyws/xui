@@ -8,10 +8,12 @@ import (
 	"encoding/json"
 	"errors"
 	"io"
+	"path"
 	"strings"
 
 	derrors "github.com/wcyws/xui/internal/contracts/errors"
 	"github.com/wcyws/xui/internal/node/install"
+	"github.com/wcyws/xui/internal/node/xray"
 )
 
 type CoreOptions struct {
@@ -39,6 +41,19 @@ func BuildBootstrapPlan(ctx context.Context, nodeID string, options Options, res
 	if options.Core.Type != "xray" || options.Core.Version != "26.7.28" || !releaseTagPattern.MatchString(options.NodeRelease) {
 		return Plan{}, derrors.New(derrors.CodeInvalid, "unsupported Core/version or invalid exact Node release")
 	}
+	return buildManagementPlan(ctx, nodeID, options, resolver)
+}
+
+// BuildReinstallPlan is the DD domain's internal management plan. Public
+// Bootstrap keeps its original version and retry contract above.
+func BuildReinstallPlan(ctx context.Context, nodeID string, options Options, resolver ReleaseResolver) (Plan, error) {
+	if options.RetryOf != "" || options.Core.Type != "xray" || (options.Core.Version != "26.7.28" && options.Core.Version != "26.9.9") || !releaseTagPattern.MatchString(options.NodeRelease) {
+		return Plan{}, derrors.New(derrors.CodeInvalid, "unsupported DD management input")
+	}
+	return buildManagementPlan(ctx, nodeID, options, resolver)
+}
+
+func buildManagementPlan(ctx context.Context, nodeID string, options Options, resolver ReleaseResolver) (Plan, error) {
 	compiled, err := compileInitialCore(nodeID, options.Core.Type, options.Core.Version, options.Core.APIAddress)
 	if err != nil {
 		return Plan{}, derrors.New(derrors.CodeInvalid, "invalid initial management input").WithWrap(err)
@@ -54,10 +69,14 @@ func BuildBootstrapPlan(ctx context.Context, nodeID string, options Options, res
 	if err != nil {
 		return Plan{}, derrors.New(derrors.CodeUnavailable, "trusted Node release unavailable").WithWrap(err)
 	}
-	plan := Plan{NodeID: nodeID, Options: options, Release: release, CoreConfig: compiled.JSON, AgentConfig: agentConfig, CoreAssets: map[string]Asset{
-		"amd64": {Name: "Xray-linux-64.zip", URL: "https://github.com/XTLS/Xray-core/releases/download/v26.7.28/Xray-linux-64.zip", SHA256: "8195d909f1109b8f3d99eefe401a3c451d7bf4af71f24d3815420f77e5dd2a40"},
-		"arm64": {Name: "Xray-linux-arm64-v8a.zip", URL: "https://github.com/XTLS/Xray-core/releases/download/v26.7.28/Xray-linux-arm64-v8a.zip", SHA256: "f5698bb218ada3b4022db26fafc39601c5f53b46b19eb76c9616325985807501"},
-	}}
+	core, err := xray.BuildCoreInstallPlan(nodeID, options.Core.Version)
+	if err != nil {
+		return Plan{}, err
+	}
+	plan := Plan{NodeID: nodeID, Options: options, Release: release, CoreConfig: compiled.JSON, AgentConfig: agentConfig, CoreAssets: map[string]Asset{}}
+	for arch, asset := range core.Assets {
+		plan.CoreAssets[arch] = Asset{Name: path.Base(asset.URL), URL: asset.URL, SHA256: asset.ArchiveSHA256}
+	}
 	identity := plan
 	identity.Options.RetryOf = ""
 	raw, err := json.Marshal(identity)

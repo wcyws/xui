@@ -9,6 +9,13 @@ import (
 
 const xrayServiceUnit = "xray.service"
 
+// RenderXrayUnit exposes the same pure unit source used by BindXrayService.
+// DD can compare its package before reinstalling without writing a unit or
+// invoking systemd. Rendering and path validation remain in one place.
+func RenderXrayUnit(binary, configPath string) (UnitTemplate, error) {
+	return renderXrayUnit(binary, configPath)
+}
+
 // renderXrayUnit renders the fixed xray.service binding. The binary and config
 // paths are command arguments, not shell text, so they use systemd's command
 // line escaping and are not passed through a shell.

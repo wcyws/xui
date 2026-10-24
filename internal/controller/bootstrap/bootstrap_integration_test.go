@@ -153,3 +153,69 @@ func TestHTTPBootstrapLostReceiptPersistsUnknownWithoutReplay(t *testing.T) {
 		t.Fatalf("GET %d %s", read.Code, read.Body)
 	}
 }
+
+func TestDDInlineBootstrapUsesOriginalDispatcherTask(t *testing.T) {
+	ctx := context.Background()
+	db, err := app.OpenControllerDB(ctx, app.ControllerConfig{DatabasePath: filepath.Join(t.TempDir(), "controller.db"), DatabaseBusyTimeout: time.Second})
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer db.Close()
+	if _, err := app.RunControllerMigrations(ctx, db); err != nil {
+		t.Fatal(err)
+	}
+	repo := storetasks.NewRepository(db, storecore.NewTransactor(db))
+	registry := tasks.NewHandlerRegistry()
+	dispatcher := tasks.NewDispatcher(tasks.NewTaskRunner(repo, registry))
+	creator := tasks.NewTaskCreator(repo)
+	remote := &lostReceipt{entered: make(chan struct{}), release: make(chan struct{})}
+	close(remote.release)
+	service := bootstrap.NewService(proofNode{}, proofRelease{}, remote, creator, repo, dispatcher)
+	plan, err := bootstrap.BuildReinstallPlan(ctx, "node-proof", bootstrap.Options{NodeRelease: "v0.1.4", Core: bootstrap.CoreOptions{Type: "xray", Version: "26.9.9", APIAddress: "127.0.0.1:19815"}}, proofRelease{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := registry.RegisterHandler("node.dd", func(ctx context.Context, task contracttask.Task) error {
+		_, err := service.ExecutePlan(ctx, task.ID, plan, func(result bootstrap.Result, progress int) error {
+			raw, err := json.Marshal(result)
+			if err != nil {
+				return err
+			}
+			return repo.UpdatePayload(ctx, task.ID, raw, result.Phase, progress)
+		})
+		return err
+	}); err != nil {
+		t.Fatal(err)
+	}
+	dispatcher.Start(ctx)
+	defer dispatcher.Shutdown()
+	node := "node-proof"
+	task, err := dispatcher.Enqueue(func() (contracttask.Task, error) {
+		return creator.CreateTask(ctx, "node.dd", &node, json.RawMessage(`{}`))
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	deadline := time.Now().Add(3 * time.Second)
+	for {
+		current, err := repo.Get(ctx, task.ID)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if current.Status == contracttask.StatusFailed {
+			var result bootstrap.Result
+			if err := json.Unmarshal(current.Payload, &result); err != nil || result.Outcome != "unknown" {
+				t.Fatalf("lost receipt misclassified: %s %v", current.Payload, err)
+			}
+			break
+		}
+		if time.Now().After(deadline) {
+			t.Fatal("inline execution did not settle on the single Dispatcher")
+		}
+		time.Sleep(10 * time.Millisecond)
+	}
+	list, err := repo.List(ctx, contracttask.TaskFilter{})
+	if err != nil || len(list) != 1 || list[0].ID != task.ID {
+		t.Fatalf("execution created another Task: %#v %v", list, err)
+	}
+}
