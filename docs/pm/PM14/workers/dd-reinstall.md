@@ -165,6 +165,8 @@ amd64现场与arm64构建分列。测试按实际改变的公开seam选最小有
 
 实际装配为 `SystemPage/NodeDDPanel → RestApiClient → 两个严格DD POST → 同SQLite TaskCreator → 唯一Dispatcher/node.dd → 原BackupNode、BuildManagementPlan、FinalCapture、Bootstrap.ExecutePlan、NodeRecovery.ExecuteRestore`。不排子Task自等、不改原pollMu/provider owner。私有完整计划/包在DB邻近独占目录；Task九字段只投影安全摘要与真实attempt。prepare和reboot分别在调用前持久记attempt，只有成功late标记加本次installation_id、期望Debian/native arch、root/systemd/持久目标root及新boot才证明最终OS。GET不恢复执行准入；显式resume新建关联原root/previous的Task，保历史unknown，不重放已attempt的步骤。
 
+首review的typed信任错误返修仅在DD域：readTarget与最终关联读取保留原SSHTrustRequired cause；wait-system收到已知changed-key需求立即停止读等待，Task明确dd.trust_confirmation_required/显式确认继续且保原prepare unknown。旧confirmed trust行不变不能消除该错误；正常Nodes四字段CAS、fresh test及原关联准入仍复用原provider，临时不可达仍走原30min/10s有界等待。最小DD回归的固定旧confirmed snapshot复现修前等至context结束，修后仅一次读、零poll/后续命令；该隔离consumer证据不冒真实VM key变化。
+
 首本地运行的入口是 `first-production-01/input.json` 和 `result.json`，均在上述原2533目录。原Worker自有DB/WAL/SHM、Controller key和两包只定向离盘复制，原件与literal/oracle不改。实际Build/StartController、HTTP、SQLite、单Dispatcher及原包/管理provider运行；SSH认证/SFTP也是真实本地协议，但Node命令回应与发行HTTP输入是隔离fixture，未执行脚本、freeze、reboot或VM。Task数4→6：首Task `7d404625d5c737a1a31d1b8e3848ca5d` 原准备unknown，显式继续Task `a6637151dc19f0198d3dcae0e51148bc` 保同root，准备调用仍1；正常Controller context cancellation排空后，同DB/key新Controller的GET零Node调用且无重放。最终包摘要仍为原c266；这不证明本次真实cut、最终OS或恢复。
 
 最小复跑使用一个新的、独立可写的DB/WAL/SHM/key副本及其匹配的完整早/最终包。`database`、`key_file`、`early_package`、`final_package`、`node_id`、完整已固定 `bootstrap.Release` 值 `release`、严格DD `options` 和新的 `evidence_directory` 从调用者私有JSON传入；测试会改该副本的loopback endpoint/trust并写Task，不能指向原件/运行库或复用已留unknown的上次副本。原PM可用自己的外部输入，不把Worker字面值改成PM预期。

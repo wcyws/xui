@@ -56,7 +56,10 @@ func (s *Service) readTarget(ctx context.Context, node nodes.Node, disk string) 
 	script := "requested_disk=" + shellQuote(disk) + "\n" + targetReadScript
 	output, err := s.transport.Run(ctx, node.ID, "/bin/sh -s", []byte(script))
 	fields := strings.Split(strings.TrimSuffix(string(output.Stdout), "\n"), "\t")
-	if err != nil || output.ExitCode != 0 || len(fields) != 8 || fields[0] != "XUI_DD_TARGET" || fields[3] != disk {
+	if err != nil {
+		return Target{}, derrors.New(derrors.CodeConflict, "DD target root, native Debian system or selected whole disk is not confirmed").WithWrap(err)
+	}
+	if output.ExitCode != 0 || len(fields) != 8 || fields[0] != "XUI_DD_TARGET" || fields[3] != disk {
 		return Target{}, derrors.New(derrors.CodeConflict, "DD target root, native Debian system or selected whole disk is not confirmed")
 	}
 	if (fields[1] != "12" && fields[1] != "13") || (fields[2] != "amd64" && fields[2] != "arm64") || fields[4] == "" || fields[5] == "" || fields[6] == "" || (fields[7] != "BIOS" && fields[7] != "UEFI") {
@@ -266,6 +269,10 @@ func (s *Service) execute(ctx context.Context, a admission) error {
 	}
 	system, err := s.waitFinalSystem(ctx, r)
 	if err != nil {
+		var trustRequired *nodes.SSHTrustRequired
+		if errors.As(err, &trustRequired) {
+			return s.fail(ctx, r, "dd.trust_confirmation_required", "unknown", 40, err)
+		}
 		return s.fail(ctx, r, "dd.final_system_not_confirmed", "unknown", 40, err)
 	}
 	r.Result.FinalSystem = system
@@ -379,7 +386,10 @@ func (s *Service) finalSystem(ctx context.Context, r *record) (*FinalSystem, err
 	}
 	output, err := s.transport.Run(ctx, node.ID, "cat /var/lib/xui/dd-installation.json", nil)
 	var marker installationMarker
-	if err != nil || output.ExitCode != 0 || json.Unmarshal(output.Stdout, &marker) != nil || marker.InstallationID != r.InstallationID || marker.NodeID != node.ID || marker.OSVersion != target.OSVersion || marker.Architecture != target.Architecture || marker.Disk != target.Disk || marker.InstallerCommit != InstallerCommit {
+	if err != nil {
+		return nil, err
+	}
+	if output.ExitCode != 0 || json.Unmarshal(output.Stdout, &marker) != nil || marker.InstallationID != r.InstallationID || marker.NodeID != node.ID || marker.OSVersion != target.OSVersion || marker.Architecture != target.Architecture || marker.Disk != target.Disk || marker.InstallerCommit != InstallerCommit {
 		return nil, errors.New("successful installer late association is not confirmed")
 	}
 	if r.Result.FinalSystem != nil && r.Result.FinalSystem.BootID != target.BootID {
@@ -399,6 +409,12 @@ func (s *Service) waitFinalSystem(ctx context.Context, r *record) (*FinalSystem,
 		system, err := s.finalSystem(wait, r)
 		if err == nil {
 			return system, nil
+		}
+		// A changed key leaves the old confirmed trust row intact. Consume
+		// the original typed cause instead of waiting for that row to change.
+		var trustRequired *nodes.SSHTrustRequired
+		if errors.As(err, &trustRequired) {
+			return nil, err
 		}
 		if _, trustErr := s.admittedNode(wait, r); trustErr != nil {
 			return nil, trustErr
