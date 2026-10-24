@@ -691,6 +691,7 @@ def main():
     if args.stage == 'target-preview':
         if not args.resume_run or not args.resource_grant:
             parser.error('target-preview requires --resume-run and the current --resource-grant')
+        os.umask(0o077)
         proof = TargetPreviewProof(args)
         try:
             proof.target_preview()
