@@ -20,13 +20,15 @@ PM assigned `/work/xui/.worktrees/pm14-dd-reinstall-2184`。Worker assigned `/wo
 
 从 assigned `docs/README.md` 唯一链启动，Worker route 为本文；正式通信只用 `/work/xui/tools/role-mailbox/role-mailbox`，parent=`PM14-2184`。首 turn 核真实非空 turn/config/权限/cwd/detached/HEAD/持久列表，写 assigned `.local/dd-reinstall/worker-ready.json` 并 status。连接、回执与报告、管理者通信取 [WORKFLOW](../../../core/CODEX_ROLE_WORKFLOW.md)，职责/模型/并发/交接只取 [DELIVERY](../../../core/DELIVERY.md)，提交发布取 [GITHUB](../../../core/GITHUB.md)。
 
-本任PM区间已按唯一继任请求核对：承接已验首接缝，核最新最终capture授权、review原pending40c0、沿原Worker2466接续，完成这一项正常DD/真实重装、新Node发行、PM不同预封输入独立亲验、产品merge/current及Worker生命周期；结束于完整DD、匹配正式发行、必要current/原文索引和题内资源交清并delivered，不承接下一独立能力。新的Node/恢复校验/迁移/ownership范围、真实disk/boot/network/救援反证、证明返修扩大、阶段接续点或上下文负担触发反思；有具体连续性收益、可靠上下文及明确失效点才有界续任，否则同任务交接，不以目标未完或时长/压缩数延长。
+本任PM已核decision2492创建区间：承接同Issue2184完整DD剩余结果，先完整核v0.1.5最终freeze原件与be5938dd原Bootstrap unknown的真实原因、适用spec及最小必要范围，接续原Worker2489；按已授范围完成同包target兼容/恢复、正常System/单DD Task/真实重装、本人不同预封输入独立发行亲验、产品main review-merge/current及Worker生命周期。结束条件为完整DD、匹配正式发行、必要current/原文索引和题内资源交清并delivered；下一独立能力前重核，不提前把局部接缝或新PR当完成。
 
-Worker同任务继任区间为余下完整DD实现、生产接线、最小材料及原任务返修，先闭合最终冻结包/新公开发行接缝，再正常System/单Task/真实最终OS、恢复/新增/中断/回看；完整产品和原件交付、活动排空并交回执行权后delivered，不承接另一能力。上述新共享路径/恢复/现场/证明和上下文变化同样提前反思；到最终冻结包关键证据接续点先核本段依据，不把本次两路径授权延用到新范围。最近已核gpt-6.1-sol/max保持，不用辅助agent。
+首接续点为原unknown原因/必要路径和安全接续证据。新shared Node/启动语义/恢复校验/owner/迁移、实际disk/boot/network/救援变化、证明返修扩大或上下文负担触发反思；续任须有具体连续性收益、可靠上下文及明确失效点，否则同任务交接，不因目标未完或时长/压缩数延长。旧PM仅续至最终包关键证据的依据已到点，不沿用为新范围授权。
 
-原PM2472已沿唯一result换绑，旧PM已自然completed并归档；原Worker2466保持唯一同Role接续，最近原turn自然completed、无在途mutation/unknown。准确旧成果、未验边界及原件取PM assigned `.local/dd-reinstall/pm-handover.md`、`worker-first-seam-review.json`与`public-v0.1.4/anonymous-binding.json`，不递归旧包。第一接缝不是OS重装或PM独立终验。原40c0同步恢复/原receipt接口已由继任PM完整review并正常merge为7fd18c9c，fresh backup测试与recovery编译通过；未新跑完整共享体现场restore，证据在`.local/dd-reinstall/pm-pending40c0-review.json`。原2465反证已由Supervisor v1.3精确解决范围；实现仍待唯一Worker接续，现场原lease为writer none，须实际换绑/排空和PM新明确单写交接才可操作，不能沿用旧现场grant。
+Worker2489唯一同任务继任由当前PM创建/管理，保原Issue2185/assigned detached/唯一产品PR2186；原Worker已自然completed、排空并交回执行权，尚未delivered/accepted。继任本任区间保余下完整DD实现、生产接线、最小随交材料及原任务返修；首动作只读核同包target原unknown及真实provider/consumer，已授独立工程可继续。完整产品/原件交付、题内活动排空并交回执行权后delivered，不承接另一能力；到根因/必要路径接续点及上述新共享/现场/证明/上下文信号先反思，不以原完整目标无限延长。本任务最近gpt-6.1-sol/max never/full保持，无辅助agent。
 
-新公开v0.1.5前置闭合后，本任在原范围内有界续至最终冻结完整包关键证据：本人刚完整审同一CLI/capture(true)/StopAgent/writer及收据顺序，已核clean H0541cc2f/R825e36d5六资产和早包/最终包区别；下一小段必须把这些精确依赖与Worker同计划取回、停止切点原件核成一条链，立即交接会重复这组必要配对。当前授权仍v1.3、唯一Worker/.22单写、PM原预封三文件未变，已验v0.1.4与新发行前置、未验真实最终capture/全部DD可分别指到原件；未重建旧历史或把局部PASS当现场。该依据只到最终包/原ID只读接续checkpoint，不沿用至未整体验证的installer boot；若涉及新Node owner/ValidateTarget/迁移/其它路径、实际disk/boot/network/救援变化、证明返修扩大或上下文压力即提前失效，按DELIVERY重新决定或同任务交接，完整DD结束条件不变。
+原40c0同步恢复/原receipt已完整review并正常merge7fd18c9c，Node CLI及代际收据顺序修正已审合并，从clean H0541cc2f公开v0.1.5/R825e36d5六资产；a798/f38 Controller最终包持久取回/只读接口与材料已审合e05b5110，不重列待审。旧v0.1.4首接缝按原版本/证明边界复用；当前最终freeze c266原件、原unknown与交回入口取PM assigned `.local/dd-reinstall/pm-handover.md` 和原Worker `final-freeze-01/checkpoint.json`。原0faf8691仅真实证据正文已由PM正常merge保双边历史。
+
+现场resource-lease当前writer none；旧dd2185-v13 grant不复用。新PM核实际排空和单写者后再明确交接，继任Worker准备/只读定位不自动取得VM写权。原unknown是历史业务状态，不是活跃请求；禁止新ID重放Bootstrap/freeze/import、手动start Agent补managed，不能从Core后来active或持久facts补许可。v1.3未授shared `internal/node/xray/start_configured_core.go`/`runtime_status.go`或其它未列路径；需要时以原件、真实底层原因、最小文件/行为影响沿Worker→PM→Supervisor裁定，不能先改共享启动/通用等待或retry。
 
 ## Spec、provider 与 Reference
 
