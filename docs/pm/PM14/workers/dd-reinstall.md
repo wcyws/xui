@@ -34,7 +34,7 @@ Worker 是一个内聚结果：必要 provider 适配、DD 编排、生产注册
 
 ### 当前2740 HTTP/1.1与最新可信失败接续
 
-范围权威为Sup85 `/work/xui/.local/supervisor-dd-http2-result-continuation-20261025/next-scope-decision.md`（SHA e4510cdd55c9455271d8beb10d2657047422bc5cc3dbd2e3550f74ce4b53fcf8），结合用户持续授权；旧download-only/precli-once均耗尽。这是冻结要求，尚未有新候选/亲跑证明或具体现场grant，不新增用户审批门槛。
+范围权威为Sup85 `/work/xui/.local/supervisor-dd-http2-result-continuation-20261025/next-scope-decision.md`（SHA e4510cdd55c9455271d8beb10d2657047422bc5cc3dbd2e3550f74ce4b53fcf8），结合用户持续授权；旧download-only/precli-once均耗尽。冻结已由clean候选83e4c2be落实并经PM独立关键核；具体现场grant仍0，不新增用户审批门槛。
 
 1. 现shared downloadScript生成curl仅加 `--http1.1`，CLI/Agent/Core三资产均固定HTTP/1.1，保原HTTPS/redirect/defaultCA/URL/digest及每件验完才下一件；普通Bootstrap同样消费，公共输入/26.7.28版本/owner/retry和安全结果不变，永久owner PM03。无retry/fallback/timeout体系/配置/镜像/Controller上传/新Plan字段。
 2. 仅新的明确resume请求可核当前最新Task对应的可信安装前 `failed/download/download_failed`、CLI未调用与完整私有Plan/Source一致，再建立一次pending准入。沿现单个 `BootstrapContinuation` 保存新Task自己的前序/attempt/安全Result；`previous_task_id`关联当前最新292（实现不硬编码ID），原Root仍owner。替换当前continuation前须核原latest Task的已发生attempt/result与私有record相符；旧Root/b167/292所有Task行/attempt/receipt和原raw留在已有Task链及原私有目录，不清零/删除旧Task、不退回b167、不另加历史表/数组/第二真相源。
@@ -60,6 +60,8 @@ Worker 是一个内聚结果：必要 provider 适配、DD 编排、生产注册
 - review_triggers：新增共享路径、unknown/Started/Root owner/历史保护变化、业务删除、Source或SSH保全不成立、新host/OS重装、第二POST或第二现场尝试、证明显著扩大/反复返修/上下文不可靠时，停受影响依赖，沿原PM链给具体有界依据或登记同任务真实交接；不复用旧grant、不因PM换任强迫扩段。
 
 最小证明先交candidate：原ExecutePlan→生成脚本真实调用的三精确资产HTTP1.1/HTTPS/redirect，每件成功后digest再下一件，下载或摘要失败停止且CLI0；当前292/全部真实Source复制件+真实固定Core digest经实际Resume→pending→execute→ExecutePlan创建新关联/单消费，原Root/旧7Task18logs及其它25表/allmembers-B/currentBindings/Trust3/包/initial-management保持。只补latest unknown/Started等关键拒绝与GET/reopen零执行，不重跑全历史矩阵。Worker交最小可运行材料；PM本人核完整diff/真实consumer并亲跑关键路径，NodeOS/SSH fixture如实声明，本地不冒远端成功。
+
+当前候选/独立证据：原Worker2754交clean `83e4c2be9d4909ba48ee243bd1f5e76653ecd4d1`（四实际路径download.go/test、DD recovery.go/test），原52/a4随后自然completed/null，现场/SourceSQL/SSH0并把执行权交稳定PM。PM核完完整差量/真实consumer与167份原件SHA/mode，亲跑7个HTTP1脚本场景及14个当前真实DB57f/record7603/052包+固定Core digest的DD场景exit0/无SKIP；新Task单准入/单消费，旧7Task18logs/其它25表、全members-B/Binding/Trust3/initial-management与旧raw原样，unknown/Started/install/possible-start/private-Task mismatch/旧Task/缺receipt/Plan/Binding变化及GET/reopen/payload拒绝。证明采用原真实provider，NodeOS/SSH/Node所有权与curl/APT/CLI明确为fixture，无Core overlay，不称现场已成功。证据本assigned `http1-latest-resume-20261025/PM-independent-candidate-review.json` 与两份PM-proof receipt；正常Controller二进制为clean83/无overlay/modified=false、SHA0b74b763c8e84f445bcf10a839edb08be4b274020d5c88bf235080867193b4e5，尚未启动。原Worker本有限区间/可靠自查、f8与BBB真实取版已核；最终current发布版本与本次latest292一次现场adapter仍由原Worker取得，不能把2754当完整Worker/DD验收。
 
 具体现场grant目前0。PM亲核candidate/key proof与可靠Worker真实新版本后，fresh核原Source currentDB57f/record7603（与旧a658/6d9副本分列）、原Root6ce/Node9ace/installation0ca/真Plan5537/latest292、旧7Task18logs/其它25表/全Source全members-B/currentBindings/Trust3/05206fc5九entry包/initial-management/九保全/key/config/旧raw，actual clean发布/正常无overlay二进制与唯一writer。独立新SSH先成功并保留原会话，实际root/password/private_key=false及authorized_keys absent按fresh事实核，keys/sshd/端口/Trust不改。前置欠项由PM控制Source/SSH与grant、Worker控制candidate/material/实际取版，不用旧snapshot充当前。全部齐备才发原292 resume POST/newTask/ExecutePlan各≤1、CLI/Agent/Core各curl+digest一轮≤1/原条件APT一组≤1/CLIinstall≤1；managed后只原记录从未attempt的restore preparation/alignment/import各首次≤1。请求送出算一次，任何失败/未知立即首准确结果，未知只核原关联，不再POST/诊断下载/安装；新DD/OSprepare/archive/reboot/freeze、第二尝试及发行merge0。post独立新SSH及全Source/raw/进程句柄/端口排空核完才释放原会话，交首准确result或欠项owner/current即本任反思。
 
