@@ -16,27 +16,60 @@ Worker 是一个内聚结果：必要 provider 适配、DD 编排、生产注册
 
 ## 正式 Role、本任区间与单写者
 
-本2707唯一正式capi PM `01a170d7-b4a8-7732-95d5-27c8993bebb8` 保持原assigned/branch/Issue2184/唯一Open DraftPR2186，actual sol/max never/full、自有capi HOME/daemon已核。直属稳定SUPERVISOR已通知auto2737实际绑定 `01a17185-9d01-7900-b95e-f74516d1b93e`，旧任归档独立。本任一次结果到界，已登记原唯一request-handoff2740；继任 `01a1718d-7a9d-74f2-8a70-81bdcdbf01a2`仅created，唯一创建对 `/work/xui/.local/supervisor-dd-http2-result-continuation-20261025/pm14-2740/request.json`、`result.json`，不冒ready/换绑。本人只收尾当前两doc/Issue/PR，完成后交最新本人turn对应控制权，继任核后finish原result。原2707创建对/身份/三字段仍在 `/work/xui/.local/supervisor-dd-preinstall-continuation-20261025/pm14-2707/` 为已完成历史，不create/register替代或复用2695/2684/2672。
+本2740正式capi PM `01a1718d-7a9d-74f2-8a70-81bdcdbf01a2` 已沿唯一原创建对 `/work/xui/.local/supervisor-dd-http2-result-continuation-20261025/pm14-2740/request.json`、`result.json` 实际换绑稳定PM14-2184，原assigned/branch/Issue2184/唯一Open DraftPR2186保持，actual sol/max neverfull、自有capi HOME/daemon和非空turn/cwd持久列表已核；直属稳定SUPERVISOR为 `01a17185-9d01-7900-b95e-f74516d1b93e`。原PM2707/d7最终clean-pushed `609b8a6c181831ce790f3b21ca82fa492ca2ae04` 两doc/current、[Issue2184精确结果](https://github.com/wcyws/xui/issues/2184#issuecomment-6394026688)和PR2186 exact body/head本人已读；旧48对应release后自然completed/error=null/queue0，业务控制权交回、旧ID归档complete独立，2740已按实际换绑handle。身份/三字段/理解原位保于该唯一目录 `successor-identity.json`、`successor-understanding.md`，原2707及更早创建对只为历史，不create/register替代或复用。
 
-唯一Worker `WORKER-PM14-2185` / capi `01a17052-b3cb-7300-a446-a3136ce3a704`、parent PM14、原assigned/Issue2185保持；2672及2692/2693/旧grant和回执沿原包接收，不伪造旧接收者ack。原0f交clean候选ed7/2725，现场67实际取得clean `6b4cf13e660cbe18f9bbc66ba172f9949210d158` 两doc/current并核本次区间/sol-max never-full/完整前置；本次receipt仅对6b4，不冒本终文新版本取得。67已fresh核自然completed/error=null/queue0，对应2736 `field-execution-handback.json`、反思和 [Issue2185逐字回读](https://github.com/wcyws/xui/issues/2185#issuecomment-6393788170)已PM准确接收；2738机械without-delivery提示按原67交回handle。现场/Source/SSHwriter已返回PM，本任不新增Worker动作；Sup不联系/创建/验收Worker，原Worker和stage随稳定PM独占接收，完整Worker/DD尚未delivered/accepted。
+唯一Worker `WORKER-PM14-2185` / capi `01a17052-b3cb-7300-a446-a3136ce3a704`、parent稳定PM14-2184、原assigned/Issue2185保持，只由本PM管理。原67已fresh核idle/natural completed/error=null/queue0、sol/max、无handoff，`field-execution-handback.json` SHA `c06b77a01cd4b777bba1ca1b533eae06310e9a02912451f2366f3497158556ad`及反思已读，现场/Source/SSHwriter已交回；2736/2738旧交回已处理，完整Worker/DD未delivered/accepted。原67仅实际取得6b4两doc，不能冒609或本冻结版本取得；本PM给下方新有限creator interval/精确新commit和剩余任务，Worker首依赖动作前自核上下文可靠性、实际取版并回执，配置沿已核sol/max neverfull不降档。若无充分可靠续任依据则沿其真实原请求同任务交回，不因换PM重建Worker、不复用旧grant、不代旧任ack。Sup不联系/创建/验收Worker。
 
 两Role只用capi自有 `/home/capi`、`/home/capi/.codex` 与daemon `/home/capi/.codex/app-server-control/app-server-control.sock`，不读复制root认证、不用辅助agent。沿assigned `docs/README.md` 唯一链→USER_REQUIREMENTS→DELIVERY→PM_INDEX/本PM README/本文；通信与接续取[WORKFLOW](../../../core/CODEX_ROLE_WORKFLOW.md)，区间/防漂移/安全交回取[DELIVERY](../../../core/DELIVERY.md)，发布/保全取[GITHUB](../../../core/GITHUB.md)。本题完整适用spec/provider与原v1.3/2552/2566按已读未变版本复用；新实现者补亲读本次采用单元，不读历代整包/全catalog/全部PM或Worker WIP。
 
 用户2026-10-25原话“参考项目怎么做的？实在不行你可以用远端的VS去尝试，全部授权，记得保护ssh密钥，避免后续无法登陆”。稳定Sup指令 `sup2708-user-authorized-precli-resume-20261025` 与完整原件 `/work/xui/.local/supervisor-dd-preinstall-continuation-20261025/user-authorized-reference-resume.md` 是本题最新窄执行授权，解除原2716用户选择gating；scope2707仅为已完成历史。remote VS仍指原Node VM10.1.2.22，不换host，不重复问例外或原.22清盘。
 
-本任新PM三字段已在首业务动作前逐字核上级原文，保在assigned `.local/dd-reinstall/precli-resume-20261025/pm-work-interval.json/md`；旧创建请求和Sup自用区间不改冒本区间：
+本2740 PM三字段由直属Sup在本次唯一request确定，首业务动作前已逐字核request/result一致，恢复后核仍有效；原2707区间保为已完成历史，不用旧区间或Sup自用区间替代：
 
-- scope：接收新用户全部授权和SSH保全，沿原DD/Worker链交付上述最小安全接续的实现、关键本地证明和PM独立核；前置满足后安排并核一次原resume远端尝试，保持公钥/私钥/后续登录和全部原件，准确原doc/Issue/PR。
-- end_condition：一个可审阅本地候选及独立关键证明、一次真实接续首准确结果（或具体阻断来源/最小缺项）与SSH新连接结果交清；完整DD其余目标未完不无限续任。
-- review_triggers：授权/原fact矛盾，unknown或Started保护变化、共享provider/业务删除/owner迁移/更大接线，不能保护SSH、新host/OS重装、第二现场尝试、预估明显扩大或上下文负担。进入前按直属链决定。
+- scope：沿原PM14-2184/Issue2184/唯一DraftPR2186与原Worker52，承接已验ed7/最新292下载失败、最终文档及SSH/全Source保全；按Sup85 next-scope-decision冻结并交付HTTP/1.1三资产下载和最新可信失败显式关联的单一最小实现、关键本地材料/PM独立核。前置满足才发新一次原292 resume额度，核首准确结果与前后新SSH/Source保全及当前文档。
+- end_condition：该最小候选/PM独立关键证明和一次新显式接续首准确结果或具体前置缺项及owner、SSH与全部Source保全和本题current准确交清即反思；完整DD、新贡献/正常中断/不同预封终验/发行merge未完不无限续任。首冻结/实际接续时先给稳定Sup准确checkpoint。
+- review_triggers：需新共享路径、unknown/Started/owner/历史保护改变或业务删除、SSH保全不成立、新host/OS重装、第二次尝试、证明返修显著扩大或上下文负担时，先沿原链给具体有界依据或同任务交接，不复用旧grant。
 
-本结果只授现 `internal/controller/dd/execute.go`、`recovery.go`、必要 `service.go` 与同名 `_test.go`；必要运行材料用现 `tools/verification/dd-reinstall.py` 及原assigned自有 `.local/dd-reinstall/`。原v1.3/2552/2566完整合同与历史名单保留，不据此扩本段产品/共享路径；公共Bootstrap版本、sharedTask九字段、Node/ValidateTarget/恢复provider、owner迁移/账本不改，无业务删除授权。PM单写本文与README当前段及#2184/唯一Draft PR，不另建合同/PR。
+原2707只授当时DD execute/recovery/必要service及对应测试，已验ed7五文件和旧证明保留；本2740新段产品写权只按以下八路径，不借原v1.3/2552/2566整名单扩写。两doc/current、Issue2184/唯一DraftPR2186由本PM单写。
+
+### 当前2740 HTTP/1.1与最新可信失败接续
+
+范围权威为Sup85 `/work/xui/.local/supervisor-dd-http2-result-continuation-20261025/next-scope-decision.md`（SHA e4510cdd55c9455271d8beb10d2657047422bc5cc3dbd2e3550f74ce4b53fcf8），结合用户持续授权；旧download-only/precli-once均耗尽。这是冻结要求，尚未有新候选/亲跑证明或具体现场grant，不新增用户审批门槛。
+
+1. 现shared downloadScript生成curl仅加 `--http1.1`，CLI/Agent/Core三资产均固定HTTP/1.1，保原HTTPS/redirect/defaultCA/URL/digest及每件验完才下一件；普通Bootstrap同样消费，公共输入/26.7.28版本/owner/retry和安全结果不变，永久owner PM03。无retry/fallback/timeout体系/配置/镜像/Controller上传/新Plan字段。
+2. 仅新的明确resume请求可核当前最新Task对应的可信安装前 `failed/download/download_failed`、CLI未调用与完整私有Plan/Source一致，再建立一次pending准入。沿现单个 `BootstrapContinuation` 保存新Task自己的前序/attempt/安全Result；`previous_task_id`关联当前最新292（实现不硬编码ID），原Root仍owner。替换当前continuation前须核原latest Task的已发生attempt/result与私有record相符；旧Root/b167/292所有Task行/attempt/receipt和原raw留在已有Task链及原私有目录，不清零/删除旧Task、不退回b167、不另加历史表/数组/第二真相源。
+3. 最新unknown/Started/install/可能运行、旧Task/无新confirm/missing/mismatch/缺完整Source均拒绝，不能fallback任一旧failed。GET/重开/持久payload不建pending；LoadAndDelete单消费、singleDispatcher/pollMu、Root owner/ValidateTarget/原restore语义保持，业务保护无删除授权。新原Run只沿原Source `node-dd-plans/<Root>/bootstrap-<newTaskID>/{stdout,stderr,result.json}`0700/0600，旧stage不消费，不增通用日志。
+
+精确产品/测试上限（实际不必改者保持）：
+
+- `internal/controller/bootstrap/download.go`
+- `internal/controller/bootstrap/download_test.go`
+- `internal/controller/dd/recovery.go`
+- `internal/controller/dd/recovery_test.go`
+- `internal/controller/dd/execute.go`
+- `internal/controller/dd/execute_test.go`
+- `internal/controller/dd/service.go`
+- `internal/controller/dd/service_test.go`
+
+必要adapter只现 `tools/verification/dd-reinstall.py`；材料仅本assigned和原Worker各自 `.local/dd-reinstall/http1-latest-resume-20261025/`，目录0700/秘密原件0600，复用原入口，不另建实验平台。PM文档仅本文/README current及原Issue/唯一PR、PM03 `workers/bootstrap-managed-node.md`原下载HTTP1.1与不变公共合同说明和直接失效锚点。catalog只 `active_function_ownership.csv` C07-F03的state_contract、C26-F09的input/output/state_contract/test与 `FUNCTION_CONTRACTS.md` 同ID同文；C07-F09没有公共合同变化，不改，其它字段/ID/owner/数量/calls/edge不变。不授Bootstrap service/Plan、Node/CLI/SSH/恢复/账本/七helper、共享日志、发行资产或业务删除。
+
+原Worker52本次creator interval（在原thread下一turn，sol/max neverfull沿已核配置；首依赖动作前本人核上下文收益/可靠性/失效点，实际取版回执；已登记真实交接决定不能撤销）：
+
+- scope：沿原WORKER-PM14-2185/52、Issue2185及原assigned/产品分支，取得本2740冻结版本并自核可靠接续；只在下列八现存路径和原私有材料内落实HTTP/1.1三资产下载与最新可信安装前失败显式关联、原Task链/Root owner/原raw保全，交clean最小候选与关键可运行材料。PM独立核和fresh SSH/全Source前置成立且另发本次具体sole grant后，才由本唯一writer执行原292一次resume并交首准确结果/原Run/执行权。
+- end_condition：该最小候选/关键材料及新一次首准确结果，或具体前置缺项及owner，连同实际Controller/Source/SSH控制权、原件和后续新登录结果交PM即反思；候选 checkpoint 先核上下文仍可靠，完整DD/不同预封终验/发行未完不无限续任。
+- review_triggers：新增共享路径、unknown/Started/Root owner/历史保护变化、业务删除、Source或SSH保全不成立、新host/OS重装、第二POST或第二现场尝试、证明显著扩大/反复返修/上下文不可靠时，停受影响依赖，沿原PM链给具体有界依据或登记同任务真实交接；不复用旧grant、不因PM换任强迫扩段。
+
+最小证明先交candidate：原ExecutePlan→生成脚本真实调用的三精确资产HTTP1.1/HTTPS/redirect，每件成功后digest再下一件，下载或摘要失败停止且CLI0；当前292/全部真实Source复制件+真实固定Core digest经实际Resume→pending→execute→ExecutePlan创建新关联/单消费，原Root/旧7Task18logs及其它25表/allmembers-B/currentBindings/Trust3/包/initial-management保持。只补latest unknown/Started等关键拒绝与GET/reopen零执行，不重跑全历史矩阵。Worker交最小可运行材料；PM本人核完整diff/真实consumer并亲跑关键路径，NodeOS/SSH fixture如实声明，本地不冒远端成功。
+
+具体现场grant目前0。PM亲核candidate/key proof与可靠Worker真实新版本后，fresh核原Source currentDB57f/record7603（与旧a658/6d9副本分列）、原Root6ce/Node9ace/installation0ca/真Plan5537/latest292、旧7Task18logs/其它25表/全Source全members-B/currentBindings/Trust3/05206fc5九entry包/initial-management/九保全/key/config/旧raw，actual clean发布/正常无overlay二进制与唯一writer。独立新SSH先成功并保留原会话，实际root/password/private_key=false及authorized_keys absent按fresh事实核，keys/sshd/端口/Trust不改。前置欠项由PM控制Source/SSH与grant、Worker控制candidate/material/实际取版，不用旧snapshot充当前。全部齐备才发原292 resume POST/newTask/ExecutePlan各≤1、CLI/Agent/Core各curl+digest一轮≤1/原条件APT一组≤1/CLIinstall≤1；managed后只原记录从未attempt的restore preparation/alignment/import各首次≤1。请求送出算一次，任何失败/未知立即首准确结果，未知只核原关联，不再POST/诊断下载/安装；新DD/OSprepare/archive/reboot/freeze、第二尝试及发行merge0。post独立新SSH及全Source/raw/进程句柄/端口排空核完才释放原会话，交首准确result或欠项owner/current即本任反思。
+
+本PM2740已亲读固定Xray e741a4f完整采用wrapper/download_xray/main及reinstall 5c697ad curl/SSH owner单元。上游Xray wrapper确有retry5/delay10/max-time60，reinstall curl最多5次/insecure；只采用最终已知失败退出与新显式执行的依据，不移植上述重试。HTTP1.1仅针对292原HTTP2事实的最小参数选择，未证网络根因或必然成功，不返修旧历史包冒新证明。
 
 ### 本次用户裁决、精确例外与关键证明
 
 原v1.3“只接续确未执行且有新明确准入的步骤”和本DD“已开始/unknown的脚本或Bootstrap不以重试补证明”的冲突已核：`failed/download/download_failed` 证明CLI未调用，Bootstrap仍Attempted1，再进入ExecutePlan属于已尝试Bootstrap新执行。原2707因此未实施；本次用户明确允许这一局部例外，旧unknown/Attempted/failed receipt不洗白。[PM03第4节](../../PM03/workers/bootstrap-managed-node.md#4-安装权限启动健康与已有节点)的普通安全retry作为技术参考，公共failed `node.bootstrap`/26.7.28不替代本DD私有26.9.9。永久Bootstrap owner仍PM03。
 
-本例仅同Root/Node/installation/精确Plan与完整Source，原可信 `failed + download + download_failed` 且CLI未调用，经原ResumeDDTask新显式请求、fresh目标/trust/Plan/全成员校验，内存pending建立并消费一次新DD私有Bootstrap准入，显式关联原attempt。原owner为Root6ce，latest b167或新292不是安装owner。当前ed7 continuation已Attemptedtrue/未complete，不能从任一旧failed再次放行；最新可信失败新关联由继任按next-scope-decision冻结，未实施。旧Root整行、新旧Task、原failed receipt/Attempted1/DDunknown和完整原件保持；正常保存本次新Task/结果不改写历史。
+本例仅同Root/Node/installation/精确Plan与完整Source，原可信 `failed + download + download_failed` 且CLI未调用，经原ResumeDDTask新显式请求、fresh目标/trust/Plan/全成员校验，内存pending建立并消费一次新DD私有Bootstrap准入，显式关联原attempt。原owner为Root6ce，latest b167或292不是安装owner。原ed7 continuation已Attemptedtrue/未complete，旧grant不能再次放行；当前2740按上节仅新明确请求匹配最新可信失败的新关联冻结，尚未实施。旧Root整行、新旧Task、原failed receipt/Attempted1/DDunknown和完整原件保持；正常保存本次新Task/结果不改写历史。
 
 missing/mismatch/Bootstrap operation unknown/install/Started或可能在运行全部拒绝；新尝试未知不能回退旧failed再放行。原DD总体unknown是已知download失败后的真实历史，须与Bootstrap操作unknown分别判断，不把可信失败洗白或把例外做成空准入。GET/Controller重开/持久payload均零执行，不重建pending；原freeze/prepare/reboot已尝试及import unknown不重放，newDD gate与protected paths/Started/ownership保护保持。无marker且全部protected paths absent仍沿原provider首次建立合法owner，不增必须已有marker条件。
 
@@ -60,7 +93,7 @@ missing/mismatch/Bootstrap operation unknown/install/Started或可能在运行�
 
 全部Source所有members-B/currentbindings、Trust3、05206fc5完整九entries/H0541-R825/v0.1.5/Core26.9.9与九保全/key/config保持。PM独立核原Root6ce/b167整行、全部旧6Task16log、原Bootstrap failed receipt/Attempted1/DDunknown与原capture/freeze/prepare/reboot步骤原样；当前7Task18log，仅新增292 Task1/log2，27表其余25全部相同。原DBa6582db0/335872B和privateplan6d9b5fd4/23996B字节复制件留assigned `original-before-admission/`；当前生产DB `57f1afc53f5d28e67c5c50d8833d987e81c350ed37c5a629b74cf48aa37235a8`/348160B、privateRecord `7603ef7125ef065ccb2bedfc711b14e77657b16c316fa5080eab282b940d0641`/25683B合法新增本次结果，不冒旧当前文件SHA未变。Bootstrap ownerRoot6ce，真Plan.ID `5537ca665e8b420c7d822bfb997c7071722459f179dbe717c56b3f804505b04e` 与private文件SHA分列，initial/management/完整包不变；c266/previous DB-WAL-SHM/be5938dd unknown/晚8192未归因不洗白。原件依据 `PM-independent-first-field-Source-review.json`，完整Source保护不禁止授权Task正常写自身新状态。
 
-本任本地候选/独立关键证明、唯一292首准确实际结果及post新SSH/全Source/旧历史/九保全已交清，到界反思与原整体短包在assigned `.local/dd-reinstall/precli-resume-20261025/PM-boundary-reflection-after-first-actual-result.md/json`、`continuation-handover.md/json`。原2740交接决定保留，终文commit/Issue逐字回读和实际最新turn安全交回写回同包。稳定Sup85已给下一范围 `/work/xui/.local/supervisor-dd-http2-result-continuation-20261025/next-scope-decision.md`：共享下载固定HTTP/1.1、DD新显式准入关联最新292可信安装前失败，Root owner/旧新Task/原Run与全Source保持，无自动retry/fallback/清零回退。由原唯一可靠PM继任完成首冻结、最小候选/PM独立关键证明、fresh SSH/Source前置后才发新一次grant；此范围尚未实施且当前无新现场grant，不据此撤销本任交接、复用旧grant或新增Worker动作。旧2707/2716用户等待gating不复活，不重问同义权限。完整DD/同Node恢复、新贡献/正常中断/不同预封独立终验、正式发行/main/current/catalog及生命周期仍未完成，不无限续任。
+原2707本地独立关键证明、唯一292首准确结果和post新SSH/全Source/旧历史/九保全已交清，短包/反思原位保留在assigned `.local/dd-reinstall/precli-resume-20261025/`。最终609文档/Issue/PR精确回读、turn48 release/natural completed和业务交回由2740本人已核，实际换绑/旧归档独立完成。当前2740的新HTTP1.1/latest可信失败关联、Worker新区间/材料和关键证明/前置仅取上节冻结，当前具体grant0，旧2707/2716用户gating不复活；完整DD/同Node恢复、新贡献/正常中断/不同预封独立终验/正式发行及全生命周期不以本段未完无限续任。
 
 ### 原正常下载前提与已核一轮结果
 
@@ -128,7 +161,7 @@ Xray-install 固定 `e741a4f56d368afbb9e5be3361b40c4552d3710d`；本地登记目
 
 `POST /api/v1/tasks/{id}/dd/resume` body 精确 `{"confirm":true}`；仅原 capture 确认失败且未开始任何破坏步骤时，可另加 `"continue_without_backup":true`。其余 null/unknown/重复/尾值拒绝。正常GET/开页/Task刷新均只读；无自动 resume 或通用 RetryTask。resume 创建新的同kind九字段 Task，关联原root/上次Task，保原失败/unknown历史；一次新请求在内存建立一次领域准入，重新核目标/trust、原私有计划及包摘要/当前发行依赖和当前成员资格。持久阶段只用于判断已发生事实，不把 Task payload 当许可。
 
-脚本、reboot、Bootstrap、Node prepare/import 均在实际调用前持久记录 attempt 与关联，真实结果另记。已完成不重跑；已开始/unknown的脚本或Bootstrap不以重试补证明。本次用户仅给同Root/Node/installation/精确Plan/完整Source的可信 failed/download/download_failed、CLI未调用一项DD私有例外：原resume新显式请求与fresh准入可关联旧attempt消费一次新Bootstrap尝试；missing/mismatch/Bootstrap操作unknown/install/Started或可能运行拒绝，新尝试未知不得退回旧failed再放行。旧failed receipt/Attempted1/DDunknown及旧Task/Root历史保持，pending许可不由GET、重开或持久payload重建，原Root仍安装owner。除此例外，final installation只读事实可证明已进入后续时才继续后续；未执行且本次明确准入的步骤才可首次执行。已开始/unknown import 只读原 restoreID/Node/hash receipt，绝不另造ID重导。原件/恢复receipt缺失就保 unknown/partial，不能猜未发生。原Handler内同步消费域执行体，不 enqueue Bootstrap/Restore 子Task并自等；WithRecovery由原备份/恢复 provider 控制，DD不外层套同pollMu。
+脚本、reboot、Bootstrap、Node prepare/import 均在实际调用前持久记录 attempt 与关联，真实结果另记。已完成不重跑；已开始/unknown的脚本或Bootstrap不以重试补证明。本题用户持续授权及2740冻结仅给同Root/Node/installation/精确Plan/完整Source、当前latest Task对应可信 failed/download/download_failed且CLI未调用一项DD私有例外：原resume新显式请求与fresh准入可关联该latest前序，单消费本Task的新Bootstrap尝试；原Task链/receipt/raw全保，GET/reopen/payload不造pending；missing/mismatch/Bootstrap操作unknown/install/Started或可能运行拒绝，新尝试未知不得退回旧failed再放行。旧failed receipt/Attempted1/DDunknown及旧Task/Root历史保持，pending许可不由GET、重开或持久payload重建，原Root仍安装owner。除此例外，final installation只读事实可证明已进入后续时才继续后续；未执行且本次明确准入的步骤才可首次执行。已开始/unknown import 只读原 restoreID/Node/hash receipt，绝不另造ID重导。原件/恢复receipt缺失就保 unknown/partial，不能猜未发生。原Handler内同步消费域执行体，不 enqueue Bootstrap/Restore 子Task并自等；WithRecovery由原备份/恢复 provider 控制，DD不外层套同pollMu。
 
 备份失败默认停止，正常UI显示原失败/无有效包及全部状态丢失风险，只在本次明确额外确认后走 force 分支。force 仍核目标/来源、一次安装与可信管理基础，但没有有效包时只报告 reinstalled_without_restore/partial、无完整恢复，不显示 complete/100；该已决能力保留，不能静默删除或先默认跳过备份。
 

@@ -3083,7 +3083,7 @@
 | Output | 已校验staging文件或真实download/verify-assets失败回执。 |
 | Caller / actor | C07-F09 |
 | Calls | C05-F04 |
-| State / side effect | 独占本Task临时目录，退出只清理自己的staging；不上传Controller二进制、不使用latest、不更换digest兜底。 |
+| State / side effect | 现curl生成点固定--http1.1，三个精确资产均保原HTTPS/redirect/defaultCA/URL和逐件digest后才执行；无retry/fallback/新配置。独占本Task临时目录，退出只清理自己的staging；不上传Controller二进制、不使用latest、不更换digest兜底。 |
 | Result / debug | unsupported_arch/asset_digest_mismatch等安全代码，错字节不得执行。 |
 | Minimal verification | 见PM03 bootstrap-managed-node唯一任务：官方Core/同源health、真实systemd由PM验证；公开发行及HTTP→自下载最终验收分开记实。 |
 | Paths | internal/controller/bootstrap/download.go |
@@ -6314,13 +6314,13 @@
 | Owner | PM14 / DD/Reinstall & Backup/Restore |
 | Kind / points | service / 8 |
 | Responsibility | 从已持久化阶段继续。 |
-| Input | 中断任务 |
-| Output | Task |
+| Input | 当前最新failed的node.dd Task及显式confirm；原Root/Node/installation、完整私有Plan与Source一致。 |
+| Output | 关联原Root/最新前序的九字段Task；安装前失败显式准入时记录本Task的bootstrap_continuation attempt/安全Result，原Task链/receipt/raw保持。 |
 | Caller / actor | C02-F01 |
 | Calls | C01-F28;C26-F05;C26-F06;C26-F07;C26-F08 |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| State / side effect | 已发生阶段不是许可，原resume/恢复语义保持；仅对本题新Bootstrap准入，显式resume核当前latest对应可信failed/download/download_failed且CLI未调用及完整Source后建立一次pending，LoadAndDelete单消费。沿现单个continuation正常前进，Root仍owner，旧Task/attempt/receipt/raw全保，无第二历史源；latest unknown/Started/install/可能运行、旧Task/mismatch/缺Source拒绝，GET/reopen/payload不建pending，不回退任一旧failed，原restore/ValidateTarget不变。 |
 | Result / debug | 按持久化阶段继续；不重放已完成破坏性脚本。 |
-| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+| Minimal verification | 原ExecutePlan脚本三资产HTTP1.1/HTTPS/逐件digest/失败CLI0；当前latest失败真实Source复制件与真实固定digest证明新关联/单消费、latest unknown/Started及GET/reopen零执行、旧Task/fullSource保持；PM独立关键路径，NodeOS/SSH隔离边界明确，复用未变旧矩阵。 |
 
 
 ## C27-F01 — `BackupController()`
