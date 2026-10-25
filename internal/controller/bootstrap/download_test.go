@@ -50,7 +50,16 @@ exit 1
 printf '%s\n' "$*" >> "$PROOF_ROOT/downloads"
 while [ "$1" != '-o' ]; do shift; done
 printf 'curl:%s\n' "${2##*/}" >> "$PROOF_ROOT/events"
+[ "${2##*/}" != "$PROOF_CURL_FAIL" ] || { printf 'fixture curl failed\n' >&2; exit 18; }
 cp "$PROOF_ROOT/${2##*/}.bytes" "$2"
+[ "${2##*/}" != "$PROOF_DIGEST_FAIL" ] || printf 'fixture corrupt bytes\n' >> "$2"
+`
+	const digest = `#!/bin/sh
+IFS= read -r entry
+file=${entry#*  }
+if printf '%s\n' "$entry" | "$PROOF_SHA256SUM" "$@"; then code=0; else code=$?; fi
+printf 'digest:%s:%s\n' "${file##*/}" "$code" >> "$PROOF_ROOT/events"
+exit "$code"
 `
 	const apt = `#!/bin/sh
 printf 'apt:%s:%s\n' "$*" "${DEBIAN_FRONTEND-}" >> "$PROOF_ROOT/events"
@@ -63,11 +72,14 @@ if [ "$1" = install ]; then
  printf 'fixture CA\n' > "$PROOF_ROOT/abs/etc/ssl/certs/ca-certificates.crt"
 fi
 `
-	const downloaded = "curl:xnode\ncurl:xnode-agent\ncurl:core.zip\nexecute:bootstrap-managed --json\n"
+	const cliVerified = "curl:xnode\ndigest:xnode:0\n"
+	const agentVerified = cliVerified + "curl:xnode-agent\ndigest:xnode-agent:0\n"
+	const downloaded = agentVerified + "curl:core.zip\ndigest:core.zip:0\nexecute:bootstrap-managed --json\n"
 	const prepared = "apt:update:\napt:install -y --no-install-recommends curl ca-certificates:noninteractive\n" + downloaded
 	const packageOutput = "APT fixture stdout: update\nAPT fixture stderr: update\nAPT fixture stdout: install -y --no-install-recommends curl ca-certificates\nAPT fixture stderr: install -y --no-install-recommends curl ca-certificates\n"
 	for _, tc := range []struct {
 		name, ca, aptFail, phase, code, events, stderr string
+		curlFail, digestFail                           string
 		curl, caFile                                   bool
 	}{
 		{name: "both_missing", phase: "install", code: "fixture_install_boundary", events: prepared, stderr: packageOutput},
@@ -77,6 +89,12 @@ fi
 		{name: "both_present", curl: true, caFile: true, ca: "fixture CA\n", phase: "install", code: "fixture_install_boundary", events: downloaded},
 		{name: "update_failed", aptFail: "update", phase: "download", code: "download_dependency_failed", events: "apt:update:\n", stderr: "APT fixture stdout: update\nAPT fixture stderr: update\n"},
 		{name: "install_failed", aptFail: "install", phase: "download", code: "download_dependency_failed", events: "apt:update:\napt:install -y --no-install-recommends curl ca-certificates:noninteractive\n", stderr: packageOutput},
+		{name: "http1_cli_curl_failed", curl: true, caFile: true, ca: "fixture CA\n", curlFail: "xnode", phase: "download", code: "download_failed", events: "curl:xnode\n", stderr: "fixture curl failed\n"},
+		{name: "http1_agent_curl_failed", curl: true, caFile: true, ca: "fixture CA\n", curlFail: "xnode-agent", phase: "download", code: "download_failed", events: cliVerified + "curl:xnode-agent\n", stderr: "fixture curl failed\n"},
+		{name: "http1_core_curl_failed", curl: true, caFile: true, ca: "fixture CA\n", curlFail: "core.zip", phase: "download", code: "download_failed", events: agentVerified + "curl:core.zip\n", stderr: "fixture curl failed\n"},
+		{name: "http1_cli_digest_failed", curl: true, caFile: true, ca: "fixture CA\n", digestFail: "xnode", phase: "verify-assets", code: "asset_digest_mismatch", events: "curl:xnode\ndigest:xnode:1\n"},
+		{name: "http1_agent_digest_failed", curl: true, caFile: true, ca: "fixture CA\n", digestFail: "xnode-agent", phase: "verify-assets", code: "asset_digest_mismatch", events: cliVerified + "curl:xnode-agent\ndigest:xnode-agent:1\n"},
+		{name: "http1_core_digest_failed", curl: true, caFile: true, ca: "fixture CA\n", digestFail: "core.zip", phase: "verify-assets", code: "asset_digest_mismatch", events: agentVerified + "curl:core.zip\ndigest:core.zip:1\n"},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			root := t.TempDir()
@@ -90,7 +108,7 @@ fi
 					t.Fatal(err)
 				}
 			}
-			for _, command := range []string{"mkdir", "rm", "chmod", "cat", "cp", "sha256sum"} {
+			for _, command := range []string{"mkdir", "rm", "chmod", "cat", "cp"} {
 				path, err := exec.LookPath(command)
 				if err != nil {
 					t.Fatal(err)
@@ -107,6 +125,11 @@ fi
 			write(filepath.Join(bin, "uname"), "#!/bin/sh\nprintf 'x86_64\\n'\n")
 			write(filepath.Join(bin, "systemctl"), "#!/bin/sh\nprintf 'inactive\\n'\nexit 3\n")
 			write(filepath.Join(bin, "apt-get"), apt)
+			write(filepath.Join(bin, "sha256sum"), digest)
+			sha256sum, err := exec.LookPath("sha256sum")
+			if err != nil {
+				t.Fatal(err)
+			}
 			write(filepath.Join(root, "curl-fixture"), curl)
 			if tc.curl {
 				write(filepath.Join(bin, "curl"), curl)
@@ -135,7 +158,7 @@ fi
 				script := strings.NewReplacer(". /etc/os-release", ". "+shellSingleQuote(filepath.Join(root, "os-release")), "/run/systemd/system", root, "/var/tmp/", root+"/", "/usr/local/", root+"/abs/usr/local/", "/etc/", root+"/abs/etc/", "/var/lib/", root+"/abs/var/lib/", "/opt/", root+"/abs/opt/", "/run/", root+"/abs/run/", "/usr/lib/", root+"/abs/usr/lib/", "/lib/", root+"/abs/lib/").Replace(string(input))
 				cmd := exec.CommandContext(ctx, "/bin/sh", "-s")
 				cmd.Stdin = strings.NewReader(script)
-				cmd.Env = append(os.Environ(), "PATH="+bin, "PROOF_ROOT="+root, "PROOF_APT_FAIL="+tc.aptFail, "DEBIAN_FRONTEND=")
+				cmd.Env = append(os.Environ(), "PATH="+bin, "PROOF_ROOT="+root, "PROOF_APT_FAIL="+tc.aptFail, "PROOF_CURL_FAIL="+tc.curlFail, "PROOF_DIGEST_FAIL="+tc.digestFail, "PROOF_SHA256SUM="+sha256sum, "DEBIAN_FRONTEND=")
 				var stdout, stderr bytes.Buffer
 				cmd.Stdout, cmd.Stderr = &stdout, &stderr
 				if err := cmd.Run(); err != nil {
@@ -173,24 +196,20 @@ fi
 			if err == nil || remote.ExitCode != 1 || result.Outcome != "failed" || result.Phase != tc.phase || result.ErrorCode != tc.code || persisted.Outcome != "failed" || persisted.Phase != tc.phase || persisted.ErrorCode != tc.code || persisted.Receipt == nil || receipt.ErrorCode != tc.code {
 				t.Fatalf("ExecutePlan misclassified shell result: %#v, saved=%s, exit=%d, err=%v", result, saved, remote.ExitCode, err)
 			}
-			if string(events) != tc.events || string(remote.Stderr) != tc.stderr {
+			if string(events) != tc.events || (tc.digestFail == "" && string(remote.Stderr) != tc.stderr) || (tc.digestFail != "" && !strings.Contains(string(remote.Stderr), "computed checksum did NOT match")) {
 				t.Fatalf("preparation order/output mismatch: events=%q stderr=%q", events, remote.Stderr)
 			}
-			if tc.phase == "download" {
-				if len(downloads) != 0 {
-					t.Fatalf("dependency failure downloaded assets: %s", downloads)
-				}
+			if tc.phase != "install" {
 				if _, err := os.Stat(filepath.Join(root, "received-input.json")); !os.IsNotExist(err) {
-					t.Fatal("dependency failure reached the installation fixture")
+					t.Fatal("download/digest failure reached the installation fixture")
 				}
-			} else {
-				want := ""
-				for _, name := range []string{"xnode", "xnode-agent", "core.zip"} {
-					want += "--fail --silent --show-error --location --proto =https --proto-redir =https " + assets[name].URL + " -o " + filepath.Join(root, "xui-bootstrap-download-dependency-proof", name) + "\n"
-				}
-				if string(downloads) != want {
-					t.Fatalf("frozen HTTPS asset download changed: %s", downloads)
-				}
+			}
+			want := ""
+			for _, name := range []string{"xnode", "xnode-agent", "core.zip"}[:strings.Count(tc.events, "curl:")] {
+				want += "--http1.1 --fail --silent --show-error --location --proto =https --proto-redir =https " + assets[name].URL + " -o " + filepath.Join(root, "xui-bootstrap-download-dependency-proof", name) + "\n"
+			}
+			if string(downloads) != want {
+				t.Fatalf("frozen HTTP/1.1 HTTPS asset download changed: %s", downloads)
 			}
 		})
 	}

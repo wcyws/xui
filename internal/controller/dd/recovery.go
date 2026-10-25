@@ -442,8 +442,11 @@ func canForce(r *record) bool {
 }
 
 func bootstrapDownloadFailed(r *record) bool {
-	step, result := r.Result.Attempts.Bootstrap, r.Bootstrap
-	if !step.Attempted || step.Completed || step.Outcome != "failed" || step.ID != r.RootTaskID || r.InstallationID == "" || r.Management == nil || r.FinalPath == "" || r.Result.WithoutBackup || result == nil || result.Receipt == nil {
+	return bootstrapAttemptDownloadFailed(r, r.Result.Attempts.Bootstrap, r.Bootstrap)
+}
+
+func bootstrapAttemptDownloadFailed(r *record, step Step, result *bootstrap.Result) bool {
+	if !step.Attempted || step.Completed || step.Outcome != "failed" || step.ID == "" || r.Result.Attempts.Bootstrap.ID != r.RootTaskID || r.InstallationID == "" || r.Management == nil || r.FinalPath == "" || r.Result.WithoutBackup || result == nil || result.Receipt == nil {
 		return false
 	}
 	steps, system := r.Result.Attempts, r.Result.FinalSystem
@@ -451,7 +454,7 @@ func bootstrapDownloadFailed(r *record) bool {
 		return false
 	}
 	plan, receipt := r.Management.Bootstrap, result.Receipt
-	if plan.NodeID != r.Result.NodeID || plan.ID != r.Initial.ID || result.NodeID != plan.NodeID || result.PlanID != plan.ID || result.NodeRelease != plan.Release.Tag || result.SourceCommit != plan.Release.Commit || result.MetadataCommit != plan.Release.MetadataCommit || result.ReleaseID != plan.Release.ID || (result.RetryRoot != "" && result.RetryRoot != step.ID) || result.Outcome != "failed" || result.Phase != "download" || result.ErrorCode != "download_failed" {
+	if plan.NodeID != r.Result.NodeID || plan.ID != r.Initial.ID || result.NodeID != plan.NodeID || result.PlanID != plan.ID || result.NodeRelease != plan.Release.Tag || result.SourceCommit != plan.Release.Commit || result.MetadataCommit != plan.Release.MetadataCommit || result.ReleaseID != plan.Release.ID || (result.RetryRoot != "" && result.RetryRoot != r.RootTaskID) || result.Outcome != "failed" || result.Phase != "download" || result.ErrorCode != "download_failed" {
 		return false
 	}
 	// The original download script emits only these three fields. Empty
@@ -528,16 +531,29 @@ func (s *Service) ResumeDDTask(ctx context.Context, taskID string, options Resum
 	bootstrapContinuation := false
 	if r.Result.Attempts.Bootstrap.Attempted && !r.Result.Attempts.Bootstrap.Completed {
 		if r.BootstrapContinuation != nil {
-			if !r.BootstrapContinuation.Attempt.Completed || r.BootstrapContinuation.Result == nil || r.BootstrapContinuation.Result.Outcome != "managed" {
-				return contracttask.Task{}, derrors.New(derrors.CodeConflict, "the admitted Bootstrap continuation cannot be replayed")
+			current := *r.BootstrapContinuation
+			current.Result = publicBootstrap(current.Result)
+			if !current.Attempt.Completed || current.Result == nil || current.Result.Outcome != "managed" {
+				if current.Attempt.ID != task.ID || current.PreviousTaskID != previous.PreviousTaskID || !reflect.DeepEqual(previous.BootstrapContinuation, &current) {
+					return contracttask.Task{}, derrors.New(derrors.CodeConflict, "the latest Bootstrap attempt and private result differ")
+				}
+				if !bootstrapAttemptDownloadFailed(r, current.Attempt, r.BootstrapContinuation.Result) {
+					return contracttask.Task{}, derrors.New(derrors.CodeConflict, "only a matching latest pre-CLI failed download permits a new Bootstrap admission")
+				}
+				bootstrapContinuation = true
 			}
 		} else {
-			owner, ownerErr := s.store.Get(ctx, r.Result.Attempts.Bootstrap.ID)
-			var original Result
-			if !bootstrapDownloadFailed(r) || !reflect.DeepEqual(previous.Bootstrap, publicBootstrap(r.Bootstrap)) || !reflect.DeepEqual(previous.Attempts.Bootstrap, r.Result.Attempts.Bootstrap) || previous.NodeID != node.ID || ownerErr != nil || owner.Kind != TaskKind || owner.NodeID == nil || *owner.NodeID != node.ID || json.Unmarshal(owner.Payload, &original) != nil || original.RootTaskID != r.RootTaskID || original.NodeID != node.ID || original.InstallationID != r.InstallationID || original.Management.PlanID != fresh.ID {
+			if !bootstrapDownloadFailed(r) {
 				return contracttask.Task{}, derrors.New(derrors.CodeConflict, "only a matching original pre-CLI failed download permits a new Bootstrap admission")
 			}
 			bootstrapContinuation = true
+		}
+		if bootstrapContinuation {
+			owner, ownerErr := s.store.Get(ctx, r.Result.Attempts.Bootstrap.ID)
+			var original Result
+			if !reflect.DeepEqual(previous.Bootstrap, publicBootstrap(r.Bootstrap)) || !reflect.DeepEqual(previous.Attempts.Bootstrap, r.Result.Attempts.Bootstrap) || previous.NodeID != node.ID || previous.Management.PlanID != fresh.ID || ownerErr != nil || owner.Kind != TaskKind || owner.NodeID == nil || *owner.NodeID != node.ID || json.Unmarshal(owner.Payload, &original) != nil || original.RootTaskID != r.RootTaskID || original.NodeID != node.ID || original.InstallationID != r.InstallationID || original.Management.PlanID != fresh.ID {
+				return contracttask.Task{}, derrors.New(derrors.CodeConflict, "only a matching original pre-CLI failed download permits a new Bootstrap admission")
+			}
 		}
 	}
 	if err := s.transport.CloseConnection(node.ID); err != nil {

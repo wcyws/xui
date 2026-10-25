@@ -1,6 +1,7 @@
 package dd
 
 import (
+	"bytes"
 	"context"
 	"crypto/sha256"
 	"database/sql"
@@ -12,6 +13,7 @@ import (
 	"os"
 	"path/filepath"
 	"reflect"
+	"sort"
 	"strings"
 	"testing"
 	"time"
@@ -25,6 +27,7 @@ import (
 	"github.com/wcyws/xui/internal/controller/sshtransport"
 	storeclients "github.com/wcyws/xui/internal/controller/store/clients"
 	storecore "github.com/wcyws/xui/internal/controller/store/core"
+	storenodes "github.com/wcyws/xui/internal/controller/store/nodes"
 	storetasks "github.com/wcyws/xui/internal/controller/store/tasks"
 	storetraffic "github.com/wcyws/xui/internal/controller/store/traffic"
 	"github.com/wcyws/xui/internal/controller/tasks"
@@ -50,7 +53,7 @@ func ddPreCLIDirectory(t *testing.T) string {
 		if err != nil {
 			t.Fatal(err)
 		}
-		t.Logf("private synthetic fixture: %s", dir)
+		t.Logf("private isolated fixture: %s", dir)
 		return dir
 	}
 	return t.TempDir()
@@ -85,6 +88,7 @@ type ddPreCLIProof struct {
 type ddPreCLINode struct {
 	proof              *ddPreCLIProof
 	root               string
+	script             string
 	runs, reads, other int
 }
 
@@ -100,14 +104,17 @@ func (n *ddPreCLINode) Run(_ context.Context, nodeID, command string, stdin []by
 	}
 	if command == "/bin/sh -s" && strings.Contains(string(stdin), "XUI_DD_TARGET") {
 		n.reads++
-		return sshtransport.CommandResult{Stdout: []byte("XUI_DD_TARGET\t13\tamd64\t/dev/vda\tfixture-disk\t/dev/vda1\tfinal-boot\tBIOS\n")}, nil
+		system, target := f.r.Result.FinalSystem, f.r.Result.Target
+		return sshtransport.CommandResult{Stdout: []byte(fmt.Sprintf("XUI_DD_TARGET\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n", system.OSVersion, system.Architecture, system.Disk, target.DiskID, target.RootDevice, system.BootID, target.Firmware))}, nil
 	}
 	if command == "cat /var/lib/xui/dd-installation.json" {
-		raw, _ := json.Marshal(installationMarker{InstallationID: f.r.InstallationID, NodeID: nodeID, OSVersion: "13", Architecture: "amd64", Disk: "/dev/vda", InstallerCommit: InstallerCommit})
+		system := f.r.Result.FinalSystem
+		raw, _ := json.Marshal(installationMarker{InstallationID: f.r.InstallationID, NodeID: nodeID, OSVersion: system.OSVersion, Architecture: system.Architecture, Disk: system.Disk, InstallerCommit: InstallerCommit})
 		return sshtransport.CommandResult{Stdout: raw}, nil
 	}
 	if command == "/bin/sh -s" && strings.Contains(string(stdin), "phase=download") {
 		n.runs++
+		n.script = string(stdin)
 		if n.runs != 1 {
 			f.t.Fatal("Bootstrap provider called twice")
 		}
@@ -593,6 +600,403 @@ func TestDDPreCLIResumeRechecksMembersBeforeBootstrap(t *testing.T) {
 	}
 	f.assertHistory()
 	t.Log("member changed after actual Resume/pending; execute revalidated it before any Bootstrap Run and kept old history")
+}
+
+// This uses a private copy of the current Controller DB, DD record and complete
+// package. Core validation uses the real fixed digest, without a Go overlay.
+// Only Node OS/SSH responses and the Node ownership filesystem are fixtures.
+func newDDLatestDownloadProof(t *testing.T) *ddPreCLIProof {
+	t.Helper()
+	source := os.Getenv("XUI_DD_LATEST_SOURCE")
+	if source == "" {
+		t.Skip("requires an explicit private current Source copy; no Source or Node is opened implicitly")
+	}
+	dir := ddPreCLIDirectory(t)
+	dbRaw, err := os.ReadFile(filepath.Join(source, "controller.db"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if ddPreCLIHash(dbRaw) != "57f1afc53f5d28e67c5c50d8833d987e81c350ed37c5a629b74cf48aa37235a8" {
+		t.Fatal("current Source copy differs from the declared seven-Task basis")
+	}
+	if err := os.WriteFile(filepath.Join(dir, "controller.db"), dbRaw, 0600); err != nil {
+		t.Fatal(err)
+	}
+	roots, err := os.ReadDir(filepath.Join(source, "node-dd-plans"))
+	if err != nil || len(roots) != 1 {
+		t.Fatal("private proof requires its one original DD record", err)
+	}
+	raw, err := os.ReadFile(filepath.Join(source, "node-dd-plans", roots[0].Name(), "plan.json"))
+	if err != nil || ddPreCLIHash(raw) != "7603ef7125ef065ccb2bedfc711b14e77657b16c316fa5080eab282b940d0641" {
+		t.Fatal("current private record copy differs", err)
+	}
+	f := &ddPreCLIProof{t: t, entered: make(chan struct{}), proceed: make(chan struct{}), finished: make(chan struct{})}
+	if err := json.Unmarshal(raw, &f.r); err != nil {
+		t.Fatal(err)
+	}
+	f.r.EarlyPath, f.r.FinalPath = filepath.Join(source, "early.tar.gz"), filepath.Join(source, "final.tar.gz")
+	f.release = &ddPreCLIRelease{value: f.r.Initial.Release}
+	f.db, err = sql.Open("sqlite", filepath.Join(dir, "controller.db"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	f.db.SetMaxOpenConns(1)
+	t.Cleanup(func() {
+		if f.dispatcher != nil && !f.stopped {
+			f.dispatcher.Shutdown()
+		}
+		f.db.Close()
+	})
+	tx := storecore.NewTransactor(f.db)
+	f.store, f.clients, f.policy = storetasks.NewRepository(f.db, tx), storeclients.NewRepository(f.db, tx), storetraffic.NewRepository(f.db)
+	nodeRepo := storenodes.NewRepository(f.db, tx)
+	f.node.node, err = nodeRepo.Get(context.Background(), f.r.Result.NodeID)
+	if err != nil {
+		t.Fatal(err)
+	}
+	f.node.trust, err = nodeRepo.ReadSSHTrust(context.Background(), f.r.Result.NodeID)
+	// The original fact file contains the normal JSON serialization of the
+	// marshaled public-key string. Resume reads fresh raw trust from this same
+	// repository before putting the admission in memory; no key is replaced.
+	sourceTrust, sourceErr := json.Marshal(f.node.trust)
+	savedTrust, savedErr := json.Marshal(f.r.Trust)
+	if err != nil || sourceErr != nil || savedErr != nil || !bytes.Equal(sourceTrust, savedTrust) {
+		t.Fatal("saved Source Trust differs from the DD record", err)
+	}
+	registry := tasks.NewHandlerRegistry()
+	f.dispatcher = tasks.NewDispatcher(tasks.NewTaskRunner(f.store, registry))
+	f.remote = &ddPreCLINode{proof: f, root: filepath.Join(dir, "node-os-fixture")}
+	if err := os.MkdirAll(filepath.Join(f.remote.root, "run"), 0700); err != nil {
+		t.Fatal(err)
+	}
+	recovery := backup.NewNodeRecoveryService(f.db, nodeRepo, f.clients, nil, nil, traffic.NewClientEligibilityService(f.policy, storetraffic.NewContributionRepository(f.db)), nil, nil, nil)
+	f.service, err = NewService(f.db, nodeRepo, nil, nodeRepo, f.release, f.remote, bootstrap.NewService(nodeRepo, f.release, f.remote, nil, nil, nil), recovery, tasks.NewTaskCreator(f.store), f.store, f.dispatcher)
+	if err != nil {
+		t.Fatal(err)
+	}
+	path, _ := f.service.recordPath(f.r.RootTaskID)
+	if err := os.MkdirAll(filepath.Dir(path), 0700); err != nil {
+		t.Fatal(err)
+	}
+	if err := events.WriteJSON(path, f.r); err != nil {
+		t.Fatal(err)
+	}
+	oldRawDir := filepath.Join(filepath.Dir(path), "bootstrap-"+f.r.LatestTaskID)
+	if err := os.Mkdir(oldRawDir, 0700); err != nil {
+		t.Fatal(err)
+	}
+	for _, name := range []string{"stdout", "stderr", "result.json"} {
+		raw, err := os.ReadFile(filepath.Join(source, "node-dd-plans", f.r.RootTaskID, "bootstrap-"+f.r.LatestTaskID, name))
+		if err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(filepath.Join(oldRawDir, name), raw, 0600); err != nil {
+			t.Fatal(err)
+		}
+	}
+	f.originalRoot, err = f.store.Get(context.Background(), f.r.RootTaskID)
+	if err != nil {
+		t.Fatal(err)
+	}
+	f.originalPrevious, err = f.store.Get(context.Background(), f.r.LatestTaskID)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := registry.RegisterHandler(TaskKind, func(ctx context.Context, task contracttask.Task) error {
+		defer close(f.finished)
+		close(f.entered)
+		select {
+		case <-f.proceed:
+			return f.service.HandleTask(ctx, task)
+		case <-ctx.Done():
+			return ctx.Err()
+		}
+	}); err != nil {
+		t.Fatal(err)
+	}
+	f.dispatcher.Start(context.Background())
+	return f
+}
+
+func ddSourceRows(t *testing.T, db *sql.DB) map[string][]string {
+	t.Helper()
+	rows, err := db.Query(`SELECT name FROM sqlite_master WHERE type='table' ORDER BY name`)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var tables []string
+	for rows.Next() {
+		var name string
+		if err := rows.Scan(&name); err != nil {
+			t.Fatal(err)
+		}
+		tables = append(tables, name)
+	}
+	if err := errors.Join(rows.Err(), rows.Close()); err != nil {
+		t.Fatal(err)
+	}
+	out := map[string][]string{}
+	for _, name := range tables {
+		rows, err := db.Query(`SELECT * FROM "` + name + `"`)
+		if err != nil {
+			t.Fatal(err)
+		}
+		columns, err := rows.Columns()
+		if err != nil {
+			t.Fatal(err)
+		}
+		out[name] = []string{}
+		for rows.Next() {
+			values, pointers := make([]any, len(columns)), make([]any, len(columns))
+			for i := range values {
+				pointers[i] = &values[i]
+			}
+			if err := rows.Scan(pointers...); err != nil {
+				t.Fatal(err)
+			}
+			raw, err := json.Marshal(values)
+			if err != nil {
+				t.Fatal(err)
+			}
+			out[name] = append(out[name], string(raw))
+		}
+		if err := errors.Join(rows.Err(), rows.Close()); err != nil {
+			t.Fatal(err)
+		}
+		sort.Strings(out[name])
+	}
+	return out
+}
+
+func assertDDSourceRowsRetained(t *testing.T, before, after map[string][]string) {
+	t.Helper()
+	if len(before) != 27 || len(after) != len(before) || len(before["tasks"]) != 7 || len(before["task_logs"]) != 18 {
+		t.Fatal("proof does not cover the declared complete current Source")
+	}
+	for name, oldRows := range before {
+		if name != "tasks" && name != "task_logs" {
+			if !reflect.DeepEqual(oldRows, after[name]) {
+				t.Fatalf("unrelated Source table changed: %s", name)
+			}
+			continue
+		}
+		for _, old := range oldRows {
+			i := sort.SearchStrings(after[name], old)
+			if i == len(after[name]) || after[name][i] != old {
+				t.Fatalf("original full Source row changed: %s", name)
+			}
+		}
+	}
+}
+
+func TestDDLatestDownloadResumeAdvancesOnceWithRealSource(t *testing.T) {
+	f := newDDLatestDownloadProof(t)
+	ctx := context.Background()
+	before := ddSourceRows(t, f.db)
+	manifest := f.r.Management.Manifest
+	if len(manifest.Entries) != 9 || len(manifest.Members) != 1 || len(manifest.Services) != 0 || len(before["clients"]) != len(manifest.Members) || len(before["node_client_bindings"]) != 1 || f.node.trust.Version != "3" {
+		t.Fatal("proof omitted the declared complete package, Source clients/bindings or Trust3")
+	}
+	for _, member := range manifest.Members {
+		decision, err := traffic.NewClientEligibilityService(f.policy, storetraffic.NewContributionRepository(f.db)).GetClientEligibility(ctx, member.ClientID, time.Now())
+		if err != nil || decision.Eligible {
+			t.Fatal("current member-B differs from the declared ineligible Source basis", err)
+		}
+	}
+	if _, err := f.store.Get(ctx, f.r.LatestTaskID); err != nil {
+		t.Fatal(err)
+	}
+	if err := f.service.RecoverInterrupted(ctx); err != nil || f.remote.runs != 0 {
+		t.Fatal("GET/startup executed Bootstrap", err)
+	}
+	if _, err := f.service.ResumeDDTask(ctx, f.r.LatestTaskID, ResumeOptions{}); err == nil {
+		t.Fatal("missing explicit confirmation admitted an attempt")
+	}
+	next, err := f.service.ResumeDDTask(ctx, f.r.LatestTaskID, ResumeOptions{Confirm: true})
+	if err != nil {
+		t.Fatal(err)
+	}
+	select {
+	case <-f.entered:
+	case <-time.After(3 * time.Second):
+		t.Fatal("real Dispatcher did not dispatch the new Task")
+	}
+	value, ok := f.service.pending.Load(next.ID)
+	if !ok || !value.(admission).bootstrapContinuation {
+		t.Fatal("actual Resume did not create pending")
+	}
+	pending := value.(admission).plan
+	if pending.BootstrapContinuation.PreviousTaskID != f.r.LatestTaskID || pending.BootstrapContinuation.Attempt.ID != next.ID || pending.BootstrapContinuation.Attempt.Attempted || pending.BootstrapContinuation.Result != nil || !reflect.DeepEqual(pending.Initial, f.r.Initial) || !reflect.DeepEqual(pending.Management, f.r.Management) {
+		t.Fatal("single current continuation did not advance from the latest with unchanged complete plans")
+	}
+	close(f.proceed)
+	select {
+	case <-f.finished:
+	case <-time.After(5 * time.Second):
+		t.Fatal("real handler did not finish")
+	}
+	f.dispatcher.Shutdown()
+	f.stopped = true
+	if _, ok := f.service.pending.Load(next.ID); ok || f.remote.runs != 1 || f.remote.other != 0 {
+		t.Fatal("pending was not consumed once, or another provider ran")
+	}
+	actual, err := f.store.Get(ctx, next.ID)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var result Result
+	if err := json.Unmarshal(actual.Payload, &result); err != nil {
+		t.Fatal(err)
+	}
+	if actual.Status != contracttask.StatusFailed || result.PreviousTaskID != f.r.LatestTaskID || result.BootstrapContinuation == nil || result.BootstrapContinuation.PreviousTaskID != f.r.LatestTaskID || !result.BootstrapContinuation.Attempt.Attempted || result.BootstrapContinuation.Result == nil || result.BootstrapContinuation.Result.Outcome != "unknown" {
+		t.Fatal("new Task lost the current attempt or its unknown result")
+	}
+	if _, err := f.service.ResumeDDTask(ctx, next.ID, ResumeOptions{Confirm: true}); err == nil {
+		t.Fatal("new unknown attempt fell back to an older failed download")
+	}
+	if _, err := f.service.ResumeDDTask(ctx, f.r.LatestTaskID, ResumeOptions{Confirm: true}); err == nil {
+		t.Fatal("former latest Task was admitted again")
+	}
+	after := ddSourceRows(t, f.db)
+	assertDDSourceRowsRetained(t, before, after)
+	if len(after["tasks"])-len(before["tasks"]) != 1 || len(after["task_logs"])-len(before["task_logs"]) != 2 {
+		t.Fatal("one resumed Task did not produce its exact normal Task/log delta")
+	}
+	persisted, err := f.service.readRecord(f.r.RootTaskID)
+	if err != nil || !reflect.DeepEqual(persisted.Bootstrap, f.r.Bootstrap) || !reflect.DeepEqual(persisted.Result.Attempts, f.r.Result.Attempts) || !reflect.DeepEqual(persisted.Initial, f.r.Initial) || !reflect.DeepEqual(persisted.Management, f.r.Management) || persisted.RootTaskID != f.r.RootTaskID || persisted.InstallationID != f.r.InstallationID || persisted.Trust != f.r.Trust || persisted.PreparationAttempted != f.r.PreparationAttempted || persisted.ImportAttempted != f.r.ImportAttempted || !reflect.DeepEqual(persisted.Restore, f.r.Restore) {
+		t.Fatal("original Root attempt/receipt or protected steps changed", err)
+	}
+	for _, arch := range []string{"amd64", "arm64"} {
+		for _, item := range []struct {
+			asset bootstrap.Asset
+			file  string
+		}{{f.r.Initial.Release.CLI[arch], "xnode"}, {f.r.Initial.Release.Agent[arch], "xnode-agent"}, {f.r.Initial.CoreAssets[arch], "core.zip"}} {
+			curl := "curl --http1.1 --fail --silent --show-error --location --proto '=https' --proto-redir '=https' " + shellQuote(item.asset.URL) + " -o \"$stage/" + item.file + "\" || fail download_failed\n"
+			digest := "phase=verify-assets\nprintf '%s  %s\\n' " + shellQuote(item.asset.SHA256) + " \"$stage/" + item.file + "\" | sha256sum -c - >/dev/null || fail asset_digest_mismatch\nphase=download\n"
+			if !strings.Contains(f.remote.script, curl+digest) {
+				t.Fatal("real generated script lost HTTP/1.1/HTTPS/frozen asset or immediate digest")
+			}
+		}
+	}
+	path, _ := f.service.recordPath(f.r.RootTaskID)
+	if err := os.WriteFile(filepath.Join(filepath.Dir(path), "generated-bootstrap.sh"), []byte(f.remote.script), 0600); err != nil {
+		t.Fatal(err)
+	}
+	for _, name := range []string{"stdout", "stderr", "result.json"} {
+		old := filepath.Join("node-dd-plans", f.r.RootTaskID, "bootstrap-"+f.r.LatestTaskID, name)
+		expected, err := os.ReadFile(filepath.Join(os.Getenv("XUI_DD_LATEST_SOURCE"), old))
+		if err != nil {
+			t.Fatal(err)
+		}
+		retained, err := os.ReadFile(filepath.Join(f.service.directory, old))
+		if err != nil || !bytes.Equal(expected, retained) {
+			t.Fatal("original latest raw bytes changed", err)
+		}
+	}
+	t.Logf("current Source DB57f/record7603; real fixed Core/full package and all member-B; Resume→pending→LoadAndDelete→execute→ExecutePlan, previous=%s new=%s owner=%s; old7Tasks/18logs and other25 tables retained, delta Task1/log2; one unknown Run stops later reuse; Node OS/SSH are fixtures", f.r.LatestTaskID, next.ID, f.r.RootTaskID)
+}
+
+func TestDDLatestDownloadResumeRejectsUntrustedCurrent(t *testing.T) {
+	for _, tc := range []struct {
+		name        string
+		mutate      func(*ddPreCLIProof)
+		privateOnly bool
+		olderTask   bool
+	}{
+		{name: "operation_unknown", mutate: func(f *ddPreCLIProof) { f.r.BootstrapContinuation.Result.Outcome = "unknown" }},
+		{name: "started", mutate: func(f *ddPreCLIProof) { f.r.BootstrapContinuation.Attempt.Outcome = "started" }},
+		{name: "install", mutate: func(f *ddPreCLIProof) {
+			f.r.BootstrapContinuation.Result.Phase = "install"
+			f.r.BootstrapContinuation.Result.Receipt.Phase = "install"
+		}},
+		{name: "possible_start", mutate: func(f *ddPreCLIProof) {
+			f.r.BootstrapContinuation.Result.Receipt.CompletedActions = []string{"core-start"}
+		}},
+		{name: "missing_receipt", mutate: func(f *ddPreCLIProof) { f.r.BootstrapContinuation.Result.Receipt = nil }},
+		{name: "private_task_mismatch", privateOnly: true, mutate: func(f *ddPreCLIProof) {
+			started := f.r.BootstrapContinuation.Attempt.StartedAt.Add(time.Second)
+			f.r.BootstrapContinuation.Attempt.StartedAt = &started
+		}},
+		{name: "wrong_attempt_id", mutate: func(f *ddPreCLIProof) { f.r.BootstrapContinuation.Attempt.ID = strings.Repeat("f", 32) }},
+		{name: "owner_mismatch", mutate: func(f *ddPreCLIProof) { f.r.Result.Attempts.Bootstrap.ID = strings.Repeat("f", 32) }},
+		{name: "plan_mismatch", mutate: func(f *ddPreCLIProof) { f.r.BootstrapContinuation.Result.PlanID = strings.Repeat("f", 64) }},
+		{name: "complete_plan_mismatch", mutate: func(f *ddPreCLIProof) { f.r.Management.Manifest.Members = nil }},
+		{name: "current_binding_changed", mutate: func(f *ddPreCLIProof) {
+			bindings, err := f.clients.ListBindingsByNode(context.Background(), f.node.node.ID)
+			if err != nil || len(bindings) != 1 {
+				f.t.Fatal("expected the complete current binding", err)
+			}
+			bindings[0].Enabled = false
+			if _, err := f.clients.UpsertBinding(context.Background(), bindings[0]); err != nil {
+				f.t.Fatal(err)
+			}
+		}},
+		{name: "older_task", olderTask: true},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			f := newDDLatestDownloadProof(t)
+			ctx := context.Background()
+			if tc.mutate != nil {
+				tc.mutate(f)
+				if tc.privateOnly {
+					path, _ := f.service.recordPath(f.r.RootTaskID)
+					if err := events.WriteJSON(path, f.r); err != nil {
+						t.Fatal(err)
+					}
+				} else if err := f.service.save(ctx, f.r, 60); err != nil {
+					t.Fatal(err)
+				}
+			}
+			before := ddSourceRows(t, f.db)
+			id := f.r.LatestTaskID
+			if tc.olderTask {
+				id = f.r.BootstrapContinuation.PreviousTaskID
+			}
+			if _, err := f.service.ResumeDDTask(ctx, id, ResumeOptions{Confirm: true}); err == nil {
+				t.Fatal("untrusted current attempt created a new admission")
+			}
+			if !reflect.DeepEqual(before, ddSourceRows(t, f.db)) || f.remote.runs != 0 || f.remote.reads != 0 || f.remote.other != 0 {
+				t.Fatal("rejection changed Source or reached a Node provider")
+			}
+		})
+	}
+}
+
+func TestDDLatestDownloadResumeRestartDoesNotAdmit(t *testing.T) {
+	f := newDDLatestDownloadProof(t)
+	ctx := context.Background()
+	before := ddSourceRows(t, f.db)
+	next, err := f.service.ResumeDDTask(ctx, f.r.LatestTaskID, ResumeOptions{Confirm: true})
+	if err != nil {
+		t.Fatal(err)
+	}
+	select {
+	case <-f.entered:
+	case <-time.After(3 * time.Second):
+		t.Fatal("new Task was not dispatched")
+	}
+	f.dispatcher.Shutdown()
+	f.stopped = true
+	reopened, err := NewService(f.db, f.service.nodes, nil, f.service.trust, f.release, f.remote, f.service.management, f.service.recovery, tasks.NewTaskCreator(f.store), f.store, f.dispatcher)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := reopened.RecoverInterrupted(ctx); err != nil {
+		t.Fatal(err)
+	}
+	if _, ok := reopened.pending.Load(next.ID); ok {
+		t.Fatal("reopen manufactured pending")
+	}
+	if err := reopened.HandleTask(ctx, next); err == nil {
+		t.Fatal("persisted payload entered execute")
+	}
+	if _, err := reopened.ResumeDDTask(ctx, next.ID, ResumeOptions{Confirm: true}); err == nil {
+		t.Fatal("unattempted interrupted continuation became a new request")
+	}
+	if f.remote.runs != 0 || f.remote.other != 0 {
+		t.Fatal("reopen/payload executed a provider")
+	}
+	assertDDSourceRowsRetained(t, before, ddSourceRows(t, f.db))
 }
 
 type ddArtifactTransfer struct {

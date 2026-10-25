@@ -47,7 +47,7 @@ case "$arch" in
 			asset Asset
 			file  string
 		}{{cli, "xnode"}, {agent, "xnode-agent"}, {core, "core.zip"}} {
-			fmt.Fprintf(&b, "curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' %s -o \"$stage/%s\" || fail download_failed\n", shellSingleQuote(item.asset.URL), item.file)
+			fmt.Fprintf(&b, "curl --http1.1 --fail --silent --show-error --location --proto '=https' --proto-redir '=https' %s -o \"$stage/%s\" || fail download_failed\n", shellSingleQuote(item.asset.URL), item.file)
 			fmt.Fprintf(&b, "phase=verify-assets\nprintf '%%s  %%s\\n' %s \"$stage/%s\" | sha256sum -c - >/dev/null || fail asset_digest_mismatch\nphase=download\n", shellSingleQuote(item.asset.SHA256), item.file)
 		}
 		input := map[string]any{"node_id": plan.NodeID, "node_release": plan.Options.NodeRelease, "core": plan.Options.Core, "agent_binary": stage + "/xnode-agent", "agent_sha256": agent.SHA256, "cli_sha256": cli.SHA256, "core_archive": stage + "/core.zip", "core_archive_sha256": core.SHA256, "core_config": plan.CoreConfig, "task_id": taskID, "retry_of": plan.RetryRoot, "plan_id": plan.ID}
