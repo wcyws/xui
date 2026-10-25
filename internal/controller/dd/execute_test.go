@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"reflect"
 	"strings"
 	"testing"
 	"time"
@@ -16,6 +17,50 @@ import (
 	"github.com/wcyws/xui/internal/controller/nodes"
 	"github.com/wcyws/xui/internal/controller/sshtransport"
 )
+
+type ddOutputRunFixture struct {
+	result sshtransport.CommandResult
+	err    error
+	calls  int
+}
+
+func (r *ddOutputRunFixture) Run(context.Context, string, string, []byte) (sshtransport.CommandResult, error) {
+	r.calls++
+	return r.result, r.err
+}
+
+func TestDDBootstrapOutputPreservesRunAndExitKnowledge(t *testing.T) {
+	for _, test := range []struct {
+		name string
+		err  error
+	}{{"known exit", nil}, {"missing transport exit", errors.New("original transport error")}} {
+		t.Run(test.name, func(t *testing.T) {
+			runner := &ddOutputRunFixture{result: sshtransport.CommandResult{Stdout: []byte("raw stdout\x00\n"), Stderr: []byte("raw stderr\xff\n"), ExitCode: 0}, err: test.err}
+			output := &bootstrapOutput{CommandRunner: runner, directory: t.TempDir(), rootID: "root", taskID: "task", planID: "plan"}
+			result, err := output.Run(context.Background(), "node", "/bin/sh -s", []byte("stdin is not evidence"))
+			if !reflect.DeepEqual(result, runner.result) || err != runner.err || output.saveErr != nil || runner.calls != 1 {
+				t.Fatal("private capture changed/repeated the Run")
+			}
+			var metadata struct {
+				ExitCode       *int   `json:"exit_code"`
+				TransportError string `json:"transport_error"`
+			}
+			raw, readErr := os.ReadFile(filepath.Join(output.directory, "result.json"))
+			if readErr != nil {
+				t.Fatal(readErr)
+			}
+			if json.Unmarshal(raw, &metadata) != nil || (metadata.ExitCode == nil) != (test.err != nil) || strings.Contains(string(raw), "stdin is not evidence") {
+				t.Fatal("exit knowledge or stdin privacy differs")
+			}
+			for name, want := range map[string][]byte{"stdout": runner.result.Stdout, "stderr": runner.result.Stderr} {
+				got, err := os.ReadFile(filepath.Join(output.directory, name))
+				if err != nil || !reflect.DeepEqual(got, want) {
+					t.Fatal("raw bytes differ")
+				}
+			}
+		})
+	}
+}
 
 type ddSavedNode struct {
 	node  nodes.Node

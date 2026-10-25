@@ -2,10 +2,13 @@ package dd
 
 import (
 	"context"
+	"crypto/sha256"
 	"encoding/json"
 	"errors"
+	"fmt"
 	"os"
 	"path/filepath"
+	"reflect"
 	"strconv"
 	"strings"
 	"time"
@@ -16,6 +19,7 @@ import (
 	"github.com/wcyws/xui/internal/controller/bootstrap"
 	"github.com/wcyws/xui/internal/controller/credentials"
 	"github.com/wcyws/xui/internal/controller/nodes"
+	"github.com/wcyws/xui/internal/controller/sshtransport"
 	"github.com/wcyws/xui/internal/controller/telemetry"
 	"github.com/wcyws/xui/internal/node/events"
 	"golang.org/x/crypto/ssh"
@@ -75,6 +79,44 @@ func attempt(step *Step) {
 func complete(step *Step) {
 	now := time.Now().UTC()
 	step.Completed, step.Outcome, step.CompletedAt = true, "complete", &now
+}
+
+// bootstrapOutput keeps the actual Run bytes beside this DD's private plan.
+// It records no stdin or authentication and never replaces the Run result.
+type bootstrapOutput struct {
+	bootstrap.CommandRunner
+	directory, rootID, taskID, planID string
+	saveErr                           error
+}
+
+func (r *bootstrapOutput) Run(ctx context.Context, nodeID, command string, stdin []byte) (sshtransport.CommandResult, error) {
+	started := time.Now().UTC()
+	result, runErr := r.CommandRunner.Run(ctx, nodeID, command, stdin)
+	finished := time.Now().UTC()
+	var exit *int
+	var sshExit *ssh.ExitError
+	if runErr == nil || errors.As(runErr, &sshExit) {
+		code := result.ExitCode
+		exit = &code
+	}
+	metadata := map[string]any{
+		"root_task_id": r.rootID, "task_id": r.taskID, "node_id": nodeID, "plan_id": r.planID,
+		"started_at": started, "finished_at": finished, "exit_code": exit, "reported_exit_code": result.ExitCode,
+		"stdout_bytes": len(result.Stdout), "stdout_sha256": fmt.Sprintf("%x", sha256.Sum256(result.Stdout)),
+		"stderr_bytes": len(result.Stderr), "stderr_sha256": fmt.Sprintf("%x", sha256.Sum256(result.Stderr)),
+	}
+	if runErr != nil {
+		metadata["transport_error"] = runErr.Error()
+		metadata["transport_error_type"] = fmt.Sprintf("%T", runErr)
+	}
+	raw, marshalErr := json.Marshal(metadata)
+	r.saveErr = errors.Join(
+		os.WriteFile(filepath.Join(r.directory, "stdout"), result.Stdout, 0600),
+		os.WriteFile(filepath.Join(r.directory, "stderr"), result.Stderr, 0600),
+		marshalErr,
+		os.WriteFile(filepath.Join(r.directory, "result.json"), raw, 0600),
+	)
+	return result, runErr
 }
 
 func (s *Service) phase(ctx context.Context, r *record, phase string, progress int) error {
@@ -291,14 +333,18 @@ func (s *Service) execute(ctx context.Context, a admission) error {
 		return s.fail(ctx, r, "dd.final_system_not_confirmed", "unknown", 40, err)
 	}
 	r.Result.FinalSystem = system
-	if steps.Reboot.Attempted {
+	if steps.Reboot.Attempted && !steps.Reboot.Completed {
 		complete(&steps.Reboot)
 	}
 	if err := s.save(ctx, r, 50); err != nil {
 		return err
 	}
-	if !steps.Bootstrap.Completed {
-		if steps.Bootstrap.Attempted {
+	bootstrapStep := &steps.Bootstrap
+	if r.BootstrapContinuation != nil {
+		bootstrapStep = &r.BootstrapContinuation.Attempt
+	}
+	if !bootstrapStep.Completed {
+		if bootstrapStep.Attempted || (steps.Bootstrap.Attempted && !a.bootstrapContinuation) {
 			return s.fail(ctx, r, "dd.bootstrap_original_unknown", "unknown", 50, errors.New("started Bootstrap is never replayed"))
 		}
 		if _, err := s.admittedNode(ctx, r); err != nil {
@@ -308,18 +354,57 @@ func (s *Service) execute(ctx context.Context, a admission) error {
 		if r.Management != nil {
 			plan = r.Management.Bootstrap
 		}
-		attempt(&steps.Bootstrap)
+		if a.bootstrapContinuation {
+			continuation := r.BootstrapContinuation
+			if continuation == nil || continuation.Attempt.ID != r.LatestTaskID || continuation.PreviousTaskID != r.Result.PreviousTaskID || !bootstrapDownloadFailed(r) {
+				return s.fail(ctx, r, "dd.bootstrap_continuation_mismatch", "unknown", 50, errors.New("original Bootstrap continuation association differs"))
+			}
+			fresh, err := BuildManagementPlan(ctx, node.ID, r.Result.Options.Bootstrap, r.FinalPath, s.directory, s.resolver)
+			if err != nil || !reflect.DeepEqual(fresh, *r.Management) {
+				return s.fail(ctx, r, "dd.bootstrap_continuation_source_changed", "failed", 50, err)
+			}
+			if err := s.recovery.ValidatePackageMembers(ctx, node.ID, fresh.Manifest); err != nil {
+				return s.fail(ctx, r, "dd.members_changed", "failed", 50, err)
+			}
+			// ExecutePlan and the Node installation provider keep the original
+			// root as owner, including a first marker when all paths are absent.
+			plan.RetryRoot = steps.Bootstrap.ID
+		}
+		management := s.management
+		var output *bootstrapOutput
+		if a.bootstrapContinuation {
+			path, pathErr := s.recordPath(r.RootTaskID)
+			if pathErr != nil {
+				return pathErr
+			}
+			directory := filepath.Join(filepath.Dir(path), "bootstrap-"+r.LatestTaskID)
+			if err := os.Mkdir(directory, 0700); err != nil {
+				return s.fail(ctx, r, "dd.bootstrap_output_unavailable", "failed", 50, err)
+			}
+			output = &bootstrapOutput{CommandRunner: s.transport, directory: directory, rootID: r.RootTaskID, taskID: r.LatestTaskID, planID: plan.ID}
+			// Only this inline DD operation decorates the existing transport.
+			// ExecutePlan uses no TaskCreator, queue or second Dispatcher.
+			management = bootstrap.NewService(s.nodes, s.resolver, output, nil, nil, nil)
+		}
+		attempt(bootstrapStep)
 		if err := s.phase(ctx, r, "bootstrap", 50); err != nil {
 			return err
 		}
-		_, err := s.management.ExecutePlan(ctx, steps.Bootstrap.ID, plan, func(value bootstrap.Result, _ int) error {
-			r.Bootstrap = &value
-			steps.Bootstrap.Outcome = value.Outcome
+		_, err := management.ExecutePlan(ctx, steps.Bootstrap.ID, plan, func(value bootstrap.Result, _ int) error {
+			if r.BootstrapContinuation != nil {
+				r.BootstrapContinuation.Result = &value
+			} else {
+				r.Bootstrap = &value
+			}
+			bootstrapStep.Outcome = value.Outcome
 			if value.Outcome == "managed" {
-				complete(&steps.Bootstrap)
+				complete(bootstrapStep)
 			}
 			return s.save(ctx, r, 60)
 		})
+		if output != nil {
+			err = errors.Join(err, output.saveErr)
+		}
 		if err != nil {
 			return s.fail(ctx, r, "dd.bootstrap_not_complete", "unknown", 60, err)
 		}

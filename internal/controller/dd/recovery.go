@@ -8,6 +8,7 @@ import (
 	"errors"
 	"os"
 	"path/filepath"
+	"reflect"
 	"time"
 
 	"github.com/wcyws/xui/internal/contracts/command"
@@ -243,6 +244,11 @@ func (s *Service) readRecord(id string) (*record, error) {
 
 func (s *Service) save(ctx context.Context, r *record, progress int) error {
 	r.Result.Bootstrap, r.Result.Restore = publicBootstrap(r.Bootstrap), publicRestore(r.Restore)
+	if r.BootstrapContinuation != nil {
+		continuation := *r.BootstrapContinuation
+		continuation.Result = publicBootstrap(continuation.Result)
+		r.Result.BootstrapContinuation = &continuation
+	}
 	path, err := s.recordPath(r.RootTaskID)
 	if err != nil {
 		return err
@@ -366,12 +372,16 @@ func (s *Service) enqueue(ctx context.Context, r *record, resume bool) (contract
 			r.Result.Attempts.Restore.ID = task.ID
 		}
 		r.LatestTaskID = task.ID
+		bootstrapContinuation := r.BootstrapContinuation != nil && r.BootstrapContinuation.Attempt.ID == ""
+		if bootstrapContinuation {
+			r.BootstrapContinuation.Attempt.ID = task.ID
+		}
 		if err := s.save(ctx, r, 0); err != nil {
 			return task, err
 		}
 		task, err = s.store.Get(ctx, task.ID)
 		if err == nil {
-			s.pending.Store(task.ID, admission{plan: r, resume: resume})
+			s.pending.Store(task.ID, admission{plan: r, resume: resume, bootstrapContinuation: bootstrapContinuation})
 		}
 		return task, err
 	})
@@ -431,6 +441,32 @@ func canForce(r *record) bool {
 	return a.Capture.Outcome == "failed" && !a.Freeze.Attempted && !a.Prepare.Attempted && !a.Reboot.Attempted && !a.Bootstrap.Attempted && !a.Restore.Attempted && r.FinalPath == ""
 }
 
+func bootstrapDownloadFailed(r *record) bool {
+	step, result := r.Result.Attempts.Bootstrap, r.Bootstrap
+	if !step.Attempted || step.Completed || step.Outcome != "failed" || step.ID != r.RootTaskID || r.InstallationID == "" || r.Management == nil || r.FinalPath == "" || r.Result.WithoutBackup || result == nil || result.Receipt == nil {
+		return false
+	}
+	steps, system := r.Result.Attempts, r.Result.FinalSystem
+	if !steps.Capture.Completed || !steps.Freeze.Completed || !steps.Prepare.Completed || !steps.Reboot.Completed || system == nil || system.InstallationID != r.InstallationID || system.NodeID != r.Result.NodeID {
+		return false
+	}
+	plan, receipt := r.Management.Bootstrap, result.Receipt
+	if plan.NodeID != r.Result.NodeID || plan.ID != r.Initial.ID || result.NodeID != plan.NodeID || result.PlanID != plan.ID || result.NodeRelease != plan.Release.Tag || result.SourceCommit != plan.Release.Commit || result.MetadataCommit != plan.Release.MetadataCommit || result.ReleaseID != plan.Release.ID || (result.RetryRoot != "" && result.RetryRoot != step.ID) || result.Outcome != "failed" || result.Phase != "download" || result.ErrorCode != "download_failed" {
+		return false
+	}
+	// The original download script emits only these three fields. Empty
+	// Node/architecture fields are valid; association comes from the DD and
+	// frozen Bootstrap result, not invented historical receipt data.
+	return receipt.Outcome == "failed" && receipt.Phase == "download" && receipt.ErrorCode == "download_failed" &&
+		(receipt.NodeID == "" || receipt.NodeID == plan.NodeID) &&
+		(receipt.Arch == "" || receipt.Arch == r.Management.Manifest.Architecture) &&
+		(receipt.NodeRelease == "" || receipt.NodeRelease == plan.Release.Tag) &&
+		(receipt.CoreType == "" || receipt.CoreType == plan.Options.Core.Type) &&
+		(receipt.CoreVersion == "" || receipt.CoreVersion == plan.Options.Core.Version) &&
+		len(receipt.CompletedActions) == 0 && receipt.CoreBootID == "" && receipt.Health == nil &&
+		receipt.HealthRequestID == "" && receipt.SnapshotRequestID == "" && len(receipt.Snapshot) == 0
+}
+
 // ResumeDDTask creates a new original nine-field Task only after a new explicit
 // confirmation and current target/trust/source/member checks. Persisted facts
 // can rule out replay, but cannot re-create a pending handler admission.
@@ -485,6 +521,24 @@ func (s *Service) ResumeDDTask(ctx context.Context, taskID string, options Resum
 		if err := s.recovery.ValidatePackageMembers(ctx, node.ID, plan.Manifest); err != nil {
 			return contracttask.Task{}, derrors.New(derrors.CodeConflict, "current DD package members or service bindings differ")
 		}
+		if r.Result.Attempts.Bootstrap.Attempted && !r.Result.Attempts.Bootstrap.Completed && (!reflect.DeepEqual(fresh, r.Initial) || !reflect.DeepEqual(plan, *r.Management)) {
+			return contracttask.Task{}, derrors.New(derrors.CodeConflict, "original DD Bootstrap source differs from the freshly validated complete plan")
+		}
+	}
+	bootstrapContinuation := false
+	if r.Result.Attempts.Bootstrap.Attempted && !r.Result.Attempts.Bootstrap.Completed {
+		if r.BootstrapContinuation != nil {
+			if !r.BootstrapContinuation.Attempt.Completed || r.BootstrapContinuation.Result == nil || r.BootstrapContinuation.Result.Outcome != "managed" {
+				return contracttask.Task{}, derrors.New(derrors.CodeConflict, "the admitted Bootstrap continuation cannot be replayed")
+			}
+		} else {
+			owner, ownerErr := s.store.Get(ctx, r.Result.Attempts.Bootstrap.ID)
+			var original Result
+			if !bootstrapDownloadFailed(r) || !reflect.DeepEqual(previous.Bootstrap, publicBootstrap(r.Bootstrap)) || !reflect.DeepEqual(previous.Attempts.Bootstrap, r.Result.Attempts.Bootstrap) || previous.NodeID != node.ID || ownerErr != nil || owner.Kind != TaskKind || owner.NodeID == nil || *owner.NodeID != node.ID || json.Unmarshal(owner.Payload, &original) != nil || original.RootTaskID != r.RootTaskID || original.NodeID != node.ID || original.InstallationID != r.InstallationID || original.Management.PlanID != fresh.ID {
+				return contracttask.Task{}, derrors.New(derrors.CodeConflict, "only a matching original pre-CLI failed download permits a new Bootstrap admission")
+			}
+			bootstrapContinuation = true
+		}
 	}
 	if err := s.transport.CloseConnection(node.ID); err != nil {
 		return contracttask.Task{}, err
@@ -495,6 +549,9 @@ func (s *Service) ResumeDDTask(ctx context.Context, taskID string, options Resum
 		return contracttask.Task{}, err
 	}
 	r.Trust = trust
+	if bootstrapContinuation {
+		r.BootstrapContinuation = &BootstrapContinuation{PreviousTaskID: task.ID}
+	}
 	r.Result.WithoutBackup = r.Result.WithoutBackup || options.ContinueWithoutBackup
 	r.Result.PreviousTaskID, r.Result.Outcome, r.Result.ErrorCode = task.ID, "queued", ""
 	next, err := s.enqueue(ctx, r, true)

@@ -3,17 +3,597 @@ package dd
 import (
 	"context"
 	"crypto/sha256"
+	"database/sql"
 	"encoding/hex"
 	"encoding/json"
 	"errors"
+	"fmt"
+	"io"
 	"os"
 	"path/filepath"
+	"reflect"
+	"strings"
 	"testing"
+	"time"
 
+	"github.com/wcyws/xui/internal/contracts/bundle"
 	contracttask "github.com/wcyws/xui/internal/contracts/task"
+	"github.com/wcyws/xui/internal/contracts/trafficpolicy"
+	"github.com/wcyws/xui/internal/controller/backup"
 	"github.com/wcyws/xui/internal/controller/bootstrap"
+	"github.com/wcyws/xui/internal/controller/clients"
 	"github.com/wcyws/xui/internal/controller/sshtransport"
+	storeclients "github.com/wcyws/xui/internal/controller/store/clients"
+	storecore "github.com/wcyws/xui/internal/controller/store/core"
+	storetasks "github.com/wcyws/xui/internal/controller/store/tasks"
+	storetraffic "github.com/wcyws/xui/internal/controller/store/traffic"
+	"github.com/wcyws/xui/internal/controller/tasks"
+	"github.com/wcyws/xui/internal/controller/traffic"
+	"github.com/wcyws/xui/internal/node/deploy"
+	"github.com/wcyws/xui/internal/node/events"
+	"github.com/wcyws/xui/internal/node/install"
+	nodecore "github.com/wcyws/xui/internal/node/state/core"
+	"github.com/wcyws/xui/internal/node/state/slots"
+	"github.com/wcyws/xui/internal/node/xray"
+	clientmigrations "github.com/wcyws/xui/migrations/controller/clients"
+	nodemigrations "github.com/wcyws/xui/migrations/controller/nodes"
+	taskmigrations "github.com/wcyws/xui/migrations/controller/tasks"
+	trafficmigrations "github.com/wcyws/xui/migrations/controller/traffic"
 )
+
+const ddPreCLICoreFixture = "DD pre-CLI synthetic Core fixture; never executed\n"
+
+func ddPreCLIDirectory(t *testing.T) string {
+	t.Helper()
+	if base := os.Getenv("XUI_DD_PRECLI_PROOF_DIRECTORY"); base != "" {
+		dir, err := os.MkdirTemp(base, "fixture-")
+		if err != nil {
+			t.Fatal(err)
+		}
+		t.Logf("private synthetic fixture: %s", dir)
+		return dir
+	}
+	return t.TempDir()
+}
+
+type ddPreCLIRelease struct{ value bootstrap.Release }
+
+func (r *ddPreCLIRelease) Resolve(context.Context, string) (bootstrap.Release, error) {
+	return r.value, nil
+}
+
+// This fixture uses the real SQLite repositories, complete package validator,
+// Task creator/Dispatcher and inline ExecutePlan. Only the Node's OS/SSH reply
+// and immutable Core digest leaf are fixtures; no binary or shell is executed.
+type ddPreCLIProof struct {
+	t                              *testing.T
+	db                             *sql.DB
+	service                        *Service
+	store                          *storetasks.Repository
+	clients                        *storeclients.Repository
+	policy                         *storetraffic.Repository
+	node                           ddSavedNode
+	release                        *ddPreCLIRelease
+	remote                         *ddPreCLINode
+	r                              *record
+	originalRoot, originalPrevious contracttask.Task
+	dispatcher                     *tasks.Dispatcher
+	entered, proceed, finished     chan struct{}
+	stopped                        bool
+}
+
+type ddPreCLINode struct {
+	proof              *ddPreCLIProof
+	root               string
+	runs, reads, other int
+}
+
+func (n *ddPreCLINode) CloseConnection(string) error { return nil }
+func (n *ddPreCLINode) Download(context.Context, string, string, string) (sshtransport.TransferResult, error) {
+	n.other++
+	return sshtransport.TransferResult{}, errors.New("fixture forbids recovery/download transfer")
+}
+func (n *ddPreCLINode) Run(_ context.Context, nodeID, command string, stdin []byte) (sshtransport.CommandResult, error) {
+	f := n.proof
+	if nodeID != f.node.node.ID {
+		f.t.Fatal("provider received a different Node")
+	}
+	if command == "/bin/sh -s" && strings.Contains(string(stdin), "XUI_DD_TARGET") {
+		n.reads++
+		return sshtransport.CommandResult{Stdout: []byte("XUI_DD_TARGET\t13\tamd64\t/dev/vda\tfixture-disk\t/dev/vda1\tfinal-boot\tBIOS\n")}, nil
+	}
+	if command == "cat /var/lib/xui/dd-installation.json" {
+		raw, _ := json.Marshal(installationMarker{InstallationID: f.r.InstallationID, NodeID: nodeID, OSVersion: "13", Architecture: "amd64", Disk: "/dev/vda", InstallerCommit: InstallerCommit})
+		return sshtransport.CommandResult{Stdout: raw}, nil
+	}
+	if command == "/bin/sh -s" && strings.Contains(string(stdin), "phase=download") {
+		n.runs++
+		if n.runs != 1 {
+			f.t.Fatal("Bootstrap provider called twice")
+		}
+		parts := strings.Split(string(stdin), "<<'XUI_FROZEN_INPUT'\n")
+		if len(parts) != 3 {
+			f.t.Fatal("not the production two-architecture Bootstrap script")
+		}
+		var input struct {
+			TaskID  string `json:"task_id"`
+			RetryOf string `json:"retry_of"`
+			PlanID  string `json:"plan_id"`
+			NodeID  string `json:"node_id"`
+		}
+		if err := json.Unmarshal([]byte(strings.Split(parts[1], "\nXUI_FROZEN_INPUT")[0]), &input); err != nil {
+			f.t.Fatal(err)
+		}
+		if input.TaskID != f.r.RootTaskID || input.RetryOf != f.r.RootTaskID || input.PlanID != f.r.Initial.ID || input.NodeID != nodeID {
+			f.t.Fatalf("installation owner/source changed: %+v", input)
+		}
+		persisted, err := f.service.readRecord(f.r.RootTaskID)
+		if err != nil || persisted.BootstrapContinuation == nil || !persisted.BootstrapContinuation.Attempt.Attempted || persisted.BootstrapContinuation.Attempt.ID != persisted.LatestTaskID || persisted.BootstrapContinuation.PreviousTaskID != f.originalPrevious.ID || !reflect.DeepEqual(persisted.Bootstrap, f.r.Bootstrap) || !reflect.DeepEqual(persisted.Result.Attempts.Bootstrap, f.r.Result.Attempts.Bootstrap) {
+			f.t.Fatalf("new attempt was not durable before Run, or old history changed: %v", err)
+		}
+		owner, err := install.BeginBootstrap(n.root, input.TaskID, input.RetryOf, input.NodeID, input.PlanID)
+		if err != nil {
+			f.t.Fatal(err)
+		}
+		if owner.TaskID != f.r.RootTaskID || owner.Started {
+			f.t.Fatal("actual Node provider lost the original owner")
+		}
+		owner.Close()
+		return sshtransport.CommandResult{Stdout: []byte(`{"outcome":`), Stderr: []byte("fixture lost transport\x00raw\n"), ExitCode: 0}, io.ErrUnexpectedEOF
+	}
+	n.other++
+	return sshtransport.CommandResult{}, errors.New("fixture forbids OS prepare/reboot/freeze/install/import")
+}
+
+func ddPreCLIHash(raw []byte) string { sum := sha256.Sum256(raw); return hex.EncodeToString(sum[:]) }
+
+func newDDPreCLIProof(t *testing.T) *ddPreCLIProof {
+	t.Helper()
+	digest, _ := xray.TrustedCoreDigest("26.9.9", "amd64")
+	if digest != ddPreCLIHash([]byte(ddPreCLICoreFixture)) {
+		if os.Getenv("XUI_DD_PRECLI_SYNTHETIC_CORE") == "1" {
+			t.Fatal("declared Core fixture overlay is missing or differs")
+		}
+		t.Skip("requires the explicit local synthetic Core digest overlay; no download or installed Core is used")
+	}
+	ctx := context.Background()
+	f := &ddPreCLIProof{t: t, node: ddUnchangedTrust(), entered: make(chan struct{}), proceed: make(chan struct{}), finished: make(chan struct{})}
+	var err error
+	f.db, err = sql.Open("sqlite", filepath.Join(ddPreCLIDirectory(t), "controller.db"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	f.db.SetMaxOpenConns(1)
+	t.Cleanup(func() {
+		if f.dispatcher != nil && !f.stopped {
+			f.dispatcher.Shutdown()
+		}
+		f.db.Close()
+	})
+	definitions := append(taskmigrations.Definitions(), nodemigrations.Definitions()...)
+	definitions = append(definitions, clientmigrations.Definitions()...)
+	definitions = append(definitions, trafficmigrations.Definitions()...)
+	if _, err := storecore.NewMigrator(f.db, definitions).Migrate(ctx); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := f.db.Exec(`INSERT INTO nodes(id,alias,host,ssh_port,credential_id,created_at,updated_at) VALUES(?,?,?,?,?,?,?)`, f.node.node.ID, "fixture", f.node.node.Host, 22, f.node.node.CredentialID, "2026-01-01T00:00:00Z", "2026-01-01T00:00:00Z"); err != nil {
+		t.Fatal(err)
+	}
+	tx := storecore.NewTransactor(f.db)
+	f.store, f.clients, f.policy = storetasks.NewRepository(f.db, tx), storeclients.NewRepository(f.db, tx), storetraffic.NewRepository(f.db)
+	if _, err := f.clients.Create(ctx, clients.GlobalClient{ID: "fixture-client", Name: "fixture", Email: "fixture@invalid", VLESSUUID: "fixture-auth", HY2Auth: "fixture-hy2", XrayUserStatIdentity: "fixture-stat"}); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := f.clients.UpsertBinding(ctx, clients.NodeClientBinding{NodeID: f.node.node.ID, ClientID: "fixture-client", InboundIDs: []string{"fixture-inbound"}, Enabled: true}); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := f.policy.PutClientPolicy(ctx, traffic.GlobalClientPolicy{ClientID: "fixture-client", Enabled: false}); err != nil {
+		t.Fatal(err)
+	}
+	cli, agent := []byte("synthetic CLI; never executed"), []byte("synthetic Agent; never executed")
+	f.release = &ddPreCLIRelease{value: bootstrap.Release{Tag: "v0.1.5", Commit: strings.Repeat("c", 40), MetadataCommit: strings.Repeat("d", 40), ID: 7, CLI: map[string]bootstrap.Asset{}, Agent: map[string]bootstrap.Asset{}}}
+	for _, arch := range []string{"amd64", "arm64"} {
+		f.release.value.CLI[arch] = bootstrap.Asset{Name: "xnode-" + arch, URL: "https://fixture.invalid/xnode-" + arch, SHA256: ddPreCLIHash(cli), Size: int64(len(cli)), ID: 11}
+		f.release.value.Agent[arch] = bootstrap.Asset{Name: "xnode-agent-" + arch, URL: "https://fixture.invalid/xnode-agent-" + arch, SHA256: ddPreCLIHash(agent), Size: int64(len(agent)), ID: 12}
+	}
+	options := Options{OSVersion: "13", TargetDisk: "/dev/vda", Confirm: true, Bootstrap: bootstrap.Options{NodeRelease: "v0.1.5", Core: bootstrap.CoreOptions{Type: "xray", Version: "26.9.9", APIAddress: "127.0.0.1:10085"}}}
+	initial, err := bootstrap.BuildReinstallPlan(ctx, f.node.node.ID, options.Bootstrap, f.release)
+	if err != nil {
+		t.Fatal(err)
+	}
+	packagePath := ddPreCLIPackage(t, f.node.node.ID, initial, cli, agent)
+	management, err := BuildManagementPlan(ctx, f.node.node.ID, options.Bootstrap, packagePath, ddPreCLIDirectory(t), f.release)
+	if err != nil {
+		t.Fatal(err)
+	}
+	root, previous, installation := strings.Repeat("a", 32), strings.Repeat("b", 32), strings.Repeat("e", 32)
+	started := time.Date(2026, 1, 1, 0, 0, 0, 0, time.UTC)
+	completed := Step{ID: root, Attempted: true, Completed: true, Outcome: "complete", StartedAt: &started, CompletedAt: &started}
+	oldBootstrap := &bootstrap.Result{NodeID: f.node.node.ID, NodeRelease: initial.Release.Tag, SourceCommit: initial.Release.Commit, MetadataCommit: initial.Release.MetadataCommit, ReleaseID: initial.Release.ID, PlanID: initial.ID, Outcome: "failed", Phase: "download", ErrorCode: "download_failed", Receipt: &bootstrap.Receipt{Outcome: "failed", Phase: "download", ErrorCode: "download_failed"}}
+	f.r = &record{RootTaskID: root, LatestTaskID: previous, InstallationID: installation, Initial: initial, Management: &management, FinalPath: packagePath, Trust: f.node.trust, Bootstrap: oldBootstrap,
+		Result: Result{RootTaskID: root, NodeID: f.node.node.ID, InstallationID: installation, Options: options, Outcome: "unknown", Phase: "bootstrap", Bootstrap: publicBootstrap(oldBootstrap), Management: ManagementSummary{PlanID: initial.ID},
+			Target:      Target{NodeID: f.node.node.ID, Endpoint: f.node.trust.Endpoint, CredentialID: f.node.node.CredentialID, OSVersion: "12", Architecture: "amd64", Disk: "/dev/vda", DiskID: "fixture-disk", RootDevice: "/dev/vda1", BootID: "old-boot", Firmware: "BIOS"},
+			Attempts:    Attempts{Capture: completed, Freeze: completed, Prepare: completed, Reboot: completed, Bootstrap: Step{ID: root, Attempted: true, Outcome: "failed", StartedAt: &started}, Restore: Step{ID: previous}},
+			FinalSystem: &FinalSystem{InstallationID: installation, NodeID: f.node.node.ID, OSVersion: "13", Architecture: "amd64", Disk: "/dev/vda", BootID: "final-boot", InstallerCommit: InstallerCommit}}}
+	registry := tasks.NewHandlerRegistry()
+	f.dispatcher = tasks.NewDispatcher(tasks.NewTaskRunner(f.store, registry))
+	f.remote = &ddPreCLINode{proof: f, root: ddPreCLIDirectory(t)}
+	if err := os.Mkdir(filepath.Join(f.remote.root, "run"), 0700); err != nil {
+		t.Fatal(err)
+	}
+	recovery := backup.NewNodeRecoveryService(f.db, nil, f.clients, nil, nil, traffic.NewClientEligibilityService(f.policy, storetraffic.NewContributionRepository(f.db)), nil, nil, nil)
+	f.service, err = NewService(f.db, f.node, nil, f.node, f.release, f.remote, bootstrap.NewService(f.node, f.release, f.remote, nil, nil, nil), recovery, tasks.NewTaskCreator(f.store), f.store, f.dispatcher)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := registry.RegisterHandler(TaskKind, func(ctx context.Context, task contracttask.Task) error {
+		defer close(f.finished)
+		close(f.entered)
+		select {
+		case <-f.proceed:
+			return f.service.HandleTask(ctx, task)
+		case <-ctx.Done():
+			return ctx.Err()
+		}
+	}); err != nil {
+		t.Fatal(err)
+	}
+	f.dispatcher.Start(ctx)
+	original := Result{RootTaskID: root, NodeID: f.node.node.ID, InstallationID: installation, Options: options, Target: f.r.Result.Target, Management: f.r.Result.Management, Phase: "wait-system", Outcome: "unknown", Attempts: Attempts{Prepare: completed, Reboot: completed}}
+	for _, item := range []struct {
+		id     string
+		result Result
+	}{{root, original}, {previous, f.r.Result}} {
+		raw, _ := json.Marshal(item.result)
+		if _, err := f.store.Create(ctx, contracttask.Task{ID: item.id, Kind: TaskKind, NodeID: &f.node.node.ID, Payload: raw, Status: contracttask.StatusQueued}); err != nil {
+			t.Fatal(err)
+		}
+		if _, err := f.store.UpdateStatus(ctx, item.id, contracttask.StatusFailed, item.result.Phase, 40); err != nil {
+			t.Fatal(err)
+		}
+	}
+	f.originalRoot, _ = f.store.Get(ctx, root)
+	f.originalPrevious, _ = f.store.Get(ctx, previous)
+	path, _ := f.service.recordPath(root)
+	if err := os.MkdirAll(filepath.Dir(path), 0700); err != nil {
+		t.Fatal(err)
+	}
+	if err := events.WriteJSON(path, f.r); err != nil {
+		t.Fatal(err)
+	}
+	return f
+}
+
+func ddPreCLIPackage(t *testing.T, nodeID string, plan bootstrap.Plan, cli, agent []byte) string {
+	t.Helper()
+	ctx := context.Background()
+	dir := ddPreCLIDirectory(t)
+	core := xray.ConfiguredCore{Binary: "/opt/xui/cores/xray/26.9.9/xray", ConfigPath: "/etc/xui/core/config.json"}
+	config := json.RawMessage(`{"inbounds":[{"tag":"fixture-in","protocol":"vless","settings":{"clients":[{"id":"fixture-auth","email":"fixture-stat"}]}}],"outbounds":[{"tag":"direct","protocol":"freedom"}]}`)
+	zero := int64(0)
+	policy, err := json.Marshal(trafficpolicy.TrafficPolicyDocument{NodeUsageMode: trafficpolicy.NodeUsageModeMaxInOut, ClientIdentities: []trafficpolicy.ClientTrafficIdentity{{ClientID: "fixture-client", XrayUserStatIdentity: "fixture-stat"}}, InboundIdentities: []trafficpolicy.TaggedTrafficIdentity{{ObjectID: "fixture-inbound", XrayTag: "fixture-in"}}, NodeQuotaBytes: &zero, ClientEligibilities: []trafficpolicy.ClientEligibility{{ClientID: "fixture-client", Eligible: true}}, InboundMemberships: []trafficpolicy.InboundMembership{{InboundID: "fixture-inbound", Protocol: "vless", ClientIDs: []string{"fixture-client"}}}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	source := deploy.CurrentBundleConfig{NodeID: nodeID, RevisionID: "fixture-revision", CoreType: "xray", CoreVersion: "26.9.9", Core: core, CompleteConfig: config, TrafficPolicyJSON: policy}
+	b := bundle.NewBundle(bundle.Manifest{SchemaVersion: bundle.SchemaVersionV2, NodeID: nodeID, RevisionID: source.RevisionID, CoreType: "xray", CoreVersion: "26.9.9"})
+	if err := b.AddComponent(bundle.ComponentDescriptor{Name: "core", Kind: bundle.KindCoreConfig, JSON: config}); err != nil {
+		t.Fatal(err)
+	}
+	if err := b.AddComponent(bundle.ComponentDescriptor{Name: "policy", Kind: bundle.KindTrafficPolicy, JSON: policy}); err != nil {
+		t.Fatal(err)
+	}
+	bundleRaw, err := json.Marshal(b)
+	if err != nil {
+		t.Fatal(err)
+	}
+	dbPath := filepath.Join(dir, "node.db")
+	db, err := nodecore.OpenStateDB(dbPath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := nodecore.MigrateStateDB(db); err != nil {
+		t.Fatal(err)
+	}
+	if err := nodecore.NewMetaRepository(db).SetMeta(nodecore.NodeIDMetaKey, nodeID); err != nil {
+		t.Fatal(err)
+	}
+	if err := slots.NewRunningConfigRepo(db).Upsert(slots.RunningConfigState{RequestedRevisionID: source.RevisionID, RunningRevisionID: source.RevisionID, CoreType: "xray", CoreVersion: "26.9.9", BinaryPath: core.Binary, ConfigPath: core.ConfigPath, RuntimeState: bundle.RuntimeStateApplied, Status: bundle.StatusSucceeded}); err != nil {
+		t.Fatal(err)
+	}
+	schema, err := nodecore.ReadNodeSchema(ctx, db)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := db.Close(); err != nil {
+		t.Fatal(err)
+	}
+	dbRaw, err := os.ReadFile(dbPath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	unit, err := install.RenderXrayUnit(core.Binary, core.ConfigPath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	agentUnit := install.RenderAgentUnit(install.AgentUnitSpec{User: "root", WantsCore: true})
+	layout := events.RuntimeLayout{StateDBPath: "/var/lib/xui/state.db", AgentConfigPath: "/etc/xui/agent/config.json", APIAddress: "127.0.0.1:10085", Core: core, CLIBinary: "/usr/local/bin/xnode", AgentBinary: "/usr/local/bin/xnode-agent", ServiceFiles: []string{"/etc/systemd/system/xray.service", "/etc/systemd/system/xnode-agent.service"}}
+	members, err := events.PackageMembers(source)
+	if err != nil {
+		t.Fatal(err)
+	}
+	services, err := events.PackageServices(source)
+	if err != nil {
+		t.Fatal(err)
+	}
+	stamp := time.Date(2026, 1, 1, 0, 0, 0, 0, time.UTC)
+	pack := &events.RuntimePackage{Directory: dir, Database: dbPath, Manifest: events.RuntimeManifest{Format: events.NodePackageFormat, NodeID: nodeID, Architecture: "amd64", CreatedAt: stamp, CutAt: stamp, CoreStoppedAt: stamp, AgentVersion: "xnode-agent v0.1.5", CLIVersion: "xnode v0.1.5", CoreVersion: "26.9.9", RevisionID: source.RevisionID, Layout: layout, Schema: schema, Members: members, Services: services, ContainsSensitiveData: true}}
+	files := []struct {
+		path, purpose string
+		raw           []byte
+		mode          uint32
+	}{
+		{layout.StateDBPath, "database", dbRaw, 0600}, {layout.AgentConfigPath, "agent-config", plan.AgentConfig, 0600}, {core.ConfigPath, "config", config, 0600},
+		{layout.StateDBPath + ".bundles/" + hex.EncodeToString([]byte(source.RevisionID)) + ".json", "source", bundleRaw, 0600},
+		{layout.CLIBinary, "dependency", cli, 0755}, {layout.AgentBinary, "dependency", agent, 0755}, {core.Binary, "dependency", []byte(ddPreCLICoreFixture), 0755},
+		{layout.ServiceFiles[0], "dependency", []byte(unit.Content), 0644}, {layout.ServiceFiles[1], "dependency", []byte(agentUnit.Content), 0644},
+	}
+	for i, file := range files {
+		name := fmt.Sprintf("files/%06d", i)
+		if i == 0 {
+			name = "node.db"
+		}
+		if err := os.MkdirAll(filepath.Dir(filepath.Join(dir, name)), 0700); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(filepath.Join(dir, name), file.raw, 0600); err != nil {
+			t.Fatal(err)
+		}
+		pack.Manifest.Entries = append(pack.Manifest.Entries, events.PackageEntry{Name: name, Path: file.path, Purpose: file.purpose, SHA256: ddPreCLIHash(file.raw), Size: int64(len(file.raw)), Mode: file.mode})
+	}
+	result, err := events.WriteRuntimePackage(ctx, pack)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return result.Path
+}
+
+func (f *ddPreCLIProof) assertHistory() {
+	f.t.Helper()
+	for _, expected := range []contracttask.Task{f.originalRoot, f.originalPrevious} {
+		actual, err := f.store.Get(context.Background(), expected.ID)
+		if err != nil || !reflect.DeepEqual(actual, expected) {
+			f.t.Fatalf("all-nine-field original Task changed: %s %v", expected.ID, err)
+		}
+	}
+	persisted, err := f.service.readRecord(f.r.RootTaskID)
+	if err != nil || !reflect.DeepEqual(persisted.Bootstrap, f.r.Bootstrap) || !reflect.DeepEqual(persisted.Result.Attempts.Bootstrap, f.r.Result.Attempts.Bootstrap) {
+		f.t.Fatalf("old failed receipt/attempt changed: %v", err)
+	}
+	decision, err := traffic.NewClientEligibilityService(f.policy, storetraffic.NewContributionRepository(f.db)).GetClientEligibility(context.Background(), "fixture-client", time.Now())
+	if err != nil || decision.Eligible || f.remote.other != 0 {
+		f.t.Fatal("current B was filtered/changed or another Node operation ran")
+	}
+}
+
+func TestDDPreCLIResumeConsumesOnceAndKeepsUnknownHistory(t *testing.T) {
+	f := newDDPreCLIProof(t)
+	ctx := context.Background()
+	beforeBindings, _ := f.clients.ListBindingsByNode(ctx, f.node.node.ID)
+	beforeB, _ := f.policy.GetClientPolicy(ctx, "fixture-client")
+	if _, err := f.service.ResumeDDTask(ctx, f.originalPrevious.ID, ResumeOptions{}); err == nil {
+		t.Fatal("missing fresh confirmation accepted")
+	}
+	if err := f.service.RecoverInterrupted(ctx); err != nil {
+		t.Fatal(err)
+	}
+	if f.remote.runs != 0 {
+		t.Fatal("GET/startup executed Bootstrap without a request")
+	}
+	next, err := f.service.ResumeDDTask(ctx, f.originalPrevious.ID, ResumeOptions{Confirm: true})
+	if err != nil {
+		t.Fatal(err)
+	}
+	select {
+	case <-f.entered:
+	case <-time.After(3 * time.Second):
+		t.Fatal("real Dispatcher did not dispatch resumed Task")
+	}
+	if next.ID == f.r.RootTaskID || next.ID == f.originalPrevious.ID || next.Kind != TaskKind {
+		t.Fatal("new DD Task association differs")
+	}
+	admitted, ok := f.service.pending.Load(next.ID)
+	if !ok || !admitted.(admission).bootstrapContinuation || admitted.(admission).plan.BootstrapContinuation.Attempt.Attempted {
+		t.Fatal("explicit request did not create a fresh pending admission")
+	}
+	f.assertHistory()
+	close(f.proceed)
+	select {
+	case <-f.finished:
+	case <-time.After(3 * time.Second):
+		t.Fatal("handler did not naturally finish")
+	}
+	f.dispatcher.Shutdown()
+	f.stopped = true
+	if _, ok := f.service.pending.Load(next.ID); ok {
+		t.Fatal("handler did not consume pending")
+	}
+	actual, err := f.store.Get(ctx, next.ID)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var result Result
+	if err := json.Unmarshal(actual.Payload, &result); err != nil {
+		t.Fatal(err)
+	}
+	if actual.Status != contracttask.StatusFailed || result.BootstrapContinuation == nil || result.BootstrapContinuation.Result == nil || result.BootstrapContinuation.Result.Outcome != "unknown" || !result.BootstrapContinuation.Attempt.Attempted || result.BootstrapContinuation.Attempt.Completed || f.remote.runs != 1 {
+		t.Fatalf("new unknown attempt was not preserved: error=%s continuation=%+v", result.ErrorCode, result.BootstrapContinuation)
+	}
+	if _, err := f.service.ResumeDDTask(ctx, next.ID, ResumeOptions{Confirm: true}); err == nil {
+		t.Fatal("unknown new attempt fell back to old failed download")
+	}
+	if _, err := f.service.ResumeDDTask(ctx, f.originalPrevious.ID, ResumeOptions{Confirm: true}); err == nil {
+		t.Fatal("old latest Task was selected again")
+	}
+	f.assertHistory()
+	afterBindings, _ := f.clients.ListBindingsByNode(ctx, f.node.node.ID)
+	afterB, _ := f.policy.GetClientPolicy(ctx, "fixture-client")
+	if !reflect.DeepEqual(beforeBindings, afterBindings) || !reflect.DeepEqual(beforeB, afterB) {
+		t.Fatal("complete current member bindings/B changed")
+	}
+	path, _ := f.service.recordPath(f.r.RootTaskID)
+	directory := filepath.Join(filepath.Dir(path), "bootstrap-"+next.ID)
+	stdout, err := os.ReadFile(filepath.Join(directory, "stdout"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	stderr, err := os.ReadFile(filepath.Join(directory, "stderr"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	var metadata struct {
+		ExitCode       *int   `json:"exit_code"`
+		ReportedExit   int    `json:"reported_exit_code"`
+		TransportError string `json:"transport_error"`
+	}
+	rawMetadata, err := os.ReadFile(filepath.Join(directory, "result.json"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := json.Unmarshal(rawMetadata, &metadata); err != nil {
+		t.Fatal(err)
+	}
+	if string(stdout) != `{"outcome":` || string(stderr) != "fixture lost transport\x00raw\n" || metadata.ExitCode != nil || metadata.ReportedExit != 0 || metadata.TransportError != io.ErrUnexpectedEOF.Error() || strings.Contains(string(actual.Payload), "fixture lost transport") {
+		t.Fatal("original Run bytes/unknown exit were lost or exposed in public Task")
+	}
+	for _, name := range []string{"stdout", "stderr", "result.json"} {
+		info, _ := os.Stat(filepath.Join(directory, name))
+		if info.Mode().Perm() != 0600 {
+			t.Fatal("raw evidence is not private")
+		}
+	}
+	info, _ := os.Stat(directory)
+	if info.Mode().Perm() != 0700 {
+		t.Fatal("raw evidence directory is not private")
+	}
+	t.Log("real Resume→enqueue→LoadAndDelete→execute→ExecutePlan; one original-root Run; durable new association before provider; old two Tasks/receipt/Attempted and all member-B bindings preserved; raw streams exact, transport exit unknown; second requests rejected")
+}
+
+func TestDDPreCLIResumeRejectsUntrustedHistory(t *testing.T) {
+	for _, test := range []struct {
+		name   string
+		mutate func(*ddPreCLIProof)
+	}{
+		{"missing receipt", func(f *ddPreCLIProof) { f.r.Bootstrap.Receipt = nil }},
+		{"operation unknown", func(f *ddPreCLIProof) { f.r.Bootstrap.Outcome = "unknown" }},
+		{"installation phase", func(f *ddPreCLIProof) { f.r.Bootstrap.Phase = "install"; f.r.Bootstrap.Receipt.Phase = "install" }},
+		{"possible service start", func(f *ddPreCLIProof) { f.r.Bootstrap.Receipt.CompletedActions = []string{"core-start"} }},
+		{"result Node mismatch", func(f *ddPreCLIProof) { f.r.Bootstrap.NodeID = "different" }},
+		{"owner mismatch", func(f *ddPreCLIProof) { f.r.Result.Attempts.Bootstrap.ID = strings.Repeat("f", 32) }},
+		{"complete frozen Source differs", func(f *ddPreCLIProof) { f.r.Management.Manifest.Members = nil }},
+		{"missing protected preparation", func(f *ddPreCLIProof) { f.r.Result.Attempts.Prepare.Completed = false }},
+		{"current member disabled", func(f *ddPreCLIProof) {
+			_, err := f.clients.UpsertBinding(context.Background(), clients.NodeClientBinding{NodeID: f.node.node.ID, ClientID: "fixture-client", InboundIDs: []string{"fixture-inbound"}, Enabled: false})
+			if err != nil {
+				f.t.Fatal(err)
+			}
+		}},
+	} {
+		t.Run(test.name, func(t *testing.T) {
+			f := newDDPreCLIProof(t)
+			test.mutate(f)
+			if err := f.service.save(context.Background(), f.r, 40); err != nil {
+				t.Fatal(err)
+			}
+			if _, err := f.service.ResumeDDTask(context.Background(), f.originalPrevious.ID, ResumeOptions{Confirm: true}); err == nil {
+				t.Fatal("untrusted continuation accepted")
+			}
+			if f.remote.runs != 0 || f.remote.reads != 0 || f.remote.other != 0 {
+				t.Fatal("rejected history reached a Node operation")
+			}
+			all, err := f.store.List(context.Background(), contracttask.TaskFilter{Kind: TaskKind})
+			if err != nil || len(all) != 2 {
+				t.Fatal("rejection created a Task")
+			}
+		})
+	}
+}
+
+func TestDDPreCLIResumeRestartCannotRecreatePermission(t *testing.T) {
+	f := newDDPreCLIProof(t)
+	next, err := f.service.ResumeDDTask(context.Background(), f.originalPrevious.ID, ResumeOptions{Confirm: true})
+	if err != nil {
+		t.Fatal(err)
+	}
+	select {
+	case <-f.entered:
+	case <-time.After(3 * time.Second):
+		t.Fatal("Task not dispatched")
+	}
+	f.dispatcher.Shutdown()
+	f.stopped = true
+	// A fresh domain instance has no pending even though the durable association
+	// exists. Startup/GET and an explicit second request cannot rebuild it.
+	restarted, err := NewService(f.db, f.node, nil, f.node, f.release, f.remote, f.service.management, f.service.recovery, tasks.NewTaskCreator(f.store), f.store, f.dispatcher)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := restarted.RecoverInterrupted(context.Background()); err != nil {
+		t.Fatal(err)
+	}
+	if _, ok := restarted.pending.Load(next.ID); ok {
+		t.Fatal("startup reconstructed admission")
+	}
+	if err := restarted.HandleTask(context.Background(), next); err == nil {
+		t.Fatal("persisted Task entered execute without pending")
+	}
+	if _, err := restarted.ResumeDDTask(context.Background(), next.ID, ResumeOptions{Confirm: true}); err == nil {
+		t.Fatal("restart/second request bypassed consumed admission")
+	}
+	if f.remote.runs != 0 || f.remote.other != 0 {
+		t.Fatal("restart executed a provider")
+	}
+	f.assertHistory()
+	t.Log("accepted request lost at process boundary remains a fact only; pending absent, startup and handler zero execution, explicit second request rejected")
+}
+
+func TestDDPreCLIResumeRechecksMembersBeforeBootstrap(t *testing.T) {
+	f := newDDPreCLIProof(t)
+	ctx := context.Background()
+	next, err := f.service.ResumeDDTask(ctx, f.originalPrevious.ID, ResumeOptions{Confirm: true})
+	if err != nil {
+		t.Fatal(err)
+	}
+	select {
+	case <-f.entered:
+	case <-time.After(3 * time.Second):
+		t.Fatal("Task not dispatched")
+	}
+	if _, err := f.clients.UpsertBinding(ctx, clients.NodeClientBinding{NodeID: f.node.node.ID, ClientID: "fixture-client", InboundIDs: []string{"fixture-inbound"}, Enabled: false}); err != nil {
+		t.Fatal(err)
+	}
+	close(f.proceed)
+	select {
+	case <-f.finished:
+	case <-time.After(3 * time.Second):
+		t.Fatal("handler did not naturally finish")
+	}
+	f.dispatcher.Shutdown()
+	f.stopped = true
+	current, err := f.store.Get(ctx, next.ID)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var result Result
+	if err := json.Unmarshal(current.Payload, &result); err != nil {
+		t.Fatal(err)
+	}
+	if current.Status != contracttask.StatusFailed || result.ErrorCode != "dd.members_changed" || result.BootstrapContinuation.Attempt.Attempted || f.remote.runs != 0 {
+		t.Fatal("post-admission member change reached Bootstrap")
+	}
+	f.assertHistory()
+	t.Log("member changed after actual Resume/pending; execute revalidated it before any Bootstrap Run and kept old history")
+}
 
 type ddArtifactTransfer struct {
 	forbiddenReplay

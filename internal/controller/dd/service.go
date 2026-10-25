@@ -154,6 +154,15 @@ type Attempts struct {
 	Restore   Step `json:"restore"`
 }
 
+// BootstrapContinuation records the one explicitly admitted pre-CLI
+// continuation separately from the original Bootstrap attempt and receipt.
+// Its persisted presence is a fact, never permission to run after restart.
+type BootstrapContinuation struct {
+	PreviousTaskID string            `json:"previous_task_id"`
+	Attempt        Step              `json:"attempt"`
+	Result         *bootstrap.Result `json:"result,omitempty"`
+}
+
 type Target struct {
 	NodeID       string `json:"node_id"`
 	Endpoint     string `json:"endpoint"`
@@ -221,51 +230,54 @@ type Verification struct {
 // Result is the only public projection. Private plans, packages, credentials,
 // Node original directories and installer streams never enter a Task.
 type Result struct {
-	NodeID          string             `json:"node_id"`
-	RootTaskID      string             `json:"root_task_id"`
-	PreviousTaskID  string             `json:"previous_task_id,omitempty"`
-	InstallationID  string             `json:"installation_id"`
-	Options         Options            `json:"options"`
-	Outcome         string             `json:"outcome"`
-	Phase           string             `json:"phase"`
-	Attempts        Attempts           `json:"attempts"`
-	Target          Target             `json:"target"`
-	Installer       Reference          `json:"installer"`
-	Management      ManagementSummary  `json:"management"`
-	Preparation     *PreparedInstaller `json:"preparation,omitempty"`
-	EarlyPackage    *PackageSummary    `json:"early_package,omitempty"`
-	FinalPackage    *PackageSummary    `json:"final_package,omitempty"`
-	Freeze          *FreezeSummary     `json:"freeze,omitempty"`
-	FinalSystem     *FinalSystem       `json:"final_system,omitempty"`
-	Bootstrap       *bootstrap.Result  `json:"bootstrap,omitempty"`
-	Restore         *RestoreSummary    `json:"restore,omitempty"`
-	Verification    *Verification      `json:"verification,omitempty"`
-	WithoutBackup   bool               `json:"continue_without_backup"`
-	Continuation    string             `json:"continuation"`
-	ErrorCode       string             `json:"error_code,omitempty"`
-	MissingInterval string             `json:"missing_interval"`
+	NodeID                string                 `json:"node_id"`
+	RootTaskID            string                 `json:"root_task_id"`
+	PreviousTaskID        string                 `json:"previous_task_id,omitempty"`
+	InstallationID        string                 `json:"installation_id"`
+	Options               Options                `json:"options"`
+	Outcome               string                 `json:"outcome"`
+	Phase                 string                 `json:"phase"`
+	Attempts              Attempts               `json:"attempts"`
+	Target                Target                 `json:"target"`
+	Installer             Reference              `json:"installer"`
+	Management            ManagementSummary      `json:"management"`
+	Preparation           *PreparedInstaller     `json:"preparation,omitempty"`
+	EarlyPackage          *PackageSummary        `json:"early_package,omitempty"`
+	FinalPackage          *PackageSummary        `json:"final_package,omitempty"`
+	Freeze                *FreezeSummary         `json:"freeze,omitempty"`
+	FinalSystem           *FinalSystem           `json:"final_system,omitempty"`
+	Bootstrap             *bootstrap.Result      `json:"bootstrap,omitempty"`
+	BootstrapContinuation *BootstrapContinuation `json:"bootstrap_continuation,omitempty"`
+	Restore               *RestoreSummary        `json:"restore,omitempty"`
+	Verification          *Verification          `json:"verification,omitempty"`
+	WithoutBackup         bool                   `json:"continue_without_backup"`
+	Continuation          string                 `json:"continuation"`
+	ErrorCode             string                 `json:"error_code,omitempty"`
+	MissingInterval       string                 `json:"missing_interval"`
 }
 
 type record struct {
-	RootTaskID           string                    `json:"root_task_id"`
-	LatestTaskID         string                    `json:"latest_task_id"`
-	InstallationID       string                    `json:"installation_id"`
-	Initial              bootstrap.Plan            `json:"initial_management"`
-	Management           *ManagementPlan           `json:"management,omitempty"`
-	EarlyPath            string                    `json:"early_path,omitempty"`
-	FinalPath            string                    `json:"final_path,omitempty"`
-	Trust                nodes.SSHTrustSnapshot    `json:"trust"`
-	Result               Result                    `json:"result"`
-	Bootstrap            *bootstrap.Result         `json:"bootstrap_result,omitempty"`
-	Restore              *backup.NodeRestoreResult `json:"restore_result,omitempty"`
-	PreparationAttempted bool                      `json:"restore_preparation_attempted"`
-	ImportAttempted      bool                      `json:"import_attempted"`
-	Artifacts            *installerArtifacts       `json:"installer_artifacts,omitempty"`
+	RootTaskID            string                    `json:"root_task_id"`
+	LatestTaskID          string                    `json:"latest_task_id"`
+	InstallationID        string                    `json:"installation_id"`
+	Initial               bootstrap.Plan            `json:"initial_management"`
+	Management            *ManagementPlan           `json:"management,omitempty"`
+	EarlyPath             string                    `json:"early_path,omitempty"`
+	FinalPath             string                    `json:"final_path,omitempty"`
+	Trust                 nodes.SSHTrustSnapshot    `json:"trust"`
+	Result                Result                    `json:"result"`
+	Bootstrap             *bootstrap.Result         `json:"bootstrap_result,omitempty"`
+	BootstrapContinuation *BootstrapContinuation    `json:"bootstrap_continuation,omitempty"`
+	Restore               *backup.NodeRestoreResult `json:"restore_result,omitempty"`
+	PreparationAttempted  bool                      `json:"restore_preparation_attempted"`
+	ImportAttempted       bool                      `json:"import_attempted"`
+	Artifacts             *installerArtifacts       `json:"installer_artifacts,omitempty"`
 }
 
 type admission struct {
-	plan   *record
-	resume bool
+	plan                  *record
+	resume                bool
+	bootstrapContinuation bool
 }
 
 type Service struct {
