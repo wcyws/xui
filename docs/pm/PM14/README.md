@@ -114,13 +114,15 @@
 
 唯一integrating `PM14-2184`直属稳定`SUPERVISOR`，完整目标仍为正常System单Node整盘确认、完整包/计划持久保存、一次安装重启、真正最终系统识别、现Nodes信任确认、可信匹配管理基础/同Node恢复及首次当前限制。原[#2184](https://github.com/wcyws/xui/issues/2184)、branch `codex/pm14-dd-reinstall-2184`、唯一[Open Draft PR2186](https://github.com/wcyws/xui/pull/2186)保持，完整PM/Worker/DD未delivered/accepted、未合main。完整行为和原v1.3/2552/2566名单保于[原合同](workers/dd-reinstall.md)。
 
-本次新范围唯一权威是 `/work/xui/.local/supervisor-dd-download-diagnosis-20261025/scope-decision-2668.md`；原2668唯一创建对/本任区间/身份理解在同目录`pm14-2668/`，本次capi继任 `01a1703d-9e81-7473-bcc3-366475cc67d5`，直属稳定SUPERVISOR `01a17035-aa5c-7781-8c57-09620232ef33`。本次已实际换绑，旧PM最新turn45对应release且自然completed/errornull/queue0，旧归档独立complete；精确事实分别据该原result与本题native证据，不复用2659/2622创建对或release。自有capi环境、sol/max never/full、assigned cwd/branch和非空turn/持久列表已核，当前出版基线76ed。
+本次新范围唯一权威是 `/work/xui/.local/supervisor-dd-download-diagnosis-20261025/scope-decision-2668.md`；原2668唯一创建对/本任区间/身份理解在同目录`pm14-2668/`，本次capi继任 `01a1703d-9e81-7473-bcc3-366475cc67d5`，直属稳定SUPERVISOR `01a17035-aa5c-7781-8c57-09620232ef33`。本次已实际换绑，旧PM最新turn45对应release且自然completed/errornull/queue0，旧归档独立complete；精确事实分别据该原result与本题native证据，不复用2659/2622创建对或release。自有capi环境、sol/max never/full、assigned cwd/branch和非空turn/持久列表已核，本段范围首次发布1f4f3a5c，本次补已发生的绑定及fresh事实。
 
-唯一Worker `WORKER-PM14-2185` / Issue2185 / 原assigned `worker-pm14-dd-reinstall-2184` 保持；原2657仅一次实际接续至capi `01a1701f-7160-7f83-81d7-2b86b6a5d7be`、旧91归档complete，2657/2658/2665已handle。76ed两doc实际取版已旧PM独立核，本PM亲读其短结论/交回：准确失败阶段、原失败件/exit/双流不可恢复及三冻结native输入与原件一致。该任已到界登记原2672，同任务唯一接续由PM独占，不重建2657/2632或唤醒ended旧任补普通ack。
+唯一Worker `WORKER-PM14-2185` / Issue2185 / 原assigned `worker-pm14-dd-reinstall-2184`保持。原2657仅一次接续至旧capi1f、旧91归档complete，2657/2658/2665已handle；76ed两doc取版已旧PM独立核，本PM亲核其短结论。该任到界原2672已由本PM仅一次创建并实际换绑capi `01a17052-b3cb-7300-a446-a3136ce3a704`；本人亲核actual sol/max never/full、首非空turn/cwd fresh持久列表、1f4f3a5c真实fetch/read/ff及两Git字节/完整SHA，原2672及takeover2679已handle。旧1f对应自然completed/errornull/queue0及archive complete分别取证；唯一本次创建对在PM `.local/dd-reinstall/diagnostic2668/worker-successor2672/`，实际身份理解/取版/执行材料只在Worker `download-only2668/`。不重建旧对象或唤醒ended旧任补普通ack。
 
 本任区间只到一次**当前download-only**结果或无法进入的具体缺项/下一解除owner交清。PM发布原两文档当前段，核Worker实际fetch/read/integrate；fresh同Node/installation/Trust3、boot/disk/network、curl/默认CA/容量、完整Source全部members-B/九保全/原件/H-R和单writer，Close PM只读连接后才签唯一新grant。产品代码全部只读，PM仅本题`diagnostic2668/`和原接续材料、原两文档/Issue事实，同唯一PR发布；Worker仅本题`download-only2668/`新材料。
 
 现场至多一轮：独占新0700 stage `/var/tmp/xui-dd-download-diagnosis2668`，已存在即冲突不覆盖；按`diagnostic2659/retained-facts.json`原冻结CLI→Agent→Core URL/digest和H21a原curl参数，每件至多一次，立即原digest校验后才下一件；首curl或digest失败即止，三件结束也止。逐件原exit/stdout/stderr及digest exit/双流/size/hash/time0600私存；SSH缺退出保持unknown，外层exit不冒curl码。PM独立核实际命令/原双流与metadata、Source前后保持，不做第二轮下载；取回并核原件后明确交回本stage，不清旧保全。
+
+本PM已以原真实认证/Trust provider fresh核：55项原件全部匹配；完整9entries/全部1member-B/全部bindings-currentB、Node/Trust3/原包/H-R/plan同，current latestTask核已保留b167。目标installation/boot/vda/disk/network同，原curl/默认CA齐备，stage absent，可用约4.1GB；PM只读SQL/SSH已Close，Source FD holder、32185 listener、本地到原Node连接为空。Source/保全经PM读后55项再次全同，十provider仍H21a。证据在本PM `diagnostic2668/`；当前等待唯一Worker可运行原命令/双流材料，未签新grant、下载0。
 
 本段APT、Controller启动、ExecutePlan、CLI安装、Bootstrap/DDTask、POST、CAS、prepare/reboot/import均0，不运行下载binary、不改URL/代理/CA/策略、不改DD保护。与原事实冲突或需要第二现场尝试、第三依赖/产品日志接线、产品返修/业务恢复、未授路径或上下文承压，进入前直属新决定。新结果只证明当时下载，不补回旧stderr或指认原失败原因；准确结果/缺项及下一owner交清即反思，无充分连续收益同任务capi交接，完整DD未完成不延任。
 
