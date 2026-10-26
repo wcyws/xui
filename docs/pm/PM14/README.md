@@ -116,7 +116,7 @@
 
 本段真实接续生成最新e2f4387（previous71f9）：原Core2788:5450193新鲜确认及Agent/health/snapshot尾段managed，两个原Run exit0；随后原同Node Restore complete，database/alignment/enforcement_complete均true，原Restore正常切换到Core3584:6141258。Task自然failed/verify90，DDpartial/dd.verification_not_complete，完整DD未accept。PM独立只读原恢复回执及当前快照：running_config.sourceRevisionId为空，runtime_confirmation为window_invalid/confirmed=false/limits=null；当前不满足原verify，未证当次唯一cause。旧71f9unknown、10Task24logs/原Run/包/Plan/key/config保持，27表仅新Task1/log2；缺失区间current_preserved=false/gap_after原文保留。Worker及PM所有本题SQL/SSH/Controller已交清，keeper已释放，产品Agent/Core仍运行。
 
-候选cd4f8d43修正DD恢复证据消费，PM独立16项关键证明通过。正常仅验证接续一次POST生成204220cd（previous e2f4387），自然succeeded/complete100、DD complete；复用原Restore成功回执及三Run新鲜来源/代际/snapshot，runtime_confirmation仍window_invalid。已完成安装、管理确认及Restore未重放，旧11Task26logs/attempt/unknown/partial/raw/包保留。PM独立核全27表及SSH后检：新增Task1/log2；正常Controller启动另发生一次poll/F11空Updates/F12策略saved=true，五个观察/sync/history/sequence表变化，贡献账本各表摘要不变；无Core重建或配置替换，不能称整次现场零策略写入。Controller/driver/SQL/SSH/keeper已关闭，产品Agent/Core仍运行。完整DD真实非零新增计量、独立终验及merge尚待，本段到界。
+cd4f8d43的204220仅验证接续已complete；后续首真实贡献为ΔS=(10581,0)且准确入原B，双向目标未达，原因边界为fixture地址违背原loopback规则。PM已独立核账本/原件/后检并交清控制，B167772160保留；副本重复/旧段零新增。完整DD终验/发行/merge仍待，准确余项和最小下一动作见[DD current](workers/dd-reinstall.md#正式-role本任区间与单写者)。
 
 ## 已交 Controller 能力与证据
 
