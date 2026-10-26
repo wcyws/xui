@@ -245,7 +245,10 @@ class Proof(original.Proof):
         for field in ['a_quota_bytes', 'b_quota_bytes', 'request_bytes', 'response_bytes']:
             assert self.f[field] == self.oracle[field]
         assert self.f['host'] == '10.1.2.22' and self.f['ssh_port'] == 22
-        assert self.f['resource_grant'] == 'dd2185-vm22-writer-grant-v1'
+        if args.stage == 'source-ready':
+            assert args.resource_grant, 'source-ready requires the current explicit --resource-grant'
+        else:
+            assert self.f['resource_grant'] == 'dd2185-vm22-writer-grant-v1'
         self.out = pathlib.Path(args.out).resolve()
         self.out.mkdir(mode=0o700, parents=True, exist_ok=False)
         self.executions, self.processes = [], []
@@ -254,7 +257,10 @@ class Proof(original.Proof):
         self.remote = self.f['remote_root']
         assert self.remote.startswith('/var/tmp/xui-dd-reinstall/') and '..' not in pathlib.PurePosixPath(self.remote).parts
         self.binary = pathlib.Path(args.binary).resolve()
-        self.database = self.out / 'controller.db'
+        self.database = pathlib.Path(args.database).resolve() if args.stage == 'source-ready' and args.database else self.out / 'controller.db'
+        if args.stage == 'source-ready':
+            assert not self.database.exists(), 'source-ready requires a new database path, never an existing Source'
+            self.database.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
         self.key = pathlib.Path(self.f['codec_key_file']).resolve()
         self.base = 'http://127.0.0.1:' + str(self.f['http_port'])
         self.save('input.json', self.f)
@@ -264,12 +270,13 @@ class Proof(original.Proof):
         self.release_path.write_bytes(pathlib.Path(args.release_binding).read_bytes())
         self.release_path.chmod(0o600)
         self.published = json.loads(self.release_path.read_text())
-        if args.stage == 'final-freeze':
-            assert args.resource_grant == 'dd2185-v13-single-writer-f7912b96'
+        if args.stage in ('final-freeze', 'source-ready'):
+            if args.stage == 'final-freeze':
+                assert args.resource_grant == 'dd2185-v13-single-writer-f7912b96'
             # The original literal input/oracle remain sealed. Only the new
             # actual release and this run's operation/location are bound here.
             self.f['bootstrap']['node_release'] = self.published['tag']
-            self.remote += '/final-freeze-' + uuid.uuid4().hex
+            self.remote += '/' + args.stage + '-' + uuid.uuid4().hex
             self.save('actual-run-binding.json', {'resource_grant': args.resource_grant, 'bootstrap': self.f['bootstrap'], 'remote_root': self.remote, 'base_input_sha256': original.sha(self.input_path), 'base_oracle_sha256': original.sha(self.oracle_path)})
         self.known_hosts = self.out / 'admin-known-hosts'
         self.known_hosts.write_bytes(pathlib.Path(args.known_hosts).read_bytes())
@@ -421,8 +428,15 @@ class Proof(original.Proof):
             actual_binaries[binary] = {'sha256': original.sha(local), 'source_commit': self.published['source_commit'], 'architecture': architecture, 'modified': False}
         self.save(name + '-installed-binding.json', actual_binaries)
         self.save(name + '-safe-binding.json', {'operation_id': operation, 'source_H': result['source_commit'], 'metadata_R': result['metadata_commit'], 'receipt': result})
-        raw = self.remote_command("python3 - <<'UNIT_READ'\nimport os,json\nprint(json.dumps({p:os.stat(p).st_mode & 0o777 for p in ['/etc/systemd/system/xnode-agent.service','/etc/systemd/system/xray.service']}))\nUNIT_READ", name + '-unit-modes')
-        modes = json.loads(raw)
+        if self.args.stage == 'source-ready':
+            paths = ['/etc/systemd/system/xnode-agent.service', '/etc/systemd/system/xray.service']
+            raw = self.remote_command("stat -c '%a' " + ' '.join(paths), name + '-unit-modes')
+            values = raw.splitlines()
+            assert len(values) == len(paths)
+            modes = dict(zip(paths, [int(value, 8) for value in values]))
+        else:
+            raw = self.remote_command("python3 - <<'UNIT_READ'\nimport os,json\nprint(json.dumps({p:os.stat(p).st_mode & 0o777 for p in ['/etc/systemd/system/xnode-agent.service','/etc/systemd/system/xray.service']}))\nUNIT_READ", name + '-unit-modes')
+            modes = json.loads(raw)
         assert all(mode == self.oracle['unit_mode'] for mode in modes.values())
         self.save(name + '-unit-modes.json', modes)
 
@@ -441,7 +455,7 @@ class Proof(original.Proof):
             assert target.read_bytes() == b'R' * self.f['response_bytes']
         self.record({'name': name, 'curl_exit': result.returncode, 'allowed': allowed})
 
-    def create_business(self):
+    def create_business(self, start_traffic=True):
         self.http('POST', '/api/v1/clients', 'create-client', value={'id': self.client_id, 'name': self.f['client_name'], 'email': self.client_id + '@dd.test', 'vless_uuid': self.client_uuid, 'hy2_auth': uuid.uuid4().hex, 'xray_user_stat_identity': self.client_id + '@stats.test'})
         self.http('PATCH', '/api/v1/nodes/' + self.node_id + '/traffic-policy', 'set-A', value={'quota_bytes': self.f['a_quota_bytes'], 'node_usage_mode': 'sum_in_out'})
         self.http('PATCH', '/api/v1/clients/' + self.client_id + '/traffic-policy', 'set-B', value={'quota_bytes': self.f['b_quota_bytes'], 'enabled': True})
@@ -452,17 +466,19 @@ class Proof(original.Proof):
         self.http('POST', '/api/v1/nodes/' + self.node_id + '/draft/compile', 'compile-Draft', value={})
         task = self.http('POST', '/api/v1/nodes/' + self.node_id + '/push', 'Push', value={}, expected=202)
         assert self.task(task, 'Push-result')['status'] == 'succeeded'
-        marker = 'from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer\nclass H(BaseHTTPRequestHandler):\n def do_POST(self):\n  self.rfile.read(int(self.headers["Content-Length"]));b=b"R"*' + str(self.f['response_bytes']) + '\n  self.send_response(200);self.send_header("Content-Length",str(len(b)));self.end_headers();self.wfile.write(b)\n def log_message(self,*args):pass\nThreadingHTTPServer(("127.0.0.1",' + str(self.marker_port) + '),H).serve_forever()\n'
-        with self.admin.open_sftp() as sftp:
-            with sftp.file(self.remote + '/marker.py', 'w') as file:
-                file.write(marker)
-        self.remote_command('nohup python3 ' + self.remote + '/marker.py > ' + self.remote + '/marker.stdout 2> ' + self.remote + '/marker.stderr < /dev/null & echo $! > ' + self.remote + '/marker.pid', 'start-marker')
+        if start_traffic:
+            marker = 'from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer\nclass H(BaseHTTPRequestHandler):\n def do_POST(self):\n  self.rfile.read(int(self.headers["Content-Length"]));b=b"R"*' + str(self.f['response_bytes']) + '\n  self.send_response(200);self.send_header("Content-Length",str(len(b)));self.end_headers();self.wfile.write(b)\n def log_message(self,*args):pass\nThreadingHTTPServer(("127.0.0.1",' + str(self.marker_port) + '),H).serve_forever()\n'
+            with self.admin.open_sftp() as sftp:
+                with sftp.file(self.remote + '/marker.py', 'w') as file:
+                    file.write(marker)
+            self.remote_command('nohup python3 ' + self.remote + '/marker.py > ' + self.remote + '/marker.stdout 2> ' + self.remote + '/marker.stderr < /dev/null & echo $! > ' + self.remote + '/marker.pid', 'start-marker')
         config = {'log': {'loglevel': 'warning'}, 'inbounds': [{'listen': '127.0.0.1', 'port': self.client_port, 'protocol': 'socks', 'settings': {'auth': 'noauth', 'udp': False}}], 'outbounds': [{'protocol': 'vless', 'settings': {'vnext': [{'address': self.node_host, 'port': self.inbound_port, 'users': [{'id': self.client_uuid, 'encryption': 'none'}]}]}, 'streamSettings': {'network': 'raw', 'security': 'none'}}]}
         self.save('official-client.json', config)
-        self.client = self.command([str(pathlib.Path(self.args.core).resolve()), 'run', '-config', str(self.out / 'official-client.json')], 'official-client', background=True)
-        original.wait_for(lambda: port_ready(self.client_port), 10, 'official client')
+        if start_traffic:
+            self.client = self.command([str(pathlib.Path(self.args.core).resolve()), 'run', '-config', str(self.out / 'official-client.json')], 'official-client', background=True)
+            original.wait_for(lambda: port_ready(self.client_port), 10, 'official client')
 
-    def first_seam(self):
+    def prepare_source(self, start_traffic=True):
         profile = self.connect()
         self.remote_command('set -eu\nid\ncat /etc/os-release\nuname -m\ncat /proc/sys/kernel/random/boot_id\nlsblk -b -J\nsystemctl show xnode-agent.service xray.service --property=MainPID --property=ActiveState\n', 'host-before')
         self.controller = self.start_controller('controller-before')
@@ -474,7 +490,31 @@ class Proof(original.Proof):
         self.remote_command('install -d -m 0700 ' + shlex.quote(self.remote), 'own-root')
         self.retire_management('pre-public-management')
         self.management('source-public-management')
-        self.create_business()
+        self.create_business(start_traffic=start_traffic)
+
+    def source_ready(self):
+        self.prepare_source(start_traffic=False)
+        self.stop_controller(self.controller, 'source-ready-controller-drained')
+        self.save('controller.config.json', {'database': {'path': str(self.database)}, 'secret_codec': {'key_file': str(self.key)}, 'http': {'enabled': True, 'bind_address': '127.0.0.1', 'port': self.f['http_port']}, 'https': {'enabled': False}})
+        self.save('source-ready.json', {
+            'passed': True, 'stage': 'source-ready', 'resource_grant': self.args.resource_grant,
+            'grant_authority': 'explicit current --resource-grant; input resource_grant is historical provenance only',
+            'source': {'database': str(self.database), 'key_file': str(self.key), 'config': str(self.out / 'controller.config.json'), 'base': self.base, 'binary': str(self.binary)},
+            'identity': json.loads((self.out / 'materialized-input.json').read_text()),
+            'bootstrap': self.f['bootstrap'], 'release_binding': str(self.release_path),
+            'Controller_binding': json.loads((self.out / 'actual-controller-binding.json').read_text()),
+            'management': json.loads((self.out / 'source-public-management-receipt.json').read_text()),
+            'management_plan': str(self.out / 'source-public-management-receipt.json.plan.json'),
+            'retained_management': str(self.out / 'pre-public-management-originals.json'),
+            'preservation_precondition': 'PM must review and retain the old Source/management originals off-host before invoking the existing retirement; this receipt does not certify that prior archive',
+            'official_client_config': str(self.out / 'official-client.json'),
+            'marker': {'started': False, 'host': '127.0.0.1', 'port': self.marker_port, 'backend': 'PM may reuse the proven busybox httpd CGI at /cgi-bin/marker; no remote python3 is required by source-ready'},
+            'not_performed': ['business marker', 'backup', 'dd-freeze', 'prepare/reboot', 'target retirement', 'Restore'],
+            'control': 'normal Controller and SSH close in finally; inspect cleanup.json before starting the next normal Controller/browser',
+        })
+
+    def first_seam(self):
+        self.prepare_source()
         self.marker_request(self.f['before_marker'])
         time.sleep(1.2)
         probe = self.http('POST', '/api/v1/nodes/' + self.node_id + '/probe', 'book-source', expected=202)
@@ -588,6 +628,7 @@ class Proof(original.Proof):
 
     def close(self):
         errors = []
+        ssh_closed = self.admin is None
         for name, process, out, err in reversed(self.processes):
             if process.poll() is None:
                 try:
@@ -595,19 +636,26 @@ class Proof(original.Proof):
                     process.wait(timeout=30)
                 except Exception as error:
                     errors.append(str(error))
+            if self.args.stage == 'source-ready' and process.poll() != 0:
+                errors.append(name + ': exit ' + str(process.poll()))
             out.close()
             err.close()
         if self.admin is not None:
             try:
-                self.remote_command('if [ -f ' + self.remote + '/marker.pid ]; then kill "$(cat ' + self.remote + '/marker.pid)"; fi', 'stop-own-marker', check=False)
+                if self.args.stage != 'source-ready':
+                    self.remote_command('if [ -f ' + self.remote + '/marker.pid ]; then kill "$(cat ' + self.remote + '/marker.pid)"; fi', 'stop-own-marker', check=False)
                 self.admin.close()
+                ssh_closed = True
             except Exception as error:
                 errors.append(str(error))
         assert original.sha(self.input_path) == json.loads((self.out / 'sealed-inputs.json').read_text())['input_sha256']
         assert original.sha(self.oracle_path) == json.loads((self.out / 'sealed-inputs.json').read_text())['oracle_sha256']
         assert original.sha(self.release_path) == json.loads((self.out / 'runtime-binding-seal.json').read_text())['pm_release_binding_sha256']
         assert original.sha(self.known_hosts) == json.loads((self.out / 'runtime-binding-seal.json').read_text())['known_hosts_sha256']
-        self.save('cleanup.json', {'errors': errors, 'remote_management': 'left in its actual recorded state; no replay or guessed rollback', 'execution_rights': self.f['owner'] + ' until explicit return to PM'})
+        cleanup = {'errors': errors, 'remote_management': 'left in its actual recorded state; no replay or guessed rollback', 'execution_rights': self.f['owner'] + ' until explicit return to PM'}
+        if self.args.stage == 'source-ready':
+            cleanup.update({'resource_grant': self.args.resource_grant, 'process_exits': {name: process.poll() for name, process, _, _ in self.processes}, 'SSH_closed': ssh_closed, 'marker_started': False, 'client_started': False, 'execution_rights': 'returned to invoking PM; Node management/business left running' if not errors else 'inspect retained controls/errors before continuing'})
+        self.save('cleanup.json', cleanup)
         if errors:
             raise RuntimeError('proof cleanup did not finish; retained original output')
 
@@ -954,15 +1002,25 @@ def port_ready(port):
 
 def main():
     parser = argparse.ArgumentParser()
-    for name in ['input', 'oracle', 'out', 'binary', 'core', 'node-profile']:
+    for name in ['input', 'oracle', 'out', 'binary', 'node-profile']:
         parser.add_argument('--' + name, required=True)
+    parser.add_argument('--core', help='official local client binary; required except for source-ready, which starts no traffic')
+    parser.add_argument('--database', help='source-ready only: explicit new Source DB path; must not already exist')
     parser.add_argument('--release-binding', required=True, help='read-only actual PM publication: tag/source_commit/metadata_commit/release_id and six exact Asset records keyed by name')
     parser.add_argument('--known-hosts', default='/work/xui/.worktrees/pm14-dd-reinstall-2184/.local/dd-reinstall/vm22-known-hosts')
-    parser.add_argument('--stage', choices=['first-seam', 'final-freeze', 'target-preview', 'first-restore'], default='first-seam')
+    parser.add_argument('--stage', choices=['first-seam', 'final-freeze', 'target-preview', 'first-restore', 'source-ready'], default='first-seam')
     parser.add_argument('--prepare-only', action='store_true', help='first-restore local binding/build/ledger only; no Controller or SSH')
     parser.add_argument('--resume-run', help='original retained final-freeze run; target-preview never creates a source')
     parser.add_argument('--resource-grant', help='actual current single-writer instruction; original sealed input is not edited')
     args = parser.parse_args()
+    if args.stage != 'source-ready' and not args.core:
+        parser.error('--core is required except for --stage source-ready')
+    if args.database and args.stage != 'source-ready':
+        parser.error('--database applies only to --stage source-ready')
+    if args.stage == 'source-ready':
+        if not args.resource_grant:
+            parser.error('source-ready requires the current explicit --resource-grant')
+        os.umask(0o077)
     if args.prepare_only and args.stage != 'first-restore':
         parser.error('--prepare-only applies only to --stage first-restore')
     if args.stage == 'first-restore':
@@ -1000,7 +1058,10 @@ def main():
     proof.management_binary = proof.out / 'management-provider'
     proof.command(['go', 'build', '-o', str(proof.management_binary), str(source)], 'build-management-provider')
     try:
-        proof.first_seam()
+        if args.stage == 'source-ready':
+            proof.source_ready()
+        else:
+            proof.first_seam()
     except BaseException as error:
         proof.save('failure.json', {'type': type(error).__name__, 'message': str(error), 'traceback': traceback.format_exc()})
         raise

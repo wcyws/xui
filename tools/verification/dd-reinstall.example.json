@@ -88,6 +88,44 @@
       }
     }
   },
+  "source_ready": {
+    "entry": "tools/verification/dd-reinstall.py --stage source-ready",
+    "command": [
+      ".local/dd-reinstall/venv/bin/python",
+      "tools/verification/dd-reinstall.py",
+      "--stage",
+      "source-ready",
+      "--resource-grant",
+      "ACTUAL_CURRENT_PM_SINGLE_WRITER_GRANT",
+      "--input",
+      "PM_OWN_READONLY_INPUT.json",
+      "--oracle",
+      "PM_OWN_READONLY_ORACLE.json",
+      "--out",
+      "PM_OWN_NEW_RUN",
+      "--database",
+      "PM_OWN_NEW_SOURCE/controller.db",
+      "--binary",
+      "NORMAL_CLEAN_CONTROLLER_FROM_PUBLIC_H",
+      "--node-profile",
+      "PM_ORIGINAL_AUTHORIZED_PROFILE.json",
+      "--release-binding",
+      "ACTUAL_NEW_PUBLIC_RELEASE_BINDING.json",
+      "--known-hosts",
+      "PM_FRESH_PINNED_KNOWN_HOSTS"
+    ],
+    "scope": "Reuse the original source management and business setup only: one new normal Controller, normal Credential/Node/test-ssh, original preservation/retirement, one public Bootstrap provider execution, Client/A/B/Binding/Draft/compile/Push; then normal Controller drain and SSH close. Node management/business remain running. No marker, local client, backup, dd-freeze, prepare/reboot, second retirement or Restore.",
+    "inputs": "Existing input/oracle shapes and original default modes stay unchanged. Files are read-only. Current authority is explicit --resource-grant, never the input's old grant. Actual release tag is taken from --release-binding and recorded separately without editing the literal. Optional --database must be a new absent path; default remains NEW_RUN/controller.db. --core is unnecessary because no client is started.",
+    "preservation_precondition": "Before invoking the original retirement, PM must read/review and retain the current old Source/management originals off-host, preserve the original SSH access, and hold the sole field writer. The reused retire_management moves canonical originals and retrieves its archive; it does not certify the prior PM archive and never deletes original business history.",
+    "outputs": [
+      "source-ready.json: actual DB/key/config/base, Node/Client/credential identity, source configuration and public H/R/release binding, original management receipt/Plan, retained originals, client configuration and accurate unused stages",
+      "controller.config.json: normal JSON config for a subsequent normal Controller using the same DB/key",
+      "actual-run-binding.json: current grant, actual release options, unique remote source-ready directory and immutable input/oracle hashes",
+      "cleanup.json: Controller exit and SSH closure; inspect this before the next normal Controller/browser"
+    ],
+    "marker_prerequisite": "Source-ready starts no marker and needs no remote python3; unit modes use stat. For the later one real marker, directly adapt the already proved busybox httpd CGI in the original Worker .local/dd-reinstall/loopback-contribution-20261026/{marker.cgi,start-httpd.sh,stop-httpd.sh}: fresh free loopback port, busybox httpd/CGI support, new owned directory, actual response literal and current PID/startticks/exe/argv for exact cleanup. Use /cgi-bin/marker, not the old Root-address URL; adapt old fixed bytes/hash/dir/PID instead of running that consumed script. No Python/tool install or new server implementation is necessary. PM performs and controls that separate step after source-ready.",
+    "handoff": "Source marker, fixed package plan and current B0 may be performed by PM through the existing normal providers/APIs. Next DD uses the normal browser confirm mode once; this entry must not be used as an implicit retry. On an unknown original operation inspect the retained Task/receipt before any further mutation. Worker only prepares this material and never reads PM private inputs/key/DB."
+  },
   "browser": {
     "entry": "tools/verification/dd-reinstall.browser.mjs",
     "reuse": [
