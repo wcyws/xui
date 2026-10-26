@@ -18,19 +18,25 @@ Worker 是一个内聚结果：必要 provider 适配、DD 编排、生产注册
 
 唯一PM14-2184及原WORKER-PM14-2185已接至root自有环境，原Issue2184/2185、分支和唯一DraftPR2186保持；具体身份/模型/终态以统一mailbox为准。PM是文档集成者和Worker唯一管理者，不新建替代任务。原capi两端已自然交回并归档。
 
-本任由直属SUPERVISOR `root2918-after2928-loopback-contribution` 明确，稳定上级root2918、原PM c8/Worker2185及唯一PR保持。前段真实partial和全部控制已交清，原失败不改写。
+本任区间由直属SUPERVISOR在handoff2934原request三字段明确，PM沿原唯一Worker/Issue/branch/DraftPR继续；身份与换绑证据取原任务消息箱及本次successor-result，不把旧Role快照当当前控制。
 
-- scope：复用Node既有busybox httpd在现配置允许的127.0.0.1:32053放置本题临时响应，原官方client一个有限marker；核真实nonreset双向ΔS准确入原B及重复/旧段零增，PM独立核与只读收敛原浏览器/中断及发行集成余项。
-- end_condition：这一轮准确成功或失败、PM核对、去重与全部控制交清及准确余项清单，或具体欠证/冲突/provider。不自动再marker、发行或merge。
-- review_triggers：目标/身份/信任/包/来源或不应变历史改变，控制不清、新unknown、无法解释的新失败、需改产品/政策/装工具/扩大材料或上下文不可靠。
+- scope：直接复用既有源码/材料，补正常System Cancel/confirm、changed-key、同DB-key新browser回看三类最小随交入口，PM亲审亲跑首个可真实核结果；明确不同预封输入终验及N04必要发行差量的最短安排。
+- end_condition：三类必要材料/前提冻结，原Worker交首真实可核结果、PM独立核及全部控制交清，并给剩余browser/独立终验/发行与最终集成生命周期接续；或准确欠证/冲突与提供方。此时checkpoint并按DELIVERY反思，不自动扩到全重跑或发行。
+- review_triggers：需要重做已验OS/管理/Restore/计量或中断，新共享路径/Node发行，原Root/Node/installation/Plan/信任/账本/旧历史变化，新增unknown、执行权不清或上下文不可靠；仅停受影响依赖，给具体反证及最小动作。
 
-本轮Node允许loopback的一次官方marker成功，真实nonreset ΔS=(10576,40991)，正常生产F11准确入原B：lifetime/current-cycle=(42327,123039)，history event4与恢复E/watermark相符，旧失败event3整行保留。PM独立live27表/旧12Task28logs/计划与原件、远端fresh snapshot/同Agent-Core代际及SSH保护均通过；副本重复与旧e71零新增，明确不冒生产重放。PATCH0、无Core重建/配置替换/产品改动；B167772160保留。临时Node httpd及客户端/Controller/SQL/SSH均关闭，产品Agent/Core仍运行。此段完成，不是完整DD验收。
+已验事实：204220cd真实succeeded/complete100；loopback一轮真实nonreset ΔS=(10576,40991)，正常F11精确入原B lifetime/current-cycle=(42327,123039)、history event4与E。旧失败event3(10581,0)及Root地址不合原freedom loopback规则、PM漏核前提责任和失败原件保持；unknown/partial/raw保持，副本重复/旧段零增不冒生产重放。PM已独立核原27表/12Task28logs、同Agent-Core代际及SSH保护，B167772160保留；临时httpd/Controller/client/SQL/SSH已交清，产品Agent/Core继续运行。准确原件：assigned `.local/dd-reinstall/resume-20261026/PM-loopback-contribution-review.json`及`PM-loopback-control.json`。正常Controller wait-system SIGTERM→显式继续四attempt无重放窄窗口已有原件，不新增中断矩阵。完整DD尚未accept。
 
-上段curl28实际(10581,0)和Root地址不匹配原件保留，PM审核漏查责任保持；不以本轮成功改写历史。证据为assigned `.local/dd-reinstall/resume-20261026/PM-loopback-contribution-review.json`及`PM-loopback-control.json`。
+本段最小材料由原Worker2185在原授权 `tools/verification/dd-reinstall.browser.mjs` 新建，必要适配仅现 `dd-reinstall.py`、`dd-reinstall.example.json`，运行原件放Worker assigned `.local/dd-reinstall/browser-2934/`。PM单写全部current及本文。直接移植现 `node-recovery.browser.mjs` 的真实Chromium/网络记录/外置input-oracle/截图/关闭与 `controller-recovery.browser.mjs` 的fresh上下文模式；消费原NodeDDPanel/SystemPage、NodeOnboarding/SSHTrustConfirmation和REST，不改产品或建另一平台。输入只读，PM私有input/oracle/key/DB/seal禁止Worker读取。
 
-本段不再PATCH B/Push/Restore/DD resume/安装或替换source；先fresh控制、loopback端口及busybox可用性，仅本题临时fixture，结束精确关闭。HTTP body只作输入，沿原采集/生产F11与真实方向增量/E核账，生产新增与副本重复旧段实验分列；真实周期变化如实解释。PM私有预封input/oracle不改，Worker不得读取；本轮通过也不冒PM不同输入完整DD终验。现产品源码无新增授权，复用现marker/ledger/F11及必要最薄adapter，不造新平台。
+三类材料及证明前提：
 
-续任三依据：刚连贯核原B政策动作/同代际/event3与恢复E及副本去重，下一仅把fixture放回明确允许位置，直接比较已有基线；当前授权/owner/来源/独立性与live终态一致，不混淆旧unknown或Apply资格。具体收益只到一个loopback实际结果及控制/余项，触发上述变化即失效，不借DD整体未完无限续任。前段原件见assigned `.local/dd-reinstall/resume-20261026/PM-first-contribution-review.json`、`PM-first-contribution-control.json`、`PM-first-contribution-endpoint.md`；准确余项见同目录`PM-DD-remaining-acceptance.md`。
+1. `readback`/`cancel`：正常生产嵌入SPA、新Controller进程沿原Source DB/key，fresh browser选真实Node，按原Task ID回看204220及必要旧失败记录，核九字段/Root/installation/attempt/缺失区间；填写现重装表单、展示影响后Cancel，网络零DD/Resume/Bootstrap/Restore POST。浏览器GET与正常Controller后台poll/F11/F12分列，不称整个现场零写。首轮只执行这两模式，不发送DD确认/继续或更改Trust/身份/策略。
+2. `confirm`：入口须能点真实正常确认并记录唯一POST202/原Task，不能route.fulfill或用API替点。真正接受会产生新的DD，当前204220已成功，不为补UI证据重新安装；首段交可运行模式和所需现场条件，实际新DD同不同输入终验安排合并，扩段由直属Sup明确。
+3. `changed-key`：直接消费Nodes实际409候选、旧新指纹/地址/算法、Cancel零confirm、四字段CAS、保存后fresh test；确认本身零DD/Bootstrap/Restore。原Trust3已确认且现场key未变，旧REST记录不能变成browser证据，不人为改生产trust/key制造缺口。首段交参数化入口和真实未确认候选前提；隔离SSH/DB材料如必要须明确其只证实际UI信任机制、不是本DD现场key流程，不能冒完整accept。
+
+原Worker首次必要指令合并新PM/SUP身份、准确合同commit及有限区间。唯一现场首轮为原Source同DB/key新Controller+browser Cancel/只读回看，fresh核holders/端口/原Task与私有Plan后分时执行；不运行旧grant/旧driver的POST，不新增marker/PATCH/Push/Restore/DD resume/安装。结束正常drain、核原Task/attempt/信任/原账本与全部题内控制后交PM。PM再以独立browser动作亲核，仍不是不同输入全DD终验。
+
+本轮派前fresh核Source27表与上轮交回完全相同、root应用FD空、32185无监听、WAL/SHM无遗留；证据 `.local/dd-reinstall/browser-2934/PM-first-control.json`。后续仍按实际单写者交回，不能等VM idle或停止产品Agent/Core。PM预封input/oracle保持，N04九行已实现未发行与已撤回fresh-limits建议分开，当前不发资产或整体merge。
 
 同段源码复用纠偏：固定 [Xray-install e741a4f](https://github.com/XTLS/Xray-install/blob/e741a4f56d368afbb9e5be3361b40c4552d3710d/install-release.sh) `install_startup_service_file` 使用直接Xray单配置ExecStart，`start_xray`与main使用start→一次1秒等待→is-active；源码及GPL-3.0已亲读。优先直接移植适用启动/确认片段，XUI仅适配现provider调用、固定路径/单配置与真实身份核验；实际候选`f1acd829`只改N04-F02实现及直接测试：既有runner执行start→sleep 1s→is-active，随后原exe/argv/confdir检查；inactive/命令错误保cause。env仍用于清两个confdir变量，未改单元模板或Type。完整GPL沿原件及仓库既有 `internal/controller/dd/assets/LICENSE` 保留，代码注明固定来源。真实本地包装器延后exec经公开Start路径RED同SameFile错误→GREEN，systemctl/binder为替身；PM在同候选独立跑关键测试通过。固定1秒不承诺任意慢机ready，仍不匹配就报错，不循环。最新b0d349e相同启动序列仅多实例变化，不全量升级。若不移植须指出实际输入/调用差异。现simple/env立即SameFile与上游时点不同，说明待验证实现缺口，不证明71f9当时exe身份；不预选Type修法、不造通用等待/重试器。只做足以选定实现的最小真实证明，不重装已完成OS或重新造已嵌入的reinstall安装器。
 
@@ -54,11 +60,11 @@ Worker 是一个内聚结果：必要 provider 适配、DD 编排、生产注册
 
 PM独立亲核27表：原8Task20logs及其它25表/B/Binding/Trust、旧Run/包/key-config保持，仅新增Task1/log2；当前正常结果保存53bc，旧51968的b40d及历史未改。独立post新SSH和全部既有保护核同，Controller/driver已退出，PM keeper已释放、SourceSQL/SSH关闭、32185无listener，当前writer none。原件与亲核入口为PM assigned `.local/dd-reinstall/resume-20261026/PM-first-real-result-review.json`、`PM-post-SSH-review.json`、`PM-final-control.json`及Worker原`rootcd-minimal-resume-20261026/field-once/`。
 
-同候选64eb第二次正常接续生成当前latest `71f9069b05b3454ad4fef48ae4805c13.previous de679`：公开资产下载/digest、CLI与Core安装及初始化已执行，随后 `core-start unknown/bootstrap.core-start_failed`；原stderr明确进程可执行文件身份与配置binary不符。Task自然failed/bootstrap60，Restore未进入。PM亲核原Run、HTTP/Source/private关联、全27表及旧9Task22logs保留；仅新Task1/log2。独立post SSH访问保护保持、安装文件与receipt相符、xray当前active，但不倒推原启动成功或唯一cause。Controller与现场句柄已交清、PM keeper已释放；当前unknown不再POST/Start/重装。
+历史同候选64eb第二次正常接续当时生成latest `71f9069b05b3454ad4fef48ae4805c13.previous de679`：公开资产下载/digest、CLI与Core安装及初始化已执行，随后 `core-start unknown/bootstrap.core-start_failed`；原stderr明确进程可执行文件身份与配置binary不符。Task自然failed/bootstrap60，Restore未进入。PM亲核原Run、HTTP/Source/private关联、全27表及旧9Task22logs保留；仅新Task1/log2。独立post SSH访问保护保持、安装文件与receipt相符、xray当前active，但不倒推原启动成功或唯一cause。Controller与现场句柄已交清、PM keeper已释放；该旧unknown保留，不重放原Start/重装；后续确认/恢复结果见下文。
 
-本段已到管理基础首准确unknown结果及控制交清，触发可能运行复议。下一接续点是沿原Root/Started owner只读关联同unit MainPID、进程exe与配置binary及原启动证据，明确最小修正/确认路径；当前active不清洗历史unknown，缺当时PID/exe/时序不猜race。直属Sup现已安排上方只读identity定位段，真实恢复尚未开展，完整DD未accept。原件/亲核入口：PM assigned `.local/dd-reinstall/resume-20261026/PM-management-unknown-review.json`、`PM-management-final-control.json`及Worker `rootcd-download-restore-20261026/field-once/`。
+本段已到管理基础首准确unknown结果及控制交清，触发可能运行复议。下一接续点是沿原Root/Started owner只读关联同unit MainPID、进程exe与配置binary及原启动证据，明确最小修正/确认路径；当前active不清洗历史unknown，缺当时PID/exe/时序不猜race。该历史阶段随后已由下方原安装确认与Restore及204220仅验证接续推进；旧unknown保持，完整DD未accept。原件/亲核入口：PM assigned `.local/dd-reinstall/resume-20261026/PM-management-unknown-review.json`、`PM-management-final-control.json`及Worker `rootcd-download-restore-20261026/field-once/`。
 
-本段结论：当前71f9原owner.Started=true、同PID2788的exe/argv/confdir配对且NRestarts0，Agent未启动；原错误无当时PID/dev/inode，唯一cause未证，不继续追丢失瞬间。新候选对未来启动的时点缺口有真实进程证明，未发行或替换现场资产。当前无现成合法重放入口：DD Resume拒已attempt unknown，Node BeginBootstrap拒Started；VerifyBootstrap仍要求本次core-started，不能把当前active拼成旧成功。
+该历史阶段结论：71f9原owner.Started=true、同PID2788的exe/argv/confdir配对且NRestarts0，Agent未启动；原错误无当时PID/dev/inode，唯一cause未证，不继续追丢失瞬间。新候选对未来启动的时点缺口有真实进程证明，未发行或替换现场资产。当时无现成合法重放入口：DD Resume拒已attempt unknown，Node BeginBootstrap拒Started；VerifyBootstrap仍要求本次core-started，不能把当前active拼成旧成功。
 
 下一方案已由上方新区间授权；具体生产合同取下节，原阶段证据保留。
 
@@ -86,9 +92,9 @@ f8a65cca已修sourceRevisionId误用：真实applied/succeeded会清该字段；
 
 仅验证resume仍核原latest/public-private/Root/Plan/Trust/包/完整成员，沿原单Dispatcher；已完成Bootstrap、管理确认和Restore跳过，不新建API/账本/Node能力。GET/reopen零执行，新明确请求只生成本次观察Task，原e2f4387 partial和旧71f9 unknown不改。若请求未知只查原关联，不重复POST。
 
-候选cd4f8d43修正DD恢复证据消费，PM独立16项关键证明通过。正常仅验证接续一次POST生成204220cd（previous e2f4387），自然succeeded/complete100、DD complete；复用原Restore成功回执及三Run新鲜来源/代际/snapshot，runtime_confirmation仍window_invalid。已完成安装、管理确认及Restore未重放，旧11Task26logs/attempt/unknown/partial/raw/包保留。PM独立核全27表及SSH后检：新增Task1/log2；正常Controller启动另发生一次poll/F11空Updates/F12策略saved=true，五个观察/sync/history/sequence表变化，贡献账本各表摘要不变；无Core重建或配置替换，不能称整次现场零策略写入。Controller/driver/SQL/SSH/keeper已关闭，产品Agent/Core仍运行。完整DD真实非零新增计量、独立终验及merge尚待，本段到界。
+候选cd4f8d43修正DD恢复证据消费，PM独立16项关键证明通过。正常仅验证接续一次POST生成204220cd（previous e2f4387），自然succeeded/complete100、DD complete；复用原Restore成功回执及三Run新鲜来源/代际/snapshot，runtime_confirmation仍window_invalid。已完成安装、管理确认及Restore未重放，旧11Task26logs/attempt/unknown/partial/raw/包保留。PM独立核全27表及SSH后检：新增Task1/log2；正常Controller启动另发生一次poll/F11空Updates/F12策略saved=true，五个观察/sync/history/sequence表变化，贡献账本各表摘要不变；无Core重建或配置替换，不能称整次现场零策略写入。Controller/driver/SQL/SSH/keeper已关闭，产品Agent/Core仍运行。后续真实双向新增计量已由上方loopback段证明；不同输入独立终验及merge尚待，此验证阶段已结束。
 
-独立原件入口：assigned `.local/dd-reinstall/resume-20261026/PM-restore-contract-candidate-review.json`、`PM-verify-only-result-review.json`、`PM-verify-only-final-control.json`。DD Task本身仅观察；正常Controller后台poll的策略保存与DD执行分列，不冒零现场写。下一最小接续为沿原真实provider验证一个非零新增准确入原B且旧段不重复，随后核剩余终验/发行差量；具体下一有限段由直属Supervisor确定，不自动重做安装或恢复。
+独立原件入口：assigned `.local/dd-reinstall/resume-20261026/PM-restore-contract-candidate-review.json`、`PM-verify-only-result-review.json`、`PM-verify-only-final-control.json`。DD Task本身仅观察；正常Controller后台poll的策略保存与DD执行分列，不冒零现场写。该后继非零新增已完成，当前接续取上方browser有限区间；不重做安装或恢复。
 
 ### 已有事实与复用证据
 

@@ -112,11 +112,13 @@
 
 ## 当前 DD/Reinstall 能力 #2184
 
-唯一PM14-2184/Worker2185沿原分支及[DraftPR2186](https://github.com/wcyws/xui/pull/2186)继续完整DD目标，已迁root，尚未完整交付。当前[DD合同](workers/dd-reinstall.md#正式-role本任区间与单写者)按spec最小修正：新显式继续重新确认同installation当前boot，明确未attempt的Bootstrap可继续，实际执行unknown不盲重放；原Task/attempt/raw、Node/Plan/Binding/Trust和执行窗口boot一致性保持。
+唯一PM14-2184/Worker2185沿原分支及[DraftPR2186](https://github.com/wcyws/xui/pull/2186)继续，完整DD尚未accept。当前[DD合同](workers/dd-reinstall.md#正式-role本任区间与单写者)冻结三类真实browser最小材料、首可核结果及独立终验/必要发行安排；PM为唯一文档集成者、Worker管理者及产品终验/发行/合并owner。
 
-本段真实接续生成最新e2f4387（previous71f9）：原Core2788:5450193新鲜确认及Agent/health/snapshot尾段managed，两个原Run exit0；随后原同Node Restore complete，database/alignment/enforcement_complete均true，原Restore正常切换到Core3584:6141258。Task自然failed/verify90，DDpartial/dd.verification_not_complete，完整DD未accept。PM独立只读原恢复回执及当前快照：running_config.sourceRevisionId为空，runtime_confirmation为window_invalid/confirmed=false/limits=null；当前不满足原verify，未证当次唯一cause。旧71f9unknown、10Task24logs/原Run/包/Plan/key/config保持，27表仅新Task1/log2；缺失区间current_preserved=false/gap_after原文保留。Worker及PM所有本题SQL/SSH/Controller已交清，keeper已释放，产品Agent/Core仍运行。
+真实正常接续204220cd已succeeded/complete100：消费原Restore installed/alignment/enforcement及当前同源完整代际/snapshot，未重放已完成OS、管理或Restore。普通Apply的window_invalid保持，不要求空sourceRevisionId回填或新fresh-limits provider。原71f9unknown、e2f4387partial、旧attempt/raw和缺失区间保留，失败原件与独立审核入口见[DD当前合同](workers/dd-reinstall.md#恢复后最终校验的实际消费)。
 
-本轮Node允许loopback的一次官方marker成功，真实nonreset ΔS=(10576,40991)，正常生产F11准确入原B：lifetime/current-cycle=(42327,123039)，history event4与恢复E/watermark相符，旧失败event3整行保留。PM独立live27表/旧12Task28logs/计划与原件、远端fresh snapshot/同Agent-Core代际及SSH保护均通过；副本重复与旧e71零新增，明确不冒生产重放。PATCH0、无Core重建/配置替换/产品改动；B167772160保留。临时Node httpd及客户端/Controller/SQL/SSH均关闭，产品Agent/Core仍运行。此段完成，不是完整DD验收。 完整DD尚缺真实browser三行为、PM不同输入完整独立亲验与最终发行/集成收口，见[DD current](workers/dd-reinstall.md)。
+恢复后一次真实双向新增(10576,40991)已准确入原B lifetime/current-cycle=(42327,123039)、history4/E，旧失败event3保留；副本重复/旧段零增明确非生产重放。正常Controller wait-system SIGTERM→显式继续四attempt无重放窄窗口已核。B167772160及产品Agent/Core运行保持，题内临时控制已交清。
+
+真正余项为正常System Cancel/confirm、changed-key及同DB-key新browser行为原件，PM不同预封输入完整独立终验，以及最终候选发行/review-merge/current/catalog/Worker生命周期。v0.1.5仍为原H0541/R825预发行；N04 start→一次1s→is-active九行及直接测试尚未进入公开资产。先复用现browser/Controller/信任入口交首真实结果，具体新安装/信任候选及新tag由必要前提和后续有界区间决定，不把局部成功作完整交付。
 
 ## 已交 Controller 能力与证据
 
