@@ -21,6 +21,8 @@
 
 - [2026-10-24 DD目标原问答](https://github.com/wcyws/xui/issues/1403#issuecomment-6379491398)：明确使用10.1.2.22进行本题必要清盘/重装和分时验收；原文已在该评论保存一次，当前例外及执行边界只取 [PM14 DD合同](../pm/PM14/workers/dd-reinstall.md#现场资源与发行)。
 
+- [2026-10-26 复用最高优先级进入正式文档](2026-10-26_USER_REUSE_PRIORITY.md)：将直接复用的最高实现优先级纳入用户指示、产品 spec 和现有实施/验收流程，不能只靠聊天记忆。
+
 - [2026-10-23 Role工作区间与有理由续任](2026-10-23_USER_ROLE_WORK_INTERVALS.md)：本任区间由上级确定、Supervisor自定；长对话主动反思，续任有清晰理由，否则优先交接。授权修改全部框架及工具，并要求重新判断压缩钩子的必要性。
 
 - [2026-10-20 Node 恢复继续](2026-10-20_USER_NODE_RECOVERY_CONTINUE.md)：用户原文；当前恢复含义取 PRODUCT 与 PM14 唯一 Node 任务。
