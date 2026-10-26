@@ -4,7 +4,7 @@
 
 ## 当前协调与工作方式
 
-[#2184 完整 DD/Reinstall](../pm/PM14/workers/dd-reinstall.md)原PM/Worker沿DraftPR2186：e2f4387已真实完成管理确认和同Node Restore，原DD最终partial保留。source字段误用已修；当前按Restore实际回执及本次运行关联纠正Apply专用确认的错误消费，不新增shared/Node能力。独立证明后沿正常入口仅验证接续已授权，已完成步骤不重放。完整DD新增计量/终验/merge仍待。两机授权见[当前用户要求](../user/USER_REQUIREMENTS.md#文档与事实边界)，不重复逐次许可。
+[#2184完整DD](../pm/PM14/workers/dd-reinstall.md)候选cd4f8d43的真实仅验证接续204220cd已succeeded/complete100；原管理/Restore成功和旧partial/unknown历史保留。PM独立核原件及后检，正常启动poll含一次策略保存但无Core重建/新账本贡献，控制已交清。完整DD真实新增计量/终验/merge尚待；本段到界。两机授权见[当前用户要求](../user/USER_REQUIREMENTS.md#文档与事实边界)，不重复逐次许可。
 
 [#2174 Basic显式X25519 VLESS Encryption](../pm/PM16/workers/vless-encryption-generation.md#pm-独立验收与产品收口)已接通原bodyless keypair→pending decryption→原Submit/Save/Compile/显式Push→Clients原native Blob。PM本人对获用户批准的Cedarwave marker-allow-v2独立自构建亲验通过：新随机生成/Cancel、同DB-key新PID/profile回读、完整14字段Compile、原Blob首/第二/恢复literal、独立wrong-public拒绝、Y仅Save savedY/appliedX及全库/normal poll，两定向tests与独立build均通过。六项另版只放行本场TCP127.0.0.1:32744，原封存和两curl28/旧curl52保全，不冒原封零改通过或已证旧动态根因。无新API/ID/public twin/自动SavePush，none/手填/KeepSetUnset/lossless及两REALITY guard保持。题内运行资源已退出，原件/旧资源由原PM链保全；唯一产品PR、Worker正式接受归档及Issue/tracking收口只取原Issue和验收包。
 

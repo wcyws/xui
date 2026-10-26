@@ -116,7 +116,7 @@
 
 本段真实接续生成最新e2f4387（previous71f9）：原Core2788:5450193新鲜确认及Agent/health/snapshot尾段managed，两个原Run exit0；随后原同Node Restore complete，database/alignment/enforcement_complete均true，原Restore正常切换到Core3584:6141258。Task自然failed/verify90，DDpartial/dd.verification_not_complete，完整DD未accept。PM独立只读原恢复回执及当前快照：running_config.sourceRevisionId为空，runtime_confirmation为window_invalid/confirmed=false/limits=null；当前不满足原verify，未证当次唯一cause。旧71f9unknown、10Task24logs/原Run/包/Plan/key/config保持，27表仅新Task1/log2；缺失区间current_preserved=false/gap_after原文保留。Worker及PM所有本题SQL/SSH/Controller已交清，keeper已释放，产品Agent/Core仍运行。
 
-f8a65cca已纠正sourceRevisionId误用并独立验证。后续按原Restore成功合同纠正另一消费错误：首次业务限制由真实installed/alignment/enforcement回执证明，再配本次Node/revision/Core/Agent代际、健康与必要来源观察；不要求旧Apply资格或新增全量fresh limits。此前新增shared观察建议撤回。原PM/Worker正在DD域最小修正并准备仅验证resume；已完成管理/Restore不重放。独立后正常现场接续已授权，准确范围见[DD owning合同](workers/dd-reinstall.md#恢复后最终校验的实际消费)。完整DD新增计量和最终验收仍待，verify通过不冒全交付。
+候选cd4f8d43修正DD恢复证据消费，PM独立16项关键证明通过。正常仅验证接续一次POST生成204220cd（previous e2f4387），自然succeeded/complete100、DD complete；复用原Restore成功回执及三Run新鲜来源/代际/snapshot，runtime_confirmation仍window_invalid。已完成安装、管理确认及Restore未重放，旧11Task26logs/attempt/unknown/partial/raw/包保留。PM独立核全27表及SSH后检：新增Task1/log2；正常Controller启动另发生一次poll/F11空Updates/F12策略saved=true，五个观察/sync/history/sequence表变化，贡献账本各表摘要不变；无Core重建或配置替换，不能称整次现场零策略写入。Controller/driver/SQL/SSH/keeper已关闭，产品Agent/Core仍运行。完整DD真实非零新增计量、独立终验及merge尚待，本段到界。
 
 ## 已交 Controller 能力与证据
 

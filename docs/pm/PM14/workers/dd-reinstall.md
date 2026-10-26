@@ -82,7 +82,9 @@ f8a65cca已修sourceRevisionId误用：真实applied/succeeded会清该字段；
 
 仅验证resume仍核原latest/public-private/Root/Plan/Trust/包/完整成员，沿原单Dispatcher；已完成Bootstrap、管理确认和Restore跳过，不新建API/账本/Node能力。GET/reopen零执行，新明确请求只生成本次观察Task，原e2f4387 partial和旧71f9 unknown不改。若请求未知只查原关联，不重复POST。
 
-关键证明以真实Restore receipt及生产snapshot正面组合和关联/代际/partial反例为主；复用f8a真实Repo证明及已验安装/恢复，不重跑矩阵。PM独立后原Worker分时现场正常仅验证接续，核零安装/Agent-Core操作/Restore/Push/账本写。完整DD真实新增计量与最终独立验收仍须后续完成，verify通过不冒全交付。
+候选cd4f8d43修正DD恢复证据消费，PM独立16项关键证明通过。正常仅验证接续一次POST生成204220cd（previous e2f4387），自然succeeded/complete100、DD complete；复用原Restore成功回执及三Run新鲜来源/代际/snapshot，runtime_confirmation仍window_invalid。已完成安装、管理确认及Restore未重放，旧11Task26logs/attempt/unknown/partial/raw/包保留。PM独立核全27表及SSH后检：新增Task1/log2；正常Controller启动另发生一次poll/F11空Updates/F12策略saved=true，五个观察/sync/history/sequence表变化，贡献账本各表摘要不变；无Core重建或配置替换，不能称整次现场零策略写入。Controller/driver/SQL/SSH/keeper已关闭，产品Agent/Core仍运行。完整DD真实非零新增计量、独立终验及merge尚待，本段到界。
+
+独立原件入口：assigned `.local/dd-reinstall/resume-20261026/PM-restore-contract-candidate-review.json`、`PM-verify-only-result-review.json`、`PM-verify-only-final-control.json`。DD Task本身仅观察；正常Controller后台poll的策略保存与DD执行分列，不冒零现场写。下一最小接续为沿原真实provider验证一个非零新增准确入原B且旧段不重复，随后核剩余终验/发行差量；具体下一有限段由直属Supervisor确定，不自动重做安装或恢复。
 
 ### 已有事实与复用证据
 
