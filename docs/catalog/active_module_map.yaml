@@ -914,7 +914,7 @@
   - C25-F01
 - pm: PM14
   title: DD/Reinstall & Backup/Restore
-  outcome: "Controller完整备份恢复与正常Node完整自治包/同逻辑Node恢复；Node当前限制先施加、真实累计与原B账本以持久恢复依据衔接，原Task回读及缺失区间分列。Node结果由PM14统一集成各永久owner的直接provider，合同/实际交付只取docs/pm/PM14/workers/node-recovery.md；DD/重连/重新Bootstrap由docs/pm/PM14/workers/dd-reinstall.md统一集成：正常System单Task、最终冻结包、一次安装/最终系统、可信管理与原Node恢复已有固定版本独立证明；同资产正式发行、原PR/Worker/Issue及资源闭环仍由该任务收口。"
+  outcome: "Controller完整备份恢复与正常Node完整自治包/同逻辑Node恢复；Node当前限制先施加、真实累计与原B账本以持久恢复依据衔接，原Task回读及缺失区间分列。Node结果由PM14统一集成各永久owner的直接provider，合同/实际交付只取docs/pm/PM14/workers/node-recovery.md；DD/重连/重新Bootstrap由docs/pm/PM14/workers/dd-reinstall.md统一集成：正常System单Task、最终冻结包、一次安装/最终系统、可信管理与原Node恢复已有固定版本独立证明；v0.1.6同六资产已正式发行；原PR/Worker/Issue及资源闭环由该任务统一负责，实际状态取原Issue。"
   wave: Wave 5
   function_count: 16
   function_points: 93

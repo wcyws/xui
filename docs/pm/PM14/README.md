@@ -112,11 +112,11 @@
 
 ## 当前 DD/Reinstall 能力 #2184
 
-唯一PM14-2184/Worker2185、原分支和[PR2186](https://github.com/wcyws/xui/pull/2186)保持。当前[DD合同](workers/dd-reinstall.md#正式-role本任区间与单写者)取2981原工作区间，先到剩余文档/spec审查可交清点复议；PM独占最终review、current/catalog、发行/merge与Worker验收。
+唯一PM14-2184/Worker2185、原分支和[PR2186](https://github.com/wcyws/xui/pull/2186)保持。当前[DD合同](workers/dd-reinstall.md#正式-role本任区间与单写者)已完成2981文档/spec审查，2991明确扩段至同六资产正式发行、原PR和完整生命周期；PM独占最终review、current/catalog、发行/merge与Worker验收。
 
-不同预封输入的正常System确认、真实key候选/Cancel/CAS/fresh、一次prepare/reboot/最终系统、匹配干净管理/Restore首次B0、非零双向新增精确原B及同DB-key新Controller/browser五GET零写已由前任PM实际核过。Hccb31c88/Rf155ad28/v0.1.6六资产保持；旧首browser、去重算法/窄中断和原失败/unknown/raw按版复用。原件入口取唯一DD合同，不复制私料或重跑现场。
+不同预封输入的正常System确认、真实key候选/Cancel/CAS/fresh、一次prepare/reboot/最终系统、匹配干净管理/Restore首次B0、非零双向新增精确原B及同DB-key新Controller/browser五GET零写已由前任PM实际核过。Hccb31c88/Rf155ad28/v0.1.6六原资产已匿名复核并转正式；旧首browser、去重算法/窄中断和原失败/unknown/raw按版复用。原件入口取唯一DD合同，不复制私料或重跑现场。
 
-Controller启动分类后的完整verify-only继续已以6aeb6f13独立复核：保全准入、历史和原receipt，已完成步骤不重放；本地17项通过，不冒新增现场。普通Apply window_invalid及空sourceRevisionId语义保持，无fresh-limits新能力。当前文档/spec、同资产正式发行、原PR合并、Worker验收归档与Issue/资源生命周期仍在收口，完整DD未delivered/accepted。writer=null，正常产品Agent/Core保留，无新现场grant。
+Controller启动分类后的完整verify-only继续已以6aeb6f13独立复核：保全准入、历史和原receipt，已完成步骤不重放；本地17项通过，不冒新增现场。普通Apply window_invalid及空sourceRevisionId语义保持，无fresh-limits新能力。当前文档/spec已完成，原v0.1.6六资产已正式发行；产品合并、Worker完整交付/验收归档及PM生命周期由2991原段收口，精确事实分别取Issue2184/2185及消息箱。writer=null，正常产品Agent/Core保留，无新现场grant。
 
 ## 已交 Controller 能力与证据
 

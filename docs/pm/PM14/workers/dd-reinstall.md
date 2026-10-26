@@ -18,7 +18,7 @@ Worker 是一个内聚结果：必要 provider 适配、DD 编排、生产注册
 
 唯一PM14-2184与原WORKER-PM14-2185保持同Issue2184/2185、分支及[PR2186](https://github.com/wcyws/xui/pull/2186)。PM独占文档集成、产品最终review/发行/merge和Worker验收；无辅助委派。实际身份/配置/绑定和前任归档取统一mailbox及原2981 successor-result，不从旧阶段推导执行权。
 
-本任区间取 `/work/xui/.local/supervisor-root-finalsystem-boot-continuation-20261025/capi-pm14-2981/successor-request.json` 原三字段：以capi自有环境接清原PM及Worker执行责任，保13ada/6aeb与17个原位草稿，纠正Reference来源归属；先完成剩余spec/current/catalog/architecture及固定head审查的可交清结果，再按DELIVERY的连续性收益、上下文可靠证据和明确失效点向直属SUPERVISOR复议。充分依据及直属明确扩段后，才继续同v0.1.6六资产正式发行、原PR合并和Worker/Issue/资源闭环；无充分依据安全交同任务继任，不以目标未完无限延续。新实现/Node/shared/资产字节/现场矩阵、私有输入或权威变化、授权外路径和上下文可靠性变化只停相应依赖交原链。
+原2981审查区间已完成，17份文档/spec语义、精确目录/镜像/双端和固定覆盖已于88c232af提交推送，独立复核取PM assigned `/work/xui/.local/supervisor-root-finalsystem-boot-continuation-20261025/capi-pm14-2981/fixed-head-review.md`。直属2991已明确同PM有界扩段（同根`capi-supervisor-2985/continuation-decision2991.md`）：接清原2990唯一Worker继任的实际绑定/取版/完整交付，fresh核同v0.1.6六资产/tag/source/匿名可取后同资产转正式，完成原PR2186完整review/merge及Worker/Issue/必要资源闭环，最后完整delivered；保持astra/medium，不承接新能力。三依据及本任三字段在本包`review-checkpoint.md`和`work-interval-2991.json`。新产品缺陷/实现/Node/shared/资产字节/现场矩阵、Worker实质材料缺项、旧控制/新输入冲突或上下文不能定向恢复即结束该依据，只停对应依赖交原链；不重跑DD/恢复/计量或改原私料/失败历史/绝对周期。
 
 已有组合证明按原版本复用：clean H=`ccb31c888b9e666ed858b65e4926da52147a5ed7`正常Controller，v0.1.6六匿名精确资产/metadata R=`f155ad28db1b8b326d9e7a60817f30b06ea7cd31`与同源最终包；PM不同预封输入正常System唯一确认、真实installer/final key候选/Cancel/四字段CAS/fresh200、一次prepare/reboot/真正最终系统、匹配干净管理/同Node Restore首次B0、一个真实双向新增精确入原B，以及同DB-key新Controller/browser五GET零写全部已验。原失败/unknown/raw保持；旧首browser、计量去重和真实wait-system窄中断按版复用，不重造矩阵。此为前任PM亲验，当前继任不冒本人现场。
 
@@ -26,7 +26,7 @@ Worker 是一个内聚结果：必要 provider 适配、DD 编排、生产注册
 
 前任PM2967对6aeb6f13 Controller启动分类窄修已独立审核：RecoverInterrupted只改公开Outcome/ErrorCode/Continuation，Resume在expected副本容纳这三个真实分类值后仍完整比较，保存原public/private/Root/latest/包/trust/member/receipt准入。真实分类→Resume→pending→HandleTask verify-only本地17项通过，已完成步骤零重放，旧Task/private历史不改，篡改拒绝；loopback/封存副本不冒新增现场。PM2960的2b代码全覆盖及PM2967窄修增量分别记录在assigned `.local/dd-reinstall/pm2960/fixed-head-review.md`与`pm2967/fixed-head-review.md`。
 
-当前仍须完成文档/spec最终差量核对、正式发行、merge与原Worker/Issue生命周期；不以局部PASS称完整accepted。无新现场grant，不为收口开Controller/marker或重放DD；必要只读终态按原授权最小处理，不擅停正常服务。
+完整spec/生产差量及provider-consumer覆盖由PM2960/2967和PM2981按固定版本合并核对，文档目录已同步；v0.1.6已由PM2981匿名核六原资产/构建H/tag/R后同资产转正式。完整产品结果和必要证明已具备；PR合并、Worker完整交付/验收归档与PM生命周期的实际记录分别取原Issue2184/2185和消息箱，不以局部PASS或取版回执代替。无新现场grant，不为收口开Controller/marker或重放DD；必要只读终态按原授权最小处理，不擅停正常服务。
 
 Xray-install固定e741a4f的install_startup_service_file/start_xray完整单元已读；前任PM2967定向取得固定公开字节，与原缓存一致，SHA256 `7f70c95f6b418da8b4f4883343d602964915e28748993870fd554383afdbe555`。N04采用start→一次1秒等待→is-active，再核原exe/argv/confdir；保cause、单配置模板及GPL来源，不循环或承诺任意慢机ready。已有真实进程包装器RED→GREEN及同资产现场结果复用，不全量升级Reference。
 
@@ -212,7 +212,7 @@ SSH信任/repo/manager、TaskRunner/Dispatcher、Node runtime_restore/import、t
 
 两机普通必要技术沿[当前用户授权](../../../user/USER_REQUIREMENTS.md#文档与事实边界)，原`.22`现场和离机保全原件保持。2950一次不同输入组合grant已消耗，当前writer=null；2967无新现场grant，不重放DD、恢复或计量矩阵。产品Agent/Core正常服务保留；必要只读资源终态最小核对，不停服务或清旧树/包/原件。资源租约与精确控制结果取assigned `.local/dd-reinstall/resource-lease.json`和上方PM原件。
 
-发行由PM独占，遵循[PM03 v2](../../PM03/workers/bootstrap-managed-node.md#v2-发行来源裁决sup1813-public-artifacts-01)。本次只将既有v0.1.6同六资产由预发行转正式；Hccb31c88/Rf155ad28、tag和每件size/SHA保持，不覆写字节或公开私有源码/history/fixtures/秘密。完整review后fresh核六资产/匿名可取及绑定，合并须保clean H祖先可追溯；当前Controller窄修不改变Node发行要求。若实际出现Node/shared或资产差量，先精确交直属，不自行新tag或重跑现场。
+发行由PM独占，遵循[PM03 v2](../../PM03/workers/bootstrap-managed-node.md#v2-发行来源裁决sup1813-public-artifacts-01)。PM2981已将既有v0.1.6同六资产由预发行转正式；Hccb31c88/Rf155ad28、tag和每件size/SHA保持，不覆写字节或公开私有源码/history/fixtures/秘密。本次完整review后已fresh核六资产/匿名下载、四binary clean H构建信息与tag/R/manifest/SHA256SUMS配对；证据在原2981包release-fresh，合并保clean H祖先可追溯；当前Controller窄修不改变Node发行要求。若实际出现Node/shared或资产差量，先精确交直属，不自行新tag或重跑现场。
 
 ## 随交材料、PM独立验收与完成
 
