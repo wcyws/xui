@@ -2,12 +2,18 @@ package dd
 
 import (
 	"context"
+	"crypto/ed25519"
+	"crypto/rand"
+	"database/sql"
 	"encoding/json"
 	"errors"
 	"fmt"
+	"io"
+	"net"
 	"os"
 	"path/filepath"
 	"reflect"
+	"strconv"
 	"strings"
 	"testing"
 	"time"
@@ -16,20 +22,300 @@ import (
 	"github.com/wcyws/xui/internal/contracts/command"
 	contracttask "github.com/wcyws/xui/internal/contracts/task"
 	contracttraffic "github.com/wcyws/xui/internal/contracts/traffic"
-	"github.com/wcyws/xui/internal/contracts/trafficpolicy"
+	"github.com/wcyws/xui/internal/controller/backup"
 	"github.com/wcyws/xui/internal/controller/bootstrap"
+	"github.com/wcyws/xui/internal/controller/credentials"
 	"github.com/wcyws/xui/internal/controller/nodes"
 	"github.com/wcyws/xui/internal/controller/sshtransport"
+	storeclients "github.com/wcyws/xui/internal/controller/store/clients"
+	storecore "github.com/wcyws/xui/internal/controller/store/core"
+	storenodes "github.com/wcyws/xui/internal/controller/store/nodes"
+	storetasks "github.com/wcyws/xui/internal/controller/store/tasks"
+	storetraffic "github.com/wcyws/xui/internal/controller/store/traffic"
+	"github.com/wcyws/xui/internal/controller/tasks"
 	"github.com/wcyws/xui/internal/controller/telemetry"
+	"github.com/wcyws/xui/internal/controller/traffic"
 	"github.com/wcyws/xui/internal/node/cert"
+	"github.com/wcyws/xui/internal/node/events"
 	"github.com/wcyws/xui/internal/node/metrics"
 	nodeslots "github.com/wcyws/xui/internal/node/slots"
 	nodecore "github.com/wcyws/xui/internal/node/state/core"
 	stateslots "github.com/wcyws/xui/internal/node/state/slots"
+	"golang.org/x/crypto/ssh"
 )
 
+// These explicit inputs reuse the saved production receipt/snapshot and a
+// drained Controller DB. Only the DB copy is writable. SSH is confined to a
+// loopback peer serving those bytes; every mutating command is rejected.
+func TestDDVerifyOnlyResumeOriginalRestore(t *testing.T) {
+	paths := []string{"XUI_DD_RESTORE_RECORD", "XUI_DD_RESTORE_SNAPSHOT", "XUI_DD_RESTORE_FACTS", "XUI_DD_RESTORE_DATABASE"}
+	inputs := make([][]byte, len(paths))
+	for i, name := range paths {
+		path := os.Getenv(name)
+		if path == "" {
+			t.Skip("requires explicitly supplied original Restore evidence and isolated DB input")
+		}
+		var err error
+		inputs[i], err = os.ReadFile(path)
+		if err != nil {
+			t.Fatal(err)
+		}
+	}
+	for _, which := range []string{"saved-complete", "receipt-association", "enforcement-partial", "same-pid-new-core", "reused-agent", "source-changed", "observation-changed", "recovery-basis-changed", "public-private-differ"} {
+		t.Run(which, func(t *testing.T) {
+			ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+			defer cancel()
+			var r record
+			if err := json.Unmarshal(inputs[0], &r); err != nil || r.Restore == nil || r.Restore.Installed == nil {
+				t.Fatal("original installed receipt required", err)
+			}
+			receipt := *r.Restore.Installed
+			facts := strings.Split(strings.TrimSpace(string(inputs[2])), "\t")
+			if len(facts) != 8 || facts[0] != "XUI_DD_RESTORED" {
+				t.Fatal("original read-only process facts required")
+			}
+			var snapshot map[string]any
+			if err := json.Unmarshal(inputs[1], &snapshot); err != nil {
+				t.Fatal(err)
+			}
+			switch which {
+			case "receipt-association":
+				receipt.RestoreID = strings.Repeat("f", 32)
+			case "enforcement-partial":
+				receipt.EnforcementComplete = false
+			case "same-pid-new-core":
+				facts[5] = "99999999"
+			case "reused-agent":
+				facts[3] = "99999999"
+			case "source-changed":
+				facts[6] = strings.Repeat("0", 64)
+			case "recovery-basis-changed":
+				snapshot["data"].(map[string]any)["traffic"].(map[string]any)["value"].(map[string]any)["recovery"].(map[string]any)["restore_id"] = strings.Repeat("f", 32)
+			}
+			snapshotRaw, _ := json.Marshal(snapshot)
+			receiptRaw, _ := json.Marshal(receipt)
+			response, _ := json.Marshal(command.CommandResponse{Type: command.ResponseType, RequestID: "saved-original-restore", OK: true, Data: receiptRaw})
+			reads, remoteCalls := 0, 0
+			peer := ddRestoreReadPeer(t, r.Result.NodeID, func(cmd string, stdin []byte) ([]byte, error) {
+				remoteCalls++
+				switch {
+				case cmd == "xnode state status --json --id "+shellQuote(r.RootTaskID):
+					return response, nil
+				case cmd == "xnode snapshot --json":
+					return snapshotRaw, nil
+				case cmd == "cat /var/lib/xui/dd-installation.json":
+					return json.Marshal(installationMarker{InstallationID: r.InstallationID, NodeID: r.Result.NodeID, OSVersion: r.Result.FinalSystem.OSVersion, Architecture: r.Result.FinalSystem.Architecture, Disk: r.Result.Target.Disk, InstallerCommit: InstallerCommit})
+				case cmd == "/bin/sh -s" && strings.Contains(string(stdin), "XUI_DD_TARGET"):
+					system, target := r.Result.FinalSystem, r.Result.Target
+					return []byte(fmt.Sprintf("XUI_DD_TARGET\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n", system.OSVersion, system.Architecture, system.Disk, target.DiskID, target.RootDevice, system.BootID, target.Firmware)), nil
+				case cmd == "/bin/sh -s" && strings.Contains(string(stdin), "XUI_DD_RESTORED"):
+					reads++
+					if which == "observation-changed" && reads == 2 {
+						facts[7] = strings.Repeat("1", 64)
+					}
+					return []byte(strings.Join(facts, "\t") + "\n"), nil
+				default:
+					t.Errorf("verification attempted a forbidden command: %s", cmd)
+					return nil, errors.New("only original read operations are allowed")
+				}
+			})
+			dir := t.TempDir()
+			database := filepath.Join(dir, "controller.db")
+			if err := os.WriteFile(database, inputs[3], 0600); err != nil {
+				t.Fatal(err)
+			}
+			db, err := sql.Open("sqlite", database)
+			if err != nil {
+				t.Fatal(err)
+			}
+			defer db.Close()
+			db.SetMaxOpenConns(1)
+			tx := storecore.NewTransactor(db)
+			store := storetasks.NewRepository(db, tx)
+			oldTasks, err := store.List(ctx, contracttask.TaskFilter{})
+			if err != nil {
+				t.Fatal(err)
+			}
+			savedNode := ddSavedNode{node: nodes.Node{ID: r.Result.NodeID, Host: "10.1.2.22", SSHPort: 22, CredentialID: r.Result.Target.CredentialID}, trust: r.Trust}
+			registry := tasks.NewHandlerRegistry()
+			dispatcher := tasks.NewDispatcher(tasks.NewTaskRunner(store, registry))
+			policy := storetraffic.NewRepository(db)
+			recovery := backup.NewNodeRecoveryService(db, storenodes.NewRepository(db, tx), storeclients.NewRepository(db, tx), peer, nil, traffic.NewClientEligibilityService(policy, storetraffic.NewContributionRepository(db)), nil, store, dispatcher)
+			service, err := NewService(db, savedNode, nil, savedNode, &ddPreCLIRelease{value: r.Initial.Release}, peer, nil, recovery, tasks.NewTaskCreator(store), store, dispatcher)
+			if err != nil {
+				t.Fatal(err)
+			}
+			path, _ := service.recordPath(r.RootTaskID)
+			if err := os.MkdirAll(filepath.Dir(path), 0700); err != nil {
+				t.Fatal(err)
+			}
+			if which == "public-private-differ" {
+				r.Result.Restore.Installed.CoreBootID = "3584:99999999"
+			}
+			if err := events.WriteJSON(path, r); err != nil {
+				t.Fatal(err)
+			}
+			if err := service.RecoverInterrupted(ctx); err != nil || remoteCalls != 0 {
+				t.Fatal("reopen must only classify history", err)
+			}
+			if _, err := store.Get(ctx, r.LatestTaskID); err != nil || remoteCalls != 0 {
+				t.Fatal("GET must not execute verification", err)
+			}
+			done := make(chan struct{})
+			if err := registry.RegisterHandler(TaskKind, func(ctx context.Context, task contracttask.Task) error {
+				defer close(done)
+				return service.HandleTask(ctx, task)
+			}); err != nil {
+				t.Fatal(err)
+			}
+			dispatcher.Start(ctx)
+			defer dispatcher.Shutdown()
+			next, err := service.ResumeDDTask(ctx, r.LatestTaskID, ResumeOptions{Confirm: true})
+			if which == "public-private-differ" {
+				if err == nil {
+					t.Fatal("different public/private completed Restore admitted")
+				}
+				return
+			}
+			if err != nil {
+				t.Fatal(err)
+			}
+			select {
+			case <-done:
+			case <-ctx.Done():
+				t.Fatal(ctx.Err())
+			}
+			dispatcher.Shutdown()
+			actual, err := store.Get(context.Background(), next.ID)
+			if err != nil {
+				t.Fatal(err)
+			}
+			var result Result
+			if err := json.Unmarshal(actual.Payload, &result); err != nil {
+				t.Fatal(err)
+			}
+			if which == "saved-complete" {
+				if actual.Status != contracttask.StatusSuccess || result.Outcome != "complete" || result.Verification == nil || result.Verification.RequestID != snapshot["request_id"] || result.Verification.CoreBootID != receipt.CoreBootID {
+					t.Fatalf("original complete Restore rejected: status=%s code=%s", actual.Status, result.ErrorCode)
+				}
+				raw, err := os.ReadFile(filepath.Join(filepath.Dir(path), "verification-"+next.ID, "run-2", "stdout"))
+				if err != nil || string(raw) != string(snapshotRaw) {
+					t.Fatal("original runtime_confirmation bytes were not preserved", err)
+				}
+			} else if actual.Status != contracttask.StatusFailed || result.ErrorCode != "dd.verification_not_complete" {
+				t.Fatalf("invalid Restore observation accepted: status=%s code=%s", actual.Status, result.ErrorCode)
+			}
+			for _, before := range oldTasks {
+				after, err := store.Get(context.Background(), before.ID)
+				if err != nil || !reflect.DeepEqual(after, before) {
+					t.Fatal("old Task history changed", err)
+				}
+			}
+			retained, err := service.readRecord(r.RootTaskID)
+			if err != nil || !reflect.DeepEqual(retained.Result.Attempts, r.Result.Attempts) || !reflect.DeepEqual(retained.Bootstrap, r.Bootstrap) || !reflect.DeepEqual(retained.BootstrapContinuation, r.BootstrapContinuation) || !reflect.DeepEqual(retained.ManagementConfirmation, r.ManagementConfirmation) || !reflect.DeepEqual(retained.Restore, r.Restore) {
+				t.Fatal("original attempt/Bootstrap/management/Restore history changed", err)
+			}
+			t.Logf("original receipt/snapshot via Resume -> pending -> Dispatcher; case=%s status=%s; old %d Tasks retained; allowed reads only", which, actual.Status, len(oldTasks))
+		})
+	}
+}
+
+type ddRestorePeerIdentity struct{ ddSavedNode }
+
+func (p ddRestorePeerIdentity) ResolveAuth(context.Context, credentials.CredentialRef) (credentials.AuthMaterial, error) {
+	return credentials.AuthMaterial{Username: "root", Password: []byte("isolated-restore-fixture")}, nil
+}
+func (p ddRestorePeerIdentity) SaveHostKey(_ context.Context, record nodes.HostKeyRecord) (nodes.HostKeyObservation, error) {
+	if string(record.MarshaledPublicKey) != p.trust.Key {
+		return nodes.HostKeyObservation{}, errors.New("fixture host key differs")
+	}
+	return nodes.HostKeyObservation{Change: nodes.HostKeyUnchanged}, nil
+}
+
+// Reuse the existing production-test SSH session protocol, with no SFTP or
+// mutation cases. The saved command bytes exercise the real manager/parsers.
+func ddRestoreReadPeer(t *testing.T, nodeID string, run func(string, []byte) ([]byte, error)) *sshtransport.ConnectionManager {
+	t.Helper()
+	listener, err := net.Listen("tcp", "127.0.0.1:0")
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { listener.Close() })
+	_, private, err := ed25519.GenerateKey(rand.Reader)
+	if err != nil {
+		t.Fatal(err)
+	}
+	signer, err := ssh.NewSignerFromKey(private)
+	if err != nil {
+		t.Fatal(err)
+	}
+	config := &ssh.ServerConfig{PasswordCallback: func(_ ssh.ConnMetadata, password []byte) (*ssh.Permissions, error) {
+		if string(password) != "isolated-restore-fixture" {
+			return nil, errors.New("wrong fixture credential")
+		}
+		return nil, nil
+	}}
+	config.AddHostKey(signer)
+	go func() {
+		for {
+			conn, err := listener.Accept()
+			if err != nil {
+				return
+			}
+			go func() {
+				defer conn.Close()
+				_, channels, requests, err := ssh.NewServerConn(conn, config)
+				if err != nil {
+					return
+				}
+				go ssh.DiscardRequests(requests)
+				for next := range channels {
+					if next.ChannelType() != "session" {
+						next.Reject(ssh.UnknownChannelType, "read-only session")
+						continue
+					}
+					ch, requests, err := next.Accept()
+					if err != nil {
+						return
+					}
+					go func() {
+						defer ch.Close()
+						for req := range requests {
+							if req.Type != "exec" {
+								req.Reply(false, nil)
+								continue
+							}
+							var p struct{ Command string }
+							if ssh.Unmarshal(req.Payload, &p) != nil {
+								return
+							}
+							req.Reply(true, nil)
+							stdin, _ := io.ReadAll(ch)
+							raw, runErr := run(p.Command, stdin)
+							ch.Write(raw)
+							status := uint32(0)
+							if runErr != nil {
+								status = 1
+								io.WriteString(ch.Stderr(), runErr.Error())
+							}
+							ch.SendRequest("exit-status", false, ssh.Marshal(struct{ Status uint32 }{status}))
+							return
+						}
+					}()
+				}
+			}()
+		}
+	}()
+	host, port, _ := net.SplitHostPort(listener.Addr().String())
+	number, _ := strconv.Atoi(port)
+	identity := ddRestorePeerIdentity{ddSavedNode{node: nodes.Node{ID: nodeID, Host: host, SSHPort: number, CredentialID: "isolated"}, trust: nodes.SSHTrustSnapshot{Endpoint: listener.Addr().String(), TrustEndpoint: listener.Addr().String(), CredentialID: "isolated", Algorithm: signer.PublicKey().Type(), Key: string(signer.PublicKey().Marshal()), Confirmed: true, Version: "1"}}}
+	manager := sshtransport.NewConnectionManager(identity, identity, nodes.NewHostKeyProvider(identity), time.Second)
+	t.Cleanup(func() { manager.Close() })
+	return manager
+}
+
 func TestDDVerifyConsumesRealAppliedRunningState(t *testing.T) {
-	for _, which := range []string{"applied", "restored-failed", "wrong-revision", "wrong-version", "runtime-unknown", "limits-missing"} {
+	for _, which := range []string{"applied", "restored-failed", "wrong-revision", "wrong-version", "runtime-error"} {
 		t.Run(which, func(t *testing.T) {
 			db, err := nodecore.OpenStateDB(filepath.Join(t.TempDir(), "state.db"))
 			if err != nil {
@@ -70,15 +356,13 @@ func TestDDVerifyConsumesRealAppliedRunningState(t *testing.T) {
 				Xray:                telemetry.NodeObservationSection[metrics.XrayMetrics]{Value: metrics.XrayMetrics{Runtime: &metrics.XrayRuntimeMetrics{PID: 321}, Version: &version}},
 				RunningConfig:       telemetry.NodeObservationSection[*stateslots.RunningConfigState]{Value: running},
 				Traffic:             telemetry.NodeObservationSection[contracttraffic.TrafficContributionSnapshot]{Value: contracttraffic.TrafficContributionSnapshot{NodeID: "node", Source: "persisted_node_counters"}},
-				CertificateAutonomy: &telemetry.NodeObservationSection[cert.AutonomyObservation]{},
+				CertificateAutonomy: &telemetry.NodeObservationSection[cert.AutonomyObservation]{Value: cert.AutonomyObservation{NodeID: "node"}},
 				ManagementHealth:    &telemetry.NodeObservationSection[metrics.ManagementHealth]{Value: metrics.ManagementHealth{NodeID: "node", Health: command.AgentHealth{DBHealthy: true, CoreHealthy: true}}},
-				RuntimeConfirmation: &telemetry.NodeObservationSection[metrics.RuntimeConfirmation]{Value: metrics.RuntimeConfirmation{NodeID: "node", RevisionID: receipt.RevisionID, CoreType: "xray", CoreVersion: version, CoreBootID: receipt.CoreBootID, ObservedAt: time.Now().UTC(), Confirmed: true, Limits: &metrics.RuntimeLimits{NodeUsageMode: trafficpolicy.NodeUsageMode("sum_in_out"), ClientEligibilities: []metrics.RuntimeEligibility{}, Decisions: []metrics.RuntimeDecision{}}}},
+				RuntimeConfirmation: &telemetry.NodeObservationSection[metrics.RuntimeConfirmation]{Value: metrics.RuntimeConfirmation{NodeID: "node", ObservedAt: time.Now().UTC(), Reason: "window_invalid"}},
 			}
-			if which == "runtime-unknown" {
-				snapshot.RuntimeConfirmation.Value = metrics.RuntimeConfirmation{NodeID: "node", ObservedAt: time.Now().UTC(), Reason: "window_invalid"}
-			}
-			if which == "limits-missing" {
-				snapshot.RuntimeConfirmation.Value.Limits = nil
+			if which == "runtime-error" {
+				cause := "runtime_confirmation.runtime_read_failed"
+				snapshot.RuntimeConfirmation.Error = &cause
 			}
 			got, err := verifyRestoredObservation(r, receipt, snapshot)
 			if which == "applied" {

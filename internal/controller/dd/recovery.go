@@ -533,6 +533,9 @@ func (s *Service) ResumeDDTask(ctx context.Context, taskID string, options Resum
 	if err != nil || r.LatestTaskID != taskID || r.Result.NodeID != *task.NodeID || r.InstallationID != previous.InstallationID {
 		return contracttask.Task{}, derrors.New(derrors.CodeConflict, "original DD association or private plan is unavailable")
 	}
+	if r.Result.Attempts.Restore.Completed && (!reflect.DeepEqual(previous, r.Result) || !reflect.DeepEqual(previous.Restore, publicRestore(r.Restore))) {
+		return contracttask.Task{}, derrors.New(derrors.CodeConflict, "completed DD restore and latest public result differ")
+	}
 	if options.ContinueWithoutBackup && !canForce(r) {
 		return contracttask.Task{}, derrors.New(derrors.CodeConflict, "only confirmed capture failure before destructive steps permits continuing without backup")
 	}

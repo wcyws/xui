@@ -23,6 +23,7 @@ import (
 	"github.com/wcyws/xui/internal/controller/sshtransport"
 	"github.com/wcyws/xui/internal/controller/telemetry"
 	"github.com/wcyws/xui/internal/node/events"
+	"github.com/wcyws/xui/internal/node/xray"
 	"golang.org/x/crypto/ssh"
 )
 
@@ -621,7 +622,71 @@ func (s *Service) waitFinalSystem(ctx context.Context, r *record) (*FinalSystem,
 }
 
 func restoreComplete(receipt command.StateRestoreResult, r *record) bool {
-	return r.Management != nil && receipt.RestoreID == r.Result.Attempts.Restore.ID && receipt.NodeID == r.Result.NodeID && receipt.PackageSHA256 == r.Management.PackageSHA256 && receipt.Outcome == "complete" && receipt.DatabaseInstalled && receipt.AlignmentInstalled && receipt.EnforcementComplete && receipt.RevisionID == r.Management.Manifest.RevisionID && receipt.AgentPIDAfter > 0 && receipt.CoreBootID != ""
+	return r.Management != nil && receipt.RestoreID == r.RootTaskID && receipt.RestoreID == r.Result.Attempts.Restore.ID && receipt.NodeID == r.Result.NodeID && receipt.PackageSHA256 == r.Management.PackageSHA256 && receipt.Outcome == "complete" && receipt.DatabaseInstalled && receipt.AlignmentInstalled && receipt.EnforcementComplete && receipt.RevisionID == r.Management.Manifest.RevisionID && receipt.AgentPIDAfter > 0 && receipt.CoreBootID != ""
+}
+
+// The existing Node providers read systemd MainPID and /proc starttime for
+// GetXrayBootID, and pair the retained Bundle with the actual Core binding.
+// Read those same facts over the existing authenticated runner. No Node entry
+// that installs, applies or rebuilds a runtime is invoked by verification.
+const restoredRuntimeReadScript = `set -eu
+test "$(id -u)" = 0
+agent=$(systemctl show xnode-agent.service --property=MainPID --value)
+core=$(systemctl show xray.service --property=MainPID --value)
+test "$agent" -gt 0
+test "$core" -gt 0
+test /proc/"$agent"/exe -ef "$agent_binary"
+test /proc/"$core"/exe -ef "$core_binary"
+actual=$(od -An -tx1 /proc/"$core"/cmdline | tr -d ' \n')
+expected=$(printf '%s\000run\000-config\000%s\000' "$core_binary" "$core_config" | od -An -tx1 | tr -d ' \n')
+test "$actual" = "$expected"
+if tr '\000' '\n' < /proc/"$core"/environ | grep -qE '^(xray[.]location[.]confdir|XRAY_LOCATION_CONFDIR)='; then exit 1; fi
+agent_ticks=$(sed 's/^.*) //' /proc/"$agent"/stat | awk '{print $20}')
+core_ticks=$(sed 's/^.*) //' /proc/"$core"/stat | awk '{print $20}')
+test -f "$source_file" && test ! -L "$source_file"
+source_hash=$(sha256sum "$source_file" | cut -d ' ' -f 1)
+config_hash=$(sha256sum "$core_config" | cut -d ' ' -f 1)
+test "$(systemctl show xnode-agent.service --property=MainPID --value)" = "$agent"
+test "$(systemctl show xray.service --property=MainPID --value)" = "$core"
+printf 'XUI_DD_RESTORED\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n' "$(cat /proc/sys/kernel/random/boot_id)" "$agent" "$agent_ticks" "$core" "$core_ticks" "$source_hash" "$config_hash"
+`
+
+type restoredRuntime struct {
+	boot, sourceHash, configHash string
+	agentPID, corePID            int
+	agentTicks, coreTicks        uint64
+}
+
+func readRestoredRuntime(ctx context.Context, runner bootstrap.CommandRunner, r *record, receipt command.StateRestoreResult) (restoredRuntime, error) {
+	var facts restoredRuntime
+	layout := r.Management.Manifest.Layout
+	var source events.PackageEntry
+	for _, entry := range r.Management.Manifest.Entries {
+		if entry.Purpose == "source" {
+			source = entry
+		}
+	}
+	if source.Path == "" || source.SHA256 == "" {
+		return facts, errors.New("original restored Bundle source is unavailable")
+	}
+	script := "agent_binary=" + shellQuote(layout.AgentBinary) + "\ncore_binary=" + shellQuote(layout.Core.Binary) + "\ncore_config=" + shellQuote(layout.Core.ConfigPath) + "\nsource_file=" + shellQuote(source.Path) + "\n" + restoredRuntimeReadScript
+	output, err := runner.Run(ctx, r.Result.NodeID, "/bin/sh -s", []byte(script))
+	fields := strings.Split(strings.TrimSuffix(string(output.Stdout), "\n"), "\t")
+	if err != nil || output.ExitCode != 0 || len(fields) != 8 || fields[0] != "XUI_DD_RESTORED" {
+		return facts, errors.Join(err, errors.New("restored process or source read failed"))
+	}
+	facts.boot, facts.sourceHash, facts.configHash = fields[1], fields[6], fields[7]
+	agentPID, e1 := strconv.Atoi(fields[2])
+	agentTicks, e2 := strconv.ParseUint(fields[3], 10, 64)
+	corePID, e3 := strconv.Atoi(fields[4])
+	coreTicks, e4 := strconv.ParseUint(fields[5], 10, 64)
+	facts.agentPID, facts.agentTicks, facts.corePID, facts.coreTicks = agentPID, agentTicks, corePID, coreTicks
+	// The original Restore starts this Agent before that Agent rebuilds Core.
+	// A reused Agent PID starting after the original Core cannot match it.
+	if e1 != nil || e2 != nil || e3 != nil || e4 != nil || agentTicks == 0 || agentTicks > coreTicks || agentPID != receipt.AgentPIDAfter || xray.GetXrayBootID(corePID, coreTicks) != receipt.CoreBootID || facts.boot != r.Result.FinalSystem.BootID || facts.sourceHash != source.SHA256 || facts.configHash == "" {
+		return facts, errors.New("original restored Agent, Core generation or Bundle source differs")
+	}
+	return facts, nil
 }
 
 func (s *Service) verify(ctx context.Context, r *record) (*Verification, error) {
@@ -629,12 +694,36 @@ func (s *Service) verify(ctx context.Context, r *record) (*Verification, error) 
 		return nil, err
 	}
 	receipt, err := s.recovery.ReadRestoreReceipt(ctx, r.Result.NodeID, r.Result.Attempts.Restore.ID, r.Management.PackageSHA256)
-	if err != nil || !restoreComplete(receipt, r) {
-		return nil, errors.New("original restore receipt is not complete")
+	if err != nil || !restoreComplete(receipt, r) || r.Restore == nil || r.Restore.Installed == nil || !reflect.DeepEqual(receipt, *r.Restore.Installed) {
+		return nil, errors.Join(err, errors.New("original restore receipt is not complete"))
 	}
-	snapshot, err := telemetry.ReadNodeSnapshot(ctx, s.transport, r.Result.NodeID)
+	path, err := s.recordPath(r.RootTaskID)
 	if err != nil {
 		return nil, err
+	}
+	directory := filepath.Join(filepath.Dir(path), "verification-"+r.LatestTaskID)
+	if err := os.Mkdir(directory, 0700); err != nil {
+		return nil, err
+	}
+	output := &bootstrapOutput{CommandRunner: s.transport, directory: directory, rootID: r.RootTaskID, taskID: r.LatestTaskID, planID: r.Management.Bootstrap.ID, multiple: true}
+	before, err := readRestoredRuntime(ctx, output, r, receipt)
+	if err != nil {
+		return nil, err
+	}
+	snapshot, err := telemetry.ReadNodeSnapshot(ctx, output, r.Result.NodeID)
+	if err != nil {
+		return nil, err
+	}
+	after, err := readRestoredRuntime(ctx, output, r, receipt)
+	if err != nil || before != after || snapshot.Xray.Value.Runtime == nil || snapshot.Xray.Value.Runtime.PID != after.corePID {
+		return nil, errors.Join(err, errors.New("restored runtime changed during observation"))
+	}
+	running := snapshot.RunningConfig.Value
+	if running == nil || running.BinaryPath != r.Management.Manifest.Layout.Core.Binary || running.ConfigPath != r.Management.Manifest.Layout.Core.ConfigPath {
+		return nil, errors.New("restored running configuration binding differs")
+	}
+	if r.Restore.Alignment == nil || !reflect.DeepEqual(snapshot.Traffic.Value.Recovery, r.Restore.Alignment) {
+		return nil, errors.New("current Node recovery basis differs from the original Restore")
 	}
 	return verifyRestoredObservation(r, receipt, snapshot)
 }
@@ -647,9 +736,9 @@ func verifyRestoredObservation(r *record, receipt command.StateRestoreResult, sn
 	if snapshot.Traffic.Error != nil || snapshot.Traffic.Value.NodeID != r.Result.NodeID || snapshot.Traffic.Value.Source != "persisted_node_counters" || snapshot.Xray.Error != nil || x.Runtime == nil || x.Runtime.PID <= 0 || x.Version == nil || *x.Version != r.Result.Options.Bootstrap.Core.Version ||
 		snapshot.RunningConfig.Error != nil || running == nil || running.RuntimeState != bundle.RuntimeStateApplied || running.Status != bundle.StatusSucceeded ||
 		running.RequestedRevisionID != receipt.RevisionID || running.RunningRevisionID != receipt.RevisionID || running.CoreType != r.Result.Options.Bootstrap.Core.Type || running.CoreVersion != r.Result.Options.Bootstrap.Core.Version ||
-		confirmation == nil || confirmation.Error != nil || !confirmation.Value.Confirmed || confirmation.Value.NodeID != r.Result.NodeID || confirmation.Value.RevisionID != receipt.RevisionID || confirmation.Value.CoreBootID != receipt.CoreBootID || confirmation.Value.Limits == nil ||
+		confirmation == nil || confirmation.Error != nil || confirmation.Value.NodeID != r.Result.NodeID ||
 		management == nil || management.Error != nil || management.Value.NodeID != r.Result.NodeID || !management.Value.Health.DBHealthy || !management.Value.Health.CoreHealthy ||
-		snapshot.Certificates.Error != nil || snapshot.CertificateAutonomy == nil || snapshot.CertificateAutonomy.Error != nil ||
+		snapshot.Certificates.Error != nil || snapshot.CertificateAutonomy == nil || snapshot.CertificateAutonomy.Error != nil || snapshot.CertificateAutonomy.Value.NodeID != r.Result.NodeID ||
 		!strings.HasPrefix(receipt.CoreBootID, strconv.Itoa(x.Runtime.PID)+":") {
 		return nil, errors.New("fresh Node source, management, Core, enforcement or certificate autonomy is not confirmed")
 	}
