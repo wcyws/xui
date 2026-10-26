@@ -114,7 +114,7 @@
 
 唯一PM14-2184/Worker2185沿原分支及[DraftPR2186](https://github.com/wcyws/xui/pull/2186)继续完整DD目标，已迁root，尚未完整交付。当前[DD合同](workers/dd-reinstall.md#正式-role本任区间与单写者)按spec最小修正：新显式继续重新确认同installation当前boot，明确未attempt的Bootstrap可继续，实际执行unknown不盲重放；原Task/attempt/raw、Node/Plan/Binding/Trust和执行窗口boot一致性保持。
 
-本地关键证明与PM独立亲验通过；原`.22`真实新boot确认和Bootstrap接续已走过，随后自然download_failed/curl52，安装恢复未执行。原历史保留、postSSH核同、控制已交清，该段已交清。当前有限段沿同候选/latest已知下载失败正常继续，必要时定位实际资产/响应/exit并最小处理，推进管理基础/同Node恢复首准确结果和控制交清；不反复同样POST、不重装OS。两台机器必要破坏操作与此类技术自主推进已获[用户授权](../../archive/2026-10-26_USER_DD_AUTONOMY.md)，旧只读/次数边界不作永久拦截。未变Reference及旧验证复用，不扩矩阵或材料平台。准确历史/原件取原Issue和DD证据入口；正常恢复含义、其余完整验收与最终merge仍待。
+本地关键证明与PM独立亲验通过；新boot与未attempt接续已实际走过。同候选64eb第二次正常接续生成当前latest `71f9069b05b3454ad4fef48ae4805c13.previous de679`：公开资产下载/digest、CLI与Core安装及初始化已执行，随后 `core-start unknown/bootstrap.core-start_failed`；原stderr明确进程可执行文件身份与配置binary不符。Task自然failed/bootstrap60，Restore未进入。PM亲核原Run、HTTP/Source/private关联、全27表及旧9Task22logs保留；仅新Task1/log2。独立post SSH访问保护保持、安装文件与receipt相符、xray当前active，但不倒推原启动成功或唯一cause。Controller与现场句柄已交清、PM keeper已释放；当前unknown不再POST/Start/重装。本段已到管理基础首准确unknown结果及控制交清，触发可能运行复议。下一接续点是沿原Root/Started owner只读关联同unit MainPID、进程exe与配置binary及原启动证据，明确最小修正/确认路径；当前active不清洗历史unknown，缺当时PID/exe/时序不猜race。该跨Node/xray/Bootstrap接续由直属Sup确定下一有限安排，完整DD未accept。用户两台机器自主授权保持，未变Reference/验证复用。
 
 ## 已交 Controller 能力与证据
 
