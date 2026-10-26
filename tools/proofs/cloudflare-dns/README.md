@@ -26,7 +26,7 @@ node tools/proofs/cloudflare-dns/task-receipt.test.mjs
 
 ## 最后依赖：已获准的云端窗口
 
-当前 decision3003 **尚未授权新hostname写入**，以上步骤不读取原资源token/profile。本段只能在 PM12-2192 明示原用户已授权并指定该actor单写窗口后执行。以下材料只允许固定zone `243ef87eab295c54686e4682ac2e1639` 的两对输入，正常产品不设测试白名单。
+PR2198 / current USER_REQUIREMENTS及原用户答复已授权下述两固定名字，decision3003/blocked3020缺输入已解除；以上local证明保当时零CF写的历史。PM12-2192现在管理原Worker先单写/交清、再PM独立窗口，不重复许可。真实token只原受限入口到进程stdin，run cf-token可为/dev/stdin链接，get/cleanup使用--token-file /dev/stdin；不复制原token/key或认证。以下材料只允许固定zone `243ef87eab295c54686e4682ac2e1639` 的两对输入，正常产品不设测试白名单。
 
 | actor（input.role / --actor） | hostname |
 | --- | --- |

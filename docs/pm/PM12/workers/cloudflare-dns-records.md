@@ -78,15 +78,17 @@ Worker随结果交 `tools/proofs/cloudflare-dns/` 下正常生产 Controller/嵌
 
 PM派前独立预选并封存不同输入：Worker `worker-dns-2192.frt.cc.cd`、A `192.0.2.121→192.0.2.122`/幸存`192.0.2.123`、AAAA `2001:db8::121→::122`、TTL300→600；PM `pm-dns-2192.frt.cc.cd`、A `198.51.100.219→203.0.113.219`/幸存`198.51.100.218`、AAAA `2001:db8:2192::1→::2`、TTL120→900。均明确代理false创建，再对选定记录显式开/关；CF API是否接受与实际TTL由云端回读证明，未测试传播/业务连通。PM用不同 Node/provider/input、自己的新DB/key/process/browser，自构建审整链/spec/source/material再亲跑，不只认可WorkerPASS或重复全部探索。
 
-**外部写入尚未获准（decision3003）。** 原 profile 只授权原 frt DNS-01；真实 Bearer拥有zone read/DNS read-edit不能当新增hostname许可。官方SDK已只读确认zone=frt.cc.cd、ID `243ef87eab295c54686e4682ac2e1639`；原fqdn唯一A ID `5b00ea510652f535878f92a972d8133a`、`154.36.144.141`/TTL1/proxied=true，两个候选当时均[]。原frt及其它旧record全部保全，不提出改原hostname窗口的更大方案。两个候选若fresh已占用，零写，精确交PM，不自行再换名字。
+**外部窗口现已获准（PR2198 / 原用户直接答复）。** 原decision3003与blocked3020的缺输入已解除，原文见 [测试资源自主使用](../../../archive/2026-10-26_USER_TEST_RESOURCE_AUTONOMY.md)、current [USER_REQUIREMENTS](../../../user/USER_REQUIREMENTS.md#文档与事实边界)，已合并 `cef95661f361495ae2d5f36610728957b5a747af`。原profile最初只有frt DNS-01的范围为历史，必要非秘密authority已同步，凭据与权限未改；正常产品仍使用原加密provider。按本文件末节固定zone/two names、每人最多2A1AAAA、封存地址TTL/own exact-ID代理/官方Get/同key回看和清理直接执行，不再重复许可。原frt及其它旧record保全；每窗口fresh固定名已占用则零写精确上报，不换名字或改旧记录。
 
-全部独立实现/材料/本地验证先完成；外部成为最后必需动作时，PM补齐正常产品/本地验证范围、两个名字fresh未占用、每人至多新建两A+一AAAA、exact-ID更新/代理/读回/最终只清理自己新IDs的具体计划，沿原decision交SUP由用户最后确认。授权前 Worker 不读取原token/profile，不发任何外部mutation，也不把缺权限当整个项目停令；一旦获准，PM明确分时先Worker、交清再PM，不并行控制CF。历史Task/前态/请求未知及运行原件全保留，清理不是产品DNS删除功能。
+独立实现/材料及PM本地亲验已完成。PM管理分时先原Worker、准确交清再PM独立云段；原Token仅受限源到进程stdin，不复制原token/key/认证。保请求、Task/前态、confirmed IDs、unknown及原运行材料，异常不盲重放；清理只自己的confirmed新IDs，不是产品DNS删除功能。
 
 服务器 `154.36.144.141` 新授权至2026-11-02（具体时刻未给），SSH可达/密钥不变；本能力Controller直接CF不需Node/SSH/ACME/DD/Restore，若确需远端优先该机但不为用机增测试。原两机正常控制、旧DD私料/两树/refs、c002/PM17/bundle不接管。F10/F11绑定/预设、自动发现/同步、证书重验仍后继owner；不承诺代理支持全部Xray传输。
 
 首次完整冻结是checkpoint，不是审批。PM本任区间仍只本能力冻结、唯一Worker、独立亲验及同PR/必要收口；外部接缝触发后的有界续任依据在 PM `.local/cloudflare-dns/external-target-decision.md`，到材料/接缝/上下文负担或原结束条件按DELIVERY复议，目标未完不自动无限续任。
 
 ## Worker 实际实现与本地接续
+
+本节保存授权前的本地实现/交清历史：当时未读原token/profile、CF零写。当前真实窗口已由PR2198放行，见下方云段接续；这些历史事实不改写为云端通过。
 
 Worker已核冻结v1、OPEN #2194及本任三字段；readiness原件在assigned `.local/cloudflare-dns/worker-ready.json`，实际sol/high、never/full、capi自有环境、原daemon、持久无fork和指定detached基线已验证。直接采用官方v6.10.0 RecordService/ZoneService及原GetHostname/GetProvider/SecretCodec、TaskCreator/registry/TaskRunner/唯一Dispatcher，未读原资源token/profile，外部零mutation。
 
@@ -96,9 +98,9 @@ Worker已核冻结v1、OPEN #2194及本任三字段；readiness原件在assigned
 
 当前完整本地原件：`.local/cloudflare-dns/local-go-final.txt`（实际SDK/HTTP→BuildController/router/registry/runner→SQLite，覆盖403/408/5xx/丢回包、有效mutation后读回500、非A/AAAA只读及SQL前置失败）、`local-web.txt`（来源/输入/目标/卸载隔离与真实settle互斥）、`build-final.txt`（原生产构建）。完整运行在 `run-04/`：生产binary/嵌入SPA已完成A/A/AAAA、选择第二A的exact ID地址/TTL更新、AAAA更新、代理开/关、403和收请求后丢回包；9次POST/peer mutation，Cancel零POST，controller-first与reopened各真实独立进程/新浏览器，同DB/key旧Task/原已记mutation保留，旧running只unknown/process_interrupted、reopen零写。`independent-sdk-get.json`是独立工具/官方SDK到同local peer的纯读结果；不能声称真实Cloudflare。第一次`run-02`的DOM断言等待失误原件保留，`run-03/04`已以精确outcome settle核对纠正，非产品云端失败。PM指令`pm2192-review-remove-redundant-node-read`已handled：仅移除新DNS重复Node.Get，saved hostname的FK RESTRICT及NodeID保真实来源，原证书/Node/DB不改。
 
-最小可运行材料完整入口：[tools/proofs/cloudflare-dns/README.md](../../../../tools/proofs/cloudflare-dns/README.md)，含原生产构建/start、正常页输入模板/浏览器、独立SDK GET、同DB-key重开、受限token/key及只清理该actor本run own IDs的外部最后步骤。外部未授权，不执行external或cleanup入口；原token/profile未读，原frt/旧记录零写。fresh上游pin/适用源码比较在 `sdk-upstream.txt/sdk-comparison.txt/sdk-latest/`，main仍91580cb(v7 Go1.26)、tag仍44e6fd(v6 Go1.22)，New/List/ListAutoPaging/Edit及A/AAAA/Edit参数同字节，Get差量限params命名/body，实际采用v6.10.0不升级无关依赖。
+最小可运行材料完整入口：[tools/proofs/cloudflare-dns/README.md](../../../../tools/proofs/cloudflare-dns/README.md)，含原生产构建/start、正常页输入模板/浏览器、独立SDK GET、同DB-key重开、受限token/key及只清理该actor本run own IDs的外部最后步骤。截至该本地交清点外部未授权，因此当时未执行external/cleanup、未读原token/profile，原frt/旧记录零写；当前窗口已获准。fresh上游pin/适用源码比较在 `sdk-upstream.txt/sdk-comparison.txt/sdk-latest/`，main仍91580cb(v7 Go1.26)、tag仍44e6fd(v6 Go1.22)，New/List/ListAutoPaging/Edit及A/AAAA/Edit参数同字节，Get差量限params命名/body，实际采用v6.10.0不升级无关依赖。
 
-直接边交PM配对：F03/F04均实际调用GetHostname(F54)/GetProvider(F51)、TaskCreate和Task持久事实；Registry/Runner→两DNS handler；HTTP附属三consumer→原Certificates.Service；UI只→HTTP。constructor只组装/注册，无C05-F05/F05或UpdateHostname/Node.Get业务调用，精确catalog/current仍由PM单写。产品代码、材料与本合同独立结果已可review；Cloudflare真实写/读回/cleanup仍是decision3003最后依赖，未获得授权或亲验前不报本能力完整交付/验收。
+直接边交PM配对：F03/F04均实际调用GetHostname(F54)/GetProvider(F51)、TaskCreate和Task持久事实；Registry/Runner→两DNS handler；HTTP附属三consumer→原Certificates.Service；UI只→HTTP。constructor只组装/注册，无C05-F05/F05或UpdateHostname/Node.Get业务调用，精确catalog/current仍由PM单写。产品代码、材料与本合同独立结果已可review；截至该本地交清点Cloudflare真实写/读回/cleanup仍待decision3003；现该缺输入已解除，真实云段亲验前仍不报本能力完整交付/验收。
 本次材料返修：固定zone下显式 `W12-2194/worker-dns-2192.frt.cc.cd` 与 `PM12-2192/pm-dns-2192.frt.cc.cd` 两对输入，仅测试材料限定，产品不设白名单；cleanup先Get全部至多三个distinct own IDs/name/A或AAAA再逐个Delete，显式zero retries。run-local按原input消费node_alias/hostname/zone_id/role，独立getter全七字段投影按exact-ID核对final_records。browser取得安全Task后先记收据与所有confirmed create IDs，再断言outcome，包括readback unknown和duplicate意外成功，停止后续写并保事实，不rollback/猜ID。局部收据函数证明在 `.local/cloudflare-dns/repair-receipt-test.txt`，两异常仅材料测试，不冒真实云端；get/cleanup编译在 `repair-tools-build.txt`。
 
 本次完整本地运行原件 `run-05-pm-input/`：PM原封input只读复制、SHA256仍 `a797e47bd7027da2a406bc9d348900056d4a1ffabd0127efb341243cd8b98bd2`，实际seed alias Otter DNS PM、正常页provider Otter CF PM及pm-dns名字；9次本地peer写，Cancel零POST，同DB/key新进程/浏览器旧Task原事实、未完只分类，reopen零POST/零重放。`independent-get-comparison.json`明确匹配actor/alias/hostname/zone及全部三记录投影，`own-record-ids.json`保三confirmed IDs。使用47912/47913，TERM/wait已交清，无该端口监听；PM47813未占用。此为Worker对PM承接材料的本地验证，不替代PM自己的独立亲验/accept，更不证明真实CF。版本纠正已handled：撤回前一第4项，0d8823dc的Page接线与原组件证据直接复用，不新增Page代码/测试。原件中曾运行的额外Page试验不作为本次交付必要证据。
@@ -113,7 +115,7 @@ PM在自己的 `.local/cloudflare-dns/pm-run-01/` 用派前 `pm-input-plan.json`
 
 本人原件：`pm-build.txt`、`pm-component-test.txt`、`pm-receipt-test.txt`、`pm-tools-build.txt`、`pm-router-test.txt`；定向Go `TestCloudflareDNSProductionChain`、现 `TestBuildRouter`、原组件迟到/settle测试、实际收据函数及原生产构建已通过。`pm-run-01/pm-run-manifest.json`、`pm-evidence-audit.json`、`browser-proof.json`、`task-receipts.json`、`own-record-ids.json`、`independent-sdk-get.json`、`independent-get-comparison.json`、`reopen-proof.json`、`peer-events.jsonl`、实际DB/同key、两进程日志及三截图保留。PM实看正常DNS/Tasks/重开截图、独立核原始安全Task/SQLite与peer写计数；初次审计脚本误写fixture code 9109，按实际HTTP与Task 1004纠正，未改产品或重跑掩盖，见 `pm-audit-expectation-correction.txt`。Controller/peer已TERM/wait，47813/14 fresh无监听。
 
-以上只证明生产产品经本地协议peer的SDK/UI/原Task/SQLite链，不是Cloudflare云端通过。本题完整亲验/accept仍须两个固定新名字的真实授权、分时Worker/PM正常页写入/独立官方读回及自己的confirmed IDs清理；fresh只读前态与最多每人2A+1AAAA/own exact-ID动作计划沿原decision3003交SUP最后询问，不写原frt/其它已有record，不增加服务器或历史矩阵。
+以上只证明生产产品经本地协议peer的SDK/UI/原Task/SQLite链，不是Cloudflare云端通过。当时真实授权是最后依赖；现PR2198及原用户直接答复已解除该输入。完整亲验/accept仍须分时Worker/PM正常页真实写入/官方读回和自己的confirmed IDs清理，按每窗口fresh/原封计划执行，不写原frt/其它旧record、不增历史矩阵、不再重复询问。
 
 ### 最后待决的真实外部执行范围
 
@@ -124,8 +126,16 @@ PM使用原受限入口、官方v6.10.0只读于2026-10-26 14:52:31 UTC重新核
 | W12-2194 / `worker-dns-2192.frt.cc.cd` | 幸存A `192.0.2.123`；目标A `192.0.2.121`→`192.0.2.122`；AAAA `2001:db8::121`→`2001:db8::122`；TTL300→600 | 初建proxy=false；只所选目标A exact-ID proxy true→false；新建有confirmed creation receipt的至多3 IDs逐项Get核name/type后Delete一次 |
 | PM12-2192 / `pm-dns-2192.frt.cc.cd` | 幸存A `198.51.100.218`；目标A `198.51.100.219`→`203.0.113.219`；AAAA `2001:db8:2192::1`→`2001:db8:2192::2`；TTL120→900 | PM另用新DB-key/本人binary/browser，执行同一正常链；只PM自己的新confirmed IDs回收 |
 
-PM仅在原用户明确授权后给原Worker第一个单写窗口；其正常页创建/更新/代理/原Task/独立官方Get/同DB-key重开及own-ID清理交清后，PM执行第二个窗口并独立亲验。每人先建幸存A，再显式同值New一次核真实拒绝；若意外接受，已知create ID先落盘并停止，不再新增，其总数仍≤2A；原成功/未知及云端现值分别回报，不重试/rollback或猜ID。正常通过时随后建第二A及AAAA，总量最多2A+1AAAA，更新仅第二A/AAAA的exact IDs，proxy只同一目标A；代理TTL规范化按云端事实与请求分列。独立Get逐条核完整投影，重开只回看不注入本地fixture或重建Task。最后只清理本run已确认新ID，再独立exact-name GET证明空及原frt前态保持；清理失败/unknown停止剩余写，保确认收据精确回报，不重跑整个列表。
+原用户已明确授权；PM现在给原Worker第一个单写窗口；其正常页创建/更新/代理/原Task/独立官方Get/同DB-key重开及own-ID清理交清后，PM执行第二个窗口并独立亲验。每人先建幸存A，再显式同值New一次核真实拒绝；若意外接受，已知create ID先落盘并停止，不再新增，其总数仍≤2A；原成功/未知及云端现值分别回报，不重试/rollback或猜ID。正常通过时随后建第二A及AAAA，总量最多2A+1AAAA，更新仅第二A/AAAA的exact IDs，proxy只同一目标A；代理TTL规范化按云端事实与请求分列。独立Get逐条核完整投影，重开只回看不注入本地fixture或重建Task。最后只清理本run已确认新ID，再独立exact-name GET证明空及原frt前态保持；清理失败/unknown停止剩余写，保确认收据精确回报，不重跑整个列表。
 
 不把zone token scope扩大为授权。真实token沿原入口在内存/进程stdin消费，不复制原token/key或Codex认证；既有browser材料的run `cf-token` 可为 `/dev/stdin` 符号链接，normal external创建由原入口的受限读取作为其stdin，get/cleanup明确 `--token-file /dev/stdin` 使用同源输入。无本地peer/HTTPS_PROXY/SSL_CERT_FILE污染真实窗口，无VM/SSH/ACME/DD/Restore动作；测试材料两对名字限制不进入正常产品。上述读取/清理入口均为既有官方SDK材料，无新source/owner/DB或删除产品功能。
 
-最后授权问题沿直属SUP提出：是否允许仅对上表两个具体新名字各执行最多2A+1AAAA的新建、上述exact-ID地址/TTL及代理开关、真实读回和只回收自己新ID？decision3003此前明确这些新名字未获授权，服务器.141测试授权不包含DNS；用户答复前所有真实写仍禁止。首次冻结和本地集成checkpoint均不是新增技术方案审批，本能力尚未完整accept/merge。
+原用户已直接答复这一具体方案，PR2198/current已发布；decision3003/blocked3020不再是等待。首次冻结/本地集成checkpoint不是技术审批，真实云段通过前仍不报完整accept/merge。
+
+## 当前真实云段接续（2026-10-26）
+
+PM已完整读最新assignment SHA256 `d424fe9e1dea980f88df68b8d9f771b85764500011558f8b6ae5a5e644aef5e8`，实际集成PR2198为 `725bb9d02b42c0a09beb37adf5936440a94dead1`。原thread/新turn、sol/max never/full、自有capi/cwd-branch、持久无fork及原Worker自然completed/error=null fresh自核，采用SUP给出的同题有界云段区间：完成原Worker云段及PM原封不同input/新DB-key正常页→原Task→官方读回、同key回看与own-ID清理；到第一完整云段/材料控制交清checkpoint复议；真实CF/输入反证、返修/路径/单写者或理解负担变化沿原链最小调整或安全交回。连续性收益为原已审code/input/local/CF前态与新权限逐一对应，可靠性原件在PM `.local/cloudflare-dns/cloud-resume-ready.json`；不以目标未完无限续任。
+
+原Worker本次有界区间：scope仅原2192在W12固定名字的上述正常页/原Task/官方SDK真实运行与必要现材料适配；end_condition为真实结果、确认/未知ID、回收及进程控制可准确交PM的checkpoint；review_triggers为CF/原封input反证、材料返修/范围/上下文或单写者增长，先原PM核最小调整或安全交回。PM接既有源码与材料，不新建Worker/平台；Worker窗口交清才发PM窗口。
+
+2026-10-26 15:48:23 UTC另收到用户直接通用澄清：“我说的是这种类似简单授权的问题. 服务器都给你们了, 别问我这种授权问题. 只要符合项目spec, 用户指令, 都可以用于推进项目”。原则立即有效，不能把未逐项枚举当未授权，类似简单资源问题不再问。该新原话尚不在cef95661，由SUP继任发布权威文档；本题按原目标/已提供资源和明确保全约束继续，不等文档同步，不增加产品目标。

@@ -60,7 +60,7 @@
 | POST | `/api/v1/cloudflare/providers` | C02-F66 | C21-F01 | PM12；[#2127正常入口与wire](#证书正常入口与-node-自治-2127)，本分支已注册/外部整链待验 |
 | GET | `/api/v1/hostnames` | C02-F67 | C21-F13 | PM12；[#2127正常入口与wire](#证书正常入口与-node-自治-2127)，本分支已注册/外部整链待验 |
 | POST | `/api/v1/hostnames` | C02-F68 | C21-F02 | PM12；[#2127正常入口与wire](#证书正常入口与-node-自治-2127)，本分支已注册/外部整链待验 |
-| GET | `/api/v1/hostnames/{id}/dns-records` | C02-F01附属纯读handler | C21-F03：现provider→官方zone及exact-name列表 | PM12；[#2192正常DNS合同](#正常-cloudflare-地址记录与代理-2192)，正常实现及PM独立本地亲验通过；真实CF写权限仍待决 |
+| GET | `/api/v1/hostnames/{id}/dns-records` | C02-F01附属纯读handler | C21-F03：现provider→官方zone及exact-name列表 | PM12；[#2192正常DNS合同](#正常-cloudflare-地址记录与代理-2192)，正常实现及PM独立本地亲验通过；真实CF已授权，原Worker/PM云段在途 |
 | POST | `/api/v1/hostnames/{id}/dns-records` | C02-F01附属handler，明确new/exact ID | C21-F03：A/AAAA地址、TTL与代理→原202 Task→官方写回/读回 | PM12；[#2192正常DNS合同](#正常-cloudflare-地址记录与代理-2192) |
 | POST | `/api/v1/hostnames/{id}/dns-records/{record_id}/proxy` | C02-F01附属handler，required boolean | C21-F04：所选exact-ID只PATCH proxied→原202 Task | PM12；[#2192正常DNS合同](#正常-cloudflare-地址记录与代理-2192) |
 | GET | `/api/v1/certificate-profiles` | C02-F69 | C21-F14 | PM12；[#2127正常入口与wire](#证书正常入口与-node-自治-2127)，本分支已注册/外部整链待验 |
@@ -536,7 +536,7 @@ commit后HTTP200 common data精确四字段：`node`为原Go-cased `{ID,Alias,Ho
 
 写入与对同ID的独立官方Get完整配对才领域success；明确CF拒绝failed，网络/408/5xx/有效回包缺失或写后读回不完整unknown，保已确认mutation。原通用Task终态不增unknown值，领域未知由payload/phase表示。SDK读写均显式maxRetries0；旧queued/running在原Dispatcher启动前仅分类process_interrupted/unknown，不重新admit/重放。原`/tasks?task_id=...`和同DB/key重开消费持久历史，GET当前记录不以历史成功推现在。
 
-确认显示当前Node/provider/zone/fqdn、new/exact-ID、前态和拟改值，Cancel零POST；目标/API/输入变化及卸载使旧确认/迟到结果失效，pending至POST实际settle禁止重复。正常生产页/原Task/独立SDK投影及同key新Controller-browser已由PM不同预封输入独立本地亲验；实际CF写入/读回/清理仍待decision3003两个固定新测试hostname授权，原frt/其它已有记录不动。本地协议peer不冒云端通过，完整能力未accept。
+确认显示当前Node/provider/zone/fqdn、new/exact-ID、前态和拟改值，Cancel零POST；目标/API/输入变化及卸载使旧确认/迟到结果失效，pending至POST实际settle禁止重复。正常生产页/原Task/独立SDK投影及同key新Controller-browser已由PM不同预封输入独立本地亲验；实际CF两固定新测试hostname已由PR2198授权，原Worker/PM分时完成真实写入/读回/回收，原frt/其它已有记录不动。本地协议peer不冒云端通过，完整能力未accept。
 
 ### 证书正常入口与 Node 自治 #2127
 

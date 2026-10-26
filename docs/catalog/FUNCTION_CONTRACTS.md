@@ -6712,7 +6712,7 @@
 | Calls | C02-F46;C02-F47;C02-F48;C02-F65;C02-F66;C02-F67;C02-F68;C02-F69;C02-F70;C02-F08;C02-F56;C02-F01 |
 | State / side effect | Save只中心，成功清token；无默认真实域名/CA/账号，无独立policy动作；Node/API/卸载generation失效迟到结果。Task手动GET九字段不变，本域只解释冻结safe结果；不把NotAfter/PID/旧success推ready。原TLS控件Save/Compile/显式Push独立。 DNS读取只官方当前事实，new/exact ID明确，非A/AAAA只读；确认展示Node/provider/zone/fqdn/前态/拟改，Cancel零POST，输入/目标/API/unmount失效旧确认和迟到结果。Page持实际POST pending跨API key remount到settle；原证书状态和行为保持，DNS无自动Save/Push/传播成功判断。 |
 | Result / debug | 真实loading/error/notice和历史时间；无secret返回。 |
-| Minimal verification | 正常production浏览器Save/同DB-key新Controller与浏览器纯GET；PM独立真实Task/SSH/CLI/Issue-DNS01-CA→原TLS显式Push→中心离线共享renew→Agent state重启/中心回读；staging与自然due边界取唯一任务。 正常DNS最小证明为DNSRecordsManager组件fixture隔离/settle与PM本人不同预封输入、新DB-key正常embedded SPA/原HTTP/官方SDK local peer、exact-ID/代理/Cancel/安全Task/独立投影及同key新进程零重放；真实CF仍待两个固定新名字授权，见本题唯一合同。 |
+| Minimal verification | 正常production浏览器Save/同DB-key新Controller与浏览器纯GET；PM独立真实Task/SSH/CLI/Issue-DNS01-CA→原TLS显式Push→中心离线共享renew→Agent state重启/中心回读；staging与自然due边界取唯一任务。 正常DNS最小证明为DNSRecordsManager组件fixture隔离/settle与PM本人不同预封输入、新DB-key正常embedded SPA/原HTTP/官方SDK local peer、exact-ID/代理/Cancel/安全Task/独立投影及同key新进程零重放；真实CF已由PR2198授权并沿原Worker/PM分时亲验，见本题唯一合同。 |
 | Paths | web/src/pages/CertificatesPage.tsx; web/src/features/certificates; web/src/api |
 | Worker task | docs/pm/PM12/workers/node-certificate-autonomy.md;docs/pm/PM12/workers/cloudflare-dns-records.md |
 
