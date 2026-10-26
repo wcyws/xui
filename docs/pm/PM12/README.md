@@ -116,6 +116,7 @@
 
 ## 当前领域合同
 
+- 正常 Cloudflare A/AAAA地址记录与代理开关由[#2192唯一完整合同](workers/cloudflare-dns-records.md)承接：已保存Node/provider/hostname、明确new/exact record ID与地址/TTL/proxy，Controller直接官方SDK→原Task→官方读回，同DB/key重开。hostname保存仍仅中心，DNS当前真相不镜像入库；绑定/预设及证书操作独立。
 - 中心显式保存 Node/DNS-01 证书策略，由明确 Issue 首次下发，Node 本地生成业务私钥、签发和安装；原 TLS 控件 Save/Compile/显式 Push 消费固定文件。保存、收到、安装和运行加载分别成立。
 - Node 持久策略与 ACME state 支持中心离线续签及 Agent 重启恢复。DNS 等待在连续 owner 的短提交之外，文件安装/重建与原 Apply/流量执行共用同一 owner；提交与失败恢复使用当前 A/最近 B/expiry，保准确计数/raw/source与既有 blocked 边界。
 - F05/F07 继续只拥有真实安装材料/最近持久 install 与 PEM 读侧；续签/加载结果从独立真实来源安全投影，不以文件、PID 或旧 success 推 ready。完整本轮行为、输入输出、权限和最小证据见 [#2127 唯一产品合同](workers/node-certificate-autonomy.md)。
@@ -124,13 +125,11 @@
 
 ## 当前状态
 
-[#2127](https://github.com/wcyws/xui/issues/2127) 由唯一 integrating `PM12-2127` 在 `codex/pm12-node-certificate-autonomy-2127` 交付完整正常能力；[本任务](workers/node-certificate-autonomy.md)是 Worker 唯一 route，按其执行顺序先核同 owner 提交与原 TLS 消费接缝，再贯通全链。PM 负责唯一正式 Worker、独立亲验、产品合并、current/catalog 和必要资源收口；checkpoint 用于纠偏，继续执行无需等批准。真实启动证据在 assigned `.local/certificate-autonomy-2127/pm-ready.json` 和原 Issue/消息箱，非创建请求推断。
+当前新能力为[#2192](https://github.com/wcyws/xui/issues/2192)，唯一integrating `PM12-2192`管理唯一`W12-2194`（[#2194](https://github.com/wcyws/xui/issues/2194)），正常页/SDK/原Task与最小材料按[首次完整冻结v1](workers/cloudflare-dns-records.md)同一个产品PR交付。已核原Task/sharedDB和官方SDK真实只读接缝；原`frt.cc.cd`全部已有记录保全，两个固定测试子域写入仍依decision3003的独立新增名字授权。全部独立实现/本地验证继续；未亲验真实CF写入不报完整交付。PM启动原件在assigned `.local/cloudflare-dns/pm-ready.json`，Worker实际启动与取版只取同目录原创建/就绪回执及消息箱，不以Issue/请求推断运行。
 
-中心/SPA、原 Task/SSH/CLI、Node 同 owner 安装/受限恢复及安全读侧实现已集入原分支。PM 同 Role 继任已完成 Pine 实际 TLS 叶/允许与拒绝连接、等待后当前 expiry/A0 更新、本次安装失败的旧文件与受限运行恢复；原 Save/重开、首次未消费安装与真实显式 Push 按版本复用。证明工具已沿原 Worker 修回 HTTP `succeeded`，PM 用真实已有 Task GET 亲核退出及九字段保真；旧内部拼写 loopback 结论撤销，产品 wire 未改。完整证据和限制见[本任务独立亲验](workers/node-certificate-autonomy.md#pm-独立亲验与剩余边界)。同一授权 hostname 的 PM 独立 DNS-01/CA、TLS 消费、中心离线共享 renew、Agent state 重启与中心真实回读现已通过；精确产品 PR、验收及 Role/Git/资源终态留原 #2127/#1030。
+[#2127](https://github.com/wcyws/xui/issues/2127) 的正常证书自治已交付并接受，原[完整合同及独立亲验](workers/node-certificate-autonomy.md#pm-独立亲验与剩余边界)保留中心Save/同key重开、真实DNS-01/明确staging CA、原TLS显式Push、新叶正负连接、中心离线共享renew、Agent私有state重启和中心纯读回看的证据；等待中tick/expiry、当前限制及准确计数/source保全，失败恢复与HTTP九字段原Task边界保持。不冒生产公信或观察数周自然due；本题不重开其Role/任务或重验。精确PR/验收/Role/Git/资源终态取原#2127，[#1030](https://github.com/wcyws/xui/issues/1030)仅历史导航。
 
-2026-10-20 原用户链已授权 `frt.cc.cd` 和新测试机；PM 只读核 Bearer token/精确 zone 与 DNS 读写权限，原缺输入阻塞解除，沿[同一任务 v1.2](workers/node-certificate-autonomy.md#pm-独立亲验与剩余边界)继续真实外部链。原 VM 保全、新机既有 x-ui/443 服务保持；原 Worker 交回后，PM 在同 hostname 下以独立预选 DB/key、Node StateDB、profile、身份和端口完成分时亲验。现成参考源码优先直接复用/最小适配，新增或修复前补简明来源对照，固定 acme.sh/dns_cf 不重写。未指定 CA 仍用 staging，email 可选；due/skip、timer、共享真实续签和生产自然到期分别陈述，不重复旧矩阵。正常页面 Issue 和原 TLS 显式 Push、真实离线 renew 后无再 Push 的新叶正负连接、等待中 tick/expiry 与准确 source/counter 保全、重启后私有 state 及纯读历史均有独立原件。只证明明确 staging；不冒生产公开信任或观察数周自然 due。
-
-N09-F05 [#1369/#1370](workers/N09-F05.md) 的真实安装和恢复材料、N09-F07 [#1373/#1374](workers/N09-F07.md) 的真实 PEM/最近持久 install 读侧已交；固定验收与原 Role/Git 收口只取原任务及 [tracking #1030](https://github.com/wcyws/xui/issues/1030)。当前 RunAgent→N10-F05→snapshot/parser→Node详情已实际接 F07，不再沿旧“Agent读侧缺失”判断派工。F06 [restart leaf](workers/N09-F06.md) 保留其原边界，尚不表示完整受限续签/恢复。旧七仓储 PR 按本题需要保全适配，不整栈合入，不关闭仍未承接的 #253 UpdateHostname；DNS A/AAAA/proxy/绑定向导继续后继 owner。
+N09-F05 [#1369/#1370](workers/N09-F05.md) 安装材料与N09-F07 [#1373/#1374](workers/N09-F07.md) 的真实PEM/最近install读侧已交，RunAgent→snapshot/parser→Node详情已实际接F07；F06 [restart leaf](workers/N09-F06.md) 单独仍只证明其适配叶。旧仓储独有成果保全，不整栈合入或关闭未承接的#253 UpdateHostname。正常A/AAAA/proxy由#2192接续，F10/F11自动绑定/预设仍后继owner；服务器与DNS授权各取当前用户要求及本题合同，不从旧任务恢复失效限制。
 
 ## 接口与任务证据
 

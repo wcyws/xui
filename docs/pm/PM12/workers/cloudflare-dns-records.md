@@ -1,0 +1,87 @@
+# #2192 正常 Cloudflare A/AAAA 与代理设置
+
+首次完整冻结 v1，2026-10-26。唯一产品 tracking [#2192](https://github.com/wcyws/xui/issues/2192)，实现/材料任务 [#2194](https://github.com/wcyws/xui/issues/2194)。本文件是唯一 Worker route；普通实现选择由 Worker 自主完成，反证交 PM 原位修订。
+
+## 结果、职责与本任区间
+
+管理员在正常 Certificates 页选择已保存 Node/provider/hostname，读取官方当前记录，明确选择新建 A/AAAA 或一个 exact record ID，输入地址、TTL 与代理设置并确认。原 Controller Task 一次创建/更新明确记录，再用独立官方 GET 读回；后续能单独改变所选 A/AAAA 的代理开关。页面显示请求、实际写回、读回和失败/unknown，原 Tasks 与同 DB/key 新进程可回看历史。
+
+直接上级 `PM12-2192`（直属稳定 `SUPERVISOR`）；唯一正式 Worker `W12-2194`。PM 是 Worker 唯一控制、集成、独立验收、返修、产品合并及资源收口者。产品唯一分支 `codex/pm12-cloudflare-dns-2192`；Worker assigned cwd `/work/xui/.worktrees/w12-cloudflare-dns-2194`，detached 返回提交，不新建产品分支/PR。启动基线取 PM 冻结提交，其中已集成 current `53623e88c250704c80b71c0ce3ef5b50b8b8ad89`；最初指派基线 `27501a4035dbddbccc047eacdc709821cb79e1ba` 保留为来源。
+
+Worker 初始 `gpt-6.1-sol/high`：现真实领域/provider/Task 链和官方 SDK 接缝已核，本题是有界的一个完整集成结果，采用默认配置；never/full、自有 capi 环境、原 daemon、独立持久无 fork。PM 保持 sol/max。
+
+Worker work_interval：scope 为本结果全部实现、必要接线与最小运行材料、约定验证和原任务返修；end_condition 为完整实现/材料已交 PM、已获准的本题运行控制交清，另一结果前复议；review_triggers 为关键接口/输入反证、材料或返修明显增长、外部范围/共享路径变化或上下文负担。原任务未完不自动延长会话，按 DELIVERY 三依据有界续任或沿 Worker→PM→SUP 交清，同任务不重建 Issue/PR。
+
+本人/上级消息箱标识 `W12-2194` / `PM12-2192`，唯一消息箱 `/work/xui/.local/role-mailbox/state.sqlite3`。实际创建请求、非空 turn/模型/权限/持久列表和取版回执放 PM assigned `.local/cloudflare-dns/worker-request.json`、`worker-created.json` 与 Worker assigned `.local/cloudflare-dns/worker-ready.json`，不得以请求推断 Active。日常通信完整取 [WORKFLOW 回执与报告](../../../core/CODEX_ROLE_WORKFLOW.md#回执与报告)、管理者操作与必要定向核查；首次真实集成用 checkpoint，整个独立结果交付后 delivered 并自然 final。
+
+## 必读 current 与最高优先级复用
+
+沿 [docs/README 唯一链](../../../README.md)：完整 USER_REQUIREMENTS/DELIVERY，Worker route 为本文件。完整读 [PRODUCT](../../../core/PRODUCT.md) 的产品定义、Controller运行、P0、身份、中心保存/应用、Task列表ownership、非目标/不可违反边界；[ARCHITECTURE](../../../core/ARCHITECTURE.md) 的总体/Controller root、唯一生成、注册ownership与依赖方向；current C21-F03/F04 与本题直接 provider/Task 合同及实际源，不递归旧任务。当前 [PM12 README](../README.md) 与本题相关行为须理解；已 accepted #2127 及旧 #1030 只用于边界，不恢复或重验。
+
+**理解后直接复用是最高优先级。** 现 `certificates.Service`、GetHostname/GetProvider、SecretCodec、TaskCreator/registry/TaskRunner/唯一 Dispatcher、原 HTTP/common/ApiClient/CertificatesManager/Tasks 是生产链，直接调用，只有本题必要适配。新 CF 层直接采用官方 [cloudflare-go v6.10.0](https://github.com/cloudflare/cloudflare-go/tree/44e6fd4ef22cede57bd544286781530d6e7c8765)，commit `44e6fd4ef22cede57bd544286781530d6e7c8765`，Apache-2.0：`dns/record.go` 的 New/List/ListAutoPaging/Edit/Get、ARecordParam/AAAARecordParam/RecordEditParamsBody，`zones/zone.go` 的 Get，`option/requestoption.go` Bearer/production/WithMaxRetries，`internal/requestconfig/requestconfig.go` 的执行/错误，`internal/apijson/encoder.go` 的 sparse Field 编码。
+
+本次 fresh 最新 main 为 `91580cb481bde15bf5738770243f6b7f5908c8a9`（v7，go.mod 要求 Go1.26）；项目及 pinned Docker build 是 Go1.25，故采用要求 Go1.22 的最新 v6 tag，不升级 Go/无关依赖。New/List/ListAutoPaging/Edit、A/AAAA参数与最新同字节；Get 仅 query/params 名称及 nil body 适配，Bearer/Field sparse 编码适用；v6 requestconfig 实际默认重试10次，最新为2次，**本题显式 `WithMaxRetries(0)`，所有读写均单次请求，不依默认值**。RecordService/ZoneService 配置显式 production API 与原 provider Bearer，不引其它认证或后台同步来源。
+
+PM 已实读相关完整源码单元、比较上述差量并实际编译调用 SDK：zone 与三个 exact-name GET exit0；`RecordEditParamsBody{Proxied:false}` 实际序列化仅 `{"proxied":false}`，不需重写 HTTP/序列化/分页。原 Task/shared DB 测试 `TestCertificatesNormalSaveReadAndInterruptedTask` 在基线通过。完整材料在 PM `.local/cloudflare-dns/official-read-probe.txt`、`sdk-probe/`。Worker仍须直接理解适用源码，不以 PM 结论或 Reference 搜索当交付。
+
+原 X-Panel 固定 `2448d1bc` 与 latest `544c2dad` 的 x-ui.sh/dnsjc.sh/license 全字节相同；已读完整 ssl_cert_issue_CF 与 dnsjc.sh，前者只 DNS-01/面板签发，后者检测公共递归 DNS。不能承担本能力；不复制其 secret 输出、wildcard/自动重启或另造 SDK。原选择/Reference 证据入口是 PM 指派包 `capability-decision.md` 与 `reference/`，实际采用记录由 PM 同产品 PR 更新 manifest。
+
+## 输入输出与正常行为
+
+只有以下三条新 HTTP，接入原 `Services.Certificates`，无新通用 DNS 平台：
+
+| 入口 | 输入 | 输出与作用 |
+|---|---|---|
+| `GET /api/v1/hostnames/{id}/dns-records` | exact saved hostname ID | 实时官方 zone 身份及该 fqdn 全部记录的安全投影、read_at；成功空为[]，错误不冒空；零Task/DB/云端写。 |
+| `POST /api/v1/hostnames/{id}/dns-records` | `record_id` 可省略表示明确新建；required `type` 为 A/AAAA、对应 `content` IP、整数seconds `ttl`、显式boolean `proxied` | 原九字段 queued Task/HTTP202；创建或只对该 exact ID 更新 content/ttl/proxied。更新不得转换 name/type，type 必须与目标一致；缺参数/不存在关系不排Task。 |
+| `POST /api/v1/hostnames/{id}/dns-records/{record_id}/proxy` | required boolean `proxied` | 原202/Task；只 PATCH proxied，保其他字段。无隐式证书/Save/Push。 |
+
+保存 provider/hostname/profile 原行为仍仅中心，metadata hostname 不新增 IP、TTL、代理或 record ID 镜像。目标 fqdn/provider/zone 来源唯一为同 DB 现 GetHostname→GetProvider→SecretCodec；云端当前真相只来自官方 GET，历史执行只在原 Task payload。不能从 SSH host 猜公网地址、选择第一条、删除冲突记录或改同 zone 其它 hostname。
+
+DNS record 安全投影包括 `id,name,type,content,ttl,proxied,proxiable`；列表包括 `node_id,provider_id,hostname_id,fqdn,zone_id,zone_name,records,read_at`。保 exact IDs、CF实际名称/IP/TTL/代理；非 A/AAAA 的同名记录可读且只读。zone官方名称与 saved fqdn 所属关系须核；精确更新/代理执行前官方 Get 必须同 record ID/name/A或AAAA/type，不匹配零写。多记录由管理员明确选择，每条显示ID/type/IP/TTL/proxy；新建是独立明确选项，不把已存在同名记录当自动 upsert 目标。
+
+TTL1 表示 Automatic；自定义按 CF 实际 zone 规则接受/拒绝，不静默改数。代理开启时 CF 可将 TTL 规范为 Automatic，确认页须说明，请求 TTL 与实际 mutation/readback 分列，不把API接受推 DNS传播或 Xray连通。更新用官方 PATCH，仅发送上述明确修改字段，不 PUT 整记录或改 comment/tags/settings；代理单项 sparse PATCH 只有 proxied。
+
+页上 DNS 目标选择/当前读/明确输入→最终确认→一次 POST→原Task读取→显式刷新当前记录，链路完整。确认显示 Node、provider/zone、fqdn、new/exact record ID、前态和全部拟改值；取消零POST/Task/云端写。目标/API/输入变化与卸载使旧确认/迟到结果失效，提交pending到实际settle禁止重复confirm，不恢复旧授权或自动重试。独立原证书状态/输入保持。Task 使用真实 kind/node_id/status/phase/progress和opaque payload；提供原 `/tasks?task_id=...` 精确回看链接，同key新Controller/browser可读原结果及实时记录。
+
+## Task、失败与 unknown
+
+kind 为 `cloudflare.dns.upsert` 与 `cloudflare.dns.proxy`，node_id 取 saved hostname 的真实关联；token 只在短暂私有调用/本进程 admission，绝不进入 Task/日志/HTTP/前端持久数据。受理冻结 exact provider/zone/fqdn/record/全部请求值，原 Dispatcher.Enqueue 在一次 CreateTask 后挂接私有输入；执行沿原 registry/TaskRunner，共享进程 ctx，无第二Dispatcher/后台writer/云DB事务。
+
+安全 payload 明确包含 node/provider/hostname/fqdn/zone、operation(create/update/proxy)、requested、before、mutation、observed、read_at、outcome、phase 与有限error_code/真实CF数值错误及出错HTTP状态（未取得为null）。create的before为null；未取得mutation/observed仍null，不造false/0或成功记录。字段命名必要适配须在交付原位点明，语义不得缩减。
+
+执行先读 zone/所选目标、保存检查事实，再一次 New/Edit；有效写回后对同ID官方 Get。完整配对写回/读回才 outcome=success、progress100；Cloudflare明确拒绝为failed，读写网络失联/无有效回包、HTTP408/5xx的执行不确定为unknown；写已确认但读回缺失/不匹配时保 mutation 并 unknown，不冒全部成功。前置检查或持久事实保存失败不继续 mutation。CF变化与中心持久失败分别成立，保原Task最后已记录阶段/事实，错误cause包装为安全文本，不输出SDK raw request/error/header或秘密。
+
+原 Task wire/runner succeeded/failed终态不变；领域unknown在payload/phase中保真，不给通用Task伪造新status。Start 原Dispatcher前只对本题旧queued/running分类 unknown/process_interrupted并保已录 requested/before/mutation/observed，不恢复私有admission、不自动再写云端；终态历史只读。退出沿原取消/排空，caller关DB；不重验其它原恢复能力，不新增 migration、retry、rollback、outbox或第二真相来源。
+
+## 精确代码/文档权限与闭环
+
+Worker 单独落代码和本任务材料；PM 单独维护领域/current/catalog，最终同一个产品 PR。允许 Worker：
+
+- `internal/controller/certificates/` 与 `internal/controller/httpapi/certificates/` 本题服务/类型/SDK/Task及定向tests；复用原 certificates.Service，既有 Issue/Renew不改变业务。
+- `internal/controller/httpapi/router.go` 三route/真实计数；`router_test.go` 仅现route_count94→97及本题必要route检查。
+- `internal/controller/app/controller.go`、`start_controller.go`、`certificates_integration_test.go` 的本题组装/分类；新增本目录 `cloudflare_dns_*test.go`。
+- `internal/controller/store/cloudflare/repository.go` 及本题tests仅确有实际持久需求时；当前预计无字段/migration需求，不造云端镜像，旧#253保全不关闭/整栈合入。
+- `web/src/features/certificates/`、`web/src/pages/CertificatesPage.tsx`；`web/src/api/ApiClient.ts`、`types.ts`、`restApiClient.ts`、`unavailableApiClient.ts`、`mockApiClient.ts` 及本题定向tests；test fixture不进生产provider。
+- `go.mod/go.sum` 仅官方v6.10.0及必要tidwall依赖，不升级其它依赖；`tools/proofs/cloudflare-dns/` 为随结果交的最小可运行材料，不改web/package.json或另建常驻验证框架。
+- 本文件的实际实现/运行材料/限制，Worker assigned `.local/cloudflare-dns/` 原件；秘密仅受限ignored目录，不提交。
+
+PM 的额外授权同 [#2192原件](https://github.com/wcyws/xui/issues/2192)（启动读 SHA256 `8ea77b92562d3148534b977f517b7cd2d3f105d7445c6bbc65cb4277d3c486d2`）：PM12 README；PM16 README仅此页能力；STATUS仅此题能力/剩余；ARCHITECTURE仅原Task/CF链；active CSV/MD 的 F03/F04及确有影响的 C21-F01/F02/F12/F13、C29-F12、C02-F01、C00-F04/F05、C06-F01/F02/F03/F05、C01-F29、C05-F05、C01-F53 实际合同字段；F51/F54仅caller及MD同文，四条真实provider边；API_COMMANDS本题合同与Reference manifest。owner不变，不全目录改写。
+
+直接边必须配对：F03/F04→原F51/F54、TaskCreate/持久事实；原Runner→F03/F04；HTTP附属consumer→F03/F04；UI只→HTTP。constructor只注入/注册不伪造业务边；不实际调用F05则不加caller。替换 F03/F04→C05-F05 旧计划边及 F04→C01-F53，双方caller/callee同步，SSH/UpdateHostname业务代码不动。越路径/迁移或业务删除先给 PM 具体差异，关键授权/业务冲突沿原链，不把普通局部适配机械当删除审批。
+
+## 最小材料、PM独立亲验与外部窗口
+
+Worker随结果交 `tools/proofs/cloudflare-dns/` 下正常生产 Controller/嵌入 SPA 的构建/启动/输入模板/浏览器操作、原 Task读取、独立官方GET与同DB-key新进程重开的完整可运行入口，命令/实际原件/限制在本文件回指。复用原构建/浏览器/SQLite入口；token/key输入从受限文件取，stdout、截图、报告不含秘密。不要交一个PASS文字或只SDKmock。缺少约定材料仍属原Worker任务，不转给PM长期开发。
+
+最少证明：A、AAAA明确创建；同名两A时按非默认exact-ID更新且幸存A/AAAA保值；IP/TTL更新与独立代理开/关及官方读回；Cancel零POST；真实SDK HTTP拒绝与接收请求后丢回包的single-attempt failed/unknown，以及同DB重开旧未完只分类/零重放。local协议peer只证明SDK/状态转换，不能当CF云端；实际CF拒绝可用明确重复创建的Task，保旧记录不变。不增加全历史/schema/平台/传输或Node矩阵。
+
+PM派前独立预选并封存不同输入：Worker `worker-dns-2192.frt.cc.cd`、A `192.0.2.121→192.0.2.122`/幸存`192.0.2.123`、AAAA `2001:db8::121→::122`、TTL300→600；PM `pm-dns-2192.frt.cc.cd`、A `198.51.100.219→203.0.113.219`/幸存`198.51.100.218`、AAAA `2001:db8:2192::1→::2`、TTL120→900。均明确代理false创建，再对选定记录显式开/关；CF API是否接受与实际TTL由云端回读证明，未测试传播/业务连通。PM用不同 Node/provider/input、自己的新DB/key/process/browser，自构建审整链/spec/source/material再亲跑，不只认可WorkerPASS或重复全部探索。
+
+**外部写入尚未获准（decision3003）。** 原 profile 只授权原 frt DNS-01；真实 Bearer拥有zone read/DNS read-edit不能当新增hostname许可。官方SDK已只读确认zone=frt.cc.cd、ID `243ef87eab295c54686e4682ac2e1639`；原fqdn唯一A ID `5b00ea510652f535878f92a972d8133a`、`154.36.144.141`/TTL1/proxied=true，两个候选当时均[]。原frt及其它旧record全部保全，不提出改原hostname窗口的更大方案。两个候选若fresh已占用，零写，精确交PM，不自行再换名字。
+
+全部独立实现/材料/本地验证先完成；外部成为最后必需动作时，PM补齐正常产品/本地验证范围、两个名字fresh未占用、每人至多新建两A+一AAAA、exact-ID更新/代理/读回/最终只清理自己新IDs的具体计划，沿原decision交SUP由用户最后确认。授权前 Worker 不读取原token/profile，不发任何外部mutation，也不把缺权限当整个项目停令；一旦获准，PM明确分时先Worker、交清再PM，不并行控制CF。历史Task/前态/请求未知及运行原件全保留，清理不是产品DNS删除功能。
+
+服务器 `154.36.144.141` 新授权至2026-11-02（具体时刻未给），SSH可达/密钥不变；本能力Controller直接CF不需Node/SSH/ACME/DD/Restore，若确需远端优先该机但不为用机增测试。原两机正常控制、旧DD私料/两树/refs、c002/PM17/bundle不接管。F10/F11绑定/预设、自动发现/同步、证书重验仍后继owner；不承诺代理支持全部Xray传输。
+
+首次完整冻结是checkpoint，不是审批。PM本任区间仍只本能力冻结、唯一Worker、独立亲验及同PR/必要收口；外部接缝触发后的有界续任依据在 PM `.local/cloudflare-dns/external-target-decision.md`，到材料/接缝/上下文负担或原结束条件按DELIVERY复议，目标未完不自动无限续任。
