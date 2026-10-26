@@ -533,8 +533,17 @@ func (s *Service) ResumeDDTask(ctx context.Context, taskID string, options Resum
 	if err != nil || r.LatestTaskID != taskID || r.Result.NodeID != *task.NodeID || r.InstallationID != previous.InstallationID {
 		return contracttask.Task{}, derrors.New(derrors.CodeConflict, "original DD association or private plan is unavailable")
 	}
-	if r.Result.Attempts.Restore.Completed && (!reflect.DeepEqual(previous, r.Result) || !reflect.DeepEqual(previous.Restore, publicRestore(r.Restore))) {
-		return contracttask.Task{}, derrors.New(derrors.CodeConflict, "completed DD restore and latest public result differ")
+	if r.Result.Attempts.Restore.Completed {
+		expected := r.Result
+		if previous.ErrorCode == "dd.process_interrupted" {
+			// Startup changes only this public classification, never the
+			// private execution facts. Match its exact projection before
+			// the same full fresh admission below; this grants no replay.
+			expected.Outcome, expected.ErrorCode, expected.Continuation = "unknown", "dd.process_interrupted", "explicit_confirmation_required"
+		}
+		if !reflect.DeepEqual(previous, expected) || !reflect.DeepEqual(previous.Restore, publicRestore(r.Restore)) {
+			return contracttask.Task{}, derrors.New(derrors.CodeConflict, "completed DD restore and latest public result differ")
+		}
 	}
 	if options.ContinueWithoutBackup && !canForce(r) {
 		return contracttask.Task{}, derrors.New(derrors.CodeConflict, "only confirmed capture failure before destructive steps permits continuing without backup")

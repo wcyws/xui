@@ -61,8 +61,10 @@ func TestDDVerifyOnlyResumeOriginalRestore(t *testing.T) {
 			t.Fatal(err)
 		}
 	}
-	for _, which := range []string{"saved-complete", "receipt-association", "enforcement-partial", "same-pid-new-core", "reused-agent", "source-changed", "observation-changed", "recovery-basis-changed", "public-private-differ"} {
+	for _, which := range []string{"saved-complete", "startup-queued", "startup-running", "startup-outcome-differ", "startup-error-code-differ", "startup-continuation-differ", "startup-association-differ", "startup-restore-differ", "receipt-association", "enforcement-partial", "same-pid-new-core", "reused-agent", "source-changed", "observation-changed", "recovery-basis-changed", "public-private-differ"} {
 		t.Run(which, func(t *testing.T) {
+			startup := strings.HasPrefix(which, "startup-")
+			startupTampered := startup && strings.HasSuffix(which, "-differ")
 			ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
 			defer cancel()
 			var r record
@@ -155,11 +157,102 @@ func TestDDVerifyOnlyResumeOriginalRestore(t *testing.T) {
 			if err := events.WriteJSON(path, r); err != nil {
 				t.Fatal(err)
 			}
-			if err := service.RecoverInterrupted(ctx); err != nil || remoteCalls != 0 {
+			staleTaskID := r.LatestTaskID
+			if startup {
+				// Keep the original admission durably queued without invoking
+				// its handler, then discard that process's in-memory state.
+				dispatcher.Start(ctx)
+				queued, err := service.ResumeDDTask(ctx, r.LatestTaskID, ResumeOptions{Confirm: true})
+				dispatcher.Shutdown()
+				if err != nil || queued.Status != contracttask.StatusQueued {
+					t.Fatal("initial verify-only admission must remain queued", err)
+				}
+				queued, err = store.Get(ctx, queued.ID)
+				if err != nil || queued.Status != contracttask.StatusQueued {
+					t.Fatal("the old process executed the interrupted admission", err)
+				}
+				if which == "startup-running" {
+					// The TaskRunner may have persisted running immediately
+					// before the process dies and HandleTask can execute.
+					if _, err := store.UpdateStatus(ctx, queued.ID, contracttask.StatusRunning, queued.Phase, queued.Progress); err != nil {
+						t.Fatal(err)
+					}
+				}
+				persisted, err := service.readRecord(r.RootTaskID)
+				if err != nil {
+					t.Fatal(err)
+				}
+				r = *persisted
+				// A process restart loses both the old Dispatcher and pending.
+				registry = tasks.NewHandlerRegistry()
+				dispatcher = tasks.NewDispatcher(tasks.NewTaskRunner(store, registry))
+				service, err = NewService(db, savedNode, nil, savedNode, &ddPreCLIRelease{value: r.Initial.Release}, peer, nil, recovery, tasks.NewTaskCreator(store), store, dispatcher)
+				if err != nil {
+					t.Fatal(err)
+				}
+			}
+			privateBefore, err := os.ReadFile(path)
+			if err != nil {
+				t.Fatal(err)
+			}
+			callsBeforeReopen := remoteCalls
+			if err := service.RecoverInterrupted(ctx); err != nil || remoteCalls != callsBeforeReopen {
 				t.Fatal("reopen must only classify history", err)
 			}
-			if _, err := store.Get(ctx, r.LatestTaskID); err != nil || remoteCalls != 0 {
+			if _, err := store.Get(ctx, r.LatestTaskID); err != nil || remoteCalls != callsBeforeReopen {
 				t.Fatal("GET must not execute verification", err)
+			}
+			privateAfter, err := os.ReadFile(path)
+			if err != nil || string(privateAfter) != string(privateBefore) {
+				t.Fatal("local startup classification changed the private record", err)
+			}
+			if startup {
+				classified, err := store.Get(ctx, r.LatestTaskID)
+				var value Result
+				if err != nil || classified.Status != contracttask.StatusFailed || json.Unmarshal(classified.Payload, &value) != nil || value.Outcome != "unknown" || value.ErrorCode != "dd.process_interrupted" || value.Continuation != "explicit_confirmation_required" {
+					t.Fatal("startup must retain an explicitly interrupted original Task", err)
+				}
+				if _, ok := service.pending.Load(classified.ID); ok {
+					t.Fatal("startup reconstructed an admission")
+				}
+				if _, err := service.ResumeDDTask(ctx, staleTaskID, ResumeOptions{Confirm: true}); err == nil || remoteCalls != callsBeforeReopen {
+					t.Fatal("an old failed Task bypassed the latest association", err)
+				}
+				switch which {
+				case "startup-outcome-differ":
+					value.Outcome = "complete"
+				case "startup-error-code-differ":
+					value.ErrorCode = "dd.restore_original_unknown"
+				case "startup-continuation-differ":
+					value.Continuation = "complete"
+				case "startup-association-differ":
+					value.PreviousTaskID = strings.Repeat("f", 32)
+				case "startup-restore-differ":
+					value.Restore.Installed.CoreBootID = "3584:99999999"
+				}
+				if startupTampered {
+					raw, err := json.Marshal(value)
+					if err != nil {
+						t.Fatal(err)
+					}
+					if err := store.UpdatePayload(ctx, classified.ID, raw, classified.Phase, classified.Progress); err != nil {
+						t.Fatal(err)
+					}
+					classified, err = store.Get(ctx, classified.ID)
+					if err != nil {
+						t.Fatal(err)
+					}
+				}
+				oldTasks = append(oldTasks, classified)
+			}
+			assertOldTasks := func() {
+				t.Helper()
+				for _, before := range oldTasks {
+					after, err := store.Get(context.Background(), before.ID)
+					if err != nil || !reflect.DeepEqual(after, before) {
+						t.Fatal("old Task history changed", err)
+					}
+				}
 			}
 			done := make(chan struct{})
 			if err := registry.RegisterHandler(TaskKind, func(ctx context.Context, task contracttask.Task) error {
@@ -171,9 +264,14 @@ func TestDDVerifyOnlyResumeOriginalRestore(t *testing.T) {
 			dispatcher.Start(ctx)
 			defer dispatcher.Shutdown()
 			next, err := service.ResumeDDTask(ctx, r.LatestTaskID, ResumeOptions{Confirm: true})
-			if which == "public-private-differ" {
+			if which == "public-private-differ" || startupTampered {
 				if err == nil {
 					t.Fatal("different public/private completed Restore admitted")
+				}
+				assertOldTasks()
+				unchanged, readErr := os.ReadFile(path)
+				if readErr != nil || string(unchanged) != string(privateAfter) || remoteCalls != callsBeforeReopen {
+					t.Fatal("rejected payload changed private history or reached a provider", readErr)
 				}
 				return
 			}
@@ -194,7 +292,10 @@ func TestDDVerifyOnlyResumeOriginalRestore(t *testing.T) {
 			if err := json.Unmarshal(actual.Payload, &result); err != nil {
 				t.Fatal(err)
 			}
-			if which == "saved-complete" {
+			if result.RootTaskID != r.RootTaskID || result.PreviousTaskID != r.LatestTaskID {
+				t.Fatal("new observation Task lost its original association")
+			}
+			if which == "saved-complete" || which == "startup-queued" || which == "startup-running" {
 				if actual.Status != contracttask.StatusSuccess || result.Outcome != "complete" || result.Verification == nil || result.Verification.RequestID != snapshot["request_id"] || result.Verification.CoreBootID != receipt.CoreBootID {
 					t.Fatalf("original complete Restore rejected: status=%s code=%s", actual.Status, result.ErrorCode)
 				}
@@ -205,12 +306,7 @@ func TestDDVerifyOnlyResumeOriginalRestore(t *testing.T) {
 			} else if actual.Status != contracttask.StatusFailed || result.ErrorCode != "dd.verification_not_complete" {
 				t.Fatalf("invalid Restore observation accepted: status=%s code=%s", actual.Status, result.ErrorCode)
 			}
-			for _, before := range oldTasks {
-				after, err := store.Get(context.Background(), before.ID)
-				if err != nil || !reflect.DeepEqual(after, before) {
-					t.Fatal("old Task history changed", err)
-				}
-			}
+			assertOldTasks()
 			retained, err := service.readRecord(r.RootTaskID)
 			if err != nil || !reflect.DeepEqual(retained.Result.Attempts, r.Result.Attempts) || !reflect.DeepEqual(retained.Bootstrap, r.Bootstrap) || !reflect.DeepEqual(retained.BootstrapContinuation, r.BootstrapContinuation) || !reflect.DeepEqual(retained.ManagementConfirmation, r.ManagementConfirmation) || !reflect.DeepEqual(retained.Restore, r.Restore) {
 				t.Fatal("original attempt/Bootstrap/management/Restore history changed", err)
