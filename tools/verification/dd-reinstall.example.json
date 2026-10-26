@@ -1,6 +1,6 @@
 {
   "instructions": [
-    "Read the current DD contract and acquire the exact single writer grant before using the host. This initial material proves only the first management/package/B0 seam; full DD, browser and post-restore accounting are not implemented here yet.",
+    "Read the current DD contract and acquire the exact single-writer grant. Existing provider, field and browser proofs have separate scopes; do not treat the first seam or a browser Cancel/readback as full DD acceptance.",
     "The PM alone publishes an immutable public release from clean H. Supply that exact explicit tag; Node binaries are downloaded by the real Bootstrap provider. No dev binary is uploaded.",
     "Before any host operation seal the PM actual publication as --release-binding. Use the six exact public API Asset records keyed by name; bind tag, source_commit H, metadata_commit R and release_id to the PM anonymous evidence, not to an earlier local candidate. Both real resolver plans, receipts and installed binary digests/VCS metadata must agree. The actual Controller build H and its empty product-tree difference from published H are retained for this first seam.",
     "Use the authorized host-only known_hosts with --known-hosts. The material loads this fixed file and RejectPolicy; it never accepts or writes a new host key. Product key changes still use normal Nodes confirmation and fresh SSH test.",
@@ -87,5 +87,65 @@
         "size": "ACTUAL_INTEGER"
       }
     }
+  },
+  "browser": {
+    "entry": "tools/verification/dd-reinstall.browser.mjs",
+    "reuse": [
+      "node-recovery.browser.mjs real Chromium/request-response/screenshots/close",
+      "controller-recovery.browser.mjs fresh context and read-only external input/oracle"
+    ],
+    "command": [
+      "node",
+      "tools/verification/dd-reinstall.browser.mjs",
+      "--input",
+      "OWN_READONLY_INPUT.json",
+      "--oracle",
+      "OWN_READONLY_ORACLE.json",
+      "--out",
+      "OWN_NEW_OUTPUT",
+      "--base",
+      "http://127.0.0.1:32185",
+      "--module",
+      "ABS_PLAYWRIGHT/index.mjs",
+      "--chrome",
+      "/usr/bin/google-chrome",
+      "--mode",
+      "readback-cancel"
+    ],
+    "input_shape": {
+      "scenario": "independent-browser-scenario",
+      "node_id": "ACTUAL_SAVED_NODE",
+      "task_ids": [
+        "ACTUAL_ORIGINAL_TASK"
+      ],
+      "dd": "EXACT_NORMAL_DD_INPUT",
+      "confirm": {
+        "resume_task_id": "OPTIONAL_ACTUAL_LATEST_FAILED_TASK; omit for a separately granted new DD"
+      }
+    },
+    "oracle_shape": {
+      "scenario": "same-as-input",
+      "node_id": "same-as-input",
+      "tasks": {
+        "ACTUAL_ORIGINAL_TASK": "original full nine-field HTTP Task object, not reconstructed fake payload"
+      },
+      "dd": "same exact normal DD input",
+      "confirm_scene_ready": false,
+      "trust": {
+        "trusted_fingerprint": "ACTUAL_OLD_FINGERPRINT",
+        "expected_cas": {
+          "expected_version": "ACTUAL_TRUST_VERSION",
+          "endpoint": "ACTUAL_CANDIDATE_HOST:PORT",
+          "algorithm": "ACTUAL_CANDIDATE_ALGORITHM",
+          "fingerprint": "ACTUAL_CANDIDATE_FINGERPRINT"
+        }
+      }
+    },
+    "modes": {
+      "readback-cancel": "same original DB/key, a new normal production Controller and fresh Chromium; real GET Tasks and normal impact dialog Cancel; browser mutating requests must be zero. Readback and cancel may also run individually.",
+      "confirm": "set confirm_scene_ready only for a real separately granted new DD or legal latest-failed resume. Click normal confirmation, require exactly one original POST202/Task; unknown requests are not resent. Current successful204220 is not an eligible resume and new DD would reinstall; do not run it to fill this gap.",
+      "changed-key": "real Nodes test-ssh409 and actual candidate required. Cancel sends zero CAS; second explicit fresh test409, exact four-field CAS, then actual fresh test200. No DD/Bootstrap/Restore. Current confirmedTrust3/key unchanged cannot supply this scene; never edit production trust/key to manufacture it."
+    },
+    "ownership": "PM owns its private independent input/oracle and field grant. Worker must not read them. Both scripts only read supplied input/oracle files; normal Controller background poll/F11/F12 is recorded separately."
   }
 }
