@@ -112,13 +112,13 @@
 
 ## 当前 DD/Reinstall 能力 #2184
 
-唯一PM14-2184/Worker2185沿原分支及[DraftPR2186](https://github.com/wcyws/xui/pull/2186)继续，完整DD尚未accept。当前[DD合同](workers/dd-reinstall.md#正式-role本任区间与单写者)冻结三类真实browser最小材料、首可核结果及独立终验/必要发行安排；PM为唯一文档集成者、Worker管理者及产品终验/发行/合并owner。
+唯一PM14-2184/Worker2185沿原分支及[DraftPR2186](https://github.com/wcyws/xui/pull/2186)继续，完整DD尚未accept。当前[DD合同](workers/dd-reinstall.md#正式-role本任区间与单写者)按2950明确一场私有不同输入组合亲验及必要N04精确发行；PM为唯一文档集成者、Worker管理者及产品终验/发行/合并owner。
 
 真实正常接续204220cd已succeeded/complete100：消费原Restore installed/alignment/enforcement及当前同源完整代际/snapshot，未重放已完成OS、管理或Restore。普通Apply的window_invalid保持，不要求空sourceRevisionId回填或新fresh-limits provider。原71f9unknown、e2f4387partial、旧attempt/raw和缺失区间保留，失败原件与独立审核入口见[DD当前合同](workers/dd-reinstall.md#恢复后最终校验的实际消费)。
 
 恢复后一次真实双向新增(10576,40991)已准确入原B lifetime/current-cycle=(42327,123039)、history4/E，旧失败event3保留；副本重复/旧段零增明确非生产重放。正常Controller wait-system SIGTERM→显式继续四attempt无重放窄窗口已核。B167772160及产品Agent/Core运行保持，题内临时控制已交清。
 
-4577eb6e三类browser入口已交；Worker及PM分时沿原DB/key启动正常Controller/fresh Chromium，亲跑三原Task回看和System影响确认后Cancel，六API GET、零写请求通过，Task/log/Plan/身份/Binding/Trust/B/账本保留，后台poll单列且临时控制全清。PM另用自有构建、反序回看及Debian13/API10086表单，仍不冒不同输入完整DD。原件入口见[DD当前合同](workers/dd-reinstall.md#正式-role本任区间与单写者)。真正余项为正常System confirm、真实changed-key browser，PM不同预封输入完整独立终验，以及最终候选发行/review-merge/current/catalog/Worker生命周期。v0.1.5仍为原H0541/R825预发行；N04 start→一次1s→is-active九行及直接测试尚未进入公开资产。首browser区间已到界，后续最短候选为一次不同输入PM组合场承载confirm/真实新key/新精确发行首次恢复和计量；具体新安装及新tag由后续有限区间明确，不把局部成功作完整交付。
+4577eb6e三类browser入口已交；Worker及PM分时沿原DB/key启动正常Controller/fresh Chromium，亲跑三原Task回看和System影响确认后Cancel，六API GET、零写请求通过，Task/log/Plan/身份/Binding/Trust/B/账本保留，后台poll单列且临时控制全清。PM另用自有构建、反序回看及Debian13/API10086表单，仍不冒不同输入完整DD。原件入口见[DD当前合同](workers/dd-reinstall.md#正式-role本任区间与单写者)。真正余项为正常System confirm、真实changed-key browser，PM不同预封输入完整独立终验，以及最终候选发行/review-merge/current/catalog/Worker生命周期。v0.1.5仍为原H0541/R825预发行；N04 start→一次1s→is-active九行及直接测试尚未进入公开资产。旧首browser区间已完成。本次2950已明确由PM独占一场不同输入组合场，承载confirm/真实新key/新精确发行首次恢复和计量；复用分段driver/provider/browser，仅必要外置参数/源准备适配交原Worker。新OS/管理/Restore单场差量已授权，旧算法/首browser/窄中断不重跑。实际发行/组合结果尚待，本场结果与控制交清后checkpoint复议；不把绑定、材料或局部成功作完整交付。
 
 ## 已交 Controller 能力与证据
 

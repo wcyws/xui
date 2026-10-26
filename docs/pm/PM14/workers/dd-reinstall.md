@@ -18,31 +18,21 @@ Worker 是一个内聚结果：必要 provider 适配、DD 编排、生产注册
 
 唯一PM14-2184及原WORKER-PM14-2185已接至root自有环境，原Issue2184/2185、分支和唯一DraftPR2186保持；具体身份/模型/终态以统一mailbox为准。PM是文档集成者和Worker唯一管理者，不新建替代任务。原capi两端已自然交回并归档。
 
-本任区间由直属SUPERVISOR在handoff2934原request三字段明确，PM沿原唯一Worker/Issue/branch/DraftPR继续；身份与换绑证据取原任务消息箱及本次successor-result，不把旧Role快照当当前控制。
+本任区间由直属SUPERVISOR在handoff2950的request三字段与continuation-handover明确，保原唯一Worker/Issue/branch/DraftPR。实际绑定及前任归档取原消息箱和`/work/xui/.local/supervisor-root-finalsystem-boot-continuation-20261025/pm14-independent-2950/successor-result.json`；本次已换绑，不沿用2934已完成的首browser执行许可。
 
-- scope：直接复用既有源码/材料，补正常System Cancel/confirm、changed-key、同DB-key新browser回看三类最小随交入口，PM亲审亲跑首个可真实核结果；明确不同预封输入终验及N04必要发行差量的最短安排。
-- end_condition：三类必要材料/前提冻结，原Worker交首真实可核结果、PM独立核及全部控制交清，并给剩余browser/独立终验/发行与最终集成生命周期接续；或准确欠证/冲突与提供方。此时checkpoint并按DELIVERY反思，不自动扩到全重跑或发行。
-- review_triggers：需要重做已验OS/管理/Restore/计量或中断，新共享路径/Node发行，原Root/Node/installation/Plan/信任/账本/旧历史变化，新增unknown、执行权不清或上下文不可靠；仅停受影响依赖，给具体反证及最小动作。
+- scope：直接复用现分段driver/provider/browser，在原授权两机分时单写下由PM本人执行一场私有不同输入组合亲验。先固定必要N04九行及直接测试的clean H、新未用tag、最小公共R/六资产与精确同源包；合并正常confirm、真实新key候选/CAS/fresh test、一次prepare/reboot及最终系统、匹配干净管理首次B0、恢复后一个真实非零新增与同DB-key新browser回看。PM原预封literal/oracle/key不改、不交Worker。
+- end_condition：真实换绑及原Worker链保持，必要发行/源包/私有映射和本场边界准确冻结，本人一场真实组合结果及全部题内控制交清；或具体前置欠证/合同冲突与提供方明确。交checkpoint说明完整DD尚余review-merge/current/catalog/正式发行/Worker和资源收口，由直属Sup据具体连续性收益决定有界收口或同任务交接，不自动无限续任。
+- review_triggers：必要适配超三材料/原允许路径，Node差量超N04九行/直接测试，新shared或产品/来源/信任/计量历史变化，需重跑旧故障/协议/OS矩阵，救援前提变化、新unknown/单写不清、私有literal/oracle冲突、证明扩大或上下文不可靠。仅停受影响依赖沿PM→SUPERVISOR处理，普通两机必要SSH/POST/源准备已有授权。
 
-已验事实：204220cd真实succeeded/complete100；loopback一轮真实nonreset ΔS=(10576,40991)，正常F11精确入原B lifetime/current-cycle=(42327,123039)、history event4与E。旧失败event3(10581,0)及Root地址不合原freedom loopback规则、PM漏核前提责任和失败原件保持；unknown/partial/raw保持，副本重复/旧段零增不冒生产重放。PM已独立核原27表/12Task28logs、同Agent-Core代际及SSH保护，B167772160保留；临时httpd/Controller/client/SQL/SSH已交清，产品Agent/Core继续运行。准确原件：assigned `.local/dd-reinstall/resume-20261026/PM-loopback-contribution-review.json`及`PM-loopback-control.json`。正常Controller wait-system SIGTERM→显式继续四attempt无重放窄窗口已有原件，不新增中断矩阵。完整DD尚未accept。
+已验事实按版本复用：产品cd4f8d43下204220cd succeeded/complete100，原Restore installed/alignment/enforcement及当前完整同源代际/snapshot正确；普通Apply window_invalid保持，不恢复fresh-limits建议。双向真实ΔS=(10576,40991)精确入原B lifetime/cycle=(42327,123039)、history4/E；失败event3及unknown/partial/raw保持，副本重复/旧段零增不冒生产重放。正常Controller wait-system SIGTERM→显式继续四attempt无重放窄窗口已核，不重造中断矩阵。原件取assigned `.local/dd-reinstall/resume-20261026/PM-loopback-contribution-review.json`及对应控制记录。
 
-本段最小材料4577eb6e已由原Worker2185交付：新增 `tools/verification/dd-reinstall.browser.mjs` 并薄适配 `dd-reinstall.example.json`，未改 `dd-reinstall.py` 或产品，运行原件放Worker assigned `.local/dd-reinstall/browser-2934/`。PM单写全部current及本文。直接移植现 `node-recovery.browser.mjs` 的真实Chromium/网络记录/外置input-oracle/截图/关闭与 `controller-recovery.browser.mjs` 的fresh上下文模式；消费原NodeDDPanel/SystemPage、NodeOnboarding/SSHTrustConfirmation和REST，不改产品或建另一平台。输入只读，PM私有input/oracle/key/DB/seal禁止Worker读取。
+4577eb6e browser材料直接移植现node-recovery/Controller browser原语，消费正常NodeDDPanel/SystemPage、NodeOnboarding/SSHTrustConfirmation和REST。原Worker与PM分时以正常Controller/fresh browser沿原Source DB/key回看三Task并核影响后Cancel，均六GET、零浏览器写；PM另用自有构建、反序Task及不同表单。后台poll五表变化单列，其余22表、12Task28logs、Plan/身份/Binding/Trust/B及26旧原件保持，题内控制已清，产品Agent/Core保运行。该结果只证原首browser，不冒私有不同输入完整DD；准确四件入口为assigned `.local/dd-reinstall/browser-2934/PM-checkpoint.md`、`PM-personal-browser-review.json`、`PM-final-control.json`、`PM-minimum-acceptance-arrangement.md`。完整DD与Worker均未accept。
 
-三类材料及证明前提：
+本场材料与控制：原driver仅first-seam/final-freeze/target-preview/first-restore，browser已有readback/cancel/confirm/changed-key，不称一键全链。现first-seam会将源准备与再次retire/管理/Restore连跑，且旧grant写死；本次只在既授三材料内增加必要源准备交回入口与外置当前grant适配，复用原管理/建业务/Controller/cleanup，不另造框架、不运行旧完整场。源准备后保持其真实管理与业务状态，交PM正常browser的一次新DD；不得由材料提前dd-freeze、prepare/reboot或恢复。PM可自行完成一次性外部字段映射及正常API输入，原Worker不得读PM私料。原Worker本段仅材料/本地smoke，无现场/Source DB/SSH写权；如现入口不足，给精确缺项而非扩大产品。
 
-1. `readback`/`cancel`：正常生产嵌入SPA、新Controller进程沿原Source DB/key，fresh browser选真实Node，按原Task ID回看204220及必要旧失败记录，核九字段/Root/installation/attempt/缺失区间；填写现重装表单、展示影响后Cancel，网络零DD/Resume/Bootstrap/Restore POST。浏览器GET与正常Controller后台poll/F11/F12分列，不称整个现场零写。首轮只执行这两模式，不发送DD确认/继续或更改Trust/身份/策略。
-2. `confirm`：入口须能点真实正常确认并记录唯一POST202/原Task，不能route.fulfill或用API替点。真正接受会产生新的DD，当前204220已成功，不为补UI证据重新安装；首段交可运行模式和所需现场条件，实际新DD同不同输入终验安排合并，扩段由直属Sup明确。
-3. `changed-key`：直接消费Nodes实际409候选、旧新指纹/地址/算法、Cancel零confirm、四字段CAS、保存后fresh test；确认本身零DD/Bootstrap/Restore。原Trust3已确认且现场key未变，旧REST记录不能变成browser证据，不人为改生产trust/key制造缺口。首段交参数化入口和真实未确认候选前提；隔离SSH/DB材料如必要须明确其只证实际UI信任机制、不是本DD现场key流程，不能冒完整accept。
+实际新场由PM独占发行、Source和现场，原Source及旧历史先保全，新PM来源独立新DB/原预封key/身份，不能改名借旧Worker来源。真实ID/H/R/包hash在执行前另关联封存，不改原literal。正常System confirm须唯一POST202；真实installer/final key沿Nodes候选、Cancel、四字段CAS、fresh test，确认不自动DD继续，未确认零后续mutation；unknown只查原关联、不重发。必要新OS/管理/Restore/计量单场差量本次已明确允许，未变算法/旧首browser/窄中断不三套重跑。首次B0与一个新非零方向量使用原生产provider和真实Core counter，HTTP body不冒计量。
 
-原Worker首次必要指令合并新PM/SUP身份、准确合同commit及有限区间。唯一现场首轮为原Source同DB/key新Controller+browser Cancel/只读回看，fresh核holders/端口/原Task与私有Plan后分时执行；不运行旧grant/旧driver的POST，不新增marker/PATCH/Push/Restore/DD resume/安装。结束正常drain、核原Task/attempt/信任/原账本与全部题内控制后交PM。PM再以独立browser动作亲核，仍不是不同输入全DD终验。
-
-本任首结果已完成：Worker一次正常Controller2340746/Chromium2340772；PM亲审后用自有clean4e289048构建（SHA256 6fcbf2d668ff173e47123328773611f5ff494aec461c0a2361e979e6d7a77c96）、Controller2356335/Chromium2356361分时亲跑。PM反序回看71f9/e2f/204220，三原HTTP九字段逐项不变，实际DOM保持Root/installation/attempt/缺失区间；新表单Debian13/API10086展示影响后Cancel。两场均六API GET、浏览器零mutating/执行POST，未运行confirm/changed-key。PM的表单差异只证明本人Cancel，私有不同输入全DD seal保持、尚未执行。
-
-两场后台F11 Updates=[]/F12 saved/applicable/complete单列；各仅5个观察/同步表变化，其余22表、12Task28logs、私有Plan、身份/Binding/Trust3/B167772160与账本42327/123039、旧event3/event4保持，26份旧Run/raw/包metadata保持。Controller/browser已正常退出，Source应用FD/32185/WALSHM及题内临时进程全清，无人工SSH连接；产品Agent/Core保运行，不要求VM idle。Worker原turn服务容量failed历史保留，原线程仅恢复交回，未重跑现场。Worker2947已明确交PM，未accept完整任务。
-
-PM亲核和全部控制原件：assigned `.local/dd-reinstall/browser-2934/PM-personal-browser-review.json`、`PM-final-control.json`、`PM-field-once/`；Worker `first-browser-readback-cancel-handback.json`。到界接续见同目录 `PM-minimum-acceptance-arrangement.md`：最短候选是一次必要的PM不同输入组合场，将confirm/真实changed-key/新精确发行首次恢复与计量合并，复用已验算法、中断与历史，不分三套全重跑。现 `dd-reinstall.py` 仅分段接缝入口，不冒完整一键驱动；必要参数适配仍用现provider。新OS/管理/Restore/发行依赖已触发复议，仅阻该下一段，本任没有执行。最终clean H/new immutable tag、独立通过、整体review/merge/current/catalog及唯一Worker生命周期仍由PM承担，下一有限区间由直属Sup明确。
-
-本轮派前fresh核Source27表与上轮交回完全相同、root应用FD空、32185无监听、WAL/SHM无遗留；证据 `.local/dd-reinstall/browser-2934/PM-first-control.json`。后续仍按实际单写者交回，不能等VM idle或停止产品Agent/Core。PM预封input/oracle保持，N04九行已实现未发行与已撤回fresh-limits建议分开，当前不发资产或整体merge。
+本次所有current由PM单写，发布精确commit后原Worker实际取版；现场租约为assigned `.local/dd-reinstall/resource-lease.json`，旧grant已消耗，当前writer为空至PM明确本场接手。普通checkpoint不作审批等待。发行及实际组合结果尚未发生；完整review/merge/current/catalog、同资产转正式及Worker/资源收口仍由PM承担，按本任到界再复议。
 
 同段源码复用纠偏：固定 [Xray-install e741a4f](https://github.com/XTLS/Xray-install/blob/e741a4f56d368afbb9e5be3361b40c4552d3710d/install-release.sh) `install_startup_service_file` 使用直接Xray单配置ExecStart，`start_xray`与main使用start→一次1秒等待→is-active；源码及GPL-3.0已亲读。优先直接移植适用启动/确认片段，XUI仅适配现provider调用、固定路径/单配置与真实身份核验；实际候选`f1acd829`只改N04-F02实现及直接测试：既有runner执行start→sleep 1s→is-active，随后原exe/argv/confdir检查；inactive/命令错误保cause。env仍用于清两个confdir变量，未改单元模板或Type。完整GPL沿原件及仓库既有 `internal/controller/dd/assets/LICENSE` 保留，代码注明固定来源。真实本地包装器延后exec经公开Start路径RED同SameFile错误→GREEN，systemctl/binder为替身；PM在同候选独立跑关键测试通过。固定1秒不承诺任意慢机ready，仍不匹配就报错，不循环。最新b0d349e相同启动序列仅多实例变化，不全量升级。若不移植须指出实际输入/调用差异。现simple/env立即SameFile与上游时点不同，说明待验证实现缺口，不证明71f9当时exe身份；不预选Type修法、不造通用等待/重试器。只做足以选定实现的最小真实证明，不重装已完成OS或重新造已嵌入的reinstall安装器。
 
@@ -224,7 +214,7 @@ SSH信任/repo/manager、TaskRunner/Dispatcher、Node runtime_restore/import、t
 
 ## 现场资源与发行
 
-[用户当前授权](../../../user/USER_REQUIREMENTS.md#文档与事实边界)允许两台远端必要破坏操作。本题继续原`.22`，不重做已验OS重装或换机回避缺口；原受限profile按需读取，保护SSH凭据，旧原件/本地树refs不清理。现场控制按本段单写者安排，不复用旧grant。
+[用户当前授权](../../../user/USER_REQUIREMENTS.md#文档与事实边界)允许两台远端必要破坏操作。本题继续原`.22`，旧已验OS/算法不为换任重跑；本次2950明确允许一场不同输入亲验所必需的新OS/管理/Restore差量，不换机回避缺口；原受限profile按需读取，保护SSH凭据，旧原件/本地树refs不清理。现场控制按本段单写者安排，不复用旧grant。
 
 原PM初次只读实查 `.22`：root、Debian12/amd64、systemd、KVM、唯一5GB `/dev/vda`、BIOS；root `/dev/vda1` 为2.9GB且已满，ens3 MAC `52:54:00:f0:d0:29`，静态10.1.2.22/27、网关10.1.2.1，Debian镜像HTTPS可达。真实运行原Agent/Core及原件仍存在。PM离机保全整个live root到 assigned `.local/dd-reinstall/preservation/`（archive/hash/限制在该目录），不能把它当一致自治包/系统可恢复证明；随后一致DB、boot/EFI原件及根分区扩容已分别取证（preservation/manifest.json、capacity-grow.json）；旧容量/PID不作当前现场条件，接续前fresh核。无已给console URL；原用户外部帮助链可经PM→Supervisor请求，仅实际需要外部操作时提出具体动作。
 
