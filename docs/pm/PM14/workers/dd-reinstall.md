@@ -18,15 +18,15 @@ Worker 是一个内聚结果：必要 provider 适配、DD 编排、生产注册
 
 唯一PM14-2184及原WORKER-PM14-2185已接至root自有环境，原Issue2184/2185、分支和唯一DraftPR2186保持；具体身份/模型/终态以统一mailbox为准。PM是文档集成者和Worker唯一管理者，不新建替代任务。原capi两端已自然交回并归档。
 
-本任由直属SUPERVISOR `root2831-after2895-restore-verification` 明确，前段首管理/Restore真实结果与控制已交清；原链和用户自主授权保持。
+本任由直属SUPERVISOR `root2831-after2900-restore-contract-consumer` 明确，前段已交source消费修正和Apply/Restore资格区别；本段纠正DD对Restore证据的适用性，不新增shared观察/Node发行。
 
-- scope：核原Restore回执→持久running状态/保留来源→当前owner运行确认→DD verify完整合同与生产读写链；修正DD字段误用，给运行确认准确原因/证据界与最短既有路径或必要修正/owner。
-- end_condition：DD消费者最小修正及关键独立证明交清，运行确认缺口有准确合同、已证/未证及可执行下一动作或具体缺证/提供方。可由同现有纯读路径解决则直接交结果；shared实现/发行/运行mutation交准确范围再定下一段。
-- review_triggers：新运行或归属冲突、历史/账本/信任/恢复语义改写、重放已完成步骤、材料明显扩大或上下文不可靠。
+- scope：按原Restore成功合同修DD域验证消费，复用ReadRestoreReceipt、snapshot及现有必要来源读路径。PM独立证明后原Worker沿正常入口仅验证接续，交首真实结果和控制。
+- end_condition：正确合同/最小实现/独立证明与e2f4387后仅验证首真实结果及控制交清，或具体原始spec缺最小事实/owner。完整DD真实新增计量/独立终验/merge另按剩余工作确定。
+- review_triggers：当前运行与原Restore不符、需重放步骤、原始限制/账本确缺事实、需Node/shared/发行、材料明显扩大或上下文不可靠。
 
-本轮已核PM08 `running-state-1182.md`：sourceRevisionId只属未核实旧来源，applied写入清空；实际发行0541及当前repository/collector/运行确认源码无差异。DD verify误要求source=恢复revision，应消费applied/succeeded、requested/running及当前Core/版本/来源关联；不改Node仓库迎合消费者。产品写仅`internal/controller/dd/execute.go`及直接`execute_test.go`，其余Node恢复/N01/N07/N10只读。未知运行确认仍要求真实limits，不豁免或假写true，不自动Push/重启/重导包。
+原授权要求首次业务重建受当前限制，不要求恢复后取得过去Apply资格或新增全量fresh limits投影。原Restore complete/enforcement是实际正面恢复证据，不能等同普通health/PID或import exit0。产品范围仅DD `execute.go`及直接`execute_test.go`；verify-only准入确需时`recovery.go/service.go`及各自直接测试。普通runtime_confirmation/confirmable及Node/shared不改，已完成安装/确认/Restore不重做；新Task只存本次观察，旧partial/unknown原样保留。
 
-续任依据：PM刚独立建立e2f4387/两Run/Restore/current snapshot及控制关联，本轮完整provider合同已定位字段冲突；原Worker保持同候选且已交清控制，能直接核两个消费接缝而不重做现场。该理由仅到本段终点，不借旧段或完整DD未完续任。PM14集成，永久owner不变。
+续任依据：PM刚独立持原Root/两Run/恢复receipt/snapshot及f8a字段修正，本轮重核原授权九行为/四亲验与Node恢复/PM09合同，能直接纠正同consumer适用性。原控制已清，不沿被否定的新增provider方向继续。只续到仅验证首结果，不能借完整DD未完扩任。
 
 同段源码复用纠偏：固定 [Xray-install e741a4f](https://github.com/XTLS/Xray-install/blob/e741a4f56d368afbb9e5be3361b40c4552d3710d/install-release.sh) `install_startup_service_file` 使用直接Xray单配置ExecStart，`start_xray`与main使用start→一次1秒等待→is-active；源码及GPL-3.0已亲读。优先直接移植适用启动/确认片段，XUI仅适配现provider调用、固定路径/单配置与真实身份核验；实际候选`f1acd829`只改N04-F02实现及直接测试：既有runner执行start→sleep 1s→is-active，随后原exe/argv/confdir检查；inactive/命令错误保cause。env仍用于清两个confdir变量，未改单元模板或Type。完整GPL沿原件及仓库既有 `internal/controller/dd/assets/LICENSE` 保留，代码注明固定来源。真实本地包装器延后exec经公开Start路径RED同SameFile错误→GREEN，systemctl/binder为替身；PM在同候选独立跑关键测试通过。固定1秒不承诺任意慢机ready，仍不匹配就报错，不循环。最新b0d349e相同启动序列仅多实例变化，不全量升级。若不移植须指出实际输入/调用差异。现simple/env立即SameFile与上游时点不同，说明待验证实现缺口，不证明71f9当时exe身份；不预选Type修法、不造通用等待/重试器。只做足以选定实现的最小真实证明，不重装已完成OS或重新造已嵌入的reinstall安装器。
 
@@ -76,13 +76,13 @@ PM已独立亲读生产链并验证原71f9/owner/真实固定digest输入；本�
 
 ### 恢复后最终校验的实际消费
 
-候选f8a65cca仅修DD execute及直接测试：真实RunningConfigRepo→service→collector在applied/succeeded时清sourceRevisionId，该空值合法，不是完整source丢失。DD改核requested/running=原Restore revision、applied/succeeded和Core type/version，保当前Core、运行确认及limits门槛。PM独立真实repo测试7个事件PASS，另用前段实际receipt/snapshot经生产parser→消费者验证：running合法但runtime_confirmation仍unknown，DD不被误放行；仅新增本地测试，无产品overlay或现场动作。
+f8a65cca已修sourceRevisionId误用：真实applied/succeeded会清该字段；DD核requested/running=恢复revision及Core type/version，空source不是完整源丢失。普通runtime_confirmation只服务完整Apply连续资格，恢复窗口按既有合同不继承；该段可如实window_invalid，不因此否定Restore完成。先前新增恢复专用fresh-limits provider建议撤回：原DD未要求该能力，不让错误消费者反向扩大Node合同。
 
-已发行0541与当前五个适用Node provider相同。PM08单运行状态、PM09有限Push确认第2条与原Node恢复“切换、累计与限制”第6条一致：新Agent恢复窗口不继承完整Apply资格。实际startup reconcile→recoveryWindow默认confirmable=false，recordStateRestoreStartup可在真实恢复及首次enforcement完成后记complete；observeRuntime对此正常返回window_invalid。原Agent3548首23秒日志与同Core3584:6141258的只读观察支持该结构性解释，不认定当次唯一失败分支，不再追丢失瞬间。
+验证复用原ReadRestoreReceipt，核同Root/RestoreID、Node、包摘要、实际安装/alignment/enforcement完成、revision及真实Agent/Core代际；当前snapshot与必要现有只读来源/进程事实须配对同恢复的Node、applied/succeeded/requested/running、Core metadata及实际代际，保管理健康、证书自治及原必要结果。历史首次限制完成与当前运行观察分列，不宣称永久限制有效，不伪造fresh limits或旧Push成功。身份/代际/来源错误、实际partial或当前错误仍partial，不能仅凭health/PID接受。
 
-现state status只证历史恢复，online不含完整limits，普通runtime_confirmation只适用原Apply连续窗口；重复读取/等待不能建立恢复资格。最小后续缺口是原owner下**恢复来源关联的当前限制观察**：复用已有pairedSource/checkWindow、准确已提交counter+now/F01、已执行plan和真实binding/boot/file/handler/user复核，关联原Root/包/Node/revision/Agent-Core代际；保历史receipt与本次观察各自含义，不能给旧Push赋true或只用health/receipt拼成功。PM14集成，PM01 owner、PM09观察合同/consumer、PM08实际运行provider保持；准确shared文件/交付与发行必要性由下一有限安排冻结，本段未改Node/协议或现场运行。
+仅验证resume仍核原latest/public-private/Root/Plan/Trust/包/完整成员，沿原单Dispatcher；已完成Bootstrap、管理确认和Restore跳过，不新建API/账本/Node能力。GET/reopen零执行，新明确请求只生成本次观察Task，原e2f4387 partial和旧71f9 unknown不改。若请求未知只查原关联，不重复POST。
 
-本段两项结果已到界，Source四输入和原历史无变化，原Worker只读SQL/SSH已关闭；PM本段无远端操作。独立原件入口assigned `.local/dd-reinstall/resume-20261026/PM-restored-consumer-review.json`，对应Worker `restore-verification-20261026/conclusion.md`。完整DD仍partial未accept，不重放已完成管理/Restore。
+关键证明以真实Restore receipt及生产snapshot正面组合和关联/代际/partial反例为主；复用f8a真实Repo证明及已验安装/恢复，不重跑矩阵。PM独立后原Worker分时现场正常仅验证接续，核零安装/Agent-Core操作/Restore/Push/账本写。完整DD真实新增计量与最终独立验收仍须后续完成，verify通过不冒全交付。
 
 ### 已有事实与复用证据
 

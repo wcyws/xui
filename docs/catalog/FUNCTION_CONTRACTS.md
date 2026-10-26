@@ -6302,7 +6302,7 @@
 | Output | NodeSnapshot |
 | Caller / actor | C26-F01;C26-F09 |
 | Calls | C22-F02;C06-F04 |
-| State / side effect | 复用原Restore回执及fresh snapshot核最终结果。running.sourceRevisionId仅未核实旧来源，applied已确认时清空；核applied/succeeded、requested=running=恢复revision及Core type/version，不用source字段证明完整源。当前Core/health/cert与runtime_confirmation/limits保护保留；现确认只承载连续成功Apply资格，Restore complete不自动取得，缺恢复来源的fresh limits证据仍partial，不能重放恢复或冒成功。 |
+| State / side effect | 最终验证按Restore原成功合同：原ID/Node/包关联的安装、alignment、首次enforcement及revision/Agent-Core代际回执，加本次snapshot/现有必要只读来源和真实代际配对，保管理健康/证书自治。running核applied/succeeded、requested=running=恢复revision及Core type/version，sourceRevisionId为空合法。普通runtime_confirmation仅Apply资格，恢复可window_invalid；不新增fresh limits能力或假写true。身份/来源/代际不符和实际partial仍拒，历史首次限制与当前观察分列，原新增计量仍须独立证明。 |
 | Result / debug | 更新 Controller 状态 |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
