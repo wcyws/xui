@@ -35,6 +35,16 @@ PR2198 / current USER_REQUIREMENTS及原用户答复已授权下述两固定名�
 
 fresh发现该actor的固定名字已有任何record则零写交PM。每人只建最多2A+1AAAA、exact own IDs更新/代理/独立读回，原frt与所有旧record保全；API成功不证明传播/Xray连通。PM用自己的不同Node/provider/输入/DB/key/process/browser独立亲验。以下命令示范Worker；PM使用其预封 `input.json`、`Otter DNS PM` alias，以及表内配对的 `--actor PM12-2192 --hostname pm-dns-2192.frt.cc.cd`，不另造工具或换zone/新名字。
 
+本现场默认把 `api.cloudflare.com` 解析到 `198.18.1.158`，cloud-run-01 的官方读取在取得 HTTP 前失败。PM已用真实公网DNS实答 `104.19.192.177` 与正常TLS核恢复，只解包 `libnss-wrapper 1.1.15-2` 于其 ignored `network/`；手册及包保留在该目录。需要CF连接的Controller、官方probe/get/cleanup子进程使用以下同一进程环境，正常生产API URL/SNI/证书校验保持；未设用户/组wrapper，不改系统DNS，不启动本地peer/HTTP代理或增加CA：
+
+```sh
+export LD_PRELOAD=/work/xui/.worktrees/pm12-cloudflare-dns-2192/.local/cloudflare-dns/network/nss-wrapper/usr/lib/x86_64-linux-gnu/libnss_wrapper.so
+export NSS_WRAPPER_HOSTS=/work/xui/.worktrees/pm12-cloudflare-dns-2192/.local/cloudflare-dns/network/hosts
+export GODEBUG=netdns=cgo
+```
+
+hosts只含localhost及上述公开地址的api.cloudflare.com。CGO正常动态链接的原Controller binary直接复用；先在自身相同环境做官方Zone/原frt/固定名全list，失败零写交事实。Worker cloud-run-02 的 `run-cloud.py` 仅在既有运行材料中设置这三项子进程环境、换新run并直接读取已知token入口到stdin；cloud-run-01全部失败原件保持，不重跑local矩阵。
+
 准备一个新的受限 ignored run目录，将非秘密模板复制为`input.json`。`controller-key`使用严格32-byte paddedBase64文件；`cf-token`由PM指定的受限来源提供，不输出、上传或提交。外部窗口不要配置本地peer、HTTPS_PROXY或SSL_CERT_FILE；自行检查进程实际环境。沿已有生产启动输入建立新DB/key：
 
 ```sh
@@ -71,3 +81,5 @@ node tools/proofs/cloudflare-dns/browser.mjs "$PWD/.local/cloudflare-dns/REAL_RU
 ```
 
 该入口只取本run即时持久的own IDs，至多三个不同exact ID；先GET核全部ID/该actor配对name/A或AAAA，再逐个SDK Delete一次，保存已确认删除ID；失败/unknown停止，不重跑全部列表。随后独立GET证明该测试hostname空、保原Task/请求/前态/运行原件，并交清Controller及CF窗口给PM。没有新增DNS传播/证书/Node/服务器矩阵。
+
+本次Worker真实运行原件为assigned `.local/cloudflare-dns/cloud-run-02/`，详见Task末尾“Worker真实Cloudflare结果与控制交清”：8正常POST/原Task中7个完整mutation/Get success，1个明确duplicate真实HTTP400/CF81058拒绝；七字段独立GET一致，同DB-key新process/browser原8 Task保留且零POST，三个confirmed IDs逐项Get/Delete后官方同名空、原frt前后保持、两Controller TERM/wait exit0/端口交清。`cloud-evidence-audit.json`回指实际Task/SQLite/GET/删除原件，DB/key及三截图保留。此为真实API产品链证据，不说明DNS传播或Xray连通；cloud-run-01网络失败、本地peer的403/丢包/旧running分类原件保持各自限制，不覆盖或冒真云段。

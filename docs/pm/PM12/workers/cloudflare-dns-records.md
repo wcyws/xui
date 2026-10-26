@@ -165,3 +165,21 @@ PM已亲读3028/3029及57e91b52完整变化、失败/安全诊断/manifest和端
 PM实际在该进程环境运行原官方SDK probe exit0，原生产URL及正常TLS保持：zone正确，两固定名字均空，原frt exact ID/154.36.144.141/TTL1/proxy=true完整保持（network/sdk-read-after-resolution.txt与resolution-ready.json）。只读结果不冒正常页面/Task的云端成功。原二进制CGO_ENABLED=1且正常动态链接，生产/CLI代码未变；hosts覆盖只作用于显式带LD_PRELOAD/NSS_WRAPPER_HOSTS/GODEBUG=netdns=cgo的本题子进程，未改系统DNS。
 
 原W12-2194获同题下一有界窗口：scope为复用上述已核解析、原封Worker input与原正常二进制/SDK，执行fixed Worker名字fresh读→正常页/Task/官方回读→同key回看→confirmed own-ID清理及仅必要运行说明；end_condition为首次真实结果/反证、known或unknown IDs/清理与进程控制能准确交PM的checkpoint；review_triggers为真实CF/input/保全反证、解析未按已核通路生效、材料/路径/单写者/上下文增长，停止后续写沿PM给事实。连续性收益为原code/input/local及零写失败可直接衔接已证真实连接，可靠性为原Worker自然completed/error=null、原配置sol/high不变且新权限/本窗零ID可核，失效点为这一次新窗口交清或上述反证。新run保旧cloud-run-01失败原件，PM未取得写窗口；此次故障是环境问题，维持原sol/high，无新Role/模型或平台。
+
+### Worker恢复解析后的新窗自核
+
+原PM指令 pm2192-resolved-process-dns-cloud-window-02 已核新区间三字段，取348bbf955bc35b40b2b555829ec0483b7baeacd2、切换前后clean；原thread/非空turn01a17907-cc35-7890-853a-7a15724d6290、自有capi/原daemon、sol/high never/full与持久无fork fresh原件在cloud-ready.json/cloud-thread-list-02.json。完整读本题PM复核/新区间、resolution-ready/network-zone-read/sdk-read原件及nss-wrapper手册；原binary SHA a88d51f3093f2f696872e5c59e1215888f44466ce857193600c4c7d35aaed941、封存input SHA23fe4dc不变，production/CLI自be无差量，不重跑local矩阵。
+
+本任只续本次固定Worker名字fresh Zone/原frt/空list→正常页/原Task/独立官方Get→同key新Controller/browser回看→confirmed own-ID回收。连续性收益是原code/input/local/零写失败直接映射PM已证连接，可靠性是owner/授权/原配置/零IDs及控制交清可对原件、解析只子进程hosts公网实答/正常TLS而非代理数据。新cloud-run-02独立DB/key保cloud-run-01所有原件，原run-cloud最小改路径及三环境变量，token只已知源到内存/stdin、不再读完整authorization。到首个真实结果/反证与known/unknown IDs/清理和进程控制可审交PM即复议；CF/input/保全/解析反证或材料/路径/单写者/上下文增长立即停后续写交事实，本次理由在这一窗交清或反证即失效。
+
+### Worker真实Cloudflare结果与控制交清
+
+2026-10-26 16:27:52–16:29:09 UTC（Asia/Shanghai 10-27），cloud-run-02真实官方Zone/原frt/固定名字full list fresh成功、原Worker名字为空后，正常生产嵌入SPA保存Tern DNS Worker/Tern CF Worker及worker-dns-2192.frt.cc.cd。按原封input正常页一次一Task完成8次POST：3 create、2 exact-ID地址/TTL更新、2 proxy均完整mutation=observed success；明确同值New真实拒绝HTTP400/CF81058、failed/progress0、mutation/observed null。不是HTTP202/local peer或旧success冒云端；本窗没有故障注入或盲重放。Cancel零POST，原Task kinds/node_id及原九字段/opaque payload、实际请求与时间在原件。原证书/Node/SSH/ACME/DD/Restore未重验。
+
+三个confirmed own IDs即时持久：幸存A `6e115fe1328835060776273635b7be07`、所选第二A `e2317ac44762c552a30c60ba7a858edd`、AAAA `5db57c047261c72fddedfce0d3d21c6e`。第二A按exact ID从192.0.2.121/TTL300更新192.0.2.122/TTL600，AAAA从2001:db8::121/TTL300到::122/TTL600，幸存A仍192.0.2.123/TTL300/false；只同一第二A sparse proxy true→false。真实CF开启proxy规范TTL1，关闭后仍TTL1，最终第二A192.0.2.122/TTL1/false、AAAA2001:db8::122/TTL600/false；请求、mutation、observed分别保留，没有隐式修TTL。
+
+独立官方SDK getter与正常页最终列表、同DB-key新Controller/新浏览器的当前列表按exact ID核全部七字段一致。旧8 Task payload/终态与原SQLite/API事实保留，reopen零POST/无fixture row/零重放；两进程PID2965890/2966269均TERM/wait exit0。最后cleanup先Get核全部own IDs/name/A或AAAA，再每ID Delete一次，三条confirmed删除收据与own-ID ledger完全一致；官方Worker同名list空。原frt exact ID5b00ea510652f535878f92a972d8133a/154.36.144.141/TTL1/proxytrue前后保持，PM名字仍空且本窗未写；known remaining IDs与unknown write IDs均[]，无需PM回收残留。47812/47813 fresh无监听，CF窗口/进程控制交清，DB/同key和所有原件原址保留。
+
+完整原件在assigned `.local/cloudflare-dns/cloud-run-02/`：run-cloud.py（原runner仅新run/已核三解析变量/已知token路径）、cloud-run-manifest.json、cloud-evidence-audit.json、official-preservation-before/after.txt、official-worker-before/after-cleanup.json、browser-proof.json、task-receipts.json、browser-trace.json、own-record-ids.json、independent-sdk-get.json、independent-get-comparison.json、reopen-proof.json、cleanup-receipts.jsonl、port-after-stop.txt、controller-first/reopened.txt、原controller.db/controller-key与dns-page/tasks-page/reopen.png。本人实看正常页截图token已清空及实际record/Task展示，独立核安全Task/SQLite、七字段与删除收据/前后frt，不只用PASS文字。binary SHA a88d51f3093f2f696872e5c59e1215888f44466ce857193600c4c7d35aaed941及input SHA23fe4dc24fdbdc8a6eafac379e6e0922b2830dc3746fc332147fee0e60982cce未变；token只受限原路径到内存/子进程stdin、cf-token为/dev/stdin链接，未读完整authorization/SSH key、未复制认证或输出SDK raw header。运行说明只补README进程解析前提/原件，不改production/current/catalog。
+
+原3033首次真实产品checkpoint反思已向PM交原件与限制；原区间内只收独立Get/同key回看/现3 IDs回收和控制，连续性收益是掌握同一云端资源事实的原正常链收口，owner/授权/解析/已验未验可靠。现完整Worker实现/材料/local证明和本次已授权真实结果/控制均交齐，本次新区间与这项续任依据到点失效，下一接续点为PM自己的不同封存input/新DB-key/browser独立云段与accept，Worker不为保持active或目标尚未由PM验收继续新结果。正常页/Task/官方API已证明，DNS传播、应用/Xray连通未测试；本地403/丢回包/旧running分类仍是先前local证据，不改写成真实云端故障。Worker可delivered并自然final，PM独立亲验后才accept。
