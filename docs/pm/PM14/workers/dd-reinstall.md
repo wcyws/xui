@@ -18,15 +18,15 @@ Worker 是一个内聚结果：必要 provider 适配、DD 编排、生产注册
 
 唯一PM14-2184及原WORKER-PM14-2185已接至root自有环境，原Issue2184/2185、分支和唯一DraftPR2186保持；具体身份/模型/终态以统一mailbox为准。PM是文档集成者和Worker唯一管理者，不新建替代任务。原capi两端已自然交回并归档。
 
-本任由直属SUPERVISOR `root2831-after2900-restore-contract-consumer` 明确，前段已交source消费修正和Apply/Restore资格区别；本段纠正DD对Restore证据的适用性，不新增shared观察/Node发行。
+本任由直属SUPERVISOR `root2918-first-nonzero-contribution` 明确；稳定上级已换绑root `01a17683-e947-74f3-b736-e41f4005bd3b`，原PM/Worker/Issue/唯一PR保持。前段204220cd验证与控制已交清，以下仅续真实贡献及准确余项。
 
-- scope：按原Restore成功合同修DD域验证消费，复用ReadRestoreReceipt、snapshot及现有必要来源读路径。PM独立证明后原Worker沿正常入口仅验证接续，交首真实结果和控制。
-- end_condition：正确合同/最小实现/独立证明与e2f4387后仅验证首真实结果及控制交清，或具体原始spec缺最小事实/owner。完整DD真实新增计量/独立终验/merge另按剩余工作确定。
-- review_triggers：当前运行与原Restore不符、需重放步骤、原始限制/账本确缺事实、需Node/shared/发行、材料明显扩大或上下文不可靠。
+- scope：直接复用生产采集/F11原账本及2139方向oracle，验证恢复后一个真实非零marker的两方向ΔS准确入原B，重复与旧段迟到不二扣；PM独立核，并列原四项亲验、发行与merge的真实余项。
+- end_condition：首贡献/去重结果、PM独立核对、必要current和控制交清及余项清单；或具体业务冲突/欠证、提供方和最小动作。不自动扩全量终验/发行/merge。
+- review_triggers：Root/Node/installation/Plan/信任/账本/旧历史改变、需重做已完成步骤、新unknown或控制不清、新shared/Node能力/发行、材料扩大、合同不符或上下文不可靠。
 
-原授权要求首次业务重建受当前限制，不要求恢复后取得过去Apply资格或新增全量fresh limits投影。原Restore complete/enforcement是实际正面恢复证据，不能等同普通health/PID或import exit0。产品范围仅DD `execute.go`及直接`execute_test.go`；verify-only准入确需时`recovery.go/service.go`及各自直接测试。普通runtime_confirmation/confirmable及Node/shared不改，已完成安装/确认/Restore不重做；新Task只存本次观察，旧partial/unknown原样保留。
+复用原Restore回执及当前来源/完整代际/snapshot，不要求Apply资格或新fresh-limits provider。原私有输入/oracle封存不变且Worker不得读取；HTTP body长度不是Core计数。真实周期边界据原记录解释，不改oracle取PASS。不得SQL改counter/水位或造新账本，不Push/Restore制造新起点；若原正常业务状态阻止流量，先核正常既有流程的最小动作及影响。正常F11后F12与当前限制结果单列。材料仅原`tools/verification/dd-reinstall.py`及必要直接随交adapter的最小接续，优先复用`node-recovery.py`现marker/ledger/pure_f11，不改产品/共享能力。
 
-续任依据：PM刚独立持原Root/两Run/恢复receipt/snapshot及f8a字段修正，本轮重核原授权九行为/四亲验与Node恢复/PM09合同，能直接纠正同consumer适用性。原控制已清，不沿被否定的新增provider方向继续。只续到仅验证首结果，不能借完整DD未完扩任。
+续任依据：PM刚独立核同Root/恢复receipt/当前代际/原B零增基线及普通poll差量，可直接比较下一贡献，避免重复关联。当前授权/永久owner/已验未验界与live自然终态一致，原控制已清。只续到首真实贡献、去重及准确余项清单，触发上述变化或到点即重新反思；完整DD未完本身不构成续任理由。
 
 同段源码复用纠偏：固定 [Xray-install e741a4f](https://github.com/XTLS/Xray-install/blob/e741a4f56d368afbb9e5be3361b40c4552d3710d/install-release.sh) `install_startup_service_file` 使用直接Xray单配置ExecStart，`start_xray`与main使用start→一次1秒等待→is-active；源码及GPL-3.0已亲读。优先直接移植适用启动/确认片段，XUI仅适配现provider调用、固定路径/单配置与真实身份核验；实际候选`f1acd829`只改N04-F02实现及直接测试：既有runner执行start→sleep 1s→is-active，随后原exe/argv/confdir检查；inactive/命令错误保cause。env仍用于清两个confdir变量，未改单元模板或Type。完整GPL沿原件及仓库既有 `internal/controller/dd/assets/LICENSE` 保留，代码注明固定来源。真实本地包装器延后exec经公开Start路径RED同SameFile错误→GREEN，systemctl/binder为替身；PM在同候选独立跑关键测试通过。固定1秒不承诺任意慢机ready，仍不匹配就报错，不循环。最新b0d349e相同启动序列仅多实例变化，不全量升级。若不移植须指出实际输入/调用差异。现simple/env立即SameFile与上游时点不同，说明待验证实现缺口，不证明71f9当时exe身份；不预选Type修法、不造通用等待/重试器。只做足以选定实现的最小真实证明，不重装已完成OS或重新造已嵌入的reinstall安装器。
 
