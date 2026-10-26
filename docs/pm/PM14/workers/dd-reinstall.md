@@ -26,6 +26,8 @@ Worker 是一个内聚结果：必要 provider 适配、DD 编排、生产注册
 
 原PM本次续任依据：刚完成适用spec/固定Reference/真实consumer比较，并亲管已接清root Worker；原branch f06无业务新变化、Worker自然completed且control0，尚未登记真实handoff。继续可直接把两个已定位门槛落为最小修正，避免重新建链。依据只到上述首真实结果及控制交清，触发项出现提前失效。原request/result及旧执行结果不回写；新授权不受旧只读段或已耗e451次数永久阻挡。
 
+<a id="当前2740-http11与最新可信失败接续"></a>
+
 ### 当前 HTTP/1.1与最新可信失败接续
 
 正常System显式确认 → restApi → HTTP DDHandler → app注册的DD service/单Dispatcher → ResumeDDTask/pending → execute/waitFinalSystem → Bootstrap ExecutePlan/原恢复provider。复用这条真实caller链，不增加通用重试状态机、审批体系、历史副本或公共Task状态。
@@ -38,11 +40,17 @@ Worker 是一个内聚结果：必要 provider 适配、DD 编排、生产注册
 
 本地验证后由PM经原Worker分时独占原`.22`正常接续，PM负责fresh目标/信任/Source/候选与实际控制权，产品写入由正常Controller执行，保护SSH凭据。不为上一轮唯一cause新建日志体系；本次正常原错误原件如实保存。按产品真实期限/终态观察，不以旧600次数提前drain制造失败；请求结果未知先查原Task，不盲重发或无限重试。普通明确错误自主最小修正，无须另取逐次SSH/POST许可。
 
+已实现候选`64eb3461`：仅DD execute/recovery及直接测试四文件，无新状态/schema。Worker关键证明与PM独立完整Source隔离副本的实际Resume/Dispatcher/ExecutePlan证明通过：新boot重新确认、未attempt步骤执行一次、旧历史保留、真实unknown拒绝及本窗口boot变化拒绝。NodeOS/SSH/Run明确为fixture；正常Controller无overlay、clean候选构建。真实原`.22`接续待执行，不冒完整DD完成。
+
 ### 已有事实与复用证据
 
 原latest51968.previous292，Root6ce/Node9ace/installation0ca/Plan5537保持。原e451 POST/Controller/driver各1已执行；600次观察后drain保存failed/wait-system40、DDunknown/dd.final_system_not_confirmed，本次Bootstrap未attempt、无result/Run。旧Root/292已attempt下载失败与旧raw保留。原Source finalboot b40d、独立当前boot53bc；缺生产逐轮cause，不能认定唯一运行根因。此为历史结果，不是新执行许可或永久禁令。
 
 已验候选83及原7+14、本地材料/完整Source/052包/SSH保护按未变版本复用；精确证据入口为原Issue2184和`/work/xui/.local/supervisor-root-finalsystem-boot-continuation-20261025/pm14-root-2833/first-contract-conclusion.md`、`consumer-reference-version-proof.json`及`worker-root-2837/receipt.json`。旧流水保在原提交f06和既有原件，不在current再复制。2845曾列待决门槛已由本次授权撤销，静态比较和未证界仍有效。
+
+<a id="原正常下载前提与已核一轮结果"></a>
+
+原下载前提保持：curl与默认CA库齐备不运行APT；缺失时仅安装必要curl/ca-certificates，精确HTTPS资产逐digest核验。未变证明取原Issue和上述证据入口。
 
 固定reinstall5c697ad的prepare/最终late marker与Xray-install e741a4f的明确下载失败退出按已读源码复用：boot是本次内核运行身份，installation为持久安装关联；已知下载失败和未发生步骤可经新请求前进，不能借参考项目推未知操作重放。未移植上游自动retry/insecure/latest策略。
 
