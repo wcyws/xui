@@ -18,13 +18,13 @@ Worker 是一个内聚结果：必要 provider 适配、DD 编排、生产注册
 
 唯一PM14-2184及原WORKER-PM14-2185已接至root自有环境，原Issue2184/2185、分支和唯一DraftPR2186保持；具体身份/模型/终态以统一mailbox为准。PM是文档集成者和Worker唯一管理者，不新建替代任务。原capi两端已自然交回并归档。
 
-本任由直属SUPERVISOR `root2831-after2855-download-restore` 明确以下有限区间（现已到unknown结果及控制交清终点），依据[用户自主授权](../../../archive/2026-10-26_USER_DD_AUTONOMY.md)：
+本任由直属SUPERVISOR `root2831-after2862-core-identity` 明确，原[用户自主授权](../../../archive/2026-10-26_USER_DD_AUTONOMY.md)保持：
 
-- scope：同候选64eb沿当前latest de679正常显式继续；必要时定位并最小解决实际下载障碍，推进可信管理基础和同Node原恢复，保首次当前限制及旧历史。PM管理唯一Worker和现场，不逐次索取POST/SSH许可。
-- end_condition：管理基础/同Node恢复的首准确结果及资源控制交清，或具体无法自行解除的外部阻断/关键产品冲突。以结果界定，已知明确技术错误在区间内自主解决，不把每次curl错误变为上级审批。
-- review_triggers：可能运行/操作unknown、控制冲突、改变公共产品合同/Source历史/恢复账本、反复尝试仍无新增信息、明显材料/修复扩大或上下文不可靠；停对应依赖交准确原因，不泛化暂停全部任务。
+- scope：只读核当前71f9/Root/Started owner、已发布v0.1.5源码、同unit MainPID与/proc/exe/配置binary身份及原时序，明确实际identity错误证据界、最小正确修正与unknown合法接续。确证且不改变产品行为的实现缺陷，只允许 `internal/node/xray/start_configured_core.go` 及直接测试最小本地修正；绑定/unit问题先给准确文件与差异。
+- end_condition：交清准确故障/证据界、确需的最小修正/关键证明和71f9安全接续方案，或无需修正的可执行现有路径，或具体缺证/提供方；随后再定真实恢复段。
+- review_triggers：unknown操作仍进行或控制不明；需要改unknown语义/ownership/信任/历史；共享或材料复现扩大；上下文不可靠。停对应依赖交直属Sup。
 
-本段启动时原PM续任的连续收益是刚独立验证同一候选、当前latest和真实Source/SSH交清，可直接接续已知下载失败，不重做入口分析。可靠依据是64eb本地及真机两门槛已走过、de679可信download_failed且CLI未执行、独立原件及控制释放均已核，原Worker自然completed/null、无真实handoff。该理由只到上述管理基础/同Node恢复首结果或具体阻断及控制交清，触发项出现提前失效；原request/result和旧结果次数不回写。
+续任依据是PM刚独立核本次Run、真实Task/private关联及安装物、post与控制交清，原Worker持同一现场执行上下文，只需解释一个identity错误，避免重做下载/OS。到上述结论或触发项即失效，不以完整DD未完延长。本段现场不新POST/Start/Stop/Agent启动/重装，不写Source或改旧unknown；不发布或替换Node资产。PM14集成，N04-F02永久PM08、N00-F03永久PM01、Bootstrap永久PM03不变。
 
 <a id="当前2740-http11与最新可信失败接续"></a>
 
@@ -48,7 +48,7 @@ PM独立亲核27表：原8Task20logs及其它25表/B/Binding/Trust、旧Run/包/
 
 同候选64eb第二次正常接续生成当前latest `71f9069b05b3454ad4fef48ae4805c13.previous de679`：公开资产下载/digest、CLI与Core安装及初始化已执行，随后 `core-start unknown/bootstrap.core-start_failed`；原stderr明确进程可执行文件身份与配置binary不符。Task自然failed/bootstrap60，Restore未进入。PM亲核原Run、HTTP/Source/private关联、全27表及旧9Task22logs保留；仅新Task1/log2。独立post SSH访问保护保持、安装文件与receipt相符、xray当前active，但不倒推原启动成功或唯一cause。Controller与现场句柄已交清、PM keeper已释放；当前unknown不再POST/Start/重装。
 
-本段已到管理基础首准确unknown结果及控制交清，触发可能运行复议。下一接续点是沿原Root/Started owner只读关联同unit MainPID、进程exe与配置binary及原启动证据，明确最小修正/确认路径；当前active不清洗历史unknown，缺当时PID/exe/时序不猜race。该跨Node/xray/Bootstrap接续由直属Sup确定下一有限安排，完整DD未accept。原件/亲核入口：PM assigned `.local/dd-reinstall/resume-20261026/PM-management-unknown-review.json`、`PM-management-final-control.json`及Worker `rootcd-download-restore-20261026/field-once/`。
+本段已到管理基础首准确unknown结果及控制交清，触发可能运行复议。下一接续点是沿原Root/Started owner只读关联同unit MainPID、进程exe与配置binary及原启动证据，明确最小修正/确认路径；当前active不清洗历史unknown，缺当时PID/exe/时序不猜race。直属Sup现已安排上方只读identity定位段，真实恢复尚未开展，完整DD未accept。原件/亲核入口：PM assigned `.local/dd-reinstall/resume-20261026/PM-management-unknown-review.json`、`PM-management-final-control.json`及Worker `rootcd-download-restore-20261026/field-once/`。
 
 ### 已有事实与复用证据
 
