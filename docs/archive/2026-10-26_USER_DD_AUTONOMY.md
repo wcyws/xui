@@ -1,0 +1,7 @@
+# 2026-10-26 DD自主推进与测试机器授权
+
+用户原话（由直属SUPERVISOR在原DD任务转交，无损保留）：
+
+> 这种事情后面不需要问我，我给你的远端两台机器都是你可以进行破坏性操作的。另外一个dd做了这么久，你是否又忘记了项目的spec，不要复杂化
+
+当前要求取 [USER_REQUIREMENTS](../user/USER_REQUIREMENTS.md)，DD合同取 [PM14 DD/Reinstall](../pm/PM14/workers/dd-reinstall.md)。

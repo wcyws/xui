@@ -4,7 +4,7 @@
 
 ## 当前协调与工作方式
 
-[#2184 完整 DD/Reinstall](../pm/PM14/workers/dd-reinstall.md)仍由唯一integrating PM14-2184交付。v0.1.5 H0541/R825显式预发行及匿名六资产已配对；原provider/最终freeze c266/原ID取回和全部原件已审。原be5938dd Bootstrap unknown/cause未证保持，隔离诊断未重现、shared start/verify未扩权。同包正常preview后，经decision2520/PM新明确准入，首次原restore Task e71c2f93已complete；首次B0配置clients0/真实拒绝、原账本补10591/41024及同snapshot重复零新增由PM亲核，previous DB/WAL/SHM和完整source/owner保留。PM晚一时点另观察Node/inbound新增8192，Client/outbound未增，原A/周期规则/policy保持，未归因；accepted上传包/plan为原ID静态原件，保留不删。当前活动已排空、writer none、Node服务恢复active且仍原OS；本任一次恢复区间已到点，PM同Role/原Issue/Worker/唯一PR交接，下一可靠PM承接正常System/单DD Task/固定installer/真实最终OS/changed-key及其余证明。正常DD中断/PM不同预封输入亲验、正式发行/main merge/current/catalog和生命周期均未交；single Dispatcher/pollMu、原public Bootstrap/ValidateTarget、同Node/当前身份Binding/B/原账本保持。[用户原问答](https://github.com/wcyws/xui/issues/1403#issuecomment-6379491398)已授权.22必要清盘/重装和分时验收，实际盘boot网络救援fresh核、原件保全与单写由PM负责，不重问同项许可。
+[#2184 完整 DD/Reinstall](../pm/PM14/workers/dd-reinstall.md)由唯一integrating PM14-2184及原Worker2185沿唯一DraftPR2186继续。当前最小修正：新显式继续重新确认同installation当前final boot；DD未确认最终系统但Bootstrap确未执行时可继续，执行过且结果未知不盲重放。完成本地关键证明后沿原10.1.2.22正常接续，交首次真实结果和控制；旧Task/attempt/raw与当前Node/Plan/Binding/Trust保持。完整DD、剩余独立验收与merge未完成。两台远端破坏性操作已授权，入口见[当前用户要求](../user/USER_REQUIREMENTS.md#文档与事实边界)，不复用旧grant或追加逐次用户审批。
 
 [#2174 Basic显式X25519 VLESS Encryption](../pm/PM16/workers/vless-encryption-generation.md#pm-独立验收与产品收口)已接通原bodyless keypair→pending decryption→原Submit/Save/Compile/显式Push→Clients原native Blob。PM本人对获用户批准的Cedarwave marker-allow-v2独立自构建亲验通过：新随机生成/Cancel、同DB-key新PID/profile回读、完整14字段Compile、原Blob首/第二/恢复literal、独立wrong-public拒绝、Y仅Save savedY/appliedX及全库/normal poll，两定向tests与独立build均通过。六项另版只放行本场TCP127.0.0.1:32744，原封存和两curl28/旧curl52保全，不冒原封零改通过或已证旧动态根因。无新API/ID/public twin/自动SavePush，none/手填/KeepSetUnset/lossless及两REALITY guard保持。题内运行资源已退出，原件/旧资源由原PM链保全；唯一产品PR、Worker正式接受归档及Issue/tracking收口只取原Issue和验收包。
 
@@ -123,7 +123,7 @@
 
 资源保全与任务是否结束分开处理；恢复角色不授权回收或改变这些资源：
 
-- 10.1.2.22仅在上述#2184合同内获新的必要清盘/重装和分时真机验收授权；题内旧原件先离机保全，现场单写者由PM交接。其它机器、10.1.2.3及以下旧树refs/原件保全不变，不消费旧lease或据此清理本地资源。
+- 两台远端的必要破坏操作取[当前用户授权](../user/USER_REQUIREMENTS.md#文档与事实边界)；现场单写者由负责PM管理，旧执行结果及本地旧树refs/原件继续保全，不以新授权清理本地资源。
 
 - [#1498](https://github.com/wcyws/xui/issues/1498)资源待项仍 OPEN。既有证据记录：旧 PM managed artifact 已归档，但 clean detached `bbb43709` 目录/Git 登记仍在；hysteria-consumer 的 attachment `01a0e685-60d9-7681-a30c-a5a8baf8b206` 已由 native 工具归档，`8b90087e` 目录/Git 登记及 local 分支当时仍在、远端已删。后续 chat 未取得旧 artifact identity，未完成物理回收；不能把归档等同目录消失，也不 shell 强删或复用归档树。实际残留使用前核验，不阻塞产品。
 - c002 曾缺失，已从完整校验归档恢复；保留其锁、原 HEAD/ref、完整归档及旧 bundle 校验材料，不改写为目录始终存在。PM17 六个 preservation refs、旧 stack/#222/#223、role-probe、共享 `.local/`、历史 native 树、指定保留 PM 树与明确 heads 继续保全。精确资源见[既有保全证据](https://github.com/wcyws/xui/issues/1253#issuecomment-5653647172)和[最近终包](https://github.com/wcyws/xui/issues/1769#issuecomment-5950342086)。

@@ -19,9 +19,8 @@
 - 通用启动保持精简，职责、权限、模型、并发、生命周期、删除确认和文档同步边界不能省。规则只保留一个来源，历史和业务细节按问题读取，不每次通读索引或重建历史。
 - 按实际阅读/审核范围报告；目录扫描、ID计数和抽样不等于全文审核。上下文影响判断时按 [Supervisor 交接](../routes/SUPERVISOR.md#持续推进与交接)处理。
 - 使用当前 Linux 用户自己的环境与认证。共享 main 正常同步远端，不覆盖他人未提交成果，不清理明确保全的 worktree/ref/bundle。项目资料、工具及缓存归项目目录；移动前核归属、用途、引用和运行影响，修复并验证，不触碰其他项目。
-- 节点测试/真机操作优先用[用户测试 VM](../archive/2026-10-12_USER_NODE_TEST_VM.md)模拟外部供应商节点，避免另搭同类环境。该 VM 用途不限，任意破坏性操作、清空或重装已获授权，无需另行确认。当前开发测试中心控制台保持本地，最终部署按 [Controller 运行与交付裁决](../core/PRODUCT.md#controller-运行与交付裁决)。需多台 VM、外部重装或无法自行完成的操作时联系用户。凭据从本机受限文件取得，不写 Git/GitHub，使用前核实际环境。
-- 2026-10-24 [DD目标原问答](https://github.com/wcyws/xui/issues/1403#issuecomment-6379491398)明确10.1.2.22可用于本题必要清盘/重装及PM/Worker分时真机验收；原旧保全冲突仅在 [PM14 DD合同](../pm/PM14/workers/dd-reinstall.md#现场资源与发行)内解除，原件先保全、现场保持单写者，其它机器/.3/旧树refs与原件保持。
-- [Controller Docker 宿主](../archive/2026-10-13_USER_CONTROLLER_DOCKER_HOST.md) `10.1.2.3/wcyws` 有 sudo，但只允许修改 `/volume2/docker/test/` 内任意内容，其他位置全部只读。构建、运行、缓存和临时文件均受此限制；工作目录或 bind mount 在 test 不授权 Docker daemon 的其他写入。此边界与 `10.1.2.22` Node VM 的任意用途授权分开，sudo 不放宽范围。密码及完整原文仅存本机受限 profile，不进入 Git/GitHub 或 Docker context/image。
+- 节点测试/真机操作优先复用用户提供的 `10.1.2.22` Node VM及 `10.1.2.3` Controller宿主；[2026-10-26用户原话](../archive/2026-10-26_USER_DD_AUTONOMY.md)明确两台远端均允许为任务所需进行破坏性操作，覆盖旧`.3`仅限`/volume2/docker/test/`及`.22`逐次许可限制，不重复请示同项授权。危险目标须明确，保护既有SSH访问凭据，凭据仅从受限profile按需取得，不输出或进入Git/GitHub；本地保全树/ref/历史原件不因此授权清理。当前开发测试中心仍保持本地，最终部署取PRODUCT。
+- DD按既定spec完成正常入口、真实最终系统、可信管理基础和同Node恢复。此类必要技术修正、SSH与正常接续由负责PM自主安排，不把旧scope、已耗次数或代码负例当高于spec的产品裁决；旧结果和执行次数如实保留。只做最小修正与关键证明，执行过且结果未知的操作不得盲重放，原Task/attempt/raw保留。当前先沿原`.22`解决缺口，不重装已验OS或换第二机器规避问题；具体单写者和首次真实结果边界取[DD当前合同](../pm/PM14/workers/dd-reinstall.md)。
 
 ## Role 与委派原则
 

@@ -6315,12 +6315,12 @@
 | Kind / points | service / 8 |
 | Responsibility | 从已持久化阶段继续。 |
 | Input | 当前最新failed的node.dd Task及显式confirm；原Root/Node/installation、完整私有Plan与Source一致。 |
-| Output | 关联原Root/最新前序的九字段Task；安装前失败显式准入时记录本Task的bootstrap_continuation attempt/安全Result，原Task链/receipt/raw保持。 |
+| Output | 关联原Root/当前latest前序的新九字段Task；本次重新确认final boot，记录本Task continuation attempt/安全Result，旧Task/attempt/raw保持。 |
 | Caller / actor | C02-F01 |
 | Calls | C01-F28;C26-F05;C26-F06;C26-F07;C26-F08 |
-| State / side effect | 已发生阶段不是许可，原resume/恢复语义保持；仅对本题新Bootstrap准入，显式resume核当前latest对应可信failed/download/download_failed且CLI未调用及完整Source后建立一次pending，LoadAndDelete单消费。沿现单个continuation正常前进，Root仍owner，旧Task/attempt/receipt/raw全保，无第二历史源；latest unknown/Started/install/可能运行、旧Task/mismatch/缺Source拒绝，GET/reopen/payload不建pending，不回退任一旧failed，原restore/ValidateTarget不变。 |
+| State / side effect | 新显式resume核当前latest及完整Root/Node/installation/Plan/Source关联；可信download_failed且CLI未调用，或DD未确认最终系统但本次Bootstrap确未attempt时，可建立一次pending。新请求重新确认同installation当前最终系统/boot，执行窗口内保持boot一致。LoadAndDelete单消费，原Root仍owner，旧Task/attempt/raw保留；实际执行unknown/Started/install/可能运行、旧Task/mismatch/缺Source拒绝，GET/reopen/payload不造pending，不回退旧failed，不加历史副本；原restore/ValidateTarget不变。 |
 | Result / debug | 按持久化阶段继续；不重放已完成破坏性脚本。 |
-| Minimal verification | 原ExecutePlan脚本三资产HTTP1.1/HTTPS/逐件digest/失败CLI0；当前latest失败真实Source复制件与真实固定digest证明新关联/单消费、latest unknown/Started及GET/reopen零执行、旧Task/fullSource保持；PM独立关键路径，NodeOS/SSH隔离边界明确，复用未变旧矩阵。 |
+| Minimal verification | 关键证明新显式请求经Resume/pending/execute到未发生的Bootstrap、原历史保留；实际unknown操作拒绝、GET/reopen零执行及本窗口boot一致。PM独立亲验，复用未变HTTP1.1及旧矩阵；真实现场与隔离fixture分列。 |
 
 
 ## C27-F01 — `BackupController()`
