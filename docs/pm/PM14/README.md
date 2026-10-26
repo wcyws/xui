@@ -114,7 +114,9 @@
 
 唯一PM14-2184/Worker2185沿原分支及[DraftPR2186](https://github.com/wcyws/xui/pull/2186)继续完整DD目标，已迁root，尚未完整交付。当前[DD合同](workers/dd-reinstall.md#正式-role本任区间与单写者)按spec最小修正：新显式继续重新确认同installation当前boot，明确未attempt的Bootstrap可继续，实际执行unknown不盲重放；原Task/attempt/raw、Node/Plan/Binding/Trust和执行窗口boot一致性保持。
 
-本地关键证明与PM独立亲验通过；新boot与未attempt接续已实际走过。同候选64eb第二次正常接续生成当前latest `71f9069b05b3454ad4fef48ae4805c13.previous de679`：公开资产下载/digest、CLI与Core安装及初始化已执行，随后 `core-start unknown/bootstrap.core-start_failed`；原stderr明确进程可执行文件身份与配置binary不符。Task自然failed/bootstrap60，Restore未进入。PM亲核原Run、HTTP/Source/private关联、全27表及旧9Task22logs保留；仅新Task1/log2。独立post SSH访问保护保持、安装文件与receipt相符、xray当前active，但不倒推原启动成功或唯一cause。Controller与现场句柄已交清、PM keeper已释放；当前unknown不再POST/Start/重装。本段已到管理基础首准确unknown结果及控制交清，触发可能运行复议。下一接续点是沿原Root/Started owner只读关联同unit MainPID、进程exe与配置binary及原启动证据，明确最小修正/确认路径；当前active不清洗历史unknown，缺当时PID/exe/时序不猜race。本段候选f1acd829已直接复用Xray-install一次1s/is-active启动确认并保身份检查，PM关键测试通过；本地真实进程证明不冒远端验收。原71f9唯一cause未证，当前owner/PID身份匹配、Agent未起；下一最小方案是原owner下新鲜确认Core、仅补Agent/health/snapshot尾段再原Restore，该Bootstrap确认结果及DD准入接线已获下一有限段授权，当前先实现/独立关键证明，再原Worker正常现场接续；旧unknown不重放。完整DD未accept。用户两台机器自主授权保持，未变Reference/验证复用。
+最新现场仍为71f9：下载/安装/初始化已完成，Core启动确认unknown，原错误缺当时PID/exe，唯一cause未证；后来同owner的Core身份匹配不改旧结果。原Controller/现场句柄与keeper已交清，Agent尾段/Restore尚未进入。f1acd829实际移植固定上游一次1s/is-active确认，保原身份检查，本地证明不冒远端验收。
+
+本段已实现c8009c45原安装确认→未执行管理尾段→原Restore接线，直接复用原CLI、锁和共同结果校验。PM独立核实际旧receipt/owner及关键本地路径通过；Agent停止但有执行历史、确认模式变boot拒绝，未attempt新boot仍可继续。准确条件和证明边界取[DD owning合同](workers/dd-reinstall.md#原安装core确认与未执行管理尾段合同)。待普通构建及原adapter交清，fresh核现场控制后沿原Worker正常请求接续；尚无本段真实管理/Restore结果，完整DD未accept。两机自主授权保持，不重装/重启已运行Core，不重放旧unknown。
 
 ## 已交 Controller 能力与证据
 

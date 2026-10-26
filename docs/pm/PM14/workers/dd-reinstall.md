@@ -68,7 +68,9 @@ PM独立亲核27表：原8Task20logs及其它25表/B/Binding/Trust、旧Run/包/
 
 直接复用依据：现CommandRunner/单Dispatcher/原bootstrapOutput保存Run；读取原BootstrapOwnership记录并用同安装锁；从 `cmd/xnode/core_bootstrap.go` 的enable→Agent start→UDS等待→health/snapshot→代际/配置/Agentexe复核尾段移植必要组合，直接调用已发行 `xnode agent health --json`、`xnode snapshot --json`；复用VerifyBootstrap共同事实校验和原Restore provider。Node原函数不能直接从Controller调用，且完整入口包含已执行安装/Core start，因此仅将未发生尾段适配为固定SSH组合；不造通用恢复引擎或第二状态账本。不存在足够CLI能力时交精确缺provider，不先造替代资产。
 
-关键证明限真实DD Resume→确认/尾段→原Restore接线，旧unknown历史保留，owner/进程变化拒绝，未知尾段拒重放。PM独立核真实caller后现场沿正常请求；以真实期限/终态观察，不用600提前drain。当前合同授权实现与后续正常现场，不代表证据已通过或恢复已成功。
+当前候选c8009c45已实现上述接线。Agent准入只接受inactive且MainPID、ExecMainPID、启动/退出单调时间戳、NRestarts全零，锁内两次核；这些事实只在原unknown同OS boot有效，确认模式变boot在尾段前拒绝，原未attempt新boot准入保持。Agent单次start使用ignore-dependencies，防其Wants在Core退出时隐式重启Core；末次代际核对仍必须通过。
+
+PM已独立亲读生产链并验证原71f9/owner/真实固定digest输入；本地真实shell/flock/files证明尾段、归属/代际变化拒绝及Agent执行历史拒绝，systemctl/proc/CLI为夹具。DD Resume经实际Dispatcher到原Restore provider的not-found证明接线，不代表Restore成功；新尾段unknown及重开零重放、原历史保留已核。精确证据在assigned `.local/dd-reinstall/resume-20261026/PM-confirm-candidate-review.json`。待普通无overlay构建/原adapter交清后fresh核控制，由原Worker正常现场接续；以真实期限/终态观察，不用600提前drain。当前未有新现场结果，完整DD未accept。
 
 ### 已有事实与复用证据
 

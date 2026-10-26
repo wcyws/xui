@@ -3170,7 +3170,7 @@
 | Output | error；仅全部事实匹配才允许outcome=managed。 |
 | Caller / actor | C07-F09 |
 | Calls | C05-F04;N02-F07;N02-F08 |
-| State / side effect | DB/Core均healthy；running_config仍无revision，缺业务source自治unavailable；丢回执/错配unknown，无自动重启/重放/ready写入。 |
+| State / side effect | DB/Core均healthy；running_config仍无revision，缺业务source自治unavailable；丢回执/错配unknown，无自动重启/重放/ready写入。原DD确认模式另用VerifyConfirmedBootstrap要求本次core-confirmed及实际尾段，复用共同身份/配置/health/snapshot验证；普通首次core-started要求不变，准确前提取PM14 DD owning合同。 |
 | Result / debug | bootstrap.receipt_unknown/receipt_mismatch；snapshot五段与health五字段不改。 |
 | Minimal verification | 见PM03 bootstrap-managed-node唯一任务：官方Core/同源health、真实systemd由PM验证；公开发行及HTTP→自下载最终验收分开记实。 |
 | Paths | internal/controller/bootstrap/verify.go; cmd/xnode/core_bootstrap.go |
@@ -3188,7 +3188,7 @@
 | Output | 完整queued Task，kind=node.bootstrap；最终真实managed或failed/unknown安全payload。 |
 | Caller / actor | C02-F15;C26-F06;C06-F03 |
 | Calls | C07-F01;C07-F02;C07-F03;C07-F04;C07-F05;C07-F06;C07-F07;C07-F08;C06-F01;C01-F28;C01-F29;C01-F34 |
-| State / side effect | 执行用进程ctx；持久payload同时保source_commit=H与metadata_commit=R、安全资产身份/实际动作/回执，不含config正文/凭据/任意stdout。retry_root保持最初归属；进程遗留queued/running只分类unknown不重派。 |
+| State / side effect | 执行用进程ctx；持久payload同时保source_commit=H与metadata_commit=R、安全资产身份/实际动作/回执，不含config正文/凭据/任意stdout。retry_root保持最初归属；进程遗留queued/running只分类unknown不重派。DD内部ConfirmExistingCore只确认同原owner已运行Core并补未执行管理尾段，原锁内核事实及再次复核，直接复用原CLI/结果验证；不经过普通首装/retry，不清Started或重启Core。 |
 | Result / debug | 失败保真实phase；启动后/回执丢失failed+unknown；Task持久失败保cause，只有验证且payload持久成功才handler nil。 |
 | Minimal verification | 见PM03 bootstrap-managed-node唯一任务：官方Core/同源health、真实systemd由PM验证；公开发行及HTTP→自下载最终验收分开记实。 |
 | Paths | internal/controller/bootstrap/service.go |
@@ -6318,7 +6318,7 @@
 | Output | 关联原Root/当前latest前序的新九字段Task；本次重新确认final boot，记录本Task continuation attempt/安全Result，旧Task/attempt/raw保持。 |
 | Caller / actor | C02-F01 |
 | Calls | C01-F28;C26-F05;C26-F06;C26-F07;C26-F08 |
-| State / side effect | 新显式resume核当前latest及完整Root/Node/installation/Plan/Source关联；可信download_failed且CLI未调用，或DD未确认最终系统但本次Bootstrap确未attempt时，可建立一次pending。新请求重新确认同installation当前最终系统/boot，执行窗口内保持boot一致。LoadAndDelete单消费，原Root仍owner，旧Task/attempt/raw保留；实际执行unknown/Started/install/可能运行、旧Task/mismatch/缺Source拒绝，GET/reopen/payload不造pending，不回退旧failed，不加历史副本；原restore/ValidateTarget不变。 |
+| State / side effect | 新显式resume核当前latest及完整Root/Node/installation/Plan/Source关联；可信download_failed且CLI未调用，或DD未确认最终系统但本次Bootstrap确未attempt时，可建立一次pending并重新确认当前boot。原安装core-start unknown仅可按PM14 DD owning合同建立独立ManagementConfirmation：核旧实际receipt/raw、同boot同owner/Core代际及Agent无执行历史，在原锁内确认并只补未执行尾段，验证通过后接原Restore。原BootstrapContinuation及Task/attempt/raw保持；Agent/Restore已执行unknown不重放，普通Bootstrap Started拒绝保持。LoadAndDelete单消费，GET/reopen/payload不造pending；旧Task/mismatch/缺Source拒绝，原restore/ValidateTarget及本次窗口boot一致保持。 |
 | Result / debug | 按持久化阶段继续；不重放已完成破坏性脚本。 |
 | Minimal verification | 关键证明新显式请求经Resume/pending/execute到未发生的Bootstrap、原历史保留；实际unknown操作拒绝、GET/reopen零执行及本窗口boot一致。PM独立亲验，复用未变HTTP1.1及旧矩阵；真实现场与隔离fixture分列。 |
 
