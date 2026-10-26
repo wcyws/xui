@@ -149,6 +149,11 @@ func BuildController(deps Dependencies) (*Controller, error) {
 	taskRunner := domaintasks.NewTaskRunner(taskRepository, registry)
 	dispatcher := domaintasks.NewDispatcher(taskRunner)
 	certificateService := domaincertificates.NewService(storecloudflare.NewRepository(deps.DB, transactor), storecertificates.NewRepository(deps.DB, transactor), nodeRepository, deps.SecretCodec, connectionManager, domaintasks.NewTaskCreator(taskRepository), taskRepository, dispatcher)
+	for _, kind := range []string{domaincertificates.DNSUpsertTaskKind, domaincertificates.DNSProxyTaskKind} {
+		if err := registry.RegisterHandler(kind, certificateService.HandleDNSTask); err != nil {
+			return nil, buildControllerError("cloudflare-dns-handler", err)
+		}
+	}
 	for _, kind := range []string{domaincertificates.IssueTaskKind, domaincertificates.RenewTaskKind} {
 		if err := registry.RegisterHandler(kind, certificateService.HandleTask); err != nil {
 			return nil, buildControllerError("certificate-handler", err)

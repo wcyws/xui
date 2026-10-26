@@ -57,6 +57,9 @@ func StartController(ctx context.Context, controller *Controller) (resultErr err
 		}
 	}
 	if controller.certificates != nil {
+		if err := controller.certificates.RecoverInterruptedDNS(childCtx); err != nil {
+			return startControllerError(err)
+		}
 		if err := controller.certificates.RecoverInterrupted(childCtx); err != nil {
 			return startControllerError(err)
 		}

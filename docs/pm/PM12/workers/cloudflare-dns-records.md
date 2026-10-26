@@ -85,3 +85,18 @@ PM派前独立预选并封存不同输入：Worker `worker-dns-2192.frt.cc.cd`�
 服务器 `154.36.144.141` 新授权至2026-11-02（具体时刻未给），SSH可达/密钥不变；本能力Controller直接CF不需Node/SSH/ACME/DD/Restore，若确需远端优先该机但不为用机增测试。原两机正常控制、旧DD私料/两树/refs、c002/PM17/bundle不接管。F10/F11绑定/预设、自动发现/同步、证书重验仍后继owner；不承诺代理支持全部Xray传输。
 
 首次完整冻结是checkpoint，不是审批。PM本任区间仍只本能力冻结、唯一Worker、独立亲验及同PR/必要收口；外部接缝触发后的有界续任依据在 PM `.local/cloudflare-dns/external-target-decision.md`，到材料/接缝/上下文负担或原结束条件按DELIVERY复议，目标未完不自动无限续任。
+
+## Worker 实际实现与本地接续
+
+Worker已核冻结v1、OPEN #2194及本任三字段；readiness原件在assigned `.local/cloudflare-dns/worker-ready.json`，实际sol/high、never/full、capi自有环境、原daemon、持久无fork和指定detached基线已验证。直接采用官方v6.10.0 RecordService/ZoneService及原GetHostname/GetProvider/SecretCodec、TaskCreator/registry/TaskRunner/唯一Dispatcher，未读原资源token/profile，外部零mutation。
+
+实际新增 `dns_types.go/dns_sdk.go/dns_tasks.go`、原HTTP三route、BuildController注册与Start前DNS旧queued/running分类；正常Certificates页独立DNS控件，经原ApiClient/REST受理及精确Task链接。payload实际名 `cf_error_codes`（真实CF数值列表）、`http_status`（错误HTTP状态或null）；请求/前态/写回/独立读回均保独立字段。不会新增hostname镜像、schema/队列/重试或证书/SSH副作用。
+
+适用源码复用：官方commit `44e6fd4ef22cede57bd544286781530d6e7c8765`，使用Record.New/List/Edit/Get与SDK `GetNextPage`，Zone.Get、Bearer、production及MaxRetries(0)，直接保留其Apache-2.0依赖。为列表空值/错误保真，检查SDK JSON result/success与记录字段presence；未自行实现HTTP、PATCH编码或分页。发现该版本 `packages/pagination/pagination.go:GetNextPage` 使用Background克隆context，通过SDK现成WithMiddleware将下一页实际HTTP保持调用方ctx，不改SDK或共享接口。既有XUI源码直接调用，无业务代码删除。
+
+当前完整本地原件：`.local/cloudflare-dns/local-go-final.txt`（实际SDK/HTTP→BuildController/router/registry/runner→SQLite，覆盖403/408/5xx/丢回包、有效mutation后读回500、非A/AAAA只读及SQL前置失败）、`local-web.txt`（来源/输入/目标/卸载隔离与真实settle互斥）、`build-final.txt`（原生产构建）。完整运行在 `run-04/`：生产binary/嵌入SPA已完成A/A/AAAA、选择第二A的exact ID地址/TTL更新、AAAA更新、代理开/关、403和收请求后丢回包；9次POST/peer mutation，Cancel零POST，controller-first与reopened各真实独立进程/新浏览器，同DB/key旧Task/原已记mutation保留，旧running只unknown/process_interrupted、reopen零写。`independent-sdk-get.json`是独立工具/官方SDK到同local peer的纯读结果；不能声称真实Cloudflare。第一次`run-02`的DOM断言等待失误原件保留，`run-03/04`已以精确outcome settle核对纠正，非产品云端失败。PM指令`pm2192-review-remove-redundant-node-read`已handled：仅移除新DNS重复Node.Get，saved hostname的FK RESTRICT及NodeID保真实来源，原证书/Node/DB不改。
+
+最小可运行材料完整入口：[tools/proofs/cloudflare-dns/README.md](../../../../tools/proofs/cloudflare-dns/README.md)，含原生产构建/start、正常页输入模板/浏览器、独立SDK GET、同DB-key重开、受限token/key及只清理Workerown IDs的外部最后步骤。外部未授权，不执行external或cleanup入口；原token/profile未读，原frt/旧记录零写。fresh上游pin/适用源码比较在 `sdk-upstream.txt/sdk-comparison.txt/sdk-latest/`，main仍91580cb(v7 Go1.26)、tag仍44e6fd(v6 Go1.22)，New/List/ListAutoPaging/Edit及A/AAAA/Edit参数同字节，Get差量限params命名/body，实际采用v6.10.0不升级无关依赖。
+
+直接边交PM配对：F03/F04均实际调用GetHostname(F54)/GetProvider(F51)、TaskCreate和Task持久事实；Registry/Runner→两DNS handler；HTTP附属三consumer→原Certificates.Service；UI只→HTTP。constructor只组装/注册，无C05-F05/F05或UpdateHostname/Node.Get业务调用，精确catalog/current仍由PM单写。产品代码、材料与本合同独立结果已可review；Cloudflare真实写/读回/cleanup仍是decision3003最后依赖，未获得授权或亲验前不报本能力完整交付/验收。
+本次反思：多轮接线/材料已触发长对话检查，曾有界续到生产binary/页面Task完整证明、同DB-key新进程及可review提交；其连续性收益是保正在完成的SDK→页→Task/重开链，owner、allowpaths、固定输入、零外部权限及已验/未验边界能对原spec，无旧证书/DD混入。现在该本地结果与运行控制已交清，本次续任理由到点失效，不因decision3003未决惯性继续。下一接续点是PM审完整材料及其不同输入/DB/key独立亲验；真实Cloudflare写入仅在PM明示原用户授权、指定原W12单写窗口并重核本任区间后接续。若材料/返修明显增长或出现理解负担则沿原链有界交清，不能以目标未完无限续任。本能力整体尚未验收。

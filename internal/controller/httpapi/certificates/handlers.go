@@ -34,6 +34,20 @@ func NewHandler(service *domain.Service, action string) http.Handler {
 			}
 		case "hostnames.list":
 			out, err = service.ListHostnames(r.Context(), domain.HostnameFilter{NodeID: r.URL.Query().Get("node_id"), ProviderID: r.URL.Query().Get("provider_id")})
+		case "dns.list":
+			out, err = service.GetDNSRecords(r.Context(), r.PathValue("id"))
+		case "dns.upsert":
+			var in domain.DNSUpsertInput
+			err = common.DecodeJSON(r, &in)
+			if err == nil {
+				out, err = service.UpsertDNSRecord(r.Context(), r.PathValue("id"), in)
+			}
+		case "dns.proxy":
+			var in domain.DNSProxyInput
+			err = common.DecodeJSON(r, &in)
+			if err == nil {
+				out, err = service.SetCloudflareProxy(r.Context(), r.PathValue("id"), r.PathValue("record_id"), in)
+			}
 		case "profiles.create":
 			var in domain.CreateProfileInput
 			err = common.DecodeJSON(r, &in)
@@ -61,7 +75,7 @@ func NewHandler(service *domain.Service, action string) http.Handler {
 			_ = common.WriteAPIResultContext(w, r.Context(), result.Err[any](err))
 			return
 		}
-		if action == "issue" || action == "renew" {
+		if action == "issue" || action == "renew" || action == "dns.upsert" || action == "dns.proxy" {
 			w = acceptedWriter{w}
 		}
 		_ = common.WriteAPIResultContext(w, r.Context(), result.Ok(out))

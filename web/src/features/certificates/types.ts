@@ -43,3 +43,14 @@ export interface CertificateStatus {
   autonomy: { node_id: string; observed_at: string; profiles: CertificateProfileObservation[] } | null;
   autonomy_error: string | null; received_at: string | null; read_at: string; error_code: string | null;
 }
+
+export interface DNSRecord {
+  id: string; name: string; type: string; content: string; ttl: number; proxied: boolean; proxiable: boolean;
+}
+export interface DNSRecords {
+  node_id: string; provider_id: string; hostname_id: string; fqdn: string; zone_id: string; zone_name: string;
+  records: DNSRecord[]; read_at: string;
+}
+export interface DNSUpsertInput {
+  record_id?: string; type: 'A' | 'AAAA'; content: string; ttl: number; proxied: boolean;
+}

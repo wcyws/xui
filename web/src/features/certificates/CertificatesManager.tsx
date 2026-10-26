@@ -5,6 +5,7 @@ import { stringify } from 'lossless-json';
 import type { ApiClient, ApiError, NodeSummary, TaskRecord } from '../../api';
 import { ErrorBlock, PageHeader, Spinner } from '../../components';
 import type { CloudflareProvider, CertificateHostname, CertificateProfile, CertificateStatus, CertificateOperation } from './types';
+import { DNSRecordsManager } from './DNSRecordsManager';
 
 function Operation({ title, value }: { title: string; value: CertificateOperation | null }) {
   return <section aria-label={title}><h4>{title}</h4>{value ? <>
@@ -22,7 +23,7 @@ function Operation({ title, value }: { title: string; value: CertificateOperatio
   </> : <p>Not obtained.</p>}</section>;
 }
 
-export function CertificatesManager({ client }: { client: ApiClient }) {
+export function CertificatesManager({ client, dnsRequestPending = false, onDNSRequestPending }: { client: ApiClient; dnsRequestPending?: boolean; onDNSRequestPending?: (pending: boolean) => void }) {
   const [nodes, setNodes] = useState<NodeSummary[]>([]);
   const [providers, setProviders] = useState<CloudflareProvider[]>([]);
   const [hostnames, setHostnames] = useState<CertificateHostname[]>([]);
@@ -159,5 +160,6 @@ export function CertificatesManager({ client }: { client: ApiClient }) {
         </>}
       </section>
     </fieldset></div>
+    <DNSRecordsManager client={client} nodeId={node} nodes={nodes} providers={providers} hostnames={hostnames} requestPending={dnsRequestPending} onRequestPending={onDNSRequestPending} />
   </>;
 }

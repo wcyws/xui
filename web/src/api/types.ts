@@ -1252,3 +1252,5 @@ export interface ClientSync {
  targets_comparison: 'same' | 'different' | 'unknown';
  read_at: string;
 }
+
+export type { DNSRecord, DNSRecords, DNSUpsertInput } from '../features/certificates/types';

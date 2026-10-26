@@ -1,3 +1,4 @@
+import type { DNSRecords, DNSUpsertInput } from './types';
 import type { CoreVersions, OfficialCoreVersions } from './types';
 import type { WARPImportInput, WARPParameters } from './types';
 import type { RelayView, RelayCreate, RelayConnection, RelayMutation } from './types';
@@ -65,6 +66,9 @@ class UnavailableApiClient implements ApiClient {
   restoreNode(_nodeId: string, _file: File): Promise<Result<TaskRecord>> { return unavailable(); }
   readNodeRestoreState(_nodeId: string, _taskId: string): Promise<Result<NodeRestoreReceipt>> { return unavailable(); }
   listCloudflareProviders(): Promise<Result<CloudflareProvider[]>> { return unavailable(); }
+  getDNSRecords(_hostnameId: string): Promise<Result<DNSRecords>> { return unavailable(); }
+  upsertDNSRecord(_hostnameId: string, _input: DNSUpsertInput): Promise<Result<TaskRecord>> { return unavailable(); }
+  setDNSProxy(_hostnameId: string, _recordId: string, _proxied: boolean): Promise<Result<TaskRecord>> { return unavailable(); }
   createCloudflareProvider(_input: CreateCloudflareProvider): Promise<Result<CloudflareProvider>> { return unavailable(); }
   listCertificateHostnames(_nodeId?: string, _providerId?: string): Promise<Result<CertificateHostname[]>> { return unavailable(); }
   createCertificateHostname(_input: CreateCertificateHostname): Promise<Result<CertificateHostname>> { return unavailable(); }

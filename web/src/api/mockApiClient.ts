@@ -1,3 +1,4 @@
+import type { DNSRecords, DNSUpsertInput } from './types';
 import type { CoreVersions, OfficialCoreVersions } from './types';
 import type { WARPImportInput } from './types';
 import type { RelayView, RelayCreate, RelayConnection, RelayMutation } from './types';
@@ -187,6 +188,9 @@ class MockApiClient implements ApiClient {
   ddNode(nodeId: string, input: NodeDDInput): Promise<Result<TaskRecord>> { return unavailableApiClient.ddNode(nodeId, input); }
   resumeNodeDD(taskId: string, input: NodeDDResumeInput): Promise<Result<TaskRecord>> { return unavailableApiClient.resumeNodeDD(taskId, input); }
   listCloudflareProviders(): Promise<Result<CloudflareProvider[]>> { return unavailableApiClient.listCloudflareProviders(); }
+  getDNSRecords(hostnameId: string): Promise<Result<DNSRecords>> { return unavailableApiClient.getDNSRecords(hostnameId); }
+  upsertDNSRecord(hostnameId: string, input: DNSUpsertInput): Promise<Result<TaskRecord>> { return unavailableApiClient.upsertDNSRecord(hostnameId, input); }
+  setDNSProxy(hostnameId: string, recordId: string, proxied: boolean): Promise<Result<TaskRecord>> { return unavailableApiClient.setDNSProxy(hostnameId, recordId, proxied); }
   createCloudflareProvider(input: CreateCloudflareProvider): Promise<Result<CloudflareProvider>> { return unavailableApiClient.createCloudflareProvider(input); }
   listCertificateHostnames(nodeId?: string, providerId?: string): Promise<Result<CertificateHostname[]>> { return unavailableApiClient.listCertificateHostnames(nodeId, providerId); }
   createCertificateHostname(input: CreateCertificateHostname): Promise<Result<CertificateHostname>> { return unavailableApiClient.createCertificateHostname(input); }

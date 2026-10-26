@@ -1,3 +1,4 @@
+import type { DNSRecords, DNSUpsertInput } from './types';
 import type { CoreVersions, OfficialCoreVersions } from './types';
 import type { WARPImportInput, WARPParameters } from './types';
 import type { RelayView, RelayCreate, RelayConnection, RelayMutation } from './types';
@@ -617,6 +618,18 @@ class RestApiClient implements ApiClient {
     }, 202);
   }
   listCloudflareProviders() { return certificateRequest('/api/v1/cloudflare/providers', 'GET', (v): v is CloudflareProvider[] => Array.isArray(v) && v.every(isCertificateProvider)); }
+  getDNSRecords(hostnameId: string) {
+    return certificateRequest(`/api/v1/hostnames/${encodeURIComponent(hostnameId)}/dns-records`, 'GET', (v): v is DNSRecords => {
+      if (!isObject(v) || v.hostname_id !== hostnameId || !['node_id','provider_id','fqdn','zone_id','zone_name'].every(k => isNonEmptyString(v[k])) || !isTimestamp(v.read_at) || !Array.isArray(v.records)) return false;
+      return v.records.every(r => {
+        if (!isObject(r) || !['id','name','type'].every(k => isNonEmptyString(r[k])) || typeof r.content !== 'string' || typeof r.proxied !== 'boolean' || typeof r.proxiable !== 'boolean') return false;
+        if (isLosslessNumber(r.ttl)) r.ttl = Number(String(r.ttl));
+        return typeof r.ttl === 'number' && Number.isSafeInteger(r.ttl) && r.ttl >= 1;
+      });
+    });
+  }
+  upsertDNSRecord(hostnameId: string, input: DNSUpsertInput) { return dnsTask(hostnameId, 'upsert', input); }
+  setDNSProxy(hostnameId: string, recordId: string, proxied: boolean) { return dnsTask(hostnameId, 'proxy', {proxied}, recordId); }
   createCloudflareProvider(input: CreateCloudflareProvider) { return certificateRequest('/api/v1/cloudflare/providers', 'POST', isCertificateProvider, input); }
   listCertificateHostnames(nodeId = '', providerId = '') {
     return certificateRequest(`/api/v1/hostnames?${new URLSearchParams({node_id: nodeId, provider_id: providerId})}`, 'GET', (v): v is CertificateHostname[] => Array.isArray(v) && v.every(isCertificateHostname));
@@ -1725,4 +1738,12 @@ function isClientSync(v: unknown, id: string): v is ClientSync {
     if (r.execution === 'not_applicable' && (!r.saved || r.applicability !== 'not_applicable' || r.enforcement !== null || r.failure_phase !== '')) return false;
     return true;
   });
+}
+
+function dnsTask(hostnameId: string, operation: 'upsert' | 'proxy', input: object, recordId?: string) {
+  const path = `/api/v1/hostnames/${encodeURIComponent(hostnameId)}/dns-records` + (operation === 'proxy' ? `/${encodeURIComponent(recordId!)}/proxy` : '');
+  return certificateRequest(path, 'POST', (v): v is TaskRecord => {
+    const task = parseTaskRecord(v);
+    return task !== null && task.kind === `cloudflare.dns.${operation}` && task.status === 'queued' && task.node_id !== null;
+  }, input, 202);
 }

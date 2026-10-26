@@ -1,0 +1,13 @@
+{
+  "zone_id": "243ef87eab295c54686e4682ac2e1639",
+  "hostname": "worker-dns-2192.frt.cc.cd",
+  "node_alias": "Tern DNS Worker",
+  "provider_name": "Tern CF Worker",
+  "a_initial": "192.0.2.121",
+  "a_updated": "192.0.2.122",
+  "a_survivor": "192.0.2.123",
+  "aaaa_initial": "2001:db8::121",
+  "aaaa_updated": "2001:db8::122",
+  "ttl_initial": 300,
+  "ttl_updated": 600
+}
