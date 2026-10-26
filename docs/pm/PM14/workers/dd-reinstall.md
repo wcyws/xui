@@ -18,13 +18,13 @@ Worker 是一个内聚结果：必要 provider 适配、DD 编排、生产注册
 
 唯一PM14-2184及原WORKER-PM14-2185已接至root自有环境，原Issue2184/2185、分支和唯一DraftPR2186保持；具体身份/模型/终态以统一mailbox为准。PM是文档集成者和Worker唯一管理者，不新建替代任务。原capi两端已自然交回并归档。
 
-本任由直属SUPERVISOR `root2831-user-dd-autonomy-20261026` 明确授权，依据[用户原话](../../../archive/2026-10-26_USER_DD_AUTONOMY.md)：
+本任由直属SUPERVISOR `root2831-after2855-download-restore` 明确下一有限区间，依据[用户自主授权](../../../archive/2026-10-26_USER_DD_AUTONOMY.md)：
 
-- scope：冻结并实现以下最小接续修正、PM独立关键证明和原10.1.2.22正常真实接续；同步过时current条款。
-- end_condition：交清修正及首次真实接续结果（成功说明原DD剩余能力，失败给真实原因/最小下一动作）和控制，或真实超范围产品冲突。完整DD未完不自动扩任。
-- review_triggers：实际未知运行/控制冲突、超本题shared或恢复账本变化、环境/材料明显扩大、反复返修或上下文不可靠时，停相应依赖沿直属链复议。普通已授权技术和现场自主决定。
+- scope：同候选64eb沿当前latest de679正常显式继续；必要时定位并最小解决实际下载障碍，推进可信管理基础和同Node原恢复，保首次当前限制及旧历史。PM管理唯一Worker和现场，不逐次索取POST/SSH许可。
+- end_condition：管理基础/同Node恢复的首准确结果及资源控制交清，或具体无法自行解除的外部阻断/关键产品冲突。以结果界定，已知明确技术错误在区间内自主解决，不把每次curl错误变为上级审批。
+- review_triggers：可能运行/操作unknown、控制冲突、改变公共产品合同/Source历史/恢复账本、反复尝试仍无新增信息、明显材料/修复扩大或上下文不可靠；停对应依赖交准确原因，不泛化暂停全部任务。
 
-原PM本次续任依据：刚完成适用spec/固定Reference/真实consumer比较，并亲管已接清root Worker；原branch f06无业务新变化、Worker自然completed且control0，尚未登记真实handoff。继续可直接把两个已定位门槛落为最小修正，避免重新建链。依据只到上述首真实结果及控制交清，触发项出现提前失效。原request/result及旧执行结果不回写；新授权不受旧只读段或已耗e451次数永久阻挡。
+原PM续任的连续收益是刚独立验证同一候选、当前latest和真实Source/SSH交清，可直接接续已知下载失败，不重做入口分析。可靠依据是64eb本地及真机两门槛已走过、de679可信download_failed且CLI未执行、独立原件及控制释放均已核，原Worker自然completed/null、无真实handoff。该理由只到上述管理基础/同Node恢复首结果或具体阻断及控制交清，触发项出现提前失效；原request/result和旧结果次数不回写。
 
 <a id="当前2740-http11与最新可信失败接续"></a>
 
@@ -35,7 +35,7 @@ Worker 是一个内聚结果：必要 provider 适配、DD 编排、生产注册
 1. 新显式resume只针对当前latest failed Task，重新核Root/Node/installation、私有完整Plan/包/成员/Binding/Trust及public/private关联；旧Task不能回退。原可信download_failed且CLI未调用例外保持。另允许DD未确认最终系统、但本次Bootstrap continuation明确未attempt、无结果/运行证据的后续首次执行；不把DD总体unknown等同Bootstrap操作unknown，不硬编码任何Task ID。
 2. 同installation允许跨boot：在新明确准入的wait-system中重新读目标、原installation late marker及完整最终系统谓词，确认本次当前boot；保存本次新Task的真实观察，旧Task/attempt/raw保持。旧FinalSystem不是永久boot锁，也不得通过Source清零取通过。同一次执行窗口仍检查boot一致，验证中变boot不得静默接受。
 3. 实际attempt/Started且结果未知、install中或可能运行的操作不得盲重放；known completed不重做。GET/重开/payload不制造pending，LoadAndDelete单消费；原Root仍owner，原prepare/reboot/import和恢复receipt边界保持。原HTTP1.1下载、精确资产/逐digest行为未变。
-4. 本段实际允许产品路径为`internal/controller/dd/recovery.go`、`execute.go`及对应测试；确有私有admission需要才改`service.go`及对应测试。公共Bootstrap/Task schema/恢复账本不扩。必要验证adapter只沿原材料最小适配，不派生整套平台。PM单写两current、C26-F09 CSV/镜像及此次明确授权的用户/状态/原文入口。
+4. 上一修正实际仅DD recovery/execute及直接测试；本段复用64eb，不再改已证boot/准入或重做OS。材料只适配当前latest/owner/必要安全下载证据；再次失败先取得准确资产/响应/exit，不堆相同POST。保持默认CA/精确公开发行digest，不以私有文件冒公开来源。公共download若确需改，先以真实反证说明最小影响沿原链处理，不预改共享产品/恢复账本，不扩测试或诊断平台。
 5. 必要证明：新显式继续穿过真实Resume→pending→execute走到未发生的Bootstrap、旧历史保留；实际unknown操作拒绝、GET/reopen零执行及本窗口boot一致。PM亲审spec/真实caller并独立亲验关键路径，不只看Worker PASS；未变7+14旧证据复用。
 
 本地验证后由PM经原Worker分时独占原`.22`正常接续，PM负责fresh目标/信任/Source/候选与实际控制权，产品写入由正常Controller执行，保护SSH凭据。不为上一轮唯一cause新建日志体系；本次正常原错误原件如实保存。按产品真实期限/终态观察，不以旧600次数提前drain制造失败；请求结果未知先查原Task，不盲重发或无限重试。普通明确错误自主最小修正，无须另取逐次SSH/POST许可。
@@ -46,7 +46,7 @@ Worker 是一个内聚结果：必要 provider 适配、DD 编排、生产注册
 
 PM独立亲核27表：原8Task20logs及其它25表/B/Binding/Trust、旧Run/包/key-config保持，仅新增Task1/log2；当前正常结果保存53bc，旧51968的b40d及历史未改。独立post新SSH和全部既有保护核同，Controller/driver已退出，PM keeper已释放、SourceSQL/SSH关闭、32185无listener，当前writer none。原件与亲核入口为PM assigned `.local/dd-reinstall/resume-20261026/PM-first-real-result-review.json`、`PM-post-SSH-review.json`、`PM-final-control.json`及Worker原`rootcd-minimal-resume-20261026/field-once/`。
 
-本段到首真实结果与控制交清点。下一最小动作是沿当前latest de679的**已知安装前下载失败**作正常显式继续，必要时只定位本次准确下载错误；同候选/原Node/安装/Plan不变，不回退旧Task、不重装OS、不加通用重试或诊断平台。用户自主授权持续有效，无需再问用户；下一有界区间及Role续任由直属链按DELIVERY确定，旧控制handoff不重复消费。
+上一段已到首真实结果并交清；本段直接沿当前latest de679的**已知安装前下载失败**正常显式继续，按上方新区间推进管理基础/同Node恢复。再次下载失败先取得准确资产/响应/exit再处理，不反复同样POST；不回退旧Task、不重装OS、不重复消费旧控制handoff。
 
 ### 已有事实与复用证据
 
