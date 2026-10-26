@@ -118,7 +118,7 @@
 
 恢复后一次真实双向新增(10576,40991)已准确入原B lifetime/current-cycle=(42327,123039)、history4/E，旧失败event3保留；副本重复/旧段零增明确非生产重放。正常Controller wait-system SIGTERM→显式继续四attempt无重放窄窗口已核。B167772160及产品Agent/Core运行保持，题内临时控制已交清。
 
-真正余项为正常System Cancel/confirm、changed-key及同DB-key新browser行为原件，PM不同预封输入完整独立终验，以及最终候选发行/review-merge/current/catalog/Worker生命周期。v0.1.5仍为原H0541/R825预发行；N04 start→一次1s→is-active九行及直接测试尚未进入公开资产。先复用现browser/Controller/信任入口交首真实结果，具体新安装/信任候选及新tag由必要前提和后续有界区间决定，不把局部成功作完整交付。
+4577eb6e三类browser入口已交；Worker及PM分时沿原DB/key启动正常Controller/fresh Chromium，亲跑三原Task回看和System影响确认后Cancel，六API GET、零写请求通过，Task/log/Plan/身份/Binding/Trust/B/账本保留，后台poll单列且临时控制全清。PM另用自有构建、反序回看及Debian13/API10086表单，仍不冒不同输入完整DD。原件入口见[DD当前合同](workers/dd-reinstall.md#正式-role本任区间与单写者)。真正余项为正常System confirm、真实changed-key browser，PM不同预封输入完整独立终验，以及最终候选发行/review-merge/current/catalog/Worker生命周期。v0.1.5仍为原H0541/R825预发行；N04 start→一次1s→is-active九行及直接测试尚未进入公开资产。首browser区间已到界，后续最短候选为一次不同输入PM组合场承载confirm/真实新key/新精确发行首次恢复和计量；具体新安装及新tag由后续有限区间明确，不把局部成功作完整交付。
 
 ## 已交 Controller 能力与证据
 

@@ -26,7 +26,7 @@ Worker 是一个内聚结果：必要 provider 适配、DD 编排、生产注册
 
 已验事实：204220cd真实succeeded/complete100；loopback一轮真实nonreset ΔS=(10576,40991)，正常F11精确入原B lifetime/current-cycle=(42327,123039)、history event4与E。旧失败event3(10581,0)及Root地址不合原freedom loopback规则、PM漏核前提责任和失败原件保持；unknown/partial/raw保持，副本重复/旧段零增不冒生产重放。PM已独立核原27表/12Task28logs、同Agent-Core代际及SSH保护，B167772160保留；临时httpd/Controller/client/SQL/SSH已交清，产品Agent/Core继续运行。准确原件：assigned `.local/dd-reinstall/resume-20261026/PM-loopback-contribution-review.json`及`PM-loopback-control.json`。正常Controller wait-system SIGTERM→显式继续四attempt无重放窄窗口已有原件，不新增中断矩阵。完整DD尚未accept。
 
-本段最小材料由原Worker2185在原授权 `tools/verification/dd-reinstall.browser.mjs` 新建，必要适配仅现 `dd-reinstall.py`、`dd-reinstall.example.json`，运行原件放Worker assigned `.local/dd-reinstall/browser-2934/`。PM单写全部current及本文。直接移植现 `node-recovery.browser.mjs` 的真实Chromium/网络记录/外置input-oracle/截图/关闭与 `controller-recovery.browser.mjs` 的fresh上下文模式；消费原NodeDDPanel/SystemPage、NodeOnboarding/SSHTrustConfirmation和REST，不改产品或建另一平台。输入只读，PM私有input/oracle/key/DB/seal禁止Worker读取。
+本段最小材料4577eb6e已由原Worker2185交付：新增 `tools/verification/dd-reinstall.browser.mjs` 并薄适配 `dd-reinstall.example.json`，未改 `dd-reinstall.py` 或产品，运行原件放Worker assigned `.local/dd-reinstall/browser-2934/`。PM单写全部current及本文。直接移植现 `node-recovery.browser.mjs` 的真实Chromium/网络记录/外置input-oracle/截图/关闭与 `controller-recovery.browser.mjs` 的fresh上下文模式；消费原NodeDDPanel/SystemPage、NodeOnboarding/SSHTrustConfirmation和REST，不改产品或建另一平台。输入只读，PM私有input/oracle/key/DB/seal禁止Worker读取。
 
 三类材料及证明前提：
 
@@ -35,6 +35,12 @@ Worker 是一个内聚结果：必要 provider 适配、DD 编排、生产注册
 3. `changed-key`：直接消费Nodes实际409候选、旧新指纹/地址/算法、Cancel零confirm、四字段CAS、保存后fresh test；确认本身零DD/Bootstrap/Restore。原Trust3已确认且现场key未变，旧REST记录不能变成browser证据，不人为改生产trust/key制造缺口。首段交参数化入口和真实未确认候选前提；隔离SSH/DB材料如必要须明确其只证实际UI信任机制、不是本DD现场key流程，不能冒完整accept。
 
 原Worker首次必要指令合并新PM/SUP身份、准确合同commit及有限区间。唯一现场首轮为原Source同DB/key新Controller+browser Cancel/只读回看，fresh核holders/端口/原Task与私有Plan后分时执行；不运行旧grant/旧driver的POST，不新增marker/PATCH/Push/Restore/DD resume/安装。结束正常drain、核原Task/attempt/信任/原账本与全部题内控制后交PM。PM再以独立browser动作亲核，仍不是不同输入全DD终验。
+
+本任首结果已完成：Worker一次正常Controller2340746/Chromium2340772；PM亲审后用自有clean4e289048构建（SHA256 6fcbf2d668ff173e47123328773611f5ff494aec461c0a2361e979e6d7a77c96）、Controller2356335/Chromium2356361分时亲跑。PM反序回看71f9/e2f/204220，三原HTTP九字段逐项不变，实际DOM保持Root/installation/attempt/缺失区间；新表单Debian13/API10086展示影响后Cancel。两场均六API GET、浏览器零mutating/执行POST，未运行confirm/changed-key。PM的表单差异只证明本人Cancel，私有不同输入全DD seal保持、尚未执行。
+
+两场后台F11 Updates=[]/F12 saved/applicable/complete单列；各仅5个观察/同步表变化，其余22表、12Task28logs、私有Plan、身份/Binding/Trust3/B167772160与账本42327/123039、旧event3/event4保持，26份旧Run/raw/包metadata保持。Controller/browser已正常退出，Source应用FD/32185/WALSHM及题内临时进程全清，无人工SSH连接；产品Agent/Core保运行，不要求VM idle。Worker原turn服务容量failed历史保留，原线程仅恢复交回，未重跑现场。Worker2947已明确交PM，未accept完整任务。
+
+PM亲核和全部控制原件：assigned `.local/dd-reinstall/browser-2934/PM-personal-browser-review.json`、`PM-final-control.json`、`PM-field-once/`；Worker `first-browser-readback-cancel-handback.json`。到界接续见同目录 `PM-minimum-acceptance-arrangement.md`：最短候选是一次必要的PM不同输入组合场，将confirm/真实changed-key/新精确发行首次恢复与计量合并，复用已验算法、中断与历史，不分三套全重跑。现 `dd-reinstall.py` 仅分段接缝入口，不冒完整一键驱动；必要参数适配仍用现provider。新OS/管理/Restore/发行依赖已触发复议，仅阻该下一段，本任没有执行。最终clean H/new immutable tag、独立通过、整体review/merge/current/catalog及唯一Worker生命周期仍由PM承担，下一有限区间由直属Sup明确。
 
 本轮派前fresh核Source27表与上轮交回完全相同、root应用FD空、32185无监听、WAL/SHM无遗留；证据 `.local/dd-reinstall/browser-2934/PM-first-control.json`。后续仍按实际单写者交回，不能等VM idle或停止产品Agent/Core。PM预封input/oracle保持，N04九行已实现未发行与已撤回fresh-limits建议分开，当前不发资产或整体merge。
 
