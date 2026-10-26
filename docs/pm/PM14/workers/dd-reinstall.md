@@ -18,13 +18,15 @@ Worker 是一个内聚结果：必要 provider 适配、DD 编排、生产注册
 
 唯一PM14-2184及原WORKER-PM14-2185已接至root自有环境，原Issue2184/2185、分支和唯一DraftPR2186保持；具体身份/模型/终态以统一mailbox为准。PM是文档集成者和Worker唯一管理者，不新建替代任务。原capi两端已自然交回并归档。
 
-本任由直属SUPERVISOR `root2831-after2880-confirm-and-restore` 明确；原用户自主授权与唯一链保持：
+本任由直属SUPERVISOR `root2831-after2895-restore-verification` 明确，前段首管理/Restore真实结果与控制已交清；原链和用户自主授权保持。
 
-- scope：实现原DD明确继续中新鲜确认原安装已运行Core、只补未发生管理尾段并接原同Node Restore。PM独立核关键路径后，原Worker沿正常Controller入口现场接续，交真实结果/控制，不逐次申请SSH/POST。
-- end_condition：本次新接续的管理确认及同Node Restore首真实结果、历史/限制保全和执行权交清；或具体不能合法继续的事实/缺口/提供方。再定完整DD终验，不扩任意unknown恢复。
-- review_triggers：控制/安装归属冲突，变成已有业务接管替换，历史/信任/账本/身份需改写，Agent或Restore已发生unknown且无现有合法观察路径，实现材料明显扩大或上下文不可靠。仅停受影响依赖。
+- scope：核原Restore回执→持久running状态/保留来源→当前owner运行确认→DD verify完整合同与生产读写链；修正DD字段误用，给运行确认准确原因/证据界与最短既有路径或必要修正/owner。
+- end_condition：DD消费者最小修正及关键独立证明交清，运行确认缺口有准确合同、已证/未证及可执行下一动作或具体缺证/提供方。可由同现有纯读路径解决则直接交结果；shared实现/发行/运行mutation交准确范围再定下一段。
+- review_triggers：新运行或归属冲突、历史/账本/信任/恢复语义改写、重放已完成步骤、材料明显扩大或上下文不可靠。
 
-续任依据：PM刚亲核71f9原Run/owner/Plan/进程身份与Agent未起，原Worker已交清SQL/SSH；真实caller与动作仍有原件，可直接完成本接缝，避免重建关联。依据只到本段终点，不能以完整DD未完延任。PM14集成，Bootstrap永久PM03、N04永久PM08保持。f1acd未来发行与当前已有Core接续分列，不为部署启动修正重装或换公开资产。
+本轮已核PM08 `running-state-1182.md`：sourceRevisionId只属未核实旧来源，applied写入清空；实际发行0541及当前repository/collector/运行确认源码无差异。DD verify误要求source=恢复revision，应消费applied/succeeded、requested/running及当前Core/版本/来源关联；不改Node仓库迎合消费者。产品写仅`internal/controller/dd/execute.go`及直接`execute_test.go`，其余Node恢复/N01/N07/N10只读。未知运行确认仍要求真实limits，不豁免或假写true，不自动Push/重启/重导包。
+
+续任依据：PM刚独立建立e2f4387/两Run/Restore/current snapshot及控制关联，本轮完整provider合同已定位字段冲突；原Worker保持同候选且已交清控制，能直接核两个消费接缝而不重做现场。该理由仅到本段终点，不借旧段或完整DD未完续任。PM14集成，永久owner不变。
 
 同段源码复用纠偏：固定 [Xray-install e741a4f](https://github.com/XTLS/Xray-install/blob/e741a4f56d368afbb9e5be3361b40c4552d3710d/install-release.sh) `install_startup_service_file` 使用直接Xray单配置ExecStart，`start_xray`与main使用start→一次1秒等待→is-active；源码及GPL-3.0已亲读。优先直接移植适用启动/确认片段，XUI仅适配现provider调用、固定路径/单配置与真实身份核验；实际候选`f1acd829`只改N04-F02实现及直接测试：既有runner执行start→sleep 1s→is-active，随后原exe/argv/confdir检查；inactive/命令错误保cause。env仍用于清两个confdir变量，未改单元模板或Type。完整GPL沿原件及仓库既有 `internal/controller/dd/assets/LICENSE` 保留，代码注明固定来源。真实本地包装器延后exec经公开Start路径RED同SameFile错误→GREEN，systemctl/binder为替身；PM在同候选独立跑关键测试通过。固定1秒不承诺任意慢机ready，仍不匹配就报错，不循环。最新b0d349e相同启动序列仅多实例变化，不全量升级。若不移植须指出实际输入/调用差异。现simple/env立即SameFile与上游时点不同，说明待验证实现缺口，不证明71f9当时exe身份；不预选Type修法、不造通用等待/重试器。只做足以选定实现的最小真实证明，不重装已完成OS或重新造已嵌入的reinstall安装器。
 
