@@ -537,8 +537,15 @@ func (s *Service) ResumeDDTask(ctx context.Context, taskID string, options Resum
 				if current.Attempt.ID != task.ID || current.PreviousTaskID != previous.PreviousTaskID || !reflect.DeepEqual(previous.BootstrapContinuation, &current) {
 					return contracttask.Task{}, derrors.New(derrors.CodeConflict, "the latest Bootstrap attempt and private result differ")
 				}
-				if !bootstrapAttemptDownloadFailed(r, current.Attempt, r.BootstrapContinuation.Result) {
-					return contracttask.Task{}, derrors.New(derrors.CodeConflict, "only a matching latest pre-CLI failed download permits a new Bootstrap admission")
+				unattempted := !current.Attempt.Attempted && !current.Attempt.Completed && current.Attempt.Outcome == "" && current.Attempt.StartedAt == nil && current.Attempt.CompletedAt == nil && current.Result == nil && bootstrapDownloadFailed(r)
+				if unattempted {
+					// Saved Run evidence contradicts an unattempted operation.
+					path, pathErr := s.recordPath(r.RootTaskID)
+					_, runErr := os.Stat(filepath.Join(filepath.Dir(path), "bootstrap-"+current.Attempt.ID))
+					unattempted = pathErr == nil && os.IsNotExist(runErr)
+				}
+				if !unattempted && !bootstrapAttemptDownloadFailed(r, current.Attempt, r.BootstrapContinuation.Result) {
+					return contracttask.Task{}, derrors.New(derrors.CodeConflict, "only a matching unattempted Bootstrap or pre-CLI failed download permits a new Bootstrap admission")
 				}
 				bootstrapContinuation = true
 			}

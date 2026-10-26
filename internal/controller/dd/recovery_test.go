@@ -544,7 +544,8 @@ func TestDDPreCLIResumeRestartCannotRecreatePermission(t *testing.T) {
 	f.dispatcher.Shutdown()
 	f.stopped = true
 	// A fresh domain instance has no pending even though the durable association
-	// exists. Startup/GET and an explicit second request cannot rebuild it.
+	// exists. Startup/GET cannot rebuild it; a new explicit request is tested
+	// separately as a fresh admission for the still-unattempted operation.
 	restarted, err := NewService(f.db, f.node, nil, f.node, f.release, f.remote, f.service.management, f.service.recovery, tasks.NewTaskCreator(f.store), f.store, f.dispatcher)
 	if err != nil {
 		t.Fatal(err)
@@ -558,14 +559,38 @@ func TestDDPreCLIResumeRestartCannotRecreatePermission(t *testing.T) {
 	if err := restarted.HandleTask(context.Background(), next); err == nil {
 		t.Fatal("persisted Task entered execute without pending")
 	}
-	if _, err := restarted.ResumeDDTask(context.Background(), next.ID, ResumeOptions{Confirm: true}); err == nil {
-		t.Fatal("restart/second request bypassed consumed admission")
-	}
 	if f.remote.runs != 0 || f.remote.other != 0 {
 		t.Fatal("restart executed a provider")
 	}
 	f.assertHistory()
-	t.Log("accepted request lost at process boundary remains a fact only; pending absent, startup and handler zero execution, explicit second request rejected")
+	// A real new request after reopening is a separate admission. Keep a fresh
+	// Dispatcher so a stopped queue cannot accidentally make this a negative.
+	f.entered, f.proceed, f.finished = make(chan struct{}), make(chan struct{}), make(chan struct{})
+	registry := tasks.NewHandlerRegistry()
+	f.dispatcher = tasks.NewDispatcher(tasks.NewTaskRunner(f.store, registry))
+	f.stopped = false
+	restarted.dispatcher = f.dispatcher
+	f.service = restarted
+	if err := registry.RegisterHandler(TaskKind, func(ctx context.Context, task contracttask.Task) error {
+		defer close(f.finished)
+		close(f.entered)
+		select {
+		case <-f.proceed:
+			return restarted.HandleTask(ctx, task)
+		case <-ctx.Done():
+			return ctx.Err()
+		}
+	}); err != nil {
+		t.Fatal(err)
+	}
+	f.dispatcher.Start(context.Background())
+	f.originalPrevious, _ = f.store.Get(context.Background(), next.ID)
+	_, result := runDDResumeProof(t, f)
+	if result.BootstrapContinuation == nil || !result.BootstrapContinuation.Attempt.Attempted || f.remote.runs != 1 {
+		t.Fatal("a new explicit confirmation could not advance the unattempted operation")
+	}
+	f.assertHistory()
+	t.Log("startup/GET/persisted handler zero execution; only a new explicit confirmation after reopen created a new pending and reached Bootstrap once")
 }
 
 func TestDDPreCLIResumeRechecksMembersBeforeBootstrap(t *testing.T) {
@@ -994,13 +1019,98 @@ func TestDDLatestDownloadResumeRestartDoesNotAdmit(t *testing.T) {
 	if err := reopened.HandleTask(ctx, next); err == nil {
 		t.Fatal("persisted payload entered execute")
 	}
-	if _, err := reopened.ResumeDDTask(ctx, next.ID, ResumeOptions{Confirm: true}); err == nil {
-		t.Fatal("unattempted interrupted continuation became a new request")
-	}
 	if f.remote.runs != 0 || f.remote.other != 0 {
 		t.Fatal("reopen/payload executed a provider")
 	}
 	assertDDSourceRowsRetained(t, before, ddSourceRows(t, f.db))
+}
+
+func newDDUnattemptedProof(t *testing.T) *ddPreCLIProof {
+	t.Helper()
+	f := newDDPreCLIProof(t)
+	f.r.BootstrapContinuation = &BootstrapContinuation{PreviousTaskID: f.r.RootTaskID, Attempt: Step{ID: f.r.LatestTaskID}}
+	f.r.Result.PreviousTaskID = f.r.RootTaskID
+	f.r.Result.Phase, f.r.Result.Outcome, f.r.Result.ErrorCode = "wait-system", "unknown", "dd.final_system_not_confirmed"
+	if err := f.service.save(context.Background(), f.r, 40); err != nil {
+		t.Fatal(err)
+	}
+	f.originalPrevious, _ = f.store.Get(context.Background(), f.r.LatestTaskID)
+	return f
+}
+
+func TestDDUnattemptedResumeAdvancesWithFreshConfirmation(t *testing.T) {
+	f := newDDUnattemptedProof(t)
+	// Preserve old original Run bytes independently of the unattempted latest
+	// continuation; the new request must not overwrite either old Task.
+	path, _ := f.service.recordPath(f.r.RootTaskID)
+	oldRaw := filepath.Join(filepath.Dir(path), "bootstrap-"+f.r.RootTaskID)
+	if err := os.Mkdir(oldRaw, 0700); err != nil {
+		t.Fatal(err)
+	}
+	for _, name := range []string{"stdout", "stderr", "result.json"} {
+		if err := os.WriteFile(filepath.Join(oldRaw, name), []byte("old "+name), 0600); err != nil {
+			t.Fatal(err)
+		}
+	}
+	f.r.Result.FinalSystem.BootID = "new-boot-same-installation"
+	actual, result := runDDResumeProof(t, f)
+	if actual.Status != contracttask.StatusFailed || result.PreviousTaskID != f.originalPrevious.ID || result.ErrorCode != "dd.bootstrap_not_complete" || result.FinalSystem.BootID != "new-boot-same-installation" || result.BootstrapContinuation == nil || !result.BootstrapContinuation.Attempt.Attempted || result.BootstrapContinuation.Result == nil || result.BootstrapContinuation.Result.Outcome != "unknown" || f.remote.runs != 1 {
+		t.Fatalf("unattempted latest continuation did not advance through inline Bootstrap: %+v", result)
+	}
+	f.assertHistory()
+	for _, name := range []string{"stdout", "stderr", "result.json"} {
+		raw, err := os.ReadFile(filepath.Join(oldRaw, name))
+		if err != nil || string(raw) != "old "+name {
+			t.Fatal("original Run bytes changed", err)
+		}
+	}
+	if _, err := f.service.ResumeDDTask(context.Background(), actual.ID, ResumeOptions{Confirm: true}); err == nil {
+		t.Fatal("actual unknown Bootstrap was replayed")
+	}
+	if _, err := f.service.ResumeDDTask(context.Background(), f.originalPrevious.ID, ResumeOptions{Confirm: true}); err == nil {
+		t.Fatal("old failed Task was selected instead of latest")
+	}
+	t.Log("explicit latest unattempted continuation -> fresh pending -> execute -> one inline ExecutePlan; new boot re-confirmed; original Root/Task/attempt/raw retained; actual unknown cannot replay")
+}
+
+func TestDDUnattemptedResumeRejectsExecutionEvidence(t *testing.T) {
+	for _, tc := range []struct {
+		name   string
+		mutate func(*ddPreCLIProof)
+	}{
+		{"started", func(f *ddPreCLIProof) { f.r.BootstrapContinuation.Attempt.Outcome = "started" }},
+		{"started_timestamp", func(f *ddPreCLIProof) {
+			stamp := time.Now().UTC()
+			f.r.BootstrapContinuation.Attempt.StartedAt = &stamp
+		}},
+		{"unknown_result", func(f *ddPreCLIProof) { f.r.BootstrapContinuation.Result = &bootstrap.Result{Outcome: "unknown"} }},
+		{"Run_bytes", func(f *ddPreCLIProof) {
+			path, _ := f.service.recordPath(f.r.RootTaskID)
+			dir := filepath.Join(filepath.Dir(path), "bootstrap-"+f.r.LatestTaskID)
+			if err := os.Mkdir(dir, 0700); err != nil {
+				f.t.Fatal(err)
+			}
+			if err := os.WriteFile(filepath.Join(dir, "stdout"), []byte("existing Run"), 0600); err != nil {
+				f.t.Fatal(err)
+			}
+		}},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			f := newDDUnattemptedProof(t)
+			tc.mutate(f)
+			if err := f.service.save(context.Background(), f.r, 40); err != nil {
+				t.Fatal(err)
+			}
+			before, _ := f.store.List(context.Background(), contracttask.TaskFilter{Kind: TaskKind})
+			if _, err := f.service.ResumeDDTask(context.Background(), f.r.LatestTaskID, ResumeOptions{Confirm: true}); err == nil {
+				t.Fatal("execution evidence was treated as an unattempted operation")
+			}
+			after, _ := f.store.List(context.Background(), contracttask.TaskFilter{Kind: TaskKind})
+			if !reflect.DeepEqual(before, after) || f.remote.reads != 0 || f.remote.runs != 0 || f.remote.other != 0 {
+				t.Fatal("rejected execution history created a Task or reached Node")
+			}
+		})
+	}
 }
 
 type ddArtifactTransfer struct {
