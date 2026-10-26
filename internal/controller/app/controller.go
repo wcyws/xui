@@ -17,6 +17,7 @@ import (
 	domaincoreversions "github.com/wcyws/xui/internal/controller/coreversions"
 	domaincredentials "github.com/wcyws/xui/internal/controller/credentials"
 	controllerdashboard "github.com/wcyws/xui/internal/controller/dashboard"
+	domaindd "github.com/wcyws/xui/internal/controller/dd"
 	domaindeployment "github.com/wcyws/xui/internal/controller/deployment"
 	domaindrafts "github.com/wcyws/xui/internal/controller/drafts"
 	domainexport "github.com/wcyws/xui/internal/controller/export"
@@ -87,6 +88,7 @@ type Dependencies struct {
 // StartController can close the pool at process shutdown; all other
 // dependencies remain caller owned.
 type Controller struct {
+	nodeDD                       *domaindd.Service
 	nodeRecovery                 *backup.NodeRecoveryService
 	certificates                 *domaincertificates.Service
 	proxyProber                  *telemetry.ProxyProber
@@ -164,7 +166,8 @@ func BuildController(deps Dependencies) (*Controller, error) {
 	if err := registry.RegisterHandler(domaindeployment.RelayPushTaskKind, relayDeployer.HandleTask); err != nil {
 		return nil, buildControllerError("relay_handler", err)
 	}
-	bootstrapService := domainbootstrap.NewService(nodeRepository, domainbootstrap.NewGitHubResolver(), connectionManager, domaintasks.NewTaskCreator(taskRepository), taskRepository, dispatcher)
+	nodeReleaseResolver := domainbootstrap.NewGitHubResolver()
+	bootstrapService := domainbootstrap.NewService(nodeRepository, nodeReleaseResolver, connectionManager, domaintasks.NewTaskCreator(taskRepository), taskRepository, dispatcher)
 	if err := registry.RegisterHandler(domainbootstrap.TaskKind, bootstrapService.HandleTask); err != nil {
 		return nil, buildControllerError("bootstrap_handler", err)
 	}
@@ -202,6 +205,13 @@ func BuildController(deps Dependencies) (*Controller, error) {
 	nodeRecovery := backup.NewNodeRecoveryService(deps.DB, nodeRepository, clientRepository, connectionManager, probePoller, domaintraffic.NewClientEligibilityService(trafficRepository, ledger), domaintasks.NewTaskCreator(taskRepository), taskRepository, dispatcher, relayService)
 	if err := registry.RegisterHandler(backup.NodeRestoreTaskKind, nodeRecovery.HandleTask); err != nil {
 		return nil, buildControllerError("node_restore_handler", err)
+	}
+	nodeDD, err := domaindd.NewService(deps.DB, nodeRepository, authResolver, hostKeyProvider, nodeReleaseResolver, connectionManager, bootstrapService, nodeRecovery, domaintasks.NewTaskCreator(taskRepository), taskRepository, dispatcher)
+	if err != nil {
+		return nil, buildControllerError("dd_service", err)
+	}
+	if err := registry.RegisterHandler(domaindd.TaskKind, nodeDD.HandleTask); err != nil {
+		return nil, buildControllerError("dd_handler", err)
 	}
 	proxyProber := &telemetry.ProxyProber{Repository: probeRepo, Source: productionProbeSource(exporter)}
 	nodeCards := &controllerdashboard.NodeCards{Nodes: nodeRepository, Snapshots: probeRepo, Probes: probeRepo, Candidates: productionProbeCandidates(transactor, nodeRepository, draftRepository, clientRepository)}
@@ -256,6 +266,7 @@ func BuildController(deps Dependencies) (*Controller, error) {
 	services := httpapi.Services{
 		WARP:                       domainwarp.NewService(),
 		NodeRecovery:               nodeRecovery,
+		NodeDD:                     nodeDD,
 		ControllerRecovery:         deps.ControllerRecovery,
 		Certificates:               certificateService,
 		NodeCards:                  nodeCards,
@@ -329,6 +340,7 @@ func BuildController(deps Dependencies) (*Controller, error) {
 	}
 
 	return &Controller{
+		nodeDD:       nodeDD,
 		nodeRecovery: nodeRecovery,
 		certificates: certificateService,
 		Services:     services,

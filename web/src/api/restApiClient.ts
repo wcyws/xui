@@ -16,6 +16,7 @@ import type { CloneNodeInput, CloneNodeResult } from './types';
 import type { StaticExportRequest, StaticExportResult, AllClientsExportRequest, AllClientsExportResult } from './types';
 import type { ControllerBackup, ControllerRestorePreview, ControllerEffectiveConfig } from './types';
 import type { NodeBackup, NodeRestorePreview, NodeRestoreReceipt } from './types';
+import type { NodeDDInput, NodeDDResumeInput } from './types';
 /**
  * Production same-origin REST client.
  *
@@ -830,6 +831,22 @@ class RestApiClient implements ApiClient {
   }
   bootstrapNode(nodeId: string, input: BootstrapInput): Promise<Result<TaskRecord>> {
     return onboardingRequest(`${NODES_PATH}/${encodeURIComponent(nodeId)}/bootstrap`, 'POST', (v): v is TaskRecord => { const task = parseTaskRecord(v); return task !== null && task.node_id === nodeId && task.status === 'queued'; }, input, 202);
+  }
+  ddNode(nodeId: string, input: NodeDDInput): Promise<Result<TaskRecord>> {
+    return onboardingRequest(`${NODES_PATH}/${encodeURIComponent(nodeId)}/dd`, 'POST', (v): v is TaskRecord => {
+      if (!isObject(v) || Object.keys(v).length !== 9) return false;
+      const task = parseTaskRecord(v);
+      if (!task || task.kind !== 'node.dd' || task.node_id !== nodeId || task.status !== 'queued' || !isObject(task.payload)) return false;
+      const p = task.payload, o = p.options;
+      return p.node_id === nodeId && p.root_task_id === task.id && isNonEmptyString(p.installation_id) && isObject(o) && o.confirm === true && o.os_version === input.os_version && o.target_disk === input.target_disk && isObject(o.bootstrap) && o.bootstrap.node_release === input.bootstrap.node_release && isObject(o.bootstrap.core) && o.bootstrap.core.type === input.bootstrap.core.type && o.bootstrap.core.version === input.bootstrap.core.version && o.bootstrap.core.api_address === input.bootstrap.core.api_address;
+    }, input, 202);
+  }
+  resumeNodeDD(taskId: string, input: NodeDDResumeInput): Promise<Result<TaskRecord>> {
+    return onboardingRequest(`/api/v1/tasks/${encodeURIComponent(taskId)}/dd/resume`, 'POST', (v): v is TaskRecord => {
+      if (!isObject(v) || Object.keys(v).length !== 9) return false;
+      const task = parseTaskRecord(v);
+      return task !== null && task.kind === 'node.dd' && task.status === 'queued' && isObject(task.payload) && task.payload.node_id === task.node_id && task.payload.previous_task_id === taskId && isNonEmptyString(task.payload.root_task_id) && isNonEmptyString(task.payload.installation_id);
+    }, input, 202);
   }
 
   getNodeQuota(id: string): Promise<Result<NodeQuotaPolicy>> { return policyRequest('nodes', id, isNodeQuota); }

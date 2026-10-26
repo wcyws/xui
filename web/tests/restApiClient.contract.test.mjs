@@ -11,6 +11,32 @@ const vite = await createServer({
 try {
   const { restApiClient } = await vite.ssrLoadModule('/src/api/restApiClient.ts?contract-test');
   {
+    const calls = [], nodeId = 'dd/exact %2F', timestamp = '2026-10-24T00:00:00Z';
+    const input = { os_version: '13', target_disk: '/dev/vda', bootstrap: { node_release: 'v0.1.5', core: { type: 'xray', version: '26.9.9', api_address: '127.0.0.1:10085' } }, confirm: true };
+    const task = { id: 'dd-task', node_id: nodeId, kind: 'node.dd', status: 'queued', phase: 'capture', progress: 0, payload: { node_id: nodeId, root_task_id: 'dd-task', installation_id: 'dd-installation', options: input }, created_at: timestamp, updated_at: timestamp };
+    const respond = (data, status = 202) => { globalThis.fetch = async (...args) => { calls.push(args); return new Response(JSON.stringify({ ok: true, request_id: 'dd-response', data }), { status }); }; };
+    respond(task); assert.deepEqual(await restApiClient.ddNode(nodeId, input), { ok: true, value: task });
+    assert.equal(calls.at(-1)[0], '/api/v1/nodes/dd%2Fexact%20%252F/dd'); assert.deepEqual(JSON.parse(calls.at(-1)[1].body), input);
+    for (const changed of [{ ...task, kind: 'node.bootstrap' }, { ...task, node_id: 'other' }, { ...task, extra: true }, { ...task, payload: { ...task.payload, root_task_id: 'other' } }, { ...task, payload: { ...task.payload, options: { ...input, target_disk: '/dev/other' } } }]) {
+      const before = calls.length; respond(changed); assert.equal((await restApiClient.ddNode(nodeId, input)).ok, false); assert.equal(calls.length, before + 1);
+    }
+    const linked = { ...task, id: 'dd-resumed', payload: { ...task.payload, previous_task_id: 'old /dd' } };
+    for (const resume of [{ confirm: true }, { confirm: true, continue_without_backup: true }]) {
+      respond(linked); assert.deepEqual(await restApiClient.resumeNodeDD('old /dd', resume), { ok: true, value: linked });
+      assert.equal(calls.at(-1)[0], '/api/v1/tasks/old%20%2Fdd/dd/resume'); assert.deepEqual(JSON.parse(calls.at(-1)[1].body), resume);
+    }
+    respond({ ...linked, payload: { ...linked.payload, previous_task_id: 'other' } }); assert.equal((await restApiClient.resumeNodeDD('old /dd', { confirm: true })).ok, false);
+    respond(task, 200); assert.equal((await restApiClient.ddNode(nodeId, input)).ok, false);
+    const before = calls.length;
+    globalThis.fetch = async (...args) => { calls.push(args); throw new Error('private raw transport cause'); };
+    const unknown = await restApiClient.ddNode(nodeId, input); assert.equal(unknown.ok, false); assert.equal(calls.length, before + 1); assert.ok(!JSON.stringify(unknown).includes('private raw transport cause'));
+    const { unavailableApiClient } = await vite.ssrLoadModule('/src/api/unavailableApiClient.ts');
+    const { mockApiClient } = await vite.ssrLoadModule('/src/api/mockApiClient.ts');
+    for (const client of [unavailableApiClient, mockApiClient]) {
+      assert.equal((await client.ddNode(nodeId, input)).ok, false); assert.equal((await client.resumeNodeDD('old /dd', { confirm: true })).ok, false);
+    }
+  }
+  {
     const signal = new AbortController().signal, calls = [];
     const account = { device_id: 'device /?', access_token: ' token ', private_key: ' private ', license_key: '', client_id: 'AQID' };
     const parameters = { account, wireguard: { private_key: account.private_key, addresses: ['172.16.0.8/32'],

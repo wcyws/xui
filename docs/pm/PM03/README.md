@@ -99,7 +99,7 @@
 
 - [#2165 已有Node Core安装](../PM07/workers/normal-core-update.md#httptasknode-安装)复用原authenticated/trust C05-F04 Run（stdin及完整分离stdout/stderr回包，非实时RunStream sink）与一次Task Dispatcher，private frozen plan经stdin交本题 `xnode core install --json`；native架构在Node自下载固定官方archive、执行前校验。安装不更新CLI/Agent、不Stop/Save/Push；旧command不支持与反馈/receipt失配按真实阶段失败/partial/unknown保留。正常Node须先有本题正常release脚本构建的CLI/Agent；PM用该正式产物独立核真实stdin/SSH exit0与原Task生产链，旧端unsupported和unknown不重放边界保持。
 
-- Bootstrap二进制由节点自行下载并校验，按已决 `amd64`/`arm64` 产物选择；PM01提供构建产物，PM03通过远程命令执行节点侧下载/校验，不将SFTP上传改为Bootstrap主流程。
+- Bootstrap二进制由节点自行下载并校验，按已决 `amd64`/`arm64` 产物选择；PM01提供构建产物，PM03通过远程命令执行节点侧下载/校验，不将SFTP上传改为Bootstrap主流程。 [#2184当前最小下载前提](workers/bootstrap-managed-node.md#3-可信资产与正式发行次序)在原环境/安装冲突/staging检查后、第一固定资产下载前检查curl与默认HTTPS CA库，两者齐备零APT，任一缺失仅一次Debian apt-get update/install curl ca-certificates；stderr保存包管理输出，已知失败原download阶段单安全receipt停止，未知与不重放/HTTPS-digest边界保持。PM14 integrating沿唯一PR2186维护本次下载接缝与证明，永久owner PM03不变。
 
 - Bootstrap只完成节点接管和运行基础，配置由中心保存并经 PM07显式 Push；SSH/SFTP是传输，不反向把节点手工配置合并回中心。
 - 断连要保留真实执行结果或未知状态；上层用 PM09读取实际运行配置标识核对，不能把传输成功当应用成功，也不自动重放危险操作。
@@ -112,6 +112,8 @@
 PM已在隔离Debian12 amd64真实systemd验证公共[v0.1.2正式发行](https://github.com/wcyws/xui-releases/releases/tag/v0.1.2)的真实HTTP→下载→安装→managed终态，以及之后显式Draft/Client/Binding/A/B→原Push applied接续。两架构编译/选asset，实跑仅amd64。首次管理不生成业务Draft/A/B或revision、不Push，缺source仍unavailable；既有未知安装不覆盖，安全停止态同plan重试保原counter，启动后未知不重放。正式Worker及产品merge/资源生命周期精确状态取Issue终包，不以构建或202推定完成。
 
 权限纠偏已由[#1815](workers/bootstrap-cli-mode.md)/PR1816补齐：[v0.1.3正式发行](https://github.com/wcyws/xui-releases/releases/tag/v0.1.3)在同次真实HTTP/systemd验收中逐项断言CLI/Agent/Core0755、配置0600及managed终态。仅新建CLI显式chmod，原Push证明复用。v0.1.2在umask077下CLI0700及PM合并后才发现权限遗漏的事实保留；旧版本资产不变，未增加已有安装修权限能力。
+
+[#2184 DD](../PM14/workers/dd-reinstall.md)已接私有两固定Core版本plan与原Task内联ExecutePlan；原安装Core在精确unknown时，经原锁内fresh归属/代际/配置确认后只完成未执行的Agent管理尾段，不重放Core启动、不改旧unknown。纯renderer与自有两unit0644边界见[本合同](workers/bootstrap-managed-node.md#2-初始输入与唯一来源采用现-compiler-的空业务-typed-输入)，公共Bootstrap仍严格26.7.28。DD采用同[v0.1.6正式发行六资产](https://github.com/wcyws/xui-releases/releases/tag/v0.1.6)，Hccb31c88/Rf155ad28；正常最终系统、匹配管理和Restore首次B0已有PM独立证明，完整证据与发行/合并/生命周期记录只取DD任务，不由managed单项推完整交付。
 
 ## 当前状态
 

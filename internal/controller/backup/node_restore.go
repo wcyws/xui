@@ -55,13 +55,63 @@ func (s *NodeRecoveryService) HandleTask(ctx context.Context, task contracttask.
 	if !ok {
 		return s.nodeInterrupted(ctx, task)
 	}
-	u := input.(*nodeUpload)
+	_, err := s.executeRestore(ctx, *task.NodeID, task.ID, input.(*nodeUpload), nil, func(result NodeRestoreResult) error {
+		return s.persistNodeRestore(ctx, task.ID, result)
+	})
+	return err
+}
+
+// ExecuteRestore is the DD handler's synchronous entry. Every invocation must
+// come from that handler's fresh in-memory admission, never a persisted Task.
+// It stages and previews the same original package, then uses the original
+// prepare/alignment/import execution below without enqueueing a child Task.
+func (s *NodeRecoveryService) ExecuteRestore(ctx context.Context, nodeID, restoreID string, input io.Reader, save func(NodeRestoreResult) error) (NodeRestoreResult, error) {
+	u, err := s.stageNode(ctx, nodeID, input)
+	if err != nil {
+		return NodeRestoreResult{}, err
+	}
+	return s.executeRestore(ctx, nodeID, restoreID, u, nil, save)
+}
+
+// ExecutePreparedRestore consumes the original preparation/alignment under a
+// fresh DD admission whose import has never been attempted. A prepared Node
+// receipt confirms the original candidate is retained; every advanced/unknown
+// receipt stays read-only. Public node.restore admission is unchanged.
+func (s *NodeRecoveryService) ExecutePreparedRestore(ctx context.Context, nodeID, restoreID string, input io.Reader, original NodeRestoreResult, save func(NodeRestoreResult) error) (NodeRestoreResult, error) {
+	prep, basis := original.Preparation, original.Alignment
+	if prep == nil || basis == nil || original.Installed != nil || original.NodeID != nodeID || original.Source.TargetNodeID != nodeID || prep.RestoreID != restoreID || prep.NodeID != nodeID || prep.PackageSHA256 != original.Source.PackageSHA256 || basis.RestoreID != restoreID || basis.NodeID != nodeID || basis.PackageSHA256 != prep.PackageSHA256 {
+		return original, errors.New("original Node preparation/alignment association is unavailable")
+	}
+	receipt, err := s.ReadRestoreReceipt(ctx, nodeID, restoreID, prep.PackageSHA256)
+	if err != nil {
+		return original, err
+	}
+	// Match the original Node import's persisted-receipt condition. Its
+	// preparation/candidate validation and install semantics remain authoritative.
+	if receipt.Outcome != "prepared" || receipt.DatabaseInstalled {
+		return original, errors.New("original Node restore is not confirmed prepared before its first import")
+	}
+	u, err := s.stageNode(ctx, nodeID, input)
+	if err != nil {
+		return original, err
+	}
+	if u.preview.PackageSHA256 != prep.PackageSHA256 {
+		return original, errors.Join(errors.New("original prepared Node package differs"), s.cleanupNodeUpload(ctx, nodeID, u))
+	}
+	return s.executeRestore(ctx, nodeID, restoreID, u, &original, save)
+}
+
+func (s *NodeRecoveryService) executeRestore(ctx context.Context, nodeID, restoreID string, u *nodeUpload, prepared *NodeRestoreResult, save func(NodeRestoreResult) error) (NodeRestoreResult, error) {
 	// Once accepted, original inputs and failure material remain private and
 	// retained. No later Task payload can reconstruct this destructive admission.
-	result := NodeRestoreResult{NodeID: *task.NodeID, Outcome: "preparing", Source: u.preview, Contributions: []traffic.ContributionIngestResult{}}
-	persist := func() error { return s.persistNodeRestore(ctx, task.ID, result) }
+	result := NodeRestoreResult{NodeID: nodeID, Outcome: "preparing", Source: u.preview, Contributions: []traffic.ContributionIngestResult{}}
+	if prepared != nil {
+		result = *prepared
+		result.Outcome, result.ErrorCode = "alignment", ""
+	}
+	persist := func() error { return save(result) }
 	if err := persist(); err != nil {
-		return err
+		return result, err
 	}
 	err := s.poller.WithRecovery(ctx, func() error {
 		if err := s.verifyMembers(ctx, result.NodeID, u.pack.Manifest.Members, u.pack.Manifest.Services); err != nil {
@@ -69,62 +119,67 @@ func (s *NodeRecoveryService) HandleTask(ctx context.Context, task contracttask.
 			result.ErrorCode = "node.restore_identity_changed"
 			return err
 		}
-		// Current SSH/Agent observations are useful when available, but a genuine
-		// disaster is not refused merely because the old Agent/DB cannot be read.
-		observation, readErr := telemetry.ReadNodeSnapshot(ctx, s.ssh, result.NodeID)
-		if readErr == nil && observation.Traffic.Error == nil {
-			if observation.Traffic.Value.NodeID != result.NodeID {
-				return errors.New("current Node identity differs")
+		if prepared == nil {
+			// Current SSH/Agent observations are useful when available, but a genuine
+			// disaster is not refused merely because the old Agent/DB cannot be read.
+			observation, readErr := telemetry.ReadNodeSnapshot(ctx, s.ssh, result.NodeID)
+			if readErr == nil && observation.Traffic.Error == nil {
+				if observation.Traffic.Value.NodeID != result.NodeID {
+					return errors.New("current Node identity differs")
+				}
+				booked, err := s.ledger.IngestClientContributions(ctx, observation.Traffic.Value)
+				if err != nil {
+					return err
+				}
+				result.Contributions = append(result.Contributions, booked)
 			}
-			booked, err := s.ledger.IngestClientContributions(ctx, observation.Traffic.Value)
+			var prep command.StatePreparation
+			cmd := "xnode state prepare --json --id " + nodeShellQuote(restoreID) + " --file " + nodeShellQuote(u.remotePath)
+			output, runErr := s.ssh.RunStream(ctx, result.NodeID, cmd, func(sshtransport.Stream, []byte) error { return nil })
+			parseErr := decodeNodeState(output.Stdout, &prep)
+			if runErr != nil || output.ExitCode != 0 || parseErr != nil {
+				result.Outcome = "unknown"
+				result.ErrorCode = "node.restore_prepare_unknown"
+				return errors.Join(runErr, parseErr, errors.New("Node preparation not confirmed"))
+			}
+			if prep.RestoreID != restoreID || prep.NodeID != result.NodeID || prep.PackageSHA256 != u.preview.PackageSHA256 {
+				return errors.New("Node preparation association differs")
+			}
+			result.Preparation = &prep
+			result.Outcome = "alignment"
+			if err := persist(); err != nil {
+				return err
+			}
+			for _, snapshot := range []contracttraffic.TrafficContributionSnapshot{prep.Package, prep.Start} {
+				if snapshot.NodeID != result.NodeID {
+					return errors.New("Node recovery snapshot identity differs")
+				}
+				booked, err := s.ledger.IngestClientContributions(ctx, snapshot)
+				if err != nil {
+					return err
+				}
+				result.Contributions = append(result.Contributions, booked)
+			}
+			if prep.Current != nil {
+				booked, err := s.ledger.IngestClientContributions(ctx, *prep.Current)
+				if err != nil {
+					return err
+				}
+				result.Contributions = append(result.Contributions, booked)
+			}
+			basis, err := s.ledger.PrepareNodeRestoreBasis(ctx, restoreID, prep.PackageSHA256, prep.Start)
 			if err != nil {
 				return err
 			}
-			result.Contributions = append(result.Contributions, booked)
+			result.Alignment = &basis
 		}
-		var prep command.StatePreparation
-		cmd := "xnode state prepare --json --id " + nodeShellQuote(task.ID) + " --file " + nodeShellQuote(u.remotePath)
-		output, runErr := s.ssh.RunStream(ctx, result.NodeID, cmd, func(sshtransport.Stream, []byte) error { return nil })
-		parseErr := decodeNodeState(output.Stdout, &prep)
-		if runErr != nil || output.ExitCode != 0 || parseErr != nil {
-			result.Outcome = "unknown"
-			result.ErrorCode = "node.restore_prepare_unknown"
-			return errors.Join(runErr, parseErr, errors.New("Node preparation not confirmed"))
-		}
-		if prep.RestoreID != task.ID || prep.NodeID != result.NodeID || prep.PackageSHA256 != u.preview.PackageSHA256 {
-			return errors.New("Node preparation association differs")
-		}
-		result.Preparation = &prep
-		result.Outcome = "alignment"
-		if err := persist(); err != nil {
-			return err
-		}
-		for _, snapshot := range []contracttraffic.TrafficContributionSnapshot{prep.Package, prep.Start} {
-			if snapshot.NodeID != result.NodeID {
-				return errors.New("Node recovery snapshot identity differs")
-			}
-			booked, err := s.ledger.IngestClientContributions(ctx, snapshot)
-			if err != nil {
-				return err
-			}
-			result.Contributions = append(result.Contributions, booked)
-		}
-		if prep.Current != nil {
-			booked, err := s.ledger.IngestClientContributions(ctx, *prep.Current)
-			if err != nil {
-				return err
-			}
-			result.Contributions = append(result.Contributions, booked)
-		}
-		basis, err := s.ledger.PrepareNodeRestoreBasis(ctx, task.ID, prep.PackageSHA256, prep.Start)
-		if err != nil {
-			return err
-		}
-		result.Alignment = &basis
+		// A continuation retains the original booked contributions and exact
+		// basis (including EstablishedAt); it never prepares or ingests again.
+		prep, basis := *result.Preparation, *result.Alignment
 		if err := s.verifyMembers(ctx, result.NodeID, u.pack.Manifest.Members, u.pack.Manifest.Services); err != nil {
 			return err
 		}
-		plan := command.StateImportPlan{RestoreID: task.ID, NodeID: result.NodeID, PackageSHA256: prep.PackageSHA256, Basis: basis, Eligibilities: []policy.ReceivedEligibility{}}
+		plan := command.StateImportPlan{RestoreID: restoreID, NodeID: result.NodeID, PackageSHA256: prep.PackageSHA256, Basis: basis, Eligibilities: []policy.ReceivedEligibility{}}
 		seen := map[string]bool{}
 		for _, member := range u.pack.Manifest.Members {
 			if seen[member.ClientID] {
@@ -154,21 +209,21 @@ func (s *NodeRecoveryService) HandleTask(ctx context.Context, task contracttask.
 		if err := persist(); err != nil {
 			return err
 		}
-		output, runErr = s.ssh.RunStream(ctx, result.NodeID, "xnode state import --json < "+nodeShellQuote(remotePlan), func(sshtransport.Stream, []byte) error { return nil })
+		output, runErr := s.ssh.RunStream(ctx, result.NodeID, "xnode state import --json < "+nodeShellQuote(remotePlan), func(sshtransport.Stream, []byte) error { return nil })
 		var installed command.StateRestoreResult
-		parseErr = decodeNodeState(output.Stdout, &installed)
+		parseErr := decodeNodeState(output.Stdout, &installed)
 		if parseErr != nil || runErr != nil || output.ExitCode != 0 {
 			// A single bounded read of the original ID can settle a lost response.
 			// There is no import retry, including after a process interruption.
 			observeCtx, cancel := context.WithTimeout(context.WithoutCancel(ctx), 5*time.Second)
 			defer cancel()
-			if err := s.run(observeCtx, result.NodeID, "xnode state status --json --id "+nodeShellQuote(task.ID), &installed); err != nil {
+			if err := s.run(observeCtx, result.NodeID, "xnode state status --json --id "+nodeShellQuote(restoreID), &installed); err != nil {
 				result.Outcome = "unknown"
 				result.ErrorCode = "node.restore_result_unknown"
 				return errors.Join(runErr, parseErr, err)
 			}
 		}
-		if installed.RestoreID != task.ID || installed.NodeID != result.NodeID || installed.PackageSHA256 != prep.PackageSHA256 {
+		if installed.RestoreID != restoreID || installed.NodeID != result.NodeID || installed.PackageSHA256 != prep.PackageSHA256 {
 			return errors.New("Node restore result association differs")
 		}
 		result.Installed = &installed
@@ -188,7 +243,7 @@ func (s *NodeRecoveryService) HandleTask(ctx context.Context, task contracttask.
 			result.Outcome = "unknown"
 		}
 	}
-	return errors.Join(err, persist())
+	return result, errors.Join(err, persist())
 }
 func (s *NodeRecoveryService) persistNodeRestore(ctx context.Context, id string, result NodeRestoreResult) error {
 	raw, err := json.Marshal(result)
@@ -215,9 +270,15 @@ func (s *NodeRecoveryService) ReadNodeRestore(ctx context.Context, nodeID, taskI
 	if err := json.Unmarshal(task.Payload, &original); err != nil {
 		return command.StateRestoreResult{}, err
 	}
+	return s.ReadRestoreReceipt(ctx, nodeID, taskID, original.Source.PackageSHA256)
+}
+
+// ReadRestoreReceipt observes the exact DD-associated original operation. It
+// never prepares or imports state, and the expected package remains explicit.
+func (s *NodeRecoveryService) ReadRestoreReceipt(ctx context.Context, nodeID, restoreID, packageSHA256 string) (command.StateRestoreResult, error) {
 	var receipt command.StateRestoreResult
-	err = s.run(ctx, nodeID, "xnode state status --json --id "+nodeShellQuote(taskID), &receipt)
-	if err == nil && (receipt.RestoreID != taskID || receipt.NodeID != nodeID || receipt.PackageSHA256 != original.Source.PackageSHA256) {
+	err := s.run(ctx, nodeID, "xnode state status --json --id "+nodeShellQuote(restoreID), &receipt)
+	if err == nil && (receipt.RestoreID != restoreID || receipt.NodeID != nodeID || receipt.PackageSHA256 != packageSHA256) {
 		err = errors.New("Node restore result association differs")
 	}
 	return receipt, err

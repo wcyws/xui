@@ -55,6 +55,8 @@ PM03 README当前合同；PM00 README当前领域合同/Task；PM01 README当前
 
 C07-F01的私有冻结 plan：NodeID；精确Node release tag/解析commit/release ID及两架构xnode/Agent asset ID、URL、SHA256；Core type/version、两架构官方asset/digest；显式API；同次Compiled.JSON及其SHA256；由同次Core/API生成的canonical Agent JSON；生产固定路径。冻结后本Task不重选版本/重编译，也不在执行中重新读取可变release元数据改变目标。
 
+[#2184 DD私有消费](../../PM14/workers/dd-reinstall.md)使用 `BuildReinstallPlan` 接受现已支持的26.7.28/26.9.9及精确公开Node发行，不接受public `retry_of`。原公共 `ParseOptions` / `BuildBootstrapPlan` 请求仍严格26.7.28。DD先用完整原包核CLI/Agent/Core、canonical AgentConfig及固定依赖，纯 `install.RenderXrayUnit` 复用原模板/转义/绝对路径校验比较unit，预检不调用Bind写盘或systemd。`ExecutePlan` 在caller新鲜准入后内联执行同一下载/安装/验证体，由原DD Task保存事实，不创建等待单Dispatcher的子Task；持久payload不构成执行许可。本次 `bootstrap-managed` 仅对已拥有且实际生成的Agent/Xray两unit保证原0644合同；不改共享installer/global umask、旧init/fallback、已有安装或恢复 `ValidateTarget`。
+
 最短生成链由PM03持有caller，PM05/06现provider不改算法：
 
 ```text
@@ -101,6 +103,9 @@ Xray不自己编译；采用官方 `XTLS/Xray-core v26.7.28`，本次fresh API�
 
 远端下载步骤由C07-F03通过原SSH Run下发固定脚本和冻结manifest；脚本`uname -m`自行映射x86_64/amd64、aarch64/arm64，其他架构下载前拒绝。只在本次私有staging下载，完整文件sha256匹配后才chmod/执行/安装；不curl|sh，不让Controller SFTP上传二进制。下载/架构/asset/digest/安装失败各返回安全阶段事实；C07-F07的配置JSON经C05-F04 Run的stdin传（补该双端edge）；C07-F06显式Core/API flags仍可沿原RunStream。原通用SFTP保留但不是此二进制链。
 
+[#2184 当前最小下载前提](../../PM14/workers/dd-reinstall.md#原正常下载前提与已核一轮结果)由integrating PM14沿唯一PR2186维护，永久Bootstrap owner PM03保持。正常downloadScript在原root/Debian12|13/native arch/systemd/安装冲突和私有staging检查后、第一固定资产下载前检查curl与默认 `/etc/ssl/certs/ca-certificates.crt` 非空；两者齐备零APT，任一缺失只一次 `apt-get update` 与 `DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends curl ca-certificates`。包管理器输出去stderr，已知准备失败在原download阶段返回单个安全 `download_dependency_failed` 回执并停止，零资产下载/安装；未知SSH/坏receipt仍unknown，不自动重试。原2740段已按[#2184冻结](../../PM14/workers/dd-reinstall.md#当前2740-http11与最新可信失败接续)在现curl生成点固定 `--http1.1`，三个精确资产与普通Bootstrap同样使用HTTP/1.1；固定HTTPS/redirect/defaultCA、原URL和asset/digest逐件执行前校验、公开输入/版本/owner/retry/安全结果及安装/健康/不重放保持。无内部retry/fallback/新配置；实现与关键证明/现场状态只取该DD current，不把本条当新现场grant。PM2622 fresh同最终系统实见两者均缺、APT禁推荐只装curl不补CA库；此CA包是同固定HTTPS的真实下载前提，只消费curl/默认CA库，不增加unzip/rdisc6、公共输入、平台或共享执行语义；本地正常链证明、现场实际准备/来源和完整DD结果分别记，不能以手工预装后的成功冒产品链已补齐。
+
+
 ## 4. 安装、权限、启动、健康与已有节点
 
 生产路径采用现布局：`/usr/local/bin/xnode`、`/usr/local/bin/xnode-agent`、`/etc/xui/agent/config.json`、`/var/lib/xui/state.db`、`/run/xui/agent.sock`；新Core版本目录`/opt/xui/cores/xray/<version>/xray`，唯一配置`/etc/xui/core/config.json`。路径是安装细节不是用户可切换slot；后续Push从实际loaded binding取路径。新建配置0600、二进制0755、unit0644，持久/运行目录按现layout；不递归chown已有业务目录。
@@ -119,6 +124,8 @@ canonical writer必须在Agent首次启动前完成；Core健康必须在本次C
 - 中断发生在启动/可能运行之后或回执丢失，原Task标unknown/failed。新查询只返回现场事实，不能从文件/PID/旧marker升格成功，也不能为了重建证明自动restart。该危险状态不自动重放；显式重新发同请求也先拒绝mutation并说明未知位置。安全重试目标覆盖下载、校验及已证明停止状态下的安装续作，**不承诺任意中断均可自动恢复**。需要替换未知业务安装的请求才是后继具体接管裁决，本任务不预授权。
 - 首次公开InitNode的可证明新建counter原样复用；`initial_counter.go`默认只读依赖。上述Bootstrap前置冲突门槛不改变旧公开InitNode既有库成功合同，不新增已有counter gate。A/Bmetadata/raw-effective优先、内容ID不排序、同owner、账本和已知限制均不变。
 
+[#2184原DD明确继续](../../PM14/workers/dd-reinstall.md#原安装core确认与未执行管理尾段合同)另有同原owner的既有Core新鲜确认与未执行尾段组合；不调用本节首装/retry体、不清Started、不重启Core，普通Bootstrap unknown拒重放保持。精确范围与caller由PM14同PR集成，永久PM03不变。
+
 ## 5. 管理成功的证据与健康公共合同
 
 N01-F04/N02-F07当前provider在DB/core probe error时partial+error；RunAgent未注册health，CLI无health。目标是**查询完成可返回unhealthy，不能把unhealthy变成Bootstrap成功**。
@@ -129,6 +136,8 @@ N01-F04/N02-F07当前provider在DB/core probe error时partial+error；RunAgent�
 - snapshot复用现五段，不更改schema。traffic段由同库Meta NodeID装配，核其NodeID与请求一致、准确Node counter初值可读；Xray段核本次版本/运行/管理listener和明确Unavailable；health DB/core均true。running_config无业务revision、certificate缺PEM允许原真实unavailable，不伪填空ready，不强求无关五段全绿。
 - 初始Core/API启动与健康是“管理接管完成”，不代表已Push或业务限制Complete。结果中不写fake running/applied revision，不给PM09 Dashboard UpsertLatest造online/ready。无source自治依然unavailable；health也不返回日常计量ready的假字段。
 - 在回执完整且全部本次事实配对时，C07-F08才让Task outcome=`managed`；管理成功仅本次Task result，不向无managed字段的Node表新增便利布尔值。SSH中断/截断/错NodeID/health false/执行部分结果都不成功。丢回执可额外一次真实只读health/snapshot作观察，但仍unknown，不扩大PM09全业务revision收敛。
+
+DD上述确认模式以本次真实进程/安装归属确认和随后实际Agent/health/snapshot为新的管理结果，区分本次确认与首次core-started，原unknown不改成功；共同身份/配置/健康/快照及窗口校验保持。不能只豁免一个action或复用旧成功字段，完整成功条件只取[DD owning合同](../../PM14/workers/dd-reinstall.md#原安装core确认与未执行管理尾段合同)。
 
 ## 6. HTTP、Task注册与终态
 

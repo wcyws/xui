@@ -106,6 +106,117 @@ func (s *NodeRecoveryService) BackupNode(ctx context.Context, id string) (artifa
 	})
 	return artifact, err
 }
+
+// NodeFreezeResult is the private CLI receipt consumed by DD. Path is only a
+// private SSH download source; it must not be copied into an HTTP Task result.
+type NodeFreezeResult struct {
+	OperationID            string     `json:"operation_id"`
+	NodeID                 string     `json:"node_id"`
+	SourcePackageSHA256    string     `json:"source_package_sha256"`
+	PackageSHA256          string     `json:"package_sha256,omitempty"`
+	Phase                  string     `json:"phase"`
+	Outcome                string     `json:"outcome"`
+	Path                   string     `json:"path,omitempty"`
+	CutAt                  *time.Time `json:"cut_at,omitempty"`
+	CoreStoppedAt          *time.Time `json:"core_stopped_at,omitempty"`
+	CertificateJobsDrained bool       `json:"certificate_jobs_drained"`
+	AgentPIDBefore         int        `json:"agent_pid_before"`
+	AgentStopped           bool       `json:"agent_stopped"`
+	HandlersDrained        bool       `json:"handlers_drained"`
+	OwnerDrained           bool       `json:"owner_drained"`
+	DatabaseClosed         bool       `json:"database_closed"`
+	ErrorCode              string     `json:"error_code,omitempty"`
+}
+
+// FreezeNode is called only by a freshly admitted DD execution. It uses the
+// existing pollMu once and never enqueues or waits for a child Task. The exact
+// uploaded early package and CLI request/capture originals survive failure.
+func (s *NodeRecoveryService) FreezeNode(ctx context.Context, nodeID, operationID, sourceFile string, save func(NodeFreezeResult) error) (result NodeFreezeResult, err error) {
+	err = s.poller.WithRecovery(ctx, func() (err error) {
+		input, err := os.Open(sourceFile)
+		if err != nil {
+			return err
+		}
+		u, stageErr := s.stageNode(ctx, nodeID, input)
+		err = errors.Join(stageErr, input.Close())
+		if err != nil {
+			return err
+		}
+		defer func() { err = errors.Join(err, u.cleanup()) }() // retain the remote original for this attempt
+		result = NodeFreezeResult{OperationID: operationID, NodeID: nodeID, SourcePackageSHA256: u.preview.PackageSHA256, Phase: "capture", Outcome: "unknown"}
+		if err = save(result); err != nil {
+			return err
+		}
+		cmd := "xnode state dd-freeze --json --id " + nodeShellQuote(operationID) + " --file " + nodeShellQuote(u.remotePath)
+		var receipt NodeFreezeResult
+		runErr := s.run(ctx, nodeID, cmd, &receipt)
+		if runErr != nil {
+			// The freeze request may have completed. Observe that same ID once;
+			// neither a lost reply nor an unavailable receipt permits a replay.
+			read, readErr := s.ReadNodeFreeze(ctx, nodeID, operationID, result.SourcePackageSHA256)
+			if readErr != nil {
+				return errors.Join(runErr, readErr)
+			}
+			receipt = read
+		}
+		if receipt.OperationID != operationID || receipt.NodeID != nodeID || receipt.SourcePackageSHA256 != result.SourcePackageSHA256 {
+			return errors.New("DD freeze receipt association differs")
+		}
+		result = receipt
+		if err = save(result); err != nil {
+			return err
+		}
+		return result.ValidateFrozen()
+	})
+	return result, err
+}
+
+// ReadNodeFreeze only reads the exact original CLI receipt; no export, prepare,
+// writer, cleanup, service action or import is reachable through this method.
+func (s *NodeRecoveryService) ReadNodeFreeze(ctx context.Context, nodeID, operationID, sourceSHA256 string) (result NodeFreezeResult, err error) {
+	err = s.run(ctx, nodeID, "xnode state dd-freeze-status --json --id "+nodeShellQuote(operationID), &result)
+	if err != nil {
+		return result, err
+	}
+	if result.OperationID != operationID || result.NodeID != nodeID || result.SourcePackageSHA256 != sourceSHA256 {
+		return NodeFreezeResult{}, errors.New("DD freeze original association differs")
+	}
+	return result, nil
+}
+
+func (result NodeFreezeResult) ValidateFrozen() error {
+	if result.Outcome != "frozen" || result.Phase != "complete" || !filepath.IsAbs(result.Path) || len(result.PackageSHA256) != 64 || result.CutAt == nil || result.CutAt.IsZero() || result.CoreStoppedAt == nil || result.CoreStoppedAt.IsZero() || !result.CertificateJobsDrained || result.AgentPIDBefore <= 0 || !result.AgentStopped || !result.HandlersDrained || !result.OwnerDrained || !result.DatabaseClosed {
+		return errors.New("final complete package and original Agent stop are not confirmed")
+	}
+	return nil
+}
+
+// DownloadFrozenNode retrieves an already completed original archive. The DD
+// caller owns its private destination and must bind the verified complete
+// package to its management plan before any installer or boot step.
+func (s *NodeRecoveryService) DownloadFrozenNode(ctx context.Context, result NodeFreezeResult, destination string) error {
+	if err := result.ValidateFrozen(); err != nil {
+		return err
+	}
+	f, err := os.OpenFile(destination, os.O_WRONLY|os.O_CREATE|os.O_EXCL, 0600)
+	if err != nil {
+		return err
+	}
+	if err := f.Close(); err != nil {
+		return err
+	}
+	if _, err := s.ssh.Download(ctx, result.NodeID, result.Path, destination); err != nil {
+		return err
+	}
+	digest, err := fileSHA256(ctx, destination)
+	if err != nil {
+		return err
+	}
+	if digest != result.PackageSHA256 {
+		return errors.New("downloaded final DD package digest differs")
+	}
+	return nil
+}
 func (s *NodeRecoveryService) PreviewNodeRestore(ctx context.Context, id string, input io.Reader) (preview NodeRestorePreview, err error) {
 	u, err := s.stageNode(ctx, id, input)
 	if err != nil {
@@ -238,6 +349,12 @@ func (s *NodeRecoveryService) verifyMembers(ctx context.Context, nodeID string, 
 		return s.services.VerifyPackageServices(ctx, nodeID, services[0])
 	}
 	return nil
+}
+
+// ValidatePackageMembers is DD's read-only current-qualification seam. It uses
+// the same complete member/service checks as preview and first restoration.
+func (s *NodeRecoveryService) ValidatePackageMembers(ctx context.Context, nodeID string, manifest events.RuntimeManifest) error {
+	return s.verifyMembers(ctx, nodeID, manifest.Members, manifest.Services)
 }
 func nodeShellQuote(s string) string { return "'" + strings.ReplaceAll(s, "'", "'\\''") + "'" }
 func (s *NodeRecoveryService) run(ctx context.Context, nodeID, cmd string, out any) error {

@@ -11,7 +11,9 @@ import (
 	"io"
 	"os"
 	"os/exec"
+	"path/filepath"
 	"runtime"
+	"slices"
 	"strings"
 	"time"
 
@@ -100,7 +102,7 @@ func runManagedBootstrap(ctx context.Context, in managedInput) (out managedRecei
 	if os.Geteuid() != 0 {
 		return out, errors.New("bootstrap requires root")
 	}
-	if in.Core.Type != "xray" || in.Core.Version != "26.7.28" || in.NodeID == "" || in.NodeRelease == "" || !json.Valid(in.CoreConfig) {
+	if in.Core.Type != "xray" || (in.Core.Version != "26.7.28" && in.Core.Version != "26.9.9") || in.NodeID == "" || in.NodeRelease == "" || !json.Valid(in.CoreConfig) {
 		return out, errors.New("invalid explicit bootstrap input")
 	}
 	agentConfig, err := install.MarshalAgentConfig(install.AgentConfigInput{CoreType: in.Core.Type, APIAddress: in.Core.APIAddress})
@@ -138,6 +140,29 @@ func runManagedBootstrap(ctx context.Context, in managedInput) (out managedRecei
 		return out, err
 	}
 	defer owner.Close()
+	// The original ownership provider protects the old fixed Core path. The
+	// second supported version must satisfy the same ownership check before
+	// any installation; an identical unowned binary is still a conflict.
+	if in.Core.Version == "26.9.9" {
+		path := filepath.Join("/opt/xui/cores/xray", in.Core.Version, "xray")
+		if info, statErr := os.Lstat(path); statErr == nil {
+			if !info.Mode().IsRegular() || owner.Files[path] == "" {
+				return out, errors.New("existing_installation_conflict: selected Core")
+			}
+			hash, hashErr := install.FileSHA256(path)
+			if hashErr != nil {
+				return out, hashErr
+			}
+			if hash != owner.Files[path] {
+				return out, errors.New("existing_installation_conflict: selected Core")
+			}
+		} else if !os.IsNotExist(statErr) {
+			return out, statErr
+		}
+		if !slices.Contains(owner.Paths, path) {
+			owner.Paths = append(owner.Paths, path)
+		}
+	}
 	defer func() {
 		if err != nil && owner.Started {
 			out.Outcome = "unknown"
@@ -188,6 +213,11 @@ func runManagedBootstrap(ctx context.Context, in managedInput) (out managedRecei
 			path = "/etc/systemd/system/xnode-agent.service"
 		}
 		if path != "" {
+			if step == "units" {
+				if err := os.Chmod(path, 0644); err != nil {
+					return out, errors.Join(initErr, err)
+				}
+			}
 			if err := owner.RecordFile(path); err != nil {
 				return out, errors.Join(initErr, err)
 			}
@@ -331,7 +361,22 @@ func (s initialStart) StartConfiguredCore(ctx context.Context, c xray.Configured
 	if err := s.owner.Save(); err != nil {
 		return xray.RuntimeStatus{}, err
 	}
-	return s.provider.StartConfiguredCore(ctx, c)
+	status, startErr := s.provider.StartConfiguredCore(ctx, c)
+	// The original provider created this unit in our owned installation
+	// window. Keep a failed start's real result and record any generated unit;
+	// a missing unit after an earlier failure is not synthesized.
+	const unit = "/etc/systemd/system/xray.service"
+	if _, err := os.Lstat(unit); err == nil {
+		if err := os.Chmod(unit, 0644); err != nil {
+			return status, errors.Join(startErr, err)
+		}
+		if err := s.owner.RecordFile(unit); err != nil {
+			return status, errors.Join(startErr, err)
+		}
+	} else if !os.IsNotExist(err) {
+		return status, errors.Join(startErr, err)
+	}
+	return status, startErr
 }
 func shaText(b []byte) string { sum := sha256.Sum256(b); return hex.EncodeToString(sum[:]) }
 func installVerifiedCLI(source, hash string) error {

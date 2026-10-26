@@ -33,7 +33,13 @@ done
 		}
 	}
 	fmt.Fprintf(&b, "stage=%s\nmkdir -m 700 -- \"$stage\" || fail staging_conflict\ntrap 'rm -rf -- \"$stage\"' EXIT\n", shellSingleQuote(stage))
-	b.WriteString("phase=download\ncase \"$arch\" in\n")
+	b.WriteString(`phase=download
+if ! command -v curl >/dev/null 2>&1 || [ ! -s /etc/ssl/certs/ca-certificates.crt ]; then
+ apt-get update >&2 || fail download_dependency_failed
+ DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends curl ca-certificates >&2 || fail download_dependency_failed
+fi
+case "$arch" in
+`)
 	for _, arch := range []string{"amd64", "arm64"} {
 		cli, agent, core := plan.Release.CLI[arch], plan.Release.Agent[arch], plan.CoreAssets[arch]
 		fmt.Fprintf(&b, "%s)\n", arch)
@@ -41,7 +47,7 @@ done
 			asset Asset
 			file  string
 		}{{cli, "xnode"}, {agent, "xnode-agent"}, {core, "core.zip"}} {
-			fmt.Fprintf(&b, "curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' %s -o \"$stage/%s\" || fail download_failed\n", shellSingleQuote(item.asset.URL), item.file)
+			fmt.Fprintf(&b, "curl --http1.1 --fail --silent --show-error --location --proto '=https' --proto-redir '=https' %s -o \"$stage/%s\" || fail download_failed\n", shellSingleQuote(item.asset.URL), item.file)
 			fmt.Fprintf(&b, "phase=verify-assets\nprintf '%%s  %%s\\n' %s \"$stage/%s\" | sha256sum -c - >/dev/null || fail asset_digest_mismatch\nphase=download\n", shellSingleQuote(item.asset.SHA256), item.file)
 		}
 		input := map[string]any{"node_id": plan.NodeID, "node_release": plan.Options.NodeRelease, "core": plan.Options.Core, "agent_binary": stage + "/xnode-agent", "agent_sha256": agent.SHA256, "cli_sha256": cli.SHA256, "core_archive": stage + "/core.zip", "core_archive_sha256": core.SHA256, "core_config": plan.CoreConfig, "task_id": taskID, "retry_of": plan.RetryRoot, "plan_id": plan.ID}

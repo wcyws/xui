@@ -26,18 +26,19 @@ type TaskStore interface {
 	UpdateStatus(context.Context, string, contracttask.Status, string, int) (contracttask.Task, error)
 }
 type Result struct {
-	NodeID         string           `json:"node_id"`
-	NodeRelease    string           `json:"node_release"`
-	SourceCommit   string           `json:"source_commit"`
-	MetadataCommit string           `json:"metadata_commit"`
-	ReleaseID      int64            `json:"release_id"`
-	PlanID         string           `json:"plan_id"`
-	RetryRoot      string           `json:"retry_root,omitempty"`
-	Outcome        string           `json:"outcome"`
-	Phase          string           `json:"failure_phase,omitempty"`
-	ErrorCode      string           `json:"error_code,omitempty"`
-	Receipt        *Receipt         `json:"receipt,omitempty"`
-	Assets         map[string]Asset `json:"assets,omitempty"`
+	NodeID         string            `json:"node_id"`
+	NodeRelease    string            `json:"node_release"`
+	SourceCommit   string            `json:"source_commit"`
+	MetadataCommit string            `json:"metadata_commit"`
+	ReleaseID      int64             `json:"release_id"`
+	PlanID         string            `json:"plan_id"`
+	RetryRoot      string            `json:"retry_root,omitempty"`
+	Outcome        string            `json:"outcome"`
+	Phase          string            `json:"failure_phase,omitempty"`
+	ErrorCode      string            `json:"error_code,omitempty"`
+	Receipt        *Receipt          `json:"receipt,omitempty"`
+	Assets         map[string]Asset  `json:"assets,omitempty"`
+	Confirmation   *CoreConfirmation `json:"confirmation,omitempty"`
 }
 type Service struct {
 	nodes      NodeReader
@@ -94,15 +95,24 @@ func (s *Service) HandleTask(ctx context.Context, task contracttask.Task) error 
 	if !ok {
 		return errors.New("frozen Bootstrap input unavailable")
 	}
-	plan := value.(Plan)
+	_, err := s.ExecutePlan(ctx, task.ID, value.(Plan), func(result Result, progress int) error {
+		return s.persist(ctx, task.ID, result, progress)
+	})
+	return err
+}
+
+// ExecutePlan runs a newly admitted frozen plan inline. DD calls it from its
+// own handler, using its original Task for persistence; no child Task can wait
+// on the single Dispatcher. Persisted payloads never call this method.
+func (s *Service) ExecutePlan(ctx context.Context, operationID string, plan Plan, save func(Result, int) error) (Result, error) {
 	result := resultForPlan(plan, "running")
 	result.Phase = "probe"
-	if err := s.persist(ctx, task.ID, result, 0); err != nil {
-		return err
+	if err := save(result, 0); err != nil {
+		return result, err
 	}
-	script, err := downloadScript(plan, task.ID)
+	script, err := downloadScript(plan, operationID)
 	if err != nil {
-		return err
+		return result, err
 	}
 	remote, runErr := s.transport.Run(ctx, plan.NodeID, "/bin/sh -s", []byte(script))
 	var receipt Receipt
@@ -111,7 +121,7 @@ func (s *Service) HandleTask(ctx context.Context, task contracttask.Task) error 
 	transportKnown := runErr == nil || errors.As(runErr, &exit)
 	if !transportKnown || decodeErr != nil || receipt.Outcome == "" {
 		result.Outcome, result.Phase, result.ErrorCode = "unknown", "unknown", "bootstrap.receipt_unknown"
-		return errors.Join(errors.New("Bootstrap result is unknown"), runErr, decodeErr, s.persist(ctx, task.ID, result, 0))
+		return result, errors.Join(errors.New("Bootstrap result is unknown"), runErr, decodeErr, save(result, 0))
 	}
 	result.Receipt = &receipt
 	if receipt.Arch == "amd64" || receipt.Arch == "arm64" {
@@ -122,15 +132,16 @@ func (s *Service) HandleTask(ctx context.Context, task contracttask.Task) error 
 		if receipt.Outcome == "unknown" {
 			result.Outcome, result.Phase = "unknown", "unknown"
 		}
-		return errors.Join(errors.New("Bootstrap did not complete"), runErr, s.persist(ctx, task.ID, result, len(receipt.CompletedActions)))
+		return result, errors.Join(errors.New("Bootstrap did not complete"), runErr, save(result, len(receipt.CompletedActions)))
 	}
 	if err := VerifyBootstrap(plan, receipt); err != nil {
 		result.Outcome, result.Phase, result.ErrorCode = "unknown", "unknown", "bootstrap.receipt_mismatch"
-		return errors.Join(err, s.persist(ctx, task.ID, result, len(receipt.CompletedActions)))
+		return result, errors.Join(err, save(result, len(receipt.CompletedActions)))
 	}
 	result.Outcome, result.Phase = "managed", "completed"
-	return s.persist(ctx, task.ID, result, len(receipt.CompletedActions))
+	return result, save(result, len(receipt.CompletedActions))
 }
+
 func (s *Service) persist(ctx context.Context, id string, result Result, progress int) error {
 	raw, err := json.Marshal(result)
 	if err != nil {

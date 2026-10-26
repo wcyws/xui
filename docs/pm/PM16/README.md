@@ -161,6 +161,14 @@ System在Node区之前提供独立ControllerRecoveryPanel；Node为空、选择�
 
 确认只接受原 `node.restore` 九字段 Task；手动回读匹配原 ID/created_at/Node/kind，及原 Task 对应此次安装、alignment、新代运行和施限 receipt。202、上传完成或 PID 本身不代表恢复完成；unknown 不自动重发 import。File、API source、保存的 Node 连接身份、列表刷新卸载和 Cancel 使旧预检/确认与迟到结果失效，关页不取消已接受任务。Controller 区仍独立。Worker 最终材料已交回，PM 已以派前封存的不同输入、新 DB/key/browser 独立亲验正常控件、原 Task、真实退出重建/首次限制、旧包后新增准确入原账本、灾损包点与实际 partial/只读无重放，并核两机活动排空/正常资源保全；当前合同、真实证据及产品与子链最终状态只取[PM14 唯一 Node 任务](../PM14/workers/node-recovery.md)。
 
+## System DD / Reinstall #2184
+
+正常System的DD区选择已保存Node、Debian12/13、整目标盘、精确Node发行及受支持Core/API，展示清盘和恢复影响后明确确认；Cancel零DD请求。`ddNode`和`resumeNodeDD`消费[唯一DD合同](../PM14/workers/dd-reinstall.md#唯一公开请求与-task-结果)的两原POST与九字段node.dd Task，安全阶段/错误/receipt与原Tasks链接分列。mock/unavailable真实返回unavailable，不模拟成功。
+
+DD及原Node/Controller恢复面板共用System已有beginRequest/pending，直至实际Promise settle才释放；Cancel、source/Node含ABA/list变代或卸载隔离旧确认和迟到结果，不提前释放在途请求。关闭页面不取消后台Task。GET、重开及刷新只读；SSH key变化须在原Nodes UI经四字段CAS和fresh test后，再明确继续当前latest Task。仅已确认capture失败且尚无破坏动作可额外确认无备份继续，结果为partial，不显示完整恢复。已完成操作不重做、未知已执行不重放。
+
+正常确认/信任、一次prepare-reboot/最终系统、恢复后首次B0和非零原B新增、同DB-key新Controller/browser只读回看已有PM独立证据；startup分类后的verify-only有17项本地证明。二者按版本复用，完整DD发行/合并/原Worker与资源收口状态取原任务。
+
 ## Controller Docker 生产部署 #2032
 
 Integrating PM00-2032 已交可运行 `linux/amd64` Controller Docker 镜像，永久 PM16 Web producer/SPA ownership 保持。固定 Node22/Go1.25 实际两次执行原 `web/build-production.sh`，fresh SPA内嵌到新binary、最终镜像仅Controller和CA；原脚本无需修改。PM独立正常LAN UI/API、容器原SSH外部Node/System/fixedapt、同DB-key新container/browser回读与继续控制、旧Task不重放及key/TLS失败/恢复通过。实际版本、保存加载/运行输入和Linux直接运行见[部署说明](../PM00/CONTROLLER_DEPLOYMENT.md)，独立证明与LAN/publish/public/TLS信任边界见[唯一任务](../PM00/workers/controller-docker-deployment.md)。

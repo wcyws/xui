@@ -35,6 +35,10 @@ type Receipt struct {
 }
 
 func VerifyBootstrap(plan Plan, r Receipt) error {
+	return verifyBootstrap(plan, r, []string{"verified-assets", "installed-cli", "installed-core", "init-state", "init-agent-config", "init-agent", "init-units", "core-checked", "core-started", "services-enabled", "agent-started", "fresh-health", "fresh-snapshot"})
+}
+
+func verifyBootstrap(plan Plan, r Receipt, required []string) error {
 	invalid := errors.New("bootstrap receipt does not prove this management installation")
 	if r.Outcome != "managed" || r.Phase != "completed" || r.NodeID != plan.NodeID || r.NodeRelease != plan.Release.Tag || r.CoreType != plan.Options.Core.Type || r.CoreVersion != plan.Options.Core.Version {
 		return invalid
@@ -53,7 +57,6 @@ func VerifyBootstrap(plan Plan, r Receipt) error {
 	if r.Health == nil || !r.Health.DBHealthy || !r.Health.CoreHealthy || r.Health.CoreType != plan.Options.Core.Type {
 		return invalid
 	}
-	required := []string{"verified-assets", "installed-cli", "installed-core", "init-state", "init-agent-config", "init-agent", "init-units", "core-checked", "core-started", "services-enabled", "agent-started", "fresh-health", "fresh-snapshot"}
 	for _, action := range required {
 		found := false
 		for _, actual := range r.CompletedActions {

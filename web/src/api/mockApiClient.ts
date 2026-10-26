@@ -16,6 +16,7 @@ import type { CloneNodeInput, CloneNodeResult } from './types';
 import type { StaticExportRequest, StaticExportResult, AllClientsExportRequest, AllClientsExportResult } from './types';
 import type { ControllerBackup, ControllerRestorePreview } from './types';
 import type { NodeBackup, NodeRestorePreview, NodeRestoreReceipt } from './types';
+import type { NodeDDInput, NodeDDResumeInput } from './types';
 /**
  * Mock implementation of `ApiClient`.
  *
@@ -183,6 +184,8 @@ class MockApiClient implements ApiClient {
   previewNodeRestore(nodeId: string, file: File, signal?: AbortSignal): Promise<Result<NodeRestorePreview>> { return unavailableApiClient.previewNodeRestore(nodeId, file, signal); }
   restoreNode(nodeId: string, file: File): Promise<Result<TaskRecord>> { return unavailableApiClient.restoreNode(nodeId, file); }
   readNodeRestoreState(nodeId: string, taskId: string): Promise<Result<NodeRestoreReceipt>> { return unavailableApiClient.readNodeRestoreState(nodeId, taskId); }
+  ddNode(nodeId: string, input: NodeDDInput): Promise<Result<TaskRecord>> { return unavailableApiClient.ddNode(nodeId, input); }
+  resumeNodeDD(taskId: string, input: NodeDDResumeInput): Promise<Result<TaskRecord>> { return unavailableApiClient.resumeNodeDD(taskId, input); }
   listCloudflareProviders(): Promise<Result<CloudflareProvider[]>> { return unavailableApiClient.listCloudflareProviders(); }
   createCloudflareProvider(input: CreateCloudflareProvider): Promise<Result<CloudflareProvider>> { return unavailableApiClient.createCloudflareProvider(input); }
   listCertificateHostnames(nodeId?: string, providerId?: string): Promise<Result<CertificateHostname[]>> { return unavailableApiClient.listCertificateHostnames(nodeId, providerId); }

@@ -8,6 +8,7 @@ import (
 	"github.com/wcyws/xui/internal/controller/backup"
 	domaincertificates "github.com/wcyws/xui/internal/controller/certificates"
 	controllerdashboard "github.com/wcyws/xui/internal/controller/dashboard"
+	"github.com/wcyws/xui/internal/controller/dd"
 	bootstraphttp "github.com/wcyws/xui/internal/controller/httpapi/bootstrap"
 	certificatehttp "github.com/wcyws/xui/internal/controller/httpapi/certificates"
 	clienthttp "github.com/wcyws/xui/internal/controller/httpapi/clients"
@@ -34,7 +35,7 @@ const (
 	// EventRouterBuilt identifies the single construction-time router log.
 	EventRouterBuilt = "HTTP_ROUTER_BUILT"
 
-	routerRouteCount = 92
+	routerRouteCount = 94
 )
 
 // Services is the caller-owned dependency bundle for BuildRouter. It contains
@@ -47,6 +48,7 @@ type Services struct {
 	Relays                     *domainrelay.Service
 	RelayDeployer              *domainrelay.Deployer
 	NodeRecovery               *backup.NodeRecoveryService
+	NodeDD                     *dd.Service
 	ControllerRecovery         *backup.RecoveryService
 	Certificates               *domaincertificates.Service
 	NodeTrafficHistoryReader   dashboardhttp.NodeTrafficHistoryReader
@@ -125,6 +127,8 @@ func BuildRouter(services Services) http.Handler {
 	api.Handle("POST /api/v1/warp/generate", warphttp.NewHandler(services.WARP, domainwarp.Generate))
 	api.Handle("POST /api/v1/warp/import", warphttp.NewHandler(services.WARP, domainwarp.Import))
 	api.Handle("POST /api/v1/nodes/{id}/backup", recoveryhttp.NewNodeHandler(services.NodeRecovery, "backup"))
+	api.Handle("POST /api/v1/nodes/{id}/dd", recoveryhttp.NewDDHandler(services.NodeDD, "start"))
+	api.Handle("POST /api/v1/tasks/{id}/dd/resume", recoveryhttp.NewDDHandler(services.NodeDD, "resume"))
 	api.Handle("POST /api/v1/nodes/{id}/restore/preview", recoveryhttp.NewNodeHandler(services.NodeRecovery, "preview"))
 	api.Handle("POST /api/v1/nodes/{id}/restore", recoveryhttp.NewNodeHandler(services.NodeRecovery, "restore"))
 	api.Handle("GET /api/v1/relays", relayhttp.NewHandler(services.Relays, services.RelayDeployer, "list"))

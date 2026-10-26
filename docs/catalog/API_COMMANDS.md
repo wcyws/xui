@@ -131,6 +131,20 @@ deploy data 是原九字段 TaskResponse 数组 `[landing,source]`：landing kin
 
 可信 service reader 从同 DB supplied Tx 核 link/两端 owned 对象及当前保存选中路由，注入 Validate/Compile/Frozen；不由 UI `service_uuid`、UUID 格式或前缀授信。普通 GlobalClient/Binding/B 只在入口，服务仅继承 Node/入站 A；真实两端、online、包兼容和 PM 不同输入验收状态只取 [唯一任务](../pm/PM11/workers/normal-reality-relay.md)，本接口同步不表示运行已验收。
 
+### 完整 DD/Reinstall #2184
+
+`POST /api/v1/nodes/{id}/dd`仅接受以下四键；path id是唯一已保存Node，不接受query、retry_of、任意URL/脚本/架构/凭据secret：
+
+```json
+{"os_version":"12","target_disk":"/dev/vda","bootstrap":{"node_release":"v0.1.6","core":{"type":"xray","version":"26.7.28","api_address":"127.0.0.1:10085"}},"confirm":true}
+```
+
+os_version只12/13，core.type只xray且version只26.7.28/26.9.9，API须显式loopback；发行必须解析到真实精确资产并与完整包/管理计划相配。整盘/root/systemd/native架构及当前endpoint/credential/trust由执行准入实际核对。missing/null/unknown/重复键/类型错/尾JSON均拒绝；不会按示例转换原包。普通Bootstrap仍保持自己的原输入合同。
+
+`POST /api/v1/tasks/{id}/dd/resume`精确body为`{"confirm":true}`；只有已确认capture失败且无破坏步骤时可加`"continue_without_backup":true`，并接受无完整恢复的partial结果。两路均返回HTTP202 common/no-store envelope中的原九字段queued `node.dd` Task。新resume关联原root/previous且只接受当前latest与fresh完整准入；GET/startup/payload不授执行许可，不自动重试。
+
+capture→prepare→reboot→wait-system→bootstrap→restore→verify→complete表达实际发生顺序。安全payload分列目标、包/来源摘要、步骤attempt、OS/boot/installation、Bootstrap与Restore关联receipt、Verification、缺失区间和continuation；不返回私有路径、完整配置/包、认证/key/ACME或安装raw。原TaskLog/分页保持。完整恢复才complete/100；未知、超时或信任等待沿原failed Task及领域outcome呈现，旧失败保留。已完成mutation不重放，已执行unknown只读原关联或已授精确继续。原最终verify不写账本；恢复结果、普通Apply window_invalid和空sourceRevisionId分别按原语义消费。详细[唯一合同](../pm/PM14/workers/dd-reinstall.md#唯一公开请求与-task-结果)与现有[Node恢复](#node-完整自治包与恢复-2139)保持同源。
+
 ### Node 完整自治包与恢复 #2139
 
 `xui-node-v1` 包含一致Node DB、实际引用的完整未过滤Bundle、准确Agent/CLI/Core/配置/service/assets、已安装PEM/key及ACME profile/account/domain/client私有原件；manifest仅安全清单、摘要、版本/架构和真实cut_at/core_stopped_at。当前可读四scope/A/周期/manual/fixed事实先保全，灾损取包点并披露未保存用量/编辑/清零缺口；当前中心身份/Binding/B/账本保留，全部包成员当前限制先写候选再首次受限启动。原件保全、DB安装、坐标和真实运行/F05各自取证，不导入Draft/LastApplied或隐式Push。产品权威和最小材料取[PM14唯一Node任务](../pm/PM14/workers/node-recovery.md)。
@@ -640,7 +654,7 @@ GET不初始化Draft、不调用SSH/exporter、不新建Task或安排采样。PU
 - PM09轮询保存事件后ACK；历史样本供图表，B只由PM10账本入账。部分字段unavailable、节点offline和整个provider缺失分开显示。
 - 编辑器用模型helper构造配置值，经Draft PATCH/Replace保存；绑定由PM04处理，全局身份保存给出本次真实关联范围与本入口未Push事实；原Compile读取持久新身份，旧applied不证明新身份运行。
 - 重启/恢复后按当前限制生成有效用户或强制重协调；节点A耗尽限制全部业务用户，管理链继续可用。
-- DD启动由C26-F01拥有完整Task编排，resume按持久化阶段续行，安装环境SSH不等于目标系统完成。
+- DD启动由C26-F01拥有完整Task编排；持久阶段只证明已发生事实，显式resume重新核目标、信任、包与当前资格，只接确未执行且本次获准的后续，不从payload重建执行许可或重放已完成动作。安装环境SSH不等于目标系统完成。
 - 共享Bundle包含schema、node、本次配置标识、Core类型/配置与匹配策略；结果含实际配置标识、阶段和真实应用/恢复状态。中心只在真实applied后推进状态。
 - Dashboard `/summary` 当前readiness子集与最终聚合能力分开报告；本目标表不声称任务列表、额度、部署等端到端已实现。
 

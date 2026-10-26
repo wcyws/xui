@@ -16,6 +16,7 @@ import type { CloneNodeInput, CloneNodeResult } from './types';
 import type { StaticExportRequest, StaticExportResult, AllClientsExportRequest, AllClientsExportResult } from './types';
 import type { ControllerBackup, ControllerRestorePreview } from './types';
 import type { NodeBackup, NodeRestorePreview, NodeRestoreReceipt } from './types';
+import type { NodeDDInput, NodeDDResumeInput } from './types';
 /**
  * Honest production default while no real REST provider exists.
  *
@@ -99,6 +100,8 @@ class UnavailableApiClient implements ApiClient {
   getOfficialCoreVersions(): Promise<Result<OfficialCoreVersions>> { return unavailable(); }
   installCore(_nodeId: string, _version: string): Promise<Result<TaskRecord>> { return unavailable(); }
   bootstrapNode(_nodeId: string, _input: BootstrapInput): Promise<Result<TaskRecord>> { return unavailable(); }
+  ddNode(_nodeId: string, _input: NodeDDInput): Promise<Result<TaskRecord>> { return unavailable(); }
+  resumeNodeDD(_taskId: string, _input: NodeDDResumeInput): Promise<Result<TaskRecord>> { return unavailable(); }
 
   async getNodeQuota(_id: string): Promise<Result<NodeQuotaPolicy>> { return unavailable(); }
   async patchNodeQuota(_id: string, _patch: NodeQuotaPatch): Promise<Result<NodeQuotaSave>> { return unavailable(); }

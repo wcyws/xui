@@ -1,0 +1,189 @@
+{
+  "instructions": [
+    "Read the current DD contract and acquire the exact single-writer grant. Existing provider, field and browser proofs have separate scopes; do not treat the first seam or a browser Cancel/readback as full DD acceptance.",
+    "The PM alone publishes an immutable public release from clean H. Supply that exact explicit tag; Node binaries are downloaded by the real Bootstrap provider. No dev binary is uploaded.",
+    "Before any host operation seal the PM actual publication as --release-binding. Use the six exact public API Asset records keyed by name; bind tag, source_commit H, metadata_commit R and release_id to the PM anonymous evidence, not to an earlier local candidate. Both real resolver plans, receipts and installed binary digests/VCS metadata must agree. The actual Controller build H and its empty product-tree difference from published H are retained for this first seam.",
+    "Use the authorized host-only known_hosts with --known-hosts. The material loads this fixed file and RejectPolicy; it never accepts or writes a new host key. Product key changes still use normal Nodes confirmation and fresh SSH test.",
+    "Create independent input and oracle files, then leave them read-only. The proof seals their hashes, preserves every failed run and keeps originals off the target disk before retiring its own source.",
+    "Use a caller-owned 0600 Base64 SecretCodec key. Password is read only from the authorized profile and sent only to the original encrypted Credential API. Do not put any secret in these files.",
+    "The first source/target run uses the real host systemd and original Bootstrap/restore/ledger providers. Retirement preserves canonical management files, does not reinstall the OS and never creates a second VM or concurrent copy of the contribution identity.",
+    "Build the normal embedded SPA and Controller from the current candidate with explicit worktree GIT_DIR/GIT_WORK_TREE. Supply the pinned official Core binary only for the local real client.",
+    "Every original POST/import is executed once. On an unknown result inspect the retained original Task/receipt; do not rerun this scenario as an implicit resume."
+  ],
+  "input": {
+    "scenario": "worker2185-swift-juniper-first",
+    "owner": "WORKER-PM14-2185",
+    "resource_grant": "dd2185-vm22-writer-grant-v1",
+    "host": "10.1.2.22",
+    "ssh_port": 22,
+    "node_alias": "Swift DD source 2185",
+    "client_name": "Juniper first rebuild 2185",
+    "credential_name": "Swift existing root SSH",
+    "inbound_tag": "swift-dd-in",
+    "outbound_tag": "swift-dd-direct",
+    "bootstrap": {
+      "node_release": "v0.1.4",
+      "core": {
+        "type": "xray",
+        "version": "26.9.9",
+        "api_address": "127.0.0.1:10085"
+      }
+    },
+    "a_quota_bytes": 100663296,
+    "b_quota_bytes": 167772160,
+    "request_bytes": 10411,
+    "response_bytes": 40909,
+    "before_marker": "swift-before-2185",
+    "codec_key_file": "YOUR_ASSIGNED/.local/dd-reinstall/own-key.b64",
+    "http_port": 32051,
+    "client_port": 32052,
+    "marker_port": 32053,
+    "business_port": 32054,
+    "remote_root": "/var/tmp/xui-dd-reinstall/worker-2185"
+  },
+  "oracle": {
+    "scenario": "worker2185-swift-juniper-first",
+    "management_outcome": "managed",
+    "restore_outcome": "complete",
+    "b0_business_clients": 0,
+    "a_quota_bytes": 100663296,
+    "b_quota_bytes": 167772160,
+    "request_bytes": 10411,
+    "response_bytes": 40909,
+    "unit_mode": 420,
+    "counter_oracle": "Use actual persisted nonreset directional observations; request/response body sizes never stand for Core counters. Full DD and post-restore exact delta remain subsequent work."
+  },
+  "command": [
+    ".local/dd-reinstall/venv/bin/python",
+    "tools/verification/dd-reinstall.py",
+    "--input",
+    "YOUR_ASSIGNED/.local/dd-reinstall/independent-input.json",
+    "--oracle",
+    "YOUR_ASSIGNED/.local/dd-reinstall/independent-oracle.json",
+    "--out",
+    "YOUR_ASSIGNED/.local/dd-reinstall/new-run",
+    "--binary",
+    "YOUR_ASSIGNED/web/xpanel-controller",
+    "--core",
+    "YOUR_ASSIGNED/.local/dd-reinstall/xray-26.9.9",
+    "--node-profile",
+    "/ORIGINAL_AUTHORIZED_PROFILE.json",
+    "--release-binding",
+    "YOUR_ASSIGNED/.local/dd-reinstall/actual-pm-release-binding.json",
+    "--known-hosts",
+    "/work/xui/.worktrees/pm14-dd-reinstall-2184/.local/dd-reinstall/vm22-known-hosts"
+  ],
+  "release_binding_shape": {
+    "tag": "ACTUAL_EXPLICIT_TAG",
+    "source_commit": "ACTUAL_PM_SOURCE_H",
+    "metadata_commit": "ACTUAL_PM_METADATA_R",
+    "release_id": "ACTUAL_PUBLIC_API_INTEGER",
+    "assets": {
+      "EACH_OF_SIX_ACTUAL_NAMES": {
+        "id": "ACTUAL_PUBLIC_API_INTEGER",
+        "name": "ACTUAL_NAME",
+        "url": "ACTUAL_FIXED_PUBLIC_DOWNLOAD_URL",
+        "sha256": "ACTUAL_PM_AND_API_SHA256",
+        "size": "ACTUAL_INTEGER"
+      }
+    }
+  },
+  "source_ready": {
+    "entry": "tools/verification/dd-reinstall.py --stage source-ready",
+    "command": [
+      ".local/dd-reinstall/venv/bin/python",
+      "tools/verification/dd-reinstall.py",
+      "--stage",
+      "source-ready",
+      "--resource-grant",
+      "ACTUAL_CURRENT_PM_SINGLE_WRITER_GRANT",
+      "--input",
+      "PM_OWN_READONLY_INPUT.json",
+      "--oracle",
+      "PM_OWN_READONLY_ORACLE.json",
+      "--out",
+      "PM_OWN_NEW_RUN",
+      "--database",
+      "PM_OWN_NEW_SOURCE/controller.db",
+      "--binary",
+      "NORMAL_CLEAN_CONTROLLER_FROM_PUBLIC_H",
+      "--node-profile",
+      "PM_ORIGINAL_AUTHORIZED_PROFILE.json",
+      "--release-binding",
+      "ACTUAL_NEW_PUBLIC_RELEASE_BINDING.json",
+      "--known-hosts",
+      "PM_FRESH_PINNED_KNOWN_HOSTS"
+    ],
+    "scope": "Reuse the original source management and business setup only: one new normal Controller, normal Credential/Node/test-ssh, original preservation/retirement, one public Bootstrap provider execution, Client/A/B/Binding/Draft/compile/Push; then normal Controller drain and SSH close. Node management/business remain running. No marker, local client, backup, dd-freeze, prepare/reboot, second retirement or Restore.",
+    "inputs": "Existing input/oracle shapes and original default modes stay unchanged. Files are read-only. Current authority is explicit --resource-grant, never the input's old grant. Actual release tag is taken from --release-binding and recorded separately without editing the literal. Optional --database must be a new absent path; default remains NEW_RUN/controller.db. --core is unnecessary because no client is started.",
+    "preservation_precondition": "Before invoking the original retirement, PM must read/review and retain the current old Source/management originals off-host, preserve the original SSH access, and hold the sole field writer. The reused retire_management moves canonical originals and retrieves its archive; it does not certify the prior PM archive and never deletes original business history.",
+    "outputs": [
+      "source-ready.json: actual DB/key/config/base, Node/Client/credential identity, source configuration and public H/R/release binding, original management receipt/Plan, retained originals, client configuration and accurate unused stages",
+      "controller.config.json: normal JSON config for a subsequent normal Controller using the same DB/key",
+      "actual-run-binding.json: current grant, actual release options, unique remote source-ready directory and immutable input/oracle hashes",
+      "cleanup.json: Controller exit and SSH closure; inspect this before the next normal Controller/browser"
+    ],
+    "marker_prerequisite": "Source-ready starts no marker and needs no remote python3; unit modes use stat. For the later one real marker, directly adapt the already proved busybox httpd CGI in the original Worker .local/dd-reinstall/loopback-contribution-20261026/{marker.cgi,start-httpd.sh,stop-httpd.sh}: fresh free loopback port, busybox httpd/CGI support, new owned directory, actual response literal and current PID/startticks/exe/argv for exact cleanup. Use /cgi-bin/marker, not the old Root-address URL; adapt old fixed bytes/hash/dir/PID instead of running that consumed script. No Python/tool install or new server implementation is necessary. PM performs and controls that separate step after source-ready.",
+    "handoff": "Source marker, fixed package plan and current B0 may be performed by PM through the existing normal providers/APIs. Next DD uses the normal browser confirm mode once; this entry must not be used as an implicit retry. On an unknown original operation inspect the retained Task/receipt before any further mutation. Worker only prepares this material and never reads PM private inputs/key/DB."
+  },
+  "browser": {
+    "entry": "tools/verification/dd-reinstall.browser.mjs",
+    "reuse": [
+      "node-recovery.browser.mjs real Chromium/request-response/screenshots/close",
+      "controller-recovery.browser.mjs fresh context and read-only external input/oracle"
+    ],
+    "command": [
+      "node",
+      "tools/verification/dd-reinstall.browser.mjs",
+      "--input",
+      "OWN_READONLY_INPUT.json",
+      "--oracle",
+      "OWN_READONLY_ORACLE.json",
+      "--out",
+      "OWN_NEW_OUTPUT",
+      "--base",
+      "http://127.0.0.1:32185",
+      "--module",
+      "ABS_PLAYWRIGHT/index.mjs",
+      "--chrome",
+      "/usr/bin/google-chrome",
+      "--mode",
+      "readback-cancel"
+    ],
+    "input_shape": {
+      "scenario": "independent-browser-scenario",
+      "node_id": "ACTUAL_SAVED_NODE",
+      "task_ids": [
+        "ACTUAL_ORIGINAL_TASK"
+      ],
+      "dd": "EXACT_NORMAL_DD_INPUT",
+      "confirm": {
+        "resume_task_id": "OPTIONAL_ACTUAL_LATEST_FAILED_TASK; omit for a separately granted new DD"
+      }
+    },
+    "oracle_shape": {
+      "scenario": "same-as-input",
+      "node_id": "same-as-input",
+      "tasks": {
+        "ACTUAL_ORIGINAL_TASK": "original full nine-field HTTP Task object, not reconstructed fake payload"
+      },
+      "dd": "same exact normal DD input",
+      "confirm_scene_ready": false,
+      "trust": {
+        "trusted_fingerprint": "ACTUAL_OLD_FINGERPRINT",
+        "expected_cas": {
+          "expected_version": "ACTUAL_TRUST_VERSION",
+          "endpoint": "ACTUAL_CANDIDATE_HOST:PORT",
+          "algorithm": "ACTUAL_CANDIDATE_ALGORITHM",
+          "fingerprint": "ACTUAL_CANDIDATE_FINGERPRINT"
+        }
+      }
+    },
+    "modes": {
+      "readback-cancel": "same original DB/key, a new normal production Controller and fresh Chromium; real GET Tasks and normal impact dialog Cancel; browser mutating requests must be zero. Readback and cancel may also run individually.",
+      "confirm": "set confirm_scene_ready only for a real separately granted new DD or legal latest-failed resume. Click normal confirmation, require exactly one original POST202/Task; unknown requests are not resent. A succeeded Task is not eligible for resume; the existing PM combination evidence is reusable and does not authorize another DD.",
+      "changed-key": "real Nodes test-ssh409 and actual candidate required. Cancel sends zero CAS; second explicit fresh test409, exact four-field CAS, then actual fresh test200. No DD/Bootstrap/Restore. An unchanged trusted key is not a changed-key scene; never edit production trust/key to manufacture one. Existing PM combination evidence is reusable."
+    },
+    "ownership": "PM owns its private independent input/oracle and field grant. Worker must not read them. Both scripts only read supplied input/oracle files; normal Controller background poll/F11/F12 is recorded separately."
+  }
+}
