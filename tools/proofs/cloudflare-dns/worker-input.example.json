@@ -1,4 +1,5 @@
 {
+  "role": "W12-2194",
   "zone_id": "243ef87eab295c54686e4682ac2e1639",
   "hostname": "worker-dns-2192.frt.cc.cd",
   "node_alias": "Tern DNS Worker",

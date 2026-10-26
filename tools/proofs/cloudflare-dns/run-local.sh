@@ -15,9 +15,15 @@ source=q/'.local/cloudflare-dns/worker-input-plan.json'
 # Default nonsecret Worker inputs, or use a supplied input.json for an independent run.
 if not (p/'input.json').exists():
  if source.exists(): value=json.loads(source.read_text())
- else: value={'hostname':'worker-dns-2192.frt.cc.cd','zone_id':'243ef87eab295c54686e4682ac2e1639','provider_name':'Tern CF Worker','a_initial':'192.0.2.121','a_updated':'192.0.2.122','a_survivor':'192.0.2.123','aaaa_initial':'2001:db8::121','aaaa_updated':'2001:db8::122','ttl_initial':300,'ttl_updated':600}
+ else: value=json.loads((q/'tools/proofs/cloudflare-dns/worker-input.example.json').read_text())
  (p/'input.json').write_text(json.dumps(value,indent=2)+'\n')
 PY
+mapfile -t selected_input < <(python3 - "$run_dir/input.json" <<'PY'
+import json,sys
+value=json.load(open(sys.argv[1]))
+for name in ['node_alias','hostname','zone_id','role']: print(value[name])
+PY
+)
 mkdir -p "$run_dir/browser-deps"
 npm --prefix "$run_dir/browser-deps" install --no-audit --no-fund --no-package-lock playwright@1.63.0 > "$run_dir/browser-install.txt" 2>&1
 # Install only when the host does not already have this pinned browser.
@@ -45,9 +51,19 @@ else: raise SystemExit('Controller not ready')
 PY
 }
 start_controller first
-python3 "$repo_root/tools/proofs/cloudflare-dns/seed.py" --base "http://127.0.0.1:$port" --run "$run_dir"
+python3 "$repo_root/tools/proofs/cloudflare-dns/seed.py" --base "http://127.0.0.1:$port" --run "$run_dir" --alias "${selected_input[0]}"
 node "$repo_root/tools/proofs/cloudflare-dns/browser.mjs" "$run_dir" "http://127.0.0.1:$port" local > "$run_dir/browser-output.txt" 2>&1
-PATH=/usr/local/go/bin:$PATH go run "$repo_root/tools/proofs/cloudflare-dns/get" --token-file "$run_dir/cf-token" --zone 243ef87eab295c54686e4682ac2e1639 > "$run_dir/independent-sdk-get.json"
+PATH=/usr/local/go/bin:$PATH go run "$repo_root/tools/proofs/cloudflare-dns/get" --token-file "$run_dir/cf-token" --hostname "${selected_input[1]}" --zone "${selected_input[2]}" --actor "${selected_input[3]}" > "$run_dir/independent-sdk-get.json"
+python3 - "$run_dir" <<'PY'
+import json,pathlib,sys
+p=pathlib.Path(sys.argv[1]);value=json.loads((p/'input.json').read_text())
+proof=json.loads((p/'browser-proof.json').read_text());read=json.loads((p/'independent-sdk-get.json').read_text())
+assert json.loads((p/'seed.json').read_text())['alias']==value['node_alias']
+assert read['hostname']==value['hostname'] and read['zone_id']==value['zone_id']
+assert read['zone_name']==proof['before']['zone_name']
+assert sorted(read['records'],key=lambda r:r['id'])==sorted(proof['final_records'],key=lambda r:r['id'])
+(p/'independent-get-comparison.json').write_text(json.dumps({'actor':value['role'],'hostname':read['hostname'],'node_alias':value['node_alias'],'zone_id':read['zone_id'],'full_record_projection_equal':True,'record_count':len(read['records'])},indent=2)+'\n')
+PY
 kill -TERM "$controller_pid"
 wait "$controller_pid"
 controller_pid=''

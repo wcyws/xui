@@ -19,8 +19,14 @@ import (
 func main() {
 	tokenFile := flag.String("token-file", "", "restricted token file")
 	idsFile := flag.String("own-ids-file", "", "own-record-ids.json from this exact run")
-	zone := flag.String("zone", "243ef87eab295c54686e4682ac2e1639", "authorized zone")
+	zone := flag.String("zone", "", "fixed authorized zone")
+	actor := flag.String("actor", "", "W12-2194 or PM12-2192")
+	hostname := flag.String("hostname", "", "fixed hostname paired with actor")
 	flag.Parse()
+	paired := map[string]string{"W12-2194": "worker-dns-2192.frt.cc.cd", "PM12-2192": "pm-dns-2192.frt.cc.cd"}
+	if paired[*actor] == "" || paired[*actor] != *hostname || *zone != "243ef87eab295c54686e4682ac2e1639" {
+		fail("require the fixed actor/hostname/zone; zero writes")
+	}
 	raw, err := os.ReadFile(*idsFile)
 	if err != nil {
 		fail("own IDs unavailable")
@@ -28,6 +34,13 @@ func main() {
 	var ids []string
 	if json.Unmarshal(raw, &ids) != nil || len(ids) > 3 || len(ids) == 0 {
 		fail("require one to three exact own IDs")
+	}
+	seen := map[string]bool{}
+	for _, id := range ids {
+		if id == "" || seen[id] {
+			fail("require distinct nonempty own IDs; zero writes")
+		}
+		seen[id] = true
 	}
 	token, err := os.ReadFile(*tokenFile)
 	if err != nil {
@@ -40,7 +53,7 @@ func main() {
 	// run's saved creation receipt; cloud identity must still match that target.
 	for _, id := range ids {
 		r, e := svc.Get(ctx, id, dns.RecordGetParams{ZoneID: cf.F(*zone)})
-		if e != nil || r == nil || r.ID != id || r.Name != "worker-dns-2192.frt.cc.cd" || (r.Type != "A" && r.Type != "AAAA") {
+		if e != nil || r == nil || r.ID != id || r.Name != *hostname || (r.Type != "A" && r.Type != "AAAA") {
 			fail("cleanup target mismatch; zero remaining writes")
 		}
 	}

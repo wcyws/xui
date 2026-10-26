@@ -20,9 +20,15 @@ import (
 func main() {
 	file := flag.String("token-file", "", "restricted token file")
 	zone := flag.String("zone", "", "exact zone ID")
-	hostname := flag.String("hostname", "worker-dns-2192.frt.cc.cd", "exact hostname")
+	hostname := flag.String("hostname", "", "fixed hostname paired with actor")
+	actor := flag.String("actor", "", "W12-2194 or PM12-2192")
 	record := flag.String("record-id", "", "optional exact record ID")
 	flag.Parse()
+	paired := map[string]string{"W12-2194": "worker-dns-2192.frt.cc.cd", "PM12-2192": "pm-dns-2192.frt.cc.cd"}
+	if paired[*actor] == "" || paired[*actor] != *hostname || *zone != "243ef87eab295c54686e4682ac2e1639" {
+		fmt.Fprintln(os.Stderr, "require the fixed actor/hostname/zone")
+		os.Exit(1)
+	}
 	token, err := os.ReadFile(*file)
 	if err != nil {
 		fmt.Fprintln(os.Stderr, "token file unavailable")

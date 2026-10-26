@@ -2,13 +2,17 @@ import {createRequire} from 'node:module';
 import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
+import {saveTaskReceipt} from './task-receipt.mjs';
 const [runArg,base='http://127.0.0.1:47812',mode='local']=process.argv.slice(2);
 assert(['local','external','reopen','reopen-local'].includes(mode));
 const run=path.resolve(runArg);
 const require=createRequire(path.join(run,'browser-deps/package.json'));
 const {chromium}=require('playwright');
 const input=JSON.parse(fs.readFileSync(path.join(run,'input.json')));
-if(mode==='external') assert.equal(input.hostname,'worker-dns-2192.frt.cc.cd','external Worker target is frozen');
+assert.equal(input.zone_id,'243ef87eab295c54686e4682ac2e1639','test zone is frozen');
+const hostnames={'W12-2194':'worker-dns-2192.frt.cc.cd','PM12-2192':'pm-dns-2192.frt.cc.cd'};
+assert(Object.hasOwn(hostnames,input.role),'test actor must be explicit');
+assert.equal(input.hostname,hostnames[input.role],'test actor/hostname pair is frozen');
 const seed=JSON.parse(fs.readFileSync(path.join(run,'seed.json')));
 const browser=await chromium.launch({headless:true});
 const page=await browser.newPage({viewport:{width:1440,height:1100}});
@@ -38,8 +42,7 @@ async function finish(want='success'){
  assert.equal(accepted.node_id,seed.node_id);assert.equal(accepted.status,'queued');
  let task;
  for(let i=0;i<100;i++) { task=await api('/api/v1/tasks/'+encodeURIComponent(accepted.id));if(!['queued','running'].includes(task.status))break;await new Promise(resolve=>setTimeout(resolve,100)); }
- traces.push({task});fs.writeFileSync(path.join(run,'task-receipts.json'),JSON.stringify(traces,null,2));
- assert.equal(task.payload.outcome,want);assert.equal(task.progress,want==='success'?100:0);
+ saveTaskReceipt(run,traces,task,want);
  await page.getByRole('button',{name:'Read DNS Task',exact:true}).click();
  await page.waitForFunction(want=>document.querySelector('[aria-label="DNS Task"] pre')?.textContent.includes('"outcome": "'+want+'"'),want);
  assert((await page.getByRole('region',{name:'DNS Task'}).innerText()).includes(want));
@@ -90,7 +93,7 @@ try {
   await page.getByLabel('DNS address',{exact:true}).fill(input.a_updated);assert.equal(await page.getByRole('dialog',{name:'Confirm DNS change'}).count(),0);
   await page.getByLabel('DNS address',{exact:true}).fill(input.a_initial);
   const tasks=[];
-  async function create(type,ip){await page.getByLabel('DNS record target',{exact:true}).selectOption('new');await fill(type,ip,input.ttl_initial);await page.getByRole('button',{name:'Review new DNS record',exact:true}).click();const t=await finish();tasks.push(t);fs.writeFileSync(path.join(run,'own-record-ids.json'),JSON.stringify(tasks.filter(t=>t.payload.operation==='create' && t.payload.mutation).map(t=>t.payload.mutation.id)));await refresh();return t.payload.mutation.id;}
+  async function create(type,ip){await page.getByLabel('DNS record target',{exact:true}).selectOption('new');await fill(type,ip,input.ttl_initial);await page.getByRole('button',{name:'Review new DNS record',exact:true}).click();const t=await finish();tasks.push(t);await refresh();return t.payload.mutation.id;}
   const survivor=await create('A',input.a_survivor);
   if(mode==='external') {
    // Explicit duplicate after the first create: at most one additional record
@@ -114,7 +117,7 @@ try {
   await page.screenshot({path:path.join(run,'dns-page.png'),fullPage:true});
   await page.goto(base+'/tasks?task_id='+tasks[0].id);await page.getByText(tasks[0].id,{exact:false}).first().waitFor();
   await page.screenshot({path:path.join(run,'tasks-page.png'),fullPage:true});
-  fs.writeFileSync(path.join(run,'browser-proof.json'),JSON.stringify({scope:mode==='local'?'local protocol peer only':'authorized Cloudflare API only; propagation/connectivity untested',provider_id,hostname_id,node_id:seed.node_id,own_record_ids:[a,survivor,aaaa],before,final_records:final.records,tasks,posts,cancel_posts:0},null,2));
+  fs.writeFileSync(path.join(run,'browser-proof.json'),JSON.stringify({scope:mode==='local'?'local protocol peer only':'authorized Cloudflare API only; propagation/connectivity untested',actor:input.role,hostname:input.hostname,provider_id,hostname_id,node_id:seed.node_id,own_record_ids:[a,survivor,aaaa],before,final_records:final.records,tasks,posts,cancel_posts:0},null,2));
  }
  fs.writeFileSync(path.join(run,'browser-trace.json'),JSON.stringify(traces,null,2));
  console.log(JSON.stringify({mode,posts,scope:mode==='local'?'local SDK/production SPA/SQLite only':mode}));
