@@ -139,3 +139,17 @@ PM已完整读最新assignment SHA256 `d424fe9e1dea980f88df68b8d9f771b8576450001
 原Worker本次有界区间：scope仅原2192在W12固定名字的上述正常页/原Task/官方SDK真实运行与必要现材料适配；end_condition为真实结果、确认/未知ID、回收及进程控制可准确交PM的checkpoint；review_triggers为CF/原封input反证、材料返修/范围/上下文或单写者增长，先原PM核最小调整或安全交回。PM接既有源码与材料，不新建Worker/平台；Worker窗口交清才发PM窗口。
 
 2026-10-26 15:48:23 UTC另收到用户直接通用澄清：“我说的是这种类似简单授权的问题. 服务器都给你们了, 别问我这种授权问题. 只要符合项目spec, 用户指令, 都可以用于推进项目”。原则立即有效，不能把未逐项枚举当未授权，类似简单资源问题不再问。cef95661只含此前原话；该通用澄清现已由PR2200/merge a99d86623fa948cd1e04f8ef92bc4bf65c26c9f1发布，PM实读并集为03ecc59ef5a914f47249331613db3a50fe0245be，原Worker由PM同步实际取得。规则发布不冒云端通过；本题按原目标/已提供资源和明确保全约束继续，不增加产品目标。
+
+### Worker真实单写窗口自核
+
+原PM指令 pm2192-authorized-cloud-window-01 明确本次区间：仅Worker固定名字正常页→Task→SDK真实运行、同key回看及own-ID清理，首个结果/known或unknown IDs/运行控制可审交清即复议；CF/输入反证、材料/路径/单写者或上下文增长提前交PM。续任收益为已审源码/封存input/local与新授权逐一对应，当前fresh原thread/新非空turn、sol/high never/full、自有capi/原daemon、detached新HEAD/持久无fork及零proxy污染均有cloud-ready.json原件，不混用旧未准前提。只续到这一次真实窗口交清，不以完整目标未完自动延长。实际取版1d004c106d63aecd57156766f1c7071e6f9896f6，四份指定Task/README/USER_REQUIREMENTS/授权原文完整读；production代码及可执行DNS材料自be1815b1无差量，复用本人binary SHA256 a88d51f3093f2f696872e5c59e1215888f44466ce857193600c4c7d35aaed941。cloud-run-01为新DB/key/浏览器，token仅原源在内存到stdin，链接不复制token。
+
+### Worker首窗前置读取反证与交清
+
+2026-10-26 15:59:02–16:02:04 UTC（Asia/Shanghai跨入10-27），原 cloud-run-01 已准备新DB/key路径、原input字节及新浏览器依赖，但第一官方Zone.Get失败，未取得HTTP响应，因而未运行seed/Controller/browser、未创建Task或任何record、未执行POST/PATCH/Delete。沿已审PM官方SDK只读probe保 `official-preservation-before.txt` 原失败；随后有限安全诊断每次显式MaxRetries(0)，最终 `sdk-read-diagnose-final.json` 是url.Error→EOF，没有CF HTTP状态或业务错误码；不带凭据的同域HEAD也SSL_ERROR_SYSCALL，系统DNS当前api.cloudflare.com为198.18.1.158。这是连接层前置反证，不能推token无权限，更不是Cloudflare拒绝某条DNS写；原frt本窗fresh保全尚未核成，不拿旧读值冒新证据。
+
+原件 `.local/cloudflare-dns/cloud-run-01/run-cloud.py`、`cloud-run-manifest.json`、`run-output.txt`、三份SDK安全诊断及public-endpoint-head.txt、port-after-stop.txt保留；token只受限原源到内存/子进程stdin，run/cf-token为devstdin链接，无token/私钥/认证复制或raw SDK header输出。SDK诊断最初直接传未trim token的局部诊断结果与corrected/final分别保留，不冒其为产品链结论；最终与原probe一样TrimSpace的诊断仍EOF，public HEAD不带token也失败。known/unknown write IDs均[]、cleanup无需执行、Task0，Controller/peer无本窗进程，47812/47813无监听，新key与输入原址保留。没有重跑local/历史矩阵或Node/SSH/ACME/DD/Restore。
+
+在途规则 pm2192-rule2200-inflight-sync 已实际git show完整读03ecc59ef5a914f47249331613db3a50fe0245be的授权两段原话及USER_REQUIREMENTS资源两条，hash与取版原件放cloud-ready.json/rule2200文件；因有本题tracked运行注记保留1d004c10，不覆盖，交PM同结果合入。通用自主资源原则即时采用，原固定scope/end_condition/review_triggers及单写者不变，不重复许可。
+
+本次反思：前置连接反证已触发review；本任只续到这个零写/IDs与控制可准确交PM的结果，不因目标未完扩大到系统网络平台或另换服务器。本次连续性收益已兑现为已审code/input与新授权的原版本自核和实际前置反证；owner、旧记录保全/未核fresh、零写与新规则能精确复述，当前没有把旧blocked权限前提混入，但连接层不恢复就不能开始必需正常链。交PM这一可review反证/原件/控制即本次理由失效，下一接续点是PM核连接恢复后沿原Worker/固定名字/新鲜Zone.Get+list重开同一窗口；本窗没有已执行写可重放，禁止将这份材料报为真实业务通过或delivered/accepted。
