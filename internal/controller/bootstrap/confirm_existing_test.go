@@ -152,6 +152,7 @@ show)
  --property=DropInPaths) echo;;
  --property=NeedDaemonReload) echo no;;
  --property=MainPID) if test "$2" = xray.service; then echo 2788; elif test -f /agent-started; then echo 501; else echo 0; fi;;
+ --property=ExecMainPID|--property=ExecMainStartTimestampMonotonic|--property=ExecMainExitTimestampMonotonic|--property=NRestarts) if test -f /agent-ran-before; then echo 501; else echo 0; fi;;
  *) exit 1;;
  esac;;
 enable) if flock -n /run/xui-bootstrap.lock -c ':'; then exit 90; fi; printf '%s\n' "$*" >> /actions;;
@@ -218,5 +219,19 @@ func TestConfirmExistingCoreRejectsOwnerOrGenerationChangeBeforeActions(t *testi
 				t.Fatal("mutation occurred after binding changed")
 			}
 		})
+	}
+}
+
+func TestConfirmExistingCoreRejectsInactiveAgentWithExecutionHistory(t *testing.T) {
+	f := newExistingCoreFixture(t)
+	if err := os.WriteFile(filepath.Join(f.root, "agent-ran-before"), nil, 0600); err != nil {
+		t.Fatal(err)
+	}
+	r, err := NewService(nil, nil, f, nil, nil, nil).ConfirmExistingCore(context.Background(), "new-operation", f.plan, f.input, func(Result, int) error { return nil })
+	if err == nil || r.Outcome != "unknown" || len(f.scripts) != 1 {
+		t.Fatal("inactive Agent with Exec history was treated as unstarted")
+	}
+	if _, err := os.Stat(filepath.Join(f.root, "actions")); !os.IsNotExist(err) {
+		t.Fatal("existing Agent execution was replayed")
 	}
 }

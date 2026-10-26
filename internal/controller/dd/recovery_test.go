@@ -265,9 +265,15 @@ type ddExistingCoreRun struct {
 	*ddPreCLINode
 	calls    int
 	lostTail bool
+	boot     string
 }
 
 func (n *ddExistingCoreRun) Run(ctx context.Context, id, command string, stdin []byte) (sshtransport.CommandResult, error) {
+	if n.boot != "" && strings.Contains(string(stdin), "XUI_DD_TARGET") {
+		out, err := n.ddPreCLINode.Run(ctx, id, command, stdin)
+		out.Stdout = []byte(strings.Replace(string(out.Stdout), n.proof.r.Result.FinalSystem.BootID, n.boot, 1))
+		return out, err
+	}
 	if !strings.Contains(string(stdin), "read_facts()") {
 		return n.ddPreCLINode.Run(ctx, id, command, stdin)
 	}
@@ -293,6 +299,16 @@ func (n *ddExistingCoreRun) Run(ctx context.Context, id, command string, stdin [
 	snapshot := fmt.Sprintf(`{"schema_version":"snapshot.xui/v1","traffic":{"value":{"node_id":%q,"source":"persisted_node_counters","node":{"inbound_total":0,"outbound_total":0,"cycle_usage":0}},"error":null},"running_config":{"value":null,"error":null},"xray":{"value":{"version":"26.9.9","runtime":{"pid":2788},"listeners":[{"address":"127.0.0.1","port":10085}]},"error":null}}`, id)
 	wire, _ := json.Marshal(map[string]any{"outcome": "managed", "phase": "completed", "completed_actions": []string{"core-confirmed", "services-enabled", "agent-started", "fresh-health", "fresh-snapshot"}, "facts_sha256": ddPreCLIHash(facts), "health": map[string]any{"type": "response", "request_id": "new-health", "ok": true, "data": map[string]any{"db_healthy": true, "core_healthy": true, "core_type": "xray"}}, "snapshot": map[string]any{"type": "response", "request_id": "new-snapshot", "ok": true, "data": json.RawMessage(snapshot)}})
 	return sshtransport.CommandResult{Stdout: wire}, nil
+}
+
+func TestDDExistingCoreResumeRejectsNewOSBootBeforeTail(t *testing.T) {
+	f := newDDExistingCoreProof(t)
+	remote := &ddExistingCoreRun{ddPreCLINode: f.remote, boot: "different-boot"}
+	f.service.transport = remote
+	_, result := runDDResumeProof(t, f)
+	if result.ErrorCode != "dd.management_boot_changed" || remote.calls != 0 || f.remote.runs != 0 || result.ManagementConfirmation.Attempt.Attempted {
+		t.Fatal("new boot reused old Agent execution history", result.ErrorCode)
+	}
 }
 
 func TestDDExistingCoreResumeReachesOriginalRestoreAndKeepsHistory(t *testing.T) {

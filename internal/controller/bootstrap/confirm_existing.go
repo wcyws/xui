@@ -167,8 +167,11 @@ exec 9<>/run/xui-bootstrap.lock
 flock -n 9
 check_agent_stopped() {
  state=$(systemctl is-active xnode-agent.service) && code=0 || code=$?
- case "$state:$code" in inactive:3|failed:3) ;; *) return 1;; esac
- test "$(systemctl show xnode-agent.service --property=MainPID --value)" = 0
+ test "$state:$code" = inactive:3
+ # MainPID=0 alone also describes a service that already ran and exited.
+ for property in MainPID ExecMainPID ExecMainStartTimestampMonotonic ExecMainExitTimestampMonotonic NRestarts; do
+  test "$(systemctl show xnode-agent.service --property="$property" --value)" = 0
+ done
 }
 read_facts() {
  test "$(systemctl show xray.service --property=ActiveState --value)" = active

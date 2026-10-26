@@ -338,6 +338,7 @@ func (s *Service) execute(ctx context.Context, a admission) error {
 	if err := s.phase(ctx, r, "wait-system", 40); err != nil {
 		return err
 	}
+	previousSystem := r.Result.FinalSystem
 	system, err := s.waitFinalSystem(ctx, r)
 	if err != nil {
 		var trustRequired *nodes.SSHTrustRequired
@@ -345,6 +346,11 @@ func (s *Service) execute(ctx context.Context, a admission) error {
 			return s.fail(ctx, r, "dd.trust_confirmation_required", "unknown", 40, err)
 		}
 		return s.fail(ctx, r, "dd.final_system_not_confirmed", "unknown", 40, err)
+	}
+	// Agent execution history is evidence from this boot. A new boot cannot
+	// establish that the earlier unknown installation's tail was never run.
+	if a.confirmExisting && (previousSystem == nil || previousSystem.BootID != system.BootID) {
+		return s.fail(ctx, r, "dd.management_boot_changed", "unknown", 40, errors.New("original Core confirmation boot changed"))
 	}
 	r.Result.FinalSystem = system
 	if steps.Reboot.Attempted && !steps.Reboot.Completed {
