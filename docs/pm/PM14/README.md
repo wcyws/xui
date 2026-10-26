@@ -114,9 +114,9 @@
 
 唯一PM14-2184/Worker2185沿原分支及[DraftPR2186](https://github.com/wcyws/xui/pull/2186)继续完整DD目标，已迁root，尚未完整交付。当前[DD合同](workers/dd-reinstall.md#正式-role本任区间与单写者)按spec最小修正：新显式继续重新确认同installation当前boot，明确未attempt的Bootstrap可继续，实际执行unknown不盲重放；原Task/attempt/raw、Node/Plan/Binding/Trust和执行窗口boot一致性保持。
 
-最新现场仍为71f9：下载/安装/初始化已完成，Core启动确认unknown，原错误缺当时PID/exe，唯一cause未证；后来同owner的Core身份匹配不改旧结果。原Controller/现场句柄与keeper已交清，Agent尾段/Restore尚未进入。f1acd829实际移植固定上游一次1s/is-active确认，保原身份检查，本地证明不冒远端验收。
+本段真实接续生成最新e2f4387（previous71f9）：原Core2788:5450193新鲜确认及Agent/health/snapshot尾段managed，两个原Run exit0；随后原同Node Restore complete，database/alignment/enforcement_complete均true，原Restore正常切换到Core3584:6141258。Task自然failed/verify90，DDpartial/dd.verification_not_complete，完整DD未accept。PM独立只读原恢复回执及当前快照：running_config.sourceRevisionId为空，runtime_confirmation为window_invalid/confirmed=false/limits=null；当前不满足原verify，未证当次唯一cause。旧71f9unknown、10Task24logs/原Run/包/Plan/key/config保持，27表仅新Task1/log2；缺失区间current_preserved=false/gap_after原文保留。Worker及PM所有本题SQL/SSH/Controller已交清，keeper已释放，产品Agent/Core仍运行。
 
-本段已实现c8009c45原安装确认→未执行管理尾段→原Restore接线，直接复用原CLI、锁和共同结果校验。PM独立核实际旧receipt/owner及关键本地路径通过；Agent停止但有执行历史、确认模式变boot拒绝，未attempt新boot仍可继续。准确条件和证明边界取[DD owning合同](workers/dd-reinstall.md#原安装core确认与未执行管理尾段合同)。待普通构建及原adapter交清，fresh核现场控制后沿原Worker正常请求接续；尚无本段真实管理/Restore结果，完整DD未accept。两机自主授权保持，不重装/重启已运行Core，不重放旧unknown。
+准确合同、证据与接续点取[DD owning合同](workers/dd-reinstall.md#原安装core确认与未执行管理尾段合同)。本段到界，后续仅处理持久source revision/运行确认接缝，不把完整DD未完当自动扩任依据。
 
 ## 已交 Controller 能力与证据
 

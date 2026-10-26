@@ -70,7 +70,7 @@ PM独立亲核27表：原8Task20logs及其它25表/B/Binding/Trust、旧Run/包/
 
 当前候选c8009c45已实现上述接线。Agent准入只接受inactive且MainPID、ExecMainPID、启动/退出单调时间戳、NRestarts全零，锁内两次核；这些事实只在原unknown同OS boot有效，确认模式变boot在尾段前拒绝，原未attempt新boot准入保持。Agent单次start使用ignore-dependencies，防其Wants在Core退出时隐式重启Core；末次代际核对仍必须通过。
 
-PM已独立亲读生产链并验证原71f9/owner/真实固定digest输入；本地真实shell/flock/files证明尾段、归属/代际变化拒绝及Agent执行历史拒绝，systemctl/proc/CLI为夹具。DD Resume经实际Dispatcher到原Restore provider的not-found证明接线，不代表Restore成功；新尾段unknown及重开零重放、原历史保留已核。精确证据在assigned `.local/dd-reinstall/resume-20261026/PM-confirm-candidate-review.json`。待普通无overlay构建/原adapter交清后fresh核控制，由原Worker正常现场接续；以真实期限/终态观察，不用600提前drain。当前未有新现场结果，完整DD未accept。
+PM已独立亲读生产链并验证原71f9/owner/真实固定digest输入；本地真实shell/flock/files证明尾段、归属/代际变化拒绝及Agent执行历史拒绝，systemctl/proc/CLI为夹具。DD Resume经实际Dispatcher到原Restore provider的not-found证明接线，不代表Restore成功；新尾段unknown及重开零重放、原历史保留已核。精确证据在assigned `.local/dd-reinstall/resume-20261026/PM-confirm-candidate-review.json`。本段真实接续生成最新e2f4387（previous71f9）：原Core2788:5450193新鲜确认及Agent/health/snapshot尾段managed，两个原Run exit0；随后原同Node Restore complete，database/alignment/enforcement_complete均true，原Restore正常切换到Core3584:6141258。Task自然failed/verify90，DDpartial/dd.verification_not_complete，完整DD未accept。PM独立只读原恢复回执及当前快照：running_config.sourceRevisionId为空，runtime_confirmation为window_invalid/confirmed=false/limits=null；当前不满足原verify，未证当次唯一cause。旧71f9unknown、10Task24logs/原Run/包/Plan/key/config保持，27表仅新Task1/log2；缺失区间current_preserved=false/gap_after原文保留。Worker及PM所有本题SQL/SSH/Controller已交清，keeper已释放，产品Agent/Core仍运行。 独立证据入口为assigned `.local/dd-reinstall/resume-20261026/PM-confirm-restore-result-review.json`及`PM-confirm-final-control.json`。本任到界；下一最小接续是对照原Restore/持久running source/运行确认provider解释两项缺口，不重放已完成管理或Restore，由直属Sup决定下一有限段。
 
 ### 已有事实与复用证据
 
