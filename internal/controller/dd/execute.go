@@ -13,6 +13,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/wcyws/xui/internal/contracts/bundle"
 	"github.com/wcyws/xui/internal/contracts/command"
 	derrors "github.com/wcyws/xui/internal/contracts/errors"
 	"github.com/wcyws/xui/internal/controller/backup"
@@ -635,12 +636,17 @@ func (s *Service) verify(ctx context.Context, r *record) (*Verification, error) 
 	if err != nil {
 		return nil, err
 	}
+	return verifyRestoredObservation(r, receipt, snapshot)
+}
+
+func verifyRestoredObservation(r *record, receipt command.StateRestoreResult, snapshot telemetry.NodeObservation) (*Verification, error) {
 	x := snapshot.Xray.Value
 	running := snapshot.RunningConfig.Value
 	confirmation := snapshot.RuntimeConfirmation
 	management := snapshot.ManagementHealth
 	if snapshot.Traffic.Error != nil || snapshot.Traffic.Value.NodeID != r.Result.NodeID || snapshot.Traffic.Value.Source != "persisted_node_counters" || snapshot.Xray.Error != nil || x.Runtime == nil || x.Runtime.PID <= 0 || x.Version == nil || *x.Version != r.Result.Options.Bootstrap.Core.Version ||
-		snapshot.RunningConfig.Error != nil || running == nil || running.SourceRevisionID != receipt.RevisionID || running.RunningRevisionID != receipt.RevisionID ||
+		snapshot.RunningConfig.Error != nil || running == nil || running.RuntimeState != bundle.RuntimeStateApplied || running.Status != bundle.StatusSucceeded ||
+		running.RequestedRevisionID != receipt.RevisionID || running.RunningRevisionID != receipt.RevisionID || running.CoreType != r.Result.Options.Bootstrap.Core.Type || running.CoreVersion != r.Result.Options.Bootstrap.Core.Version ||
 		confirmation == nil || confirmation.Error != nil || !confirmation.Value.Confirmed || confirmation.Value.NodeID != r.Result.NodeID || confirmation.Value.RevisionID != receipt.RevisionID || confirmation.Value.CoreBootID != receipt.CoreBootID || confirmation.Value.Limits == nil ||
 		management == nil || management.Error != nil || management.Value.NodeID != r.Result.NodeID || !management.Value.Health.DBHealthy || !management.Value.Health.CoreHealthy ||
 		snapshot.Certificates.Error != nil || snapshot.CertificateAutonomy == nil || snapshot.CertificateAutonomy.Error != nil ||

@@ -12,11 +12,85 @@ import (
 	"testing"
 	"time"
 
+	"github.com/wcyws/xui/internal/contracts/bundle"
+	"github.com/wcyws/xui/internal/contracts/command"
 	contracttask "github.com/wcyws/xui/internal/contracts/task"
+	contracttraffic "github.com/wcyws/xui/internal/contracts/traffic"
+	"github.com/wcyws/xui/internal/contracts/trafficpolicy"
 	"github.com/wcyws/xui/internal/controller/bootstrap"
 	"github.com/wcyws/xui/internal/controller/nodes"
 	"github.com/wcyws/xui/internal/controller/sshtransport"
+	"github.com/wcyws/xui/internal/controller/telemetry"
+	"github.com/wcyws/xui/internal/node/cert"
+	"github.com/wcyws/xui/internal/node/metrics"
+	nodeslots "github.com/wcyws/xui/internal/node/slots"
+	nodecore "github.com/wcyws/xui/internal/node/state/core"
+	stateslots "github.com/wcyws/xui/internal/node/state/slots"
 )
+
+func TestDDVerifyConsumesRealAppliedRunningState(t *testing.T) {
+	for _, which := range []string{"applied", "restored-failed", "wrong-revision", "wrong-version", "runtime-unknown", "limits-missing"} {
+		t.Run(which, func(t *testing.T) {
+			db, err := nodecore.OpenStateDB(filepath.Join(t.TempDir(), "state.db"))
+			if err != nil {
+				t.Fatal(err)
+			}
+			defer db.Close()
+			if _, err := nodecore.MigrateStateDB(db); err != nil {
+				t.Fatal(err)
+			}
+			repo := stateslots.NewRunningConfigRepo(db)
+			state := stateslots.RunningConfigState{SourceRevisionID: "old-unverified-source", RequestedRevisionID: "restored-revision", RunningRevisionID: "restored-revision", CoreType: "xray", CoreVersion: "26.9.9", BinaryPath: "/opt/xui/cores/xray/26.9.9/xray", ConfigPath: "/etc/xui/core/config.json", RuntimeState: bundle.RuntimeStateApplied, Status: bundle.StatusSucceeded}
+			if which == "wrong-revision" {
+				state.RequestedRevisionID = "another-revision"
+				state.RunningRevisionID = "another-revision"
+			}
+			if which == "wrong-version" {
+				state.CoreVersion = "26.7.28"
+			}
+			if err := repo.Upsert(state); err != nil {
+				t.Fatal(err)
+			}
+			if which == "restored-failed" {
+				state.SourceRevisionID = ""
+				state.RuntimeState = bundle.RuntimeStateRestored
+				state.Status = bundle.StatusFailed
+				if err := repo.Upsert(state); err != nil {
+					t.Fatal(err)
+				}
+			}
+			running, err := metrics.NewRunningConfigSnapshotCollector(nodeslots.NewRunningConfigService(repo)).CollectRunningConfigSnapshot()
+			if err != nil || running == nil || running.SourceRevisionID != "" {
+				t.Fatal("real provider did not clear old unverified source", err)
+			}
+			r := &record{Result: Result{NodeID: "node", Options: Options{Bootstrap: bootstrap.Options{Core: bootstrap.CoreOptions{Type: "xray", Version: "26.9.9"}}}}}
+			receipt := command.StateRestoreResult{RevisionID: "restored-revision", CoreBootID: "321:777"}
+			version := "26.9.9"
+			snapshot := telemetry.NodeObservation{RequestID: "fresh-read",
+				Xray:                telemetry.NodeObservationSection[metrics.XrayMetrics]{Value: metrics.XrayMetrics{Runtime: &metrics.XrayRuntimeMetrics{PID: 321}, Version: &version}},
+				RunningConfig:       telemetry.NodeObservationSection[*stateslots.RunningConfigState]{Value: running},
+				Traffic:             telemetry.NodeObservationSection[contracttraffic.TrafficContributionSnapshot]{Value: contracttraffic.TrafficContributionSnapshot{NodeID: "node", Source: "persisted_node_counters"}},
+				CertificateAutonomy: &telemetry.NodeObservationSection[cert.AutonomyObservation]{},
+				ManagementHealth:    &telemetry.NodeObservationSection[metrics.ManagementHealth]{Value: metrics.ManagementHealth{NodeID: "node", Health: command.AgentHealth{DBHealthy: true, CoreHealthy: true}}},
+				RuntimeConfirmation: &telemetry.NodeObservationSection[metrics.RuntimeConfirmation]{Value: metrics.RuntimeConfirmation{NodeID: "node", RevisionID: receipt.RevisionID, CoreType: "xray", CoreVersion: version, CoreBootID: receipt.CoreBootID, ObservedAt: time.Now().UTC(), Confirmed: true, Limits: &metrics.RuntimeLimits{NodeUsageMode: trafficpolicy.NodeUsageMode("sum_in_out"), ClientEligibilities: []metrics.RuntimeEligibility{}, Decisions: []metrics.RuntimeDecision{}}}},
+			}
+			if which == "runtime-unknown" {
+				snapshot.RuntimeConfirmation.Value = metrics.RuntimeConfirmation{NodeID: "node", ObservedAt: time.Now().UTC(), Reason: "window_invalid"}
+			}
+			if which == "limits-missing" {
+				snapshot.RuntimeConfirmation.Value.Limits = nil
+			}
+			got, err := verifyRestoredObservation(r, receipt, snapshot)
+			if which == "applied" {
+				if err != nil || got == nil {
+					t.Fatalf("valid real applied/source-empty state rejected: %v", err)
+				}
+			} else if err == nil {
+				t.Fatal("invalid state/revision/version/runtime was accepted")
+			}
+		})
+	}
+}
 
 type ddOutputRunFixture struct {
 	result sshtransport.CommandResult
