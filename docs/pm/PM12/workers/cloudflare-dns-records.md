@@ -2,6 +2,8 @@
 
 首次完整冻结 v1，2026-10-26。唯一产品 tracking [#2192](https://github.com/wcyws/xui/issues/2192)，实现/材料任务 [#2194](https://github.com/wcyws/xui/issues/2194)。本文件是唯一 Worker route；普通实现选择由 Worker 自主完成，反证交 PM 原位修订。
 
+当前正常产品已由原Worker及PM各自不同封存input/新DB-key独立通过真实Cloudflare页→Task→官方回读、同key新进程/浏览器回看与own-ID清理；六个新ID均已回收、两固定名空、原frt保持。最终亲验原件及本任区间复核见文末；产品PR2196及Worker最终验收/收口仍由唯一PM办理，不把首冻结、授权或checkpoint当accept。
+
 ## 结果、职责与本任区间
 
 管理员在正常 Certificates 页选择已保存 Node/provider/hostname，读取官方当前记录，明确选择新建 A/AAAA 或一个 exact record ID，输入地址、TTL 与代理设置并确认。原 Controller Task 一次创建/更新明确记录，再用独立官方 GET 读回；后续能单独改变所选 A/AAAA 的代理开关。页面显示请求、实际写回、读回和失败/unknown，原 Tasks 与同 DB/key 新进程可回看历史。
@@ -191,3 +193,23 @@ PM已实读3033/3034、265c9ab3完整Task/README差量及原8 Task/请求、SDK�
 本任沿SUP已给scope完成PM自己的不同input/新DB-key亲验，结束条件仍是首次本人真实云段与材料/控制可交清的checkpoint；原字段及3030/348bbf95理由有界复用，并在当前Worker首结果点复核：下一链与刚核真实SDK/官方规范TTL/Task结果及现成材料直接相连，换任会重核这项输入/真云前态/读回映射；当前授权a99d8662、owner、Worker已交清/PM尚未亲验边界、原thread/sol-max/cwd和正常源码未变可对原件。PM自己构建binary SHA7a1464ee、原封input SHAa797e47b与新的0600/32-byte key均已核，pm-cloud-run-01尚无DB/Controller/Task/CF写，独立Actor/Node/provider/47813与Worker输入不同。
 
 CF写窗口现在仅PM12-2192持有；仍先fresh固定zone/原frt/PM空名，再原正常页→原Task→独立官方Get、同DB-key新process/browser纯回看及自己的confirmed ID清理。只读和失败原件保留，进程解析/正常TLS与刚核通路相同。失效点为这一本人真实云段结果/材料/控制可准确交清，或先来的真实CF/输入/保全反证、返修/路径/理解负担增长；届时沿SUP报告三依据并复议，不借Worker已交付无限续任或把checkpoint当审批。PR最终文档/合并尚待亲验结果，不预报accept或产品merge。
+
+### PM独立真实Cloudflare亲验与控制交清
+
+2026-10-26 16:41:53–16:42:46 UTC（Asia/Shanghai 10-27），在原Worker三条IDs已清理/两进程exit0/CF窗口交清后，PM以自己的派前封存input SHAa797e47bd7027da2a406bc9d348900056d4a1ffabd0127efb341243cd8b98bd2、新32-byte paddedBase64/0600 key和pm-cloud-run-01新DB/browser运行自己构建的正常embedded SPA binary SHA7a1464eee7abea69186161a1b8f53d8aac4531811be40fd3b0a2fdf7b0480ad6。实际源码head f48b299370a6fe50bbcd399f888b19cc4dacc69c，相对本人构建时cdf07b78的production/CLI源码零差量；只复用原SDK及已核进程hosts/正常TLS，无peer/额外CA/fixture。原token仅已知受限路径→内存→子进程stdin，cf-token为/dev/stdin链接，不读完整旧authorization或复制token/key。
+
+fresh官方zone/原frt/PM固定名空后，在正常Certificates页保存自己的Otter DNS PM/Otter CF PM及pm-dns-2192.frt.cc.cd；新Node/provider/hostname、DB-key及全部record IDs均与Worker不同，封存字节未改。8个正常POST/原九字段Task：3 create、2 exact-ID地址/TTL更新、2 proxy共7完整mutation=observed success/100；明确同值New真实拒绝HTTP400/CF81058、failed/progress0、mutation/observed null。Cancel0POST，无盲重放或云端故障注入；先前local peer的403/丢回包/旧running分类保持原证明边界。
+
+PM三个confirmed own IDs：幸存A c985f3b162e1cfa222ca9a3407b0bb38=198.51.100.218/TTL120/false；所选第二A ae354043e7a61640d50e570097a03397从198.51.100.219/TTL120到203.0.113.219/TTL900；AAAA 10b3084c82f4891c08ceeec041304fb1从2001:db8:2192::1/TTL120到::2/TTL900。仅第二A exact ID sparse proxy true→false，官方实际规范TTL1且关闭后仍1，最终A为203.0.113.219/TTL1/false；survivor及AAAA保持。请求、before、mutation、独立observed分别在真实payload，未隐式修TTL。
+
+本人实读八个完整Task/安全请求及SQLite九字段/opaque payload，数据库与最初Task receipts逐字段相等；独立官方SDK getter全部七字段=正常页最终列表=同DB/key新Controller/new browser当前列表。旧八个Task回看终态保持，reopen0POST/0重放/无fixture row；已亲看dns-page.png（token清空、自己的provider/hostname/三record及真实proxy payload）、tasks-page.png和reopen.png（原Task/持久log/请求与观测）。两Controller PID2977893/2978088均TERM/wait exit0，47812/47813无监听。
+
+自己的cleanup先Get核全部own IDs/name/A或AAAA，再每ID Delete一次，三条confirmed删除收据=own creation ledger；官方PM同名空。最后独立原probe核两固定名均空，原frt exact ID5b00ea510652f535878f92a972d8133a/154.36.144.141/TTL1/proxytrue前后完整保持，known remaining/unknown write IDs均[]。Worker与PM合计六个新ID已清理，双方CF写窗口/进程控制均交清，无剩余外部执行条件或测试record回收动作。
+
+完整原件保本人assigned `.local/cloudflare-dns/pm-cloud-run-01/`：run-cloud.py（原材料仅自身actor/run/port及已核进程解析）、cloud-run-manifest.json、pm-cloud-evidence-audit.json、input.json、原controller.db/controller-key、official-preservation-before/after.txt、browser-proof.json、task-receipts.json、own-record-ids.json、independent-sdk-get.json、independent-get-comparison.json、reopen-proof.json、cleanup-receipts.jsonl、official-pm-after-cleanup.json、port-after-stop.txt、两个Controller日志及三截图。input/key/新Node/CF IDs与Worker不同的核对也在audit；DB/key原件只受限本地保留，不进Git/GitHub。正常产品/真实API已亲验，DNS传播、应用/Xray连通不在本题证明范围。
+
+### 首完整真实集成点的区间反思
+
+SUP给的本次首真实云段区间现到可审结束点：原Worker完整结果/材料已交，PM独立正常产品/官方读回/same-key/own-ID清理均准确交清，没有在途写或未知ID。当前能力仍缺最终current/catalog证据收口、唯一PR终验/合并及Worker accept/Role交付；这些由原integrating PM拥有，checkpoint不替代accept。
+
+建议仅有界接续本题上述收口：连续性收益为刚核的两份真实请求/Cloudflare TTL规范化/七字段/SQLite与现有actual caller可直接配对最终同PR材料，立即换任会重做这项验收来源和文档映射；可靠性证据为原正式PM/唯一Worker与真实sol-max/sol-high never/full已核、a99d8662及d424fe9e最新授权/保全边界一致、原源码未变、双窗零剩余IDs/退出、local与真云限制分清，没有待决输入或新业务。失效点是本题唯一PR/Worker/资源/领域文档能完整交SUP，或出现新的代码/共享接口/材料返修与理解负担；不承接F10/F11、其它能力或新矩阵，不滚动扩段。沿原SUP报告本点及续任建议，由直接管理者按原链明确有界收口或同任务安全交接。
