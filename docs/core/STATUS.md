@@ -4,7 +4,7 @@
 
 ## 当前协调与工作方式
 
-[#2184完整DD](../pm/PM14/workers/dd-reinstall.md)204220验证complete后，首真实贡献ΔS=(10581,0)准确入原B；fixture地址不合原loopback规则，双向目标未达。PM独立核账本/旧历史/后检，资源已交清；B167772160保留，下一仅修fixture地址，不改产品恢复语义。完整DD终验/发行/merge未完成。两机授权沿[当前用户要求](../user/USER_REQUIREMENTS.md#文档与事实边界)。
+[#2184完整DD](../pm/PM14/workers/dd-reinstall.md)已核恢复后双向新增(10576,40991)准确入原B，旧失败event3及历史保留，副本去重通过；PM独立后检与本题资源交清。仍缺真实browser三行为、PM不同输入完整终验、最终Node修正发行及review/merge，未全accept。两机授权沿[当前用户要求](../user/USER_REQUIREMENTS.md#文档与事实边界)。
 
 [#2174 Basic显式X25519 VLESS Encryption](../pm/PM16/workers/vless-encryption-generation.md#pm-独立验收与产品收口)已接通原bodyless keypair→pending decryption→原Submit/Save/Compile/显式Push→Clients原native Blob。PM本人对获用户批准的Cedarwave marker-allow-v2独立自构建亲验通过：新随机生成/Cancel、同DB-key新PID/profile回读、完整14字段Compile、原Blob首/第二/恢复literal、独立wrong-public拒绝、Y仅Save savedY/appliedX及全库/normal poll，两定向tests与独立build均通过。六项另版只放行本场TCP127.0.0.1:32744，原封存和两curl28/旧curl52保全，不冒原封零改通过或已证旧动态根因。无新API/ID/public twin/自动SavePush，none/手填/KeepSetUnset/lossless及两REALITY guard保持。题内运行资源已退出，原件/旧资源由原PM链保全；唯一产品PR、Worker正式接受归档及Issue/tracking收口只取原Issue和验收包。
 

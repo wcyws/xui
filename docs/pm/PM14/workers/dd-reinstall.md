@@ -24,11 +24,13 @@ Worker 是一个内聚结果：必要 provider 适配、DD 编排、生产注册
 - end_condition：这一轮准确成功或失败、PM核对、去重与全部控制交清及准确余项清单，或具体欠证/冲突/provider。不自动再marker、发行或merge。
 - review_triggers：目标/身份/信任/包/来源或不应变历史改变，控制不清、新unknown、无法解释的新失败、需改产品/政策/装工具/扩大材料或上下文不可靠。
 
-当前基线：原B quota167772160保持，lifetime/current-cycle方向均(31751,82048)，history event3真实新增(10581,0)，恢复E及Agent3548:6141234/Core3584:6141258不变。PM已独立核Source/原件及SSH后检。原唯一marker curl28/5秒零响应，双向目标未达；原最终包freedom仅允许Node loopback32053，材料却移Root10.1.2.4，PM审核也漏此前提。输入不匹配已证，不冒逐连接唯一cause，不改Source/allow rule迁就材料。
+本轮Node允许loopback的一次官方marker成功，真实nonreset ΔS=(10576,40991)，正常生产F11准确入原B：lifetime/current-cycle=(42327,123039)，history event4与恢复E/watermark相符，旧失败event3整行保留。PM独立live27表/旧12Task28logs/计划与原件、远端fresh snapshot/同Agent-Core代际及SSH保护均通过；副本重复与旧e71零新增，明确不冒生产重放。PATCH0、无Core重建/配置替换/产品改动；B167772160保留。临时Node httpd及客户端/Controller/SQL/SSH均关闭，产品Agent/Core仍运行。此段完成，不是完整DD验收。
+
+上段curl28实际(10581,0)和Root地址不匹配原件保留，PM审核漏查责任保持；不以本轮成功改写历史。证据为assigned `.local/dd-reinstall/resume-20261026/PM-loopback-contribution-review.json`及`PM-loopback-control.json`。
 
 本段不再PATCH B/Push/Restore/DD resume/安装或替换source；先fresh控制、loopback端口及busybox可用性，仅本题临时fixture，结束精确关闭。HTTP body只作输入，沿原采集/生产F11与真实方向增量/E核账，生产新增与副本重复旧段实验分列；真实周期变化如实解释。PM私有预封input/oracle不改，Worker不得读取；本轮通过也不冒PM不同输入完整DD终验。现产品源码无新增授权，复用现marker/ledger/F11及必要最薄adapter，不造新平台。
 
-续任三依据：刚连贯核原B政策动作/同代际/event3与恢复E及副本去重，下一仅把fixture放回明确允许位置，直接比较已有基线；当前授权/owner/来源/独立性与live终态一致，不混淆旧unknown或Apply资格。具体收益只到一个loopback实际结果及控制/余项，触发上述变化即失效，不借DD整体未完无限续任。前段原件见assigned `.local/dd-reinstall/resume-20261026/PM-first-contribution-{review,control,endpoint}.json/md`与`PM-DD-remaining-acceptance.md`。
+续任三依据：刚连贯核原B政策动作/同代际/event3与恢复E及副本去重，下一仅把fixture放回明确允许位置，直接比较已有基线；当前授权/owner/来源/独立性与live终态一致，不混淆旧unknown或Apply资格。具体收益只到一个loopback实际结果及控制/余项，触发上述变化即失效，不借DD整体未完无限续任。前段原件见assigned `.local/dd-reinstall/resume-20261026/PM-first-contribution-review.json`、`PM-first-contribution-control.json`、`PM-first-contribution-endpoint.md`；准确余项见同目录`PM-DD-remaining-acceptance.md`。
 
 同段源码复用纠偏：固定 [Xray-install e741a4f](https://github.com/XTLS/Xray-install/blob/e741a4f56d368afbb9e5be3361b40c4552d3710d/install-release.sh) `install_startup_service_file` 使用直接Xray单配置ExecStart，`start_xray`与main使用start→一次1秒等待→is-active；源码及GPL-3.0已亲读。优先直接移植适用启动/确认片段，XUI仅适配现provider调用、固定路径/单配置与真实身份核验；实际候选`f1acd829`只改N04-F02实现及直接测试：既有runner执行start→sleep 1s→is-active，随后原exe/argv/confdir检查；inactive/命令错误保cause。env仍用于清两个confdir变量，未改单元模板或Type。完整GPL沿原件及仓库既有 `internal/controller/dd/assets/LICENSE` 保留，代码注明固定来源。真实本地包装器延后exec经公开Start路径RED同SameFile错误→GREEN，systemctl/binder为替身；PM在同候选独立跑关键测试通过。固定1秒不承诺任意慢机ready，仍不匹配就报错，不循环。最新b0d349e相同启动序列仅多实例变化，不全量升级。若不移植须指出实际输入/调用差异。现simple/env立即SameFile与上游时点不同，说明待验证实现缺口，不证明71f9当时exe身份；不预选Type修法、不造通用等待/重试器。只做足以选定实现的最小真实证明，不重装已完成OS或重新造已嵌入的reinstall安装器。
 

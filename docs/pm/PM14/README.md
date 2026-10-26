@@ -116,7 +116,7 @@
 
 本段真实接续生成最新e2f4387（previous71f9）：原Core2788:5450193新鲜确认及Agent/health/snapshot尾段managed，两个原Run exit0；随后原同Node Restore complete，database/alignment/enforcement_complete均true，原Restore正常切换到Core3584:6141258。Task自然failed/verify90，DDpartial/dd.verification_not_complete，完整DD未accept。PM独立只读原恢复回执及当前快照：running_config.sourceRevisionId为空，runtime_confirmation为window_invalid/confirmed=false/limits=null；当前不满足原verify，未证当次唯一cause。旧71f9unknown、10Task24logs/原Run/包/Plan/key/config保持，27表仅新Task1/log2；缺失区间current_preserved=false/gap_after原文保留。Worker及PM所有本题SQL/SSH/Controller已交清，keeper已释放，产品Agent/Core仍运行。
 
-cd4f8d43的204220仅验证接续已complete；后续首真实贡献为ΔS=(10581,0)且准确入原B，双向目标未达，原因边界为fixture地址违背原loopback规则。PM已独立核账本/原件/后检并交清控制，B167772160保留；副本重复/旧段零新增。完整DD终验/发行/merge仍待，准确余项和最小下一动作见[DD current](workers/dd-reinstall.md#正式-role本任区间与单写者)。
+本轮Node允许loopback的一次官方marker成功，真实nonreset ΔS=(10576,40991)，正常生产F11准确入原B：lifetime/current-cycle=(42327,123039)，history event4与恢复E/watermark相符，旧失败event3整行保留。PM独立live27表/旧12Task28logs/计划与原件、远端fresh snapshot/同Agent-Core代际及SSH保护均通过；副本重复与旧e71零新增，明确不冒生产重放。PATCH0、无Core重建/配置替换/产品改动；B167772160保留。临时Node httpd及客户端/Controller/SQL/SSH均关闭，产品Agent/Core仍运行。此段完成，不是完整DD验收。 完整DD尚缺真实browser三行为、PM不同输入完整独立亲验与最终发行/集成收口，见[DD current](workers/dd-reinstall.md)。
 
 ## 已交 Controller 能力与证据
 
