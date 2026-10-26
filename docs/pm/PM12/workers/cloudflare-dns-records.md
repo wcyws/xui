@@ -183,3 +183,11 @@ PM实际在该进程环境运行原官方SDK probe exit0，原生产URL及正常
 完整原件在assigned `.local/cloudflare-dns/cloud-run-02/`：run-cloud.py（原runner仅新run/已核三解析变量/已知token路径）、cloud-run-manifest.json、cloud-evidence-audit.json、official-preservation-before/after.txt、official-worker-before/after-cleanup.json、browser-proof.json、task-receipts.json、browser-trace.json、own-record-ids.json、independent-sdk-get.json、independent-get-comparison.json、reopen-proof.json、cleanup-receipts.jsonl、port-after-stop.txt、controller-first/reopened.txt、原controller.db/controller-key与dns-page/tasks-page/reopen.png。本人实看正常页截图token已清空及实际record/Task展示，独立核安全Task/SQLite、七字段与删除收据/前后frt，不只用PASS文字。binary SHA a88d51f3093f2f696872e5c59e1215888f44466ce857193600c4c7d35aaed941及input SHA23fe4dc24fdbdc8a6eafac379e6e0922b2830dc3746fc332147fee0e60982cce未变；token只受限原路径到内存/子进程stdin、cf-token为/dev/stdin链接，未读完整authorization/SSH key、未复制认证或输出SDK raw header。运行说明只补README进程解析前提/原件，不改production/current/catalog。
 
 原3033首次真实产品checkpoint反思已向PM交原件与限制；原区间内只收独立Get/同key回看/现3 IDs回收和控制，连续性收益是掌握同一云端资源事实的原正常链收口，owner/授权/解析/已验未验可靠。现完整Worker实现/材料/local证明和本次已授权真实结果/控制均交齐，本次新区间与这项续任依据到点失效，下一接续点为PM自己的不同封存input/新DB-key/browser独立云段与accept，Worker不为保持active或目标尚未由PM验收继续新结果。正常页/Task/官方API已证明，DNS传播、应用/Xray连通未测试；本地403/丢回包/旧running分类仍是先前local证据，不改写成真实云端故障。Worker可delivered并自然final，PM独立亲验后才accept。
+
+### PM接Worker完整云段及独立窗口
+
+PM已实读3033/3034、265c9ab3完整Task/README差量及原8 Task/请求、SDK全七字段、same-key reopen、三条Delete收据、前后原frt、已退出进程与端口；自己的worker-cloud-evidence-audit.json核7完整success/1真实81058拒绝、Cancel0/reopen0、创建与删除ID集合一致、known/unknown剩余[]。fresh原Worker turn01a17907-cc35-7890-853a-7a15724d6290自然completed/error=null，detached265c9ab3 clean、该窗口已交清；完整交付待PM本人独立产品亲验后accept，Worker不再持写窗口。
+
+本任沿SUP已给scope完成PM自己的不同input/新DB-key亲验，结束条件仍是首次本人真实云段与材料/控制可交清的checkpoint；原字段及3030/348bbf95理由有界复用，并在当前Worker首结果点复核：下一链与刚核真实SDK/官方规范TTL/Task结果及现成材料直接相连，换任会重核这项输入/真云前态/读回映射；当前授权a99d8662、owner、Worker已交清/PM尚未亲验边界、原thread/sol-max/cwd和正常源码未变可对原件。PM自己构建binary SHA7a1464ee、原封input SHAa797e47b与新的0600/32-byte key均已核，pm-cloud-run-01尚无DB/Controller/Task/CF写，独立Actor/Node/provider/47813与Worker输入不同。
+
+CF写窗口现在仅PM12-2192持有；仍先fresh固定zone/原frt/PM空名，再原正常页→原Task→独立官方Get、同DB-key新process/browser纯回看及自己的confirmed ID清理。只读和失败原件保留，进程解析/正常TLS与刚核通路相同。失效点为这一本人真实云段结果/材料/控制可准确交清，或先来的真实CF/输入/保全反证、返修/路径/理解负担增长；届时沿SUP报告三依据并复议，不借Worker已交付无限续任或把checkpoint当审批。PR最终文档/合并尚待亲验结果，不预报accept或产品merge。
