@@ -2762,7 +2762,7 @@
 | Responsibility | 非交互执行，捕获 stdout/stderr/exit code。 |
 | Input | 命令、stdin |
 | Output | CommandResult |
-| Caller / actor | C03-F06;C03-F08;C07-F02;C07-F03;C07-F08;C18-F07;C18-F08;C22-F02;C25-F01;C25-F04;C27-F03;C19-F02;C19-F04;C23-F12;C23-F01;C07-F07;C23-F04;C23-F06;C22-F03;C25-F05;C25-F06;C25-F07;C25-F09;C21-F06;C21-F07;C21-F08;C18-F04 |
+| Caller / actor | C03-F06;C03-F08;C07-F02;C07-F03;C07-F08;C18-F07;C18-F08;C22-F02;C25-F01;C25-F04;C27-F03;C19-F02;C19-F04;C23-F12;C23-F01;C07-F07;C23-F04;C23-F06;C22-F03;C25-F05;C25-F06;C25-F07;C25-F09;C21-F06;C21-F07;C21-F08;C18-F04;C26-F03;C26-F04 |
 | Calls | C05-F02 |
 | State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 #2024调用域固定只读dpkg/image/实际GRUB config-env-menu与标准无-o预览，返回原分离输出/真实exit和cause；共享provider不新增命令平台。 #2026 C25-F07用原Run有界只读Linux boot_id；C25-F01仍原OS/version/kernel/arch/packages/services完整读取，不新增Ping。 C25-F09经同一认证/trust Run只读OS/工具、dpkg/准确unit及文件归属/传播与APT simulation、实际after；返回原输出/exit/cause，不创建Task或执行stop/remove。 |
 | Result / debug | 记录 command_name，不记录 secret 参数 |
@@ -2779,7 +2779,7 @@
 | Responsibility | 实时流式输出。 |
 | Input | 命令、日志 sink |
 | Output | CommandResult |
-| Caller / actor | C07-F04;C07-F05;C07-F06;C07-F07;C19-F03;C21-F03;C21-F04;C22-F02;C25-F02;C25-F03;C25-F05;C25-F06;C25-F07;C25-F08;C25-F09;C25-F10;C25-F11;C26-F03;C26-F04;C27-F04 |
+| Caller / actor | C07-F04;C07-F05;C07-F06;C07-F07;C19-F03;C21-F03;C21-F04;C22-F02;C25-F02;C25-F03;C25-F05;C25-F06;C25-F07;C25-F08;C25-F09;C25-F10;C25-F11;C27-F04 |
 | Calls | C05-F02 |
 | State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 #2024调用域只执行准确full-ID产品drop-in写入和一次标准update-grub，原真实stdout/stderr/exit/cause；反馈失败由领域保事实上抛，不重执行，SSH provider与连接所有权保持。 #2026 C25-F07一次固定标准reboot的真实双流/退出消费；session结束或断连不证明新boot，缺exit不造0，恢复不再调用RunStream。 #2035 C25-F03经同一manager/原认证-trust执行一次固定enum apt及前后只读dpkg和可选kernel probe；双流沿真实sink，Wait/真实退出/缺退出分开，缺退出不能以CommandResult零值作0，不改pool/Close/SSH生命周期或重放。 C25-F08/F09按原Node认证/已记录trust执行有限sysctl/file或一次标准stop/remove；真实ExitError非0和缺exit/null保持，各领域producer沿node.network.tuning/node.provider.cleanup写真实双流，APT保原UTF8/URI处理。pool/Close/取消排空保持，不重放。 |
 | Result / debug | Task 页面实时显示 |
@@ -2813,9 +2813,9 @@
 | Responsibility | SFTP 下载。 |
 | Input | 文件路径 |
 | Output | TransferResult |
-| Caller / actor | C27-F03 |
+| Caller / actor | C27-F03;C26-F03 |
 | Calls | C05-F02 |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| State / side effect | 复用池内按原认证与host trust取得的SSH连接；本次SFTP client/file handles、取消、partial与cause保持原Download语义。C27-F03取回原Node包；C26-F03在prepare完成且reboot尚未attempt时取回同次私有installer artifacts。关联、路径持久化、size/SHA校验及Retrieved事实由DD caller负责，Download不新增摘要验证或业务状态职责。 |
 | Result / debug | 支持状态/备份文件 |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
@@ -6219,7 +6219,7 @@
 | Input | DD plan |
 | Output | CommandResult |
 | Caller / actor | C26-F01 |
-| Calls | C05-F05 |
+| Calls | C05-F04;C05-F07 |
 | State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
 | Result / debug | 记录脚本版本和命令 |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
@@ -6235,7 +6235,7 @@
 | Input | 任务 |
 | Output | error |
 | Caller / actor | C26-F01 |
-| Calls | C06-F04;C05-F05 |
+| Calls | C06-F04;C05-F04 |
 | State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
 | Result / debug | SSH 中断不记任务失败 |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
