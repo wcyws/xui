@@ -8,4 +8,8 @@
 
 > 你参考下开源项目, DD不应该这么难, 卡了很久了, 之前不是说过能复用源码就复用吗
 
+同日再次强调：
+
+> 下次不要我再重复了, 之前已经提过最高优先级是复用, 省时省力
+
 当前要求取 [USER_REQUIREMENTS](../user/USER_REQUIREMENTS.md)，DD合同取 [PM14 DD/Reinstall](../pm/PM14/workers/dd-reinstall.md)。
