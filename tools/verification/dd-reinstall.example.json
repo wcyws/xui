@@ -181,8 +181,8 @@
     },
     "modes": {
       "readback-cancel": "same original DB/key, a new normal production Controller and fresh Chromium; real GET Tasks and normal impact dialog Cancel; browser mutating requests must be zero. Readback and cancel may also run individually.",
-      "confirm": "set confirm_scene_ready only for a real separately granted new DD or legal latest-failed resume. Click normal confirmation, require exactly one original POST202/Task; unknown requests are not resent. Current successful204220 is not an eligible resume and new DD would reinstall; do not run it to fill this gap.",
-      "changed-key": "real Nodes test-ssh409 and actual candidate required. Cancel sends zero CAS; second explicit fresh test409, exact four-field CAS, then actual fresh test200. No DD/Bootstrap/Restore. Current confirmedTrust3/key unchanged cannot supply this scene; never edit production trust/key to manufacture it."
+      "confirm": "set confirm_scene_ready only for a real separately granted new DD or legal latest-failed resume. Click normal confirmation, require exactly one original POST202/Task; unknown requests are not resent. A succeeded Task is not eligible for resume; the existing PM combination evidence is reusable and does not authorize another DD.",
+      "changed-key": "real Nodes test-ssh409 and actual candidate required. Cancel sends zero CAS; second explicit fresh test409, exact four-field CAS, then actual fresh test200. No DD/Bootstrap/Restore. An unchanged trusted key is not a changed-key scene; never edit production trust/key to manufacture one. Existing PM combination evidence is reusable."
     },
     "ownership": "PM owns its private independent input/oracle and field grant. Worker must not read them. Both scripts only read supplied input/oracle files; normal Controller background poll/F11/F12 is recorded separately."
   }

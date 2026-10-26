@@ -779,7 +779,7 @@ repositories:
   clone_when: install service layout or version functions enter implementation
   pinned_ref: null
   pinned_commit: e741a4f56d368afbb9e5be3361b40c4552d3710d
-  license: null
+  license: GPL-3.0
   checkout_status: verified_read_only
   last_verified: '2026-09-13'
   verification:
@@ -816,6 +816,16 @@ repositories:
     rejected: entire installer, latest selection, overwrite and stop-before-download, geodata or systemd-dropin changes, auto-enable or restart and retry
     code_copied: false
     verification: fixed public script relevant complete functions read; no script execution or host-global installation claimed
+
+  dd_reinstall_2184:
+    document: docs/pm/PM14/workers/dd-reinstall.md
+    verified_at: '2026-10-26'
+    commit: e741a4f56d368afbb9e5be3361b40c4552d3710d
+    fixed_public_sha256: 7f70c95f6b418da8b4f4883343d602964915e28748993870fd554383afdbe555
+    complete_functions_read: [install_startup_service_file, start_xray]
+    review: PM2967 read complete units and matched fixed public bytes to cache; PM2981 reuses that fixed-version proof
+    adopted: start then one second sleep and is-active before existing executable argv and confdir checks
+    boundaries: one wait only; preserve cause and single-config ownership; no retry or general readiness guarantee
 
 - id: lego
   repository: go-acme/lego
@@ -860,7 +870,7 @@ repositories:
   clone_when: DD or reinstall functions enter implementation
   pinned_ref: 5c697ad66f686ced595a556bfc0691732e7db4fa
   pinned_commit: 5c697ad66f686ced595a556bfc0691732e7db4fa
-  license: null
+  license: GPL-3.0
   checkout_status: checked_out_branch
   checked_out_branch: main
   last_verified: '2026-09-12'
@@ -870,6 +880,20 @@ repositories:
     default_branch: main
     latest_seen_commit: 27dd00c0784bc39fbc91f6fd6cfec500a4903bd4
     latest_seen_at: '2026-08-04T13:10:05Z'
+
+  dd_reinstall_2184:
+    document: docs/pm/PM14/workers/dd-reinstall.md
+    verified_at: '2026-10-26'
+    commit: 5c697ad66f686ced595a556bfc0691732e7db4fa
+    license: GPL-3.0
+    review: PM2960 fixed-source Debian path, GPL and nine-file adoption review reused by PM2981; not a latest-upstream refresh
+    complete_units_read: [Debian_setos, preparation_main, common_helpers, root_RAM_arch, disk_selection, network_collection, build_cmdline, drivers_firmware_initrd, BIOS_UEFI_GRUB, trans_Debian_and_network, debian_cfg, initrd_network, get_xda, fix_eth_name, ttys, LICENSE]
+    files: [reinstall.sh, trans.sh, initrd-network.sh, debian.cfg, get-xda.sh, fix-eth-name.sh, fix-eth-name.service, ttys.sh, LICENSE]
+    reading_attribution: PM2531 and Worker2533 recorded the named complete units in the DD task; PM2960 reviewed applicable Debian paths and both patches; PM2981 read both patches and compared all nine fixed files, without claiming a new full upstream review
+    unchanged_files: [trans.sh, initrd-network.sh, get-xda.sh, fix-eth-name.sh, fix-eth-name.service, ttys.sh, LICENSE]
+    patched_files: [reinstall.sh, debian.cfg]
+    adopted: fixed Debian prepare and boot path with original detection and disk or network mechanics; preserve same-prepare real installer artifacts before reboot
+    boundaries: XUI retains explicit task admission and private plan; no stateless replay or broader OS matrix
 
 - id: xboard
   client_sync_2168_evidence:

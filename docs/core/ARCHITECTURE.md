@@ -243,6 +243,11 @@ Bootstrap、普通 Push、Core 重启、证书重载和状态恢复均须重施�
 
 [Node完整自治恢复 #2139](../pm/PM14/workers/node-recovery.md)复用原Task/单Dispatcher/shared SSH和同一个manual/scheduled probePoller；WithRecovery排空旧Read→F11→F12，先纯原账本补真实贡献，再为包全部成员核当前身份/Binding并取当前资格。Node先在owner外取消/排空cert作业，owner只在一致staging复制期持维护窗口；活动state.import handler仅准备交回，外层CLI在原unit之外真实stop/wait旧Agent/handlers/owner/DB后安装候选、重开全holder。当前A/周期和收到的本次B先写候选并预过滤，再由新RunAgent沿原Restore/Install/F05重建，旧内存收据不恢复。真实counter/raw不改写，显式恢复坐标随NodeDB和snapshot保全，由原F11同事务正增量入账并供较旧Controller纯补账消费；无第二账本、恢复daemon或Node→Controller依赖。正常API/CLI、原件保全和结果证明边界取唯一Node任务，unknown只读同Task/包关联，不重放导入。
 
+[完整DD/Reinstall #2184](../pm/PM14/workers/dd-reinstall.md)由同DB、Task registry及单Dispatcher装配DD域，复用现Node/auth/trust、共享ConnectionManager、Bootstrap和同probePoller的NodeRecovery，不新建DB、pool或执行器。正常System明确准入后，DD私有计划关联原Root/Node/installation和最终完整包；早包预检后由原capture(true)/外层StopAgent/WriteRuntimePackage冻结并取回，沿固定reinstall一次prepare、同次产物保存和一次reboot，原Run/Close在有界窗口确认本次最终系统。Bootstrap/Restore执行体内联于同Task，不排子Task自等；恢复仍由原provider持WithRecovery并先施当前限制、连接原账本。
+
+启动RecoverInterrupted只分类旧queued/running为unknown并保步骤/receipt，不从payload重建pending。新明确resume重新核latest/Root/完整Plan/包/members/trust，原已完成mutation不重放；真实startup三字段只在expected比较副本投影，其他公开/私有结果完整比较。最终verify调用telemetry.ReadNodeSnapshot纯SSH/parser而非Poll/F11/F12；receipt、原source/apply和观察分列，空sourceRevisionId与window_invalid不改成新恢复语义。unknown和旧失败不洗掉，GET/重开只读；完整行为及证明边界由唯一DD合同承载。
+
+
 [#2075在线身份](../pm/PM09/workers/node-online-observation.md)由同owner额外只读队列处理：原写路径真实安装返回点仅保source/file/boot的内存代际证明，读请求前后核loaded binding/固定运行版本/有效文件/能力与同代，再按同次配对身份映射完整online keys。它不依赖RuntimeConfirmation/confirmable/配额Complete或允许结果，不读侧Collect/reconcile/Apply/Restore、不改window/blocked；不把online加入原MatchRuntimeSource旧流量gate。新编译启用后需用户显式Push，旧revision/Bundle保持；缺来源/未启用/真实失败只影响独立段。原snapshot/CLI/defaultpoll持完整raw和latest，原安全NodeGET/NodeResources消费，无新表/endpoint/调度或IP明细。
 
 #1823 运行确认由同 owner 串行只读处理，只承认本人整体成功 Apply 的有效连续窗口；正常无错周期/A/B 可延续，重启、失效或恢复窗口不补原 Push。以当前 effective 策略、已提交准确 counter 和 now 纯 F01 比对已执行 plan，再核真实 Core/boot/文件/API/handler/用户及结束 now/boot；读取不采集、执行或安排恢复。PM09 经 snapshot 独立 typed 扩展、CLI/SSH/parser 提供安全事实，PM07 仅在本次 observeUnknown 完整匹配私有 plan 时调用原 applied writer 并返回 nil。原回包、真实失败/partial 和五段观察保持独立；无持久或跨调用成功 cache。合同与验收进度见 [唯一任务](../pm/PM09/workers/runtime-confirmation.md)。

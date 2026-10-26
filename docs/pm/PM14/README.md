@@ -112,13 +112,11 @@
 
 ## 当前 DD/Reinstall 能力 #2184
 
-唯一PM14-2184/Worker2185沿原分支及[DraftPR2186](https://github.com/wcyws/xui/pull/2186)继续，完整DD尚未accept。当前[DD合同](workers/dd-reinstall.md#正式-role本任区间与单写者)按2950明确一场私有不同输入组合亲验及必要N04精确发行；PM为唯一文档集成者、Worker管理者及产品终验/发行/合并owner。
+唯一PM14-2184/Worker2185、原分支和[PR2186](https://github.com/wcyws/xui/pull/2186)保持。当前[DD合同](workers/dd-reinstall.md#正式-role本任区间与单写者)取2981原工作区间，先到剩余文档/spec审查可交清点复议；PM独占最终review、current/catalog、发行/merge与Worker验收。
 
-真实正常接续204220cd已succeeded/complete100：消费原Restore installed/alignment/enforcement及当前同源完整代际/snapshot，未重放已完成OS、管理或Restore。普通Apply的window_invalid保持，不要求空sourceRevisionId回填或新fresh-limits provider。原71f9unknown、e2f4387partial、旧attempt/raw和缺失区间保留，失败原件与独立审核入口见[DD当前合同](workers/dd-reinstall.md#恢复后最终校验的实际消费)。
+不同预封输入的正常System确认、真实key候选/Cancel/CAS/fresh、一次prepare/reboot/最终系统、匹配干净管理/Restore首次B0、非零双向新增精确原B及同DB-key新Controller/browser五GET零写已由前任PM实际核过。Hccb31c88/Rf155ad28/v0.1.6六资产保持；旧首browser、去重算法/窄中断和原失败/unknown/raw按版复用。原件入口取唯一DD合同，不复制私料或重跑现场。
 
-恢复后一次真实双向新增(10576,40991)已准确入原B lifetime/current-cycle=(42327,123039)、history4/E，旧失败event3保留；副本重复/旧段零增明确非生产重放。正常Controller wait-system SIGTERM→显式继续四attempt无重放窄窗口已核。B167772160及产品Agent/Core运行保持，题内临时控制已交清。
-
-4577eb6e旧首browser/Cancel、恢复计量算法及真实窄中断按版复用。当前2950由PM本人完成一场私有不同输入组合：原Worker仅交ccb31c88必要source-ready材料，clean同H的Controller、新v0.1.6六精确公开资产/Rf155ad28及同源最终包匹配；正常System确认、真实新key UI CAS/fresh200、一次prepare/reboot/真正最终系统、干净管理与同Node Restore/首次B0、一个真实双向新增精确入账、同DB-key新Controller/browser五GET零写回看全部通过。旧失败/unknown/原件保留，ValidateTarget未放宽，原预封私料未改且不交Worker。Node相对v0.1.5仅N04九行及直接测试；v0.1.5旧资产未覆盖，v0.1.6仍为显式预发行。所有题内临时控制已清、writer=null，产品Agent/Core保持健康原代际。准确证据和边界取[DD当前合同](workers/dd-reinstall.md#正式-role本任区间与单写者)及assigned pm2950三份PM原件。本任结果/控制结束条件已达，交直属按DELIVERY三依据决定有界收口或同任务交接；完整fixed-head review/merge/current/catalog/architecture、同资产正式发行、原Worker和Issue/资源生命周期仍待，PR2186继续Draft，完整DD未accepted。
+Controller启动分类后的完整verify-only继续已以6aeb6f13独立复核：保全准入、历史和原receipt，已完成步骤不重放；本地17项通过，不冒新增现场。普通Apply window_invalid及空sourceRevisionId语义保持，无fresh-limits新能力。当前文档/spec、同资产正式发行、原PR合并、Worker验收归档与Issue/资源生命周期仍在收口，完整DD未delivered/accepted。writer=null，正常产品Agent/Core保留，无新现场grant。
 
 ## 已交 Controller 能力与证据
 
