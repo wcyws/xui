@@ -74,6 +74,16 @@ PM独立亲核27表：原8Task20logs及其它25表/B/Binding/Trust、旧Run/包/
 
 PM已独立亲读生产链并验证原71f9/owner/真实固定digest输入；本地真实shell/flock/files证明尾段、归属/代际变化拒绝及Agent执行历史拒绝，systemctl/proc/CLI为夹具。DD Resume经实际Dispatcher到原Restore provider的not-found证明接线，不代表Restore成功；新尾段unknown及重开零重放、原历史保留已核。精确证据在assigned `.local/dd-reinstall/resume-20261026/PM-confirm-candidate-review.json`。本段真实接续生成最新e2f4387（previous71f9）：原Core2788:5450193新鲜确认及Agent/health/snapshot尾段managed，两个原Run exit0；随后原同Node Restore complete，database/alignment/enforcement_complete均true，原Restore正常切换到Core3584:6141258。Task自然failed/verify90，DDpartial/dd.verification_not_complete，完整DD未accept。PM独立只读原恢复回执及当前快照：running_config.sourceRevisionId为空，runtime_confirmation为window_invalid/confirmed=false/limits=null；当前不满足原verify，未证当次唯一cause。旧71f9unknown、10Task24logs/原Run/包/Plan/key/config保持，27表仅新Task1/log2；缺失区间current_preserved=false/gap_after原文保留。Worker及PM所有本题SQL/SSH/Controller已交清，keeper已释放，产品Agent/Core仍运行。 独立证据入口为assigned `.local/dd-reinstall/resume-20261026/PM-confirm-restore-result-review.json`及`PM-confirm-final-control.json`。本任到界；下一最小接续是对照原Restore/持久running source/运行确认provider解释两项缺口，不重放已完成管理或Restore，由直属Sup决定下一有限段。
 
+### 恢复后最终校验的实际消费
+
+候选f8a65cca仅修DD execute及直接测试：真实RunningConfigRepo→service→collector在applied/succeeded时清sourceRevisionId，该空值合法，不是完整source丢失。DD改核requested/running=原Restore revision、applied/succeeded和Core type/version，保当前Core、运行确认及limits门槛。PM独立真实repo测试7个事件PASS，另用前段实际receipt/snapshot经生产parser→消费者验证：running合法但runtime_confirmation仍unknown，DD不被误放行；仅新增本地测试，无产品overlay或现场动作。
+
+已发行0541与当前五个适用Node provider相同。PM08单运行状态、PM09有限Push确认第2条与原Node恢复“切换、累计与限制”第6条一致：新Agent恢复窗口不继承完整Apply资格。实际startup reconcile→recoveryWindow默认confirmable=false，recordStateRestoreStartup可在真实恢复及首次enforcement完成后记complete；observeRuntime对此正常返回window_invalid。原Agent3548首23秒日志与同Core3584:6141258的只读观察支持该结构性解释，不认定当次唯一失败分支，不再追丢失瞬间。
+
+现state status只证历史恢复，online不含完整limits，普通runtime_confirmation只适用原Apply连续窗口；重复读取/等待不能建立恢复资格。最小后续缺口是原owner下**恢复来源关联的当前限制观察**：复用已有pairedSource/checkWindow、准确已提交counter+now/F01、已执行plan和真实binding/boot/file/handler/user复核，关联原Root/包/Node/revision/Agent-Core代际；保历史receipt与本次观察各自含义，不能给旧Push赋true或只用health/receipt拼成功。PM14集成，PM01 owner、PM09观察合同/consumer、PM08实际运行provider保持；准确shared文件/交付与发行必要性由下一有限安排冻结，本段未改Node/协议或现场运行。
+
+本段两项结果已到界，Source四输入和原历史无变化，原Worker只读SQL/SSH已关闭；PM本段无远端操作。独立原件入口assigned `.local/dd-reinstall/resume-20261026/PM-restored-consumer-review.json`，对应Worker `restore-verification-20261026/conclusion.md`。完整DD仍partial未accept，不重放已完成管理/Restore。
+
 ### 已有事实与复用证据
 
 原latest51968.previous292，Root6ce/Node9ace/installation0ca/Plan5537保持。原e451 POST/Controller/driver各1已执行；600次观察后drain保存failed/wait-system40、DDunknown/dd.final_system_not_confirmed，本次Bootstrap未attempt、无result/Run。旧Root/292已attempt下载失败与旧raw保留。原Source finalboot b40d、独立当前boot53bc；缺生产逐轮cause，不能认定唯一运行根因。此为历史结果，不是新执行许可或永久禁令。

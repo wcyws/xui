@@ -6302,7 +6302,7 @@
 | Output | NodeSnapshot |
 | Caller / actor | C26-F01;C26-F09 |
 | Calls | C22-F02;C06-F04 |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
+| State / side effect | 复用原Restore回执及fresh snapshot核最终结果。running.sourceRevisionId仅未核实旧来源，applied已确认时清空；核applied/succeeded、requested=running=恢复revision及Core type/version，不用source字段证明完整源。当前Core/health/cert与runtime_confirmation/limits保护保留；现确认只承载连续成功Apply资格，Restore complete不自动取得，缺恢复来源的fresh limits证据仍partial，不能重放恢复或冒成功。 |
 | Result / debug | 更新 Controller 状态 |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
