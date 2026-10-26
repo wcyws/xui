@@ -40,7 +40,13 @@ Worker 是一个内聚结果：必要 provider 适配、DD 编排、生产注册
 
 本地验证后由PM经原Worker分时独占原`.22`正常接续，PM负责fresh目标/信任/Source/候选与实际控制权，产品写入由正常Controller执行，保护SSH凭据。不为上一轮唯一cause新建日志体系；本次正常原错误原件如实保存。按产品真实期限/终态观察，不以旧600次数提前drain制造失败；请求结果未知先查原Task，不盲重发或无限重试。普通明确错误自主最小修正，无须另取逐次SSH/POST许可。
 
-已实现候选`64eb3461`：仅DD execute/recovery及直接测试四文件，无新状态/schema。Worker关键证明与PM独立完整Source隔离副本的实际Resume/Dispatcher/ExecutePlan证明通过：新boot重新确认、未attempt步骤执行一次、旧历史保留、真实unknown拒绝及本窗口boot变化拒绝。NodeOS/SSH/Run明确为fixture；正常Controller无overlay、clean候选构建。真实原`.22`接续待执行，不冒完整DD完成。
+已实现候选`64eb3461`：仅DD execute/recovery及直接测试四文件，无新状态/schema。Worker关键证明与PM独立完整Source隔离副本的实际Resume/Dispatcher/ExecutePlan证明通过：新boot重新确认、未attempt步骤执行一次、旧历史保留、真实unknown拒绝及本窗口boot变化拒绝。NodeOS/SSH/Run明确为fixture；正常Controller无overlay、clean候选构建。真实原`.22`接续已确认新boot并进入Bootstrap，结果如下；完整DD未完成。
+
+首次真实结果：正常Controller/POST各一次，HTTP202生成`de67909985c2830d8fa3ffc121bdad53.previous51968`；完整最终系统消费者保存当前53bc，实际ExecutePlan/Run一次。Task自然failed/bootstrap60，DDunknown/dd.bootstrap_not_complete；Bootstrap本次已知failed/download/download_failed，SSH exit1，原stderr为`curl: (52) Empty reply from server`，安装/恢复0。具体失败资产与网络根因未记录，不补造；两项接续修正已实际走过，不等于完整DD成功。终态先于正常drain，无600提前取消。
+
+PM独立亲核27表：原8Task20logs及其它25表/B/Binding/Trust、旧Run/包/key-config保持，仅新增Task1/log2；当前正常结果保存53bc，旧51968的b40d及历史未改。独立post新SSH和全部既有保护核同，Controller/driver已退出，PM keeper已释放、SourceSQL/SSH关闭、32185无listener，当前writer none。原件与亲核入口为PM assigned `.local/dd-reinstall/resume-20261026/PM-first-real-result-review.json`、`PM-post-SSH-review.json`、`PM-final-control.json`及Worker原`rootcd-minimal-resume-20261026/field-once/`。
+
+本段到首真实结果与控制交清点。下一最小动作是沿当前latest de679的**已知安装前下载失败**作正常显式继续，必要时只定位本次准确下载错误；同候选/原Node/安装/Plan不变，不回退旧Task、不重装OS、不加通用重试或诊断平台。用户自主授权持续有效，无需再问用户；下一有界区间及Role续任由直属链按DELIVERY确定，旧控制handoff不重复消费。
 
 ### 已有事实与复用证据
 

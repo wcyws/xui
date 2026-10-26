@@ -4,7 +4,7 @@
 
 ## 当前协调与工作方式
 
-[#2184 完整 DD/Reinstall](../pm/PM14/workers/dd-reinstall.md)由唯一integrating PM14-2184及原Worker2185沿唯一DraftPR2186继续。当前最小修正：新显式继续重新确认同installation当前final boot；DD未确认最终系统但Bootstrap确未执行时可继续，执行过且结果未知不盲重放。完成本地关键证明后沿原10.1.2.22正常接续，交首次真实结果和控制；旧Task/attempt/raw与当前Node/Plan/Binding/Trust保持。完整DD、剩余独立验收与merge未完成。两台远端破坏性操作已授权，入口见[当前用户要求](../user/USER_REQUIREMENTS.md#文档与事实边界)，不复用旧grant或追加逐次用户审批。
+[#2184 完整 DD/Reinstall](../pm/PM14/workers/dd-reinstall.md)由唯一integrating PM14-2184及原Worker2185沿唯一DraftPR2186继续。当前最小修正：新显式继续重新确认同installation当前final boot；DD未确认最终系统但Bootstrap确未执行时可继续，执行过且结果未知不盲重放。最小候选64eb及PM独立证明已通过，原10.1.2.22实际重新确认当前boot并进入Bootstrap；新Task de679自然download_failed/curl52，安装恢复0，控制已交清。下一沿当前latest已知下载失败正常继续；旧Task/attempt/raw与当前Node/Plan/Binding/Trust保持。完整DD、剩余独立验收与merge未完成。两台远端破坏性操作已授权，入口见[当前用户要求](../user/USER_REQUIREMENTS.md#文档与事实边界)，不复用旧grant或追加逐次用户审批。
 
 [#2174 Basic显式X25519 VLESS Encryption](../pm/PM16/workers/vless-encryption-generation.md#pm-独立验收与产品收口)已接通原bodyless keypair→pending decryption→原Submit/Save/Compile/显式Push→Clients原native Blob。PM本人对获用户批准的Cedarwave marker-allow-v2独立自构建亲验通过：新随机生成/Cancel、同DB-key新PID/profile回读、完整14字段Compile、原Blob首/第二/恢复literal、独立wrong-public拒绝、Y仅Save savedY/appliedX及全库/normal poll，两定向tests与独立build均通过。六项另版只放行本场TCP127.0.0.1:32744，原封存和两curl28/旧curl52保全，不冒原封零改通过或已证旧动态根因。无新API/ID/public twin/自动SavePush，none/手填/KeepSetUnset/lossless及两REALITY guard保持。题内运行资源已退出，原件/旧资源由原PM链保全；唯一产品PR、Worker正式接受归档及Issue/tracking收口只取原Issue和验收包。
 
