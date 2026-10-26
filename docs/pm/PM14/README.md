@@ -116,7 +116,7 @@
 
 本段真实接续生成最新e2f4387（previous71f9）：原Core2788:5450193新鲜确认及Agent/health/snapshot尾段managed，两个原Run exit0；随后原同Node Restore complete，database/alignment/enforcement_complete均true，原Restore正常切换到Core3584:6141258。Task自然failed/verify90，DDpartial/dd.verification_not_complete，完整DD未accept。PM独立只读原恢复回执及当前快照：running_config.sourceRevisionId为空，runtime_confirmation为window_invalid/confirmed=false/limits=null；当前不满足原verify，未证当次唯一cause。旧71f9unknown、10Task24logs/原Run/包/Plan/key/config保持，27表仅新Task1/log2；缺失区间current_preserved=false/gap_after原文保留。Worker及PM所有本题SQL/SSH/Controller已交清，keeper已释放，产品Agent/Core仍运行。
 
-后继f8a65cca已纠正DD把sourceRevisionId当已确认revision的消费错误；真实repo/collector和实际快照的PM独立证明通过。Restore恢复窗口按现合同不继承Apply确认资格，故仍缺恢复来源关联的fresh limits观察，不能用旧回执/online替代。此段两项结论与只读控制已交清；准确provider/复用方案见[DD owning合同](workers/dd-reinstall.md#恢复后最终校验的实际消费)，后续shared/发行范围由直属Sup定有限安排，不新Push或重放恢复。
+f8a65cca已纠正sourceRevisionId误用并独立验证。后续按原Restore成功合同纠正另一消费错误：首次业务限制由真实installed/alignment/enforcement回执证明，再配本次Node/revision/Core/Agent代际、健康与必要来源观察；不要求旧Apply资格或新增全量fresh limits。此前新增shared观察建议撤回。原PM/Worker正在DD域最小修正并准备仅验证resume；已完成管理/Restore不重放。独立后正常现场接续已授权，准确范围见[DD owning合同](workers/dd-reinstall.md#恢复后最终校验的实际消费)。完整DD新增计量和最终验收仍待，verify通过不冒全交付。
 
 ## 已交 Controller 能力与证据
 
