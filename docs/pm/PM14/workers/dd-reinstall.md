@@ -20,11 +20,13 @@ Worker 是一个内聚结果：必要 provider 适配、DD 编排、生产注册
 
 本任由直属SUPERVISOR `root2831-after2862-core-identity` 明确，原[用户自主授权](../../../archive/2026-10-26_USER_DD_AUTONOMY.md)保持：
 
-- scope：只读核当前71f9/Root/Started owner、已发布v0.1.5源码、同unit MainPID与/proc/exe/配置binary身份及原时序，明确实际identity错误证据界、最小正确修正与unknown合法接续。确证且不改变产品行为的实现缺陷，只允许 `internal/node/xray/start_configured_core.go` 及直接测试最小本地修正；绑定/unit问题先给准确文件与差异。
+- scope：只读核当前71f9/Root/Started owner、已发布v0.1.5源码、同unit MainPID与/proc/exe/配置binary身份及原时序，明确实际identity错误证据界、最小正确修正与unknown合法接续。确证且不改变产品行为的实现缺陷，允许 `internal/node/xray/start_configured_core.go` 及直接测试最小本地修正；同段补授 `internal/node/install/xray_unit.go` 及直接测试的必要Xray绑定/启动适配，不扩整个install。
 - end_condition：交清准确故障/证据界、确需的最小修正/关键证明和71f9安全接续方案，或无需修正的可执行现有路径，或具体缺证/提供方；随后再定真实恢复段。
 - review_triggers：unknown操作仍进行或控制不明；需要改unknown语义/ownership/信任/历史；共享或材料复现扩大；上下文不可靠。停对应依赖交直属Sup。
 
 续任依据是PM刚独立核本次Run、真实Task/private关联及安装物、post与控制交清，原Worker持同一现场执行上下文，只需解释一个identity错误，避免重做下载/OS。到上述结论或触发项即失效，不以完整DD未完延长。本段现场不新POST/Start/Stop/Agent启动/重装，不写Source或改旧unknown；不发布或替换Node资产。PM14集成，N04-F02永久PM08、N00-F03永久PM01、Bootstrap永久PM03不变。
+
+同段源码复用纠偏：固定 [Xray-install e741a4f](https://github.com/XTLS/Xray-install/blob/e741a4f56d368afbb9e5be3361b40c4552d3710d/install-release.sh) `install_startup_service_file` 使用直接Xray单配置ExecStart，`start_xray`与main使用start→一次1秒等待→is-active；源码及GPL-3.0已亲读。优先直接移植适用启动/确认片段，XUI仅适配现provider调用、固定路径/单配置与真实身份核验；具体移植和关键证据随本段结果原位更新，当前未实施修正。若不移植须指出实际输入/调用差异。现simple/env立即SameFile与上游时点不同，说明待验证实现缺口，不证明71f9当时exe身份；不预选Type修法、不造通用等待/重试器。只做足以选定实现的最小真实证明，不重装已完成OS或重新造已嵌入的reinstall安装器。
 
 <a id="当前2740-http11与最新可信失败接续"></a>
 

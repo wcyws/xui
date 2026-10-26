@@ -4,4 +4,8 @@
 
 > 这种事情后面不需要问我，我给你的远端两台机器都是你可以进行破坏性操作的。另外一个dd做了这么久，你是否又忘记了项目的spec，不要复杂化
 
+同日补充原话（由直属SUPERVISOR转交）：
+
+> 你参考下开源项目, DD不应该这么难, 卡了很久了, 之前不是说过能复用源码就复用吗
+
 当前要求取 [USER_REQUIREMENTS](../user/USER_REQUIREMENTS.md)，DD合同取 [PM14 DD/Reinstall](../pm/PM14/workers/dd-reinstall.md)。
