@@ -774,12 +774,12 @@ repositories:
   normal_dns_2192:
     document: docs/pm/PM12/workers/cloudflare-dns-records.md
     module: github.com/cloudflare/cloudflare-go/v6
-    source_files: [dns/record.go, zones/zone.go, option/requestoption.go, internal/requestconfig/requestconfig.go, internal/apijson/encoder.go, internal/apierror/apierror.go, go.mod, LICENSE]
-    adopted: official New/List/ListAutoPaging/Edit/Get and Zone.Get, typed A/AAAA and sparse RecordEditParamsBody, explicit production Bearer and WithMaxRetries(0); existing XUI encrypted provider and Task remain the only center sources
+    source_files: [dns/record.go, zones/zone.go, packages/pagination/pagination.go, option/requestoption.go, internal/requestconfig/requestconfig.go, internal/apijson/encoder.go, internal/apijson/field.go, internal/apierror/apierror.go, go.mod, LICENSE]
+    adopted: official New/List/GetNextPage/Edit/Get and Zone.Get, typed A/AAAA and sparse RecordEditParamsBody, explicit production Bearer and WithMaxRetries(0); independent read tool uses ListAutoPaging. Existing XUI encrypted provider and Task remain the only center sources
     latest_compared_commit: 91580cb481bde15bf5738770243f6b7f5908c8a9
     relevant_difference: latest v7 requires Go1.26 while XUI and its pinned Docker build use Go1.25; v6.10.0 requires Go1.22. New/List/ListAutoPaging/Edit and selected A/AAAA body units are identical; Get uses query and nil body in v6. v6 defaults to ten retries and latest to two, so all DNS calls explicitly disable retries
-    necessary_adaptation: safe record projections and error/status codes, exact saved hostname and record selection, one original Task admission and separate mutation/readback facts; no copied SDK HTTP, pagination or JSON encoder
-    verification: PM compiled the official module and performed readonly Zone.Get and three exact-name lists; proxy=false serializes only proxied. This does not establish product CF write success; real-cloud mutation still awaits exact-name permission
+    necessary_adaptation: safe record projections and error/status codes, exact saved hostname and record selection, one original Task admission and separate mutation/readback facts. The pinned SDK next page clones with Background, so existing WithMiddleware retains caller context; no copied SDK HTTP, pagination or JSON encoder
+    verification: PM compiled the official module, performed real readonly Zone.Get and three exact-name lists, read the actual source/adaptations and independently passed the production SDK HTTP/Task/SQLite integration test and embedded SPA build; proxy=false serializes only proxied. PM independently passed the normal embedded SPA with distinct sealed inputs/new DB-key, exact-ID mutations, safe Task facts, full independent SDK record projection and same-key new process/browser with zero replay. These remain local protocol evidence; real-cloud mutation/readback/cleanup still awaits exact-name permission
 - id: xray-install
   repository: XTLS/Xray-install
   local_path: reference_projects/XTLS__Xray-install
