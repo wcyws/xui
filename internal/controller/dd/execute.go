@@ -87,9 +87,20 @@ type bootstrapOutput struct {
 	bootstrap.CommandRunner
 	directory, rootID, taskID, planID string
 	saveErr                           error
+	multiple                          bool
+	sequence                          int
 }
 
 func (r *bootstrapOutput) Run(ctx context.Context, nodeID, command string, stdin []byte) (sshtransport.CommandResult, error) {
+	directory := r.directory
+	if r.multiple {
+		r.sequence++
+		directory = filepath.Join(directory, fmt.Sprintf("run-%d", r.sequence))
+		if err := os.Mkdir(directory, 0700); err != nil {
+			r.saveErr = errors.Join(r.saveErr, err)
+			return sshtransport.CommandResult{}, err
+		}
+	}
 	started := time.Now().UTC()
 	result, runErr := r.CommandRunner.Run(ctx, nodeID, command, stdin)
 	finished := time.Now().UTC()
@@ -110,12 +121,15 @@ func (r *bootstrapOutput) Run(ctx context.Context, nodeID, command string, stdin
 		metadata["transport_error_type"] = fmt.Sprintf("%T", runErr)
 	}
 	raw, marshalErr := json.Marshal(metadata)
-	r.saveErr = errors.Join(
-		os.WriteFile(filepath.Join(r.directory, "stdout"), result.Stdout, 0600),
-		os.WriteFile(filepath.Join(r.directory, "stderr"), result.Stderr, 0600),
+	r.saveErr = errors.Join(r.saveErr,
+		os.WriteFile(filepath.Join(directory, "stdout"), result.Stdout, 0600),
+		os.WriteFile(filepath.Join(directory, "stderr"), result.Stderr, 0600),
 		marshalErr,
-		os.WriteFile(filepath.Join(r.directory, "result.json"), raw, 0600),
+		os.WriteFile(filepath.Join(directory, "result.json"), raw, 0600),
 	)
+	if r.multiple && r.saveErr != nil {
+		return result, errors.Join(runErr, r.saveErr)
+	}
 	return result, runErr
 }
 
@@ -339,11 +353,22 @@ func (s *Service) execute(ctx context.Context, a admission) error {
 	if err := s.save(ctx, r, 50); err != nil {
 		return err
 	}
+	if a.confirmExisting {
+		if err := s.confirmExistingManagement(ctx, r); err != nil {
+			return err
+		}
+	}
 	bootstrapStep := &steps.Bootstrap
 	if r.BootstrapContinuation != nil {
 		bootstrapStep = &r.BootstrapContinuation.Attempt
 	}
+	if r.ManagementConfirmation != nil {
+		bootstrapStep = &r.ManagementConfirmation.Attempt
+	}
 	if !bootstrapStep.Completed {
+		if r.ManagementConfirmation != nil {
+			return s.fail(ctx, r, "dd.management_confirmation_unknown", "unknown", 50, errors.New("management tail cannot be replayed"))
+		}
 		if bootstrapStep.Attempted || (steps.Bootstrap.Attempted && !a.bootstrapContinuation) {
 			return s.fail(ctx, r, "dd.bootstrap_original_unknown", "unknown", 50, errors.New("started Bootstrap is never replayed"))
 		}
@@ -477,6 +502,57 @@ func (s *Service) execute(ctx context.Context, a admission) error {
 	r.Result.Verification, r.Result.Phase, r.Result.Outcome, r.Result.ErrorCode = verified, "complete", "complete", ""
 	r.Result.Continuation = "complete"
 	return s.save(ctx, r, 100)
+}
+
+func (s *Service) confirmExistingManagement(ctx context.Context, r *record) error {
+	c := r.ManagementConfirmation
+	if c == nil || c.Attempt.Attempted || c.Attempt.ID != r.LatestTaskID || c.PreviousTaskID != r.Result.PreviousTaskID || r.Management == nil || r.Result.FinalSystem == nil {
+		return s.fail(ctx, r, "dd.management_confirmation_unknown", "unknown", 50, errors.New("fresh management confirmation admission unavailable"))
+	}
+	step, original := r.Result.Attempts.Bootstrap, r.Bootstrap
+	if r.BootstrapContinuation != nil {
+		step, original = r.BootstrapContinuation.Attempt, r.BootstrapContinuation.Result
+	}
+	allowed := s.canConfirmExistingCore(r, step, original)
+	if !allowed {
+		return s.fail(ctx, r, "dd.management_confirmation_conflict", "failed", 50, errors.New("original Core installation evidence differs"))
+	}
+	fresh, err := BuildManagementPlan(ctx, r.Result.NodeID, r.Result.Options.Bootstrap, r.FinalPath, s.directory, s.resolver)
+	if err != nil || !reflect.DeepEqual(fresh, *r.Management) {
+		return s.fail(ctx, r, "dd.members_changed", "failed", 50, err)
+	}
+	if err := s.recovery.ValidatePackageMembers(ctx, r.Result.NodeID, fresh.Manifest); err != nil {
+		return s.fail(ctx, r, "dd.members_changed", "failed", 50, err)
+	}
+	if _, err := s.admittedNode(ctx, r); err != nil {
+		return s.fail(ctx, r, "dd.trust_confirmation_required", "failed", 50, err)
+	}
+	path, err := s.recordPath(r.RootTaskID)
+	if err != nil {
+		return err
+	}
+	directory := filepath.Join(filepath.Dir(path), "confirmation-"+r.LatestTaskID)
+	if err := os.Mkdir(directory, 0700); err != nil {
+		return err
+	}
+	output := &bootstrapOutput{CommandRunner: s.transport, directory: directory, rootID: r.RootTaskID, taskID: r.LatestTaskID, planID: fresh.Bootstrap.ID, multiple: true}
+	management := bootstrap.NewService(nil, nil, output, nil, nil, nil)
+	attempt(&c.Attempt)
+	if err := s.phase(ctx, r, "bootstrap", 50); err != nil {
+		return err
+	}
+	_, err = management.ConfirmExistingCore(ctx, r.LatestTaskID, fresh.Bootstrap, bootstrap.ExistingCoreInput{RootTaskID: r.RootTaskID, PreviousTaskID: c.PreviousTaskID, OSBootID: r.Result.FinalSystem.BootID, Original: *original}, func(value bootstrap.Result, _ int) error {
+		c.Result, c.Attempt.Outcome = &value, value.Outcome
+		if value.Outcome == "managed" {
+			complete(&c.Attempt)
+		}
+		return s.save(ctx, r, 60)
+	})
+	err = errors.Join(err, output.saveErr)
+	if err != nil {
+		return s.fail(ctx, r, "dd.management_confirmation_unknown", "unknown", 60, err)
+	}
+	return nil
 }
 
 func (s *Service) finalSystem(ctx context.Context, r *record, confirmed *FinalSystem) (*FinalSystem, error) {

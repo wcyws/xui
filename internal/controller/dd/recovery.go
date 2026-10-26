@@ -3,9 +3,11 @@ package dd
 import (
 	"context"
 	"crypto/rand"
+	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
 	"errors"
+	"fmt"
 	"os"
 	"path/filepath"
 	"reflect"
@@ -249,6 +251,11 @@ func (s *Service) save(ctx context.Context, r *record, progress int) error {
 		continuation.Result = publicBootstrap(continuation.Result)
 		r.Result.BootstrapContinuation = &continuation
 	}
+	if r.ManagementConfirmation != nil {
+		confirmation := *r.ManagementConfirmation
+		confirmation.Result = publicBootstrap(confirmation.Result)
+		r.Result.ManagementConfirmation = &confirmation
+	}
 	path, err := s.recordPath(r.RootTaskID)
 	if err != nil {
 		return err
@@ -373,15 +380,19 @@ func (s *Service) enqueue(ctx context.Context, r *record, resume bool) (contract
 		}
 		r.LatestTaskID = task.ID
 		bootstrapContinuation := r.BootstrapContinuation != nil && r.BootstrapContinuation.Attempt.ID == ""
+		confirmExisting := r.ManagementConfirmation != nil && r.ManagementConfirmation.Attempt.ID == ""
 		if bootstrapContinuation {
 			r.BootstrapContinuation.Attempt.ID = task.ID
+		}
+		if confirmExisting {
+			r.ManagementConfirmation.Attempt.ID = task.ID
 		}
 		if err := s.save(ctx, r, 0); err != nil {
 			return task, err
 		}
 		task, err = s.store.Get(ctx, task.ID)
 		if err == nil {
-			s.pending.Store(task.ID, admission{plan: r, resume: resume, bootstrapContinuation: bootstrapContinuation})
+			s.pending.Store(task.ID, admission{plan: r, resume: resume, bootstrapContinuation: bootstrapContinuation, confirmExisting: confirmExisting})
 		}
 		return task, err
 	})
@@ -443,6 +454,39 @@ func canForce(r *record) bool {
 
 func bootstrapDownloadFailed(r *record) bool {
 	return bootstrapAttemptDownloadFailed(r, r.Result.Attempts.Bootstrap, r.Bootstrap)
+}
+
+func (s *Service) canConfirmExistingCore(r *record, step Step, old *bootstrap.Result) bool {
+	a := r.Result.Attempts
+	previous := r.LatestTaskID
+	if r.ManagementConfirmation != nil {
+		previous = r.ManagementConfirmation.PreviousTaskID
+	}
+	system := r.Result.FinalSystem
+	if !step.Attempted || step.Completed || step.Outcome != "unknown" || step.ID != previous || old == nil || r.Management == nil || r.Result.WithoutBackup || r.FinalPath == "" || system == nil || system.InstallationID != r.InstallationID || system.NodeID != r.Result.NodeID || a.Bootstrap.ID != r.RootTaskID || !a.Capture.Completed || !a.Freeze.Completed || !a.Prepare.Completed || !a.Reboot.Completed || a.Restore.Attempted || r.PreparationAttempted || r.ImportAttempted || r.Restore != nil || !bootstrap.CanConfirmExistingCore(r.Management.Bootstrap, r.RootTaskID, *old) {
+		return false
+	}
+	path, err := s.recordPath(r.RootTaskID)
+	if err != nil {
+		return false
+	}
+	directory := filepath.Join(filepath.Dir(path), "bootstrap-"+step.ID)
+	stdout, outErr := os.ReadFile(filepath.Join(directory, "stdout"))
+	stderr, errErr := os.ReadFile(filepath.Join(directory, "stderr"))
+	raw, readErr := os.ReadFile(filepath.Join(directory, "result.json"))
+	var metadata struct {
+		RootID      string `json:"root_task_id"`
+		TaskID      string `json:"task_id"`
+		NodeID      string `json:"node_id"`
+		PlanID      string `json:"plan_id"`
+		ExitCode    *int   `json:"exit_code"`
+		StdoutSHA   string `json:"stdout_sha256"`
+		StderrSHA   string `json:"stderr_sha256"`
+		StdoutBytes int    `json:"stdout_bytes"`
+		StderrBytes int    `json:"stderr_bytes"`
+	}
+	var receipt bootstrap.Receipt
+	return outErr == nil && errErr == nil && readErr == nil && json.Unmarshal(raw, &metadata) == nil && json.Unmarshal(stdout, &receipt) == nil && reflect.DeepEqual(&receipt, old.Receipt) && metadata.RootID == r.RootTaskID && metadata.TaskID == step.ID && metadata.NodeID == r.Result.NodeID && metadata.PlanID == r.Management.Bootstrap.ID && metadata.ExitCode != nil && *metadata.ExitCode != 0 && metadata.StdoutSHA == fmt.Sprintf("%x", sha256.Sum256(stdout)) && metadata.StderrSHA == fmt.Sprintf("%x", sha256.Sum256(stderr)) && metadata.StdoutBytes == len(stdout) && metadata.StderrBytes == len(stderr)
 }
 
 func bootstrapAttemptDownloadFailed(r *record, step Step, result *bootstrap.Result) bool {
@@ -528,8 +572,15 @@ func (s *Service) ResumeDDTask(ctx context.Context, taskID string, options Resum
 			return contracttask.Task{}, derrors.New(derrors.CodeConflict, "original DD Bootstrap source differs from the freshly validated complete plan")
 		}
 	}
-	bootstrapContinuation := false
-	if r.Result.Attempts.Bootstrap.Attempted && !r.Result.Attempts.Bootstrap.Completed {
+	bootstrapContinuation, confirmExisting := false, false
+	if r.ManagementConfirmation != nil {
+		current := *r.ManagementConfirmation
+		current.Result = publicBootstrap(current.Result)
+		if !reflect.DeepEqual(previous.ManagementConfirmation, &current) || !current.Attempt.Completed || current.Result == nil || current.Result.Outcome != "managed" {
+			return contracttask.Task{}, derrors.New(derrors.CodeConflict, "management confirmation or Agent tail is unknown; read its original Task")
+		}
+	}
+	if r.ManagementConfirmation == nil && r.Result.Attempts.Bootstrap.Attempted && !r.Result.Attempts.Bootstrap.Completed {
 		if r.BootstrapContinuation != nil {
 			current := *r.BootstrapContinuation
 			current.Result = publicBootstrap(current.Result)
@@ -544,18 +595,20 @@ func (s *Service) ResumeDDTask(ctx context.Context, taskID string, options Resum
 					_, runErr := os.Stat(filepath.Join(filepath.Dir(path), "bootstrap-"+current.Attempt.ID))
 					unattempted = pathErr == nil && os.IsNotExist(runErr)
 				}
-				if !unattempted && !bootstrapAttemptDownloadFailed(r, current.Attempt, r.BootstrapContinuation.Result) {
+				confirmExisting = s.canConfirmExistingCore(r, current.Attempt, r.BootstrapContinuation.Result)
+				if !unattempted && !bootstrapAttemptDownloadFailed(r, current.Attempt, r.BootstrapContinuation.Result) && !confirmExisting {
 					return contracttask.Task{}, derrors.New(derrors.CodeConflict, "only a matching unattempted Bootstrap or pre-CLI failed download permits a new Bootstrap admission")
 				}
-				bootstrapContinuation = true
+				bootstrapContinuation = !confirmExisting
 			}
 		} else {
-			if !bootstrapDownloadFailed(r) {
+			confirmExisting = s.canConfirmExistingCore(r, r.Result.Attempts.Bootstrap, r.Bootstrap)
+			if !bootstrapDownloadFailed(r) && !confirmExisting {
 				return contracttask.Task{}, derrors.New(derrors.CodeConflict, "only a matching original pre-CLI failed download permits a new Bootstrap admission")
 			}
-			bootstrapContinuation = true
+			bootstrapContinuation = !confirmExisting
 		}
-		if bootstrapContinuation {
+		if bootstrapContinuation || confirmExisting {
 			owner, ownerErr := s.store.Get(ctx, r.Result.Attempts.Bootstrap.ID)
 			var original Result
 			if !reflect.DeepEqual(previous.Bootstrap, publicBootstrap(r.Bootstrap)) || !reflect.DeepEqual(previous.Attempts.Bootstrap, r.Result.Attempts.Bootstrap) || previous.NodeID != node.ID || previous.Management.PlanID != fresh.ID || ownerErr != nil || owner.Kind != TaskKind || owner.NodeID == nil || *owner.NodeID != node.ID || json.Unmarshal(owner.Payload, &original) != nil || original.RootTaskID != r.RootTaskID || original.NodeID != node.ID || original.InstallationID != r.InstallationID || original.Management.PlanID != fresh.ID {
@@ -574,6 +627,9 @@ func (s *Service) ResumeDDTask(ctx context.Context, taskID string, options Resum
 	r.Trust = trust
 	if bootstrapContinuation {
 		r.BootstrapContinuation = &BootstrapContinuation{PreviousTaskID: task.ID}
+	}
+	if confirmExisting {
+		r.ManagementConfirmation = &BootstrapContinuation{PreviousTaskID: task.ID}
 	}
 	r.Result.WithoutBackup = r.Result.WithoutBackup || options.ContinueWithoutBackup
 	r.Result.PreviousTaskID, r.Result.Outcome, r.Result.ErrorCode = task.ID, "queued", ""

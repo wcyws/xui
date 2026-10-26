@@ -158,6 +158,211 @@ func (n *ddPreCLINode) Run(_ context.Context, nodeID, command string, stdin []by
 
 func ddPreCLIHash(raw []byte) string { sum := sha256.Sum256(raw); return hex.EncodeToString(sum[:]) }
 
+func newDDExistingCoreProof(t *testing.T) *ddPreCLIProof {
+	t.Helper()
+	f := newDDPreCLIProof(t)
+	ctx := context.Background()
+	plan := f.r.Management.Bootstrap
+	previous := f.r.LatestTaskID
+	when := time.Now().UTC()
+	receipt := &bootstrap.Receipt{NodeID: plan.NodeID, Arch: "amd64", NodeRelease: plan.Release.Tag, CoreType: plan.Options.Core.Type, CoreVersion: plan.Options.Core.Version,
+		Phase: "core-start", Outcome: "unknown", ErrorCode: "bootstrap.core-start_failed", AgentConfigSHA256: ddPreCLIHash(plan.AgentConfig), ObservedAt: when,
+		CompletedActions: []string{"verified-assets", "installed-cli", "installed-core", "init-detect", "init-dirs", "init-state", "init-agent-config", "init-agent", "init-units", "core-checked"}}
+	old := &bootstrap.Result{NodeID: plan.NodeID, NodeRelease: plan.Release.Tag, SourceCommit: plan.Release.Commit, MetadataCommit: plan.Release.MetadataCommit, ReleaseID: plan.Release.ID,
+		PlanID: plan.ID, RetryRoot: f.r.RootTaskID, Outcome: "unknown", Phase: "unknown", ErrorCode: receipt.ErrorCode, Receipt: receipt}
+	f.r.BootstrapContinuation = &BootstrapContinuation{PreviousTaskID: f.r.RootTaskID, Attempt: Step{ID: previous, Attempted: true, Outcome: "unknown", StartedAt: &when}, Result: old}
+	f.r.Result.PreviousTaskID = f.r.RootTaskID
+	if err := f.service.save(ctx, f.r, 60); err != nil {
+		t.Fatal(err)
+	}
+	path, _ := f.service.recordPath(f.r.RootTaskID)
+	rawDir := filepath.Join(filepath.Dir(path), "bootstrap-"+previous)
+	if err := os.MkdirAll(rawDir, 0700); err != nil {
+		t.Fatal(err)
+	}
+	stdout, _ := json.Marshal(receipt)
+	stderr := []byte("process executable identity does not match configured binary\n")
+	metadata, _ := json.Marshal(map[string]any{"root_task_id": f.r.RootTaskID, "task_id": previous, "node_id": plan.NodeID, "plan_id": plan.ID, "exit_code": 1,
+		"stdout_sha256": ddPreCLIHash(stdout), "stderr_sha256": ddPreCLIHash(stderr), "stdout_bytes": len(stdout), "stderr_bytes": len(stderr)})
+	for name, data := range map[string][]byte{"stdout": stdout, "stderr": stderr, "result.json": metadata} {
+		if err := os.WriteFile(filepath.Join(rawDir, name), data, 0600); err != nil {
+			t.Fatal(err)
+		}
+	}
+	f.originalPrevious, _ = f.store.Get(ctx, previous)
+	return f
+}
+
+func TestDDExistingCoreResumeAdmitsConfirmationWithoutReplayingBootstrap(t *testing.T) {
+	f := newDDExistingCoreProof(t)
+	ctx := context.Background()
+	previous := f.r.LatestTaskID
+	before, err := f.store.Get(ctx, previous)
+	if err != nil {
+		t.Fatal(err)
+	}
+	next, err := f.service.ResumeDDTask(ctx, previous, ResumeOptions{Confirm: true})
+	if err != nil {
+		t.Fatalf("explicit original-owner Core confirmation was rejected: %v", err)
+	}
+	if next.ID == previous || f.remote.runs != 0 {
+		t.Fatal("confirmation reused history or ran full Bootstrap during admission")
+	}
+	after, err := f.store.Get(ctx, previous)
+	if err != nil || !reflect.DeepEqual(before, after) {
+		t.Fatal("original unknown Task changed", err)
+	}
+}
+
+func TestDDExistingCoreResumeRejectsIncompatibleHistory(t *testing.T) {
+	for _, which := range []string{"owner", "agent-started", "restore-attempted", "raw-changed"} {
+		t.Run(which, func(t *testing.T) {
+			f := newDDExistingCoreProof(t)
+			switch which {
+			case "owner":
+				f.r.BootstrapContinuation.Result.RetryRoot = "different-owner"
+			case "agent-started":
+				f.r.BootstrapContinuation.Result.Receipt.CompletedActions = append(f.r.BootstrapContinuation.Result.Receipt.CompletedActions, "agent-started")
+			case "restore-attempted":
+				f.r.Result.Attempts.Restore.Attempted = true
+			case "raw-changed":
+				path, _ := f.service.recordPath(f.r.RootTaskID)
+				if err := os.WriteFile(filepath.Join(filepath.Dir(path), "bootstrap-"+f.r.LatestTaskID, "stderr"), []byte("changed original raw"), 0600); err != nil {
+					t.Fatal(err)
+				}
+			}
+			if err := f.service.save(context.Background(), f.r, 60); err != nil {
+				t.Fatal(err)
+			}
+			if _, err := f.service.ResumeDDTask(context.Background(), f.r.LatestTaskID, ResumeOptions{Confirm: true}); err == nil || f.remote.runs != 0 {
+				t.Fatal("incompatible original installation admitted")
+			}
+		})
+	}
+}
+
+func TestDDExistingCoreReopenDoesNotExecutePersistedConfirmation(t *testing.T) {
+	f := newDDExistingCoreProof(t)
+	next, err := f.service.ResumeDDTask(context.Background(), f.r.LatestTaskID, ResumeOptions{Confirm: true})
+	if err != nil {
+		t.Fatal(err)
+	}
+	f.dispatcher.Shutdown()
+	f.stopped = true
+	reopened, err := NewService(f.db, f.node, nil, f.node, f.release, f.remote, f.service.management, f.service.recovery, tasks.NewTaskCreator(f.store), f.store, f.dispatcher)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := reopened.RecoverInterrupted(context.Background()); err != nil {
+		t.Fatal(err)
+	}
+	if err := reopened.HandleTask(context.Background(), next); err == nil || f.remote.runs != 0 || f.remote.other != 0 {
+		t.Fatal("persisted confirmation recreated execution authority")
+	}
+}
+
+type ddExistingCoreRun struct {
+	*ddPreCLINode
+	calls    int
+	lostTail bool
+}
+
+func (n *ddExistingCoreRun) Run(ctx context.Context, id, command string, stdin []byte) (sshtransport.CommandResult, error) {
+	if !strings.Contains(string(stdin), "read_facts()") {
+		return n.ddPreCLINode.Run(ctx, id, command, stdin)
+	}
+	f := n.proof
+	n.calls++
+	r, err := f.service.readRecord(f.r.RootTaskID)
+	if err != nil || r.ManagementConfirmation == nil || !r.ManagementConfirmation.Attempt.Attempted || r.ManagementConfirmation.Attempt.ID != r.LatestTaskID || !reflect.DeepEqual(r.BootstrapContinuation, f.r.BootstrapContinuation) {
+		f.t.Fatal("confirmation not durable before Run, or original unknown changed", err)
+	}
+	plan := f.r.Management.Bootstrap
+	binary := "/opt/xui/cores/xray/26.9.9/xray"
+	unit, _ := install.RenderXrayUnit(binary, "/etc/xui/core/config.json")
+	agentUnit := install.RenderAgentUnit(install.AgentUnitSpec{User: "root", WantsCore: true})
+	files := map[string]string{"/usr/local/bin/xnode": plan.Release.CLI["amd64"].SHA256, "/usr/local/bin/xnode-agent": plan.Release.Agent["amd64"].SHA256, binary: ddPreCLIHash([]byte(ddPreCLICoreFixture)), "/etc/xui/core/config.json": ddPreCLIHash(plan.CoreConfig), "/etc/xui/agent/config.json": ddPreCLIHash(plan.AgentConfig), "/etc/systemd/system/xray.service": ddPreCLIHash([]byte(unit.Content)), "/etc/systemd/system/xnode-agent.service": ddPreCLIHash([]byte(agentUnit.Content))}
+	input, _ := json.Marshal(map[string]any{"node_release": plan.Release.Tag, "core": plan.Options.Core, "cli_sha256": files["/usr/local/bin/xnode"], "agent_sha256": files["/usr/local/bin/xnode-agent"], "core_archive_sha256": plan.CoreAssets["amd64"].SHA256, "core_config_sha256": files["/etc/xui/core/config.json"], "agent_config_sha256": files["/etc/xui/agent/config.json"]})
+	facts, _ := json.Marshal(map[string]any{"owner": install.BootstrapOwnership{Input: input, TaskID: f.r.RootTaskID, NodeID: id, PlanID: plan.ID, Files: files, Started: true, StateInitialized: true}, "owner_sha256": strings.Repeat("c", 64), "os_boot_id": f.r.Result.FinalSystem.BootID, "core_boot_id": "2788:99", "arch": "amd64", "files": files})
+	if n.calls == 1 {
+		return sshtransport.CommandResult{Stdout: facts}, nil
+	}
+	if n.lostTail {
+		return sshtransport.CommandResult{Stdout: []byte(`{"outcome":"unknown","phase":"health","completed_actions":["core-confirmed","services-enabled","agent-started"]}`), Stderr: []byte("fixture lost receipt after Agent started")}, io.ErrUnexpectedEOF
+	}
+	snapshot := fmt.Sprintf(`{"schema_version":"snapshot.xui/v1","traffic":{"value":{"node_id":%q,"source":"persisted_node_counters","node":{"inbound_total":0,"outbound_total":0,"cycle_usage":0}},"error":null},"running_config":{"value":null,"error":null},"xray":{"value":{"version":"26.9.9","runtime":{"pid":2788},"listeners":[{"address":"127.0.0.1","port":10085}]},"error":null}}`, id)
+	wire, _ := json.Marshal(map[string]any{"outcome": "managed", "phase": "completed", "completed_actions": []string{"core-confirmed", "services-enabled", "agent-started", "fresh-health", "fresh-snapshot"}, "facts_sha256": ddPreCLIHash(facts), "health": map[string]any{"type": "response", "request_id": "new-health", "ok": true, "data": map[string]any{"db_healthy": true, "core_healthy": true, "core_type": "xray"}}, "snapshot": map[string]any{"type": "response", "request_id": "new-snapshot", "ok": true, "data": json.RawMessage(snapshot)}})
+	return sshtransport.CommandResult{Stdout: wire}, nil
+}
+
+func TestDDExistingCoreResumeReachesOriginalRestoreAndKeepsHistory(t *testing.T) {
+	for _, lost := range []bool{false, true} {
+		t.Run(fmt.Sprint("tail-unknown=", lost), func(t *testing.T) {
+			f := newDDExistingCoreProof(t)
+			remote := &ddExistingCoreRun{ddPreCLINode: f.remote, lostTail: lost}
+			f.service.transport = remote
+			// Actual Restore provider, deliberately missing the central Node in this
+			// isolated fixture. Its real lookup failure proves the caller reached it;
+			// Node Restore itself and the real field result are not simulated success.
+			tx := storecore.NewTransactor(f.db)
+			f.service.recovery = backup.NewNodeRecoveryService(f.db, storenodes.NewRepository(f.db, tx), f.clients, nil, nil, traffic.NewClientEligibilityService(f.policy, storetraffic.NewContributionRepository(f.db)), nil, nil, nil)
+			before, err := f.store.Get(context.Background(), f.r.LatestTaskID)
+			if err != nil {
+				t.Fatal(err)
+			}
+			originalRaw := map[string][]byte{}
+			originalPath, _ := f.service.recordPath(f.r.RootTaskID)
+			for _, name := range []string{"stdout", "stderr", "result.json"} {
+				originalRaw[name], err = os.ReadFile(filepath.Join(filepath.Dir(originalPath), "bootstrap-"+f.r.LatestTaskID, name))
+				if err != nil {
+					t.Fatal(err)
+				}
+			}
+			if err := f.service.RecoverInterrupted(context.Background()); err != nil || remote.calls != 0 {
+				t.Fatal("reopen executed confirmation", err)
+			}
+			next, result := runDDResumeProof(t, f)
+			c := result.ManagementConfirmation
+			if remote.calls != 2 || f.remote.runs != 0 || c == nil || c.Result == nil || c.Result.Confirmation == nil {
+				t.Fatal("real inline confirmation did not execute", remote.calls, result.ErrorCode)
+			}
+			if lost {
+				if c.Attempt.Completed || c.Result.Outcome != "unknown" || result.Attempts.Restore.Attempted {
+					t.Fatal("unknown Agent tail advanced Restore")
+				}
+				if _, err := f.service.ResumeDDTask(context.Background(), next.ID, ResumeOptions{Confirm: true}); err == nil || remote.calls != 2 {
+					t.Fatal("unknown management tail replayed")
+				}
+			} else if !c.Attempt.Completed || c.Result.Outcome != "managed" || !result.Attempts.Restore.Attempted || result.ErrorCode != "dd.restore_not_complete" {
+				t.Fatal("original Restore provider not reached", result.ErrorCode)
+			}
+			after, err := f.store.Get(context.Background(), f.r.LatestTaskID)
+			if err != nil || !reflect.DeepEqual(before, after) {
+				t.Fatal("old Task history changed", err)
+			}
+			persisted, err := f.service.readRecord(f.r.RootTaskID)
+			if err != nil || !reflect.DeepEqual(persisted.Bootstrap, f.r.Bootstrap) || !reflect.DeepEqual(persisted.BootstrapContinuation, f.r.BootstrapContinuation) {
+				t.Fatal("old attempt/receipt changed", err)
+			}
+			for name, want := range originalRaw {
+				got, err := os.ReadFile(filepath.Join(filepath.Dir(originalPath), "bootstrap-"+f.r.LatestTaskID, name))
+				if err != nil || !bytes.Equal(got, want) {
+					t.Fatal("old Run raw changed", name, err)
+				}
+			}
+			path, _ := f.service.recordPath(f.r.RootTaskID)
+			for i := 1; i <= 2; i++ {
+				for _, name := range []string{"stdout", "stderr", "result.json"} {
+					if _, err := os.Stat(filepath.Join(filepath.Dir(path), "confirmation-"+next.ID, fmt.Sprintf("run-%d", i), name)); err != nil {
+						t.Fatal("original Run bytes missing", err)
+					}
+				}
+			}
+			t.Log("real SQLite/Resume/pending/Dispatcher/inline confirmation and original Restore provider; SSH/OS are fixtures, no field Restore success claimed")
+		})
+	}
+}
+
 func newDDPreCLIProof(t *testing.T) *ddPreCLIProof {
 	t.Helper()
 	digest, _ := xray.TrustedCoreDigest("26.9.9", "amd64")
