@@ -153,3 +153,15 @@ PM已完整读最新assignment SHA256 `d424fe9e1dea980f88df68b8d9f771b8576450001
 在途规则 pm2192-rule2200-inflight-sync 已实际git show完整读03ecc59ef5a914f47249331613db3a50fe0245be的授权两段原话及USER_REQUIREMENTS资源两条，hash与取版原件放cloud-ready.json/rule2200文件；因有本题tracked运行注记保留1d004c10，不覆盖，交PM同结果合入。通用自主资源原则即时采用，原固定scope/end_condition/review_triggers及单写者不变，不重复许可。
 
 本次反思：前置连接反证已触发review；本任只续到这个零写/IDs与控制可准确交PM的结果，不因目标未完扩大到系统网络平台或另换服务器。本次连续性收益已兑现为已审code/input与新授权的原版本自核和实际前置反证；owner、旧记录保全/未核fresh、零写与新规则能精确复述，当前没有把旧blocked权限前提混入，但连接层不恢复就不能开始必需正常链。交PM这一可review反证/原件/控制即本次理由失效，下一接续点是PM核连接恢复后沿原Worker/固定名字/新鲜Zone.Get+list重开同一窗口；本窗没有已执行写可重放，禁止将这份材料报为真实业务通过或delivered/accepted。
+
+### PM连接反证后的区间复核
+
+PM已亲读3028/3029及57e91b52完整变化、失败/安全诊断/manifest和端口原件，fresh原Worker turn自然completed/error=null且已交清，known/unknown新ID均[]。2026-10-26 16:16:40 UTC用公开DNS实答104.19.192.177、正常TLS校验及原token只读实际zone返回200/active（network-zone-read.json），默认api.cloudflare.com→198.18.1.158是本机解析接缝；尚未取得本窗fresh原frt/空名或正常产品云段结果。
+
+本任仍在SUP已明确的首真实云段/材料/控制交清区间内，反证触发后有界继续：下一步只核进程内解析恢复，再由原Worker接续其固定名字fresh Zone/list及正常链，Worker交清才给PM窗口。连续性收益是原封input、已审正常二进制/SDK及零写原窗可直接复用，换任会重做这项真实连接与原计划的映射；可靠性证据为当前PM原thread/turn sol-max active/error=null、自有capi/原daemon、assigned cwd/branch、最新a99d8662已实读集入03ecc59e、Worker控制交回和local/CF未通过边界一致。解析采用已读libnss-wrapper 1.1.15-2手册的进程hosts方式，包只解于本人ignored .local，使用公网实答及正常CGO二进制；普通依赖适配由PM自核后交原Worker复用。
+
+本次理由至首真实云段/材料/控制可准确交清的checkpoint失效；若进程解析不能恢复正常TLS、实际CF/输入/保全出现新反证、需要扩大产品路径/环境或返修负担增长，沿SUP给具体最小调整或安全交回，不滚动扩段。Worker上一窗口区间已交清；只有PM核恢复后才给原Worker新的同题有界窗口，所有旧失败原件保留，未开始PM写窗口。
+
+PM实际在该进程环境运行原官方SDK probe exit0，原生产URL及正常TLS保持：zone正确，两固定名字均空，原frt exact ID/154.36.144.141/TTL1/proxy=true完整保持（network/sdk-read-after-resolution.txt与resolution-ready.json）。只读结果不冒正常页面/Task的云端成功。原二进制CGO_ENABLED=1且正常动态链接，生产/CLI代码未变；hosts覆盖只作用于显式带LD_PRELOAD/NSS_WRAPPER_HOSTS/GODEBUG=netdns=cgo的本题子进程，未改系统DNS。
+
+原W12-2194获同题下一有界窗口：scope为复用上述已核解析、原封Worker input与原正常二进制/SDK，执行fixed Worker名字fresh读→正常页/Task/官方回读→同key回看→confirmed own-ID清理及仅必要运行说明；end_condition为首次真实结果/反证、known或unknown IDs/清理与进程控制能准确交PM的checkpoint；review_triggers为真实CF/input/保全反证、解析未按已核通路生效、材料/路径/单写者/上下文增长，停止后续写沿PM给事实。连续性收益为原code/input/local及零写失败可直接衔接已证真实连接，可靠性为原Worker自然completed/error=null、原配置sol/high不变且新权限/本窗零ID可核，失效点为这一次新窗口交清或上述反证。新run保旧cloud-run-01失败原件，PM未取得写窗口；此次故障是环境问题，维持原sol/high，无新Role/模型或平台。
