@@ -32,7 +32,15 @@ Worker 是一个内聚结果：必要 provider 适配、DD 编排、生产注册
 
 实际新场由PM独占发行、Source和现场，原Source及旧历史先保全，新PM来源独立新DB/原预封key/身份，不能改名借旧Worker来源。真实ID/H/R/包hash在执行前另关联封存，不改原literal。正常System confirm须唯一POST202；真实installer/final key沿Nodes候选、Cancel、四字段CAS、fresh test，确认不自动DD继续，未确认零后续mutation；unknown只查原关联、不重发。必要新OS/管理/Restore/计量单场差量本次已明确允许，未变算法/旧首browser/窄中断不三套重跑。首次B0与一个新非零方向量使用原生产provider和真实Core counter，HTTP body不冒计量。
 
-本次所有current由PM单写，发布精确commit后原Worker实际取版；现场租约为assigned `.local/dd-reinstall/resource-lease.json`，旧grant已消耗，当前writer为空至PM明确本场接手。普通checkpoint不作审批等待。发行及实际组合结果尚未发生；完整review/merge/current/catalog、同资产转正式及Worker/资源收口仍由PM承担，按本任到界再复议。
+本次材料已由原Worker交回`ccb31c888b9e666ed858b65e4926da52147a5ed7`，仅driver/example必要source-ready交回及外置grant/新DB适配，原browser和管理provider保持；PM亲审、实际集成并推送。原Worker自然completed/null idle，仍未accept、无现场权。PM单写所有current，现场租约assigned `.local/dd-reinstall/resource-lease.json`的本场grant已消耗，当前writer=null、控制已清。
+
+本任2950实际组合已完成：clean H=`ccb31c888b9e666ed858b65e4926da52147a5ed7`正常Controller及新预发行`v0.1.6`，最小公共R=`f155ad28db1b8b326d9e7a60817f30b06ea7cd31`，匿名六精确资产逐size/SHA核验；Node相对原v0.1.5仍仅N04九行及直接测试，无shared差量。原tag/资产不覆盖，ValidateTarget精确依赖/mode不放宽，同源最终完整包和实际安装依赖逐项相配。
+
+PM本人按原私有不同预封输入完成正常System唯一新DD确认、真实installer/final新key候选/Cancel/CAS及最终fresh200、唯一prepare/reboot、真正最终Debian系统、显式合法继续、匹配干净管理与同Node Restore。首次恢复业务配置及真实连接证明B0；正常恢复原B后仅一个真实新增marker，官方nonreset Stats、Node原SQLite、中心B lifetime/当前cycle/history/E两方向精确同增，固定周期边界未延长。随后同DB/key新正常Controller/fresh browser回看原failed与最终succeeded两Task：五GET、零写，原九字段完全一致。旧首browser/算法/真实窄中断按版复用，不重跑三套矩阵。
+
+原源准备已知pre-CLI下载curl52失败、installer fresh503、final fresh首500与后续真实409、原failed Task均保留，未冒成功或盲重放。普通临时HTTPS CONNECT代理保持原公开URL/CA/digest，同源正常provider继续；临时curl配置恢复原不存在，代理/两正常Controller/browser/client/SSH/SQL已排空。新Controller回看期间仅三观察同步表变化，其余24表（含Task/log、身份/信任、策略、账本）保持；Node Agent/Core原恢复后代际健康运行，旧Source/包/key与保全归档不改。
+
+最小PM当前原件为assigned `.local/dd-reinstall/pm2950/PM-checkpoint.md`、`PM-personal-combination-review.json`、`PM-final-control.json`及`release-binding.json`；私有literal/oracle/ID/key/DB不进公共合同或Worker。完整DD仍未delivered/accepted，PR保持Draft；尚余fixed-head完整spec/实现/provider-consumer review、merge及授权current/catalog/architecture同步、同六资产正式发行、原Worker验收归档和Issue/资源生命周期收口。本任真实结果与控制交清结束条件已达，旧续任依据到点失效；下一段无在途现场连续性，按DELIVERY三依据交直属复议有界收口或同任务交接，不因整体未完自动扩段。
 
 同段源码复用纠偏：固定 [Xray-install e741a4f](https://github.com/XTLS/Xray-install/blob/e741a4f56d368afbb9e5be3361b40c4552d3710d/install-release.sh) `install_startup_service_file` 使用直接Xray单配置ExecStart，`start_xray`与main使用start→一次1秒等待→is-active；源码及GPL-3.0已亲读。优先直接移植适用启动/确认片段，XUI仅适配现provider调用、固定路径/单配置与真实身份核验；实际候选`f1acd829`只改N04-F02实现及直接测试：既有runner执行start→sleep 1s→is-active，随后原exe/argv/confdir检查；inactive/命令错误保cause。env仍用于清两个confdir变量，未改单元模板或Type。完整GPL沿原件及仓库既有 `internal/controller/dd/assets/LICENSE` 保留，代码注明固定来源。真实本地包装器延后exec经公开Start路径RED同SameFile错误→GREEN，systemctl/binder为替身；PM在同候选独立跑关键测试通过。固定1秒不承诺任意慢机ready，仍不匹配就报错，不循环。最新b0d349e相同启动序列仅多实例变化，不全量升级。若不移植须指出实际输入/调用差异。现simple/env立即SameFile与上游时点不同，说明待验证实现缺口，不证明71f9当时exe身份；不预选Type修法、不造通用等待/重试器。只做足以选定实现的最小真实证明，不重装已完成OS或重新造已嵌入的reinstall安装器。
 

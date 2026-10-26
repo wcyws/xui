@@ -118,7 +118,7 @@
 
 恢复后一次真实双向新增(10576,40991)已准确入原B lifetime/current-cycle=(42327,123039)、history4/E，旧失败event3保留；副本重复/旧段零增明确非生产重放。正常Controller wait-system SIGTERM→显式继续四attempt无重放窄窗口已核。B167772160及产品Agent/Core运行保持，题内临时控制已交清。
 
-4577eb6e三类browser入口已交；Worker及PM分时沿原DB/key启动正常Controller/fresh Chromium，亲跑三原Task回看和System影响确认后Cancel，六API GET、零写请求通过，Task/log/Plan/身份/Binding/Trust/B/账本保留，后台poll单列且临时控制全清。PM另用自有构建、反序回看及Debian13/API10086表单，仍不冒不同输入完整DD。原件入口见[DD当前合同](workers/dd-reinstall.md#正式-role本任区间与单写者)。真正余项为正常System confirm、真实changed-key browser，PM不同预封输入完整独立终验，以及最终候选发行/review-merge/current/catalog/Worker生命周期。v0.1.5仍为原H0541/R825预发行；N04 start→一次1s→is-active九行及直接测试尚未进入公开资产。旧首browser区间已完成。本次2950已明确由PM独占一场不同输入组合场，承载confirm/真实新key/新精确发行首次恢复和计量；复用分段driver/provider/browser，仅必要外置参数/源准备适配交原Worker。新OS/管理/Restore单场差量已授权，旧算法/首browser/窄中断不重跑。实际发行/组合结果尚待，本场结果与控制交清后checkpoint复议；不把绑定、材料或局部成功作完整交付。
+4577eb6e旧首browser/Cancel、恢复计量算法及真实窄中断按版复用。当前2950由PM本人完成一场私有不同输入组合：原Worker仅交ccb31c88必要source-ready材料，clean同H的Controller、新v0.1.6六精确公开资产/Rf155ad28及同源最终包匹配；正常System确认、真实新key UI CAS/fresh200、一次prepare/reboot/真正最终系统、干净管理与同Node Restore/首次B0、一个真实双向新增精确入账、同DB-key新Controller/browser五GET零写回看全部通过。旧失败/unknown/原件保留，ValidateTarget未放宽，原预封私料未改且不交Worker。Node相对v0.1.5仅N04九行及直接测试；v0.1.5旧资产未覆盖，v0.1.6仍为显式预发行。所有题内临时控制已清、writer=null，产品Agent/Core保持健康原代际。准确证据和边界取[DD当前合同](workers/dd-reinstall.md#正式-role本任区间与单写者)及assigned pm2950三份PM原件。本任结果/控制结束条件已达，交直属按DELIVERY三依据决定有界收口或同任务交接；完整fixed-head review/merge/current/catalog/architecture、同资产正式发行、原Worker和Issue/资源生命周期仍待，PR2186继续Draft，完整DD未accepted。
 
 ## 已交 Controller 能力与证据
 
