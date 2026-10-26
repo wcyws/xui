@@ -125,7 +125,7 @@
 
 ## 当前状态
 
-当前新能力为[#2192](https://github.com/wcyws/xui/issues/2192)，唯一integrating `PM12-2192`管理唯一`W12-2194`（[#2194](https://github.com/wcyws/xui/issues/2194)），正常页/SDK/原Task与最小材料按[首次完整冻结v1](workers/cloudflare-dns-records.md)同一个产品PR交付。已核原Task/sharedDB和官方SDK真实只读接缝；原`frt.cc.cd`全部已有记录保全，两个固定测试子域写入仍依decision3003的独立新增名字授权。全部独立实现/本地验证继续；未亲验真实CF写入不报完整交付。PM启动原件在assigned `.local/cloudflare-dns/pm-ready.json`，Worker实际启动与取版只取同目录原创建/就绪回执及消息箱，不以Issue/请求推断运行。
+当前新能力为[#2192](https://github.com/wcyws/xui/issues/2192)，唯一integrating `PM12-2192`管理唯一`W12-2194`（[#2194](https://github.com/wcyws/xui/issues/2194)），正常页/SDK/原Task与最小材料按[首次完整冻结v1](workers/cloudflare-dns-records.md)同一个产品PR交付。已核原Task/sharedDB和官方SDK真实只读接缝；原`frt.cc.cd`全部已有记录保全，两个固定测试子域写入仍依decision3003的独立新增名字授权。全部独立实现/本地验证继续；未亲验真实CF写入不报完整交付。PM启动原件在assigned `.local/cloudflare-dns/pm-ready.json`；Worker已在原daemon实际启动，detached冻结基线、sol/high never/full、非空turn、持久无fork列表及完整v1取版/区间均已核。原请求/结果在PM assigned `.local/cloudflare-dns/worker-request.json`、`worker-created.json`，本人就绪原件在Worker assigned `.local/cloudflare-dns/worker-ready.json`，实际版本及精确thread取原#2194/消息箱，不以Issue或请求推断运行。
 
 [#2127](https://github.com/wcyws/xui/issues/2127) 的正常证书自治已交付并接受，原[完整合同及独立亲验](workers/node-certificate-autonomy.md#pm-独立亲验与剩余边界)保留中心Save/同key重开、真实DNS-01/明确staging CA、原TLS显式Push、新叶正负连接、中心离线共享renew、Agent私有state重启和中心纯读回看的证据；等待中tick/expiry、当前限制及准确计数/source保全，失败恢复与HTTP九字段原Task边界保持。不冒生产公信或观察数周自然due；本题不重开其Role/任务或重验。精确PR/验收/Role/Git/资源终态取原#2127，[#1030](https://github.com/wcyws/xui/issues/1030)仅历史导航。
 
