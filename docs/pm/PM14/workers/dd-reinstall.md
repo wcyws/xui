@@ -18,13 +18,13 @@ Worker 是一个内聚结果：必要 provider 适配、DD 编排、生产注册
 
 唯一PM14-2184及原WORKER-PM14-2185已接至root自有环境，原Issue2184/2185、分支和唯一DraftPR2186保持；具体身份/模型/终态以统一mailbox为准。PM是文档集成者和Worker唯一管理者，不新建替代任务。原capi两端已自然交回并归档。
 
-本任由直属SUPERVISOR `root2831-after2862-core-identity` 明确（现已到候选、证据界与接续方案交清终点），原[用户自主授权](../../../archive/2026-10-26_USER_DD_AUTONOMY.md)保持：
+本任由直属SUPERVISOR `root2831-after2880-confirm-and-restore` 明确；原用户自主授权与唯一链保持：
 
-- scope：只读核当前71f9/Root/Started owner、已发布v0.1.5源码、同unit MainPID与/proc/exe/配置binary身份及原时序，明确实际identity错误证据界、最小正确修正与unknown合法接续。确证且不改变产品行为的实现缺陷，允许 `internal/node/xray/start_configured_core.go` 及直接测试最小本地修正；同段补授 `internal/node/install/xray_unit.go` 及直接测试的必要Xray绑定/启动适配，不扩整个install。
-- end_condition：交清准确故障/证据界、确需的最小修正/关键证明和71f9安全接续方案，或无需修正的可执行现有路径，或具体缺证/提供方；随后再定真实恢复段。
-- review_triggers：unknown操作仍进行或控制不明；需要改unknown语义/ownership/信任/历史；共享或材料复现扩大；上下文不可靠。停对应依赖交直属Sup。
+- scope：实现原DD明确继续中新鲜确认原安装已运行Core、只补未发生管理尾段并接原同Node Restore。PM独立核关键路径后，原Worker沿正常Controller入口现场接续，交真实结果/控制，不逐次申请SSH/POST。
+- end_condition：本次新接续的管理确认及同Node Restore首真实结果、历史/限制保全和执行权交清；或具体不能合法继续的事实/缺口/提供方。再定完整DD终验，不扩任意unknown恢复。
+- review_triggers：控制/安装归属冲突，变成已有业务接管替换，历史/信任/账本/身份需改写，Agent或Restore已发生unknown且无现有合法观察路径，实现材料明显扩大或上下文不可靠。仅停受影响依赖。
 
-续任依据是PM刚独立核本次Run、真实Task/private关联及安装物、post与控制交清，原Worker持同一现场执行上下文，只需解释一个identity错误，避免重做下载/OS。到上述结论或触发项即失效，不以完整DD未完延长。本段现场不新POST/Start/Stop/Agent启动/重装，不写Source或改旧unknown；不发布或替换Node资产。PM14集成，N04-F02永久PM08、N00-F03永久PM01、Bootstrap永久PM03不变。
+续任依据：PM刚亲核71f9原Run/owner/Plan/进程身份与Agent未起，原Worker已交清SQL/SSH；真实caller与动作仍有原件，可直接完成本接缝，避免重建关联。依据只到本段终点，不能以完整DD未完延任。PM14集成，Bootstrap永久PM03、N04永久PM08保持。f1acd未来发行与当前已有Core接续分列，不为部署启动修正重装或换公开资产。
 
 同段源码复用纠偏：固定 [Xray-install e741a4f](https://github.com/XTLS/Xray-install/blob/e741a4f56d368afbb9e5be3361b40c4552d3710d/install-release.sh) `install_startup_service_file` 使用直接Xray单配置ExecStart，`start_xray`与main使用start→一次1秒等待→is-active；源码及GPL-3.0已亲读。优先直接移植适用启动/确认片段，XUI仅适配现provider调用、固定路径/单配置与真实身份核验；实际候选`f1acd829`只改N04-F02实现及直接测试：既有runner执行start→sleep 1s→is-active，随后原exe/argv/confdir检查；inactive/命令错误保cause。env仍用于清两个confdir变量，未改单元模板或Type。完整GPL沿原件及仓库既有 `internal/controller/dd/assets/LICENSE` 保留，代码注明固定来源。真实本地包装器延后exec经公开Start路径RED同SameFile错误→GREEN，systemctl/binder为替身；PM在同候选独立跑关键测试通过。固定1秒不承诺任意慢机ready，仍不匹配就报错，不循环。最新b0d349e相同启动序列仅多实例变化，不全量升级。若不移植须指出实际输入/调用差异。现simple/env立即SameFile与上游时点不同，说明待验证实现缺口，不证明71f9当时exe身份；不预选Type修法、不造通用等待/重试器。只做足以选定实现的最小真实证明，不重装已完成OS或重新造已嵌入的reinstall安装器。
 
@@ -54,7 +54,21 @@ PM独立亲核27表：原8Task20logs及其它25表/B/Binding/Trust、旧Run/包/
 
 本段结论：当前71f9原owner.Started=true、同PID2788的exe/argv/confdir配对且NRestarts0，Agent未启动；原错误无当时PID/dev/inode，唯一cause未证，不继续追丢失瞬间。新候选对未来启动的时点缺口有真实进程证明，未发行或替换现场资产。当前无现成合法重放入口：DD Resume拒已attempt unknown，Node BeginBootstrap拒Started；VerifyBootstrap仍要求本次core-started，不能把当前active拼成旧成功。
 
-最小下一方案交直属Sup：沿原请求/Root/Node/installation/完整Plan/Trust新鲜准入，在原owner/锁下确认既有Core的boot、unit、PID/starttime、exe/argv/confdir及配置摘要，只执行未发生的enable/Agent启动和既有health/snapshot尾段；新结果明确“本次确认既有Core”而非伪造core-started，原71f9/raw/Started保持。需Bootstrap确认模式结果验证及DD接线；确认和尾段通过后才调用现同Node Restore。可复用已发行health/snapshot CLI及现固定SSH，无需私有二进制冒公开资产；具体新入口本段未实现/现场未执行，不能直接重调完整ExecutePlan。该结果语义与准入变化超本段四文件，下一有限安排由Sup决定。
+下一方案已由上方新区间授权；具体生产合同取下节，原阶段证据保留。
+
+### 原安装Core确认与未执行管理尾段合同
+
+仅适用原DD新明确resume，不扩普通Bootstrap retry。准入必须核当前latest/原Task-public-private、同Root/Node/installation、完整原Plan/可信资产配置、原安装owner和前轮实际动作。可消费的是已通过资产/安装/配置检查、在Core启动确认处unknown且无后续Agent/Restore动作的原安装；不能仅凭字符串unknown、当前active或marker放行。旧71f9/原attempt/raw保持，Started不清零，BeginBootstrap和普通首装/retry语义不变。新pending仅授确认/尾段，GET/reopen及持久payload不授执行。
+
+成功链：原DD Resume→单Dispatcher execute→内部Bootstrap确认组合→原安装锁内核owner、实际unit来源、当前OS boot/进程代际、exe/精确argv/confdir、binary/config与Plan归属→只执行尚未发生的enable/Agent启动→复用既有UDS等待、已发布CLI fresh health/snapshot和原结果验证→同一确认窗口再次核进程代际/配置/Agent executable→新管理完成→原同Node Restore及首次当前限制。不是重调下载/InstallInitialCore/StartConfiguredCore，不重启Core。锁不能跨只读预检与动作留未复核窗口；Controller解析安全事实与执行段之间若分Run，执行段须在锁内复核绑定事实。
+
+新结果区分“本次确认已有Core”和“本次启动Core”；既有安装动作只作带原owner/原Run关联的前提，不复制成新completed_actions。只有本次确认加实际尾段及现有管理证据全部通过才managed；单独PID/active/旧receipt不足。复用原验证的Node/版本/资产、配置hash、CoreBootID、fresh请求ID、健康/快照/零业务初态要求，不能只从required动作删core-started便成功。新动作前持久本次attempt；Agent尾段或Restore已执行unknown只读原关联，拒盲重放。不修改恢复账本、旧计数、当前Binding/B/Trust或原首次限制。
+
+精确代码范围：`internal/controller/bootstrap/service.go`、`verify.go`、一个紧邻组合 `confirm_existing.go`，直接测试 `bootstrap_integration_test.go`、`verify_test.go`、`confirm_existing_test.go`；DD `recovery.go`、`execute.go`、`service.go`及三个对应 `_test.go`。不改public options/HTTP/Task/SSH、Node DB/counter/Agent或Restore算法，不新增Node发行/私有部署体。PM唯一文档集成者按实际调用同步精确catalog/镜像及PM03引用。
+
+直接复用依据：现CommandRunner/单Dispatcher/原bootstrapOutput保存Run；读取原BootstrapOwnership记录并用同安装锁；从 `cmd/xnode/core_bootstrap.go` 的enable→Agent start→UDS等待→health/snapshot→代际/配置/Agentexe复核尾段移植必要组合，直接调用已发行 `xnode agent health --json`、`xnode snapshot --json`；复用VerifyBootstrap共同事实校验和原Restore provider。Node原函数不能直接从Controller调用，且完整入口包含已执行安装/Core start，因此仅将未发生尾段适配为固定SSH组合；不造通用恢复引擎或第二状态账本。不存在足够CLI能力时交精确缺provider，不先造替代资产。
+
+关键证明限真实DD Resume→确认/尾段→原Restore接线，旧unknown历史保留，owner/进程变化拒绝，未知尾段拒重放。PM独立核真实caller后现场沿正常请求；以真实期限/终态观察，不用600提前drain。当前合同授权实现与后续正常现场，不代表证据已通过或恢复已成功。
 
 ### 已有事实与复用证据
 

@@ -124,6 +124,8 @@ canonical writer必须在Agent首次启动前完成；Core健康必须在本次C
 - 中断发生在启动/可能运行之后或回执丢失，原Task标unknown/failed。新查询只返回现场事实，不能从文件/PID/旧marker升格成功，也不能为了重建证明自动restart。该危险状态不自动重放；显式重新发同请求也先拒绝mutation并说明未知位置。安全重试目标覆盖下载、校验及已证明停止状态下的安装续作，**不承诺任意中断均可自动恢复**。需要替换未知业务安装的请求才是后继具体接管裁决，本任务不预授权。
 - 首次公开InitNode的可证明新建counter原样复用；`initial_counter.go`默认只读依赖。上述Bootstrap前置冲突门槛不改变旧公开InitNode既有库成功合同，不新增已有counter gate。A/Bmetadata/raw-effective优先、内容ID不排序、同owner、账本和已知限制均不变。
 
+[#2184原DD明确继续](../../PM14/workers/dd-reinstall.md#原安装core确认与未执行管理尾段合同)另有同原owner的既有Core新鲜确认与未执行尾段组合；不调用本节首装/retry体、不清Started、不重启Core，普通Bootstrap unknown拒重放保持。精确范围与caller由PM14同PR集成，永久PM03不变。
+
 ## 5. 管理成功的证据与健康公共合同
 
 N01-F04/N02-F07当前provider在DB/core probe error时partial+error；RunAgent未注册health，CLI无health。目标是**查询完成可返回unhealthy，不能把unhealthy变成Bootstrap成功**。
@@ -134,6 +136,8 @@ N01-F04/N02-F07当前provider在DB/core probe error时partial+error；RunAgent�
 - snapshot复用现五段，不更改schema。traffic段由同库Meta NodeID装配，核其NodeID与请求一致、准确Node counter初值可读；Xray段核本次版本/运行/管理listener和明确Unavailable；health DB/core均true。running_config无业务revision、certificate缺PEM允许原真实unavailable，不伪填空ready，不强求无关五段全绿。
 - 初始Core/API启动与健康是“管理接管完成”，不代表已Push或业务限制Complete。结果中不写fake running/applied revision，不给PM09 Dashboard UpsertLatest造online/ready。无source自治依然unavailable；health也不返回日常计量ready的假字段。
 - 在回执完整且全部本次事实配对时，C07-F08才让Task outcome=`managed`；管理成功仅本次Task result，不向无managed字段的Node表新增便利布尔值。SSH中断/截断/错NodeID/health false/执行部分结果都不成功。丢回执可额外一次真实只读health/snapshot作观察，但仍unknown，不扩大PM09全业务revision收敛。
+
+DD上述确认模式以本次真实进程/安装归属确认和随后实际Agent/health/snapshot为新的管理结果，区分本次确认与首次core-started，原unknown不改成功；共同身份/配置/健康/快照及窗口校验保持。不能只豁免一个action或复用旧成功字段，完整成功条件只取[DD owning合同](../../PM14/workers/dd-reinstall.md#原安装core确认与未执行管理尾段合同)。
 
 ## 6. HTTP、Task注册与终态
 
