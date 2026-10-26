@@ -479,7 +479,7 @@ func (s *Service) execute(ctx context.Context, a admission) error {
 	return s.save(ctx, r, 100)
 }
 
-func (s *Service) finalSystem(ctx context.Context, r *record) (*FinalSystem, error) {
+func (s *Service) finalSystem(ctx context.Context, r *record, confirmed *FinalSystem) (*FinalSystem, error) {
 	node, err := s.admittedNode(ctx, r)
 	if err != nil {
 		return nil, err
@@ -499,7 +499,7 @@ func (s *Service) finalSystem(ctx context.Context, r *record) (*FinalSystem, err
 	if output.ExitCode != 0 || json.Unmarshal(output.Stdout, &marker) != nil || marker.InstallationID != r.InstallationID || marker.NodeID != node.ID || marker.OSVersion != target.OSVersion || marker.Architecture != target.Architecture || marker.Disk != target.Disk || marker.InstallerCommit != InstallerCommit {
 		return nil, errors.New("successful installer late association is not confirmed")
 	}
-	if r.Result.FinalSystem != nil && r.Result.FinalSystem.BootID != target.BootID {
+	if confirmed != nil && confirmed.BootID != target.BootID {
 		return nil, errors.New("previously confirmed final boot changed")
 	}
 	return &FinalSystem{InstallationID: r.InstallationID, NodeID: node.ID, OSVersion: target.OSVersion, Architecture: target.Architecture, Disk: target.Disk, BootID: target.BootID, InstallerCommit: InstallerCommit}, nil
@@ -513,7 +513,9 @@ func (s *Service) waitFinalSystem(ctx context.Context, r *record) (*FinalSystem,
 	ticker := time.NewTicker(finalSystemPoll)
 	defer ticker.Stop()
 	for {
-		system, err := s.finalSystem(wait, r)
+		// A new admitted Task confirms this installation's current boot. The
+		// previous Task's observation is history, not a permanent boot lock.
+		system, err := s.finalSystem(wait, r, nil)
 		if err == nil {
 			return system, nil
 		}
@@ -540,7 +542,7 @@ func restoreComplete(receipt command.StateRestoreResult, r *record) bool {
 }
 
 func (s *Service) verify(ctx context.Context, r *record) (*Verification, error) {
-	if _, err := s.finalSystem(ctx, r); err != nil {
+	if _, err := s.finalSystem(ctx, r, r.Result.FinalSystem); err != nil {
 		return nil, err
 	}
 	receipt, err := s.recovery.ReadRestoreReceipt(ctx, r.Result.NodeID, r.Result.Attempts.Restore.ID, r.Management.PackageSHA256)

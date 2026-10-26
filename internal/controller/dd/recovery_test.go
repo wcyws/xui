@@ -89,6 +89,7 @@ type ddPreCLINode struct {
 	proof              *ddPreCLIProof
 	root               string
 	script             string
+	bootAfterMarker    string
 	runs, reads, other int
 }
 
@@ -110,6 +111,9 @@ func (n *ddPreCLINode) Run(_ context.Context, nodeID, command string, stdin []by
 	if command == "cat /var/lib/xui/dd-installation.json" {
 		system := f.r.Result.FinalSystem
 		raw, _ := json.Marshal(installationMarker{InstallationID: f.r.InstallationID, NodeID: nodeID, OSVersion: system.OSVersion, Architecture: system.Architecture, Disk: system.Disk, InstallerCommit: InstallerCommit})
+		if n.bootAfterMarker != "" {
+			system.BootID = n.bootAfterMarker
+		}
 		return sshtransport.CommandResult{Stdout: raw}, nil
 	}
 	if command == "/bin/sh -s" && strings.Contains(string(stdin), "phase=download") {

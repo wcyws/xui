@@ -153,3 +153,67 @@ func TestDDTemporaryUnreachableRetainsBoundedWait(t *testing.T) {
 		t.Fatalf("temporary failure stopped outside the original bounded wait: %v reads=%d closes=%d other=%d", err, transport.reads, transport.closes, transport.other)
 	}
 }
+
+func runDDResumeProof(t *testing.T, f *ddPreCLIProof) (contracttask.Task, Result) {
+	t.Helper()
+	ctx := context.Background()
+	next, err := f.service.ResumeDDTask(ctx, f.originalPrevious.ID, ResumeOptions{Confirm: true})
+	if err != nil {
+		t.Fatal(err)
+	}
+	select {
+	case <-f.entered:
+	case <-time.After(3 * time.Second):
+		t.Fatal("resumed Task did not enter the real Dispatcher")
+	}
+	close(f.proceed)
+	select {
+	case <-f.finished:
+	case <-time.After(3 * time.Second):
+		t.Fatal("resumed Task did not finish")
+	}
+	f.dispatcher.Shutdown()
+	f.stopped = true
+	actual, err := f.store.Get(ctx, next.ID)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var result Result
+	if err := json.Unmarshal(actual.Payload, &result); err != nil {
+		t.Fatal(err)
+	}
+	return actual, result
+}
+
+func TestDDResumeReconfirmsFinalBoot(t *testing.T) {
+	f := newDDPreCLIProof(t)
+	// The persisted previous Task/plan still records final-boot. Only the
+	// external Node fixture has rebooted within the same installation.
+	f.r.Result.FinalSystem.BootID = "next-final-boot"
+	actual, result := runDDResumeProof(t, f)
+	if result.FinalSystem == nil || result.FinalSystem.BootID != "next-final-boot" || result.ErrorCode != "dd.bootstrap_not_complete" || result.BootstrapContinuation == nil || !result.BootstrapContinuation.Attempt.Attempted || f.remote.runs != 1 {
+		t.Fatalf("explicit continuation did not re-confirm the final system before Bootstrap: task=%s result=%+v", actual.Status, result)
+	}
+	f.assertHistory()
+	t.Log("new explicit Resume -> pending -> execute re-confirmed the same installation's new boot; original Task/Bootstrap history retained; one inline Bootstrap Run")
+}
+
+func TestDDResumeRejectsBootChangeWithinExecution(t *testing.T) {
+	f := newDDPreCLIProof(t)
+	// Known completed operations are skipped. The external Node reboots just
+	// after its late marker is read, before this window's final verification.
+	f.r.Result.Attempts.Bootstrap = f.r.Result.Attempts.Prepare
+	f.r.Result.Attempts.Restore = f.r.Result.Attempts.Prepare
+	f.r.Result.Phase = "verify"
+	if err := f.service.save(context.Background(), f.r, 90); err != nil {
+		t.Fatal(err)
+	}
+	f.originalPrevious, _ = f.store.Get(context.Background(), f.r.LatestTaskID)
+	f.remote.bootAfterMarker = "changed-within-window"
+	actual, result := runDDResumeProof(t, f)
+	if actual.Status != contracttask.StatusFailed || result.Phase != "verify" || result.ErrorCode != "dd.verification_not_complete" || result.FinalSystem.BootID != "final-boot" || f.remote.runs != 0 || f.remote.other != 0 {
+		t.Fatalf("verification accepted a different boot or replayed a completed operation: %+v", result)
+	}
+	f.assertHistory()
+	t.Log("boot changed after this execution window's first confirmation; verify rejected it before restore-receipt/telemetry reads, with no completed operation replay")
+}
