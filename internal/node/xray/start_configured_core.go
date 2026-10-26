@@ -29,6 +29,15 @@ func (p *RuntimeStatusProvider) StartConfiguredCore(ctx context.Context, config 
 	if _, err := p.runner.Output(ctx, "systemctl", "start", runtimeStatusUnit); err != nil {
 		return RuntimeStatus{}, startConfiguredCoreError("start", err)
 	}
+	// Adapted from XTLS/Xray-install e741a4f, install-release.sh:start_xray
+	// (GPL-3.0): start -> sleep 1s -> is-active, then verify our exact binding.
+	// Type=simple may return before the env wrapper has exec'd Xray.
+	if _, err := p.runner.Output(ctx, "sleep", "1s"); err != nil {
+		return RuntimeStatus{}, startConfiguredCoreError("start-confirm", err)
+	}
+	if _, err := p.runner.Output(ctx, "systemctl", "-q", "is-active", runtimeStatusUnit); err != nil {
+		return RuntimeStatus{}, startConfiguredCoreError("start-confirm", err)
+	}
 
 	status, err := p.GetRuntimeStatus(ctx)
 	if err != nil {

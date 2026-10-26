@@ -5,12 +5,82 @@ import (
 	"errors"
 	"fmt"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"reflect"
 	"strings"
 	"testing"
 	"time"
 )
+
+func TestRuntimeStatusProviderStartConfiguredCoreWaitsForWrapperExecBeforeVerification(t *testing.T) {
+	root := t.TempDir()
+	binary := filepath.Join(root, "xray")
+	shell, err := os.ReadFile("/bin/sh")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(binary, shell, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	// A real ELF process with the required argv waits on stdin after exec.
+	if err := os.WriteFile(filepath.Join(root, "run"), []byte("read -r hold\n"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	config := ConfiguredCore{Binary: binary, ConfigPath: filepath.Join(root, "config.json")}
+	input, release, err := os.Pipe()
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer input.Close()
+	defer release.Close()
+	// Model Type=simple returning with a real wrapper that has not exec'd yet.
+	// The gate makes the pre-exec identity deterministic, without remote starts.
+	process := exec.Command("/usr/bin/env", "-u", "xray.location.confdir", "-u", "XRAY_LOCATION_CONFDIR", "--",
+		"/bin/sh", "-c", `read -r gate; exec "$@"`, "wrapper", config.Binary, "run", "-config", config.ConfigPath)
+	process.Dir = root
+	process.Stdin = input
+	process.Env = append(os.Environ(), "xray.location.confdir=/unwanted", "XRAY_LOCATION_CONFDIR=/unwanted")
+	provider := NewRuntimeStatusProvider()
+	provider.serviceBinder = &startConfiguredCoreBinderFake{}
+	provider.runner = startConfiguredCoreRunnerFunc(func(ctx context.Context, name string, args ...string) ([]byte, error) {
+		switch {
+		case name == "systemctl" && reflect.DeepEqual(args, []string{"is-active", runtimeStatusUnit}):
+			return []byte("inactive\n"), startConfiguredCoreExitError{code: 3}
+		case name == "systemctl" && reflect.DeepEqual(args, []string{"start", runtimeStatusUnit}):
+			if err := process.Start(); err != nil {
+				return nil, err
+			}
+			t.Cleanup(func() { _ = process.Process.Kill(); _ = process.Wait() })
+			return nil, nil
+		case name == "sleep":
+			// Allow the wrapper's pending exec during the upstream confirmation delay.
+			if _, err := release.Write([]byte("exec\n")); err != nil {
+				return nil, err
+			}
+			return exec.CommandContext(ctx, name, args...).Output()
+		case name == "systemctl" && reflect.DeepEqual(args, []string{"-q", "is-active", runtimeStatusUnit}):
+			return nil, nil
+		case name == "systemctl" && len(args) > 0 && args[0] == "show":
+			return []byte(fmt.Sprintf("MainPID=%d\nExecMainStartTimestamp=Mon 2026-10-26 01:20:58 UTC\nExecMainStatus=0\n", process.Process.Pid)), nil
+		default:
+			return nil, fmt.Errorf("unexpected command %s %q", name, args)
+		}
+	})
+	status, err := provider.StartConfiguredCore(context.Background(), config)
+	if err != nil {
+		t.Fatalf("StartConfiguredCore rejected the pending wrapper exec: %v", err)
+	}
+	if status.PID != process.Process.Pid || status.RSSBytes == 0 {
+		t.Fatalf("StartConfiguredCore did not return the real process snapshot: %+v", status)
+	}
+}
+
+type startConfiguredCoreRunnerFunc func(context.Context, string, ...string) ([]byte, error)
+
+func (f startConfiguredCoreRunnerFunc) Output(ctx context.Context, name string, args ...string) ([]byte, error) {
+	return f(ctx, name, args...)
+}
 
 func TestRuntimeStatusProviderStartConfiguredCoreBindsStartsAndVerifiesProcess(t *testing.T) {
 	root := t.TempDir()
@@ -30,6 +100,8 @@ func TestRuntimeStatusProviderStartConfiguredCoreBindsStartsAndVerifiesProcess(t
 	runner := &startConfiguredCoreCommandFake{
 		responses: []startConfiguredCoreCommandResponse{
 			{output: []byte("inactive\n"), err: startConfiguredCoreExitError{code: 3}},
+			{},
+			{},
 			{},
 			{output: []byte("MainPID=4242\nExecMainStartTimestamp=Sun 2026-08-23 12:34:56 UTC\nExecMainStatus=0\n")},
 		},
@@ -86,6 +158,8 @@ func TestRuntimeStatusProviderStartConfiguredCoreBindsStartsAndVerifiesProcess(t
 	wantCalls := []startConfiguredCoreCommandCall{
 		{name: "systemctl", args: []string{"is-active", "xray.service"}},
 		{name: "systemctl", args: []string{"start", "xray.service"}},
+		{name: "sleep", args: []string{"1s"}},
+		{name: "systemctl", args: []string{"-q", "is-active", "xray.service"}},
 		{name: "systemctl", args: []string{
 			"show",
 			"xray.service",
@@ -145,7 +219,7 @@ func TestRuntimeStatusProviderStartConfiguredCoreAllowsStoppedStateBeforeBinding
 
 func TestRuntimeStatusProviderStartConfiguredCoreRejectsInactiveRuntimeAfterStart(t *testing.T) {
 	provider, runner, _, config, _ := newStartConfiguredCoreVerificationFixture(t, nil, nil, true)
-	runner.responses[2] = startConfiguredCoreCommandResponse{
+	runner.responses[4] = startConfiguredCoreCommandResponse{
 		output: []byte("MainPID=0\nExecMainStartTimestamp=Sun 2026-08-23 12:34:56 UTC\nExecMainStatus=23\n"),
 	}
 	provider.readFile = func(path string) ([]byte, error) {
@@ -171,6 +245,8 @@ func TestRuntimeStatusProviderStartConfiguredCoreRejectsInactiveRuntimeAfterStar
 	if !reflect.DeepEqual(runner.calls, []startConfiguredCoreCommandCall{
 		{name: "systemctl", args: []string{"is-active", "xray.service"}},
 		{name: "systemctl", args: []string{"start", "xray.service"}},
+		{name: "sleep", args: []string{"1s"}},
+		{name: "systemctl", args: []string{"-q", "is-active", "xray.service"}},
 		{name: "systemctl", args: []string{
 			"show",
 			"xray.service",
@@ -179,7 +255,7 @@ func TestRuntimeStatusProviderStartConfiguredCoreRejectsInactiveRuntimeAfterStar
 			"--property=ExecMainStatus",
 		}},
 	}) {
-		t.Fatalf("system commands = %#v, want precondition, start, and status only", runner.calls)
+		t.Fatalf("system commands = %#v, want precondition, start, confirmation, and status only", runner.calls)
 	}
 }
 
@@ -227,11 +303,27 @@ func TestRuntimeStatusProviderStartConfiguredCorePreservesFailureCauses(t *testi
 			},
 		},
 		{
+			name:  "confirmation wait",
+			phase: "start-confirm",
+			cause: errors.New("wait cause"),
+			setFailure: func(runner *startConfiguredCoreCommandFake, _ *startConfiguredCoreBinderFake, cause error) {
+				runner.responses[2].err = cause
+			},
+		},
+		{
+			name:  "not active after confirmation",
+			phase: "start-confirm",
+			cause: startConfiguredCoreExitError{code: 3},
+			setFailure: func(runner *startConfiguredCoreCommandFake, _ *startConfiguredCoreBinderFake, cause error) {
+				runner.responses[3].err = cause
+			},
+		},
+		{
 			name:  "status",
 			phase: "status",
 			cause: errors.New("status cause"),
 			setFailure: func(runner *startConfiguredCoreCommandFake, _ *startConfiguredCoreBinderFake, cause error) {
-				runner.responses[2].err = cause
+				runner.responses[4].err = cause
 			},
 		},
 	}
@@ -294,8 +386,8 @@ func TestRuntimeStatusProviderStartConfiguredCoreRetainsObservedStatusOnBindingM
 			if !reflect.DeepEqual(got, wantStatus) {
 				t.Fatalf("StartConfiguredCore() result = %#v, want observed %#v", got, wantStatus)
 			}
-			if len(runner.calls) != 3 {
-				t.Fatalf("system commands = %#v, want precondition, start, and status only", runner.calls)
+			if len(runner.calls) != 5 {
+				t.Fatalf("system commands = %#v, want precondition, start, confirmation, and status only", runner.calls)
 			}
 			for _, call := range runner.calls {
 				if call.name == "systemctl" && len(call.args) > 0 && call.args[0] == "stop" {
@@ -333,6 +425,8 @@ func newStartConfiguredCoreVerificationFixture(t *testing.T, cmdline, environ []
 	runner := &startConfiguredCoreCommandFake{
 		responses: []startConfiguredCoreCommandResponse{
 			{output: []byte("inactive\n"), err: startConfiguredCoreExitError{code: 3}},
+			{},
+			{},
 			{},
 			{output: []byte("MainPID=4242\nExecMainStartTimestamp=Sun 2026-08-23 12:34:56 UTC\nExecMainStatus=0\n")},
 		},
