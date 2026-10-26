@@ -7762,8 +7762,8 @@ applied 必须 succeeded 且 requested=running 非空；失败 unchanged/restore
 | Caller / actor | N07-F04;C07-F07 |
 | Calls | N00-F03 `install.NewUnitInstaller().BindXrayService`；N04-F05 `p.GetRuntimeStatus`。 |
 | State / side effect | 确認停止/未安装后绑定 fixed xray.service 并 start；不写 Core 配置、policy、运行 revision 或计数，不添加 stop/restart/恢复；返回错误不保证服务已停止。 |
-| Result / debug | 启动命令成功后核对 PID、实际 executable 身份、精确单配置 argv 和 confdir 来源；inactive/不匹配均非成功，保留 provider 实际返回的快照和底层 cause，不输出完整环境或配置；GetRuntimeStatus 自身读取失败的零快照语义保持。 |
-| Minimal verification | binary/config/service 传递、真实绑定入口与 N04-F05 复用、停止态/首次安装、启动与观察失败 cause、inactive/不匹配拒绝；不把模拟 systemd 证明写成部署验收。 |
+| Result / debug | 启动命令成功后直接复用固定Xray-install一次1s等待及is-active，失败保cause且不重试；通过后核对 PID、实际 executable 身份、精确单配置 argv 和 confdir 来源；inactive/不匹配均非成功，保留 provider 实际返回的快照和底层 cause，不输出完整环境或配置；GetRuntimeStatus 自身读取失败的零快照语义保持。 |
+| Minimal verification | binary/config/service 传递、真实绑定入口与 N04-F05 复用、停止态/首次安装、启动与观察失败 cause、inactive/不匹配拒绝；真实本地包装器延后exec的公开Start路径RED/GREEN、inactive/等待失败cause；systemctl/binder为替身，不冒真实systemd或DD验收。 |
 
 具体签名、Reference、provider 边界和证据见 [PM08 #1185](../pm/PM08/workers/n04-f02-start-configured-core-1185.md)。实现路径 `internal/node/xray/start_configured_core.go`，构造器依赖在 `runtime_status.go`。PM01 绑定 provider 见 [#1188](../pm/PM01/workers/n00-f03-xray-service-1188.md)；N07-F04/N08-F06 与 PM10 限制仍需后续真实编排。
 

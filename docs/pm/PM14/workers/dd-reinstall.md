@@ -18,7 +18,7 @@ Worker 是一个内聚结果：必要 provider 适配、DD 编排、生产注册
 
 唯一PM14-2184及原WORKER-PM14-2185已接至root自有环境，原Issue2184/2185、分支和唯一DraftPR2186保持；具体身份/模型/终态以统一mailbox为准。PM是文档集成者和Worker唯一管理者，不新建替代任务。原capi两端已自然交回并归档。
 
-本任由直属SUPERVISOR `root2831-after2862-core-identity` 明确，原[用户自主授权](../../../archive/2026-10-26_USER_DD_AUTONOMY.md)保持：
+本任由直属SUPERVISOR `root2831-after2862-core-identity` 明确（现已到候选、证据界与接续方案交清终点），原[用户自主授权](../../../archive/2026-10-26_USER_DD_AUTONOMY.md)保持：
 
 - scope：只读核当前71f9/Root/Started owner、已发布v0.1.5源码、同unit MainPID与/proc/exe/配置binary身份及原时序，明确实际identity错误证据界、最小正确修正与unknown合法接续。确证且不改变产品行为的实现缺陷，允许 `internal/node/xray/start_configured_core.go` 及直接测试最小本地修正；同段补授 `internal/node/install/xray_unit.go` 及直接测试的必要Xray绑定/启动适配，不扩整个install。
 - end_condition：交清准确故障/证据界、确需的最小修正/关键证明和71f9安全接续方案，或无需修正的可执行现有路径，或具体缺证/提供方；随后再定真实恢复段。
@@ -26,7 +26,7 @@ Worker 是一个内聚结果：必要 provider 适配、DD 编排、生产注册
 
 续任依据是PM刚独立核本次Run、真实Task/private关联及安装物、post与控制交清，原Worker持同一现场执行上下文，只需解释一个identity错误，避免重做下载/OS。到上述结论或触发项即失效，不以完整DD未完延长。本段现场不新POST/Start/Stop/Agent启动/重装，不写Source或改旧unknown；不发布或替换Node资产。PM14集成，N04-F02永久PM08、N00-F03永久PM01、Bootstrap永久PM03不变。
 
-同段源码复用纠偏：固定 [Xray-install e741a4f](https://github.com/XTLS/Xray-install/blob/e741a4f56d368afbb9e5be3361b40c4552d3710d/install-release.sh) `install_startup_service_file` 使用直接Xray单配置ExecStart，`start_xray`与main使用start→一次1秒等待→is-active；源码及GPL-3.0已亲读。优先直接移植适用启动/确认片段，XUI仅适配现provider调用、固定路径/单配置与真实身份核验；具体移植和关键证据随本段结果原位更新，当前未实施修正。若不移植须指出实际输入/调用差异。现simple/env立即SameFile与上游时点不同，说明待验证实现缺口，不证明71f9当时exe身份；不预选Type修法、不造通用等待/重试器。只做足以选定实现的最小真实证明，不重装已完成OS或重新造已嵌入的reinstall安装器。
+同段源码复用纠偏：固定 [Xray-install e741a4f](https://github.com/XTLS/Xray-install/blob/e741a4f56d368afbb9e5be3361b40c4552d3710d/install-release.sh) `install_startup_service_file` 使用直接Xray单配置ExecStart，`start_xray`与main使用start→一次1秒等待→is-active；源码及GPL-3.0已亲读。优先直接移植适用启动/确认片段，XUI仅适配现provider调用、固定路径/单配置与真实身份核验；实际候选`f1acd829`只改N04-F02实现及直接测试：既有runner执行start→sleep 1s→is-active，随后原exe/argv/confdir检查；inactive/命令错误保cause。env仍用于清两个confdir变量，未改单元模板或Type。完整GPL沿原件及仓库既有 `internal/controller/dd/assets/LICENSE` 保留，代码注明固定来源。真实本地包装器延后exec经公开Start路径RED同SameFile错误→GREEN，systemctl/binder为替身；PM在同候选独立跑关键测试通过。固定1秒不承诺任意慢机ready，仍不匹配就报错，不循环。最新b0d349e相同启动序列仅多实例变化，不全量升级。若不移植须指出实际输入/调用差异。现simple/env立即SameFile与上游时点不同，说明待验证实现缺口，不证明71f9当时exe身份；不预选Type修法、不造通用等待/重试器。只做足以选定实现的最小真实证明，不重装已完成OS或重新造已嵌入的reinstall安装器。
 
 <a id="当前2740-http11与最新可信失败接续"></a>
 
@@ -51,6 +51,10 @@ PM独立亲核27表：原8Task20logs及其它25表/B/Binding/Trust、旧Run/包/
 同候选64eb第二次正常接续生成当前latest `71f9069b05b3454ad4fef48ae4805c13.previous de679`：公开资产下载/digest、CLI与Core安装及初始化已执行，随后 `core-start unknown/bootstrap.core-start_failed`；原stderr明确进程可执行文件身份与配置binary不符。Task自然failed/bootstrap60，Restore未进入。PM亲核原Run、HTTP/Source/private关联、全27表及旧9Task22logs保留；仅新Task1/log2。独立post SSH访问保护保持、安装文件与receipt相符、xray当前active，但不倒推原启动成功或唯一cause。Controller与现场句柄已交清、PM keeper已释放；当前unknown不再POST/Start/重装。
 
 本段已到管理基础首准确unknown结果及控制交清，触发可能运行复议。下一接续点是沿原Root/Started owner只读关联同unit MainPID、进程exe与配置binary及原启动证据，明确最小修正/确认路径；当前active不清洗历史unknown，缺当时PID/exe/时序不猜race。直属Sup现已安排上方只读identity定位段，真实恢复尚未开展，完整DD未accept。原件/亲核入口：PM assigned `.local/dd-reinstall/resume-20261026/PM-management-unknown-review.json`、`PM-management-final-control.json`及Worker `rootcd-download-restore-20261026/field-once/`。
+
+本段结论：当前71f9原owner.Started=true、同PID2788的exe/argv/confdir配对且NRestarts0，Agent未启动；原错误无当时PID/dev/inode，唯一cause未证，不继续追丢失瞬间。新候选对未来启动的时点缺口有真实进程证明，未发行或替换现场资产。当前无现成合法重放入口：DD Resume拒已attempt unknown，Node BeginBootstrap拒Started；VerifyBootstrap仍要求本次core-started，不能把当前active拼成旧成功。
+
+最小下一方案交直属Sup：沿原请求/Root/Node/installation/完整Plan/Trust新鲜准入，在原owner/锁下确认既有Core的boot、unit、PID/starttime、exe/argv/confdir及配置摘要，只执行未发生的enable/Agent启动和既有health/snapshot尾段；新结果明确“本次确认既有Core”而非伪造core-started，原71f9/raw/Started保持。需Bootstrap确认模式结果验证及DD接线；确认和尾段通过后才调用现同Node Restore。可复用已发行health/snapshot CLI及现固定SSH，无需私有二进制冒公开资产；具体新入口本段未实现/现场未执行，不能直接重调完整ExecutePlan。该结果语义与准入变化超本段四文件，下一有限安排由Sup决定。
 
 ### 已有事实与复用证据
 
