@@ -116,6 +116,7 @@
 
 ## 当前领域合同
 
+- 正常 CF XHTTP配置预设由[#2201唯一完整合同](workers/cfxhttp-preset.md)承接：明确已保存同Node hostname/Profile，生成完整 typed VLESS Encryption+XHTTP+TLS 入站；正常Xray明确Add追加到完整local列表，再由原Save/同DB-key回读/原控件/Compiler消费。Build无DNS/Issue/Save/Push；Profile路径是一次读取的配置值，不自动绑定已有入站或跟随同步。完整参数、路径与独立验收均取同一Task。
 - 正常 Cloudflare A/AAAA地址记录与代理开关由[#2192唯一完整合同](workers/cloudflare-dns-records.md)承接：已保存Node/provider/hostname、明确new/exact record ID与地址/TTL/proxy，Controller直接官方SDK→原Task→官方读回，同DB/key重开。hostname保存仍仅中心，DNS当前真相不镜像入库；绑定/预设及证书操作独立。
 - 中心显式保存 Node/DNS-01 证书策略，由明确 Issue 首次下发，Node 本地生成业务私钥、签发和安装；原 TLS 控件 Save/Compile/显式 Push 消费固定文件。保存、收到、安装和运行加载分别成立。
 - Node 持久策略与 ACME state 支持中心离线续签及 Agent 重启恢复。DNS 等待在连续 owner 的短提交之外，文件安装/重建与原 Apply/流量执行共用同一 owner；提交与失败恢复使用当前 A/最近 B/expiry，保准确计数/raw/source与既有 blocked 边界。
@@ -125,11 +126,13 @@
 
 ## 当前状态
 
+正式 integrating `PM12-2201` 在 `codex/pm12-cfxhttp-preset-2201` 承接[#2201](https://github.com/wcyws/xui/issues/2201)，完整合同、唯一Worker和精确产品/运行/收口证据取[同一Task](workers/cfxhttp-preset.md)及原tracking/消息箱。正常Xray已接通真实保存Node/hostname/明确Profile→C12-F01独立typed预设→明确Add保完整旧列表→原Save/同DB-key新进程-browser/原控件继续编辑→完整Compile。Worker与PM不同封存输入各亲跑通过，固定官方Core配置接受通过；配置输出、显式Push和CF实际连通分别成立，F10已有入站自动绑定仍独立。
+
 [#2192](https://github.com/wcyws/xui/issues/2192)已接通正常Certificates页、官方v6.10.0与原Task的A/AAAA地址记录、exact-ID更新及独立代理开关，完整合同和最小材料见[唯一任务](workers/cloudflare-dns-records.md)。原Worker与PM各用不同封存input、新DB/key和正常嵌入SPA完成真实Cloudflare窗口：每窗8个Task中7次完整写回/独立观测成功，1次真实duplicate HTTP400/CF81058拒绝；Cancel零POST，SDK/normalGET/同key新进程与浏览器七字段一致，旧Task回看零重放。六个confirmed新ID已逐项Get/Delete清理、两固定名空，原`frt.cc.cd`及其它旧记录保持，四个Controller均TERM/wait退出。继任已独立核现有Task表示：存储/runner为`success`，HTTP mapper只转为`succeeded`，其它八字段不变；原SQL原值直接等式仍未通过，不能以该失败冒云端失败或改代码凑等式。唯一integrating `PM12-2192`负责产品终验/合并及唯一`W12-2194`收口，精确验收、Role/Git状态取原[#2194](https://github.com/wcyws/xui/issues/2194)、[#2192](https://github.com/wcyws/xui/issues/2192)和消息箱。双方封存输入、DB/key、运行原件和指定保全资源原址保留，不为换任重跑云段；API结果不证明DNS传播或Xray连通。
 
 [#2127](https://github.com/wcyws/xui/issues/2127) 的正常证书自治已交付并接受，原[完整合同及独立亲验](workers/node-certificate-autonomy.md#pm-独立亲验与剩余边界)保留中心Save/同key重开、真实DNS-01/明确staging CA、原TLS显式Push、新叶正负连接、中心离线共享renew、Agent私有state重启和中心纯读回看的证据；等待中tick/expiry、当前限制及准确计数/source保全，失败恢复与HTTP九字段原Task边界保持。不冒生产公信或观察数周自然due；本题不重开其Role/任务或重验。精确PR/验收/Role/Git/资源终态取原#2127，[#1030](https://github.com/wcyws/xui/issues/1030)仅历史导航。
 
-N09-F05 [#1369/#1370](workers/N09-F05.md) 安装材料与N09-F07 [#1373/#1374](workers/N09-F07.md) 的真实PEM/最近install读侧已交，RunAgent→snapshot/parser→Node详情已实际接F07；F06 [restart leaf](workers/N09-F06.md) 单独仍只证明其适配叶。旧仓储独有成果保全，不整栈合入或关闭未承接的#253 UpdateHostname。正常A/AAAA/proxy由#2192接续，F10/F11自动绑定/预设仍后继owner；服务器与DNS授权各取当前用户要求及本题合同，不从旧任务恢复失效限制。
+N09-F05 [#1369/#1370](workers/N09-F05.md) 安装材料与N09-F07 [#1373/#1374](workers/N09-F07.md) 的真实PEM/最近install读侧已交，RunAgent→snapshot/parser→Node详情已实际接F07；F06 [restart leaf](workers/N09-F06.md) 单独仍只证明其适配叶。旧仓储独有成果保全，不整栈合入或关闭未承接的#253 UpdateHostname。正常A/AAAA/proxy由#2192接续，F11正常预设由#2201本Task承接，F10已有入站自动绑定仍后继owner；服务器与DNS授权各取当前用户要求及本题合同，不从旧任务恢复失效限制。
 
 ## 接口与任务证据
 

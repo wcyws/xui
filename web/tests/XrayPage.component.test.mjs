@@ -18,6 +18,10 @@ try {
   const { XrayPage } = await vite.ssrLoadModule('/src/pages/XrayPage.tsx');
   const { ApiProvider } = await vite.ssrLoadModule('/src/api/context.tsx');
   const { restApiClient } = await vite.ssrLoadModule('/src/api/restApiClient.ts');
+  if (process.env.XUI_CFXHTTP_ONLY === '1') {
+    const {runPresetPageTest}=await import('./CFXHTTPPresetEditor.component.test.mjs');
+    await runPresetPageTest(vite);
+  } else {
   const timestamp = '2026-10-03T01:02:03Z';
   const nodeId = 'node/alpha ?';
   const path = `/api/v1/nodes/${encodeURIComponent(nodeId)}/draft`;
@@ -2316,6 +2320,7 @@ try {
   assert.equal(stringify(parse(area('raw_patch').props.value)), '{"present":false,"value":null}');
   assert.equal(stringify(runtime), runtimeBefore);
   console.log('XrayPage component behavior: PASS (REST transport simulated; production acceptance belongs to PM)');
+  }
   }
   }
 } finally {

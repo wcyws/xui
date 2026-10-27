@@ -119,6 +119,8 @@ Node Platform 只维护 Agent、UDS common、DB core 和 Meta State。当前运�
 
 ### 4. Xray 配置有单一生成路径
 
+[#2201正常CF XHTTP预设](../pm/PM12/workers/cfxhttp-preset.md)在原链前组合一次真实保存的Node/hostname/明确Profile和管理员参数：原certificate Service readers→C21-F11→C12-F01完整Source/deep-copy→合法drafts typed转换；正常Xray明确Add仅追加当前完整local列表，原editGroup/formsEditKey→Save完整列表Patch→同DB-key回读/原控件→CompileFrozen/BuildNodeIR/唯一Compiler。Host与证书文件来自保存来源，Profile路径为独立配置值而非自动同步关系；没有ProfileRefs假resolver、身份副本或第二生成来源。Build不解密token/发DNS-Issue-SSH-Task-Save-Compile-Push，原Clients与显式应用独立，F10不由本题实现。正常production入口、PM不同封存输入独立关键路径、完整Compile与固定Core配置接受已通过；显式Push和CF实际连通仍各自核事实，完整材料/边界只见同一Task。
+
 [#2147 WARP 合同](../pm/PM16/workers/warp-wizard.md)在此链前增加 PM05 C13-F13 账户参数来源：正常 Web附属 POST→PM00 common adapter/Services真实注入→controller/warp 单次注册或GET→同次账户原件和原 WireGuardConfig。provider直接调用C15-F05作编码适配，零DB/SSH/Compile/Apply；前端明确Add只append一个新local对象，继续原editGroup/formsEditKey→Save→typed Document/Frozen→BuildNodeIR/C13-F08→C17-F03→唯一完整JSON。独立no_kernel_tun/domain_strategy两scalar透传输出；账户token/id不入Draft、运行private_key保原明文typed保存合同，Interface/Workers不偷换。原入站显式outbound ID路由/网页Push-applied和真实用户WARP出口各自实证，无第二生成器、账户库或账本。
 
 [#2143 正常单层 Relay](../pm/PM11/workers/normal-reality-relay.md)由同库原 Tx 保存 link/两端 Draft，supplied-tx reader 核 owned 对象后给 typed RelayProjection；Validate/Preview/Frozen 共用，编译器不直读 DB 或从 UI/UUID/前缀授信。服务/普通身份分离后仍沿 BuildNodeIR→原 Compiler→strict full policy/Bundle→唯一 Node owner/F05。部署在同库先冻结两端，复用原 Push/TaskRunner/单 Dispatcher/shared SSH，landing 真实 applied/result 持久成功后 source；无新配置生成器、账本或运行 owner。正常双 Node 链及 PM 本人不同输入亲验已完成，真实应用、计量、限制和新成员兼容的证明边界取该唯一任务；Git/Role 终态取原 Issue 与消息箱。

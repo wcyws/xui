@@ -11,6 +11,9 @@ import (
 
 func NewHandler(service *domain.Service, action string) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if action == "cfxhttp-preset" {
+			w.Header().Set("Cache-Control", "no-store")
+		}
 		if service == nil {
 			_ = common.WriteAPIResultContext(w, r.Context(), result.Err[any](derrors.New(derrors.CodeUnavailable, "certificate service unavailable")))
 			return
@@ -18,6 +21,12 @@ func NewHandler(service *domain.Service, action string) http.Handler {
 		var out any
 		var err error
 		switch action {
+		case "cfxhttp-preset":
+			var in domain.CFXHTTPPresetInput
+			err = common.DecodeJSON(r, &in)
+			if err == nil {
+				out, err = service.BuildCFXHTTPPreset(r.Context(), r.PathValue("id"), in)
+			}
 		case "providers.create":
 			var in domain.CreateProviderInput
 			err = common.DecodeJSON(r, &in)

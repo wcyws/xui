@@ -10,6 +10,20 @@ const vite = await createServer({
 
 try {
   const { restApiClient } = await vite.ssrLoadModule('/src/api/restApiClient.ts?contract-test');
+  if (process.env.XUI_CFXHTTP_ONLY === '1') {
+    const {parse,stringify}=await import('lossless-json');
+    const calls=[],input={hostname_id:'h',profile_id:'chosen',inbound_id:'new',tag:'new',listen:'::',port:443,default_outbound_id:'direct',decryption:'secret',flow:'',path:'/cf',mode:'auto',alpn:['h2','http/1.1'],min_version:'1.2',max_version:'1.3'};
+    const data={node_id:'node /?',hostname_id:'h',profile_id:'chosen',fqdn:'proxy.test',inbound:{id:'new',tag:'new',protocol:'vless',port:443,protocol_config:{decryption:'secret'},transport:{Kind:'xhttp',XHTTP:{Host:'proxy.test',Path:'/cf',Mode:'auto'}},security:{Kind:'tls',TLS:{Certificates:[{certificateFile:'/chosen.pem',keyFile:'/chosen.key',usage:'encipherment'}]}},sockopt:{},final_mask:{},xmux:{}}};
+    const signal=new AbortController().signal;
+    globalThis.fetch=async(...args)=>{calls.push(args);return new Response(stringify({ok:true,request_id:'preset',data}));};
+    const result=await restApiClient.buildCFXHTTPPreset(data.node_id,input,signal);
+    assert.equal(result.ok,true);assert.deepEqual(result.value,parse(stringify(data)));assert.equal(calls[0][0],'/api/v1/nodes/node%20%2F%3F/cfxhttp-preset');assert.deepEqual(parse(calls[0][1].body),parse(stringify(input)));assert.equal(calls[0][1].cache,'no-store');assert.equal(calls[0][1].signal,signal);
+    globalThis.fetch=async()=>new Response(stringify({ok:false,request_id:'actual-failure',error:{code:'INVALID_ARGUMENT',message:'Invalid argument'}}),{status:400});
+    const failure=await restApiClient.buildCFXHTTPPreset(data.node_id,input);assert.equal(failure.error.code,'INVALID_ARGUMENT');assert.equal(failure.error.requestId,'actual-failure');
+    globalThis.fetch=async()=>new Response(stringify({ok:true,request_id:'wrong-source',data:{...data,profile_id:'first'}}));assert.equal((await restApiClient.buildCFXHTTPPreset(data.node_id,input)).ok,false);
+    const {unavailableApiClient}=await vite.ssrLoadModule('/src/api/unavailableApiClient.ts');assert.equal((await unavailableApiClient.buildCFXHTTPPreset(data.node_id,input)).ok,false);
+    console.log('CF XHTTP REST: PASS (exact source/POST/lossless value, original common errors/no-store/signal)');
+  } else {
   {
     const calls = [], nodeId = 'dd/exact %2F', timestamp = '2026-10-24T00:00:00Z';
     const input = { os_version: '13', target_disk: '/dev/vda', bootstrap: { node_release: 'v0.1.5', core: { type: 'xray', version: '26.9.9', api_address: '127.0.0.1:10085' } }, confirm: true };
@@ -1043,6 +1057,7 @@ try {
     for (const client of [mockApiClient, unavailableApiClient]) assert.equal((await client.applyNetworkTuning(task.node_id, 'bbr-fq-tfo')).ok, false);
   }
   console.log('restApiClient contract test: PASS');
+  }
   }
 } finally {
   await vite.close();

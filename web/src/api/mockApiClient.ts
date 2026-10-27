@@ -1,4 +1,5 @@
 import type { DNSRecords, DNSUpsertInput } from './types';
+import type { CFXHTTPPreset, CFXHTTPPresetInput } from '../features/certificates/types';
 import type { CoreVersions, OfficialCoreVersions } from './types';
 import type { WARPImportInput } from './types';
 import type { RelayView, RelayCreate, RelayConnection, RelayMutation } from './types';
@@ -172,6 +173,7 @@ const mockAvailableKernels: KernelPackage[] = [
 ];
 
 class MockApiClient implements ApiClient {
+  buildCFXHTTPPreset(nodeId: string, input: CFXHTTPPresetInput, signal?: AbortSignal): Promise<Result<CFXHTTPPreset>> { return unavailableApiClient.buildCFXHTTPPreset(nodeId, input, signal); }
   listRelays(): Promise<Result<RelayView[]>> { return unavailableApiClient.listRelays(); }
   createRelay(input: RelayCreate): Promise<Result<RelayMutation>> { return unavailableApiClient.createRelay(input); }
   updateRelay(id: string, patch: Partial<RelayConnection>): Promise<Result<RelayMutation>> { return unavailableApiClient.updateRelay(id,patch); }

@@ -65,6 +65,7 @@
 | POST | `/api/v1/hostnames/{id}/dns-records/{record_id}/proxy` | C02-F01附属handler，required boolean | C21-F04：所选exact-ID只PATCH proxied→原202 Task | PM12；[#2192正常DNS合同](#正常-cloudflare-地址记录与代理-2192) |
 | GET | `/api/v1/certificate-profiles` | C02-F69 | C21-F14 | PM12；[#2127正常入口与wire](#证书正常入口与-node-自治-2127)，本分支已注册/外部整链待验 |
 | POST | `/api/v1/certificate-profiles` | C02-F70 | C21-F05 | PM12；[#2127正常入口与wire](#证书正常入口与-node-自治-2127)，本分支已注册/外部整链待验 |
+| POST | `/api/v1/nodes/{id}/cfxhttp-preset` | C02-F01证书附属handler；无新Function ID | C21-F11 `Service.BuildCFXHTTPPreset`→C12-F01 | integrating PM12 #2201；[完整正常预设合同](#正常-cf-xhttp配置预设-2201)，正常production入口及PM独立关键路径/完整Compile/Core配置接受已通过 |
 | POST | `/api/v1/nodes/{id}/system/upgrade` | C02-F49严格mode；C29-F13明确Node/mode/影响确认 | C25-F03原Task/单Dispatcher/认证SSH标准apt | 恰一个required非null string mode=upgrade/dist-upgrade → 原202匹配Node/kind node.system.upgrade的queued九字段Task；重复/unknown/missing/null/类型400，missing404/runtime503/create500。真实退出与dpkg before/after/changes、具名kernel重启提示分列，不改sources/自动索引刷新或重启，exit0不冒所有最新，见[#2035唯一合同](../pm/PM13/workers/system-upgrade.md) |
 | GET | `/api/v1/nodes/{id}/system/kernels` | C02-F50 | C25-F04 | PM13 |
 | POST | `/api/v1/nodes/{id}/system/kernel/install` | C02-F51；C29-F13原列表选择/显式确认 | C25-F05 | PM13；已接准确name/version/architecture → 原202 queued node.kernel.install；真实apt/dpkg及同库Task回看见[#2022](../pm/PM13/workers/kernel-install.md) |
@@ -537,6 +538,17 @@ commit后HTTP200 common data精确四字段：`node`为原Go-cased `{ID,Alias,Ho
 写入与对同ID的独立官方Get完整配对才领域success；明确CF拒绝failed，网络/408/5xx/有效回包缺失或写后读回不完整unknown，保已确认mutation。原通用Task终态不增unknown值，领域未知由payload/phase表示。SDK读写均显式maxRetries0；旧queued/running在原Dispatcher启动前仅分类process_interrupted/unknown，不重新admit/重放。原`/tasks?task_id=...`和同DB/key重开消费持久历史，GET当前记录不以历史成功推现在。
 
 确认显示当前Node/provider/zone/fqdn、new/exact-ID、前态和拟改值，Cancel零POST；目标/API/输入变化及卸载使旧确认/迟到结果失效，pending至POST实际settle禁止重复。原Worker/PM使用不同封存input、新DB-key及本人binary/browser完成正常页双真实CF窗，各8 Task、7完整成功和1真实HTTP400/CF81058拒绝；SDK/normal GET/同key新Controller-browser七字段一致，Cancel/reopen0POST。六个confirmed新IDs全清、两固定名空、原frt/其它旧记录保持、四Controller退出。继任独立核原success→succeeded来源与其余八JSON字段；原SQL直接等式失败保留。本地协议peer故障证据不冒真云，API结果不证明传播/Xray连通，产品/Worker验收与merge取唯一任务/Issue及消息箱。
+
+### 正常 CF XHTTP配置预设 #2201
+
+完整输入输出、精确路径与最小材料只见[#2201唯一Task](../pm/PM12/workers/cfxhttp-preset.md)。本API组合真实保存来源并返回独立typed值，正常Xray明确Add、原Save与Compile为后续独立动作；正常production入口、Worker/PM不同封存输入独立关键路径、完整Compile和固定Core配置接受已通过，准确产品/Role收口取原Task/tracking。
+
+- path Node为明确已保存目标；body的非空 `hostname_id,profile_id` 必须同时属于该Node且Profile关联该hostname，不挑第一Profile。现NodeReader/GetHostname/GetProfile直接读取，不调用Issue/Renew的freeze或解密token。
+- body配置值为 `inbound_id,tag,listen,port,default_outbound_id,decryption,flow,path,mode,alpn,min_version,max_version`。ID/tag必填、port整数1..65535、decryption启用且非none、Path非空、Mode明确auto/packet-up/stream-up/stream-one；listen/default/flow可空沿原语义，ALPN有序及TLS版本原值，不隐式补默认。原显式keypair可将X25519/native/600s private profile放临时输入，未Save不持久。
+- 200原common/no-store/request_id，data精确 `{node_id,hostname_id,profile_id,fqdn,inbound}`。inbound为完整 `drafts.InboundConfig`：VLESS协议参数、XHTTP Host为保存fqdn、Path/Mode、TLS ALPN/min/max及所选Profile certificate/key文件路径与encipherment用法。直接调用F01/typed转换，不返回单元素Patch或最终Xray JSON；Profile路径为本次配置值，不自动跟随同步或伪造ProfileRefs。
+- 明确Add只向当前完整local inbounds尾追加该值，保旧对象及其它三组；原Save按changed groups提交，有inbounds差量时提交完整列表Patch，原no-op Save发送`{}`仍Version+1。身份及Binding由原Clients明确保存，原Basic/XHTTP/TLS继续编辑；同DB-key新Controller/browser和原完整Compile消费保存值。
+
+必要输入/关联错误沿CodeInvalid→400 INVALID_ARGUMENT，JSON类型/格式保API_BAD_JSON，缺保存源404 NOT_FOUND、未装配服务503 UNAVAILABLE，真实reader/keypair错误保原code/request_id。Build不写Draft/身份/Binding/Task、不发DNS/Issue/Renew/SSH/Save/Compile/Push；Cancel/来源切换保原local并使旧结果失效。用户仍须在原Certificates明确DNS/proxy与证书签发安装、Clients关联身份、Save/Compile、部署页显式Push及独立检查CF实际连通；配置接受不确认上述运行事实。F10已有入站自动绑定仍独立。
 
 ### 证书正常入口与 Node 自治 #2127
 

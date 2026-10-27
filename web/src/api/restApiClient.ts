@@ -1,3 +1,4 @@
+import type { CFXHTTPPreset, CFXHTTPPresetInput } from '../features/certificates/types';
 import type { DNSRecords, DNSUpsertInput } from './types';
 import type { CoreVersions, OfficialCoreVersions } from './types';
 import type { WARPImportInput, WARPParameters } from './types';
@@ -735,6 +736,17 @@ class RestApiClient implements ApiClient {
     return ok(body.data);
   }
   readonly kind = 'rest' as const;
+
+  buildCFXHTTPPreset(nodeId: string, input: CFXHTTPPresetInput, signal?: AbortSignal): Promise<Result<CFXHTTPPreset>> {
+    return certificateRequest(`${NODES_PATH}/${encodeURIComponent(nodeId)}/cfxhttp-preset`, 'POST', (v): v is CFXHTTPPreset =>
+      isObject(v) && Object.keys(v).length === 5 && v.node_id === nodeId && v.hostname_id === input.hostname_id &&
+      v.profile_id === input.profile_id && isNonEmptyString(v.fqdn) && isObject(v.inbound) &&
+      v.inbound.id === input.inbound_id && v.inbound.tag === input.tag && v.inbound.protocol === 'vless' &&
+      isObject(v.inbound.protocol_config) && typeof v.inbound.protocol_config.decryption === 'string' &&
+      isObject(v.inbound.transport) && v.inbound.transport.Kind === 'xhttp' && isObject(v.inbound.transport.XHTTP) &&
+      isObject(v.inbound.security) && v.inbound.security.Kind === 'tls' && isObject(v.inbound.security.TLS) &&
+      Array.isArray(v.inbound.security.TLS.Certificates), input, 200, signal);
+  }
 
   generateWARPParameters(signal?: AbortSignal): Promise<Result<WARPParameters>> {
     return this.prepareWARP('generate', {}, signal);
@@ -1670,9 +1682,9 @@ function isCertificateProfile(v: unknown): v is CertificateProfile {
     (v.account_email === null || typeof v.account_email === 'string') && isTimestamp(v.created_at) && isTimestamp(v.updated_at);
 }
 async function certificateRequest<T>(path: string, method: 'GET' | 'POST', accepts: (v: unknown) => v is T,
-  input?: object, status = 200): Promise<Result<T>> {
+  input?: object, status = 200, signal?: AbortSignal): Promise<Result<T>> {
   let response: Response;
-  try { response = await fetch(path, {method, cache: 'no-store', ...(input === undefined ? {} : {headers: {'Content-Type': 'application/json'}, body: stringify(input)})}); }
+  try { response = await fetch(path, {method, cache: 'no-store', signal, ...(input === undefined ? {} : {headers: {'Content-Type': 'application/json'}, body: stringify(input)})}); }
   catch { return err('network', 'unreachable', 'Certificate response unavailable; any requested operation has an unknown result.'); }
   let body: unknown;
   try { body = parse(await response.text()); } catch { return err('fetch', 'invalid_response', 'Certificate response invalid; any requested operation has an unknown result.'); }
