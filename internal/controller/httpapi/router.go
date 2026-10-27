@@ -35,7 +35,7 @@ const (
 	// EventRouterBuilt identifies the single construction-time router log.
 	EventRouterBuilt = "HTTP_ROUTER_BUILT"
 
-	routerRouteCount = 94
+	routerRouteCount = 97
 )
 
 // Services is the caller-owned dependency bundle for BuildRouter. It contains
@@ -151,6 +151,7 @@ func BuildRouter(services Services) http.Handler {
 	for _, entry := range []struct{ route, action string }{
 		{"POST /api/v1/cloudflare/providers", "providers.create"}, {"GET /api/v1/cloudflare/providers", "providers.list"},
 		{"POST /api/v1/hostnames", "hostnames.create"}, {"GET /api/v1/hostnames", "hostnames.list"},
+		{"GET /api/v1/hostnames/{id}/dns-records", "dns.list"}, {"POST /api/v1/hostnames/{id}/dns-records", "dns.upsert"}, {"POST /api/v1/hostnames/{id}/dns-records/{record_id}/proxy", "dns.proxy"},
 		{"POST /api/v1/certificate-profiles", "profiles.create"}, {"GET /api/v1/certificate-profiles", "profiles.list"},
 		{"POST /api/v1/nodes/{id}/certificates/issue", "issue"}, {"POST /api/v1/nodes/{id}/certificates/renew", "renew"}, {"GET /api/v1/nodes/{id}/certificates", "status"},
 	} {

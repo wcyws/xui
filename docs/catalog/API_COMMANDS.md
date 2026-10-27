@@ -60,6 +60,9 @@
 | POST | `/api/v1/cloudflare/providers` | C02-F66 | C21-F01 | PM12；[#2127正常入口与wire](#证书正常入口与-node-自治-2127)，本分支已注册/外部整链待验 |
 | GET | `/api/v1/hostnames` | C02-F67 | C21-F13 | PM12；[#2127正常入口与wire](#证书正常入口与-node-自治-2127)，本分支已注册/外部整链待验 |
 | POST | `/api/v1/hostnames` | C02-F68 | C21-F02 | PM12；[#2127正常入口与wire](#证书正常入口与-node-自治-2127)，本分支已注册/外部整链待验 |
+| GET | `/api/v1/hostnames/{id}/dns-records` | C02-F01附属纯读handler | C21-F03：现provider→官方zone及exact-name列表 | PM12；[#2192正常DNS合同](#正常-cloudflare-地址记录与代理-2192)，正常实现、独立亲验与Worker/PM双真实CF窗已完成；全七字段SDK/normal GET/同key回看一致、own IDs全清，准确Task表示与生命周期取唯一任务 |
+| POST | `/api/v1/hostnames/{id}/dns-records` | C02-F01附属handler，明确new/exact ID | C21-F03：A/AAAA地址、TTL与代理→原202 Task→官方写回/读回 | PM12；[#2192正常DNS合同](#正常-cloudflare-地址记录与代理-2192) |
+| POST | `/api/v1/hostnames/{id}/dns-records/{record_id}/proxy` | C02-F01附属handler，required boolean | C21-F04：所选exact-ID只PATCH proxied→原202 Task | PM12；[#2192正常DNS合同](#正常-cloudflare-地址记录与代理-2192) |
 | GET | `/api/v1/certificate-profiles` | C02-F69 | C21-F14 | PM12；[#2127正常入口与wire](#证书正常入口与-node-自治-2127)，本分支已注册/外部整链待验 |
 | POST | `/api/v1/certificate-profiles` | C02-F70 | C21-F05 | PM12；[#2127正常入口与wire](#证书正常入口与-node-自治-2127)，本分支已注册/外部整链待验 |
 | POST | `/api/v1/nodes/{id}/system/upgrade` | C02-F49严格mode；C29-F13明确Node/mode/影响确认 | C25-F03原Task/单Dispatcher/认证SSH标准apt | 恰一个required非null string mode=upgrade/dist-upgrade → 原202匹配Node/kind node.system.upgrade的queued九字段Task；重复/unknown/missing/null/类型400，missing404/runtime503/create500。真实退出与dpkg before/after/changes、具名kernel重启提示分列，不改sources/自动索引刷新或重启，exit0不冒所有最新，见[#2035唯一合同](../pm/PM13/workers/system-upgrade.md) |
@@ -519,6 +522,21 @@ source独立A存在复制精确quota_bytes/node_usage_mode，0仍耗尽/missing�
 commit后HTTP200 common data精确四字段：`node`为原Go-cased `{ID,Alias,Host,SSHPort,CredentialID,CreatedAt,UpdatedAt}`；`draft`为原snake_case完整Draft（newNodeID/version2/document/新数据库时间/last_applied_revision空）；`source:{node_id,draft_version,saved_at}`来自本tx实际保存源；`node_policy:null`或实际新NodeID的精确`{node_id,quota_bytes,node_usage_mode,reset_policy:null}`四键。#2121 Clone REST只接受此四键/null，保原quota/mode/newID校验，缺字段/非null计划/未知字段拒绝，不兼容旧三键；原provider明确清fixed/recent计划且不改共享quota校验。原A GET可读回，quota用lossless DraftNumber，不把中心值当执行结果。失败zero result/HTTP无data/原cause/request_id，SQL后段写/commit失败整体rollback，不自动retry。
 
 缺字段/null/unknown/非法值或未授权active protocol400 INVALID_ARGUMENT，JSON结构/错误类型/尾值400 API_BAD_JSON；source Node/saved row/credential缺404 NOT_FOUND，原ID冲突409 CONFLICT，seam缺503 UNAVAILABLE，SQL/编码/tx500 INTERNAL_ERROR安全message且不回显配置/cause；domain cause与writer错误保留。正常Nodes确认显示source、新五字段与源A实际值/缺失，取消零写，结果摘要与原Xray/Clients链接/列表刷新，失败保input/code/request_id，source/input/ApiClient/cancel/unmount沿原token拒迟到。用户独立原Xray Save/Clients显式已有GlobalClient/同DB-key新Controller-browser Compile；原polling及全15表/schema含snapshot保持披露。零Binding已有配置替换由#1997实现并通过PM独立亲验；有Binding覆盖、合并、完整内部VLESS/Relay/defaultFreedom仍后继，不称全NodeClone已交。
+
+### 正常 Cloudflare 地址记录与代理 #2192
+
+完整字段、Task阶段及最小证明见[#2192唯一合同](../pm/PM12/workers/cloudflare-dns-records.md)。本题沿现hostnames/provider/SecretCodec与唯一Task/Dispatcher，三条新route属于C02-F01附属接线，无新Function/DB字段或迁移。正常Certificates页读取当前记录，明确新建或选exact ID并确认；Save hostname仍只中心，不发CF、不镜像记录。
+
+| 入口 | 输入与真实结果 |
+|---|---|
+| DNS records GET | path为已有hostname ID；官方zone与saved fqdn关系明确，返回`node_id,provider_id,hostname_id,fqdn,zone_id,zone_name,records,read_at`。records安全投影`id,name,type,content,ttl,proxied,proxiable`；同名非A/AAAA只读。成功空为[]，读取错误不冒空，无Task/写入。 |
+| DNS records POST | required `type:A/AAAA,content:对应IP,ttl:整数秒,proxied:显式boolean`；可省`record_id`表示明确新建，给ID则只更新该同fqdn/同type记录的content/ttl/proxied，不变name/type或其它字段。TTL1为Automatic，CF代理规范化的实际TTL与请求分列。 |
+| proxy POST | path exact hostname/record ID，required显式`proxied`；执行前官方Get核同ID/name/A或AAAA，唯一sparse PATCH只有proxied，不取第一条记录。 |
+| 原Task | POST HTTP202为原queued九字段Task，kind=`cloudflare.dns.upsert`或`cloudflare.dns.proxy`。存储/runner终态为success/failed，现HTTP mapper仅将success表示为succeeded、其它status原样返回，九字段DTO的其它八值（含opaque payload）保持。安全payload分别保requested、before、mutation、observed、read_at、outcome/phase和有限错误/实际CF数值code及HTTP状态，缺事实为null；token不持久到Task/日志或返回。 |
+
+写入与对同ID的独立官方Get完整配对才领域success；明确CF拒绝failed，网络/408/5xx/有效回包缺失或写后读回不完整unknown，保已确认mutation。原通用Task终态不增unknown值，领域未知由payload/phase表示。SDK读写均显式maxRetries0；旧queued/running在原Dispatcher启动前仅分类process_interrupted/unknown，不重新admit/重放。原`/tasks?task_id=...`和同DB/key重开消费持久历史，GET当前记录不以历史成功推现在。
+
+确认显示当前Node/provider/zone/fqdn、new/exact-ID、前态和拟改值，Cancel零POST；目标/API/输入变化及卸载使旧确认/迟到结果失效，pending至POST实际settle禁止重复。原Worker/PM使用不同封存input、新DB-key及本人binary/browser完成正常页双真实CF窗，各8 Task、7完整成功和1真实HTTP400/CF81058拒绝；SDK/normal GET/同key新Controller-browser七字段一致，Cancel/reopen0POST。六个confirmed新IDs全清、两固定名空、原frt/其它旧记录保持、四Controller退出。继任独立核原success→succeeded来源与其余八JSON字段；原SQL直接等式失败保留。本地协议peer故障证据不冒真云，API结果不证明传播/Xray连通，产品/Worker验收与merge取唯一任务/Issue及消息箱。
 
 ### 证书正常入口与 Node 自治 #2127
 

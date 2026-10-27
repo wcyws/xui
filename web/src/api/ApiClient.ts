@@ -1,3 +1,4 @@
+import type { DNSRecords, DNSUpsertInput } from './types';
 import type { CoreVersions, OfficialCoreVersions } from './types';
 import type { WARPImportInput, WARPParameters } from './types';
 import type { RelayView, RelayCreate, RelayConnection, RelayMutation } from './types';
@@ -87,6 +88,9 @@ export interface ApiClient {
   restoreNode(nodeId: string, file: File): Promise<Result<TaskRecord>>;
   readNodeRestoreState(nodeId: string, taskId: string): Promise<Result<NodeRestoreReceipt>>;
   listCloudflareProviders(): Promise<Result<CloudflareProvider[]>>;
+  getDNSRecords(hostnameId: string): Promise<Result<DNSRecords>>;
+  upsertDNSRecord(hostnameId: string, input: DNSUpsertInput): Promise<Result<TaskRecord>>;
+  setDNSProxy(hostnameId: string, recordId: string, proxied: boolean): Promise<Result<TaskRecord>>;
   createCloudflareProvider(input: CreateCloudflareProvider): Promise<Result<CloudflareProvider>>;
   listCertificateHostnames(nodeId?: string, providerId?: string): Promise<Result<CertificateHostname[]>>;
   createCertificateHostname(input: CreateCertificateHostname): Promise<Result<CertificateHostname>>;

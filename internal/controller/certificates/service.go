@@ -44,6 +44,7 @@ type Service struct {
 	store      TaskStore
 	dispatcher *tasks.Dispatcher
 	pending    sync.Map
+	dnsPending sync.Map
 }
 
 func NewService(cf CloudflareRepository, profiles ProfileRepository, nodes NodeReader, codec credentials.SecretCodec, transport Transport, creator *tasks.TaskCreator, store TaskStore, dispatcher *tasks.Dispatcher) *Service {

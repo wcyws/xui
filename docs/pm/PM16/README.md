@@ -552,6 +552,7 @@ Web开发、API边界与生产构建见 [WEB.md](WEB.md)。
 ## 当前领域合同（2026-09-12）
 
 - UI明确区分中心保存、未应用变更、Push阶段、实际运行结果与失败/恢复结果；节点页只有一套运行配置，不显示A/B Slot管理。
+- [正常Cloudflare DNS #2192](../PM12/workers/cloudflare-dns-records.md)在原Certificates页提供明确provider/hostname、官方当前全记录、新建或exact ID与地址/TTL/proxy确认。Cancel零POST，输入/目标/API/卸载使旧确认与迟到结果失效，Page持实际POST pending跨API key remount到settle；原证书表单/状态保持。原九字段HTTP Task与safe payload分列请求、前态、mutation、独立observed和失败/unknown，原Tasks链接及同DB/key重开读取历史；存储`success`由原HTTP mapper表示为`succeeded`，其它八字段保持。原Worker与PM不同封存input/新DB-key/正常嵌入SPA的真实CF窗口均通过：各7次完整写回/独立观测和1次真实81058拒绝、SDK/normalGET/reopen七字段一致、Cancel与reopen零POST。六个新ID已清理、原frt保持且进程退出；原SQL原值直接等式失败单列，准确mapper核定及精确产品/Worker收口取唯一任务与原Issue。API结果不证明传播/Xray连通，永久Web owner不变。
 - [#2165 正常版本面板](../PM07/workers/normal-core-update.md)位于原Xray已保存Node工作区：支持与本次官方列表分开，明确选择/确认一次安装；局部Submit只改core.target_version，原Save/Push显式。Cancel前零POST，Node/API/selection/ABA/unmount拒迟到，pending至实际POST settle；已受理后关闭仅关闭UI，不取消/重放Task。安装不改旧运行/Draft/applied；原Task/Node detail/GET Draft按各自来源回看；正常embedded SPA/Cancel零POST/一次安装/精确保值Save/同库新进程回看与组件ABA/pending等已由PM独立核，实际边界取唯一合同。
 - 节点A独立额度与跨节点用户B额度分开显示；呈现数据时间、离线/待补账/限制同步结果，不声称离线时实时全局硬限额。字段消费后端真实合同，不在前端计算第二套账本。 #2050 当前/最近 B fixed 计划、中心提交、那次 F12 与未记录收据在独立 ClientCyclePanel 分列；GET/Refresh不触发周期或同步，历史结果不证明当前执行。
 - 正常 Xray 页 [RelayPanel](../PM11/workers/normal-reality-relay.md)只选已保存源入站/不同 landing，以真实五 HTTP 保存两端并显式部署；维护保稳定身份，删除须原控件先改引用/Save。父 mutation busy/Node或API切换阻迟到，失败保输入/code/request_id；原九字段 Task 和 raw progress 不造百分比/阶段。配置保存不等于生效，Task接受不等于成功；只消费真实REST DTO，未实现能力继续unavailable，禁止production mock。
