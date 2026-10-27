@@ -410,6 +410,18 @@ repositories:
     code_copied: false
 
 - id: 3x-ui
+  hostname_binding_2204_reference:
+    document: docs/pm/PM12/workers/hostname-binding.md
+    reviewed_at: '2026-10-27'
+    commit: 2730e4d071ae7d05225d44930463fccfa89b630e
+    latest_compared_commit: c621ba9014a6aa21fd7c9ecf45655e44e24ebf13
+    license: GPL-3.0
+    files: [internal/sub/service.go]
+    units_read: [resolveInboundAddress, genVlessLink, applyShareTLSParams]
+    comparison: address unit unchanged; latest VLESS encryption and REALITY hybrid plus TLS cipherSuites differences do not widen XUI export scope
+    adopted: independent public connection authority and client SNI; direct XUI readers-CreateInbound-Patch-Frozen-renderer-exporter remain the actual implementations
+    rejected: address fallback, unrelated client defaults, second source or generator, certificate paths as client trust, copied panel code
+    code_copied: false
   cfxhttp_preset_2201_reference:
     document: docs/pm/PM12/workers/cfxhttp-preset.md
     reviewed_at: '2026-10-27'
@@ -636,6 +648,20 @@ repositories:
     verification: fixed source and complete retained-license byte identity independently checked; direct release JSON function integrated, normal Task and PM distinct-input full runtime passed; cache/fallback/restart behavior not copied
 
 - id: remnawave
+  hostname_binding_2204_reference:
+    document: docs/pm/PM12/workers/hostname-binding.md
+    reviewed_at: '2026-10-27'
+    implementation_repository: remnawave/backend
+    implementation_local_path: reference_projects/remnawave__backend
+    implementation_commit: b22970cc88481a7e278b5767721672a18f8b2ada
+    latest_compared_commit: 52321390ac4efe04a610811446d87335f1d10a93
+    implementation_license: AGPL-3.0-only
+    files: [src/modules/hosts/entities/hosts.entity.ts, src/modules/hosts/hosts.service.ts, src/modules/subscription-template/resolve-proxy/resolve-proxy-config.service.ts]
+    units_read: [HostsEntity, createHost, updateHost, resolveSecurity, resolveFinalServerName, buildResolvedProxyConfig]
+    comparison: all three relevant fixed and latest files unchanged
+    adopted: explicit public address and client SNI are independent from server listener; XUI uses its existing typed Draft and selected Frozen
+    rejected: Hosts DB, overriding or randomized fallback, current values mixed into applied, second identity or exporter
+    code_copied: false
   client_sync_2168_evidence:
     document: docs/pm/PM10/workers/client-sync-readback.md
     verified_at: '2026-10-23'
