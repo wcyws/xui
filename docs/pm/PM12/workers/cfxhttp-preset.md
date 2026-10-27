@@ -41,6 +41,8 @@ assigned Worker cwd：`/work/xui/.worktrees/w12-cfxhttp-preset-2202`，已从首
 
 PM首独立run01触发一次已定位材料反思：原封存PM输入的TLS末值等于预设值，原Save合法发`{}`并Version+1；完整CompiledNode/config/maps/trace断言已通过，随后材料固定要求每个PATCH都含inbounds而KeyError，Core尚未执行。原`PatchDraft`和正常UI changed-groups源码与HTTP已核，未见产品反证。原区间及接续目标不变，只续至原Worker这一次最小参数化材料修正和PM新run02/Core独立结果。连续性收益是已经亲跑的真实正常链须按原no-op合同完成请求/全量配置证明，当前定位可直接纠正材料假设；可靠证据为18个源码逐字集成、f171f470独立build exit0、未改的两封存sha、run01完整失败/请求/同库两PID exit0，精确owner/授权清楚。该一次修正后独立结果到点再复议；再出现材料增长、产品/spec或额外路径反证、上下文无法可靠判断即优先交回，不因未验完续任。
 
+PM独立关键路径结果到点复议：一次材料修正已闭合，自己的run02主命令/完整oracle/固定Core均exit0，原区间三字段未变。只续至本题必要current/catalog对齐、同一产品PR独立review/merge、唯一Worker close和准确资源交清。连续性收益为刚亲验的exact源码、完整预期与实际入口须由本人写成准确产品事实并审同一最终diff，立即交接会拆断这一验收到合并的具体对应；可靠证据为已读完整授权/spec/源、原输入sha、18源码逐字核、真实两套run与失败边界、新版材料差量、同库新PID/完整Compile/Core和fresh main仍cc68b6fc，永久owner/精确路径及唯一下级清楚。该一个产品PR与Worker/资源短包交清即本任目标完成；新业务/owner/路径反证、返修或材料继续增长、merge产生无法可靠判断的冲突、上下文承压则提前交回，不再接能力或沿“未完”续任。
+
 ## 完整适用合同与实际读取范围
 
 使用冻结分支实际版本；执行者直接读正文，Task/摘要不能替代 spec：
@@ -139,7 +141,7 @@ Worker交付：exact commit/路径、直接采用源及适配、完整命令/输
 
 ## 当前事实与下一步
 
-首冻结 `4e253f86` / checkpoint3047与3050精确补路径版本 `16a584b0` 已发布，稳定SUP3048换绑后保持原任务/区间。唯一Worker交付7932c776完整实现与worker-run05，原turn自然completed/error=null；PM已完整对照spec/diff/真实链/四源材料，集成为f171f470，18个源码文件逐字一致，自己的production build exit0。PM正常run01完成完整保存源/Add/Save/Binding/原控件/同DB-key新进程回读和全部CompiledNode配置对照，随后请求断言因原TLS no-op空Patch失败；主命令exit1、Core未执行，两Controller exit0，失败原址保留，尚未产品接受。一次最小材料返修已沿原PM→W12-2202发送`pm2201-material-noop-01`，不改产品或封存输入；下一步核新版材料后PM新run02完成独立结果，再反思产品review/merge与Worker close。完整sources/DTO/Add/Patch与必要current/API/reference保持同一Task，最终catalog与收口按准确产品事实更新；没有新业务、owner或路径待裁决。
+首冻结 `4e253f86` / checkpoint3047与3050精确补路径版本 `16a584b0` 已发布，稳定SUP3048换绑后保持原任务/区间。唯一Worker产品7932c776及一次材料修正Task57420661已集成，18个源码文件逐字一致；PM完整spec/diff/真实链/四源材料审查、自己正常production build及不同封存输入run02独立关键路径/完整Compile/固定Core均通过，详细证据见下节。run01原no-op材料失败及未跑Core事实保留，修正不改产品、输入或原Save行为。必要current/API/reference/catalog按本题实际入口对齐；产品PR review/merge和Worker验收归档尚待本人收口，准确最终事实落原tracking/消息箱。没有新业务、owner或路径待裁决。
 
 ## Worker 实际交付
 
@@ -160,3 +162,23 @@ Reference实际读取并择用：本地3x-ui `2730e4d071ae7d05225d44930463fccfa8
 材料返修 `pm2201-material-noop-01`：直属PM已定位其原输入TLS最后编辑与preset相同，原UI正确发第四次空Patch且原PatchService仍Version+1；旧verify误强制每次都有inbounds，不是产品反证。原区间不变，只续本次一次四源材料的必要差量断言/无差量TLS pending内ALPN改后恢复及Worker原输入回归。连续性收益是修正自己已交的严格oracle与相同原控件证明，保持完整列表/Version/CompiledNode核对；可靠证据为明确PM指令、原Save changed groups/PatchService源码、原Worker run与准确产品commit，未跑PM输入或读PM输出、产品代码不变；到新版材料与一次最小回归交付即结束，额外源路径/真实产品反证或材料明显增长即沿PM复议。旧四材料及delivery/manifest在自己本题.local/material-noop-01-original保留。
 
 本次材料返修实际交付：verify严格依封存preset/edits核四Save keys及完整payload，有差量必须完整两条，无差量必须精确{}；四次Version+1/完整Compile断言不变。proof仅TLS完全无差量时原pending内反转ALPN顺序并逐行读回、local无改后恢复原值再Submit/Save。原四材料保留，新sha/差量/PM原指令报告的run01 KeyError和未跑Core事实见自己.local delivery/manifest/README；未读PM run或执行PM输入。产品/prepare.go/封存输入均未改，未重build；worker-run-06使用原Worker输入，主命令exit0、完整编译oracle与固定Core配置接受通过，两PID TERM/wait均exit0、23022关闭。no-op控件分支由PM原输入新run02独立验证。原Task本次一次材料返修已交清，下一接续仍由PM核新版材料/亲验/收口。
+
+## PM 独立产品验收与材料
+
+PM亲审完整适用spec、Worker完整diff及真实saved readers→纯Source→C12-F01→直接typed转换→正常API/CF准备组件→lossless完整Add→原Save/Compiler，并审四参数化源材料、原renderer与完整预期；无未决finding或新增业务裁决。产品 `7932c77658792802d4bf4f40e6b9782d14ad4659` 集成为 `f171f470e1ee6635aee15ec96add110308f3d5bd`，18个源码/测试逐字一致。PM在自己的树正常构建该exact代码：`PATH=/usr/local/go/bin:$PATH bash web/build-production.sh` exit0，原日志 `.local/cfxhttp-preset/pm-build.log`；后续8c4c8b85仅Task文档，已核整个cmd/internal/web/go.mod/go.sum无产品差量，自己的binary未替换。定向Go service/HTTP、REST、新组件及受影响Page原命令/通过结果已审，不重复旧矩阵。
+
+PM仅复制已核sha的四个源材料，在自己本题.local安装Playwright1.64.1/Chromium156.0.8078.4，自行读取派前封存pm-input。一次材料修正前后sha/精确review在 `.local/cfxhttp-preset/pm-integration.json`、`pm-material-revision.json`，旧材料保留 `material-noop-01-original/`；没有复制Worker输出、DB/key、依赖或认证。运行命令：
+
+```bash
+PLAYWRIGHT_BROWSERS_PATH=$PWD/.local/cfxhttp-preset/browsers node .local/cfxhttp-preset/proof.mjs \
+  --repo "$PWD" --binary "$PWD/web/xpanel-controller" \
+  --input "$PWD/.local/cfxhttp-preset/inputs/pm-input.json" \
+  --run "$PWD/.local/cfxhttp-preset/pm-run-02" --port 23021 \
+  > .local/cfxhttp-preset/pm-proof-02.log 2>&1
+```
+
+主命令exit0。自己的新DB/32-byte持久key/两份真实本地PEM、正常Certificates保存Node关联来源/两Profile明确第二条→Build/Cancel无saved写→Add保既有完整列表与另一local组→未Save原Compile旧值→原Save完整两条→Clients独立Binding保旧ID→原Basic/XHTTP/TLS→TERM/wait→同DB/key新Controller PID/new browser回读/原控件继续编辑→完整14字段CompiledNode、整个config/json、真实UUID/stat/CoreEmail/全部maps/bindings/warnings/validation/trace/显式路由，按封存输入与真实保存身份完整核对通过。原TLS本次末值等于打开值，pending内ALPN反序真实读回再恢复、local四组未动；四Save payload严格分别为完整inbounds+outbounds、完整inbounds、完整inbounds、`{}`，每次Version+1。输入sha两份保持派前值，未用输出倒填。
+
+完整原件在 `.local/cfxhttp-preset/pm-run-02/`，含sources/typed/四组local/每Save/范围快照/HTTP/14字段CompiledNode/整个Core JSON/命令/观察/退出。`verification.json`与`result.json`通过；固定官方26.7.28/5ca6f4b/SHA64d46afb真实`run -test`返回`Configuration OK.`、exit0。PM两Controller PID `3692923`、`3693699` TERM/wait均exit0，23021关闭；Worker原run05/run06及23022退出原址保留。PM原失败run01主命令exit1、verify.py:80空Patch材料KeyError、未执行Core与两PID exit0保留，修正只断言及pending观察，无产品变更。
+
+这些结果证明正常配置能力及固定Core配置接受；PEM仅本次真实本地自签，不确认Node安装/公信、DNS/Issue、Push/applied或CF实际连通。两新工作树及其DB-key/input/run/material由本PM保管用于验收，最终产品/Worker归档和保全解除条件由原tracking/消息箱资源短包交清；c002/PM17/旧CF-DD指定树与DB-key/input/run/bundle/refs未操作，旧固定Core只读，accepted Role未联系或恢复。

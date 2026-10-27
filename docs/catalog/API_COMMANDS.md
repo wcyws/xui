@@ -65,7 +65,7 @@
 | POST | `/api/v1/hostnames/{id}/dns-records/{record_id}/proxy` | C02-F01附属handler，required boolean | C21-F04：所选exact-ID只PATCH proxied→原202 Task | PM12；[#2192正常DNS合同](#正常-cloudflare-地址记录与代理-2192) |
 | GET | `/api/v1/certificate-profiles` | C02-F69 | C21-F14 | PM12；[#2127正常入口与wire](#证书正常入口与-node-自治-2127)，本分支已注册/外部整链待验 |
 | POST | `/api/v1/certificate-profiles` | C02-F70 | C21-F05 | PM12；[#2127正常入口与wire](#证书正常入口与-node-自治-2127)，本分支已注册/外部整链待验 |
-| POST | `/api/v1/nodes/{id}/cfxhttp-preset` | C02-F01证书附属handler；无新Function ID | C21-F11 `Service.BuildCFXHTTPPreset`→C12-F01 | integrating PM12 #2201；[完整正常预设合同](#正常-cf-xhttp配置预设-2201)，合同已冻结，生产集成/独立亲验进行中 |
+| POST | `/api/v1/nodes/{id}/cfxhttp-preset` | C02-F01证书附属handler；无新Function ID | C21-F11 `Service.BuildCFXHTTPPreset`→C12-F01 | integrating PM12 #2201；[完整正常预设合同](#正常-cf-xhttp配置预设-2201)，正常production入口及PM独立关键路径/完整Compile/Core配置接受已通过 |
 | POST | `/api/v1/nodes/{id}/system/upgrade` | C02-F49严格mode；C29-F13明确Node/mode/影响确认 | C25-F03原Task/单Dispatcher/认证SSH标准apt | 恰一个required非null string mode=upgrade/dist-upgrade → 原202匹配Node/kind node.system.upgrade的queued九字段Task；重复/unknown/missing/null/类型400，missing404/runtime503/create500。真实退出与dpkg before/after/changes、具名kernel重启提示分列，不改sources/自动索引刷新或重启，exit0不冒所有最新，见[#2035唯一合同](../pm/PM13/workers/system-upgrade.md) |
 | GET | `/api/v1/nodes/{id}/system/kernels` | C02-F50 | C25-F04 | PM13 |
 | POST | `/api/v1/nodes/{id}/system/kernel/install` | C02-F51；C29-F13原列表选择/显式确认 | C25-F05 | PM13；已接准确name/version/architecture → 原202 queued node.kernel.install；真实apt/dpkg及同库Task回看见[#2022](../pm/PM13/workers/kernel-install.md) |
@@ -541,12 +541,12 @@ commit后HTTP200 common data精确四字段：`node`为原Go-cased `{ID,Alias,Ho
 
 ### 正常 CF XHTTP配置预设 #2201
 
-完整输入输出、精确路径与最小材料只见[#2201唯一Task](../pm/PM12/workers/cfxhttp-preset.md)。本API组合真实保存来源并返回独立typed值，正常Xray明确Add、原Save与Compile为后续独立动作；当前合同已冻结，生产集成和PM独立关键路径尚在进行。
+完整输入输出、精确路径与最小材料只见[#2201唯一Task](../pm/PM12/workers/cfxhttp-preset.md)。本API组合真实保存来源并返回独立typed值，正常Xray明确Add、原Save与Compile为后续独立动作；正常production入口、Worker/PM不同封存输入独立关键路径、完整Compile和固定Core配置接受已通过，准确产品/Role收口取原Task/tracking。
 
 - path Node为明确已保存目标；body的非空 `hostname_id,profile_id` 必须同时属于该Node且Profile关联该hostname，不挑第一Profile。现NodeReader/GetHostname/GetProfile直接读取，不调用Issue/Renew的freeze或解密token。
 - body配置值为 `inbound_id,tag,listen,port,default_outbound_id,decryption,flow,path,mode,alpn,min_version,max_version`。ID/tag必填、port整数1..65535、decryption启用且非none、Path非空、Mode明确auto/packet-up/stream-up/stream-one；listen/default/flow可空沿原语义，ALPN有序及TLS版本原值，不隐式补默认。原显式keypair可将X25519/native/600s private profile放临时输入，未Save不持久。
 - 200原common/no-store/request_id，data精确 `{node_id,hostname_id,profile_id,fqdn,inbound}`。inbound为完整 `drafts.InboundConfig`：VLESS协议参数、XHTTP Host为保存fqdn、Path/Mode、TLS ALPN/min/max及所选Profile certificate/key文件路径与encipherment用法。直接调用F01/typed转换，不返回单元素Patch或最终Xray JSON；Profile路径为本次配置值，不自动跟随同步或伪造ProfileRefs。
-- 明确Add只向当前完整local inbounds尾追加该值，保旧对象及其它三组；原Save才提交完整列表Patch/Version+1。身份及Binding由原Clients明确保存，原Basic/XHTTP/TLS继续编辑；同DB-key新Controller/browser和原完整Compile消费保存值。
+- 明确Add只向当前完整local inbounds尾追加该值，保旧对象及其它三组；原Save按changed groups提交，有inbounds差量时提交完整列表Patch，原no-op Save发送`{}`仍Version+1。身份及Binding由原Clients明确保存，原Basic/XHTTP/TLS继续编辑；同DB-key新Controller/browser和原完整Compile消费保存值。
 
 必要输入/关联错误沿CodeInvalid→400 INVALID_ARGUMENT，JSON类型/格式保API_BAD_JSON，缺保存源404 NOT_FOUND、未装配服务503 UNAVAILABLE，真实reader/keypair错误保原code/request_id。Build不写Draft/身份/Binding/Task、不发DNS/Issue/Renew/SSH/Save/Compile/Push；Cancel/来源切换保原local并使旧结果失效。用户仍须在原Certificates明确DNS/proxy与证书签发安装、Clients关联身份、Save/Compile、部署页显式Push及独立检查CF实际连通；配置接受不确认上述运行事实。F10已有入站自动绑定仍独立。
 

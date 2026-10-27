@@ -126,7 +126,7 @@
 
 ## 当前状态
 
-正式 integrating `PM12-2201` 在 `codex/pm12-cfxhttp-preset-2201` 承接[#2201](https://github.com/wcyws/xui/issues/2201)，合同、唯一Worker及精确发布/运行证据取[同一Task](workers/cfxhttp-preset.md)和原tracking/消息箱。首份输入输出、真实provider-consumer及最小材料已冻结，旧provider→C12→完整列表Save/Compile接缝通过；新正常API/UI及PM独立产品亲验仍待实现，不以接缝探针冒已交能力。
+正式 integrating `PM12-2201` 在 `codex/pm12-cfxhttp-preset-2201` 承接[#2201](https://github.com/wcyws/xui/issues/2201)，完整合同、唯一Worker和精确产品/运行/收口证据取[同一Task](workers/cfxhttp-preset.md)及原tracking/消息箱。正常Xray已接通真实保存Node/hostname/明确Profile→C12-F01独立typed预设→明确Add保完整旧列表→原Save/同DB-key新进程-browser/原控件继续编辑→完整Compile。Worker与PM不同封存输入各亲跑通过，固定官方Core配置接受通过；配置输出、显式Push和CF实际连通分别成立，F10已有入站自动绑定仍独立。
 
 [#2192](https://github.com/wcyws/xui/issues/2192)已接通正常Certificates页、官方v6.10.0与原Task的A/AAAA地址记录、exact-ID更新及独立代理开关，完整合同和最小材料见[唯一任务](workers/cloudflare-dns-records.md)。原Worker与PM各用不同封存input、新DB/key和正常嵌入SPA完成真实Cloudflare窗口：每窗8个Task中7次完整写回/独立观测成功，1次真实duplicate HTTP400/CF81058拒绝；Cancel零POST，SDK/normalGET/同key新进程与浏览器七字段一致，旧Task回看零重放。六个confirmed新ID已逐项Get/Delete清理、两固定名空，原`frt.cc.cd`及其它旧记录保持，四个Controller均TERM/wait退出。继任已独立核现有Task表示：存储/runner为`success`，HTTP mapper只转为`succeeded`，其它八字段不变；原SQL原值直接等式仍未通过，不能以该失败冒云端失败或改代码凑等式。唯一integrating `PM12-2192`负责产品终验/合并及唯一`W12-2194`收口，精确验收、Role/Git状态取原[#2194](https://github.com/wcyws/xui/issues/2194)、[#2192](https://github.com/wcyws/xui/issues/2192)和消息箱。双方封存输入、DB/key、运行原件和指定保全资源原址保留，不为换任重跑云段；API结果不证明DNS传播或Xray连通。
 

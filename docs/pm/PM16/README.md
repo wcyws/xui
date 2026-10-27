@@ -2,7 +2,7 @@
 
 ## 正常 CF XHTTP配置预设 #2201：integrating PM12
 
-完整合同及唯一Worker由[PM12 #2201 Task](../PM12/workers/cfxhttp-preset.md)拥有，PM16永久owner保持。正常Xray读取保存的同Node hostname/明确Profile，核参数后Build完整typed入站、明确Add保完整旧列表，再原Save/同DB-key新Controller-browser回读/原Basic-XHTTP-TLS编辑/完整Compiler；仅本次准备值，未Add/Save不改业务真值。原明确keypair、formsEditKey与局部互斥复用；required ApiClient的Mock仅转原UNAVAILABLE，不给假预设。当前合同已冻结、唯一Worker实现与PM12独立亲验进行中；配置输出、显式Push和CF实际连通分别成立，F10自动绑定仍后继。
+完整合同及唯一Worker由[PM12 #2201 Task](../PM12/workers/cfxhttp-preset.md)拥有，PM16永久owner保持。正常Xray已接通保存的同Node hostname/明确Profile，核参数后Build完整typed入站、明确Add保完整旧列表，再原Save/同DB-key新Controller-browser回读/原Basic-XHTTP-TLS编辑/完整Compiler；仅本次准备值，未Add/Save不改业务真值。原明确keypair、formsEditKey与局部互斥复用；required ApiClient的Mock仅转原UNAVAILABLE，不给假预设。Worker和PM12不同封存输入的正常生产关键路径、完整Compile及固定官方Core配置接受已通过，准确产品/Role收口取原Task/tracking；配置输出、显式Push和CF实际连通分别成立，F10自动绑定仍后继。
 
 ## 当前任务：原 Basic 显式 X25519 VLESS Encryption #2174
 

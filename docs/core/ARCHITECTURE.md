@@ -119,7 +119,7 @@ Node Platform 只维护 Agent、UDS common、DB core 和 Meta State。当前运�
 
 ### 4. Xray 配置有单一生成路径
 
-[#2201正常CF XHTTP预设](../pm/PM12/workers/cfxhttp-preset.md)在原链前组合一次真实保存的Node/hostname/明确Profile和管理员参数：原certificate Service readers→C21-F11→C12-F01完整Source/deep-copy→合法drafts typed转换；正常Xray明确Add仅追加当前完整local列表，原editGroup/formsEditKey→Save完整列表Patch→同DB-key回读/原控件→CompileFrozen/BuildNodeIR/唯一Compiler。Host与证书文件来自保存来源，Profile路径为独立配置值而非自动同步关系；没有ProfileRefs假resolver、身份副本或第二生成来源。Build不解密token/发DNS-Issue-SSH-Task-Save-Compile-Push，原Clients与显式应用独立，F10不由本题实现。当前合同已冻结，生产接线与PM独立关键路径证明进行中；完整材料/边界只见同一Task。
+[#2201正常CF XHTTP预设](../pm/PM12/workers/cfxhttp-preset.md)在原链前组合一次真实保存的Node/hostname/明确Profile和管理员参数：原certificate Service readers→C21-F11→C12-F01完整Source/deep-copy→合法drafts typed转换；正常Xray明确Add仅追加当前完整local列表，原editGroup/formsEditKey→Save完整列表Patch→同DB-key回读/原控件→CompileFrozen/BuildNodeIR/唯一Compiler。Host与证书文件来自保存来源，Profile路径为独立配置值而非自动同步关系；没有ProfileRefs假resolver、身份副本或第二生成来源。Build不解密token/发DNS-Issue-SSH-Task-Save-Compile-Push，原Clients与显式应用独立，F10不由本题实现。正常production入口、PM不同封存输入独立关键路径、完整Compile与固定Core配置接受已通过；显式Push和CF实际连通仍各自核事实，完整材料/边界只见同一Task。
 
 [#2147 WARP 合同](../pm/PM16/workers/warp-wizard.md)在此链前增加 PM05 C13-F13 账户参数来源：正常 Web附属 POST→PM00 common adapter/Services真实注入→controller/warp 单次注册或GET→同次账户原件和原 WireGuardConfig。provider直接调用C15-F05作编码适配，零DB/SSH/Compile/Apply；前端明确Add只append一个新local对象，继续原editGroup/formsEditKey→Save→typed Document/Frozen→BuildNodeIR/C13-F08→C17-F03→唯一完整JSON。独立no_kernel_tun/domain_strategy两scalar透传输出；账户token/id不入Draft、运行private_key保原明文typed保存合同，Interface/Workers不偷换。原入站显式outbound ID路由/网页Push-applied和真实用户WARP出口各自实证，无第二生成器、账户库或账本。
 

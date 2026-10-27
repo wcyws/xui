@@ -250,7 +250,7 @@ repositories:
     units_read: [executeVLESSEnc, generateDotConfig, inbound_users_flow_and_decryption_branch]
     adopted: existing XUI explicit keypair and native-600s X25519 profile, original typed TLS-XHTTP renderers and complete Compiler
     rejected: new keygen or CLI dependency, public twin, raw final-JSON preset writer and Core version expansion
-    proof_boundary: saved-source F01 full-list Save-Compile SQLite seam passed; new production UI and independent PM proof are pending, fixed official Core parser acceptance required; no DNS-Issue-Push or CF connectivity claim
+    proof_boundary: normal production saved-source F01 typed Add/full-list Save/Basic-XHTTP-TLS edit/same-DB-key new Controller-browser/full CompiledNode oracle passed independently with sealed Worker and PM inputs; fixed official 26.7.28 Core parser accepted the complete PM configuration; no DNS-Issue-Push or CF connectivity claim
   vless_generation_2174_reference:
     document: docs/pm/PM16/workers/vless-encryption-generation.md
     reviewed_at: '2026-10-23'
