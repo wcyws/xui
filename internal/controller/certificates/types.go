@@ -1,6 +1,35 @@
 package certificates
 
-import "time"
+import (
+	"time"
+
+	"github.com/wcyws/xui/internal/controller/drafts"
+)
+
+type CFXHTTPPresetInput struct {
+	HostnameID        string   `json:"hostname_id"`
+	ProfileID         string   `json:"profile_id"`
+	InboundID         string   `json:"inbound_id"`
+	Tag               string   `json:"tag"`
+	Listen            string   `json:"listen"`
+	Port              int      `json:"port"`
+	DefaultOutboundID string   `json:"default_outbound_id"`
+	Decryption        string   `json:"decryption"`
+	Flow              string   `json:"flow"`
+	Path              string   `json:"path"`
+	Mode              string   `json:"mode"`
+	ALPN              []string `json:"alpn"`
+	MinVersion        string   `json:"min_version"`
+	MaxVersion        string   `json:"max_version"`
+}
+
+type CFXHTTPPreset struct {
+	NodeID     string               `json:"node_id"`
+	HostnameID string               `json:"hostname_id"`
+	ProfileID  string               `json:"profile_id"`
+	FQDN       string               `json:"fqdn"`
+	Inbound    drafts.InboundConfig `json:"inbound"`
+}
 
 // Provider is internal persistence data; HTTP uses ProviderView exclusively.
 type Provider struct {

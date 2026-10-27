@@ -141,4 +141,16 @@ Worker交付：exact commit/路径、直接采用源及适配、完整命令/输
 
 ## Worker 实际交付
 
-由本题唯一 Worker在交付时写实际采用源码、commit、关键验证/材料/限制；不改上方 PM 合同。PM独立验收与最终收口由 PM更新本 Task及原Issue/消息箱。
+W12-2202 已完成正常生产实现和本题最小实际证明，完整结果交 PM 独立验收；本任在交付处结束，不接第二能力。先核原 request 三字段并接受，完整自有身份/用户配置/原 daemon/非空 turn/独立 cwd列表与 detached 4e253f86、gpt-6.1-sol/high never/full 证据在 assigned `.local/cfxhttp-preset/worker-startup.json`。按原唯一Task route读取本文件和适用spec/真实源码；3050精准补授已fetch实读Task/CSV/MD三个变更，保全自身交付段后cherry-pick `16a584b062ef0a1554b09c06b88b9d13bc7ebebf`，实际文档集成commit `efd20075790a2aa7936a910e7dbb43b20e757230`，回执3053；mock仅feature import/required同名原UNAVAILABLE转发。
+
+直接采用原 saved Node/GetHostname/GetProfile读者，不调用freeze/解密/Task；完整纯 Source→C12-F01 CreateInbound→`drafts.InboundConfig(value)`合法直接转换，保存fqdn与明确Profile路径一次复制。新附属POST沿原common JSON/error/request_id，补本题no-store。Web沿原certificateRequest/lossless reader、明确keypair的private dot、formsEditKey/editGroup与原Save，完整旧列表尾追加一个；原身份/Binding、一般入站创建、Basic/XHTTP/TLS、Compiler与Push入口保持。新增准备控件支持显式来源/输入/预览/Cancel/Add及原局部互斥，相关文本/Node/API/原Submit含no-op/Save/Reload/Restore失效且迟到回包不写新状态。新类型直接feature import/re-export，不改api/types.ts/package.json或其他caller；没有新schema/身份/DNS镜像、隐式绑定/签发/Push。
+
+Reference实际读取并择用：本地3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e`、3046三完整latest单元与精确diff、固定TLS/XHTTP schema；latest `c621ba90`差量仅WS/MASQUE/XDrive，VLESS解析相同，不移植GPL factories/随机身份/fallback。官方Xray固定5ca6f4b完整vlessenc与VLessInboundConfig.Build相关完整段、XUI typed TLS/XHTTP/renderers/Normalize/Compile实际消费；使用原XUI provider，不另造生成来源。
+
+正常production build exit0及定向Go service/HTTP、REST、新组件/受影响Page均exit0：命令、原日志/退出记录在 `.local/cfxhttp-preset/proof-README.md`、`check-exits.json`、`build-authorized.log`和`*-final.log`。首真实生产checkpoint3054已报告。实际完整成功run=`.local/cfxhttp-preset/worker-run-04`，读派前worker input SHA `78eb44a600078f2f1002da3bb973e15d4440f1bb41a8ee116ebbe2a738002ee0`；封存输入未改，未跑PM input、未读PM输出。新DB/key/本次真实PEM，正常Certificates保存来源与两Profile并明确第二条→Build/Cancel无saved写→Add保旧完整列表与另一local组→未Save原Compile仍读旧saved→原Save Version+1→原Clients独立显式关联真实已有GlobalClient保旧绑定→原Basic/XHTTP/TLS编辑分别Save→同DB/key新PID新browser回读、控件显示并继续编辑→完整CompiledNode独立oracle全部通过。
+
+完整原HTTP、来源与typed值、四组local/每次Save/只读来源-Draft-Client-Binding-Task快照、14字段CompiledNode/config/json、真实UUID/stat/CoreEmail/全部bindings/maps/空service-relay/warnings/validation/trace/显式路由见run原件。固定官方Core SHA `64d46afb80adea1bf97a0d467e83f4a9ac1ebd0995891e84bca3f1a1d1affb1d`，26.7.28/5ca6f4b实际run -test配置返回Configuration OK./exit0。两Controller PID TERM/wait均exit0，result.json核23022端口关闭；不以PASS摘要代原件。
+
+四个独立运行材料在assigned `.local/cfxhttp-preset/{proof.mjs,prepare.go,verify.py,proof-README.md}`，参数repo/binary/input/run/port及固定Core校验；PM按README将四源文件放自己本题.local并自己正常build/install browser/用已封存pm-input亲跑。Go internal包不允许跨repo执行外部源码，直接-h失败保留并明确复制源文件的必要性，不复制依赖树/输出/DB/key，不改PM树。生产失败run01字段名、run02原HTTP json对象和run03原Normalize/tag排序及tcp/splithttp oracle修正均保留完整失败目录/HTTP/命令/退出；开发期保留的首错误原件与被覆盖中间日志的实际限制在README说明。PEM只是本次真实本地自签材料与配置接受，不冒Node安装、公信、CF传播/网络、ACME签发或Push/applied。原默认Node polling日志原样保留。公开交付不含本地秘密。
+
+本任反思：原区间未扩。严格Mock路径反证已由3050原链精准解除，未产生批准债；首checkpoint后仅完成耦合的完整Compile oracle/Core和参数化材料尾段。连续性收益是同一封存输入与真实saved-source/Add/Binding/reopen结果的完整核对不被拆断；可靠证据为准确授权/实际diff、首checkpoint与每一原失败run可区分已验/未验；失效点仍是额外路径/owner业务反证、材料明显增长或不能管理边界，未到第二能力。当前完整交付条件满足，下一接续为PM独立review/不同封存输入亲验/产品PR及Worker收口，Worker自然final。

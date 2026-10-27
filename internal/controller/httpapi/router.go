@@ -153,6 +153,7 @@ func BuildRouter(services Services) http.Handler {
 		{"POST /api/v1/hostnames", "hostnames.create"}, {"GET /api/v1/hostnames", "hostnames.list"},
 		{"GET /api/v1/hostnames/{id}/dns-records", "dns.list"}, {"POST /api/v1/hostnames/{id}/dns-records", "dns.upsert"}, {"POST /api/v1/hostnames/{id}/dns-records/{record_id}/proxy", "dns.proxy"},
 		{"POST /api/v1/certificate-profiles", "profiles.create"}, {"GET /api/v1/certificate-profiles", "profiles.list"},
+		{"POST /api/v1/nodes/{id}/cfxhttp-preset", "cfxhttp-preset"},
 		{"POST /api/v1/nodes/{id}/certificates/issue", "issue"}, {"POST /api/v1/nodes/{id}/certificates/renew", "renew"}, {"GET /api/v1/nodes/{id}/certificates", "status"},
 	} {
 		api.Handle(entry.route, certificatehttp.NewHandler(services.Certificates, entry.action))

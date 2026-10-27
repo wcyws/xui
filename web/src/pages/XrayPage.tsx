@@ -47,6 +47,7 @@ import { OutboundHysteriaTLSEditor } from '../features/xray/OutboundHysteriaTLSE
 import { OutboundProxyEditor } from '../features/xray/OutboundProxyEditor';
 import { OutboundWireGuardEditor } from '../features/xray/OutboundWireGuardEditor';
 import { WarpWizard } from '../features/xray/WarpWizard';
+import { CFXHTTPPresetEditor } from '../features/xray/CFXHTTPPresetEditor';
 import { OutboundDirectEditor } from '../features/xray/OutboundDirectEditor';
 import { DraftDiffPanel } from '../features/xray/DraftDiffPanel';
 import { Link, useNavigate, useParams } from 'react-router-dom';
@@ -117,7 +118,9 @@ function DraftEditor({ nodeId, onBusy, coreBusy, onCorePending }: { nodeId: stri
   const relayPending = useCallback((busy: boolean) => { setRelayBusy(busy); onBusy(busy); }, [onBusy]);
   const [warpBusy, setWarpBusy] = useState(false);
   const warpPending = useCallback((busy: boolean) => setWarpBusy(busy), []);
-  const editorDisabled = !!pending || relayBusy || warpBusy || coreBusy;
+  const [presetBusy, setPresetBusy] = useState(false);
+  const presetPending = useCallback((busy: boolean) => setPresetBusy(busy), []);
+  const editorDisabled = !!pending || relayBusy || warpBusy || coreBusy || presetBusy;
   useEffect(() => { onBusy(editorDisabled); }, [editorDisabled, onBusy]);
 
   function acceptView(next: DraftView) {
@@ -223,7 +226,7 @@ function DraftEditor({ nodeId, onBusy, coreBusy, onCorePending }: { nodeId: stri
     finish();
   }
   function editGroup(group: DraftGroup, value: string) {
-    if (group === 'inbounds' || group === 'outbounds') setFormsEditKey((key) => key + 1);
+    setFormsEditKey((key) => key + 1);
     setTexts((current) => current ? { ...current, [group]: value } : current);
     setValidation(null);
     setPreview(null);
@@ -239,7 +242,7 @@ function DraftEditor({ nodeId, onBusy, coreBusy, onCorePending }: { nodeId: stri
         <button type="button" disabled={editorDisabled || !view} onClick={compare}>Compare saved Draft with last confirmed applied revision</button>
         <Link className="link-button" to="/deployments">Open explicit Push</Link>
       </div>
-      {view ? <RelayPanel client={client} view={view} disabled={!!pending || warpBusy || changed.length > 0} onBusy={relayPending} onSaved={acceptView} /> : null}
+      {view ? <RelayPanel client={client} view={view} disabled={!!pending || warpBusy || presetBusy || changed.length > 0} onBusy={relayPending} onSaved={acceptView} /> : null}
       {view ? <DraftRevisionsPanel nodeId={nodeId} disabled={editorDisabled} onRestore={restore} /> : null}
       {pending ? <Spinner label={`${pending}…`} /> : null}
       {error ? <>
@@ -247,7 +250,7 @@ function DraftEditor({ nodeId, onBusy, coreBusy, onCorePending }: { nodeId: stri
         <pre className="draft-json">{jsonText({ code: error.code, request_id: error.requestId, details: error.details })}</pre>
       </> : null}
       {view && texts ? <>
-        <CoreVersionPanel client={client} nodeId={nodeId} coreText={texts.core} savedTarget={view.draft.document.core.target_version} disabled={!!pending || relayBusy || warpBusy || coreBusy} onPending={onCorePending} onSubmit={(text) => editGroup('core', text)} />
+        <CoreVersionPanel client={client} nodeId={nodeId} coreText={texts.core} savedTarget={view.draft.document.core.target_version} disabled={!!pending || relayBusy || warpBusy || coreBusy || presetBusy} onPending={onCorePending} onSubmit={(text) => editGroup('core', text)} />
  <p role="status">{changed.length ? 'Local changes are not saved.' : saved ? 'Central Draft saved; explicit Push is still required.' : 'Central Draft loaded; node application is not confirmed by this workspace.'}</p>
         <p className="muted">Reload replaces local edits. Save replaces only changed groups. Validate and Compile each read the backend saved Draft; they do not save local edits.</p>
         <dl className="kv">
@@ -261,6 +264,9 @@ function DraftEditor({ nodeId, onBusy, coreBusy, onCorePending }: { nodeId: stri
         <CrossNodeInboundCopyEditor client={client} view={view} disabled={editorDisabled} />
         <CrossNodeOutboundCopyEditor client={client} view={view} disabled={editorDisabled} />
         <InboundCreateEditor key={`inbound-create-${formsEditKey}`} inboundsText={texts.inbounds} disabled={editorDisabled}
+          onSubmit={(text) => editGroup('inbounds', text)} />
+        <CFXHTTPPresetEditor key={`cfxhttp-${formsEditKey}`} client={client} nodeId={nodeId} inboundsText={texts.inbounds}
+          outboundsText={texts.outbounds} disabled={!!pending || relayBusy || warpBusy || coreBusy} onPending={presetPending}
           onSubmit={(text) => editGroup('inbounds', text)} />
         <InboundCopyEditor key={`inbound-copy-${formsEditKey}`} inboundsText={texts.inbounds} disabled={editorDisabled}
           onSubmit={(text) => editGroup('inbounds', text)} />
@@ -288,7 +294,7 @@ function DraftEditor({ nodeId, onBusy, coreBusy, onCorePending }: { nodeId: stri
         <InboundFinalMaskEditor key={`finalmask-${formsEditKey}`} inboundsText={texts.inbounds} disabled={editorDisabled}
           onSubmit={(value) => editGroup('inbounds', value)} />
         <WarpWizard key={`warp-${formsEditKey}`} client={client} outboundsText={texts.outbounds}
-          disabled={!!pending || relayBusy} onPending={warpPending} onSubmit={(text) => editGroup('outbounds', text)} />
+          disabled={!!pending || relayBusy || coreBusy || presetBusy} onPending={warpPending} onSubmit={(text) => editGroup('outbounds', text)} />
         <OutboundCreateEditor key={`outbound-create-${formsEditKey}`} outboundsText={texts.outbounds} disabled={editorDisabled}
           onSubmit={(text) => editGroup('outbounds', text)} />
         <OutboundCopyEditor key={`outbound-copy-${formsEditKey}`} outboundsText={texts.outbounds} disabled={editorDisabled}

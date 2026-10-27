@@ -1,3 +1,4 @@
+import type { CFXHTTPPreset, CFXHTTPPresetInput } from '../features/certificates/types';
 import type { DNSRecords, DNSUpsertInput } from './types';
 import type { CoreVersions, OfficialCoreVersions } from './types';
 import type { WARPImportInput, WARPParameters } from './types';
@@ -71,6 +72,7 @@ export interface TaskRecordObserver {
 }
 
 export interface ApiClient {
+  buildCFXHTTPPreset(nodeId: string, input: CFXHTTPPresetInput, signal?: AbortSignal): Promise<Result<CFXHTTPPreset>>;
   getCoreVersions(): Promise<Result<CoreVersions>>;
   getOfficialCoreVersions(): Promise<Result<OfficialCoreVersions>>;
   installCore(nodeId: string, version: string): Promise<Result<TaskRecord>>;

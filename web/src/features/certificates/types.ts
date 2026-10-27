@@ -54,3 +54,14 @@ export interface DNSRecords {
 export interface DNSUpsertInput {
   record_id?: string; type: 'A' | 'AAAA'; content: string; ttl: number; proxied: boolean;
 }
+
+export interface CFXHTTPPresetInput {
+  hostname_id: string; profile_id: string; inbound_id: string; tag: string; listen: string; port: number;
+  default_outbound_id: string; decryption: string; flow: string; path: string;
+  mode: 'auto' | 'packet-up' | 'stream-up' | 'stream-one';
+  alpn: string[]; min_version: string; max_version: string;
+}
+export interface CFXHTTPPreset {
+  node_id: string; hostname_id: string; profile_id: string; fqdn: string;
+  inbound: Record<string, unknown> & { id: string; tag: string; protocol: 'vless'; transport: Record<string, unknown> };
+}
