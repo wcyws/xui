@@ -5332,7 +5332,7 @@
 | Calls | C01-F54;C01-F51;C06-F01;C01-F29 |
 | State / side effect | 同DB GetHostname/GetProvider→SecretCodec只在私有admission持Bearer；HTTP受理冻结Node/provider/hostname/fqdn/zone/request，原Creator一次建queued Task并由唯一Dispatcher挂接。handler用进程ctx先zone/record检查和持久事实，再官方v6.10.0/maxRetries0一次New/Edit、独立Get；requested/before/mutation/observed/read_at分列。有效写回与读回配对才success/100；明确CF拒绝failed，网络/408/5xx/缺有效回包或写后读回不完整unknown，保已确认mutation和真实CF code/HTTP状态。通用Task终态不增unknown；旧queued/running只process_interrupted/unknown保事实、零重放。token不入Task/日志/HTTP；hostname无DNS镜像，无SSH/Node/证书动作、迁移/retry/rollback。 新建before=null；更新只PATCH content/ttl/proxied，执行前同ID/name/type核对；不选第一条或转换name/type。TTL1 Automatic及代理TTL规范化按云端事实分列。列表用SDK分页并以现WithMiddleware保caller ctx，读取错误不冒空。 |
 | Result / debug | 原Task/phase与安全cloudflare.* code；cf_error_codes/http_status保真实数值或null，无SDK raw/header输出。 |
-| Minimal verification | TestCloudflareDNSProductionChain；正常嵌入SPA/Cancel0POST/exact-ID/survivor/代理/原Task/独立SDK GET/同DB-key新进程及PM不同预封输入，当前仅local协议peer，真实CF边界取唯一任务。 |
+| Minimal verification | TestCloudflareDNSProductionChain本地SDK/Task/SQLite；原Worker与PM不同封存input/新DB-key/本人binary-browser双真实CF窗各8 Task、7完整创建或exact-ID更新/代理成功及1真实HTTP400/CF81058拒绝；Cancel/reopen0POST，全七字段SDK/normal GET/同key回看一致，六own IDs已清/原frt保持/四Controller退出。原SQL直接等式失败保留，继任独立核既有success→succeeded mapper和其它八JSON字段；原件与限制取唯一任务。 |
 | Paths | internal/controller/certificates/dns_types.go;internal/controller/certificates/dns_sdk.go;internal/controller/certificates/dns_tasks.go;internal/controller/httpapi/certificates/handlers.go |
 | Worker task | docs/pm/PM12/workers/cloudflare-dns-records.md |
 
@@ -5349,7 +5349,7 @@
 | Calls | C01-F54;C01-F51;C06-F01;C01-F29 |
 | State / side effect | 同DB GetHostname/GetProvider→SecretCodec只在私有admission持Bearer；HTTP受理冻结Node/provider/hostname/fqdn/zone/request，原Creator一次建queued Task并由唯一Dispatcher挂接。handler用进程ctx先zone/record检查和持久事实，再官方v6.10.0/maxRetries0一次New/Edit、独立Get；requested/before/mutation/observed/read_at分列。有效写回与读回配对才success/100；明确CF拒绝failed，网络/408/5xx/缺有效回包或写后读回不完整unknown，保已确认mutation和真实CF code/HTTP状态。通用Task终态不增unknown；旧queued/running只process_interrupted/unknown保事实、零重放。token不入Task/日志/HTTP；hostname无DNS镜像，无SSH/Node/证书动作、迁移/retry/rollback。 执行前官方Get核同ID/fqdn/A或AAAA；唯一sparse PATCH只有proxied，保type/name/IP及其它字段，实际TTL规范化分列；无UpdateHostname写入。 |
 | Result / debug | 原Task/phase与安全cloudflare.* code；请求/实际代理及TTL分别显示，不推传播或Xray连通。 |
-| Minimal verification | TestCloudflareDNSProductionChain：sparse proxy true/false、明确拒绝/丢回包unknown、已有mutation后读回失败、同key分类零重放；页面与PM独立亲验边界见唯一任务。 |
+| Minimal verification | TestCloudflareDNSProductionChain本地明确拒绝/丢回包或读回失败unknown、保已确认mutation、同key分类零重放；双真实CF窗各对明确第二A exact ID执行sparse proxy true→false，实际TTL规范化与请求分列、survivor/AAAA保持，独立七字段GET/同key回看及own-ID清理已完成。原件和传播/Xray未证边界取唯一任务。 |
 | Paths | internal/controller/certificates/dns_sdk.go;internal/controller/certificates/dns_tasks.go;internal/controller/httpapi/certificates/handlers.go |
 | Worker task | docs/pm/PM12/workers/cloudflare-dns-records.md |
 
@@ -6712,7 +6712,7 @@
 | Calls | C02-F46;C02-F47;C02-F48;C02-F65;C02-F66;C02-F67;C02-F68;C02-F69;C02-F70;C02-F08;C02-F56;C02-F01 |
 | State / side effect | Save只中心，成功清token；无默认真实域名/CA/账号，无独立policy动作；Node/API/卸载generation失效迟到结果。Task手动GET九字段不变，本域只解释冻结safe结果；不把NotAfter/PID/旧success推ready。原TLS控件Save/Compile/显式Push独立。 DNS读取只官方当前事实，new/exact ID明确，非A/AAAA只读；确认展示Node/provider/zone/fqdn/前态/拟改，Cancel零POST，输入/目标/API/unmount失效旧确认和迟到结果。Page持实际POST pending跨API key remount到settle；原证书状态和行为保持，DNS无自动Save/Push/传播成功判断。 |
 | Result / debug | 真实loading/error/notice和历史时间；无secret返回。 |
-| Minimal verification | 正常production浏览器Save/同DB-key新Controller与浏览器纯GET；PM独立真实Task/SSH/CLI/Issue-DNS01-CA→原TLS显式Push→中心离线共享renew→Agent state重启/中心回读；staging与自然due边界取唯一任务。 正常DNS最小证明为DNSRecordsManager组件fixture隔离/settle与PM本人不同预封输入、新DB-key正常embedded SPA/原HTTP/官方SDK local peer、exact-ID/代理/Cancel/安全Task/独立投影及同key新进程零重放；真实CF已由PR2198授权并沿原Worker/PM分时亲验，见本题唯一合同。 |
+| Minimal verification | 正常production浏览器Save/同DB-key新Controller与浏览器纯GET；PM独立真实Task/SSH/CLI/Issue-DNS01-CA→原TLS显式Push→中心离线共享renew→Agent state重启/中心回读；staging与自然due边界取唯一任务。 正常DNS组件fixture验证来源/输入/卸载隔离与实际POST settle；原Worker与PM不同封存input/新DB-key/本人binary-browser完成正常embedded SPA双真实CF窗各8 Task、7完整成功及1真实HTTP400/CF81058拒绝，明确exact-ID地址/TTL/代理、Cancel/reopen0POST、安全Task及SDK/normal GET/同key七字段回看。六own IDs全清/原frt保持/四Controller退出；原Task success→HTTP succeeded来源和直接SQL失败边界取唯一合同。 |
 | Paths | web/src/pages/CertificatesPage.tsx; web/src/features/certificates; web/src/api |
 | Worker task | docs/pm/PM12/workers/node-certificate-autonomy.md;docs/pm/PM12/workers/cloudflare-dns-records.md |
 

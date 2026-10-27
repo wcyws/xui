@@ -24,9 +24,9 @@ node tools/proofs/cloudflare-dns/task-receipt.test.mjs
 
 `task-receipt.test.mjs` 只核浏览器实际调用的收据落盘函数：confirmed create后读回unknown，以及预期duplicate失败却意外成功，两者均在outcome断言抛错前保存安全Task与新ID。该证据是材料局部测试，不能声称上述异常已在真实CF发生。
 
-## 最后依赖：已获准的云端窗口
+## 已完成的云端窗口与原运行入口
 
-PR2198 / current USER_REQUIREMENTS及原用户答复已授权下述两固定名字，decision3003/blocked3020缺输入已解除；以上local证明保当时零CF写的历史。PM12-2192现在管理原Worker先单写/交清、再PM独立窗口，不重复许可。真实token只原受限入口到进程stdin，run cf-token可为/dev/stdin链接，get/cleanup使用--token-file /dev/stdin；不复制原token/key或认证。以下材料只允许固定zone `243ef87eab295c54686e4682ac2e1639` 的两对输入，正常产品不设测试白名单。
+PR2198 / current USER_REQUIREMENTS及原用户答复授权下述两固定名字，PR2200发布通用资源自主使用原则，decision3003/blocked3020缺输入已解除；以上local证明保当时零CF写的历史。原Worker先单写/交清、再PM独立窗口已实际完成，各8 Task/7完整成功及1真实duplicate拒绝，六个confirmed IDs已清理、原frt保持、四个Controller均已退出；继任按署名原件复用，不为接续重跑。真实token只原受限入口到进程stdin，run cf-token可为/dev/stdin链接，get/cleanup使用--token-file /dev/stdin；不复制原token/key或认证。以下保留原运行材料入口，仅限定固定zone `243ef87eab295c54686e4682ac2e1639` 的两对测试输入，正常产品不设测试白名单。
 
 | actor（input.role / --actor） | hostname |
 | --- | --- |
@@ -83,3 +83,5 @@ node tools/proofs/cloudflare-dns/browser.mjs "$PWD/.local/cloudflare-dns/REAL_RU
 该入口只取本run即时持久的own IDs，至多三个不同exact ID；先GET核全部ID/该actor配对name/A或AAAA，再逐个SDK Delete一次，保存已确认删除ID；失败/unknown停止，不重跑全部列表。随后独立GET证明该测试hostname空、保原Task/请求/前态/运行原件，并交清Controller及CF窗口给PM。没有新增DNS传播/证书/Node/服务器矩阵。
 
 本次Worker真实运行原件为assigned `.local/cloudflare-dns/cloud-run-02/`，详见Task末尾“Worker真实Cloudflare结果与控制交清”：8正常POST/原Task中7个完整mutation/Get success，1个明确duplicate真实HTTP400/CF81058拒绝；七字段独立GET一致，同DB-key新process/browser原8 Task保留且零POST，三个confirmed IDs逐项Get/Delete后官方同名空、原frt前后保持、两Controller TERM/wait exit0/端口交清。`cloud-evidence-audit.json`回指实际Task/SQLite/GET/删除原件，DB/key及三截图保留。此为真实API产品链证据，不说明DNS传播或Xray连通；cloud-run-01网络失败、本地peer的403/丢包/旧running分类原件保持各自限制，不覆盖或冒真云段。
+
+PM独立不同封存input/新DB-key/本人binary/browser的真实原件为PM assigned `.local/cloudflare-dns/pm-cloud-run-01/`，同样8 Task、7完整成功及1真实HTTP400/CF81058拒绝、全七字段独立GET/同key回看、Cancel/reopen0POST、三own IDs清理和两进程exit0。原额外SQL直接等式未通过，差异仅七条DB status=success/HTTP=succeeded；继任`successor-status-mapping-verification.json`独立核原源码mapper及其它八个JSON字段保持，不把audit的nine_fields_exact冒作直接SQL相等。准确结论及原件保全取唯一Task。

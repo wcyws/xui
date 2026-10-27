@@ -2,7 +2,7 @@
 
 首次完整冻结 v1，2026-10-26。唯一产品 tracking [#2192](https://github.com/wcyws/xui/issues/2192)，实现/材料任务 [#2194](https://github.com/wcyws/xui/issues/2194)。本文件是唯一 Worker route；普通实现选择由 Worker 自主完成，反证交 PM 原位修订。
 
-当前原Worker及PM各自不同封存input/新DB-key的真实Cloudflare页→Task→官方回读、同key新进程/浏览器回看与own-ID清理原件已核；六个新ID均已回收、两固定名空、原frt保持。PM额外SQLite直接相等比较未通过，却在3c1ad312中误写成通过，已触发同任务交接，具体纠正/差异/接续见文末及assigned .local/cloudflare-dns/current-turn-handback.md。产品PR2196尚未合并、Worker未accept，不把首冻结、授权或checkpoint当accept。
+原Worker及PM各自不同封存input/新DB-key的真实Cloudflare页→Task→官方回读、同key新进程/浏览器回看与own-ID清理原件已核；两窗各8 Task、7成功及1真实HTTP400/CF81058拒绝，六个新ID均已回收、两固定名空、原frt保持。原PM额外SQLite直接相等比较未通过，却在3c1ad312中误写成通过，已由cd2e4577纠正并实际兑现3038同任务交接。可靠继任独立核明存储/runner的success由原HTTP mapper转为succeeded，其余八个JSON字段保持；原SQL直接等式失败原件不撤回。产品PR2196、Worker验收与Role收口的实际状态取原Issue及消息箱，不把首冻结、授权或checkpoint当accept。
 
 ## 结果、职责与本任区间
 
@@ -13,6 +13,10 @@
 Worker 初始 `gpt-6.1-sol/high`：现真实领域/provider/Task 链和官方 SDK 接缝已核，本题是有界的一个完整集成结果，采用默认配置；never/full、自有 capi 环境、原 daemon、独立持久无 fork。PM 保持 sol/max。
 
 Worker work_interval：scope 为本结果全部实现、必要接线与最小运行材料、约定验证和原任务返修；end_condition 为完整实现/材料已交 PM、已获准的本题运行控制交清，另一结果前复议；review_triggers 为关键接口/输入反证、材料或返修明显增长、外部范围/共享路径变化或上下文负担。原任务未完不自动延长会话，按 DELIVERY 三依据有界续任或沿 Worker→PM→SUP 交清，同任务不重建 Issue/PR。
+
+PM3038可靠继任本任区间取原successor-request.json：scope仅同任务接原2192/唯一PR2196，核success→succeeded来源，复用已证双真实云/同key/own-ID清理，完成必要current/catalog、独立终验、唯一Worker验收、产品merge及资源交付；end_condition为本能力产品/文档/Worker/资源责任向稳定SUP完整交清，或先来的具体反证、材料/返修增长及安全交回点复议；review_triggers为source/云段事实反证、产品修改或证明明显增长、路径/资源/目标/单写者/新约束及理解负担变化。承接另一能力前须复议，目标未完不构成无限续任依据。
+
+继任完成来源核对后的上下文恢复反思：原区间、授权d424fe9e、owner及下一接续点未变，本次只续必要文档与本PR验收/Worker和资源收口。连续性收益是刚核的原八条安全Task、mapper与实际调用链直接决定三个catalog验证字段和终验结论，现在交接会重复这项来源与字段对应的必要理解；可靠性依据是3038实际换绑/旧PM归档、本人sol/max、单写者、产品源码与已测binary无差量、双云和清理署名原件、原SQL失败保留及独立mapper证明。仅续到本能力交付；新增产品修订、必要材料/范围增长、事实或控制冲突、不能可靠复述职责时本理由立即失效，沿稳定SUP交清，不延伸到另一能力。
 
 本人/上级消息箱标识 `W12-2194` / `PM12-2192`，唯一消息箱 `/work/xui/.local/role-mailbox/state.sqlite3`。实际创建请求、非空 turn/模型/权限/持久列表和取版回执放 PM assigned `.local/cloudflare-dns/worker-request.json`、`worker-created.json` 与 Worker assigned `.local/cloudflare-dns/worker-ready.json`，不得以请求推断 Active。日常通信完整取 [WORKFLOW 回执与报告](../../../core/CODEX_ROLE_WORKFLOW.md#回执与报告)、管理者操作与必要定向核查；首次真实集成用 checkpoint，整个独立结果交付后 delivered 并自然 final。
 
@@ -54,7 +58,7 @@ kind 为 `cloudflare.dns.upsert` 与 `cloudflare.dns.proxy`，node_id 取 saved 
 
 执行先读 zone/所选目标、保存检查事实，再一次 New/Edit；有效写回后对同ID官方 Get。完整配对写回/读回才 outcome=success、progress100；Cloudflare明确拒绝为failed，读写网络失联/无有效回包、HTTP408/5xx的执行不确定为unknown；写已确认但读回缺失/不匹配时保 mutation 并 unknown，不冒全部成功。前置检查或持久事实保存失败不继续 mutation。CF变化与中心持久失败分别成立，保原Task最后已记录阶段/事实，错误cause包装为安全文本，不输出SDK raw request/error/header或秘密。
 
-原 Task wire/runner succeeded/failed终态不变；领域unknown在payload/phase中保真，不给通用Task伪造新status。Start 原Dispatcher前只对本题旧queued/running分类 unknown/process_interrupted并保已录 requested/before/mutation/observed，不恢复私有admission、不自动再写云端；终态历史只读。退出沿原取消/排空，caller关DB；不重验其它原恢复能力，不新增 migration、retry、rollback、outbox或第二真相来源。
+原 Task 存储/runner终态为success/failed，现HTTP mapper仅把success表示为succeeded、其它status原样返回，九字段DTO的其余八个值（含opaque payload）保持；领域unknown在payload/phase中保真，不给通用Task伪造新status。Start 原Dispatcher前只对本题旧queued/running分类 unknown/process_interrupted并保已录 requested/before/mutation/observed，不恢复私有admission、不自动再写云端；终态历史只读。退出沿原取消/排空，caller关DB；不重验其它原恢复能力，不新增 migration、retry、rollback、outbox或第二真相来源。
 
 ## 精确代码/文档权限与闭环
 
@@ -68,7 +72,7 @@ Worker 单独落代码和本任务材料；PM 单独维护领域/current/catalog
 - `go.mod/go.sum` 仅官方v6.10.0及必要tidwall依赖，不升级其它依赖；`tools/proofs/cloudflare-dns/` 为随结果交的最小可运行材料，不改web/package.json或另建常驻验证框架。
 - 本文件的实际实现/运行材料/限制，Worker assigned `.local/cloudflare-dns/` 原件；秘密仅受限ignored目录，不提交。
 
-PM 的额外授权同 [#2192原件](https://github.com/wcyws/xui/issues/2192)（启动读 SHA256 `8ea77b92562d3148534b977f517b7cd2d3f105d7445c6bbc65cb4277d3c486d2`）：PM12 README；PM16 README仅此页能力；STATUS仅此题能力/剩余；ARCHITECTURE仅原Task/CF链；active CSV/MD 的 F03/F04及确有影响的 C21-F01/F02/F12/F13、C29-F12、C02-F01、C00-F04/F05、C06-F01/F02/F03/F05、C01-F29、C05-F05、C01-F53 实际合同字段；F51/F54仅caller及MD同文，四条真实provider边；API_COMMANDS本题合同与Reference manifest。owner不变，不全目录改写。
+PM 的额外授权取 [#2192原件](https://github.com/wcyws/xui/issues/2192) 对应3001/pm-assignment.md SHA256 `d424fe9e1dea980f88df68b8d9f771b85764500011558f8b6ae5a5e644aef5e8`；最初8ea77版仅为历史，不恢复旧等待或收窄本版授权。允许PM12 README；PM16 README仅此页能力；STATUS仅此题能力/剩余；ARCHITECTURE仅原Task/CF链；active CSV/MD 的 F03/F04及确有影响的 C21-F01/F02/F12/F13、C29-F12、C02-F01、C00-F04/F05、C06-F01/F02/F03/F05、C01-F29、C05-F05、C01-F53 实际合同字段；F51/F54仅caller及MD同文，四条真实provider边；API_COMMANDS本题合同与Reference manifest。owner不变，不全目录改写。
 
 直接边必须配对：F03/F04→原F51/F54、TaskCreate/持久事实；原Runner→F03/F04；HTTP附属consumer→F03/F04；UI只→HTTP。constructor只注入/注册不伪造业务边；不实际调用F05则不加caller。替换 F03/F04→C05-F05 旧计划边及 F04→C01-F53，双方caller/callee同步，SSH/UpdateHostname业务代码不动。越路径/迁移或业务删除先给 PM 具体差异，关键授权/业务冲突沿原链，不把普通局部适配机械当删除审批。
 
@@ -80,9 +84,9 @@ Worker随结果交 `tools/proofs/cloudflare-dns/` 下正常生产 Controller/嵌
 
 PM派前独立预选并封存不同输入：Worker `worker-dns-2192.frt.cc.cd`、A `192.0.2.121→192.0.2.122`/幸存`192.0.2.123`、AAAA `2001:db8::121→::122`、TTL300→600；PM `pm-dns-2192.frt.cc.cd`、A `198.51.100.219→203.0.113.219`/幸存`198.51.100.218`、AAAA `2001:db8:2192::1→::2`、TTL120→900。均明确代理false创建，再对选定记录显式开/关；CF API是否接受与实际TTL由云端回读证明，未测试传播/业务连通。PM用不同 Node/provider/input、自己的新DB/key/process/browser，自构建审整链/spec/source/material再亲跑，不只认可WorkerPASS或重复全部探索。
 
-**外部窗口现已获准（PR2198 / 原用户直接答复）。** 原decision3003与blocked3020的缺输入已解除，原文见 [测试资源自主使用](../../../archive/2026-10-26_USER_TEST_RESOURCE_AUTONOMY.md)、current [USER_REQUIREMENTS](../../../user/USER_REQUIREMENTS.md#文档与事实边界)，已合并 `cef95661f361495ae2d5f36610728957b5a747af`。原profile最初只有frt DNS-01的范围为历史，必要非秘密authority已同步，凭据与权限未改；正常产品仍使用原加密provider。按本文件末节固定zone/two names、每人最多2A1AAAA、封存地址TTL/own exact-ID代理/官方Get/同key回看和清理直接执行，不再重复许可。原frt及其它旧record保全；每窗口fresh固定名已占用则零写精确上报，不换名字或改旧记录。
+**外部窗口授权及已执行范围（PR2198 / 原用户直接答复）。** 原decision3003与blocked3020的缺输入已解除，原文见 [测试资源自主使用](../../../archive/2026-10-26_USER_TEST_RESOURCE_AUTONOMY.md)、current [USER_REQUIREMENTS](../../../user/USER_REQUIREMENTS.md#文档与事实边界)，已合并 `cef95661f361495ae2d5f36610728957b5a747af`。原profile最初只有frt DNS-01的范围为历史，必要非秘密authority已同步，凭据与权限未改；正常产品仍使用原加密provider。原计划固定zone/two names、每人最多2A1AAAA、封存地址TTL/own exact-ID代理/官方Get/同key回看和清理，已按下文兑现，不再重复许可或执行。原frt及其它旧record保全，执行时fresh固定名占用即零写精确上报，不换名字或改旧记录。
 
-独立实现/材料及PM本地亲验已完成。PM管理分时先原Worker、准确交清再PM独立云段；原Token仅受限源到进程stdin，不复制原token/key/认证。保请求、Task/前态、confirmed IDs、unknown及原运行材料，异常不盲重放；清理只自己的confirmed新IDs，不是产品DNS删除功能。
+独立实现/材料、本地亲验及先Worker后PM的分时真实云段均已完成，结果和控制交清见下文。原Token仅受限源到进程stdin，不复制原token/key/认证。保请求、Task/前态、confirmed IDs、unknown及原运行材料；六个confirmed新IDs已清理，没有接续再动云端的理由，清理材料不是产品DNS删除功能。
 
 服务器 `154.36.144.141` 新授权至2026-11-02（具体时刻未给），SSH可达/密钥不变；本能力Controller直接CF不需Node/SSH/ACME/DD/Restore，若确需远端优先该机但不为用机增测试。原两机正常控制、旧DD私料/两树/refs、c002/PM17/bundle不接管。F10/F11绑定/预设、自动发现/同步、证书重验仍后继owner；不承诺代理支持全部Xray传输。
 
@@ -109,7 +113,7 @@ Worker已核冻结v1、OPEN #2194及本任三字段；readiness原件在assigned
 
 本次反思（PM原任务返修指令 pm2192-review-pm-materials-and-pending）：前一本地交清段已到点失效；PM明确在同结果内补前三项材料，后续版本纠正撤回第4项。本次有界续任的连续性收益是前三项直接耦合现有browser/SDK getter/同DB-key原件，避免拆断已审实现与当前材料；原Node重复读已移除。当前owner/allowpaths/封存两输入、原token/profile未读及外部零写仍能与原合同对齐；不递归历史或扩大矩阵。本次局部修订/定向本地亲跑与运行控制已齐，下一接续点仅可review提交交PM，该交清点即使本次理由失效，不沿decision3003无限等待。下一段由PM审/集入本提交并在自己的DB/key/process/browser亲验；真实Cloudflare只在PM明示原用户权限、指定分时窗口并重核区间后接续。若材料/返修继续明显增长、出现共享接口/输入反证或不能可靠承接，则先沿原链交接。本能力整体尚未验收。
 
-## PM独立本地亲验与云端待决
+## PM独立本地亲验与授权前历史
 
 2026-10-26，PM实读Worker原实现 `0d8823dc3f184c1236e4352c7c311e25091ecd40` 与材料返修 `be1815b1e4cc8260d364a2d15b81436dd9078ac7`，在assigned分支分别集为 `cdf07b7816b659dbd526fae9e5e1c9400ea80b64`、`4775ad3e79b00e4cd75d08d1e2cf95c7236e6290`。真实GetHostname/GetProvider/codec、同Task持久/registry/runner、SDK typed/sparse/分页caller ctx及正常Page pending接线已亲核；catalog只补实际调用/对应edge，owner与未调用条目保持。前三项材料补齐固定actor/name输入、getter全投影比较和confirmed create IDs先落盘；先前Page第4项基于旧工作状态的判断已撤回，实际0d源码正确，不增加代码/矩阵。Worker同题运行控制已交清，原profile/token未读且真实CF零写。
 
@@ -117,9 +121,9 @@ PM在自己的 `.local/cloudflare-dns/pm-run-01/` 用派前 `pm-input-plan.json`
 
 本人原件：`pm-build.txt`、`pm-component-test.txt`、`pm-receipt-test.txt`、`pm-tools-build.txt`、`pm-router-test.txt`；定向Go `TestCloudflareDNSProductionChain`、现 `TestBuildRouter`、原组件迟到/settle测试、实际收据函数及原生产构建已通过。`pm-run-01/pm-run-manifest.json`、`pm-evidence-audit.json`、`browser-proof.json`、`task-receipts.json`、`own-record-ids.json`、`independent-sdk-get.json`、`independent-get-comparison.json`、`reopen-proof.json`、`peer-events.jsonl`、实际DB/同key、两进程日志及三截图保留。PM实看正常DNS/Tasks/重开截图、独立核原始安全Task/SQLite与peer写计数；初次审计脚本误写fixture code 9109，按实际HTTP与Task 1004纠正，未改产品或重跑掩盖，见 `pm-audit-expectation-correction.txt`。Controller/peer已TERM/wait，47813/14 fresh无监听。
 
-以上只证明生产产品经本地协议peer的SDK/UI/原Task/SQLite链，不是Cloudflare云端通过。当时真实授权是最后依赖；现PR2198及原用户直接答复已解除该输入。完整亲验/accept仍须分时Worker/PM正常页真实写入/官方读回和自己的confirmed IDs清理，按每窗口fresh/原封计划执行，不写原frt/其它旧record、不增历史矩阵、不再重复询问。
+以上只证明生产产品经本地协议peer的SDK/UI/原Task/SQLite链，不是Cloudflare云端通过。当时真实授权是最后依赖；PR2198及原用户直接答复随后解除该输入。下述固定计划已由分时Worker/PM正常页真实写入/官方读回及各自confirmed IDs清理兑现，不把本地证据改写成云端证据，也不为接续重跑。
 
-### 最后待决的真实外部执行范围
+### 已执行的固定外部计划与派前证据
 
 PM使用原受限入口、官方v6.10.0只读于2026-10-26 14:52:31 UTC重新核zone `243ef87eab295c54686e4682ac2e1639` / `frt.cc.cd`：下表两个exact hostname均为 `records=[]`；原frt唯一A ID `5b00ea510652f535878f92a972d8133a`、`154.36.144.141`、TTL1、proxied=true保持。原件为PM `.local/cloudflare-dns/official-read-fresh.txt` 与 `cloudflare-fresh-before-plan.json`。本题到此真实CF mutation仍为0；每个执行窗口前重读，若已占用则零写精确上报，不修改或换新名字。
 
@@ -128,13 +132,13 @@ PM使用原受限入口、官方v6.10.0只读于2026-10-26 14:52:31 UTC重新核
 | W12-2194 / `worker-dns-2192.frt.cc.cd` | 幸存A `192.0.2.123`；目标A `192.0.2.121`→`192.0.2.122`；AAAA `2001:db8::121`→`2001:db8::122`；TTL300→600 | 初建proxy=false；只所选目标A exact-ID proxy true→false；新建有confirmed creation receipt的至多3 IDs逐项Get核name/type后Delete一次 |
 | PM12-2192 / `pm-dns-2192.frt.cc.cd` | 幸存A `198.51.100.218`；目标A `198.51.100.219`→`203.0.113.219`；AAAA `2001:db8:2192::1`→`2001:db8:2192::2`；TTL120→900 | PM另用新DB-key/本人binary/browser，执行同一正常链；只PM自己的新confirmed IDs回收 |
 
-原用户已明确授权；PM现在给原Worker第一个单写窗口；其正常页创建/更新/代理/原Task/独立官方Get/同DB-key重开及own-ID清理交清后，PM执行第二个窗口并独立亲验。每人先建幸存A，再显式同值New一次核真实拒绝；若意外接受，已知create ID先落盘并停止，不再新增，其总数仍≤2A；原成功/未知及云端现值分别回报，不重试/rollback或猜ID。正常通过时随后建第二A及AAAA，总量最多2A+1AAAA，更新仅第二A/AAAA的exact IDs，proxy只同一目标A；代理TTL规范化按云端事实与请求分列。独立Get逐条核完整投影，重开只回看不注入本地fixture或重建Task。最后只清理本run已确认新ID，再独立exact-name GET证明空及原frt前态保持；清理失败/unknown停止剩余写，保确认收据精确回报，不重跑整个列表。
+原用户明确授权后，PM分配原Worker第一个单写窗口；其正常页创建/更新/代理/原Task/独立官方Get/同DB-key重开及own-ID清理交清后，PM执行第二个窗口并独立亲验。原执行约束为每人先建幸存A，再显式同值New一次核真实拒绝；若意外接受，已知create ID先落盘并停止，不再新增，其总数仍≤2A；原成功/未知及云端现值分别回报，不重试/rollback或猜ID。正常通过时随后建第二A及AAAA，总量最多2A+1AAAA，更新仅第二A/AAAA的exact IDs，proxy只同一目标A；代理TTL规范化按云端事实与请求分列。独立Get逐条核完整投影，重开只回看不注入本地fixture或重建Task。最后只清理本run已确认新ID，再独立exact-name GET证明空及原frt前态保持；清理失败/unknown停止剩余写，保确认收据精确回报，不重跑整个列表。两窗实际完成结果见下文，这一计划不授权接续重复云段。
 
 不把zone token scope扩大为授权。真实token沿原入口在内存/进程stdin消费，不复制原token/key或Codex认证；既有browser材料的run `cf-token` 可为 `/dev/stdin` 符号链接，normal external创建由原入口的受限读取作为其stdin，get/cleanup明确 `--token-file /dev/stdin` 使用同源输入。无本地peer/HTTPS_PROXY/SSL_CERT_FILE污染真实窗口，无VM/SSH/ACME/DD/Restore动作；测试材料两对名字限制不进入正常产品。上述读取/清理入口均为既有官方SDK材料，无新source/owner/DB或删除产品功能。
 
 原用户已直接答复这一具体方案，PR2198/current已发布；decision3003/blocked3020不再是等待。首次冻结/本地集成checkpoint不是技术审批，真实云段通过前仍不报完整accept/merge。
 
-## 当前真实云段接续（2026-10-26）
+## 已完成真实云段及原区间记录（2026-10-26）
 
 PM已完整读最新assignment SHA256 `d424fe9e1dea980f88df68b8d9f771b85764500011558f8b6ae5a5e644aef5e8`，实际集成PR2198为 `725bb9d02b42c0a09beb37adf5936440a94dead1`。原thread/新turn、sol/max never/full、自有capi/cwd-branch、持久无fork及原Worker自然completed/error=null fresh自核，采用SUP给出的同题有界云段区间：完成原Worker云段及PM原封不同input/新DB-key正常页→原Task→官方读回、同key回看与own-ID清理；到第一完整云段/材料控制交清checkpoint复议；真实CF/输入反证、返修/路径/单写者或理解负担变化沿原链最小调整或安全交回。连续性收益为原已审code/input/local/CF前态与新权限逐一对应，可靠性原件在PM `.local/cloudflare-dns/cloud-resume-ready.json`；不以目标未完无限续任。
 
@@ -202,16 +206,16 @@ fresh官方zone/原frt/PM固定名空后，在正常Certificates页保存自己�
 
 PM三个confirmed own IDs：幸存A c985f3b162e1cfa222ca9a3407b0bb38=198.51.100.218/TTL120/false；所选第二A ae354043e7a61640d50e570097a03397从198.51.100.219/TTL120到203.0.113.219/TTL900；AAAA 10b3084c82f4891c08ceeec041304fb1从2001:db8:2192::1/TTL120到::2/TTL900。仅第二A exact ID sparse proxy true→false，官方实际规范TTL1且关闭后仍1，最终A为203.0.113.219/TTL1/false；survivor及AAAA保持。请求、before、mutation、独立observed分别在真实payload，未隐式修TTL。
 
-本人实读八个完整HTTP Task/安全请求；独立官方SDK getter全部七字段=正常页最终列表=同DB/key新Controller/new browser当前列表。旧八个Task在正常页面可回看，reopen0POST/0重放/无fixture row；已亲看dns-page.png（token清空、自己的provider/hostname/三record及真实proxy payload）、tasks-page.png和reopen.png（原Task/持久log/请求与观测）。两Controller PID2977893/2978088均TERM/wait exit0，47812/47813无监听。额外SQLite九字段直接相等比较未通过，不能把它报为通过：16:55:59 UTC只读补原来源取得8行/8收据，差异仅七条status在DB为success、HTTP收据为succeeded，其余字段含opaque payload相同；sqlite-comparison-differences.json保原件，原HTTP映射及这项证明的准确表述交继任核，不改存储/接口或据此重跑云段。
+本人实读八个完整HTTP Task/安全请求；独立官方SDK getter全部七字段=正常页最终列表=同DB/key新Controller/new browser当前列表。旧八个Task在正常页面可回看，reopen0POST/0重放/无fixture row；已亲看dns-page.png（token清空、自己的provider/hostname/三record及真实proxy payload）、tasks-page.png和reopen.png（原Task/持久log/请求与观测）。两Controller PID2977893/2978088均TERM/wait exit0，47812/47813无监听。额外SQLite九字段直接相等比较未通过，不能把它报为通过：16:55:59 UTC只读补原来源取得8行/8收据，差异仅七条status在DB为success、HTTP收据为succeeded，其余八字段含opaque payload的JSON值相同。sqlite-comparison-differences.json保原件；可靠继任已按原runner/存储/HTTP源码独立核明这一映射并复现差异，仅应用既有mapper后的九字段JSON值匹配，不改存储/接口或据此重跑云段。
 
 自己的cleanup先Get核全部own IDs/name/A或AAAA，再每ID Delete一次，三条confirmed删除收据=own creation ledger；官方PM同名空。最后独立原probe核两固定名均空，原frt exact ID5b00ea510652f535878f92a972d8133a/154.36.144.141/TTL1/proxytrue前后完整保持，known remaining/unknown write IDs均[]。Worker与PM合计六个新ID已清理，双方CF写窗口/进程控制均交清，无剩余外部执行条件或测试record回收动作。
 
 完整原件保本人assigned `.local/cloudflare-dns/pm-cloud-run-01/`：run-cloud.py（原材料仅自身actor/run/port及已核进程解析）、cloud-run-manifest.json、pm-cloud-evidence-audit.json、input.json、原controller.db/controller-key、official-preservation-before/after.txt、browser-proof.json、task-receipts.json、own-record-ids.json、independent-sdk-get.json、independent-get-comparison.json、reopen-proof.json、cleanup-receipts.jsonl、official-pm-after-cleanup.json、port-after-stop.txt、两个Controller日志及三截图。input/key/新Node/CF IDs与Worker不同的核对也在audit；DB/key原件只受限本地保留，不进Git/GitHub。正常产品/真实API已亲验，DNS传播、应用/Xray连通不在本题证明范围。
 
-### 首完整真实集成点的区间反思
+### 首完整真实集成点的交接与可靠继任结论
 
-SUP给的本次首真实云段区间现到可审结束点：原Worker完整结果/材料已交，PM独立正常产品/官方读回/same-key/own-ID清理均准确交清，没有在途写或未知ID。当前能力仍缺最终current/catalog证据收口、唯一PR终验/合并及Worker accept/Role交付；这些由原integrating PM拥有，checkpoint不替代accept。
+原首真实云段区间已到可审结束点：Worker完整结果/材料及PM独立正常产品/官方读回/same-key/own-ID清理均交清，没有在途写或未知ID。额外SQLite比较命令exit1后，原PM仍在同一编排中执行3c1ad312文档提交，把未通过的直接比较写成相等，触发DELIVERY交接；cd2e4577准确纠正不取消这一决定。原current-turn-handback.md与3038唯一result保留，可靠继任PM12-2192 thread01a17b01-ea8f-7a61-9c9d-4996c6083676已实际finish换绑，旧PM archive complete，不恢复旧PM验收或merge职责。
 
-本次交接事实：额外SQLite比较命令exit1后，PM仍在同一编排中执行3c1ad312文档提交，把未通过的直接比较写成相等；这符合DELIVERY“误把失败/未核前置当已完成并继续依赖动作”的交接触发。当前PM停止新的验收、合并和实质业务判断，前述有界收口续任建议不再沿用；准确纠正文档、保原请求/差异与真实API/云段原件后，沿直属SUP登记唯一同任务接续，不以补救撤销交接。已验证的API/官方七字段/清理事实保持，失败的额外比较不冒通过，也不推成Cloudflare拒绝或缺授权。
+继任独立读取internal/contracts/task/task.go的StatusSuccess、TaskRunner.RunTask、store/tasks.UpdateStatus/Get与httpapi/tasks.taskResponseFromDomain：runner/SQLite终态success，HTTP仅success→succeeded，另外八字段直接拷贝（opaque payload按JSON值比较）。只读原pm-cloud-run-01的八个已知Task及九个安全列，复现原七条status差异；原SQL直接等式仍false，既有mapper转换后九字段JSON值相同。原audit的nine_fields_exact不作直接SQL相等证明；源码没有为凑等式修改。独立证明为PM assigned .local/cloudflare-dns/successor-status-mapping-verification.json，既有HTTP成功DTO/其它status保持两项测试exit0见successor-status-mapper-test.txt；browser原同key重开逐Task deepEqual、七字段回看及零POST按已签原件复用，不把reopen摘要的整数8伪作Task数组。
 
-接续入口是assigned .local/cloudflare-dns/current-turn-handback.md，原PM12-2192/Worker2194/Issue2192/唯一PR2196/branch保持。继任先按原源码核success→succeeded的HTTP表示与准确证明边界，再完成剩余current/catalog、PR终验/合并与Worker accept/Role资源收口；无必要改代码/迁移、重跑云段或新增历史矩阵。双方已无CF写窗口/残留IDs/Controller进程，Worker原turn自然completed/error=null、delivered未accept；当前PM交回的是原能力，项目沿SUP原职责链继续。
+继任负责本题必要current/catalog、唯一PR终验/产品merge、唯一Worker accept与Role资源交付，按上方本任区间及三项续任依据执行；产品、Worker和归档的实际结果分别取#2192/#2194/#2196及原消息箱。已完成云段无重跑、无剩余外部执行/record回收；原DB/key/输入/两树/refs、c002/PM17/bundle继续原址保全。DNS传播、应用/Xray连通及F10/F11绑定/预设不在本题已证范围，原owner保持，原能力交清后不自动承接另一能力。
