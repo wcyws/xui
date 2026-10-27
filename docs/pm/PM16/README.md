@@ -1,5 +1,9 @@
 # PM16 — Web Application & Operations UI
 
+## 正常 CF XHTTP配置预设 #2201：integrating PM12
+
+完整合同及唯一Worker由[PM12 #2201 Task](../PM12/workers/cfxhttp-preset.md)拥有，PM16永久owner保持。正常Xray读取保存的同Node hostname/明确Profile，核参数后Build完整typed入站、明确Add保完整旧列表，再原Save/同DB-key新Controller-browser回读/原Basic-XHTTP-TLS编辑/完整Compiler；仅本次准备值，未Add/Save不改业务真值。原明确keypair、formsEditKey与局部互斥复用；required ApiClient的Mock仅转原UNAVAILABLE，不给假预设。当前合同已冻结、唯一Worker实现与PM12独立亲验进行中；配置输出、显式Push和CF实际连通分别成立，F10自动绑定仍后继。
+
 ## 当前任务：原 Basic 显式 X25519 VLESS Encryption #2174
 
 唯一 integrating PM16-2174 直属 SUPERVISOR，完整授权、唯一 Worker 和永久 owner 取[本题合同](workers/vless-encryption-generation.md)。原 keypair API/C15-F05 → Basic pending decryption → 原 Submit/Save/同库回读/Compile/显式 Push → 原 native Blob/固定 Core 实际消费；PM已完成获准Cedarwave marker-allow-v2独立完整新随机链，旧2171不充当本题证据。

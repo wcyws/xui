@@ -241,6 +241,16 @@ repositories:
     rejected: per-read uuid, SSH reconnect or changed kernel release alone as reboot proof, writing boot markers, direct QEMU kernel boot as GRUB-default proof, operating-system boot as Core or limit readiness
     verification: fixed Linux and current SSH source read; independent dated Debian12 qcow2 and exact Linux50 deb verified against official SHA512 and SHA256; original pre-dispatch cloud input and verified downloads retained; updated pre-operation caller VM input used actual installed52 and original GRUB default UI, real kernel boot IDs53-to52 and a later same52 boot independently observed through normal System-Task-SSH; old boot at300seconds remained unknown with actual exit0, no replay; full same-boot SystemInfo, canonical Node-state and center preservation proven, no Core or Docker readiness claim
 - id: xray-core
+  cfxhttp_preset_2201_reference:
+    document: docs/pm/PM12/workers/cfxhttp-preset.md
+    reviewed_at: '2026-10-27'
+    commit: 5ca6f4b7d4dc20a881d4330e498892697627ec0c
+    license: MPL-2.0
+    files: [main/commands/all/vlessenc.go, infra/conf/vless.go]
+    units_read: [executeVLESSEnc, generateDotConfig, inbound_users_flow_and_decryption_branch]
+    adopted: existing XUI explicit keypair and native-600s X25519 profile, original typed TLS-XHTTP renderers and complete Compiler
+    rejected: new keygen or CLI dependency, public twin, raw final-JSON preset writer and Core version expansion
+    proof_boundary: saved-source F01 full-list Save-Compile SQLite seam passed; new production UI and independent PM proof are pending, fixed official Core parser acceptance required; no DNS-Issue-Push or CF connectivity claim
   vless_generation_2174_reference:
     document: docs/pm/PM16/workers/vless-encryption-generation.md
     reviewed_at: '2026-10-23'
@@ -274,6 +284,7 @@ repositories:
   - PM08
   - PM10
   - PM11
+  - PM12
   - PM16
   reference_scope:
   - protocol and configuration fields
@@ -399,6 +410,17 @@ repositories:
     code_copied: false
 
 - id: 3x-ui
+  cfxhttp_preset_2201_reference:
+    document: docs/pm/PM12/workers/cfxhttp-preset.md
+    reviewed_at: '2026-10-27'
+    commit: 2730e4d071ae7d05225d44930463fccfa89b630e
+    latest_compared_commit: c621ba9014a6aa21fd7c9ecf45655e44e24ebf13
+    license: GPL-3.0
+    files: [frontend/src/lib/xray/stream-defaults.ts, frontend/src/lib/xray/inbound-tls-defaults.ts, frontend/src/lib/xray/vless-encryption.ts, frontend/src/schemas/protocols/stream/xhttp.ts, frontend/src/schemas/protocols/security/tls.ts]
+    comparison: three complete builder units read at latest; stream difference is XDrive, inbound TLS difference is WS ALPN and MASQUE, VLESS classifier identical; no required XHTTP difference
+    adopted: field facts for explicit XHTTP mode and visible TLS ALPN-version suggestions, preparation before a separate Add-Save; direct XUI saved readers and full typed F01 remain the actual sources
+    rejected: wire-default factories, empty certificate paths, client fingerprint as inbound effect, random identity or quota, copied GPL panel code and fallback
+    code_copied: false
   vless_generation_2174_reference:
     document: docs/pm/PM16/workers/vless-encryption-generation.md
     reviewed_at: '2026-10-23'
@@ -441,6 +463,7 @@ repositories:
   - PM07
   - PM09
   - PM10
+  - PM12
   - PM14
   - PM15
   - PM16
