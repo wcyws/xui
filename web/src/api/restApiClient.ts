@@ -1,4 +1,4 @@
-import type { CFXHTTPPreset, CFXHTTPPresetInput } from '../features/certificates/types';
+import type { CFXHTTPPreset, CFXHTTPPresetInput, HostnameBindingInput } from '../features/certificates/types';
 import type { DNSRecords, DNSUpsertInput } from './types';
 import type { CoreVersions, OfficialCoreVersions } from './types';
 import type { WARPImportInput, WARPParameters } from './types';
@@ -737,6 +737,9 @@ class RestApiClient implements ApiClient {
   }
   readonly kind = 'rest' as const;
 
+  bindHostnameToInbound(nodeId: string, inboundId: string, input: HostnameBindingInput): Promise<Result<NodeDraft>> {
+    return certificateRequest(`${NODES_PATH}/${encodeURIComponent(nodeId)}/inbounds/${encodeURIComponent(inboundId)}/hostname-binding`, 'POST', (v): v is NodeDraft => isNodeDraft(v) && v.node_id === nodeId, input);
+  }
   buildCFXHTTPPreset(nodeId: string, input: CFXHTTPPresetInput, signal?: AbortSignal): Promise<Result<CFXHTTPPreset>> {
     return certificateRequest(`${NODES_PATH}/${encodeURIComponent(nodeId)}/cfxhttp-preset`, 'POST', (v): v is CFXHTTPPreset =>
       isObject(v) && Object.keys(v).length === 5 && v.node_id === nodeId && v.hostname_id === input.hostname_id &&

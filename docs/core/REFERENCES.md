@@ -90,6 +90,12 @@ PM10 实际核 3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e` 的 `internal/we
 
 Xboard `4f48e61a2cbc6db5338872b6bdb45ef954ec1256` 的完整 TrafficResetService/真实 User-Plan 输入与 save/Kernel-ResetTraffic-UserService、时区来源，以及 Remnawave backend `b22970cc88481a7e278b5767721672a18f8b2ada` 的 reset util/day-week-month task/interval/enqueue/processor 已定向比较且 scoped diff 核净；均不复制代码。Xboard MIT、backend package 声明 AGPL-3.0-only；不采用 expiry/系统默认/Carbon 先规范日、GET 副作用/cache/hooks，也不采用进程时区/Monday/偏移分钟/createdAt/BullMQ/Redis。backend 的版本和读取事实单列，不能写成 panel SHA。完整源码单元、采用差异和证明边界取 [唯一合同](../pm/PM10/workers/calendar-auto-cycle.md#固定-reference-与直接移植)。
 
+## 已有 TLS 域名/证书绑定与客户端消费 #2204
+
+PM12 实际读 3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e` 的 `internal/sub/service.go` 完整 resolveInboundAddress/genVlessLink/applyShareTLSParams，并核 latest `c621ba9014a6aa21fd7c9ecf45655e44e24ebf13` 的相同单元：公开连接 authority 与 TLS SNI 分别消费，证书文件不进链接；地址函数未变，相关新增 VLESS encryption/REALITY hybrid 与 TLS cipherSuites 不扩本项目支持范围。Remnawave backend `b22970cc88481a7e278b5767721672a18f8b2ada` 的 HostsEntity/hosts create-update 和 resolveSecurity/resolveFinalServerName/buildResolvedProxyConfig，三文件与 latest `52321390ac4efe04a610811446d87335f1d10a93` 相同；明确 address 与 SNI/配置 Profile 分开。
+
+本题直接复用现 XUI readers、CreateInbound、Patch、Frozen、renderer/exporter；必要适配是同形 typed 公开地址 scalar 与同所选 Frozen 的明确消费，不移植外部代码、地址 fallback、随机/隐式覆盖、Hosts DB、身份或生成体系。3x-ui GPL-3.0、backend AGPL-3.0-only，均未复制代码。完整输入/采用差异与实际函数 diff 原址取 [#2204 Task](../pm/PM12/workers/hostname-binding.md#首接缝与-reference-复用) 和 manifest 本题条目，不改公共 checkout/pin 或用外部来源替换核心合同。
+
 ## 什么时候拉源码
 
 先实际读适用源码；可以在线读取固定版本，也可以使用已核对的本地副本，不强制为每次读取 clone。需要本地定位或验证时再拉取，例如：

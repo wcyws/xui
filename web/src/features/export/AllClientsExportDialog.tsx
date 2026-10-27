@@ -37,7 +37,7 @@ export function AllClientsExportDialog({ clients, version, onRemove, onClear }: 
     <p>Add each saved Client's connections from Export static links. Adding the same Client replaces its request in place.</p>
     {clients.map(client => <article key={client.client_id}>
       <p>{client.client_id} · {client.source ?? 'applied'} · {client.format}</p>
-      <p>{client.selection.map(s => `${s.node_id} / ${s.inbound_id} → ${s.advertised.host}:${s.advertised.port}`).join('; ')}</p>
+      <p>{client.selection.map(s => `${s.node_id} / ${s.inbound_id} → ${s.endpoint_source === 'hostname_binding' ? `Hostname binding (${client.source ?? 'applied'}) · public port ${s.advertised.port}` : `${s.advertised.host}:${s.advertised.port}`}`).join('; ')}</p>
       <button type="button" onClick={() => onRemove(client.client_id)}>Remove {client.client_id} from ZIP</button>
     </article>)}
     <button type="button" disabled={clients.length === 0} onClick={() => setOpen(true)}>Open Client ZIP</button>

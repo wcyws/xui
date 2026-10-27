@@ -66,6 +66,7 @@
 | GET | `/api/v1/certificate-profiles` | C02-F69 | C21-F14 | PM12；[#2127正常入口与wire](#证书正常入口与-node-自治-2127)，本分支已注册/外部整链待验 |
 | POST | `/api/v1/certificate-profiles` | C02-F70 | C21-F05 | PM12；[#2127正常入口与wire](#证书正常入口与-node-自治-2127)，本分支已注册/外部整链待验 |
 | POST | `/api/v1/nodes/{id}/cfxhttp-preset` | C02-F01证书附属handler；无新Function ID | C21-F11 `Service.BuildCFXHTTPPreset`→C12-F01 | integrating PM12 #2201；[完整正常预设合同](#正常-cf-xhttp配置预设-2201)，正常production入口及PM独立关键路径/完整Compile/Core配置接受已通过 |
+| POST | `/api/v1/nodes/{id}/inbounds/{inbound_id}/hostname-binding` | C02-F01证书附属handler；无新Function ID | C21-F10 `BindHostnameToInbound`→原完整列表 C10-F02/Patch | integrating PM12 #2204；[已有TLS明确绑定](#已有-tls-入站域名证书绑定-2204)，同Node saved源/明确服务端条目，保存不Push |
 | POST | `/api/v1/nodes/{id}/system/upgrade` | C02-F49严格mode；C29-F13明确Node/mode/影响确认 | C25-F03原Task/单Dispatcher/认证SSH标准apt | 恰一个required非null string mode=upgrade/dist-upgrade → 原202匹配Node/kind node.system.upgrade的queued九字段Task；重复/unknown/missing/null/类型400，missing404/runtime503/create500。真实退出与dpkg before/after/changes、具名kernel重启提示分列，不改sources/自动索引刷新或重启，exit0不冒所有最新，见[#2035唯一合同](../pm/PM13/workers/system-upgrade.md) |
 | GET | `/api/v1/nodes/{id}/system/kernels` | C02-F50 | C25-F04 | PM13 |
 | POST | `/api/v1/nodes/{id}/system/kernel/install` | C02-F51；C29-F13原列表选择/显式确认 | C25-F05 | PM13；已接准确name/version/architecture → 原202 queued node.kernel.install；真实apt/dpkg及同库Task回看见[#2022](../pm/PM13/workers/kernel-install.md) |
@@ -167,11 +168,13 @@ import的202仅接受；同ID/created_at Task经root排空/换库/重开/全依�
 
 ### C02-F55 静态文件、native JSON与多Client ZIP（#1978/#1982/#1984/#1986/#2171）
 
+[#2204](../pm/PM12/workers/hostname-binding.md)附属 Selection `endpoint_source` 明确绑定消费：省略/`manual`原手填规则保持，`hostname_binding`从同次所选 Frozen.Draft取公开地址/SNI，请求手填 host/server_name 为空/省略、公开 port仍明确。旧 applied缺绑定不借后来 saved/UI/hostname/Profile；缺绑定/非TLS blocked/null artifact，原最终认证/current Binding/A-B/runtime及高级unsupported保持。一次原准备和原 raw/Base64/native/ZIP/Blob字节不变，无新生成器。
+
 [#2171](../pm/PM15/workers/vless-encryption-export.md)扩展原F04的有效VLESS Encryption来源：从所选final服务端decryption派生公开client encryption，原raw/Base64/native/ZIP及Clients同次Blob消费；无wire/router/API变更。none及既有transport/TLS/flow范围、applied Frozen/saved_draft未应用和当前身份/Binding/A-B/unknown保持。无效或不可表示源仍200精确compiled.inbounds[i].settings.decryption的unsupported_parameter/无artifact，不返回server key/seed或原decryption。两固定官方Core消费与新材料只取本题合同，旧证明保持原版本。
 
 [#1986唯一集合/ZIP合同](../pm/PM15/workers/all-clients-export.md)已实现并由PM独立新p2亲验通过，完整产品和Role终态取#1986。附属 POST `/api/v1/subscriptions/export/all-clients` 接受 `{clients: ExportRequest[]}`：非空、精确ClientID唯一，每项原source/格式/同Node selection/native单选与显式端口保持。C02-F55薄适配F07，按序每项原F09一次，不直接F01/共享source。data为 `{clients:[{client_id,entry_name,result:原完整ExportResult}],artifact:ZIP|null}`；自己的artifact=null则entry_name=null，其他原结果保持。全部原artifact可用才有 `xui-all-clients.zip/application/zip/encoding=base64`，内存标准ZIP成功Close再发布，编号目录加原固定filename，每entry字节等于同次原content。任一selected blocked/unsupported仍读全部Client但整包null，mandatory保cause/零整体结果；无跳过/partial。正常Clients临时集合、完整逐Client预览及同次ZIP Blob，Web只解外层Base64一次不另POST或重建内层文件。完整字段/文件名/失效/最小材料及独立新输入只在新任务；下列原单项/source/身份/限制/消费者信任合同不变。
 
-请求 `ExportRequest` 包含精确 `client_id`、`source`（省略为 `applied`，另一个值为 `saved_draft`）、显式 `format=raw/base64/xray_json`、同一个 Node 的非空不同入站 `selection`；每项显式给 `node_id/inbound_id`、`advertised.host/port` 与适用的 `tls.server_name/pin_sha256/reality_short_id`。IDs 不规范化，源/最终 compiled 端口与用户给出的连接入口分开；完整字段、null/省略、支持子集和安全投影取 [共享合同](../pm/PM15/workers/static-links.md)，完整Base64/批量导入合同取 [#1982唯一任务](../pm/PM15/workers/subscription-file-import.md)。单连接native完整例子与pin边界取 [#1984唯一任务](../pm/PM15/workers/xray-client-json.md)，实现与PM独立正常Clients原Blob直接固定Core两marker已通过，精确证据取该任务。仅xray_json要求恰一selection及显式local_socks_port整数1..65535；省略/null/无效端口或零/多选择在provider读取前INVALID_ARGUMENT400，typed非整数/字符串沿API_BAD_JSON400。raw/base64原多选择与source行为保持，不使用额外可解码本地端口。
+请求 `ExportRequest` 包含精确 `client_id`、`source`（省略为 `applied`，另一个值为 `saved_draft`）、显式 `format=raw/base64/xray_json`、同一个 Node 的非空不同入站 `selection`；每项显式给 `node_id/inbound_id` 与 `advertised.port`，manual模式另给 `advertised.host` 与适用的 `tls.server_name/pin_sha256/reality_short_id`，hostname_binding模式按上方明确来源规则。IDs 不规范化，源/最终 compiled 端口与用户给出的连接入口分开；完整字段、null/省略、支持子集和安全投影取 [共享合同](../pm/PM15/workers/static-links.md)，完整Base64/批量导入合同取 [#1982唯一任务](../pm/PM15/workers/subscription-file-import.md)。单连接native完整例子与pin边界取 [#1984唯一任务](../pm/PM15/workers/xray-client-json.md)，实现与PM独立正常Clients原Blob直接固定Core两marker已通过，精确证据取该任务。仅xray_json要求恰一selection及显式local_socks_port整数1..65535；省略/null/无效端口或零/多选择在provider读取前INVALID_ARGUMENT400，typed非整数/字符串沿API_BAD_JSON400。raw/base64原多选择与source行为保持，不使用额外可解码本地端口。
 
 HTTP200 common envelope 的 `data` 为 `ExportResult{rows,artifact}`。每行安全显示 source/原记录与读取时间、最终 listen 与 advertised、身份变化/current Binding/中心 B-A/独立 runtime、`status/reasons/uri`；`ok=true` 仅表示评估完成。一次 F01/source 准备，raw 原 F04，base64经F05调F04一次只包完整列表；xray_json经F06调用原F04一次受限native投影，再F08同结果。全部所选 exportable 才有 artifact：raw `xui-links.txt` 为原 UTF8 URI 顺序/LF/末 LF，base64 `xui-subscription-base64.txt` 为该完整字节的 RFC4648 padded Base64、无外层 BOM/折行/末 LF；媒体类型均 `text/plain; charset=utf-8`。native为xui-xray-client.json/application/json、UTF8完整单loopback SOCKS/唯一proxy对象、两空格缩进和末LF；完整content预览及原Blob。所有格式rows保原URI/诊断，任一 blocked/unsupported 均 artifact=null。页面 Blob 使用此同次 content，不另 POST/前端编码；format及本地端口变化也沿原token 隔离迟到旧结果。exportable 可伴 runtime unknown，不代表 Node 已应用/执行。
 
@@ -539,6 +542,14 @@ commit后HTTP200 common data精确四字段：`node`为原Go-cased `{ID,Alias,Ho
 
 确认显示当前Node/provider/zone/fqdn、new/exact-ID、前态和拟改值，Cancel零POST；目标/API/输入变化及卸载使旧确认/迟到结果失效，pending至POST实际settle禁止重复。原Worker/PM使用不同封存input、新DB-key及本人binary/browser完成正常页双真实CF窗，各8 Task、7完整成功和1真实HTTP400/CF81058拒绝；SDK/normal GET/同key新Controller-browser七字段一致，Cancel/reopen0POST。六个confirmed新IDs全清、两固定名空、原frt/其它旧记录保持、四Controller退出。继任独立核原success→succeeded来源与其余八JSON字段；原SQL直接等式失败保留。本地协议peer故障证据不冒真云，API结果不证明传播/Xray连通，产品/Worker验收与merge取唯一任务/Issue及消息箱。
 
+### 已有 TLS 入站域名/证书绑定 #2204
+
+完整合同、正常界面与最低材料见 [唯一 Task](../pm/PM12/workers/hostname-binding.md)。POST path Node/inbound 是已有目标，body 精确明确选择 `{ "hostname_id": "...", "profile_id": "...", "certificate_index": 0 }`；Index required、非null整数，源必须同 Node且 Profile.HostnameID 匹配，不默认第一 Profile。合法 P0 VLESS RAW/XHTTP/WS/gRPC TLS、HY2 Hysteria2 TLS沿原 validators，None/REALITY/内部Relay不转换。
+
+index<len仅可选Usage空/encipherment的服务端条目，两路径替换保其flags和无关证书；index=len明确追加encipherment条目。F10保存 `advertised_address=FQDN`、`TLS.ServerName=FQDN` 与该明确 Profile的certificate/key文件路径，其他完整配置/空Tag/身份Binding/A-B保持；公开地址不改Listen/Node.Host，入站renderer不输出客户端SNI。现caller-owned TxRunner/GetTx短只读已有Draft结束后，原CreateInbound独立副本恢复原Tag，再原standalone Patch完整Inbounds保存；无跨调用原子性/CAS。
+
+200 common/no-store data 是实际保存后的完整 Draft；input/关联/index错误400 INVALID_ARGUMENT，原JSON错误API_BAD_JSON，真实缺源404、缺装配503、原保存失败code/cause沿common mapper，无伪成功/Task/签发/Push。正常 UI预览/Cancel零POST/确认保存，原同DB-key重开与Compile消费服务端证书；客户端在原export Selection明确 `endpoint_source=hostname_binding` 从同一次所选source取地址/SNI、端口仍本次明确，见上方导出合同。
+
 ### 正常 CF XHTTP配置预设 #2201
 
 完整输入输出、精确路径与最小材料只见[#2201唯一Task](../pm/PM12/workers/cfxhttp-preset.md)。本API组合真实保存来源并返回独立typed值，正常Xray明确Add、原Save与Compile为后续独立动作；正常production入口、Worker/PM不同封存输入独立关键路径、完整Compile和固定Core配置接受已通过，准确产品/Role收口取原Task/tracking。
@@ -548,7 +559,7 @@ commit后HTTP200 common data精确四字段：`node`为原Go-cased `{ID,Alias,Ho
 - 200原common/no-store/request_id，data精确 `{node_id,hostname_id,profile_id,fqdn,inbound}`。inbound为完整 `drafts.InboundConfig`：VLESS协议参数、XHTTP Host为保存fqdn、Path/Mode、TLS ALPN/min/max及所选Profile certificate/key文件路径与encipherment用法。直接调用F01/typed转换，不返回单元素Patch或最终Xray JSON；Profile路径为本次配置值，不自动跟随同步或伪造ProfileRefs。
 - 明确Add只向当前完整local inbounds尾追加该值，保旧对象及其它三组；原Save按changed groups提交，有inbounds差量时提交完整列表Patch，原no-op Save发送`{}`仍Version+1。身份及Binding由原Clients明确保存，原Basic/XHTTP/TLS继续编辑；同DB-key新Controller/browser和原完整Compile消费保存值。
 
-必要输入/关联错误沿CodeInvalid→400 INVALID_ARGUMENT，JSON类型/格式保API_BAD_JSON，缺保存源404 NOT_FOUND、未装配服务503 UNAVAILABLE，真实reader/keypair错误保原code/request_id。Build不写Draft/身份/Binding/Task、不发DNS/Issue/Renew/SSH/Save/Compile/Push；Cancel/来源切换保原local并使旧结果失效。用户仍须在原Certificates明确DNS/proxy与证书签发安装、Clients关联身份、Save/Compile、部署页显式Push及独立检查CF实际连通；配置接受不确认上述运行事实。F10已有入站自动绑定仍独立。
+必要输入/关联错误沿CodeInvalid→400 INVALID_ARGUMENT，JSON类型/格式保API_BAD_JSON，缺保存源404 NOT_FOUND、未装配服务503 UNAVAILABLE，真实reader/keypair错误保原code/request_id。Build不写Draft/身份/Binding/Task、不发DNS/Issue/Renew/SSH/Save/Compile/Push；Cancel/来源切换保原local并使旧结果失效。用户仍须在原Certificates明确DNS/proxy与证书签发安装、Clients关联身份、Save/Compile、部署页显式Push及独立检查CF实际连通；配置接受不确认上述运行事实。F10 已有 TLS 明确绑定由 #2204 独立承接。
 
 ### 证书正常入口与 Node 自治 #2127
 

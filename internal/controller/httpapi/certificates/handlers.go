@@ -11,7 +11,7 @@ import (
 
 func NewHandler(service *domain.Service, action string) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		if action == "cfxhttp-preset" {
+		if action == "cfxhttp-preset" || action == "hostname-binding" {
 			w.Header().Set("Cache-Control", "no-store")
 		}
 		if service == nil {
@@ -21,6 +21,12 @@ func NewHandler(service *domain.Service, action string) http.Handler {
 		var out any
 		var err error
 		switch action {
+		case "hostname-binding":
+			var in domain.HostnameBindingInput
+			err = common.DecodeJSON(r, &in)
+			if err == nil {
+				out, err = service.BindHostnameToInbound(r.Context(), r.PathValue("id"), r.PathValue("inbound_id"), in)
+			}
 		case "cfxhttp-preset":
 			var in domain.CFXHTTPPresetInput
 			err = common.DecodeJSON(r, &in)

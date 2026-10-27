@@ -1,4 +1,4 @@
-# 静态链接共享合同与两P0 raw原证明 — #1978/#1982/#1984/#1986/#2171
+# 静态链接共享合同与两P0 raw原证明 — #1978/#1982/#1984/#1986/#2171/#2204
 
 [PM15 current](../README.md) · [唯一产品Issue](https://github.com/wcyws/xui/issues/1978)
 
@@ -63,6 +63,10 @@ source省略默认applied，另一个显式值仅saved_draft；format显式raw/b
 任一selected blocked/unsupported则所有格式均artifact=null，不给partial；mandatory错误保原cause/零结果。F04原raw artifact为 `{filename:"xui-links.txt",media_type:"text/plain; charset=utf-8",content:"..."}`，UTF8每URI一行、LF、末尾恰一个LF，无BOM/JSON/ZIP/其他认证。F05仅把该完整content按标准RFC4648 padded Base64包装，filename为`xui-subscription-base64.txt`，媒体类型相同，无外层BOM/折行/末LF；解码字节含原顺序/末LF。rows原URI/诊断不改，页面直接Blob同次artifact.content，下载不再POST或前端编码。完整格式例子、原批量持久导入与消费者限制取[#1982任务](subscription-file-import.md)。 xray_json恰一selection、显式local_socks_port整数1..65535；缺失/null/越界/零或多选择在读取前INVALID_ARGUMENT400。raw/base64多选和额外可解码端口不影响旧行为。native artifact=xui-xray-client.json/application/json、完整UTF8单配置/两空格缩进/末LF，完整content预览/原Blob，无第二POST或前端JSON重建；精确映射/error/native信任边界和PM独立新p2两原文件Core/marker证据取#1984任务，原renderer/source/限制子集保持。
 
 ## 真provider与source
+
+[#2204 完整绑定合同](../../PM12/workers/hostname-binding.md)增加原 Selection 的可选 `endpoint_source`：省略/`manual` 原手填 host/SNI规则保持；`hostname_binding` 是明确从所选 source 消费 typed 绑定值，请求手填 host/server_name 为空或省略，非空混源拒绝。公开 `advertised.port` 仍明确1..65535，原 pin 是独立客户端输入。上述 TLS/REALITY 必须显式 SNI 的原规则适用于手填模式；绑定模式的 TLS SNI 由同一次 Frozen.Draft 明确字段提供。
+
+绑定模式只在原 F01 准备中从所选 Frozen.Draft 的同 inbound_id 读 `advertised_address` 和 TLS.ServerName，同一 Frozen.Compiled 的 final/member仍提供认证、协议/TLS和原限制。applied 缺旧绑定值不借当前 Draft/UI/hostname/Profile或 Node.Host；缺绑定或 final/typed 非TLS明确 blocked/artifact=null。原 raw/Base64/native/ZIP全部消费同次 PreparedEndpoint，原 renderer 高级 unsupported、身份/current Binding/A-B/runtime规则保持；服务端证书文件不进客户端链接、不推客户端信任。此更新由 integrating PM12 在同一 #2204 产品 PR 集成，原 accepted 网络/批量导入证明保其原版本，不重验。
 
 F01读取当前 `store/clients.Repository.Get`（PM04 C01-F12）、`traffic.ClientNodeReader.ListClientNodes`（PM10 C09-F07，原F19/F05分离读）、B `GetClientEligibility(ctx,id,now)`、A `PolicyService.GetNodePolicy`，source Frozen及下面薄observation。F07保disabled/NodeID排序及水位nil/零，水位不是B cycle/资格/Node执行；不要直接再F05读ledger。
 

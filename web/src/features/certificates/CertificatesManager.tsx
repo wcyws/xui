@@ -6,6 +6,7 @@ import type { ApiClient, ApiError, NodeSummary, TaskRecord } from '../../api';
 import { ErrorBlock, PageHeader, Spinner } from '../../components';
 import type { CloudflareProvider, CertificateHostname, CertificateProfile, CertificateStatus, CertificateOperation } from './types';
 import { DNSRecordsManager } from './DNSRecordsManager';
+import { HostnameBindingEditor } from './HostnameBindingEditor';
 
 function Operation({ title, value }: { title: string; value: CertificateOperation | null }) {
   return <section aria-label={title}><h4>{title}</h4>{value ? <>
@@ -23,7 +24,7 @@ function Operation({ title, value }: { title: string; value: CertificateOperatio
   </> : <p>Not obtained.</p>}</section>;
 }
 
-export function CertificatesManager({ client, dnsRequestPending = false, onDNSRequestPending }: { client: ApiClient; dnsRequestPending?: boolean; onDNSRequestPending?: (pending: boolean) => void }) {
+export function CertificatesManager({ client, dnsRequestPending = false, onDNSRequestPending, bindingRequestPending = false, onBindingRequestPending }: { client: ApiClient; dnsRequestPending?: boolean; onDNSRequestPending?: (pending: boolean) => void; bindingRequestPending?: boolean; onBindingRequestPending: (pending: boolean) => void }) {
   const [nodes, setNodes] = useState<NodeSummary[]>([]);
   const [providers, setProviders] = useState<CloudflareProvider[]>([]);
   const [hostnames, setHostnames] = useState<CertificateHostname[]>([]);
@@ -111,7 +112,7 @@ export function CertificatesManager({ client, dnsRequestPending = false, onDNSRe
     {error && <ErrorBlock error={error} />}
     {notice && <p role="status">{notice}</p>}
     {pending && <Spinner label={pending} />}
-    <div className="node-onboarding"><fieldset disabled={!!pending}>
+    <div className="node-onboarding"><fieldset disabled={!!pending || bindingRequestPending}>
       <button onClick={() => void reload()}>Reload saved configuration</button>
       <label>Target Node<select aria-label="Target Node" value={node} onChange={e => { generation.current++; setNode(e.target.value); setHostname(''); setProfile(''); setFacts(null); setTask(null); setNotice(''); setError(null); }}>
         <option value="">Choose a Node</option>{nodes.map(n => <option key={n.id} value={n.id}>{n.alias} ({n.id})</option>)}
@@ -161,5 +162,6 @@ export function CertificatesManager({ client, dnsRequestPending = false, onDNSRe
       </section>
     </fieldset></div>
     <DNSRecordsManager client={client} nodeId={node} nodes={nodes} providers={providers} hostnames={hostnames} requestPending={dnsRequestPending} onRequestPending={onDNSRequestPending} />
+    <HostnameBindingEditor client={client} nodeId={node} hostnames={hostnames} profiles={profiles} requestPending={bindingRequestPending} onRequestPending={onBindingRequestPending} />
   </>;
 }

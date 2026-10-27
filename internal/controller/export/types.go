@@ -14,10 +14,11 @@ type ExportRequest struct {
 	Selection      []Selection `json:"selection"`
 }
 type Selection struct {
-	NodeID     string     `json:"node_id"`
-	InboundID  string     `json:"inbound_id"`
-	Advertised Advertised `json:"advertised"`
-	TLS        TLSInput   `json:"tls"`
+	NodeID         string     `json:"node_id"`
+	InboundID      string     `json:"inbound_id"`
+	EndpointSource string     `json:"endpoint_source,omitempty"`
+	Advertised     Advertised `json:"advertised"`
+	TLS            TLSInput   `json:"tls"`
 }
 type Advertised struct {
 	Host string `json:"host"`
