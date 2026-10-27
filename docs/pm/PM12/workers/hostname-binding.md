@@ -216,3 +216,11 @@ Worker 的 `handoff.json`、`README.md`、`prepare.go`、`run.mjs`、`input.json
 复用63快照的真实F10/handler/root/UI/Frozen消费；新增正常生产路由五合法TLS目标/index presence/common错误与真实保存失败测试、组件Cancel/append/失效/迟到结果/原手填/同Blob及ZIP请求失效检查。六Go包除首次新增HTTP测试探针未提供SPA的失败外均通过，该探针补实际SPA后HTTP包通过；组件初次探针使用错Node/未定义signal已按实际REST签名修正，后来两次通过。失败日志原件保留，不改产品语义。ZIP请求摘要现在明确hostname_binding模式、所选source和public port，不从空manual host或当前Draft拼地址。
 
 新材料仅在本树受限`.local/hostname-binding/material-rev3/`：独立正常XHTTP+HY2合法Tag与独立exact version=2协议对象、另版空Tagcase、复制适配原prepare/run及字面expected/README/hash；支持PM两个rev3输入/预期和新runRoot，不改原材料。正常完整生产运行与空Tag运行仍待执行；原63/PM seam不冒产品验收，compiler/身份未改，无外部云/VM/Push。首次完整正常集成按本任区间checkpoint与三依据复核。
+
+本次上下文恢复复核：仍在原正常集成checkpoint之前，正常新run已完成两阶段绑定保存、独立Controller/browser同库回读和原CompileFrozen的readonly applied fixture，未完成正常编辑Compile/Blob/ZIP。连续性收益是当前sealed runner、页面与同源快照的具体执行链可直接核折叠组探针并继续，立即交接会拆断这条尚未收齐的consumer证据；可靠依据是当前576a完整合同/allowlist和两case封存未变，compiler/identity未改，空Tag旧样例仍仅作保值而不作正常Compile输入，失败明确是原UI折叠组未展开。决定仅有界续到首次完整正常checkpoint，或探针之外的新关键语义/owner-path反证、返修明显增长时提前交回；不以未完自动滚动。失败worker-normal-1原件与当前无残留题内写者保留。
+
+### 首完整正常集成 checkpoint 与本任有界接续
+
+material-rev3/runs/worker-normal-4/result.json 真实passed：三独立Controller PID/browser，同DB/key原界面保存/重开/再绑定/编辑/原Compile；XHTTP+HY2的applied与saved_draft raw、base64、两个native及正常二Client ZIP均实际下载，同次artifact原字节一致，读侧保原其他表，真实SQLite保存失败500且原Draft/确认保状态。只读applied fixture来源于原CompileFrozen/revision，不冒Push/Node运行。前三个失败run保原：折叠组未展开、native探针误用旧vnext/servers结构、ZIP添加中reload丢本地集合；仅另版runner探针修正，字面输入/预期与产品语义未改。进程closure-audit.json核三Controller已退出，无本题runner/browser写者。必要API五合法TLS目标/mandatory index/common错误/失败、组件Cancel/失效/迟到/同Blob与ZIP模式摘要，以及原保存/export回归和生产Web build已通过，失败与通过日志均原址保留。独立空Tag新版case尚未运行，PM独立验收/产品集成/merge均未进行。
+
+本任区间/触发：首次完整正常集成checkpoint，原完整Task仍缺独立空Tagcase和最终材料交清。决定有界续到这一个封存拒绝case与最终交付，不扩第二能力；连续性收益是相同已验证入口/同库重开保值与原Compile路径可以直接运行已另版封存的空Tag支线，立即交接会重复这一具体runner和原错误契约核对；可靠依据是当前576a合同/allowlist和四literal seal未变，正常成功与三个探针失败边界清楚，compiler/身份未改、无旧空Tag正常成功前提、实际全部正常Controller已退出。明确失效点为一次空Tagcase及README/hash/代码/原件控制权真实交PM后的delivered/final；若该支线发生新语义/owner-path反证、证明返修明显增长或上下文不可靠，立即沿原同任务链交回，不再滚动续任。本checkpoint同步向直属PM提交反思，不以普通ack作审批；PM进入独立全能力验收须由稳定SUP决定其扩段。
