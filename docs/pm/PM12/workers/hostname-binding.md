@@ -1,10 +1,10 @@
-# 已有 TLS 入站域名、证书绑定与同源客户端导出（正常材料前提反证，完整能力未交付）
+# 已有 TLS 入站域名、证书绑定与同源客户端导出（正常材料前提已纠正，完整能力未交付）
 
 能力 tracking：[PM12 #2204](https://github.com/wcyws/xui/issues/2204)。唯一 integrating PM：PM12-2204，直属 SUPERVISOR。唯一 Worker 任务 [#2205](https://github.com/wcyws/xui/issues/2205)，thread 与实际提交在正式创建后原位补录。永久领域 owner 与 Function ID 不变。产品分支 `codex/pm12-hostname-binding-2204`，基线 `a3830b4c1f6dd6fce62fb80bd07babb033fc7dd1`。本任务整体覆盖保存、回读、Compile、正常客户端消费和必要材料，不以首 checkpoint 代表交付。
 
 唯一产品 [PR #2206](https://github.com/wcyws/xui/pull/2206)。正式 W12-2205 已从修正版 `17abe80973bf68cd3b4d1c614c56129f51341d5f` 创建 detached tree `/work/xui/.worktrees/w12-hostname-binding-2205`：thread `01a17bd4-bd9a-7f92-8526-b9f18d4cbcfb`、非空 turn `01a17bd4-bde3-7562-ae9a-f9be53d2ee73`，实际 sol/high、never/full、可见 cwd/非 ephemeral与原turn_context已核；Worker实际fetch/read/integrate修正版回执已得。创建请求/结果与PM启动核验只引用 PM `.local/hostname-binding/worker-request.json`、`worker-result.json`、`worker-startup-audit.json`，Worker自己 `startup.json`；实现、PM接受和归档尚未由此成立。
 
-当前状态：首冻结的正常材料前提已被实际调用反证，下文 PM rev2/Worker 空 Tag 的正常 Compile 路径须由可靠继任先核并纠正，不能作为合法 P0 运行前提继续依赖。保存保留原 Tag 的合同仍须遵守；它不证明空 Tag 可编译。W12-2205 已安全交回且原 turn 自然 completed/error=null，完整能力未 delivered/accepted，产品 PR 仍为 Draft。具体原合同、失败原件、交回成果与下一接续点见末尾“本次反证与安全交回”。
+当前状态：PM3078 唯一同任务继任已实际接手并完整独立核 spec/原链，明确纠正正常材料前提：正常 Compile 输入必须有合法 Tag，HY2 必须显式提供独立 `protocol_config:{"version":2}`；空 Tag 另行验证保存保值及原 Compile 拒绝零产物。PM rev3 两个独立 case 已另版封存，旧版及失败不改，尚未亲跑或声称正常完整集成。原 W12-2205 已安全交回且原 turn 自然 completed/error=null，沿原3074安排唯一同任务继任，完整能力未 delivered/accepted，产品 PR2206 仍为 Draft。保存保原 Tag 的合同及 compiler/身份边界不变，具体版本和本任接续点见下方材料段与末尾当前继任区间。
 
 ## 适用合同与完整结果
 
@@ -115,9 +115,11 @@ Worker 仅自己的 detached worktree 单写代码与该树 Task 结果段；PM 
 
 Worker 的两实际协议分支使用 VLESS XHTTP + TLS 和 HY2 Hysteria2 + TLS(h3)，不同 hostname/明确第二 Profile/服务端条目与追加条目，至少一次保无关证书 flags/其他组；原 unsupported 高级成员按原结果检查即可，不重跑所有旧字段/历史矩阵。saved→旧不可变 revision fixture→再次绑定新 hostname/Profile 后分别 applied/saved 导出证明没有混源，旧手填不同 host/SNI/公开端口保持；missing binding、非法 Profile 或非服务端条目及一次真实保存失败证明状态不被假改。
 
-PM 派前封存自己不同的输入和字面预期在 PM `.local/hostname-binding/pm-input-rev2.json`、`pm-expected-rev2.json`：VLESS WS + TLS 和 HY2 Hysteria2 + TLS，其中已有 WS 目标 Tag 为空，仍使用相同两协议最小链；不同于 Worker 的 Node/Client/域名/Profile/路径/端口/配置值。Worker 至少一个已有 TLS 目标也保空 Tag，测试及正常材料核原值保留。PM 先独立对照 spec/diff/真实 source、脚本断言及失败边界，再亲跑 Worker 材料，使用自己的 DB/key、新 Controller PID/独立浏览器和正常上述链；至少 raw 两分支、一次 base64/native 和正常集合/ZIP保消费新模式与原字节。无需 VM/CF/DNS/ACME/网络或旧 #2201 runner，不以 test PASS 文本代替观察。
+PM 的有效正常独立输入/字面预期为 PM `.local/hostname-binding/pm-input-rev3.json`、`pm-expected-rev3.json`：VLESS WS + TLS 和 HY2 Hysteria2 + TLS，所有原编译所需 Tag 合法，HY2 另有明确 `protocol_config:{"version":2}`；仍不同于 Worker 的 XHTTP+HY2、Node/Client/域名/Profile/路径/端口/配置值。绑定前已有合法 Tag，保存后精确保持原值，不能由 runner、F10、preview 或 compiler 隐式补 Tag/协议对象。PM 先独立对照 spec/diff/真实 source、脚本断言及失败边界，再亲跑 Worker 材料，使用自己的 DB/key、新 Controller PID/独立浏览器和正常上述链；至少 raw 两分支、一次 base64/native 和正常集合/ZIP保消费新模式与原字节。无需 VM/CF/DNS/ACME/网络或旧 #2201 runner，不以 test PASS 文本代替观察。
 
-首派前封存 PM input `5b43c604c877aee2f6aaf92c649265d57e70ed3ccf40fe26c4d3e0b445f45e24`、expected `c2e1a18eb27234f18f510fc5f6904a463cb3e8965dfd373328ac1c806b238a17` 与原 `pm-input-seal.json` 完整保留。根据 `sup2204-firstfreeze3067-correction`，创建 Worker 前发布上述 rev2，只把 WS 已有 Tag 明确设空并补字面保值预期，当前 seal 在 `pm-input-seal-rev2.json`，不覆盖旧输入或扩大矩阵。runner 参数为 input/expected/独立运行目录，采用该文件的明确 Node/clients/源/Profile/完整 document/绑定两次/导出参数 schema；Worker 自选不同业务值的同形输入，不拿 PM 输入当自己的验收。CF token 只是在正常源保存流程中使用的本地 opaque fixture，未验证或用于外部 API；不声称 CF 成功。
+空 Tag 保值不取消：Worker 用另版独立 case 验证正常绑定保存/同库回读完整保原空 Tag，随后原 Compile 明确拒绝且零产物；不要求该不合法编译输入完成正常 source/Blob/ZIP。PM 对应输入/字面预期为 `pm-input-empty-tag-rev3.json`、`pm-expected-empty-tag-rev3.json`，只在正常 rev3 上明确令 WS Tag 为空并另标 fixture_id；预期是 `compiler.CompileInbounds` 的 `xray.compiler.inbounds_invalid`、精确 `inbound_id=pm12-ws`/`inbound tag is empty`、零 compiled 结果且不创建 immutable revision。Worker 必须同时交这两个明确 case 的必要可运行入口，不暗修输入、不改 oracle、加 tag fallback 或放宽 compiler/身份。
+
+首派前封存 PM input `5b43c604c877aee2f6aaf92c649265d57e70ed3ccf40fe26c4d3e0b445f45e24`、expected `c2e1a18eb27234f18f510fc5f6904a463cb3e8965dfd373328ac1c806b238a17` 与原 `pm-input-seal.json` 完整保留。原 rev2 根据 `sup2204-firstfreeze3067-correction` 只设 WS 空 Tag/保值预期，其 input/expected/seal 原件继续保留，但空 Tag 与遗漏 HY2 协议对象已使它失去正常 Compile fixture 前提；不得再用它要求正常成功。rev3 正常业务输入相对 rev2 仅恢复 v1 已有明确 `pm12-ws-tag`、补 HY2 协议对象，预期仅相应改字面 Tag/保值项，fixture_id 标记新版本，其他地址/SNI/证书/完整配置/认证/端口/source/文件预期保持。另版空 Tag 支线只断言保存保值和原拒绝。四项 hash 与旧六项保全 hash 见 `pm-input-seal-rev3.json`，差量依据见 `pm-input-rev3-delta.md`，均未运行。runner 参数仍为明确 input/expected/独立运行目录，采用该文件的 Node/clients/源/Profile/完整 document/绑定/导出参数，Worker 自选不同业务值的同形另版输入，不拿 PM 输入当自己的验收。CF token 只是在正常源保存流程中使用的本地 opaque fixture，未验证或用于外部 API；不声称 CF 成功。
 
 若证明入口必须新增/大改，按 DELIVERY 判断合同遗漏/Worker 缺材料/PM 自身探针错误；前两项由同一未验收 Worker 原位补交，PM 不先 accepted 后另开长期验证实现。
 
@@ -129,7 +131,7 @@ CSV 与镜像同义更新限 C21-F10、C10-F02/F06、C12-F01、C24-F01/F09、C29
 
 按真实直接调用增加且不重复以下边：C02-F01→C21-F10；C21-F10→C01-F07/C01-F54/C01-F56/C01-F21/C14-F03/C15-F02/C12-F01/C10-F02。C29-F12→C02-F01 是现 UI/API 附属链，核已有边不重复；不把 Web→Go service 或 constructor 注入列为直接业务调用。C24-F01 内对同次 Frozen 的元数据消费仅更新合同，不另造 reader/传递边；原 C24-F09→C24-F01、F01→C10-F06 和所有原 renderer/export 边保持。
 
-## 本任区间、续任与收口
+## 原 PM 区间、续任与收口
 
 PM 首动作核对创建请求/结果与原用户任务，三字段一致，启动自证在 PM `.local/hostname-binding/pm-startup.json`。完整原区间为：
 
@@ -155,7 +157,7 @@ PM 按首冻结、Worker 真实集成、PM 独立能力集成 checkpoint 报告�
 
 秘密与所有 DB/key/input/run 只在各自 mode700/600 的 `.local/hostname-binding/` 原址；同目录保失败和成功，不逐层打包。无必要新增云/VM；现通用资源授权按 current 全文适用。c002、PM17、旧 CF-DD、#2201 两树的 DB-key/input/run/bundle/指定 refs/正常 Agent-Core 全保留；archive/writer=null 不授权删除或证明 VM idle。本题 Worker detached tree 只有实际无在途 writer、必要材料 custody/引用与验收交清后按 GITHUB/WORKFLOW 精确收口，不删除本 PM assigned 树。
 
-## 本次反证与安全交回
+## PM3078 原反证与安全交回（原件保留）
 
 本任区间未扩大，完整 #2204 目标不变。原有续任依据的提前失效点已发生：Worker 首正常材料出现真实 Compile 反证，PM 发现首冻结混淆了“F10 不改原 Tag”与“空 Tag 是合法编译输入”。`CONFIG_FIELDS.md` 的 P0 入站合同明确“缺所需身份/tag 或矛盾对应失败且零产物”；原 `internal/xraymodel/compiler/inbounds.go` 的 `validateInboundIdentity` 在 Tag 为空时直接返回 `xray.compiler.inbounds_invalid`。Worker `runs/w12-3/freeze-22.log` 是实际失败原件，保存/Cancel/完整保值成功不能替代 Compile/source/Blob/ZIP 验收。不得据此声称必须增加 runtime Tag fallback、改变原身份 Binding 或拓宽原 compiler owner。
 
@@ -166,3 +168,17 @@ PM 按首冻结、Worker 真实集成、PM 独立能力集成 checkpoint 报告�
 Worker 原交接决定为 mailbox3074，未创建继任、未验收。安全快照为 `63d32d30ca14eea5a3a61c21226decd712daeefd`，冻结 `17abe809` 为祖先，detached tree 干净；原 thread `01a17bd4-bd9a-7f92-8526-b9f18d4cbcfb`/turn `01a17bd4-bde3-7562-ae9a-f9be53d2ee73` 于本次 fresh 核验为 idle、completed、error=null，实际 sol/high，未将自然终态当交付。Worker 代码尚未集成产品分支，正常保存/Cancel/保值、六包 Go/Web build/export 单测为 Worker 已报结果；PM 尚未独立亲验这些新实现。完整 Compile、关闭重开、两来源正常 Blob/ZIP 与 PM 产品验收/merge 仍待完成。
 
 Worker 的 `handoff.json`、`README.md`、`prepare.go`、`run.mjs`、`input.json`、`expected.json` 与每次失败/成功原件，均保留在 `/work/xui/.worktrees/w12-hostname-binding-2205/.local/hostname-binding/` 原址；PM 首接缝/Reference/封存输入及本次原请求和移交只在自己 `.local/hostname-binding/`。catalog/current 的已写但尚未发布集成草稿与其精确 diff、当前 Git 状态，以及现有请求/进程/端口和控制权事实，统一在 PM `/work/xui/.worktrees/pm12-hostname-binding-2204/.local/hostname-binding/pm-handover.md` 原址注明，不把草稿当接受结果。子链创建/换绑/归档/资源收口由唯一 PM 继任负责，SUP 不越级管理 Worker；原两树与 daemon 保留，无新增云/VM，不删除业务代码或保全材料。完整正常 Compile、关闭重开、同源 export/Blob/ZIP、PM 独立亲验与 merge 均仍未完成。
+
+## 当前 PM3078 唯一继任区间与下一接续点
+
+正式 PM12-2204 已沿 SUP 唯一 result 换绑为 `01a17bf3-395c-7971-adc5-76f302e6a8b0`，parent 仍为稳定 SUPERVISOR；原 PM 已归档，3078/接管报告3084已由 SUP 本人处理。原 Worker3074决定不取消，原 detached 快照与受限材料保全、尚未集成产品，由本 PM 独占管理唯一同任务继任；SUP 不联系或验收 Worker。当前创建者明确的本任三字段为：
+
+```json
+{
+  "scope": "沿PM12-2204唯一同任务接替3078，保持完整#2204已有合法P0 TLS入站域名证书绑定与同source正常Clients原文件导出目标。先完整核首正常材料的空Tag编译与HY2 protocol_config反证、保存保值/合法正常Compile的边界，保留原输入及失败后冻结最小正确材料；实际换绑后接管唯一W12-2205既有交接3074并依原创建权安排其同任务继任，管理原树/原PR2206的完整实现与材料。产品集成、独立亲验、merge和Worker/资源收口仍由本PM负责，不拆新能力。",
+  "end_condition": "本任先到合法正常材料前提/原合同最小纠正已发布并由唯一原Worker链实际取得，且取得首次完整正常服务/API/保存回读Compile/同源Blob集成checkpoint的可交清点；到该点在进入独立全能力验收前按DELIVERY三依据复议。若更早发生关键反证/owner或路径冲突、证明材料/返修增长、上下文负担或安全交回，同样复议并沿原链安排接续。完整能力目标保持，不因未完无限续任，不提前delivered/accepted。",
+  "review_triggers": "空Tag保存与正常Compile、HY2协议对象、Frozen同源及最终认证语义不符；发现必须改compiler/identity或范围外路径、单写者冲突、原请求unknown；证明材料/返修明显增长、用户新约束、上下文或职责偏移。首完整正常集成点到界，扩段须先由SUP决定。"
+}
+```
+
+本次复核仍在原区间：完整 spec/实际 CreateInbound→Patch→Frozen→BuildNodeIR→原 compiler/renderer/exporter 已核，两项反证的根因都是正常输入前置，最小纠正留在另版输入/本 Task 内，不改 compiler/身份或新增权限。连续性收益是已核原安全包、原 Worker 快照/脚本和两个独立 case 可直接形成原3074唯一接续；可靠依据为精确指派/allowlist、原输入与草稿 hash 未变、旧 turn 自然 completed/null/空队列、题内进程端口退出及实际换绑。下一接续点为发布该最小正确材料、原 Worker 实际 fetch/read/integrate 并取得首完整正常 service/API/同库回读 Compile/同源 Blob 集成 checkpoint；该点即本任到界，进入独立全能力验收前先向稳定 SUP 给三依据，由 SUP 决定扩段。更早出现新关键反证/owner-path冲突、证明材料或返修增长、上下文不可靠则提前安全交回，不因未完/下级active无限续任。原完整能力及最低材料保持，未宣称产品交付或 accepted。
