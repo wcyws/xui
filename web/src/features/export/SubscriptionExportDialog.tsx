@@ -5,7 +5,7 @@ import type { ApiError } from '../../api';
 import type { StaticExportRequest, StaticExportResult, NodeClientBinding, DraftInbound } from '../../api/types';
 import { ErrorBlock, Spinner } from '../../components';
 
-type Connection = { id: string; selected: boolean; host: string; port: string; sni: string; pin: string; sid: string; explicitSid: boolean };
+type Connection = { id: string; selected: boolean; endpointSource: 'manual' | 'hostname_binding'; host: string; port: string; sni: string; pin: string; sid: string; explicitSid: boolean };
 export function SubscriptionExportDialog({ clientId, nodeId, binding, inbounds, identityVersion, disabled = false, onAddToZIP, onInvalidate }: {
   clientId: string; nodeId: string; binding: NodeClientBinding; inbounds: DraftInbound[]; identityVersion: string; disabled?: boolean;
   onAddToZIP?: (input: StaticExportRequest) => void; onInvalidate?: () => void;
@@ -21,17 +21,18 @@ export function SubscriptionExportDialog({ clientId, nodeId, binding, inbounds, 
   const [pending, setPending] = useState(false);
   const request = useRef(0);
   const bindingVersion = JSON.stringify(binding);
+  const inboundsVersion = stringify(inbounds);
   function invalidate() { request.current++; setResult(null); setError(null); setPending(false); onInvalidate?.(); }
   useEffect(() => {
     invalidate(); setOpen(false); setSource('applied'); setFormat('raw'); setLocalSOCKSPort('');
-    setConnections(binding.inbound_ids.map(id => ({ id, selected: true, host: '', port: '', sni: '', pin: '', sid: '', explicitSid: false })));
+    setConnections(binding.inbound_ids.map(id => ({ id, selected: true, endpointSource: 'manual', host: '', port: '', sni: '', pin: '', sid: '', explicitSid: false })));
     return () => { request.current++; };
-  }, [api, clientId, nodeId, bindingVersion, identityVersion, disabled]);
+  }, [api, clientId, nodeId, bindingVersion, identityVersion, disabled, inboundsVersion]);
   function change(index: number, patch: Partial<Connection>) { invalidate(); setConnections(values => values.map((v, i) => i === index ? { ...v, ...patch } : v)); }
   function exportInput(): StaticExportRequest {
     return { client_id: clientId, source, format, ...(format === 'xray_json' ? { local_socks_port: Number(localSOCKSPort) } : {}), selection: connections.filter(c => c.selected).map(c => ({
-      node_id: nodeId, inbound_id: c.id, advertised: { host: c.host, port: Number(c.port) },
-      tls: { server_name: c.sni, ...(c.pin ? { pin_sha256: c.pin } : {}), ...(c.explicitSid ? { reality_short_id: c.sid } : {}) },
+      node_id: nodeId, inbound_id: c.id, ...(c.endpointSource === 'hostname_binding' ? { endpoint_source: c.endpointSource } : {}), advertised: { host: c.endpointSource === 'manual' ? c.host : '', port: Number(c.port) },
+      tls: { server_name: c.endpointSource === 'manual' ? c.sni : '', ...(c.pin ? { pin_sha256: c.pin } : {}), ...(c.explicitSid ? { reality_short_id: c.sid } : {}) },
     })) };
   }
   async function preview() {
@@ -49,12 +50,12 @@ export function SubscriptionExportDialog({ clientId, nodeId, binding, inbounds, 
     const a = document.createElement('a'); a.href = url; a.download = artifact.filename; a.click(); URL.revokeObjectURL(url);
   }
   const selected = connections.filter(c => c.selected);
-  const cannotPreview = pending || selected.length === 0 || format === 'xray_json' && (selected.length !== 1 || !/^\d+$/.test(localSOCKSPort) || Number(localSOCKSPort) < 1 || Number(localSOCKSPort) > 65535) || selected.some(c => !c.host || !/^\d+$/.test(c.port) || Number(c.port) < 1 || Number(c.port) > 65535);
+  const cannotPreview = pending || selected.length === 0 || format === 'xray_json' && (selected.length !== 1 || !/^\d+$/.test(localSOCKSPort) || Number(localSOCKSPort) < 1 || Number(localSOCKSPort) > 65535) || selected.some(c => c.endpointSource === 'manual' && !c.host || !/^\d+$/.test(c.port) || Number(c.port) < 1 || Number(c.port) > 65535);
   return <>
     <button type="button" disabled={disabled || binding.inbound_ids.length === 0} onClick={() => { invalidate(); setOpen(true); }}>Export static links</button>
     {open ? <section className="panel" role="dialog" aria-label="Static links export">
       <h3>Static links for {clientId} · {nodeId}</h3>
-      <p>Choose saved Binding inbounds and enter their external address. Preview reads saved state; downloaded links do not apply configuration.</p>
+      <p>Choose saved Binding inbounds and explicitly select the address mode. Preview reads saved state; downloaded links do not apply configuration.</p>
       <label>Configuration source <select aria-label="Export source" value={source} onChange={e => { invalidate(); setSource(e.target.value as typeof source); }}>
         <option value="applied">Last applied revision</option><option value="saved_draft">Saved Draft (unapplied)</option>
       </select></label>
@@ -69,7 +70,11 @@ export function SubscriptionExportDialog({ clientId, nodeId, binding, inbounds, 
       {connections.map((c, i) => <fieldset key={c.id}>
         <legend>{inbounds.find(v => v.id === c.id)?.tag ?? c.id} ({c.id})</legend>
         <label><input type="checkbox" aria-label={`Export inbound ${c.id}`} checked={c.selected} onChange={e => change(i, { selected: e.target.checked })} />Include this inbound</label>
-        {(['host', 'port', 'sni', 'pin', 'sid'] as const).map(field => <label key={field}>
+        <label>Address mode<select aria-label={`Export address mode ${c.id}`} value={c.endpointSource} onChange={e => change(i, { endpointSource: e.target.value as Connection['endpointSource'] })}>
+          <option value="manual">Manual address and SNI</option><option value="hostname_binding">Hostname binding from selected configuration source</option>
+        </select></label>
+        {c.endpointSource === 'hostname_binding' ? <p>Preview reads the address and SNI from the selected {source === 'applied' ? 'applied revision' : 'saved Draft'}. Enter the public port explicitly.</p> : null}
+        {(['host', 'port', 'sni', 'pin', 'sid'] as const).filter(field => c.endpointSource === 'manual' || field !== 'host' && field !== 'sni').map(field => <label key={field}>
           {{ host: 'Advertised host', port: 'Advertised port', sni: 'TLS server name', pin: 'Optional leaf SHA256 pin', sid: 'REALITY short ID' }[field]}
           <input aria-label={`Export ${field} ${c.id}`} value={c[field]} onChange={e => change(i, { [field]: e.target.value })} />
         </label>)}

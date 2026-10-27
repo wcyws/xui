@@ -1,4 +1,4 @@
-import type { CFXHTTPPreset, CFXHTTPPresetInput } from '../features/certificates/types';
+import type { CFXHTTPPreset, CFXHTTPPresetInput, HostnameBindingInput } from '../features/certificates/types';
 import type { DNSRecords, DNSUpsertInput } from './types';
 import type { CoreVersions, OfficialCoreVersions } from './types';
 import type { WARPImportInput, WARPParameters } from './types';
@@ -72,6 +72,7 @@ export interface TaskRecordObserver {
 }
 
 export interface ApiClient {
+  bindHostnameToInbound(nodeId: string, inboundId: string, input: HostnameBindingInput): Promise<Result<NodeDraft>>;
   buildCFXHTTPPreset(nodeId: string, input: CFXHTTPPresetInput, signal?: AbortSignal): Promise<Result<CFXHTTPPreset>>;
   getCoreVersions(): Promise<Result<CoreVersions>>;
   getOfficialCoreVersions(): Promise<Result<OfficialCoreVersions>>;

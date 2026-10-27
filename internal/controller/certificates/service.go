@@ -9,6 +9,7 @@ import (
 
 	derrors "github.com/wcyws/xui/internal/contracts/errors"
 	"github.com/wcyws/xui/internal/controller/credentials"
+	"github.com/wcyws/xui/internal/controller/drafts"
 	"github.com/wcyws/xui/internal/controller/nodes"
 	"github.com/wcyws/xui/internal/controller/sshtransport"
 	"github.com/wcyws/xui/internal/controller/tasks"
@@ -35,16 +36,19 @@ type Transport interface {
 	Run(context.Context, string, string, []byte) (sshtransport.CommandResult, error)
 }
 type Service struct {
-	cloudflare CloudflareRepository
-	profiles   ProfileRepository
-	nodes      NodeReader
-	codec      credentials.SecretCodec
-	transport  Transport
-	creator    *tasks.TaskCreator
-	store      TaskStore
-	dispatcher *tasks.Dispatcher
-	pending    sync.Map
-	dnsPending sync.Map
+	cloudflare     CloudflareRepository
+	profiles       ProfileRepository
+	nodes          NodeReader
+	codec          credentials.SecretCodec
+	transport      Transport
+	creator        *tasks.TaskCreator
+	store          TaskStore
+	dispatcher     *tasks.Dispatcher
+	pending        sync.Map
+	dnsPending     sync.Map
+	bindingTx      drafts.TxRunner
+	bindingDrafts  drafts.DraftReader
+	bindingPatcher DraftPatcher
 }
 
 func NewService(cf CloudflareRepository, profiles ProfileRepository, nodes NodeReader, codec credentials.SecretCodec, transport Transport, creator *tasks.TaskCreator, store TaskStore, dispatcher *tasks.Dispatcher) *Service {

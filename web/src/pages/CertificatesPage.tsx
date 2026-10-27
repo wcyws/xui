@@ -5,7 +5,8 @@ import { CertificatesManager } from '../features/certificates/CertificatesManage
 export function CertificatesPage() {
   const client = useApiClient();
   const [dnsRequestPending, setDNSRequestPending] = useState(false);
+  const [bindingRequestPending, setBindingRequestPending] = useState(false);
   const identity = useRef({client, key: 0});
   if (identity.current.client !== client) identity.current = {client, key: identity.current.key + 1};
-  return <CertificatesManager key={identity.current.key} client={client} dnsRequestPending={dnsRequestPending} onDNSRequestPending={setDNSRequestPending} />;
+  return <CertificatesManager key={identity.current.key} client={client} dnsRequestPending={dnsRequestPending} onDNSRequestPending={setDNSRequestPending} bindingRequestPending={bindingRequestPending} onBindingRequestPending={setBindingRequestPending} />;
 }
