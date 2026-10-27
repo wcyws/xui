@@ -121,6 +121,7 @@
 
 ## 当前领域合同
 
+- [#2204 已有 TLS 域名/证书绑定](../PM12/workers/hostname-binding.md)在同形纯值/typed InboundConfig 增加可选 `advertised_address`，旧空值兼容，原纯复制/Frozen.Draft完整保留；它是明确客户端地址元数据，不进入 server IR/Listen。客户端 SNI 复用 TLS.ServerName，服务端证书仍原 renderer。F10 用 caller-owned TxRunner/GetTx 短只读已存目标，结束后原 standalone Patch 只传完整 Inbounds，保原空 Tag及其他三组/身份 Binding/A-B/history/applied；无跨调用原子性/CAS。C24-F01 从同一次所选 Frozen.Draft 消费 address/SNI，applied get-only 不借新 saved 值，不另开库或来源；永久 PM17 owner 与原 Save/Compile/Push分界保持。
 - [#2147 WARP 合同](../PM16/workers/warp-wizard.md)复用原 `outbound.WireGuardConfig` 在 Document、Patch、Save/Get、CompileFrozen/outboundCarriers 中透传 NoKernelTun bool / DomainStrategy string；无需第二 DTO、schema 或迁移。账户 token/device_id 不进 Document，派生运行 private_key 仍按现 typed 明文 JSON 保存，不冒 SecretCodec 加密；原 Save≠Compile≠Push、身份/Binding/A-B/历史及 applied 保持。
 
 - [#2095 独立 DownloadSettings](../PM06/workers/xhttp-download-settings.md#实际实现材料与-pm-独立验收)已复用原 typed Document Save/Get、CompileFrozen→BuildNodeIR 的 VLESS 聚合传递；one-level download_settings用原叶类型，不改 Save/Frozen/schema/API/身份来源。PM独立正常表单全authored保存、新Controller/profile回读和完整十二成员Compile已通过；全46schema/22表42行含BLOB保持，Save仅目标document/version/time各+1。原short transaction/applied/revision/Client-Binding/独立A-B/历史保持，nil/null按原typed规范化；空对象保存后的空Kind可经明确Use正常恢复。TLS下载正负控不推Node applied，旧QUIC wire未修边界取任务。

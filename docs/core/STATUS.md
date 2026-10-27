@@ -4,6 +4,8 @@
 
 ## 当前协调与工作方式
 
+[#2204 已有 TLS 入站域名/证书绑定与同源客户端消费](../pm/PM12/workers/hostname-binding.md)由唯一 integrating PM12-2204 承接，完整目标与唯一 Worker 不因首 checkpoint 缩减。已发布完整 source/保值/消费冻结并核真实纯复制→原列表 Patch→同库回读/Frozen→原 exporter 的来源隔离接缝；正常 F10/API/UI、原空 Tag 保值、PM不同封存输入生产亲验和最终产品接受仍取该 Task 的实际结果。代码、必要 current/API/catalog在同一产品 PR，永久 owner/ID/kind/points保持。题内材料只在各自受限 `.local/hostname-binding` 原址，完整成功/失败保留；无必要新增云/VM，c002/PM17/旧CF-DD/#2201两树DB-key/input/run/bundle/指定refs/正常Agent-Core继续保全。
+
 [#2184完整DD](../pm/PM14/workers/dd-reinstall.md)已交付并接受：正常browser确认/真实key、一次prepare-reboot最终系统、匹配Restore首次B0、双向新增精确原B和同DB-key新browser五GET零写，已由PM按不同预封输入独立亲验；Hccb31c88/Rf155ad28/v0.1.6六资产按版复用。Controller启动分类窄修6aeb本地完整verify-only及最终spec/current/catalog已独立核；v0.1.6同六资产已匿名复核并正式发行，PR2186已合并，原Worker/PM已接受归档，Issue2184/2185已闭合。精确证明、生命周期与资源保全取原任务及消息箱；后续能力由Supervisor沿[#1403](https://github.com/wcyws/xui/issues/1403)另行选择。题内临时控制已退出，正常Agent/Core保留，writer=null不表示VM idle；两机必要技术取[当前用户要求](../user/USER_REQUIREMENTS.md#文档与事实边界)。
 
 [#2174 Basic显式X25519 VLESS Encryption](../pm/PM16/workers/vless-encryption-generation.md#pm-独立验收与产品收口)已接通原bodyless keypair→pending decryption→原Submit/Save/Compile/显式Push→Clients原native Blob。PM本人对获用户批准的Cedarwave marker-allow-v2独立自构建亲验通过：新随机生成/Cancel、同DB-key新PID/profile回读、完整14字段Compile、原Blob首/第二/恢复literal、独立wrong-public拒绝、Y仅Save savedY/appliedX及全库/normal poll，两定向tests与独立build均通过。六项另版只放行本场TCP127.0.0.1:32744，原封存和两curl28/旧curl52保全，不冒原封零改通过或已证旧动态根因。无新API/ID/public twin/自动SavePush，none/手填/KeepSetUnset/lossless及两REALITY guard保持。题内运行资源已退出，原件/旧资源由原PM链保全；唯一产品PR、Worker正式接受归档及Issue/tracking收口只取原Issue和验收包。

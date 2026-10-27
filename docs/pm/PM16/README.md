@@ -1,8 +1,12 @@
 # PM16 — Web Application & Operations UI
 
+## 已有 TLS 入站域名/证书绑定 #2204：integrating PM12
+
+[完整合同与唯一 Worker](../PM12/workers/hostname-binding.md)由 PM12-2204 集成，PM16 永久 owner 保持。正常 Certificates 明确同 Node hostname/匹配 Profile、已有合法 TLS 目标及服务端证书条目或追加，预览/Cancel/确认后原完整列表 Patch 保存；回读可继续编辑，原空 Tag/其他配置/身份 Binding/A-B 保持。正常 Clients 明确所选配置与绑定地址模式，同次服务端取 address/SNI再由原 exporter/Blob 消费；原手填缓冲、公开端口和失效链保持，页面不拿当前 Draft 标签填 applied 值。完整实施/材料/PM 独立正常路径与接受状态只取该 Task，配置保存与显式 Push/运行分开。
+
 ## 正常 CF XHTTP配置预设 #2201：integrating PM12
 
-完整合同及唯一Worker由[PM12 #2201 Task](../PM12/workers/cfxhttp-preset.md)拥有，PM16永久owner保持。正常Xray已接通保存的同Node hostname/明确Profile，核参数后Build完整typed入站、明确Add保完整旧列表，再原Save/同DB-key新Controller-browser回读/原Basic-XHTTP-TLS编辑/完整Compiler；仅本次准备值，未Add/Save不改业务真值。原明确keypair、formsEditKey与局部互斥复用；required ApiClient的Mock仅转原UNAVAILABLE，不给假预设。Worker和PM12不同封存输入的正常生产关键路径、完整Compile及固定官方Core配置接受已通过，准确产品/Role收口取原Task/tracking；配置输出、显式Push和CF实际连通分别成立，F10自动绑定仍后继。
+完整合同及唯一Worker由[PM12 #2201 Task](../PM12/workers/cfxhttp-preset.md)拥有，PM16永久owner保持。正常Xray已接通保存的同Node hostname/明确Profile，核参数后Build完整typed入站、明确Add保完整旧列表，再原Save/同DB-key新Controller-browser回读/原Basic-XHTTP-TLS编辑/完整Compiler；仅本次准备值，未Add/Save不改业务真值。原明确keypair、formsEditKey与局部互斥复用；required ApiClient的Mock仅转原UNAVAILABLE，不给假预设。Worker和PM12不同封存输入的正常生产关键路径、完整Compile及固定官方Core配置接受已通过，准确产品/Role收口取原Task/tracking；配置输出、显式Push和CF实际连通分别成立，F10 已有 TLS 明确绑定由 #2204 独立承接。
 
 ## 当前任务：原 Basic 显式 X25519 VLESS Encryption #2174
 
