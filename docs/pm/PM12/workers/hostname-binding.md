@@ -1,6 +1,6 @@
 # 已有 TLS 入站域名、证书绑定与同源客户端导出
 
-能力 tracking：[PM12 #2204](https://github.com/wcyws/xui/issues/2204)。唯一 integrating PM：PM12-2204，直属 SUPERVISOR。永久领域 owner 与 Function ID 不变。产品分支 `codex/pm12-hostname-binding-2204`，基线 `a3830b4c1f6dd6fce62fb80bd07babb033fc7dd1`。本任务整体覆盖保存、回读、Compile、正常客户端消费和必要材料，不以首 checkpoint 代表交付。Worker Issue/thread 与实际提交在正式创建后原位补录。
+能力 tracking：[PM12 #2204](https://github.com/wcyws/xui/issues/2204)。唯一 integrating PM：PM12-2204，直属 SUPERVISOR。唯一 Worker 任务 [#2205](https://github.com/wcyws/xui/issues/2205)，thread 与实际提交在正式创建后原位补录。永久领域 owner 与 Function ID 不变。产品分支 `codex/pm12-hostname-binding-2204`，基线 `a3830b4c1f6dd6fce62fb80bd07babb033fc7dd1`。本任务整体覆盖保存、回读、Compile、正常客户端消费和必要材料，不以首 checkpoint 代表交付。
 
 ## 适用合同与完整结果
 
@@ -32,9 +32,9 @@
 
 正常 Certificates UI → 原 RestApiClient/common router → certificates handler → C21-F10 → C01-F07/GetHostname(C01-F54)/GetProfile(C01-F56)；同库既有 TxRunner 创建 caller-owned 真实 `*sql.Tx`，C01-F21/GetTx 在短只读事务读已存在 Draft，不用 nil、不初始化目标。事务结束后验证/纯复制，C12-F01 返回完整独立所选值；只替换完整列表中所选位置，随后原 C10-F02/Patch standalone 保存并回读实际保存值。
 
-读取短事务与随后 Patch 是分开的原调用；Patch 自己的 GetOrCreate/Save 事务及版本行为不变，不承诺跨调用原子性/CAS/防并发覆盖，不新造事务、锁、重试或乐观写机制。验证失败不发 Patch；真实 Patch 失败返回真实 cause，不洗掉失败。用户仍在一次明确保存操作内完成值应用。
+读取短事务与随后 Patch 是分开的原调用；Patch 自己的 GetOrCreate/Save 事务及版本行为不变，不承诺跨调用原子性/CAS/防并发覆盖，不新造事务、锁、重试或乐观写机制。验证失败不发 Patch；真实 Patch 失败返回真实 cause，不洗掉失败。用户仍在一次明确保存操作内完成值应用。原 CreateInbound 对空 Tag 会补 ID；F10 在取得其完整独立副本后恢复目标的原 Tag（包括空字符串），不借绑定改写 Tag，也不更改原 CreateInbound 的默认行为。
 
-原 typed Save/同 DB-key 回读 → C10-F03/CompileFrozen 的只读 snapshot → BuildNodeIR/唯一 Compiler/原 SideInbound TLS renderer（证书路径输出，SNI 入站不输出）→ 原完整 Frozen.Draft 和 Compiled。C10-F06 applied get-only 读旧不可变 Frozen；它不 Compile 当前 Draft、不补默认保存源。
+原 typed Save/同 DB-key 回读 → C10-F06/CompileFrozen 的只读 snapshot → BuildNodeIR/唯一 Compiler/原 SideInbound TLS renderer（证书路径输出，SNI 入站不输出）→ 原完整 Frozen.Draft 和 Compiled。C10-F06 applied get-only 读旧不可变 Frozen；它不 Compile 当前 Draft、不补默认保存源。C10-F03 是 Replace，与本题 Compile 不混用。
 
 ## 正常客户端消费与原边界
 
@@ -111,9 +111,9 @@ Worker 仅自己的 detached worktree 单写代码与该树 Task 结果段；PM 
 
 Worker 的两实际协议分支使用 VLESS XHTTP + TLS 和 HY2 Hysteria2 + TLS(h3)，不同 hostname/明确第二 Profile/服务端条目与追加条目，至少一次保无关证书 flags/其他组；原 unsupported 高级成员按原结果检查即可，不重跑所有旧字段/历史矩阵。saved→旧不可变 revision fixture→再次绑定新 hostname/Profile 后分别 applied/saved 导出证明没有混源，旧手填不同 host/SNI/公开端口保持；missing binding、非法 Profile 或非服务端条目及一次真实保存失败证明状态不被假改。
 
-PM 派前封存自己不同的输入和字面预期在 PM `.local/hostname-binding/pm-input.json`、`pm-expected.json`：VLESS WS + TLS 和 HY2 Hysteria2 + TLS，不同于 Worker 的 Node/Client/域名/Profile/路径/端口/配置值。PM 先独立对照 spec/diff/真实 source、脚本断言及失败边界，再亲跑 Worker 材料，使用自己的 DB/key、新 Controller PID/独立浏览器和正常上述链；至少 raw 两分支、一次 base64/native 和正常集合/ZIP保消费新模式与原字节。无需 VM/CF/DNS/ACME/网络或旧 #2201 runner，不以 test PASS 文本代替观察。
+PM 派前封存自己不同的输入和字面预期在 PM `.local/hostname-binding/pm-input-rev2.json`、`pm-expected-rev2.json`：VLESS WS + TLS 和 HY2 Hysteria2 + TLS，其中已有 WS 目标 Tag 为空，仍使用相同两协议最小链；不同于 Worker 的 Node/Client/域名/Profile/路径/端口/配置值。Worker 至少一个已有 TLS 目标也保空 Tag，测试及正常材料核原值保留。PM 先独立对照 spec/diff/真实 source、脚本断言及失败边界，再亲跑 Worker 材料，使用自己的 DB/key、新 Controller PID/独立浏览器和正常上述链；至少 raw 两分支、一次 base64/native 和正常集合/ZIP保消费新模式与原字节。无需 VM/CF/DNS/ACME/网络或旧 #2201 runner，不以 test PASS 文本代替观察。
 
-派前实际封存 SHA256：PM input `5b43c604c877aee2f6aaf92c649265d57e70ed3ccf40fe26c4d3e0b445f45e24`，字面 expected `c2e1a18eb27234f18f510fc5f6904a463cb3e8965dfd373328ac1c806b238a17`，原 `pm-input-seal.json` 留校验。runner 参数为 input/expected/独立运行目录，采用该文件的明确 Node/clients/源/Profile/完整 document/绑定两次/导出参数 schema；Worker 自选不同业务值的同形输入，不拿 PM 输入当自己的验收。CF token 只是在正常源保存流程中使用的本地 opaque fixture，未验证或用于外部 API；不声称 CF 成功。
+首派前封存 PM input `5b43c604c877aee2f6aaf92c649265d57e70ed3ccf40fe26c4d3e0b445f45e24`、expected `c2e1a18eb27234f18f510fc5f6904a463cb3e8965dfd373328ac1c806b238a17` 与原 `pm-input-seal.json` 完整保留。根据 `sup2204-firstfreeze3067-correction`，创建 Worker 前发布上述 rev2，只把 WS 已有 Tag 明确设空并补字面保值预期，当前 seal 在 `pm-input-seal-rev2.json`，不覆盖旧输入或扩大矩阵。runner 参数为 input/expected/独立运行目录，采用该文件的明确 Node/clients/源/Profile/完整 document/绑定两次/导出参数 schema；Worker 自选不同业务值的同形输入，不拿 PM 输入当自己的验收。CF token 只是在正常源保存流程中使用的本地 opaque fixture，未验证或用于外部 API；不声称 CF 成功。
 
 若证明入口必须新增/大改，按 DELIVERY 判断合同遗漏/Worker 缺材料/PM 自身探针错误；前两项由同一未验收 Worker 原位补交，PM 不先 accepted 后另开长期验证实现。
 
@@ -140,6 +140,10 @@ PM 首动作核对创建请求/结果与原用户任务，三字段一致，启�
 首 checkpoint 不取消完整目标，不等待普通 ack 作为审批。
 
 本次上下文恢复的有界续任：到首完整冻结/关键接缝 checkpoint。连续性收益是刚核的两同形 typed carrier、原深复制/短 GetTx→standalone Patch 和单 Frozen export 的同一设计需要一次真实闭环，立即换任会重复这些尚未运行的关键接口核对；当前可靠证据为原 cwd/branch/HEAD 干净、指派 hash 与 3065 权限明确、无 Worker/在途写入、没有把正常 F10/UI 或 applied 运行称已通过，旧 accepted/资源边界仍完整；失效点是此 checkpoint，或此前必要路径、source 语义反证/材料明显增长。到点重新判断本任下一小段，不以“目标未完”无限续任。
+
+首 checkpoint3067 后的本次有界续任到唯一 Worker 的首次正常完整服务/API/源消费集成回执，并完成同一产品 PR 的 current/catalog 接线说明：连续性收益为已运行的真实保存/Frozen 接缝、刚封存的独立业务输入与完整 source/cert 合同需要直接转换为唯一 Worker 可执行的生产路径，立即换任会重核这些同一状态上的真实限制与材料参数；可靠证据为 f5e1b449 首冻结已发布、真实保存失败原件和 source 分界明确、SUP3067 定向核对肯定完整目标且编号/空 Tag 修正先于 Worker 依赖、原 sol/max 与路径权限/无旧资源操作保持。失效点是该首次集成回执，或此前接口/材料/返修增长、关键语义/owner 反证与上下文负担；到点再次复议，后续 PM 独立验收仍属原完整 #2204，未预写通过或 accepted。
+
+Worker 初始配置选 DELIVERY 默认 `gpt-6.1-sol/high`：完整目标已核、真实关键接缝已运行，剩余是成熟 provider 的有界服务/API/UI适配及原入口最小材料；PM 保持已核 `gpt-6.1-sol/max`。Worker 的 create/start 分别明确 model/effort，实际原 thread 配置另核；不自动降档。
 
 Worker work_interval 在创建请求写明：只交本完整绑定/正常消费的实现和上述最小材料；合同实现/成功失败原件交 PM 后自然 delivered/final，或更早的材料增长/关键合同反证/上下文不可靠安全 decision 交回；不接第二能力、不自行续新片，不把 failed/idle/turn complete 当交付。
 
