@@ -5468,7 +5468,7 @@
 | State / side effect | 只读现Node/hostname/明确Profile，组合matching VLESS Encryption/XHTTP/TLS并直接调用F01及合法typed转换；Profile文件路径是本次独立配置值。正常UI明确Add只追加当前完整local列表，原Save才完整列表Patch/Version+1；不调用DNS/Issue/Renew/SSH/Task/身份/Binding/Compile/Push，不做F10已有入站自动绑定。 |
 | Result / debug | 原common Result/request_id及实际错误；Build返回安全来源与完整typed值，敏感值不进入新日志。 |
 | Minimal verification | 正常production SPA真实保存两Profile/明确第二条→Build/Cancel无持久写→明确Add保完整旧列表→原Save/身份显式关联/原Basic-XHTTP-TLS编辑→同DB-key新进程回读/完整Compile→固定官方Core配置接受；PM不同封存input独立亲跑。 |
-| Paths | internal/controller/certificates/cfxhttp_preset.go; internal/controller/certificates/types.go; internal/controller/httpapi/certificates/handlers.go; internal/controller/httpapi/router.go; web/src/features/xray/CFXHTTPPresetEditor.tsx; web/src/features/xray/cfxhttpPresetFields.ts; web/src/pages/XrayPage.tsx; 本Task其余精确adapter/test路径 |
+| Paths | internal/controller/certificates/cfxhttp_preset.go; internal/controller/certificates/types.go; internal/controller/httpapi/certificates/handlers.go; internal/controller/httpapi/router.go; web/src/features/xray/CFXHTTPPresetEditor.tsx; web/src/features/xray/cfxhttpPresetFields.ts; web/src/pages/XrayPage.tsx; web/src/api/mockApiClient.ts仅3050补授的feature import/原UNAVAILABLE转发；本Task其余精确adapter/test路径 |
 | Worker task | docs/pm/PM12/workers/cfxhttp-preset.md / #2202，直属PM12-2201；冻结完整输入输出与最小材料，当前待生产集成。 |
 
 

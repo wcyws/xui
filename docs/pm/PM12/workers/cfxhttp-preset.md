@@ -25,7 +25,7 @@ PM 原创建请求 `work_interval` 已在首业务动作前核对并接受：
 
 Worker 本任只完成本文件的实现、生产接线、最小运行材料及交付，至本人完整结果交给 PM；材料/返修明显增长、真实调用或 owner 反证、单写者冲突、上下文负担提前反思。默认初始 `gpt-6.1-sol/high`：真实接缝已核清，属于有界正常集成；最近已核配置不降档，权限/原用户 daemon 保持。新 Role 从 `docs/README.md` 唯一链→USER_REQUIREMENTS 全文→DELIVERY 完整适用→本 Task；不恢复或联系已 accepted Role。首核原请求区间、实际用户/自有 HOME/CODEX_HOME、配置/权限、cwd/版本、独立列表及非空 turn，再 report status；首次真实生产集成后 checkpoint。使用原 `tools/role-mailbox/role-mailbox`，不使用辅助 agent 冒正式 Worker。
 
-assigned Worker cwd：`/work/xui/.worktrees/w12-cfxhttp-preset-2202`，由 PM 从首份发布的冻结文档提交创建 detached 工作树；准确冻结 commit、原 request/result及真实 thread/turn/列表核验保存在 PM assigned `.local/cfxhttp-preset/worker-request.json`、`worker-result.json`、`worker-startup-check.json`及 #2202，派前仍无正式 Worker会话。Worker 创建请求原三字段如下：
+assigned Worker cwd：`/work/xui/.worktrees/w12-cfxhttp-preset-2202`，已从首冻结 `4e253f8600e05ea5961cb3df7a9e05ccaed0c831` 创建 detached 工作树及唯一正式会话：thread `01a17b4c-1a50-7c93-9917-324f3b8aae1f`、非空首 turn `01a17b4c-1a89-7791-8f62-2b11e779cbcb`。原 request/result和 PM fresh live/独立cwd列表/原权限/最近 `gpt-6.1-sol/high` 核验保存在 PM assigned `.local/cfxhttp-preset/worker-request.json`、`worker-result.json`、`worker-startup-check.json`及 #2202；Worker自有环境的首 status另由原会话报告，不用 active 冒业务交付。Worker 创建请求原三字段如下：
 
 ```json
 {
@@ -37,7 +37,7 @@ assigned Worker cwd：`/work/xui/.worktrees/w12-cfxhttp-preset-2202`，由 PM �
 
 到界/扩段/承压时按 [DELIVERY 三依据](../../../core/DELIVERY.md#role-的防漂移与交接)在原任务说明连续性收益、上下文可靠证据、明确失效点和下一接续点；没有充分依据优先同任务交接，不因目标未完无限续任。中间 checkpoint/ack 是纠偏证据，不是审批。整项 PM 目标未完仅用 status/checkpoint；安全交回用 decision，整个获派能力完成才 delivered。
 
-本次上下文恢复反思：原 request 与启动记录的三字段仍完全一致，仍在 #2201 原区间内。本次继续到首完整冻结发布及 checkpoint：已亲核 saved Profile→F01→完整列表 Save/Compile 接缝，马上冻结其真实 DTO、页面消费和两份不同运行输入，可避免交接拆断已验证接缝与派前证明合同。可靠证据为本文件、原 startup/seam 文件及未变基线，已验只到旧接缝，API/UI/产品亲验仍未验；没有混入已接受云/ACME任务或第二能力。首 checkpoint 到点重新判断；typed/owner/精确路径反证、材料返修明显增长或不能可靠区分已验/未验时，这一依据提前失效。
+首恢复反思已执行到首冻结发布 `4e253f8600e05ea5961cb3df7a9e05ccaed0c831` / checkpoint 3047。首集成接续反思已由原链 SUP3048 读取，原 request/区间未扩。严格 ApiClient 的 Mock 实现补路径触发提前重核，已由原链3050裁决精准补授。连续性收益为已冻结 DTO 和完整列表 Add 正在交给同一唯一执行者，补该现接口实现的原转发即可保持完整生产构建，不改选能力或加可选接口机制；可靠证据为已发布 Task、原 startup/seam/封存输入、本题 ApiClient/Mock/tsconfig及SUP原裁决，已验旧接缝/未验新API-UI-构建-产品边界和owner清楚。下一点仍为 Worker 首真实生产集成+必要current/catalog；额外路径继续扩大、材料/返修增长或不能可靠管理边界时提前结束。没有扩大原区间，不以未完或下级在跑自动续任。
 
 ## 完整适用合同与实际读取范围
 
@@ -97,13 +97,15 @@ Worker 代码/测试允许路径（仅本题必要内容；现已存在的一般
 - `internal/controller/certificates/cfxhttp_preset.go`、`cfxhttp_preset_test.go`（新）；`types.go` DTO；`service.go` 仅必要已有依赖接线。
 - `internal/controller/httpapi/certificates/handlers.go`、同目录 `cfxhttp_preset_test.go`（新）；`internal/controller/httpapi/router.go` 仅本题附属 route。
 - `web/src/features/xray/CFXHTTPPresetEditor.tsx`、`cfxhttpPresetFields.ts`（新）；`web/src/pages/XrayPage.tsx` 本题接入及现互斥。
-- `web/src/features/certificates/types.ts`；`web/src/api/ApiClient.ts`、`restApiClient.ts`、`unavailableApiClient.ts`、`index.ts`。新类型直接 import/re-export feature 文件，**不改未获派的 api/types.ts、mockApiClient.ts 或 package.json**；现非生产 mock 不是本题 provider。
+- `web/src/features/certificates/types.ts`；`web/src/api/ApiClient.ts`、`restApiClient.ts`、`unavailableApiClient.ts`、`index.ts`。3050原链精确裁决另授权 `web/src/api/mockApiClient.ts`，仅本题 feature类型 import及 `buildCFXHTTPPreset` 同名方法向原 unavailableApiClient转发。新类型直接 import/re-export feature 文件，**不改仍未获派的 api/types.ts、package.json或MockData**；现非生产 mock不提供 fake预设或新网络/第二来源，其它方法保持。
 - `web/tests/CFXHTTPPresetEditor.component.test.mjs`（新）、`XrayPage.component.test.mjs`、`restApiClient.contract.test.mjs`。
 - Worker 自己本 Task 的“Worker 实际交付”段；不改变 PM 冻结的合同/验收边界。运行输入、脚本、构建日志、浏览器/新 DB-key、实际完整结果只放自己 assigned `.local/cfxhttp-preset/`；正常 `web/build-production.sh` 的既有 ignored 构建输出按原入口生成，不新增可交付生产实验室。
 
 PM 单写文档/current：本 Task 冻结及最终验收、`docs/pm/PM12/README.md`、`docs/pm/PM16/README.md` 本题行；`docs/core/STATUS.md` 本能力事实/缺口行、`ARCHITECTURE.md` 本题证书/唯一生成链、`docs/catalog/API_COMMANDS.md` 本 API、`reference_manifest.yaml` 本题实际复用字段。
 
 PM catalog 单写：active_function_ownership.csv 与 FUNCTION_CONTRACTS.md 的 **C21-F11、C12-F01、C29-F04、C29-F05、C02-F01** 本题 `name/signature,input,output,calls,called_by_or_actor,state_contract,debug_event,test,paths/active_owned_paths,active_worker_task/implementation_rule`；同义镜像一起改，owner/ID/kind/points 保持。active_call_edges.csv 只这些函数真实本题直接边：保原 F11→C12-F01，新正常 UI/附属 adapter 按实际落点记录；不把 UI Save 误记 F11→Patch。其它旧边和字段不顺手改。必要新 caller/源/材料路径先给 PM→SUP 原链精确必要性，不擅扩。
+
+3050精确路径裁决：SUP指令 `capi3048-grant3050-mock-api` 已直接核原 Mock `implements ApiClient`、Certificates转发和 strict/src build来源，仅补授上述一个文件的 feature import和同名原 UNAVAILABLE转发；required接口、永久owner、MockData及其它方法不变，不造optional/缺方法fallback。PM发布准确Task/catalog版本，通过自己的原链通知唯一Worker；Worker在依赖该文件写入前实际取得/集成并正常回执精确版本。没有新增能力审批Gate或验证专项。
 
 不做：F10 已有入站自动绑定、advertised 地址持久化/自动导出、通用模板/自动同步、DNS 镜像/迁移、新 schema/队列/Dispatcher、第二配置/身份来源、Node/ACME/流量/额度实现、隐式 DNS/Issue/Renew/SSH/Task/Save/Compile/Push、CF 传播/公信/实际连通承诺。#2192/#2127/DD/Mux 及 accepted Role不重开。不触碰 c002/PM17/旧 CF-DD 两树 DB-key/input/run/bundle/指定 refs；原址保全，高层入口取原指派/STATUS，不遍历或复制旧私料。
 
@@ -135,7 +137,7 @@ Worker交付：exact commit/路径、直接采用源及适配、完整命令/输
 
 ## 当前事实与下一步
 
-首冻结：完整 sources/DTO/Add/Patch及派前最小材料已经明确，旧 provider→C12→Save/Compile 的最小实际接缝已通过；产品新 API/UI 尚未实现。下一步发布本 Task/PM12 current、tracking及首 checkpoint，创建唯一正式 Worker执行本合同；中间回执不阻塞原区间推进。已交能力/资源保持，本题暂无关键业务/owner或额外源路径冲突。
+首冻结 `4e253f8600e05ea5961cb3df7a9e05ccaed0c831` 已发布到本分支/#2201/#2202，原消息箱 checkpoint 3047 已保存；稳定 SUP3048换绑后保持原任务/区间，3050精确接口实现路径已补授。完整 sources/DTO/Add/Patch及派前最小材料不变，旧 provider→C12→Save/Compile 接缝通过；唯一正式 Worker的自有环境首status已核，生产 API/UI仍在实现、尚未验收。接续为Worker实际取得/集成当前Task版本后原接口接线、首真实生产集成、PM必要current/catalog及原区间独立亲验/收口。已交能力/资源保持，无新增关键用户业务或路径待裁决。
 
 ## Worker 实际交付
 
