@@ -80,8 +80,15 @@ func validateRequest(r ExportRequest) error {
 	}
 	seen := map[string]bool{}
 	for _, s := range r.Selection {
-		if strings.TrimSpace(s.NodeID) == "" || strings.TrimSpace(s.InboundID) == "" || s.NodeID != r.Selection[0].NodeID || seen[s.InboundID] || !validHost(s.Advertised.Host) || s.Advertised.Port < 1 || s.Advertised.Port > 65535 {
+		if strings.TrimSpace(s.NodeID) == "" || strings.TrimSpace(s.InboundID) == "" || s.NodeID != r.Selection[0].NodeID || seen[s.InboundID] || s.Advertised.Port < 1 || s.Advertised.Port > 65535 {
 			return derrors.Invalid("invalid static export selection", "ExportStaticSubscription")
+		}
+		if s.EndpointSource == "hostname_binding" {
+			if s.Advertised.Host != "" || s.TLS.ServerName != "" {
+				return derrors.Invalid("hostname binding cannot be combined with manual host or SNI", "ExportStaticSubscription")
+			}
+		} else if s.EndpointSource != "" && s.EndpointSource != "manual" || !validHost(s.Advertised.Host) {
+			return derrors.Invalid("invalid static export endpoint source or host", "ExportStaticSubscription")
 		}
 		seen[s.InboundID] = true
 	}
@@ -195,6 +202,7 @@ func (s *Service) BuildClientEndpoints(ctx context.Context, r ExportRequest) ([]
 			endpoint.Row.Reasons = append(endpoint.Row.Reasons, Reason{Code: sourceReason, Message: "Selected configuration source is unavailable"})
 		} else {
 			resolveMember(&endpoint, config, frozen, r.ClientID, client)
+			resolveHostnameBinding(&endpoint, frozen)
 			projectRuntime(&endpoint.Row, obs, frozen, r.ClientID)
 			projectPolicyDifferences(&endpoint.Row)
 		}
@@ -222,6 +230,33 @@ func (s *Service) BuildClientEndpoints(ctx context.Context, r ExportRequest) ([]
 		rows = append(rows, endpoint)
 	}
 	return rows, nil
+}
+
+// Binding metadata and authentication come from the same selected Frozen.
+// An older applied source must never borrow values from the editable Draft.
+func resolveHostnameBinding(e *PreparedEndpoint, frozen drafts.FrozenCompilation) {
+	if e.Selection.EndpointSource != "hostname_binding" || e.Final == nil {
+		return
+	}
+	reason := "hostname_binding_missing"
+	for _, in := range frozen.Draft.Document.Inbounds {
+		if in.ID != e.Selection.InboundID {
+			continue
+		}
+		if in.Security.Kind != "tls" || in.Security.TLS == nil || text(object(e.Final["streamSettings"])["security"]) != "tls" {
+			reason = "hostname_binding_not_tls"
+		} else if validHost(in.AdvertisedAddress) && validHost(in.Security.TLS.ServerName) {
+			e.Selection.Advertised.Host = in.AdvertisedAddress
+			e.Selection.TLS.ServerName = in.Security.TLS.ServerName
+			e.Row.Endpoint.AdvertisedHost = in.AdvertisedAddress
+			return
+		}
+		break
+	}
+	e.Row.Status = "blocked"
+	e.Row.Reasons = append(e.Row.Reasons, Reason{Code: reason, Message: "Selected configuration has no usable TLS hostname binding"})
+	// No renderer may fill a missing binding from another source or manual input.
+	e.Final, e.Member = nil, nil
 }
 
 // Only compare already associated, known facts. Differences are warnings;

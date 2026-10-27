@@ -33,6 +33,7 @@ type InboundConfig struct {
 	Protocol          ir.ProtocolKind          `json:"protocol"`
 	Listen            string                   `json:"listen,omitempty"`
 	Port              int                      `json:"port"`
+	AdvertisedAddress string                   `json:"advertised_address,omitempty"`
 	ProfileRefs       []ir.ProfileRef          `json:"profile_refs,omitempty"`
 	DefaultOutboundID string                   `json:"default_outbound_id,omitempty"`
 	TrafficPolicyRef  string                   `json:"traffic_policy_ref,omitempty"`
