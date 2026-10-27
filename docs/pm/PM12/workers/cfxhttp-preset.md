@@ -39,6 +39,8 @@ assigned Worker cwd：`/work/xui/.worktrees/w12-cfxhttp-preset-2202`，已从首
 
 首恢复反思执行到首冻结 `4e253f86` / checkpoint3047；首集成接续及3050精确补路径已由原SUP链读取，原request/区间未扩。Worker以文档集成commit `efd20075790a2aa7936a910e7dbb43b20e757230` 回执16a584b0版本，PM独立核其冻结前缀和CSV/MD一致；产品代码此时尚未冻结提交，Worker首次报告生产SPA完成Build/Cancel/Add/Save/原控件/同库新进程Compile，完整oracle/官方Core材料尚待收尾，PM产品未验。到此接续点再反思：本次继续到完整spec/diff/材料审查及PM独立不同封存输入的正常关键路径结果。连续性收益为刚完成的真实接线须与本PM冻结的typed参数/完整列表及独立预期闭合，马上审实际调用和材料可纠正已定位的Compile JSON对象导出问题，避免把Worker初步运行冒产品接受；可靠证据为Task、原startup/seam/输入sha、精确文档集成及原Worker阶段/材料，grant/owner清楚、未混入旧云或第二能力。该PM关键路径结果到点再决定收口；路径继续增长、产品反证、材料/返修明显增长或无法可靠区分边界时提前交回。仍在原能力区间，没有扩大范围，不因未完或下级在跑续任。
 
+PM首独立run01触发一次已定位材料反思：原封存PM输入的TLS末值等于预设值，原Save合法发`{}`并Version+1；完整CompiledNode/config/maps/trace断言已通过，随后材料固定要求每个PATCH都含inbounds而KeyError，Core尚未执行。原`PatchDraft`和正常UI changed-groups源码与HTTP已核，未见产品反证。原区间及接续目标不变，只续至原Worker这一次最小参数化材料修正和PM新run02/Core独立结果。连续性收益是已经亲跑的真实正常链须按原no-op合同完成请求/全量配置证明，当前定位可直接纠正材料假设；可靠证据为18个源码逐字集成、f171f470独立build exit0、未改的两封存sha、run01完整失败/请求/同库两PID exit0，精确owner/授权清楚。该一次修正后独立结果到点再复议；再出现材料增长、产品/spec或额外路径反证、上下文无法可靠判断即优先交回，不因未验完续任。
+
 ## 完整适用合同与实际读取范围
 
 使用冻结分支实际版本；执行者直接读正文，Task/摘要不能替代 spec：
@@ -137,7 +139,7 @@ Worker交付：exact commit/路径、直接采用源及适配、完整命令/输
 
 ## 当前事实与下一步
 
-首冻结 `4e253f86` / checkpoint3047与3050精确补路径版本 `16a584b0` 已发布，稳定SUP3048换绑后保持原任务/区间。唯一Worker真实取版/集成及其自有环境首status已核，首次生产集成checkpoint3054准确保留已跑路径与尚缺完整oracle/Core材料；PM产品未验。完整 sources/DTO/Add/Patch及派前封存输入不变，PM必要current/API/reference已对齐本Task，函数实际调用及最终证明随产品准确事实更新。下一步原唯一Worker完整交付后PM对照spec/diff/材料并独立exact-head构建亲跑；合格才产品review/merge与Worker close。已交能力/资源保持，无新增关键用户业务或路径待裁决。
+首冻结 `4e253f86` / checkpoint3047与3050精确补路径版本 `16a584b0` 已发布，稳定SUP3048换绑后保持原任务/区间。唯一Worker交付7932c776完整实现与worker-run05，原turn自然completed/error=null；PM已完整对照spec/diff/真实链/四源材料，集成为f171f470，18个源码文件逐字一致，自己的production build exit0。PM正常run01完成完整保存源/Add/Save/Binding/原控件/同DB-key新进程回读和全部CompiledNode配置对照，随后请求断言因原TLS no-op空Patch失败；主命令exit1、Core未执行，两Controller exit0，失败原址保留，尚未产品接受。一次最小材料返修已沿原PM→W12-2202发送`pm2201-material-noop-01`，不改产品或封存输入；下一步核新版材料后PM新run02完成独立结果，再反思产品review/merge与Worker close。完整sources/DTO/Add/Patch与必要current/API/reference保持同一Task，最终catalog与收口按准确产品事实更新；没有新业务、owner或路径待裁决。
 
 ## Worker 实际交付
 
