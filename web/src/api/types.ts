@@ -586,6 +586,7 @@ export interface DraftBlackholeResponse {
 }
 
 export interface DraftInbound {
+  advertised_address?: string;
   id: string;
   tag: string;
   protocol: string;
@@ -909,7 +910,7 @@ export interface StaticExportRequest {
   source?: 'applied' | 'saved_draft';
   format: 'raw' | 'base64' | 'xray_json';
   local_socks_port?: number | null;
-  selection: { node_id: string; inbound_id: string; advertised: { host: string; port: number };
+  selection: { node_id: string; inbound_id: string; endpoint_source?: 'manual' | 'hostname_binding'; advertised: { host: string; port: number };
     tls: { server_name: string; reality_short_id?: string; pin_sha256?: string } }[];
 }
 export interface StaticExportReason { code: string; path?: string; message: string }

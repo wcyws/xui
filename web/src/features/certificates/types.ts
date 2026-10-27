@@ -65,3 +65,7 @@ export interface CFXHTTPPreset {
   node_id: string; hostname_id: string; profile_id: string; fqdn: string;
   inbound: Record<string, unknown> & { id: string; tag: string; protocol: 'vless'; transport: Record<string, unknown> };
 }
+
+export interface HostnameBindingInput {
+  hostname_id: string; profile_id: string; certificate_index: number;
+}

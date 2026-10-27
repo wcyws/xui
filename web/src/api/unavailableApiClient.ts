@@ -1,4 +1,4 @@
-import type { CFXHTTPPreset, CFXHTTPPresetInput } from '../features/certificates/types';
+import type { CFXHTTPPreset, CFXHTTPPresetInput, HostnameBindingInput } from '../features/certificates/types';
 import type { DNSRecords, DNSUpsertInput } from './types';
 import type { CoreVersions, OfficialCoreVersions } from './types';
 import type { WARPImportInput, WARPParameters } from './types';
@@ -53,6 +53,7 @@ const unavailable = <T>(): Promise<Result<T>> =>
   );
 
 class UnavailableApiClient implements ApiClient {
+  bindHostnameToInbound(_nodeId: string, _inboundId: string, _input: HostnameBindingInput): Promise<Result<NodeDraft>> { return unavailable(); }
   buildCFXHTTPPreset(_nodeId: string, _input: CFXHTTPPresetInput, _signal?: AbortSignal): Promise<Result<CFXHTTPPreset>> { return unavailable(); }
   listRelays(): Promise<Result<RelayView[]>> { return unavailable(); }
   createRelay(_input: RelayCreate): Promise<Result<RelayMutation>> { return unavailable(); }

@@ -6,6 +6,12 @@ import (
 	"github.com/wcyws/xui/internal/controller/drafts"
 )
 
+type HostnameBindingInput struct {
+	HostnameID       string `json:"hostname_id"`
+	ProfileID        string `json:"profile_id"`
+	CertificateIndex *int   `json:"certificate_index"`
+}
+
 type CFXHTTPPresetInput struct {
 	HostnameID        string   `json:"hostname_id"`
 	ProfileID         string   `json:"profile_id"`

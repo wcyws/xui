@@ -150,3 +150,27 @@ Worker work_interval 在创建请求写明：只交本完整绑定/正常消费�
 PM 按首冻结、Worker 真实集成、PM 独立能力集成 checkpoint 报告结论/边界/原件入口。完整能力才 delivered；原 Worker 完成交付后 PM 独立验收、合并唯一产品 PR、报告准确 current/catalog 版本和生命周期/资源。需要同任务换任用 decision 保留 Issue/branch/目标，不提前 accepted 腾槽。
 
 秘密与所有 DB/key/input/run 只在各自 mode700/600 的 `.local/hostname-binding/` 原址；同目录保失败和成功，不逐层打包。无必要新增云/VM；现通用资源授权按 current 全文适用。c002、PM17、旧 CF-DD、#2201 两树的 DB-key/input/run/bundle/指定 refs/正常 Agent-Core 全保留；archive/writer=null 不授权删除或证明 VM idle。本题 Worker detached tree 只有实际无在途 writer、必要材料 custody/引用与验收交清后按 GITHUB/WORKFLOW 精确收口，不删除本 PM assigned 树。
+
+## W12-2205 实施与当前核验
+
+启动自证在 Worker `.local/hostname-binding/startup.json`：创建区间三字段与直接指派一致，实际 capi 自有 HOME/CODEX_HOME、sol/high、never/full、非空 turn 与 assigned detached HEAD 已核；所读冻结及实际集成 HEAD 均为 `17abe80973bf68cd3b4d1c614c56129f51341d5f`。当前只写本 Task allowlist 与本树受限材料；不创建辅助会话/branch/PR，不接其他能力。
+
+直接复用真实 Certificates saved readers、同库 Transactor/GetTx、CreateInbound 完整深副本及原 standalone Patch；F10 在独立副本恢复原空 Tag，其他 caller 补 Tag 默认保持。首正常生产浏览器已保存 provider/两 hostname/明确第二 Profile、对 XHTTP+HY2 分别替换/追加并确认保存，Cancel 零 POST、完整配置/空 Tag/其他表保值通过；原件 `runs/w12-2/`。未写完整 consumer/重开/Compile/全部材料通过。六个相关 Go 包与生产 Web build 已通过，日志 `runs/build-first/`；早期缺 SPA staging/计数及 TypeScript 修正前失败原件同时保留。
+
+首材料反证：本 Worker 初始 HY2 fixture 漏 `protocol_config:{"version":2}`，保存成功后真实 CompileFrozen 拒绝 `xray.inbound.hysteria2_invalid(path=protocol_config)`，失败原件 `runs/w12-2/freeze-22.log`。Worker 修正自己的 fixture 输入后继续，旧 DB/key/input 不改。PM 派前 rev2 独立 input 的 HY2 目标同样缺该协议 payload；原输入只读，需 PM 核输入与原 provider 合同后决定其独立输入修正，不能由 runner 隐式补协议配置或从产物反算 oracle。
+
+本次材料反证触发区间复核，仍属原 #2205：有界续任到首完整正常服务/API/UI/source 集成 checkpoint。连续性收益是刚运行的完整列表保值与同 key 重开/immutable-source 适配共享当前真实保存值和已写 runner，立即交接将重复这条尚未完成的读源/consumer 核对；可靠证据是启动/allowlist/owner明确、五合法 TLS 组合保存测试与原源码复用已核、首正常保存原件完整、失败仅 fixture 缺明示协议 payload 且未冒 Compile 成功、旧 accepted/资源未触碰；失效点是该 checkpoint，或此前再次出现源/保值关键反证、必要路径冲突、材料明显增长或上下文不可靠。到点再次反思，不以未完无限续任；PM 独立 input 纠正保持直属链。
+
+### 本任安全交回：空 Tag 的正常 Compile 路径反证
+
+自己的 HY2 输入显式补 `protocol_config.version=2` 后，`runs/w12-3/` 正常浏览器保存/Cancel/完整列表与空 Tag 保值再次通过，但原 CompileFrozen 明确拒绝 XHTTP 空 Tag：`runs/w12-3/freeze-22.log` 为 `compiler.CompileInbounds: xray.compiler.inbounds_invalid: inbound tag is empty (inbound_id=w12-xhttp)`。真实 `internal/controller/drafts/preview.go` 的 `projectInbound` 传递 `persisted.Tag`；原 `internal/xraymodel/compiler/inbounds.go` 与 `minimal_routing.go` 拒空 Tag，且后续 Binding/export 依赖同一 runtime tag。此处未通过 Compile、immutable source 或完整 export/ZIP，不把原失败冒充通过，也不借 CreateInbound 自动补 Tag 改保存值。
+
+这同时触发原续任依据的“关键反证/必要路径冲突”失效点；压缩恢复后复核仍然成立。原任务要求保 saved 空 Tag 与正常 Compile/export 完整闭环，而必要 runtime 投影/编译适配不在 Worker 精确 allowlist，普通组件补测不能解除关键依赖。没有充分依据继续扩段，按 DELIVERY 登记同任务安全交接，停止新增实现与验证，只整理已发请求、原件与单写者交回。请 PM→SUP 定向核上述真实路径，确定保存值保持不变时 runtime tag 的合法适配位置及必要路径授权，不能删除空 Tag 要求或用修改 fixture 的 Tag 绕过。
+
+下一接续点：唯一同任务继任先核 PM 的明确裁决/新增必要路径与有效冻结；复用本树 typed scalar/F10/API/UI/真实保值成果，在原生成链解决空 Tag 的 runtime tag 与 Binding 一致性；随后补必要 UI/API 测试并用独立新 runRoot 跑完整重开、原 Compile、不可变 applied/saved 正常 consumer 与原 Blob/ZIP，保全部旧失败原件。PM 原 rev2 HY2 输入缺明示协议 payload 的 decision3072 仍待 PM 自己处理，不由 runner 隐式修正。
+
+交回保留原 W12-2205/#2205、parent PM12-2204、assigned detached 树与完整目标，不新建能力、产品 branch/PR 或第二 Worker。启动配置/创建字段见本树 `startup.json` 和 PM 原 `worker-request.json`/`worker-result.json`；材料原址为本树 `.local/hostname-binding/`，现 runner 尚未完整通过。当前没有辅助会话、子链或已转交的产品执行权；收尾仅保全、记录现有进程/队列和本树可继续状态，完整目标不标 delivered/accepted。
+
+直属报告 decision3073 与同任务 request-handoff3074 已落库，PM 通知队列 `01a17be2-24e0-7292-9ec7-58682c5adb52` 当前 queued，不冒已读或接受；3072 仍是原 PM fixture 输入问题。收尾定向读自己的 inbox/instructions 均为空。新增 export 单元测试 `runs/build-first/export-binding.log` 已通过，未新增未运行的 UI 测试当通过证据。受限材料 `README.md` 已补实际构建/运行命令、原件与已验/未验边界、同任务接续点；prepare/controller 可执行 700，入口/JSON/README/全部 runs 文件 600、目录 700，DB/key/input 原址保留。
+
+单写者/执行权交回证据：本任未创建产品 branch/PR、子链或辅助会话；最后定向进程核验无本题 Controller/prepare/browser/runner/构建在途，assigned cwd 的两个 node 是原 MCP 服务，原 daemon/MCP 未停止。收尾只提交本树 allowlist 的当前实现快照与本结果段，受限材料不进 Git；自然 final 后原 turn 不再写业务。PM 按原 #2205/W12-2205 创建权安排唯一同任务继任，继任先核实际 HEAD/冻结与关键路径裁决再承担单写者；完整目标、待测试/待验收和所有旧资源保持。
