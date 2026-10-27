@@ -5454,20 +5454,22 @@
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
 
 
-## C21-F11 — `BuildCFXHTTPPreset(input)`
+## C21-F11 — `Service.BuildCFXHTTPPreset(ctx,nodeID,input)`
 
 | Field | Current contract |
 |---|---|
 | Owner | PM12 / Domain, Cloudflare & Certificate Autonomy |
 | Kind / points | pure_or_adapter / 2 |
 | Responsibility | 生成 VLESS Encryption + XHTTP + TLS + CF 配置。 |
-| Input | node/hostname/port |
-| Output | DraftPatch |
-| Caller / actor | Domain/certificate HTTP API and task handler |
+| Input | 明确saved Node/hostname/Profile关联及inbound_id/tag/listen/port/default_outbound_id、启用decryption/可选flow、XHTTP path/mode、TLS alpn/min_version/max_version；Host和证书文件仅取保存来源。 |
+| Output | CFXHTTPPreset {node_id,hostname_id,profile_id,fqdn,inbound}；inbound为原完整typed drafts.InboundConfig独立Add值，不是单元素替换Patch或持久Draft。 |
+| Caller / actor | 正常Xray C29-F05经C02-F01证书附属POST /api/v1/nodes/{id}/cfxhttp-preset；#2201已冻结合同，生产caller待本Task集成。 |
 | Calls | C12-F01 |
-| State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |
-| Result / debug | 协议/transport/security 分层保存 |
-| Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 |
+| State / side effect | 只读现Node/hostname/明确Profile，组合matching VLESS Encryption/XHTTP/TLS并直接调用F01及合法typed转换；Profile文件路径是本次独立配置值。正常UI明确Add只追加当前完整local列表，原Save才完整列表Patch/Version+1；不调用DNS/Issue/Renew/SSH/Task/身份/Binding/Compile/Push，不做F10已有入站自动绑定。 |
+| Result / debug | 原common Result/request_id及实际错误；Build返回安全来源与完整typed值，敏感值不进入新日志。 |
+| Minimal verification | 正常production SPA真实保存两Profile/明确第二条→Build/Cancel无持久写→明确Add保完整旧列表→原Save/身份显式关联/原Basic-XHTTP-TLS编辑→同DB-key新进程回读/完整Compile→固定官方Core配置接受；PM不同封存input独立亲跑。 |
+| Paths | internal/controller/certificates/cfxhttp_preset.go; internal/controller/certificates/types.go; internal/controller/httpapi/certificates/handlers.go; internal/controller/httpapi/router.go; web/src/features/xray/CFXHTTPPresetEditor.tsx; web/src/features/xray/cfxhttpPresetFields.ts; web/src/pages/XrayPage.tsx; 本Task其余精确adapter/test路径 |
+| Worker task | docs/pm/PM12/workers/cfxhttp-preset.md / #2202，直属PM12-2201；冻结完整输入输出与最小材料，当前待生产集成。 |
 
 
 ## C21-F12 — `Service.ListCloudflareProviders(ctx)`
