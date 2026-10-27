@@ -1,10 +1,10 @@
-# 已有 TLS 入站域名、证书绑定与同源客户端导出（正常材料前提已纠正，完整能力未交付）
+# 已有 TLS 入站域名、证书绑定与同源客户端导出
 
-能力 tracking：[PM12 #2204](https://github.com/wcyws/xui/issues/2204)。唯一 integrating PM：PM12-2204，直属 SUPERVISOR。唯一 Worker 任务 [#2205](https://github.com/wcyws/xui/issues/2205)，thread 与实际提交在正式创建后原位补录。永久领域 owner 与 Function ID 不变。产品分支 `codex/pm12-hostname-binding-2204`，基线 `a3830b4c1f6dd6fce62fb80bd07babb033fc7dd1`。本任务整体覆盖保存、回读、Compile、正常客户端消费和必要材料，不以首 checkpoint 代表交付。
+能力 tracking：[PM12 #2204](https://github.com/wcyws/xui/issues/2204)。唯一 integrating PM：PM12-2204，直属 SUPERVISOR。唯一 Worker 任务 [#2205](https://github.com/wcyws/xui/issues/2205)，实际同任务接续与交付见当前结果段。永久领域 owner 与 Function ID 不变。产品分支 `codex/pm12-hostname-binding-2204`，基线 `a3830b4c1f6dd6fce62fb80bd07babb033fc7dd1`。本任务整体覆盖保存、回读、Compile、正常客户端消费和必要材料，不以首 checkpoint 代表交付。
 
-唯一产品 [PR #2206](https://github.com/wcyws/xui/pull/2206)。正式 W12-2205 已从修正版 `17abe80973bf68cd3b4d1c614c56129f51341d5f` 创建 detached tree `/work/xui/.worktrees/w12-hostname-binding-2205`：thread `01a17bd4-bd9a-7f92-8526-b9f18d4cbcfb`、非空 turn `01a17bd4-bde3-7562-ae9a-f9be53d2ee73`，实际 sol/high、never/full、可见 cwd/非 ephemeral与原turn_context已核；Worker实际fetch/read/integrate修正版回执已得。创建请求/结果与PM启动核验只引用 PM `.local/hostname-binding/worker-request.json`、`worker-result.json`、`worker-startup-audit.json`，Worker自己 `startup.json`；实现、PM接受和归档尚未由此成立。
+唯一产品 [PR #2206](https://github.com/wcyws/xui/pull/2206)。原首次启动记录：正式 W12-2205 从修正版 `17abe80973bf68cd3b4d1c614c56129f51341d5f` 创建 detached tree `/work/xui/.worktrees/w12-hostname-binding-2205`，thread `01a17bd4-bd9a-7f92-8526-b9f18d4cbcfb`、非空 turn `01a17bd4-bde3-7562-ae9a-f9be53d2ee73`，实际 sol/high、never/full、可见 cwd/非 ephemeral与原turn_context已核；Worker实际fetch/read/integrate修正版回执已得。创建请求/结果与PM启动核验只引用 PM `.local/hostname-binding/worker-request.json`、`worker-result.json`、`worker-startup-audit.json`，Worker自己 `startup.json`；原启动回执不代表实现、接受或归档。
 
-当前状态：PM3078 唯一同任务继任已实际接手并完整独立核 spec/原链，明确纠正正常材料前提：正常 Compile 输入必须有合法 Tag，HY2 必须显式提供独立 `protocol_config:{"version":2}`；空 Tag 另行验证保存保值及原 Compile 拒绝零产物。PM rev3 两个独立 case 已另版封存，旧版及失败不改，尚未亲跑或声称正常完整集成。原 W12-2205 已安全交回且原 turn 自然 completed/error=null，沿原3074安排唯一同任务继任，完整能力未 delivered/accepted，产品 PR2206 仍为 Draft。保存保原 Tag 的合同及 compiler/身份边界不变，具体版本和本任接续点见下方材料段与末尾当前继任区间。
+当前状态：正常 Certificates 绑定服务/API/UI与 Clients 同源原文件消费已接通，PM 用派前两套不同 rev3 输入、新 DB/key 和新 Controller/browser 独立亲验通过，产品代码已保留 Worker 原历史集成，最终定向 Go、组件、网页及 Controller 构建通过。正常 Compile 保合法原 Tag，HY2 显式提供独立 `protocol_config:{"version":2}`；另版空 Tag 绑定保存/回读保持原值，原 Compile 精确拒绝且零产物。原 v1/rev2、封存输入、旧失败与首接缝原件全部保留，compiler/身份和原允许路径不变。完整独立结果见末尾；唯一 PR2206 的实际 merge、Worker接受/归档与能力交付终态只取原 Issue/消息箱，不预写未来收口事实。
 
 ## 适用合同与完整结果
 
@@ -54,7 +54,7 @@ C02-F55 → 原 C24-F09 → 一次 C24-F01：原 Client/完整 Binding/B/A/obser
 
 首依赖实际调用材料只在 PM `.local/hostname-binding/seam/`：原 migrations/SQLite/repos/TxRunner、`CreateInbound`、原完整列表 Patch、关闭重开同 DB/key、CompileFrozen、真实 revision repository/applied reader 和原 exporter。先核新 scalar 通过纯复制/JSON 保存/Frozen 且地址与 SNI 来源隔离，随后展开 F10/UI。用于 applied 隔离的 revision/pointer 是明确的只读导出 fixture；不声称真实 Push/Node runtime。实际结果与边界在完成后补录，未运行不写 PASS。
 
-首实调用已完成：`seam/main.go` 与 `seam/run-1/` 原件证明 real caller-owned GetTx 短事务先结束、CreateInbound 深副本保 scalar/证书 slice/transport map、原 Inbounds-only Patch 保其他组和非目标、同 DB/key 重开完全同值、CompileFrozen 证书路径输出且入站不输出 SNI、旧 immutable fixture 的 applied 地址/SNI 与后来 saved 两值隔离、原 manual 地址/SNI/不同公开端口保持。`actual-save-failure.json` 保原 standalone Patch 的 SQLite RAISE(ABORT) 1811 cause，失败后 Draft 不变；无跨调用原子性声明。原三个受改包 inbound/drafts/export 回归通过，完整原输出在 `seam/regression.log`。首代码只实现两 typed scalar 和原 F01 的显式来源消费，F10/API/UI/正常浏览器及完整 PM 验收尚未完成。
+首实调用已完成：`seam/main.go` 与 `seam/run-1/` 原件证明 real caller-owned GetTx 短事务先结束、CreateInbound 深副本保 scalar/证书 slice/transport map、原 Inbounds-only Patch 保其他组和非目标、同 DB/key 重开完全同值、CompileFrozen 证书路径输出且入站不输出 SNI、旧 immutable fixture 的 applied 地址/SNI 与后来 saved 两值隔离、原 manual 地址/SNI/不同公开端口保持。`actual-save-failure.json` 保原 standalone Patch 的 SQLite RAISE(ABORT) 1811 cause，失败后 Draft 不变；无跨调用原子性声明。原三个受改包 inbound/drafts/export 回归通过，完整原输出在 `seam/regression.log`。截至首接缝时，代码只实现两 typed scalar 和原 F01 的显式来源消费；当时尚未完成的 F10/API/UI/正常浏览器与 PM 验收由末尾完整结果承接，首 applied fixture不证明 Push 或最终正常产品。
 
 实际读源码并直接复用 XUI 的 saved readers、CreateInbound、Patch、Frozen、renderer/exporter，不移植第二生成或身份系统。Reference：
 
@@ -119,7 +119,7 @@ PM 的有效正常独立输入/字面预期为 PM `.local/hostname-binding/pm-in
 
 空 Tag 保值不取消：Worker 用另版独立 case 验证正常绑定保存/同库回读完整保原空 Tag，随后原 Compile 明确拒绝且零产物；不要求该不合法编译输入完成正常 source/Blob/ZIP。PM 对应输入/字面预期为 `pm-input-empty-tag-rev3.json`、`pm-expected-empty-tag-rev3.json`，只在正常 rev3 上明确令 WS Tag 为空并另标 fixture_id；预期是 `compiler.CompileInbounds` 的 `xray.compiler.inbounds_invalid`、精确 `inbound_id=pm12-ws`/`inbound tag is empty`、零 compiled 结果且不创建 immutable revision。Worker 必须同时交这两个明确 case 的必要可运行入口，不暗修输入、不改 oracle、加 tag fallback 或放宽 compiler/身份。
 
-首派前封存 PM input `5b43c604c877aee2f6aaf92c649265d57e70ed3ccf40fe26c4d3e0b445f45e24`、expected `c2e1a18eb27234f18f510fc5f6904a463cb3e8965dfd373328ac1c806b238a17` 与原 `pm-input-seal.json` 完整保留。原 rev2 根据 `sup2204-firstfreeze3067-correction` 只设 WS 空 Tag/保值预期，其 input/expected/seal 原件继续保留，但空 Tag 与遗漏 HY2 协议对象已使它失去正常 Compile fixture 前提；不得再用它要求正常成功。rev3 正常业务输入相对 rev2 仅恢复 v1 已有明确 `pm12-ws-tag`、补 HY2 协议对象，预期仅相应改字面 Tag/保值项，fixture_id 标记新版本，其他地址/SNI/证书/完整配置/认证/端口/source/文件预期保持。另版空 Tag 支线只断言保存保值和原拒绝。四项 hash 与旧六项保全 hash 见 `pm-input-seal-rev3.json`，差量依据见 `pm-input-rev3-delta.md`，均未运行。runner 参数仍为明确 input/expected/独立运行目录，采用该文件的 Node/clients/源/Profile/完整 document/绑定/导出参数，Worker 自选不同业务值的同形另版输入，不拿 PM 输入当自己的验收。CF token 只是在正常源保存流程中使用的本地 opaque fixture，未验证或用于外部 API；不声称 CF 成功。
+首派前封存 PM input `5b43c604c877aee2f6aaf92c649265d57e70ed3ccf40fe26c4d3e0b445f45e24`、expected `c2e1a18eb27234f18f510fc5f6904a463cb3e8965dfd373328ac1c806b238a17` 与原 `pm-input-seal.json` 完整保留。原 rev2 根据 `sup2204-firstfreeze3067-correction` 只设 WS 空 Tag/保值预期，其 input/expected/seal 原件继续保留，但空 Tag 与遗漏 HY2 协议对象已使它失去正常 Compile fixture 前提；不得再用它要求正常成功。rev3 正常业务输入相对 rev2 仅恢复 v1 已有明确 `pm12-ws-tag`、补 HY2 协议对象，预期仅相应改字面 Tag/保值项，fixture_id 标记新版本，其他地址/SNI/证书/完整配置/认证/端口/source/文件预期保持。另版空 Tag 支线只断言保存保值和原拒绝。四项 hash 与旧六项保全 hash 见 `pm-input-seal-rev3.json`，差量依据见 `pm-input-rev3-delta.md`；封存时尚未运行，当前亲验见末尾。runner 参数仍为明确 input/expected/独立运行目录，采用该文件的 Node/clients/源/Profile/完整 document/绑定/导出参数，Worker 自选不同业务值的同形另版输入，不拿 PM 输入当自己的验收。CF token 只是在正常源保存流程中使用的本地 opaque fixture，未验证或用于外部 API；不声称 CF 成功。
 
 若证明入口必须新增/大改，按 DELIVERY 判断合同遗漏/Worker 缺材料/PM 自身探针错误；前两项由同一未验收 Worker 原位补交，PM 不先 accepted 后另开长期验证实现。
 
@@ -171,7 +171,7 @@ Worker 的 `handoff.json`、`README.md`、`prepare.go`、`run.mjs`、`input.json
 
 ## 当前 PM3078 唯一继任区间与下一接续点
 
-正式 PM12-2204 已沿 SUP 唯一 result 换绑为 `01a17bf3-395c-7971-adc5-76f302e6a8b0`，parent 仍为稳定 SUPERVISOR；原 PM 已归档，3078/接管报告3084已由 SUP 本人处理。原 Worker3074决定不取消，原 detached 快照与受限材料保全、尚未集成产品，由本 PM 独占管理唯一同任务继任；SUP 不联系或验收 Worker。原创建者至首完整集成点的三字段在唯一successor-request/result和提交09a0c2ae中保留。稳定SUP已用`sup2204-extend-pm3095-final-capability`明确下一有界段，三字段原件为`/work/xui/.local/supervisor-root-finalsystem-boot-continuation-20261025/capi-supervisor-3085/pm3095-next-interval.json`，完整决定为同目录`decision3095.md`；当前适用三字段为：
+正式 PM12-2204 已沿 SUP 唯一 result 换绑为 `01a17bf3-395c-7971-adc5-76f302e6a8b0`，parent 仍为稳定 SUPERVISOR；原 PM 已归档，3078/接管报告3084已由 SUP 本人处理。原 Worker3074决定不取消，原 detached 快照与受限材料保全，由本 PM 独占管理唯一同任务继任；SUP 不联系或验收 Worker。原创建者至首完整集成点的三字段在唯一successor-request/result和提交09a0c2ae中保留。稳定SUP已用`sup2204-extend-pm3095-final-capability`明确下一有界段，三字段原件为`/work/xui/.local/supervisor-root-finalsystem-boot-continuation-20261025/capi-supervisor-3085/pm3095-next-interval.json`，完整决定为同目录`decision3095.md`；当前适用三字段为：
 
 ```json
 {
@@ -181,6 +181,18 @@ Worker 的 `handoff.json`、`README.md`、`prepare.go`、`run.mjs`、`input.json
 }
 ```
 
-原首完整集成段结束点已实际满足：最小正常前提修正6ee5/授权current-catalog576a已发布并由唯一原Worker3074继任实际取得；其原detached树交付HEAD为`f3ab9e5579edbff208c3e8036abda9c6a9fbe963`（实际代码86a6e953、docs集成e057），checkpoint3091与delivered3092的正常XHTTP+HY2全链、另版空Tag保存/原Compile拒绝零产物材料已收到。正常三新Controller/browser同DB-key保存回读编辑Compile、同一次Frozen两来源raw/base64/两个native/正常二Client ZIP与原Blob字节、真实保存失败保状态均有Worker原件；PM尚未独立亲验或接受。原件、两case字面seal、失败及控制交清入口只取Worker `.local/hostname-binding/material-rev3/delivery.json` 与README；最终seal/旧9项原件hash已核，Worker实际自然completed/error=null/空队列，五Controller PID均退出，不冒VM idle或Push。
+原首完整集成段结束点已实际满足：最小正常前提修正6ee5/授权current-catalog576a已发布并由唯一原Worker3074继任实际取得；其原detached树交付HEAD为`f3ab9e5579edbff208c3e8036abda9c6a9fbe963`（实际代码86a6e953、docs集成e057），checkpoint3091与delivered3092的正常XHTTP+HY2全链、另版空Tag保存/原Compile拒绝零产物材料已收到。正常三新Controller/browser同DB-key保存回读编辑Compile、同一次Frozen两来源raw/base64/两个native/正常二Client ZIP与原Blob字节、真实保存失败保状态均有Worker原件；截至该接续点PM尚未独立亲验或接受。原件、两case字面seal、失败及控制交清入口只取Worker `.local/hostname-binding/material-rev3/delivery.json` 与README；最终seal/旧9项原件hash已核，Worker实际自然completed/error=null/空队列，五Controller PID均退出，不冒VM idle或Push。
 
 本次触发/决定：原首完整正常集成到界，稳定SUP已读Task/STATUS09a0c2ae、本人摘要/原件核对及三依据，明确允许上述同能力有界续任。连续性收益为已完整审原spec、CreateInbound→Patch→Frozen→BuildNodeIR→compiler/renderer/exporter与原63/86代码差量，派前WS+HY2/空Tag独立输入与同一现成入口的final/source/native/Blob断言已对应；立即交接会重复这一具体映射核对。可靠证据为原指派/allowlist/唯一Role树分支PR与sol-max never-full不变，正常合法Tag和保存空Tag原拒绝严格分开、HY2独立对象明确，compiler/身份/literal未改，旧失败/最终seal/单写者保全，Worker已交而PM尚未验边界清楚；三个失败仅是原折叠组/native探针结构/页面reload的入口修正。只续到上述两套PM输入新DB-key亲验、最终产品/current/catalog核对，合格后唯一merge/Worker资源交清并向稳定SUP交完整能力；该点结束，或更早新关键语义/owner-path反证、必须新增/大改证明入口、明显返修增长或上下文不可靠即同任务安全交回。许可不扩大compiler/identity/资源/历史矩阵权限，不补隐式值、不反算oracle，applied仍原不可变导出fixture；SUP同任务换任不暂停已明确区间，不以普通ack作审批。
+
+## PM 独立亲验与当前收口
+
+唯一 W12-2205 继任实际绑定为 `01a17c1d-a251-7712-addd-3d67f7cf64d4`，保持原 #2205/detached树、sol/high never/full；原3074接续、取版和原 Worker归档入口在 PM `.local/hostname-binding/worker3074-successor/`。其交付 f3ab9e55 已通过产品 merge commit `7be6d147a4f9eab7824e15cf0cd6c730db3f42b8` 集成至原 PM分支，全部产品路径与 Worker交付逐文件相同。合并只将 Task/STATUS 的当前合同保留为 PM已获授权版本，Worker署名旧历史和原失败仍在原树/Git父提交，不把旧建议当当前裁决。
+
+PM完整核最终 spec/source/diff/provider-consumer、`material-rev3`最终 runner/断言、原四封存 hash 与失败边界后，直接复用同一新构建生产入口，亲跑自己的 VLESS WS+HY2正常输入和独立 emptyTag输入。`runs/pm-normal-rev3-1` 与 `runs/pm-empty-tag-rev3-1` 均通过；每场使用独立新 DB/key，且与 Worker两场不同。正常同 Node hostname/明确 Profile/条目及追加、四次浏览器保存/Cancel零POST、完整配置和非目标/其他组/Client-Binding/A-B/history保值、同库三新 Controller-browser回读/再编辑/Compile、同 Frozen.Draft+Compiled 的 applied/saved 原raw/base64/两个native/二Client ZIP与同次响应 Blob字节、原手填和真实保存失败均已核。另场保存/新Controller回读保空Tag，原 typed Compile精确拒绝、零Frozen产物且不创建revision。输入/oracle/runner未改，原两case结果与本次本人核对只引用 PM `.local/hostname-binding/pm-independent-rev3-verification.json`，完整原件仍在同目录 `runs/`。
+
+applied仅是原CompileFrozen/CreateRevision/SetAppliedRevision建立的明确不可变导出fixture，非Push/Node运行证明。本人后置比较曾误跨fixture建立比较applied指针，已改用建立后的回读作为第二次绑定基线；两次绑定各自保原applied，未改任何输入、预期、产品或运行原件。原最终认证/current限制、高级unsupported/null-artifact保留，未重验旧能力矩阵、未补隐式值或放宽compiler/identity。
+
+最终产品分支六个定向Go包、HostnameBindingEditor组件检查、原网页构建与Controller构建通过；首次网页构建因尚未安装锁定依赖失败的日志保留，原 `npm ci` 后重建通过且锁文件未改。必要current/API/catalog与实际代码和完整Task核对，永久owner/ID/kind/points及原直接边保持。检查/精确集成记录取 PM `.local/hostname-binding/pm-product-integration.json` 与 `pm-rev3-checks/`。独立验收结论为合格；唯一PR2206实际merge、Worker业务接受/原生归档和资源custody由原Issue/消息箱分别记实，不将该结论冒写成已完成这些操作。
+
+本次恢复复用3095原区间与三依据：亲验字面值到原source/native/Blob及逐文件产品集成仍是同一接线，下一步只完成已验证产品/current的唯一merge及Worker资源交清；授权/身份/路径和已验边界未变，无新关键反证或新增证明入口。该能力交清即本任结束，不接第二能力。PM与Worker两树、v1/rev2/rev3输入/DB-key、旧/成功/失败run与原包/ref均原址受限保全；题内新Controller/browser/runner已退出，不由此推VM idle。c002/PM17/旧CF-DD/#2201两树/正常Agent-Core继续保留，archive不授权删除。

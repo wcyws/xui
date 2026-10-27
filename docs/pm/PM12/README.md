@@ -127,7 +127,7 @@
 
 ## 当前状态
 
-唯一 integrating `PM12-2204` 在 `codex/pm12-hostname-binding-2204` 承接 [#2204](https://github.com/wcyws/xui/issues/2204)，完整首冻结、真实关键接缝、唯一 Worker 材料和 PM 独立输入/验收取 [同一 Task](workers/hostname-binding.md)。当前真实 carrier/纯复制/原 Patch/同库回读/Frozen-export 接缝已核，完整正常服务/API/UI 仍由该任务实施和验收；首 checkpoint 不代表交付或接受。
+[#2204](https://github.com/wcyws/xui/issues/2204)已接通正常Certificates明确绑定与Clients同source原文件消费，唯一 integrating `PM12-2204` 在原分支以不同派前WS+HY2正常/独立emptyTag输入、新DB-key与新Controller/browser完整亲验通过：原保存/回读编辑Compile、完整配置和身份Binding/A-B/history保值、同Frozen两来源原raw/base64/native/二Client ZIP/Blob闭合，空Tag保存保持与原Compile拒绝零产物分别成立。HY2独立协议对象、原手填/显式port/最终认证和unsupported保持，applied仍明确不可变导出fixture，不证明Push/Node运行。最终产品/current/catalog与定向Go/组件/网页/Controller构建已核；首冻结、原反证/旧失败、唯一Worker材料及独立证明见[同一Task](workers/hostname-binding.md)，实际唯一PR2206 merge、Worker接受/归档与资源custody取原Issue/消息箱。两树和全部受限原件继续保全，完成原SUP3095收口区间后不接第二能力。
 
 正式 integrating `PM12-2201` 在 `codex/pm12-cfxhttp-preset-2201` 承接[#2201](https://github.com/wcyws/xui/issues/2201)，完整合同、唯一Worker和精确产品/运行/收口证据取[同一Task](workers/cfxhttp-preset.md)及原tracking/消息箱。正常Xray已接通真实保存Node/hostname/明确Profile→C12-F01独立typed预设→明确Add保完整旧列表→原Save/同DB-key新进程-browser/原控件继续编辑→完整Compile。Worker与PM不同封存输入各亲跑通过，固定官方Core配置接受通过；配置输出、显式Push和CF实际连通分别成立，F10 已有入站明确绑定由 #2204 独立承接。
 
