@@ -10,7 +10,7 @@ PM15-2211 在 assigned `a8d392ae` 核完整原 assignment/create/三字段、真
 | 3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e`：json_service.go 完整 streamData/genHy，latest dropServerOnlyFinalMasks 所需函数 | 完整 native 层次与客户端同 mask 表达；不采全局合并/服务器 masquerade/猜 listen/新 UDPHop/default 系统。filter 不是 Sudoku。 |
 | 原 XUI PreparedEndpoint/hysteria2Query/GECKO format 分离/encodeXrayClient，F09/F07/HTTP/Dialogs 与原 FinalMask/Save/Compile/Push；只读 tools/hy2-gecko-proof 与所用 static-links-proof 单元 | 同次来源/历史成员/当前限制/同 Blob 保持；只增不能由标准 URI 表达的 Sudoku native，必要正常材料适配新 task 目录，必须实际走原 FinalMask 控件。 |
 
-固定/latest snapshots、原 SHA256 与逐单元 diff 只读来自 SUP 本题 reference；PM live 核 Xray HEAD `1576e795632d101b3f0988064b3cf9fd7e136d2b` 和 3x-ui `c621ba9014a6aa21fd7c9ecf45655e44e24ebf13`。Sudoku声明/Build、conn_udp/table不变；config wrapper/innermost 演进不改变本单 UDP 接缝；3x-ui 新 filter/UDPHop 不复制。本人新固定官方包/真实 XUI renderer 与两 Core seam 成功，首失败原件未覆盖；这不是正常产品或独立终验 PASS。Worker 须自己实读并署名版本/采用差异，不能冒用本人或 accepted 回执。
+固定/latest snapshots、原 SHA256 与逐单元 diff 只读来自 SUP 本题 reference；接管PM live 核 Xray HEAD `229799a7a37a7477560630ef24aac0a1d634f6a7` 和 3x-ui `c621ba9014a6aa21fd7c9ecf45655e44e24ebf13`，Xray四个所需文件与已读1576e795 latest逐字节一致。Sudoku声明/Build、conn_udp/table不变；config wrapper/innermost 演进不改变本单 UDP 接缝；3x-ui 新 filter/UDPHop 不复制。原新固定官方包/真实 XUI renderer 与两 Core seam成功和首失败原件按未变版保留，这不是正常产品或独立终验PASS。当前实读Agent.RunAgent、traffic owner、并发ServeCommands/snapshot和原service/proxy/native材料，下一必要入口覆盖真实采集/RPC/恢复；系统PRoot与成熟固定版本差异本身不授权升级。Worker须本人实取本次current及必要源链，已读未变合同复用，不冒用PM/accepted回执。
 
 ## 已交 HY2 GECKO native #2208
 

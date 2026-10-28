@@ -4,7 +4,7 @@
 
 完整合同与精确路径、直接provider/consumer、固定/latest Reference、最小材料和派前Acer/PM不同Willow封存均取唯一任务。Worker产品 `2e7b15e2`/合同 `d5d5e202` 已集成发布 `de162867`；Acer r4和PM首审3125是首集成，旧seam仅接缝，不因换任重做。PM Willow r2正式38项前置与完整正常回包/原Blob/source/ZIP已有原件，但proxy SIGSEGV/ptrace I/O/Core恢复干扰wrong-PSK因果，整体正常终验尚未可靠通过，原成功和失败分别保全。
 
-稳定PM已由3143唯一继任实际接管并报告3147。原Worker运行态必要材料b8122d54已由3150安全交回，PM独立审源码/实际原件/25对响应与65个已记录PID控制后纳入发布同分支；正常runner只补native PID/time/signal取证字段，执行/生产业务/依赖保持。短运行态身份/响应成立，但未含原Agent并发采集/RPC/恢复，原故障仍不能可靠解释，因此本任按原提前反思信号安全交回，未启动新完整Willow。下一接续点为原Agent执行条件最短证据及必要方案；后段和唯一同任务继任由SUP决定，不自动实验/换依赖/accept或产品merge。完整可靠Willow、同产品PR/review/merge、领域/current/catalog/API/Reference和原Worker/资源收口仍是同能力余项。
+稳定PM已沿3152唯一result实际接管并报告decision3155，旧3143/3147已完成。本任三字段仅取原#2211指定pm-handoff3152创建请求。原Worker运行态必要材料b8122d54/3150和PM原25对响应/65记录PID审查已纳入cc309b1f，按已核版保留；正常runner只补native PID/time/signal，执行/生产业务/依赖保持。短身份/响应成立，原Agent并发采集/RPC/恢复仍未覆盖，故障未可靠解释。当前先给原Worker真实1s采集、正常snapshot/RPC及confirmed/恢复的最短必要材料新区间；可靠执行依据成立后仅用未变封存Willow与全新root取得首份完整实际结果/控制checkpoint，到界或无法可靠进入时更早交回，后段由SUP决定。未启动新完整Willow，不自动扩实验/换依赖/accept或产品merge。完整同产品PR/review/merge、领域/current/catalog/API/Reference和原Worker/资源收口仍是同能力余项。
 
 唯一W15-2212的3123/3135及当前完整结果尚未accepted；本次3150是未证根因的decision，原turn已completed/全queue空，detached b8122d54及全部原件保持。PM为唯一控制者，接续PM先核原#2212和已交控制、明确新必要区间再恢复，不重建Worker/任务/分支，不重放旧repair或为通知唤醒。产品PR尚未创建，接管、材料通过和runner退出0均不代能力验收。
 

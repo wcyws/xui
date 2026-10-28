@@ -6,11 +6,11 @@
 
 正常已有合法 HY2/TLS 入站，通过原 FinalMask 控件保存单 UDP Sudoku 的完整有效设置，同 DB-key 新 Controller/browser 重开回读、Compile、显式 Push/真实 applied Task；正常 Clients 从所选来源下载原 Xray native Blob，固定官方 Core 直接消费并取得真实双向载荷。完整能力还包括 PM 不同输入独立亲验、唯一产品 PR/merge、领域及授权 catalog、Worker/资源收口，不能以 helper、Core config-test 或 PR 代替。
 
-当前PM已沿原3143唯一result接管，身份、实际绑定和本任三字段只取 [#2211](https://github.com/wcyws/xui/issues/2211) 当前指定创建请求；不把会话结束条件当产品限制。必要运行态材料已独立核妥纳入，但原Agent故障仍不能可靠解释，未启动新完整Willow；本任按该提前反思信号安全交回，原checkpoint见下方。完整能力未完成，后段/唯一同任务继任由直属SUP决定，未自动授权另一场、Worker accept或产品merge。
+当前PM已沿原3152唯一result接管为 capi `01a18285-d985-75e0-9b85-2f2a36ebf185`，直属稳定SUP当前 `01a18277-1925-7002-a592-72f3ebabf8c5`，接管decision3155；本任三字段仅取 [#2211](https://github.com/wcyws/xui/issues/2211) 指定 `pm-handoff3152/next-pm-request.json/work_interval`，不把会话结束条件当产品限制。原3143/3147已完成，必要材料b8122d54/current cc309b1f按已核版保留；原Agent故障仍不能可靠解释，尚未启动新完整Willow。本任先核原Agent真实并发采集/RPC/恢复条件与成熟Reference的最短必要处理，在可靠依据成立后仅取未变封存Willow全新root的首份完整实际结果/控制checkpoint，无法可靠进入时更早安全交回；后段由SUP决定，不自动另一场、Worker accept或产品merge。
 
-Worker原首完整集成及第一次service/proot反馈均已交回但尚未accepted；原反馈的三组STOPPED探针不能覆盖后续Willow r2运行态SIGSEGV/ptrace I/O和Core恢复。本次同一#2212的运行态必要材料以b8122d54/decision3150安全交回，原turn自然completed/全部queue空；该最近区间已到界，不自动恢复或更换Worker。PM为唯一管理者，接续PM沿原#2212明确下一必要区间再派；稳定parent仍PM15-2211。
+Worker原首完整集成及第一次service/proot反馈均已交回但尚未accepted；原反馈的三组STOPPED探针和b8122d54短运行态查询不能覆盖Willow r2运行态SIGSEGV/ptrace I/O和Core恢复。3150/3151已由原PM处理，最新turn自然completed/error=null、全部queue空；原Worker仍唯一W15-2212、parent PM15-2211，无handoff/pause。当前PM先确定下列必要新区间，再借同一条必要指令同步接续人/精确版本，不重放旧repair或为纯通知唤醒。
 
-Worker本次有界必要材料区间由PM确定并在新指令前核原#2212：**scope** 为实取本次精确发布版本，围绕运行中的固定官方Core，用生产GetLoadedCore/GetXrayBootID及当前proot/service-command入口取得最短可复现/可否证材料，区分代理执行失败、真实PID身份与native命令状态，按成熟Reference提出或完成已授权路径内的最小必要修正；不改产品合同/封存输入预期/生产业务/依赖或额外路径，不重跑完整Acer/Willow。**end_condition** 为这一份运行态定向证据、必要可运行材料或immutable修正及精确控制结果交PM后自然返回，无法可靠解释或需要超当前授权的变化时更早decision安全交回。**review_triggers** 为实际故障仍无可靠解释、需改完整合同/封存/生产业务/依赖/额外路径、证明或返修增长、前置unknown/执行控制冲突及上下文压力；先按DELIVERY三依据交PM，不扩实验室。仍用最近 `gpt-6.1-sol/high`、never/full：当前是未覆盖的运行前提与执行层反证，尚无模型升档依据。
+Worker本次有界必要材料区间由PM确定，首业务动作前fresh核原#2212：**scope** 为实取本次精确发布版本，复用原run.mjs、prepare.go及成熟tracked Reference，在自己全新root形成并亲跑一个覆盖原真实Agent的最短必要入口：原1s定时采集、正常snapshot/RPC实际并发命令路径、confirmed配置与真实恢复owner；记录service proxy/native status、signal、PID、始末时间及Agent窗口/恢复、Core实际PID/boot，区分执行失败与真实Core变化，按实际反证选择或完成已授权proof路径内的最小必要处理。只读生产Agent/Node，不关闭采集或伪造恢复，不改产品合同/封存输入预期/生产业务/依赖或额外路径，不重跑完整Acer/Willow。**end_condition** 为这一份真实Agent入口、实际成功/失败/未证、确需且已授权的最小修正及精确控制结果交PM后自然返回；无法可靠解释或需超当前授权变化时更早decision安全交回，不扩压力矩阵或追加整场。**review_triggers** 为真实入口仍不能可靠复现/否证原干扰、需改完整合同/封存/生产业务/依赖/额外路径、必要材料或返修增长、前置unknown/失败、执行控制冲突及上下文压力；先核原对象，按DELIVERY三依据交PM。仍用最近 `gpt-6.1-sol/high`、never/full；普通技术/已供资源按current自主择优，PRoot版本差异本身不是升级依据。
 
 ## 工作树、版本、读取与权限
 
@@ -52,7 +52,7 @@ source=applied 只读 immutable revision，saved_draft 原一次 CompileFrozen �
 
 固定 Xray `5ca6f4b7d4dc20a881d4330e498892697627ec0c`/26.7.28：`infra/conf/transport_finalmask.go` 的 Sudoku声明/Build、Mask.Build、loader 及 `transport/internet/finalmask/sudoku/{config.go,conn_udp.go,table.go}` 的完整适用解析/双向构造。固定 3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e`：`internal/sub/json_service.go` 完整 streamData/genHy。本人实读的固定/latest 原文件/hash/diff 在只读 `/work/xui/.local/supervisor-sudoku-native-20261028/reference/`，Worker 必须自己实读并署名采用/必要差异，不能借 PM/旧 Worker 回执。
 
-当前 upstream HEAD Xray `1576e795632d101b3f0988064b3cf9fd7e136d2b` 与 3x-ui `c621ba9014a6aa21fd7c9ecf45655e44e24ebf13` 已 PM live 核；Sudoku声明/Build及 conn_udp/table不变，wrapper/innermost API 演进，不升级；3x-ui 新增 server-only filter 去除与 UDPHop 迁移，filter 不是 Sudoku。不移植全局 mask merge、服务器 masquerade、猜 listen 或整客户端默认系统。补充实际 Freedom allow 来源在 PM 本题私人 `pm/reference/freedom.go`，3x-ui dropServerOnlyFinalMasks 来源同目录。
+当前 upstream HEAD Xray `229799a7a37a7477560630ef24aac0a1d634f6a7` 与 3x-ui `c621ba9014a6aa21fd7c9ecf45655e44e24ebf13` 已 PM live 核；Xray上述四个所需文件与已读1576e795 latest逐字节一致。Sudoku声明/Build及 conn_udp/table不变，wrapper/innermost API 演进，不升级；3x-ui 新增 server-only filter 去除与 UDPHop 迁移，filter 不是 Sudoku。不移植全局 mask merge、服务器 masquerade、猜 listen 或整客户端默认系统。补充实际 Freedom allow 来源在 PM 本题私人 `pm/reference/freedom.go`，3x-ui dropServerOnlyFinalMasks 来源同目录。
 
 PM 派前直接调用原 `advanced.RenderFinalMask`，基线 F06 真返回 unsupported/null；使用新固定官方发行包（ZIP SHA256 `8195d909f1109b8f3d99eefe401a3c451d7bf4af71f24d3815420f77e5dd2a40`，实际 version 26.7.28@5ca6f4b7），两侧原 UDP settings 跑通真实 upload/echo reply，自定义表/alias/padding 原值和 3-byte password 保持，curl exit0。原错误 Freedom action 探针在 `pm/seam/` 被 config-test 拒绝且未启动 Core；仅修正为固定源码 allow 的新 `pm/seam-r2/` 有 result/core logs/原载荷与 cleanup，所有孩子已退出。该 seam 只核 Core/renderer 接缝，不证明正常 Save/重开/Push/Clients，也不算独立终验。
 
@@ -93,13 +93,19 @@ Worker首产品 `2e7b15e216358743bdc846f1ef94e6bc8f1e4100` 与parent `d5d5e20269
 
 Willow r2正式38项前置先通过，同封存input/expected/实际input.secret_key_base64自构建正常全链、完整native literal及原Blob、3836/恢复1166字节回包、applied X/Save-only Y、Binding/manual/hostname、raw/Base64和同次ZIP均有原件。但Agent 11次SIGSEGV、8条ptrace I/O、10次Core启动/8次recovery_restored，wrong-PSK期有Core恢复，curl56/无marker不能独立证明拒绝因果。原3142高层核与3143安全交回一致：正常终验未可靠通过，未定位proot根因，未证Sudoku或产品缺陷。38项前置不覆盖后续执行层；runner退出0不代可靠结果。
 
-本次PM已独立完整读有效spec/实际provider-consumer/固定及latest Reference/runner/指定原证据，核原#2211三字段与唯一request/result一致，沿3143唯一result换绑并报告3147，旧PM精确归档complete。新原Worker真实fetch/read/integrate b4a4b9a6至73a54a3f，必要材料b8122d54/3150及实际原件已由PM独立核：运行中生产loaded/boot读真实exe/argv/environ，proot及直接各3pair，Core1912605/boot1912605:294169767始中末一致、1start、25对proxy原IPC与native stdout/stderr/status逐字节一致；原r1缺失的nativePID字段未倒填。PM核65个实际已记录PID均不存在、两个新root无进程/Unix监听、旧新端口释放，原cleanup Z与全部失败保留。源码及正常runner只增取证字段，经独立语法检查后纳入发布同一产品分支，生产native/执行/依赖未改。PM审查为assigned `.local/hy2-sudoku-native/pm/handoff3143/worker-runtime-material-review.json`，完整当前checkpoint为同目录pm-checkpoint.md；未接受Worker或产品merge。
+上一任PM已独立完整读有效spec/实际provider-consumer/固定及latest Reference/runner/指定原证据，核原#2211三字段与唯一request/result一致，沿3143唯一result换绑并报告3147，旧PM精确归档complete。新原Worker真实fetch/read/integrate b4a4b9a6至73a54a3f，必要材料b8122d54/3150及实际原件已由PM独立核：运行中生产loaded/boot读真实exe/argv/environ，proot及直接各3pair，Core1912605/boot1912605:294169767始中末一致、1start、25对proxy原IPC与native stdout/stderr/status逐字节一致；原r1缺失的nativePID字段未倒填。PM核65个实际已记录PID均不存在、两个新root无进程/Unix监听、旧新端口释放，原cleanup Z与全部失败保留。源码及正常runner只增取证字段，经独立语法检查后纳入发布同一产品分支，生产native/执行/依赖未改。PM审查为assigned `.local/hy2-sudoku-native/pm/handoff3143/worker-runtime-material-review.json`，完整当前checkpoint为同目录pm-checkpoint.md；未接受Worker或产品merge。
 
 原Worker cddffae2署名反馈随73a54a3f保全纳入，3123/3135仍未accepted。原 `pm15-2211-form-current-d5d5e202`、`pm15-2211-willow-r1-bridge-repair`及本次 `pm15-2211-runtime-material-b4a4b9a6`均实际handled，不重放；3150是故障仍无可靠解释的decision，不是delivered/已修复。原新turn01a1822d-5b3e-7182-b053-c7289354ba5d自然completed/error=null、全部queue空，无在途写入；完整材料/必要记录/准确限制取Worker本人 `.local/hy2-sudoku-native/runtime-intake-b4/runtime-delivery.md`，原r1/r2短运行结果各在runtime-r1/runtime-r2。下一有权PM定新必要区间，沿原角色送达接续人/精确版本，不为纯通知唤醒。
 
 保全入口保持Worker assigned `.local/hy2-sudoku-native/` 全部input/expected/key/seals/成功失败/reference/首交与原repair，PM assigned同题 `pm/{independent/,seam/,seam-r2/,willow-r1/,willow-r2/,handoff3126/,handoff3133/,handoff3143/}` 与首审/创建/本题deps。旧误将seal.db_key说明作路径及前置exit1后仍启动的失败不被后验key相符倒填。只使用本题新root、精确控制自己的新PID/监听，不读取accepted旧Worker私料或复制旧key；c002/PM17六refs/旧CF-DD/old-stack.bundle/指定heads/正常Agent-Core及所有树branch原址保全，archive非删除授权。
 
-当前运行态材料未含原Agent并发采集/RPC/恢复条件，原SIGSEGV/ptrace I/O仍未复现或可靠解释，系统PRoot5.1.0与成熟固定25dc/5.5.0的差异不证明必须替换。本任原材料选择/交清的连续性收益已兑现；下一原Agent条件或依赖方案需要新的执行判断，没有在途链必须本任接住，原续任依据在“实际失败仍不能可靠解释”处失效，按DELIVERY优先同任务安全交回。下一点是先核原#2211/原Agent真实条件与成熟Reference，沿原管理链明确有界区间及必要权限；不能只凭短查询绿色再跑完整Willow。只有实际依据消干扰后再用未变封存input/expected/key/全新root亲跑首可靠正常链及控制checkpoint。完整同产品PR/review/merge、精确领域/current/catalog/API/Reference和原Worker资源收口保持未完，后段由SUP决定。
+上一任运行态材料未含原Agent并发采集/RPC/恢复条件，原SIGSEGV/ptrace I/O仍未复现或可靠解释，系统PRoot5.1.0与成熟固定25dc/5.5.0的差异不证明必须替换。原PM材料选择/交清的连续性收益已兑现；下一原Agent条件或依赖方案需要新的执行判断，没有在途链必须原PM接住，原续任依据在“实际失败仍不能可靠解释”处失效，按DELIVERY优先同任务安全交回。下一点是先核原#2211/原Agent真实条件与成熟Reference，沿原管理链明确有界区间及必要权限；不能只凭短查询绿色再跑完整Willow。只有实际依据消干扰后再用未变封存input/expected/key/全新root亲跑首可靠正常链及控制checkpoint。完整同产品PR/review/merge、精确领域/current/catalog/API/Reference和原Worker资源收口保持未完，后段由SUP决定。
+
+### 当前3152接管与真实Agent必要接续
+
+独立启动/区间/环境/真实首turn核验及唯一result实际换绑、原PM精确归档complete的原件在 `/work/xui/.local/supervisor-sudoku-native-20261028/pm-handoff3152/{successor-understanding.md,finish-handoff-result.json,takeover-complete-report.json}`。本任恢复自查：只续至正式换绑及本份必要Worker接续，连续性收益是把已实读的traffic owner、并发ServeCommands和service proxy/native差异直接落实为同一原故障的真实入口，避免重复短查询；原合同/授权/owner/已证未证、最新turn/全部queue/clean分支已fresh核，可可靠承担这一段。原Worker本份材料及控制交回、解释仍不足或材料/路径/依赖增长即失效点，再按三依据复议，不因完整目标未完滚动扩段。
+
+必要源链为 `internal/node/agent/run.go` 的真实Agent启动、`traffic_runtime.go` 的1s collection/checkWindow/restore，以及 `ipc/common/serve_commands.go` 并发handler、`metrics/node_snapshot.go` 与实际loaded/boot collectors。短runtime入口只有Go查询循环，没有这条组合链；native响应成功不能排除traced proxy失败。Worker直接复用原成熟隔离service/Agent材料，以真实可复跑入口和最短反证决定必要适配，不预设升级、产品缺陷或另建验证框架。原b8122d54及全部历史记录继续原址保留。
 
 ## Worker 署名实读、实现与材料记录
 
