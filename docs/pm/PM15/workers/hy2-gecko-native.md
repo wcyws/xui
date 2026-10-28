@@ -2,23 +2,33 @@
 
 能力 tracking [#2208](https://github.com/wcyws/xui/issues/2208)，原总目标 [#1403](https://github.com/wcyws/xui/issues/1403)。integrating PM 为 PM15-2208，唯一直属上级 SUPERVISOR；唯一 Worker W15-2209，任务 [#2209](https://github.com/wcyws/xui/issues/2209)，唯一管理者 PM15-2208。唯一产品分支 codex/pm15-hy2-gecko-native-2208，不另建产品分支或 PR。起始基线 9ae2a096abbbb7c8d0c0bf006e1c55791f5f95c8。
 
-完整能力授权只有 /work/xui/.local/supervisor-hy2-gecko-native-20261028/pm-assignment.md（SHA256 2c02e0fea8b9d9fda8af19e076d634b59b87f7609388219aea53c555b351df1f）及同目录 capability-decision.md。本页冻结这一内聚结果的行为、允许写路径、材料与独立验收，复用既有共享合同，不把本任区间缩成完整目标。当前 Worker 已交付首次正常完整集成：产品提交 e163a73b5fd1592904cf8af6b8cff4f2f0b1d973、实现/材料章节与命令留证提交 3d02cf8ffd201e7bc3eb4a5d7a3ebc68f1fec14c。PM 已核本题 r7 原件，本任到界复议；PM 分支尚未集成 Worker 产品，PM 不同输入亲验、验收/merge、最终文档与子链资源收口仍未完成。
+完整能力授权只有 /work/xui/.local/supervisor-hy2-gecko-native-20261028/pm-assignment.md（SHA256 2c02e0fea8b9d9fda8af19e076d634b59b87f7609388219aea53c555b351df1f）及同目录 capability-decision.md。本页冻结这一内聚结果的行为、允许写路径、材料与独立验收，复用既有共享合同，不把本任区间缩成完整目标。当前 Worker 已交付首次正常完整集成：产品提交 e163a73b5fd1592904cf8af6b8cff4f2f0b1d973、实现/材料章节与命令留证提交 3d02cf8ffd201e7bc3eb4a5d7a3ebc68f1fec14c。PM 已核本题 r7 原件并报告 checkpoint3113；SUP 已明确授权同 PM 接下一有界验收收口段；PM 分支尚未集成 Worker 产品，PM 不同输入亲验、验收/merge、最终文档与子链资源收口仍未完成。
 
 ## 本任工作区间与恢复判断
 
-PM 创建者确定的精确三字段保持原值：
+原 PM 创建者确定的精确三字段保持原值：
 
 - scope：在原1403选定的GECKO HY2原生客户端完整能力内，冻结格式行为、同源依赖、精确写路径、Worker随交材料与PM不同独立输入；先核最不确定GECKO客户端表达接缝，管理唯一Worker实现/接线/正常完整集成，核首次完整集成证据并向SUP报告。
 - end_condition：首次真实完整正常集成的能力checkpoint和剩余独立验收/收口事项交清时复议，或更早安全交回；不把Core配置接受/helper/开PR/材料准备当完整集成，不自动跨第二能力；扩段先获直属SUP明确决定。
 - review_triggers：格式/资格或source反证、Core两端语义与假设不符、需要新增大改证明材料、合同/路径/运行控制冲突、授权依赖变化、多轮返修或上下文负担/理解偏移；无充分理由优先同任务交接。
 
-执行仍以原创建 request/result 的三字段为准，原值及原件不改。本次触发为首次真实完整正常集成已形成：W15-2209 的 checkpoint3110、交付3111及自然终态3112；PM 只读核对正常 Save/同 DB-key 新 Controller-browser 重开/Compile/显式 Push Task `90a4c1cfe7ff2092038c7bddd0615fe5` 与 running revision `339b25b6e6f6f3d3e8705ea1e8d7a648`、原 Blob/完整独立 JSON/外部 DER pin、双向载荷/错 PSK/恢复、来源隔离、raw/Base64 与真实 Binding blocked、ZIP原字节及精确退出。PM 原件为本树 `.local/hy2-gecko-native/pm/first-integration.json`，Worker 原件/失败 r1..r7 在其原树；本任首次集成与余项随 checkpoint 交清后到界，旧“续到首次集成”的依据结束。建议由原 PM 接下一有界验收收口段，当前尚待 SUP 明确决定。
+执行仍以原创建 request/result 的三字段为准，原值及原件不改。本次触发为首次真实完整正常集成已形成：W15-2209 的 checkpoint3110、交付3111及自然终态3112；PM 只读核对正常 Save/同 DB-key 新 Controller-browser 重开/Compile/显式 Push Task `90a4c1cfe7ff2092038c7bddd0615fe5` 与 running revision `339b25b6e6f6f3d3e8705ea1e8d7a648`、原 Blob/完整独立 JSON/外部 DER pin、双向载荷/错 PSK/恢复、来源隔离、raw/Base64 与真实 Binding blocked、ZIP原字节及精确退出。PM 原件为本树 `.local/hy2-gecko-native/pm/first-integration.json`，Worker 原件/失败 r1..r7 在其原树；本任首次集成与余项随 checkpoint 交清后到界，旧“续到首次集成”的依据结束。05b71173/checkpoint3113 当时建议由原 PM 接下一有界验收收口段；SUP 现已明确同意，原三项依据及署名保留如下。
 
 1. 连续性收益：下一段原 Bamboo 倒序范围/整数 Y、完整 UTF8 PSK、同源 applied X/Save-only Y 正好检验刚核的 PreparedEndpoint→GECKO direct native 与旧 URI 分支分离、Core Int32Range 原值和同次身份/限制。PM 已派前封独立 input-v2/expected，掌握只解析外部 DER pin、typed Document 现有零字段规范 wire 和本地 service bridge 的证明边界；立即交接会重复这些必要 source/输入/材料判断。下一段复用已交材料跑自己的不同输入，不继续开发验证工程或重跑旧完整矩阵。
 2. 上下文仍可靠：原授权 SHA256、精确区间、唯一产品分支/直属 owner、PM sol-max 与 Worker sol-high、原身份/Binding/B/A/runtime/hostname_binding 和标准 URI 边界已定向对齐；751cf4da 原位两段已发布并由 Worker 实取集成/handled3108，SUP 指令 handled3109。PM 当前核的是 Worker 新 r7 原件及不同预期字面量/DER pin/原 Blob，102 个相关证据哈希相符，八个精确 PID 均已退出；这不是 PM 独立亲跑或验收。PM 两版输入/seal及 expected 原哈希不变，没有混入2204/2201成功或把材料失败称为产品通过。正常 Agent 自然恢复、proot 探测错误与 curl 事后源码命令补录限制均保留。
 3. 明确失效点：只建议续本 #2208 的 Worker 结果合入、完整 spec/diff/provider-consumer/输入断言审查、PM 原 Bamboo 新 p1 正常关键链亲跑、必要定向回归与最终领域/获授权 global-catalog 更新、产品 PR/merge、Worker 验收/归档及本题资源保全交清，到完整能力交付 SUP 即重新决定；不跨第二能力。若格式/资格/source 或两端 Core 反证、额外路径/运行控制冲突、依赖变化、材料再明显增长、多轮返修或不能可靠核清当前事实，提前交唯一 SUP 安排同任务继任，保留足够准确交回余量。
 
-下一接续点：由 SUP 明确同意这一有界段或安排唯一同任务继任后，先核原 Task、两提交与原 PM seal；再把 e163a73b 和 3d02cf8 的产品/材料变更集成到本产品分支，执行 README 给出的原 Bamboo input-v2/expected、新 `.local/hy2-gecko-native/p1` 命令。PM 单写产品分支和共享文档；Worker 已 delivered、原首 turn completed/error=null，detached 树干净，产品进程/端口已交清，尚未 accepted/归档。3110 首集成核对和3112机械终态可处理，3111 保留给下一段 PM 独立验收/close；未获扩段决定时不执行依赖的亲验、合并或 close。
+下一接续点：SUP 已明确同意下方本段，先核原 Task、两提交与原 PM seal；再把 e163a73b 和 3d02cf8 的产品/材料变更集成到本产品分支，执行 README 给出的原 Bamboo input-v2/expected、新 `.local/hy2-gecko-native/p1` 命令。PM 单写产品分支和共享文档；Worker 已 delivered、原首 turn completed/error=null，detached 树干净，产品进程/端口已交清，尚未 accepted/归档。3110 首集成核对与3112机械终态已 handle；3111 留待本段 PM 独立验收/close。当前仍未亲跑、合并或验收产品，不能把扩段决定冒作这些结果。
+
+### SUP 明确的当前有界验收收口段
+
+原指令 `sup2208-3113-bounded-acceptance`（PM handled3115），直属稳定 SUPERVISOR 的决定依据为 `/work/xui/.local/supervisor-hy2-gecko-native-20261028/capability-decision.md` 的 checkpoint3113 段。当前段精确三字段取该原指令，不改原创建请求/区间与 assignment 哈希：
+
+- scope：原产品分支合入 W15-2209 的 e163a73b 与3d02cf8结果，完成完整spec/source/diff/provider-consumer/输入断言审查，用派前封存原Bamboo input-v2/expected在新p1亲跑正常关键链，进行必要定向回归、原获授权领域/global/catalog准确收口、唯一产品PR/merge、Worker独立验收与归档及题内资源交清。
+- end_condition：这一唯一完整能力向稳定SUPERVISOR交付且成果/尚存机械尾项/资源custody交清，或更早安全交回；不自动跨第二能力。PM仅整个能力合格才delivered，Worker需你独立验收才accept，原始失败与所有输入/预期/seal及原树保留。
+- review_triggers：格式/资格/source或Core两端语义反证、新增路径/依赖/运行控制冲突、材料明显增长、多轮返修或上下文理解不可靠；按DELIVERY先复议，无充分理由优先同任务交接，留准确交回余量。普通可判定实现细节由你按原授权处理，不另造审批或扩大验证矩阵。
+
+PM 继续原 sol-max、never/full，原唯一产品分支/唯一 Worker/全部允许路径与完整能力不变，不创建辅助 agent。原 SUP 正在安排唯一同任务继任，实际换绑后的必要通知另由其沿原链送达；PM 仍只向稳定 SUPERVISOR 报告，正常工作不等旧 SUP 归档。实际已验/未验、原封存输入与资源按本文和 first-integration.json 保留；本段到完整能力交付与余项/custody交清或更早触发即再次复议。
 
 Worker 创建前确定并写入 request 的三字段：
 
