@@ -10,7 +10,7 @@ PM 原创建请求与 assignment 的三字段已在首业务动作前核对：sc
 
 Worker 本任 scope 为本人取得冻结版本、实读 spec/直接依赖/Reference，完成一个内聚的 native 实现、原消费者接线核对及最小可运行材料，取得首完整正常集成并交回全部原件；end_condition 为完整结果提交及首正常集成证据交回 PM，或更早安全返回；review_triggers 同上，另含实现或证明组织开始超出下列必要路径。默认 `gpt-6.1-sol/high`、never/full：真实 provider、固定 Core 接缝和成熟正常链已核，有界适配用默认；没有升档或另起 daemon 的当前依据。Worker 到界给 PM 具体三依据，不擅扩段。
 
-本次压缩后复核：原 PM 区间、owner、授权和事实未变，仍未派 Worker、未进入终验。续到合同发布与唯一派遣并审首正常集成，能直接落实刚亲读的十字段/两侧解析、真实 F01/F06 与原 FinalMask 控件，避免拆断已核接缝到实现的链；可靠证据为原 assignment/create、启动核验、只读源码及下列保留的真实 seam，已验与未验边界明确，不混入 #2208 前提。此依据只到首完整 checkpoint；来源/资格反证、材料增长、控制冲突或理解压力提前失效，按 [DELIVERY](../../../core/DELIVERY.md#role-的防漂移与交接) 交回。届时完整独立终验/merge/文档与资源收口仍属原能力，由 SUP 决定下一有界段。
+本次到界复核：原 assignment/create 三字段、owner 与授权未变，Worker 首正常 r4 已交，PM 已亲审原件并纳入冻结提交。只续完本段纳入/回归/首 checkpoint 交清，三依据为：连续性收益是把已亲审的薄消费分支、原控件/来源/Blob 证据与 exact commit 一并交清；可靠依据是原请求、现行 d5d5e202、未改封存输入、r1/r2 失败与 r3/r4 证明边界、独立断言/源码 hash 和真实 Role 终态，不混入 #2208；明确失效点就是首 checkpoint 交清，反证或控制冲突更早结束。该执行链现已停稳，Willow 下一段没有未完写入或运行链必须由本任接住，缺少扩段的连续性收益，故决定按 [DELIVERY](../../../core/DELIVERY.md#role-的防漂移与交接) 同任务交接，由直属 SUP 安排唯一 PM 继任；整体目标与允许路径不变。
 
 ## 工作树、版本、读取与权限
 
@@ -87,9 +87,23 @@ PM 冻结合同/PM15 current 同产品分支发布具体 commit，Worker fetch/r
 
 原 #2208/#2204/#2201 等已 accepted/archive，不重开、复跑或读旧 Worker 私料；旧所有树/branch/DB-key/input/expected/seals/run，c002锁/refs/归档、PM17六refs、旧 CF-DD/old-stack.bundle/指定heads与正常 Agent-Core 原址保全。归档不是可删。PM 只复用指定 #2208 acceptance3117/close/resources-final 结论；不复制旧 key/DB/bundle。fetch 与旧 gc 权限警告分开，不能清 gc.log/对象/refs。题内原件/树/分支最终原址交稳定 SUP custody，解除前不回收。
 
+## PM 首完整集成 checkpoint 与同任务接续（2026-10-28）
+
+PM15-2211 本人已完整审适用 spec、真实 XUI provider/consumer、固定/latest Reference、新生产源码、全部复用适配 diff、输入/完整预期/断言及首正常原件。本人使用派前 Acer 原封存 literal 独立写断言，直接核原 response/Blob、叶 DER、完整 X/Y native、原控件回读、真实载荷、错 PSK/恢复、Binding/manual/raw/Base64 和 ZIP 字节；核得原 Blob SHA256 `71c5f3118c05b22ad0187cc304faad55255d2df0602b577393565d33d2c2da7e`、upload/reply 3562/3575 bytes、curl 0/56/0。独立审查原件为 PM `.local/hy2-sudoku-native/pm/first-integration-audit.json`；这是对 Worker 首正常结果的独立复核，不是 PM Willow 全链终验。
+
+Worker 冻结提交 `2e7b15e216358743bdc846f1ef94e6bc8f1e4100` 的 parent 恰为本人实际取得的 `d5d5e20269ad179de6487e216cffecfb938c35cb`；PM 把全部 8 个审过的代码/材料文件 SHA256 与该 immutable commit 的 Git blob 对齐后 ff 纳入唯一产品分支。PM 在 assigned cwd 亲跑 `/usr/local/go/bin/go test ./internal/controller/export ./internal/controller/httpapi/export`，两包通过，命令/exit0 原件为 PM `first-checkpoint-go-tests.json`/`.log`。未做产品 merge 或最终验收，未增加生产框架、依赖、消费者分支或业务删除。
+
+完整原任务与启动授权来源为 `/work/xui/.local/supervisor-sudoku-native-20261028/{pm-assignment.md,capability-decision.md,dispatch.json,pm-create-request.json,pm-create-result.json}`，适用合同取本任务及上方唯一启动路线。原 PM thread `01a18120-5736-73f1-9a73-42fc3fc81ea5`/turn `01a18120-576f-7083-8c8a-81d889d81b67`，capi/原0.165.0/sol-max never-full、assigned cwd/唯一 branch、parent SUPERVISOR 均已核；启动与创建核验保留在 PM 本题目录。直属稳定 SUP thread `01a18108-2e81-7ff2-aa4d-02681c3c4e84`；PM 继任只能由 SUP 创建，不是辅助或 fork，PM 独占产品及唯一 Worker 管理权。
+
+唯一未收口子链 W15-2212 已 delivered（原消息3123），原 thread/turn 自然 idle/completed/error=null；未 accepted/archive，交付3123保留待下一任独立 Willow 终验后判断。原消息3120/3122 的首 checkpoint、3121 的 d5 取得回执及3124 的自然终态已核并 handle；处理/验收分开，未以 handle 代 accept。PM outbox 仅 `pm15-2211-form-current-d5d5e202`，transport accepted、receipt handled，无 unknown 或在途新增指令。原请求/队列仍取统一消息箱，继任 fresh 核新输入，不由旧回执推断当前无冲突。
+
+保全入口：Worker assigned `.local/hy2-sudoku-native/{delivery.md,final-evidence-check-r4.json,r1/,r2/,r3/,r4/,input/,reference/}` 与其 clean detached 冻结树；PM assigned `.local/hy2-sudoku-native/pm/{worker-input/,independent/,seam/,seam-r2/,first-integration-audit.json,first-checkpoint-go-tests.json,first-checkpoint-go-tests.log}` 及本题 deps/创建核验入口。派前 Acer/Willow input/expected SHA 均仍为本任务封存值；本题原 key 只在各自私人输入/DB 内，同 key 重开，不复制 accepted key/DB。现场复核 Worker HEAD/clean、本题33421..33426/33521..33526监听释放及 r4 Node Core PID1559532已不存在；无在途产品/运行写入，树/branch/DB-key/所有成功失败原件原址交稳定 PM15-2211 保全，解除前不回收。原保护对象仍取 assignment，archive非删除授权。
+
+下一有界段建议由 SUP 安排唯一同任务 PM15-2211 继任：先核原授权/单写者和本次 exact commit/证据边界，用 PM `independent/input-v1.json`/`expected-v1.json`/`seal-v1.json` 的不同 Willow 完整输入在全新 run root 自构建亲跑正常 Save→同库重开→Compile→显式 Push→Clients 原 Blob→固定 Core 双向及必要反证；然后在同一产品 PR 完成最终 spec/source/diff/数据流审查、实际受影响领域/catalog/API/Reference 文档、产品 review/merge 和唯一 Worker/资源收口。仍按 assignment 精确字段单写，未受影响不改，原 probe 只消费 artifact、无需监测任务。建议结束条件为这一个正常完整能力实际交付与资源尾项交清；反证/材料增长/控制冲突或上下文压力提前复议。新任不重读旧 Worker 私料、不重做已有 seam 或全部历史矩阵，不开第二 Worker/能力。第一 checkpoint 不代终验；本任交清后只完成回复与移交。
+
 ## Worker 署名实读、实现与材料记录
 
-冻结发布时尚未创建；PM 发布冻结版本后启动并记录实际回执。此处仅由 Worker 追加本人实读版本、实际源码复用/必要差异、产品提交与正常集成原件/命令/限制及交回事实；未核不得填 PASS。
+以下保留唯一 Worker 本人署名的实读版本、实际源码复用/必要差异、完整提交与正常集成原件/命令/限制及交回事实；PM current、独立复核与后续验收取上方对应边界。
 
 ### W15-2212 本人实读、内聚实现与首正常交回（2026-10-28）
 
