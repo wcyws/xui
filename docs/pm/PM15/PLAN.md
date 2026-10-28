@@ -4,8 +4,8 @@
 
 完整合同与精确路径、直接provider/consumer、固定/latest Reference、最小材料和派前Acer/PM不同Willow封存均取唯一任务。Worker产品 `2e7b15e2`/合同 `d5d5e202` 已集成发布 `de162867`；Acer r4和PM首审3125是首集成，旧seam仅接缝，不因换任重做。PM Willow r2正式38项前置与完整正常回包/原Blob/source/ZIP已有原件，但proxy SIGSEGV/ptrace I/O/Core恢复干扰wrong-PSK因果，整体正常终验尚未可靠通过，原成功和失败分别保全。
 
-稳定PM已由3143唯一继任实际接管并报告3147。当前先沿原Worker取得运行中GetLoadedCore/GetXrayBootID/proot最短必要材料，按成熟Reference及真实证据处理；STOPPED局部probe不代运行态，依赖/生产业务未改变。PM本任仅止于必要处理后首份可靠Willow与控制checkpoint，或无法可靠进入/完成时更早安全交回；到界及反证/恢复干扰/材料增长/合同依赖额外路径或上下文压力按DELIVERY三依据复议，后段由SUP决定。不自动第二场、accept或merge；完整产品PR/review/merge、领域/current/catalog/API/Reference和原Worker/资源收口仍是同能力余项。
+稳定PM已由3143唯一继任实际接管并报告3147。原Worker运行态必要材料b8122d54已由3150安全交回，PM独立审源码/实际原件/25对响应与65个已记录PID控制后纳入发布同分支；正常runner只补native PID/time/signal取证字段，执行/生产业务/依赖保持。短运行态身份/响应成立，但未含原Agent并发采集/RPC/恢复，原故障仍不能可靠解释，因此本任按原提前反思信号安全交回，未启动新完整Willow。下一接续点为原Agent执行条件最短证据及必要方案；后段和唯一同任务继任由SUP决定，不自动实验/换依赖/accept或产品merge。完整可靠Willow、同产品PR/review/merge、领域/current/catalog/API/Reference和原Worker/资源收口仍是同能力余项。
 
-唯一W15-2212的3123/3135尚未accepted，原repair turncompleted/全部queue空；detached `cddffae2`仅反馈文档。PM为唯一控制者，当前真实差异通过原#2212有界必要指令接续，不重建Worker/任务/分支、不重放旧repair、不为通知唤醒。产品PR尚未创建，接管和runner退出0均不代能力验收。
+唯一W15-2212的3123/3135及当前完整结果尚未accepted；本次3150是未证根因的decision，原turn已completed/全queue空，detached b8122d54及全部原件保持。PM为唯一控制者，接续PM先核原#2212和已交控制、明确新必要区间再恢复，不重建Worker/任务/分支，不重放旧repair或为通知唤醒。产品PR尚未创建，接管、材料通过和runner退出0均不代能力验收。
 
 [原 #2208 GECKO](workers/hy2-gecko-native.md) 已 merged/accepted/archive，原 #2204/#2201/#2121/#2171 与旧模板/Clone/Copy/raw/native/ZIP 按未变版复用，不复跑或读旧 Worker 私料。全部原树/branch/DB-key/input/expected/seals/成功失败 run/refs、c002/PM17六refs/旧 CF-DD/old-stack.bundle/指定heads及正常 Agent-Core 原址保全。本题新 assigned `.local/hy2-sudoku-native/` 只核自己的新单写 PID/监听，原件/树/分支最终原址交稳定 SUP custody。
