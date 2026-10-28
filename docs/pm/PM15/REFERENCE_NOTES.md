@@ -1,6 +1,18 @@
 # PM15 Reference实读
 
-## 当前 HY2 GECKO native #2208
+## 当前 HY2 Sudoku native #2211
+
+PM15-2211 在 assigned `a8d392ae` 核完整原 assignment/create/三字段、真实 capi 环境与原 0.165.0 持久独立非空会话，走当前唯一启动链实读本题 source/身份/资格/格式/TLS/ZIP 正文及实际 F01/F06/F09/F07、HTTP/root/正常 Blob、原 FinalMask 控件与成熟 tracked 运行材料。catalog 九行与镜像的管道实体转义保持同义，未借转义差异改合同。精确冻结/输入/hash/材料职责与已验边界只取[唯一任务](workers/hy2-sudoku-native.md)。
+
+| 实际固定来源与完整所需单元 | 直接复用与必要差异 |
+|---|---|
+| Xray-core `5ca6f4b7d4dc20a881d4330e498892697627ec0c`：transport_finalmask.go Sudoku声明/Build、Mask/loader；sudoku/config.go、conn_udp.go、table.go | 同级单 UDP 两端相同构造；十字段/alias/真实 ASCII、表和 padding 消费语义，输出保未规范化原值，短/空 password 不套 Salamander 限制。不升级 Core 或引整体依赖。 |
+| 3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e`：json_service.go 完整 streamData/genHy，latest dropServerOnlyFinalMasks 所需函数 | 完整 native 层次与客户端同 mask 表达；不采全局合并/服务器 masquerade/猜 listen/新 UDPHop/default 系统。filter 不是 Sudoku。 |
+| 原 XUI PreparedEndpoint/hysteria2Query/GECKO format 分离/encodeXrayClient，F09/F07/HTTP/Dialogs 与原 FinalMask/Save/Compile/Push；只读 tools/hy2-gecko-proof 与所用 static-links-proof 单元 | 同次来源/历史成员/当前限制/同 Blob 保持；只增不能由标准 URI 表达的 Sudoku native，必要正常材料适配新 task 目录，必须实际走原 FinalMask 控件。 |
+
+固定/latest snapshots、原 SHA256 与逐单元 diff 只读来自 SUP 本题 reference；PM live 核 Xray HEAD `1576e795632d101b3f0988064b3cf9fd7e136d2b` 和 3x-ui `c621ba9014a6aa21fd7c9ecf45655e44e24ebf13`。Sudoku声明/Build、conn_udp/table不变；config wrapper/innermost 演进不改变本单 UDP 接缝；3x-ui 新 filter/UDPHop 不复制。本人新固定官方包/真实 XUI renderer 与两 Core seam 成功，首失败原件未覆盖；这不是正常产品或独立终验 PASS。Worker 须自己实读并署名版本/采用差异，不能冒用本人或 accepted 回执。
+
+## 已交 HY2 GECKO native #2208
 
 PM15-2208 在 assigned 初始9ae2a096本人核原authority SHA256/区间与当前live0.165.0，实读完整适用spec、F01 PreparedEndpoint/source/member/资格/TLS、F04/F06/F09/F07/HTTP/正常Clients Blob、productionProbeSource及正常Save/Compile/Push材料的受影响源码。只读shared Xray-core固定5ca6f4b7d4dc20a881d4330e498892697627ec0c与3x-ui2730e4d071ae7d05225d44930463fccfa89b630e；采用与材料、PM派前独立input/expected和首接缝的准确证明边界取[唯一任务](workers/hy2-gecko-native.md)。
 

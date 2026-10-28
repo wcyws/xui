@@ -1,0 +1,92 @@
+# HY2/TLS 单 UDP Sudoku native 完整能力 #2211 / Worker #2212
+
+唯一 integrating PM 为 capi `PM15-2211`，直属稳定 `SUPERVISOR`；唯一正式 Worker `W15-2212`/[#2212](https://github.com/wcyws/xui/issues/2212) 只由 PM 创建、联系和验收。能力来源 [#1403](https://github.com/wcyws/xui/issues/1403)，tracking [#2211](https://github.com/wcyws/xui/issues/2211)。没有辅助 agent 或常驻 Reviewer。PM 的实际身份、启动核验和后续精确版本以本题 Issue/消息箱及本文件记录为准。
+
+## 能力目标与本任区间
+
+正常已有合法 HY2/TLS 入站，通过原 FinalMask 控件保存单 UDP Sudoku 的完整有效设置，同 DB-key 新 Controller/browser 重开回读、Compile、显式 Push/真实 applied Task；正常 Clients 从所选来源下载原 Xray native Blob，固定官方 Core 直接消费并取得真实双向载荷。完整能力还包括 PM 不同输入独立亲验、唯一产品 PR/merge、领域及授权 catalog、Worker/资源收口，不能以 helper、Core config-test 或 PR 代替。
+
+PM 原创建请求与 assignment 的三字段已在首业务动作前核对：scope 为冻结完整能力/同源格式与资格/精确路径/Worker材料/PM不同输入，先核固定 Core 两侧接缝，管理唯一 Worker 实现与正常完整集成并审首证据；end_condition 为首次真实完整正常集成 checkpoint 与剩余独立验收/收口交清时复议或更早安全交回；review_triggers 为格式/资格/source 反证、Core 两侧语义不符、合同/材料明显增长、多轮返修、路径/单写者/授权依赖冲突及上下文负担/理解偏移。扩终验段须直属 SUP 明确决定，不自动跨第二能力。
+
+Worker 本任 scope 为本人取得冻结版本、实读 spec/直接依赖/Reference，完成一个内聚的 native 实现、原消费者接线核对及最小可运行材料，取得首完整正常集成并交回全部原件；end_condition 为完整结果提交及首正常集成证据交回 PM，或更早安全返回；review_triggers 同上，另含实现或证明组织开始超出下列必要路径。默认 `gpt-6.1-sol/high`、never/full：真实 provider、固定 Core 接缝和成熟正常链已核，有界适配用默认；没有升档或另起 daemon 的当前依据。Worker 到界给 PM 具体三依据，不擅扩段。
+
+本次压缩后复核：原 PM 区间、owner、授权和事实未变，仍未派 Worker、未进入终验。续到合同发布与唯一派遣并审首正常集成，能直接落实刚亲读的十字段/两侧解析、真实 F01/F06 与原 FinalMask 控件，避免拆断已核接缝到实现的链；可靠证据为原 assignment/create、启动核验、只读源码及下列保留的真实 seam，已验与未验边界明确，不混入 #2208 前提。此依据只到首完整 checkpoint；来源/资格反证、材料增长、控制冲突或理解压力提前失效，按 [DELIVERY](../../../core/DELIVERY.md#role-的防漂移与交接) 交回。届时完整独立终验/merge/文档与资源收口仍属原能力，由 SUP 决定下一有界段。
+
+## 工作树、版本、读取与权限
+
+PM assigned `/work/xui/.worktrees/pm15-hy2-sudoku-native-2211`，唯一产品 branch `codex/pm15-hy2-sudoku-native-2211`，原基线 `a8d392ae5f24d791ba44f1028b979b8dc8537567`。Worker 新 assigned `/work/xui/.worktrees/w15-hy2-sudoku-native-2212`，detached 于本合同和 PM15 current 的同一冻结提交；具体 SHA 在 #2211/#2212 和原 create 请求中发布。Worker 首状态核原三字段、实际 cwd/detached/HEAD/allowlist、自有 capi HOME/CODEX_HOME/auth、原 daemon/CLI 0.165.0、sol/high never/full、独立持久非空 turn/cwd 列表及 parent `PM15-2211`，区分已核/未核；随后给实际 fetch/read/integrate 版本回执。不得自行换 cwd、用 accepted 树、降级或另起 daemon。
+
+从 assigned `docs/README.md` 走唯一启动链、Worker route、本题任务及 PM15 current。完整适用正文为 PRODUCT 产品/部署/P0/身份/Save-Apply/B-A/TLS/硬边界，CONFIG_FIELDS C16.2/9.1/相关9.2，ARCHITECTURE 本题静态导出/唯一生成/依赖方向，PM15 [static-links](static-links.md#真provider与source) 的 source/身份/资格/URI/错误/页面、[xray-client-json](xray-client-json.md) 的 wire/映射/TLS、[all-clients-export](all-clients-export.md) 的完整组合/页面，以及 PM12 [hostname-binding](../../PM12/workers/hostname-binding.md) 的同 Frozen.Draft+Compiled/显式端点。新 native 增量只由本任务冻结，原 URI 矩阵不据此放宽。GITHUB/WORKFLOW 取实际创建、通信、交付及 Git 操作；交接触发再完整取适用交接节，不递归旧历史。
+
+Worker 写路径仅以下必要子集，未受影响文件不改：
+
+- `internal/controller/export/xray_client.go`、`xray_client_test.go`、`hysteria2_native.go`、`hysteria2_native_test.go`、`static_integration_test.go`、必要新 `hysteria2_sudoku_native.go`/`hysteria2_sudoku_native_test.go`；`hysteria2.go` 只必要共用读取，不放宽 raw/Base64。
+- 仅本题必要测试：`internal/controller/export/all_clients_test.go`、`internal/controller/httpapi/export/static_test.go`/`all_clients_test.go`、`internal/controller/app/node_probe_production_test.go`。HTTP/root/telemetry 生产代码只读。
+- `web/src/features/export/SubscriptionExportDialog.tsx`/`.test.tsx`、`AllClientsExportDialog.tsx`/`.test.tsx`，仅 native 说明、原状态/同 Blob 接续，不加 API/format/page。原 FinalMask 编辑器及其他 Web 生产代码只读。
+- 新 `tools/hy2-sudoku-proof/` 最小可运行材料；assigned `.local/hy2-sudoku-native/` 新私人材料。原 `tools/hy2-gecko-proof/`、`tools/static-links-proof/` 只读理解复用，不改旧材料或消费旧私料。Worker 仅可在本任务末尾署名更新实读、实现、材料/结果和交回事实，不改 PM 冻结正文。
+
+PM 单写本题 README/PLAN/REFERENCE_NOTES、原三导出任务的当前格式/准确证明边界，以及 assignment 逐字段授权的必要 PM16/PM09/current/ARCHITECTURE/catalog/API/reference_manifest，全部同产品 PR。Worker 报精确缺口，不改这些文件或永久 owner。不得改 PRODUCT/CONFIG_FIELDS/DELIVERY/WORKFLOW/GITHUB、go.mod/依赖、migrations、Compiler/身份账本/Node/Deployments 生产代码或其他能力。额外直接路径须带代码证据走 Worker→PM→SUP；普通技术自行择优。删除业务/兼容/fallback 仍须用户现行确认，未获授权不先删。
+
+## 真实 provider、格式与完整值
+
+原 F09 `ExportStatic` 先 validation，再原 F01 一次准备私有 `PreparedEndpoint`，F06 只消费同次所选 final/member/Selection，F08 同 artifact passthrough；F07 每 Client 原 F09 一次并组合其原 UTF8 文件。原 HTTP `/subscriptions/export`、`/subscriptions/export/all-clients`、app root 和两个正常 Clients Dialog 继续原链，不另读源/Compile/身份、不新增 renderer truth 或 cache。直接复用 `hysteria2Query`/TLS、既有 GECKO 的格式分离方式及 `encodeXrayClient`；无需新通用导出框架。
+
+只新增合法 HY2/version 2、Hysteria transport/version 2、TLS、恰一个 UDP `sudoku` 的 native 表达，TCP mask、第二 UDP、非空 quicParams/其他无法表达握手要求继续精准 unsupported。成功 row 保 exportable、URI=null，并带 `standard_uri_unavailable` 的 `compiled.inbounds[i].streamSettings.finalmask.udp[0].type` path，artifact 为原 `xui-xray-client.json`/`application/json`/UTF8 两空格 JSON 加一个 LF。raw/Base64 对 Sudoku 仍 unsupported_parameter/null，原 `...udp[0].type` 拒绝 path 保持；原 VLESS/标准 HY2/GECKO 输出保持。
+
+native 完整对象仍为一个 `socks` inbound：127.0.0.1、显式 1..65535 port、noauth/UDP；一个 `proxy` outbound：protocol=hysteria，settings 的 version/address/port，hysteriaSettings 的 version/原完整 auth，TLS 的显式 serverName/h3/可选原叶 pin，以及单 UDP Sudoku 原 settings。不输出服务器证书/key/masquerade，不带额外 routing/direct/block/DNS/mux/stats/template，不猜 Node.Host 或 listen 为公开地址。native 精确 pin 与官方 URI 的 CA/SNI 规则按既有合同区分，不造 insecure 放行。
+
+固定 Core 声明的完整字段如下，均从同次 final 原值保留，不只取 password：
+
+| 字段 | 固定 Core 输入与实际消费 |
+|---|---|
+| `password`、`ascii` | JSON string（既有 decoder 的缺省/null 语义保持）；password 无 Salamander 四字节限制。ASCII lower/TrimSpace 后空、entropy、prefer_entropy 或 ascii、prefer_ascii；输出保原大小写/空白。 |
+| `customTable`、`custom_table` | 原 string；canonical 非空优先，否则 alias。 |
+| `customTables`、`custom_tables` | 原 string 列表/缺省/null；canonical 非空列表优先，否则 alias，有实际列表时优于单表；顺序、重复、空字符串及原拼写保留。 |
+| `paddingMin`、`paddingMax`、`padding_min`、`padding_max` | 固定 uint32 JSON 语义，canonical 非零优先，否则 alias；0..4294967295 原值保留。Core 内部 cap100、max≥min 的修整不能写回。 |
+
+settings 缺省/null/空对象取固定 Core 的真实默认语义，不以默认替换已有无效值。有效 entropy 模式只对实际生效的 custom pattern 按固定 `table.go` 校验：lower/TrimSpace/去 ASCII 空格、8 字符含 2x/2p/4v；忽略的 alias/单表及 prefer_ascii 未消费的 pattern 不新增业务限制，但 JSON 字段类型仍须被固定 decoder 接受。所有字段、alias 及未规范化原值保留；原 decoder 接受的缺省/null 不能被理论性校验误拒。未知/类型无效/实际模式或表无效/无法完整表达均给安全 `unsupported_parameter` 精确 settings/字段/下标 path，artifact=null，不删字段拼成功，不清 blocked。具体薄实现由 Worker 直接读源码自主决定，不引整个 Core/go.mod 或升级版本。
+
+source=applied 只读 immutable revision，saved_draft 原一次 CompileFrozen 且标 unapplied；同次 Frozen.Draft 的入站 ID/advertised_address/TLS.ServerName 配该 Frozen.Compiled 的历史 final/member，不能用当前 Draft/GlobalClient 改写旧认证/stat。当前 GlobalClient 仅原 comparison，当前 Binding、B/A 与所属 Node runtime 的原限制保持；缺旧绑定不借新值。hostname_binding 和 manual 保原明确地址/SNI/公开 port/local SOCKS port；unknown 如实 unknown。F07 native URI=null 不阻止 ZIP，只依同次 artifact，内层原字节；任一选项 blocked/unsupported 全 ZIP=null，mandatory 零整体结果保 cause，无 partial。
+
+## Reference 实读与首接缝
+
+固定 Xray `5ca6f4b7d4dc20a881d4330e498892697627ec0c`/26.7.28：`infra/conf/transport_finalmask.go` 的 Sudoku声明/Build、Mask.Build、loader 及 `transport/internet/finalmask/sudoku/{config.go,conn_udp.go,table.go}` 的完整适用解析/双向构造。固定 3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e`：`internal/sub/json_service.go` 完整 streamData/genHy。本人实读的固定/latest 原文件/hash/diff 在只读 `/work/xui/.local/supervisor-sudoku-native-20261028/reference/`，Worker 必须自己实读并署名采用/必要差异，不能借 PM/旧 Worker 回执。
+
+当前 upstream HEAD Xray `1576e795632d101b3f0988064b3cf9fd7e136d2b` 与 3x-ui `c621ba9014a6aa21fd7c9ecf45655e44e24ebf13` 已 PM live 核；Sudoku声明/Build及 conn_udp/table不变，wrapper/innermost API 演进，不升级；3x-ui 新增 server-only filter 去除与 UDPHop 迁移，filter 不是 Sudoku。不移植全局 mask merge、服务器 masquerade、猜 listen 或整客户端默认系统。补充实际 Freedom allow 来源在 PM 本题私人 `pm/reference/freedom.go`，3x-ui dropServerOnlyFinalMasks 来源同目录。
+
+PM 派前直接调用原 `advanced.RenderFinalMask`，基线 F06 真返回 unsupported/null；使用新固定官方发行包（ZIP SHA256 `8195d909f1109b8f3d99eefe401a3c451d7bf4af71f24d3815420f77e5dd2a40`，实际 version 26.7.28@5ca6f4b7），两侧原 UDP settings 跑通真实 upload/echo reply，自定义表/alias/padding 原值和 3-byte password 保持，curl exit0。原错误 Freedom action 探针在 `pm/seam/` 被 config-test 拒绝且未启动 Core；仅修正为固定源码 allow 的新 `pm/seam-r2/` 有 result/core logs/原载荷与 cleanup，所有孩子已退出。该 seam 只核 Core/renderer 接缝，不证明正常 Save/重开/Push/Clients，也不算独立终验。
+
+## 派前独立输入与最小随交材料
+
+PM 已在创建 Worker 前独立署名完整输入及 native literals，未调用 exporter/被验 runner 反算预期，各含新 DB-key、完整合法 HY2 Document 的独立 protocol_config.version=2 与 transport version=2、明确 tag/身份/政策/端点/TLS、X/Y 自定义 Sudoku 及载荷。原件只在 PM assigned `.local/hy2-sudoku-native/pm/`，秘密不得进 tracked/GitHub；Worker 只读取得下列新 Acer 文件并复制/封存进自己的新任务目录，不接触 Willow 的 key 或运行环境。
+
+| 用途 | 新原件与原 SHA256 |
+|---|---|
+| Worker Acer，33421..33426 | `worker-input/input-v1.json`：`7cec2821f627579508642a7a1a38c2a9da1515cf252d8ca622932eaf8df28f84`；`expected-v1.json`：`10ad170349a40cef6ad2990671d91df8edbc34c810dbc13468665fec0ed9f7d1` |
+| PM 独立 Willow，33521..33526 | `independent/input-v1.json`：`4bb64f6910c174c881ac1da975c0f5d65723a72afba1454e2b65c8e8019ed6ba`；`expected-v1.json`：`1e4645c48af13c189d1ee71b66dfb8be6e4cc9f6434a921e56b872474af42595` |
+
+两组名/ID/UUID/auth/stat、key、mask、source/SNI/手填端点、政策与载荷各不同；X 覆十个字段和原大小写/空白/重复，Y 覆另一有效模式与 alias；Willow 原 padding alias 大值验证不写回 cap。各 `seal-v1.json` 记录作者/来源/原 hash，只代表预期，不代表已运行。修订另建文件并保留失败与前提，禁止倒填、覆盖原件。
+
+最小材料直接理解复用成熟只读 `tools/hy2-gecko-proof/{prepare.go,run.mjs,README.md}` 和其引用的 `tools/static-links-proof/` 所需函数，必要适配放新目录。可运行入口接收调用者的独立完整 INPUT/EXPECTED 和全新 run root，拒绝旧目录；不内置 PM 值或由 export response 生成 oracle。新证书/key 路径和叶 DER pin 仅按声明 token 在任何导出前解析；显式 loopback Freedom allow 只给真实 TCP marker；ZIP 第二临时 Client 先生成并封存不同 UUID/auth/stat，再走正常 Client/Binding/政策接口。所有初始真实依赖、命令、请求/响应、原文件/seal、成功失败、PID 与 cleanup 交齐；没有全 schema/全历史/安全攻防或额外实验室。
+
+Worker 首完整证据必须逐项闭合：
+
+1. 全新 DB/key/Controller/正常嵌入 SPA。已有合法完整 HY2 Draft 的局部输入使用原 FinalMask 编辑器实际编辑 UDP Sudoku settings、Submit 到 local Draft 再正常 Save；不能只把最终整段 JSON 填 textarea 或 helper Save 冒原控件。同 DB/key 新 Controller PID/新 browser 回读完整 Document，并开原 FinalMask 控件核原设置；原 Compile 使用保存值及历史成员。
+2. 正常 Deployments 显式 Push，保真实 Task succeeded/applied、revision/receipt、原 SSH/SFTP→CLI→Unix socket Agent→官方 Core 配置与运行。正常 Clients source/hostname_binding preview、原单 POST response、原 preview 和下载 Blob 字节一致；完整 parsed native 对独立 literal，UTF8/LF/filename/media_type/URI-null/reasons 保真。
+3. 固定官方 Core config-test 后直接 run 未修改原 Blob，通过 SOCKS 真实上传及完整 reply；仅改客户端 mask PSK 的独立文件真实拒绝且 marker 无新请求，恢复未修改原 Blob 再成功并保持原 hash。保 config-test、进程 logs、curl/载荷原件，不能只签配置接受。
+4. Push X 后只 Save Y：applied仍 X、saved_draft 完整 Y/unapplied；manual 明确端点保持；正常当前 Binding disabled 实际 blocked/null，恢复仅正常显式动作；Sudoku raw/Base64 unsupported/null；正常两 Client ZIP 同次 response/preview/Blob 内层原字节，混合 unsupported 全 ZIP null/完整诊断。
+5. 本题受影响 export/HTTP Go、改动 Dialog、TypeScript/正常 build 必要定向验证，原 VLESS/标准 HY2/GECKO 未改代码按已验版复用，只核本次受影响回归。本人实读 source/spec/完整 diff/材料/断言并署名；首次完整 checkpoint 报 PM，然后交提交、可复跑命令和准确剩余边界，不替 PM 独立验收。
+
+本地新隔离 proot/成熟 service-command bridge 足以核本题导出与正常 Save/Compile/Push/Agent/Core，不宣称宿主 systemd 或 Bootstrap 安装，不能改变最终 Docker/LAN/公网可部署产品目标。提供远端授权只取当前 USER_REQUIREMENTS，若确需使用先核现场单写者/SSH保护，本题暂不新增云/VM 写。Worker 334xx 与 PM 335xx 各自新 PID/监听/key，精确退出并记 cleanup；可只读复用本题 PM 新官方发行包并重新核 hash/version，不消费 accepted 私有依赖。
+
+## 文档、报告、提交与保全
+
+PM 冻结合同/PM15 current 同产品分支发布具体 commit，Worker fetch/read/integrate 后回执。Worker detached 本地提交完整内聚结果交 PM，不创建第二产品 branch/PR，不 merge 产品；PM 审完整 spec/source/diff/材料/断言、亲跑关键链及最终另一套独立输入，集成唯一 PR 并收口。PM 首完整 checkpoint 只审首正常证据与余项，不提前宣称最终能力已验，向 SUP 给三依据和下一段建议。普通 checkpoint 无审批，区间内无具体 gating 继续。
+
+统一 `/work/xui/tools/role-mailbox/role-mailbox`，共享 DB `/work/xui/.local/role-mailbox/state.sqlite3`；Worker stable Role `W15-2212`/parent `PM15-2211`，PM stable Role `PM15-2211`/parent `SUPERVISOR`。普通 status/ack 不唤醒上级，冻结与首完整 checkpoint、真实 blocked/decision/delivered 沿直属链。receipt、turn completion、delivery、accept 分别取证。目标未完交回用 decision，不能提前 accepted 腾槽。
+
+原 #2208/#2204/#2201 等已 accepted/archive，不重开、复跑或读旧 Worker 私料；旧所有树/branch/DB-key/input/expected/seals/run，c002锁/refs/归档、PM17六refs、旧 CF-DD/old-stack.bundle/指定heads与正常 Agent-Core 原址保全。归档不是可删。PM 只复用指定 #2208 acceptance3117/close/resources-final 结论；不复制旧 key/DB/bundle。fetch 与旧 gc 权限警告分开，不能清 gc.log/对象/refs。题内原件/树/分支最终原址交稳定 SUP custody，解除前不回收。
+
+## Worker 署名实读、实现与材料记录
+
+冻结发布时尚未创建；PM 发布冻结版本后启动并记录实际回执。此处仅由 Worker 追加本人实读版本、实际源码复用/必要差异、产品提交与正常集成原件/命令/限制及交回事实；未核不得填 PASS。

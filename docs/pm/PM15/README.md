@@ -5,11 +5,15 @@
 - PM 工作区是持久记录，具体 Agent 会话可以在里程碑间结束并重新创建，不要求长期占用同一上下文。
 - Worker 按可验收结果组织任务，所涉 Function IDs 用于合同与 ownership 定位；任务粒度、跨域授权和反证处理统一见 [DELIVERY](../../core/DELIVERY.md#pm-与-worker-的实际工作方式)。
 
-## 当前 HY2 GECKO native 完整能力 #2208
+## 当前 HY2 Sudoku native 完整能力 #2211
 
-当前唯一 integrating PM PM15-2208，直属稳定 SUPERVISOR；唯一 Worker W15-2209/[#2209](https://github.com/wcyws/xui/issues/2209)，由 PM 管理。唯一产品分支 codex/pm15-hy2-gecko-native-2208，完整行为、精确写路径、派前独立输入、Worker材料和原/当前两段精确区间取[唯一任务](workers/hy2-gecko-native.md)。GECKO native实现/原消费者接线与可运行材料已交；PM本人派前不同Bamboo input-v2/expected、新p1完成正常Save/同库重开/Compile/显式Push/Clients原Blob/固定官方Core双向载荷、错PSK拒绝/原文件恢复与source/资格/URI/ZIP边界。Go/两Dialog/TypeScript/正常build已过，原输入/预期/seals、失败成功和准确环境限制保留。产品PR/merge、实际Role验收归档及题内资源custody由原#2208/#2209和消息箱终包承载；本能力完成交稳定SUP即到当前段结束点，不自动跨第二能力。
+当前唯一正式 integrating PM `PM15-2211`，直属稳定 `SUPERVISOR`；唯一 Worker 任务 [#2212](https://github.com/wcyws/xui/issues/2212)，由 PM 创建管理，启动前不冒报 Active。唯一产品分支 `codex/pm15-hy2-sudoku-native-2211`，基线 `a8d392ae`；完整行为、精确写路径、版本回执、派前 Acer/PM 独立 Willow input/expected、最小材料和两 Role 三字段取[唯一任务](workers/hy2-sudoku-native.md)。本题合同与 current 同分支发布后 Worker 取得具体版本并回执。
 
-native 新增当前单UDP Salamander 正packetSize GECKO完整表达；raw/Base64标准URI子集保持。成功native可为uri=null，原历史final/member认证、selected Frozen.Draft/Compiled、当前Binding/B/A/runtime限制和显式端点保持，不清blocked放行。原格式/原Blob、F07零partial及productionProbeSource的artifact消费者保持；仅本题必要接缝，不追加协议、监测、部署或第二来源。PM原首段到首次真实完整集成及余项交清已复议；当前SUP明确的验收收口段只到本完整能力交付、机械尾项与资源custody交清，含PM独立亲验/merge/领域及获授权global catalog、Worker资源收口，不跨第二能力。旧2204/2201及全部accepted原件/refs/正常Agent-Core原址保全，不恢复或重跑旧任务。
+本题只扩合法 HY2/TLS 单 UDP Sudoku native 的全部有效字段/alias/原值；raw/Base64 标准 URI 子集、原 VLESS/标准 HY2/GECKO 保持。native 成功可 URI=null；同次历史 final/member、Frozen.Draft+Compiled、Binding/B/A/runtime 与明确端点不变，不清 blocked。PM 已亲读真实 F01/F06/F09/F07/HTTP/Blob、固定/latest Reference 并先跑官方固定 Core 两端真实 Sudoku 接缝；这只核 renderer/Core，正常 Save/原控件重开/Compile/显式 Push/Clients Blob 尚待 Worker，本题没有产品 PASS。
+
+PM 本任止于首真实完整正常集成 checkpoint 与剩余独立验收/收口交清，或更早安全交回；helper/config-test/PR 不是完整集成，不自动扩终验段。完整目标仍含 PM 不同输入亲验/产品 merge/领域及授权 catalog/Worker 与资源收口，下一段由直属 SUP 明确决定。普通 checkpoint 不审批，区间内无具体 gating 继续；到界、材料增长/反证/控制冲突或上下文承压依 DELIVERY 留三依据及下一接续点。
+
+原 [#2208 GECKO](workers/hy2-gecko-native.md) 产品 [PR2210](https://github.com/wcyws/xui/pull/2210) 已 merged，PM15-2208/W15-2209 已 accepted/archive；旧单 UDP Salamander 正 packetSize 结果和证明按该版本复用。原 #2204/#2201 等以及全部旧树/branch/DB-key/input/expected/seals/run、保护 refs/bundle/正常 Agent-Core 原址保全，不重开或复跑旧任务，不读旧 Worker 私料。
 
 ## 逐入口监测的原导出消费者 #2056
 
