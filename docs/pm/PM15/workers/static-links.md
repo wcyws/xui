@@ -88,7 +88,7 @@ PM10新纯 `ExplainUnavailable(UnavailabilityInput) []Reason`仅调用方已读�
 
 ## 最终参数与URI子集
 
-只从patch后Compiled.Config/JSON取所选stableID对应tag/member及final settings/stream，Draft只供source/ID解释。advertised host/port是显式外部入口，允许NAT与listen不同，metadata同时显示而不声称映射已验；Node.Host仅SSH。SNI不猜REALITY target/证书。改变连接必需的参数必须编码或精准unsupported，不能清patch/改认证/回退RAW。
+仍从patch后Compiled.Config/JSON取所选stableID对应tag/member及final settings/stream，最终认证/协议和原支持性判断保持该来源。Draft仍供source/ID解释；明确hostname_binding时，地址/SNI还取自同一次所选Frozen.Draft对应入站的advertised_address/TLS.ServerName，并与该Frozen.Compiled配对，不以当前Draft填applied。manual保持本次手填host/SNI；公开port在两模式均须明确。advertised host/port表示显式外部连接入口，允许NAT与listen不同，metadata同时显示而不声称映射已验；Node.Host仅SSH。SNI不猜REALITY target/证书。改变连接必需的参数必须编码或精准unsupported，不能清patch/改认证/回退RAW。
 
 | 分支 | 此次支持 | 精准unsupported边界 |
 |---|---|---|
