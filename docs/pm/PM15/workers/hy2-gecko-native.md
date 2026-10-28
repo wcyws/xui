@@ -20,7 +20,7 @@ Worker 创建前确定并写入 request 的三字段：
 - end_condition：完整产品改动、自己的独立input/expected与原始成功失败证据、PM可亲跑材料和准确限制全部交清后delivered并自然结束；不把纯Core配置接受、helper、准备材料或开PR当完成，不承接第二结果；更早无法可靠判断时同任务安全交回，后续必要返修由唯一PM按原任务安排。
 - review_triggers：格式/source/资格或Core两端语义出现反证、需要额外路径或明显大改材料、运行单写者或保全冲突、关键依赖变化、反复返修或上下文负担/理解偏移；无充分依据优先同任务交接，不创建辅助agent或替代任务。
 
-Worker assigned cwd 为 /work/xui/.worktrees/w15-gecko-native-2209，detached 于含本冻结任务的 PM 发布提交。创建与实际 thread/非空 turn/配置/live/列表核验入口只取 PM assigned .local/hy2-gecko-native/pm/worker-request.json、worker-result.json、worker-startup.json 和 Worker 自己的 startup.json；未创建/未核事项不能冒报 Active。初始 Worker gpt-6.1-sol/high、never/full：有固定 provider 与已核 Core 接缝，普通有界格式适配和已有正常链材料，采用默认，不升档、无辅助 agent。
+Worker assigned cwd 为 /work/xui/.worktrees/w15-gecko-native-2209，detached 于含本冻结任务的 PM 发布提交。实际thread 01a18086-bf86-7ac3-9fc1-c1bf1751467a、首turn 01a18086-bfd9-7720-a1bc-15726af662ca，创建者已核独立持久非fork、原生parent=null/ephemeral=false、cwd列表与消息箱直属parent、sol-high及实际never/full。本人首status已确认自有环境与真正fetch/read/integrate冻结052dcf91；完整点名产品/provider/catalog/Reference待补读后才实现。实际创建/live与首回执入口只取PM assigned .local/hy2-gecko-native/pm/worker-request.json、worker-result.json、worker-startup.json和Worker自己的startup.json，启动不证明产品集成。初始 Worker gpt-6.1-sol/high、never/full：有固定 provider 与已核 Core 接缝，普通有界格式适配和已有正常链材料，采用默认，不升档、无辅助 agent。
 
 ## Worker 启动、用户要求与完整适用 spec
 
