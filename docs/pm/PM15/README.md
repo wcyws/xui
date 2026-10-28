@@ -7,13 +7,13 @@
 
 ## 当前 HY2 Sudoku native 完整能力 #2211
 
-当前唯一正式 integrating PM `PM15-2211`，直属稳定 `SUPERVISOR`；唯一正式 Worker `W15-2212`/[#2212](https://github.com/wcyws/xui/issues/2212) 已交冻结提交 `2e7b15e216358743bdc846f1ef94e6bc8f1e4100`，PM 已纳入唯一产品分支 `codex/pm15-hy2-sudoku-native-2211`（基线 `a8d392ae`）。完整行为、精确路径、派前 Acer/独立 Willow input/expected、材料及两 Role 三字段取[唯一任务](workers/hy2-sudoku-native.md)。合同/current 初版 `96407687` 和现行 `d5d5e202` 均由 Worker 本人实际 fetch/read/integrate 并回执。
+当前唯一 integrating PM `PM15-2211` 已沿原3143 result实际换绑为 capi `01a1820b-abb3-7140-8a95-740826fd3904`，直属稳定 `SUPERVISOR` 当前 `01a181f9-0cd0-76c2-8205-6a0aea51f857`；接管报告3147与独立启动/控制原件取 [#2211](https://github.com/wcyws/xui/issues/2211)。唯一产品分支 `codex/pm15-hy2-sudoku-native-2211` 原已发布 `de162867`，含 Worker 产品 `2e7b15e216358743bdc846f1ef94e6bc8f1e4100`/冻结合同 `d5d5e202`；无产品PR。完整行为、精确路径和派前 Acer/独立 Willow 封存输入只取[唯一任务](workers/hy2-sudoku-native.md)，不因会话区间缩减产品能力。
 
-Worker 原 thread `01a18142-f565-7b63-8049-9794d82ed334`/turn `01a18142-f5a1-73d1-b5f4-0f2579c031da` 已自然 completed/error=null，Role delivered，尚未 accepted/archive；新 detached 树及全部原件保留。PM sol/max、Worker sol/high，均已核 capi 自有环境、原0.165.0、never/full、独立持久非fork、cwd列表及 parent；原创建、启动与版本回执入口取唯一任务和原 Issue。
+唯一未收口 Worker `W15-2212`/[#2212](https://github.com/wcyws/xui/issues/2212)，原 thread `01a18142-f565-7b63-8049-9794d82ed334` 只归PM管理。首集成3123、必要反馈3135尚未accepted；最新原repair turn已completed/error=null、全部queue空，detached `cddffae2`仅六行反馈文档，产品和runner未改。PM sol/max、Worker sol/high，均保持 capi 自有环境、原daemon/CLI0.165.0、never/full；新必要指令合并接续人、精确发布版本及实际fetch/read/integrate回执，不为纯通知重唤旧Role。
 
-首真实正常集成 r4 已覆盖原 FinalMask 空 Sudoku settings 起点→实际控件编辑/Save、同 DB-key 新 Controller/browser 完整回读/Compile、显式 Push succeeded/applied、Clients 原 Blob/固定官方 Core 3562 字节上传与 3575 字节完整回复；错 PSK 拒绝/原 Blob 恢复、applied X/Save-only Y、Binding blocked、raw/Base64 null 和 ZIP 同次原字节均闭合。PM 本人完整审适用 spec/source/diff/断言，以派前 Acer 完整预期独立核原件并逐文件核冻结提交，纳入后亲跑 export/HTTP Go 通过。这是首 checkpoint，PM 不同 Willow 输入的完整正常终验仍未执行。
+Worker Acer r4及PM首审3125只证明首完整集成。PM不同Willow r2已有正式38项前置、正常Save/同DB-key新Controller-browser回读/Compile/显式Push succeeded-applied、原native Blob、3836/恢复1166字节完整双向回包及source/Binding/raw-Base64/ZIP原件；但代理11次SIGSEGV、8条ptrace I/O、10次Core启动和8次recovery_restored干扰wrong-PSK因果，整体正常终验未可靠通过，runner退出0不代通过。指定原件取PM `.local/hy2-sudoku-native/pm/handoff3133/pm-checkpoint.md` 和3142高层判断入口；旧所有失败与封存保持。
 
-PM 本任在首 checkpoint 与余项交清处到界，三依据及同任务交接建议已写原任务；下一有界段由直属 SUP 安排唯一 PM 接续。完整目标仍含 PM 独立 Willow 亲验、唯一产品 PR/merge、领域及精确授权 catalog、Worker 验收/归档和资源收口。原件、当前树/分支及未验收 delivered 由稳定 PM15-2211 承接；本地 bridge 不证明宿主 systemd/Bootstrap，整体能力尚未最终验收。
+当前必要下一结果为运行中生产GetLoadedCore/GetXrayBootID/proot的最短材料及反证，沿原Worker交付；三组STOPPED probe不足以解释r2。系统PRoot5.1.0与成熟static-links固定25dc材料差异已核，根因仍未定位，不预设升级或生产修复。PM本任三字段仅取原3143包唯一next-pm-request/work_interval并已核原#2211；做到必要处理后首份可靠Willow及控制checkpoint或更早准确安全交回，后段由SUP决定。完整余项仍含不同Willow通过、同产品PR/review/merge、精确领域/current/catalog/API/Reference及原Worker资源收口。本地bridge不证明宿主systemd/Bootstrap，Docker/LAN/public目标保持。
 
 原 [#2208 GECKO](workers/hy2-gecko-native.md) 产品 [PR2210](https://github.com/wcyws/xui/pull/2210) 已 merged，PM15-2208/W15-2209 已 accepted/archive；旧单 UDP Salamander 正 packetSize 结果和证明按该版本复用。原 #2204/#2201 等以及全部旧树/branch/DB-key/input/expected/seals/run、保护 refs/bundle/正常 Agent-Core 原址保全，不重开或复跑旧任务，不读旧 Worker 私料。
 
