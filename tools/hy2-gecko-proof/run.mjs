@@ -146,11 +146,12 @@ async function traffic(path,payload,label,env){
  const child=await start(resolve(deps,'xray/xray'),['run','-config',path],label,env);
  try{await waitFor(async()=>{try{await new Promise((ok,reject)=>{const s=netServer();s.once('error',reject);s.listen(ports.socks,'127.0.0.1',()=>s.close(ok))});return false}catch{return true}});
  const body=resolve(root,label+'-payload.txt');await writeFile(body,payload);
+ const args=['--silent','--show-error','--max-time','8','--socks5-hostname',`127.0.0.1:${ports.socks}`,'--data-binary','@'+body,`http://127.0.0.1:${ports.marker}/marker`];
  const r=await new Promise((ok,reject)=>{
-  const c=spawn('curl',['--silent','--show-error','--max-time','8','--socks5-hostname',`127.0.0.1:${ports.socks}`,'--data-binary','@'+body,`http://127.0.0.1:${ports.marker}/marker`]);
+  const c=spawn('curl',args);
   let stdout='',stderr='';c.stdout.on('data',b=>stdout+=b);c.stderr.on('data',b=>stderr+=b);c.once('error',reject);c.once('exit',status=>ok({status,stdout,stderr}));
  });
- await writeFile(resolve(root,label+'-curl.json'),JSON.stringify({exit:r.status,stdout:r.stdout,stderr:r.stderr},null,2));return r;
+ await writeFile(resolve(root,label+'-curl.json'),JSON.stringify({program:'curl',args,exit:r.status,stdout:r.stdout,stderr:r.stderr},null,2));return r;
  }finally{await stop(child)}
 }
 
