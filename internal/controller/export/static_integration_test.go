@@ -398,6 +398,54 @@ func TestStaticExportRealProvidersSourcesLimitsAndReadOnly(t *testing.T) {
 	if strings.Contains(string(safe), secret) {
 		t.Fatal("private key escaped source")
 	}
+	// The direct GECKO renderer must retain the real frozen source and work
+	// through the original dispatcher on a query-only database connection.
+	must(json.Unmarshal([]byte(`{"udp":[{"type":"salamander","settings":{"password":" gecko-X 雪 ","packetSize":768}}]}`), &ins[1].FinalMask))
+	_, err = drafts.NewPatchService(dr).PatchDraft(ctx, "node", drafts.Patch{Inbounds: &ins})
+	must(err)
+	geckoFrozen, err := preview.CompileFrozen(ctx, "node")
+	must(err)
+	geckoRev, err := drafts.NewRevisionService(dr).CreateRevision(ctx, geckoFrozen)
+	must(err)
+	must(dr.SetAppliedRevision(ctx, "node", geckoRev.RevisionID))
+	must(json.Unmarshal([]byte(`{"udp":[{"type":"salamander","settings":{"password":" gecko-Y 花 ","packetSize":"640-1152"}}]}`), &ins[1].FinalMask))
+	_, err = drafts.NewPatchService(dr).PatchDraft(ctx, "node", drafts.Patch{Inbounds: &ins})
+	must(err)
+	_, err = db.Exec(`PRAGMA query_only=ON`)
+	must(err)
+	req.Selection = []ex.Selection{{NodeID: "node", InboundID: "h", Advertised: ex.Advertised{Host: "gecko.test", Port: 33111}, TLS: ex.TLSInput{ServerName: "gecko-sni.test"}}}
+	req.Format, req.LocalSOCKSPort = "xray_json", &port
+	for _, source := range []string{"applied", "saved_draft"} {
+		req.Source = source
+		beforeApplied, beforeSaved, beforeObserved := applied.calls, saved.calls, obs.calls
+		got := evaluate()
+		if got.Artifact == nil || got.Rows[0].Status != "exportable" || got.Rows[0].URI != nil || !hasReason(got.Rows[0], "standard_uri_unavailable") || obs.calls != beforeObserved+1 || source == "applied" && (applied.calls != beforeApplied+1 || saved.calls != beforeSaved) || source == "saved_draft" && (saved.calls != beforeSaved+1 || applied.calls != beforeApplied) {
+			t.Fatal(got, applied.calls, saved.calls, obs.calls)
+		}
+		var native struct {
+			Outbounds []struct {
+				Stream map[string]json.RawMessage `json:"streamSettings"`
+			}
+		}
+		must(json.Unmarshal([]byte(got.Artifact.Content), &native))
+		var mask struct {
+			UDP []struct {
+				Settings struct {
+					Password   string
+					PacketSize any
+				}
+			}
+		}
+		decoder := json.NewDecoder(strings.NewReader(string(native.Outbounds[0].Stream["finalmask"])))
+		decoder.UseNumber()
+		must(decoder.Decode(&mask))
+		settings := mask.UDP[0].Settings
+		if source == "applied" && (settings.PacketSize != json.Number("768") || settings.Password != " gecko-X 雪 " || got.Rows[0].Source.RevisionID == nil || *got.Rows[0].Source.RevisionID != geckoRev.RevisionID) || source == "saved_draft" && (settings.PacketSize != "640-1152" || settings.Password != " gecko-Y 花 " || !got.Rows[0].Source.Unapplied) {
+			t.Fatal("GECKO replaced frozen source", got)
+		}
+	}
+	_, err = db.Exec(`PRAGMA query_only=OFF`)
+	must(err)
 	db.Close()
 	if r, e := service.ExportStaticSubscription(ctx, req); e == nil || r.Artifact != nil || r.Rows != nil {
 		t.Fatal("mandatory SQL failure hidden", r, e)
