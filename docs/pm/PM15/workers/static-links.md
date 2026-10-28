@@ -2,7 +2,7 @@
 
 [PM15 current](../README.md) · [唯一产品Issue](https://github.com/wcyws/xui/issues/1978)
 
-本文件是 source/身份/限制/URI/一次结果的完整共享合同。单连接native格式由 [#1984唯一任务](xray-client-json.md)补齐完整文件与PM独立新p2原Blob/Core两marker，完整例子/native pin与最小亲验材料只在新任务；本页只原位接共享入口和调用边。#1978 的 raw 原证明及历史执行保持；raw/Base64 分发和整份文件导入合同/证明取 [#1982 唯一任务](subscription-file-import.md)。#1982 已接通完整文件链，PM在独立新fixture核同Blob→原AddBatchServers→真实持久VLESS/HY2 Profiles及导入VLESS原生成/Xray marker，具体结果与原consumer局限只在该任务。
+本文件是 source/身份/限制/标准URI/一次结果的完整共享合同。raw/Base64沿标准URI子集；native完整文件映射取[xray-client-json](xray-client-json.md)，单UDP Salamander正packetSize GECKO按[#2208](hy2-gecko-native.md)完整实现并由PM派前不同Bamboo新p1亲验正常产品/Core链，合法native可uri=null且不绕source/身份/资格，raw/Base64仍unsupported/null。单连接native格式由 [#1984唯一任务](xray-client-json.md)补齐完整文件与PM独立新p2原Blob/Core两marker，完整例子/native pin与最小亲验材料只在新任务；本页只原位接共享入口和调用边。#1978 的 raw 原证明及历史执行保持；raw/Base64 分发和整份文件导入合同/证明取 [#1982 唯一任务](subscription-file-import.md)。#1982 已接通完整文件链，PM在独立新fixture核同Blob→原AddBatchServers→真实持久VLESS/HY2 Profiles及导入VLESS原生成/Xray marker，具体结果与原consumer局限只在该任务。
 
 有效 VLESS Encryption 的公开参数投影取 [#2171 唯一合同](vless-encryption-export.md)，只扩下述 decryption 范围并复用原文件链。#1978/#1984 的 none 源原证明保历史版本，不能当成本题两认证类型/两固定 Core 的新证明。
 
@@ -39,7 +39,7 @@ Worker按实际assigned `docs/README.md`→USER_REQUIREMENTS→DELIVERY→本完
 
 source省略默认applied，另一个显式值仅saved_draft；format显式raw/base64/xray_json。raw/base64保持selection非空、同一个Node/Client的不同Inbound及原文件顺序，重复报错不排序去重；xray_json仅一个selection且显式local_socks_port，精确省略/null/错误见#1984唯一任务。IDs保持原字符串；host为单个ASCII DNS或无zone的IP，不带scheme/path/port；port显式1..65535，IPv6 JoinHostPort。SNI对TLS/REALITY必须显式，none不需要。REALITY short ID缺省且最终只有一个候选时取唯一值，否则显式选择含允许的空值；Go用可空string区分省略与空。固定客户端fp=chrome。pin仅TLS可选单个公开SHA256 hex，不读远端证书/私钥补值；REALITY不接受pin，TLS不接受非空reality_short_id，其他不适用非空TLS输入INVALID_ARGUMENT。
 
-`C24-F09`验证请求后只调一次`C24-F01`准备source/当前事实：raw分支原`C24-F04→C24-F02/F03`；base64经`C24-F05`调用原F04一次包装完整列表；xray_json经`C24-F06(preparedEndpoints,localSOCKSPort)`调用原F04一次，将其单个受限URI投影native。最后`C24-F08`只投影已经生成的结果。F05/F06/F04/F08不读provider、不再F01；每请求一个Node source/observation各一次，各read_at独立，非全域原子快照，无新事务/cache/身份库/重试。
+`C24-F09`验证请求后只调一次`C24-F01`准备source/当前事实：raw分支原`C24-F04→C24-F02/F03`；base64经`C24-F05`调用原F04一次包装完整列表。xray_json经`C24-F06(preparedEndpoints,localSOCKSPort)`消费同次唯一PreparedEndpoint：原标准VLESS/HY2仍调用F04一次，将其受限URI投影native；GECKO仅从该PreparedEndpoint的final/member和F01已准备的同Frozen.Draft端点、原HY2/TLS参数直接构建native，不以标准URI为前置。最后`C24-F08`只投影已经生成的结果。F05/F06/F04/F08不读provider、不再F01；每请求一个Node source/observation各一次，各read_at独立，非全域原子快照，无新事务/cache/身份库/重试。
 
 `ExportResult{rows,artifact}`中row JSON固定如下；时间RFC3339Nano UTC，缺事实null，读时刻不替源recorded_at/Node observed_at。
 
@@ -60,7 +60,7 @@ source省略默认applied，另一个显式值仅saved_draft；format显式raw/b
 
 安全投影不返回完整Frozen/Compiled JSON/global credential对象/raw observation/无关Client/service identity；core_boot_id仅internal。exportable说明参数与当前限制满足，运行可unknown；blocked为已知绑定/资格/来源/运行冲突或必要选择不足；unsupported为本次无法完整表达的源参数并给确切字段path。
 
-任一selected blocked/unsupported则所有格式均artifact=null，不给partial；mandatory错误保原cause/零结果。F04原raw artifact为 `{filename:"xui-links.txt",media_type:"text/plain; charset=utf-8",content:"..."}`，UTF8每URI一行、LF、末尾恰一个LF，无BOM/JSON/ZIP/其他认证。F05仅把该完整content按标准RFC4648 padded Base64包装，filename为`xui-subscription-base64.txt`，媒体类型相同，无外层BOM/折行/末LF；解码字节含原顺序/末LF。rows原URI/诊断不改，页面直接Blob同次artifact.content，下载不再POST或前端编码。完整格式例子、原批量持久导入与消费者限制取[#1982任务](subscription-file-import.md)。 xray_json恰一selection、显式local_socks_port整数1..65535；缺失/null/越界/零或多选择在读取前INVALID_ARGUMENT400。raw/base64多选和额外可解码端口不影响旧行为。native artifact=xui-xray-client.json/application/json、完整UTF8单配置/两空格缩进/末LF，完整content预览/原Blob，无第二POST或前端JSON重建；精确映射/error/native信任边界和PM独立新p2两原文件Core/marker证据取#1984任务，原renderer/source/限制子集保持。
+status与artifact按所请求格式判定：原标准VLESS/HY2保既有URI和native结果；GECKO在native能完整表达且原来源/资格允许时status=exportable、uri=null并给准确standard_uri_unavailable说明，raw/base64仍unsupported/null artifact。已知source/Binding/B/A/runtime业务blocked在任何格式都不得绕过，不清理由放行。任一selected对本次请求格式blocked/unsupported则artifact=null，不给partial；mandatory错误保原cause/零结果。F04原raw artifact为 `{filename:"xui-links.txt",media_type:"text/plain; charset=utf-8",content:"..."}`，UTF8每URI一行、LF、末尾恰一个LF，无BOM/JSON/ZIP/其他认证。F05仅把该完整content按标准RFC4648 padded Base64包装，filename为`xui-subscription-base64.txt`，媒体类型相同，无外层BOM/折行/末LF；解码字节含原顺序/末LF。raw/Base64 rows原URI/诊断不改；各格式页面直接Blob同次artifact.content，下载不再POST或前端编码。完整格式例子、原批量持久导入与消费者限制取[#1982任务](subscription-file-import.md)。 xray_json恰一selection、显式local_socks_port整数1..65535；缺失/null/越界/零或多选择在读取前INVALID_ARGUMENT400。raw/base64多选和额外可解码端口不影响旧行为。native artifact=xui-xray-client.json/application/json、完整UTF8单配置/两空格缩进/末LF，完整content预览/原Blob，无第二POST或前端JSON重建；精确native映射/error/信任边界取[xray-client-json](xray-client-json.md)，#1984独立新p2两原文件Core/marker仅是原标准native证据；GECKO完整行为与新正常产品链/独立验收状态取[#2208](hy2-gecko-native.md)。原raw/Base64 URI子集、同源历史认证与当前资格/运行限制保持。
 
 ## 真provider与source
 
@@ -87,6 +87,8 @@ PM10新纯 `ExplainUnavailable(UnavailabilityInput) []Reason`仅调用方已读�
 7. saved_draft始终unapplied，不借旧revision允许证明未来逐入站；Node独立A已知false仍限制。导出只读，不Push/reset/identity或Binding写/策略同步/ledger写/Task/snapshot写。
 
 ## 最终参数与URI子集
+
+本节HY2 mask与URI限制适用于raw/Base64标准链接，不能据此宣称Core不支持GECKO；native GECKO从同次PreparedEndpoint构建完整文件，其格式行为只取[xray-client-json](xray-client-json.md)和[#2208](hy2-gecko-native.md)，共享来源与资格限制不变。
 
 仍从patch后Compiled.Config/JSON取所选stableID对应tag/member及final settings/stream，最终认证/协议和原支持性判断保持该来源。Draft仍供source/ID解释；明确hostname_binding时，地址/SNI还取自同一次所选Frozen.Draft对应入站的advertised_address/TLS.ServerName，并与该Frozen.Compiled配对，不以当前Draft填applied。manual保持本次手填host/SNI；公开port在两模式均须明确。advertised host/port表示显式外部连接入口，允许NAT与listen不同，metadata同时显示而不声称映射已验；Node.Host仅SSH。SNI不猜REALITY target/证书。改变连接必需的参数必须编码或精准unsupported，不能清patch/改认证/回退RAW。
 

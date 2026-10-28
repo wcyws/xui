@@ -185,7 +185,7 @@ Integrating `PM09-2056` 直属 SUPERVISOR，唯一 [#2056](https://github.com/wc
 
 管理health writer、全Node卡片、逐入口10分钟真实代理检查及手动Task已实现，PM已以独立新DB/key/用户身份、Lantern/Harbor、真实VM与正常浏览器亲验成功/端口及协议失败/恢复、unknown summary不遮卡、纯读和重开，并核正常Docker及Linux依赖。完整能力/未交范围与验收证据见[唯一任务](workers/node-health-probe.md#pm独立验收与交付)；精确产品合并、唯一Worker验收归档及资源状态取原Issue/消息箱，不据旧会话元数据重派。
 
-原productionProbeSource已实际调用同一C24-F09的applied/xray_json，故消费[#2171](../PM15/workers/vless-encryption-export.md)所补F04有效VLESS Encryption公开参数范围；本域不另编协议或存artifact/认证。入口选择、10分钟/手动调度、GET纯读和来源/时间/unknown含义保持。#2171证明的是原导出文件的固定官方Core消费，不据此声明本域新增监测运行成功或当前全局可用。
+原productionProbeSource已实际调用同一C24-F09的applied/xray_json并直接取artifact，不要求URI；[#2208 GECKO native](../PM15/workers/hy2-gecko-native.md)因此沿原接缝消费，成功可uri=null，资格/unsupported仍阻断，不另编协议、存认证或新增监测成功声明。原链亦消费[#2171](../PM15/workers/vless-encryption-export.md)所补F04有效VLESS Encryption公开参数范围；本域不另编协议或存artifact/认证。入口选择、10分钟/手动调度、GET纯读和来源/时间/unknown含义保持。#2171证明的是原导出文件的固定官方Core消费，不据此声明本域新增监测运行成功或当前全局可用。
 
 ## 已交：Node 最近完整观察与正常详情 #2011
 

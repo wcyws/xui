@@ -89,13 +89,18 @@ export async function testStaticExportDialog(assert: { equal: (actual: unknown, 
   for (const invalid of ['', '0', '65536', '1.5']) { await change('Local SOCKS port', invalid); assert.equal(button('Preview static links').props.disabled, true); }
   await change('Local SOCKS port', '23484'); await click('Preview static links');
   assert.equal(calls.at(-1)!.format, 'xray_json'); assert.equal(calls.at(-1)!.local_socks_port, 23484); assert.equal(calls.at(-1)!.selection.length, 1);
-  const native = { rows: [], artifact: { filename: 'xui-xray-client.json', media_type: 'application/json', content: '{"literal":9007199254740993}\n' } };
+  const native: StaticExportResult = { rows: [{ node_id: 'node', inbound_id: 'hy2', protocol: 'hysteria', label: 'GECKO', source: null,
+    endpoint: { advertised_host: 'edge.test', advertised_port: 443, listen: null, listen_port: null },
+    identity: { changed_since_source: false, read_at: '2026-10-28T00:00:00Z' }, binding: { present: true, enabled: true, selected: true, read_at: '2026-10-28T00:00:00Z' },
+    center_b: { eligible: true, reason: '', expires_at: null, read_at: '2026-10-28T00:00:00Z' }, center_a: null,
+    runtime: { state: 'unknown', revision_id: null, core_type: null, core_version: null, observed_at: null, read_at: '2026-10-28T00:00:00Z', node_a: null, client_b: null, decision: null },
+    status: 'exportable', uri: null, reasons: [{ code: 'standard_uri_unavailable', message: 'GECKO requires native JSON' }] }], artifact: { filename: 'xui-xray-client.json', media_type: 'application/json', content: '{"literal":9007199254740993}\n' } };
   await act(() => { resolve!({ ok: true, value: native }); });
-  assert.equal(tree.root.find((v: any) => v.type === 'pre' && v.props['aria-label'] === 'Xray client JSON preview').children.join(''), native.artifact.content);
+  assert.equal(tree.root.find((v: any) => v.type === 'pre' && v.props['aria-label'] === 'Xray client JSON preview').children.join(''), native.artifact!.content);
   URL.createObjectURL = value => { blob = value as Blob; return 'blob:native'; }; URL.revokeObjectURL = () => {};
   Object.defineProperty(globalThis, 'document', { configurable: true, value: { createElement: () => ({ click: () => {} }) } });
   const beforeNativeDownload = calls.length;
-  await click('Download xui-xray-client.json'); assert.equal(await blob!.text(), native.artifact.content); assert.equal(blob!.type, 'application/json'); assert.equal(calls.length, beforeNativeDownload);
+  await click('Download xui-xray-client.json'); assert.equal(await blob!.text(), native.artifact!.content); assert.equal(blob!.type, 'application/json'); assert.equal(calls.length, beforeNativeDownload);
   URL.createObjectURL = oldURL; URL.revokeObjectURL = oldRevoke; Object.defineProperty(globalThis, 'document', { configurable: true, value: oldDoc });
   await click('Preview static links'); const latePort = resolve!;
   await change('Local SOCKS port', '23584'); await act(() => { latePort({ ok: true, value: native }); });

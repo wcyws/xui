@@ -2022,14 +2022,14 @@
 | Kind / points | transport / 3 |
 | Responsibility | LAN静态导出薄适配原F09；同Function附属all-clients将显式集合薄适配F07，沿原common envelope/error mapper。 |
 | Input | 原POST /api/v1/subscriptions/export接受完整ExportRequest，source缺省applied/显式saved_draft、raw/base64/xray_json与原selection/endpoint/TLS/native单选端口保持；附属POST /api/v1/subscriptions/export/all-clients接受{clients:[]ExportRequest}非空且精确ClientID唯一。 #2204原Selection附属endpoint_source=manual/hostname_binding，绑定模式host/SNI为空且port明确；新字段直接原typed请求，详见 docs/pm/PM12/workers/hostname-binding.md。 |
-| Output | common envelope原ExportResult；附属ExportAllClientsResult含按序client_id/entry_name/原完整result及同次ZIP artifact或null，外层application/zip encoding=base64，不生成第二份内层文件。 |
+| Output | common envelope原ExportResult（保标准URI或GECKO native可空URI及同次artifact）；附属ExportAllClientsResult含按序client_id/entry_name/原完整result及同次ZIP artifact或null，外层application/zip encoding=base64，不生成第二份内层文件。 |
 | Caller / actor | C02-F01;C29-F15 |
 | Calls | C02-F02;C02-F03;C24-F09;C24-F07 |
 | State / side effect | 原单项DecodeJSON→F09→WriteJSON保持；附属DecodeJSON→F07→WriteJSON。原INVALID_ARGUMENT400/API_BAD_JSON400/真实Client-Node缺404/mandatory cause503或500/源限制unsupported200-null保持，集合mandatory零整体结果无partial；只读无Save/Push/另取source。#1986实现与PM独立新p2亲验已通过。 #2204原F09/F07运输明确source及endpoint模式，不在HTTP层补hostname/Profile/当前Draft或另读配置，原errors/rows/artifact保持。 |
 | Result / debug | API_EXPORT_SUBSCRIPTION；附属API_EXPORT_ALL_CLIENTS，逐Client原safe reasons与cause保持，不把Context作API details/泄raw或凭据。 |
-| Minimal verification | 原thin HTTP/common/error与native已交按未改版本复用；#1986已验证集合typed wire/读取前拒绝、all-null/mandatory零结果cause、实际路由同实例和正常SPA ZIP Blob/解出原文件消费；PM独立新p2见 docs/pm/PM15/workers/all-clients-export.md。 #2204正常同source消费/手填/原文件/集合字节与最小失败见 docs/pm/PM12/workers/hostname-binding.md。 |
+| Minimal verification | 原thin HTTP/common/error与native已交按未改版本复用；#1986已验证集合typed wire/读取前拒绝、all-null/mandatory零结果cause、实际路由同实例和正常SPA ZIP Blob/解出原文件消费；PM独立新p2见 docs/pm/PM15/workers/all-clients-export.md。 #2204正常同source消费/手填/原文件/集合字节与最小失败见 docs/pm/PM12/workers/hostname-binding.md。 GECKO native已由PM派前不同Bamboo input-v2/expected新p1亲验正常Save/同库重开/Compile/显式Push/原Blob/固定Core双向载荷与错PSK拒绝恢复、applied X/Save-only Y、业务blocked/raw-Base64和ZIP原字节；两Go包含query-only与source/observation一次、两Dialog/TypeScript/正常build通过。最小材料、原件及本地bridge准确限制只取docs/pm/PM15/workers/hy2-gecko-native.md；旧标准URI/native证明保持原范围。 |
 | Implementation paths | internal/controller/httpapi/export/static.go; internal/controller/httpapi/export/static_test.go; internal/controller/httpapi/export/all_clients.go; internal/controller/httpapi/export/all_clients_test.go |
-| Worker task | docs/pm/PM15/workers/all-clients-export.md;docs/pm/PM12/workers/hostname-binding.md |
+| Worker task | docs/pm/PM15/workers/all-clients-export.md;docs/pm/PM12/workers/hostname-binding.md;docs/pm/PM15/workers/hy2-gecko-native.md |
 
 
 ## C02-F56 — `HandleGetTask(w,r)`
@@ -5902,7 +5902,7 @@
 | Result / debug | 同次 rows/URI/content 来源一致；不生成长期订阅 URL 或附加身份。 |
 | Minimal verification | 正常 Clients/HTTP 同一三行 Blob 经固定原 v2rayN 完整生成/Xray marker及 precise unsupported/no partial 见 docs/pm/PM15/workers/vless-transport-links.md；原 source/身份/HY2 证明见 docs/pm/PM15/workers/static-links.md，不重跑 accepted 矩阵。 |
 | Implementation paths | internal/controller/export/static.go; internal/controller/export/static_integration_test.go |
-| Worker task | docs/pm/PM15/workers/vless-transport-links.md |
+| Worker task | docs/pm/PM15/workers/vless-transport-links.md;docs/pm/PM15/workers/hy2-gecko-native.md |
 
 
 ## C24-F05 — `ExportBase64(preparedEndpoints)`
@@ -5929,16 +5929,16 @@
 |---|---|
 | Owner | PM15 / Reuse, Static Export & Template Repository |
 | Kind / points | service / 3 |
-| Responsibility | 把本次 F04 生成的单个受限 URI 投影为直接运行的完整 Xray 客户端文件，保持原来源/身份/限制成功边界。 |
-| Input | F09 同次 F01 已准备的唯一 selected endpoint 与显式 local_socks_port 整数1..65535；不直读来源，完整 native 格式见 docs/pm/PM15/workers/xray-client-json.md。 |
-| Output | ExportResult{rows,artifact}：保原 F04 URI/安全诊断，成功为 xui-xray-client.json、application/json、完整单SOCKS/单proxy JSON；blocked/unsupported 保 artifact=null。 |
+| Responsibility | 把同次唯一PreparedEndpoint表达为完整Xray客户端文件：原标准URI分支保持，GECKO直接读取其final/member和原TLS参数；不绕source/身份/资格成功边界。 |
+| Input | F09同次F01准备的唯一selected PreparedEndpoint和显式local_socks_port整数1..65535；final/member及同Frozen.Draft元数据、原资格已准备，不再读来源。完整native见docs/pm/PM15/workers/xray-client-json.md与docs/pm/PM15/workers/hy2-gecko-native.md。 |
+| Output | ExportResult{rows,artifact}：保同source/历史身份/资格安全诊断；旧标准URI保原值，合法GECKO native可uri=null并说明standard_uri_unavailable。成功仍xui-xray-client.json/application/json、完整单SOCKS/单proxy；业务blocked/格式unsupported仍artifact=null。 |
 | Caller / actor | C24-F09 |
 | Calls | C24-F04 |
-| State / side effect | 仅调用原F04一次并投影同次唯一URI，VLESS settings.encryption原值消费F04接受的公开参数（含none与#2171有效加密源），不再读source或复制server decryption；一个127.0.0.1 SOCKS noauth/UDP inbound与唯一selected proxy，Core默认出口，不加routing/DNS/direct/block/模板。VLESS RAW/WS/gRPC/XHTTP与原TLS/REALITY/flow、HY2 v2/hysteria/TLS/h3/标准Salamander原子集，保lossless extra/完整auth/PSK。HY2 auth位于streamSettings.hysteriaSettings；native leaf pin命中先于CA/SNI、无pin正常CA/SNI，不输出allowInsecure=true。无F01/DB/SSH/Compile/第二身份或通用用户URI importer。 #2056由app注入原链给逐入口执行器，固定applied/native唯一selection，不改变本合同；GET卡片/选择不调用本链。 |
-| Result / debug | 同次原 URI 的受限 native 映射；保 source/auth/endpoint/extra 与原 reasons，不泄服务端 key/证书路径，native leaf pin 与官方 HY2 URI 的 CA/SNI 边界分开。 |
-| Minimal verification | 真实SQLite/HTTP/REST/dialog回归已覆盖一次F01/F04、端口/单选读取前拒绝、applied/saved/限制/unsupported/mandatory零结果；十个native分支由固定Core实际config-test。PM独立新p2正常Clients完整preview/原Blob直接Xray26.7.28运行VLESS/HY2两marker退出0，auth/PSK/int64/false/0/null保持；不重跑旧accepted矩阵，见 docs/pm/PM15/workers/xray-client-json.md。 #2056公共seam/真实双入口/Task/纯读/重开及发行证据见 docs/pm/PM09/workers/node-health-probe.md。 #2171原native公开encryption、正常Clients同Blob直接两固定Core真实消费及applied/saved来源隔离的独立新输入证明见docs/pm/PM15/workers/vless-encryption-export.md。 |
+| State / side effect | 原VLESS和可表达标准HY2调用F04一次投影同次URI；GECKO仅从同次私有PreparedEndpoint经共用HY2/TLS参数读取构建native，不先清F04 unsupported或业务blocked理由。GECKO仅同级单UDP Salamander、原password和有效正packetSize整数/数字或范围字符串1..2048，Core范围左右排序而输出原值，URI=null并明确standard_uri_unavailable。raw/Base64标准URI不支持GECKO仍保持；原final历史member认证、同Frozen.Draft显式端点及Binding/B/A/runtime限制不变。VLESS encryption只消费原F04公开参数，lossless extra/完整auth/PSK和原transport/TLS/REALITY/flow保持。一个127.0.0.1 SOCKS noauth/UDP inbound与唯一selected proxy；HY2 settings.version/address/port与streamSettings.hysteriaSettings.version/auth原层次，leaf pin命中先于CA/SNI、无pin正常CA/SNI，不输出allowInsecure或server key/证书/masquerade。不加routing/DNS/direct/block/模板或F01/DB/SSH/Compile/第二身份/通用URI importer。#2056 app消费者只取同次artifact，不要求URI；GET卡片/选择不调用本链。 |
+| Result / debug | 同次PreparedEndpoint的完整native映射；旧URI分支保持，GECKO保final password/packetSize原UTF8及数值或范围字符串。保source/auth/endpoint/reasons，不泄server key/证书路径，native leaf pin与官方HY2 URI信任分开。 |
+| Minimal verification | 真实SQLite/HTTP/REST/dialog回归已覆盖一次F01/F04、端口/单选读取前拒绝、applied/saved/限制/unsupported/mandatory零结果；十个native分支由固定Core实际config-test。PM独立新p2正常Clients完整preview/原Blob直接Xray26.7.28运行VLESS/HY2两marker退出0，auth/PSK/int64/false/0/null保持；不重跑旧accepted矩阵，见 docs/pm/PM15/workers/xray-client-json.md。 #2056公共seam/真实双入口/Task/纯读/重开及发行证据见 docs/pm/PM09/workers/node-health-probe.md。 #2171原native公开encryption、正常Clients同Blob直接两固定Core真实消费及applied/saved来源隔离的独立新输入证明见docs/pm/PM15/workers/vless-encryption-export.md。 GECKO native已由PM派前不同Bamboo input-v2/expected新p1亲验正常Save/同库重开/Compile/显式Push/原Blob/固定Core双向载荷与错PSK拒绝恢复、applied X/Save-only Y、业务blocked/raw-Base64和ZIP原字节；两Go包含query-only与source/observation一次、两Dialog/TypeScript/正常build通过。最小材料、原件及本地bridge准确限制只取docs/pm/PM15/workers/hy2-gecko-native.md；旧标准URI/native证明保持原范围。 |
 | Implementation paths | internal/controller/export/xray_client.go; internal/controller/export/xray_client_test.go; internal/controller/export/static_integration_test.go |
-| Worker task | docs/pm/PM15/workers/xray-client-json.md;docs/pm/PM09/workers/node-health-probe.md;docs/pm/PM15/workers/vless-encryption-export.md |
+| Worker task | docs/pm/PM15/workers/xray-client-json.md;docs/pm/PM09/workers/node-health-probe.md;docs/pm/PM15/workers/vless-encryption-export.md;docs/pm/PM15/workers/hy2-gecko-native.md |
 
 
 ## C24-F07 — `ExportAllClients(ctx, ExportAllClientsRequest) (ExportAllClientsResult,error)`
@@ -5952,11 +5952,11 @@
 | Output | ExportAllClientsResult{clients:[{client_id,entry_name:string&#124;null,result:原完整ExportResult}],artifact:ZIP&#124;null}；ZIP为xui-all-clients.zip/application/zip/encoding=base64/content标准padded Base64；entry为client-%04d/原固定filename，逐项原UTF8content字节。 |
 | Caller / actor | C02-F55 |
 | Calls | C24-F09 |
-| State / side effect | #1986实现与PM独立新p2亲验已通过；按序每项原F09一次，不直接F01/复制renderer或共享Node source。各read_at独立非原子快照，逐项原result保持；任一selected blocked/unsupported全ZIP null但仍取全部诊断，mandatory保cause/零整体结果无partial。标准内存ZIP写原artifact.content字节，Close成功后发布；无写入/初始化/Save/Push/同步/cache/第二身份源/持久URL。完整合同见 docs/pm/PM15/workers/all-clients-export.md。 |
+| State / side effect | #1986实现与PM独立新p2亲验已通过；按序每项原F09一次，不直接F01/复制renderer或共享Node source。各read_at独立非原子快照，逐项原result保持；任一selected blocked/unsupported全ZIP null但仍取全部诊断，mandatory保cause/零整体结果无partial。GECKO native成功的uri=null不阻止ZIP，仅依据同次原artifact；标准内存ZIP写原artifact.content字节，Close成功后发布；无写入/初始化/Save/Push/同步/cache/第二身份源/持久URL。完整合同见 docs/pm/PM15/workers/all-clients-export.md。 |
 | Result / debug | EXPORT_ALL_CLIENTS；仅评估与静态下载，逐Client安全原facts/reasons保持，不泄无关身份或冒称已运行。 |
-| Minimal verification | #1986已验证：逐项原F09/F01次数/顺序、真实不同Client身份隔离、三格式ZIP原字节/标准Reader、blocked与unsupported全null且完整诊断、mandatory零结果/原cause、读取前集合/native拒绝；正常Controller/SQLite/Push/Clients同次ZIP解出原native真实消费及PM独立新p2见 docs/pm/PM15/workers/all-clients-export.md。 |
+| Minimal verification | #1986已验证：逐项原F09/F01次数/顺序、真实不同Client身份隔离、三格式ZIP原字节/标准Reader、blocked与unsupported全null且完整诊断、mandatory零结果/原cause、读取前集合/native拒绝；正常Controller/SQLite/Push/Clients同次ZIP解出原native真实消费及PM独立新p2见 docs/pm/PM15/workers/all-clients-export.md。 GECKO native已由PM派前不同Bamboo input-v2/expected新p1亲验正常Save/同库重开/Compile/显式Push/原Blob/固定Core双向载荷与错PSK拒绝恢复、applied X/Save-only Y、业务blocked/raw-Base64和ZIP原字节；两Go包含query-only与source/observation一次、两Dialog/TypeScript/正常build通过。最小材料、原件及本地bridge准确限制只取docs/pm/PM15/workers/hy2-gecko-native.md；旧标准URI/native证明保持原范围。 |
 | Implementation paths | internal/controller/export/all_clients.go; internal/controller/export/all_clients_test.go; internal/controller/export/types.go; internal/controller/export/static_integration_test.go |
-| Worker task | docs/pm/PM15/workers/all-clients-export.md |
+| Worker task | docs/pm/PM15/workers/all-clients-export.md;docs/pm/PM15/workers/hy2-gecko-native.md |
 
 
 
@@ -5968,14 +5968,14 @@
 | Kind / points | pure_or_adapter / 2 |
 | Responsibility | 将已经生成的结果投影给 UI，预览与下载保持同一份内容。 |
 | Input | F04/F05/F06 已生成的 ExportResult；不重新读取任何来源/provider，不解码或重生成原文件。 |
-| Output | 同源preview rows/原URI/分层诊断与同次raw/Base64/native JSON artifact；完整native内容直接预览及Blob，不另编码下载。 |
+| Output | 同源preview rows/原标准URI或GECKO native可空URI/分层诊断与同次raw/Base64/native JSON artifact；完整native内容直接预览及Blob，不另编码下载。 |
 | Caller / actor | C24-F09 |
 | Calls | — |
 | State / side effect | 纯结果投影，calls 为空；不 F01、不读 DB/SSH、不再次生成文件或改变所选格式、不保存长期 URL。 |
 | Result / debug | 原 recorded_at/read_at/observed_at 与 unknown/false/unapplied 保持，不伪运行确认。 |
-| Minimal verification | 原raw/Base64同结果证明保持；F06结果不变投影、native完整preview/原Blob/无第二POST和格式/端口迟到失效回归已通过，PM独立新p2真实SPA同文件两marker已核，见 docs/pm/PM15/workers/xray-client-json.md。 |
+| Minimal verification | 原raw/Base64同结果证明保持；F06结果不变投影、native完整preview/原Blob/无第二POST和格式/端口迟到失效回归已通过，PM独立新p2真实SPA同文件两marker已核，见 docs/pm/PM15/workers/xray-client-json.md。 GECKO native已由PM派前不同Bamboo input-v2/expected新p1亲验正常Save/同库重开/Compile/显式Push/原Blob/固定Core双向载荷与错PSK拒绝恢复、applied X/Save-only Y、业务blocked/raw-Base64和ZIP原字节；两Go包含query-only与source/observation一次、两Dialog/TypeScript/正常build通过。最小材料、原件及本地bridge准确限制只取docs/pm/PM15/workers/hy2-gecko-native.md；旧标准URI/native证明保持原范围。 |
 | Implementation paths | internal/controller/export/static.go; internal/controller/export/static_integration_test.go |
-| Worker task | docs/pm/PM15/workers/xray-client-json.md |
+| Worker task | docs/pm/PM15/workers/xray-client-json.md;docs/pm/PM15/workers/hy2-gecko-native.md |
 
 
 ## C24-F09 — `ExportStaticSubscription(ctx, request) (ExportResult, error)`
@@ -5986,14 +5986,14 @@
 | Kind / points | orchestrator / 5 |
 | Responsibility | 统一静态raw/Base64与单连接Xray JSON格式分发，复用一次来源与当前限制准备。 |
 | Input | ExportRequest：精确client_id、source缺省applied/显式saved_draft、format=raw/base64/xray_json；原同Node非空不同selection及显式endpoint/TLS保持，xray_json仅一个selection且显式local_socks_port整数1..65535。 #2204 Selection.endpoint_source省略或manual保持显式host/SNI；hostname_binding明确从所选source取两值，请求手填host/server_name为空/省略，原advertised.port仍明确1..65535，pin仍独立输入。 |
-| Output | ExportResult{rows,artifact}；安全source/endpoint/identity/Binding/中心B-A/Node runtime、typed reasons、原URI和同次raw/Base64/native JSON artifact。 |
+| Output | ExportResult{rows,artifact}；安全source/endpoint/历史identity/Binding/中心B-A/Node runtime与typed reasons；原标准URI保值，GECKO native成功uri可null，原同次raw/Base64/native artifact。 |
 | Caller / actor | C02-F55;C24-F07;C22-F08 |
 | Calls | C24-F08;C24-F04;C24-F01;C24-F05;C24-F06 |
-| State / side effect | 一次F01准备，raw原F04，base64经F05调用原F04一次包装，xray_json经F06调用原F04一次受限native投影，最后F08同结果。默认applied原不可变源，saved_draft标未应用；任一限制/unsupported artifact=null，无partial。无写入/初始化/Push/同步/cache/重复source，mandatory provider失败保cause/零结果，optional observation原safe unknown。 #2056由app注入原链给逐入口执行器，固定applied/native唯一selection，不改变本合同；GET卡片/选择不调用本链。 #2204 binding模式只从同一次Frozen.Draft的同inbound_id取advertised_address/TLS.ServerName，同时沿该Frozen.Compiled的final/member认证和原限制；缺绑定/非TLS（含final被raw_patch改安全）blocked/null artifact，无当前Draft/UI/hostname/Profile fallback。原renderer/高级unsupported/raw/Base64/native/ZIP字节保持，不删配置凑文件。 |
+| State / side effect | 一次F01准备，raw原F04，base64经F05调用原F04一次包装，xray_json经F06表达同次PreparedEndpoint：原标准URI分支仍F04一次，GECKO从其final/member与原TLS参数直接native且uri可null；不清unsupported或blocked理由，最后F08同结果。默认applied原不可变源，saved_draft标未应用；任一限制/unsupported artifact=null，无partial。无写入/初始化/Push/同步/cache/重复source，mandatory provider失败保cause/零结果，optional observation原safe unknown。 #2056由app注入原链给逐入口执行器，固定applied/native唯一selection，不改变本合同；GET卡片/选择不调用本链。 #2204 binding模式只从同一次Frozen.Draft的同inbound_id取advertised_address/TLS.ServerName，同时沿该Frozen.Compiled的final/member认证和原限制；缺绑定/非TLS（含final被raw_patch改安全）blocked/null artifact，无当前Draft/UI/hostname/Profile fallback。原renderer/高级unsupported/raw/Base64/native/ZIP字节保持，不删配置凑文件。 |
 | Result / debug | EXPORT_STATIC；ok 仅评估完成，exportable 不等于已运行；保持各层事实、时间和精准 safe reasons。 |
-| Minimal verification | 原raw/Base64与#1978/#1980/#1982有效证明复用；native端口/单选读取前拒绝、一次F01/F04、applied/saved/限制/mandatory零结果、同artifact与真实HTTP/SPA原Blob固定Core两marker均已通过，PM独立新p2原runner退出0，见 docs/pm/PM15/workers/xray-client-json.md。 #2056公共seam/真实双入口/Task/纯读/重开及发行证据见 docs/pm/PM09/workers/node-health-probe.md。 #2204正常明确消费、immutable applied/new saved隔离、旧manual/port/原Blob与最低失败材料见 docs/pm/PM12/workers/hostname-binding.md。 |
+| Minimal verification | 原raw/Base64与#1978/#1980/#1982有效证明复用；native端口/单选读取前拒绝、一次F01/F04、applied/saved/限制/mandatory零结果、同artifact与真实HTTP/SPA原Blob固定Core两marker均已通过，PM独立新p2原runner退出0，见 docs/pm/PM15/workers/xray-client-json.md。 #2056公共seam/真实双入口/Task/纯读/重开及发行证据见 docs/pm/PM09/workers/node-health-probe.md。 #2204正常明确消费、immutable applied/new saved隔离、旧manual/port/原Blob与最低失败材料见 docs/pm/PM12/workers/hostname-binding.md。 GECKO native已由PM派前不同Bamboo input-v2/expected新p1亲验正常Save/同库重开/Compile/显式Push/原Blob/固定Core双向载荷与错PSK拒绝恢复、applied X/Save-only Y、业务blocked/raw-Base64和ZIP原字节；两Go包含query-only与source/observation一次、两Dialog/TypeScript/正常build通过。最小材料、原件及本地bridge准确限制只取docs/pm/PM15/workers/hy2-gecko-native.md；旧标准URI/native证明保持原范围。 |
 | Implementation paths | internal/controller/export/static.go; internal/controller/export/types.go; internal/controller/export/static_integration_test.go |
-| Worker task | docs/pm/PM15/workers/xray-client-json.md;docs/pm/PM09/workers/node-health-probe.md;docs/pm/PM12/workers/hostname-binding.md |
+| Worker task | docs/pm/PM15/workers/xray-client-json.md;docs/pm/PM09/workers/node-health-probe.md;docs/pm/PM12/workers/hostname-binding.md;docs/pm/PM15/workers/hy2-gecko-native.md |
 
 
 ## C25-F01 — `GetSystemInfo(nodeID)`
@@ -6762,14 +6762,14 @@
 | Kind / points | ui / 2 |
 | Responsibility | 保原三格式单Client导出，正常Clients明确加入各自持久Binding请求的临时集合，逐Client完整预览及同次ZIP下载。 |
 | Input | 原真实Client/Node persisted Binding IDs及source/format/selection/advertised/TLS/显式native本地端口保持；Add to ZIP收原请求意图，精确ClientID唯一且显式替换/移除/清空，不消费unsaved身份或Binding/Node.Host猜值。 #2204逐selection明确manual或hostname_binding；绑定模式只发送明确source/IDs/公开port，host/SNI来自服务端同source，不由当前inbounds标签或Node.Host猜。 |
-| Output | 按序Client/entry映射及原完整安全rows/URI/artifact.content；全选可导出才有同次xui-all-clients.zip Blob，外层Base64只decode一次，内层原raw/Base64/native字节不重建。 |
+| Output | 按序Client/entry映射及原完整安全rows/标准URI或GECKO native可空URI/artifact.content；全选可导出才有同次xui-all-clients.zip Blob，外层Base64只decode一次，内层原raw/Base64/native字节不重建。 |
 | Caller / actor | React router/user interaction |
 | Calls | C02-F55 |
 | State / side effect | #1986实现与PM独立新p2亲验已通过；原单项POST/Blob/token保持。集合仅临时请求状态，一次all-clients POST，任一blocked/unsupported整ZIP禁下载；mandatory无partial。Client/Node/source/format/selection/endpoint/TLS/local port、身份Binding Save/Unassign/Delete/Reload和集合编辑使旧结果失效，token拒迟到；API变更清集合。无前端ZIP/JSON生成、新GetOrCreate/Save/Push/同步/身份快照/持久URL，原BindingEditor GET及mock/unavailable保持。 #2204保原手填缓冲，明确绑定模式消费同source；source/模式/目标/有关输入/身份Binding/API变化使预览与ZIP旧请求失效，绑定缺值的旧applied不借当前saved。下载仍同次原artifact Blob，无额外POST/客户端生成。 |
 | Result / debug | 显示逐Client source/未应用、身份变化/current限制/runtime和精准原reasons；整体ZIP缺失不造partial或公网下载。 |
-| Minimal verification | 旧三格式同Blob/native显式端口和source/current事实证明按未改版本复用；#1986已验证正常加入两不同Client/替换移除清空、原facts与完整文件、one POST/ZIP Blob精确字节、lossless int64、输入/身份Binding/API及迟到失效；PM独立新p2同SQLite原Push/ZIP解出原native真实消费见 docs/pm/PM15/workers/all-clients-export.md。 #2171用原控件/preview/同Blob消费VLESS Encryption公开参数，格式字节、两固定Core、来源隔离与同库重开材料见docs/pm/PM15/workers/vless-encryption-export.md。 #2204正常raw/Base64/native/集合ZIP同Blob、两个source隔离和旧手填证明见 docs/pm/PM12/workers/hostname-binding.md。 |
+| Minimal verification | 旧三格式同Blob/native显式端口和source/current事实证明按未改版本复用；#1986已验证正常加入两不同Client/替换移除清空、原facts与完整文件、one POST/ZIP Blob精确字节、lossless int64、输入/身份Binding/API及迟到失效；PM独立新p2同SQLite原Push/ZIP解出原native真实消费见 docs/pm/PM15/workers/all-clients-export.md。 #2171用原控件/preview/同Blob消费VLESS Encryption公开参数，格式字节、两固定Core、来源隔离与同库重开材料见docs/pm/PM15/workers/vless-encryption-export.md。 #2204正常raw/Base64/native/集合ZIP同Blob、两个source隔离和旧手填证明见 docs/pm/PM12/workers/hostname-binding.md。 GECKO native已由PM派前不同Bamboo input-v2/expected新p1亲验正常Save/同库重开/Compile/显式Push/原Blob/固定Core双向载荷与错PSK拒绝恢复、applied X/Save-only Y、业务blocked/raw-Base64和ZIP原字节；两Go包含query-only与source/observation一次、两Dialog/TypeScript/正常build通过。最小材料、原件及本地bridge准确限制只取docs/pm/PM15/workers/hy2-gecko-native.md；旧标准URI/native证明保持原范围。 |
 | Implementation paths | web/src/features/export/SubscriptionExportDialog.tsx; web/src/features/export/SubscriptionExportDialog.test.tsx; web/src/features/export/AllClientsExportDialog.tsx; web/src/features/export/AllClientsExportDialog.test.tsx; web/src/pages/ClientsPage.tsx; web/src/api/types.ts; web/src/api/ApiClient.ts; web/src/api/restApiClient.ts; web/src/api/unavailableApiClient.ts; web/src/api/mockApiClient.ts; web/src/api/staticExportAllClients.test.ts |
-| Worker task | docs/pm/PM15/workers/all-clients-export.md;docs/pm/PM15/workers/vless-encryption-export.md;docs/pm/PM12/workers/hostname-binding.md |
+| Worker task | docs/pm/PM15/workers/all-clients-export.md;docs/pm/PM15/workers/vless-encryption-export.md;docs/pm/PM12/workers/hostname-binding.md;docs/pm/PM15/workers/hy2-gecko-native.md |
 
 
 ## C29-F16 — `RawConfigDebugPanel()`

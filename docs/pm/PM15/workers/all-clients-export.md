@@ -43,7 +43,7 @@ HTTP200 的 `data` 精确形状：
 
 其中 `result` 是同次原完整 `ExportResult`，不缩减 rows、URI、安全事实或原 artifact。示例空 rows 仅省略展示，不是成功请求返回合同。`entry_name` 为输入序号 `client-%04d/` 加原 F09 固定 artifact.filename；序号超过四位自然扩展，不用 Client ID/name/email 构造路径，不排序或加 manifest。自己的原 artifact 为 null 时 `entry_name=null`；其他成功 Client 的映射/原结果仍保留。
 
-所有项有完整原 artifact 才用 Go 标准 `archive/zip` 内存 writer 按顺序 Create/Write，成功 Close 后发布 ZIP；writer/write/close error 保 cause、零整体结果。ZIP entry 字节逐一等于**本次对应** `artifact.content` 的 UTF8 字节：raw 原 URI/LF/末 LF；Base64 原整段文本、不预解码、无外层 LF；native 完整原 JSON/两空格缩进/末 LF，不重建/换认证。只外层 ZIP 二进制有明确 `encoding=base64` 载体。
+所有项有完整原 artifact 才组合ZIP；native GECKO成功的uri=null不会拒绝内层文件，原source/资格/格式诊断原样保留，完整新增行为及PM派前不同Bamboo新p1正常同SPA两Client ZIP原字节/混合格式整包null亲验取[#2208](hy2-gecko-native.md)。仅检查同次原artifact，不从URI重建或重新导出。所有项有完整原 artifact 才用 Go 标准 `archive/zip` 内存 writer 按顺序 Create/Write，成功 Close 后发布 ZIP；writer/write/close error 保 cause、零整体结果。ZIP entry 字节逐一等于**本次对应** `artifact.content` 的 UTF8 字节：raw 原 URI/LF/末 LF；Base64 原整段文本、不预解码、无外层 LF；native 完整原 JSON/两空格缩进/末 LF，不重建/换认证。只外层 ZIP 二进制有明确 `encoding=base64` 载体。
 
 任一所选 row blocked/unsupported 时仍逐 Client 取得原结果与诊断，但整体 `artifact=null`，不跳 Client/入站、不造空成功文件、不产 partial ZIP。原 unknown 可 exportable。mandatory provider/renderer error 停止并返回原 cause、零整体结果，不能把已读的前项以 partial envelope 返回；当前 Client/Node 真缺404、mandatory503/500、源/限制/unsupported200/null及 optional观察 safe unknown 沿原公共错误链。
 

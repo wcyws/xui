@@ -5,38 +5,11 @@ import "net/url"
 // RenderHysteria2 supports the official URI consumer's h3/TLS and standard
 // Salamander subset, preserving the entire auth and PSK including whitespace.
 func RenderHysteria2(e PreparedEndpoint) (string, *Reason, error) {
-	settings := object(e.Final["settings"])
-	stream := object(e.Final["streamSettings"])
-	version, ok := integer(settings["version"])
-	if !ok || version != 2 {
-		return "", unsupported(e.Path + ".settings.version"), nil
-	}
-	if text(stream["network"]) != "hysteria" {
-		return "", unsupported(e.Path + ".streamSettings.network"), nil
-	}
-	hv, ok := integer(object(stream["hysteriaSettings"])["version"])
-	if !ok || hv != 2 {
-		return "", unsupported(e.Path + ".streamSettings.hysteriaSettings.version"), nil
-	}
-	if text(stream["security"]) != "tls" {
-		return "", unsupported(e.Path + ".streamSettings.security"), nil
-	}
-	q := url.Values{}
-	reason, err := tlsQuery(e, stream, q)
+	q, reason, err := hysteria2Query(e)
 	if err != nil || reason != nil {
 		return "", reason, err
 	}
-	if alpn := q.Get("alpn"); alpn != "" && alpn != "h3" {
-		return "", unsupported(e.Path + ".streamSettings.tlsSettings.alpn"), nil
-	}
-	q.Del("security")
-	q.Del("fp")
-	q.Del("pcs")
-	q.Set("alpn", "h3")
-	q.Set("insecure", "0")
-	if e.Selection.TLS.PinSHA256 != "" {
-		q.Set("pinSHA256", e.Selection.TLS.PinSHA256)
-	}
+	stream := object(e.Final["streamSettings"])
 	mask := object(stream["finalmask"])
 	path := e.Path + ".streamSettings.finalmask"
 	if reason := rejectFields(mask, path, "tcp", "quicParams"); reason != nil {
@@ -75,4 +48,41 @@ func RenderHysteria2(e PreparedEndpoint) (string, *Reason, error) {
 		return "", unsupported(e.Path + ".settings.clients.auth"), nil
 	}
 	return uri("hysteria2", auth, e, q), nil, nil
+}
+
+// Both formats consume the same selected final/member and TLS restrictions.
+func hysteria2Query(e PreparedEndpoint) (url.Values, *Reason, error) {
+	settings := object(e.Final["settings"])
+	stream := object(e.Final["streamSettings"])
+	version, ok := integer(settings["version"])
+	if !ok || version != 2 {
+		return nil, unsupported(e.Path + ".settings.version"), nil
+	}
+	if text(stream["network"]) != "hysteria" {
+		return nil, unsupported(e.Path + ".streamSettings.network"), nil
+	}
+	hv, ok := integer(object(stream["hysteriaSettings"])["version"])
+	if !ok || hv != 2 {
+		return nil, unsupported(e.Path + ".streamSettings.hysteriaSettings.version"), nil
+	}
+	if text(stream["security"]) != "tls" {
+		return nil, unsupported(e.Path + ".streamSettings.security"), nil
+	}
+	q := url.Values{}
+	reason, err := tlsQuery(e, stream, q)
+	if err != nil || reason != nil {
+		return nil, reason, err
+	}
+	if alpn := q.Get("alpn"); alpn != "" && alpn != "h3" {
+		return nil, unsupported(e.Path + ".streamSettings.tlsSettings.alpn"), nil
+	}
+	q.Del("security")
+	q.Del("fp")
+	q.Del("pcs")
+	q.Set("alpn", "h3")
+	q.Set("insecure", "0")
+	if e.Selection.TLS.PinSHA256 != "" {
+		q.Set("pinSHA256", e.Selection.TLS.PinSHA256)
+	}
+	return q, nil, nil
 }
