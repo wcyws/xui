@@ -1,5 +1,17 @@
 # PM15 Reference实读
 
+## 当前 HY2 GECKO native #2208
+
+PM15-2208 在 assigned 初始9ae2a096本人核原authority SHA256/区间与当前live0.165.0，实读完整适用spec、F01 PreparedEndpoint/source/member/资格/TLS、F04/F06/F09/F07/HTTP/正常Clients Blob、productionProbeSource及正常Save/Compile/Push材料的受影响源码。只读shared Xray-core固定5ca6f4b7d4dc20a881d4330e498892697627ec0c与3x-ui2730e4d071ae7d05225d44930463fccfa89b630e；采用与材料、PM派前独立input/expected和首接缝的准确证明边界取[唯一任务](workers/hy2-gecko-native.md)。
+
+| 实际来源/完整相关单元 | 直接复用及必要差异 |
+|---|---|
+| Xray infra/conf/transport_finalmask.go Salamander声明/Build、common.go Int32Range；transport/internet/finalmask/salamander/config.go与conn.go两端构造 | 正packetSize构建GECKO，正范围1..2048、字符串左右排序而输出原值；client/server相同构造，完整PSK保真。不引整个Core或升级，标准URI不假装支持GECKO。 |
+| 3x-ui internal/sub/json_service.go streamData/genHy | 完整native与settings.version/address/port及transport auth/TLS层次适用；不复制服务器masquerade、全局mask合并、listen猜地址、UDP Hop等新规则。 |
+| XUI现有F01/private PreparedEndpoint、HY2/TLS参数、F06封装、F09/F07/HTTP/Blob及tracked static-links-proof正常生产链 | 直接保同次final/member、selectedFrozen.Draft、Binding/B/A/runtime和同次文件；必要差异只有GECKO native不经过不可表达它的标准URI，不清业务blocked、不另读源。旧VLESS/标准HY2结果保持。 |
+
+SUP固定/latest比较来自原authority reference/comparison.json与定向diff：Xray1576e795的Salamander.Build/conn不变，wrapper接口演进；3x-ui c621ba90新增UDP Hop/服务器mask筛除，不改变本单GECKO表达选择。源码比较/实读不是产品运行。PM自己的新Core双端范围配置首载荷/错PSK拒绝/恢复成功、整数config-test在 .local/hy2-gecko-native/pm/seam/run-1/；全部新PID退出。这仅核表达接缝，未经过正常Save/Push/Clients，不冒独立亲验能力通过。Worker必须自己实读并回执真正发布版本与实际采用差异。
+
 ## 既有 VLESS Encryption 静态导出 #2171
 
 PM15-2171 本人按 [唯一合同](workers/vless-encryption-export.md) 读取 final source/F01/F04/F06/Base64/ZIP、原 HTTP/root 与真实 productionProbeSource。固定 Reference 实读方法、文件 hash 和两版本比较在本题 `.local/pm15-vless-encryption-2171/intake/reference-read.json`；文件 hash 标识来源，不表示全文审过整个文件或 Core。

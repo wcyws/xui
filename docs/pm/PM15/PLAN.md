@@ -1,9 +1,9 @@
 # PM15 当前能力与完成边界
 
-本任唯一 [#2121 普通 VLESS 整份保存配置复用](workers/vless-node-reuse.md)：完整 Document 中普通 RAW/XHTTP/WS/gRPC matching 复用原 node 模板 CRUD/current、未配置实例化/明确全 Binding 空整份替换及新 NodeClone；仅明确 APIAddress 覆写。原三条事务/strict wire/正常 Templates-Nodes/原 Xray Save-Frozen 消费链保持，不增加页面 gate/provider/schema/生成来源。
+本任唯一 [#2208 HY2 GECKO原生客户端完整能力](workers/hy2-gecko-native.md)，唯一 Worker W15-2209/#2209，在原1403选定能力内完成同源GECKO native文件、HTTP/Clients/ZIP实际消费与固定Core正常运行。新格式仅单UDP Salamander有效正packetSize；原VLESS/标准HY2输出、raw/Base64不支持GECKO、历史身份/source、当前Binding/B/A/runtime及hostname_binding/显式端点保留。
 
-PM 已完整审适用产品/架构/spec/provider-consumer/固定 Reference、最终三产品路径与全部运行 source/input/assertion。唯一 detached Sol/high Worker 已交完整材料；PM 以派前不同 Aspen/Begonia/Cypress/Dogwood/Elm/Fir/Ginkgo、十一完整 Document/八 full12 literal/安全 metadata 和本人新 DB-key 首次正常 production 亲跑通过，二十二封存文件/作者/key 未改。node CRUD/current/source Save 不追随/Update-Delete旧实例保全、原两目标分支/正常 Nodes Clone、三目标原控件独立 Save/同 DB-key 新 PID-profile 四 matching-rich download/full12/明确 ID 路由、真实后段 SQL rollback 与全46 schema/22表54行4 BLOB 保全闭合。Clone 只局部 REST 校验对齐四键/reset_policy:null，原 HTTP/页面/三事务/provider保持；相关定向 Go/Web/TS-normal build 及未改迁移复合失败的准确边界见任务。
+完整合同、精确允许路径、真实provider/consumer、最小证明、PM派前不同Bamboo完整input/expected及Worker材料职责都在唯一任务。已核的是原授权/持久Role与当前规则、生产PreparedEndpoint和artifact接缝、固定Core双端表达/只改PSK负控/恢复；正常Save/同库新Controller-browser/Compile/显式Push/Clients原Blob/Core完整集成与PM亲验尚未完成。
 
-能力冻结和真实集成 checkpoint 用于纠偏，非审批，未 gating 自动继续。完整产品/PM 独立原 controls-Save/同 DB-key 新 PID-profile-full12、同 PR 必要 current/catalog、exact-head review/merge/Issue、Worker 验收与必要原件资源交清后 PM 才 delivered/自然 final；归档机械待办独立。PM 自身 tree/branch/DB-key/证据准确交 Supervisor。
+PM本任到首次真实完整正常集成checkpoint且剩余独立验收/收口事项交清复议，不把helper/Core配置接受/开PR当集成，不自动跨第二能力。到点给SUP连续性收益、上下文可靠证据和失效点，扩段先获明确决定；完整目标不缩减，PM独立亲验/产品PR-merge/领域及授权current-catalog/Worker接受和资源收口仍归PM。
 
-[#2119 单出站模板](workers/vless-outbound-templates.md)的原三引用/optional 下载 wire/三 required bool/旧六 inactive-dangling、首次 PASS/三十 seal/source/失败和 DB-key 按未变版复用；其 node/Clone 六 gate 仅当时事实，不冒本题通过。旧 #2117 Copy、两 P0 inbound/其余模板-Clone-导出及六 Sockopt 证明保持，accepted 不恢复、不重跑。内部 Relay/Profile/有 Binding 替换/合并/default Freedom 集合仍后继，无产品债、治理/memory 改动或全局 prune；c002/PM17/old-stack/其它保全 refs-trees 保持。
+[原#2121](workers/vless-node-reuse.md)、[原#2171](workers/vless-encryption-export.md)、旧模板/Clone/Copy及raw/native/ZIP已交结果按固定未变版本复用，仅定向回归本题受影响代码；accepted不恢复、不重复旧完整矩阵。2204/2201两题各树/全部原DB-key/input/expected/seals/失败成功run/refs、c002/PM17六refs/旧CF-DD/old-stack.bundle/指定heads及正常Agent-Core全部原址保全。本题只写新隔离运行上下文并精确退出PID/端口，本题PM树/分支/原件最终交稳定SUP。

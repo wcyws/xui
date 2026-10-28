@@ -5,6 +5,12 @@
 - PM 工作区是持久记录，具体 Agent 会话可以在里程碑间结束并重新创建，不要求长期占用同一上下文。
 - Worker 按可验收结果组织任务，所涉 Function IDs 用于合同与 ownership 定位；任务粒度、跨域授权和反证处理统一见 [DELIVERY](../../core/DELIVERY.md#pm-与-worker-的实际工作方式)。
 
+## 当前 HY2 GECKO native 完整能力 #2208
+
+当前唯一 integrating PM PM15-2208，直属 SUPERVISOR；唯一 Worker W15-2209/[#2209](https://github.com/wcyws/xui/issues/2209)，只有 PM 管理。唯一产品分支 codex/pm15-hy2-gecko-native-2208，完整行为、精确写路径、派前独立输入、Worker 随交材料及双方本任三字段取 [唯一任务](workers/hy2-gecko-native.md)。固定 Core 双端 GECKO 表达/PSK负控/恢复接缝已核；正常产品完整集成、Worker交付、PM独立验收/merge/current与资源收口尚未完成。实际创建/非空turn/live取版回执入口在本题 PM assigned .local/hy2-gecko-native/pm/worker-{request,result,startup}.json，未核不得冒报 Active。
+
+native 新增当前单UDP Salamander 正packetSize GECKO完整表达；raw/Base64标准URI子集保持。成功native可为uri=null，原历史final/member认证、selected Frozen.Draft/Compiled、当前Binding/B/A/runtime限制和显式端点保持，不清blocked放行。原格式/原Blob、F07零partial及productionProbeSource的artifact消费者保持；仅本题必要接缝，不追加协议、监测、部署或第二来源。PM本任到首真实完整正常集成及剩余验收收口交清复议，扩段由SUP明确；完整目标仍含PM本人独立亲验/merge/领域和获授权global catalog、Worker资源收口。旧2204/2201及全部accepted原件/refs/正常Agent-Core原址保全，不恢复或重跑旧任务。
+
 ## 逐入口监测的原导出消费者 #2056
 
 PM09执行时经app adapter调用原C24-F09，固定applied/xray_json、单selection及本地SOCKS端口；F01当前Binding/B/A与历史源认证、F06 native限制及来源诊断保持，不另编协议。GET卡片和选择不调用含SSH观察的exporter；结果只存安全来源revision，不存artifact/认证。完整[消费合同](../PM09/workers/node-health-probe.md)不扩大原导出支持矩阵。

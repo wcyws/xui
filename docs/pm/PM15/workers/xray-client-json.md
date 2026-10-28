@@ -15,7 +15,7 @@
 - xray_json 必须恰好一个 selection，`local_socks_port` 必须显式为 1..65535 的 JSON 整数；不得默认 1080、推断监听端口或自动选择第一连接。
 - 省略或 null 本地端口均为缺失，0/负值/超范围及零/多 selection 为 `INVALID_ARGUMENT`400，进入任何 source/provider 读取之前拒绝。非整数/字符串的 typed 解码失败沿原 `API_BAD_JSON`400，不增另一套 JSON decoder。
 - raw/base64 的非空同 Node 多连接、默认 applied、ID/endpoint/source/error/nullable 规则保持；这两种格式不使用本地端口，原请求不用新增字段，额外可解码端口不影响原结果。
-- 成功 `data={rows,artifact}`，rows 仍含 F04 原 URI 与所有安全诊断。仅唯一所选 exportable 才返回 artifact；blocked/unsupported 保 200 行诊断且 artifact=null。mandatory provider/SQL 失败保持原 cause/503或500与零结果，不包装 partial；optional observation 仅原 safe unknown。
+- 成功 `data={rows,artifact}`，rows 保同来源、身份、资格与安全诊断；原可表达标准 URI 的格式保 F04 原 URI，GECKO native 的 uri 可为 null 并给准确 standard_uri_unavailable 说明。仅唯一所选 native exportable 才返回 artifact；业务 blocked/格式 unsupported 保 200 行诊断且 artifact=null，不清理由放行。mandatory provider/SQL 失败保持原 cause/503或500与零结果，不包装 partial；optional observation 仅原 safe unknown。
 - native artifact 固定 `filename="xui-xray-client.json"`、`media_type="application/json"`；content 是 UTF8 完整 JSON 对象，两个空格缩进、恰好一个末 LF、无 BOM。保数值和字符串，不经过 float64 再编码。
 - 页面原格式选择加 Xray client JSON；本地端口初始空白，仅此格式显示并必填。保显式连接选择，零/多选及无效端口不得预览。显示同次 `artifact.content` 的完整 JSON 预览，下载直接 `new Blob([content], {type: media_type})`，不再 POST、前端重建/编码 JSON。
 - Client/Node/source/format/selection/advertised/TLS/本地端口变化及 identity/Binding Save 都使旧结果失效，沿原 request token 隔离迟到响应。页面说明 pin 和 CA/SNI 的实际边界；不把代码实现细节放进用户流程。
@@ -149,11 +149,11 @@
 
 两例均只有一个 loopback SOCKS noauth/UDP inbound 与唯一 selected proxy outbound。流量按固定 Core 的唯一默认 outbound 进入所选连接；不引入 direct/block 出口、routing、DNS、geo、balancer、mux、文件 log、stats/API、多个配置、zip/template 或备用连接。下载文件没有服务端 privateKey/证书路径/masquerade、当前身份替换或 allowInsecure=true。
 
-## 一次来源、受限 URI 与 native 映射
+## 一次来源、标准 URI 与 GECKO native 映射
 
-固定链：C29-F15 → C02-F55 → C24-F09 → 一次 C24-F01 → C24-F06 `ExportXrayClientJSON(preparedEndpoints, localSOCKSPort)` → 一次 C24-F04 → C24-F08 → 原 artifact/Blob。raw 与 base64 分支不变。F06 只接受私有 prepared endpoints 和显式已验证端口；只投影此次 F04 生成的受限 URI，不另读 DB/source、Compile/SSH，不增加通用用户 URI importer 或第二身份事实源。原 F06→F01 planned 边删除，新增 F09→F06、F06→F04。
+固定共享入口仍 C29-F15 → C02-F55 → C24-F09 → 一次 C24-F01 → C24-F06 → C24-F08 → 原artifact/Blob。F06只接受本次私有PreparedEndpoint和显式已验证端口，不另读DB/source、Compile/SSH。原VLESS/可表达标准HY2仍经一次C24-F04投影生成的受限URI；GECKO仅从同次final/member与同Frozen.Draft元数据经必要共用HY2/TLS参数读取直接构建native，不增加用户URI importer、第二身份或通用格式框架。F06→F04仍是实际旧分支调用；raw/Base64全部标准URI边界保持。
 
-| F04 已接受的 URI/事实 | 固定 Xray26.7.28 native 投影 |
+| 本次接受的标准 URI 或 PreparedEndpoint 事实 | 固定 Xray26.7.28 native 投影 |
 |---|---|
 | VLESS URI userinfo、host/port、F04本次接受的公开encryption（含none与#2171有效加密源）、可用 flow | protocol=vless，settings.address/port/id/encryption，encryption原值及非空flow原值；使用Core支持的单服务器简式字段，不建server clients、不再读源或复制服务端decryption |
 | type=tcp/raw、ws、grpc、xhttp | streamSettings.network 分别 raw/ws/grpc/xhttp；原非法 security/flow/transport 组合仍由 F04 精准拒绝 |
@@ -164,9 +164,10 @@
 | VLESS REALITY sni/fp/pbk/sid | realitySettings.serverName/fingerprint/publicKey/shortId，pbk 来自已准备历史 final 私钥的原 F04 派生、sid 是显式允许项（允许原合法空项）；从不输出 privateKey/serverNames 或猜第一 SID |
 | HY2 URI 完整 auth、host/port | protocol=hysteria，settings.version=2/address/port；streamSettings.network=hysteria，hysteriaSettings.version=2/auth。auth 只从生成 URI 一次解码，保冒号/%/+/空白/Unicode |
 | HY2 TLS sni、h3、pinSHA256 | security=tls，tlsSettings.serverName/alpn=[h3]/pinnedPeerCertSha256（仅非空）；不复制 fp/pcs 或服务端证书 |
-| HY2 标准 Salamander obfs/obfs-password | streamSettings.finalmask.udp=[{type:salamander,settings:{password:原值}}]；保 PSK 首尾空格，packetSize 正值/GECKO/其他 mask 与原 F04 unsupported 边界保持 |
+| HY2 标准 Salamander obfs/obfs-password | streamSettings.finalmask.udp=[{type:salamander,settings:{password:原值}}]；保 PSK 首尾空格，原标准 URI 对正packetSize/GECKO的unsupported边界保持；native GECKO取下一行 |
+| HY2 GECKO：同次私有 PreparedEndpoint 的历史 final member、显式endpoint/TLS和finalmask单UDP Salamander | 同层settings.version/address/port、hysteriaSettings.version/auth和原TLS；finalmask.udp保完整password与合法正packetSize整数/数字或范围字符串原值。范围按固定Core实际min/max解释，输出不改原字符串；不经标准URI。完整范围及最小正常链只取[#2208](hy2-gecko-native.md)。 |
 
-native 仅覆盖当前 F04 可接受的 RAW/WS/gRPC/XHTTP VLESS 和 HY2 v2/hysteria/TLS/h3/标准 Salamander。标签、来源、身份变更、限制和原 URI 继续显示在 rows；不能为 native 放宽原 URI 子集、消除未知或绕过任一侧限制。原 unsupported 的精确 paths/reasons 与行状态原位返回，不以 config-test 成功代替来源语义。
+native覆盖当前原标准URI支持的VLESS/HY2，以及[#2208](hy2-gecko-native.md)冻结的单UDP Salamander有效正packetSize GECKO。GECKO格式可完整表达且原资格允许时row status=exportable、uri=null、保全部来源/身份/限制诊断并说明标准URI不可用；标准URI不因此放宽。源/当前Binding/B/A/runtime已知blocked仍blocked/null；本native格式不可表达仍精确unsupported/null。不得先清F04的unsupported或任意业务blocked理由再造文件，不以config-test成功代替来源语义。#1984原独立证明仍只证明当时VLESS/标准HY2；GECKO正常产品集成和PM亲验的状态/证据取#2208，不冒旧marker为新增能力通过。
 
 ## 固定 Reference 与信任边界
 

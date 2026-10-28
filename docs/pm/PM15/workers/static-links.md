@@ -2,7 +2,7 @@
 
 [PM15 current](../README.md) · [唯一产品Issue](https://github.com/wcyws/xui/issues/1978)
 
-本文件是 source/身份/限制/URI/一次结果的完整共享合同。单连接native格式由 [#1984唯一任务](xray-client-json.md)补齐完整文件与PM独立新p2原Blob/Core两marker，完整例子/native pin与最小亲验材料只在新任务；本页只原位接共享入口和调用边。#1978 的 raw 原证明及历史执行保持；raw/Base64 分发和整份文件导入合同/证明取 [#1982 唯一任务](subscription-file-import.md)。#1982 已接通完整文件链，PM在独立新fixture核同Blob→原AddBatchServers→真实持久VLESS/HY2 Profiles及导入VLESS原生成/Xray marker，具体结果与原consumer局限只在该任务。
+本文件是 source/身份/限制/标准URI/一次结果的完整共享合同。raw/Base64沿标准URI子集；native完整文件映射取[xray-client-json](xray-client-json.md)，单UDP Salamander正packetSize GECKO由[#2208](hy2-gecko-native.md)冻结，合法native可uri=null且不绕source/身份/资格，raw/Base64仍unsupported/null。单连接native格式由 [#1984唯一任务](xray-client-json.md)补齐完整文件与PM独立新p2原Blob/Core两marker，完整例子/native pin与最小亲验材料只在新任务；本页只原位接共享入口和调用边。#1978 的 raw 原证明及历史执行保持；raw/Base64 分发和整份文件导入合同/证明取 [#1982 唯一任务](subscription-file-import.md)。#1982 已接通完整文件链，PM在独立新fixture核同Blob→原AddBatchServers→真实持久VLESS/HY2 Profiles及导入VLESS原生成/Xray marker，具体结果与原consumer局限只在该任务。
 
 有效 VLESS Encryption 的公开参数投影取 [#2171 唯一合同](vless-encryption-export.md)，只扩下述 decryption 范围并复用原文件链。#1978/#1984 的 none 源原证明保历史版本，不能当成本题两认证类型/两固定 Core 的新证明。
 
@@ -87,6 +87,8 @@ PM10新纯 `ExplainUnavailable(UnavailabilityInput) []Reason`仅调用方已读�
 7. saved_draft始终unapplied，不借旧revision允许证明未来逐入站；Node独立A已知false仍限制。导出只读，不Push/reset/identity或Binding写/策略同步/ledger写/Task/snapshot写。
 
 ## 最终参数与URI子集
+
+本节HY2 mask与URI限制适用于raw/Base64标准链接，不能据此宣称Core不支持GECKO；native GECKO从同次PreparedEndpoint构建完整文件，其格式行为只取[xray-client-json](xray-client-json.md)和[#2208](hy2-gecko-native.md)，共享来源与资格限制不变。
 
 仍从patch后Compiled.Config/JSON取所选stableID对应tag/member及final settings/stream，最终认证/协议和原支持性判断保持该来源。Draft仍供source/ID解释；明确hostname_binding时，地址/SNI还取自同一次所选Frozen.Draft对应入站的advertised_address/TLS.ServerName，并与该Frozen.Compiled配对，不以当前Draft填applied。manual保持本次手填host/SNI；公开port在两模式均须明确。advertised host/port表示显式外部连接入口，允许NAT与listen不同，metadata同时显示而不声称映射已验；Node.Host仅SSH。SNI不猜REALITY target/证书。改变连接必需的参数必须编码或精准unsupported，不能清patch/改认证/回退RAW。
 
