@@ -272,7 +272,7 @@ r=json.loads(data);sys.stdout.write(r['stdout']);sys.stderr.write(r['stderr']);s
 `;
 
  for(const name of ['systemctl','busctl']){await writeFile(resolve(root,'service/native',name),serviceScript,{mode:0o700});await writeFile(resolve(root,'service',name),proxyScript,{mode:0o700})}
- commandServer=netServer(socket=>{let data='';socket.on('data',chunk=>data+=chunk);socket.on('end',()=>{const [name,args]=JSON.parse(data);assert.ok(['systemctl','busctl'].includes(name));const r=spawnSync(resolve(root,'service/native',name),args,{env,encoding:'utf8'});appendFile(resolve(root,'service-commands.jsonl'),JSON.stringify({name,args,status:r.status,stdout:r.stdout,stderr:r.stderr})+'\n');socket.end(JSON.stringify({status:r.status??1,stdout:r.stdout,stderr:r.stderr}))})});
+ commandServer=netServer(socket=>{let data='';socket.on('data',chunk=>data+=chunk);socket.on('end',()=>{const [name,args]=JSON.parse(data);assert.ok(['systemctl','busctl'].includes(name));const began=new Date().toISOString();const r=spawnSync(resolve(root,'service/native',name),args,{env,encoding:'utf8'});appendFile(resolve(root,'service-commands.jsonl'),JSON.stringify({began,ended:new Date().toISOString(),name,args,pid:r.pid,status:r.status,signal:r.signal,stdout:r.stdout,stderr:r.stderr})+'\n');socket.end(JSON.stringify({status:r.status??1,stdout:r.stdout,stderr:r.stderr}))})});
  await new Promise(ok=>commandServer.listen(env.XUI_STATIC_COMMAND_SOCKET,ok));
  await command('npm',['run','typecheck'],resolve(root,'typecheck.json'),{cwd:resolve('web')});
  const dist=resolve(root,'spa/dist');await command(process.execPath,[resolve('web/node_modules/vite/bin/vite.js'),'build','--outDir',dist,'--emptyOutDir'],resolve(root,'spa-build.json'),{cwd:resolve('web')});

@@ -68,3 +68,27 @@ prove:
 The local proot/service-command bridge isolates config and process control.
 It proves this product chain, not host systemd or Bootstrap installation.
 It does not change the final Docker/LAN/public Controller deployment goal.
+
+The bounded running-process diagnostic is a separate entry:
+
+```sh
+node tools/hy2-sudoku-proof/runtime.mjs .local/hy2-sudoku-native/runtime-new
+```
+
+It requires the existing verified Core ZIP/binary and system `/usr/bin/proot`,
+uses TCP 33423, and refuses an existing root. It builds the production
+GetLoadedCore/GetXrayBootID caller, starts one real fixed Core through the
+original native service bridge, and records three read pairs through PRoot
+plus one direct comparison on that same Core. Original loaded/PID/boot,
+argv/environ, proxy IPC stdout/stderr/status, native command PID/time/exit/signal,
+Core logs and exact stop/port control stay in the new root. The diagnostic
+adds only response capture before the proxy's original output/exit passthrough;
+the Go caller records actual exec failures. Core receives an explicit secret-free
+environment. It invokes no Agent recovery and reads no product fixture or key.
+
+This can expose an execution or identity failure, but a green result does not
+explain Willow r2's recurrent SIGSEGV or clear its recovery interference. Stop
+and return that gap to PM if it remains; do not widen stress tests or replace
+PRoot/dependencies. The normal runner's native command trace now also records
+PID, begin/end time and signal, following the mature static-links trace. This
+trace addition provides evidence and does not repair the observed crash.
