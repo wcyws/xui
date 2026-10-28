@@ -7,7 +7,9 @@
 
 ## 当前 HY2 Sudoku native 完整能力 #2211
 
-当前唯一正式 integrating PM `PM15-2211`，直属稳定 `SUPERVISOR`；唯一 Worker 任务 [#2212](https://github.com/wcyws/xui/issues/2212)，由 PM 创建管理，启动前不冒报 Active。唯一产品分支 `codex/pm15-hy2-sudoku-native-2211`，基线 `a8d392ae`；完整行为、精确写路径、版本回执、派前 Acer/PM 独立 Willow input/expected、最小材料和两 Role 三字段取[唯一任务](workers/hy2-sudoku-native.md)。本题合同与 current 同分支发布后 Worker 取得具体版本并回执。
+当前唯一正式 integrating PM `PM15-2211`，直属稳定 `SUPERVISOR`；唯一正式 Worker `W15-2212`/[#2212](https://github.com/wcyws/xui/issues/2212)，由 PM 创建管理，已在新 detached 树启动。唯一产品分支 `codex/pm15-hy2-sudoku-native-2211`，基线 `a8d392ae`；完整行为、精确写路径、版本回执、派前 Acer/PM 独立 Willow input/expected、最小材料和两 Role 三字段取[唯一任务](workers/hy2-sudoku-native.md)。合同与 current 同分支 `96407687926dd285f36e67e6ffefb942635aa8a2` 发布，Worker 本人已 fetch/read/integrate 并回执该具体版本。
+
+正式启动 thread `01a18142-f565-7b63-8049-9794d82ed334`/非空 turn `01a18142-f5a1-73d1-b5f4-0f2579c031da`，PM 与 Worker 本人已核 capi 自有环境/原0.165.0/sol-high never-full、独立持久非fork、cwd列表唯一可见/detached与parent。原请求/结果/native metadata/本人 intake-verified 回执保留在 PM 本题 `.local/hy2-sudoku-native/pm/` 和原 Issue；完整 spec/Reference/材料实读、实现及首正常集成尚待 Worker，启动不算产品 PASS。
 
 本题只扩合法 HY2/TLS 单 UDP Sudoku native 的全部有效字段/alias/原值；raw/Base64 标准 URI 子集、原 VLESS/标准 HY2/GECKO 保持。native 成功可 URI=null；同次历史 final/member、Frozen.Draft+Compiled、Binding/B/A/runtime 与明确端点不变，不清 blocked。PM 已亲读真实 F01/F06/F09/F07/HTTP/Blob、固定/latest Reference 并先跑官方固定 Core 两端真实 Sudoku 接缝；这只核 renderer/Core，正常 Save/原控件重开/Compile/显式 Push/Clients Blob 尚待 Worker，本题没有产品 PASS。
 
