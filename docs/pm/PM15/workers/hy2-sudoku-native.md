@@ -2,15 +2,15 @@
 
 唯一 integrating PM 为 capi `PM15-2211`，直属稳定 `SUPERVISOR`；唯一正式 Worker `W15-2212`/[#2212](https://github.com/wcyws/xui/issues/2212) 只由 PM 创建、联系和验收。能力来源 [#1403](https://github.com/wcyws/xui/issues/1403)，tracking [#2211](https://github.com/wcyws/xui/issues/2211)。没有辅助 agent 或常驻 Reviewer。PM 的实际身份、启动核验和后续精确版本以本题 Issue/消息箱及本文件记录为准。
 
-## 能力目标与本任区间
+## 能力目标与当前接续
 
 正常已有合法 HY2/TLS 入站，通过原 FinalMask 控件保存单 UDP Sudoku 的完整有效设置，同 DB-key 新 Controller/browser 重开回读、Compile、显式 Push/真实 applied Task；正常 Clients 从所选来源下载原 Xray native Blob，固定官方 Core 直接消费并取得真实双向载荷。完整能力还包括 PM 不同输入独立亲验、唯一产品 PR/merge、领域及授权 catalog、Worker/资源收口，不能以 helper、Core config-test 或 PR 代替。
 
-PM 原创建请求与 assignment 的三字段已在首业务动作前核对：scope 为冻结完整能力/同源格式与资格/精确路径/Worker材料/PM不同输入，先核固定 Core 两侧接缝，管理唯一 Worker 实现与正常完整集成并审首证据；end_condition 为首次真实完整正常集成 checkpoint 与剩余独立验收/收口交清时复议或更早安全交回；review_triggers 为格式/资格/source 反证、Core 两侧语义不符、合同/材料明显增长、多轮返修、路径/单写者/授权依赖冲突及上下文负担/理解偏移。扩终验段须直属 SUP 明确决定，不自动跨第二能力。
+当前PM已沿原3143唯一result接管，身份、实际绑定和本任三字段只取 [#2211](https://github.com/wcyws/xui/issues/2211) 当前指定创建请求；不把会话结束条件当产品限制。完整能力未完成，PM当前仅到必要运行材料处理后首份可靠Willow及控制checkpoint或更早安全交回；后段由直属SUP决定，未自动授权另一场、Worker accept或产品merge。
 
-Worker 本任 scope 为本人取得冻结版本、实读 spec/直接依赖/Reference，完成一个内聚的 native 实现、原消费者接线核对及最小可运行材料，取得首完整正常集成并交回全部原件；end_condition 为完整结果提交及首正常集成证据交回 PM，或更早安全返回；review_triggers 同上，另含实现或证明组织开始超出下列必要路径。默认 `gpt-6.1-sol/high`、never/full：真实 provider、固定 Core 接缝和成熟正常链已核，有界适配用默认；没有升档或另起 daemon 的当前依据。Worker 到界给 PM 具体三依据，不擅扩段。
+Worker原首完整集成及第一次service/proot反馈均已交回但尚未accepted；原反馈的三组STOPPED探针不能覆盖后续Willow r2运行态SIGSEGV/ptrace I/O和Core恢复。现在沿同一#2212、原thread与detached树处理新的必要差异，不重放旧repair或更换Worker。PM为唯一管理者；当前接续PM为 `01a1820b-abb3-7140-8a95-740826fd3904`，稳定parent仍PM15-2211。
 
-本次压缩后复核：原 PM 区间、owner、授权和事实未变，仍未派 Worker、未进入终验。续到合同发布与唯一派遣并审首正常集成，能直接落实刚亲读的十字段/两侧解析、真实 F01/F06 与原 FinalMask 控件，避免拆断已核接缝到实现的链；可靠证据为原 assignment/create、启动核验、只读源码及下列保留的真实 seam，已验与未验边界明确，不混入 #2208 前提。此依据只到首完整 checkpoint；来源/资格反证、材料增长、控制冲突或理解压力提前失效，按 [DELIVERY](../../../core/DELIVERY.md#role-的防漂移与交接) 交回。届时完整独立终验/merge/文档与资源收口仍属原能力，由 SUP 决定下一有界段。
+Worker本次有界必要材料区间由PM确定并在新指令前核原#2212：**scope** 为实取本次精确发布版本，围绕运行中的固定官方Core，用生产GetLoadedCore/GetXrayBootID及当前proot/service-command入口取得最短可复现/可否证材料，区分代理执行失败、真实PID身份与native命令状态，按成熟Reference提出或完成已授权路径内的最小必要修正；不改产品合同/封存输入预期/生产业务/依赖或额外路径，不重跑完整Acer/Willow。**end_condition** 为这一份运行态定向证据、必要可运行材料或immutable修正及精确控制结果交PM后自然返回，无法可靠解释或需要超当前授权的变化时更早decision安全交回。**review_triggers** 为实际故障仍无可靠解释、需改完整合同/封存/生产业务/依赖/额外路径、证明或返修增长、前置unknown/执行控制冲突及上下文压力；先按DELIVERY三依据交PM，不扩实验室。仍用最近 `gpt-6.1-sol/high`、never/full：当前是未覆盖的运行前提与执行层反证，尚无模型升档依据。
 
 ## 工作树、版本、读取与权限
 
@@ -87,9 +87,23 @@ PM 冻结合同/PM15 current 同产品分支发布具体 commit，Worker fetch/r
 
 原 #2208/#2204/#2201 等已 accepted/archive，不重开、复跑或读旧 Worker 私料；旧所有树/branch/DB-key/input/expected/seals/run，c002锁/refs/归档、PM17六refs、旧 CF-DD/old-stack.bundle/指定heads与正常 Agent-Core 原址保全。归档不是可删。PM 只复用指定 #2208 acceptance3117/close/resources-final 结论；不复制旧 key/DB/bundle。fetch 与旧 gc 权限警告分开，不能清 gc.log/对象/refs。题内原件/树/分支最终原址交稳定 SUP custody，解除前不回收。
 
+## PM 当前证据与同任务接续（2026-10-28）
+
+Worker首产品 `2e7b15e216358743bdc846f1ef94e6bc8f1e4100` 与parent `d5d5e20269ad179de6487e216cffecfb938c35cb` 已逐文件审核纳入唯一产品分支，已发布de162867。Acer r4完整控件/同库重开/Push/原Blob/双向/source/负控/ZIP和PM首审3125仅为首集成；原PM独立审查与定向Go命令在 assigned `.local/hy2-sudoku-native/pm/first-integration-audit.json`、`first-checkpoint-go-tests.json`/`.log`，不补认PM不同Willow终验。
+
+Willow r2正式38项前置先通过，同封存input/expected/实际input.secret_key_base64自构建正常全链、完整native literal及原Blob、3836/恢复1166字节回包、applied X/Save-only Y、Binding/manual/hostname、raw/Base64和同次ZIP均有原件。但Agent 11次SIGSEGV、8条ptrace I/O、10次Core启动/8次recovery_restored，wrong-PSK期有Core恢复，curl56/无marker不能独立证明拒绝因果。原3142高层核与3143安全交回一致：正常终验未可靠通过，未定位proot根因，未证Sudoku或产品缺陷。38项前置不覆盖后续执行层；runner退出0不代可靠结果。
+
+本次PM已独立完整读有效spec/实际provider-consumer/固定及latest Reference/runner与原Worker probe/指定原证据，fresh原#2211三字段与唯一request/result一致，原PM与Worker最新turn均completed/error=null、全部queue空，单写者已交清；沿原3143唯一result实际换绑并报告3147，旧PM精确归档complete。独立理解/实际配置/绑定/控制为SUP本题 `pm-handoff3143/successor-understanding.md` 与该目录原结果/命令；assigned baseline/唯一branch和权限保持。未把接管当产品通过，未接受Worker或merge。
+
+原Worker `cddffae2`只含六行STOPPED反馈，3123/3135未accepted。原 `pm15-2211-form-current-d5d5e202`、`pm15-2211-willow-r1-bridge-repair`已handled，不重放；当前必要指令先发布本任务/README/PLAN精确commit，由Worker实际fetch/read/integrate后回执，包含当前PM接续人，不为通知另唤醒。运行中真实GetLoadedCore/GetXrayBootID的最短证据必须分开记录Core PID/boot、proxy stdout-stderr/exit及native命令事实，若仍不能可靠解释或需依赖/授权变化，先decision交PM，不能只补PASS文本或扩整场矩阵。
+
+保全入口保持Worker assigned `.local/hy2-sudoku-native/` 全部input/expected/key/seals/成功失败/reference/首交与原repair，PM assigned同题 `pm/{independent/,seam/,seam-r2/,willow-r1/,willow-r2/,handoff3126/,handoff3133/,handoff3143/}` 与首审/创建/本题deps。旧误将seal.db_key说明作路径及前置exit1后仍启动的失败不被后验key相符倒填。只使用本题新root、精确控制自己的新PID/监听，不读取accepted旧Worker私料或复制旧key；c002/PM17六refs/旧CF-DD/old-stack.bundle/指定heads/正常Agent-Core及所有树branch原址保全，archive非删除授权。
+
+必要运行材料交PM独立核妥后，只有真实依据消除已观察干扰，才用未变PM Willow封存input/expected/key在全新root自构建亲跑正常完整链。首份可靠实际结果与控制checkpoint交清即按本任原三字段向SUP复议；无法可靠进入/完成则更早交回。完整目标仍含同一产品PR/review/merge、精确领域/current/catalog/API/Reference和原Worker/资源收口，后段区间由SUP确定，不因目标未完自动续任或接受/合并。
+
 ## Worker 署名实读、实现与材料记录
 
-冻结发布时尚未创建；PM 发布冻结版本后启动并记录实际回执。此处仅由 Worker 追加本人实读版本、实际源码复用/必要差异、产品提交与正常集成原件/命令/限制及交回事实；未核不得填 PASS。
+以下保留唯一 Worker 本人署名的实读版本、实际源码复用/必要差异、完整提交与正常集成原件/命令/限制及交回事实；PM current、独立复核与后续验收取上方对应边界。
 
 ### W15-2212 本人实读、内聚实现与首正常交回（2026-10-28）
 
