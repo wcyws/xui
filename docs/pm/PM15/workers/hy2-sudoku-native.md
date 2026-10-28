@@ -71,7 +71,7 @@ PM 已在创建 Worker 前独立署名完整输入及 native literals，未调�
 
 Worker 首完整证据必须逐项闭合：
 
-1. 全新 DB/key/Controller/正常嵌入 SPA。已有合法完整 HY2 Draft 的局部输入使用原 FinalMask 编辑器实际编辑 UDP Sudoku settings、Submit 到 local Draft 再正常 Save；不能只把最终整段 JSON 填 textarea 或 helper Save 冒原控件。同 DB/key 新 Controller PID/新 browser 回读完整 Document，并开原 FinalMask 控件核原设置；原 Compile 使用保存值及历史成员。
+1. 全新 DB/key/Controller/正常嵌入 SPA。已有合法完整 HY2 Draft 的局部输入使用原 FinalMask 编辑器实际编辑 UDP Sudoku settings、Submit 到 local Draft 再正常 Save；先以独立 runtime copy 的合法空 settings 建立 local 起点，确认控件编辑前不是封存目标，再通过原控件填入目标并核 Submit 后完整对象，不能先把最终整段 JSON 填 textarea 后点一次原控件或用 helper Save 冒真实转换。原 input/expected 不改。同 DB/key 新 Controller PID/新 browser 回读完整 Document，并开原 FinalMask 控件核原设置；原 Compile 使用保存值及历史成员。
 2. 正常 Deployments 显式 Push，保真实 Task succeeded/applied、revision/receipt、原 SSH/SFTP→CLI→Unix socket Agent→官方 Core 配置与运行。正常 Clients source/hostname_binding preview、原单 POST response、原 preview 和下载 Blob 字节一致；完整 parsed native 对独立 literal，UTF8/LF/filename/media_type/URI-null/reasons 保真。
 3. 固定官方 Core config-test 后直接 run 未修改原 Blob，通过 SOCKS 真实上传及完整 reply；仅改客户端 mask PSK 的独立文件真实拒绝且 marker 无新请求，恢复未修改原 Blob 再成功并保持原 hash。保 config-test、进程 logs、curl/载荷原件，不能只签配置接受。
 4. Push X 后只 Save Y：applied仍 X、saved_draft 完整 Y/unapplied；manual 明确端点保持；正常当前 Binding disabled 实际 blocked/null，恢复仅正常显式动作；Sudoku raw/Base64 unsupported/null；正常两 Client ZIP 同次 response/preview/Blob 内层原字节，混合 unsupported 全 ZIP null/完整诊断。
