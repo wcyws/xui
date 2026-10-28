@@ -2,7 +2,7 @@
 
 能力 tracking [#2208](https://github.com/wcyws/xui/issues/2208)，原总目标 [#1403](https://github.com/wcyws/xui/issues/1403)。integrating PM 为 PM15-2208，唯一直属上级 SUPERVISOR；唯一 Worker W15-2209，任务 [#2209](https://github.com/wcyws/xui/issues/2209)，唯一管理者 PM15-2208。唯一产品分支 codex/pm15-hy2-gecko-native-2208，不另建产品分支或 PR。起始基线 9ae2a096abbbb7c8d0c0bf006e1c55791f5f95c8。
 
-完整能力授权只有 /work/xui/.local/supervisor-hy2-gecko-native-20261028/pm-assignment.md（SHA256 2c02e0fea8b9d9fda8af19e076d634b59b87f7609388219aea53c555b351df1f）及同目录 capability-decision.md。本页冻结这一内聚结果的行为、允许写路径、材料与独立验收，复用既有共享合同，不把本任区间缩成完整目标。当前为合同冻结：首固定 Core 表达接缝已过，正常产品完整集成、Worker 交付、PM 独立验收和 merge/收口均未完成。
+完整能力授权只有 /work/xui/.local/supervisor-hy2-gecko-native-20261028/pm-assignment.md（SHA256 2c02e0fea8b9d9fda8af19e076d634b59b87f7609388219aea53c555b351df1f）及同目录 capability-decision.md。本页冻结这一内聚结果的行为、允许写路径、材料与独立验收，复用既有共享合同，不把本任区间缩成完整目标。当前 Worker 已交付首次正常完整集成：产品提交 e163a73b5fd1592904cf8af6b8cff4f2f0b1d973、实现/材料章节与命令留证提交 3d02cf8ffd201e7bc3eb4a5d7a3ebc68f1fec14c。PM 已核本题 r7 原件，本任到界复议；PM 分支尚未集成 Worker 产品，PM 不同输入亲验、验收/merge、最终文档与子链资源收口仍未完成。
 
 ## 本任工作区间与恢复判断
 
@@ -12,7 +12,13 @@ PM 创建者确定的精确三字段保持原值：
 - end_condition：首次真实完整正常集成的能力checkpoint和剩余独立验收/收口事项交清时复议，或更早安全交回；不把Core配置接受/helper/开PR/材料准备当完整集成，不自动跨第二能力；扩段先获直属SUP明确决定。
 - review_triggers：格式/资格或source反证、Core两端语义与假设不符、需要新增大改证明材料、合同/路径/运行控制冲突、授权依赖变化、多轮返修或上下文负担/理解偏移；无充分理由优先同任务交接。
 
-执行以原创建 request/result 的三字段为准；首 status 已核其与用户指定区间一致。恢复反思：仍在原区间；下一步冻结和派遣直接依赖刚核的 Core 表达、生产 PreparedEndpoint 以及派前独立输入，立即换任会重复这组必要接口判断。实际 owner、原 URI/资格/source 边界与已验/未验事实均能对上原授权和源码，没有继承旧任务运行成功。此依据只续到首次完整正常集成的证据核对与向 SUP 交清剩余项；格式/source 反证、材料大改、控制或写路径冲突、多轮返修或理解不可靠提前失效。到点另给三个具体续任依据，扩到 PM 独立验收和收口先获 SUP 明确决定。
+执行仍以原创建 request/result 的三字段为准，原值及原件不改。本次触发为首次真实完整正常集成已形成：W15-2209 的 checkpoint3110、交付3111及自然终态3112；PM 只读核对正常 Save/同 DB-key 新 Controller-browser 重开/Compile/显式 Push Task `90a4c1cfe7ff2092038c7bddd0615fe5` 与 running revision `339b25b6e6f6f3d3e8705ea1e8d7a648`、原 Blob/完整独立 JSON/外部 DER pin、双向载荷/错 PSK/恢复、来源隔离、raw/Base64 与真实 Binding blocked、ZIP原字节及精确退出。PM 原件为本树 `.local/hy2-gecko-native/pm/first-integration.json`，Worker 原件/失败 r1..r7 在其原树；本任首次集成与余项随 checkpoint 交清后到界，旧“续到首次集成”的依据结束。建议由原 PM 接下一有界验收收口段，当前尚待 SUP 明确决定。
+
+1. 连续性收益：下一段原 Bamboo 倒序范围/整数 Y、完整 UTF8 PSK、同源 applied X/Save-only Y 正好检验刚核的 PreparedEndpoint→GECKO direct native 与旧 URI 分支分离、Core Int32Range 原值和同次身份/限制。PM 已派前封独立 input-v2/expected，掌握只解析外部 DER pin、typed Document 现有零字段规范 wire 和本地 service bridge 的证明边界；立即交接会重复这些必要 source/输入/材料判断。下一段复用已交材料跑自己的不同输入，不继续开发验证工程或重跑旧完整矩阵。
+2. 上下文仍可靠：原授权 SHA256、精确区间、唯一产品分支/直属 owner、PM sol-max 与 Worker sol-high、原身份/Binding/B/A/runtime/hostname_binding 和标准 URI 边界已定向对齐；751cf4da 原位两段已发布并由 Worker 实取集成/handled3108，SUP 指令 handled3109。PM 当前核的是 Worker 新 r7 原件及不同预期字面量/DER pin/原 Blob，102 个相关证据哈希相符，八个精确 PID 均已退出；这不是 PM 独立亲跑或验收。PM 两版输入/seal及 expected 原哈希不变，没有混入2204/2201成功或把材料失败称为产品通过。正常 Agent 自然恢复、proot 探测错误与 curl 事后源码命令补录限制均保留。
+3. 明确失效点：只建议续本 #2208 的 Worker 结果合入、完整 spec/diff/provider-consumer/输入断言审查、PM 原 Bamboo 新 p1 正常关键链亲跑、必要定向回归与最终领域/获授权 global-catalog 更新、产品 PR/merge、Worker 验收/归档及本题资源保全交清，到完整能力交付 SUP 即重新决定；不跨第二能力。若格式/资格/source 或两端 Core 反证、额外路径/运行控制冲突、依赖变化、材料再明显增长、多轮返修或不能可靠核清当前事实，提前交唯一 SUP 安排同任务继任，保留足够准确交回余量。
+
+下一接续点：由 SUP 明确同意这一有界段或安排唯一同任务继任后，先核原 Task、两提交与原 PM seal；再把 e163a73b 和 3d02cf8 的产品/材料变更集成到本产品分支，执行 README 给出的原 Bamboo input-v2/expected、新 `.local/hy2-gecko-native/p1` 命令。PM 单写产品分支和共享文档；Worker 已 delivered、原首 turn completed/error=null，detached 树干净，产品进程/端口已交清，尚未 accepted/归档。3110 首集成核对和3112机械终态可处理，3111 保留给下一段 PM 独立验收/close；未获扩段决定时不执行依赖的亲验、合并或 close。
 
 Worker 创建前确定并写入 request 的三字段：
 
@@ -20,7 +26,7 @@ Worker 创建前确定并写入 request 的三字段：
 - end_condition：完整产品改动、自己的独立input/expected与原始成功失败证据、PM可亲跑材料和准确限制全部交清后delivered并自然结束；不把纯Core配置接受、helper、准备材料或开PR当完成，不承接第二结果；更早无法可靠判断时同任务安全交回，后续必要返修由唯一PM按原任务安排。
 - review_triggers：格式/source/资格或Core两端语义出现反证、需要额外路径或明显大改材料、运行单写者或保全冲突、关键依赖变化、反复返修或上下文负担/理解偏移；无充分依据优先同任务交接，不创建辅助agent或替代任务。
 
-Worker assigned cwd 为 /work/xui/.worktrees/w15-gecko-native-2209，detached 于含本冻结任务的 PM 发布提交。实际thread 01a18086-bf86-7ac3-9fc1-c1bf1751467a、首turn 01a18086-bfd9-7720-a1bc-15726af662ca，创建者已核独立持久非fork、原生parent=null/ephemeral=false、cwd列表与消息箱直属parent、sol-high及实际never/full。本人首status已确认自有环境与真正fetch/read/integrate冻结052dcf91；完整点名产品/provider/catalog/Reference待补读后才实现。实际创建/live与首回执入口只取PM assigned .local/hy2-gecko-native/pm/worker-request.json、worker-result.json、worker-startup.json和Worker自己的startup.json，启动不证明产品集成。初始 Worker gpt-6.1-sol/high、never/full：有固定 provider 与已核 Core 接缝，普通有界格式适配和已有正常链材料，采用默认，不升档、无辅助 agent。
+Worker assigned cwd 为 /work/xui/.worktrees/w15-gecko-native-2209，detached 于含本冻结任务的 PM 发布提交。实际thread 01a18086-bf86-7ac3-9fc1-c1bf1751467a、首turn 01a18086-bfd9-7720-a1bc-15726af662ca，创建者已核独立持久非fork、原生parent=null/ephemeral=false、cwd列表与消息箱直属parent、sol-high及实际never/full。本人首status已确认自有环境与真正fetch/read/integrate冻结052dcf91；已在原 Worker 章节署名完整适用 spec 与实际 Reference 复用并交付产品/材料，PM 首次集成核对与下一段独立验收的边界保持。实际创建/live与首回执入口只取PM assigned .local/hy2-gecko-native/pm/worker-request.json、worker-result.json、worker-startup.json和Worker自己的startup.json，启动不证明产品集成。初始 Worker gpt-6.1-sol/high、never/full：有固定 provider 与已核 Core 接缝，普通有界格式适配和已有正常链材料，采用默认，不升档、无辅助 agent。
 
 ## Worker 启动、用户要求与完整适用 spec
 
@@ -94,4 +100,44 @@ Worker 首次拿到以上真实完整正常集成后 checkpoint 给 PM 原 sourc
 
 ## Worker 实现与材料
 
-尚未创建/实施。Worker 只在本节原位记录本人实读的发布commit/完整适用spec/实际Reference采用差异、原HEAD与允许路径、产品提交/调用链、材料入口与精确命令、自己的派前input/expected/seal、首完整集成证据、失败修订和准确限制。生命周期事实取原消息箱，GitHub/运行/资源各自取证，不凭 idle/completed/helper/PR 推定 accepted。
+W15-2209 已完成本任同一 GECKO native 结果，首完整正常集成 checkpoint 为消息箱3110；直属唯一 PM15-2208 的独立亲验/accept/唯一产品 PR/merge 尚属 PM，不由 Worker 冒报。产品与可亲跑材料提交 `e163a73b5fd1592904cf8af6b8cff4f2f0b1d973`；后续本节与 curl 命令留证的交付提交只收尾原结果，无第二能力。保持原 assigned cwd/detached，不新 branch/PR/worktree/辅助 agent，不写 PM-only/global/catalog。
+
+启动实际核验：本人 HOME/CODEX_HOME/原 daemon 0.165.0、原 socket、独立非空 turn/列表/cwd、gpt-6.1-sol/high、实际 never/full、Git/GitHub/Role 与三字段区间均见本人 `.local/hy2-gecko-native/startup.json`。native parent=null、forkedFrom=null，mailbox parent=PM15-2208，未冒称 native parent 为 PM。冻结 `052dcf91d5273f9452cce798ace581df79d7ff79` 实际取得/实读/集成；共享入口修正 `751cf4daedd919181299724dd27efdd828852306` 两完整段及相邻 source/status 正文实际 read/integrate，handled3108初次集成HEAD5d9f75cf，后核tree相同直接采用原751cf4da为产品父提交，全部本人改动保留，版本记录 version-receipt.json。fetch/commit成功；自动gc报共享旧对象权限错误，未清理或修改保全资源。
+
+本人实读适用来源：README→USER_REQUIREMENTS→DELIVERY适用完整正文→Worker route，WORKFLOW连接/回执报告/管理通信与GITHUB；PRODUCT目标/Controller/身份/Save-applied/P0/TLS边界，CONFIG_FIELDS C16.2/两P0/hostname/TLS及ARCHITECTURE唯一生成/导出/依赖章节；本页、shared static-links、xray-client-json、all-clients-export、hostname-binding的完整 source/输入输出/格式/安全/消费者正文。指定catalog C02-F55/C22-F08/C24-F01/F03/F04/F06/F07/F08/F09/C29-F15完整适用字段及实际调用边已读，CSV与FUNCTION_CONTRACTS镜像按HTML编码核同值（catalog-mirror.json）；直接provider frozen compilation/tx-read/ClientNodeView/eligibility/Node parser-observation完整适用合同已读。实际export/static/xray/HY2/ZIP、Draft/source/身份/Binding/B-A/observation读取、HTTP/export、root与productionProbeSource、两dialog及Clients临时集合源码已核。搜索/截断输出不代完整阅读，缺失段均定向补读；普通细节不扩大能力或新增审批。
+
+实际Reference采用：固定Xray `5ca6f4b7d4dc20a881d4330e498892697627ec0c` 的 `infra/conf/transport_finalmask.go` Salamander.Build、`infra/conf/common.go` Int32Range/ParseRangeString、`transport/internet/finalmask/salamander/{config.go,conn.go}` 的Gecko配置/写包/读包。采用正整数/数字或范围字符串每端1..2048及倒序内部排序语义，输出保作者原数值/字符串/UTF8 PSK；不复制外部Go实现。3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e` 的 `internal/sub/json_service.go` genHy/streamData/tlsData采用完整native层次意图；不用其Listen/global mask/masquerade等猜值。已核supplied新旧comparison与实际差异：上游conn相同、wrapper调用变化不改变本题含义；共享Reference只读。完整能力assignment SHA256已核为原 `2c02e0fea8b9d9fda8af19e076d634b59b87f7609388219aea53c555b351df1f`，Worker写入子集只取本页，不冒PM更大职责。
+
+实现：原F09→F01一次准备，GECKO在F06消费同次private PreparedEndpoint.final/member、已准备同Frozen.Draft端点与共用原HY2/TLS校验；只新native renderer和共用JSON编码，无provider/第二读取/cache/身份。合法GECKO native为exportable/uri=null/准确standard_uri_unavailable，标准VLESS/HY2原F04一次URI投影不变。原raw/base64继续unsupported/null，原source/历史认证/identity变化/Binding/B/A/runtime任何blocked不清理由放行。F08、原ZIP与productionProbeSource本已只消费同次artifact；页面仅补native无URI说明，无前端JSON重建或下载第二POST。
+
+本人独立Cedar输入先封存于 `.local/hy2-gecko-native/independent/`：v1 input SHA256 `e5d3212b449b005f3b6476cae585e9e075a7e7febaf51fbf6a6960326de916d7`、expected `a04e1704eb0ab6cc1383dd284522a094396c0dc3a74e24f939c4739c0710e411`；首次exporter前按真实Client repo不允许认证首尾空白明确新封v2，仅该HY2Auth及两literal expected对应值改变。实际运行input-v2 SHA256 `231b5f6c35bc990382ac8ad145e0431342cca243a97a2bfbd9ddca5a4a9879f2`、expected-v2 `61320f94310a07fcc2381adf7df40bcd7ef839281833bee29c9a2e7b94df2a2a`；seal/seal-v2含作者、来源、修改原因与派前pin规则，原件全保留。原显式version/Tag/X=768、Y=640-1152、独立身份/PSK/key不从actual反填；PSK首尾空白保持。新证书路径/leaf DER pin仅按派前token规则解析；新ZIP第二身份在DB前显式封runtime-seed，正常Client/Binding/policy接口创建，不借PM或旧输入/预期/key/DB。
+
+材料入口 `tools/hy2-gecko-proof/README.md` 给独立依赖与精确Worker/PM命令；PM在原树用其原input-v2/expected和新p1即可亲跑，Bamboo值未消费进本人的期望。Worker实际完整命令：
+
+```sh
+node tools/hy2-gecko-proof/run.mjs run \
+  .local/hy2-gecko-native/independent/input-v2.json \
+  .local/hy2-gecko-native/independent/expected-v2.json \
+  .local/hy2-gecko-native/r7
+```
+
+首次完整正常证据为本人r7（同目录r7.log与evidence-manifest.json）：正常production Controller仅SPA资源overlay，完整X Save→同DB/key新PID1281893/1282072及新browser重开→完整Compile→明确原Push Task `90a4c1cfe7ff2092038c7bddd0615fe5` 成功applied。真实SSH/SFTP/CLI/UDS/Agent/Core原receipt及Node源保留。正常Clients hostname_binding同response/full preview/download Blob完整字节一致；官方Xray26.7.28直接未修改原blob-x.json config-test/run，first/restore双向载荷curl退出0，wrong仅客户端PSK改变退出56且无新marker。原Blob前后SHA256 `044082f0055ab94a641bc05f2c88e6702d859c296deb72c268e495e258a278f6` 相同，marker两新请求及原日志保留。Push X后仅Save Y：applied-after-y仍完整X、saved-y完整Y/unapplied；manual保持显式端点，raw/base64准确unsupported/null、真实disabled Binding blocked/null并显式恢复；同SPA两Client ZIP响应/预览/下载Blob与解包内层原native字节相同，混合native/raw整包null。核心三原件 product-proof.json/core-proof.json/cleanup.json和各原响应、源、原文件/载荷/PID/日志可亲读。
+
+定向验证通过：原export与HTTP两Go包（regression-native-2.log、regression-gecko-source-2.log）；新增真实SQLite query-only验证applied X/saved Y GECKO、每请求对应source一次/observation一次、原来源与原因保留；原旧标准结果/限制/mandatory回归仍执行。两原dialog增加uri=null native与ZIP同Blob回归（ui-gecko-regression-final.log），TypeScript检查通过（typecheck-gecko-final.log）。不跑全历史/全库/全协议矩阵。r7后产品行为未再变；最终材料只加curl args日志，原r7三curl命令由执行源码e163a73b精确重构另存curl-command-source.json，明确为事后补充，不替换原exit/stdout/stderr。
+
+失败与修订全部原址保留，未把失败当正常集成：
+
+| 原件 | 实际错误与最小修订 |
+|---|---|
+| regression-initial/native | 提取共用校验后漏局部stream，补回；原两编译失败保留。 |
+| r1 | 材料直接snake_case解码无JSON标签GlobalClient漏认证，显式字段适配。 |
+| r2 | 本人v1认证首尾空白被原仓库拒绝；明确新封v2，不改产品或PSK。 |
+| r3 | Chrome临时Unix socket路径过长；在本题root内启动、相对TMPDIR=t。 |
+| r4 | 正常Save成功，原typed回包带现有零字段导致材料比较错误；Save前以原drafts.Document pure规范wire，不补version/Tag或从exporter造预期。 |
+| r5 | 真实Push Core check-config成功但install failed；旧bridge遗漏当前systemctl -q is-active，补该命令；原失败Task/receipt/Node日志保留。 |
+| r6 | 正常核心链全部通过，材料整页reload清了临时ZIP集合；改同SPA选第二Client，不改产品集合行为。 |
+| regression-gecko-source | 新增测试字符串查带缩进RawMessage错误；改结构/UseNumber断言后通过。 |
+
+限制与保全：仅题内33108..33113、新本题Node/DB/key/证书/进程；r1..r7 cleanup全部记录退出，最终定向ps无残余本题run进程。原2204/2201/accepted私料、旧DB-key/input/expected/seals/run/ref/bundle、c002/PM17六refs/old-stack.bundle及原正常Agent/Core全部原址未动。proot/service-command bridge证明正常产品配置/SSH/SFTP/CLI/UDS/Agent/Core，不证明宿主systemd或Bootstrap；r6/r7原proot/进程探测偶发segfault与原Agent自然恢复日志保留，不冒称无环境异常，未改产品控制/恢复或屏蔽日志。PM亲验应读实际Task/原Blob/载荷与退出，不把summary/Core config-test当完成。
+
+接续自查：原scope/end_condition/review_triggers与request三字段始终不变。多次材料恢复已触发review并在原status/本节留单点原因、连续收益、可信边界及失效点，未据目标未完无限扩任。首完整checkpoint后仅续原交付收尾：已执行r7与当前允许路径产品一一对应，能够准确分开已验正常链与PM未验/未accept事实；完成命令/断言/diff/版本及本节可交清原结果，避免交接拆断唯一交付。此依据到两提交/原件/准确限制交清后即失效并delivered自然结束；额外能力/路径/语义反证先交唯一PM，同任务必要返修由PM安排。
