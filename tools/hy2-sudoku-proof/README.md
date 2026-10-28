@@ -1,0 +1,70 @@
+# Sudoku native normal product proof
+
+Run from the assigned product worktree with the caller's independently sealed
+complete INPUT and EXPECTED JSON. Each attempt requires a new run directory;
+failed runs and original inputs, expectations and seals remain untouched.
+
+This adapts the tracked `tools/hy2-gecko-proof/{prepare.go,run.mjs}` normal
+Controller/browser/SSH/SFTP/CLI/Agent/Core chain and its original
+`tools/static-links-proof/` transport and service bridge. Only the Sudoku
+settings, original FinalMask control interaction, native-only reason path and
+this task's private paths differ. No historical private fixture is read.
+
+Requirements: Linux amd64, Go at `/usr/local/go/bin/go`, Node/npm, Python 3,
+curl, unzip, proot and `/usr/bin/google-chrome`.
+
+```sh
+node tools/hy2-sudoku-proof/run.mjs deps
+/usr/local/go/bin/go test ./internal/controller/export ./internal/controller/httpapi/export
+node tools/hy2-sudoku-proof/run.mjs test-ui
+node tools/hy2-sudoku-proof/run.mjs run INPUT.json EXPECTED.json .local/hy2-sudoku-native/r1
+```
+
+`deps` installs locked Web dependencies and Playwright 1.64.0, obtains official
+Xray 26.7.28, checks ZIP SHA256
+`8195d909f1109b8f3d99eefe401a3c451d7bf4af71f24d3815420f77e5dd2a40`, and
+records version/proot evidence. `install-core` verifies/unpacks an already
+provided ZIP at `.local/hy2-sudoku-native/deps/xray.zip`.
+
+The input has `fixture_id`, `node_id`, `node_alias`, complete snake_case
+`client`, `secret_key_base64`, `ports.{ssh,controller,api,hy2,socks,marker}`,
+complete typed Draft `sources.{x,y}`, explicit `manual_endpoint`,
+`runtime_rule` and `payloads.{first,restore}`. EXPECTED contains matching
+`fixture_id` and independent complete `configs.{applied_x,saved_y}`.
+PM's sealed Willow uses 33521..33526, Worker's Acer uses 33421..33426.
+The runner checks those declared ports and creates only its own processes.
+
+Only declared certificate/key-path and leaf-pin tokens are resolved before
+export. The loopback Freedom allow rule comes from the input. A distinct ZIP
+Client UUID/auth/stat is generated and sealed before DB creation, then uses
+normal Client/Binding/policy interfaces. `document-wire` only makes existing
+typed zero fields explicit; it supplies no version, tag, source or identity.
+
+The normal embedded SPA first saves the existing complete HY2 Document with
+a single Sudoku mask and empty settings, verifies that this independent runtime
+copy differs from the sealed target, then selects its original FinalMask editor and
+sets its opaque settings, submits locally and explicitly saves X. Reopening
+the same DB/key with new Controller/browser processes reads the complete
+Document and opens the original FinalMask controls before compiling. Save Y
+also starts from a runtime copy with empty Sudoku settings and edits them through
+that same control and saves the independently authored Y metadata/settings.
+
+`product-proof.json`, original requests/responses/Blob/ZIP, control screenshots,
+Core config-tests/logs, uploads/full replies, marker events and `cleanup.json`
+prove:
+
+- Normal Save, same DB/key reopen, original controls, Compile and explicit
+  successful Deployment Push through real SSH/SFTP/CLI/socket Agent/Core.
+- Clients hostname-binding response, full preview and original UTF8/LF native
+  Blob match each other and the complete independent expectation; URI is null.
+- Official Core directly runs the unchanged Blob for upload and full reply.
+  A changed-only client mask password fails with no new marker; restoring the
+  original file succeeds with its original hash.
+- Push X then Save-only Y retains applied X and separately exports unapplied Y;
+  explicit manual endpoints and current Binding disabled/null remain accurate.
+- Sudoku raw/Base64 are unsupported/null. Two normal Clients' same-response
+  ZIP preserves inner original native bytes; mixed unsupported makes ZIP null.
+
+The local proot/service-command bridge isolates config and process control.
+It proves this product chain, not host systemd or Bootstrap installation.
+It does not change the final Docker/LAN/public Controller deployment goal.

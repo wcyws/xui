@@ -90,3 +90,25 @@ PM 冻结合同/PM15 current 同产品分支发布具体 commit，Worker fetch/r
 ## Worker 署名实读、实现与材料记录
 
 冻结发布时尚未创建；PM 发布冻结版本后启动并记录实际回执。此处仅由 Worker 追加本人实读版本、实际源码复用/必要差异、产品提交与正常集成原件/命令/限制及交回事实；未核不得填 PASS。
+
+### W15-2212 本人实读、内聚实现与首正常交回（2026-10-28）
+
+本人在首业务动作前核原 create 请求/结果和本任务三字段：只负责冻结版实读、单 UDP Sudoku native 实现、原链接线及最小材料的首完整正常集成和完整提交交回；到界或反证/材料增长/控制冲突/上下文压力提前交回，不自动扩独立终验段。assigned cwd、detached `96407687926dd285f36e67e6ffefb942635aa8a2`、clean、capi 自有 HOME/CODEX_HOME/认证、原 daemon/CLI/App Server 0.165.0、sol/high never/full、独立持久非fork thread `01a18142-f565-7b63-8049-9794d82ed334`/非空 turn `01a18142-f5a1-73d1-b5f4-0f2579c031da`/cwd 列表及 parent PM15-2211 已本人核验。原请求/结果仅在本人 `.local/hy2-sudoku-native/worker-startup/`；认证内容未写本交付。
+
+本人 fetch/read/integrate `96407687` 的任务及 PM15 当前 #2211 README/PLAN/REFERENCE_NOTES；按 README 实读 USER_REQUIREMENTS、DELIVERY、适用 PRODUCT/CONFIG_FIELDS/ARCHITECTURE、原 static-links source/身份/资格/URI/错误/页面、xray-client-json wire/映射/TLS、all-clients-export 完整组合/页面及 hostname-binding 同 Frozen.Draft+Compiled/明确端点正文。随后按原 PM 指令 `pm15-2211-form-current-d5d5e202`，fetch/read/ff integrate `d5d5e20269ad179de6487e216cffecfb938c35cb`（含启动记录 `d778de71` 与第1条空 Sudoku settings 起点澄清），保全全部未提交产品成果；原指令 handled 和具体版本 status 已登记。
+
+本人实读固定 Xray `5ca6f4b7` 的完整 Sudoku 声明/Build、Mask.Build/loader 适用单元，以及 sudoku/config.go、conn_udp.go、table.go；固定 3x-ui `2730e4d` 及 latest 的完整 streamData/genHy、latest dropServerOnlyFinalMasks 所需函数和固定 Freedom allow Build。SUP 本题公开 snapshots 的固定/latest hash 自核；本人 live upstream HEAD 仍为 Xray `1576e795`、3x-ui `c621ba90`。声明/Build、conn_udp/table 不变；wrapper API/innermost 与 filter/UDPHop 差异不移植、不升级。原件/hash/live HEAD 在本人 `.local/hy2-sudoku-native/reference/` 和本题指定公开 snapshots；未冒用 PM/旧 Worker 的实读。
+
+实际调用原 F01 PreparedEndpoint/Frozen 历史成员、hysteria2Query/TLS、encodeXrayClient；仅在 F06 增单 UDP Sudoku native 分支和薄设置消费判断。十字段/alias、大小写/空白/列表顺序重复/空/null/uint32 原值完整输出；只校验固定 decoder 类型及实际生效模式/表，不替换默认、回写 padding cap 或施加 Salamander 密码长度。未知、无效与不可表达设置保精确 unsupported path/null；原 blocked 不清。原 F09/F07、HTTP/同 root exporter、SDK 两个完整 result decoder/原 Blob 和 FinalMask/Save/Compile/Push 已本人核读，不新增来源、API/format/page。仅单项 Dialog 的 native 说明补 Sudoku；VLESS/标准 HY2/GECKO、raw/Base64 与现 ZIP 字节行为复用原链。
+
+新 `tools/hy2-sudoku-proof/{prepare.go,run.mjs,README.md}` 直接采用已理解的 tracked hy2-gecko-proof 正常 Controller/SSH/SFTP/CLI/Agent/Core/service bridge 和其 static-links-proof 来源，只适配本题目录、Sudoku 及原 FinalMask 控件的实际转换/同库回读。入口接调用者完整 INPUT/EXPECTED 与全新 root；原 Acer input/expected/seal hash 保持，预期不是从输出倒填。本人完整核读新增源码、原复用函数、最终适配 diff、脚本输入/断言和原结果。
+
+现行合同首完整正常原件为本人 `.local/hy2-sudoku-native/r4/`：X、Y 均以独立 runtime copy 的单 Sudoku/空 settings={} 起点，保存 form-starting-document/form-before-edit 并断言不是封存目标；原控件设置完整目标、Submit 后核完整列表，再正常 Save。X 同 DB/key 新 Controller PID `1558999`→`1559182`/新 browser 完整 GET DraftView.draft.document 与四组界面回读，开原 FinalMask 控件核目标后原 Compile；随后正常 Deployments 显式 Push Task `e68060aa07550ea6d1ba74ad1b99b318` succeeded/applied、revision `589688dc883132554faf0ee688a8388e`，原 payload.receipt 与 Node running_config 对齐。正常 Clients applied/hostname_binding 单 POST/完整 preview/原下载 Blob 与派前 Acer 完整 literal 一致；固定官方 Xray 26.7.28 config-test/run 直接消费原 Blob，upload/full reply curl0，仅改 mask password 独立负控 curl56/marker 零新增，恢复原 Blob curl0。原/恢复 SHA256 均为 `71c5f3118c05b22ad0187cc304faad55255d2df0602b577393565d33d2c2da7e`。
+
+Push X 后只 Save Y，applied 完整 X/原 revision 保持、saved_draft 完整 Y/unapplied；manual 明确地址/SNI/端口、正常当前 Binding disabled blocked/null 与原动作恢复、Sudoku raw/Base64 unsupported/type-path/null、同次两 Client ZIP 原 preview/Blob/内层字节及 mixed 全 ZIP null 都通过。原 input/expected/leaf-pin/runtime seed、所有 HTTP/控件截图、Task/receipt、ZIP/Blob/载荷、config-tests/Core/service/SSH logs/PID/cleanup 原址保留。r1/r2 的重开探针失败原件、r3 旧冻结版本从空 UDP 列表加 Sudoku 的原成功结果均保留；r4 才证明 `d5d5e202` 所明确的空 settings 起点，无倒填/覆盖旧原件。
+
+定向 export/HTTP Go（含同 SQLite query_only 的 Sudoku applied X/saved Y/source 配对及一次读取回归）、两个导出 Dialog、app 原 production probe/get-only 接线回归通过；r4 原 TypeScript/正常 SPA 与生产 Controller 构建通过。全部新进程已退出、33421..33426 TCP/UDP 监听释放；补核 Node Core PID 已不存在。独立完整断言、receipt/Node running_config/cleanup 核对在 `.local/hy2-sudoku-native/final-evidence-check-r4.json`；代码提交及正式交付事实以原 W15-2212→PM15-2211 delivered 消息的 exact commit 为准。
+
+本次在原三字段内完成收尾，不扩段：连续性收益是将本人已核的薄消费分支、实际控件转换与同次 source/Blob 原件一起自审交回；可靠依据为当前两冻结版本/原创建区间、本人固定源码及 live HEAD、未变封存输入、真实成功/失败原件与清理，不混入 accepted 私料；本依据只到完整 detached 提交交 PM，任何新的反证/控制冲突/实质返修将另核原区间。交回后本任不续任。下一接续点是 PM 在原能力目标内审 spec/source/diff/全部断言，并用独立 Willow 输入亲验、集成唯一产品 PR；PM 后段须沿其原直属链取得区间决定。未替 PM 宣称独立终验/merge/资源收口完成。
+
+本地新 proot/service-command bridge 仅证明本题正常 Save/Compile/Push/真实 SSH-SFTP-CLI-Unix socket Agent/官方 Core；不证明宿主 systemd 或 Bootstrap 安装，不改变最终 Docker/LAN/公网 Controller 目标。无辅助 agent、远端写、业务/compat/fallback 删除或非 allowlist 产品修改；全部原保护资源未触碰，本题新原件原址交 PM 保全。
