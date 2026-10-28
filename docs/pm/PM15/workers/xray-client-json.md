@@ -167,7 +167,7 @@
 | HY2 标准 Salamander obfs/obfs-password | streamSettings.finalmask.udp=[{type:salamander,settings:{password:原值}}]；保 PSK 首尾空格，原标准 URI 对正packetSize/GECKO的unsupported边界保持；native GECKO取下一行 |
 | HY2 GECKO：同次私有 PreparedEndpoint 的历史 final member、显式endpoint/TLS和finalmask单UDP Salamander | 同层settings.version/address/port、hysteriaSettings.version/auth和原TLS；finalmask.udp保完整password与合法正packetSize整数/数字或范围字符串原值。范围按固定Core实际min/max解释，输出不改原字符串；不经标准URI。完整范围及最小正常链只取[#2208](hy2-gecko-native.md)。 |
 
-native覆盖当前原标准URI支持的VLESS/HY2，以及[#2208](hy2-gecko-native.md)冻结的单UDP Salamander有效正packetSize GECKO。GECKO格式可完整表达且原资格允许时row status=exportable、uri=null、保全部来源/身份/限制诊断并说明标准URI不可用；标准URI不因此放宽。源/当前Binding/B/A/runtime已知blocked仍blocked/null；本native格式不可表达仍精确unsupported/null。不得先清F04的unsupported或任意业务blocked理由再造文件，不以config-test成功代替来源语义。#1984原独立证明仍只证明当时VLESS/标准HY2；GECKO正常产品集成和PM亲验的状态/证据取#2208，不冒旧marker为新增能力通过。
+native覆盖当前原标准URI支持的VLESS/HY2，以及[#2208](hy2-gecko-native.md)冻结的单UDP Salamander有效正packetSize GECKO。GECKO格式可完整表达且原资格允许时row status=exportable、uri=null、保全部来源/身份/限制诊断并说明标准URI不可用；标准URI不因此放宽。源/当前Binding/B/A/runtime已知blocked仍blocked/null；本native格式不可表达仍精确unsupported/null。不得先清F04的unsupported或任意业务blocked理由再造文件，不以config-test成功代替来源语义。#1984原独立证明仍只证明当时VLESS/标准HY2；GECKO正常产品集成和PM派前不同Bamboo新p1本人亲验已通过，完整Source/Push/原Blob/Core双向载荷、负控恢复与准确限制取#2208，不冒旧marker为新增能力通过。
 
 ## 固定 Reference 与信任边界
 

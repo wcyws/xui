@@ -10,7 +10,7 @@ PM15-2208 在 assigned 初始9ae2a096本人核原authority SHA256/区间与当�
 | 3x-ui internal/sub/json_service.go streamData/genHy | 完整native与settings.version/address/port及transport auth/TLS层次适用；不复制服务器masquerade、全局mask合并、listen猜地址、UDP Hop等新规则。 |
 | XUI现有F01/private PreparedEndpoint、HY2/TLS参数、F06封装、F09/F07/HTTP/Blob及tracked static-links-proof正常生产链 | 直接保同次final/member、selectedFrozen.Draft、Binding/B/A/runtime和同次文件；必要差异只有GECKO native不经过不可表达它的标准URI，不清业务blocked、不另读源。旧VLESS/标准HY2结果保持。 |
 
-SUP固定/latest比较来自原authority reference/comparison.json与定向diff：Xray1576e795的Salamander.Build/conn不变，wrapper接口演进；3x-ui c621ba90新增UDP Hop/服务器mask筛除，不改变本单GECKO表达选择。源码比较/实读不是产品运行。PM自己的新Core双端范围配置首载荷/错PSK拒绝/恢复成功、整数config-test在 .local/hy2-gecko-native/pm/seam/run-1/；全部新PID退出。这仅核表达接缝，未经过正常Save/Push/Clients，不冒独立亲验能力通过。Worker必须自己实读并回执真正发布版本与实际采用差异。
+SUP固定/latest比较来自原authority reference/comparison.json与定向diff：Xray1576e795的Salamander.Build/conn不变，wrapper接口演进；3x-ui c621ba90新增UDP Hop/服务器mask筛除，不改变本单GECKO表达选择。源码比较/实读不是产品运行。PM自己的新Core双端范围配置首载荷/错PSK拒绝/恢复成功、整数config-test在 .local/hy2-gecko-native/pm/seam/run-1/；全部新PID退出。这仅核表达接缝，未经过正常Save/Push/Clients，不冒独立亲验能力通过。Worker已在本题原任务署名实读版本与实际采用差异；完整spec/source/diff/provider-consumer与独立输入断言由PM再审。PM派前不同Bamboo新p1经正常Save/同DB-key重开/Compile/显式Push/Clients原Blob直接官方Core双向载荷、错PSK拒绝/恢复及source/资格/URI/ZIP边界通过，证据及本地proot桥准确限制取同一任务；不把首接缝或旧native证明冒新亲验。
 
 ## 既有 VLESS Encryption 静态导出 #2171
 

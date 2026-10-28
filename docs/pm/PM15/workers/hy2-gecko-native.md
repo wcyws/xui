@@ -2,7 +2,7 @@
 
 能力 tracking [#2208](https://github.com/wcyws/xui/issues/2208)，原总目标 [#1403](https://github.com/wcyws/xui/issues/1403)。integrating PM 为 PM15-2208，唯一直属上级 SUPERVISOR；唯一 Worker W15-2209，任务 [#2209](https://github.com/wcyws/xui/issues/2209)，唯一管理者 PM15-2208。唯一产品分支 codex/pm15-hy2-gecko-native-2208，不另建产品分支或 PR。起始基线 9ae2a096abbbb7c8d0c0bf006e1c55791f5f95c8。
 
-完整能力授权只有 /work/xui/.local/supervisor-hy2-gecko-native-20261028/pm-assignment.md（SHA256 2c02e0fea8b9d9fda8af19e076d634b59b87f7609388219aea53c555b351df1f）及同目录 capability-decision.md。本页冻结这一内聚结果的行为、允许写路径、材料与独立验收，复用既有共享合同，不把本任区间缩成完整目标。当前 Worker 已交付首次正常完整集成：产品提交 e163a73b5fd1592904cf8af6b8cff4f2f0b1d973、实现/材料章节与命令留证提交 3d02cf8ffd201e7bc3eb4a5d7a3ebc68f1fec14c。PM 已核本题 r7 原件并报告 checkpoint3113；SUP 已明确授权同 PM 接下一有界验收收口段；PM 分支尚未集成 Worker 产品，PM 不同输入亲验、验收/merge、最终文档与子链资源收口仍未完成。
+完整能力授权只有 /work/xui/.local/supervisor-hy2-gecko-native-20261028/pm-assignment.md（SHA256 2c02e0fea8b9d9fda8af19e076d634b59b87f7609388219aea53c555b351df1f）及同目录 capability-decision.md。本页冻结这一内聚结果的行为、允许写路径、材料与独立验收，复用既有共享合同，不把本任区间缩成完整目标。当前 Worker 已交付首次正常完整集成：产品提交 e163a73b5fd1592904cf8af6b8cff4f2f0b1d973、实现/材料章节与命令留证提交 3d02cf8ffd201e7bc3eb4a5d7a3ebc68f1fec14c。PM 已核本题 r7 原件并报告 checkpoint3113；SUP 已明确授权同 PM 接下一有界验收收口段；PM 原产品分支已合入 Worker 两提交，分别为 23ded744 与 b429809e；完整适用 spec/真实 source/diff/provider-consumer/输入断言已审，PM 派前不同 Bamboo input-v2/expected 新 p1 正常关键链本人亲跑通过，两个 Go 包、两 Dialog、TypeScript 与正常 embedded SPA build 已过。产品 PR/merge、实际 Role 验收归档与本题 custody 以原 #2208/#2209 和消息箱终包为准；本段仍到整个能力合格交付稳定 SUPERVISOR 并交清余项结束。
 
 ## 本任工作区间与恢复判断
 
@@ -18,7 +18,7 @@
 2. 上下文仍可靠：原授权 SHA256、精确区间、唯一产品分支/直属 owner、PM sol-max 与 Worker sol-high、原身份/Binding/B/A/runtime/hostname_binding 和标准 URI 边界已定向对齐；751cf4da 原位两段已发布并由 Worker 实取集成/handled3108，SUP 指令 handled3109。PM 当前核的是 Worker 新 r7 原件及不同预期字面量/DER pin/原 Blob，102 个相关证据哈希相符，八个精确 PID 均已退出；这不是 PM 独立亲跑或验收。PM 两版输入/seal及 expected 原哈希不变，没有混入2204/2201成功或把材料失败称为产品通过。正常 Agent 自然恢复、proot 探测错误与 curl 事后源码命令补录限制均保留。
 3. 明确失效点：只建议续本 #2208 的 Worker 结果合入、完整 spec/diff/provider-consumer/输入断言审查、PM 原 Bamboo 新 p1 正常关键链亲跑、必要定向回归与最终领域/获授权 global-catalog 更新、产品 PR/merge、Worker 验收/归档及本题资源保全交清，到完整能力交付 SUP 即重新决定；不跨第二能力。若格式/资格/source 或两端 Core 反证、额外路径/运行控制冲突、依赖变化、材料再明显增长、多轮返修或不能可靠核清当前事实，提前交唯一 SUP 安排同任务继任，保留足够准确交回余量。
 
-下一接续点：SUP 已明确同意下方本段，先核原 Task、两提交与原 PM seal；再把 e163a73b 和 3d02cf8 的产品/材料变更集成到本产品分支，执行 README 给出的原 Bamboo input-v2/expected、新 `.local/hy2-gecko-native/p1` 命令。PM 单写产品分支和共享文档；Worker 已 delivered、原首 turn completed/error=null，detached 树干净，产品进程/端口已交清，尚未 accepted/归档。3110 首集成核对与3112机械终态已 handle；3111 留待本段 PM 独立验收/close。当前仍未亲跑、合并或验收产品，不能把扩段决定冒作这些结果。
+checkpoint3113 的接续安排：先核原 Task、两提交与原 PM seal；再把 e163a73b 和 3d02cf8 的产品/材料变更集成到本产品分支，执行 README 给出的原 Bamboo input-v2/expected、新 `.local/hy2-gecko-native/p1` 命令。PM 单写产品分支和共享文档；该检查点时 Worker 已 delivered、原首 turn completed/error=null，detached 树干净，产品进程/端口已交清，尚未 accepted/归档。3110 首集成核对与3112机械终态已 handle；3111 留待下一段 PM 独立验收/close。SUP 后明确同意下方本段，PM 已合入两提交并完成原Bamboo p1独立亲验，证据见下；扩段决定本身不冒这些实际结果，产品/Role收口按原Issue和消息箱实测。
 
 ### SUP 明确的当前有界验收收口段
 
@@ -28,7 +28,7 @@
 - end_condition：这一唯一完整能力向稳定SUPERVISOR交付且成果/尚存机械尾项/资源custody交清，或更早安全交回；不自动跨第二能力。PM仅整个能力合格才delivered，Worker需你独立验收才accept，原始失败与所有输入/预期/seal及原树保留。
 - review_triggers：格式/资格/source或Core两端语义反证、新增路径/依赖/运行控制冲突、材料明显增长、多轮返修或上下文理解不可靠；按DELIVERY先复议，无充分理由优先同任务交接，留准确交回余量。普通可判定实现细节由你按原授权处理，不另造审批或扩大验证矩阵。
 
-PM 继续原 sol-max、never/full，原唯一产品分支/唯一 Worker/全部允许路径与完整能力不变，不创建辅助 agent。原 SUP 正在安排唯一同任务继任，实际换绑后的必要通知另由其沿原链送达；PM 仍只向稳定 SUPERVISOR 报告，正常工作不等旧 SUP 归档。实际已验/未验、原封存输入与资源按本文和 first-integration.json 保留；本段到完整能力交付与余项/custody交清或更早触发即再次复议。
+PM 继续原 sol-max、never/full，原唯一产品分支/唯一 Worker/全部允许路径与完整能力不变，不创建辅助 agent。稳定 SUPERVISOR 已按 sup3114-takeover-2208-continue 实际换绑至 01a180c9-6629-7c83-9882-6e97181308f8，PM handled3116，原3114已收口；PM仍只向稳定Role报告，不向历史thread私发，正常工作不等旧SUP归档。实际已验/未验、原封存输入与资源按本文和 first-integration.json 保留；本段到完整能力交付与余项/custody交清或更早触发即再次复议。
 
 Worker 创建前确定并写入 request 的三字段：
 
@@ -107,6 +107,18 @@ PM 已在 Worker 创建前独立封存 Bamboo 完整输入和两份完整 native
 5. raw/base64 GECKO 仍精准 unsupported/null；正常多 Client ZIP 从同次各项 native artifact 获取原字节，null URI不拒绝，任一无 artifact全部ZIP=null。只测受影响 consumer；旧 VLESS/标准 HY2 用原定向回归，不重跑全历史/全库全协议/全部限制故障。
 
 Worker 首次拿到以上真实完整正常集成后 checkpoint 给 PM 原 source/用户链/原件和尚未独立验收项；继续本任完整结果，不等新增审批。完整实现与材料交清后 delivered/自然 final。PM 首次核其完整正常集成并向 SUP 报告时到本任复议点；PM 不把 Worker PASS 当亲验，不提前 accept/merge，下一段按 SUP 明确决定接续。最终仍由 PM 审完整spec/diff/provider-consumer/输入断言和必要文档、亲跑自己的不同输入、产品PR/merge、Worker与资源收口；SUP不代终验或合并。
+
+## PM 独立亲验与交付依据
+
+PM15-2208 本人使用派前封存的不同 Bamboo input-v2/expected，在本 assigned 新 `.local/hy2-gecko-native/p1` 亲跑正常生产 Controller/embedded SPA。X 原倒序范围 `1536-960`、Y 整数 `1184`、完整 UTF8 auth/PSK、明确端点/SNI和33208..33213均保持；全新 DB/key/证书，未复用 Worker 或旧2204/2201输入/预期/key/DB。只解析原声明的外部证书文件/leaf DER pin与marker运行规则，独立 native 预期字面量不从实际响应反算。input-v2 SHA256 `99c900a0c4c9ea2a0ce8a83965a97557c7d37891bb112cd822d68ef66ab58f33`、expected SHA256 `98ab986b540941d59872df1527289023c6baf6aafdecfcebad7e188cb87c4a5a` 与两版原 seal/原件保持。
+
+正常 X Save→同 DB/key 新 Controller PID1361195/1361377和新browser回读→完整Compile→原显式 Push Task `087a559fdd1266a781e5e2e289597082` succeeded/applied，running revision `9ce6c19460b3506d5ec7616b98883363`、真实SSH/SFTP/CLI/UDS/Agent/Core六阶段原receipt一致。正常Clients明确hostname_binding/端口/pin的同response、完整preview和原Blob，与原独立完整JSON仅代入外部DER pin后一致；官方Xray26.7.28直接运行未修改文件。首载荷和不同恢复载荷完整双向回显分别5196/4812字节；只改客户端PSK退出56且没有新marker，恢复原文件退出0，原Blob前后SHA256 `bea7480d5c8425d7f50e47b12acc1f8e2e88d05597cd3790c762efc7bea0d1bb` 不变。实际curl argv/exit/stdout/stderr已原run捕获。
+
+Push X后仅Save Y：applied仍完整X/revision、saved_draft完整Y/unapplied；原手填端点的独立literal匹配；raw/Base64仍unsupported/null，真实disabled Binding仍blocked/null并通过原明确Binding动作恢复。两Client同SPA ZIP响应/完整preview/原Blob及标准解包内层字节等于各自同次artifact，混合native/raw整包null。两个Go包包含真实SQLite query-only/source一次/observation一次/原标准与限制/mandatory回归、两Dialog同Blob定向回归通过；p1正常TypeScript/build也退出0。所有七题内child PID及receipt server Core PID1361714均退出，六TCP和HY2 UDP端口实核释放。
+
+PM已审原完整适用spec、实际source/diff/provider-consumer/独立输入与断言、直接Reference复用及必要差异、全部本题允许路径和保全边界。p1原件只取本树 `.local/hy2-gecko-native/p1/`；PM签名审查/运行/字面量/退出结论为 `.local/hy2-gecko-native/pm/acceptance.json`，哈希入口为 `pm/evidence-manifest.json`。本地proot/service bridge证明正常生产SSH/SFTP/CLI/Agent/Core链，未证明宿主systemd/Bootstrap；optional runtime_unknown保留，实际Push及新载荷已另核。原Worker失败r1..r7和事后curl命令补录限制保持；PM只读比较曾误要求Y PATCH包含未变group，已按原部分PATCH语义核其全部saved Document等于Save前typed独立source，并记录实际纠正；原input/expected无修订、p1无失败重跑。
+
+本段产品/领域及获授权global-catalog随唯一PR交付；产品合并和Worker验收归档后，PM将原树/分支/全部本题证据与准确机械尾项/custody交稳定SUP。旧2204/2201及指定refs/DB-key/run/原正常Agent-Core全按原入口保全，不因本题收口删除。精确merge/Role终态以原Issue和消息箱实际证据为准，不在产品PR预写未来事实。
 
 ## Worker 实现与材料
 

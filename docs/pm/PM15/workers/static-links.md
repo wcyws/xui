@@ -2,7 +2,7 @@
 
 [PM15 current](../README.md) · [唯一产品Issue](https://github.com/wcyws/xui/issues/1978)
 
-本文件是 source/身份/限制/标准URI/一次结果的完整共享合同。raw/Base64沿标准URI子集；native完整文件映射取[xray-client-json](xray-client-json.md)，单UDP Salamander正packetSize GECKO由[#2208](hy2-gecko-native.md)冻结，合法native可uri=null且不绕source/身份/资格，raw/Base64仍unsupported/null。单连接native格式由 [#1984唯一任务](xray-client-json.md)补齐完整文件与PM独立新p2原Blob/Core两marker，完整例子/native pin与最小亲验材料只在新任务；本页只原位接共享入口和调用边。#1978 的 raw 原证明及历史执行保持；raw/Base64 分发和整份文件导入合同/证明取 [#1982 唯一任务](subscription-file-import.md)。#1982 已接通完整文件链，PM在独立新fixture核同Blob→原AddBatchServers→真实持久VLESS/HY2 Profiles及导入VLESS原生成/Xray marker，具体结果与原consumer局限只在该任务。
+本文件是 source/身份/限制/标准URI/一次结果的完整共享合同。raw/Base64沿标准URI子集；native完整文件映射取[xray-client-json](xray-client-json.md)，单UDP Salamander正packetSize GECKO按[#2208](hy2-gecko-native.md)完整实现并由PM派前不同Bamboo新p1亲验正常产品/Core链，合法native可uri=null且不绕source/身份/资格，raw/Base64仍unsupported/null。单连接native格式由 [#1984唯一任务](xray-client-json.md)补齐完整文件与PM独立新p2原Blob/Core两marker，完整例子/native pin与最小亲验材料只在新任务；本页只原位接共享入口和调用边。#1978 的 raw 原证明及历史执行保持；raw/Base64 分发和整份文件导入合同/证明取 [#1982 唯一任务](subscription-file-import.md)。#1982 已接通完整文件链，PM在独立新fixture核同Blob→原AddBatchServers→真实持久VLESS/HY2 Profiles及导入VLESS原生成/Xray marker，具体结果与原consumer局限只在该任务。
 
 有效 VLESS Encryption 的公开参数投影取 [#2171 唯一合同](vless-encryption-export.md)，只扩下述 decryption 范围并复用原文件链。#1978/#1984 的 none 源原证明保历史版本，不能当成本题两认证类型/两固定 Core 的新证明。
 
