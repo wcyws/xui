@@ -255,3 +255,16 @@ Push X 后只 Save Y，applied 完整 X/原 revision 保持、saved_draft 完整
 本次仅native.mjs本次ID/root、既有inventory/reserve父链/权限/挂载记录和initial前后按实际步骤收尾、README及本署名。native-unit/prepare/agent-runtime/run/go-source和生产源保持原字节。初始请求前只读核，不stop原unit/重写未改文件；initial请求后保真实SSH结果，unknown不并发恢复，实际结束后仅停本题真实进程/恢复实际改变的原文件。未新增provider/状态机/Go overlay/依赖/重试。外层、派生entry语法及Python compile/唯一路径/唯一锚点自查通过；尚未正式构建或运行。
 
 07:09Z本人只读fresh核/opt及相关完整父链root0755/非symlink/rw无noexec、约11.5GB可用；新remote/local两目录、runtime父/socket/lock与本次端口均空，三原文件hash/mode/uid/gid、authorized/public host-key hash-mode、保护602/608/637及startticks/exe/argv与22/80/443保持，原两XUI unit inactive-disabled/MainPID0，唯一新transient not-found。profile原址只读/原key未复制，期限未到；现场PM单写本人唯一执行。随后仅原命令一次构建准备及首结果，所有旧新原件保全。
+
+
+### W15-2212 本人 native3214-r1 首结果与控制交清（2026-10-29）
+
+本人已按3219唯一命令一次执行，执行前HEAD b1031e5dfa956cd85e79878304295ce32677b846/dirty空；26份完整采用源、实际entry/remote-control、entry.diff/native.diff、manifest/版本/hash/命令和实际工具记录在assigned native3214-r1-source，hash已核。正式五Go/typecheck/SPA/local-init、reserve/完整原机before/上传、remote node-init/原RenderXrayUnit均返回0；生产文件/原native-unit/prepare/agent-runtime/run/go-source保持字节，无Go overlay/依赖/owner/wire/封存变化。
+
+初始固定Core原生真实active：PID18514/start55468488/exe及argv对应新root/xray/active.json，原argv GetUnit/ExecStart各0；这仅执行前置不当applied。唯一transient Agent18531/start55468594真实active，原1s owner、canonical socket inode1437、父目录mode0755及lock实测保存。原credential PATCH/SecretCodec、Node PATCH、正常Save/一次Push实际完成；首新Task0d37734b20b3bd0481c07e9756ea6004、revision2fc94c0011f860dfc155675b28bafde1为failed/upload/0、deployment.upload_failed、transferred_bytes0。完整Task及原task_logs保留；无receipt/applied/confirmed证明，未执行snapshot/后观察/六轮/Blob/流量或Willow，不进一步定位上传cause或补旧cause。Agent journal原traffic-policy missing及停止同期signal:terminated原样保留，不解释为本Task cause或旧SIGABRT根因。
+
+actual outer wrapper3651041/entry3651084，07:12:12.543Z→07:18:25.667Z实测close0/signal=null；工具session14096、初chunk e9969a、末a41e25/实际exit0独立保存。outer0只证明入口观测/cleanup已结束，不是Task成功。所有binary hash及真实Go build-info另列，不用stamp冒源码HEAD。
+
+原cleanup已按真实所有权停止本题Agent/Core，三原文件确已替换，现全按before恢复原bytes/mode/uid/gid并daemon-reload；fresh07:19Z回读三文件/keys及保护602-608-637的startticks/exe/argv和22/80/443保持、两旧XUI unit inactive-disabled/MainPID0/无dropins、唯一transient inactive/MainPID0；本题远端18514/18531均无，runtime父目录/socket/lock全无，33423/33424无监听。新root/before/node/原件保留，本次revision inbox文件最终不存在；未清旧目录/lock/上传。25个本地准确记录PID全无、精确root进程/33422及相关UDS监听无，无在途本题控制。原机before原内容未下载，原key仅内存到新SecretCodec，全部新失败/旧成功失败保持。
+
+首结果与精确control结束条件已满足；本次三依据只支持当前源码-首失败-实际恢复-control-immutable提交交清，交PM后自然返回。连续性收益与可靠证据现已落实为同一run原件链，失效点已经到达，不自动修复/第二run或终验；下一接续点是PM独立核本份first-native-result/final-control/源与现场后checkpoint交SUP决定。新结果不解释旧Go返回已证/映像低层unknown、旧Task无cause，不声称完整能力/交付/accept/merge。

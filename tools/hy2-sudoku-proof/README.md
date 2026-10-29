@@ -241,3 +241,24 @@ keys, protected processes, file metadata, runtime paths and listeners are
 checked separately. New remote root, before, node and evidence remain preserved.
 The same one-run stopping rules and original production chain apply; native-unit
 and all production sources remain unchanged. No second build/run is authorized.
+
+
+The single `native3214-r1` attempt is consumed. All five Go builds, typecheck,
+SPA, local/remote init, reserve/uploads and original unit rendering completed.
+The fixed native Core was active with its actual GetUnit/ExecStart/process
+identity, and this transient Agent was active with the canonical socket/lock.
+Normal credential and Node PATCH, Save and one Push reached a new Task:
+`0d37734b20b3bd0481c07e9756ea6004`, first terminal `failed/upload/0`,
+`deployment.upload_failed`, transferred bytes 0. No receipt or applied/confirmed
+proof was obtained; no snapshot or later observation followed. Preserve this
+new result without inferring the underlying upload cause or any old abort cause.
+
+Actual outer wrapper3651041/entry3651084 closed 0/signal null at
+07:12:12.543Z–07:18:25.667Z; tool session14096 independently measured exit 0.
+These exits record completion of observation/cleanup, not Task success. Cleanup
+stopped the actual new Agent/Core and restored all three changed originals;
+fresh readback verified original files/keys/protected processes and inactive
+services, no runtime parent/socket/lock or proof listeners, and both remote
+service PIDs absent. All 25 recorded local PIDs exited. New remote root/before
+and both local source/run directories remain; `first-native-result.json` and
+`final-control.json` hold the exact outcome. No correction or second run follows.
