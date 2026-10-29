@@ -8,7 +8,7 @@
 
 当前PM已按用户2026-10-29整链迁root改令沿本次 `/work/xui/.local/supervisor-sudoku-native-20261028/root-pm-migration3157/next-pm-result.json` 实际接管为 root `01a18578-22e9-7603-a963-773eb4f1e08e`，直属稳定SUP当前 root `01a18568-d9a0-7571-a319-3f95992dcf1d`，接管decision3160。本任PM三字段只取 [#2211](https://github.com/wcyws/xui/issues/2211) 指定本包 `next-pm-request.json/work_interval`，不把区间当产品限制；旧3152/3155/3143/3147已完成。b8122d54/cc309b1f与f21998e3真实Agent必要区间保留，原Agent故障未可靠解释、尚未新完整Willow。本任先完成原Worker的root同任务迁移与真实Agent必要材料；可靠依据成立后仅取未变封存Willow全新root的首完整实际结果/控制checkpoint，无法可靠进入时更早交回；后段由SUP决定，不自动另一场、Worker accept或产品merge。
 
-原唯一Worker W15-2212/capi thread01a18142-f565-7b63-8049-9794d82ed334的首集成/反馈均未accepted；3150/3151已处理。原三组STOPPED探针和b8122d54短运行态查询不覆盖Willow r2的SIGSEGV/ptrace I/O及恢复干扰。root PM已独立核原create/三条原指令、成果/必要末turn/全部queue/资源：最新turn自然completed/error=null、全部queue空，无pause/handoff/在途执行，原65记录PID及端口已释放。按本次明确用户改令，由PM在同Role/Issue/assigned detached树创建唯一root同任务继任，旧同账号不重建限制不覆盖本次账号迁移；不新建产品任务/分支、不唤醒旧模型补交接、不伪造旧指令ack。PM本题 `.local/hy2-sudoku-native/pm/root-worker-migration/` 为本次原请求/唯一result/理解与控制入口，新任独立核完整合同/当前版本/权限/单写者后仅沿唯一result finish-handoff并一次takeover-complete报PM，接着在下列原真实Agent必要区间执行。
+原唯一Worker W15-2212/capi thread01a18142-f565-7b63-8049-9794d82ed334已按本次明确账号迁移归档，root同任务继任01a18582-670a-7e42-9df8-7c109c1f70fa已独立startup/理解/实际取版并换绑，3161/3162已由PM核处理；迁移与验收分列，原3123/3135仍未accepted。root首份新Agent入口r1因漏正常SPA overlay，在Controller真实启动exit1停下；没有Save/Push/Core/confirmed/snapshot组合。93对未配置Agent响应不解释原SIGSEGV，原r1没有完整新入口自源码快照，当前e0cdaff2含后续修正不能冒作其执行原件。e0cdaff2仅在allowlist补agent-runtime.mjs/README及本人署名，直接复用正常run.mjs的SPA构建/overlay，修正后只语法检查未实跑；PM已完整读入口/差量和真实CLI/HTTP/确认wire，并fresh核198实际记录PID全无、相关端口及UDS全释。原root最新首turn自然completed/error=null、全queue空，无在途写入；3164失败材料已交，3165已登记唯一同任务交接，旧模型不再新增。下一root Worker继任仍由本PM在原Role/Issue/assigned detached树创建，保原完整目标/contract/branch/成果；不伪造旧ack或重放repair，不新建产品任务/分支。PM `.local/hy2-sudoku-native/pm/worker-handoff3165/` 为本次原决定/唯一request-result/理解/控制与精确取版入口；只沿该result实际换绑，先正常SPA/Controller前置再真实Apply建立原Agent窗口并完成下列一份必要材料，不自动完整Acer/Willow。
 
 Worker本次有界必要材料区间由PM确定，首业务动作前fresh核原#2212：**scope** 为实取本次精确发布版本，复用原run.mjs、prepare.go及成熟tracked Reference，在自己全新root形成并亲跑一个覆盖原真实Agent的最短必要入口：原1s定时采集、正常snapshot/RPC实际并发命令路径、confirmed配置与真实恢复owner；记录service proxy/native status、signal、PID、始末时间及Agent窗口/恢复、Core实际PID/boot，区分执行失败与真实Core变化，按实际反证选择或完成已授权proof路径内的最小必要处理。只读生产Agent/Node，不关闭采集或伪造恢复，不改产品合同/封存输入预期/生产业务/依赖或额外路径，不重跑完整Acer/Willow。**end_condition** 为这一份真实Agent入口、实际成功/失败/未证、确需且已授权的最小修正及精确控制结果交PM后自然返回；无法可靠解释或需超当前授权变化时更早decision安全交回，不扩压力矩阵或追加整场。**review_triggers** 为真实入口仍不能可靠复现/否证原干扰、需改完整合同/封存/生产业务/依赖/额外路径、必要材料或返修增长、前置unknown/失败、执行控制冲突及上下文压力；先核原对象，按DELIVERY三依据交PM。仍用最近 `gpt-6.1-sol/high`、never/full；普通技术/已供资源按current自主择优，PRoot版本差异本身不是升级依据。
 
@@ -101,11 +101,13 @@ Willow r2正式38项前置先通过，同封存input/expected/实际input.secret
 
 上一任运行态材料未含原Agent并发采集/RPC/恢复条件，原SIGSEGV/ptrace I/O仍未复现或可靠解释，系统PRoot5.1.0与成熟固定25dc/5.5.0的差异不证明必须替换。原PM材料选择/交清的连续性收益已兑现；下一原Agent条件或依赖方案需要新的执行判断，没有在途链必须原PM接住，原续任依据在“实际失败仍不能可靠解释”处失效，按DELIVERY优先同任务安全交回。下一点是先核原#2211/原Agent真实条件与成熟Reference，沿原管理链明确有界区间及必要权限；不能只凭短查询绿色再跑完整Willow。只有实际依据消干扰后再用未变封存input/expected/key/全新root亲跑首可靠正常链及控制checkpoint。完整同产品PR/review/merge、精确领域/current/catalog/API/Reference和原Worker资源收口保持未完，后段由SUP决定。
 
-### 当前3152接管与真实Agent必要接续
+### 当前root接管与真实Agent必要接续
 
-独立启动/区间/环境/真实首turn核验及唯一result实际换绑、原PM精确归档complete的原件在 `/work/xui/.local/supervisor-sudoku-native-20261028/pm-handoff3152/{successor-understanding.md,finish-handoff-result.json,takeover-complete-report.json}`。本任恢复自查：只续至正式换绑及本份必要Worker接续，连续性收益是把已实读的traffic owner、并发ServeCommands和service proxy/native差异直接落实为同一原故障的真实入口，避免重复短查询；原合同/授权/owner/已证未证、最新turn/全部queue/clean分支已fresh核，可可靠承担这一段。原Worker本份材料及控制交回、解释仍不足或材料/路径/依赖增长即失效点，再按三依据复议，不因完整目标未完滚动扩段。
+本PM沿root-pm-migration3157唯一result实际换绑，接管3160及原PM精确归档已核；唯一Worker root迁移3161/接管3162、原capi归档及独立理解/配置/取版亦已核，原包结论保留。e0cdaff2新入口/正常SPA修正和r1真实失败/控制由本PM独立核，详细原件与review在PM `pm/worker-handoff3165/`，原Worker `root-intake/delivery.md` 及 `agent-root-r1/` 保留。不是产品通过，不以当前修正字节倒填r1执行源码，不据93对未配置响应运行Willow。
 
-必要源链为 `internal/node/agent/run.go` 的真实Agent启动、`traffic_runtime.go` 的1s collection/checkWindow/restore，以及 `ipc/common/serve_commands.go` 并发handler、`metrics/node_snapshot.go` 与实际loaded/boot collectors。短runtime入口只有Go查询循环，没有这条组合链；native响应成功不能排除traced proxy失败。Worker直接复用原成熟隔离service/Agent材料，以真实可复跑入口和最短反证决定必要适配，不预设升级、产品缺陷或另建验证框架。原b8122d54及全部历史记录继续原址保留。
+本次3164/3165触发前置失败与材料返修反思。本PM有界续接的具体收益是把刚读完整的195行入口、成熟SPA overlay及真实CLI/snapshot/confirmed合同直接交唯一同任务Worker核验，避免再拆出旁路或重建整个源/身份合同；现已核原任务/权限/owner/准确终态和全queue/精确控制，失败停在依赖动作前、生产/依赖/封存均未改，仍可可靠判断。只续到这一份修正入口的真实结果/控制，届时再复议能否进入本任已授权首可靠Willow；新的前置失败/unknown、缺确认/恢复干扰、需新业务/依赖/路径/封存或材料/理解负担增长即失效，准确交回，不无限滚动返修。此段未扩原PM三字段，无须普通批准；后段accept/merge仍不自动进入。
+
+必要源链保持 `internal/node/agent/run.go` 真实启动、traffic_runtime.go 1s collection/checkWindow/restore、ipc/common/serve_commands.go 并发handler、metrics/node_snapshot.go 和实际loaded/boot collectors。新入口通过正常HTTP Save/Push→SSH/SFTP/CLI/UDS建立真实Agent窗口，再原snapshot/health并发；不关闭采集、强制/伪造恢复或运行确认，不预设升级。原最小运行态材料b8122d54与完整normal runner保持，只有可靠依据成立才用未变封存Willow和全新root亲跑首完整结果。
 
 ## Worker 署名实读、实现与材料记录
 
