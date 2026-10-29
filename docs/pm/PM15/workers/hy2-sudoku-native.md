@@ -8,7 +8,19 @@
 
 当前稳定 PM15-2211 已沿 SUP 本题 `pm-handoff3214/next-pm-result.json` 实际换绑为独立持久 root01a18662，直属稳定 SUPERVISOR 当前 root01a18652。旧 PM01a18607 准确末 turn01a1862b 自然 completed/error=null/完整 queue0、全部业务控制交清及精确 archive complete 已独立核；takeover decision3217 和 SUP 实核成立。本任三字段唯一取原 #2211 与本包 request/work_interval，原 assigned/唯一 branch/完整目标和已完成 root 迁移保持。
 
-唯一原 W15-2212 仍 root01a185e7、parent稳定PM15-2211；准确末 turn01a18634-0905 自然 completed/error=null/全部 queue0、paused0/未accepted未归档，原stop accepted/handled，detached clean39312555。原 Worker 与成果不重建；下一新指令合入本任接续人与下列3219精确新段，实际取版并本人核理解可靠性后才能依赖执行。SUP不管理Worker。原3198一次 native3192-r1 已消费，仅作下述旧结果。
+唯一原 W15-2212 仍 root01a185e7、parent稳定PM15-2211；其本次新turn01a1867a-94aa已自然completed/error=null/完整queue0，decision3223的首结果/control和immutable212d3c2c已由PM独立核并handle，非accepted/归档。原Worker/assigned/目标保持，不自动重建或唤醒执行；本任first checkpoint3225及同任务交回3226已登记，当前只交清current/Issue/材料发布和控制给SUP，不续诊断/返修或第二run。SUP不管理Worker。
+
+### 本任3214首新结果与交回
+
+唯一native3214-r1已消费。五Go/typecheck/正常SPA/本地init、复用既存/opt的新root reserve/原机before/上传/remote node-init/原RenderXrayUnit均0。固定官方Core18514/start55468488真实初始active，正确exe/argv/config/hash及原argv GetUnit/ExecStart各0；本题transient Agent18531/start55468594真实active、原1s owner与canonical parent/socket/lock实建。此初始条件不当applied/confirmed，不代表正常Task已到生产Apply/Bind。
+
+原credential与Node PATCH、正常Save200/一次Push202后，首新Task `0d37734b20b3bd0481c07e9756ea6004`、revision `2fc94c0011f860dfc155675b28bafde1` 为failed/upload/0、deployment.upload_failed、transferred_bytes0，原四Task logs和完整HTTP保留。无receipt/applied/confirmed、入口snapshot或后观察；不从policy-missing/停止同期signal或初始GetUnit成功推该Task上传cause，也不解释旧Go SIGABRT或补旧Task cause。
+
+PM独立核执行前clean b1031e5d的26完整源/实际entry-control/两差量/hash/命令，四次真实SSH payload逐字等于保存control；最终immutable212d3c2c的native源码与执行前原件相同、PM冻结prefix及生产/原native-unit/prepare/agent-runtime/run/go-source不改。五binary实际hash另核，CLI/Agent/Controller的buildinfo仍a8d392ae/modified=false，与实际采用源b103分列。actual outer3651041/entry3651084、07:12:12.543Z→07:18:25.667Z close0/signal=null，工具session14096/chunks e9969a→a41e25/实测exit0由PM定向核原返回；0仅观测/cleanup结束，不是Task成功。
+
+本次确已替换三文件并实际停止本题Agent/Core、按before恢复三原bytes/mode/uid/gid及daemon-reload。PM07:26独立SSH回读原三文件/旧Agent binary-unit/keys、保护602-608-637的startticks/exe/argv及80-443-22保持；原两unit inactive-disabled/MainPID0/无dropin、本题transient not-found/MainPID0、本题远端18514/18531均无。runtime父/socket/lock、33423/33424及本题root进程全无；25本地记录PID/精确run-source root/33422及相关UDS全释。/opt元数据保持，新root/before/node及全部旧新原件保留，三备份hash匹配原文件，本次revision inbox最终无；不以此猜具体失败点。
+
+本任原三字段结束条件已到。选择父路径/冻结窄修正/管理原Worker/核来源-首结果-实际恢复控制的收益已兑现，无在途写者或持续窗口需本人续接；当前授权/owner/版本、初始条件与未到Apply/完整目标的边界可靠。下一上传来源/准备修正属于新有界判断，完整目标未完不支持扩段，已按DELIVERY登记3226同任务交回；仅完成原current/Issue/发布和最终控制后自然final，不第二run/旧Task/六轮/Blob/双向反证/完整Willow/accept/产品merge。首checkpoint及唯一PM审核/实际工具/独立原机控制在SUP本题pm-handoff3214/first-checkpoint.md及其native-*原件路由；Worker原件仅其assigned native3214-r1-source/native3214-r1，未复制秘密或整树。
 
 ### 本次首Go来源结果与交回
 
@@ -34,7 +46,9 @@
 
 原PM3192首结果/控制结束条件已满足并最终交清，已自然completed后由本任实际接管。其原首结果、完整旧3198合同/原Worker三字段与原件路由按固定5bc7c895版本及SUP本题 `pm-handoff3192/first-checkpoint.md` 保留；旧run不授权重试。本次3219仅修正已观察父路径准备遗漏并做一次新首结果，完整产品未验边界不减。
 
-### 本次3219精确有界原生合同
+### 3219已消费的有界原生合同
+
+以下保存本次实际合同与独立Worker三字段；唯一run已在上述首upload失败/control结束，不授权重试。
 
 SUP已通过 `sup3215-native3219-one-run` 明确本题 `pm-handoff3214/{scope-checkpoint.md,supervisor-scope-decision.md}`。本任仅至首新真实结果/control交SUP复议；普通方法自主择优，无用户目录/技术审批。实际源码/hash和只读现场取同包 `scope-source-hashes.json`、`scope-remote-readonly.json`、`scope-worker-local-readonly.json`，不递归旧包。
 

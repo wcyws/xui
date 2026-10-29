@@ -11,9 +11,11 @@
 
 旧native3192-r1五Go/SPA/local-init绿后在首reserve因父目录/opt/xui-proof不存在而SSH/outer/工具exit1，未root/before/上传/替换/初始Core-Agent-Controller/Save-Push-Task，不能冒原生条件或恢复通过。执行前26源/hash、f885+dirty与immutable393、实际工具返回和原机未变更/keys/保护对象及12PID-监听全释已由原PM独立核；原Worker末turn自然completed/queue0、stop handled，未accepted/归档。原Go SIGABRT/32bytes与唯一request已证，映像/低层unknown和旧Task无cause继续分列；不由Python准备失败解释或补填。
 
-SUP已明确3219最小准备和一次全新native3214-r1：直接复用既有native/prepare/正常构建-SPA/HTTP Save-Push与来源outer、薄RenderXrayUnit、原Agent/Apply/owner；新remote仅/opt/pm15-2211-native3214-r1，复用已存在root0755/rw可执行的/opt，原3192不可再执行。仅改native.mjs本次ID/root、既有父路径核验记录和initial前后最小按实际阶段收尾，README/本人署名；原canonical RuntimeDirectory两属性直接复用。四current和独立Worker三字段发布后，唯一原Worker实际fetch/read/integrate再依赖执行；原2211/2212由PM单写。
+SUP明确3219后，四current683bd893/两Issue同步、原Worker实际ff与3222已核；仅最小native父路径/initial实际阶段收尾、README/本人署名，本地材料b1031e5d执行前clean/26源和实际SSH payload对齐，最终immutable212d3c2c已独立审集成。唯一native3214-r1越过旧父目录遗漏，五Go/SPA/init、reserve/原机before/上传/remote init和原RenderXrayUnit0，原生初始Core18514及Agent18531/原RuntimeDirectory三对象真实成立；初始不当applied。正常credential-Node PATCH/Save200/一次Push202后首Task0d37734b failed/upload/0、deployment.upload_failed、transferred_bytes0，无receipt/applied/confirmed/入口snapshot或后观察，未进一步诊断原因。
 
-现场三原文件before保全/精确恢复、唯一transient/runtime三对象、本次revision upload、SSH原keys及x-ui/Core80-443保护、完整前置/路径均只取任务3219段。initial请求前失败只读核未改现场；initial已发/unknown先核实际执行和在途控制，requested不当executed。正常构建准备全计入唯一run，首失败unknown停依赖精确交清；首Task终态或原有界超时，确succeeded/applied才最多一次snapshot/系统身份观察，随即恢复/交首结果control给SUP即到界。当前仅冻结发布，未派新运行；不第二run、旧Task、六轮/Blob/双向反证、完整Willow/accept/merge。
+actual outer/工具实测exit0只表观测/cleanup；原三文件确已替换，现真实停止本题两服务并恢复原bytes/mode/uid/gid/daemon-reload。PM独立SSH核原文件keys/保护602-608-637及80-443-22/原两unit inactive-disabled保持，本题PID/runtime三对象和监听全无，25本地PID全释；新root/before/node/全部原件保留。CLI/Agent/Controller stamp a8/modified=false与实际b103采用源、binary hash分列，无Go overlay/生产或依赖变更。
+
+首结果/control已到本任终点，checkpoint3225及同任务交回3226已登记；唯一原Worker自然completed/完整queue0，decision3223已独立核并handle，未accepted/归档。当前只完成current/Issue/材料发布和最终交清，不追加诊断/返修或第二run、旧Task/六轮/Blob/双向反证/完整Willow/accept/merge。准确原件/完整合同与下一接续点只取唯一任务和SUP本题pm-handoff3214/first-checkpoint.md；下一由直属SUP复议唯一同任务接续，普通方法不增用户技术审批。
 
 完整十字段/alias/null/实际ASCII-pattern/未规范化原值、同Frozen.Draft端点与历史final/member、当前Binding/B-A/runtime、manual/hostname/明确port、raw/Base64 unsupported-null/native URI-null及同次ZIP零partial保持。Acer首集成、短绿及受干扰Willow不替可靠终验；完整不同Willow、同一产品PR/review/merge、精确领域/current/catalog/API/Reference和Worker资源收口仍未完。本地bridge不冒宿主systemd/Bootstrap，最终Docker/LAN/public目标保持。
 

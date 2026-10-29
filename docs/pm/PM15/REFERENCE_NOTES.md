@@ -16,7 +16,9 @@
 
 原XTLS/Xray-install固定e42df6a7及systemd GetUnit/RuntimeDirectory适用结论按已核版复用：GetUnit不加载磁盘unit，故先固定Core/原RenderXrayUnit真实初始active/ExecStart/proc，再本题Agent原1s owner和正常Push；初始不当applied/confirmed。canonical RuntimeDirectory=xui/Mode0755直接复用同一transient，开始前三runtime对象均无、停止收清，不新增目录管理框架或用户技术审批。固定Core26.7.28/原Go-Web依赖不升级。
 
-本次必要差异是自主选新/opt/pm15-2211-native3214-r1，直接采用现场真实已存root0755/非symlink/rw可执行的/opt；在既有reserve补此父路径核验和记录，旧/opt/xui-proof不创建接管。现有reserved-only cleanup须窄分initial请求前未改仅只读核与实际已执行替换后的原before恢复；已发/unknown先核同一原请求真实执行及在途控制，requested不是executed。只改native/README/署名与PM四current，SUP已明确一次首结果；执行前完整source/版本/hash/实际dirty和binary stamp分别保留，首结果/control即复议，不扩完整Willow/accept/merge或解释旧根因。完整采用与精确行为只取唯一任务3219段。
+本次必要差异是选新/opt/pm15-2211-native3214-r1，直接采用真实已存root0755/非symlink/rw可执行的/opt，既有reserve核父路径并记录；旧/opt/xui-proof不创建接管。现有收尾窄分initial前未改只读核与原请求实际执行后的本题进程/三文件恢复，requested不当executed，无新框架。此次直接复用已经实际越过reserve/原机before/上传/node-init/RenderXrayUnit；原生初始Core18514/原GetUnit-ExecStart0及Agent18531/canonical父socket-lock真实成立，不能当applied。
+
+正常Save200/一次Push202后首Task failed/upload/0、deployment.upload_failed、transferred_bytes0，无receipt/applied/confirmed/入口snapshot或后观察。PM已核执行前clean b103/26源、生成物/actual SSH payload与最终212d源码相同、原冻结prefix/生产/依赖不变；actual outer和原工具exit0仅观测/cleanup。实际三文件替换后原before恢复/daemon-reload已完成，PM独立原机回读及25本地PID/监听核清，全部原件保留。stamp a8/modified=false、binary hash与采用源分列，不从构建戳推实际来源或旧根因；本任首结果/control已到界并3225/3226交SUP，只交清current/Issue/发布和控制，不诊断/返修/第二run/完整Willow/accept/merge。唯一原件/准确限制取任务和本题pm-handoff3214/first-checkpoint.md。
 
 ## 已交 HY2 GECKO native #2208
 
