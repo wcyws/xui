@@ -2,7 +2,7 @@
 
 ## 当前 HY2 Sudoku native #2211
 
-PM15-2211 在 assigned `a8d392ae` 核完整原 assignment/create/三字段、真实 capi 环境与原 0.165.0 持久独立非空会话，走当前唯一启动链实读本题 source/身份/资格/格式/TLS/ZIP 正文及实际 F01/F06/F09/F07、HTTP/root/正常 Blob、原 FinalMask 控件与成熟 tracked 运行材料。catalog 九行与镜像的管道实体转义保持同义，未借转义差异改合同。精确冻结/输入/hash/材料职责与已验边界只取[唯一任务](workers/hy2-sudoku-native.md)。
+原native/source/身份/资格/同Blob和FinalMask完整能力按[唯一任务](workers/hy2-sudoku-native.md)冻结及已验版本复用；先前阅读与Acer/不同Willow结果不冒本任新验收。完整产品来源和必要差异保持：
 
 | 实际固定来源与完整所需单元 | 直接复用与必要差异 |
 |---|---|
@@ -10,7 +10,9 @@ PM15-2211 在 assigned `a8d392ae` 核完整原 assignment/create/三字段、真
 | 3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e`：json_service.go 完整 streamData/genHy，latest dropServerOnlyFinalMasks 所需函数 | 完整 native 层次与客户端同 mask 表达；不采全局合并/服务器 masquerade/猜 listen/新 UDPHop/default 系统。filter 不是 Sudoku。 |
 | 原 XUI PreparedEndpoint/hysteria2Query/GECKO format 分离/encodeXrayClient，F09/F07/HTTP/Dialogs 与原 FinalMask/Save/Compile/Push；只读 tools/hy2-gecko-proof 与所用 static-links-proof 单元 | 同次来源/历史成员/当前限制/同 Blob 保持；只增不能由标准 URI 表达的 Sudoku native，必要正常材料适配新 task 目录，必须实际走原 FinalMask 控件。 |
 
-固定/latest snapshots、原 SHA256 与逐单元 diff 只读来自 SUP 本题 reference；接管PM live 核 Xray HEAD `229799a7a37a7477560630ef24aac0a1d634f6a7` 和 3x-ui `c621ba9014a6aa21fd7c9ecf45655e44e24ebf13`，Xray四个所需文件与已读1576e795 latest逐字节一致。Sudoku声明/Build、conn_udp/table不变；config wrapper/innermost 演进不改变本单 UDP 接缝；3x-ui 新 filter/UDPHop 不复制。原新固定官方包/真实 XUI renderer 与两 Core seam成功和首失败原件按未变版保留，这不是正常产品或独立终验PASS。当前实读Agent.RunAgent、traffic owner、并发ServeCommands/snapshot和原service/proxy/native材料，下一必要入口覆盖真实采集/RPC/恢复；系统PRoot与成熟固定版本差异本身不授权升级。Worker须本人实取本次current及必要源链，已读未变合同复用，不冒用PM/accepted回执。
+本次3184私有Go来源由PM本人完整读当前GetLoadedCore、runtime_status.Output、ApplyService、ApplyHandler、安全commandError与RunAgent/trafficRuntime实际Apply/owner接续，以及原agent-runtime全文、run service/proxy/native server/SPA、prepare init/node-init/真实SSH-SFTP-CLI单元。直接复用原入口与真实owner，不增加context传播/全局request状态、provider、依赖或生产wire字段。固定官方Core26.7.28/5ca6f4b7及系统PRoot保持，不以版本差异预定升级。
+
+本机Go1.25.0的`os/exec/exec.go:Output`与`cmd/go/alldocs.go:-overlay`已实读，并定向查询[官方Output](https://pkg.go.dev/os/exec#Cmd.Output)及[官方build flags](https://pkg.go.dev/cmd/go#hdr-Compile_packages_and_dependencies)。本次只给私有Agent构建映射runtime_status.go/apply_handler.go的观测副本，保原Output返回/Apply控制流和公开安全投影；原生产文件只读、二进制确有观测差异，完整新源/差量/命令/stamp先保全。新run的实际Go字节/err/子PID/调用栈与唯一Apply request必须准确对应，不以proxy响应代Go接收，不从新来源恢复旧cause。精确范围及一次首结果停止点只取唯一任务；单次绿不解释原Willow干扰。
 
 ## 已交 HY2 GECKO native #2208
 
