@@ -18,7 +18,17 @@
 }
 ```
 
-唯一原W15-2212/root01a185e7-83b1-7bb3-9b75-8d5c1f40db1d仍属本PM；准确末turn01a186c2-9c8f-7162-aa08-86abb84699c4自然completed/error=null/全queue0、paused0/未accepted未归档、detached clean2fbe与原指令accepted/handled已fresh核。原2212的3233独立三字段已消费，旧全文取原Issue/固定fb7c154c，不重写为新许可；3239未发布草稿从未生效。SUP现已明确sup3248-native3247-r1-once；本次独立新区间见下文，冻结发布时尚未新send/turn/正式构建准备/私有overlay/run/远端变更。原Worker先实取本次版再判断可靠性并执行，不重建或补release。
+唯一原W15-2212/root01a185e7-83b1-7bb3-9b75-8d5c1f40db1d仍属本PM。原准确末turn01a186c2自然completed/全queue0之后，本次唯一指令pm15-2211-native3247-one-run accepted/handled、实取03f四current/独立三字段及新turn01a1873a-caf1-7dd0-95be-63f793191aec/sol-high never-full已核；此前3233已消费、3239草稿未生效不变。当前Worker未accepted/归档；其手动安全返回、准确最新turn/完整queue及控制只取下节和本包manual-capi-control，不以旧末turn当当前终态。
+
+### 用户手动capi迁移与当前控制
+
+用户最新明确“请安全交接, 我手动交接给capi用户”。SUP手动交接3256、sup3248-manual-capi-safe-return和PM manual3258已登记，停止原一次段尚未启动的所有业务/正式构建准备/run，旧账号不另做完整一轮、不补验收/扩段/新Worker或result。新SUP由用户手动建立，随后capi新SUP管理PM继任、新PM再管理Worker继任；原Role/任务/branch/全部成果保持，实际换绑、验收和归档分开。
+
+本次native3247-r1于10:39:55.493Z已正式启动一次，五Go/TS-SPA/local prepare.init及remote reserve各一次/status0，唯一段已经消费。Worker现成材料提交212c86b33511e7e0ea3dcc7c308e9f3f0404bf90/detached原址保留，包含本次源/材料及本人署名，尚未本PM产品审验或集成。原工具session46958/初chunk6c1d9b、outer3975360/entry3975408，停止新增纠正pm15-2211-manual-capi-safe-return accepted/steer同turn、ack3259；已报告仅原upload-binaries SCP3975804/SSH3975805仍在途，Worker只将entry置T阻下一依赖，未强行中断上传/远端脚本或并发恢复。remote newroot/before已reserve、三原文件未initial替换，未node-init/本题Core-Agent/Controller/credential-Node PATCH/test HTTP/原返回观察、confirm/Save/Push/Task；没有新HTTP结果或恢复成功可签。
+
+准确实际终态、原OS退出/工具close、最新turn/全queue和最终资源控制以本题3247 manual-capi-control.md及必要JSON原位更新为准，本段只保存手动停令及已发生边界，不冒未来全清。原Worker仍为已发执行唯一控制者，PM仍协调安全返回至明确交清；capi新SUP可先接SUP职责，未交清的具体控制按原链转交，不以active/归档未完阻塞全部接管。SCP原请求unknown沿原ID/工具查，不重放/新run；没有initial替换则只读核，不stop原unit或重写未改文件。原三文件/keys/保护身份及22/80/443、canonical runtime对象和本题进程监听须最终按真实变更核清；新旧root/before/node与原件保留。原PM对应当前安全返回turn的执行权交回另行签署，不能由旧自然completed记录推定。
+
+下面PM3247/WorkerSUP3248的三字段及03f冻结内容按原签署版本保存，**当前仅供交接取证，手动停令覆盖未执行动作，不作新业务或迁移后重跑许可**。
 
 ### 原结果与当前来源判断
 
@@ -26,7 +36,7 @@
 
 3247只证旧观测关联前提不成立：normal main/HTTP/router不写request ID context，响应ID在tester返回后才生成。旧scope/sup3240-native3239-r1-once已停止依赖，不能把该反证当新HTTP结果、生产缺陷或旧500/upload cause。本任实核29份直接来源均等于clean5614；HandleTestNodeSSH返回原testErr或joinErrors保cause，ServeHTTP在既有serveSSHTest分支丢弃该返回。
 
-SUP3248明确的最短接续只在该既有返回点增加本次私有Controller单Go映射`internal/controller/httpapi/nodes/handler.go`，同w/r/ctx调用原HandleTestNodeSSH恰一次后，读取已生成的原header ID并有限安全投影原error链；不注入context、不另包tester/修改router或response、不增加观察层/HTTP字段、不改认证信任/polling/owner/依赖。记录只含实际run/Controller PID/method/path/node/begin-end/原response ID、类型/稳定code-op/限定phase-event-node与可用数值code；不渲染Error字符串或整个对象。该单处范围现由`sup3248-native3247-r1-once`明确，原Worker仍须实际取得冻结版并核本人可靠性后才依赖执行；冻结时尚未生成Go overlay。精确来源/关联必要性、直接复用/必要差异、路径和保全恢复只在本题3247 scope-checkpoint.md。
+原SUP3248段明确的最短材料只在该既有返回点增加本次私有Controller单Go映射`internal/controller/httpapi/nodes/handler.go`，同w/r/ctx调用原HandleTestNodeSSH恰一次后，读取已生成的原header ID并有限安全投影原error链；不注入context、不另包tester/修改router或response、不增加观察层/HTTP字段、不改认证信任/polling/owner/依赖。记录只含实际run/Controller PID/method/path/node/begin-end/原response ID、类型/稳定code-op/限定phase-event-node与可用数值code；不渲染Error字符串或整个对象。该单处范围曾由`sup3248-native3247-r1-once`明确并实取03f，现手动停令覆盖未执行部分；原材料212c中私有overlay/源已保但尚未执行HTTP观察，不当运行证明。精确来源/关联必要性、直接复用/必要差异、路径和保全恢复只在本题3247 scope-checkpoint.md。
 
 本人本次10:14Z只读原机核三原文件、旧Agent binary-unit/keys metadata/hash和保护602-608-637身份/22-80-443保持；原两unit inactive-disabled/MainPID0，无本题PID/runtime父/socket/lock/监听，新拟root不存在。旧3226与3214 root/before/node保全，原25本地PID全无/33422释放；该fresh复核不是新运行或本任恢复成功，未来写前仍由执行者fresh核。
 
@@ -34,7 +44,7 @@ SUP3248明确的最短接续只在该既有返回点增加本次私有Controller
 
 ### 本次 SUP3248 精确一次段与 Worker 独立区间
 
-范围决定只取本题3247 `supervisor-scope-decision.md`/唯一指令`sup3248-native3247-r1-once`，依据3252/3253及29源/原现场签署。旧sup3240-native3239-r1-once不恢复；原3233已消费、3239草稿未生效。本次原Worker独立三字段如下，PM三字段仍为上方原3247 request，二者不得混用：
+本节保存本题3247 `supervisor-scope-decision.md`/原一次指令`sup3248-native3247-r1-once`及依据3252/3253的29源/原现场签署。当前手动停令优先，仅准原请求安全返回；不得据本节另起未执行步骤。旧sup3240-native3239-r1-once不恢复；原3233已消费、3239草稿未生效。本次原Worker独立三字段如下，PM三字段仍为上方原3247 request，二者不得混用：
 
 ```json
 {

@@ -1,11 +1,11 @@
 # PM15 当前能力与完成边界
 
-唯一 [#2211 HY2/TLS单UDP Sudoku native完整能力](workers/hy2-sudoku-native.md)，唯一原 W15-2212/#2212，持续原#1403。完整格式/source/身份/资格与逐文件逐字段边界只取唯一任务。
+唯一 [#2211 HY2/TLS单UDP Sudoku native完整能力](workers/hy2-sudoku-native.md)，唯一原 W15-2212/#2212，持续原#1403。完整格式/source/身份/资格及逐文件逐字段边界只取唯一任务。
 
-3247唯一result已实际换绑PM root01a1871f，直属稳定SUPERVISOR当前root01a1870f；旧PM准确末turn自然completed/error=null/全queue0、业务交清及精确归档已核，takeover-complete3251已报告。本任三字段取fresh原2211与3247 request.work_interval，原Worker仍已消费3233区间，不把PM区间代Worker新许可。
+用户现要求手动安全交接capi；SUP手动3256与sup3248-manual-capi-safe-return、PM manual3258已登记。旧账号只协调原已发Worker请求安全交回，停止新增业务/正式构建准备/run/产品验收或扩段，不create继任/新Worker/result，不accept。当前根和原任务/assigned/唯一branch/完整成果链保持，由capi新SUP→新PM→Worker继任逐层接续，实际绑定和各段控制分别核，不以子链active阻塞SUP自身接管。
 
-本任来源/关联/完整条件checkpoint3252及3253范围依赖已由SUP以sup3248-native3247-r1-once明确解除。PM现冻结原Worker本次独立三字段、四current并发布；原Worker核自身可靠性及实际fetch/read/ff实取后才依赖执行。只在原ServeHTTP既有serveSSHTest返回点作单Go私有Controller观察，同原h/w/r/ctx一次handler调用后读已生成的原header ID/error；不注入context/新producer/另包tester/第二观察层，不改wire或生产源。唯一native3247-r1计正式五Go/TS/SPA与全部prepare；首test任何响应即无条件截断后段，或更早首失败unknown停依赖并按实际变化收清控制。首新结果/control与immutable交清后PM独立核并交SUP复议，完整目标未交付。
+本次原Worker已实取03f冻结/独立三字段并正式启动native3247-r1一次，五Go/TS-SPA/local-init及remote reserve各一次/status0，原upload-binaries尚有已报告在途，entry只暂停后续本地调度。首次HTTP/观察尚未发生，未initial/三文件替换/本题Core-Agent/Controller/test/SavePush；实际终态及控制只能沿原工具46958/请求核，不能盲重跑或假恢复。准确最新turn/全queue/工具PID/资源与解除条件只取本题3247 manual-capi-control和所指原件。本PM保尚未交清的原Worker安全返回责任；最终必要current/Issue发布和对应准确turn交权如实分列，旧自然completed空queue不补release turn。
 
-3238原test500未到confirm/Save/Push/Task且底层cause未知；44源5614/immutable2fbe、actual工具exit1及三文件真实恢复按3226签署版复用。本人本次fresh原机文件/keys/保护服务与本题资源释放已核，旧新root-before-node保全、25旧本地PID全无。3225 upload/0、3213父目录和3191 Go映像低层unknown分列，不补因果或恢复消失PID。
+已发生材料212c86b3/detached原址保留，尚未产品审验或集成；PM03f冻结及原PM/Worker三字段按签署版本保全，手动停令覆盖未来执行，不因run未抵HTTP而恢复未耗许可。3238原test500底层unknown且未confirm/SavePushTask、3225 upload/0、3213父目录无remote、3191 Go映像低层unknown各自保持，不补因果。
 
-本任只到首份新真实结果/control交SUP复议，首失败unknown/条件不可靠/额外路径或生产-wire-owner-依赖-封存改变/材料返修或理解负担增长更早decision交回。无自动第二构建run、confirm/Save/Push/旧Task重放、六轮/Blob/双向反证、完整Willow、Workeraccept或产品merge。完整不同Willow可靠亲验、正常FinalMask→Save→同DB-key重开→Compile→显式Push真实applied→原Clients Blob/Core双向、同产品PR/review/merge和精确文档/catalog/API/Reference/资源目标保持。
+完整不同Willow可靠亲验、正常FinalMask→Save→同DB-key重开→Compile→显式Push真实applied→原Clients Blob/Core双向与必要反证、同产品PR/review/merge和精确领域/current/catalog/API/Reference/Worker资源收口仍未完成，由有权继任按剩余真实事实接续。所有指定树refs/DB-key/input/expected/seals/run、旧新before/node和正常Agent-Core原址保全，最终Docker/LAN/public目标保持。

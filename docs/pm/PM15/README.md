@@ -9,7 +9,9 @@
 
 稳定 integrating PM15-2211 已沿本题 `pm-handoff3247/next-pm-result.json` 实际换绑独立 root01a1871f-a4d4-7c01-8018-7d1537801af7，直属稳定 SUPERVISOR 当前 root01a1870f-6569-7013-9628-b3bffe8914b2；旧 PM 准确末 turn 自然 completed/error=null/全queue0、业务交清及精确 archive complete 已 fresh 核，takeover-complete 3251 已报告。assigned/唯一产品 branch 保持。本任三字段只取 fresh [#2211](https://github.com/wcyws/xui/issues/2211) 与本题3247 request.work_interval，完整合同/逐文件逐字段 allowlist 只在[唯一任务](workers/hy2-sudoku-native.md)。
 
-SUP已以 `sup3248-native3247-r1-once` 明确本题3247 scope-checkpoint的至多一次精确段。唯一原Worker须先核自身可靠性、独立三字段及实际fetch/read/ff取本次冻结四current；随后只原native.mjs/README与本人末尾署名落实单Go私有Controller观察：原ServeHTTP既有serveSSHTest分支同h/w/r/ctx调用原HandleTestNodeSSH一次，响应写完后直接读原header ID及安全error链。原context/ResponseWriter/HTTP字节/polling/认证信任保持，唯一Go key为httpapi/nodes/handler.go，成熟SPA overlay合并而不改tracked生产源。正式五Go/TS/SPA及全部prepare计唯一native3247-r1一次；首次test任何响应即截断后续confirm/fresh-test/Save/Push，或更早首失败unknown停依赖，真实恢复/control和immutable交回由PM独立核后报SUP。旧sup3240方案不恢复，旧草稿不生效，不重放原run/Task。
+用户最新要求“请安全交接, 我手动交接给capi用户”，SUP以`sup3248-manual-capi-safe-return`覆盖原一次段的尚未启动部分；PM手动迁移decision3258已登记，旧账号停止新增业务/构建准备/run、补验收及扩段，不创建继任或accept。唯一原Worker仍由本PM协调已发`pm15-2211-native3247-one-run`的安全返回，新capi SUP按原链管理PM/Worker继任，运行归档与业务验收分别取证。
+
+本次native3247-r1已在停令前正式开始，五Go/TS-SPA/local-init及remote reserve各一次/status0，唯一段已消费。原工具46958/outer-entry与上传SCP的准确在途、真实OS终态和控制交清只取本题3247 `manual-capi-control.md`及原Worker `native3247-r1-source/native3247-r1`，未initial/三文件替换/本题Core-Agent/Controller/test HTTP，不能冒新HTTP结果、观测或恢复通过。PM仍负责未交清控制，不能用active或归档未完阻塞新SUP全部接管；也不能提前签本题全清。已发生材料提交212c86b3/detached保原树，尚未产品审验或集成；原四current/独立Worker区间冻结03f按版本保留，不当迁移后新运行许可。
 
 原3238 native3226-r1 只证原生初始 Core-Agent、正常 credential/Node PATCH 后唯一 test-ssh HTTP500/INTERNAL_ERROR；未 confirm/fresh test/Save/Push/Task，底层 cause unknown。44源 clean5614/immutable2fbe 与原工具 exit1、真实三文件恢复按3226 first-checkpoint签署版复用；3239 派前关联反证不补旧 cause。本人本次 fresh 只读原机核原文件/keys/保护602-608-637及22/80/443保持，两原 unit inactive-disabled、本题 PID/runtime/监听全释，旧新 root/before/node保全；原25本地PID全无。原 Worker 准确末 turn01a186c2 completed/error=null/全queue0、detached clean2fbe，未 accepted/归档，不重建或补 release。
 
