@@ -4,63 +4,41 @@
 
 ## 能力目标与当前接续
 
-正常已有合法 HY2/TLS 入站，通过原 FinalMask 控件保存单 UDP Sudoku 的完整有效设置，同 DB-key 新 Controller/browser 重开回读、Compile、显式 Push/真实 applied Task；正常 Clients 从所选来源下载原 Xray native Blob，固定官方 Core 直接消费并取得真实双向载荷。完整能力还包括 PM 不同输入独立亲验、唯一产品 PR/review/merge、领域及授权 catalog/API/Reference、Worker/资源收口，不能以 helper、Core config-test 或交接代替。
+正常已有合法 HY2/TLS 入站，通过原 FinalMask 控件保存单 UDP Sudoku 的完整有效设置，同 DB-key 新 Controller/browser 重开回读、Compile、显式 Push/真实 applied Task；正常 Clients 从所选来源下载原 Xray native Blob，固定官方 Core 直接消费并取得真实双向载荷。完整能力含 PM 不同输入可靠亲验、唯一产品 PR/review/merge、领域及授权 catalog/API/Reference、Worker/资源收口，不能以 helper、Core config-test、初始 Core-Agent 或交接代替。
 
-稳定 PM15-2211 已沿本题 `pm-handoff3226/next-pm-result.json` 实际换绑为独立持久 root01a186a9-8e99-7fd2-b709-f4f72465479a，直属稳定 SUPERVISOR 当前 root01a1869a-bcca-7372-aee5-c9baf34c1487。旧 PM root01a18662 的准确末 turn01a18662-bba3 自然 completed/error=null/完整 queue0、最终四current/原2211-2212/材料发布和控制交清已fresh核，精确 archive complete。接管 decision3231 已报告。原 assigned/唯一 branch、完整目标和已完成 root 迁移/PM3214接管保持。
+稳定 PM15-2211 已沿本题 `pm-handoff3239/next-pm-result.json` 实际换绑为独立持久 root01a186ed-f0ab-7be0-8ce0-020177482eef，直属稳定 SUPERVISOR 当前 root01a186dc-0c69-7f12-b9e2-982b602a4f0d。原 PM root01a186a9 的准确末 turn01a186cd-b677-7b32-afbd-a09fdaaefeeb 自然 completed/error=null/完整queue0、四current/2211-2212/现场与Worker控制交清已fresh核，精确 archive complete；takeover-complete decision3243 已报告。原assigned/唯一branch与完整合同保持，root迁移和PM3226接管不重演。
 
-本任三个字段唯一取本题 `pm-handoff3226/next-pm-request.json/work_interval`，首业务前已与 fresh [#2211](https://github.com/wcyws/xui/issues/2211) 逐字核：先独立核3225真实upload provider-consumer、实际来源及完整必要条件，自主选最小接续、给精确路径/单写者/保全恢复 checkpoint；SUP明确精确范围后才管理唯一原Worker完成最小材料及至多一次全新run，只到首新结果/control或更早trigger交SUP复议。正常构建与准备计入该次run，首失败unknown停依赖，不自动第二run/旧Task重放、六轮/Blob/双向反证、完整Willow、Worker accept或产品merge。普通方法/已有资源不增用户技术审批。
-
-唯一原 W15-2212/root01a185e7-83b1-7bb3-9b75-8d5c1f40db1d 仍属稳定 PM15-2211；本次准确最新turn01a186c2-9c8f-7162-aa08-86abb84699c4已自然completed/error=null/完整queue0、paused0/未accepted/未归档，无handoff或在途控制。原新指令pm15-2211-native3233-one-run实际accepted/handled、7530ef16实取与可靠性回执3235和首结果/control decision3236均已由PM独立核并handle，非accept。最终immutable2fbe593c已审并集成本PM原branch；下一安排只由SUP复议后的实际有权PM沿原Role发剩余指令，不重建或补release。SUP不管理Worker或代终验/review/merge。
-
-### 已核结果与唯一证据路由
-
-3225唯一 `native3214-r1` 已消费：执行前clean b1031e5d、26完整源/实际entry-control/四SSH payload与最终immutable212d源码一致；五Go/SPA/init、reserve/before/SCP/remote init/原RenderXrayUnit成功，原生初始Core18514/Agent18531与原GetUnit/ExecStart/RuntimeDirectory三对象成立。正常Save200/一次Push202后Task `0d37734b20b3bd0481c07e9756ea6004`、revision `2fc94c0011f860dfc155675b28bafde1` 首终态failed/upload/0、deployment.upload_failed/transferred_bytes0，无receipt/applied/confirmed/snapshot。原outer/tool14096实测exit0仅观测/cleanup；Go stamp与采用源及binary hash分列。三文件真实恢复、原keys/602-608-637与80-443-22保持、本题remote/local PID/runtime/监听全释，新root/before/node全保留。
-
-准确已核首结果/最终交清只取本题 `pm-handoff3214/first-checkpoint.md` 及其指定 `native-fixed-head-material-review.json`、`native-pm-remote-control-readonly.json`、`final-control.json`、`native-first-result-publication.json`，固定产品/current版本 `f6e3b5c7c95ee4ade96bebb2c56e97bcd28f0041`。旧3219完整已消费合同/Worker三字段及原件路由保留在该固定版本；它不授权重试。Worker原件仍在其assigned `native3214-r1-source/`、`native3214-r1/`，不复制秘密或整树。
-
-旧3192父目录FileNotFoundError只解释native3192-r1准备失败，未发生远端替换/SavePush，不冒恢复通过；3191 Go原字节/栈/request已证而实际子映像/低层abort未知，更旧Task无Go cause。3225上传底层cause也无记录；准备SCP、Agent policy missing/停止同期signal或本次发现的前置缺项均不能补成旧Task cause，三次失败不互相解释。不恢复消失PID，不预定生产修复/升级。Acer首集成与受干扰Willow不替可靠不同Willow终验。
-
-### 本任首新结果与同任务交回
-
-本人独立核原upload/实际来源与正常SSH信任必要前置，checkpoint3233经SUP精确决定后，四current和Worker新区间发布7530ef16/两Issue精确读回；原Worker实际取版与可靠性/新turn/配置/完整queue已核。只一次native3226-r1，执行前clean5614199c/44完整源及entry-control-差量-manifest，最终immutable2fbe593c中native与执行前相同，PM冻结prefix保持；原production/prepare/native-unit/agent-runtime/run/go-source/wire/owner/依赖/封存均不改，无Go overlay，实际binary hash/buildinfo stamp分列。
-
-五Go/typecheck/正常SPA/init、reserve/before/SCP/remote init/原RenderXrayUnit均0，原生初始Core19566与Agent19583/原GetUnit-ExecStart/1s owner及RuntimeDirectory三对象真实成立，仅是前置。正常credential和Node PATCH后唯一初test-ssh于08:34:20.186Z返回HTTP500/INTERNAL_ERROR、request_id275b293911b9211a289965fc622a81d0，原status/headers/raw和assert栈保留；非允许200/精确正常409即停依赖。confirm/fresh test/Save/Push/Task-revision-receipt/snapshot及后观察全部未发生，不猜底层SSH cause或补旧Task因果。
-
-actual outer3766924/entry3766968、08:27:51.526Z→08:34:26.656Z close1/signal=null及原工具session67499/chunks24c6dd→a7db33实测exit1已本人核原返回。真实停止本题Agent/Core、三原文件按本次remote before恢复bytes/mode/uid/gid/mtime并daemon-reload；本人08:41独立SSH核原文件/旧Agent binary-unit/keys及公开fingerprint、602-608-637身份与80-443-22保持，原两unit inactive-disabled/MainPID0/无dropin、新transient not-found/MainPID0，本题远端19566/19583与runtime父-socket-lock/监听全无；25本地准确PID/run-source进程/33422及相关UDS全释。新remote root/before/node及旧3214原件保留。
-
-首结果/control已到本任终点，checkpoint3238及同任务交回3239已登记。本人选择最小来源-正常前置/管理唯一Worker/核actual source-HTTP-tool-真实恢复控制的收益已兑现，无在途写者/持续窗口需续接；当前授权/owner/版本和旧新已证未知可靠可交清，下一正常test-ssh500来源/条件已是新有界判断，不以完整目标未完续扩。本任只完成现有四current/原2211-2212/材料发布和最终控制后自然final，不新增诊断/返修/第二run/Push/旧Task、六轮/Blob/双向反证/完整Willow/Worker accept/产品merge；由直属SUP复议唯一原任务接续，普通方法和已供资源不增用户技术审批。
-
-准确首结果、独立源码/原工具与原机控制及最终发布只取本题`pm-handoff3226/first-checkpoint.md`及其native-*、final-control和发布原件路由；Worker原件仅assigned native3226-r1-source/native3226-r1，不复制秘密或整树。3226 next-pm-result只证明已完成本任接管，不复用下一创建，不预写未来继任ID/自然终态/归档。旧3225 upload cause未知、3213父目录失败、3191 Go原返回已证而映像低层unknown分列，互不解释。
-
-完整十字段/alias/null/实际生效ASCII-pattern/原值、同Frozen.Draft历史身份端点、当前Binding/B-A/runtime、manual/hostname/明确port、raw/Base64 unsupported-null/native URI-null及同次ZIP零partial保持。可靠不同Willow/同产品PR-review-merge/精确领域-current-catalog-API-Reference和Worker资源收口仍未完成，全部旧新原件与保护资源原址保全。
-
-### 3233已消费的唯一新段与原Worker三字段
-
-以下是本次实际合同与独立Worker三字段；唯一native3226-r1已在上述初test500/control结束，不授权重试。SUP3233明确本题3226 scope-checkpoint/supervisor-scope-decision全文范围。Worker tracked仅native.mjs（新run/root、正常SSH信任接续、原inventory远端公开host-key指纹、实际采用源snapshot列表）、README及末尾本人署名；原native-unit/prepare/agent-runtime/run/go-source和全部生产只读，无Go overlay/依赖/封存/公开wire变化。本段窄路径优先于下方完整产品广allowlist。PM单写四current/原2211-2212，原文档/catalog最终责任保持。
-
-一次初test仅200真实dns/connect/auth/command或409/CONFLICT/details.type=ssh_trust_confirmation_required；后者须本Node/154.36.144.141:22及原SSH本次reserve取得的远端公开key匹配，最多一次原expected_version/endpoint/algorithm/fingerprint确认、一次fresh test200；其它响应或unknown停依赖。这是明确正常挑战接续，不禁polling、不强写删除trust或改生产、不把普通失败循环重试。原公开wire/bodyless和四键不变，不另创输入alias。
-
-新local仅原Worker assigned `.local/hy2-sudoku-native/native3226-r1-source/`、`native3226-r1/`；新remote唯一`/opt/pm15-2211-native3226-r1/`及before/node/本题binary-config-证据。原三临时文件仅`/usr/local/bin/xnode`、`/etc/xui/agent/config.json`、`/etc/systemd/system/xray.service`，实际写前原bytes/mode/uid/gid/hash留本次remote before且不下载原秘密；旧Agent binary/unit、旧DB/证书/ACME/其它树不改不启。新transient唯一`xui-pm15-2211-native3226-r1.service`直接复用Type=exec/Restart=no/RuntimeDirectory=xui/Mode0755；canonical父/socket/lock开写前均无，由同unit起止收清，不手工删旧对象。只本次新revision inbox，旧新upload全部保全。
-
-本人PM持现场和业务单写控制，原Worker唯一执行；local Controller TCP33422、remote API TCP33423/HY2 UDP33424均loopback，保护SSH/keys/602-608-637身份与80-443-22。完整父链/权限/挂载/新root和端口/原服务及三runtime对象执行前fresh，profile原址只读，key只内存经原SecretCodec入新DB。原服务器期限2026-11-02 Shanghai保持；/opt原址元数据、原3214 root/before/node和所有保护原件不动。
-
-唯一命令 `node tools/hy2-sudoku-proof/native.mjs .local/hy2-sudoku-native/native3226-r1`，正式五Go/typecheck/SPA和全部准备计入一次。薄语法/派生/路径自查允许，执行前完整采用源/新增直接source/entry-control/差量/manifest/HEAD-dirty/hash/版本/命令先保存；actual outer/PID起止和工具session实测exit与binary hash/buildinfo分列。首新Task首终态或原30秒超时、仅succeeded/applied后至多一次原snapshot/系统观察，随后精确cleanup；首失败unknown停依赖/不返修第二run。按实际变更恢复，未发生不冒恢复通过、unknown先核原请求不并发恢复；原三文件/原服务/keys/保护与本题PID/runtime三对象/监听分别核。新root/before/node和全部原件保留。
-
-原Worker本次独立三字段（PM明确；本段已结束且唯一run已消费，原文不改；旧3219保固定f6e3b5c7）：
+本任三字段唯一取本题 `pm-handoff3239/next-pm-request.json/work_interval`，首业务前已与fresh原[#2211](https://github.com/wcyws/xui/issues/2211)逐字核：
 
 ```json
 {
-  "scope": "在原W15-2212/#2212、原assigned detached和唯一产品branch内，实际fetch/read/ff integrate本次3233四current冻结版并核本人理解可靠性，接续PM3226已观察的正常SSH改址信任前置。直接复用原native派生agent-runtime/prepare/正常五Go-SPA-HTTP credential与Node PATCH/原RenderXrayUnit/原1s Agent/Save-Push和实际来源outer；tracked只原位改native.mjs为新native3226-r1/root、Node PATCH后一次test-ssh200或精确正常409挑战-原四键confirm-一次fresh test200、原inventory远端公开host-key指纹与新增实际采用源snapshot列表，更新README和本人任务末尾署名。候选须本Node/154.36.144.141:22且algorithm-fingerprint匹配本次reserve原SSH读出的远端公开key。本人fresh核原服务/完整父链/权限/keys/保护602-608-637及80-443-22/单写者、新local native3226-r1-source与native3226-r1及remote /opt/pm15-2211-native3226-r1不存在，至多一次全新有界命令；保执行前完整采用源-entry-control-差量-manifest-版本/hash/HEAD-dirty/命令、原HTTP与首Task、outer及工具session实测exit、首真实结果和精确control后immutable提交交PM。",
-  "end_condition": "原最小材料与唯一native3226-r1首真实结果/control、本人署名和immutable提交交直属PM后自然返回。正式五Go/typecheck/SPA和全部准备计入一次run；首构建/准备/服务/非预期信任响应/上传/应用/控制失败或unknown立即停依赖，保原结果并按实际步骤收回控制/恢复。正常200须四SSH阶段真成功；精确409仅既有正常信任挑战，最多一次四键confirm与一次fresh test200，其它响应/候选/版本/认证/命令不符即停，不作循环或另一次Push。initial未发且无宿主替换只读核，不stop原unit/重写未改文件；initial已发或unknown先核原请求真实执行与在途控制，未明不并发恢复，确认实际变更后仅停本题服务/PID、按remote before恢复三原文件并daemon-reload，核原inactive-disabled/keys/SSH/保护身份监听及本题PID-runtime父/socket/lock-监听全释。新root/before/node/旧新原件保留。只取新Task首终态或原30秒超时，确succeeded/applied才至多一次原snapshot/系统身份观察后立即cleanup；无第二构建run/旧Task重放/六轮-Blob-双向反证/完整Acer-Willow/accept或merge。",
-  "review_triggers": "实际Role最新turn/全queue/原指令或必要成果、paused/accepted/原assigned-config-取版或理解可靠性不清，目录已存在/请求unknown、完整父链/权限/期限/keys-服务/单写者不符，候选与远端公开key或原四键wire/版本不匹配，首新失败unknown/实际恢复或控制不明、进一步材料返修或理解负担增长，需额外tracked-remote路径/生产或公开安全wire/owner/依赖/封存变化时，按DELIVERY三依据decision交PM，不勉强执行或自行重建。旧3219/native3214-r1已消费，3225仅upload失败/0且底层cause未知；本次前置缺项不冒原Task已证根因，不解释3213父目录失败或3191 Go原返回已证而映像低层unknown。普通方法/已有服务器及RuntimeDirectory两属性直接复用，不用户逐项技术审批；完整不同Willow/产品review-merge/current/catalog/API/Reference及资源目标保持。"
+  "scope": "接续原PM15-2211/#2211及唯一未accepted W15-2212/#2212，保留原assigned、唯一产品branch、完整合同和已完成root迁移/PM3226接管。先核前任最终交清、准确末turn/完整queue/原指令及必要成果，沿本包唯一result实际换绑；直属SUPERVISOR现root01a186dc。基于3238 native3226-r1已建立原生初始Core-Agent、正常credential-Node PATCH后唯一bodyless test-ssh返回500/INTERNAL_ERROR且未confirm/Save/Push/Task的事实，独立核此次真实test-ssh provider-consumer、执行来源及完整必要调用条件，自主选择最小可行接续。先给实际调用/可靠来源、直接复用与必要差异、精确tracked/local/remote路径、现场单写者和保全恢复checkpoint；SUP明确精确一次新有界段后，由本人管理唯一原Worker完成最小材料及至多一次全新运行，独立核首份真实结果/control交SUP复议。普通技术方法、已有资源及canonical RuntimeDirectory两属性自主择优，不用户技术审批，不盲重放旧run/Task、不预定生产修复或升级、不增常驻监测。完整不同Willow可靠亲验、同产品PR/review/merge、精确领域/current/catalog/API/Reference和Worker资源目标保持。",
+  "end_condition": "唯一同任务接管后，将3238已观察test-ssh500所需最小可行接续落实至首份新真实结果与控制checkpoint即交SUP复议；真实调用/来源/完整必要条件、具体路径/单写者/恢复不能可靠明确，需生产或公开安全wire/owner/依赖/封存变化、用户业务取舍或材料理解负担增长时更早准确decision交回。SUP定范围前不实跑或派运行；新段至多一次，正式构建与准备计入，首构建/准备/服务/非预期HTTP/上传/应用/控制失败或unknown立即停依赖，保首结果并按实际步骤精确收回控制/恢复。不自动第二构建run、旧Task重放、六轮并发/Blob/双向反证、完整Willow、Worker accept或产品merge。",
+  "review_triggers": "原服务/真实最新turn/全queue/原指令/权限/暂停验收/单写者unknown，前任PM或Worker尚有冲突写入控制，test-ssh实际调用/执行来源与完整必要条件不匹配，需额外生产或公开安全wire/owner/依赖/封存或用户业务取舍，首新结果失败unknown、进一步材料返修或上下文理解负担增长时按DELIVERY三依据复议。3238原安全HTTP500没有底层cause且未SavePush，不能用推断补3225 deployment.upload_failed/0；3213父目录FileNotFoundError无remote变更与3191 Go原字节/栈/request已证而子映像低层abortunknown分别保留，更旧Task无Go cause不可补，不要求恢复消失PID。理解后直接复用最高优先，普通方法与已供资源自主择优，不转为用户逐项技术审批。"
 }
 ```
 
-原Worker本次sol/high never/full保持，普通窄信任接线没有模型能力升档依据。原新turn本人已核理解可靠性/三依据、fresh2212三字段/原指令与实际fetch-read-ff到7530ef16，PM核四current全文hash一致。该段收益只到上述首结果/control/immutable材料，现已结束；不以此指示重跑或放宽完整Willow/accept/merge，下一由SUP复议同任务接续。
+唯一原 W15-2212/root01a185e7-83b1-7bb3-9b75-8d5c1f40db1d 仍属稳定 PM15-2211；fresh准确最新turn01a186c2-9c8f-7162-aa08-86abb84699c4自然completed/error=null/完整queue0、paused0/未accepted/未归档，无在途控制。原指令pm15-2211-native3233-one-run accepted/handled，必要材料/本人署名已核；原assigned detached clean/immutable2fbe保持，不唤醒补release、不重建。上级接续人合入下一条必要新指令，不替旧任ack或重放已消费部分。
+
+### 最近首结果、来源与未知边界
+
+3238唯一native3226-r1执行前clean5614199c/44源与immutable2fbe、actual outer及工具67499实测exit1按原签署版复用。本任定向重核11份直接snapshot/actual entry hash与当前源码相同；追加9份main/common/error/credential-get/DB等所需来源只证与clean5614提交一致，不冒它们原在44 snapshot。原生初始Core19566/Agent19583及RuntimeDirectory成立；正常credential-Node PATCH后唯一bodyless test-ssh HTTP500/INTERNAL_ERROR/request275b293911b9211a289965fc622a81d0，底层cause未记录。未confirm/fresh test/Save/Push/Task-revision-receipt/snapshot，不能从500倒推SSH或旧upload原因。
+
+原三文件确已恢复；本任09:26Z独立只读原机核全部原文件与keys完整metadata、保护602-608-637身份及22/80/443保持，原两unit inactive-disabled/0/无dropin，本题PID/runtime父/socket/lock/监听全释，新旧root/before/node保留；原25本地记录PID和33422也fresh核全释。原before秘密未下载，key未复制。准确来源/HTTP/恢复和最终发布只取本题 `pm-handoff3226/first-checkpoint.md`（含最终两节）及其指定必要原件；本任新增安全复核取 `pm-handoff3239/scope-checkpoint.md`、actual-test-ssh-source-identity、scope-remote-readonly/summary、scope-local-control。
+
+旧3225 native3214-r1仅Save200/一次Push202后Task0d37734b20b3bd0481c07e9756ea6004、revision2fc94c0011f860dfc155675b28bafde1 failed/upload/0、transferred_bytes0，底层unknown。3213父目录失败无remote变更/SavePush，不冒恢复通过；3191 Go原返回/栈/request已证而实际子映像/低层abortunknown，更旧Task无Go cause。四次失败互不解释，不恢复消失PID或猜PRoot/Python/生产根因。旧完整结果与已消费合同只按固定f6e3b5c7/指定3214短包复用，不递归旧required-reading。
+
+### 当前最小接续与运行门槛
+
+本人已核 bodyless原HTTP→原NodeSSHTester→同shared manager→持久Node/ResolveAuth/host-key provider/Run。测试先清pool，再固定true/uname/cat /etc/os-release；初始Core/Agent不是该测试的直接callee，正常polling却借同manager。本次安全500及controller日志不能还原provider原返回错误，不能当正常409挑战继续。
+
+最小方案提给SUP明确：保持原native真实Core-Agent/正常Controller-polling/credential-Node PATCH条件，只对本次私有Controller编译的 `cmd/xpanel-controller/main.go` 单Go overlay增加透明NodeSSHTester返回观察，直接调用原对象一次并原样返回结果/error；原assets overlay保持，tracked生产/公开wire/owner/依赖/封存不改。观测只保存同context request_id、type/code/op/有限phase及数值cause，禁止Error()渲染或secret进入诊断。只到第一次新test的200/精确409/失败unknown及控制即交回，**不confirm/Save/Push/Task**；新观测不是生产修复或旧500已证cause。
+
+精确tracked/local/remote/恢复方案只在本题3239 scope-checkpoint；尚未获SUP新段决定，未派Worker或构建/准备/run。拟tracked仅native.mjs、同目录README、任务末尾Worker署名；新local仅原assigned native3239-r1-source/native3239-r1，新remote仅/opt/pm15-2211-native3239-r1及原三临时文件/唯一transient/canonical runtime起止。这个提案不授权运行；原3233及3226区间和原独立Worker三字段已消费，全文保在固定`fb7c154c82bb3db310feeb15774326ae9e5894eb`任务/两Issue原件及3226 request，不复用其许可。SUP明确后先冻结本任务新的独立Worker三字段、发布实取，再由本人管理原Worker，任何首失败unknown或材料返修/理解增长更早交回，不自动第二run/完整Willow/accept/merge。
 
 ## 工作树、版本、读取与权限
 
-PM assigned `/work/xui/.worktrees/pm15-hy2-sudoku-native-2211`，唯一产品 branch `codex/pm15-hy2-sudoku-native-2211`，原基线 `a8d392ae5f24d791ba44f1028b979b8dc8537567`。唯一原Worker assigned `/work/xui/.worktrees/w15-hy2-sudoku-native-2212`，detached 于本合同和 PM15 current 的同一冻结提交；具体 SHA 在 #2211/#2212 和原 create 请求中发布。原Worker新turn首状态核本次3233独立三字段、实际 cwd/detached/HEAD/allowlist、自有 root HOME=/root、CODEX_HOME=/root/.codex 与自有认证、原 daemon/CLI 0.165.0、sol/high never/full、独立持久非空 turn/cwd 列表及 parent `PM15-2211`，区分已核/未核；随后给实际 fetch/read/integrate 版本回执。不得自行换 cwd、用 accepted 树、降级或另起 daemon。
+PM assigned `/work/xui/.worktrees/pm15-hy2-sudoku-native-2211`，唯一产品 branch `codex/pm15-hy2-sudoku-native-2211`，原基线 `a8d392ae5f24d791ba44f1028b979b8dc8537567`。唯一原Worker assigned `/work/xui/.worktrees/w15-hy2-sudoku-native-2212`，当前detached clean于已交immutable2fbe593c；后续须实取PM明确的新冻结提交，具体SHA在#2211/#2212及下一指令发布。原Worker后续获明确新段时首状态核其本次独立三字段、实际 cwd/detached/HEAD/allowlist、自有 root HOME=/root、CODEX_HOME=/root/.codex 与自有认证、原 daemon/CLI 0.165.0、sol/high never/full、独立持久非空 turn/cwd 列表及 parent `PM15-2211`，区分已核/未核；随后给实际 fetch/read/integrate 版本回执。不得自行换 cwd、用 accepted 树、降级或另起 daemon。
 
 从 assigned `docs/README.md` 走唯一启动链、Worker route、本题任务及 PM15 current。完整适用正文为 PRODUCT 产品/部署/P0/身份/Save-Apply/B-A/TLS/硬边界，CONFIG_FIELDS C16.2/9.1/相关9.2，ARCHITECTURE 本题静态导出/唯一生成/依赖方向，PM15 [static-links](static-links.md#真provider与source) 的 source/身份/资格/URI/错误/页面、[xray-client-json](xray-client-json.md) 的 wire/映射/TLS、[all-clients-export](all-clients-export.md) 的完整组合/页面，以及 PM12 [hostname-binding](../../PM12/workers/hostname-binding.md) 的同 Frozen.Draft+Compiled/显式端点。新 native 增量只由本任务冻结，原 URI 矩阵不据此放宽。GITHUB/WORKFLOW 取实际创建、通信、交付及 Git 操作；交接触发再完整取适用交接节，不递归旧历史。
 
@@ -123,7 +101,7 @@ Worker 首完整证据必须逐项闭合：
 4. Push X 后只 Save Y：applied仍 X、saved_draft 完整 Y/unapplied；manual 明确端点保持；正常当前 Binding disabled 实际 blocked/null，恢复仅正常显式动作；Sudoku raw/Base64 unsupported/null；正常两 Client ZIP 同次 response/preview/Blob 内层原字节，混合 unsupported 全 ZIP null/完整诊断。
 5. 本题受影响 export/HTTP Go、改动 Dialog、TypeScript/正常 build 必要定向验证，原 VLESS/标准 HY2/GECKO 未改代码按已验版复用，只核本次受影响回归。本人实读 source/spec/完整 diff/材料/断言并署名；首次完整 checkpoint 报 PM，然后交提交、可复跑命令和准确剩余边界，不替 PM 独立验收。
 
-本地新隔离 proot/成熟 service-command bridge 足以核本题导出与正常 Save/Compile/Push/Agent/Core，不宣称宿主 systemd 或 Bootstrap 安装，不能改变最终 Docker/LAN/公网可部署产品目标。提供远端授权只取当前 USER_REQUIREMENTS，若确需使用先核现场单写者/SSH保护，本题暂不新增云/VM 写。Worker 334xx 与 PM 335xx 各自新 PID/监听/key，精确退出并记 cleanup；可只读复用本题 PM 新官方发行包并重新核 hash/version，不消费 accepted 私有依赖。
+本地新隔离 proot/成熟 service-command bridge 足以核本题导出与正常 Save/Compile/Push/Agent/Core，不宣称宿主 systemd 或 Bootstrap 安装，不能改变最终 Docker/LAN/公网可部署产品目标。提供远端授权只取当前 USER_REQUIREMENTS，若确需使用先核现场单写者/SSH保护，本题远端写仅按上方SUP明确的新精确段执行，普通已有资源/RuntimeDirectory不另增用户技术审批。Worker 334xx 与 PM 335xx 各自新 PID/监听/key，精确退出并记 cleanup；可只读复用本题 PM 新官方发行包并重新核 hash/version，不消费 accepted 私有依赖。
 
 ## 文档、报告、提交与保全
 

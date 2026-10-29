@@ -2,21 +2,13 @@
 
 ## 当前 HY2 Sudoku native #2211
 
-原native/source/身份/资格/同Blob和FinalMask完整能力按[唯一任务](workers/hy2-sudoku-native.md)冻结及已验版本复用；先前阅读与Acer/不同Willow结果不冒本任新验收。完整产品来源和必要差异保持：
+完整native/source/身份/资格/同Blob与FinalMask按[唯一任务](workers/hy2-sudoku-native.md)冻结及未变已验版复用。固定Xray5ca6f4b7/26.7.28的Sudoku声明/Build/config/conn_udp/table、3x-ui2730e4d的streamData/genHy及latest所需差异，沿原本人署名和固定版本读取记录保留，不冒本任新读或新的运行验收。十字段/alias/缺省null/实际ASCII-pattern/原值与原格式边界不改，不升级Core或移植整客户端默认系统。
 
-| 实际固定来源与完整所需单元 | 直接复用与必要差异 |
-|---|---|
-| Xray-core `5ca6f4b7d4dc20a881d4330e498892697627ec0c`：transport_finalmask.go Sudoku声明/Build、Mask/loader；sudoku/config.go、conn_udp.go、table.go | 同级单 UDP 两端相同构造；十字段/alias/真实 ASCII、表和 padding 消费语义，输出保未规范化原值，短/空 password 不套 Salamander 限制。不升级 Core 或引整体依赖。 |
-| 3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e`：json_service.go 完整 streamData/genHy，latest dropServerOnlyFinalMasks 所需函数 | 完整 native 层次与客户端同 mask 表达；不采全局合并/服务器 masquerade/猜 listen/新 UDPHop/default 系统。filter 不是 Sudoku。 |
-| 原 XUI PreparedEndpoint/hysteria2Query/GECKO format 分离/encodeXrayClient，F09/F07/HTTP/Dialogs 与原 FinalMask/Save/Compile/Push；只读 tools/hy2-gecko-proof 与所用 static-links-proof 单元 | 同次来源/历史成员/当前限制/同 Blob 保持；只增不能由标准 URI 表达的 Sudoku native，必要正常材料适配新 task 目录，必须实际走原 FinalMask 控件。 |
+本任3239实读原native派生入口、prepare初始化、生产BuildController/正常main/StartController/原polling，原bodyless test handler/typed trust wire/安全mapper、NodeSSHTester及固定三命令、shared manager/Run/Dial/ObserveHostKey、ResolveAuth/credential getter、HostKeyProvider/ReadSSHTrust/SaveHostKey/Confirm及Node.Update/trust失效完整直接单元。与原44 snapshot中的11份/actual entry逐字核hash，新增main/common/error/credential-get/DB等9份与clean5614提交相同，不把它们记作原44实际snapshot。所读来源/hash与安全原HTTP/停止库元数据在本题3239 actual-test-ssh-source-identity/additional-direct-sources及scope-checkpoint。
 
-本任3226本人完整核原native/agent-runtime派生与prepare初始化、生产BuildController/StartController/正常polling，UploadDeployment/Run/SFTP Upload、共享ConnectionManager/Dial/AuthResolver、HostKeyProvider/ReadSSHTrust/Node.Update/SaveHostKey及原test-ssh/四键confirm/fresh test完整直接单元。26原执行源/actual entry和新增19源与clean b103/最终212d相关版本已逐字核，来源/hash/原停止库安全事实在本题3226 scope-source-result-readonly.json。原binary stamp与采用源/hash分列，不作新运行声明。
+直接复用优先：原test-ssh/原shared manager和认证信任provider；原native/agent-runtime/prepare/RenderXrayUnit与成熟go-source的snapshot/diff/私有overlay/actual outer组织。拟只在下一私有Controller的单main.go映射中透明观察原NodeSSHTester返回，正常main/polling/HTTP行为与原error保持，只留同request_id的type/code/op/有限phase/数值cause，不渲染Error或泄露secret。它是已观察500缺失返回边界的最小材料提案，尚待SUP精确新段，无新Go overlay或构建run已执行；不复制生产tester/Controller，不改公开wire/owner/依赖/封存或预定生产修复。
 
-实际复用原生产上传与信任provider；必要材料差异仅在本题native接入已有正常改址信任流程。直接采用成熟tracked tools/verification/node-recovery.py:replacement 的test-ssh→原四键confirm→fresh test次序，只适配本次Node/原HTTP封装/远端公开key匹配，不引入其恢复/namespace或其它业务。原seed/正常credential-Node PATCH/RenderXrayUnit/Agent及Save-Push保持，不改生产信任或上传、依赖和公开wire。
-
-原3225保存的本地127.0.0.1:22 trust/改址后confirmed0/version2是真实前置缺项，不冒该Task底层cause。SUP3233明确后，Worker实读正常HTTP/provider并实际取版7530ef16，唯一native3226-r1采用clean5614/44完整source；本人核全部snapshot/entry-control及4真实SSH payload、实际build命令/正常assets-only SPA overlay与final immutable2fbe对应，原生产/prepare/依赖/wire/owner/封存不改，无Go overlay。
-
-本次五Go/SPA/init-reserve-before-SCP/原unit与原生初始Core/Agent成立，正常credential-Node PATCH后初test-ssh HTTP500/INTERNAL_ERROR，即停依赖，未confirm/fresh test/Save/Push/Task或snapshot，不推底层SSH原因。本人定向核原工具67499/actual outer实测exit1，五binary实际hash/go version-m字段（原路径首行另列）与source/stamp分列；真实三文件恢复/原机keys及保护、PID-runtime监听收清已独立核。首结果/control到界，checkpoint3238和3239交回SUP，本任只收尾发布，不追加诊断或第二run/完整Willow。准确实读/原始响应/控制与最终发布路由只取唯一任务/本题3226 first-checkpoint，旧3225和Go/准备失败的已证未知按固定f6e3b5c7/3214短包复用。
+原3226初test500/raw/request及controller日志无底层cause、未confirm/SavePushTask，原44源5614/immutable2fbe与actual工具exit1按3226 first-checkpoint签署版复用；本任fresh原机文件/keys/保护服务与PID-runtime监听收清已核，所有新旧before/node保留。旧3225 upload cause未知、3213父目录、3191 Go映像低层unknown分列；直接SCP不当生产Run/SFTP或test成功，不推旧因果。完整不同Willow/产品生命周期仍未通过，后续只按唯一任务和新一次首结果段推进。
 
 ## 已交 HY2 GECKO native #2208
 

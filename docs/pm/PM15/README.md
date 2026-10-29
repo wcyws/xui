@@ -7,15 +7,13 @@
 
 ## 当前 HY2 Sudoku native 完整能力 #2211
 
-稳定 integrating PM15-2211 已沿本题3226唯一result实际换绑为root01a186a9，parent稳定SUPERVISOR当前root01a1869a；旧PM准确末turn自然completed/全queue0、最终业务控制交清和精确archive complete已fresh核，decision3231已报告。原assigned/唯一branch、完整合同与精确路径只取[唯一任务](workers/hy2-sudoku-native.md)。本任三个字段唯一取原[#2211](https://github.com/wcyws/xui/issues/2211)及本题3226 request/work_interval。
+稳定integrating PM15-2211已沿本题3239唯一result实际换绑root01a186ed，直属稳定SUPERVISOR当前root01a186dc；原PM准确末turn01a186cd自然completed/error=null/全queue0、业务与现场控制交清和精确archive complete已fresh核，takeover decision3243已报告。原assigned/唯一branch保持；本任三字段唯一取原[#2211](https://github.com/wcyws/xui/issues/2211)及本题3239 request/work_interval，完整合同与逐文件逐字段allowlist只取[唯一任务](workers/hy2-sudoku-native.md)。
 
-本任三字段按原2211/3226 request保持，原真实upload-信任来源与最小前置经checkpoint3233/SUP精确决定，四current和独立Worker区间发布7530ef16；原Worker实际fetch/read/ff及本人可靠性/新turn配置-完整queue回执已独立核。唯一native3226-r1五Go/SPA/init-reserve-before-SCP/原RenderXrayUnit0、原生初始Core19566/Agent19583与RuntimeDirectory真实成立；正常credential-Node PATCH后初test-ssh HTTP500/INTERNAL_ERROR，即停依赖，未confirm/fresh test/Save/Push/Task-revision-receipt/snapshot。底层cause未记录，不解释旧3225 upload失败或更旧Go/父目录失败。
+3238 native3226-r1的原生初始Core/Agent成立，正常credential-Node PATCH后唯一bodyless test-ssh HTTP500/INTERNAL_ERROR，未confirm/fresh test/Save/Push/Task；底层cause未知。44源5614/immutable2fbe及原工具exit1按签署版复用，本任定向核实际entry与11份snapshot/当前源码一致、追加9份直接来源与clean5614一致。原三文件确已恢复，本任fresh独立原机核原文件/keys/保护602-608-637与22/80/443保持、两原unit inactive-disabled，本题PID/runtime/监听全释，新旧root/before/node保留；原25本地PID全无。原Worker准确末turn01a186c2自然completed/全queue0，仍未accepted/归档，不重建或补release。
 
-执行前clean5614/44源及actual entry-control-4SSH payload与immutable2fbe已本人独立核，原生产/prepare/依赖/wire/owner/封存不改，无Go overlay；原outer/tool67499实测exit1与binary stamp/实际hash分列。真实停本题服务、三文件按before恢复并daemon-reload，本人独立原机核keys/保护602-608-637与80-443-22保持，25本地PID/本题remote PID/runtime三对象/监听全释，新旧root/before/node全保留。唯一原Worker准确末turn01a186c2自然completed/queue0、3236已核handle而未accepted/归档，不补release或重建。
+当前只读来源判断已核：原HTTP→原NodeSSHTester→shared manager/持久Node-SecretCodec-host trust，安全500不区分底层分支。最小提案保持原native真实条件，仅私有Controller单Go透明观察返回错误，至第一次新test及控制即交回，不confirm/Save/Push/Task；精确路径/复用差异/单写者/保全恢复在本题3239 scope-checkpoint。尚待SUP明确精确一次新段，未构建准备/派运行；旧3233许可已消费。普通技术与已有资源自主，不预定生产修复/升级，不从500补旧3225 upload/3213父目录/3191 Go未知因果。
 
-首结果/control checkpoint3238和同任务交回3239已登记。本任收益已兑现且无在途写者需续接，当前只完成原current/2211-2212/材料发布和最终交清，不新增SSH诊断/返修、第二构建run/Push、旧Task、完整Willow/accept/merge；下一由直属SUP复议唯一原任务最小接续。准确原件、发布及下一接续点只取唯一任务/本题3226 first-checkpoint，旧3225按固定f6e3b5c7与3214短包路由保留，不逐代复制历史。
-
-完整十字段/alias/null/实际ASCII-pattern/原值、同Frozen.Draft端点与历史final/member、当前Binding/B-A/runtime、manual/hostname/明确port、raw/Base64 unsupported-null/native URI-null与同次ZIP零partial保持。可靠不同Willow亲验、同一产品PR/review/merge、精确领域/current/catalog/API/Reference和Worker资源收口仍未完；Acer/短绿/受干扰Willow不替终验。最终Docker/LAN/public目标及全部本题与2208/2204/2201树/branch/DB-key/input/expected/seals/成功失败run、c002/PM17六refs/旧CF-DD/old-stack.bundle/指定heads和正常Agent-Core原址保全，不清refs/objects/gc.log或因archive删除。
+完整十字段/alias/null/实际ASCII-pattern/原值、同Frozen.Draft端点与历史final/member、当前Binding/B-A/runtime、明确端点/格式零partial保持。可靠不同Willow亲验、同产品PR/review/merge、精确领域/current/catalog/API/Reference和Worker资源收口仍未完；Acer/短绿/受干扰Willow不替终验。准确首结果及旧已消费区间只取唯一任务/3226 first-checkpoint最终必要差量与固定版本，不递归历代包；最终Docker/LAN/public及全部指定树/refs/DB-key/input/expected/seals/成功失败/正常Agent-Core保全保持。
 
 ## 逐入口监测的原导出消费者 #2056
 
