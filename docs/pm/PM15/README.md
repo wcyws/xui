@@ -9,11 +9,11 @@
 
 唯一integrating PM15-2211已沿SUP本题pm-handoff3180唯一result实际接管，直属稳定SUPERVISOR；原PM自然completed/全queue0/控制交清与精确archive complete、接管decision3183及本任三字段取原[#2211](https://github.com/wcyws/xui/issues/2211)/消息箱，不为身份另开PR。原assigned和唯一产品branch保持；完整行为、精确路径和独立输入只取[唯一任务](workers/hy2-sudoku-native.md)，不因区间或换任缩减。
 
-3179已核原Task binding位置为GetLoadedCore在manifest解码前，但原Go实际返回/字节和wrapped cause未记录；9对proxy/native、旧短绿与Agent stamp差异不解释根因。首scope checkpoint3184已获SUP指令sup3181-go-source3184-one-run明确：原proof目录仅新增go-source.mjs、README说明及Worker署名；两份私有Go build overlay取Output实际来源和Apply request_id/error，生产工作树/wire/owner/依赖/封存不改，私有Agent编译差异如实保全。精确两键映射、字段/关联、前提及Worker独立三字段只在唯一任务，不新增监测框架。
+3184精确范围已执行唯一go3180-r1，材料267790f2仅新增go-source.mjs/README/Worker署名；恰两键私有Agent编译overlay保原Output/Apply语义，生产源/wire/owner/依赖/封存未改，编译差异完整保全。PM已独立核源码/差量/hash、原Go三事件/新Task/控制：正常Save/一次Push后新Task仍failed/binding/0；Go实际GetUnit子命令返回signal: aborted (core dumped)、stdout0和32byte stderr，原wrapped error与唯一Apply request精确对应。该子PID无proxy记录，不能对应native，实际子映像/abort所在层和PRoot/生产根因仍unknown，不借其他八对成功补配，也不把新来源补成旧cause。
 
-原W15-2212/#2212的3165首结果区间已到界，准确completed/error=null/全queue0、未accepted/暂停与32PID/监听全释已由PM核；由PM沿原Role管理必要唯一同任务继任、实际fetch/read/integrate本冻结版，不自动续跑或重用旧result/指令。只一次新go3180-r1，正常新DB/key/Save/一次Push至首Task终态或原超时立即cleanup，首前置失败unknown即停。PM独立核首真实结果/控制checkpoint交SUP；无第二run/六轮并发/旧Task重放/完整Willow/accept/merge。实际创建/换绑/取版事实取[#2212](https://github.com/wcyws/xui/issues/2212)，未发生不预写成功。
+唯一W15-2212在3186/3187实际同任务接管并取版3cfb2428后交decision3189，准确末turn自然completed/error=null/全queue0，PM核33PID和相关监听全释；未accepted/归档。outer实测close0仅观测/cleanup，不是Task成功，无Core/成功Apply/confirmed或六轮组合。精确新旧事实、原三字段和下一接续只取[#2211](https://github.com/wcyws/xui/issues/2211)、[#2212](https://github.com/wcyws/xui/issues/2212)和[唯一任务](workers/hy2-sudoku-native.md)。
 
-Acer r4/3125只是首集成；不同Willow r2的正常完整字节/source/ZIP受11segfault/8ptrace/10Core start/8recovery干扰，整体终验仍未可靠通过。r1缺执行入口全文/r2外层OS exit未独立读回保持，不事后补旧cause。可靠不同Willow、同一产品PR/review/merge、精确领域/current/catalog/API/Reference及Worker/资源收口均未完，后段由SUP按首结果复议。本地bridge不证明宿主systemd/Bootstrap，最终Docker/LAN/public保持。
+本任首结果/控制终点已到，无持续窗口或在途写者必须本任接住，PM按三依据安全交回，由直属SUP复议最小必要来源/执行条件，不扩段追查abort/第二run/旧Task重放/完整Willow/accept/产品merge。Acer首集成、旧短绿及受11segfault/8ptrace/10Core start/8recovery干扰的Willow都不替可靠终验；旧r1自源码/r2外层exit缺口保持。完整不同Willow、同一产品PR/review/merge、精确领域/current/catalog/API/Reference及Worker资源收口仍未完，本地bridge不证明宿主systemd/Bootstrap，最终Docker/LAN/public保持。
 
 原[#2208 GECKO](workers/hy2-gecko-native.md)/PR2210已merged，PM15-2208/W15-2209已accepted/archive，按未变版复用；2204/2201等全部旧新树/branch/DB-key/input/expected/seals/成功失败run、c002锁refs、PM17六refs、旧CF-DD/old-stack.bundle/指定heads和正常Agent-Core原址保全，不消费accepted私料、不复制秘密或清objects/refs/gc.log，不因archive删除。
 

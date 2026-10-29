@@ -4,6 +4,8 @@
 
 原root迁移/3172接管已完成，本次PM3180实际换绑与前任精确archive complete/decision3183已核；准确身份、原三字段和控制取原Issue/消息箱。3179已证原GetLoadedCore binding前置，原Go实际返回/字节和wrapped cause缺记录，不从9对proxy/native推成功或猜原因，不倒填r1缺自源码/r2外层OS exit缺口。
 
-3184精确方案获SUP明确：新go-source.mjs直接派生原agent-runtime，只有私有Agent编译映射runtime_status.go/apply_handler.go两份观测副本，原生产文件/公开wire/owner/依赖/封存保持，私有编译差异如实保全。唯一原Worker3165已到界/自然completed全queue0/32PID监听全释，PM按DELIVERY管理必要同任务继任和独立新区间，不自动续跑/重放/复用旧result。执行者实际fetch/read/integrate本次合同；只一次go3180-r1正常Save/一次Push首Task终态或原超时后cleanup，首前置失败unknown即交回。PM独立核第一份Go实际来源/请求对应与控制checkpoint交SUP复议，不追加第二run/六轮并发/完整Willow/accept/merge。
+3184获准的唯一go3180-r1已到首结果/控制。两键私有Go overlay/完整源与差量保全，生产源/wire/owner/依赖/封存未改，材料提交267790f2在同产品branch集成。新Task failed/binding/0；同Agent/唯一Apply request与实际GetUnit的Go stdout0、SIGABRT/32byte stderr及原wrapped error对应，但该子PID无proxy记录，native对应/实际映像与更低根因unknown。outer实测close0仅观测/cleanup，不是产品成功；无Core/成功Apply/confirmed/六轮，33PID与监听全释。
+
+唯一Worker3186/3187已实际接管/取版并交3189，准确自然completed全queue0，未accepted/归档。PM已独立核第一份源码-字节-error-request和控制，原三字段终点到界，选择/管理/核来源的连续性收益已兑现，无在途控制须本人续接；只交checkpoint与原任务/current/控制，由SUP复议下一必要来源/执行条件并安排同任务接续，不追加run/探针/依赖/生产修复或完整Willow/accept/merge。完整合同和所有已证/未证原样保留，新结果不恢复旧cause。
 
 Acer首集成、旧短材料与受11segfault/8ptrace/10Core start/8recovery干扰的Willow r2都不替可靠终验；完整不同Willow、同一产品PR/review/merge、精确领域/current/catalog/API/Reference及Worker/资源收口仍未完。本题及2208/2204/2201所有树branch/DB-key/input/expected/seals/成功失败run、c002/PM17六refs/旧CF-DD/old-stack.bundle/指定heads/正常Agent-Core原址保全，不清refs/objects/gc.log或因archive删除，最终Docker/LAN/public保持。

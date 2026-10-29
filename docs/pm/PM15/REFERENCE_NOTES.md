@@ -12,7 +12,9 @@
 
 本次3184私有Go来源由PM本人完整读当前GetLoadedCore、runtime_status.Output、ApplyService、ApplyHandler、安全commandError与RunAgent/trafficRuntime实际Apply/owner接续，以及原agent-runtime全文、run service/proxy/native server/SPA、prepare init/node-init/真实SSH-SFTP-CLI单元。直接复用原入口与真实owner，不增加context传播/全局request状态、provider、依赖或生产wire字段。固定官方Core26.7.28/5ca6f4b7及系统PRoot保持，不以版本差异预定升级。
 
-本机Go1.25.0的`os/exec/exec.go:Output`与`cmd/go/alldocs.go:-overlay`已实读，并定向查询[官方Output](https://pkg.go.dev/os/exec#Cmd.Output)及[官方build flags](https://pkg.go.dev/cmd/go#hdr-Compile_packages_and_dependencies)。本次只给私有Agent构建映射runtime_status.go/apply_handler.go的观测副本，保原Output返回/Apply控制流和公开安全投影；原生产文件只读、二进制确有观测差异，完整新源/差量/命令/stamp先保全。新run的实际Go字节/err/子PID/调用栈与唯一Apply request必须准确对应，不以proxy响应代Go接收，不从新来源恢复旧cause。精确范围及一次首结果停止点只取唯一任务；单次绿不解释原Willow干扰。
+本机Go1.25.0的`os/exec/exec.go:Output`与`cmd/go/alldocs.go:-overlay`已实读，并定向查询[官方Output](https://pkg.go.dev/os/exec#Cmd.Output)及[官方build flags](https://pkg.go.dev/cmd/go#hdr-Compile_packages_and_dependencies)。本次执行唯一go3180-r1，只给私有Agent编译映射runtime_status.go/apply_handler.go两副本；原返回/Apply控制流和公开安全投影保持，完整新源/差量/命令和实际stamp保全。材料267790f2、新go-source入口e55dfcb1与执行前snapshot一致；原生产源只读，不能因stamp=a8/modified=false冒称私有编译内容无改。
+
+PM已核新Task同Agent/唯一Apply request与实际GetUnit的Go返回：stdout0、ExitError SIGABRT/32byte stderr及原wrapped error；该子PID无proxy记录，不从其他native成功或近似时间补配，实际映像/abort所在层和PRoot/生产根因仍unknown。此来源只属新run，不补旧Task cause，不证明旧Willow已可靠。首结果/控制到界即交SUP复议，无新run/更低层诊断或升级决定；完整语义/精确证据入口只取唯一任务及原Issue。
 
 ## 已交 HY2 GECKO native #2208
 

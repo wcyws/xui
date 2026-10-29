@@ -8,13 +8,21 @@
 
 当前稳定 PM15-2211 已沿 SUP 本题 `pm-handoff3180/next-pm-result.json` 实际换绑为 root01a185d9，直属稳定 SUPERVISOR 当前 root01a185cd；前任准确自然 completed/error=null/全queue0、业务/Issue/Worker/runtime写入交清和精确archive complete已由本人fresh核，接管decision3183。最近sol/max never/full、独立持久非fork/真实非空首turn/cwd列表及fresh原#2211三字段一致已核；精确会话/原请求与控制只取原Issue/消息箱和同包successor-understanding.md、finish-handoff-result.json，不为身份另开PR。完整产品/唯一branch/旧已完成迁移与3172接管保持。
 
-唯一未收口W15-2212仍原#2212/assigned detached，3165已在首结果3171到界，原3123/3135未accepted。PM核原三指令accepted/handled、准确末turn自然completed/error=null/全queue0、paused0/未accepted及32PID/精确root进程/相关监听全释，无持续窗口或写入须原会话接住。新的有界观测按DELIVERY由PM管理唯一同任务继任，原Role/Issue/树/产品branch不重建，不复用3165已完成result、不重放旧repair；SUP不联系/创建/验收Worker。实际新ID、发布版本和换绑以原#2212/本次唯一创建结果为准，未创建不预写成功。
+唯一未收口W15-2212已在3186唯一同任务继任/3187接管后实际绑定root01a185e7，parent仍PM15-2211，旧01a18598精确archive complete。新任独立完整startup/自有root/sol-high never-full/持久非fork/真实首turn与cwd/fresh2212三字段及3cfb2428实取集成由PM核；本任结果decision3189已交，准确末turn01a185e7-83e6自然completed/error=null、全部queue0，原stop指令accepted/handled，无在途业务写入。原3123/3135及当前Worker未accepted/归档，不因首来源材料收口冒产品验收。
 
-3179原来源结论按版本复用：原Task5e40ec64f58c2d318be9cffe61e73c25仍failed/binding/0、SSH1/receipt false，ApplyService.GetLoadedCore在manifest解码前失败；原Go真正返回/字节和wrapped cause没有记录，公开安全wire有意不含cause。9对native/proxy不证明Go接收/解析成功；Agent内嵌stamp=a8而相关Node/contracts至c31无差量，差异保留不猜因果。原r1缺执行时新入口全文、r2外层OS exit未独立读回均不倒填；没有成功Apply/Core/confirmed或该入口snapshot-health并发。Acer首集成、短绿及受11segfault/8ptrace/10Core start/8recovery干扰的Willow均不替可靠终验。
+### 本次首Go来源结果与交回
+
+3184精确范围只执行一次go3180-r1。新Task b87ea02dcd730fe23e4f42c6132e41eb仍failed/binding/0、SSH1/receipt false；正常SPA/Controller/Save200/一次Push202和真实SSH-SFTP-CLI-UDS到达。执行前HEAD3cfb2428、完整源/差量/manifest已保存；入口e55dfcb1与immutable材料提交267790f2108f17efc97d42d749979099ada12aec逐字节一致，只有go-source.mjs/README/Worker署名。PM独立核19份原源及生成物hash、恰两键overlay、真实构建命令、原Go事件/Task与控制，原生产文件/公开wire/owner/依赖/封存未改，私有Agent编译确有两处观测差异。
+
+同Agent3399551的唯一Apply begin/end与新receipt request_id xnode-1793248328681965088精确对应；实际ApplyService.Apply→GetLoadedCore→Output栈上第一条busctl GetUnit子3399604，Go收到stdout0、*exec.ExitError的signal: aborted (core dumped)、32byte stderr `double free or corruption (out)`，wrapped error沿binding原样返回。该子PID没有proxy begin/response，不能对应native；其他八对成功响应不得替代，实际子映像/abort所在层及生产/PRoot根因仍未知。新来源只说明本次，不重建旧Task5e40ec的cause；3179已证缺字段、旧r1缺执行入口全文/旧r2外层OS exit缺口保持。
+
+本次outer实测close0/signal=null和工具session33000/实测exit0仅表示观测与cleanup完成，不是Task成功。私有Agent内嵌stamp仍a8d392ae/modified=false，另记实际二进制hash/两份overlay，不用stamp冒认编译内容未改。Core未启动，无成功Apply/confirmed/六轮并发；PMfresh33记录PID全无、精确root进程和相关TCP-UDP/UDS监听全释，未第二run或追查abort。
+
+本任PM首真实结果/控制终点已到：本人选择两键来源、管理唯一Worker、把实际新Task/Go字节-error-请求与原源码对齐的连续性收益已兑现；当前完整合同/owner/区间/已证未证及控制仍准确，无持续窗口或在途写者必须本任接住。下一层来源仍unknown，进一步执行需直属SUP明确新有界段，完整目标未完不构成本任扩段依据。PM只完成首checkpoint、原Issue/current/控制和安全交回，不诊断新层、追加入口/第二run/完整Willow/accept或产品merge。下一接续点是以本次真实GetUnit子命令失败和缺少proxy对应为依据，判断最小必要来源/执行条件，不预定升级/生产修复或拿短绿直接Willow。完整可靠不同Willow、同一产品PR/review/merge、领域/current/catalog/API/Reference及Worker/资源收口仍未完。
 
 ### 本次3184最小私有Go来源合同
 
-SUP已全文核PM首scope checkpoint3184，并以 `pm-handoff3180/supervisor-scope-decision.md` 和指令 `sup3181-go-source3184-one-run` 明确以下精确范围；本段仍在原PM3180三字段内，仅到首新结果/控制checkpoint即交SUP复议。普通技术由执行者理解后直接复用，不是用户审批事项。
+以下保全本次已执行合同与原三字段；区间已在首失败/unknown结束，不授权追加执行。SUP已全文核PM首scope checkpoint3184，并以 `pm-handoff3180/supervisor-scope-decision.md` 和指令 `sup3181-go-source3184-one-run` 明确以下精确范围；本段仍在原PM3180三字段内，仅到首新结果/控制checkpoint即交SUP复议。普通技术由执行者理解后直接复用，不是用户审批事项。
 
 Worker tracked写入只有：新增 `tools/hy2-sudoku-proof/go-source.mjs`；修改同目录`README.md`仅说明此入口；本任务末尾追加本人真实署名。原agent-runtime.mjs/run.mjs/prepare.go、Node/HTTP等生产文件与其他材料只读。PM单写本冻结节及README本题/PLAN/REFERENCE_NOTES本题，提交同一产品branch并让执行者实际fetch/read/integrate。完整产品allowlist留作后段权限，本次不得借其展开额外实验。
 
