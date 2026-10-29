@@ -26,7 +26,7 @@
 
 本次native3247-r1于10:39:55.493Z已正式启动一次，五Go/TS-SPA/local prepare.init及remote reserve各一次/status0，唯一段已经消费。Worker现成材料提交212c86b33511e7e0ea3dcc7c308e9f3f0404bf90/detached原址保留，包含本次源/材料及本人署名，尚未本PM产品审验或集成。原工具session46958/初chunk6c1d9b、outer3975360/entry3975408，停止新增纠正pm15-2211-manual-capi-safe-return accepted/steer同turn、ack3259；已报告仅原upload-binaries SCP3975804/SSH3975805仍在途，Worker只将entry置T阻下一依赖，未强行中断上传/远端脚本或并发恢复。remote newroot/before已reserve、三原文件未initial替换，未node-init/本题Core-Agent/Controller/credential-Node PATCH/test HTTP/原返回观察、confirm/Save/Push/Task；没有新HTTP结果或恢复成功可签。
 
-准确实际终态、原OS退出/工具close、最新turn/全queue和最终资源控制以本题3247 manual-capi-control.md及必要JSON原位更新为准，本段只保存手动停令及已发生边界，不冒未来全清。原Worker仍为已发执行唯一控制者，PM仍协调安全返回至明确交清；capi新SUP可先接SUP职责，未交清的具体控制按原链转交，不以active/归档未完阻塞全部接管。SCP原请求unknown沿原ID/工具查，不重放/新run；没有initial替换则只读核，不stop原unit或重写未改文件。原三文件/keys/保护身份及22/80/443、canonical runtime对象和本题进程监听须最终按真实变更核清；新旧root/before/node与原件保留。原PM对应当前安全返回turn的执行权交回另行签署，不能由旧自然completed记录推定。
+准确实际终态、原OS退出/工具close、最新turn/全queue和最终资源控制以本题3247 manual-capi-control.md及必要JSON原位更新为准，本段只保存手动停令及已发生边界，不冒未来全清。原Worker准确末turn01a1873a已自然completed/error=null、完整queue空，decision3265将未清原SCP/SSH、暂停entry和原wrapper/tool明确交PM；PM现承接唯一安全控制，不再唤醒Worker补turn，资源尚未全清；capi新SUP可先接SUP职责，未交清的具体控制按原链转交，不以active/归档未完阻塞全部接管。SCP原请求unknown沿原ID/工具查，不重放/新run；没有initial替换则只读核，不stop原unit或重写未改文件。原三文件/keys/保护身份及22/80/443、canonical runtime对象和本题进程监听须最终按真实变更核清；新旧root/before/node与原件保留。原PM对应当前安全返回turn的执行权交回另行签署，不能由旧自然completed记录推定。
 
 下面PM3247/WorkerSUP3248的三字段及03f冻结内容按原签署版本保存，**当前仅供交接取证，手动停令覆盖未执行动作，不作新业务或迁移后重跑许可**。
 

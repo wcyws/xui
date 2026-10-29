@@ -9,7 +9,7 @@
 
 稳定 integrating PM15-2211 已沿本题 `pm-handoff3247/next-pm-result.json` 实际换绑独立 root01a1871f-a4d4-7c01-8018-7d1537801af7，直属稳定 SUPERVISOR 当前 root01a1870f-6569-7013-9628-b3bffe8914b2；旧 PM 准确末 turn 自然 completed/error=null/全queue0、业务交清及精确 archive complete 已 fresh 核，takeover-complete 3251 已报告。assigned/唯一产品 branch 保持。本任三字段只取 fresh [#2211](https://github.com/wcyws/xui/issues/2211) 与本题3247 request.work_interval，完整合同/逐文件逐字段 allowlist 只在[唯一任务](workers/hy2-sudoku-native.md)。
 
-用户最新要求“请安全交接, 我手动交接给capi用户”，SUP以`sup3248-manual-capi-safe-return`覆盖原一次段的尚未启动部分；PM手动迁移decision3258已登记，旧账号停止新增业务/构建准备/run、补验收及扩段，不创建继任或accept。唯一原Worker仍由本PM协调已发`pm15-2211-native3247-one-run`的安全返回，新capi SUP按原链管理PM/Worker继任，运行归档与业务验收分别取证。
+用户最新要求“请安全交接, 我手动交接给capi用户”，SUP以`sup3248-manual-capi-safe-return`覆盖原一次段的尚未启动部分；PM手动迁移decision3258已登记，旧账号停止新增业务/构建准备/run、补验收及扩段，不创建继任或accept。原Worker准确末turn01a1873a已自然completed/error=null/全queue0，decision3265将未清原进程明确交PM；PM现唯一管理原上传/暂停调度/原工具的安全收尾，不再唤醒Worker补turn，新capi SUP按原链管理PM/Worker继任，运行归档与业务验收分别取证。
 
 本次native3247-r1已在停令前正式开始，五Go/TS-SPA/local-init及remote reserve各一次/status0，唯一段已消费。原工具46958/outer-entry与上传SCP的准确在途、真实OS终态和控制交清只取本题3247 `manual-capi-control.md`及原Worker `native3247-r1-source/native3247-r1`，未initial/三文件替换/本题Core-Agent/Controller/test HTTP，不能冒新HTTP结果、观测或恢复通过。PM仍负责未交清控制，不能用active或归档未完阻塞新SUP全部接管；也不能提前签本题全清。已发生材料提交212c86b3/detached保原树，尚未产品审验或集成；原四current/独立Worker区间冻结03f按版本保留，不当迁移后新运行许可。
 
