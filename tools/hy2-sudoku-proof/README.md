@@ -129,3 +129,40 @@ reproduced the original SIGSEGV, or cleared Willow. Both failed roots and all
 original records remain preserved. The bounded first result was returned to
 PM; obtain the next interval before another execution, without replaying the
 failed Task or inferring success from build/CLI/runner exit alone.
+
+The PM3184 private Go-source observation is limited to one new attempt:
+
+```sh
+node tools/hy2-sudoku-proof/go-source.mjs .local/hy2-sudoku-native/go3180-r1
+```
+
+It derives a private `go3180-r1-source/agent-entry.mjs` from the unchanged
+Agent intake. Only the Agent build uses a two-key Go overlay: full private
+copies of `runtime_status.go` and `apply_handler.go`. They record the actual
+`Cmd.Output` bytes (Base64), error/unwrap/ExitError stderr, child PID/process
+state/context error/stack, and the original Apply request ID, failure phase
+and returned wrapped error. Production files, public safe wire, original
+Output returns, Apply semantics and the one-second owner remain unchanged;
+the private Agent's compiled content does contain these observation changes.
+
+Before execution, `go3180-r1-source/` saves complete original and derived
+sources, diffs, exact overlay, HEAD/dirty state, versions, Core hashes and
+commands in its manifest. `outer-exit.json` records the entry's actual close
+status/signal/PID/times; the invoking operator also retains the tool session
+and observed outer command exit. Existing source/run directories stop the
+attempt. Dependencies must already exist; this entry installs nothing.
+
+Normal new DB/key, Save, one Push and real SSH/SFTP/CLI/UDS are reused. The
+first terminal Task is saved in full, followed immediately by original
+cleanup, including when the Task failed. There are no subsequent six RPC
+rounds. Any build/start/control failure or unknown ends this attempt; do not
+repair and rerun it. Preserve source/run originals, extract Go events into
+`go-source-events.jsonl`, and save `first-go-result.json` and exact final
+control in the run directory.
+
+Association requires the same Agent PID, the sole Apply begin/end window,
+the exact ApplyService/GetLoadedCore stack and the receipt's exact request
+ID. Match Go child PID to proxy PID and the complete serial native/proxy
+sequence and bytes; missing or ambiguous evidence remains unknown. These
+observations describe only this new run, cannot reconstruct old causes or
+clear intermittent Willow interference, and are excluded from release builds.
