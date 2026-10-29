@@ -113,8 +113,19 @@ logs. It neither disables collection nor forces or fabricates recovery.
 The first root migration attempt stopped before Save/Push: its Controller
 was built without the normal SPA overlay and exited with a missing embedded
 `index.html`. Agent ran but had no current policy, Core or confirmed window.
-The overlay build above is the narrow correction from `run.mjs`; only syntax
-was checked after that correction. This entry has **not** yet demonstrated
-the intended real-Agent combination, reproduced the original SIGSEGV, or
-cleared Willow. Keep the failed root and obtain the next interval from PM
-before another execution; do not infer success from CLI/runner exit alone.
+The narrow overlay correction from `run.mjs` was then executed once in a new
+root. Normal SPA/Controller, HTTP Save and Push submission, and the original
+SSH/SFTP/CLI/socket transport succeeded. The original Push Task failed at
+`binding`, before a Core start, successful Apply, confirmation or the intended
+snapshot/health overlap. Its safe receipt does not expose the underlying
+GetLoadedCore cause; nine native/proxy response pairs do not explain it.
+The second run saved its exact entry source and manifest before execution;
+its outer OS exit was not independently read back because the initial tool
+session ID was not retained. Preserve that gap and the first run's missing
+self-source; neither is reconstructed from later source or another run.
+
+This entry has **not** demonstrated the intended real-Agent combination,
+reproduced the original SIGSEGV, or cleared Willow. Both failed roots and all
+original records remain preserved. The bounded first result was returned to
+PM; obtain the next interval before another execution, without replaying the
+failed Task or inferring success from build/CLI/runner exit alone.
