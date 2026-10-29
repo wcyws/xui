@@ -7,15 +7,13 @@
 
 ## 当前 HY2 Sudoku native 完整能力 #2211
 
-稳定integrating PM15-2211已沿本题3239唯一result实际换绑root01a186ed，直属稳定SUPERVISOR当前root01a186dc；原PM准确末turn01a186cd自然completed/error=null/全queue0、业务与现场控制交清和精确archive complete已fresh核，takeover decision3243已报告。原assigned/唯一branch保持；本任三字段唯一取原[#2211](https://github.com/wcyws/xui/issues/2211)及本题3239 request/work_interval，完整合同与逐文件逐字段allowlist只取[唯一任务](workers/hy2-sudoku-native.md)。
+稳定 integrating PM15-2211 已沿本题 `pm-handoff3247/next-pm-result.json` 实际换绑独立 root01a1871f-a4d4-7c01-8018-7d1537801af7，直属稳定 SUPERVISOR 当前 root01a1870f-6569-7013-9628-b3bffe8914b2；旧 PM 准确末 turn 自然 completed/error=null/全queue0、业务交清及精确 archive complete 已 fresh 核，takeover-complete 3251 已报告。assigned/唯一产品 branch 保持。本任三字段只取 fresh [#2211](https://github.com/wcyws/xui/issues/2211) 与本题3247 request.work_interval，完整合同/逐文件逐字段 allowlist 只在[唯一任务](workers/hy2-sudoku-native.md)。
 
-3238 native3226-r1的原生初始Core/Agent成立，正常credential-Node PATCH后唯一bodyless test-ssh HTTP500/INTERNAL_ERROR，未confirm/fresh test/Save/Push/Task；底层cause未知。44源5614/immutable2fbe及原工具exit1按签署版复用，本任定向核实际entry与11份snapshot/当前源码一致、追加9份直接来源与clean5614一致。原三文件确已恢复，本任fresh独立原机核原文件/keys/保护602-608-637与22/80/443保持、两原unit inactive-disabled，本题PID/runtime/监听全释，新旧root/before/node保留；原25本地PID全无。原Worker准确末turn01a186c2自然completed/全queue0，仍未accepted/归档，不重建或补release。
+本任先核 normal HTTP 实际 producer、观测关联必要性和原 test-ssh 完整来源条件，再给 SUP 精确最小 checkpoint。已证响应 ID 在 tester 返回后生成；原 handler 返回保原 cause，而 ServeHTTP 随后丢弃错误。拟只在这一既有返回点用本次私有 Controller overlay 观察一次，直接读已生成的 header ID；不注入 context、不另包 tester、不改 HTTP wire/生产源。**这只是待 SUP 明确的范围提案，尚无新 Worker 区间或运行许可**；旧 scope/sup3240-native3239-r1-once 已撤销，未发布草稿不生效。SUP 明确一次段后才由本人管理唯一原 Worker 到首新结果/control，任何首失败/unknown 即停依赖复议。
 
-本任派前发现必要关联条件未成立：normal main/HTTP/router不生产request ID context，原response ID在tester返回后生成；此前把helper存在当producer已接入的解释已撤销。相同context单层tester观察不能直接取得该响应ID，原scope方案不得执行。SUP接收decision3247反证并以sup3240-stop3247-handback撤销依赖，自身交回3248由后继稳定SUP承接。唯一新run未消耗，Worker新区间只是未发布未生效草稿，原2212仍已消费3233；无新send/turn/构建准备/Go overlay/remote写，不能冒新测试或恢复成功。
+原3238 native3226-r1 只证原生初始 Core-Agent、正常 credential/Node PATCH 后唯一 test-ssh HTTP500/INTERNAL_ERROR；未 confirm/fresh test/Save/Push/Task，底层 cause unknown。44源 clean5614/immutable2fbe 与原工具 exit1、真实三文件恢复按3226 first-checkpoint签署版复用；3239 派前关联反证不补旧 cause。本人本次 fresh 只读原机核原文件/keys/保护602-608-637及22/80/443保持，两原 unit inactive-disabled、本题 PID/runtime/监听全释，旧新 root/before/node保全；原25本地PID全无。原 Worker 准确末 turn01a186c2 completed/error=null/全queue0、detached clean2fbe，未 accepted/归档，不重建或补 release。
 
-本人现仅完成四current/2211-2212准确纠正与最终交清后自然返回，不追加诊断/替代设计/派工/run/accept/merge。准确首结果、反证/三依据、最终发布和下一接续点只取本题3239 first-checkpoint及request-id-source-stop/final-control；原scope-checkpoint保当时方案，不再作可执行许可。下一接管SUP安排唯一同任务PM，原Worker/assigned/唯一branch与完整目标保持，实际换绑才handle3247。
-
-完整十字段/alias/null/实际ASCII-pattern/原值、同Frozen.Draft端点与历史final/member、当前Binding/B-A/runtime、明确端点/格式零partial保持。可靠不同Willow亲验、同产品PR/review/merge、精确领域/current/catalog/API/Reference和Worker资源收口仍未完；Acer/短绿/受干扰Willow不替终验。准确首结果及旧已消费区间只取唯一任务/3226 first-checkpoint最终必要差量与固定版本，不递归历代包；最终Docker/LAN/public及全部指定树/refs/DB-key/input/expected/seals/成功失败/正常Agent-Core保全保持。
+完整十字段/alias/null/实际ASCII-pattern/原值、同 Frozen.Draft 端点与历史 final/member、当前 Binding/B-A/runtime、明确端点及格式零 partial 保持。可靠不同 Willow 亲验、同产品 PR/review/merge、精确领域/current/catalog/API/Reference 和 Worker/资源收口仍未完。旧3225 upload/0、3213父目录、3191 Go映像低层unknown各保原边界；所有指定树/refs/DB-key/input/expected/seals/run及正常 Agent-Core 原址保全，最终 Docker/LAN/public 目标保持。
 
 ## 逐入口监测的原导出消费者 #2056
 

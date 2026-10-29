@@ -2,15 +2,13 @@
 
 ## 当前 HY2 Sudoku native #2211
 
-完整native/source/身份/资格/同Blob与FinalMask按[唯一任务](workers/hy2-sudoku-native.md)冻结及未变已验版复用。固定Xray5ca6f4b7/26.7.28的Sudoku声明/Build/config/conn_udp/table、3x-ui2730e4d的streamData/genHy及latest所需差异，沿原本人署名和固定版本读取记录保留，不冒本任新读或新的运行验收。十字段/alias/缺省null/实际ASCII-pattern/原值与原格式边界不改，不升级Core或移植整客户端默认系统。
+完整native/source/身份/资格/同Blob及FinalMask合同取[唯一任务](workers/hy2-sudoku-native.md)。固定Xray5ca6f4b7/26.7.28 Sudoku声明/Build/config/conn_udp/table、3x-ui2730e4d streamData/genHy及latest必要差异沿原本人署名/签署版本复用，不冒本任新Reference实读或运行验收；十字段/alias/缺省null/实际ASCII-pattern/原值及原URI边界不变，不升级Core。
 
-本任3239实读原native派生入口、prepare初始化、生产BuildController/正常main/StartController/原polling，原bodyless test handler/typed trust wire/安全mapper、NodeSSHTester及固定三命令、shared manager/Run/Dial/ObserveHostKey、ResolveAuth/credential getter、HostKeyProvider/ReadSSHTrust/SaveHostKey/Confirm及Node.Update/trust失效完整直接单元。与原44 snapshot中的11份/actual entry逐字核hash，新增main/common/error/credential-get/DB等9份与clean5614提交相同，不把它们记作原44实际snapshot。所读来源/hash与安全原HTTP/停止库元数据在本题3239 actual-test-ssh-source-identity/additional-direct-sources及scope-checkpoint。
+本任3247实读normal main/BuildController/StartController/NetHTTP/请求准入/router、common requestID/response、原bodyless test handler/typed trust wire、NodeSSHTester固定三命令与shared manager/Run/Dial/ResolveAuth/host trust、Node更新失效和原native派生/agent-runtime/prepare/RuntimeDirectory/恢复的直接单元。29份当前直接来源hash均等于clean5614，记录在本题3247 actual-source-identity.json；旧44snapshot/11份重核及追加9份按3239签署边界复用，不倒填执行时来源。
 
-原test-ssh/shared manager/认证信任provider与native/agent-runtime/prepare/RenderXrayUnit，以及成熟go-source snapshot/diff/私有overlay/outer组织是实际读过的复用来源。原拟main.go单Go透明观察只保存同request ID/type/code/op/有限phase/数值cause的方案获SUP范围决定，但派前追加核实际producer后发现缺项：WithRequestID只有helper定义，没有正常main/HTTP/router调用；原response ID在tester返回之后生成。此前将helper存在当producer已接入的解释已撤销，不能把相同context观察点的空ID补写成原响应ID。
+实际生产树没有WithRequestID调用；原HTTP200/普通错误/typed409在tester返回后才生成response ID。HandleTestNodeSSH返回原error或joinErrors保cause，ServeHTTP在单一serveSSHTest分支丢弃它。拟仅在该既有返回点用私有handler.go overlay观察同一w/r/ctx的一次原调用，随后读真实header ID并作有限安全error投影；不默认注入context、不叠tester或第二观察层，不把同ID升级成产品要求。已有go-source的snapshot/diff/overlay/outer组织直接复用；其raw Error字符串/整对象投影不适用于认证链，不采用。新提案待SUP精确一次范围，尚未生成overlay/构建prepare/run或发Worker指令。
 
-本任新来源反证/hash见3239 request-id-source-stop.json；未产生新Go overlay或构建run，未发布Worker草稿未生效。decision3247/原方案撤销已由SUP接收，现仅原current/Issue及控制交清，不追加关联设计、生产修复或第二观察层。下一同任务继任据实际生成点和关联要求决定最小材料；旧已验native/Reference来源及完整产品边界按固定版保持。
-
-原3226初test500/raw/request及controller日志无底层cause、未confirm/SavePushTask，原44源5614/immutable2fbe与actual工具exit1按3226 first-checkpoint签署版复用；本任fresh原机文件/keys/保护服务与PID-runtime监听收清已核，所有新旧before/node保留。旧3225 upload cause未知、3213父目录、3191 Go映像低层unknown分列；直接SCP不当生产Run/SFTP或test成功，不推旧因果。完整不同Willow/产品生命周期仍未通过，后续只按唯一任务和新一次首结果段推进。
+旧scope/sup3240-native3239-r1-once停止依赖，未发布Worker草稿未生效。3238 HTTP500未confirm/SavePushTask、无底层cause；3225 upload/0、3213父目录、3191 Go映像低层unknown各自保持。原三文件真实恢复与本任fresh只读保护/释放核验分开，全部before/node及原件保全。可靠不同Willow及产品生命周期未完成。
 
 ## 已交 HY2 GECKO native #2208
 
