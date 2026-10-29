@@ -1,4 +1,4 @@
-// PM3219: derive the existing intake; execute once on the authorized native Node.
+// PM3233: derive the existing intake; execute once on the authorized native Node.
 import assert from 'node:assert/strict';
 import {mkdir, readFile, writeFile, stat, open} from 'node:fs/promises';
 import {spawn, spawnSync} from 'node:child_process';
@@ -6,8 +6,8 @@ import {createHash} from 'node:crypto';
 import {resolve} from 'node:path';
 
 const remoteControl = String.raw`import datetime,hashlib,json,os,pathlib,re,shutil,signal,subprocess,sys,tarfile,time,traceback
-root=pathlib.Path('/opt/pm15-2211-native3214-r1')
-unit='xui-pm15-2211-native3214-r1.service'
+root=pathlib.Path('/opt/pm15-2211-native3226-r1')
+unit='xui-pm15-2211-native3226-r1.service'
 targets={'xnode':'/usr/local/bin/xnode','config':'/etc/xui/agent/config.json','unit':'/etc/systemd/system/xray.service'}
 def now(): return datetime.datetime.now(datetime.timezone.utc).isoformat()
 def save(name,value): (root/name).write_text(json.dumps(value,indent=2)+'\n')
@@ -34,7 +34,7 @@ def inventory():
  return {'at':now(),'pid1':pathlib.Path('/proc/1/comm').read_text().strip(),'machine':os.uname().machine,'root_exists':os.path.lexists(root),'parent_chain':[directory(p) for p in reversed(root.parents)],'parent_mount':run(['findmnt','-J','-T',str(root.parent),'-o','TARGET,FSTYPE,OPTIONS']),'socket_exists':os.path.lexists('/run/xui/agent.sock'),
   'runtime_parent_exists':os.path.lexists('/run/xui'),'socket_lock_exists':os.path.lexists('/run/xui/agent.sock.lock'),
   'services':{u:service(u) for u in ['xray.service','xnode-agent.service']},'files':{k:meta(p) for k,p in targets.items()},
-  'keys':{str(p):meta(p) for p in keys},'protected':{str(pid):proc(pid) for pid in [602,608,637]},'listeners':run(['ss','-H','-lntup'])}
+  'keys':{str(p):meta(p) for p in keys},'host_key_fingerprints':{str(p):{'algorithm':p.read_text().split()[0],'fingerprint':run(['ssh-keygen','-lf',str(p),'-E','sha256'])['stdout'].split()[1]} for p in keys if p.name.endswith('.pub')},'protected':{str(pid):proc(pid) for pid in [602,608,637]},'listeners':run(['ss','-H','-lntup'])}
 def loaded(label):
  state=service('xray.service'); assert state['ActiveState']=='active' and int(state['MainPID'])>0
  p=proc(int(state['MainPID'])); expected=[str(root/'xray'),'run','-config',str(root/'node/var/lib/xui/active.json')]
@@ -132,7 +132,7 @@ else: raise RuntimeError('unknown mode')
 
 assert.equal(process.argv.length, 3);
 const root = resolve(process.argv[2]), sourceRoot = root + '-source';
-assert.equal(root, resolve('.local/hy2-sudoku-native/native3214-r1'));
+assert.equal(root, resolve('.local/hy2-sudoku-native/native3226-r1'));
 for (const p of [root, sourceRoot]) assert.equal(await stat(p).then(() => true, e => {if (e.code === 'ENOENT') return false; throw e;}), false, 'existing attempt');
 await mkdir(sourceRoot, {mode: 0o700});
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
@@ -155,6 +155,24 @@ const files = [
   'internal/node/deploy/apply_service.go', 'internal/node/agent/config.go', 'internal/node/agent/run.go', 'internal/node/agent/traffic_runtime.go',
   'internal/controller/httpapi/credentials/handler.go', 'internal/controller/credentials/update.go',
   'internal/controller/httpapi/nodes/handler.go', 'internal/controller/deployment/push.go', 'go.mod', 'go.sum', 'web/package-lock.json',
+  'internal/controller/sshtransport/upload.go',
+  'internal/controller/sshtransport/run.go',
+  'internal/controller/sshtransport/manager.go',
+  'internal/controller/sshtransport/dial.go',
+  'internal/controller/sshtransport/host_key.go',
+  'internal/controller/credentials/resolve_auth.go',
+  'internal/controller/nodes/test_ssh.go',
+  'internal/controller/nodes/host_key_provider.go',
+  'internal/controller/nodes/host_key_confirmation.go',
+  'internal/controller/nodes/update.go',
+  'internal/controller/store/nodes/update.go',
+  'internal/controller/store/nodes/host_key.go',
+  'internal/controller/httpapi/nodes/host_key.go',
+  'internal/controller/app/controller.go',
+  'internal/controller/app/start_controller.go',
+  'internal/controller/app/production_polling.go',
+  'internal/controller/telemetry/schedule_node_polling.go',
+  'tools/verification/node-recovery.py',
   'docs/pm/PM15/workers/hy2-sudoku-native.md',
 ];
 const snapshots = [];
@@ -166,7 +184,7 @@ for (const path of files) {
 const original = await readFile('tools/hy2-sudoku-proof/agent-runtime.mjs', 'utf8');
 let entry = original;
 entry = once(entry, "const ports = {ssh: 33421, controller: 33422, api: 33423, hy2: 33424};", "const ports = {ssh: 22, controller: 33422, api: 33423, hy2: 33424};");
-entry = once(entry, "const nodeRoot = root + '/node', active = nodeRoot + '/var/lib/xui/active.json';", "const remoteRoot = '/opt/pm15-2211-native3214-r1';\nconst nodeRoot = remoteRoot + '/node', active = nodeRoot + '/var/lib/xui/active.json';");
+entry = once(entry, "const nodeRoot = root + '/node', active = nodeRoot + '/var/lib/xui/active.json';", "const remoteRoot = '/opt/pm15-2211-native3226-r1';\nconst nodeRoot = remoteRoot + '/node', active = nodeRoot + '/var/lib/xui/active.json';");
 entry = entry.replace(section(entry, 'const env = {PATH:', 'const hash ='), 'const env = {...process.env};\n');
 entry = entry.replace(section(entry, 'async function portsFree()', 'async function identity('), `async function portsFree() {
   await new Promise((ok, reject) => {const s = createServer(); s.once('error', reject); s.listen(ports.controller, '127.0.0.1', () => s.close(ok));});
@@ -186,6 +204,22 @@ const quote = value => "'" + value.replaceAll("'", "'" + String.fromCharCode(92)
 const controlSource = ${JSON.stringify(remoteControl)};
 async function remote(mode, label) {
   return JSON.parse((await checked('/usr/bin/ssh', [...sshOptions, target, 'python3 -c ' + quote(controlSource) + ' ' + mode], label, process.env)).stdout);
+}
+async function testSSH(label) {
+  const path = '/nodes/' + nodeID + '/test-ssh';
+  const r = await fetch('http://127.0.0.1:' + ports.controller + '/api/v1' + path, {method: 'POST'});
+  const raw = await r.text();
+  await save(label, {at: new Date().toISOString(), path, method: 'POST', body: null, status: r.status, headers: Object.fromEntries(r.headers), raw});
+  const value = JSON.parse(raw);
+  if (r.status === 200) {
+    assert.equal(value.ok, true);
+    for (const phase of ['dns', 'connect', 'auth', 'command']) assert.equal(value.data[phase], true, 'SSH ' + phase);
+  } else {
+    assert.equal(r.status, 409, label); assert.equal(value.ok, false);
+    assert.equal(value.error.code, 'CONFLICT');
+    assert.equal(value.error.details.type, 'ssh_trust_confirmation_required');
+  }
+  return {status: r.status, value};
 }
 let reserved = false, initialRequested = false;
 `;
@@ -208,6 +242,18 @@ const afterInit = `  const before = await remote('reserve', 'remote-before'); re
   await until(async () => fetch('http://127.0.0.1:' + ports.controller + '/api/v1/clients').then(r => r.status === 200, () => false));
   await http('/credentials/sudoku-credential-' + nodeID, 'PATCH', {type: 'private_key', username: 'root', secret: await readFile(profile.ssh_private_key, 'utf8')}, 'credential-patch', 200, true);
   await http('/nodes/' + nodeID, 'PATCH', {host: profile.ssh_host, ssh_port: 22, credential_id: 'sudoku-credential-' + nodeID}, 'node-patch');
+  const tested = await testSSH('ssh-test-initial');
+  if (tested.status === 409) {
+    const details = tested.value.error.details, observed = details.observed, trusted = details.trusted;
+    assert.equal(details.node_id, nodeID); assert.equal(observed.endpoint, profile.ssh_host + ':22');
+    assert.ok(Object.values(before.host_key_fingerprints).some(k => k.algorithm === observed.algorithm && k.fingerprint === observed.fingerprint), 'candidate differs from reserved remote public key');
+    assert.equal(typeof trusted.version, 'string'); assert.match(trusted.version, /^[1-9][0-9]*$/);
+    const confirmed = await http('/nodes/' + nodeID + '/ssh-host-key/confirm', 'POST', {expected_version: trusted.version, endpoint: observed.endpoint, algorithm: observed.algorithm, fingerprint: observed.fingerprint}, 'ssh-confirm');
+    assert.equal(confirmed.node_id, nodeID); assert.equal(confirmed.trusted.confirmed, true);
+    for (const field of ['endpoint', 'algorithm', 'fingerprint']) assert.equal(confirmed.trusted[field], observed[field]);
+    assert.equal(confirmed.trusted.version, String(BigInt(trusted.version) + 1n));
+    assert.equal((await testSSH('ssh-test-fresh')).status, 200);
+  }
 ${document}
   await save('task-final', applied);
   if (applied.status === 'succeeded' && applied.phase === 'applied') {
@@ -244,10 +290,10 @@ const versions = [];
 for (const [program, args] of [['/usr/local/go/bin/go', ['version']], [process.execPath, ['--version']], ['npm', ['--version']]]) {
   const r = spawnSync(program, args, {encoding: 'utf8'}); assert.equal(r.status, 0); versions.push({program, args, status: r.status, stdout: r.stdout});
 }
-await save(sourceRoot + '/manifest.json', {at: new Date().toISOString(), run_id: 'native3214-r1', head: git(['rev-parse', 'HEAD']), branch: git(['branch', '--show-current']), dirty: git(['status', '--porcelain=v1']),
+await save(sourceRoot + '/manifest.json', {at: new Date().toISOString(), run_id: 'native3226-r1', head: git(['rev-parse', 'HEAD']), branch: git(['branch', '--show-current']), dirty: git(['status', '--porcelain=v1']),
   command: ['node', 'tools/hy2-sudoku-proof/native.mjs', process.argv[2]], snapshots, versions,
   entry_sha256: hash(entry), remote_control_sha256: hash(remoteControl), core_sha256: hash(coreBytes), private_go_overlay: false,
-  scope: '3219 first native result/control only; initial active is not applied/confirmed; no second build/run or Willow'});
+  scope: '3233 first native result/control only; initial active is not applied/confirmed; no second build/run or Willow'});
 const log = await open(sourceRoot + '/entry-console.log', 'a', 0o600), began = new Date().toISOString();
 const child = spawn(process.execPath, [sourceRoot + '/entry.mjs', root], {stdio: ['ignore', log.fd, log.fd]}); await log.close();
 await save(sourceRoot + '/outer-exit.json', {wrapper_pid: process.pid, entry_pid: child.pid, began, state: 'running'});

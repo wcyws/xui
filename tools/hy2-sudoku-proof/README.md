@@ -262,3 +262,30 @@ services, no runtime parent/socket/lock or proof listeners, and both remote
 service PIDs absent. All 25 recorded local PIDs exited. New remote root/before
 and both local source/run directories remain; `first-native-result.json` and
 `final-control.json` hold the exact outcome. No correction or second run follows.
+
+
+PM3233 authorizes one separate normal SSH prerequisite attempt:
+
+```sh
+node tools/hy2-sudoku-proof/native.mjs .local/hy2-sudoku-native/native3226-r1
+```
+
+It uses only new `native3226-r1-source/`, `native3226-r1/` and remote
+`/opt/pm15-2211-native3226-r1`, preserving all consumed earlier attempts.
+After normal credential/Node PATCH, call bodyless test-ssh once. HTTP 200 must
+report true dns/connect/auth/command. Only the existing 409 CONFLICT with
+`ssh_trust_confirmation_required` permits the normal confirmation path: this
+Node, exact remote endpoint and candidate algorithm/fingerprint must match
+public host keys obtained by the same reserve over the original SSH channel.
+Confirm exactly expected_version/endpoint/algorithm/fingerprint once, verify
+the returned version and trust, then make one fresh test requiring 200 and
+all four successful stages. Any other response or unknown stops dependencies.
+There is no polling change, direct trust write, general retry or second Push.
+
+The inventory records standard ssh-keygen SHA256 fingerprints of remote public
+host keys; private keys remain at their original locations. The manifest adds
+the actually adopted normal upload/auth/trust/startup sources and node-recovery's
+corresponding calls. The original prepare/native-unit/agent-runtime/run/go-source
+and production source are read-only. All original one-run source/outer/tool,
+actual-stage recovery and protected-resource checks remain in force. This
+prerequisite gap does not establish the old upload Task's underlying cause.

@@ -248,3 +248,16 @@ actual outer wrapper3651041/entry3651084，07:12:12.543Z→07:18:25.667Z实测cl
 原cleanup已按真实所有权停止本题Agent/Core，三原文件确已替换，现全按before恢复原bytes/mode/uid/gid并daemon-reload；fresh07:19Z回读三文件/keys及保护602-608-637的startticks/exe/argv和22/80/443保持、两旧XUI unit inactive-disabled/MainPID0/无dropins、唯一transient inactive/MainPID0；本题远端18514/18531均无，runtime父目录/socket/lock全无，33423/33424无监听。新root/before/node/原件保留，本次revision inbox文件最终不存在；未清旧目录/lock/上传。25个本地准确记录PID全无、精确root进程/33422及相关UDS监听无，无在途本题控制。原机before原内容未下载，原key仅内存到新SecretCodec，全部新失败/旧成功失败保持。
 
 首结果与精确control结束条件已满足；本次三依据只支持当前源码-首失败-实际恢复-control-immutable提交交清，交PM后自然返回。连续性收益与可靠证据现已落实为同一run原件链，失效点已经到达，不自动修复/第二run或终验；下一接续点是PM独立核本份first-native-result/final-control/源与现场后checkpoint交SUP决定。新结果不解释旧Go返回已证/映像低层unknown、旧Task无cause，不声称完整能力/交付/accept/merge。
+
+
+### W15-2212 本人 3233 窄接续与执行前材料（2026-10-29）
+
+本人仍原root01a185e7/本turn01a186c2-9c8f，直属稳定PM15-2211当前root01a186a9；已全文实读SUP3226 scope-checkpoint/supervisor-scope-decision、四current本次变化，禁autoGC fetch并实际ff集成7530ef162b6abe8e2e086fa408ead96d52ac96b4。fresh原2212逐字含本次三字段；原准确末turn01a1867a completed/error=null、当前真实非空turn/全部queue0、paused0未accepted无handoff、持久非fork/parentThreadId-null、原cwd及列表和实际turn_context sol/high never/full、0.165/root HOME-CODEX_HOME均核。原完整未变spec与旧首结果/控制按已核版复用，不冒新读/验收。
+
+本次触发为旧首结果段已结束、PM明确3233新段。具体连续性收益是直接在本人刚交清native入口的Node PATCH与Save之间接入原正常SSH信任流程，保持原source→initial→Agent/owner→实际恢复控制链，立即拆交将重复该入口与阶段控制的必要理解。可靠依据是授权/owner/版本/fresh三字段与原已证/未知能对应；旧3214 upload底层cause仍未知、不由原SCP成功/旧trust缺项推cause，不重建历史。此依据只到native3226-r1唯一首结果/control/immutable署名交PM，进一步材料返修/理解增长、控制不清或首失败unknown更早decision，无自动第二run/Push或完整验收。
+
+本人本次实读node-recovery.py:replacement相关正常test→四键confirm→fresh test、HTTP test/confirm wire、NodeSSHTester、HostKeyProvider/SaveHostKey/ConfirmHostKey及ConnectionManager/GetConnection/Dial/ObserveHostKey、ResolveAuth/Node.Update信任失效、共享UploadDeployment/Run/SFTP Upload和Controller正常polling适用直接单元。19新增来源hash与本次PM安全来源逐一相符，执行前snapshot列表去重新增18份、共44份；原26已采用源未变部分复用。只修改native本次run/root、正常信任调用/公开host-key指纹与实际源列表，README及本署名；原native-unit/prepare/agent-runtime/run/go-source和生产源只读，无Go overlay/依赖升级/禁polling/强写信任/重试框架。
+
+材料只允许一次初test200真实dns/connect/auth/command或本Node/154.36.144.141:22精确409正常挑战；后者候选algorithm/fingerprint须匹配本次reserve原SSH读取的公开host-key，原四键expected_version/endpoint/algorithm/fingerprint只confirm一次并核返回版本，再一次fresh test200，否则停依赖。新外层/实际派生entry/Python control编译语法/唯一路径自查已过，尚未正式构建或运行。
+
+08:26Z本人fresh只读核/opt及必要完整父链/权限/rw无noexec、约11.3GB空余，新local两目录和remote root均不存在；三runtime对象/本题端口空、新transient not-found、原两unit inactive-disabled/MainPID0/无dropin。三原文件hash-mode-uid-gid、原keys及保护602/608/637 startticks-exe-argv/80-443-22保持；新增公开host-key SHA256指纹由原SSH直接读取，原key未复制/输出。原profile只读/期限未到，现场PM单写本人唯一执行。正式构建/全部准备随后仅计入原授权的一次命令，所有旧新原件保全。
