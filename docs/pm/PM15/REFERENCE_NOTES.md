@@ -14,7 +14,9 @@
 
 实际复用原生产上传与信任provider；必要材料差异仅在本题native接入已有正常改址信任流程。直接采用成熟tracked tools/verification/node-recovery.py:replacement 的test-ssh→原四键confirm→fresh test次序，只适配本次Node/原HTTP封装/远端公开key匹配，不引入其恢复/namespace或其它业务。原seed/正常credential-Node PATCH/RenderXrayUnit/Agent及Save-Push保持，不改生产信任或上传、依赖和公开wire。
 
-原3225保存的本地127.0.0.1:22 trust与改址后confirmed0/version2是实际前置缺项；原Task仅failed/upload/0，底层error无记录，不冒认因果。新scope-checkpoint精确给唯一native3226-r1的source/local/remote路径、原机保护/保全恢复和一次首结果边界；SUP已明确3233精确一次新段，后续只按原材料与正常信任调用实施至首结果/control。旧原生初始Core-Agent/RuntimeDirectory、实际恢复及更旧Go/准备失败边界按固定f6e3b5c7/唯一任务指定3214短包复用，不递归历代包或借旧成功冒完整Willow。
+原3225保存的本地127.0.0.1:22 trust/改址后confirmed0/version2是真实前置缺项，不冒该Task底层cause。SUP3233明确后，Worker实读正常HTTP/provider并实际取版7530ef16，唯一native3226-r1采用clean5614/44完整source；本人核全部snapshot/entry-control及4真实SSH payload、实际build命令/正常assets-only SPA overlay与final immutable2fbe对应，原生产/prepare/依赖/wire/owner/封存不改，无Go overlay。
+
+本次五Go/SPA/init-reserve-before-SCP/原unit与原生初始Core/Agent成立，正常credential-Node PATCH后初test-ssh HTTP500/INTERNAL_ERROR，即停依赖，未confirm/fresh test/Save/Push/Task或snapshot，不推底层SSH原因。本人定向核原工具67499/actual outer实测exit1，五binary实际hash/go version-m字段（原路径首行另列）与source/stamp分列；真实三文件恢复/原机keys及保护、PID-runtime监听收清已独立核。首结果/control到界，checkpoint3238和3239交回SUP，本任只收尾发布，不追加诊断或第二run/完整Willow。准确实读/原始响应/控制与最终发布路由只取唯一任务/本题3226 first-checkpoint，旧3225和Go/准备失败的已证未知按固定f6e3b5c7/3214短包复用。
 
 ## 已交 HY2 GECKO native #2208
 

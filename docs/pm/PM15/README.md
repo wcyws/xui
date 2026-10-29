@@ -9,11 +9,11 @@
 
 稳定 integrating PM15-2211 已沿本题3226唯一result实际换绑为root01a186a9，parent稳定SUPERVISOR当前root01a1869a；旧PM准确末turn自然completed/全queue0、最终业务控制交清和精确archive complete已fresh核，decision3231已报告。原assigned/唯一branch、完整合同与精确路径只取[唯一任务](workers/hy2-sudoku-native.md)。本任三个字段唯一取原[#2211](https://github.com/wcyws/xui/issues/2211)及本题3226 request/work_interval。
 
-本任先本人只读核3225 upload的真实provider-consumer、采用源与完整必要条件，给精确路径/单写者/保护与保全恢复checkpoint；SUP明确一次新有界段后才管理唯一原W15-2212实施，首新结果/control或更早trigger交回。构建准备计入唯一run，不自动第二run/旧Task、六轮/Blob/反证、完整Willow/accept/merge；普通方法与已有资源不增用户技术审批。
+本任三字段按原2211/3226 request保持，原真实upload-信任来源与最小前置经checkpoint3233/SUP精确决定，四current和独立Worker区间发布7530ef16；原Worker实际fetch/read/ff及本人可靠性/新turn配置-完整queue回执已独立核。唯一native3226-r1五Go/SPA/init-reserve-before-SCP/原RenderXrayUnit0、原生初始Core19566/Agent19583与RuntimeDirectory真实成立；正常credential-Node PATCH后初test-ssh HTTP500/INTERNAL_ERROR，即停依赖，未confirm/fresh test/Save/Push/Task-revision-receipt/snapshot。底层cause未记录，不解释旧3225 upload失败或更旧Go/父目录失败。
 
-3225已核原生初始Core/Agent与RuntimeDirectory前置成立，正常Save200/一次Push202后首Task failed/upload/0、deployment.upload_failed、transferred_bytes0，无receipt/applied/confirmed；实际三文件恢复、原keys/保护602-608-637与80-443-22保持、本题PID/runtime/监听全释，新root/before/node全保留。原26采用源/actual outer-tool与immutable212d、发布f6e3b5c7及最终交清按唯一任务指定3214短包复用，上传底层cause未知，不用准备SCP/Agent日志或旧两次失败补因果。
+执行前clean5614/44源及actual entry-control-4SSH payload与immutable2fbe已本人独立核，原生产/prepare/依赖/wire/owner/封存不改，无Go overlay；原outer/tool67499实测exit1与binary stamp/实际hash分列。真实停本题服务、三文件按before恢复并daemon-reload，本人独立原机核keys/保护602-608-637与80-443-22保持，25本地PID/本题remote PID/runtime三对象/监听全释，新旧root/before/node全保留。唯一原Worker准确末turn01a186c2自然completed/queue0、3236已核handle而未accepted/归档，不补release或重建。
 
-当前已核原停止库残留本地127.0.0.1:22信任、Node改址后confirmed0/version2；生产共享SSH上传前置与准备SCP分开。获准最小接续复用原正常test-ssh/明确候选确认/fresh test，在原native材料补齐这一已观察前置，精确方案见唯一任务/3226 scope-checkpoint，SUP已明确3233精确一次新段，完成冻结发布/原Worker可靠性与实际取版后执行。唯一原Worker准确最新turn自然completed/queue0、paused0未accepted/归档，原指令/成果及控制已核；派前由PM冻结新区间并核本人理解可靠性，不重建。
+首结果/control checkpoint3238和同任务交回3239已登记。本任收益已兑现且无在途写者需续接，当前只完成原current/2211-2212/材料发布和最终交清，不新增SSH诊断/返修、第二构建run/Push、旧Task、完整Willow/accept/merge；下一由直属SUP复议唯一原任务最小接续。准确原件、发布及下一接续点只取唯一任务/本题3226 first-checkpoint，旧3225按固定f6e3b5c7与3214短包路由保留，不逐代复制历史。
 
 完整十字段/alias/null/实际ASCII-pattern/原值、同Frozen.Draft端点与历史final/member、当前Binding/B-A/runtime、manual/hostname/明确port、raw/Base64 unsupported-null/native URI-null与同次ZIP零partial保持。可靠不同Willow亲验、同一产品PR/review/merge、精确领域/current/catalog/API/Reference和Worker资源收口仍未完；Acer/短绿/受干扰Willow不替终验。最终Docker/LAN/public目标及全部本题与2208/2204/2201树/branch/DB-key/input/expected/seals/成功失败run、c002/PM17六refs/旧CF-DD/old-stack.bundle/指定heads和正常Agent-Core原址保全，不清refs/objects/gc.log或因archive删除。
 

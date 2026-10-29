@@ -1,11 +1,11 @@
 # PM15 当前能力与完成边界
 
-唯一[#2211 HY2/TLS单UDP Sudoku native完整能力](workers/hy2-sudoku-native.md)，唯一原W15-2212/#2212，持续原#1403。完整格式/来源/身份/资格及逐文件逐字段边界只取唯一任务，不另建合同。
+唯一[#2211 HY2/TLS单UDP Sudoku native完整能力](workers/hy2-sudoku-native.md)，唯一原W15-2212/#2212，持续原#1403。完整格式/source/身份/资格、逐文件逐字段边界只取唯一任务。
 
-3226唯一result已实际换绑PM至root01a186a9/直属稳定SUPERVISOR当前root01a1869a；旧PM准确自然completed/全queue0、最终交清和精确archive complete已核，decision3231已报告。本人本任三字段唯一取fresh原2211/3226 request.work_interval：先只读核真实上传provider-consumer/实际来源/完整必要条件，精确checkpoint后由SUP明确一次新段，再管理原Worker至首新结果/control或更早trigger交回，不自动扩第二run或产品终验收口。
+3226唯一result已实际换绑PM root01a186a9/直属稳定SUPERVISOR当前root01a1869a，旧PM准确自然completed/全queue0、交清和精确archive complete已核，decision3231成立。本任三字段仍唯一取原2211/3226 request.work_interval；本次只读来源→SUP3233精确决定→原Worker唯一native3226-r1→首真实结果与独立control的段已经结束，checkpoint3238/同任务交回3239已登记。
 
-最近3225首结果保固定f6e3b5c7/任务指定3214短包：五Go/SPA/init与原生初始Core-Agent成立；正常Save200/一次Push202后首Task failed/upload/0、无receipt/applied/confirmed，底层cause未知。三原文件实际恢复、保护keys/602-608-637及80-443-22保持，本题所有PID/runtime/监听收清，新root/before/node/原件全保留；outer/tool0只表示观测cleanup。旧父目录准备失败和Go返回已证/映像低层unknown分开，不补旧cause。
+唯一native3226-r1执行前clean5614/44源/entry-control-差量-manifest与immutable2fbe已审，五Go/SPA/init-reserve-before-SCP/node-init/原RenderXrayUnit0、初始Core19566/Agent19583及RuntimeDirectory真实成立。正常credential-Node PATCH后唯一初test-ssh HTTP500/INTERNAL_ERROR，即停依赖；未confirm/fresh test/Save/Push/Task-revision-receipt/snapshot。底层cause未知；actual outer/tool67499实测exit1，binary hash/buildinfo与采用源分列。
 
-本任已本人只读核生产共享SSH先inbox再SFTP与原native来源。原停止DB有本地127.0.0.1:22主机信任，Node改址后confirmed0/version2；获准直接复用原正常SSH测试/明确候选确认/fresh测试补前置，native3226-r1精确路径/一次首结果及保全恢复见任务/3226 scope-checkpoint。SUP已明确3233精确一次新段，当前完成冻结发布和原Worker可靠性/实际取版后才执行，不重放旧Task；原Worker自然completed/queue0/未accepted，派前才冻结其独立三字段及核理解可靠性。
+三原文件实际按before恢复bytes/mode/uid/gid/mtime并daemon-reload，本人独立核原keys/602-608-637及80-443-22保持、原两unit inactive-disabled，本题25本地PID/remote19566-19583/runtime三对象/监听全释，新旧root/before/node保留。原Worker准确末turn自然completed/完整queue0/3236已handle但未accepted/归档，不补release或重建。完整首结果/控制/发布和下一接续点只取本题3226 first-checkpoint；旧3225 upload cause未知/3213父目录失败/3191 Go映像unknown按固定版保留，不互补因果或递归旧包。
 
-完整不同Willow可靠亲验、同产品PR/review/merge、精确领域/current/catalog/API/Reference和Worker资源收口均未完。十字段/alias/null/原值、同Frozen.Draft历史source、当前Binding/B-A/runtime、明确端点和各格式零partial保持；全部旧新原件和指定树/refs/正常服务原址保全，不清gc.log/objects或因archive删除，最终Docker/LAN/public目标保持。
+本任收益已兑现，无在途链须续接；只完成现有四current/2211-2212/材料发布与最终交清后自然返回，不新增诊断/返修/第二run或Push/旧Task/六轮-Blob-反证/完整Willow/accept/merge。下一由直属SUP复议唯一同任务最小来源/条件和接续，普通方法与已有资源不增用户技术审批。完整不同Willow可靠亲验、同产品PR/review/merge、精确领域/current/catalog/API/Reference与Worker资源收口仍未完。十字段/alias/null/原值、同Frozen.Draft历史source与当前Binding/B-A/runtime、明确端点/格式零partial及全部旧新原件/指定树refs/正常服务保全、最终Docker/LAN/public目标保持。
