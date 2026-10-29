@@ -22,7 +22,7 @@
 
 ### 当前3198原生执行条件合同
 
-SUP已按PM首scope checkpoint3198明确 `sup3193-native3198-one-run`；准确决定、只读现场与实际所读来源在SUP本题 `pm-handoff3192/{supervisor-native-scope-decision.md,scope-checkpoint.md,server-readonly-inventory.json,server-readonly-precondition.json,scope-source-hashes.json}`。本段在原PM3192三字段内，只到首真实结果/控制交SUP复议；普通方法由PM管理，不额外让用户审批。原3184已执行合同/三字段/两键overlay的原件与Git3cfb2428、267790f2/go3180-r1保持，不据此追加运行。
+SUP已按PM首scope checkpoint3198明确 `sup3193-native3198-one-run`；准确决定、只读现场与实际所读来源在SUP本题 `pm-handoff3192/{supervisor-native-scope-decision.md,scope-checkpoint.md,server-readonly-inventory.json,server-readonly-precondition.json,scope-source-hashes.json}`。本段在原PM3192三字段内，只到首真实结果/控制交SUP复议；普通方法由PM管理，不额外让用户审批。Worker3203执行前发现的canonical IPC父目录/lock前置，已由PM对照原listener/正式Agent unit及systemd文档核为同一已授权生命周期必要依赖，按本段以下精确条件补明；未消耗唯一构建/run，不增加生产/owner/wire/依赖或独立远端树。原3184已执行合同/三字段/两键overlay的原件与Git3cfb2428、267790f2/go3180-r1保持，不据此追加运行。
 
 Worker tracked仅可新增 `tools/hy2-sudoku-proof/native.mjs`、`native-unit.go`，修改同目录README及本任务末尾本人署名；PM单写本冻结和PM15 README/PLAN/REFERENCE_NOTES本题。原prepare.go/agent-runtime.mjs/run.mjs/go-source.mjs和所有生产源只读，无新增依赖、Go观测overlay、监测框架或原产品合同/owner/封存变化。四current发布同唯一产品branch，Worker实际fetch/read/integrate指定版本后才能依赖执行；不能只读而未集成。
 
@@ -35,7 +35,7 @@ Worker tracked仅可新增 `tools/hy2-sudoku-proof/native.mjs`、`native-unit.go
 
 远端只用 `154.36.144.141` 的新 `/opt/xui-proof/pm15-2211-native3192-r1/`，profile只读 `/work/xui/.local/user-resources/certificate-frt-20261020/authorization.json`，采用原SSH key，用户有效期到2026-11-02 Asia/Shanghai无具体时刻。只读已核Debian12/systemd252、xray/xnode-agent inactive/disabled/无dropin及原x-ui/Core80/443/SSH存在；开写前fresh核原角色/服务/全部queue、现场单写者与原key、保护进程及精确端口。
 
-原机 `before/` 保全完整原bytes/mode/uid/gid/hash后，仅可临时替换 `/usr/local/bin/xnode`、`/etc/xui/agent/config.json`、`/etc/systemd/system/xray.service`；结束恢复三文件/daemon-reload并核原inactive/disabled。旧Node DB/证书/ACME/其他tree不消费、不移动；旧xnode-agent二进制及其service不改不启。唯一transient `xui-pm15-2211-native3192-r1.service` 用Type=exec/Restart=no运行本次Agent，canonical `/run/xui/agent.sock` 只给它。生产Push仅本次 `/var/lib/xui/inbox/<revision_id>.json`，保全部旧新upload，不清目录。local Controller TCP33422，remote API TCP33423/HY2 UDP33424均loopback；不动原x-ui/Core80/443/SSH/原keys或防火墙/DNS，remote本次证据在到期前准确保存在项目。
+原机 `before/` 保全完整原bytes/mode/uid/gid/hash后，仅可临时替换 `/usr/local/bin/xnode`、`/etc/xui/agent/config.json`、`/etc/systemd/system/xray.service`；结束恢复三文件/daemon-reload并核原inactive/disabled。旧Node DB/证书/ACME/其他tree不消费、不移动；旧xnode-agent二进制及其service不改不启。唯一transient `xui-pm15-2211-native3192-r1.service` 用Type=exec/Restart=no，并直接复用原Agent unit的 `RuntimeDirectory=xui`/`RuntimeDirectoryMode=0755` 运行本次Agent；canonical `/run/xui/agent.sock` 及生产派生 `.lock` 只属此生命周期。开写前核 `/run/xui`/socket/lock均不存在，已有对象则按原trigger停交，不接管或清理。默认RuntimeDirectoryPreserve=no，停止本次unit后由systemd收清其runtime目录和派生物，最终明确核三者均无及无监听；不加手动清旧目录/锁流程。生产Push仅本次 `/var/lib/xui/inbox/<revision_id>.json`，保全部旧新upload，不清目录。local Controller TCP33422，remote API TCP33423/HY2 UDP33424均loopback；不动原x-ui/Core80/443/SSH/原keys或防火墙/DNS，remote本次证据在到期前准确保存在项目。
 
 必要原生前提：只读原argv GetUnit实际报unit not loaded，systemctl show可读inactive文件不等于持续loaded。故以固定官方Core26.7.28、原RenderXrayUnit和原最小prepared-direct初始配置先**真实启动本次Core**，核active/MainPID/exe/argv与原GetUnit/ExecStart读取，再启动原1s owner的Agent并正常Save/Push。初始Core只是执行条件，不能算applied/confirmed；不以假响应、LoadUnit循环或生产fallback绕过。初始与Push后真实Core世代分别记录。固定ZIP8195d909…/binary64d46afb…、原Go/Web依赖保持，不安装升级。
 

@@ -11,7 +11,7 @@
 
 原go3180-r1材料267790f2/两键私有Agent编译overlay已保全，生产源/wire/owner/依赖/封存未改。新Task failed/binding；同Agent/唯一request与实际GetUnit的Go stdout0、SIGABRT/32byte stderr及wrapped error对应，但子PID无proxy记录，实际映像/低层abort及生产/PRoot根因unknown。outer close0只观测cleanup，无成功Apply/confirmed；不补旧Task cause或r1自源码/r2外层exit缺口。
 
-SUP已明确3198原生条件的一次有界范围：仅新增native.mjs与薄调用原RenderXrayUnit的native-unit.go，复用原prepare/正常build-SPA/HTTP Save-Push和来源记录。原供服务器仅新root、原机保全后临时三文件/唯一transient Agent与本次upload；原SSH keys、x-ui/Core80/443及旧Node原件保持。原生GetUnit未loaded的前提以本次真实初始Core active核实，不能当applied/confirmed；不改生产源/公开wire/依赖/owner/封存，不继续旧abort低层诊断。
+SUP已明确3198原生条件的一次有界范围：仅新增native.mjs与薄调用原RenderXrayUnit的native-unit.go，复用原prepare/正常build-SPA/HTTP Save-Push和来源记录。原供服务器仅新root、原机保全后临时三文件/唯一transient Agent与本次upload；原SSH keys、x-ui/Core80/443及旧Node原件保持。canonical IPC直接复用原Agent RuntimeDirectory=xui/Mode0755，开始前父目录/socket/派生lock均无，停止同unit后核三者收清；3203执行前前置已按原范围补明，未正式构建/run。原生GetUnit未loaded的前提以本次真实初始Core active核实，不能当applied/confirmed；不改生产源/公开wire/依赖/owner/封存，不继续旧abort低层诊断。
 
 唯一原W15-2212仍未accepted/归档，原末turn自然completed/全queue0/stop handled；PM给本段独立区间并同branch发布，Worker实取集成后仅一次native3192-r1。首构建/启动/绑定/控制失败或unknown即保存并恢复；正常Push只取首Task终态，succeeded/applied才最多一次snapshot/系统身份观察，然后精确恢复三文件/原服务和控制。PM独立核首结果交SUP即到界，当前尚未执行或宣称首结果。
 
