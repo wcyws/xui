@@ -1,11 +1,11 @@
 # PM15 当前能力与完成边界
 
-唯一[#2211 HY2/TLS单UDP Sudoku native完整能力](workers/hy2-sudoku-native.md)，唯一原W15-2212/#2212，持续原#1403。完整十字段/alias/null/生效ASCII-pattern/原值、同Frozen.Draft端点与历史final/member、当前Binding/B-A/runtime、明确manual/hostname端点、raw/Base64 unsupported-null/native URI-null及同次ZIP零partial保持，完整合同/逐文件逐字段路径只在唯一任务。
+唯一[#2211 HY2/TLS单UDP Sudoku native完整能力](workers/hy2-sudoku-native.md)，唯一原W15-2212/#2212，持续原#1403。完整十字段/alias/null/生效ASCII-pattern/原值、同Frozen.Draft端点与历史final/member、当前Binding/B-A/runtime、明确manual/hostname端点、raw/Base64 unsupported-null/native URI-null及同次ZIP零partial保持；完整合同/精确路径只在唯一任务。
 
-原root迁移/3172接管已完成，本次PM3180实际换绑与前任精确archive complete/decision3183已核；准确身份、原三字段和控制取原Issue/消息箱。3179已证原GetLoadedCore binding前置，原Go实际返回/字节和wrapped cause缺记录，不从9对proxy/native推成功或猜原因，不倒填r1缺自源码/r2外层OS exit缺口。
+3192唯一PM接管与旧任精确归档已完成，准确身份/原三字段取Issue/消息箱。原go3180-r1已取得实际Go Output/error/唯一request对应，但子PID无proxy记录、实际映像/低层根因unknown；旧Task缺cause、旧入口/outer证据缺口不倒填，原材料/两键overlay/全部原件保持。outer close0只观测cleanup，不是产品通过。
 
-3184获准的唯一go3180-r1已到首结果/控制。两键私有Go overlay/完整源与差量保全，生产源/wire/owner/依赖/封存未改，材料提交267790f2在同产品branch集成。新Task failed/binding/0；同Agent/唯一Apply request与实际GetUnit的Go stdout0、SIGABRT/32byte stderr及原wrapped error对应，但该子PID无proxy记录，native对应/实际映像与更低根因unknown。outer实测close0仅观测/cleanup，不是产品成功；无Core/成功Apply/confirmed/六轮，33PID与监听全释。
+SUP明确3198一次原生条件：复用原prepare/正常构建-SPA/Save-Push/来源记录，仅新native.mjs/native-unit.go及README/任务署名；薄调用原RenderXrayUnit。用户原供服务器先核真实初始Core active以满足GetUnit已加载前提，再经本次Agent原1s owner、原SSH/SFTP/CLI-UDS取得正常一次Push的首Task终态。PM原位冻结四current、发布同branch并管理原Worker实取集成；精确远端root、三文件保全恢复、transient Agent/原keys/保护服务及独立Worker三字段均取任务正文。
 
-唯一Worker3186/3187已实际接管/取版并交3189，准确自然completed全queue0，未accepted/归档。PM已独立核第一份源码-字节-error-request和控制，原三字段终点到界，选择/管理/核来源的连续性收益已兑现，无在途控制须本人续接；只交checkpoint与原任务/current/控制，由SUP复议下一必要来源/执行条件并安排同任务接续，不追加run/探针/依赖/生产修复或完整Willow/accept/merge。完整合同和所有已证/未证原样保留，新结果不恢复旧cause。
+正常构建/准备也计入唯一native3192-r1，首构建/启动/绑定/控制失败或unknown立即停并精确恢复。仅succeeded/applied后最多一次snapshot/系统身份观察，随后收本次资源、恢复三文件/原inactive服务、核SSH/keys/保护进程端口。PM独立首结果/控制checkpoint交SUP即到界，不追加第二run/旧Task/六轮/Blob/双向/反证/完整Willow/accept/产品merge；不从新条件推旧abort根因或故障已修。
 
-Acer首集成、旧短材料与受11segfault/8ptrace/10Core start/8recovery干扰的Willow r2都不替可靠终验；完整不同Willow、同一产品PR/review/merge、精确领域/current/catalog/API/Reference及Worker/资源收口仍未完。本题及2208/2204/2201所有树branch/DB-key/input/expected/seals/成功失败run、c002/PM17六refs/旧CF-DD/old-stack.bundle/指定heads/正常Agent-Core原址保全，不清refs/objects/gc.log或因archive删除，最终Docker/LAN/public保持。
+完整不同Willow可靠亲验、同一产品PR/review/merge、精确领域/current/catalog/API/Reference及Worker资源收口仍未完。Acer/短绿/受干扰Willow不替终验。所有本题及2208/2204/2201树branch/DB-key/input/expected/seals/成功失败run、c002/PM17六refs/旧CF-DD/old-stack.bundle/heads/正常Agent-Core原址保全，不清refs/objects/gc.log或因archive删除，最终Docker/LAN/public保持。

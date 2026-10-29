@@ -10,11 +10,13 @@
 | 3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e`：json_service.go 完整 streamData/genHy，latest dropServerOnlyFinalMasks 所需函数 | 完整 native 层次与客户端同 mask 表达；不采全局合并/服务器 masquerade/猜 listen/新 UDPHop/default 系统。filter 不是 Sudoku。 |
 | 原 XUI PreparedEndpoint/hysteria2Query/GECKO format 分离/encodeXrayClient，F09/F07/HTTP/Dialogs 与原 FinalMask/Save/Compile/Push；只读 tools/hy2-gecko-proof 与所用 static-links-proof 单元 | 同次来源/历史成员/当前限制/同 Blob 保持；只增不能由标准 URI 表达的 Sudoku native，必要正常材料适配新 task 目录，必须实际走原 FinalMask 控件。 |
 
-本次3184私有Go来源由PM本人完整读当前GetLoadedCore、runtime_status.Output、ApplyService、ApplyHandler、安全commandError与RunAgent/trafficRuntime实际Apply/owner接续，以及原agent-runtime全文、run service/proxy/native server/SPA、prepare init/node-init/真实SSH-SFTP-CLI单元。直接复用原入口与真实owner，不增加context传播/全局request状态、provider、依赖或生产wire字段。固定官方Core26.7.28/5ca6f4b7及系统PRoot保持，不以版本差异预定升级。
+原3184两键Go来源只说明go3180-r1：实际Output字节/error/request已取得、该子PID无proxy记录/低层unknown；完整源/overlay/差量/hash与stamp分开保全。新执行不重建旧cause，也不改旧Willow未可靠边界。
 
-本机Go1.25.0的`os/exec/exec.go:Output`与`cmd/go/alldocs.go:-overlay`已实读，并定向查询[官方Output](https://pkg.go.dev/os/exec#Cmd.Output)及[官方build flags](https://pkg.go.dev/cmd/go#hdr-Compile_packages_and_dependencies)。本次执行唯一go3180-r1，只给私有Agent编译映射runtime_status.go/apply_handler.go两副本；原返回/Apply控制流和公开安全投影保持，完整新源/差量/命令和实际stamp保全。材料267790f2、新go-source入口e55dfcb1与执行前snapshot一致；原生产源只读，不能因stamp=a8/modified=false冒称私有编译内容无改。
+本次3198原生条件已本人读原agent-runtime/prepare的完整采用路径、run构建-SPA/Save/Push/cleanup、go-source的manifest/outer记录，以及生产GetLoadedCore/Output/ApplyService/VerifyInstalledCore、RenderXrayUnit/UnitInstaller/InitNode、Agent config/RunAgent/trafficRuntime.Apply与owner、原credential/Node PATCH及Push实际命令。直接复用prepare与原HTTP、正常构建和生产unit renderer；仅新native入口把Node执行端放到原供Debian12/systemd252，薄Go caller调用原RenderXrayUnit，不复制模板/另造provider或Go overlay。准确采用源/hash和普通取舍在本题pm-handoff3192/scope-source-hashes.json与scope-checkpoint.md。
 
-PM已核新Task同Agent/唯一Apply request与实际GetUnit的Go返回：stdout0、ExitError SIGABRT/32byte stderr及原wrapped error；该子PID无proxy记录，不从其他native成功或近似时间补配，实际映像/abort所在层和PRoot/生产根因仍unknown。此来源只属新run，不补旧Task cause，不证明旧Willow已可靠。首结果/控制到界即交SUP复议，无新run/更低层诊断或升级决定；完整语义/精确证据入口只取唯一任务及原Issue。
+已实际获取XTLS/Xray-install最新 `e42df6a772e60dd7b058f852262c4dbeb0bc231d` 完整install-release.sh并读所需unit部分（本题native-reference/）；它采用系统systemd与单config启动。本题更窄地调用XUI既有RenderXrayUnit，不移植安装升级、服务用户创建或confdir/drop-in。官方[GetUnit/LoadUnit](https://www.freedesktop.org/software/systemd/man/latest/org.freedesktop.systemd1.html#Methods)、[systemd-run](https://www.freedesktop.org/software/systemd/man/latest/systemd-run.html)、[busctl](https://www.freedesktop.org/software/systemd/man/latest/busctl.html)已核：GetUnit不从磁盘加载。只读原argv实测unit未loaded，因此先以固定官方Core/原生产unit真实初始active，再原Agent/正常Save-Push；此初始条件不当applied/confirmed，不用LoadUnit循环或假响应绕过。仅用系统252已支持的Type=exec/Restart属性，固定Core/Go/Web依赖不升级。
+
+SUP已明确逐文件和远端保全/恢复范围，四current先发布实取后仅一次首结果；原keys/保护进程与所有新旧原件保持。首失败/unknown即停恢复，PM独立核首结果/控制交SUP，不从一次原生成功推出旧abort根因、故障已修或完整Willow/产品能力通过。完整合同与精确证据只取唯一任务/原Issue。
 
 ## 已交 HY2 GECKO native #2208
 
