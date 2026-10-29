@@ -6,9 +6,9 @@
 
 正常已有合法 HY2/TLS 入站，通过原 FinalMask 控件保存单 UDP Sudoku 的完整有效设置，同 DB-key 新 Controller/browser 重开回读、Compile、显式 Push/真实 applied Task；正常 Clients 从所选来源下载原 Xray native Blob，固定官方 Core 直接消费并取得真实双向载荷。完整能力还包括 PM 不同输入独立亲验、唯一产品 PR/merge、领域及授权 catalog、Worker/资源收口，不能以 helper、Core config-test 或 PR 代替。
 
-当前稳定 PM15-2211 已沿 SUP 本题 `pm-handoff3192/next-pm-result.json` 实际换绑为 root01a18607，直属稳定 SUPERVISOR 当前 root01a185fb；原PM01a185d9准确末turn自然completed/error=null/完整queue0、全部业务控制交清与精确archive complete已独立核，接管decision3195及SUP实核成立。本任sol/max never/full、assigned/唯一branch、原#2211三字段和已完成迁移保持，精确身份/控制只取原Issue与消息箱，不为身份另开PR。SUP已通过 `sup3193-native3198-one-run` 明确一次精确范围；唯一native3192-r1已在remote-reserve首失败终点停止，首结果/控制如下。原3184区间不继续执行。
+当前稳定 PM15-2211 已沿 SUP 本题 `pm-handoff3214/next-pm-result.json` 实际换绑为独立持久 root01a18662，直属稳定 SUPERVISOR 当前 root01a18652。旧 PM01a18607 准确末 turn01a1862b 自然 completed/error=null/完整 queue0、全部业务控制交清及精确 archive complete 已独立核；takeover decision3217 和 SUP 实核成立。本任三字段唯一取原 #2211 与本包 request/work_interval，原 assigned/唯一 branch/完整目标和已完成 root 迁移保持。
 
-唯一未收口W15-2212已在3186唯一同任务继任/3187接管后实际绑定root01a185e7，parent仍PM15-2211，旧01a18598精确archive complete。新任独立完整startup/自有root/sol-high never-full/持久非fork/真实首turn与cwd/fresh2212三字段及3cfb2428实取集成由PM核；本任结果decision3189已交，准确末turn01a185e7-83e6自然completed/error=null、全部queue0，原stop指令accepted/handled，无在途业务写入。原3123/3135及当前Worker未accepted/归档，不因首来源材料收口冒产品验收。
+唯一原 W15-2212 仍 root01a185e7、parent稳定PM15-2211；准确末 turn01a18634-0905 自然 completed/error=null/全部 queue0、paused0/未accepted未归档，原stop accepted/handled，detached clean39312555。原 Worker 与成果不重建；下一新指令合入本任接续人与下列3219精确新段，实际取版并本人核理解可靠性后才能依赖执行。SUP不管理Worker。原3198一次 native3192-r1 已消费，仅作下述旧结果。
 
 ### 本次首Go来源结果与交回
 
@@ -20,7 +20,7 @@
 
 原PM3180已在以上首结果/控制终点按三依据交清，3192唯一继任接管已完成。下一段改选用户原供服务器的原生执行条件，不要求恢复消失PID映像，不继续旧abort低层诊断或预定升级/生产修复；原证明与unknown均保留。完整可靠不同Willow、同一产品PR/review/merge、领域/current/catalog/API/Reference及Worker/资源收口仍未完。
 
-### 本任3192首次原生结果与交回
+### 原PM3192首次原生结果与交回
 
 唯一native3192-r1已消费本段一次运行。五个Go构建、TypeScript/正常SPA-overlay和本地prepare init均status0；首远端OpenSSH reserve实际exit1、stdout空/signal=null，完整原stderr为root.mkdir的FileNotFoundError。PM核实际SSH payload逐字等于执行前remote-control源，确认失败点在 `/opt/xui-proof/pm15-2211-native3192-r1` 创建；必要只读回读也证父目录 `/opt/xui-proof` 不存在。Worker只核新root未核父目录是本次准备前提遗漏，不从此推旧Go SIGABRT或生产根因。
 
@@ -32,44 +32,43 @@
 
 唯一原Worker在同thread新turn01a18634-0905交decision3211，准确自然completed/error=null/完整queue0，PM stop accepted/handled，未accepted/归档；PM已独立审首原件/源码/控制并集成39312555。原件只在Worker assigned `native3192-r1-source/` 与 `native3192-r1/`；PM审核、原机独立回读和首checkpoint只在SUP本题pm-handoff3192，不复制原秘密或整树。
 
-本任首结果/控制结束条件已满足。本人选定原生条件、冻结/补齐canonical runtime前置并管理原Worker和原字节/来源/控制审核的收益已兑现；当前原区间/owner/完整合同/版本和已证未证可靠，无在途现场控制必须本任续接。下一普通准备修正/新一次执行需直属SUP复议，不以目标未完延长本任；这里只完成原current/Issue/控制与安全交回，不追加运行、诊断、完整Willow、Worker accept或产品merge。原Go SIGABRT与旧Task cause边界、全部保护资源和完整产品/生命周期目标保持。
+原PM3192首结果/控制结束条件已满足并最终交清，已自然completed后由本任实际接管。其原首结果、完整旧3198合同/原Worker三字段与原件路由按固定5bc7c895版本及SUP本题 `pm-handoff3192/first-checkpoint.md` 保留；旧run不授权重试。本次3219仅修正已观察父路径准备遗漏并做一次新首结果，完整产品未验边界不减。
 
-### 3198已执行的有界原生合同
+### 本次3219精确有界原生合同
 
-以下保存本次实际合同与原三字段；区间已在上述remote-reserve首失败结束，不授权再次构建/运行。
+SUP已通过 `sup3215-native3219-one-run` 明确本题 `pm-handoff3214/{scope-checkpoint.md,supervisor-scope-decision.md}`。本任仅至首新真实结果/control交SUP复议；普通方法自主择优，无用户目录/技术审批。实际源码/hash和只读现场取同包 `scope-source-hashes.json`、`scope-remote-readonly.json`、`scope-worker-local-readonly.json`，不递归旧包。
 
+Worker tracked仅修改 `tools/hy2-sudoku-proof/native.mjs`、同目录README及本任务末尾本人署名。native只本次ID/root、既有inventory/reserve父路径核验/记录、initial前后最小按阶段收尾；不重写入口或新增状态机/监测/重试/依赖。`native-unit.go`、原prepare/agent-runtime/run/go-source及全部生产源只读。PM单写本冻结与PM15 README/PLAN/REFERENCE_NOTES；无本段catalog/API语义变化，完整后续责任保持。
 
-
-SUP已按PM首scope checkpoint3198明确 `sup3193-native3198-one-run`；准确决定、只读现场与实际所读来源在SUP本题 `pm-handoff3192/{supervisor-native-scope-decision.md,scope-checkpoint.md,server-readonly-inventory.json,server-readonly-precondition.json,scope-source-hashes.json}`。本段在原PM3192三字段内，只到首真实结果/控制交SUP复议；普通方法由PM管理，不额外让用户审批。Worker3203执行前发现的canonical IPC父目录/lock前置，已由PM对照原listener/正式Agent unit及systemd文档核为同一已授权生命周期必要依赖，按本段以下精确条件补明；未消耗唯一构建/run，不增加生产/owner/wire/依赖或独立远端树。原3184已执行合同/三字段/两键overlay的原件与Git3cfb2428、267790f2/go3180-r1保持，不据此追加运行。
-
-Worker tracked仅可新增 `tools/hy2-sudoku-proof/native.mjs`、`native-unit.go`，修改同目录README及本任务末尾本人署名；PM单写本冻结和PM15 README/PLAN/REFERENCE_NOTES本题。原prepare.go/agent-runtime.mjs/run.mjs/go-source.mjs和所有生产源只读，无新增依赖、Go观测overlay、监测框架或原产品合同/owner/封存变化。四current发布同唯一产品branch，Worker实际fetch/read/integrate指定版本后才能依赖执行；不能只读而未集成。
-
-| 新材料 | 实际复用与必要差异 |
+| 实际直接复用 | 此次必要差异 |
 |---|---|
-| native.mjs | 复用原prepare.go的全新DB/key/Client/Binding/policy/certificate及新root node-init，agent-runtime/run的正常Go/SPA-overlay构建和HTTP Save/一次Push/首Task保存，go-source的执行前完整来源manifest与实际outer close/工具exit记录。仅将Node执行端改为原服务器的OpenSSH/SFTP/CLI-UDS/原生Agent/systemd；不用PRoot、service proxy或模拟native响应。原credential通过正常PATCH改为原profile key的private_key/root，Node PATCH明确host/ssh_port=22/credential_id；secret仅内存到原SecretCodec的新DB，不记录明文请求、不另存原key。 |
-| native-unit.go | 只薄调用现有install.RenderXrayUnit(binary,configPath)输出原Content，避免复制模板/新provider；之后仍由生产Apply/Bind/owner控制。 |
+| 原native直接派生agent-runtime的五Go/typecheck/正常SPA-overlay、原prepare init/node-init、新DB-key/身份/政策/证书、正常HTTP credential与Node PATCH、Save/一次Push/首Task及完整source/outer组织 | 仅新 `native3214-r1` 和明确新root/父路径核验；不调用旧run或观测Go overlay。原profile key只内存到原SecretCodec的新DB，credential请求体继续redacted，不复制原key。 |
+| 原薄native-unit直接调用install.RenderXrayUnit、原生OpenSSH/SCP与生产SSH/SFTP→CLI-UDS→原Agent owner/Apply/Bind | 固定Core26.7.28/原Go-Web依赖不变；仍先真实初始Core active及原argv GetUnit/ExecStart/proc核验，再本次Agent原1s owner和正常Save/Push。初始不当applied/confirmed。 |
+| 原before备份、原三文件恢复、原transient及RuntimeDirectory两属性、原control/journal收集 | initial请求前失败只读回核，不stop原unit/重写未改文件；initial已发或unknown必须先核同一请求实际执行/在途控制，不能把requested当executed，再按实际发生步骤收回本题控制。 |
 
-本次资源仅Worker assigned全新 `.local/hy2-sudoku-native/native3192-r1-source/` 和 `native3192-r1/`。source在执行前保存完整实际入口/采用源/生成物来源、版本/hash/HEAD/dirty/命令/manifest；run保新input/DB-key、完整Task/revision/receipt/请求响应、真实加载配置/hash/进程/journal、成功失败、实际outer close/工具session/实测exit与精确control。已存在目录/unknown沿原请求查，不换名重试；本次二进制hash、实际build info/stamp与源码版本分别记录，不从stamp冒认编译内容。
+新local仅原Worker assigned `.local/hy2-sudoku-native/native3214-r1-source/` 与 `native3214-r1/`。source在执行前保完整采用源/实际entry-control/差量/hash/HEAD-dirty/版本/命令/manifest，run保新input/DB-key/证书、原HTTP/Task/revision/receipt、真实进程/config/hash/journal、首失败或成功和control；工具session/实测exit与outer close/PID/time分别落盘。已有目录或unknown只核原对象，不换名执行，不覆盖旧输入/expected/seal/run。binary hash/实际buildinfo stamp与源码HEAD分列。
 
-远端只用 `154.36.144.141` 的新 `/opt/xui-proof/pm15-2211-native3192-r1/`，profile只读 `/work/xui/.local/user-resources/certificate-frt-20261020/authorization.json`，采用原SSH key，用户有效期到2026-11-02 Asia/Shanghai无具体时刻。只读已核Debian12/systemd252、xray/xnode-agent inactive/disabled/无dropin及原x-ui/Core80/443/SSH存在；开写前fresh核原角色/服务/全部queue、现场单写者与原key、保护进程及精确端口。
+唯一新remote `/opt/pm15-2211-native3214-r1/`，直接复用已核 `/opt`（root0755/非symlink/rw可执行），不改其元数据、不创建或接管 `/opt/xui-proof`。开写前fresh完整父链和新root不存在，只一次root.mkdir(mode0700)；新root、before和node新layout及全部成功失败证据保留，不删除凑原状。原三宿主文件仍仅 `/usr/local/bin/xnode`、`/etc/xui/agent/config.json`、`/etc/systemd/system/xray.service`，完整原bytes/mode/uid/gid/hash先留本题remote before；旧Agent binary/unit、旧DB/证书/ACME/其他tree不消费、不改不启。
 
-原机 `before/` 保全完整原bytes/mode/uid/gid/hash后，仅可临时替换 `/usr/local/bin/xnode`、`/etc/xui/agent/config.json`、`/etc/systemd/system/xray.service`；结束恢复三文件/daemon-reload并核原inactive/disabled。旧Node DB/证书/ACME/其他tree不消费、不移动；旧xnode-agent二进制及其service不改不启。唯一transient `xui-pm15-2211-native3192-r1.service` 用Type=exec/Restart=no，并直接复用原Agent unit的 `RuntimeDirectory=xui`/`RuntimeDirectoryMode=0755` 运行本次Agent；canonical `/run/xui/agent.sock` 及生产派生 `.lock` 只属此生命周期。开写前核 `/run/xui`/socket/lock均不存在，已有对象则按原trigger停交，不接管或清理。默认RuntimeDirectoryPreserve=no，停止本次unit后由systemd收清其runtime目录和派生物，最终明确核三者均无及无监听；不加手动清旧目录/锁流程。生产Push仅本次 `/var/lib/xui/inbox/<revision_id>.json`，保全部旧新upload，不清目录。local Controller TCP33422，remote API TCP33423/HY2 UDP33424均loopback；不动原x-ui/Core80/443/SSH/原keys或防火墙/DNS，remote本次证据在到期前准确保存在项目。
+唯一transient `xui-pm15-2211-native3214-r1.service` 使用原Type=exec/Restart=no和RuntimeDirectory=xui/RuntimeDirectoryMode=0755。canonical `/run/xui`、`agent.sock`、`agent.sock.lock` 开写前必须均无，已有对象/owner则停交；由同unit创建/停止收清，不手工清旧目录/锁。原Push自行准备inbox，只留本次 `/var/lib/xui/inbox/<revision_id>.json`，全部旧新upload保全。local Controller TCP33422，remote API TCP33423/HY2 UDP33424均loopback；原x-ui602/Core637/SSH608/startticks/exe/argv、80/443/22、SSH可达/authorized_keys和公开host-key摘要保持，不云/DNS/防火墙写。
 
-必要原生前提：只读原argv GetUnit实际报unit not loaded，systemctl show可读inactive文件不等于持续loaded。故以固定官方Core26.7.28、原RenderXrayUnit和原最小prepared-direct初始配置先**真实启动本次Core**，核active/MainPID/exe/argv与原GetUnit/ExecStart读取，再启动原1s owner的Agent并正常Save/Push。初始Core只是执行条件，不能算applied/confirmed；不以假响应、LoadUnit循环或生产fallback绕过。初始与Push后真实Core世代分别记录。固定ZIP8195d909…/binary64d46afb…、原Go/Web依赖保持，不安装升级。
+原受限profile `/work/xui/.local/user-resources/certificate-frt-20261020/authorization.json` 只读，原key不输出/复制。服务器有效期2026-11-02 Asia/Shanghai无具体时刻，证据及时保存在项目。执行前fresh原Role准确turn/全部queue/暂停验收/原指令与必要成果、本人理解可靠性/现场单写者、原keys/服务/完整父链/权限/新root与端口和依赖；PM持现场控制至精确交清，唯一原Worker执行。四current同branch发布后Worker实际fetch/read/ff integrate指定版本，回执实际SHA后依赖执行。
 
-唯一命令 `node tools/hy2-sudoku-proof/native.mjs .local/hy2-sudoku-native/native3192-r1`。所有正常构建/准备都计入这一次run，首构建/初始服务/启动/绑定/控制失败或unknown立即保存并精确恢复，不跨失败前置或返修再试。正常新Save/一次Push后保存首次Task终态或原有有界超时；确为succeeded/applied才最多一次原xnode snapshot --json及系统服务/进程身份观察，unknown保持unknown，不轮询到绿。随即停止本题Agent/Core、收journal/真实结果、恢复三文件和原服务，核SSH/keys/受保护进程端口及无本题PID/socket/listener。outer close0不等于Task成功；即使一次成功也不说明旧abort根因或原偶发问题已修。
+唯一命令 `node tools/hy2-sudoku-proof/native.mjs .local/hy2-sudoku-native/native3214-r1`。薄语法/派生/路径自查允许，正式五Go/typecheck/SPA和全部准备计入这一次run；首构建/准备/初始Core/Agent/启动/绑定/控制失败unknown立即停依赖保首结果，按实际发生步骤恢复。未发initial无宿主替换则只读核已发生reserve/上传及保护对象，不stop原unit或重写未改文件；initial已发/unknown先核原请求真实执行与在途状态，控制未明不并发恢复或发下一业务命令。只对实际已发生变更执行原before恢复及daemon-reload，最终分别核原三文件/原inactive-disabled、原keys/SSH/保护进程端口、本题PID/runtime三对象/监听全释；未发生明确无需/未执行恢复，不冒恢复通过。
 
-Worker本段独立三字段（原Role接续，不换绑/重建或复制上级区间）：
+原正常新Save/一次Push后只取该Task首终态或原30秒有界超时；确为succeeded/applied才至多一次原snapshot及systemd/进程身份观察，随后立即精确收回本题控制。Worker交immutable材料/首真实结果/原件和control，PM独立核源码/实际outer-工具exit与现场后checkpoint交SUP，本段即到界。outer close0不当Task成功，本次成功也不说明旧Go SIGABRT/旧Task cause、原偶发问题已修或完整能力。
+
+Worker本次独立三字段（取代已结束3198执行区间；旧原文按5bc7c895及原Issue历史保留）：
 
 ```json
 {
-  "scope": "在原W15-2212/#2212、原assigned detached及同一产品能力内接续已交3189后的必要原生条件材料。实际fetch/read/integrate PM本次四current冻结版，理解后直接复用原prepare.go、agent-runtime/run构建-SPA-正常Save/Push与go-source的完整来源/outer记录；仅新增native.mjs和薄调用install.RenderXrayUnit的native-unit.go、补README及本人末尾署名。用原受限profile/原key和154.36.144.141原生systemd，保全三原文件后仅一次全新native3192-r1：本次固定Core真实初始active→本次Agent原1s owner/CLI-UDS→新Controller/DB-key正常credential与Node PATCH→正常Save/一次Push→首Task终态；仅succeeded/applied后最多一次snapshot及系统服务/进程身份观察。保存执行前完整源/版本/hash/manifest、真实结果/实际outer与工具exit，精确停止本题资源、恢复三文件及原服务/SSH keys/保护进程，交直属PM。",
-  "end_condition": "本次最小材料和唯一native3192-r1的首真实结果/控制及immutable提交交直属PM后自然返回；正常构建/准备都计入这一次run，首构建/初始Core/Agent启动/绑定/控制失败或unknown立即停并精确恢复。正常Push只等此Task首终态或原有有界超时；不返修试错、第二构建/run、旧Task重放、六轮/Blob/双向/反证、完整Acer-Willow、accept或merge。",
-  "review_triggers": "原Role/准确末turn/完整queue/暂停验收或单写者不清，发布版本/精确路径/原profile-key/期限/原keys或服务状态不符，原件目录已存在或请求unknown，首构建/启动/控制失败unknown、材料返修或理解负担增长，以及需要额外tracked/remote路径、公开安全wire/生产合同/owner/依赖/封存变化时，按DELIVERY三依据decision交PM；原Go SIGABRT来源边界和旧Task无记录cause保持，不从新原生首结果推旧根因/故障已修或完整能力。"
+  "scope": "在原W15-2212/#2212、原assigned detached和唯一产品branch内，接续PM3214本次已观测父路径准备修正；实际fetch/read/ff integrate本次四current冻结版，直接复用既有native.mjs派生agent-runtime/prepare/薄RenderXrayUnit/正常构建SPA-HTTP Save-Push和来源outer组织。仅原位改native.mjs的全新native3214-r1与远端/opt/pm15-2211-native3214-r1、现有reserve父目录核验及initial请求前后最小按阶段收尾；更新README和本人任务末尾署名。原RuntimeDirectory两属性和其起止三对象直接复用。本人fresh核原服务、完整父链、keys/保护对象、权限/单写者和新目录，执行至多一次全新有界命令：正常五Go/typecheck/SPA/prepare、新root原机三文件before、初始Core真实active/原GetUnit-ExecStart、本题Agent原1s owner/CLI-UDS、新Controller/DB-key正常credential-Node PATCH、原Save/一次Push首Task终态或原有界超时；仅succeeded/applied后至多一次snapshot和系统身份观察。保完整执行前源码/manifest/版本/hash/HEAD-dirty/命令、实际outer及工具session-exit、首真实结果和精确控制后immutable提交交PM。",
+  "end_condition": "原最小材料与唯一native3214-r1的首真实结果/控制、immutable提交交直属PM后自然返回；正常构建和准备全计入这一次run，首构建/准备/初始Core/Agent/启动/绑定/控制失败或unknown立即停依赖，按实际执行阶段交清控制和精确恢复。initial请求前无宿主替换则只读核现场，不stop原unit或重写未改文件；确认initial执行后沿原before收回本题资源并恢复三文件/原服务/SSH keys和保护对象。unknown先核原请求与真实在途写者，不重放。无第二构建/run、进一步返修试错、旧Task重放、六轮/Blob/双向反证、完整Acer-Willow/accept或merge。",
+  "review_triggers": "原Role准确末turn/全部queue/暂停验收/原指令或单写者不清，实际取版/路径/父目录/权限/资源期限/原keys-服务不符，目录已存在或请求unknown，首新失败unknown/控制或恢复不明、进一步材料返修/理解负担增长，以及需要额外tracked/remote路径、生产或公开安全wire/owner/依赖/封存变化时，按DELIVERY三依据decision交PM。原3198 run已消费不执行，旧Go SIGABRT的返回已证/映像低层unknown与旧Task无cause分开；新结果不证明旧根因/故障已修或完整能力。"
 }
 ```
 
-原Worker最近sol/high never/full保持：当前明确的是已有源码/正常API的有界材料适配和一次运行条件，旧前置失败没有模型能力依据，不升降档。PM fresh核其准确末turn自然completed/error=null、完整queue0、paused0/未accepted及原stop accepted/handled；其原Agent/prepare/来源上下文可直接承接本段，故在原Role给新指令，不重建Worker或重放旧请求。Worker若发现本人理解负担/原区间收益已失效，按上方trigger交回，不勉强执行。首结果/控制由PM独立核后checkpoint交SUP即到界，不自动第二run、旧Task、六轮/Blob/双向/反证、完整不同Willow、Worker accept或产品merge；完整目标保持。
+原Worker最近sol/high never/full保持：本次是本人刚交清的native材料、现已核普通父路径和阶段收尾的窄适配，无模型能力升档依据。PM fresh核其原末turn/queue/暂停验收与stop和原必要成果，原材料上下文有直接连续性；Worker仍须自行核本任理解可靠性，若失效按trigger decision交回，不重建或勉强执行。本段无第二构建/run、进一步返修试错、旧Task、六轮/Blob/双向/反证、完整Willow、Worker accept或产品merge；原Go已证/unknown、所有原件和完整产品/lifecycle目标保持。
 
 ## 工作树、版本、读取与权限
 
