@@ -289,3 +289,23 @@ corresponding calls. The original prepare/native-unit/agent-runtime/run/go-sourc
 and production source are read-only. All original one-run source/outer/tool,
 actual-stage recovery and protected-resource checks remain in force. This
 prerequisite gap does not establish the old upload Task's underlying cause.
+
+
+The single `native3226-r1` attempt is consumed. Builds, reserve/uploads,
+normal unit rendering, real initial Core/Agent, credential and Node PATCH
+completed. The sole initial test-ssh returned HTTP 500 / INTERNAL_ERROR,
+request_id `275b293911b9211a289965fc622a81d0`, at 08:34:20.186Z.
+It was neither allowed 200 nor the exact normal 409 challenge, so no confirm,
+fresh test, Save, Push, Task, revision, receipt or snapshot followed. The
+underlying SSH cause remains unknown; no further diagnosis or retry occurred.
+
+Actual wrapper3766924/entry3766968 ran 08:27:51.526Z–08:34:26.656Z,
+closed 1/signal null; invoking tool session67499 independently measured exit 1.
+Cleanup stopped the actual new Agent/Core and restored the three changed files.
+Fresh readback verified original file metadata/hashes, keys and protected
+process identities, inactive/disabled original services, no runtime parent,
+socket, lock or proof listeners, and remote service PIDs19566/19583 absent.
+All 25 recorded local PIDs exited. Source44/entry/control/diffs/manifest and
+raw HTTP/stages, binary identities, journals, result and control remain in the
+two new private directories; remote root/before/node remain on the server.
+This first result ends the interval; no second build/run or Push is authorized.

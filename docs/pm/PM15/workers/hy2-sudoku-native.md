@@ -261,3 +261,16 @@ actual outer wrapper3651041/entry3651084，07:12:12.543Z→07:18:25.667Z实测cl
 材料只允许一次初test200真实dns/connect/auth/command或本Node/154.36.144.141:22精确409正常挑战；后者候选algorithm/fingerprint须匹配本次reserve原SSH读取的公开host-key，原四键expected_version/endpoint/algorithm/fingerprint只confirm一次并核返回版本，再一次fresh test200，否则停依赖。新外层/实际派生entry/Python control编译语法/唯一路径自查已过，尚未正式构建或运行。
 
 08:26Z本人fresh只读核/opt及必要完整父链/权限/rw无noexec、约11.3GB空余，新local两目录和remote root均不存在；三runtime对象/本题端口空、新transient not-found、原两unit inactive-disabled/MainPID0/无dropin。三原文件hash-mode-uid-gid、原keys及保护602/608/637 startticks-exe-argv/80-443-22保持；新增公开host-key SHA256指纹由原SSH直接读取，原key未复制/输出。原profile只读/期限未到，现场PM单写本人唯一执行。正式构建/全部准备随后仅计入原授权的一次命令，所有旧新原件保全。
+
+
+### W15-2212 本人 native3226-r1 首非预期信任响应与控制交清（2026-10-29）
+
+本人按3233唯一命令仅一次执行，执行前HEAD5614199c35915600ad1c4c7a3184e5bdf05c7d8a/dirty空；44完整采用源、实际entry/remote-control与entry.diff/native.diff、manifest/hash/版本/命令及工具原件在assigned native3226-r1-source，全部源码/生成物hash已核。原native-unit/prepare/agent-runtime/run/go-source与全部生产源未改，无Go overlay/依赖升级/owner/wire/封存变化。二进制hash/实际Go build-info与采用源码分列保全，不用stamp冒源码HEAD。
+
+五Go/typecheck/SPA/local-init、reserve/原机完整before/上传、remote node-init/原RenderXrayUnit均0。初始固定原生Core19566/start55924502/exe-argv对应新root/active.json，原GetUnit/ExecStart各0；唯一transient Agent19583/start55924682真实active，原1s owner与canonical parent0755/socket inode1736/lock实测保存，初始仅前置不当applied/confirmed。正常credential及Node PATCH完成；唯一初test-ssh在08:34:20.186Z返回HTTP500/INTERNAL_ERROR、request_id275b293911b9211a289965fc622a81d0。完整原HTTP状态/headers/raw和真实assert栈保全，非允许200/精确409，立即停止依赖；未发confirm/fresh test/Save/Push，Task/revision/receipt/snapshot/后观察均None/未发生，不猜底层SSH cause、不追加定位或旧Task重放。
+
+实际outer wrapper3766924/entry3766968，08:27:51.526Z→08:34:26.656Z closed/status1/signal=null；工具session67499、初chunk24c6dd/末a7db33/实测exit1独立保留，不由源码exitCode倒填。remote cleanup实际exit0，准确停止本题Agent/Core，三原文件确已替换并按remote before全恢复原bytes/mode/uid/gid/mtime/hash后daemon-reload；完整stage/原native配置/进程/原commands/journal、公开host-key指纹及实际采用源均保存。
+
+08:35Z必要fresh只读回核三原文件/keys/public fingerprints与before相同；保护602/608/637的startticks/exe/argv及22/80/443保持，原两unit inactive-disabled/MainPID0/无dropin、唯一transient inactive/MainPID0，本题远端19566/19583均无、精确newroot进程无。runtime父/socket/lock全无、33423/33424无监听；25个本地准确记录PID全退出、精确root进程/33422及相关UDS无监听，无在途本题控制。新remote root/before/node及所有原件保留，不下载原before秘密或复制原key，不清旧目录/锁/上传或原成功失败。
+
+唯一run首失败/control结束条件已满足；本次三依据只支持将同一源→首非预期HTTP→实际恢复/control→immutable署名交清，交PM后自然返回，失效点已经到达。可靠证据为本次3233/owner/版本/原HTTP500及所有后续未发生可对应，旧3225 upload/cause未知、3213父目录、3191 Go返回已证而映像低层unknown继续分列，不相互补因果。下一接续点仅PM独立核本次first-native-result/final-control/源-工具outer与现场后checkpoint交SUP复议，无自动返修/第二构建run或Push/六轮-Blob-双向反证/完整Willow/accept/merge；本段不delivered，完整产品及领域/current/catalog/API/Reference和资源余项保持。
