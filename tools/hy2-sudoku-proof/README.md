@@ -166,3 +166,44 @@ ID. Match Go child PID to proxy PID and the complete serial native/proxy
 sequence and bytes; missing or ambiguous evidence remains unknown. These
 observations describe only this new run, cannot reconstruct old causes or
 clear intermittent Willow interference, and are excluded from release builds.
+
+The PM3198 native Node entry reuses the same intake's build/SPA/prepare,
+normal Save/Push and first terminal Task, with native SSH/SFTP/CLI/UDS and
+systemd on the authorized server. It adds no Go overlay or production changes:
+
+```sh
+node tools/hy2-sudoku-proof/native.mjs .local/hy2-sudoku-native/native3192-r1
+```
+
+All builds and remote preparation count as this single attempt. Its source
+directory saves full adopted sources, the derived entry/diff, remote control
+source, versions/hashes/HEAD/dirty state and commands before execution, followed
+by actual outer close/PID/times. Retain the invoking tool's session and measured
+exit separately. Dependencies must already exist; this entry installs none.
+
+Only the existing authorized profile/key is used. The key passes in memory to
+the normal credential PATCH and SecretCodec; its request body is redacted in
+records. The remote root is `/opt/xui-proof/pm15-2211-native3192-r1`. Original
+xnode/config/xray-unit bytes and metadata stay in its `before/` on that server;
+the local evidence download excludes those original contents. The entry calls
+the production `RenderXrayUnit` through `native-unit.go` and first establishes
+a real initial Core with the original prepared-direct configuration. That
+initial service is an execution condition, with no applied/confirmed claim.
+
+The original Node state, Agent binary/service, x-ui/Core/SSH and keys remain
+protected. Only the frozen three files, transient Agent, canonical IPC and
+this revision's upload are used. The actual Agent listener also requires an
+existing `/run/xui` and creates `agent.sock.lock`; the original service manages
+these with `RuntimeDirectory=xui`. Resolve that observed runtime-path scope
+gap before executing this entry (Worker decision3203); it has not been run.
+
+Any first build/start/binding/control failure or unknown stops the attempt.
+After the Task's first terminal state or original bounded timeout, perform
+cleanup. Only succeeded/applied permits at most one snapshot and system
+identity observation. Stop this attempt's Agent/Core, restore all three files
+and original inactive/disabled states, and verify protected keys/processes and
+released ports/socket. New run evidence and journals are downloaded to the
+private run directory. No second build/run, Blob/traffic/negative-control or
+full Willow follows; native success would not establish the old abort's cause
+or complete product acceptance. Server authorization expires on 2026-11-02
+Asia/Shanghai, with no specific time supplied by the user.
