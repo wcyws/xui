@@ -192,10 +192,14 @@ initial service is an execution condition, with no applied/confirmed claim.
 
 The original Node state, Agent binary/service, x-ui/Core/SSH and keys remain
 protected. Only the frozen three files, transient Agent, canonical IPC and
-this revision's upload are used. The actual Agent listener also requires an
-existing `/run/xui` and creates `agent.sock.lock`; the original service manages
-these with `RuntimeDirectory=xui`. Resolve that observed runtime-path scope
-gap before executing this entry (Worker decision3203); it has not been run.
+this revision's upload are used. The same transient directly adopts the
+original service's `RuntimeDirectory=xui` and `RuntimeDirectoryMode=0755`.
+Before any remote writes, `/run/xui`, its socket and `agent.sock.lock` must
+all be absent; existing objects stop the attempt. Systemd creates and removes
+this runtime directory with the unit. Records include parent/lock identities
+and verify all three paths are absent at cleanup; there is no manual removal
+of an old directory or lock. This resolves decision3203 under the original
+canonical IPC lifecycle, as frozen in `f885cdd8`.
 
 Any first build/start/binding/control failure or unknown stops the attempt.
 After the Task's first terminal state or original bounded timeout, perform
@@ -207,3 +211,10 @@ private run directory. No second build/run, Blob/traffic/negative-control or
 full Willow follows; native success would not establish the old abort's cause
 or complete product acceptance. Server authorization expires on 2026-11-02
 Asia/Shanghai, with no specific time supplied by the user.
+
+The single `native3192-r1` attempt has now stopped during remote root
+reservation: the remote parent `/opt/xui-proof` was absent. Builds, SPA and
+local init completed, but no files were uploaded/replaced and no native
+Core/Agent, Save or Push ran. Its exact source/manifest, first failure,
+outer/tool exit 1 and control remain in the two private directories. The
+attempt is consumed; do not create the parent and rerun under this interval.

@@ -28,7 +28,8 @@ def service(name):
  return dict(l.split('=',1) for l in r['stdout'].splitlines() if '=' in l)
 def inventory():
  keys=[pathlib.Path('/root/.ssh/authorized_keys'),*sorted(pathlib.Path('/etc/ssh').glob('ssh_host_*_key.pub'))]
- return {'at':now(),'pid1':pathlib.Path('/proc/1/comm').read_text().strip(),'machine':os.uname().machine,'root_exists':root.exists(),'socket_exists':pathlib.Path('/run/xui/agent.sock').exists(),
+ return {'at':now(),'pid1':pathlib.Path('/proc/1/comm').read_text().strip(),'machine':os.uname().machine,'root_exists':root.exists(),'socket_exists':os.path.lexists('/run/xui/agent.sock'),
+  'runtime_parent_exists':os.path.lexists('/run/xui'),'socket_lock_exists':os.path.lexists('/run/xui/agent.sock.lock'),
   'services':{u:service(u) for u in ['xray.service','xnode-agent.service']},'files':{k:meta(p) for k,p in targets.items()},
   'keys':{str(p):meta(p) for p in keys},'protected':{str(pid):proc(pid) for pid in [602,608,637]},'listeners':run(['ss','-H','-lntup'])}
 def loaded(label):
@@ -43,7 +44,7 @@ mode=sys.argv[1]
 if mode=='inventory': print(json.dumps(inventory()))
 elif mode=='reserve':
  before=inventory(); assert before['pid1']=='systemd' and before['machine']=='x86_64'
- assert not before['root_exists'] and not before['socket_exists']
+ assert not before['root_exists'] and not before['socket_exists'] and not before['runtime_parent_exists'] and not before['socket_lock_exists']
  assert not re.search(r':3342[34]\s',before['listeners']['stdout'])
  for state in before['services'].values(): assert state['ActiveState']=='inactive' and state['MainPID']=='0' and state['UnitFileState']=='disabled' and not state['DropInPaths']
  assert all(not v['symlink'] for v in before['files'].values())
@@ -59,13 +60,14 @@ elif mode=='initial':
   shutil.copyfile(root/src,targets[name]);os.chmod(targets[name],{'xnode':0o755,'config':0o600,'unit':0o644}[name]);os.chown(targets[name],0,0)
  run(['systemctl','daemon-reload']);run(['systemctl','start','xray.service']); print(json.dumps(loaded('initial-core')))
 elif mode=='agent':
- run(['systemd-run','--unit='+unit,'--property=Type=exec','--property=Restart=no',str(root/'xnode-agent')])
+ run(['systemd-run','--unit='+unit,'--property=Type=exec','--property=Restart=no','--property=RuntimeDirectory=xui','--property=RuntimeDirectoryMode=0755',str(root/'xnode-agent')])
  for n in range(300):
   if pathlib.Path('/run/xui/agent.sock').exists(): break
   time.sleep(.1)
  else: raise RuntimeError('Agent socket readiness timeout')
  state=service(unit); assert state['ActiveState']=='active' and int(state['MainPID'])>0
- value={'at':now(),'service':state,'process':proc(int(state['MainPID'])),'socket_inode':pathlib.Path('/run/xui/agent.sock').stat().st_ino};save('agent-identity.json',value);print(json.dumps(value))
+ parent=pathlib.Path('/run/xui').stat()
+ value={'at':now(),'service':state,'process':proc(int(state['MainPID'])),'socket_inode':pathlib.Path('/run/xui/agent.sock').stat().st_ino,'runtime_parent':{'inode':parent.st_ino,'mode':parent.st_mode&0o7777,'uid':parent.st_uid,'gid':parent.st_gid},'socket_lock':meta('/run/xui/agent.sock.lock')};save('agent-identity.json',value);print(json.dumps(value))
 elif mode=='observe': print(json.dumps(loaded('after-push-core')))
 elif mode=='cleanup':
  before=json.loads((root/'before/manifest.json').read_text()); results=[]
@@ -91,7 +93,7 @@ elif mode=='cleanup':
  for name,v in before['keys'].items(): assert after['keys'][name]['sha256']==v['sha256'] and after['keys'][name]['mode']==v['mode']
  for pid,v in before['protected'].items():
   for k in ['pid','starttime','exe','argv']: assert after['protected'][pid][k]==v[k]
- assert not after['socket_exists'] and not re.search(r':3342[34]\s',after['listeners']['stdout'])
+ assert not after['socket_exists'] and not after['runtime_parent_exists'] and not after['socket_lock_exists'] and not re.search(r':3342[34]\s',after['listeners']['stdout'])
  leftovers=[]
  for p in pathlib.Path('/proc').glob('[0-9]*/cmdline'):
   try:
@@ -129,6 +131,7 @@ const files = [
   'tools/hy2-sudoku-proof/native.mjs', 'tools/hy2-sudoku-proof/native-unit.go',
   'tools/hy2-sudoku-proof/agent-runtime.mjs', 'tools/hy2-sudoku-proof/prepare.go', 'tools/hy2-sudoku-proof/run.mjs', 'tools/hy2-sudoku-proof/go-source.mjs',
   'internal/node/install/xray_unit.go', 'internal/node/install/units.go', 'internal/node/install/bootstrap.go',
+  'internal/node/install/templates.go', 'internal/node/ipc/common/listen_unix_socket.go',
   'internal/node/xray/runtime_status.go', 'internal/node/xray/loaded_core.go', 'internal/node/xray/installed_core.go',
   'internal/node/deploy/apply_service.go', 'internal/node/agent/config.go', 'internal/node/agent/run.go', 'internal/node/agent/traffic_runtime.go',
   'internal/controller/httpapi/credentials/handler.go', 'internal/controller/credentials/update.go',
