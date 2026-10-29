@@ -7,19 +7,15 @@
 
 ## 当前 HY2 Sudoku native 完整能力 #2211
 
-唯一integrating PM15-2211已沿SUP本题3214唯一result实际接管为root01a18662，直属稳定SUPERVISOR当前root01a18652；旧PM准确末turn自然completed/queue0/控制交清和精确archive complete、decision3217及SUP实核成立。原assigned/唯一branch、完整合同与精确路径只取[唯一任务](workers/hy2-sudoku-native.md)，本任三字段只取原[#2211](https://github.com/wcyws/xui/issues/2211)/本包request。
+稳定 integrating PM15-2211 已沿本题3226唯一result实际换绑为root01a186a9，parent稳定SUPERVISOR当前root01a1869a；旧PM准确末turn自然completed/全queue0、最终业务控制交清和精确archive complete已fresh核，decision3231已报告。原assigned/唯一branch、完整合同与精确路径只取[唯一任务](workers/hy2-sudoku-native.md)。本任三个字段唯一取原[#2211](https://github.com/wcyws/xui/issues/2211)及本题3226 request/work_interval。
 
-旧native3192-r1五Go/SPA/local-init绿后在首reserve因父目录/opt/xui-proof不存在而SSH/outer/工具exit1，未root/before/上传/替换/初始Core-Agent-Controller/Save-Push-Task，不能冒原生条件或恢复通过。执行前26源/hash、f885+dirty与immutable393、实际工具返回和原机未变更/keys/保护对象及12PID-监听全释已由原PM独立核；原Worker末turn自然completed/queue0、stop handled，未accepted/归档。原Go SIGABRT/32bytes与唯一request已证，映像/低层unknown和旧Task无cause继续分列；不由Python准备失败解释或补填。
+本任先本人只读核3225 upload的真实provider-consumer、采用源与完整必要条件，给精确路径/单写者/保护与保全恢复checkpoint；SUP明确一次新有界段后才管理唯一原W15-2212实施，首新结果/control或更早trigger交回。构建准备计入唯一run，不自动第二run/旧Task、六轮/Blob/反证、完整Willow/accept/merge；普通方法与已有资源不增用户技术审批。
 
-SUP明确3219后，四current683bd893/两Issue同步、原Worker实际ff与3222已核；仅最小native父路径/initial实际阶段收尾、README/本人署名，本地材料b1031e5d执行前clean/26源和实际SSH payload对齐，最终immutable212d3c2c已独立审集成。唯一native3214-r1越过旧父目录遗漏，五Go/SPA/init、reserve/原机before/上传/remote init和原RenderXrayUnit0，原生初始Core18514及Agent18531/原RuntimeDirectory三对象真实成立；初始不当applied。正常credential-Node PATCH/Save200/一次Push202后首Task0d37734b failed/upload/0、deployment.upload_failed、transferred_bytes0，无receipt/applied/confirmed/入口snapshot或后观察，未进一步诊断原因。
+3225已核原生初始Core/Agent与RuntimeDirectory前置成立，正常Save200/一次Push202后首Task failed/upload/0、deployment.upload_failed、transferred_bytes0，无receipt/applied/confirmed；实际三文件恢复、原keys/保护602-608-637与80-443-22保持、本题PID/runtime/监听全释，新root/before/node全保留。原26采用源/actual outer-tool与immutable212d、发布f6e3b5c7及最终交清按唯一任务指定3214短包复用，上传底层cause未知，不用准备SCP/Agent日志或旧两次失败补因果。
 
-actual outer/工具实测exit0只表观测/cleanup；原三文件确已替换，现真实停止本题两服务并恢复原bytes/mode/uid/gid/daemon-reload。PM独立SSH核原文件keys/保护602-608-637及80-443-22/原两unit inactive-disabled保持，本题PID/runtime三对象和监听全无，25本地PID全释；新root/before/node/全部原件保留。CLI/Agent/Controller stamp a8/modified=false与实际b103采用源、binary hash分列，无Go overlay/生产或依赖变更。
+当前已核原停止库残留本地127.0.0.1:22信任、Node改址后confirmed0/version2；生产共享SSH上传前置与准备SCP分开。获准最小接续复用原正常test-ssh/明确候选确认/fresh test，在原native材料补齐这一已观察前置，精确方案见唯一任务/3226 scope-checkpoint，SUP已明确3233精确一次新段，完成冻结发布/原Worker可靠性与实际取版后执行。唯一原Worker准确最新turn自然completed/queue0、paused0未accepted/归档，原指令/成果及控制已核；派前由PM冻结新区间并核本人理解可靠性，不重建。
 
-首结果/control已到本任终点，checkpoint3225及同任务交回3226已登记；唯一原Worker自然completed/完整queue0，decision3223已独立核并handle，未accepted/归档。当前只完成current/Issue/材料发布和最终交清，不追加诊断/返修或第二run、旧Task/六轮/Blob/双向反证/完整Willow/accept/merge。准确原件/完整合同与下一接续点只取唯一任务和SUP本题pm-handoff3214/first-checkpoint.md；下一由直属SUP复议唯一同任务接续，普通方法不增用户技术审批。
-
-完整十字段/alias/null/实际ASCII-pattern/未规范化原值、同Frozen.Draft端点与历史final/member、当前Binding/B-A/runtime、manual/hostname/明确port、raw/Base64 unsupported-null/native URI-null及同次ZIP零partial保持。Acer首集成、短绿及受干扰Willow不替可靠终验；完整不同Willow、同一产品PR/review/merge、精确领域/current/catalog/API/Reference和Worker资源收口仍未完。本地bridge不冒宿主systemd/Bootstrap，最终Docker/LAN/public目标保持。
-
-原2208/2204/2201和本题所有树/branch/DB-key/input/expected/seals/成功失败run、c002锁refs、PM17六refs、旧CF-DD/old-stack.bundle/指定heads及正常Agent-Core原址保全；不消费accepted私料、不复制秘密或清objects/refs/gc.log，不因archive删除。
+完整十字段/alias/null/实际ASCII-pattern/原值、同Frozen.Draft端点与历史final/member、当前Binding/B-A/runtime、manual/hostname/明确port、raw/Base64 unsupported-null/native URI-null与同次ZIP零partial保持。可靠不同Willow亲验、同一产品PR/review/merge、精确领域/current/catalog/API/Reference和Worker资源收口仍未完；Acer/短绿/受干扰Willow不替终验。最终Docker/LAN/public目标及全部本题与2208/2204/2201树/branch/DB-key/input/expected/seals/成功失败run、c002/PM17六refs/旧CF-DD/old-stack.bundle/指定heads和正常Agent-Core原址保全，不清refs/objects/gc.log或因archive删除。
 
 ## 逐入口监测的原导出消费者 #2056
 
