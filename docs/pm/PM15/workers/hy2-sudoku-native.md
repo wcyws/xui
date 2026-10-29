@@ -244,3 +244,14 @@ Push X 后只 Save Y，applied 完整 X/原 revision 保持、saved_draft 完整
 外层实测wrapper3521725/entry3521768于05:51:09.664Z开始、05:51:28.521Z close status1/signal=null；工具session9627/实测exit1已持久保存。执行后26份来源与生成物摘要未变，五份二进制实际hash/build info另保，不能用stamp冒实际内容或运行证明。完整原件在本人 native3192-r1-source/ 与 native3192-r1/，后者 first-native-result.json/final-control.json 为首失败及控制。05:53Z原三文件hash/mode/uid/gid、SSH keys摘要/权限、x-ui602/Core637/SSH608及80-443保持，两旧XUI服务仍inactive/disabled、MainPID0；远端新root和三runtime对象均无，无替换/服务需要恢复。12个本地实际记录PID全无，精确root进程与相关TCP/UDP/UDS无监听，原失败字节和outer均保全。
 
 首准备失败已到本任结束条件；本次连续性收益只到将刚执行的唯一源/首次失败/控制和必要署名提交准确交清，避免拆断证据。可靠依据是原区间/授权/owner、执行时版本和已证未证对应，无在途业务控制必须续接；失效点即本份交回，不支持修复父目录后再跑或任何第二构建。下一由直属PM独立核首失败/源码manifest/实际outer与现场控制并交SUP复议，原run预算已消耗。原成功失败、秘密和保护资源原址保持；新失败不解释旧SIGABRT或证明生产缺陷，完整不同Willow/唯一PR-review-merge/current/catalog/API/Reference及资源目标仍未完，不delivered/accept/merge。
+
+
+### W15-2212 本人 3219 窄续任与执行前材料（2026-10-29）
+
+本人原root01a185e7/本turn01a1867a-94aa，直属稳定PM15-2211当前root01a18662。已全文实读SUP3214的scope-checkpoint与supervisor-scope-decision、四current本次变化，禁autoGC fetch并实际ff集成683bd893d26c9b9baf21dc941885fd1fec126087；fresh #2212逐字含本次三字段。原未变完整产品/启动/source合同与旧3192、3180真实结果仅按已核版复用，不冒本次新读/验收。fresh原准确旧末turn01a18634 completed/error=null、当前真实非空turn、全部queue0、paused0/无accept/handoff、持久非fork/原cwd列表与实际turn_context sol/high never/full、0.165.0均核；17源hash与PM当前来源一致。
+
+本次触发为原3192已到界后上级明确新3219段。续任具体收益是对本人刚交清的native派生入口补已观察父路径和initial前后收尾，直接保持原源→准备→实际变更→控制的对应，立即拆交会重复该必要判断。可靠性依据为本次授权/owner/版本及三字段可与fresh事实对应，旧3192无宿主变更/无需恢复、Go返回已证与映像低层unknown仍分列；不重建历史或反推旧cause。此依据只到唯一native3214-r1首真实结果/控制/immutable提交，首失败unknown、进一步材料增长/控制不明或理解负担即更早decision，不顺延第二run或终验。
+
+本次仅native.mjs本次ID/root、既有inventory/reserve父链/权限/挂载记录和initial前后按实际步骤收尾、README及本署名。native-unit/prepare/agent-runtime/run/go-source和生产源保持原字节。初始请求前只读核，不stop原unit/重写未改文件；initial请求后保真实SSH结果，unknown不并发恢复，实际结束后仅停本题真实进程/恢复实际改变的原文件。未新增provider/状态机/Go overlay/依赖/重试。外层、派生entry语法及Python compile/唯一路径/唯一锚点自查通过；尚未正式构建或运行。
+
+07:09Z本人只读fresh核/opt及相关完整父链root0755/非symlink/rw无noexec、约11.5GB可用；新remote/local两目录、runtime父/socket/lock与本次端口均空，三原文件hash/mode/uid/gid、authorized/public host-key hash-mode、保护602/608/637及startticks/exe/argv与22/80/443保持，原两XUI unit inactive-disabled/MainPID0，唯一新transient not-found。profile原址只读/原key未复制，期限未到；现场PM单写本人唯一执行。随后仅原命令一次构建准备及首结果，所有旧新原件保全。

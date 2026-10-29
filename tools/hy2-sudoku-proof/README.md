@@ -218,3 +218,26 @@ local init completed, but no files were uploaded/replaced and no native
 Core/Agent, Save or Push ran. Its exact source/manifest, first failure,
 outer/tool exit 1 and control remain in the two private directories. The
 attempt is consumed; do not create the parent and rerun under this interval.
+
+
+PM3219 authorizes a separate single attempt after that consumed failure:
+
+```sh
+node tools/hy2-sudoku-proof/native.mjs .local/hy2-sudoku-native/native3214-r1
+```
+
+This entry now uses only `/opt/pm15-2211-native3214-r1`, directly under the
+existing `/opt`. Inventory/reserve record and check the existing parent chain,
+root ownership, mode, write/execute access and writable mount without noexec.
+They do not create or change `/opt` or `/opt/xui-proof`. The two new private
+local directories preserve sources and results independently of native3192-r1.
+
+Before an initial request, failure only causes a read-only inventory; untouched
+host files/services are not restored/stopped. After requesting initial, retain
+the actual SSH command result: unknown control blocks concurrent recovery.
+Once the request has ended, cleanup stops only this attempt's actual service
+processes and restores only changed originals from its before copies. Original
+keys, protected processes, file metadata, runtime paths and listeners are
+checked separately. New remote root, before, node and evidence remain preserved.
+The same one-run stopping rules and original production chain apply; native-unit
+and all production sources remain unchanged. No second build/run is authorized.

@@ -1,4 +1,4 @@
-// PM3198: derive the existing intake; execute once on the authorized native Node.
+// PM3219: derive the existing intake; execute once on the authorized native Node.
 import assert from 'node:assert/strict';
 import {mkdir, readFile, writeFile, stat, open} from 'node:fs/promises';
 import {spawn, spawnSync} from 'node:child_process';
@@ -6,8 +6,8 @@ import {createHash} from 'node:crypto';
 import {resolve} from 'node:path';
 
 const remoteControl = String.raw`import datetime,hashlib,json,os,pathlib,re,shutil,signal,subprocess,sys,tarfile,time,traceback
-root=pathlib.Path('/opt/xui-proof/pm15-2211-native3192-r1')
-unit='xui-pm15-2211-native3192-r1.service'
+root=pathlib.Path('/opt/pm15-2211-native3214-r1')
+unit='xui-pm15-2211-native3214-r1.service'
 targets={'xnode':'/usr/local/bin/xnode','config':'/etc/xui/agent/config.json','unit':'/etc/systemd/system/xray.service'}
 def now(): return datetime.datetime.now(datetime.timezone.utc).isoformat()
 def save(name,value): (root/name).write_text(json.dumps(value,indent=2)+'\n')
@@ -20,6 +20,9 @@ def run(args,check=True):
  return r
 def meta(path):
  p=pathlib.Path(path); s=p.stat(); return {'sha256':hashlib.sha256(p.read_bytes()).hexdigest(),'mode':s.st_mode&0o7777,'uid':s.st_uid,'gid':s.st_gid,'mtime_ns':s.st_mtime_ns,'symlink':p.is_symlink()}
+def directory(path):
+ p=pathlib.Path(path); s=p.stat()
+ return {'path':str(p),'mode':s.st_mode&0o7777,'uid':s.st_uid,'gid':s.st_gid,'symlink':p.is_symlink(),'directory':p.is_dir(),'writable':os.access(p,os.W_OK),'executable':os.access(p,os.X_OK)}
 def proc(pid):
  p=pathlib.Path('/proc')/str(pid); raw=(p/'stat').read_text().rsplit(') ',1)[1].split()
  return {'pid':pid,'state':raw[0],'starttime':raw[19],'exe':os.readlink(p/'exe'),'argv':(p/'cmdline').read_bytes().decode().split('\0')[:-1]}
@@ -28,7 +31,7 @@ def service(name):
  return dict(l.split('=',1) for l in r['stdout'].splitlines() if '=' in l)
 def inventory():
  keys=[pathlib.Path('/root/.ssh/authorized_keys'),*sorted(pathlib.Path('/etc/ssh').glob('ssh_host_*_key.pub'))]
- return {'at':now(),'pid1':pathlib.Path('/proc/1/comm').read_text().strip(),'machine':os.uname().machine,'root_exists':root.exists(),'socket_exists':os.path.lexists('/run/xui/agent.sock'),
+ return {'at':now(),'pid1':pathlib.Path('/proc/1/comm').read_text().strip(),'machine':os.uname().machine,'root_exists':os.path.lexists(root),'parent_chain':[directory(p) for p in reversed(root.parents)],'parent_mount':run(['findmnt','-J','-T',str(root.parent),'-o','TARGET,FSTYPE,OPTIONS']),'socket_exists':os.path.lexists('/run/xui/agent.sock'),
   'runtime_parent_exists':os.path.lexists('/run/xui'),'socket_lock_exists':os.path.lexists('/run/xui/agent.sock.lock'),
   'services':{u:service(u) for u in ['xray.service','xnode-agent.service']},'files':{k:meta(p) for k,p in targets.items()},
   'keys':{str(p):meta(p) for p in keys},'protected':{str(pid):proc(pid) for pid in [602,608,637]},'listeners':run(['ss','-H','-lntup'])}
@@ -43,7 +46,10 @@ def loaded(label):
 mode=sys.argv[1]
 if mode=='inventory': print(json.dumps(inventory()))
 elif mode=='reserve':
- before=inventory(); assert before['pid1']=='systemd' and before['machine']=='x86_64'
+ before=inventory();
+ for p in before['parent_chain']: assert p['directory'] and not p['symlink'] and p['uid']==0 and p['gid']==0 and p['mode']==0o755 and p['writable'] and p['executable']
+ options=json.loads(before['parent_mount']['stdout'])['filesystems'][0]['options'].split(',');assert 'rw' in options and 'noexec' not in options
+ assert before['pid1']=='systemd' and before['machine']=='x86_64'
  assert not before['root_exists'] and not before['socket_exists'] and not before['runtime_parent_exists'] and not before['socket_lock_exists']
  assert not re.search(r':3342[34]\s',before['listeners']['stdout'])
  for state in before['services'].values(): assert state['ActiveState']=='inactive' and state['MainPID']=='0' and state['UnitFileState']=='disabled' and not state['DropInPaths']
@@ -72,15 +78,28 @@ elif mode=='observe': print(json.dumps(loaded('after-push-core')))
 elif mode=='cleanup':
  before=json.loads((root/'before/manifest.json').read_text()); results=[]
  # Only these two units belong to this attempt; the original Agent is untouched.
- results.append(run(['systemctl','stop',unit],False))
+ # Initial was requested, but only actual changed files/owned services need recovery.
+ for p in pathlib.Path('/proc').glob('[0-9]*/cmdline'):
+  try:
+   args=p.read_bytes().split(b'\0')
+   assert not (b'python3' in args and str(root).encode() in b''.join(args) and args[-2:-1] in [[b'initial'],[b'agent']]),'remote request still executing'
+  except (FileNotFoundError,ProcessLookupError): pass
+ agent=service(unit)
+ if int(agent['MainPID'])>0:
+  assert proc(int(agent['MainPID']))['exe']==str(root/'xnode-agent')
+  results.append(run(['systemctl','stop',unit]))
  current=service('xray.service')
- if int(current['MainPID'])>0: assert str(root) in proc(int(current['MainPID']))['exe']
- results.append(run(['systemctl','stop','xray.service'],False))
+ if int(current['MainPID'])>0:
+  assert proc(int(current['MainPID']))['exe']==str(root/'xray')
+  results.append(run(['systemctl','stop','xray.service']))
  assert service('xray.service')['MainPID']=='0'
  assert run(['systemctl','show',unit,'-p','MainPID','--value'],False)['stdout'].strip() in ['0','']
+ restored=[]
  for name,path in targets.items():
-  shutil.copy2(root/'before'/name,path);v=before['files'][name];os.chmod(path,v['mode']);os.chown(path,v['uid'],v['gid'])
- run(['systemctl','daemon-reload'])
+  v=before['files'][name]
+  if any(meta(path)[k]!=v[k] for k in ['sha256','mode','uid','gid']):
+   shutil.copy2(root/'before'/name,path);os.chmod(path,v['mode']);os.chown(path,v['uid'],v['gid']);restored.append(name)
+ if restored: run(['systemctl','daemon-reload'])
  for name,path in targets.items():
   after=meta(path)
   for k in ['sha256','mode','uid','gid']: assert after[k]==before['files'][name][k],(name,k)
@@ -101,7 +120,7 @@ elif mode=='cleanup':
    if any(a.startswith(str(root).encode()) for a in args): leftovers.append(int(p.parent.name))
   except (FileNotFoundError,ProcessLookupError): pass
  assert not leftovers,leftovers
- value={'at':now(),'stop_results':results,'restored':True,'after':after,'root_processes':leftovers};save('final-control.json',value)
+ value={'at':now(),'stop_results':results,'restored_files':restored,'after':after,'root_processes':leftovers};save('final-control.json',value)
  # Retain new run evidence locally, excluding the three original private backups.
  with tarfile.open(root/'evidence.tar','w') as archive:
   for p in root.iterdir():
@@ -113,7 +132,7 @@ else: raise RuntimeError('unknown mode')
 
 assert.equal(process.argv.length, 3);
 const root = resolve(process.argv[2]), sourceRoot = root + '-source';
-assert.equal(root, resolve('.local/hy2-sudoku-native/native3192-r1'));
+assert.equal(root, resolve('.local/hy2-sudoku-native/native3214-r1'));
 for (const p of [root, sourceRoot]) assert.equal(await stat(p).then(() => true, e => {if (e.code === 'ENOENT') return false; throw e;}), false, 'existing attempt');
 await mkdir(sourceRoot, {mode: 0o700});
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
@@ -147,7 +166,7 @@ for (const path of files) {
 const original = await readFile('tools/hy2-sudoku-proof/agent-runtime.mjs', 'utf8');
 let entry = original;
 entry = once(entry, "const ports = {ssh: 33421, controller: 33422, api: 33423, hy2: 33424};", "const ports = {ssh: 22, controller: 33422, api: 33423, hy2: 33424};");
-entry = once(entry, "const nodeRoot = root + '/node', active = nodeRoot + '/var/lib/xui/active.json';", "const remoteRoot = '/opt/xui-proof/pm15-2211-native3192-r1';\nconst nodeRoot = remoteRoot + '/node', active = nodeRoot + '/var/lib/xui/active.json';");
+entry = once(entry, "const nodeRoot = root + '/node', active = nodeRoot + '/var/lib/xui/active.json';", "const remoteRoot = '/opt/pm15-2211-native3214-r1';\nconst nodeRoot = remoteRoot + '/node', active = nodeRoot + '/var/lib/xui/active.json';");
 entry = entry.replace(section(entry, 'const env = {PATH:', 'const hash ='), 'const env = {...process.env};\n');
 entry = entry.replace(section(entry, 'async function portsFree()', 'async function identity('), `async function portsFree() {
   await new Promise((ok, reject) => {const s = createServer(); s.once('error', reject); s.listen(ports.controller, '127.0.0.1', () => s.close(ok));});
@@ -168,7 +187,7 @@ const controlSource = ${JSON.stringify(remoteControl)};
 async function remote(mode, label) {
   return JSON.parse((await checked('/usr/bin/ssh', [...sshOptions, target, 'python3 -c ' + quote(controlSource) + ' ' + mode], label, process.env)).stdout);
 }
-let reserved = false;
+let reserved = false, initialRequested = false;
 `;
 entry = entry.replace(section(entry, 'const binds =', 'try {\n  await portsFree();'), helpers);
 const afterInit = `  const before = await remote('reserve', 'remote-before'); reserved = true;
@@ -182,6 +201,7 @@ const afterInit = `  const before = await remote('reserve', 'remote-before'); re
   await checked('/usr/bin/scp', [...sshOptions, root + '/agent-config.json', root + '/xray.service', target + ':' + remoteRoot + '/'], 'upload-unit-config', process.env);
   await checked('/usr/bin/scp', [...sshOptions, root + '/prepared-active.json', target + ':' + active], 'upload-initial-config', process.env);
   await checked('/usr/bin/scp', [...sshOptions, root + '/node/var/lib/xui/proof-server.crt', root + '/node/var/lib/xui/proof-server.key', target + ':' + nodeRoot + '/var/lib/xui/'], 'upload-new-certificates', process.env);
+  initialRequested = true; await save('initial-request', {at: new Date().toISOString(), requested: true, executed: null});
   await remote('initial', 'initial-core');
   await remote('agent', 'native-agent');
   await start(root + '/controller', ['-config', root + '/controller.json'], 'controller');
@@ -197,16 +217,21 @@ ${document}
 `;
 entry = entry.replace(section(entry, "  await checked(root + '/prepare', ['node-init'", '} catch (error) {'), afterInit);
 const oldCleanup = section(entry, '  const pid = await readFile(root', '\n}\nconsole.log(');
-entry = entry.replace(oldCleanup, `  if (reserved) {
+entry = entry.replace(oldCleanup, `  if (initialRequested) {
     try {
+      const request = JSON.parse(await readFile(root + '/initial-core.json', 'utf8'));
+      assert.ok([0, 1].includes(request.status) && request.signal === null, 'initial control unknown; do not restore concurrently');
       await remote('cleanup', 'remote-final-control');
       await checked('/usr/bin/scp', [...sshOptions, target + ':' + remoteRoot + '/evidence.tar', root + '/remote-evidence.tar'], 'download-new-evidence', process.env);
       await mkdir(root + '/remote-evidence', {mode: 0o700});
       await checked('/usr/bin/tar', ['-xf', root + '/remote-evidence.tar', '-C', root + '/remote-evidence'], 'extract-new-evidence', process.env);
     } catch (error) {failure = String(error.stack ?? error); await save('cleanup-failure', {error: failure});}
+  } else {
+    try {await remote('inventory', 'remote-final-readonly');}
+    catch (error) {failure = String(error.stack ?? error); await save('cleanup-failure', {error: failure});}
   }
   await portsFree();
-  await save('cleanup', {children: children.map(c => ({pid: c.pid, exit: c.exitCode, signal: c.signalCode})), local_controller_port_released: true, remote_reserved: reserved});`);
+  await save('cleanup', {children: children.map(c => ({pid: c.pid, exit: c.exitCode, signal: c.signalCode})), local_controller_port_released: true, remote_reserved: reserved, initial_requested: initialRequested});`);
 await writeFile(sourceRoot + '/entry.mjs', entry, {mode: 0o600});
 await writeFile(sourceRoot + '/remote-control.py', remoteControl, {mode: 0o600});
 const syntax = spawnSync(process.execPath, ['--check', sourceRoot + '/entry.mjs'], {encoding: 'utf8'}); assert.equal(syntax.status, 0, syntax.stderr);
@@ -219,10 +244,10 @@ const versions = [];
 for (const [program, args] of [['/usr/local/go/bin/go', ['version']], [process.execPath, ['--version']], ['npm', ['--version']]]) {
   const r = spawnSync(program, args, {encoding: 'utf8'}); assert.equal(r.status, 0); versions.push({program, args, status: r.status, stdout: r.stdout});
 }
-await save(sourceRoot + '/manifest.json', {at: new Date().toISOString(), run_id: 'native3192-r1', head: git(['rev-parse', 'HEAD']), branch: git(['branch', '--show-current']), dirty: git(['status', '--porcelain=v1']),
+await save(sourceRoot + '/manifest.json', {at: new Date().toISOString(), run_id: 'native3214-r1', head: git(['rev-parse', 'HEAD']), branch: git(['branch', '--show-current']), dirty: git(['status', '--porcelain=v1']),
   command: ['node', 'tools/hy2-sudoku-proof/native.mjs', process.argv[2]], snapshots, versions,
   entry_sha256: hash(entry), remote_control_sha256: hash(remoteControl), core_sha256: hash(coreBytes), private_go_overlay: false,
-  scope: '3198 first native result/control only; initial active is not applied/confirmed; no second build/run or Willow'});
+  scope: '3219 first native result/control only; initial active is not applied/confirmed; no second build/run or Willow'});
 const log = await open(sourceRoot + '/entry-console.log', 'a', 0o600), began = new Date().toISOString();
 const child = spawn(process.execPath, [sourceRoot + '/entry.mjs', root], {stdio: ['ignore', log.fd, log.fd]}); await log.close();
 await save(sourceRoot + '/outer-exit.json', {wrapper_pid: process.pid, entry_pid: child.pid, began, state: 'running'});
