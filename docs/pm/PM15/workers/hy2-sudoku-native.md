@@ -6,7 +6,7 @@
 
 正常已有合法 HY2/TLS 入站，通过原 FinalMask 控件保存单 UDP Sudoku 的完整有效设置，同 DB-key 新 Controller/browser 重开回读、Compile、显式 Push/真实 applied Task；正常 Clients 从所选来源下载原 Xray native Blob，固定官方 Core 直接消费并取得真实双向载荷。完整能力还包括 PM 不同输入独立亲验、唯一产品 PR/merge、领域及授权 catalog、Worker/资源收口，不能以 helper、Core config-test 或 PR 代替。
 
-当前稳定 PM15-2211 已沿 SUP 本题 `pm-handoff3192/next-pm-result.json` 实际换绑为 root01a18607，直属稳定 SUPERVISOR 当前 root01a185fb；原PM01a185d9准确末turn自然completed/error=null/完整queue0、全部业务控制交清与精确archive complete已独立核，接管decision3195及SUP实核成立。本任sol/max never/full、assigned/唯一branch、原#2211三字段和已完成迁移保持，精确身份/控制只取原Issue与消息箱，不为身份另开PR。SUP现已通过 `sup3193-native3198-one-run` 明确下方原生条件的一次精确范围；原3184区间不继续执行。
+当前稳定 PM15-2211 已沿 SUP 本题 `pm-handoff3192/next-pm-result.json` 实际换绑为 root01a18607，直属稳定 SUPERVISOR 当前 root01a185fb；原PM01a185d9准确末turn自然completed/error=null/完整queue0、全部业务控制交清与精确archive complete已独立核，接管decision3195及SUP实核成立。本任sol/max never/full、assigned/唯一branch、原#2211三字段和已完成迁移保持，精确身份/控制只取原Issue与消息箱，不为身份另开PR。SUP已通过 `sup3193-native3198-one-run` 明确一次精确范围；唯一native3192-r1已在remote-reserve首失败终点停止，首结果/控制如下。原3184区间不继续执行。
 
 唯一未收口W15-2212已在3186唯一同任务继任/3187接管后实际绑定root01a185e7，parent仍PM15-2211，旧01a18598精确archive complete。新任独立完整startup/自有root/sol-high never-full/持久非fork/真实首turn与cwd/fresh2212三字段及3cfb2428实取集成由PM核；本任结果decision3189已交，准确末turn01a185e7-83e6自然completed/error=null、全部queue0，原stop指令accepted/handled，无在途业务写入。原3123/3135及当前Worker未accepted/归档，不因首来源材料收口冒产品验收。
 
@@ -20,7 +20,25 @@
 
 原PM3180已在以上首结果/控制终点按三依据交清，3192唯一继任接管已完成。下一段改选用户原供服务器的原生执行条件，不要求恢复消失PID映像，不继续旧abort低层诊断或预定升级/生产修复；原证明与unknown均保留。完整可靠不同Willow、同一产品PR/review/merge、领域/current/catalog/API/Reference及Worker/资源收口仍未完。
 
-### 当前3198原生执行条件合同
+### 本任3192首次原生结果与交回
+
+唯一native3192-r1已消费本段一次运行。五个Go构建、TypeScript/正常SPA-overlay和本地prepare init均status0；首远端OpenSSH reserve实际exit1、stdout空/signal=null，完整原stderr为root.mkdir的FileNotFoundError。PM核实际SSH payload逐字等于执行前remote-control源，确认失败点在 `/opt/xui-proof/pm15-2211-native3192-r1` 创建；必要只读回读也证父目录 `/opt/xui-proof` 不存在。Worker只核新root未核父目录是本次准备前提遗漏，不从此推旧Go SIGABRT或生产根因。
+
+远端root/before/上传、三文件替换、远端node-init、native-unit调用、初始Core/Agent、本地Controller启动、credential/Node PATCH、Save/Push/Task/revision/receipt/snapshot全部未发生/None；不能说原生执行条件已成立或恢复路径已测试。原RuntimeDirectory补明仅进入材料，未被此次运行行使。没有补mkdir、代码返修或第二构建/run。
+
+执行前HEAD为f885cdd8、dirty如实含native.mjs/README；26份完整采用源snapshot与manifest及生成entry/remote-control字节hash由PM独立复核。immutable结果39312555f91f59e493fddf2a93fdee84e27a9938（parentf885）中的两新源码与执行前snapshot完全一致，生产原件/原冻结前缀不改，只有README/本人署名随结果更新。无Go观测overlay；实际二进制hash另保，xnode/Agent/Controller的Go build info仍为a8d392ae/modified=false，不拿它冒作实际f885源版本或未改材料声明。
+
+实际outer wrapper3521725/entry3521768、05:51:09.664Z→05:51:28.521Z close1/signal=null；原工具session9627/初chunk4a9a94/末chunk e5b1ba/实测工具exit1由PM定向读原工具输出核实。PM独立只读核12记录PID/精确root进程/本地33422监听全无，远端root及runtime父目录/socket/lock均不存在、33423/33424无监听，原三文件hash/mode及原authorized/public host-key摘要保持，旧XUI两服务inactive/disabled/MainPID0、唯一transient not-found；原x-ui602/Core637/SSH608与80/443保持、SSH可达。未发生替换，故不冒称执行过恢复；原Node DB/证书/ACME/其他资源未动。
+
+唯一原Worker在同thread新turn01a18634-0905交decision3211，准确自然completed/error=null/完整queue0，PM stop accepted/handled，未accepted/归档；PM已独立审首原件/源码/控制并集成39312555。原件只在Worker assigned `native3192-r1-source/` 与 `native3192-r1/`；PM审核、原机独立回读和首checkpoint只在SUP本题pm-handoff3192，不复制原秘密或整树。
+
+本任首结果/控制结束条件已满足。本人选定原生条件、冻结/补齐canonical runtime前置并管理原Worker和原字节/来源/控制审核的收益已兑现；当前原区间/owner/完整合同/版本和已证未证可靠，无在途现场控制必须本任续接。下一普通准备修正/新一次执行需直属SUP复议，不以目标未完延长本任；这里只完成原current/Issue/控制与安全交回，不追加运行、诊断、完整Willow、Worker accept或产品merge。原Go SIGABRT与旧Task cause边界、全部保护资源和完整产品/生命周期目标保持。
+
+### 3198已执行的有界原生合同
+
+以下保存本次实际合同与原三字段；区间已在上述remote-reserve首失败结束，不授权再次构建/运行。
+
+
 
 SUP已按PM首scope checkpoint3198明确 `sup3193-native3198-one-run`；准确决定、只读现场与实际所读来源在SUP本题 `pm-handoff3192/{supervisor-native-scope-decision.md,scope-checkpoint.md,server-readonly-inventory.json,server-readonly-precondition.json,scope-source-hashes.json}`。本段在原PM3192三字段内，只到首真实结果/控制交SUP复议；普通方法由PM管理，不额外让用户审批。Worker3203执行前发现的canonical IPC父目录/lock前置，已由PM对照原listener/正式Agent unit及systemd文档核为同一已授权生命周期必要依赖，按本段以下精确条件补明；未消耗唯一构建/run，不增加生产/owner/wire/依赖或独立远端树。原3184已执行合同/三字段/两键overlay的原件与Git3cfb2428、267790f2/go3180-r1保持，不据此追加运行。
 

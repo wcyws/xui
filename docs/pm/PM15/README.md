@@ -11,9 +11,11 @@
 
 原go3180-r1材料267790f2/两键私有Agent编译overlay已保全，生产源/wire/owner/依赖/封存未改。新Task failed/binding；同Agent/唯一request与实际GetUnit的Go stdout0、SIGABRT/32byte stderr及wrapped error对应，但子PID无proxy记录，实际映像/低层abort及生产/PRoot根因unknown。outer close0只观测cleanup，无成功Apply/confirmed；不补旧Task cause或r1自源码/r2外层exit缺口。
 
-SUP已明确3198原生条件的一次有界范围：仅新增native.mjs与薄调用原RenderXrayUnit的native-unit.go，复用原prepare/正常build-SPA/HTTP Save-Push和来源记录。原供服务器仅新root、原机保全后临时三文件/唯一transient Agent与本次upload；原SSH keys、x-ui/Core80/443及旧Node原件保持。canonical IPC直接复用原Agent RuntimeDirectory=xui/Mode0755，开始前父目录/socket/派生lock均无，停止同unit后核三者收清；3203执行前前置已按原范围补明，未正式构建/run。原生GetUnit未loaded的前提以本次真实初始Core active核实，不能当applied/confirmed；不改生产源/公开wire/依赖/owner/封存，不继续旧abort低层诊断。
+SUP已明确3198原生条件的一次有界范围：仅新增native.mjs与薄调用原RenderXrayUnit的native-unit.go，复用原prepare/正常build-SPA/HTTP Save-Push和来源记录。原供服务器仅新root、原机保全后临时三文件/唯一transient Agent与本次upload；原SSH keys、x-ui/Core80/443及旧Node原件保持。canonical IPC直接复用原Agent RuntimeDirectory=xui/Mode0755，开始前父目录/socket/派生lock均无，停止同unit后核三者收清；3203执行前前置已按原范围补明，随后唯一run已在更早远端reserve准备失败。原生GetUnit未loaded的前提以本次真实初始Core active核实，不能当applied/confirmed；不改生产源/公开wire/依赖/owner/封存，不继续旧abort低层诊断。
 
-唯一原W15-2212仍未accepted/归档，原末turn自然completed/全queue0/stop handled；PM给本段独立区间并同branch发布，Worker实取集成后仅一次native3192-r1。首构建/启动/绑定/控制失败或unknown即保存并恢复；正常Push只取首Task终态，succeeded/applied才最多一次snapshot/系统身份观察，然后精确恢复三文件/原服务和控制。PM独立核首结果交SUP即到界，当前尚未执行或宣称首结果。
+唯一原W15-2212已实际取版f885cdd8并仅执行一次native3192-r1：五Go/TypeScript/正常SPA/本地init均0，远端reserve的root.mkdir因父目录/opt/xui-proof不存在而exit1，实际outer/工具exit1。远端root/backup/上传/三文件替换/初始Core/Agent和本地Controller/Save-Push/Task等均未发生；runtime前置只进入材料未行使，不冒原生条件或恢复通过。执行前26源/生成物hash、实际源码-dirty/命令、不可变39312555和原工具返回已由PM独立核；无Go overlay，stamp与二进制hash分开。
+
+PM只读确认12PID/精确root/本地监听全释、远端root/runtime三对象均无、原三文件hash/mode及keys/SSH/保护进程端口保持；无需恢复不当恢复执行。原Worker准确末turn自然completed/error=null/全queue0，stop handled，未accepted/归档。首结果/控制已到本任终点，当前仅交清原Issue/current和控制给SUP复议下一必要段，不补mkdir重跑或自动扩终验。准确来源/三字段只取原Issue/消息箱和唯一任务。
 
 Acer首集成、短绿及受11segfault/8ptrace/10Core start/8recovery干扰的Willow不替可靠终验。完整不同Willow、同一产品PR/review/merge、领域/current/catalog/API/Reference及Worker资源收口仍未完；本次成功也不证明旧故障已修，本地bridge不冒宿主systemd/Bootstrap，最终Docker/LAN/public目标保持。
 

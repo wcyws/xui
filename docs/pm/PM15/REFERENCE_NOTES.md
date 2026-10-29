@@ -16,7 +16,9 @@
 
 已实际获取XTLS/Xray-install最新 `e42df6a772e60dd7b058f852262c4dbeb0bc231d` 完整install-release.sh并读所需unit部分（本题native-reference/）；它采用系统systemd与单config启动。本题更窄地调用XUI既有RenderXrayUnit，不移植安装升级、服务用户创建或confdir/drop-in。官方[GetUnit/LoadUnit](https://www.freedesktop.org/software/systemd/man/latest/org.freedesktop.systemd1.html#Methods)、[systemd-run](https://www.freedesktop.org/software/systemd/man/latest/systemd-run.html)、[busctl](https://www.freedesktop.org/software/systemd/man/latest/busctl.html)已核：GetUnit不从磁盘加载。只读原argv实测unit未loaded，因此先以固定官方Core/原生产unit真实初始active，再原Agent/正常Save-Push；此初始条件不当applied/confirmed，不用LoadUnit循环或假响应绕过。仅用系统252已支持的属性，固定Core/Go/Web依赖不升级。Worker3203的父目录/lock前置已本人定向完整核原ListenUnixSocket/validateParent/openLifecycleLock和正式agentUnitTemplate：canonical socket需要已存父目录并派生lock；直接复用原RuntimeDirectory=xui/RuntimeDirectoryMode=0755，由同一transient管理。本题再核官方[RuntimeDirectory/Mode/Preserve](https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html)，默认Preserve=no随unit stop收清；开始前runtime父目录/socket/lock均无，已有对象不动。无新目录管理provider/生产变化，原一次未执行区间不变。
 
-SUP已明确逐文件和远端保全/恢复范围，四current先发布实取后仅一次首结果；原keys/保护进程与所有新旧原件保持。首失败/unknown即停恢复，PM独立核首结果/控制交SUP，不从一次原生成功推出旧abort根因、故障已修或完整Willow/产品能力通过。完整合同与精确证据只取唯一任务/原Issue。
+SUP明确的精确范围只执行一次native3192-r1。五Go/正常SPA/本地init通过后，首远端root.mkdir因父目录/opt/xui-proof未存在而失败；未到native RenderXrayUnit调用/初始Core/Agent或正常Save-Push，因此既有源码复用与runtime属性不能当此次运行成立。PM核实际SSH payload等于执行前原control源，实际原stderr/outer及工具exit1、26源/生成物hash和immutable39312555一致，stamp与二进制hash另分列。原三文件/keys/SSH/保护进程与服务保持、12PID/监听全释，没有发生替换或恢复。
+
+本任首失败/控制已到界，仅交SUP复议下一必要准备修正/新有界段，不补父目录后重跑、不升级/修生产或扩大终验。原Go来源/低层unknown与旧Task缺cause、旧Willow不可靠及全部产品/资源边界保持；完整合同与精确原件入口只取唯一任务/原Issue。
 
 ## 已交 HY2 GECKO native #2208
 
