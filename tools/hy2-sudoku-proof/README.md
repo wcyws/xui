@@ -92,3 +92,29 @@ and return that gap to PM if it remains; do not widen stress tests or replace
 PRoot/dependencies. The normal runner's native command trace now also records
 PID, begin/end time and signal, following the mature static-links trace. This
 trace addition provides evidence and does not repair the observed crash.
+
+The real-Agent intake has its own bounded entry (TCP 33421..33424 and UDP
+33424, existing verified Core and installed Web build dependencies):
+
+```sh
+node tools/hy2-sudoku-proof/agent-runtime.mjs .local/hy2-sudoku-native/agent-new
+```
+
+It directly reuses `prepare.go` and the normal runner's service/proxy scripts,
+builds the normal executables and embedded SPA, and creates independent local
+inputs. Normal HTTP Save/Push establishes the Agent's real configuration;
+six normal snapshot/health RPC pairs overlap the unchanged one-second traffic
+owner. It records the real confirmation, Core identity, native command
+PID/time/status/signal and proxy begin/response boundaries. Proxy response
+records precede its output/exit; they are not OS exit/signal observations.
+Missing proxy responses remain unknown, with actual caller failures in Agent
+logs. It neither disables collection nor forces or fabricates recovery.
+
+The first root migration attempt stopped before Save/Push: its Controller
+was built without the normal SPA overlay and exited with a missing embedded
+`index.html`. Agent ran but had no current policy, Core or confirmed window.
+The overlay build above is the narrow correction from `run.mjs`; only syntax
+was checked after that correction. This entry has **not** yet demonstrated
+the intended real-Agent combination, reproduced the original SIGSEGV, or
+cleared Willow. Keep the failed root and obtain the next interval from PM
+before another execution; do not infer success from CLI/runner exit alone.
