@@ -11,7 +11,9 @@
 
 3238 native3226-r1的原生初始Core/Agent成立，正常credential-Node PATCH后唯一bodyless test-ssh HTTP500/INTERNAL_ERROR，未confirm/fresh test/Save/Push/Task；底层cause未知。44源5614/immutable2fbe及原工具exit1按签署版复用，本任定向核实际entry与11份snapshot/当前源码一致、追加9份直接来源与clean5614一致。原三文件确已恢复，本任fresh独立原机核原文件/keys/保护602-608-637与22/80/443保持、两原unit inactive-disabled，本题PID/runtime/监听全释，新旧root/before/node保留；原25本地PID全无。原Worker准确末turn01a186c2自然completed/全queue0，仍未accepted/归档，不重建或补release。
 
-当前只读来源判断已核：原HTTP→原NodeSSHTester→shared manager/持久Node-SecretCodec-host trust，安全500不区分底层分支。最小提案保持原native真实条件，仅私有Controller单Go透明观察返回错误，至第一次新test及控制即交回，不confirm/Save/Push/Task；精确路径/复用差异/单写者/保全恢复在本题3239 scope-checkpoint。尚待SUP明确精确一次新段，未构建准备/派运行；旧3233许可已消费。普通技术与已有资源自主，不预定生产修复/升级，不从500补旧3225 upload/3213父目录/3191 Go未知因果。
+本任派前发现必要关联条件未成立：normal main/HTTP/router不生产request ID context，原response ID在tester返回后生成；此前把helper存在当producer已接入的解释已撤销。相同context单层tester观察不能直接取得该响应ID，原scope方案不得执行。SUP接收decision3247反证并以sup3240-stop3247-handback撤销依赖，自身交回3248由后继稳定SUP承接。唯一新run未消耗，Worker新区间只是未发布未生效草稿，原2212仍已消费3233；无新send/turn/构建准备/Go overlay/remote写，不能冒新测试或恢复成功。
+
+本人现仅完成四current/2211-2212准确纠正与最终交清后自然返回，不追加诊断/替代设计/派工/run/accept/merge。准确首结果、反证/三依据、最终发布和下一接续点只取本题3239 first-checkpoint及request-id-source-stop/final-control；原scope-checkpoint保当时方案，不再作可执行许可。下一接管SUP安排唯一同任务PM，原Worker/assigned/唯一branch与完整目标保持，实际换绑才handle3247。
 
 完整十字段/alias/null/实际ASCII-pattern/原值、同Frozen.Draft端点与历史final/member、当前Binding/B-A/runtime、明确端点/格式零partial保持。可靠不同Willow亲验、同产品PR/review/merge、精确领域/current/catalog/API/Reference和Worker资源收口仍未完；Acer/短绿/受干扰Willow不替终验。准确首结果及旧已消费区间只取唯一任务/3226 first-checkpoint最终必要差量与固定版本，不递归历代包；最终Docker/LAN/public及全部指定树/refs/DB-key/input/expected/seals/成功失败/正常Agent-Core保全保持。
 

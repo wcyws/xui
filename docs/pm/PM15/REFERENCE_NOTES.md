@@ -6,7 +6,9 @@
 
 本任3239实读原native派生入口、prepare初始化、生产BuildController/正常main/StartController/原polling，原bodyless test handler/typed trust wire/安全mapper、NodeSSHTester及固定三命令、shared manager/Run/Dial/ObserveHostKey、ResolveAuth/credential getter、HostKeyProvider/ReadSSHTrust/SaveHostKey/Confirm及Node.Update/trust失效完整直接单元。与原44 snapshot中的11份/actual entry逐字核hash，新增main/common/error/credential-get/DB等9份与clean5614提交相同，不把它们记作原44实际snapshot。所读来源/hash与安全原HTTP/停止库元数据在本题3239 actual-test-ssh-source-identity/additional-direct-sources及scope-checkpoint。
 
-直接复用优先：原test-ssh/原shared manager和认证信任provider；原native/agent-runtime/prepare/RenderXrayUnit与成熟go-source的snapshot/diff/私有overlay/actual outer组织。拟只在下一私有Controller的单main.go映射中透明观察原NodeSSHTester返回，正常main/polling/HTTP行为与原error保持，只留同request_id的type/code/op/有限phase/数值cause，不渲染Error或泄露secret。它是已观察500缺失返回边界的最小材料提案，尚待SUP精确新段，无新Go overlay或构建run已执行；不复制生产tester/Controller，不改公开wire/owner/依赖/封存或预定生产修复。
+原test-ssh/shared manager/认证信任provider与native/agent-runtime/prepare/RenderXrayUnit，以及成熟go-source snapshot/diff/私有overlay/outer组织是实际读过的复用来源。原拟main.go单Go透明观察只保存同request ID/type/code/op/有限phase/数值cause的方案获SUP范围决定，但派前追加核实际producer后发现缺项：WithRequestID只有helper定义，没有正常main/HTTP/router调用；原response ID在tester返回之后生成。此前将helper存在当producer已接入的解释已撤销，不能把相同context观察点的空ID补写成原响应ID。
+
+本任新来源反证/hash见3239 request-id-source-stop.json；未产生新Go overlay或构建run，未发布Worker草稿未生效。decision3247/原方案撤销已由SUP接收，现仅原current/Issue及控制交清，不追加关联设计、生产修复或第二观察层。下一同任务继任据实际生成点和关联要求决定最小材料；旧已验native/Reference来源及完整产品边界按固定版保持。
 
 原3226初test500/raw/request及controller日志无底层cause、未confirm/SavePushTask，原44源5614/immutable2fbe与actual工具exit1按3226 first-checkpoint签署版复用；本任fresh原机文件/keys/保护服务与PID-runtime监听收清已核，所有新旧before/node保留。旧3225 upload cause未知、3213父目录、3191 Go映像低层unknown分列；直接SCP不当生产Run/SFTP或test成功，不推旧因果。完整不同Willow/产品生命周期仍未通过，后续只按唯一任务和新一次首结果段推进。
 

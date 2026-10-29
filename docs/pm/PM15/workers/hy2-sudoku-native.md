@@ -28,13 +28,17 @@
 
 旧3225 native3214-r1仅Save200/一次Push202后Task0d37734b20b3bd0481c07e9756ea6004、revision2fc94c0011f860dfc155675b28bafde1 failed/upload/0、transferred_bytes0，底层unknown。3213父目录失败无remote变更/SavePush，不冒恢复通过；3191 Go原返回/栈/request已证而实际子映像/低层abortunknown，更旧Task无Go cause。四次失败互不解释，不恢复消失PID或猜PRoot/Python/生产根因。旧完整结果与已消费合同只按固定f6e3b5c7/指定3214短包复用，不递归旧required-reading。
 
-### 当前最小接续与运行门槛
+### 本任派工前反证与同任务交回
 
-本人已核 bodyless原HTTP→原NodeSSHTester→同shared manager→持久Node/ResolveAuth/host-key provider/Run。测试先清pool，再固定true/uname/cat /etc/os-release；初始Core/Agent不是该测试的直接callee，正常polling却借同manager。本次安全500及controller日志不能还原provider原返回错误，不能当正常409挑战继续。
+SUP曾以 `sup3240-native3239-r1-once` 采用单main.go透明tester观察；本人开始起草独立Worker三字段与四current冻结，未提交发布该新冻结、未更新2212区间或给Worker新send/turn、未创建source/run/root、未正式构建准备/overlay/远端变更。该未发布草稿只保本题3239 `worker-work-interval.json` 与 `worker-work-interval-draft-status.json`，**未生效、不得执行**；原Worker仍是固定fb7c154c/原2212已消费3233区间，没有本任新运行许可。
 
-最小方案提给SUP明确：保持原native真实Core-Agent/正常Controller-polling/credential-Node PATCH条件，只对本次私有Controller编译的 `cmd/xpanel-controller/main.go` 单Go overlay增加透明NodeSSHTester返回观察，直接调用原对象一次并原样返回结果/error；原assets overlay保持，tracked生产/公开wire/owner/依赖/封存不改。观测只保存同context request_id、type/code/op/有限phase及数值cause，禁止Error()渲染或secret进入诊断。只到第一次新test的200/精确409/失败unknown及控制即交回，**不confirm/Save/Push/Task**；新观测不是生产修复或旧500已证cause。
+派前最终入口核验反证：normal main/NetHTTP BaseContext/controllerHTTPRequests/BuildRouter不调用common.WithRequestID写请求上下文；原handler以r.Context调用tester，而正常200/普通错误或typed409的响应ID在tester返回之后才NewRequestID生成。原helper存在不证明producer已接入；因此原计划在相同context的Services.NodeSSHTester单层观察点不能直接得到该响应request_id。本人此前scope-checkpoint将此必要条件当作成立，现撤销这一解释，保实际source/hash和原proposal，不补造关联。该反证不是新HTTP结果，不是旧500或upload的cause，也不构成生产缺陷结论。
 
-精确tracked/local/remote/恢复方案只在本题3239 scope-checkpoint；尚未获SUP新段决定，未派Worker或构建/准备/run。拟tracked仅native.mjs、同目录README、任务末尾Worker署名；新local仅原assigned native3239-r1-source/native3239-r1，新remote仅/opt/pm15-2211-native3239-r1及原三临时文件/唯一transient/canonical runtime起止。这个提案不授权运行；原3233及3226区间和原独立Worker三字段已消费，全文保在固定`fb7c154c82bb3db310feeb15774326ae9e5894eb`任务/两Issue原件及3226 request，不复用其许可。SUP明确后先冻结本任务新的独立Worker三字段、发布实取，再由本人管理原Worker，任何首失败unknown或材料返修/理解增长更早交回，不自动第二run/完整Willow/accept/merge。
+原三字段的关联缺失/进一步材料返修trigger已触发，已停依赖并登记同任务交回decision3247。SUP以 `sup3240-stop3247-handback` 接收并撤销原方案依赖，SUP自身交回3248由后继沿稳定parent承接；当前方案不得运行。本人只完成四current/原2211-2212准确纠正发布、已发请求/最新turn-全queue/单写者和必要控制交清后自然final，不新增诊断/替代设计/Worker指令/构建准备/run/accept/merge；不自行建PM继任或复用本包已完成result，下一PM实际换绑才handle3247。
+
+准确当前结果、三依据、最终发布与下一接续点只取本题3239 `first-checkpoint.md`、`request-id-source-stop.json`及所指final-control/发布/Issue读回。连续性收益已兑现为接管→原500未知→实际source和现场→派前反证，现无在途Worker/运行窗口或恢复须本人继续；不能以目标未完或尚有预算支持材料续扩。下一由接管SUP安排唯一同任务PM，先核request ID实际生成点及关联要求、明确可靠最小材料范围，再沿原Worker接续；不能自动更换context、加观察层或重放原方案。
+
+原native3239-r1唯一新run未消耗，未有首新test/confirm/Save/Push/Task或恢复动作，不能写成测试/恢复成功。原3238 test500与3225 upload/3213父目录/3191 Go各保已证未知；完整不同Willow可靠亲验、产品PR-review-merge/current-catalog-API-Reference和Worker资源目标未交付。所有原件/保护资源原址保留，自然completed空queue者不补release turn。
 
 ## 工作树、版本、读取与权限
 
