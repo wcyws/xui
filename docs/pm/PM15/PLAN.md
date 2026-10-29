@@ -4,7 +4,7 @@
 
 3247唯一result已实际换绑PM root01a1871f，直属稳定SUPERVISOR当前root01a1870f；旧PM准确末turn自然completed/error=null/全queue0、业务交清及精确归档已核，takeover-complete3251已报告。本任三字段取fresh原2211与3247 request.work_interval，原Worker仍已消费3233区间，不把PM区间代Worker新许可。
 
-当前只核实际producer、关联必要性及test-ssh完整条件并交最小checkpoint。响应ID由原HTTP响应函数在tester返回后生成；HandleTestNodeSSH返回保原error/cause，原ServeHTTP丢弃该返回。拟在这个既有返回点作单处私有Controller观察，直接关联原header ID，不改context/公开wire/生产源、不另包tester。该提案尚待SUP明确精确一次段；旧sup3240方案停止依赖，草稿未生效，零新Worker send/turn/构建准备/overlay/run/远端写。SUP明确后才冻结原Worker独立区间及四current、发布实取并依赖执行。
+本任来源/关联/完整条件checkpoint3252及3253范围依赖已由SUP以sup3248-native3247-r1-once明确解除。PM现冻结原Worker本次独立三字段、四current并发布；原Worker核自身可靠性及实际fetch/read/ff实取后才依赖执行。只在原ServeHTTP既有serveSSHTest返回点作单Go私有Controller观察，同原h/w/r/ctx一次handler调用后读已生成的原header ID/error；不注入context/新producer/另包tester/第二观察层，不改wire或生产源。唯一native3247-r1计正式五Go/TS/SPA与全部prepare；首test任何响应即无条件截断后段，或更早首失败unknown停依赖并按实际变化收清控制。首新结果/control与immutable交清后PM独立核并交SUP复议，完整目标未交付。
 
 3238原test500未到confirm/Save/Push/Task且底层cause未知；44源5614/immutable2fbe、actual工具exit1及三文件真实恢复按3226签署版复用。本人本次fresh原机文件/keys/保护服务与本题资源释放已核，旧新root-before-node保全、25旧本地PID全无。3225 upload/0、3213父目录和3191 Go映像低层unknown分列，不补因果或恢复消失PID。
 

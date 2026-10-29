@@ -6,7 +6,7 @@
 
 本任3247实读normal main/BuildController/StartController/NetHTTP/请求准入/router、common requestID/response、原bodyless test handler/typed trust wire、NodeSSHTester固定三命令与shared manager/Run/Dial/ResolveAuth/host trust、Node更新失效和原native派生/agent-runtime/prepare/RuntimeDirectory/恢复的直接单元。29份当前直接来源hash均等于clean5614，记录在本题3247 actual-source-identity.json；旧44snapshot/11份重核及追加9份按3239签署边界复用，不倒填执行时来源。
 
-实际生产树没有WithRequestID调用；原HTTP200/普通错误/typed409在tester返回后才生成response ID。HandleTestNodeSSH返回原error或joinErrors保cause，ServeHTTP在单一serveSSHTest分支丢弃它。拟仅在该既有返回点用私有handler.go overlay观察同一w/r/ctx的一次原调用，随后读真实header ID并作有限安全error投影；不默认注入context、不叠tester或第二观察层，不把同ID升级成产品要求。已有go-source的snapshot/diff/overlay/outer组织直接复用；其raw Error字符串/整对象投影不适用于认证链，不采用。新提案待SUP精确一次范围，尚未生成overlay/构建prepare/run或发Worker指令。
+实际生产树没有WithRequestID调用；原HTTP200/普通错误/typed409在tester返回后才生成response ID。HandleTestNodeSSH返回原error或joinErrors保cause，ServeHTTP在单一serveSSHTest分支丢弃它。本次仅在该既有返回点用私有handler.go overlay观察同一w/r/ctx的一次原调用，随后读真实header ID并作有限安全error投影；不默认注入context、不叠tester或第二观察层，不把同ID升级成产品要求。已有go-source的snapshot/diff/overlay/outer组织直接复用；其raw Error字符串/整对象投影不适用于认证链，不采用。SUP已以sup3248-native3247-r1-once明确采用该单处范围；原Worker须先实取本次冻结并核本人可靠性，至多一次native3247-r1。正式前完整source/overlay/diff/entry与binary实际hash-buildinfo分列，源码可行不冒runtime通过。
 
 旧scope/sup3240-native3239-r1-once停止依赖，未发布Worker草稿未生效。3238 HTTP500未confirm/SavePushTask、无底层cause；3225 upload/0、3213父目录、3191 Go映像低层unknown各自保持。原三文件真实恢复与本任fresh只读保护/释放核验分开，全部before/node及原件保全。可靠不同Willow及产品生命周期未完成。
 

@@ -18,7 +18,7 @@
 }
 ```
 
-唯一原W15-2212/root01a185e7-83b1-7bb3-9b75-8d5c1f40db1d仍属本PM；准确末turn01a186c2-9c8f-7162-aa08-86abb84699c4自然completed/error=null/全queue0、paused0/未accepted未归档、detached clean2fbe与原指令accepted/handled已fresh核。原2212的3233独立三字段已消费，旧全文取原Issue/固定fb7c154c，不重写为新许可；3239未发布草稿从未生效。当前没有新Worker send/turn/正式构建准备/私有overlay/run/远端变更，不重建或补release。接续人只合入下一条必要新指令。
+唯一原W15-2212/root01a185e7-83b1-7bb3-9b75-8d5c1f40db1d仍属本PM；准确末turn01a186c2-9c8f-7162-aa08-86abb84699c4自然completed/error=null/全queue0、paused0/未accepted未归档、detached clean2fbe与原指令accepted/handled已fresh核。原2212的3233独立三字段已消费，旧全文取原Issue/固定fb7c154c，不重写为新许可；3239未发布草稿从未生效。SUP现已明确sup3248-native3247-r1-once；本次独立新区间见下文，冻结发布时尚未新send/turn/正式构建准备/私有overlay/run/远端变更。原Worker先实取本次版再判断可靠性并执行，不重建或补release。
 
 ### 原结果与当前来源判断
 
@@ -26,17 +26,29 @@
 
 3247只证旧观测关联前提不成立：normal main/HTTP/router不写request ID context，响应ID在tester返回后才生成。旧scope/sup3240-native3239-r1-once已停止依赖，不能把该反证当新HTTP结果、生产缺陷或旧500/upload cause。本任实核29份直接来源均等于clean5614；HandleTestNodeSSH返回原testErr或joinErrors保cause，ServeHTTP在既有serveSSHTest分支丢弃该返回。
 
-拟最短接续只在该既有返回点增加本次私有Controller单Go映射`internal/controller/httpapi/nodes/handler.go`，同w/r/ctx调用原HandleTestNodeSSH恰一次后，读取已生成的原header ID并有限安全投影原error链；不注入context、不另包tester/修改router或response、不增加观察层/HTTP字段、不改认证信任/polling/owner/依赖。记录只含实际run/Controller PID/method/path/node/begin-end/原response ID、类型/稳定code-op/限定phase-event-node与可用数值code；不渲染Error字符串或整个对象。此处是**待SUP明确的范围提案，不是执行许可**，尚未生成Go overlay。精确来源/关联必要性、直接复用/必要差异、路径和保全恢复只在本题3247 scope-checkpoint.md。
+SUP3248明确的最短接续只在该既有返回点增加本次私有Controller单Go映射`internal/controller/httpapi/nodes/handler.go`，同w/r/ctx调用原HandleTestNodeSSH恰一次后，读取已生成的原header ID并有限安全投影原error链；不注入context、不另包tester/修改router或response、不增加观察层/HTTP字段、不改认证信任/polling/owner/依赖。记录只含实际run/Controller PID/method/path/node/begin-end/原response ID、类型/稳定code-op/限定phase-event-node与可用数值code；不渲染Error字符串或整个对象。该单处范围现由`sup3248-native3247-r1-once`明确，原Worker仍须实际取得冻结版并核本人可靠性后才依赖执行；冻结时尚未生成Go overlay。精确来源/关联必要性、直接复用/必要差异、路径和保全恢复只在本题3247 scope-checkpoint.md。
 
 本人本次10:14Z只读原机核三原文件、旧Agent binary-unit/keys metadata/hash和保护602-608-637身份/22-80-443保持；原两unit inactive-disabled/MainPID0，无本题PID/runtime父/socket/lock/监听，新拟root不存在。旧3226与3214 root/before/node保全，原25本地PID全无/33422释放；该fresh复核不是新运行或本任恢复成功，未来写前仍由执行者fresh核。
 
 3225 native3214-r1仅Save200/Push202后Task0d37734b20b3bd0481c07e9756ea6004/revision2fc94c0011f860dfc155675b28bafde1 failed/upload/0、transferred0/causeunknown；3213父目录失败无remote变更；3191 Go原字节/栈/request已证而实际映像低层abortunknown。四次分列，不补因果或恢复消失PID。旧签署版与原件入口分别取3226 first-checkpoint、3239 first-checkpoint/request-id-source-stop及指定3214短包，不递归历代required-reading。完整不同Willow/产品生命周期仍未交付，不accept/merge。
 
-### 下一有界段及单写者
+### 本次 SUP3248 精确一次段与 Worker 独立区间
 
-本人先交来源与完整条件checkpoint；SUP明确精确一次段后，才在原2212及本任务冻结Worker独立三字段、发布四current并核原Worker实取后依赖执行。tracked拟限native.mjs/README及Worker本人末尾署名；其他生产源和native-unit/prepare/agent-runtime/run/go-source只读，单Go差量只进本次私有Controller。新local拟仅原Workerassigned `.local/hy2-sudoku-native/native3247-r1-source/`与`native3247-r1/`；remote拟仅`/opt/pm15-2211-native3247-r1`含before/node，唯一transient `xui-pm15-2211-native3247-r1.service`，三文件及canonical RuntimeDirectory两属性沿原授权。最终精确范围以SUP明确决定和新Worker区间为准，未有决定不派运行或正式prepare。
+范围决定只取本题3247 `supervisor-scope-decision.md`/唯一指令`sup3248-native3247-r1-once`，依据3252/3253及29源/原现场签署。旧sup3240-native3239-r1-once不恢复；原3233已消费、3239草稿未生效。本次原Worker独立三字段如下，PM三字段仍为上方原3247 request，二者不得混用：
 
-PM唯一管理/现场owner，原Worker唯一执行者。至多一次正式五Go/TS/SPA及全部准备，首次test任何响应即停后续业务，或更早首构建/准备/服务/控制失败unknown即停依赖。原请求unknown先沿原请求核在途写者，不并发恢复；只停本题真实服务/PID、恢复本次实际替换的三文件/必要daemon-reload，原文件/keys/保护身份监听与本题PID-runtime监听分别核清，before/node保留。首结果/control独立核后交SUP复议；不自动confirm/fresh test/Save/Push/旧Task/六轮-Blob-双向反证/完整Willow/accept/merge。普通技术及已供资源自主，不转用户逐项技术审批。
+```json
+{
+  "scope": "在原W15-2212/#2212、原assigned /work/xui/.worktrees/w15-hy2-sudoku-native-2212 detached、唯一产品branch关系及sol/high never/full内，实取本次SUP3248/PM3247冻结四current并核本人原任务/最新准确turn/完整queue/权限/单写者与理解可靠性。直接复用原native/agent-runtime/prepare/正常五Go-TS-Vite-SPA/credential-Node PATCH、原RenderXrayUnit与原1s Agent、source-snapshot/锚点diff/overlay/outer组织；tracked只native.mjs、README和任务末尾本人署名。唯一私有Controller Go key为internal/controller/httpapi/nodes/handler.go：原ServeHTTP既有serveSSHTest分支同h/w/r/ctx调用原HandleTestNodeSSH恰一次，响应完成后安全记录原返回error/cause和原header ID，不注入context/新producer/另包tester/第二观察层，不改生产tracked/HTTP wire/polling/认证信任/owner/依赖/封存。安全字段限run/PID/method/path/node/begin-end/response ID、动态type、DomainError code/op、原白名单phase-event/相同node、合法数值exit/code/errno及取消EOF匹配、原Unwrap单多cause，不调用Error()或反射补字段，不输出完整err/ctx/result/SQL/secret/key。新local仅native3247-r1-source与native3247-r1，新remote仅/opt/pm15-2211-native3247-r1及唯一transient xui-pm15-2211-native3247-r1.service；原三文件、canonical RuntimeDirectory=xui/0755、保护602-608-637及22-80-443、已供154.36.144.141/原keys/期限按SUP精确范围。本人fresh核所有有影响现场/完整父链权限/新路径不存在，保存实际采用完整source/单Go-overlay/diff/entry-control/manifest/HEAD-dirty/版本hash/命令及binaryhash-buildinfo、outer和工具实测exit，至多一次全新正式命令到首真实结果/control及immutable提交交PM。",
+  "end_condition": "原最小材料与唯一node tools/hy2-sudoku-proof/native.mjs .local/hy2-sudoku-native/native3247-r1的首真实结果/control、本人署名和immutable提交decision交直属PM后自然返回。薄语法/派生/锚点/路径自查允许；正式五Go/TS/SPA和全部prepare只在该唯一命令内计一次，不先构建。任何首build/prepare/服务/非预期HTTP/观测关联/控制失败或unknown即停依赖。若到首次bodyless test-ssh，无论200/409/500或其它响应，保status/headers/raw及原返回观察后无条件截断confirm/fresh-test/document-Save/Push全部后段；原header/body与同run-ControllerPID-path-node恰一条观察ID逐字一致，否则unknown交回，不用时间/polling/其它请求补配。先退出本题Controller/共享SSH请求；unknown请求沿原执行及在途写者查、不并发恢复；按实际owner停本题Agent/Core、原before就地恢复实际改的/usr/local/bin/xnode、/etc/xui/agent/config.json、/etc/systemd/system/xray.service及必要daemon-reload，独立核bytes/mode/uid/gid/mtime、原inactive-disabled/keys/保护身份监听与本题PID-runtime父/socket/lock/监听释放。未initial替换则只读核不重写未改文件；新旧root/before/node和全部原件保留，不下载before秘密或恢复消失PID。无自动第二构建run/confirm/第二test/Save/Push/Task-revision-receipt/snapshot、旧Task重放/六轮-Blob-双向反证/完整Acer-Willow/accept/merge。",
+  "review_triggers": "实际Role最新准确turn/完整queue/原指令及必要成果、paused/accepted/原assigned-config-实取或本人理解可靠性不清；原服务/keys/保护身份/完整父链权限挂载/期限/现场单写者或新路径不符、请求unknown；本次唯一Go key/原一次handler/context/ResponseWriter/HTTP字节条件不匹配；观测缺失/response ID为空或与真实HTTP header-body不符；首新失败unknown/控制恢复不明、进一步材料返修或理解负担增长，或需要额外tracked-local-remote/生产/public wire/owner/依赖/封存变化时，按DELIVERY三依据decision交PM，停止受影响动作，不勉强执行或自行重建/换依赖/加层试错。原3233/native3226-r1已消费，3239草稿未生效；3238 test500底层unknown且未SavePush、3225 upload/0未知、3213无remote变更、3191实际映像低层abortunknown独立保留，不反填旧cause。理解后直接复用最高优先，普通技术/已供资源和RuntimeDirectory两属性自主，完整不同Willow/产品review-merge/current/catalog/API/Reference及资源目标保持。"
+}
+```
+
+PM单写四current冻结prefix和2211/2212，原Worker仅native.mjs/README及末尾本人署名suffix；发布后PM不再并发改Worker将返还的prefix，先集成immutable再整理首结果。原Worker维持sol/high：成熟overlay/source组织和锁定原返回接缝足以处理此有界材料与执行；本人须在首status核原latest turn/全queue/指令/暂停验收/单写者、实取版及上下文可靠性，若需要反复重建/材料理解增长即提前decision，不以未完目标或旧绿支持续跑。接续管理者为PM/root01a1871f，稳定parent仍PM15-2211；SUP/root01a1870f不越级Worker。
+
+唯一正式命令为`node tools/hy2-sudoku-proof/native.mjs .local/hy2-sudoku-native/native3247-r1`；new local只原Workerassigned的native3247-r1-source/native3247-r1，remote只`/opt/pm15-2211-native3247-r1`及其before/node和唯一transient`xui-pm15-2211-native3247-r1.service`。Controller33422/remote API33423/HY2 UDP33424均loopback；canonical RuntimeDirectory=xui/0755与父/socket/lock按原transient生命周期，三文件/原keys/保护602-608-637及22/80/443、期限和before原址保全均按SUP决定。除本次单Go私有Controller外其他生产binary、native-unit/prepare/agent-runtime/run/go-source及生产tracked源保持原字节。
+
+原native既有confirm/fresh-test/document-Save/Push及所有后段在首次test任何响应后无条件截断。无response或观测缺失/ID空/与真实HTTPheader-body不符即unknown，不以时间或别的SSH结果补配；已发unknown查原请求，在途控制未明不并发恢复。仅真实改动按本次before恢复；先停本题Controller/共享SSH请求，再按真实owner停本题Agent/Core，核恢复文件bytes/mode/uid/gid/mtime、原inactive-disabled/keys/保护身份监听与本题PID-runtime三对象/监听释放，新旧root/before/node保留。首结果/control和署名immutable交清后即到界，无自动返修第二run、产品accept/merge或完整Willow。普通方法和已供资源自主，不用户技术审批。
 
 ## 工作树、版本、读取与权限
 
