@@ -14,7 +14,7 @@ Worker本次有界必要材料区间由PM确定，首业务动作前fresh核原#
 
 ## 工作树、版本、读取与权限
 
-PM assigned `/work/xui/.worktrees/pm15-hy2-sudoku-native-2211`，唯一产品 branch `codex/pm15-hy2-sudoku-native-2211`，原基线 `a8d392ae5f24d791ba44f1028b979b8dc8537567`。Worker 新 assigned `/work/xui/.worktrees/w15-hy2-sudoku-native-2212`，detached 于本合同和 PM15 current 的同一冻结提交；具体 SHA 在 #2211/#2212 和原 create 请求中发布。root同任务Worker 首状态核本次迁移请求三字段、实际 cwd/detached/HEAD/allowlist、自有 root HOME=/root、CODEX_HOME=/root/.codex/auth、原 daemon/CLI 0.165.0、sol/high never/full、独立持久非空 turn/cwd 列表及 parent `PM15-2211`，区分已核/未核；随后给实际 fetch/read/integrate 版本回执。不得自行换 cwd、用 accepted 树、降级或另起 daemon。
+PM assigned `/work/xui/.worktrees/pm15-hy2-sudoku-native-2211`，唯一产品 branch `codex/pm15-hy2-sudoku-native-2211`，原基线 `a8d392ae5f24d791ba44f1028b979b8dc8537567`。Worker 新 assigned `/work/xui/.worktrees/w15-hy2-sudoku-native-2212`，detached 于本合同和 PM15 current 的同一冻结提交；具体 SHA 在 #2211/#2212 和原 create 请求中发布。root同任务Worker 首状态核本次迁移请求三字段、实际 cwd/detached/HEAD/allowlist、自有 root HOME=/root、CODEX_HOME=/root/.codex 与自有认证、原 daemon/CLI 0.165.0、sol/high never/full、独立持久非空 turn/cwd 列表及 parent `PM15-2211`，区分已核/未核；随后给实际 fetch/read/integrate 版本回执。不得自行换 cwd、用 accepted 树、降级或另起 daemon。
 
 从 assigned `docs/README.md` 走唯一启动链、Worker route、本题任务及 PM15 current。完整适用正文为 PRODUCT 产品/部署/P0/身份/Save-Apply/B-A/TLS/硬边界，CONFIG_FIELDS C16.2/9.1/相关9.2，ARCHITECTURE 本题静态导出/唯一生成/依赖方向，PM15 [static-links](static-links.md#真provider与source) 的 source/身份/资格/URI/错误/页面、[xray-client-json](xray-client-json.md) 的 wire/映射/TLS、[all-clients-export](all-clients-export.md) 的完整组合/页面，以及 PM12 [hostname-binding](../../PM12/workers/hostname-binding.md) 的同 Frozen.Draft+Compiled/显式端点。新 native 增量只由本任务冻结，原 URI 矩阵不据此放宽。GITHUB/WORKFLOW 取实际创建、通信、交付及 Git 操作；交接触发再完整取适用交接节，不递归旧历史。
 
