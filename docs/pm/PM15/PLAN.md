@@ -1,5 +1,21 @@
 # PM15 当前能力与完成边界
 
+<!-- PM3296_RESULT_BEGIN -->
+## 当前：3296 正常 UI 信任及独立 fresh 已完成，到界复议
+
+2026-10-30，本题新副本的正常回环33422 Nodes UI选择root-agent-2212，三个真实按钮请求依次为候选fresh409（原HTTP ID `482303e782caf1714d9ee3cadf1ad22f`）、显式确认200（`c7137f1b222e3916b75b41349e3318bc`）、随后独立fresh200（`e6d8154d312690ee8cb5d9457400bd68`）。PM已独立读三个原header/raw/Chrome Network与实际UI三帧；各header/body ID逐字关联，Chrome ID分别1910378.10/.11/.12单列。确认四字符串取本次challenge：expected_version="2"、endpoint="154.36.144.141:22"、algorithm="ecdsa-sha2-nistp256"、fingerprint="SHA256:uCvYa8SBg6yGuosLY2AFjUvVExeHNmuIPffRRVrtQSw"；原服务fresh观察和endpoint-version CAS使新DB trust由旧127-pending/v2变154 confirmed/v3。UI先显示“信任已保存，请再次测试 SSH”，随后独立fresh显示“SSH 测试完成。”，六字段dns/connect/auth/command全true、uname原Linux LF、os-release原Debian12全文保存。确认保存与fresh结果分开，不冒完整产品验收。
+
+Worker原controller87415705/停止DB5b107ed/key仅复制为唯一native3296-ui-r1，只适配副本两个路径，无新build/prepare/SCP/remoteinitial或重放native entry。首Chrome因绝对TMPDIR的SingletonSocket路径过长SIGABRT、工具exit1且零UI，原件保留；PM原区间普通短temp澄清内续行，首Controller19038先已真实exit0，owner始终唯一Worker、无已发HTTP重试。恢复正常Controller PID1910257/start310279176/session9115和browser session23985实测exit0，六holders含SSH均排空；PM独立核前后20准确PID全无、新root/temp进程与FD及33422/debug监听全释。正常holder另有NODE_POLL_SCHEDULE/xnode退出1原日志，SSH fresh成功不等同Agent/Core已就绪。原五件bytes/hash/mode/uid/gid/mtime、原Node154/trust127-v2及无sidecar保持，新DB/key/log/raw/输入expected/seals/run不回灌；曾由逻辑只读产生自身空WAL/readerSHM的精确纠正记录保真。短temp实际随机socket名未单列取得，76bytes预算/成功launch/最终空目录限度保持，不补跑。
+
+PM单写，Worker真正实取c3252七doc并doc-only集成2c171cec、本人Task追加署名15c3d58，准确turn01a18bc2自然completed/error=null/全queue0、needs_decision、未accepted。Task下方新增两段Worker署名逐字取其immutable commit；早交回段为同turn内澄清前拟交事实，后段本人说明没有先发decision或交权，PM不冒其最终文档新取版。全局原问答/archive索引/USER_REQUIREMENTS在c3252已实际传播，原问答SHA256=e2487d65793b89e77876e9e9eb1bfe90e187528f8c6c3e00e939d610cdf5f0d4；本次仅四current结果记录，三个全局文件与PRODUCT/DELIVERY/WORKFLOW不变。
+
+本段三依据已到结束点：近期独立审过的binary/DB-key/UI/holder链连续性已兑现；新授权纠正、本人/Worker实取版本和原件/终态/控制分列支持可靠性；收益仅支持本次实际结果与控制交回，不能延用至下一业务。短checkpoint在manual-capi-handoff3256/pm-ui3296-checkpoint.md，精确发布在pm-ui3296-final-publication.json；原件核验见pm-ui3296-raw-UI-trust-check.json、native-tool-results.json、control-check.json及worker-ui3296-checkpoint.json。当前交稳定SUPERVISOR复议，无新业务派发。下一接续点是新副本trust v3、独立fresh200与同DB-key原件，由有权owner重定下一最小产品段及Worker独立区间，用户一般服务器授权持续有效。完整不同Willow、FinalMask-Save同key重开Compile显式Push-applied原Blob官方Core双向反证、产品review/merge/current/catalog/API/Reference及全部资源目标仍未完；历史编译env/传递树/工具链全身份和旧500/upload/abort未知保持，source截止2026-11-01T16:00:00Z不延长。
+
+<!-- PM3296_RESULT_END -->
+## 以下为3296派前已执行三区间及完整历史签署原版
+
+以下literal三区间、旧署名和旧已耗事实保留原字节；它们已到本次结束点，不能据旧“当前/等待”复派业务，也不恢复重复用户资源许可门槛。
+
 <!-- PM3296_FROZEN_PREFIX_BEGIN -->
 ## SUP3296 当前已授权正常UI信任与独立fresh段
 

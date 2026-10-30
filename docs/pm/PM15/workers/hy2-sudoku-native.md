@@ -1,5 +1,21 @@
 # HY2/TLS 单 UDP Sudoku native 完整能力 #2211 / Worker #2212
 
+<!-- PM3296_RESULT_BEGIN -->
+## 当前：3296 正常 UI 信任及独立 fresh 已完成，到界复议
+
+2026-10-30，本题新副本的正常回环33422 Nodes UI选择root-agent-2212，三个真实按钮请求依次为候选fresh409（原HTTP ID `482303e782caf1714d9ee3cadf1ad22f`）、显式确认200（`c7137f1b222e3916b75b41349e3318bc`）、随后独立fresh200（`e6d8154d312690ee8cb5d9457400bd68`）。PM已独立读三个原header/raw/Chrome Network与实际UI三帧；各header/body ID逐字关联，Chrome ID分别1910378.10/.11/.12单列。确认四字符串取本次challenge：expected_version="2"、endpoint="154.36.144.141:22"、algorithm="ecdsa-sha2-nistp256"、fingerprint="SHA256:uCvYa8SBg6yGuosLY2AFjUvVExeHNmuIPffRRVrtQSw"；原服务fresh观察和endpoint-version CAS使新DB trust由旧127-pending/v2变154 confirmed/v3。UI先显示“信任已保存，请再次测试 SSH”，随后独立fresh显示“SSH 测试完成。”，六字段dns/connect/auth/command全true、uname原Linux LF、os-release原Debian12全文保存。确认保存与fresh结果分开，不冒完整产品验收。
+
+Worker原controller87415705/停止DB5b107ed/key仅复制为唯一native3296-ui-r1，只适配副本两个路径，无新build/prepare/SCP/remoteinitial或重放native entry。首Chrome因绝对TMPDIR的SingletonSocket路径过长SIGABRT、工具exit1且零UI，原件保留；PM原区间普通短temp澄清内续行，首Controller19038先已真实exit0，owner始终唯一Worker、无已发HTTP重试。恢复正常Controller PID1910257/start310279176/session9115和browser session23985实测exit0，六holders含SSH均排空；PM独立核前后20准确PID全无、新root/temp进程与FD及33422/debug监听全释。正常holder另有NODE_POLL_SCHEDULE/xnode退出1原日志，SSH fresh成功不等同Agent/Core已就绪。原五件bytes/hash/mode/uid/gid/mtime、原Node154/trust127-v2及无sidecar保持，新DB/key/log/raw/输入expected/seals/run不回灌；曾由逻辑只读产生自身空WAL/readerSHM的精确纠正记录保真。短temp实际随机socket名未单列取得，76bytes预算/成功launch/最终空目录限度保持，不补跑。
+
+PM单写，Worker真正实取c3252七doc并doc-only集成2c171cec、本人Task追加署名15c3d58，准确turn01a18bc2自然completed/error=null/全queue0、needs_decision、未accepted。Task下方新增两段Worker署名逐字取其immutable commit；早交回段为同turn内澄清前拟交事实，后段本人说明没有先发decision或交权，PM不冒其最终文档新取版。全局原问答/archive索引/USER_REQUIREMENTS在c3252已实际传播，原问答SHA256=e2487d65793b89e77876e9e9eb1bfe90e187528f8c6c3e00e939d610cdf5f0d4；本次仅四current结果记录，三个全局文件与PRODUCT/DELIVERY/WORKFLOW不变。
+
+本段三依据已到结束点：近期独立审过的binary/DB-key/UI/holder链连续性已兑现；新授权纠正、本人/Worker实取版本和原件/终态/控制分列支持可靠性；收益仅支持本次实际结果与控制交回，不能延用至下一业务。短checkpoint在manual-capi-handoff3256/pm-ui3296-checkpoint.md，精确发布在pm-ui3296-final-publication.json；原件核验见pm-ui3296-raw-UI-trust-check.json、native-tool-results.json、control-check.json及worker-ui3296-checkpoint.json。当前交稳定SUPERVISOR复议，无新业务派发。下一接续点是新副本trust v3、独立fresh200与同DB-key原件，由有权owner重定下一最小产品段及Worker独立区间，用户一般服务器授权持续有效。完整不同Willow、FinalMask-Save同key重开Compile显式Push-applied原Blob官方Core双向反证、产品review/merge/current/catalog/API/Reference及全部资源目标仍未完；历史编译env/传递树/工具链全身份和旧500/upload/abort未知保持，source截止2026-11-01T16:00:00Z不延长。
+
+<!-- PM3296_RESULT_END -->
+## 以下为3296派前已执行三区间及完整历史签署原版
+
+以下literal三区间、旧署名和旧已耗事实保留原字节；它们已到本次结束点，不能据旧“当前/等待”复派业务，也不恢复重复用户资源许可门槛。
+
 <!-- PM3296_FROZEN_PREFIX_BEGIN -->
 ## SUP3296 当前已授权正常UI信任与独立fresh段
 
@@ -509,3 +525,29 @@ tracked仅native.mjs、README及本署名；唯一私有Controller Go key为inte
 原Controller及shared SSH holder实际关闭/children均exit0；本人唯一工具实测exit0，outer1668884/entry1668939于2026-10-30T05:29:38.607Z closed/status0/signalnull。原helper按实际owner停Core31561/starttime63455980及Agent31578/starttime63456104，仅从本次before恢复实际变更xnode/config/unit。本人随后独立正常只读完整核三文件bytes/hash/mode/uid/gid/mtime=before=派前原件，旧inactive-disabled/MainPID0/dropins、keys全部冻结metadata/公开fingerprints、保护602-608-637 PID-starttime-exe-argv和22/80/443保持；本题22个local child加outer/entry与remote准确PIDs全无，root进程/runtime父/socket/lock/33422-33424全释，transient not-found/MainPID0。新旧root/before/node及原source/binary/失败/输入expected-seals-DBkey和指定trees/refs/objects/gc.log/c002/PM17/CF-DD/old-stack.bundle原址保持，before私密原文件未下载，不恢复消失PID。
 
 三依据到本次首结果/完整控制/immutable交PM即失效，本任decision交直属PM自然返回，不继续普通回执等待。完整产品及可靠不同Willow/FinalMask-Save重开Compile显式Push-applied原Blob-Core双向反证和review-merge/current/catalog/API/Reference/资源余项仍needs_decision；下一接续点由可靠有权PM重新明确，409需要显式host trust确认属当前截断后段，本任不执行、不返修/重跑。详细原件在manual-capi-handoff3256/worker-native3274-first-response.json、worker-native3274-final-protection.json、worker-native3274-tool.json、worker-native3274-execution-records.json、worker-native3274-binary-build-info.json及checkpoint。
+
+
+## capi W15-2212 / UI3296 本人早交回署名
+
+本人thread01a18abd-d064/准确turn01a18bc2-2080已全文理解用户资源授权纠正、独立三区间/basis及新current，撤旧逐按钮再许可前提；fresh sol/high never/full/自有环境/原assigned detached/准确前turncompleted-errornull/全queue0/paused0无handoff与单写者可靠。实际fetch c3252b35七doc集成doc-only2c171cec，六共享文档原版hash、Task3296 frozen prefix/e389b246及历史效力标记准确、全部原Task尾部/署名逐字保留，原26e生产/验证源码与tools README无改。
+
+原binary87415705、停止DB5b107ed-key/config/input完整metadata和无sidecar/open-fd、Node154:22与trust127-pending-v2、新root/父链/33422/source截止已本人派前核。逻辑只读SQLite曾生成自身空WAL/readerSHM，原件hash/metadata不变且无owner，已精确移除本人读取新生文件并改immutable只读，原数据未写；本包原记录保真。唯一native3296-ui-r1只复制原controller/DB/key/config，两个副本config路径适配，其余原件不回灌。
+
+正常ControllerPID1897304/starttime310236164/exe-config在本题新root，工具session19038；normal node_polling四次SSHTrustRequired日志另据事实，不冒UI/只有三命令。首Chrome1897344因本题绝对TMPDIR造成SingletonSocket路径过长SIGABRT，browser runner1897332/工具chunk6d1968实测exit1，未导航或发UI按钮请求，candidate/confirm/fresh各0/原HTTP ID均未产生，旧native3274 literal与旧ID不当新请求身份。Chrome starttime未取得保unknown，first launch原stderr/动作空集完整保留，无返修重启/重试掩盖。已读既有run.mjs相对TMPDIR='t'做法留下一具体接续点，不新增浏览器机制/框架/依赖。
+
+首异常边界即停依赖，按实际PID-starttime-exe-config owner SIGTERM Controller，session19038实测exit0，所有启动holders含SSH已排空，题内Controller/monitor/browser/Chrome PIDs均无、root进程/33422/debug监听为空，无在途请求/writer。原五件bytes/hash/mode/uid/gid/mtime全等派前、Node154/trust127-v2保持，原件无WAL/SHM/journal；新DB/key/log/首failure与全部指定input/expected/seals/run/trees/refs/objects/gc.log/c002/PM17/CF-DD/old-stack.bundle保原址，无原SSH服务/keys变更操作。无build/prepare/SCP/remoteinitial/安装/native旧entry/SavePush/Compile/Willow/accept/merge。
+
+本次连续性收益原3274配对/first409及控制到本段正常UI可直接复用，可靠性新纠正/三区间/freshRole与七doc实取支持；如今首浏览器异常及完整控制到提前失效点，本人仅署名immutable/decision交直属PM自然返回。下一由可靠有权PM重定相对TMPDIR/cwd最小编排修正与正常UI三动作，不问普通资源许可、不重建历史；完整产品和静态Go stamp/a8d-vs7d/旧500-upload-abort真实未证边界保持。原件见本包worker-ui3296-understanding.md、docs-acquisition/self-status/preflight-copy/readonly-sidecar-correction/first-browser-result/tools/final-control及checkpoint。
+
+
+## capi W15-2212 / UI3296 实际三动作完成署名
+
+前一本人早交回署名是PM临时路径澄清前的拟交事实，未发decision/实际交权或final；pm3296-browser-tmp-clarification明确普通短temp适配仍在原区间，本人已回执准确Controller19038早前关闭实情，保持唯一owner，原first launch SIGABRT/exit1与零UI原件不覆盖。短项目目录/work/xui/.local/ui3296-browser-tmp父链/权限/不存在与76bytes socket预算核清后capi0700创建，按同副本继续正常UI，没有重放HTTP或旧Task。
+
+二次正常ControllerPID1910257/starttime310279176/exe-config在native3296-ui-r1，session9115；Browser runner1910271/Chrome主1910283及子PID-starttime-argv原inventory、session23985与现有Chrome/Playwright normal DOM/Network记录保存。真实Nodes UI选择root Agent intake/root-agent-2212，第一次明确fresh409原ID482303e782caf1714d9ee3cadf1ad22f/Chrome1910378.10，当前challenge正确Node/旧127-pending-v2与新154:22候选。直接正常确认按钮仅四字符串expected_version/endpoint/algorithm/fingerprint逐字取本次challenge，fresh观察/endpoint-version CAS由原provider运行，confirm200原IDc7137f1b222e3916b75b41349e3318bc/Chrome1910378.11，信任从原字符串v2到confirmed/v3；UI显示“信任已保存，请再次测试SSH”，不当自动test。
+
+随后另一次明确fresh独立bodyless POST，200原IDe6d8154d312690ee8cb5d9457400bd68/Chrome1910378.12，原六字段dns/connect/auth/command全true、uname Linux LF和Debian12原os-release保全文；原CloseConnection/真实credential认证/true-uname-cat/nil stdin沿未改provider执行，后台holder日志另保、不声称全进程只有三命令。三个原HTTP IDs互异、header/body与各Chrome原Networkheader/raw逐字对应，Chrome requestId单列不混HTTP ID；两个原safe test记录以本题PID/完整path/各原ID精确关联，binary字面run_id仍native3274不改。真实UI三帧/文本/全部response headers/CDP ExtraInfo/raw与新DB trust154 confirmed/v3保存，无directAPI/写SQL清trust/改seed/回灌原DB，无Bootstrap/SavePush/Compile/安装或产品终验。
+
+Browser自然关闭/session23985实测exit0，准确owner SIGTERM Controller/session9115实测exit0；所有holders含SSH排空，题内15准确PID无存活/33422及Chrome debug监听释、新root与短temp无进程/短temp空目录保留，无在途工具/request/writer。原controller/DB/key/config/input全bytes-hash-mode-uid-gid-mtime、原Node154/trust127-v2及无WAL/SHM/journal保持；新同DB-key/trust/log/UI/first-error/source/指定资源原址保全。短socket实际随机名字未在Chrome自然cleanup前单列保存，按真实模式预算76bytes且launch成功/最终目录为空记录其限制，不重启补证。
+
+本段实际fetch/read c3252七doc与doc-only2c171cec、PM3296 prefix/e389及原Task全部旧bytes/署名/26e生产与验证源码保持；之后仅本人Task签署，原tools README不动。连续性收益与可靠性据已核来源/新纠正/PMtemp澄清/实际零请求及本次UI结果，今candidate-confirm-独立fresh/control已满足结束条件，三依据失效；immutable checkpoint交直属PM自然返回，不延长普通ack。完整Willow/FinalMask-Save同key重开Compile显式Push-applied原Blob官方Core双向反证、product review-merge/current/catalog/API/Reference/资源余项及静态stamp/a8d-vs7d/旧500-upload-abort unknown仍保持，非Workeraccepted。准确原件取本包worker-ui3296-success-evidence.json、success-final-control.json及checkpoint。
