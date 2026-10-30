@@ -1,5 +1,24 @@
 # PM15 当前能力与完成边界
 
+## SUP3286 当前静态取源与正常信任边界区间
+
+本任capi PM15-2211原thread/assigned/唯一branch、sol/max never/full有界续任，稳定SUPERVISOR已实际换绑01a18b6a-cc5e-7401-97d8-06eb7d380fa1，只沿Role报告，不私发旧thread。权威为本题包sup3286-pm-static-decision.md、sup3286-pm-static-work-interval.json；本人fresh准确01a18b75、前turn自然completed-errornull/fullqueue0、clean c6=remote与单写者已核。本任三字段精确镜像#2211：
+
+```json
+{
+  "scope": "当前capi PM15-2211在原thread01a18a94-50cd-7f92-9351-99c8894f26a1、assigned /work/xui/.worktrees/pm15-hy2-sudoku-native-2211、唯一branch codex/pm15-hy2-sudoku-native-2211、gpt-6.1-sol/max never/full有界续任。只独立静态核本次native3274-r1实际Go build-info a8d与材料7d/worktree/构建cwd-env取源对应，以及正常就绪seed127.0.0.1信任快照到Node PATCH154.36.144.141显式host-trust边界。复用原51源/实际overlay/entry、manifest与已有binary/raw记录及已验控制，核实际生产provider和PRODUCT/PM02原信任合同。形成来源已证/未证、可直接复用/确需必要差异及下一最小条件checkpoint；PM单写原四current和2211/2212，本段不启动Worker新业务。",
+  "end_condition": "静态证据足以判断实际取源对应及正常信任边界、明确下一最小必要条件后，PM将可审短checkpoint及三依据交稳定SUPERVISOR复议即到界；现有原件不能可靠闭合则更早decision，保未知与证据限制，不为补证重建或运行。本段新formal额度0；无新build/prepare/SCP/程序或产品run、远端动作、信任confirm/第二HTTP/SavePush、旧Task重放、完整Willow、Workeraccept或产品merge。两个原formal各已耗1不恢复。",
+  "review_triggers": "实际Role/配置/原assigned/版本或单写者不符、原取源/Go stamp/manifest/overlay/信任快照不能可靠对应，需要产品或验证代码返修、新观察层/生产public wire/信任业务/owner/依赖/封存/资源权限变化，或静态审验变反复重建历史、理解负担增长时按DELIVERY三依据更早交回并建议同任务交接；不用新409补旧500/upload/abort原因，不把材料候选或常规ack当执行许可。"
+}
+```
+
+本人连续性收益是沿刚核51源/entry-overlay/buildinfo及seed-PATCH-409原件作两点静态对应；可靠性由本次新三区间、准确turn-config-Git/绑定和已证未证区分支持，原startup/spec/已验控制版本未变复用。明确失效点仅为两点已证/未证、必要最小条件checkpoint；来源不能闭合、需返修/新观察/权限或理解负担增长更早decision，不因父判断强续。本段newformal0，无新build/prepare/执行产品binary或runner/HTTP/远端动作/confirm/SavePush；两个原formal各已耗1。
+
+唯一Worker仍clean detached26e2947bf972dbbf1bbcea07442e7d63a9c8ceaa、needs_decision/未accepted，本段无新Worker三区间或业务，不唤醒其仅取版/ack，不冒其已取本次PM发布。PM单写四current与2211/2212，生产和验证源码/原literal签署/全部失败与资源保持。完整Willow及FinalMask-Save同key重开Compile显式Push-applied原Blob-Core双向反证、产品review/merge/current/catalog/API/Reference仍未完，source原上限2026-11-01T16:00:00Z不延长。本人理解取pm-static3286-understanding.md。
+
+## 此前原签署版（完整保原文，不恢复已耗区间）
+
+
 ## native3274-r1 首结果与控制 checkpoint（已到界，交 SUP 复议）
 
 SUP3277另授的新formal已实际消费1；原native3247已耗一次分别保持。唯一bodyless test于2026-10-30T05:29:33.602Z返回HTTP409/CONFLICT/ssh_trust_confirmation_required，原提示需显式确认SSH host key。原ID `33cc57c6e2f132b07045021cf4bff39e` 与同run、Controller1679358、POST、`/api/v1/nodes/root-agent-2212/test-ssh`、node的唯一原安全记录逐字相同；可见cause止于`*nodes.SSHTrustRequired`，不可见私有数值保持不可取。没有confirm/第二test/SavePush或旧Task，原500/upload/低层abort各自unknown不补。
