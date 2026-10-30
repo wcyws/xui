@@ -1,5 +1,41 @@
 # HY2/TLS 单 UDP Sudoku native 完整能力 #2211 / Worker #2212
 
+<!-- PM3304_FROZEN_PREFIX_BEGIN -->
+## 当前：SUP3304 首完整正常 Sudoku 集成段
+
+稳定SUPERVISOR已实际换绑capi01a18beb-8d36-7563-8b24-438bd62e7d89，PM仍原01a18a94/assigned/唯一branch及sol/max never/full。本次3304明确新有界区间，原3296 UI信任+独立fresh200及控制已闭合，只复用其已证边界；普通必要服务器、构建、材料小适配和正常产品按钮已授权，不逐步骤再请求用户许可。本人已全文核新决定/三区间、原assignment与完整正常合同、现run全309行、独立Acer/Willow input-expected-seal关系，fresh新01a18bf2/前01a18bb5自然completed-errornull/全queue0和clean98194=remote/无paused-handoff/唯一writer支持新三依据。详见同包pm-normal3304-understanding.md与basis.json。
+
+最短本次路径采用原任务允许的新隔离完整Acer/真实Agent-Core、正常SSH-SFTP-CLI-UDS和嵌入SPA链，按原tools/hy2-sudoku-proof/run.mjs与prepare.go接完整产品流程；它证明该隔离产品链，不宣称宿主systemd/Bootstrap或最终部署。原Acer input/expected/seal原hash7cec2821/10ad1703/9423def6只读复制到全新normal3304-r1，原十字段/alias/原值/有效模式/两个version/身份-policy/端点及独立expected保持。3296信任副本留原址封存，不把就绪seed当业务fixture；其旧停止态xnode exit1原因保unknown，该旧现场不是新隔离fixture执行前提，派前核新真实Agent/Core条件。Willow input/expected/key与335xx仍PM独立后段，Worker不读、不运行。不会重放旧native入口/未知Task或恢复旧耗次。
+
+PM本任三区间精确镜像sup3304-pm-work-interval.json与#2211：
+
+```json
+{
+  "scope": "PM15-2211在原capi thread01a18a94-50cd-7f92-9351-99c8894f26a1、assigned /work/xui/.worktrees/pm15-hy2-sudoku-native-2211、唯一branch codex/pm15-hy2-sudoku-native-2211、gpt-6.1-sol/max never/full有界续任。承接已实际换绑SUPERVISOR 01a18beb-8d36-7563-8b24-438bd62e7d89，复用3296正常UI trust v3/独立fresh200及完整控制结论，按原pm-assignment与当前完整spec组织下一最小完整正常Sudoku集成段。本人先核当前材料与原业务input/expected关系、必要真实Agent/Core前提，依已核来源决定唯一未accepted Worker的有界续任或同任务交接，并由Worker交必要实现/接线/最小可运行材料。自主安排本段必要服务器/普通环境适配、构建、正常运行与明确产品按钮，将FinalMask原控件编辑十字段/alias/null/有效ASCII-pattern/原值→Save→同DB-key新Controller/browser重开→Compile→显式Push真实applied→正常Clients所选source原native Blob→固定官方Core26.7.28/5ca6f4b真实双向和必要反证连成完整结果。就绪seed不能冒原Acer/Willow业务fixture；不因内部区间、旧耗次或普通步骤重复向用户求许可。",
+  "end_condition": "唯一Worker首个可靠完整正常产品集成结果，经PM独立对照spec和短原件核其真实链路、输入来源、请求/进程控制及保全，连同剩余不同Willow独立亲验与产品review/merge/current/catalog/API/Reference/资源收口边界，以checkpoint交稳定SUP复议即到界；本段不提前accept Worker或合并产品。首新的真实重要产品故障、语义冲突、明显实质返修增长或无法可靠判断的具体阻塞则安全交清受影响控制并更早decision，普通必要环境/材料小适配仍由owner在段内自主处理，不逐按钮或逐接缝停给用户审批。旧失败与unknown保留，不盲重放未知旧Task或为补历史因果新调查。",
+  "review_triggers": "当前Role/模型权限/原assigned/唯一writer或实际文档版本不符，已验UI-trust/SSH/原DB-key与新实际来源矛盾，信任/source/历史身份/当前Binding-B-A-runtime/格式限制语义冲突，必要源码或验证材料明显增长、反复重建历史或理解/上下文负担时按DELIVERY三依据提前复议；无充分续任依据即登记同任务交接，不因目标未完强续。额外生产路径走原链，业务删除与真正未决业务行为沿原链；一般已供资源正常操作不重复问。source原截止2026-11-01T16:00:00Z未延长，SSH可达/原keys及全部指定封存原址保持。"
+}
+```
+
+唯一Worker据实际摘要/最近准确01a18bc2自然completed-errornull/全queue0、sol/high never/full、原assigned detached15c3d58/26e2947生产源和真实工具控制选择原thread有界续任。必须本人实取本版并补读98194最终结果/新影响来源，自核独立三依据后直接业务，不能以PM判断强续。独立三区间精确镜像pm-normal3304-worker-interval.json与#2212：
+
+```json
+{
+  "scope": "唯一capi W15-2212在原thread01a18abd-d064-7391-8241-720a9f011921、assigned /work/xui/.worktrees/w15-hy2-sudoku-native-2212、原detached15c3d58/26e2947生产源码、gpt-6.1-sol/high never/full有界续任，只归PM15-2211。实际fetch/read/integrate本段有效四current及七doc链、补读98194最终结果，首status本人核三依据/单写者。使用PM封存完整Acer input7cec2821/expected10ad1703/seal9423def6，只只读取得Acer并原字节复制到本题新私人目录；Willow input/key不读。以既有tools/hy2-sudoku-proof/run.mjs/prepare.go正常隔离SSH-SFTP-CLI-UDS Agent/官方Core和嵌入SPA为最短起点，在全新normal3304-r1 root自动推进原FinalMask控件空settings起点→编辑十字段/alias/有效模式及原值→Submit/Save X→同DB-key新Controller/browser重开完整回读→Compile→正常Deployments显式Push真实succeeded/applied→正常Clients所选source原native Blob→固定官方Core26.7.28/5ca6f4b直接双向及必要反证。仅按实际必要在tools/hy2-sudoku-proof/内补最小材料/环境适配和README，本任务末尾本人署名及assigned .local/hy2-sudoku-native/新资源；生产/HTTP/Node/Compiler/身份/依赖/旧native诊断源只读。不借seed作为业务fixture，不使用私有Go诊断overlay，普通必要资源/构建/启动/产品按钮自主，无普通checkpoint二次审批。",
+  "end_condition": "首个可靠完整Acer正常产品集成结果及原请求/raw/Task-revision-receipt/原Blob/双向-错PSK-原Blob恢复/Save-only Y与applied X/Binding blocked/raw-Base64 null/同次ZIP零partial证据，连同工具真实终态、准确PID-starttime-exe/config/SSH-Core-holder/监听/本题控制保全和本人immutable署名提交交PM即到界。首新真实重要产品故障、语义冲突、明显实质返修增长或不能可靠判断则停受影响依赖、交清实际控制后更早decision；普通环境/材料小适配在本段自主处理，每次实际来源/命令/错误保原件，新root不覆盖失败，无盲重放未知旧Task或HTTP重试掩盖产品故障。不accept/产品merge，不执行PM独立Willow或扩第二能力；完整余项保持。",
+  "review_triggers": "本人来源理解/Role-sol-high权限/assigned-detached/实取版本/单写者或当前控制不可靠；旧三字段与新授权替换有歧义；输入预期原hash/同源历史成员/Binding-B-A-runtime/格式/TLS或固定Core语义冲突；正常Agent/Core接缝重要失败，必要生产路径/源码/材料明显增长或反复历史调查/上下文负担，则按DELIVERY三依据更早decision交PM并建议同任务交接，不因PM判断强续。用户一般供给资源不重复问；不删业务或封存、不改input/expected/seal/旧run、不清trust改seed或直写DB绕信任，不升级Core/依赖/新观察层/框架/branch/辅助agent。source截止2026-11-01T16:00:00Z、SSH原keys及全部指定资源原址保持。"
+}
+```
+
+Worker写仅本题tools/hy2-sudoku-proof/必要材料/环境小适配和README、assigned .local/hy2-sudoku-native/新私人资源及本任务末尾本人署名；生产export/HTTP/Node/Compiler/身份/依赖/旧native诊断只读，实质产品故障/返修增长交回而不在本段修产品。首结果需原FinalMask合法空settings起点实际编辑/Submit/Save X→同DB-key新Controller/browser重开完整回读→Compile→正常Deployments显式Push真实succeeded/applied/revision/receipt→正常Clients原native Blob/原preview-byte→官方固定Core26.7.28/5ca6f4b真实双向、错PSK独立文件拒绝/未修改原Blob恢复、Save-only Y与applied X隔离、manual/当前Binding阻断/raw-Base64 unsupported-null/同次ZIP原内层零partial。原值与expected来自spec/Reference，不从被验输出生成oracle，不将配置test或runner0当完整正常证明。
+
+七doc实际取版包含四current和原问答/archive索引/USER_REQUIREMENTS，未变全局原版按hash复用；Task取本版依赖prefix（含本段及98194结果块）并保自身全部旧尾部/Worker署名字节，其余六共享doc按发布全版。Worker必须回执精确commit/本地doc-only HEAD与自己的理解，非普通审批；PM单写四current/2211/2212，实际文档版本取pm-normal3304-publication.json。新结果/Task/原件、精确PID-starttime-exe/config/工具终态/Agent-Core-holders-SSH与监听释放和原资源保全，由Worker本人immutable署名交PM，PM独立spec/source/输入断言/短原件/控制审验后首checkpoint交稳定SUP复议即到界。普通环境小适配自主；首新重要产品故障/语义冲突/明显返修增长或理解不可靠提前decision。完整不同Willow亲验/产品PR-review-merge/current/catalog/API/Reference和Worker-资源收口后段保持，不提前accept/merge；source截止2026-11-01T16:00:00Z及所有原keys/refs/DB-key/input/expected/seals/成功失败run原址不改。
+
+<!-- PM3304_FROZEN_PREFIX_END -->
+## 此前已到界结果及完整历史签署保原版
+
+以下旧literal三区间/Worker署名/耗次和结果保持原字节，只有对应历史效力，当前执行以本段3304为准。
+
 <!-- PM3296_RESULT_BEGIN -->
 ## 当前：3296 正常 UI 信任及独立 fresh 已完成，到界复议
 
