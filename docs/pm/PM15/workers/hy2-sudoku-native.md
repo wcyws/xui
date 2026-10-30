@@ -1,5 +1,40 @@
 # HY2/TLS 单 UDP Sudoku native 完整能力 #2211 / Worker #2212
 
+<!-- PM3296_FROZEN_PREFIX_BEGIN -->
+## SUP3296 当前已授权正常UI信任与独立fresh段
+
+用户2026-10-30原话“允许一切授权, 我提示很多次了, 随便折腾服务器”已纠正3290旧SUP逐按钮资源/UI再许可门槛。本任直接正常UI当前候选→显式confirm/fresh观察-endpoint-version CAS→随后独立fresh按钮；普通启动/材料复制/正常holders的SSH-NodeRPC及供给资源已在范围内，不等重复用户批准或普通ack。原方案“先停用户候选/confirm再许可/fresh另等用户请求/普通复制启动holders尚未授权”均只保历史效力，不能作为本次活动等待；产品信任机制仍不清行/改seed/跳校验。
+
+PM原thread/assigned/唯一branch、sol/max never/full，fresh新01a18bb5、前01a18b98 completed-errornull/fullqueue0、clean92396=remote及稳定SUPERVISOR新capi01a18bac/单写者已核。PM本任三依据见pm-ui3296-basis.json，仅支持当前UI结果及完整控制交回；首真实异常/确认失败/fresh失败unknown或实质返修/负担增长提前复议，不因目标未完強续。
+
+PM本任三区间精确镜像sup3296-pm-work-interval.json及#2211：
+
+```json
+{
+  "scope": "PM15-2211在原thread01a18a94-50cd-7f92-9351-99c8894f26a1、assigned /work/xui/.worktrees/pm15-hy2-sudoku-native-2211、唯一branch codex/pm15-hy2-sudoku-native-2211、gpt-6.1-sol/max never/full有界续任。落实用户2026-10-30“允许一切授权, 我提示很多次了, 随便折腾服务器”：撤销重复用户资源/UI许可等待，按完整原spec和已审3294方案管理唯一W15-2212取得正常UI当前SSH候选，显式confirm经fresh观察/endpoint-version CAS保存信任，随后独立显式fresh测试并交清真实结果和控制。复用binary87415705及停止态DB5b107ed/secret-key成对新工作副本，只适配副本database/key路径；原Node154/trust127-v2和封存不改。正常holders的SSH/NodeRPC及普通必要服务器/本地资源操作已授权，不新造关闭机制或逐按钮请求用户许可。必要授权原话/canonical及四current失效等待纠正在原产品分支同步，普通取版不成为审批。",
+  "end_condition": "本段正常UI当前候选、确认结果、随后独立fresh SSH实际结果及请求/Controller/holders/本题PID与保全控制交清，经PM独立核短原件后一次checkpoint/decision交稳定SUP即到界；首真实异常响应、确认失配/过期/失败、fresh失败或unknown、无法可靠判断/交清控制则停止受影响依赖并更早交回，预期typed409候选不当失败截断授权确认。原方案不适用只补当前实际缺项，不扩历史调查。确认保存不代fresh，SSH就绪不代Agent/Core/完整Willow或产品accept；不在本段提前Workeraccept/merge或以未知旧Task重放凑结果。完整FinalMask-Save同key重开Compile显式Push-applied原Blob官方Core双向反证、可靠不同Willow和唯一产品review/merge/current/catalog/API/Reference及资源目标保持。",
+  "review_triggers": "新证据与已验来源/当前trust或控制矛盾，真实Role/配置/assigned/单写者不符，未知已发请求、产品或信任语义冲突，必需新增生产路径/实质源码返修或证明材料/上下文负担明显增长时按DELIVERY三依据提前复议同任务交接，不以普通操作或内部区间再次要求用户资源许可。若首核本人不能可靠撤销旧许可前提，只准确交回并登记交接。source原上限2026-11-01T16:00:00Z保持，SSH可达/原keys及全部指定封存不变，历史失败与两旧formal各耗1不改写也不作新工作的永久禁令。"
+}
+```
+
+唯一Worker W15-2212经PM按准确摘要/sol-high/clean detached26e2947/自然completed-errornull-fullqueue0选择有界原任务续任，须本人实取本版/自核三区间后直接执行业务；不能冒其新理解/署名或accept。独立三区间精确镜像pm-ui3296-worker-interval.json及#2212：
+
+```json
+{
+  "scope": "唯一capi W15-2212在原thread01a18abd-d064-7391-8241-720a9f011921、assigned /work/xui/.worktrees/w15-hy2-sudoku-native-2212、原clean detached26e2947源码基线、gpt-6.1-sol/high never/full有界续任，只归PM15-2211。实际fetch/read/integrate本段七份已发布docs，保持Worker既有署名及生产/验证源码不变，首status本人核三依据。复用native3274封存controller87415705与停止态DB5b107ed/secret-key，新建唯一native3296-ui-r1工作副本，只适配database/key路径。使用现有正常Controller/嵌入SPA/holders及可操作回环33422 Nodes UI取得当前candidate，预期精确typed409后直接按授权点正常确认四字符串/fresh观察-endpoint-version CAS，随后另一次明确fresh按钮，保存各自原status/header/raw/ID/UI/trust前后。浏览器按现有Chrome/仓库browser材料最小复用，不新业务机制/框架/依赖/观察层，不以directAPI或改DB/清trust/改seed冒正常UI。普通资源和按钮不再重复问用户。",
+  "end_condition": "本段当前候选-confirm-随后独立fresh首真实结果，以及已发请求/Controller-browser/holders/本段工具准确退出与旧材料保全，经本人实际署名/不可变证据交PM即到界。预期typed409可进入授权confirm；任何非预期/不可关联、confirm失配/过期/失败、fresh失败unknown停止依赖并按已发动作收清控制更早decision，不重试掩盖首结果。确认仅保存信任，fresh只证精确Node bodyless请求及true/uname/cat /etc/os-release，后台holder另如实记录；无新build/prepare/SCP/remoteinitial/Agent-Core安装/native旧entry或Task重放/SavePush/完整Willow/accept/merge。原Node154/trust127-v2及原DB/key/input/expected/seals/run保原址，不回灌新DB；旧两formal各耗1保历史而不作新许可门槛。",
+  "review_triggers": "本人理解/实取版本/原thread配置assigned/单写者控制不可靠，原binary/停止DB-key/旧trust或新路径/监听/期限冲突，UI/原响应ID/确认候选与CAS未对应，新源矛盾或新生产public-wire/实质返修/额外机制依赖/封存与权限变化、未知在途控制、材料或理解负担明显增长，按DELIVERY三依据即decision交PM复议同任务交接；普通必要操作不再作用户重复许可门槛。source原截止2026-11-01T16:00:00Z，SSH/原keys和所有指定资源保持；原literal run_id不改，实际新root/PID-starttime/config/原HTTP ID定新请求，旧unknown不补因果。"
+}
+```
+
+运行材料复用原native3274 controller=874157059b5484dcce64ad6dfa540e49c414dd48ae2f84a422d704dcf66d5daa、停止DB=5b107ed30e9fa394104a5d747a6a3c950153be03881d7870a65c4bb79b282941及成对secret-key；新工作root唯一native3296-ui-r1，仅改副本database.path/key_file。正常本机回环33422 Nodes UI选root-agent-2212/Host154:22/旧trust127-pending-v2；真实typed409当前候选正常确认，四字符串来自该次原response，随后独立fresh，status/header/raw/原request_id/UI/trust前后分别保真。旧literal run_id不改，用新root/PID-starttime/config/原HTTP ID识本次。无需build/prepare/SCP/remoteinitial或旧entry，正常holder另据事实；原封存DB/key/input/expected/seals/run不回灌，SSH与全部指定资源保原址，source原截止2026-11-01T16:00:00Z不延长。两旧formal各耗1是历史事实，不是新授权的永久禁令。
+
+PM单写四current/global三处和两Issue；Worker在自己assigned只做本任必要副本/browser运行与原Task末尾本人新署名。实际取版需七doc：四current、原文archive、archive/README及USER_REQUIREMENTS；Task取本段frozen prefix并逐字保自身旧签署尾部，其他共享doc按发布原版；源码保持原基线。新结果/控制/不可变署名经PM独立核后一次checkpoint/decision交稳定SUP，完整Willow/FinalMask-Save同key重开Compile显式Push-applied原Blob-Core双向反证/产品review-merge/current/catalog/API/Reference仍未完，不提前accept或merge。全局唯一startup已接上述原话/canonical，不改PRODUCT/DELIVERY/WORKFLOW。新pub详情取本题pm-ui3296-publication.json。
+
+<!-- PM3296_FROZEN_PREFIX_END -->
+## 此前完整历史签署版（其旧当前/等待/已耗区间不覆盖上述授权纠正）
+
+
 ## SUP3290 当前成文区间与唯一最小方案（已到界，无执行许可）
 
 权威三区间精确取同包sup3290-pm-minimal-work-interval.json；本任capi PM原thread/assigned/唯一branch、sol/max never/full，fresh准确新01a18b98、前01a18b75 completed-errornull/fullqueue0、clean8d51=remote及稳定SUP新绑定/单写者已核。
