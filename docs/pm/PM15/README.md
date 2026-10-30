@@ -1,5 +1,16 @@
 # PM15 — Reuse, Static Export & Template Repository
 
+## native3274-r1 首结果与控制 checkpoint（已到界，交 SUP 复议）
+
+SUP3277另授的新formal已实际消费1；原native3247已耗一次分别保持。唯一bodyless test于2026-10-30T05:29:33.602Z返回HTTP409/CONFLICT/ssh_trust_confirmation_required，原提示需显式确认SSH host key。原ID `33cc57c6e2f132b07045021cf4bff39e` 与同run、Controller1679358、POST、`/api/v1/nodes/root-agent-2212/test-ssh`、node的唯一原安全记录逐字相同；可见cause止于`*nodes.SSHTrustRequired`，不可见私有数值保持不可取。没有confirm/第二test/SavePush或旧Task，原500/upload/低层abort各自unknown不补。
+
+Worker本人实取52f四current/doc-only f938，执行clean detached `7d0137ea267a8aaf970643d851f317f27bd28a3d`；仅native六处namespace/必要README/本人署名，实际51snapshot等manifest与该HEAD，四生成仅namespace、单Go+四SPA保持。五Go/TS/SPA/local-init/reserve各一次0，全计唯一工具89413内；实际tool与outer/entry exit0。PM独立核三原文件与before直接bytes/hash/mode/uid/gid/mtime、oldunits/dropins/keys/保护602608637及22-80-443保持，两owned remote PID-starttime及24本题local PID全无，runtime父/socket/lock/33422-33424释放；新旧root-before-node与原件保留。
+
+实际Go build-info内嵌xnode/Agent/Controller VCS标记为 `a8d392ae5f24d791ba44f1028b979b8dc8537567`，与本次材料HEAD7d分别保真，未倒填或重跑；Go取源/该stamp对应尚未独立闭合，列下一静态材料复议点。Worker结果署名 `26e2947bf972dbbf1bbcea07442e7d63a9c8ceaa` clean detached，准确新turn completed/error=null/全queue0、needs_decision且未accepted。PM精确handle3282/3283/3284，3283短SHA误添3877仅据3284勘误，原对象保留。PM本次只文档接本人新署名和事实，不集成212c/native产品代码。
+
+本段end_condition已满足，三依据在checkpoint失效；下文3277两Role三字段保本次已耗签署版，未定义或授权下一业务。完整不同Willow、正常FinalMask-Save重开Compile显式Push-applied原Blob-Core双向反证及产品PR/review/merge/current/catalog/API/Reference/资源余项保持。下一最小候选为静态核上述stamp/实际取源和就绪seed-host-trust边界，须可靠有权SUP重新明确区间后才能执行。PM单写四current/2211-2212，唯一Worker本任已自然返回。完整证据/具体接续点取本题 `manual-capi-handoff3256/pm-native3277-checkpoint.md`。
+
+
 - 建议波次：Wave 4
 - 范围规模：33 个 Function ID / 91 Function Points
 - PM 工作区是持久记录，具体 Agent 会话可以在里程碑间结束并重新创建，不要求长期占用同一上下文。

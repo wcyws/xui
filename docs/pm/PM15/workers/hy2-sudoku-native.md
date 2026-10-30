@@ -1,5 +1,16 @@
 # HY2/TLS 单 UDP Sudoku native 完整能力 #2211 / Worker #2212
 
+## native3274-r1 首结果与控制 checkpoint（已到界，交 SUP 复议）
+
+SUP3277另授的新formal已实际消费1；原native3247已耗一次分别保持。唯一bodyless test于2026-10-30T05:29:33.602Z返回HTTP409/CONFLICT/ssh_trust_confirmation_required，原提示需显式确认SSH host key。原ID `33cc57c6e2f132b07045021cf4bff39e` 与同run、Controller1679358、POST、`/api/v1/nodes/root-agent-2212/test-ssh`、node的唯一原安全记录逐字相同；可见cause止于`*nodes.SSHTrustRequired`，不可见私有数值保持不可取。没有confirm/第二test/SavePush或旧Task，原500/upload/低层abort各自unknown不补。
+
+Worker本人实取52f四current/doc-only f938，执行clean detached `7d0137ea267a8aaf970643d851f317f27bd28a3d`；仅native六处namespace/必要README/本人署名，实际51snapshot等manifest与该HEAD，四生成仅namespace、单Go+四SPA保持。五Go/TS/SPA/local-init/reserve各一次0，全计唯一工具89413内；实际tool与outer/entry exit0。PM独立核三原文件与before直接bytes/hash/mode/uid/gid/mtime、oldunits/dropins/keys/保护602608637及22-80-443保持，两owned remote PID-starttime及24本题local PID全无，runtime父/socket/lock/33422-33424释放；新旧root-before-node与原件保留。
+
+实际Go build-info内嵌xnode/Agent/Controller VCS标记为 `a8d392ae5f24d791ba44f1028b979b8dc8537567`，与本次材料HEAD7d分别保真，未倒填或重跑；Go取源/该stamp对应尚未独立闭合，列下一静态材料复议点。Worker结果署名 `26e2947bf972dbbf1bbcea07442e7d63a9c8ceaa` clean detached，准确新turn completed/error=null/全queue0、needs_decision且未accepted。PM精确handle3282/3283/3284，3283短SHA误添3877仅据3284勘误，原对象保留。PM本次只文档接本人新署名和事实，不集成212c/native产品代码。
+
+本段end_condition已满足，三依据在checkpoint失效；下文3277两Role三字段保本次已耗签署版，未定义或授权下一业务。完整不同Willow、正常FinalMask-Save重开Compile显式Push-applied原Blob-Core双向反证及产品PR/review/merge/current/catalog/API/Reference/资源余项保持。下一最小候选为静态核上述stamp/实际取源和就绪seed-host-trust边界，须可靠有权SUP重新明确区间后才能执行。PM单写四current/2211-2212，唯一Worker本任已自然返回。完整证据/具体接续点取本题 `manual-capi-handoff3256/pm-native3277-checkpoint.md`。
+
+
 唯一 integrating PM 为 capi `PM15-2211`，直属稳定 `SUPERVISOR`；唯一正式 Worker `W15-2212`/[#2212](https://github.com/wcyws/xui/issues/2212) 只由 PM 创建、联系和验收。能力来源 [#1403](https://github.com/wcyws/xui/issues/1403)，tracking [#2211](https://github.com/wcyws/xui/issues/2211)。没有辅助 agent 或常驻 Reviewer。PM 的实际身份、启动核验和后续精确版本以本题 Issue/消息箱及本文件记录为准。
 
 ## 能力目标与当前接续
@@ -394,3 +405,23 @@ tracked仅native.mjs、README及本署名；唯一私有Controller Go key为inte
 原native3247-r1正式一次已耗；五Go各一次、TS/SPA/local-init/reserve各一次status0。仅实读本包PM保存原件：46958原服务failed/exit1及SIGTERM、96488 completed/exit0、SCP自然wait0、entry/outer closed/SIGTERM及最终只读保护分别成立。原三文件/before、keys/保护身份监听保持，本题PID/runtime父/socket/lock/监听释放，新root/before保留而node未创建。未initial/三文件替换/本题Core-Agent-Controller/credential-Node PATCH/test HTTP/confirm/Save/Push/Task；未stop原unit/重写未改文件。工具/原进程/远端仍PM独占，本人未poll同一工具、操作远端或恢复消失PID。旧500/upload/父目录/映像低层abort各自unknown，未补因果。全部指定资源/失败/input/expected/DB-key/seals/run及旧署名原址保全。
 
 本人理解及实际取版/绑定/旧终态-归档/源码回执只在 `/work/xui/.local/supervisor-sudoku-native-20261028/manual-capi-handoff3256/worker-successor-understanding.md` 与其点名的本人JSON。当前只追加本署名并以detached immutable提交checkpoint交PM，自然返回，不为普通回执延长。连续性收益仅将已核来源/一次消费、本人取版和同任务迁移连成可审证据；可靠依据为唯一区间/result、fresh身份/原指令/准确终态、原hash/保存结果和单写者相互对应；本依据在署名commit/checkpoint交清即失效，来源/owner冲突或实质返修更早交回，无自动扩段。下一业务段须可靠有权PM重新明确；完整可靠不同Willow、正常FinalMask-Save重开Compile显式Push-applied原Blob/固定Core双向反证、产品PR/review/merge/current/catalog/API/Reference及Worker/资源余项保持，迁移完成不是产品delivered/accepted。
+
+
+## capi W15-2212 / SUP3277 新一次材料署名
+
+本人01a18abd-d064/准确turn01a18b3b-a76b已全文核独立三区间、SUP3277新一次授权和sha66f原candidate，fresh前turncompleted-errornull/全queue0及sol-high never-full/paused0/nohandoff/原assigned detached和单写者相符。本人实际fetch/read/integrate52f5四current为doc-only f938d6a7，所有原suffix逐字保留；未变startup/spec/Reference及212c必要实现理解按本人原签复用。
+
+本次仅native.mjs原212c/ad9c六处namespace换native3274-r1，after sha256 e65255067535ae8637706dc132b8cc3a5151ded1ef75454c5dcfe011b876ce4e；整文件等于原before.replace六处，pm3247SafeError/原注释/技术scope/生产与其余验证源码保持。native及内存派生entry语法、原once/section锚点、单Go key/一次bodyless test/固定loopback及继承环境薄自查通过，无前Go/TS/SPA/build/prepare。派前本人最小只读核sudo原capi HOME/CODEX_HOME/五项Git、原资源权限期限、新local/remote父链mount及absence、三原文件/旧inactive-disabled/dropin/keys公开指纹/保护602-608-637身份22-80-443/runtime三对象和题内端口无冲突；详细本包worker-native3274-preflight.json。
+
+连续性收益是沿本人已理解212c单Go返回点/51源/entry-control接这唯一六处差量至首真实结果，立即交接会重复该必要来源理解；可靠性由本次授权钉hash、独立区间、fresh角色/config/turn-queue与四current实取和薄差量支持，没有混入原已耗许可/迁移或seed产品证明；失效点仅为新一次首结果/完整控制/immutable交PM，来源/身份/现场或六处之外实质返修、首失败unknown/控制或理解不可靠更早decision。普通取版不等再许可。新工具及请求只由本人消费至交清；旧46958/96488不读控，完整产品/可靠不同Willow/FinalMask-Save重开Compile显式Push-applied原Blob-Core双向反证及review-merge/current/catalog/API/Reference与所有原资源保持。
+
+
+## capi W15-2212 / native3274-r1 首结果与控制署名
+
+本人唯一formal session89413已耗新一次，实际source HEAD7d0137ea267a8aaf970643d851f317f27bd28a3d/dirty空/detached，51snapshot全等manifest与该HEAD，四生成hash与薄派生吻合，单Go+四正常SPA overlay、五binary hash及实际Go build-info均保存。五Go/TS/SPA/local-init/reserve各一次0，upload/node-init/initial固定26.7.28-5ca6f4b Core及1s Agent、正常credential/Node PATCH各原步骤0/HTTP200。
+
+2026-10-30T05:29:33.602Z唯一bodyless POST原status409/ssh_trust_confirmation_required；原header与JSON request_id=33cc57c6e2f132b07045021cf4bff39e，saved.path=/nodes/root-agent-2212/test-ssh。实际完整path只按原fetch构造/api/v1+saved.path；同run/ControllerPID1679358/POST/完整path/node原safe log恰一记录、原ID非空且逐字相等。实际可见cause由nodes.test_node_ssh_failed/phaseauth→safeNodeSSHTestCause→SSH_AUTH/sshtransport.Dial→*nodes.SSHTrustRequired，不补Error字符串/不可见私有数值；此结果不证明后续SSH命令/完整Sudoku产品，不解释旧500/upload/低层abort。任意响应边界已执行，无confirm/第二test/SavePush/旧Task。
+
+原Controller及shared SSH holder实际关闭/children均exit0；本人唯一工具实测exit0，outer1668884/entry1668939于2026-10-30T05:29:38.607Z closed/status0/signalnull。原helper按实际owner停Core31561/starttime63455980及Agent31578/starttime63456104，仅从本次before恢复实际变更xnode/config/unit。本人随后独立正常只读完整核三文件bytes/hash/mode/uid/gid/mtime=before=派前原件，旧inactive-disabled/MainPID0/dropins、keys全部冻结metadata/公开fingerprints、保护602-608-637 PID-starttime-exe-argv和22/80/443保持；本题22个local child加outer/entry与remote准确PIDs全无，root进程/runtime父/socket/lock/33422-33424全释，transient not-found/MainPID0。新旧root/before/node及原source/binary/失败/输入expected-seals-DBkey和指定trees/refs/objects/gc.log/c002/PM17/CF-DD/old-stack.bundle原址保持，before私密原文件未下载，不恢复消失PID。
+
+三依据到本次首结果/完整控制/immutable交PM即失效，本任decision交直属PM自然返回，不继续普通回执等待。完整产品及可靠不同Willow/FinalMask-Save重开Compile显式Push-applied原Blob-Core双向反证和review-merge/current/catalog/API/Reference/资源余项仍needs_decision；下一接续点由可靠有权PM重新明确，409需要显式host trust确认属当前截断后段，本任不执行、不返修/重跑。详细原件在manual-capi-handoff3256/worker-native3274-first-response.json、worker-native3274-final-protection.json、worker-native3274-tool.json、worker-native3274-execution-records.json、worker-native3274-binary-build-info.json及checkpoint。
