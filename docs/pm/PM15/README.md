@@ -1,3 +1,19 @@
+<!-- PM3312_R1_GATE_CURRENT_BEGIN -->
+## 当前：首原生r1门控误匹配已核，唯一Worker在原区间最小纠正后续r2（2026-10-30）
+
+PM15-2211实际01a18c38-ff97-7df2-a22d-702336fab30d/assigned唯一branch/sol-max never-full，直属稳定SUP01a18c2c-4927-79e3-8a04-6c81c36d6897不变。唯一W15-2212已实际换绑01a18c68-089b-75b0-9d39-95b86cbb1448/首turn01a18c68-08d2-79e1-81a1-221bcf69ccbc/assigned detached/sol-high never-full，未accepted/未paused；七doc5f47精确版实际fetch-read-doc-only integrate4d8193a1已由PM独核。原唯一Worker result/3320 takeover及旧3316/3318/3319已实际处理，不再等普通ack或归档。
+
+Worker最小普通材料immutable9b3a6d12670c4b25d8c3553a20fd27350dd598ad仅四proof及本人Task追加；PM独立全文审核新238行native模块、原Acer input7cec2821/expected10ad1703原bytes、原生产源/Reference和首写真实systemd/父链/原服务keys/602-608-637完整身份。生产Node/Agent/Compiler/HTTP/export/Web/依赖保持原版。首原生normal3312-r1实际到显式Push succeeded/applied，但第一gate全行case-insensitive ERROR误匹配两条pre-policy WARN的error=字段；原journal实际三次周期complete/Core35310:65520946稳定/未重建，无本次SIGSEGV或恢复失败。门控确已停止Blob和后续流程；r1不是可靠完整集成，全部原请求/失败/新DB-key和remote root保留。PM已独核三canonical原bytes及mode/uid/gid/mtime、原keys/fingerprints和保护身份前后相同，IPC/lock/runtime parent与root_processes空、两Controller exit0；不由cleanup bool补全历史逐PID/FD或工具原返回unknown。
+
+### 本次具体接续（原三字段、结束条件及allowlist不扩）
+
+只在run.mjs/prepare.go/README.md/normal-native.mjs、assigned新私料及本人Task末尾签署内纠正严重级别匹配，仍阻断真正ERROR/SIGSEGV/panic/恢复失败；此具体WARN not_found不能被误判，也不泛称所有WARN安全。保r1不可变原件和source9b3a6d1，使用全新local normal3312-r2及远端/opt/pm15-2211-normal3312-r2、对应xui-pm15-2211-normal3312-r2.service作同一普通供给和consumer；旧r1/root/DB-key/原SSH keys/服务与所有指定保全不清。首写fresh核单写者/三canonical已恢复/现有fixedCore同hash，正常inbox及/opt/xui/cores/xray/26.7.28/xray既有路径沿原授权，source截止2026-11-01T16:00:00Z不延长。
+
+完整原十字段/alias/null/有效ASCII-pattern/原值表单Submit-Save、同DB-key新Controller/browser完整回读Compile、显式Push真实applied、正常Clients所选source原native Blob固定官方Core双向/必要反证和Save-only Y/applied X/manual/Binding/raw-Base64-null/ZIP全null能力全部保持。原127端点/input/expected不变，首次provider自动信任，changed/legacy正常显式UI-fresh观察-CAS再独立fresh；不清trust/改seed/直写DB。三依据仍成立：新核源码/原件紧耦合首正常结果，本次只最小修自身材料错，无生产返修或历史重建；仍仅续到首可靠Acer checkpoint由PM按完整spec/source/input/raw/control独立审清交SUP。新重要故障、实质生产修改/路径或理解失效立即安全交回复议；不accepted、不merge、不跑Willow，后段完整终验/catalog/API/Reference/资源收口仍待。
+
+精确原件同包pm-normal3312-{native-material-review.json,r1-gate-review.json,worker-gate-correction.md}及新publication；本块以下全部旧literal/署名原bytes保持，不恢复旧前提。当前准备/发指令不冒r2已经运行或已通过。
+<!-- PM3312_R1_GATE_CURRENT_END -->
+
 # PM15 — Reuse, Static Export & Template Repository
 
 <!-- PM3312_WORKER_SUCCESSOR_PREFIX_BEGIN -->

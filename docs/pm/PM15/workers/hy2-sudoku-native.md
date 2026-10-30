@@ -1,3 +1,19 @@
+<!-- PM3312_R1_GATE_CURRENT_BEGIN -->
+## 当前：首原生r1门控误匹配已核，唯一Worker在原区间最小纠正后续r2（2026-10-30）
+
+PM15-2211实际01a18c38-ff97-7df2-a22d-702336fab30d/assigned唯一branch/sol-max never-full，直属稳定SUP01a18c2c-4927-79e3-8a04-6c81c36d6897不变。唯一W15-2212已实际换绑01a18c68-089b-75b0-9d39-95b86cbb1448/首turn01a18c68-08d2-79e1-81a1-221bcf69ccbc/assigned detached/sol-high never-full，未accepted/未paused；七doc5f47精确版实际fetch-read-doc-only integrate4d8193a1已由PM独核。原唯一Worker result/3320 takeover及旧3316/3318/3319已实际处理，不再等普通ack或归档。
+
+Worker最小普通材料immutable9b3a6d12670c4b25d8c3553a20fd27350dd598ad仅四proof及本人Task追加；PM独立全文审核新238行native模块、原Acer input7cec2821/expected10ad1703原bytes、原生产源/Reference和首写真实systemd/父链/原服务keys/602-608-637完整身份。生产Node/Agent/Compiler/HTTP/export/Web/依赖保持原版。首原生normal3312-r1实际到显式Push succeeded/applied，但第一gate全行case-insensitive ERROR误匹配两条pre-policy WARN的error=字段；原journal实际三次周期complete/Core35310:65520946稳定/未重建，无本次SIGSEGV或恢复失败。门控确已停止Blob和后续流程；r1不是可靠完整集成，全部原请求/失败/新DB-key和remote root保留。PM已独核三canonical原bytes及mode/uid/gid/mtime、原keys/fingerprints和保护身份前后相同，IPC/lock/runtime parent与root_processes空、两Controller exit0；不由cleanup bool补全历史逐PID/FD或工具原返回unknown。
+
+### 本次具体接续（原三字段、结束条件及allowlist不扩）
+
+只在run.mjs/prepare.go/README.md/normal-native.mjs、assigned新私料及本人Task末尾签署内纠正严重级别匹配，仍阻断真正ERROR/SIGSEGV/panic/恢复失败；此具体WARN not_found不能被误判，也不泛称所有WARN安全。保r1不可变原件和source9b3a6d1，使用全新local normal3312-r2及远端/opt/pm15-2211-normal3312-r2、对应xui-pm15-2211-normal3312-r2.service作同一普通供给和consumer；旧r1/root/DB-key/原SSH keys/服务与所有指定保全不清。首写fresh核单写者/三canonical已恢复/现有fixedCore同hash，正常inbox及/opt/xui/cores/xray/26.7.28/xray既有路径沿原授权，source截止2026-11-01T16:00:00Z不延长。
+
+完整原十字段/alias/null/有效ASCII-pattern/原值表单Submit-Save、同DB-key新Controller/browser完整回读Compile、显式Push真实applied、正常Clients所选source原native Blob固定官方Core双向/必要反证和Save-only Y/applied X/manual/Binding/raw-Base64-null/ZIP全null能力全部保持。原127端点/input/expected不变，首次provider自动信任，changed/legacy正常显式UI-fresh观察-CAS再独立fresh；不清trust/改seed/直写DB。三依据仍成立：新核源码/原件紧耦合首正常结果，本次只最小修自身材料错，无生产返修或历史重建；仍仅续到首可靠Acer checkpoint由PM按完整spec/source/input/raw/control独立审清交SUP。新重要故障、实质生产修改/路径或理解失效立即安全交回复议；不accepted、不merge、不跑Willow，后段完整终验/catalog/API/Reference/资源收口仍待。
+
+精确原件同包pm-normal3312-{native-material-review.json,r1-gate-review.json,worker-gate-correction.md}及新publication；本块以下全部旧literal/署名原bytes保持，不恢复旧前提。当前准备/发指令不冒r2已经运行或已通过。
+<!-- PM3312_R1_GATE_CURRENT_END -->
+
 # HY2/TLS 单 UDP Sudoku native 完整能力 #2211 / Worker #2212
 
 <!-- PM3312_WORKER_SUCCESSOR_PREFIX_BEGIN -->
@@ -692,3 +708,14 @@ Browser自然关闭/session23985实测exit0，准确owner SIGTERM Controller/ses
 pm3312-native-existing-paths已实际理解并回执：/var/lib/xui/inbox/<本题revision>.json及/opt/xui/cores/xray/26.7.28/xray是正常生产既有供给，首写fresh核原件，已有Core原hash/version一致复用，不覆盖矛盾bytes或清旧bundle/版本。继任在同allowlist内接成熟run/prepare和必要normal-native.mjs，真实SSH/SFTP→CLI→canonical UDS Agent→固定官方Core，未改127.0.0.1原Blob与真实marker可同远端loopback消费；首次provider自动信任，只有实际changed/legacy正常UI确认CAS再独立fresh，不加多余503前提。Push与每次Blob/反证/恢复及后续source/格式前后读原Agent journal与真实boot/status，首新重要错误停下一依赖。具体原路径/源hash/首写核验/秘密redact/控制恢复与完整余项取本包worker-normal3312-understanding.md，当前c2版acquisition取worker-normal3312-docs-increment-acquisition.json。
 
 本turn无build/prepare/SCP/remote命令/HTTP/Task/Controller/browser/Agent/Core或新consumer启动，未读控任何旧正式工具；本题normal-native.mjs、local normal3312-r1及-source未创建，无在途业务工具/request/writer移交。远端新root/当前keys-services-PID监听本turn未fresh，保unknown，不能冒PM当时inventory或旧control实测。原3304r1exit1/503和r2exit0/已发生后续分列、可靠性未通过/Agent-systemd命令SIGSEGV与恢复/错PSK单因果限制、旧500/upload/abort unknown保持；不补Core binary根因。全部旧源/原input-expected-seal-DBkey/run/失败/SSH keys/指定trees-refs-c002-PM17-old-stack.bundle-CF-DD-heads/gc.log未操作、保原址。source截止2026-11-01T16:00:00Z不延長。完整可靠Acer、不同Willow独立亲验及产品PR-review-merge/current/catalog/API/Reference/资源收口仍未accepted；下一由PM创建唯一同任务继任，原完整目标不拆不缩减，不联系SUP。
+
+
+## W15-2212 capi 唯一同任务继任首核与普通材料（2026-10-30）
+
+本人thread01a18c68-089b-75b0-9d39-95b86cbb1448/首turn01a18c68-08d2-79e1-81a1-221bcf69ccbc，自有UID1002/HOME/CODEX_HOME/auth metadata、daemon0.166.0/原生首turn-context/限定最新turns与全queue/assigned列表实核sol-high never-full、非fork持久非空首turn。原准确旧01a18c50自然completed/error=null/queue0；本任原JSON/result/当前任务最高三字段逐值一致。指定5f47七doc实取hash匹配、只文档integrate4d8193a1，9c1155原title/body和全部署名逐bytes保全、215f产品/证明源未变。原唯一result finish-handoff已实换绑，本人一次takeover-complete3320报唯一PM15-2211，未代旧Worker ack/release，归档独立。
+
+本人实读assigned startup/current/spec、完整run312行与prepare init/所需普通供给函数；固定Sudoku Build/Mask-loader/config/conn_udp/table完整适用及3x-ui streamData/genHy，五Reference与十五产品源hash实核。封存Acer7cec2821/10ad1703/9423def6只读复制新normal3312-input；官方ZIP8195d909/binary64d46afb重核，不改原fixtures/expected/key或由输出造oracle，Willow/335xx未读未跑。本人fresh10:49:23Z远端systemd、原Agent/xray inactive、canonical IPC空、本题root未建、SSH可达及keys/文件metadata在原包；首个paramiko权限失败已保工具事实，只sudo自己环境只读纠正，不复制keys。首写前reserve会再实核637完整身份与父链/原服务和所有SSH key bytes/hash/mode/uid/gid/mtime。
+
+本任普通适配仅run.mjs/prepare.go/README.md/新normal-native.mjs：复用成熟原SPA表单/Save重开Compile/Push/source/Blob/ZIP，复用只读旧native普通inventory/before/systemd恢复函数，不导入/运行其顶层或Go诊断overlay。新prepare unit仅调用原RenderXrayUnit；原Blob与真实marker同远端loopback，三canonical原址before恢复、固定installedCore/新revision inbox普通供给保原址；credential仅运行内存/正常加密保存且capture redact。既有Push、每次good/wrong/restored/Y/source/格式阶段及时读原Agent journal/systemd/Core身份/CLI snapshot，首新重要错误停止依赖。生产/export/Web/Node/Agent/Compiler/HTTP/依赖和历史入口只读未改。新控制/marker Python compile、JS parse、shell quote检查通过，真正正常链尚未运行，旧3304原已发生但可靠性未通过/晚读/错PSK限制不变。
+
+连续性收益是本人刚独核的成熟链与原生owner接缝直接接入一个正常run；当前授权/owner/首次自动信任与changed-legacy CAS/历史source和当前限制/已核未核仍清楚，不反复重建旧历史。必要材料增长只实现原已要求供给/consumer/保护和阶段门控，不扩生产；只续到首可靠Acercheckpoint或重要新故障安全交清控制。理解/owner/语义冲突、实质生产返修/新路径或上下文不可靠提前失效，不无限续任；Willow亲验/终验/merge/current/catalog/API/Reference/资源收口仍留PM后段，source原2026-11-01T16:00:00Z不延长。完整证据定位原包worker-normal3312-successor-{understanding.md,docs-acquisition.json,native-self-check.json,server-fresh.json,material-check.json}，本段不accepted/merge，不动指定保全资源。
