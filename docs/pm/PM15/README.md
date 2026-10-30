@@ -7,6 +7,28 @@
 
 ## 当前 HY2 Sudoku native 完整能力 #2211
 
+### SUP3274 当前只读材料区间
+
+SUP 已独立核 3274 迁移 checkpoint，capi SUP/PM/唯一 Worker 实际换绑与原请求安全结果已交清，非产品 accept。当前 PM 在同一 thread/assigned/唯一 branch 以 sol/max never/full 续任本段；唯一 Worker 已到界，自然 completed/error=null/全 queue0，无新业务，也不为取版或补回执唤醒。
+
+本段三字段与本题 `manual-capi-handoff3256/next-pm-material-review-3274.json`、fresh [#2211](https://github.com/wcyws/xui/issues/2211) 精确相等，决定来源为同包 `supervisor-3274-decision.md`：
+
+```json
+{
+  "scope": "当前capi PM15-2211/#2211在原assigned及唯一branch续任，完整产品目标与唯一W15-2212/#2212保持。只读独立审验已交immutable212c允许差量，定向核原Handler/response ID返回来源、51源与私有单Go-overlay/entry、原input-expected及已经发生的构建结果之间的必要对应；优先复用已签版本和未变材料，不重建全部历史、不把Worker理解回执替PM审验。形成可直接复用/确需最小差异、精确tracked-local-remote路径/单写者、一次计数/首结果截断及保全恢复的下一段候选checkpoint。PM单写原四current和2211/2212，准确标记迁移完成及本段三区间，保所有旧签署区间和署名。",
+  "end_condition": "材料审验与可执行候选边界足以供SUP决定下一精确正式段时，checkpoint交SUP并自然返回；若无法在现有材料内可靠界定来源/必要差异则更早decision。当前仅静态只读审验与本人文档记录，不修改产品或验证源码、不集成212c代码、不启动新Worker业务、不新build/prepare/SCP/run、initial/HTTP、confirm/SavePush、旧Task重放、完整Willow、Workeraccept或产品merge；原native3247-r1已耗一次不恢复。",
+  "review_triggers": "原source/允许差量/hash/私有overlay/entry/输入预期或控制事实不符，需新增生产/public wire/认证信任/polling/owner/依赖/封存/资源权限，下一段路径或计次边界不能可靠确定，出现反复补材料/重建历史或上下文负担时按DELIVERY三依据提前交回；保全部原件和旧独立失败，不补因果或重放。"
+}
+```
+
+本人的三依据：连续性收益在于刚闭环的一次消费/工具/控制与 212c 原件仍属同一来源链，可直接完成尚未做的 PM 静态审验；可靠性依据为 3274 独立核验、8978 签署文档/Issue 精确读回和明确单写者，迁移完成不代替产品审验；失效点为本段材料 checkpoint 或来源/必要差异/理解负担不再可界定，届时按 DELIVERY 复议，不延续到正式运行。优先复用 212c 允许差量及现有 51 源、私有单 Go overlay/entry、input-expected 和已发生的构建结果；静态审验尚待本 PM 独立完成，不以 Worker 理解回执代替。
+
+PM 仅单写四 current 与 2211/2212 的本段记录。原 native3247-r1 一次已耗；本段无新执行额度，不改源码、不集成 212c、不发 Worker 业务，不执行 build/prepare/SCP/run、initial/HTTP、confirm/SavePush、旧 Task、完整 Willow、accept/merge。完整产品目标与全部原件、署名、指定树/refs/objects/DB-key/input/expected/seals/run 和资源期限保留。
+
+### 原迁移区间签署版（3274 已核到界，仅保历史原文）
+
+下文按发布 `8978ef2854ce2072a9253b73d8b6e60a94f1819b` 保留迁移时的原文；其中“本任/本段/当前”指已结束的迁移区间，不构成本次材料段或下一运行的许可。
+
 稳定 integrating PM15-2211 已在 capi 自有环境沿本题唯一结果实际接管，直属稳定 SUPERVISOR 也已迁移 capi；原 PM 准确末 turn 自然 completed/error=null/全 queue0、执行权换绑与精确归档分别核。assigned/唯一产品 branch 保持，实际 thread/回执和原工具证据只取 fresh [#2211](https://github.com/wcyws/xui/issues/2211)、消息箱及本题 `manual-capi-handoff3256/next-pm-result.json`。本任三字段只取该 Issue 与同包 `next-pm-work-interval.json`，完整合同/逐文件逐字段 allowlist 在[唯一任务](workers/hy2-sudoku-native.md)。
 
 本段只迁移唯一未 accepted W15-2212，并核原已发请求的剩余安全控制。原 native3247-r1 已正式消费一次，五 Go/TS/SPA/local-init/remote reserve 各一次 status0；原 SCP 自然退出、entry/outer 关闭，原正式工具实测 exit1/SIGTERM 与安全收尾工具 exit0 分列。PM已完成最终必要只读核验：三原文件/备份、keys/保护身份监听保持，本题 PID/runtime/socket/lock/端口全释，新 root/before 保留、node 未创建。没有 initial/HTTP/SavePush，不称恢复或产品成功；精确原件及单写者只取本题3247 `manual-capi-control.md`。迁移不恢复已耗额度，不唤醒旧模型补 release 或重放旧指令。

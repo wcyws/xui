@@ -2,6 +2,28 @@
 
 ## 当前 HY2 Sudoku native #2211
 
+### SUP3274 当前只读材料区间
+
+SUP 已独立核 3274 迁移 checkpoint，capi SUP/PM/唯一 Worker 实际换绑与原请求安全结果已交清，非产品 accept。当前 PM 在同一 thread/assigned/唯一 branch 以 sol/max never/full 续任本段；唯一 Worker 已到界，自然 completed/error=null/全 queue0，无新业务，也不为取版或补回执唤醒。
+
+本段三字段与本题 `manual-capi-handoff3256/next-pm-material-review-3274.json`、fresh [#2211](https://github.com/wcyws/xui/issues/2211) 精确相等，决定来源为同包 `supervisor-3274-decision.md`：
+
+```json
+{
+  "scope": "当前capi PM15-2211/#2211在原assigned及唯一branch续任，完整产品目标与唯一W15-2212/#2212保持。只读独立审验已交immutable212c允许差量，定向核原Handler/response ID返回来源、51源与私有单Go-overlay/entry、原input-expected及已经发生的构建结果之间的必要对应；优先复用已签版本和未变材料，不重建全部历史、不把Worker理解回执替PM审验。形成可直接复用/确需最小差异、精确tracked-local-remote路径/单写者、一次计数/首结果截断及保全恢复的下一段候选checkpoint。PM单写原四current和2211/2212，准确标记迁移完成及本段三区间，保所有旧签署区间和署名。",
+  "end_condition": "材料审验与可执行候选边界足以供SUP决定下一精确正式段时，checkpoint交SUP并自然返回；若无法在现有材料内可靠界定来源/必要差异则更早decision。当前仅静态只读审验与本人文档记录，不修改产品或验证源码、不集成212c代码、不启动新Worker业务、不新build/prepare/SCP/run、initial/HTTP、confirm/SavePush、旧Task重放、完整Willow、Workeraccept或产品merge；原native3247-r1已耗一次不恢复。",
+  "review_triggers": "原source/允许差量/hash/私有overlay/entry/输入预期或控制事实不符，需新增生产/public wire/认证信任/polling/owner/依赖/封存/资源权限，下一段路径或计次边界不能可靠确定，出现反复补材料/重建历史或上下文负担时按DELIVERY三依据提前交回；保全部原件和旧独立失败，不补因果或重放。"
+}
+```
+
+本人的三依据：连续性收益在于刚闭环的一次消费/工具/控制与 212c 原件仍属同一来源链，可直接完成尚未做的 PM 静态审验；可靠性依据为 3274 独立核验、8978 签署文档/Issue 精确读回和明确单写者，迁移完成不代替产品审验；失效点为本段材料 checkpoint 或来源/必要差异/理解负担不再可界定，届时按 DELIVERY 复议，不延续到正式运行。优先复用 212c 允许差量及现有 51 源、私有单 Go overlay/entry、input-expected 和已发生的构建结果；静态审验尚待本 PM 独立完成，不以 Worker 理解回执代替。
+
+PM 仅单写四 current 与 2211/2212 的本段记录。原 native3247-r1 一次已耗；本段无新执行额度，不改源码、不集成 212c、不发 Worker 业务，不执行 build/prepare/SCP/run、initial/HTTP、confirm/SavePush、旧 Task、完整 Willow、accept/merge。完整产品目标与全部原件、署名、指定树/refs/objects/DB-key/input/expected/seals/run 和资源期限保留。
+
+### 原迁移区间签署版（3274 已核到界，仅保历史原文）
+
+下文按发布 `8978ef2854ce2072a9253b73d8b6e60a94f1819b` 保留迁移时的原文；其中“本任/本段/当前”指已结束的迁移区间，不构成本次材料段或下一运行的许可。
+
 完整native/source/身份/资格/同Blob及FinalMask合同取[唯一任务](workers/hy2-sudoku-native.md)。固定Xray5ca6f4b7/26.7.28 Sudoku声明/Build/config/conn_udp/table、3x-ui2730e4d streamData/genHy及latest必要差异沿原 PM/Worker 本人署名与签署版本复用；本任 capi 迁移不冒新Reference源码实读、运行通过或产品审验。十字段/alias/缺省null/实际ASCII-pattern/原值及原URI边界保持，不升级Core。
 
 原 PM3247 已实读 normal main/BuildController/StartController/NetHTTP/准入/router、common requestID/response、原bodyless test handler/typed trust wire、NodeSSHTester固定三命令与shared manager/Run/Dial/ResolveAuth/host trust、Node更新失效和native/agent-runtime/prepare/RuntimeDirectory/恢复的直接单元。29份当前直接来源hash等于clean5614，记录在3247 actual-source-identity.json；旧44snapshot/11重核及追加9份按3239签署边界保留，不倒填执行时来源。
