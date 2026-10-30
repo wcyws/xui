@@ -1,5 +1,32 @@
 # PM15 当前能力与完成边界
 
+<!-- PM3312_WORKER_SUCCESSOR_PREFIX_BEGIN -->
+## 当前：唯一 W15-2212 按本人交接决定同任务接续（2026-10-30）
+
+本块最高当前只更新Worker接续、独立区间及文档实际版；PM原sup3312本任区间、完整能力合同、下方3312普通原生供给/格式/source边界持续，旧Worker首派续任许可已交回，所有旧literal/署名原字节保留。
+
+唯一直属PM15-2211仍01a18c38-ff97-7df2-a22d-702336fab30d/assigned唯一branch/sol-max never-full，稳定SUP01a18c2c-4927-79e3-8a04-6c81c36d6897不变。旧Worker01a18abd-d064-7391-8241-720a9f011921本人给出三依据不足并登记3316；准确末turn01a18c50-5c4d-7df0-96b4-8647d35b04e0已自然completed/error=null、fullqueue0、paused0/未accepted，9c1155f7 clean detached交清。93a9七doc实取c2e4ef92、c2d69增量实取f1cb53fd及七hash、本人9c1155署名均由PM独核；仅四doc变化，215f全部tracked产品/证明源保持，未开新run/build/remote/HTTP/consumer、无在途业务writer；远端本turn未fresh核为unknown，不冒PMinventory。PM只据此交权，不称产品新故障或验收。
+
+PM在原同包使用 `pm-normal3312-worker-successor-request.json` →唯一 `pm-normal3312-worker-successor-result.json` 创建独立持久同Role接续，不另起Worker任务/branch/helper。准确新thread、首turn、准备、换绑与归档状态只取该同一原结果和消息箱。准备不冒实际绑定，未换绑不冒稳定W15-2212 report/ack；新任实核单写者/原区间后finish-handoff同结果，一次takeover-complete向PM报告，PM处理3316并合并接续人与具体业务指令。旧归档独立，不等待普通ack。
+
+原件：同包worker-normal3312-{understanding.md,checkpoint.json,docs-acquisition.json,docs-increment-acquisition.json,signature-preservation.json}；PM独核 `pm-normal3312-worker-safe-handoff-check.json`。PM只append旧Worker实际f8fab45b署名，不改历史；七doc在本次publication发布后由新任实际fetch/read/仅文档integrate，原9c1155及所有前签保留。完整Acer首可靠正常原生集成尚未运行，3304原已证与未通过/晚读首错/wrong-PSK因果限制维持；Willow完整独立亲验/产品review-merge/current/catalog/API/Reference和Worker资源收口仍留后段。
+
+### 唯一 Worker 继任本任区间
+
+- `scope`：以capi独立持久继任接同一W15-2212/#2212，唯一直属PM15-2211已绑定01a18c38-ff97-7df2-a22d-702336fab30d，assigned /work/xui/.worktrees/w15-hy2-sudoku-native-2212、初始clean detached9c1155f747fe507076c3dc74f1d46493ff0f32f4（215f原产品和证明源码全保），gpt-6.1-sol/high never/full。完成唯一启动/独立区间核验及原唯一Worker结果finish-handoff，实取本次七doc精确版仅文档integrate。只在tools/hy2-sudoku-proof/run.mjs、prepare.go、README.md、必要新normal-native.mjs、assigned .local/hy2-sudoku-native/新私料和本任务末尾本人署名作最小普通适配；其余产品/依赖/历史证明源只读。在已供154.36.144.141原生systemd、正常SSH/SFTP→CLI→canonical UDS Agent→固定官方Core26.7.28/5ca6f4b条件下，以原Acer封存input/expected/seal和成熟648e正常链完成完整FinalMask十字段/alias/null/有效ASCII-pattern/原值编辑Submit-Save、同DB-key新Controller/browser完整回读Compile、显式Push真实applied、正常Clients所选source原native Blob真实双向与必要反证，并保Save-only Y/applied X、manual显式port、当前Binding blocked/null、raw/Base64 unsupported-null、同次ZIP原bytes及混合全null。原127.0.0.1 Blob/expected不改，可同远端loopback消费原Blob/marker；只用既有阶段点、原Agent journal和真实systemd/CoreBoot/status及时核错停止依赖，不造观察框架或预定根因。
+- `end_condition`：首个可靠完整正常Acer集成checkpoint、内聚immutable材料/本人署名/原请求结果/控制保全交PM；由PM独立按完整spec/source/输入断言/原件核清后交SUP复议。若实际新重要Agent/产品故障、必要实质生产返修/新增生产路径或真实语义冲突，带最小新代码/日志证据并安全交清控制更早decision。普通资源/环境/自身材料小错最小纠正保原失败，不以3304故障原样重述冒新结果。本段不读PM Willow输入/key/335xx或跑PM独立验收、不accepted、不产品merge；完整后段和资源收口保留。
+- `review_triggers`：首业务前核本任区间/授权/owner；Role/model/权限/cwd/文档版本/单写者矛盾，原input/expected/DB-key/首次自动信任或changed/legacy正常显式UI→fresh观察-CAS→独立fresh、同历史source/current Binding-B-A-runtime/格式语义冲突，必要源码/材料明显增长、反复恢复/重建历史或上下文不可靠时按DELIVERY三依据提前复议，充分则只续原界，否则优先同任务交接，不等实际犯错或以时长/压缩次数自动换任。未授权生产路径带具体证据交PM→SUP，不自行生产修复/删业务；已有资源与普通服务器步骤自主不重复问用户。保护SSH可达/原keys/原服务和全部指定保全，原source截止2026-11-01T16:00:00Z不延长。
+
+### PM 本次交接反思及接续点
+
+触发为唯一Worker独立宣布不足并交回；PM负责其同任务换任，原PM结束条件未到/不扩段。下一小段是把已核9c1155文档/source/实际终态与唯一继任创建接成无冲突执行链，随后直接审该原生首结果；新近独立15处必要生产源/固定Reference/原Acer input断言、普通上传及Core路径与首结果判断紧密耦合，立即换PM会重复这项必要理解。PM仍可准确对齐授权/owner/单写者/三字段、3304已证与未证和本次未run边界，不反复重建旧历史；本任仅到首可靠checkpoint审清交SUP，新的重要产品故障、材料明显增长/反复重建或上下文不可靠立即失效，按原DELIVERY交回，不因目标未完或下级运行续任。
+
+只作普通资源供给与证明材料，原生产源/HTTP/Node/Agent/Compiler/依赖保持原版；已有服务器及必要普通步骤不用户技术审批。Acer原封存7cec2821/10ad1703/9423def6、首次provider自动信任及changed/legacy UI→fresh观察-CAS→独立fresh、原source/current Binding-B-A-runtime/native/URI/raw/Base64/ZIP合同完整保持。新原生run按现场单写者选正常可行条件、原keys/SSH与所有指定树refs/DB-key/input/expected/seals/成功失败原址保；source原2026-11-01T16:00:00Z不延长。
+<!-- PM3312_WORKER_SUCCESSOR_PREFIX_END -->
+
+## 以下原3312首派及更早完整原文（旧Worker续任已交回，合同和已证边界取本块说明）
+
+
 <!-- PM3312_FROZEN_PREFIX_BEGIN -->
 ## 当前：PM3312 同任务接管后的首可靠正常原生集成段（2026-10-30）
 
