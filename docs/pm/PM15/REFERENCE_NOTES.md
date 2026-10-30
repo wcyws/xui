@@ -1,5 +1,14 @@
 # PM15 Reference实读
 
+## SUP3286 静态 checkpoint（两点已核到界）
+
+PM独立静态核：Go1.25仅识别目录.git，跳过Worker的gitdir文件，取父/work/xui仓库a8d及其时间写入VCS/模块元数据；原工具cwd、实际entry五Go相对package、7d的51源和单Go+四SPA overlay分别精确对应。该差异无需倒填或源码修补；历史完整env/传递编译文件/工具链全量身份未证，不据stamp冒产品源码证明或验收。
+
+正常trust源码与原DB/PATCH/409对应：prepare只建seed Node127，不直接植trust行；first_seen在Controller启动后、地址PATCH前，无行自动写confirmed1/version1。PATCH154保旧endpoint/key，事务内pending/version2；首409/header/raw/原安全观察同ID33cc57c6e2f132b07045021cf4bff39e。仅key变化挑战不自动替换，credential变化不改trust；首次callback具体消费者/单独前快照未留，原件限制保持。现有正常UI候选确认→fresh observe→endpoint/versionCAS可直接复用，确认与fresh测试/安装/SavePush分开，无生产或fixture必要差异。
+
+两点checkpoint已到界，新formal0、两原formal各耗1；下一段须有权owner重定区间与实际许可，用户正常显式trust决定及其后的fresh测试分别明确，不能清行/改seed绕过或自动启后段。完整能力/资源、所有原literal签署和署名不变；Worker仍detached26e2947/needs_decision/未accepted，无新业务或本版取版唤醒。一次decision沿稳定SUPERVISOR新capi绑定01a18b6a-cc5e-7401-97d8-06eb7d380fa1交回。具体两点已证/未证、原件位置/hash、最小条件及到界三依据见本题包 `manual-capi-handoff3256/pm-static3286-checkpoint.md`、`pm-static3286-source-review.json`、`pm-static3286-trust-review.json`。下方当前三字段原版保留为本次已到界签署，不授权下一候选。
+
+
 ## SUP3286 当前静态取源与正常信任边界区间
 
 本任capi PM15-2211原thread/assigned/唯一branch、sol/max never/full有界续任，稳定SUPERVISOR已实际换绑01a18b6a-cc5e-7401-97d8-06eb7d380fa1，只沿Role报告，不私发旧thread。权威为本题包sup3286-pm-static-decision.md、sup3286-pm-static-work-interval.json；本人fresh准确01a18b75、前turn自然completed-errornull/fullqueue0、clean c6=remote与单写者已核。本任三字段精确镜像#2211：
