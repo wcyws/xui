@@ -1,5 +1,67 @@
 # PM15 Reference实读
 
+## SUP3290 当前成文区间与唯一最小方案（已到界，无执行许可）
+
+权威三区间精确取同包sup3290-pm-minimal-work-interval.json；本任capi PM原thread/assigned/唯一branch、sol/max never/full，fresh准确新01a18b98、前01a18b75 completed-errornull/fullqueue0、clean8d51=remote及稳定SUP新绑定/单写者已核。
+
+```json
+{
+  "scope": "PM15-2211在原thread01a18a94-50cd-7f92-9351-99c8894f26a1、原assigned/唯一branch、gpt-6.1-sol/max never/full有界续任。仅基于已经完成的3290静态结论和既有原材料，给出下一实际动作的一个最小可审方案：明确可观察结果、来源未证是否必要、正常UI候选信任决定与随后独立fresh测试的输入/停止点、准备与单写者/保全及真实许可缺口。沿原四current和2211/2212记录本任区间与方案，不再调查两点、不启动Worker业务。",
+  "end_condition": "一份具体到已有材料路径/版本、正常UI操作及最小准备、用户所见候选与显式输入、独立fresh测试、停止/退出保全和owner的可审方案交SUP即到界；材料本身不足以给具体方案或出现用户关键选择/必要新调查则带精确缺项更早decision。只成文和发布，新formal0；无新build/prepare/SCP/run/产品程序/HTTP/远端动作、confirm/SavePush、旧Task、完整Willow、Workeraccept或产品merge，两原formal各已耗1。",
+  "review_triggers": "现有材料不足、需要重建历史/读新实现/实质返修、新生产或public wire/信任业务/依赖/owner/封存/资源授权，实际身份/配置/单写者不可靠或上下文负担增长，立即按DELIVERY三依据提前交回并建议同任务交接；旧409不补旧500/upload/abort，source上限2026-11-01T16:00:00Z不延长。"
+}
+```
+
+推荐复用原native3274已封存Controller binary（87415705…）及成对DB/secret-key，在下一有权执行决定后准备唯一native3290-ui-r1本地工作副本，仅适配Controller配置的database.path/secret_codec.key_file，保原Node154、旧trust127/pending/version2。正常回环33422的Nodes UI选择root-agent-2212；先一次当前候选fresh响应停给用户实际信任决定，再仅用户明确同意且另获执行范围时正常UI四字符串确认/fresh观察/CAS，确认首结果后收清控制；随后独立显式fresh测试只依序true、uname、cat /etc/os-release并保存原响应/ID。原DB/keys/input/expected/失败/署名不回写，不清trust/改seed，不需新build/prepare/SCP/remoteinitial。
+
+既有Controller正常polling holders的SSH/NodeRPC范围与用户可达回环入口须由下一实际决定明确，不能承诺整个normal进程仅三条test命令或擅自加关闭机制/public bind。UI当前不单列version，PM随本次原响应trusted.version字符串交用户；原154指纹仍历史，不能代当前候选。源的历史完整env/编译树未证不阻这些UI/SSH结果，也不冒全binary或产品验收。完整可审五项方案在本题包pm-minimal3290-plan.md，全文同时随本版REFERENCE_NOTES发布。
+
+本任仅成文/发布现已到界，新formal0、两原once各耗1。下一owner、启动/材料复制/HTTP/信任confirm和随后fresh test均未派许可，本方案不等于运行。PM连续性与可靠性依据仅到这份方案交回；新调查/返修/负担增长失效按DELIVERY同任务交接。Worker仍唯一detached26e2947/needs_decision/未accepted，无新业务或本版取版/ack唤醒，不冒其已取版。PM单写四current/2211-2212，稳定SUPERVISOR已换绑01a18b92-ca3a-7ef0-bfeb-e685027177d4。完整能力及原source上限2026-11-01T16:00:00Z保持。
+
+### SUP3290 下一实际动作唯一推荐方案全文
+
+本文件仅方案，不是执行许可。权威三区间取 `sup3290-pm-minimal-work-interval.json`，本人理解及三依据取 `pm-minimal3290-understanding.md` / `pm-minimal3290-basis.json`。本次无产品/验证代码修改、运行、HTTP或远端动作，无Worker唤醒；native3247/native3274各耗1，新formal0。
+
+1. **结果与来源边界。** 推荐下一步先取得正常UI展示的当前SSH信任候选，让用户决定是否替换已有信任；若用户明确同意且确认成功，结果只证明这次候选经服务端fresh观察、当前endpoint/version CAS后被保存。其后的独立fresh test只证明同一已保存Node在该次请求的DNS/连接/认证及固定只读命令结果。均不证明安装、Agent/Core/Willow、SavePush/applied或产品验收。历史ambient env/传递编译树/历史Go工具链全量身份并非这些结果的必要前提，不再调查。旧Controller binary仅沿已验7d/51源/实际entry-overlay与a8d VCS元数据对应描述，不能称全binary源码归属已证。
+
+2. **入口、最小准备及资源写入。** 原Controller1679358和holders均已退出；不能直接点击不存在的服务。复用下列已封存材料，在下一有权执行决定后，由唯一运行owner准备一个新本题工作副本，直接启动已有Controller binary并用其已嵌入SPA。推荐新本地root为 `/work/xui/.worktrees/w15-hy2-sudoku-native-2212/.local/hy2-sudoku-native/native3290-ui-r1`；这是预定路径，存在性、权限、端口和期限由下一owner派前实核，本段不创建。
+
+   原材料root为 `/work/xui/.worktrees/w15-hy2-sudoku-native-2212/.local/hy2-sudoku-native/native3274-r1`（以下R），版本/metadata证据取同包 `pm-static3286-source-review.json`、`pm-static3286-trust-review.json`、`worker-native3274-binary-build-info.json`。
+
+   | 材料 | 下一最小用途与读写 |
+   | --- | --- |
+   | R/controller，SHA256 `874157059b5484dcce64ad6dfa540e49c414dd48ae2f84a422d704dcf66d5daa` | 复制已构建bytes到新root/controller，保执行权限；直接使用，不build或执行旧native entry。 |
+   | R/controller.db，SHA256 `5b107ed30e9fa394104a5d747a6a3c950153be03881d7870a65c4bb79b282941` | 在原停止/无sidecar状态与hash核等后复制到新root/controller.db；保原Node154与旧trust127/pending/version2，不清行、不改seed。新副本是下一试验唯一运行DB，SQLite/正常holders/确认只写此副本；原DB封存，不同步、回灌或双写。 |
+   | R/secret-key | 与DB成对复制到新root，限制目录/文件权限，供原SecretCodec解密已保存credential；不显示key/credential明文，不复制Codex配置或账号认证。 |
+   | R/controller.json | 复制成新root/controller.json，只适配`database.path`、`secret_codec.key_file`到新副本；保HTTP回环33422、HTTPS设置与原其余配置。 |
+   | R/input.json及所有原expected/DB-key/seals、旧run/失败/keys/refs | 保原件；本次UI信任/SSH测试不消费编译输入或expected，也不改其bytes/mtime/权限。新root另留请求/响应与控制结果。 |
+
+   预定正常UI入口为工作区回环 `http://127.0.0.1:33422/` 的Nodes/已保存Node管理，选择alias `root Agent intake`、ID `root-agent-2212`，Host `154.36.144.141`、SSHPort22、credential ID `sudoku-credential-root-agent-2212`。实际owner在执行决定内提供用户可达的同一回环入口；现有可达/转发入口未实核，不能预设已可访问或擅自改成public bind。启动形式仅为新root/controller使用新root/controller.json，不是重放native.mjs/entry.mjs或原Task。
+
+   **不需新Go/TS/SPA build、prepare、SCP、远端initial/Agent/Core部署。** 该目标直接测试已存在SSH服务与已保存credential，原Xray/Agent退出不构成重新部署前提。旧binary内既有观察的字面run_id仍是native3274，不倒填或改源码；下一结果凭新root、实际PID/starttime/config及本次原HTTP ID定位，不把旧标记冒作新run身份。正常Controller启动会起既有polling等holders，可能自行SSH握手/采集；其作用范围必须计入下一实际执行决定，不能称仅一个HTTP handler。pending trust时共享provider拒绝认证/命令；确认后正常holders可能取得新授权连接。若下一决定要求整个进程严格只有三条test命令、禁止既有holders的SSH/NodeRPC，现有normal binary不支持该隔离承诺；这就是具体执行缺项，应交回而不是改polling/新增机制或继续调查历史编译树。
+
+3. **先取当前候选，停给用户关键取舍。** 在另授的启动/候选范围内，从上述正常UI点一次“测试SSH（fresh）”，对应bodyless `POST /api/v1/nodes/root-agent-2212/test-ssh`。保存该次原status、response headers/raw JSON及header/body request_id和UI显示，只取对应请求，不导出带secret的全量浏览器记录。首响应立即停止依赖；只有typed409/`ssh_trust_confirmation_required`且Node/原ID对应时，才把其当前observed展示给用户。其他响应或不可对应是该段首结果，保unknown/失败，不重试或自动确认。
+
+   副本起始旧值是endpoint `127.0.0.1:22`、algorithm `ecdsa-sha2-nistp256`、fingerprint `SHA256:3zJbjk1ZIIRb7ak4LSVR8WbkR9OtC/dOZsj9mUTmlIs`、version `"2"`、confirmed=false；以本次响应中的实际trusted值为准。候选endpoint应对应当前Node `154.36.144.141:22`，algorithm/fingerprint必须来自此次fresh响应，绝不拿原3274的154指纹当当前观察。UI已有旧/新endpoint、算法、指纹对照，当前不单列version；PM随对应原响应将trusted.version字符串同时交用户核对及保留，不改UI或经Number转换。
+
+   **这里先停：用户是否信任本次真实目标及新key，并允许替换新试验副本中该Node的已有信任。** 选择只作用于本次唯一运行副本，原sealed DB仍保旧pending状态。通用测试资源授权不代替此选择。本段没有当前候选，不能现在代用户选择。下一执行owner只保其明确区间内的Controller/请求控制；等用户不放行依赖，到该区间控制边界先SIGTERM/排空/保留新副本，不无限维持服务。若候选UI已失效或丢失，不从历史JSON造UI或补自动请求，交回另定当前候选动作。
+
+   用户明确同意且该确认动作另获执行范围后，正常UI“确认此主机密钥”提交仅四字符串：`expected_version = 本次trusted.version`、`endpoint/algorithm/fingerprint = 本次observed`。服务端HostKeyConfirmer先fresh ObserveHostKey，止于host-key callback而不认证/命令或写信任；候选三项逐字核等，再在原store短事务重核当前Node endpoint及expected_version CAS，保存confirmed=true/version+1、保first_seen并失效池。若基线仍v2则成功v3，不预填v3。取消零确认写入；失配/过期/确认失败保首原响应、停止，不重试或自动再次test。成功只显示“信任已保存，请再次测试SSH”，保存确认原请求/响应/ID和副本trust结果后收清Controller/holders；不是启动fresh test/安装/SavePush。既有后台holder活动须据实际记录，不能把confirm函数的无认证语义冒作全进程无SSH证明。
+
+4. **确认后的独立显式fresh test。** 只有用户随后明确请求、且有权owner另外给定测试区间，才在同一保留的已确认新副本启动正常Controller，从正常UI再次点fresh测试；不重新prepare/改Node/credential/key。输入仍是精确Node ID `root-agent-2212`、bodyless POST；后端读副本Node当前endpoint与credential，先CloseConnection失效cached/in-flight，再对当前host-key fresh校验，以已保存root/private-key credential认证，经原Run依序执行`true`、`uname`、`cat /etc/os-release`（原7d snapshot test_ssh.go:28–30），每次nil stdin，首失败停止。保存该次status/header/raw、逐字request_id；200的六字段仅是这次SSH就绪证据，409/失败unknown均是首结果，不作第二请求/修复/安装/SavePush后段。
+
+   每个实际段由一个owner独占新root、Controller PID/starttime/exe/config、请求与退出工具；首结果或控制边界即结束已发请求，向准确自有PID SIGTERM并核实际工具退出、所有启动holders排空/SSH连接关闭、该PID无存活及33422监听释放，保新DB/key/请求/日志/final metadata。不能kill不存在旧PID、运行旧remote-control cleanup或停既有SSH/Node服务。原R与全部指定材料在派前/退出后核bytes/hash/必要metadata不变；新副本如发生正常信任/holder写入，按实际终态封存，不回写旧sealed DB。无法核清控制则精确交PM/SUP，不猜cleanup成功。
+
+5. **尚未授权的具体动作与真正的用户业务决定。** 本段只写本方案及四current/两Issue。以下都尚未授予：新root的材料复制/配置适配及执行权限安排；启动Controller及正常holders的SSH/NodeRPC、用户可达入口安排；一次当前候选fresh POST及原件采集；用户选择后实际confirm；确认成功后的独立fresh POST；这些实际段的PID/请求收尾。当前不请求再授权已有capi/sudo/供给主机或一般资源；下一执行决定需精确列上述将执行的动作/holder范围与停止点，不能从方案或旧once恢复许可。真正需用户决定的是**在看过本次当前候选后是否替换已有SSH信任**，以及确认后是否另行请求fresh测试；build/prepare/initial/SavePush/Willow不列作隐含选择。
+
+   下一运行owner若为唯一W15-2212，须先有另一个可靠有权执行决定，再由PM定义其独立三区间、实际材料版本/单写者和控制责任并取得理解。本段不派、不唤醒取版/ack、不改其署名或冒其已取本方案。文档仍PM单写。source原上限 `2026-11-01T16:00:00Z` 不延长，执行前及等待用户时必须遵守；完整Willow/FinalMask-Save同key重开Compile显式Push-applied原Blob-Core双向反证、产品PR/review/merge/current/catalog/API/Reference及全部资源目标保持未完。
+
+本任到界：现有材料足以成文上述唯一方案，具体尚缺为新执行决定的动作/normal-holder范围与用户可达入口、实际当前候选后的用户信任选择；不是历史source证明补齐。连续性/可靠性依据只支持这份方案，本次交SUP一次decision即失效，需新调查/返修/理解负担增长则按DELIVERY同任务交接，不续任何执行。稳定SUPERVISOR当前 `01a18b92-ca3a-7ef0-bfeb-e685027177d4`，发布精确版本和两Issue读回见 `pm-minimal3290-publication.json`。
+
+
+## 此前完整签署版（原文保留；已到界/已耗区间不恢复）
+
+
 ## SUP3286 静态 checkpoint（两点已核到界）
 
 PM独立静态核：Go1.25仅识别目录.git，跳过Worker的gitdir文件，取父/work/xui仓库a8d及其时间写入VCS/模块元数据；原工具cwd、实际entry五Go相对package、7d的51源和单Go+四SPA overlay分别精确对应。该差异无需倒填或源码修补；历史完整env/传递编译文件/工具链全量身份未证，不据stamp冒产品源码证明或验收。

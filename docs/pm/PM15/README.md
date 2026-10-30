@@ -1,5 +1,26 @@
 # PM15 — Reuse, Static Export & Template Repository
 
+## SUP3290 当前成文区间与唯一最小方案（已到界，无执行许可）
+
+权威三区间精确取同包sup3290-pm-minimal-work-interval.json；本任capi PM原thread/assigned/唯一branch、sol/max never/full，fresh准确新01a18b98、前01a18b75 completed-errornull/fullqueue0、clean8d51=remote及稳定SUP新绑定/单写者已核。
+
+```json
+{
+  "scope": "PM15-2211在原thread01a18a94-50cd-7f92-9351-99c8894f26a1、原assigned/唯一branch、gpt-6.1-sol/max never/full有界续任。仅基于已经完成的3290静态结论和既有原材料，给出下一实际动作的一个最小可审方案：明确可观察结果、来源未证是否必要、正常UI候选信任决定与随后独立fresh测试的输入/停止点、准备与单写者/保全及真实许可缺口。沿原四current和2211/2212记录本任区间与方案，不再调查两点、不启动Worker业务。",
+  "end_condition": "一份具体到已有材料路径/版本、正常UI操作及最小准备、用户所见候选与显式输入、独立fresh测试、停止/退出保全和owner的可审方案交SUP即到界；材料本身不足以给具体方案或出现用户关键选择/必要新调查则带精确缺项更早decision。只成文和发布，新formal0；无新build/prepare/SCP/run/产品程序/HTTP/远端动作、confirm/SavePush、旧Task、完整Willow、Workeraccept或产品merge，两原formal各已耗1。",
+  "review_triggers": "现有材料不足、需要重建历史/读新实现/实质返修、新生产或public wire/信任业务/依赖/owner/封存/资源授权，实际身份/配置/单写者不可靠或上下文负担增长，立即按DELIVERY三依据提前交回并建议同任务交接；旧409不补旧500/upload/abort，source上限2026-11-01T16:00:00Z不延长。"
+}
+```
+
+推荐复用原native3274已封存Controller binary（87415705…）及成对DB/secret-key，在下一有权执行决定后准备唯一native3290-ui-r1本地工作副本，仅适配Controller配置的database.path/secret_codec.key_file，保原Node154、旧trust127/pending/version2。正常回环33422的Nodes UI选择root-agent-2212；先一次当前候选fresh响应停给用户实际信任决定，再仅用户明确同意且另获执行范围时正常UI四字符串确认/fresh观察/CAS，确认首结果后收清控制；随后独立显式fresh测试只依序true、uname、cat /etc/os-release并保存原响应/ID。原DB/keys/input/expected/失败/署名不回写，不清trust/改seed，不需新build/prepare/SCP/remoteinitial。
+
+既有Controller正常polling holders的SSH/NodeRPC范围与用户可达回环入口须由下一实际决定明确，不能承诺整个normal进程仅三条test命令或擅自加关闭机制/public bind。UI当前不单列version，PM随本次原响应trusted.version字符串交用户；原154指纹仍历史，不能代当前候选。源的历史完整env/编译树未证不阻这些UI/SSH结果，也不冒全binary或产品验收。完整可审五项方案在本题包pm-minimal3290-plan.md，全文同时随本版REFERENCE_NOTES发布。
+
+本任仅成文/发布现已到界，新formal0、两原once各耗1。下一owner、启动/材料复制/HTTP/信任confirm和随后fresh test均未派许可，本方案不等于运行。PM连续性与可靠性依据仅到这份方案交回；新调查/返修/负担增长失效按DELIVERY同任务交接。Worker仍唯一detached26e2947/needs_decision/未accepted，无新业务或本版取版/ack唤醒，不冒其已取版。PM单写四current/2211-2212，稳定SUPERVISOR已换绑01a18b92-ca3a-7ef0-bfeb-e685027177d4。完整能力及原source上限2026-11-01T16:00:00Z保持。
+
+## 此前完整签署版（原文保留；已到界/已耗区间不恢复）
+
+
 ## SUP3286 静态 checkpoint（两点已核到界）
 
 PM独立静态核：Go1.25仅识别目录.git，跳过Worker的gitdir文件，取父/work/xui仓库a8d及其时间写入VCS/模块元数据；原工具cwd、实际entry五Go相对package、7d的51源和单Go+四SPA overlay分别精确对应。该差异无需倒填或源码修补；历史完整env/传递编译文件/工具链全量身份未证，不据stamp冒产品源码证明或验收。
