@@ -14,9 +14,11 @@ SUP 已独立核 3274 迁移 checkpoint，capi SUP/PM/唯一 Worker 实际换绑
 }
 ```
 
-本人的三依据：连续性收益在于刚闭环的一次消费/工具/控制与 212c 原件仍属同一来源链，可直接完成尚未做的 PM 静态审验；可靠性依据为 3274 独立核验、8978 签署文档/Issue 精确读回和明确单写者，迁移完成不代替产品审验；失效点为本段材料 checkpoint 或来源/必要差异/理解负担不再可界定，届时按 DELIVERY 复议，不延续到正式运行。优先复用 212c 允许差量及现有 51 源、私有单 Go overlay/entry、input-expected 和已发生的构建结果；静态审验尚待本 PM 独立完成，不以 Worker 理解回执代替。
+本人的三依据：连续性收益在于刚闭环的一次消费/工具/控制与 212c 原件仍属同一来源链，可直接完成尚未做的 PM 静态审验；可靠性依据为 3274 独立核验、8978 签署文档/Issue 精确读回和明确单写者，迁移完成不代替产品审验；失效点为本段材料 checkpoint 或来源/必要差异/理解负担不再可界定，届时按 DELIVERY 复议，不延续到正式运行。优先复用 212c 允许差量及现有 51 源、私有单 Go overlay/entry、input-expected 和已发生的构建结果；本 PM 3274 静态独立材料审验已完成，来源与候选边界交 SUP checkpoint；完整产品审验/可靠 Willow/accept 仍未完成。本人连续性依据已用于这次审验，到 checkpoint 即失效；不以 Worker 理解回执代替本人审验，不自动延续到正式运行。
 
 PM 仅单写四 current 与 2211/2212 的本段记录。原 native3247-r1 一次已耗；本段无新执行额度，不改源码、不集成 212c、不发 Worker 业务，不执行 build/prepare/SCP/run、initial/HTTP、confirm/SavePush、旧 Task、完整 Willow、accept/merge。完整产品目标与全部原件、署名、指定树/refs/objects/DB-key/input/expected/seals/run 和资源期限保留。
+
+3274静态结果：原212c允许差量/51源/实际overlay/entry与build-prepare记录已本人对应，生产返回点/原header ID无需额外producer或观察层。当前Worker仍detached7dd自然到界。下一候选local只其assigned的native3274-r1及-source，remote只/opt/pm15-2211-native3274-r1与唯一同名transient；六处namespace差异及现有sudo保持capi环境均尚未实施/派发。原一次已耗；新正式段须可靠有权SUP另明及PM重新定义Worker三区间，至多一次全新命令含五Go/TS/SPA/全部prepare，首失败unknown或唯一test任何响应即停后段。checkpoint及完整fresh/control/保全条件取本包 `pm-material3274-next-candidate.json`；本任到界自然返回，完整产品余项保持。
 
 ## 原迁移区间签署版（3274 已核到界，仅保历史原文）
 

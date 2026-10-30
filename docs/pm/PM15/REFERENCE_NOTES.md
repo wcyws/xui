@@ -16,9 +16,11 @@ SUP 已独立核 3274 迁移 checkpoint，capi SUP/PM/唯一 Worker 实际换绑
 }
 ```
 
-本人的三依据：连续性收益在于刚闭环的一次消费/工具/控制与 212c 原件仍属同一来源链，可直接完成尚未做的 PM 静态审验；可靠性依据为 3274 独立核验、8978 签署文档/Issue 精确读回和明确单写者，迁移完成不代替产品审验；失效点为本段材料 checkpoint 或来源/必要差异/理解负担不再可界定，届时按 DELIVERY 复议，不延续到正式运行。优先复用 212c 允许差量及现有 51 源、私有单 Go overlay/entry、input-expected 和已发生的构建结果；静态审验尚待本 PM 独立完成，不以 Worker 理解回执代替。
+本人的三依据：连续性收益在于刚闭环的一次消费/工具/控制与 212c 原件仍属同一来源链，可直接完成尚未做的 PM 静态审验；可靠性依据为 3274 独立核验、8978 签署文档/Issue 精确读回和明确单写者，迁移完成不代替产品审验；失效点为本段材料 checkpoint 或来源/必要差异/理解负担不再可界定，届时按 DELIVERY 复议，不延续到正式运行。优先复用 212c 允许差量及现有 51 源、私有单 Go overlay/entry、input-expected 和已发生的构建结果；本 PM 3274 静态独立材料审验已完成，来源与候选边界交 SUP checkpoint；完整产品审验/可靠 Willow/accept 仍未完成。本人连续性依据已用于这次审验，到 checkpoint 即失效；不以 Worker 理解回执代替本人审验，不自动延续到正式运行。
 
 PM 仅单写四 current 与 2211/2212 的本段记录。原 native3247-r1 一次已耗；本段无新执行额度，不改源码、不集成 212c、不发 Worker 业务，不执行 build/prepare/SCP/run、initial/HTTP、confirm/SavePush、旧 Task、完整 Willow、accept/merge。完整产品目标与全部原件、署名、指定树/refs/objects/DB-key/input/expected/seals/run 和资源期限保留。
+
+本 PM 3274 实读03f→212c完整允许差量、原Handler/NodeSSHTester返回及safe cause、response/typed409 ID、normal main/NetHTTP/router必要单位、私有handler完整diff和entry/remote-control；来源表在本包 `pm-material3274-read-units.json`。51 snapshot逐项等于manifest/212c，四生成source与原hash相等，实际Controller overlay只有一个handler.go Go key与四正常SPA asset。新增safe projection不调用Error()或反射补字段；nodes.commandExitError私有code无Code()，该数值不补造。原wire/Context/SSH/polling/trust未变，没有新upstream Reference或binary版本执行。原四input/expected hash与任务及r4原版吻合；native entry不消费expected，仅独立就绪seed，因此既有构建0不替产品链/Blob/可靠Willow证明。具体结论、候选差异及到界取本包 `pm-material3274-checkpoint.md`；旧Reference/署名按原版继续保留。
 
 ### 原迁移区间签署版（3274 已核到界，仅保历史原文）
 

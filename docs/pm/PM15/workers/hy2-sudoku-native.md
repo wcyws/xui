@@ -20,9 +20,21 @@ SUP 已独立核 3274 迁移 checkpoint，capi SUP/PM/唯一 Worker 实际换绑
 }
 ```
 
-本人的三依据：连续性收益在于刚闭环的一次消费/工具/控制与 212c 原件仍属同一来源链，可直接完成尚未做的 PM 静态审验；可靠性依据为 3274 独立核验、8978 签署文档/Issue 精确读回和明确单写者，迁移完成不代替产品审验；失效点为本段材料 checkpoint 或来源/必要差异/理解负担不再可界定，届时按 DELIVERY 复议，不延续到正式运行。优先复用 212c 允许差量及现有 51 源、私有单 Go overlay/entry、input-expected 和已发生的构建结果；静态审验尚待本 PM 独立完成，不以 Worker 理解回执代替。
+本人的三依据：连续性收益在于刚闭环的一次消费/工具/控制与 212c 原件仍属同一来源链，可直接完成尚未做的 PM 静态审验；可靠性依据为 3274 独立核验、8978 签署文档/Issue 精确读回和明确单写者，迁移完成不代替产品审验；失效点为本段材料 checkpoint 或来源/必要差异/理解负担不再可界定，届时按 DELIVERY 复议，不延续到正式运行。优先复用 212c 允许差量及现有 51 源、私有单 Go overlay/entry、input-expected 和已发生的构建结果；本 PM 3274 静态独立材料审验已完成，来源与候选边界交 SUP checkpoint；完整产品审验/可靠 Willow/accept 仍未完成。本人连续性依据已用于这次审验，到 checkpoint 即失效；不以 Worker 理解回执代替本人审验，不自动延续到正式运行。
 
 PM 仅单写四 current 与 2211/2212 的本段记录。原 native3247-r1 一次已耗；本段无新执行额度，不改源码、不集成 212c、不发 Worker 业务，不执行 build/prepare/SCP/run、initial/HTTP、confirm/SavePush、旧 Task、完整 Willow、accept/merge。完整产品目标与全部原件、署名、指定树/refs/objects/DB-key/input/expected/seals/run 和资源期限保留。
+
+### SUP3274 本人静态审验结果与下一候选
+
+原212c完整允许差量仅native.mjs、README、Worker执行前署名。本人已核51实际snapshot/manifest/Git212c逐项同hash，四生成source同原hash；实际Controller build overlay恰单一handler.go Go key与四正常SPA asset，五Go/TS/SPA/local-init原status0和固定Core原身份分别有来源。本人独立核原Handler返回链、response/typed409生成ID时序与normal入口；单处私有safe projection仍同h/w/r/ctx调用一次后读原header，不增加producer/ctx/tester/观察层/wire。private commandExitError无可用Code()，只能保type，不能渲染Error字符串/反射补私有数值。
+
+PM四原input/expected hash均与任务精确相等，r4 input/expected-original对应Acer原版；native input另是正常就绪seed，不读取Acer/Willow expected，不是FinalMask/Blob或可靠Willow新结果。原native3247一次已耗、46958 exit1与96488 exit0及最终控制复用SUP3274签署，不重验/倒填。当前静态段新正式命令0、代码修改0、Worker业务0、远端操作0。
+
+候选直接复用原材料；因旧namespace受拒旧目录保护，最小差异只同步native.mjs六处native3247-r1为拟native3274-r1，尚未改源码。capi不能直读原root0600授权/key，使用已有sudo在实际capi HOME/CODEX_HOME及命令级safe.directory/gc/maintenance/prune限制内执行原资源操作，不复制认证/key、不改权限/工具或另起daemon；下一实际owner须fresh核环境与单写者。拟local仅Workerassigned的native3274-r1及-source，remote仅/opt/pm15-2211-native3274-r1及before/node、唯一xui-pm15-2211-native3274-r1.service，端口/RuntimeDirectory及原资源不变；候选新路径本段未创建/检查，不称future fresh成立。
+
+唯一原capi Worker仍detached7dd到界，无新业务或取版turn。只有可靠有权SUP重新明确精确正式段后，PM再定本Worker三区间/版本/单写者；唯一新正式命令从派发计一次，五Go/TS/SPA/全部prepare均在其内。首失败unknown即停依赖，唯一bodyless test任何响应保存原status/header/raw后无条件停confirm/第二test/SavePush/全部后段；同run-PID-POST-path-node唯一安全记录的非空原ID必须与HTTPheader/JSON request_id逐字等，缺失不匹配保unknown、不新HTTP补配。实际恢复与完整mtime/keys/dropin/PID-starttime/runtime-parent-socket-lock/监听核验由实际owner按原before和既有材料做，unknown在途写者不并发恢复；无initial则只读不重写，所有原件原址保全。
+
+本段checkpoint来源只取本题包 `pm-material3274-checkpoint.md`、`pm-material3274-source-identity.json`、`pm-material3274-read-units.json`、`pm-material3274-input-source-boundary.json`、`pm-material3274-next-candidate.json`。本任三依据到材料checkpoint失效，向直属SUP交回并自然返回；无自动新正式段/产品accept/merge，完整Willow与产品/文档/资源余项继续保留。
 
 ### 原迁移区间签署版（3274 已核到界，仅保历史原文）
 
