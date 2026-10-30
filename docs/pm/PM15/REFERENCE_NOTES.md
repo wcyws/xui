@@ -2,13 +2,15 @@
 
 ## 当前 HY2 Sudoku native #2211
 
-完整native/source/身份/资格/同Blob及FinalMask合同取[唯一任务](workers/hy2-sudoku-native.md)。固定Xray5ca6f4b7/26.7.28 Sudoku声明/Build/config/conn_udp/table、3x-ui2730e4d streamData/genHy及latest必要差异沿原本人署名/签署版本复用，不冒本任新Reference实读或运行验收；十字段/alias/缺省null/实际ASCII-pattern/原值及原URI边界不变，不升级Core。
+完整native/source/身份/资格/同Blob及FinalMask合同取[唯一任务](workers/hy2-sudoku-native.md)。固定Xray5ca6f4b7/26.7.28 Sudoku声明/Build/config/conn_udp/table、3x-ui2730e4d streamData/genHy及latest必要差异沿原 PM/Worker 本人署名与签署版本复用；本任 capi 迁移不冒新Reference源码实读、运行通过或产品审验。十字段/alias/缺省null/实际ASCII-pattern/原值及原URI边界保持，不升级Core。
 
-本任3247实读normal main/BuildController/StartController/NetHTTP/请求准入/router、common requestID/response、原bodyless test handler/typed trust wire、NodeSSHTester固定三命令与shared manager/Run/Dial/ResolveAuth/host trust、Node更新失效和原native派生/agent-runtime/prepare/RuntimeDirectory/恢复的直接单元。29份当前直接来源hash均等于clean5614，记录在本题3247 actual-source-identity.json；旧44snapshot/11份重核及追加9份按3239签署边界复用，不倒填执行时来源。
+原 PM3247 已实读 normal main/BuildController/StartController/NetHTTP/准入/router、common requestID/response、原bodyless test handler/typed trust wire、NodeSSHTester固定三命令与shared manager/Run/Dial/ResolveAuth/host trust、Node更新失效和native/agent-runtime/prepare/RuntimeDirectory/恢复的直接单元。29份当前直接来源hash等于clean5614，记录在3247 actual-source-identity.json；旧44snapshot/11重核及追加9份按3239签署边界保留，不倒填执行时来源。
 
-实际生产树没有WithRequestID调用；原HTTP200/普通错误/typed409在tester返回后才生成response ID。HandleTestNodeSSH返回原error或joinErrors保cause，ServeHTTP在单一serveSSHTest分支丢弃它。本次仅在该既有返回点用私有handler.go overlay观察同一w/r/ctx的一次原调用，随后读真实header ID并作有限安全error投影；不默认注入context、不叠tester或第二观察层，不把同ID升级成产品要求。已有go-source的snapshot/diff/overlay/outer组织直接复用；其raw Error字符串/整对象投影不适用于认证链，不采用。SUP一次段经03f冻结、原Worker实取后已开始；用户随后手动交接capi，sup3248-manual-capi-safe-return现只允许原已发请求安全返回，不新增材料、观测或构建准备/run。实际材料提交212c86b3及51源/单Go-overlay/entry-control保原树，尚未本PM产品审验或集成；首次HTTP/原ID-error观察未发生，不能把来源设计或部分构建当运行通过。准确执行/在途/控制及手动接续只取本题3247 manual-capi-control，原工具/原件不重放。
+原生产树没有WithRequestID调用；原HTTP200/普通错误/typed409在tester返回后生成response ID，HandleTestNodeSSH返回原error或joinErrors保cause，ServeHTTP单一serveSSHTest分支丢弃返回。本次212c材料仅该既有返回点的私有handler.go单Go overlay：同w/r/ctx调用一次后读原header ID，作有限安全error投影，不注入context/叠tester/第二观察层或输出Error字符串/完整对象。首HTTP未发生，材料和来源设计不能当观察通过或旧500 cause。
 
-旧scope/sup3240-native3239-r1-once停止依赖，未发布Worker草稿未生效。3238 HTTP500未confirm/SavePushTask、无底层cause；3225 upload/0、3213父目录、3191 Go映像低层unknown各自保持。原三文件真实恢复与本任fresh只读保护/释放核验分开，全部before/node及原件保全。可靠不同Willow及产品生命周期未完成。
+原native3247一次已耗，其源码/entry/overlay/manifest与binary分列保全，212c未本PM产品审验或集成。本任从登记旧服务对应items核原工具46958实测failed/exit1及SIGTERM、安全操作96488 completed/exit0；SCP wait0/entry-outer关闭、最终原三文件/keys/保护和PID-runtime监听只读核验各保边界，来源只在3247 manual-capi-control与manual-capi-handoff3256原件。未initial/HTTP/SavePush，无新构建准备/run或观测。
+
+旧scope/sup3240-native3239-r1-once已停依赖，未发布Worker草稿未生效；3238 HTTP500、3225 upload/0、3213父目录无remote、3191映像低层unknown不补因果。可靠不同Willow、正常完整产品链及产品生命周期仍未完成；本段只迁移/原请求安全核验，下一段由可靠有权owner明确。全部before/node/输入/原件及指定资源保全。
 
 ## 已交 HY2 GECKO native #2208
 

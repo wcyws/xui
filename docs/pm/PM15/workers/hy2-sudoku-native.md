@@ -1,14 +1,38 @@
 # HY2/TLS 单 UDP Sudoku native 完整能力 #2211 / Worker #2212
 
-唯一 integrating PM 为 root `PM15-2211`，直属稳定 `SUPERVISOR`；唯一正式 Worker `W15-2212`/[#2212](https://github.com/wcyws/xui/issues/2212) 只由 PM 创建、联系和验收。能力来源 [#1403](https://github.com/wcyws/xui/issues/1403)，tracking [#2211](https://github.com/wcyws/xui/issues/2211)。没有辅助 agent 或常驻 Reviewer。PM 的实际身份、启动核验和后续精确版本以本题 Issue/消息箱及本文件记录为准。
+唯一 integrating PM 为 capi `PM15-2211`，直属稳定 `SUPERVISOR`；唯一正式 Worker `W15-2212`/[#2212](https://github.com/wcyws/xui/issues/2212) 只由 PM 创建、联系和验收。能力来源 [#1403](https://github.com/wcyws/xui/issues/1403)，tracking [#2211](https://github.com/wcyws/xui/issues/2211)。没有辅助 agent 或常驻 Reviewer。PM 的实际身份、启动核验和后续精确版本以本题 Issue/消息箱及本文件记录为准。
 
 ## 能力目标与当前接续
 
 正常已有合法HY2/TLS入站，通过原FinalMask控件保存单UDP Sudoku完整有效设置，同DB-key新Controller/browser重开回读、Compile、显式Push/真实applied Task；正常Clients所选来源原Xray native Blob由固定官方Core直接消费并取得真实双向载荷。完整结果含PM不同Willow可靠亲验、唯一产品PR/review/merge、精确领域/current/catalog/API/Reference及Worker/资源收口，不能以初始Core-Agent或交接代替。
 
-稳定PM15-2211已沿本题`pm-handoff3247/next-pm-result.json`实际换绑独立持久root01a1871f-a4d4-7c01-8018-7d1537801af7，直属稳定SUPERVISOR当前root01a1870f-6569-7013-9628-b3bffe8914b2。旧PM01a186ed准确末turn01a186ed-f0e6-7ce0-81e3-c3dca8ac1d0e自然completed/error=null/完整queue0、全部业务与控制交清及精确archive complete已fresh核，takeover-complete3251已报告；root迁移和旧接管不重演。assigned/唯一branch与完整产品合同保持。
+稳定 PM15-2211 已以 capi 自有环境沿本题唯一 manual-capi-handoff3256/next-pm-result 实际换绑，直属稳定 SUPERVISOR 同在 capi。原 PM 准确01a18756 turn自然completed/error=null/完整queue0、单写者与精确archive complete分别核；实际ID/回执取fresh #2211/消息箱及本包，不复用旧结果或冒原ack。assigned/唯一产品branch及完整合同保持，本任sol/max never/full，非fork持久首turn/自有daemon及cwd列表已核。
 
-本任PM三字段只取fresh原[#2211](https://github.com/wcyws/xui/issues/2211)及本题3247 request.work_interval，首业务前已解析JSON逐字段逐字核等：
+本 PM 本任三字段只取 fresh [#2211](https://github.com/wcyws/xui/issues/2211) 与本题 manual-capi-handoff3256/next-pm-work-interval.json；请求/result/Issue已逐字段逐字核等：
+
+```json
+{
+  "scope": "使用capi自有HOME/CODEX_HOME/配置认证与额度，接续原PM15-2211/#2211及唯一未accepted W15-2212/#2212，保原assigned/唯一branch/完整产品合同与全部成果。先核原PM最新准确turn/全queue/原指令/单写者和本包唯一新result，逐项写理解回执后实际换绑。原native3247-r1已正式消费一次，五Go/TS/SPA/init/reserve各一次status0，不重放任何原请求；承接原PM已独占的原工具46958、原安全收尾96488及原位pm-original-transfer-close.json，独立核已有SCP退出/entry-outer关闭、原工具真实结果和最终必要只读保护/PID/监听控制，unknown保原对象不补造。沿原Role创建capi同任务Worker继任，由其定向读取对应原Worker必要实现上下文、已交212c材料和未完目标并换绑；不得让旧无额度模型补release或补业务turn。由PM单写四current与2211/2212整理本次迁移及已发生事实，保完整已签合同与署名，向稳定SUPERVISOR交实际迁移、消费结果、控制和下一最小段建议。完整不同Willow可靠亲验、正常FinalMask-Save-重开-Compile-Push-applied-原Blob-Core双向与反证、产品PR/review/merge及精确领域/current/catalog/API/Reference和资源目标保持。",
+  "end_condition": "本PM和仍需执行的唯一Worker已在capi实际换绑，原任务/成果/剩余/单写者和旧提醒/终态/归档分别有证据，且原native3247-r1一次段的实际消费、已有首结果与最终控制可靠核验后checkpoint交SUP复议；服务/控制/来源无法可靠核清则更早decision交回。此段仅迁移和原请求剩余安全收尾，不自动新构建/prepare/SCP/run、initial/testHTTP、confirm/Save/Push、旧Task重放、完整Willow、Workeraccept或产品merge，下一执行段必须由可靠有权owner重新明确。",
+  "review_triggers": "原服务/准确turn/全queue/归档/原请求或工具结果unknown，旧新owner冲突/单写者或实际控制未交清，capi环境认证不可用，读取来源或已消费事实不符，需增加生产/public wire/依赖/封存/资源路径、进一步材料返修或理解负担增长时按DELIVERY三依据复议；不能凭新账号或未到HTTP恢复一次额度，旧500/upload/低层abort等各自unknown不补因果。"
+}
+```
+
+### capi 迁移与原请求最终安全控制
+
+本任上下文恢复核对：仍只续完四current/两Issues发布和唯一Worker账号迁移。原服务工具终态与reserve/最终保护对照刚已闭环，立即换PM会重复这些必要来源及212c署名同步判断；当前唯一result/owner、原准确turn/全queue、48f8与212c、一次消费和工具exit1/安全exit0分别有直接证据。续任只到双方实际换绑、旧提醒/终态/归档和文档回执交清后向SUP checkpoint；来源/owner冲突、实质返修或理解负担增长提前decision，下一业务段另由有权owner明确。
+
+用户指定的逐层同账号迁移保持原Role/任务/成果；PM3258仅创建方式由当前有权SUP从manual纠正auto，原决定/来源/暂停/状态保持，非解除业务停令。PM已一次takeover-complete通知SUP；3258只由SUP据实际换绑handle。原Worker已自然completed/error=null/全queue0，全部原成果保留；稳定W15-2212只由本PM在capi同任务接续，实际绑定/旧提醒/终态/归档只取fresh #2212和本包next-worker-result。本次独立区间只取本包next-worker-work-interval及fresh #2212。新Worker自己定向理解对应前任必要实现上下文、212c材料/署名和剩余，不让旧无额度模型补release或业务turn。
+
+原native3247-r1已正式消费一次，五Go、TS、SPA、local prepare.init及remote reserve各一次status0。原SCP自然raw wait0、SSH absent，entry按原release_condition SIGTERM→SIGCONT，outer closed/signal SIGTERM；正式工具46958在原Worker准确turn对应原服务item实测failed/exit1，安全操作96488在原PM准确turnitem实测completed/exit0。当前工具端旧ID查询unknown已由原服务真实结果补核，不能由PID缺失/outer状态推工具exit，也不重建原请求。
+
+本任PM独占上述原工具/原操作及原件，最终必要只读核原三文件/备份bytes-hash/mode/uid/gid/mtime、keys/公开host-key指纹、保护602-608-637 starttime/exe/argv及22/80/443保持；两旧unit inactive-disabled/MainPID0/无dropin。本题local原15PID全无、精确root进程/端口/UDS空；remote本题PID/runtime父/socket/lock/33423-33424监听全释、transient not-found/MainPID0；新root/before保留且node未创建，旧3214/3226 root-before-node保全。未initial/三文件替换/remote node-init、本题Core-Agent/Controller/credential-Node PATCH/test HTTP/新观察/confirm/Save/Push/Task，未stop原unit/重写未改文件，不能称恢复或产品成功。精确控制/实测原件只取3247 manual-capi-control与本次唯一包。
+
+原212c/51源/单Go-overlay/entry-control/binary及Worker署名保持，未本PM产品审验/集成；Worker不再收原46958/96488或操作remote。PM单写四current冻结prefix与两Issues，Worker仅自己新署名suffix/迁移理解回执，不并发改prefix。全部PM/Worker实际迁移、旧提醒/终态/归档和原请求控制交清后checkpoint交SUP复议；下一段必须由可靠有权owner重新明确。当前无新build/prepare/SCP/run、initial/HTTP/confirm/SavePush、完整Willow、旧Task重放、accept或merge。
+
+### 原 PM3247 签署区间（已消费，仅保原始证据）
+
+以下原三字段及后文原WorkerSUP3248区间逐字保留；手动停令覆盖未执行动作，不能当迁移后新许可。
 
 ```json
 {
@@ -18,31 +42,19 @@
 }
 ```
 
-唯一原W15-2212/root01a185e7-83b1-7bb3-9b75-8d5c1f40db1d仍属本PM。原准确末turn01a186c2自然completed/全queue0之后，本次唯一指令pm15-2211-native3247-one-run accepted/handled、实取03f四current/独立三字段及新turn01a1873a-caf1-7dd0-95be-63f793191aec/sol-high never-full已核；此前3233已消费、3239草稿未生效不变。当前Worker未accepted/归档；其手动安全返回、准确最新turn/完整queue及控制只取下节和本包manual-capi-control，不以旧末turn当当前终态。
-
-### 用户手动capi迁移与当前控制
-
-用户最新明确“请安全交接, 我手动交接给capi用户”。SUP手动交接3256、sup3248-manual-capi-safe-return和PM manual3258已登记，停止原一次段尚未启动的所有业务/正式构建准备/run，旧账号不另做完整一轮、不补验收/扩段/新Worker或result。新SUP由用户手动建立，随后capi新SUP管理PM继任、新PM再管理Worker继任；原Role/任务/branch/全部成果保持，实际换绑、验收和归档分开。
-
-本次native3247-r1于10:39:55.493Z已正式启动一次，五Go/TS-SPA/local prepare.init及remote reserve各一次/status0，唯一段已经消费。Worker现成材料提交212c86b33511e7e0ea3dcc7c308e9f3f0404bf90/detached原址保留，包含本次源/材料及本人署名，尚未本PM产品审验或集成。原工具session46958/初chunk6c1d9b、outer3975360/entry3975408，停止新增纠正pm15-2211-manual-capi-safe-return accepted/steer同turn、ack3259；已报告仅原upload-binaries SCP3975804/SSH3975805仍在途，Worker只将entry置T阻下一依赖，未强行中断上传/远端脚本或并发恢复。remote newroot/before已reserve、三原文件未initial替换，未node-init/本题Core-Agent/Controller/credential-Node PATCH/test HTTP/原返回观察、confirm/Save/Push/Task；没有新HTTP结果或恢复成功可签。
-
-准确实际终态、原OS退出/工具close、最新turn/全queue和最终资源控制以本题3247 manual-capi-control.md及必要JSON原位更新为准，本段只保存手动停令及已发生边界，不冒未来全清。原Worker准确末turn01a1873a已自然completed/error=null、完整queue空，decision3265将未清原SCP/SSH、暂停entry和原wrapper/tool明确交PM；PM现承接唯一安全控制，不再唤醒Worker补turn，资源尚未全清；capi新SUP可先接SUP职责，未交清的具体控制按原链转交，不以active/归档未完阻塞全部接管。SCP原请求unknown沿原ID/工具查，不重放/新run；没有initial替换则只读核，不stop原unit或重写未改文件。原三文件/keys/保护身份及22/80/443、canonical runtime对象和本题进程监听须最终按真实变更核清；新旧root/before/node与原件保留。原PM对应当前安全返回turn的执行权交回另行签署，不能由旧自然completed记录推定。
-
-下面PM3247/WorkerSUP3248的三字段及03f冻结内容按原签署版本保存，**当前仅供交接取证，手动停令覆盖未执行动作，不作新业务或迁移后重跑许可**。
-
 ### 原结果与当前来源判断
 
 3238 native3226-r1执行前clean5614/44完整源、actual entry/control和工具67499实测exit1、最终immutable2fbe及真实三文件恢复按本题3226 first-checkpoint最终签署版复用。原生初始Core19566/Agent19583/GetUnit-ExecStart/RuntimeDirectory成立；正常credential-Node PATCH后唯一bodyless test-ssh在08:34:20.186Z返回500/INTERNAL_ERROR/request275b293911b9211a289965fc622a81d0，底层cause未知，未confirm/fresh test/Save/Push/Task-revision-receipt/snapshot。
 
-3247只证旧观测关联前提不成立：normal main/HTTP/router不写request ID context，响应ID在tester返回后才生成。旧scope/sup3240-native3239-r1-once已停止依赖，不能把该反证当新HTTP结果、生产缺陷或旧500/upload cause。本任实核29份直接来源均等于clean5614；HandleTestNodeSSH返回原testErr或joinErrors保cause，ServeHTTP在既有serveSSHTest分支丢弃该返回。
+3247只证旧观测关联前提不成立：normal main/HTTP/router不写request ID context，响应ID在tester返回后才生成。旧scope/sup3240-native3239-r1-once已停止依赖，不能把该反证当新HTTP结果、生产缺陷或旧500/upload cause。原PM3247实核29份直接来源均等于clean5614；HandleTestNodeSSH返回原testErr或joinErrors保cause，ServeHTTP在既有serveSSHTest分支丢弃该返回。
 
 原SUP3248段明确的最短材料只在该既有返回点增加本次私有Controller单Go映射`internal/controller/httpapi/nodes/handler.go`，同w/r/ctx调用原HandleTestNodeSSH恰一次后，读取已生成的原header ID并有限安全投影原error链；不注入context、不另包tester/修改router或response、不增加观察层/HTTP字段、不改认证信任/polling/owner/依赖。记录只含实际run/Controller PID/method/path/node/begin-end/原response ID、类型/稳定code-op/限定phase-event-node与可用数值code；不渲染Error字符串或整个对象。该单处范围曾由`sup3248-native3247-r1-once`明确并实取03f，现手动停令覆盖未执行部分；原材料212c中私有overlay/源已保但尚未执行HTTP观察，不当运行证明。精确来源/关联必要性、直接复用/必要差异、路径和保全恢复只在本题3247 scope-checkpoint.md。
 
-本人本次10:14Z只读原机核三原文件、旧Agent binary-unit/keys metadata/hash和保护602-608-637身份/22-80-443保持；原两unit inactive-disabled/MainPID0，无本题PID/runtime父/socket/lock/监听，新拟root不存在。旧3226与3214 root/before/node保全，原25本地PID全无/33422释放；该fresh复核不是新运行或本任恢复成功，未来写前仍由执行者fresh核。
+原PM3247于2026-10-29T10:14Z只读原机核三原文件、旧Agent binary-unit/keys metadata/hash和保护602-608-637身份/22-80-443保持；原两unit inactive-disabled/MainPID0，无本题PID/runtime父/socket/lock/监听，新拟root不存在。旧3226与3214 root/before/node保全，原25本地PID全无/33422释放；该fresh复核不是新运行或本任恢复成功，未来写前仍由执行者fresh核。
 
 3225 native3214-r1仅Save200/Push202后Task0d37734b20b3bd0481c07e9756ea6004/revision2fc94c0011f860dfc155675b28bafde1 failed/upload/0、transferred0/causeunknown；3213父目录失败无remote变更；3191 Go原字节/栈/request已证而实际映像低层abortunknown。四次分列，不补因果或恢复消失PID。旧签署版与原件入口分别取3226 first-checkpoint、3239 first-checkpoint/request-id-source-stop及指定3214短包，不递归历代required-reading。完整不同Willow/产品生命周期仍未交付，不accept/merge。
 
-### 本次 SUP3248 精确一次段与 Worker 独立区间
+### 原 SUP3248 精确一次段与 Worker 独立区间（已消费）
 
 本节保存本题3247 `supervisor-scope-decision.md`/原一次指令`sup3248-native3247-r1-once`及依据3252/3253的29源/原现场签署。当前手动停令优先，仅准原请求安全返回；不得据本节另起未执行步骤。旧sup3240-native3239-r1-once不恢复；原3233已消费、3239草稿未生效。本次原Worker独立三字段如下，PM三字段仍为上方原3247 request，二者不得混用：
 
@@ -62,7 +74,7 @@ PM单写四current冻结prefix和2211/2212，原Worker仅native.mjs/README及末
 
 ## 工作树、版本、读取与权限
 
-PM assigned `/work/xui/.worktrees/pm15-hy2-sudoku-native-2211`，唯一产品 branch `codex/pm15-hy2-sudoku-native-2211`，原基线 `a8d392ae5f24d791ba44f1028b979b8dc8537567`。唯一原Worker assigned `/work/xui/.worktrees/w15-hy2-sudoku-native-2212`，当前detached clean于已交immutable2fbe593c；后续须实取PM明确的新冻结提交，具体SHA在#2211/#2212及下一指令发布。原Worker后续获明确新段时首状态核其本次独立三字段、实际 cwd/detached/HEAD/allowlist、自有 root HOME=/root、CODEX_HOME=/root/.codex 与自有认证、原 daemon/CLI 0.165.0、sol/high never/full、独立持久非空 turn/cwd 列表及 parent `PM15-2211`，区分已核/未核；随后给实际 fetch/read/integrate 版本回执。不得自行换 cwd、用 accepted 树、降级或另起 daemon。
+PM assigned `/work/xui/.worktrees/pm15-hy2-sudoku-native-2211`，唯一产品branch `codex/pm15-hy2-sudoku-native-2211`，原基线a8d392ae与全部成果链保持。唯一原Worker assigned `/work/xui/.worktrees/w15-hy2-sudoku-native-2212`，原已交detached clean212c86b33511e7e0ea3dcc7c308e9f3f0404bf90保为祖先；本次PM只同步四current文档，精确发布/实际Worker文档integrate commit取fresh #2212及本包worker-docs-integration.json。capi继任须独立核本任三区间、自有HOME=/home/capi/CODEX_HOME=/home/capi/.codex/auth、现有daemon/socket、sol/high never/full、真实非fork持久非空turn/cwd列表、paused/未accepted与单写者，实际fetch/read/integrate后回执；不因预置冒本人已读，不另起daemon/branch或补旧模型turn。原root环境/03f冻结及其启动回执保持历史署名边界。
 
 从 assigned `docs/README.md` 走唯一启动链、Worker route、本题任务及 PM15 current。完整适用正文为 PRODUCT 产品/部署/P0/身份/Save-Apply/B-A/TLS/硬边界，CONFIG_FIELDS C16.2/9.1/相关9.2，ARCHITECTURE 本题静态导出/唯一生成/依赖方向，PM15 [static-links](static-links.md#真provider与source) 的 source/身份/资格/URI/错误/页面、[xray-client-json](xray-client-json.md) 的 wire/映射/TLS、[all-clients-export](all-clients-export.md) 的完整组合/页面，以及 PM12 [hostname-binding](../../PM12/workers/hostname-binding.md) 的同 Frozen.Draft+Compiled/显式端点。新 native 增量只由本任务冻结，原 URI 矩阵不据此放宽。GITHUB/WORKFLOW 取实际创建、通信、交付及 Git 操作；交接触发再完整取适用交接节，不递归旧历史。
 
@@ -96,9 +108,9 @@ settings 缺省/null/空对象取固定 Core 的真实默认语义，不以默�
 
 source=applied 只读 immutable revision，saved_draft 原一次 CompileFrozen 且标 unapplied；同次 Frozen.Draft 的入站 ID/advertised_address/TLS.ServerName 配该 Frozen.Compiled 的历史 final/member，不能用当前 Draft/GlobalClient 改写旧认证/stat。当前 GlobalClient 仅原 comparison，当前 Binding、B/A 与所属 Node runtime 的原限制保持；缺旧绑定不借新值。hostname_binding 和 manual 保原明确地址/SNI/公开 port/local SOCKS port；unknown 如实 unknown。F07 native URI=null 不阻止 ZIP，只依同次 artifact，内层原字节；任一选项 blocked/unsupported 全 ZIP=null，mandatory 零整体结果保 cause，无 partial。
 
-## Reference 实读与首接缝
+## Reference 实读与首接缝（原已签来源）
 
-固定 Xray `5ca6f4b7d4dc20a881d4330e498892697627ec0c`/26.7.28：`infra/conf/transport_finalmask.go` 的 Sudoku声明/Build、Mask.Build、loader 及 `transport/internet/finalmask/sudoku/{config.go,conn_udp.go,table.go}` 的完整适用解析/双向构造。固定 3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e`：`internal/sub/json_service.go` 完整 streamData/genHy。本人实读的固定/latest 原文件/hash/diff 在只读 `/work/xui/.local/supervisor-sudoku-native-20261028/reference/`，Worker 必须自己实读并署名采用/必要差异，不能借 PM/旧 Worker 回执。
+固定 Xray `5ca6f4b7d4dc20a881d4330e498892697627ec0c`/26.7.28：`infra/conf/transport_finalmask.go` 的 Sudoku声明/Build、Mask.Build、loader 及 `transport/internet/finalmask/sudoku/{config.go,conn_udp.go,table.go}` 的完整适用解析/双向构造。固定 3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e`：`internal/sub/json_service.go` 完整 streamData/genHy。原PM本人实读的固定/latest 原文件/hash/diff 在只读 `/work/xui/.local/supervisor-sudoku-native-20261028/reference/`，Worker 必须自己实读并署名采用/必要差异，不能借 PM/旧 Worker 回执。
 
 当前 upstream HEAD Xray `229799a7a37a7477560630ef24aac0a1d634f6a7` 与 3x-ui `c621ba9014a6aa21fd7c9ecf45655e44e24ebf13` 已 PM live 核；Xray上述四个所需文件与已读1576e795 latest逐字节一致。Sudoku声明/Build及 conn_udp/table不变，wrapper/innermost API 演进，不升级；3x-ui 新增 server-only filter 去除与 UDPHop 迁移，filter 不是 Sudoku。不移植全局 mask merge、服务器 masquerade、猜 listen 或整客户端默认系统。补充实际 Freedom allow 来源在 PM 本题私人 `pm/reference/freedom.go`，3x-ui dropServerOnlyFinalMasks 来源同目录。
 
@@ -139,7 +151,7 @@ PM 冻结合同/PM15 current 同产品分支发布具体 commit，Worker fetch/r
 
 产品2e7b15e2/冻结d5d5e202/de162867、Acer r4与3125首审按固定版保留；不同Willow r1失败/r2的正常字节/source/ZIP仍受11segfault/8ptrace/10Corestart/8recovery干扰，wrong-PSK因果和整体终验未可靠通过。短25对/同PID-boot/1start、未配置Agent93对和停止态9对均不证明实际Agent组合可靠。
 
-最近唯一首结果/control及最终交清只取本题3226 first-checkpoint和所指native-*、final-control/发布入口；旧3225结果取上方指定3214短包与固定f6e3b5c7，不递归历代required-reading。所有已消费run/Task/控制/unknown及原输入-预期-封存原址保留，不因换任补跑或改原件。
+最近原native3247-r1一次的真实工具/首阶段结果与最终必要只读控制只取本题3247 manual-capi-control及manual-capi-handoff3256对应原服务items/原件；未initial/HTTP/SavePush、212c未产品审验/集成保持。旧3226/3214等仅按上方签署版本复用，不递归历代required-reading，不由新结果补旧cause。所有已消费run/Task/控制/unknown及原输入-预期-封存原址保留，不因换任补跑或改原件。
 
 ## Worker 署名实读、实现与材料记录
 

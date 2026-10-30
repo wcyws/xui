@@ -7,15 +7,13 @@
 
 ## 当前 HY2 Sudoku native 完整能力 #2211
 
-稳定 integrating PM15-2211 已沿本题 `pm-handoff3247/next-pm-result.json` 实际换绑独立 root01a1871f-a4d4-7c01-8018-7d1537801af7，直属稳定 SUPERVISOR 当前 root01a1870f-6569-7013-9628-b3bffe8914b2；旧 PM 准确末 turn 自然 completed/error=null/全queue0、业务交清及精确 archive complete 已 fresh 核，takeover-complete 3251 已报告。assigned/唯一产品 branch 保持。本任三字段只取 fresh [#2211](https://github.com/wcyws/xui/issues/2211) 与本题3247 request.work_interval，完整合同/逐文件逐字段 allowlist 只在[唯一任务](workers/hy2-sudoku-native.md)。
+稳定 integrating PM15-2211 已在 capi 自有环境沿本题唯一结果实际接管，直属稳定 SUPERVISOR 也已迁移 capi；原 PM 准确末 turn 自然 completed/error=null/全 queue0、执行权换绑与精确归档分别核。assigned/唯一产品 branch 保持，实际 thread/回执和原工具证据只取 fresh [#2211](https://github.com/wcyws/xui/issues/2211)、消息箱及本题 `manual-capi-handoff3256/next-pm-result.json`。本任三字段只取该 Issue 与同包 `next-pm-work-interval.json`，完整合同/逐文件逐字段 allowlist 在[唯一任务](workers/hy2-sudoku-native.md)。
 
-用户最新要求“请安全交接, 我手动交接给capi用户”，SUP以`sup3248-manual-capi-safe-return`覆盖原一次段的尚未启动部分；PM手动迁移decision3258已登记，旧账号停止新增业务/构建准备/run、补验收及扩段，不创建继任或accept。原Worker准确末turn01a1873a已自然completed/error=null/全queue0，decision3265将未清原进程明确交PM；PM现唯一管理原上传/暂停调度/原工具的安全收尾，不再唤醒Worker补turn，新capi SUP按原链管理PM/Worker继任，运行归档与业务验收分别取证。
+本段只迁移唯一未 accepted W15-2212，并核原已发请求的剩余安全控制。原 native3247-r1 已正式消费一次，五 Go/TS/SPA/local-init/remote reserve 各一次 status0；原 SCP 自然退出、entry/outer 关闭，原正式工具实测 exit1/SIGTERM 与安全收尾工具 exit0 分列。PM已完成最终必要只读核验：三原文件/备份、keys/保护身份监听保持，本题 PID/runtime/socket/lock/端口全释，新 root/before 保留、node 未创建。没有 initial/HTTP/SavePush，不称恢复或产品成功；精确原件及单写者只取本题3247 `manual-capi-control.md`。迁移不恢复已耗额度，不唤醒旧模型补 release 或重放旧指令。
 
-本次native3247-r1已在停令前正式开始，五Go/TS-SPA/local-init及remote reserve各一次/status0，唯一段已消费。原工具46958/outer-entry与上传SCP的准确在途、真实OS终态和控制交清只取本题3247 `manual-capi-control.md`及原Worker `native3247-r1-source/native3247-r1`，未initial/三文件替换/本题Core-Agent/Controller/test HTTP，不能冒新HTTP结果、观测或恢复通过。PM仍负责未交清控制，不能用active或归档未完阻塞新SUP全部接管；也不能提前签本题全清。已发生材料提交212c86b3/detached保原树，尚未产品审验或集成；原四current/独立Worker区间冻结03f按版本保留，不当迁移后新运行许可。
+Worker 已交 212c 材料及 Acer/r4 首完整证据按原署名保留，尚未本 PM 产品审验或集成；原3238 test500、3225 upload/0、3213无remote变更、3191低层abort各自 unknown 不补因果。十字段/alias/null/实际ASCII-pattern/原值、同 Frozen.Draft+Compiled 端点与历史成员、当前 Binding/B-A/runtime、明确端点及格式零 partial 保持。
 
-原3238 native3226-r1 只证原生初始 Core-Agent、正常 credential/Node PATCH 后唯一 test-ssh HTTP500/INTERNAL_ERROR；未 confirm/fresh test/Save/Push/Task，底层 cause unknown。44源 clean5614/immutable2fbe 与原工具 exit1、真实三文件恢复按3226 first-checkpoint签署版复用；3239 派前关联反证不补旧 cause。本人本次 fresh 只读原机核原文件/keys/保护602-608-637及22/80/443保持，两原 unit inactive-disabled、本题 PID/runtime/监听全释，旧新 root/before/node保全；原25本地PID全无。原 Worker 准确末 turn01a186c2 completed/error=null/全queue0、detached clean2fbe，未 accepted/归档，不重建或补 release。
-
-完整十字段/alias/null/实际ASCII-pattern/原值、同 Frozen.Draft 端点与历史 final/member、当前 Binding/B-A/runtime、明确端点及格式零 partial 保持。可靠不同 Willow 亲验、同产品 PR/review/merge、精确领域/current/catalog/API/Reference 和 Worker/资源收口仍未完。旧3225 upload/0、3213父目录、3191 Go映像低层unknown各保原边界；所有指定树/refs/DB-key/input/expected/seals/run及正常 Agent-Core 原址保全，最终 Docker/LAN/public 目标保持。
+完整不同 Willow 可靠亲验、正常 FinalMask→Save→同 DB-key 重开→Compile→显式 Push/applied→原 Clients Blob/固定 Core 双向与反证、同产品 PR/review/merge、精确领域/current/catalog/API/Reference 和 Worker/资源收口仍未完成。本段迁移及原请求安全核验交清即向 SUP checkpoint 复议，下一业务段须可靠有权 owner 重新明确；无自动新构建/prepare/SCP/run、initial/test/confirm/SavePush、完整 Willow、accept 或 merge。全部指定资源原址保全，最终 Docker/LAN/public 目标保持。
 
 ## 逐入口监测的原导出消费者 #2056
 
