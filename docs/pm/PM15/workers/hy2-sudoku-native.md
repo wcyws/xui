@@ -1,5 +1,21 @@
 # HY2/TLS 单 UDP Sudoku native 完整能力 #2211 / Worker #2212
 
+<!-- PM3304_RESULT_FROZEN_PREFIX_BEGIN -->
+## PM3304 当前到界：正常链原步骤已发生，Agent 接缝重要故障待复议（2026-10-30）
+
+本块为四current最高当前事实。下列3304三区间literal原字节保留，现已满足“首重要故障控制交清后decision”结束条件，原工作/Worker指令均不授权继续业务；旧历史literal、署名及能力目标效力边界保持。PM原thread/sol-max/assigned/唯一branch不变，直属稳定SUPERVISOR 01a18beb-8d36-7563-8b24-438bd62e7d89；唯一Worker仍未accepted。
+
+- 完整独立Acer原input7cec2821/expected10ad1703/seal9423def6形成新normal3304-r2，未冒3296就绪seed。原FinalMask空settings→编辑/Submit/Save X→同DB-key新Controller2010504→2010968及新browser完整回读→Compile→显式Push已发生：POST ID98e3bb1cc110c7dc741eb938adfdf465，Task ed39662ef513fc80741f09c9f609f2bf，revision15377b05c321de3c0ee1ef3e4b4f032f，六阶段原receipt xnode-1793350953618274508/succeeded-applied对应官方Core26.7.28/5ca6f4b及其原hash。
+- 正常Clients原Blob bd004ef04449dbfb90be04328bbc08ca8c95f465181b3748da6eac0260a6fb1e等原独立expected，preview/download同bytes；完整上传3562/返回3575、恢复1060/返回1073均exit0，错PSK exit56/无新marker且原Blob恢复。Save-only Y与applied X、显式manual、Binding blocked、raw/Base64 unsupported-null及同次两Client ZIP原bytes/混合全ZIP-null原件均保留。导出原runtime_unknown未填成功；同期Agent重建限制错PSK反证的单一因果与可靠性结论。
+- 首重要故障原agent.log第6行2026-10-30T09:02:42Z：GetXrayBootID phase=systemd SIGSEGV，CoreBoot2011729:310672491恢复2012830:310673062；随后loaded查询SIGSEGV、恢复2014050:310673706，09:02:56Z恢复install/start失败并owner blocked至结束。这不证明官方Core binary自身崩溃，不补旧500/upload/abort因果。成熟runner未门控异步首错，后续已实际发生；原HTTP Date/mtime分列，不倒填即时截断。机械UI/双向与runner0不作为可靠完整集成或产品验收。
+- r1仅新增多余信任前提真实503/command，ID372950c55000173a16226fd2979befea、工具15335真实exit1，Task/revision0。真实首次provider自动持久confirmed1/version1；changed/legacy才需显式确认。恢复原正常材料是本段普通纠正，原失败/DB-key/source不改；r2工具37664实测exit0不恢复旧两formal许可。
+- Worker实际取得七doc2509a9b3并doc-only1611968f，执行材料648e533d、本人到界署名215f7e3f。准确turn01a18c00自然completed/error=null、全queue0；PM已从原服务核两个工具真实终态并独立核raw/输入/Reference/源码/完整控制。两个Controller及holders/本题PID、CoreBoot PID、FD/33421–33426监听/IPC/lock已交清，停止DB/key读前后hash/mtime无变化、无sidecar。未完整取得历史Chrome/fork逐PID身份保unknown。执行run/prepare与原source snapshot保全，README仅本人结果追加。实际Go build-info仍a8d392ae/modified=false，当前648 cwd/source/SPA-only overlay已记，不推全ambient/传递编译树/工具链身份。
+
+PM已核到界三依据：正常合同/实际来源和本题故障关联支持准确交回；当前Role、原签署、原件、控制与未知分列支持本次收口；续任收益仅至此checkpoint，不能覆盖新故障诊断/返修或第三run。推荐下一有权区间围绕已证Agent系统命令/恢复接缝先做必要最小正常运行环境纠正，再以完整不同Willow独立亲验正常全链；不把短probe冒Willow。一般供给资源/正常按钮授权持续，不再转为重复用户许可。产品PR/review/merge/current/catalog/API/Reference与Worker/资源收口仍未完；PM本段只发布四current、两Issue和原样Worker署名，未集成新runner或合并产品。
+
+原件包：/work/xui/.local/supervisor-sudoku-native-20261028/manual-capi-handoff3256/pm-normal3304-checkpoint.md；精确原请求/Blob/输入核查raw-review.json、实际工具/turn核查Worker-native-result-check.json、final-control-check.json、build-source-check.json及final-publication.json同为pm-normal3304前缀。原source上限2026-11-01T16:00:00Z不延长；SSH原keys、2208/2204/2201树branch、c002锁refs/PM17六refs/old-stack.bundle/CF-DD/指定heads、旧失败/input/expected/DB-key/seals/run继续原址保全。无第三run、Willow、Workeraccept或产品merge。
+<!-- PM3304_RESULT_FROZEN_PREFIX_END -->
+
 <!-- PM3304_FROZEN_PREFIX_BEGIN -->
 ## 当前：SUP3304 首完整正常 Sudoku 集成段
 
@@ -587,3 +603,17 @@ tracked仅native.mjs、README及本署名；唯一私有Controller Go key为inte
 Browser自然关闭/session23985实测exit0，准确owner SIGTERM Controller/session9115实测exit0；所有holders含SSH排空，题内15准确PID无存活/33422及Chrome debug监听释、新root与短temp无进程/短temp空目录保留，无在途工具/request/writer。原controller/DB/key/config/input全bytes-hash-mode-uid-gid-mtime、原Node154/trust127-v2及无WAL/SHM/journal保持；新同DB-key/trust/log/UI/first-error/source/指定资源原址保全。短socket实际随机名字未在Chrome自然cleanup前单列保存，按真实模式预算76bytes且launch成功/最终目录为空记录其限制，不重启补证。
 
 本段实际fetch/read c3252七doc与doc-only2c171cec、PM3296 prefix/e389及原Task全部旧bytes/署名/26e生产与验证源码保持；之后仅本人Task签署，原tools README不动。连续性收益与可靠性据已核来源/新纠正/PMtemp澄清/实际零请求及本次UI结果，今candidate-confirm-独立fresh/control已满足结束条件，三依据失效；immutable checkpoint交直属PM自然返回，不延长普通ack。完整Willow/FinalMask-Save同key重开Compile显式Push-applied原Blob官方Core双向反证、product review-merge/current/catalog/API/Reference/资源余项及静态stamp/a8d-vs7d/旧500-upload-abort unknown仍保持，非Workeraccepted。准确原件取本包worker-ui3296-success-evidence.json、success-final-control.json及checkpoint。
+
+## W15-2212 capi 本人 PM3304 首重要故障及到界署名（2026-10-30）
+
+本人首核currentturn01a18c00-559d-7220-ac57-0675fa36b9f0、准确前turn01a18bc2自然completed/error=null/全queue0，gpt-6.1-sol/high never/full、自有capi HOME/CODEX_HOME/auth、assigned原detached15c3d及唯一PM15-2211 writer/parent保持。本人实际禁GC-maintenance/prune fetch2509a9b34259e25a072a3b73e59c75eff569b549，七doc原hash逐项核取；全文补读98194闭合结果与四current同原字节3d78ce依赖prefix，六共享全版及本人Task原header+全部旧tail/literal/署名逐字保留，doc-only1611968f。独立三区间精确取本包pm-normal3304-worker-interval.json及PM3304，而非PM本任字段。本人完整读run/prepare、原FinalMask/Push/SSH-SFTP-CLI-UDS/Apply/loaded-status实际单元与固定Reference所需单元，fixed来源hash实际自核；未改生产、Core26.7.28/5ca6f4b或依赖。
+
+原封存Acer input7cec2821/expected10ad1703/seal9423def6只只读取得并原字节复制normal3304-input，原件/秘密/DB-key/seals/所有指定资源和旧run保原址，Willow未读。本人新增多余trustSSH前置把新Node首次信任错误预期成409；r1真实UI bodyless test503/command，ID372950c55000173a16226fd2979befea，fixture default127且tool15335/outer实测exit1。无confirm/Save/Push/Task，控制实际关闭、六holders/端口socket释放；本人随后定向实读首次provider/store与immutable停止DB confirmed1/version1，删除仅本turn新增多余材料步骤，恢复原成熟run，保失败目录/source/raw完整。PM已明确接受这项普通材料纠正，changed/legacy确认边界未绕过。
+
+新normal3304-r2/source材料immutable648e533df8f8aa012d4726b480f1254e3cdde2d1、dirty空，工具37664/outer实测exit0。真实原FinalMask合法空settings编辑十字段/alias/原值→Submit/Save X→同DB-key新Controller2010504→2010968及新browser完整回读/原控件→Compile→正常Deployments显式Push Task ed39662ef513fc80741f09c9f609f2bf succeeded/applied，revision15377b05c321de3c0ee1ef3e4b4f032f和原receipt request xnode-1793350953618274508逐字对应。Clients单POST原native preview/Blob bd004ef04449dbfb90be04328bbc08ca8c95f465181b3748da6eac0260a6fb1e，原JSON等独立expected，固定Core实际上传3562/fullreply3575与恢复1060/fullreply1073均exit0；独立错PSK exit56/无新marker，原Blob hash不变。原Save-only Y与applied X、manual显式端点、Binding blocked-null/恢复、raw-Base64 unsupported-null和同次两Client ZIP原bytes/混合全ZIP null已发生并原件保留，全部原响应header/body IDs本人核相等。
+
+但是原agent.log 17:02:42新NODE_TRAFFIC_CYCLE enforcement失败，GetXrayBootID phase=systemd signal:segmentation fault(core dumped)，CoreBoot2011729:310672491恢复2012830:310673062；17:02:44 read loaded Core SIGSEGV，17:02:49再恢复2014050:310673706，随后17:02:56 recovery install失败/owner blocked。这是原命令/Agent接缝故障，不证明官方Core binary自身SIGSEGV，不补旧500/upload/abort因果。Blob runtime原观察unknown保留。成熟runner未门控异步Agent首错，本人仅在工具返回后读到原日志，自动后续步骤已发生；不能倒填成当时截断，也不能凭runner0/机械UI和双向称可靠完整集成或accepted。原HTTP Date、保存mtime与首错时间分列worker-normal3304-actual-timeline.json。
+
+本人已停止后续，无第三run/新测试/生产或材料返修/升级/Willow/accept/merge。当前工具已自然终态；两个Controller exit0、Agent proot exit0、SSH SIGTERM、各直接客户端Core exit0，六holders含SSH排空；实际已取PID/starttime/exe/config和三个原service CoreBoot PIDs均无存活，33421–33426 TCP/UDP/s/cm/lock及本题own进程/FD/Unix监听实核释放。Chrome/debug/全部未观察fork的逐PID身份未完整取得，保unknown，不能由cleanup bool倒填；独立最终own-uid/root profile/cwd/fd/端口扫描无遗留，原输入/seal/refs/objects/gc.log/keys与新DB/raw/source保全。控制取本人worker-normal3304-final-control.json，工具已无在途consumer，不移交活请求。
+
+三依据本次到界：连续性收益已兑现为新独立Acer正常材料/真实原步骤与首重要故障控制闭合；当前配置/版本/owner/原失败边界仍可靠，但异步门控缺口与新接缝错误不支持扩段。本人接受PM3304-first-fault-close，只签署immutable checkpoint/decision交直属PM并自然返回，不等普通ack。下一点为PM独立核原Task/Blob/原Agent故障及实际时间/控制后由有权链决定同任务续任或交接；本段不修/重跑。完整可靠不同Willow、可靠正常集成与最终产品PR-review-merge/current/catalog/API/Reference及Worker/2208-2204-2201/c002/PM17六refs/old-stack.bundle/CF-DD/指定heads资源收口仍未完。

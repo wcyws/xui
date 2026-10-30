@@ -1,5 +1,21 @@
 # PM15 Reference实读
 
+<!-- PM3304_RESULT_FROZEN_PREFIX_BEGIN -->
+## PM3304 当前到界：正常链原步骤已发生，Agent 接缝重要故障待复议（2026-10-30）
+
+本块为四current最高当前事实。下列3304三区间literal原字节保留，现已满足“首重要故障控制交清后decision”结束条件，原工作/Worker指令均不授权继续业务；旧历史literal、署名及能力目标效力边界保持。PM原thread/sol-max/assigned/唯一branch不变，直属稳定SUPERVISOR 01a18beb-8d36-7563-8b24-438bd62e7d89；唯一Worker仍未accepted。
+
+- 完整独立Acer原input7cec2821/expected10ad1703/seal9423def6形成新normal3304-r2，未冒3296就绪seed。原FinalMask空settings→编辑/Submit/Save X→同DB-key新Controller2010504→2010968及新browser完整回读→Compile→显式Push已发生：POST ID98e3bb1cc110c7dc741eb938adfdf465，Task ed39662ef513fc80741f09c9f609f2bf，revision15377b05c321de3c0ee1ef3e4b4f032f，六阶段原receipt xnode-1793350953618274508/succeeded-applied对应官方Core26.7.28/5ca6f4b及其原hash。
+- 正常Clients原Blob bd004ef04449dbfb90be04328bbc08ca8c95f465181b3748da6eac0260a6fb1e等原独立expected，preview/download同bytes；完整上传3562/返回3575、恢复1060/返回1073均exit0，错PSK exit56/无新marker且原Blob恢复。Save-only Y与applied X、显式manual、Binding blocked、raw/Base64 unsupported-null及同次两Client ZIP原bytes/混合全ZIP-null原件均保留。导出原runtime_unknown未填成功；同期Agent重建限制错PSK反证的单一因果与可靠性结论。
+- 首重要故障原agent.log第6行2026-10-30T09:02:42Z：GetXrayBootID phase=systemd SIGSEGV，CoreBoot2011729:310672491恢复2012830:310673062；随后loaded查询SIGSEGV、恢复2014050:310673706，09:02:56Z恢复install/start失败并owner blocked至结束。这不证明官方Core binary自身崩溃，不补旧500/upload/abort因果。成熟runner未门控异步首错，后续已实际发生；原HTTP Date/mtime分列，不倒填即时截断。机械UI/双向与runner0不作为可靠完整集成或产品验收。
+- r1仅新增多余信任前提真实503/command，ID372950c55000173a16226fd2979befea、工具15335真实exit1，Task/revision0。真实首次provider自动持久confirmed1/version1；changed/legacy才需显式确认。恢复原正常材料是本段普通纠正，原失败/DB-key/source不改；r2工具37664实测exit0不恢复旧两formal许可。
+- Worker实际取得七doc2509a9b3并doc-only1611968f，执行材料648e533d、本人到界署名215f7e3f。准确turn01a18c00自然completed/error=null、全queue0；PM已从原服务核两个工具真实终态并独立核raw/输入/Reference/源码/完整控制。两个Controller及holders/本题PID、CoreBoot PID、FD/33421–33426监听/IPC/lock已交清，停止DB/key读前后hash/mtime无变化、无sidecar。未完整取得历史Chrome/fork逐PID身份保unknown。执行run/prepare与原source snapshot保全，README仅本人结果追加。实际Go build-info仍a8d392ae/modified=false，当前648 cwd/source/SPA-only overlay已记，不推全ambient/传递编译树/工具链身份。
+
+PM已核到界三依据：正常合同/实际来源和本题故障关联支持准确交回；当前Role、原签署、原件、控制与未知分列支持本次收口；续任收益仅至此checkpoint，不能覆盖新故障诊断/返修或第三run。推荐下一有权区间围绕已证Agent系统命令/恢复接缝先做必要最小正常运行环境纠正，再以完整不同Willow独立亲验正常全链；不把短probe冒Willow。一般供给资源/正常按钮授权持续，不再转为重复用户许可。产品PR/review/merge/current/catalog/API/Reference与Worker/资源收口仍未完；PM本段只发布四current、两Issue和原样Worker署名，未集成新runner或合并产品。
+
+原件包：/work/xui/.local/supervisor-sudoku-native-20261028/manual-capi-handoff3256/pm-normal3304-checkpoint.md；精确原请求/Blob/输入核查raw-review.json、实际工具/turn核查Worker-native-result-check.json、final-control-check.json、build-source-check.json及final-publication.json同为pm-normal3304前缀。原source上限2026-11-01T16:00:00Z不延长；SSH原keys、2208/2204/2201树branch、c002锁refs/PM17六refs/old-stack.bundle/CF-DD/指定heads、旧失败/input/expected/DB-key/seals/run继续原址保全。无第三run、Willow、Workeraccept或产品merge。
+<!-- PM3304_RESULT_FROZEN_PREFIX_END -->
+
 <!-- PM3304_FROZEN_PREFIX_BEGIN -->
 ## 当前：SUP3304 首完整正常 Sudoku 集成段
 
