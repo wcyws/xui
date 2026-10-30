@@ -6,6 +6,44 @@
 
 正常已有合法HY2/TLS入站，通过原FinalMask控件保存单UDP Sudoku完整有效设置，同DB-key新Controller/browser重开回读、Compile、显式Push/真实applied Task；正常Clients所选来源原Xray native Blob由固定官方Core直接消费并取得真实双向载荷。完整结果含PM不同Willow可靠亲验、唯一产品PR/review/merge、精确领域/current/catalog/API/Reference及Worker/资源收口，不能以初始Core-Agent或交接代替。
 
+### SUP3277 当前唯一新一次首结果段
+
+3277材料checkpoint已由SUP独立核，原只读段到界；当前SUP另明native3274-r1至多一次新formal额度，原native3247-r1已耗一次绝不恢复。当前PM同thread/assigned/唯一branch、gpt-6.1-sol/max never/full有界续任；完整产品/唯一未accepted W15-2212保持。权威取本题包 `supervisor-3277-once-decision.md`、`next-pm-native3277.json` 及钉sha66f的原candidate；candidate文件本身仍保历史，不改原版。
+
+PM本任三字段与fresh [#2211](https://github.com/wcyws/xui/issues/2211) 精确镜像：
+
+```json
+{
+  "scope": "当前capi PM15-2211在原thread/assigned/唯一branch有界续任，依据3277已审212c及51源/单Go返回观察材料管理唯一原capi W15-2212。先明确Worker独立三区间、原assigned/detached/版本/单写者，发布四current和2211/2212并取得实际取版理解；只允许native.mjs恰六处native3247-r1改native3274-r1及必要README/Worker署名，pm3247SafeError和原生产/其余验证代码保持。既有sudo保留实际capi HOME/CODEX_HOME及命令级Git限制访问原资源，不复制认证key或改权限。派前核候选新路径/现场/期限/身份，唯一Worker在全部build/prepare计入的唯一正式命令内执行至首响应并安全返回；PM独立核首结果和完整控制交SUP。",
+  "end_condition": "最小namespace材料与至多一次native3274-r1首结果/control、实际工具outer退出及不可变署名证据经PM独立核后checkpoint交SUP即到界。新formal从唯一命令派发计一次，即使sudo/早期失败亦消费；五Go/TS/SPA/全部prepare均在其内，不先build。首失败unknown停依赖；唯一bodyless test任何响应保存status/header/raw后无条件截断confirm/第二test/SavePush全部后段，结束原请求并核清实际安全控制后只读同Controller原log核唯一同run-PID-POST-path-node及原ID逐字关联。缺失不匹配保unknown，不重试补证。无第二build/run、旧Task重放、完整Willow、Workeraccept或产品merge。",
+  "review_triggers": "本人或Worker理解/版本/命令身份/owner/原材料/六处差量不可靠，需新wrapper/ACL/认证key复制/生产/public wire/第二观察层/依赖/封存或资源权限变化，候选新路径冲突/期限失效、首失败unknown/控制交清困难或反复返修/上下文负担增长时提前decision并按实际已发动作安全交回；普通取版checkpoint不变额外许可，不借未完目标无限续段。"
+}
+```
+
+本人首核：已审51源/返回点与本次六处namespace沿同来源监督有连续性收益；freshPM新turn sol/max/前turncompleted-errornull-queue0、clean9a=remote及明确owner/paused0/nohandoff支撑可靠性，active或未完目标不作依据；只到唯一首结果/完整控制/immutable交SUP，首失败unknown/身份来源不可靠或实质返修即更早decision。
+
+唯一capiWorker01a18abd-d064 fresh最新01a18abd-d096 completed/error=null/fullqueue0、detachedclean7dd、sol/high/paused0/nohandoff。PM据其已有本人源码理解/署名和本次已审材料决定有界续任，Worker必须自己首核三区间/三依据并实取本次四current；不冒已有回执。其独立三字段只取[唯一任务](workers/hy2-sudoku-native.md)、fresh [#2212](https://github.com/wcyws/xui/issues/2212) 与同包 `next-worker-native3277.json`。
+
+### SUP3277 唯一 Worker 新独立区间
+
+```json
+{
+  "scope": "唯一capi W15-2212/#2212在原thread01a18abd-d064、assigned /work/xui/.worktrees/w15-hy2-sudoku-native-2212 detached及唯一产品branch关系内，以原gpt-6.1-sol/high never/full续任SUP3277新一次段，直属PM15-2211当前01a18a94-50cd。先本人核独立三区间/三依据、fresh准确turn/全queue/paused未accepted/config/单写者，实际fetch/read/integrate PM本次冻结四current并首status理解；原未变startup/spec/Reference按本人已核版复用，新适用current完整读取，不重建旧历史或冒旧回执。只改native.mjs恰六处native3247-r1为native3274-r1及必要README/末尾本人署名，pm3247SafeError/原单Go返回点/生产与其他验证源码保持；全部原成果/输入预期/失败保原址。按supervisor-3277-once-decision及钉sha66f候选原版，使用既有sudo保留实际capi HOME/CODEX_HOME与五项命令级Git限制；派前仅只读核实际环境/原资源可读、新local-native3274-root/source、remote /opt/pm15-2211-native3274-r1及唯一同名transient/父链mount权限/keys保护身份监听/三原文件旧units/runtime三对象/端口/期限。可靠后可直接实施并派唯一formal，不等普通取版checkpoint许可；原Tool46958/96488与旧native3247不读控或重跑。",
+  "end_condition": "六处最小namespace材料与至多一次sudo候选包装的node tools/hy2-sudoku-proof/native.mjs .local/hy2-sudoku-native/native3274-r1首真实结果/完整控制、实际native工具和outer退出、本人署名immutable交直属PM后自然返回。新正式命令派发即耗一次，含sudo/早期失败；五Go、TS、SPA、local-init/reserve及全部prepare仅在其内，不先build或另prepare。首build/prepare/服务/HTTP/控制失败unknown即停依赖；唯一bodyless POST test-ssh任何响应先存原status/header/raw后无条件截断confirm/第二test/SavePush/全部后段。退出本次Controller/shared请求、按实际owner/已发变化收清控制后，仅只读原同Controller log核同run-PID-POST-path-node恰一安全记录及原header ID与HTTPheader/JSON request_id逐字等；合法nil/不可见私有code保实际可选边界，不增字段/观测层。原helper不足的完整mtime/dropin/keys/PID-starttime/runtime父socketlock/监听用既有before与正常只读核，未initial不重写未改文件、未知在途不并发恢复。保真实HEAD/dirty/51-source/entry-overlay-control/command-version/binaryhash与实际取得build-info、原tool/outer和首结果；不可取得保unknown不倒填。无第二formal/旧Task/完整Willow/accept/merge。",
+  "review_triggers": "本人理解/实取版本/准确turn全queue/原权限paused/命令环境或唯一writer不可靠，源或六处namespace/同h-w-r-ctx单调用/header返回点不匹配，sudo不能保实际capi环境或原资源权限/期限/新路径现场有冲突，需新wrapper/ACL/认证key复制/额外生产public-wire/context producer/tester/第二观察层/polling/owner/依赖/封存/资源权限；首失败unknown/原请求或控制困难、实质返修或反复重建理解负担时按DELIVERY三依据提前decision交PM，保首原件并按实际已发动作安全交回。旧native3247已耗一次/46958 exit1/96488 exit0及3238-3225-3213-3191独立unknown只复用签署不补因果、不恢复消失PID；新额度不凭未到HTTP或换账号恢复，完整产品和所有指定资源保持。"
+}
+```
+
+PM单写四current冻结prefix和2211/2212；Worker实取版自核后可直接执行六处namespace/native README/本人署名及至多一次formal，无普通checkpoint二次审批。Worker独占本次新native工具/外层/新路径/已发请求直到首结果/control交PM，不并发收同一工具；PM只独立只读审验，必要控制转交须准确交清后单写。原工具46958/96488和旧run不再读控。
+
+原单Go safe projection/同h-w-r-ctx一次返回点、wire/producer/tester/polling/trust/owner/依赖/其余验证源码保持。实际sudo/capi HOME-CODEX_HOME与命令级Git限制、原资源和新路径/完整父链/期限派前只读核，不用formal试错；无wrapper/ACL/key复制。唯一新命令派发即耗，含sudo/早期失败；五Go/TS/SPA及所有prepare在其内。独立就绪seed不消费Acer/Willow expected。唯一test任何响应保存status/header/raw后无条件停confirm/第二test/SavePush/后段；首失败unknown停依赖，先结束原请求/Controller再按实际owner和变化恢复，完整核mtime/dropin/keys/PID-starttime/runtime父-socket-lock/监听。原log同run-PID-POST-path-node唯一安全记录的原ID与HTTPheader/JSON request_id逐字等；nil/不可见私有码保实际可选边界，不增字段/观测层或新HTTP补配。全部新旧root/before/node与原件/指定资源保全。
+
+本段首结果/control/immutable交SUP即到界，无第二formal/生产修复升级/旧Task/完整Willow/accept/merge。完整FinalMask-Save重开Compile显式Push/applied原Blob/固定Core双向反证及产品PR/review/merge和领域/current/catalog/API/Reference/资源余项保持。
+
+### 原3274材料及更早签署版（3277已核到界，原文保历史）
+
+下文按发布9a676179原字节保留，旧“本任/本段/当前”只属对应已结束/已耗区间，不能用作本次或第二次许可；最新权威只取上方SUP3277的PM/Worker区间。
+
 ### SUP3274 当前只读材料区间
 
 SUP 已独立核 3274 迁移 checkpoint，capi SUP/PM/唯一 Worker 实际换绑与原请求安全结果已交清，非产品 accept。当前 PM 在同一 thread/assigned/唯一 branch 以 sol/max never/full 续任本段；唯一 Worker 已到界，自然 completed/error=null/全 queue0，无新业务，也不为取版或补回执唤醒。
