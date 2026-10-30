@@ -1,3 +1,29 @@
+<!-- PM3312_FIRST_RELIABLE_CURRENT_BEGIN -->
+## 当前：首可靠正常原生Acer完整检查点已由PM独核，到本任界交SUP复议（2026-10-30）
+
+PM15-2211当前实际01a18c38-ff97-7df2-a22d-702336fab30d/assigned唯一branch/sol-max never-full，直属稳定SUP01a18c2c-4927-79e3-8a04-6c81c36d6897不变。唯一W15-2212仍归PM：01a18c68-089b-75b0-9d39-95b86cbb1448准确首turn01a18c68-08d2-79e1-81a1-221bcf69ccbc已自然completed/error=null、全queue0、clean detached签署c4f94689cb2baad00ecb864010aa50f41d92dba6；3327首checkpoint及3328终态已PM独核处理。Worker本人结束原区间，执行/控制交清，未accepted/未paused，不为普通ack或归档另醒/扩段。PM原sup3312三字段不变，现首可靠Acer完整checkpoint独审条件已满足，只收本段交SUP复议，不派新业务。
+
+### 本段新实际结果
+
+原Acer input7cec2821/expected10ad1703/seal9423def6、固定官方Core26.7.28/5ca6f4b及64d46afb原binary保持。最小普通材料接通真实原生systemd/SSH-SFTP→CLI→canonical UDS Agent，原127端点/Blob在远端loopback消费。FinalMask十字段/alias/null/有效ASCII-pattern/原值从空settings原控件编辑Submit-Save X，同DB-key新Controller2243402→2243549和新browser完整控件/文档回读Compile，显式Push HTTP9802d2896539dbe8aed6b14f36a83748→Task a79299e8a0b7a3e6dd7bea5f9f6fdb45→revision e8c6fd718e5a6b62639fa9e90b846cbe→receipt xnode-1793359556885885549六阶段succeeded/applied均有原请求结果。
+
+正常Clients所选source一次POST/preview/download原native Blob8666b8129b43d48e00699da9ed7e084c9b7fec35df3f1126f1765428fb6a837e与独立封存expected匹配，URI-null/LF/原bytes保持；真实上传3562回复3575、错PSK唯一字段单改exit56/marker1→1、未改Blob恢复上传1060回复1073/marker1→2。18既有阶段原Agent journal/systemd/Core身份/CLI snapshot独核，Agent35734/Core35854:65594527及active-config268c0866稳定，完整原journal175次complete、无本次重要失败或重建。applied当前真实row为observed_allow，SavedY source/runtime仍unapplied；Save-only Y/applied X、manual显式port、当前Binding blocked/null及恢复、raw/Base64 unsupported-null、同次ZIP两native原bytes和混合全ZIP-null闭合。首次provider正常自动信任，未加503前提、清trust/改seed/直写DB；changed/legacy原UI-fresh观察-CAS再独立fresh合同持续。
+
+### 准确控制、来源与未证边界
+
+r1仅到Push后新材料误把WARN error=匹配ERROR，及时停Blob；其Node runner exit1／外层工具session68994 exit0及全部失败原件保持。r2完整正常主链已证，但Node runner exit1与外层wrapper session36965 exit0分列：首次protected compare1未保存具体差值仍unknown；file入口自身39464误扫完整当场身份unknown；原成熟-c完成0于11:31:59先于PM控制指令，stop/restored空，下载解包0另记，不回填首次/冒runner0。远端七准确PID/root argv及286全FD、原三canonical/keys/fingerprints/保护602-608-637逐meta前后同、服务/端口/IPC-lock-parent清；本地五准确PID无/可读rootFD和监听清、ownUID180补核，预存少数不可读FD与历史Chrome逐PID仍unknown。PM另独核停DB ro-immutable前后hash/mtime不变且无sidecar。
+
+实际执行caf463fb（七doc311c真实fetch-read-doc-only依赖），材料7c489693、原Go/SPA构建9b3a6d1、本人签署c4f94689分列；15必要生产源/原Reference/prepare及原input-expected独核。2598原件逐size/hash核、总seal ee852155c8fd5514c15f319bb46a8c1c687aba68842b83bd4af19b41c9807c54；seal核验不冒全2598内容逐读。Go a8d/modifiedfalse及selected hashes不补全ambient/transitive/toolchain。旧3304真实系统命令SIGSEGV/恢复失败/runtime_unknown/晚读错误和错PSK单因果限制原样保持，不由本次普通原生成功反推原根因或声称生产修复。
+
+PM鲜核1013 refs名字及objects全同、120 worktree注册保持、指定2208/2204/2201/c002原树只读stat，gc.log原hash/mode/uid/gid/mtime保持。全部指定refs/old-stack.bundle/CF-DD/heads、原DB-key/input/expected/seals/source/r1-r2成功失败/remote before-bundle-Core及SSH可达/原keys不清；source原截止2026-11-01T16:00:00Z不延长。生产Node/Agent/Compiler/HTTP/export/Web/依赖未改，没有预定生产返修。
+
+### 到界及下一接续点
+
+PM续任收益已兑现为完整spec/source/input/raw/runtime/control独审，本任结束条件满足，三依据在此失效；本段不accepted Worker、不产品merge、不跑PM Willow。由SUP复议首可靠Acercheckpoint后给下一有界业务区间：不同Willow完整独立亲验及必要普通证明材料allowlist/单写者资源，再处理唯一产品review-merge/current/catalog/API/Reference/Worker资源余项。没有下一授权不自行扩段，不逐按钮或普通服务器步骤让用户技术审批。本次最终当前版本由PM发布给SUP精确取版；Worker末次实际doc依赖只到311c/caf，未冒已读本次终件，不为普通ack唤醒已结束Worker，下一业务前必须实取新精确版。
+
+原件同包pm-normal3312-checkpoint.{md,json}、final-publication.json，及r2-normal-raw-review/runtime-original-review/control-original-review/stopped-db-review、worker-native-result-and-seals-review、final-preservation-and-control-review。以下全部旧literal和Worker原署名字节保持，当前本块最高，不恢复旧许可。
+<!-- PM3312_FIRST_RELIABLE_CURRENT_END -->
+
 <!-- PM3312_R1_GATE_CURRENT_BEGIN -->
 ## 当前：首原生r1门控误匹配已核，唯一Worker在原区间最小纠正后续r2（2026-10-30）
 
@@ -719,3 +745,25 @@ pm3312-native-existing-paths已实际理解并回执：/var/lib/xui/inbox/<本�
 本任普通适配仅run.mjs/prepare.go/README.md/新normal-native.mjs：复用成熟原SPA表单/Save重开Compile/Push/source/Blob/ZIP，复用只读旧native普通inventory/before/systemd恢复函数，不导入/运行其顶层或Go诊断overlay。新prepare unit仅调用原RenderXrayUnit；原Blob与真实marker同远端loopback，三canonical原址before恢复、固定installedCore/新revision inbox普通供给保原址；credential仅运行内存/正常加密保存且capture redact。既有Push、每次good/wrong/restored/Y/source/格式阶段及时读原Agent journal/systemd/Core身份/CLI snapshot，首新重要错误停止依赖。生产/export/Web/Node/Agent/Compiler/HTTP/依赖和历史入口只读未改。新控制/marker Python compile、JS parse、shell quote检查通过，真正正常链尚未运行，旧3304原已发生但可靠性未通过/晚读/错PSK限制不变。
 
 连续性收益是本人刚独核的成熟链与原生owner接缝直接接入一个正常run；当前授权/owner/首次自动信任与changed-legacy CAS/历史source和当前限制/已核未核仍清楚，不反复重建旧历史。必要材料增长只实现原已要求供给/consumer/保护和阶段门控，不扩生产；只续到首可靠Acercheckpoint或重要新故障安全交清控制。理解/owner/语义冲突、实质生产返修/新路径或上下文不可靠提前失效，不无限续任；Willow亲验/终验/merge/current/catalog/API/Reference/资源收口仍留PM后段，source原2026-11-01T16:00:00Z不延长。完整证据定位原包worker-normal3312-successor-{understanding.md,docs-acquisition.json,native-self-check.json,server-fresh.json,material-check.json}，本段不accepted/merge，不动指定保全资源。
+
+
+## W15-2212 capi 本人 PM3312 r1 材料纠正与有界续任（2026-10-30）
+
+本人独核原journal及traffic_runtime.go128-134/291-309：r1 case-insensitive全行ERROR误匹配两条启动WARN的error=，三条真实complete/Core35310:65520946首BootChanged后false；这不是新重要产品故障。准确Node child2202933/status1与outer工具68994/status0分列，r1 SaveX/同key新Controller-browser完整回读Compile/Push succeeded-applied实际保，未进入Blob/正反/Y/格式。原root、before、DB-key、source9b3a6d1与全部失败原件保全；三canonical/keys/保护602-608-637及IPC原址恢复已核，未测Chrome逐PID退出仍unknown，另作实际最终扫查，不据cleanup推OS终态。
+
+PM pm3312-native-gate-minimal-correction已实读、本人fresh元数据仍同首turn/sol-high/queue0并handled3322；明确全新normal3312-r2 local/remote root及r2 unit，撤原status中拟在r1内新attempt的安排，原未执行。唯一severity改为ERROR级别后有空白，真正ERROR、panic/SIGSEGV/恢复失败仍停；不把WARN均当安全。复用本题r1自己已验且源码未变prepare/xnode/Agent/嵌入SPA Controller原bytes，重核本地artifact/生产与prepare源hash、原实际build信息与远端副本hash；不重build/typecheck/Vite、不消费accepted旧私料。首写fresh完整637/父链/服务/端口/keys/三canonical以及r1新供官方Corehash/version；原input/expected/seal、首次自动trust与changed/legacy UI-CAS原合同不变。
+
+本次触发是已隔离的一条自身材料错误。连续性收益在于已核正常链和原生控制接缝只需修该匹配与新私料命名，无需重新调查历史或改生产；可靠性由原WARN/complete日志、源码级别、真实工具/控制和独立原封存来源支持，授权/owner/已核未核未漂移。只续原首可靠完整Acercheckpoint或真实重要产品故障/必要生产路径/语义与上下文矛盾更早安全交回，遇第二次明显材料增长或反复历史重建重新审三依据，不无限纠错滚动。Willow/accepted/merge/产品后段和资源收口仍PM，source截止不延长。原件入口同包worker-normal3312-successor-r1-material-correction.json及PM原pm-normal3312-r1-gate-review.json。
+
+
+## W15-2212 capi 本人 PM3312 首可靠正常原生 Acer checkpoint 到界署名（2026-10-30）
+
+本人独立完成原生正常 Acer 首可靠完整 checkpoint，未 accepted/merge。原 FinalMask 十字段/alias/null/ASCII 原值真实控件 Submit-Save X、同 key 新 Controller/browser 完整回读 Compile、正常显式 Push 六阶段 applied、一次正常 Clients POST/preview/download 原 Blob，固定官方 Core 双向及仅错 PSK/恢复、Save Y/applied X、manual port、Binding blocked/null 和恢复、raw/Base64 null、同次两 Client ZIP 原 bytes/混合全 null 均按封存原件独立断言闭合。
+
+Task a79299e8a0b7a3e6dd7bea5f9f6fdb45 / revision e8c6fd718e5a6b62639fa9e90b846cbe / receipt xnode-1793359556885885549。原 Blob 8666b8129b43d48e00699da9ed7e084c9b7fec35df3f1126f1765428fb6a837e；3562→3575、错 PSK exit56/marker1→1、恢复1060→1073/marker1→2，原 bytes 不变。18 原阶段 Agent35734/Core35854:65594527/active config hash268c0866保持，无重要 Agent 错误；applied row observed_allow，SavedY source/runtime unapplied。
+
+控制独立于产品事实：r2 Node runner1、外层工具 wrapper36965实测0；首 protected compare1 的具体差值 unknown，file 模式自列39464 的完整当场身份 unknown，原失败不覆盖。原成熟 -c 收尾0在11:31:59完成，早于 PM 控制指令，实际 stop/restored 空；下载/解包0另记。远端七准确 PIDs已不存在、全 root argv/FD/IPC/ports清、原三files/keys/保护602-608-637逐meta相同；本地五准确 PID均无，可读 root FD/监听清，补 ownUID180links。先前存在 sshd1347304 等个别不可读FD及未测历史Chrome逐PID仍unknown，不由receipt或cleanup bool补OS退出。原r1 667文件、input/expected/seal/key、r1/r2 remote before/bundle/Core及全部refs/120worktree路径保；source截止不延长。
+
+本任到界：连续性收益已兑现为一个真实正常原生链与控制保全，当前授权/owner/spec/source/原已证未证可靠，但原首 checkpoint 结束条件现在满足，续任依据失效。只完成本人 immutable 签署/seal/decision 交唯一 PM 后自然返回；不为普通 ack、新 Willow/产品/资源段延长。完整不同输入亲验/终验/review-merge/current/catalog/API/Reference/资源后段由 PM 再定区间。
+
+原件在 assigned .local/hy2-sudoku-native/normal3312-r{1,2}及-source 和同包 worker-normal3312-successor-checkpoint.{md,json}/immutable-manifest.json；七doc311c精确实取doc-only caf463fb、材料修正7c489693，实际Go/SPA公开本题构建原bytes/stamp9b3a6d1复用且15生产/prepare源hash同原。旧9c所有历史/全部署名与PM冻结prefix保留，selected hash/Go stamp不冒完整ambient/transitive来源。本人最终decision仅报唯一PM15-2211/01a18c38-ff97，现无活业务/控制writer交接，不联系SUP，source原2026-11-01T16:00:00Z不延长。
