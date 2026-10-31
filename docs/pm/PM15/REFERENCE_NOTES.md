@@ -1,3 +1,13 @@
+## 当前 VLESS #2214：PM3450本人完整必要读验及原策略消费/八件关系
+
+本任capi PM15-2214 `01a19413-59ef-7821-b473-b75fd4e45215` 亲读cd96 Task完整459行/全部署名并核427/395旧tail、唯一startup/完整适用spec与main b3资源原Q&A/index、必要49source及补充实际A/B实体/provider/HTTP/页面和原input消费。35 fixed与本人22:40Z fresh-latest完整必要Reference亲读；latest a4a3dff5/c621ba90/30a33513、fixed26.7.28@5ca6f4b7不升级，shared checkout只读。最新FinalMask/TLS变更不提供XUI负quota含义；本任逐段正文/hash在policy3450/personal-source-reference-read.json，不借前任收据代读。
+
+原八oracle/seal/native全文bytes/payload与setup原两ID映射均私有读，原件不改。原中心A/B=-1未找到含义声明，当前provider显式非负int64/0阻断，首B实际invalid/entity、A调用未到。四native模板不编码quota/Binding/eligible，expected不声明数值；完整允许流量、wrong-only/恢复、Y后X、Binding及native/raw/two-Client-ZIP依赖当前资格，不能借政策blocked/null或新产品输出重造期望。私有plain JSON数值消费与正常lossless页面/HTTP均已取清，仅列现有消费约束、不改adapter或选额度。
+
+实际沿sup3450原result绑定，首次status本地/decision3453送当前稳定SUP；本段无SSH/build/run/fixture/key-cert/产品修改、无W联系派工accept。owner为本PM15私有准备，经SUP明确显式输入来源/语义及八件保全关系；首完整必要语义/依赖与必要发布即到界同任务交回，不自动新尝试。原r3按有效短核据复用不重跑、旧checker/两bytes失败/旧500未知与Agent pattern0范围保真。当前最高完整Task与policy3450/pm-policy-semantics.md/json给出逐件关系/已证未证/下一前提；完整正常九步与最终Docker-LAN公网目标、source截止保持。
+
+### cd96原Reference全部正文/署名保原bytes，以下只具各任当时证据效力
+
 ## 当前 VLESS #2214：PM3446本人实读、别名实际消费与quota反证
 
 本人capi PM01a193c4已完整唯一startup、fb2 Task427行/旧015395行及全部原署名、main b3资源纠正原Q&A/index、适用spec/九行catalog及正常Client合同/source与UI、49必要source和四原proof/两3441私有adapter实际输入/断言。35fixed/本人fresh latest必要完整Reference实际读；21:18Z本人取latest a4a3dff5/c621ba90/30a33513，fixed shared Git对象全bytes同且只读，固定官方26.7.28@5ca6f4b7/binary64d46afb不升级。八PM fixture完整literal/template与全部原payload bytes实读且原seal不变。本人精确正文范围/hash/采用边界在independent3446/personal-startup-source-reference-read.json及reference/manifest.json，旧收据仅定位，不代本人读。

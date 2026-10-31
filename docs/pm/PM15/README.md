@@ -1,5 +1,17 @@
 # PM15 — Reuse, Static Export & Template Repository
 
+## 当前 VLESS #2214：PM3450独立继任已读清政策语义，显式输入及原八件关系待SUP决定
+
+本任capi PM15-2214实际 `01a19413-59ef-7821-b473-b75fd4e45215` 已沿原sup3450唯一result换绑，旧最新对应turn completed/errornull/fullqueue0、旧精确归档独立complete；首次status本地登记，接管decision3453送实际稳定SUP `01a19409-923a-7bf3-8758-53ea1776ed9a`。本人完整startup/cd96 Task459及全部原合同署名/427与395旧tail、必要49source含实际A/B provider/entity/HTTP/UI/私有消费、35本人fixed-freshReference和原八oracle/seal/setup亲读完成。本段只有私有策略语义核验，SSH/build/run/新DB-key-cert/fixture/产品或adapter改动0。
+
+原首B实际PutClientPolicy invalid/entity、NodeA未调用；原两负quota没有必要原文声明的含义，现生产合同为显式非负int64、A0耗尽/B0不可用，provider符合合同。四native模板不编码额度，expected不含具体额度数值，但允许流量、Binding/wrong-only/Y后X/native/raw及两Client-ZIP成功仍受当前资格约束；八原件/seal/setup/失败root与旧r3原址保全，原r3不重跑。owner为本PM15私有fixture/准备，由稳定SUP明确输入来源/语义和八oracle保全关系；当前没有已供合规额度，不选数值/不造替代input、不找PM10/PM04或重开HY2。
+
+本段首完整必要语义/依赖及三doc/原#2214实质发布到界，按DELIVERY三依据同任务交回。下一须SUP明确上述语义/原件关系、另有界段及fresh root写原Task后才能运行；完整三token/typed Document/独立expected/首Save前seal、新正常九步与恢复-current仍未到。唯一原Wdelivered未accepted，仅归PM且本段无联系/派工/accept，非产品交付/PR/accepted。完整九步/后段/最终Docker-LAN公网及source截止不丢。
+
+当前全部合同、原三字段、逐件关系、实读证据及准确接续点取[原Task最高PM3450 current](workers/vless-tcp-sudoku-native.md)和私有policy3450/pm-policy-semantics.md/json；SUP只非秘密短结论/关系/path-sizehash，不读完整八oracle或秘密材料。
+
+### cd96原README全部正文与署名保原bytes，以下为各任当时current
+
 ## 当前 VLESS #2214：PM3446首Client创建已证，负额度合同冲突交回
 
 已按原ClientID把既有两setup接到prepare实际消费的client/zip_client.hy2_auth，落盘六字段完整断言；首Client/CreateClient/Binding成功，第二Client未到。唯一新3446 build前段typecheck/Vite/四Go/固定官方version均0、1472source对9a无diff/五binary同有效r3前段；fixture-init2/外层1，新原错误为PutClientPolicy/invalid/phase entity（prepare138、私有run227）。原八oracle的A/B负quota被私有准备原样交当前非负合同provider，首B实际被拒，A仅源码确认同类不合法而未执行。owner为PM15原private fixture/准备经稳定SUP裁决，生产PM10/PM04验证保持；setup来源/别名遗漏已解除，不重开HY2。

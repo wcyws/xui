@@ -1,5 +1,55 @@
 # VLESS 单 TCP Sudoku 原生导出与正常消费 — #2214
 
+## 当前 PM3450 独立继任：私有策略语义已读清，显式输入与原八件关系交 SUP 决定
+
+本任 capi / PM15-2214 / `01a19413-59ef-7821-b473-b75fd4e45215`，gpt-6.1-sol/max never/full、独立持久非fork、原assigned目录及唯一 `codex/pm15-vless-tcp-sudoku-native-2214`。本人必要startup、基线cd96本Task完整459行/全部原合同署名、fb2完整427行及015完整395行old-tail、适用spec/正常A-B provider/entity/HTTP/Page、49必要source与私有实际producer、固定官方26.7.28及本人22:40Z fresh-latest的35 Reference、原八oracle/seal/setup原两ClientID映射均亲读完后，核原三字段和实际配置/最新对应旧turn/完整queue，沿唯一 `sup3450-pm-next-result.json` 一次finish实际换绑。旧PM最新对应turn completed/error=null、完整queue0；精确归档独立complete，不借或代release、不复用/重归档已闭合轮。首次status只本地登记（message_id=null），接管decision3453已queued到实际稳定SUP `01a19409-923a-7bf3-8758-53ea1776ed9a`。旧3450只由SUP在本任实际绑定后处理；旧Role引用保留其创建时含义，不循环改doc。
+
+本段仅原PM3450后的必要私有政策语义核验，**无build/product run/SSH、新DB-key-cert/fixture、产品或adapter修改**。原唯一W01a192a0仍delivered未accepted、3419/3420已处理，仅归本PM管理；本段不联系/唤醒/创建/派工/accept W，不借PM长期实现绕过它，不PMaccepted/产品PR/review/merge/第二能力。准确owner为本PM15私有fixture/准备；稳定SUP决定输入来源/语义与原八oracle保全关系，不是PM10/PM04生产bug、不找它们或重开HY2。
+
+### 原失败、负值原意与实际消费
+
+corrected3446唯一首准备仍outer1/fixture-init2，准确 `storetraffic.Repository.PutClientPolicy: invalid: client policy input is invalid (phase=entity)`，原prepare138/私有run227。原stderr在 `independent3446/outer-build.stderr`1698bytes/SHA256 `70d5f2b2c1d242b153cc4a4b89e0c61aa4a74ca2ffd1359fc9d4fbdffcc17a20` 保真。当前run44-47原样取封存input.center_policies：NodeA=-1、ClientB=-1、enabled=true，prepare85-90解runtime_rule.policy、137交PutClientPolicy；**首B实际由GlobalClientPolicy.Validate拒绝。NodeA负值违反NodeQuotaPolicy.Validate/合同只为源码确认，其140调用未到。** 原失效input-preparation9311bytes/hash3fc59a7b已私有核其政策与原值相同，未续init或打开失败DB。
+
+原input只声明PM15 owner/未来独立准备、三token与typed Document/独立expected/首Save前seal/source截止，**没有负值含义原文**。必要原Task、八原件和直接声明producer中未发现相容已供额度来源；这一未知不泛指全部历史材料，不把-1猜作无限/default/0/任意大数。main b3 [PM10显式policy合同](../../PM10/workers/explicit-policy-entry.md)89-115及完整适用C23-F01/F03要求调用者显式JSON int64 `0..9223372036854775807`、A0耗尽/B0不可用、无负值无限或default。生产校验符合合同且保持只读。
+
+B以当前policy及同ClientID ledger判断enabled/expiry/额度；缺ledger仅在policy已存在时按0读，GET不建policy，disabled→expired→quota_exhausted原因优先。两Client虽然prepare共用原B参数，实际仍各有独立B行/ledger/Binding。A以显式mode/cycle判断usage>=quota阻断，matched/shared wire也拒负；导出缺A为未知警告、known A0阻断，正A设置本身不证明可信runtime或完整资格。正常UI/HTTP为lossless JSON/BigInt，当前私有producer仍plain JSON.parse/JSON.stringify再交Go int64；未来owner输入必须在该实际消费链保持同一数值，本段不为此选择数值或改adapter/生产域。
+
+### 八oracle、资格与精确bytes的关系
+
+本人私有完整读原八件及seal，全部原bytes/hash不变；逐件路径/sizehash/理由见[本任政策短件](../../../../.local/vless-tcp-sudoku-native/policy3450/pm-policy-semantics.md)及同名JSON。原expected整棵没有quota/policy/eligibility数值字段，四native模板不编码额度/Binding/eligible，全文UTF8两空格/LF bytes已私有核对；**配置bytes不编码额度，不等于原导出/双向消费成功不受资格约束**。原input两负值直接触发policy；两个payload bytes不变，但完整流量/恢复受额度余量和当前运行资格约束，不能据文件长度或新产品输出反算quota/expected。
+
+applied-X与manual-X由原Frozen/member/auth/endpoint、原十字段及独立token关系定bytes，当前Binding-B-A-匹配可信runtime另证资格。Client PATCH保持ClientID/B/ledger/Binding关联；Save-onlyY/currentUUID不Push，current Y的Document/编译或identity不反写历史appliedX，Y后X成功仍须原资格。Binding-disabled原reason不能由A0/B0政策阻断替代，启用前后的成功对照同样有条件。只错Sudoku密码须保持其它资格/身份/TLS/transport/payload，政策失败不冒密码单变量失败、无新marker或原Blob恢复。
+
+native必须exportable且URI-null/standard_uri_unavailable，raw/base64必须unsupported/null及原reason/path，不能换成policy-blocked/null。两正常Client各自合格且共用NodeA/runtime，ZIP各entry逐bytes同本次response artifact；mixed必须first native artifact存在、second raw unsupported absent、整包null，全quota-blocked的null不满足原规则。第二Client的native模板同样不含额度但资格独立；上述八件均不改/不重冻。原seal1483bytes/hashc9a4c21d、setup441bytes/0600/hash0b0ee9c1及原两ClientID映射保真，setup只提供原Auth，不定义额度，不重生或输出值。
+
+### 已证未证、最小决定与同任务接续点
+
+原两setup在3446确实接入client/zip_client.hy2_auth，原五字段+setup六字段已断言，首CreateClient/AssignClientToNode成功、第二Client/ZIP未到。partialDB仅1Node1Credential1Client1Binding，政策/Draft/revision/Task/trust0；失败root/DB-key/cert全保不续。仅原typecheck/Vite/四Go build/固定officialversion0、1472source同9a/五binary同有效r3前段已证，完整三runtime token/typed Document/独立expected/首Save前seal尚无。新Controller/browser/SCP/九步与完整新恢复-current未到。
+
+有效r3按normal3428与SUP3435有效短核据复用不重跑，source9a/1472/fivebinary335645ac/HTTP16/12bytes断点/14语义及完整r3恢复-current保真；identity-y是Client PATCH，原checker/两bytes失败及旧500未知仍保留，Agent初始完整identity+14MainPID/journal、不扩pattern0。前任3446两次纯SSH新root/unit namespace观察最新22:11:08Z不存在/MainPID0/not-found/writer0，零远端product/task/root/unit写或恢复，不冒fullprotected-current或前任零SSH；**本段SSH0**。
+
+当前明确相容的是正常C23-F01/F03调用者显式非负int64输入接口，不是已供额度。原 `pm-independent/input.json#center_policies` 和 `independent3446/run/input-preparation.json#runtime_rule.policy` 是同一非法原值；合同和原setup也无可采用数值。最小解除：SUP明确既有或另行显式供应的NodeA/各ClientB来源、精确path/owner/含义与现有消费数值保真，明确独立runtime输入和原八件/seal保全关系，决定落回原Task。未供则未知/无运行交回；不改原oracle/生产校验，不用旧DB或产品输出反造期望。本段不选额度、不创建替代input。
+
+将来运行还须SUP另定有界同任务区间及fresh run/root/unit写回原Task，原3435/3441/3446失败DB-key-cert-root不能续用；原setup仅按原ID复用，完整三token/typed Document/独立expected及同源build/input/expected须首Save前独立封存。本段不提供下一尝试授权。完整正常九步仍为：FinalMask从{}真实十字段SaveX；同DB-key新Controller/browser全文Document回读Compile；显式Push真实Task/revision六阶段applied及实际Agent/Core身份；单POST完整preview/原Blob；固定官方Core原文件双向exactbytes；只错Sudoku密码无新marker和原Blob恢复；Save-onlyY/currentUUID后appliedX仍双向；历史Frozen/member/endpoint及当前Binding-B-A-runtime资格、显式port/nativeURI-null/rawBase64unsupported-null；两ClientZIP同次原bytes/mixed整包null；同源build/独立封存/完整恢复-current。完整后段与最终Docker/LAN公网目标保持。
+
+本次上下文恢复复用原三依据仅至这份亲读来源→期望关系及必要三doc/原#2214实质发布：立即交接会重复尚未交清的该单一耦合；可靠证据为三字段/实际配置/Role、本人459Task+49source+35Reference+原八件/seal/setup及46保全hash、B实际/A未执行边界与零新增运行；**首完整必要语义/依赖和发布到界即失效，按原Task同任务auto交回稳定SUP，不延展选quota/实现或新尝试**。准确剩余是SUP输入语义/原件关系决定、新有界段和完整产品验证，未accepted也未完整交付。三doc/Issue实际发布及交回控制结果取 `policy3450/highest-current-publication.json`、`final-handoff-control.json`，不先称尚未完成的机械尾已完成。
+
+原所有keys/input-expected/refs-bundles/成功失败r1-r2-r3/3435-3441-3446失败root及DB-key-cert/setup/八oracle原址原owner全保，W禁读改跑PMoracle。source `2026-11-01T16:00:00Z`不延长，到点不新增source/run，无timer/lease/到期删除，稳定SUP/原owner保留恢复。本段无SSH，未来必要已供资源只sup3348-resource-provider.json/instruction authority，必要私有sudo-n--ssh自主、不secretstdout/defaultidentity探测/keychmod/新provider/重复许可。生产nodes/httpapi/root/telemetry/Node-Agent-Compiler/common/migrations/go.mod依赖只读，业务删除问用户；Git写禁gc.auto/maintenance.auto，fetch另禁prune，shared Reference不动。
+
+本任原三字段逐值核 request/result/native首输入，原值如下；本任scope/end_condition/review_triggers不延展：
+
+```json
+{
+  "scope": "作为capi同账号独立持久非fork PM15-2214继任继续原#1403/#2214/#2215完整VLESS单TCP Sudoku native，assigned原PM目录/唯一branch，gpt-6.1-sol/max never/full，仅原PM3450后的必要私有策略语义核验。本任先完整本人startup、最高完整Task全部合同署名、必要spec/provider/原32source及补充Client/UI/四proof/两私有adapter共49必要source、fixed与fresh最新Reference和原八fixture，并核三字段/实际配置/旧PM最新对应turn交权后沿唯一result换绑。限定无build/run/SSH/新DB-key-cert/fixture或产品修改；在新policy3450仅写本人读验和非秘密短结论，核原center_policies A/B原值的声明来源/意图及全部实际消费者、原expected/native/payload/八oracle的约束关系。只按已读原文列已知语义、缺项、准确owner、相容显式非负输入可能来源及最小解除选项；不得猜负数为无限/0/任意大数、选择新数值、改原oracle或生产校验。完整正常九步和最终Docker/LAN公网目标保持，唯一原W仍delivered未accepted，仅本PM管理且本段无新派工。",
+  "end_condition": "本人实际接管后交首份完整必要策略语义/依赖短件md与json：原PutClientPolicy invalid/entity和已证未证保真；原A/B的必要声明与真实消费关系、负值原意有无原文依据、原八oracle各受不受策略值影响及理由、不得改变的原件和可供owner决定的最小显式输入来源/语义/精确路径、下一fresh运行前提与未决项。无原文即明确未知，不用新产品输出反算。首真实重要依赖交清即本段到界并按DELIVERY三依据复议/同任务交回；不自动延展到选quota、适配实现、build/run、第二尝试、W或PMaccepted、产品PR/review/merge或第二能力。三doc最高current/原Issue发布只记录本段必要合同与本人结论，全部旧正文署名保真，不为旧Role元数据循环修改。",
+  "review_triggers": "实际配置/Role/三字段/最新对应turn交权/单写者冲突；完整原spec/source/固定或freshReference/fixture出现反证或需要策略及oracle语义选择；新证明入口、业务删除、新生产或跨owner共享资源、材料增长/历史重建/重复准备假设/上下文可靠性变化按DELIVERY三依据提前复议。未充分理解原语义不得改任何原件或猜业务行为，无充分续任依据优先原同任务交接；不按时长或压缩次数机械换任。原r3不重跑，原3435/3441/3446失败DB-key-cert-root、原setup两值与八oracle、全部keys/refs-bundles/成功失败r1-r2-r3原址保全。source2026-11-01T16:00:00Z不延长，到点不新增source/run，无timer/lease/到期删除；必要已供资源授权不重问。本段无SSH/build/run，生产与W实现材料不修改；W不得读改跑PMoracle。"
+}
+```
+
+本人署名：capi / PM15-2214 / `01a19413-59ef-7821-b473-b75fd4e45215`；只署本任亲读、实际换绑及私有策略结论，不重署前任/W/r3成果。
+
+### cd96完整459行原Task及全部原合同署名逐bytes保留；以下current仅作各任当时创建/结果证据
+
 ## 当前 PM3446：setup实际别名接通，封存额度与 provider 合同冲突交回
 
 本任在全新independent3446/run复用原3441一次生成两setup，按原ClientID确实写入preparation.client.hy2_auth与zip_client.hy2_auth，并在原prepare调用前完整断言两别名六字段。首Client已正常CreateClient/AssignClientToNode；第二Client尚未创建。setup441bytes/0600/hash0b0ee9c1原样，不重生、不输出值，旧失败DB/key/cert/root不续用；原八oracle/X-Y/VLESS/十字段/native/payload/端点/ports全bytes保留。
