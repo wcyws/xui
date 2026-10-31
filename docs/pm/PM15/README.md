@@ -1,3 +1,11 @@
+## 当前：VLESS 单 TCP Sudoku native 首冻结 checkpoint — #2214
+
+唯一 integrating PM15-2214直属稳定SUPERVISOR，原新能力目标与本任区间见 [冻结任务](workers/vless-tcp-sudoku-native.md)。本任只核完整合同/provider-consumer/固定与最新Reference、最小真实TCP双向接缝、精确支持、一个内聚Worker结果及可运行材料、本人不同输入的完整正常验证合同；首checkpoint交SUP即到界复议，当前不创建Worker、不实施或合并产品。
+
+固定官方Core26.7.28已在本题全新本地输入下核RAW none/TLS/TLS Vision双向，以及RAW none只错Sudoku password失败、恢复原文件成功。WS/gRPC/非H3 XHTTP等支持据固定实际调用核定，H3/UDP排除；完整Save→同DB-key新Controller/browser回读Compile→显式Push/applied→Clients原Blob/ZIP→固定Core正常消费尚未执行。PM独立WS/TLS/ASCII输入及expected已先封存；完整用户能力保留，后续实现/独立验收/唯一产品PR与精确catalog、文档及资源收口由SUP明确接续段。
+
+本题角色/cwd/branch/权限、首冻结证据、原source截止与资源owner、三依据及下一接续点只取上述任务及#2214。旧HY2 #2211/#2212已accepted/archive、PR2213已合，以下原全文/有效证明/署名保原字节，只作旧能力证据；其旧“当前”、区间和次数不授权本题，不唤醒旧对象或重跑Acer/Willow。
+
 <!-- PM3334_FINAL_CURRENT_BEGIN -->
 ## 当前：HY2 Sudoku native 已实现并完成 Acer 与独立 Willow 正常产品验证
 

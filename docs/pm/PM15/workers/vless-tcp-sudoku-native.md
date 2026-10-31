@@ -1,0 +1,168 @@
+# VLESS 单 TCP Sudoku 原生导出与正常消费 — #2214
+
+唯一 integrating owner 为 PM15-2214，直属稳定 SUPERVISOR；任务为 [#2214](https://github.com/wcyws/xui/issues/2214)，续 [#1403](https://github.com/wcyws/xui/issues/1403)。本文件是本题冻结合同、Worker 结果及 PM 独立验证的唯一入口。**当前只有首冻结 checkpoint；尚未创建 Worker、实现或验收产品、创建或合并产品 PR。** 旧 HY2 Sudoku #2211/#2212 已 accepted/archive，PR2213 已合，不作为本题 TCP 能力证明或执行许可。
+
+## 本任区间与恢复判断
+
+- `scope`：独立核完整适用 spec、当前 provider/consumer、固定及最新 Reference；最小真实 Core 调用核 TCP 双端；冻结精确支持、输入输出与共享状态、一个内聚 Worker 结果及可运行材料、PM 不同业务输入的完整正常验证合同、依赖与资源 owner；交首冻结 checkpoint。
+- `end_condition`：首冻结 checkpoint 与具体接续点交直属 SUP 即到界，关键前提不成立则更早 decision。后续实现、Worker 派遣及产品验收段须直属 SUP 明确，不能因完整目标未完自行扩段。
+- `review_triggers`：TCP 双向或 transport-security 反证、spec/资格/来源冲突、业务删除、额外生产路径、跨 owner/资源冲突、调查与材料明显增长、多轮试错、反复历史重建或上下文可靠性下降。按 [DELIVERY 的恢复自查](../../../core/DELIVERY.md#上下文恢复自查)复议，无充分三依据则原任务 request-handoff。
+
+创建者原件为 `/work/xui/.local/supervisor-vless-tcp-sudoku-native-20261031/{pm-assignment.md,capability-decision.md,dispatch.json}`，全部已全文读，原件不改。本任 assigned `/work/xui/.worktrees/pm15-vless-tcp-sudoku-native-2214`，唯一 branch `codex/pm15-vless-tcp-sudoku-native-2214`，clean 基线 `b3cb2edbc5731321aa09bbd11b38b6ff6020e5e6`。实际独立持久 thread `01a190a0-12c3-74b2-b445-9da57db0cd9a`，首非空 turn `01a190a0-131d-7c53-8379-a70dc05d4279`，直属 SUP thread `01a19094-b0ab-71d3-837f-45776cbdf6de`；capi 自有 HOME/CODEX_HOME/auth metadata、非 fork、cwd 列表可见、实际 `gpt-6.1-sol/max`、never/full、Git/GitHub/Role 已核，首 status 已登记。默认 PM 配置适于已有成熟方向的合同整合，不用 helper。
+
+本次恢复触发上下文反思；原区间、授权、基线、owner 及下一接续点未变。只续本段整理的三依据：刚核的 TCP 方向、transport 包裹顺序和同 PreparedEndpoint 消费直接决定冻结支持及独立 oracle，立即换任会重复这项必要版本对照；原源码、原输入/结果、清理收据及 live Git 可定向核，已验 Core 接缝与未验正常产品链分明，未混旧 UDP/旧区间前提；本理由只到本文件、封存独立输入与首 checkpoint 发布交 SUP，任何新反证、材料增长或可靠性下降提前失效，不进入实现段。
+
+## 完整目标、价值与适用合同
+
+用户在正常 Xray 的既有合法 VLESS 入站用原 FinalMask 控件设置一个 TCP Sudoku，从 Save、同 DB/key 新 Controller/browser 完整回读、Compile、显式 Push/真实 applied，到 Clients 单 POST 的完整预览和原 Blob，再由固定官方 Xray26.7.28 直接取得真实双向数据。能力免去手写或改造客户端 JSON，同时保持历史来源、当前资格、显式端点和信任边界。完整目标还包括必要接线和材料、PM 不同输入独立亲验、唯一产品 PR/review/merge、领域及精确 catalog/API/Reference 同轮整理、Worker 与资源收口；首接缝和本 checkpoint 不代替这些结果。
+
+启动按 `docs/README → USER_REQUIREMENTS → DELIVERY → PM_INDEX → PM15 current/静态导出职责`，以下适用正文已按完整语义读；只用当前行为合同，不恢复旧 Task 的 Role、路径或阶段许可：
+
+| 合同 | 本题适用章节 |
+|---|---|
+| [PRODUCT](../../../core/PRODUCT.md) | 产品定义；Controller 运行与交付裁决；P0；高级配置与用户身份；中心保存与节点应用；两层流量与限制；Core 扩展边界；TLS；非目标；不可违反的产品边界 |
+| [CONFIG_FIELDS](../../../core/CONFIG_FIELDS.md) | C16.2；9.1 VLESS 与相关 HY2；9.2 Freedom/VLESS 与相关 HY2 |
+| [ARCHITECTURE](../../../core/ARCHITECTURE.md) | 总体框架；代码组织；单一生成路径及本题静态导出；依赖方向/实现风格 |
+| [static-links](static-links.md) | 入口、一次生成与文件；真 provider/source；最终参数与 URI 子集；错误；页面 |
+| [vless-transport-links](vless-transport-links.md) | 复用共享合同；固定 transport 表达；实际 Reference 与最小材料 |
+| [xray-client-json](xray-client-json.md) | 完整 wire、投影及同文件行为；一次来源/native；固定 Reference 与信任 |
+| [all-clients-export](all-clients-export.md) | 完整集合与 ZIP；共享来源、格式、信任；正常页面/API；相关 Reference |
+| [hostname-binding](../../PM12/workers/hostname-binding.md) | 输入输出；真实调用链；同 Frozen 显式端点、证书及正常客户端消费 |
+
+通信/发布按 [GITHUB](../../../core/GITHUB.md) 与 [CODEX_ROLE_WORKFLOW](../../../core/CODEX_ROLE_WORKFLOW.md)。九行 catalog/镜像及直接源码实读凭据在 assigned `.local/vless-tcp-sudoku-native/{catalog-source.json,catalog-mirror-check.json,source-read-receipt.json}`；首次 preflight 的未核项由后续源码及接缝原件补核，原 preflight 不倒改。
+
+## 输入、输出与同一次共享状态
+
+只扩原 `format=xray_json` 的 VLESS 单 TCP Sudoku，仍是一次单 Client、单 Node/inbound 选择，显式 `local_socks_port`；原 `source=applied|saved_draft`、manual/hostname_binding、公开 host/port、TLS SNI/pin/REALITY shortID 等请求不变。没有新 API、DB、格式、身份、来源或页面，没有自动 Save/Push。
+
+实际链为原 HTTP/UI → C24-F09 `ExportStaticSubscription` → 每请求一次 C24-F01 `PrepareEndpoints` → 当前 provider 与同一次私有 `PreparedEndpoint` → C24-F06 原生 JSON → 原 preview/download；ZIP 仍由 C02-F55/C24-F07 消费每个原 F09 结果，C29-F15 展示/下载，C24-F08 只描述原格式。不能为 native 再读 source、Compile 或 Prepare，也不生成标准 URI 后伪装为支持。
+
+- applied 从原 `ReadExportSource` 指针及不可变 revision 的 Frozen/Compiled 读取；saved_draft 用原 `CompileFrozen` 一次事务读 Draft、Bindings、Clients，再编译，不持久化新版本或应用。
+- final/member 来自该 Frozen 编译的稳定 tag/stat 关联；认证使用源中的最终 member。当前 Client 改身份只作 `identity_changed_since_source` 提示，不替换历史 auth。
+- 当前 Binding、中心 Client B、Node A 及原 runtime 观察仍决定 known blocked；不得清 Row/reasons、造成功观察或解除原 blocked。unknown 保原语义。
+- hostname_binding 的 advertised 地址及 SNI 仍取同 Frozen.Draft；manual 仍用明确请求。公开 port/local SOCKS port 不猜，不能用 listen、证书路径、服务端 key 或另一时刻 Draft 造来源。
+
+成功沿原 `encodeXrayClient`：UTF-8/两空格缩进/末尾 LF，文件 `xui-xray-client.json`、`application/json`，仅一个 `127.0.0.1` SOCKS/noauth/udp=true 入站和一个 VLESS proxy 出站。auth、公开 encryption、flow、transport 和公开 security 沿既有投影；仅加入与源相同的 `streamSettings.finalmask.tcp` 单 Sudoku。成功 row 为 exportable，`uri=null`，有准确 `standard_uri_unavailable`（TCP mask 路径）；原 Blob 就是 artifact.content 的字节。
+
+raw/Base64 继续原标准 URI 子集：VLESS FinalMask 不可表达时 unsupported/uri-null/artifact-null，原 `.streamSettings.finalmask` 原因不被 native 放宽。ZIP 包含同次每 Client artifact 原字节，预览、单次响应、下载及解包一致；任何 Client 无 artifact，整包 artifact=null，无 partial ZIP。C24-F01 和 HTTP/root/telemetry/部署生产实现保持原 provider，不增加监测目标；原生产 probe 已可直接消费 F09 applied native artifact，不能用它的新成功替代用户主链。
+
+## 精确支持及排除
+
+前提是当前 VLESS 公开投影原本支持的 protocol/encryption/transport/security/flow/字段组合，并且 finalmask 为**单 TCP Sudoku**。现 typed 控件合法 type 为 `sudoku`；按固定 Core 读取的 settings 保原值，不扩 typed mask 类型集合。固定 Core loader 的大小写处理已读，不据此制造新 UI 规范化。
+
+| transport | security | flow | 当前依据 |
+|---|---|---|---|
+| RAW/tcp | none、TLS、REALITY | 空；TLS/REALITY 可原 `xtls-rprx-vision` | 固定 dial/listen 先 mask 后 security；RAW none、TLS、TLS Vision 已实际双向 |
+| WS | none、TLS | 空 | 固定 WS dial/listen mask 在 TLS 外层；原 WS+REALITY 排除保持；本题实际运行未核 |
+| gRPC | none、TLS、REALITY | 空 | 固定 gRPC dial/listen 经 TCP mask 后接 security；本题实际运行未核 |
+| XHTTP/splithttp | none、TLS、REALITY，限非 H3 | 空 | 固定非 H3 dial/listen 用 TCP mask；本题实际运行未核 |
+
+XHTTP 的 TLS ALPN 恰为单项 `h3` 时，固定 `decideHTTPVersion`/server Listen 走 HTTP/3/UDP，server 明确跳过 TCP mask；**该组合 unsupported/null，原因指向实际 TLS ALPN/非 TCP transport 接缝**。不悄悄丢 TCP mask或改成 UDP，不承诺新 transport/security/Core 版本。其他 transport 的表内支持是固定源码核定，不冒已全矩阵 runtime 证明；后续代表性正常消费及必要受影响检查仍要完成。
+
+原 RAW header/acceptProxyProtocol、WS Host/path 与非 Host header 限制、gRPC serviceName/authority/multiMode、XHTTP mode/effective extra、原本地调优/服务端参数排除均沿当前函数；XHTTP downloadSettings、reverse/testseed、未支持高级 TLS/mTLS/ECH、其他 flow/transport/security 不放行。TLS 显式 SNI、pin/正常 CA、REALITY 公钥/shortID及现 VLESS encryption 公开派生沿原合同，不输出 privateKey/certificate/keyFile、错误信任或服务器全 stream。
+
+其他 TCP mask、多 TCP mask、非空 UDP mask、有效 QUIC Params 及不属于原 VLESS 投影的参数保持精准 unsupported/null。缺省/空值的判断用既有合同，不能清掉已生效配置来得到 artifact；原已交 VLESS/HY2/GECKO/UDP Sudoku 不改。
+
+## Sudoku settings：固定 Core 的实际语义
+
+实际读 `infra/conf/transport_finalmask.go` 的 Sudoku/Build、Mask.Build、loader，以及 `sudoku/{config,conn_tcp,conn_tcp_packed,codec,table}.go` 完整相关实现：
+
+- 十字段为 `password`、`ascii`、`customTable`/`custom_table`、`customTables`/`custom_tables`、`paddingMin`/`padding_min`、`paddingMax`/`padding_max`。原字段 presence、null、string/list/uint32 值逐项保存到 native；不把 canonical 和 alias 合成一个值，不重排列表或写回规范化。
+- Core Build 的 canonical string 空、list 长度0、padding0才用对应 alias；settings 缺省/null 等价 Core 默认对象。uint32 原范围包括 `4294967295`，运行内部概率 clamp/max≥min 不应改 Draft/Compile/native 原值。
+- ASCII 归一化及 entropy custom pattern 的有效选择、八字符/2x/2p/4v 校验等与包内原 `validateSudokuSettings` 一致；ASCII 不使用 entropy custom pattern 的事实保持。密码按原 UTF-8 字节影响 classic 表，不能 URL 解码、trim 或用“规范化密码”。
+- TCP client 写 classic/读 packed，server 读 classic/写 packed；packed 是持续 bit-buffer 的六位分组，classic 有四 hint/byte 和 padding，不是把 UDP 成功换一个 network 字段。Sudoku `Splice=false`，固定 unwrap 不把 Vision 数据绕过 mask。
+
+本题直接调用同包适用的 `validateSudokuSettings` 等已有逻辑，不复制 UDP 校验器、不在 XUI 重写 codec，不添加握手或 mask 认证保证。错误密码实际反证是业务载荷无法通过 classic uplink，不能声称所有方向有独立密码认证。
+
+## 已核 Reference 与实际采用范围
+
+固定 Core 为官方 26.7.28，commit `5ca6f4b7d4dc20a881d4330e498892697627ec0c`；共享 Reference clean detached、固定本地字节与 git 一致，只读未改 checkout。PM 自己核 fresh HEAD，并独立读/比较实际单元：Xray `0afec66085a85191e9dd2a4a6646c7c9a94688d1`，3x-ui `c621ba9014a6aa21fd7c9ecf45655e44e24ebf13`。原件及每单元 hash/取得方式/读范围取 assigned `.local/vless-tcp-sudoku-native/reference/{fresh-heads.json,sources.json}`，不把 SUP 阅读回执当自己的阅读。
+
+| 实际单元 | 采用与版本差异 |
+|---|---|
+| 固定/最新 Sudoku declaration/Build；config/conn/packed/codec/table | declaration/Build 同文；conn_tcp、packed、codec、table 全字节同；wrapper 签名变但双向构造相同。采用固定字段、方向与内部语义，不升级 Core |
+| 固定 TCP dialer/hub、FinalMask manager、MemoryStreamConfig；WS/gRPC/XHTTP相关 dial/listen | 采用固定包裹顺序/非 H3 边界。最新 TCP 改用 `FinalMask.DialTCP/Listen`，不移植新 transport API；WS/gRPC/XHTTP 本题未运行 |
+| 固定 Freedom final rules、TLS leaf pin、Vision unwrap | 已读现有运行条件；本地 marker 需输入中精确 loopback TCP/port allow，TLS pin 与禁止 splice 按既有逻辑，不修改生产私网策略 |
+| 3x-ui 固定 `2730e4d071ae7d05225d44930463fccfa89b630e` 的 streamData/genVless | 只据实际字段/同 stream 层 finalmask 与选中 VLESS outbound 形状；XUI 原公开参数/身份/来源读值优先，不复制全 stream、global merge、猜地址或默认客户端系统 |
+| 3x-ui latest streamData/genVless 与 `dropServerOnlyFinalMasks` | latest 过滤 `filter` mask、调用旧 UDPHop 升级，encryption 改派生调用；本题不采用这些额外路径。helper 已独立 immutable raw 取得并读，未声称整个 latest 框架或派生 helper均已核 |
+
+必要实现最短路径是 F06 的 VLESS native 分派直接复用现 VLESS 共用公开读值/投影及原 encoder；可作必要内部函数提取，但不能复制大段验证、伪造无 mask 的 PreparedEndpoint 去跑 raw，或清 unsupported 状态。普通内部函数安排由 Worker 自主，已有业务 guard/fallback 不删除；删除仍经直属链说明作用、原因、影响后询问用户。
+
+## 最小真实 TCP 接缝原件及限制
+
+全部新增在 assigned `.local/vless-tcp-sudoku-native/`：`tcp-core-seam.py`、`tcp-core-seam.{stdout,stderr}`、`tcp-seam-run-1/` 的六份双方原 config/config-test、各 Core 日志、载荷与 curl 原结果、wrong clone、restore、marker-events、summary、process-cleanup。脚本建立全新 run，不覆盖旧原件；复现使用其源码、官方 Core 和相同输入结构，须放全新 private root，不能重跑覆盖 run-1。
+
+新下载官方包 `core/Xray-linux-64.zip` SHA256 `8195d909f1109b8f3d99eefe401a3c451d7bf4af71f24d3815420f77e5dd2a40`，binary SHA256 `64d46afb80adea1bf97a0d467e83f4a9ac1ebd0995891e84bca3f1a1d1affb1d`，实际 version 为 `Xray26.7.28/5ca6f4b/go1.26.5 linux/amd64`；下载/version/provenance 原件在 `core/`，不使用仅链接或自编译 Core 冒官方包。
+
+一次全新本地双方调用覆盖 RAW none、RAW TLS leaf pin、RAW TLS Vision，使用十字段 entropy/alias、大 uint32 padding 的原输入；三组都实传上传 **65,815 bytes**、返回 **98,072 bytes**，server upload/client download 原 hash 与独立输入一致。RAW none 的唯一错误克隆只给 Sudoku password 追加 `-wrong-only`：curl56/reset、0 bytes、无新 marker；恢复未改原 client 文件再次 exit0/相同双向载荷，原 config 前后 hash相同。六个 config-test exit0只是前置，双向结论来自实际数据。
+
+八个 Core 子进程由本探针显式 SIGTERM 停止，收据逐 PID exit0/stopped=true，不能写成自然 completed；后续 `seam-cleanup-fresh.json` 核原 PID 已不存在、三端口可重新 bind。精确 marker TCP `127.0.0.1/32:35871` 的既有 Freedom allow 在服务器输入中先声明，非运行中注入或全局策略绕过。探针没有 Controller、browser、DB、Save、Push、Task、Agent 或产品 Blob；不证明正常产品或真实 Node recovery，也不借旧 HY2/远端成功。
+
+## 唯一未来 Worker 结果与最小可运行材料
+
+**一个内聚结果**：让正常 Clients 的 VLESS 单 TCP Sudoku native artifact 在同来源/资格合同下可导出、预览、下载、ZIP，并交能从原控件 Save 到固定 Core 双向及必要反证的可运行材料。实现、必要接线、针对共享状态的验证和正常证明材料一起交，不按文件/Function/前后端拆 Worker。当前无 Worker ID/Issue/assigned/turn；后续仅 PM按直属 SUP 明确区间创建、管理自己的唯一 Worker，不唤醒旧对象。
+
+Worker 自己选择并先封存 literal input/expected，代表性 **RAW + TLS（可原 Vision）+ entropy Sudoku**；使用不同 Node/Client/UUID/PSK、端点、载荷和新 DB/key，不读 PM 独立 oracle。必须给出当前 spec/源读范围、实际复用与必要适配、错误前提反证、immutable commit、原成功失败/控制/清理入口及本人署名，不以 PASS/config-test/外层 runner0代替实际结果。
+
+材料路径冻结为新 `tools/vless-tcp-sudoku-proof/`：必要 `prepare.go`、`run.mjs`、`README.md`；真实 Node 控制确需时才增加最小 `normal-native.mjs`，不用空文件或框架。复用已实读的 `tools/hy2-sudoku-proof/prepare.go/run.mjs` 中现有服务建新 fixture、Document wire、原 SPA/browser、SSH/SFTP→CLI→canonical Agent、原 Blob/ZIP/marker/控制收据；原目录及所有旧 input/expected/run只读，适配留本题新目录。依赖、构建 overlay、官方 Core、key、run/input/expected/seals统一在各自 assigned `.local/vless-tcp-sudoku-native/`；源中显式 marker allow、certificate/leaf pin 先于 Save 解析，不改正常 Bundle/Blob，不造 fake Task/applied 或配置 seam 冒正常消费。
+
+## PM 独立不同输入与完整正常验证合同
+
+PM 已在无 Worker、无产品输出前封存自己的 **WS + TLS + ASCII Sudoku**，两 literal Client、历史/当前不同 UUID、显式 port/SNI、Source X/Y和十字段非默认值；与 Worker 拟用 RAW/entropy 输入分开。保管入口为 assigned `.local/vless-tcp-sudoku-native/pm-independent/`：
+
+- `input.json` SHA256 `6b4856bbec3a4af98af87abf2c28beb99b54c564bad0883fab5bafdbabf8cd6c`；`expected.json` SHA256 `4ee2f19b40cb50c165c516c16bd0f5a72ff0017819e9f2d45356b52ca0161266`；`seal.json` SHA256 `c9a4c21d5602e13e4362f198fcfc64bd676812c372ca0726d27094c2df131aa0`。
+- 四份完整独立 native expected-template、upload/expected-download 原 bytes已封存；上传49,431 bytes、返回69,402 bytes，各 hash取seal/expected。期望来自 spec、现 VLESS公开投影/encoder和固定Core，未读取被验输出或旧 fixture。
+- source 已显式限定既有 Freedom 的 loopback TCP/exact marker port allow。新证书路径/key path/独立 leaf DER pin三个runtime token在未来 first Save 前解析到新 run，input/expected 同时独立解析并新封存；typed Document 的零值 wire归一化同样在 UI 前按当前定义完成，不从HTTP/Compile/export回填oracle。当前未建 DB/key、未运行该计划；原封存不覆盖。
+
+PM 在后续获准区间先独立全文审适用 spec、Worker diff/实际复用、材料及输入断言，然后本人用以上不同输入亲跑：
+
+1. 新 Controller/真实嵌入 SPA、新 browser/profile、新 DB/key；正常服务创建 fixture Node/两 Client/Binding/B/A，原 VLESS FinalMask 控件从空 settings 使用/编辑代表性十字段，Submit 后正常 Save X。UI/native生产接口、身份和来源不加测试通道。
+2. 停原 Controller，**同 DB/key** 启动新 PID/新 browser，逐项完整回读 Document，包括 settings presence/null、原 alias/list/大 uint32与transport/security；正常 Compile核最终 tag/users/stream/FinalMask 与独立 expected，不用helper renderer冒回读。
+3. 正常显式 Push，记录真实 POST/Task ID/revision、原六阶段 succeeded/applied、真实 Agent/Core boot/PID/loaded/status及必要原日志。发现重要新错误立即停依赖并保失败；不由“applied”字样补错执行身份，不猜旧故障根因。
+4. 正常 Clients 选择 applied X、hostname_binding、明确公开 port/local SOCKS与pin，单 POST取得完整 preview/原下载 Blob；preview/artifact/Blob bytes及整个 native JSON 与独立 expected一致，row exportable/uri-null。固定官方 Core 对**原 Blob 文件** config-test后实跑上传/返回精确bytes，核双方及同一服务身份，不能先改JSON来成功。
+5. 仅 clone 该 Blob 的 Sudoku password 追加 `-wrong-only`，其 UUID/TLS/SNI/pin/transport/载荷保持；应真实拒绝或不能取得预期载荷且无新marker。恢复原Blob再双向成功并核原文件hash。错误/超时/未知原样记录，不借UUID/TLS失败证明mask。
+6. 正常当前 Client 改成封存 Y UUID、原表单 Save-only Y **不Push**；新 Controller/browser同DB-key回读/Compile Y。分别导出 applied X与saved_draft Y：前者保历史auth/端点/mask，提示identity_changed_since_source；后者为Y当前编译auth/端点/mask。用manual明确X host/port/SNI核原公开输入，再以未改applied X Blob核源仍可消费。
+7. 正常UI禁用当前Binding，applied历史源也必须blocked/URI-null/artifact-null，恢复Binding；必要受影响provider断言核B/A/runtime known blocked不被native提升。raw/Base64各unsupported/null，旧格式仅做本题受影响回归。
+8. 两Client通过原 Add to ZIP/Open Client ZIP正常单POST；逐份完整preview与该响应artifact bytes相等，下载ZIP与同次base64原bytes相等，解包每entry仍是该次原Clientartifact。原all-clients API一次混合xray_json/raw请求：一个native artifact、一个unsupported/null，整包null零partial。
+9. 留完整source/input/expected/key/seal/HTTP/Task/Blob/ZIP/Core/marker/控制与原成功失败，逐进程和资源清理如实记录；PM按完整合同独立验收产品，最终文档/唯一PR/merge/Worker及资源收口另取实际证据。
+
+本题当前只计划这些正常动作，**全部尚未执行**；Source Y、身份/资格、实际产品URI-null/ZIP、WS TLS ASCII双向、真实Node/Agent与产品集成尚未核。源码推导支持和本地Core事实不抹去这些缺口，不全枚举字段/transport/安全/全库矩阵。
+
+## 精确路径、catalog 与唯一产品收口
+
+完整能力原授权只取 assignment；当前 tracked 修改限本文件与 PM15 README最高current，新私料限 assigned `.local/vless-tcp-sudoku-native/`。未来 Worker 的必要子集为：
+
+| 路径 | 本结果的必要用途 |
+|---|---|
+| `internal/controller/export/xray_client.go`、`vless.go`、必要 `vless_transport.go`；必要新 `vless_sudoku_native.go` | 原F06native分派、原VLESS共用公开读取/投影、单TCP Sudoku；不改HY2生产分支 |
+| `xray_client_test.go`、必要 `vless_sudoku_native_test.go`、`static_integration_test.go`、`all_clients_test.go`（同包） | 精确支持/排除、十字段保值、一次来源/历史member/当前blocked、native/URI/ZIP |
+| 新 `tools/vless-tcp-sudoku-proof/` | 本结果可运行的最小正常验证材料与复现说明 |
+| 原export HTTP测试与production probe测试、两export Web组件/测试 | 仅实际受影响且现材料不足时使用assignment所列路径；当前UI已能表达native无URI及原Blob，未发现必须改生产UI理由 |
+| 本任务末尾Worker本人交回段 | 实际实现、版本/材料/结果与签名；PM冻结正文和旧署名不改 |
+
+`hysteria2_sudoku_native.go` 校验只读直接调用；F01、HTTP/root/telemetry/Node/Agent/Compiler/部署生产、migration/go.mod/依赖只读。不新建API、身份或框架；业务删除未获授权，额外直接路径有具体源码证据才沿PM→SUP报最小调整。
+
+PM在同一唯一产品PR维护必要 PM15 README/PLAN/REFERENCE_NOTES、本任务与static-links/xray-client-json/all-clients格式合同；同轮必要消费事实在已授权PM16 README/WEB、PM09 README/node-health-probe及core STATUS/ARCHITECTURE/REFERENCES、原export API_COMMANDS、reference_manifest实际单元，未受影响不改。当前先不把catalog/公共行为宣称为已实现。
+
+| catalog 行 | assignment授权的精确字段与实际收口内容 |
+|---|---|
+| C24-F06/F09 | 仅 `input/output/calls/called_by_or_actor/debug_event/test/paths/active_worker_task/responsibility/state_contract`：单TCP native输入/JSON/URI-null、原一次PreparedEndpoint、历史源与当前blocked、验证与本任务引用 |
+| C24-F02/F04 | 仅真实调用及本题引用：保原标准URI边界，必要共用VLESS读取据最终源码记实际调用，不预写虚构edge |
+| C24-F07/F08/C02-F55/C29-F15 | 仅本题consumer/output/test/task/state：原同次artifact bytes/混合整包null、原native描述与下载；既有调用不凭文案改edge |
+| C24-F01 | read-only；永久owner/合同及原provider链不变 |
+
+CSV与FUNCTION_CONTRACTS镜像同轮一致；function_id/pm/implementation_owner/kind/points及无关cells不改。active_call_edges仅据最终必要真实调用修改，没有变化不写；内部提取不是新增Function/API。永久owner不变，PM单写整合共享文档，通知沿直属链/相关文档取版规则，不私发旧thread、不另开配套docs PR。
+
+## 资源 owner、剩余目标与下一接续点
+
+当前最不确定TCP依赖已本地满足，未登录或写远端；新官方Core、私有接缝、封存PM输入由PM15-2214原址保管。未来PM按现授权安排必要正常Node/Controller资源、fresh核单写者和原SSH keys，优先已供 `154.36.144.141`；原 source 截止 **2026-11-01T16:00:00Z** 不延长，到点停止新增source/run，保留/恢复由稳定SUP/原owner协调。普通已供资源和小材料适配自主择优，不恢复旧次数许可或新timer/lease；Controller/UI最终Docker及LAN/公网目标不因本地开发验证缩小。
+
+全部指定2208/2204/2201与2211/2212树/branch、原DB-key/input/expected/seals/成功失败run、c002锁refs/PM17六refs/old-stack.bundle/CF-DD/指定heads、remote before-root-bundle-Core及SSH原keys，仍由稳定SUP/原owner原址保全；本题不清理、改原件、重跑Acer/Willow或重开旧对象。共享`/work/xui`不回收、Reference checkout不改，fetch保持原禁止gc/maintenance/prune的命令级约束。
+
+依赖目前可准确界定：F01与Draft/身份/观察provider归原owner且只读；格式整合与同一产品未来验收/merge由PM15-2214；唯一未来Worker归PM独管；原共享资源保管归稳定SUP/原owner。本题发现的H3排除在“实际核精确组合”的原授权内，不修改已决产品transport能力；若后续完整spec或实际security出现反证立即带证据复议。
+
+**首冻结checkpoint交SUP即到本任边界，完整能力未交付，不delivered/自accept。** 下一接续点建议为SUP核本合同、Core原件与支持/未核边界后，明确同任务有界“唯一Worker实现接线及首完整正常结果”段及其结束条件；PM再派一个Worker并沿本合同推进，后续PM独立不同输入终验/唯一产品review-merge/catalog/API/Reference/生命周期及资源收口仍须准确保留。若续任三依据不足，优先同任务交接，复用本合同和封存原件，不重建旧历史；本任不自动进入漫长实现段，也不等待普通ack才final。
+
+## 首冻结签署
+
+2026-10-31，PM15-2214本人：本文件为第一份冻结checkpoint，内容来自完整适用spec、现provider-consumer及固定/最新实际源码、上述本地原Core输入/双向/错mask恢复结果。只有文档和新私有材料发生变化。发布commit/Issue评论及checkpoint投递收据取#2214和role-mailbox原记录；没有产品通过、Worker接受或merge结论。
