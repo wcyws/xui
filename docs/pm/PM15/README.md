@@ -1,8 +1,8 @@
-## 当前：VLESS 单 TCP Sudoku 首正常前置失败，原任务较早交回 — #2214/#2215
+## 当前：VLESS 单 TCP Sudoku 同任务接续，SSH 前置最小诊断 — #2214/#2215
 
-唯一integrating PM15-2214/原assigned/产品branch/完整目标保持。原实现7c、同一个W15-2215的两材料修正fa96及新build/seals已交，完整正常产品未交；取 [本题较早交回](workers/vless-tcp-sudoku-native.md#首次正常前置失败与本任较早交回)。现场setup后，08:47:27原UI SSH fresh200/auth+command=true，08:47:28第二次500/INTERNAL_ERROR/request_id a8d533e30debc5e1ef8a297aefb6704c，根因未知；早先poll SSH_AUTH不作此根因。Save/Compile/Push/Task/Blob/ZIP/Core双向/SourceY/正常资格均未执行，cleanup12not_executed/exact=false。
+唯一integrating PM15-2214/原assigned/产品branch/完整目标保持；直属稳定SUP已换绑，本任沿唯一sup3372 result实际接手，旧PM精确归档。当前范围只取 [本题SSH诊断区间](workers/vless-tcp-sudoku-native.md#本任区间与-ssh-前置诊断)，原首冻结及完整VLESS行为不重冻。原实现7c、同一个W15-2215的两材料修正fa96及新build/seals已交，完整正常产品未交。08:47:27原UI SSH fresh200/auth+command=true，08:47:28第二次500/INTERNAL_ERROR/request_id a8d533e30debc5e1ef8a297aefb6704c的typed cause未留存，仍未知；早先poll SSH_AUTH不作此根因。Save/Compile/Push/Task/Blob/ZIP/Core双向/SourceY/正常资格均未执行，cleanup12not_executed/exact=false。
 
-PM读全diff、原HTTP/截图/完整日志、31关键hash及before/恢复：三个原files、九key、四protected PID元数据相同，原Core/Agent inactive0/disabled与canonical runtime/socket/lock/本题端口清；Worker当前自然completed/error=null/完整queue空。原首Worker已精确归档，同任务继任本人249署名保原字节，3369handoff持续且无新结果，不恢复原任、不接受/merge。本任sup3344/3363区间以真实前置反证较早到界，短包交稳定SUP复议下一有界区间/PM接续与永久PM02(C02-F13/C03-F06)/PM03(C05)原provider依赖；完整正常链、PM独立WS、唯一PR-review-merge/catalog-API-Reference/生命周期后段保留。
+原PM的全diff、原HTTP/截图/完整日志、31关键hash及before/恢复审查按e362短包复用，不冒本任重新亲验；原恢复三个files、九key、四protected PID元数据同、服务inactive0/disabled及canonical/端口清只属于原时点。本任独立读SSH完整适用spec/实际provider/固定与最新Reference，先取得新显式fresh请求的真实分支及安全type/code/op/phase/sentinel关联。最小新材料只在本题tools和新私料；生产nodes/httpapi/sshtransport/app/common仍只读，确需修正时据具体错误/最小语义/精确文件一次交SUP明确。原Worker3369同任务handoff由本PM独管唯一接续，不恢复旧任、不另建结果/branch/PR；249本人署名保原字节。当前只做SSH三个固定命令，不因旧runner重做Agent/Core/marker或完整正常链；diagnostic overlay不称正常恢复，首真实原UI/provider恢复checkpoint另核后交SUP复议。完整正常、PM独立WS、唯一PR-review-merge/catalog-API-Reference/生命周期后段保留。
 
 全部原资源/SSHkeys/旧树refs-bundles/DB-key/input-expected/seals/run与source2026-11-01T16:00:00Z保持。失败本地maple-successor-r1和远端/opt/w15-2215-maple-r1保原址，未来须最小新根适配/新不可变源及pre-Save seals；不覆盖失败。Sup3363保全有限核/原错误收据保持，Git触维护写显式禁gc/maintenance、fetch另禁prune。旧HY2 #2211/#2212 accepted/archive、PR2213已合，以下旧全文/证明/署名保原字节，不唤醒旧对象或重跑Acer/Willow。
 
