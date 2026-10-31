@@ -1,12 +1,14 @@
 # PM15 — Reuse, Static Export & Template Repository
 
-## 当前 VLESS 单 TCP Sudoku native #2214：首完整正常 Worker 结果接续（SUP3387）
+## 当前 VLESS 单 TCP Sudoku native #2214：首完整正常 Worker 结果接续（SUP3400）
 
-唯一PM15-2214同账号继任已实际换绑 `01a191a5-c4e9-7070-951d-03ce901913fb`、capi sol/max never/full/assigned原branch，直属稳定SUP `01a1919c-ab89-7691-9abc-6d825f9794ef`，3390 takeover-complete已交。原首冻结/7c实现/fa96两材料修正/249/e4及全部原署名保留；r3 Close/三Run与原PM无插入正常UI两200/真实59022→59036仅证当前SSH前置，旧a8d533 typed cause仍未知，不作故障修复或完整产品证明。
+PM15-2214本任已沿3400唯一result实际接管 `01a19208-3d14-70b1-b6df-8f6b98031281`，capi sol/max never/full/非fork持久/assigned原branch，直属已实际接管SUP `01a19203-16df-71f3-a0ff-8b01e147a7f3`；3403 takeover-complete一次已交，旧对应通知turn自然completed/完整queue空、精确archive complete。原#1403/#2214/#2215完整目标、[本次三字段与完整合同/全部原署名](workers/vless-tcp-sudoku-native.md#本任区间与首完整正常结果)保持，不恢复旧PM区间或旧Worker业务。
 
-当前原完整目标与 [唯一Task三字段/全部有效合同](workers/vless-tcp-sudoku-native.md#本任区间与首完整正常结果) 保持。两任W已实际取版/精确旧archive，原四fixture与five literal预期同；最新W3398仅封存015b3230新根适配的四件source.tar，PM独核全bytes/hash/五处root-unit-gate替换与README，生产/prepare/run未改。其先行只读SSH漏现有sudo包装，原request12:23:47Z为CLI255/stdout0/identity不可访问，typed Controller字段均null；build/setup/首完整正常产品全部未执行。原正常sudo consumer已有且本机sudo-n true成功，未出现需改变原key权限/生产路径/额外授权的证据，现场仍需下一owner正常fresh。本PM原续任理由因新控制错误提前失效，无在途正常链须本人维持，已决定按DELIVERY停止新增并同任务交回稳定SUP；当前PM/W仍原绑定，W3398自然completed/errornull/完整queue空/auto待接，尚无下一W/PM result，不恢复旧业务。接续先取PM normal-successor/pm-safe-return.md与独核JSON，由SUP安排唯一PM续管同Role W3398，复用原source/原封input-expected完成build与现consumer fresh后原Save-回读Compile-Push-原Blob-Core双向/反证/SourceY-资格-URI-ZIP；完整产品目标不缩减。
+本人完整读c284合同/必要spec、真实provider/现实现和四件正常材料、固定/最新Reference；直接复用现一次Frozen/历史member与端点/当前资格、VLESS投影/Sudoku validator/native/原Blob-ZIP。fresh Xray a4a3dff5八单元与bc7c8952逐bytes同，3x-ui/xcrypto最新未变，不升级。原四fixture字节/metadata同，five完整literal从原输入独立构造逐项同，不重冻或轮换。当前唯一W3398仍原01a191e1、clean detached015b/自然completed/errornull/notLoaded/空queue/auto待接，无下一result；PM已核四source/tar81920/a03a28f8，仅五root-unit-gate与README新根，未build/setup/产品。维持最近sol/high的依据是现失败仅漏既有sudo consumer、未见实现/业务判断难点；由本PM独管唯一同Role继任，创建结果及真实接管另核。
 
-首完整正常Worker结果由PM按spec/diff/断言/原件独立核清范围与控制保全后交稳定SUP复议即到界；具体新重要错误提前停依赖交真实必要路径/owner。当前未产品交付/WS终验/PR-review-merge/accepted。原私有provider只取sup3348入口，nodes/httpapi/sshtransport/app/common与Node/Agent/Compiler/部署/migration/依赖生产只读；所有旧本地/remote `/opt/w15-2215-maple-r1`、keys/refs/bundles/DB-key/input-expected/seals/runs及PM八独立oracle原址保留。source2026-11-01T16:00:00Z不延长，到点不新增source/run、由稳定SUP/原owner协调保留恢复，无timer/lease/删除；Git禁gc/maintenance、fetch另禁prune，最终Docker/LAN公网目标保持。
+13:45本PM现sudo consumer必要有限remote inventory成功：拟新根不存在、原Core/Agent inactive0/disabled无dropin、canonical runtime/socket/lock无、34511..14空、官方26.7.28原hash同，三files/九keys/四protectedPID仅当前所测；Worker首写前仍fresh。原CLI255为12:23:47本机漏sudo包装，无Controller/HTTP/domain typed，不改key权限/生产或新增资源；旧a8d533 cause未知，r3 Close/三Run和原UI两200/59022→59036只证SSH前置，不冒故障修复。下一为精确三doc实际取版、原source/fixture同源build与最小本次setup，再首完整Save-新Controller/browser回读Compile-Push/Task/applied-原Blob/官方Core双向/错mask恢复-SourceY/历史当前资格-URI/同次ZIP全部结果。本人独核首结果或具体依赖交稳定SUP即到界；PM不同WS/TLS/ASCII八oracle、最终产品PR/review/merge/accepted保后段。
+
+本人理解/接管与阅读/五预期/source审查/必要fresh原件在assigned `.local/vless-tcp-sudoku-native/normal3400-successor-understanding.md` 和 `normal3400/`，续任三依据/失效点在原Task。唯一私有授权只sup3348入口，nodes/httpapi/sshtransport/app/common、Node/Agent/Compiler/部署/migration/依赖生产只读，具体必要改变一次交SUP/owner；业务删除经链问用户。所有旧树/refs/bundles/DB-key/input-expected/seals/runs/SSHkeys、失败maple-successor-r1和remote `/opt/w15-2215-maple-r1`原址原owner保全，PM八oracleWorker禁读改跑。source2026-11-01T16:00:00Z不延长，到点不新增source/run由稳定SUP/原owner协调保留恢复，无timer/lease/删除；Git写禁gc/maintenance、fetch另禁prune，最终Docker/LAN公网目标保持。
 
 <!-- PM3334_FINAL_CURRENT_BEGIN -->
 ## 当前：HY2 Sudoku native 已实现并完成 Acer 与独立 Willow 正常产品验证

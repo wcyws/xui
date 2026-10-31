@@ -1,4 +1,12 @@
-## 当前 VLESS 单 TCP Sudoku native #2214：PM15-2214 本人实读（2026-10-31，SUP3387）
+## 当前 VLESS 单 TCP Sudoku native #2214：PM15-2214本人实读（SUP3400）
+
+本任01a19208/assigned原branch，全文读c284 Task/全部原署名及适用spec；实际同DB Frozen/历史member/端点与Binding-B-A-runtime、现VLESS公开投影/Sudoku validator/native/一次F09/Blob-ZIP、正常FinalMask UI和四件proof、真实SSH Close/Run/Auth/trust/Handle/common安全映射及必要AgentConfig/Bootstrapper/unit源码均本人读。原四fixture/metadata与从原输入独立构造的five完整literal逐项等于预封期望，DB-key不输出/重冻/轮换。
+
+固定官方26.7.28@5ca6f4b7：十字段声明/Build、config/classic/packed/codec/table完整、RAW/WS/gRPC/TCP-XHTTP mask先TLS/REALITY、精确单h3排除UDP、mask manager/memory/Splice=false-unwrap和leaf pin先验本人实读；八固定源与只读官方checkout逐bytes同。13:40 fresh最新a4a3dff5b20c2faae567b742c172c7b95e75c083八单元与bc7c8952/此前0afec660同，接口包装变化不升级。3x-ui fixed2730e4d/latestc621 streamData/genVless/server-only filter本人读，只取成熟公开投影思路，现XUI更短，不复制全局mask合并、删字段、随机SNI/mux/身份模型。xcrypto实际v0.54.0/latest30a33513四完整diff及Close/NewClient/NewSession/Wait/mux loop本人读，latestquote/banner/channel-id/maxpacket差异不作未知旧500归因或本题升级依据，沿现接线。
+
+本人来源/逐file hash/采用边界取assigned `.local/vless-tcp-sudoku-native/normal3400/normal-source-read.json`、reference/latest-comparison.json及crypto-comparison.json；原五预期/source审查和13:45必要正常sudo有限fresh分别取同normal3400。唯一私有授权只sup3348两文件，正常consumer沿原root sudo/key/trust，不另立authority；这些阅读/source/fresh不证正常产品通过、修复旧500、PM八oracle或accepted。
+
+### 原PM实读署名保留（01a191a5，SUP3387；以下“本人”为原署名者）
 
 本人thread01a191a5、assigned原branch，独立读原5fa2完整合同/全部署名和适用PRODUCT/ARCHITECTURE/CONFIG_FIELDS、静态source/native/ZIP/hostname/SSH语义；实读当前XUI同DB Frozen来源/历史member/当前Binding-B-A-runtime、VLESS公开参数/Sudoku validator/F06-F09/原Blob-ZIP与正常四件材料、实际SSH Close-Run-Handle/安全映射及Agent canonical/Bootstrapper/RenderXrayUnit。原四fixture及five literal预期按完整原值独立核同，未生成或改写期望。
 
