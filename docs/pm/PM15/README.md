@@ -1,14 +1,16 @@
 # PM15 — Reuse, Static Export & Template Repository
 
-## 当前 VLESS #2214：PM3421安全交回，完整normal-r3仍未独核完成
+## 当前 VLESS #2214：PM3428原 r3 完整独核已成，到界交稳定SUP
 
-本任PM15-2214已沿SUP3421唯一result实际接续为`01a192d8`，sol/max never/full/assigned原唯一branch/非fork持久，直属稳定SUP`01a19272`；takeover-complete 3426已实际报告，旧最新对应01a192d6交权/completed与精确archive分列。原完整#1403/#2214/#2215合同/全部署名及[本任三字段/真实交回](workers/vless-tcp-sudoku-native.md#当前-pm3421原-r3-http-已独核完整结论未成安全交回)保持。
+原normal-r3候选的本段独核完整闭合：原HTTP16组/source9a-1472/fivebinary/四fixture-five literal/12份bytes按版复用，本PM补齐14组语义Core-Task/Agent/snapshot/journal、原恢复及一次current只读控制。**这是一条原正常候选的完整独核结论；Worker/PM accepted、PM独立八oracle与产品PR/review/merge仍为后段**。完整结果及[本任三字段/到界反思](workers/vless-tcp-sudoku-native.md#当前-pm3428原-r3-独核完成到界交回)取Task最高current，原完整合同/全部署名保真。
 
-本人已核明source.applied/Task Apply.applied与export runtime.observed_allow同revision的provider/合同映射，原checker7b1b64fe/错误不改；新local HTTP v2通过，Save-read-Compile/真实Task六阶段/单POST完整preview原Blob/历史X-savedY与当前资格/URI/ZIP原件已独核。原fixture-key/fivebinary及原leafpin-only five literal核同；bytes v2断点前12份实际bytes/仅错密码curl56无marker再恢复同原文件核到，随后把15个identityglob混成14组而停。自身重复结构准备错误使原续任依据失效，**完整Core-Task/cleanup及必要current控制没有PM PASS**，原候选也没有新生产反证。只安全交回，不第三版probe/newrun/八oracle/accepted/产品PR-review-merge。
+本任capi PM15-2214实际01a19301、sol/max never/full/assigned原树唯一branch/独立持久非fork，沿唯一sup3428 result实际finish-handoff，旧最新01a19308自然completed/fullqueue空及精确archive独立complete；直属稳定SUP实际01a192e6，takeover-complete3433一次交原队列。原SUP01a19272已归档，不联系旧thread。当前三字段仍创建者sup3428区间，结束条件已达，本任决定同任务交回，由稳定SUP复议下一有界区间，不自动进入后段。
 
-唯一W01a192a0仍delivered3419/runtime_settled3420、clean detachedf38/自然completed/fullqueue空，后续9a/21ec/f38四署名已本人完整读并逐字集成Task；仍按W原署名，不变为PM本人验证。原normal-next-r3完整原件入口和本任已验/未验、两个local失败版本在assigned`.local/vless-tcp-sudoku-native/normal3421/pm-safe-return.md/json`。当前PM队列仍有原W通知，下一SUP/继任须fresh最新对应turn交权或completed，不借首turnrelease；不为普通确认唤醒W，不reuse旧result。
+新独核Task15066491/revision8ff1ff12/boot61628:75911159与实际Core PID-start-exe-argv/官方64d46afb/原配置闭合；identity-y-http为Client PATCH，Core14组按原调用语义匹配。原三canonical全metadata恢复、九keys/四保护PID/服务/runtime/socket/lock/ports/监听owner/root_processes核清；18:07本任唯一sup3348现sudo SSH只读current仍同before，r3原备份/证据/binary/config与失败r2 root/manifest保原，本地三Controller PID无/34510清。两本任审验exit0，没有新source/build/现场run或生产改动。
 
-所有原资源/keys/r2-r1/r3与原eight-oracle seal保全；本任没有SSH/远端或产品run，三Controller现无/local34510空，八oracle seal c9a4c21d同。远端r3清理仅W原测声明待PM核，旧r2证书不代新r3。source2026-11-01T16:00:00Z不延长，生产只读、原sudo唯一authority、正常UI-fresh-CAS及最终Docker/LAN公网目标保持。最新有效路径和本任失效三依据取原Task当前节；稳定SUP决定唯一同任务PM接续。
+本人完整startup/20a全部合同署名/main b3纠正原Q&A/index及必要provider/spec/source/固定最新Reference已读；原3421失败v1/v2及7b1checker保留，复用和本人新增事实分列，见assigned`.local/vless-tcp-sudoku-native/normal3428/pm-r3-independent-review.md/json`与personal-startup-source-reference-read.json。原四W署名仍20a原bytes，不借署名代验。唯一W fresh原01a192a0、clean detachedf38/自然completed/fullqueue空、delivered未accepted；完整审验后3419/3420已由本任handle，不accept、不普通唤醒，接续通知只合入下一必要实质指令。
+
+全部原资源/失败r2-r1-r3/keys/refs/bundles/PM八oracle保全；八oracle仅seal-sizehash c9a4c21d。source2026-11-01T16:00:00Z不延长，由稳定SUP/原owner协调保留恢复，无timer/lease/到期删除；生产只读/正常UI-fresh-CAS/最终Docker-LAN公网目标保持。下一接续点为完整r3短结论及稳定SUP下一区间，当前无新增实质工作。
 
 ### 以下原3e3任期current全文保留为历史（原完整合同/署名不删）
 
