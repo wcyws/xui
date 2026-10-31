@@ -1,3 +1,15 @@
+## 当前 VLESS #2214：PM3446本人实读、别名实际消费与quota反证
+
+本人capi PM01a193c4已完整唯一startup、fb2 Task427行/旧015395行及全部原署名、main b3资源纠正原Q&A/index、适用spec/九行catalog及正常Client合同/source与UI、49必要source和四原proof/两3441私有adapter实际输入/断言。35fixed/本人fresh latest必要完整Reference实际读；21:18Z本人取latest a4a3dff5/c621ba90/30a33513，fixed shared Git对象全bytes同且只读，固定官方26.7.28@5ca6f4b7/binary64d46afb不升级。八PM fixture完整literal/template与全部原payload bytes实读且原seal不变。本人精确正文范围/hash/采用边界在independent3446/personal-startup-source-reference-read.json及reference/manifest.json，旧收据仅定位，不代本人读。
+
+采用原Frozen/member/endpoint与当前Binding-B-A-runtime、同次完整preview/原Blob-ZIP和原Sudoku十字段；保留input/client原native ws与Compiler server websocket区别。三runtime token从原input、expected自身leaf-pin独立解析，预定首Save前独立typedwire/expected封存，本次prepare失败尚未生成完整seal。原r3有效独核复用不重跑，原HTTP16c778、旧checker/两bytes失败与旧500未知范围保留，14语义核据不扩Agent pattern0。
+
+两既有setup已真正接client/zip_client.hy2_auth并完整落盘断言，首Client正常Create/Binding已证、第二Client未创建。唯一build前段0后在PutClientPolicy/invalid/phase entity退出2/外层1：私有run44-47→prepare85-90/137原样消费封存负B，正常GlobalClientPolicy.Validate拒负；NodeA源/合同同样拒负但调用未到。本人补读A/B完整实体、实际policy provider必要正文和PM10 explicit-policy-entry89-115非负/0语义，生产符合合同；owner为原PM-private fixture/准备经SUP裁决。原oracle不改，不猜额度/无限或放宽生产校验。
+
+新反证到界auto交回3450，仅保全/三doc/Issue机械尾。首Save前封存和完整正常九步/恢复-current仍未证；失败3446/run/key/cert/DB、原setup/八oracle与全部旧根/owners保全。当前稳定SUP01a193bb明确下一相容显式策略输入、保全关系与有界fresh根后方可接续；本任不第二build/run/newW/helper/accepted/产品PR-review-merge。完整任务、原source截止及最终Docker/LAN公网目标保持。
+
+### 以下fb2原Reference current及全部署名保原bytes，只具当时证据效力
+
 ## 当前 VLESS #2214：PM3441本人实读与首修正消费边界
 
 本人capi PM01a19382已完成唯一startup、015全部395行合同和全部原署名、main b3资源纠正原Q&A/index、适用spec/九行catalog/direct provider、必要32source及正常GlobalClient/CreateClient/Repository.Create-validateClient/HandleCreateClient与PM04 C01-F11/C09-F01/C02-F26完整源和合同；四原proof及两完整3435私有adapter本人读实际输入/返回/断言。35 fixed/本人fresh latest Reference必要完整单元实际读验，20:00Z取latest a4a3dff5/c621ba90/30a33513；fixed13原件同只读shared Git对象，固定官方26.7.28@5ca6f4b7/binary64d46afb不升级。准确范围/bytes/hash和实际采用理由在independent3441/personal-startup-source-reference-read.json及reference/fresh-reference-provenance.json，原收据只定位，不代本人读。原r3完整有效独核按版采用不重跑，旧checker/bytes失败和旧500未知保留。

@@ -1,5 +1,17 @@
 # PM15 — Reuse, Static Export & Template Repository
 
+## 当前 VLESS #2214：PM3446首Client创建已证，负额度合同冲突交回
+
+已按原ClientID把既有两setup接到prepare实际消费的client/zip_client.hy2_auth，落盘六字段完整断言；首Client/CreateClient/Binding成功，第二Client未到。唯一新3446 build前段typecheck/Vite/四Go/固定官方version均0、1472source对9a无diff/五binary同有效r3前段；fixture-init2/外层1，新原错误为PutClientPolicy/invalid/phase entity（prepare138、私有run227）。原八oracle的A/B负quota被私有准备原样交当前非负合同provider，首B实际被拒，A仅源码确认同类不合法而未执行。owner为PM15原private fixture/准备经稳定SUP裁决，生产PM10/PM04验证保持；setup来源/别名遗漏已解除，不重开HY2。
+
+完整runtime/typed Document/独立expected before-Save封存与正常九步未发生；新partialDB为1Node1Credential1Client1Binding，政策/Draft/revision/Task/trust0。本机产品进程/listener0，远端新root/unit最新纯namespace检查不存在/writer0，零task/product写或恢复，不冒完整protected-current。3446失败DB/key/cert/root、原setup/八oracle/旧3435/3441/r1-r2-r3/refs-bundles/keys与owners全保，原r3按有效核据复用不重跑。
+
+完整本人startup/fb2 Task427及旧015395行全部署名、49source/35本人fixed-freshReference/八原fixture后实际sup3446 finish并takeover3449报当前稳定SUP01a193bb。新fixture/provider反证已触发原区间到界，auto交回3450，仅三doc/Issue机械尾；下一由SUP明确相容显式策略输入/八oracle关系/owner和新的有界区间/fresh根，不猜无限/0/大数、不改oracle或生产校验、不续失败DB/key/cert、不第二build/run。原W01a192a0 delivered未accepted，3419/3420不重handle/普通唤醒，新W/helper/branch/PR/accepted均未做。完整九步/后段/最终Docker-LAN公网目标、原source截止保持。
+
+唯一当前完整合同/本任结果与接续点取[原Task最高PM3446 current](workers/vless-tcp-sudoku-native.md)和independent3446/pm-first-independent-dependency.md/json；SUP只短结论/合同/sizehash，W禁读PM八oracle。
+
+### 以下fb2原current/合同/全部署名保留原bytes，仅作当时创建与结果证据
+
 ## 当前 VLESS #2214：PM3441 setup来源已解决，实际消费遗漏已交回
 
 sup3441已明确两个HY2Auth的私有随机setup来源；本任实际接管后用OS CSPRNG各生成一次独立64hex、原稳定ID映射、0600保管，不重生且值不入日志/Git/GitHub。首修正私有build的typecheck/Vite/四Go build/固定官方26.7.28版本命令均0，1472source字节同原9a、五binary同335645ac-r3；fixture-init仍exit2/外层1，原错误为CLIENT_REPO_CREATE/invalid/phase=entity。准确原因是本任私有adapter只给preparation.clients[]加入Auth，而原prepare只消费client/zip_client，两实际别名仍缺Auth；来源前提已解除，生产六字段校验正确，此为本任私有接线遗漏。

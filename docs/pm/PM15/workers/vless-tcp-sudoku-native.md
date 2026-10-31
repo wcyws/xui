@@ -1,5 +1,37 @@
 # VLESS 单 TCP Sudoku 原生导出与正常消费 — #2214
 
+## 当前 PM3446：setup实际别名接通，封存额度与 provider 合同冲突交回
+
+本任在全新independent3446/run复用原3441一次生成两setup，按原ClientID确实写入preparation.client.hy2_auth与zip_client.hy2_auth，并在原prepare调用前完整断言两别名六字段。首Client已正常CreateClient/AssignClientToNode；第二Client尚未创建。setup441bytes/0600/hash0b0ee9c1原样，不重生、不输出值，旧失败DB/key/cert/root不续用；原八oracle/X-Y/VLESS/十字段/native/payload/端点/ports全bytes保留。
+
+本次唯一corrected build的typecheck/Vite/四Go build/固定官方26.7.28版本命令均0，1472运行source对9a无diff，五binary逐bytes同旧3441有效r3前段；随后fixture-init2/外层1。准确原错误为storetraffic.Repository.PutClientPolicy: invalid: client policy input is invalid (phase=entity)，原prepare.go138、本任私有run.mjs227；原stderr1698bytes/hash70d5f2b2保留。完整before-Save build seal未生成，前段不代完整用户终验。
+
+实际新断点：私有run.mjs44-47将封存input.center_policies的ClientB/NodeA负quota原样放入runtime_rule.policy，prepare.go85-90解读并于137交正常PutClientPolicy；GlobalClientPolicy.Validate明确quota不可负，provider54-55按entity拒绝。NodeA负值由NodeQuotaPolicy.Validate与provider合同确认同样不合法，但其140调用未到，不能称实际NodeA失败。PM10 explicit-policy-entry.md102-109规定显式非负int64额度，A0耗尽/B0不可用。生产验证符合合同，责任为PM15原私有fixture/准备与稳定SUP；PM10/PM04 provider保持只读，setup来源和Auth别名遗漏已解除，HY2已accepted不重开。
+
+最小解除条件：稳定SUP与原private fixture owner先明确原封存策略如何形成符合现有A/B合同的显式输入，以及与八oracle保全的关系和owner，决定落回原Task。本任不将负值猜作无限、0或任意大数，不改原八oracle、生产默认/校验或直写DB；下一须由SUP明确新有界同任务区间及fresh run/root/unit，失败3446/run不得重init/续DB或覆盖key/cert。既有两setup只按原ID复用。
+
+此前续任三依据到此失效：唯一首修正结果已出现真实原fixture/provider反证，下一依赖新的策略语义裁决，不能以已找到原因继续第二尝试。已按DELIVERY登记同任务auto交回3450给稳定SUP，停新增，仅三doc/原Issue发布机械尾后自然final；不自动第二build/run、W/PMaccepted、产品PR/review/merge或第二能力。准确原错误、已证未证、owner和解除条件见[本任短件](../../../../.local/vless-tcp-sudoku-native/independent3446/pm-first-independent-dependency.md)及同名JSON；私有完整metadata/原错误在dependency-preservation-control.json、outer-build.json/stderr和run/fixture-init.json，SUP只短结果/合同/sizehash，不读秘密或八oracle正文。
+
+本任capi/PM15-2214实际01a193c4-e48d-7980-91bb-27de40a34ff3，sol/max never/full、独立持久非fork，assigned原PM树/唯一codex/pm15-vless-tcp-sudoku-native-2214、起始HEAD fb2ced5e。直属稳定SUP当前01a193bb-678b-76c0-8605-cf2989d8b7da。本人完整startup、fb2 Task全部427行及原015全部395行和全部署名、必要spec-provider/49source含ClientUI/35fixed与本人21:18Zfresh最新Reference/八原fixture实际全文读后，沿唯一sup3446 result实际finish；旧PM对应最新51d4 completed/errornull/fullqueue空，archive独立，不代release或reuse旧轮。takeover-complete3449仅实际换绑后报SUP。本人读取、三字段及控制证据在independent3446/personal-startup-source-reference-read.json/prebinding-final-gate.json/finish-handoff.json；失败后仅补相应A/B实体/provider与既有quota合同正文。
+
+新partialDB为1Node/1Credential/1Client/1Binding，政策/Draft/revision/Task/trust0；新DB-key/cert/DB/原错误及完整失败根保全。本机产品进程0、42547listener0；仅sup3348原authority下纯SSH namespace观察，最新远端精确新root/unit不存在、MainPID0/not-found/writer0，无task/root/unit/product写入、SSHkey正文/SCP/运行恢复，不冒完整protected-current。全部旧3435/3441失败根、已生成setup、原r1-r2-r3/refs-bundles/keys/八oracle及原owners保留。
+
+原r3/source9a1472/fivebinary335645ac按normal3428及SUP有效核据复用不重跑，HTTP16c778/exit0与旧12bytes断点/旧checker两bytes失败保持范围；14 Core-Task/Agent/snapshot/journal和完整r3恢复-current有效，Agent仅初始完整identity加14MainPID/unitjournal，不扩pattern0。固定官方26.7.28@5ca6f4b7/binary64d46afb不升级，shared Reference只读。唯一原W01a192a0归本PM，delivered未accepted，3419/3420不重handle/普通唤醒；稳定接续通知只合入下一必要实质W指令。
+
+完整九步仍未亲验：真实嵌入SPA从{}十字段SaveX；同DB-key新Controller/browser全文Document回读Compile；显式Push真实Task/revision六阶段applied及实际Agent/Core；单POST完整preview/原Blob；固定官方Core原文件双向exactbytes；仅错Sudoku password失败无新marker及原Blob恢复；YUUID+Save-onlyY不Push、新Controller回读CompileY但历史appliedX仍双向/identity_changed；历史Frozen/member/endpoint与当前Binding-B-A-runtime资格、manual/hostname显式port/nativeURI-null/rawBase64unsupportednull；两ClientZIP同次原bytes/mixed整包null、完整同源独立input/expected before-Save封存和完整恢复-current。完整后段与最终Docker/LAN公网目标保持。
+
+唯一SSH authority仍sup3348-resource-provider.json/instruction，必要原sudo-n consumer自主；changed/legacy只正常UI fresh观察-CAS-独立fresh，不清trust/改seed/直写DB。生产依赖只读，业务删除沿直属链问用户。source2026-11-01T16:00:00Z不延长，到点不新增source/run，稳定SUP/原owner保留恢复，无timer/lease/到期删除。Git写禁gc.auto/maintenance.auto，fetch另禁prune，不动gc.log/shared Reference。
+
+本任原三字段逐字取sup3446-pm-next-work-interval.json，与request/result/native首输入一致：
+
+- `scope`：以capi同账号独立持久非fork PM15-2214继任接续原#1403/#2214/#2215完整VLESS单TCP Sudoku native，gpt-6.1-sol/max never/full，assigned /work/xui/.worktrees/pm15-vless-tcp-sudoku-native-2214及唯一branch codex/pm15-vless-tcp-sudoku-native-2214，直属稳定SUP01a193bb-678b-76c0-8605-cf2989d8b7da。本人完整startup/最高fb2 Task全部427行及全部原署名、完整必要spec-provider-32source和本题fixed/fresh最新Reference、原三字段与旧PM最新对应交权核后，沿sup3446-pm-next唯一result实际绑定。原r3/source9a1472/fivebinary335645ac按有效版复用不重跑；独管原W不新W/helper。仅在SUP明确全新independent3446/run及对应remote root/unit中，复用independent3441一次生成的原两setup值，按原ClientID接入preparation.client.hy2_auth和zip_client.hy2_auth并经原prepare/CreateClient，不重生setup、不续旧partialDB-key/cert、不改八oracle或生产默认校验。新DB-key/cert、runtime输入期望各自独立封存和同源build后，本人完成原预封不同WS/TLS/ASCII首个本次修正完整正常亲验；重要新证明入口或实质扩大先按owner判断交SUP。
+- `end_condition`：交稳定SUP本次首个修正完整正常独立结果：真实FinalMask从空settings十字段SaveX，同DB-key新Controller/browser全文Document回读Compile，显式Push真实Task/revision六阶段applied及实际Agent/Core身份，单POST完整preview/原Blob，固定官方26.7.28 Core原文件双向exactbytes，只错Sudoku密码失败无新marker及原Blob恢复，Save-onlyY/currentUUID后历史appliedX仍双向，历史Frozen/member/endpoint与当前Binding-B-A-runtime资格，显式port/nativeURI-null/rawBase64unsupported-null，两ClientZIP同次原bytes及mixed整包null，同源build及完整恢复-current；或真实重要依赖的原错误、已证未证、准确owner、最小语义、必要精确路径和解除条件已交清，即本任到界复议。仅一个本次修正结果，不自动额外新尝试、Worker/PMaccepted、产品PR/review/merge或第二能力；完整后段与最终Docker/LAN公网目标保持。
+- `review_triggers`：实际Role/model/三字段/最新对应turn交权或单写者冲突，完整spec-source-原fixture或历史身份当前资格反证，业务删除、新生产或跨owner共享资源；准备材料增长、重复结构假设、重要新证明入口、历史重建、多轮失败恢复或上下文可靠性变化按DELIVERY三依据提前复议，无充分依据同任务交回，不按时长/压缩次数机械换任。既有setup仅按原ID消费，不重新生成、不从旧key或产品输出派生、不续旧partialDB，不改原八oracle/VLESS身份/X-Y/十字段/native模板/payload/生产默认校验，不重开HY2。已供资源必要sudo consumer自主，不追旧500/改原key权限/新provider/重复资源许可。source2026-11-01T16:00:00Z不延长，到点不新增source/run，稳定SUP/原owner协调保留恢复，无timer/lease/到期删除；全部旧树refs-bundles/DB-key/input-expected/seals/SSHkeys/成功失败r1-r2-r3及independent3435/3441失败根、已生成setup、八oracle原址原owner全保。
+
+本人署名：capi / PM15-2214 / 01a193c4-e48d-7980-91bb-27de40a34ff3；只署本任实读、绑定、唯一首准备结果与准确交回，不重署原W或r3结果。
+
+### 以下fb2全部427行原Task与所有署名保原bytes；PM3441无Auth断点只为其当时结果，本任已越过首Client创建
+
 ## 当前 PM3441：显式setup已生成，首修正实际消费遗漏交回
 
 sup3441仅解除两个HY2Auth的显式私有setup来源前提；本任实际接管后以OS CSPRNG/Python secrets.token_hex(32)各生成一次独立64hex，按原稳定Client ID映射，新0600 setup-identities.json（441bytes/hash0b0ee9c1）保管，不重生、不stdout/日志/Git/GitHub、不由旧key/未知credential/VLESS或产品输出派生。原八oracle及X/Y/十字段/native/payload/端点/原ports全bytes不变，旧3435失败partialDB/key/cert/root未覆盖。
