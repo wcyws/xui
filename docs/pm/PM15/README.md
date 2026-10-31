@@ -1,10 +1,10 @@
-## 当前：VLESS 单 TCP Sudoku 同任务接续，SSH 前置最小诊断 — #2214/#2215
+## 当前：VLESS 单 TCP Sudoku SSH段到依赖交清，当前正常前置亲验 — #2214/#2215
 
-唯一integrating PM15-2214/原assigned/产品branch/完整目标保持；直属稳定SUP已换绑，本任沿唯一sup3372 result实际接手，旧PM精确归档。当前范围只取 [本题SSH诊断区间](workers/vless-tcp-sudoku-native.md#本任区间与-ssh-前置诊断)，原首冻结及完整VLESS行为不重冻。原实现7c、同一个W15-2215的两材料修正fa96及新build/seals已交，完整正常产品未交。08:47:27原UI SSH fresh200/auth+command=true，08:47:28第二次500/INTERNAL_ERROR/request_id a8d533e30debc5e1ef8a297aefb6704c的typed cause未留存，仍未知；早先poll SSH_AUTH不作此根因。Save/Compile/Push/Task/Blob/ZIP/Core双向/SourceY/正常资格均未执行，cleanup12not_executed/exact=false。
+唯一PM15-2214/原assigned/产品branch/完整VLESS目标保持，直属稳定SUP已换绑，本任sup3372同任务接管与唯一W3369接续实际核清。本人完整读SSH适用spec/实际provider/固定及最新Reference；新r3诊断两200及同request关联Close/三个命令成功，原08:47:28第二500/a8d533未复现、typed cause仍未知。原早poll SSH_AUTH独立；未猜生产修复，SSH生产路径/库/未知500语义未改。首冻结/7c实现/fa96两材料修正/249与全部原署名按版本保留。
 
-原PM的全diff、原HTTP/截图/完整日志、31关键hash及before/恢复审查按e362短包复用，不冒本任重新亲验；原恢复三个files、九key、四protected PID元数据同、服务inactive0/disabled及canonical/端口清只属于原时点。本任独立读SSH完整适用spec/实际provider/固定与最新Reference，先取得新显式fresh请求的真实分支及安全type/code/op/phase/sentinel关联。最小新材料只在本题tools和新私料；生产nodes/httpapi/sshtransport/app/common仍只读，确需修正时据具体错误/最小语义/精确文件一次交SUP明确。原Worker3369同任务handoff由本PM独管唯一接续，不恢复旧任、不另建结果/branch/PR；249本人署名保原字节。当前只做SSH三个固定命令，不因旧runner重做Agent/Core/marker或完整正常链；diagnostic overlay不称正常恢复，首真实原UI/provider恢复checkpoint另核后交SUP复议。完整正常、PM独立WS、唯一PR-review-merge/catalog-API-Reference/生命周期后段保留。
+本人使用旧seal核同的无诊断插入正常Controller和原UI，10:27:25/10:27:27 UTC两次fresh均200/认证和三个命令成功，真实SSH连接59022→59036；当前正常前置checkpoint已核。Controller834860显式停止exit0/browser关闭/34510清，所测九keys/服务/listeners/失败原root进程/canonical before-after同，原四fixture文件metadata同；未测远端状态仍未核。原500原因及原已证失败条件解除未证，新正常成功不能补写旧因。原完整Save/Compile/Push/Task/Clients/Blob/ZIP/Core双向/SourceY/来源资格、独立WS/唯一产品PR-review-merge/current-catalog-API-Reference与最终Docker/LAN公网目标均保后段，未启动/交付/验收。
 
-全部原资源/SSHkeys/旧树refs-bundles/DB-key/input-expected/seals/run与source2026-11-01T16:00:00Z保持。失败本地maple-successor-r1和远端/opt/w15-2215-maple-r1保原址，未来须最小新根适配/新不可变源及pre-Save seals；不覆盖失败。Sup3363保全有限核/原错误收据保持，Git触维护写显式禁gc/maintenance、fetch另禁prune。旧HY2 #2211/#2212 accepted/archive、PR2213已合，以下旧全文/证明/署名保原字节，不唤醒旧对象或重跑Acer/Willow。
+本任只收在 [本题当前区间与交SUP接续点](workers/vless-tcp-sudoku-native.md#本段实证与交sup接续点)：缺一笔可关联真实500最终返回及实际必要前提，控权和原件已交清，后续由SUP复议同任务PM区间。本人短包/16seal取assigned `.local/vless-tcp-sudoku-native/{ssh-precondition-safe-return.md,ssh-precondition-checkpoint-review.json,ssh-normal-checkpoint-seal.json}`；原31审查仅按原PM短包取其范围。W新3383 auto交接持续、clean detached e4f008f8、无下一create结果，由原唯一PM独管同一个#2215接续，不恢复旧任或accepted Role、不另建branch/PR/框架。所有旧失败本地/remote /opt/w15-2215-maple-r1、keys/refs/bundles/DB-key/input-expected/seals/run及PM八独立oracle原址保留；source2026-11-01T16:00:00Z不延长、到点不新增source/run，由稳定SUP/原owner协调保留恢复，不timer/lease或到期删除。Git禁gc/maintenance、fetch另禁prune。
 
 <!-- PM3334_FINAL_CURRENT_BEGIN -->
 ## 当前：HY2 Sudoku native 已实现并完成 Acer 与独立 Willow 正常产品验证

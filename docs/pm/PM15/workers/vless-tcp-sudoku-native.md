@@ -1,6 +1,6 @@
 # VLESS 单 TCP Sudoku 原生导出与正常消费 — #2214
 
-唯一 integrating owner 为 PM15-2214，直属稳定 SUPERVISOR；任务为 [#2214](https://github.com/wcyws/xui/issues/2214)，续 [#1403](https://github.com/wcyws/xui/issues/1403)。本文件是本题冻结合同、Worker结果及PM独立验证的唯一入口。**当前是SUP3372登记的同任务PM继任SSH前置诊断段。首冻结a2b64、原实现7c与两项材料修正fa96按已审版本复用；原第二次SSH fresh HTTP500的typed cause未留存、仍未知，Save及后续正常产品未执行。PM独管Worker3369同一个#2215结果的唯一接续；完整目标未交，不delivered/accept/merge。** 旧HY2 #2211/#2212已accepted/archive、PR2213已合，不作为本题TCP能力证明或执行许可。
+唯一 integrating owner 为 PM15-2214，直属稳定 SUPERVISOR；任务为 [#2214](https://github.com/wcyws/xui/issues/2214)，续 [#1403](https://github.com/wcyws/xui/issues/1403)。本文件是本题冻结合同、Worker结果及PM独立验证的唯一入口。**当前SUP3372同任务PM继任SSH段已取得本人无插入正常前置checkpoint并到依赖交清/交SUP复议边界；原500未复现、typed cause和原失败条件解除仍未证。首冻结a2b64、原实现7c与两项材料修正fa96按已审版本复用；原第二次SSH fresh HTTP500的typed cause未留存、仍未知，Save及后续正常产品未执行。PM独管Worker3369同一个#2215结果的唯一接续；完整目标未交，不delivered/accept/merge。** 旧HY2 #2211/#2212已accepted/archive、PR2213已合，不作为本题TCP能力证明或执行许可。
 
 ## 本任区间与 SSH 前置诊断
 
@@ -12,7 +12,7 @@
 
 本人已完整读本次适用 PRODUCT产品定义/Controller部署/Node修改/SSH信任/非目标/硬边界，ARCHITECTURE总体框架/同DB管理/依赖方向；PM02 `c02-f13-handle-test-node-ssh.md`、`c03-f06-test-node-ssh.md`、`c05-f02-host-key-provider.md`及node-onboarding当前与2—5；PM03 pool/Close/Run三个完整合同及README current、五catalog完整行/镜像与API Node添加/信任确认语义。实际入口为httpapi/nodes HandleTestNodeSSH/ServeHTTP与安全wire映射、nodes/test_ssh、sshtransport manager/Run/Dial/SSHConnection.Close、app同DB manager与run adapter、common mapper。固定x/crypto v0.54.0的connection.Close、Client.NewSession、Session.Close与mux.loop及fixed/latest四file diff本人独立读，八snapshot hash与现用module字节核同、fresh HEAD `30a33513ff6dc70af58e35680e54167d239ce419`；相关Close/session语义未变，不升级库或自造SSH栈。直接复用现XUI provider，不抄SUP阅读回执。
 
-**唯一Worker本段结果仍属原#2215。** 本任只补最小SSH前置诊断/恢复材料，原完整VLESS行为、首冻结与本人署名不改。原Worker `01a19114-c691-7650-b16e-64fc954de801` 的3369 auto handoff持续；由本PM核原请求/成果/执行权后创建并换绑唯一同任务继任，保持assigned `/work/xui/.worktrees/w15-vless-tcp-sudoku-native-2215` clean detached及原实现7c/fa96/249，不恢复旧任或另建Issue/branch/PR。新Worker沿最近sol/high never/full：既定合同与现provider已核，当前不足以证明模型能力问题。精确创建/取版/接手原件在PM assigned `.local/vless-tcp-sudoku-native/ssh-worker-successor-{request,result}.json`，实际结果另核，不预报Active。
+**唯一Worker本段结果仍属原#2215。** 本任只补最小SSH前置诊断/恢复材料，原完整VLESS行为、首冻结与本人署名不改。原3369已由本PM沿唯一request/result实际创建并换绑Worker `01a19163-a293-7423-8c9b-795e24a294cd`，旧当前01a19114自然completed/error=null/fullqueue空后精确归档，3378接管/90af→08dc取版已核。该继任新增84行SSH材料并以clean detached `e4f008f8ca1c0113fd17cddf6968d93e12652781` 署名交回；原实现7c/fa96/249和完整目标不变，当前新3383 auto handoff持续、无下一create结果，由原PM唯一接续，不恢复旧任或另建Issue/branch/PR。新Worker沿最近sol/high never/full：既定合同与现provider已核，当前不足以证明模型能力问题。精确创建/取版/接手原件在PM assigned `.local/vless-tcp-sudoku-native/ssh-worker-successor-{request,result}.json`，实际结果另核，不预报Active。
 
 Worker本任scope为独立读本合同/SSH适用spec/真实provider与固定/最新Reference，复用原已审源码和材料，在新私有根取得同一真实显式fresh请求的实际失败步骤、安全error type/DomainError code-op-phase及已确认sentinel，必要获权最小修正后交首真实原UI SSH前置恢复原件；结束条件为该最小诊断/必要修正/正常恢复证据与控制保全交PM，或准确交清具体依赖/解除条件/owner，完整VLESS未交不得delivered/accept。额外生产路径/语义反证/业务删除/单写者冲突、材料增长/多轮失败或重复现场恢复/上下文不可靠即提前交PM复议，不自动跨完整正常后段。
 
@@ -22,6 +22,16 @@ Worker本任scope为独立读本合同/SSH适用spec/真实provider与固定/最
 4. 首恢复必须来自无诊断插入且不改变产品行为的正常Controller/原UI显式fresh，保正确Node/凭据/同源信任、原HTTP/request_id/时间、真实新握手/三个命令结果，并核清原第一次→第二次接续中已证失败条件已解决。PM独立审新取证/最小diff并亲核关键正常恢复checkpoint，交SUP复议。Save/Compile/Push/Task/Clients/Blob/ZIP/Core双向/sourceY/资格、PM独立WS与产品merge不在本段启动。
 
 失败maple-successor-r1与remote `/opt/w15-2215-maple-r1`、原输入/预期/DB-key/seals/run/SSHkeys保原址；新材料用新根/不可变source/seals，不读改PM独立八原件c9a4c21d。短custody与sup3363有限结论只接原入口，不扩全DAG/ignored审计。source截止/保管owner、禁gc/maintenance/fetch-prune及最终Docker/LAN/公网目标保持。
+
+### 本段实证与交SUP接续点
+
+新Worker按原tools/新私料完成最小诊断。r1仅provider metadata形状误停、未进入远端/DB/HTTP；r2两200但内部request_id空、无after，仅保原有限范围；r3/source-r2两200（169a8aed、fadaffd）有各自同请求关联的Close/true/uname/cat成功。原第二500未复现，失败typed cause/sentinel未取得，最终Handle/ctx/writer及旧瞬态/consumer/原setup差异仍未排除。两私料overlay只取观察，不改生产源码/库/分支；新成功不补写原a8d533。本人逐读实际diff/原HTTP/完整log并核九项checkpoint seal，非抄Worker结论；不据未知原因申请生产修正。
+
+本人依原三字段在唯一下一现场writer交清后只取一次无诊断插入的正常原UI前置：复用原fa96 Controller（6d0d0886，旧seal/七SSH源码核同）和DB-key/input，Worker84行材料仅一处fixture同级deps适配；本人新私料仅加两行HTTP后本地ss观察，不插生产诊断。2026-10-31 10:27:25/10:27:27 UTC，两次原Nodes UI“测试SSH(fresh)”POST均200/四bool true，原request_id `ed6e8873a8c864ffff87f5475583d901`、`3ef82663b448d279d94183909124ff52`；同Controller834860真实SSH连接从59022换59036，认证/三个固定命令完成。本人读两原HTTP、第二UI截图/完整log并核16项新seal；这是当前正常SSH前置checkpoint，原500原因及原已证失败条件解除仍未知。原及本次初始poll SSH_AUTH[none]继续独立，不作为500根因。
+
+Controller834860显式SIGTERM后exit0/进程消失、browser关闭/34510清；同一fresh before/after所测九key metadata、Core/Agent服务状态/MainPID、listeners、原失败root进程及canonical socket同；原maple-r1四输入文件sha/mode/uid/gid/mtime同。未测远端状态仍未核，旧三files/四protected PID的原恢复只承接原时点，不冒本任fresh全保全审计。本人原件/来源/范围与依赖在assigned `.local/vless-tcp-sudoku-native/{ssh-precondition-checkpoint-review.json,ssh-normal-checkpoint-seal.json,ssh-precondition-safe-return.md}`；旧31原件审查、失败根及独立八oracle保原。原完整Save/Compile/Push/Task/Clients/Blob/ZIP/Core/sourceY/来源资格/独立WS/唯一PR-review-merge/current-catalog-API-Reference与Docker/LAN公网目标全部保后段，未启动或验收。
+
+本任到依赖交清/区间复议点。续至这一笔正常UI的来源/观察差异与单写者收益已结束，当前控权已清，重试或完整setup/跨路径不能凭目标未完增加因果依据；当前owner/已证未证/保全仍准确，只支持安全交回。继续查明原500的具体依赖是缺可关联的真实失败最终provider/Handle返回；接续应据原/当前来源判断是否存在可证实际必要前提，并在真实失败时保安全type-code-op-phase/sentinel和同request_id，不能盲重放或猜生产修复。额外生产修改仍需本PM→SUP具体证据/最小语义/精确文件一次授权，现只读。补诊断或据当前正常前置推进完整目标，由稳定SUP明确下一同任务PM区间；原W3383由唯一PM独管同结果接续、无新create，不逐级广播或恢复accepted Role。本PM只交清/收尾，不自动完整重跑或另一能力；source2026-11-01T16:00:00Z/所有保全不变。
 
 ## 首次正常前置失败与本任较早交回
 
@@ -210,3 +220,17 @@ CSV与FUNCTION_CONTRACTS镜像同轮一致；function_id/pm/implementation_owner
 首次实际正常链在 UI SSH fresh 前提失败：08:47:27 第一次 HTTP200/auth+command=true；08:47:28 第二次 HTTP500 INTERNAL_ERROR，request_id `a8d533e30debc5e1ef8a297aefb6704c`。08:47:25 独立旧 poll 日志为 SSH_AUTH attempted[none]，不能据此归因第二响应；根因未知。runner stop 依赖并保存失败/原 HTTP/截图/DB，没有执行 FinalMask Save/Compile/Push/Task/export/Blob/ZIP/Core双向或SourceY正常阶段；现场 initial Core/Agent/marker 只是 setup。此次 cleanup 实际 exact=false、12项not_executed、marker0、product_run_completed=false，未把未执行当PASS。真实依赖反证与完整安全恢复到达本任较早交回条件：两工具缺口和本次尝试已可移交，无在途产品链需继续；扩展调查/修SSH生产会进入只读owner并增加证明/现场恢复范围，没有充分三依据继续该新段，原Task未完不构成续任理由。因此交唯一PM decision3368并登记同任务交接，不delivered/自accept、不重试或改跨owner生产。
 
 实际控制已交清：本地 Controller PID665158 exit0/browser关闭；remote-final-control exit0、原 xnode/config/unit 的 sha/mode/uid/gid/mtime 独立核同，原keys/protected PID元数据同，原Agent/Core inactive0/disabled、canonical socket/runtime/lock与本题端口无占用、own root processes=[]。新 `/opt/w15-2215-maple-r1` 仅保本次原证据/before，不能删除或复用；原SSHkeys/knownhosts、全部旧树/refs/bundles/DB-key/input/expected/seals/run保持，source截止仍2026-11-01T16:00:00Z。完整本人实施/读版/采用/构建/原失败与控制hash材料在 assigned `.local/vless-tcp-sudoku-native/successor-return.json`、`successor-source-adoption.json`、`successor-reference-comparison.json` 和 `maple-successor-r1/`；下一接续点由唯一PM先核第二fresh500及所需owner动作（C02-F13/C03-F06 PM02、底层C05 PM03只作实际依赖入口，不断言根因），保持失败根并在解除真实前提后安排唯一同任务接续；当前 normal-native 固定远端根已保原件，未来run需最小新根适配/新不可变源/新seal，不覆盖本次失败。全部完整正常合同与PM独立WS/产品PR-review-merge/catalog/API/Reference/最终接受和Docker/LAN公网目标保留。本人无下级、无在途命令/写入、停止新增业务，当前turn只交回；自然终态/队列按实际另留收据，不预报completed。
+
+## W15-2215 SSH 诊断继任本人交回
+
+2026-10-31 10:07 UTC，capi/thread `01a19163-a293-7423-8c9b-795e24a294cd` 本人：本任 request 三字段与原完整合同一致，独立完成启动、适用 SSH spec/真实 provider/固定及最新 Reference 读取；禁维护/禁prune fetch后两文档实际字节与发布90af一致、clean detached08dc，原生产/tool无diff。沿本次唯一result正式换绑3378，旧当前01a19114最新completed/error=null、notLoaded、完整queue空并精确归档；旧249全文署名及旧时点inProgress保持。本人理解/读取/取版/控制材料均在新 `.local/vless-tcp-sudoku-native/ssh-diagnosis-successor/`，不覆盖旧startup/return。
+
+本任新增 `ssh-diagnose.mjs` 84行，复用原UI/browser/Controller启动与本题fixture DB/key精确副本、真实provider，保正常polling，不调用全setup、重建Agent/Core/marker或进入Save后段。首本地metadata形状断言在任何远端/DB复制/HTTP前停止并保diagnostic-r1；工具最小修正后首实际diagnostic-r2两200，但观察request_id为空且无after，仅保时间/顺序范围。按PM实读反馈修正409不计成功、至多3请求取2实际200和同必要remote-after；观察源source-r2仅在私料overlay中用原common正常generator提前分配相同wire请求ID以关联Node Close/Run，生产源码未改。不可变工具源 `f68aff70de12b82fb83aaef98f1ccef08145cfc2`，精确源/hash取新checkpoint。
+
+修正后diagnostic-r3于10:05:48/10:05:50 UTC，两次原UI显式fresh均HTTP200/auth+command=true，request_id分别 `169a8aeddf7f14ca59313f53497549df`、`fadaffd457a8f4829d80793ea2a75869`；各自精确关联Close/true/uname/cat成功。原第二500未复现，未取得失败typed cause或sentinel，原a8d533仍未知，未覆盖的最终Handle/ctx/writer分支也未排除；原及本次初始poll SSH_AUTH attempted[none]独立，不从它或新200反推旧因。仅本次排除持续的Node/credential/trust/fresh Close/三个固定命令失败；旧瞬态Close/Run/DB/provider/并发consumer，以及原现场setup与本次无setup的差异均未排除。没有生产修正，未取无诊断插入的正常SSH恢复checkpoint，不冒原已证失败条件已解除。
+
+本任区间复议与交回：最小可证当前循环和PM两项材料修正已完成，旧500未再发生，继续同样重试不能增加因果证据；下一需先判断原setup/consumer状态是否有一个实际必需的差异前提，属于PM须核的接续点。连续性收益已封存在84行材料、两插入点/diff/seals、实际HTTP/关联观察与checkpoint，没有在途链须本人维持；当前原授权/owner/原已证未证/保全仍准确，但这只支持安全移交，不能作无新证据扩段依据。因此交唯一PM复议当前具体依赖：缺可关联的真实第二500失败事件；解除条件是明确必要现场/consumer前提并取得一笔真实失败返回，才判断最小修正及精确生产路径，再按原合同取无插入正常恢复。诊断时点下一collector及未知边界在 `diagnosis-checkpoint.json`；最终接续按下方PM现场owner指令，不盲重放旧run，不自动完整产品或第二能力。原Role/Issue/唯一产品branch/完整目标不变，不delivered/accept；是否需要另一个有界同任务区间由唯一PM决定。
+
+控制已交清：本地Controller797810 SIGTERM后exit0、browser关闭，本题34510 listener无；未创建/写远端root、未setup或改变服务。r3同一before/after所测keys/services/listeners/失败原root进程/canonical metadata均相同，未测远端状态明确未核，不声明全远端无变化。maple-r1原DB/key前后hash同、旧maple-successor-r1的31关键seal仍同，原失败root/全部SSHkeys/input/expected/seals/旧树refs-bundles与source截止2026-11-01T16:00:00Z原址保持，PM八独立oracle未读改。本人无下级/在途命令/业务写入，完整Save-Push-Blob-Core/sourceY/资格/独立WS/产品PR-review-merge及最终Docker/LAN公网目标保留原PM/owner。
+
+按10:11 UTC新指令 `pm2214-ssh-normal-checkpoint-owner`，本人从未开始/在途无插入正常现场，ack3382后不再发SSH/Controller/browser/现场请求；仅将browser deps一处从CWD改为原fixture同级deps，保原root guard/真实UI/两实际success/after，node语法及路径核验作为材料验证，未运行新循环。PM15-2214为唯一下一现场writer，在本人assigned新私料复用原fa96正常Controller（sha256 `6d0d0886db0f285f2dfe522f16ea482bcfa8d218c4bc2421f5565dbc1ef4ff50`）亲取一笔当前正常UI前置checkpoint；本任独立核binary与旧build seal、deps路径真实存在。该checkpoint尚未执行，不能证明旧cause或失败条件解除。精确最终tool commit/hash、已核/未核、原controls、正常材料argv/cwd只在本人新 `return.json` 交PM；旧诊断checkpoint原字节保留，未来诊断/生产权依具体依赖由PM→SUP处理，不再轮转诊断。依DELIVERY三依据登记同任务交接，原Role/Issue/目标保留，停止新增业务；当前turn仍inProgress按实际另收据，不预报completed。
