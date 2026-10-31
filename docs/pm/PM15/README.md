@@ -1,10 +1,10 @@
-## 当前：VLESS 单 TCP Sudoku native 同任务 Worker 接续与首正常结果 — #2214/#2215
+## 当前：VLESS 单 TCP Sudoku 首正常前置失败，原任务较早交回 — #2214/#2215
 
-唯一integrating PM15-2214/原assigned/产品branch/sol-max never-full保持，直属稳定SUPERVISOR；原sup3344区间及sup3363恢复三依据取 [本任务当前记录](workers/vless-tcp-sudoku-native.md#首实现后的同任务接续与本次反思)。首实现/工具7c086287及fresh构建已交，完整正常产品尚未执行；原W15-2215已登记3356同任务handoff并安全交清，不再实施。PM按原创建权安排唯一同Role/Issue/assigned继任，实际request/result/thread/首turn/cwd/换绑取Task/#2215/mailbox，准备不冒接管；旧ID归档独立。
+唯一integrating PM15-2214/原assigned/产品branch/完整目标保持。原实现7c、同一个W15-2215的两材料修正fa96及新build/seals已交，完整正常产品未交；取 [本题较早交回](workers/vless-tcp-sudoku-native.md#首次正常前置失败与本任较早交回)。现场setup后，08:47:27原UI SSH fresh200/auth+command=true，08:47:28第二次500/INTERNAL_ERROR/request_id a8d533e30debc5e1ef8a297aefb6704c，根因未知；早先poll SSH_AUTH不作此根因。Save/Compile/Push/Task/Blob/ZIP/Core双向/SourceY/正常资格均未执行，cleanup12not_executed/exact=false。
 
-首freeze/固定Core三个直接TCP接缝保原证据范围；PM已审实现/SQL来源资格/ZIP消费、四工具及完整预封输入/期望/首build-seal，六新源hash一致。仍须继任最小补缺原文件却报exact比较成功、SourceY后ClientA历史原Blob双向两缺口，再按既冻Save→同DB-key新Controller/browser回读Compile→显式Push真实Task/applied→Clients单POST原Blob/ZIP→官方Core双向/只错mask/恢复及来源资格/URI-null/raw-Base64/mixed-null交首完整正常原件。Worker交回/源码与构建不冒产品通过；PM核首完整结果后checkpoint到界复议，本段不独立WS终验、不接受/merge，完整最终产品收口仍在后段。
+PM读全diff、原HTTP/截图/完整日志、31关键hash及before/恢复：三个原files、九key、四protected PID元数据相同，原Core/Agent inactive0/disabled与canonical runtime/socket/lock/本题端口清；Worker当前自然completed/error=null/完整queue空。原首Worker已精确归档，同任务继任本人249署名保原字节，3369handoff持续且无新结果，不恢复原任、不接受/merge。本任sup3344/3363区间以真实前置反证较早到界，短包交稳定SUP复议下一有界区间/PM接续与永久PM02(C02-F13/C03-F06)/PM03(C05)原provider依赖；完整正常链、PM独立WS、唯一PR-review-merge/catalog-API-Reference/生命周期后段保留。
 
-SUP按原保全入口有限核对后解除3355保全未决造成的现场等待，未见指定ref/登记/bundle缺失或维护在途；无完整before DAG/全部ignored快照，不保证全字节无损，不清gc.log/改权限或共享config。原provider/SSHkeys、全部旧树refs/bundles/DB-key/input-expected/seals/run原址、source2026-11-01T16:00:00Z不延长，未来触发维护Git写显式禁gc/maintenance、fetch另禁prune。旧HY2 #2211/#2212已accepted/archive、PR2213已合，以下原全文/证明/署名保原字节，不唤醒旧对象或重跑Acer/Willow。
+全部原资源/SSHkeys/旧树refs-bundles/DB-key/input-expected/seals/run与source2026-11-01T16:00:00Z保持。失败本地maple-successor-r1和远端/opt/w15-2215-maple-r1保原址，未来须最小新根适配/新不可变源及pre-Save seals；不覆盖失败。Sup3363保全有限核/原错误收据保持，Git触维护写显式禁gc/maintenance、fetch另禁prune。旧HY2 #2211/#2212 accepted/archive、PR2213已合，以下旧全文/证明/署名保原字节，不唤醒旧对象或重跑Acer/Willow。
 
 <!-- PM3334_FINAL_CURRENT_BEGIN -->
 ## 当前：HY2 Sudoku native 已实现并完成 Acer 与独立 Willow 正常产品验证
