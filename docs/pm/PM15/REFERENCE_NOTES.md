@@ -1,4 +1,15 @@
-## 当前 VLESS 单 TCP Sudoku native #2214：PM15-2214本人实读（SUP3400）
+## 当前 VLESS 单 TCP Sudoku native #2214：PM15-2214本人实读（SUP3410）
+
+本PM01a19278本人全文读c959 Task全部298行有效完整合同/全部原署名、适用spec和四normal proof；下一动作必要的同DB Frozen历史member/endpoint与当前Binding-B-A-runtime、现VLESS公开投影/Sudoku validator/native/一次F09/原Blob-ZIP、SSH Close-Run-Auth-trust-HTTP安全语义及AgentConfig/Bootstrapper/RenderXrayUnit完整相关函数已实读。本人本机metadata核四proof同335645ac、四原fixture与PM seal/八sizehash同；335645ac同源build和原five literal的前任独核结论按版复用，input/expected/key不stdout、不重冻轮换。
+
+固定官方26.7.28/5ca6f4b7与实际Compiler完整renderTransport/CompileNode和官方TransportProtocol.Build本人实读：RAW/raw/tcp映射服务端tcp，native client canonical raw保值；只有原run.mjs:91材料断言需修，生产/原literal无改变依据。Sudoku十字段Build/aliases/classic/packed/config/codec/table及TCP相关固定最新单元本人读、八固定源逐bytes与只读git同；本任fresh latest a4a3dff5八cached单元actual hash与normal3400记录同，接口包装差异不升级。
+
+3x-ui fixed2730e4d/latestc621的streamData/genVless及相关helper本人读，本任fresh latest仍c621；只取成熟同层finalmask/公开投影思路，不复制global mask merge、server-only filter删除、UDP hop、默认字段/随机身份。crypto固定v0.54.0/latest30a33513四完整diff及Close/NewClient/NewSession/Wait/mux相关完整函数本人读，当前latest仍30a33513；quote/banner/channel-ID/maxpacket差异不解释原未知500或要求升级。现XUI短接线优先，参考不是新增库栈。
+
+本人来源/版本/hash/读范围/采用边界在assigned `.local/vless-tcp-sudoku-native/normal3410/normal-source-read.json`；唯一私有授权只sup3348-resource-provider.json与sup3348-resource-provider-instruction.md，私有必要字段进程内读取，原sudo consumer/正常UI-fresh-CAS保持。首修正正常结果及新现场尚未执行，原14:17保全只承前任所测；正常产品完整链、PM八oracle/最终review-merge/accepted仍各自取证。本次只修服务端断言及保r2新根，普通资源/现consumer自主。
+
+### 原PM3400读取与采用署名保留（01a19208；以下“本人”为原署名者）
+
 
 本任01a19208/assigned原branch，全文读c284 Task/全部原署名及适用spec；实际同DB Frozen/历史member/端点与Binding-B-A-runtime、现VLESS公开投影/Sudoku validator/native/一次F09/Blob-ZIP、正常FinalMask UI和四件proof、真实SSH Close/Run/Auth/trust/Handle/common安全映射及必要AgentConfig/Bootstrapper/unit源码均本人读。原四fixture/metadata与从原输入独立构造的five完整literal逐项等于预封期望，DB-key不输出/重冻/轮换。
 

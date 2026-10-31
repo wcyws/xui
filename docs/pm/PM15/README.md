@@ -1,6 +1,17 @@
 # PM15 — Reuse, Static Export & Template Repository
 
-## 当前 VLESS 单 TCP Sudoku native #2214：首正常材料依赖交SUP复议（SUP3400）
+## 当前 VLESS 单 TCP Sudoku native #2214：首修正完整正常结果区间（SUP3410）
+
+PM15-2214已实际接续为 `01a19278-c8b1-7400-9fed-a7acce9f4149`，capi/assigned原PM树与唯一branch、sol/max never/full/非fork持久；直属稳定SUP已实际01a19272。15:24沿本次唯一result换绑，原PM最新对应01a19271自然completed/errornull/fullqueue空、精确archive complete；接管报告3415一次交SUP。原#1403/#2214/#2215完整目标和[本任三字段/完整合同/全部原署名](workers/vless-tcp-sudoku-native.md#本任区间与首完整正常结果)保持。
+
+本人已全文读c959全部298行、指定normal3400八短件和下一动作必要spec/provider/固定最新Reference；四proof bytes同335645ac、原四fixture与PM seal/八sizehash核同，1472源/five binary与five原literal的有效结论按版复用。原正常结果只到从{}控件SaveX/同DB-key新Controller-browser全文回读Compile200，server tcp/client raw各自正确；仅run.mjs:91严格断言混用而停Push前，typed各null/旧500未知。下一唯一W沿3406同任务继任，当前旧绑定01a1923f latest doc-only01a19267 completed/errornull/fullqueue空、clean detached1d609；本次request/result取assigned normal3410/worker3406-successor-*，不复用旧创建或恢复旧任业务。
+
+本次最小差异仅server raw→tcp与保r2的新normal-next-r3/remote normal-r3五处root/unit/gate及README。精确发布后唯一Worker实际fetch/read/doc-only集成，固定新source/build/seal/首写fresh，沿原成熟sudo consumer/Bootstrapper/unit自主推进完整Save-read-Compile-Push-applied-Blob-Core双向/wrong-restore/Y-历史当前资格/URI/ZIP。首修正完整结果或具体重要依赖由本PM独核交SUP即到界；PM派前不同WS/TLS/ASCII八oracle、产品review-merge/accepted及另一能力保后段，不自动第二修正run或准备回执审批。
+
+原14:17 cleanup只承前任独核所测，不冒新现场；失败r2/r1、全部旧树refs/bundles/DB-key/input-expected/seals/runs/SSHkeys原址原owner保全，Worker禁读改跑PM八oracle。唯一SSH authority只sup3348两文件，私有进程内读取/原local sudo -n -- ssh；changed/legacy正常UI-fresh-CAS-独立fresh，生产只读/必要新路径一次交SUP、业务删除经链问用户。原source2026-11-01T16:00:00Z不延长，到点不新增source/run由稳定SUP/原owner协调保留恢复，无timer/lease/删除；Git写禁gc/maintenance、fetch另禁prune，最终Docker/LAN公网目标保持。本人理解/读范围/控制与续任失效点在assigned normal3410-successor-understanding.md、normal3410/和原Task。
+
+### 原PM3400 current与交回署名保留（01a19208；以下“本人”为原署名者）
+
 
 PM15-2214本任已沿3400唯一result实际接管 `01a19208-3d14-70b1-b6df-8f6b98031281`，capi sol/max never/full/非fork持久/assigned原branch，直属已实际接管SUP `01a19203-16df-71f3-a0ff-8b01e147a7f3`；3403 takeover-complete一次已交，旧对应通知turn自然completed/完整queue空、精确archive complete。原#1403/#2214/#2215完整目标、[本次三字段与完整合同/全部原署名](workers/vless-tcp-sudoku-native.md#本任区间与首完整正常结果)保持，不恢复旧PM区间或旧Worker业务。
 
