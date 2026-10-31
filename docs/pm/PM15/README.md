@@ -1,5 +1,15 @@
 # PM15 — Reuse, Static Export & Template Repository
 
+## 当前 VLESS #2214：PM3441 setup来源已解决，实际消费遗漏已交回
+
+sup3441已明确两个HY2Auth的私有随机setup来源；本任实际接管后用OS CSPRNG各生成一次独立64hex、原稳定ID映射、0600保管，不重生且值不入日志/Git/GitHub。首修正私有build的typecheck/Vite/四Go build/固定官方26.7.28版本命令均0，1472source字节同原9a、五binary同335645ac-r3；fixture-init仍exit2/外层1，原错误为CLIENT_REPO_CREATE/invalid/phase=entity。准确原因是本任私有adapter只给preparation.clients[]加入Auth，而原prepare只消费client/zip_client，两实际别名仍缺Auth；来源前提已解除，生产六字段校验正确，此为本任私有接线遗漏。
+
+完整runtime/typed Document/expected before-Save封存与正常九步尚未执行；零Controller/SSH/Save/Push/远端写，未核本次fresh远端current。新setup/key/cert/partialDB/原错误保留在assigned independent3441，新DB只有1Node/1Credential；原八oracle/旧3435/r1-r2-r3/keys/refs-bundles及owners保全，原r3完整有效独核复用不重跑。准确owner、已证未证和最小解除见[原Task最高current](workers/vless-tcp-sudoku-native.md)与本次私有pm-first-independent-dependency.md/json，不把build或数组字段补齐当正常消费已证。
+
+本任capi PM15-2214实际01a19382、sol/max never/full、独立持久非fork，完整本人startup/015全部395行合同及署名/spec-provider-source32/fixed-freshReference35后，沿唯一sup3441 result实际finish并一次takeover3445报稳定SUP实际01a1937a。已知实际消费判断遗漏使原续任理由失效，按DELIVERY同任务auto交回3446，停新增，只完成原三doc/Issue发布机械尾。下一由SUP明确有界同任务接续及fresh run根，仅把本次已生成setup按原ID写入client.hy2_auth/zip_client.hy2_auth；不续或覆盖失败DB/key/cert，不自动第二build/run、新W/helper/accepted/PR-review-merge。唯一W仍原01a192a0归PM、delivered未accepted，3419/3420不重handle，不普通唤醒。完整九步和最终Docker/LAN公网目标保持，source2026-11-01T16:00:00Z不延长，无timer/lease/删除。
+
+### 以下015任期current及原合同/署名完整保留；旧setup来源等待已由sup3441明确解除
+
 ## 当前 VLESS #2214：PM3435首独立准备依赖已交稳定SUP
 
 本任实际接管并完成个人必要读取；首WS/TLS/ASCII私有typecheck/Vite/四Go build/官方Core版本exit0，1472source/五binary原bytes同原9a/335645ac-r3。正常GlobalClient创建随后fixture-init exit2/外层build1：两预封Client缺hy2_auth，原repository的六字段完整身份校验拒绝，HTTP/service均无默认身份。runtime封存与完整独立正常九步尚未执行；原r3完整独核按有效版复用。准确错误、caller/consumer/owner、最小解除和[本任三字段/到界交回](workers/vless-tcp-sudoku-native.md)取Task最高current及assigned independent3435/pm-first-independent-dependency.md/json。

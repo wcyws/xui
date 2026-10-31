@@ -1,5 +1,37 @@
 # VLESS 单 TCP Sudoku 原生导出与正常消费 — #2214
 
+## 当前 PM3441：显式setup已生成，首修正实际消费遗漏交回
+
+sup3441仅解除两个HY2Auth的显式私有setup来源前提；本任实际接管后以OS CSPRNG/Python secrets.token_hex(32)各生成一次独立64hex，按原稳定Client ID映射，新0600 setup-identities.json（441bytes/hash0b0ee9c1）保管，不重生、不stdout/日志/Git/GitHub、不由旧key/未知credential/VLESS或产品输出派生。原八oracle及X/Y/十字段/native/payload/端点/原ports全bytes不变，旧3435失败partialDB/key/cert/root未覆盖。
+
+首修正新independent3441/run的typecheck/Vite/四Go build/固定官方26.7.28版本命令均exit0，1472实际source字节同原9a，五binary原bytes同335645ac-r3；随后fixture-init exit2/外层build1，原错误为storeclients.Repository.Create/invalid/CLIENT_REPO_CREATE/phase=entity，堆栈prepare.go134及本次run.mjs221。完整runtime/typed Document/expected独立before-Save封存、Controller/SSH/Save/Push和正常九步均尚未发生；同源build0不代用户终验。
+
+准确原因和owner：我本任私有run.mjs41把原五字段Client赋给client/zip_client，220只为preparation.clients[]加hy2_auth；原prepare.go80-81实际只解client和zip_client，50-56的Auth标签hy2_auth、132-134逐别名原样交正常CreateClient。因此新数组两值均匹配setup，而实际两别名均无Auth；原六字段非空且已trim条件中其余五字段各成立、只有HY2Auth不成立。**来源已经解决，此次失败是本任私有接线遗漏，不是新的来源许可依赖或生产bug。** PM04 C01-F11/C09-F01/C02-F26类型/service/Repository/HTTP完整源和合同本人读后保持只读，无默认身份或放宽校验。原proof归唯一W，实际错误owner为本任PM私有adapter；此前adapter review只能证明数组插入及语法，不当作实际消费已证。
+
+最小解除语义只是在私有preparation producer按原ID把本次已生成setup写入client.hy2_auth与zip_client.hy2_auth。未实施额外修复/第二build/run；SUP须先复议下一有界同任务接续和精确fresh run根，不重新生成setup，不在已失败run重init/续partialDB、不覆旧key/cert，不新生产/第二真相源/newW/helper/branch/PR。原十字段/transport/security/五literal/八oracle和正常CreateClient契约不改。
+
+本任capi PM15-2214实际01a19382-5194-7220-b93a-7cbbedb6d679，actual sol/max never/full、独立持久非fork、assigned原PM树及唯一codex/pm15-vless-tcp-sudoku-native-2214，起始HEAD015081d3；直属稳定SUP实际01a1937a-1680-7481-a383-5f35bcad7003。本人完整读015全部395行和全部原署名、唯一startup/适用spec/main b3资源纠正原Q&A/index/catalog/direct provider、正常Client完整合同/源、必要32source及35 fixed-本人fresh latest Reference完整单元、四原proof/当前私有adapter真实输入断言；精确本人读取见independent3441/personal-startup-source-reference-read.json、reference/fresh-reference-provenance.json，早读缺项/理解/恢复反思见independent3441-successor-understanding.md。唯一sup3441 result三字段与interval/request/native逐值同，前任对应最新自然completed/error=null且完整queue空后才一次finish实际换绑，takeover-complete3445一次交当前稳定SUP；不代release，不reuse/rearchive已闭合旧轮。
+
+新DB只有1Node/1Credential，Client/Binding/政策/Draft/revision/Task/trust其余相关表0；新32byte SecretCodec key与旧3435key不同、新leaf DER pin匹配本地新证书，setup/新key/cert/DB/原错误与完整失败根原址保全。当前无本人产品进程或42547listener，无SSH/key正文读取/远端setup/write/restore/Controller/Save/Push，不冒称本次fresh远端current。原八seal/旧3435选定敏感原件全bytes不变，原全部r1-r2-r3/refs-bundles/keys/保留资源/owners保持，HY2已accepted不重开。只有本人管理原W01a192a0、delivered未accepted；3419/3420已原PM处理不重handle，不ordinary唤醒，新接续通知仅合入下一必要实质W指令。
+
+原r3完整有效独核按normal3428及SUP指定核据复用不重跑，source9a/1472/fivebinary335645ac、HTTP16c778/断点前12bytes与14语义Core-Task/Agent/完整恢复-current保持原范围；Agent只原初始完整identity与14MainPID-unit-journal，不扩pattern0。identity-y为PATCH，旧checker7b1b64fe/bytesv1-v2原失败保留，旧500未知不追，applied source/Task与export observed_allow分层。固定官方26.7.28@5ca6f4b7/binary64d46afb不升级，shared Reference只读。
+
+**本任恢复反思与到界交回：** 实际consumer事实反证此前私有消费判断，原续任理由失效；按DELIVERY的已知前置/消费偏移规则当次登记同任务auto交回3446，不按时长/压缩次数换任，也不以“找到字段、还可修”继续第二尝试。准确原错误/已证未证/owner/最小语义/解除条件与保全见[本人首准备短件](../../../../.local/vless-tcp-sudoku-native/independent3441/pm-first-independent-dependency.md)和同名JSON、build.stderr/build-result/run/fixture-init/dependency-preservation-control.json；SUP只短结论/sizehash，不读秘密。本人只完成三doc最高current/本人署名与原Issue发布机械尾后自然final；下一由稳定SUP明确原同任务可靠PM接续和fresh根，未自动accepted/产品PR-review-merge/第二能力。完整九步、完整后段和最终Docker/LAN公网目标不缩小。
+
+完整正常九步仍为真实嵌入SPA从{}十字段SaveX→同DB-key新Controller/browser全文Document回读Compile→显式Push真实Task/revision六阶段applied及实际Agent/Core身份→正常Clients单POST完整preview/原Blob→固定官方Core原文件双向exactbytes→仅clone错Sudoku password失败无新marker和原Blob恢复→当前YUUID+Save-onlyY不Push、新Controller回读CompileY但历史appliedX仍双向/identity_changed→历史Frozen/member/endpoint与当前Binding-B-A-runtime资格、manual/hostname显式port/nativeURI-null/rawBase64unsupportednull→两ClientZIP同次原bytes/mixed整包null、完整同源/独立input-expected封存及完整恢复-current。字段补齐/build0/外层0均不代此链。
+
+唯一SSH authority仍SUP包sup3348-resource-provider.json/instruction，私有必要既有sudo-n consumer自主，无defaultidentity/keychmod/新provider；changed/legacy只正常UI fresh观察-CAS-独立fresh，不清trust/改seed/直写DB。生产依赖及业务删除仍按原只读/直属链边界；source2026-11-01T16:00:00Z不延长，到点不新增source/run，由稳定SUP/原owner保留恢复，无timer/lease/到期删除。全部Git写禁gc.auto/maintenance.auto，fetch另禁prune，不动gc.log/shared Reference。
+
+本任原三字段逐字取sup3441-pm-next-work-interval.json，与request/result/native首输入一致：
+
+- `scope`：以capi同账号独立持久非fork PM15-2214继任接续原#1403/#2214/#2215完整VLESS单TCP Sudoku native，gpt-6.1-sol/max never/full，assigned原PM树及唯一branch，直属稳定SUPERVISOR实际01a1937a。本人核本次sup3441-pm-next唯一result/三字段、完整最高015081d3 Task全部395行和全部原署名、本人startup/spec/provider/必要32source与固定-fresh最新Reference及旧PM最新对应交权后实际绑定；独管原W01a192a0，不新W。原r3完整独核/source9a-1472-fivebinary按有效版复用不重跑。按sup3441-pm-next-interval-decision明确新随机两HY2Auth私有setup来源，仅新independent3441根通过原prepare正常GlobalClient创建消费，原八oracle/VLESS身份/X-Y/native模板/payload/生产默认保持，旧失败partialDB-key/cert/root不覆写；新DB-key/cert/runtime token与输入期望独立封存、同源build后本人完成首修正完整WS/TLS/ASCII正常链，真实重要依赖准确交回，不以字段补齐或build0代用户终验。
+- `end_condition`：本人交稳定SUP首修正完整正常独立结果：真实FinalMask从空settings十字段SaveX、同DB-key新Controller/browser完整Document回读Compile、显式Push真实Task/revision六阶段applied及实际Agent/Core身份、单POST完整preview/原Blob、固定官方26.7.28原文件双向exactbytes、只错Sudoku密码失败无新marker和原Blob恢复、Save-onlyY/currentUUID后历史appliedX仍双向、历史Frozen/member/endpoint与当前Binding-B-A-runtime资格、显式port/nativeURI-null/rawBase64unsupported-null、两ClientZIP同次原bytes和mixed整包null，同源build/独立输入期望封存及完整恢复-current；或真实重要依赖的原错误、已证未证、准确owner、最小语义、必要精确路径和解除条件交清即到界复议。仅首修正完整正常结果，不自动额外新尝试、Worker/PMaccepted、产品PR/review/merge或第二能力；完整后段及最终Docker/LAN公网目标保留。
+- `review_triggers`：实际Role/model/本任区间/最新对应turn交权或单写者冲突，完整spec/source/原fixture或历史身份当前资格反证，业务删除、新生产或跨owner共享资源；准备明显增长、重复结构假设、历史重建、多轮失败恢复或上下文可靠性变化按DELIVERY三依据提前复议，无充分依据同任务交回，不按时长/压缩次数机械换任。两HY2Auth仅本次新随机私有setup显式输入，不复用旧key/未知credential、不从产品输出/VLESS身份推导，不改八oracle/五literal/生产默认/校验，不重开HY2。已供资源必要sudo consumer自主，不追旧500、改原key权限或新provider。source2026-11-01T16:00:00Z不延长，到点不新增source/run，由稳定SUP/原owner协调保留恢复，无timer/lease/到期删除；全部旧树refs-bundles/DB-key/input-expected/seals/SSHkeys/成功失败r1-r2-r3及independent3435失败根/八oracle原址原owner保全。
+
+本人署名：capi / PM15-2214 / 01a19382-5194-7220-b93a-7cbbedb6d679；只署上述本人实读、实际绑定、首准备失败和准确交回，不把原W或原r3结论改署本人新run。
+
+### 以下015全部395行原Task及所有署名保原bytes；原3435等待setup来源仅具历史效力
+
 ## 当前 PM3435：首独立准备依赖交回
 
 本人实际接管后的首不同WS/TLS/ASCII私有构建，typecheck/Vite/四Go build/固定官方26.7.28版本命令均exit0，1472source字节同原9a，五binary原bytes同原335645ac-r3。随后正常GlobalClient创建在prepare.go134失败：fixture-init exit2、外层build returncode1，`storeclients.Repository.Create/invalid/CLIENT_REPO_CREATE/phase=entity`。新运行尚未进入runtime input/expected完整封存、Controller/SSH/Save/Push或完整正常九步；不把同源build当作独立运行通过。原r3完整独核按有效版本复用，原失败均保留。

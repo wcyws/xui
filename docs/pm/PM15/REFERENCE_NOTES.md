@@ -1,3 +1,15 @@
+## 当前 VLESS #2214：PM3441本人实读与首修正消费边界
+
+本人capi PM01a19382已完成唯一startup、015全部395行合同和全部原署名、main b3资源纠正原Q&A/index、适用spec/九行catalog/direct provider、必要32source及正常GlobalClient/CreateClient/Repository.Create-validateClient/HandleCreateClient与PM04 C01-F11/C09-F01/C02-F26完整源和合同；四原proof及两完整3435私有adapter本人读实际输入/返回/断言。35 fixed/本人fresh latest Reference必要完整单元实际读验，20:00Z取latest a4a3dff5/c621ba90/30a33513；fixed13原件同只读shared Git对象，固定官方26.7.28@5ca6f4b7/binary64d46afb不升级。准确范围/bytes/hash和实际采用理由在independent3441/personal-startup-source-reference-read.json及reference/fresh-reference-provenance.json，原收据只定位，不代本人读。原r3完整有效独核按版采用不重跑，旧checker/bytes失败和旧500未知保留。
+
+采用现Frozen/member/endpoint与当前Binding-B-A-runtime资格、VLESS公开投影/Sudoku十字段和原同次preview/Blob-ZIP；私有适配保持input/public native ws与Compiler server websocket的实际差别，input三runtime token与expected自身leaf-pin定义分别独立解析，不从产品输出回填。sup3441两随机HY2Auth显式setup来源已解决，实际接管后各一次生成、0600/private，只进新preparation；本次build前段0且1472source/五binary同原9a/335645ac，但fixture-init2/外层1，尚无完整runtime/typed/expected seal或正常九步。
+
+实际consumer核读已揭示本任接线遗漏：run.mjs41建立无Auth的client/zip_client，220只给clients[]加Auth；原prepare.go80-81只解client/zip_client、50-56及132-134原样转交hy2_auth，实际两别名的六字段只有HY2Auth不成立。此前adapter review仅证明数组插入/语法，不能当作正常CreateClient实际消费。owner为本任PM私有adapter，PM04校验/HTTP/service无默认且契约保持；最小接续仅按原ID消费本次已生成setup到两实际别名，不改八oracle/VLESS/X-Y/native/payload/生产默认。准确原错误和边界见本次pm-first-independent-dependency.md/json。
+
+本任按DELIVERY已知消费判断遗漏同任务auto交回3446，只保全并发布原三doc/Issue后自然final，不额外修复/第二build/run、新W/helper、accepted或PR-review-merge。新setup/key/cert/失败根和原全部保全资源不动，无远端写/恢复或fresh-current冒称；下一由稳定SUP明确原同任务有界接续和fresh根，原source截止/完整九步/最终Docker-LAN公网目标保留。
+
+### 以下015 Reference任期current及全部历史署名原文保留原bytes；旧setup来源等待不覆盖sup3441决定
+
 ## 当前 VLESS #2214：PM3435本人读取与首私有构建依赖
 
 本任PM01a19347/capi已完整读4c全部373行及全部原署名、唯一startup/spec/main b3资源纠正原Q&A/index、必要provider/32source及35固定-fresh latest Reference必要完整单元。精确文件/函数/行范围/bytes/hash、actual latest a4a3dff5/c621/30a33513和采用理由在assigned independent3435/personal-startup-source-reference-read.json及reference/fresh-reference-provenance.json；前任收据仅定位，不代本人读验。固定官方26.7.28@5ca6f4b7/binary64d46afb不升级；Sudoku table/classic/packed/codec与TCP/WS/TLS接缝、3x streamData/genVless/filter、crypto必要完整函数/diff本人读后采用现Frozen/当前资格和公开reader接线，不复制global mask/default identity或追旧500未知原因。
