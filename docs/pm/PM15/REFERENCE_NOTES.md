@@ -3,7 +3,7 @@
 
 完整合同取 [#2211 唯一任务](workers/hy2-sudoku-native.md)。PM 本人已审固定 Xray 26.7.28/5ca6f4b 的 Sudoku 声明/Build、Mask loader、config/conn_udp/table，及固定 3x-ui 2730e4d 的 streamData/genHy 所需单元；直接共用 XUI PreparedEndpoint、HY2/TLS 读取和原 artifact/Blob 管道，未复制上游代码、引 Core 依赖或升级。最新 wrapper/filter 差异不移植为全局 mask 合并、服务器内容或端点猜值。
 
-Worker 本人署名 c4f94689 的 `prepare.go`、`run.mjs`、`normal-native.mjs`、`README.md` 已作为必要成熟可运行材料整合；材料修正 7c489693、原 Go/SPA 构建 9b3a6d1、原实现署名和最终产品 head 分列。原构建与 c4/b104 的 15 个所选 source 单元相同（含 native test）；本题实际生产差异和 Web/集成测试另核。selected hashes/Go stamp 不冻结全部 ambient/transitive/toolchain。
+Worker 本人署名 c4f94689 的 `prepare.go`、`run.mjs`、`normal-native.mjs`、`README.md` 已作为必要成熟可运行材料整合；材料修正 7c489693、原 Go/SPA 构建 9b3a6d1、原实现署名和最终产品 head 分列。Worker 本人实际文档取版为 319c0f5c、doc-only d1e38eff、最后交付署名 edea86e0，PM 已独立接受并归档；原署名正文不改，后续 PM 最终文档不冒 Worker 已读。原构建与 c4/b104 的 15 个所选 source 单元相同（含 native test）；本题实际生产差异和 Web/集成测试另核。selected hashes/Go stamp 不冻结全部 ambient/transitive/toolchain。
 
 PM 本人使用原封 Willow input 4bb64f69/expected 1e4645c4/seal/key，只有新的运行副本按原 token 解析证书/key path 与导出前 leaf pin，并将成熟入口的端口/root/明确 build 路径适配到独立 33521..33526。原 oracle 不改、Worker 不读 Willow 私料；正常 FinalMask Save→重开 Compile→显式 Push applied→Clients 原 Blob→固定 Core 真双向/错 PSK/恢复已完成。原证据在 `manual-capi-handoff3256/pm-normal3330-willow-checkpoint.{md,json}`、`pm-normal3330-willow-spec-source-review.json` 和 17 项 seal 清单；SUP 只核前三短文件，不是 UI/SSH 亲验者。
 

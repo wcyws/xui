@@ -1,7 +1,7 @@
 <!-- PM3334_FINAL_CURRENT_BEGIN -->
-## 当前：HY2 Sudoku native 已完成 Acer 与独立 Willow 正常产品验证，进入唯一产品收口
+## 当前：HY2 Sudoku native 已实现并完成 Acer 与独立 Willow 正常产品验证
 
-PM15-2211 继续原 #2211，独管唯一 W15-2212/#2212；assigned 和唯一产品分支不变。本任按 SUP3334 明确的最后区间整合 Worker 已交付的可运行材料，独立核最终 PR/head 与已验证源码和完整合同，完成产品 review/merge、必要 current/catalog/API/Reference、Worker 验收归档和资源保管交回。当前尚未合并或接受 Worker；普通文档回执不唤醒已结束 Worker。
+PM15-2211 负责原 #2211 的产品验收与唯一产品 PR，独管唯一 W15-2212/#2212；assigned 和唯一产品分支保持。已整合 Worker 原 c4 可运行材料及其最终本人交付署名，依完整合同、本人独立 Willow 正常产品验证和实际 delivered 独立接受 Worker，运行归档已完成。产品 PR/head 与 merge、接受/归档和资源保管准确记录分别取原 #2211/#2212 与消息箱；功能证明不代替管理终态。后续普通文档发布不唤醒 accepted Worker。
 
 正常导出沿原 FinalMask 控件 Save → 同 DB/key 新 Controller/browser 完整回读 Compile → 显式 Push 六阶段 succeeded/applied → Clients 单 POST/preview/原下载 Blob → 固定官方 Core 26.7.28/5ca6f4b 真实双向。Acer 与 PM 使用封存独立输入完成的 Willow 分别取证；Save-only Y/applied X、原大 padding 保值、同 Frozen 历史成员端点与当前 Binding-B-A/runtime、显式 manual/hostname port、URI-null、raw/Base64 unsupported-null、同次 ZIP 原 bytes 与混合零 partial 均有原件。原输入、预期、key/seal 不改，不由输出反算 oracle。
 

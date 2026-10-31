@@ -5,7 +5,7 @@
 
 Worker Acer 与 PM 派前封存的不同 Willow 已分别完成 FinalMask 空 settings 控件编辑 Save、同 DB/key 新 Controller/browser 完整回读 Compile、显式 Push applied、Clients 同次原 Blob、固定官方 Core 26.7.28/5ca6f4b 双向、仅错 PSK 拒绝及原 Blob 恢复；Save-only Y/applied X 和同次 ZIP 原 bytes/混合全 null 也有原件。旧失败和各 runner/外层退出值、unknown 不补因果，完整边界取 [唯一任务](workers/hy2-sudoku-native.md)。
 
-本任最后区间和本人三依据在 [PM15 入口](README.md#pm3334-本任区间与续任依据)：仅整合已提交成熟材料、独立最终 head review/merge、必要领域/catalog/API/Reference、Worker 接受归档和资源交清；来源无变复用已验结果，不重跑现场或扩矩阵。精确产品 PR、接受/归档及资源 owner/到期动作取原 Issue 和消息箱；不将本文功能证明当运行终态或提前接受。
+本任最后区间和本人三依据在 [PM15 入口](README.md#pm3334-本任区间与续任依据)：仅整合已提交成熟材料、独立最终 head review/merge、必要领域/catalog/API/Reference、Worker 接受归档和资源交清；来源无变复用已验结果，不重跑现场或扩矩阵。唯一 Worker 本人最终交付已由 PM 独立接受并运行归档；精确产品 PR、接受/归档及资源 owner/到期动作取原 Issue 和消息箱；不将本文功能证明当运行终态或提前接受。
 
 全部原件和指定树/branch/refs/keys 保留，source 原截止 2026-11-01T16:00:00Z 不延长；最终 Controller/UI 的 Docker 与 LAN/公网目标不变。以下原区间只保历史，不恢复旧许可。
 <!-- PM3334_FINAL_CURRENT_END -->

@@ -1,7 +1,7 @@
 <!-- PM3334_FINAL_CURRENT_BEGIN -->
-## 当前：单 UDP Sudoku native 已由 PM 独立完整亲验，进入原任务最终交付
+## 当前：单 UDP Sudoku native 已由 PM 独立完整亲验，Worker 原目标已验收
 
-能力合同与全部原署名继续适用。Worker c4f94689 已提交的四份成熟材料由 PM 整合；Acer 正常产品链与 PM 使用原封不同 Willow 的独立完整正常链分别有原件，产品 review/merge 与 Worker 验收只由 PM15-2211 决定。PM-only Worker、原 assigned/detached 与唯一产品分支不变；SUP 只审短证据，不替本人亲验或接受。
+能力合同与全部原署名继续适用。Worker c4f94689 已提交的四份成熟材料及本人最终交付 edea86e0 署名由 PM 整合；Acer 正常产品链与 PM 使用原封不同 Willow 的独立完整正常链分别有原件。PM 已据本人 delivered 与独立产品验证接受唯一 Worker，运行归档 complete；产品最终 head review/merge 仍由 PM15-2211 决定，精确状态取原 Issue/消息箱。PM-only Worker、原 assigned/detached 与唯一产品分支不变；SUP 只审短证据，不替本人亲验或接受。
 
 十字段/alias/null/未规范化有效 ASCII 和大 padding 原值保留，FinalMask 从空 settings 控件 Save→同 DB/key 新 Controller/browser 完整回读 Compile→显式 Push 六阶段 succeeded/applied→Clients 单 POST/preview/原 Blob→固定官方 26.7.28/5ca6f4b 双向、仅错 PSK 拒绝和未改 Blob 恢复已闭合。Save-only Y/applied X、同 Frozen 历史 member/端点与当前 Binding-B-A/runtime、显式 manual/hostname port、URI-null/raw-Base64 unsupported-null/同次 ZIP 原 bytes 与混合零 partial 保持。
 
@@ -9,9 +9,9 @@ Acer 两次 Node runner1/外层0、首 compare 差值/file PID unknown、早于 
 
 本任 PM 最后有界区间及三依据取 [PM15 入口](../README.md#pm3334-本任区间与续任依据) 和 SUP3334 原指令。产品及管理准确终态取 #2211/#2212/消息箱；以下旧“当前/本段”只属历史，不恢复旧许可。
 
-### W15-2212 最终本人交付收尾区间
+### W15-2212 原最终本人交付收尾区间（已完成）
 
-- `scope`：同一 W15-2212/#2212、原 assigned 与 sol/high never/full，由唯一 PM15-2211 管理。原实现/材料和首完整正常集成目标已具备 c4 本人署名及结果；消息箱仍为 checkpoint decision，正式 close 必须有本人 delivered。先独立核本次区间/续任三依据、原 Role/终态/全 queue/单写者和保全；实际保护 fetch/read/integrate PM 本次发布的四份 current 精确 commit/hash（派遣正文给出），只作必要 doc-only 整合、在本任务末尾本人最终交付署名及原目标 delivered。复用 c4/原 checkpoint，不重建历史，不接触 PM Willow 私料，不改实现/材料，不新 build/prepare/远端/UI/HTTP/Core run；这不是普通 doc ack 或扩另一业务。
+- `scope`：同一 W15-2212/#2212、原 assigned 与 sol/high never/full，由唯一 PM15-2211 管理。原实现/材料和首完整正常集成目标已具备 c4 本人署名及结果；派遣时消息箱为 checkpoint decision，正式 close 必须有本人 delivered；该本人交付及 PM 独立验收/归档现已完成。先独立核本次区间/续任三依据、原 Role/终态/全 queue/单写者和保全；实际保护 fetch/read/integrate PM 本次发布的四份 current 精确 commit/hash（派遣正文给出），只作必要 doc-only 整合、在本任务末尾本人最终交付署名及原目标 delivered。复用 c4/原 checkpoint，不重建历史，不接触 PM Willow 私料，不改实现/材料，不新 build/prepare/远端/UI/HTTP/Core run；这不是普通 doc ack 或扩另一业务。
 - `end_condition`：本人实际取版、原交付/资源/真实终态边界准确签署为 immutable commit，向 PM 发有证据的 delivered 并自然简短返回；若来源、owner/控制或理解不能可靠对齐则更早 decision/request-handoff，不强续。产品最终 head review/merge 和独立验收归 PM，不由 Worker 提前宣布 accepted。
 - `review_triggers`：原绑定/模型/权限/assigned/队列或单写者矛盾，所取文档与已交 source/原目标不符，需实质新材料/实现/运行、原结果/保全矛盾或上下文不可靠时停相关动作交 PM。所有原署名字节、成功失败、封存 inputs/expected/key、原 SSH keys/remote before/root/bundle/Core/指定树 branch refs 保留；source 原 2026-11-01T16:00:00Z 不延长。归档不授权删除，资源只交 owner 与到期动作。
 <!-- PM3334_FINAL_CURRENT_END -->
@@ -759,3 +759,22 @@ Task a79299e8a0b7a3e6dd7bea5f9f6fdb45 / revision e8c6fd718e5a6b62639fa9e90b846cb
 本任到界：连续性收益已兑现为一个真实正常原生链与控制保全，当前授权/owner/spec/source/原已证未证可靠，但原首 checkpoint 结束条件现在满足，续任依据失效。只完成本人 immutable 签署/seal/decision 交唯一 PM 后自然返回；不为普通 ack、新 Willow/产品/资源段延长。完整不同输入亲验/终验/review-merge/current/catalog/API/Reference/资源后段由 PM 再定区间。
 
 原件在 assigned .local/hy2-sudoku-native/normal3312-r{1,2}及-source 和同包 worker-normal3312-successor-checkpoint.{md,json}/immutable-manifest.json；七doc311c精确实取doc-only caf463fb、材料修正7c489693，实际Go/SPA公开本题构建原bytes/stamp9b3a6d1复用且15生产/prepare源hash同原。旧9c所有历史/全部署名与PM冻结prefix保留，selected hash/Go stamp不冒完整ambient/transitive来源。本人最终decision仅报唯一PM15-2211/01a18c38-ff97，现无活业务/控制writer交接，不联系SUP，source原2026-11-01T16:00:00Z不延长。
+
+
+## W15-2212 capi 本人 PM3334 原目标最终交付署名（2026-10-31）
+
+本人以同一 W15-2212/#2212 最终交付原目标：既有 HY2/TLS 单 UDP Sudoku native 实现、本人 c4 提交的 prepare/run/normal-native/README 可运行材料，以及原 Acer 首可靠完整正常集成成果。原 c4 署名、checkpoint decision3327 和原请求/结果继续保持，今回不是把旧 decision 当 delivered/accepted，而是本人按 PM3334 最终收尾区间给有证据的 delivered。
+
+本次 fresh 核同一 thread01a18c68-089b、当前 turn01a19037-9ab2、唯一直属 PM15-2211 实际01a18cce-d696；own capi/HOME/CODEX_HOME/auth metadata、daemon/socket0.166.0、实际 sol/high never/full、assigned clean detached c4；原准确前 turn01a18c68-08d2 completed/error=null、全queue空，paused/handoff无。连续性收益是本人旧完整交付与新PM精确版本可直接闭合，换任会重复本人签署/原结果边界归属；可靠性由上述 fresh 和 c4 原件/不变源支撑，无旧矩阵重建；本段仅续到这份最终 delivered 交 PM，自然返回，不等 accepted 或普通 ack。
+
+319c0f5c 四 current 完整新增正文和本任三字段已实际读取，四 sha256/bytes 匹配指令，fetch--no-prune/命令级safe.directory及禁gc/maintenance/prune实际工具exit0；doc-only integrate d1e38eff。四份 c4 原文均是本次发布版精确后缀，所有旧 literal/本人署名保留；其余 tracked 代码和材料不改。15 所选生产单元与四份材料的 c4/319c 原字节独核相同，不取未验PM产品merge、不追认未读b104。
+
+本人原 Acer 从合法空settings原控件编辑十字段/alias/null/有效ASCII及原值→Submit-SaveX→同DB-key新Controller/browser完整回读Compile→显式Push六阶段succeeded/applied→正常Clients一次POST-preview-原Blob8666b812→官方26.7.28/5ca6f4b真实3562→3575、仅错PSK exit56无新marker、原Blob恢复1060→1073；同 Agent35734/Core35854:65594527 的18原阶段保持身份和active config，Y仅Save/appliedX与savedY unapplied、manual明确port、当前Binding blocked/null和恢复、raw/Base64 unsupported-null、同次ZIP原bytes/混合全null原证据按 c4 版本复用。本轮不执行任何 build/prepare/远端/SSH/UI/HTTP/Core/run/恢复，也不重读2598原件。PM已完成不同 Willow 只取四公开current的短结论，不读取其input/expected/key/335xx私料，不冒本人或SUP亲验。
+
+准确终态仍分列：Acer r1/r2 Node业务runner1、各外层工具wrapper0；r2首次protected compare1具体差值 unknown、file模式自列39464当场完整身份 unknown，早于PM控制指令的原成熟-c收尾0、独立下载/解包0。原准确自有PID/FD/IPC/ports和原三canonical文件/SSH keys/保护身份最终核验取10-30原件，不冒此次live现场；历史Chrome逐PID及少量预存FD未测仍unknown，selected source/Go stamp不证明完整ambient/transitive/toolchain。旧3304 SIGSEGV/runtime_unknown/恢复失败/晚读首错/错PSK因果限制不补旧因果。
+
+资源交回：本题 W15 产生的 assigned/c4/history/原Acer输入expected-seal-DBkey/全部成功失败run与.source材料交唯一PM15-2211接收保管；原remote r1/r2 before-root-bundle-Core属#2211本题材料，由PM统筹后续控制/保管，用户服务器/原SSH keys及原服务的所有权不变。指定2208/2204/2201树branch、c002锁refs/PM17六refs/old-stack.bundle/CF-DD/heads仍归原owner，不由本人重分配或清理；具体跨owner归属此次未重核，PM沿原owner和保全入口处置。本人归档不删除原件；到source原截止2026-11-01T16:00:00Z停止扩source、保留原证据/keys/refs，任何到期回收由PM/原owner按既有明确授权执行，不把source截止当删除许可。最终Docker/LAN公网目标不缩小。
+
+本任结束条件现在满足：仅本人最终签署与immutable原件交唯一PM report delivered 后自然返回。PM最终产品head review/merge、Worker独立验收/close归档及跨owner资源收口由PM完成，本人不宣称accepted或最终已merge，不联系SUP。新冲突则带原件decision；没有新的实现、现场或材料增长。
+
+本人本次取版、fresh与最终交付证据在 assigned .local/hy2-sudoku-native/pm3334-final-delivery/{preflight,docs-acquisition,delivery}.json及delivery.md/seal.json，immutable提交取本节实际Git提交和delivery.json；原c4末尾署名与所有旧原文保持。
