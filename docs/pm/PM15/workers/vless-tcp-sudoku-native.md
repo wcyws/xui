@@ -271,3 +271,13 @@ CSV与FUNCTION_CONTRACTS镜像同轮一致；function_id/pm/implementation_owner
 本任停止依赖动作并同任务交回。本人首个只读 fresh 辅助调用直接运行 ssh，漏用现正常材料 shell 已有的 sudo -n 包装；返回 SSH CLI 255/stdout0，安全类别为 identity not accessible + permission denied。原 root 私钥仅 stat 为 root:root/0600，未展示、改权限、换 key 或探默认 identity；不能据此认定正常 TestNodeSSH/远端 Agent/Core失败，旧未知500亦不归因。原请求与原始安全 transport 私料、错误可得范围、精确受限路径及下一 consumer 语义见 `.local/vless-tcp-sudoku-native/normal-safe-next-return.json`。没有再发 SSH、诊断、cleanup 或产品依赖。
 
 已交：实际绑定与精确旧 archive；cc63562 current 原合同/原署名保全，doc-only a832725a；本人适用 spec/provider/固定最新 Reference 单元及四原 seal/同 DB-key/完整五预期核验；仅 normal-native 的 root/unit/gate 和 README local/remote 新根适配。prepare.go/run.mjs/84行诊断及全部生产路径不改。新 source 只封存已作变更以供 PM review，build/local normal-next-r2/remote新根准备及全部正常产品链未执行，不以外层 exit0或旧两200报通过。下一可靠 owner 是唯一 PM15-2214 安排的同任务继任；按已有普通授权使用正常材料原 sudo consumer 重新取得本人 fresh，先 source/build seal 报告再首正常完整 run。无需改私钥权限、重新授权或增加生产修复。原件/旧失败根/SSHkeys/PM八oracle/截止仍保全；无充分继续现场理由，本次交接不以包装补救撤销。
+
+## W15-2215 本次独立继任阅读与采用署名（01a1923f）
+
+本人 01a1923f-8371-73b0-be25-8ec1cc00d40e/首 turn 01a1923f-83d2-71f3-adee-e46ddf18bf84，capi 独立持久非fork、gpt-6.1-sol/high never/full、assigned 原 detached015b 树，沿本次唯一 result 已实际换绑；旧对应 completed/error=null/完整 queue 空与精确 archive 实核，唯一直属为实际 PM01a19208。
+
+本人全文读精确78172694 Task273行/有效完整合同与全部原署名，并实读7d29ba39两doc三current差异、doc-only实集成 e99625ce。适用spec/真实Frozen历史member和当前Binding-B-A-runtime/VLESS公开投影/共用Sudoku validator/F06-F09/原Blob-ZIP，以及真正SSH/Auth/trust、AgentConfig/Bootstrapper/RenderXrayUnit、FinalMask和Save回读Compile的必要完整函数已实读；固定官方26.7.28/5ca6f4b7只读checkout与最新八单元/crypto固定v0.54.0及latest四diff/3x固定latest相关函数已本人实核，不升级或借PM摘要替读。四正常proof全文读且产品/source保持015b。
+
+原四fixture全部bytes/mode/uid/gid/mtime本人独核同；从原输入、完整合同独立构造五份完整literal逐项等于原expected，十字段/alias/null/空pattern/uint32、历史X与当前Y及请求明确advertised port已核，无重冻或key轮换。先行本机校验误拒空pattern、误把Y显式port取listen port、误假定authority字段裸host/无suffix，均以实际validator/原请求/唯一provider纠正，未改原件/source/生产、未build/run/remote写；原完整业务无新反证。sup3348唯一authority/instruction全文仅进程内部读，现sudo consumer必要adapter仅拆resource host:port及原字段映射，原key权限不变。
+
+本任三字段及截止不变；当前续任收益是必要实读已完成、控制清楚且下一为同源build/首写fresh/唯一首完整正常链，尚未实际产品，不以准备回执设门槛。到首完整结果或真实重要依赖即交唯一PM，不进八oracle/第二run/review-merge/accepted；可靠性/控制/原件反证或准备扩段无充分依据即安全交回。各私有receipt在assigned normal3400-worker-*，原PM current/首冻结及全部历史署名原bytes保留。
