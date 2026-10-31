@@ -446,6 +446,54 @@ func TestStaticExportRealProvidersSourcesLimitsAndReadOnly(t *testing.T) {
 	}
 	_, err = db.Exec(`PRAGMA query_only=OFF`)
 	must(err)
+	// Sudoku uses the same immutable source/member and paired Draft metadata;
+	// exporting under SQLite query_only also proves no renderer writes.
+	sudokuX := `{"udp":[{"type":"sudoku","settings":{"password":"短","ascii":" Entropy ","customTables":["XXPPVVVV","","XXPPVVVV"],"custom_tables":["ignored"],"padding_min":4294967295}}]}`
+	sudokuY := `{"udp":[{"type":"sudoku","settings":{"ascii":"ASCII","custom_table":"ignored","paddingMax":0,"padding_max":123}}]}`
+	ins[1].AdvertisedAddress, ins[1].Security.TLS.ServerName = "sudoku-x.test", "sudoku-x-sni.test"
+	must(json.Unmarshal([]byte(sudokuX), &ins[1].FinalMask))
+	_, err = drafts.NewPatchService(dr).PatchDraft(ctx, "node", drafts.Patch{Inbounds: &ins})
+	must(err)
+	sudokuFrozen, err := preview.CompileFrozen(ctx, "node")
+	must(err)
+	sudokuRev, err := drafts.NewRevisionService(dr).CreateRevision(ctx, sudokuFrozen)
+	must(err)
+	must(dr.SetAppliedRevision(ctx, "node", sudokuRev.RevisionID))
+	ins[1].AdvertisedAddress, ins[1].Security.TLS.ServerName = "sudoku-y.test", "sudoku-y-sni.test"
+	must(json.Unmarshal([]byte(sudokuY), &ins[1].FinalMask))
+	_, err = drafts.NewPatchService(dr).PatchDraft(ctx, "node", drafts.Patch{Inbounds: &ins})
+	must(err)
+	_, err = db.Exec(`PRAGMA query_only=ON`)
+	must(err)
+	req.Selection = []ex.Selection{{NodeID: "node", InboundID: "h", EndpointSource: "hostname_binding", Advertised: ex.Advertised{Port: 33424}}}
+	for _, source := range []string{"applied", "saved_draft"} {
+		req.Source = source
+		beforeApplied, beforeSaved, beforeObserved := applied.calls, saved.calls, obs.calls
+		got := evaluate()
+		if got.Artifact == nil || got.Rows[0].Status != "exportable" || got.Rows[0].URI != nil || obs.calls != beforeObserved+1 || source == "applied" && (applied.calls != beforeApplied+1 || saved.calls != beforeSaved) || source == "saved_draft" && (saved.calls != beforeSaved+1 || applied.calls != beforeApplied) {
+			t.Fatal(got, applied.calls, saved.calls, obs.calls)
+		}
+		var config struct {
+			Outbounds []struct {
+				Stream struct {
+					FinalMask json.RawMessage `json:"finalmask"`
+				} `json:"streamSettings"`
+			}
+		}
+		must(json.Unmarshal([]byte(got.Artifact.Content), &config))
+		wantMask, wantHost := sudokuX, "sudoku-x.test"
+		if source == "saved_draft" {
+			wantMask, wantHost = sudokuY, "sudoku-y.test"
+		}
+		var actual, expected any
+		must(json.Unmarshal(config.Outbounds[0].Stream.FinalMask, &actual))
+		must(json.Unmarshal([]byte(wantMask), &expected))
+		if !reflect.DeepEqual(actual, expected) || got.Rows[0].Endpoint.AdvertisedHost != wantHost || source == "applied" && *got.Rows[0].Source.RevisionID != sudokuRev.RevisionID || got.Rows[0].Source.Unapplied != (source == "saved_draft") {
+			t.Fatal("Sudoku replaced the selected source", got)
+		}
+	}
+	_, err = db.Exec(`PRAGMA query_only=OFF`)
+	must(err)
 	db.Close()
 	if r, e := service.ExportStaticSubscription(ctx, req); e == nil || r.Artifact != nil || r.Rows != nil {
 		t.Fatal("mandatory SQL failure hidden", r, e)

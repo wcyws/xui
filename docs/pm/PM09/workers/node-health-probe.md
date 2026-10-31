@@ -26,7 +26,7 @@ Integrating PM09-2056 直属 SUPERVISOR；唯一正式 Worker `WORKER-PM09-2056`
 
 每 Node+Inbound 是一个监测入口；保存一个现有 ClientID 与现有导出 Selection 的 advertised host/port、TLS server_name/可空 reality_short_id/pin。复用原显式选项、真实 Client/Binding/入站来源；不存 secret URI/native JSON，不用 Node.Host 推公网入口。无选择/无 applied/不支持如实未检查。页面能看到该 Node 的已有入口及未选择范围，不能把所选成功推广到全部入口/用户。
 
-选择只保存，不探测；后端执行时每次通过同一原 exporter 的 applied+xray_json、唯一 selection、实际本地 SOCKS port，取同次source revision和完整native artifact，不要求row URI；[#2208 GECKO native](../../PM15/workers/hy2-gecko-native.md)成功可uri=null，其业务blocked/格式unsupported仍无artifact，不能清理由运行。此受影响接缝只复用原exporter，不新增监测能力或本域运行成功声明。保原 Binding/B/A/runtime mismatch、unsupported、身份历史认证和未知边界，不 Compile/Push，不改 exporter 原请求合同。现 export 已 import telemetry，禁止 telemetry 反向 import export 形成环；用 app 薄 adapter 注入最小执行输入/输出，或依现依赖方向实现，不建通用探针框架。
+选择只保存，不探测；后端执行时每次通过同一原 exporter 的 applied+xray_json、唯一 selection、实际本地 SOCKS port，取同次source revision和完整native artifact，不要求row URI；[#2208 GECKO native](../../PM15/workers/hy2-gecko-native.md)及[#2211 Sudoku native](../../PM15/workers/hy2-sudoku-native.md)成功可uri=null，其业务blocked/格式unsupported仍无artifact，不能清理由运行。此受影响接缝只复用原exporter，不新增监测能力或本域运行成功声明。保原 Binding/B/A/runtime mismatch、unsupported、身份历史认证和未知边界，不 Compile/Push，不改 exporter 原请求合同。现 export 已 import telemetry，禁止 telemetry 反向 import export 形成环；用 app 薄 adapter 注入最小执行输入/输出，或依现依赖方向实现，不建通用探针框架。
 
 固定官方 Xray `v26.7.28`，由 Controller 实际网络启动一次短生命客户端，唯一 loopback SOCKS→选定 Node advertised 外部入口→其出站→`https://www.google.com/generate_204`。HTTP 正常 TLS 验证、保域名经代理侧解析，禁止重定向与直连退路；只有实际 HTTP 204 才成功。固定目标是运行依赖，失败不自动归因 Node 配置；只报告实际可知安全原因，不泄完整 config/URI/认证/Core原日志。每次整体最多 30 秒（含来源/启动/请求），单 HTTPS 最多 15 秒，子进程取消回收、敏感临时配置 0600 用后回收。固定成功条件不引入 URL/频率配置。
 
