@@ -1,3 +1,15 @@
+## 当前 VLESS #2214：PM3421本人已读范围与未验接续（安全交回）
+
+本任01a192d8全文读3e3 Task全部合同/原署名与指定normal3410六原件；本人必要PRODUCT/CONFIG_FIELDS/ARCHITECTURE、static/source/native/ZIP/hostname spec区间，真实F01 endpoints.go全文/同DB Frozen readers/telemetry observation与实际native/static/all-clients/provider、四normal材料已读。原source9a/1472/fivebinary/four fixture-five literal前任有效独核结论按版复用，private当前binary/fixture metadata/key/leafpin-only five literal核同；不借前任阅读声明填本任缺项。
+
+fixed26.7.28@5ca6f4b7 Sudoku十字段声明/Build body、config完整、classic/packed/codec完整单元与缓存latest对应声明/config本任已读；相关字段原值与alias/native保持，server tcp/client raw语义已从实际provider/spec独立核明。Fresh latest HEAD本任已实际ls-remote核a4a3dff5/c621ba90/30a33513，原缓存/normal3400比较有效；**table、TCP fixed/latest、3x streamData/genVless/filter、crypto完整必要单元本任未读**，不能声明完整Reference读取或采用论证闭环。下一PM仅按剩余审验实际需要补读，不重建历史、不升级依赖。
+
+原local checker7b1b64fe line58要求export runtime.applied，本任full F01 projectRuntime与static DTO状态支持same-applied-revision/confirmed NodeA+ClientB+decision允许的observed_allow；Task receipt.runtimeState=applied仍独立保留。新normal3421 HTTP v2及原stderr保真，对HTTP/原Blob/ZIP完整原件已独核。bytes v1误取原consumer exit字段，v2纠正returncode后在混合15个identityglob计为14处止；12份实物bytes与wrong/restore断点前到达，但未完成14 Core-Task/原r3cleanup/current保全，不能依outer0/自身局部审验当产品通过。
+
+本任可靠性触发交回，原件/metadata/明确剩余来源和两失败版本在normal3421/pm-safe-return.md/json。W后续9a/21ec/f38四原署名已本人完整读并精确Task集成，署名仍归W，源/产品结论边界不改。唯一sup3348私有SSHauthority仍沿原供给，本任没有SSH/remote操作、未读其credential，不虚构本人provider-private读取；业务删除、生产改动或新run无本次授权。
+
+### 以下原3e3 Reference任期current全文为历史签署（不补作本任已读）
+
 ## 当前 VLESS 单 TCP Sudoku native #2214：PM15-2214本人实读与安全交回（SUP3410／3421）
 
 本PM01a19278本人全文读c959 Task全部298行有效完整合同/全部原署名、适用spec和四normal proof；下一动作必要的同DB Frozen历史member/endpoint与当前Binding-B-A-runtime、现VLESS公开投影/Sudoku validator/native/一次F09/原Blob-ZIP、SSH Close-Run-Auth-trust-HTTP安全语义及AgentConfig/Bootstrapper/RenderXrayUnit完整相关函数已实读。本人本机metadata核四proof同335645ac、四原fixture与PM seal/八sizehash同；335645ac同源build和原five literal的前任独核结论按版复用，input/expected/key不stdout、不重冻轮换。

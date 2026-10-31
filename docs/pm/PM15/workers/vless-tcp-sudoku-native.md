@@ -1,5 +1,33 @@
 # VLESS 单 TCP Sudoku 原生导出与正常消费 — #2214
 
+## 当前 PM3421：原 r3 HTTP 已独核，完整结论未成，安全交回
+
+本任 PM15-2214 `01a192d8-fffa-7ea3-8a5a-6618c596470d`（capi / gpt-6.1-sol max / never-full / 独立持久非fork），assigned 原PM树及唯一 `codex/pm15-vless-tcp-sudoku-native-2214`，直属稳定SUP `01a19272-24b2-7ef0-9dfe-5c931a945cbf`。本次SUP3421唯一result已实际finish-handoff，旧PM最新对应`01a192d6` release且fresh completed/error=null/fullqueue空，精确旧任archive独立complete；一次takeover-complete decision **3426** 已送SUP。旧sup3410/3400及更早结果均已完成，不reuse。
+
+本任区间逐字沿本次sup3421-pm-next-work-interval.json（下列三字段）；原完整目标/合同和全部原署名保持。**当前因本人重复本地准备结构误判，原续任依据失效，提前安全交回。原独核结束条件尚未达成：完整normal-r3没有PM PASS，也没有已裁定生产依赖。**不因局部HTTP或字节比较延伸后段。
+
+已核：本人完整3e3 Task/全部合同署名、normal3410六原件、必要spec/真实同DB provider与四normal材料，按版复用前任source9a465046/1472源/五binary与原四fixture/five literal独核。本任private核五binary、原fixture bytes/mode/uid/gid/mtime、原DB-key与原leafpin唯一解析仍同；原input/expected/key不输出或改写。
+
+原checker7b1b64fe第58行把导出runtime.state当applied；本人从实际F01 projectRuntime与静态DTO合同核明：历史source.kind=applied、Task Apply.runtimeState=applied，导出确认同revision且当前NodeA/ClientB/inbound/client允许为**observed_allow**。原checker/AssertionError/exit1/stderr保原。本任新local HTTP v2独核16组实际请求/HTTP、十字段从{}原settings控件SaveX/同DB-key新Controller-browser全文回读Compile、Task15066491ea834d02d1011145d5fe72ba/revision8ff1ff12d87126de425d6ddcf3c8a3a8六阶段applied、单POST原preview/Blob、历史X与savedY/currentUUID/Binding-B-A-runtime、显式manual/hostnameport、URI-null/raw-Base64unsupported-null、两ClientZIP同response原bytes/混合整包null，exit0只证明这一HTTP原件审验。
+
+本地bytes/control v1在原consumer退出收据字段exit处KeyError；原件和材料源码实际returncode，五次均0。保v1/stderr后v2仅改该字段，断点前已实比四次70001上传/112003返回及四marker共12份完整bytes，固定Core消费同原文件、错密码唯一变化curl56/marker1→1、原Blob恢复、Y后原X和ZIP第二Client实际数据；v2随后在第138行len(identity-*.json)==14停，实际15且含identity-y-http。原v1/v2/错误均保留，**没有完整Core-Task/cleanup通过收据**；不再开发第三版，不据W声明或本机前半核验accept。
+
+剩余接续点：沿同一normal-r3原件，按实际14组identity/snapshot/journal/Agent对应核CorePID/start/官方hash/配置/Taskboot及revision；再核原r3三canonical完整metadata恢复、九keys/四PID身份、服务/runtime/socket/lock/ports/root-processes和必要current只读控制；补下一判断真实必要的本人Reference/source单元。table、TCP fixed/latest、3x相关投影和crypto完整必要单元本任未读，不借前任签名/hash代读。原W后续9a/21ec/f38四原署名已本人完整读并在本Task逐字合入，明确仍为W署名，不改为PM验真。
+
+唯一W仍`01a192a0`/clean detachedf38，fresh latest`01a192a0-5ffb`completed/error=null/fullqueue空；3419 delivered、3420runtime_settled按原语义未handle/未accept，不为普通接续确认唤醒W，接续人仅合入下一必要实质指令。17:16本PMlatest`01a192d9`inProgress/error=null，完整queue尚有原W通知`rm-ac6305cce8b847c3abc8058bf789e18c`/queue`01a192e2-f442-7182-a04d-08edc6debd70`。本turn停止新增仅收口；以后新turn必须fresh对应交权或natural completed，**不能借本turn或旧01a192a5 release跨新事实换绑**。下一唯一PM由稳定SUP按原创建权决定，不自行create/复用result。
+
+本任无SSH/远端/产品run、无生产或fixture写入。fresh三Controller已无/local34510空、PM派前八oracle仅seal metadata核同c9a4c21d，未运行它们；r3远端和其14对/cleanup只保W原测声明，尚无本任fresh独核。HY2 resource-custody与sup3363有限decision/fresh短入口已读，沿有效保全决定，不重建全历史DAG/ignored。全部旧树/refs/bundles/key/input-expected/seals/成功失败r2-r1和r3原址原owner保留，sup3348两文件仍唯一私有SSHauthority（本任未用SSH，未读其credential）。source2026-11-01T16:00:00Z不延长，到点不新增source/run，由稳定SUP/原owner保留恢复，无timer/lease/到期删除；Git写禁gc/maintenance，fetch另禁prune。原PM独立WS/TLS/ASCII八oracle、Worker/PM accepted、产品PR/review/merge与Docker/LAN公网完整后段保持未授权。
+
+本任交回短包：[normal3421/pm-safe-return.md](../../../../.local/vless-tcp-sudoku-native/normal3421/pm-safe-return.md)、同目录JSON/两审验版本原失败/控制入口；旧normal3410保原。三字段如下，未重置结束条件：
+
+- `scope`：以capi同账号独立持久非fork PM15-2214继任接续原#1403/#2214/#2215完整VLESS单TCP Sudoku native，assigned原PM树/唯一branch，gpt-6.1-sol/max never/full，直属稳定SUPERVISOR01a19272。核本次sup3421-pm唯一result及原PM对应当前交权后实际换绑；独管现唯一W01a192a0，不自动重建Worker。本人全文读3e3bf8ea完整合同/全部原署名与必要spec/provider/Reference，复用前任source9a465046/1472源/五binary/原四fixture五literal独核的有效结论。先核原HTTP checker7b1b64fe第58行与原source.kind=applied/runtime.state=observed_allow/revision相同的真实语义映射，保原失败checker及stderr；继而对已交3419首修正完整normal-r3候选的原请求/Blob/Core真实双向、反证与恢复、历史源-当前资格、URI/ZIP和控制保全作完整独立审验。只需必要原件，不重跑现场或追旧cause；精确取得并保留W后续9a/21ec/f38全部原署名和文档，形成PM本人短审验结论交SUP。
+- `end_condition`：本人独立核清已交normal-r3完整正常候选：SaveX/同DB-key新Controller-browser回读Compile、Push真实Task/revision六阶段applied、Clients单POST完整preview/原Blob、固定官方Core原文件双向exactbytes、仅错Sudoku密码失败与原Blob恢复、Save-onlyY/currentUUID后原appliedX Blob仍双向、历史Frozen/member/endpoint及当前Binding-B-A-runtime资格、manual/hostname显式port、URI-null/rawBase64unsupported-null、同次两Client ZIP原bytes/混合整包null，连同源/构建和控制保全，交稳定SUP复议；或原件/合同/控制确有具体真实依赖，交清原错误、实际已证未证、准确owner/最小语义/精确必要路径及解除条件。局部检查或checker0不代完整结论。此段不自动新source/build/normal run、PM独立不同WS/TLS/ASCII八oracle终验、Worker/PM accepted、产品PR/review/merge或第二能力，完整后段保持。
+- `review_triggers`：Role/模型/assigned/对应最新turn交权或单写者冲突，原完整spec/source/fixture/历史身份-当前资格反证，需业务删除、新生产路径或跨owner共享资源；材料增长、重复准备控制错误、局部核验变反复历史重建、需要新现场运行或上下文可靠性变化时按DELIVERY三依据提前复议，无充分依据优先同任务交接，不等实际出错或按时长/压缩次数换任。普通已供资源与原sudo consumer自主，必要当前只读控制观察不等于新产品run；server tcp/client raw及原key/five literal不改，不追旧500、不重冻预期/另立provider。source2026-11-01T16:00:00Z不延长，到点不新增source/run由稳定SUP/原owner保留恢复，无timer/lease/到期删除；所有原件/keys/失败r2-r1/八oracle保全。
+
+## 原3e3完整合同与全部原署名（任期current为历史原文）
+
+以下3e3正文逐字保留；其中“本任/本人/current”归原署名者及原时点，当前绑定/决定只取上节。完整业务合同仍有效，不据旧区间重开业务。
+
 唯一 integrating owner 为 PM15-2214，直属稳定 SUPERVISOR；原任务 [#2214](https://github.com/wcyws/xui/issues/2214) / [#1403](https://github.com/wcyws/xui/issues/1403)，唯一 Worker W15-2215/[#2215](https://github.com/wcyws/xui/issues/2215)。完整产品合同、首冻结和全部原署名保留。**原SUP3410创建区间：PM15-2214 已实际接续为01a19278，接管报告3415交稳定SUP01a19272；原具体材料依赖已由创建者定义本次修正后首完整正常区间。仅run.mjs:91 server raw→tcp，保原client raw及five literal；保失败r2使用必要新r3 root，固定新source/build/fresh后推进首个修正完整正常结果。本PM独核后交SUP即到界，完整后段保留。** HY2 #2211/#2212、PR2213 accepted/archive不重开。
 
 ## 本任区间与首完整正常结果
@@ -318,3 +346,26 @@ CSV与FUNCTION_CONTRACTS镜像同轮一致；function_id/pm/implementation_owner
 ## W15-2215 本任精确文档取得署名（01a192a0）
 
 2026-10-31T15:45:36.466604+00:00，capi/thread01a192a0-5f97-7861-bdf6-83575beec251本人：全文读精确3c78245e Task309行全部有效合同与全部原署名、README及REFERENCE_NOTES最高本题current、原#2214/#2215完整正文和本次两发布评论。禁维护/禁prune实际fetch，三path仅doc-only集成108b95d6，字节/hash均与精确发布同；全部既有署名含335645ac、b5e81695原bytes保留，产品/四proof不变。自有capi环境/auth仅stat、sol/high never/full、独立非fork持久非空turn及assigned完整列表已核；旧最新对应doc-only01a19267自然completed/error=null、完整queue空。三交接文件本任区间逐字一致。当前尚未换绑、不report/ack，必要spec/source/provider/固定最新Reference与四proof尚待本人完整读；本署名仅文档取得，不能冒源码/现场或产品结果。下一完成必要读取和当前交权fresh后仅本次唯一result接管，再推进授权r3首修正完整链；原client raw/five literal/四fixture/DB-key保持，生产只读，r2/r1及原全部资源原址owner保全，旧500未知不追补，不自动第二run或PM八oracle/accepted。理解与取得原件在assigned normal3410-worker-understanding.md及normal3410-doc-acquisition.json。
+
+## W01a192a0后续原署名精确集成（9a/21ec/f38；本人为W，不改称PM独核）
+
+
+2026-10-31T15:54:31.123788+00:00 本任上下文恢复反思（capi/thread01a192a0）：本任三字段和唯一直属PM未变，当前ae71224b clean detached；唯一result已实际绑定，旧doc-only最新turn/完整queue fresh，精确archive complete另记；3416一次takeover-complete已交唯一PM。四proof完整阅读和server tcp/client raw直接provider已定位，但SSH consumer/固定最新Reference少数必要单元、本人四fixture/五literal核验未完，未改proof/build/远端。决定有界续任：下一小段把已读四proof的原输入→server normalization→client canonical→r3 root/seal实际耦合补齐，立即交接会重复这些正用于唯一assert修正的必要对照且拆断本任封版与首fresh链；可靠性证据是当前授权仅三材料路径+本Task、所有生产只读、原client raw和输入不变、唯一PM/无旧writer均明确，已读与缺项逐项分开，未借旧500或旧回执作本任通过。只续到首修正完整正常结果或具体真实重要依赖交回；额外source机制/第二run、fixture反证、控制冲突、继续重复重建或理解可靠性下降立即使理由失效，按原区间安全交接，不能以修复补救解除已定交回。下一接续点：补剩余必要阅读及原件核验→最小diff→同源封版/build/seal→本人首写fresh→唯一正常run；无扩段。
+
+2026-10-31T15:58:38.209510+00:00，capi/thread01a192a0本人必要读取/采用与r3材料封版署名：下一动作必要spec/provider/固定最新Reference完整单元及四proof本人已实读，精确范围/采用边界见assigned normal3410-source-read.json；八fixed文件与固定git同，最新四全字节同及config/TCP差异、3x两投影/filter、crypto四diff本人读，沿原成熟接线不升级。原四proof改前全bytes同335645ac；原1472source/fivebinary seal本人核仍有效，原四fixture bytes/metadata与五独立完整literal全同，不重冻轮换/输出key。仅run:91 server network raw→tcp、normal-native五处root/unit/gate r2→r3及README对应新根；prepare/其它runner/诊断/全部生产不变。全部原合同/署名与r2/r1根保持。下一只固定本次同源source/build/input-runtime seal后本人首fresh与唯一正常run，首结果或真实重要依赖即交唯一PM。未build/run/remote写，不冒完整产品通过；恢复反思三依据及失效点仍取本Task前段。
+
+2026-10-31T16:01:50.851161+00:00 本任准备控制反思：source9a465046已封、首build实际0且1472源/SPA/input-runtime/five binary seal已本人核；附加checker误假定所有binary有本head stamp，实际prepare无stamp且Go忽略worktree .git文件取父main，已以Go源码/assigned go-list及原335645ac五binary全bytes同核清；另一次本机receipt脚本语法错误执行前停止，无状态写入。这些不是旧500/产品反证，未放行失败前置或改变已定合同，但触发准备可靠性复议。只续下一首fresh和唯一正常run：当前新source/input-runtime封版与下一首写同链，立即换任会重复这条必须由首写者本人核的source→fresh对照；owner唯一PM、单写者本人、生产只读/原输入不动/已验与未验分开仍准确，未反复重建历史；首完整结果或任何真实重要依赖/再现控制理解偏移即结束，保首结果一次交回，不第二run/补生产/无限receipt。当前无本任remote请求/运行中build，下一接续点就是首fresh后原runner run。
+
+2026-10-31T16:12:03.798352+00:00，capi/thread01a192a0本人首修正完整正常结果与到界交付：source9a465046（仅server tcp断言+五处r3字面量/README）同源1472/SPA/five binary/input-runtime seal及本人首fresh/reserve0之后，唯一r3正常run实际0。空{}真控件SaveX/同DB-key新Controller-browser全文回读Compile200/servertcp、真实Push Task15066491ea834d02d1011145d5fe72ba/revision8ff1ff12d87126de425d6ddcf3c8a3a8六阶段applied/enforcementComplete走通；Clients单POST全文preview与原Blob，官方26.7.28/5ca6f4b7四次70001上传/112003返回及四marker原上传共12份逐bytes同。只错Sudoku密码curl56/marker不增，原Blob恢复双向；Save-onlyY/currentUUID变化后原appliedX Blob仍双向，历史Frozen/member/端点不混当前身份，currentBinding/B/A/runtime observed_allow、禁Binding negative、manual/hostname明确port、URI-null/raw-Base64unsupported-null、同次两ClientZIP原bytes/混合整包null均通过。14对CorePID61628:start75911159与TaskCoreBootID匹配且稳定，所有实际工具退出/成功wire无domainerror/negative typed可得范围在本人normal3410-worker-return.json及normal3410-result-review.json；Go内嵌父mainVCS限制单列，不冒sourceHEAD，五binary bytes同有效335645ac，无生产或依赖改动。三canonical sha/mode/uid/gid/mtime恢复、九keys/四所测protectedPID身份同，原Core/Agent inactive0/disabled/no-dropin、r3unit inactive/not-found0，runtime/socket/lock和34511..14清、root_processes空；三Controller/runner gone/local34510清，所有旧r2/r1原址owner/原四fixture metadata与key不变，新r3原件保留。a324实际current两doc21ecf5ea仅doc-only取得并保原所有署名，REFERENCE仍3c。首完整Worker目标实际完成，唯一PM待独立核；本任结束条件已满足，无继续第二run/PM八oracle/产品accepted的授权和收益，完整原目标后段由唯一PM决定，交delivered后自然final，不等待普通ack；sourceUTC截止不延長。
+
+## 本任 PM3421 初段续任反思（已失效，原文保留）
+
+PM15-2214 `01a192d8-fffa-7ea3-8a5a-6618c596470d` / capi / gpt-6.1-sol max / never-full / assigned 原唯一 branch，直属稳定 SUP `01a19272`；本任三字段沿本次 sup3421 唯一 result 不变。已实际 finish-handoff，旧最新对应 `01a192d6` release 且本任 fresh completed/error=null/fullqueue 空，精确归档独立 complete；一次 takeover-complete decision 3426 已报告，唯一 W `01a192a0` delivered3419/runtime_settled3420 保原语义未 accept。
+
+本次恢复/必要本地审验反思：连续收益为本人已把原 Task Apply.applied 与 source.applied/runtime.observed_allow 同 revision 的实际 provider/合同映射接到同一原 r3 HTTP/Blob，再核原消费文件及真实双向字节，立即换任会重复这个必要映射；可靠性证据为本任三字段、原完整合同/全部署名、单写者、已验/未验及原件精确入口均可定位，source9a/1472/fivebinary/原四fixture与五literal既有独核按版复用，没有混旧 turn、重建 run 或接受。自身一次原消费退出收据字段假设 exit 在本地 v1 停断，实际材料源码与五原件为 returncode，原脚本/错误保留，v2仅改该字段；不据 v1 冒后续结论。只续到既定原候选完整结论或具体真实依赖交 SUP。新准备结构/控制误判、需新现场、原源/资格反证或无法可靠判断使依据失效即交回，不滚动扩段；八 oracle、产品验收/review/merge均未授权。剩余接续点为原实物字节/14 Core-Task 对/cleanup及必要 current 只读保全、固定最新 Reference 必要单元和后续 W 原署名精确集成。
+
+## PM3421 本次失效与交接决定（本人）
+
+本人必要本地审验重复准备结构假设：bytes v1把原consumer退出returncode误取exit；保原错误后v2又把identity-*.json全部15个文件当14对Core，实际混入identity-y-http。正确停在未核Core-Task和cleanup之前。原HTTP语义映射与HTTP v2已清楚，断点前12份真实载荷/错密码恢复已对照，但本任续任可靠性失效；停止第三版探针和新增业务，沿直属稳定SUP同任务交接，不把自身失败当原生产反证/升级/新run理由。
+
+此前连续性收益仍存在，但不能覆盖两次原件结构假设暴露的证据准备可靠性缺口；没有足够依据由本任继续剩余独核。原三字段/owner/已验未验正确保留只是必要条件，不以它们、目标未完或错误可修复延长本任。下一个接续点是原14组Core-Task/cleanup及必要来源补读，同一结果、原件和候选不换；由稳定SUP决定唯一同任务续任，当前仅文档精确发布/保真交回。

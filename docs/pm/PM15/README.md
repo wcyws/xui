@@ -1,5 +1,18 @@
 # PM15 — Reuse, Static Export & Template Repository
 
+## 当前 VLESS #2214：PM3421安全交回，完整normal-r3仍未独核完成
+
+本任PM15-2214已沿SUP3421唯一result实际接续为`01a192d8`，sol/max never/full/assigned原唯一branch/非fork持久，直属稳定SUP`01a19272`；takeover-complete 3426已实际报告，旧最新对应01a192d6交权/completed与精确archive分列。原完整#1403/#2214/#2215合同/全部署名及[本任三字段/真实交回](workers/vless-tcp-sudoku-native.md#当前-pm3421原-r3-http-已独核完整结论未成安全交回)保持。
+
+本人已核明source.applied/Task Apply.applied与export runtime.observed_allow同revision的provider/合同映射，原checker7b1b64fe/错误不改；新local HTTP v2通过，Save-read-Compile/真实Task六阶段/单POST完整preview原Blob/历史X-savedY与当前资格/URI/ZIP原件已独核。原fixture-key/fivebinary及原leafpin-only five literal核同；bytes v2断点前12份实际bytes/仅错密码curl56无marker再恢复同原文件核到，随后把15个identityglob混成14组而停。自身重复结构准备错误使原续任依据失效，**完整Core-Task/cleanup及必要current控制没有PM PASS**，原候选也没有新生产反证。只安全交回，不第三版probe/newrun/八oracle/accepted/产品PR-review-merge。
+
+唯一W01a192a0仍delivered3419/runtime_settled3420、clean detachedf38/自然completed/fullqueue空，后续9a/21ec/f38四署名已本人完整读并逐字集成Task；仍按W原署名，不变为PM本人验证。原normal-next-r3完整原件入口和本任已验/未验、两个local失败版本在assigned`.local/vless-tcp-sudoku-native/normal3421/pm-safe-return.md/json`。当前PM队列仍有原W通知，下一SUP/继任须fresh最新对应turn交权或completed，不借首turnrelease；不为普通确认唤醒W，不reuse旧result。
+
+所有原资源/keys/r2-r1/r3与原eight-oracle seal保全；本任没有SSH/远端或产品run，三Controller现无/local34510空，八oracle seal c9a4c21d同。远端r3清理仅W原测声明待PM核，旧r2证书不代新r3。source2026-11-01T16:00:00Z不延长，生产只读、原sudo唯一authority、正常UI-fresh-CAS及最终Docker/LAN公网目标保持。最新有效路径和本任失效三依据取原Task当前节；稳定SUP决定唯一同任务PM接续。
+
+### 以下原3e3任期current全文保留为历史（原完整合同/署名不删）
+
+
 ## 当前 VLESS 单 TCP Sudoku native #2214：首结果候选已交，PM安全交回（SUP3410区间／3421）
 
 PM15-2214已实际接续为 `01a19278-c8b1-7400-9fed-a7acce9f4149`，capi/assigned原PM树与唯一branch、sol/max never/full/非fork持久；直属稳定SUP已实际01a19272。15:24沿本次唯一result换绑，原PM最新对应01a19271自然completed/errornull/fullqueue空、精确archive complete；接管报告3415一次交SUP。原#1403/#2214/#2215完整目标和[本任三字段/完整合同/全部原署名](workers/vless-tcp-sudoku-native.md#本任区间与首完整正常结果)保持。
