@@ -1,10 +1,10 @@
-## 当前：VLESS 单 TCP Sudoku native 首冻结 checkpoint — #2214
+## 当前：VLESS 单 TCP Sudoku native 唯一 Worker 实现与首正常结果 — #2214/#2215
 
-唯一 integrating PM15-2214直属稳定SUPERVISOR，原新能力目标与本任区间见 [冻结任务](workers/vless-tcp-sudoku-native.md)。本任只核完整合同/provider-consumer/固定与最新Reference、最小真实TCP双向接缝、精确支持、一个内聚Worker结果及可运行材料、本人不同输入的完整正常验证合同；首checkpoint交SUP即到界复议，当前不创建Worker、不实施或合并产品。
+唯一integrating PM15-2214仍原thread/assigned/branch/sol-max never-full，直属稳定SUPERVISOR已同Role换绑01a190c6-bc2f-7b82-ba70-ce03f0e393bb；明确续任与三依据取 [原冻结任务当前区间](workers/vless-tcp-sudoku-native.md#本任区间与恢复判断)及sup3344-pm2214-first-normal-interval。只独管唯一W15-2215/#2215完成实现、必要原consumer接线、最小可运行材料与首完整正常结果，PM核证据范围后交SUP checkpoint即到界；本段不启动PM独立WS完整终验、不产品merge、不提前accept Worker。
 
-固定官方Core26.7.28已在本题全新本地输入下核RAW none/TLS/TLS Vision双向，以及RAW none只错Sudoku password失败、恢复原文件成功。WS/gRPC/非H3 XHTTP等支持据固定实际调用核定，H3/UDP排除；完整Save→同DB-key新Controller/browser回读Compile→显式Push/applied→Clients原Blob/ZIP→固定Core正常消费尚未执行。PM独立WS/TLS/ASCII输入及expected已先封存；完整用户能力保留，后续实现/独立验收/唯一产品PR与精确catalog、文档及资源收口由SUP明确接续段。
+首冻结a2b64及固定Core本地RAW none/TLS/TLS Vision双向、RAW none只错password失败/原文件恢复按原件复用，不冒正常产品或全组合已跑。Worker默认sol/high、assigned新clean detached工作树，启动准确request/result、真实thread/turn/config/cwd和缺项入口见任务/#2215/mailbox，准备不冒Active。Worker自己的RAW/TLS/entropy input/expected须先封存，PM原8份WS/TLS/ASCII oracle不读不改；首正常Save→同DB-key新Controller/browser回读Compile→显式Push/真实Task/applied→Clients原Blob/ZIP→Core双向与反证、source-Y/历史身份端点/当前资格/格式字节由Worker本段交，PM独立终验及唯一产品收口仍未完成。
 
-本题角色/cwd/branch/权限、首冻结证据、原source截止与资源owner、三依据及下一接续点只取上述任务及#2214。旧HY2 #2211/#2212已accepted/archive、PR2213已合，以下原全文/有效证明/署名保原字节，只作旧能力证据；其旧“当前”、区间和次数不授权本题，不唤醒旧对象或重跑Acer/Willow。
+原sup3348 provider引用已补本题私料，PM用现存key/strict固定ECDSA/原known-hosts只读fresh SSH true exit0，未改keys，现场单写者/Node-Agent仍待唯一Worker首写fresh核。原source2026-11-01T16:00:00Z不延长、全部保全和资源owner不变，具体合同/原件/下接续点取任务。旧HY2 #2211/#2212已accepted/archive、PR2213已合，以下原全文/有效证明/署名保原字节，只作旧能力证据；其旧“当前”、区间和次数不授权本题，不唤醒旧对象或重跑Acer/Willow。
 
 <!-- PM3334_FINAL_CURRENT_BEGIN -->
 ## 当前：HY2 Sudoku native 已实现并完成 Acer 与独立 Willow 正常产品验证

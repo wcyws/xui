@@ -1,16 +1,16 @@
 # VLESS 单 TCP Sudoku 原生导出与正常消费 — #2214
 
-唯一 integrating owner 为 PM15-2214，直属稳定 SUPERVISOR；任务为 [#2214](https://github.com/wcyws/xui/issues/2214)，续 [#1403](https://github.com/wcyws/xui/issues/1403)。本文件是本题冻结合同、Worker 结果及 PM 独立验证的唯一入口。**当前只有首冻结 checkpoint；尚未创建 Worker、实现或验收产品、创建或合并产品 PR。** 旧 HY2 Sudoku #2211/#2212 已 accepted/archive，PR2213 已合，不作为本题 TCP 能力证明或执行许可。
+唯一 integrating owner 为 PM15-2214，直属稳定 SUPERVISOR；任务为 [#2214](https://github.com/wcyws/xui/issues/2214)，续 [#1403](https://github.com/wcyws/xui/issues/1403)。本文件是本题冻结合同、Worker结果及PM独立验证的唯一入口。**首冻结a2b64已交，当前按直属SUP明确续任推进唯一Worker实现、接线及首完整正常结果；本段不启动PM独立WS完整终验、不产品merge、不提前接受Worker。** 旧HY2 #2211/#2212已accepted/archive、PR2213已合，不作为本题TCP能力证明或执行许可。
 
 ## 本任区间与恢复判断
 
-- `scope`：独立核完整适用 spec、当前 provider/consumer、固定及最新 Reference；最小真实 Core 调用核 TCP 双端；冻结精确支持、输入输出与共享状态、一个内聚 Worker 结果及可运行材料、PM 不同业务输入的完整正常验证合同、依赖与资源 owner；交首冻结 checkpoint。
-- `end_condition`：首冻结 checkpoint 与具体接续点交直属 SUP 即到界，关键前提不成立则更早 decision。后续实现、Worker 派遣及产品验收段须直属 SUP 明确，不能因完整目标未完自行扩段。
+- `scope`：复用a2b64完整冻结合同及原assignment allowlist，PM独管唯一新正式W15-2215完成VLESS单TCP Sudoku native实现、必要原consumer接线、最小可运行材料与首完整正常结果；PM负责指导、spec/受影响范围/材料判断、必要返修及首结果checkpoint。
+- `end_condition`：Worker交出原合同首完整正常结果及原件，PM核清实现/接线、Save→同DB-key新Controller/browser回读Compile→显式Push/真实Task/revision/六阶段applied→Clients单POST完整preview/原Blob→固定Core双向、只错mask失败/原Blob恢复、source-Y/历史身份端点/当前Binding-B-A-runtime资格、URI-null/raw-Base64/ZIP同次bytes与mixed-null的证据范围，交SUP短checkpoint即到界再复议；真实关键依赖不能继续则更早交准确事实、保全、解除条件和owner。本段不亲跑PM独立WS完整终验、不产品merge、不提前accept Worker，完整后段目标不缩减。
 - `review_triggers`：TCP 双向或 transport-security 反证、spec/资格/来源冲突、业务删除、额外生产路径、跨 owner/资源冲突、调查与材料明显增长、多轮试错、反复历史重建或上下文可靠性下降。按 [DELIVERY 的恢复自查](../../../core/DELIVERY.md#上下文恢复自查)复议，无充分三依据则原任务 request-handoff。
 
-创建者原件为 `/work/xui/.local/supervisor-vless-tcp-sudoku-native-20261031/{pm-assignment.md,capability-decision.md,dispatch.json}`，全部已全文读，原件不改。本任 assigned `/work/xui/.worktrees/pm15-vless-tcp-sudoku-native-2214`，唯一 branch `codex/pm15-vless-tcp-sudoku-native-2214`，clean 基线 `b3cb2edbc5731321aa09bbd11b38b6ff6020e5e6`。实际独立持久 thread `01a190a0-12c3-74b2-b445-9da57db0cd9a`，首非空 turn `01a190a0-131d-7c53-8379-a70dc05d4279`，直属 SUP thread `01a19094-b0ab-71d3-837f-45776cbdf6de`；capi 自有 HOME/CODEX_HOME/auth metadata、非 fork、cwd 列表可见、实际 `gpt-6.1-sol/max`、never/full、Git/GitHub/Role 已核，首 status 已登记。默认 PM 配置适于已有成熟方向的合同整合，不用 helper。
+创建者原件为 `/work/xui/.local/supervisor-vless-tcp-sudoku-native-20261031/{pm-assignment.md,capability-decision.md,dispatch.json}`，已全文读、原件不改。本任assigned `/work/xui/.worktrees/pm15-vless-tcp-sudoku-native-2214`、唯一branch `codex/pm15-vless-tcp-sudoku-native-2214`、原clean基线 `b3cb2edbc5731321aa09bbd11b38b6ff6020e5e6`、首冻结 `a2b64de5329e0e61c1dac5726d77fb0598b3c0e7`。独立持久PM thread `01a190a0-12c3-74b2-b445-9da57db0cd9a`，当前续任turn `01a190cd-c6c7-7043-86c3-4bf32973900b`；稳定SUP同Role已实际换绑 `01a190c6-bc2f-7b82-ba70-ce03f0e393bb`，通知合入 `sup3344-pm2214-first-normal-interval`。capi自有HOME/CODEX_HOME、原非fork/cwd列表事实复用，当前实际sol/max never/full、clean a2b64、OPEN2214/无产品PR/无既有Worker及八封存size/hash完整已核；3345是已处理的原自然结束诊断，不称模型失败，不换档或重启凑delivery。
 
-本次恢复触发上下文反思；原区间、授权、基线、owner 及下一接续点未变。只续本段整理的三依据：刚核的 TCP 方向、transport 包裹顺序和同 PreparedEndpoint 消费直接决定冻结支持及独立 oracle，立即换任会重复这项必要版本对照；原源码、原输入/结果、清理收据及 live Git 可定向核，已验 Core 接缝与未验正常产品链分明，未混旧 UDP/旧区间前提；本理由只到本文件、封存独立输入与首 checkpoint 发布交 SUP，任何新反证、材料增长或可靠性下降提前失效，不进入实现段。
+本次触发为首冻结区间已到界，直属SUP以 `sup3344-pm2214-first-normal-interval` 明确同任务有界续任，PM独立判断适合原任务。三依据：刚核的TCP包裹/原VLESS公开投影/Save到Blob材料复用位置和封存前不同输入的期望选择，下一步必须传给同一个Worker并对首次结果核兑现，立即换PM会拆开该审查连续性；完整a2b64合同、同次provider/state与未运行正常主链、实际own配置/Git/Role/无Worker/封存完整对齐，原结果可定向复用，不重建旧历史或混入旧HY2/诊断；本理由只到唯一Worker首完整正常结果经PM核证据范围后交SUP或真实关键依赖交清，任何新反证、材料增长、多轮失败恢复、跨owner冲突或可靠性下降提前复议，理由不足同任务request-handoff，不续到PM独立终验或merge。
 
 ## 完整目标、价值与适用合同
 
@@ -98,9 +98,11 @@ XHTTP 的 TLS ALPN 恰为单项 `h3` 时，固定 `decideHTTPVersion`/server Lis
 
 八个 Core 子进程由本探针显式 SIGTERM 停止，收据逐 PID exit0/stopped=true，不能写成自然 completed；后续 `seam-cleanup-fresh.json` 核原 PID 已不存在、三端口可重新 bind。精确 marker TCP `127.0.0.1/32:35871` 的既有 Freedom allow 在服务器输入中先声明，非运行中注入或全局策略绕过。探针没有 Controller、browser、DB、Save、Push、Task、Agent 或产品 Blob；不证明正常产品或真实 Node recovery，也不借旧 HY2/远端成功。
 
-## 唯一未来 Worker 结果与最小可运行材料
+## 唯一 Worker 结果与最小可运行材料
 
-**一个内聚结果**：让正常 Clients 的 VLESS 单 TCP Sudoku native artifact 在同来源/资格合同下可导出、预览、下载、ZIP，并交能从原控件 Save 到固定 Core 双向及必要反证的可运行材料。实现、必要接线、针对共享状态的验证和正常证明材料一起交，不按文件/Function/前后端拆 Worker。当前无 Worker ID/Issue/assigned/turn；后续仅 PM按直属 SUP 明确区间创建、管理自己的唯一 Worker，不唤醒旧对象。
+**一个内聚结果**：让正常Clients的VLESS单TCP Sudoku native artifact在同来源/资格合同下可导出、预览、下载、ZIP，并交能从原控件Save到固定Core双向及必要反证的可运行材料。实现、必要接线、共享状态验证和正常证明材料一起交，不按文件/Function/前后端拆Worker。唯一新任务为 [#2215](https://github.com/wcyws/xui/issues/2215)/W15-2215，直属PM15-2214；assigned `/work/xui/.worktrees/w15-vless-tcp-sudoku-native-2215`，以本次准确发布提交分配clean detached，只有PM原产品branch/PR，Worker不建分支/PR、不merge/accept或接触SUP。实际thread/首turn/config、cwd列表和准备缺项取PM assigned私料 `worker-first-normal-request.json`/`worker-first-normal-result.json`、原Issue及mailbox；准备不冒真实已启动。
+
+Worker默认 `gpt-6.1-sol/high never/full`：合同/TCP接缝已核清，成熟实现与正常材料优先默认；难点或返修按DELIVERY由PM据证决定，不预先升档。其独立 `scope` 为完整读本Task作为route及适用spec/实际provider/reference后，完成本结果实现接线、最小可运行材料、自己RAW/TLS/entropy封存输入的首完整正常产品证明及本人署名；`end_condition` 为同一内聚结果的immutable代码/材料/原请求结果/控制保全交PM，完整Worker合同完成才delivered，自然final不等普通ack，交付不等于PM验收，前提不能成立准确交回；`review_triggers` 为同上spec/身份/来源/资格/security反证、业务删除/额外生产路径/跨owner资源冲突、材料增长、多轮失败恢复或自身上下文压力，三依据不足原Task request-handoff，不另建替代结果。
 
 Worker 自己选择并先封存 literal input/expected，代表性 **RAW + TLS（可原 Vision）+ entropy Sudoku**；使用不同 Node/Client/UUID/PSK、端点、载荷和新 DB/key，不读 PM 独立 oracle。必须给出当前 spec/源读范围、实际复用与必要适配、错误前提反证、immutable commit、原成功失败/控制/清理入口及本人署名，不以 PASS/config-test/外层 runner0代替实际结果。
 
@@ -126,18 +128,18 @@ PM 在后续获准区间先独立全文审适用 spec、Worker diff/实际复用
 8. 两Client通过原 Add to ZIP/Open Client ZIP正常单POST；逐份完整preview与该响应artifact bytes相等，下载ZIP与同次base64原bytes相等，解包每entry仍是该次原Clientartifact。原all-clients API一次混合xray_json/raw请求：一个native artifact、一个unsupported/null，整包null零partial。
 9. 留完整source/input/expected/key/seal/HTTP/Task/Blob/ZIP/Core/marker/控制与原成功失败，逐进程和资源清理如实记录；PM按完整合同独立验收产品，最终文档/唯一PR/merge/Worker及资源收口另取实际证据。
 
-本题当前只计划这些正常动作，**全部尚未执行**；Source Y、身份/资格、实际产品URI-null/ZIP、WS TLS ASCII双向、真实Node/Agent与产品集成尚未核。源码推导支持和本地Core事实不抹去这些缺口，不全枚举字段/transport/安全/全库矩阵。
+本节PM独立不同输入正常动作仍**全部尚未执行且不在当前区间内启动**；source-Y/身份资格/产品URI-null/ZIP/真实Node-Agent首证据由Worker本段承担、PM只核证据范围，WS/TLS/ASCII亲跑及最终接受保留后段。源码推导支持和本地Core事实不抹去这些缺口，不全枚举字段/transport/安全/全库矩阵。
 
 ## 精确路径、catalog 与唯一产品收口
 
-完整能力原授权只取 assignment；当前 tracked 修改限本文件与 PM15 README最高current，新私料限 assigned `.local/vless-tcp-sudoku-native/`。未来 Worker 的必要子集为：
+完整能力原授权只取assignment，当前执行扩段只取上述SUP指令及三字段；PM单写本Task/README current与同产品未来领域/catalog整合，新私料限assigned `.local/vless-tcp-sudoku-native/`。W15-2215必要子集为：
 
 | 路径 | 本结果的必要用途 |
 |---|---|
 | `internal/controller/export/xray_client.go`、`vless.go`、必要 `vless_transport.go`；必要新 `vless_sudoku_native.go` | 原F06native分派、原VLESS共用公开读取/投影、单TCP Sudoku；不改HY2生产分支 |
 | `xray_client_test.go`、必要 `vless_sudoku_native_test.go`、`static_integration_test.go`、`all_clients_test.go`（同包） | 精确支持/排除、十字段保值、一次来源/历史member/当前blocked、native/URI/ZIP |
 | 新 `tools/vless-tcp-sudoku-proof/` | 本结果可运行的最小正常验证材料与复现说明 |
-| 原export HTTP测试与production probe测试、两export Web组件/测试 | 仅实际受影响且现材料不足时使用assignment所列路径；当前UI已能表达native无URI及原Blob，未发现必须改生产UI理由 |
+| `internal/controller/httpapi/export/{static_test.go,all_clients_test.go}`、`internal/controller/app/node_probe_production_test.go`；`web/src/features/export/{SubscriptionExportDialog.tsx,SubscriptionExportDialog.test.tsx,AllClientsExportDialog.tsx,AllClientsExportDialog.test.tsx}` | 仅实际受影响且现材料不足时使用；当前UI已能表达native无URI及原Blob，未发现必须改生产UI理由 |
 | 本任务末尾Worker本人交回段 | 实际实现、版本/材料/结果与签名；PM冻结正文和旧署名不改 |
 
 `hysteria2_sudoku_native.go` 校验只读直接调用；F01、HTTP/root/telemetry/Node/Agent/Compiler/部署生产、migration/go.mod/依赖只读。不新建API、身份或框架；业务删除未获授权，额外直接路径有具体源码证据才沿PM→SUP报最小调整。
@@ -155,13 +157,15 @@ CSV与FUNCTION_CONTRACTS镜像同轮一致；function_id/pm/implementation_owner
 
 ## 资源 owner、剩余目标与下一接续点
 
-当前最不确定TCP依赖已本地满足，未登录或写远端；新官方Core、私有接缝、封存PM输入由PM15-2214原址保管。未来PM按现授权安排必要正常Node/Controller资源、fresh核单写者和原SSH keys，优先已供 `154.36.144.141`；原 source 截止 **2026-11-01T16:00:00Z** 不延长，到点停止新增source/run，保留/恢复由稳定SUP/原owner协调。普通已供资源和小材料适配自主择优，不恢复旧次数许可或新timer/lease；Controller/UI最终Docker及LAN/公网目标不因本地开发验证缩小。
+当前最不确定TCP依赖已本地满足，新官方Core/私有接缝/封存PM输入由PM15-2214原址保管。正常资源优先已供 `154.36.144.141`；SUP以 `sup3348-existing-resource-provider` 补现存私有provider引用，PM只读fresh SSH true exit0、原known-hosts前后hash一致，未改原keys，**尚未核Node/Agent/Core现场**。精确现存认证/原host-key/短receipt入口只存PM assigned `.local/vless-tcp-sudoku-native/resource-provider.json`及`resource-auth-fresh.json`，只向唯一Worker交必要路径；它在首写前fresh核单写者/服务/PID/原keys并维护本题before/control/restore，不能用命令行known-host冒产品trust。changed/legacy走正常UI→fresh观察/endpoint-version CAS→独立fresh，不清trust/改seed/直写DB，Controller必要key只在受限私料/进程输入，秘密不进stdout/log/tracked/Issue。
+
+原source截止 **2026-11-01T16:00:00Z** 不延长，到点停止新增source/run，保留/恢复由稳定SUP/原owner协调。普通已供资源和小材料适配自主择优，不恢复旧次数许可或新timer/lease；Controller/UI最终Docker及LAN/公网目标不因本地开发验证缩小。
 
 全部指定2208/2204/2201与2211/2212树/branch、原DB-key/input/expected/seals/成功失败run、c002锁refs/PM17六refs/old-stack.bundle/CF-DD/指定heads、remote before-root-bundle-Core及SSH原keys，仍由稳定SUP/原owner原址保全；本题不清理、改原件、重跑Acer/Willow或重开旧对象。共享`/work/xui`不回收、Reference checkout不改，fetch保持原禁止gc/maintenance/prune的命令级约束。
 
 依赖目前可准确界定：F01与Draft/身份/观察provider归原owner且只读；格式整合与同一产品未来验收/merge由PM15-2214；唯一未来Worker归PM独管；原共享资源保管归稳定SUP/原owner。本题发现的H3排除在“实际核精确组合”的原授权内，不修改已决产品transport能力；若后续完整spec或实际security出现反证立即带证据复议。
 
-**首冻结checkpoint交SUP即到本任边界，完整能力未交付，不delivered/自accept。** 下一接续点建议为SUP核本合同、Core原件与支持/未核边界后，明确同任务有界“唯一Worker实现接线及首完整正常结果”段及其结束条件；PM再派一个Worker并沿本合同推进，后续PM独立不同输入终验/唯一产品review-merge/catalog/API/Reference/生命周期及资源收口仍须准确保留。若续任三依据不足，优先同任务交接，复用本合同和封存原件，不重建旧历史；本任不自动进入漫长实现段，也不等待普通ack才final。
+首冻结已以a2b64/#2214原评论和消息3344交SUP，原整理理由已到期；本次明确续任不重做选题、接缝或另冻同一合同。**当前只到唯一Worker首完整正常结果经PM核清证据范围后交SUP checkpoint，完整能力未交付，不delivered/自accept。** PM届时分列Worker完成/运行/交付、本人本段源码/spec/材料/原件审查范围、尚未执行的独立WS不同输入亲验、唯一产品PR/review/merge、精确current/catalog/API/Reference、Worker及资源收口；这些后段仍由PM owning链承担，须SUP再次明确区间。三依据不足优先同任务交接，复用本合同/封存原件，普通ack不增加等待门槛，不自动进入无限实现或终验段。
 
 ## 首冻结签署
 
