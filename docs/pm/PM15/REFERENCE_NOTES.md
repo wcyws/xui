@@ -1,4 +1,4 @@
-## 当前 VLESS 单 TCP Sudoku native #2214：PM15-2214本人实读（SUP3410）
+## 当前 VLESS 单 TCP Sudoku native #2214：PM15-2214本人实读与安全交回（SUP3410／3421）
 
 本PM01a19278本人全文读c959 Task全部298行有效完整合同/全部原署名、适用spec和四normal proof；下一动作必要的同DB Frozen历史member/endpoint与当前Binding-B-A-runtime、现VLESS公开投影/Sudoku validator/native/一次F09/原Blob-ZIP、SSH Close-Run-Auth-trust-HTTP安全语义及AgentConfig/Bootstrapper/RenderXrayUnit完整相关函数已实读。本人本机metadata核四proof同335645ac、四原fixture与PM seal/八sizehash同；335645ac同源build和原five literal的前任独核结论按版复用，input/expected/key不stdout、不重冻轮换。
 
@@ -6,7 +6,7 @@
 
 3x-ui fixed2730e4d/latestc621的streamData/genVless及相关helper本人读，本任fresh latest仍c621；只取成熟同层finalmask/公开投影思路，不复制global mask merge、server-only filter删除、UDP hop、默认字段/随机身份。crypto固定v0.54.0/latest30a33513四完整diff及Close/NewClient/NewSession/Wait/mux相关完整函数本人读，当前latest仍30a33513；quote/banner/channel-ID/maxpacket差异不解释原未知500或要求升级。现XUI短接线优先，参考不是新增库栈。
 
-本人来源/版本/hash/读范围/采用边界在assigned `.local/vless-tcp-sudoku-native/normal3410/normal-source-read.json`；唯一私有授权只sup3348-resource-provider.json与sup3348-resource-provider-instruction.md，私有必要字段进程内读取，原sudo consumer/正常UI-fresh-CAS保持。首修正正常结果及新现场尚未执行，原14:17保全只承前任所测；正常产品完整链、PM八oracle/最终review-merge/accepted仍各自取证。本次只修服务端断言及保r2新根，普通资源/现consumer自主。
+本人来源/版本/hash/读范围/采用边界在assigned `.local/vless-tcp-sudoku-native/normal3410/normal-source-read.json`；唯一私有授权只sup3348-resource-provider.json与sup3348-resource-provider-instruction.md，私有必要字段进程内读取，原sudo consumer/正常UI-fresh-CAS保持。source9a465046/1472、新fivebinary/SPA、原四fixture/five literal及同DB-key与runtime token封版已本人核同，取worker3410-source-build-independent-review.json；Go vcsGit.RootNames/FromDir/isVCSRoot必要完整函数本人已读，stamp取父main而非worktree并不另造build authority，五binary实际bytes仍同已验335645ac，不改构建/依赖。W首完整正常候选3419和3420终态通知已到，HTTP-Task-实际双向-资格-恢复未由本PM独核清；本机checker要求runtime.state=applied而原响应observed_allow/revision同的原件只精确交回，不由停新增的旧任继续裁定或作生产反证。3421交接保持，pm-safe-return.md/json交可靠继任；原14:17及W新cleanup各只取其实际证明界限，PM八oracle/最终review-merge/Worker与资源accepted仍为后段。本次普通授权只修服务端断言及保r2新根，未追加run。
 
 ### 原PM3400读取与采用署名保留（01a19208；以下“本人”为原署名者）
 
