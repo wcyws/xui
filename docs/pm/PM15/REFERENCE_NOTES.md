@@ -1,3 +1,11 @@
+## 当前 VLESS 单 TCP Sudoku native #2214：PM15-2214 本人实读（2026-10-31，SUP3387）
+
+本人thread01a191a5、assigned原branch，独立读原5fa2完整合同/全部署名和适用PRODUCT/ARCHITECTURE/CONFIG_FIELDS、静态source/native/ZIP/hostname/SSH语义；实读当前XUI同DB Frozen来源/历史member/当前Binding-B-A-runtime、VLESS公开参数/Sudoku validator/F06-F09/原Blob-ZIP与正常四件材料、实际SSH Close-Run-Handle/安全映射及Agent canonical/Bootstrapper/RenderXrayUnit。原四fixture及five literal预期按完整原值独立核同，未生成或改写期望。
+
+固定官方Core26.7.28@5ca6f4b7：Sudoku十字段声明/Build和config/classic/packed/codec/table完整单元、RAW dial/hub、WS/gRPC TCP mask-TLS、XHTTP精确h3 UDP排除、memory mask manager/unwrap/Vision与leaf pin消费实读；八固定文件与只读checkout逐bytes同。fresh latest bc7c895278a895a87881953e1ec522fcdb0f885b八必要单元与此前0afec660同，相关声明/alias precedence不变，latest外层FinalMask接口变化不作为升级依据。3x-ui fixed2730e4d/latestc621的streamData/genVless与server-only filter边界实读，只采用成熟公开投影思路，直接复用现XUI更短，不复制panel的删字段/全局mask合并/随机SNI/mux/身份模型。x/crypto fixedv0.54.0/latest30a33513四文件差异及Close/session/mux相关单元独立读、现module字节核同，不换SSH栈或依赖。
+
+本人逐文件hash、来源/期望比较与已读完整单元取assigned `.local/vless-tcp-sudoku-native/normal-successor/normal-source-read.json`；latest原件取同根reference。sup3348两文件是唯一私有授权入口，正常adapter逐字段核同；11:54必要现场新范围另存necessary-resource-fresh.json。此阅读/旧7c-fa96复用不证明完整正常产品、修复旧500、PM八oracle终验或accepted。以下旧主题签署按原版保留。
+
 <!-- PM3334_FINAL_CURRENT_BEGIN -->
 ## 当前：HY2 Sudoku native 的实际采用来源与证明边界
 

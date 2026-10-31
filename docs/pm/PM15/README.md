@@ -1,10 +1,12 @@
-## 当前：VLESS 单 TCP Sudoku SSH段到依赖交清，当前正常前置亲验 — #2214/#2215
+# PM15 — Reuse, Static Export & Template Repository
 
-唯一PM15-2214/原assigned/产品branch/完整VLESS目标保持，直属稳定SUP已换绑，本任sup3372同任务接管与唯一W3369接续实际核清。本人完整读SSH适用spec/实际provider/固定及最新Reference；新r3诊断两200及同request关联Close/三个命令成功，原08:47:28第二500/a8d533未复现、typed cause仍未知。原早poll SSH_AUTH独立；未猜生产修复，SSH生产路径/库/未知500语义未改。首冻结/7c实现/fa96两材料修正/249与全部原署名按版本保留。
+## 当前 VLESS 单 TCP Sudoku native #2214：首完整正常 Worker 结果接续（SUP3387）
 
-本人使用旧seal核同的无诊断插入正常Controller和原UI，10:27:25/10:27:27 UTC两次fresh均200/认证和三个命令成功，真实SSH连接59022→59036；当前正常前置checkpoint已核。Controller834860显式停止exit0/browser关闭/34510清，所测九keys/服务/listeners/失败原root进程/canonical before-after同，原四fixture文件metadata同；未测远端状态仍未核。原500原因及原已证失败条件解除未证，新正常成功不能补写旧因。原完整Save/Compile/Push/Task/Clients/Blob/ZIP/Core双向/SourceY/来源资格、独立WS/唯一产品PR-review-merge/current-catalog-API-Reference与最终Docker/LAN公网目标均保后段，未启动/交付/验收。
+唯一PM15-2214同账号继任已实际换绑 `01a191a5-c4e9-7070-951d-03ce901913fb`、capi sol/max never/full/assigned原branch，直属稳定SUP `01a1919c-ab89-7691-9abc-6d825f9794ef`，3390 takeover-complete已交。原首冻结/7c实现/fa96两材料修正/249/e4及全部原署名保留；r3 Close/三Run与原PM无插入正常UI两200/真实59022→59036仅证当前SSH前置，旧a8d533 typed cause仍未知，不作故障修复或完整产品证明。
 
-本任只收在 [本题当前区间与交SUP接续点](workers/vless-tcp-sudoku-native.md#本段实证与交sup接续点)：缺一笔可关联真实500最终返回及实际必要前提，控权和原件已交清，后续由SUP复议同任务PM区间。本人短包/16seal取assigned `.local/vless-tcp-sudoku-native/{ssh-precondition-safe-return.md,ssh-precondition-checkpoint-review.json,ssh-normal-checkpoint-seal.json}`；原31审查仅按原PM短包取其范围。W新3383 auto交接持续、clean detached e4f008f8、无下一create结果，由原唯一PM独管同一个#2215接续，不恢复旧任或accepted Role、不另建branch/PR/框架。所有旧失败本地/remote /opt/w15-2215-maple-r1、keys/refs/bundles/DB-key/input-expected/seals/run及PM八独立oracle原址保留；source2026-11-01T16:00:00Z不延长、到点不新增source/run，由稳定SUP/原owner协调保留恢复，不timer/lease或到期删除。Git禁gc/maintenance、fetch另禁prune。
+当前按 [唯一Task最高三字段与执行顺序](workers/vless-tcp-sudoku-native.md#本任区间与首完整正常结果) 从当前已证前置推进原首完整正常结果。本人已独立读完整适用spec/真实provider/固定与最新Reference，原四fixture/five literal预期核同；11:54只读fresh见Core/Agent inactive0/disabled、canonical空、旧失败根保留/无进程、新拟根不存在及官方Core同hash。唯一W3383待接/current自然completed空queue/clean detached e4，由本PM创建同Role/Issue唯一继任，实际fetch/read/doc-only集成精确版后在新local/remote根完成原Save-重开Compile-显式Push真实Task/applied-Clients原Blob官方Core双向-仅错mask恢复-SaveY历史/当前资格-URI/ZIP合同；普通必要准备及小材料自主，不补旧cause作无限门槛。
+
+首完整正常Worker结果由PM按spec/diff/断言/原件独立核清范围与控制保全后交稳定SUP复议即到界；具体新重要错误提前停依赖交真实必要路径/owner。当前未产品交付/WS终验/PR-review-merge/accepted。原私有provider只取sup3348入口，nodes/httpapi/sshtransport/app/common与Node/Agent/Compiler/部署/migration/依赖生产只读；所有旧本地/remote `/opt/w15-2215-maple-r1`、keys/refs/bundles/DB-key/input-expected/seals/runs及PM八独立oracle原址保留。source2026-11-01T16:00:00Z不延长，到点不新增source/run、由稳定SUP/原owner协调保留恢复，无timer/lease/删除；Git禁gc/maintenance、fetch另禁prune，最终Docker/LAN公网目标保持。
 
 <!-- PM3334_FINAL_CURRENT_BEGIN -->
 ## 当前：HY2 Sudoku native 已实现并完成 Acer 与独立 Willow 正常产品验证
