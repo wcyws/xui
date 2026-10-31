@@ -1,6 +1,6 @@
 # VLESS 单 TCP Sudoku 原生导出与正常消费 — #2214
 
-唯一 integrating owner 为 PM15-2214，直属稳定 SUPERVISOR；任务为 [#2214](https://github.com/wcyws/xui/issues/2214)，续 [#1403](https://github.com/wcyws/xui/issues/1403)。本文件是本题冻结合同、Worker结果及PM独立验证的唯一入口。**首冻结a2b64已交，当前按直属SUP明确续任推进唯一Worker实现、接线及首完整正常结果；本段不启动PM独立WS完整终验、不产品merge、不提前接受Worker。** 旧HY2 #2211/#2212已accepted/archive、PR2213已合，不作为本题TCP能力证明或执行许可。
+唯一 integrating owner 为 PM15-2214，直属稳定 SUPERVISOR；任务为 [#2214](https://github.com/wcyws/xui/issues/2214)，续 [#1403](https://github.com/wcyws/xui/issues/1403)。本文件是本题冻结合同、Worker结果及PM独立验证的唯一入口。**首冻结a2b64及Worker首实现/构建已交，完整正常产品链尚未执行。当前按SUP原区间安排唯一W15-2215同Role/Issue继任，补两个证明材料缺口并交首完整正常结果；本段不启动PM独立WS完整终验、不产品merge、不提前接受Worker。** 旧HY2 #2211/#2212已accepted/archive、PR2213已合，不作为本题TCP能力证明或执行许可。
 
 ## 本任区间与恢复判断
 
@@ -8,9 +8,19 @@
 - `end_condition`：Worker交出原合同首完整正常结果及原件，PM核清实现/接线、Save→同DB-key新Controller/browser回读Compile→显式Push/真实Task/revision/六阶段applied→Clients单POST完整preview/原Blob→固定Core双向、只错mask失败/原Blob恢复、source-Y/历史身份端点/当前Binding-B-A-runtime资格、URI-null/raw-Base64/ZIP同次bytes与mixed-null的证据范围，交SUP短checkpoint即到界再复议；真实关键依赖不能继续则更早交准确事实、保全、解除条件和owner。本段不亲跑PM独立WS完整终验、不产品merge、不提前accept Worker，完整后段目标不缩减。
 - `review_triggers`：TCP 双向或 transport-security 反证、spec/资格/来源冲突、业务删除、额外生产路径、跨 owner/资源冲突、调查与材料明显增长、多轮试错、反复历史重建或上下文可靠性下降。按 [DELIVERY 的恢复自查](../../../core/DELIVERY.md#上下文恢复自查)复议，无充分三依据则原任务 request-handoff。
 
-创建者原件为 `/work/xui/.local/supervisor-vless-tcp-sudoku-native-20261031/{pm-assignment.md,capability-decision.md,dispatch.json}`，已全文读、原件不改。本任assigned `/work/xui/.worktrees/pm15-vless-tcp-sudoku-native-2214`、唯一branch `codex/pm15-vless-tcp-sudoku-native-2214`、原clean基线 `b3cb2edbc5731321aa09bbd11b38b6ff6020e5e6`、首冻结 `a2b64de5329e0e61c1dac5726d77fb0598b3c0e7`。独立持久PM thread `01a190a0-12c3-74b2-b445-9da57db0cd9a`，当前续任turn `01a190cd-c6c7-7043-86c3-4bf32973900b`；稳定SUP同Role已实际换绑 `01a190c6-bc2f-7b82-ba70-ce03f0e393bb`，通知合入 `sup3344-pm2214-first-normal-interval`。capi自有HOME/CODEX_HOME、原非fork/cwd列表事实复用，当前实际sol/max never/full、clean a2b64、OPEN2214/无产品PR/无既有Worker及八封存size/hash完整已核；3345是已处理的原自然结束诊断，不称模型失败，不换档或重启凑delivery。
+创建者原件为 `/work/xui/.local/supervisor-vless-tcp-sudoku-native-20261031/{pm-assignment.md,capability-decision.md,dispatch.json}`，已全文读、原件不改。本任assigned `/work/xui/.worktrees/pm15-vless-tcp-sudoku-native-2214`、唯一branch `codex/pm15-vless-tcp-sudoku-native-2214`、原clean基线 `b3cb2edbc5731321aa09bbd11b38b6ff6020e5e6`、首冻结 `a2b64de5329e0e61c1dac5726d77fb0598b3c0e7`。独立持久PM thread `01a190a0-12c3-74b2-b445-9da57db0cd9a`，原续任启动turn `01a190cd-c6c7-7043-86c3-4bf32973900b`；当前实核turn `01a190ea-24b6-7a81-aebc-7a700640a69f`；稳定SUP同Role已实际换绑 `01a190c6-bc2f-7b82-ba70-ce03f0e393bb`，通知合入 `sup3344-pm2214-first-normal-interval`。capi自有HOME/CODEX_HOME、原非fork/cwd列表事实复用，原续任初检实际sol/max never/full、clean a2b64、OPEN2214/无产品PR/无既有Worker及八封存size/hash完整已核；随后发布Task98并创建唯一Worker，当前实核PM仍sol/max never/full；3345是已处理的原自然结束诊断，不称模型失败，不换档或重启凑delivery。
 
 本次触发为首冻结区间已到界，直属SUP以 `sup3344-pm2214-first-normal-interval` 明确同任务有界续任，PM独立判断适合原任务。三依据：刚核的TCP包裹/原VLESS公开投影/Save到Blob材料复用位置和封存前不同输入的期望选择，下一步必须传给同一个Worker并对首次结果核兑现，立即换PM会拆开该审查连续性；完整a2b64合同、同次provider/state与未运行正常主链、实际own配置/Git/Role/无Worker/封存完整对齐，原结果可定向复用，不重建旧历史或混入旧HY2/诊断；本理由只到唯一Worker首完整正常结果经PM核证据范围后交SUP或真实关键依赖交清，任何新反证、材料增长、多轮失败恢复、跨owner冲突或可靠性下降提前复议，理由不足同任务request-handoff，不续到PM独立终验或merge。
+
+## 首实现后的同任务接续与本次反思
+
+Worker已交不可变实现/工具 `7c086287105c7734fe741ce920d4a33e4fc1e73d`、首构建与原输入/期望；原交接署名 `d035a60418c792bf7ea5c7d8ea0ce6127d3a69bc`、安全交回 `5127048de9b4cf9b2c97c4f672f4ba20d70f8eec` 的Task尾保原字节。3356同任务handoff持续有效，原thread `01a190e0-607b-7531-8afd-064806404eba` 不再实施；反馈f7与安全f9只补元数据/Task尾，PMfresh核末turn completed/error=null/idle、无自有业务控制。实际唯一继任创建/首turn/config/cwd列表/换绑入口为PM私料 `worker-successor-request.json`、`worker-successor-result.json` 及原#2215/mailbox；未创建或未换绑不称ready，旧ID归档另作机械尾项。
+
+此次3355维护提示与3356交接触发反思，SUP以 `sup3363-preservation-resolved-same-interval` 明确保留原PM/sol-max/区间。连续性收益是PM刚把六新源、首build-seal、预封输入期望及四工具对应到同一首次实现，并指出两个尚未修的原正常证明缺口，应直接传给同任务继任再核实际兑现；立即换PM会重复该必要对照。可靠性是源码/服务测试/fresh构建与从未执行正常产品分明、原handoff不被普通反馈或新turn解除、未accept/merge，已核/未核及保全未知没有补造；当前真实max never/full与原件对齐。理由失效点仍是首完整正常checkpoint或真实关键依赖交清；重大新材料缺口、反复修补/失败恢复、跨owner冲突或上下文负担提前按DELIVERY复议，不滚动延至PM独立WS终验或最终产品收口。
+
+PM已全文审六实现/测试文件与672行四工具及新增SQL来源/历史身份/当前资格/ZIP消费区域，核四输入/期望/二进制封存与五完整native期望、70001/112003载荷。首 `maple-r1/build-seal.json` 在代码7c提交后构建，六新源/工具hash与当前一致，SPA typecheck/build、四binary、fixture init与typed wire共八条命令收据exit0，官方Core同原hash；初稿以git ls-files取源可能漏未跟踪文件的风险，已由提交后构建解除。**仍未修**：runner缺必要返回原文件会skip比较却写exact比较true；SourceY/当前ClientA改UUID后未以未改ClientA原Blob再跑原双向载荷。继任在同一未验收结果最小修正，用必要新build/run根及新seal，保7c/d035/512/maple-r1/原inputs/expected/成功失败，不反算期望、不覆原根。完整适用spec与原行为合同保持，不新增生产路径/API/身份/来源/框架或测试矩阵。
+
+3355原提交stdout为auto-packing提示；SUP按原保全入口有限比较未见指定ref/登记/bundle缺失或维护在途、五关键commit可读、gc.log元数据与事件前相同，**解除仅此未决造成的现场等待**。无事件前pack布局/完整DAG/全部ignored快照，不称auto-maintenance从未启动或全部字节无损；旧permission/failed-repack及原类型比较失败收据保留。源/资源owner/截止不变，不另设全历史fsck或旧原件重验前置。正常必要步骤回到原sup3344授权；具体新missing object/seal不符/现场冲突才停依赖动作交owner，不盲重试unknown。
 
 ## 完整目标、价值与适用合同
 
@@ -161,7 +171,7 @@ CSV与FUNCTION_CONTRACTS镜像同轮一致；function_id/pm/implementation_owner
 
 原source截止 **2026-11-01T16:00:00Z** 不延长，到点停止新增source/run，保留/恢复由稳定SUP/原owner协调。普通已供资源和小材料适配自主择优，不恢复旧次数许可或新timer/lease；Controller/UI最终Docker及LAN/公网目标不因本地开发验证缩小。
 
-全部指定2208/2204/2201与2211/2212树/branch、原DB-key/input/expected/seals/成功失败run、c002锁refs/PM17六refs/old-stack.bundle/CF-DD/指定heads、remote before-root-bundle-Core及SSH原keys，仍由稳定SUP/原owner原址保全；本题不清理、改原件、重跑Acer/Willow或重开旧对象。共享`/work/xui`不回收、Reference checkout不改，fetch保持原禁止gc/maintenance/prune的命令级约束。
+全部指定2208/2204/2201与2211/2212树/branch、原DB-key/input/expected/seals/成功失败run、c002锁refs/PM17六refs/old-stack.bundle/CF-DD/指定heads、remote before-root-bundle-Core及SSH原keys，仍由稳定SUP/原owner原址保全；本题不清理、改原件、重跑Acer/Willow或重开旧对象。共享`/work/xui`不回收、Reference checkout不改，全部会触发维护的Git写（含commit/worktree）显式带 `-c gc.auto=0 -c maintenance.auto=false`；fetch另带 `-c fetch.prune=false -c remote.origin.prune=false --no-prune`。不改共享config、不清gc.log或绕权限。
 
 依赖目前可准确界定：F01与Draft/身份/观察provider归原owner且只读；格式整合与同一产品未来验收/merge由PM15-2214；唯一未来Worker归PM独管；原共享资源保管归稳定SUP/原owner。本题发现的H3排除在“实际核精确组合”的原授权内，不修改已决产品transport能力；若后续完整spec或实际security出现反证立即带证据复议。
 
@@ -170,3 +180,13 @@ CSV与FUNCTION_CONTRACTS镜像同轮一致；function_id/pm/implementation_owner
 ## 首冻结签署
 
 2026-10-31，PM15-2214本人：本文件为第一份冻结checkpoint，内容来自完整适用spec、现provider-consumer及固定/最新实际源码、上述本地原Core输入/双向/错mask恢复结果。只有文档和新私有材料发生变化。发布commit/Issue评论及checkpoint投递收据取#2214和role-mailbox原记录；没有产品通过、Worker接受或merge结论。
+
+## W15-2215 本人实施记录
+
+2026-10-31 07:42 UTC，W15-2215：恢复触发本任反思，原 Task98、直属 PM、detached HEAD98f21c36、allowlist 和首完整结果结束条件未变。下一小段续至真实 source/ZIP 消费者验证及本题独立工具首次可构建、现场只读 inventory；连续性收益是用本人已预封的全字段输入直接核本次共用读取/投影提取与原冻结 source/当前资格链，避免把提取验证与同次 artifact bytes 拆断。当前四个代码文件改动均在 allowlist，原 export 包测试 exit0；尚无现场写入、正常 UI/Task/Core PASS，也未借旧 run。输入/期望/载荷封存与公共源码复用界限可准确定位，定向恢复没有混入旧身份或运行前提。到上述接续点重新判断；额外生产路径、关键反证/unknown、工具材料显著增长或重复恢复立即失效，保全并交直属 PM；不延长 source 截止、不进入 PM 独立终验。
+
+2026-10-31 07:54 UTC，W15-2215：上述接续点已到：detached 实现/工具提交 `7c086287105c7734fe741ce920d4a33e4fc1e73d`，真实 provider/ZIP 与 HTTP export 包测试 exit0；本人 `.local/vless-tcp-sudoku-native/maple-r1/build-seal.json` 对该版本新建 prepare/xnode/Agent/Controller，原 SPA typecheck/build、四 binary build、fixture init/完整 typed wire 均 exit0，官方 Core hash/version 匹配，未写现场。独立输入/五完整配置/双向文件预封原件、自己的固定/最新比较及实际采用正文分别在本私料根 `seal.json`、`reference-comparison.json`、`reference-adoption.md`；旧 run、PM oracle/keys/私有封存未读。提交时本人漏加禁维护参数，Git 输出自动 packing 提示；命令已 exit0、无 gc/repack 在途，未手动 prune/gc 或删除 refs/树，缺 before 对象快照不能承诺维护无影响。原输出事实/当前 refs/worktree 元数据存 `commit-maintenance-observation.json`，已以 mailbox3355 decision 交唯一 PM；此 preservation 未决仅停现场依赖，不猜旧损失、不改共享配置。原区间未扩，下一依赖动作须先核该事件及本次续任/交接依据；没有正常 UI/Push/Task/Blob/Core 产品通过或 Worker delivered/accepted。
+
+2026-10-31，W15-2215 本人安全交回署名：首可构建接续点及实际禁维护参数遗漏共同触发反思。连续性收益限于本次提取/真实 provider 和新构建封存，已完成且可移交；尚无现场写入或在途产品链需要原任维持。实际提交控制遗漏使本人不能充分证明下一段唯一现场 writer 的上下文/约束执行可靠性，不能只凭 Task 未完或刚通过 build 续任。因此依 DELIVERY 登记唯一同任务 request-handoff，停止新增业务；不 delivered、自 accept、建新 Issue/branch/PR 或 helper。完整续接包为本人 `.local/vless-tcp-sudoku-native/handover.json`。唯一 PM15-2214 决定继任、换绑及保全事件处理；原 Role/Issue2215/allowlist/冻结 Task98 和未完完整产品目标不变。下一接续点是核该 commit 与本人原件/禁维护事实、复核未运行工具和 same build/source seals，fresh 核现场执行权/原资源，之后按原合同完成正常 UI/Task/原 Blob/官方 Core/错控恢复/source-Y/ZIP 证据；PM 独立 WS/PR/merge/接受仍不属于 Worker。原树/refs/bundles/DB-key/input/expected/全部旧 run 与原 SSH keys 保原址，source 截止不延长。本人无下级、无 Controller/browser/本题远端 PID、无现场新 root、无在途命令或写入；可安全由唯一同任务继任核验后接管，原会话只完成交回回复。
+
+2026-10-31 08:03 UTC，W15-2215 本人当前 turn safe return：按 PM `pm2214-respect-3356-safe-return`，3356 保持，普通反馈/新 turn 不解除交接。首 turn `01a190e0-60d4-7f70-a914-6cef7770c00a` 与反馈 turn `01a190f7-2dd4-7260-89b2-81185de015b8` 原生元数据均 completed/error=null；只说明自然 turn 终态，不说明完整产品已交。反馈 turn 只读核六新源已在7c构建 seal/当前 hash 相同，补私料 `handover.json.feedback_addendum` 并 ack3357/decision3358；缺返回原文件仍跳过并写比较 true、Y后 ClientA 历史原 Blob 未实流两项确认未修，没有工具/build/run 增量。当前 `01a190f9-f04c-7bd2-a39a-73f0043746c4` 只核 self Role/Git/最近三 turn/真实 queue/本地进程及端口，并补本人记录；观察时 inProgress，不预报 completed。自有 queue data=[]，无私料根 Controller/browser/在途业务进程和本题端口 listener；本 turn 及反馈 turn 无远端命令/写入，不把早先只读 inventory 当新的现场证明。源码/工具仍7c，收尾d035仅Task尾；已做但未审的增量仅上述私料与本次 safe-return 证据/Task尾。业务写入和在途控制已交清，消息箱尚未换绑，唯一 PM 按3356安排同 Role/Issue 继任；原请求/响应及逐项范围取本人 `safe-return.json`、`safe-return-{queue,turns}-{request,response}.json`，当前指令随后 ack/decision 完成后自然 final。3355原stdout/refs/worktree证据和缺before快照限制保持，影响由PM→稳定SUP/保全owner核，不自行修Git或遍历旧包；完整正常产品目标未完，不delivered/accept、不pause、创建或清理。

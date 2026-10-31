@@ -1,10 +1,10 @@
-## 当前：VLESS 单 TCP Sudoku native 唯一 Worker 实现与首正常结果 — #2214/#2215
+## 当前：VLESS 单 TCP Sudoku native 同任务 Worker 接续与首正常结果 — #2214/#2215
 
-唯一integrating PM15-2214仍原thread/assigned/branch/sol-max never-full，直属稳定SUPERVISOR已同Role换绑01a190c6-bc2f-7b82-ba70-ce03f0e393bb；明确续任与三依据取 [原冻结任务当前区间](workers/vless-tcp-sudoku-native.md#本任区间与恢复判断)及sup3344-pm2214-first-normal-interval。只独管唯一W15-2215/#2215完成实现、必要原consumer接线、最小可运行材料与首完整正常结果，PM核证据范围后交SUP checkpoint即到界；本段不启动PM独立WS完整终验、不产品merge、不提前accept Worker。
+唯一integrating PM15-2214/原assigned/产品branch/sol-max never-full保持，直属稳定SUPERVISOR；原sup3344区间及sup3363恢复三依据取 [本任务当前记录](workers/vless-tcp-sudoku-native.md#首实现后的同任务接续与本次反思)。首实现/工具7c086287及fresh构建已交，完整正常产品尚未执行；原W15-2215已登记3356同任务handoff并安全交清，不再实施。PM按原创建权安排唯一同Role/Issue/assigned继任，实际request/result/thread/首turn/cwd/换绑取Task/#2215/mailbox，准备不冒接管；旧ID归档独立。
 
-首冻结a2b64及固定Core本地RAW none/TLS/TLS Vision双向、RAW none只错password失败/原文件恢复按原件复用，不冒正常产品或全组合已跑。Worker默认sol/high、assigned新clean detached工作树，启动准确request/result、真实thread/turn/config/cwd和缺项入口见任务/#2215/mailbox，准备不冒Active。Worker自己的RAW/TLS/entropy input/expected须先封存，PM原8份WS/TLS/ASCII oracle不读不改；首正常Save→同DB-key新Controller/browser回读Compile→显式Push/真实Task/applied→Clients原Blob/ZIP→Core双向与反证、source-Y/历史身份端点/当前资格/格式字节由Worker本段交，PM独立终验及唯一产品收口仍未完成。
+首freeze/固定Core三个直接TCP接缝保原证据范围；PM已审实现/SQL来源资格/ZIP消费、四工具及完整预封输入/期望/首build-seal，六新源hash一致。仍须继任最小补缺原文件却报exact比较成功、SourceY后ClientA历史原Blob双向两缺口，再按既冻Save→同DB-key新Controller/browser回读Compile→显式Push真实Task/applied→Clients单POST原Blob/ZIP→官方Core双向/只错mask/恢复及来源资格/URI-null/raw-Base64/mixed-null交首完整正常原件。Worker交回/源码与构建不冒产品通过；PM核首完整结果后checkpoint到界复议，本段不独立WS终验、不接受/merge，完整最终产品收口仍在后段。
 
-原sup3348 provider引用已补本题私料，PM用现存key/strict固定ECDSA/原known-hosts只读fresh SSH true exit0，未改keys，现场单写者/Node-Agent仍待唯一Worker首写fresh核。原source2026-11-01T16:00:00Z不延长、全部保全和资源owner不变，具体合同/原件/下接续点取任务。旧HY2 #2211/#2212已accepted/archive、PR2213已合，以下原全文/有效证明/署名保原字节，只作旧能力证据；其旧“当前”、区间和次数不授权本题，不唤醒旧对象或重跑Acer/Willow。
+SUP按原保全入口有限核对后解除3355保全未决造成的现场等待，未见指定ref/登记/bundle缺失或维护在途；无完整before DAG/全部ignored快照，不保证全字节无损，不清gc.log/改权限或共享config。原provider/SSHkeys、全部旧树refs/bundles/DB-key/input-expected/seals/run原址、source2026-11-01T16:00:00Z不延长，未来触发维护Git写显式禁gc/maintenance、fetch另禁prune。旧HY2 #2211/#2212已accepted/archive、PR2213已合，以下原全文/证明/署名保原字节，不唤醒旧对象或重跑Acer/Willow。
 
 <!-- PM3334_FINAL_CURRENT_BEGIN -->
 ## 当前：HY2 Sudoku native 已实现并完成 Acer 与独立 Willow 正常产品验证
