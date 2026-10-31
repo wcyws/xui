@@ -281,3 +281,15 @@ CSV与FUNCTION_CONTRACTS镜像同轮一致；function_id/pm/implementation_owner
 原四fixture全部bytes/mode/uid/gid/mtime本人独核同；从原输入、完整合同独立构造五份完整literal逐项等于原expected，十字段/alias/null/空pattern/uint32、历史X与当前Y及请求明确advertised port已核，无重冻或key轮换。先行本机校验误拒空pattern、误把Y显式port取listen port、误假定authority字段裸host/无suffix，均以实际validator/原请求/唯一provider纠正，未改原件/source/生产、未build/run/remote写；原完整业务无新反证。sup3348唯一authority/instruction全文仅进程内部读，现sudo consumer必要adapter仅拆resource host:port及原字段映射，原key权限不变。
 
 本任三字段及截止不变；当前续任收益是必要实读已完成、控制清楚且下一为同源build/首写fresh/唯一首完整正常链，尚未实际产品，不以准备回执设门槛。到首完整结果或真实重要依赖即交唯一PM，不进八oracle/第二run/review-merge/accepted；可靠性/控制/原件反证或准备扩段无充分依据即安全交回。各私有receipt在assigned normal3400-worker-*，原PM current/首冻结及全部历史署名原bytes保留。
+
+## W15-2215 本次首正常结果与安全交回（01a1923f）
+
+本人原首完整正常区间到材料语义依赖结束，不扩第二run。实际同源 build335645ac：1472源/四Go二进制/SPA typecheck-build和官方64d46afb均核通过；原四fixture/five完整literal及DB-key不变。现原sudo consumer在14:13必要inventory与14:14首写reserve各fresh成功，原正常Bootstrapper/RenderXrayUnit/canonical Agent-Core与marker setup实际完成。正常UI两SSH fresh均200/auth+command=true，只证本次SSH前置，不解释旧a8d533。
+
+本次从{}原FinalMask真控件Submit/SaveX HTTP200完整对象同；同DB-key全新Controller/browser完整回读与原十字段控件同，Compile HTTP200/ok=true，request_id 814b815c6cc10ce0f471e87a0ef33e99，实际VLESS/decryption none/两原UUID与十字段tcp mask同。原run.mjs:91:93却断言compiled.streamSettings.network=raw，实际tcp，触发本机AssertionError/ERR_ASSERTION；这是材料把client canonical raw与Compiler服务端tcp名称混用。本人此前必要source核对漏单独定位该编译normalization，失败后实读internal/xraymodel/compiler/inbounds.go renderTransport及固定官方TransportProtocol.Build均明确raw→tcp；原export允许两名并原client投影tcp→raw。完整Compile响应没有domain error，domain type/code/op/phase/sentinel均null；不归因SSH/Agent/Core、不改生产或升级。
+
+原请求/响应、失败和截图保normal-next-r2原址。未Push，无Task/revision/applied/Client preview-Blob；实际双向、wrong/restore、Save-onlyY/历史当前资格/URI/ZIP/mixednull全未执行，traffic_attempts=[]/marker0/exact=false/product_run_completed=false，source/build/setup/两200不代完整目标。正常owned cleanup实际exit0：两Controller均exit0/PID已无，marker/transientAgent/本次Core停止，root_processes=[]；原三canonical files的sha/mode/uid/gid/mtime全部恢复，九key metadata与四protectedPID身份同，原Core/Agent inactive0/disabled/no-dropin，runtime/socket/lock及34511..14清。原newlocal/remote r2和完整本次日志/证据保留，未测历史未知。
+
+本次触发/交接依据：首run材料断言阻断完整链；已有完整原error、安全typed范围、源码语义和cleanup可准确交清。下一小段须纠正tools/vless-tcp-sudoku-proof/run.mjs:91服务端wire断言，原native literal和十字段/身份/主流程不改；再完整run将是第二run且失败r2须原址保留，需唯一PM明确同任务下一有界区间和最小新根安排。原normal-native固定root/unit/gate及README新根适配仅在PM决定后，现不改source/不重build/run。立即交接可直接复用本包，无在途写入或必须本人保持的运行状态，不具扩段续任依据；按DELIVERY登记同任务auto安全交回。唯一永久材料owner为PM15-2214/W15-2215，不唤accepted PM02/PM03，不冒PM八oracle/review-merge/accepted。
+
+完整本人私有返回为assigned .local/vless-tcp-sudoku-native/normal3400-worker-return.json，含本任/创建result、doc/read/source/build/原请求与未验项、实际local error、身份/所测保全、最小路径/owner/解除条件及下一接续点。所有旧资源/SSHkeys/失败根、原首冻结署名和PM current保留；source2026-11-01T16:00:00Z不延长。
