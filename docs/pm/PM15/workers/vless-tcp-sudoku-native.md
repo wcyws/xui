@@ -1,5 +1,27 @@
 # VLESS 单 TCP Sudoku 原生导出与正常消费 — #2214
 
+## 当前 PM3435：首独立准备依赖交回
+
+本人实际接管后的首不同WS/TLS/ASCII私有构建，typecheck/Vite/四Go build/固定官方26.7.28版本命令均exit0，1472source字节同原9a，五binary原bytes同原335645ac-r3。随后正常GlobalClient创建在prepare.go134失败：fixture-init exit2、外层build returncode1，`storeclients.Repository.Create/invalid/CLIENT_REPO_CREATE/phase=entity`。新运行尚未进入runtime input/expected完整封存、Controller/SSH/Save/Push或完整正常九步；不把同源build当作独立运行通过。原r3完整独核按有效版本复用，原失败均保留。
+
+本任capi PM15-2214实际`01a19347-3777-7300-b513-b477ecb97c35`，独立持久非fork、actual sol/max never/full、assigned原PM树及唯一`codex/pm15-vless-tcp-sudoku-native-2214`。直属稳定SUP实际`01a1933f-236e-75e2-820b-5dc2d50c2f1b`；本次唯一sup3435 result/interval/request/native首输入三字段逐值相同，本人完成必要读取后才实际finish，旧PM对应最新01a19301-dba7自然completed/error=null/fullqueue空且归档complete，本人未代release。takeover-complete仅一次3439。本人已完整读4c全部373行及全部原署名、唯一startup适用spec/九行catalog/main b3资源纠正原Q&A/index、32必要source和35 fixed/fresh latest Reference完整必要单元，准确个人读取及早期缺项/复思见assigned `.local/vless-tcp-sudoku-native/independent3435-successor-understanding.md`与本任personal-startup-source-reference-read.json。
+
+准确依赖：两原封存Client及本次preparation未含`hy2_auth`；按实际repository.go141-158的六字段非空且已trim条件，其他五字段各成立、只有HY2Auth各不成立。原proof prepare.go50-56/132-134、ClientCreator25-31和HandleCreateClient93-113均原样转交，无默认身份。PM04的C01-F11/C09-F01/C02-F26生产契约保持；材料caller由原PM15/唯一未accepted W15-2215及本任私有adapter承担。最小解除由SUP复议“只解析三runtime token/typed零值”边界与完整GlobalClient前提，明确两非空HY2Auth的私有setup来源，再由原PM-W材料owner在新根消费；原八oracle/VLESS身份/native模板/payload/旧key不改，不引入生产默认或放宽校验。本任不自行选择未决credential或第二build/run。
+
+新部分DB只有1Node/1Credential，clients/Binding/政策/Draft/revision/Task/trust均0，DB/key/cert/失败根在`independent3435/run`原址保留。无本任产品进程或42547listener，无SSH/SCP/远端写/恢复/key内容读取，也不冒称本任已做fresh远端current。原八seal/hash均未变，SUP仅取短结论和size/hash，W禁读PM oracle。唯一W仍原01a192a0/parent PM15-2214/sol-high/cleanf38/最新completederrornull全queue空、delivered未accepted；3419/3420原PM已handle，不重handle、不普通唤醒、新W或自accept。
+
+本任真实重要依赖结果decision3440已交当前SUP，按DELIVERY到界登记同任务auto交回3441，准确原错误/已证未证/owner/最小语义/解除条件及保全取[pm-first-independent-dependency.md](../../../../.local/vless-tcp-sudoku-native/independent3435/pm-first-independent-dependency.md)和同名JSON、build.raw/build-exit/fixture-init/adapter-provenance/本次控制原件。前一续任理由在重要依赖点失效；准确caller与冻结输入差异已交清，不构成无限准备或第二尝试的理由。仅完成本任最高current保真发布后自然final，由SUP复议下一原PM-W有界区间及唯一同任务继任，不自动Worker/PMaccepted、PR/review/merge或第二能力。完整九步与最终Docker/LAN公网目标保持。
+
+所有原树refs/bundles/DB-key/input-expected/seals/SSHkeys/旧成功失败r1-r2-r3/八oracle原址原owner保全，HY2已accepted不重开。唯一SSH authority仍sup3348两原件，原source2026-11-01T16:00:00Z不延长，到点不新增source/run，无timer/lease/删除。生产依赖只读，业务删除仍沿直属链问用户；Git写禁gc/maintenance，fetch另禁prune。
+
+本任三字段逐字取创建者sup3435-pm-next-work-interval.json，与原request/result/native一致：
+
+- `scope`：以capi同账号独立持久非fork PM15-2214继任继续原#1403/#2214/#2215完整VLESS单TCP Sudoku native，gpt-6.1-sol/max never/full，assigned原PM树/唯一branch，直属稳定SUPERVISOR实际01a1933f。首业务前核本次sup3435-pm-next唯一result/三字段、完整4c6cdfb9合同全部原署名及本人startup/spec/provider/32source/固定最新Reference，核原PM最新对应交权后实际换绑；独管原唯一W01a192a0，不新W。按有效版本复用已完整独核原r3/source9a-1472-fivebinary/HTTP16/12bytes/14语义Core-Task和完整恢复-current，不重跑r3。依本次SUP冻结，亲自用派W前已封WS/TLS/ASCII不同八oracle完成首个完整正常独立运行：仅必要本题私有新根/独立DB-key/runtime token及同源build适配，原oracle和旧成功失败不改；本人全链原文件/原bytes核验，必要产品缺口沿原PM-W链以精确原错误交回，不以准备或helper替正常流程。
+- `end_condition`：本人不同WS/TLS/ASCII独立首正常链完整结果交稳定SUP：真实FinalMask从空settings十字段SaveX、同DB-key新Controller/browser完整Document回读Compile、显式Push真实Task/revision六阶段applied与实际Agent/Core身份、单POST完整preview/下载原Blob、固定官方26.7.28原文件双向exactbytes、只改Sudoku密码的失败且marker不增及原Blob恢复、Save-onlyY/currentUUID后历史appliedX仍双向、历史Frozen/member/endpoint与当前Binding-B-A-runtime资格、manual/hostname显式port/nativeURI-null/rawBase64unsupported-null、两ClientZIP同次原bytes及混合整包null；同源build/input-expected独立封存/完整恢复及必要current控制均闭合。或真实重要依赖的原错误、已证未证、准确owner、最小语义、必要精确路径及解除条件交清即到界复议。本段仅首个完整正常独立结果，不自动第二run、Worker/PMaccepted、产品PR/review/merge或第二能力；完整后段及最终Docker/LAN公网目标保留。
+- `review_triggers`：Role/实际配置/本任区间/对应最新turn交权/单写者冲突，spec-source-原fixture或历史身份当前资格反证；业务删除、新生产或跨owner共享资源；准备材料明显增长、重复结构假设、历史重建、多轮失败恢复或上下文可靠性变化，按DELIVERY三依据提前反思，无充分依据原任务同链交接，不按时长或压缩次数机械换任。已供资源现sudo-n SSH consumer自主，固定Core不升级，不追旧500、改原key权限、新provider、重冻Worker五literal或PM八oracle。source2026-11-01T16:00:00Z不延长，到点不新增source/run，由稳定SUP/原owner协调保留恢复，无timer/lease/到期删除；全部旧树refs-bundles/DB-key/input-expected/seals/SSHkeys/成功失败r1-r2-r3及八oracle原址原owner保全。
+
+### 以下4c任期current与完整原合同/全部署名为历史原文，字节不改
+
 ## 当前 PM3428：原 r3 独核完成，到界交回
 
 原normal-r3正常候选的本段完整独核已闭合，**PASS仅指原正常候选及原恢复/必要current控制**。完整Worker/PM accepted、PM独立WS/TLS/ASCII八oracle、产品PR/review/merge仍在后段，由稳定SUP复议下一明确区间，本任不自动扩段。

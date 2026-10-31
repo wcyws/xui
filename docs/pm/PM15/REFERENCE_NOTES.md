@@ -1,3 +1,13 @@
+## 当前 VLESS #2214：PM3435本人读取与首私有构建依赖
+
+本任PM01a19347/capi已完整读4c全部373行及全部原署名、唯一startup/spec/main b3资源纠正原Q&A/index、必要provider/32source及35固定-fresh latest Reference必要完整单元。精确文件/函数/行范围/bytes/hash、actual latest a4a3dff5/c621/30a33513和采用理由在assigned independent3435/personal-startup-source-reference-read.json及reference/fresh-reference-provenance.json；前任收据仅定位，不代本人读验。固定官方26.7.28@5ca6f4b7/binary64d46afb不升级；Sudoku table/classic/packed/codec与TCP/WS/TLS接缝、3x streamData/genVless/filter、crypto必要完整函数/diff本人读后采用现Frozen/当前资格和公开reader接线，不复制global mask/default identity或追旧500未知原因。
+
+首构建的1472source当前字节同原9a、private复制SPA source核同，typecheck/Vite/四Gobuild/固定Core版本exit0，五文件原bytes同原335645ac-r3。原八文件独立解析、template与expected.native_configs逐项相同并核原seal；新runtime完整input/expected/typed wire seal尚未形成，完整九步未运行。私有适配仅字段标签、原ports/新root-unit、原SUP provider进程内消费；原input Kind/public native `ws`与当前Compiler的server wire `websocket`分别保留，原compile_assertions字段未改，不声称服务端字面为ws。精确diff/hash在adapter-provenance.json。
+
+新prepare正常Client建立exit2，原caller六字段输入缺HY2Auth；本人补读prepare identity/Auth转交、CreateClient完整函数/GlobalClient类型、repository实体校验和HTTP HandleCreateClient完整函数，并核catalog C01-F11/C09-F01/C02-F26生产owner PM04，均不生成默认身份。精确原错误/其他五字段成立/两HY2Auth缺项/最小setup解除在pm-first-independent-dependency.md/json，未改生产或原八oracle。重要依赖decision3440及同任务auto交回3441已交直属稳定SUP01a1933f，下一由原PM-W材料链有界接续；source截止和全部原资源保管保持，本任无SSH/Controller/Save/Push/远端写/accepted/PR或第二build/run。
+
+### 以下4c Reference任期current及全部历史签署原文保留原bytes
+
 ## 当前 VLESS #2214：PM3428本人必要实读与原 r3 独核完成
 
 本PM01a19301/capi已全文读20a全部371行合同/全部原署名、startup完整适用入口/指定3421和3410原短包、main b3资源纠正原Q&A/index。实际provider/spec与32个source必要完整单元覆盖同DB Frozen/member/endpoint与当前Binding-B-A-runtime、VLESS公开投影/Sudoku validator/native/一次Prepare和原Blob-ZIP、SSH Close/Run/auth/trust/HTTP安全语义、AgentConfig/Bootstrapper/RenderXrayUnit及loaded-Core/Boot/PID/argv完整必要单元、四proof全文；本任当前source bytes核同原9a，原1472同源build/fivebinary与四fixture/five完整literal/DB-key有效独核按版复用。
