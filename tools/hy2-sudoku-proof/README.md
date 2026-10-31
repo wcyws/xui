@@ -1,5 +1,39 @@
 # Sudoku native normal product proof
 
+## PM3312 ordinary native continuation
+
+Run the unchanged sealed Acer INPUT/EXPECTED on the supplied native systemd
+Node, from this assigned worktree:
+
+```sh
+node tools/hy2-sudoku-proof/run.mjs normal-native INPUT.json EXPECTED.json .local/hy2-sudoku-native/normal3312-r2
+```
+
+The normal runner retains the original embedded SPA, FinalMask edits, Save,
+same DB/key reopen, Compile, explicit Push, source and Blob/ZIP assertions.
+`normal-native.mjs` reuses only the ordinary inventory, before-copy, systemd
+provision and restoration functions from the read-only native material.
+The r2 correction preserves r1 and reuses its own verified, unchanged Go and
+embedded SPA build artifacts. Local copies and remote copies are checked against
+the original build hashes; the r1 WARN severity mismatch and failure remain intact.
+
+It uses the fresh `/opt/pm15-2211-normal3312-r2`, the r2 task transient Agent and canonical
+IPC. `prepare.go unit` calls the unchanged production unit renderer. Only the
+three assigned canonical files are temporarily supplied and restored with
+bytes/mode/owner/mtime preserved; the official installed Core and each fresh
+production inbox bundle remain at their original paths. Before copies remain
+remote and are excluded from the evidence download.
+
+Credential PATCH uses the normal encrypted store and explicitly redacts its
+request capture; credentials and original SSH keys are not copied into material.
+The original loopback Blob is uploaded byte-for-byte and consumed by the fixed
+official Core alongside the actual marker on the remote Node. Original Agent
+journal, systemd/Core process identity and CLI snapshot are read at existing
+Push/traffic/source/format stage points. The first important error stops the
+next dependency; wrong-PSK and restored runs require unchanged service identity.
+Every failed run remains preserved. This checkpoint excludes PM Willow,
+product acceptance/merge and the old diagnostic or consumed attempt entrypoints.
+
 Run from the assigned product worktree with the caller's independently sealed
 complete INPUT and EXPECTED JSON. Each attempt requires a new run directory;
 failed runs and original inputs, expectations and seals remain untouched.
@@ -309,3 +343,104 @@ All 25 recorded local PIDs exited. Source44/entry/control/diffs/manifest and
 raw HTTP/stages, binary identities, journals, result and control remain in the
 two new private directories; remote root/before/node remain on the server.
 This first result ends the interval; no second build/run or Push is authorized.
+
+
+PM3247/SUP3248 authorize one separate return-observation attempt:
+
+```sh
+node tools/hy2-sudoku-proof/native.mjs .local/hy2-sudoku-native/native3247-r1
+```
+
+The unique private Controller Go overlay maps only the original nodes/handler.go.
+At its existing ServeHTTP SSH-test branch, it calls the original handler once
+with the same h/w/r/context, then records the returned error's safe type/code
+projection and response ID from the original header. No Error string, arbitrary
+context, result, SQL, key or secret is rendered; existing response bytes,
+request context, tester, polling and authentication/trust remain unchanged.
+The source directory preserves the full private handler, diff, one-key Go map
+and actual merged SPA overlay provenance. Other binaries remain normal builds.
+
+After normal credential/Node PATCH, the sole bodyless test saves its exact
+status/headers/raw. Every response, including 200 or 409, ends business steps:
+no confirm, second test, document Save or Push. After Controller shutdown and
+normal restoration, require exactly one safe record for this run/Controller
+PID/path/Node with a nonempty ID equal to both original HTTP header and body.
+Missing or mismatched evidence remains unknown. New paths use only native3247-r1
+and /opt/pm15-2211-native3247-r1; all old results and unknown causes remain.
+
+
+## SUP3277 / PM3277 native3274-r1 once
+
+The separately authorized new attempt preserves the original3247 material and
+changes only six native run namespace occurrences. Run from the assigned detached
+Worker cwd, preserving the actual capi HOME/CODEX_HOME:
+
+```sh
+env GIT_CONFIG_COUNT=5 GIT_CONFIG_KEY_0=safe.directory GIT_CONFIG_VALUE_0=/work/xui/.worktrees/w15-hy2-sudoku-native-2212 GIT_CONFIG_KEY_1=gc.auto GIT_CONFIG_VALUE_1=0 GIT_CONFIG_KEY_2=maintenance.auto GIT_CONFIG_VALUE_2=false GIT_CONFIG_KEY_3=fetch.prune GIT_CONFIG_VALUE_3=false GIT_CONFIG_KEY_4=remote.origin.prune GIT_CONFIG_VALUE_4=false sudo -n --preserve-env=HOME,CODEX_HOME,GIT_CONFIG_COUNT,GIT_CONFIG_KEY_0,GIT_CONFIG_VALUE_0,GIT_CONFIG_KEY_1,GIT_CONFIG_VALUE_1,GIT_CONFIG_KEY_2,GIT_CONFIG_VALUE_2,GIT_CONFIG_KEY_3,GIT_CONFIG_VALUE_3,GIT_CONFIG_KEY_4,GIT_CONFIG_VALUE_4 /usr/local/bin/node tools/hy2-sudoku-proof/native.mjs .local/hy2-sudoku-native/native3274-r1
+```
+
+Dispatch consumes this new allowance even on early failure. All five Go builds,
+TS, SPA and all prepare steps occur only inside that command. The normal ready
+seed and new DB-key do not consume Acer/Willow expected inputs. Save the first
+bodyless test response and stop every confirm/second-test/Save/Push tail regardless
+of status. After the original request closes and actual control is clear, compare
+the sole original safe record using `/api/v1` plus the saved relative path and
+the exact HTTP header/JSON request ID. Preserve missing data as unknown.
+
+Worker capi W15-2212, thread01a18abd-d064, turn01a18b3b-a76b: fresh readonly
+preflight and native/derived syntax/anchor checks passed; no prebuild or prepare.
+Material and scope evidence: manual-capi-handoff3256/worker-native3274-understanding.md,
+worker-native3274-preflight.json and worker-native3274-thin-check.json.
+Actual execution and final control are recorded separately after this immutable
+material checkpoint; this paragraph does not claim a runtime or product pass.
+
+Actual native3274-r1 first result (capi W15-2212/turn01a18b3b-a76b):
+execution HEAD 7d0137ea267a8aaf970643d851f317f27bd28a3d, clean detached.
+Tool session89413 measured exit0; original wrapper1668884/entry1668939
+closed at2026-10-30T05:29:38.607Z with status0/signalnull. Five Go/TS/SPA/
+local-init/reserve each ran once with status0; normal node-init/initial fixed
+Core26.7.28 and1s Agent, credential/Node PATCH completed. The sole bodyless test
+returned409/ssh_trust_confirmation_required at2026-10-30T05:29:33.602Z.
+Original request ID33cc57c6e2f132b07045021cf4bff39e matches HTTP header/body
+and exactly one original safe record for Controller1679358, POST
+/api/v1/nodes/root-agent-2212/test-ssh. The available cause ends in
+*nodes.SSHTrustRequired; no confirm/second-test/Save/Push occurred.
+This is a first-response/control result, not full product validation.
+
+After original Controller/shared SSH request shutdown, the helper stopped only
+owned Core31561/starttime63455980 and Agent31578/starttime63456104, restoring
+only xnode/config/unit from this run's before. Independent readonly comparison
+passed bytes/hash/mode/uid/gid/mtime, old units/dropins, full frozen keys metadata/
+public fingerprints, protected602/608/637 identity and22/80/443. All owned
+local/remote PIDs and runtime-parent/socket/lock/33422-33424 were released.
+New and old root/before/node remain in place; original private before contents
+were excluded from download. Full raw/metadata/build-info/source evidence is in
+manual-capi-handoff3256/worker-native3274-checkpoint.json and linked own records.
+One new formal allowance is consumed; the complete product and old independent
+unknown causes remain for an explicitly redefined PM interval.
+
+## PM3304 normal integration
+
+PM3304 authorizes a fresh sealed Acer normal3304-r1 run from the existing
+normal runner and prepare fixture. The current Node trust provider requires
+an explicit normal Nodes UI candidate/confirmation before pooled SSH use.
+The runner records original response headers/HTTP IDs and exact child start
+metadata; it does not write trust directly or use private diagnostic overlays.
+Existing dependencies and official Core 26.7.28 remain fixed.
+
+PM3304 r1 correction: the new Node provider accepts its first host key;
+only changed/legacy trust requires confirmation. The added UI prerequisite
+returned 503 because the private fixture rejects its true command, before
+Save/Push. Its original directory and measured tool exit/control are retained.
+The unnecessary added trust prerequisite was removed, restoring the original
+normal product sequence in a new normal3304-r2 directory. No trust is cleared
+or written directly, and no issued Task or product request is replayed.
+
+PM3304 r2 actual result: normal Save/reopen/Compile/Push applied and Blob
+traffic/negative/export assertions passed; outer tool exit was 0. Original
+Agent logs nevertheless contain GetXrayBootID/systemd command SIGSEGV,
+recovery failures and a blocked traffic owner. The runner did not gate that
+asynchronous first error; later automated actions remain recorded as actual
+steps, not reliable complete integration or acceptance. No third run or fix
+is authorized in this closing interval. See worker-normal3304-result.json,
+actual-timeline.json and final-control.json in manual-capi-handoff3256.

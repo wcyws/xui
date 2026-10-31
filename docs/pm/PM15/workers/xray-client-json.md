@@ -15,7 +15,7 @@
 - xray_json 必须恰好一个 selection，`local_socks_port` 必须显式为 1..65535 的 JSON 整数；不得默认 1080、推断监听端口或自动选择第一连接。
 - 省略或 null 本地端口均为缺失，0/负值/超范围及零/多 selection 为 `INVALID_ARGUMENT`400，进入任何 source/provider 读取之前拒绝。非整数/字符串的 typed 解码失败沿原 `API_BAD_JSON`400，不增另一套 JSON decoder。
 - raw/base64 的非空同 Node 多连接、默认 applied、ID/endpoint/source/error/nullable 规则保持；这两种格式不使用本地端口，原请求不用新增字段，额外可解码端口不影响原结果。
-- 成功 `data={rows,artifact}`，rows 保同来源、身份、资格与安全诊断；原可表达标准 URI 的格式保 F04 原 URI，GECKO native 的 uri 可为 null 并给准确 standard_uri_unavailable 说明。仅唯一所选 native exportable 才返回 artifact；业务 blocked/格式 unsupported 保 200 行诊断且 artifact=null，不清理由放行。mandatory provider/SQL 失败保持原 cause/503或500与零结果，不包装 partial；optional observation 仅原 safe unknown。
+- 成功 `data={rows,artifact}`，rows 保同来源、身份、资格与安全诊断；原可表达标准 URI 的格式保 F04 原 URI，GECKO/Sudoku native 的 uri 可为 null 并给准确 standard_uri_unavailable 说明。仅唯一所选 native exportable 才返回 artifact；业务 blocked/格式 unsupported 保 200 行诊断且 artifact=null，不清理由放行。mandatory provider/SQL 失败保持原 cause/503或500与零结果，不包装 partial；optional observation 仅原 safe unknown。
 - native artifact 固定 `filename="xui-xray-client.json"`、`media_type="application/json"`；content 是 UTF8 完整 JSON 对象，两个空格缩进、恰好一个末 LF、无 BOM。保数值和字符串，不经过 float64 再编码。
 - 页面原格式选择加 Xray client JSON；本地端口初始空白，仅此格式显示并必填。保显式连接选择，零/多选及无效端口不得预览。显示同次 `artifact.content` 的完整 JSON 预览，下载直接 `new Blob([content], {type: media_type})`，不再 POST、前端重建/编码 JSON。
 - Client/Node/source/format/selection/advertised/TLS/本地端口变化及 identity/Binding Save 都使旧结果失效，沿原 request token 隔离迟到响应。页面说明 pin 和 CA/SNI 的实际边界；不把代码实现细节放进用户流程。
@@ -149,9 +149,9 @@
 
 两例均只有一个 loopback SOCKS noauth/UDP inbound 与唯一 selected proxy outbound。流量按固定 Core 的唯一默认 outbound 进入所选连接；不引入 direct/block 出口、routing、DNS、geo、balancer、mux、文件 log、stats/API、多个配置、zip/template 或备用连接。下载文件没有服务端 privateKey/证书路径/masquerade、当前身份替换或 allowInsecure=true。
 
-## 一次来源、标准 URI 与 GECKO native 映射
+## 一次来源、标准 URI 与 GECKO/Sudoku native 映射
 
-固定共享入口仍 C29-F15 → C02-F55 → C24-F09 → 一次 C24-F01 → C24-F06 → C24-F08 → 原artifact/Blob。F06只接受本次私有PreparedEndpoint和显式已验证端口，不另读DB/source、Compile/SSH。原VLESS/可表达标准HY2仍经一次C24-F04投影生成的受限URI；GECKO仅从同次final/member与同Frozen.Draft元数据经必要共用HY2/TLS参数读取直接构建native，不增加用户URI importer、第二身份或通用格式框架。F06→F04仍是实际旧分支调用；raw/Base64全部标准URI边界保持。
+固定共享入口仍 C29-F15 → C02-F55 → C24-F09 → 一次 C24-F01 → C24-F06 → C24-F08 → 原artifact/Blob。F06只接受本次私有PreparedEndpoint和显式已验证端口，不另读DB/source、Compile/SSH。原VLESS/可表达标准HY2仍经一次C24-F04投影生成的受限URI；GECKO/Sudoku仅从同次final/member与同Frozen.Draft元数据经必要共用HY2/TLS参数读取直接构建native，不增加用户URI importer、第二身份或通用格式框架。F06→F04仍是实际旧分支调用；raw/Base64全部标准URI边界保持。
 
 | 本次接受的标准 URI 或 PreparedEndpoint 事实 | 固定 Xray26.7.28 native 投影 |
 |---|---|
@@ -166,8 +166,9 @@
 | HY2 TLS sni、h3、pinSHA256 | security=tls，tlsSettings.serverName/alpn=[h3]/pinnedPeerCertSha256（仅非空）；不复制 fp/pcs 或服务端证书 |
 | HY2 标准 Salamander obfs/obfs-password | streamSettings.finalmask.udp=[{type:salamander,settings:{password:原值}}]；保 PSK 首尾空格，原标准 URI 对正packetSize/GECKO的unsupported边界保持；native GECKO取下一行 |
 | HY2 GECKO：同次私有 PreparedEndpoint 的历史 final member、显式endpoint/TLS和finalmask单UDP Salamander | 同层settings.version/address/port、hysteriaSettings.version/auth和原TLS；finalmask.udp保完整password与合法正packetSize整数/数字或范围字符串原值。范围按固定Core实际min/max解释，输出不改原字符串；不经标准URI。完整范围及最小正常链只取[#2208](hy2-gecko-native.md)。 |
+| HY2 Sudoku：同次 final/member、显式 endpoint/TLS 与单 UDP Sudoku | 原 HY2 version=2/address/port、auth/TLS 和 `finalmask.udp`；保十字段、canonical/alias、缺省/null、有效 ASCII/custom pattern 及 uint32 padding 原值。native URI=null；raw/Base64 不支持。完整字段及正常产品证明取 [#2211](hy2-sudoku-native.md)。 |
 
-native覆盖当前原标准URI支持的VLESS/HY2，以及[#2208](hy2-gecko-native.md)冻结的单UDP Salamander有效正packetSize GECKO。GECKO格式可完整表达且原资格允许时row status=exportable、uri=null、保全部来源/身份/限制诊断并说明标准URI不可用；标准URI不因此放宽。源/当前Binding/B/A/runtime已知blocked仍blocked/null；本native格式不可表达仍精确unsupported/null。不得先清F04的unsupported或任意业务blocked理由再造文件，不以config-test成功代替来源语义。#1984原独立证明仍只证明当时VLESS/标准HY2；GECKO正常产品集成和PM派前不同Bamboo新p1本人亲验已通过，完整Source/Push/原Blob/Core双向载荷、负控恢复与准确限制取#2208，不冒旧marker为新增能力通过。
+native覆盖当前原标准URI支持的VLESS/HY2、[#2208](hy2-gecko-native.md)冻结的单UDP Salamander有效正packetSize GECKO，以及[#2211](hy2-sudoku-native.md)的同级单UDP Sudoku。Sudoku保原十字段/alias/null/未规范化有效ASCII/custom pattern/uint32 padding；只校验固定Core实际输入和生效值，完整raw settings写入原HY2/TLS层次，URI=null/raw-Base64 unsupported/null不变。Worker Acer与PM派前封存不同Willow已分别完成原FinalMask控件Save、同DB/key重开Compile、显式Push applied、正常Clients原Blob、固定Core26.7.28双向/仅错PSK/未改Blob恢复及Y/source/ZIP边界；原runner/外层退出及旧unknown准确分列，完整证据取#2211。GECKO格式可完整表达且原资格允许时row status=exportable、uri=null、保全部来源/身份/限制诊断并说明标准URI不可用；标准URI不因此放宽。源/当前Binding/B/A/runtime已知blocked仍blocked/null；本native格式不可表达仍精确unsupported/null。不得先清F04的unsupported或任意业务blocked理由再造文件，不以config-test成功代替来源语义。#1984原独立证明仍只证明当时VLESS/标准HY2；GECKO正常产品集成和PM派前不同Bamboo新p1本人亲验已通过，完整Source/Push/原Blob/Core双向载荷、负控恢复与准确限制取#2208，不冒旧marker为新增能力通过。
 
 ## 固定 Reference 与信任边界
 

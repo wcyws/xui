@@ -62,6 +62,12 @@ func writeJSON(path string, value any) {
 
 func main() {
 	mode, root := os.Args[1], os.Args[2]
+	if mode == "unit" {
+		unit, err := install.RenderXrayUnit(os.Args[3], os.Args[4])
+		must(err)
+		write(filepath.Join(root, "xray.service"), []byte(unit.Content))
+		return
+	}
 	if mode == "document-wire" {
 		raw, err := os.ReadFile(os.Args[3])
 		must(err)

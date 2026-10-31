@@ -1,7 +1,7 @@
 // Reuses the normal production/proot/service-command bridge and browser flows
 // from tools/static-links-proof/run.mjs; no historical fixture/dependency access.
 import assert from 'node:assert/strict';
-import {readFile,writeFile,mkdir,open,readdir,appendFile,stat} from 'node:fs/promises';
+import {readFile,writeFile,mkdir,open,readdir,appendFile,stat,readlink} from 'node:fs/promises';
 import {spawn,spawnSync} from 'node:child_process';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
@@ -40,7 +40,7 @@ if(mode==='test-ui'){
   const mod=await server.ssrLoadModule('/src/features/export/'+file);await mod[fn](assert,renderer);console.log(file+' PASS');
  }}finally{await server.close()}process.exit(0);
 }
-assert.equal(mode,'run','deps|install-core|test-ui|run INPUT EXPECTED NEW_RUN_ROOT');
+assert.ok(['run','normal-native'].includes(mode),'run|normal-native INPUT EXPECTED NEW_RUN_ROOT');
 const root=resolve(rootArgument);assert.ok(root.startsWith(resolve('.local/hy2-sudoku-native')+'/'));
 await mkdir(root,{recursive:false,mode:0o700});
 const inputBytes=await readFile(resolve(inputArgument)),expectedBytes=await readFile(resolve(expectedArgument));
@@ -49,6 +49,8 @@ await writeFile(resolve(root,'input-original.json'),inputBytes,{mode:0o600});awa
 await writeFile(resolve(root,'source-seal.json'),JSON.stringify({input_sha256:hash(inputBytes),expected_sha256:hash(expectedBytes),at:new Date().toISOString()},null,2));
 const ports=input.ports,apiPort=ports.api,base=`http://127.0.0.1:${ports.controller}`;
 const nodeID=input.node_id,clientID=input.client.id,inboundID=input.sources.x.inbounds[0].id;
+const native=mode==='normal-native' ? await (await import('./normal-native.mjs')).normalNative(root,input,ports,deps) : null;
+async function gate(label){if(native)await native.gate(label)}
 const runtimeInput=structuredClone(input);
 // A second explicit temporary identity is required only for the ZIP consumer.
 // Seal it before DB creation; it does not replace the primary fixture identity.
@@ -64,14 +66,17 @@ async function portsFree(){
 async function start(program,args,label,env){
  const log=await open(resolve(root,label+'.log'),'a',0o600);
  const c=spawn(program,args,{detached:true,stdio:['ignore',log.fd,log.fd],env});await log.close();children.push(c);
- await writeFile(resolve(root,`${label}-${c.pid}.pid.json`),JSON.stringify({pid:c.pid,program,args,at:new Date().toISOString()}));return c;
+ const procStat=await readFile(`/proc/${c.pid}/stat`,'utf8');
+ await writeFile(resolve(root,`${label}-${c.pid}.pid.json`),JSON.stringify({pid:c.pid,program,args,starttime:procStat.slice(procStat.lastIndexOf(') ')+2).split(' ')[19],exe:await readlink(`/proc/${c.pid}/exe`),cwd:await readlink(`/proc/${c.pid}/cwd`),at:new Date().toISOString()}));return c;
 }
 async function stop(c){if(!c||c.exitCode!==null||c.signalCode!==null)return;const ended=new Promise(ok=>c.once('exit',ok));process.kill(-c.pid,'SIGTERM');await ended;}
 async function waitFor(fn){for(let n=0;n<300;n++){if(await fn())return;await new Promise(ok=>setTimeout(ok,100))}throw Error('readiness timeout')}
 async function ready(){try{return(await fetch(base+'/api/v1/clients')).status===200}catch{return false}}
 async function record(response,name,status=200){
  const body=await response.text();await writeFile(resolve(root,name+'-response.json'),body);
- await writeFile(resolve(root,name+'-request.json'),JSON.stringify({url:response.url(),method:response.request().method(),body:response.request().postData(),http_status:response.status()},null,2));
+ const headers=await response.headersArray();
+ await writeFile(resolve(root,name+'-request.json'),JSON.stringify({url:response.url(),method:response.request().method(),body:response.request().postData(),http_status:response.status(),response_headers:headers},null,2));
+ assert.equal(headers.find(h=>h.name.toLowerCase()==='x-request-id')?.value,JSON.parse(body).request_id);
  assert.equal(response.status(),status);const value=JSON.parse(body);assert.equal(value.ok,true);return value.data;
 }
 async function browser(label,fn){
@@ -131,7 +136,7 @@ async function push(){return browser('push',async page=>{
  await page.goto(base+'/deployments');await page.getByLabel('Select a node',{exact:true}).selectOption(nodeID);
  const [response]=await Promise.all([page.waitForResponse(r=>r.url().endsWith('/push')&&r.request().method()==='POST'),page.getByRole('button',{name:'Push saved configuration',exact:true}).click()]);
  const task=await record(response,'push',202);let result;
- await waitFor(async()=>{result=await(await fetch(base+'/api/v1/tasks/'+task.id)).json();return ['succeeded','failed'].includes(result.data.status)});
+ let reads=0;await waitFor(async()=>{const r=await fetch(base+'/api/v1/tasks/'+task.id);const raw=await r.text();await writeFile(resolve(root,`push-task-read-${++reads}.json`),JSON.stringify({url:r.url,status:r.status,headers:[...r.headers],raw},null,2));assert.equal(r.status,200);result=JSON.parse(raw);return ['succeeded','failed'].includes(result.data.status)});
  await writeFile(resolve(root,'push-result.json'),JSON.stringify(result,null,2));assert.equal(result.data.status,'succeeded');assert.equal(result.data.phase,'applied');return task.id;
 })}
 async function configure(page,source,format,id=clientID,navigate=true){
@@ -149,7 +154,11 @@ async function exportNative(source,which,label){return browser(label,async page=
  const [download]=await Promise.all([page.waitForEvent('download'),page.getByRole('button',{name:'Download xui-xray-client.json',exact:true}).click()]);await download.saveAs(resolve(root,label+'.json'));assert.equal((await readFile(resolve(root,label+'.json'))).toString(),result.artifact.content);assert.equal(posts,1);
  await writeFile(resolve(root,label+'-proof.json'),JSON.stringify({posts,original_preview_blob:true,uri:null,source:row.source,runtime:row.runtime},null,2));return result;
 })}
-async function http(path,body,label){const r=await fetch(base+'/api/v1'+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const text=await r.text();await writeFile(resolve(root,label+'-http.json'),JSON.stringify({path,body,status:r.status,response:JSON.parse(text)},null,2));assert.equal(r.status,200);return JSON.parse(text).data}
+async function http(path,body,label){const r=await fetch(base+'/api/v1'+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const text=await r.text();await writeFile(resolve(root,label+'-http.json'),JSON.stringify({path,body,status:r.status,headers:[...r.headers],raw:text,response:JSON.parse(text)},null,2));assert.equal(r.status,200);return JSON.parse(text).data}
+async function nativeHTTP(path,body,label,secret=false){
+ const r=await fetch(base+'/api/v1'+path,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const raw=await r.text();
+ await writeFile(resolve(root,label+'-http.json'),JSON.stringify({path,method:'PATCH',body:secret?'[credential request redacted]':body,status:r.status,headers:[...r.headers],raw},null,2));assert.equal(r.status,200);assert.equal(JSON.parse(raw).ok,true);
+}
 async function blocked(enabled){return browser('binding-'+enabled,async page=>{
  await page.goto(base+'/clients');await page.getByRole('button',{name:'Select Client '+clientID,exact:true}).click();await page.getByLabel('Saved Node',{exact:true}).selectOption(nodeID);await page.getByLabel('Binding enabled',{exact:true}).selectOption(String(enabled));
  const [r]=await Promise.all([page.waitForResponse(r=>r.url().endsWith('/assign')&&r.request().method()==='POST'),page.getByRole('button',{name:'Save Binding',exact:true}).click()]);await record(r,'binding-'+enabled);
@@ -158,21 +167,23 @@ async function formatAndZIP(){
  const pin=JSON.parse(await readFile(resolve(root,'leaf-pin.json'))).sha256;
  const request={client_id:clientID,source:'applied',format:'xray_json',local_socks_port:ports.socks,selection:[{node_id:nodeID,inbound_id:inboundID,endpoint_source:'hostname_binding',advertised:{host:'',port:ports.hy2},tls:{server_name:'',pin_sha256:pin}}]};
  for(const format of ['raw','base64']){
+  await gate(format+'-before');
   const r=await http('/subscriptions/export',{...request,format},format);assert.equal(r.artifact,null);assert.equal(r.rows[0].status,'unsupported');assert.ok(r.rows[0].reasons.some(v=>v.code==='unsupported_parameter'&&v.path.endsWith('.streamSettings.finalmask.udp[0].type')));
  }
- const manual=structuredClone(request);delete manual.selection[0].endpoint_source;manual.selection[0].advertised={host:input.manual_endpoint.host,port:input.manual_endpoint.port};manual.selection[0].tls.server_name=input.manual_endpoint.server_name;
+ await gate('manual-before');const manual=structuredClone(request);delete manual.selection[0].endpoint_source;manual.selection[0].advertised={host:input.manual_endpoint.host,port:input.manual_endpoint.port};manual.selection[0].tls.server_name=input.manual_endpoint.server_name;
  const result=await http('/subscriptions/export',manual,'manual');assert.ok(result.artifact);const literal=structuredClone(configs.applied_x);literal.outbounds[0].settings.address=input.manual_endpoint.host;literal.outbounds[0].settings.port=input.manual_endpoint.port;literal.outbounds[0].streamSettings.tlsSettings.serverName=input.manual_endpoint.server_name;assert.deepEqual(JSON.parse(result.artifact.content),literal);
- await blocked(false);const denied=await http('/subscriptions/export',request,'blocked');assert.equal(denied.artifact,null);assert.equal(denied.rows[0].status,'blocked');assert.ok(denied.rows[0].reasons.some(v=>v.code==='binding_disabled'));await blocked(true);
- await browser('zip',async page=>{
+ await gate('binding-before');await blocked(false);const denied=await http('/subscriptions/export',request,'blocked');assert.equal(denied.artifact,null);assert.equal(denied.rows[0].status,'blocked');assert.ok(denied.rows[0].reasons.some(v=>v.code==='binding_disabled'));await blocked(true);
+ await gate('zip-before');await browser('zip',async page=>{
   for(const [index,id] of [clientID,runtimeInput.zip_client.id].entries()){await configure(page,'applied','xray_json',id,index===0);await page.getByRole('button',{name:'Add to ZIP',exact:true}).click()}
   await page.getByRole('button',{name:'Open Client ZIP',exact:true}).click();const [r]=await Promise.all([page.waitForResponse(r=>r.url().endsWith('/export/all-clients')),page.getByRole('button',{name:'Preview Client ZIP',exact:true}).click()]);
   const value=await record(r,'zip');assert.ok(value.artifact);assert.equal(value.clients.length,2);for(const c of value.clients){assert.equal(c.result.rows[0].uri,null);assert.ok(c.result.artifact);assert.equal(await page.getByLabel('ZIP file preview '+c.client_id,{exact:true}).textContent(),c.result.artifact.content)}
   const [download]=await Promise.all([page.waitForEvent('download'),page.getByRole('button',{name:'Download xui-all-clients.zip',exact:true}).click()]);await download.saveAs(resolve(root,'blob.zip'));assert.deepEqual(await readFile(resolve(root,'blob.zip')),Buffer.from(value.artifact.content,'base64'));
   for(const c of value.clients){const e=await command('unzip',['-p',resolve(root,'blob.zip'),c.entry_name],resolve(root,'zip-'+c.client_id+'.json'));assert.equal(e.stdout,c.result.artifact.content)}
  });
- const partial=await http('/subscriptions/export/all-clients',{clients:[request,{...request,client_id:runtimeInput.zip_client.id,format:'raw'}]},'zip-null');assert.equal(partial.artifact,null);assert.ok(partial.clients[0].result.artifact);assert.equal(partial.clients[1].result.artifact,null);
+ await gate('zip-null-before');const partial=await http('/subscriptions/export/all-clients',{clients:[request,{...request,client_id:runtimeInput.zip_client.id,format:'raw'}]},'zip-null');assert.equal(partial.artifact,null);assert.ok(partial.clients[0].result.artifact);assert.equal(partial.clients[1].result.artifact,null);
 }
 async function traffic(path,payload,label,env){
+ if(native)return native.traffic(path,payload,label);
  await command(resolve(deps,'xray/xray'),['run','-test','-config',path],resolve(root,label+'-config-test.json'));
  const child=await start(resolve(deps,'xray/xray'),['run','-config',path],label,env);
  try{await waitFor(async()=>{try{await new Promise((ok,reject)=>{const s=netServer();s.once('error',reject);s.listen(ports.socks,'127.0.0.1',()=>s.close(ok))});return false}catch{return true}});
@@ -188,10 +199,10 @@ async function traffic(path,payload,label,env){
 
 async function run(){
  await portsFree();await writeFile(resolve(root,'ports-before.json'),JSON.stringify(ports));
- await command(go,['build','-o',resolve(root,'prepare'),'./tools/hy2-sudoku-proof/prepare.go'],resolve(root,'build-prepare.json'));
+ if(native)await native.reuseBuild('prepare','build-prepare');else await command(go,['build','-o',resolve(root,'prepare'),'./tools/hy2-sudoku-proof/prepare.go'],resolve(root,'build-prepare.json'));
  await command(resolve(root,'prepare'),['init',root,seedPath],resolve(root,'init.json'));
  const leaf=JSON.parse(await readFile(resolve(root,'leaf-pin.json'))).sha256;
- const tokenReplace=JSON.stringify(input.sources).replaceAll(input.runtime_rule.server_certificate_file_token,resolve(root,'node/var/lib/xui/proof-server.crt')).replaceAll(input.runtime_rule.server_key_file_token,resolve(root,'node/var/lib/xui/proof-server.key'));
+ const tokenReplace=JSON.stringify(input.sources).replaceAll(input.runtime_rule.server_certificate_file_token,native ? native.remoteRoot+'/node/var/lib/xui/proof-server.crt' : resolve(root,'node/var/lib/xui/proof-server.crt')).replaceAll(input.runtime_rule.server_key_file_token,native ? native.remoteRoot+'/node/var/lib/xui/proof-server.key' : resolve(root,'node/var/lib/xui/proof-server.key'));
  sources=JSON.parse(tokenReplace);configs=JSON.parse(JSON.stringify(expected.configs).replaceAll(input.runtime_rule.leaf_pin_token,leaf));
  // Explicit fixture-only loopback marker permission declared in runtime_rule.
  for(const doc of Object.values(sources)){const rule=input.runtime_rule.server_marker_allow;const port=Number(rule.port);doc.outbounds[0].freedom={final_rules:[{action:rule.action,network:[rule.network],ip:rule.ip,port:[{from:port,to:port}]}]}}
@@ -201,8 +212,10 @@ async function run(){
  await command(resolve(root,'prepare'),['document-wire',root,resolve(root,'runtime-sources.json')],resolve(root,'document-wire-command.json'));
  sources=JSON.parse(await readFile(resolve(root,'document-wire.json')));
 await writeFile(resolve(root,'expected-resolved.json'),JSON.stringify(configs,null,2));
- for(const binary of ['xnode','xnode-agent'])await command(go,['build','-o',resolve(root,binary),'./cmd/'+binary],resolve(root,'build-'+binary+'.json'),{env:{...process.env,CGO_ENABLED:'0'}});
+ for(const binary of ['xnode','xnode-agent'])if(native)await native.reuseBuild(binary,'build-'+binary);else await command(go,['build','-o',resolve(root,binary),'./cmd/'+binary],resolve(root,'build-'+binary+'.json'),{env:{...process.env,CGO_ENABLED:'0'}});
  await command(resolve(root,'prepare'),['node-init',root,seedPath],resolve(root,'node-init.json'));
+ let env={...process.env};
+ if(!native){
  const nodeRoot=resolve(root,'node');await mkdir(resolve(nodeRoot,'etc/xui/agent'),{recursive:true});await mkdir(resolve(root,'service/native'),{recursive:true});await mkdir(resolve(root,'t'),{recursive:true});
  await writeFile(resolve(root,'chrome'),'#!/bin/sh\ncd "$XUI_Sudoku_RUN_ROOT"\nexec /usr/bin/google-chrome "$@"\n',{mode:0o700});
  const cfg={traffic_interval:'1s',state_db_path:resolve(nodeRoot,'var/lib/xui/state.db'),ipc_socket_path:resolve(root,'s'),core:{type:'xray',api_address:`127.0.0.1:${apiPort}`}};
@@ -257,7 +270,7 @@ elif cmd=='start':
 else: sys.exit(11)
 `;
 
- const env={...process.env,GODEBUG:'asyncpreemptoff=1',PATH:resolve(root,'service')+':/usr/local/go/bin:'+process.env.PATH,XUI_STATIC_SERVICE_ROOT:resolve(root,'service'),XUI_STATIC_UNIT:resolve(nodeRoot,'etc/systemd/system/xray.service'),XUI_STATIC_COMMAND_SOCKET:resolve(root,'cm')};
+ env={...process.env,GODEBUG:'asyncpreemptoff=1',PATH:resolve(root,'service')+':/usr/local/go/bin:'+process.env.PATH,XUI_STATIC_SERVICE_ROOT:resolve(root,'service'),XUI_STATIC_UNIT:resolve(nodeRoot,'etc/systemd/system/xray.service'),XUI_STATIC_COMMAND_SOCKET:resolve(root,'cm')};
  delete env.SSL_CERT_FILE;delete env.SSL_CERT_DIR;
   const proxyScript = `#!/usr/bin/python3
 import json,os,socket,sys
@@ -274,34 +287,47 @@ r=json.loads(data);sys.stdout.write(r['stdout']);sys.stderr.write(r['stderr']);s
  for(const name of ['systemctl','busctl']){await writeFile(resolve(root,'service/native',name),serviceScript,{mode:0o700});await writeFile(resolve(root,'service',name),proxyScript,{mode:0o700})}
  commandServer=netServer(socket=>{let data='';socket.on('data',chunk=>data+=chunk);socket.on('end',()=>{const [name,args]=JSON.parse(data);assert.ok(['systemctl','busctl'].includes(name));const began=new Date().toISOString();const r=spawnSync(resolve(root,'service/native',name),args,{env,encoding:'utf8'});appendFile(resolve(root,'service-commands.jsonl'),JSON.stringify({began,ended:new Date().toISOString(),name,args,pid:r.pid,status:r.status,signal:r.signal,stdout:r.stdout,stderr:r.stderr})+'\n');socket.end(JSON.stringify({status:r.status??1,stdout:r.stdout,stderr:r.stderr}))})});
  await new Promise(ok=>commandServer.listen(env.XUI_STATIC_COMMAND_SOCKET,ok));
+ }
+ await mkdir(resolve(root,'t'),{recursive:true});
+ await writeFile(resolve(root,'chrome'),'#!/bin/sh\ncd "$XUI_Sudoku_RUN_ROOT"\nexec /usr/bin/google-chrome "$@"\n',{mode:0o700});
+ if(native)await native.reuseBuild('controller','controller-build');else {
  await command('npm',['run','typecheck'],resolve(root,'typecheck.json'),{cwd:resolve('web')});
  const dist=resolve(root,'spa/dist');await command(process.execPath,[resolve('web/node_modules/vite/bin/vite.js'),'build','--outDir',dist,'--emptyOutDir'],resolve(root,'spa-build.json'),{cwd:resolve('web')});
  const Replace={};async function assets(dir,relative=''){for(const e of await readdir(dir,{withFileTypes:true})){const path=relative+e.name;if(e.isDirectory())await assets(resolve(dir,e.name),path+'/');else Replace[resolve('internal/controller/app/spa/dist',path)]=resolve(dir,e.name)}}await assets(dist);
  await writeFile(resolve(root,'overlay.json'),JSON.stringify({Replace}));await command(go,['build','-overlay',resolve(root,'overlay.json'),'-o',resolve(root,'controller'),'./cmd/xpanel-controller'],resolve(root,'controller-build.json'));
+ }
+ if(!native){
+ const nodeRoot=resolve(root,'node'),cfg={ipc_socket_path:resolve(root,'s')};
  const binds=['-b',resolve(nodeRoot,'etc/xui/agent')+':/etc/xui/agent','-b',resolve(nodeRoot,'etc/systemd/system')+':/etc/systemd/system'];
  await start('proot',[...binds,resolve(root,'xnode-agent')],'agent',env);await waitFor(async()=>{try{await stat(cfg.ipc_socket_path);return true}catch{return false}});
  await start(resolve(root,'prepare'),['ssh',root,seedPath],'ssh',env);await waitFor(async()=>{try{await readFile(resolve(root,'ssh-ready'));return true}catch{return false}});
  marker=httpServer((req,res)=>{let body='';req.on('data',b=>body+=b);req.on('end',()=>{const e={at:new Date().toISOString(),url:req.url,body,remote_port:req.socket.remotePort};markerEvents.push(e);appendFile(resolve(root,'marker-events.jsonl'),JSON.stringify(e)+'\n');res.end('Sudoku-REPLY:'+body)})});await new Promise(ok=>marker.listen(ports.marker,'127.0.0.1',ok));
+ }else await native.setup();
  controller=await start(resolve(root,'controller'),['-config',resolve(root,'controller.json')],'controller',env);await waitFor(ready);
+ if(native){
+  await nativeHTTP('/credentials/sudoku-credential-'+nodeID,await native.credential(),'credential-patch',true);
+  await nativeHTTP('/nodes/'+nodeID,{host:'154.36.144.141',ssh_port:22,credential_id:'sudoku-credential-'+nodeID},'node-patch');
+ }
  await http('/clients',runtimeInput.zip_client,'zip-client-create');
  await http('/clients/'+runtimeInput.zip_client.id+'/assign',{node_id:nodeID,inbound_ids:[inboundID],enabled:true},'zip-binding');
  // Use the normal independent policy HTTP owner for the second Client.
  const policyResponse=await fetch(base+'/api/v1/clients/'+runtimeInput.zip_client.id+'/traffic-policy',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({quota_bytes:input.runtime_rule.policy.client_quota_bytes,enabled:input.runtime_rule.policy.client_enabled})});
  await writeFile(resolve(root,'zip-policy.json'),await policyResponse.text());assert.equal(policyResponse.status,200);
  await save('x');const firstPID=controller.pid;await stop(controller);controller=await start(resolve(root,'controller'),['-config',resolve(root,'controller.json')],'controller-reopened',env);await waitFor(ready);assert.notEqual(controller.pid,firstPID);await rereadCompile();
- const taskID=await push();await exportNative('applied','applied_x','blob-x');
+ const taskID=await push();await gate('push-applied');await exportNative('applied','applied_x','blob-x');
  const file=resolve(root,'blob-x.json'),original=await readFile(file);
  const good=await traffic(file,input.payloads.first,'first',env);assert.equal(good.status,0);assert.equal(good.stdout,'Sudoku-REPLY:'+input.payloads.first);
  const wrong=JSON.parse(original);wrong.outbounds[0].streamSettings.finalmask.udp[0].settings.password+='-wrong';const wrongPath=resolve(root,'wrong-psk.json');await writeFile(wrongPath,JSON.stringify(wrong,null,2)+'\n');
- const before=markerEvents.length;const bad=await traffic(wrongPath,input.payloads.first,'wrong',env);assert.notEqual(bad.status,0);assert.equal(markerEvents.length,before);
+ const before=markerEvents.length;const bad=await traffic(wrongPath,input.payloads.first,'wrong',env);assert.notEqual(bad.status,0);if(native)assert.equal(bad.markers_after,bad.markers_before);else assert.equal(markerEvents.length,before);
  const restored=await traffic(file,input.payloads.restore,'restored',env);assert.equal(restored.status,0);assert.equal(restored.stdout,'Sudoku-REPLY:'+input.payloads.restore);assert.deepEqual(await readFile(file),original);
- await writeFile(resolve(root,'core-proof.json'),JSON.stringify({original_sha256:hash(original),after_sha256:hash(await readFile(file)),good_exit:good.status,wrong_exit:bad.status,wrong_new_marker:false,restore_exit:restored.status,bidirectional_payloads:true,marker_requests:markerEvents.length},null,2));
- await save('y');await exportNative('applied','applied_x','applied-after-y');await exportNative('saved_draft','saved_y','saved-y');await formatAndZIP();
+ await writeFile(resolve(root,'core-proof.json'),JSON.stringify({original_sha256:hash(original),after_sha256:hash(await readFile(file)),good_exit:good.status,wrong_exit:bad.status,wrong_new_marker:false,restore_exit:restored.status,bidirectional_payloads:true,marker_requests:native?restored.markers_after:markerEvents.length},null,2));
+ await gate('save-y-before');await save('y');await gate('save-y-after');await exportNative('applied','applied_x','applied-after-y');await gate('applied-after-y');await exportNative('saved_draft','saved_y','saved-y');await gate('saved-y');await formatAndZIP();await gate('formats-finished');
  await writeFile(resolve(root,'product-proof.json'),JSON.stringify({task_id:taskID,save_reopen_compile_push:true,blob_core_bidirectional:true,applied_x_saved_y:true,raw_base64_unsupported:true,binding_blocked:true,zip_same_artifact_bytes:true,new_controller_pids:[firstPID,controller.pid],independent_expected:true},null,2));
 }
 let failure;
 try{await run()}catch(e){failure=e;await writeFile(resolve(root,'failure.json'),JSON.stringify({message:e.message,stack:e.stack},null,2))}finally{
  marker?.close();commandServer?.close();for(const c of [...children].reverse())await stop(c);
+ if(native)await native.cleanup();
  try{const pid=Number(await readFile(resolve(root,'service/pid'),'utf8'));if(pid)process.kill(pid,'SIGTERM')}catch(e){if(e.code!=='ENOENT'&&e.code!=='ESRCH')throw e}
  await waitFor(async()=>{try{await portsFree();return true}catch{return false}});
  await writeFile(resolve(root,'cleanup.json'),JSON.stringify({ports_released:true,children:children.map(c=>({pid:c.pid,exit:c.exitCode,signal:c.signalCode})),at:new Date().toISOString()},null,2));

@@ -1,28 +1,22 @@
-<!-- PM3312_FIRST_RELIABLE_CURRENT_BEGIN -->
-## 当前：首可靠正常原生Acer完整检查点已由PM独核，到本任界交SUP复议（2026-10-30）
+<!-- PM3334_FINAL_CURRENT_BEGIN -->
+## 当前：HY2 Sudoku native 已完成 Acer 与独立 Willow 正常产品验证，进入唯一产品收口
 
-PM15-2211当前实际01a18c38-ff97-7df2-a22d-702336fab30d/assigned唯一branch/sol-max never-full，直属稳定SUP01a18c2c-4927-79e3-8a04-6c81c36d6897不变。唯一W15-2212仍归PM：01a18c68-089b-75b0-9d39-95b86cbb1448准确首turn01a18c68-08d2-79e1-81a1-221bcf69ccbc已自然completed/error=null、全queue0、clean detached签署c4f94689cb2baad00ecb864010aa50f41d92dba6；3327首checkpoint及3328终态已PM独核处理。Worker本人结束原区间，执行/控制交清，未accepted/未paused，不为普通ack或归档另醒/扩段。PM原sup3312三字段不变，现首可靠Acer完整checkpoint独审条件已满足，只收本段交SUP复议，不派新业务。
+PM15-2211 继续原 #2211，独管唯一 W15-2212/#2212；assigned 和唯一产品分支不变。本任按 SUP3334 明确的最后区间整合 Worker 已交付的可运行材料，独立核最终 PR/head 与已验证源码和完整合同，完成产品 review/merge、必要 current/catalog/API/Reference、Worker 验收归档和资源保管交回。当前尚未合并或接受 Worker；普通文档回执不唤醒已结束 Worker。
 
-### 本段新实际结果
+正常导出沿原 FinalMask 控件 Save → 同 DB/key 新 Controller/browser 完整回读 Compile → 显式 Push 六阶段 succeeded/applied → Clients 单 POST/preview/原下载 Blob → 固定官方 Core 26.7.28/5ca6f4b 真实双向。Acer 与 PM 使用封存独立输入完成的 Willow 分别取证；Save-only Y/applied X、原大 padding 保值、同 Frozen 历史成员端点与当前 Binding-B-A/runtime、显式 manual/hostname port、URI-null、raw/Base64 unsupported-null、同次 ZIP 原 bytes 与混合零 partial 均有原件。原输入、预期、key/seal 不改，不由输出反算 oracle。
 
-原Acer input7cec2821/expected10ad1703/seal9423def6、固定官方Core26.7.28/5ca6f4b及64d46afb原binary保持。最小普通材料接通真实原生systemd/SSH-SFTP→CLI→canonical UDS Agent，原127端点/Blob在远端loopback消费。FinalMask十字段/alias/null/有效ASCII-pattern/原值从空settings原控件编辑Submit-Save X，同DB-key新Controller2243402→2243549和新browser完整控件/文档回读Compile，显式Push HTTP9802d2896539dbe8aed6b14f36a83748→Task a79299e8a0b7a3e6dd7bea5f9f6fdb45→revision e8c6fd718e5a6b62639fa9e90b846cbe→receipt xnode-1793359556885885549六阶段succeeded/applied均有原请求结果。
+Acer 两次 Node runner exit1 与外层 exit0 分列，首次 protected compare 差值及 file 入口当场身份 unknown、早于 PM 控制指令的成熟收尾保留；Willow Node runner、外层、remote control 和下载 exit0 分列，tar 原 child 独立退出收据未留，成熟断言和 41 项解包 hash 相等另记。旧 3304 SIGSEGV、恢复失败/runtime_unknown、晚读首错及错 PSK 因果限制保持，不由新成功反推旧根因或生产修复。SUP 仅审短包，产品亲验归 PM；selected sources/Go stamp 不证明全部 ambient/transitive/toolchain。
 
-正常Clients所选source一次POST/preview/download原native Blob8666b8129b43d48e00699da9ed7e084c9b7fec35df3f1126f1765428fb6a837e与独立封存expected匹配，URI-null/LF/原bytes保持；真实上传3562回复3575、错PSK唯一字段单改exit56/marker1→1、未改Blob恢复上传1060回复1073/marker1→2。18既有阶段原Agent journal/systemd/Core身份/CLI snapshot独核，Agent35734/Core35854:65594527及active-config268c0866稳定，完整原journal175次complete、无本次重要失败或重建。applied当前真实row为observed_allow，SavedY source/runtime仍unapplied；Save-only Y/applied X、manual显式port、当前Binding blocked/null及恢复、raw/Base64 unsupported-null、同次ZIP两native原bytes和混合全ZIP-null闭合。首次provider正常自动信任，未加503前提、清trust/改seed/直写DB；changed/legacy原UI-fresh观察-CAS再独立fresh合同持续。
+### PM3334 本任区间与续任依据
 
-### 准确控制、来源与未证边界
+本次触发为首个完整 Willow checkpoint 已到原区间边界，直属 SUP 已明确同任务有界续任；恢复或压缩不重置原结束条件。连续性收益在于本人刚完成 15 份必要生产源、原构建、Worker 材料和独立 Willow 全链的归属对照，下一步将同一已验证来源整合为唯一最终 head；立即交接会重复这项必要版本判断并拆开原件到最终交付的审查链。
 
-r1仅到Push后新材料误把WARN error=匹配ERROR，及时停Blob；其Node runner exit1／外层工具session68994 exit0及全部失败原件保持。r2完整正常主链已证，但Node runner exit1与外层wrapper session36965 exit0分列：首次protected compare1未保存具体差值仍unknown；file入口自身39464误扫完整当场身份unknown；原成熟-c完成0于11:31:59先于PM控制指令，stop/restored空，下载解包0另记，不回填首次/冒runner0。远端七准确PID/root argv及286全FD、原三canonical/keys/fingerprints/保护602-608-637逐meta前后同、服务/端口/IPC-lock-parent清；本地五准确PID无/可读rootFD和监听清、ownUID180补核，预存少数不可读FD与历史Chrome逐PID仍unknown。PM另独核停DB ro-immutable前后hash/mtime不变且无sidecar。
+上下文可靠依据：当前授权、完整合同、PM-only Worker/product owner、封存 Willow、成功失败保全和 source 截止仍一致；本人 fresh 核 capi、assigned/branch、sol/max never/full、当前绑定及 Worker 自然 completed/error=null、完整 queue 空。原首 PM turn 的 403 失败与后来恢复后的 completed 分列，不将自然终态或 SUP 短审当产品接受。生产源未发现实质返修证据；Worker 已交材料与 PM 尚未整合分别记录，原已验结果按版本复用，不重跑 Acer/Willow。
 
-实际执行caf463fb（七doc311c真实fetch-read-doc-only依赖），材料7c489693、原Go/SPA构建9b3a6d1、本人签署c4f94689分列；15必要生产源/原Reference/prepare及原input-expected独核。2598原件逐size/hash核、总seal ee852155c8fd5514c15f319bb46a8c1c687aba68842b83bd4af19b41c9807c54；seal核验不冒全2598内容逐读。Go a8d/modifiedfalse及selected hashes不补全ambient/transitive/toolchain。旧3304真实系统命令SIGSEGV/恢复失败/runtime_unknown/晚读错误和错PSK单因果限制原样保持，不由本次普通原生成功反推原根因或声称生产修复。
+本任只续到唯一产品 PR 实际合入 main、准确文档发布、Worker 独立验收归档及资源有 owner/保留或已授权回收结果，交最终 delivered 短包给 SUP 后失效。实质产品返修/新增生产路径、材料明显增长、已验来源与最终 head 矛盾、重要新运行失败、授权/单写者/语义冲突或上下文无法可靠恢复时提前交回，不进入下一能力。
 
-PM鲜核1013 refs名字及objects全同、120 worktree注册保持、指定2208/2204/2201/c002原树只读stat，gc.log原hash/mode/uid/gid/mtime保持。全部指定refs/old-stack.bundle/CF-DD/heads、原DB-key/input/expected/seals/source/r1-r2成功失败/remote before-bundle-Core及SSH可达/原keys不清；source原截止2026-11-01T16:00:00Z不延长。生产Node/Agent/Compiler/HTTP/export/Web/依赖未改，没有预定生产返修。
-
-### 到界及下一接续点
-
-PM续任收益已兑现为完整spec/source/input/raw/runtime/control独审，本任结束条件满足，三依据在此失效；本段不accepted Worker、不产品merge、不跑PM Willow。由SUP复议首可靠Acercheckpoint后给下一有界业务区间：不同Willow完整独立亲验及必要普通证明材料allowlist/单写者资源，再处理唯一产品review-merge/current/catalog/API/Reference/Worker资源余项。没有下一授权不自行扩段，不逐按钮或普通服务器步骤让用户技术审批。本次最终当前版本由PM发布给SUP精确取版；Worker末次实际doc依赖只到311c/caf，未冒已读本次终件，不为普通ack唤醒已结束Worker，下一业务前必须实取新精确版。
-
-原件同包pm-normal3312-checkpoint.{md,json}、final-publication.json，及r2-normal-raw-review/runtime-original-review/control-original-review/stopped-db-review、worker-native-result-and-seals-review、final-preservation-and-control-review。以下全部旧literal和Worker原署名字节保持，当前本块最高，不恢复旧许可。
-<!-- PM3312_FIRST_RELIABLE_CURRENT_END -->
+证据入口为原任务 #2211/#2212、同包 `pm-normal3330-willow-checkpoint.{md,json}`、`pm-normal3330-willow-spec-source-review.json` 及 `sup3334-willow-review-and-final-interval.md`。原封存 input/expected/key、全部成功失败 run、remote before/root/bundle/Core、指定树/branch/锁 refs/PM17 六 refs/old-stack.bundle/CF-DD/heads 和 SSH 原 keys 保全；归档不授权删除。source 原截止 **2026-11-01T16:00:00Z** 不延长，最终 Controller/UI 的 Docker 与 LAN/公网目标不缩小。以下历史原文和 Worker 本人署名保留，旧“当前”不恢复执行许可。
+<!-- PM3334_FINAL_CURRENT_END -->
 
 <!-- PM3312_R1_GATE_CURRENT_BEGIN -->
 ## 当前：首原生r1门控误匹配已核，唯一Worker在原区间最小纠正后续r2（2026-10-30）

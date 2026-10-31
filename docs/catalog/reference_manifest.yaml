@@ -241,6 +241,18 @@ repositories:
     rejected: per-read uuid, SSH reconnect or changed kernel release alone as reboot proof, writing boot markers, direct QEMU kernel boot as GRUB-default proof, operating-system boot as Core or limit readiness
     verification: fixed Linux and current SSH source read; independent dated Debian12 qcow2 and exact Linux50 deb verified against official SHA512 and SHA256; original pre-dispatch cloud input and verified downloads retained; updated pre-operation caller VM input used actual installed52 and original GRUB default UI, real kernel boot IDs53-to52 and a later same52 boot independently observed through normal System-Task-SSH; old boot at300seconds remained unknown with actual exit0, no replay; full same-boot SystemInfo, canonical Node-state and center preservation proven, no Core or Docker readiness claim
 - id: xray-core
+  hy2_sudoku_native_2211_reference:
+    document: docs/pm/PM15/workers/hy2-sudoku-native.md
+    reviewed_at: '2026-10-30'
+    commit: 5ca6f4b7d4dc20a881d4330e498892697627ec0c
+    license: MPL-2.0
+    files: [infra/conf/transport_finalmask.go, transport/internet/finalmask/sudoku/config.go, transport/internet/finalmask/sudoku/conn_udp.go, transport/internet/finalmask/sudoku/table.go]
+    units_read: [Sudoku.Build, Mask.Build, UDP_mask_loader, fixed_config_and_UDP_transform, consumed_ASCII_and_table_patterns]
+    adopted: fixed ten-field JSON and null types, alias precedence for validation only, actual consumed ASCII and custom patterns, original uint32 padding and authored representation retained in native artifact
+    rejected: Core dependency or upgrade, Salamander password minimum, standard URI approximation, normalized output, global mask merge, server contents or new source and identity
+    comparison: required declaration and Build unchanged; wrapper and innermost API evolution does not change the fixed 26.7.28 expression
+    proof_boundary: Worker Acer and PM presealed independent Willow normal controls Save-reopen-Compile-explicit Push-applied-Clients original Blob-fixed Core bidirectional wrong-PSK and restore; selected source hashes do not freeze all ambient or transitive inputs
+    code_copied: false
   hy2_gecko_native_2208_reference:
     document: docs/pm/PM15/workers/hy2-gecko-native.md
     reviewed_at: '2026-10-28'
@@ -423,6 +435,17 @@ repositories:
     code_copied: false
 
 - id: 3x-ui
+  hy2_sudoku_native_2211_reference:
+    document: docs/pm/PM15/workers/hy2-sudoku-native.md
+    reviewed_at: '2026-10-30'
+    commit: 2730e4d071ae7d05225d44930463fccfa89b630e
+    license: GPL-3.0
+    files: [internal/sub/json_service.go]
+    units_read: [SubJsonService.streamData, SubJsonService.genHy]
+    adopted: complete native HY2 version-address-port and auth-TLS layering; actual implementation reuses XUI same PreparedEndpoint, HY2-TLS readers and original artifact pipeline
+    rejected: copied panel code, global mask merge, server masquerade or secrets, listen-derived endpoint, UDP Hop and broader defaults
+    comparison: latest server-only filtering and UDP Hop handling are outside this same-level single Sudoku expression
+    code_copied: false
   hy2_gecko_native_2208_reference:
     document: docs/pm/PM15/workers/hy2-gecko-native.md
     reviewed_at: '2026-10-28'
