@@ -4,7 +4,7 @@
 
 原normal-r3正常候选的本段完整独核已闭合，**PASS仅指原正常候选及原恢复/必要current控制**。完整Worker/PM accepted、PM独立WS/TLS/ASCII八oracle、产品PR/review/merge仍在后段，由稳定SUP复议下一明确区间，本任不自动扩段。
 
-本任PM15-2214为capi/`01a19301-db4a-7180-82e1-d7a03ba96fd6`，actual sol/max never/full、独立持久非fork，assigned原PM树/唯一`codex/pm15-vless-tcp-sudoku-native-2214`，直属稳定SUP实际`01a192e6-af30-7be3-b917-8dba56acfbed`。本次sup3428唯一result三字段与interval/request/本人原turn逐值同，已实际finish-handoff；旧PM最新01a19308自然completed/error=null/fullqueue空及精确archive独立complete，不借旧01a192d9交权。takeover-complete3433仅一次交稳定SUP原队列，未联系旧SUP。原3428决定由SUP沿实际换绑处理，不替旧任release/ack。
+本任PM15-2214为capi/`01a19301-db4a-7180-82e1-d7a03ba96fd6`，actual sol/max never/full、独立持久非fork，assigned原PM树/唯一`codex/pm15-vless-tcp-sudoku-native-2214`，创建/本次换绑时直属SUP实际`01a192e6-af30-7be3-b917-8dba56acfbed`；本段交回时当前SUP实际`01a1931c-acd6-72c3-985d-326809001574`，同包sup3433合法换绑来源及原生元数据已由本任只读核清。本次sup3428唯一result三字段与interval/request/本人原turn逐值同，已实际finish-handoff；旧PM最新01a19308自然completed/error=null/fullqueue空及精确archive独立complete，不借旧01a192d9交权。takeover-complete3433仅一次交当时SUP01a192e6原队列，原3428/3433已由其沿实际换绑处理；原e6最新completed/error=null并精确archive complete，不联系旧SUP或替旧任release/ack。
 
 有效版本复用与本人新核分列：原source9a465046/1472同源/fivebinary、四fixture/five完整literal/同DB-key独核取normal3410/b0505c79；原PM3421 HTTP v2/c77857bd exit0的16组SaveX从{}十字段控件→同DB-key新Controller/browser全文回读Compile→真实Push Task六阶段→单POST完整preview原Blob→Save-onlyY/currentUUID、历史X/member/endpoint及当前Binding-B-A-runtime资格→manual/hostname显式port/URI-null/rawBase64unsupported-null/两ClientZIP原bytes/混合整包null，按有效版本复用。source.applied/Task Apply.runtimeState=applied与同revision导出runtime.state=observed_allow各守本层语义；原checker7b1b64fe错误不改。原bytes v2 line138之前12份实际70001up/112003down/四marker、wrong-only密码curl56/marker1→1及原Blob恢复、Y后原X和ZIP第二Client到达亦按版复用；原v1/v2/exit/stderr不冒作本任重跑或先前整条PASS。
 
@@ -16,7 +16,7 @@
 
 唯一W仍原01a192a0/parent PM15-2214、sol/high、delivered未accepted，18:12本人fresh latest01a192a0-5ffb completed/error=null/fullqueue空、assigned clean detachedf38。本任完整审验和自然终态确核后18:15分别handle3419候选与3420终态，不是accept；接续通知只并入下一必要实质指令，本次没有实质W派工、不普通唤醒。两个收据和完整结论在[normal3428/pm-r3-independent-review.md](../../../../.local/vless-tcp-sudoku-native/normal3428/pm-r3-independent-review.md)及同名JSON；Core/cleanup/current原始响应和退出收据同包。
 
-到界反思：本段结束条件已达，14组/Task/恢复的未完链已核成可交清原件；下一PM独立八oracle不是尚未交清的gate/control，没有支持本任新段的具体连续性收益。当前owner/result/三字段、复用与本人新核边界可靠，适合准确交回；收口status一次漏viewer的原stderr保留，按真实usage一次补本PM viewer成功，不作产品反证。仅完成三doc原位current/历史尾部保真发布和同链交回登记，下一由稳定SUP确定有界续任/唯一同任务继任，不因原目标未accepted、时长或压缩次数延长本任。
+到界反思：同任务auto交回3435已登记，原通知实际排入当前SUP01a1931c，queue/error-null原收据保留、不重发。本人只读核sup3433 boundary/request/result/finish及原生metadata，当前SUP非fork持久/Astra-high，原PM创建三字段不改、原授权独核在SUP换绑期间保持（来源取current-SUP-handoff-provenance.json）。本段结束条件已达，14组/Task/恢复的未完链已核成可交清原件；下一PM独立八oracle不是尚未交清的gate/control，没有支持本任新段的具体连续性收益。当前owner/result/三字段、复用与本人新核边界可靠，适合准确交回；收口status一次漏viewer的原stderr保留，按真实usage一次补本PM viewer成功，不作产品反证。仅完成三doc原位current/历史尾部保真发布和同链交回登记，下一由稳定SUP确定有界续任/唯一同任务继任，不因原目标未accepted、时长或压缩次数延长本任。
 
 全部旧树refs/bundles/DB-key/input-expected/seals/SSHkeys/成功失败r2-r1-r3和PM八oracle原址原owner保留；八oracle只seal-sizehash核同c9a4c21d，未运行。HY2/PR2213 accepted/archive不重开，custody/sup3363有限原件复用、不重建历史DAG/ignored。唯一SSH authority仍sup3348两原文件，key内容仅SSH必要消费者私有处理、不stdout/改权限/另供provider；正常UI→fresh-CAS→独立fresh及生产只读/Docker-LAN公网目标保持。source2026-11-01T16:00:00Z不延长，到点不新增source/run，由稳定SUP/原owner保留恢复，无timer/lease/到期删除。Git写显式禁gc/maintenance，fetch另禁prune。
 

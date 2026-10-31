@@ -4,7 +4,7 @@
 
 原normal-r3候选的本段独核完整闭合：原HTTP16组/source9a-1472/fivebinary/四fixture-five literal/12份bytes按版复用，本PM补齐14组语义Core-Task/Agent/snapshot/journal、原恢复及一次current只读控制。**这是一条原正常候选的完整独核结论；Worker/PM accepted、PM独立八oracle与产品PR/review/merge仍为后段**。完整结果及[本任三字段/到界反思](workers/vless-tcp-sudoku-native.md#当前-pm3428原-r3-独核完成到界交回)取Task最高current，原完整合同/全部署名保真。
 
-本任capi PM15-2214实际01a19301、sol/max never/full/assigned原树唯一branch/独立持久非fork，沿唯一sup3428 result实际finish-handoff，旧最新01a19308自然completed/fullqueue空及精确archive独立complete；直属稳定SUP实际01a192e6，takeover-complete3433一次交原队列。原SUP01a19272已归档，不联系旧thread。当前三字段仍创建者sup3428区间，结束条件已达，本任决定同任务交回，由稳定SUP复议下一有界区间，不自动进入后段。
+本任capi PM15-2214实际01a19301、sol/max never/full/assigned原树唯一branch/独立持久非fork，沿唯一sup3428 result实际finish-handoff，旧最新01a19308自然completed/fullqueue空及精确archive独立complete；创建/接管时SUP实际01a192e6，takeover-complete3433一次交其原队列；当前SUP已沿同包sup3433合法换绑01a1931c，原e6最新completed/archive complete，本任只读来源/原生metadata已核。原SUP01a19272已归档，不联系旧thread。当前三字段仍创建者sup3428区间，结束条件已达，本任已登记同任务auto交回3435，实际原通知排入当前SUP01a1931c且error=null；沿同一原对象，不向旧thread重发。下一有界区间由当前SUP复议，不自动进入后段。
 
 新独核Task15066491/revision8ff1ff12/boot61628:75911159与实际Core PID-start-exe-argv/官方64d46afb/原配置闭合；identity-y-http为Client PATCH，Core14组按原调用语义匹配。原三canonical全metadata恢复、九keys/四保护PID/服务/runtime/socket/lock/ports/监听owner/root_processes核清；18:07本任唯一sup3348现sudo SSH只读current仍同before，r3原备份/证据/binary/config与失败r2 root/manifest保原，本地三Controller PID无/34510清。两本任审验exit0，没有新source/build/现场run或生产改动。
 

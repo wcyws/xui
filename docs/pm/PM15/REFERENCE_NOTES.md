@@ -4,7 +4,7 @@
 
 fixed官方26.7.28@5ca6f4b7/64d46afb：Sudoku十字段声明/Build、config、classic/packed/codec/table全文和TCP dialer/hub fixed/latest全文已本人实读，先前PM3421未读缺项不借原签名填补。相关latest a4a3dff5的classic/packed/codec/table全文在进程内读且原bytes同；声明/aliases不变、wrapper API差异按原接口接线，不升级Core。3x fixed2730e4d/latestc621的streamData/genVless/filter完整函数本人读，现XUI公开投影/Frozen-当前资格接口更短，不复制global mask merge/server-only filter/随机身份。crypto fixedv0.54.0/latest30a33513实际client/connection/mux/session相关完整Close/NewClient/NewSession/Start/Wait/loop/OpenChannel单元与完整diff本人读，语义差异不解释旧unknown500或引入升级。读取范围、32source/23Reference入口/hash及采用边界在本人personal-startup-source-reference-read.json；fresh HEAD仍a4a3dff5/c621/30a33513。
 
-原source.applied/Task Apply.applied与同revision export.runtime.observed_allow分层，沿原PM3421有效HTTP v2/c77857bd复用；原bytes v2 line138前12份完整bytes/wrong-restore只按已证范围复用。本人先读真实response/identity/journal形状再独核14组Core-Task/Agent/snapshot/journal、原r3全metadata恢复与一次必要current控制，两新审验exit0；完整r3短结论到界交稳定SUP01a192e6，见normal3428/pm-r3-independent-review.md/json，不代PM八oracle/accepted/最终PR-review-merge。20a集成的四W原署名和3e3完整合同/历史任期全文仍原bytes，不重集成或改为本任署名。唯一sup3348必要字段仅私有消费者处理，source截止/原resources保管保持，无生产/依赖/source/build/新run变化。
+原source.applied/Task Apply.applied与同revision export.runtime.observed_allow分层，沿原PM3421有效HTTP v2/c77857bd复用；原bytes v2 line138前12份完整bytes/wrong-restore只按已证范围复用。本人先读真实response/identity/journal形状再独核14组Core-Task/Agent/snapshot/journal、原r3全metadata恢复与一次必要current控制，两新审验exit0；完整r3短结论经同任务auto交回3435排到当前SUP01a1931c（创建时SUP01a192e6已沿sup3433完成合法换绑/精确归档，本任只读来源及原生元数据已核；创建三字段仍保原值），见normal3428/pm-r3-independent-review.md/json，不代PM八oracle/accepted/最终PR-review-merge。20a集成的四W原署名和3e3完整合同/历史任期全文仍原bytes，不重集成或改为本任署名。唯一sup3348必要字段仅私有消费者处理，source截止/原resources保管保持，无生产/依赖/source/build/新run变化。
 
 ### 以下原3e3 Reference任期current全文为历史签署（不补作本任已读）
 
