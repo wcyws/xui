@@ -6,6 +6,8 @@
 
 本人来源/逐file hash/采用边界取assigned `.local/vless-tcp-sudoku-native/normal3400/normal-source-read.json`、reference/latest-comparison.json及crypto-comparison.json；原五预期/source审查和13:45必要正常sudo有限fresh分别取同normal3400。唯一私有授权只sup3348两文件，正常consumer沿原root sudo/key/trust，不另立authority；这些阅读/source/fresh不证正常产品通过、修复旧500、PM八oracle或accepted。
 
+本次正常first run材料断言本人追加实读：实际Compiler compileInbound/renderTransport RAW→tcp/tcpSettings、CompileNode完整同snapshot组装，以及固定官方TransportProtocol.Build raw/tcp→tcp；现export vlessNetwork允许raw/tcp→tcp、native client投影回canonical raw。原Compile200响应的十字段/两UUID同，run.mjs:91把client wire名称用于server输出而ERR_ASSERTION，具体仅proof断言语义，原five完整literal/源合同不改、生产或库栈无改动需求。原失败/请求与所测cleanup本人独核取normal3400/worker3406-normal-independent-review.json及worker3406-cleanup-independent-review.json；完整normal未通过，下一source/root/第二run先交稳定SUP复议原任务区间。
+
 ### 原PM实读署名保留（01a191a5，SUP3387；以下“本人”为原署名者）
 
 本人thread01a191a5、assigned原branch，独立读原5fa2完整合同/全部署名和适用PRODUCT/ARCHITECTURE/CONFIG_FIELDS、静态source/native/ZIP/hostname/SSH语义；实读当前XUI同DB Frozen来源/历史member/当前Binding-B-A-runtime、VLESS公开参数/Sudoku validator/F06-F09/原Blob-ZIP与正常四件材料、实际SSH Close-Run-Handle/安全映射及Agent canonical/Bootstrapper/RenderXrayUnit。原四fixture及five literal预期按完整原值独立核同，未生成或改写期望。
