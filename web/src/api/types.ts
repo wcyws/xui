@@ -739,6 +739,10 @@ export interface NodeClientBinding extends AssignClientInput {
   created_at: string;
   updated_at: string;
 }
+export interface NodeClientBindingPatch {
+  inbound_ids?: string[];
+  enabled?: boolean;
+}
 
 export type NodeUsageMode = 'max_in_out' | 'sum_in_out' | 'outbound_only';
 export type FixedResetPolicy = { kind: 'fixed'; first_reset_at: string; interval_seconds: DraftNumber } | { kind: 'daily' | 'weekly' | 'monthly'; first_reset_at: string };

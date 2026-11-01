@@ -36,7 +36,7 @@ import type {
   RealityShortID,
   CredentialView, CredentialDeleteReport, NodeDeleteReport, CredentialUpdatePatch, CreateCredentialInput, CreateNodeInput, NodeUpdatePatch, CreatedNode, SSHTestResult, SSHTrust, SSHTrustRequired, ConfirmHostKeyInput, HostKeyConfirmation, BootstrapInput,
   NodeTraffic, NodeResetResult, NodeResetReceipt, ClientResetResult, NodeQuotaPolicy, ClientTraffic, ClientTrafficPolicy, NodeQuotaPatch, ClientTrafficPatch, NodeQuotaSave, ClientTrafficSave,
-  CreateClientInput, GlobalClient, ClientPatch, ClientUpdate, ClientDeleteReport, AssignClientInput, NodeClientBinding,
+  CreateClientInput, GlobalClient, ClientPatch, ClientUpdate, ClientDeleteReport, AssignClientInput, NodeClientBinding, NodeClientBindingPatch,
   CopyOutboundInput, CopyOutboundResult, CopyInboundInput, CopyInboundResult, RevisionSummary, DraftView, DraftPatch, NodeDraft, DraftValidation, DraftCompilation, DraftDiff, DraftChange, DraftBusinessChange,
   DashboardSummary,
   KernelPackage,
@@ -486,7 +486,7 @@ function isNodeClientBinding(value: unknown): value is NodeClientBinding {
     Array.isArray(value.inbound_ids) && value.inbound_ids.every((id) => typeof id === 'string') &&
     typeof value.enabled === 'boolean' && isTimestamp(value.created_at) && isTimestamp(value.updated_at);
 }
-async function clientRequest<T>(path: string, accepts: (value: unknown) => value is T, input?: CreateClientInput | AssignClientInput | ClientPatch, method = input === undefined ? 'GET' : 'POST'): Promise<Result<T>> {
+async function clientRequest<T>(path: string, accepts: (value: unknown) => value is T, input?: CreateClientInput | AssignClientInput | ClientPatch | NodeClientBindingPatch, method = input === undefined ? 'GET' : 'POST'): Promise<Result<T>> {
   let response: Response;
   try {
     response = await fetch(path, input === undefined ? { method } : {
@@ -1290,6 +1290,12 @@ class RestApiClient implements ApiClient {
       (value): value is ClientDeleteReport => isObject(value) && Object.keys(value).length === 2 && value.client_id === clientId &&
         Array.isArray(value.affected_node_ids) && value.affected_node_ids.length === 1 && value.affected_node_ids[0] === nodeId,
       undefined, 'DELETE');
+  }
+  updateNodeClientBinding(nodeId: string, clientId: string, patch: NodeClientBindingPatch): Promise<Result<NodeClientBinding>> {
+    const { inbound_ids, enabled } = patch;
+    return clientRequest(`/api/v1/nodes/${encodeURIComponent(nodeId)}/clients/${encodeURIComponent(clientId)}`,
+      (value): value is NodeClientBinding => isNodeClientBinding(value) && value.node_id === nodeId && value.client_id === clientId,
+      { inbound_ids, enabled }, 'PATCH');
   }
   assignClient(clientId: string, input: AssignClientInput): Promise<Result<NodeClientBinding>> {
     const { node_id, inbound_ids, enabled } = input;

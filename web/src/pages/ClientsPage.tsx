@@ -2,17 +2,18 @@ import { AllClientsExportDialog } from '../features/export/AllClientsExportDialo
 import { SubscriptionExportDialog } from '../features/export/SubscriptionExportDialog';
 import { ClientIdentityEditor } from '../features/clients/ClientIdentityEditor';
 import { ClientDeletePanel } from '../features/clients/ClientDeletePanel';
+import { ClientBindingPatchPanel } from '../features/clients/ClientBindingPatchPanel';
 import { ClientUnassignPanel } from '../features/clients/ClientUnassignPanel';
-import type { ClientDeleteReport, StaticExportRequest } from '../api/types';
+import type { ClientDeleteReport, StaticExportRequest, NodeClientBindingPatch } from '../api/types';
 import { ClientResetPanel } from '../features/traffic/ClientResetPanel';
 import { ClientSyncPanel } from '../features/traffic/ClientSyncPanel';
 import { ClientCyclePanel } from '../features/traffic/ClientCyclePanel';
 import { ClientObservationPanel } from '../features/traffic/ClientObservationPanel';
 import { ClientTrafficPanel } from '../features/traffic/ClientTrafficPanel';
 import { ClientPolicyEditor } from '../features/traffic/ClientPolicyEditor';
-import { Fragment, useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
+import { Fragment, useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
-import { useApiClient, type ApiError, type CreateClientInput, type GlobalClient, type DraftView, type NodeClientBinding, type ClientPatch, type NodeSummary } from '../api';
+import { ApiProvider, useApiClient, type ApiClient, type ApiError, type CreateClientInput, type GlobalClient, type DraftView, type NodeClientBinding, type ClientPatch, type NodeSummary } from '../api';
 import { useNodes } from '../hooks/useApiData';
 import { EmptyState, ErrorBlock, PageHeader, Spinner } from '../components';
 
@@ -220,6 +221,9 @@ function BindingEditor({ client, nodeId, node, onAddToZIP, onInvalidate }: { cli
   const [pending, setPending] = useState<string | null>('Reading saved Binding');
   const [error, setError] = useState<ApiError | null>(null);
   const [unassigning, setUnassigning] = useState(false);
+  const [exporting, setExporting] = useState(false);
+  const [readVersion, setReadVersion] = useState(0);
+  const busy = useRef(false);
   const request = useRef(0);
 
   function begin(label: string) {
@@ -227,10 +231,11 @@ function BindingEditor({ client, nodeId, node, onAddToZIP, onInvalidate }: { cli
     setPending(label);
     setError(null);
     setSaved(false);
-    setBinding(null);
+    busy.current = true;
     return ++request.current;
   }
   async function reload() {
+    if (busy.current) return;
     const token = begin('Reading saved Binding');
     const result = await api.getDraft(nodeId);
     if (token !== request.current) return;
@@ -241,10 +246,14 @@ function BindingEditor({ client, nodeId, node, onAddToZIP, onInvalidate }: { cli
       setEnabled(current ? String(current.Enabled) : '');
       setBinding(current ? { node_id: current.NodeID, client_id: current.ClientID, inbound_ids: current.InboundIDs ?? [],
         enabled: current.Enabled, created_at: current.CreatedAt, updated_at: current.UpdatedAt } : null);
+      setReadVersion(version => version + 1);
     } else setError(result.error);
+    busy.current = false;
     setPending(null);
   }
   useEffect(() => {
+    busy.current = false;
+    setView(null); setBinding(null); setInboundIds([]); setEnabled(''); setExporting(false);
     setUnassigning(false);
     void reload();
     return () => { request.current++; };
@@ -252,7 +261,7 @@ function BindingEditor({ client, nodeId, node, onAddToZIP, onInvalidate }: { cli
 
   async function save(event: FormEvent) {
     event.preventDefault();
-    if (enabled === '') return;
+    if (enabled === '' || busy.current) return;
     const token = begin('Saving Binding');
     const result = await api.assignClient(clientId, { node_id: nodeId, inbound_ids: inboundIds, enabled: enabled === 'true' });
     if (token !== request.current) return;
@@ -260,24 +269,51 @@ function BindingEditor({ client, nodeId, node, onAddToZIP, onInvalidate }: { cli
       setBinding(result.value);
       setInboundIds(result.value.inbound_ids);
       setEnabled(String(result.value.enabled));
+      setReadVersion(version => version + 1);
       setSaved(true);
     } else setError(result.error);
+    busy.current = false;
     setPending(null);
   }
+  async function patchBinding(patch: NodeClientBindingPatch) {
+    if (busy.current || !binding) return null;
+    const token = begin('Saving Binding field');
+    const result = await api.updateNodeClientBinding(nodeId, clientId, patch);
+    if (token !== request.current) return null;
+    if (result.ok) { setBinding(result.value); setSaved(true); }
+    else setError(result.error);
+    busy.current = false;
+    setPending(null);
+    return result;
+  }
+  const exportApi = useMemo(() => {
+    const consumer = Object.create(api) as ApiClient;
+    consumer.exportStaticSubscription = async input => {
+      const token = request.current;
+      busy.current = true;
+      setExporting(true);
+      try { return await api.exportStaticSubscription(input); }
+      finally {
+        if (token === request.current) { busy.current = false; setExporting(false); }
+      }
+    };
+    return consumer;
+  }, [api]);
   const inbounds = view?.draft.document.inbounds ?? [];
   const missing = inboundIds.filter((id) => !inbounds.some((inbound) => inbound.id === id));
   return <div className="draft-editor">
     <div className="draft-actions">
-      <button type="button" disabled={!!pending || unassigning} onClick={reload}>Reload saved Binding</button>
+      <button type="button" disabled={!!pending || unassigning || exporting} onClick={reload}>Reload saved Binding</button>
       <Link className="link-button" to={`/nodes/${encodeURIComponent(nodeId)}/xray`}>Open Xray workspace to compile saved state</Link>
     </div>
     {pending ? <Spinner label={`${pending}…`} /> : null}
     <OperationError error={error} />
+    {error ? <p>Saving is unconfirmed. Your edit is retained. Reload saved Binding to check central state before explicitly saving again.</p> : null}
     {view ? <>
       <p role="status">{saved ? 'Central Binding saved; this change has not been Pushed.' : 'Central state loaded; node application has not been checked.'}</p>
       <p className="muted">Compile reads saved state separately. Recompile explicitly in the Xray workspace to see this binding.</p>
       <form aria-label="Save binding" onSubmit={save}>
-        <fieldset disabled={!!pending || unassigning} className="client-binding-fields">
+        <fieldset disabled={!!pending || unassigning || exporting} className="client-binding-fields">
           <legend>Saved Draft inbounds</legend>
           {inbounds.length === 0 ? <EmptyState>No saved inbounds are available for this node.</EmptyState> : null}
           {inbounds.map((inbound) => <label className="client-inbound" key={inbound.id}>
@@ -296,14 +332,17 @@ function BindingEditor({ client, nodeId, node, onAddToZIP, onInvalidate }: { cli
             </select>
           </label>
         </fieldset>
-        <button type="submit" disabled={!!pending || unassigning || enabled === '' || missing.length > 0}>Save Binding</button>
+        <button type="submit" disabled={!!pending || unassigning || exporting || enabled === '' || missing.length > 0}>Save Binding</button>
       </form>
-      {binding ? <SubscriptionExportDialog clientId={clientId} nodeId={nodeId} binding={binding} inbounds={inbounds} identityVersion={client.updated_at} disabled={!!pending || unassigning} onAddToZIP={onAddToZIP} onInvalidate={onInvalidate} /> : null}
+      {binding ? <ClientBindingPatchPanel key={readVersion} binding={binding} inbounds={inbounds} disabled={!!pending || unassigning || exporting} onSave={patchBinding} /> : null}
+      {binding ? <fieldset disabled={exporting}><ApiProvider client={exportApi}>
+        <SubscriptionExportDialog clientId={clientId} nodeId={nodeId} binding={binding} inbounds={inbounds} identityVersion={client.updated_at} disabled={!!pending || unassigning} onAddToZIP={onAddToZIP} onInvalidate={onInvalidate} />
+      </ApiProvider></fieldset> : null}
       {binding ? <details open><summary>Persisted Binding</summary>
         <pre className="draft-json" aria-label="Persisted Binding">{JSON.stringify(binding, null, 2)}</pre>
       </details> : null}
-      {node ? <ClientUnassignPanel client={client} node={node} disabled={!!pending || !binding}
-        onPending={value => { onInvalidate(); setUnassigning(value); }} onUnassigned={() => {
+      {node ? <ClientUnassignPanel client={client} node={node} disabled={!!pending || exporting || !binding}
+        onPending={value => { onInvalidate(); busy.current = value; setUnassigning(value); }} onUnassigned={() => {
           request.current++;
           setBinding(null);
           setSaved(false);

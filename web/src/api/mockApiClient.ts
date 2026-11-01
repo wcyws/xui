@@ -50,7 +50,7 @@ import {
 import type {
   CredentialView, CredentialDeleteReport, NodeDeleteReport, CredentialUpdatePatch, CreateCredentialInput, CreateNodeInput, NodeUpdatePatch, CreatedNode, SSHTestResult, ConfirmHostKeyInput, HostKeyConfirmation, BootstrapInput,
   NodeQuotaPolicy, ClientTrafficPolicy, NodeQuotaPatch, ClientTrafficPatch, NodeQuotaSave, ClientTrafficSave,
-  CreateClientInput, GlobalClient, ClientPatch, ClientUpdate, ClientDeleteReport, AssignClientInput, NodeClientBinding,
+  CreateClientInput, GlobalClient, ClientPatch, ClientUpdate, ClientDeleteReport, AssignClientInput, NodeClientBinding, NodeClientBindingPatch,
   CopyOutboundInput, CopyOutboundResult, CopyInboundInput, CopyInboundResult, RevisionSummary, DraftView, DraftPatch, NodeDraft, DraftValidation, DraftCompilation, DraftDiff,
   DashboardSummary,
   KernelPackage,
@@ -348,6 +348,7 @@ class MockApiClient implements ApiClient {
   updateClient(clientId: string, patch: ClientPatch): Promise<Result<ClientUpdate>> { return unavailableApiClient.updateClient(clientId, patch); }
   deleteClient(clientId: string): Promise<Result<ClientDeleteReport>> { return unavailableApiClient.deleteClient(clientId); }
   unassignClient(clientId: string, nodeId: string): Promise<Result<ClientDeleteReport>> { return unavailableApiClient.unassignClient(clientId, nodeId); }
+  updateNodeClientBinding(nodeId: string, clientId: string, patch: NodeClientBindingPatch): Promise<Result<NodeClientBinding>> { return unavailableApiClient.updateNodeClientBinding(nodeId, clientId, patch); }
   assignClient(clientId: string, input: AssignClientInput): Promise<Result<NodeClientBinding>> { return unavailableApiClient.assignClient(clientId, input); }
 
   async getNode(id: string): Promise<Result<NodeDetail>> {

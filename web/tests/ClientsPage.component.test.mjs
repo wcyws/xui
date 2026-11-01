@@ -24,6 +24,8 @@ try {
   const bindings = new Map();
   let failCreate = false, failSave = false, deferSave = false, deferDraft = false, deferIdentity = false;
   let finishSave, finishDraft, finishIdentity;
+  let failPatch = false, deferPatch = false, finishPatch;
+  const bindingPatches = [];
   let trafficReads = 0, failTraffic = false;
   let listReads = 0, failList = false, deferList = false, deferCreate = false, deferPolicy = false;
   let finishList, finishCreate, finishPolicy;
@@ -59,6 +61,18 @@ try {
       if (deferCreate) { deferCreate = false; return new Promise((resolve) => { finishCreate = () => resolve(response(saved)); }); }
       return response(saved);
     }
+    const patchBinding = path.match(/^\/api\/v1\/nodes\/(.+)\/clients\/(.+)$/);
+    if (patchBinding) {
+      assert.equal(options.method, 'PATCH');
+      const key = JSON.stringify([decodeURIComponent(patchBinding[1]), decodeURIComponent(patchBinding[2])]);
+      const patch = JSON.parse(options.body);
+      bindingPatches.push({ key, patch });
+      if (failPatch) return failure('INTERNAL_ERROR', 500);
+      const saved = { ...bindings.get(key), ...patch, updated_at: '2026-11-01T02:03:04Z' };
+      bindings.set(key, saved);
+      if (deferPatch) { deferPatch = false; return new Promise(resolve => { finishPatch = () => resolve(response(saved)); }); }
+      return response(saved);
+    }
     const draft = path.match(/^\/api\/v1\/nodes\/(.+)\/draft$/);
     if (draft) {
       assert.equal(options.method, 'GET');
@@ -85,7 +99,7 @@ try {
       assert.deepEqual(options, { method: 'GET' });
       const clientId = decodeURIComponent(policy[1]);
       policyReads.push(clientId);
-      const saved = { client_id: clientId, quota_bytes: clientId === 'zulu' ? 222 : 111, enabled: true, expires_at: null };
+      const saved = { client_id: clientId, quota_bytes: clientId === 'zulu' ? 222 : 111, enabled: true, expires_at: null, reset_policy: null };
       if (deferPolicy) { deferPolicy = false; return new Promise((resolve) => { finishPolicy = () => resolve(response(saved)); }); }
       return response(saved);
     }
@@ -367,6 +381,39 @@ try {
   await act(async () => { finishList(); finishIdentity(); });
   assert.doesNotMatch(markup(), /Persisted identity|No saved Clients/);
   assert.equal(renderer.root.findByProps({ 'aria-label': 'Saved Client list' }).findAllByType('tr').length, 0);
+  await act(async () => { renderer.unmount(); });
+  const targetKey = JSON.stringify([nodes[0].id, input.id]);
+  bindings.set(targetKey, { node_id: nodes[0].id, client_id: input.id, inbound_ids: ['vless', 'retired', 'vless'], enabled: true,
+    created_at: timestamp, updated_at: timestamp });
+  await mount();
+  await select(input.id);
+  await edit('Saved Node', nodes[0].id);
+  assert.equal(button('Save Binding').props.disabled, true, 'original whole Save still blocks retired references');
+  await edit('B quota bytes', '912');
+  await edit('Patch Binding enabled', 'false');
+  await click('Save Binding enabled');
+  assert.deepEqual(bindingPatches.at(-1), { key: targetKey, patch: { enabled: false } });
+  assert.deepEqual(bindings.get(targetKey).inbound_ids, ['vless', 'retired', 'vless']);
+  assert.equal(control('B quota bytes').props.value, '912');
+  await act(async () => { renderer.root.findByProps({ 'aria-label': 'Remove Binding inbound entry 2' }).props.onClick(); });
+  await click('Save Binding inbounds');
+  assert.deepEqual(bindingPatches.at(-1).patch, { inbound_ids: ['vless', 'vless'] });
+  assert.equal(bindings.get(targetKey).enabled, false);
+  failPatch = true;
+  await edit('Patch Binding enabled', 'true');
+  await click('Save Binding enabled');
+  assert.equal(control('Patch Binding enabled').props.value, 'true');
+  assert.match(markup(), /Saving is unconfirmed/);
+  assert.equal(bindings.get(targetKey).enabled, false);
+  failPatch = false;
+  deferPatch = true;
+  await click('Save Binding enabled');
+  assert.equal(button('Reload saved Binding').props.disabled, true);
+  assert.equal(button('Save Binding').props.disabled, true);
+  await edit('Saved Node', nodes[1].id);
+  await edit('Saved Node', nodes[0].id);
+  await act(async () => { finishPatch(); });
+  assert.doesNotMatch(markup(), /Central Binding saved;/, 'ABA must not restore a late Save receipt');
   console.log('ClientsPage public interaction test: PASS (HTTP boundary fixtures; persistence/compiler proved separately by production Go integration)');
 } finally {
   if (renderer) await act(async () => { renderer.unmount(); });

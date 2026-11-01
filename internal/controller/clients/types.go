@@ -29,6 +29,12 @@ type NodeClientBinding struct {
 	UpdatedAt  time.Time
 }
 
+// NodeClientBindingPatch carries only explicitly supplied relationship fields.
+type NodeClientBindingPatch struct {
+	InboundIDs *[]string
+	Enabled    *bool
+}
+
 // ClientFilter is the empty all-client list input; it has no business filters.
 type ClientFilter struct{}
 

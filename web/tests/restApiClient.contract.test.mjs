@@ -746,6 +746,21 @@ try {
   setFetch({ ok: true, request_id: 'binding-save', data: binding });
   assert.deepEqual(await restApiClient.assignClient(clientInput.id, assignment), { ok: true, value: binding });
   assert.deepEqual(calls, [[`${clientPath}/assign`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(assignment) }]]);
+  for (const patch of [{ enabled: false }, { inbound_ids: [] }, { inbound_ids: ['second', 'first', 'first'], enabled: true }]) {
+    setFetch({ ok: true, request_id: 'binding-patch', data: binding });
+    assert.deepEqual(await restApiClient.updateNodeClientBinding(nodeId, clientInput.id, patch), { ok: true, value: binding });
+    assert.deepEqual(calls, [[`/api/v1/nodes/${encodeURIComponent(nodeId)}/clients/${encodeURIComponent(clientInput.id)}`,
+      { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(patch) }]]);
+  }
+  for (const bad of [{ ...binding, node_id: 'other' }, { ...binding, client_id: 'other' }, { ...binding, created_at: undefined }, { ...binding, inbound_ids: null }]) {
+    setFetch({ ok: true, request_id: 'binding-patch', data: bad });
+    assert.equal((await restApiClient.updateNodeClientBinding(nodeId, clientInput.id, { enabled: false })).error.cause, 'invalid_response');
+  }
+  setFetch(null, 200, true);
+  assert.equal((await restApiClient.updateNodeClientBinding(nodeId, clientInput.id, { enabled: false })).error.cause, 'unreachable');
+  setFetch(backendBody, 503);
+  assert.equal((await restApiClient.updateNodeClientBinding(nodeId, clientInput.id, { inbound_ids: [] })).error.code, backendBody.error.code);
+  for (const client of [mockApiClient, unavailableApiClient]) assert.equal((await client.updateNodeClientBinding(nodeId, clientInput.id, { enabled: false })).ok, false);
   for (const invoke of [() => restApiClient.listClients(), () => restApiClient.createClient(clientInput), () => restApiClient.getClient(clientInput.id), () => restApiClient.assignClient(clientInput.id, assignment)]) {
     setFetch(backendBody, 503);
     assert.deepEqual(await invoke(), { ok: false, error: { phase: 'fetch', cause: 'backend_error',
