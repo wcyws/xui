@@ -6,6 +6,8 @@
 
 保存配置只写中心；Push才生效。Task返回接受状态，最终结果由GET/events读取；取消不保证撤销已执行操作，retry不自动重放unknown命令。CredentialView统一包含id/name/type/updated_at，绝不输出秘密。
 
+[#2218 既有单节点 Binding 局部编辑](../pm/PM04/workers/node-client-binding-patch.md)冻结下表原 C02-F31 路径的精确合同：`PATCH /api/v1/nodes/{node}/clients/{client}` 只接受单一 object 的可选 `inbound_ids:string[]`/`enabled:bool`，至少一项；遗漏保留，false/[]有效，null、未知、身份与全部Traffic字段拒绝，缺exact pair为404不创建。200原common envelope返回真实六字段Binding与UTC时间；400沿INVALID_ARGUMENT/API_BAD_JSON，404 NOT_FOUND，503 UNAVAILABLE，内部500 INTERNAL_ERROR且无data，原domain cause内部保留。正常Clients两局部Save各只提交一组，两个路径ID各自编码；回读沿现Draft GET，不新增GET或alias。原完整assign与精确unassign保持，Save不额外SSH/F12/Task/Compile/Push，正常后台与显式Push/节点应用分开。实际实现/正常验收及唯一产品PR状态只取本Task。
+
 | Method | Route | Handler/registry | Service | Owner |
 |---|---|---|---|---|
 | POST | `/api/v1/security/reality/short-id` | C15-F06 附属 NewRealityShortIDHandler（无新 Function ID） | GenerateRealityShortID | PM06；integrating writer only，永久PM00/PM16 owner不变 |
