@@ -539,6 +539,11 @@ class Store:
                     mid = previous["id"]
                 else:
                     mid = self.message(role, record["parent"], kind, summary, evidence, phase=phase)
+        if not record['parent'] and kind in ('blocked', 'delivered'):
+            for pending in self.db.execute(
+                    "SELECT id FROM messages WHERE sender=? AND recipient=? AND kind='runtime_error' "
+                    "AND phase='continuation_missing' AND handled_at IS NULL", (role, role)).fetchall():
+                self.handle(role, pending['id'], 'Local ' + kind + ' recorded: ' + summary)
         return {"role": self.role(role), "message_id": mid}
 
     @serialized

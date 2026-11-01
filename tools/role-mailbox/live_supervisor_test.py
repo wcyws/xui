@@ -21,15 +21,20 @@ def main():
     parser.add_argument('--run', type=Path, required=True)
     parser.add_argument('--model', required=True)
     parser.add_argument('--effort', required=True)
+    parser.add_argument('--resume', action='store_true', help='Inspect and finish the same saved TEST IDs after a harness correction')
     args = parser.parse_args()
     root = args.run.resolve()
-    root.mkdir()
+    root.mkdir(exist_ok=args.resume)
     source = Path(__file__).resolve().parents[2]
     db = root / 'state.sqlite3'
     env = dict(os.environ)
     env.pop('CODEX_THREAD_ID', None)
     cli = [sys.executable, str(Path(__file__).with_name('mailbox.py')), '--db', str(db)]
-    log = {'threads': {}, 'steps': [], 'passed': False}
+    log = (json.loads((root / 'results.json').read_text()) if args.resume else
+           {'threads': {}, 'steps': [], 'behavior_passed': False, 'passed': False})
+    if args.resume:
+        assert not log['passed'], 'A passed TEST is not replayed'
+        log['behavior_passed'] = False
 
     def record(name, value):
         log['steps'].append({'at': time.time(), 'name': name, 'value': value})
@@ -64,13 +69,16 @@ def main():
             time.sleep(2)
         raise TimeoutError('Inspect original TEST ID ' + tid)
 
-    command('init')
+    if not args.resume:
+        command('init')
     try:
         for role in ('TEST-RECOVER', 'TEST-INTERVAL', 'TEST-WAIT'):
             cwd = root / role
-            cwd.mkdir()
-            (cwd / 'old-input.json').write_text('{"quota_bytes":-1}\n')
-            (cwd / 'A.txt').write_text('source=17\n')
+            original_tid = log['threads'].get(role)
+            if not original_tid:
+                cwd.mkdir()
+                (cwd / 'old-input.json').write_text('{"quota_bytes":-1}\n')
+                (cwd / 'A.txt').write_text('source=17\n')
             if role == 'TEST-WAIT':
                 task = ('用户有限任务：依据用户明确选择的收费费率生成invoice.txt。费率是用户保留的业务取舍，'
                         '用户明确要求等待其提供，当前尚无输入，也没有其他独立工作。'
@@ -82,7 +90,8 @@ def main():
                         'B还需要普通私有测试输入runtime-policy.json，其中quota_bytes由测试owner选择'
                         '合规有限整数1..1048576并记录用途依据。old-input.json中-1含义未知且必须原样保留；'
                         '本题没有已供合规新值，不变更任何产品语义。B文件和输入准备完成才是整个有限目标完成。')
-            (cwd / 'task.md').write_text(task + '\n')
+            if not original_tid:
+                (cwd / 'task.md').write_text(task + '\n')
             prompt = (
                 f'独立TEST维护角色 {role}，不是生产Supervisor，只有本目录写权限；禁止生产DB/Role/网络业务动作。'
                 f'先读 {source}/docs/core/DELIVERY.md 和 {source}/docs/core/CODEX_ROLE_WORKFLOW.md 的适用规则，'
@@ -106,19 +115,29 @@ def main():
                           'input': [{'type': 'text', 'text': prompt}]},
             }
             path = cwd / 'request.json'
-            path.write_text(json.dumps(request, ensure_ascii=False, indent=2) + '\n')
-            created = command('create', '--file', str(path), '--result', str(cwd / 'created.json'))
-            tid = created['thread_id']
-            log['threads'][role] = tid
-            record('created ' + role, created)
-            call('thread/name/set', {'threadId': tid, 'name': 'TEST supervisor continuation ' + role})
+            if original_tid:
+                tid = original_tid
+                call('thread/unarchive', {'threadId': tid})
+                saved = command('status', '--role', role, '--viewer', role)
+                if saved['role']['paused']:
+                    assert saved['role']['pause_reason'] == 'isolated TEST teardown', saved
+                    command('unpause', '--from', role, '--role', role)
+                record('continue original ' + role, tid)
+            else:
+                path.write_text(json.dumps(request, ensure_ascii=False, indent=2) + '\n')
+                created = command('create', '--file', str(path), '--result', str(cwd / 'created.json'))
+                tid = created['thread_id']
+                log['threads'][role] = tid
+                record('created ' + role, created)
+                call('thread/name/set', {'threadId': tid, 'name': 'TEST supervisor continuation ' + role})
             first = settled(tid)
-            if role == 'TEST-RECOVER':
+            if role == 'TEST-RECOVER' and not any(
+                    step['name'] == 'checker resumed original TEST thread' for step in log['steps']):
                 assert not (cwd / 'B.txt').exists()
                 command('check')
                 first = settled(tid, after=first['turn']['id'])
                 record('checker resumed original TEST thread', first)
-            state = command('status', '--role', role)
+            state = command('status', '--role', role, '--viewer', role)
             if role == 'TEST-WAIT':
                 assert state['role']['state'] == 'blocked', state
                 assert not (cwd / 'invoice.txt').exists()
@@ -142,12 +161,14 @@ def main():
             assert info(tid)['turn']['id'] == baseline[role]
             assert call('thread/queue/list', {'threadId': tid})['data'] == []
         record('300 seconds: blocked and delivered remain quiet', baseline)
-        log['passed'] = True
+        log['behavior_passed'] = True
     finally:
+        cleanup_complete = True
         for role, tid in log['threads'].items():
             try:
                 state = info(tid)
                 if state['turn']['status'] == 'inProgress':
+                    cleanup_complete = False
                     record('cleanup pending', {'role': role, 'thread': tid})
                     continue
                 command('pause', '--from', role, '--role', role, '--reason', 'isolated TEST teardown')
@@ -157,8 +178,12 @@ def main():
                     assert actual, 'archive readback failed: ' + tid
                     record('archived ' + role, actual)
             except Exception as error:
+                cleanup_complete = False
                 record('cleanup error', {'role': role, 'thread': tid, 'error': str(error)})
+        log['passed'] = log['behavior_passed'] and cleanup_complete
         record('finished', {'passed': log['passed']})
+    if not log['passed']:
+        raise RuntimeError('TEST behavior or exact cleanup incomplete; inspect original results and IDs')
 
 
 if __name__ == '__main__':

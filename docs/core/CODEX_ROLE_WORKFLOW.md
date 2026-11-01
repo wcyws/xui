@@ -147,7 +147,7 @@ App Server 0.158.0 尚无创建时强制落盘参数，底层发布至首次 tur
 ```
 
 每次 report 替换当前阶段、摘要、阻塞/待决策项、证据及更新时间；普通阶段变化才用 status，不定时汇报。
-无parent的Role允许本地`status`、`blocked`、`delivered`，返回`message_id=null`，不向自己排队。blocked须引用具体依赖、owner及恢复动作的证据，完整目标delivered同样须证据；普通阶段status恢复working但不解除pause。持续授权的Supervisor按[到界接续](DELIVERY.md#本任工作区间)判断，单能力完成仍保留岗位责任；交接继续用request-handoff，不用blocked替代。
+无parent的Role允许本地`status`、`blocked`、`delivered`，返回`message_id=null`，不向自己排队。blocked须引用具体依赖、owner及恢复动作的证据，完整目标delivered同样须证据；两者结清已被此决定取代的continuation_missing事项及其待执行提醒，保留用户输入与合并的其他真实事项。普通阶段status恢复working但不解除pause。持续授权的Supervisor按[到界接续](DELIVERY.md#本任工作区间)判断，单能力完成仍保留岗位责任；交接继续用request-handoff，不用blocked替代。
 `report/send/handle`仅返回精简执行回执，错误、unknown及投递结果仍保留，不证明业务完成。完整原文与证据已持久保存，按需从status、attention/inbox、instructions及获授权review-evidence读取，不为核回执额外查询一遍。
 `status`输出将初始目标放在`registration.goal`，当前任务事实在`role.summary/contract_ref/evidence`；历史诊断在`diagnostics.last_runtime_anomaly/last_check_error`。存储记录保持完整。只有`--live`的`live`及`observed_at`是本次原生核验；未查询不推断恢复。旧诊断没有可靠发生时间/thread时不补造，按原异常turn定向取证；新绑定健康不删除旧问题或消息，也不把旧503当当前失败。
 PM同一能力目标内的中间任务/PR完成用`status`携带结果证据，在本任区间内继续，整个获派目标完成才`delivered`；Worker/Reviewer按各自独立任务交付。[能力检查点](DELIVERY.md#能力检查点)用`checkpoint`，不把普通取版回执或每次提交转成检查点。
@@ -412,4 +412,13 @@ PM/Reviewer继任由Supervisor创建，Worker由PM创建，无parent的Superviso
 ```
 
 第二条只在需要实测时执行：替换MODEL/EFFORT，并选尚不存在的测试目录；创建四个明确标记的TEST会话和独立消息箱。脚本使用默认完整300秒quiet检查，覆盖原生busy/idle/notLoaded、提醒合并、暂停、takeover和真实父会话处理；创建/通信/验收使用公开命令，正常管理不运行此脚本。
+
+改动顶层结束处理时，另用对应最小原生场景：
+
+```sh
+/work/xui/.local/role-mailbox/venv/bin/python tools/role-mailbox/live_supervisor_test.py \
+  --run /work/xui/.local/role-mailbox/NEW_SUPERVISOR_TEST_RUN --model MODEL --effort EFFORT
+```
+
+此脚本在新独立消息箱创建三个TEST会话，核原生检查提醒后实际生成结果、能力到界后有据续任、普通输入自主准备及用户保留业务取舍时blocked；完整观察300秒无额外turn，再精确归档本次ID。行为通过和归档完成分别保存，整体成功须二者均完成。失败保留原ID/请求/错误供定向处理，不重复创建替代对象冒成功；不使用生产角色进行故障注入。
 unknown、丢回包等协议异常由`test_events.py`在隔离SQLite中做行为测试，不把故障注入称为原生实测。源码、结果与各项覆盖/限制见[工具README](../../tools/role-mailbox/README.md)；已核来源与实际验证由archive索引按“Role事件推送”或#1818定位。

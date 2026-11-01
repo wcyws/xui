@@ -60,6 +60,30 @@ class SupervisorContinuationTests(unittest.TestCase):
         self.assertEqual(self.s.role('S')['paused'], 1)
         self.assertIsNone(self.cli('check', '--quiet'))
 
+    def test_local_wait_or_delivery_retires_only_stale_continuation(self):
+        for kind in ('blocked', 'delivered'):
+            with self.subTest(kind=kind):
+                self.complete_children()
+                self.n.threads['S']['turns'][0]['id'] = 'ending-' + kind
+                self.cli('check')
+                self.n.threads['S']['queue'].append(
+                    {'id': 'user', 'clientUserMessageId': 'user', 'input': []})
+                self.report('S', kind, 'explicit owner disposition and evidence')
+                self.assertEqual([q['id'] for q in self.n.threads['S']['queue']], ['user'])
+                self.assertTrue(all(m['handled_at'] for m in self.root_events()))
+                self.n.threads['S']['queue'].clear()
+                self.assertIsNone(self.cli('check', '--quiet'))
+
+    def test_local_blocker_keeps_coalesced_child_event_deliverable(self):
+        self.complete_children()
+        self.cli('check')
+        with self.s.db:
+            self.s.db.execute("UPDATE roles SET state='working' WHERE id='P'")
+        delivery = self.report('P', 'decision', 'new product decision still needs owner')
+        self.report('S', 'blocked', 'waiting for separate user choice')
+        self.assertEqual(len(self.n.threads['S']['queue']), 1)
+        self.assertEqual([m['id'] for m in self.s.inbox('S', attention=True)], [delivery['message_id']])
+
     def test_reminder_only_turn_does_not_generate_another_reminder(self):
         self.complete_children()
         self.cli('check')
