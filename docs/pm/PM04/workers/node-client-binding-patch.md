@@ -1,6 +1,28 @@
 # 单节点既有 Client Binding 独立局部编辑 #2218
 
-> 最高 current：原 PM 已登记同任务交接3493，完整当前交回和原W3494安全状态见本 assigned 树 [.local/binding-patch/handover3493.md](/work/xui/.worktrees/pm04-binding-patch-2218/.local/binding-patch/handover3493.md)。本能力未 delivered/accepted；以下冻结合同保留，PM/Worker thread 的当前绑定以消息箱和该包实际换绑记录为准。
+> 最高 current：PM3493 已实际换绑；新稳定 SUP `01a196cd-eeeb-7750-b3f0-fa35ac525428` 已沿 `sup3513-actual-takeover-pm-finite-continuation` 明确当前 PM01a19689 的同能力有限续任。当前状态取下段、稳定消息箱及 [本人理解](/work/xui/.worktrees/pm04-binding-patch-2218/.local/binding-patch/successor3493-understanding.md)；原3493交回声明与旧任记录作为历史保留，本能力未 delivered/accepted。
+
+> 原3493交回声明（历史）：原 PM 已登记同任务交接3493，完整当前交回和原W3494安全状态见本 assigned 树 [.local/binding-patch/handover3493.md](/work/xui/.worktrees/pm04-binding-patch-2218/.local/binding-patch/handover3493.md)。本能力未 delivered/accepted；以下冻结合同保留，PM/Worker thread 的当前绑定以消息箱和该包实际换绑记录为准。
+
+## SUP3513 实际接管后的 PM 有限续任
+
+2026-11-01，新SUP实际换绑后批准当前PM `01a19689-7b86-7552-b930-ff299a054b08` 在原assigned/唯一branch、Sol/max never/full有限续任，不换PM。原Issue2218/唯一W2220/完整产品目标、40路径和所有原件保持。原3513第一重要provider反证已交清，不冒完整链；W3494当前detached `e00402ba154d3bb9996e116047a37b453c3dca07` 固定26路径尚未集成，原W3510交接保持，旧任停新增、现场执行权已交PM且无在途。
+
+本次三字段逐值取原SUP文件 `/work/xui/.local/supervisor-binding-partial-20261101/sup3513-pm-next-interval.json`：
+
+```json
+{
+  "scope": "保持原PM04-2218/Issue2218/唯一W2220、assigned原分支及完整能力。由当前PM01a19689有限续任，先按原3510创建权安排唯一同任务W继任并交清现场单写者；本人集成固定e00402ba及必要本地检查，由有权执行者依据原normal5完整窗口定向解除固定官方Core/客户端/SSH-loopback的RAW accepted至freedom/marker请求响应基本接缝，随后接原Worker正常链及PM原Cobalt未跑fixture的首正常用户链。",
+  "end_condition": "向SUP交本新有限段首个实质RAW消费结论（解除证据或原错/已证未证/准确owner/最小解除）及同能力接续动作；若可继续则仍仅到原Cobalt首完整正常链实质集成checkpoint，至该checkpoint或新重要依赖必须再由SUP明确下一有限区间或同任务交接。创建/换绑/普通启动回执不算实质结果；未完成产品不能delivered/accepted，正式独立Review/PM合并/W验收目标保留。",
+  "review_triggers": "再现真正关键合同/provider/范围反证、需要改Core版本/provider或扩协议host/生产Node-Compiler-traffic-schema及其他未授权路径、业务删除或关键产品取舍、正常材料/返修明显增长或再次反复重建历史/上下文不可靠；实际cwd/model/单写者/当前turn队列异常。保原输入-expected-key-setup和所有失败成功根，原source16:00Z不延长，到点不新source/run，Git禁维护/fetch禁prune。"
+}
+```
+
+本人核对原Task完整合同后确认该有限区间适合当前原任务。具体三依据：下一RAW基本消费和e004集成直接耦合本人已读Tx/HTTP/页面/三材料、原Cobalt全14预期与本窗恢复，换PM会重做必要来源/现场理解；本人准确区分内部检查、两Node全14Compile、otherCore accepted但无HTTP、未目标Push/BindingSave与PM未跑，原key编码误断言已按实际codec纠正并保全、没有把canonical Node1 not_found/no_live_window冒成otherCore因果；只至首新实质RAW结论及同能力接续动作checkpoint，首完整Cobalt链或新重要反证即再由SUP明确接续，材料/返修增长或上下文不可靠提前交回。此依据不无限滚动。
+
+W3510继任的本次有限区间在原PM `.local/binding-patch/w3510-work-interval.json` 和唯一 `w3510-successor-request.json/result.json`；只至normal5当前RAW基本接缝首实质结论及安全交回，由PM再明确有限接续或交接，原W完整产品结果不缩小。原W3510决定未撤销；PM已沿唯一request/result创建一次正式继任 `01a196d6-8c0e-7882-85d1-ec50b9ec2d3f`、首turn `01a196d6-8c7b-7c72-81d1-e510e48427c8`，原生read/完整cwd列表/非fork持久/config已核，当前preparing，只本人startup/只读理解，未换绑不业务。
+
+实际接续：沿原3510交接登记核唯一既有request/result后，由PM原创建权安排唯一同任务正式独立持久非forkW继任；不撤销原W决定、不要求旧W业务、不accept腾槽、不新Task/第二Worker。PM精确集成e004并做必要本地检查；W仍承担同一结果材料/接线及先顺序现场，双方触及对象前fresh owner。RAW只从normal5完整原窗定向分清official client/SOCKS、原SSH forward、实际Core/freedom与marker请求响应，补最小有证接缝，不直接另开完整normal6/重跑1–5或改Core/provider/协议host。PM原Cobalt已seed未跑fixture/input/expected/key不重生、不从输出反造预期；完整正常链、全14/全库后台、独立Reviewer/PM合并/W验收与产品交付继续按本Task，16:00Z及全部保全限制保持。
 
 ## 本任与职责
 
