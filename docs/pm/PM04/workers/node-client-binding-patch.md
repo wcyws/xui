@@ -1,5 +1,7 @@
 # 单节点既有 Client Binding 独立局部编辑 #2218
 
+> 最高 current：原 PM 已登记同任务交接3493，完整当前交回和原W3494安全状态见本 assigned 树 [.local/binding-patch/handover3493.md](/work/xui/.worktrees/pm04-binding-patch-2218/.local/binding-patch/handover3493.md)。本能力未 delivered/accepted；以下冻结合同保留，PM/Worker thread 的当前绑定以消息箱和该包实际换绑记录为准。
+
 ## 本任与职责
 
 唯一 integrating PM04-2218，直属稳定 SUPERVISOR；原授权 [#1403](https://github.com/wcyws/xui/issues/1403)，本能力 [#2218](https://github.com/wcyws/xui/issues/2218)。本文件为本能力与唯一 Worker 的完整冻结任务入口；唯一 Worker 已从冻结提交创建并恢复原线程配置，尚未声称产品通过。
@@ -34,7 +36,25 @@ PM thread `01a19612-bd2b-7ce2-b120-c77ae98e1dfe`，capi 自有环境，实际 `g
 
 四份原指派材料与唯一 startup 已本人完整实读；PRODUCT、ARCH 完整正文、CONFIG_FIELDS 本次 VLESS RAW/None 与 HY2/TLS 两 P0、十个适用 Function 全合同/两镜像及实际调用边/API已读。同库实体、Upsert/Tx/decoder/Get/List/WithTx/ClientUpdater、完整 assign/unassign/HTTP common、真实 app/router、CompileFrozen/project/BuildNodeIR/Compiler 与两入站 provider/原 Push receipt/正常启动后台，以及实际 ClientsPage/API/error/identity-B-export 消费已本人实读相关完整语义。固定/fresh 3x-ui hydrate/update/setEnable 与实际页面调用、旧五字段 GetBinding 全单元、Remnawave 复合成员关系已本人实读；版本/完整单元覆盖只在 `.local/binding-patch/startup.json` 和下方来源落点，不以 SUP 收据替代。
 
-派前 PM 独立 Cobalt 输入、完整业务预期与新 key 已在本人 `.local/binding-patch/pm-input/` 封存，输入 sha256 `243eddba7f65883a0a1458a8b074490fc39e775b6491de4bd32ad78186eb5754`、预期 `dadfda8fffb04214c354b6f0a6b9c0ab0896996b6df9fa4acb2ca916b548c7d9`；正常证明 DB 尚未创建，Worker 不得读取 PM input/expected/key。本人先用独立新 SQLite 调现 ListBindingsByNodeTx/UpsertBindingTx 实测同事务读合并、false 保旧有序重复数组/CreatedAt、缺行不调用写入及真实 AFTER UPDATE 故障/提交前错误零半写；原结果在 `.local/binding-patch/seam-probe/result.json`，仅证明旧 provider 接缝，不冒称新 GetBinding 或正常产品通过。所有产品、真实正常链与 Worker 状态仍未验证。
+派前 PM 独立 Cobalt 输入、完整业务预期与新 key 已在本人 `.local/binding-patch/pm-input/` 封存，输入 sha256 `243eddba7f65883a0a1458a8b074490fc39e775b6491de4bd32ad78186eb5754`、预期 `dadfda8fffb04214c354b6f0a6b9c0ab0896996b6df9fa4acb2ca916b548c7d9`；首冻结时正常证明 DB 尚未创建，Worker 不得读取 PM input/expected/key。本人先用独立新 SQLite 调现 ListBindingsByNodeTx/UpsertBindingTx 实测同事务读合并、false 保旧有序重复数组/CreatedAt、缺行不调用写入及真实 AFTER UPDATE 故障/提交前错误零半写；原结果在 `.local/binding-patch/seam-probe/result.json`，仅证明旧 provider 接缝，不冒称新 GetBinding 或正常产品通过。首冻结时所有产品、真实正常链与 Worker 状态仍未验证，随后实际进度取上下本任记录。
+
+PM派后正常准备：原派前input/expected/key/seal均原址原值保留，尚未读取PM产品Compile输出。本人完整读取原总Compiler/原完整HTTP DTO、两个P0 renderer、全部Trace单元与必要default字段后，独立声明全部14字段及嵌套值的`full-compile-expected.json`（sha256 `999e80abd42128b7849761ae7278dd4b521b2e485a084059796a8473df66cdaa`）。正常UI修复选择只移除旧数组第2个退休引用，保原顺序和已有重复；原未跑的任意重排/新增重复预期保全，另封`normal-expected.json`（`549867f8905fbd0eba0c5ded5a3638934d8b3f6ad254fafc39b181396bb14a4a`），false/遗漏/成员含义不变，非依据W输出改oracle。原provider已在本PM新`pm-normal-1/controller.db`与原独立codec key上准备两完整身份/B/A、四Binding和明确历史setup；普通补充NodeB A=33554432/sum_in_out已先明确，历史是fixture不冒观测。真实Controller/SPA/remote链尚未启动；原授权SSH key仅在本PM0700/0600受限私料和加密DB消费，无值进入日志/Git。
+
+正常入口补充判断：原scheduler首次立即poll，故本题新canonical Agent/config/NodeDB须先就位，再启动正常Controller后台；不关闭后台或使用旧运行。W首normal-2已真实initial Task/applied，但官方公网RAW/None新client启动拒绝，尚非本题Save/认证证明；本人读原log/failure/恢复短件，完整fixed/fresh官方policy见REFERENCE_NOTES，同原唯一W接续真实SSH-loopback RAW carrier、负probe client健康及原cause/恢复证据。先前全部成功/失败根和receipt保持，W仍现场首顺序owner，未冒产品通过。
+
+## 本任交回与唯一同任务接续
+
+2026-11-01T09:52Z，本任提前反思选择交接，原三字段/完整目标保持，未delivered/accepted。触发是正常材料与判断链增长：除两字段事务/页面外，已进入canonical新Agent/完整Compile/真实Push、固定官方client公网限制与loopback、立即poll启动顺序、全schema/table/column/BLOB与独立B/background分类、opaque前态恢复。本人本段多次反复定位不存在路径并发生工具输出截断，已定向补正文、未把未知标通过，但现在不足以可靠承担下一整段亲验；不能以目标未完或W仍在运行作为续任理由。原至首完整集成/PM第一完整链的续任依据在此失效，沿[DELIVERY](../../../core/DELIVERY.md#上下文恢复自查)登记auto交接，由稳定SUP按原创建权安排唯一同任务继任。
+
+已交成果：首冻结`ca24d426`、目录/current/API消费提交`3bb560dc`已推同一分支；框架2219实读/真实集成`fefdc4e0`及12发布路径一致性保留。PM已亲读W新service/store/HTTP/app-router/UI/API及必要Go/web测试，未合入W代码、未跑PM正常产品。W源码仍在其原detached树（初始ca24d426）未提交27文件子集内；不能据此称候选产品已完整集成。唯一产品PR尚未创建，正式Reviewer未安排。原7/13迁移债不改、不冒全app绿。
+
+最后安全状态：PM自己的新`pm-normal-1/controller.db`已只作fixture准备，原独立codec key/原input/原expected/新normal14字段oracle与seal都原址保留；PM Controller/browser/remote未启动，PM不持有现场在途写入。唯一W仍是`W04-binding-patch-2218`/#2220，thread `01a1963b-1983-7bb1-98a8-5fa2239fcc77`，最近本人fresh核turn`01a1964a-e150-7ef2-9a8d-eb7949a6ed3f` active/assigned/Sol-high/never-full；403旧turn和全部旧成功/失败根完整。现场`154.36.144.141`首顺序执行仍归W，仅W自己报告/恢复触及对象后交清；SUP不越级管理W，继任保持稳定PM Role后从原消息链接管。3475 authority/旧根原owner/16:00Z不新source-run/无timer删除保持，不取得其他现场或旧独占根。
+
+未完与下一接续点：可靠继任完整取本Task/当前合同与本题必要原始来源，核实际assigned HEAD/配置/唯一W和原请求队列，先消费原W回执与正常启动顺序指令，核W当前run/setup/原错误及恢复状态（不以本段stale status推断live），保持顺序owner。随后亲审W最终唯一commit与三正常材料并集成、亲跑自己的独立正常SPA局部Save→同DB-key新PID/browser六字段回读→全部14字段Compile与零额外写→显式原Push真实Task/applied/固定Core新连接及其他身份/Node保持；正常后台具体写与未知项单列。首次完整链checkpoint后按原目标推进唯一产品PR、SUP安排唯一正式Reviewer、返修/合并/验收W/资源交清，最后整个能力delivered给稳定SUP。此交回不新增能力或Helper，也不制造用户普通测试许可门。
+
+来源最短入口：本树`.local/binding-patch/startup.json`（本任/版本/实读缺项/实际配置）、`pm-current-turn-context-3484.json`/`pm-current-restored-thread.json`/`pm-current-restored-turns.json`（旧403与当前执行恢复）、`create-W04-binding-patch-2218.json`及唯一result（原formal create）、`pm-input/`各原seal与`pm-normal-1/seed-readback.json`（未跑PM fixture）、`catalog-check.json`（十双镜像/两边/535保全）、原W3482/3485/3486/3488/3489/3490/3491与三个`pm2218-w2220-*`材料接续指令。W正常首失败准确文件为其`normal-1/initial-compile-response.json`/`original-compile-cause.json`及`normal-2`的client.log/failure/Task/restore短件；W新input-3与normal-3当前结果由W本人交清，未读取其private oracle作PM预期。当前交接请求/通知及旧任执行权交回事实随后在本节补原ID，不另建任务。
+
+2026-11-01T10:00Z current交回补充：原request-handoff3493登记成功，SUP唯一原result已创建同任务继任；本任本人已完整读取其preparing早期理解。唯一W已3494有据交回，09:58Z本人fresh核原turn已completed/error=null/idle；原七canonical/单位/mount三对恢复原件本人字节比较一致，无PM/W现场在途。W3494同任务交接决定保持，不要求旧W完成产品或撤销决定；由可靠PM继任接收原源码/未决并沿其原创建权处理唯一W接续。最高current包保准确实际release/文档commit与新事实，历史09:52状态不冒当前现场owner。
 
 ## 冻结输入输出与真实接线
 
