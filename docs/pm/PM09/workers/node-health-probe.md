@@ -1,5 +1,9 @@
 # 每 Node 管理健康与逐入口真实代理检查 #2056
 
+## 同一导出输入扩展 #2214
+
+[VLESS单TCP Sudoku](../../PM15/workers/vless-tcp-sudoku-native.md)复用下述原exporter/app注入；F09唯一准备applied及当前资格，F06原完整native文件可URI-null，probe不从raw URI另造native。原官方固定Core/Docker客户端、选择/调度/观察语义及依赖方向保持，本题PM3457原Blob正常运行证明不替代本合同十分钟监测证据。
+
 ## 目标、来源与职责
 
 Integrating PM09-2056 直属 SUPERVISOR；唯一正式 Worker `WORKER-PM09-2056` 直属 PM09-2056。同一 Issue #2056、tracking #805/#1403、分支 `codex/pm09-node-health-probe-2056` 与一个产品 PR。基线 `5bb2a05c8784c7a921fd5f8021fc9c8888c11a2e`；研究基线 cae239c1 仅作证据来源，产品代码未变。旧 PM09-2011 已结束，不恢复。

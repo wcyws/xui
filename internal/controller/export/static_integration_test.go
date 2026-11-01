@@ -494,6 +494,98 @@ func TestStaticExportRealProvidersSourcesLimitsAndReadOnly(t *testing.T) {
 	}
 	_, err = db.Exec(`PRAGMA query_only=OFF`)
 	must(err)
+	// VLESS TCP Sudoku uses the same real source, current identity and limits.
+	vlessX := `{"tcp":[{"type":"sudoku","settings":{"password":" vless-X 枫 ","ascii":" Entropy ","customTable":"XXPPVVVV","custom_table":"ppvvxxvv","customTables":["XXPPVVVV","","XXPPVVVV"],"custom_tables":["vvxxppvv"],"paddingMin":0,"paddingMax":97,"padding_min":4294967295,"padding_max":31}}]}`
+	vlessY := `{"tcp":[{"type":"sudoku","settings":{"password":"vless-Y","ascii":"prefer_entropy","customTable":null,"custom_table":"PPXXVVVV","customTables":[],"custom_tables":["VVXXPPVV"],"paddingMin":23,"paddingMax":null,"padding_min":19,"padding_max":4294967295}}]}`
+	ins[0].AdvertisedAddress = "vless-x.test"
+	ins[0].Security = security.SecurityConfig{Kind: security.KindTLS, TLS: &security.TLSSettings{ServerName: "vless-x-sni.test"}}
+	must(json.Unmarshal([]byte(vlessX), &ins[0].FinalMask))
+	_, err = drafts.NewPatchService(dr).PatchDraft(ctx, "node", drafts.Patch{Inbounds: &ins})
+	must(err)
+	vlessFrozen, err := preview.CompileFrozen(ctx, "node")
+	must(err)
+	vlessRev, err := drafts.NewRevisionService(dr).CreateRevision(ctx, vlessFrozen)
+	must(err)
+	must(dr.SetAppliedRevision(ctx, "node", vlessRev.RevisionID))
+	_, err = clients.NewClientUpdater(tx, cr).UpdateClient(ctx, "client", clients.ClientPatch{VLESSUUID: str("33333333-3333-4333-8333-333333333333")})
+	must(err)
+	ins[0].AdvertisedAddress, ins[0].Security.TLS.ServerName = "vless-y.test", "vless-y-sni.test"
+	must(json.Unmarshal([]byte(vlessY), &ins[0].FinalMask))
+	_, err = drafts.NewPatchService(dr).PatchDraft(ctx, "node", drafts.Patch{Inbounds: &ins})
+	must(err)
+	req.Selection = []ex.Selection{{NodeID: "node", InboundID: "v", EndpointSource: "hostname_binding", Advertised: ex.Advertised{Port: 34512}}}
+	_, err = db.Exec(`PRAGMA query_only=ON`)
+	must(err)
+	for _, source := range []string{"applied", "saved_draft"} {
+		req.Source = source
+		beforeApplied, beforeSaved, beforeObserved := applied.calls, saved.calls, obs.calls
+		got := evaluate()
+		if got.Artifact == nil || got.Rows[0].URI != nil || !hasReason(got.Rows[0], "standard_uri_unavailable") || obs.calls != beforeObserved+1 || source == "applied" && (applied.calls != beforeApplied+1 || saved.calls != beforeSaved) || source == "saved_draft" && (saved.calls != beforeSaved+1 || applied.calls != beforeApplied) {
+			t.Fatal(got, applied.calls, saved.calls, obs.calls)
+		}
+		var config struct {
+			Outbounds []struct {
+				Settings struct{ ID string }
+				Stream   struct {
+					FinalMask json.RawMessage             `json:"finalmask"`
+					TLS       struct{ ServerName string } `json:"tlsSettings"`
+				} `json:"streamSettings"`
+			}
+		}
+		must(json.Unmarshal([]byte(got.Artifact.Content), &config))
+		wantMask, wantHost, wantSNI, wantID := vlessX, "vless-x.test", "vless-x-sni.test", "22222222-2222-4222-8222-222222222222"
+		if source == "saved_draft" {
+			wantMask, wantHost, wantSNI, wantID = vlessY, "vless-y.test", "vless-y-sni.test", "33333333-3333-4333-8333-333333333333"
+		}
+		var actual, expected any
+		must(json.Unmarshal(config.Outbounds[0].Stream.FinalMask, &actual))
+		must(json.Unmarshal([]byte(wantMask), &expected))
+		if !reflect.DeepEqual(actual, expected) || config.Outbounds[0].Settings.ID != wantID || config.Outbounds[0].Stream.TLS.ServerName != wantSNI || got.Rows[0].Endpoint.AdvertisedHost != wantHost || got.Rows[0].Source.Unapplied != (source == "saved_draft") || source == "applied" && (*got.Rows[0].Source.RevisionID != vlessRev.RevisionID || !*got.Rows[0].Identity.ChangedSinceSource) {
+			t.Fatal(got)
+		}
+	}
+	_, err = db.Exec(`PRAGMA query_only=OFF`)
+	must(err)
+	req.Source = "applied"
+	for _, format := range []string{"raw", "base64"} {
+		req.Format = format
+		got := evaluate()
+		if got.Artifact != nil || got.Rows[0].Status != "unsupported" || got.Rows[0].URI != nil {
+			t.Fatal(got)
+		}
+	}
+	req.Format = "xray_json"
+	binding.Enabled = false
+	_, err = clients.NewClientAssigner(cr).AssignClientToNode(ctx, binding)
+	must(err)
+	if got := evaluate(); got.Artifact != nil || !hasReason(got.Rows[0], "binding_disabled") {
+		t.Fatal(got)
+	}
+	binding.Enabled = true
+	_, err = clients.NewClientAssigner(cr).AssignClientToNode(ctx, binding)
+	must(err)
+	policy.Enabled = false
+	_, err = pr.PutClientPolicy(ctx, policy)
+	must(err)
+	if got := evaluate(); got.Artifact != nil || !hasReason(got.Rows[0], "center_client_disabled") {
+		t.Fatal(got)
+	}
+	policy.Enabled = true
+	_, err = pr.PutClientPolicy(ctx, policy)
+	must(err)
+	_, err = pr.PutNodeQuota(ctx, traffic.NodeQuotaPolicy{NodeID: "node", QuotaBytes: 0, Mode: trafficpolicy.NodeUsageModeSumInOut})
+	must(err)
+	if got := evaluate(); got.Artifact != nil || !hasReason(got.Rows[0], "center_node_quota_zero") {
+		t.Fatal(got)
+	}
+	_, err = pr.PutNodeQuota(ctx, traffic.NodeQuotaPolicy{NodeID: "node", QuotaBytes: 100, Mode: trafficpolicy.NodeUsageModeSumInOut})
+	must(err)
+	obs.err = nil
+	obs.value.Observation.RuntimeConfirmation.Value.RevisionID = vlessRev.RevisionID
+	limits.Decisions[2].Allowed = false
+	if got := evaluate(); got.Artifact != nil || got.Rows[0].Runtime.State != "observed_block" || got.Rows[0].Status != "blocked" {
+		t.Fatal(got)
+	}
 	db.Close()
 	if r, e := service.ExportStaticSubscription(ctx, req); e == nil || r.Artifact != nil || r.Rows != nil {
 		t.Fatal("mandatory SQL failure hidden", r, e)

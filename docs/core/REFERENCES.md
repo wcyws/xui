@@ -76,6 +76,10 @@ reference_projects/<owner>__<repository>/
 
 每个 PM README 已进一步写明“哪些功能看哪个项目、参考什么、明确不采用什么”。
 
+### VLESS单TCP Sudoku #2214
+
+[本题](../pm/PM15/workers/vless-tcp-sudoku-native.md)由PM本人完整定向核固定/fresh Xray FinalMask Build、Sudoku classic/packed/codec/table、TCP/WS和TLS消费单元，以及3x-ui streamData/genVless/server-only filter。采用XUI同次PreparedEndpoint和原VLESS公开投影/private helper，保完整authored mask而不移植外部代码。固定26.7.28语义优先于fresh wrapper/API变化；实际固定/fresh commit、采用/排除和证明边界在Task、PM15 Reference Notes及manifest，不改共享checkout/pin。
+
 ### Node A 显式 fixed 的定向来源 #2048
 
 Integrating PM10 实读并核固定源：3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e` 的 `internal/web/job/periodic_traffic_reset_job.go`、`internal/web/service/traffic_writer.go` 及 web 注册/model 的相关段；Xboard `4f48e61a2cbc6db5338872b6bdb45ef954ec1256` 的 `app/Services/TrafficResetService.php` 核心事务、`app/Models/User.php` 到期判定、`app/Console/Kernel.php` 调度。采用显式设置、一个串行 writer、cycle 与持久 last/next 同事务及事务后分别记录执行；不采用 central cron、套餐/expiry anchor、系统默认、月历规则、manual 挪 next、inbound/client 重置范围、日志/cache/hook 或额外恢复/放行。本题沿原 Node owner/DB，自行定义已授权 fixed 的原 anchor+秒间隔、最新到期一次处理，Reference 不替用户设置时间。具体行为/原件/hash 与尚未实现/亲验的阶段取 [唯一合同](../pm/PM10/workers/node-a-auto-cycle.md)。

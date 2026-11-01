@@ -170,18 +170,42 @@ func uri(scheme, auth string, e PreparedEndpoint, q url.Values) string {
 
 // RenderVLESS uses the final selected member and effective transport parameters.
 func RenderVLESS(e PreparedEndpoint) (string, *Reason, error) {
+	encryption, network, reason := vlessProtocolParameters(e)
+	if reason != nil {
+		return "", reason, nil
+	}
+	stream := object(e.Final["streamSettings"])
+	if reason := rejectFields(stream, e.Path+".streamSettings", "finalmask"); reason != nil {
+		return "", reason, nil
+	}
+	q, reason, err := vlessClientQuery(e, encryption, network)
+	if err != nil || reason != nil {
+		return "", reason, err
+	}
+	return uri("vless", text(e.Member["id"]), e, q), nil, nil
+}
+
+func vlessProtocolParameters(e PreparedEndpoint) (string, string, *Reason) {
 	settings := object(e.Final["settings"])
 	stream := object(e.Final["streamSettings"])
 	encryption, ok := vlessClientEncryption(text(settings["decryption"]))
 	if !ok || encryption != "none" && settings["fallbacks"] != nil {
-		return "", unsupported(e.Path + ".settings.decryption"), nil
+		return "", "", unsupported(e.Path + ".settings.decryption")
 	}
 	network, networkField := vlessNetwork(stream)
 	if network == "" {
-		return "", unsupported(e.Path + ".streamSettings." + networkField), nil
+		return "", "", unsupported(e.Path + ".streamSettings." + networkField)
 	}
-	if reason := rejectFields(stream, e.Path+".streamSettings", "finalmask", "testseed", "reverse"); reason != nil {
-		return "", reason, nil
+	return encryption, network, nil
+}
+
+// Shared public reads retain the original transport, security and flow guards.
+// Each caller checks its own format's mask before using these parameters.
+func vlessClientQuery(e PreparedEndpoint, encryption, network string) (url.Values, *Reason, error) {
+	settings := object(e.Final["settings"])
+	stream := object(e.Final["streamSettings"])
+	if reason := rejectFields(stream, e.Path+".streamSettings", "testseed", "reverse"); reason != nil {
+		return nil, reason, nil
 	}
 	for _, field := range []string{"rawSettings", "tcpSettings"} {
 		if network != "tcp" || field == "tcpSettings" && stream["rawSettings"] != nil {
@@ -189,30 +213,30 @@ func RenderVLESS(e PreparedEndpoint) (string, *Reason, error) {
 		}
 		raw := object(stream[field])
 		if reason := rejectFields(raw, e.Path+".streamSettings."+field, "acceptProxyProtocol"); reason != nil {
-			return "", reason, nil
+			return nil, reason, nil
 		}
 		header := object(raw["header"])
 		if nonempty(raw["header"]) && (text(header["type"]) != "none" || len(header) != 1) {
-			return "", unsupported(e.Path + ".streamSettings." + field + ".header"), nil
+			return nil, unsupported(e.Path + ".streamSettings." + field + ".header"), nil
 		}
 	}
 	if reason := rejectFields(settings, e.Path+".settings", "testseed", "reverse"); reason != nil {
-		return "", reason, nil
+		return nil, reason, nil
 	}
 	auth := text(e.Member["id"])
 	if auth == "" {
-		return "", unsupported(e.Path + ".settings.clients.id"), nil
+		return nil, unsupported(e.Path + ".settings.clients.id"), nil
 	}
 	q := url.Values{"encryption": {encryption}, "type": {network}}
 	if network == "ws" && text(stream["security"]) == "reality" {
-		return "", unsupported(e.Path + ".streamSettings.security"), nil
+		return nil, unsupported(e.Path + ".streamSettings.security"), nil
 	}
 	if reason := vlessTransport(e, stream, network, q); reason != nil {
-		return "", reason, nil
+		return nil, reason, nil
 	}
 	reason, err := tlsQuery(e, stream, q)
 	if err != nil || reason != nil {
-		return "", reason, err
+		return nil, reason, err
 	}
 	flow := text(e.Member["flow"])
 	if flow == "" {
@@ -220,9 +244,9 @@ func RenderVLESS(e PreparedEndpoint) (string, *Reason, error) {
 	}
 	if flow != "" {
 		if flow != "xtls-rprx-vision" || q.Get("security") == "none" || network != "tcp" {
-			return "", unsupported(e.Path + ".settings.flow"), nil
+			return nil, unsupported(e.Path + ".settings.flow"), nil
 		}
 		q.Set("flow", flow)
 	}
-	return uri("vless", auth, e, q), nil, nil
+	return q, nil, nil
 }

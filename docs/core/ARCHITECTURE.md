@@ -195,6 +195,9 @@ PM00使用同一已迁移DB/transactor及真实Draft/Client repositories，经Se
 
 静态导出在同一个生成/读侧接入Clients persisted Binding IDs与显式advertised/TLS：C02-F55→C24-F09一次C24-F01准备；raw原F04，base64经F05调用F04一次包装完整UTF8/LF列表；xray_json经F06消费同次prepared及显式local_socks_port，原标准VLESS/HY2仍调用F04一次投影URI，GECKO/Sudoku从同次private PreparedEndpoint的final/member与原TLS参数直接构建单loopback SOCKS/唯一proxy完整配置，成功uri可null并保source/身份/Binding/B/A/runtime限制；raw/Base64标准URI不支持GECKO/Sudoku保持；Sudoku十字段/alias/null/uint32原值和固定Core实际校验见[#2211](../pm/PM15/workers/hy2-sudoku-native.md)。F08只投影同结果给预览/原Blob。F06不再F01/DB/SSH/Compile、不导入任意用户URI，Web不重建JSON，无第二身份来源、DNS/routing/direct/block/模板。
 
+[#2214 VLESS单TCP Sudoku](../pm/PM15/workers/vless-tcp-sudoku-native.md)在F06增加同次PreparedEndpoint native表达，复用从原RenderVLESS提取且保全原守卫的private公开参数helper；内部提取不是新catalog Function，不增加F06→F02调用边，原标准分支F06→F04保留。成品保finalmask.tcp完整数组/十字段/alias/null/零值，单TCP及固定XHTTP TLS恰[h3]排除精确；URI-null/artifact、F07/F08同次ZIP与原F01身份/资格/所选Frozen端点链保持，生产Node/Agent/Compiler和telemetry方向未改。
+
+
 [#2171 VLESS Encryption](../pm/PM15/workers/vless-encryption-export.md)只在原RenderVLESS消费所选PreparedEndpoint.Final.settings.decryption，按固定官方解析/标准库派生公开encryption，原F06从本次URI原值映射native，F05/F07与Web复用原字节。保模式/认证顺序、官方0rtt/default client padding；server key/seed/seconds/响应padding不进成品，坏源准确unsupported且artifact=null。没有paired store、新API/生成器/UI或新调用边；PM09原productionProbeSource自然消费同F09支持范围，选择/调度/GET及观察时间含义不变，无新增监测成功声明。
 
 [#1986集合/ZIP](../pm/PM15/workers/all-clients-export.md)已接通同一链组合，并由PM独立新p2正常Controller/SQLite/原Push/SPA同ZIP解出原文件直接固定Xray两marker亲验：正常Clients临时原请求集合→C02-F55附属POST→C24-F07按序逐Client原F09一次。每项仍自己读原source/current事实、read_at独立，不共享source/cache/事务或原子快照；逐Client原完整结果保持，全部artifact可用才把同次原content字节写入内存标准ZIP，Close成功后发布。任一selected blocked/unsupported整包null、mandatory原cause零结果；Web仅解明确外层Base64为同次ZIP Blob，无第二POST/文件重建/持久URL。root仅同一exporter实例双注入，原source/renderer/身份/限制边不变。

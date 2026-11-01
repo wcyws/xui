@@ -187,6 +187,9 @@ Integrating `PM09-2056` 直属 SUPERVISOR，唯一 [#2056](https://github.com/wc
 
 原productionProbeSource已实际调用同一C24-F09的applied/xray_json并直接取artifact，不要求URI；[#2208 GECKO native](../PM15/workers/hy2-gecko-native.md)因此沿原接缝消费，成功可uri=null，资格/unsupported仍阻断，不另编协议、存认证或新增监测成功声明。原链亦消费[#2171](../PM15/workers/vless-encryption-export.md)所补F04有效VLESS Encryption公开参数范围；本域不另编协议或存artifact/认证。入口选择、10分钟/手动调度、GET纯读和来源/时间/unknown含义保持。#2171证明的是原导出文件的固定官方Core消费，不据此声明本域新增监测运行成功或当前全局可用。
 
+原productionProbeSource经同一F09/F06自然取得[#2214 VLESS单TCP Sudoku](../PM15/workers/vless-tcp-sudoku-native.md)完整native输入及URI-null；仍先核applied/显式endpoint/当前Binding-B-A/runtime，只读provider与telemetry→app注入的依赖方向保持。原probe选择/十分钟执行与Docker固定客户端配置不改，本题PM3457完整Blob正常链不宣称新增PM09十分钟监测亲验。
+
+
 ## 已交：Node 最近完整观察与正常详情 #2011
 
 Integrating `PM09-2011` 直属 SUPERVISOR，唯一 [#2011](https://github.com/wcyws/xui/issues/2011) / [tracking #805](https://github.com/wcyws/xui/issues/805)，唯一分支 `codex/pm09-node-latest-details`。完整结果、授权路径、生产阶段与安全投影、派工前独立 oracle 和必要亲验材料见 [唯一任务](workers/node-latest-details.md)。本次已接通原 30 秒 polling/共享 SSH/CLI/Agent/parser → 同库最近完整观察 → 只读 GET → 正常 Nodes 详情与同 DB/key 重开；原 readiness、F11/F12 及历史运行确认语义保持。Integrating PM16 的 [#2061 Dashboard资源](../PM16/workers/dashboard-node-resources.md)与 [#2063 最近计量/中心A](../PM16/workers/dashboard-node-traffic.md)复用同份安全GET的system/Xray及traffic四scope，按原30秒纯读显示原精确值/单位、逐行updated_at和received_at/read_at、独立未知/错误；A设置另从原中心纯GET读取，历史cycle不与当前quota相减。Node client行不冒中心B或人数，不改本域采集/投影、健康代理或永久ownership，旧值不证明现在执行。
