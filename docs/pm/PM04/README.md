@@ -106,6 +106,8 @@
 
 ## 当前状态
 
+[#2218 单节点既有 Binding 局部编辑](workers/node-client-binding-patch.md)由唯一 integrating PM04-2218 本人启动核验与冻结。实际 capi/thread `01a19612-bd2b-7ce2-b120-c77ae98e1dfe`、`gpt-6.1-sol/max`、never/full、assigned/branch/base及非 fork 持久首 turn/列表已核；Worker尚未创建，产品与正常链未验。本任 scope 是这一完整能力的冻结、唯一Worker、集成、本人不同输入正常Save/重开/Compile/Push/Core验收、正式Review/合并与收口；end_condition 是完整交付或首次真正重要依赖/上下文不可靠交回；review_triggers 为spec/独立状态冲突、业务删除、跨owner或范围外变化、材料/返修/上下文/配置单写者异常。三字段全文、已读/缺项和下一步只在该Task及本树 `.local/binding-patch/startup.json` 更新；检查点不停止，不自动第二能力。直属稳定SUPERVISOR，W仅归PM，#2217框架文档不争写。
+
 [#1852 指定 Node 解除 Client Binding](workers/client-unassign-workspace.md#pm独立验收与交付)接通完整 `/clients` 实际Client/Node确认→单条精确持久DELETE→真实单Node report及同库重开→原Compiler仅该Node排除→原显式Push移除远端。全局身份/凭据、其他关联、Draft/version/applied、A/B/资格与全部账本历史保持，disabled/空Binding可解除，无自动SSH/F12/Task/Push。PM独立正常嵌入SPA/SQLite与两真实官方Core已验取消零请求、实际SQL500保输入、14表只少目标Binding、重开、Push前可用后拒绝且另一Node同身份/目标其他Client可用；隔离服务管理与预备输入见任务。唯一正式Worker Sol/high自然交付，PM独占集成/验收/合并/收口；具体启动、唯一PR与Role/resource终态取 [Issue1852](https://github.com/wcyws/xui/issues/1852) / [tracking830](https://github.com/wcyws/xui/issues/830)。不计完整C29-F08或partial。
 
 [全局 Client 删除 #1835](workers/client-delete-workspace.md#pm独立验收与交付)已接通真实网页明确目标/确认→同库原子身份及全部 Binding 删除→实际节点范围→原 Compiler 与显式 Push。bodyless DELETE返回真实 DeleteReport，含disabled、空Binding空数组，缺失404、失败不半删；保留其他身份/Binding、Draft、A/B与全部历史，无自动Push/F12/Task。PM独立亲验正常Controller嵌入SPA/SQLite真实失败、网页保输入、同库进程/页面重开及原Compiler/显式Push前可用后拒绝且其他身份可用；system-manager隔离边界见任务。永久owner不变，不计完整C29-F08，唯一产品与正式Worker最终生命周期取1835/tracking830。
