@@ -22,6 +22,7 @@ const rawNodes=input.nodes.map((n,index)=>({n,index})).filter(({n})=>branches(n)
 const forwardPorts=rawNodes.map(({index})=>proof.raw_forward_ports[index]);
 assert.ok(proof); assert.equal(proof.control_unit,`xui-binding-patch-${proof.owner}-control.service`);
 assert.ok(remote.startsWith(`/opt/xui-binding-patch-2218/${proof.owner}`));
+const markerURL = `http://${node.host}:${proof.marker_port}/worker-proof`;
 const sshArgs = ['-n', '--', 'ssh', '-i', '/root/.ssh/id_ed25519_ugnas', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=15',
   '-o', 'StrictHostKeyChecking=yes', '-o', 'HostKeyAlgorithms=ecdsa-sha2-nistp256', '-o',
   'UserKnownHostsFile=/work/xui/.worktrees/pm15-hy2-sudoku-native-2211/.local/hy2-sudoku-native/pm/final3334-closeout/owner-known-hosts', 'root@154.36.144.141'];
@@ -187,11 +188,13 @@ async function connection(name, n, c, branch, allowed, pin) {
   try {
     await sleep(700); assert.equal(native.exitCode,null,'official client must be running before any positive/negative proxy check');
     await new Promise((resolve,reject)=>{const socket=net.connect(socks,'127.0.0.1',()=>{socket.end();resolve()});socket.once('error',reject)});
+    const curlArgs = ['--silent','--show-error','--max-time','8','--noproxy','','--socks5-hostname',`127.0.0.1:${socks}`,'--write-out','\n%{http_code}',markerURL];
     let result, failure;
-    try { result = await exec('curl', ['--silent','--show-error','--max-time','8','--socks5-hostname',`127.0.0.1:${socks}`,`http://127.0.0.1:${proof.marker_port}/worker-proof`]); } catch (error) { failure = error; }
-    const body = result?.stdout ?? failure?.stdout ?? '';
-    await save(prefix + '-connection.json', { pid: native.pid, allowed, exit_code: failure?.code ?? 0, stdout: body, stderr: result?.stderr ?? failure?.stderr ?? '' });
-    if (allowed) { assert.equal(failure, undefined); assert.equal(body, proof.marker_body); } else { assert.ok(failure); assert.notEqual(body, proof.marker_body); }
+    try { result = await exec('curl', curlArgs); } catch (error) { failure = error; }
+    const output = result?.stdout ?? failure?.stdout ?? '';
+    const body = output.slice(0,-4), httpStatus = output.slice(-3);
+    await save(prefix + '-connection.json', { pid: native.pid, allowed, curl_argv: curlArgs, http_status: httpStatus, exit_code: failure?.code ?? 0, stdout: body, stderr: result?.stderr ?? failure?.stderr ?? '' });
+    if (allowed) { assert.equal(failure, undefined); assert.equal(httpStatus,'200'); assert.equal(body, proof.marker_body); } else { assert.ok(failure); assert.notEqual(body, proof.marker_body); }
   } finally { const stopped = new Promise(resolve => native.once('exit', resolve)); if (native.exitCode === null) { native.kill('SIGTERM'); await stopped; } }
 }
 async function connections(name, pin, nodes = [otherNode,node]) {
@@ -254,7 +257,7 @@ try {
   await ssh(`test ! -e /etc/systemd/system/${proof.control_unit} && cp ${quote(remote+'/other-node-control.service')} /etc/systemd/system/${proof.control_unit}; systemctl daemon-reload`); guardUnit=true;
   await ssh(`systemctl start ${proof.control_unit}`);
   await save('other-node-control-setup.json',{source:'explicit native official Core control from original full Compile; no Agent/Push or current management readiness claim',node:otherNode.id});
-  const marker='from http.server import BaseHTTPRequestHandler, HTTPServer\nclass Handler(BaseHTTPRequestHandler):\n def do_GET(self):\n  b='+JSON.stringify(proof.marker_body)+'.encode(); self.send_response(200); self.send_header("Content-Length",str(len(b))); self.end_headers(); self.wfile.write(b)\nHTTPServer(("127.0.0.1",'+proof.marker_port+'),Handler).serve_forever()\n';
+  const marker='from http.server import BaseHTTPRequestHandler, HTTPServer\nclass Handler(BaseHTTPRequestHandler):\n def do_GET(self):\n  b='+JSON.stringify(proof.marker_body)+'.encode(); self.send_response(200); self.send_header("Content-Length",str(len(b))); self.end_headers(); self.wfile.write(b)\nHTTPServer(("0.0.0.0",'+proof.marker_port+'),Handler).serve_forever()\n';
   await save('marker.py',marker); await upload(resolve(root,'marker.py'),remote+'/marker.py');
   markerPID=(await ssh(`nohup python3 ${quote(remote+'/marker.py')} > ${quote(remote+'/marker.log')} 2>&1 < /dev/null & echo $!`)).trim(); await save('marker-pid.txt',markerPID);
   const forwardArgs=rawNodes.flatMap(({n,index})=>['-L',`127.0.0.1:${proof.raw_forward_ports[index]}:127.0.0.1:${n.raw_port}`]);
@@ -266,8 +269,10 @@ try {
     assert.ok(listening,'original SSH forward did not listen');
   }
   await save('raw-forward-setup.json',{source:'original authenticated SSH TCP forwarding to actual RAW/None Core listeners; no public plaintext VLESS claim',pid:tunnel.pid,ports:forwardPorts,argv:['sudo',...sshArgs.slice(0,-1),'-o','ExitOnForwardFailure=yes',...forwardArgs,'-N',sshArgs.at(-1)]});
-  await save('marker-direct-control.txt',await ssh(`curl --fail --silent --show-error --max-time 8 http://127.0.0.1:${proof.marker_port}/worker-proof`));
-  assert.equal(await readFile(resolve(root,'marker-direct-control.txt'),'utf8'),proof.marker_body);
+  const direct = await ssh(`curl --fail --silent --show-error --max-time 8 --noproxy '*' --write-out '\\n%{http_code}' ${quote(markerURL)}`);
+  await save('marker-direct-control.txt',direct.slice(0,-4));
+  await save('marker-direct-control.json',{url:markerURL,noproxy:'*',http_status:direct.slice(-3),stdout:direct.slice(0,-4)});
+  assert.equal(direct.slice(-3),'200'); assert.equal(direct.slice(0,-4),proof.marker_body);
   await connections('initial',pin,[otherNode]);
   await push('initial'); await connections('initial',pin,[node]);
   await api(`/api/v1/clients/${client.id}/assign`,'POST',{node_id:node.id,inbound_ids:input.legacy,enabled:true},'legacy-full-assign');

@@ -48,6 +48,18 @@ Binding being edited; index one is the independent control. Supply:
   `control_unit` is `xui-binding-patch-OWNER-control.service`, and the two
   `raw_forward_ports` are unused local authenticated SSH loopback forwards.
 
+The marker listens on `0.0.0.0:proof.marker_port` on the same authorized VM.
+Its HTTP target is `http://nodes[0].host:proof.marker_port/worker-proof`
+(currently `154.36.144.141`); this address must actually reach that marker.
+Xray 26.7.28's default freedom rule blocks private destinations, including
+loopback, for VLESS/Hysteria, so a loopback HTTP target is not a positive
+control with the original Draft. Keep that Draft and its full Compile unchanged.
+Before proxy requests, direct curl uses `--noproxy '*'` and must return HTTP200
+with the complete declared `marker_body`. Proxy curl uses `--noproxy ''` and
+the original SOCKS client, whose RAW upstream still uses authenticated SSH
+loopback forwarding. Record the exact curl arguments, HTTP status and full
+body. Stop on the first failed prerequisite; do not substitute another host.
+
 `expected.json` supplies `initial/legacy/disable/repair/reenable/raw_only/empty`.
 Every successful stage has `enabled`, exact ordered `inbound_ids`,
 `members[NODE_ID][INBOUND_ID]` (Client IDs), `availability[NODE_ID][CLIENT_ID]`
