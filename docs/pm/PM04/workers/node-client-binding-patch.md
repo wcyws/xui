@@ -1,6 +1,6 @@
 # 单节点既有 Client Binding 独立局部编辑 #2218
 
-> 最高 current：PM3493 已实际换绑；新稳定 SUP `01a196cd-eeeb-7750-b3f0-fa35ac525428` 已沿 `sup3513-actual-takeover-pm-finite-continuation` 明确当前 PM01a19689 的同能力有限续任。当前状态取下段、稳定消息箱及 [本人理解](/work/xui/.worktrees/pm04-binding-patch-2218/.local/binding-patch/successor3493-understanding.md)；原3493交回声明与旧任记录作为历史保留，本能力未 delivered/accepted。
+> 最高 current：PM3493 已实际换绑；当前稳定 SUP `01a1970d-86a6-7392-9783-966240018d74` 已沿 `sup3531-bound-original-normal-chain` 实际通知承接并确认原 `sup3513-pm-next-interval` 继续。当前状态取下段、稳定消息箱及 [本人理解](/work/xui/.worktrees/pm04-binding-patch-2218/.local/binding-patch/successor3493-understanding.md)；原3493交回和旧SUP3513/3521授权作为准确历史保留，本能力未 delivered/accepted。
 
 > 原3493交回声明（历史）：原 PM 已登记同任务交接3493，完整当前交回和原W3494安全状态见本 assigned 树 [.local/binding-patch/handover3493.md](/work/xui/.worktrees/pm04-binding-patch-2218/.local/binding-patch/handover3493.md)。本能力未 delivered/accepted；以下冻结合同保留，PM/Worker thread 的当前绑定以消息箱和该包实际换绑记录为准。
 
