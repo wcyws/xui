@@ -105,6 +105,9 @@ class EventTests(unittest.TestCase):
         self.rpc.start()
         self.event_rpc = patch('events.RPC', return_value=self.n)
         self.event_rpc.start()
+        # These event fixtures wait for the test driver. Root-continuation tests
+        # explicitly enter working; ordinary child-event tests keep this wait.
+        self.s.report('S', 'blocked', 'test-driver', 'waiting for next test input', ['test.md'])
 
     def tearDown(self):
         self.event_rpc.stop()

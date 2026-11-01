@@ -19,3 +19,5 @@ Reviewer读取管理者控制链时取[有界只读核查](../../docs/core/CODEX
 
 创建请求的本任区间及续任提醒取[创建与启动](../../docs/core/CODEX_ROLE_WORKFLOW.md#创建与启动)；
 `test_work_interval.py`覆盖缺区间时零创建、首turn/原结果传递和消息入口提示，语义判断仍归Role。
+
+顶层接续、真实本地等待及通知不自循环由`test_supervisor_continuation.py`覆盖；`live_supervisor_test.py --run NEW_DIRECTORY --model MODEL --effort EFFORT`使用独立消息箱和三个TEST会话，验证原生检查提醒后实际生成结果、能力到界后有据续任、普通测试输入自主准备，以及明确用户业务输入缺失时blocked。随后完整观察300秒静默并精确归档测试ID；失败保留原ID与证据，不创建替代测试冒成功。当前行为仍取WORKFLOW。

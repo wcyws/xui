@@ -75,6 +75,8 @@ class RuntimeTests(unittest.TestCase):
             p.start()
         self.cli('register', '--role', 'S', '--kind', 'Supervisor', '--thread', 'previous', '--goal', 'test', '--contract', 'test')
         self.cli('register', '--role', 'P', '--kind', 'PM', '--parent', 'S', '--thread', 'child', '--goal', 'test', '--contract', 'test')
+        self.cli('report', '--role', 'S', '--kind', 'blocked', '--phase', 'test-driver',
+                 '--summary', 'waiting for next test input', '--evidence', 'test.md')
 
     def tearDown(self):
         for p in reversed(self.patches):

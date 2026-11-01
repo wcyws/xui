@@ -514,8 +514,10 @@ class Store:
         handoff = json.loads(record['handoff']) if record['handoff'] else None
         if handoff and handoff.get('request_message_id') and kind == 'delivered':
             raise ValueError('Pending risk handoff must transfer before delivering the goal')
-        if not record["parent"] and kind != "status":
+        if not record["parent"] and kind not in ("status", "blocked", "delivered"):
             raise ValueError("Supervisor reports decisions/delivery to the user; mailbox status is local")
+        if not record["parent"] and kind == "blocked" and not evidence:
+            raise ValueError('Supervisor waiting needs evidence of the dependency, owner and resume action')
         if record["state"] == "accepted":
             raise ValueError("Task already accepted")
         if kind == "delivered" and not evidence:
@@ -529,7 +531,7 @@ class Store:
                 (state, phase, summary, summary if kind == "blocked" else None,
                  summary if kind == "decision" else None, encoded(evidence), now(), role))
             mid = None
-            if kind != "status":
+            if kind != "status" and record['parent']:
                 previous = self.db.execute(
                     "SELECT * FROM messages WHERE sender=? AND kind IN ('blocked','decision','delivered','checkpoint') "
                     "ORDER BY id DESC LIMIT 1", (role,)).fetchone()

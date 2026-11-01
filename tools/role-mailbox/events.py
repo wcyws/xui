@@ -8,12 +8,15 @@ from rpc import RPC, RoutedRPC, Rejected, snapshot, require_unarchived
 
 IMPORTANT = ('blocked', 'decision', 'delivered', 'checkpoint', 'runtime_error', 'runtime_settled')
 HANDOFF_PREFIX = 'rm-handoff-'
+MISSING_CONTINUATION = ('Supervisor ended while working without a recorded wait or handoff; '
+                        'resolve continuation under the original authorization before final')
 
 # Entry-point reminder; the decision criteria live only in DELIVERY.
 CONTINUATION_REVIEW = (
     '先核本任工作区间。到界、准备扩段或上下文承压时，'
     '按 docs/core/DELIVERY.md#role-的防漂移与交接 留下具体续任依据及下一接续点；'
     '无充分依据则优先交接，不等实际出错，不以时长或压缩次数自动换任。'
+    '持续授权的Supervisor到界按同页“本任工作区间”落实接续，再结束本turn。'
 )
 
 
@@ -436,19 +439,54 @@ def check_handoff(store, role, rpc):
     return store.one('SELECT * FROM notifications WHERE id=?', (handoff['notice_id'],))
 
 
-def children_settled(store, role, rpc):
+def children_settled(store, role, rpc, include_returned=False):
     """Only normal, unqueued child endings invalidate a working manager's wait."""
     children = store.db.execute("SELECT * FROM roles WHERE parent=? AND state!='accepted'", (role,)).fetchall()
     for child in children:
-        if child['paused'] or child['handoff']:
+        if not include_returned and (child['paused'] or child['handoff']):
             return False
-        info = snapshot(rpc, child['thread_id'])
-        turn = info['turn'] or {}
-        if (info['runtime']['type'] not in ('idle', 'notLoaded')
-                or turn.get('status') != 'completed' or turn.get('error') is not None
-                or queued(rpc, child['thread_id'])):
+        threads = [child['thread_id']]
+        handoff = json.loads(child['handoff']) if child['handoff'] else {}
+        if include_returned and handoff.get('thread_id'):
+            threads.append(handoff['thread_id'])
+        for thread in threads:
+            info = snapshot(rpc, thread)
+            turn = info['turn'] or {}
+            if (info['runtime']['type'] not in ('idle', 'notLoaded')
+                    or turn.get('status') != 'completed' or turn.get('error') is not None
+                    or queued(rpc, thread)):
+                return False
+        if include_returned and not children_settled(store, child['id'], rpc, include_returned=True):
             return False
     return True
+
+
+def continuation_reminder_only(store, role, rpc, turn_id):
+    """A checker wakeup is not a new cause to wake the same Supervisor again."""
+    notices = store.db.execute(
+        "SELECT DISTINCT n.id FROM notifications n JOIN messages m ON m.notification_id=n.id "
+        "WHERE n.thread_id=? AND m.sender=? AND m.recipient=? "
+        "AND m.kind='runtime_error' AND m.phase='continuation_missing' "
+        "AND NOT EXISTS (SELECT 1 FROM messages other WHERE other.notification_id=n.id "
+        "AND (other.sender!=? OR other.kind!='runtime_error' OR other.phase IS NOT 'continuation_missing'))",
+        (role['thread_id'], role['id'], role['id'], role['id'])).fetchall()
+    if not notices:
+        return False
+    markers = tuple(marker(dict(notice)) + '\n' for notice in notices)
+    found, cursor = False, None
+    while True:
+        page = rpc.call('thread/items/list', {'threadId': role['thread_id'], 'turnId': turn_id,
+                                             'limit': 50, 'cursor': cursor})
+        for entry in page['data']:
+            item = entry['item']
+            if item['type'] == 'userMessage':
+                for content in item['content']:
+                    if content.get('type') != 'text' or not content.get('text', '').startswith(markers):
+                        return False
+                    found = True
+        cursor = page.get('nextCursor')
+        if not cursor:
+            return found
 
 
 def check(store, rpc):
@@ -490,10 +528,13 @@ def check(store, rpc):
                     issue = 'native turn interrupted; automatic activation paused'
                 elif (turn.get('status') == 'completed' and turn.get('error') is None
                       and info['runtime']['type'] in ('idle', 'notLoaded')
-                      and role['state'] == 'working' and role['parent'] and not role['handoff']
+                      and role['state'] == 'working' and not role['handoff']
                       and not queued(rpc, role['thread_id'])
-                      and children_settled(store, role['id'], rpc)):
-                    issue = 'turn ended without delivery, blocker or decision; inspect original task'
+                      and children_settled(store, role['id'], rpc, include_returned=not role['parent'])):
+                    if role['parent']:
+                        issue = 'turn ended without delivery, blocker or decision; inspect original task'
+                    elif not continuation_reminder_only(store, role, rpc, turn['id']):
+                        issue = MISSING_CONTINUATION
                 if issue:
                     key = json.dumps([turn.get('id'), issue, turn.get('error')], sort_keys=True)
                     if key != role['anomaly_key']:
@@ -502,6 +543,9 @@ def check(store, rpc):
                             if role['parent']:
                                 store.message(role['id'], role['parent'], 'runtime_error', issue,
                                               [info])
+                            elif issue == MISSING_CONTINUATION:
+                                store.message(role['id'], role['id'], 'runtime_error', issue,
+                                              [info], phase='continuation_missing')
                         problems.append({'role': role['id'], 'issue': issue, 'turn': turn})
                 elif (turn.get('status') == 'completed' and turn.get('error') is None
                       and info['runtime']['type'] in ('idle', 'notLoaded') and role['parent']
