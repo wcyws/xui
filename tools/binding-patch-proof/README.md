@@ -103,7 +103,11 @@ successful field Save reopens the same DB/key in a new Controller PID/profile
 and compares all six Binding fields. Save does not trigger Compile/Push.
 
 Whole schema/table/column/type/BLOB snapshots and complete differences are
-retained at each operation. Candidate background tables are recorded as
+retained at each operation. Each table's `storage_types[row][column]` records
+actual SQLite `typeof` beside the same captured value, independently of the
+declared column `types`; integer and real remain distinct when JSON renders
+the same number. Differences retain both row-aligned type matrices.
+Candidate background tables are recorded as
 unverified; the runner's workflow index keeps `completed:false` and
 `background_verified:false`. Before claiming completion, the owner must prove
 **each changed row** from actual poll/raw target/management health, directional

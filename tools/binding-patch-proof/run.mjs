@@ -92,13 +92,14 @@ async function compare(beforeName,afterName,operation) {
   const changes=[];
   for(const [name,original] of Object.entries(before.tables)) {
     const current=after.tables[name]; assert.deepEqual(current.columns,original.columns); assert.deepEqual(current.types,original.types);
-    const sorted=rows=>rows.map(r=>JSON.stringify(r)).sort();
-    if(JSON.stringify(sorted(original.rows))===JSON.stringify(sorted(current.rows))) continue;
-    if(backgroundTables.has(name)) { changes.push({table:name,source:'candidate/unverified background change; requires actual polling/source/eligibility evidence',before:original.rows,after:current.rows}); continue; }
+    const sorted=table=>table.rows.map((r,i)=>JSON.stringify([r,table.storage_types[i]])).sort();
+    if(JSON.stringify(sorted(original))===JSON.stringify(sorted(current))) continue;
+    if(backgroundTables.has(name)) { changes.push({table:name,source:'candidate/unverified background change; requires actual polling/source/eligibility evidence',before:original.rows,after:current.rows,before_storage_types:original.storage_types,after_storage_types:current.storage_types}); continue; }
     if(name==='node_client_bindings'&&operation==='save') {
       assert.equal(current.rows.length,original.rows.length);
       for(const row of original.rows) {
         const match=current.rows.find(r=>r[0]===row[0]&&r[1]===row[1]); assert.ok(match);
+        assert.deepEqual(current.storage_types[current.rows.indexOf(match)],original.storage_types[original.rows.indexOf(row)]);
         if(row[0]===node.id&&row[1]===client.id) { assert.equal(match[4],row[4]); }
         else assert.deepEqual(match,row);
       }
@@ -106,12 +107,12 @@ async function compare(beforeName,afterName,operation) {
       assert.equal(current.rows.length,original.rows.length);
       for(const row of original.rows) {
         const match=current.rows.find(r=>r[0]===row[0]); assert.ok(match);
-        for(let i=0;i<row.length;i++) if(original.columns[i]!=='last_applied_revision'||row[0]!==node.id) assert.deepEqual(match[i],row[i]);
+        for(let i=0;i<row.length;i++) if(original.columns[i]!=='last_applied_revision'||row[0]!==node.id) assert.deepEqual([match[i],current.storage_types[current.rows.indexOf(match)][i]],[row[i],original.storage_types[original.rows.indexOf(row)][i]]);
       }
     } else if(['tasks','task_logs','node_revisions'].includes(name)&&operation==='push') {
-      for(const row of original.rows) assert.ok(sorted(current.rows).includes(JSON.stringify(row)),'previous immutable/history row changed');
+      for(const [i,row] of original.rows.entries()) assert.ok(sorted(current).includes(JSON.stringify([row,original.storage_types[i]])),'previous immutable/history row changed');
     } else throw new Error('unexpected '+operation+' write to '+name);
-    changes.push({table:name,source:'explicit '+operation,before:original.rows,after:current.rows});
+    changes.push({table:name,source:'explicit '+operation,before:original.rows,after:current.rows,before_storage_types:original.storage_types,after_storage_types:current.storage_types});
   }
   await save(afterName+'-full-differences.json',changes);
   return changes;

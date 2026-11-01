@@ -278,24 +278,38 @@ func snapshot(ctx context.Context, db *sql.DB) any {
 		for _, t := range types {
 			declared = append(declared, t.DatabaseTypeName())
 		}
+		must(rows.Close())
+		typeColumns := make([]string, len(columns))
+		for i, column := range columns {
+			typeColumns[i] = `typeof("` + strings.ReplaceAll(column, `"`, `""`) + `")`
+		}
+		rows, e = tx.QueryContext(ctx, `SELECT *,`+strings.Join(typeColumns, ",")+` FROM "`+strings.ReplaceAll(table, `"`, `""`)+`"`)
+		must(e)
 		records := [][]any{}
+		storageTypes := [][]string{}
 		for rows.Next() {
-			values := make([]any, len(columns))
-			ptrs := make([]any, len(columns))
+			values := make([]any, 2*len(columns))
+			ptrs := make([]any, len(values))
 			for i := range values {
 				ptrs[i] = &values[i]
 			}
 			must(rows.Scan(ptrs...))
-			for i, v := range values {
+			row := values[:len(columns)]
+			cellTypes := make([]string, len(columns))
+			for i := range columns {
+				cellTypes[i] = values[len(columns)+i].(string)
+			}
+			for i, v := range row {
 				if blob, ok := v.([]byte); ok {
-					values[i] = map[string]string{"blob_hex": hex.EncodeToString(blob)}
+					row[i] = map[string]string{"blob_hex": hex.EncodeToString(blob)}
 				}
 			}
-			records = append(records, values)
+			records = append(records, row)
+			storageTypes = append(storageTypes, cellTypes)
 		}
 		must(rows.Err())
 		must(rows.Close())
-		data[table] = map[string]any{"columns": columns, "types": declared, "rows": records}
+		data[table] = map[string]any{"columns": columns, "types": declared, "rows": records, "storage_types": storageTypes}
 	}
 	must(tx.Commit())
 	return map[string]any{"schema": schema, "tables": data}
