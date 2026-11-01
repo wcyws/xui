@@ -20,9 +20,11 @@
 
 本人核对原Task完整合同后确认该有限区间适合当前原任务。具体三依据：下一RAW基本消费和e004集成直接耦合本人已读Tx/HTTP/页面/三材料、原Cobalt全14预期与本窗恢复，换PM会重做必要来源/现场理解；本人准确区分内部检查、两Node全14Compile、otherCore accepted但无HTTP、未目标Push/BindingSave与PM未跑，原key编码误断言已按实际codec纠正并保全、没有把canonical Node1 not_found/no_live_window冒成otherCore因果；只至首新实质RAW结论及同能力接续动作checkpoint，首完整Cobalt链或新重要反证即再由SUP明确接续，材料/返修增长或上下文不可靠提前交回。此依据不无限滚动。
 
-W3510继任的本次有限区间在原PM `.local/binding-patch/w3510-work-interval.json` 和唯一 `w3510-successor-request.json/result.json`；只至normal5当前RAW基本接缝首实质结论及安全交回，由PM再明确有限接续或交接，原W完整产品结果不缩小。原W3510决定未撤销；PM已沿唯一request/result创建一次正式继任 `01a196d6-8c0e-7882-85d1-ec50b9ec2d3f`、首turn `01a196d6-8c7b-7c72-81d1-e510e48427c8`，原生read/完整cwd列表/非fork持久/config已核，当前preparing，只本人startup/只读理解，未换绑不业务。
+W3510继任的本次有限区间在原PM `.local/binding-patch/w3510-work-interval.json` 和唯一 `w3510-successor-request.json/result.json`；只至normal5当前RAW基本接缝首实质结论及安全交回，由PM再明确有限接续或交接，原W完整产品结果不缩小。原W3510决定未撤销；PM已沿唯一request/result创建一次正式继任 `01a196d6-8c0e-7882-85d1-ec50b9ec2d3f`、首turn `01a196d6-8c7b-7c72-81d1-e510e48427c8`，原生read/完整cwd列表/非fork持久/config已核，现已沿该原result实际换绑；PM fresh稳定Role/current验证，原3510及takeover3517已handle，当前PM通知 `pm3513-w3510-current-pm-raw-control` accepted，W先序仅本次最小RAW窗口。
 
 实际接续：沿原3510交接登记核唯一既有request/result后，由PM原创建权安排唯一同任务正式独立持久非forkW继任；不撤销原W决定、不要求旧W业务、不accept腾槽、不新Task/第二Worker。PM精确集成e004并做必要本地检查；W仍承担同一结果材料/接线及先顺序现场，双方触及对象前fresh owner。RAW只从normal5完整原窗定向分清official client/SOCKS、原SSH forward、实际Core/freedom与marker请求响应，补最小有证接缝，不直接另开完整normal6/重跑1–5或改Core/provider/协议host。PM原Cobalt已seed未跑fixture/input/expected/key不重生、不从输出反造预期；完整正常链、全14/全库后台、独立Reviewer/PM合并/W验收与产品交付继续按本Task，16:00Z及全部保全限制保持。
+
+当前RAW接续实质结果：3519新同配置info窗已真实freedom block127.0.0.1:31451/blackhole36s、curl28零HTTP；PM完整原件与源码核，原warning失败保持。已按SUP3513立即checkpoint；下一最小材料修正只用同授权VM的node.host公开marker与原端口/固定Core/SSH入口，保原Cobalt Draft和完整14不改。当前W下一有限三字段取PM `.local/binding-patch/w3510-public-raw-work-interval.json`，只至一次公开direct正前置和official RAW HTTP结果/恢复，再PM明确原正常链区间/交接，不直接完整normal6。三依据：此小段直接耦合已证默认rule与三材料/原Cobalt完整14；current owner/source/已证未证与原复原可靠；首公开RAW或新重要反证/材料增长/context异常即重核，PM总段仍只至首Cobalt完整链或新重要依赖交SUP。无新host/VM/协议/provider/生产Rule或原fixture重生。
 
 ## 本任与职责
 
