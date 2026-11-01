@@ -19,3 +19,5 @@ Reviewer读取管理者控制链时取[有界只读核查](../../docs/core/CODEX
 
 创建请求的本任区间及续任提醒取[创建与启动](../../docs/core/CODEX_ROLE_WORKFLOW.md#创建与启动)；
 `test_work_interval.py`覆盖缺区间时零创建、首turn/原结果传递和消息入口提示，语义判断仍归Role。
+
+顶层接续、真实本地等待及通知不自循环由`test_supervisor_continuation.py`覆盖；对应独立原生验证取[工具维护与验证](../../docs/core/CODEX_ROLE_WORKFLOW.md#工具维护与验证)。

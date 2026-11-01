@@ -110,7 +110,7 @@ Worker 将 `kind` 设为 `Worker`、`parent` 设为自己的 PM 标识；Reviewe
 "$RM" create --file request.json --result /path/to/new-created-result.json
 ```
 
-新Role和同任务继任都须提供`work_interval`的三个非空文本字段；工具在原生创建前校验，将区间与交接反思指针附入首turn并保存到原结果文件。它校验材料是否齐全，具体范围是否合理仍由创建者与本人判断。已登记会话在原任务补区间，用首次适用status引用，不重复register/create。
+新Role和同任务继任都须提供`work_interval`的三个非空文本字段；`end_condition`包含[到界接续](DELIVERY.md#本任工作区间)的结果与接续动作。工具在原生创建前校验，将区间与反思指针附入首turn并保存到原结果文件；材料齐全不证明范围或完成判断正确。已登记会话在原任务补区间，用首次适用status引用，不重复register/create。
 
 工具在**同一 App Server 连接**中执行 `thread/start`、立即把返回的 threadId 写入独占结果文件并同步落盘、登记 Role、
 对该原 ID 执行首个非空 `turn/start`。成功结果含真实 `thread_id`、`turn_id` 和 `rollout_exists=true`；
@@ -147,6 +147,7 @@ App Server 0.158.0 尚无创建时强制落盘参数，底层发布至首次 tur
 ```
 
 每次 report 替换当前阶段、摘要、阻塞/待决策项、证据及更新时间；普通阶段变化才用 status，不定时汇报。
+无parent的Role允许本地`status`、`blocked`、`delivered`，返回`message_id=null`，不向自己排队。blocked须引用具体依赖、owner及恢复动作的证据，完整目标delivered同样须证据；两者结清已被此决定取代的continuation_missing事项及其待执行提醒，保留用户输入与合并的其他真实事项。普通阶段status恢复working但不解除pause。持续授权的Supervisor按[到界接续](DELIVERY.md#本任工作区间)判断，单能力完成仍保留岗位责任；交接继续用request-handoff，不用blocked替代。
 `report/send/handle`仅返回精简执行回执，错误、unknown及投递结果仍保留，不证明业务完成。完整原文与证据已持久保存，按需从status、attention/inbox、instructions及获授权review-evidence读取，不为核回执额外查询一遍。
 `status`输出将初始目标放在`registration.goal`，当前任务事实在`role.summary/contract_ref/evidence`；历史诊断在`diagnostics.last_runtime_anomaly/last_check_error`。存储记录保持完整。只有`--live`的`live`及`observed_at`是本次原生核验；未查询不推断恢复。旧诊断没有可靠发生时间/thread时不补造，按原异常turn定向取证；新绑定健康不删除旧问题或消息，也不把旧503当当前失败。
 PM同一能力目标内的中间任务/PR完成用`status`携带结果证据，在本任区间内继续，整个获派目标完成才`delivered`；Worker/Reviewer按各自独立任务交付。[能力检查点](DELIVERY.md#能力检查点)用`checkpoint`，不把普通取版回执或每次提交转成检查点。
@@ -258,7 +259,11 @@ Reviewer以自己的身份执行，无需连接或唤醒任何原生会话：
 "$RM" check --quiet
 ```
 
-无新问题时无stdout、不调用模型；quiet日志未更新不能证明cron停止。诊断须核原cron条目、实际进程及一次定时执行/退出，不把“已安装”或手工exit0当成定时执行证据。新运行异常生成一次`runtime_error`给直属上级；普通空闲或等待仍在执行的下级不报警。本人及全部未验收直属下级均正常completed、runtime idle/notLoaded且队列为空，又无暂停/待交接时，仍标working的有上级Role按未报告交付、阻塞或裁决的异常去重通知；存在下级本身不豁免。检查器不推断业务完成或自动替Role填写blocked，turn completed不等于交付。
+无新问题时无stdout、不调用模型；quiet日志未更新不能证明cron停止。诊断须核原cron条目、实际进程及一次定时执行/退出，不把“已安装”或手工exit0当成定时执行证据。新运行异常生成一次`runtime_error`给直属上级；普通等待仍在执行的下级不报警。本人及全部未验收直属下级均正常completed、runtime idle/notLoaded且队列为空，又无暂停/待交接时，仍标working的有上级Role按未报告交付、阻塞或裁决去重通知。检查器不推断业务完成或自动替Role填写blocked。
+
+无parent的Role在working状态正常结束、无队列/本人交接，且所属未验收链和已有继任均无活动执行时，生成一次本地`runtime_error / continuation_missing`并通知原thread。已返回且等本人决定的下级不豁免；合法本地blocked、完整目标delivered、显式暂停和本人交接保持原路径。该事项要求负责人按[到界接续](DELIVERY.md#本任工作区间)落实动作，检查器不选择业务或创建继任。
+
+顶层提醒按原终态去重；必要时只读最新turn的输入，纯粹消费本检查提醒的回合不再制造下一次同类提醒，避免自唤醒循环。新用户输入或其他实际事项仍作为新事实处理。事项的动作完成后才handle；只回复“已读”没有解决原责任，原诊断继续保留。投递unknown、暂停、原继任均复用现有处理，不重复创建或盲发。
 
 未accepted的delivered、未handle的decision在最新turn自然completed/error=null且runtime idle/notLoaded时，生成一次`runtime_settled`引用原报告/thread/turn。同一turn不重发；原提醒未消费时合并，已消费则接续上级。handle处理decision及关联终态提醒，accept处理交付及相关终态事项；普通status/ack保持静默。队列消费、handle、accept各自取证，不按未handle时长循环唤醒。
 
@@ -407,4 +412,13 @@ PM/Reviewer继任由Supervisor创建，Worker由PM创建，无parent的Superviso
 ```
 
 第二条只在需要实测时执行：替换MODEL/EFFORT，并选尚不存在的测试目录；创建四个明确标记的TEST会话和独立消息箱。脚本使用默认完整300秒quiet检查，覆盖原生busy/idle/notLoaded、提醒合并、暂停、takeover和真实父会话处理；创建/通信/验收使用公开命令，正常管理不运行此脚本。
+
+改动顶层结束处理时，另用对应最小原生场景：
+
+```sh
+/work/xui/.local/role-mailbox/venv/bin/python tools/role-mailbox/live_supervisor_test.py \
+  --run /work/xui/.local/role-mailbox/NEW_SUPERVISOR_TEST_RUN --model MODEL --effort EFFORT
+```
+
+此脚本在新独立消息箱创建三个TEST会话，核原生检查提醒后实际生成结果、能力到界后有据续任、普通输入自主准备及用户保留业务取舍时blocked；完整观察300秒无额外turn，再精确归档本次ID。行为通过和归档完成分别保存，整体成功须二者均完成。失败保留原ID/请求/错误供定向处理，不重复创建替代对象冒成功；不使用生产角色进行故障注入。
 unknown、丢回包等协议异常由`test_events.py`在隔离SQLite中做行为测试，不把故障注入称为原生实测。源码、结果与各项覆盖/限制见[工具README](../../tools/role-mailbox/README.md)；已核来源与实际验证由archive索引按“Role事件推送”或#1818定位。
