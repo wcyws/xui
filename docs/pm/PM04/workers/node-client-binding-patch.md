@@ -6,7 +6,7 @@
 
 ## SUP3513 实际接管后的 PM 有限续任
 
-2026-11-01，新SUP实际换绑后批准当前PM `01a19689-7b86-7552-b930-ff299a054b08` 在原assigned/唯一branch、Sol/max never/full有限续任，不换PM。原Issue2218/唯一W2220/完整产品目标、40路径和所有原件保持。原3513第一重要provider反证已交清，不冒完整链；W3494当前detached `e00402ba154d3bb9996e116047a37b453c3dca07` 固定26路径尚未集成，原W3510交接保持，旧任停新增、现场执行权已交PM且无在途。
+SUP3513授权当时的历史（随后实际进展取下方当前段）：2026-11-01，新SUP实际换绑后批准当前PM `01a19689-7b86-7552-b930-ff299a054b08` 在原assigned/唯一branch、Sol/max never/full有限续任，不换PM。原Issue2218/唯一W2220/完整产品目标、40路径和所有原件保持。原3513第一重要provider反证已交清，不冒完整链；W3494当前detached `e00402ba154d3bb9996e116047a37b453c3dca07` 固定26路径尚未集成，原W3510交接保持，旧任停新增、现场执行权已交PM且无在途。
 
 本次三字段逐值取原SUP文件 `/work/xui/.local/supervisor-binding-partial-20261101/sup3513-pm-next-interval.json`：
 
@@ -24,7 +24,11 @@ W3510继任的本次有限区间在原PM `.local/binding-patch/w3510-work-interv
 
 实际接续：沿原3510交接登记核唯一既有request/result后，由PM原创建权安排唯一同任务正式独立持久非forkW继任；不撤销原W决定、不要求旧W业务、不accept腾槽、不新Task/第二Worker。PM精确集成e004并做必要本地检查；W仍承担同一结果材料/接线及先顺序现场，双方触及对象前fresh owner。RAW只从normal5完整原窗定向分清official client/SOCKS、原SSH forward、实际Core/freedom与marker请求响应，补最小有证接缝，不直接另开完整normal6/重跑1–5或改Core/provider/协议host。PM原Cobalt已seed未跑fixture/input/expected/key不重生、不从输出反造预期；完整正常链、全14/全库后台、独立Reviewer/PM合并/W验收与产品交付继续按本Task，16:00Z及全部保全限制保持。
 
-当前RAW接续实质结果：3519新同配置info窗已真实freedom block127.0.0.1:31451/blackhole36s、curl28零HTTP；PM完整原件与源码核，原warning失败保持。已按SUP3513立即checkpoint；下一最小材料修正只用同授权VM的node.host公开marker与原端口/固定Core/SSH入口，保原Cobalt Draft和完整14不改。当前W下一有限三字段取PM `.local/binding-patch/w3510-public-raw-work-interval.json`，只至一次公开direct正前置和official RAW HTTP结果/恢复，再PM明确原正常链区间/交接，不直接完整normal6。三依据：此小段直接耦合已证默认rule与三材料/原Cobalt完整14；current owner/source/已证未证与原复原可靠；首公开RAW或新重要反证/材料增长/context异常即重核，PM总段仍只至首Cobalt完整链或新重要依赖交SUP。无新host/VM/协议/provider/生产Rule或原fixture重生。
+RAW阶段历史：3519新同配置info窗已真实freedom block127.0.0.1:31451/blackhole36s、curl28零HTTP；PM完整原件与源码核，原warning失败保持。已按SUP3513立即checkpoint；下一最小材料修正只用同授权VM的node.host公开marker与原端口/固定Core/SSH入口，保原Cobalt Draft和完整14不改。当前W下一有限三字段取PM `.local/binding-patch/w3510-public-raw-work-interval.json`，只至一次公开direct正前置和official RAW HTTP结果/恢复，再PM明确原正常链区间/交接，不直接完整normal6。三依据：此小段直接耦合已证默认rule与三材料/原Cobalt完整14；current owner/source/已证未证与原复原可靠；首公开RAW或新重要反证/材料增长/context异常即重核，PM总段仍只至首Cobalt完整链或新重要依赖交SUP。无新host/VM/协议/provider/生产Rule或原fixture重生。
+
+公开RAW阶段历史：W44f6672两材料修正与同host公开direct200已交；3524局部diagnostic ControlPath91+17=108命名错误在RAW前止住，requests0，不归Core或产品。PM已读完整原错/恢复，明确下一有限新root内短名s、实际path+17<108的一次真实RAW及恢复，三字段见PM `.local/binding-patch/w3510-public-raw-short-work-interval.json`；直接耦合已证前置/命名纠正、边界与owner可靠、仅这一次结果/新错误即重核，原14/fixture及完整目标保持。
+
+当前首真实公开RAW及原正常链安排：3527已证明固定官方client/原SSH/otherCore实际HTTP200与完整22bytes正文、freedom connection opened和marker代理GET，PM完整最小原件及来源/前后恢复本人核；PM实现/材料集成点 d0d01789（e004→58e00e97实现、44f6672两proof精确集成），必要本地检查已过，Cobalt原fixture未跑。PM仍仅原sup3513区间至首Cobalt完整正常链或新重要依赖；SUP3521已明确接缝闭合后由PM安排原W正常链。当前W01a196d6的下一三字段逐值取PM `.local/binding-patch/w3510-normal6-work-interval.json`：本人补齐必要Push/正常后台consumer后只新normal-6首完整实质结果/恢复或首重要反证，不从输出造全14、旧新根和原fixture保全，不自动第二全链。三依据为已解接缝与本人来源理解直接连续、current config/source/恢复及已证未证可靠、仅这一次结果/新依赖/材料-context异常即交回。W窗口先顺序，PM在其恢复交回后按原Cobalt首链亲验；checkpoint不是产品accepted，正式Review/PM合并/W验收目标保持。
 
 ## 本任与职责
 
