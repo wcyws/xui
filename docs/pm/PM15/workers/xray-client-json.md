@@ -4,7 +4,7 @@
 
 [VLESS单TCP Sudoku](vless-tcp-sudoku-native.md)从同一次PreparedEndpoint直接映射完整客户端配置，保原VLESS authentication/encryption/flow、公开端点和现RAW/WS/gRPC/XHTTP transport/TLS/REALITY公开参数；原transport/security/flow守卫均保留，固定XHTTP TLS恰ALPN=[h3]不消费TCP mask因此unsupported。仅单TCP Sudoku，UDP/QUIC/multiple mask及不支持字段精准unsupported，不清blocked理由。原`finalmask.tcp`整个authored数组/十字段/alias/null/uint32零值与序列直接留在成品，校验不归一化输出。
 
-原单loopback SOCKS、显式local_socks_port、唯一proxy、UTF8/两空格/LF与原artifact链保持；成功uri=null并带standard_uri_unavailable，raw/Base64仍unsupported/null，Binding/B/A/runtime资格分层不变。server decryption/private TLS路径不输出，固定native leaf pin先于CA/SNI的原语义保持。完整WS/TLS/ASCII九步及r3按精确f38源输入版复用；未宣称所有transport/平台或新的PM09十分钟probe亲验，唯一产品Review/合并状态取Task。
+原单loopback SOCKS、显式local_socks_port、唯一proxy、UTF8/两空格/LF与原artifact链保持；成功uri=null并带standard_uri_unavailable，raw/Base64仍unsupported/null，Binding/B/A/runtime资格分层不变。server decryption/private TLS路径不输出，固定native leaf pin先于CA/SNI的原语义保持。完整WS/TLS/ASCII九步及r3按精确f38源输入版复用；未宣称所有transport/平台或新的PM09十分钟probe亲验，精确证明边界取Task，实际唯一产品Review/合并与验收终态取原#2214/消息箱。
 
 唯一产品 [Issue #1984](https://github.com/wcyws/xui/issues/1984)，唯一产品分支 `codex/pm15-xray-client-json-1984`；integrating PM `PM15-1984` 直属稳定 `SUPERVISOR`。原完整授权在 `/work/xui/.local/supervisor-xray-client-json-20261009/{assignment.md,dispatch.json,path-audit.json,reference-read.json}`，初始 clean `140a8f6a7c31f128d882ffa3781bedad5a7876d5`。本文件是本次格式、映射、实施材料和独立亲验的唯一合同，不复制共享来源合同。
 

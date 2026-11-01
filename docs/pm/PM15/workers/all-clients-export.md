@@ -2,7 +2,7 @@
 
 ## 当前同次 native ZIP 消费 #2214
 
-[#2214 VLESS单TCP Sudoku](vless-tcp-sudoku-native.md)直接加入原F07逐Client F09结果及F08纯artifact消费；两个独立GlobalClient各自既有Binding/中心B与共同Node A保持，完整native entry复制同次原content，URI=null不阻止合法artifact/ZIP。原PM3457两个Client同次ZIP及独立expected全bytes相同；mixed第一native存在、第二raw unsupported/artifact-null令整ZIP=null，保原逐Client原因与次序。无新wire/ZIP格式/选择默认或内层重建；本题不是raw/Base64批量客户端支持证明，产品独立Review/merge/验收状态取Task。
+[#2214 VLESS单TCP Sudoku](vless-tcp-sudoku-native.md)直接加入原F07逐Client F09结果及F08纯artifact消费；两个独立GlobalClient各自既有Binding/中心B与共同Node A保持，完整native entry复制同次原content，URI=null不阻止合法artifact/ZIP。原PM3457两个Client同次ZIP及独立expected全bytes相同；mixed第一native存在、第二raw unsupported/artifact-null令整ZIP=null，保原逐Client原因与次序。无新wire/ZIP格式/选择默认或内层重建；本题不是raw/Base64批量客户端支持证明，产品独立Review/merge/验收终态取原#2214/消息箱，精确源输入与证明边界取Task。
 
 [PM15 current](../README.md) · [唯一 Issue #1986](https://github.com/wcyws/xui/issues/1986)
 

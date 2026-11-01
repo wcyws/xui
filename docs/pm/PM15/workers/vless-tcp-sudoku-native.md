@@ -30,6 +30,10 @@
 
 候选实现/接线/可运行材料与必要current/catalog/API/Reference已齐，本人完整diff/来源及原正常证明按精确版复用；提交唯一产品PR后交稳定SUP安排正式独立Reviewer。同一区间继续Review发现/必要验证、正常merge/main及W验收/生命周期/资源保管和完整PM交付，当前只是PR checkpoint，未accepted/未delivered。
 
+### 唯一产品PR已发布，正式独立Review待直属SUP安排
+
+2026-11-01T04:49Z已发布[唯一产品PR #2216](https://github.com/wcyws/xui/pull/2216)，首集成code/doc commit `31de4e07b8317ad9c4c764cfe6d752acdec68859`。本次current正文只列能力合同/负责领域/原任务入口，实际Review/merge/main/验收归档与保管事实留原Issue/消息箱；后续同PR文档修订不改1472 source。原#2214正文及旧结果comments不改，完整Task572原署名/合同保真。正式独立Review由稳定SUP安排，本PM不自代Reviewer；本任同一三字段继续到Review处理/必要验证/merge/main/W验收保管/完整PM交付，PR-ready非到界或accepted。
+
 ## 当前 PM3457：首个完整正常九步及恢复-current已验证，交稳定SUP复议
 
 本人 capi PM15-2214 / 01a194bd-9242-7332-9a79-5494260e896e 实际绑定与原三字段继续有效；本次仅一次 build(02:31:56Z–02:32:13Z)和一次正常独立 run(02:36:19Z–02:40:40Z)，均 exit0。真实 Task 136270c0d7c5d9cc234d7a17b769b05d / revision 645d3263b574fbc7e9b25be03458d455，validate/check-config/apply-config/reconcile-limits/apply-policy/record 六阶段 succeeded，最终 applied；14次真实 Agent/Core gate同一Core PID4756/starttime79712001、Agent MainPID4621、同一boot/revision、journal指定pattern0。原W delivered未accepted，仅归PM；本段为原能力任务的首正常结果交回复议，未冒PM/产品accepted。
