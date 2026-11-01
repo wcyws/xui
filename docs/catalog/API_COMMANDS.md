@@ -166,7 +166,9 @@ System经同一REST边界下载`xui-controller-v1`原tar.gz，恰含`controller.
 
 import的202仅接受；同ID/created_at Task经root排空/换库/重开/全依赖重建、全部Node纯贡献→原周期/F12之后回读complete/partial/unknown，domain success沿原HTTP映射succeeded。C27-F02 admission只直接CreateTask；真正直接C01-F04的caller是C00-F06所述`cmd/xpanel-controller.runController`，provider不调用Build/Start。旧Task不重放；安装/重开/新listener失败保原副本与cause，不能以202或已安装DB冒全部可用。R1-A中心时间点恢复、Node保全及完整字段/失败行为取[唯一合同](../pm/PM14/workers/controller-recovery.md)。
 
-### C02-F55 静态文件、native JSON与多Client ZIP（#1978/#1982/#1984/#1986/#2171/#2208/#2211）
+### C02-F55 静态文件、native JSON与多Client ZIP（#1978/#1982/#1984/#1986/#2171/#2208/#2211/#2214）
+
+[#2214](../pm/PM15/workers/vless-tcp-sudoku-native.md)使同一xray_json POST及all-clients原ZIP消费VLESS单TCP Sudoku完整native，无新route/DTO/字段/编码。保原十字段/alias/null/uint32 authored值、final/member与同Frozen端点、当前身份/Binding/B/A/runtime，成功URI=null+standard_uri_unavailable；raw/Base64 unsupported/artifact-null、mixed整ZIP-null保持。固定XHTTP TLS恰[h3]走UDP不消费TCP mask，精准unsupported；不扩其他mask/UDP/QUIC。正常Blob/Core双向、wrong-only恢复、Save-onlyY后X及两Client原ZIP精确证明和未测范围取Task，Review/merge尚待。
 
 [#2211](../pm/PM15/workers/hy2-sudoku-native.md)新增同级单 UDP Sudoku 的完整 native 表达：十字段、alias、缺省/null、有效 ASCII/custom pattern 和 uint32 padding 原值保留，原 `settings.version/address/port` 与 `hysteriaSettings.version/auth` 层次不变。仅 `xray_json` 可用，成功 URI=null 并说明 `standard_uri_unavailable`；raw/Base64仍 `unsupported_parameter`/artifact=null。原 source/final 历史 member、同 Frozen.Draft 端点及当前 Binding/B/A/runtime 仍分层，manual/hostname 的公开 port 和 local SOCKS port 都明确。原同次 preview/Blob/ZIP 不重建；混合 unsupported 全 ZIP=null。正常 FinalMask Save→同 DB/key 重开 Compile→显式 Push applied→原 Blob→固定 Core 双向/错 PSK/恢复的 Acer 与 PM 不同 Willow 证明分别取证，旧证明不冒新增能力；没有新 route/wire/生成器。
 

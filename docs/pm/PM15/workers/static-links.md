@@ -1,5 +1,9 @@
 # 静态链接共享合同与两P0 raw原证明 — #1978/#1982/#1984/#1986/#2171/#2204
 
+## 当前 native 扩展 #2214：VLESS 单 TCP Sudoku
+
+[#2214](vless-tcp-sudoku-native.md)从同次F01 PreparedEndpoint的所选final/member、同Frozen.Draft公开端点及当前Binding/B/A/runtime直接给F06构建完整native；原VLESS协议校验与公开transport/TLS projection提取为private helper并完整保留。成功xray_json是同次完整artifact，uri=null且准确standard_uri_unavailable；raw/Base64原URI限制仍unsupported/artifact=null。只接受既有VLESS TCP transport上的单Sudoku、原十字段/alias/null/零值/顺序，不扩UDP/QUIC/multiple mask或固定XHTTP TLS ALPN=[h3]。F06不再F01/DB/Compile，不绕身份/资格；原预览/Blob/ZIP消费保持，完整映射、已验版与Review交付状态取唯一Task。
+
 ## 同链新增 native 格式 #2211
 
 [#2211 HY2 单 UDP Sudoku](hy2-sudoku-native.md)只扩原 `xray_json` 完整文件，成功 URI=null；raw/Base64 标准 URI 仍精准 unsupported/null。十字段/alias/null/原值映射和正常产品证据取该唯一任务，不改变本合同的原 source、历史身份、Binding/B/A/runtime、显式端点或零 partial 边界。旧 raw/native/消费者证明保持当时版本。

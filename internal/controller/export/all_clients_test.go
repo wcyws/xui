@@ -189,6 +189,40 @@ func TestAllClientsRealSourcesZIPAndFailureBoundaries(t *testing.T) {
 	if r.Artifact != nil || len(r.Clients) != 2 || r.Clients[1].Result.Rows[1].Status != "unsupported" || r.Clients[0].Result.Artifact == nil || saved.calls != 1 {
 		t.Fatal(r)
 	}
+	// Both original same-response entries consume one historical TCP mask;
+	// a later URI-only request makes the whole archive unavailable.
+	must(json.Unmarshal([]byte(`{"tcp":[{"type":"sudoku","settings":{"password":"ZIP 枫","ascii":"entropy","paddingMin":0,"padding_max":4294967295}}]}`), &ins[0].FinalMask))
+	_, err = drafts.NewPatchService(dr).PatchDraft(ctx, "node", drafts.Patch{Inbounds: &ins})
+	must(err)
+	maskFrozen, err := preview.CompileFrozen(ctx, "node")
+	must(err)
+	maskRev, err := drafts.NewRevisionService(dr).CreateRevision(ctx, maskFrozen)
+	must(err)
+	must(dr.SetAppliedRevision(ctx, "node", maskRev.RevisionID))
+	changedUUID := "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa"
+	_, err = clients.NewClientUpdater(tx, cr).UpdateClient(ctx, "b", clients.ClientPatch{VLESSUUID: &changedUUID})
+	must(err)
+	native.Clients[1].Selection = selection[:1]
+	beforeApplied, beforeObserved := applied.calls, obs.calls
+	r, err = service.ExportAllClients(ctx, native)
+	must(err)
+	assertZIP(r)
+	if applied.calls != beforeApplied+2 || obs.calls != beforeObserved+2 {
+		t.Fatal(applied.calls, obs.calls)
+	}
+	for i, entry := range r.Clients {
+		if entry.Result.Rows[0].URI != nil || !hasReason(entry.Result.Rows[0], "standard_uri_unavailable") || !strings.Contains(entry.Result.Artifact.Content, identities[i].VLESSUUID) || strings.Contains(entry.Result.Artifact.Content, identities[1-i].VLESSUUID) || strings.Contains(entry.Result.Artifact.Content, changedUUID) {
+			t.Fatal(entry)
+		}
+	}
+	mixed := native
+	mixed.Clients = append([]ex.ExportRequest(nil), native.Clients...)
+	mixed.Clients[1].Format = "raw"
+	r, err = service.ExportAllClients(ctx, mixed)
+	must(err)
+	if r.Artifact != nil || len(r.Clients) != 2 || r.Clients[0].Result.Artifact == nil || r.Clients[1].Result.Artifact != nil || r.Clients[1].EntryName != nil || r.Clients[1].Result.Rows[0].Status != "unsupported" {
+		t.Fatal(r)
+	}
 	cause := errors.New("private later read")
 	reads.failID = "b"
 	reads.err = de.Unavailable("read unavailable", "proof").WithWrap(cause)

@@ -1,5 +1,7 @@
 # XUI 当前状态
 
+[#2214 VLESS单TCP Sudoku](../pm/PM15/workers/vless-tcp-sudoku-native.md)当前由PM3461在唯一产品分支集成原W f38实现/可运行材料及必要shared current/catalog/API/Reference；PM3457完整WS/TLS/ASCII正常九步、同次恢复和有效r3按精确源输入版复用，无新正常run。原恢复未测全host/全树范围和全部旧根保管保持。正式独立Review、merge/main、W验收/生命周期及完整PM交付尚待完成，当前不标产品accepted；最终Controller/UI Docker-LAN公网及原单能力边界保持。
+
 当前文档核对：2026-10-11；#2081/#2083/#2085/#2087/#2089/#2091/#2093/#2095 相关范围复核：2026-10-17；#2103/#2105/#2107/#2109/#2111/#2113/#2115相关范围复核：2026-10-18；#2117跨节点Copy范围复核：2026-10-19。产品事实以各能力原任务为准，静态导出共享来源/限制见[#1978](../pm/PM15/workers/static-links.md)，VLESS WS/gRPC/XHTTP 能力见[#1980](../pm/PM15/workers/vless-transport-links.md)，整体订阅文件见[#1982](../pm/PM15/workers/subscription-file-import.md)，单连接native文件及PM独立新p2原Blob/Core两marker证明见[#1984](../pm/PM15/workers/xray-client-json.md)。本文保存当前能力、缺口/owner 与保全入口；Git/GitHub/Role 使用前 fresh 查询。精确字段、调用与验证前提取原任务，职责只取 [DELIVERY](DELIVERY.md)。
 
 ## 当前协调与工作方式

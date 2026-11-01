@@ -1,5 +1,35 @@
 # VLESS 单 TCP Sudoku 原生导出与正常消费 — #2214
 
+## 当前 PM3461：同一已验源的完整产品集成与审查交付
+
+本人 capi PM15-2214 / `01a19535-ad7c-78f0-aa0d-ad8b9db49c1a`（首 turn `01a19535-adda-7d73-8e25-479bbb634d9d`）于2026-11-01T04:25:41Z沿唯一 `sup3461-pm-next-result.json` 实际换绑，旧 PM 原对应 turn 自然 completed/error=null/fullqueue空，归档 complete。本人完整读最高72b51fde Task572及全部原合同署名、适用规则、原产品diff/消费者/provider、fixed/fresh Reference与原fixture；本人资料在新 `delivery3461/`，不覆盖任何旧根。SUP3461经完整结果复议授权继续原#2214单能力产品交付；原3457结束条件已达不解除本次产品责任。
+
+### 本任三字段与续任依据
+
+**范围 `scope`**：作为capi同账号独立持久非fork PM15-2214继任接续原#1403/#2214/#2215完整VLESS单TCP Sudoku native产品交付，assigned /work/xui/.worktrees/pm15-vless-tcp-sudoku-native-2214，唯一branch codex/pm15-vless-tcp-sudoku-native-2214，gpt-6.1-sol/max never/full，无helper。先本人完整startup/最高72b51fde Task572所有合同原署名、必要spec/provider/原32source加实际Client/UI/A-B/provider/私有消费、fixed和freshReference及原fixture，核本三字段/实际配置/旧PM最新对应turn/fullqueue后只沿sup3461-pm-next-result实际接管。复用原r3有效独核和PM3457一次完整WS/TLS/ASCII正常九步/本次受影响现场恢复及SUP3461审验的精确源输入版本，明确未测全树/wholehost范围不反复调查或新run。把本区间与集成/验收前提写原Task，再在原allowlist将已交W候选及必要消费者/领域/current/catalog/API/Reference整合为唯一产品PR；本人核实际代码和调用链、必要测试/产品可运行材料，按本角色权责处理原W交付和验收；PR-ready向SUP申请正式独立Reviewer，按正常证据链回应发现并合并交付。不得让私有oracle/setup/keys/input/expected进入Git/报告。
+
+**结束条件 `end_condition`**：原能力唯一产品PR完成正式独立审查、必要问题解决和相应验证，由本PM按正常规则合并且确认main实际结果，完整实现/接线/可运行材料及必要领域/current/catalog/API/Reference均到位；原W验收/生命周期和全部资源保全有真实证据，本PM向SUP delivered完整能力结果并交准确保管/剩余事项。或者出现首个真正影响该交付的重要依赖/版本反证、准确owner/最小解除与必要路径交清。PR-ready只是同一区间内checkpoint，不为审查等待另拆实现/集成/验收段；没有独立工作时自然final等原消息，不以普通等待冒业务完成。到完整结果或重要依赖按DELIVERY复议，不选第二能力。
+
+**复议触发 `review_triggers`**：本人Role/配置/三字段/旧PM最新对应turn交权或单写者不符；已验f38源与集成源实质不相容、输入/身份/资格反证、需新正常runtime执行/新证明入口/业务删除/新生产路径或跨owner行为、Reviewer发现超过原allowlist；材料增长/历史重建/反复返修或上下文不可靠按DELIVERY三依据提前交清，无充分依据优先原链交接。原3457一次build/run不重放，不调quota/改原-1/八件/seal/setup/X-Y/十字段/native/payload，不重生两setup/复用失败DB-key，不自动正常复测；因集成必要的本地构建测试按实际diff运行，若原证明不再可复用先交SUP明确新段。生产nodes/httpapi/root/telemetry/Node-Agent-Compiler/common/migrations/go.mod只读，原明确测试路径例外仍取Task；HY2accepted不重开，W只本PM管理且不得读改跑PMoracle。所有旧树refs-bundles/DB-key/input-expected/seals/SSHkeys/r1-r2-r3/失败根/setup/八oracle及3457run1远端新根原址原owner保全，不删除回收；source2026-11-01T16:00:00Z不延长，到点不新增source/run保必要恢复，无timer/lease/到期删除。
+
+2026-11-01T04:26Z按DELIVERY恢复三依据复核：区间与授权未变；继续本有界源码集成的具体收益是把本人已读的同一f38产品、原正式合同与已验正常结果连成一个可审候选；权限、三字段、单写者与已证/未证均有本人实读和fresh native/Git定位，未重建历史或用旧个人收据代正文。03:55Z续任理由继续有效。下一接续点为同一分支精确接入已交产品、必要消费文档和本地验证，再向稳定SUP交唯一PR-ready安排正式独立Review；普通等待在本区间内自然结束等原消息。若上述源码/身份/写权依据反证、需要新正常run/业务删除/越allowlist或不能可靠恢复，具体owner/解除条件交直属SUP复议，不按时长或压缩次数机械换任。
+
+### 已验版复用与集成验收前提
+
+本人逐件核 `f38a16f0f39eb610d8e699d91f345a0f62b16f14` 的1472个Git blob和原W当前源均与3457首Save前seal同，原私有消费适配同；原r3有效独核、3457一次build/完整WS-TLS-ASCII正常九步及SUP3461受影响恢复审验按其精确源输入版本复用。原有限两B/A预算、八件含-1与setup/key/输入/expected/seal、X-Y/十字段/native/payload和身份关系不改，不重跑或新SSH观察。恢复只据同次最终wire及既有独核；canonical st_size单列、本机全host ss、末次新backup/manifest/ROOT属性和旧树递归最终inventory未测保持，不另造全量审计门。新旧根原址原owner及原失败证据保全，归档不授权回收。
+
+产品候选在原唯一PM分支整合原W的11产品路径，保原较高三doc/所有原署名；原VLESS校验与公开投影提取为共享private helper但保留全部原守卫与调用。现Client/ExportDialog/API/F01身份及Frozen/Binding-B-A-runtime链保持，native分支只接受既有单TCP Sudoku表达，原URI-null/artifact与同次ZIP消费接通。只有原allowlist所需共享current/catalog/API/Reference同一产品PR由本PM单写，未受影响的provider/生产路径和能力不改。新增本地构建/测试按实际diff执行；源码、嵌入SPA或实际消费若使原runtime证明不再精确对应，带具体diff/影响交SUP决定必要新验证，不自行第二正常run。
+
+实现/接线/可运行材料、必要文档、本人独立证明与相应本地验证齐后才PR-ready；唯一正式独立Reviewer由稳定SUP安排，本PM不自代审查、不建helper/替代W。原W仍delivered未accepted，仅归本PM且不得触碰PMoracle；按完整产品证据正常验收与生命周期收口。Review通过/发现处理与相应验证、正常合并条件齐由本PMmerge并核main真实代码/文档，交完整PM delivered与资源保管/剩余事项，SUP独核再accept。
+
+### PM3461 本地集成验证与唯一PR checkpoint
+
+2026-11-01T04:39Z本人核集成树：1472 source和11产品路径仍逐字同f38/原beforeSave seal，4份新构建SPA资产与原已跑SPA全bytes相同；四个新本地Go binary的完整build-info除VCS元数据之外与原build同。新binary未当原runtime binary、新本地构建未调用fixture-init、没有新的正常fixture DB/key/cert/expected或正常run/SSH。
+
+本地export与HTTP全包测试通过，app本题TestBuildControllerAllClientsExporterAndRoute及TestNodeProbeProductionGetOnlyAndExplicitSelection通过；TypeScript typecheck、原Vite完整SPA和prepare/xnode/xnode-agent/controller四构建均exit0。app全量仅TestTemplateMigrationForwardFromOriginal14PreservesOldRows失败：旧断言后续7项/旧位置与现13项不符；该Test和migrations与main/f38全bytes同，未经过本题export调用链，原失败日志保留、readonly不修，未声称全app通过。catalog 535及14相关当前正文已核，仅8允许行/对应MD变化、6provider行与全部其他行/实际call edges保持。
+
+候选实现/接线/可运行材料与必要current/catalog/API/Reference已齐，本人完整diff/来源及原正常证明按精确版复用；提交唯一产品PR后交稳定SUP安排正式独立Reviewer。同一区间继续Review发现/必要验证、正常merge/main及W验收/生命周期/资源保管和完整PM交付，当前只是PR checkpoint，未accepted/未delivered。
+
 ## 当前 PM3457：首个完整正常九步及恢复-current已验证，交稳定SUP复议
 
 本人 capi PM15-2214 / 01a194bd-9242-7332-9a79-5494260e896e 实际绑定与原三字段继续有效；本次仅一次 build(02:31:56Z–02:32:13Z)和一次正常独立 run(02:36:19Z–02:40:40Z)，均 exit0。真实 Task 136270c0d7c5d9cc234d7a17b769b05d / revision 645d3263b574fbc7e9b25be03458d455，validate/check-config/apply-config/reconcile-limits/apply-policy/record 六阶段 succeeded，最终 applied；14次真实 Agent/Core gate同一Core PID4756/starttime79712001、Agent MainPID4621、同一boot/revision、journal指定pattern0。原W delivered未accepted，仅归PM；本段为原能力任务的首正常结果交回复议，未冒PM/产品accepted。

@@ -1,4 +1,11 @@
+## 当前 #2214：本人固定与fresh源码取舍
+
+PM3461本人完整定向读35个必要fixed/fresh源码单元。Xray固定26.7.28 `5ca6f4b7d4dc20a881d4330e498892697627ec0c` 与fresh `a4a3dff5b20c2faae567b742c172c7b95e75c083`：FinalMask/Sudoku Build、classic/packed/codec/table、TCP dialer/hub、WS dialer/hub及TLS config；固定表达为单TCP Sudoku、十字段/alias/null/uint32原值，校验允许既有alias优先级但成品保完整authored设置。经典上行/packed下行无另加握手；WS走现TCP mask后TLS。固定XHTTP TLS恰ALPN=[h3]走UDP、不消费TCP mask，精准unsupported。fresh wrapper/API演进不改变本题固定字段语义，不升级Core。
+
+3x-ui固定 `2730e4d071ae7d05225d44930463fccfa89b630e` 与fresh `c621ba9014a6aa21fd7c9ecf45655e44e24ebf13` 的完整streamData/genVless及server-only filter用于完整native与客户端/服务端参数分离；采用完整文件结构，实际直接复用XUI所选PreparedEndpoint、VLESS公开认证/transport/TLS projection与原artifact管线，不移植面板代码、server密钥路径、global mask/Hop/default或第二来源。Xray MPL-2.0、3x-ui GPL-3.0均未复制代码。固定及fresh x.crypto SSH原session/conn/mux/client仅核原通信材料，未另建provider/协议。实际来源及精确证明边界见[Task](workers/vless-tcp-sudoku-native.md)和[manifest](../../catalog/reference_manifest.yaml)本题条目；前任阅读收据未代本人正文，私有原件不发布。
+
 ## 当前 VLESS #2214：PM3457本人完整源/Reference与首正常独立结果
+
 
 本人必要startup、最高a517 Task509及全部旧合同署名、完整适用spec/catalog、原32source及实际Client/UI/A-B/Agent/Core/SSH/私有消费共49计划、10政策消费+6实际实体/provider和补充正常REST/存储亲读，35fixed及本人freshReference完整必要正文、原八件/seal/setup私有全文已读；逐件读范围与hash在independent3457，未借前任签署代正文。main b3资源原Q&A/索引及保存/应用、身份、两层A-B、Docker-LAN/公网、唯一静态导出/依赖方向适用正文均本人读取。
 

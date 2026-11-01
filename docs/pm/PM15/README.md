@@ -1,5 +1,9 @@
 # PM15 — Reuse, Static Export & Template Repository
 
+## 当前 #2214：同一已验源的 VLESS TCP Sudoku 产品集成
+
+PM3461已实际接续原能力，原W f38的11产品路径在唯一PM分支整合；该源1472文件与PM3457首Save前封存逐件相同。[单TCP Sudoku任务](workers/vless-tcp-sudoku-native.md)保完整原合同/署名、一次WS/TLS/ASCII正常九步与同次恢复及未测边界，r3按有效版本复用；不新增正常run/SSH。原同DB-key Save/重开/Compile、显式Push applied、原Blob/Core双向、wrong-only恢复、Save-onlyY/currentUUID仍应用X、两Client同次ZIP/mixed证明已具备。产品只扩原native单TCP Sudoku，raw/Base64仍unsupported/null，现身份/Binding/B-A/runtime与唯一生成链保持。必要共享current/catalog/API/Reference与实现同一产品PR；正式独立Review由SUP安排，PR-ready只是本区间checkpoint，合并/main/W验收保管及完整PM交付尚待完成，未accepted。
+
 ## 当前 VLESS #2214：PM3457首个完整正常九步与恢复-current通过，交SUP复议
 
 SUP明确有限预算已正常消费：两原稳定ClientID的B各10485760bytes，共同NodeA20971520bytes，A为两B之和。实际plain JSON→原Go int64 provider→SQLite→正常API readback精确，原enabled/mode/cycle/expiry及两个ID独立policy/ledger/Binding保持；原八件含-1/seal/setup/payload/expected不改、不补给或扩值。
