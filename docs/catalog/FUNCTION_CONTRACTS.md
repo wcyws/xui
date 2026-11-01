@@ -5968,7 +5968,7 @@
 | Kind / points | pure_or_adapter / 2 |
 | Responsibility | 将已经生成的结果投影给 UI，预览与下载保持同一份内容。 |
 | Input | F04/F05/F06 已生成的 ExportResult；不重新读取任何来源/provider，不解码或重生成原文件。 |
-| Output | 同源preview rows/原标准URI或GECKO/Sudoku native可空URI/分层诊断与同次raw/Base64/native JSON artifact；完整native内容直接预览及Blob，不另编码下载。; #2214同次VLESS单TCP Sudoku native URI-null/artifact及两Client原ZIP；mixed raw unsupported任一缺artifact整ZIP-null |
+| Output | 同源preview rows/原标准URI或GECKO/Sudoku native可空URI/分层诊断与同次raw/Base64/native JSON artifact；完整native内容直接预览及Blob，不另编码下载。; #2214单Client已生成的VLESS单TCP Sudoku native URI-null/artifact原样投影，供F07消费；集合及整ZIP-null由F07负责 |
 | Caller / actor | C24-F09 |
 | Calls | — |
 | State / side effect | 纯结果投影，calls 为空；不 F01、不读 DB/SSH、不再次生成文件或改变所选格式、不保存长期 URL。; #2214复用原结果/文件消费，无新请求/DTO/编码/默认/内层重建；source/身份/当前资格保持 |
