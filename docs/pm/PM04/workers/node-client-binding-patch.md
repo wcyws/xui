@@ -2,7 +2,7 @@
 
 ## 本任与职责
 
-唯一 integrating PM04-2218，直属稳定 SUPERVISOR；原授权 [#1403](https://github.com/wcyws/xui/issues/1403)，本能力 [#2218](https://github.com/wcyws/xui/issues/2218)。本文件为唯一任务入口，目前处于本人启动实读与合同冻结准备阶段，尚未派 Worker，也未声称产品通过。
+唯一 integrating PM04-2218，直属稳定 SUPERVISOR；原授权 [#1403](https://github.com/wcyws/xui/issues/1403)，本能力 [#2218](https://github.com/wcyws/xui/issues/2218)。本文件为本能力与唯一 Worker 的完整冻结任务入口；尚未派 Worker，尚未声称产品通过。
 
 PM thread `01a19612-bd2b-7ce2-b120-c77ae98e1dfe`，capi 自有环境，实际 `gpt-6.1-sol/max`、never/full，独立持久非 fork、非空首 turn 和未归档 cwd 列表已核。assigned `/work/xui/.worktrees/pm04-binding-patch-2218`，唯一 branch `codex/pm04-binding-patch-2218`，原 base `ded05b8bd31de0202ea711bd26f6b36bcef10ac8`。上级 supplied thread `01a19608-212d-71d0-9f48-cf2621818095`；消息箱 `/work/xui/.local/role-mailbox/state.sqlite3`。Worker 只由本 PM 创建和管理，目前未创建。原创建与身份核验入口为本树 `.local/binding-patch/startup.json`，上级原指派为 `/work/xui/.local/supervisor-binding-partial-20261101/pm-assignment.md`。
 
@@ -18,13 +18,97 @@ PM thread `01a19612-bd2b-7ce2-b120-c77ae98e1dfe`，capi 自有环境，实际 `g
 
 本人确认三字段与原完整能力匹配；首冻结、首完整集成、PR-ready 是检查点，继续本区间。到界、扩段、材料明显增长或上下文承压时，按 [DELIVERY](../../../core/DELIVERY.md#role-的防漂移与交接) 三依据复议；不是无限续任。
 
-本次恢复自查：原区间、唯一目标和权限未变，续到首冻结与唯一 Worker 正式派遣，再在该接续点复议。连续性收益是把刚实读的同库 Get/Upsert/decoder、presence HTTP 与现页面旧引用阻断合成同一个完整合同，并由本人派前独立输入约束正常证明；现在交接会拆断这次读写原子性与 UI 提交边界判断。可靠依据是实际本人/cwd/config、原任务和完整六字段 provider 已核，未混用旧五字段/全局认证，尚无实现、Worker 或产品通过，现场 owner 与真实证明入口仍明确未核。若固定/fresh Reference 反证、现场 owner 冲突、证明材料超出三个授权文件或出现上下文不可靠，立即停止受影响动作沿原链交回；本理由不授权下一能力或无限续任。
+本次恢复自查：原区间、唯一目标和接续点未变，复用原续任依据，只续到首冻结与唯一 Worker 正式派遣，再在该接续点复议。连续性收益是把本人实读的同库 Get/Upsert/decoder、presence HTTP 与现页面旧引用阻断合成一个完整合同，并由派前独立输入约束正常证明；现在交接会拆断这次读写原子性与 UI 提交边界判断。可靠依据是本人/cwd/config、原任务和完整六字段 provider 已核，未混用旧五字段/全局认证；现场 owner 已由 3475 交清，2219 已实际集成，无实现、Worker 或产品通过的虚报，真实正常链仍待跑。若固定/fresh Reference 反证、现场 owner 冲突、证明材料超出三个授权文件或出现上下文不可靠，立即停止受影响动作沿原链交回；本理由不授权下一能力或无限续任。
 
-## 当前已读与缺项
+## 本人阅读与当前缺项
 
-四份原指派材料、assigned docs/README → 完整 USER_REQUIREMENTS → 完整 DELIVERY → PM_INDEX → PM04 README 已本人实读。WORKFLOW 对应连接、分配/创建、通信/回执/事项处理、收口及 GITHUB 已读；本页落盘后本人完整回读。PRODUCT/ARCH 适用正文、Function CSV/MD/API、实际 provider/direct consumer、固定/fresh Reference 正在补齐，完整覆盖和版本以 `.local/binding-patch/startup.json` 更新为准，不以 SUP 收据替代。
+现行框架为已合并 [PR2219](https://github.com/wcyws/xui/pull/2219) `be66e8109a08f968524dbe1d1952bcf57dc35eac`。本人先以 `8a1e24a0` 提交保全原 README/Task，再按禁维护/禁 prune fetch，正常合入同一分支，实际集成 commit `fefdc4e0f5e203f65c37228688dd9f6b63d1eb4a`；12 个发布路径及 GITHUB 与 merge 一致，无冲突/未提交覆盖，PM 仍唯一写入 owner。已本人完整实读新 DELIVERY 本任/上下文恢复与交接动作/任务边界/检查点/空闲/报告、WORKFLOW 回执/report/机械检查、SUP route 持续接续与 GITHUB 同步正文；未重跑框架 150 测试，发布者结论只按版本复用。Worker 尚未创建，唯一 Worker 将从本次实际集成后的冻结提交启动；三字段和本唯一完整能力保持。
 
-尚未冻结普通 DTO/UI/errors、最小正常材料和派前独立输入；现场 current owner 待核。所有产品、真实正常链与 Worker 状态均未验证。
+四份原指派材料与唯一 startup 已本人完整实读；PRODUCT、ARCH 完整正文、CONFIG_FIELDS 本次 VLESS RAW/None 与 HY2/TLS 两 P0、十个适用 Function 全合同/两镜像及实际调用边/API已读。同库实体、Upsert/Tx/decoder/Get/List/WithTx/ClientUpdater、完整 assign/unassign/HTTP common、真实 app/router、CompileFrozen/project/BuildNodeIR/Compiler 与两入站 provider/原 Push receipt/正常启动后台，以及实际 ClientsPage/API/error/identity-B-export 消费已本人实读相关完整语义。固定/fresh 3x-ui hydrate/update/setEnable 与实际页面调用、旧五字段 GetBinding 全单元、Remnawave 复合成员关系已本人实读；版本/完整单元覆盖只在 `.local/binding-patch/startup.json` 和下方来源落点，不以 SUP 收据替代。
+
+派前 PM 独立 Cobalt 输入、完整业务预期与新 key 已在本人 `.local/binding-patch/pm-input/` 封存，输入 sha256 `243eddba7f65883a0a1458a8b074490fc39e775b6491de4bd32ad78186eb5754`、预期 `dadfda8fffb04214c354b6f0a6b9c0ab0896996b6df9fa4acb2ca916b548c7d9`；正常证明 DB 尚未创建，Worker 不得读取 PM input/expected/key。本人先用独立新 SQLite 调现 ListBindingsByNodeTx/UpsertBindingTx 实测同事务读合并、false 保旧有序重复数组/CreatedAt、缺行不调用写入及真实 AFTER UPDATE 故障/提交前错误零半写；原结果在 `.local/binding-patch/seam-probe/result.json`，仅证明旧 provider 接缝，不冒称新 GetBinding 或正常产品通过。所有产品、真实正常链与 Worker 状态仍未验证。
+
+## 冻结输入输出与真实接线
+
+| 边界 | 本题完整合同 |
+|---|---|
+| C01-F17 | `GetBinding(ctx,nodeID,clientID) (NodeClientBinding,error)` 独立 caller DB 精确六字段只读；`GetBindingTx(ctx,tx,nodeID,clientID)` 只用 caller Tx，不再访问 DB 或开/提交事务。复用现 selectBindingSQL/scanBinding/decodeBinding，最小将 scan 的 queryer 接入已有 sqlQueryer；不复制旧五字段 decoder。缺 exact key 为 NOT_FOUND，保 sql.ErrNoRows；context/query/scan/JSON/time 错误保原 cause，零实体结果。无需 Tx runner 的独立读仍可用。 |
+| C09-F05 | `UpdateNodeClientBinding(ctx,nodeID,clientID,NodeClientBindingPatch)`；carrier 仅 `InboundIDs *[]string` 与 `Enabled *bool`，nil pointer 是遗漏，至少一项。显式 nil slice/null 无效，false/非 nil [] 有效；ID/数组元素沿现非空无首尾空白验证，不 trim/排序/去重或检查 Draft。一次现 WithTx → GetBindingTx 当前行 → 仅合并显式字段 → 原 UpsertBindingTx 真 readback → 成功提交才返回六字段。缺行先失败不 create；不自己生成 timestamp、不增加第二事务/DB。失败返回零结果，原 DomainError/code/cause 经现 Wrap 模式保持；普通 transaction failure 用现 INTERNAL。 |
+| C02-F31 | 原 catalog `PATCH /api/v1/nodes/{node}/clients/{client}`，精确 path keys `node`/`client`。body 单一 JSON object 只准 `inbound_ids` string[] 与 `enabled` bool，至少一项；null/未知/所有 identity、quota、expiry、reset/traffic 等字段拒绝。原 DecodeJSON/WriteResult 与同域 UpdateClient RawMessage presence 模式；语法/类型/多 JSON/大小沿 common，空/null/未知为 INVALID。成功 HTTP200/common envelope/data 六字段 `{node_id,client_id,inbound_ids,enabled,created_at,updated_at}`，真实 UTC readback；无 data 错误，NOT_FOUND404/INVALID或BAD_JSON400/UNAVAILABLE503/内部500沿原 common。debug `API_NODE_CLIENT_PATCH` 仅安全 node/client/phase/code/request_id，不记数组或凭据。 |
+| app/router | 同 caller DB、同 transactor/clientRepository 构造本 updater，Services 注入对应 interface，BuildRouter 注册上述唯一原路径，98→99。constructor 只注入不执行更新/随机/网络；所有原完整 assign、解绑、全局 identity/B、后台/Dispatcher/SSH/lifecycle 保持。 |
+| REST | `NodeClientBindingPatch` TS 两 optional 字段；`ApiClient.updateNodeClientBinding(nodeId,clientId,patch)` 返回 `Result<NodeClientBinding>`。同域 clientRequest 仅序列化显式两字段，两个路径 ID 各 encodeURIComponent；同现六字段 predicate 校 returned exact IDs，原 ApiError.code/requestId/details；mock 仅转 unavailable，不造保存。正常重读仍用 getDraft/DraftView 的完整 Binding，不新增 GET API。 |
+
+独立保全：global ID/name/email/两认证/stat/created_at、其他 Node/Client 的完整 Binding、B enabled/到期/额度/周期、Node A、完整 Draft/版本/时间/applied、历史/原 raw/旧 revision/Task/credential 均不由 Save 改写。Save 不额外 SSH/F12/Task/Compile/Push；正常后台原 F12 对全部当前 Binding 候选（含 disabled）发**全局 B**资格，不从 Binding.enabled 伪造 B，独立合法写/执行按原链和实测分列。
+
+## 正常页面消费
+
+在现 Clients 选择实际 Client/Node 并沿原 DraftView 读取已有 Binding 后，新增 `ClientBindingPatchPanel`，明确的 `Save Binding enabled` 只发送 enabled，`Save Binding inbounds` 只发送 inbound_ids。两个局部编辑入口各有明确当前值和待提交值；启停-only 不受 missing 引用挡住；关联-only 完整保留原有序/重复/旧引用，用户明确选择/移除后才提交新数组，允许最后 []。不自动修复 Draft 或关联，不先完整 assign。没有已有行时局部面板不造新 Binding，原完整 assign 可初建/整份替换，原精确解绑及确认业务保留。
+
+同 `(node,client)` patch/原 assign/unassign/reload/export 用现 pending 与请求失效模式互斥，避免同 Binding 竞争；node/client/API 改变、旧 response 到达不能污染新对象或旧 export。失败保本次未保存的两个局部值与原完整 assign 编辑；成功只以真实六字段更新持久展示，未提交字段和独立 identity/B 编辑缓冲保持。中央保存/未知响应与未验证节点应用明确显示，错误给 code/request_id，手动 Reload 供用户检查，不自动重试、Compile 或 Push。复用原 Xray/Deployments 明确后续入口，不增加生成来源、UI 全局认证默认或新状态真相。
+
+## Worker 一个结果与权限
+
+唯一正式独立持久非 fork Worker `W04-binding-patch-2218`，直属 PM04-2218，无 helper/子agent、不联系或管理 SUP/旧 accepted Role。PM 分配 `.worktrees/w04-binding-patch-2218` detached 于**本页冻结且包含 be66e810 的实际提交**，精确 HEAD 写入原 create request/result；不得换 cwd、加自己分支/PR 或 rebase 旧 stack。初始 `gpt-6.1-sol/high`、never/full：同域成熟 Tx/HTTP/UI 接缝已本人读验，普通实现有界；若合同/环境反证按原链报 PM，实际升档仅按 DELIVERY 原 thread 必要新 turn。
+
+Worker 写入子集仅以下 27 文件；本 Task/current/catalog/所有 PM 文档由 PM 单写，W 用原 report/Issue 提交需改事实和证据；`tools` README 属本可运行材料：
+
+```text
+internal/controller/clients/types.go
+internal/controller/clients/update_binding.go
+internal/controller/clients/update_binding_test.go
+internal/controller/store/clients/get_binding.go
+internal/controller/store/clients/get_binding_test.go
+internal/controller/store/clients/binding.go
+internal/controller/httpapi/clients/patch_binding.go
+internal/controller/httpapi/clients/patch_binding_test.go
+internal/controller/app/controller.go
+internal/controller/app/controller_test.go
+internal/controller/app/client_binding_patch_integration_test.go
+internal/controller/httpapi/router.go
+internal/controller/httpapi/router_test.go
+web/src/pages/ClientsPage.tsx
+web/src/features/clients/ClientBindingPatchPanel.tsx
+web/src/api/ApiClient.ts
+web/src/api/types.ts
+web/src/api/restApiClient.ts
+web/src/api/unavailableApiClient.ts
+web/src/api/mockApiClient.ts
+web/src/api/index.ts
+web/tests/restApiClient.contract.test.mjs
+web/tests/ClientsPage.component.test.mjs
+web/tests/ClientBindingPatchPanel.component.test.mjs
+tools/binding-patch-proof/README.md
+tools/binding-patch-proof/prepare.go
+tools/binding-patch-proof/run.mjs
+```
+
+私料只在 W assigned `.local/binding-patch/`，本题新 remote `/opt/xui-binding-patch-2218/worker`；原 build 的 ignored node_modules/web/dist/embedded SPA 产物只作构建，不提交、不覆盖他人树。无新依赖/schema/生产 Node/Compiler/traffic 写权；既有必要测试与上列新材料已授权，非业务普通技术自主。确需路径外变更给真实反证与最小路径，只停依赖冲突部分；任何业务删除沿 PM→SUP确认。首正常集成后 checkpoint 给 PM，完整同一结果 delivered 后由 PM 亲验/返修/最终接受，W 不自称 PM accepted。
+
+W 本任区间：scope 为完成本唯一既有 Binding presence PATCH 的最小实现、生产接线、必要测试与可运行正常材料，并以自己独立新输入/DB/key/root证明交给 PM；end_condition 为同一完整结果自然 delivered 及本人新运行安全收尾/原件交清，或首真正重要反证/不可靠上下文按原链交回；review_triggers 为同事务/引用/独立策略/真实 Apply 含义冲突、业务删除/范围外写、现场冲突、材料/返修明显增长或 config/cwd/context 不可靠。无第二能力，首 checkpoint 非审批，恢复按原区间三依据及时反思。
+
+## 最小正常材料与 PM 亲验
+
+三个公开材料直接复用当前正常入口和已有测试准备模式，给精确可运行命令/必要本机依赖/新输入格式与范围，生成材料只在本题新根；不用 fake HTTP/SSH/Node/Core、renderer/helper pass 替代真实链，不移植旧生产实验室。现依赖安装/普通必要输入由 owner 自主，不改 go.mod/package-lock/package.json。W 的输入/预期/新 key 自己明确先准备，须不同于 PM；不得从产品输出反造预期或借 PM/旧 VLESS/HY2 的私料。PM 已派前封存 Cobalt 全业务输入：真实两身份/两个 Node、两 P0、正且不同的独立 A/B、非零来源明确历史，原 legacy 有序重复数组，独立五组 patch/会员预期；封存原址不重写。
+
+正常证明使用原 `cmd/xpanel-controller`/BuildController/StartController 与嵌入 SPA，原正常后台保持；真实固定官方 Xray `26.7.28`（normal installer/receipt 已接受的官方 digest）与原 CLI/UDS/RunAgent/native systemd 单 owner 消费。新 NodeDB 用原 InitNode/迁移及明确输入准备，正常 Controller 如需既有 SSH key 只从 sup3348 已授权 authority 在受限进程输入消费；新 Node 信任沿原正常观察/显式确认，不直写 trust。canonical config/unit/二进制只围绕本次实际触及路径保前态、正常使用并恢复，保 SSH/x-ui/其 Core；其他 Node 中心状态与完整 Compile 保持，正常材料还应给真实其他 Node/Core 保持的最短控制，未运行/未知不得算通过。PM/W 顺序使用首选资源，不同时占 canonical Agent/Core。
+
+1. 本人亲读最终源码/全部运行脚本和断言，以 PM 封存输入自构建正常 binary/SPA、新 Controller DB/key/profile/root；W 同一结果先提供自己的真实用户链证据，PM 不拿 W PASS 当独立验收。
+2. 初始合法完整 assign/完整 Draft/独立策略和 history 仅为明确 setup，原完整 Compile/显式 Push 建初始真实配置。之后原完整 assign 明确准备含退休引用的旧关联；原页面整 Save 的阻断和 enabled/旧引用原 Compile 失败保真实证据。
+3. 真实 Clients enabled-only false 保存并保完整旧数组；同 DB/key 结束原 Controller、开启新 PID/browser profile，完整六字段回读（含 CreatedAt/array/false），全表/schema 原件与独立 identity/B 编辑缓冲检查。原完整 Compile 必须保存完整原 response/JSON/全部 maps/trace/metadata，disabled 跳旧引用；原网页显式 Push→真实 queued Task/完整 applied receipt/同 revision 中央 applied→官方 Core 两 P0 新连接拒绝目标、其他身份保持。
+4. 真实 inbounds-only 显式修复为有序重复合法集合，保 Enabled=false；enabled-only true 后全 Compile/显式 Push，两 P0 目标重新可用。inbounds-only 改成单 RAW 后保 true，完整 Compile/Push 后 VLESS 可用、HY2 目标拒绝而另一身份/Node 保持；最后 [] 保行/true，原 Compile 排除，原完整 assign 与解绑业务不删。
+5. 同新 DB 注入真实 AFTER UPDATE SQL failure，HTTP500 原 cause/no data/整行回滚，真实页面错误/保输入与显式恢复回读；空/未知/null/类型与 missing Binding 不创建由真实 API/相关原测试覆盖。每阶段全库（schema/表/列/类型/BLOB）与完整旧状态比较，保存、Compile、Push 约定变化和正常 polling/资格/贡献写分列，不删表排除、不把 unknown 变通过。
+
+原完整 Compile/显式 Push/正常真实链、必要 spec/current/catalog/API/Reference 同一个产品 PR；SUP 在 PR-ready 安排唯一正式独立 Reviewer，PM 保产品验收/返修/合并、W 与本题新资源收口，再整个能力 delivered 给稳定 SUP。本页普通 carrier/UI/errors 冻结不是新增审批，首冻结/首能力集成/PR-ready 仅 checkpoint；不得以 startup、内部 probe 或 runner exit0 提前交付。
+
+## 直接来源与剩余 owner
+
+- canonical：本人完整 PRODUCT/ARCH；USER_REQUIREMENTS/DELIVERY 与新框架版本见上；CONFIG_FIELDS 两 P0；Function C01-F02/F16/F17、C09-F04/F05、C02-F30/F31、C29-F08、C00-F04/C02-F01 全合同/双镜像和 API。C09-F10仍规划，不加别名凑完成；未改永久 owner/ID/points。
+- 真实复用：现 `store/clients/binding.go` SQL/decoder/UpsertBindingTx 和 `get.go` DB/Tx queryer，`clients/update_client.go` WithTx/presence/Wrap，`httpapi/clients/update.go` 与 common、现 REST clientRequest/六字段 predicate/Clients request/pending/export失效。PM17 当前 Frozen/project 与原 Push/Node owner只消费，不改生成和资格模块。
+- fixed/fresh Reference：3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e` 和本人 live HEAD `c621ba9014a6aa21fd7c9ecf45655e44e24ebf13`，`frontend/src/hooks/useClients.ts` 完整 hydrate/update/setEnable 及 `pages/clients/ClientsPage.tsx` onToggleEnable/Switch。fresh setEnable 多 resetWeekday/trafficReset/trafficResetDay 默认；两个版本仍整体 hydrate/update 全局凭据/traffic，不能用于独立 Node Binding。原 Zcode `7dd2bf57bcb75989540994ec60eb9a5e73620731` GetBinding 旧五字段仅作读取比较，本项目六字段 decoder 和 Tx 直接复用。Remnawave backend `b22970cc88481a7e278b5767721672a18f8b2ada` 原成员 repository/Prisma 复合键说明关系独立；其整组 fanout/删除不采用。外部 GPL/AGPL 代码不复制，XUI 当前内部代码调用复用，精确实读 units/差异落 PM04 REFERENCE_NOTES 同产品 PR。
+- Worker startup：assigned docs/README→完整 USER_REQUIREMENTS→适用 DELIVERY→**本 Task 为 Worker route**，按本页完整业务/直接 provider/consumer 和必要 WORKFLOW/GITHUB阅读；不是 PM_INDEX 或递归 PM 历代。须本人读取上述题内完整语义，新 config/model/effort/cwd/HEAD/allowlist/非空首 turn/持久列表并 report status。W 的 normal 材料变化及 scope 反证只报本 PM。
+- Profile/内部 RelayCopy/System 模板、完整 C29-F08 其他余缺、旧迁移 7/13 测试债仍原 owner；旧 #218/#219 refs/stack 不自动关闭/rebase，新功能未完成前不得宣告承接旧成果完成。领域/current/catalog的精确 13 文档候选仍取原 pm-assignment，PM 单写必要行/事实，不改 #2217 框架或无关 535 行。
+
+现场 owner 已由稳定 SUP 原指令 `sup-2218-resource-owner-3475` 交清，本能力仅先用 `154.36.144.141`，本 PM 独管单写者，PM/唯一 W 顺序使用。本人实读原 sup3348 authority instruction/provider，并于 `2026-11-01T08:07:21Z` fresh 必要 SSH metadata：新 `/opt/xui-binding-patch-2218` 不存在，所选端口空闲，canonical xray.service inactive/dead/MainPID=0，xnode/xui-agent 未装载，现存 x-ui/SSH/其 Core 保持。实际原结果只在本人 `.local/binding-patch/resource-preflight-3475.json`；开始实际写入前仍核本次实际 canonical config/unit/paths。新 PM/W 各自 root、新 NodeDB/Controller DB/key/input；触及闲置 canonical 路径先保前态、正常使用并恢复，旧根/原数据不移动不借用，不遍历备选 VM，16:00Z 后不新 source/run。
 
 ## 已确定的能力边界
 

@@ -1,5 +1,18 @@
 # PM04 Client 与 Binding Reference
 
+## #2218 单节点既有 Binding 局部编辑
+
+PM04-2218本人先完整读取当前同库与正常消费者，再读取下列相关完整源码单元。普通carrier/HTTP/UI已自主冻结，来源用于理解后调用本项目既有实现；未复制外部GPL/AGPL代码，未改共享Reference checkout/manifest。完整输入输出、权限和正常证明取[本Task](workers/node-client-binding-patch.md)。
+
+| 本人实际读取的固定/fresh来源 | 具体差异与本题决定 |
+|---|---|
+| 3x-ui fixed `2730e4d071ae7d05225d44930463fccfa89b630e`，`frontend/src/hooks/useClients.ts` hydrate315–355、update535–544、setEnable675–707；`pages/clients/ClientsPage.tsx` onToggle629–639及Switch1031–1044 | 启停先整体hydrate再update，含全局认证/流量默认；本题只改某Node既有关系，不采用这些全局字段或整份保存。 |
+| 本人fresh核GitHub HEAD `c621ba9014a6aa21fd7c9ecf45655e44e24ebf13`（2026-10-25），同hook hydrate344–407、update564–570、setEnable704–739；页面onToggle674–684及Switch1077–1090 | fresh setEnable多`resetWeekday/trafficReset/trafficResetDay`默认，页面多可访问名称；仍整份全局更新，不能证明XUI单Node presence语义。两个版本的相关完整单元下载至本PM新`.local/binding-patch/reference/`，W从公开固定源自行取读。 |
+| 原Zcode `7dd2bf57bcb75989540994ec60eb9a5e73620731` supplied F17 repository单元843–944 | 旧GetBinding只有五字段、使用自有DB且enabled解码宽松；本题六字段和caller Tx直接复用当前`selectBindingSQL/scanBinding/decodeBinding/sqlQueryer`，不搬旧decoder/schema。 |
+| Remnawave backend实际只读HEAD `b22970cc88481a7e278b5767721672a18f8b2ada`，Prisma成员复合键397–408与users repository成员方法981–1079 | 身份与成员关系独立。其整组添加/删除/fanout不适用于exact `(node,client)`两字段局部编辑，不引入组模型或自动应用。 |
+
+本项目采用`get.go`的DB/Tx queryer、原UpsertBindingTx真实六字段readback、`update_client.go`的WithTx/presence/Wrap、HTTP UpdateClient RawMessage/common及现REST/Clients请求失效。PM新SQLite真实接缝探针证明false保旧有序重复数组/CreatedAt、缺行不写、真实写后SQL错误全回滚；它只证明当前provider，不代替本Task要求的正常SPA/重启/完整Compile/显式Push/Core链。旧#218/#219及全部历史私料/ref保全，未据此自动收口旧栈。
+
 本轮 #1835 定向源码阅读；Reference 不覆盖 PRODUCT/current。未复制外部代码。
 
 | 固定源码 | 观察与采用 | XUI 拒绝及理由 |
