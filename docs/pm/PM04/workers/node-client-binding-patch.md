@@ -1,8 +1,18 @@
 # 单节点既有 Client Binding 独立局部编辑 #2218
 
-> 最高 current：PM3493 已实际换绑；当前稳定 SUP `01a1970d-86a6-7392-9783-966240018d74` 已沿 `sup3531-bound-original-normal-chain` 实际通知承接并确认原 `sup3513-pm-next-interval` 继续。当前状态取下段、稳定消息箱及 [本人理解](/work/xui/.worktrees/pm04-binding-patch-2218/.local/binding-patch/successor3493-understanding.md)；原3493交回和旧SUP3513/3521授权作为准确历史保留，本能力未 delivered/accepted。
+> 最高 current：稳定 SUP `01a1970d-86a6-7392-9783-966240018d74`，唯一 PM `01a19689-7b86-7552-b930-ff299a054b08`。原 `sup3513-pm-next-interval` 已到新重要后台反证及上下文可靠性接续点，PM 决定同任务交接并停新增业务。W normal6 首错与恢复已交回，未授权第二次运行。实际交接登记/唯一继任入口取 [本任交回](/work/xui/.worktrees/pm04-binding-patch-2218/.local/binding-patch/pm-normal6-boundary-handover.md)、稳定消息箱及 [本人理解](/work/xui/.worktrees/pm04-binding-patch-2218/.local/binding-patch/successor3493-understanding.md)。原目标、角色、合同保持，本能力未 delivered/accepted。
 
 > 原3493交回声明（历史）：原 PM 已登记同任务交接3493，完整当前交回和原W3494安全状态见本 assigned 树 [.local/binding-patch/handover3493.md](/work/xui/.worktrees/pm04-binding-patch-2218/.local/binding-patch/handover3493.md)。本能力未 delivered/accepted；以下冻结合同保留，PM/Worker thread 的当前绑定以消息箱和该包实际换绑记录为准。
+
+## PM 本任到界与同任务交接（normal6 首错）
+
+本次唯一 `request-handoff` 已实际登记 auto3539（13:22:43Z），recipient=稳定SUP，原结果本树 `.local/binding-patch/pm-normal6-handoff-request-result.json`；新继任ID/result尚未创建，不复用3493旧请求/release。
+
+本任仍为原SUP3513三字段，SUP3531实际接管仅确认继续，没有扩大结束条件。W唯一normal6在e243df1a exit1，报告七完整14对象、五真实Push/fullreceipt/central applied、五新PID六字段及两P0阶段证据；更早周期node_reconcile已拒绝mapped sourceLifetime(0,0)<Node lifetime(211,212)，client counters空、F11三表仅seed未变、F12 attempts0。W3537正文及13:02:54Z恢复收据已完整读，PM尚未独立审完正常材料，不冒全库/连续后台或产品通过。13:18 fresh当前W自然completed/error=null；原Cobalt fixture/key/full14/setup未改未跑。
+
+本次触发为新正常后台提供合同反证及本人上下文承压，后者在等待中表现为反复回顾已核结论、重新提出已定向排除的fixture/schema/provider前提。按DELIVERY三依据：源码/材料连续性有真实收益，但旧RAW接缝已闭合；版本、owner、已证未证可准确交清，仍不足以证明本任适合新增Cobalt/full14/全库独立判断；明确失效点已达到，不用目标未完、旧错误已修或普通压缩无限续任。交接决定保持至实际换绑，由稳定SUP沿原创建权安排唯一同账号正式持久非fork PM继任。本任仅交原材料/安全控制，不再业务审验，不另建/accept W。
+
+下一接续点是继任本人读现源码、W normal6首错/恢复，定向核保原非零Node历史的mapped scope baseline提供合同与首次collector反证观测；必要范围外差异沿SUP。再触现场先核fresh owner，沿原Cobalt已seed未跑输入/key/完整静态14首次亲验，不再生setup/预期、不零化历史、不借输出造预期、不自动normal7、不换Core/provider/host或扩生产路径。正式Review（SUP安排）、PM返修合并、W验收和完整交付，以及16:00Z/Git禁维护禁prune/全部原件保全保持。
 
 ## SUP3513 实际接管后的 PM 有限续任
 
