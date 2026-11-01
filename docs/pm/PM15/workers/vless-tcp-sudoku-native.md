@@ -1,5 +1,68 @@
 # VLESS 单 TCP Sudoku 原生导出与正常消费 — #2214
 
+## 当前 PM3457：首个完整正常九步及恢复-current已验证，交稳定SUP复议
+
+本人 capi PM15-2214 / 01a194bd-9242-7332-9a79-5494260e896e 实际绑定与原三字段继续有效；本次仅一次 build(02:31:56Z–02:32:13Z)和一次正常独立 run(02:36:19Z–02:40:40Z)，均 exit0。真实 Task 136270c0d7c5d9cc234d7a17b769b05d / revision 645d3263b574fbc7e9b25be03458d455，validate/check-config/apply-config/reconcile-limits/apply-policy/record 六阶段 succeeded，最终 applied；14次真实 Agent/Core gate同一Core PID4756/starttime79712001、Agent MainPID4621、同一boot/revision、journal指定pattern0。原W delivered未accepted，仅归PM；本段为原能力任务的首正常结果交回复议，未冒PM/产品accepted。
+
+### 明确输入已实际正常消费
+
+唯一新预算仍来自 SUP sup3457-private-test-policy.json：原两稳定 ClientID 独立 B 各10485760 bytes，共同 Node A20971520 bytes（两B之和）。plain JSON.parse/stringify→原正常Go int64 provider→SQLite integer→正常API readback逐值相同；原enabled=true/sum_in_out/cycle/reset/expiry及独立ClientID-policy-ledger-Binding保留，未改int64 adapter/生产，未补给/扩值。原八件含-1、seal、setup原址/owner/bytes不变，原payload/expected不改；首Save前只由独立expected自身解析新leaf token，不从产品输出反算或给native模板编码quota。第二Client ledger仍独立原ID、尚无累计样本；不合行或并入第一Client。
+
+### 本人九步正常结果
+
+| 原流程 | 本次实证 |
+|---|---|
+| FinalMask{}十字段SaveX、新Controller全文Document回读Compile | 原十字段和typed Document全等；同DB/key三个全新Controller/browser，X/Y全文回读/Compile |
+| 显式Push及实际Agent/Core | 上述真实Task/revision六阶段applied；固定官方26.7.28原binary，不升级 |
+| 单POST完整preview与原Blob | 每次native下载用同次preview完整原Blob，保原bytes |
+| 固定Core双向exactbytes | 首X、恢复原Blob、Y后X、第二ZIPClient共四次成功；原upload49431/response69402，12项上传/响应/marker文件全bytes同 |
+| 仅Sudoku密码错与恢复 | curl56、marker1→1；前后两B eligible、A/runtime全allowed且A用量238240同；恢复原Blob成功 |
+| Save-onlyY/currentUUID、appliedX继续 | Y不Push；PATCH保原ID/B/ledger/Binding；当前身份Y不反写X，应用X原Blob仍双向 |
+| Frozen/member/endpoint与当前资格、URI/raw/base64 | X42541/Y42542；nativeURI-null+standard_uri_unavailable；raw/base64 unsupported/artifact-null仍正向资格；Binding-disabled保binding_disabled且B/A允许 |
+| 两Client同次ZIP及mixed | 原ZIP bytes及两独立native entry全bytes同；mixed首native存在、第二rawunsupported absent、整包null |
+| 同源、独立首Save前封存与完整恢复 | 1472source同seal且W树clean；新DB/key/cert/三token/typedDocument/独立expectedbefore-Save；现场恢复-current完整 |
+
+最终A实测用量952960，两B与四scope全allowed；额度仅为固定功能测试预算。四成功case原Blob均独立精确比对，不借全blocked/null证明native或wrong-only。原r3有效独核复用不重跑，原3446首B invalid/entity、A未到与原stderr1698/SHA70d5f2b2及partialDB保持其原事实。
+
+恢复现场观察02:40:36.695618Z：原xnode/config/unit三个文件bytes/mode/uid/gid/mtime全等；原服务disabled/inactive/MainPID0；SSHkeys/fingerprints、受保护PID、原fixedCore不变；原缺失socket/parent/lock仍缺失。本次独有unit not-found/MainPID0、root writers0；三个本地Controller全exit0/gone。新root/DB/key/cert/evidence保留；46件及原八件/seal/setup大小哈希同，所有旧root/ref/bundle/owner原址保全。245份新日志敏感值raw/JSONescaped检查0，截图遮settings textarea/identity；完整Document/Blob/expected/exactbytes原文件私有保真。
+
+### 本任到界、自查与下一接续点
+
+原区间未变。首正常结果与恢复已完成，剩余封存/原三doc及#2214必要发布/交回仍在本段end_condition内。①本次证据、同源seal与发布直接耦合，立即换任会拆开同次结果；②本人已验未验/权限/owner清楚，fresh本任Role/model/cwd/首turn inProgress/error=null、未暂停，与原三字段相同，原失败与本次成功无混入；③只续至本次封存发布与稳定SUP交回，路由/材料/owner冲突或上下文不可靠即失效。无下一业务段充分授权，按原链登记交接，下一接续点是稳定SUP 01a194b3-4764-7980-91fa-2e2de485a5e2 核本短md/json及公布版本，明确下一有界区间；3454仍归SUP在本任实际绑定后处理。原W不联系/重派/重handle/accept，不自动第二build/run/加配额/产品PR-review-merge/第二能力。原完整产品及最终Docker-LAN/公网目标保持；source仍2026-11-01T16:00:00Z，到点不新增source/run、保必要恢复，无timer/lease/删除。
+
+唯一本次私有root assigned .local/vless-tcp-sudoku-native/independent3457/，run1/及远端/opt/xui-pm15-2214-independent3457、unit xui-pm15-2214-independent3457.service按原准备current使用。本人短结果pm-first-independent-normal.md/json、完整独核normal-nine-step-independent-review.json、原日志/Blob/封存及恢复文件原址；SUP只消费非秘密短结论/metadata，原八oracle仍PM私有。以下准备current及全部旧正文/署名保原bytes和当时证据效力。
+
+
+## 当前 PM3457：明确有限输入的一次正常独立修正
+
+本任 capi PM15-2214 / `01a194bd-9242-7332-9a79-5494260e896e`，实际 gpt-6.1-sol/max、never/full，独立持久非fork；assigned `/work/xui/.worktrees/pm15-vless-tcp-sudoku-native-2214`，唯一 branch `codex/pm15-vless-tcp-sudoku-native-2214`，接管 HEAD `a517df8ef52f0022d56d774867622774903ee407`。本人完整最高 Task509 及全部原合同署名、必要 startup/spec/catalog、49 source（含原32与实际 Client/UI/Agent/Core/SSH/私有准备）、10政策消费+6实际实体/provider、实际组合/REST、35 fixed/freshReference、八件/seal/setup 亲读完成。沿唯一 `sup3457-pm-next-result.json` 实际换绑；旧 PM 最新 `01a19413-5a3e-7270-8eb5-31929041c790` completed/error=null/fullqueue0，原生归档独立 complete。takeover-complete 3458 已 queued 到当前稳定 SUP `01a194b3-4764-7980-91fa-2e2de485a5e2`。旧创建时 SUP 引用仅为历史，不逐代改写。原 W delivered 未 accepted，仅归本 PM；本段无 W 联系/重派/accept、无 helper。
+
+### 本次运行输入、来源及保全
+
+唯一新额度来源 `/work/xui/.local/supervisor-vless-tcp-sudoku-native-20261031/sup3457-private-test-policy.json`，是 SUP 真实供应的固定小额有限功能测试计划：第一稳定 ClientID B=10485760 bytes（10 MiB），第二 ZIP ClientID 独立 B=10485760 bytes（10 MiB），共同 Node A=20971520 bytes（20 MiB），A 为两 B 之和。三数均 JS safe integer/Go int64；不是旧 -1 解释、无限值、任意大数或按 payload/产品输出计算的通过值，真实耗尽不自动补给/扩值。新 runtime preparation 从该声明分别取三额度，从原件及原正常准备材料取其余字段，保 enabled=true、sum_in_out 与原 cycle/reset/expiry 和独立 ClientID-policy-ledger-Binding。必须以实际 plain JSON.parse/stringify→runtime_rule.policy→正常 Go int64 provider 及两 B/A readback 逐值证明，声明 parse 本身不代实际结果。
+
+原八件和 seal 原址、原 owner、原 bytes（包括 -1）不改、不重冻；原 setup `independent3441/setup-identities.json`441bytes/0600/SHA256 `0b0ee9c12dbb90d1d88e7dace800c83ae8a1b816fcd4a45b5356d308632fbf5e` 按原两个 ClientID 私有消费，不重生、不输出。四 independent expected/native 模板不编码 quota，正向资格仍取当前 Binding/B/A/matched runtime；原 expected/payload 不更改，不从产品输出反算。新正常 Draft/PATCH/页面敏感值在私有日志/截图遮值并保原响应 size/hash；完整 Document、Blob、expected 和 exactbytes 断言保持完整原数据。
+
+本次 fresh 本地 parent 为 assigned `.local/vless-tcp-sudoku-native/independent3457/`；run 子根为其 `run1/`，构建依赖根为 `deps/`，本段未存在旧 run/DB/key/cert。选定唯一远端新根 `/opt/xui-pm15-2214-independent3457`，唯一 Agent unit `xui-pm15-2214-independent3457.service`；先用原 `sup3348-resource-provider.json` 与 instruction 唯一 SSH authority fresh 核新 namespace 不存在、无 writer，再准备新 DB/SecretCodec key/cert，不续或覆盖3435/3441/3446任何原根。必要 sudo-n--ssh/scp 自主，不换 provider/defaultidentity/keychmod。所有旧树/ref/bundle/DB-key/input-expected/seal/SSHkeys/r1-r2-r3/成功失败根保原址原 owner。生产 nodes/httpapi/root/telemetry/Node-Agent-Compiler/common/migrations/go.mod 只读，HY2 accepted 不重开。
+
+### 本任三字段与恢复自查
+
+以下三字段与原 request/result/native 首输入逐值相同，未另扩段：
+
+```json
+{
+  "scope": "作为capi同账号独立持久非fork PM15-2214继任接续原#1403/#2214/#2215完整VLESS单TCP Sudoku native，assigned /work/xui/.worktrees/pm15-vless-tcp-sudoku-native-2214，唯一branch codex/pm15-vless-tcp-sudoku-native-2214，gpt-6.1-sol/max never/full，无helper/子agent。先本人完整startup/最高a517 Task509所有合同署名、必要spec/原32source加实际Client/UI/A-B/provider/私有消费、fixed与freshReference和原八fixture，核本三字段/实际配置/旧PM最新对应turn/fullqueue后沿唯一sup3457-pm-next-result实际换绑。稳定SUP01a194b3已显式供应新私有测试预算，精确来源sup3457-private-test-policy.json：首ClientB与第二ZIPClientB各10485760bytes、共同NodeA20971520bytes，保原mode/cycle/enabled/expiry及独立ClientID-policy-ledger-Binding关系；目的为单次正常功能测试小额有限额度，A为两B之和，不解释旧-1/从payload或产品输出反算或自动补给。本人确认实际JSON消费保真、独立runtime准备与原八件-seal不变关系，将该显式来源、新区间和fresh run/root/unit先写原Task后，在新independent3457仅做必要私有准备适配并执行首个完整正常独立修正结果。原r3有效完整独核复用不重跑。SUP只核本人短结论，原W01a192a0 delivered未accepted仅归本PM，本段不普通唤醒/重派/accept，不读改跑其原run或允许其接触PMoracle。",
+  "end_condition": "交首个本段修正完整WS/TLS/ASCII正常独立结果及完整恢复-current：原FinalMask从{}十字段SaveX；同DB-key新Controller/browser全文Document回读Compile；显式Push真实Task/revision六阶段applied及实际Agent/Core；单POST完整preview原Blob；固定官方26.7.28 Core原文件双向exactbytes；只错Sudoku密码无新marker并原Blob恢复；Save-onlyY/currentUUID后appliedX仍双向；历史Frozen/member/endpoint与当前Binding-B-A-runtime资格/显式port/nativeURI-null及standard_uri_unavailable/rawBase64unsupported-null；两ClientZIP同次原bytes/mixed first-native-present第二rawunsupported absent整包null；同源build及首Save前独立封存、原件与全部现场恢复-current。或首个新真实重要依赖的原错/已证未证/精确owner/完整必要语义/最小解除和路径交清。一次新修正结果即向稳定SUP交回复议，短md/json与原三doc/Issue必要实质发布、旧正文署名保真；不自动第二build/run/调大配额/accepted/产品PR-review-merge或第二能力，不把仅startup/已知政策报告当交付。",
+  "review_triggers": "实际Role/配置/三字段/旧PM最新对应turn/单写者冲突，必要spec/source/fixture/身份资格反证，输入消费不保真/新证明入口/业务删除/新生产/跨owner资源；材料增长、重复准备假设、历史重建、多轮失败恢复或上下文不可靠按DELIVERY三依据提前复议，无充分依据优先交回，不按时长/压缩次数机械换任。原-1无原义事实保持，不改原八件/seal/X-Y/十字段/native/payload/身份，不从输出或长度反造输入期望；quota-blocked不能代Binding/password-only/native/raw/mixed对照。原setup两ID映射私有消费不重生不输出，不复用旧SecretCodec key，不续3435/3441/3446 partialDB-key-cert或覆盖失败根。生产nodes/httpapi/root/telemetry/Node-Agent-Compiler/common/migrations/go.mod依赖只读，HY2accepted不重开。SSH仅sup3348两原authority，必要sudo-n--ssh自主，不secretstdout/defaultidentity探测/keychmod/新provider/重复资源许可或追旧500。source2026-11-01T16:00:00Z不延长，到点不新增source/run、原owner保留恢复，无timer/lease/到期删除；所有旧树refs-bundles/DB-key/input-expected/seals/SSHkeys/成功失败r1-r2-r3/失败根/setup/八oracle原址原owner保全。"
+}
+```
+
+恢复三依据：①下一小段直接消费已完整核清的来源/原件/provider/Reference，先封存独立 runtime Document/expected 再正常九步，立即换任会拆断输入→正常消费→恢复的同一执行链；②本人实际配置/Role/原三字段、完整旧 turn/queue 与原件 fresh 一致，读完/未运行/未验事实可定位，原失败/r3边界未混入本次结果；③仅续至本段首个完整正常修正结果及恢复-current，或首个新真实重要依赖；owner/输入/证明入口/现场反证、重复准备/多轮失败/上下文不可靠立即失效，沿稳定 SUP 交清，不自动第二 build/run/加配额/accepted/产品 PR-review-merge/第二能力。原完整产品及最终 Docker-LAN/公网目标保持。source 截止仍 `2026-11-01T16:00:00Z`，到点不新增 source/run、保留必要恢复；无 timer/lease/删除。原 r3 有效独核复用不重跑；原3446首 B invalid/entity、A未调用及原 stderr/partialDB 证据保真。
+
+首 Save 前同源 build、三 runtime token、typed Document 和独立 expected 完整封存。结果须逐项证明原 FinalMask{} 十字段 SaveX；同 DB/key 全新 Controller/browser 全文回读/Compile；显式 Push 真实 Task/revision 六阶段 applied 及实际 Agent/Core；单 POST 完整 preview 原 Blob；固定官方 Core26.7.28 原文件双向 exactbytes；仅 Sudoku 密码错无 marker 与原 Blob 恢复；Save-onlyY/currentUUID 后 appliedX 仍双向；历史 Frozen/member/endpoint 与当前 Binding-B-A-runtime/显式 port/nativeURI-null+standard_uri_unavailable/rawBase64unsupported-null；两 Client 同次 ZIP 原 bytes 和 mixed first-native-present/second-rawunsupported-absent/whole-null；全部现场恢复-current。Binding-disabled 原 reason 不换 A0/B0，wrong-only 不同时改资格，PATCH保原ID/B/ledger/Binding，Y不Push/不反写X，全blocked/null不合格。一次结果或首新依赖即交稳定 SUP 复议，不冒 PM/产品 accepted。
+
+以下旧 current/正文/署名保全部原 bytes，只具其当时证据效力。
+
 ## 当前 PM3450 独立继任：私有策略语义已读清，显式输入与原八件关系交 SUP 决定
 
 本任 capi / PM15-2214 / `01a19413-59ef-7821-b473-b75fd4e45215`，gpt-6.1-sol/max never/full、独立持久非fork、原assigned目录及唯一 `codex/pm15-vless-tcp-sudoku-native-2214`。本人必要startup、基线cd96本Task完整459行/全部原合同署名、fb2完整427行及015完整395行old-tail、适用spec/正常A-B provider/entity/HTTP/Page、49必要source与私有实际producer、固定官方26.7.28及本人22:40Z fresh-latest的35 Reference、原八oracle/seal/setup原两ClientID映射均亲读完后，核原三字段和实际配置/最新对应旧turn/完整queue，沿唯一 `sup3450-pm-next-result.json` 一次finish实际换绑。旧PM最新对应turn completed/error=null、完整queue0；精确归档独立complete，不借或代release、不复用/重归档已闭合轮。首次status只本地登记（message_id=null），接管decision3453已queued到实际稳定SUP `01a19409-923a-7bf3-8758-53ea1776ed9a`。旧3450只由SUP在本任实际绑定后处理；旧Role引用保留其创建时含义，不循环改doc。

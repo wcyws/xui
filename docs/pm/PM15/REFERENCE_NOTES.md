@@ -1,3 +1,15 @@
+## 当前 VLESS #2214：PM3457本人完整源/Reference与首正常独立结果
+
+本人必要startup、最高a517 Task509及全部旧合同署名、完整适用spec/catalog、原32source及实际Client/UI/A-B/Agent/Core/SSH/私有消费共49计划、10政策消费+6实际实体/provider和补充正常REST/存储亲读，35fixed及本人freshReference完整必要正文、原八件/seal/setup私有全文已读；逐件读范围与hash在independent3457，未借前任签署代正文。main b3资源原Q&A/索引及保存/应用、身份、两层A-B、Docker-LAN/公网、唯一静态导出/依赖方向适用正文均本人读取。
+
+本次只采用已有正常provider/Reference与私有必要准备消费：SUP三额度B10485760/B10485760/A20971520分别消费，plainJSON→原Go int64→SQLite→正常API保真，保其余原字段/独立ID关系，无生产/int64上限修改。原两setup按稳定ID消费一次不重生；新codec key/DB/cert，三runtime token、typed Document、independent expected首Save前封存，expected仅自身leaf-pin解析、不从输出反算，原八件/seal/payload不改。
+
+固定Core26.7.28@5ca6f4b7及官方原binary64d46afb不升级；fixed3x2730e4d/crypto cdce021与本人fresh a4a3dff5/c621ba90/30a33513参考适用边界保留，shared checkout/objects只读。一次同源build和正常run均0，f38a16f0来源1472source/binary/seal保真；完整九步及恢复-current本人独立验证，四次原文件双向12项exactbytes，wrong-only仅password/curl56/no新marker且B/A允许，Y/current身份不反写appliedX，native/URI/raw/base64/Binding/twoClientZIP/mixed正负对照闭环，14实际Agent/Core同identity/pattern0。
+
+原r3有效独核仅复用、旧500/旧checker/bytes失败与3446首B拒负/A未到的旧范围不冒本次成功；旧stderr/partialDB/所有原root/owners/ref-bundle/seal及46件原bytes保全。当前完整结果与三依据/下一接续点取[原Task PM3457最高current](workers/vless-tcp-sudoku-native.md)及本任私有pm-first-independent-normal.md/json，SUP只核短结论/metadata。首结果发布交回到界，下一由稳定SUP明确新区间；原Wdelivered未accepted，本段无W新派/accept、无PM/产品accepted或产品PR-review-merge/第二尝试。完整产品与最终Docker-LAN/公网/source截止保持。
+
+以下全部旧Reference正文/署名保原bytes与当时效力。
+
 ## 当前 VLESS #2214：PM3450本人完整必要读验及原策略消费/八件关系
 
 本任capi PM15-2214 `01a19413-59ef-7821-b473-b75fd4e45215` 亲读cd96 Task完整459行/全部署名并核427/395旧tail、唯一startup/完整适用spec与main b3资源原Q&A/index、必要49source及补充实际A/B实体/provider/HTTP/页面和原input消费。35 fixed与本人22:40Z fresh-latest完整必要Reference亲读；latest a4a3dff5/c621ba90/30a33513、fixed26.7.28@5ca6f4b7不升级，shared checkout只读。最新FinalMask/TLS变更不提供XUI负quota含义；本任逐段正文/hash在policy3450/personal-source-reference-read.json，不借前任收据代读。

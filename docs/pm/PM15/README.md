@@ -1,5 +1,16 @@
 # PM15 — Reuse, Static Export & Template Repository
 
+## 当前 VLESS #2214：PM3457首个完整正常九步与恢复-current通过，交SUP复议
+
+SUP明确有限预算已正常消费：两原稳定ClientID的B各10485760bytes，共同NodeA20971520bytes，A为两B之和。实际plain JSON→原Go int64 provider→SQLite→正常API readback精确，原enabled/mode/cycle/expiry及两个ID独立policy/ledger/Binding保持；原八件含-1/seal/setup/payload/expected不改、不补给或扩值。
+
+本任仅一次build/一次正常run均0，来源f38a16f0f39eb610d8e699d91f345a0f62b16f14的1472source全bytes同seal且W树clean。真实Task136270c0d7c5d9cc234d7a17b769b05d/revision645d3263b574fbc7e9b25be03458d455六阶段applied；FinalMask{}十字段SaveX、新Controller全文回读Compile、单POST原Blob、固定26.7.28双向、wrong-only/恢复、Save-onlyY后X、Frozen/current资格/nativeURI-null/raw-base64-null及同次两ClientZIP/mixed全部已证。四成功双向12项原文件exactbytes；wrong-only curl56/marker1→1且当前B/A允许；14实际Agent/Core gate同identity、journal pattern0。
+
+恢复-current观察02:40:36.695618Z完整：原三个文件所有bytes/属性、服务、SSHkeys/fingerprints、保护PID、socket/parent/lock与原fixedCore保持；本次unit not-found/MainPID0/root writers0、本地Controller全exit0/gone。新root/evidence保留，46件及旧失败/八件/seal/setup原址保全；原r3有效独核复用不重跑。245新日志敏感值检查0，完整Document/Blob/expected原文件私有保真。
+
+最高实质结果、DELIVERY三依据及下一接续点见[原Task PM3457最高current](workers/vless-tcp-sudoku-native.md)，私有independent3457/pm-first-independent-normal.md/json。首结果及必要发布到界交稳定SUP01a194b3复议，由其明确下一有界段；原Wdelivered未accepted、PM/产品未accepted，本段无W联系新派/accept或产品PR-review-merge/自动第二build/run。原完整目标、source截止2026-11-01T16:00:00Z及最终Docker-LAN/公网保持。以下旧current/正文/署名保全部原bytes，只具当时证据效力。
+
+
 ## 当前 VLESS #2214：PM3450独立继任已读清政策语义，显式输入及原八件关系待SUP决定
 
 本任capi PM15-2214实际 `01a19413-59ef-7821-b473-b75fd4e45215` 已沿原sup3450唯一result换绑，旧最新对应turn completed/errornull/fullqueue0、旧精确归档独立complete；首次status本地登记，接管decision3453送实际稳定SUP `01a19409-923a-7bf3-8758-53ea1776ed9a`。本人完整startup/cd96 Task459及全部原合同署名/427与395旧tail、必要49source含实际A/B provider/entity/HTTP/UI/私有消费、35本人fixed-freshReference和原八oracle/seal/setup亲读完成。本段只有私有策略语义核验，SSH/build/run/新DB-key-cert/fixture/产品或adapter改动0。
