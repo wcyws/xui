@@ -189,3 +189,11 @@ W 本任区间：scope 为完成本唯一既有 Binding presence PATCH 的最小
 全部旧新树/ref/bundle/DB-key/input-expected/seal/setup/oracle/SSHkeys/成功失败根原址原 owner 保留；不借旧私有输入/key，不唤醒 accepted Role。新输入/key/root 由 PM 与 Worker 各自明确准备。已供两 VM 必要测试按当前用户授权自主，先核现场单写者；临时 source `154.36.144.141` 截止 `2026-11-01T16:00:00Z`，到点不新 source/run，不延长、无 timer 或到期删除。原迁移 7/13 测试债留原 owner。
 
 所有 Git 写命令带 `git -c gc.auto=0 -c maintenance.auto=false`；fetch 再带 `-c fetch.prune=false -c remote.origin.prune=false fetch --no-prune`，不改 shared config/gc.log/Reference checkout。
+
+## PM3539 继任首来源 checkpoint（2026-11-01）
+
+正式同任务继任 PM `01a19749-7e1c-7bf3-940d-2b15a184050d` 已沿唯一原 result 实际换绑，原 assigned/branch/Sol-max never/full、唯一 W/Sol-high、完整能力与40路径保持。本人完整 startup/直接合同及 Reference、原 Cobalt 七组封存14、W原阶段材料与39全库快照已核；现场七canonical/units/inbox/保护PID、旧TLS和端口已fresh只读核恢复。首来源原件与精确接续入口为本 PM `.local/binding-patch/pm3539-successor-normal6-source-checkpoint.md`，不传 oracle/key 值。
+
+normal6 实际保留 NodeDB 只有 Node lifetime `211/212`、cycle `101`，无 mapped client/inbound/outbound 历史；完整 collector 在任何计数写入前，因 mapped source lifetime `0/0` 低于 Node lifetime 而拒绝。原 journal 首错 `12:59:14Z`，实际24条周期中23条同样拒绝；终端 B 无贡献是后续症状。原 W 的7完整14/5完整Push/40P0/6单字段PATCH成立为阶段证据，全部实际27表/typeof/BLOB与原失败终态一致；F11仅seed、F12零尝试，post-failure分支未跑，另一Node的canonical target mismatch与独立Core HTTP控制资格分开保留。没有生产 Binding/Compiler/认证/Core 修复结论或正常后台 PASS。
+
+本任到界交 SUP 当turn明确下一有限区间或同任务交接。最小接续建议由唯一 W 负责必要 proof 的独立 mapped 历史前态来源、首 collector 错误捕获及精确材料来源纠正，保原非零历史/原件，不自动normal7；PM核材料与另一Node真实management/F12提供资格后，再沿原已seed未跑 Cobalt/private seal/未执行 argv作一次正常亲验，出现首来源/owner/资格反证或首运行错误即交回，不自动第二修正/run。原完整产品Review、PM合并与W验收未完成；本checkpoint不delivered/accepted。续任只支持这一小段，源/key/expected/setup或生产/40路径外变化、控制/model/cwd异常、上下文失可靠及16Z截止均提前触发重核，扩段须直属SUP明确决定。
