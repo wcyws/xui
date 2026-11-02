@@ -36,16 +36,19 @@ import (
 )
 
 type nodeInput struct {
-	ID       string                      `json:"id"`
-	Alias    string                      `json:"alias"`
-	Host     string                      `json:"host"`
-	RawPort  int                         `json:"raw_port"`
-	HY2Port  int                         `json:"hy2_port"`
-	APIPort  int                         `json:"api_port"`
-	Quota    int64                       `json:"quota_bytes"`
-	Mode     trafficpolicy.NodeUsageMode `json:"usage_mode"`
-	Document drafts.Document             `json:"draft"`
-	History  struct {
+	ID               string                      `json:"id"`
+	Alias            string                      `json:"alias"`
+	Host             string                      `json:"host"`
+	SSHPort          int                         `json:"ssh_port"`
+	CredentialRef    string                      `json:"credential_ref"`
+	OriginalStateRef string                      `json:"original_state_ref"`
+	RawPort          int                         `json:"raw_port"`
+	HY2Port          int                         `json:"hy2_port"`
+	APIPort          int                         `json:"api_port"`
+	Quota            int64                       `json:"quota_bytes"`
+	Mode             trafficpolicy.NodeUsageMode `json:"usage_mode"`
+	Document         drafts.Document             `json:"draft"`
+	History          struct {
 		Uplink   int64 `json:"uplink_total"`
 		Downlink int64 `json:"downlink_total"`
 		Cycle    int64 `json:"cycle_usage"`
@@ -73,14 +76,13 @@ type scopeHistory struct {
 
 // This mode only writes declared preparation material. It opens no DB, reads
 // no key and invokes no Compiler, Controller, Node, Core or remote provider.
-func writeNodeHistoryMaterial(f input, root string) {
-	n := f.Nodes[0]
+func writeNodeHistoryFor(n nodeInput, clients []clientInput, root string) {
 	if n.MappedHistorySource == "" {
 		panic("explicit artificial mapped history source required")
 	}
 	columns := []string{"scope_type", "scope_id", "uplink_total", "downlink_total", "cycle_usage", "last_raw_uplink", "last_raw_downlink", "xray_boot_id", "updated_at"}
 	expected := map[string]bool{}
-	for _, c := range f.Clients {
+	for _, c := range clients {
 		expected["client/"+c.ID] = true
 	}
 	for _, inbound := range n.Document.Inbounds {
@@ -124,22 +126,76 @@ func writeNodeHistoryMaterial(f input, root string) {
 	if len(expected) != 0 || inboundLifetime < n.History.Uplink || outboundLifetime < n.History.Downlink {
 		panic("complete mapped artificial baselines must cover preserved Node lifetime")
 	}
-	declared := map[string]any{"source": n.MappedHistorySource, "columns": columns, "rows": rows, "node_id": n.ID, "node_history": []int64{n.History.Uplink, n.History.Downlink, n.History.Cycle}}
-	write(filepath.Join(root, "node-history-material.json"), declared)
+	declared := map[string]any{"source": n.MappedHistorySource, "columns": columns, "rows": rows, "node_id": n.ID, "node_history": []int64{n.History.Uplink, n.History.Downlink, n.History.Cycle}, "original_state_ref": n.OriginalStateRef}
+	write(filepath.Join(root, n.ID+"-node-history-material.json"), declared)
 	bytes, err := json.Marshal(declared)
 	must(err)
 	script := "import json, sqlite3, sys\nmaterial=json.loads(" + strconv.Quote(string(bytes)) + ")\n" + `db=sqlite3.connect('file:'+sys.argv[1]+'?mode=rw',uri=True)
 columns=material['columns']
 query='SELECT '+','.join(columns)+' FROM traffic_counters ORDER BY scope_type,scope_id'
 before=db.execute(query).fetchall()
+original_node=next(row for row in before if row[0]=='node' and row[1]==material['node_id'])
+assert material['node_history'][0]>=original_node[2] and material['node_history'][1]>=original_node[3] and material['node_history'][2]>=original_node[4], 'never zero/reduce existing Node history'
 with db:
  row=db.execute("UPDATE traffic_counters SET uplink_total=?,downlink_total=?,cycle_usage=? WHERE scope_type='node' AND scope_id=?",(*material['node_history'],material['node_id']))
  assert row.rowcount==1, 'exact original Node row required'
  db.executemany('INSERT INTO traffic_counters ('+','.join(columns)+') VALUES(?,?,?,?,?,?,?,?,?)',material['rows'])
 after=db.execute(query).fetchall()
+current_node=next(row for row in after if row[0]=='node' and row[1]==material['node_id'])
+assert current_node[5:]==original_node[5:], 'retain original Node raw/boot/time'
 print(json.dumps({'source':material['source'],'preparation_only':True,'columns':columns,'before':before,'after':after}))
 `
-	must(os.WriteFile(filepath.Join(root, "node-history-seed.py"), []byte(script), 0600))
+	must(os.WriteFile(filepath.Join(root, n.ID+"-node-history-seed.py"), []byte(script), 0600))
+}
+
+// Material-only mode: each existing canonical Node gets its own declaration.
+func writeNodeHistoryMaterial(f input, root string) {
+	for _, n := range f.Nodes {
+		writeNodeHistoryFor(n, f.Clients, root)
+	}
+	pairs := map[string]bool{}
+	totals := map[string][2]int64{}
+	for _, snapshot := range f.Contributions {
+		for _, c := range snapshot.Clients {
+			key := snapshot.NodeID + "/" + c.ScopeID
+			if pairs[key] {
+				panic("duplicate declared Node-client contribution")
+			}
+			pairs[key] = true
+			var matched bool
+			for _, n := range f.Nodes {
+				if n.ID != snapshot.NodeID {
+					continue
+				}
+				for _, raw := range n.MappedScopeHistory {
+					var row scopeHistory
+					must(json.Unmarshal(raw, &row))
+					if row.Type == "client" && row.ID == c.ScopeID {
+						if row.Uplink != c.UplinkTotal || row.Downlink != c.DownlinkTotal || row.Cycle != c.CycleUsage || row.UpdatedAt != c.UpdatedAt.Format(time.RFC3339Nano) {
+							panic("mapped Client and declared contribution must agree")
+						}
+						matched = true
+					}
+				}
+			}
+			if !matched {
+				panic("contribution must map to its exact canonical Node/Client")
+			}
+			total := totals[c.ScopeID]
+			total[0] += c.UplinkTotal
+			total[1] += c.DownlinkTotal
+			totals[c.ScopeID] = total
+		}
+	}
+	if len(pairs) != len(f.Nodes)*len(f.Clients) {
+		panic("four explicit Node-client contributions required")
+	}
+	for _, c := range f.Clients {
+		if totals[c.ID] != [2]int64{c.History.Uplink, c.History.Downlink} {
+			panic("global Client baseline must equal its two declared Node contributions")
+		}
+	}
+	write(filepath.Join(root, "controller-history-material.json"), map[string]any{"source": "four declared artificial Node-client contributions, then independent global cycles; not observed traffic", "contributions": f.Contributions, "clients": f.Clients})
 }
 
 type clientInput struct {
@@ -163,20 +219,26 @@ type clientInput struct {
 	} `json:"history"`
 }
 type input struct {
-	ControllerPort int           `json:"controller_port"`
-	RemoteRoot     string        `json:"remote_root"`
-	Version        string        `json:"core_version"`
-	Nodes          []nodeInput   `json:"nodes"`
-	Clients        []clientInput `json:"clients"`
-	Inbounds       []string      `json:"inbounds"`
-	Legacy         []string      `json:"legacy"`
-	ServerName     string        `json:"tls_server_name"`
-	History        struct {
-		Source         string  `json:"source"`
-		NodeCycle      []int64 `json:"node_cycle"`
-		NodeLifetime   []int64 `json:"node_lifetime"`
-		ClientCycle    []int64 `json:"client_cycle"`
-		ClientLifetime []int64 `json:"client_lifetime"`
+	ControllerPort int `json:"controller_port"`
+	Credentials    []struct {
+		ID             string `json:"id"`
+		Username       string `json:"username"`
+		PrivateKeyFile string `json:"private_key_file"`
+	} `json:"credentials"`
+	Contributions []ct.TrafficContributionSnapshot `json:"contributions"`
+	RemoteRoot    string                           `json:"remote_root"`
+	Version       string                           `json:"core_version"`
+	Nodes         []nodeInput                      `json:"nodes"`
+	Clients       []clientInput                    `json:"clients"`
+	Inbounds      []string                         `json:"inbounds"`
+	Legacy        []string                         `json:"legacy"`
+	ServerName    string                           `json:"tls_server_name"`
+	History       struct {
+		Source         string    `json:"source"`
+		NodeCycle      []int64   `json:"node_cycle"`
+		NodeLifetime   [][]int64 `json:"node_lifetime"`
+		ClientCycle    [][]int64 `json:"client_cycle"`
+		ClientLifetime [][]int64 `json:"client_lifetime"`
 	} `json:"history_setup"`
 }
 
@@ -195,7 +257,6 @@ func main() {
 	root := flag.String("root", "", "new private proof root")
 	fixture := flag.String("input", "", "independently frozen input.json")
 	key := flag.String("key", "", "own persistent Controller codec key")
-	sshKey := flag.String("ssh-key", "", "authorized private key file; never printed")
 	output := flag.String("output", "", "snapshot output file")
 	nodeID := flag.String("node", "", "exact node for trust-read")
 	coreBinary := flag.String("core-binary", "", "installed real Core binary for bind-core")
@@ -302,17 +363,20 @@ func main() {
 	tx := core.NewTransactor(db)
 	codec, e := app.LoadControllerSecretCodec(app.ControllerConfig{SecretKeyFile: *key})
 	must(e)
-	secret, e := os.ReadFile(*sshKey)
-	must(e)
-	encrypted, e := codec.Encode(secret).Into()
-	must(e)
-	_, e = cred.NewRepository(db, tx).Create(ctx, credentials.SSHCredential{ID: "binding-proof-credential", Name: "Binding proof", Kind: credentials.CredentialKindPrivateKey, Username: "root", EncryptedSecret: encrypted})
-	must(e)
+	for _, credential := range f.Credentials {
+		secret, err := os.ReadFile(credential.PrivateKeyFile)
+		must(err)
+		encrypted, err := codec.Encode(secret).Into()
+		must(err)
+		_, err = cred.NewRepository(db, tx).Create(ctx, credentials.SSHCredential{ID: credential.ID, Name: "this Task declared independent credential", Kind: credentials.CredentialKindPrivateKey, Username: credential.Username, EncryptedSecret: encrypted})
+		must(err)
+	}
+
 	nr := sn.NewRepository(db, tx)
 	cr := sc.NewRepository(db, tx)
 	pr := st.NewRepository(db)
 	for _, n := range f.Nodes {
-		_, e = nr.Create(ctx, nodes.Node{ID: n.ID, Alias: n.Alias, Host: n.Host, SSHPort: 22, CredentialID: "binding-proof-credential"})
+		_, e = nr.Create(ctx, nodes.Node{ID: n.ID, Alias: n.Alias, Host: n.Host, SSHPort: n.SSHPort, CredentialID: n.CredentialRef})
 		must(e)
 		_, e = pr.PutNodeQuota(ctx, traffic.NodeQuotaPolicy{NodeID: n.ID, QuotaBytes: n.Quota, Mode: n.Mode})
 		must(e)
@@ -322,12 +386,18 @@ func main() {
 		must(e)
 		_, e = pr.PutClientPolicy(ctx, traffic.GlobalClientPolicy{ClientID: c.ID, QuotaBytes: c.Quota, Enabled: c.Enabled, ExpiresAt: c.ExpiresAt})
 		must(e)
-		// These prior history values are explicit setup, never claimed as traffic.
-		_, e = st.NewContributionRepository(db).IngestClientContributions(ctx, ct.TrafficContributionSnapshot{NodeID: c.History.NodeID, Source: c.History.Source, Clients: []ct.DirectionalTrafficObservation{{ScopeID: c.ID, UplinkTotal: c.History.Uplink, DownlinkTotal: c.History.Downlink, UpdatedAt: c.History.UpdatedAt}}})
+	}
+	// First ingest all four artificial Node-client contributions; only then set
+	// each independent global Client cycle. This path is not run in material work.
+	for _, contribution := range f.Contributions {
+		_, e = st.NewContributionRepository(db).IngestClientContributions(ctx, contribution)
 		must(e)
+	}
+	for _, c := range f.Clients {
 		_, e = db.Exec(`UPDATE client_traffic_usage SET cycle_uplink=?,cycle_downlink=? WHERE client_id=?`, c.History.CycleUplink, c.History.CycleDownlink, c.ID)
 		must(e)
 	}
+
 	for _, n := range f.Nodes {
 		if n.Document.SchemaVersion != drafts.DocumentSchemaVersion {
 			panic("complete explicit Draft required")
