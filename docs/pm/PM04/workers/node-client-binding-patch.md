@@ -1,6 +1,24 @@
 # 单节点既有 Client Binding 独立局部编辑 #2218
 
-> 最高 current（2026-11-02T04:13Z）：正式PM01a19a53已本人实际接管并通知唯一W，原scope未扩。原c691074c image/source已fresh，A真实私有PID/cgroup/systemd及严格pin Root SSH成立；第一次原managed bootstrap在core-check exit23，原API-only配置引用geoip:private而安装目录缺geoip.dat。同固定archive已核有该文件，Agent/Core inactive、UDS absent，owner start_attempted=false；B/marker未建，未正常run。已到本任首重要反证，原错/控制/保全/三依据和最小解除交[本人checkpoint](/work/xui/.worktrees/pm04-binding-patch-2218/.local/binding-patch/pm3567-image-core-counterexample-checkpoint.md)，等待当前SUP当turn有据新有限段或唯一交权；不自动再bootstrap/normal7/Cobalt。
+> 最高 current（2026-11-02T04:29Z）：新稳定SUP01a19a7e已实际接管，沿sup3574-a-original-owner-once授同PM01a19a53一个A-only有限段。原3574反证/7f09261d、原PM-W/assigned/branch/Sol-max never-full保持；本段只fresh原A失败owner/无在途和原retry合同，相符才从同固定zip供既有geoip.dat，沿显式retry_of执行一次原owner资格接续。尚未作本段VM业务动作；A首实质结果或首重要反证即交当前SUP，不建B/marker、不派三proof/normal7/Cobalt。
+
+## PM3574 A原owner单次资格接续（2026-11-02）
+
+当前直属SUP是实际换绑后的 `01a19a7e-87ee-7d03-9068-0357cf16a5fa`。其本次原指令已实际发送到同PM本turn `01a19a84-ef3f-7873-a442-1538ecd10c34`；本人fresh assigned/branch/7f09261d clean、Sol-max/inProgress/error=null，未重建PM/W或重startup。已读原3574失败owner和本次三字段全文，与完整#2218适配：只环境既有geoip.dat/一次原owner资格，保持完整Binding目标和全部原件。原BeginBootstrap完整函数、停服/原state分支、CLI原入口已实际读，且ownership/main源码与封存CLI be66e810源逐byte一致；snapshot实际入口为`xnode snapshot --json`，health为`xnode agent health --json`。
+
+三字段逐值取 [sup3574-pm-a-owner-interval.json](/work/xui/.local/supervisor-binding-partial-20261101/sup3574-pm-a-owner-interval.json)：
+
+```json
+{
+  "scope": "同一PM04-2218/01a19a53、原assigned/branch、Sol-max never-full接续3574。完整#2218目标保持。先fresh新A的当前控制/原失败owner及原BeginBootstrap完整retry_of合同；原TaskID pm04-2218-qualification-3564-a、NodeID pm04-2218-qual-a、PlanID和owner、state_initialized=true/start_attempted=false逐项相符且无在途时，从同原固定official zip取已核geoip.dat仅供新A实际路径，保rule/binary/API-only对象/image/失败根/DB/inode与原owner。经显式retry_of沿原owner只执行一次A资格接续，取得真实CLI-UDS-Agent target/snapshot结果，先交首实质结果或首重要反证。",
+  "end_condition": "A原owner这一次显式资格接续的首实质结果及真实控制/未证/最小后续，或最早retry_of/owner/资产/provider/保全/合同重要反证，交当前SUP当turn有据明确下一有限B首次资格/marker/完整14来源区间或唯一交权。A首结果即到界；不自动第二次A接续、不建B或marker、不改三proof或派W新段、不normal7/Cobalt/完整Binding run。完整两Node/两P0/F11-F12/独立Review/PM最终merge/W验收目标保持。",
+  "review_triggers": "retry_of/TaskID/NodeID/PlanID/原owner/start_attempted或无在途条件不符；需改变原API对象/rule/binary/旧image/DB/inode或生产Node/Compiler/traffic/schema/deps/framework；旧服务/五旧容器/daemon/hostroot/VM22-DD/sealed或原件覆盖，私key/provider/单写者冲突，实际model/cwd/上下文不可靠或准备明显增长。154 source已过2026-11-01T16:00Z，不新source-run；同Task资格key仅PM继承保护，SUP/W不读私值；全部旧新roots/refs/bundles/DB-key/input-expected/seals/setup/八oracle/SSHkeys原址原owner，Git禁维护/fetch禁prune。"
+}
+```
+
+本次三依据：本人3574刚核的unit/namespace/pin、同archive资产与原owner直接耦合，这次单次retry无需重建Root/private材料或旧矩阵；实际配置/assigned/原Task和W安全边界对齐，原命令已结束，原错误与已证/未证有源，当前不足只由fresh A门核而非重验image/RootSSH；收益仅到A这一次结果或首owner/资产/保全/合同重要反证，届时交新SUP重新定下一有限段，不自动B/marker/W材料或第二A。
+
+执行入口只原A root@10.1.2.3:43121、原Task known-host pin和同PM原资格key，不改trust/provider或公开私值。先核actual owner `task_id=pm04-2218-qualification-3564-a`、NodeID pm04-2218-qual-a、PlanID a087d5e2…及state_initialized=true/start_attempted=false，原文件与DB inode/owner、服务/锁无在途；原tuple或条件不符直接交值关系。只新增显式`retry_of`指向原TaskID的新请求原件，其余input/原API-only raw对象保持，原首request不改、不借新Task绕guard。条件成立才供原zip既有geoip.dat至原缺失路径，17,683,114B/SHA cdf411fce977a1f48adb6a3b224e3e2bd7eccfcd4d6e2e30c6dc443f1a0e8e52；不改rule/binary/image/失败根/DB。原provider只一次接续，保原stdout/stderr，实际CLI→UDS→Agent目标/原snapshot；空业务unavailable按真实合同记录。原W/原Cobalt/五旧容器/VM22/154不触，本段新源仅 `.local/binding-patch/pm3574-a-owner-once/`。
 
 ## PM3567 首真实资格重要反证（2026-11-02T04:13Z）
 

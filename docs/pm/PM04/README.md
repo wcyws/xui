@@ -106,7 +106,7 @@
 
 ## 当前状态
 
-[#2218 单节点既有 Binding 局部编辑](workers/node-client-binding-patch.md)仍未delivered/accepted。正式PM01a19a53已本人换绑/旧归档complete，原SUP/assigned/branch/Sol-max never-full/唯一W保持。原image/source及A私有PID-cgroup/systemd/严格pin RootSSH已实证，第一次原managed bootstrap因geoip:private所需geoip.dat未安装在core-check exit23；同固定zip含数据，原失败owner/DB留存、Agent/Core inactive/UDS absent，B/marker/正常链未建或未证。已交[首资格重要反证](workers/node-client-binding-patch.md#pm3567-首真实资格重要反证2026-11-02t0413z)及三依据/最小解除给当前SUP决定下一有限段或唯一交权，不自动再次bootstrap/normal7/Cobalt。五旧容器各实际字段相符、原字节比较错误与补证保留，VM22/154/所有sealed原址原owner；完整14新业务来源未完成，完整Review/PMmerge/W验收保持。
+[#2218 单节点既有 Binding 局部编辑](workers/node-client-binding-patch.md)仍未delivered/accepted。新SUP01a19a7e实际换绑后，向同一PM01a19a53授[A原owner单次资格接续](workers/node-client-binding-patch.md#pm3574-a原owner单次资格接续2026-11-02)；原assigned/branch/Sol-max never-full/唯一W保持，无重复startup或新Role。原3574已证unit/私有namespace/RootSSH及首次core-check缺geoip.dat反证按版保留，本段只fresh原owner与无在途，相符后同zip供数据/显式retry_of一次A资格。A首结果或首重要反证即到界，不建B/marker、不派三proof或normal7/Cobalt，原全部sealed/旧服务/DB保全；两Node/完整14/正常Binding/F11-F12/独立Review/PMmerge/W验收仍未完。
 
 [#1852 指定 Node 解除 Client Binding](workers/client-unassign-workspace.md#pm独立验收与交付)接通完整 `/clients` 实际Client/Node确认→单条精确持久DELETE→真实单Node report及同库重开→原Compiler仅该Node排除→原显式Push移除远端。全局身份/凭据、其他关联、Draft/version/applied、A/B/资格与全部账本历史保持，disabled/空Binding可解除，无自动SSH/F12/Task/Push。PM独立正常嵌入SPA/SQLite与两真实官方Core已验取消零请求、实际SQL500保输入、14表只少目标Binding、重开、Push前可用后拒绝且另一Node同身份/目标其他Client可用；隔离服务管理与预备输入见任务。唯一正式Worker Sol/high自然交付，PM独占集成/验收/合并/收口；具体启动、唯一PR与Role/resource终态取 [Issue1852](https://github.com/wcyws/xui/issues/1852) / [tracking830](https://github.com/wcyws/xui/issues/830)。不计完整C29-F08或partial。
 
