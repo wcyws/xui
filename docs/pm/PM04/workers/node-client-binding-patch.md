@@ -1,6 +1,29 @@
 # 单节点既有 Client Binding 独立局部编辑 #2218
 
-> 最高 current（2026-11-02，SUP3593单辅助来源首版本到界）：原W一次另址aux3593-v1/new expected SHA17a9115d，仅initial.other_node_target_available [raw,hy2]→[raw]；PM亲核只有13byte移除，其余整expected/input/source/旧seal/12 full14/member/stageavailability/身份额度/4a93三proof原字节保持。新source-index efec8696/seal be753e44/未来consumer第三实参选新expected精确一致，辅助本身不被runner消费；模板未执行，未建normal root/bins/DB。原W01a19b3c已自然completed/error=null/idle/needs_decision、detached4a93 clean/无handoff，只PM独管；本段无SSH/key/marker GET/owner准备/seed/Controller-Compile-Push/P0/normal7/Cobalt。原三依据到此首结果闭合，交当前SUP01a19ab2有据下一有限段或同Task交权，不自动扩段/集成；旧seal错误历史保全，完整#2218未交付验收。
+> 最高 current（2026-11-02，SUP3600一次真实owner准备）：稳定SUP已实际换绑01a19b50-b683-71d1-aa68-d17266d742c5，PM01a19a53与唯一W原对象/assigned/模型和控制保持。本人已核3600三字段适配原完整#2218，进入既有A/B canonical mapped/TLS及W独立ControllerDB/normal入口的一次真实准备；fresh owner/FD/DB/marker与写入互斥尚待，W尚未grant，正常Controller/browser/Compile/Push/P0/normal run均0。首准备结果或第一重要反证即交当前SUP有据下一有限段或同Task交权，不自动第二准备/修正或正常运行。
+
+## PM3600 一次真实canonical owner准备有限段（2026-11-02）
+
+本段直接决定及三字段逐值取 [sup3600-pm-owner-preparation-interval.json](/work/xui/.local/supervisor-binding-partial-20261101/sup3600-pm-owner-preparation-interval.json)。SUP实际finish原收据为同根sup3600-finish-handoff-result.json：新稳定01a19b50、旧任最新01a19b5f completed/null、archive complete；不可把sup3598-next-result的不可变创建stage当作当前绑定。本人fresh原PM01a19a53/Sol-max/assigned/inProgress-null、paused0/handoffnull，原W01a19b3c completed/null/idle/Sol-high/assigned/detached4a93 clean、paused0/handoffnull。ack3602只是理解安排，不是准备或产品完成。
+
+```json
+{
+  "scope": "同一PM04-2218/01a19a53、原assigned/branch、Sol-max never/full，完整#2218保持。由PM管理原唯一W，实际消费已审4a93三proof、W原input2b14与新expected17a9115d/12完整14、既有A/B canonical/原GUA marker和W自有key，完成一次有限canonical mapped/TLS及W独立ControllerDB与正常入口准备。PM先fresh原owner/无在途，明确唯一分时写者；原W承担原三proof消费和自身新root/bin/codec/DB的必要准备，PM亲审本次来源与实际before/after/退出。只从既有源消费，不重选环境或业务值。可精确集成已经亲审4a93三proof到PM原branch，保原27+13候选，不修改生产Node/Compiler/traffic/schema/deps/framework。",
+  "end_condition": "交首个实质可执行owner准备checkpoint：真实mapped/TLS/独立ControllerDB已准备、精确版本与normal入口可执行依据、原owner/服务/历史保全及无在途；或最早mapped-history/TLS/provider/来源/ownership/合同重要反证并交原错、实际已发生/未发生、owner和最小解除。此段明确不启动正常Controller/browser/Compile/Push/P0/normal run，不自动第二准备尝试/修改预期或三proof代码。首结果由SUP当turn有据明确下一有限normal区间或同Task交权；完整产品/PM不同输入亲验/正式Review/PMmerge/W验收保持未完。",
+  "review_triggers": "实际A/B owner/DB/history/原marker/key-pin变化或冲突；原mapped会降低/清零lifetime-cycle、既有mapped需覆盖、raw/boot/time需改；TLS路径/来源/证书匹配或正常入口与原sealed不符；需新业务值、改完整14/原input/expected/source/seal或4a93代码；请求unknown/第一次重要失败、材料准备或返修增长、模型cwd/context不可靠。禁止再次bootstrap/init/rebind、复制旧Node/ControllerDB、停现Agent/Core/marker或重造环境；所有旧新原件及五旧容器/daemon/hostroot/VM22-DD/Cobalt保全，154截止不延长不新source-run，SUP不读W源码/native或PM-W私值，Git禁维护/fetch禁prune。"
+}
+```
+
+续任三依据：下一准备直接消费刚亲审且未变的A/B独立owner、W独立source与4a93入口，分时写入判断耦合原mapped/raw保全和空source，立即换任将重复必要来源/单写者理解；当前实际PM/W配置、原assigned/HEAD和新SUP换绑已核，来源与管理已证/业务未证准确，旧normal6/Cobalt及封存保持，本人未登记交接，只定向补实际SQLite/Agent写入条件；收益仅到3600首真实准备结果或第一owner/mapped/TLS/来源/合同重要反证，失效即交回，不滚动到normal或第二准备/修正。
+
+### 本次一次准备计划与唯一分时写者
+
+1. PM先沿原wcyws受信管理通道fresh原A/B owner、实际namespace/Agent FD/UDS/DB与原marker/key-pin、无在途和真实mapped before。只取必要当前状态，不重验旧image/SSH/整机矩阵；原Agent/Core/marker持续运行。原SQLite WAL/事务提供互斥写入，实际空running source在reconcile进入collector前返回；须以当前DB/source和一次无数据改动的writer-lock/rollback核条件，不能仅凭声明授写。
+2. 条件成立后，PM持久保存精确准备计划与窗口grant，由原W唯一分时写者消费4a93三proof、原input2b14/new expected17a9115d、自己的已存key/codec/TLS私料及新受限local root/bin/独立ControllerDB。PM保管目标但该窗口不并发远端操作；W各请求和连接结束、实际结果交回后PM再核终态。不存在条件则首反证交SUP，不停Agent/Core/marker或再次init/bootstrap绕开。
+3. 新ControllerDB只从W原独立input准备四贡献后global cycle；正常入口第三实参选新expected，第二仍原input，source/seal只provenance。Node只原mapped脚本的指定aggregate UPDATE/新mapped INSERT，先保完整真实before，不降低/清零lifetime-cycle、不改原raw/boot/time/既有mapped。原A必要TLS消费到原参数精确路径，W只用自己key，PM不借其SSH/TLS/codec私值，B保持RAW-only。
+4. 本段仅一次实际准备及必要local入口编译/静态解析，PM亲审真实before-after、TLS公开匹配/路径/身份、ControllerDB全库准备与原owner/服务/marker/无在途。原threeproof4a93字节、输入/全14/旧新封存全部保持。任何第一重要失败/unknown保真实次数/已发生写入和原stdout-stderr，不自动第二准备/改代码或预期。正常Controller/browser/Compile/Push/P0/normal run为0；完整#2218、PM不同输入亲跑、正式Review、PMmerge/W验收未完。
+
+> PM3593 到界 current（历史）（2026-11-02，SUP3593单辅助来源首版本到界）：原W一次另址aux3593-v1/new expected SHA17a9115d，仅initial.other_node_target_available [raw,hy2]→[raw]；PM亲核只有13byte移除，其余整expected/input/source/旧seal/12 full14/member/stageavailability/身份额度/4a93三proof原字节保持。新source-index efec8696/seal be753e44/未来consumer第三实参选新expected精确一致，辅助本身不被runner消费；模板未执行，未建normal root/bins/DB。原W01a19b3c已自然completed/error=null/idle/needs_decision、detached4a93 clean/无handoff，只PM独管；本段无SSH/key/marker GET/owner准备/seed/Controller-Compile-Push/P0/normal7/Cobalt。原三依据到此首结果闭合，交当前SUP01a19ab2有据下一有限段或同Task交权，不自动扩段/集成；旧seal错误历史保全，完整#2218未交付验收。
 
 ## PM3593 单辅助来源版本补正有限段（2026-11-02）
 
