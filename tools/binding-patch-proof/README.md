@@ -15,7 +15,8 @@ the PM for resource coordination; do not claim that control as another Agent.
 Each owner chooses/seals their input, expectations and persistent strict-base64 encoding of a 32-byte
 codec key before running, with their own DB and absent remote child root.
 Keep every old successful/failed root, input, expected, seal, key and before
-image. The runner only snapshots an already prepared root; it does not seed.
+image. The runner snapshots an already prepared Controller DB; it does not
+seed that DB. Declared Node-local preparation follows the normal CLI init.
 The PM uses its existing prepared DB/key/input/expectations without preparing
 it again. The Worker consumes only its own same-Role sources.
 
