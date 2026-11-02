@@ -1,6 +1,6 @@
 # 单节点既有 Client Binding 独立局部编辑 #2218
 
-> 最高 current（2026-11-02，SUP3593单辅助来源新版本有限段）：SUP已完整核3593首材料/版本b042dd55 clean，明确继续同PM/唯一W只一次另址修订expected.initial.other_node_target_available为[raw]，来源是已经相符的B RAW-only输入/Binding及12份full14/member/stage availability；不新增B HY2。原expected/source/seal/输入和4a93三proof字节保持，未来consumer expected/source选择新版本要明确。本人fresh PM01a19a53/Sol-max/assigned/branch clean、原W01a196d6/Sol-high/detached4a93 clean最新01a19b06 completed/null/idle/paused0/handoffnull，未重建/交接；先记本段三字段/三依据，再只PM一次派原W。当前无SSH/key/marker GET/实际owner准备/seed/正常Controller-Compile-Push/P0；本次新版本首结果或额外反证交SUP，完整#2218未交付验收。
+> 最高 current（2026-11-02，SUP3593单辅助来源首版本到界）：原W一次另址aux3593-v1/new expected SHA17a9115d，仅initial.other_node_target_available [raw,hy2]→[raw]；PM亲核只有13byte移除，其余整expected/input/source/旧seal/12 full14/member/stageavailability/身份额度/4a93三proof原字节保持。新source-index efec8696/seal be753e44/未来consumer第三实参选新expected精确一致，辅助本身不被runner消费；模板未执行，未建normal root/bins/DB。原W01a19b3c已自然completed/error=null/idle/needs_decision、detached4a93 clean/无handoff，只PM独管；本段无SSH/key/marker GET/owner准备/seed/Controller-Compile-Push/P0/normal7/Cobalt。原三依据到此首结果闭合，交当前SUP01a19ab2有据下一有限段或同Task交权，不自动扩段/集成；旧seal错误历史保全，完整#2218未交付验收。
 
 ## PM3593 单辅助来源版本补正有限段（2026-11-02）
 
@@ -21,6 +21,18 @@
 只原W在自己的新受限目录另址expected，把initial.other_node_target_available从[raw,hy2]改[raw]，保旧expected/source/seal及原input/12份full14/members/stageavailability/身份额度/三proof4a93字节；新source index/seal精确引用一处差量和既有B源，不从输出造期望、不重做131项。未来run.mjs仍按命令行第三实参expectedArg读取全版本，选版材料要明确原input引用/新expected/新source+seal，未消费辅助字段不虚构调用边。本段不实际执行该consumer，不改三proof、不借PM/SUP代改W资料。
 
 PM亲核旧→新唯一数据及字节差量、旧封存完整保全、B真实声明和完整14未改、原consumer实际argv选择关系，给精确版本/首checkpoint交当前SUP。任何额外不一致先交第一反证，不自动第二修正/集成/owner准备/seed/Controller/Compile/Push/P0或新SSH/marker GET/key操作。原2连接4CLI只复用；A/B Agent/Core/marker继续PM独管，原keys/pins/所有旧新原件/五旧容器/VM22-DD/154过期源/Cobalt保全，40候选和完整正常链/独立Review/PMmerge/W验收责任保持。
+
+### PM3593 首单辅助版本亲审与到界结果
+
+原一次W指令pm3593-one-aux-source-version实际接续turn01a19b3c，回执3595、首decision3596。原请求state=started、对应result completed/generation_count=1，均原址保留；新版本W04-2218-expected-aux3593-v1在原W自己的0700根、0600文件，非Role/fixture/key重建。原expected SHA233f68de不改，new expected SHA17a9115d4384e1d88ed3d707526a8e6a8fb86e54a7ac475e45b333c1169e2153另址；PM实际解析及byte equation确认唯一数组[raw,hy2]→[raw]只删除13bytes、其余整版expected原字节相同，原input/source/旧seal/12全14/member/stageavailability/身份额度/三proof4a93全保持，不把旧矛盾seal判PASS。
+
+新source-index SHAefec86969c85d29bbb4f3c4427e67e5e4c9057ff1eed5c2ac45bebb702d8e169/seal SHAbe753e442de0198067d5e1849513ac3ac0c1a4cd60d00bd581b1a34ee2375d48精确继承原input/完整source/旧seal并引用新expected，仅一项定源于原B声明RAW-only typed Draft/两Binding和原availability；不是当前API-only live业务或Compiler输出。future原runner第三实参expectedArg明确指new expected，第二实参原input，新source/seal是来源引用，辅助字段不被runner消费，不虚构调用边；template未执行，normal root/bin/ControllerDB仍未建。只18项必要版本/唯一差量/引用/hash/parse核对，不复跑131/147/旧矩阵。
+
+07:57:22Z fresh原W01a19b3c completed/error=null/idle、Sol-high/assigned/detached4a93 clean、needs_decision/paused0/handoffnull，fullqueue未暴露不冒空。本段无tracked/Git/新SSH/marker GET/key/TLS/codec/端口/服务/DB准备seed/Controller/Compile/Push/P0/normal7/Cobalt；原2连接4CLI仅复用，A/B Agent/Core/marker由PM单写保管，PM assigned未集成4a93。PM自己的input/七14/envelope及所有旧新原件保持。
+
+本次三依据收益（一个已有来源辅助字段到另版）已完成，可靠原model/cwd/HEAD/owner及来源/管理已证/业务未证准确；收益只到这一次首结果，不延伸实际owner准备/正常run或恢复。新版补项与未来选版静态可审，无额外反证，但完整正常Binding两P0/另一Node/身份、F11-F12/全库/真SQL500后链、PM独立不同输入亲跑、正式Review/PMmerge/W验收未完。原DTO错/旧seal矛盾/normal6/Cobalt/919/失败成功根保原；下一真正canonical mapped/TLS/独立ControllerDB owner准备尚未证，本段只保原来源与单写者，不设计第二环境。向当前SUP当turn交首结果和最小下一有源判断，由其有限接续或唯一同Task交权，不等用户重派/自动第二修正或集成。
+
+精确新版/原错/已证未证/owner/三依据和下一边界见[首单辅助版本checkpoint](/work/xui/.worktrees/pm04-binding-patch-2218/.local/binding-patch/pm3593-one-aux-source-version/one-aux-version-checkpoint.md)、[原consumer future选版](/work/xui/.worktrees/pm04-binding-patch-2218/.local/binding-patch/pm3593-one-aux-source-version/consumer-version-checkpoint.md)、[PM必要版本亲审](/work/xui/.worktrees/pm04-binding-patch-2218/.local/binding-patch/pm3593-one-aux-source-version/PM-single-aux-version-review.json)及本段版本收据。所有旧新roots/refs/bundles/DB-key/input-expected/seals/setup/八oracle/SSHkeys、五旧容器/daemon/hostroot/VM22-DD/154过期源/Cobalt原址原owner，40候选不扩，150tests/三场景不复跑，Git禁维护/fetch禁prune。
 
 ## PM3585 原三proof与独立凭据消费有限段（2026-11-02）
 
