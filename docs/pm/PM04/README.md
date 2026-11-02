@@ -106,7 +106,7 @@
 
 ## 当前状态
 
-[#2218 单节点既有 Binding 局部编辑](workers/node-client-binding-patch.md)未delivered/accepted。实际SUP01a19ab2授同PM01a19a53的来源段已交[首实质checkpoint](workers/node-client-binding-patch.md#pm3580-来源首实质checkpoint2026-11-02)：A原GUA marker一次建立/A-B各一direct GET均200/35B；原owner/命令结束和空业务边界保持。PM新私有input/七full14/1851嵌套来源封存，原Cobalt/8cacf992/150tests三场景按版保全；静态三proof的SSH22/固定154-expiry/单target/duplicate repair与W独立凭据消费缺项明确。源收益到界交当前SUP当turn有限材料接续或唯一原同任务交权；本段不派W/正常run/再bootstrap。完整两P0/两Node/身份/F11-F12/全库及独立Review/PMmerge/W验收保持未完，原assigned/branch/Sol-max never-full/唯一W/40路径及全部原件原址原owner。
+[#2218 单节点既有 Binding 局部编辑](workers/node-client-binding-patch.md)未delivered/accepted。实际SUP01a19ab2已核3585来源与416213b1 clean，授同PM01a19a53[原三proof材料/独立凭据消费有限段](workers/node-client-binding-patch.md#pm3585-原三proof与独立凭据消费有限段2026-11-02)。原W fresh仍01a196d6/Sol-high/原assigned/detached3c33f583 clean、最新completed/null/idle、无pause/handoff，仅PM管理。只原三文件和W不同私有输入/本Task自有key；PM在新A/B仅追加其pubkey，原PMkey/pin保持，分时W各一次正常CLI health/snapshot只读。PM自己封存14只静态normal-envelope，亲审首材料结果后交SUP；无seed/正常Controller-Compile-Push/P0/第二材料修正/再bootstrap。原marker/双owner服务、Cobalt/8c/150tests三场景/normal6及全部旧新原件保全，完整Binding/两P0/两Node/F11-F12/全库/Review/PMmerge/W验收未完。
 
 [#1852 指定 Node 解除 Client Binding](workers/client-unassign-workspace.md#pm独立验收与交付)接通完整 `/clients` 实际Client/Node确认→单条精确持久DELETE→真实单Node report及同库重开→原Compiler仅该Node排除→原显式Push移除远端。全局身份/凭据、其他关联、Draft/version/applied、A/B/资格与全部账本历史保持，disabled/空Binding可解除，无自动SSH/F12/Task/Push。PM独立正常嵌入SPA/SQLite与两真实官方Core已验取消零请求、实际SQL500保输入、14表只少目标Binding、重开、Push前可用后拒绝且另一Node同身份/目标其他Client可用；隔离服务管理与预备输入见任务。唯一正式Worker Sol/high自然交付，PM独占集成/验收/合并/收口；具体启动、唯一PR与Role/resource终态取 [Issue1852](https://github.com/wcyws/xui/issues/1852) / [tracking830](https://github.com/wcyws/xui/issues/830)。不计完整C29-F08或partial。
 

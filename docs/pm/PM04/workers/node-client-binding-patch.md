@@ -1,6 +1,28 @@
 # 单节点既有 Client Binding 独立局部编辑 #2218
 
-> 最高 current（2026-11-02，PM3580来源首checkpoint）：原marker仅A一次建立、A/B各一次直接GET原GUA URI均200/35B/原literal；原owner保持且命令/SSH结束。PM新独立input/七完整14及全部1851嵌套来源另址封存，原Cobalt/8cacf992/旧矩阵未改；三proof静态消费的SSH22/154-expiry/单target/重复数组repair及W独立凭据缺项已列清。来源首checkpoint到界，交实际SUP01a19ab2当turn明确下一有限材料段或唯一同任务交权；未授W材料或normal run，A/B不再bootstrap，完整Binding/Review/PMmerge/W验收未完。见[本段实际checkpoint](#pm3580-来源首实质checkpoint2026-11-02)。
+> 最高 current（2026-11-02，SUP3585三proof材料有限段）：来源decision3585已由实际SUP01a19ab2按四公开hash/416213b1 clean核清，明确同PM01a19a53有限续到原W三proof/自己不同输入及同Task凭据两canonical首次只读消费。原W fresh仍01a196d6/Sol-high、assigned不变、detached3c33f583 clean，最新01a19a67自然completed/error=null/idle、paused0/handoffnull；旧anomaly不冒当前失败。先原Task记本段三字段和三依据，再只PM派原W；只新A/B追加W本Task公钥、PM原资格key/pin保持，W依PM分时对两端各一次正常CLI health/snapshot只读。此段不seed/正常Controller-Compile-Push/两P0run/第二材料修正，首材料结果或重要反证到界交SUP；完整Binding/Review/PMmerge/W验收未完。
+
+## PM3585 原三proof与独立凭据消费有限段（2026-11-02）
+
+实际SUP01a19ab2已亲读3585两公开短件/版本与Task本段改动，核416213b1 clean；未读PM private或代管W。其sup3585-original-threeproof-materials把来源终点明确接到同一三文件consumer，不新增网络方案/产品行为。本人核三字段适配原唯一#2218完整结果，原PM/唯一W不重建、不重新startup。
+
+三字段逐值取[sup3585-pm-material-interval.json](/work/xui/.local/supervisor-binding-partial-20261101/sup3585-pm-material-interval.json)：
+
+```json
+{
+  "scope": "同一PM04-2218/01a19a53、原assigned/branch、Sol-max never/full接续3585，完整#2218目标保持。沿已证双canonical/原GUA marker和PM新独立封存，只由PM管理原唯一W修正README.md/prepare.go/run.mjs三proof的实际消费差异，并让W另址准备自己不同输入/完整14预期和同Task自有受保护凭据。PM单写Task/current并fresh两目标owner，只在新A/B配置W本Task公钥、保持原PMkey/pin；凭据必要消费仅按PM分时安排W对每目标各一次Root SSH正常CLI health/snapshot只读，不bootstrap/seed或改服务。PM亲审W材料与其来源、自己静态normal-envelope及退出/保全链，形成首实际材料checkpoint。",
+  "end_condition": "原W最小三proof修订及其独立输入/完整14来源可审，W同Task凭据到两原canonical的首次只读消费有实际结果，且PM亲审完整材料/调用与退出边界后交当前SUP首实质checkpoint；或首重要身份凭据/provider/owner/材料或合同反证即交原错/已证未证/最小解除。当前段不正常seed/Controller/Compile/Push/两P0业务run，不normal7/Cobalt、第二修正或自动扩段；完整独立Review/PM最终merge/W验收保持未完。",
+  "review_triggers": "W原对象/原请求或同Taskkey存在状态不明、需要借PM资格私key或别Rolekey/defaultidentity、改A/B原pin/owner或再次bootstrap、停重建Agent/Core/marker或copy DB/历史/B-control clone、旧154source/expiry/private-IP/routing冲突、原sealed/PM-W来源混用、修订超原三proof或40候选生产Node/Compiler/traffic/schema/deps/framework、需真正业务删除、验证准备变通用实验室、单写者/cwd/model/context失可靠。两VM必要技术owner先fresh自主；仅新A/B本Task public-key追加，原PMkey及全部旧新roots/refs/bundles/DB-key/input-expected/seals/setup/八oracle/SSHkeys原址原owner，Git禁维护/fetch禁prune。"
+}
+```
+
+本次三依据：已定双canonical/GUA/独立封存和三proof不兼容项立即交原W是直接consumer，换任会重复PM私值禁读/自己独立来源与现owner不可再init的必要判断；本人/原W实际配置/assigned/allowed paths及已证未证相符，来源v1/v2补正未改input/full14/seal或出业务，原W最新自然completed/idle不等于失败；收益只到首实际三proof/独立输入及W自己的两端凭据消费checkpoint，真seed/正常链/第二材料修正或任何承压/单写者/owner/来源反证即失效，不滚动到run。
+
+原W fresh：唯一01a196d6-8c0e-7882-85d1-ec50b9ec2d3f，Sol-high、原assigned、detached3c33f583c2df129b218a631972e67c13b8fc99ff clean，native最新01a19a67-aa03-7f43-a767-548aecbbc741 completed/error=null/idle，paused0/handoffnull。status未暴露fullqueue，本件不冒空队列；旧runtime-anomaly保留但不据其重复唤醒补旧报告/accept腾槽。只PM管理W，三proof仍原已核8c bytes。
+
+本段公开资源仅[canonical metadata](/work/xui/.worktrees/pm04-binding-patch-2218/.local/binding-patch/pm3585-threeproof-materials/canonical-resource-metadata.json)：原A/B Host10.1.2.3、SSH43121/43122、API43123/43124、独立server key/pin、NodeID/owner、UDS/FHS与原GUA URI，metadata不含PM业务input/expected/key值。先W核自己本Task新端点key原对象，确无才在其独立受限私有根一次生成并只交公钥/fingerprint；PM fresh新A/B原owner后仅追加该pubkey，原PMkey/pin/宿主/五旧服务保持。W必须等PM明确分时grant，以自己的key分别一次正常CLI health/snapshot只读，证明实际target；unknown/失败不第二尝试，W没有远端mutation/服务控制。
+
+W仅README.md/prepare.go/run.mjs三proof消费差异及自己不同input/full14/来源；PM私有normal-envelope只静态包装原封存14/members/availability，不能改值或从新输出造oracle。PM亲读改后三文件及完整W来源（不读/借W私key），核有限退出/保全和首次凭据结果，首材料checkpoint交SUP。本段所有旧新root/封存/人工旧历史保全，不seed任何Node/ControllerDB、不启动Controller/Compile/Push/P0、不停重建现Agent/Core/marker/再次bootstrap，154不新source-run；40候选/完整正常结果/Review/PMmerge/W验收保持。
 
 ## PM3580 公开marker与独立完整14来源有限段（2026-11-02）
 
