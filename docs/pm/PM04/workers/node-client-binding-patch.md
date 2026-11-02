@@ -1,6 +1,6 @@
 # 单节点既有 Client Binding 独立局部编辑 #2218
 
-> 最高 current（2026-11-02，SUP3600一次真实owner准备在途）：稳定SUP01a19b50、PM01a19a53与唯一W原身份/assigned/配置保持。08:55:30Z PM一次fresh的37项必要门槛成立：原A/B owner/DB/namespace/Agent FD-UDS/pins及A marker、GUA/五旧容器保持，两库running_config/current_traffic_policy各0、仅原Node行，WAL writer-lock各一次回滚且行不变。4a93三proof已精确集成95ac59f7，原生产源码与W无diff；唯一grant pm3600-one-canonical-owner-preparation已实际turn/start W01a19b7e，09:02:42Z Sol-high/原assigned/inProgress-null。PM全部管理连接已结束，窗口仅W写限定准备，实际mapped/TLS/ControllerDB结果尚待，正常Controller/browser/Compile/Push/P0/normal run均0。首结果/第一重要反证交当前SUP，不自动第二准备/修正或正常运行。
+> 最高 current（2026-11-02，SUP3600首真实owner准备已亲审到界）：W一次A/B原mapped脚本各1、A原TLS1、新独立ControllerDB seed1均实际完成；PM完整before-after/source/schema/全库values-types-BLOB亲核，原Node3aggregate+新A5/B4 mapped、原raw/boot/time/其他表保持。新DB27表/60schema/51行/238types/1BLOB，四贡献后global cycles符合原人工来源；原input2b14/new expected17a/12 full14/旧新seal/4a93原bytes保持。PM终态13gate全真，原owner/DB inode/namespace/Agent FD/pins、A marker源hash/PID保持，所有连接结束。W01a19b7e completed/null/idle、Sol-high/原assigned/detached4a93/paused0/handoffnull，fullqueue未暴露。正常Controller/browser/Compile/Push/P0/run均0，完整Binding未交付验收。本任准备亲审增长及开始重复复盘已核Root/授权/原件边界，原收益已闭合，按DELIVERY形成不可滚动续任的同Task交接决定，停新增业务/派工；仅精确发布当前包、原请求/控制及本人最新对应turn交权，SUP沿唯一新result落实可靠接续。
 
 ## PM3600 一次真实canonical owner准备有限段（2026-11-02）
 
@@ -24,6 +24,20 @@
 4. 本段仅一次实际准备及必要local入口编译/静态解析，PM亲审真实before-after、TLS公开匹配/路径/身份、ControllerDB全库准备与原owner/服务/marker/无在途。原threeproof4a93字节、输入/全14/旧新封存全部保持。任何第一重要失败/unknown保真实次数/已发生写入和原stdout-stderr，不自动第二准备/改代码或预期。正常Controller/browser/Compile/Push/P0/normal run为0；完整#2218、PM不同输入亲跑、正式Review、PMmerge/W验收未完。
 
 > PM3593 到界 current（历史）（2026-11-02，SUP3593单辅助来源首版本到界）：原W一次另址aux3593-v1/new expected SHA17a9115d，仅initial.other_node_target_available [raw,hy2]→[raw]；PM亲核只有13byte移除，其余整expected/input/source/旧seal/12 full14/member/stageavailability/身份额度/4a93三proof原字节保持。新source-index efec8696/seal be753e44/未来consumer第三实参选新expected精确一致，辅助本身不被runner消费；模板未执行，未建normal root/bins/DB。原W01a19b3c已自然completed/error=null/idle/needs_decision、detached4a93 clean/无handoff，只PM独管；本段无SSH/key/marker GET/owner准备/seed/Controller-Compile-Push/P0/normal7/Cobalt。原三依据到此首结果闭合，交当前SUP01a19ab2有据下一有限段或同Task交权，不自动扩段/集成；旧seal错误历史保全，完整#2218未交付验收。
+
+### PM3600 首owner准备亲审与交回
+
+本次原唯一W start01a19b7e、decision3604；新root `w3600-canonical-owner-preparation` 请求/result各一次，原script A/B各1、A TLS1、新独立ControllerDB seed1、normal0。PM实际亲读其公开short/result/closure/source及受限prepare-canonical-once.py、全Node before-after/ControllerDB fullsnapshot/source；未读W SSH/TLS/codec私key或解密credential BLOB。全部6 Node表/原schema与各row/type保持，仅3aggregate UPDATE及新5/4 mapped9字段与input逐值相符，单次stdin SHA/命令exit0有真收据。Controller物理DB全部27表/60schema对象/51行/238types/1BLOB与snapshot/source相符，四贡献方向/source/time/history、水位/lifetime、后置独立global cycles、原DTO policy_enabled/身份/四Binding/typed Draft相符，不拿seed当F11-F12。
+
+三proof原4a93精确集成95ac59f7/实际三hash保持，生产源码与W无diff，150tests/三场景不重跑；normal入口已建bin/own DB/config/browser/official26.7.28，future argv第2原input2b14、第3new expected17a，未执行。Go build metadata真实stamp仍shared main be66；原值保留，PM只读objdump新增mapped与Binding updater函数实际源路径均W assigned，以4a93 clean/source manifest和artifact hashes作来源依据，不改stamp或重复build。
+
+W三个只读checker原错（Git marker资产分类/history固定9纳秒/input policy_enabled字段）及源码补正均保原；无第二准备/数据或预期改。PM自己metadata-reader的列表shape错误和schema SQL str/null对Go sql.NullString投影误比均保原首次错误/false审，在原snapshot provider逐项完整补解释，无schema/DB/输入/source改动。原67check中66项已真+独立全部60schema含SQL/null有效位真；不把原false审覆盖成未发生或把这些原错指成生产故障。
+
+PM原受信管理通道终态一次13gate全真，原A/B Task-Plan-flags/DB inode/config/PID/boot/namespace/Agent FD-UDS/pins/公钥授权、当前counter全cells等于关闭W终态，empty running/current-policy保持。A原marker file hash/PID与TLS公开源/私key保护文件meta保持，B无TLS/HY2/marker新增；无新GET/数据write/服务控制，所有PM/W命令连接结束，原A/B/marker归PM保管。VM3原image/root/五旧容器/daemon/hostroot、VM22-DD/154过期/Cobalt/所有旧新roots与原件保留。完整正常SPA Save→新PID/key六字段→全14/显式Push/applied/fullreceipt/两P0/另一Node/身份/F11-F12/全库/SQL500后链、PM不同input亲跑/正式Review/PMmerge/W验收仍未完。
+
+本段三依据到界：准备→实际owner消费连续性已落实并可交清，当前配置/owner/已证未证对齐；但本次亲审增长为多项schema/time/DTO投影补读，本人在等待/审查中开始反复复盘已核Root/授权/保全，当前准确记录不单独证明能可靠续任新Controller即时poll/真实F11-F12与P0多阶段判读。收益只到首准备结果已闭合，不靠目标未完或原错解释完成再滚入normal。按DELIVERY决定同Task安全交接，保到实际换绑；只精确发布当前包、已发请求/安全控制及本人最新对应turn，不再业务派工/normal/第二准备。由当前SUP独立核本包并沿原创建权安排唯一正式非fork同Task PM，不重建W/Role/能力，不借3567/3539旧release，普通ack或归档尾项不阻有权接续。
+
+当前唯一入口：assigned `.local/binding-patch/pm3600-owner-preparation-handover.md` 与同root两个公开短件/版本收据。独立续任从已prepared W DB/canonical/marker及原input2b14/new17a消费开始，禁止重新seed/init/bootstrap/rebind/停远端/复制旧DB/改原sealed；首次normal须当前SUP新有限段，退出仅本run local Controller/browser/clients/forwards、applied归PM保管、恢复另授。PM自己的七14/envelope/Cobalt仍不变，不借W oracle/key或非零历史。登记与唯一新request/result/最新对应turn release事实按本包原结果补齐，不先宣已换绑。
 
 ## PM3593 单辅助来源版本补正有限段（2026-11-02）
 
