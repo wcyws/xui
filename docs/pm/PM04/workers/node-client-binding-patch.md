@@ -1,6 +1,26 @@
 # 单节点既有 Client Binding 独立局部编辑 #2218
 
-> 最高 current（2026-11-02，SUP3585首材料/来源反证到界）：原W三proof首commit4a93a68e clean，PM完整亲审三文件与独立完整input/12份full14/source。W自己的Task key已由PM仅追加pub到新A/B，各一次Root SSH/health-snapshot共2连接4CLI exit0，连接关闭；API-only unavailable不冒P0/F11/F12。首sealed辅助expected仍写B raw+hy2，与实际声明B RAW-only相矛盾，runner未消费，整expected不判PASS，原seal/原错保留。W当前01a19b06 completed/error=null/idle/needs_decision，仍唯一PM01a19a53独管；原A/B/marker由PM保管，无seed/正常Controller-Compile-Push/两P0run/第二材料修正。原三字段/三依据本次已到界，交实际SUP01a19ab2有据下一有限段或唯一同任务交权；完整Binding/Review/PMmerge/W验收未完。
+> 最高 current（2026-11-02，SUP3593单辅助来源新版本有限段）：SUP已完整核3593首材料/版本b042dd55 clean，明确继续同PM/唯一W只一次另址修订expected.initial.other_node_target_available为[raw]，来源是已经相符的B RAW-only输入/Binding及12份full14/member/stage availability；不新增B HY2。原expected/source/seal/输入和4a93三proof字节保持，未来consumer expected/source选择新版本要明确。本人fresh PM01a19a53/Sol-max/assigned/branch clean、原W01a196d6/Sol-high/detached4a93 clean最新01a19b06 completed/null/idle/paused0/handoffnull，未重建/交接；先记本段三字段/三依据，再只PM一次派原W。当前无SSH/key/marker GET/实际owner准备/seed/正常Controller-Compile-Push/P0；本次新版本首结果或额外反证交SUP，完整#2218未交付验收。
+
+## PM3593 单辅助来源版本补正有限段（2026-11-02）
+
+已完整读实际SUP01a19ab2唯一sup3593-one-aux-source-version和物理三字段，适配唯一#2218完整结果；不沿旧3585区间自动修正。当前实际PMturn01a19b36、Sol-max/inProgress/error=null/原assigned及branch b042dd55 clean，paused0/handoffnull；原W最新01a19b06 completed/error=null/idle/needs_decision、原assigned/Sol-high/detached4a93 clean，未登记交接；fullqueue未由status暴露不冒空。本次原startup/完整产品合同及刚亲审来源消费链未变复用，不重验Root/image/旧矩阵。
+
+三字段逐值取[sup3593-pm-source-fix-interval.json](/work/xui/.local/supervisor-binding-partial-20261101/sup3593-pm-source-fix-interval.json)：
+
+```json
+{
+  "scope": "同一PM04-2218/01a19a53、原assigned/branch/Sol-max never/full承接3593，只管理原W进行一次已证辅助预期来源补正。以实际B RAW-only输入/Binding及12份full14/member/stageavailability为来源，另址新版本仅修订expected.initial.other_node_target_available为[raw]，保旧expected/source/seal及输入/完整14原字节；相应新来源索引和seal准确引用新版本，PM亲核单项差异和原consumer实际选版。三proof4a93代码保持，不实际准备/seed或正常run。",
+  "end_condition": "原W一次另有源版本补正的首实质结果经PM亲审，单辅助字段差量/来源/新旧版本/实际consumer一致且未改原input/full14/member/stageavailability，或首额外来源/版本/范围反证，交当前SUP原错和最小后续；不自动第二修正/集成争议代码/owner准备/seed/Controller/Compile/Push/P0或新SSH。",
+  "review_triggers": "需要改B拓扑/input/全14/member/逐stageavailability、修改或覆盖旧seal/根、运行产品输出造预期、三proof代码额外差异、下一rawfullqueue/owner/模型cwd异常或任何context不可靠。W由PM独管，PM/SUP均不读W私key、W不读PM private；已证2连接4CLI不重跑，新旧key/pin和五旧容器/VM22/Cobalt/154过期源全部保全，40候选保持，Git禁维护/fetch禁prune。"
+}
+```
+
+续任三依据：一个未被runner消费的辅助字段已唯一定位，B RAW-only/Binding/12全14/member/availability已相符，直接另版落实原声明避免交权重选B拓扑；本人/SUP刚核材料/版本及原PM-W实际身份/模型/assigned/控制，原seal/DTO原错/两连接关闭和业务未证准确，身份独立但额度同值不虚称全不同；收益仅到这一新版本首结果或首额外反证，不延伸input/full14/代码/B拓扑更改、真实owner准备/正常run或恢复。
+
+只原W在自己的新受限目录另址expected，把initial.other_node_target_available从[raw,hy2]改[raw]，保旧expected/source/seal及原input/12份full14/members/stageavailability/身份额度/三proof4a93字节；新source index/seal精确引用一处差量和既有B源，不从输出造期望、不重做131项。未来run.mjs仍按命令行第三实参expectedArg读取全版本，选版材料要明确原input引用/新expected/新source+seal，未消费辅助字段不虚构调用边。本段不实际执行该consumer，不改三proof、不借PM/SUP代改W资料。
+
+PM亲核旧→新唯一数据及字节差量、旧封存完整保全、B真实声明和完整14未改、原consumer实际argv选择关系，给精确版本/首checkpoint交当前SUP。任何额外不一致先交第一反证，不自动第二修正/集成/owner准备/seed/Controller/Compile/Push/P0或新SSH/marker GET/key操作。原2连接4CLI只复用；A/B Agent/Core/marker继续PM独管，原keys/pins/所有旧新原件/五旧容器/VM22-DD/154过期源/Cobalt保全，40候选和完整正常链/独立Review/PMmerge/W验收责任保持。
 
 ## PM3585 原三proof与独立凭据消费有限段（2026-11-02）
 
