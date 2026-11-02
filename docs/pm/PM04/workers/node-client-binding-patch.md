@@ -1,6 +1,6 @@
 # 单节点既有 Client Binding 独立局部编辑 #2218
 
-> 最高 current（2026-11-02，B首次有限段）：当前SUP01a19a7e已亲读3578/f186d89d并授同PM原B首次独立资格段。A原owner一次managed/DB inode/原API对象与空业务边界保持，本段不再bootstrap A；只fresh B名/43122/43124及原请求，原c691074c新B layer复用已证ssh差量与同zip必要geoip，新B独立namespace/FHS/DB/NodeID/host pin，正常bootstrap首次一次→CLI/UDS→B target/snapshot。先记录本原三字段和三依据；尚未作B创建/执行。B首结果或首重要反证即交当前SUP，不marker/W材料/第二B/normal7/Cobalt。
+> 最高 current（2026-11-02，B首次资格结果）：当前SUP01a19a7e所授原B段已到首实质结果。同PM01a19a53按原请求只首次一次bootstrap，completed/managed；正常Root CLI health/snapshot指向B NodeID/DB，独立PID/cgroup/mount/FHS/UDS/Agent/Core及server pin有原源。A原owner/DB inode/配置hash/三unit PID与boot保持；A/B owner现start_attempted=true，不允许第二bootstrap。共享host network的ss同名两条误判原收据保留，实际FD/kernel socket/mount补正归属，不是产品错误。空业务source_unavailable/no_live_window不冒业务ready；本段没有marker/W材料/normal7/Cobalt。交当前SUP按[本次短checkpoint](/work/xui/.worktrees/pm04-binding-patch-2218/.local/binding-patch/pm3578-b-first/b-first-canonical-checkpoint.md)有据决定下一有限来源段或唯一同任务交权，完整Binding/Review/PMmerge/W验收未完。
 
 ## PM3578 B首次独立canonical资格（2026-11-02）
 
@@ -19,6 +19,14 @@
 本段原B输入 `node-b-bootstrap.json` 保NodeID pm04-2218-qual-b、TaskID pm04-2218-qualification-3564-b、PlanID 5c186a6a…、API127.0.0.1:43124，SSH43122。使用原c691074c镜像与原公开补正entrypoint SHA f09253ad…，不从A运行态克隆；各private PID/cgroup/mount/FHS/DB/UDS/Agent/Core需真实核，不拿同IP不同port当隔离。先fresh B名称/两个port；若已有或unknown只核原对象，不另建/重放。首次namespace hostkey由原受信管理通道取B自己的公开pin，严格同Task原PM key认证，原A pin/DB/owner/hostkeys不copy。必要geoip只本B原zip内供实际lookup，原API-only rule/binary/image保持。
 
 仅首次一次原bootstrap-managed→正常xnode agent health --json/xnode snapshot --json，已证管理与空业务unavailable分别交原源；A保运行/owner/start_attempted=true，不再bootstrap。B首结果即到界，全部命令/连接/控制/A保持情况交当前SUP有据决定marker/完整14来源有限段。原W/三proof和Cobalt/VM22/154/五旧容器/daemon/hostroot、全部roots/refs/seals保持，本段源只`.local/binding-patch/pm3578-b-first/`。
+
+本段实绩：2026-11-02T05:02:50–05:02:53Z，原B TaskID pm04-2218-qualification-3564-b/NodeID pm04-2218-qual-b/PlanID 5c186a6a…/request SHA b09e7aab…逐值保持，无retry_of和输入差量；原c691074c镜像只创建/启动新B各一次，新layer供原公开ssh修正及同zip既有geoip.dat。写前25原BootstrapPaths与owner/UDS/lock全空，首次bootstrap exit0/completed/managed，正常CLI health/snapshot均exit0/ok=true，management/traffic NodeID与DB node.id匹配B。
+
+B SSH43122严格独立pin SHA256:22EfOtIna/jb+GxXrarE/aBwvLrL9xHY4vkNZdgmkHo；hostPID2800616，private PID/cgroup/mount分别4026533340/4026533341/4026533337，与A/宿主不同，A/B UpperDir/MergedDir独立。B DB inode54134468/root0600，Core239/boot239:7392222、Agent275/start7392340、SSH95 active，canonical UDS文件inode180/Agent FD kernel socket21653484。原owner state_initialized=true/start_attempted=true、owned hash及API/Agent配置hash保持，原锁free。原A container/hostPID2673696、owner record/DB54134353/两配置hash及Core398/Agent434/SSH100和boot均保持，其UDS203/kernel21262621与B实际分别归各Agent。全部命令/连接结束，A/B服务由本PM独管持续运行。
+
+原错：只读补证脚本误要求共享host network的ss全局同名UDS只一条，实际两条而B条目已有pid275/fd9；原AssertionError阻断后续A读取并原件保留。只读补正按当前Agent FD/kernel socket/mount/file inode逐项相符，A保全也相符，不改服务/owner/原请求、不新增bootstrap。原A exit23/SFTP/stty失败根保持。空业务snapshot running_config=null、xray_online.source_unavailable、runtime_confirmation=no_live_window/零业务计数按原合同保留，管理资格不冒F11/F12/Binding通过，新Node不冒W211/212/Cobalt历史。
+
+本段已到界，三依据的收益只到这次B资格，未自行续用为marker/完整14设计或正常run。原错/请求次数/已证未证/owner/控制/保全/三依据和最小下一建议取[本次B短checkpoint](/work/xui/.worktrees/pm04-binding-patch-2218/.local/binding-patch/pm3578-b-first/b-first-canonical-checkpoint.md)与[实际版本收据](/work/xui/.worktrees/pm04-binding-patch-2218/.local/binding-patch/pm3578-b-first/b-first-canonical-version-receipt.json)。尚缺公开marker来源/实际可达消费和在业务输出前逐项封存新独立输入/完整14差异；由当前SUP本turn明确下一有限段或唯一同任务交权，PM不自动扩段或等用户重派。
 
 ## PM3574 A首资格结果（2026-11-02T04:40Z）
 
