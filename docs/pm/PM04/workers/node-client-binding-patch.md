@@ -24,6 +24,8 @@
 
 W仅README.md/prepare.go/run.mjs三proof消费差异及自己不同input/full14/来源；PM私有normal-envelope只静态包装原封存14/members/availability，不能改值或从新输出造oracle。PM亲读改后三文件及完整W来源（不读/借W私key），核有限退出/保全和首次凭据结果，首材料checkpoint交SUP。本段所有旧新root/封存/人工旧历史保全，不seed任何Node/ControllerDB、不启动Controller/Compile/Push/P0、不停重建现Agent/Core/marker/再次bootstrap，154不新source-run；40候选/完整正常结果/Review/PMmerge/W验收保持。
 
+PM本段实际安排：原W材料指令pm3585-original-threeproof-materials已沿同线程turn/start接续01a19b06-b69c-7e11-bb58-41f351c13f81，handled3587；其公料checkpoint3588说明原对象确无后只一次生成自己的Task key，公钥SHA `24e730c44d18704553d388e9fa61e1e3c6e4118534bc1360f8e87ca63d011b9e`、fingerprint `SHA256:MKvIIVQlnclipp1PgsqUcb/66+ekxkPHSGuAPLzzLM8`，私key仅W保护引用，PM只核公料/metadata不读值。PM 2026-11-02T07:01:22.051655+00:00 沿原wcyws受信/sudo-n管理通道fresh原两container/owner/DB/config/native PID/marker，门槛全相符后每新A/B仅追加该pub一次，原PMpub bytes/私keymeta/pin、DB inode/config/owner/PID及A marker1340保持，管理命令/连接结束。[一次安装原收据](/work/xui/.worktrees/pm04-binding-patch-2218/.local/binding-patch/pm3585-threeproof-materials/original-A-B-W-public-key-installation.json)和[唯一W只读资源grant](/work/xui/.worktrees/pm04-binding-patch-2218/.local/binding-patch/pm3585-threeproof-materials/W-first-readonly-grant-resource.json)保留。此grant只W自己先封存独立完整input/full14/source后，对A/B各一次自己Root key正常CLI health/snapshot；没有W远端mutation/额外命令/服务控制/第二attempt。PM静态normal-envelope已包装六stage双Node，原七14和input bytes未改，私值仍不交W/SUP。尚无W实际两端消费/首材料亲审结果，不把pub安装当消费成功。
+
 ## PM3580 公开marker与独立完整14来源有限段（2026-11-02）
 
 当前稳定SUP是实际finish-handoff后的01a19ab2-a545-70b3-9248-4bbb36456b64，旧SUP01a19a7e已自然completed/null并归档complete，准备身份与实际绑定分别按原结果取证。已完整读本次唯一send和同根三字段，inline逐值与原文件相符；本人fresh原thread/assigned/branch/b8e5b0a9 clean、Sol-max/inProgress/error=null。原#1403/唯一#2218完整结果、原PM/唯一W控制不变，无PM再次交接/暂停或新业务已验声明。
