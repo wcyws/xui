@@ -1,8 +1,32 @@
 # 单节点既有 Client Binding 独立局部编辑 #2218
 
-> 最高 current（2026-11-02）：稳定 SUP `01a199d5-0ebc-7b13-a9e5-df822fb1424e`、唯一 PM `01a19749-7e1c-7bf3-940d-2b15a184050d`、assigned/branch/Sol-max never-full及唯一W/#2220的PM独管均保持，3539/3546实际换绑已完成。SUP3553原DD最终ECDSA pin/原VM22 profile一次认证成功；W三proof和新人工九字段/24周期/39全DB来源已PM亲审，材料集成 `8cacf992`。本段首材料结果及Root/canonical端点权限消费缺项到界，交当前SUP明确下一有限准备段或唯一交权；两Node CLI/UDS/Agent target/F11-F12正常链仍未资格，未run normal7/Cobalt。旧ed25519拒绝和全部原件保留；154截止已过只必要恢复/保管。原完整目标/40路径/独立Review/PM最终合并/W验收未完成，本能力未 delivered/accepted。
+> 最高 current（2026-11-02）：当前SUP01a199d5已读3564/df50f46b首材料与权限结果，明确PM3564新有限双canonical端点资格准备；唯一PM01a19749/原assigned/branch/Sol-max never-full、唯一W/#2220的PM独管保持。原3553 W材料集成8cacf992与39全DB来源已亲审；本段fresh原VM3 Docker/owner后准备两个新分离Root Node端点和公开marker，尚未创建或资格，完整Binding链/F11-F12/独立PM亲验未run。VM22 DD/四旧容器/原sealed及Cobalt已seed未run保全，154已过期不新source/run。原完整产品/独立Review/PM最终merge/W验收未完成，未delivered/accepted。
 
 > 原3493交回声明（历史）：原 PM 已登记同任务交接3493，完整当前交回和原W3494安全状态见本 assigned 树 [.local/binding-patch/handover3493.md](/work/xui/.worktrees/pm04-binding-patch-2218/.local/binding-patch/handover3493.md)。本能力未 delivered/accepted；以下冻结合同保留，PM/Worker thread 的当前绑定以消息箱和该包实际换绑记录为准。
+
+## PM3564 两个真实canonical Root端点有限准备（2026-11-02）
+
+当前SUP3564已本人核：原Task/唯一PM-W/assigned/branch/Sol-max never-full不变，原3553首材料结果到界后由当前SUP明确新段。本次资源准备在原两VM技术授权内，不能替代完整Binding运行或产品验收。三个字段逐值取 [sup3564-pm-work-interval.json](/work/xui/.local/supervisor-binding-partial-20261101/sup3564-pm-work-interval.json)：
+
+```json
+{
+  "scope": "同一PM04-2218/原thread/assigned/branch/Sol-max never-full接续3564，原#2218完整Binding局部编辑不变。沿原两VM已授技术资源及真实password/sudo authority，fresh占用与能力后，优先在VM3既有Docker为本Task准备两个新隔离systemd Root SSH canonical Node端点；保VM3四旧容器与VM22 DD的服务/DB/身份/包。先在原Task声明实际namespace、host/ssh_port/每Node目标ID和Root credential/host pin来源、CLI权限消费、公开marker/端口/URI及新fixture完整14差异，再作必要准备和真实CLI→UDS→Agent target→snapshot资格核验。PM单写者负责资源和自己的独立预期；原W仅经PM明确有限区间后承担原三proof对这些真实输入的最小消费材料修正，不接触PM私料或自行操作VM。本段不运行正常Binding全链。",
+  "end_condition": "向当前SUP交首个双隔离canonical端点真实管理资格与公开marker来源、相对原输入完整差异及可执行三proof消费状态的实质checkpoint，或最早容器/Root权限/网络/保全/范围/产品合同重要反证，附准确原错、已证未证、所有在途控制/owner和最小解除。原W若在本段已获有限材料修正，只收该原结果不自动二次修正。到点由SUP当turn明确下一有限正常链或其它必要接续，或唯一同任务交权；PM不自动扩段，完整Review/PM合并/W验收仍保持。",
+  "review_triggers": "需覆盖旧服务/容器/DB/身份/包/原件、借旧key或默认identity、改变宿主root身份/全局host trust、无法证明每Node独立canonical目标、公开marker不可达或需改变生产routing/网络策略、原Cobalt或W sealed需变而未逐项声明、新端点/SSH metadata对完整14和静态导出影响未独立确定、40候选以外生产Node/Compiler/traffic/schema/deps/framework写入、材料或技术准备增长为通用provider/长期实验室、单写者或上下文失可靠。154截止2026-11-01T16:00Z不延长不新source-run；不normal7/Cobalt/完整Binding链/第二修正，不零化原Node或从产品输出造oracle。所有旧新trees/refs/bundles/DB-key/input-expected/seals/setup/八oracle/SSHkeys/失败成功根原址原owner；Git禁维护/fetch禁prune。"
+}
+```
+
+本次三依据：已亲核人工mapped/39全库/full14与实际Root CLI无sudo消费直接耦合，上一段原VM3受信profile/Docker基础及VM22 DD保全可直接限定新namespace；现在换PM会重新读取本人独立Cobalt封存与三proof消费、拆断资源来源和原W材料责任。本人当前原thread/assigned/Sol-max和W安全返回/空queue、三字段与owner对齐，原人工历史、空资格配置、阶段证据和正常F11/F12严格分开；原154/旧key/旧角色不冒当前。收益只到首双canonical资格/marker与输入差异checkpoint或首重要cgroup/权限/网络/保全反证，届时交当前SUP重新决定，不自动材料二次修正或正常链。
+
+准备顺序：先原VM3 password/sudo通道fresh Docker/cgroup/systemd/网络/端口和四旧容器owner；明确新namespace/挂载/PID隔离、各自Root credential公开来源/host pin、host+ssh_port/NodeID/API/business端口及完整14影响后才创建。只用本Task新路径/空业务配置，不共享旧canonical/DB/身份、不动daemon全局/宿主root身份；原VM22 DD保持。当前仅开始来源核查，尚未创建端点/marker/新key，不normal7/Cobalt。原W三proof后续最小消费须PM另给明确有限材料段，W不操作VM或读取PM私料，原完整结果责任保留。
+
+已fresh原VM3密码/sudo-n、Docker systemd driver/cgroup v2/private namespace，四旧容器之外另有dsh-builder（compose项目，具体Role owner无label）；五容器均不触及，dsh旧mounts全在独立/dsh与vnet，新Task候选path不存在、43121–43125当次无listen、内存/空间足够，不把host视为idle。实际准备声明见 [resource-plan.json](/work/xui/.worktrees/pm04-binding-patch-2218/.local/binding-patch/pm3564-two-node-preparation/resource-plan.json)：VM3两个新container xui-pm04-2218-qual-a/b，手工预声明NodeID pm04-2218-qual-a/b，SSH43121/43122、API127.0.0.1:43123/43124；PID/cgroup各private、host network仅共享IP，端口各自占用，不bind宿主canonical/DB/root或旧cgroup目录，只新tmpfs/run。systemd需要的privileged仅新namespace使用，实际隔离须创建后核；数据各在新Docker writable layer/自身FHS，宿主staging仅本Task新/qualification-3564。原daemon/宿主root身份/所有旧容器与VM22 DD不改。
+
+Root SSH新key由PM本Task私有目录生成，公开fingerprint SHA256:+jaPn8YdNDXNOGzulbbH7vikiEzLfXqkc2yv+H9tTGA；私值只资格PM、不转SUP/W，两个server hostkeys各在新namespace首次启动生成并通过原受信Docker管理通道取对应公开pin。严格用各自host+ssh_port+pin，不扫描默认接受。image基于既有公开Ubuntu noble digest786a8b55…及cached id8bf6fbc9…，记录Ubuntu24.04与宿主Debian12区别；原Node/Agent binaries是本人封存be66e810 clean产品版本，Core固定26.7.28官方archive/hash，经新下载校验旧plan，不改变原pm-normal-1资产/fixture。实际CLI bootstrap-managed每Node一次用新显式空业务/API配置与独立NodeDB；不能冒W211/212或F11/F12证明。
+
+公开marker最短候选改取此次可信VM3 ethv实际GUA 240e:39a:38b:9a0:7d4f:b3b9:d78f:bb87，port43125，URI http://[240e:39a:38b:9a0:7d4f:b3b9:d78f:bb87]:43125/qualification-3564；独立marker归新A namespace，body是本次预声明资格literal，尚未bind/验证。GUA不是RFC1918/ULA/link-local，不改变生产private-IP rule；后续仅两Node直接到URI的网络资格，不作为Core P0或产品流量。无需再借VM22 DD通道/身份。
+
+完整14与原input的差异边界：本次没有CompiledNode对象，原七full14不改。新NodeID/API地址会影响node_id/api_address及config/json中的API、成员索引和trace，不能把资格空config当业务config；core_type/target_version仍xray/26.7.28。新host/ssh_port/Root credential/host pin改变管理metadata与后续静态导出endpoint，未声明原RAW/HY2公开端口可复用。client_identities/inbound_bindings/outbound_identities/service_identities/relay_outbounds/warnings/validation/trace完整业务来源仍需原W与PM分别在新正常输入前独立确定，不能从实际编译结果造expected。新资格ID/零历史不是原W或Cobalt数据；后续非零fixture须新DB/namespace并明确来源，资格原件也保留。原W只有当前safe-return，本段真实源齐后PM再给最小三proof材料区间，不授现场/PM私料或normal7/Cobalt。
 
 ## PM3553 原最终系统信任与材料资格有限续任（2026-11-02）
 
