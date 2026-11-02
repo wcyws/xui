@@ -1,6 +1,6 @@
 # 单节点既有 Client Binding 独立局部编辑 #2218
 
-> 最高 current（2026-11-02，SUP3600一次真实owner准备）：稳定SUP已实际换绑01a19b50-b683-71d1-aa68-d17266d742c5，PM01a19a53与唯一W原对象/assigned/模型和控制保持。本人已核3600三字段适配原完整#2218，进入既有A/B canonical mapped/TLS及W独立ControllerDB/normal入口的一次真实准备；fresh owner/FD/DB/marker与写入互斥尚待，W尚未grant，正常Controller/browser/Compile/Push/P0/normal run均0。首准备结果或第一重要反证即交当前SUP有据下一有限段或同Task交权，不自动第二准备/修正或正常运行。
+> 最高 current（2026-11-02，SUP3600一次真实owner准备在途）：稳定SUP01a19b50、PM01a19a53与唯一W原身份/assigned/配置保持。08:55:30Z PM一次fresh的37项必要门槛成立：原A/B owner/DB/namespace/Agent FD-UDS/pins及A marker、GUA/五旧容器保持，两库running_config/current_traffic_policy各0、仅原Node行，WAL writer-lock各一次回滚且行不变。4a93三proof已精确集成95ac59f7，原生产源码与W无diff；唯一grant pm3600-one-canonical-owner-preparation已实际turn/start W01a19b7e，09:02:42Z Sol-high/原assigned/inProgress-null。PM全部管理连接已结束，窗口仅W写限定准备，实际mapped/TLS/ControllerDB结果尚待，正常Controller/browser/Compile/Push/P0/normal run均0。首结果/第一重要反证交当前SUP，不自动第二准备/修正或正常运行。
 
 ## PM3600 一次真实canonical owner准备有限段（2026-11-02）
 
