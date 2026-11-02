@@ -1,8 +1,18 @@
 # 单节点既有 Client Binding 独立局部编辑 #2218
 
-> 最高 current（2026-11-02）：当前SUP01a199d5已读3564/df50f46b首材料与权限结果，明确PM3564新有限双canonical端点资格准备；唯一PM01a19749/原assigned/branch/Sol-max never-full、唯一W/#2220的PM独管保持。原3553 W材料集成8cacf992与39全DB来源已亲审；本段fresh原VM3 Docker/owner后准备两个新分离Root Node端点和公开marker，尚未创建或资格，完整Binding链/F11-F12/独立PM亲验未run。VM22 DD/四旧容器/原sealed及Cobalt已seed未run保全，154已过期不新source/run。原完整产品/独立Review/PM最终merge/W验收未完成，未delivered/accepted。
+> 最高 current（2026-11-02）：PM01a19749因新Root端点准备增长/上下文可靠性登记同任务安全交接3567，停新增业务判断/W派遣；当前SUP仍01a199d5，原PM-W/assigned/branch/Sol-max never-full和完整#2218目标不变。SUP已沿唯一sup3567 result创建正式继任01a19a53，尚待本人startup与实际换绑，原PM只收口文档及本人当前turn控制。原材料8cacf992/39全DB来源已亲审；本段只完成VM3新资格image c691074c…和公开staging，两个Node/marker未创建、未资格/正常run，全部构建/SSH通道已结束。原DD/五旧容器、原Cobalt已seed未run/所有sealed保全；154过期不新source。不借3539旧release，不delivered/accepted。
 
 > 原3493交回声明（历史）：原 PM 已登记同任务交接3493，完整当前交回和原W3494安全状态见本 assigned 树 [.local/binding-patch/handover3493.md](/work/xui/.worktrees/pm04-binding-patch-2218/.local/binding-patch/handover3493.md)。本能力未 delivered/accepted；以下冻结合同保留，PM/Worker thread 的当前绑定以消息箱和该包实际换绑记录为准。
+
+## PM3564 本任安全交接（2026-11-02）
+
+本段触发技术准备增长与本人开始反复重建刚核过的Root配置/授权/原件边界，传输与收据两次修正均留原错且未越过失败部署Node，但不足以支持继续新权限/管理资格判断。原连续性收益可完整交清，下一判断从来源材料转到新systemd/cgroup/Root端点，可靠性余量不足；按DELIVERY登记同任务交接，决定保留到实际换绑，不以刚修好或目标未完继续。原SUP3564三字段保持如下原文；本任只完成已发构建、安全保全和对应turn控制，不新增Root部署/W材料/normal7/Cobalt。
+
+唯一包 [pm3564-two-node-preparation-handover.md](/work/xui/.worktrees/pm04-binding-patch-2218/.local/binding-patch/pm3564-two-node-preparation-handover.md)含本段原scope、实际新旧来源、失败原件、私料保护/owner和具体接续。实际新image tag xui-pm04-2218-qualification:3564、SHA c691074c38982ff87932911eb7ddb8348bf1eceed2916e15ab84f20924e1cc1f已构建，仅公开context在本Task新VM3路径；尚未建任何Node/container/marker，新空业务/API输入和Rootkey只准备。原SFTP unsupported与误读stty为hash的收据保留，真实uploaded context hash一致；所有SSH/build通道已关。W原3c33 detached clean/latest01a19a0e completed/error=null/fullqueue空，无本段新派工/VM控制，原完整结果不accepted。
+
+可靠继任下一入口是已建image未建container，fresh owner/镜像/端口/五旧容器后核真实systemd/SSH unit依赖：构建日志有ssh.service.requires/ssh.socket，而后仅mask socket，未真实资格，不按build成功宣端点可用。再按原新namespace来源做最短资源资格/marker及全14差异、原W有限三proof消费；原Cobalt/7full14/原key/setup/DB未run原址不改。当前SUP按原创建权安排唯一正式同账号持久非fork PM继任，原Role/Task/branch/W保持；未实际换绑前本任只安全交权，旧归档独立。请求及fresh实际版本收据写本包，不重复create/旧release。
+
+本次登记 [pm3564-handoff-request-result.json](/work/xui/.worktrees/pm04-binding-patch-2218/.local/binding-patch/pm3564-handoff-request-result.json)实际exit0、decision3567；唯一 [sup3567-pm-successor-result.json](/work/xui/.local/supervisor-binding-partial-20261101/sup3567-pm-successor-result.json)记录新PM `01a19a53-88c1-7aa1-b37c-a4ff21892423`/首turn `01a19a53-8956-73d0-91a5-6317bcefc107`。原PM只按SUP3567-control-return交清自己的最新turn `01a199e4-ea3e-7b61-ad90-46cf09526382`；最终HEAD/clean/发布与对应turn控制分别取本包 [pm3564-handoff-version-control-receipt.json](/work/xui/.worktrees/pm04-binding-patch-2218/.local/binding-patch/pm3564-handoff-version-control-receipt.json) 和 [pm3564-handoff-control-return.json](/work/xui/.worktrees/pm04-binding-patch-2218/.local/binding-patch/pm3564-handoff-control-return.json)。3567由实际接管完成后handle，创建/交回不代表产品验收。
 
 ## PM3564 两个真实canonical Root端点有限准备（2026-11-02）
 
