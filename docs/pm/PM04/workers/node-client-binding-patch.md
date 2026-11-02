@@ -39,6 +39,8 @@ PM原受信管理通道终态一次13gate全真，原A/B Task-Plan-flags/DB inod
 
 当前唯一入口：assigned `.local/binding-patch/pm3600-owner-preparation-handover.md` 与同root两个公开短件/版本收据。独立续任从已prepared W DB/canonical/marker及原input2b14/new17a消费开始，禁止重新seed/init/bootstrap/rebind/停远端/复制旧DB/改原sealed；首次normal须当前SUP新有限段，退出仅本run local Controller/browser/clients/forwards、applied归PM保管、恢复另授。PM自己的七14/envelope/Cobalt仍不变，不借W oracle/key或非零历史。登记与唯一新request/result/最新对应turn release事实按本包原结果补齐，不先宣已换绑。
 
+本人已实际登记auto3606（原decision 2026-11-02T09:54:44.701Z，PM→SUPERVISOR，未handle），原消息与当前handoff收据为本包 `handoff-registration-result.json`；继任thread/result均null，未重复request/create/register。SUP3606保管通知已本人handled ack3608：当前SUP因自身到界登记auto3607，其候选01a19bb4尚startup核验未换绑，后续新有权SUP沿原3606安排唯一正式PM同Task继任。旧PM只精确发布此当前包及安全交回01a19b61对应turn，不强等SUP完成，不再业务/派W/normal；实际ready时fresh原turn及无冲突队列，若自然completed/null则复用，不额外制造release turn。3606仅真实PM换绑后可handle，A/B/marker与所有旧新原件保持原owner，产品/W未验收。首次metadata-only收据reader误把handoff JSON string当dict和current outbox未展示原decision的事实保留，已只读核原3606补正，无业务/DB/源或准备改动。
+
 ## PM3593 单辅助来源版本补正有限段（2026-11-02）
 
 已完整读实际SUP01a19ab2唯一sup3593-one-aux-source-version和物理三字段，适配唯一#2218完整结果；不沿旧3585区间自动修正。当前实际PMturn01a19b36、Sol-max/inProgress/error=null/原assigned及branch b042dd55 clean，paused0/handoffnull；原W最新01a19b06 completed/error=null/idle/needs_decision、原assigned/Sol-high/detached4a93 clean，未登记交接；fullqueue未由status暴露不冒空。本次原startup/完整产品合同及刚亲审来源消费链未变复用，不重验Root/image/旧矩阵。
