@@ -1,6 +1,22 @@
 # 单节点既有 Client Binding 独立局部编辑 #2218
 
-> 最高 current（2026-11-02，SUP3600首真实owner准备已亲审到界）：W一次A/B原mapped脚本各1、A原TLS1、新独立ControllerDB seed1均实际完成；PM完整before-after/source/schema/全库values-types-BLOB亲核，原Node3aggregate+新A5/B4 mapped、原raw/boot/time/其他表保持。新DB27表/60schema/51行/238types/1BLOB，四贡献后global cycles符合原人工来源；原input2b14/new expected17a/12 full14/旧新seal/4a93原bytes保持。PM终态13gate全真，原owner/DB inode/namespace/Agent FD/pins、A marker源hash/PID保持，所有连接结束。W01a19b7e completed/null/idle、Sol-high/原assigned/detached4a93/paused0/handoffnull，fullqueue未暴露。正常Controller/browser/Compile/Push/P0/run均0，完整Binding未交付验收。本任准备亲审增长及开始重复复盘已核Root/授权/原件边界，原收益已闭合，按DELIVERY形成不可滚动续任的同Task交接决定，停新增业务/派工；仅精确发布当前包、原请求/控制及本人最新对应turn交权，SUP沿唯一新result落实可靠接续。
+> 最高 current（2026-11-02，SUP3606有限首次normal已实际授权、尚未执行）：稳定PM04-2218已实际换绑为01a19bcd-3e03-7ff1-9057-db50314a0f75，直属稳定SUP01a19bb4-7993-7810-be30-909a8de6b4de；原PM auto3606不可撤回，旧任archive complete。PM亲读三proof/实际入口并核原owner十三项和prepared SQL八项，decision3615及两公开短件/receipt由SUP亲审。SUP于2026-11-02T11:23:43Z实际send `sup3606-first-normal-once`，只授原唯一W至多一次现有正常入口消费；本发布只记有限授权，不宣正常产品已发生或完成。W原线程/assigned/detached4a93/Sol-high不变，PM单写保管A/B/marker；准确版本取得后由PM实际新send开始该一次run。
+
+## PM3606 有限首次正常消费 current（2026-11-02）
+
+PM本任三字段仍逐值取唯一 [sup3606-pm-next-work-interval.json](/work/xui/.local/supervisor-binding-partial-20261101/sup3606-pm-next-work-interval.json)，不另建区间或沿旧准备授权启动normal。真实授权原件为assigned `.local/binding-patch/pm3606-first-normal-once-authority.json`，消息正文SHA256 `e27c5c5a5c214e78f7ccd1ae09c7d5530acf3bc7d816ae7b82c9e52cab121198`。新授权与decision3615的原owner/consumer资格分别保留；原ready review仅接管资格，原准备、status与ack均不追认为normal许可。
+
+唯一执行者为原W04-binding-patch-2218/#2220/01a196d6-8c0e-7882-85d1-ec50b9ec2d3f，原assigned `/work/xui/.worktrees/w04-binding-patch-2218`、detached `4a93a68e0099c2da32442ba00ad4b5c91f51114e`、gpt-6.1-sol/high never/full。只消费已prepared `w3600-canonical-owner-preparation` 中原DB、W自己的key引用、原bin/browser及 `normal-entry-prepared-not-executed.json` 原argv：第二实参仍input SHA256 `2b14f57a05db6986ec97231292099a1f9004a5882d408a3101858cada0a73c01`，第三实参仍new expected SHA256 `17a9115d4384e1d88ed3d707526a8e6a8fb86e54a7ac475e45b333c1169e2153`。12 full14/member/stageavailability/source/旧新seals保持；旧source-artifact资格和Go-m shared main be66 stamp原样复用，不重编、不再prepare/seed、不补新值、不改oracle或生产代码。原A/B mapped各一次、A TLS一次、ControllerDB seed一次及所有checker/PM reader原错原址保留。
+
+沿原runner完整正常产品序列：Controller保持默认后台，先B独立显式Push/Task/fullreceipt/central-applied及原P0，再A嵌入SPA partialSave、同DB/key新Controller/browser六字段读回、全14Compile、每次显式Push/Task/fullreceipt/applied、两P0新连接、另一Node/稳定身份保持、真SQL500保两组输入和rollback后链及全库正常F11-F12。原合同内Controller重开、browser profile与各阶段新client均属于此一次run；不另加短probe或第二run。原runner同窗两次direct marker GET仅作目标源对照，须与真实Core/proxy/P0分别判读，旧hostnet200不代公网或Core证明。
+
+第一次重要owner/source/完整合同/产品意外失败或unknown即停依赖后段，保最早错误和实际步骤，不自动修正重跑。原合同预先明确的拒绝与SQL500负例按原恢复链验证。正常合法新增计量允许发生；不得人工减少或零化lifetime-cycle、改raw/boot/time、再次seed/init/bootstrap/rebind、复制DB、停A/B Agent/Core/marker或混用PM/W另一owner的key/oracle。PM通道已关闭，W获本run分时窗口，期间PM不并发远端操作。
+
+finally只关本run本地Controller/browser/clients/forwards，保远端当前applied交PM保管，Agent/Core/marker继续；恢复需后续明确有限owner决定。W首实质结果或首重要反证须真实checkpoint/decision交回控制；PM亲审调用链及全部数据库实际source/window/watermark/delta/history/usage和F12资格/回执，runner exit0/workflow_complete或候选background差量不足验收。PM随后立即向SUP交公开checkpoint或decision，明确已证未证、原错、已发生/未发生、当前控制/连接退出、最小解除与DELIVERY三依据，本段到此，不自动第二run/prepare/恢复或扩段。
+
+完整#2218及PM不同独立输入亲跑、SUP正式独立Review、PMmerge、W验收仍未完成。normal6/Cobalt/全部旧新根、refs/bundles/DB-key/input-expected/seals/setup/八oracle/SSHkeys原址原owner；154已截止，不延长或新source-run；两VM既有技术授权及五旧容器/daemon/hostroot/VM22-DD保全、40候选W27+PM13、业务删除先询用户和Git禁维护/fetch禁prune保持。SUP仅审公开PM结论/合同/hash，不展开W源码/native/会话或PM-W私值。原#1403待Submit更新仍独立未发布，本段不重发该原动作。
+
+> PM3600 历史current（2026-11-02，SUP3600首真实owner准备已亲审到界）：W一次A/B原mapped脚本各1、A原TLS1、新独立ControllerDB seed1均实际完成；PM完整before-after/source/schema/全库values-types-BLOB亲核，原Node3aggregate+新A5/B4 mapped、原raw/boot/time/其他表保持。新DB27表/60schema/51行/238types/1BLOB，四贡献后global cycles符合原人工来源；原input2b14/new expected17a/12 full14/旧新seal/4a93原bytes保持。PM终态13gate全真，原owner/DB inode/namespace/Agent FD/pins、A marker源hash/PID保持，所有连接结束。W01a19b7e completed/null/idle、Sol-high/原assigned/detached4a93/paused0/handoffnull，fullqueue未暴露。正常Controller/browser/Compile/Push/P0/run均0，完整Binding未交付验收。本任准备亲审增长及开始重复复盘已核Root/授权/原件边界，原收益已闭合，按DELIVERY形成不可滚动续任的同Task交接决定，停新增业务/派工；仅精确发布当前包、原请求/控制及本人最新对应turn交权，SUP沿唯一新result落实可靠接续。
 
 ## PM3600 一次真实canonical owner准备有限段（2026-11-02）
 
