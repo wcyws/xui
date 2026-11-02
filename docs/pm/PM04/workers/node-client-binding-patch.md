@@ -1,6 +1,14 @@
 # 单节点既有 Client Binding 独立局部编辑 #2218
 
-> 最高 current（2026-11-02T04:29Z）：新稳定SUP01a19a7e已实际接管，沿sup3574-a-original-owner-once授同PM01a19a53一个A-only有限段。原3574反证/7f09261d、原PM-W/assigned/branch/Sol-max never-full保持；本段只fresh原A失败owner/无在途和原retry合同，相符才从同固定zip供既有geoip.dat，沿显式retry_of执行一次原owner资格接续。尚未作本段VM业务动作；A首实质结果或首重要反证即交当前SUP，不建B/marker、不派三proof/normal7/Cobalt。
+> 最高 current（2026-11-02T04:40Z）：原SUP3574-A-only段首次显式retry已managed，原TaskID/NodeID/PlanID/Raw API对象不变，仅新增retry_of和同zip既有geoip.dat。A真实Root CLI→canonical UDS→Agent target/snapshot成立，CorePID398/boot398:7254933、Agent434 active；DB inode54134353/root0600保留，原owner现start_attempted=true，不能再当可retry前置。空业务snapshot仍source_unavailable/no_live_window/running_config=null，不冒F11/F12。已到A首结果，原源/控制/三依据交[本次checkpoint](/work/xui/.worktrees/pm04-binding-patch-2218/.local/binding-patch/pm3574-a-owner-once/a-owner-once-checkpoint.md)给当前SUP01a19a7e决定下一有限段；不自动B/marker/W材料/第二A/normal7/Cobalt。
+
+## PM3574 A首资格结果（2026-11-02T04:40Z）
+
+本段只一次显式retry，返回completed/managed；原retry_of/TaskID/NodeID/PlanID和API-only raw对象均相符。仅补同固定zip geoip.dat，供件时原DB全字节/owner/五文件hash未变；原失败DB/owner已有本段副本且原址保留。結果后DB仍inode54134353/root0600、原五owned hash同，原owner state_initialized=true/start_attempted=true；不可二次bootstrap。Core26.7.28 PID398/boot398:7254933、Agent434、原SSH100及真实canonical UDS健康；正常CLI snapshot中的管理/traffic NodeID与DB node.id都为pm04-2218-qual-a，API/Agent/Core配置源hash保原。
+
+空业务`running_config=null`、online_generation来源unavailable、runtime_confirmation=no_live_window均按实际traffic-runtime/metrics合同保原。Core/Agent管理健康与没有成功Apply业务来源分别有据，不造ready/窗口、不冒Binding/F11/F12或W211/212/Cobalt历史。原完整14独立业务输入仍未定义完成。
+
+原错/本次retry-owner关系、已证未证、保全、三依据/最小后续见[本次A短checkpoint](/work/xui/.worktrees/pm04-binding-patch-2218/.local/binding-patch/pm3574-a-owner-once/a-owner-once-checkpoint.md)。全部本段命令与SSH连接结束，A systemd/SSH/Agent/Core由本PM独管持续运行；B/marker未创建、W无新材料/现场/run，三proof/VM22/154/旧服务及全部sealed/refs/原Cobalt保全。本段A首结果已到界，交新SUP当turn有据下一B首次资格/marker/14来源有限决定，不沿成功结果自动第二A或扩段。
 
 ## PM3574 A原owner单次资格接续（2026-11-02）
 
