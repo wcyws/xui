@@ -1,6 +1,6 @@
 # 单节点既有 Client Binding 独立局部编辑 #2218
 
-> 最高 current（2026-11-02，SUP3580来源有限段）：稳定SUP已实际换绑为01a19ab2，原sup3580-next-result/finish-handoff、旧SUP自然completed/error=null与归档complete有原源；其sup3580-marker-full14-sources正式send已到同PM01a19a53，本人handled3584。当前只按[本段三字段](#pm3580-公开marker与独立完整14来源有限段2026-11-02)fresh原A/B owner/原候选GUA/43125，A namespace原literal最小marker及A/B直接访问资格，随后在业务输出前独立定源封存PM新输入/完整14嵌套差异，并静态核原三proof消费限制；尚未作本段远端动作。原A/B管理资格、owner start_attempted=true和空业务边界保持，不再bootstrap；第一重要反证或来源首checkpoint即交当前SUP，不自动第二方案/W派遣/正常Binding run。原Role/assigned/branch/Sol-max never-full/唯一W及全部原件保持，完整Binding/Review/PMmerge/W验收未完。
+> 最高 current（2026-11-02，PM3580来源首checkpoint）：原marker仅A一次建立、A/B各一次直接GET原GUA URI均200/35B/原literal；原owner保持且命令/SSH结束。PM新独立input/七完整14及全部1851嵌套来源另址封存，原Cobalt/8cacf992/旧矩阵未改；三proof静态消费的SSH22/154-expiry/单target/重复数组repair及W独立凭据缺项已列清。来源首checkpoint到界，交实际SUP01a19ab2当turn明确下一有限材料段或唯一同任务交权；未授W材料或normal run，A/B不再bootstrap，完整Binding/Review/PMmerge/W验收未完。见[本段实际checkpoint](#pm3580-来源首实质checkpoint2026-11-02)。
 
 ## PM3580 公开marker与独立完整14来源有限段（2026-11-02）
 
@@ -21,6 +21,18 @@
 原候选只取[resource-plan.json](/work/xui/.worktrees/pm04-binding-patch-2218/.local/binding-patch/pm3564-two-node-preparation/resource-plan.json)：VM3 ethv GUA `240e:39a:38b:9a0:7d4f:b3b9:d78f:bb87`、43125、URI `http://[240e:39a:38b:9a0:7d4f:b3b9:d78f:bb87]:43125/qualification-3564`、literal `pm04-2218-qualification-marker-3564`，只新A namespace供给并由A/B直接请求。须先fresh对应/无冲突；地址变化、不可达或冲突即按原值关系交回，不盲换provider或改Core/private-IP业务rule。直接响应不等于Core两P0/产品计量。
 
 PM新输入/expected/完整14及嵌套来源另址、输出前封存，原Cobalt七full14/input/key/setup/已seed DB、W211/212/919及前任审结论保持。人工历史明确每值来源/映射，不借非零旧历史或清零绕collector。原W未来不同输入由W自己负责，本段只读原README/prepare.go/run.mjs静态消费，列SSH22、154固定provider/expiry、管理metadata/静态导出/14config-trace影响，不发W新材料/现场/run，不让W读取或复制PM私料。原150tests/三场景、normal6/5×9/39全库/919/8cacf992未变部分按精确版本复用；本段源只`.local/binding-patch/pm3580-marker-full14-sources/`。
+
+## PM3580 来源首实质checkpoint（2026-11-02）
+
+本段执行只取原wcyws受信管理通道。A marker unit/PID1340仅一次start，A/B各一次直接GET同原URI均200/35B/原literal SHA。原A SSH43121/API43123、B SSH43122/API43124，Host10.1.2.3、两原server pin及独立NodeID/owner保持；2026-11-02T06:01:18.793241+00:00只读owner/DB/config/unit和无在途收据成立，命令/SSH已结束，A/B和A marker由原PM保管，未再次bootstrap。直接来源不冒Core两P0/业务计量。
+
+新PM私有input与七组全14另址封存：1851嵌套值/455输入来源、trace key逐项；全14字段及各Config/JSON/成员/opaque identity/trace的原新差异、metadata管理/静态导出影响均见[公开来源与最小消费差异](/work/xui/.worktrees/pm04-binding-patch-2218/.local/binding-patch/pm3580-marker-full14-sources/source-and-threeproof-consumption.md)。新PM人工A5/B4scope×9与四Controller贡献前态是新独立fixture，不是W211/212或Cobalt历史恢复，seed及任何新业务输出0。私值不给SUP/W，W后续自己不同输入/预期/key；原资格key保护引用，不重生/读值/换provider。原输入SHA `95062a0235a6188554e6ce99fb5006146597456ee43ef40a19556e6dd6937bad`、七full14SHA `fcc670af09f79371f7fb07dff9c07a5fd8d31b8245333c4558e25451e5166baf`，v2来源SHA `e2fbdd02105db6775348fb5602e1f19e93ec3da4d5f80a12e86ce988407f38e5`；本段v1占位容器索引620指针只另址补正，原input/expected/seal不改。
+
+原三proof仍与8cacf992逐byte相同。静态限制明确：prepare的SSHPort22/单credential/Nodes[0]历史/单Node-client贡献；runner固定154/key/ECDSA/截止与IPv4 /worker-proof URI、停止/alternate init/单Agent/再绑Core/B-control clone/单target finally，六stage全14 envelope及UI repair清空重选不能保重复数组。最小后续只原三文件接线、W自己的完整来源与PM授权其同Task受保护凭据/两pin，不让W读PMkey；本段未派W、改三proof、改authorized_keys或正常run。
+
+首源checkpoint/版本收据：[checkpoint](/work/xui/.worktrees/pm04-binding-patch-2218/.local/binding-patch/pm3580-marker-full14-sources/source-checkpoint.md)、[receipt](/work/xui/.worktrees/pm04-binding-patch-2218/.local/binding-patch/pm3580-marker-full14-sources/source-version-receipt.json)。原A exit23/retry、B UDS脚本错/补正、normal6/原人工与前任材料保持署名事实；新PM未正常亲跑，F11/F12及完整Binding/Review/PM merge/W验收未交付。
+
+到界反思：原三依据的A/B→marker/源定连续收益闭合；当前配置/assigned/原owner和已证未证仍对齐，源索引补正没有产生业务输出，但不得据修补自动滚动续到run。建议当前SUP当turn仅明确原W三proof材料/独立输入与PM受保护资源准备/材料复核有限段，或据DELIVERY沿唯一原Role同任务交权；本PM不自行扩段、不等普通ack冒新授权。所有旧新原件/五旧容器/VM22/154/Cobalt原址原owner，无timer/lease/删除。
 
 ## PM3578 B首次独立canonical资格（2026-11-02）
 
