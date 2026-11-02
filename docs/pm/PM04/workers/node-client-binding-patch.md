@@ -1,6 +1,6 @@
 # 单节点既有 Client Binding 独立局部编辑 #2218
 
-> 最高 current（2026-11-02）：稳定 SUP `01a199d5-0ebc-7b13-a9e5-df822fb1424e` 已沿唯一 sup3546 result 实际换绑；唯一 PM `01a19749-7e1c-7bf3-940d-2b15a184050d` 已沿原 pm3539 result 接管，assigned/branch、Sol/max never/full 保持。唯一 W `01a196d6-8c0e-7882-85d1-ec50b9ec2d3f`/#2220 仍只归本 PM。首来源 checkpoint 3546 已证 normal6 人工 Node 历史缺 mapped scope 前态；当前仅补材料并核两 VM 的真实 owner/provider 与双 canonical Node 资格，不跑 normal7/Cobalt。154 source 已过 `2026-11-01T16:00Z`，只必要恢复/原件保管。原完整目标/40路径/独立Review/PM合并/W验收未完成；本能力未 delivered/accepted。
+> 最高 current（2026-11-02）：稳定 SUP `01a199d5-0ebc-7b13-a9e5-df822fb1424e` 已沿唯一 sup3546 result 实际换绑；唯一 PM `01a19749-7e1c-7bf3-940d-2b15a184050d` 已沿原 pm3539 result 接管，assigned/branch、Sol/max never/full 保持。唯一 W `01a196d6-8c0e-7882-85d1-ec50b9ec2d3f`/#2220 仍只归本 PM。首来源 checkpoint 3546 已证 normal6 人工 Node 历史缺 mapped scope 前态；本段首 provider 反证为 .22 host-key 来源不符，现交 SUP 明确接续；唯一 W 材料仅在途，双 canonical Node 尚未资格，不跑 normal7/Cobalt。154 source 已过 `2026-11-01T16:00Z`，只必要恢复/原件保管。原完整目标/40路径/独立Review/PM合并/W验收未完成；本能力未 delivered/accepted。
 
 > 原3493交回声明（历史）：原 PM 已登记同任务交接3493，完整当前交回和原W3494安全状态见本 assigned 树 [.local/binding-patch/handover3493.md](/work/xui/.worktrees/pm04-binding-patch-2218/.local/binding-patch/handover3493.md)。本能力未 delivered/accepted；以下冻结合同保留，PM/Worker thread 的当前绑定以消息箱和该包实际换绑记录为准。
 
@@ -11,6 +11,8 @@
 本段结果：唯一 W 负责原 `tools/binding-patch-proof/{README.md,prepare.go,run.mjs}` 及自己私料内的新人工 mapped scope 九字段来源/diff、早期 collector 首错捕获、原24周期与39全库来源纠正。每个 scope 的 `scope_type/scope_id/uplink_total/downlink_total/cycle_usage/last_raw_uplink/last_raw_downlink/xray_boot_id/updated_at` 均须预先说明人工来源；保 Node 原非零 `211/212/101` 与全部旧 sealed。新人工分配不能称为从 aggregate 恢复的真实历史，不能从产品输出反造 expected。PM 亲审源与版本，不把材料责任转成 PM 长期实验室，不给 W 本人的 oracle/key。
 
 PM 本人沿已供 `10.1.2.22`、`10.1.2.3` 的原私有 provider fresh 核实际 owner、管理基础与 CLI/UDS/Agent target 资格，给出两个逻辑 Node 各自正常 F11→F12 的最小资源方案。必要且无冲突的技术准备按已授资源自主；先核 owner，不默认现场闲置。若现 provider 缺精确来源，交具体缺项/owner，不试默认 identity 或换 provider。必要两 VM 测试权限取2026-10-30定向纠正及当前授权，不套用旧 #2032 的目录限制，也不扰既有服务/原件。
+
+首重要 provider checkpoint（2026-11-02T01:43Z）：本人只读使用两 VM 各自原 mode600 私料 `node-test-vm-20261012.json`、`controller-docker-host-2032.json`，不试默认 identity。`.22` 的实际 ed25519 指纹 `SHA256:BfIwUCFWluPHQaRV71lPUMTjf9MuNO8dxH4G/4XFwZY` 与 `/root/.ssh/known_hosts` 原可信指纹 `SHA256:3cfVCy7c0aiGsKObZfizwXo4c2wVJ71X88r+g0sfEBg` 不符，认证前拒绝，当前 owner/身份未证。`.3` 原 password provider/既有 host trust 与 sudo-n root 已通过，实际 Debian12/amd64/systemd；canonical Node/Core 未装，SSH/PID2507 与四个现有容器仍在用，仅证基础，CLI/UDS/Agent target/F11/F12 未执行。两端未写入/部署。原 proof 仍硬编码154受限 SSH 与已过期 cutoff，旧 argv 不能拿来跑新资源；下一输入/authority/端点及公开 marker 来源须先逐项声明，不延长154或改原Cobalt封存。当前唯一W材料指令 `pm3546-w-materials-source-only`/turn `01a199ea-bf85-70f1-a418-4ff4a72e489e` 正在原三proof内准备，尚无 PM 审过的新版本，未正常跑。精确证据与最小解除取 [本段 provider 原件](/work/xui/.worktrees/pm04-binding-patch-2218/.local/binding-patch/pm3546-first-provider-counterexample.json)：由当前 SUP 沿原链核 `.22` 当前 owner 与可信 host-key 来源后，PM 才作该端认证/基础及两端正常 CLI/资格准备。本段已到首重要反证结束点，交 SUP 当turn明确下一有限区间或同任务交权；不自动安装、第二修正或正常链。
 
 原 Cobalt `pm-normal-1` 已 seed 未 run；本人原七组 full14、input/expected/key/setup/wrapper/全库均原址不改，不替代 W 非零历史，不预宣会过。新资源若要求 endpoint/测试输入变化，先在本 Task 写实际来源、目的、逐项差异及对独立预期的影响，再作必要准备；原 fixture 仍保留。154 已过期，旧14:27首选154及随后首跑条件失效，本段不执行 normal7/Cobalt、reseed旧根或 oracle/adapter writer。
 
