@@ -1,6 +1,30 @@
 # 单节点既有 Client Binding 独立局部编辑 #2218
 
-> 最高 current（2026-11-02）：PM01a19749因新Root端点准备增长/上下文可靠性登记同任务安全交接3567，停新增业务判断/W派遣；当前SUP仍01a199d5，原PM-W/assigned/branch/Sol-max never-full和完整#2218目标不变。SUP已沿唯一sup3567 result创建正式继任01a19a53，尚待本人startup与实际换绑，原PM只收口文档及本人当前turn控制。原材料8cacf992/39全DB来源已亲审；本段只完成VM3新资格image c691074c…和公开staging，两个Node/marker未创建、未资格/正常run，全部构建/SSH通道已结束。原DD/五旧容器、原Cobalt已seed未run/所有sealed保全；154过期不新source。不借3539旧release，不delivered/accepted。
+> 最高 current（2026-11-02T03:57Z）：正式 PM04-2218 已沿唯一 sup3567 result 实际绑定本人 `01a19a53-88c1-7aa1-b37c-a4ff21892423`。SUP 原 startup-review ready=true；fresh 前任对应 release/最新01a199e4 completed/error=null/fullqueue空，旧 archive=complete。一次 takeover-complete decision3571 和原 W 身份通知已真实发出；不等普通 ack。原 assigned/branch/Sol-max never-full、唯一 W 原3c33/Sol-high、完整 Binding/Review/PM 合并/W验收和40路径保持。当前仍 image 已建、两 Node/marker 未创建或资格，未正常run；下一步只接下面原三字段有限准备。
+
+## PM3567 本任实际接管与有限准备（2026-11-02）
+
+本人启动理解与实际控制证据：[pm3567-successor-understanding.md](/work/xui/.worktrees/pm04-binding-patch-2218/.local/binding-patch/pm3567-successor-understanding.md)、[startup-version-environment-receipt.json](/work/xui/.worktrees/pm04-binding-patch-2218/.local/binding-patch/pm3567-startup/startup-version-environment-receipt.json)、[finish-handoff-result.json](/work/xui/.worktrees/pm04-binding-patch-2218/.local/binding-patch/pm3567-startup/finish-handoff-result.json)。原3553/3564材料审结论归前任署名，本人独立产品验收未发生。
+
+本任三字段逐值取创建者原 [sup3567-pm-successor-work-interval.json](/work/xui/.local/supervisor-binding-partial-20261101/sup3567-pm-successor-work-interval.json)，与原任务/原请求、result、本人首turn已核适配：
+
+```json
+{
+  "scope": "作为capi同账号正式独立持久非fork PM04-2218同任务继任，原assigned /work/xui/.worktrees/pm04-binding-patch-2218、branch codex/pm04-binding-patch-2218、gpt-6.1-sol/max never/full，无helper。完成本人唯一startup、当前3567包/原Task完整适用合同、真实配置与首输入核验，沿唯一sup3567-pm-successor-result换绑；保持唯一W04-binding-patch-2218由PM独管。接续原SUP3564已授有限准备，从VM3已建c691074c image未建container停点核原owner/镜像/source与真实systemd/SSH依赖，再准备两隔离canonical Root Node资格、公开marker及完整14新输入差异；必要最小三proof材料仍由原W按PM明确有限段承担。原完整Binding结果/Review/PM合并/W验收保持，不增加正常run授权。",
+  "end_condition": "新任交原image/systemd-SSH依赖和两个真实canonical端点/CLI-UDS-Agent target-snapshot及marker来源、完整输入差异的首实质可执行checkpoint，或最早新的资源/权限/保全/产品合同重要反证，并交清原错误、已证未证、控制/owner和最小解除。创建/startup/换绑/通知或build成功不算本任完成；到点交当前SUP当turn有据决定下一有限段并实际推进或唯一同任务交权，不自动normal7/Cobalt/第二修正。",
+  "review_triggers": "开始反复重建已核Root配置/授权/原件边界、技术准备增长为通用provider或PM长期实验室、不能核清旧PM最新turn/控制或实际self cwd-model、systemd/cgroup/SSH方案需覆盖旧服务/容器/DB/身份/包或改daemon/宿主root、实际两Node隔离/资格不成立、marker和完整14来源需业务取舍、40路径外生产Node/Compiler/traffic/schema/deps/framework差量、原sealed/历史需变、任何保全或单写者冲突。154截止2026-11-01T16:00Z不延长不新source-run；新image/资格Rootkey为同Task继承保护、不重建或借别Role私料，SUP/W不读PM私值。原Cobalt7full14/input/expected/key/setup/wrapper/DB已seed未run，所有旧新roots/refs/bundles/DB-key/seals/八oracle/SSHkeys原址原owner；Git禁维护/fetch禁prune。"
+}
+```
+
+恢复续任三依据：本人已完成本次唯一 startup 与原 provider/consumer 阅读，原 image/source/CLI-UDS消费与当前两端资格判断直接相连，不需重读旧矩阵/919文件/Root授权；真实自身配置/身份/原首input/当前7c3 clean和SUP ready相符，稳定PM已本人实际接管、旧控制释放及归档完成，原W管理边界清楚；收益仅到原image/systemd-SSH、两canonical/marker及完整14来源首checkpoint或最早重要反证，届时交当前SUP具体决定，不沿目标未完自动扩段。上下文恢复未改变原三字段，接续仍有此具体依据。
+
+执行前来源仍取原 [resource-plan.json](/work/xui/.worktrees/pm04-binding-patch-2218/.local/binding-patch/pm3564-two-node-preparation/resource-plan.json)、原context/资产/两bootstrap输入及已建c691074c镜像；同Task原Root资格key仅保护继承，不重生。先用原wcyws password/sudo-n及既有受信known_hosts fresh真实owner、原镜像/context、43121–43125和五旧容器。真实镜像unit依赖只在本Task新namespace定向查明，必要普通最小技术修正保旧image/根/失败；不因继任重build/upload、不动hostPID/旧cgroup/daemon/宿主root。
+
+候选资源和来源不变：VM3 qual-a/b各独立FHS/DB/config/UDS/Agent/Core/NodeID；SSH43121/43122、API43123/43124，private PID/cgroup、host network不同端口、新tmpfs/run，无旧canonical/DB/root/cgroup bind。server pins尚不存在，须新endpoint首次生成后经原受信管理通道取公开pin，不能用image默认hostkeys。公开GUA marker43125/literal和完整14业务输入差异均尚未资格；新空API资格输入不当CompiledNode/正常业务，原Cobalt七full14/input/expected/key/setup/DB未run原址保留，不从产品输出造oracle。
+
+本次新实测收据仅在 assigned `.local/binding-patch/pm3567-two-node-qualification/`，原3564根与所有失败/成功原件保留。原W已收到真实新PM身份，尚未发新材料/现场/run任务；必须真实资源和逐项14来源先落本Task，再给其原README/prepare.go/run.mjs必要有限段，不接触PM私料。
+
+> PM3564 交回时 current（历史，2026-11-02）：PM01a19749因新Root端点准备增长/上下文可靠性登记同任务安全交接3567，停新增业务判断/W派遣；当前SUP仍01a199d5，原PM-W/assigned/branch/Sol-max never-full和完整#2218目标不变。SUP已沿唯一sup3567 result创建正式继任01a19a53，尚待本人startup与实际换绑，原PM只收口文档及本人当前turn控制。原材料8cacf992/39全DB来源已亲审；本段只完成VM3新资格image c691074c…和公开staging，两个Node/marker未创建、未资格/正常run，全部构建/SSH通道已结束。原DD/五旧容器、原Cobalt已seed未run/所有sealed保全；154过期不新source。不借3539旧release，不delivered/accepted。
 
 > 原3493交回声明（历史）：原 PM 已登记同任务交接3493，完整当前交回和原W3494安全状态见本 assigned 树 [.local/binding-patch/handover3493.md](/work/xui/.worktrees/pm04-binding-patch-2218/.local/binding-patch/handover3493.md)。本能力未 delivered/accepted；以下冻结合同保留，PM/Worker thread 的当前绑定以消息箱和该包实际换绑记录为准。
 
