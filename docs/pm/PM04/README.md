@@ -106,7 +106,7 @@
 
 ## 当前状态
 
-[#2218 单节点既有 Binding 局部编辑](workers/node-client-binding-patch.md)仍未delivered/accepted。新SUP01a19a7e原A-only段已交[首A资格结果](workers/node-client-binding-patch.md#pm3574-a首资格结果2026-11-02t0440z)：原owner/tuple/API raw不变，补同zip geoip.dat后只一次显式retry managed，正常RootCLI→UDS→Agent target/snapshot成立，Core398/boot398:7254933、Agent434 active，DB inode/owner和原五hash保留。空业务online source_unavailable/no_live_window不冒业务ready或F11-F12。现A归同PM01a19a53保管，全部命令/连接结束、owner start_attempted=true不得二次bootstrap；B/marker/W新段/完整14来源与正常Binding仍未完，交当前SUP决定下一有限段。原assigned/branch/Sol-max never-full/唯一W、旧服务/全部sealed/Cobalt/40路径与完整Review/PMmerge/W验收保持。
+[#2218 单节点既有 Binding 局部编辑](workers/node-client-binding-patch.md)未delivered/accepted。当前SUP01a19a7e核3578/f186d89d A首资格后，明确同PM01a19a53仅[B首次独立canonical资格段](workers/node-client-binding-patch.md#pm3578-b首次独立canonical资格2026-11-02)。A原owner/DB/空业务语义与运行保持，不再bootstrap A；原镜像/ssh新layer差量/zip/PM key直接复用，新B独立namespace/FHS/DB/NodeID/pin，fresh名/port后正常首次bootstrap一次→CLI/UDS/B target。B首结果或首重要反证即交SUP，不marker/第二B/三proof/W材料/normal7/Cobalt。原assigned/branch/Sol-max never-full/唯一W、旧服务/全部sealed/40路径和完整Review/PMmerge/W验收保持。
 
 [#1852 指定 Node 解除 Client Binding](workers/client-unassign-workspace.md#pm独立验收与交付)接通完整 `/clients` 实际Client/Node确认→单条精确持久DELETE→真实单Node report及同库重开→原Compiler仅该Node排除→原显式Push移除远端。全局身份/凭据、其他关联、Draft/version/applied、A/B/资格与全部账本历史保持，disabled/空Binding可解除，无自动SSH/F12/Task/Push。PM独立正常嵌入SPA/SQLite与两真实官方Core已验取消零请求、实际SQL500保输入、14表只少目标Binding、重开、Push前可用后拒绝且另一Node同身份/目标其他Client可用；隔离服务管理与预备输入见任务。唯一正式Worker Sol/high自然交付，PM独占集成/验收/合并/收口；具体启动、唯一PR与Role/resource终态取 [Issue1852](https://github.com/wcyws/xui/issues/1852) / [tracking830](https://github.com/wcyws/xui/issues/830)。不计完整C29-F08或partial。
 

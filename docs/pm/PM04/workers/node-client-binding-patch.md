@@ -1,6 +1,24 @@
 # 单节点既有 Client Binding 独立局部编辑 #2218
 
-> 最高 current（2026-11-02T04:40Z）：原SUP3574-A-only段首次显式retry已managed，原TaskID/NodeID/PlanID/Raw API对象不变，仅新增retry_of和同zip既有geoip.dat。A真实Root CLI→canonical UDS→Agent target/snapshot成立，CorePID398/boot398:7254933、Agent434 active；DB inode54134353/root0600保留，原owner现start_attempted=true，不能再当可retry前置。空业务snapshot仍source_unavailable/no_live_window/running_config=null，不冒F11/F12。已到A首结果，原源/控制/三依据交[本次checkpoint](/work/xui/.worktrees/pm04-binding-patch-2218/.local/binding-patch/pm3574-a-owner-once/a-owner-once-checkpoint.md)给当前SUP01a19a7e决定下一有限段；不自动B/marker/W材料/第二A/normal7/Cobalt。
+> 最高 current（2026-11-02，B首次有限段）：当前SUP01a19a7e已亲读3578/f186d89d并授同PM原B首次独立资格段。A原owner一次managed/DB inode/原API对象与空业务边界保持，本段不再bootstrap A；只fresh B名/43122/43124及原请求，原c691074c新B layer复用已证ssh差量与同zip必要geoip，新B独立namespace/FHS/DB/NodeID/host pin，正常bootstrap首次一次→CLI/UDS→B target/snapshot。先记录本原三字段和三依据；尚未作B创建/执行。B首结果或首重要反证即交当前SUP，不marker/W材料/第二B/normal7/Cobalt。
+
+## PM3578 B首次独立canonical资格（2026-11-02）
+
+原指令sup3578-b-first-canonical-qualification已实读，三字段适配完整原#2218：仅补尚缺的第二个独立正常管理目标，A保持，不授权marker/预期设计/正常run。本人与SUP当前配置/owner/原Task可靠，原已核image/ssh差量/zip/Root pin来源和空业务解释直接耦合；本段不重建Root授权、私料或旧矩阵。收益只到B首资格或首重要反证，不因managed结果扩段。本人fresh同assigned/唯一branch/f186d89d clean/Sol-max/inProgress/error=null，未登记本人再次交接。
+
+三字段逐值取[sup3578-pm-b-first-interval.json](/work/xui/.local/supervisor-binding-partial-20261101/sup3578-pm-b-first-interval.json)：
+
+```json
+{
+  "scope": "同一PM04-2218/01a19a53、原assigned/branch、Sol-max never-full在原#2218完整目标内接续3578。只新B首次独立canonical管理资格：fresh B名称/端口和无旧B请求，复用原已建c691074c image、已证新layer必要ssh依赖修正、同固定zip必要geoip与原B API-only输入；B有独立namespace/FHS/DB/Agent-Core/NodeID，经受信管理通道取独立server pin并用同Task原资格key严格Root SSH。原正常bootstrap-managed只首次一次，再正常CLI health/snapshot核B目标。保A现运行/owner，不复制A状态或再bootstrap A。",
+  "end_condition": "B首次bootstrap及独立Root CLI→canonical UDS→Agent target/snapshot的首实质管理资格结果，或最早原输入/资产/隔离/owner/保全/合同重要反证，交当前SUP原错/结果/已证未证/A保全/B控制与最小下一步；到界由SUP当turn有据决定下一有限marker/完整14来源或唯一同任务交权。不自动第二B尝试、marker/三proof/W材料/normal7/Cobalt/正常Binding run；完整两P0/两Node/F11-F12/全库/独立Review/PMmerge/W验收保持。",
+  "review_triggers": "B已存在或原请求不明、目标/端口/namespace/pin与原源不符，需拷贝A状态/改变旧image、原B API对象/rule/binary或额外生产路径，A和旧服务/五容器/daemon/hostroot/VM22-DD/原sealed被触及、key/provider或单写者冲突、模型cwd/context失可靠或准备增长。只本Task新B必要技术自主，154过期不新source-run；同Task原key仅PM保护不重生/不借别Role，SUP/W不读私值；40候选不扩，所有旧新roots/refs/bundles/DB-key/input-expected/seals/setup/八oracle/SSHkeys原址原owner；Git禁维护/fetch禁prune。"
+}
+```
+
+本段原B输入 `node-b-bootstrap.json` 保NodeID pm04-2218-qual-b、TaskID pm04-2218-qualification-3564-b、PlanID 5c186a6a…、API127.0.0.1:43124，SSH43122。使用原c691074c镜像与原公开补正entrypoint SHA f09253ad…，不从A运行态克隆；各private PID/cgroup/mount/FHS/DB/UDS/Agent/Core需真实核，不拿同IP不同port当隔离。先fresh B名称/两个port；若已有或unknown只核原对象，不另建/重放。首次namespace hostkey由原受信管理通道取B自己的公开pin，严格同Task原PM key认证，原A pin/DB/owner/hostkeys不copy。必要geoip只本B原zip内供实际lookup，原API-only rule/binary/image保持。
+
+仅首次一次原bootstrap-managed→正常xnode agent health --json/xnode snapshot --json，已证管理与空业务unavailable分别交原源；A保运行/owner/start_attempted=true，不再bootstrap。B首结果即到界，全部命令/连接/控制/A保持情况交当前SUP有据决定marker/完整14来源有限段。原W/三proof和Cobalt/VM22/154/五旧容器/daemon/hostroot、全部roots/refs/seals保持，本段源只`.local/binding-patch/pm3578-b-first/`。
 
 ## PM3574 A首资格结果（2026-11-02T04:40Z）
 
