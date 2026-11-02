@@ -47,6 +47,21 @@ const base = `http://127.0.0.1:${input.controller_port}`;
 let controller, browser, page, tunnel, touched = false, guardUnit = false, inboxMounted = false, markerPID;
 const events = [], actions = [];
 let generation = 1, remoteStartedAt;
+let firstCollectorWindow;
+function firstCollectorError(journal) {
+  return journal.split('\n').find(line => /\bERROR NODE_TRAFFIC_CYCLE\b/.test(line));
+}
+async function checkFirstCollectorError(phase) {
+  if (!firstCollectorWindow) return;
+  const command = `journalctl -u xnode-agent.service --after-cursor ${quote(firstCollectorWindow.cursor)} --no-pager -o short-iso-precise`;
+  const journal = await ssh(command);
+  await save('first-collector-window-journal.txt',journal);
+  const error = firstCollectorError(journal);
+  if (error) {
+    await save('first-collector-error.json',{phase,cursor:firstCollectorWindow.cursor,first_cycle_error:error,journal_source:command,complete_journal:journal});
+    throw new Error('first normal collector error: '+error);
+  }
+}
 async function api(path, method = 'GET', body, label = path.replaceAll('/', '_')) {
   beforeCutoff();
   const response = await fetch(base + path, { method, ...(body === undefined ? {} : { headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }) });
@@ -133,6 +148,12 @@ async function compile(name, n = node) {
 }
 async function push(name) {
   beforeCutoff();
+  if (name==='initial') {
+    const cursorOutput=await ssh('journalctl -u xnode-agent.service -n 0 --show-cursor --no-pager');
+    const match=cursorOutput.match(/^-- cursor: (.+)$/m); assert.ok(match,'first collector window requires the real journal cursor');
+    firstCollectorWindow={cursor:match[1]};
+    await save('first-collector-window-start.json',{boundary:'first explicit Push through first target P0 connections',cursor:match[1],original_output:cursorOutput});
+  }
   await snapshot(name+'-before-push');
   await page.goto(base + '/deployments');
   await page.locator('#deployment-node').selectOption(node.id);
@@ -142,7 +163,7 @@ async function push(name) {
   await save(`${name}-push-accepted.json`, { status: response.status(), body: wire });
   assert.equal(response.status(), 202); assert.equal(wire.ok, true); assert.equal(wire.data.status, 'queued');
   let task;
-  for (let i=0;i<180;i++) { const r=await api(`/api/v1/tasks/${wire.data.id}`, 'GET', undefined, `${name}-task-${i}`); task=r.body.data; if (['succeeded','failed'].includes(task.status)) break; await sleep(500); }
+  for (let i=0;i<180;i++) { const r=await api(`/api/v1/tasks/${wire.data.id}`, 'GET', undefined, `${name}-task-${i}`); task=r.body.data; await checkFirstCollectorError(name+'-task-'+i); if (['succeeded','failed'].includes(task.status)) break; await sleep(500); }
   assert.equal(task.status, 'succeeded'); assert.equal(task.phase, 'applied');
   assert.equal(task.payload.outcome, 'applied'); assert.ok(task.payload.receipt);
   const view = await api(`/api/v1/nodes/${node.id}/draft`, 'GET', undefined, name + '-applied');
@@ -181,6 +202,7 @@ async function reopenBinding(name, saved) {
 async function connection(name, n, c, branch, allowed, pin) {
   beforeCutoff();
   const socks = proof.socks_port, prefix = `${name}-${n.id}-${c.id}-${branch}`;
+  await checkFirstCollectorError(prefix+'-before');
   const settings = branch === 'raw' ? { address: '127.0.0.1', port: proof.raw_forward_ports[input.nodes.indexOf(n)], id: c.vless_uuid, encryption: 'none' } : { address: n.host, port: n.hy2_port, version: 2 };
   const stream = branch === 'raw' ? { network: 'raw', security: 'none' } : { network: 'hysteria', security: 'tls', hysteriaSettings: { version: 2, auth: c.hy2_auth }, tlsSettings: { serverName: input.tls_server_name, alpn: ['h3'], pinnedPeerCertSha256: pin } };
   await save(prefix + '-client.json', { log: { loglevel: 'warning' }, inbounds: [{ listen: '127.0.0.1', port: socks, protocol: 'socks', settings: { auth: 'noauth', udp: true } }], outbounds: [{ protocol: branch === 'raw' ? 'vless' : 'hysteria', settings, streamSettings: stream }] });
@@ -195,6 +217,7 @@ async function connection(name, n, c, branch, allowed, pin) {
     const output = result?.stdout ?? failure?.stdout ?? '';
     const body = output.slice(0,-4), httpStatus = output.slice(-3);
     await save(prefix + '-connection.json', { pid: native.pid, allowed, curl_argv: curlArgs, http_status: httpStatus, exit_code: failure?.code ?? 0, stdout: body, stderr: result?.stderr ?? failure?.stderr ?? '' });
+    await checkFirstCollectorError(prefix+'-after');
     if (allowed) { assert.equal(failure, undefined); assert.equal(httpStatus,'200'); assert.equal(body, proof.marker_body); } else { assert.ok(failure); assert.notEqual(body, proof.marker_body); }
   } finally { const stopped = new Promise(resolve => native.once('exit', resolve)); if (native.exitCode === null) { native.kill('SIGTERM'); await stopped; } }
 }
@@ -206,6 +229,7 @@ async function connections(name, pin, nodes = [otherNode,node]) {
 }
 try {
   beforeCutoff();
+  await exec(resolve(bins,'prepare'),['-mode','node-history-material','-root',root,'-input',resolve(inputArg)]);
   await snapshot('prepared');
   remoteStartedAt=(await ssh('date -u +"%Y-%m-%d %H:%M:%S UTC"')).trim();
   const canonical = ['/usr/local/bin/xnode','/usr/local/bin/xnode-agent','/etc/xui/agent/config.json','/etc/xui/core/config.json','/etc/systemd/system/xray.service','/etc/systemd/system/xnode-agent.service','/opt/xui/cores/xray/26.7.28/xray'];
@@ -228,8 +252,8 @@ try {
   await upload(resolve(root,'core-install-plan.json'),remote+'/core-install-plan.json');
   await ssh(`chmod 755 ${quote(remote+'/bin/xnode')} ${quote(remote+'/bin/xnode-agent')} ${quote(remote+'/bin/prepare')}; ${quote(remote+'/bin/xnode')} init -node-id ${quote(node.id)} -root ${quote(remote+'/layout')} -state-db ${quote(remote+'/node.db')} -agent-binary ${quote(remote+'/bin/xnode-agent')} -service-user root -core-type xray -api-address 127.0.0.1:${node.api_port} -json > ${quote(remote+'/init-receipt.json')}`);
   await save('node-init-receipt.json',await ssh(`cat ${quote(remote+'/init-receipt.json')}`));
-  const historySeed='import sqlite3\ndb=sqlite3.connect('+JSON.stringify(remote+'/node.db')+')\ndb.execute("UPDATE traffic_counters SET uplink_total=?,downlink_total=?,cycle_usage=? WHERE scope_type=\'node\' AND scope_id=?",('+[node.history.uplink_total,node.history.downlink_total,node.history.cycle_usage,JSON.stringify(node.id)].join(',')+'))\ndb.commit()\n';
-  await save('node-history-seed.py',historySeed); await upload(resolve(root,'node-history-seed.py'),remote+'/node-history-seed.py'); await ssh(`python3 ${quote(remote+'/node-history-seed.py')}`);
+  await upload(resolve(root,'node-history-seed.py'),remote+'/node-history-seed.py');
+  await save('node-history-preparation-receipt.json',await ssh(`python3 ${quote(remote+'/node-history-seed.py')} ${quote(remote+'/node.db')}`));
   await ssh(`cp ${quote(remote+'/bin/xnode')} /usr/local/bin/xnode; cp ${quote(remote+'/layout/etc/xui/agent/config.json')} /etc/xui/agent/config.json; cp ${quote(remote+'/layout/etc/systemd/system/xnode-agent.service')} /etc/systemd/system/xnode-agent.service; systemctl daemon-reload; systemctl start xnode-agent.service`);
   await save('core-install-receipt.json',await ssh(`/usr/local/bin/xnode core install --json < ${quote(remote+'/core-install-plan.json')}`));
   await ssh(`${quote(remote+'/bin/prepare')} -mode bind-core -root ${quote(remote)} -core-binary /opt/xui/cores/xray/26.7.28/xray -core-config /etc/xui/core/config.json`);
@@ -276,6 +300,7 @@ try {
   assert.equal(direct.slice(-3),'200'); assert.equal(direct.slice(0,-4),proof.marker_body);
   await connections('initial',pin,[otherNode]);
   await push('initial'); await connections('initial',pin,[node]);
+  await checkFirstCollectorError('initial-P0-window-end'); firstCollectorWindow=undefined;
   await api(`/api/v1/clients/${client.id}/assign`,'POST',{node_id:node.id,inbound_ids:input.legacy,enabled:true},'legacy-full-assign');
   await clientsPage(); assert.equal(await page.getByRole('button',{name:'Save Binding',exact:true}).isDisabled(),true);
   const legacy=await api(`/api/v1/nodes/${node.id}/draft/compile`,'POST',{},'legacy-original-failure'); assert.notEqual(legacy.status,200);

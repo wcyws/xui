@@ -12,6 +12,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"strconv"
 	"strings"
 	"time"
 
@@ -44,12 +45,103 @@ type nodeInput struct {
 	Quota    int64                       `json:"quota_bytes"`
 	Mode     trafficpolicy.NodeUsageMode `json:"usage_mode"`
 	Document drafts.Document             `json:"draft"`
-	Bindings []struct {
+	History  struct {
+		Uplink   int64 `json:"uplink_total"`
+		Downlink int64 `json:"downlink_total"`
+		Cycle    int64 `json:"cycle_usage"`
+	} `json:"history"`
+	MappedHistorySource string            `json:"mapped_history_source"`
+	MappedScopeHistory  []json.RawMessage `json:"mapped_scope_history"`
+	Bindings            []struct {
 		ClientID   string   `json:"client_id"`
 		InboundIDs []string `json:"inbound_ids"`
 		Enabled    bool     `json:"enabled"`
 	} `json:"bindings"`
 }
+
+type scopeHistory struct {
+	Type        string `json:"scope_type"`
+	ID          string `json:"scope_id"`
+	Uplink      int64  `json:"uplink_total"`
+	Downlink    int64  `json:"downlink_total"`
+	Cycle       int64  `json:"cycle_usage"`
+	RawUplink   int64  `json:"last_raw_uplink"`
+	RawDownlink int64  `json:"last_raw_downlink"`
+	Boot        string `json:"xray_boot_id"`
+	UpdatedAt   string `json:"updated_at"`
+}
+
+// This mode only writes declared preparation material. It opens no DB, reads
+// no key and invokes no Compiler, Controller, Node, Core or remote provider.
+func writeNodeHistoryMaterial(f input, root string) {
+	n := f.Nodes[0]
+	if n.MappedHistorySource == "" {
+		panic("explicit artificial mapped history source required")
+	}
+	columns := []string{"scope_type", "scope_id", "uplink_total", "downlink_total", "cycle_usage", "last_raw_uplink", "last_raw_downlink", "xray_boot_id", "updated_at"}
+	expected := map[string]bool{}
+	for _, c := range f.Clients {
+		expected["client/"+c.ID] = true
+	}
+	for _, inbound := range n.Document.Inbounds {
+		expected["inbound/"+inbound.ID] = true
+	}
+	for _, outbound := range n.Document.Outbounds {
+		expected["outbound/"+outbound.ID] = true
+	}
+	var rows [][]any
+	var inboundLifetime, outboundLifetime int64
+	for _, raw := range n.MappedScopeHistory {
+		var fields map[string]json.RawMessage
+		must(json.Unmarshal(raw, &fields))
+		if len(fields) != len(columns) {
+			panic("each artificial scope row must declare exactly nine fields")
+		}
+		for _, column := range columns {
+			if len(fields[column]) == 0 || string(fields[column]) == "null" {
+				panic("each artificial scope field must be explicitly declared")
+			}
+		}
+		var row scopeHistory
+		must(json.Unmarshal(raw, &row))
+		key := row.Type + "/" + row.ID
+		if !expected[key] {
+			panic("artificial scope must match a unique original literal mapping")
+		}
+		delete(expected, key)
+		if row.Uplink < 0 || row.Downlink < 0 || row.Cycle < 0 || row.RawUplink < 0 || row.RawDownlink < 0 || row.Boot == "" {
+			panic("nonnegative counter fields and an explicit artificial boot marker required")
+		}
+		_, err := time.Parse(time.RFC3339Nano, row.UpdatedAt)
+		must(err)
+		rows = append(rows, []any{row.Type, row.ID, row.Uplink, row.Downlink, row.Cycle, row.RawUplink, row.RawDownlink, row.Boot, row.UpdatedAt})
+		if row.Type == "inbound" {
+			inboundLifetime += row.Uplink + row.Downlink
+		} else if row.Type == "outbound" {
+			outboundLifetime += row.Uplink + row.Downlink
+		}
+	}
+	if len(expected) != 0 || inboundLifetime < n.History.Uplink || outboundLifetime < n.History.Downlink {
+		panic("complete mapped artificial baselines must cover preserved Node lifetime")
+	}
+	declared := map[string]any{"source": n.MappedHistorySource, "columns": columns, "rows": rows, "node_id": n.ID, "node_history": []int64{n.History.Uplink, n.History.Downlink, n.History.Cycle}}
+	write(filepath.Join(root, "node-history-material.json"), declared)
+	bytes, err := json.Marshal(declared)
+	must(err)
+	script := "import json, sqlite3, sys\nmaterial=json.loads(" + strconv.Quote(string(bytes)) + ")\n" + `db=sqlite3.connect('file:'+sys.argv[1]+'?mode=rw',uri=True)
+columns=material['columns']
+query='SELECT '+','.join(columns)+' FROM traffic_counters ORDER BY scope_type,scope_id'
+before=db.execute(query).fetchall()
+with db:
+ row=db.execute("UPDATE traffic_counters SET uplink_total=?,downlink_total=?,cycle_usage=? WHERE scope_type='node' AND scope_id=?",(*material['node_history'],material['node_id']))
+ assert row.rowcount==1, 'exact original Node row required'
+ db.executemany('INSERT INTO traffic_counters ('+','.join(columns)+') VALUES(?,?,?,?,?,?,?,?,?)',material['rows'])
+after=db.execute(query).fetchall()
+print(json.dumps({'source':material['source'],'preparation_only':True,'columns':columns,'before':before,'after':after}))
+`
+	must(os.WriteFile(filepath.Join(root, "node-history-seed.py"), []byte(script), 0600))
+}
+
 type clientInput struct {
 	ID        string     `json:"id"`
 	Name      string     `json:"name"`
@@ -99,7 +191,7 @@ func write(path string, v any) {
 	must(os.WriteFile(path, append(b, '\n'), 0600))
 }
 func main() {
-	mode := flag.String("mode", "seed", "seed, snapshot, fault-on, fault-off, compile-cause, binding-cause, trust-read, bind-core")
+	mode := flag.String("mode", "seed", "seed, node-history-material, snapshot, fault-on, fault-off, compile-cause, binding-cause, trust-read, bind-core")
 	root := flag.String("root", "", "new private proof root")
 	fixture := flag.String("input", "", "independently frozen input.json")
 	key := flag.String("key", "", "own persistent Controller codec key")
@@ -113,6 +205,14 @@ func main() {
 		panic("explicit private root required")
 	}
 	ctx := context.Background()
+	if *mode == "node-history-material" {
+		var f input
+		b, err := os.ReadFile(*fixture)
+		must(err)
+		must(json.Unmarshal(b, &f))
+		writeNodeHistoryMaterial(f, *root)
+		return
+	}
 	if *mode == "bind-core" {
 		// This setup only binds the real unit. It must not open a Controller DB,
 		// start/enable a Core or substitute a system manager.

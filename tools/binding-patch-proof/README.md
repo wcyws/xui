@@ -1,5 +1,10 @@
 # Existing Binding presence PATCH normal proof
 
+The current interval prepares material only. The original 154 source expired
+at `2026-11-01T16:00Z`; these scripts grant no resource or normal-run authority.
+Keep the fixed endpoint/cutoff and all old roots until the PM explicitly defines
+the next interval and verifies each Node's real management/F11/F12 provider.
+
 Run the original Controller/embedded production SPA and normal background,
 authenticated SSH/CLI/UDS/RunAgent, real systemd and official Xray 26.7.28.
 The second Core consumes the other Node's complete original Compile as a
@@ -47,6 +52,57 @@ Binding being edited; index one is the independent control. Supply:
   b_buffer_quota,identity_buffer_name}`. `owner` is `worker` or `pm`,
   `control_unit` is `xui-binding-patch-OWNER-control.service`, and the two
   `raw_forward_ports` are unused local authenticated SSH loopback forwards.
+
+## Artificial complete scope preparation (not a normal run)
+
+The canonical Node additionally declares `mapped_history_source` and
+`mapped_scope_history`. Each row explicitly contains all nine SQLite fields:
+`scope_type`, `scope_id`, `uplink_total`, `downlink_total`, `cycle_usage`,
+`last_raw_uplink`, `last_raw_downlink`, `xray_boot_id`, `updated_at`.
+Use the original Client IDs and typed inbound/outbound object IDs, not tags
+in place of IDs. Cover every original mapping once. Declare each value's
+artificial source, direction/cycle allocation, raw baselines, boot marker and
+time in the owner's new material directory before any product output.
+
+Node aggregate lifetime is not reversible history. One artificial choice may
+put inbound lane `211` on the original RAW scope and outbound lane `212` on
+the original freedom scope, with cycle `101` explicitly allocated; declare
+the other inbound and each Client independently. Preserve the original
+nonzero Node and every old input/expected/key/setup/seal. Do not call the new
+allocation historical recovery or treat artificial Client baselines as traffic.
+
+Build the preparer into a new private directory, then generate material only:
+
+```sh
+PRIVATE_PREPARER -mode node-history-material -root NEW_PRIVATE_MATERIAL -input DECLARED_INPUT
+```
+
+This mode reads no key, opens no DB and invokes no Compiler/Controller/Node/Core.
+It writes `node-history-material.json` and `node-history-seed.py`. The latter
+takes an already existing, isolated Node DB path; it retains the original
+Node seed operation, inserts complete mapped rows without overwriting rows,
+and returns a nine-field before/after preparation receipt. Local checks use
+only a new artificial SQLite state with the real counter DDL. An input copied
+from normal6 still has its old root/expired endpoint and is **not run-ready**.
+
+The normal runner now opens a journal cursor before its first explicit Push,
+checks the actual first `ERROR NODE_TRAFFIC_CYCLE` during existing Task polls
+and before/after first target P0 requests, and saves the complete original
+journal window plus the first error before later Save stages or the late B
+assertion. The watcher ends after that initial target window; it adds no P0
+probe, retry or production behavior. The original `finally` recovery remains.
+
+The original normal6 journal has 24 cycle entries: one initial unavailable and
+23 `node_reconcile` errors. A separate `NODE_TRAFFIC_UNAVAILABLE` warning made
+25 traffic log events; preserve the old report and journal, and put the count
+correction in a separate source receipt. Its 39 whole-DB snapshots each retain
+the actual 27 tables, schema, declared columns, per-cell `typeof` and BLOB hex.
+Index original setup seed, field Save, zero-write Compile, Push Task/applied,
+normal observations and SQL-trigger fault windows separately. SQL Frozen JSON
+and Task status/payload are the store providers' representations; the public
+14-field Compile response is a separate projection. Preserve both original
+bytes and source mappings; material checks prove neither normal traffic nor PM
+acceptance.
 
 The marker listens on `0.0.0.0:proof.marker_port` on the same authorized VM.
 Its HTTP target is `http://nodes[0].host:proof.marker_port/worker-proof`
