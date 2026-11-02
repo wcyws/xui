@@ -1,6 +1,33 @@
 # 单节点既有 Client Binding 独立局部编辑 #2218
 
-> 最高 current（2026-11-02T03:57Z）：正式 PM04-2218 已沿唯一 sup3567 result 实际绑定本人 `01a19a53-88c1-7aa1-b37c-a4ff21892423`。SUP 原 startup-review ready=true；fresh 前任对应 release/最新01a199e4 completed/error=null/fullqueue空，旧 archive=complete。一次 takeover-complete decision3571 和原 W 身份通知已真实发出；不等普通 ack。原 assigned/branch/Sol-max never-full、唯一 W 原3c33/Sol-high、完整 Binding/Review/PM 合并/W验收和40路径保持。当前仍 image 已建、两 Node/marker 未创建或资格，未正常run；下一步只接下面原三字段有限准备。
+> 最高 current（2026-11-02T04:13Z）：正式PM01a19a53已本人实际接管并通知唯一W，原scope未扩。原c691074c image/source已fresh，A真实私有PID/cgroup/systemd及严格pin Root SSH成立；第一次原managed bootstrap在core-check exit23，原API-only配置引用geoip:private而安装目录缺geoip.dat。同固定archive已核有该文件，Agent/Core inactive、UDS absent，owner start_attempted=false；B/marker未建，未正常run。已到本任首重要反证，原错/控制/保全/三依据和最小解除交[本人checkpoint](/work/xui/.worktrees/pm04-binding-patch-2218/.local/binding-patch/pm3567-image-core-counterexample-checkpoint.md)，等待当前SUP当turn有据新有限段或唯一交权；不自动再bootstrap/normal7/Cobalt。
+
+## PM3567 首真实资格重要反证（2026-11-02T04:13Z）
+
+原创建三字段已到最早重要反证边界。原image真实ssh.service.requires/socket-mask依赖已在新A layer最小修正，旧image/context不动；A Root SSH及PID/cgroup隔离已证。首次原bootstrap只一次，phase=core-check/exit23；原Core26.7.28/hash相符，一次只读校验定位缺`/opt/xui/cores/xray/26.7.28/geoip.dat`，同固定zip含原数据。失败owner/state DB保留，start_attempted=false，Agent/Core inactive/UDS absent。B/marker未创建、CLI→UDS→Agent target→snapshot/完整Binding未证。全部命令/连接结束，A运行仅systemd/SSH归本PM；五旧容器各实际字段相符，第一次Mounts字节比较原错和逐项补证同存。原W身份turncompleted/null/fullqueue空，无新材料/现场/run派遣。
+
+原源、原错、owner、三依据与最小解除取[pm3567-image-core-counterexample-checkpoint.md](/work/xui/.worktrees/pm04-binding-patch-2218/.local/binding-patch/pm3567-image-core-counterexample-checkpoint.md)。候选解除仅同固定archive既有geoip.dat到新namespace实际查找路径，保持geoip:private和原binary/API输入；需当前SUP明确下一有限段并按原BeginBootstrap的retry_of/NodeID/PlanID/owner合同接续，不重建DB/marker，不改生产Node等40范围外路径，不自动第二bootstrap或正常链。VM22/154/Cobalt/sealed与所有失败根原址原owner保持。
+
+完整14当前逐项差量/来源登记如下；资格输入是原公开API-only对象，CompiledNode尚未生成，新的独立业务输入和预期仍待实际正常输出前逐项明确，原Cobalt七full14全部保留。
+
+| 字段 | 当前已知来源、差量与未证 |
+|---|---|
+| node_id | 原Cobalt原值不改；资格A预声明pm04-2218-qual-a，B仅候选pm04-2218-qual-b，新的CompiledNode成员关系未生成。 |
+| core_type | 资格原输入xray，已安装binary对应；正常新输入的该字段仍沿原合同，未Compile。 |
+| target_version | 固定26.7.28和原archive/binary hash已实核；原封存版本不变。 |
+| api_address | A原输入127.0.0.1:43123，B候选43124，尚无Core API listener；新的业务metadata需由独立输入给出。 |
+| config | 原公开API-only空业务对象含geoip:private；新正常两P0/Draft/退休引用与五组patch业务config尚未定义/Compile。 |
+| json | 对应config的原序列化来源，资格只读验证对象已封；正常完整CompiledNode JSON预期未生成，不从输出反造。 |
+| client_identities | 新独立PM/W身份输入尚未选定，原封存凭据/映射不复用或改写。 |
+| inbound_bindings | 新Node/两P0入站与原旧有序重复/退休关联场景待独立输入明确；资格只有API入口，无业务Binding。 |
+| outbound_identities | 新身份/出口tag映射与独立A/B计量来源待明确；资格direct/block不冒业务出口映射。 |
+| service_identities | 新两P0服务/身份索引待独立业务输入明确；资格无服务身份。 |
+| relay_outbounds | 新业务Relay保留/排除依据尚待输入明确；资格API-only不导出Relay或新业务语义。 |
+| warnings | 只沿原业务输入和完整Compiler合同作独立预期；当前未Compile，不认空warnings通过。 |
+| validation | 原API配置validator实际exit23已保；完整业务Compile validation仍未尝试。 |
+| trace | 新NodeID/API/成员及既有被排除关联的完整trace来源待逐项输入明确；资格receipt不冒Compiler trace。 |
+
+host10.1.2.3/SSH43121–43122、同TaskPM资格credential引用和各server pin是管理metadata；当前仅A pin实有，W/SUP不读PM私值。新的静态导出公网host/业务端口来源尚未确定；GUA43125 marker仍候选未bind/验证，旧RAW/HY2公开端口不自动移植。原README/prepare.go/run.mjs还保SSHPort22/154固定provider等消费限制，尚无新材料修改授权。
 
 ## PM3567 本任实际接管与有限准备（2026-11-02）
 
