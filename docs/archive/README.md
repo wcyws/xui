@@ -17,7 +17,7 @@
 
 ## 用户原始表达
 
-- [2026-11-05 NAS权限收窄与自建测试资源清理](2026-11-05_USER_NAS_SCOPE_AND_CLEANUP.md)：逐字保留用户纠正；现行NAS/Node VM权限及收口责任取 [USER_REQUIREMENTS](../user/USER_REQUIREMENTS.md)，不以旧DD授权扩大NAS权限。
+- [2026-11-05 NAS权限收窄与自建测试资源清理](2026-11-05_USER_NAS_SCOPE_AND_CLEANUP.md)：保留NAS权限、第二VM与扩容、正式spec及立即交接的完整用户原话（密码遮蔽）；现行NAS/Node VM权限及收口责任取 [USER_REQUIREMENTS](../user/USER_REQUIREMENTS.md)，不以旧DD授权扩大NAS权限。
 
 - [2026-11-05 最短路径与全部 Role 职责](2026-11-05_USER_ROLE_RESPONSIBILITY.md)：逐字保留本轮三条用户原话；共用规则仍取 [USER_REQUIREMENTS](../user/USER_REQUIREMENTS.md) 与 [DELIVERY](../core/DELIVERY.md)，不另设审批或测试矩阵。
 

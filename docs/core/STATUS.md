@@ -6,6 +6,18 @@
 
 当前文档核对：2026-10-11；#2081/#2083/#2085/#2087/#2089/#2091/#2093/#2095 相关范围复核：2026-10-17；#2103/#2105/#2107/#2109/#2111/#2113/#2115相关范围复核：2026-10-18；#2117跨节点Copy范围复核：2026-10-19。产品事实以各能力原任务为准，静态导出共享来源/限制见[#1978](../pm/PM15/workers/static-links.md)，VLESS WS/gRPC/XHTTP 能力见[#1980](../pm/PM15/workers/vless-transport-links.md)，整体订阅文件见[#1982](../pm/PM15/workers/subscription-file-import.md)，单连接native文件及PM独立新p2原Blob/Core两marker证明见[#1984](../pm/PM15/workers/xray-client-json.md)。本文保存当前能力、缺口/owner 与保全入口；Git/GitHub/Role 使用前 fresh 查询。精确字段、调用与验证前提取原任务，职责只取 [DELIVERY](DELIVERY.md)。
 
+## 测试资源与保管
+
+权限唯一取[USER_REQUIREMENTS](../user/USER_REQUIREMENTS.md#测试资源与宿主边界)，资源由稳定Supervisor协调、获派PM管理具体单写者；换任按原任务交清，不能从idle/archive推定资源空闲。
+
+| 资源 | 当前事实与接续入口 |
+|---|---|
+| VM `10.1.2.22` | 既有最大权限测试VM；本轮未重新检查其在线状态或扩容结果，使用前核实际owner/状态。 |
+| VM `10.1.2.23` | 新Debian12，静态IPv4 `10.1.2.23/27`、网关 `10.1.2.1`；root SSH及开机自启、真实重启后的地址/SSH/DNS已验。10GiB虚拟盘已扩展根分区和ext4，根约9.7GiB、当次可用约8.1GiB；容量变化按实查。实际记录 `/work/xui/.local/vm23-setup-20261105/README.md`，凭据仅本机受限profile。 |
+| NAS `10.1.2.3` | 本轮4个自建Node测试容器、2专用镜像和 `test/xui-pm15-2222`、`test/pm04-binding-patch-2218` 已回收，必要证据移存本地；用户4个容器关键状态保持。旧运行曾使用privileged不改写为最小权限证明，不复建；其他旧资料目录未据名称删除。原件 `/work/xui/.local/supervisor-header-custom-native-20261105/nas-cleanup-independent-final.json`。 |
+
+用户已要求本轮正式文档整理后立即唯一交接，由新任自动继续项目；先前“VM准备完成后等用户再继续”的临时等待已被解除。原#2222产品已合并，完整PM验收及归档取原Issue/消息箱，由新任承接未完事项；不能以merge或正常测试代Role验收，不重开已accepted Worker或#2218。
+
 ## 当前协调与工作方式
 
 [#2211 HY2 单 UDP Sudoku native](../pm/PM15/workers/hy2-sudoku-native.md)已实现原 F06 同次 PreparedEndpoint/final/member 的完整文件表达，十字段/alias/null/有效 ASCII/custom pattern 与 uint32 padding 原值保持；raw/Base64 unsupported/null、URI-null、原 source/身份/Binding/B/A/runtime 和 ZIP 零 partial 不变。唯一 Worker Acer 与 integrating PM 派前封存的不同 Willow 已分别完成 FinalMask 空 settings 控件 Save→同 DB/key 新 Controller/browser 全文回读 Compile→显式 Push 六阶段 applied→正常 Clients 原 Blob→固定 Core 26.7.28/5ca6f4b 真双向、仅错 PSK 拒绝和原 Blob 恢复，Y/source/端点/ZIP 同次字节也闭合。旧 Acer runner1/外层0、compare/file PID unknown、提前收尾及旧 3304 SIGSEGV/runtime_unknown/恢复失败/晚读首错因果边界不回填；新成功不反推生产修复。产品 PR/head、Worker 接受归档及资源 owner/期限准确状态取原 #2211/#2212 和消息箱；本任只到本能力最后收口交 SUP，不跨下一能力。封存私料、全部成功失败、原 SSH keys/remote before-root-bundle-Core/指定树 branch refs 保留，source 截止不延长，最终 Docker/LAN/公网目标保持。

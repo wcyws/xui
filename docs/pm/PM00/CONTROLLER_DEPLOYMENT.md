@@ -25,7 +25,7 @@ sha256sum "$XUI_ARCHIVE"
 docker load --input "$XUI_ARCHIVE"
 ```
 
-本题实际两次构建复用原 `web/build-production.sh`，固定官方 Node22.23.3/npm10.9.9/Go1.25.14/Debian12，fresh SPA/build；历史受限runtime的网络/安全参数仅保留在[原Task](workers/controller-docker-deployment.md)及[固定历史说明](https://github.com/wcyws/xui/blob/0e390dc9e2ea5d529d919fdbfead40383f452f22/docs/pm/PM00/CONTROLLER_DEPLOYMENT.md)，不作当前NAS操作指南。上面的普通命令使用Docker默认构建网络，实际执行须符合[最新资源授权](../../user/USER_REQUIREMENTS.md#文档与事实边界)。新构建须另记实际 image/binary/save 身份，不假定依赖下载与构建输出永远逐字相同。不要将 key、DB、TLS 私钥或本机 .local 作为 build 输入；精确 context allowlist 排除这些文件及旧产物，生产 SPA 总是重新生成。
+本题实际两次构建复用原 `web/build-production.sh`，固定官方 Node22.23.3/npm10.9.9/Go1.25.14/Debian12，fresh SPA/build；历史受限runtime的网络/安全参数仅保留在[原Task](workers/controller-docker-deployment.md)及[固定历史说明](https://github.com/wcyws/xui/blob/0e390dc9e2ea5d529d919fdbfead40383f452f22/docs/pm/PM00/CONTROLLER_DEPLOYMENT.md)，不作当前NAS操作指南。上面的普通命令使用Docker默认构建网络，实际执行须符合[最新资源授权](../../user/USER_REQUIREMENTS.md#测试资源与宿主边界)。新构建须另记实际 image/binary/save 身份，不假定依赖下载与构建输出永远逐字相同。不要将 key、DB、TLS 私钥或本机 .local 作为 build 输入；精确 context allowlist 排除这些文件及旧产物，生产 SPA 总是重新生成。
 
 只加载已交原件时：
 
@@ -37,7 +37,7 @@ docker load --input "$XUI_ARCHIVE"
 docker image inspect --format '{{.Id}} {{.Os}}/{{.Architecture}}' "$XUI_IMAGE"
 ```
 
-核上表 save SHA256 和加载的 image ID 后启动。上面普通Docker命令用于已获授权的部署环境。NAS `10.1.2.3` 官方Docker现仅获准中心UI/Controller部署测试，项目文件限test内自建对象；禁止privileged或等价扩权、改daemon/系统设置/用户已有对象，按实际需要最小权限。用完回收，只有明确下一用途/owner才保留；完整边界以[USER_REQUIREMENTS](../../user/USER_REQUIREMENTS.md#文档与事实边界)为准，旧默认daemon禁用规则不再并行适用。
+核上表 save SHA256 和加载的 image ID 后启动。上面普通Docker命令用于已获授权的部署环境。NAS `10.1.2.3` 官方Docker现仅获准中心UI/Controller部署测试，项目文件限test内自建对象；禁止privileged或等价扩权、改daemon/系统设置/用户已有对象，按实际需要最小权限。用完回收，只有明确下一用途/owner才保留；完整边界以[USER_REQUIREMENTS](../../user/USER_REQUIREMENTS.md#测试资源与宿主边界)为准，旧默认daemon禁用规则不再并行适用。
 
 ## 外置运行输入和 HTTP
 
@@ -138,7 +138,7 @@ XUI_CONTROLLER_HTTP_PORT=18032 \
 
 实际 LAN UI 是 `http://10.1.2.3:18032/nodes`，HTTPS 是 `https://10.1.2.3:18432/nodes`；目标 `10.1.2.22/root:22` 是外部 Node，原密码只取受限 profile。正常网页创建独立凭据/Node、fresh SSH 四项 true、System 读取真实 available kernels；两次用户显式固定 apt 各返回原202/queued Task，最终均 succeeded/completed/exit0/raw0、各11条日志，SQL=HTTP=SSE=DOM。整目录DB和原key不变，新container/newbrowser回读零POST、原Task/log全字段不变，随后显式新SSH/System/apt成功。错误有效key导致真实500解密失败，恢复原key新容器继续控制；缺/非法key和TLS缺/错pair均在DB/监听前拒绝。所有Controller正常SIGTERM exit0。
 
-历史#2032使用test内独立Docker29.8.2/RootlessKit2.3.5及host-network/AppArmor-unconfined测试runtime，准确命令、当时权限/证明限制保留在[原Task](workers/controller-docker-deployment.md)和[固定历史说明](https://github.com/wcyws/xui/blob/0e390dc9e2ea5d529d919fdbfead40383f452f22/docs/pm/PM00/CONTROLLER_DEPLOYMENT.md)。这些旧配置不作当前NAS可重放步骤；当前现场权限统一取[USER_REQUIREMENTS](../../user/USER_REQUIREMENTS.md#文档与事实边界)。NAS仅中心UI/Controller部署测试，Node/systemd/Agent/Core及整机高权限测试优先最大授权VM10.1.2.22；NAS不能借旧runtime放大权限或改变其他服务/目录/网络/存储。
+历史#2032使用test内独立Docker29.8.2/RootlessKit2.3.5及host-network/AppArmor-unconfined测试runtime，准确命令、当时权限/证明限制保留在[原Task](workers/controller-docker-deployment.md)和[固定历史说明](https://github.com/wcyws/xui/blob/0e390dc9e2ea5d529d919fdbfead40383f452f22/docs/pm/PM00/CONTROLLER_DEPLOYMENT.md)。这些旧配置不作当前NAS可重放步骤；当前现场权限统一取[USER_REQUIREMENTS](../../user/USER_REQUIREMENTS.md#测试资源与宿主边界)。NAS仅中心UI/Controller部署测试，Node/systemd/Agent/Core及整机高权限测试优先最大授权测试VM，实际清单取[STATUS](../../core/STATUS.md#测试资源与保管)；NAS不能借旧runtime放大权限或改变其他服务/目录/网络/存储。
 
 当前Dockerfile的ENTRYPOINT直接运行xpanel-controller，不需systemd、privileged、宿主Docker socket或宿主系统管理权；Dockerfile未声明USER，默认容器root，现有证明不冒非root/最小权限实跑。未来部署按实际必要权限配置，不因此修改产品Dockerfile或另造验证专项。必要本地DB/key/原输入/证据保留，NAS自建环境不用即回收，仅明确下一用途/owner才保留；未知旧对象不删。
 

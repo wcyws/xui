@@ -14,8 +14,9 @@ XUI/XPanel 是通过 SSH/SFTP 管理通常不超过 5 台 Debian 12/13 Xray 节�
 ## Controller 运行与交付裁决
 
 - 最终中心服务必须支持 Docker 容器部署，交付可运行的容器镜像及启动方式；启动后，用户可通过部署环境的内网或公网地址访问中心 UI 并控制节点。基础镜像由实现者按实际依赖选择，Alpine 不是指定要求；同时保留中心直接安装在 Linux 物理机或虚拟机上的方式。
+- 中心容器直接运行Controller/API/嵌入式SPA，通过SSH管理外部节点，不依赖容器内systemd、privileged或宿主系统管理权。节点服务与整机测试放在授权VM；NAS只用于中心UI部署测试。测试资源的最小权限、宿主保护和用完回收是交付边界，统一遵守[用户资源授权](../user/USER_REQUIREMENTS.md#测试资源与宿主边界)，不以部署便利扩大权限。
 - “中心控制台保持本地”只描述当前开发测试安排，不限制最终部署位置或网络访问范围。中心容器承载原 Controller/API/嵌入式 SPA；节点服务仍在被管理的外部节点运行。用户[部署澄清原文](../archive/2026-10-12_USER_NODE_TEST_VM.md)是本条来源。
-- [#2032实际交付](../pm/PM00/workers/controller-docker-deployment.md)提供可保存/加载/运行的 `linux/amd64` 单Controller镜像，原生产嵌入SPA/API/共享SSH消费外置整目录SQLite、原严格key与显式TLS。PM独立正常LAN UI真实控制外部Node、同DB/key替换容器回读/继续控制且旧Task不重放、失败输入/恢复原key及同binary直接Linux已亲验；[部署说明](../pm/PM00/CONTROLLER_DEPLOYMENT.md)给出准确版本和命令。LAN实测不扩为普通-p/public客户端或生产证书信任；公网依部署者真实地址/路由/端口和显式证书，两台测试机器的当前操作授权取[USER_REQUIREMENTS](../user/USER_REQUIREMENTS.md#文档与事实边界)，不是最终部署位置限制。
+- [#2032实际交付](../pm/PM00/workers/controller-docker-deployment.md)提供可保存/加载/运行的 `linux/amd64` 单Controller镜像，原生产嵌入SPA/API/共享SSH消费外置整目录SQLite、原严格key与显式TLS。PM独立正常LAN UI真实控制外部Node、同DB/key替换容器回读/继续控制且旧Task不重放、失败输入/恢复原key及同binary直接Linux已亲验；[部署说明](../pm/PM00/CONTROLLER_DEPLOYMENT.md)给出准确版本和命令。LAN实测不扩为普通-p/public客户端或生产证书信任；公网依部署者真实地址/路由/端口和显式证书，测试资源的当前操作授权取[USER_REQUIREMENTS](../user/USER_REQUIREMENTS.md#测试资源与宿主边界)，不是最终部署位置限制。
 - HTTP 与 HTTPS 独立启用：允许只启用一个或同时启用，但至少启用一个；默认 HTTP `80` 开、HTTPS
   `443` 关。
 - Controller HTTP/API/SPA 可在 polling/telemetry 等非关键后台组件缺失、初始化失败或尚未实现时启动；
