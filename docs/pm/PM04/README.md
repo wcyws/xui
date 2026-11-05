@@ -106,7 +106,7 @@
 
 ## 当前状态
 
-[#2218 单节点既有 Binding 局部编辑](workers/node-client-binding-patch.md)未delivered/accepted。同原DB/key新B Task37d56c0f真实succeeded/applied，central/native同revision3875e22d及两身份RAW200由PM亲审；旧failed Task保持。原W未执行后段误增repair Push已保原并依规登记3646，SUP明确同稳定W/#2220唯一继任，当前只startup未换绑/授现场。A同题缺bus已由PM最小补齐，原生产Core读取成功且Agent/Core/DB/marker八组前后保持，PM连接已关。当前单写者、有限区间与从A接续取[唯一current](workers/node-client-binding-patch.md#同库新b已应用与从a接续2026-11-05)：B不再Push，repair保false仅Save/Compile，完整两P0/局部Save重开/SQL500/F11-F12及PM不同输入亲跑/正式review/merge/W验收仍未完，40路径与保全保持。
+[#2218 单节点既有 Binding 局部编辑](workers/node-client-binding-patch.md)的一遍原剩余正常链已真实完成并由PM亲审：新B一次+A五次完整Task/applied、五次局部Save/同库新PID-browser六字段、28两P0正负/另一身份-Node、SQL500恢复和14真实source→17正F11/方向水位用量/F12限定结果成立；原失败/在途/null均保原。完整能力未delivered/accepted，尚缺PM不同输入亲跑、正式Review/merge/W验收。原稳定W已同任务换绑01a1a999并自然交回，A/B/marker归PM单写，无本次local/SSH在途；原W不重建、成功链不重跑。PM已按本任到界登记同Task交接3658，仅出版/交权，下一由SUP落实唯一可靠PM继任承接完整目标；结果、准确边界与接续取[唯一current](workers/node-client-binding-patch.md#正常剩余链真实结果与pm接续2026-11-05)。40路径与全部保全保持。
 
 [#1852 指定 Node 解除 Client Binding](workers/client-unassign-workspace.md#pm独立验收与交付)接通完整 `/clients` 实际Client/Node确认→单条精确持久DELETE→真实单Node report及同库重开→原Compiler仅该Node排除→原显式Push移除远端。全局身份/凭据、其他关联、Draft/version/applied、A/B/资格与全部账本历史保持，disabled/空Binding可解除，无自动SSH/F12/Task/Push。PM独立正常嵌入SPA/SQLite与两真实官方Core已验取消零请求、实际SQL500保输入、14表只少目标Binding、重开、Push前可用后拒绝且另一Node同身份/目标其他Client可用；隔离服务管理与预备输入见任务。唯一正式Worker Sol/high自然交付，PM独占集成/验收/合并/收口；具体启动、唯一PR与Role/resource终态取 [Issue1852](https://github.com/wcyws/xui/issues/1852) / [tracking830](https://github.com/wcyws/xui/issues/830)。不计完整C29-F08或partial。
 
