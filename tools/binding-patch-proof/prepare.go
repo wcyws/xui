@@ -10,6 +10,7 @@ import (
 	"errors"
 	"flag"
 	"fmt"
+	"net/url"
 	"os"
 	"path/filepath"
 	"strconv"
@@ -280,6 +281,17 @@ func main() {
 		must(install.NewUnitInstaller().BindXrayService(*coreBinary, *coreConfig))
 		return
 	}
+	if *mode == "snapshot" {
+		// Capture existing state without the production startup write-health probe.
+		path, err := filepath.Abs(filepath.Join(*root, "controller.db"))
+		must(err)
+		source := url.URL{Scheme: "file", Path: path, RawQuery: "mode=ro"}
+		db, err := sql.Open("sqlite", source.String())
+		must(err)
+		defer db.Close()
+		write(*output, snapshot(ctx, db))
+		return
+	}
 	db, e := app.OpenControllerDB(ctx, app.ControllerConfig{DatabasePath: filepath.Join(*root, "controller.db"), DatabaseBusyTimeout: 5 * time.Second})
 	must(e)
 	defer db.Close()
@@ -335,9 +347,6 @@ func main() {
 			err = errors.Unwrap(err)
 		}
 		write(*output, chain)
-		return
-	case "snapshot":
-		write(*output, snapshot(ctx, db))
 		return
 	case "fault-on":
 		_, e = db.Exec(`CREATE TRIGGER binding_patch_proof_fault AFTER UPDATE ON node_client_bindings BEGIN UPDATE clients SET name='must rollback'; SELECT RAISE(ABORT,'binding_patch_proof_fault'); END`)

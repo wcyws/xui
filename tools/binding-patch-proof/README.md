@@ -161,6 +161,13 @@ browser six-field readback, explicit later Compile/Push, true SQL500 retained
 input/no data/full rollback and remaining invalid/missing/other-final chain.
 
 Whole-DB schema/table/column/value/per-cell typeof/BLOB snapshots stay complete.
+`prepare -mode snapshot -root EXISTING_ROOT -output CAPTURE.json` opens only
+`EXISTING_ROOT/controller.db` with SQLite `mode=ro` and uses the existing
+consistent read transaction. It reads committed state, including the live WAL,
+without production startup health writes, migrations or retries. Missing or
+unreadable databases and actual read failures remain errors; the command does
+not create a missing database. Other preparation modes keep their original
+database-opening path. A later capture cannot replace an earlier missing window.
 Every changed background row needs its actual Node/source/revision/window,
 F11 directional watermark/delta/history/usage and F12 eligibility/receipt;
 `exit0`, `workflow_complete` or a candidate difference does not establish
