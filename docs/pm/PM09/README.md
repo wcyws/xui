@@ -187,6 +187,8 @@ Integrating `PM09-2056` 直属 SUPERVISOR，唯一 [#2056](https://github.com/wc
 
 原productionProbeSource已实际调用同一C24-F09的applied/xray_json并直接取artifact，不要求URI；[#2208 GECKO native](../PM15/workers/hy2-gecko-native.md)因此沿原接缝消费，成功可uri=null，资格/unsupported仍阻断，不另编协议、存认证或新增监测成功声明。原链亦消费[#2171](../PM15/workers/vless-encryption-export.md)所补F04有效VLESS Encryption公开参数范围；本域不另编协议或存artifact/认证。入口选择、10分钟/手动调度、GET纯读和来源/时间/unknown含义保持。#2171证明的是原导出文件的固定官方Core消费，不据此声明本域新增监测运行成功或当前全局可用。
 
+原productionProbeSource亦经同一F09/F06消费[#2222 VLESS单TCP header-custom](../PM15/workers/vless-tcp-header-custom-native.md)的完整native artifact及URI-null，不另编协议、来源或认证。原applied/显式endpoint/当前Binding-B-A/runtime、选择/十分钟调度/GET及unknown语义保持；本题Worker RAW/TLS和PM独立WS/TLS的原Blob正常链不构成本域新增十分钟监测执行证明。
+
 原productionProbeSource经同一F09/F06自然取得[#2214 VLESS单TCP Sudoku](../PM15/workers/vless-tcp-sudoku-native.md)完整native输入及URI-null；仍先核applied/显式endpoint/当前Binding-B-A/runtime，只读provider与telemetry→app注入的依赖方向保持。原probe选择/十分钟执行与Docker固定客户端配置不改，本题PM3457完整Blob正常链不宣称新增PM09十分钟监测亲验。
 
 

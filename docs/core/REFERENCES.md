@@ -76,6 +76,10 @@ reference_projects/<owner>__<repository>/
 
 每个 PM README 已进一步写明“哪些功能看哪个项目、参考什么、明确不采用什么”。
 
+### VLESS单TCP header-custom #2222
+
+[本题](../pm/PM15/workers/vless-tcp-header-custom-native.md)定向读固定Core `5ca6f4b7` 的FinalMask Build/CustomTransform/参数验证、header/custom完整config/tcp/evaluator/state与metadata/错误测试、TCP manager/dial/listen及相关transport消费，比较指定fresh `a52db8f6`；3x-ui固定 `2730e4d0` /指定fresh `83ea59fb` 的streamData/genVless及直接TLS/REALITY单元用于完整native结构对照。生产直接复用XUI四个private helper/encoder，必要Core适配仅类型/长度/纯uint64事实并保MPL精确来源，不引Core依赖或GPL代码。metadata/NAT反证、采用/排除、Worker RAW/TLS与PM独立Ilex WS/TLS的精确证明范围见Task及PM15 Reference Notes，不改共享pin或把定向比较冒整个latest源码相同。
+
 ### VLESS单TCP Sudoku #2214
 
 [本题](../pm/PM15/workers/vless-tcp-sudoku-native.md)由PM本人完整定向核固定/fresh Xray FinalMask Build、Sudoku classic/packed/codec/table、TCP/WS和TLS消费单元，以及3x-ui streamData/genVless/server-only filter。采用XUI同次PreparedEndpoint和原VLESS公开投影/private helper，保完整authored mask而不移植外部代码。固定26.7.28语义优先于fresh wrapper/API变化；实际固定/fresh commit、采用/排除和证明边界在Task、PM15 Reference Notes及manifest，不改共享checkout/pin。

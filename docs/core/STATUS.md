@@ -1,5 +1,7 @@
 # XUI 当前状态
 
+[#2222 VLESS单TCP header-custom](../pm/PM15/workers/vless-tcp-header-custom-native.md)已实现原F06同次PreparedEndpoint的完整native及Clients/Blob/ZIP消费，保原业务值、source/历史身份、Binding/B/A/runtime和raw/Base64 unsupported/null。Worker RAW/TLS与integrating PM不同预封Ilex WS/TLS分别完成正常Save/同DB-key重开/完整Compile/显式Push applied/原Blob固定Core双向、两向错header拒绝及原文件恢复/source/ZIP；各保实际证明范围，不冒全transport或新增监测运行。只做固定来源类型/长度与纯uint64事实校验，clients/servers递归端点metadata精准unsupported、errors-only合法metadata保持。535 Functions/owner/实际边不变；产品PR/main、Role验收归档及NAS按最新用户权限清理的精确终态取原Issue/消息箱终包。
+
 [#2214 VLESS单TCP Sudoku](../pm/PM15/workers/vless-tcp-sudoku-native.md)由PM15-2214负责原native完整表达及同次Clients/Blob/ZIP消费，source/历史身份、Binding/B/A/runtime与raw/Base64限制保持。实现/材料与必要current/catalog/API/Reference在同一产品PR交付，535 Functions与实际边不变。精确f38正常九步、有效r3及恢复未测边界取Task；实际Review/merge/main/W和PM验收、资源保管取原Issue/消息箱。最终Controller/UI Docker-LAN公网及单能力边界保持。
 
 当前文档核对：2026-10-11；#2081/#2083/#2085/#2087/#2089/#2091/#2093/#2095 相关范围复核：2026-10-17；#2103/#2105/#2107/#2109/#2111/#2113/#2115相关范围复核：2026-10-18；#2117跨节点Copy范围复核：2026-10-19。产品事实以各能力原任务为准，静态导出共享来源/限制见[#1978](../pm/PM15/workers/static-links.md)，VLESS WS/gRPC/XHTTP 能力见[#1980](../pm/PM15/workers/vless-transport-links.md)，整体订阅文件见[#1982](../pm/PM15/workers/subscription-file-import.md)，单连接native文件及PM独立新p2原Blob/Core两marker证明见[#1984](../pm/PM15/workers/xray-client-json.md)。本文保存当前能力、缺口/owner 与保全入口；Git/GitHub/Role 使用前 fresh 查询。精确字段、调用与验证前提取原任务，职责只取 [DELIVERY](DELIVERY.md)。

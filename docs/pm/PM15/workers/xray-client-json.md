@@ -1,6 +1,12 @@
 # 单连接 Xray 客户端 JSON #1984
 
-## 当前 native 表达 #2214
+## 当前 native 表达 #2222
+
+[VLESS单TCP header-custom](vless-tcp-header-custom-native.md)复用同次PreparedEndpoint、原VLESS公开参数和四个private helper/encoder，成品保完整authored mask及全部业务值，单SOCKS/唯一proxy和source/身份/当前资格均保持。单TCP、既有RAW/WS/gRPC/非H3 XHTTP及原security/flow守卫不变；UDP/QUIC/multiple mask、clients/servers递归端点metadata等按Task精准unsupported，errors-only合法metadata仍保留。原八字段/17表达只作类型、长度与纯uint64静态事实校验，不新增Core解释器或动态bytes来源。
+
+正常Clients同次完整JSON预览、原Blob、URI-null和ZIP已由Worker RAW/TLS及PM不同预封Ilex WS/TLS分别证明；两向仅错header拒绝/原Blob恢复、Save-only Y后applied X与ZIP第二Client全字节消费见唯一Task。raw/Base64仍unsupported/null，原pin/CA/SNI及hostname/manual端点合同保持，不新增PM09监测或全transport运行证明。
+
+## 已有 native 表达 #2214
 
 [VLESS单TCP Sudoku](vless-tcp-sudoku-native.md)从同一次PreparedEndpoint直接映射完整客户端配置，保原VLESS authentication/encryption/flow、公开端点和现RAW/WS/gRPC/XHTTP transport/TLS/REALITY公开参数；原transport/security/flow守卫均保留，固定XHTTP TLS恰ALPN=[h3]不消费TCP mask因此unsupported。仅单TCP Sudoku，UDP/QUIC/multiple mask及不支持字段精准unsupported，不清blocked理由。原`finalmask.tcp`整个authored数组/十字段/alias/null/uint32零值与序列直接留在成品，校验不归一化输出。
 

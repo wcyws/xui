@@ -25,7 +25,7 @@ sha256sum "$XUI_ARCHIVE"
 docker load --input "$XUI_ARCHIVE"
 ```
 
-本题实际两次构建复用原 `web/build-production.sh`，固定官方 Node22.23.3/npm10.9.9/Go1.25.14/Debian12，fresh SPA/build；受限测试宿主显式使用 `--network host --security-opt apparmor=unconfined`，上面的普通命令使用 Docker 默认构建网络。新构建须另记实际 image/binary/save 身份，不假定依赖下载与构建输出永远逐字相同。不要将 key、DB、TLS 私钥或本机 .local 作为 build 输入；精确 context allowlist 排除这些文件及旧产物，生产 SPA 总是重新生成。
+本题实际两次构建复用原 `web/build-production.sh`，固定官方 Node22.23.3/npm10.9.9/Go1.25.14/Debian12，fresh SPA/build；历史受限runtime的网络/安全参数仅保留在[原Task](workers/controller-docker-deployment.md)及[固定历史说明](https://github.com/wcyws/xui/blob/0e390dc9e2ea5d529d919fdbfead40383f452f22/docs/pm/PM00/CONTROLLER_DEPLOYMENT.md)，不作当前NAS操作指南。上面的普通命令使用Docker默认构建网络，实际执行须符合[最新资源授权](../../user/USER_REQUIREMENTS.md#文档与事实边界)。新构建须另记实际 image/binary/save 身份，不假定依赖下载与构建输出永远逐字相同。不要将 key、DB、TLS 私钥或本机 .local 作为 build 输入；精确 context allowlist 排除这些文件及旧产物，生产 SPA 总是重新生成。
 
 只加载已交原件时：
 
@@ -37,7 +37,7 @@ docker load --input "$XUI_ARCHIVE"
 docker image inspect --format '{{.Id}} {{.Os}}/{{.Architecture}}' "$XUI_IMAGE"
 ```
 
-核上表 save SHA256 和加载的 image ID 后启动。上面所有普通 Docker 命令只用于部署者有相应 daemon 写入权限的环境；用户本题 `10.1.2.3` 默认 daemon 严禁执行这些写操作。
+核上表 save SHA256 和加载的 image ID 后启动。上面普通Docker命令用于已获授权的部署环境。NAS `10.1.2.3` 官方Docker现仅获准中心UI/Controller部署测试，项目文件限test内自建对象；禁止privileged或等价扩权、改daemon/系统设置/用户已有对象，按实际需要最小权限。用完回收，只有明确下一用途/owner才保留；完整边界以[USER_REQUIREMENTS](../../user/USER_REQUIREMENTS.md#文档与事实边界)为准，旧默认daemon禁用规则不再并行适用。
 
 ## 外置运行输入和 HTTP
 
@@ -52,7 +52,7 @@ openssl rand -base64 32 > "$XUI_SECRETS/controller-key.b64"
 chmod 600 "$XUI_SECRETS/controller-key.b64"
 ```
 
-上面的生成命令只用于首次新部署；已有数据库必须保留原 key。目录/文件须对运行 Controller 的 UID 可写/可读：本题 rootless daemon 映射到宿主UID1000，权限调整也只在获准 test 目录内执行。
+上面的生成命令只用于首次新部署；已有数据库必须保留原 key。目录/文件须对运行 Controller 的 UID 可写/可读：历史rootless测试映射为宿主UID1000，这不是当前NAS默认UID或改宿主权限许可；按实际授权和映射准备自己test目录内文件，用户已有权限不改。
 
 普通 Docker Engine 端口发布配置：
 
@@ -67,7 +67,7 @@ docker run -d --name xui-controller \
 
 浏览器打开 `http://HOST_ADDRESS:18032/nodes`。HOST_ADDRESS 取部署宿主的真实可达LAN或公网地址；使用公网入口还需要部署者已经提供相应地址、路由和入站端口。容器须能主动连外部Node的SSH地址/端口，Node不需要回连中心。应用HTTP默认80启用、HTTPS默认443关闭，至少一个必须启用。启用的bind必须显式指定。
 
-本题受限host只通过 test 内独立 socket；实际 host-network 命令见末节。普通 `-p` 列配置语义，本题未实测映射或公网。
+历史受限host通过test内独立socket运行；实际旧runtime参数取原Task/固定历史说明，不能照抄为当前NAS操作。普通 `-p` 列配置语义，原#2032未实测映射或公网。
 
 ## 显式 HTTPS / JSON
 
@@ -138,24 +138,8 @@ XUI_CONTROLLER_HTTP_PORT=18032 \
 
 实际 LAN UI 是 `http://10.1.2.3:18032/nodes`，HTTPS 是 `https://10.1.2.3:18432/nodes`；目标 `10.1.2.22/root:22` 是外部 Node，原密码只取受限 profile。正常网页创建独立凭据/Node、fresh SSH 四项 true、System 读取真实 available kernels；两次用户显式固定 apt 各返回原202/queued Task，最终均 succeeded/completed/exit0/raw0、各11条日志，SQL=HTTP=SSE=DOM。整目录DB和原key不变，新container/newbrowser回读零POST、原Task/log全字段不变，随后显式新SSH/System/apt成功。错误有效key导致真实500解密失败，恢复原key新容器继续控制；缺/非法key和TLS缺/错pair均在DB/监听前拒绝。所有Controller正常SIGTERM exit0。
 
-仅此宿主允许 `/volume2/docker/test/` 文件写入，默认 Docker29.6.2 `/volume1/@docker` 和四个既有服务只读；与 Node 任意用途授权分开。PM 在 test 内建立独立 Docker29.8.2/RootlessKit2.3.5 runtime，所有data/exec/socket/PID/log/CLI/cache/temp也在test；没有安装宿主包、改宿主网络/权限/服务或新增VM。本题实际 run（仅在这份独立 daemon 已按原材料启动后使用）：
+历史#2032使用test内独立Docker29.8.2/RootlessKit2.3.5及host-network/AppArmor-unconfined测试runtime，准确命令、当时权限/证明限制保留在[原Task](workers/controller-docker-deployment.md)和[固定历史说明](https://github.com/wcyws/xui/blob/0e390dc9e2ea5d529d919fdbfead40383f452f22/docs/pm/PM00/CONTROLLER_DEPLOYMENT.md)。这些旧配置不作当前NAS可重放步骤；当前现场权限统一取[USER_REQUIREMENTS](../../user/USER_REQUIREMENTS.md#文档与事实边界)。NAS仅中心UI/Controller部署测试，Node/systemd/Agent/Core及整机高权限测试优先最大授权VM10.1.2.22；NAS不能借旧runtime放大权限或改变其他服务/目录/网络/存储。
 
-```sh
-XUI_TEST_ROOT=/volume2/docker/test/xui-controller-2032
-sudo "$XUI_TEST_ROOT/docker-test" load --input "$XUI_TEST_ROOT/worker/artifacts-b43c6f15/xui-controller-2033-b43c6f15.tar"
-sudo "$XUI_TEST_ROOT/docker-test" run -d --name pm-2032-controller \
-  --network host --security-opt apparmor=unconfined \
-  --mount type=bind,source="$XUI_TEST_ROOT/pm-acceptance/data-v1",target=/var/lib/xui \
-  --mount type=bind,source="$XUI_TEST_ROOT/pm-acceptance/input-v1/codec-key.b64",target=/run/secrets/xui-controller-secret-key,readonly \
-  --mount type=bind,source="$XUI_TEST_ROOT/pm-acceptance/input-v1",target=/run/xui-tls,readonly \
-  -e XUI_CONTROLLER_HTTP_BIND_ADDRESS=0.0.0.0 -e XUI_CONTROLLER_HTTP_PORT=18032 \
-  -e XUI_CONTROLLER_HTTPS_ENABLED=true \
-  -e XUI_CONTROLLER_HTTPS_BIND_ADDRESS=0.0.0.0 -e XUI_CONTROLLER_HTTPS_PORT=18432 \
-  -e XUI_CONTROLLER_HTTPS_CERTIFICATE_FILE=/run/xui-tls/cert.pem \
-  -e XUI_CONTROLLER_HTTPS_PRIVATE_KEY_FILE=/run/xui-tls/key.pem \
-  xui-controller:2033-b43c6f15
-sudo "$XUI_TEST_ROOT/docker-test" stop --signal SIGTERM --timeout 10 pm-2032-controller
-sudo "$XUI_TEST_ROOT/docker-test" rm pm-2032-controller
-```
+当前Dockerfile的ENTRYPOINT直接运行xpanel-controller，不需systemd、privileged、宿主Docker socket或宿主系统管理权；Dockerfile未声明USER，默认容器root，现有证明不冒非root/最小权限实跑。未来部署按实际必要权限配置，不因此修改产品Dockerfile或另造验证专项。必要本地DB/key/原输入/证据保留，NAS自建环境不用即回收，仅明确下一用途/owner才保留；未知旧对象不删。
 
-本题 host-network/AppArmor unconfined 是受限 runtime 的测试配置；普通产品运行无需 privileged、Docker socket 或 Node 同容器。验收结束保原镜像/DB/key/材料，测试容器停止移除，独立 daemon 的最终停止状态与目录 owner 取 #2032 终包；未运行 daemon 时以上命令不会工作，不调用默认daemon代替。Network只证明上述LAN，普通-p映射和公网未实测；测试SAN证书显式信任已验证，不证明生产证书或public客户端信任。公网部署须由部署者提供真实可达地址/路由/入站端口、外部SSH出站及正确证书；没有本环境公网证明。多架构、公开registry、完整Core/其它业务和旧reboot矩阵不属于此次交付。
+原Network证据只证明上述LAN，普通-p映射和公网未实测；测试SAN证书显式信任已验证，不证明生产证书或public客户端信任。公网部署仍须真实可达地址/路由/入站端口、外部SSH出站及正确证书。多架构、公开registry、完整Core/其它业务和旧reboot矩阵不属于原交付；本次只纠正现场权限与历史步骤路由，不扩大部署能力。

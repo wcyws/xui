@@ -1,6 +1,10 @@
 # 每 Node 管理健康与逐入口真实代理检查 #2056
 
-## 同一导出输入扩展 #2214
+## 同一导出输入扩展 #2222
+
+[VLESS单TCP header-custom](../../PM15/workers/vless-tcp-header-custom-native.md)沿原F09/F06取得同次完整native artifact，URI-null不另造文件；source/身份/资格/显式endpoint均按原provider，客户端依赖、选择/十分钟调度和GET/观察语义不改。本题Worker RAW/TLS和PM独立Ilex WS/TLS正常链只证明原文件消费，不是本合同新增监测执行证明。
+
+## 已有同一导出输入扩展 #2214
 
 [VLESS单TCP Sudoku](../../PM15/workers/vless-tcp-sudoku-native.md)复用下述原exporter/app注入；F09唯一准备applied及当前资格，F06原完整native文件可URI-null，probe不从raw URI另造native。原官方固定Core/Docker客户端、选择/调度/观察语义及依赖方向保持，本题PM3457原Blob正常运行证明不替代本合同十分钟监测证据。
 

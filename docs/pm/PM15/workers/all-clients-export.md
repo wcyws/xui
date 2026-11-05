@@ -1,6 +1,10 @@
 # 多 Client 静态文件 ZIP — #1986
 
-## 当前同次 native ZIP 消费 #2214
+## 当前同次 native ZIP 消费 #2222
+
+[#2222 VLESS单TCP header-custom](vless-tcp-header-custom-native.md)直接沿原逐Client F09/F08的同次完整artifact进入ZIP，URI=null可用；raw/Base64 unsupported或mixed任一缺artifact仍使整ZIP=null。PM独立Ilex正常Clients核两Client每entry与预封完整native及同次原content字节一致，标准解包后的第二Client原文件由固定官方Core实际双向消费。无新wire、缓存或内层生成器，各Client来源独立、原身份/资格及选择/失效规则保持；本题不扩原#1986 ZIP合同。
+
+## 已有同次 native ZIP 消费 #2214
 
 [#2214 VLESS单TCP Sudoku](vless-tcp-sudoku-native.md)直接加入原F07逐Client F09结果及F08纯artifact消费；两个独立GlobalClient各自既有Binding/中心B与共同Node A保持，完整native entry复制同次原content，URI=null不阻止合法artifact/ZIP。原PM3457两个Client同次ZIP及独立expected全bytes相同；mixed第一native存在、第二raw unsupported/artifact-null令整ZIP=null，保原逐Client原因与次序。无新wire/ZIP格式/选择默认或内层重建；本题不是raw/Base64批量客户端支持证明，产品独立Review/merge/验收终态取原#2214/消息箱，精确源输入与证明边界取Task。
 
