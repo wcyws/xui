@@ -1,8 +1,34 @@
 # 单节点既有 Client Binding 独立局部编辑 #2218
 
-> 最高 current（2026-11-02，SUP3606有限首次normal已实际授权、尚未执行）：稳定PM04-2218已实际换绑为01a19bcd-3e03-7ff1-9057-db50314a0f75，直属稳定SUP01a19bb4-7993-7810-be30-909a8de6b4de；原PM auto3606不可撤回，旧任archive complete。PM亲读三proof/实际入口并核原owner十三项和prepared SQL八项，decision3615及两公开短件/receipt由SUP亲审。SUP于2026-11-02T11:23:43Z实际send `sup3606-first-normal-once`，只授原唯一W至多一次现有正常入口消费；本发布只记有限授权，不宣正常产品已发生或完成。W原线程/assigned/detached4a93/Sol-high不变，PM单写保管A/B/marker；准确版本取得后由PM实际新send开始该一次run。
+> 当前（2026-11-05）：root同任务PM/唯一W已真实接续，旧PM403与首normal1/exit1保留。B已最小补齐system D-Bus，原生产GetLoadedCore读取通过，默认tick下一真实结果为当前traffic policy not_found；NodeDB/原服务保持。SUP已授权同库新B Push及剩余正常链，当前PM尚未执行，已按auto3635交接；完整#2218未delivered/accepted。
 
-## PM3606 有限首次正常消费 current（2026-11-02）
+## root 继任与 B system-bus 有限段（2026-11-05）
+
+稳定 PM04-2218 已绑定 root thread `01a1a96d-7d60-7952-acdc-5ffc60991104`，直属稳定 SUPERVISOR/root `01a1a969-bbf9-7a83-a90a-11d8bac38b6a`，原 assigned/branch、Sol/max never/full保持。唯一 W04-binding-patch-2218/#2220 真实迁至 root `01a1a973-8871-7711-9c57-9a21a5bedefb`，原 assigned/detached4a93/clean、Sol/high不变。PM独立startup已核，两个旧 thread 均在各自原服务 archived 列表实际读回；旧 PM latest failed/403不改称自然completed。原 W decision3622只交回本 run，完整成果未验收，当前 A/B/marker与失败Push/F12均由PM单写保管，W本段无现场动作。
+
+原 B 首次 Task `c7c404e2597c3df89c730269022b16d6` 仍 binding failed/SSH1/6052bytes；历史 receipt/journal与11月5日新只读stderr分明。原 CLI/Agent hash和实际进程、owner/namespace/DB inode与IPC持有者匹配，Go build info为clean be66e810，相关源码与PM3c204735无diff。修前GetLoadedCore第一条 `busctl --system … GetUnit` 实际exit1/`Failed to connect to bus: No such file or directory`；当时B没有system bus socket、dbus包或其units。原镜像配方缺dbus，Agent启动即有同一首查询错误；失败当时的精确stderr缺失，不回填成原件。公开原始值与最小可执行修正取[本任诊断](/work/xui/.local/supervisor-root-binding-20261105/pm-binding-diagnosis.md)及同包pm-binding-public-evidence.json，不要求SUP读W私料。
+
+本任 `sup-root-2218-b-system-bus` 有限段已执行并到界：仅B安装六个dbus新依赖/启动真正system bus，GetUnit及原typed ExecStart读成功；原Agent默认tick经scheduledTick→cycle→reconcile（422/424）→pairedSource（331/335）已通过完整GetLoadedCore，随后读CurrentTrafficPolicy not_found。原NodeDB/WAL/SHM hash、owner/namespace/inode、binary/config/owner文件、原Agent/Core/SSH进程与启动信息及IPC七类前后exact保持，连接已关，A/宿主/五保全容器无操作。原镜像配方仅加dbus并另保原字节，不重建环境。准确修前后命令/回执与证明边界取[本次结果](/work/xui/.local/supervisor-root-binding-20261105/pm-b-system-bus-result.md)及同包json；这不是新Push/applied或完整产品验收。
+
+SUP正式 `sup-root-2218-normal-after-b-system-bus` 已授权从原已保存DB/key/Draft/Binding新发一次B显式Push，以新Task/真实receipt/applied判断；B成功才按原完整合同继续A局部Save/重开/Compile/各不同保存阶段Push/两P0/另一Node身份/SQL500/F11-F12，首failed/unknown/重要反证即停依赖。不重放旧Task或已完成准备、不造新DB或填policy，不改封存预期适配输出；A确认同属本题且同缺项时允许最小bus修正。本任已到infra有限结果且下一段须大幅展开未亲审的完整正常材料，按DELIVERY三依据登记不可滚动撤销的auto3635，同任务唯一root继任取共享包pm3635-result.json。当前只出版/控制收尾，无新normal/Push或派W，原root W保持；SUP独审继任理解，实际换绑后沿新正式指令执行业务，不能把历史本任只读边界延伸为停令。当前接续依据取[本任交接](/work/xui/.local/supervisor-root-binding-20261105/pm-root-handoff.md)。
+
+原normal仅1次、两初始HTTP全14各1及首失败/退出亲审保留；更早F11 Updates=[]、F12 saved=true/source unavailable/enforcement null，原running_config null/no_live_window，不作binding因果或正常通过。完整SPA partialSave/同DB-key新Controller-browser六字段、两P0/另一Node身份/SQL500后链/正常F11-F12、PM不同独立input亲跑/正式Review/PMmerge/W验收未完。原40路径/业务删除先询、154已截止/五旧容器/daemon/hostroot/VM22-DD和所有旧新原件/钥料/refs/bundles保持；旧最终publication receipt与旧handoff登记确实缺失，由本次真实控制记录接续，不补造旧出版，#1403表单不重发。当前接任/归档控制入口为共享包pm-takeover-result.md。
+
+## PM3606 首normal反证亲审与交回（2026-11-02，历史）
+
+SUP sup3606-first-normal-once/handled3616为真实一次normal许可，准确Task3c204735已原W3617/3618真实取得后PM实际send pm3606-first-normal-once；sup3606-first-counterexample-close/handled3621仅本次原件闭合。本人原唯一sup3606-pm-next-work-interval三字段未改，首重要反证亲审与原finally/W控制交回已到end_condition；旧准备/ready/ack不追认许可，normal实际1不是历史entry.executed=false所记0。
+
+真实Task/API/数据库payload全receipt逐值一致，仅给Bundle apply failed/failure_phase binding/空apply与unknown/stages null；更具体CMD_DEPLOY_APPLY binding内部cause缺项明确，不猜ControllerID/路径/key等根因。PM独立以实际SQL/typed Draft/wire核初始两份完整14及members/identity/metadata，Compile窗全库无改。默认后台 source-unavailable发生于已知empty live-window，既不证明normal native F12执行，也不据其归因B binding；原日志和最早Task/停止断言分开保原。原四贡献仍人工前态，F11 Updates=[]、lifetime/watermark/cycle/usage保持；后台Node history2、latest F12 attempt2和其余正常新增表不算完整产品PASS。
+
+原finally及实际local holder0/连接结束，A/B owner/canonical/traffic before-after保持、exit healthy、running_config null/no_live_window；原marker本runGET/控制0，无新终态marker探验或公网/Core成功。远端F12 saved=true与失败Push状态连续归PM，不机械复用准备时current-policy0；A/B完整SQL终态和binding内部cause原件未导出，只列缺项，不新增probe/矩阵/远端干预。原三proof4a93/PM95ac59f7/source-artifact资格、Go-m be66 stamp/input2b14/newexpected17a/12full14/旧新seals和准备各1保持，150tests/三场景不重跑，不Source/Oracle/代码修复或再seed。
+
+本人原首normal授权与失败退出判读收益已闭合；当前实际源/SQL/控制足够交清，但本次读件JSON type/整版payload-provider比较和Core carrier猜测连续被实际source反证并补校，原TypeError/false/错误解释全保，最终核成不自证可靠进入新的原生binding/source诊断。按DELIVERY三依据优先唯一同Task交接，自动登记事实另取当前包原结果，不因status/handle撤回，不先宣新继任或换绑。稳定SUP独立核下一PM startup/理解ready，最新对应原turn合法release或自然completed/null无冲突后下一本人沿唯一新result真实finish；W不重建，归档不阻业务。
+
+当时拟定交接入口assigned .local/binding-patch/pm3606-first-normal-counterexample-handover.md（最终publication receipt与登记未完成，当前取上方root接任事实）；SUP只读同根pm3606-first-normal-once两最终公开短件PM-first-normal-counterexample-final.md/PM-current-control-and-return.md及publication-version-receipt.json/公共Task/hash，不读W源码/native/会话或PM-W input/expected/key/DB/oracle私值。下一明确接续只原binding有效Controller/Node/FHS/UDS目标/owner与内部cause缺项及no_live_window-F12 source完整合同，由新有权有限段落实，不自动第二run/prepare/恢复。完整SPA partialSave→同DB/key新Controller/browser六字段→全14/显式Push/Task/fullreceipt/applied/两P0/另一Node稳定身份/真SQL500后链/全库正常F11-F12及PM不同独立input亲跑/正式Review/PMmerge/W验收全部未完。原normal6/Cobalt/全旧新根钥料/refs/bundles、154截止、40候选、两VM技术授权与五旧容器/daemon/hostroot/VM22-DD、Git禁维护/fetch禁prune/业务删除先询用户/原#1403待Submit不重发保持。
+
+> PM3606 授权历史current（2026-11-02，SUP3606有限首次normal已实际授权、当时尚未执行）：稳定PM04-2218已实际换绑为01a19bcd-3e03-7ff1-9057-db50314a0f75，直属稳定SUP01a19bb4-7993-7810-be30-909a8de6b4de；原PM auto3606不可撤回，旧任archive complete。PM亲读三proof/实际入口并核原owner十三项和prepared SQL八项，decision3615及两公开短件/receipt由SUP亲审。SUP于2026-11-02T11:23:43Z实际send `sup3606-first-normal-once`，只授原唯一W至多一次现有正常入口消费；本发布只记有限授权，不宣正常产品已发生或完成。W原线程/assigned/detached4a93/Sol-high不变，PM单写保管A/B/marker；准确版本取得后由PM实际新send开始该一次run。
+
+## PM3606 有限首次正常消费授权（历史）（2026-11-02）
 
 PM本任三字段仍逐值取唯一 [sup3606-pm-next-work-interval.json](/work/xui/.local/supervisor-binding-partial-20261101/sup3606-pm-next-work-interval.json)，不另建区间或沿旧准备授权启动normal。真实授权原件为assigned `.local/binding-patch/pm3606-first-normal-once-authority.json`，消息正文SHA256 `e27c5c5a5c214e78f7ccd1ae09c7d5530acf3bc7d816ae7b82c9e52cab121198`。新授权与decision3615的原owner/consumer资格分别保留；原ready review仅接管资格，原准备、status与ack均不追认为normal许可。
 
