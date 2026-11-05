@@ -172,4 +172,12 @@ Worker本任覆盖一个完整结果：公共F06 seam RED→GREEN、完整原值
 
 ### W15-2222 实际交付记录
 
-由该Worker在本小节记录实际读源/采用、公共seam及正常链结果、连续commit、原件入口、失败与控制交回。PM冻结合同、支持矩阵和独立oracle保持；未有结果时不预填成功。
+W15-2222 本人 thread `01a1ab03-f50b-7850-9e32-caf617be76d8` 已核 root 自有环境、原生 parent/fork=null、persistent、assigned干净detached `88b379ae`、Sol/high never/full及首turn/cwd列表；原创建区间逐字段相符，首status已交原PM。首turn的capacity失败沿原thread由PM仅恢复一次，原错误不计产品RED或自然completed。
+
+本人已读本题公共合同、固定Core HeaderCustomTCP/TCPItem/Build及packet/transform helpers、双端TCP/evaluator/state/metadata和TCP manager/dial/listen，以及指定fresh对应原件；固定3x-ui与fresh的streamData/genVless只作公开投影比较，不复制其服务端stream/模板/全局mask策略。现XUI `vlessProtocolParameters`、`vlessClientQuery`、`xrayClientParameters`、`encodeXrayClient`、F01/F09/F07与同次Blob为拟直接调用的原实现；目前尚未加入产品分派或校验，不预称已经复用交付。
+
+公共 `ExportXrayClientJSON` 首行为测试已实际RED（Go exit1）：完整literal期望含三数组、packet/random/capture/reuse、双方向交错、nested le64/add完整uint64和errors-only metadata；失败准确为原URI分支拒绝finalmask。测试在 `internal/controller/export/vless_header_custom_native_test.go`，原命令/exit/stdout在本人 `.local/header-custom/startup/f06-red-exit.json`，尚无GREEN。
+
+本人最小固定官方Core双端非metadata反证为 `le64(add(18446744073709551614,1))` 正常、只把首参数改为18446744073709551615后溢出、恢复原文件；两端各次-test均0，真实curl `0/52/0`、marker `+1/+0/+1`，六Core退出0并释放三个本地端口。原件 `.local/header-custom/transform-boundary-r3/` 保完整配置/源码/载荷/日志/测试/控制；r1 Freedom loopback阻止/curl28及r2 Core启动前TIME_WAIT bind失败分别保留，不覆盖。它只证明该Core接缝，不是XUI正常链。
+
+因精准判断任意嵌套纯常量算术的不可消费表达需要递归计算值，已按SUP3738的“不得建设Core解释器”边界把最小源码/行为反证交原PM（消息3747，`.local/header-custom/transform-validation-boundary.md`），请求核定最小常量值校验是否属原有限适配；不自行拒全部transform，也不把-test当runtime。正常独立输入/expected、产品实现、四个最小材料与首次Save→回读→Compile→Push→Blob/ZIP完整结果仍全部未完。新namespace未访问/未写入，尚无Agent/DB/正常链；本thread仍为交权指定的唯一writer，host协调归PM，无在途/unknown mutation。
