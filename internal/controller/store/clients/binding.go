@@ -147,14 +147,14 @@ func bindingEnabledValue(enabled bool) int64 {
 	return 0
 }
 
-func scanBinding(ctx context.Context, tx *sql.Tx, nodeID, clientID string) (client.NodeClientBinding, error) {
+func scanBinding(ctx context.Context, queryer sqlQueryer, nodeID, clientID string) (client.NodeClientBinding, error) {
 	var (
 		inboundIDsRaw string
 		enabledValue  int64
 		createdAtRaw  string
 		updatedAtRaw  string
 	)
-	if err := tx.QueryRowContext(ctx, selectBindingSQL, nodeID, clientID).Scan(
+	if err := queryer.QueryRowContext(ctx, selectBindingSQL, nodeID, clientID).Scan(
 		&nodeID,
 		&clientID,
 		&inboundIDsRaw,

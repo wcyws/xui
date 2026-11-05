@@ -40,7 +40,7 @@ import type {
   RealityShortID,
   CredentialView, CredentialDeleteReport, NodeDeleteReport, CredentialUpdatePatch, CreateCredentialInput, CreateNodeInput, NodeUpdatePatch, CreatedNode, SSHTestResult, ConfirmHostKeyInput, HostKeyConfirmation, BootstrapInput,
   NodeTraffic, NodeQuotaPolicy, ClientTraffic, ClientTrafficPolicy, NodeQuotaPatch, ClientTrafficPatch, NodeQuotaSave, ClientTrafficSave,
-  CreateClientInput, GlobalClient, ClientPatch, ClientUpdate, ClientDeleteReport, AssignClientInput, NodeClientBinding,
+  CreateClientInput, GlobalClient, ClientPatch, ClientUpdate, ClientDeleteReport, AssignClientInput, NodeClientBinding, NodeClientBindingPatch,
   CopyOutboundInput, CopyOutboundResult, CopyInboundInput, CopyInboundResult, RevisionSummary, DraftView, DraftPatch, NodeDraft, DraftValidation, DraftCompilation, DraftDiff,
   DashboardSummary,
   KernelPackage,
@@ -191,6 +191,7 @@ export interface ApiClient {
   updateClient(clientId: string, patch: ClientPatch): Promise<Result<ClientUpdate>>;
   deleteClient(clientId: string): Promise<Result<ClientDeleteReport>>;
   unassignClient(clientId: string, nodeId: string): Promise<Result<ClientDeleteReport>>;
+  updateNodeClientBinding(nodeId: string, clientId: string, patch: NodeClientBindingPatch): Promise<Result<NodeClientBinding>>;
   assignClient(clientId: string, input: AssignClientInput): Promise<Result<NodeClientBinding>>;
 
   // --- Tasks ---

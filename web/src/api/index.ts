@@ -22,7 +22,7 @@ export type {
   RealityShortID,
   CredentialView, CredentialDeleteReport, CredentialUpdatePatch, CreateCredentialInput, CreateNodeInput, NodeUpdatePatch, CreatedNode, SSHTestResult, SSHTrust, SSHTrustRequired, ConfirmHostKeyInput, HostKeyConfirmation, BootstrapInput,
   NodeTraffic, DirectionalTraffic, NodeResetReceipt, NodeResetResult, ClientResetResult, NodeQuotaPolicy, ClientTraffic, ClientTrafficPolicy, NodeQuotaPatch, ClientTrafficPatch, NodeQuotaSave, ClientTrafficSave, ClientCycle, ClientSync,
-  CreateClientInput, GlobalClient, ClientPatch, ClientUpdate, AssignClientInput, NodeClientBinding,
+  CreateClientInput, GlobalClient, ClientPatch, ClientUpdate, AssignClientInput, NodeClientBinding, NodeClientBindingPatch,
   CopyOutboundInput, CopyOutboundResult, CopyInboundInput, CopyInboundResult, RevisionSummary, DraftView, DraftPatch, NodeDraft, DraftValidation, DraftCompilation, DraftDocument, DraftCore, DraftRawPatch, DraftInbound, DraftOutbound,
   DraftDiff, DraftChange, DraftBusinessChange,
   DashboardSource,

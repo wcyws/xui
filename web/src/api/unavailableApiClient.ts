@@ -34,7 +34,7 @@ import type {
   RealityShortID,
   CredentialView, CredentialDeleteReport, NodeDeleteReport, CredentialUpdatePatch, CreateCredentialInput, CreateNodeInput, NodeUpdatePatch, CreatedNode, SSHTestResult, ConfirmHostKeyInput, HostKeyConfirmation, BootstrapInput,
   NodeTraffic, NodeQuotaPolicy, ClientTraffic, ClientTrafficPolicy, NodeQuotaPatch, ClientTrafficPatch, NodeQuotaSave, ClientTrafficSave,
-  CreateClientInput, GlobalClient, ClientPatch, ClientUpdate, ClientDeleteReport, AssignClientInput, NodeClientBinding,
+  CreateClientInput, GlobalClient, ClientPatch, ClientUpdate, ClientDeleteReport, AssignClientInput, NodeClientBinding, NodeClientBindingPatch,
   CopyOutboundInput, CopyOutboundResult, CopyInboundInput, CopyInboundResult, RevisionSummary, DraftView, DraftPatch, NodeDraft, DraftValidation, DraftCompilation, DraftDiff,
   DashboardSummary,
   KernelPackage,
@@ -216,6 +216,7 @@ class UnavailableApiClient implements ApiClient {
   updateClient(_clientId: string, _patch: ClientPatch): Promise<Result<ClientUpdate>> { return unavailable(); }
   deleteClient(_clientId: string): Promise<Result<ClientDeleteReport>> { return unavailable(); }
   unassignClient(_clientId: string, _nodeId: string): Promise<Result<ClientDeleteReport>> { return unavailable(); }
+  updateNodeClientBinding(_nodeId: string, _clientId: string, _patch: NodeClientBindingPatch): Promise<Result<NodeClientBinding>> { return unavailable(); }
   assignClient(_clientId: string, _input: AssignClientInput): Promise<Result<NodeClientBinding>> { return unavailable(); }
 
   getNode(_id: string): Promise<Result<NodeDetail>> {
