@@ -2,11 +2,11 @@
 
 ## 当前唯一任务：HY2 单 UDP header-custom #2226
 
-Integrating PM15-2226，直属稳定 SUPERVISOR；唯一产品分支 `codex/pm15-hy2-udp-header-custom-2226`，起点 `fc1bfb2a17b0d26775f9b0951de5f6639c19850a`。完整结果、当前首冻结区间、准确支持边界与未来 Worker 材料/路径建议只取[本题任务](workers/hy2-udp-header-custom-native.md)。首冻结 f3f9d5d6 已交3787并由 SUP 核定；当前按 `pm3787-next-interval.json` 先完成 PM 派前独立完整输入/预期和 VM23 前置，具备后创建唯一正式 Worker至首真实集成/重要反证。固定路径授权及原三字段只取本题；本段不创建产品 PR、不跨 PM 独立终验或最终合并。
+Integrating PM15-2226，直属稳定 SUPERVISOR；唯一产品分支 `codex/pm15-hy2-udp-header-custom-2226`，起点 `fc1bfb2a17b0d26775f9b0951de5f6639c19850a`。完整结果、当前区间、准确支持边界和固定材料/路径只取[本题任务](workers/hy2-udp-header-custom-native.md)。首冻结 f3f9d5d6 已交3787并由 SUP 核定；原 SUP3787 首派段在3790重要反证到界。SUP3792 已登记3794同任务 PM 交接，原 PM 本turn仅纠正事实、保全和安全交回，不再 authored v2、发 W 新业务或 review/merge/accept；唯一继任由 SUP 创建，原 Issue/branch/assigned/W 保持。精确交接包在 assigned `.local/pm15-2226-first-freeze/pm3792-handoff.md`。
 
 本人新隔离进程已实跑固定官方 Core 的 prefix/standalone：丰富原值双向成功、本例两向单处错 header 在四秒窗口内 curl28/marker0、恢复成功。metadata 示例语法通过而运行匹配失败；standalone 服务端配无 mask 客户端仍成功。两者准确含义、完整输入和原件只在本题合同，不能套 TCP/NAT 或强制 header 认证假设。正常 Save/同 DB-key 重开/完整 Compile/显式 Push/Clients Blob/ZIP、PM 不同输入终验和产品生命周期均未执行。
 
-唯一正式 `W15-2226` 已在 assigned `/work/xui/.worktrees/worker-pm15-hy2-udp-header-custom-2226` detached `c0e9982d` 真实启动：Sol/high、never/full、非fork持久列表可见，原request/result及启动核验见本题指定 `prepare-3787/worker-*`。其首重要反证3790已返回：PM authored Alder/Rowan v1 的 main、ZIP、Y 身份认证均含首尾空白，被现有 Client 创建/更新的非空且 TrimSpace 原值规则拒绝；派前只核 typed Document，漏核正常身份 provider，不能再称完整输入前置通过。原件和失败部分DB保全，不trim封存或修改业务迁就输入。Worker 提交至 `3dca9916`，公共导出证明和正常构建已完成，未启动正常产品运行，无产品验收；VM23无远端新写入、无在途/unknown，控制已交回PM。当前原区间到界，下一有限安排交稳定SUP；具体依据与最小接续点在本人 `.local/pm15-2226-first-freeze/provider-counterevidence-3790.md`。不自行续跑或accepted。
+唯一正式 `W15-2226` 已在 assigned `/work/xui/.worktrees/worker-pm15-hy2-udp-header-custom-2226` detached `c0e9982d` 真实启动：Sol/high、never/full、非fork持久列表可见，原request/result及启动核验见本题指定 `prepare-3787/worker-*`。其首重要反证3790已返回：PM authored Alder/Rowan v1 的 main、ZIP、Y 身份认证均含首尾空白，被现有 Client 创建/更新的非空且 TrimSpace 原值规则拒绝；派前只核 typed Document，漏核正常身份 provider，不能再称完整输入前置通过。原件和失败部分DB保全，不trim封存或修改业务迁就输入。Worker 提交至 `3dca9916`，报告公共导出证明和正常构建已完成，PM未最终review，未启动正常产品运行。W最新turn自然completed/error=null，3793明确交回Task及VM23，无在途/unknown；15:06Z只读现场核仍无canonical/服务/运行根或XUI进程。原PM的3792续任建议已被SUP3792同任务交接决定取代，不自行续跑或accepted。
 
 按[职责原话](../../archive/2026-11-05_USER_ROLE_RESPONSIBILITY.md)落实 PM 集成及独立亲验、Worker 实现/接线/最小材料、SUP 高层纠偏。用户本轮授权到北京时间 **2026-11-06 00:00 前收口并手动交接 SUP**；23:30 起不新增实施段，最迟 23:40 安全停新增、交清成果和控制，时间授权不扩大本任。准确原文入口及接续安排在本题合同。
 
