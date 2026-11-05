@@ -1,6 +1,6 @@
 # 单节点既有 Client Binding 独立局部编辑 #2218
 
-> 当前（2026-11-05）：唯一产品分支已接通完整实现/生产接线/正常Clients消费与可运行材料。PM不同输入的正常链按精确版本形成完整关键证明；PM3702独立核最终产品源/provider-consumer/Reference/catalog和W材料，必要current/API已同步。下一是唯一产品PR发布与向SUP交正式独立Review；完整#2218未delivered/accepted，PMmerge-main/W验收及资源生命周期保留。
+> 当前（2026-11-05）：唯一产品分支已接通完整实现/生产接线/正常Clients消费与可运行材料。PM不同输入的正常链按精确版本形成完整关键证明；PM3702独立核最终产品源/provider-consumer/Reference/catalog和W材料，必要current/API已同步。唯一产品[PR #2221](https://github.com/wcyws/xui/pull/2221)已发布为Open/非草稿，正式独立Review由SUP接续；完整#2218未delivered/accepted，PMmerge-main/W验收及资源生命周期保留。
 
 ## 当前独立亲验与剩余链
 
