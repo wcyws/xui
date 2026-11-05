@@ -106,7 +106,7 @@
 
 ## 当前状态
 
-[#2218 单节点既有 Binding 局部编辑](workers/node-client-binding-patch.md)的原剩余raw_only/SQL500保输入与全库rollback-显式恢复/empty及必要API链已由PM3691本人独立亲审亲跑，同DB-key新PID-browser六字段回读、三完整Compile/两新Task-applied与12官方client连接均形成真实结果。当前target true/[]、A66f45c05/Bdab77d2f；完整27表/60schema、正常后台实际写、六raw-F11 event17–24和已观测未入账尾量、旧F12错误/null与Snapshot时点分列，不报整体F12或完整产品PASS。checkpoint3701已交稳定SUP、3702 auto同Task交接，本任只准确出版/交权；完整产品必要current/catalog/API/Reference最终集成、正式Review、唯一PR/PMmerge/W验收与资源仍未完成，具体首结果/控制及下一接续只取[唯一current](workers/node-client-binding-patch.md#当前独立亲验与剩余链)。原40路径/唯一未accepted W与全部保全不变。
+[#2218 单节点既有 Binding 局部编辑](workers/node-client-binding-patch.md)已在唯一产品分支接通同库presence PATCH、正常Clients两个独立保存入口和原完整Compile/显式Push消费者。PM不同输入的正常关键链已按精确源版本形成证明，PM3702独立核最终实现/接线、Reference、完整W材料及授权current/catalog/API；生产源仍124f09fd、材料f4eb58f6，不因继任重跑已证normal。正常后台写、F11旧尾量及未入账、历史F12错误/null、Snapshot时点和旧BUSY缺窗unknown均保真。当前true/[]、A66f45/Bdab7仅原观察，不推未来在线。下一唯一产品PR-ready/正式独立Review交SUP；完整产品未delivered/accepted，PMmerge-main/原唯一W验收及资源生命周期保留。具体证明/版本/控制及本任有限接续只取[唯一current](workers/node-client-binding-patch.md#当前独立亲验与剩余链)，40路径与全部保全保持。
 
 [#1852 指定 Node 解除 Client Binding](workers/client-unassign-workspace.md#pm独立验收与交付)接通完整 `/clients` 实际Client/Node确认→单条精确持久DELETE→真实单Node report及同库重开→原Compiler仅该Node排除→原显式Push移除远端。全局身份/凭据、其他关联、Draft/version/applied、A/B/资格与全部账本历史保持，disabled/空Binding可解除，无自动SSH/F12/Task/Push。PM独立正常嵌入SPA/SQLite与两真实官方Core已验取消零请求、实际SQL500保输入、14表只少目标Binding、重开、Push前可用后拒绝且另一Node同身份/目标其他Client可用；隔离服务管理与预备输入见任务。唯一正式Worker Sol/high自然交付，PM独占集成/验收/合并/收口；具体启动、唯一PR与Role/resource终态取 [Issue1852](https://github.com/wcyws/xui/issues/1852) / [tracking830](https://github.com/wcyws/xui/issues/830)。不计完整C29-F08或partial。
 
@@ -136,7 +136,7 @@
 | C01-F14 / C09-F03 / C02-F29 / C29-F08删除子集 | [真实网页确认/同库原子身份及全部Binding删除、历史保全及原Compiler/显式Push](workers/client-delete-workspace.md#pm独立验收与交付) | [#1835唯一产品记录](https://github.com/wcyws/xui/issues/1835) |
 | C01-F20 / C09-F06附属HTTP / C29-F08独立解绑子集 | [只解除一个Node Binding、全状态保全/重开/原Compiler与双Core显式Push](workers/client-unassign-workspace.md#pm独立验收与交付) | [#1852唯一产品记录](https://github.com/wcyws/xui/issues/1852) |
 
-本表之外的独立绑定Get、partial绑定编辑服务与其余REST adapters尚未交付；独立解绑F20/F06附属HTTP由#1852接通，页面读取沿现DraftView/List。全局身份删除及全部Binding原子清理由 #1835 接通。全局列表已由 #1825 交付；四字段身份更新及现Compiler/Push消费由 #1833 接通。完整Binding保存与Draft GET重读已接通，不计其余未来接口完成。旧 Zcode PR 不等于 main 交付，#1825 的 206/207、#1833 的 202/203 与 #1835 的 204/205 仅在各自成果完整承接后收口，其依赖所需旧 ref/head 均保全，其他旧栈不处理。
+本表之外，独立绑定Get、partial绑定编辑服务及原PATCH已由#2218在唯一产品分支接通，正式Review/合并与W收口仍待完成；其余REST adapters按原owner后继。独立解绑F20/F06附属HTTP由#1852接通，页面读取沿现DraftView/List。全局身份删除及全部Binding原子清理由 #1835 接通。全局列表已由 #1825 交付；四字段身份更新及现Compiler/Push消费由 #1833 接通。完整Binding保存与Draft GET重读已接通，不计其余未来接口完成。旧 Zcode PR 不等于 main 交付，#1825 的 206/207、#1833 的 202/203 与 #1835 的 204/205 仅在各自成果完整承接后收口，其依赖所需旧 ref/head 均保全，其他旧栈不处理。
 
 ### C01-F19 下游交接
 

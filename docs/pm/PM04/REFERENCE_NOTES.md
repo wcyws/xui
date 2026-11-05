@@ -2,15 +2,15 @@
 
 ## #2218 单节点既有 Binding 局部编辑
 
-PM04-2218本人先完整读取当前同库与正常消费者，再读取下列相关完整源码单元。普通carrier/HTTP/UI已自主冻结，来源用于理解后调用本项目既有实现；未复制外部GPL/AGPL代码，未改共享Reference checkout/manifest。完整输入输出、权限和正常证明取[本Task](workers/node-client-binding-patch.md)。
+本题先完整读取当前同库与正常消费者，再定向读取下列相关完整源码单元。最终集成PM3702已独立核适用源码与fixed/fresh差异，未重跑已证normal。普通carrier/HTTP/UI已自主冻结，来源用于理解后调用本项目既有实现；未复制外部GPL/AGPL代码，未改共享Reference checkout/manifest。完整输入输出、权限和正常证明取[本Task](workers/node-client-binding-patch.md)。
 
-| 本人实际读取的固定/fresh来源 | 具体差异与本题决定 |
+| 本题实际读取的固定/fresh来源 | 具体差异与本题决定 |
 |---|---|
 | 3x-ui fixed `2730e4d071ae7d05225d44930463fccfa89b630e`，`frontend/src/hooks/useClients.ts` hydrate315–355、update535–544、setEnable675–707；`pages/clients/ClientsPage.tsx` onToggle629–639及Switch1031–1044 | 启停先整体hydrate再update，含全局认证/流量默认；本题只改某Node既有关系，不采用这些全局字段或整份保存。 |
-| 本人fresh核GitHub HEAD `c621ba9014a6aa21fd7c9ecf45655e44e24ebf13`（2026-10-25），同hook hydrate344–407、update564–570、setEnable704–739；页面onToggle674–684及Switch1077–1090 | fresh setEnable多`resetWeekday/trafficReset/trafficResetDay`默认，页面多可访问名称；仍整份全局更新，不能证明XUI单Node presence语义。两个版本的相关完整单元下载至本PM新`.local/binding-patch/reference/`，W从公开固定源自行取读。 |
+| fresh GitHub HEAD `83ea59fb693fee1815d867dff4d33028ddaf12a9`（2026-11-05），完整hydrate/updateMut/update/setEnable及ClientsPage onToggleEnable/Switch；另与原比较版本`c621ba9014a6aa21fd7c9ecf45655e44e24ebf13`对照 | 相对fixed仍多`resetWeekday/trafficReset/trafficResetDay`默认及可访问名称；相关调用仍hydrate后整份全局更新，不符合XUI单Node两字段presence保存。直接调用本项目既有Tx/decoder/common/REST和页面状态，不移植全局默认或自动应用。 |
 | 原Zcode `7dd2bf57bcb75989540994ec60eb9a5e73620731` supplied F17 repository单元843–944 | 旧GetBinding只有五字段、使用自有DB且enabled解码宽松；本题六字段和caller Tx直接复用当前`selectBindingSQL/scanBinding/decodeBinding/sqlQueryer`，不搬旧decoder/schema。 |
-| Remnawave backend实际只读HEAD `b22970cc88481a7e278b5767721672a18f8b2ada`，Prisma成员复合键397–408与users repository成员方法981–1079 | 身份与成员关系独立。其整组添加/删除/fanout不适用于exact `(node,client)`两字段局部编辑，不引入组模型或自动应用。 |
-| 固定官方 Xray `v26.7.28` / `5ca6f4b7d4dc20a881d4330e498892697627ec0c`，`infra/conf/xray.go` OutboundDetourConfig/check/requiresTransportSecurity/validate/Build213–377、`infra/conf/vless.go` VLessOutboundConfig/Build237–386；fresh main `a4a3dff5b20c2faae567b742c172c7b95e75c083` 同requires/validate238–272 | 本人实读完整相关单元与W首新client真实startup错误：无TLS/其他加密的公网RAW/None outbound会在启动时拒绝，不是Binding认证失败。fixed IP用private geodata matcher且nil地址返回false；fresh改标准private/loopback/linklocal判断且nil返回true，正常有效loopback仍适用。保固定官方Core，测试RAW用原授权SSH真实loopback转发到本题Core，HY2保持TLS；明确carrier及新client健康前提，不改Node/Compiler、安全或全局认证默认，不借旧VLESS私料/运行。 |
+| Remnawave backend fixed `b22970cc88481a7e278b5767721672a18f8b2ada`与2026-11-05 fresh HEAD `4e989707a20785ea7d445ddb1e09132d800f48d8`，Prisma InternalSquadMembers复合键及users repository四个成员增删方法 | 成员schema字节相同，相关成员方法仍把关系与身份分开；整组添加/删除/fanout不适用于exact `(node,client)`两字段局部编辑，不引入组模型或自动应用。 |
+| 固定官方 Xray `v26.7.28` / `5ca6f4b7d4dc20a881d4330e498892697627ec0c`，`infra/conf/xray.go` OutboundDetourConfig/check/requiresTransportSecurity/validate/Build213–377、`infra/conf/vless.go` VLessOutboundConfig/Build237–386；2026-11-05 fresh HEAD `a52db8f6ed19384dbc91a6f7e2cf4c09fbe7c2ca` 的完整requiresTransportSecurity/validateOutboundTransportSecurity，与原比较`a4a3dff5`相关单元字节相同 | 固定完整相关单元与W首新client原错误分别有据，本任复核fixed/fresh输入和安全检查：无TLS/其他加密的公网RAW/None outbound会在启动时拒绝，不是Binding认证失败。fixed IP用private geodata matcher且nil地址返回false；fresh改标准private/loopback/linklocal判断且nil返回true，正常有效loopback仍适用。保固定官方Core，测试RAW用原授权SSH真实loopback转发到本题Core，HY2保持TLS；明确carrier及新client健康前提，不改Node/Compiler、安全或全局认证默认，不借旧VLESS私料/运行。 |
 
 本项目采用`get.go`的DB/Tx queryer、原UpsertBindingTx真实六字段readback、`update_client.go`的WithTx/presence/Wrap、HTTP UpdateClient RawMessage/common及现REST/Clients请求失效。PM新SQLite真实接缝探针证明false保旧有序重复数组/CreatedAt、缺行不写、真实写后SQL错误全回滚；它只证明当前provider，不代替本Task要求的正常SPA/重启/完整Compile/显式Push/Core链。旧#218/#219及全部历史私料/ref保全，未据此自动收口旧栈。
 

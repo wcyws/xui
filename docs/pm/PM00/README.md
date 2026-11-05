@@ -166,7 +166,7 @@ BuildController沿同库Node/Task repo、原加密credential/hostkey/SSH manager
 
 ## 当前状态
 
-[#2218 单节点既有 Binding 局部编辑](../PM04/workers/node-client-binding-patch.md)由integrating PM04冻结同一caller DB/transactor/clientRepository构造Binding updater、原Services注入与`PATCH /api/v1/nodes/{node}/clients/{client}`注册（98→99）。F05只在一短事务GetBindingTx→两字段presence合并→原UpsertBindingTx；constructor只装配，无新DB/schema/资源/Dispatcher/后台或业务执行。原完整assign/unassign、正常polling/资格、CLI/UDS/Push和退出屏障保持；实现与PM独立正常SPA/同DB-key新进程回读/完整Compile/显式Push/Core验收状态取同Task，冻结不是产品通过。永久平台owner不变。
+[#2218 单节点既有 Binding 局部编辑](../PM04/workers/node-client-binding-patch.md)已在唯一产品分支接通同一caller DB/transactor/clientRepository构造Binding updater、原Services注入与`PATCH /api/v1/nodes/{node}/clients/{client}`注册（98→99）。F05只在一短事务GetBindingTx→两字段presence合并→原UpsertBindingTx；constructor只装配，无新DB/schema/资源/Dispatcher/后台或业务执行。原完整assign/unassign、正常polling/资格、CLI/UDS/Push和退出屏障保持。PM不同输入的正常SPA/同DB-key新进程回读/完整Compile/显式Push/Core证明、后台真实差量及unknown边界见同Task；最终集成与正式Review/合并/W验收分开，未声明完整产品accepted。永久平台owner不变。
 
 [#1825 全局 Client 列表](../PM04/workers/client-list-workspace.md) 由 integrating PM04 在原同一已迁移 DB 的 `clientRepository` 上构造 `NewClientListReader` 并注入 `Services.ClientListReader`，router 新增 bodyless `GET /api/v1/clients`（28→29 routes）。repository/service/HTTP/真实 `/clients` 列表选择已连通，原 Create/Get/assign/B 与 API/SPA、资源生命周期保持；不新建 DB/迁移、默认状态或后台消费者，不依赖 optional polling。PM 亲验正常 executable 嵌入 SPA/SQLite 的真实创建、刷新、同库重开、不同 ID 原目标与网络错误保输入，见[验收](../PM04/workers/client-list-workspace.md#pm独立验收与交付)。永久平台 owner 仍 PM00；精确 Git/Role 收口取原 Issue。
 
