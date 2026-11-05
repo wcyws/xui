@@ -106,7 +106,7 @@
 
 ## 当前状态
 
-[#2218 单节点既有 Binding 局部编辑](workers/node-client-binding-patch.md)未delivered/accepted。root稳定PM及唯一W已同任务换绑，两旧thread归档独立实读、旧PM403保留。原normal1/exit1及B首Task failed不重演；匹配be66/原owner的B已最小补齐system bus，原Agent完整GetLoadedCore读取通过，默认tick随后读当前traffic policy not_found，原DB全文件/服务/身份/config/IPC保持，无新Push。SUP已授权同DB/key/保存内容新B Task及原合同剩余正常链，当前PM因已到有限段且下一段材料显著扩展登记auto3635，正完成出版/控制交回，唯一root继任接原W执行。当前证据/授权/接续只取[Task current](workers/node-client-binding-patch.md#root-继任与-b-system-bus-有限段2026-11-05)。完整SPA局部保存/重开、两P0/另一Node身份/正常F11-F12/SQL500、PM独立亲跑/正式review/merge/W验收仍未完，原40路径/业务删除先询与全部保全保持。
+[#2218 单节点既有 Binding 局部编辑](workers/node-client-binding-patch.md)未delivered/accepted。同原DB/key新B Task37d56c0f真实succeeded/applied，central/native同revision3875e22d及两身份RAW200由PM亲审；旧failed Task保持。原W未执行后段误增repair Push已保原并依规登记3646，SUP明确同稳定W/#2220唯一继任，当前只startup未换绑/授现场。A同题缺bus已由PM最小补齐，原生产Core读取成功且Agent/Core/DB/marker八组前后保持，PM连接已关。当前单写者、有限区间与从A接续取[唯一current](workers/node-client-binding-patch.md#同库新b已应用与从a接续2026-11-05)：B不再Push，repair保false仅Save/Compile，完整两P0/局部Save重开/SQL500/F11-F12及PM不同输入亲跑/正式review/merge/W验收仍未完，40路径与保全保持。
 
 [#1852 指定 Node 解除 Client Binding](workers/client-unassign-workspace.md#pm独立验收与交付)接通完整 `/clients` 实际Client/Node确认→单条精确持久DELETE→真实单Node report及同库重开→原Compiler仅该Node排除→原显式Push移除远端。全局身份/凭据、其他关联、Draft/version/applied、A/B/资格与全部账本历史保持，disabled/空Binding可解除，无自动SSH/F12/Task/Push。PM独立正常嵌入SPA/SQLite与两真实官方Core已验取消零请求、实际SQL500保输入、14表只少目标Binding、重开、Push前可用后拒绝且另一Node同身份/目标其他Client可用；隔离服务管理与预备输入见任务。唯一正式Worker Sol/high自然交付，PM独占集成/验收/合并/收口；具体启动、唯一PR与Role/resource终态取 [Issue1852](https://github.com/wcyws/xui/issues/1852) / [tracking830](https://github.com/wcyws/xui/issues/830)。不计完整C29-F08或partial。
 
