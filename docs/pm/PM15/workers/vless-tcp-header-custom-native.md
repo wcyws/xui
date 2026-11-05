@@ -8,6 +8,8 @@
 
 原始指派、SUP3734/3738/3748/3762、原创建/实际回执均在 `/work/xui/.local/supervisor-header-custom-native-20261105/`；产品跟踪为 [Issue #2222](https://github.com/wcyws/xui/issues/2222)。完整用户目标、Worker原件与Ilex私料边界保持；Worker只消费本Task公开合同与固定Reference。PM原独立oracle和所有业务值/载荷不改、不外传；SUP3762明确的一次性私有调用配对由PM本人完成，非材料alias或第二schema。
 
+本题按[本轮用户原话](../../../archive/2026-11-05_USER_ROLE_RESPONSIBILITY.md)执行原[责任矩阵](../../../core/DELIVERY.md#责任矩阵)：原唯一未accepted Worker负责实现、接线和最小可运行材料，PM管理其必要返修并亲自集成、独立正常验收与收口，SUP只负责能力及关键路径纠偏，不代PM复验/返修或越级联系W。普通明确技术修正自主连续完成，复用未变原件，不增加无需求兜底或审批/测试矩阵；后续派遣/继任引用同一Task并核职责理解。
+
 ## 完整用户目标与既有合同
 
 管理员为既有合法 VLESS 入站设置单 TCP header-custom，原 FinalMask 控件 Submit、正常 Save X、同 DB/key 新 Controller/browser 完整回读、完整 Compile、显式 Push，随后正常 Clients 获得同源完整原生 JSON；固定官方 Xray `26.7.28/5ca6f4b7` 直接运行原下载 Blob，真实双向载荷、错误 header 拒绝与恢复原文件成立。applied X 与仅 Save Y、同次 ZIP 原字节、原资格与零 partial 均保持。完整目标还包括必要实现/接线/最小可运行材料、PM 不同输入独立验证、唯一产品 PR/merge/main、Worker/PM 与资源生命周期；完整目标尚未完成。

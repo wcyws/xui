@@ -17,6 +17,8 @@
 
 ## 用户原始表达
 
+- [2026-11-05 最短路径与全部 Role 职责](2026-11-05_USER_ROLE_RESPONSIBILITY.md)：逐字保留本轮三条用户原话；共用规则仍取 [USER_REQUIREMENTS](../user/USER_REQUIREMENTS.md) 与 [DELIVERY](../core/DELIVERY.md)，不另设审批或测试矩阵。
+
 - [2026-11-01 Supervisor 自动停止诊断与修复](2026-11-01_USER_SUPERVISOR_STOP_REPAIR.md)：两轮异常停止的诊断及按文档规则修复授权；任务[#2217](https://github.com/wcyws/xui/issues/2217)，现行规则取DELIVERY的本任区间与等待章节。
 
 - [2026-10-30 资源授权与正常UI信任/fresh纠正原问答](2026-10-30_USER_RESOURCE_AUTHORIZATION_CORRECTION.md)：无损保留本轮问题及“允许一切授权, 我提示很多次了, 随便折腾服务器”答复；当前自主使用含义取USER_REQUIREMENTS，不夹执行总结。
