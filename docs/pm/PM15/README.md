@@ -2,11 +2,11 @@
 
 ## 当前唯一任务：VLESS 单 TCP header-custom #2222
 
-Integrating PM15-2222，直属稳定SUPERVISOR，唯一产品分支 `codex/pm15-vless-header-custom-2222`。完整目标、当前 `pm3762-execution-interval.json`、SUP3734/3738/3748/3762已决边界和路径只取[本题任务](workers/vless-tcp-header-custom-native.md)。同任务PM3762已实际接管，保留3bc current及1490首集成两包独核，原1b48材料/结果已整合但3759仍未accepted。唯一W15补齐严格三native键和source-derived transport断言；PM本人将完成已明确私有调用配对、完整必要审查和Ilex独立首轮正常链。产品PR/merge及最终验收归档未完成，不以接管、hash匹配或材料静态检查代正常结果。
+Integrating PM15-2222，直属稳定SUPERVISOR，唯一产品分支 `codex/pm15-vless-header-custom-2222`。完整目标、当前 `pm3762-execution-interval.json`、SUP3734/3738/3748/3762边界和路径只取[本题任务](workers/vless-tcp-header-custom-native.md)。原Worker已补齐唯一三native键和按source核transport的材料，PM本人已审完整必要交付并用原封Ilex的一次性调用副本，在独立新DB-key/namespace自构建完成WS/TLS首轮正常链。原1490和Pine RAW/TLS按版本复用，3bc current及全部旧原件保留；当前已到首轮实际结果接续点。产品PR/merge/main、必要current/catalog交付和最终验收归档未完成。
 
 按[本轮用户原话](../../archive/2026-11-05_USER_ROLE_RESPONSIBILITY.md)落实原职责：PM管理唯一未accepted W并承担集成、独立正常验收与收口；Worker交合同内实现、接线和最小可运行材料；SUP负责能力和关键路径纠偏，不代PM复验/返修、不越级联系W。直奔正常用户结果，复用未变原件，普通明确技术修正连续自主推进，无需求的兜底、审批或测试矩阵不增加。后续派遣与继任沿本入口核职责理解。
 
-正常 Save→同 DB/key 新 Controller/browser 回读→完整 Compile→显式 Push→Clients 原 Blob→固定官方 Core 双向消费及PM不同封存输入的独立验证是完整用户结果。首冻结Core-only、资源检查、首次F06 GREEN与Worker代表性RAW/TLS原件各保其证明范围；PM独立正常链未完成。clients/servers递归端点metadata精准unsupported，其他可消费transform及errors-only合法metadata保持。完整支持矩阵与实现/材料合同只取同一任务。
+正常 Save→同 DB/key 新 Controller/browser 回读→完整 Compile→显式 Push→Clients 原 Blob→固定官方 Core 双向消费及PM不同封存输入的独立验证是完整用户结果。PM已亲核原FinalMask控件Save、新Controller-browser回读/Compile、显式Push六阶段applied、同次原Blob/ZIP、双向载荷及两错header/原文件恢复。Core-only、资源检查及各版本证据各保其范围，不冒全transport运行或完整能力交付。clients/servers递归端点metadata精准unsupported，其他可消费transform及errors-only合法metadata保持。完整支持矩阵与实现/材料合同只取同一任务。
 
 已有 VLESS TCP Sudoku、HY2 Sudoku/GECKO、VLESS encryption、raw/Base64/native/ZIP 的有效合同和原件仍沿原路径。#2218 accepted 链不唤醒；#1403 原未 Submit 不重发，指定树/refs/DB-key/input/expected和正常 A/B/Agent/Core保全入口取本题任务。未来共享现场必须 fresh 核实际单写者；原到期资源或旧任许可不恢复。
 

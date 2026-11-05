@@ -2,7 +2,7 @@
 
 ## 当前结果与唯一接续
 
-唯一 integrating `PM15-2222`，直属稳定 `SUPERVISOR`，assigned `/work/xui/.worktrees/pm15-vless-header-custom-2222`，唯一分支 `codex/pm15-vless-header-custom-2222`，产品基线 `0e390dc9e2ea5d529d919fdbfead40383f452f22`。完整首冻结 `81b9e08a005b5f688e42d4b19ee438b914b78d5f`、SUP3734/3738/3748及原路径保持。唯一W15-2222原1490首集成两Go包独核保持；原normal源2d578353/final1b48的Pine RAW/TLS交付3759仍未验收。材料的native第二键名和Compile transport断言须按SUP3762由同一原Worker有限修正；PM继续完整必要审查并以原封Ilex调用副本独立正常实跑。尚无产品PR/merge或PM独立正常结果。
+唯一 integrating `PM15-2222`，直属稳定 `SUPERVISOR`，assigned `/work/xui/.worktrees/pm15-vless-header-custom-2222`，唯一分支 `codex/pm15-vless-header-custom-2222`，产品基线 `0e390dc9e2ea5d529d919fdbfead40383f452f22`。完整首冻结81b9e08a、SUP3734/3738/3748/3762及原路径保持。原1490首集成与唯一W15的Pine RAW/TLS原正常证据按版本复用；其两处有限材料修正1609e453已本人独审并整合5a680077。本人另封获准的一次性调用副本、自构建后，在独立新场完成Ilex首轮WS/TLS正常用户链，已核原请求/完整Document-Compile-Frozen/真实Task/原Blob-Core/ZIP/两向负控恢复及控制。原3759/3768仍未最终accepted，产品PR/merge/main、必要current/catalog交付和最终生命周期未完成；本段已到首轮实际结果接续点，交稳定SUP落实下一有限段。
 
 本次PM已本人亲读 `pm3762-review.md` READY及最新 `sup3762-decision.md`，fresh核原PM最新自然completed/error-null和完整queue空后，沿唯一 `pm3762-result.json` 实际换绑；换绑及旧PMarchive complete分别取证于同包 `pm3762-native/finish-handoff-receipt.json`。原3bc97270 current纠正保留，原1b48交付已在同分支整合，不以接管或材料通过冒产品验收。当前唯一有限执行区间取同包 `pm3762-execution-interval.json`；原创建request/result及旧三字段保留为创建事实，不再作为并行执行段。
 
@@ -62,8 +62,8 @@ SUP3762仅授权PM本人另封一次调用副本：两身份键名改为stat但�
 
 | 最终transport | 原security/flow范围 | header-custom边界 |
 |---|---|---|
-| RAW/tcp（含原method/network别名优先级） | none/TLS/REALITY；空flow，TLS/REALITY可原Vision | 单TCP header-custom；本场Core-only实际为RAW/none |
-| WS/websocket | none/TLS、空flow | 固定TCP mask在TLS/WS外层；保原Host/path及header/PROXY限制；WS+REALITY仍排除 |
+| RAW/tcp（含原method/network别名优先级） | none/TLS/REALITY；空flow，TLS/REALITY可原Vision | 单TCP header-custom；原Core-only为RAW/none；Worker原正常已证RAW/TLS |
+| WS/websocket | none/TLS、空flow | 固定TCP mask在TLS/WS外层；保原Host/path及header/PROXY限制；WS+REALITY仍排除；PM首轮正常已证WS/TLS |
 | gRPC | none/TLS/REALITY、空flow | 固定TCP dial/listen包裹；保serviceName/authority/multiMode与客户端本地调优原投影 |
 | XHTTP/splithttp | 原none/TLS/REALITY、空flow，非H3 | 保effective extra替换/外层host-path-mode与原可表示字段；TLS ALPN恰单[h3]走UDP，不消费TCP mask，精准unsupported |
 
@@ -112,7 +112,7 @@ SUP3738 已明确本任在资源可行后创建唯一正式 Worker，不另等�
 
 材料新建 `tools/vless-tcp-header-custom-proof/{prepare.go,run.mjs,normal-native.mjs,README.md}`，只取现 `tools/vless-tcp-sudoku-proof/` 的服务/typed-wire、浏览器Save/重开/Compile/Push/同响应Blob-ZIP、真实Core与控制回执函数作必要适配。**原normal脚本和prepare仍硬编码已过期154.36.144.141/旧3451x端口及旧root，不能原样执行或借旧provider。** 新材料必须消费本题明确resource-provider、端口、新namespace与header负控，旧源码/旧输入/expected/run不改。
 
-最小命令接口冻结为 `node tools/vless-tcp-header-custom-proof/run.mjs build INPUT EXPECTED NEW_ROOT PROVIDER` 及 `run INPUT EXPECTED SAME_ROOT PROVIDER`；四材料已随原1b48交付，当前按SUP3762修正同一入口；原Pine正常运行仍只绑定2d578353，不声称改后已正常运行。build用本次source正常自构建Controller嵌入SPA、Node CLI/Agent、固定官方Core，封source/binary/input/expected/typedwire；run核同一build，不从产品输出生成expected。无生产diagnostic overlay；仅允许成熟的私有SPA资产嵌入方法，不能把agent/system-manager/mock成功替换成真执行。
+最小命令接口冻结为 `node tools/vless-tcp-header-custom-proof/run.mjs build INPUT EXPECTED NEW_ROOT PROVIDER` 及 `run INPUT EXPECTED SAME_ROOT PROVIDER`；四材料已随原1b48交付并按SUP3762修正，1609e453已整合到5a680077；改后PM本人Ilex首轮WS/TLS完整正常通过，原Pine正常仍只绑定2d578353，不把其旧正常改绑新源。build用本次source正常自构建Controller嵌入SPA、Node CLI/Agent、固定官方Core，封source/binary/input/expected/typedwire；run核同一build，不从产品输出生成expected。无生产diagnostic overlay；仅允许成熟的私有SPA资产嵌入方法，不能把agent/system-manager/mock成功替换成真执行。
 
 证明输入schema为私有 `xui-header-custom-proof/v1`：fixture_id/node_id/node_alias、两个完整literal Client（id/name/email/vless_uuid/hy2_auth/stat）、identity_y、ports、完整sources.x/y typed Document、secret_key_base64、runtime_rule的证书subject/明确非负A-B政策。expected为 `xui-header-custom-oracle/v1`，native严格三键applied_x/zip_x/saved_y，分别是applied X主Client、同次ZIP的X第二Client、saved Y的完整原配置；另含独立upload/expected-download bytes/hash及明确source/资格/metadata/格式判定。PROVIDER仅是本题测试资源host/SSH端口、受限key/known_hosts路径/hash、隔离namespace/根与控制owner，不是新增产品配置来源。
 
@@ -120,13 +120,17 @@ SUP3738 已明确本任在资源可行后创建唯一正式 Worker，不另等�
 
 Worker交原输入/expected/seal、完整Document/Compile/Frozen、正常HTTP/Task/六阶段真实receipt、单响应preview/原Blob/ZIP每entry、Core版本/argv/PID/日志/载荷、全部成功失败退出和资源控制回执；runner0或语法通过不代替这些原件。缺材料在原未accepted Worker补齐，PM不先accept再独自长期开发材料。
 
-## PM 独立不同输入与验收
+## PM 独立不同输入与首轮正常结果
 
-本PM在Worker和任何产品输出前已自行封存Ilex：WS/TLS、两新身份及Y UUID、两轮双向capture/reuse、不同packet/type/range、nested le64/add的完整uint64、合法errors-only端点metadata，明确有限B各64MiB、A128MiB和sum_in_out。完整input-v2/独立native expected/两payload与seal在本人 `.local/header-custom/pm-independent/`，不交Worker读取。原初拟input把不存在的mode写成xray，原件保留；v2按真实enum纠正，expected不变，无产品修改或历史原件变更。原typed Document纯编码/字段消费与既有typed校验已独立通过，尚未Save/Compile/Push/正常运行。
+原PM在Worker和任何产品输出前自行封存Ilex：WS/TLS、两新身份及Y UUID、两轮双向capture/reuse、不同packet/type/range、nested le64/add完整uint64、合法errors-only端点metadata，明确有限B各64MiB、A128MiB及sum_in_out。完整input-v2/独立三native expected/两payload与seal原址保留，不交Worker读取。原初input的mode错误及v2按真实enum纠正仍保原件，没有修改原expected或业务值。
 
-active input-v2 SHA256 `e1a7c0b08f28adb9c076df017fd0c5d2e6e852f286eeba14ba36333825d8ef41`；expected `2ce28ec05e5508d7345928174d5a48fc53bfc0196cf9840c070ed698109d68f8`；seal-v2 `a531dfd1cd97e1a0d263993343ac50b11248251217354bb873c6c2d7da578766`。upload14265 bytes、download20351 bytes；新证书/私钥路径与实际leaf DER pin三个token仅从自身新fixture解析，在first Save前保存resolved seal，不从被验输出反算或修改原预期。
+原input-v2 SHA256 `e1a7c0b08f28adb9c076df017fd0c5d2e6e852f286eeba14ba36333825d8ef41`；expected `2ce28ec05e5508d7345928174d5a48fc53bfc0196cf9840c070ed698109d68f8`；seal-v2 `a531dfd1cd97e1a0d263993343ac50b11248251217354bb873c6c2d7da578766`，本次实际核仍不变。SUP3762允许的私有input-runner及独立seal只配对两stat键名、三个原token参数和派前明确manual_endpoint，其余完整业务值不变；原三份expected及两payload未改。证书/私钥路径和实际leaf DER pin仅从本人新fixture在first Save前解析并封存，未由导出输出反造预期。
 
-后续PM独立读完整spec、最终diff、实际复用与全部proof source/input/assertions，再亲跑关键链：
+本人使用完整源码/材料已审的5a680077自构建正常SPA/Controller、Node CLI/Agent，固定官方Core26.7.28/5ca6f4b；独立root为assigned `.local/header-custom/pm-ilex-normal-01/`，控制/审查入口 `.local/header-custom/pm3762-execution/{ilex-result-review.json,host-normal-close-result.json}`。Task `57cd860ce3da4420c62168eb5cc63e98`、revision `f7cd8f5dfd0d77fb3bbb55e40ee90f5f`，真实六阶段全succeeded/applied，CoreBoot `469:35845117`。正常Save X/新Controller-browser完整回读/WS Compile/Frozen，首次原Blob及两错header各自原Blob恢复、Y后历史X与ZIP第二Client均成立；七Core退出0，curl依次0/56/0/56/0/0/0、marker增量1/0/1/0/1/1/1，五正例upload14265/download20351 bytes全部逐字节等于原封载荷。当前双stat、完整身份/源/保存Y而applied指针仍X、原native预览/Blob/ZIP、Binding blocked、raw/Base64/mixed-null及派前manual参数已核；本人两个相关Go包通过，正常构建含TypeScript/SPA/Controller成功。
+
+三个Controller退出0、browser关闭，本场Agent/Core/marker停止，SSH与canonical配置/Node SQLite及原件保留；host fresh核两个服务inactive/MainPID0，未知/在途写入为无。原七旧容器/refs/bundles/2218及1403未Submit保持。仅代表性Worker RAW/TLS和本人WS/TLS已实跑，不冒全transport矩阵、生产公网信任或最终产品accept。构建/资源准备的原失败与Go共享根VCS标签事实在本次原件保留；实际source/binary以命令、assigned包目录、完整source/binary seal及本次正常行为取证。
+
+本次按以下原合同完成关键路径；完整能力的产品文档/catalog/PR/main及最终Role与资源收口仍由有权下一有限段的integrating PM负责：
 
 1. 本人新DB/key/Controller/新browser，正常服务创建两真实Client/Binding/A-B；原FinalMask从空settings经控件Submit/正常Save X，不用直接DB写业务Draft。
 2. 同DB/key换新Controller PID/新browser，完整Document及原FinalMask控件回读；完整Compile读取saved输入，核完整最终mask/transport/security/源成员和稳定maps，不把helper渲染当Compile。
@@ -168,6 +172,8 @@ CSV/FUNCTION_CONTRACTS相应字段同文更新，function_id/pm/owner/kind/point
 
 首冻结 Core-only 进程全部结束，原失败与控制原件保持。PM3739 已在持续授权的10.1.2.3建立本题新 Debian12 namespace `xui-pm15-2222-worker-node`；独立 PID/network/mount/cgroup、bridge，仅发布 `10.1.2.3:43921→22`，Memory/MemorySwap均512MiB，无 host-root、Docker socket或宿主systemd挂载。严格新SSH key/known_hosts、真实 PID1/systemd manager和固定官方Core的受控启动/退出已核；Agent初始化、正常Controller/SSH-Agent-Core应用及完整用户链尚待 Worker 首次实际结果。资源可行性与控制原件在 PM `.local/header-custom/pm3739-resource/`，不把基础检查当产品成功。
 
+本次PM已fresh核原Worker仅本地材料返修、其原正常服务inactive后，在同一host建立独立 `xui-pm15-2222-pm-node`（container9ced252d、SSH43922、独立新访问key/known_hosts与host key、512MiB/bridge/无host-root挂载）。该场仅运行一次Ilex normal，真实canonical Agent/SQLite/UDS/systemd/Core与完整用户链通过；结束后仅SSH基础与canonical配置/DB-key/原件保留，两个业务service inactive/MainPID0、Controller/browser/marker退出。owner中已分别记录资源预留时刻、真实runner开始/结束及控制交回，精确入口pm3762-execution/host-normal-close-result.json，不把新容器存在或历史cleanup当未来空闲保证。
+
 本题新 namespace 的 FHS/Agent/Core/DB/UDS 由明确 writer 管理；不重用、克隆数据或接管pm04-2218-qual-a/b、五旧宿主容器或daemon-hostroot-VM22-DD。不改宿主canonical Agent/Core/SSH文件，10.1.2.22与正常A/B原位保全。唯一Worker只获得其新namespace的provider/访问材料；PM独立场在其控制交回后另建新namespace，本题串行、各namespace至多一场normal。资源技术准备不新增产品配置来源或假Node/provider。
 
 | 对象 | 唯一owner/写入者与退出条件 |
@@ -186,7 +192,7 @@ CSV/FUNCTION_CONTRACTS相应字段同文更新，function_id/pm/owner/kind/point
 
 旧资源唯一限制取 `/work/xui/.worktrees/pm04-binding-patch-2218/.local/binding-patch/pm3712-closeout/resource-handover.md`。原 #2218/#2220/PR2221 accepted 链不唤醒；#1403 原 interactive 正文未 Submit 不重发；全部指定树/refs/bundles/DB-key-seal/input/expected、218/219五容器与 daemon-hostroot-VM22-DD、原 A/B/marker/normal Agent-Core原址保全。154.36.144.141 已过期不接触。后续实际共享现场仍须 fresh 核 owner/单写者，既有 .3/.22 正常技术授权不重复请示。
 
-完整首冻结已由SUP3738核定，本任实际换绑/前任归档均已取证；实现、可运行材料、首轮独立正常验证、唯一产品PR/merge/main与最终生命周期尚未完成，完整能力不delivered/accept。本任只到上方三字段结束条件，随后交稳定SUP落实下一有限接续，不因准备/Worker启动扩段。
+完整首冻结已由SUP3738核定，本任实际换绑/前任归档均已取证；实现、可运行材料和PM首轮独立正常验证已在本次取得并核对实际结果；唯一产品PR/merge/main、完整current/catalog交付与最终生命周期尚未完成，完整能力不delivered/accept。本任只到上方三字段结束条件，随后交稳定SUP落实下一有限接续，不因准备/Worker启动扩段。
 
 ## W15-2222 执行单元
 
