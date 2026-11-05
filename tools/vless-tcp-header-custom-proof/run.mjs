@@ -23,7 +23,7 @@ async function command(program,args,name,options={}) {
 assert.ok(['build','run'].includes(mode),'build|run INPUT EXPECTED NEW_ROOT PROVIDER');
 const root=resolve(rootPath);assert.ok(root.startsWith(privateRoot+'/'));
 if(mode==='build')await mkdir(root,{recursive:false,mode:0o700});
-const inputBytes=await readFile(resolve(inputPath)),expectedBytes=await readFile(resolve(expectedPath)),input=parse(inputBytes),expected=parse(expectedBytes);assert.equal(input.fixture_id,expected.fixture_id);assert.equal(input.schema,'xui-header-custom-proof/v1');assert.equal(expected.schema,'xui-header-custom-oracle/v1');assert.equal(Object.keys(expected.native).sort().join(','),'applied_second,applied_x,saved_y');
+const inputBytes=await readFile(resolve(inputPath)),expectedBytes=await readFile(resolve(expectedPath)),input=parse(inputBytes),expected=parse(expectedBytes);assert.equal(input.fixture_id,expected.fixture_id);assert.equal(input.schema,'xui-header-custom-proof/v1');assert.equal(expected.schema,'xui-header-custom-oracle/v1');assert.equal(Object.keys(expected.native).sort().join(','),'applied_x,saved_y,zip_x');
 for(const [name,b] of [['input-original.json',inputBytes],['expected-original.json',expectedBytes]])if(mode==='build')await writeFile(resolve(root,name),b,{mode:0o600});else assert.deepEqual(await readFile(resolve(root,name)),b);
 for(const [name,e] of Object.entries(expected.payloads)){const b=await readFile(resolve(inputPath,'..',name));assert.equal(hash(b),e.sha256);assert.equal(b.length,e.bytes);if(mode==='build')await writeFile(resolve(root,name),b,{mode:0o600});else assert.deepEqual(await readFile(resolve(root,name)),b)}
 if(mode==='build')await writeFile(resolve(root,'input-seal.json'),stringify({input_sha256:hash(inputBytes),expected_sha256:hash(expectedBytes),at:new Date().toISOString()}));
@@ -91,7 +91,24 @@ async function rereadCompile(which){return browser('reopen-'+which,async page=>{
  await writeFile(resolve(root,'reopened-finalmask-controls-'+which+'.json'),stringify({form:await form.textContent(),settings},null,2));await page.screenshot({path:resolve(root,'reopened-finalmask-controls-'+which+'.png')});await form.getByRole('button',{name:'Cancel FinalMask edit',exact:true}).click();
  const [response]=await Promise.all([page.waitForResponse(r=>r.url().endsWith('/draft/compile')),page.getByRole('button',{name:'Compile saved Draft',exact:true}).click()]);
  const compiled=await record(response,'reopened-compile-'+which);const final=compiled.config.inbounds.find(v=>v.tag===sources[which].inbounds[0].tag);
- assert.equal(final.protocol,'vless');assert.equal(final.settings.decryption,'none');assert.ok(['raw','tcp'].includes(final.streamSettings.network));
+ const source=sources[which].inbounds[0],clientStream=configs[which==='x'?'applied_x':'saved_y'].outbounds[0].streamSettings,kind=source.transport.Kind;
+ // Compile uses Core's server names; native export uses the client names.
+ assert.equal(clientStream.network,kind);assert.equal(final.streamSettings.network,({raw:'tcp',ws:'websocket',xhttp:'splithttp',grpc:'grpc',hysteria:'hysteria'})[kind]);
+ if(kind==='raw'){
+  const raw=source.transport.Raw,rawExpected={};
+  if(Object.hasOwn(raw,'AcceptProxyProtocol'))rawExpected.acceptProxyProtocol=raw.AcceptProxyProtocol;
+  if(raw.Header!=null){const h=raw.Header;rawExpected.header={};if(Object.hasOwn(h,'Type'))rawExpected.header.type=h.Type;
+   for(const [typed,wire] of [['Request','request'],['Response','response']])if(h[typed]!=null)rawExpected.header[wire]=Object.fromEntries(Object.entries(h[typed]).map(([k,v])=>[k[0].toLowerCase()+k.slice(1),v]));
+  }
+  assert.deepEqual(final.streamSettings.tcpSettings,rawExpected);
+ }
+ if(kind==='ws'){
+  const ws=source.transport.WS;
+  assert.deepEqual(final.streamSettings.wsSettings,{host:ws.Host,path:ws.Path,headers:ws.Headers,acceptProxyProtocol:ws.AcceptProxyProtocol,heartbeatPeriod:ws.HeartbeatPeriod});
+  const host=ws.Host||(ws.Headers??{})[Object.keys(ws.Headers??{}).sort().find(k=>k.toLowerCase()==='host')],wsExpected={};if(host)wsExpected.host=host;if(ws.Path)wsExpected.path=ws.Path;
+  assert.deepEqual(clientStream.wsSettings,wsExpected);
+ }
+ assert.equal(final.protocol,'vless');assert.equal(final.settings.decryption,'none');assert.equal(final.streamSettings.security,source.security.Kind);assert.equal(final.streamSettings.security,clientStream.security);
  assert.deepEqual(final.streamSettings.finalmask.tcp,sources[which].inbounds[0].final_mask.tcp);assert.ok(final.settings.clients.some(v=>v.id===(which==='x'?input.client.vless_uuid:input.identity_y.vless_uuid)));
  assert.deepEqual(final.settings.clients.map(v=>v.id),[which==='x'?input.client.vless_uuid:input.identity_y.vless_uuid,input.zip_client.vless_uuid]);
  await writeFile(resolve(root,'reread-proof-'+which+'.json'),stringify({same_db_key:true,new_controller:true,new_browser:true,full_document:true,original_finalmask_controls:true,compile_read_saved:true}));
@@ -165,7 +182,7 @@ async function formatAndZIP(){
   await page.getByRole('button',{name:'Open Client ZIP',exact:true}).click();
   const [r]=await Promise.all([page.waitForResponse(r=>r.url().endsWith('/export/all-clients')),page.getByRole('button',{name:'Preview Client ZIP',exact:true}).click()]);const value=await record(r,'zip');assert.ok(value.artifact);assert.equal(value.clients.length,2);
   for(const [index,c] of value.clients.entries()){
-   assert.equal(c.result.rows[0].uri,null);assert.deepEqual(parse(c.result.artifact.content),configs[index===0?'applied_x':'applied_second']);assert.equal(await page.getByLabel('ZIP file preview '+c.client_id,{exact:true}).textContent(),c.result.artifact.content);
+   assert.equal(c.result.rows[0].uri,null);assert.deepEqual(parse(c.result.artifact.content),configs[index===0?'applied_x':'zip_x']);assert.equal(await page.getByLabel('ZIP file preview '+c.client_id,{exact:true}).textContent(),c.result.artifact.content);
   }
   const [d]=await Promise.all([page.waitForEvent('download'),page.getByRole('button',{name:'Download xui-all-clients.zip',exact:true}).click()]);await d.saveAs(resolve(root,'blob.zip'));assert.deepEqual(await readFile(resolve(root,'blob.zip')),Buffer.from(value.artifact.content,'base64'));
   for(const [index,c] of value.clients.entries()){

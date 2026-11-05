@@ -239,3 +239,11 @@ W15-2222 本人 thread `01a1ab03-f50b-7850-9e32-caf617be76d8` 已核 root 自有
 资源只使用grant的 `xui-pm15-2222-worker-node`/43921，真实512MiB/bridge/systemd；只在该新namespace写原Task允许的canonical FHS及自己的remote_root，没有宿主管理key/Docker/VM22/过期服务器或旧qualified。第一次Push前无traffic policy时Agent真实unavailable WARN保留；Push后原所有周期complete，未用准备状态冒流量ready。正常结束后三个Controller均exit0，browser关闭，远端本场Agent/Core/marker停止、MainPID0、api/vless/socks/marker端口可重bind，只有原SSH监听，所有SSH key/known_hosts保持，cgroup无OOM/max事件；canonical配置/SQLite、DB/key/成功失败及源输入全部保留。控制原件 `cleanup.json`、`remote-evidence/final-control.json`，无在途/unknown mutation，本人此后不再写产品或namespace，交原PM协调资源及独立场。
 
 证明范围为代表性RAW/TLS正常用户链；其他transport/security组合是固定源码与公开行为守卫证据，不冒全矩阵runtime或新监测成功。当前没有留给PM实现的Worker材料债。原PM仍负责独立不同输入、自构建/验收、同唯一产品PR和所授权领域/catalog文档、merge/main及Role/资源最终生命周期；本Worker不执行这些PM职责。完整输入/expected/断言/原请求与控制清单见本人 `.local/header-custom/successor-final-handoff.md`。
+
+### W15-2222 SUP3762 有限材料返修记录
+
+同一本人thread按新三字段继续，指定 `0b093d565e9643c5bcadab1b257eafd762d1b364` 的Task已单路径连续集成为 `3a36d6c6`，没有携带PM README/PLAN或其他产品路径。此处补正原3759未accepted材料，不覆盖上面的原版本正常事实。仅修改本Task本人记录及四材料中的run/README：native严格为applied_x/zip_x/saved_y，ZIP第二Client取zip_x；Compile按预封typed source和独立native核准确network，显式处理tcp/raw、websocket/ws、splithttp/xhttp现有名称映射，RAW与完整WS参数核source，WS native host/path另核投影。原完整Document/FinalMask settings、身份/认证、source及原Blob/ZIP断言保留，并核source/native security一致；没有生产Go/Web、provider/Compiler/Node/Agent、依赖或旧proof修改。
+
+本人Pine仅另封 `.local/header-custom/successor-pine-oracle/expected-3762.json` 和 `seal-3762.json`；expected原始bytes只有一次 `"applied_second":` → `"zip_x":` 替换，三份配置值、其余字段、input-v2和两payload完全不变。旧expected SHA256 `0d0e32bfe844f1f81e7ca95c87c34e4bf422aed008829f1551212dbd12f7145e`，新expected `e4ad060f9d07ea923fc099dab68b74b585cff99099c2d0f7fe405fd29357a729`，新seal `82cb172e4902ff7c2a391b97e955faba851a7b9bedf97ba9d9e626cd06933647`；旧seal/normal均保原件。准确diff与本次区间、检查原件见 `.local/header-custom/repair-3762/`。
+
+必要直接检查为runner语法、diff检查和27项离线检查：直接执行材料原断言语句，核既有Pine RAW X/Y收据、本人另写WS参数的旧断言RED/新断言GREEN、错误network/path/服务端参数/native参数/security/mask/认证拒绝；真实CLI严格入口拒旧键，三键/双键/缺键及ZIP选择成立。没有新增private-helper镜像测试或生产API；WS数据检查仅证断言接线，非真实WS Compile或normal。原公开产品检查按未变版复用。本次未访问namespace、未读PM私料、未启动Controller/browser或正常run，无本人新增在途/unknown；原控制回执只是3759当次事实，当前资源由PM协调，未复用作永久空闲许可。修后材料未normal，Pine正常证据仍仅绑定2d578353。有限返修完成交稳定PM15-2222独立审查与Ilex实际新场，不accept/PR/merge或联系SUP。
