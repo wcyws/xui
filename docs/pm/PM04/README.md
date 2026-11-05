@@ -106,7 +106,7 @@
 
 ## 当前状态
 
-[#2218 单节点既有 Binding 局部编辑](workers/node-client-binding-patch.md)已由PM3675独立亲验repair保存/同key重开，原快照BUSY/旧缺窗准确保留；原唯一W最小snapshot-only只读材料经PM实审集成后，同现DB-key的新Compile窄窗口、reenable true局部Save/六字段回读/完整14与明确Push Task6784e5a7/applied、两P0恢复及他身份/Node共六连接成功。当前A d861842a/Bdab77d2f、中心target true及有序重复[hy2,raw,hy2]；后台实际写、未入账尾量和旧F12错误/null与snapshot原表ready分列，不报整体F12/完整产品PASS。首新应用结果checkpoint3692已交稳定SUP，3691 auto同Task交接保持，只准确出版/交权；assigned/branch/40路径/唯一未accepted W与全部保全不变。完整#2218未delivered/accepted，后续normal/Review/唯一PR/PMmerge/W及资源责任只取[唯一current](workers/node-client-binding-patch.md#当前独立亲验与剩余链)。
+[#2218 单节点既有 Binding 局部编辑](workers/node-client-binding-patch.md)的原剩余raw_only/SQL500保输入与全库rollback-显式恢复/empty及必要API链已由PM3691本人独立亲审亲跑，同DB-key新PID-browser六字段回读、三完整Compile/两新Task-applied与12官方client连接均形成真实结果。当前target true/[]、A66f45c05/Bdab77d2f；完整27表/60schema、正常后台实际写、六raw-F11 event17–24和已观测未入账尾量、旧F12错误/null与Snapshot时点分列，不报整体F12或完整产品PASS。checkpoint3701已交稳定SUP、3702 auto同Task交接，本任只准确出版/交权；完整产品必要current/catalog/API/Reference最终集成、正式Review、唯一PR/PMmerge/W验收与资源仍未完成，具体首结果/控制及下一接续只取[唯一current](workers/node-client-binding-patch.md#当前独立亲验与剩余链)。原40路径/唯一未accepted W与全部保全不变。
 
 [#1852 指定 Node 解除 Client Binding](workers/client-unassign-workspace.md#pm独立验收与交付)接通完整 `/clients` 实际Client/Node确认→单条精确持久DELETE→真实单Node report及同库重开→原Compiler仅该Node排除→原显式Push移除远端。全局身份/凭据、其他关联、Draft/version/applied、A/B/资格与全部账本历史保持，disabled/空Binding可解除，无自动SSH/F12/Task/Push。PM独立正常嵌入SPA/SQLite与两真实官方Core已验取消零请求、实际SQL500保输入、14表只少目标Binding、重开、Push前可用后拒绝且另一Node同身份/目标其他Client可用；隔离服务管理与预备输入见任务。唯一正式Worker Sol/high自然交付，PM独占集成/验收/合并/收口；具体启动、唯一PR与Role/resource终态取 [Issue1852](https://github.com/wcyws/xui/issues/1852) / [tracking830](https://github.com/wcyws/xui/issues/830)。不计完整C29-F08或partial。
 
