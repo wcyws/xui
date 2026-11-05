@@ -1,12 +1,12 @@
 # 单节点既有 Client Binding 独立局部编辑 #2218
 
-> 当前（2026-11-05）：唯一产品分支已接通完整实现/生产接线/正常Clients消费与可运行材料。PM不同输入的正常链按精确版本形成完整关键证明；PM3702独立核最终产品源/provider-consumer/Reference/catalog和W材料，必要current/API已同步。唯一产品[PR #2221](https://github.com/wcyws/xui/pull/2221)已发布为Open/非草稿，正式独立Review由SUP接续；完整#2218未delivered/accepted，PMmerge-main/W验收及资源生命周期保留。
+> 当前（2026-11-05）：既有单节点 Binding 的完整实现、生产接线、正常 Clients 消费与可运行材料已接通，PM不同输入的正常关键链有精确版本证明。固定产品 head `852e0dae` / base `be66e810` 的[正式独立 Review](https://github.com/wcyws/xui/pull/2221#issuecomment-6651678533)未发现阻断冻结合同或已确认返修项。PM最终独立产品判断、唯一[PR #2221](https://github.com/wcyws/xui/pull/2221)合并、Worker验收及资源保全的精确事实统一取[原任务 #2218](https://github.com/wcyws/xui/issues/2218)与原消息箱，不以Review评论代替产品accepted。
 
 ## 当前独立亲验与剩余链
 
-本任稳定PM04-2218/root `01a1aa47-8657-7643-b6b3-2e1e14349de0` 已沿唯一pm3702-result实际接续，原assigned/唯一branch/Sol-max never-full/40路径与唯一未accepted W `W04-binding-patch-2218/#2220/01a1a999-33ee-7c92-b2c7-0024409f8316` 保持。上级取稳定SUPERVISOR当前绑定；换绑、前任归档与消息事实见共享根 `/work/xui/.local/supervisor-root-binding-20261105/pm3702-finish-handoff-receipt.json` 和原消息箱，不另复制动态Role历史。
+最终产品验收与收口责任仍属稳定PM04-2218，沿原assigned/唯一branch、40路径和原唯一Worker `W04-binding-patch-2218/#2220` 承接。实际会话绑定、前任归档与消息事实取共享根 `/work/xui/.local/supervisor-root-binding-20261105/pm3712-result.json`、`pm3712-finish-handoff-receipt.json`及原消息箱；不复制动态Role历史。
 
-本任区间逐值取同共享根pm3702-request.json/pm3702-next-interval.json：只最终产品集成、必要spec/current/catalog/API/Reference与W完整材料、必要差异验证，形成真实唯一产品PR-ready并实际向SUP交正式独立Review；或首重要产品/来源/范围反证交SUP且由其落实下一有限修正/唯一可靠接续。准备和接管不是完成；本任不直接merge或提前accepted。已证版本不符、需重跑normal/改DB-key/input/expected、范围外变化、业务删除、单写者/权限冲突、unknown或上下文不可靠时提前交回；到界/扩段/承压按DELIVERY三具体依据落实接续。
+本次最后工作区间取同共享根pm3712-next-interval.json及原指令sup3720-formal-review-final-interval：独立核完整正式Review和最终产品依据，在原范围完成必要事实文档、唯一PR正常合并/main同步、原Worker验收与资源保全交清，整个目标向SUP交付；不展开第二能力。若生产/材料/合同、影响证据的head/base、单写者/权限、unknown或上下文出现重要反证，沿直属链交SUP落实有限接续。准备、接管、PR-ready和Review评论各自不代产品验收。
 
 最终集成源码仍 `124f09fd`；Controller/Web/cmd与W正常源 `4a93a68e` 精确无差。snapshot材料为原W `b144de47` 经PM实审集成 `f4eb58f6`，其后原三proof无差。PM3702本人完整审本题事务、HTTP/common/REST/页面两局部Save与原assign/unassign/export互斥、同库CompileFrozen及显式Push的真实调用、三个公开proof全部源码/输入断言、直接测试单元和fixed/fresh Reference；catalog CSV/MD本题合同及双向调用边一致，535行/永久owner/ID/points未变。必要文档在同一产品PR集成；不以文档或旧PASS冒本人重新执行normal。
 
@@ -18,11 +18,11 @@ PM3691亲审亲跑的原剩余raw_only、SQL500 rollback保输入/显式Reload�
 
 全27表/60schema/声明类型/逐cell typeof/BLOB保原。三Compile与SQL500窗口零差量；raw_only Save除该Binding外有client_sync_state/node_observations/node_traffic_history/sqlite_sequence四正常后台写，empty Save只该Binding，不能统称保存全零写。两新Task/revision及12TaskLog有精确关联；原identity/其他三Binding/A-B/完整Draft内容version时间/另一Node applied/历史/credential/trust保持。六persisted raw sample16–21按方向水位解释event17–24与全局lifetime/cycle，其中包含本轮收到此前尾量；终态已观测未入账A keeper250/376、A target0/0、B keeper125/188、B target125/188，各保source_updated_at，不称全尾入账、不额外poll/清账。两Cobalt最近普通F12 sync_error=null；target A随empty为not_applicable/enforcement=null，其余当前applicable/complete，实际revision/时间分列。两历史W身份的eligibility=null/traffic.policy_sync_failed及旧错误/attempt/null保持；node_snapshots两行ready只属于各自原management health/observed_at，不推Dashboard/globalready/整体F12。
 
-W完整交付材料仍为 `tools/binding-patch-proof/{README.md,prepare.go,run.mjs}`。W自己的当前证据索引在原assigned `.local/binding-patch/w3635-saved-db-fresh-b-push/control-return.md`（B真实Push/两RAW控制及首次A依赖）、`w3648-continue-from-A/control-return.md`（A5/五新PID六字段回读/六完整14/28连接/SQL500/27表及真实F11-F12）与 `w3683-snapshot-readonly-material/control-return.md`（只读capture精确diff/命令/结果/限制）。W来源与PM不同输入分别保管；旧W F12的2个source错误和3个在途null观察不回填，材料/现场已交清，不把W checkpoint等同完整能力delivered/accepted。最小snapshot修正只移原只读分派到production写health前、复用mode=ro与原完整读事务；不保证任意锁永不失败。后续如发现材料缺项只管理该原W，不长期由PM代W改写。
+W完整交付材料仍为 `tools/binding-patch-proof/{README.md,prepare.go,run.mjs}`。W自己的当前证据索引在原assigned `.local/binding-patch/w3635-saved-db-fresh-b-push/control-return.md`（B真实Push/两RAW控制及首次A依赖）、`w3648-continue-from-A/control-return.md`（A5/五新PID六字段回读/六完整14/28连接/SQL500/27表及真实F11-F12）与 `w3683-snapshot-readonly-material/control-return.md`（只读capture精确diff/命令/结果/限制）。W来源与PM不同输入分别保管；旧W F12的2个source错误和3个在途null观察不回填，材料/现场已交清，原Worker随后已向绑定PM正式delivered完整同一结果；其验收与归档事实取原#2220/消息箱，原checkpoint本身不等于产品accepted。最小snapshot修正只移原只读分派到production写health前、复用mode=ro与原完整读事务；不保证任意锁永不失败。验收前若发现材料缺项，由PM在明确有限范围内交原未验收W处理，不长期由PM代W改写。
 
 真正活动DB仍PM3658 run-one/controller.db inode15325130/原key，input为PM3667 hex-v3，static expected为PM3658 continue-v2；本任只读核同inode、原三hash、当前true/[]、无queued/running Task及故障trigger不存在，未seed/trust/换key/改input-expected或重封存。当前A `66f45c05f6cd9e211b0a171207016a7d`/boot76686:33534752、B `dab77d2f3df757ff796bb07e83cc3dd0`/boot64725:32976369按原native观察保留；旧f611/d861/c193/5537仅immutable历史。17已知PID退出/browser-holder与本地端口空/SSH完成等只按原已发生控制包接收，不保证以后在线；A/B/marker/正常Agent-Core/计量及已收策略原址归稳定PM单写，无raw rollback/stop canonical。
 
-完整#2218仍未delivered/accepted；正式独立Review由SUP安排，唯一产品PR/PMmerge-main/W验收和资源生命周期由原链继续。本任最终集成证据与真实PR/Review接续只取原Issue/PR及assigned `.local/binding-patch/pm3702-final-integration/`，不另造第二current权威。40候选/W27+PM13、业务删除先PM→SUP问用户、1403未Submit归SUP不重发、全部旧新root/DB-key/input-expected/seals/SSHkeys/refs/bundles/旧218-219依赖、五旧容器/daemon/hostroot/VM22-DD原址原owner保全；154过期不连接/延长、Git禁维护/prune保持。
+固定产品源已形成PM独立判断及上述正式独立Review；原Review对象仍为852e0dae/base be66e810，不移签后续新代码或材料。最终current仅同步已发生事实与生命周期路由，不预写尚未发生的merge/accept/archive；精确产品合并、PM/W验收与资源责任只取[原#2218](https://github.com/wcyws/xui/issues/2218)、[#2220](https://github.com/wcyws/xui/issues/2220)、[唯一PR2221](https://github.com/wcyws/xui/pull/2221)和原消息箱。原PM3702集成原件与本PM3712验收/收口原件分别在assigned `.local/binding-patch/pm3702-final-integration/`、`pm3712-closeout/`，不另造current权威。40候选/W27+PM13、业务删除先PM→SUP问用户、1403未Submit归SUP不重发、全部旧新root/DB-key/input-expected/seals/SSHkeys/refs/bundles/旧218-219依赖、五旧容器/daemon/hostroot/VM22-DD原址原owner保全；154过期不连接/延长、Git禁维护/prune保持。
 
 ## PM3606 首normal反证亲审与交回（2026-11-02，历史）
 

@@ -4,4 +4,4 @@
 
 PM单写领域与授权current/catalog；原唯一正式Worker在原detached树完成实现、接线和三个可运行材料，27路径及Sol/high保持。产品分支已接通同库presence PATCH和正常Clients两个独立保存入口。Worker自己的输入与PM派前不同的Cobalt输入各有真实正常链；PM3691剩余raw_only/SQL500恢复/empty/API结果与前段按精确版本共同取[Task当前证据](workers/node-client-binding-patch.md#当前独立亲验与剩余链)。最终集成PM独立核源码/provider-consumer、Reference和完整材料；生产内容仍124f09fd、snapshot材料f4eb58f6，不因继任重跑已证normal，不把旧PASS署为本人执行。
 
-本任只完成最终集成、唯一产品PR-ready和向SUP交正式独立Review；完整Review、PM有据修正/merge-main、原Worker验收及资源生命周期由原链继续，不提前delivered/accepted。到界/扩段/承压依Task/DELIVERY落实接续，不自动第二能力。旧#1852及全部已验能力、全部旧新树/ref/bundle/DB-key/input-expected/seal/成功失败根原址原owner保全；Profile/完整Clients余缺和原迁移7/13债仍原owner。154已过期，不连接或延长；A/B/marker/正常Agent-Core和现已收策略由稳定PM单写保管，不为历史尾量加poll或清账。
+固定852e0dae/base be66e810的正式独立Review已完成，未发现阻断冻结合同或确认返修。PM负责完整产品最终验收、唯一PR正常合并/main同步、原Worker验收与资源保全交清；精确已发生事实见[原#2218](https://github.com/wcyws/xui/issues/2218)/[唯一PR2221](https://github.com/wcyws/xui/pull/2221)及原消息箱，不在current预写merge/accept。仅必要状态文档差异由PM核明，不把原Review移签新生产/材料或未核base，不重跑未变正常链，也不展开第二能力。全部旧新树/ref/bundle/DB-key/input-expected/seals/成功失败根原址原owner保全；154过期不连/延长，业务删除先沿SUP询用户，A/B/marker/正常Agent-Core及已收策略归稳定PM单写，不为历史尾量加poll或清账。
