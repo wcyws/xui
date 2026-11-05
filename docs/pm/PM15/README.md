@@ -1,14 +1,14 @@
 # PM15 — Reuse, Static Export & Template Repository
 
-## 当前唯一任务：VLESS 单 TCP header-custom #2222
+## 当前唯一任务：HY2 单 UDP header-custom #2226
 
-Integrating PM15-2222，直属稳定SUPERVISOR，唯一产品分支 `codex/pm15-vless-header-custom-2222`。完整目标、当前 `pm3772-next-interval.json`、SUP3734/3738/3748/3762边界和路径只取[本题任务](workers/vless-tcp-header-custom-native.md)。原Worker已补齐唯一三native键和按source核transport的材料，PM本人已审完整必要交付并用原封Ilex的一次性调用副本，在独立新DB-key/namespace自构建完成WS/TLS首轮正常链。原1490和Pine RAW/TLS按版本复用，3bc current及全部旧原件保留；稳定SUP已据3772公开结果明确同一PM的有限收口区间；当前执行必要current/API/Reference/六catalog行、唯一产品PR/main、原W验收归档与资源交清，不跨下一能力。产品main、Worker/PM验收归档及资源终态按原Issue/消息箱终包分别取证。
+Integrating PM15-2226，直属稳定 SUPERVISOR；唯一产品分支 `codex/pm15-hy2-udp-header-custom-2226`，起点 `fc1bfb2a17b0d26775f9b0951de5f6639c19850a`。完整结果、当前首冻结区间、准确支持边界与未来 Worker 材料/路径建议只取[本题任务](workers/hy2-udp-header-custom-native.md)。本段只完成适用合同、真实 provider-consumer 和固定 Core 接缝，不建 Worker、不改产品或开 PR；完整冻结到界后由稳定 SUP 落实下一有限区间或同任务继任。
 
-按[本轮用户原话](../../archive/2026-11-05_USER_ROLE_RESPONSIBILITY.md)落实原职责：PM管理唯一未accepted W并承担集成、独立正常验收与收口；Worker交合同内实现、接线和最小可运行材料；SUP负责能力和关键路径纠偏，不代PM复验/返修、不越级联系W。直奔正常用户结果，复用未变原件，普通明确技术修正连续自主推进，无需求的兜底、审批或测试矩阵不增加。后续派遣与继任沿本入口核职责理解。
+本人新隔离进程已实跑固定官方 Core 的 prefix/standalone：丰富原值双向成功、本例两向单处错 header 在四秒窗口内 curl28/marker0、恢复成功。metadata 示例语法通过而运行匹配失败；standalone 服务端配无 mask 客户端仍成功。两者准确含义、完整输入和原件只在本题合同，不能套 TCP/NAT 或强制 header 认证假设。正常 Save/同 DB-key 重开/完整 Compile/显式 Push/Clients Blob/ZIP、PM 不同输入终验和产品生命周期均未执行。
 
-正常 Save→同 DB/key 新 Controller/browser 回读→完整 Compile→显式 Push→Clients 原 Blob→固定官方 Core 双向消费及PM不同封存输入的独立验证是完整用户结果。PM已亲核原FinalMask控件Save、新Controller-browser回读/Compile、显式Push六阶段applied、同次原Blob/ZIP、双向载荷及两错header/原文件恢复。Core-only、资源检查及各版本证据各保其范围，不冒全transport运行或完整能力交付。clients/servers递归端点metadata精准unsupported，其他可消费transform及errors-only合法metadata保持。完整支持矩阵与实现/材料合同只取同一任务。
+按[职责原话](../../archive/2026-11-05_USER_ROLE_RESPONSIBILITY.md)落实 PM 集成及独立亲验、Worker 实现/接线/最小材料、SUP 高层纠偏。用户本轮授权到北京时间 **2026-11-06 00:00 前收口并手动交接 SUP**；23:30 起不新增实施段，最迟 23:40 安全停新增、交清成果和控制，时间授权不扩大本任。准确原文入口及接续安排在本题合同。
 
-已有 VLESS TCP Sudoku、HY2 Sudoku/GECKO、VLESS encryption、raw/Base64/native/ZIP 的有效合同和原件仍沿原路径。#2218 accepted 链不唤醒；#1403 原未 Submit 不重发，指定本地树/refs/DB-key/input/expected继续保全。按[最新NAS用户权限](../../user/USER_REQUIREMENTS.md#文档与事实边界)，本题两个及已交SUP的#2218两个自建容器、两专用镜像/两test根已清理，必要canonical配置/Node DB及证据保本地；用户四现有容器关键状态保持，详见本题资源段。历史normal确曾使用privileged，不回填为最小权限；今后NAS Docker仅中心UI/Controller部署测试且禁privileged，Node/systemd/Agent/Core等高权限测试优先用户最大授权的10.1.2.22 VM，用完回收，仅明确下一用途/owner才保留。现场先fresh核实际单写者，不把旧VM状态保全当永久禁用。
+[#2222 VLESS 单 TCP header-custom](workers/vless-tcp-header-custom-native.md)、VLESS TCP Sudoku、HY2 Sudoku/GECKO、VLESS encryption 与原三格式/ZIP 的有效合同及证明继续按版本复用；旧 accepted 链不唤醒，#1403 和文档原未 Submit 不重发，指定树/refs/bundles/DB-key/原 input-expected 保全，旧私料凭据不读不外传。资源权限唯一取[最新 NAS/双 VM 规范](../../user/USER_REQUIREMENTS.md#测试资源与宿主边界)：本段仅本人新 `.local`；后继正常 Node/systemd/Agent/Core 优先 VM，用前核 owner/保全/单写者；NAS 仅中心 UI/Controller Docker 且禁 privileged/等价扩权。
 
 旧任个人状态、签署和当时判断的完整原版保留在 [基线 README](https://github.com/wcyws/xui/blob/0e390dc9e2ea5d529d919fdbfead40383f452f22/docs/pm/PM15/README.md)，不再作为 current 启动指令。有效能力仍直接进入下列原任务，不递归加载旧任过程。
 

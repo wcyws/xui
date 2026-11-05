@@ -1,5 +1,20 @@
 # PM15 Reference 采用记录
 
+## HY2 单 UDP header-custom #2226
+
+PM15-2226 本人在 `fc1bfb2a` 核固定 Xray checkout `5ca6f4b7d4dc20a881d4330e498892697627ec0c` clean，3x-ui checkout `2730e4d071ae7d05225d44930463fccfa89b630e`；网络取得 fresh `a52db8f6ed19384dbc91a6f7e2cf4c09fbe7c2ca` / `83ea59fb693fee1815d867dff4d33028ddaf12a9` 作定向比较，不移动共享 checkout。完整本题支持合同与准确运行边界在[唯一任务](workers/hy2-udp-header-custom-native.md)，原件在 assigned `.local/pm15-2226-first-freeze/`。
+
+| 本人实际读取的完整适用单元 | 采用、必要差异及未采用 |
+|---|---|
+| Xray `infra/conf/transport_finalmask.go` 的 PraseByteSlice、UDPItem/HeaderCustomUDP.Build、完整 item/transform/arg 校验、Mask.Build；`common.go` 的 Int32Range/ParseRangeString | 采用 UDP 的 mode、client/server 单数组和七字段，以及共享解析优先级。UDP 壳不能复用 TCP 的复数二维数组、delay/errors；原 JSON 不按内部默认或解析结果重写 |
+| `finalmask/header/custom/{udp,evaluator,state,config}.go` 全文及 udp_runtime_test；实际 Hysteria dialer 与 hub 的 UDP 包裹/QUIC/AuthHTTP 调用单元、finalmask manager | 采用发送/匹配分别建 context、UDP client 测长及 server 的 client-capture 长度 fallback、两模式真实双端语义。matcher 没有地址 metadata；standalone 不是强制 header 认证。复用 XUI 已有纯类型/长度/uint64 校验，不另建 Core 解释器或运行子进程校验器 |
+| XUI `export/{endpoints,static,xray_client,hysteria2,hysteria2_native,hysteria2_sudoku_native,vless_header_custom_native,all_clients}.go`、HTTP/原 Blob、FinalMask 编辑/保存/冻结编译及 productionProbeSource | 直接复用同次 PreparedEndpoint/final/member、`hysteria2Query`、`xrayClientParameters`、`encodeXrayClient` 和原 F07/F08。实际 GECKO 文件是 `hysteria2_native.go`，不是指派起点中的 `hysteria2_gecko_native.go`。新增仅本 native 分支与 UDP 壳，原身份/source/资格/provider 不变 |
+| 3x-ui `internal/sub/json_service.go` 完整 streamData/tlsData/genHy 及 fresh 对应差异 | 对照完整客户端与 auth/stream/TLS 层次；不复制 GPL 代码、masquerade、global mask merge、listen 猜公开地址、面板默认/随机配置。fresh filter/Hop/verification helper 的调用变化不采纳为本题规则，不宣称其整个框架已读 |
+
+固定与 fresh 的 UDPItem 至 HeaderCustomUDP.Build、PraseByteSlice 逐字相同，udp.go/evaluator.go/state.go 全文相同；common 的相关 range 语义相同，config wrapper 及 Hysteria 周边接口/QUIC/生命周期有变化，按固定版实施，不称整条 latest 相同。比较/hash/diff 在本题 `reference/`。Xray MPL-2.0，3x-ui GPL-3.0；本段没有产品代码移植，未来共享 XUI 中已有固定来源适配的 MPL 标注继续保留。
+
+本人重新下载官方 v26.7.28 linux/amd64 ZIP，实际 SHA256 `8195d909f1109b8f3d99eefe401a3c451d7bf4af71f24d3815420f77e5dd2a40`，binary `64d46afb80adea1bf97a0d467e83f4a9ac1ebd0995891e84bca3f1a1d1affb1d`，version=26.7.28/5ca6f4b。`seam-r1` 两模式各 0/28/28/0、marker 1/0/0/1；`boundary-r1` metadata 实例语法通过/运行不匹配、恢复成功，standalone 服务端配无 mask 客户端仍成功。共 16 个 Core 子进程退出、两个 marker 关闭。它们仅是本题新 Core 接缝，不是正常 Save/Push/Clients 或 PM 产品终验；不重跑旧 accepted 成果。
+
 ## VLESS 单 TCP header-custom #2222
 
 首冻结原PM15-2222实际核shared fixed Xray `5ca6f4b7d4dc20a881d4330e498892697627ec0c` / 3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e` 的HEAD/clean，并网络核fresh HEAD `a52db8f6ed19384dbc91a6f7e2cf4c09fbe7c2ca` / `83ea59fb693fee1815d867dff4d33028ddaf12a9`；下表和Core-only执行署名归该原PM。原件保于PM私有`.local/header-custom/pm-first-freeze/`，不交Worker读取。继任PM3739另核fixed HEAD/clean及SUP八源hash，亲读固定Build/packet/transform/evaluator/TCP/state、TCP manager/dial/listen与fixed/fresh 3x streamData/genVless，读范围与版本在SUP包`pm3739-native/verification.json`；不冒原PM执行，不改shared checkout。完整公开采用/支持合同见[Task](workers/vless-tcp-header-custom-native.md)，Worker仍自行实读对应源码并记录采用。

@@ -1,11 +1,11 @@
 # PM15 当前能力与接续
 
-唯一当前能力为 [#2222 VLESS 单 TCP header-custom 原生导出与真实消费](workers/vless-tcp-header-custom-native.md)，由 PM15-2222 integrating，稳定 parent=SUPERVISOR。完整合同、当前区间及所有支持边界只在该任务；产品/Role 实时事实取原 Issue 与消息箱。
+唯一当前能力为 [#2226 HY2 单 UDP header-custom 原生导出与真实消费](workers/hy2-udp-header-custom-native.md)，integrating PM15-2226，稳定 parent=SUPERVISOR。完整合同、原三字段、本段证据和下一有限安排只取该任务；Git/Role 实时事实取原 Issue 和消息箱。
 
-完整首冻结81b9e08a、SUP3734/3738/3748和当前SUP3762保持。原唯一未accepted W15已完成有限材料修正；当前PM3762完整审必要原交付、自身一次调用输入配对后，以5a680077自构建在独立新场完成Ilex首轮WS/TLS正常链，原expected/业务值/payload保持。原pm3762-execution-interval已到首轮结果，稳定SUP已明确pm3772-next-interval作为当前唯一收口段：完成同唯一产品PR的必要current/catalog/API/Reference同步、最终review/merge/main及原W/资源收口，完整目标合格后向SUP delivered；不新增能力或重复正常矩阵。
+当前首段完成完整适用合同/实际调用链、固定 Core 两模式实调用与准确边界、唯一未来 Worker 的完整结果/最小材料/路径、PM 独立验证及资源单写者首冻结；不创建 Worker、不改产品或开 PR。原件已报 checkpoint3784，SUP 核定两模式可继续冻结。完整冻结形成可审 head 后交 SUP 落实下一有限区间或同任务继任，不自扩实施。
 
-完整目标保持：唯一Worker交实现/接线/可运行材料 → PM以原不同输入亲跑正常Save/重开/Compile/Push/原Blob/Core/两方向错误及恢复/source/ZIP → 按当前明确区间以同唯一产品PR完成必要文档、review/merge/main及Worker/资源收口 → 完整目标合格后delivered，由SUP管理PM验收归档。当前区间只到本单能力完整收口或真实无法按原合同收口的依赖；不跨下一能力，不等普通ack或新增审批。
+完整目标保留正常 FinalMask Save→同 DB/key 新 Controller/browser→完整 Compile→显式 Push→Clients 原 Blob/Core/source/ZIP、PM 不同输入亲验和唯一产品 PR/main/Role/资源收口。Core-only 不计产品交付；有效旧合同及 accepted 证明按版本复用。
 
-本任到界或上下文承压时按 [DELIVERY](../../core/DELIVERY.md#role-的防漂移与交接)作具体续任或同任务交回；旧结论按版本和证明范围复用，不重做 accepted 能力。#1403 未Submit、本地#2218材料/refs及全部原输入/密钥保全保持。NAS已按用户最新四轮纠正回收四自建容器及已核专属附件；后续资源只按USER_REQUIREMENTS的NAS有限/VM最大授权和最小权限，不恢复旧容器/永久保留指令。
+本轮在北京时间 2026-11-06 00:00 前收口，由用户手动交接 SUP；23:30 起不新增实施段，最迟 23:40 安全停新增交清。到界/承压按 [DELIVERY](../../core/DELIVERY.md#role-的防漂移与交接)留下具体依据与接续点。保全、未 Submit、私料边界及最新 NAS/双 VM 规范取本题和 USER_REQUIREMENTS。
 
 历史 PM15 计划和旧任原文完整保留在 [基线 PLAN](https://github.com/wcyws/xui/blob/0e390dc9e2ea5d529d919fdbfead40383f452f22/docs/pm/PM15/PLAN.md)。当前领域合同和能力入口见 [README](README.md)，不恢复旧任务的 Worker、停派或资源许可。
