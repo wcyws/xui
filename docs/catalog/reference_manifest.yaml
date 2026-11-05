@@ -241,6 +241,19 @@ repositories:
     rejected: per-read uuid, SSH reconnect or changed kernel release alone as reboot proof, writing boot markers, direct QEMU kernel boot as GRUB-default proof, operating-system boot as Core or limit readiness
     verification: fixed Linux and current SSH source read; independent dated Debian12 qcow2 and exact Linux50 deb verified against official SHA512 and SHA256; original pre-dispatch cloud input and verified downloads retained; updated pre-operation caller VM input used actual installed52 and original GRUB default UI, real kernel boot IDs53-to52 and a later same52 boot independently observed through normal System-Task-SSH; old boot at300seconds remained unknown with actual exit0, no replay; full same-boot SystemInfo, canonical Node-state and center preservation proven, no Core or Docker readiness claim
 - id: xray-core
+  vless_tcp_header_custom_native_2222_reference:
+    document: docs/pm/PM15/workers/vless-tcp-header-custom-native.md
+    reviewed_at: '2026-11-05'
+    commit: 5ca6f4b7d4dc20a881d4330e498892697627ec0c
+    latest_compared_commit: a52db8f6ed19384dbc91a6f7e2cf4c09fbe7c2ca
+    license: MPL-2.0
+    files: [infra/conf/transport_finalmask.go, infra/conf/common.go, transport/internet/finalmask/header/custom/config.go, transport/internet/finalmask/header/custom/tcp.go, transport/internet/finalmask/header/custom/evaluator.go, transport/internet/finalmask/header/custom/state.go, transport/internet/tcp/dialer.go, transport/internet/tcp/hub.go]
+    units_read: [HeaderCustomTCP_and_TCPItem_Build, CustomTransform_Arg_item_validation_and_packet_helpers, Int32Range, complete_custom_TCP_evaluator_state_and_metadata_error_tests, TCP_manager_dial_listener, relevant_WS_gRPC_XHTTP_TCP_security_consumption]
+    adopted: complete authored single TCP mask with three arrays and eight TCPItem fields and seventeen expressions; original XUI VLESS public projection and four private helpers reused
+    source_derived_code: limited type and length and pure uint64 facts plus literal measure validation adapted with exact fixed-source MPL attribution in vless_header_custom_native.go
+    rejected: Core upgrade or dependency, complete interpreter or dynamic bytes simulation, second identity or endpoint provider, standard URI alias, handshake recursive endpoint metadata without real client-NAT provenance, UDP or QUIC or multiple masks and fixed XHTTP TLS exact h3
+    comparison: specified fixed and fresh Build units and custom TCP-evaluator units match within recorded reads; fresh metadata-test wrapper changes do not widen fixed semantics; no whole latest repository equivalence claim
+    proof_boundary: old Core-only RAW-none counterevidence and errors-only metadata stay separate; Worker Pine RAW-TLS normal source 2d578353 and PM independent presealed Ilex WS-TLS normal source 5a680077 prove original Blob bidirectional bytes and two wrong-header rejections with original-file recovery, source and ZIP; not all transport runtime or new monitoring proof
   vless_tcp_sudoku_native_2214_reference:
     document: docs/pm/PM15/workers/vless-tcp-sudoku-native.md
     reviewed_at: '2026-11-01'
@@ -448,6 +461,18 @@ repositories:
     code_copied: false
 
 - id: 3x-ui
+  vless_tcp_header_custom_native_2222_reference:
+    document: docs/pm/PM15/workers/vless-tcp-header-custom-native.md
+    reviewed_at: '2026-11-05'
+    commit: 2730e4d071ae7d05225d44930463fccfa89b630e
+    latest_compared_commit: 83ea59fb693fee1815d867dff4d33028ddaf12a9
+    license: GPL-3.0
+    files: [internal/sub/json_service.go]
+    units_read: [SubJsonService.streamData, SubJsonService.genVless, directly_called_TLS_and_REALITY_projection]
+    adopted: complete native outbound and same-level finalmask with public auth-transport-TLS layering; actual code directly reuses XUI PreparedEndpoint and existing helpers and artifact pipeline
+    rejected: copied panel code, server stream or private certificate paths, global mask merge or defaults, random identity, listen-derived endpoint, UDP Hop and broader protocols
+    comparison: fixed and specified fresh related units read; fresh filter and Hop calls observed without adopting their framework or claiming all helpers read
+    code_copied: false
   vless_tcp_sudoku_native_2214_reference:
     document: docs/pm/PM15/workers/vless-tcp-sudoku-native.md
     reviewed_at: '2026-11-01'

@@ -1,6 +1,10 @@
 # 静态链接共享合同与两P0 raw原证明 — #1978/#1982/#1984/#1986/#2171/#2204
 
-## 当前 native 扩展 #2214：VLESS 单 TCP Sudoku
+## 当前 native 扩展 #2222：VLESS 单 TCP header-custom
+
+[#2222](vless-tcp-header-custom-native.md)沿同一PreparedEndpoint/final/member及同Frozen端点输出完整native，成功URI=null；raw/Base64仍unsupported/artifact=null，当前Binding/B/A/runtime及历史认证保持。保原完整mask、三数组、八TCPItem字段与17表达结构；仅做固定Core来源的类型/长度和纯uint64事实校验，不模拟动态字节。clients/servers递归端点metadata精准unsupported，errors-only合法metadata保持；完整范围与Worker RAW/TLS、PM独立WS/TLS正常Save/重开/Compile/显式Push/原Blob/Core/两向负控恢复/source/ZIP证据取Task，不声明全transport运行。
+
+## 已有 native 扩展 #2214：VLESS 单 TCP Sudoku
 
 [#2214](vless-tcp-sudoku-native.md)从同次F01 PreparedEndpoint的所选final/member、同Frozen.Draft公开端点及当前Binding/B/A/runtime直接给F06构建完整native；原VLESS协议校验与公开transport/TLS projection提取为private helper并完整保留。成功xray_json是同次完整artifact，uri=null且准确standard_uri_unavailable；raw/Base64原URI限制仍unsupported/artifact=null。只接受既有VLESS TCP transport上的单Sudoku、原十字段/alias/null/零值/顺序，不扩UDP/QUIC/multiple mask或固定XHTTP TLS ALPN=[h3]。F06不再F01/DB/Compile，不绕身份/资格；原预览/Blob/ZIP消费保持，完整映射、已验版与Review交付状态取唯一Task。
 

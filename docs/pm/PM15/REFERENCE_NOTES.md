@@ -8,10 +8,10 @@
 |---|---|
 | 固定/fresh `infra/conf/transport_finalmask.go` 的 TCPItem/HeaderCustomTCP/Build、CustomTransform/arg/item-validation/Build helpers | 两固定单元完全同文，采用八字段/三数组的真实解析与默认行为，成品保原值/次序，不复制整个 Core 依赖或解释器 |
 | 固定 `header/custom/{config,tcp,evaluator,state}.go`；完整 metadata/tcp_runtime tests | 采用双端交错顺序、capture/reuse/transform与错误响应语义；fresh tcp.go/evaluator全文相同，metadata test差异仅wrapper API适配，不扩为全Core相同。metadata属于本端连接上下文，同源不提供真实客户端/NAT对应关系，按 SUP3734 精确限制，不猜映射 |
-| 固定 TCP manager/listener、TCP dialer与hub包裹单元；WS/gRPC/XHTTP 的 TCP mask/security 实际分支 | 保原公开transport/security/flow范围；XHTTP单[h3]走UDP不消费TCP mask，原精准排除继续。Core-only实际本场仅RAW/none，正常用户代表性TLS消费由未来Worker/PM分别证明 |
+| 固定 TCP manager/listener、TCP dialer与hub包裹单元；WS/gRPC/XHTTP 的 TCP mask/security 实际分支 | 保原公开transport/security/flow范围；XHTTP单[h3]走UDP不消费TCP mask，原精准排除继续。Core-only原场仅RAW/none；后续Worker RAW/TLS及PM独立Ilex WS/TLS已分别通过正常用户链，来源/版本与未测组合取Task |
 | 3x-ui fixed/fresh streamData/genVless与直接TLS/REALITY处理单元 | 对照原生完整outbound与同层finalmask；直接复用XUI现provider、公开投影和encoder，不复制全stream、global merge/default/随机身份/更宽协议。fresh新增filter/UDPHop仅观察调用，本题不采用，未声称helper或其全框架已读 |
 
-Xray MPL-2.0、3x-ui GPL-3.0；本段没有产品源码移植。未来需要小片固定Core解析适配时保精确来源/许可，只实现本结果必要差异，不引入Core依赖或重写网络codec。
+Xray MPL-2.0、3x-ui GPL-3.0。1490的必要source-derived适配在vless_header_custom_native.go明确标固定Core精确文件/单元及MPL：只保类型、长度、纯uint64静态事实及literal测长，不生成transform/random/capture动态bytes或重写mask。直接复用原XUI四个private helper/encoder；没有引入Core依赖、完整解释器或GPL面板代码。当前PM本人已全文审此适配及后续真实provider/ZIP测试delta、完整四材料与Pine/Ilex断言，再自构建完成独立正常链；材料唯一三键及source-derived transport修正不改变原业务值。
 
 官方 v26.7.28 linux/amd64 archive digest与实际SHA256为 `8195d909f1109b8f3d99eefe401a3c451d7bf4af71f24d3815420f77e5dd2a40`，binary为 `64d46afb80adea1bf97a0d467e83f4a9ac1ebd0995891e84bca3f1a1d1affb1d`；实际26.7.28/5ca6f4b。rich双向/两方向错误/原文件恢复、metadata反证，以及errors-only合法metadata的原始服务端错误字节均在Task指向的本人原件。配置解析、源码比较和Core-only结果不代表XUI正常链或产品验收。
 

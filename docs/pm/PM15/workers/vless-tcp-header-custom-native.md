@@ -2,9 +2,9 @@
 
 ## 当前结果与唯一接续
 
-唯一 integrating `PM15-2222`，直属稳定 `SUPERVISOR`，assigned `/work/xui/.worktrees/pm15-vless-header-custom-2222`，唯一分支 `codex/pm15-vless-header-custom-2222`，产品基线 `0e390dc9e2ea5d529d919fdbfead40383f452f22`。完整首冻结81b9e08a、SUP3734/3738/3748/3762及原路径保持。原1490首集成与唯一W15的Pine RAW/TLS原正常证据按版本复用；其两处有限材料修正1609e453已本人独审并整合5a680077。本人另封获准的一次性调用副本、自构建后，在独立新场完成Ilex首轮WS/TLS正常用户链，已核原请求/完整Document-Compile-Frozen/真实Task/原Blob-Core/ZIP/两向负控恢复及控制。原3759/3768仍未最终accepted，产品PR/merge/main、必要current/catalog交付和最终生命周期未完成；本段已到首轮实际结果接续点，交稳定SUP落实下一有限段。
+唯一 integrating `PM15-2222`，直属稳定 `SUPERVISOR`，assigned `/work/xui/.worktrees/pm15-vless-header-custom-2222`，唯一分支 `codex/pm15-vless-header-custom-2222`，产品基线 `0e390dc9e2ea5d529d919fdbfead40383f452f22`。完整首冻结81b9e08a、SUP3734/3738/3748/3762及原路径保持。原1490首集成与唯一W15的Pine RAW/TLS原正常证据按版本复用；其两处有限材料修正1609e453已本人独审并整合5a680077。本人另封获准的一次性调用副本、自构建后，在独立新场完成Ilex首轮WS/TLS正常用户链，已核原请求/完整Document-Compile-Frozen/真实Task/原Blob-Core/ZIP/两向负控恢复及控制。原3759/3768的审查、业务验收、归档与产品main分别取证于本题Issue/消息箱终包；稳定SUP已核3772公开结果并授权同一PM的下一有限单能力收口段；当前只完成必要文档/catalog、唯一产品PR/main、原Worker验收归档与资源保管交清，不跨下一选题。
 
-本次PM已本人亲读 `pm3762-review.md` READY及最新 `sup3762-decision.md`，fresh核原PM最新自然completed/error-null和完整queue空后，沿唯一 `pm3762-result.json` 实际换绑；换绑及旧PMarchive complete分别取证于同包 `pm3762-native/finish-handoff-receipt.json`。原3bc97270 current纠正保留，原1b48交付已在同分支整合，不以接管或材料通过冒产品验收。当前唯一有限执行区间取同包 `pm3762-execution-interval.json`；原创建request/result及旧三字段保留为创建事实，不再作为并行执行段。
+本次PM已本人亲读 `pm3762-review.md` READY及最新 `sup3762-decision.md`，fresh核原PM最新自然completed/error-null和完整queue空后，沿唯一 `pm3762-result.json` 实际换绑；换绑及旧PMarchive complete分别取证于同包 `pm3762-native/finish-handoff-receipt.json`。原3bc97270 current纠正保留，原1b48交付已在同分支整合，不以接管或材料通过冒产品验收。当前唯一有限收口区间取同包 `pm3772-next-interval.json`；原pm3762创建request/result及执行区间保留为历史事实，不并行适用。
 
 原始指派、SUP3734/3738/3748/3762、原创建/实际回执均在 `/work/xui/.local/supervisor-header-custom-native-20261105/`；产品跟踪为 [Issue #2222](https://github.com/wcyws/xui/issues/2222)。完整用户目标、Worker原件与Ilex私料边界保持；Worker只消费本Task公开合同与固定Reference。PM原独立oracle和所有业务值/载荷不改、不外传；SUP3762明确的一次性私有调用配对由PM本人完成，非材料alias或第二schema。
 
@@ -12,7 +12,7 @@
 
 ## 完整用户目标与既有合同
 
-管理员为既有合法 VLESS 入站设置单 TCP header-custom，原 FinalMask 控件 Submit、正常 Save X、同 DB/key 新 Controller/browser 完整回读、完整 Compile、显式 Push，随后正常 Clients 获得同源完整原生 JSON；固定官方 Xray `26.7.28/5ca6f4b7` 直接运行原下载 Blob，真实双向载荷、错误 header 拒绝与恢复原文件成立。applied X 与仅 Save Y、同次 ZIP 原字节、原资格与零 partial 均保持。完整目标还包括必要实现/接线/最小可运行材料、PM 不同输入独立验证、唯一产品 PR/merge/main、Worker/PM 与资源生命周期；完整目标尚未完成。
+管理员为既有合法 VLESS 入站设置单 TCP header-custom，原 FinalMask 控件 Submit、正常 Save X、同 DB/key 新 Controller/browser 完整回读、完整 Compile、显式 Push，随后正常 Clients 获得同源完整原生 JSON；固定官方 Xray `26.7.28/5ca6f4b7` 直接运行原下载 Blob，真实双向载荷、错误 header 拒绝与恢复原文件成立。applied X 与仅 Save Y、同次 ZIP 原字节、原资格与零 partial 均保持。完整目标还包括必要实现/接线/最小可运行材料、PM 不同输入独立验证、唯一产品 PR/merge/main、Worker/PM 与资源生命周期；完整目标的最终结果以本题Issue/消息箱终包为准。
 
 完整共享行为分别取 [static-links](static-links.md)、[xray-client-json](xray-client-json.md)、[vless-transport-links](vless-transport-links.md)、[vless-encryption-export](vless-encryption-export.md)、[all-clients-export](all-clients-export.md)。同类现有实现与语义边界只读 [vless-tcp-sudoku-native](vless-tcp-sudoku-native.md) 的输入输出/精确支持/最小材料合同；不重跑其 accepted 正常链、不恢复旧 Role 或输入。
 
@@ -30,15 +30,15 @@
 - 保留可消费的其他 transform/capture/reuse/random/packet，不缩成 packet-only。errors 是服务端失败响应，客户端不消费；errors-only 合法 metadata 不能由本反证自动拒绝，保持原值并核真实 Build/错误语义。
 - 未知 metadata 名、无效类型及其他无法消费表达按完整固定合同给精确原因。现 PreparedEndpoint 没有客户端真实端点/NAT provider，不新增来源。
 
-## PM3762 当前有限执行区间
+## PM3772 当前有限收口区间
 
-本人确认SUP准备独审后的明确续任依据：已亲读原Ilex和完整四材料，当前三处输入配对已由SUP一次明确，继续可直接落实到原材料/原Worker及独立实跑；当前授权、来源、单写者、原件和未验边界清楚，无需重建Role或重复全量hash。此依据只续至下面结束条件，实质越界依赖或上下文反复重建即提前交SUP，不以每项普通明确修正新增审批。
+稳定SUP已采纳本人具体续任依据：刚亲核两输入、完整材料和独立正常链，可直接把已证范围投射到原六行catalog/current/同一产品PR；当前source/owner/已验未验与资源控制清楚，无需重建配对判断。本次只续到本单能力收口，生产业务或来源新改、返修明显增长或上下文反复重建即提前交SUP，不滚动承担下一能力。
 
 ```json
 {
-  "scope": "沿同一PM15-2222/#2222/原Task-branch-assigned和唯一未accepted W15，完成SUP3762明确的材料配对：W修native三键/按来源核transport，PM另封仅stat键名及三token参数/manual_endpoint的Ilex调用副本，完整保留原oracle/业务值/payload；核必要完整交付与实际控制后，在本人独立新隔离场自构建并执行Ilex首轮正常用户链。",
-  "end_condition": "取得并交清Ilex首轮完整正常用户链的实际结果与必要原件，或出现超出SUP3762已决定字段配对的真实业务/来源/资源依赖或明显材料返修增长；向稳定SUP提出下一有限安排并落实接续。普通已授权材料修正连续完成，不逐小项升级审批；本段不产品PR/merge/最终accept/archive。",
-  "review_triggers": "需要改动原Ilex业务值/expected/payload、增加alias或通用兼容/转换机制、泄露PM私料、新关键业务来源或动态bytes解释、3734/3738/3748边界冲突、资源owner/unknown mutation不明、修正明显超出这组配对、拟删业务或触旧保全/重跑2218normal、上下文反复重建时提前交SUP。"
+  "scope": "原PM15-2222/01a1ab75沿原#2222、唯一branch与唯一未accepted W15，完成已通过独立Ilex正常链的单TCP header-custom能力收口：同步原授权current/API/Reference及六catalog行，审查并交付唯一产品PR、merge/main、原Worker正式验收/归档和资源保管交清；符合完整目标后向稳定SUP delivered。",
+  "end_condition": "本能力产品/文档已在main，唯一Worker验收与生命周期、全部题内控制及保全责任交清，完整终包交稳定SUP并落实本任接续；或发现无法按原合同收口的实际依赖并交清。仅此单能力，不跨下一选题；普通文档修正连续完成，不逐项审批。",
+  "review_triggers": "生产源码或业务合同需新改、原oracle/payload变更、额外路径或新关键来源、资源owner/unknown不明、证明或返修明显增长、拟删业务/触旧保全/重跑2218normal、上下文需反复重建时提前交SUP；未变normal按原版本复用。"
 }
 ```
 
@@ -128,7 +128,7 @@ Worker交原输入/expected/seal、完整Document/Compile/Frozen、正常HTTP/Ta
 
 本人使用完整源码/材料已审的5a680077自构建正常SPA/Controller、Node CLI/Agent，固定官方Core26.7.28/5ca6f4b；独立root为assigned `.local/header-custom/pm-ilex-normal-01/`，控制/审查入口 `.local/header-custom/pm3762-execution/{ilex-result-review.json,host-normal-close-result.json}`。Task `57cd860ce3da4420c62168eb5cc63e98`、revision `f7cd8f5dfd0d77fb3bbb55e40ee90f5f`，真实六阶段全succeeded/applied，CoreBoot `469:35845117`。正常Save X/新Controller-browser完整回读/WS Compile/Frozen，首次原Blob及两错header各自原Blob恢复、Y后历史X与ZIP第二Client均成立；七Core退出0，curl依次0/56/0/56/0/0/0、marker增量1/0/1/0/1/1/1，五正例upload14265/download20351 bytes全部逐字节等于原封载荷。当前双stat、完整身份/源/保存Y而applied指针仍X、原native预览/Blob/ZIP、Binding blocked、raw/Base64/mixed-null及派前manual参数已核；本人两个相关Go包通过，正常构建含TypeScript/SPA/Controller成功。
 
-三个Controller退出0、browser关闭，本场Agent/Core/marker停止，SSH与canonical配置/Node SQLite及原件保留；host fresh核两个服务inactive/MainPID0，未知/在途写入为无。原七旧容器/refs/bundles/2218及1403未Submit保持。仅代表性Worker RAW/TLS和本人WS/TLS已实跑，不冒全transport矩阵、生产公网信任或最终产品accept。构建/资源准备的原失败与Go共享根VCS标签事实在本次原件保留；实际source/binary以命令、assigned包目录、完整source/binary seal及本次正常行为取证。
+三个Controller退出0、browser关闭，本场Agent/Core/marker停止，host当时fresh核两个服务inactive/MainPID0、未知/在途写入为无。SSH/canonical配置/Node SQLite在正常交回时保留；随后按下节用户最新清理授权保存必要本地原件并回收四容器/专属附件，历史资源声明不作未来保留指令。本地refs/bundles/2218材料及1403未Submit保持。仅代表性Worker RAW/TLS和本人WS/TLS已实跑，不冒全transport矩阵、生产公网信任或最终产品accept。构建/资源准备的原失败与Go共享根VCS标签事实在本次原件保留；实际source/binary以命令、assigned包目录、完整source/binary seal及本次正常行为取证。
 
 本次按以下原合同完成关键路径；完整能力的产品文档/catalog/PR/main及最终Role与资源收口仍由有权下一有限段的integrating PM负责：
 
@@ -157,7 +157,7 @@ Worker交原输入/expected/seal、完整Document/Compile/Frozen、正常HTTP/Ta
 
 不必改全清单；未列的新必要路径先给具体原因沿PM→SUP核。F01/endpoints、store/HTTP/root/provider、Compiler/Node/Agent/部署、migrations/go.mod/go.sum、Web其余生产路径、旧proof源码/fixtures、共享Reference、PRODUCT/CONFIG_FIELDS均只读。无业务代码/fallback/兼容删除授权。
 
-PM 单写同唯一产品 PR 的必要文档路径已由 SUP3738 明确：PM15 README/PLAN/REFERENCE_NOTES/本任务与static-links/xray-client-json/all-clients-export；PM16 README/WEB中本导出说明；PM09 README/node-health-probe中本既有consumer能力说明；core STATUS/ARCHITECTURE/REFERENCES；catalog API_COMMANDS、reference_manifest的本题Xray/3x单元及下面精确行。共享文档实际写前 fresh 核单写者和 GITHUB 取版，未受影响不改，不新开配套 docs PR，不提前写支持已交付；本任仍不合并或最终验收。
+PM 单写同唯一产品 PR 的必要文档路径已由 SUP3738 明确：PM15 README/PLAN/REFERENCE_NOTES/本任务与static-links/xray-client-json/all-clients-export；PM16 README/WEB中本导出说明；PM09 README/node-health-probe中本既有consumer能力说明；core STATUS/ARCHITECTURE/REFERENCES；catalog API_COMMANDS、reference_manifest的本题Xray/3x单元及下面精确行。共享文档实际写前 fresh 核单写者和 GITHUB 取版，未受影响不改，不新开配套 docs PR，不提前写支持已交付；SUP3772明确本任完成该产品review/merge/main及原Worker验收归档，PM自身最终accept/archive归稳定SUP。SUP本轮另明确文档授权：USER_REQUIREMENTS同一NAS条款、两份2026-11-05用户原文及archive索引，以及PM00/CONTROLLER_DEPLOYMENT仅NAS现场权限/旧runtime重放段；原文逐字保全，旧产品HTTP/TLS/DB-key与部署证明范围不改。
 
 | catalog行 | SUP3738已核定字段；其余不改 |
 |---|---|
@@ -168,31 +168,31 @@ PM 单写同唯一产品 PR 的必要文档路径已由 SUP3738 明确：PM15 RE
 
 CSV/FUNCTION_CONTRACTS相应字段同文更新，function_id/pm/owner/kind/points及其他行/cells不改。实际Function调用不变，active_call_edges/active_module_map不需改；不凭文案或private helper新增边。shared文档单写与依赖取版沿GITHUB，由PM负责通知未收口相关Role，不唤醒accepted链。
 
-## 新资源与单写安排
+## 当前资源清理、权限与保管
 
-首冻结 Core-only 进程全部结束，原失败与控制原件保持。PM3739 已在持续授权的10.1.2.3建立本题新 Debian12 namespace `xui-pm15-2222-worker-node`；独立 PID/network/mount/cgroup、bridge，仅发布 `10.1.2.3:43921→22`，Memory/MemorySwap均512MiB，无 host-root、Docker socket或宿主systemd挂载。严格新SSH key/known_hosts、真实 PID1/systemd manager和固定官方Core的受控启动/退出已核；Agent初始化、正常Controller/SSH-Agent-Core应用及完整用户链尚待 Worker 首次实际结果。资源可行性与控制原件在 PM `.local/header-custom/pm3739-resource/`，不把基础检查当产品成功。
+资源当前权限只取[USER_REQUIREMENTS](../../../user/USER_REQUIREMENTS.md#文档与事实边界)和[2026-11-05完整用户原话](../../../archive/2026-11-05_USER_NAS_SCOPE_AND_CLEANUP.md)。NAS官方Docker仅中心UI/Controller部署测试，只操作必要自建测试对象及test内自建文件，用户现有对象/其他数据/系统设置只读，禁privileged或等价配置，按需最小权限。自建环境用完回收；只有明确下一用途/owner才保留，不加审批。整机/systemd/Agent/Core高权限测试优先10.1.2.22 VM最大授权，必要证据先保本地、核真实单写者；旧VM测试状态不是永久禁用。当前normal已完成且两输入串行，不预占第二VM；未来确需两Node同时在线再给具体用途。超范围或影响贵重数据/其他服务的具体动作停止并交SUP，不以sudo/Docker能力扩权。
 
-本次PM已fresh核原Worker仅本地材料返修、其原正常服务inactive后，在同一host建立独立 `xui-pm15-2222-pm-node`（container9ced252d、SSH43922、独立新访问key/known_hosts与host key、512MiB/bridge/无host-root挂载）。该场仅运行一次Ilex normal，真实canonical Agent/SQLite/UDS/systemd/Core与完整用户链通过；结束后仅SSH基础与canonical配置/DB-key/原件保留，两个业务service inactive/MainPID0、Controller/browser/marker退出。owner中已分别记录资源预留时刻、真实runner开始/结束及控制交回，精确入口pm3762-execution/host-normal-close-result.json，不把新容器存在或历史cleanup当未来空闲保证。
+历史本题Worker `4a2131780ed25ae45df76cda5aca9de270f5f85ca3bf52c59eea9b84fee823bb` / SSH43921及PM `9ced252d38791fdf67ddc96e77b360529b1c17e702eec82dae71e3a4eba8464f` / SSH43922均用privileged、private cgroup/bridge、Memory/MemorySwap512MiB、无host挂载；原行为如实保留，不称当时已最小权限。Worker RAW/TLS及PM独立Ilex WS/TLS各自正常source/输入和控制记录不改，不因资源政策纠正迁移重跑。原资源创建/owner入口为pm3739-resource和pm3762-execution。
 
-本题新 namespace 的 FHS/Agent/Core/DB/UDS 由明确 writer 管理；不重用、克隆数据或接管pm04-2218-qual-a/b、五旧宿主容器或daemon-hostroot-VM22-DD。不改宿主canonical Agent/Core/SSH文件，10.1.2.22与正常A/B原位保全。唯一Worker只获得其新namespace的provider/访问材料；PM独立场在其控制交回后另建新namespace，本题串行、各namespace至多一场normal。资源技术准备不新增产品配置来源或假Node/provider。
+按用户明确解除临时保留要求及SUP精确四ID授权，PM在本题收口完成以下回收。先fresh核创建来源、完整控制和必要本地材料，再逐ID正常stop、rm；没有唤醒已accepted Role或复跑normal。
 
-| 对象 | 唯一owner/写入者与退出条件 |
+| 已移除自建对象 | 来源、证据及实际结果 |
 |---|---|
-| host协调与旧保全路由 | 稳定SUP；新任务不获得整机独占。未来PM先fresh核真正现有owner、Docker/资源/新名称端口；冲突先交SUP，不由idle/archive推资源空闲 |
-| 新 `xui-pm15-2222-worker-node` 与新 `xui-pm15-2222-pm-node` | integrating PM15-2222管理，本题全程最多一场normal run。PM将明确新namespace与资源provider交唯一Worker后，该场Worker是唯一writer；交回并核退出/控制清后PM本人独占独立场，不能同时操作同一现场 |
-| 新host SSH端口43921/43922；Worker normal38610..38614与PM38710..38714 | 都是预定本题端口，未声称现在空闲。首写前fresh bind/owner核，不改旧4312x；业务Core consumer在本题Node namespace使用其明确loopback endpoint，Controller走明确新SSH入口 |
-| 本地构建、Controller、浏览器、DB/key/input/expected及原件 | 分别只在Worker/PM assigned新 `.local/header-custom/`，本Role单写；不得读改另一方未提交diff/独立oracle。单场新Node预算512MiB/2GiB磁盘、本地顺序构建约3GiB RAM/4GiB磁盘为初始准备界，fresh不足或准备显著增长立即报精确依赖，不停正常服务挤空间 |
-| 收尾 | 只停止本题明确PID/容器/端口；保完整原件与DB/key/成功失败source，核无监听/控制请求/unknown写入及旧保护对象未变。正常Agent/Core保全与本题临时退出分别取证；不清理旧树/refs/bundles或原件 |
+| 本题两容器4a213178/9ced252d | 原run/create请求、真实ID/labels/owner/无mount吻合；两个业务service原已inactive/MainPID0，无在途writer；必要canonical配置、Node DB/最终证据已私有保存 |
+| #2218两容器7167253c60bd6525b7235c5b0fa0eb77892d3b65c9b1b353bcacc6503cf73dc4 / 8fe405382bf4ca7c3caab9d6e5dd6af0c7b37d1582db48f88b5f230a9832ef7e | SUP核原创建/保管交回且明确授权；host network/privileged/无mount，两Agent/Core原仍active；停止后仅取必要canonical配置/Node DB和未存运行材料，不整容器打包。四本地DB均quick_check=ok |
+| 两专属image2d51e977/c691074c、test/xui-pm15-2222及test/pm04-binding-patch-2218 | 图像仅各一个本题tag、无其他容器引用；16个host文件逐项核原创建与本地匹配assets/context/私有小文件备份后删除，两根及四容器/两image均fresh确认不存在 |
 
-原候选名称/端口的首次 fresh 可行性已有原件；实际执行前仍核当前 owner/名称/端口及控制交回。PM承担 host 协调和必要准备，Worker取得明确新namespace后才独占其场；若材料或运行准备超出有限适配，给首反证沿原链处理，不能默借旧host-root、旧qualified数据或过期154.36.144.141。普通资源授权已足够，不重复请用户许可。
+本人的完整原请求/命令退出、ID/挂载/前后状态及本地证据索引在assigned `.local/header-custom/pm3772-closeout/{nas-cleanup-review.json,nas-before.json,nas-stop.stdout.jsonl,nas-remove.stdout.jsonl,nas-after.json,nas-backup-result.json,nas-host-attachment-local-proof.json}`；canonical私料在同目录nas-evidence，mode仅本PM，SUP消费安全摘要。用户smartdns/zerotier/devbox/clash的ID/PID/StartedAt/restart/image/端口/挂载/网络前后保持，共享network/volume列表相同；只证明这些观察，不冒全系统健康/历史影响审计。实际仅操作上述自建对象与test文件，没有改daemon配置/重启用户服务/prune/直接写Docker数据根或test外宿主文件。共享基础镜像/网络/卷、未知旧test目录不动，其他对象来源检查由稳定SUP管理。
+
+本地Worker/PM assigned、代码/refs/bundles、原DB-key/input/expected/seals、全部成功失败原件继续由原owner保管；不因容器清理删本地证据。当前没有本题NAS运行场或下一使用用途，不重建。后续需要环境时按新权限自主安排、先核实际单写者；原provider和旧保留声明仅历史，不能直接执行。
 
 ## 原件、保全与首冻结的完成边界
 
 原首冻结只使用本人新 `.local/header-custom/`，当时无 VM/SSH/旧 DB-key 或共享现场操作。r2 初次 marker bind 的 EADDRINUSE 与最终端口原件分开保留，不回填。原release-fresh-control已准确计首失败r1两个、r2八个、errors-only一个，共11个运行Core均退出0，marker关闭；此前九个计数只涵盖后两组。首反证、来源、r2与errors-only结论仍只证明各自 Core 接缝，本任不重跑或冒本人执行。
 
-旧资源唯一限制取 `/work/xui/.worktrees/pm04-binding-patch-2218/.local/binding-patch/pm3712-closeout/resource-handover.md`。原 #2218/#2220/PR2221 accepted 链不唤醒；#1403 原 interactive 正文未 Submit 不重发；全部指定树/refs/bundles/DB-key-seal/input/expected、218/219五容器与 daemon-hostroot-VM22-DD、原 A/B/marker/normal Agent-Core原址保全。154.36.144.141 已过期不接触。后续实际共享现场仍须 fresh 核 owner/单写者，既有 .3/.22 正常技术授权不重复请示。
+原#2218 resource-handover为创建/保管来源，NAS临时容器保留已由用户本轮明确清理授权覆盖，实际回收见上节；旧指令不扩为其他未知对象删除权。原#2218/#2220/PR2221 accepted链不唤醒，#1403原interactive未Submit不重发，全部指定本地树/refs/bundles/DB-key-seal/input/expected保持。154.36.144.141已过期不接触；后续资源权限只取当前USER_REQUIREMENTS，实际单写者fresh核。
 
-完整首冻结已由SUP3738核定，本任实际换绑/前任归档均已取证；实现、可运行材料和PM首轮独立正常验证已在本次取得并核对实际结果；唯一产品PR/merge/main、完整current/catalog交付与最终生命周期尚未完成，完整能力不delivered/accept。本任只到上方三字段结束条件，随后交稳定SUP落实下一有限接续，不因准备/Worker启动扩段。
+完整首冻结已由SUP3738核定，本任实际换绑/前任归档均已取证；实现、可运行材料和PM首轮独立正常验证已在本次取得并核对实际结果；同唯一产品PR同步current/catalog并由本人完成产品review/merge/main及Worker验收归档；这些终态与PM自身delivered/accept/archive分别取本题Issue/消息箱终包。本任只到上方三字段结束条件，随后交稳定SUP管理PM验收与本任接续，不跨下一能力。
 
 ## W15-2222 执行单元
 

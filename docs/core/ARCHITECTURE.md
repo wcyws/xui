@@ -197,6 +197,8 @@ PM00使用同一已迁移DB/transactor及真实Draft/Client repositories，经Se
 
 静态导出在同一个生成/读侧接入Clients persisted Binding IDs与显式advertised/TLS：C02-F55→C24-F09一次C24-F01准备；raw原F04，base64经F05调用F04一次包装完整UTF8/LF列表；xray_json经F06消费同次prepared及显式local_socks_port，原标准VLESS/HY2仍调用F04一次投影URI，GECKO/Sudoku从同次private PreparedEndpoint的final/member与原TLS参数直接构建单loopback SOCKS/唯一proxy完整配置，成功uri可null并保source/身份/Binding/B/A/runtime限制；raw/Base64标准URI不支持GECKO/Sudoku保持；Sudoku十字段/alias/null/uint32原值和固定Core实际校验见[#2211](../pm/PM15/workers/hy2-sudoku-native.md)。F08只投影同结果给预览/原Blob。F06不再F01/DB/SSH/Compile、不导入任意用户URI，Web不重建JSON，无第二身份来源、DNS/routing/direct/block/模板。
 
+[#2222 VLESS单TCP header-custom](../pm/PM15/workers/vless-tcp-header-custom-native.md)亦在同一F06从PreparedEndpoint/final/member直接构建native，直接复用原VLESS公开参数private helper及encoder；不经不可表达mask的标准URI，不引新provider、Function或边。成品保三数组/八TCPItem字段/17表达及原始值，固定Core来源适配只校验类型、长度、纯uint64事实与literal测长，不计算动态bytes或解释完整Core运行。握手clients/servers递归端点metadata无法由既有来源证明对应关系，精准unsupported；errors-only合法metadata保持。原单TCP/transport-security-flow与非H3守卫、source/资格、单SOCKS/唯一proxy及F07/F08同次文件链均不改；Worker RAW/TLS与PM独立WS/TLS正常证据取Task，不增监测执行声明。
+
 [#2214 VLESS单TCP Sudoku](../pm/PM15/workers/vless-tcp-sudoku-native.md)在F06增加同次PreparedEndpoint native表达，复用从原RenderVLESS提取且保全原守卫的private公开参数helper；内部提取不是新catalog Function，不增加F06→F02调用边，原标准分支F06→F04保留。成品保finalmask.tcp完整数组/十字段/alias/null/零值，单TCP及固定XHTTP TLS恰[h3]排除精确；URI-null/artifact、F07/F08同次ZIP与原F01身份/资格/所选Frozen端点链保持，生产Node/Agent/Compiler和telemetry方向未改。
 
 

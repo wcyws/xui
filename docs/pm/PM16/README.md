@@ -584,6 +584,8 @@ Web开发、API边界与生产构建见 [WEB.md](WEB.md)。
 
 [#1984 单连接Xray客户端JSON](../PM15/workers/xray-client-json.md)由integrating PM15-1984接通并独立新p2亲验：原Clients导出dialog增加xray_json、恰一个persisted Binding连接及显式本地SOCKS端口，预览完整同次artifact.content并下载原Blob，固定Xray直接运行分别VLESS/HY2 marker。后端原标准VLESS/HY2投影同次原受限URI；[#2208 GECKO native](../PM15/workers/hy2-gecko-native.md)及[#2211 单UDP Sudoku native](../PM15/workers/hy2-sudoku-native.md)从同次PreparedEndpoint表达最终mask，可uri=null，Web仍以同次artifact预览/Blob下载，ZIP不要求URI；Sudoku只补原native提示文案，其完整十字段/原值、不同Willow正常产品证明与旧失败边界取#2211。原业务blocked/格式unsupported阻断与source/身份/显式端点保持；raw/Base64不扩GECKO/Sudoku。新正常产品集成/PM不同Bamboo新p1本人亲验已过，Source/显式Push/原Blob/Core双向载荷与准确限制取#2208，旧#1984证据不冒新增能力。native leaf pin与已交官方HY2 URI的CA/SNI边界分开。完整字段/例子、最小材料与PM新p2独立亲验只在唯一任务；Worker授权产品/新任务，PM单写current/API/catalog，永久PM16 owner及其他UI缺口保持。
 
+同一原Clients/ExportDialog亦消费[#2222 VLESS单TCP header-custom](../PM15/workers/vless-tcp-header-custom-native.md)：完整native预览、URI-null、同次原Blob和两Client ZIP沿原链，raw/Base64 unsupported/mixed整ZIP-null保持；仅补既有native说明，无新页面、控件、请求或默认值。Worker RAW/TLS及PM独立Ilex WS/TLS正常Save/重开/Compile/显式Push/原文件双向、两负控和恢复/source/ZIP分别取证，精确源码与范围取Task，不宣称全transport运行或新增监测能力。
+
 同一原Clients/ExportDialog现消费[#2214 VLESS单TCP Sudoku](../PM15/workers/vless-tcp-sudoku-native.md)的原native artifact：URI=null仍显示完整JSON并Blob下载，同次两Client ZIP只解外层Base64；raw/Base64 unsupported及mixed整ZIP-null保持。未新增页面/控件/请求/默认值，原身份Save失效、request token和saved/applied来源仍沿原链。PM3457原正常九步按精确f38版复用；精确证明边界取Task，正式Review/产品收口事实取原#2214/消息箱。
 
 
