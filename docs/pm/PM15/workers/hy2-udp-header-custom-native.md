@@ -6,7 +6,13 @@
 
 完整目标是正常管理员配置 HY2 单 UDP header-custom→Save→同 DB/key 新 Controller/browser 全文回读→完整 Compile→显式 Push→Clients 同次原 Blob/ZIP→固定官方 Core 双向真实消费，以及 source/身份/资格边界、PM 不同输入亲验、唯一产品 PR/main、Worker/PM/资源闭环。[Issue2226](https://github.com/wcyws/xui/issues/2226)与同 authority 目录 `pm-assignment.md`、`capability-decision.md` 是指派来源。
 
-**当前只授首冻结，不建 Worker、不改产品或开 PR。** 创建者原三字段逐字保存在 assignment/request/result 与首次 status，仍是本任依据：scope 为完整适用合同、真实 provider-consumer、两模式固定 Core 关键接缝、完整结果/最小材料/精确路径/PM 验证/单写者方案；end_condition 为首冻结或重要反证交 SUP，并由 SUP 落实下一有限区间或同任务继任；review_triggers 为模式/表达/metadata 反证、缺新业务来源或取舍、资源/保全/NAS 冲突、材料增长、业务删除/accepted 重跑或反复重建上下文。首次报告与 checkpoint3784 已保存，SUP 的 `sup3784-decision.md` 已明确继续原四文档首冻结，不能据此自扩实施。
+**当前执行 SUP3787 下一有限段，首冻结已完成。** authority `sup3787-decision.md` 与 `pm3787-next-interval.json` 是实际授权；固定 f3f9d5d6 本题两个路径代码块/字段列表生效，后续编辑不自动扩权。原首冻结三字段/request/result/status保已完成事实。当前三字段逐字如下：
+
+- scope：按f3f9d5d6完整冻结与sup3787精确授权，完成本题派前独立完整输入/预期与VM23实际单写者前置；条件满足后创建唯一正式Worker并核真实启动，指导到首真实正常集成checkpoint或首重要反证。
+- end_condition：首真实集成结果/首重要反证或精确资源依赖已交SUP并落实下一有限安排；若时间界先到，23:30不新增实施段、最迟23:40安全交清，24:00前本轮收口。不得自扩最终产品验收合并，未完整交付不delivered。
+- review_triggers：UDP模式/metadata/动态表达或实际provider反证、新关键业务来源、VM单写者或保全/NAS授权冲突、材料/运行准备显著增长、理解需反复重建，及原截止将至时提前交SUP。
+
+当前从 PM 本人的派前独立完整输入/预期和 VM23 前置开始；尚无 Worker 或正常产品结果，不创建产品 PR，不最终 review/merge，不自动跨 PM 独立正常终验。
 
 本轮用户要求在北京时间 **2026-11-06 00:00 前收口，由用户手动交接 SUP**。23:30 起不新增实施段，最迟 23:40 安全停新增并交清成果、已发动作、控制、依赖与下一步。原文及解释唯一在 authority 的 `user-deadline-20261105.md`；本题适用该截止，时间上限不授产品/Worker扩段。更早出现实际风险照 DELIVERY 沿直属链交回。
 
@@ -74,7 +80,7 @@ prefix（含空 mode）：每个发送 datagram 加所选方向原 pattern，接
 
 ## 未来唯一 Worker 的完整结果与最小材料
 
-尚未创建 Worker、没有实施授权。后续由 PM 在 SUP 明确区间/路径内创建唯一独立持久正式 Worker，直属 PM15-2226，默认 Sol/high、never/full、无 helper；同一产品分支/PR，可 detached 于含本冻结的指定提交返回小步 commits。创建前另在本题落实实际 cwd/HEAD、三字段和真实启动回执；当前建议不是创建事实。
+SUP3787 已授权本段必要实施路径；尚未创建 Worker，须先完成本节及资源节的派前前置。后续由 PM 在 SUP 明确区间/路径内创建唯一独立持久正式 Worker，直属 PM15-2226，默认 Sol/high、never/full、无 helper；同一产品分支/PR，可 detached 于含本冻结的指定提交返回小步 commits。创建前另在本题落实实际 cwd/HEAD、三字段和真实启动回执；当前建议不是创建事实。
 
 同一结果包含：本 F06 native 分支/UDP适配、公共 seam 的完整文件及精准失败证明、正常生产所需材料；不能只交 packet demo 或让 PM 开发缺失 runner。最小材料建议四文件：`tools/hy2-udp-header-custom-proof/{prepare.go,run.mjs,normal-native.mjs,README.md}`，引用本题新 INPUT/EXPECTED/RESOURCE、全新 run root。理解后直接复用 tracked `vless-tcp-header-custom-proof` 的 SecretCodec/typed Document/正常 Save-reopen-Compile-Push/原 Blob/两 Client ZIP/二进制载荷/进程回执，必要差异仅 HY2 协议与 transport 两个显式 version 字段、UDP模式与单数组、有限负控、VM provider；不运行旧容器 provider 或加载旧私料/已验 run。
 
@@ -89,7 +95,7 @@ prefix（含空 mode）：每个发送 datagram 加所选方向原 pattern，接
 
 ## PM 派前不同输入与独立验收计划
 
-Worker 新 `Alder-2226`：X=`prefix`、Y=`standalone`；PM 新 `Rowan-2226`：X=`standalone`、Y=空 mode 的 prefix。两组独立 Client/ZIP Client 的 ID/UUID/完整 HY2Auth/stat、DB-key、证书/SNI/公开与本地端口、mask 字节/变量名/有序数组/表达常量、A/B 与 upload/download payload 均不同；无旧 fixture 输入复用。PM 在派工前亲写/封存完整 typed Document 与三完整 native literal 和载荷摘要，独立计划原件不向 Worker 暴露私有 oracle。当前只有此计划，尚未伪称完整输入已封存或产品运行。
+Worker 新 `Alder-2226`：X=`prefix`、Y=`standalone`；PM 新 `Rowan-2226`：X=`standalone`、Y=空 mode 的 prefix。两组独立 Client/ZIP Client 的 ID/UUID/完整 HY2Auth/stat、DB-key、证书/SNI/公开与本地端口、mask 字节/变量名/有序数组/表达常量、A/B 与 upload/download payload 均不同；无旧 fixture 输入复用。PM 在派工前亲写/封存完整 typed Document 与三完整 native literal 和载荷摘要，独立计划原件不向 Worker 暴露私有 oracle。两组已由 PM 本人新编写并派前封存：Alder input SHA256 `3cc629ac4148954f73686e6aff84f999cf1ddc226cb424b0a8d834c176a7b648` / expected `8d58697a7af881dde7766c36544e525ca281acc21209bc9057d2e198b4ac6525`；Rowan input `604f31f93037d44b1afc8f8d73777d75e9e98a3208c9aa08b80420793c4abba7` / expected `5770dcf480c68d2e8c6955f9b14fb404a919b8c0c0cfcfc0b36f31b10400d9fd`。原件在 PM assigned `.local/hy2-udp-header-custom/{worker-input,pm-independent}/` 各自 input-v1/expected-v1/seal-v1 与二进制载荷；三 native literal 与完整14字段 Compile literal 均由 PM 依完整当前代码/spec 新 authored，未调用 Compiler/exporter 生成预期。仅复用现 prepare.go 的 document-wire 进行 typed decode/encode/zero-field 检查，两版本与原mask全值保持；检查结果不是产品运行。Worker只取得Alder，不读Rowan私有oracle。
 
 公共 F06/F09 行为证明同时覆盖两 mode/空默认、完整原数组值、null/presence/uint64/有限动态长度、精确 unknown/坏 type/multi-kind/不可测长/实际 metadata 路径、原 blocked/零 partial。用真实 provider 的现有 SQLite 集成接缝核 applied/saved/auth/current资格及同次 ZIP/只读；不加 private-helper/call-count 镜像测试。实现前取得本缺口的 RED，GREEN 后跑实际改动所需 Go/正常构建与 smoke，未变 UI 不另造测试矩阵。
 
@@ -97,7 +103,7 @@ PM 亲读最终 diff/完整适用合同、实际复用和所有执行材料的�
 
 ## 精确路径建议与单写者
 
-**本段实际写权限只有** assigned `docs/pm/PM15/README.md`、`PLAN.md`、`REFERENCE_NOTES.md`、本文件和本人新 `.local`。下列是供 SUP 审核的下一段授权建议，尚不能据此写产品或派工。
+**SUP3787 已将固定 f3f9d5d6 的下列两代码块及字段列表落实为本段精确授权**，由 PM/Worker 按职责单写；授权不会随此文将来修改自动扩大。PM current 只随真实进度维护，不批量预写产品通过。Worker 创建仍以派前输入/资源前置成立为条件。
 
 未来 Worker 产品/证明最小逐文件建议：
 
@@ -136,7 +142,7 @@ docs/catalog/FUNCTION_CONTRACTS.md
 docs/catalog/reference_manifest.yaml
 ```
 
-catalog 仅六行对应镜像：F06 的 input/output/debug_event/test/paths/active_worker_task/responsibility/state_contract；F09/F07/F08/C02-F55/C29-F15 的 output/test/active_worker_task/state_contract。只写本题增量和准确证明边界；永久 pm/active_pm、ID/kind/points、owner、Function数与calls/callers/edges不变。manifest 只在 xray-core、3x-ui 原条目加本题 `hy2_udp_header_custom_native_2226_reference`（document/reviewed_at/commit/latest_compared_commit/license/files/units_read/adopted/rejected/comparison/proof_boundary，3x-ui另 code_copied=false）；共享 pin不改。上述授权先由 SUP 逐文件确认，PM/Worker不并发写共享文件。
+catalog 仅六行对应镜像：F06 的 input/output/debug_event/test/paths/active_worker_task/responsibility/state_contract；F09/F07/F08/C02-F55/C29-F15 的 output/test/active_worker_task/state_contract。只写本题增量和准确证明边界；永久 pm/active_pm、ID/kind/points、owner、Function数与calls/callers/edges不变。manifest 只在 xray-core、3x-ui 原条目加本题 `hy2_udp_header_custom_native_2226_reference`（document/reviewed_at/commit/latest_compared_commit/license/files/units_read/adopted/rejected/comparison/proof_boundary，3x-ui另 code_copied=false）；共享 pin不改。固定范围已由 SUP3787 明确，范围外给精确理由沿直属链处理；PM/Worker不并发写共享文件。
 
 ## 资源、保全与后继依赖
 
@@ -144,12 +150,24 @@ catalog 仅六行对应镜像：F06 的 input/output/debug_event/test/paths/acti
 
 稳定 SUP 协调资源 owner，PM 在用前核实际用途、当前单写者、SSH/系统/canonical状态、待保全证据；本题受限新 RESOURCE 只记录本次目标/受控新根/显式端口/当前 owner、现授权的认证引用和前后观察。它不是旧 NAS namespace/container ID/memory.max provider。canonical 已有状态的处置先按当前 owner/spec决定，不把旧 runner 的“全部文件必须不存在”当 VM 事实；保全未知对象不按名字删除，凭据不入 Git/GitHub/公开交接。
 
-执行单写者顺序为 PM 准备/核资源→明确交唯一 Worker 本次写入权→Worker 停止并交回原运行/资源证据→PM 接管独立新输入正常验证→PM 清自己对象/交回稳定 SUP custody。两者不并行控制同一 VM/canonical services；可在同 VM 顺序运行两套新 DB-key，第二 VM 仅实际必要才启用，不复制旧 DB/oracle/凭据。当前尚未占用/核定 VM 的实际状态，未声称 resource ready；正式使用前缺项由 PM 沿直属 SUP 解决，已有测试授权无需重复求用户批准。
+执行单写者顺序为 PM 准备/核资源→明确交唯一 Worker 本次写入权→Worker 停止并交回原运行/资源证据→PM 接管独立新输入正常验证→PM 清自己对象/交回稳定 SUP custody。两者不并行控制同一 VM/canonical services；可在同 VM 顺序运行两套新 DB-key，第二 VM 仅实际必要才启用，不复制旧 DB/oracle/凭据。PM 已于 2026-11-05 22:30 实查 VM23：Debian12、PID1=systemd、machine_id 固定，XUI canonical 文件与 Agent/Core units 均未安装，无既有 XUI 运行；磁盘约8.6GB可用、MemAvailable约742MB。只读原件在 `.local/pm15-2226-first-freeze/prepare-3787/vm23-baseline.json`。本题仅追加一条新 owned SSH 公钥，原 authorized_keys 前缀完整保留，已验新key root登录；专用 private key/known_hosts/受限 provider.json 在 `.local/hy2-udp-header-custom/resource/`，不公开凭据。新remote root不存在、Alder显式端口可bind、本机Controller端口可用，见worker-ports-before.json；此刻写入权仍PM，创建W后以原报告实际交W，后续控制前fresh核不被旧ready替代。VM22未占，NAS未用。
 
 NAS 本段无需；后继如确需中心部署，仅 Docker UI/Controller、自建 test 对象最小权限、禁 privileged/等价扩权/宿主额外影响，用完回收。154已过期不使用。旧 #2222/#2218/accepted Role不唤醒或重验；旧树/refs/bundles/DB-key/input/expected/seals与全部成功失败原件按原入口保全，旧私料/凭据不读不外传。#1403 与文档连接器原未 Submit 草稿不重发，2224/2225已闭合。
 
-## 首冻结到界与下一接续点
+## W15-2226 首派执行单元
 
-首冻结可审 head/checkpoint交稳定 SUP 后，本任到界；正常产品全链尚未执行，不 delivered/accept。建议下一有限区间仅为：SUP 核定上述精确路径/单写者安排后，完成本题派前独立完整输入/预期与实际资源前置，创建唯一正式 Worker并核持久启动，推进到其首真实正常集成 checkpoint或首重要反证，随后再复议；材料/资源增长或截止进入收口则提前交回。该建议尚非续任授权。
+正式创建目标仅 `W15-2226`，parent=`PM15-2226`；assigned `/work/xui/.worktrees/worker-pm15-hy2-udp-header-custom-2226`，detached 于本次派工冻结提交，不另建产品分支/PR/Issue。Sol/high、never/full、非fork持久无helper：固定Core两模式和复用接缝已核，剩余是同一有界adapter/正常材料接线，使用默认档。实际请求/result在PM `.local/pm15-2226-first-freeze/prepare-3787/worker-request.json`、`worker-result.json`，启动后按原ID核验，不以创建意图冒真实启动。
 
-续任连续性收益是刚核定的 UDP 壳/测长/空metadata/standalone语义能直接约束首派材料，避免复建 TCP 前提；本人的当前 owner/权限、已验 Core-only 与未验产品边界清楚，证据/代码版本已持久化。理由只适用于上述下一有限结果，不能沿目标未完无限滚动；一旦反复重建理解、关键来源/共享资源冲突或证明明显增长就失效，优先同任务交回。SUP 根据完整冻结实际落实同 PM 下一段、精确依赖或唯一同任务继任；本轮 SUP 自身按用户要求手动交接。
+- scope：完成#2226合同内唯一F06 UDP native适配、必要公共行为证明及四最小runnable材料，在已核VM23顺序单写权限内推进到首真实正常Save/重开/完整Compile/显式Push/原Blob/固定Core集成checkpoint或首重要反证；完整结果义务不拆为代码/材料债。
+- end_condition：上述首真实集成或重要反证/精确依赖已交PM并由PM落实下一有限安排；23:30起不新增实施段，最迟23:40安全停新增交清已发动作/控制/unknown/原件/commits/下一步，24:00前本轮收口。未完整交付不delivered，不自行扩下一段。
+- review_triggers：模式/metadata/动态表达或provider新反证、输入预期配对/真实VM前置不符、材料或环境增长、共享路径/保全冲突、上下文需反复重建或时间截止将至时提前交PM。
+
+先从assigned唯一startup及本Task取完整合同/直接来源，再核原生配置/非空turn/列表/实际detached基线/九文件allowlist，status回执实际取版和三字段。只读PM提供的新Alder原件、专用resource/provider与本题Core公共原件；将Alder原件完整复制进自己新.local并核seal，不读PM independent或旧PM/W私料/凭据。新正式Worker的本题附属.local可写，read-only共享Reference和tracked成熟proof可理解复用；产品只九项授权，不改PM current/catalog或其余生产文件。
+
+PM→W交VM23后，PM只读观察/管理、不并发改canonical服务或输入；Worker所有创建/命令/子进程/运行回执取自己的新根，先用同一RESOURCE核machine_id/真实systemd/canonical当前态，不沿旧NAS容器假设或私有profile。首真实集成按checkpoint报PM，普通明确技术自主继续仅限本区间；真实反证/准备增长及时交回，不自行删mode/改封存期望、加框架或用直接Core配置替代原Blob。Task仅追加本人交付事实，PM在收回单写权前不并发编辑。
+
+## 已完成首冻结与当前接续点
+
+首冻结 f3f9d5d6/消息3787 已由稳定 SUP 实核；Core-only 原件按版复用。当前真实接续已落实到 `pm3787-next-interval.json` 的上述三字段，先核派前输入及 VM23，再由 PM 创建唯一正式 Worker；后续只到首真实正常集成/重要反证/精确依赖或本轮时间界，不延伸最终产品验收合并。
+
+续任依据：刚核定的 UDP 壳/测长/空metadata/standalone与生产接缝直接约束这一首派材料；当前 owner/路径、Core-only已验与产品未验、无下级/现场控制事实清楚，不必重建旧历史。理由在本段首结果、资源/材料增长、反复重建理解或截止进入收口时失效，届时交稳定 SUP 实际复议。完整能力未交，不 delivered/accept；本轮 SUP 自身由用户手动交接。

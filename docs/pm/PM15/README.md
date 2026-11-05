@@ -2,13 +2,13 @@
 
 ## 当前唯一任务：HY2 单 UDP header-custom #2226
 
-Integrating PM15-2226，直属稳定 SUPERVISOR；唯一产品分支 `codex/pm15-hy2-udp-header-custom-2226`，起点 `fc1bfb2a17b0d26775f9b0951de5f6639c19850a`。完整结果、当前首冻结区间、准确支持边界与未来 Worker 材料/路径建议只取[本题任务](workers/hy2-udp-header-custom-native.md)。本段只完成适用合同、真实 provider-consumer 和固定 Core 接缝，不建 Worker、不改产品或开 PR；完整冻结到界后由稳定 SUP 落实下一有限区间或同任务继任。
+Integrating PM15-2226，直属稳定 SUPERVISOR；唯一产品分支 `codex/pm15-hy2-udp-header-custom-2226`，起点 `fc1bfb2a17b0d26775f9b0951de5f6639c19850a`。完整结果、当前首冻结区间、准确支持边界与未来 Worker 材料/路径建议只取[本题任务](workers/hy2-udp-header-custom-native.md)。首冻结 f3f9d5d6 已交3787并由 SUP 核定；当前按 `pm3787-next-interval.json` 先完成 PM 派前独立完整输入/预期和 VM23 前置，具备后创建唯一正式 Worker至首真实集成/重要反证。固定路径授权及原三字段只取本题；本段不创建产品 PR、不跨 PM 独立终验或最终合并。
 
 本人新隔离进程已实跑固定官方 Core 的 prefix/standalone：丰富原值双向成功、本例两向单处错 header 在四秒窗口内 curl28/marker0、恢复成功。metadata 示例语法通过而运行匹配失败；standalone 服务端配无 mask 客户端仍成功。两者准确含义、完整输入和原件只在本题合同，不能套 TCP/NAT 或强制 header 认证假设。正常 Save/同 DB-key 重开/完整 Compile/显式 Push/Clients Blob/ZIP、PM 不同输入终验和产品生命周期均未执行。
 
 按[职责原话](../../archive/2026-11-05_USER_ROLE_RESPONSIBILITY.md)落实 PM 集成及独立亲验、Worker 实现/接线/最小材料、SUP 高层纠偏。用户本轮授权到北京时间 **2026-11-06 00:00 前收口并手动交接 SUP**；23:30 起不新增实施段，最迟 23:40 安全停新增、交清成果和控制，时间授权不扩大本任。准确原文入口及接续安排在本题合同。
 
-[#2222 VLESS 单 TCP header-custom](workers/vless-tcp-header-custom-native.md)、VLESS TCP Sudoku、HY2 Sudoku/GECKO、VLESS encryption 与原三格式/ZIP 的有效合同及证明继续按版本复用；旧 accepted 链不唤醒，#1403 和文档原未 Submit 不重发，指定树/refs/bundles/DB-key/原 input-expected 保全，旧私料凭据不读不外传。资源权限唯一取[最新 NAS/双 VM 规范](../../user/USER_REQUIREMENTS.md#测试资源与宿主边界)：本段仅本人新 `.local`；后继正常 Node/systemd/Agent/Core 优先 VM，用前核 owner/保全/单写者；NAS 仅中心 UI/Controller Docker 且禁 privileged/等价扩权。
+[#2222 VLESS 单 TCP header-custom](workers/vless-tcp-header-custom-native.md)、VLESS TCP Sudoku、HY2 Sudoku/GECKO、VLESS encryption 与原三格式/ZIP 的有效合同及证明继续按版本复用；旧 accepted 链不唤醒，#1403 和文档原未 Submit 不重发，指定树/refs/bundles/DB-key/原 input-expected 保全，旧私料凭据不读不外传。资源权限唯一取[最新 NAS/双 VM 规范](../../user/USER_REQUIREMENTS.md#测试资源与宿主边界)：本人新 `.local` Core接缝已交；当前已核VM23新canonical未安装并完成本题专用key/输入前置，W未创建前writer仍PM，具备后按Task交唯一W；NAS 仅中心 UI/Controller Docker 且禁 privileged/等价扩权。
 
 旧任个人状态、签署和当时判断的完整原版保留在 [基线 README](https://github.com/wcyws/xui/blob/0e390dc9e2ea5d529d919fdbfead40383f452f22/docs/pm/PM15/README.md)，不再作为 current 启动指令。有效能力仍直接进入下列原任务，不递归加载旧任过程。
 
