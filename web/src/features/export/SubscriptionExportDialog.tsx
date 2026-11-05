@@ -64,7 +64,7 @@ export function SubscriptionExportDialog({ clientId, nodeId, binding, inbounds, 
       </select></label>
       {format === 'xray_json' ? <>
         <label>Local SOCKS port <input aria-label="Local SOCKS port" value={localSOCKSPort} onChange={e => { invalidate(); setLocalSOCKSPort(e.target.value); }} /></label>
-        <p>GECKO and Sudoku connections require this JSON file and have no standard share URI. Select one connection. Xray listens on 127.0.0.1 with unauthenticated SOCKS and UDP enabled. An exact leaf certificate pin establishes trust in Xray; without a pin, normal CA and server name verification apply. Official Hysteria URI clients require CA and server name verification in addition to a pin.</p>
+        <p>GECKO, Sudoku and header-custom connections require this JSON file and have no standard share URI. Select one connection. Xray listens on 127.0.0.1 with unauthenticated SOCKS and UDP enabled. An exact leaf certificate pin establishes trust in Xray; without a pin, normal CA and server name verification apply. Official Hysteria URI clients require CA and server name verification in addition to a pin.</p>
       </> : null}
       <p>Base64 encodes the complete links file. Additional certificate trust is supplied in your client.</p>
       {connections.map((c, i) => <fieldset key={c.id}>

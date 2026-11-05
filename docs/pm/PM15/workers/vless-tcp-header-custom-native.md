@@ -213,3 +213,13 @@ W15-2222 本人 thread `01a1ab03-f50b-7850-9e32-caf617be76d8` 已核 root 自有
 本人最小固定官方Core双端非metadata反证为 `le64(add(18446744073709551614,1))` 正常、只把首参数改为18446744073709551615后溢出、恢复原文件；两端各次-test均0，真实curl `0/52/0`、marker `+1/+0/+1`，六Core退出0并释放三个本地端口。原件 `.local/header-custom/transform-boundary-r3/` 保完整配置/源码/载荷/日志/测试/控制；r1 Freedom loopback阻止/curl28及r2 Core启动前TIME_WAIT bind失败分别保留，不覆盖。它只证明该Core接缝，不是XUI正常链。
 
 因精准判断任意嵌套纯常量算术的不可消费表达需要递归计算值，已按SUP3738的“不得建设Core解释器”边界把最小源码/行为反证交原PM（消息3747，`.local/header-custom/transform-validation-boundary.md`），请求核定最小常量值校验是否属原有限适配；不自行拒全部transform，也不把-test当runtime。正常独立输入/expected、产品实现、四个最小材料与首次Save→回读→Compile→Push→Blob/ZIP完整结果仍全部未完。新namespace未访问/未写入，尚无Agent/DB/正常链；本thread仍为交权指定的唯一writer，host协调归PM，无在途/unknown mutation。
+
+### W15-2222 继任本人首次 F06 集成 checkpoint
+
+本人 thread `01a1ab2d-8f94-7ee3-95cd-52bf57911324` 已沿唯一 successor result 实际换绑，原前任自然 completed/null、完整 queue 空及归档 complete 原件见 assigned `.local/header-custom/handoff-3749/successor-*`。本任三字段逐项相同，Sol/high never/full 与独立持久非fork均实核，仍由原PM15-2222管理，不新建任务或产品分支。
+
+已在同次 PreparedEndpoint 的 F06 增加 header-custom 分派，直接调用原 `vlessProtocolParameters/vlessClientQuery/xrayClientParameters/encodeXrayClient`；原值不改写、业务 blocked 不提升、URI-null/artifact 与旧 raw/Base64 保持。有限校验取固定 Core 的 Build/packet/Int32Range/evaluator/tcp 语义并保 MPL 来源，只传播类型、长度、既有 capture 长度和八标量纯 uint64 常量；没有字节生成、随机执行、metadata推导、符号执行或Core依赖。errors 为服务端条件写入，合法 metadata 原值保留，不据此宣称每个运行错误分支都能完整响应。Dialog仅补本类型需完整JSON文件说明。
+
+原完整literal公共RED已GREEN；本次公开 F06 行为另覆盖八标量、max/overflow/underflow/shift/xor宽度与类型、pack边界、literal测长/精确path及零partial。一次新增合法嵌套pad作为slice数据源的RED暴露校验过严，已按Core只测外层表达修正并GREEN；不折叠或改写原JSON。export/HTTP export包、TypeScript及原SubscriptionExportDialog检查通过；私有SSR测试调用器初次错误及修正结果均保留。原件在 `.local/header-custom/successor-integration/`。这只是公共seam集成，尚无本类型完整正常用户链。
+
+本人产品输出前独立预封Pine的RAW/TLS、两Client/stat、有限A-B、三完整native及双向载荷于 `.local/header-custom/successor-pine-oracle/`。原input/seal保持；仅从typed源码发现Freedom字段名及network/port形状后另封input-v2/seal-v2，完整native oracle与两payload未变，不由产品输出反造。当前正常材料/首次Save回读CompilePush/六阶段/Blob-Core双向/两错header恢复/X-Y-current/ZIP仍未完成，不delivered。新namespace只做专用SSH只读核验，真实systemd/512MiB/初始空Agent/DB/UDS与38611..38614端口可bind；无远端mutation。后续仍在原完整区间，继续四个材料及首次正常结果，不等待普通checkpoint回执；若出现新的重要源码/资源/材料反证或上下文不可靠，原链交回。
