@@ -6,11 +6,11 @@ Integrating PM15-2226，直属稳定 SUPERVISOR；唯一产品分支 `codex/pm15
 
 本人新隔离进程已实跑固定官方 Core 的 prefix/standalone：丰富原值双向成功、本例两向单处错 header 在四秒窗口内 curl28/marker0、恢复成功。metadata 示例语法通过而运行匹配失败；standalone 服务端配无 mask 客户端仍成功。两者准确含义、完整输入和原件只在本题合同，不能套 TCP/NAT 或强制 header 认证假设。正常 Save/同 DB-key 重开/完整 Compile/显式 Push/Clients Blob/ZIP、PM 不同输入终验和产品生命周期均未执行。
 
-当前唯一正式 `W15-2226` 已在 assigned `/work/xui/.worktrees/worker-pm15-hy2-udp-header-custom-2226` detached `c0e9982d` 真实启动：Sol/high、never/full、非fork持久列表可见，原request/result及启动核验见本题指定 `prepare-3787/worker-*`。本题VM23在新provider下顺序交W单写，PM不并发改现场；下一依赖是该W首真实正常集成checkpoint或重要反证/安全交回，收到后PM沿SUP3787处理，产品未终验不accepted。
+唯一正式 `W15-2226` 已在 assigned `/work/xui/.worktrees/worker-pm15-hy2-udp-header-custom-2226` detached `c0e9982d` 真实启动：Sol/high、never/full、非fork持久列表可见，原request/result及启动核验见本题指定 `prepare-3787/worker-*`。其首重要反证3790已返回：PM authored Alder/Rowan v1 的 main、ZIP、Y 身份认证均含首尾空白，被现有 Client 创建/更新的非空且 TrimSpace 原值规则拒绝；派前只核 typed Document，漏核正常身份 provider，不能再称完整输入前置通过。原件和失败部分DB保全，不trim封存或修改业务迁就输入。Worker 提交至 `3dca9916`，公共导出证明和正常构建已完成，未启动正常产品运行，无产品验收；VM23无远端新写入、无在途/unknown，控制已交回PM。当前原区间到界，下一有限安排交稳定SUP；具体依据与最小接续点在本人 `.local/pm15-2226-first-freeze/provider-counterevidence-3790.md`。不自行续跑或accepted。
 
 按[职责原话](../../archive/2026-11-05_USER_ROLE_RESPONSIBILITY.md)落实 PM 集成及独立亲验、Worker 实现/接线/最小材料、SUP 高层纠偏。用户本轮授权到北京时间 **2026-11-06 00:00 前收口并手动交接 SUP**；23:30 起不新增实施段，最迟 23:40 安全停新增、交清成果和控制，时间授权不扩大本任。准确原文入口及接续安排在本题合同。
 
-[#2222 VLESS 单 TCP header-custom](workers/vless-tcp-header-custom-native.md)、VLESS TCP Sudoku、HY2 Sudoku/GECKO、VLESS encryption 与原三格式/ZIP 的有效合同及证明继续按版本复用；旧 accepted 链不唤醒，#1403 和文档原未 Submit 不重发，指定树/refs/bundles/DB-key/原 input-expected 保全，旧私料凭据不读不外传。资源权限唯一取[最新 NAS/双 VM 规范](../../user/USER_REQUIREMENTS.md#测试资源与宿主边界)：本人新 `.local` Core接缝已交；当前已核VM23新canonical未安装并完成本题专用key/输入前置，W未创建前writer仍PM，具备后按Task交唯一W；NAS 仅中心 UI/Controller Docker 且禁 privileged/等价扩权。
+[#2222 VLESS 单 TCP header-custom](workers/vless-tcp-header-custom-native.md)、VLESS TCP Sudoku、HY2 Sudoku/GECKO、VLESS encryption 与原三格式/ZIP 的有效合同及证明继续按版本复用；旧 accepted 链不唤醒，#1403 和文档原未 Submit 不重发，指定树/refs/bundles/DB-key/原 input-expected 保全，旧私料凭据不读不外传。资源权限唯一取[最新 NAS/双 VM 规范](../../user/USER_REQUIREMENTS.md#测试资源与宿主边界)：本人新 `.local` Core接缝已交；VM23新canonical未安装，本题专用key保留，3790后writer为PM且未发新现场动作；NAS 仅中心 UI/Controller Docker 且禁 privileged/等价扩权。
 
 旧任个人状态、签署和当时判断的完整原版保留在 [基线 README](https://github.com/wcyws/xui/blob/0e390dc9e2ea5d529d919fdbfead40383f452f22/docs/pm/PM15/README.md)，不再作为 current 启动指令。有效能力仍直接进入下列原任务，不递归加载旧任过程。
 
