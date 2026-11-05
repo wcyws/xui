@@ -26,11 +26,19 @@
 - 保留可消费的其他 transform/capture/reuse/random/packet，不缩成 packet-only。errors 是服务端失败响应，客户端不消费；errors-only 合法 metadata 不能由本反证自动拒绝，保持原值并核真实 Build/错误语义。
 - 未知 metadata 名、无效类型及其他无法消费表达按完整固定合同给精确原因。现 PreparedEndpoint 没有客户端真实端点/NAT provider，不新增来源。
 
-## PM3739 本任区间与接续
+## PM3739 当前有限区间与接续（SUP3748）
 
-本人核对原用户目标与 `pm3738-next-interval.json` 三字段同文：先核新隔离 namespace owner/容量/端口、正常 SSH-Agent-Core 路径与材料可行性，具备后本人创建管理唯一正式 Worker，收到首次完整结果后以原不同输入作首轮独立正常链验证。首完整结果审查及独立验证可交清，或出现首重要资源/合同/材料反证、不可自主解决的精确依赖，即交稳定 SUP 决定并落实下一有限接续；本任不进入产品合并或最终验收归档。
+原 pm3738 区间已在首重要纯常量 transform 反证到界，SUP3748 独立核定后明确下一段。本人逐字段核原目标、当前单写控制与已验/未验边界，新三字段唯一原文取 SUP 包 `pm3748-next-interval.json`，同文如下：
 
-metadata/spec/source 冲突、需 Core 解释器/符号执行或新关键来源、资源 owner/单写者不清、材料/返修显著增长、业务删除或保全/accepted 旧链、上下文反复重建均提前交回。原首冻结区间和前任续任理由已在 81b9e08a 到界；本任沿唯一 pm3739-result 接手，不复用前任依据扩段，不将准备或 Worker 创建当完整交付。
+```json
+{
+  "scope": "沿原#2222、PM15-2222、原Task/branch及唯一W15-2222，在SUP3748有限纯常量校验决定和3734/3738其余冻结不变下，落实原合同精确同步与Worker到界后的有限接续，管理其原生导出/原consumer/最小可运行材料和首次完整正常结果一体交付；随后本人以原封不同Ilex自构建并完成首轮独立正常链验证。",
+  "end_condition": "原Worker首完整一体结果及本人独立正常验证证据已可交清，或出现下一重要资源/合同/材料反证或具体依赖；同时向稳定SUP交原件和下一有限提案，由SUP决定并落实接续。原目标未完不自动扩段，本段不merge/最终accept/archive。",
+  "review_triggers": "有限常量校验需要动态字节仿真/完整Core解释器/符号执行，固定Reference或metadata边界冲突，新关键来源/业务取舍，资源owner/单写者不清或unknown mutation，材料/返修明显增长，拟删业务/改旧保全/重跑2218normal，或上下文反复重建时提前沿原链交回。"
+}
+```
+
+本次续任的具体连续性收益是本人已对齐最小表达的正常/溢出/恢复原字节与固定错误链，并持有原Worker和资源交回的确切边界，可直接把SUP精确决定写回同一合同。已亲核 xor16/xor32 返回u64及测长literal条件，原六算子提案按SUP补正为八个标量算子的闭合；Core-only/公共RED与未实现未normal分界清楚，Ilex原封不交Worker。只续至本段结束条件；新增动态解释、材料明显增长或反复重建即失效，不能滚动扩段。原首冻结81b9e08a及原pm3739实际接手证据保持，不将准备或接续当完整交付。
 
 ## 真实生产 provider-consumer 与复用
 
@@ -79,6 +87,18 @@ metadata/spec/source 冲突、需 Core 解释器/符号执行或新关键来源�
 TCP client按clients[i]发送，再按servers[j]读取；server相反，两端循环的共同上下文可跨方向capture/reuse。clients循环结束后仍处理剩余servers；不能把整个clients/servers数组交换，也不能只取第一packet。服务端读clients[i]失败时仅有对应errors[i]才尝试发该序列；客户端不消费errors数组，不保证每一种运行错误都能发完整回应。验证不新增符号求值器、运行时Core子进程或Core库依赖；必要小段固定解析可直接移植并保来源/许可，原settings整体原值进入文件。
 
 本段另外以errors-only合法metadata原件验证：正常发送HEAD收到RESP；错误BAD!收到 `ERR` 加服务端端口的精确网络序字节 `45525296e0`，Core退出0。仅证明该失败响应与正常header接缝，不代表XUI产品链或所有transform全矩阵。
+
+### SUP3748：有限纯常量校验的精确边界
+
+固定官方Core的 `le64(add(18446744073709551614,1))` 正常；仅首参改为18446744073709551615即溢出；恢复原文件后正常。双端各次-test均0，实际curl为0/52/0、marker增量+1/+0/+1。这是已核Core-only反证，尚无产品GREEN或正常Agent链；原失败与恢复原字节保留，不为接续重跑。
+
+1. 在本F06专用递归类型/形状校验中，允许对完全由u64 literal与固定标量算子组成的子树计算精确uint64值，仅作消费性、算术及父节点边界判断。add/sub/and/or/shl/shr按固定Core检查arity/type、溢出/下溢、shift<64及左移溢出；不经float64/int64缩窄，不把回绕值当成功。
+2. xor16/xor32同样返回u64，均为两参，各参分别不得超16/32位，结果沿固定Core的xor与位宽语义。必须保留合法嵌套标量；不能遗漏、标成bytes或增加第18个op。此项补正原“六算子”提案，仍属既有17op闭合。
+3. 所得值只供既有pack宽度、slice/pad/truncate等必要规则判断；运行与测长条件须同时成立。`measureExpr`要求slice第3参、pad/truncate第2参直接为u64 literal；嵌套表达即使可算成常量也不能替换原值或冒可测长。asU64不把bytes/reuse转整数，未知值不当零或成功。
+4. 所有合法原JSON值、presence/null、编码、序列次序保持。此校验不生成/仿真byte内容，不执行随机bytes或猜capture字节，不为大长度分配等量内存，不做metadata/NAT推导、符号化简、整套解释器或握手状态机模拟；无新provider/API/依赖/允许路径。
+5. 原类型/长度/capture-reuse和SUP3734 metadata矩阵不变，errors-only合法metadata仍保原值及真实服务端语义。新的精确不可消费或无法有限验证表达、动态字节仿真需求或材料明显增长，保留最小原件交PM/SUP，不静默缩合法范围；此决定不声称17op所有组合均已证明。
+
+公共F06行为测试须在原RED基础上实际覆盖本反证的正常/溢出区别、xor标量类型/宽度及上述测长literal条件，用完整原生文件或真实path的精确unsupported和零partial断言；不增加私有helper镜像测试。完整原值正例、原consumer/source/current/Blob/ZIP职责及正常独立验证仍按本Task，不因本决定缩减。
 
 ## 唯一 Worker 的完整结果与最小材料
 
@@ -164,11 +184,23 @@ CSV/FUNCTION_CONTRACTS相应字段同文更新，function_id/pm/owner/kind/point
 
 ## W15-2222 执行单元
 
-唯一创建请求/结果由 PM 保存在 assigned `.local/header-custom/worker/worker-request.json` / `worker-result.json`；精确分配 head、原生 thread/首turn/模型/列表以实际回执为准。Worker从其 assigned 读本任务作为 route，依 docs/README→USER_REQUIREMENTS→DELIVERY，再取本任务明确的完整共享spec、生产provider-consumer与固定Reference；不递归PM交接或旧proof。此前PM首冻结与Ilex私有原件不得读取，公共合同/metadata已决取本Task及SUP3734/3738，公有固定Core可用PM交给Worker的独立缓存。
+原创建请求/结果由 PM 保存在 assigned `.local/header-custom/worker/worker-request.json` / `worker-result.json`，永久保留。原W15在3749已登记同任务交接，普通技术决定或ack不取消；PM沿该原请求落实唯一继任，仍为W15-2222/同Task/同Issue/同branch/同assigned，不新增Worker任务。唯一继任请求/结果入口为 PM assigned `.local/header-custom/worker/handoff-3749/worker-successor-request.json` / `worker-successor-result.json`，实际head/thread/首turn/模型/列表及换绑以原回执为准，不预填已接管。
 
-资源provider和原访问key/known_hosts只在Worker自己的 `.local/header-custom/resource/`。新namespace只有该Worker一个writer，host协调仍PM；Worker不使用宿主SSH配置/key、Docker控制或旧namespace，不读PM独立场。普通资源写入、正常准备和运行只限该provider指定新namespace/root及本题端口；不能触碰`/opt/xui-pm15-2222-preflight`的PM资源原件。正常Agent仍唯一canonical config/UDS和真实system manager，不用proot/service bridge/mock。Worker在首次真实集成 checkpoint 后继续原完整结果，无需等普通ack。
+继任从其 assigned 读本任务作为route，依docs/README→USER_REQUIREMENTS→DELIVERY及本Task完整共享spec、生产provider-consumer与固定Reference。定向读本人assigned `.local/header-custom/continuation.md`、本次RED与最小Core反证；不递归历代交接或旧proof，不重验已证接缝。此前PM首冻结与Ilex私有原件不得读取；公共决定取本Task及SUP3734/3738/3748，公有固定Core缓存保留。
 
-Worker本任覆盖一个完整结果：公共F06 seam RED→GREEN、完整原值native/精确unsupported、原consumer接线、精确私有schema与最小runnable材料、自己预封不同RAW/TLS两Client/有限A-B/两向载荷的首次完整正常链及控制交回。结束条件为完整不可变提交/材料/原请求结果/控制/限制交PM，合同完成才delivered并自然final；或首重要源码/资源/合同反证，沿原PM交回，不用自然final或局部PASS冒完整结果。metadata/source冲突、需解释器/符号执行/新业务来源、额外路径/业务删除/保全、预算或材料显著增长、多轮返修/上下文不可靠均提前复议并按DELIVERY交接。实现、材料和运行不拆另一Worker，不建PR/merge/accept或联系SUP。
+资源provider和原访问key/known_hosts只在Worker自己的 `.local/header-custom/resource/`。原W15声明已交回业务写入及控制，仅余安全通信收尾；原授权记录和失败原件保持，继任准备期只读核启动与原包，未实际换绑和核清当前控制前不写产品或namespace。PM核实际旧turn/release或自然终态及完整queue，依同一原结果交清单写者；新writer只由该唯一继任承接，host协调仍PM。Worker不使用宿主SSH配置/key、Docker控制或旧namespace，不读PM独立场。普通准备/运行只限原provider的新namespace/root/本题端口，不重建资源，不碰`/opt/xui-pm15-2222-preflight`原件。正常Agent仍canonical config/UDS和真实system manager，不用proot/service bridge/mock。首次实际集成checkpoint报告后继续原完整结果，不等普通ack。
+
+### W15-2222 继任本任工作区间
+
+```json
+{
+  "scope": "作为原W15-2222唯一同任务继任，在原Task完整合同及SUP3748有限纯常量边界下承接0c96c0b7公共RED和原件；本人核全适用来源后，完成F06原生导出/精确unsupported/必要consumer及最小可运行材料一体结果，公开行为覆盖正常与溢出、八个标量算子及测长literal边界，再以本人预先独立封存的不同RAW/TLS两Client、有限A-B、完整literal native和两向载荷，在原新namespace完成首次完整正常用户链及控制交回。",
+  "end_condition": "完整不可变提交、可运行材料、首次完整正常结果及全部成功失败/控制原件交原PM；完整合同完成才delivered并自然final，PM独立验收，Worker不进入产品PR/merge/accept。若出现下一重要资源/源码/合同/材料反证或精确依赖，保全原目标、成果与控制交PM，由PM落实下一有限接续或唯一同任务继任；不以准备、局部PASS或自然final冒完整交付。",
+  "review_triggers": "有限常量校验需动态字节仿真/完整解释器/符号执行，固定Reference或metadata边界冲突、新关键业务来源/额外路径/业务删除/旧保全或accepted链，正常resource owner/单写者不清或unknown mutation，预算/准备材料/返修明显增长、多轮失败恢复或上下文反复重建时立即交原PM；无充分续任依据按DELIVERY原链交接，不重建Task/Role/branch或加helper。"
+}
+```
+
+实现、材料和运行不拆另一Worker，不建PR/merge/accept或联系SUP。最近已核Sol/high never/full保持；原capacity失败不构成模型升档理由。本段普通有界适配自主推进，真实首次集成checkpoint用于纠偏，不增审批门槛。
 
 ### W15-2222 实际交付记录
 
