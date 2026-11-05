@@ -2,7 +2,7 @@
 
 ## VLESS 单 TCP header-custom #2222
 
-本人 PM15-2222 实际核 shared fixed Xray `5ca6f4b7d4dc20a881d4330e498892697627ec0c` / 3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e` 的实际 HEAD/clean；本人网络核 fresh HEAD 分别 `a52db8f6ed19384dbc91a6f7e2cf4c09fbe7c2ca` / `83ea59fb693fee1815d867dff4d33028ddaf12a9`。不改 shared checkout，不以 SUP 阅读回执充本人实读。源路径、hash、实际读单元和取得方式在本 PM `.local/header-custom/pm-first-freeze/{reference-verification.json,reference-helper-diffs.json}`，完整采用与支持合同见 [Task](workers/vless-tcp-header-custom-native.md)。
+首冻结原PM15-2222实际核shared fixed Xray `5ca6f4b7d4dc20a881d4330e498892697627ec0c` / 3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e` 的HEAD/clean，并网络核fresh HEAD `a52db8f6ed19384dbc91a6f7e2cf4c09fbe7c2ca` / `83ea59fb693fee1815d867dff4d33028ddaf12a9`；下表和Core-only执行署名归该原PM。原件保于PM私有`.local/header-custom/pm-first-freeze/`，不交Worker读取。继任PM3739另核fixed HEAD/clean及SUP八源hash，亲读固定Build/packet/transform/evaluator/TCP/state、TCP manager/dial/listen与fixed/fresh 3x streamData/genVless，读范围与版本在SUP包`pm3739-native/verification.json`；不冒原PM执行，不改shared checkout。完整公开采用/支持合同见[Task](workers/vless-tcp-header-custom-native.md)，Worker仍自行实读对应源码并记录采用。
 
 | 完整适用来源单元 | 实际采用及未采用 |
 |---|---|

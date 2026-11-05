@@ -2,9 +2,9 @@
 
 ## 当前结果与唯一接续
 
-唯一 integrating `PM15-2222`，直属稳定 `SUPERVISOR`，assigned `/work/xui/.worktrees/pm15-vless-header-custom-2222`，唯一分支 `codex/pm15-vless-header-custom-2222`，基线 `0e390dc9e2ea5d529d919fdbfead40383f452f22`。本文件是 SUP3734 决定下的首冻结候选：没有 Worker、产品改动或 PR，不把本文件或 Core-only 实验当作产品交付。下方未来路径/材料用于 SUP 审定下一有限区间，当前写权限仍只有原指派的四个 PM15 文档与本人新 `.local`。
+唯一 integrating `PM15-2222`，直属稳定 `SUPERVISOR`，assigned `/work/xui/.worktrees/pm15-vless-header-custom-2222`，唯一分支 `codex/pm15-vless-header-custom-2222`，产品基线 `0e390dc9e2ea5d529d919fdbfead40383f452f22`。完整首冻结原版为 `81b9e08a005b5f688e42d4b19ee438b914b78d5f`；SUP3738 已核其为实施依据，metadata 边界仍取 SUP3734。当前同任务继任 PM3739 已完成本人 READY 独审、fresh 交权核验与换绑，资源准备后在下述原 allowlist 内创建唯一正式 Worker；尚无产品实现或 PR。
 
-原始指派/创建三字段和回执只取 `/work/xui/.local/supervisor-header-custom-native-20261105/{pm-assignment.md,capability-decision.md,pm-request.json,pm-result.json}` 及 [Issue #2222](https://github.com/wcyws/xui/issues/2222)。运行身份 root；原生 read/list/首 turn 验证本 PM 是独立持久非 fork，`gpt-6.1-sol/max, never/danger-full-access`。原件在本人 `.local/header-custom/pm-first-freeze/`，不复制成另一套创建权威。
+原始指派/首冻结创建回执取 `/work/xui/.local/supervisor-header-custom-native-20261105/{pm-assignment.md,capability-decision.md,pm-request.json,pm-result.json}` 及 [Issue #2222](https://github.com/wcyws/xui/issues/2222)。本任三字段唯一取同包 `pm3738-next-interval.json`，授权/精确路径取 `sup3738-decision.md`，本任实际启动/独审/换绑取 `pm3739-request.json`、`pm3739-result.json`、`pm3739-review.md`、`pm3739-native/finish-handoff-result.json`。实际 root 自有环境、独立持久非 fork、Sol/max、never/full；首冻结原件原址保留，不交 Worker 读取，Worker只消费本任务的公开合同与固定 Reference。
 
 ## 完整用户目标与既有合同
 
@@ -26,11 +26,11 @@
 - 保留可消费的其他 transform/capture/reuse/random/packet，不缩成 packet-only。errors 是服务端失败响应，客户端不消费；errors-only 合法 metadata 不能由本反证自动拒绝，保持原值并核真实 Build/错误语义。
 - 未知 metadata 名、无效类型及其他无法消费表达按完整固定合同给精确原因。现 PreparedEndpoint 没有客户端真实端点/NAT provider，不新增来源。
 
-## 本任下一有限区间与本人续任反思
+## PM3739 本任区间与接续
 
-创建者现明确：scope 为在上述原值边界内补齐剩余完整合同/真实 production provider-consumer，冻结支持矩阵、唯一未来 Worker 的最小实现与可运行材料、PM 独立验证、精确 allowlist 和资源单写者；只有必要未决接缝可在本人新 `.local` 最小取证。end_condition 为完整首冻结 checkpoint 或新的首重要反证/精确依赖，加下一有限段建议交稳定 SUP 决定落实续任/同任务继任；仍不创建 Worker、不改或合并产品。review_triggers 为新对称/可消费反证、需改原值/来源/关键业务、资源 owner 不清、材料显著增长或上下文/职责反复重建。
+本人核对原用户目标与 `pm3738-next-interval.json` 三字段同文：先核新隔离 namespace owner/容量/端口、正常 SSH-Agent-Core 路径与材料可行性，具备后本人创建管理唯一正式 Worker，收到首次完整结果后以原不同输入作首轮独立正常链验证。首完整结果审查及独立验证可交清，或出现首重要资源/合同/材料反证、不可自主解决的精确依赖，即交稳定 SUP 决定并落实下一有限接续；本任不进入产品合并或最终验收归档。
 
-本人核对后续任至此有限首冻结：连续性收益是同场 fixed Core、完整输入/原负例/paired诊断、逐字段方向与当前公开投影均仍在本人上下文，可直接将 SUP 决定落入准确矩阵；立即换任会重建这一尚未冻结的判断链。当前可靠性证据为能区分原 failed/实际通过、Core-only/未冻结/未实现，原唯一 assigned/分支保持，8个 Core 均已退出且 marker 最终 fresh bind=true，无在途控制/共享资源。依据只到完整冻结或上述新变化；不沿用到 Worker 实施或 PM 正常亲验。SUP 自身继任不改变稳定 parent，无需等待换绑或普通 ack。
+metadata/spec/source 冲突、需 Core 解释器/符号执行或新关键来源、资源 owner/单写者不清、材料/返修显著增长、业务删除或保全/accepted 旧链、上下文反复重建均提前交回。原首冻结区间和前任续任理由已在 81b9e08a 到界；本任沿唯一 pm3739-result 接手，不复用前任依据扩段，不将准备或 Worker 创建当完整交付。
 
 ## 真实生产 provider-consumer 与复用
 
@@ -80,9 +80,9 @@ TCP client按clients[i]发送，再按servers[j]读取；server相反，两端�
 
 本段另外以errors-only合法metadata原件验证：正常发送HEAD收到RESP；错误BAD!收到 `ERR` 加服务端端口的精确网络序字节 `45525296e0`，Core退出0。仅证明该失败响应与正常header接缝，不代表XUI产品链或所有transform全矩阵。
 
-## 唯一未来 Worker 的完整结果与最小材料
+## 唯一 Worker 的完整结果与最小材料
 
-尚未创建Worker或另开Issue/branch/PR。下一产品区间由SUP明确后，PM仅创建一个独立持久正式Worker，parent=PM15-2222，以本题唯一分支的准确冻结head分配专用detached工作树；不加helper。默认Sol/high never/full，理由是已核合同/核心接缝和成熟公开投影有界；实际难点由PM按DELIVERY判断，不先重建角色。
+SUP3738 已明确本任在资源可行后创建唯一正式 Worker，不另等冻结批准。唯一 Worker 标识 `W15-2222`，parent=`PM15-2222`，沿原 Issue2222 与本任务；assigned `/work/xui/.worktrees/w15-vless-header-custom-2222`，从本次发布合同的精确 head 分配 detached，返回连续提交，不另建产品 Issue/branch/PR，不加helper。默认 Sol/high never/full，理由是完整合同/Core 接缝与既有公开投影已核，普通实现有界；配置和实际首 turn/list 由原创建 result 取证，不能由分配目录推定已启动。
 
 结果是最小native分派/必要验证与用户说明、正常源/原Blob/ZIP接线，以及可重建运行材料的一体交付，不按实现/验证拆Worker。Worker先在公共 `ExportXrayClientJSON` seam取得RED→GREEN，再用本人不同RAW/TLS、两Client与新DB/key/载荷完成正常用户链。原值支持包含packet/random/capture/reuse和非metadata transform；errors-only metadata合法正例与握手递归metadata精准负例一起证明。涉及原守卫、source/current限制、raw/Base64、零partial只做直接受影响检查，不全量重跑旧accepted矩阵。
 
@@ -113,9 +113,9 @@ active input-v2 SHA256 `e1a7c0b08f28adb9c076df017fd0c5d2e6e852f286eeba14ba363338
 
 最低检查为改动公共seam和现export相关Go包；修改到的Dialog组件检查、TypeScript与正常SPA/Controller构建；同一source/binary正常运行。通过后不无变化重复扩大测试或旧矩阵。
 
-## 下一产品区间的精确路径与文档 owner
+## 当前授权的精确路径与文档 owner
 
-以下是供SUP一次明确后授给唯一Worker的最小allowlist，本段不写这些产品/材料路径：
+以下最小 allowlist 已由 SUP3738 逐项核定，唯一 Worker 仅在这些路径实现本结果，不要求全改：
 
 | 唯一Worker路径 | 作用 |
 |---|---|
@@ -127,9 +127,9 @@ active input-v2 SHA256 `e1a7c0b08f28adb9c076df017fd0c5d2e6e852f286eeba14ba363338
 
 不必改全清单；未列的新必要路径先给具体原因沿PM→SUP核。F01/endpoints、store/HTTP/root/provider、Compiler/Node/Agent/部署、migrations/go.mod/go.sum、Web其余生产路径、旧proof源码/fixtures、共享Reference、PRODUCT/CONFIG_FIELDS均只读。无业务代码/fallback/兼容删除授权。
 
-PM单写同唯一未来产品PR的必要文档建议路径：PM15 README/PLAN/REFERENCE_NOTES/本任务与static-links/xray-client-json/all-clients-export；PM16 README/WEB中本导出说明；PM09 README/node-health-probe中本既有consumer能力说明；core STATUS/ARCHITECTURE/REFERENCES；catalog API_COMMANDS、reference_manifest的本题Xray/3x单元及下面精确行。未受影响不改，不新开配套docs PR。**这些共享路径目前尚无本段写权限，须由SUP在下一产品区间明确；当前仅冻结建议。**
+PM 单写同唯一产品 PR 的必要文档路径已由 SUP3738 明确：PM15 README/PLAN/REFERENCE_NOTES/本任务与static-links/xray-client-json/all-clients-export；PM16 README/WEB中本导出说明；PM09 README/node-health-probe中本既有consumer能力说明；core STATUS/ARCHITECTURE/REFERENCES；catalog API_COMMANDS、reference_manifest的本题Xray/3x单元及下面精确行。共享文档实际写前 fresh 核单写者和 GITHUB 取版，未受影响不改，不新开配套 docs PR，不提前写支持已交付；本任仍不合并或最终验收。
 
-| catalog行 | 下一产品PR建议字段；其余不改 |
+| catalog行 | SUP3738已核定字段；其余不改 |
 |---|---|
 | C24-F06 | input/output/debug_event/test/paths/active_worker_task/responsibility/state_contract：原值header-custom native、metadata准确边界与本题实际验证 |
 | C24-F09 | output/test/active_worker_task/state_contract：原一次准备、当前限制与完整artifact |
@@ -140,7 +140,9 @@ CSV/FUNCTION_CONTRACTS相应字段同文更新，function_id/pm/owner/kind/point
 
 ## 新资源与单写安排
 
-首段只使用本人新 `.local`，Core-only两场进程均已结束；无外部主机或旧runtime写权。未来正常证明使用**新的本题隔离Node命名空间**，优先在用户持续授权10.1.2.3上新建专用Node容器/FHS/Agent/Core/DB/UDS，采用既有正常Node材料；不重用、克隆数据或接管pm04-2218-qual-a/b、五旧容器或daemon-hostroot-VM22-DD。不改宿主canonical Agent/Core/SSH文件、不映射host-root/systemd控制；10.1.2.22与正常A/B保持原保全。本安排是正常测试技术准备，不新增用户业务来源或假Node/provider。
+首冻结 Core-only 进程全部结束，原失败与控制原件保持。PM3739 已在持续授权的10.1.2.3建立本题新 Debian12 namespace `xui-pm15-2222-worker-node`；独立 PID/network/mount/cgroup、bridge，仅发布 `10.1.2.3:43921→22`，Memory/MemorySwap均512MiB，无 host-root、Docker socket或宿主systemd挂载。严格新SSH key/known_hosts、真实 PID1/systemd manager和固定官方Core的受控启动/退出已核；Agent初始化、正常Controller/SSH-Agent-Core应用及完整用户链尚待 Worker 首次实际结果。资源可行性与控制原件在 PM `.local/header-custom/pm3739-resource/`，不把基础检查当产品成功。
+
+本题新 namespace 的 FHS/Agent/Core/DB/UDS 由明确 writer 管理；不重用、克隆数据或接管pm04-2218-qual-a/b、五旧宿主容器或daemon-hostroot-VM22-DD。不改宿主canonical Agent/Core/SSH文件，10.1.2.22与正常A/B原位保全。唯一Worker只获得其新namespace的provider/访问材料；PM独立场在其控制交回后另建新namespace，本题串行、各namespace至多一场normal。资源技术准备不新增产品配置来源或假Node/provider。
 
 | 对象 | 唯一owner/写入者与退出条件 |
 |---|---|
@@ -150,16 +152,24 @@ CSV/FUNCTION_CONTRACTS相应字段同文更新，function_id/pm/owner/kind/point
 | 本地构建、Controller、浏览器、DB/key/input/expected及原件 | 分别只在Worker/PM assigned新 `.local/header-custom/`，本Role单写；不得读改另一方未提交diff/独立oracle。单场新Node预算512MiB/2GiB磁盘、本地顺序构建约3GiB RAM/4GiB磁盘为初始准备界，fresh不足或准备显著增长立即报精确依赖，不停正常服务挤空间 |
 | 收尾 | 只停止本题明确PID/容器/端口；保完整原件与DB/key/成功失败source，核无监听/控制请求/unknown写入及旧保护对象未变。正常Agent/Core保全与本题临时退出分别取证；不清理旧树/refs/bundles或原件 |
 
-本段未连接该主机或创建容器，不把计划当resource-ready。未来PM承担资源fresh核对、实际单写权交接及最小必要准备；若既有环境不能支持这个隔离路径，先交首反证，由原任务改最小方案，不让Worker默借旧host-root或过期154.36.144.141。普通资源技术授权已足够，不重复询问用户许可。
+原候选名称/端口的首次 fresh 可行性已有原件；实际执行前仍核当前 owner/名称/端口及控制交回。PM承担 host 协调和必要准备，Worker取得明确新namespace后才独占其场；若材料或运行准备超出有限适配，给首反证沿原链处理，不能默借旧host-root、旧qualified数据或过期154.36.144.141。普通资源授权已足够，不重复请用户许可。
 
 ## 原件、保全与首冻结的完成边界
 
-本段只有本人新 `.local/header-custom/`，自行持有新 binary/配置/载荷/进程记录；无 VM、SSH、旧 DB/key 或共享现场。r2 初次 marker bind 的 EADDRINUSE 与随后 `final-port-observation.json` 的无监听/连接、fresh bind=true 分开保留，不回填初记录。全部 Core 实际退出0，marker关闭。来源/实验入口见 `first-counterevidence.md`、`reference-verification.json`、`r2/seam-results.json`、`r2/control-return.json`。
+原首冻结只使用本人新 `.local/header-custom/`，当时无 VM/SSH/旧 DB-key 或共享现场操作。r2 初次 marker bind 的 EADDRINUSE 与最终端口原件分开保留，不回填。原release-fresh-control已准确计首失败r1两个、r2八个、errors-only一个，共11个运行Core均退出0，marker关闭；此前九个计数只涵盖后两组。首反证、来源、r2与errors-only结论仍只证明各自 Core 接缝，本任不重跑或冒本人执行。
 
 旧资源唯一限制取 `/work/xui/.worktrees/pm04-binding-patch-2218/.local/binding-patch/pm3712-closeout/resource-handover.md`。原 #2218/#2220/PR2221 accepted 链不唤醒；#1403 原 interactive 正文未 Submit 不重发；全部指定树/refs/bundles/DB-key-seal/input/expected、218/219五容器与 daemon-hostroot-VM22-DD、原 A/B/marker/normal Agent-Core原址保全。154.36.144.141 已过期不接触。后续实际共享现场仍须 fresh 核 owner/单写者，既有 .3/.22 正常技术授权不重复请示。
 
-本次首冻结覆盖上述合同、生产链、精确矩阵、未来Worker结果/材料接口、PM独立输入与验证、建议allowlist/catalog字段和资源单写安排。未来runner、外部隔离Node/resource-ready及正常用户链均未发生，归后续同任务区间；SUP核冻结后才明确下一实际执行区间与共享路径，不把本候选计划当派工许可。
+完整首冻结已由SUP3738核定，本任实际换绑/前任归档均已取证；实现、可运行材料、首轮独立正常验证、唯一产品PR/merge/main与最终生命周期尚未完成，完整能力不delivered/accept。本任只到上方三字段结束条件，随后交稳定SUP落实下一有限接续，不因准备/Worker启动扩段。
 
-本任结束条件将在完整checkpoint与原件提交时满足。原“将首反证落成冻结”的连续性理由到点失效：当前没有Worker、运行/控制请求或必须保持本会话的内存状态，完整来源/支持边界和PM独立材料均可按immutable版本接手；下一段包含新的正常Node资源准备、材料实际可运行性与后续唯一Worker管理负担。本人建议由SUP安排唯一同任务PM继任，先核本冻结与新隔离资源的真实可用/单写者，再在明确产品区间内创建唯一Worker；不得因换任重建Issue/实现分支或改PM独立输入/expected。并非已经发生职责偏移，也不以时长或压缩次数自动换任；本任不沿旧续任理由进入该新段。
+## W15-2222 执行单元
 
-具体request-handoff/result、执行权交回及直属接续动作在本人 `.local/header-custom/pm-first-freeze/` 与原消息箱保留；以实际回执为准，不预写继任已创建、已接手或本PM已归档。完整能力未交付，不delivered/accept。
+唯一创建请求/结果由 PM 保存在 assigned `.local/header-custom/worker/worker-request.json` / `worker-result.json`；精确分配 head、原生 thread/首turn/模型/列表以实际回执为准。Worker从其 assigned 读本任务作为 route，依 docs/README→USER_REQUIREMENTS→DELIVERY，再取本任务明确的完整共享spec、生产provider-consumer与固定Reference；不递归PM交接或旧proof。此前PM首冻结与Ilex私有原件不得读取，公共合同/metadata已决取本Task及SUP3734/3738，公有固定Core可用PM交给Worker的独立缓存。
+
+资源provider和原访问key/known_hosts只在Worker自己的 `.local/header-custom/resource/`。新namespace只有该Worker一个writer，host协调仍PM；Worker不使用宿主SSH配置/key、Docker控制或旧namespace，不读PM独立场。普通资源写入、正常准备和运行只限该provider指定新namespace/root及本题端口；不能触碰`/opt/xui-pm15-2222-preflight`的PM资源原件。正常Agent仍唯一canonical config/UDS和真实system manager，不用proot/service bridge/mock。Worker在首次真实集成 checkpoint 后继续原完整结果，无需等普通ack。
+
+Worker本任覆盖一个完整结果：公共F06 seam RED→GREEN、完整原值native/精确unsupported、原consumer接线、精确私有schema与最小runnable材料、自己预封不同RAW/TLS两Client/有限A-B/两向载荷的首次完整正常链及控制交回。结束条件为完整不可变提交/材料/原请求结果/控制/限制交PM，合同完成才delivered并自然final；或首重要源码/资源/合同反证，沿原PM交回，不用自然final或局部PASS冒完整结果。metadata/source冲突、需解释器/符号执行/新业务来源、额外路径/业务删除/保全、预算或材料显著增长、多轮返修/上下文不可靠均提前复议并按DELIVERY交接。实现、材料和运行不拆另一Worker，不建PR/merge/accept或联系SUP。
+
+### W15-2222 实际交付记录
+
+由该Worker在本小节记录实际读源/采用、公共seam及正常链结果、连续commit、原件入口、失败与控制交回。PM冻结合同、支持矩阵和独立oracle保持；未有结果时不预填成功。

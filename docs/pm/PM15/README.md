@@ -2,9 +2,9 @@
 
 ## 当前唯一任务：VLESS 单 TCP header-custom #2222
 
-Integrating PM15-2222，直属稳定 SUPERVISOR，唯一产品分支 `codex/pm15-vless-header-custom-2222`。完整目标、当前有限区间、SUP3734 的 metadata 原值导出边界、首反证和接续点只取 [本题任务](workers/vless-tcp-header-custom-native.md)，原派遣与回执入口在该任务。当前尚无 Worker、产品实现或 PR；本段只完成完整首冻结或新的重要反证，不进入实施。
+Integrating PM15-2222，直属稳定 SUPERVISOR，唯一产品分支 `codex/pm15-vless-header-custom-2222`。完整目标、本任区间、SUP3734 metadata 边界与 SUP3738 已核实施路径只取 [本题任务](workers/vless-tcp-header-custom-native.md)。完整首冻结81b9e08a已核为实施依据；同任务继任PM3739已实际接手，完成本题新隔离Node的资源准备后创建管理唯一正式Worker W15-2222，继而审首次完整结果并独立正常验证，或以首重要反证到界交SUP。尚无产品实现或PR，不将准备/启动当交付；本任不合并或最终验收归档。
 
-正常 Save→同 DB/key 新 Controller/browser 回读→完整 Compile→显式 Push→Clients 原 Blob→固定官方 Core 双向消费是最终用户结果；Core-only rich 双向/两种错 header/恢复和端点 metadata 反证仅为前置接缝事实。clients/servers 递归端点 metadata 本次精准 unsupported；其他可消费 transform 保留，errors-only 合法 metadata 不由该反证拒绝。完整支持矩阵与运行材料取同一任务，不在本入口复制。
+正常 Save→同 DB/key 新 Controller/browser 回读→完整 Compile→显式 Push→Clients 原 Blob→固定官方 Core 双向消费是最终用户结果；首冻结Core-only及本任新namespace的SSH/systemd/Core资源检查均只证明各自前置。clients/servers递归端点metadata本次精准unsupported，其他可消费transform及errors-only合法metadata保持。完整支持矩阵、Worker实现/材料合同和PM不同封存输入的独立验证只取同一任务。
 
 已有 VLESS TCP Sudoku、HY2 Sudoku/GECKO、VLESS encryption、raw/Base64/native/ZIP 的有效合同和原件仍沿原路径。#2218 accepted 链不唤醒；#1403 原未 Submit 不重发，指定树/refs/DB-key/input/expected和正常 A/B/Agent/Core保全入口取本题任务。未来共享现场必须 fresh 核实际单写者；原到期资源或旧任许可不恢复。
 
