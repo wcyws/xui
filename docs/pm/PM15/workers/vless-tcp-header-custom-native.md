@@ -2,13 +2,13 @@
 
 ## 当前结果与唯一接续
 
-唯一 integrating `PM15-2222`，直属稳定 `SUPERVISOR`，assigned `/work/xui/.worktrees/pm15-vless-header-custom-2222`，唯一分支 `codex/pm15-vless-header-custom-2222`，产品基线 `0e390dc9e2ea5d529d919fdbfead40383f452f22`。完整首冻结原版为 `81b9e08a005b5f688e42d4b19ee438b914b78d5f`；SUP3738 已核其为实施依据，metadata 边界仍取 SUP3734。当前同任务继任 PM3739 已完成本人 READY 独审、fresh 交权核验与换绑，资源准备后在下述原 allowlist 内创建唯一正式 Worker；尚无产品实现或 PR。
+唯一 integrating `PM15-2222`，直属稳定 `SUPERVISOR`，assigned `/work/xui/.worktrees/pm15-vless-header-custom-2222`，唯一分支 `codex/pm15-vless-header-custom-2222`，产品基线 `0e390dc9e2ea5d529d919fdbfead40383f452f22`。完整首冻结原版 `81b9e08a005b5f688e42d4b19ee438b914b78d5f` 保持；SUP3734/3738及3748有限常量边界已决。当前PM3739已实际接手并完成资源准备，唯一正式W15-2222已沿3749实际换绑为01a1ab2d。1490b0a3首F06集成及PM独立导出/HTTP导出包检查已通过；现收到最终1b48fd72和Worker RAW/TLS正常材料/控制交回，PM验收未完成。材料与原封Ilex独立校验接口、transport不相容，当前pm3748区间按首重要材料反证到界，交稳定SUP落实同任务接续；尚无产品PR/merge或PM独立正常链。
 
-原始指派/首冻结创建回执取 `/work/xui/.local/supervisor-header-custom-native-20261105/{pm-assignment.md,capability-decision.md,pm-request.json,pm-result.json}` 及 [Issue #2222](https://github.com/wcyws/xui/issues/2222)。本任三字段唯一取同包 `pm3738-next-interval.json`，授权/精确路径取 `sup3738-decision.md`，本任实际启动/独审/换绑取 `pm3739-request.json`、`pm3739-result.json`、`pm3739-review.md`、`pm3739-native/finish-handoff-result.json`。实际 root 自有环境、独立持久非 fork、Sol/max、never/full；首冻结原件原址保留，不交 Worker 读取，Worker只消费本任务的公开合同与固定 Reference。
+原始指派/首冻结创建回执取 `/work/xui/.local/supervisor-header-custom-native-20261105/{pm-assignment.md,capability-decision.md,pm-request.json,pm-result.json}` 及 [Issue #2222](https://github.com/wcyws/xui/issues/2222)。当前本任三字段唯一取同包 `pm3748-next-interval.json`；授权/精确路径取 `sup3738-decision.md`，常量及实际测长边界取 `sup3748-decision.md`，首集成SUP独核取 `sup3756-first-integration-review.md`。原pm3738区间已到界；本PM实际启动/独审/换绑仍取原 `pm3739-request.json`、`pm3739-result.json`、`pm3739-review.md`、`pm3739-native/finish-handoff-result.json`，不作为未来新turn的release。本任实际root自有、独立持久非fork、Sol/max、never/full；首冻结与Ilex原件原址保留、不交Worker读取，Worker只消费本Task公开合同与固定Reference。
 
 ## 完整用户目标与既有合同
 
-管理员为既有合法 VLESS 入站设置单 TCP header-custom，原 FinalMask 控件 Submit、正常 Save X、同 DB/key 新 Controller/browser 完整回读、完整 Compile、显式 Push，随后正常 Clients 获得同源完整原生 JSON；固定官方 Xray `26.7.28/5ca6f4b7` 直接运行原下载 Blob，真实双向载荷、错误 header 拒绝与恢复原文件成立。applied X 与仅 Save Y、同次 ZIP 原字节、原资格与零 partial 均保持。完整目标还包括必要实现/接线/最小可运行材料、PM 不同输入独立验证、唯一产品 PR/merge/main、Worker/PM 与资源生命周期；目前均未完成。
+管理员为既有合法 VLESS 入站设置单 TCP header-custom，原 FinalMask 控件 Submit、正常 Save X、同 DB/key 新 Controller/browser 完整回读、完整 Compile、显式 Push，随后正常 Clients 获得同源完整原生 JSON；固定官方 Xray `26.7.28/5ca6f4b7` 直接运行原下载 Blob，真实双向载荷、错误 header 拒绝与恢复原文件成立。applied X 与仅 Save Y、同次 ZIP 原字节、原资格与零 partial 均保持。完整目标还包括必要实现/接线/最小可运行材料、PM 不同输入独立验证、唯一产品 PR/merge/main、Worker/PM 与资源生命周期；完整目标尚未完成。
 
 完整共享行为分别取 [static-links](static-links.md)、[xray-client-json](xray-client-json.md)、[vless-transport-links](vless-transport-links.md)、[vless-encryption-export](vless-encryption-export.md)、[all-clients-export](all-clients-export.md)。同类现有实现与语义边界只读 [vless-tcp-sudoku-native](vless-tcp-sudoku-native.md) 的输入输出/精确支持/最小材料合同；不重跑其 accepted 正常链、不恢复旧 Role 或输入。
 
@@ -47,7 +47,7 @@
 1. `InboundFinalMaskEditor` / `InboundFinalMaskLists` / `finalMaskFields.ts` 提交原 local 完整 settings，`XrayPage.editGroup` → 原 Save/`patchDraft` → `drafts.PatchService.PatchDraft` → 原 repository 保存完整组。settings 使用 lossless JSON，类型编辑不重建 settings；`RenderFinalMask` 只验证既有类型/transport/QUIC边界并深拷贝原 settings，不解释客户端握手。
 2. `PreviewService.CompileFrozen` 同 caller 短事务冻结 Draft/Bindings/完整 Clients，随后 `BuildNodeIR` → `CompileNode` / `compileInbound` → `RenderFinalMask`，raw patch 后 final JSON/maps与完整 Frozen 同次返回。applied 则是 `ReadAppliedExportSource` 的原 LastApplied 指针/GetRevision；不编当前 Draft，不初始化或写新版本。两者都不是 UI 缓冲或服务端私钥的另一来源。
 3. `BuildController` 用同 DB/repos/共享 SSH 构造一个 export Service，同时注入单项及 all-clients。F09 只一次 F01；F01 读当前 Client、完整 Binding、B eligibility、A policy及可选观察，再从所选 final tag/stat/member取历史认证、同 Frozen.Draft取明确 hostname_binding 地址/SNI。当前身份仅作变化提示；known blocked 不能由 native提升，unknown保原事实。
-4. F06 已有 Sudoku/GECKO native 分派，其余调用 F04。当前 header-custom 落入 `RenderVLESS` 的 finalmask拒绝，是本题缺口。新同类分派直接复用 `vlessProtocolParameters`、`vlessClientQuery`、`xrayClientParameters`、`encodeXrayClient`；这些 private helper已保 encryption/transport/TLS/REALITY/flow全部原守卫。不先伪造无mask的 PreparedEndpoint、不清unsupported或业务blocked、不从raw URI绕回JSON。
+4. 基线0e390的F06已有Sudoku/GECKO native分派，其余调用F04，header-custom落入 `RenderVLESS` 的finalmask拒绝。1490已增加本题同类分派，直接复用 `vlessProtocolParameters`、`vlessClientQuery`、`xrayClientParameters`、`encodeXrayClient`；这些private helper保留encryption/transport/TLS/REALITY/flow原守卫，不伪造无mask的PreparedEndpoint、不清unsupported或业务blocked、不从raw URI绕回JSON。
 5. 原 HTTP adapter/common envelope → `SubscriptionExportDialog` 的同次完整 artifact preview/Blob，下载零第二POST。F07 按序逐Client原F09一次，只在每项都有artifact时用标准ZIP写该次原content字节；任一缺artifact整ZIP null，mandatory保原cause零整体结果。`productionProbeSource`也直接取原artifact而不要求URI；本题不改其调度/GET或声称新的监测亲验。
 
 本链读取实际 catalog 源与 MD 镜像，12个相关行中116个已镜像字段同文；C16两行4个导航字段只在CSV存在，作为source-only导航，不虚报成语义差异。原调用边与永久PM15/PM06/PM16等owner不变；内部新private函数不是新Function。
