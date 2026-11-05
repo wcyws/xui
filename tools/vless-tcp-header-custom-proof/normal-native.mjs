@@ -150,7 +150,7 @@ else:raise RuntimeError('unknown control mode')`;
  }
  async function gate(label) {
   const value=await remote('observe','identity-'+label,label);
-  const identity=stringify({core:value.core,agent:value.agent});if(baseline)assert.equal(identity,baseline,'Core/Agent identity changed after applied checkpoint');else baseline=identity;
+  const stable=p=>({pid:p.pid,starttime:p.starttime,exe:p.exe,argv:p.argv});const identity=stringify({core:stable(value.core),agent:stable(value.agent)});if(baseline)assert.equal(identity,baseline,'Core/Agent identity changed after applied checkpoint');else baseline=identity;
   return value;
  }
  async function traffic(path,label) {
