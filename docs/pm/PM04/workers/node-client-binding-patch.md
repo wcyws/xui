@@ -1,24 +1,22 @@
 # 单节点既有 Client Binding 独立局部编辑 #2218
 
-> 当前（2026-11-05）：同原DB/key的一遍剩余正常链已真实完成并由PM亲审；新B一次+A五次明确Push均applied，五次局部Save/同库新PID-browser六字段、两P0/另一身份-Node/SQL500恢复及正常F11-F12有原件。完整#2218未delivered/accepted，尚缺PM不同输入亲跑、正式Review/merge/W验收。PM已按本任到界登记同Task交接3658，只出版/交权，不扩段或重跑。
+> 当前（2026-11-05）：原W新B一次/A五次有效正常成果保持；PM3658已完成Cobalt封存/原未跑库独立核实、自构建以及双Node初始全14 Compile/明确Push-applied和3个RAW正向。随后本人新TLS pin输入编码使HY2官方client启动失败，未进入认证或Binding局部Save。本任重复载体适配已触发同Task交回3667，完整#2218未delivered/accepted；不再修改输入或重跑，稳定SUP落实下一有限验收/修正或唯一PM继任。
 
-## 正常剩余链真实结果与PM接续（2026-11-05）
+## PM3658 独立正常来源首结果与接续（2026-11-05）
 
-稳定PM04-2218当前root `01a1a984-e467-7ac0-a5a1-885546c7efe9`，parent稳定SUPERVISOR，原assigned/branch/Sol-max never/full保持；本PM原接任/旧rootPM归档与更早403分别实读。唯一W04-binding-patch-2218/#2220已依原3646本人换绑为root `01a1a999-33ee-7c92-b2c7-0024409f8316`，parent PM04-2218，原assigned/Sol-high never/full，源码仍4a93、文档纯同步b3e4c791/所读710e2f62。旧rootW归档独立读回后才handle3646；W本轮3654/3655交回，latest completed/error=null/notLoaded、queue空、paused0/handoffnull，未delivered/accepted，不重建或唤醒归档旧任。
+稳定PM04-2218已沿原pm3658-result实际换绑root `01a1a9ce-7159-7ae0-90f7-943cd5e38406`，首turn/Sol-max never-full/assigned/唯一branch和原40路径保持，原PM最新completed/null并精确归档；唯一W `01a1a999-33ee-7c92-b2c7-0024409f8316` 仍completed/null、未accepted，控制归稳定PM，无新Worker或本轮W业务。实际启动/换绑与私有来源取assigned `.local/binding-patch/pm3658-independent/` 原件；完整当前结果及控制只取共享根 `/work/xui/.local/supervisor-root-binding-20261105/pm3658-first-normal-result-and-return.md` 与安全JSON `pm3658-first-normal-result.json`。
 
-新B Task `37d56c0f0e5d056debefbf0f1a64e154` / revision `3875e22dad05cd5c787f7adade45182d` 仅一次succeeded/applied，两身份RAW200。其后原W在A应用前检测缺bus并交回；PM确认同题A namespace与B同缺socket/包/units/GetUnit后，一次最小安装启动bus，原Agent/Core/SSH/DB-WAL-SHM/owner/IPC/marker八组前后保全且连接已关，原Agent生产Core读取通过。没有为修环境重启Agent/Core/marker、重建环境或seed/policy资格门；新W按新窗口仅从A接续。A initial/disable/reenable/raw_only/empty五次Task均真实succeeded/applied/100及完整六阶段fullreceipt、central/native同revision，最终A为`c08f06d74681c37bf8af1eaf6a6ef5ac`。B未第二Push，旧failed Task `c7c404e2597c3df89c730269022b16d6` 原件精确保留；原顶层normal历史1/exit1、新B接续1/exit1与本次A接续1/exit0分开，不把退出码当产品结论。
+本人只读核原Cobalt四封存、七份完整14字段literal与原准备库27表/60schema/逐cell typeof/BLOB全等，原Task/revision/trust/观察/sync为空，原正常链确实未跑。当前新载体另封canonical管理端点/API、自己新DB-key/TLS、既有marker及四个人工贡献/新mapped行，原PM业务身份/typed配置/关联/策略和原封存保持；人工基线明确不冒正常贡献，不从Node aggregate反推历史，不借W oracle/key或154。原PM自己的Task基础设施key仅供正常SSH，原owner/inode/Agent/marker不重建。
 
-五个局部Save单字段、遗漏字段/CreatedAt/原有序重复数组与独立输入保持，五次同DB/key新Controller PID/browser完整六字段回读成立。原legacy整Save/Compile阻断与后续repair保false仅Save/Compile准确，reenable才原明确Push；旧driver未执行的额外repair Push及原W理解偏差原件保留，没有改封存或产品。六份本次完整14字段Compile及五份Push Frozen按真实HTTP RawMessage载体投影逐值核对，含全部maps/trace/metadata/嵌套值；B other-final完整不变。28个官方26.7.28实际RAW/HY2正负连接与各阶段实际Compiled成员相符，另一身份/Node保持。真AFTER UPDATE SQL500/no data/SQLite1811、整行及client副写全库回滚、页面保输入和显式恢复、非法/missing后链均有原件。
+本任一次材料解析失败（旧history_setup一维与当前二维载体）和首正常Compile的API数值投影遗漏均原址保留。后者两差异只在config/json API入站port；本人依据运行前声明的canonical APIAddress、input.api_port与原literal int(port)另封预期补正，不从产品输出造期望。随后同DB/key唯一接续，无重做seed/trust/Draft保存，A/B完整14与全部maps/trace/metadata相符；两Task均完整六阶段succeeded/applied/100、SSH0、官方26.7.28 digest、中心/native/SQL同revision：A `1177f5bb53a0d1fd02aa5eea6bc7eb38` / `5537529b9e7e67fbeb71c71651fce110`，B `e0806d7233ca2c87eb8077b198adc33e` / `dab77d2f3df757ff796bb07e83cc3dd0`。
 
-PM独立只读核原物理DB全部27表/60schema/values/每cell typeof/BLOB与终态全等，无排表；13表实际差量按原Save/Push/正常后台归因，原身份/独立A-B/credential/trust与旧Task/revision/history保持。14份实际持久source快照重放原F11方向算法，精确得到17条新正贡献，四对水位和两Client lifetime/cycle新增均与history逐方向相等，原manual/seed不冒正常贡献、未入账尾段不冒已入账。F12本次快照保19记录成功、2个A应用前source/unavailable错误及3个观察时sync/recorded_at=null，不把pending推complete或以后成功覆盖原错；最终目标A empty真实not_applicable/enforcement=null，目标B及另一身份A/B applicable/complete，中间目标A完整成功回执保留。Compile的reenable窗仅实际poll/F12结束及observation/history/sequence四表写，其余五窗全库相同，纯Compile与后台分列。
+实际P0仅B两身份+A控制身份共3个RAW client启动/监听、curl200和完整marker body。首A HY2 client在TLS build报encoding/hex invalid byte；本人新tls_leaf_pin是自己cert DER摘要的Base64，固定官方5ca6f4b7的TLSConfig/Build实际要求hex string并解成32 bytes。这是PM新输入编码错误，不是HY2认证拒绝、Binding故障或生产Node/Compiler修复证据。未执行局部PATCH、legacy assign、false保存/同DB-key新PID-browser Binding回读、repair/reenable/raw_only/empty或SQL失败链；正常poll保留但F11/F12实际差量尚未完整亲审，不报整normal PASS。
 
-完整公开结论/实际Task清单、边界与唯一后续入口取共享根 `/work/xui/.local/supervisor-root-binding-20261105/pm3648-normal-real-result.md`；SUP不读W私料。两份PM亲审明细为同根pm3648-A-behavior-review.json与pm3648-A-SQL-F11-F12-review.json，原bus/新B和模型/换绑/归档/publication原件亦在该唯一根按具体问题定位。PM一次Frozen byte/HTTP对象reader误比及W一次null-enforcement索引错误都保原并据实际wire修正，没有把它们冒作产品故障、缩减字段或改预期。
+本轮local Controller/browser/official clients/forwards和SSH已结束，四端口43500/43511/43512/43513无监听，同DB无queued/running Task；原owner/inode/四canonical hashes相同。当前A/B已是本次上述PM revision，不再将W旧c08/3875称为current。新mapped行/人工准备、实际正常计量及已收B、A新TLS根/全部新旧DB-key/input-expected/seals/失败原件保原；不raw rollback、清账或重复成功Push凑旧scene。A/B/marker由稳定PM单写，原W成功Task/revision/全部正常及失败材料仍按版本直接复用，未重跑其成功链。
 
-现场本次local Controller/browser/clients/forwards/SSH结束，四端口无监听，finally的原owner/inode/canonical hashes前后相同；远端A最终/B原applied、Agent/Core/marker及历史保留。A/B/marker与新旧Push/F12现在由PM04-2218单写保管，W不再业务或第二run。原403、旧失败/准备/正常6等材料和全部原件/钥料/封存/refs/bundles保持，不因后来成功改写。
+本任前次有限续任的“下一重要失败即失效、不重复修正”已触发；连续性收益止于独立来源与初始双Node应用，现无在途写入或只能本人持有的判断。授权/owner/原件和已验未验仍可准确交清，但准备和载体判断已反复，下一修pin/扩验证无充分续任依据，故已登记auto3667，只准确出版/交权，由稳定SUP沿原创建权落实唯一同Task接续。下一从自己cert和固定Core输入合同另封最小hex pin（保Base64失败版），复用同原DB/key/当前applied，从A初始P0未完处接续；不重做已成功B/A Push、seed/trust/Draft，不要求W读PM私料。普通新输入/资源操作仍自主，不加用户审批。
 
-SUP3648的本任区间已到一遍A剩余链真实结果并完成source亲审；本任连续性收益到此闭合。当前授权/原合同/owner/模型/版本和已证未证清楚，足以出版交清，但上下文已横跨两层继任、W未执行偏差、bus环境和完整DTO/全库/F11-F12多轮判断；下一尚未亲读的PM独立Cobalt来源/旧prepared资源接法属于新的独立判断，继续无充分连续收益，不因目标未完滚动扩段。PM已登记auto3658，仅闭合当前Task/current出版与对应turn执行权交回；稳定SUP按原创建权落实唯一同Task root PM继任、独审理解、沿唯一原result实际finish，真实binding/旧archive分别取证。原W01a1a999保持，不新Task/产品branch/Worker业务槽。唯一request/result由SUP记录在同根，尚未实际换绑不得先称新PM已接手。
-
-完整未完仍由原PM目标承担：PM自己的不同封存输入/DB-key/自构建亲跑、必要完整产品/current/catalog/API/Reference收口、唯一产品PR/正式独立Review/返修合并同步、W验收及资源生命周期。下一PM从本包已证结果/PM独立来源进入，不重做成功W链，不把W input/oracle/key当PM独立预期，不从输出造期望；普通已供资源/必要技术按current自主，真正冲突沿直属链。40路径/W27+PM13、最高优先直接复用、业务删除先询、154已截止、五旧容器/daemon/hostroot/VM22-DD、Git禁maintenance/gc/prune保持。#1403原待Submit表单不重发，旧#218/#219与所需refs不自动关闭/rebase。下方历史保持原时点，冻结行为合同正文未变。
+原W新B1/A5、五次局部Save/六字段重开、全14/SQL/source/F11/F12及原错误/null的完整有效依据仍取同根 `pm3648-normal-real-result.md`、`pm3648-A-behavior-review.json`、`pm3648-A-SQL-F11-F12-review.json` 和12ef9d05出版回执。原repair误增Push未执行；repair仅Save/Compile保false，reenable才Push。后续完整产品目标仍欠PM局部关键链与剩余正常亲验、必要current/catalog/API/Reference、SUP安排正式Review、唯一PR/PM merge-main/W验收与资源收口；PR-ready不是交付。原#1403未Submit不重发，旧#218/#219与依赖refs、五旧容器/daemon/hostroot/VM22-DD和全部原址原owner保全、Git禁维护/prune保持。
 
 ## PM3606 首normal反证亲审与交回（2026-11-02，历史）
 
