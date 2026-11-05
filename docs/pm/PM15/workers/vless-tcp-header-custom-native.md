@@ -2,9 +2,11 @@
 
 ## 当前结果与唯一接续
 
-唯一 integrating `PM15-2222`，直属稳定 `SUPERVISOR`，assigned `/work/xui/.worktrees/pm15-vless-header-custom-2222`，唯一分支 `codex/pm15-vless-header-custom-2222`，产品基线 `0e390dc9e2ea5d529d919fdbfead40383f452f22`。完整首冻结原版 `81b9e08a005b5f688e42d4b19ee438b914b78d5f` 保持；SUP3734/3738及3748有限常量边界已决。当前PM3739已实际接手并完成资源准备，唯一正式W15-2222已沿3749实际换绑为01a1ab2d。1490b0a3首F06集成及PM独立导出/HTTP导出包检查已通过；现收到最终1b48fd72和Worker RAW/TLS正常材料/控制交回，PM验收未完成。材料与原封Ilex独立校验接口、transport不相容，当前pm3748区间按首重要材料反证到界，交稳定SUP落实同任务接续；尚无产品PR/merge或PM独立正常链。
+唯一 integrating `PM15-2222`，直属稳定 `SUPERVISOR`，assigned `/work/xui/.worktrees/pm15-vless-header-custom-2222`，唯一分支 `codex/pm15-vless-header-custom-2222`，产品基线 `0e390dc9e2ea5d529d919fdbfead40383f452f22`。完整首冻结 `81b9e08a005b5f688e42d4b19ee438b914b78d5f`、SUP3734/3738/3748及原路径保持。唯一W15-2222原1490首集成两Go包独核保持；原normal源2d578353/final1b48的Pine RAW/TLS交付3759仍未验收。材料的native第二键名和Compile transport断言须按SUP3762由同一原Worker有限修正；PM继续完整必要审查并以原封Ilex调用副本独立正常实跑。尚无产品PR/merge或PM独立正常结果。
 
-原始指派/首冻结创建回执取 `/work/xui/.local/supervisor-header-custom-native-20261105/{pm-assignment.md,capability-decision.md,pm-request.json,pm-result.json}` 及 [Issue #2222](https://github.com/wcyws/xui/issues/2222)。当前本任三字段唯一取同包 `pm3748-next-interval.json`；授权/精确路径取 `sup3738-decision.md`，常量及实际测长边界取 `sup3748-decision.md`，首集成SUP独核取 `sup3756-first-integration-review.md`。原pm3738区间已到界；本PM实际启动/独审/换绑仍取原 `pm3739-request.json`、`pm3739-result.json`、`pm3739-review.md`、`pm3739-native/finish-handoff-result.json`，不作为未来新turn的release。本任实际root自有、独立持久非fork、Sol/max、never/full；首冻结与Ilex原件原址保留、不交Worker读取，Worker只消费本Task公开合同与固定Reference。
+本次PM已本人亲读 `pm3762-review.md` READY及最新 `sup3762-decision.md`，fresh核原PM最新自然completed/error-null和完整queue空后，沿唯一 `pm3762-result.json` 实际换绑；换绑及旧PMarchive complete分别取证于同包 `pm3762-native/finish-handoff-receipt.json`。原3bc97270 current纠正保留，原1b48交付已在同分支整合，不以接管或材料通过冒产品验收。当前唯一有限执行区间取同包 `pm3762-execution-interval.json`；原创建request/result及旧三字段保留为创建事实，不再作为并行执行段。
+
+原始指派、SUP3734/3738/3748/3762、原创建/实际回执均在 `/work/xui/.local/supervisor-header-custom-native-20261105/`；产品跟踪为 [Issue #2222](https://github.com/wcyws/xui/issues/2222)。完整用户目标、Worker原件与Ilex私料边界保持；Worker只消费本Task公开合同与固定Reference。PM原独立oracle和所有业务值/载荷不改、不外传；SUP3762明确的一次性私有调用配对由PM本人完成，非材料alias或第二schema。
 
 ## 完整用户目标与既有合同
 
@@ -26,19 +28,19 @@
 - 保留可消费的其他 transform/capture/reuse/random/packet，不缩成 packet-only。errors 是服务端失败响应，客户端不消费；errors-only 合法 metadata 不能由本反证自动拒绝，保持原值并核真实 Build/错误语义。
 - 未知 metadata 名、无效类型及其他无法消费表达按完整固定合同给精确原因。现 PreparedEndpoint 没有客户端真实端点/NAT provider，不新增来源。
 
-## PM3739 当前有限区间与接续（SUP3748）
+## PM3762 当前有限执行区间
 
-原 pm3738 区间已在首重要纯常量 transform 反证到界，SUP3748 独立核定后明确下一段。本人逐字段核原目标、当前单写控制与已验/未验边界，新三字段唯一原文取 SUP 包 `pm3748-next-interval.json`，同文如下：
+本人确认SUP准备独审后的明确续任依据：已亲读原Ilex和完整四材料，当前三处输入配对已由SUP一次明确，继续可直接落实到原材料/原Worker及独立实跑；当前授权、来源、单写者、原件和未验边界清楚，无需重建Role或重复全量hash。此依据只续至下面结束条件，实质越界依赖或上下文反复重建即提前交SUP，不以每项普通明确修正新增审批。
 
 ```json
 {
-  "scope": "沿原#2222、PM15-2222、原Task/branch及唯一W15-2222，在SUP3748有限纯常量校验决定和3734/3738其余冻结不变下，落实原合同精确同步与Worker到界后的有限接续，管理其原生导出/原consumer/最小可运行材料和首次完整正常结果一体交付；随后本人以原封不同Ilex自构建并完成首轮独立正常链验证。",
-  "end_condition": "原Worker首完整一体结果及本人独立正常验证证据已可交清，或出现下一重要资源/合同/材料反证或具体依赖；同时向稳定SUP交原件和下一有限提案，由SUP决定并落实接续。原目标未完不自动扩段，本段不merge/最终accept/archive。",
-  "review_triggers": "有限常量校验需要动态字节仿真/完整Core解释器/符号执行，固定Reference或metadata边界冲突，新关键来源/业务取舍，资源owner/单写者不清或unknown mutation，材料/返修明显增长，拟删业务/改旧保全/重跑2218normal，或上下文反复重建时提前沿原链交回。"
+  "scope": "沿同一PM15-2222/#2222/原Task-branch-assigned和唯一未accepted W15，完成SUP3762明确的材料配对：W修native三键/按来源核transport，PM另封仅stat键名及三token参数/manual_endpoint的Ilex调用副本，完整保留原oracle/业务值/payload；核必要完整交付与实际控制后，在本人独立新隔离场自构建并执行Ilex首轮正常用户链。",
+  "end_condition": "取得并交清Ilex首轮完整正常用户链的实际结果与必要原件，或出现超出SUP3762已决定字段配对的真实业务/来源/资源依赖或明显材料返修增长；向稳定SUP提出下一有限安排并落实接续。普通已授权材料修正连续完成，不逐小项升级审批；本段不产品PR/merge/最终accept/archive。",
+  "review_triggers": "需要改动原Ilex业务值/expected/payload、增加alias或通用兼容/转换机制、泄露PM私料、新关键业务来源或动态bytes解释、3734/3738/3748边界冲突、资源owner/unknown mutation不明、修正明显超出这组配对、拟删业务或触旧保全/重跑2218normal、上下文反复重建时提前交SUP。"
 }
 ```
 
-本次续任的具体连续性收益是本人已对齐最小表达的正常/溢出/恢复原字节与固定错误链，并持有原Worker和资源交回的确切边界，可直接把SUP精确决定写回同一合同。已亲核 xor16/xor32 返回u64及测长literal条件，原六算子提案按SUP补正为八个标量算子的闭合；Core-only/公共RED与未实现未normal分界清楚，Ilex原封不交Worker。只续至本段结束条件；新增动态解释、材料明显增长或反复重建即失效，不能滚动扩段。原首冻结81b9e08a及原pm3739实际接手证据保持，不将准备或接续当完整交付。
+SUP3762仅授权PM本人另封一次调用副本：两身份键名改为stat但值不变且不双键；三runtime token参数逐字取原封token；manual_endpoint由PM派前独立明确并封存。原input-v2/expected/seal-v2/两payload、完整sources/认证/transport/header/政策/DB-key和旧原件保持。此处只说明责任及边界，不暴露私料，不创建通用转换器、alias、fallback或新业务来源。
 
 ## 真实生产 provider-consumer 与复用
 
@@ -108,9 +110,11 @@ SUP3738 已明确本任在资源可行后创建唯一正式 Worker，不另等�
 
 材料新建 `tools/vless-tcp-header-custom-proof/{prepare.go,run.mjs,normal-native.mjs,README.md}`，只取现 `tools/vless-tcp-sudoku-proof/` 的服务/typed-wire、浏览器Save/重开/Compile/Push/同响应Blob-ZIP、真实Core与控制回执函数作必要适配。**原normal脚本和prepare仍硬编码已过期154.36.144.141/旧3451x端口及旧root，不能原样执行或借旧provider。** 新材料必须消费本题明确resource-provider、端口、新namespace与header负控，旧源码/旧输入/expected/run不改。
 
-最小命令接口冻结为 `node tools/vless-tcp-header-custom-proof/run.mjs build INPUT EXPECTED NEW_ROOT PROVIDER` 及 `run INPUT EXPECTED SAME_ROOT PROVIDER`；这是未来Worker必须实现并实际运行的接口，当前尚无该runner。build用本次source正常自构建Controller嵌入SPA、Node CLI/Agent、固定官方Core，封source/binary/input/expected/typedwire；run核同一build，不从产品输出生成expected。无生产diagnostic overlay；仅允许成熟的私有SPA资产嵌入方法，不能把agent/system-manager/mock成功替换成真执行。
+最小命令接口冻结为 `node tools/vless-tcp-header-custom-proof/run.mjs build INPUT EXPECTED NEW_ROOT PROVIDER` 及 `run INPUT EXPECTED SAME_ROOT PROVIDER`；四材料已随原1b48交付，当前按SUP3762修正同一入口；原Pine正常运行仍只绑定2d578353，不声称改后已正常运行。build用本次source正常自构建Controller嵌入SPA、Node CLI/Agent、固定官方Core，封source/binary/input/expected/typedwire；run核同一build，不从产品输出生成expected。无生产diagnostic overlay；仅允许成熟的私有SPA资产嵌入方法，不能把agent/system-manager/mock成功替换成真执行。
 
-证明输入schema为私有 `xui-header-custom-proof/v1`：fixture_id/node_id/node_alias、两个完整literal Client（id/name/email/vless_uuid/hy2_auth/stat）、identity_y、ports、完整sources.x/y typed Document、secret_key_base64、runtime_rule的证书subject/明确非负A-B政策。expected为 `xui-header-custom-oracle/v1`，包含三份完整native（applied X主Client、X第二Client、saved Y）、独立upload/expected-download bytes/hash及明确source/资格/metadata/格式判定。PROVIDER仅是本题测试资源host/SSH端口、受限key/known_hosts路径/hash、隔离namespace/根与控制owner，不是新增产品配置来源。
+证明输入schema为私有 `xui-header-custom-proof/v1`：fixture_id/node_id/node_alias、两个完整literal Client（id/name/email/vless_uuid/hy2_auth/stat）、identity_y、ports、完整sources.x/y typed Document、secret_key_base64、runtime_rule的证书subject/明确非负A-B政策。expected为 `xui-header-custom-oracle/v1`，native严格三键applied_x/zip_x/saved_y，分别是applied X主Client、同次ZIP的X第二Client、saved Y的完整原配置；另含独立upload/expected-download bytes/hash及明确source/资格/metadata/格式判定。PROVIDER仅是本题测试资源host/SSH端口、受限key/known_hosts路径/hash、隔离namespace/根与控制owner，不是新增产品配置来源。
+
+本次有限返修只修材料strict三键入口/ZIP取值和按caller派前封存sources/native核Compile transport及相应参数，README同步。不得加applied_second或其他alias/双schema，不固定raw/tcp，不删断言放宽为任意network；原mask/认证/security/source与原settings完整断言保持。原Pine RAW/TLS和独立WS/TLS均沿同一完整流程，错误transport仍须检测；WS实际正常消费由PM独立场证明，不加全transport网络矩阵。Worker若需校准自身Pine，只能另封将native.applied_second键名改zip_x的副本，三份配置值、其他字段与两payload完全不变，给准确旧→新差异与hash。旧expected/seal/normal不覆盖，不自动重跑旧Pine完整场，PM独立私料不得读取。
 
 Worker交原输入/expected/seal、完整Document/Compile/Frozen、正常HTTP/Task/六阶段真实receipt、单响应preview/原Blob/ZIP每entry、Core版本/argv/PID/日志/载荷、全部成功失败退出和资源控制回执；runner0或语法通过不代替这些原件。缺材料在原未accepted Worker补齐，PM不先accept再独自长期开发材料。
 
@@ -190,17 +194,19 @@ CSV/FUNCTION_CONTRACTS相应字段同文更新，function_id/pm/owner/kind/point
 
 资源provider和原访问key/known_hosts只在Worker自己的 `.local/header-custom/resource/`。原W15声明已交回业务写入及控制，仅余安全通信收尾；原授权记录和失败原件保持，继任准备期只读核启动与原包，未实际换绑和核清当前控制前不写产品或namespace。PM核实际旧turn/release或自然终态及完整queue，依同一原结果交清单写者；新writer只由该唯一继任承接，host协调仍PM。Worker不使用宿主SSH配置/key、Docker控制或旧namespace，不读PM独立场。普通准备/运行只限原provider的新namespace/root/本题端口，不重建资源，不碰`/opt/xui-pm15-2222-preflight`原件。正常Agent仍canonical config/UDS和真实system manager，不用proot/service bridge/mock。首次实际集成checkpoint报告后继续原完整结果，不等普通ack。
 
-### W15-2222 继任本任工作区间
+### W15-2222 本次有限材料返修区间
+
+原完整交付3759保持未accepted；由原thread01a1ab2d继续同Task返修，不新建第二Worker。原正常源和完整结果/控制声明按原版本复用；不将旧声明当永久现场空闲。本次不需namespace写入，材料修正与PM独立新场串行职责保持。
 
 ```json
 {
-  "scope": "作为原W15-2222唯一同任务继任，在原Task完整合同及SUP3748有限纯常量边界下承接0c96c0b7公共RED和原件；本人核全适用来源后，完成F06原生导出/精确unsupported/必要consumer及最小可运行材料一体结果，公开行为覆盖正常与溢出、八个标量算子及测长literal边界，再以本人预先独立封存的不同RAW/TLS两Client、有限A-B、完整literal native和两向载荷，在原新namespace完成首次完整正常用户链及控制交回。",
-  "end_condition": "完整不可变提交、可运行材料、首次完整正常结果及全部成功失败/控制原件交原PM；完整合同完成才delivered并自然final，PM独立验收，Worker不进入产品PR/merge/accept。若出现下一重要资源/源码/合同/材料反证或精确依赖，保全原目标、成果与控制交PM，由PM落实下一有限接续或唯一同任务继任；不以准备、局部PASS或自然final冒完整交付。",
-  "review_triggers": "有限常量校验需动态字节仿真/完整解释器/符号执行，固定Reference或metadata边界冲突、新关键业务来源/额外路径/业务删除/旧保全或accepted链，正常resource owner/单写者不清或unknown mutation，预算/准备材料/返修明显增长、多轮失败恢复或上下文反复重建时立即交原PM；无充分续任依据按DELIVERY原链交接，不重建Task/Role/branch或加helper。"
+  "scope": "同一原未accepted W15-2222在原四材料及Task本人单元内有限修正SUP3762两处材料合同：native严格applied_x/zip_x/saved_y及ZIP取值；Compile按caller封存sources/native实际transport和相应参数作精确断言，保完整mask/认证/security/source。需要时仅另封自身Pine第二native键名结构配对，原配置值/载荷/旧normal不变；不读PM私料、不写namespace或重跑旧正常场。",
+  "end_condition": "交不可变连续修正commit、完整差异/必要行为检查及自身Pine唯一键名配对hash原件，引用原完整交付和当前控制事实，报告原PM独立审查；不创建新Task/Role/产品PR、不accept。超出本次两处有限材料适配的真实依赖或返修明显增长即交原PM落实有限接续。",
+  "review_triggers": "需增加alias/双schema或便利fallback、改Pine配置值/payload/旧原件、读取PM独立私料、额外路径/新业务来源/动态bytes解释、3734/3738/3748固定边界冲突、资源owner/unknown mutation或上下文反复重建时交原PM。"
 }
 ```
 
-实现、材料和运行不拆另一Worker，不建PR/merge/accept或联系SUP。最近已核Sol/high never/full保持；原capacity失败不构成模型升档理由。本段普通有界适配自主推进，真实首次集成checkpoint用于纠偏，不增审批门槛。
+Sol/high never/full保持；原运行错误/成功全部保留。新turn配置和实际首检查由PM取证；普通有界修正自主推进，不等普通ack。
 
 ### W15-2222 实际交付记录
 

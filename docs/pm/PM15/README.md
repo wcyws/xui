@@ -2,7 +2,7 @@
 
 ## 当前唯一任务：VLESS 单 TCP header-custom #2222
 
-Integrating PM15-2222，直属稳定 SUPERVISOR，唯一产品分支 `codex/pm15-vless-header-custom-2222`。完整目标、当前 `pm3748-next-interval.json` 三字段、SUP3734/3738/3748 已决边界与路径只取 [本题任务](workers/vless-tcp-header-custom-native.md)。原首冻结81b9e08a保持；唯一正式Worker W15-2222已实际接管，1490b0a3完成首F06集成及PM独立导出/HTTP导出包检查。现已收到Worker最终1b48fd72与RAW/TLS正常材料及控制交回，尚未验收；PM审查发现材料与原封独立输入不相容，本任按首重要材料反证到界交稳定SUP落实同任务接续。Ilex独立正常链、产品PR/merge与最终验收归档未完成。
+Integrating PM15-2222，直属稳定SUPERVISOR，唯一产品分支 `codex/pm15-vless-header-custom-2222`。完整目标、当前 `pm3762-execution-interval.json`、SUP3734/3738/3748/3762已决边界和路径只取[本题任务](workers/vless-tcp-header-custom-native.md)。同任务PM3762已实际接管，保留3bc current及1490首集成两包独核，原1b48材料/结果已整合但3759仍未accepted。唯一W15补齐严格三native键和source-derived transport断言；PM本人将完成已明确私有调用配对、完整必要审查和Ilex独立首轮正常链。产品PR/merge及最终验收归档未完成，不以接管、hash匹配或材料静态检查代正常结果。
 
 正常 Save→同 DB/key 新 Controller/browser 回读→完整 Compile→显式 Push→Clients 原 Blob→固定官方 Core 双向消费及PM不同封存输入的独立验证是完整用户结果。首冻结Core-only、资源检查、首次F06 GREEN与Worker代表性RAW/TLS原件各保其证明范围；PM独立正常链未完成。clients/servers递归端点metadata精准unsupported，其他可消费transform及errors-only合法metadata保持。完整支持矩阵与实现/材料合同只取同一任务。
 
