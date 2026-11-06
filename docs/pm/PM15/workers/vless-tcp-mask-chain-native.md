@@ -6,13 +6,15 @@
 
 `PM15-2230` 直属稳定 `SUPERVISOR`。assigned `/work/xui/.worktrees/pm15-vless-tcp-mask-chain-2230`，唯一分支 `codex/pm15-vless-tcp-mask-chain-2230`，基线 `d3e2288a36f98b829d1bc2a5e9bd8536f04c5d2f`。独立持久非 fork thread `01a1b015-e31c-70e3-9760-4ee31ad63cdc`，实际首 turn `01a1b015-e365-7133-9385-51354b941d7d`。初始 `gpt-6.1-sol/max`，因为两类叶、provider 与 helper 已明确，首段是有界组合与材料冻结。root 自有 HOME/CODEX_HOME、never/full，无 helper。首次核对 request、result 和实际首输入与附加区间一致，已用 mailbox 报 status。创建和授权原件在 `/work/xui/.local/supervisor-vless-tcp-mask-chain-20261106/` 的 `pm-request.json`、`pm-result.json`、`capability-decision.md`、`path-owner-preparation.json`。
 
-首段冻结提交 `2a3909f4d4f485ba6a3ffb6d8829cc6ed7227605` 由直属 SUP 以消息 3880 接收。本任按 `sup3880-pm2230-continue-once` 续原 thread，Sol/max、never/full，首个实际续任 turn `01a1b02c-9b41-7cc3-b1ab-953e46e07fa1`。区间权威是原授权目录 `sup3880-continuation.md` 和 `sup3880-pm-interval.json`。
+首冻结 `2a3909f4d4f485ba6a3ffb6d8829cc6ed7227605` 由直属 SUP 以消息 3880 接收。`sup3880-pm2230-continue-once` 段在原 thread 启动唯一 Worker 并报首真实集成，实际结果取 `5bcd03d72e3486bcb6308a9e6fec3f8cb7833a42` 与消息 3888。
 
-- `scope` — 原PM15-2230在#2230同thread/Issue/branch续任：依2a3909f4完整冻结先预封不同WS/TLS input/literal expected，核VM23 fresh现场与单writer/保全，发布原Task新版并从该版本启动唯一W15-2230，管理一个完整实现与材料结果，向SUP转交首个真实产品集成checkpoint或实质反证。
-- `end_condition` — Worker首个真实产品集成检查点已有PM核过的目标/真实入口/证据范围/剩余项，或实质反证、精确真实依赖且独立工作穷尽；向直属SUP report checkpoint/decision后由SUP落实下一有限区间或同任务交接。冻结/首集成不是完整产品交付，不提前accept；不机械中断仍在其授权区间内的Worker，保持PM单写协调与必要子链照管。
-- `review_triggers` — 真实合同/源码/资格反证、主线或owner/path冲突、需业务删除或关键产品新裁决、资源单写和保全不清、材料明显增长、新输入unknown或上下文可靠性下降时提前复核；无充分续任依据沿原Role交回，不重建替代Worker。
+本任按 `sup3889-pm-fixed-head-once` 接稳定 SUP 新绑定 `01a1b052-4ec1-7513-a49c-5534561e6118`。原 PM thread、assigned、Issue、分支、Sol/max、never/full 已核，实际续任 turn `01a1b058-c03c-73f0-9133-1678e897727e`。
 
-同任续段直接承接已核的 typed/final 表示差异、外层包裹、Freedom 精确 allow 和保留失败对照，能把这些具体运行前提接进 Worker RAW/TLS、PM 独立 WS/TLS 与 VM 单写窗口。已复核原线程、冻结 head、Issue、主线基线和首阶段完整证据，已有和未验结果分列，判断仍可靠。依据止于 PM 核清首真实产品集成检查点或实质反证。后续扩段由直属 SUP 明确，失去依据沿同一 Role/Issue/branch 交回。业务删除先沿直属链报告作用、原因和影响，取得用户确认。
+- `scope` — 原 PM 在同 thread/Issue/branch 精确集成 W `a78d3f52844a8209c43de44964a74a0701086b7b` 的七条授权路径，保 `5bcd03d7` 完整冻结合同和 W 交付段。执行 `sup3883` 仅 PM 获准的旧测试单 literal 同步和受影响检查。在实际精确集成头用派前独立 Maple/Slate WS/TLS 原预封 input/expected、自构建、新 DB/key、新 Controller/browser 及独立现场亲跑完整正常链并核原件。
+- `end_condition` — 向 SUP 交可核的 exact-head 完整独验结果及剩余责任，或实质反证、精确真实依赖及已穷尽的独立工作。到界由 SUP 落实下一有限区间或同任务交接，产品验收合并、PM/W accept 及其它能力另有边界。
+- `review_triggers` — source、历史身份、当前资格或固定 Core 反证，main/owner/path/单 writer 冲突，关键业务裁决或未授权删除，材料或返修明显增长，新 unknown 或上下文可靠性下降时沿原链复核。业务删除先报告作用、原因和影响，取得用户确认。
+
+续原任能直接带入已核的 RAW/TLS 原回包、尾段断言修正、派前独立预封与 W→PM 单写交回，避免重建尾段/整场、原期望/新输入的界线。已核原分支发布 `5bcd03d7`、远端 main `d3e2288a`、W 七路径和独立 seal，原权限、owner 及已有和未验结果清楚。此依据只到本次 exact-head 独验或实质反证，由直属 SUP 决定其后的区间。
 
 本轮并发按 SUP 最新口径。历史 paused/held 未收口对象、独立维护 Role 及已 accepted 的 #2228/#2226/#2214/#2222 沿原边界保全，已验结果按版本复用。
 
@@ -88,7 +90,7 @@
 | PM `docs/core/STATUS.md`、`docs/core/ARCHITECTURE.md`、`docs/core/REFERENCES.md`、`docs/catalog/reference_manifest.yaml`、`docs/catalog/API_COMMANDS.md` | 仅本能力当前入口、原导出单链、实际来源取舍及 C02-F55 完整语义 |
 | PM `docs/catalog/active_function_ownership.csv` 与 `docs/catalog/FUNCTION_CONTRACTS.md` | 精确六行镜像。C24-F06 可更新 `input/output/debug_event/test/paths/active_worker_task/responsibility/state_contract`。C24-F09/F07/F08、C02-F55、C29-F15 仅 `output/test/active_worker_task/state_contract` 的实际消费增量 |
 
-表内权限取原 #2230、首冻结及 SUP3880 同任务续任。原 F01、HTTP/router/store、Compiler、Web、Node/Agent、go.mod/migrations 及旧工具只读。当前没有需改 UI 的接线缺口。任何确需越界的证据先沿 PM→SUP 核定。共享文档由 integrating PM 单写并随产品同 PR，永久 owner、ID/kind/points、实际 calls/callers/edges 保原值，只有实际影响的行/字段才改。
+表内权限取原 #2230、首冻结及 `sup3880`、`sup3883`、`sup3889` 同任务指令。原 F01、HTTP/router/store、Compiler、Web、Node/Agent、go.mod/migrations 及旧工具只读。当前没有需改 UI 的接线缺口。任何确需越界的证据先沿 PM→SUP 核定。共享文档由 integrating PM 单写并随产品同 PR，永久 owner、ID/kind/points、实际 calls/callers/edges 保原值，只有实际影响的行/字段才改。
 
 ## 首次真实集成检查点与下一接续
 
@@ -110,4 +112,4 @@ VM23 现场准备阶段由本 PM 单写。仅在 fresh 保全完成、专用 key
 
 VM22 active 未分配。双 VM 既有权限沿当前用户要求。NAS 限中心 UI 官方 Docker 与自建 test 最小权限，用完回收。154 授权已过期。旧 Alder 九对象/140 清单、Rowan、Lichen/Garnet 及全部成功失败、DB-key/input/expected/seals/trees/refs 按原址保全。Lichen unknown/window_invalid 和 Garnet 连续 confirmed 分列，#2226 无预写 hash 的派生 verification 保原证据性质。
 
-本任到界以 Worker 首真实产品集成 checkpoint 或实质反证为准。报告实际已验/未验、writer/交回、上下文续任依据和下一接续点。产品独验和最终收口仍沿原 #2230。
+`sup3889` 段由原 PM 独占 VM23，现场写入前 fresh 核同机、boot、SSH、canonical、进程、端口及两类原件，分别保 W 已停 canonical 测试对象与原九组 21 个保全对象。PM 独立新场的实际资源、writer 与交回证据留 assigned 私有入口。到界交 exact-head 证据、资源实际状态和下一接续点。
