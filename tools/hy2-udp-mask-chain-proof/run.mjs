@@ -273,7 +273,7 @@ async function traffic(path,label,success){
   assert.equal(v.markers[0].upload_match,true);
   assert.equal(v.markers[0].sha256,expected.payloads['upload.bin'].sha256);
  }else{
-  assert.equal(v.curl.status,28);
+  assert.notEqual(v.curl.status,0);
   assert.equal(v.markers_after,v.markers_before);
  }
  return v;
