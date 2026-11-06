@@ -29,12 +29,12 @@
 | [ARCHITECTURE](../../../core/ARCHITECTURE.md) | 总体框架、Controller 装配、单一生成路径中的 typed Save/Frozen/final/member、静态导出与 ZIP、依赖方向 |
 | 现行导出 | [static-links](static-links.md) 的入口/一次生成/真实 provider/source/最终参数/错误/页面，[xray-client-json](xray-client-json.md) 的完整 wire、映射、同文件与信任，[all-clients-export](all-clients-export.md) 的完整集合/原字节/正常页面，[vless-transport-links](vless-transport-links.md) 的完整 transport 及 effective extra |
 | 已交叶与关联范围 | [单 TCP Sudoku](vless-tcp-sudoku-native.md) 的完整输入输出/支持矩阵/Sudoku settings，[单 TCP header-custom](vless-tcp-header-custom-native.md) 的完整支持/metadata/有限常量裁决，[hostname binding](../../PM12/workers/hostname-binding.md) 的同源端点，[VLESS Encryption](vless-encryption-export.md) 的最终来源公开派生。[#2228](hy2-udp-mask-chain-native.md) 只取共享链、材料复用与保全 |
-| [Catalog](../../../catalog/README.md) 和 [API_COMMANDS C02-F55](../../../catalog/API_COMMANDS.md#c02-f55-静态文件native-json与多client-zip19781982198419862171220822112214222222262228) | C24-F06/F09/F07/F08、C02-F55、C29-F15 与实际直接依赖 C24-F01/F02/F03/F04/F05、C02-F01/F02/F03、C00-F04、C01-F12、C09-F07、C10-F06、C23-F12/F01/F10、C22-F03/F08、C16-F05/F06。CSV 与 MD 共有字段已核同文，实际边按源码核对 |
+| [Catalog](../../../catalog/README.md) 和 [API_COMMANDS C02-F55](../../../catalog/API_COMMANDS.md#c02-f55-静态文件native-json与多client-zip197819821984198621712208221122142222222622282230) | C24-F06/F09/F07/F08、C02-F55、C29-F15 与实际直接依赖 C24-F01/F02/F03/F04/F05、C02-F01/F02/F03、C00-F04、C01-F12、C09-F07、C10-F06、C23-F12/F01/F10、C22-F03/F08、C16-F05/F06。CSV 与 MD 共有字段已核同文，实际边按源码核对 |
 
 1. 正常 `InboundFinalMaskEditor`、`InboundFinalMaskLists` 和 `finalMaskFields.ts` 的 ordered rows 与 lossless settings，经原 Submit/editGroup → 显式 Save/PatchDraft 持久化。CompileFrozen 同次短读 Draft、Binding、Client → BuildNodeIR → Compiler/patch → final/member。C16-F06 `RenderFinalMask` 保顺序及重复。普通 typed Mask 的 nil `settings` 会编码为 `null`，输出保本次 **final** 数组的实际 presence/null，保存层与手工 raw patch 的表示沿原合同。
 2. `BuildController` 在原 DB/repos/SSH 上构造一个 export Service 给两个 POST。C29-F15 → C02-F55 → C24-F09 只调用一次 C24-F01 `BuildClientEndpoints`，再把同次私有 PreparedEndpoint 交 F06、F08。applied 用 `ReadAppliedExportSource` 的 LastAppliedRevision 与不可变 Frozen，saved_draft 用一次原 CompileFrozen 并标 unapplied。F01 以 UseNumber 解 Compiled.JSON，用本次 inbound ID/tag/stat 关联 final/member。实际认证取这个 member，当前身份变化只作诊断。
 3. F01 独立读真实 Client/Node、当前完整 Binding、B eligibility、A policy 和一次可选 Node observation。已知 Binding/B/A/runtime 限制及 revision 冲突保 blocked 和安全原因。optional 观察失败仍为 unknown。源丢失、读错误和未应用各用原诊断。manual 端点来自请求，hostname_binding 仅从同一 Frozen.Draft 对应入站取公开地址/SNI，公开端口始终显式。后保存的 Draft、当前身份、Node.Host 或 listen 都不补历史值。
-4. 当前 F06 的 `exportVLESSSudoku` 和 `exportVLESSHeaderCustom` 都会拒绝多 TCP 项。组合分派须在本次同一 PreparedEndpoint 上完成。直接调用 `vlessProtocolParameters`、`vlessClientQuery`、`xrayClientParameters`、`encodeXrayClient`、`validateSudokuSettings`、`validateHeaderCustom`，复用精确字段检查。标准格式继续走原 F04/F05 分支，F06→F04 实边保留。F06/F08 无第二 source、Compile、DB 或 SSH。
+4. F06 在原单项分支之前识别同一 VLESS PreparedEndpoint 上含受支持类型的多 TCP 候选。组合直接调用 `vlessProtocolParameters`、`vlessClientQuery`、`xrayClientParameters`、`encodeXrayClient`、`validateSudokuSettings` 和 `validateHeaderCustom`。逐项校验给实际下标与字段，通过后将原数组交 encoder。原标准格式沿 F04/F05，F06→F04 实边保留。F06/F08 无第二 source、Compile、DB 或 SSH。
 5. F07 按输入顺序逐 Client 原 F09 一次，保独立来源和原结果，使用标准 ZIP 写同次 content。HTTP/REST 沿原 DTO 和 lossless 安全投影。正常 `SubscriptionExportDialog` 直接预览 content 并创建 Blob，`AllClientsExportDialog` 只解外层 Base64 一次。原失效/token 与下载不发第二 POST 的行为已有接线。`productionProbeSource` 自然读同一 applied native artifact，本次监测证明范围只到调用链。
 
 ## 冻结的产品行为
@@ -151,4 +151,15 @@ PM 当次实际单写。实跑后 Controller、五个 Core 客户端、marker、
 
 本轮原件位于 PM assigned `.local/vless-tcp-mask-chain/pm-maple-slate-71e97dd2/`，命令、资源、复建及只读审计位于同树 `sup3889/`。`maple-slate-raw-audit.json` 摘要 `c47c9ba347babcb30ecc7258f77b592b2ac4e202d0e10ce97420065494543681`，`vm23-return-readback.json` 摘要 `bd47ec60c1a95e324bbd21ab2b0e158353169a9878d0c5747a98ac1417e30c94`。原 Worker RAW/TLS 首场、末段失败和修正后尾段各按原证据性质保存。
 
-独验段以消息 3892 到界。直属 SUP 核 `7567265f`、原实跑头和三份摘要后，按 `sup3892-pm-product-closeout-once` 明确原 PM 接续本能力唯一 PR/main、Worker 生命周期和 VM23 原保全回收。当前区间及接续依据见本 Task 开头。
+独验段以消息 3892 到界。直属 SUP 核 `7567265f`、原实跑头和三份摘要后，按 `sup3892-pm-product-closeout-once` 明确原 PM 接续本能力唯一 PR/main、Worker 生命周期和 VM23 原保全回收。合并提交、Role 验收和归档的实际终态取 [原 Issue](https://github.com/wcyws/xui/issues/2230) 与消息箱。
+
+## VM23 恢复与保管交回
+
+PM 单写恢复 canonical 原九组 21 个对象，按原清单核文件、inode、元数据及符号链接。两项原 unit 回到 enabled/inactive、MainPID 0，测试端口空，Agent UDS absent。原 `authorized_keys` 字节、mode 和 owner 恢复，两把本题临时公钥均移除。2026-11-06 10:39:03 UTC 以原认证和固定 SSH pin 重新连接，核同机/boot、原 SSH PID 332/starttime 340 与监听，PM 专用钥匙另测被拒绝。无在途 writer 后由原 PM 交回稳定 SUPERVISOR 统一协调保管。恢复回执、原登录读回和交回记录在 PM assigned `.local/vless-tcp-mask-chain/sup3892/`，读回 SHA256 `46869f307f80ebe4f32adc4da3ff577778603b617d413c7a0e4f7965ad4824f1`，交回 SHA256 `30ad535875d6400f3f9978806efd6931599b5fbd137a4ed887f4ebef1dbaa0f2`。
+
+| 保全对象 | 位置与用途 |
+|---|---|
+| VM23 原安装与清单 | 原对象回 canonical；`/opt/xui-pm15-2230-custody-3880/` 留原授权与对象清单，由稳定 SUP 保管作为复位核据 |
+| W 测试安装与原件 | `/opt/xui-pm15-2230-pm-stage-3889/preserved/` 留 21 个停机对象，`/opt/xui-pm15-2230-worker` 留 RAW/TLS 原现场。稳定 SUP 保管，原任务引用其成功、失败和尾段证据 |
+| PM 测试安装与原件 | `/opt/xui-pm15-2230-pm-closeout-3892/preserved/` 留 21 个停机对象，`/opt/xui-pm15-2230-pm-maple-slate` 留 WS/TLS 原现场。稳定 SUP 保管，原任务引用独验及恢复证据 |
+| 两 assigned 树与指定引用 | 原 W detached 与 PM 分支保留原件、DB/key、封存及 Git 复核入口，由稳定 SUP 接续保管。旧 Alder 九/140、Rowan、Lichen/Garnet 保持各自清单与原址 |

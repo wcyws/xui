@@ -586,6 +586,8 @@ Web开发、API边界与生产构建见 [WEB.md](WEB.md)。
 
 原 FinalMask 控件保 HY2 有序 UDP 行、重复和原值，经本地 Submit、显式 Save 与重开沿原 Draft。Clients/ExportDialog 预览同次 native 原内容并下载单 Blob 或两 Client 原 ZIP，URI 可为 null。raw/Base64 对该组合仍 unsupported，混合请求有缺项时整 ZIP 为空。Lichen 和独立 Garnet 的浏览器、source/资格与原文件消费见各自证据。[有序组合 #2228](../PM15/workers/hy2-udp-mask-chain-native.md) · [单 UDP header-custom #2226](../PM15/workers/hy2-udp-header-custom-native.md)
 
+现有入站 FinalMask 列表也以原 Submit、Save 和重开保 VLESS Sudoku/header-custom 的 TCP 顺序、重复和原值。显式 Push 后正常 Clients 消费同次 native 响应，完整预览、单 Blob 和两 Client ZIP 都用原文件。URI 可为空，raw/Base64 继续按原格式限制判定，任一缺文件时整 ZIP 为空。C29-F15 的请求、失效和下载入口沿原合同。[PM15 组合合同与正常页面证据 #2230](../PM15/workers/vless-tcp-mask-chain-native.md)
+
 同一原Clients/ExportDialog亦消费[#2222 VLESS单TCP header-custom](../PM15/workers/vless-tcp-header-custom-native.md)：完整native预览、URI-null、同次原Blob和两Client ZIP沿原链，raw/Base64 unsupported/mixed整ZIP-null保持；仅补既有native说明，无新页面、控件、请求或默认值。Worker RAW/TLS及PM独立Ilex WS/TLS正常Save/重开/Compile/显式Push/原文件双向、两负控和恢复/source/ZIP分别取证，精确源码与范围取Task，不宣称全transport运行或新增监测能力。
 
 同一原Clients/ExportDialog现消费[#2214 VLESS单TCP Sudoku](../PM15/workers/vless-tcp-sudoku-native.md)的原native artifact：URI=null仍显示完整JSON并Blob下载，同次两Client ZIP只解外层Base64；raw/Base64 unsupported及mixed整ZIP-null保持。未新增页面/控件/请求/默认值，原身份Save失效、request token和saved/applied来源仍沿原链。PM3457原正常九步按精确f38版复用；精确证明边界取Task，正式Review/产品收口事实取原#2214/消息箱。

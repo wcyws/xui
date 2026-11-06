@@ -8,7 +8,7 @@
 
 [#2226](hy2-udp-header-custom-native.md)沿原逐Client F09→F06→F08的同次完整artifact进入ZIP，URI-null不阻止native。任一blocked/unsupported仍整ZIP-null，mandatory仍原cause/零结果；不重建内层文件或共享不同Client source。W Alder与PM不同Rowan各核两Client原ZIP每entry完整独立literal和同次content字节，第二原文件固定Core双向消费；原source/身份/Binding/B/A/runtime和临时集合失效规则保持，无新wire。
 
-## 当前同次 native ZIP 消费 #2222
+## VLESS 单 TCP header-custom #2222
 
 [#2222 VLESS单TCP header-custom](vless-tcp-header-custom-native.md)直接沿原逐Client F09/F08的同次完整artifact进入ZIP，URI=null可用；raw/Base64 unsupported或mixed任一缺artifact仍使整ZIP=null。PM独立Ilex正常Clients核两Client每entry与预封完整native及同次原content字节一致，标准解包后的第二Client原文件由固定官方Core实际双向消费。无新wire、缓存或内层生成器，各Client来源独立、原身份/资格及选择/失效规则保持；本题不扩原#1986 ZIP合同。
 
@@ -63,9 +63,11 @@ HTTP200 的 `data` 精确形状：
 
 任一所选 row blocked/unsupported 时仍逐 Client 取得原结果与诊断，但整体 `artifact=null`，不跳 Client/入站、不造空成功文件、不产 partial ZIP。原 unknown 可 exportable。mandatory provider/renderer error 停止并返回原 cause、零整体结果，不能把已读的前项以 partial envelope 返回；当前 Client/Node 真缺404、mandatory503/500、源/限制/unsupported200/null及 optional观察 safe unknown 沿原公共错误链。
 
+每个 VLESS Sudoku/header-custom 有序 TCP native 组合仍各自经一次 F09/F06/F08 得到完整文件。原有序数组、重复和原值随该 Client 的同次 content 进入 ZIP，URI=null 可用。raw/Base64 混合请求中任一项缺文件时整 ZIP 为空，仍显示各自 source、资格和诊断。PM 用同次响应核两条目字节，并将第二条目原文件交固定 Core 双向消费。[组合与独验证据 #2230](vless-tcp-mask-chain-native.md#pm-精确头独立-wstls-结果)
+
 ## 原共享来源、格式与信任边界
 
-完整共有 DTO/source/身份/限制/URI 只在 [static-links](static-links.md) 的“入口、一次生成与文件”“真provider与source”“最终参数与URI子集”“错误”“页面”正文；[subscription-file-import](subscription-file-import.md) 的“完整格式、调用与错误合同”“本人 Reference 与 consumer 边界”；[vless-transport-links](vless-transport-links.md) 的“复用的共享合同”“固定 transport 表达”；[xray-client-json](xray-client-json.md) 的“完整 wire 与同文件行为”“一次来源、受限 URI 与 native 映射”“固定 Reference 与信任边界”正文均适用。修改与交付时完整读适用正文并原位整理，旧实验流水不通扫。本题 ZIP 全合同及新证据只在本文件，原任务只接共有调用/入口。
+共有 DTO、来源、资格和 URI 见 [static-links](static-links.md) 的“入口、一次生成与文件”“真provider与source”“最终参数与URI子集”“错误”“页面”，及 [subscription-file-import](subscription-file-import.md) 的格式和消费者边界。VLESS 传输见 [vless-transport-links](vless-transport-links.md) 的共享合同和固定 transport 表达。native 文件及信任见 [xray-client-json](xray-client-json.md) 的“完整 wire 与同文件行为”“一次来源、标准 URI 与 native 映射”“固定 Reference 与信任边界”。本文件保存 ZIP 合同及本题原证据。
 
 applied 原不可变 Frozen 最终成员认证，current 身份仅变化诊断，当前 Binding/B/A 与独立可信 Node 观察分层；saved_draft 一次原 CompileFrozen 明确 unapplied。原 VLESS RAW/WS/gRPC/XHTTP、HY2 支持子集、URI component escaping、auth/PSK/extra/lossless数值不变；固定消费者 TrimEx/清 ALPN/pin 转换边界不由 ZIP 修复。native 无 pin 正常 CA/SNI，固定 Xray leaf pin 命中先于 CA/SNI；官方 HY2 URI 正常 CA/SNI 再 pin，不能混写。额外私有 CA 信任和原 proot/service-command bridge 隔离继续披露。
 

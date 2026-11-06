@@ -1,6 +1,6 @@
 # 静态链接共享合同与两P0 raw原证明 — #1978/#1982/#1984/#1986/#2171/#2204
 
-## 当前 native 扩展 #2226：HY2 单 UDP header-custom
+## HY2 单 UDP header-custom #2226
 
 [#2226](hy2-udp-header-custom-native.md)从同次PreparedEndpoint/final/member和同Frozen端点直接构建完整native，保原HY2两version/TLS/h3与当前Binding/B/A/runtime。单UDP的mode（空/prefix/standalone）、client/server单数组、七字段/17表达、null/presence/精确uint64保持；实际选中递归metadata因UDP matcher无地址context而精准unsupported，未选择的null/空metadata不误拒。原URI不放宽：native成功URI=null及standard_uri_unavailable，raw/Base64 artifact=null，mixed整ZIP=null。W Alder与PM不同Rowan完整正常Save/重开/Compile/Push/原Blob/Core/有限负控恢复/source/ZIP分别通过；standalone非强制header认证，精确证明取Task。
 
@@ -10,7 +10,7 @@
 
 ## 已有 native 扩展 #2214：VLESS 单 TCP Sudoku
 
-[#2214](vless-tcp-sudoku-native.md)从同次F01 PreparedEndpoint的所选final/member、同Frozen.Draft公开端点及当前Binding/B/A/runtime直接给F06构建完整native；原VLESS协议校验与公开transport/TLS projection提取为private helper并完整保留。成功xray_json是同次完整artifact，uri=null且准确standard_uri_unavailable；raw/Base64原URI限制仍unsupported/artifact=null。只接受既有VLESS TCP transport上的单Sudoku、原十字段/alias/null/零值/顺序，不扩UDP/QUIC/multiple mask或固定XHTTP TLS ALPN=[h3]。F06不再F01/DB/Compile，不绕身份/资格；原预览/Blob/ZIP消费保持，完整映射、已验版与Review交付状态取唯一Task。
+[#2214](vless-tcp-sudoku-native.md)从同次 F01 PreparedEndpoint 的所选 final/member、同 Frozen.Draft 公开端点及当前 Binding/B/A/runtime 给 F06 构建完整 native，原 VLESS 协议校验与公开 transport/TLS 投影复用。单项 Sudoku 沿该任务的十字段、alias、null 和零值合同，组合由下文 #2230 判定。成功 `xray_json` 可为 URI=null 并给 `standard_uri_unavailable`。raw/Base64 沿原 URI 子集，UDP/QUIC 和固定 XHTTP TLS 恰 ALPN=[h3] 沿原守卫。
 
 ## 同链新增 native 格式 #2211
 
@@ -55,7 +55,7 @@ Worker按实际assigned `docs/README.md`→USER_REQUIREMENTS→DELIVERY→本完
 
 source省略默认applied，另一个显式值仅saved_draft；format显式raw/base64/xray_json。raw/base64保持selection非空、同一个Node/Client的不同Inbound及原文件顺序，重复报错不排序去重；xray_json仅一个selection且显式local_socks_port，精确省略/null/错误见#1984唯一任务。IDs保持原字符串；host为单个ASCII DNS或无zone的IP，不带scheme/path/port；port显式1..65535，IPv6 JoinHostPort。SNI对TLS/REALITY必须显式，none不需要。REALITY short ID缺省且最终只有一个候选时取唯一值，否则显式选择含允许的空值；Go用可空string区分省略与空。固定客户端fp=chrome。pin仅TLS可选单个公开SHA256 hex，不读远端证书/私钥补值；REALITY不接受pin，TLS不接受非空reality_short_id，其他不适用非空TLS输入INVALID_ARGUMENT。
 
-`C24-F09`验证请求后只调一次`C24-F01`准备source/当前事实：raw分支原`C24-F04→C24-F02/F03`；base64经`C24-F05`调用原F04一次包装完整列表。xray_json经`C24-F06(preparedEndpoints,localSOCKSPort)`消费同次唯一PreparedEndpoint：原标准VLESS/HY2仍调用F04一次，将其受限URI投影native；GECKO仅从该PreparedEndpoint的final/member和F01已准备的同Frozen.Draft端点、原HY2/TLS参数直接构建native，不以标准URI为前置。最后`C24-F08`只投影已经生成的结果。F05/F06/F04/F08不读provider、不再F01；每请求一个Node source/observation各一次，各read_at独立，非全域原子快照，无新事务/cache/身份库/重试。
+`C24-F09` 验证请求后调用一次 `C24-F01` 准备 source 和当前事实。raw 走原 `C24-F04→C24-F02/F03`，Base64 经 `C24-F05` 调 F04 一次包装完整列表。`xray_json` 经 `C24-F06(preparedEndpoints, localSOCKSPort)` 消费同次唯一 PreparedEndpoint。原标准 VLESS/HY2 经 F04 一次投影受限 URI。GECKO 及受支持的 Sudoku/header-custom 单项和组合直接从同次 final/member、显式端点和原公开信任参数生成 native。`C24-F08` 投影已生成结果。每请求一个 Node source/observation 各一次，各 `read_at` 独立，F05/F06/F04/F08 均为本次结果内的纯消费。
 
 `ExportResult{rows,artifact}`中row JSON固定如下；时间RFC3339Nano UTC，缺事实null，读时刻不替源recorded_at/Node observed_at。
 
@@ -79,6 +79,8 @@ source省略默认applied，另一个显式值仅saved_draft；format显式raw/b
 status与artifact按所请求格式判定：原标准VLESS/HY2保既有URI和native结果；GECKO在native能完整表达且原来源/资格允许时status=exportable、uri=null并给准确standard_uri_unavailable说明，raw/base64仍unsupported/null artifact。已知source/Binding/B/A/runtime业务blocked在任何格式都不得绕过，不清理由放行。任一selected对本次请求格式blocked/unsupported则artifact=null，不给partial；mandatory错误保原cause/零结果。F04原raw artifact为 `{filename:"xui-links.txt",media_type:"text/plain; charset=utf-8",content:"..."}`，UTF8每URI一行、LF、末尾恰一个LF，无BOM/JSON/ZIP/其他认证。F05仅把该完整content按标准RFC4648 padded Base64包装，filename为`xui-subscription-base64.txt`，媒体类型相同，无外层BOM/折行/末LF；解码字节含原顺序/末LF。raw/Base64 rows原URI/诊断不改；各格式页面直接Blob同次artifact.content，下载不再POST或前端编码。完整格式例子、原批量持久导入与消费者限制取[#1982任务](subscription-file-import.md)。 xray_json恰一selection、显式local_socks_port整数1..65535；缺失/null/越界/零或多选择在读取前INVALID_ARGUMENT400。raw/base64多选和额外可解码端口不影响旧行为。native artifact=xui-xray-client.json/application/json、完整UTF8单配置/两空格缩进/末LF，完整content预览/原Blob，无第二POST或前端JSON重建；精确native映射/error/信任边界取[xray-client-json](xray-client-json.md)，#1984独立新p2两原文件Core/marker仅是原标准native证据；GECKO完整行为与新正常产品链/独立验收状态取[#2208](hy2-gecko-native.md)。原raw/Base64 URI子集、同源历史认证与当前资格/运行限制保持。
 
 合格的 HY2 有序 UDP mask 组合在 `xray_json` 保完整原序、原值和重复，URI 为 null。相同 standalone 请求发生碰撞时，格式资格仍按既有叶检查及固定 Core 构造限制判定。raw/Base64 对该组合给出 `unsupported_parameter` 和空 artifact，混合 ZIP 沿整包空及逐 Client 原诊断。两种来源分别使用各自同次 final 与历史身份或当前保存身份。[有序组合合同与证据](hy2-udp-mask-chain-native.md)
+
+VLESS 有序 TCP mask 在 `xray_json` 完整表达受支持的 Sudoku/header-custom 数组，保原序、重复及原值。组合坏项给实际 `compiled.inbounds[i].streamSettings.finalmask.tcp[j]` 或具体字段，类型失败指向 `.type`。合格文件可 URI=null。raw/Base64 沿标准 URI 子集拒绝，任一缺 artifact 使整 ZIP 为空且保逐 Client 结果。TCP Sudoku 可位于任意位置，HY2 UDP Sudoku 的末位约束由原 UDP 合同判定。格式资格依叶检查和来源，动态连通证据限实际 Core 输入和观察窗口。[组合合同与证据 #2230](vless-tcp-mask-chain-native.md)
 
 ## 真provider与source
 

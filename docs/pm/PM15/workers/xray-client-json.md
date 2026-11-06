@@ -1,5 +1,11 @@
 # 单连接 Xray 客户端 JSON #1984
 
+## VLESS 有序 TCP mask #2230
+
+原 `xray_json` 的唯一 PreparedEndpoint 含多项 TCP 且有 Sudoku/header-custom 时，F06 按实际编译数组逐项复用既有两类叶校验。合格时把完整 `finalmask.tcp` 原序、重复、settings 的存在性与 null、alias、数字及业务值写入唯一 VLESS proxy。组合坏项给实际 `compiled.inbounds[i].streamSettings.finalmask.tcp[j]` 或子字段，不支持的类型定位 `.type`，保原行原因且 artifact 为空。原单项、无目标类型和有效 UDP/QUIC 沿各自原边界。
+
+组合直接复用原 VLESS 认证、公开 encryption/endpoint、transport/security/flow 及 encoder。支持原 RAW/TCP、WS、gRPC 和非 H3 XHTTP 的合法组合，TLS 恰 ALPN=[h3] 的 XHTTP 精确拒绝该字段。TCP Sudoku 可在任意位置，HY2 UDP 的末位约束见下节。成功文件仍为单 loopback SOCKS、唯一 proxy、原 JSON/末 LF，URI=null 和 `standard_uri_unavailable`。来源及当前资格沿原合同。动态握手由 Core 执行，运行证据限固定版的实测输入。[组合完整合同与证据](vless-tcp-mask-chain-native.md)
+
 ## HY2 有序 UDP mask 组合 #2228
 
 同次 PreparedEndpoint 的实际 HY2 final 含多项 UDP 时，F06 复用原 TLS/h3、两个 version、显式端点及来源资格。支持通过既有检查的标准 Salamander、GECKO、UDP header-custom 和末位 Sudoku，保完整数组、顺序、重复、多层 standalone 及原值。成功 URI 为 null，`standard_uri_unavailable` 指向 `finalmask.udp`。不支持的成员给出实际项或字段路径，Sudoku 非末位定位 `udp[j].type`，整文件为空。固定 Core 执行动态匹配，exportable 只表示文件表达及来源资格。[固定版语义与正常消费](hy2-udp-mask-chain-native.md)
@@ -10,13 +16,13 @@
 
 ## 已有 native 表达 #2222
 
-[VLESS单TCP header-custom](vless-tcp-header-custom-native.md)复用同次PreparedEndpoint、原VLESS公开参数和四个private helper/encoder，成品保完整authored mask及全部业务值，单SOCKS/唯一proxy和source/身份/当前资格均保持。单TCP、既有RAW/WS/gRPC/非H3 XHTTP及原security/flow守卫不变；UDP/QUIC/multiple mask、clients/servers递归端点metadata等按Task精准unsupported，errors-only合法metadata仍保留。原八字段/17表达只作类型、长度与纯uint64静态事实校验，不新增Core解释器或动态bytes来源。
+[VLESS 单 TCP header-custom](vless-tcp-header-custom-native.md)复用同次 PreparedEndpoint、原 VLESS 公开参数和四个 private helper/encoder，保完整 mask、单 SOCKS/唯一 proxy 及原资格。单项与组合分别走原叶和 #2230，RAW/WS/gRPC/非 H3 XHTTP 及 security/flow 守卫通用。有效 UDP/QUIC、clients/servers 递归端点 metadata 沿原精确拒绝，errors-only 合法 metadata 保留。八字段/17 表达的校验限类型、长度与纯 uint64 静态事实。
 
 正常Clients同次完整JSON预览、原Blob、URI-null和ZIP已由Worker RAW/TLS及PM不同预封Ilex WS/TLS分别证明；两向仅错header拒绝/原Blob恢复、Save-only Y后applied X与ZIP第二Client全字节消费见唯一Task。raw/Base64仍unsupported/null，原pin/CA/SNI及hostname/manual端点合同保持，不新增PM09监测或全transport运行证明。
 
 ## 已有 native 表达 #2214
 
-[VLESS单TCP Sudoku](vless-tcp-sudoku-native.md)从同一次PreparedEndpoint直接映射完整客户端配置，保原VLESS authentication/encryption/flow、公开端点和现RAW/WS/gRPC/XHTTP transport/TLS/REALITY公开参数；原transport/security/flow守卫均保留，固定XHTTP TLS恰ALPN=[h3]不消费TCP mask因此unsupported。仅单TCP Sudoku，UDP/QUIC/multiple mask及不支持字段精准unsupported，不清blocked理由。原`finalmask.tcp`整个authored数组/十字段/alias/null/uint32零值与序列直接留在成品，校验不归一化输出。
+[VLESS 单 TCP Sudoku](vless-tcp-sudoku-native.md)从同次 PreparedEndpoint 映射完整客户端配置，保原 VLESS authentication/encryption/flow、公开端点和 transport/TLS/REALITY 参数。固定 XHTTP TLS 恰 ALPN=[h3] 时拒绝 TCP mask。原单项校验保十字段、alias、null、uint32 零值和原序，并保 blocked 原因。多 TCP 候选由 #2230 使用同一叶规则逐项判定。
 
 原单loopback SOCKS、显式local_socks_port、唯一proxy、UTF8/两空格/LF与原artifact链保持；成功uri=null并带standard_uri_unavailable，raw/Base64仍unsupported/null，Binding/B/A/runtime资格分层不变。server decryption/private TLS路径不输出，固定native leaf pin先于CA/SNI的原语义保持。完整WS/TLS/ASCII九步及r3按精确f38源输入版复用；未宣称所有transport/平台或新的PM09十分钟probe亲验，精确证明边界取Task，实际唯一产品Review/合并与验收终态取原#2214/消息箱。
 
@@ -169,9 +175,9 @@
 
 两例均只有一个 loopback SOCKS noauth/UDP inbound 与唯一 selected proxy outbound。流量按固定 Core 的唯一默认 outbound 进入所选连接；不引入 direct/block 出口、routing、DNS、geo、balancer、mux、文件 log、stats/API、多个配置、zip/template 或备用连接。下载文件没有服务端 privateKey/证书路径/masquerade、当前身份替换或 allowInsecure=true。
 
-## 一次来源、标准 URI 与 GECKO/Sudoku native 映射
+## 一次来源、标准 URI 与 native 映射
 
-固定共享入口仍 C29-F15 → C02-F55 → C24-F09 → 一次 C24-F01 → C24-F06 → C24-F08 → 原artifact/Blob。F06只接受本次私有PreparedEndpoint和显式已验证端口，不另读DB/source、Compile/SSH。原VLESS/可表达标准HY2仍经一次C24-F04投影生成的受限URI；GECKO/Sudoku仅从同次final/member与同Frozen.Draft元数据经必要共用HY2/TLS参数读取直接构建native，不增加用户URI importer、第二身份或通用格式框架。F06→F04仍是实际旧分支调用；raw/Base64全部标准URI边界保持。
+共享入口为 C29-F15 → C02-F55 → C24-F09 → 一次 C24-F01 → C24-F06 → C24-F08 → 原 artifact/Blob。F06 只消费本次私有 PreparedEndpoint 和显式已验证端口。原可表达标准 VLESS/HY2 经一次 C24-F04 投影受限 URI。GECKO 及受支持的 Sudoku/header-custom 单项和组合直接从同次 final/member、同 Frozen.Draft 元数据和原公开参数构建 native。F06→F04 仍是标准分支的实际调用，raw/Base64 沿标准 URI 子集。
 
 | 本次接受的标准 URI 或 PreparedEndpoint 事实 | 固定 Xray26.7.28 native 投影 |
 |---|---|
@@ -187,6 +193,7 @@
 | HY2 标准 Salamander obfs/obfs-password | streamSettings.finalmask.udp=[{type:salamander,settings:{password:原值}}]；保 PSK 首尾空格，原标准 URI 对正packetSize/GECKO的unsupported边界保持；native GECKO取下一行 |
 | HY2 GECKO：同次私有 PreparedEndpoint 的历史 final member、显式endpoint/TLS和finalmask单UDP Salamander | 同层settings.version/address/port、hysteriaSettings.version/auth和原TLS；finalmask.udp保完整password与合法正packetSize整数/数字或范围字符串原值。范围按固定Core实际min/max解释，输出不改原字符串；不经标准URI。完整范围及最小正常链只取[#2208](hy2-gecko-native.md)。 |
 | HY2 Sudoku：同次 final/member、显式 endpoint/TLS 与单 UDP Sudoku | 原 HY2 version=2/address/port、auth/TLS 和 `finalmask.udp`；保十字段、canonical/alias、缺省/null、有效 ASCII/custom pattern 及 uint32 padding 原值。native URI=null；raw/Base64 不支持。完整字段及正常产品证明取 [#2211](hy2-sudoku-native.md)。 |
+| VLESS Sudoku/header-custom 有序 TCP 组合 | 原 VLESS public settings 和 stream 保同次来源。完整原 `finalmask.tcp` 数组进入 encoder，类型和叶字段失败按实际项定位。原 Blob 和两 Client ZIP 消费取 [#2230](vless-tcp-mask-chain-native.md)。 |
 
 native另含上文#2214单TCP Sudoku、#2222单TCP与#2226单UDP header-custom；既有范围覆盖原标准URI支持的VLESS/HY2、[#2208](hy2-gecko-native.md)冻结的单UDP Salamander有效正packetSize GECKO，以及[#2211](hy2-sudoku-native.md)的同级单UDP Sudoku。Sudoku保原十字段/alias/null/未规范化有效ASCII/custom pattern/uint32 padding；只校验固定Core实际输入和生效值，完整raw settings写入原HY2/TLS层次，URI=null/raw-Base64 unsupported/null不变。Worker Acer与PM派前封存不同Willow已分别完成原FinalMask控件Save、同DB/key重开Compile、显式Push applied、正常Clients原Blob、固定Core26.7.28双向/仅错PSK/未改Blob恢复及Y/source/ZIP边界；原runner/外层退出及旧unknown准确分列，完整证据取#2211。GECKO格式可完整表达且原资格允许时row status=exportable、uri=null、保全部来源/身份/限制诊断并说明标准URI不可用；标准URI不因此放宽。源/当前Binding/B/A/runtime已知blocked仍blocked/null；本native格式不可表达仍精确unsupported/null。不得先清F04的unsupported或任意业务blocked理由再造文件，不以config-test成功代替来源语义。#1984原独立证明仍只证明当时VLESS/标准HY2；GECKO正常产品集成和PM派前不同Bamboo新p1本人亲验已通过，完整Source/Push/原Blob/Core双向载荷、负控恢复与准确限制取#2208，不冒旧marker为新增能力通过。
 

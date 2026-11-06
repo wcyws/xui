@@ -2,9 +2,9 @@
 
 ## 当前能力
 
-[#2230 VLESS 有序 TCP mask](workers/vless-tcp-mask-chain-native.md) 由 integrating PM15-2230 承接，合同覆盖同次 PreparedEndpoint 的 Sudoku/header-custom 原序、重复及原 Blob/ZIP 消费。已核 Worker RAW/TLS 首集成和 PM 精确头独立 WS/TLS。[当前计划](PLAN.md)
+VLESS 有序 TCP mask 已接通正常 FinalMask Save、显式 Push 与 Clients 原 Blob/ZIP。原 native `xray_json` 保同次 PreparedEndpoint 内 Sudoku/header-custom 的完整顺序、重复和原值，来源、历史认证与当前资格沿原合同。固定 Core 的 RAW/TLS 有效阶段和 PM 精确头 WS/TLS 整场各有原件。[产品合同与独验证据 #2230](workers/vless-tcp-mask-chain-native.md) · [当前计划](PLAN.md)
 
-### 最近已交的 HY2 有序 UDP mask #2228
+### HY2 有序 UDP mask #2228
 
 同次 Clients native/ZIP 支持合法 HY2 有序 UDP mask 组合，保完整数组、重复和多层 standalone，按固定 Core 的既有叶规则及 Sudoku 末位约束判定。原有来源、资格及 raw/Base64 格式限制保持。Lichen 与 integrating PM 独立 Garnet 以不同预封输入完成正常 Save、重开 Compile、显式 Push、原文件与 ZIP 消费及错序恢复。[合同、验收与收口](workers/hy2-udp-mask-chain-native.md)
 

@@ -76,6 +76,10 @@ reference_projects/<owner>__<repository>/
 
 每个 PM README 已进一步写明“哪些功能看哪个项目、参考什么、明确不采用什么”。
 
+### VLESS 有序 TCP mask #2230
+
+固定 Xray `5ca6f4b7` 的 TCP loader、反向包裹、Sudoku classic/packed 与 header-custom 握手单元决定本题的两叶组合范围。定向对照 `bb335c6b` 的 manager 接口后，XUI 采用固定版行为，直接复用自己的 PreparedEndpoint、原公开 VLESS 投影、叶校验和 encoder。3x-ui `2730e4d0` 及定向对照 `b54325dc` 供 outbound/stream 结构比较，实际实现沿 XUI 同源显式端点。格式表达和实测连通分别取证。[PM15 来源及固定 Core 证据](../pm/PM15/REFERENCE_NOTES.md#vless-有序-tcp-mask-2230)
+
 ### HY2 有序 UDP mask #2228
 
 固定 Xray `5ca6f4b7` 的 UDP loader、manager 和两端 HY2 入口决定反向包裹与标准 Salamander 分组，固定 Sudoku 构造决定末位约束。UDP header-custom 原 matcher 的拦截和透传由双 standalone 实拨及碰撞包迹核对。定向比较 `043d2e47` 的 wrapper 接口和位置规则变化后，产品采用固定版行为，复用 XUI 的叶检查和 encoder。正常原文件消费由 Lichen 和 Garnet 分别验证。[原件与 MPL-2.0 来源](../pm/PM15/REFERENCE_NOTES.md#hy2-有序-udp-mask-组合-2228)

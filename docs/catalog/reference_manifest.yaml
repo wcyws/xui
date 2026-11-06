@@ -241,6 +241,21 @@ repositories:
     rejected: per-read uuid, SSH reconnect or changed kernel release alone as reboot proof, writing boot markers, direct QEMU kernel boot as GRUB-default proof, operating-system boot as Core or limit readiness
     verification: fixed Linux and current SSH source read; independent dated Debian12 qcow2 and exact Linux50 deb verified against official SHA512 and SHA256; original pre-dispatch cloud input and verified downloads retained; updated pre-operation caller VM input used actual installed52 and original GRUB default UI, real kernel boot IDs53-to52 and a later same52 boot independently observed through normal System-Task-SSH; old boot at300seconds remained unknown with actual exit0, no replay; full same-boot SystemInfo, canonical Node-state and center preservation proven, no Core or Docker readiness claim
 - id: xray-core
+  vless_tcp_mask_chain_native_2230_reference:
+    document: docs/pm/PM15/REFERENCE_NOTES.md
+    contract: docs/pm/PM15/workers/vless-tcp-mask-chain-native.md
+    reviewed_at: '2026-11-06'
+    commit: 5ca6f4b7d4dc20a881d4330e498892697627ec0c
+    specified_comparison_commit: 993805276bfc01f254e1b29f8f333621b1465c5f
+    latest_compared_commit: bb335c6b0c38be3c0ee7007962a93f164ba98051
+    license: MPL-2.0
+    files: [LICENSE, infra/conf/common.go, infra/conf/transport_finalmask.go, infra/conf/transport_internet.go, transport/internet/memory_settings.go, transport/internet/finalmask/finalmask.go, transport/internet/finalmask/sudoku/config.go, transport/internet/finalmask/sudoku/conn_tcp.go, transport/internet/finalmask/sudoku/conn_tcp_packed.go, transport/internet/finalmask/sudoku/codec.go, transport/internet/finalmask/sudoku/table.go, transport/internet/finalmask/header/custom/config.go, transport/internet/finalmask/header/custom/tcp.go, transport/internet/finalmask/header/custom/evaluator.go, transport/internet/finalmask/header/custom/state.go, transport/internet/tcp/dialer.go, transport/internet/tcp/hub.go, transport/internet/websocket/dialer.go, transport/internet/websocket/hub.go, transport/internet/grpc/dial.go, transport/internet/grpc/hub.go, transport/internet/splithttp/dialer.go, transport/internet/splithttp/hub.go, transport/internet/tls/config.go, infra/conf/freedom.go, proxy/freedom/freedom.go]
+    units_read: [TCP_loader_and_mask_builders, fixed_reverse_wrap_and_per_header_handshake, Sudoku_classic_packed_TCP_IO, header_capture_reuse_and_length_validation, TCP_transport_security_and_leaf_pin, Freedom_exact_marker_rule]
+    adopted: complete ordered VLESS TCP array with repeats and original values, either existing leaf at any TCP position, existing XUI VLESS projection and native encoder
+    rejected: UDP position rule transfer, dynamic matcher interpretation, Core upgrade, sorting or deduplication, raw or Base64 approximation
+    comparison: the 24 targeted files match between the specified and observed comparisons; fixed and compared manager APIs differ within the documented reads
+    proof_boundary: isolated RAW none seam, Worker RAW TLS valid stages, and PM 71e97dd2 independent WS TLS full normal chain on fixed 26.7.28; dynamic traffic is bounded by the actual inputs
+    code_copied: false
   hy2_udp_mask_chain_native_2228_reference:
     document: docs/pm/PM15/REFERENCE_NOTES.md
     reviewed_at: '2026-11-06'
@@ -486,6 +501,18 @@ repositories:
     code_copied: false
 
 - id: 3x-ui
+  vless_tcp_mask_chain_native_2230_reference:
+    document: docs/pm/PM15/REFERENCE_NOTES.md
+    contract: docs/pm/PM15/workers/vless-tcp-mask-chain-native.md
+    reviewed_at: '2026-11-06'
+    commit: 2730e4d071ae7d05225d44930463fccfa89b630e
+    latest_compared_commit: b54325dcc9d1dd640d5d11482e0a121c698c54a3
+    license: GPL-3.0
+    files: [internal/sub/json_service.go]
+    units_read: [streamData, genVless, tlsData, realityData]
+    adopted: native outbound and stream structure comparison, existing XUI PreparedEndpoint and public parameter projection in production
+    rejected: panel global mask merge, default or listen-derived endpoint, random REALITY, server credentials or copied GPL code
+    code_copied: false
   hy2_udp_header_custom_native_2226_reference:
     document: docs/pm/PM15/workers/hy2-udp-header-custom-native.md
     reviewed_at: '2026-11-05'
