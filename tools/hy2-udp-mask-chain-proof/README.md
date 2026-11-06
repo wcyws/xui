@@ -15,6 +15,8 @@ node tools/hy2-udp-mask-chain-proof/run.mjs run INPUT EXPECTED NEW_ROOT RESOURCE
 
 Build creates NEW_ROOT below `.local/hy2-udp-mask-chain/`, seals the exact source, binary, input and oracle, and performs no VM writes. Run uses that same sealed root once. It runs normal Save X through the ordered FinalMask controls, reopens the same DB/key in a fresh Controller and browser profile, checks the full Compile and explicit Push Task/Node readback, and consumes the original Clients Blob and second original ZIP file with the fixed Core. Both ZIP entries are checked against the same response and their pre-authored literals.
 
+The X/Y fixture uses a typed Freedom `final_rules` allow for the exact marker TCP destination `127.0.0.1/32` and supplied marker port. The corresponding Compile literals include this `finalRules` entry because the fixed Core otherwise blocks private destinations for HY2 ingress by default.
+
 The finite wrong-order control swaps only the two declared members in a copy, then restores from the unchanged Blob. Save-only Y checks the saved source and historical applied X, followed by Binding, raw/Base64 and mixed ZIP diagnostics. The evidence records process exits, exact payload bytes and the request window. Results apply to the supplied input and fixed Core, including the tested loopback path and explicit leaf pin.
 
 Cleanup stops the owned Controller, browser, consumers, marker and canonical Agent/Core, retains all original evidence and verifies released ports and the custody manifest. The PM owns disposition of the stopped canonical installation and restoration of the prior canonical state. For unknown SSH or Push outcomes, inspect the original receipt, process and revision before taking another action.

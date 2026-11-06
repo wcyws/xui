@@ -15,7 +15,7 @@ export async function normalNative(root,input,providerPath) {
  assert.equal(provider.schema,'xui-hy2-udp-mask-chain-resource/v1');assert.equal(provider.user,'root');
  assert.equal(hash(await readFile(provider.key_path)),provider.key_sha256);assert.equal(hash(await readFile(provider.known_hosts_path)),provider.known_hosts_sha256);
  const writers={
-  'W15-2228':'/opt/xui-pm15-2228-worker-3853',
+  'W15-2228':'/opt/xui-pm15-2228-worker-3853-r3',
   'PM15-2228':'/opt/xui-pm15-2228-pm-3853',
  };
  assert.equal(provider.control_owner,'PM15-2228');
