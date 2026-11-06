@@ -168,7 +168,9 @@ System经同一REST边界下载`xui-controller-v1`原tar.gz，恰含`controller.
 
 import的202仅接受；同ID/created_at Task经root排空/换库/重开/全依赖重建、全部Node纯贡献→原周期/F12之后回读complete/partial/unknown，domain success沿原HTTP映射succeeded。C27-F02 admission只直接CreateTask；真正直接C01-F04的caller是C00-F06所述`cmd/xpanel-controller.runController`，provider不调用Build/Start。旧Task不重放；安装/重开/新listener失败保原副本与cause，不能以202或已安装DB冒全部可用。R1-A中心时间点恢复、Node保全及完整字段/失败行为取[唯一合同](../pm/PM14/workers/controller-recovery.md)。
 
-### C02-F55 静态文件、native JSON与多Client ZIP（#1978/#1982/#1984/#1986/#2171/#2208/#2211/#2214/#2222）
+### C02-F55 静态文件、native JSON与多Client ZIP（#1978/#1982/#1984/#1986/#2171/#2208/#2211/#2214/#2222/#2226）
+
+[#2226](../pm/PM15/workers/hy2-udp-header-custom-native.md)在同一xray_json/all-clients wire消费HY2单UDP header-custom完整native，无新route/DTO/字段。mode空/prefix/standalone、client/server单数组/七字段/17表达、null/presence/精确uint64原值保留；实际选中递归metadata精准unsupported，null/空未选metadata不误拒。原HY2两version/TLS/h3/source/历史auth/当前Binding/B/A/runtime守卫保持；native可URI-null+standard_uri_unavailable，raw/Base64 unsupported/artifact-null、mixed整ZIP-null，mandatory原cause/零partial。W Alder及PM不同Rowan完整正常产品/原文件双向与有限负控恢复已分别核实，standalone不冒强制认证；错误语义及读取前校验不变。
 
 [#2222](../pm/PM15/workers/vless-tcp-header-custom-native.md)沿原xray_json及all-clients请求输出单TCP header-custom完整native，无新route/DTO/字段/编码。保原mask三数组/八TCPItem字段/17表达的原值，类型/长度与纯uint64事实仅作固定来源校验；clients/servers递归端点metadata精准unsupported，errors-only合法metadata保持。单TCP、既有transport/security/flow与非H3守卫、source/final历史认证/同Frozen端点及当前Binding/B/A/runtime不变，成功URI=null+standard_uri_unavailable；raw/Base64 unsupported/artifact-null、mixed整ZIP-null保持。Worker RAW/TLS和PM独立Ilex WS/TLS正常原Blob/双向/两负控恢复/source/ZIP证据取Task，不宣称全transport或新增监测执行。
 

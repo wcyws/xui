@@ -1,5 +1,9 @@
 # 多 Client 静态文件 ZIP — #1986
 
+## HY2 单 UDP header-custom #2226
+
+[#2226](hy2-udp-header-custom-native.md)沿原逐Client F09→F06→F08的同次完整artifact进入ZIP，URI-null不阻止native。任一blocked/unsupported仍整ZIP-null，mandatory仍原cause/零结果；不重建内层文件或共享不同Client source。W Alder与PM不同Rowan各核两Client原ZIP每entry完整独立literal和同次content字节，第二原文件固定Core双向消费；原source/身份/Binding/B/A/runtime和临时集合失效规则保持，无新wire。
+
 ## 当前同次 native ZIP 消费 #2222
 
 [#2222 VLESS单TCP header-custom](vless-tcp-header-custom-native.md)直接沿原逐Client F09/F08的同次完整artifact进入ZIP，URI=null可用；raw/Base64 unsupported或mixed任一缺artifact仍使整ZIP=null。PM独立Ilex正常Clients核两Client每entry与预封完整native及同次原content字节一致，标准解包后的第二Client原文件由固定官方Core实际双向消费。无新wire、缓存或内层生成器，各Client来源独立、原身份/资格及选择/失效规则保持；本题不扩原#1986 ZIP合同。

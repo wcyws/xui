@@ -2,17 +2,13 @@
 
 ## 当前唯一任务：HY2 单 UDP header-custom #2226
 
-Integrating PM15-2226 直属稳定 SUPERVISOR，唯一产品分支 `codex/pm15-hy2-udp-header-custom-2226`，起点 `fc1bfb2a17b0d26775f9b0951de5f6639c19850a`。2026-11-06 依用户恢复授权及 SUP 独审，本任 Astra/medium 唯一同任务继任经实际 READY 完成原 3804 换绑，旧任独立归档已核。完整结果、当前三字段、固定路径、授权及证据入口取[本题任务](workers/hy2-udp-header-custom-native.md)。
+Integrating PM15-2226直属稳定SUP `01a1af39-892b-7553-a66b-d261c4047195`，原PM/W不变，唯一产品分支 `codex/pm15-hy2-udp-header-custom-2226`、base `fc1bfb2a`。完整合同、本任SUP3840三字段、固定八产品/十六PM路径、验证和保管入口只取[本题任务](workers/hy2-udp-header-custom-native.md#当前结果职责与区间)。
 
-11-05 首冻结由原 PM 用本机新隔离进程实跑固定官方 Core 的 prefix/standalone，记录了双向成功、两向单处错 header 的四秒观察、恢复、metadata 匹配反证和 standalone 透传。准确含义和原件见本题合同。原 W 的正常 Save/同 DB-key 重开/完整 Compile/显式 Push/Clients Blob/ZIP 已在 SUP3817 首完整结果中由 PM 核原件；PM 不同输入 Rowan 已完成完整正常亲验；最终产品review/PR/main与Role/资源闭环仍未完成。
+产品/spec/provider及四材料独审已完成，原W Alder与PM独立预封Rowan完整正常链均通过；固定候选 `f10dbe52` 八文件以 `c06d4379` 精确集成。正常Save/同DB-key重开/完整14字段Compile/单Push/原Blob与两Client同次ZIP/Core双向、有限负控恢复/source/资格均按各自原件取证；standalone不是强制header认证，不冒新增监测执行。原失败、辅助诊断和新成功分列保全，完整来源见Task证据索引。
 
-当前稳定SUP `01a1af39-892b-7553-a66b-d261c4047195` 已核定独立Rowan完整normal和安全恢复。SUP3840有限段仅整合已验f10dbe52八产品/材料文件并在原十六PM路径/六catalog行允许字段整理必要current，保留全部成功失败原件。三字段、续任依据与精确范围取[原Task](workers/hy2-udp-header-custom-native.md#当前结果职责与区间)。首可审commit推原分支后交SUP决定下一有限安排；不normal重跑/远端处置，不唤醒W，不开PR/merge/accept，未delivered。
+本任只形成首可审产品候选并同步必要current/Reference/API/catalog，提交推送后交SUP落实下一有限最终review/PR/main/Role与资源收口；当前未delivered，本段不重跑normal、不远端处置、不唤醒W或开PR/merge/accept。其他已accepted能力直接取下列合同，不重建旧流程。
 
-PM 集成与独立亲验、Worker 实现与最小材料、SUP 高层纠偏沿原职责。前任 11-06 00:00 截止及 SUP 手动交接属于上一段；本任结束条件以实际恢复授权和本题三字段为准。 [职责原话](../../archive/2026-11-05_USER_ROLE_RESPONSIBILITY.md)
-
-[#2222 VLESS 单 TCP header-custom](workers/vless-tcp-header-custom-native.md)等有效旧合同/accepted证明按版本复用，原件、树/refs/bundles/DB-key及未Submit边界保持。VM23经本轮真实部署与cleanup后，canonical文件和成功运行根保全，服务loaded/inactive/MainPID0、无XUI/marker进程，PM fresh端口可用，Task/VM23控制已接回。它不再是冷空白；旧11-05及11-06 02:43/02:58的原PM观察均仅历史。后续资源使用须fresh并明确已安装对象处置，不删除保全现场套旧cold断言。证据与下一有限建议取本题Task；[NAS/双VM规范](../../user/USER_REQUIREMENTS.md#测试资源与宿主边界)不变。
-
-旧任个人状态、签署和当时判断的完整原版保留在 [基线 README](https://github.com/wcyws/xui/blob/0e390dc9e2ea5d529d919fdbfead40383f452f22/docs/pm/PM15/README.md)，不再作为 current 启动指令。有效能力仍直接进入下列原任务，不递归加载旧任过程。
+VM23由PM单写保管，Alder停止canonical已恢复，Rowan canonical与两成功运行根、3834失败根及全部DB-key/sidecars/seals/refs保留；资源不是cold，使用前须fresh与适用授权。VM22活动旧服务、NAS/154本段不动。[测试资源规范](../../user/USER_REQUIREMENTS.md#测试资源与宿主边界)和Task当前保管入口有效。历史个人状态/旧任指令保存在[旧基线README](https://github.com/wcyws/xui/blob/0e390dc9e2ea5d529d919fdbfead40383f452f22/docs/pm/PM15/README.md)，不作current启动指令。
 
 ## 逐入口监测的原导出消费者 #2056
 

@@ -1,11 +1,9 @@
 # PM15 当前能力与接续
 
-唯一当前能力为 [#2226 HY2 单 UDP header-custom 原生导出与真实消费](workers/hy2-udp-header-custom-native.md)，integrating PM15-2226，稳定 parent=SUPERVISOR。完整合同、原三字段、本段证据和下一有限安排只取该任务；Git/Role 实时事实取原 Issue 和消息箱。
+唯一当前能力为 [#2226 HY2 单 UDP header-custom 原生导出与真实消费](workers/hy2-udp-header-custom-native.md)，integrating PM15-2226，直属稳定SUP `01a1af39-892b-7553-a66b-d261c4047195`，原PM/W及唯一分支保持。当前SUP3840三字段、续任依据与结束条件取[原Task](workers/hy2-udp-header-custom-native.md#当前结果职责与区间)，不从旧截止/历史停派推权限。
 
-首冻结 f3f9d5d6/3787 已由 SUP 核定，固定 Core 接缝按版本复用。原 W 到 `3dca9916`，首次 Client Create 因 Alder v1 认证首尾空白失败，原件与失败部分 DB 按原包保全。SUP 登记 3794 同任务交接后，用户于 11-06 授权有限接续，原 3794 接续已到界；当前唯一 Astra/medium PM 经 SUP3804 实际 READY 完成换绑及独立归档核验。原 W 已自然结束，Task 与 VM23 的单写权归稳定 PM15-2226。
+已完成固定f10dbe52产品/spec/provider/四材料独审和focused0、W Alder及PM不同预封Rowan完整normal；产品八文件以c06d4379精确集成，必要current/Reference/API/catalog同轮对齐，535 Functions/永久owner/实际调用边保持。证明边界、失败与原始退出、全部原件直接索引在Task，不用产品输出造oracle，不重复旧accepted矩阵。
 
-完整目标保留正常 FinalMask Save→同 DB/key 新 Controller/browser→完整 Compile→显式 Push→Clients 原 Blob/Core/source/ZIP、PM 不同输入亲验和唯一产品 PR/main/Role/资源收口。Core-only 不计产品交付；有效旧合同及 accepted 证明按版本复用。
+本段终点是首可审commit推送与公开head/base/版本/验证包交SUP；下一由SUP落实有限最终review/PR/main/merge/accept、原W/PM及资源闭环或同任务接续。当前不是delivered，不因normal成功自动跨本段，不唤醒原W取无关文档，不操作远端资源。
 
-当前稳定SUP `01a1af39-892b-7553-a66b-d261c4047195` 已核定独立Rowan完整normal和安全恢复。SUP3840有限段仅整合已验f10dbe52八产品/材料文件并在原十六PM路径/六catalog行允许字段整理必要current，保留全部成功失败原件。三字段、续任依据与精确范围取[原Task](workers/hy2-udp-header-custom-native.md#当前结果职责与区间)。首可审commit推原分支后交SUP决定下一有限安排；不normal重跑/远端处置，不唤醒W，不开PR/merge/accept，未delivered。
-
-历史 PM15 计划和旧任原文完整保留在 [基线 PLAN](https://github.com/wcyws/xui/blob/0e390dc9e2ea5d529d919fdbfead40383f452f22/docs/pm/PM15/PLAN.md)。当前领域合同和能力入口见 [README](README.md)，不恢复旧任务的 Worker、停派或资源许可。
+VM23/Task仍PM唯一保管，Alder停止canonical恢复、Rowan完整canonical归档迁存，两成功根和3834失败/坏deps、全部DB-key/sidecars/seals/trees/refs/bundles保持。VM22活动旧服务、NAS/154本段不动。历史阶段原文保留在[e61455d1 Task](https://github.com/wcyws/xui/blob/e61455d1b9ccdfc73de7f765b7cc3455001d018d/docs/pm/PM15/workers/hy2-udp-header-custom-native.md)，旧领域计划取[原基线PLAN](https://github.com/wcyws/xui/blob/0e390dc9e2ea5d529d919fdbfead40383f452f22/docs/pm/PM15/PLAN.md)。领域入口见[README](README.md)。

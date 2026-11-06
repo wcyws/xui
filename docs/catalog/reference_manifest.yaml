@@ -241,6 +241,18 @@ repositories:
     rejected: per-read uuid, SSH reconnect or changed kernel release alone as reboot proof, writing boot markers, direct QEMU kernel boot as GRUB-default proof, operating-system boot as Core or limit readiness
     verification: fixed Linux and current SSH source read; independent dated Debian12 qcow2 and exact Linux50 deb verified against official SHA512 and SHA256; original pre-dispatch cloud input and verified downloads retained; updated pre-operation caller VM input used actual installed52 and original GRUB default UI, real kernel boot IDs53-to52 and a later same52 boot independently observed through normal System-Task-SSH; old boot at300seconds remained unknown with actual exit0, no replay; full same-boot SystemInfo, canonical Node-state and center preservation proven, no Core or Docker readiness claim
 - id: xray-core
+  hy2_udp_header_custom_native_2226_reference:
+    document: docs/pm/PM15/workers/hy2-udp-header-custom-native.md
+    reviewed_at: '2026-11-05'
+    commit: 5ca6f4b7d4dc20a881d4330e498892697627ec0c
+    latest_compared_commit: a52db8f6ed19384dbc91a6f7e2cf4c09fbe7c2ca
+    license: MPL-2.0
+    files: [infra/conf/transport_finalmask.go, infra/conf/common.go, transport/internet/finalmask/header/custom/udp.go, transport/internet/finalmask/header/custom/evaluator.go, transport/internet/finalmask/header/custom/state.go, transport/internet/finalmask/header/custom/config.go, transport/internet/hysteria/dialer.go, transport/internet/hysteria/hub.go]
+    units_read: [UDPItem_HeaderCustomUDP_Build_and_shared_argument_validation, PraseByteSlice_Int32Range_ParseRangeString, complete_UDP_evaluator_state_config_and_runtime_tests, actual_Hysteria_UDP_wrapper_QUIC_AuthHTTP_and_finalmask_manager]
+    adopted: single UDP mask with mode and ordered client-server arrays and seven item fields; existing XUI HY2 projection and shared finite type-length-uint64 checks; original values and null retained with exact MPL attribution
+    rejected: TCP two-dimensional sequences or delay-errors fields, dynamic byte interpreter, selected recursive metadata without matcher context, standard URI approximation, Core upgrade or dependency, server secrets and implicit endpoint
+    comparison: original fixed and specified fresh UDP Build and udp-evaluator-state units match; range semantics retained while wrapper and Hysteria interfaces differ; no whole latest equivalence or new Reference re-read claim
+    proof_boundary: original Core-only metadata and standalone passthrough counterevidence retained; fixed f10dbe52 Worker Alder and PM independent presealed Rowan full normal build-run0 with original Blob and ZIP bidirectional bytes and finite negative recovery; standalone is not mandatory header authentication; final PR and acceptance separate
   vless_tcp_header_custom_native_2222_reference:
     document: docs/pm/PM15/workers/vless-tcp-header-custom-native.md
     reviewed_at: '2026-11-05'
@@ -461,6 +473,19 @@ repositories:
     code_copied: false
 
 - id: 3x-ui
+  hy2_udp_header_custom_native_2226_reference:
+    document: docs/pm/PM15/workers/hy2-udp-header-custom-native.md
+    reviewed_at: '2026-11-05'
+    commit: 2730e4d071ae7d05225d44930463fccfa89b630e
+    latest_compared_commit: 83ea59fb693fee1815d867dff4d33028ddaf12a9
+    license: GPL-3.0
+    files: [internal/sub/json_service.go]
+    units_read: [complete_streamData_tlsData_genHy_and_specified_fresh_differences]
+    adopted: complete native client and public auth-stream-TLS layering comparison; actual implementation directly reuses XUI PreparedEndpoint and original helpers
+    rejected: copied GPL panel code, masquerade and server certificate paths, global mask merge, listen-derived endpoint, panel defaults or random configuration, broader filter-Hop-verification framework
+    comparison: original fixed and specified fresh related units compared; fresh helper-call changes do not define this task and do not imply the entire framework was read
+    proof_boundary: structure comparison only; fixed candidate Worker Alder and PM independent Rowan actual product proofs come from original XUI materials and presealed literals, not panel output
+    code_copied: false
   vless_tcp_header_custom_native_2222_reference:
     document: docs/pm/PM15/workers/vless-tcp-header-custom-native.md
     reviewed_at: '2026-11-05'

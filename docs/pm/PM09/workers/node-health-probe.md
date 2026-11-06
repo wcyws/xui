@@ -1,5 +1,9 @@
 # 每 Node 管理健康与逐入口真实代理检查 #2056
 
+## 同一导出输入扩展 #2226
+
+[HY2单UDP header-custom](../../PM15/workers/hy2-udp-header-custom-native.md)由原F09/F06返回同次完整native artifact，URI-null不阻止既有消费者；原source/历史认证/current资格/显式端点及客户端依赖不变。GET/选择/十分钟调度未改，本题正常Blob/Core与ZIP证明不冒新增监测执行。
+
 ## 同一导出输入扩展 #2222
 
 [VLESS单TCP header-custom](../../PM15/workers/vless-tcp-header-custom-native.md)沿原F09/F06取得同次完整native artifact，URI-null不另造文件；source/身份/资格/显式endpoint均按原provider，客户端依赖、选择/十分钟调度和GET/观察语义不改。本题Worker RAW/TLS和PM独立Ilex WS/TLS正常链只证明原文件消费，不是本合同新增监测执行证明。
