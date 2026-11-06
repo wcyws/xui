@@ -13,6 +13,7 @@ import (
 	nodemigrations "github.com/wcyws/xui/migrations/controller/nodes"
 	relaymigrations "github.com/wcyws/xui/migrations/controller/relay"
 	snapshotmigrations "github.com/wcyws/xui/migrations/controller/snapshots"
+	systemopsmigrations "github.com/wcyws/xui/migrations/controller/systemops"
 	taskmigrations "github.com/wcyws/xui/migrations/controller/tasks"
 	templatemigrations "github.com/wcyws/xui/migrations/controller/templates"
 	trafficmigrations "github.com/wcyws/xui/migrations/controller/traffic"
@@ -49,6 +50,7 @@ func RunControllerMigrations(ctx context.Context, db *sql.DB) (storecore.Migrati
 	definitions = append(definitions, templatemigrations.Definitions()...)
 	definitions = append(definitions, certificatemigrations.Definitions()...)
 	definitions = append(definitions, relaymigrations.Definitions()...)
+	definitions = append(definitions, systemopsmigrations.Definitions()...)
 	report, err := storecore.NewMigrator(db, definitions).Migrate(ctx)
 	if err != nil {
 		return report, err

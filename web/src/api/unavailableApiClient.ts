@@ -1,3 +1,4 @@
+import type { CommandPreset, CommandPresetInput, CommandPresetDelete } from './types';
 import type { CFXHTTPPreset, CFXHTTPPresetInput, HostnameBindingInput } from '../features/certificates/types';
 import type { DNSRecords, DNSUpsertInput } from './types';
 import type { CoreVersions, OfficialCoreVersions } from './types';
@@ -158,6 +159,11 @@ class UnavailableApiClient implements ApiClient {
 
   prepareProviderCleanup(_nodeId: string, _selection: CleanupSelection, _signal?: AbortSignal): Promise<Result<CleanupPlan>> { return unavailable(); }
   removeProviderBloat(_nodeId: string, _request: CleanupRequest): Promise<Result<TaskRecord>> { return unavailable(); }
+
+  listCommandPresets(): Promise<Result<CommandPreset[]>> { return unavailable(); }
+  createCommandPreset(_input: CommandPresetInput): Promise<Result<CommandPreset>> { return unavailable(); }
+  updateCommandPreset(_id: string, _input: CommandPresetInput): Promise<Result<CommandPreset>> { return unavailable(); }
+  deleteCommandPreset(_id: string): Promise<Result<CommandPresetDelete>> { return unavailable(); }
 
   runCustomCommand(_nodeId: string, _command: string): Promise<Result<TaskRecord>> {
     return unavailable();

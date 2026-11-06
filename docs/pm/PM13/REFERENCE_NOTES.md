@@ -1,5 +1,15 @@
 # PM13 参考选择
 
+## #2235 System 自存快捷命令
+
+1Panel 固定 `v2.2.5@e7ef35740ccd5ea026e091ee15168a2ba35ab923`。2026-11-06 核公开默认分支 `dev-v2` 的 HEAD 为 `d7783e72cb5ea6d0b5e17cb42afc4b6cff730791`，逐文件对照两版本。`core/app/{model,dto,repo,service}/command.go` 分别同 blob `0c76e13f`、`59d40704`、`807df054`、`099f5f37`。源码来自登记的固定 checkout 和上游精确 SHA。 [固定提交](https://github.com/1Panel-dev/1Panel/tree/e7ef35740ccd5ea026e091ee15168a2ba35ab923) · [当次 fresh 提交](https://github.com/1Panel-dev/1Panel/tree/d7783e72cb5ea6d0b5e17cb42afc4b6cff730791)
+
+- `model.Command` 和 `dto.CommandOperate` 同时有名称与文本，并携带 1Panel 自己的 type/group。 `CommandService.List` 调用 `CommandRepo.List` 按 name 读回文本，`SearchForTree` 把名称作为 label、保存的 Command 作为叶值。 `Create/Update` 按 name/type 检查重复并调用全局 GORM repo，单条 `Delete` 先查准确 ID，再删除该行。XUI 采用命名保存、列表回读、按 ID 编辑/删除与选择已有文本。XUI 的 Controller 全局库用同一 caller-owned SQLite 的唯一约束处理精确重名，并在原事务内写入读回。 [固定 service](https://github.com/1Panel-dev/1Panel/blob/e7ef35740ccd5ea026e091ee15168a2ba35ab923/core/app/service/command.go)
+- `frontend/src/views/terminal/command/operate/index.vue` 的单条 `onSubmit` 以 name 和 textarea 的完整值调用 `addCommand/editCommand`，成功后发 `search` 刷新。fresh `44a24e29` 相对固定 `6b4d5d4d` 只简化 group option，保存调用和字段相同。XUI 的新增/编辑显式保存，保持保存态、库编辑态和原执行编辑态各自独立。CSV、批量文本的分行/trim 和 group/type 属于 1Panel 的额外功能。 [固定管理表单](https://github.com/1Panel-dev/1Panel/blob/e7ef35740ccd5ea026e091ee15168a2ba35ab923/frontend/src/views/terminal/command/operate/index.vue)
+- 执行消费者在 `frontend/src/views/terminal/terminal/index.vue`。两版 `loadCommandTree` 均调 `getCommandTree('command')`。固定 `59b90c04` 的 `handleQuickCommandChange` 调 `executeCommand`，追加 LF 后直接给活动 tab 或所有 tab 的 `sendMsg`。fresh `a2a6889e` 改为同处调用 `sendToTerminals`，改用 store key 和 instance，仍在选择时追加 LF 并发送。外层 `terminal/index.vue` 从 `b8965f9e` 到 `17bb68a3` 调整 terminal setting/cleanup，仍挂原管理和终端 tab。XUI 只取从持久记录选择完整文本的行为，显式 Load 直接调用原 `CustomCommandControl.onCommand`，执行授权只由原 Node 核对与 Confirm 经 `runCustomCommand` 产生。 [固定终端消费者](https://github.com/1Panel-dev/1Panel/blob/e7ef35740ccd5ea026e091ee15168a2ba35ab923/frontend/src/views/terminal/terminal/index.vue#L387-L416) · [fresh 终端消费者](https://github.com/1Panel-dev/1Panel/blob/d7783e72cb5ea6d0b5e17cb42afc4b6cff730791/frontend/src/views/terminal/terminal/terminal/index.vue#L268-L286)
+
+官方手册的快速命令章节补证用户自存常用命令和核对目标的使用场景。XUI 直接复用已有校验、SQLite/事务、common 和原命令消费链，具体调用和适配在[本题任务](workers/command-presets.md#直接调用与首段实证)。1Panel 的 GPLv3 源码本题仅作行为对照，未复制。 [官方手册](https://1panel-dev.github.io/docs/v2/user_manual/terminal/) · [许可证](https://github.com/1Panel-dev/1Panel/blob/e7ef35740ccd5ea026e091ee15168a2ba35ab923/LICENSE)
+
 ## #2046 明确服务停止与软件包移除
 
 问题：用户明确选择 service 和 package:architecture 后，如何准确准备并限定影响，经原 Task/认证 SSH 停止服务和移除包，分别保存停止阶段、卸载后与失败/未知事实。
