@@ -4,9 +4,9 @@
 
 Integrating PM15-2226 直属稳定 SUPERVISOR，唯一产品分支 `codex/pm15-hy2-udp-header-custom-2226`，起点 `fc1bfb2a17b0d26775f9b0951de5f6639c19850a`。2026-11-06 依用户恢复授权及 SUP 独审，本任 Astra/medium 唯一同任务继任经实际 READY 完成原 3804 换绑，旧任独立归档已核。完整结果、当前三字段、固定路径、授权及证据入口取[本题任务](workers/hy2-udp-header-custom-native.md)。
 
-11-05 首冻结由原 PM 用本机新隔离进程实跑固定官方 Core 的 prefix/standalone，记录了双向成功、两向单处错 header 的四秒观察、恢复、metadata 匹配反证和 standalone 透传。准确含义和原件见本题合同。原 W 的正常 Save/同 DB-key 重开/完整 Compile/显式 Push/Clients Blob/ZIP 已在 SUP3817 首完整结果中由 PM 核原件；PM 不同输入独立终验和产品生命周期仍待验。
+11-05 首冻结由原 PM 用本机新隔离进程实跑固定官方 Core 的 prefix/standalone，记录了双向成功、两向单处错 header 的四秒观察、恢复、metadata 匹配反证和 standalone 透传。准确含义和原件见本题合同。原 W 的正常 Save/同 DB-key 重开/完整 Compile/显式 Push/Clients Blob/ZIP 已在 SUP3817 首完整结果中由 PM 核原件；PM 不同输入 Rowan 已完成完整正常亲验；最终产品review/PR/main与Role/资源闭环仍未完成。
 
-SUP3837本段已到界：全新locked依赖/源码下未改Rowan完整build/init/run均0，本人核X/Y全Save/重开/14字段Compile、单Push六阶段、原Blob/两Client原ZIP/Core双向、有限负控恢复/source/资格，15项原bytes全等。Rowan九对象全归档/迁存后，Alder九对象恢复，fresh140对象/owner/services全等，两服务enabled/inactive/MainPID0，无本题进程；全部旧失败/新成功原件保全。准确三字段、证据与接续点见[原Task](workers/hy2-udp-header-custom-native.md#当前结果职责与区间)末节。首结果交SUP核下一有限产品收口或同任务接续；原W不唤醒，不自动PR/merge/accept，尚未delivered。
+当前稳定SUP `01a1af39-892b-7553-a66b-d261c4047195` 已核定独立Rowan完整normal和安全恢复。SUP3840有限段仅整合已验f10dbe52八产品/材料文件并在原十六PM路径/六catalog行允许字段整理必要current，保留全部成功失败原件。三字段、续任依据与精确范围取[原Task](workers/hy2-udp-header-custom-native.md#当前结果职责与区间)。首可审commit推原分支后交SUP决定下一有限安排；不normal重跑/远端处置，不唤醒W，不开PR/merge/accept，未delivered。
 
 PM 集成与独立亲验、Worker 实现与最小材料、SUP 高层纠偏沿原职责。前任 11-06 00:00 截止及 SUP 手动交接属于上一段；本任结束条件以实际恢复授权和本题三字段为准。 [职责原话](../../archive/2026-11-05_USER_ROLE_RESPONSIBILITY.md)
 

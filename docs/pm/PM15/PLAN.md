@@ -6,6 +6,6 @@
 
 完整目标保留正常 FinalMask Save→同 DB/key 新 Controller/browser→完整 Compile→显式 Push→Clients 原 Blob/Core/source/ZIP、PM 不同输入亲验和唯一产品 PR/main/Role/资源收口。Core-only 不计产品交付；有效旧合同及 accepted 证明按版本复用。
 
-SUP3837本段已到界：全新locked依赖/源码下未改Rowan完整build/init/run均0，本人核X/Y全Save/重开/14字段Compile、单Push六阶段、原Blob/两Client原ZIP/Core双向、有限负控恢复/source/资格，15项原bytes全等。Rowan九对象全归档/迁存后，Alder九对象恢复，fresh140对象/owner/services全等，两服务enabled/inactive/MainPID0，无本题进程；全部旧失败/新成功原件保全。准确三字段、证据与接续点见[原Task](workers/hy2-udp-header-custom-native.md#当前结果职责与区间)末节。首结果交SUP核下一有限产品收口或同任务接续；原W不唤醒，不自动PR/merge/accept，尚未delivered。
+当前稳定SUP `01a1af39-892b-7553-a66b-d261c4047195` 已核定独立Rowan完整normal和安全恢复。SUP3840有限段仅整合已验f10dbe52八产品/材料文件并在原十六PM路径/六catalog行允许字段整理必要current，保留全部成功失败原件。三字段、续任依据与精确范围取[原Task](workers/hy2-udp-header-custom-native.md#当前结果职责与区间)。首可审commit推原分支后交SUP决定下一有限安排；不normal重跑/远端处置，不唤醒W，不开PR/merge/accept，未delivered。
 
 历史 PM15 计划和旧任原文完整保留在 [基线 PLAN](https://github.com/wcyws/xui/blob/0e390dc9e2ea5d529d919fdbfead40383f452f22/docs/pm/PM15/PLAN.md)。当前领域合同和能力入口见 [README](README.md)，不恢复旧任务的 Worker、停派或资源许可。

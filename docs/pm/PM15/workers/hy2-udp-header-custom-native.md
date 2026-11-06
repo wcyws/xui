@@ -2,15 +2,15 @@
 
 ## 当前结果、职责与区间
 
-唯一 integrating PM15-2226，直属稳定 SUPERVISOR `01a1af12-4f43-7ae0-b255-3221f1d8ed44`，assigned `/work/xui/.worktrees/pm15-hy2-udp-header-custom-2226`，唯一产品分支 `codex/pm15-hy2-udp-header-custom-2226`，起点 `fc1bfb2a17b0d26775f9b0951de5f6639c19850a`。本任 `01a1aed6-9449-7a42-a5a1-1ef35c21f4fc`，root 自有环境、独立持久非 fork、Astra/medium、never/full、无 helper。11-06 经稳定 SUP 的实际 `pm3804-review.md` READY 后，fresh 核旧任最新 `01a1aed4` completed/null 与完整空队列，沿唯一 `pm3804-result.json` 完成换绑，paused=0；旧任独立归档已核。回执取 authority `pm3804-native/finish-handoff.json` 与 assigned `.local/hy2-udp-header-custom/pm3804-v3/archive-list.json`。
+唯一 integrating PM15-2226，直属稳定 SUPERVISOR `01a1af39-892b-7553-a66b-d261c4047195`，assigned `/work/xui/.worktrees/pm15-hy2-udp-header-custom-2226`，唯一产品分支 `codex/pm15-hy2-udp-header-custom-2226`，起点 `fc1bfb2a17b0d26775f9b0951de5f6639c19850a`。本任 `01a1aed6-9449-7a42-a5a1-1ef35c21f4fc`，root 自有环境、独立持久非 fork、Astra/medium、never/full、无 helper。11-06 经稳定 SUP 的实际 `pm3804-review.md` READY 后，fresh 核旧任最新 `01a1aed4` completed/null 与完整空队列，沿唯一 `pm3804-result.json` 完成换绑，paused=0；旧任独立归档已核。回执取 authority `pm3804-native/finish-handoff.json` 与 assigned `.local/hy2-udp-header-custom/pm3804-v3/archive-list.json`。
 
 完整目标是正常管理员配置 HY2 单 UDP header-custom→Save→同 DB/key 新 Controller/browser 全文回读→完整 Compile→显式 Push→Clients 同次原 Blob/ZIP→固定官方 Core 双向真实消费，以及 source/身份/资格边界、PM 不同输入亲验、唯一产品 PR/main、Worker/PM/资源闭环。[Issue2226](https://github.com/wcyws/xui/issues/2226)与同 authority 目录 `pm-assignment.md`、`capability-decision.md` 是指派来源。
 
-当前依据为 authority `sup3837-pm-interval.json` 与指令 `sup3837-locked-deps-build-first-normal`。3834首次失败/完整恢复保全于 `.local/hy2-udp-header-custom/pm3834-independent/`，坏deps及失败根原位不改。本任亲核九对象保管/恢复和同一Rowan封存，可直接消费既有独审结论并恢复固定README依赖方式，避免重建原件映射；本次续任只到一次新根build+run首结果及安全返回。先全新源码/新deps tracked web+locked npm ci、固定browser/Core，完整本地build/init/seal成功后才fresh远端迁存，不以局部tsc核验当build。新根 `/opt/xui-pm15-2226-rowan-v3-independent-3837`，新保管根 `/opt/xui-pm15-2226-custody-3837/{alder-original,rowan-result}`；可按fresh逐件相等复用3834已验归档与本机副本。原W不唤醒，VM22/NAS/154不动，四材料/输入/oracle不改。 本段首次完整build/run均0且安全保管/恢复已完成，结果取末节；下一由SUP核定，不自扩产品收口。
+当前依据为 authority `sup3840-decision.md`、`sup3840-pm-interval.json`及指令 `sup3840-takeover-bounded-product-integration`。新稳定SUP沿唯一sup3839-result实际换绑；原PM/W保持。本任亲审固定候选/provider并亲跑不同Rowan完整正常链及保管恢复，下一仅把同一已验字节与边界带入唯一产品分支/current，保留本人输入/原件映射，不再运行或改输入；续任只到首可审产品候选，不覆盖未来PR/merge/accept。执行前fresh main仍fc1bfb2a，PM起始e61455d1；产品八文件仅取f10dbe52，原十六PM路径/六catalog行允许字段不扩。
 
-- scope：原PM15-2226保持精确f10dbe52与未改Rowan-v3，在全新源码/依赖/本地normal根按固定README locked npm ci准备并先完成一次完整build；成功且seal核清后，按已验九对象方案fresh迁存VM23 Alder停止现场，执行一次完整Rowan run及安全保管/恢复。
-- end_condition：首完整Rowan正常结果或首新重要反证/unknown及必要安全返回已报告SUP；新依赖或build失败时VM23不动，远端运行后按原九对象方案保管新现场并恢复Alder停止canonical；到点由SUP决定接续/交接，不自行第二次重跑，不产品PR/merge/accept。
-- review_triggers：出现非已知copytree原因的新失败、需要修改输入/oracle/产品/四材料、资源/单写者/归属或保管hash变化、unknown/inflight、上下文/职责可靠性下降，停止依赖并交回，不沿本授权连续修复重试。
+- scope：原PM15-2226在原assigned/唯一分支，将已完整独审及不同Rowan正常亲验的精确f10dbe5298a40003902791abb65d78321493fe28产品与四材料集成为首可审产品候选；同轮原位整理原f3f9冻结的十六文档路径和六catalog行允许字段，保留全部原证据/原件和原PM/W。
+- end_condition：首完整可审集成commit已提交推送，公开包给出exact head/base、产品及材料版本对应、必要文档和实际验证/复用边界、剩余PR/main/Role/资源项，或首重要冲突/精确依赖已交SUP；到点由SUP决定下一有限产品交付或同级接续。本段不开PR、不merge/accept、不normal重跑、不远端资源处置。
+- review_triggers：集成出现固定候选以外的产品/四材料差异、实际main/provider变更导致原证明失效、文档/canonical/ownership冲突、需新增路径/业务行为/输入/预期/远端操作、未知请求或本人上下文可靠性下降时停受影响动作，报告原证据，不自扩修复。
 
 原 W 的候选提交至 `3dca9916`，首次正常初始化被 PM v1 首尾空白认证阻断，停在真实 Client Create。W 已于 3790/3793 交回 VM23 和 Task，SUP3800 接续前核原 W 最新 turn 自然 completed/error=null、队列为空。原派前“完整前置已通过”的错误原文保留在不可变 `c0e9982d`/`29285786`、原请求及 3792 报告，当前结论以真实前置为准。原 3794 包保全取 assigned `.local/pm15-2226-first-freeze/pm3792-handoff.md`；本任直接接续包为 `pm3800-normal-resume/pm3803-handoff.md` 完整补充。
 
