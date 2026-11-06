@@ -90,6 +90,18 @@
 
 表内权限取原 #2230、首冻结及 SUP3880 同任务续任。原 F01、HTTP/router/store、Compiler、Web、Node/Agent、go.mod/migrations 及旧工具只读。当前没有需改 UI 的接线缺口。任何确需越界的证据先沿 PM→SUP 核定。共享文档由 integrating PM 单写并随产品同 PR，永久 owner、ID/kind/points、实际 calls/callers/edges 保原值，只有实际影响的行/字段才改。
 
+## 首次真实集成检查点与下一接续
+
+2026-11-06 09:47:05 UTC，W15-2230 在 `c60f646105726bfa9f571d1ef5a9e3f00122338e` 走原嵌入 SPA 的 RAW/TLS 正常链。PM 复核消息 3884 和原回包、文件及双端日志。现有控件保存 `[header-custom A, Sudoku, header-custom B]`，同 DB/key 的新 Controller/browser 回读完整文档与三项原值，十四字段 Compile 与预封值全等。显式 Push 的 Task `b9f9eef6278be1d8b1fe95bb106f648c` 六阶段 succeeded/applied，revision `e30cfd25f5bd3a6948bdeb90956b91e2`。Push 后、只 Save Y 后及再用 applied X 后三个实读点为同 Core boot、同 revision 和同 active 配置。
+
+PM 从单次原响应核 Blob，独立解两 Client 的同次 ZIP，逐项与各自响应内原 content 字节比对。单 Blob 与 ZIP 首项 SHA256 `762c9e13f4b10880a2ead0258e31bc67092dbb926d464d79f8f9979f4a499182`，ZIP 第二项 `f9eebffcee587fdebd143056fa7dc88dea453890bc54de60ea384e0d54bac623`。固定 Core `26.7.28/5ca6f4b` 直接读单 Blob、第二原 ZIP 项、原 Blob 恢复和 Y 后 applied X，四场 curl/Core 均 0，上传和回复与预封字节相同，各一条 marker。只交换预封两项的副本 curl 56、零 marker。运行结论限本 RAW/TLS 输入和该观察窗口。Worker 原件位于其 assigned `.local/vless-tcp-mask-chain/cobalt-russet-run2/`。PM 的 `first-normal-raw-audit.json` 摘要为 `17e3441c51f144eda0f98452e7c458d00fdb955b7660edb32b391c9669379c9d`。
+
+Worker 消息 3886 交回 detached `a78d3f52844a8209c43de44964a74a0701086b7b`，对 `b4baeeae` 的七条路径与授权一致。公共 SQLite RED→GREEN 和 HTTP export 已报告通过。首场在 Push 前发现空 warnings 应沿原 wire 为 null，Worker 依源码另封后保留原件。上述 RAW/TLS 场的 runner 在末段把既有 raw 诊断误断到 `.finalmask.tcp` 而退出 1，原回包为 `.finalmask`、artifact=null。`11d3f7df` 只修材料断言，原 DB/key 副本的独立新进程尾段完成 raw/Base64、manual、Binding 和 mixed ZIP-null，退出 0、零 Push 和 VM 写。交回头有新 build seal，修正后的整场、PM 独立 WS/TLS 验证和旧 Sudoku 单断言同步后的受影响测试仍待 fixed-head 阶段。
+
+W 以 3886 明确释放 VM23 writer，原 turn 已自然 completed、runtime idle。PM 09:56:48 UTC 按固定 SSH pin 只读核同 machine/boot、原 SSH PID/starttime、两个停止的 unit、空测试端口和 Agent socket absent，原九组 21 个对象的 bytes/metadata 与保全清单相同。现场无在途写入，PM 接回唯一协调和写权，Worker 现场根及全部原件按原址留存。PM 的 `vm23-pm-return-readback.json` 摘要为 `4fbf6caee6e8111246c3a253ab08288577bec1200a8590375233dcfc8e2ba939`。
+
+本段以向 SUP 提交此检查点到界。建议续原 PM 到交出 exact-head 独验结果或实质反证。接续入口是将 `a78d3f52` 的精确授权提交集成至原分支、同步 PM-only 单行、核受影响测试，再用派前封存的 Maple/Slate WS/TLS 和独立新资源跑完整用户链。续原任可直接用本次已核的原回包、两套预封输入及单写交回，避免交接人重建 RAW 断言修正与独立 WS/TLS 验证的界线。授权和路径已对齐，远端 main 仍为原基线，已有实证、材料退出和剩余独验边界均有原件。该依据只到 exact-head 独验结果或实质反证；出现来源/合同反证、writer 冲突或新 unknown 先沿直属链复核。产品验收、合并及 Role 收口仍在原 #2230。
+
 ## 资源保管与到界接续
 
 VM23 由稳定 SUP 移交本 PM 作 #2230 唯一协调与单写 owner。08:17:44 UTC 是上任历史观察。本 PM 09:27 UTC 以项目固定 host pin fresh 核同一机器、boot、SSH 及监听，原两项 unit loaded/enabled/inactive、MainPID=0，原 Agent UDS 不存在。派前实际写入须再次核同机/boot、空端口、无冲突进程和本题私有 custody；以当次 manifest 及严格 SSH 回执核原 canonical 与 authorized_keys 保全。精确资源和 writer 证据取 PM assigned `.local/vless-tcp-mask-chain/sup3880/`。
