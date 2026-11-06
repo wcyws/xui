@@ -113,3 +113,22 @@ VM23 现场准备阶段由本 PM 单写。仅在 fresh 保全完成、专用 key
 VM22 active 未分配。双 VM 既有权限沿当前用户要求。NAS 限中心 UI 官方 Docker 与自建 test 最小权限，用完回收。154 授权已过期。旧 Alder 九对象/140 清单、Rowan、Lichen/Garnet 及全部成功失败、DB-key/input/expected/seals/trees/refs 按原址保全。Lichen unknown/window_invalid 和 Garnet 连续 confirmed 分列，#2226 无预写 hash 的派生 verification 保原证据性质。
 
 `sup3889` 段由原 PM 独占 VM23，现场写入前 fresh 核同机、boot、SSH、canonical、进程、端口及两类原件，分别保 W 已停 canonical 测试对象与原九组 21 个保全对象。PM 独立新场的实际资源、writer 与交回证据留 assigned 私有入口。到界交 exact-head 证据、资源实际状态和下一接续点。
+
+## W15-2230 实际交付与 VM23 交回
+
+本任首业务 turn `01a1b036-7e28-75d0-bffb-a9d7c45d7bac` 的实际输入和附加区间与本树 `.local/vless-tcp-mask-chain/worker-{request,result}.json` 一致。原 thread `01a1b036-7de2-7011-82a3-e6218fe7b9ab` 独立持久，source 为 vscode，Sol/high、never/full。工作树 detached 取得已发布合同 `b4baeeaea34d8a9d1dabbf3439017f937f988591`，由 PM 从此链集成。
+
+- `7f1db5cc` 增加真实 SQLite F09 行为回归，`f19052da` 只接入多 TCP 组合及逐项校验。直接调用同次 PreparedEndpoint 的原四个 VLESS 投影/encoder helper 和两个叶校验。固定 `5ca6f4b7` 的 TCP append/反向包裹及 Sudoku 两方向已核，与 fresh `bb335c6b` 的 TCP manager 接口差异按固定二进制处理。3x-ui `2730e4d0` 的 `streamData/genVless/tlsData/realityData` 用于结构对照。采用本项目显式端点、公开派生和原文件投影。
+- `red-fixture-fixed.log` 在旧实现得到整段 `.finalmask.tcp` unsupported，`green-sqlite.log` 验证完整原文件字节、相同项重复、非末位 Sudoku、final settings absent/null、alias、精确 uint64、成员路径和分层资格。applied X / saved Y 同源身份与端点、当前 Binding/B/A/runtime 和单连接 SQLite query_only 沿真实 provider。HTTP export 包通过。整 export 包唯一旧断言 `vless_sudoku_native_test.go:95` 仍要求整体路径，`green-export.log` 保留实际失败。该路径交 PM 集成，只需把 fragment 例改为 `.finalmask.tcp[1].type`，见消息 3882。
+- `4d31e473`、`c60f6461`、`11d3f7df` 提供 [build/run 材料](../../../../tools/vless-tcp-mask-chain-proof/README.md)。直接构建冻结版本 `tools/vless-tcp-header-custom-proof/prepare.go`，并按本题资源、TCP 控件、负控和证据适配 `tools/hy2-udp-mask-chain-proof/{run,normal-native}.mjs` 的原完整单元。采用固定 Core `26.7.28/5ca6f4b`、tracked npm lock、Chrome 154、Playwright 1.64.0。运行材料只用于此真实产品路径。
+
+本地原件均在 assigned `.local/vless-tcp-mask-chain/`。Cobalt/Russet RAW/TLS 独立预封的 X 为 [header A, Sudoku, header B]，两 header 使用不同原字面量，Y 独立换 mask、公开端点/SNI 和主 Client UUID。负控提前封定只交换 X[0] 与 X[1]，保留 X[2]、端点、认证和信任值。两 Client、DB/key、证书、双向二进制载荷独立。原封存 `cobalt-russet/preflight.sha256` 摘要 `8b836c0a6d575470f33498a2b69d4ab47e524f4364f1c6c8716c9d97cee7ea36`；首次在本地已 Save/回读，Compile 仅 `warnings: []` 与原接口 nil→null 不符，在 VM reserve 和 Push 前退出 1。原件保留。按 `cloneWarnings` 与原 HTTP DTO 另封两份 Compile 的空值表示，余下 input/bytes 原样，`cobalt-russet-wire-null/preflight.sha256` 摘要 `be6fadbb8b8a3e3b91e9b07148d94c7f56a3b34b9d82a9d81b5b97929325e38d`。
+
+| 实际原件 | 结果 |
+|---|---|
+| `cobalt-russet-run2/`，09:46:45–09:47:26 UTC | 嵌入 SPA 从空列表经三原 TCP 控件 Submit/Save X，同 DB/key 新 Controller PID/browser 全 typed 文档与控件回读，十四字段 Compile 全等。真实正常 SSH trust 与显式 Push 仅一次，Task `b9f9eef6278be1d8b1fe95bb106f648c` 六阶段 succeeded/applied，revision `e30cfd25f5bd3a6948bdeb90956b91e2`。连续 Core boot `45828:6685081` 的初始、Save-only Y 后和历史 X 流量后观察均 confirmed；停止时保留的 active Core JSON 与 Compile X 同值 |
+| 同目录的 `blob-x*`、`zip-*`、`*-remote-result.json` 和 `remote-evidence/` | 单项原预览/Blob 和两 Client 同次 ZIP 逐原响应比较。固定 Core 直接消费单项原 Blob、第二原 ZIP entry、原 Blob 恢复和 Y 后 applied X。四场 curl 0、双向 exact、marker 各 +1。错序副本仅交换预封下标，curl 56、marker 0，五个 Core 客户端实际退出均 0。单项和 ZIP 首项 SHA256 `762c9e13f4b10880a2ead0258e31bc67092dbb926d464d79f8f9979f4a499182`，ZIP 第二项 `f9eebffcee587fdebd143056fa7dc88dea453890bc54de60ea384e0d54bac623`。首集成报告 3884 |
+| 同目录 Y 及最后 raw 回包 | Y 仅正常 Save 并换当前 UUID，同库同 key 新 PID/browser 原控件及十四字段 Compile 全等。saved Y 用新身份、端点和 mask 且 unapplied；applied X 仍原 revision、历史身份和完全相同 Blob，固定 Core 再传双向。整场 runner 退出 1 来自复用材料的 raw 路径断言，原 200 回包正确给 `.streamSettings.finalmask`，`11d3f7df` 修正断言 |
+| `cobalt-russet-run2-qualifications/`，09:48:33–09:48:37 UTC | 用停止后的原 Controller DB/key 逐字节副本、新 Controller/browser 续核已修正 raw/Base64、manual、当前 Binding 禁用/恢复及 mixed ZIP-null；退出 0。VM Core 保持停止，独立运行观察按实际为 unknown。此尾段零 Push、零 VM 写，原现场窗口与停止后尾段各自保留。最后修正后的整场入口交 PM 独立运行 |
+
+VM23 本任最后写入为原生产生命周期清理。专用 key/pin 的 fresh 只读 `vm23-control-readback.json` 证明同 machine/boot、两 canonical unit loaded/inactive 且 MainPID 0、Agent socket absent、32131–32135 空闲、消费者/marker/Agent/Core 进程均已退出。原 SSH PID 332/starttime/exe、authorized_keys 摘要及 custody manifest 摘要保持。四个 Controller 正常退出，相关 Chrome profiles 无剩余进程。保留停止后的 canonical、远端根 `/opt/xui-pm15-2230-worker`、原 seal 与全部回执；远端及本地 `remote-evidence.tar` 同 SHA256 `b1688ef8239369029b2c0c81115a66bf190983890a0f763d2db04d5d099f7980`。本任以最终 mailbox delivery 结束现场唯一写入权，由 PM15-2230 接回协调与独验。PM 的接续点为集成此 detached commits、同步旧断言并按自己预封输入亲验；用户链的运行结论限于本次实际 RAW/TLS 与固定 Core。
