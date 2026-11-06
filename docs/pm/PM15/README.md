@@ -2,15 +2,15 @@
 
 ## 当前唯一任务：HY2 单 UDP header-custom #2226
 
-Integrating PM15-2226 直属稳定 SUPERVISOR，唯一产品分支 `codex/pm15-hy2-udp-header-custom-2226`，起点 `fc1bfb2a17b0d26775f9b0951de5f6639c19850a`。2026-11-06 依用户恢复授权及 SUP 独审，唯一同任务继任已完成原 3794 换绑，旧任已归档。完整结果、当前三字段、固定路径、授权及证据入口取[本题任务](workers/hy2-udp-header-custom-native.md)。
+Integrating PM15-2226 直属稳定 SUPERVISOR，唯一产品分支 `codex/pm15-hy2-udp-header-custom-2226`，起点 `fc1bfb2a17b0d26775f9b0951de5f6639c19850a`。2026-11-06 依用户恢复授权及 SUP 独审，本任 Astra/medium 唯一同任务继任经实际 READY 完成原 3804 换绑，旧任独立归档已核。完整结果、当前三字段、固定路径、授权及证据入口取[本题任务](workers/hy2-udp-header-custom-native.md)。
 
 11-05 首冻结由原 PM 用本机新隔离进程实跑固定官方 Core 的 prefix/standalone，记录了双向成功、两向单处错 header 的四秒观察、恢复、metadata 匹配反证和 standalone 透传。准确含义和原件见本题合同。正常 Save/同 DB-key 重开/完整 Compile/显式 Push/Clients Blob/ZIP、PM 独立终验和产品生命周期仍待验。
 
-原 `W15-2226` 产品候选至 `3dca9916`，Alder v1 首次 Client Create 的输入反证保全。Alder/Rowan-v2 的两独立新库通过四次 Create、两次 UpdateTx 与重开读回。SUP3800 接续原 W 后，Alder-v2 的正常构建在 `fixture-init` 被真实 Node A quota provider 拒绝，两套 v2 封存都沿用了合同域外的 `node_usage_mode=proxy`。首反证 3803 已核，原 W 已自然结束，Task 与 VM23 归稳定 PM。完整准备与正常链待同任务交接后的有限安排。
+原 `W15-2226` 产品候选至 `3dca9916`，Alder v1 首次 Client Create 的输入反证保全。Alder/Rowan-v2 的两独立新库通过四次 Create、两次 UpdateTx 与重开读回。SUP3800 接续原 W 后，Alder-v2 的正常构建在 `fixture-init` 被真实 Node A quota provider 拒绝，两套 v2 封存都沿用了合同域外的 `node_usage_mode=proxy`。首反证 3803 已核，原 W 已自然结束，Task 与 VM23 归稳定 PM。本任 SUP3804 已另封两组合法 v3，在各自新根/DB-key 通过原完整 build/init、全部准备 provider 和真实 Update 提交重开读回；三字段及公开证据取本题 Task。当前有限段到界，正常链/PM 独立终验/产品 PR 待 SUP 后续裁决，未 delivered。
 
 PM 集成与独立亲验、Worker 实现与最小材料、SUP 高层纠偏沿原职责。前任 11-06 00:00 截止及 SUP 手动交接属于上一段；本任结束条件以实际恢复授权和本题三字段为准。 [职责原话](../../archive/2026-11-05_USER_ROLE_RESPONSIBILITY.md)
 
-[#2222 VLESS 单 TCP header-custom](workers/vless-tcp-header-custom-native.md)、VLESS TCP Sudoku、HY2 Sudoku/GECKO、VLESS encryption 与原三格式/ZIP 的有效合同及证明按版本复用。旧 accepted 链、#1403 与文档原未 Submit、指定树/refs/bundles/DB-key 和输入预期沿原保全边界。原 PM 的 11-05 15:06 UTC VM23 观察保留。11-06 本任在 02:43 UTC 派前和 02:58 UTC 接回后只读核对同一 VM23，相关 canonical、服务、进程与监听均未出现。后续使用前由当时单写者 fresh 核。资源权限取[最新 NAS/双 VM 规范](../../user/USER_REQUIREMENTS.md#测试资源与宿主边界)。
+[#2222 VLESS 单 TCP header-custom](workers/vless-tcp-header-custom-native.md)、VLESS TCP Sudoku、HY2 Sudoku/GECKO、VLESS encryption 与原三格式/ZIP 的有效合同及证明按版本复用。旧 accepted 链、#1403 与文档原未 Submit、指定树/refs/bundles/DB-key 和输入预期沿原保全边界。原 PM 的 11-05 15:06 UTC VM23 观察保留。11-06 前任在 02:43 UTC 派前和 02:58 UTC 接回后只读核对同一 VM23，相关 canonical、服务、进程与监听均未出现。后续使用前由当时单写者 fresh 核。资源权限取[最新 NAS/双 VM 规范](../../user/USER_REQUIREMENTS.md#测试资源与宿主边界)。
 
 旧任个人状态、签署和当时判断的完整原版保留在 [基线 README](https://github.com/wcyws/xui/blob/0e390dc9e2ea5d529d919fdbfead40383f452f22/docs/pm/PM15/README.md)，不再作为 current 启动指令。有效能力仍直接进入下列原任务，不递归加载旧任过程。
 
