@@ -6,7 +6,7 @@
 
 完整目标是正常管理员配置 HY2 单 UDP header-custom→Save→同 DB/key 新 Controller/browser 全文回读→完整 Compile→显式 Push→Clients 同次原 Blob/ZIP→固定官方 Core 双向真实消费，以及 source/身份/资格边界、PM 不同输入亲验、唯一产品 PR/main、Worker/PM/资源闭环。[Issue2226](https://github.com/wcyws/xui/issues/2226)与同 authority 目录 `pm-assignment.md`、`capability-decision.md` 是指派来源。
 
-当前依据为 authority `sup3834-pm-normal-interval.json` 与指令 `sup3834-preserve-vm23-rowan-normal`。3832完整候选独审/材料版本、亲封Rowan和刚核VM23完整对象清单可直接消费，保持本任连续保管与独验比重建这些依据更可核；续任只到本次首结果及安全恢复，不扩到PR。SUP明确授权九对象完整归档/本机副本/非覆盖迁存、必要daemon-reload、fresh cold后一次Rowan build+run及保管新结果/恢复Alder停止canonical。保管根 `/opt/xui-pm15-2226-custody-3834/{alder-original,rowan-result}`，新normal远端根 `/opt/xui-pm15-2226-rowan-v3-independent`；原成功根保持原位，原W不唤醒，VM22/NAS/154不动。执行证据取本机 `.local/hy2-udp-header-custom/pm3834-independent/`，未做事实不冒已完成。
+当前依据为 authority `sup3834-pm-normal-interval.json` 与指令 `sup3834-preserve-vm23-rowan-normal`。3832完整候选独审/材料版本、亲封Rowan和刚核VM23完整对象清单可直接消费，保持本任连续保管与独验比重建这些依据更可核；续任只到本次首结果及安全恢复，不扩到PR。SUP明确授权九对象完整归档/本机副本/非覆盖迁存、必要daemon-reload、fresh cold后一次Rowan build+run及保管新结果/恢复Alder停止canonical。保管根 `/opt/xui-pm15-2226-custody-3834/{alder-original,rowan-result}`，新normal远端根 `/opt/xui-pm15-2226-rowan-v3-independent`；原成功根保持原位，原W不唤醒，VM22/NAS/154不动。执行证据取本机 `.local/hy2-udp-header-custom/pm3834-independent/`。本段首次build因PM依赖复制错误失败并已完成安全恢复，准确结果取末节；本段到界，不自批重跑。
 
 - scope：原PM15-2226在唯一VM23/Task控制下，按已核3834精确方案完整保管并迁存Alder停止canonical，fresh满足原cold/Bootstrap前置后，以精确f10dbe52和未改Rowan-v3/预封key在全新本地及远端根/DB自构建并亲跑一次完整normal；安全收尾保管Rowan全部结果，再原路径恢复Alder停止canonical。
 - end_condition：首完整Rowan正常结果或首重要反证/unknown已报告SUP，已发动作及原件/两套canonical/控制和停止现场恢复事实准确交清；可安全执行的已授恢复做到完成，未知控制只核原请求。不得第二次重跑、产品PR/merge/accept或最终资源销毁。
@@ -257,3 +257,11 @@ PM以已发布 `6b2d52ce` 三current进入独审与只读资源核查。合法�
 VM23 fresh仍两unit enabled但inactive/MainPID0、无本题进程，原Core/config/二进制匹配成功原件；完整140对象清单含DB/inbox/bundles、ownership marker、两unit与enable链接。marker已start_attempted，当前不是cold。已给SUP最小可逆建议：完整归档并保管两个CLI、整/etc/xui、/var/lib/xui、/opt/xui、两unit及其enable链接；原成功远端根保持原位，daemon-reload后核原reserve及Bootstrap全部路径，未来新根/DB用未改Rowan；结束后先保管Rowan再原路径恢复Alder停止canonical。此段仅评估，未迁移/归档远端/daemon-reload/清理/normal，不动VM22活动服务。实际恢复与处置后cold尚未验证。
 
 公开直接包 `.local/hy2-udp-header-custom/pm3832-review/checkpoint.md`、`review-public.json`、`focused-result.json`/`focused.log`、`remaining-provider-versions.json`、`vm23-readonly.json`及其退出文件。VM23/Task仍PM唯一保管，无新在途/unknown，原W不唤醒。3832本段到界，结果交稳定SUP亲核资源方案并落实下一有限处置/独验或同任务接续；不自批normal。剩余Rowan完整正常链、PM终验、最终产品review/PR/merge/accept与资源闭环仍未完成，未delivered。
+
+## SUP3834 首次build失败，Alder已恢复
+
+已按九对象23成员完整归档/本机副本逐件核验后迁存，原cold及25 Bootstrap路径核实成立。首次build退出1/typecheck退出1：PM用copytree默认解引用复制deps/web，导致.bin/tsc变普通文件、相对../lib/tsc.js缺失。是本PM依赖准备错误，不是候选/spec/Rowan反证；未修复重跑，原坏依赖/失败根全保留。未到DB/build-seal/bootstrap/normal，Rowan正常链完全未执行。
+
+授权安全恢复已完成：Rowan未生成远端canonical，其不存在事实记录在custody/rowan-result；Alder九对象原路径恢复，fresh140对象/内容/uid/gid/mode/links与迁存前全等，两服务enabled/inactive/MainPID0、无相关进程/锁，四端口可用。原成功根及所有历史本机原件保持，custody归档与动作记录不删。公开包为 `.local/hy2-udp-header-custom/pm3834-independent/checkpoint.md`、`result-public.json`及其直接证据。VM23/Task仍PM单写，无inflight/unknown；首失败已报3836，完整恢复结果交SUP。
+
+3834区间到界。本次便捷复制偏离材料准备方式，已反思，不以目标未完自行重试；下一由SUP核同任务续任/交接及新有限安排。最小接续为新依赖目录按固定README/locked npm ci准备并先验tsc，再fresh资源决定一次normal，旧失败不得覆盖。本段不改产品/材料/oracle，不唤醒W、不碰VM22/NAS/154；Rowan亲验、PM终验和最终产品生命周期仍未完成，未delivered。

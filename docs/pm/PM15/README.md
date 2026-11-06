@@ -6,7 +6,7 @@ Integrating PM15-2226 直属稳定 SUPERVISOR，唯一产品分支 `codex/pm15-h
 
 11-05 首冻结由原 PM 用本机新隔离进程实跑固定官方 Core 的 prefix/standalone，记录了双向成功、两向单处错 header 的四秒观察、恢复、metadata 匹配反证和 standalone 透传。准确含义和原件见本题合同。原 W 的正常 Save/同 DB-key 重开/完整 Compile/显式 Push/Clients Blob/ZIP 已在 SUP3817 首完整结果中由 PM 核原件；PM 不同输入独立终验和产品生命周期仍待验。
 
-当前按稳定SUP的 SUP3834 精确有限授权进入PM Rowan独验段：复用已完成f10dbe52独审/最小focused退出0与未改Rowan封存，先fresh VM23全对象/单写/端口/空间，再完整归档、本机副本并非覆盖迁存九canonical对象，原cold全部满足后一次新根/DB build+run；保管Rowan结果后恢复Alder原停止canonical。精确保管路径、三字段与动作边界见[原Task](workers/hy2-udp-header-custom-native.md#当前结果职责与区间)。本段未运行结果不称通过；首结果/反证及恢复事实交SUP，不重跑、不改材料/预期，不动VM22/NAS/154，不唤醒原W，不PR/merge/accept。
+SUP3834本段到界：九对象完整归档/本机副本/迁存及cold检查完成，但首次Rowan build退出1，PM复制依赖解引用.bin/tsc导致typecheck失败，未到DB/build-seal/bootstrap/normal；没有重跑。授权安全恢复已完成，fresh140对象与原清单全等，Alder两服务enabled/inactive/MainPID0，原成功根原位、全件保全。失败与恢复公开包、三字段和下一接续点见[原Task](workers/hy2-udp-header-custom-native.md#当前结果职责与区间)末节。已交SUP核下一有限续任/交接，不自批修复重跑；候选独审结论保持，Rowan独验/PM终验/产品PR/merge/accept仍未完成，未delivered。
 
 PM 集成与独立亲验、Worker 实现与最小材料、SUP 高层纠偏沿原职责。前任 11-06 00:00 截止及 SUP 手动交接属于上一段；本任结束条件以实际恢复授权和本题三字段为准。 [职责原话](../../archive/2026-11-05_USER_ROLE_RESPONSIBILITY.md)
 
