@@ -6,11 +6,11 @@
 
 完整目标是正常管理员配置 HY2 单 UDP header-custom→Save→同 DB/key 新 Controller/browser 全文回读→完整 Compile→显式 Push→Clients 同次原 Blob/ZIP→固定官方 Core 双向真实消费，以及 source/身份/资格边界、PM 不同输入亲验、唯一产品 PR/main、Worker/PM/资源闭环。[Issue2226](https://github.com/wcyws/xui/issues/2226)与同 authority 目录 `pm-assignment.md`、`capability-decision.md` 是指派来源。
 
-本任换绑/准备来源仍为 authority 的 SUP3804 原请求、结果及 READY；两组完整本地准备到界已由稳定 SUP 高层核定。本次有限正常段以 `/work/xui/.local/supervisor-hy2-udp-header-custom-20261105/manual-successor-20261106/sup3811-decision.md`、`pm3811-next-interval.json` 和 `sup3811-original-worker-normal` 为执行依据。续任理由是本任刚亲核两组 v3 的完整 prepare/配对与保管链，原 W 已交回控制且无业务在途；沿相同来源管理首 normal 结果仍有连续、可核依据。原 SUP3811 三字段如下；现已在首反证 3815/PM3817 到界，下一安排待稳定 SUP 决定。
+本任换绑/两组准备依据保持 SUP3804；SUP3811 已在原W首远端inventory反证到界，现场和控制已核交回。当前依据为 authority `manual-successor-20261106/sup3817-decision.md`、`pm3817-next-interval.json` 及指令 `sup3817-inventory-normal`。本任续任仅因刚亲核两无消费者观测、失败发生在写入前和完整保管链，可直接核精确小改并沿原W续首normal结果；另一个材料/现场依赖或可靠性下降即失效重判，不惯性累计修复。当前三字段如下。
 
-- scope：原PM15-2226保持Astra/medium，原Issue/assigned/branch及唯一W保持；基于两组完整v3本地准备，fresh核原W和VM23/Task单写者、发布精确Task取版并交原W，用预封Alder-v3和全新normal根走既定完整正常链至首完整结果或首重要反证。
-- end_condition：原W完整normal首结果或首重要反证/unknown，已由PM核真实原件、输入/预期未改与Task/VM控制交回后向SUP报告；SUP据实落实下一有限安排或精确依赖。本段不做PM Rowan正常终验、最终产品review/PR/merge/accept，不把本段结果冒完整交付。
-- review_triggers：正常保存/重开/Compile/Push/Blob/Core/source/Y/ZIP出现新反证，材料或返修明显增长，输入/独立预期/实际provider不符，未知远端请求或现场对象归属/单写者不清，越固定路径/产品选择或上下文可靠性下降即提前交回。
+- scope：同PM/原W在原normal-native.mjs材料路径仅移除无消费者的memory_max/memory_events两项cgroup观测，保留其余现场守卫；PM核精确候选版本及fresh资源/单写后原W用未改Alder-v3全新根完整build+run至首完整normal结果或首重要反证。
+- end_condition：原W首完整normal结果或首重要反证/unknown已安全交回原PM，PM核材料改动/实际原件与Task/VM控制后报SUP；SUP据实落实下一有限接续或依赖。不自动PM正常终验/最终review/PR/merge/accept。
+- review_triggers：所需改动超出两非必需观测或发现另一个材料/现场依赖、真实产品/输入预期反证、未知写入或单写者不清、返修扩大或上下文可靠性下降时先交回重判。
 
 原 W 的候选提交至 `3dca9916`，首次正常初始化被 PM v1 首尾空白认证阻断，停在真实 Client Create。W 已于 3790/3793 交回 VM23 和 Task，SUP3800 接续前核原 W 最新 turn 自然 completed/error=null、队列为空。原派前“完整前置已通过”的错误原文保留在不可变 `c0e9982d`/`29285786`、原请求及 3792 报告，当前结论以真实前置为准。原 3794 包保全取 assigned `.local/pm15-2226-first-freeze/pm3792-handoff.md`；本任直接接续包为 `pm3800-normal-resume/pm3803-handoff.md` 完整补充。
 
@@ -82,7 +82,7 @@ prefix（含空 mode）：每个发送 datagram 加所选方向原 pattern，接
 
 ## 唯一 Worker 的完整结果与最小材料
 
-SUP3787 已授权原段必要实施路径；唯一正式 `W15-2226` 已在指定detached `c0e9982d`真实启动，Sol/high、never/full、非fork持久、直属PM15-2226。本段从原候选 `3dca99162b77c11d98c53c2ca5b306fa6f6e887c` 和四最小材料接续。旧 W 的完整本人事实和反证保留在该提交的本 Task，该段 SUP3800 已到界，SUP3804 准备不授权 normal；当前仅 SUP3811 末节限定原 W 接续。
+SUP3787 已授权原段必要实施路径；唯一正式 `W15-2226` 已在指定detached `c0e9982d`真实启动，Sol/high、never/full、非fork持久、直属PM15-2226。本段从原候选 `3dca99162b77c11d98c53c2ca5b306fa6f6e887c` 和四最小材料接续。旧 W 的完整本人事实和反证保留在该提交的本 Task，该段 SUP3800 已到界，SUP3804 准备不授权 normal；当前仅 SUP3817 末节限定原 W 接续。
 
 同一结果包含：本 F06 native 分支/UDP适配、公共 seam 的完整文件及精准失败证明、正常生产所需材料；不能只交 packet demo 或让 PM 开发缺失 runner。最小材料建议四文件：`tools/hy2-udp-header-custom-proof/{prepare.go,run.mjs,normal-native.mjs,README.md}`，引用本题新 INPUT/EXPECTED/RESOURCE、全新 run root。理解后直接复用 tracked `vless-tcp-header-custom-proof` 的 SecretCodec/typed Document/正常 Save-reopen-Compile-Push/原 Blob/两 Client ZIP/二进制载荷/进程回执，必要差异仅 HY2 协议与 transport 两个显式 version 字段、UDP模式与单数组、有限负控、VM provider；不运行旧容器 provider 或加载旧私料/已验 run。
 
@@ -215,3 +215,10 @@ PM 发布 `4a3e598d`，W 仅取本 Task 到 `3059283c`，blob `5affd928`，产�
 W 原始公开包 `W assigned/.local/hy2-udp-header-custom/decision-alder-v3-3811.md`，事实提交 `3db3498c` 只追加 Task。PM 亲核1487封存源码/各binary、Alder八原件与key/预期/载荷未改，并于03:44 UTC只读复核同VM：新根/canonical保护项均无、units not-found/MainPID0、无XUI进程/目标监听。cleanup 的 remote_restoration 是未执行模板引用，不能冒已清理；reserve 未成立，无SFTP/bootstrap/远端写入/在途/unknown。原 W 最新 `01a1aeef` completed/error=null、完整queue空，已明确交回Task及VM23，当前单写者为稳定PM。
 
 直接接续与保全入口是 PM assigned `.local/hy2-udp-header-custom/pm3811-normal/checkpoint-3815.md`、`pm-readback-3815.json`、`vm23-return-3815.json`；所有原输入、失败根/DB/key/sidecars/certs/日志和旧原件继续保全。已报稳定SUP decision3817；建议由原W在原材料路径收敛非必需观测，再按新有限授权用新normal根重跑，当前未授权未实施。尚无Controller/browser、Save/重开/实际Compile/Push/Blob/Core/负控/Y/source/ZIP，PM Rowan独验及产品生命周期仍未做。
+
+
+## SUP3817 两诊断项收敛与新根正常段
+
+原PM Astra/medium、原W Sol/high、原Issue/assigned/branch与9/16路径保持。唯一材料改动授权：原 `normal-native.mjs` 删除 inventory 的 `memory_max`、`memory_events` 两字段及对应无条件文件读取；两项只是无消费者测试观测，不是业务删除。全部其余机器/PID1/keys/host trust/保护路径/root/services/process/listeners/disk/端口守卫保留，不增fallback/null伪值/catch，不改宿主或产品。
+
+先由原W精确取本Task发布版并回执来源commit/blob及本地提交，仅交材料修改和本人Task事实；PM亲核diff仅两项及材料head/hash后再明确交本次normal权。VM23在此期间仍归PM。新normal须fresh W/现场/单写者，未改预封Alder-v3、全新本地及remote根/DB，原声明path/cert/pin按生成事实解析，重新完整build与新build-seal；不复用失败或准备库。原W依原完整run链至首完整结果或首重要反证/unknown安全交清。Rowan仍PM私有，本段不PM正常终验/最终review/PR/merge/accept。旧失败及全部原件保全；额外改动/新材料依赖先交回。
