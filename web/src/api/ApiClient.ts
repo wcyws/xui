@@ -1,3 +1,4 @@
+import type { CommandPreset, CommandPresetInput, CommandPresetDelete } from './types';
 import type { CFXHTTPPreset, CFXHTTPPresetInput, HostnameBindingInput } from '../features/certificates/types';
 import type { DNSRecords, DNSUpsertInput } from './types';
 import type { CoreVersions, OfficialCoreVersions } from './types';
@@ -164,6 +165,10 @@ export interface ApiClient {
   applyNetworkTuning(nodeId: string, preset: NetworkTuningPreset): Promise<Result<TaskRecord>>;
   prepareProviderCleanup(nodeId: string, selection: CleanupSelection, signal?: AbortSignal): Promise<Result<CleanupPlan>>;
   removeProviderBloat(nodeId: string, request: CleanupRequest): Promise<Result<TaskRecord>>;
+  listCommandPresets(): Promise<Result<CommandPreset[]>>;
+  createCommandPreset(input: CommandPresetInput): Promise<Result<CommandPreset>>;
+  updateCommandPreset(id: string, input: CommandPresetInput): Promise<Result<CommandPreset>>;
+  deleteCommandPreset(id: string): Promise<Result<CommandPresetDelete>>;
   runCustomCommand(nodeId: string, command: string): Promise<Result<TaskRecord>>;
   runSystemUpgrade(nodeId: string, mode: SystemUpgradeMode): Promise<Result<TaskRecord>>;
   runAptUpdate(nodeId: string): Promise<Result<TaskRecord>>;

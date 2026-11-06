@@ -28,6 +28,7 @@ import (
 	traffichttp "github.com/wcyws/xui/internal/controller/httpapi/traffic"
 	warphttp "github.com/wcyws/xui/internal/controller/httpapi/warp"
 	domainrelay "github.com/wcyws/xui/internal/controller/relay"
+	domainsystemops "github.com/wcyws/xui/internal/controller/systemops"
 	domainwarp "github.com/wcyws/xui/internal/controller/warp"
 )
 
@@ -35,7 +36,7 @@ const (
 	// EventRouterBuilt identifies the single construction-time router log.
 	EventRouterBuilt = "HTTP_ROUTER_BUILT"
 
-	routerRouteCount = 99
+	routerRouteCount = 103
 )
 
 // Services is the caller-owned dependency bundle for BuildRouter. It contains
@@ -60,6 +61,7 @@ type Services struct {
 	ProviderCleaner            systemopshttp.ProviderCleaner
 	NetworkTuner               systemopshttp.NetworkTuner
 	CustomCommandRunner        systemopshttp.CustomCommandRunner
+	CommandPresets             *domainsystemops.CommandPresetService
 	SystemUpgrader             systemopshttp.SystemUpgrader
 	AptUpdater                 systemopshttp.AptUpdater
 	NodeRebooter               systemopshttp.NodeRebooter
@@ -149,6 +151,11 @@ func BuildRouter(services Services) http.Handler {
 	api.Handle("POST /api/v1/nodes/{id}/system/services/remove", systemopshttp.NewProviderCleanupHandler(services.ProviderCleaner))
 	api.Handle("POST /api/v1/nodes/{id}/system/tuning", systemopshttp.NewNetworkTuningHandler(services.NetworkTuner))
 	api.Handle("POST /api/v1/nodes/{id}/commands", systemopshttp.NewCustomCommandHandler(services.CustomCommandRunner))
+	commandPresets := systemopshttp.NewCommandPresetsHandler(services.CommandPresets)
+	api.Handle("GET /api/v1/system/command-presets", commandPresets)
+	api.Handle("POST /api/v1/system/command-presets", commandPresets)
+	api.Handle("PUT /api/v1/system/command-presets/{id}", commandPresets)
+	api.Handle("DELETE /api/v1/system/command-presets/{id}", commandPresets)
 	for _, entry := range []struct{ route, action string }{
 		{"POST /api/v1/cloudflare/providers", "providers.create"}, {"GET /api/v1/cloudflare/providers", "providers.list"},
 		{"POST /api/v1/hostnames", "hostnames.create"}, {"GET /api/v1/hostnames", "hostnames.list"},

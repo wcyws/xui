@@ -129,6 +129,21 @@ export interface NodeDetail extends NodeSummary {
 }
 
 /** Read-only kernel package available from a node's Debian package sources. */
+export interface CommandPresetInput {
+  name: string;
+  command: string;
+}
+
+export interface CommandPreset extends CommandPresetInput {
+  id: string;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface CommandPresetDelete {
+  preset_id: string;
+}
+
 export interface KernelPackage {
   name: string;
   version: string;
