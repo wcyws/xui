@@ -6,6 +6,6 @@
 
 完整目标保留正常 FinalMask Save→同 DB/key 新 Controller/browser→完整 Compile→显式 Push→Clients 原 Blob/Core/source/ZIP、PM 不同输入亲验和唯一产品 PR/main/Role/资源收口。Core-only 不计产品交付；有效旧合同及 accepted 证明按版本复用。
 
-SUP3834本段到界：九对象完整归档/本机副本/迁存及cold检查完成，但首次Rowan build退出1，PM复制依赖解引用.bin/tsc导致typecheck失败，未到DB/build-seal/bootstrap/normal；没有重跑。授权安全恢复已完成，fresh140对象与原清单全等，Alder两服务enabled/inactive/MainPID0，原成功根原位、全件保全。失败与恢复公开包、三字段和下一接续点见[原Task](workers/hy2-udp-header-custom-native.md#当前结果职责与区间)末节。已交SUP核下一有限续任/交接，不自批修复重跑；候选独审结论保持，Rowan独验/PM终验/产品PR/merge/accept仍未完成，未delivered。
+当前按SUP3837新有限授权接续：保留3834坏依赖/失败根和恢复原件，在全新源码/依赖/normal根按固定README的tracked web+locked npm ci准备，先完成完整本地build/init/seal；成功才fresh核VM23/归档映射、九对象迁存/cold，执行一次未改Rowan完整run及安全保管/恢复。三字段/新路径/续任依据见[原Task](workers/hy2-udp-header-custom-native.md#当前结果职责与区间)。候选独审原结论复用，不重跑旧矩阵；新首错即交回，不改产品/材料/预期、不唤醒W、不动VM22/NAS/154、不PR/accept。
 
 历史 PM15 计划和旧任原文完整保留在 [基线 PLAN](https://github.com/wcyws/xui/blob/0e390dc9e2ea5d529d919fdbfead40383f452f22/docs/pm/PM15/PLAN.md)。当前领域合同和能力入口见 [README](README.md)，不恢复旧任务的 Worker、停派或资源许可。

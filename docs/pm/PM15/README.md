@@ -6,7 +6,7 @@ Integrating PM15-2226 直属稳定 SUPERVISOR，唯一产品分支 `codex/pm15-h
 
 11-05 首冻结由原 PM 用本机新隔离进程实跑固定官方 Core 的 prefix/standalone，记录了双向成功、两向单处错 header 的四秒观察、恢复、metadata 匹配反证和 standalone 透传。准确含义和原件见本题合同。原 W 的正常 Save/同 DB-key 重开/完整 Compile/显式 Push/Clients Blob/ZIP 已在 SUP3817 首完整结果中由 PM 核原件；PM 不同输入独立终验和产品生命周期仍待验。
 
-SUP3834本段到界：九对象完整归档/本机副本/迁存及cold检查完成，但首次Rowan build退出1，PM复制依赖解引用.bin/tsc导致typecheck失败，未到DB/build-seal/bootstrap/normal；没有重跑。授权安全恢复已完成，fresh140对象与原清单全等，Alder两服务enabled/inactive/MainPID0，原成功根原位、全件保全。失败与恢复公开包、三字段和下一接续点见[原Task](workers/hy2-udp-header-custom-native.md#当前结果职责与区间)末节。已交SUP核下一有限续任/交接，不自批修复重跑；候选独审结论保持，Rowan独验/PM终验/产品PR/merge/accept仍未完成，未delivered。
+当前按SUP3837新有限授权接续：保留3834坏依赖/失败根和恢复原件，在全新源码/依赖/normal根按固定README的tracked web+locked npm ci准备，先完成完整本地build/init/seal；成功才fresh核VM23/归档映射、九对象迁存/cold，执行一次未改Rowan完整run及安全保管/恢复。三字段/新路径/续任依据见[原Task](workers/hy2-udp-header-custom-native.md#当前结果职责与区间)。候选独审原结论复用，不重跑旧矩阵；新首错即交回，不改产品/材料/预期、不唤醒W、不动VM22/NAS/154、不PR/accept。
 
 PM 集成与独立亲验、Worker 实现与最小材料、SUP 高层纠偏沿原职责。前任 11-06 00:00 截止及 SUP 手动交接属于上一段；本任结束条件以实际恢复授权和本题三字段为准。 [职责原话](../../archive/2026-11-05_USER_ROLE_RESPONSIBILITY.md)
 
