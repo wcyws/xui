@@ -1,8 +1,12 @@
 # 单连接 Xray 客户端 JSON #1984
 
-## 当前 native 表达 #2226
+## HY2 有序 UDP mask 组合 #2228
 
-[HY2单UDP header-custom](hy2-udp-header-custom-native.md)保同次历史auth、显式endpoint/TLS与完整原finalmask.udp数组/settings，单SOCKS/唯一hysteria proxy、两空格UTF8/末LF不变。空/prefix/standalone、client/server单数组及七字段/17表达按固定Core类型/长度/纯uint64事实校验，保null/顺序/原数字；client capture长度可供server fallback。实际选中metadata递归拒绝，不模拟动态bytes或放宽有效TCP/QUIC、多UDP、原TLS/h3/version守卫。合法且原资格允许才URI-null/artifact；raw/Base64或mixed缺项保持null。完整值和W Alder/PM Rowan原Blob、同次ZIP第二原文件真实消费证明取Task，非公网信任或强制header认证证明。
+同次 PreparedEndpoint 的实际 HY2 final 含多项 UDP 时，F06 复用原 TLS/h3、两个 version、显式端点及来源资格。支持通过既有检查的标准 Salamander、GECKO、UDP header-custom 和末位 Sudoku，保完整数组、顺序、重复、多层 standalone 及原值。成功 URI 为 null，`standard_uri_unavailable` 指向 `finalmask.udp`。不支持的成员给出实际项或字段路径，Sudoku 非末位定位 `udp[j].type`，整文件为空。固定 Core 执行动态匹配，exportable 只表示文件表达及来源资格。[固定版语义与正常消费](hy2-udp-mask-chain-native.md)
+
+## 单 UDP header-custom #2226
+
+[HY2单UDP header-custom](hy2-udp-header-custom-native.md)保同次历史auth、显式endpoint/TLS与完整原finalmask.udp数组/settings，单SOCKS/唯一hysteria proxy、两空格UTF8/末LF不变。空/prefix/standalone、client/server单数组及七字段/17表达按固定Core类型/长度/纯uint64事实校验，保null/顺序/原数字；client capture长度可供server fallback。实际选中metadata递归拒绝，有效TCP/QUIC与原TLS/h3/version沿原守卫。合法且原资格允许才URI-null/artifact；raw/Base64或mixed缺项保持null。完整值和W Alder/PM Rowan原Blob、同次ZIP第二原文件真实消费证明取Task。
 
 ## 已有 native 表达 #2222
 

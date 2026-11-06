@@ -1,14 +1,14 @@
 # HY2 有序 UDP mask 原生导出与真实消费｜#2228
 
-## 当前区间与到界结论
+## 原任务与区间
 
-唯一新 integrating PM15-2228，直属稳定 SUPERVISOR（本次任命绑定 `01a1af88-4703-7742-b3b6-24630eb5d129`）。Assigned `/work/xui/.worktrees/pm15-hy2-udp-mask-chain-2228`，唯一分支 `codex/pm15-hy2-udp-mask-chain-2228`，基线 `a8b35c401c8a3ff07619c16fd46636ad452fdeef`。原创建请求、结果、两份任命原文在 `/work/xui/.local/supervisor-hy2-udp-mask-chain-20261106/`。当前任务及完整生命周期落 [Issue #2228](https://github.com/wcyws/xui/issues/2228)。
+Integrating PM15-2228，直属稳定 SUPERVISOR（本次任命绑定 `01a1af88-4703-7742-b3b6-24630eb5d129`）。Assigned `/work/xui/.worktrees/pm15-hy2-udp-mask-chain-2228`，唯一分支 `codex/pm15-hy2-udp-mask-chain-2228`，基线 `a8b35c401c8a3ff07619c16fd46636ad452fdeef`。原创建请求、结果、两份任命原文在 `/work/xui/.local/supervisor-hy2-udp-mask-chain-20261106/`。当前任务及完整生命周期落 [Issue #2228](https://github.com/wcyws/xui/issues/2228)。
 
 首业务动作前实核请求、结果和实际首输入两段。附加的 `scope`、`end_condition`、`review_triggers` 逐字一致。本机 root 自有 `/root`、`/root/.codex`、当前 `gh` 认证。原生 `thread/list` 按 cwd 找到独立持久非 ephemeral 的 `01a1af94-1886-7a30-a4df-ff29dd0eca69`，本会话元数据 fork 来源为空。非空首 turn `01a1af94-18d8-7b12-8da6-e44b01fc340c` 实际 `gpt-6.1-sol/max`、`never/danger-full-access`。启动时工作树干净，HEAD 和 fresh origin/main 同基线，#2228 open，#2227 已合并，#2226 已收口。本段首 status 及运行原件入口见[下文](#原件和保管)。
 
 首段的 Core 实调用与反证记录保留于 `b4072c96`。稳定 SUP 已处理消息 3853，并在同一 PM 线程以 Sol/max、never/full 启动续任 turn `01a1afab-79ce-77e2-af04-832971adcf2b`。指令 `sup3853-scope-correction-and-continuation` 与精确三区间取原任命目录 `sup3853-decision.md`、`sup3853-pm-interval.json`。PM 原 assigned、分支、#2228 和完整结果继续使用。
 
-本任当前范围是冻结下述合同、PM 独立预封输入、VM23 fresh 单写和唯一 Worker，管理至首个真实正常集成 checkpoint 及 PM 初审，或首实质合同、资源、材料反证。到界给出同能力独验与生命周期段的具体接续依据。任意连通保证、缩减已决可表达范围、解释器/Core/API/schema、超路径或业务删除、资源原件或写权冲突、unknown、材料增长及上下文失准触发提前交回。冻结和派工后可继续本任已授权初审。
+SUP3856 接续上级岗位，PM 区间仍以 SUP3853 为准，回执 3858。首正常集成及 PM 初审以 3868 交上级后，SUP3868 在原线程实际授予同能力收口段，范围为同 r3 尾段、PM 独立终验、唯一 PR/main、文档、原 W 验收归档及 VM23 原物恢复。三区间与接续依据取原任命目录 `sup3868-decision.md` 和 `sup3868-pm-interval.json`，PM 的实际续任 turn 为 `01a1afdf-13ca-7660-ac01-e8f7fe8f4da4`，回执 3870。
 
 ## 本人固定 Core 实调用
 
@@ -35,7 +35,7 @@
 
 1. `InboundFinalMaskLists` 的行顺序和重复通过 `finalMaskFields.ts` 的 lossless JSON 进入 `XrayPage` 本地 Submit。显式 Save 经原 REST `patchDraft`、`PatchService.PatchDraft` 与真实 SQLite DraftRepo。原 `CompileFrozen` 冻结同次 Draft/Binding/Client，再经 `BuildNodeIR`、`CompileNode`、`RenderFinalMask` 和现有 raw patch 守卫产生所选 final。有序值的权威是该 final。内层 JSON 字段保 null、缺省和数值，typed `Mask.Settings` 指针经现有保存/渲染时，未给 settings 与 null 已同样输出为 `settings:null`。若所选 final 成员经现有 patch 保留缺省，则 native 也保该缺省。
 2. 同一 Controller root 注入真实 Client/Node/Binding/B/A 读者、`ReadAppliedExportSource`、`CompileFrozen` 及薄 Node/SSH 观察。applied 读 LastAppliedRevision 的 immutable Frozen，saved_draft 读一次当前已保存 CompileFrozen 并标 unapplied。F01 以 `UseNumber` 解同次 final，经 tag/stat 关联历史成员。manual 的公开地址/SNI 来自显式输入，hostname_binding 取同次 Frozen.Draft 对应 ID 的原值，公开端口都明确。认证为 final member 完整 auth，当前身份只比较。当前 Binding/B/A 和独立 runtime 已知阻断继续阻断，unknown 保真实来源诊断。
-3. F09 一次 F01 → F06 → F08。当前 F06 的单项分派和 F03 标准 URI 都拒绝多 UDP。后续组合分支可直接消费这一私有 PreparedEndpoint。复用 `hysteria2Query` 的 HY2/TLS/h3 守卫、`validateSudokuSettings`、`validateUDPHeaderCustom`、原 Salamander/GECKO 值判断、`xrayClientParameters` 和 `encodeXrayClient`。保留零/单项的现有分派。新增行为仅在多 UDP 的 native 分支，使用实际 final protocol=hysteria、两处 version=2、network=hysteria。有效 TCP/QUIC/Hop 及原不支持的 TLS/其他 mask 仍沿准确字段拒绝。
+3. F09 一次 F01 → F06 → F08。F06 的多 UDP native 分支直接消费这一私有 PreparedEndpoint。标准 URI 仍拒绝多 UDP。复用 `hysteria2Query` 的 HY2/TLS/h3 守卫、`validateSudokuSettings`、`validateUDPHeaderCustom`、原 Salamander/GECKO 值判断、`xrayClientParameters` 和 `encodeXrayClient`。保留零/单项的现有分派。新增行为仅在多 UDP 的 native 分支，使用实际 final protocol=hysteria、两处 version=2、network=hysteria。有效 TCP/QUIC/Hop 及原不支持的 TLS/其他 mask 仍沿准确字段拒绝。
 4. 正常 Clients 经原两个 POST、REST 和 Blob。合法组合用原显式一 selection/整数 `local_socks_port` 1..65535。输出完整 `xui-xray-client.json`、`application/json`、UTF8 两空格和一个末 LF，唯一 127.0.0.1 SOCKS 与唯一 hysteria proxy。保同次历史 auth、公开地址/端口、TLS serverName/h3/可选叶 pin 和完整原序 UDP 数组。固定 Core 有 pin 时叶摘要命中先于 CA/SNI，无 pin 时正常 CA/SNI。成功 URI 为 null，`standard_uri_unavailable` 指向原 `finalmask.udp`；raw/Base64 仍 `unsupported_parameter`、artifact=null。
 5. F07 按输入顺序逐 Client 原 F09 一次，逐 entry 保本次原 `artifact.content` 字节。各 Client 独立 source，任一缺文件整 ZIP=null 且保各自原结果。mandatory failure 保 cause 和零整体结果，optional observation 沿原 safe unknown。C22-F08 原 `productionProbeSource` 直接读 applied native artifact，缺 artifact 沿原诊断，无需改 GET、选择、调度或另造监测成功。
 
@@ -55,7 +55,7 @@
 
 沿 tracked runner 的参数协议使用 `build|run INPUT EXPECTED NEW_ROOT RESOURCE`，新 schemas 为 `xui-hy2-udp-mask-chain-proof/v1`、`xui-hy2-udp-mask-chain-oracle/v1` 和 `xui-hy2-udp-mask-chain-resource/v1`。原输入字段形状复用，增加明确 `wrong_order_swap` 两个下标。预期继续三份 native literals `applied_x/zip_x/saved_y` 和完整十四字段 `compile.x/y`。只按预声明 token 解析证书路径和叶 pin。资源文件由 PM 提供，本题脚本只用严格 pin 的专用 SSH 入口。首正常 checkpoint 必须含真实 ZIP 和第二原文件消费，旧 runner 在首单 Blob 提前结束的 checkpoint 分支不满足本题。
 
-PM 已在 Worker 派前封存独立 Garnet 输入、完整 Compile/native/ZIP literals 和二进制 payload。完整输入只给 PM 后续亲验，Worker 自行先封不同数组、端点、身份和 key。PM 自建 exact 候选，先审 spec/provider/脚本输入断言，再在自己新 DB/key 和浏览器 profile 亲跑关键生产链与一个失败恢复。首 Core 接缝的合成结果仅作为固定版行为事实。原已验矩阵按版本复用。
+PM 已在 Worker 派前封存独立 Garnet 输入、完整 Compile/native/ZIP literals 和二进制 payload。完整输入只给 PM 后续亲验，Worker 自行先封不同数组、端点、身份和 key。PM 审核 spec、provider 和脚本输入断言，在新 DB/key 及浏览器 profile 上自构建亲验。固定 Core 接缝和生产链分别记录。[PM 独立验收](#pm-独立验收与交付)
 
 ## Worker 启动与本任区间
 
@@ -116,18 +116,30 @@ PM 于 07:09 UTC 在同一 VM 将九组原 canonical 原子移至 `/opt/xui-pm15
 
 唯一 Worker 使用本题运行根、本题 canonical 正常安装/应用和专用端口。首场 `/opt/xui-pm15-2228-worker-3853` 因 runner 把合法 SSH 200 错判为必须 409，止于 Save/Push 前。PM 接回，保原根，另封其 19 个 canonical 对象后授权原 W 在 `/opt/xui-pm15-2228-worker-3853-r3` 运行。Lichen 本机原超时和预期空数组错误保留。下一版只按固定 Core 补测试 marker 的明确 Freedom allow 及对应 Compile literal，并按原源码校正空 findings。固定 Core 同序短预检成功后才开始 r3，实际 machine/boot、保全 manifest 和新根/端口记录见本题受限包。
 
-Worker 通过 3865、3866 安全交回 VM23。PM 已 fresh 复核 r3 canonical 的 Core/Agent 配置、state DB 和固定 Core SHA 与原退出包相等，两 unit inactive/PID 0、专用端口及 UDS 空、原 SSH 与 custody 摘要相等。r3 已应用的配置和本题新根留作后续验证，旧 canonical 持续保全。独立亲验使用新根 `/opt/xui-pm15-2228-pm-3853`。最终 PM 归档本题 canonical 并逐组恢复原文件、链接、权限、原 authorized_keys，daemon-reload 后读回原服务/SSH/监听及原件，再交还 SUP。任何 remote unknown 保原命令和对象定向核验。现行权限取[用户资源规则](../../../user/USER_REQUIREMENTS.md#测试资源与宿主边界)。
+Worker 以 3865、3866 交回停止的 r3，PM 核 DB、Core/Agent 配置和固定 Core SHA 与原退出包相同。SUP3868 后 PM fresh 核同机同 boot、同一原 revision、原 Controller DB/key 与 Blob 摘要，按原 W 一次尾段窗口串行移交。W 以 3873 交回后，PM 核清状态并保全 Lichen 尾段停止态的九组、23 个对象，再为 Garnet 准备独立根 `/opt/xui-pm15-2228-pm-3853`。本题 r2、r3、r3-tail 与 Garnet 运行根和归档保留，原 #2226、Alder/Rowan 的现场原件沿原保管入口留存。
+
+2026-11-06 08:17 UTC，PM 保全 Garnet 停止态九组、23 个对象，恢复原九组的 23 个文件、目录和链接及原 authorized_keys。使用原合法入口重新连接，读回原 bytes、权限、链接、machine/boot、SSH PID 332、原监听和两 unit enabled/inactive/PID 0。恢复和独立读回回执在 `continuation-3868/garnet-transition-plan-restore-original-receipt.json` 和 `garnet-transition-plan-readback-receipt.json`。VM23 执行权交回取本题最终 role-mailbox 回执；保管方案取[当前用户要求](../../../user/USER_REQUIREMENTS.md#测试资源与宿主边界)。
 
 ## 接续决定
 
-SUP3853 的 PM 区间已到首正常集成及初审。上级 `sup3856-supervisor-continuation` 已回执 3858，上级本任来源为原 authority 的 `sup3856-continuation.md` 与 `sup3856-supervisor-interval.json`。本 PM 的 sup3853 区间未扩展。
+SUP3853 的冻结和首正常集成以 3856、3868 交付上级，PM 初审提交 `1bb17315`。SUP3868 由同一 PM 接续，依据是可逐项复用 r3 的原 Push、确切原文件、退出现场和派前独立预封。区间止于本题完整交清或原 revision、写权、原件、合同或上下文的实质反证。原 Worker 在同一 turn 通过 3871、3872 回执尾段权限及重启后实时确认的边界，以 3873 交回。最终 GitHub 和 Role 终态见原 Issue 及消息箱。
 
-PM 在 `600a3717` 核八个实施与材料路径、实际 source/binary seals，按原件验证 Lichen r3 的 8 行 mask 完整回读及 14 字段 Compile、同 DB/key 的新 Controller、显式 Push 六阶段与实际 Node confirmation。Task `21a9d81231e992b7144dd2487d0886ab`，applied revision `dd7bc0cbed51697aacb19b6fed9ce489`。原 Blob 和 ZIP 第二原条目均 curl 0 且双向字节相等，两个 ZIP 条目与同一次响应的各自 artifact 字节相等。PM 初审索引为 `continuation-3853/pm-first-normal-review.json`。
+## Lichen 正常链与同 revision 尾段
 
-r3 错序副本只换下标 2、3，语法检查 0，curl 56、marker 零增量。runner 误限定 28，结束在原文件恢复及现场 Y 前。断言窄修 `ed1dea29` 尚待实跑，原首 checkpoint 保持。W 在 r3 applied DB 的隔离副本验证 Y、来源和资格行为，现场 Node 与原 Blob 恢复仍待执行。实际运行 head 与最后干净 detached `6d983368` 分开，后者只在前者之上增加该 runner 修正和 W 记录。W 的首 turn 已自然 completed，原 W 与 Task 写权已交回，尚待完整结果。
+W15-2228 在 `d71225fa` 加入 F06 组合分派、共用 Salamander 检查和真实 SQLite 公共回归。冻结版 RED 为整 UDP 数组拒绝，修后完整数组逐值相等，Sudoku 非末位定位实际 `udp[3].type`。现有 HTTP、Controller 注入、Compiler、Node、浏览器和 F07/F08 直接消费接线。最小 [runner 入口](../../../../tools/hy2-udp-mask-chain-proof/README.md) 复用 typed seed、嵌入 SPA、SSH/CLI/systemd 与原 artifact。Worker 完整 detached 候选与 Task 为 `04c5e338e076106018c50b8b6e78224a01bc75d5`，其可执行路径与 PM 集成、独立构建的 `7374b0df` 逐字节相等。
 
-PM 派前 Garnet 原封保留，`continuation-3853/pm-garnet-preseal-r2/` 仅据原 `ValidateGraph` 和 Freedom renderer 源码另封两个形状修正。两个 Compile 的 findings 为 `[]`，其 config/json 的 Freedom 出站带原默认 sockopt。input、payload、native 预期及原摘要保持，两个版本均尚未亲跑。
+Lichen 的首场 r2 真实 SSH 已成功，runner 误限定 409 提前停止，未发 Save/Compile/Push。另封 r3 只按原源码修正空 findings，并用 typed Freedom 为 marker 显式允许单个 loopback TCP 端口。原无显式 allow 的 Core 本地拨号 8 秒内 curl 28、marker 0；补规则同序预检双向通过。原输入、oracle 差异和失败分别保留。正常 r3 在 `600a3717` 以八行控件保存 X、同 DB/key 重开和十四字段 Compile，原 Push Task `21a9d81231e992b7144dd2487d0886ab` 的 revision `dd7bc0cbed51697aacb19b6fed9ce489` 已 applied 并获实时确认。原单 Blob 与同次 ZIP 第二原文件各双向逐字节相等，两个 ZIP 条目均等于同次响应各自 artifact。首错序副本仅换下标 2、3，curl 56 且无 marker，runner 误限 28 提前停止。原失败及隔离库初次尾部观察保持。
 
-建议 SUP 在同一 #2228 续任一段。先 fresh 核停止的 r3 canonical、DB/key 与无在途，再给原 W 一次有界窗口，用现有同 revision 的正常恢复确认和原文件补错序后恢复及现场 source/资格，保各次观察和单写交回。确实不能安全承接原现场时交精确前置反证。Worker 完整返回后，PM 自构建并用 Garnet r2 独立亲验，随后按实际授权完成唯一产品 PR、main、Worker 验收归档和 VM23 原物恢复。连续性来自同一 PM 已对齐固定 Core 语义、两套输入与实际 r3 applied/原字节及 stopped canonical，能直接复用本题真实来源而不用重建启动或回放请求。
+同一 r3 的新尾段经原 systemd 服务入口恢复，用原关闭的 Controller DB/key 逐字节副本作活动库。新 Core boot `42642:6101756` 的实进程、配置 SHA、running_config 与 generation-checked xray_online 指向同一 revision。此时真实确认是 `confirmed=false/window_invalid`，正常恢复窗口与原持续 Apply 的正向确认分开记。现场只换副本 2、3，curl 56、服务端 header mismatch、marker 0，未改原 Blob 恢复后 curl 0、marker 1、双向原 bytes 全等。Y 仅 Save，同活动库/key 新 Controller/browser 完整回读及十四字段 Compile，历史 X 仍为原 revision 和 auth，saved Y 标 unapplied。manual、Binding 禁用及恢复、raw/Base64、mixed ZIP-null 均通过，Controller、浏览器、marker、消费者、Agent/Core 退出，端口和 UDS 释放。
 
-若需新增生产接缝、缩减已决范围、超精确路径、资源 writer/原件冲突、unknown 或上下文不可靠，续任理由失效。保全实证并沿直属链交回。
+Worker 原件在其 assigned `.local/hy2-udp-mask-chain/lichen-r3/`、`lichen-r3-tail/` 及各原封与失败根。PM 初审 `continuation-3853/pm-first-normal-review.json`，尾段复核 `continuation-3868/pm-lichen-tail-review.json`，VM 停止和保全分别取同目录 inspect/worker archive 回执。
+
+## PM 独立验收与交付
+
+原 Garnet 派前封存和另封 r2 的四文件摘要分别复核。r2 只依据 `ValidateGraph` 与 Freedom renderer 更正空 findings 为 `[]`，并在两个 Compile 的 config/json 中补原默认出站 sockopt。输入、payload、native 预期及原封原件照原。两套用例的数组顺序、身份、端点、密钥和上/下载字节独立。
+
+PM 自构建 `7374b0dfb1e648300ea36d6c79433514b059fa5f`，用真实 Controller/嵌入 SPA、全新 DB/key、三个 Controller 进程及新浏览器 profile 运行 Garnet r2。X/Y 分别回读七行/两行控件和完整十四字段 Compile。唯一 Push Task `6a38e587010170804981263b93442e35` 六阶段 applied，revision `3f37835c756a592f5a27472a0c844b62` 与连续 Core boot `44145:6141518` 在 Push、Save-only Y 后及末次原观察均确认。applied X 保历史 auth 与 revision，saved Y 用当前已保存完整源，manual、Binding、raw/Base64 和 mixed 整 ZIP-null 原资格均通过。
+
+固定 Core 消费单原 Blob、同次 ZIP 的第二原文件及恢复时的原 Blob，三次实际 curl 0，上传、回复和每次 marker 逐字节通过。仅错序副本交换下标 0、1，config-test 0，实际 curl 56、服务端 header mismatch、约 5.1 秒内无新增 marker，原文件恢复成功。两 ZIP 条目分别等于该次响应各自 content。亲验本地根为 `garnet-r2-independent/`，命令、原输入/预期、整套请求响应、DB/key、进程退出、原归档及摘要保留，复核索引 `continuation-3868/garnet-review.json`，上级检查点 3875。
+
+Go export 与 HTTP export 包、真实 probe consumer 定向用例、TypeScript 与嵌入 SPA 构建通过。共同事实限于这两组实际固定 Core 输入、显式叶 pin 与有限网络窗口。运行失败的同请求双 standalone 仍属固定 Core 动态匹配语义，格式资格保如实表达。唯一 PR/main、验收归档及资源控制交回的实际回执见 [Issue #2228](https://github.com/wcyws/xui/issues/2228)。

@@ -2,7 +2,7 @@
 
 ## HY2 有序 UDP mask 组合 #2228
 
-PM15-2228 在本任本人核共享官方 Xray checkout 为 clean，tag `v26.7.28` 指向 `5ca6f4b7d4dc20a881d4330e498892697627ec0c`。另在本人受限目录取得官方 `main` 的 `043d2e47fc6698181baff7de5606e90c4e7891a7` 定向对照，19 个文件对象及有变化的 diff 在本题 `reference/`。使用固定版源码事实及官方发行二进制。源码许可 MPL-2.0，新增产品代码和外部源码复制均未发生。[固定版本](https://github.com/XTLS/Xray-core/tree/5ca6f4b7d4dc20a881d4330e498892697627ec0c) · [最新比较版本](https://github.com/XTLS/Xray-core/tree/043d2e47fc6698181baff7de5606e90c4e7891a7) · [许可证](https://github.com/XTLS/Xray-core/blob/5ca6f4b7d4dc20a881d4330e498892697627ec0c/LICENSE)
+PM15-2228 核共享官方 Xray checkout 为 clean，tag `v26.7.28` 指向 `5ca6f4b7d4dc20a881d4330e498892697627ec0c`。在本人受限目录取得官方 `main` 的 `043d2e47fc6698181baff7de5606e90c4e7891a7` 作定向对照，19 个文件对象及差异在本题 `reference/`。实现复用 XUI 现有校验和 encoder，采用固定版构造事实与官方二进制。MPL-2.0 源码供阅读，产品未复制外部源码。[固定版本](https://github.com/XTLS/Xray-core/tree/5ca6f4b7d4dc20a881d4330e498892697627ec0c) · [比较版本](https://github.com/XTLS/Xray-core/tree/043d2e47fc6698181baff7de5606e90c4e7891a7) · [许可证](https://github.com/XTLS/Xray-core/blob/5ca6f4b7d4dc20a881d4330e498892697627ec0c/LICENSE)
 
 | 实读相关单元 | 实际采用与适配边界 |
 |---|---|
@@ -10,7 +10,7 @@ PM15-2228 在本任本人核共享官方 Xray checkout 为 clean，tag `v26.7.28
 | 固定 `transport/internet/finalmask/finalmask.go` 两端完整 manager、`memory_settings.go` 构造和 HY2 dialer/hub 的实 wrap、QUIC/TLS/h3 入口 | 原数组反向构造，末位靠原 UDP。连续 `HeaderConn` 成组，遇普通 wrapper 结组。固定 Salamander 只有标准版进组，GECKO/UDP header-custom/Sudoku 均独立 |
 | 固定 `sudoku/{config,conn_udp}.go`、`salamander/{config,conn,gecko}.go` 的完整两侧构造及数据读写 | 固定 Sudoku 构造要求 `level==levelCount`，原数组仅末位可用。GECKO 用首字节高位选择分片并原样恢复底层载荷。依真实 Core 执行，无另一个 wrapper 或字段重写 |
 | 固定 `header/custom/{config,udp}.go` 全文及 `evaluator.go` 的 UDP 测长/求值相关单元、UDP 原 matcher 用例 | prefix 是普通 wrapper，读侧消费每包前缀。standalone 等长且匹配才由该层应答并拦截，其余包向上一层交付。两层匹配重叠能让外层等不到自己的回复。已用包迹核反例，无新匹配解释器 |
-| XUI `ExportXrayClientJSON` 与三叶及原 F01/F09/F08/F07、生产 root、正常 Clients 和 PM09 原执行 source | 复用既有 F06 参数读取/encoder 和静态检查。新增设计只针对同次 PreparedEndpoint 的多 UDP 原数组。首段原件证明到固定 Core，真实生产链另取本题正常证据 |
+| XUI `ExportXrayClientJSON` 与三叶及原 F01/F09/F08/F07、生产 root、正常 Clients 和 PM09 原执行 source | F06 复用既有参数读取、encoder 和静态检查，直接消费同次 PreparedEndpoint 的多 UDP 原数组。接缝实调用及 Lichen/Garnet 正常生产证据分别保留 |
 
 最新源码以 `NewFinalMask`、`UDPMask`、Dial/Listen 替代旧 manager API，仍反向处理和分组。最新 Sudoku wrapper 已移除固定版的 level 参数及末位显式判断，定向检索未见该目录实现 `HandleDial/HandleListen`。本次没有执行最新 Core。固定和最新的 `sudoku/conn_udp.go`、Salamander `conn.go/gecko.go`、UDP header-custom `udp.go/evaluator.go/state.go` 及 `udp_runtime_test.go` 对象相同。新接口和其他 mask、Hop 变更不用于解释固定产物。面板结构直接沿 XUI 已有实现，采用既有 3x-ui 对照记录，无新增面板源码采用。
 

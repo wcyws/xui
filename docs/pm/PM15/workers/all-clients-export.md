@@ -1,5 +1,9 @@
 # 多 Client 静态文件 ZIP — #1986
 
+## HY2 有序 UDP mask 组合 #2228
+
+两个 Client 各经一次 F09/F06/F08 取得自己的完整 native 文件。ZIP 保本次各项原 content 字节，合法 native 的 URI 可为 null。任一项缺 artifact 时整包为空，仍保逐 Client 原结果。Lichen 和独立 Garnet 均核两条目与同一次响应逐字节一致，并由固定 Core 直接消费第二原文件。[组合合同与原件](hy2-udp-mask-chain-native.md)
+
 ## HY2 单 UDP header-custom #2226
 
 [#2226](hy2-udp-header-custom-native.md)沿原逐Client F09→F06→F08的同次完整artifact进入ZIP，URI-null不阻止native。任一blocked/unsupported仍整ZIP-null，mandatory仍原cause/零结果；不重建内层文件或共享不同Client source。W Alder与PM不同Rowan各核两Client原ZIP每entry完整独立literal和同次content字节，第二原文件固定Core双向消费；原source/身份/Binding/B/A/runtime和临时集合失效规则保持，无新wire。

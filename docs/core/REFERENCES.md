@@ -76,6 +76,10 @@ reference_projects/<owner>__<repository>/
 
 每个 PM README 已进一步写明“哪些功能看哪个项目、参考什么、明确不采用什么”。
 
+### HY2 有序 UDP mask #2228
+
+固定 Xray `5ca6f4b7` 的 UDP loader、manager 和两端 HY2 入口决定反向包裹与标准 Salamander 分组，固定 Sudoku 构造决定末位约束。UDP header-custom 原 matcher 的拦截和透传由双 standalone 实拨及碰撞包迹核对。定向比较 `043d2e47` 的 wrapper 接口和位置规则变化后，产品采用固定版行为，复用 XUI 的叶检查和 encoder。正常原文件消费由 Lichen 和 Garnet 分别验证。[原件与 MPL-2.0 来源](../pm/PM15/REFERENCE_NOTES.md#hy2-有序-udp-mask-组合-2228)
+
 ### HY2 单 UDP header-custom #2226
 
 [本题](../pm/PM15/workers/hy2-udp-header-custom-native.md)复用首冻结固定Core `5ca6f4b7` 的UDPItem/HeaderCustomUDP.Build、完整udp/evaluator/state/config、range与真实Hysteria包裹入口阅读及指定fresh `a52db8f6` 定向比较；3x-ui `2730e4d0`/`83ea59fb` 的streamData/tlsData/genHy只作完整native层次对照，不复制GPL代码。采用mode/两单数组/七字段及共享类型/长度/纯uint64事实，保MPL精确来源；metadata matcher反证、standalone透传、采用排除与两个独立normal证明取[PM15记录](../pm/PM15/REFERENCE_NOTES.md#hy2-单-udp-header-custom-2226)。不移动共享pin，不称整个latest同义。
