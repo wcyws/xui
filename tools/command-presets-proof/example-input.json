@@ -1,0 +1,16 @@
+{
+  "node_alias": "Worker local Larch",
+  "create": {
+    "name": "  Larch 'saved'  ",
+    "command": "  printf '%s\\n' '初始 \"literal\"'\n\tprintf '%s' \"tail\"  "
+  },
+  "update": {
+    "name": "  Larch 'updated'  ",
+    "command": "  printf '%s\\n' '更新 \"literal\"'\n\tprintf '%s' \"new tail\"  "
+  },
+  "other": {
+    "name": "Larch 'updated'",
+    "command": "printf '%s' 'CRLF 引号'\r\n\tprintf '%s' \"last\"  "
+  },
+  "edited_command": "  printf '%s\\n' 'only edit the execution copy'\n\tprintf '%s' \"cancel tail\"  "
+}
