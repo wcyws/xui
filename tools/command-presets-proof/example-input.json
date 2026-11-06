@@ -1,5 +1,5 @@
 {
-  "node_alias": "Worker local Larch",
+  "node_alias": "Worker VM22 Larch",
   "create": {
     "name": "  Larch 'saved'  ",
     "command": "  printf '%s\\n' '初始 \"literal\"'\n\tprintf '%s' \"tail\"  "
@@ -12,5 +12,13 @@
     "name": "Larch 'updated'",
     "command": "printf '%s' 'CRLF 引号'\r\n\tprintf '%s' \"last\"  "
   },
-  "edited_command": "  printf '%s\\n' 'only edit the execution copy'\n\tprintf '%s' \"cancel tail\"  "
+  "edited_command": "set -eu\nprintf '%s\\n' \"Larch '一次' 标记\" >> '/tmp/xui-pm13-2235-worker-larch/once.txt'\nprintf '%s\\n' 'Larch stdout \"引号\"'\nprintf '%s' \"Larch stderr '无末LF'\" >&2\nexit 0",
+  "remote": {
+    "directory": "/tmp/xui-pm13-2235-worker-larch",
+    "marker_file": "once.txt",
+    "marker": "Larch '一次' 标记\n",
+    "stdout": "Larch stdout \"引号\"\n",
+    "stderr": "Larch stderr '无末LF'",
+    "exit_code": 0
+  }
 }
