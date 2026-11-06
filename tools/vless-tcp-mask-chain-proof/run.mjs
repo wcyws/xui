@@ -295,10 +295,16 @@ async function run(){
  assert.equal(hash(await readFile(resolve(root,'expected-compile-resolved.json'))),seal.compile_sha256);compileExpected=parse(await readFile(resolve(root,'expected-compile-resolved.json')));
  sources=parse(await readFile(resolve(root,'document-wire.json')));configs=parse(await readFile(resolve(root,'expected-resolved.json')));
  await new Promise((ok,reject)=>{const s=netServer();s.once('error',reject);s.listen(ports.controller,'127.0.0.1',()=>s.close(ok))});
- await native.setup();
  controller=await start('controller');
+ await save('x');
+ const firstPID=controller.pid;
+ await stop(controller);
+ controller=await start('controller-reopened-x');
+ assert.notEqual(firstPID,controller.pid);
+ await rereadCompile('x');
+ // The saved-source oracle can fail before the first VM mutation.
+ await native.setup();
  await productTrust();
- await save('x');const firstPID=controller.pid;await stop(controller);controller=await start('controller-reopened-x');assert.notEqual(firstPID,controller.pid);await rereadCompile('x');
  const task=await push();
  const applied=await gate('push-applied');
  const confirmation=applied.snapshot.data.runtime_confirmation;
