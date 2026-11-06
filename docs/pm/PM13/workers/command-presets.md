@@ -1,0 +1,112 @@
+# System 自存快捷命令 — #2235
+
+## 目标、委任与本任区间
+
+管理员在正常 System 页面保存常用命令，重新打开后可以查看、完整编辑和删除保存项。选择一条并点「载入编辑框」后，原执行编辑框取得完整文本副本。管理员可以再编辑，然后用原页面核对当前 Node、命令和影响，显式确认才执行一次。执行结果沿原 Tasks 查看。
+
+这是 `C29-F13` 的中心保存和 `C25-F11` 的文本入口。 `C25-F10 RunCommandTemplate(nodeID, templateID, params)` 与计划的 `/api/v1/nodes/{id}/command-templates/{template}/run` 仍未交，原 params 合同独立。范围只含用户自存文本、CRUD 和载入。预置目录、插值或 secret 参数、按预设 ID 执行、计划/批量、PTY、执行器及 Node IPC 属于范围外。
+
+唯一 integrating owner 为 `PM13-2235`，直属 `SUPERVISOR` 当前 `01a1b0de-c050-7220-9aa2-4378286981ff`。唯一产品分支 `codex/pm13-command-presets-2235`，assigned `/work/xui/.worktrees/pm13-command-presets-2235`，基线 `58b908b573127d7d9484d53989f7a6529dbd39d4`。完整委任和选题取 `/work/xui/.local/supervisor-independent-capability-20261106/{assignment.md,capability-decision.md}`。同目录 `pm2235-request.json`、`pm2235-result.json` 与实际首 input 两个 text 已核一致。实际配置为 root 自有环境、独立持久非 fork、`gpt-6.1-sol/max`、never/full。已有单次执行及确认链，新增部分是有界中心文本和生产页面接线。 [#2235](https://github.com/wcyws/xui/issues/2235) · [PM13 tracking #1076](https://github.com/wcyws/xui/issues/1076)
+
+本任只完成适用合同、直接依赖、Reference、真实本地接缝、唯一写入范围和随交/亲验计划的首冻结。结束条件是本任务文档已提交并以 `checkpoint` 交 SUP，或独立准备穷尽且给出精确依赖。首段写入限本 README 路由、Reference 记录、本任务和 assigned `.local/command-presets/`。产品、Worker、NAS/VM 属于首段以外。产品反证、关键裁决/删除、owner/路径冲突、与 #2232/mask 实质重复、文本/确认接缝不闭合、证据明显增长、unknown、新输入或上下文可靠性下降时提前沿直属链纠偏。
+
+启动按 [docs/README](../../../README.md#唯一启动链) → USER_REQUIREMENTS/DELIVERY → PM_INDEX → PM13 current。完整适用 [PRODUCT](../../../core/PRODUCT.md) 的产品定义、Controller 运行、P0、Task 列表 ownership、非目标/产品边界及裁决，以及 [ARCHITECTURE](../../../core/ARCHITECTURE.md) 的总体、垂直领域、System 装配、HTTP 注册和依赖方向。读 [当前 catalog](../../../catalog/FUNCTION_CONTRACTS.md) 的 C29-F13、C25-F11、C02-F53、C02-F01、C00-F02/F03/F04、C01-F01/F02、C02-F02/F03/F04 与 C25-F10 区分项，查实际调用边和 [API 合同](../../../catalog/API_COMMANDS.md)。旧执行链的完整适用合同取 [#2041](custom-command.md#产品输入执行和结果)，按本版本实际 provider/consumer 复核。Role 创建、通信、交接及提交动作按 [WORKFLOW](../../../core/CODEX_ROLE_WORKFLOW.md) 与 [GITHUB](../../../core/GITHUB.md)。统一入口为 `/work/xui/tools/role-mailbox/role-mailbox`。
+
+## 中心状态与 HTTP
+
+`CommandPreset` 是 Controller 全局记录，字段为 `id`、`name`、`command`、`created_at`、`updated_at`。id 由服务生成并以主键保证唯一，创建后固定。时间沿现有仓储的 UTC RFC3339Nano，创建时两个时间同值，PUT 保创建时间并记录本次更新时间。只存管理员明确保存的文字和元数据，无 Node、凭据字段或执行许可。
+
+- `name` 必须含非空白内容。只在校验时判断空白，保存原值，按原字符串精确唯一，区分大小写及首尾空白。同一 ID 编辑时可以沿用自己的名字。 `command` 直接调用 `systemops.ValidCustomCommand`，空、全空白或含 NUL 失败。合法 UTF-8 原值含引号、空白、换行和无末 LF 原样写入、读回、载入，保持 shell 文本的原含义。
+- POST/PUT 请求恰为一个对象 `{"name":string,"command":string}`，两个字段均必填且非 null，未知、重复、别名、非字符串和非对象均为 400。复用 common 单 JSON、1 MiB、尾部 EOF 的规则。对象字段次序不限。
+- 用 `/api/v1/system/command-presets` 作为集合路径，单条变更仅取精确 path ID。网页编码该 path segment，服务端用 `PathValue("id")`，原 ID 不改写。集合 GET 直接返回全量，分页、单条 GET 和执行 ID API 均在范围外。
+
+| 方法和路径 | 成功 data 和状态 |
+|---|---|
+| GET 集合 | 200，完整五字段记录数组，`name`、`id` 依原值稳定排序。空库为 `[]`。纯读中心库。 |
+| POST 集合 | 201，提交后返回完整五字段新记录。 |
+| PUT 集合 `/{id}` | 200，完整替换该行的 name 和 command，返回同 id、同 created_at 和最新更新值。 |
+| DELETE 集合 `/{id}` | 请求体为空，有请求体为 400。提交后 200，data 恰为 `{"preset_id":原id}`。只删该记录，已经复制的文本及既有 Task 独立保留。 |
+
+四条路由均沿 common envelope、`X-Request-Id`/body `request_id` 与 `Cache-Control: no-store`。请求无效 400（common `API_BAD_JSON` 或 `INVALID_ARGUMENT`），PUT/DELETE 缺行 404 `NOT_FOUND`，精确重名 409 `CONFLICT`，provider 缺失 503 `UNAVAILABLE`，其他 SQL/内部失败 500 `INTERNAL_ERROR`。客户端只见安全 message，原 cause/写响应错误留在原错误链。日志只需沿现 Router/迁移/事务与安全诊断定位，无命令文本、凭据或新增审计记录。
+
+在既有 caller-owned SQLite 新增 `system_command_presets`，使用五列，id 主键、name 精确唯一、其余保存值均非 NULL。参数绑定，列表 `ORDER BY name, id` 用 SQLite BINARY 的原值比较。POST/PUT 在现 `Transactor.WithTx` 里写入并读回，提交成功才返回记录。数据库唯一约束负责并发重名判定。DELETE 对 exact ID 核真实受影响行数。写入或读回失败零部分提交。网络响应未知和数据库提交是独立事实，网页不自动重发。
+
+唯一前向 migration 为 `3015/create_system_command_presets`。当前 app 唯一组合真实迁移 27 项，分别为 `2001–2018`、`3006–3014`，最高 `3014/create_relay_links`。3015 追加后保留旧身份、SQL 和业务行，同库重开按已应用记录零新增迁移。使用同库和现 migrator，新版本的完整 SQLite 备份包包含新表。正常启动把旧运行库前向迁移和导入旧备份包是两个入口。恢复预检的 `ReadControllerSchema` 比对 table/index SQL 与 migration version/name，`ValidateControllerDB` 要求精确相等，因此新增表前的包无法直接通过新版本预检。沿用既有恢复版本边界，兼容旧包和重跑 DD/恢复矩阵在范围外。 [#2133 包和预检](../../PM14/workers/controller-recovery.md#包http-与-ui)
+
+## 正常 System 消费
+
+1. 快捷库在 System 内随当前 ApiClient 加载，Node 未选、Node 列表出错时也可管理。列表展示名称和完整已存文本，有独立 loading/error 与回读。新建和完整编辑只在显式 Save/Update 时写库，删除须先向用户展示准确目标再明确确认。取消删除零 DELETE。失败保当前输入，提交未知可明确回读库，再由用户决定下一动作。
+2. 列表、编辑、删除确认和迟到写回只属于当前 API/读取代际。切源含 A→B→A、重新读取和卸载失效旧代际，旧结果不能回填新源的列表、成功状态或选择。用组件本地状态和现有 cleanup/代际做法。库读失败单独展示，原手填命令可正常使用。
+3. 选中一条已保存记录只选定文本。单独点击「载入编辑框」才从该已读记录复制原 `command`，未保存的库编辑不是载入来源。按钮仅在有当前有效 Node、原编辑框可编辑且本次列表仍有效时可用。点击沿原 `onCommand` 处理，实际点击时仍受原 shared `pending.current` 和当前 source/Node/list 约束。复制用读回的字符串，保引号和换行，无需从 DOM 反读。相同文字也走原失效路径，必须重新核对。
+4. 用户可在原编辑框继续编辑。库更新/删除和重新读库不会改已复制文本，编辑执行文本也不写库。命令 review 保原 Node alias/id/host:port、完整命令、账号权限、非交互和影响。原 Node/API（含 ABA）、Node 列表、System Refresh、文本改后改回、Cancel、其它操作和卸载的确认/迟到隔离沿原规则。Cancel 零 commands POST。Confirm 只走原 `runCustomCommand(review.node.id, review.command)`，共享 pending 直到实际提交 settle。
+5. 原 `POST /api/v1/nodes/{id}/commands` 接受仅含 command 的原请求，202 仍为原匹配 Node 的 `node.custom.command` queued Task。原 admission 一次，经单 Dispatcher 和共享认证 SSH。原 Tasks 显示同 ID 的九字段和持久日志/真实退出。库 CRUD、选择、载入和 Cancel 本身零 Task/SSH。新 Controller/browser 以同 DB/key 回读库和原 Task，无执行重放。
+
+## 直接调用与首段实证
+
+| 实际接点 | 本题用法 |
+|---|---|
+| `internal/controller/systemops/custom_command.go` 的 `ValidCustomCommand` | 保存入参直接调用原校验，检查与保存值分开。原 `RunCustomCommand` 仍通过 `Node.Get`、`Dispatcher.Enqueue` 和 `LoadAndDelete` 的一次性 admission，调用共享 `RunStream`。 |
+| `internal/controller/httpapi/systemops/custom_command.go` 与 common | 沿 `DecodeJSON` 到 `json.RawMessage` 再用局部严格对象检查的模式，普通 struct/map 解码会吞重复字段。所有响应经 `WriteAPIResultContext`，201 只对成功状态沿现 `aptAcceptedWriter` 的薄 writer 做法适配。原 commands 路由保持自己的 C02-F53/C25-F11。 |
+| `app.OpenControllerDB`、`RunControllerMigrations`、`store/core.NewMigrator` 与 `NewTransactor.WithTx` | 直接复用 caller DB/事务/迁移组合。 `store/templates/repository.go` 的 `writeTx` 已有绑定 SQL、同事务 readback 和 UTC 格式。冲突分类沿 `store/clients/update.go` 识别 SQLite UNIQUE 的方式。 |
+| `internal/controller/templates/service.go` 与现模板页 | `CreateTemplate/UpdateTemplate` 取已存 Node Draft 构造 typed snapshot。 `ListTemplates` 对全表逐行调用 `templateView`，按 node/inbound/outbound snapshot 解码。把 shell 文本混入原表会使正常模板列表失败。新的 System 表只表达自存文本。 |
+| `web/src/pages/SystemPage.tsx`、原 `CustomCommandPanel.tsx` | 将现 `CustomCommandControl.onCommand` 接给库的显式 Load，保留其 `invalidateCommand`、其它联动失效和原 generation 的 `setCommandInput`。 `invalidateCommand` 同步清 `commandCurrent.current`，同值载入也消除旧 review。现 `confirmCommand` 用 review 的 Node、source、generation 和完整 command，保 `runCustomCommand`、原 REST wire 和 Tasks link。库可在 `SystemPageView` 作为相邻区域接入，原 panel 源码可直接复用。 |
+| `web/src/api/restApiClient.ts`、ApiClient 和原 Tasks | 新四方法沿现 REST 状态与 envelope 解码，GET/POST/PUT 校完整五字段，PUT 与 DELETE 校回包 exact ID，DELETE 无 body。mock/unavailable 返回真实 unavailable。原 `runCustomCommand` 与 Tasks nine-field/opaque payload、独立 log/event wire 由原实现直接消费。 |
+
+固定和 fresh 1Panel 已逐文件核实际源码、调用及差量。采用命名保存、按名列表及显式选择文本。两版本终端在选择时附加 LF 并直接发 PTY，XUI 采用原编辑/确认边界。代码复用优先取上述 XUI 真实调用，1Panel 源码只作行为对照。 [Reference 证据](../REFERENCE_NOTES.md#2235-system-自存快捷命令)
+
+首段在 assigned `.local/command-presets/` 用一次性 `sqlite-text-probe.go` 调真实 `app.OpenControllerDB`、`RunControllerMigrations`、`systemops.ValidCustomCommand` 与 `storecore.NewTransactor(db).WithTx`。隔离表 `text_probe` 绑定写入带首尾空白/引号/UTF-8 的 name，以及含单双引号、CRLF、Tab、无末 LF 的 command。同事务读取和关库重开读取均逐字节等于输入，空、全空白和 NUL 均被原校验拒绝。实测 27 条原迁移及最高 3014，原始结果 `.local/command-presets/seam-OspeNm/result.json`，SHA256 `9ec40d9df8545f76a74ffd9b6ab83d77287b3fc03b8c1be8ab51a8172f09ff4f`。Reference blob 对照在同目录 `reference/blobs.tsv`。该探针只证明原校验与 SQLite 文本接缝，网页接法当前为代码核对。新增 schema、HTTP、浏览器和远端结果留待实际集成。
+
+基线定向迁移测试中，`TestRunControllerMigrations_RealCallerBoundaryIsIdempotentAcrossReopen` 通过。`TestTemplateMigrationForwardFromOriginal14PreservesOldRows` 的旧断言预期 7 个追加项，实际成功应用 13 项、最高 3014，在基线已失败。原输出在 `.local/command-presets/baseline-migrations-test.log`。本题从 3014 的正常已迁移库证明仅追加 3015 且既有数据保留。
+
+## 精确路径与单写
+
+首冻结三个 Git 文件只由 PM 写入，`docs/pm/PM13/README.md` 作 current 路由，`REFERENCE_NOTES.md` 落源码取舍，本 task 是唯一完整行为合同。PM 的启动、接缝和独立输入原件留 assigned `.local/command-presets/`。后续取得 SUP 明确实施区间后，同一 #2235 只设一个正式 Worker。Worker 从确切冻结提交使用单独 assigned detached 树返回产品提交，PM 持唯一产品分支及 PR、全部 current/catalog 和最终验收。产品共享文件在 Worker 实施期间仅由该 Worker 写入，永久 owner 保持。当前尚无 Worker 分配。
+
+| 后续 Worker 精确写入范围 | 直接用途 |
+|---|---|
+| 新 `internal/controller/systemops/command_presets.go`、`command_presets_test.go` | 自存文本服务，复用原命令校验。 |
+| 新 `internal/controller/store/systemops/command_presets.go`、`command_presets_test.go` | 精确行和已提交读回。 |
+| 新 `migrations/controller/systemops/migrations.go`、`migrations_test.go` | PM13 领域 migration 3015。 |
+| 新 `internal/controller/httpapi/systemops/command_presets.go`、`command_presets_test.go` | 四条薄 HTTP adapter。 |
+| 现 `internal/controller/app/migrations.go`、`migrations_test.go`、`controller.go`，新 `command_presets_integration_test.go` | 现组合追加 migration，同 DB/transactor 构造、Services 注入和真实 root 集成。StartController、Task registry 与 SSH lifecycle 无本题修改。 |
+| 现 `internal/controller/httpapi/router.go`、`router_test.go` | C02-F01 只追加四个 method/path，当前 route_count 99，按实际注册更新至 103。原 commands 保其路径和 handler。 |
+| 新 `web/src/features/system/CommandPresetsPanel.tsx`，现 `web/src/pages/SystemPage.tsx` | 同页库 consumer、原编辑器相邻嵌入与同一个 onCommand 处理。 `CustomCommandPanel.tsx` 此接法只读复用。 |
+| 现 `web/src/api/ApiClient.ts`、`restApiClient.ts`、`unavailableApiClient.ts`、`mockApiClient.ts`、`types.ts`，新 `web/src/api/command-presets.test.ts` | 四种方法、五字段类型和最小 REST 合同证明。 |
+| 新 `web/tests/CommandPresetsPanel.component.test.mjs`，现 `web/tests/SystemPage.component.test.mjs`、`web/tests/restApiClient.contract.test.mjs` | 库 CRUD/失败、现页面载入与确认、现 REST test loader 接线。 |
+| 新 `tools/command-presets-proof/{README.md,run.py,browser.mjs,example-input.json}` | 可运行正常生产证明，支持不同外部输入和新 run。 |
+
+表中同目录测试路径只为实现所需的证明保留，优先真实 root/HTTP、REST 和组件入口，薄 adapter 的行为在一处证实即可。Worker 只操作获分配树/本题私有运行目录。额外路径、写入交集或业务代码删除先带作用、原因和影响给 PM。业务代码删除由 PM→SUP 向用户确认。
+
+后续 PM 同唯一产品 PR 原位整理下表，产品验收以实际行为为准。首冻结只写前三个 PM13 文件。
+
+| PM 单写文件 | 该文件的必要变化 |
+|---|---|
+| `docs/pm/PM13/{README.md,REFERENCE_NOTES.md,workers/command-presets.md}` | 领域 current、真实复用和本能力唯一验收。 |
+| `docs/pm/PM00/README.md`、`docs/pm/PM16/{README.md,WEB.md}` | 同库迁移/装配事实。System 入口、ApiClient 和 C25-F10 未交边界。 |
+| `docs/core/{STATUS.md,ARCHITECTURE.md,DELIVERY_STAGES.md,PRODUCT.md}` | System 当前缺口、装配和纵向链。PRODUCT 只补自存库和原显式执行的分界。 |
+| `docs/core/REFERENCES.md`、`docs/catalog/reference_manifest.yaml` | 本题固定/fresh 1Panel、实际采用和必要差异。 |
+| `docs/catalog/active_function_ownership.csv`、`docs/catalog/FUNCTION_CONTRACTS.md` | 仅 C00-F03/C00-F04/C02-F01/C29-F13 的 `input/output/responsibility/state_contract/paths/debug_event/test/active_worker_task` 相关事实。C25-F11/C02-F53 只记必要 caller/consumer。C00-F02 是原 DB open 只读依赖。C00-F03 原 current 26 项是旧计数，按实际 MigrationReport 修正。 |
+| `docs/catalog/{active_call_edges.csv,API_COMMANDS.md,active_module_map.yaml}` | 只记实际新直接边，构造注入不记业务 call。API 只补新 CRUD 与 C25-F10 未交。模块表只补 PM13 领域 store/migrations 路径及 Reference，永久 owner/ID/kind/points 保持。 |
+
+## Worker 随交与 PM 独立亲验
+
+### Worker 随交
+
+给本题一个可运行入口和 README，输入由外部 JSON 提供，运行写独立新目录。使用现 `web/build-production.sh` 构建正常嵌入 SPA 的 Controller，原 API、SQLite、真实浏览器和后续获分配的认证 SSH。复用原 `tools/pm13-custom-command/` 中正常 build、Controller 重开、浏览器与 Tasks 的实际接点。其 `run.py` 是带五个旧执行用例的顶层 runner，随交入口只取本题必要链。凭据从获分配的受限 profile 在运行时取得，输入例子和证据只含安全字段。
+
+1. 新 DB/key 正常 System 创建带引号、多行、无末 LF 的记录，HTTP 201 与 SQLite 原文一致。更新后核同 ID、创建时间、精确新值。库读取/CRUD/载入单独标记请求和 Task/log 增量，区分既有选 Node 触发的其它读侧。在无 Node 时先证明库管理成立。
+2. 同 DB/key 新 Controller、新 browser 经正常页面回读。有效 Node 上旧 review 遇到同值载入也失效。明确载入、编辑，Cancel 前后零 commands POST 和效果，再重新核对与 Confirm 一次原 POST/202。核原 Task 的 Node/kind/命令、实际 SSH 双流/退出、一个预先声明的唯一效果和原 Tasks/日志回看。独立库编辑/删除及重开不会重放。
+3. 明确删除一个已保存目标，只该记录消失。另一记录、已载入副本和原 Task/日志均可查。一例精确重名与一例真实 SQLite 故障证 409/500 和零部分提交。定向迁移验证覆盖旧库前向数据保留、新库和同库重开，原运行失败、unknown、分页和输出限制的证明按 #2041 未改版本复用。
+4. 交 exact commit、正常 build 命令、必要定向 Go/REST/组件结果、SQLite/HTTP/DOM/原 Tasks 日志、效果次数及资源状态原件。首份真实集成用 `checkpoint` 给 PM，完整结果和写入权交清才 `delivered`，随后自然结束。
+
+### PM 派前输入与判断
+
+预先独立保存 `.local/command-presets/pm-input.json`，SHA256 `95cbdbc0b77111bb05d718834d8b55e6a98c5220df8043b55a36f4a572a9907a`。Maple 的创建、替换、另一个精确不同名记录、载入后编辑文本与双流、exit0、单行效果预期均在该文件，供 PM 使用自己的输入/目录。Worker 样例另选名称、文本和效果目录，PM oracle 不以 Worker 输出改写。
+
+PM 亲读适用 spec、实现和随交材料，再用本人新 build、新 DB/key、新 browser 和独占已分配的 VM22 运行该输入。核 SQLite 和 HTTP 的逐字节同值、更新与同库重开、Load/编辑/Cancel、单次 Confirm/原 Task/真实双流和单次效果、删除及同库回看不重放。固定头审查须确认数据流、权限、错误、最小验证、实质复用和文档都闭合。Worker 证据与 PM 亲验分开保存。PM 负责同唯一 PR 实际合并/main、Worker 验收/精确归档、资源交回与文档闭环。无获准未完成债。
+
+## 保全与本任接续
+
+#2232/mask 维持用户停令及原暂停，`seam.py` 和既有执行不复跑。本题只复用现已交 System 入口。VM22 当前 active 未分配，后续真 SSH 仅在 SUP 交唯一 writer 后由 Worker、PM 顺序使用。VM23 保持 SUP 保管、writer=null，历史认证只作历史。NAS 仅中心 UI 官方 Docker 自建 test 最小权限、可保留，禁止 privileged/等价扩权及额外宿主影响，154 已过期。本任零远端操作。原九/21/W/PM21/Alder 九/140、DB-key/input/expected/seals/refs/trees 和 #2230/#2228/#2226 原件沿原入口保全。
+
+本次反思点是首完整冻结。建议由同一 PM 经 SUP 明确扩段后，从本提交 fresh 核 main/Issue/Role/共享路径和 3015，再落唯一 Worker 的实际启动与冻结回执，接到 Worker 首份正常生产本地 SQLite/HTTP/嵌入 SPA 证据，覆盖保存、同库重开、载入和原确认 Cancel。连续性在于刚实证的原字节/原库迁移身份与原 review generation 需要在同一次生产接线中判定。已验的是原 SQLite 和校验器，原确认目前是源码核对，当前 owner、写入范围和未验证项清楚。此建议止于上述证据及 PM 下一次反思，真 SSH 和产品终验另按实际资源及区间接续。若出现迁移身份占用、共享文件 writer 冲突、原字节或原确认反证、材料增长或上下文可靠性下降，先保原证据并沿 SUP 交回对应动作。首段报告 `checkpoint` 后等待直属 SUP 的明确扩段或同任务接续。
