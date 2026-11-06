@@ -41,15 +41,7 @@ func exportHysteria2Gecko(e PreparedEndpoint, localSOCKSPort int) (ExportResult,
 			reason = unsupported(path + ".udp[0].type")
 		} else {
 			cfg = object(object(udp[0])["settings"])
-			for k := range cfg {
-				if k != "password" && k != "packetSize" {
-					reason = unsupported(path + ".udp[0].settings." + k)
-					break
-				}
-			}
-			if reason == nil && len([]byte(text(cfg["password"]))) < 4 {
-				reason = unsupported(path + ".udp[0].settings.password")
-			}
+			reason = validateSalamanderFields(cfg, path+".udp[0].settings")
 			if reason == nil && !validGeckoPacketSize(cfg["packetSize"]) {
 				reason = unsupported(path + ".udp[0].settings.packetSize")
 			}
@@ -81,6 +73,18 @@ func exportHysteria2Gecko(e PreparedEndpoint, localSOCKSPort int) (ExportResult,
 		map[string]any{"version": 2, "address": e.Selection.Advertised.Host, "port": e.Selection.Advertised.Port},
 		map[string]any{"network": "hysteria", "security": "tls", "hysteriaSettings": map[string]any{"version": 2, "auth": text(e.Member["auth"])}, "tlsSettings": tls,
 			"finalmask": map[string]any{"udp": []any{map[string]any{"type": "salamander", "settings": map[string]any{"password": cfg["password"], "packetSize": cfg["packetSize"]}}}}})
+}
+
+func validateSalamanderFields(cfg map[string]any, path string) *Reason {
+	for k := range cfg {
+		if k != "password" && k != "packetSize" {
+			return unsupported(path + "." + k)
+		}
+	}
+	if len(text(cfg["password"])) < 4 {
+		return unsupported(path + ".password")
+	}
+	return nil
 }
 
 // Xray Int32Range accepts an integer or numeric/range string, ordering only
