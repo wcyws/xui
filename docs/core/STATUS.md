@@ -1,5 +1,7 @@
 # XUI 当前状态
 
+VLESS 有序 TCP mask 已接入同次 Clients native/Blob/ZIP。Sudoku/header-custom 数组保原序、重复和原值，TCP Sudoku 可在任意位置。Worker RAW/TLS 有效阶段与 PM 独立 Maple/Slate WS/TLS 整场取各自固定 Core 原件，格式资格与实测动态连通范围分开。产品、生命周期和保管取原任务与 Issue。[能力与独验证据 #2230](../pm/PM15/workers/vless-tcp-mask-chain-native.md)
+
 HY2 有序 UDP mask 已接通同次 Clients native/ZIP。Lichen 和 PM 独立 Garnet 在固定 Core 上分别验证正常保存、应用、原文件双向、错序及原文件恢复。格式资格保原顺序、重复和多层 standalone，固定 Sudoku 只在末位。原来源、历史认证、当前资格、raw/Base64 与 ZIP 空包语义沿共享合同。[产品与原件 #2228](../pm/PM15/workers/hy2-udp-mask-chain-native.md)
 
 [#2226 HY2单UDP header-custom](../pm/PM15/workers/hy2-udp-header-custom-native.md)已实现并集成固定候选完整native/Clients原Blob/ZIP，产品/spec/provider独审及不同预封Alder/Rowan完整正常链已通过。保mode/null/顺序/精确uint64、历史auth和当前Binding/B/A/runtime；UDP实际选中metadata精准unsupported，URI-null不放宽raw/Base64或mixed整ZIP-null。五正例原bytes与有限负控恢复的准确范围取Task，standalone不是强制认证。最终产品review/唯一PR/main、Role验收归档与资源保管按本题终包及原Issue实际记录；535 Functions、owner及实际边不变。
@@ -17,10 +19,10 @@ HY2 有序 UDP mask 已接通同次 Clients native/ZIP。Lichen 和 PM 独立 Ga
 | 资源 | 当前事实与接续入口 |
 |---|---|
 | VM `10.1.2.22` | 既有最大权限测试VM；#2226只读发现既有Agent/Core服务活动及canonical/UDS，不符合cold材料，未停/删/重装。旧服务具体用途不据此推断，后续使用须fresh核owner/状态；本题改用VM23顺序验证。 |
-| VM `10.1.2.23` | #2228 在 2026-11-06 08:17 UTC 恢复原九组 canonical 的 23 个对象及原 authorized_keys，重新连接核 SSH、监听、原权限和两 unit enabled/inactive/MainPID0。Lichen、Garnet 和先前 Alder、Rowan 的运行根及保全件各按原权属留存。后续使用由稳定 SUPERVISOR 协调唯一执行者及 fresh 核对。[本题保全入口](../pm/PM15/workers/hy2-udp-mask-chain-native.md#原件和保管) · [#2226 既有原件](../pm/PM15/workers/hy2-udp-header-custom-native.md) |
+| VM `10.1.2.23` | #2230 在 2026-11-06 10:39 UTC 用原认证重新连接，核原九组 21 个 canonical 对象、原 `authorized_keys`、原 SSH/监听和两 unit enabled/inactive/MainPID0。两把本题临时公钥已移除，W 与 PM 的停机对象及运行根各自保全。现由稳定 SUPERVISOR 保管，使用前核 fresh 和唯一 writer。此前 #2228、Lichen/Garnet、Alder/Rowan 的范围和清单各自留存。[#2230 复位与保管](../pm/PM15/workers/vless-tcp-mask-chain-native.md#vm23-恢复与保管交回) · [#2228 原件](../pm/PM15/workers/hy2-udp-mask-chain-native.md#原件和保管) · [#2226 原件](../pm/PM15/workers/hy2-udp-header-custom-native.md) |
 | NAS `10.1.2.3` | 本轮4个自建Node测试容器、2专用镜像和 `test/xui-pm15-2222`、`test/pm04-binding-patch-2218` 已回收，必要证据移存本地；用户4个容器关键状态保持。旧运行曾使用privileged不改写为最小权限证明，不复建；其他旧资料目录未据名称删除。原件 `/work/xui/.local/supervisor-header-custom-native-20261105/nas-cleanup-independent-final.json`。 |
 
-VM23 最近的 #2228 产品合并、Role 验收和资源交回分别取原 Issue 与 role-mailbox。[原 Issue](https://github.com/wcyws/xui/issues/2228)
+VM23 相关的产品合并、Role 验收和资源交回分别取对应 Issue 与 role-mailbox。[#2230](https://github.com/wcyws/xui/issues/2230) · [#2228](https://github.com/wcyws/xui/issues/2228)
 
 ## 当前协调与工作方式
 

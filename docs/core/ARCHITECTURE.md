@@ -201,6 +201,8 @@ HY2 多 UDP native 在同一 F06 消费原 PreparedEndpoint，复用原 TLS/h3�
 
 HY2 单 UDP header-custom 复用同次 PreparedEndpoint 和 UDP 叶规则。client/server 单数组及七 UDPItem 字段保原值和精确 uint64，client capture 长度可供 server 匹配使用，实际选中递归 metadata 精准拒绝。[单项 #2226](../pm/PM15/workers/hy2-udp-header-custom-native.md)
 
+VLESS 有序多 TCP 在 F06 原单项分支前识别同次 PreparedEndpoint 的候选，复用原公开 VLESS 参数、两个叶校验和 encoder。成品保 Sudoku/header-custom 原序、重复和原值，坏项定位实际下标及字段。TCP Sudoku 可在任意位置，HY2 UDP 的末位规则由其原分支判定。F08 预览和 F07 逐 Client ZIP 消费同次原文件，source、历史身份和当前资格仍由原链准备。[组合 #2230](../pm/PM15/workers/vless-tcp-mask-chain-native.md)
+
 [#2222 VLESS单TCP header-custom](../pm/PM15/workers/vless-tcp-header-custom-native.md)亦在同一F06从PreparedEndpoint/final/member直接构建native，直接复用原VLESS公开参数private helper及encoder；不经不可表达mask的标准URI，不引新provider、Function或边。成品保三数组/八TCPItem字段/17表达及原始值，固定Core来源适配只校验类型、长度、纯uint64事实与literal测长，不计算动态bytes或解释完整Core运行。握手clients/servers递归端点metadata无法由既有来源证明对应关系，精准unsupported；errors-only合法metadata保持。原单TCP/transport-security-flow与非H3守卫、source/资格、单SOCKS/唯一proxy及F07/F08同次文件链均不改；Worker RAW/TLS与PM独立WS/TLS正常证据取Task，不增监测执行声明。
 
 [#2214 VLESS单TCP Sudoku](../pm/PM15/workers/vless-tcp-sudoku-native.md)在F06增加同次PreparedEndpoint native表达，复用从原RenderVLESS提取且保全原守卫的private公开参数helper；内部提取不是新catalog Function，不增加F06→F02调用边，原标准分支F06→F04保留。成品保finalmask.tcp完整数组/十字段/alias/null/零值，单TCP及固定XHTTP TLS恰[h3]排除精确；URI-null/artifact、F07/F08同次ZIP与原F01身份/资格/所选Frozen端点链保持，生产Node/Agent/Compiler和telemetry方向未改。

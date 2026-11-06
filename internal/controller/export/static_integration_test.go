@@ -32,6 +32,7 @@ import (
 	"net/url"
 	"path/filepath"
 	"reflect"
+	"slices"
 	"strings"
 	"testing"
 	"time"
@@ -665,7 +666,7 @@ func TestStaticExportRealProvidersSourcesLimitsAndReadOnly(t *testing.T) {
 	}
 	must(json.Unmarshal([]byte(udpY), &ins[1].FinalMask))
 
-	for _, maskType := range []string{"sudoku", "header-custom"} {
+	for _, maskType := range []string{"sudoku", "header-custom", "chain"} {
 		obs.err = errors.New("optional observation offline")
 		limits.Decisions[2].Allowed = true
 		_, err = clients.NewClientUpdater(tx, cr).UpdateClient(ctx, "client", clients.ClientPatch{VLESSUUID: str("22222222-2222-4222-8222-222222222222")})
@@ -678,6 +679,17 @@ func TestStaticExportRealProvidersSourcesLimitsAndReadOnly(t *testing.T) {
 			vlessY = `{"tcp":[{"type":"header-custom","settings":{"clients":[[{"transform":{"op":"le64","args":[{"u64":18446744073709551613}]}}]],"servers":[[{"type":"str","packet":"source-Y"}]]}}]}`
 		}
 
+		if maskType == "chain" {
+			vlessX = `{"tcp":[
+				{"settings":{"clients":[[{"transform":{"args":[{"u64":18446744073709551615}],"op":"le64"}}]]},"type":"header-custom"},
+				{"settings":{"ascii":"prefer_ascii","custom_table":null,"padding_min":0},"type":"sudoku"},
+				{"settings":{"clients":[[{"transform":{"args":[{"u64":18446744073709551615}],"op":"le64"}}]]},"type":"header-custom"},
+				{"type":"header-custom"},
+				{"settings":null,"type":"sudoku"}
+			]}`
+			vlessY = `{"tcp":[{"settings":null,"type":"sudoku"},{"settings":{"password":"新 Y"},"type":"sudoku"}]}`
+		}
+
 		ins[0].AdvertisedAddress = "vless-x.test"
 		ins[0].Security = security.SecurityConfig{Kind: security.KindTLS, TLS: &security.TLSSettings{ServerName: "vless-x-sni.test"}}
 		must(json.Unmarshal([]byte(vlessX), &ins[0].FinalMask))
@@ -685,6 +697,23 @@ func TestStaticExportRealProvidersSourcesLimitsAndReadOnly(t *testing.T) {
 		must(err)
 		vlessFrozen, err := preview.CompileFrozen(ctx, "node")
 		must(err)
+		if maskType == "chain" {
+			// A real final patch can leave settings absent. Typed Save uses null.
+			inbounds := vlessFrozen.Compiled.Config["inbounds"].([]any)
+			for _, value := range inbounds {
+				inbound := value.(map[string]any)
+				if inbound["tag"] == "v" {
+					inbound["streamSettings"].(map[string]any)["finalmask"] = json.RawMessage(vlessX)
+				}
+			}
+			raw, err := json.Marshal(map[string]any{"inbounds": inbounds})
+			must(err)
+			_, err = drafts.NewPatchService(dr).PatchDraft(ctx, "node", drafts.Patch{RawPatch: &drafts.RawPatch{Present: true, Value: raw}})
+			must(err)
+			vlessFrozen, err = preview.CompileFrozen(ctx, "node")
+			must(err)
+		}
+
 		vlessRev, err := drafts.NewRevisionService(dr).CreateRevision(ctx, vlessFrozen)
 		must(err)
 		must(dr.SetAppliedRevision(ctx, "node", vlessRev.RevisionID))
@@ -694,6 +723,11 @@ func TestStaticExportRealProvidersSourcesLimitsAndReadOnly(t *testing.T) {
 		must(json.Unmarshal([]byte(vlessY), &ins[0].FinalMask))
 		_, err = drafts.NewPatchService(dr).PatchDraft(ctx, "node", drafts.Patch{Inbounds: &ins})
 		must(err)
+		if maskType == "chain" {
+			_, err = drafts.NewPatchService(dr).PatchDraft(ctx, "node", drafts.Patch{RawPatch: &drafts.RawPatch{Present: true, Value: json.RawMessage(`{}`)}})
+			must(err)
+		}
+
 		req.Selection = []ex.Selection{{NodeID: "node", InboundID: "v", EndpointSource: "hostname_binding", Advertised: ex.Advertised{Port: 34512}}}
 		_, err = db.Exec(`PRAGMA query_only=ON`)
 		must(err)
@@ -728,6 +762,24 @@ func TestStaticExportRealProvidersSourcesLimitsAndReadOnly(t *testing.T) {
 			if source == "saved_draft" {
 				wantMask, wantHost, wantSNI, wantID = vlessY, "vless-y.test", "vless-y-sni.test", "33333333-3333-4333-8333-333333333333"
 			}
+			if maskType == "chain" {
+				const prefix = `{"inbounds":[{"listen":"127.0.0.1","port":23484,"protocol":"socks","settings":{"auth":"noauth","udp":true},"tag":"socks"}],"outbounds":[{"protocol":"vless","settings":{"address":"`
+				literal := prefix + wantHost + `","encryption":"none","id":"` + wantID + `","port":34512},"streamSettings":{"finalmask":` + wantMask + `,"network":"raw","security":"tls","tlsSettings":{"fingerprint":"chrome","serverName":"` + wantSNI + `"}},"tag":"proxy"}]}`
+				var compact, want bytes.Buffer
+				must(json.Compact(&compact, []byte(literal)))
+				must(json.Indent(&want, compact.Bytes(), "", "  "))
+				want.WriteByte('\n')
+				if got.Artifact.Content != want.String() || got.Artifact.Filename != "xui-xray-client.json" || got.Artifact.MediaType != "application/json" {
+					t.Fatalf("native chain differs from complete literal for %s: %s", source, got.Artifact.Content)
+				}
+				reasons := got.Rows[0].Reasons
+				if !slices.ContainsFunc(reasons, func(reason ex.Reason) bool {
+					return reason.Code == "standard_uri_unavailable" && reason.Path == "compiled.inbounds[2].streamSettings.finalmask.tcp"
+				}) {
+					t.Fatal("expected chain diagnostic", reasons)
+				}
+			}
+
 			var actual, expected any
 			must(json.Unmarshal(config.Outbounds[0].Stream.FinalMask, &actual))
 			must(json.Unmarshal([]byte(wantMask), &expected))
@@ -777,6 +829,24 @@ func TestStaticExportRealProvidersSourcesLimitsAndReadOnly(t *testing.T) {
 		if got := evaluate(); got.Artifact != nil || got.Rows[0].Runtime.State != "observed_block" || got.Rows[0].Status != "blocked" {
 			t.Fatal(got)
 		}
+		if maskType == "chain" {
+			req.Source = "saved_draft"
+			for _, bad := range []struct{ mask, path string }{
+				{`{"tcp":[{"type":"sudoku"},{"type":"fragment"}]}`, "[1].type"},
+				{`{"tcp":[{"type":"header-custom"},{"type":"header-custom","settings":{"clients":[[{"reuse":"previousLayer"}]]}}]}`, "[1].settings.clients[0][0].reuse"},
+			} {
+				must(json.Unmarshal([]byte(bad.mask), &ins[0].FinalMask))
+				_, err = drafts.NewPatchService(dr).PatchDraft(ctx, "node", drafts.Patch{Inbounds: &ins})
+				must(err)
+				got := evaluate()
+				if got.Artifact != nil || got.Rows[0].Status != "unsupported" || got.Rows[0].URI != nil || !slices.ContainsFunc(got.Rows[0].Reasons, func(reason ex.Reason) bool {
+					return reason.Code == "unsupported_parameter" && reason.Path == "compiled.inbounds[2].streamSettings.finalmask.tcp"+bad.path
+				}) {
+					t.Fatal("expected exact member failure", got)
+				}
+			}
+		}
+
 	}
 	db.Close()
 	if r, e := service.ExportStaticSubscription(ctx, req); e == nil || r.Artifact != nil || r.Rows != nil {

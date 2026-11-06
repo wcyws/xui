@@ -168,7 +168,9 @@ System经同一REST边界下载`xui-controller-v1`原tar.gz，恰含`controller.
 
 import的202仅接受；同ID/created_at Task经root排空/换库/重开/全依赖重建、全部Node纯贡献→原周期/F12之后回读complete/partial/unknown，domain success沿原HTTP映射succeeded。C27-F02 admission只直接CreateTask；真正直接C01-F04的caller是C00-F06所述`cmd/xpanel-controller.runController`，provider不调用Build/Start。旧Task不重放；安装/重开/新listener失败保原副本与cause，不能以202或已安装DB冒全部可用。R1-A中心时间点恢复、Node保全及完整字段/失败行为取[唯一合同](../pm/PM14/workers/controller-recovery.md)。
 
-### C02-F55 静态文件、native JSON与多Client ZIP（#1978/#1982/#1984/#1986/#2171/#2208/#2211/#2214/#2222/#2226/#2228）
+### C02-F55 静态文件、native JSON与多Client ZIP（#1978/#1982/#1984/#1986/#2171/#2208/#2211/#2214/#2222/#2226/#2228/#2230）
+
+原 `xray_json` 单项与 `all-clients` 集合可携带 VLESS Sudoku/header-custom 有序 TCP 组合。原序、重复及原值随同次 artifact，URI 可为 null。坏项走原 HTTP 200 行诊断，指向实际 `compiled.inbounds[i].streamSettings.finalmask.tcp[j]` 或子字段，类型失败指 `.type`。原请求、source、历史认证、显式端点及当前资格沿原字段。raw/Base64 仍为 unsupported/空 artifact，混合请求任一缺文件时整 ZIP 为空，逐项结果保留。[组合合同与正常原文件消费 #2230](../pm/PM15/workers/vless-tcp-mask-chain-native.md)
 
 原 `xray_json` 响应支持 HY2 有序 UDP mask 的完整 artifact 和 URI-null。精确叶失败走原 200 行诊断，Sudoku 非末位指向实际 `udp[j].type`。raw/Base64 仍返回 unsupported 和空 artifact，原 all-clients 逐项结果保留且任一缺项整 ZIP 为空。两 Client 的成功 ZIP 条目各用本次原 content，来源、历史认证、显式端点及当前限制沿原字段。[正常请求与固定 Core 证据](../pm/PM15/workers/hy2-udp-mask-chain-native.md)
 

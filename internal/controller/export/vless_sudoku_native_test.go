@@ -92,7 +92,7 @@ func TestVLESSSudokuPreciseExclusionsAndNoStatusPromotion(t *testing.T) {
 		path   string
 		change func(ex.PreparedEndpoint)
 	}{
-		{".finalmask.tcp", func(e ex.PreparedEndpoint) {
+		{".finalmask.tcp[1].type", func(e ex.PreparedEndpoint) {
 			m := e.Final["streamSettings"].(map[string]any)["finalmask"].(map[string]any)
 			m["tcp"] = append(m["tcp"].([]any), map[string]any{"type": "fragment"})
 		}},

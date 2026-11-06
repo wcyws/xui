@@ -22,6 +22,13 @@ func ExportXrayClientJSON(endpoints []PreparedEndpoint, localSOCKSPort int) (Exp
 	if len(endpoints) == 1 && isHysteria2HeaderCustom(endpoints[0]) {
 		return exportHysteria2HeaderCustom(endpoints[0], localSOCKSPort)
 	}
+	if len(endpoints) == 1 && endpoints[0].Row.Protocol == "vless" {
+		e := endpoints[0]
+		mask := object(object(e.Final["streamSettings"])["finalmask"])
+		if tcp := array(mask["tcp"]); len(tcp) > 1 && (isVLESSHeaderCustom(e) || isVLESSSudoku(e)) {
+			return exportVLESSTCPMaskChain(e, localSOCKSPort, mask, tcp)
+		}
+	}
 	if len(endpoints) == 1 && isVLESSHeaderCustom(endpoints[0]) {
 		return exportVLESSHeaderCustom(endpoints[0], localSOCKSPort)
 	}

@@ -1,5 +1,18 @@
 # PM15 Reference 采用记录
 
+## VLESS 有序 TCP mask #2230
+
+PM15-2230 在 d3e2288a 核共享 checkout 的固定对象与文件。官方 Xray 固定 `5ca6f4b7d4dc20a881d4330e498892697627ec0c`/26.7.28。SUP 指定对照 `993805276bfc01f254e1b29f8f333621b1465c5f`，本 PM 观测 fresh HEAD `bb335c6b0c38be3c0ee7007962a93f164ba98051`。本次定向取得的 24 个 Core 文件在两对照 SHA 之间字节一致。3x-ui 固定 `2730e4d071ae7d05225d44930463fccfa89b630e`，本 PM 观测 fresh HEAD 与指定 `b54325dcc9d1dd640d5d11482e0a121c698c54a3` 一致。文件 hash、对照和取证边界在本人 assigned `.local/vless-tcp-mask-chain/reference/`。
+
+| 实际单元 | 采用及差异 |
+|---|---|
+| 固定 `infra/conf/transport_finalmask.go` TCP loader、Mask.Build、Sudoku、HeaderCustomTCP/TCPItem Build、packet 和 transform 参数，`transport_internet.go` 的 append 及 `memory_settings.go` | 按同次 final 数组消费。两叶声明/Build 及所读 transform 参数单元与 fresh 同文，fresh loader 多 `filter`。本题直接调用已有 XUI 两个叶校验，保原编译值 |
+| 固定 `transport/internet/finalmask/finalmask.go` 的 TCP manager/Listener，`sudoku/{config,conn_tcp,conn_tcp_packed,codec,table}.go` 的构造、方向和参数，`header/custom/{config,tcp,evaluator,state}.go` 的 handshake、capture/reuse 和测长单元 | 固定反向包裹、每个 header 各自握手，Sudoku TCP 无末位限制。fresh 改为预反转与 `FinalMask.DialTCP/Listen`、HandleDial/Listen 分支；两叶 TCP 底层读写和 evaluator/state 仍同文。沿固定二进制，无新动态求值或包装 API 移植 |
+| 固定 `transport/internet/{tcp,websocket,grpc,splithttp}/` 两端的 mask/security 接缝、`tls/config.go` 叶 pin、`infra/conf/freedom.go` 与 `proxy/freedom/freedom.go` 的 final rules | 保非 H3/TLS 和原 trust 边界。RAW/none 本机实调用单独取证，Freedom allow 只覆盖试验 marker，其他 transport 保原可表达范围 |
+| 3x-ui `internal/sub/json_service.go` 完整 `streamData`、`genVless`、`tlsData`、`realityData` | 只对照 native outbound/stream 层次。fresh 新 filter/UDPHop/h2Params 处理，改 TLS verification 和 encryption helper，REALITY 方法同文。XUI 直接复用自己的四个 VLESS 公开投影/encoder helper、PreparedEndpoint 及原 Blob/ZIP，沿显式端点和当前来源，不接面板 global merge/defaults、listen 猜公开地址、随机 REALITY 或私有字段 |
+
+Xray 为 MPL-2.0。`vless_header_custom_native.go` 载有限校验的精确 MPL 来源，组合直接调用现有实现。3x-ui 为 GPL-3.0，本题仅作结构对照。固定版 RAW/none 本机实接缝、Worker RAW/TLS 有效阶段和 PM `71e97dd2` 独立 WS/TLS 全场分别取实际证据。TCP Sudoku 允许任意位置，HY2 UDP 的末位规则仍在该协议边界内。动态握手结果限本次固定 Core 与实测输入。[本机证据](workers/vless-tcp-mask-chain-native.md#本机-core-接缝) · [独验](workers/vless-tcp-mask-chain-native.md#pm-精确头独立-wstls-结果) · [固定 Core](https://github.com/XTLS/Xray-core/tree/5ca6f4b7d4dc20a881d4330e498892697627ec0c) · [对照 Core](https://github.com/XTLS/Xray-core/tree/bb335c6b0c38be3c0ee7007962a93f164ba98051) · [固定 3x-ui](https://github.com/MHSanaei/3x-ui/tree/2730e4d071ae7d05225d44930463fccfa89b630e) · [对照 3x-ui](https://github.com/MHSanaei/3x-ui/tree/b54325dcc9d1dd640d5d11482e0a121c698c54a3)
+
 ## HY2 有序 UDP mask 组合 #2228
 
 PM15-2228 核共享官方 Xray checkout 为 clean，tag `v26.7.28` 指向 `5ca6f4b7d4dc20a881d4330e498892697627ec0c`。在本人受限目录取得官方 `main` 的 `043d2e47fc6698181baff7de5606e90c4e7891a7` 作定向对照，19 个文件对象及差异在本题 `reference/`。实现复用 XUI 现有校验和 encoder，采用固定版构造事实与官方二进制。MPL-2.0 源码供阅读，产品未复制外部源码。[固定版本](https://github.com/XTLS/Xray-core/tree/5ca6f4b7d4dc20a881d4330e498892697627ec0c) · [比较版本](https://github.com/XTLS/Xray-core/tree/043d2e47fc6698181baff7de5606e90c4e7891a7) · [许可证](https://github.com/XTLS/Xray-core/blob/5ca6f4b7d4dc20a881d4330e498892697627ec0c/LICENSE)
