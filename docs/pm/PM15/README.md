@@ -6,7 +6,7 @@ Integrating PM15-2226 直属稳定 SUPERVISOR，唯一产品分支 `codex/pm15-h
 
 11-05 首冻结由原 PM 用本机新隔离进程实跑固定官方 Core 的 prefix/standalone，记录了双向成功、两向单处错 header 的四秒观察、恢复、metadata 匹配反证和 standalone 透传。准确含义和原件见本题合同。正常 Save/同 DB-key 重开/完整 Compile/显式 Push/Clients Blob/ZIP、PM 独立终验和产品生命周期仍待验。
 
-原 `W15-2226` 产品候选至 `3dca9916`，Alder v1 首次 Client Create 的输入反证保全。Alder/Rowan-v2 的两独立新库通过四次 Create、两次 UpdateTx 与重开读回。SUP3800 接续原 W 后，Alder-v2 的正常构建在 `fixture-init` 被真实 Node A quota provider 拒绝，两套 v2 封存都沿用了合同域外的 `node_usage_mode=proxy`。首反证 3803 已核，原 W 已自然结束，Task 与 VM23 归稳定 PM。本任 SUP3804 已另封两组合法 v3，在各自新根/DB-key 通过原完整 build/init、全部准备 provider 和真实 Update 提交重开读回；三字段及公开证据取本题 Task。准备段已到界并经 SUP3811 核定；当前授权同 PM 管理唯一原 W 的 Alder-v3 完整 normal 首结果/首反证，派前须 fresh 取版及现场单写者。PM 独立终验/产品 PR 仍待后续裁决，未 delivered。
+原 `W15-2226` 产品候选至 `3dca9916`，Alder v1 首次 Client Create 的输入反证保全。Alder/Rowan-v2 的两独立新库通过四次 Create、两次 UpdateTx 与重开读回。SUP3800 接续原 W 后，Alder-v2 的正常构建在 `fixture-init` 被真实 Node A quota provider 拒绝，两套 v2 封存都沿用了合同域外的 `node_usage_mode=proxy`。首反证 3803 已核，原 W 已自然结束，Task 与 VM23 归稳定 PM。本任 SUP3804 已另封两组合法 v3，在各自新根/DB-key 通过原完整 build/init、全部准备 provider 和真实 Update 提交重开读回；三字段及公开证据取本题 Task。准备段已到界并经 SUP3811 核定；SUP3811 的原 W Alder-v3 首 normal 已在远端 inventory 的缺失 cgroup 文件处到界：完整本地 build 通过，首次 reserve 在创建目录前失败，无部署或正常产品链；Task/VM23 已交回 PM。PM 独立终验/产品 PR 仍待后续裁决，未 delivered。
 
 PM 集成与独立亲验、Worker 实现与最小材料、SUP 高层纠偏沿原职责。前任 11-06 00:00 截止及 SUP 手动交接属于上一段；本任结束条件以实际恢复授权和本题三字段为准。 [职责原话](../../archive/2026-11-05_USER_ROLE_RESPONSIBILITY.md)
 

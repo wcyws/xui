@@ -6,7 +6,7 @@
 
 完整目标是正常管理员配置 HY2 单 UDP header-custom→Save→同 DB/key 新 Controller/browser 全文回读→完整 Compile→显式 Push→Clients 同次原 Blob/ZIP→固定官方 Core 双向真实消费，以及 source/身份/资格边界、PM 不同输入亲验、唯一产品 PR/main、Worker/PM/资源闭环。[Issue2226](https://github.com/wcyws/xui/issues/2226)与同 authority 目录 `pm-assignment.md`、`capability-decision.md` 是指派来源。
 
-本任换绑/准备来源仍为 authority 的 SUP3804 原请求、结果及 READY；两组完整本地准备到界已由稳定 SUP 高层核定。当前有限正常段以 `/work/xui/.local/supervisor-hy2-udp-header-custom-20261105/manual-successor-20261106/sup3811-decision.md`、`pm3811-next-interval.json` 和 `sup3811-original-worker-normal` 为执行依据。续任理由是本任刚亲核两组 v3 的完整 prepare/配对与保管链，原 W 已交回控制且无业务在途；沿相同来源管理首 normal 结果仍有连续、可核依据。新区间如下。
+本任换绑/准备来源仍为 authority 的 SUP3804 原请求、结果及 READY；两组完整本地准备到界已由稳定 SUP 高层核定。本次有限正常段以 `/work/xui/.local/supervisor-hy2-udp-header-custom-20261105/manual-successor-20261106/sup3811-decision.md`、`pm3811-next-interval.json` 和 `sup3811-original-worker-normal` 为执行依据。续任理由是本任刚亲核两组 v3 的完整 prepare/配对与保管链，原 W 已交回控制且无业务在途；沿相同来源管理首 normal 结果仍有连续、可核依据。原 SUP3811 三字段如下；现已在首反证 3815/PM3817 到界，下一安排待稳定 SUP 决定。
 
 - scope：原PM15-2226保持Astra/medium，原Issue/assigned/branch及唯一W保持；基于两组完整v3本地准备，fresh核原W和VM23/Task单写者、发布精确Task取版并交原W，用预封Alder-v3和全新normal根走既定完整正常链至首完整结果或首重要反证。
 - end_condition：原W完整normal首结果或首重要反证/unknown，已由PM核真实原件、输入/预期未改与Task/VM控制交回后向SUP报告；SUP据实落实下一有限安排或精确依赖。本段不做PM Rowan正常终验、最终产品review/PR/merge/accept，不把本段结果冒完整交付。
@@ -197,7 +197,7 @@ SUP3800 首反证 3803 已核。原 W 取版 `ab10c445`，实际新根的 typech
 公开结果/完整来源/原件及控制入口为 assigned `.local/hy2-udp-header-custom/pm3804-v3/checkpoint.md` 和 `prepare-result-public.json`。旧 v1/v2、两轮失败及全部日志保全继续取 `pm3800-normal-resume/pm3803-handoff.md` 完整补充，不递归重建。原 W 不变；仅通知必要换绑与控制未授 normal。本任无远端写入，Task/VM23 仍由稳定 PM 保管；未来使用前 fresh 现场。当前结果只证明完整本地准备，正常链/PM 独立终验/产品生命周期均未做，未 delivered/accepted。该准备结果经 SUP3811 核定；当前下一有限段如下。
 
 
-## W15-2226 正常链当前区间（SUP3811）
+## W15-2226 正常链区间（SUP3811，首反证已到界）
 
 原 W/thread/assigned、Sol/high never/full 保持。只取 PM 发布的本 Task 精确提交和 blob，在原 detached 树仅同步此 Task 并提交，回执来源及本地实际提交；原产品与四材料固定 `3dca9916`，`e3668279` 仅历史 Task 事实。九/十六路径及六 catalog 字段不扩，不改 provider/API/DB/Compiler/部署生产；首新反证交回，不改输入/oracle迁就。
 
@@ -206,3 +206,12 @@ SUP3800 首反证 3803 已核。原 W 取版 `ab10c445`，实际新根的 typech
 - review_triggers：输入/独立预期/实际provider、正常链新反证，材料/返修明显增长，越allowlist或产品选择、未知远端请求/现场对象归属冲突、上下文不可靠即提前交回。
 
 Rowan-v3只留PM后续独验，禁止W读取。PM本段不正常终验/产品review/PR/merge/accept。VM23现场以本次派前fresh原件和明确grant为准；旧02:43/02:58及本地prepare不构成现场ready。W执行期间PM不并发修改canonical/输入/Task；首结果交清后PM核原始证据报SUP，后续另定有限段。原件与资源/未Submit/accepted边界保持。
+
+
+## SUP3811 首次 normal 反证与当前控制
+
+PM 发布 `4a3e598d`，W 仅取本 Task 到 `3059283c`，blob `5affd928`，产品及四材料仍 `3dca9916`。fresh 原 W/VM23、seal 全部摘要后明确交单写权；W 新 `normal-alder-v3-3811` 根完整 build/init/document-wire/build-seal exit0。首次完整 run exit1，唯一 SSH reserve 原始 exit1/signal=null：固定 `normal-native.mjs` 的 inventory 无条件读 `/sys/fs/cgroup/memory.max`，现场 cgroup2 根无此文件且无 `memory.events`。两值仅记录，无守卫消费者；失败在 `root.mkdir` 之前。
+
+W 原始公开包 `W assigned/.local/hy2-udp-header-custom/decision-alder-v3-3811.md`，事实提交 `3db3498c` 只追加 Task。PM 亲核1487封存源码/各binary、Alder八原件与key/预期/载荷未改，并于03:44 UTC只读复核同VM：新根/canonical保护项均无、units not-found/MainPID0、无XUI进程/目标监听。cleanup 的 remote_restoration 是未执行模板引用，不能冒已清理；reserve 未成立，无SFTP/bootstrap/远端写入/在途/unknown。原 W 最新 `01a1aeef` completed/error=null、完整queue空，已明确交回Task及VM23，当前单写者为稳定PM。
+
+直接接续与保全入口是 PM assigned `.local/hy2-udp-header-custom/pm3811-normal/checkpoint-3815.md`、`pm-readback-3815.json`、`vm23-return-3815.json`；所有原输入、失败根/DB/key/sidecars/certs/日志和旧原件继续保全。已报稳定SUP decision3817；建议由原W在原材料路径收敛非必需观测，再按新有限授权用新normal根重跑，当前未授权未实施。尚无Controller/browser、Save/重开/实际Compile/Push/Blob/Core/负控/Y/source/ZIP，PM Rowan独验及产品生命周期仍未做。
