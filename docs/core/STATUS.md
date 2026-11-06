@@ -1,6 +1,6 @@
 # XUI 当前状态
 
-[#2226 HY2单UDP header-custom](../pm/PM15/workers/hy2-udp-header-custom-native.md)已实现并集成固定候选完整native/Clients原Blob/ZIP，产品/spec/provider独审及不同预封Alder/Rowan完整正常链已通过。保mode/null/顺序/精确uint64、历史auth和当前Binding/B/A/runtime；UDP实际选中metadata精准unsupported，URI-null不放宽raw/Base64或mixed整ZIP-null。五正例原bytes与有限负控恢复的准确范围取Task，standalone不是强制认证。当前仅形成首可审产品候选，最终review/PR/main/Role验收及资源闭环未完成；535 Functions、owner及实际边不变。
+[#2226 HY2单UDP header-custom](../pm/PM15/workers/hy2-udp-header-custom-native.md)已实现并集成固定候选完整native/Clients原Blob/ZIP，产品/spec/provider独审及不同预封Alder/Rowan完整正常链已通过。保mode/null/顺序/精确uint64、历史auth和当前Binding/B/A/runtime；UDP实际选中metadata精准unsupported，URI-null不放宽raw/Base64或mixed整ZIP-null。五正例原bytes与有限负控恢复的准确范围取Task，standalone不是强制认证。最终产品review/唯一PR/main、Role验收归档与资源保管按本题终包及原Issue实际记录；535 Functions、owner及实际边不变。
 
 [#2222 VLESS单TCP header-custom](../pm/PM15/workers/vless-tcp-header-custom-native.md)已实现原F06同次PreparedEndpoint的完整native及Clients/Blob/ZIP消费，保原业务值、source/历史身份、Binding/B/A/runtime和raw/Base64 unsupported/null。Worker RAW/TLS与integrating PM不同预封Ilex WS/TLS分别完成正常Save/同DB-key重开/完整Compile/显式Push applied/原Blob固定Core双向、两向错header拒绝及原文件恢复/source/ZIP；各保实际证明范围，不冒全transport或新增监测运行。只做固定来源类型/长度与纯uint64事实校验，clients/servers递归端点metadata精准unsupported、errors-only合法metadata保持。535 Functions/owner/实际边不变；产品PR/main、Role验收归档及NAS按最新用户权限清理的精确终态取原Issue/消息箱终包。
 
@@ -15,7 +15,7 @@
 | 资源 | 当前事实与接续入口 |
 |---|---|
 | VM `10.1.2.22` | 既有最大权限测试VM；#2226只读发现既有Agent/Core服务活动及canonical/UDS，不符合cold材料，未停/删/重装。旧服务具体用途不据此推断，后续使用须fresh核owner/状态；本题改用VM23顺序验证。 |
-| VM `10.1.2.23` | #2226由PM15-2226唯一保管。Alder停止canonical已恢复，140对象/owner/services全等，两unit enabled/inactive/MainPID0；Rowan九对象23成员在3837 custody完整保管及本机归档，两成功远端根原位、3834失败/归档保留，无在途/unknown。不是cold，未来操作先fresh并明确处置；精确结果取Task的3837包。底层建机记录仍 `/work/xui/.local/vm23-setup-20261105/README.md`，凭据仅受限本机入口。 |
+| VM `10.1.2.23` | #2226本段由PM15-2226唯一执行；终包交回后稳定SUPERVISOR负责持续保管协调，下一使用必须指定唯一writer。2026-11-06 06:09 UTC只读fresh核：Alder停止canonical已恢复，140对象/owner/services全等，两unit enabled/inactive/MainPID0；Rowan九对象23成员在3837 custody完整保管及本机归档，两成功远端根原位、3834失败/归档保留，无在途/unknown。不是cold，未来操作先fresh并明确处置；精确原件取Task的3837包，最终fresh及保管责任取3846终包；保全用途未解除不得删原件。底层建机记录仍 `/work/xui/.local/vm23-setup-20261105/README.md`，凭据仅受限本机入口。 |
 | NAS `10.1.2.3` | 本轮4个自建Node测试容器、2专用镜像和 `test/xui-pm15-2222`、`test/pm04-binding-patch-2218` 已回收，必要证据移存本地；用户4个容器关键状态保持。旧运行曾使用privileged不改写为最小权限证明，不复建；其他旧资料目录未据名称删除。原件 `/work/xui/.local/supervisor-header-custom-native-20261105/nas-cleanup-independent-final.json`。 |
 
 此前#2222文档整理后的手动交接已由本轮稳定SUP实际接续；当前#2226按其原任务有限区间推进，不恢复“VM准备完成后等用户”的旧临时等待。原#2222产品合并、PM验收及归档终态仍取原Issue/消息箱，不以merge或正常测试代Role验收，不重开已accepted Worker或#2218。

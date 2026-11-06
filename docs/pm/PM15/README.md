@@ -2,13 +2,13 @@
 
 ## 当前唯一任务：HY2 单 UDP header-custom #2226
 
-Integrating PM15-2226直属稳定SUP `01a1af39-892b-7553-a66b-d261c4047195`，原PM/W不变，唯一产品分支 `codex/pm15-hy2-udp-header-custom-2226`、base `fc1bfb2a`。完整合同、本任SUP3840三字段、固定八产品/十六PM路径、验证和保管入口只取[本题任务](workers/hy2-udp-header-custom-native.md#当前结果职责与区间)。
+Integrating PM15-2226直属稳定SUP `01a1af50-f403-7e60-b7b5-31555fbb8513`，原PM/W不变，唯一产品分支 `codex/pm15-hy2-udp-header-custom-2226`、base `fc1bfb2a`。完整合同、本任SUP3846三字段、固定八产品/十六PM路径、验证和保管入口只取[本题任务](workers/hy2-udp-header-custom-native.md#当前结果职责与区间)。
 
 产品/spec/provider及四材料独审已完成，原W Alder与PM独立预封Rowan完整正常链均通过；固定候选 `f10dbe52` 八文件以 `c06d4379` 精确集成。正常Save/同DB-key重开/完整14字段Compile/单Push/原Blob与两Client同次ZIP/Core双向、有限负控恢复/source/资格均按各自原件取证；standalone不是强制header认证，不冒新增监测执行。原失败、辅助诊断和新成功分列保全，完整来源见Task证据索引。
 
-本任只形成首可审产品候选并同步必要current/Reference/API/catalog，提交推送后交SUP落实下一有限最终review/PR/main/Role与资源收口；当前未delivered，本段不重跑normal、不远端处置、不唤醒W或开PR/merge/accept。其他已accepted能力直接取下列合同，不重建旧流程。
+本任负责最终exact-head review、唯一产品PR/main、原W验收归档及资源停止/原件保管交清；实际终态取原Issue/Task终包，PM自身收口由稳定SUP负责。不重跑normal或重建原PM/W。其他已accepted能力直接取下列合同，不重建旧流程。
 
-VM23由PM单写保管，Alder停止canonical已恢复，Rowan canonical与两成功运行根、3834失败根及全部DB-key/sidecars/seals/refs保留；资源不是cold，使用前须fresh与适用授权。VM22活动旧服务、NAS/154本段不动。[测试资源规范](../../user/USER_REQUIREMENTS.md#测试资源与宿主边界)和Task当前保管入口有效。历史个人状态/旧任指令保存在[旧基线README](https://github.com/wcyws/xui/blob/0e390dc9e2ea5d529d919fdbfead40383f452f22/docs/pm/PM15/README.md)，不作current启动指令。
+VM23本段执行writer为PM，终包交回后稳定SUP承担持续保管协调、明确下一唯一writer；Alder停止canonical已恢复，Rowan canonical与两成功运行根、3834失败根及全部DB-key/sidecars/seals/refs保留；资源不是cold，使用前须fresh与适用授权。VM22活动旧服务、NAS/154本段不动。[测试资源规范](../../user/USER_REQUIREMENTS.md#测试资源与宿主边界)和Task当前保管入口有效。历史个人状态/旧任指令保存在[旧基线README](https://github.com/wcyws/xui/blob/0e390dc9e2ea5d529d919fdbfead40383f452f22/docs/pm/PM15/README.md)，不作current启动指令。
 
 ## 逐入口监测的原导出消费者 #2056
 

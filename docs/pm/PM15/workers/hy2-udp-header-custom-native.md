@@ -2,17 +2,17 @@
 
 ## 当前结果、职责与区间
 
-唯一 integrating PM15-2226，直属稳定 SUPERVISOR `01a1af39-892b-7553-a66b-d261c4047195`，assigned `/work/xui/.worktrees/pm15-hy2-udp-header-custom-2226`，唯一产品分支 `codex/pm15-hy2-udp-header-custom-2226`，起点 `fc1bfb2a17b0d26775f9b0951de5f6639c19850a`。本任 `01a1aed6-9449-7a42-a5a1-1ef35c21f4fc`，root 自有环境、独立持久非 fork、Astra/medium、never/full、无 helper。11-06 经稳定 SUP 的实际 `pm3804-review.md` READY 后，fresh 核旧任最新 `01a1aed4` completed/null 与完整空队列，沿唯一 `pm3804-result.json` 完成换绑，paused=0；旧任独立归档已核。回执取 authority `pm3804-native/finish-handoff.json` 与 assigned `.local/hy2-udp-header-custom/pm3804-v3/archive-list.json`。
+唯一 integrating PM15-2226，直属稳定 SUPERVISOR `01a1af50-f403-7e60-b7b5-31555fbb8513`，assigned `/work/xui/.worktrees/pm15-hy2-udp-header-custom-2226`，唯一产品分支 `codex/pm15-hy2-udp-header-custom-2226`，起点 `fc1bfb2a17b0d26775f9b0951de5f6639c19850a`。本任 `01a1aed6-9449-7a42-a5a1-1ef35c21f4fc`，root 自有环境、独立持久非 fork、Astra/medium、never/full、无 helper。11-06 经稳定 SUP 的实际 `pm3804-review.md` READY 后，fresh 核旧任最新 `01a1aed4` completed/null 与完整空队列，沿唯一 `pm3804-result.json` 完成换绑，paused=0；旧任独立归档已核。回执取 authority `pm3804-native/finish-handoff.json` 与 assigned `.local/hy2-udp-header-custom/pm3804-v3/archive-list.json`。
 
 完整目标是正常管理员配置 HY2 单 UDP header-custom→Save→同 DB/key 新 Controller/browser 全文回读→完整 Compile→显式 Push→Clients 同次原 Blob/ZIP→固定官方 Core 双向真实消费，以及 source/身份/资格边界、PM 不同输入亲验、唯一产品 PR/main、Worker/PM/资源闭环。[Issue2226](https://github.com/wcyws/xui/issues/2226)与同 authority 目录 `pm-assignment.md`、`capability-decision.md` 是指派来源。
 
-当前依据为 authority `sup3840-decision.md`、`sup3840-pm-interval.json`及指令 `sup3840-takeover-bounded-product-integration`。新稳定SUP沿唯一sup3839-result实际换绑；原PM/W保持。本任亲审固定候选/provider并亲跑不同Rowan完整正常链及保管恢复，下一仅把同一已验字节与边界带入唯一产品分支/current，保留本人输入/原件映射，不再运行或改输入；续任只到首可审产品候选，不覆盖未来PR/merge/accept。执行前fresh main仍fc1bfb2a，PM起始e61455d1；产品八文件仅取f10dbe52，原十六PM路径/六catalog行允许字段不扩。
+当前依据为 authority `sup3846-final-delivery-decision.md`、`sup3846-pm-final-interval.json`及指令 `sup3846-takeover-final-delivery`。稳定SUP沿唯一sup3844-result换绑；原PM/W保持。本人已亲审固定产品/provider/四材料并用独立Rowan完整亲验，刚完成002788d3精确集成；最终review/PR及原件保管交清直接承接本人证据映射。现无产品/输入变更或在途unknown，原续任依据有效；只到本能力完整交付或首重要反证，不延伸下一能力。
 
-- scope：原PM15-2226在原assigned/唯一分支，将已完整独审及不同Rowan正常亲验的精确f10dbe5298a40003902791abb65d78321493fe28产品与四材料集成为首可审产品候选；同轮原位整理原f3f9冻结的十六文档路径和六catalog行允许字段，保留全部原证据/原件和原PM/W。
-- end_condition：首完整可审集成commit已提交推送，公开包给出exact head/base、产品及材料版本对应、必要文档和实际验证/复用边界、剩余PR/main/Role/资源项，或首重要冲突/精确依赖已交SUP；到点由SUP决定下一有限产品交付或同级接续。本段不开PR、不merge/accept、不normal重跑、不远端资源处置。
-- review_triggers：集成出现固定候选以外的产品/四材料差异、实际main/provider变更导致原证明失效、文档/canonical/ownership冲突、需新增路径/业务行为/输入/预期/远端操作、未知请求或本人上下文可靠性下降时停受影响动作，报告原证据，不自扩修复。
+- scope：原PM15-2226沿原assigned、唯一分支和#2226，以002788d3987d56f89e353d4b899e5f2be38753db首可审候选及未变f10dbe52产品/四材料、3832独审focused和Alder/Rowan完整normal原证据，完成最终产品review、必要current原位整理、唯一PR/merge-main、原W正式验收归档及题内运行资源退出和原件保管交清，交完整能力终包；原PM/W保持。
+- end_condition：整个#2226已有可核的最终产品exact head/唯一PR/main、原W验收与归档分项结果、文档及资源保管/执行权闭环，并向SUP delivered自然final；或首实质产品/授权冲突、unknown、上下文不能可靠承担时以精确decision及可交清控制交SUP。到点不接下一能力，PM自身验收归档及其工作区资源由SUP处理；归档机械pending单列而不冒完成。
+- review_triggers：实际候选或main/provider出现实质变化使原证据失效、需改产品/四材料/输入/预期或扩大路径、原件/恢复/单写者不明、unknown或合同冲突、本人上下文判断可靠性下降时先停受影响动作并沿原链交回，不以正常成功自动扩段。
 
-当前产品八文件已以 `c06d4379` 精确集成 `f10dbe5298a40003902791abb65d78321493fe28`，产品/spec/provider及四材料独审、Worker Alder与PM不同预封Rowan的完整正常链均已完成。三份完整native与X/Y各14字段Compile对照原独立预期；未做最终产品review/PR/main/Role验收或资源闭环，未delivered。完整成功、失败及换绑来源见末节证据索引，不再将旧阶段当当前执行指令。
+当前产品八文件已以 `c06d4379` 精确集成 `f10dbe5298a40003902791abb65d78321493fe28`，产品/spec/provider及四材料独审、Worker Alder与PM不同预封Rowan的完整正常链均已完成。三份完整native与X/Y各14字段Compile对照原独立预期；最终exact-head review、唯一PR/main、W验收归档与资源交清由PM按本段完成，实际结果取原Issue及`pm3846-final/`终包，不以normal成功代替生命周期。完整成功、失败及换绑来源见末节证据索引，不再将旧阶段当当前执行指令。
 
 ## 启动与完整适用合同
 
@@ -80,7 +80,7 @@ prefix（含空 mode）：每个发送 datagram 加所选方向原 pattern，接
 
 ## 唯一 Worker 的实现与四材料
 
-原W15-2226/01a1ac27保持，Sol/high、never/full、独立持久非fork，未accepted。产品起始候选3dca9916；f10dbe52仅在四材料中的normal-native删两项无消费者cgroup诊断及对应读取（148字节），其他守卫不变。PM已审此精确版并集成，Worker事实commit5f8d5dc4不是accept。四材料的输入/真实provider/断言已独立读核，完整build/run结果及失败保全见末节。
+原W15-2226/01a1ac27保持，Sol/high、never/full、独立持久非fork，实际验收/归档状态取原Issue与消息箱。产品起始候选3dca9916；f10dbe52仅在四材料中的normal-native删两项无消费者cgroup诊断及对应读取（148字节），其他守卫不变。PM已审此精确版并集成，Worker事实commit5f8d5dc4不是accept。四材料的输入/真实provider/断言已独立读核，完整build/run结果及失败保全见末节。
 
 同一结果包含：本 F06 native 分支/UDP适配、公共 seam 的完整文件及精准失败证明、正常生产所需材料；不能只交 packet demo 或让 PM 开发缺失 runner。固定四材料：`tools/hy2-udp-header-custom-proof/{prepare.go,run.mjs,normal-native.mjs,README.md}`，引用本题新 INPUT/EXPECTED/RESOURCE、全新 run root。实现直接复用 tracked `vless-tcp-header-custom-proof` 的 SecretCodec/typed Document/正常 Save-reopen-Compile-Push/原 Blob/两 Client ZIP/二进制载荷/进程回执，必要差异仅 HY2 协议与 transport 两个显式 version 字段、UDP模式与单数组、有限负控、VM provider；不运行旧容器 provider 或加载旧私料/已验 run。
 
@@ -103,7 +103,7 @@ PM 亲读最终 diff/完整适用合同、实际复用和所有执行材料的�
 
 ## 精确授权路径与单写者
 
-**SUP3787以固定f3f9d5d6落实下列精确授权，SUP3840只准集成这些已验字节和必要current，不扩路径/语义。** 原W已交回Task/VM23，当前两者均为稳定PM15-2226唯一写者，原W不唤醒。共享文档同轮进唯一产品分支，不另开文档PR。
+**SUP3787以固定f3f9d5d6落实下列精确授权，SUP3846沿同一范围完成最终产品与Role/资源交付，不扩路径/语义。** 原W已交回Task/VM23，本段执行writer仍PM15-2226；原W只补本人最终交付报告，不改文件或重跑。共享文档同轮进唯一产品分支，不另开文档PR。
 
 原 Worker 产品/证明固定逐文件范围：
 
@@ -146,11 +146,11 @@ catalog 仅六行对应镜像：F06 的 input/output/debug_event/test/paths/acti
 
 ## 当前资源与剩余交付
 
-权限取[USER_REQUIREMENTS](../../../user/USER_REQUIREMENTS.md#测试资源与宿主边界)。VM23由PM15-2226单写保管：Alder停止canonical已原路径恢复，140对象hash/uid/gid/mode/links/owner/services全等；两unit enabled/inactive/MainPID0，无本题进程/端口冲突，inflight/unknown为空。Rowan九对象23成员及DB/inbox/bundles/marker/units/enable链接完整保管在 `/opt/xui-pm15-2226-custody-3837/rowan-result/files`，远端与同Role本机完整归档均已核；Alder原归档留3834 custody。两成功远端根保持原位，本题并非cold，未来使用须fresh并获适用处置授权。
+权限取[USER_REQUIREMENTS](../../../user/USER_REQUIREMENTS.md#测试资源与宿主边界)。VM23本段执行writer为PM15-2226；终包交回后由稳定SUPERVISOR承担持续保管协调，原件仍在原PM同Role受限入口，不靠旧会话活动维持责任。后续执行须由稳定SUP明确唯一writer并fresh核现场；保全用途解除前不删。2026-11-06 06:09 UTC本人只读复核：Alder停止canonical已原路径恢复，140对象hash/uid/gid/mode/links/owner/services全等；两unit enabled/inactive/MainPID0，无本题进程/端口冲突，inflight/unknown为空。Rowan九对象23成员及DB/inbox/bundles/marker/units/enable链接完整保管在 `/opt/xui-pm15-2226-custody-3837/rowan-result/files`，远端与同Role本机完整归档均已核；Alder原归档留3834 custody。两成功远端根保持原位，本题并非cold，未来使用须fresh并获适用处置授权。
 
 VM22既有Agent/Core活动服务未动；本题未用NAS，NAS不用即回收、仅中心UI/Controller Docker、禁privileged/等价扩权和额外宿主影响；154过期不碰。所有失败/成功根、DB-key/sidecars、输入/expected/seals、树/refs/bundles及专用SSH保管入口保持，私料不进Git/GitHub/SUP正文。#1403/文档连接器原未Submit不重发，2224/2225闭合、旧accepted链不唤醒。
 
-本段只完成固定产品集成和文档对齐；下一由SUP核首可审head后落实有限最终review/PR/main/merge/accept、Worker/PM和资源收口。当前未delivered，不重跑已完成normal，不从旧午夜/旧许可自动扩段。
+本段完成最终review/唯一PR/merge-main、原W验收归档及停止运行控制与原件交清；PM自身验收归档由稳定SUP负责。精确head/PR/main/验收与归档分项、资源交回均取原Issue及`pm3846-final/`终包，不为补最终SHA另开文档PR，不重跑已完成normal。
 
 ## 精确验证与保全索引
 
@@ -169,3 +169,5 @@ VM22既有Agent/Core活动服务未动；本题未用NAS，NAS不用即回收、
 | Rowan五正例15份原bytes全等，两单literal负控curl28/marker0与恢复，七Core/三Controller退出0 | 3837 `result-readback-public.json`及其原响应/文件/进程回执；仅本例standalone窗口，不称强制认证或新增PM09监测证明 |
 | Rowan保管、Alder140对象恢复/停止控制及原件 | 3837 `control-return-public.json`、`rowan-archive-verified.json`、`vm23-restored.json`、`collect-restore.*`；所有原请求/退出码保留，本题资源未最终销毁 |
 | 首可审产品集成 | `pm3840-integration/`公开包；八文件与f10dbe52逐字相等，原base fc1bfb2a；只复用已验focused与normal，不复跑旧accepted矩阵。最终head/检查取该包与原分支 |
+
+最终交付与现场fresh入口为 `pm3846-final/`；其终包记录唯一PR/main、W实际验收归档、停止控制与稳定SUP接续保管、Issue/branch/tree状态，不回填任何旧原件。
