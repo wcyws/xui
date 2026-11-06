@@ -122,12 +122,13 @@ elif mode=='traffic':
    except OSError:time.sleep(.01)
   else:raise RuntimeError('consumer readiness timeout')
   before=len((root/'marker-events.jsonl').read_text().splitlines()) if (root/'marker-events.jsonl').exists() else 0
-  curl=run(['curl','--silent','--show-error','--max-time','8','--socks5-hostname','127.0.0.1:'+str(ports['socks']),'--data-binary','@'+str(body),'--output',str(root/'consumer'/(label+'-response.bin')),'http://127.0.0.1:'+str(ports['marker'])+'/mask-chain'],False)
+  curl=run(['curl','--silent','--show-error','--max-time','8','--noproxy','','--socks5-hostname','127.0.0.1:'+str(ports['socks']),'--data-binary','@'+str(body),'--output',str(root/'consumer'/(label+'-response.bin')),'http://127.0.0.1:'+str(ports['marker'])+'/mask-chain'],False)
   after=len((root/'marker-events.jsonl').read_text().splitlines()) if (root/'marker-events.jsonl').exists() else 0
+  markers=[json.loads(line) for line in (root/'marker-events.jsonl').read_text().splitlines()[before:after]] if after>before else []
  finally:
   if p.poll() is None:p.terminate()
   code=p.wait();save('consumer/'+label+'-exit.json',{'pid':p.pid,'exit':code})
- v={'config_test':tested,'process':identity,'exit':code,'curl':curl,'markers_before':before,'markers_after':after,'blob_sha256':meta(cfg)['sha256'],'response':meta(root/'consumer'/(label+'-response.bin')) if (root/'consumer'/(label+'-response.bin')).exists() else None};save('consumer/'+label+'-result.json',v);print(json.dumps(v))
+ v={'config_test':tested,'process':identity,'exit':code,'curl':curl,'markers_before':before,'markers_after':after,'markers':markers,'blob_sha256':meta(cfg)['sha256'],'response':meta(root/'consumer'/(label+'-response.bin')) if (root/'consumer'/(label+'-response.bin')).exists() else None};save('consumer/'+label+'-result.json',v);print(json.dumps(v))
 elif mode=='cleanup':
  identity()
  stopped=[]
@@ -161,10 +162,13 @@ elif mode=='cleanup':
  clear_ports(after)
  assert all(v['MainPID']=='0' and v['ActiveState']=='inactive' for v in after['services'].values())
  assert not os.path.lexists('/run/xui/agent.sock')
+ exits={}
  for unit in ['xnode-agent.service','xray.service']:
-  journal=run(['journalctl','--no-pager','-o','short-iso-precise','--since',json.loads((root/'before.json').read_text())['at'], '-u',unit],False)
+  exits[unit]=run(['systemctl','show',unit,'-p','ExecMainCode','-p','ExecMainStatus','-p','Result'])
+  since=datetime.datetime.fromisoformat(json.loads((root/'before.json').read_text())['at'])
+  journal=run(['journalctl','--no-pager','-o','short-iso-precise','--since','@'+str(int(since.timestamp())),'-u',unit],False)
   (root/(unit+'.journal')).write_text(journal['stdout'])
- v={'at':now(),'after':after,'stop_results':stopped,'consumer_exits':consumer_exits,'canonical_files_and_state_preserved':True,'no_remote_control_request_inflight':True}
+ v={'at':now(),'after':after,'stop_results':stopped,'unit_exits':exits,'consumer_exits':consumer_exits,'canonical_files_and_state_preserved':True,'no_remote_control_request_inflight':True}
  save('final-control.json',v)
  with tarfile.open(root/'evidence.tar','w') as archive:
   for p in root.iterdir():

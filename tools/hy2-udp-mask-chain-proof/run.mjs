@@ -35,7 +35,7 @@ for(const [name,e] of Object.entries(expected.payloads)){const b=await readFile(
 if(mode==='build')await writeFile(resolve(root,'input-seal.json'),stringify({input_sha256:hash(inputBytes),expected_sha256:hash(expectedBytes),at:new Date().toISOString()}));
 const ports=input.ports,base=`http://127.0.0.1:${ports.controller}`,nodeID=input.node_id,clientID=input.client.id,inboundID=input.sources.x.inbounds[0].id;
 const native=await normalNative(root,input,providerPath);const gate=label=>native.gate(label);
-let sources,configs,compileExpected,controller,browserNumber=0;
+let sources,configs,compileExpected,controller,browserNumber=0,pushPending=false;
 const children=[],trafficAttempts=[];
 async function waitFor(fn){for(let n=0;n<300;n++){if(await fn())return;await new Promise(ok=>setTimeout(ok,100))}throw Error('readiness timeout')}
 async function ready(){try{return(await fetch(base+'/api/v1/clients')).status===200}catch{return false}}
@@ -122,9 +122,11 @@ async function rereadCompile(which){return browser('reopen-'+which,async page=>{
 })}
 async function push(){return browser('push',async page=>{
  await page.goto(base+'/deployments');await page.getByLabel('Select a node',{exact:true}).selectOption(nodeID);
+ page.on('request',r=>{if(r.url().endsWith('/push')&&r.method()==='POST')pushPending=true});
  const [response]=await Promise.all([page.waitForResponse(r=>r.url().endsWith('/push')&&r.request().method()==='POST'),page.getByRole('button',{name:'Push saved configuration',exact:true}).click()]);
  const task=await record(response,'push',202);let result,reads=0;
- await waitFor(async()=>{const r=await fetch(base+'/api/v1/tasks/'+task.id);const raw=await r.text();await writeFile(resolve(root,`push-task-read-${++reads}.json`),stringify({url:r.url,status:r.status,headers:[...r.headers],raw},null,2));assert.equal(r.status,200);result=parse(raw);return ['succeeded','failed'].includes(result.data.status)});
+ await waitFor(async()=>{const r=await fetch(base+'/api/v1/tasks/'+task.id);const raw=await r.text();await writeFile(resolve(root,`push-task-read-${++reads}.json`),stringify({url:r.url,status:r.status,headers:[...r.headers],raw},null,2));assert.equal(r.status,200);result=parse(raw);return ['succeeded','failed','canceled','interrupted'].includes(result.data.status)});
+ pushPending=false;
  await writeFile(resolve(root,'push-result.json'),stringify(result,null,2));assert.equal(result.data.status,'succeeded');assert.equal(result.data.phase,'applied');
  const p=result.data.payload,receipt=p.receipt;assert.equal(p.outcome,'applied');assert.equal(p.revision_id,task.payload.revision_id);assert.equal(receipt.ok,true);
  const a=receipt.data.apply,e=receipt.data.enforcement;assert.equal(a.runningRevisionId,p.revision_id);assert.equal(a.runtimeState,'applied');assert.equal(e.Complete,true);assert.ok(e.CoreBootID);
@@ -209,9 +211,18 @@ async function zipOriginals(){
    assert.equal(c.result.rows[0].uri,null);assert.deepEqual(parse(c.result.artifact.content),configs[index===0?'applied_x':'zip_x']);assert.equal(await page.getByLabel('ZIP file preview '+c.client_id,{exact:true}).textContent(),c.result.artifact.content);
   }
   const [d]=await Promise.all([page.waitForEvent('download'),page.getByRole('button',{name:'Download xui-all-clients.zip',exact:true}).click()]);await d.saveAs(resolve(root,'blob.zip'));assert.deepEqual(await readFile(resolve(root,'blob.zip')),Buffer.from(value.artifact.content,'base64'));
+  const listing=await command('unzip',['-Z1',resolve(root,'blob.zip')],resolve(root,'zip-entries.json'));
+  assert.deepEqual(listing.stdout.trimEnd().split('\n'),value.clients.map(c=>c.entry_name));
   for(const [index,c] of value.clients.entries()){
    assert.equal(c.entry_name,`client-000${index+1}/xui-xray-client.json`);
-   const file=await command('unzip',['-p',resolve(root,'blob.zip'),c.entry_name],resolve(root,'zip-entry-'+index+'.json'));assert.equal(file.stdout,c.result.artifact.content);await writeFile(resolve(root,'zip-entry-'+index+'-original.json'),file.stdout);
+   const args=['-p',resolve(root,'blob.zip'),c.entry_name];
+   const entry=spawnSync('unzip',args);
+   await writeFile(resolve(root,'zip-entry-'+index+'.json'),stringify({
+    program:'unzip',args,exit:entry.status,signal:entry.signal,stderr:entry.stderr.toString(),sha256:hash(entry.stdout),
+   }));
+   assert.equal(entry.status,0);
+   assert.deepEqual(entry.stdout,Buffer.from(c.result.artifact.content));
+   await writeFile(resolve(root,'zip-entry-'+index+'-original.json'),entry.stdout);
   }assert.equal(posts,1);
  });
 }
@@ -250,7 +261,18 @@ async function build(){
 }
 async function traffic(path,label,success){
  trafficAttempts.push(label);
- const v=await native.traffic(path,label);if(success){assert.equal(v.curl.status,0);assert.equal(v.response.sha256,expected.payloads['expected-download.bin'].sha256);assert.equal(v.markers_after,v.markers_before+1)}else {assert.notEqual(v.curl.status,0);assert.equal(v.markers_after,v.markers_before)}return v;
+ const v=await native.traffic(path,label);
+ if(success){
+  assert.equal(v.curl.status,0);
+  assert.equal(v.response.sha256,expected.payloads['expected-download.bin'].sha256);
+  assert.equal(v.markers_after,v.markers_before+1);
+  assert.equal(v.markers[0].upload_match,true);
+  assert.equal(v.markers[0].sha256,expected.payloads['upload.bin'].sha256);
+ }else{
+  assert.equal(v.curl.status,28);
+  assert.equal(v.markers_after,v.markers_before);
+ }
+ return v;
 }
 async function run(){
  const seal=parse(await readFile(resolve(root,'build-seal.json')));assert.deepEqual(await sourceFiles(),seal.files);for(const [n,v] of Object.entries(seal.binaries))assert.equal(hash(await readFile(resolve(root,n))),v.sha256);
@@ -320,6 +342,10 @@ async function run(){
 if(mode==='build') {await build();console.log('Fresh build sealed; no remote write: '+root)}
 else {
  let failure;try{await run()}catch(e){failure=e;await writeFile(resolve(root,'failure.json'),stringify({at:new Date().toISOString(),message:e.message,stack:e.stack},null,2))}finally{
+  if(pushPending){
+   await writeFile(resolve(root,'pending-push.json'),stringify({controller_pid:controller.pid,action:'resolve the original Push request and Task before stopping or writing'}));
+   throw failure;
+  }
   for(const c of [...children].reverse())await stop(c);
   try{await native.cleanup()}catch(e){await writeFile(resolve(root,'cleanup-failure.json'),stringify({message:e.message,stack:e.stack}));throw e}
   const comparisons=[];
