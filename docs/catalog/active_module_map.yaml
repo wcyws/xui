@@ -899,6 +899,8 @@
   owned_paths:
   - internal/controller/systemops
   - internal/controller/httpapi/systemops
+  - internal/controller/store/systemops
+  - migrations/controller/systemops
   - internal/node/systemops
   - internal/node/ipc/systemops
   implementation_dependencies:
@@ -906,7 +908,8 @@
   - PM01 node platform
   - PM03 transport
   - PM09 event contract
-  references: []
+  references:
+  - 1Panel-dev/1Panel (named command text storage and selection for #2235)
   reference_policy: no_default_external_source
   first_three_functions:
   - N11-F03

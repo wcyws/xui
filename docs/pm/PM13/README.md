@@ -32,6 +32,8 @@ PM13-2235 已用不同于 Worker Larch 的预封 Maple、新 build/DB-key/browse
 **负责：**
 - `internal/controller/systemops`
 - `internal/controller/httpapi/systemops`
+- `internal/controller/store/systemops`
+- `migrations/controller/systemops`
 - `internal/node/systemops`
 - `internal/node/ipc/systemops`
 

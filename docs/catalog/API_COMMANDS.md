@@ -74,6 +74,10 @@
 | POST | `/api/v1/nodes/{id}/system/kernel/install` | C02-F51；C29-F13原列表选择/显式确认 | C25-F05 | PM13；已接准确name/version/architecture → 原202 queued node.kernel.install；真实apt/dpkg及同库Task回看见[#2022](../pm/PM13/workers/kernel-install.md) |
 | POST | `/api/v1/nodes/{id}/system/reboot` | C02-F52：bodyless/queryless、精确path Node，原common/Request-ID | C25-F07：原HTTP202九字段queued Task kind=node.reboot；一次标准SSH重启，有界只读新boot/完整系统信息观察，unknown不重放 | PM13；[唯一合同与实际验收状态](../pm/PM13/workers/node-reboot.md)，不改既有default/next/prev，不新增Node IPC |
 | POST | `/api/v1/nodes/{id}/commands` | C02-F53局部strict command；C29-F13准确Node/完整命令最终确认 | C25-F11原Task/单Dispatcher/共享认证RunStream | 恰一个required非null string command，拒重复/unknown/非对象，沿原单JSON/1MiB/EOF；命令原文不trim，仅空/全空白/NUL400，缺Node404/runtime503/create500。原202匹配Node/kind node.custom.command的queued九字段Task；按SSH账号shell -c单次非交互执行，原Tasks真实双流/exit或unknown/null及output_complete持久回看，同DB-key重开不重放。完整输出/权限/确认与分页边界见[#2041唯一合同](../pm/PM13/workers/custom-command.md) |
+| GET | `/api/v1/system/command-presets` | C02-F01 附属 HTTP，C29-F13 正常 System | PM13 中心自存库 | 200 全部 `id/name/command/created_at/updated_at`，按 name、id 排序，空库 `[]`。零 Task/SSH。 |
+| POST | `/api/v1/system/command-presets` | C02-F01 附属 HTTP，C29-F13 明确保存 | PM13 同库事务写读 | 恰 `name`、`command` 两个必填非 null 字符串，经 common 单 JSON/1 MiB/EOF 及局部严格字段检查。提交后 201 完整五字段。 |
+| PUT | `/api/v1/system/command-presets/{id}` | C02-F01 附属 HTTP，C29-F13 明确更新 | PM13 同库事务写读 | 同 POST 输入，按 path ID 完整替换。提交后 200，同 id 和 created_at，返回完整记录。 |
+| DELETE | `/api/v1/system/command-presets/{id}` | C02-F01 附属 HTTP，C29-F13 确认目标 | PM13 同库精确删除 | 空请求体，200 `{preset_id}`。原 common/no-store/request_id，输入 400、缺行 404、重名 409、依赖 503、SQL 500。 [完整 CRUD 与载入边界](../pm/PM13/workers/command-presets.md#中心状态与-http) |
 | POST | `/api/v1/nodes/{id}/dd` | C02-F54 | C26-F01 | PM14 |
 | POST | `/api/v1/subscriptions/export`；附属 `/api/v1/subscriptions/export/all-clients` | C02-F55 | C24-F09；附属 C24-F07 | PM15；raw/base64/xray_json、原source/显式endpoint；native恰一连接及显式local端口→同次rows/可空URI/diagnostics/artifact；集合/ZIP已接通并由PM独立亲验原文件消费，完整合同见下节 |
 | GET | `/api/v1/tasks/{id}` | C02-F56 | C06-F10 | PM00 |
@@ -105,7 +109,7 @@
 | POST | `/api/v1/nodes/{id}/system/tuning` | C02-F01领域adapter；C29-F13明确Node/三设置影响确认 | C25-F08 | 恰一个required非null string `{"preset":"bbr-fq-tfo"}` → 原common202/no-store匹配Node-kind `node.network.tuning` queued九字段Task；fq/bbr/3真实运行回读及marked自有sysctl.d文件字节才applied，实际partial/unknown和旧授权不重放见[#2044](../pm/PM13/workers/network-tuning.md)；不保证加速、重启或所有连接/应用生效 |
 | GET | `/api/v1/nodes/{id}/system/services/remove?service={exact}&package={name:architecture}` | C02-F01领域adapter；C29-F13明确Node读侧 | C25-F09附属prepare | bodyless重复service/package query；真实服务/包前态与完整APT动作、ready/blocked/unsupported及snapshot，不创建Task或执行授权，见[#2046](#c25-f09-明确服务停止与软件包移除-2046) |
 | POST | `/api/v1/nodes/{id}/system/services/remove` | C02-F01领域adapter；C29-F13实际影响最终确认 | C25-F09 | 恰services/packages/snapshot三个required非null字段→原common202/no-store匹配Node-kind `node.provider.cleanup` queued九字段Task；stop和准确APT remove后分别保存真实观察/退出及partial/unknown，不重放；见[#2046](#c25-f09-明确服务停止与软件包移除-2046) |
-| POST | `/api/v1/nodes/{id}/command-templates/{template}/run` | C02-F01领域adapter | C25-F10 | PM13；params → Task |
+| POST | `/api/v1/nodes/{id}/command-templates/{template}/run` | 计划中的 C02-F01 领域 adapter | C25-F10 | PM13 参数化受控模板仍未交。原 `params → Task` 合同独立于 #2235 自存文本。 |
 | POST | `/api/v1/tasks/{id}/dd/resume` | C02-F01领域adapter | C26-F09 | PM14；taskID → Task |
 | POST | `/api/v1/backup/controller` | C02-F01 recovery adapter | C27-F01 | bodyless/no query → 200原tar.gz附件，完整SQLite及安全配置/manifest |
 | POST | `/api/v1/restore/controller/preview` | C02-F01 recovery adapter | C27-F02附属纯预检 | multipart恰一file/no query → 200安全源/目标/兼容/key检查摘要，零Task/live写 |

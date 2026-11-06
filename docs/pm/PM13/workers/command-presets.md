@@ -31,7 +31,7 @@ SUP 已核首冻结 checkpoint 3905、首本地生产 3909 和 Worker 真实远�
 
 在既有 caller-owned SQLite 新增 `system_command_presets`，使用五列，id 主键、name 精确唯一、其余保存值均非 NULL。参数绑定，列表 `ORDER BY name, id` 用 SQLite BINARY 的原值比较。POST/PUT 在现 `Transactor.WithTx` 里写入并读回，提交成功才返回记录。数据库唯一约束负责并发重名判定。DELETE 对 exact ID 核真实受影响行数。写入或读回失败零部分提交。网络响应未知和数据库提交是独立事实，网页不自动重发。
 
-唯一前向 migration 为 `3015/create_system_command_presets`。当前 app 唯一组合真实迁移 27 项，分别为 `2001–2018`、`3006–3014`，最高 `3014/create_relay_links`。3015 追加后保留旧身份、SQL 和业务行，同库重开按已应用记录零新增迁移。使用同库和现 migrator，新版本的完整 SQLite 备份包包含新表。正常启动把旧运行库前向迁移和导入旧备份包是两个入口。恢复预检的 `ReadControllerSchema` 比对 table/index SQL 与 migration version/name，`ValidateControllerDB` 要求精确相等，因此新增表前的包无法直接通过新版本预检。沿用既有恢复版本边界，兼容旧包和重跑 DD/恢复矩阵在范围外。 [#2133 包和预检](../../PM14/workers/controller-recovery.md#包http-与-ui)
+唯一前向 migration 为 `3015/create_system_command_presets`。本题基线 app 真实迁移 27 项，分别为 `2001–2018`、`3006–3014`，最高 `3014/create_relay_links`。当前 app 注册 28 项，最高 3015。前向迁移保留旧身份、SQL 和业务行，同库重开按已应用记录零新增迁移。使用同库和现 migrator，新版本的完整 SQLite 备份包包含新表。正常启动把旧运行库前向迁移和导入旧备份包是两个入口。恢复预检的 `ReadControllerSchema` 比对 table/index SQL 与 migration version/name，`ValidateControllerDB` 要求精确相等，因此新增表前的包无法直接通过新版本预检。沿用既有恢复版本边界，兼容旧包和重跑 DD/恢复矩阵在范围外。 [#2133 包和预检](../../PM14/workers/controller-recovery.md#包http-与-ui)
 
 ## 正常 System 消费
 
@@ -62,14 +62,14 @@ SUP 已核首冻结 checkpoint 3905、首本地生产 3909 和 Worker 真实远�
 
 三个 PM13 文档只由 PM 写入，`docs/pm/PM13/README.md` 作 current 路由，`REFERENCE_NOTES.md` 落源码取舍，本 task 是唯一完整行为合同。PM 的启动、接缝和独立输入原件留 assigned `.local/command-presets/`。唯一正式 Worker 标识为 `WORKER-PM13-2235`，直属 `PM13-2235`，assigned `/work/xui/.worktrees/worker-pm13-command-presets-2235`。它从含本区间的确切冻结提交 detached 开始，返回固定提交。初始 `gpt-6.1-sol/high`、never/full，既有校验/确认链已核，新增持久及本地生产行为有明确可观察证据，按 Worker 默认档。实际创建和启动核验入口在 PM assigned `.local/command-presets/{worker-request.json,worker-result.json}`。PM 持唯一产品分支和 PR、全部 current/catalog 以及最终验收。产品共享文件由该 Worker 单写，永久 owner 保持。
 
-| 后续 Worker 精确写入范围 | 直接用途 |
+| Worker 合同写入范围 | 直接用途 |
 |---|---|
 | 新 `internal/controller/systemops/command_presets.go`、`command_presets_test.go` | 自存文本服务，复用原命令校验。 |
 | 新 `internal/controller/store/systemops/command_presets.go`、`command_presets_test.go` | 精确行和已提交读回。 |
 | 新 `migrations/controller/systemops/migrations.go`、`migrations_test.go` | PM13 领域 migration 3015。 |
 | 新 `internal/controller/httpapi/systemops/command_presets.go`、`command_presets_test.go` | 四条薄 HTTP adapter。 |
 | 现 `internal/controller/app/migrations.go`、`migrations_test.go`、`controller.go`，新 `command_presets_integration_test.go` | 现组合追加 migration，同 DB/transactor 构造、Services 注入和真实 root 集成。StartController、Task registry 与 SSH lifecycle 无本题修改。 |
-| 现 `internal/controller/httpapi/router.go`、`router_test.go` | C02-F01 只追加四个 method/path，当前 route_count 99，按实际注册更新至 103。原 commands 保其路径和 handler。 |
+| 现 `internal/controller/httpapi/router.go`、`router_test.go` | C02-F01 只追加四个 method/path，从基线 route_count 99 增至实测 103。原 commands 保其路径和 handler。 |
 | 新 `web/src/features/system/CommandPresetsPanel.tsx`，现 `web/src/pages/SystemPage.tsx` | 同页库 consumer、原编辑器相邻嵌入与同一个 onCommand 处理。 `CustomCommandPanel.tsx` 此接法只读复用。 |
 | 现 `web/src/api/ApiClient.ts`、`restApiClient.ts`、`unavailableApiClient.ts`、`mockApiClient.ts`、`types.ts`，新 `web/src/api/command-presets.test.ts` | 四种方法、五字段类型和最小 REST 合同证明。 |
 | 新 `web/tests/CommandPresetsPanel.component.test.mjs`，现 `web/tests/SystemPage.component.test.mjs`、`web/tests/restApiClient.contract.test.mjs` | 库 CRUD/失败、现页面载入与确认、现 REST test loader 接线。 |
@@ -77,7 +77,7 @@ SUP 已核首冻结 checkpoint 3905、首本地生产 3909 和 Worker 真实远�
 
 表中同目录测试路径只为实现所需的证明保留，优先真实 root/HTTP、REST 和组件入口，薄 adapter 的行为在一处证实即可。Worker 只操作获分配树/本题私有运行目录。额外路径、写入交集或业务代码删除先带作用、原因和影响给 PM。业务代码删除由 PM→SUP 向用户确认。
 
-本地证据区间的 PM 文档限 PM13 current 和本任务。当前 PM 独立亲验合格后，在唯一产品 PR 原位整理下表，按实际产品及验收结果更新。
+首本地证据区间的 PM 文档限 PM13 current 和本任务。PM 独立亲验合格后按下表更新实际产品和验收事实，与产品同一个 PR。
 
 | PM 单写文件 | 该文件的必要变化 |
 |---|---|
@@ -107,7 +107,7 @@ PM 亲读适用 spec、实现和随交材料，再用本人新 build、新 DB/ke
 
 ## 保全与本任接续
 
-#2232/mask 维持用户停令及原暂停，`seam.py` 和既有执行不复跑。本题只复用现已交 System 入口。VM22 上一段以 writer=null 交回 SUP，原 SSH、Agent 和 Xray 服务 active。当前 SUP 重新分配 PM 为本段唯一实际写者，写前 fresh 核原认证、服务和 Maple 路径。VM23 保持 SUP 保管、writer=null，历史认证只作历史。NAS 仅中心 UI 官方 Docker 自建 test 最小权限、可保留，禁止 privileged/等价扩权及额外宿主影响，154 已过期。VM23/NAS 在本段范围外。原九/21/W/PM21/Alder 九/140、DB-key/input/expected/seals/refs/trees 和 #2230/#2228/#2226 原件沿原入口保全。
+#2232/mask 维持用户停令及原暂停，`seam.py` 和既有执行不复跑。本题只复用现已交 System 入口。VM22 在 Worker Larch 后以 writer=null 交回 SUP。SUP 另分配 PM 为独立 Maple 的唯一实际写者。PM 已完成原认证、服务和 Maple 路径的前后核对，运行退出后再次以 writer=null 交 SUP，原 SSH、Agent 和 Xray 服务 active。VM23 保持 SUP 保管、writer=null，历史认证只作历史。NAS 仅中心 UI 官方 Docker 自建 test 最小权限、可保留，禁止 privileged/等价扩权及额外宿主影响，154 已过期。VM23/NAS 在本段范围外。原九/21/W/PM21/Alder 九/140、DB-key/input/expected/seals/refs/trees 和 #2230/#2228/#2226 原件沿原入口保全。
 
 ### 已完成的本地生产证据区间
 
