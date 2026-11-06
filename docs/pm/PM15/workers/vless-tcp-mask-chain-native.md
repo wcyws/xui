@@ -8,13 +8,13 @@
 
 首冻结 `2a3909f4d4f485ba6a3ffb6d8829cc6ed7227605` 由直属 SUP 以消息 3880 接收。`sup3880-pm2230-continue-once` 段在原 thread 启动唯一 Worker 并报首真实集成，实际结果取 `5bcd03d72e3486bcb6308a9e6fec3f8cb7833a42` 与消息 3888。
 
-本任按 `sup3889-pm-fixed-head-once` 接稳定 SUP 新绑定 `01a1b052-4ec1-7513-a49c-5534561e6118`。原 PM thread、assigned、Issue、分支、Sol/max、never/full 已核，实际续任 turn `01a1b058-c03c-73f0-9133-1678e897727e`。
+`sup3889-pm-fixed-head-once` 段完成原 PM `71e97dd2` Maple/Slate 精确头独验，结果发布 `7567265f3a3f80d08301cdac8d87aba09fa7a5a6`，由直属 SUP 接收消息 3892。本任按 `sup3892-pm-product-closeout-once` 和 `sup3892-review-continuation.md` 同能力续任。稳定 SUP 绑定 `01a1b052-4ec1-7513-a49c-5534561e6118`，原 PM thread、assigned、Issue、分支、Sol/max、never/full 已核，实际续任 turn `01a1b06b-162c-7cc2-bbdb-50e8fe776f9f`。
 
-- `scope` — 原 PM 在同 thread/Issue/branch 精确集成 W `a78d3f52844a8209c43de44964a74a0701086b7b` 的七条授权路径，保 `5bcd03d7` 完整冻结合同和 W 交付段。执行 `sup3883` 仅 PM 获准的旧测试单 literal 同步和受影响检查。在实际精确集成头用派前独立 Maple/Slate WS/TLS 原预封 input/expected、自构建、新 DB/key、新 Controller/browser 及独立现场亲跑完整正常链并核原件。
-- `end_condition` — 向 SUP 交可核的 exact-head 完整独验结果及剩余责任，或实质反证、精确真实依赖及已穷尽的独立工作。到界由 SUP 落实下一有限区间或同任务交接，产品验收合并、PM/W accept 及其它能力另有边界。
-- `review_triggers` — source、历史身份、当前资格或固定 Core 反证，main/owner/path/单 writer 冲突，关键业务裁决或未授权删除，材料或返修明显增长，新 unknown 或上下文可靠性下降时沿原链复核。业务删除先报告作用、原因和影响，取得用户确认。
+- `scope` — 仅原 Task 允许路径和精确 catalog 字段的实际增量，原位整理领域/current/Reference/静态 native 与 ZIP 合同，同唯一产品 PR 交付。核完整 spec、实际复用与生产调用、精确头差异及必要受影响检查，由原 PM 最终验收、正常 merge/main/Issue、W3886 接受归档及 VM23 原对象/临时权限收口和保管交回。按版本复用既有正常证明。
+- `end_condition` — 整个 #2230 产品、Worker、Git 和资源责任已交清，向 SUP 提交最终短包和实际生命周期、保管责任，或精确反证/依赖与已穷尽独立工作。PR Ready 是进度，PM 自身验收、归档及共享 root 同步归直属 SUP。
+- `review_triggers` — main/owner/允许路径/单 writer 冲突，source 或资格反证，需重跑或大改产品证明、关键业务裁决或未授权删除、资源保管不清、新 unknown、返修或材料明显增长、上下文可靠性下降时沿原链复核，停受影响动作。业务删除先报告作用、原因和影响，取得用户确认。
 
-续原任能直接带入已核的 RAW/TLS 原回包、尾段断言修正、派前独立预封与 W→PM 单写交回，避免重建尾段/整场、原期望/新输入的界线。已核原分支发布 `5bcd03d7`、远端 main `d3e2288a`、W 七路径和独立 seal，原权限、owner 及已有和未验结果清楚。此依据只到本次 exact-head 独验或实质反证，由直属 SUP 决定其后的区间。
+原 PM 刚亲核 `71e97dd2` 实跑、`7567265f` 文档差异、W 旧 RAW/TLS 末段失败与修正、Go VCS 标签的实际产物来源，以及原与 W 两套 21 对象和当次授权钥匙。续原任能直接把这些边界映射到六行合同、精确 PR 头和原对象恢复，免交接重建。已核原分支、main `d3e2288a`、Issue 开且无 PR，原 owner/授权和已验版清楚，无现场在途写。依据只到本能力完整收口或上述失效信号，触发时按原 Task/Role 交回。
 
 本轮并发按 SUP 最新口径。历史 paused/held 未收口对象、独立维护 Role 及已 accepted 的 #2228/#2226/#2214/#2222 沿原边界保全，已验结果按版本复用。
 
@@ -90,7 +90,7 @@
 | PM `docs/core/STATUS.md`、`docs/core/ARCHITECTURE.md`、`docs/core/REFERENCES.md`、`docs/catalog/reference_manifest.yaml`、`docs/catalog/API_COMMANDS.md` | 仅本能力当前入口、原导出单链、实际来源取舍及 C02-F55 完整语义 |
 | PM `docs/catalog/active_function_ownership.csv` 与 `docs/catalog/FUNCTION_CONTRACTS.md` | 精确六行镜像。C24-F06 可更新 `input/output/debug_event/test/paths/active_worker_task/responsibility/state_contract`。C24-F09/F07/F08、C02-F55、C29-F15 仅 `output/test/active_worker_task/state_contract` 的实际消费增量 |
 
-表内权限取原 #2230、首冻结及 `sup3880`、`sup3883`、`sup3889` 同任务指令。原 F01、HTTP/router/store、Compiler、Web、Node/Agent、go.mod/migrations 及旧工具只读。当前没有需改 UI 的接线缺口。任何确需越界的证据先沿 PM→SUP 核定。共享文档由 integrating PM 单写并随产品同 PR，永久 owner、ID/kind/points、实际 calls/callers/edges 保原值，只有实际影响的行/字段才改。
+表内权限取原 #2230、首冻结及 `sup3880`、`sup3883`、`sup3889`、`sup3892` 同任务指令。原 F01、HTTP/router/store、Compiler、Web、Node/Agent、go.mod/migrations 及旧工具只读。当前没有需改 UI 的接线缺口。任何确需越界的证据先沿 PM→SUP 核定。共享文档由 integrating PM 单写并随产品同 PR，永久 owner、ID/kind/points、实际 calls/callers/edges 保原值，只有实际影响的行/字段才改。
 
 ## 首次真实集成检查点与下一接续
 
@@ -151,4 +151,4 @@ PM 当次实际单写。实跑后 Controller、五个 Core 客户端、marker、
 
 本轮原件位于 PM assigned `.local/vless-tcp-mask-chain/pm-maple-slate-71e97dd2/`，命令、资源、复建及只读审计位于同树 `sup3889/`。`maple-slate-raw-audit.json` 摘要 `c47c9ba347babcb30ecc7258f77b592b2ac4e202d0e10ce97420065494543681`，`vm23-return-readback.json` 摘要 `bd47ec60c1a95e324bbd21ab2b0e158353169a9878d0c5747a98ac1417e30c94`。原 Worker RAW/TLS 首场、末段失败和修正后尾段各按原证据性质保存。
 
-本任在提交上述独验结果后到界。建议原 PM 接续至 #2230 唯一产品 PR/main、Worker 生命周期和 VM23 原保全回收完成，或具体反证交回。原任可沿本次已核的 exact-head 差异、旧诊断单行、目录/产物来源和两套保全清单直接同步授权合同及 catalog，并对照同 PR 的实际差异完成业务验收和资源交回。当前 main 仍为原基线，W 原 turn completed、交付 3886 待验收，现场无在途控制。此依据只到本能力收口；出现 main/owner/写入冲突、需新增业务决定或无法核清原件时先由直属 SUP 复核。当前接续入口是授权共享文档与 catalog 的实际增量、唯一 PR 的精确头，以及原 W 和 VM23 的收口顺序。
+独验段以消息 3892 到界。直属 SUP 核 `7567265f`、原实跑头和三份摘要后，按 `sup3892-pm-product-closeout-once` 明确原 PM 接续本能力唯一 PR/main、Worker 生命周期和 VM23 原保全回收。当前区间及接续依据见本 Task 开头。
