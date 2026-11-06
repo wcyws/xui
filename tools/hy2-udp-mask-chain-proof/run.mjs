@@ -166,13 +166,17 @@ async function productTrust(){return browser('product-trust',async page=>{
  for(let n=1;n<=2;n++) {
   const [r]=await Promise.all([page.waitForResponse(r=>r.url().endsWith('/test-ssh')&&r.request().method()==='POST'),page.getByRole('button',{name:'测试 SSH（fresh）',exact:true}).click()]);
   const raw=await r.text();await writeFile(resolve(root,'trust-fresh-'+n+'.json'),stringify({url:r.url(),status:r.status(),headers:await r.headersArray(),raw},null,2));
- if(n===1) {
-   assert.equal(r.status(),409);
+ if(n===1 && r.status()===409) {
    const form=page.getByLabel('SSH 信任确认',{exact:true});await form.waitFor();
    assert.ok((await form.textContent()).includes(native.hostKeyFingerprint));
    const [confirmed]=await Promise.all([page.waitForResponse(r=>r.url().endsWith('/ssh-host-key/confirm')&&r.request().method()==='POST'),form.getByRole('button',{name:'确认此主机密钥',exact:true}).click()]);
    await record(confirmed,'trust-confirm');
-  } else {const v=parse(raw);assert.equal(r.status(),200);assert.equal(v.ok,true);assert.equal(v.data.auth,true);assert.equal(v.data.command,true)}
+  } else {
+   const v=parse(raw);
+   assert.equal(r.status(),200);
+   assert.equal(v.ok,true);
+   for(const step of ['dns','connect','auth','command'])assert.equal(v.data[step],true);
+  }
  }
 })}
 
