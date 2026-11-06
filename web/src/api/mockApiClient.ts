@@ -1,3 +1,4 @@
+import type { CommandPreset, CommandPresetInput, CommandPresetDelete } from './types';
 import type { DNSRecords, DNSUpsertInput } from './types';
 import type { CFXHTTPPreset, CFXHTTPPresetInput, HostnameBindingInput } from '../features/certificates/types';
 import type { CoreVersions, OfficialCoreVersions } from './types';
@@ -282,6 +283,11 @@ class MockApiClient implements ApiClient {
 
   prepareProviderCleanup(nodeId: string, selection: CleanupSelection, signal?: AbortSignal): Promise<Result<CleanupPlan>> { return unavailableApiClient.prepareProviderCleanup(nodeId, selection, signal); }
   removeProviderBloat(nodeId: string, request: CleanupRequest): Promise<Result<TaskRecord>> { return unavailableApiClient.removeProviderBloat(nodeId, request); }
+
+  listCommandPresets(): Promise<Result<CommandPreset[]>> { return unavailableApiClient.listCommandPresets(); }
+  createCommandPreset(input: CommandPresetInput): Promise<Result<CommandPreset>> { return unavailableApiClient.createCommandPreset(input); }
+  updateCommandPreset(id: string, input: CommandPresetInput): Promise<Result<CommandPreset>> { return unavailableApiClient.updateCommandPreset(id, input); }
+  deleteCommandPreset(id: string): Promise<Result<CommandPresetDelete>> { return unavailableApiClient.deleteCommandPreset(id); }
 
   runCustomCommand(nodeId: string, command: string): Promise<Result<TaskRecord>> {
     return unavailableApiClient.runCustomCommand(nodeId, command);

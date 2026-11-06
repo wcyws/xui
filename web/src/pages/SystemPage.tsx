@@ -12,6 +12,7 @@ import { KernelDefaultPanel, type KernelDefaultControl } from '../features/syste
 import { SystemUpgradePanel, type SystemUpgradeControl } from '../features/system/SystemUpgradePanel';
 import type { SystemUpgradeMode } from '../api/types';
 import { CustomCommandPanel, type CustomCommandControl } from '../features/system/CustomCommandPanel';
+import { CommandPresetsPanel } from '../features/system/CommandPresetsPanel';
 import { NodeRebootPanel, type NodeRebootControl } from '../features/system/NodeRebootPanel';
 import { NetworkTuningPanel, type NetworkTuningControl } from '../features/system/NetworkTuningPanel';
 import type { NetworkTuningPreset, CleanupSelection, CleanupPlan } from '../api/types';
@@ -36,6 +37,7 @@ export interface SystemPageViewProps {
   reboot?: NodeRebootControl;
   upgrade?: SystemUpgradeControl;
   customCommand?: CustomCommandControl;
+  commandPresets?: ReactNode;
   networkTuning?: NetworkTuningControl;
   providerCleanup?: ProviderCleanupControl;
   nodeDD?: NodeDDControl;
@@ -55,6 +57,7 @@ export function SystemPageView({
   reboot,
   upgrade,
   customCommand,
+  commandPresets,
   networkTuning,
   providerCleanup,
   nodeDD,
@@ -120,6 +123,7 @@ export function SystemPageView({
       {apt?.task ? <section className="panel"><p>任务已接受：{apt.task.node_id} · {apt.task.kind}</p><a href={`/tasks?task_id=${encodeURIComponent(apt.task.id)}`}>查看原任务 {apt.task.id}</a><p>接受不等于执行完成；Task 中保留实际输出和结果。</p></section> : null}
 
       {providerCleanup ? <ProviderCleanupPanel node={!nodes.loading && !nodes.error ? selectedNode : undefined} control={providerCleanup} /> : null}
+      {commandPresets}
       {customCommand ? <CustomCommandPanel node={!nodes.loading && !nodes.error ? selectedNode : undefined} control={customCommand} /> : null}
       {networkTuning ? <NetworkTuningPanel node={!nodes.loading && !nodes.error ? selectedNode : undefined} control={networkTuning} /> : null}
       {upgrade ? <SystemUpgradePanel node={!nodes.loading && !nodes.error ? selectedNode : undefined} control={upgrade} /> : null}
@@ -514,6 +518,15 @@ export function SystemPage() {
     invalidateDD();
   };
 
+  const loadGeneration = current.current.generation;
+  const loadTarget = { node: selectedNode, list: nodes.data };
+  const loadCurrent = useRef(loadTarget);
+  loadCurrent.current = loadTarget;
+  const customCommand: CustomCommandControl = { command, pending: aptState.pending, confirming: selectedCommand !== null, error: commandState.source === client ? commandState.error : null, task: commandState.source === client ? commandState.task : null,
+    onCommand: value => { if (!pending.current) { invalidateCommand(); invalidateTuning(); invalidateCleanup(); invalidateDD(); setCommandInput({ generation: current.current.generation, value }); } },
+    onReview: () => { if (!pending.current && selectedNode && nodes.data && command.trim() && !command.includes('\0')) { invalidateTuning(); invalidateCleanup(); invalidateDD(); setKernelSelection(null); setDefaultSelection(null); setRebootSelection(null); setUpgradeSelection(null); setCommandSelection({ generation: current.current.generation, source: client, node: selectedNode, list: nodes.data, command }); } },
+    onCancel: () => { invalidateCommand(); invalidateCleanup(); invalidateDD(); }, onConfirm: confirmCommand,
+  };
   return (
     <SystemPageView
       controllerRecovery={<ControllerRecoveryPanel pending={aptState.pending} beginRequest={beginRecoveryRequest} />}
@@ -536,10 +549,13 @@ export function SystemPage() {
         onPreset: value => { if (!pending.current) { invalidateTuning(); invalidateCommand(); invalidateCleanup(); invalidateDD(); setTuningInput({ generation: current.current.generation, preset: value }); } },
         onReview: () => { if (!pending.current && selectedNode && nodes.data && preset === 'bbr-fq-tfo') { invalidateCommand(); invalidateCleanup(); invalidateDD(); setKernelSelection(null); setDefaultSelection(null); setRebootSelection(null); setUpgradeSelection(null); setTuningSelection({ generation: current.current.generation, source: client, node: selectedNode, list: nodes.data, preset }); } },
         onCancel: () => { invalidateTuning(); invalidateCleanup(); invalidateDD(); }, onConfirm: confirmTuning }}
-      customCommand={{ command, pending: aptState.pending, confirming: selectedCommand !== null, error: commandState.source === client ? commandState.error : null, task: commandState.source === client ? commandState.task : null,
-        onCommand: value => { if (!pending.current) { invalidateCommand(); invalidateTuning(); invalidateCleanup(); invalidateDD(); setCommandInput({ generation: current.current.generation, value }); } },
-        onReview: () => { if (!pending.current && selectedNode && nodes.data && command.trim() && !command.includes('\0')) { invalidateTuning(); invalidateCleanup(); invalidateDD(); setKernelSelection(null); setDefaultSelection(null); setRebootSelection(null); setUpgradeSelection(null); setCommandSelection({ generation: current.current.generation, source: client, node: selectedNode, list: nodes.data, command }); } },
-        onCancel: () => { invalidateCommand(); invalidateCleanup(); invalidateDD(); }, onConfirm: confirmCommand }}
+      customCommand={customCommand}
+      commandPresets={<CommandPresetsPanel onLoad={selectedNode && !aptState.pending ? value => {
+        if (current.current.mounted && current.current.client === client &&
+            current.current.generation === loadGeneration && loadCurrent.current === loadTarget) {
+          customCommand.onCommand(value);
+        }
+      } : undefined} />}
       upgrade={{ mode, pending: aptState.pending, confirming: selectedUpgrade !== null, error: upgradeState.source === client ? upgradeState.error : null, task: upgradeState.source === client ? upgradeState.task : null,
         onMode: value => { if (!pending.current) { invalidateCommand(); invalidateTuning(); invalidateCleanup(); invalidateDD(); setUpgradeMode({ generation: current.current.generation, mode: value }); setUpgradeSelection(null); } },
         onReview: () => { if (!pending.current && selectedNode && nodes.data && mode) { invalidateCommand(); invalidateTuning(); invalidateCleanup(); invalidateDD(); setKernelSelection(null); setDefaultSelection(null); setRebootSelection(null); setUpgradeSelection({ generation: current.current.generation, node: selectedNode, list: nodes.data, mode }); } },

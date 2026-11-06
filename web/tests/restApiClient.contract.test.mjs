@@ -9,6 +9,9 @@ const vite = await createServer({
 });
 
 try {
+  const { testCommandPresets } = await vite.ssrLoadModule('/src/api/command-presets.test.ts');
+  await testCommandPresets(assert);
+  console.log('Command preset REST: PASS');
   const { restApiClient } = await vite.ssrLoadModule('/src/api/restApiClient.ts?contract-test');
   if (process.env.XUI_CFXHTTP_ONLY === '1') {
     const {parse,stringify}=await import('lossless-json');

@@ -34,6 +34,7 @@ import (
 	storenodes "github.com/wcyws/xui/internal/controller/store/nodes"
 	storerelay "github.com/wcyws/xui/internal/controller/store/relay"
 	storesnapshots "github.com/wcyws/xui/internal/controller/store/snapshots"
+	storesystemops "github.com/wcyws/xui/internal/controller/store/systemops"
 	storetasks "github.com/wcyws/xui/internal/controller/store/tasks"
 	storetemplates "github.com/wcyws/xui/internal/controller/store/templates"
 	storetraffic "github.com/wcyws/xui/internal/controller/store/traffic"
@@ -280,6 +281,7 @@ func BuildController(deps Dependencies) (*Controller, error) {
 		ProviderCleaner:            providerCleanup,
 		NetworkTuner:               networkTuning,
 		CustomCommandRunner:        customCommand,
+		CommandPresets:             domainsystemops.NewCommandPresetService(storesystemops.NewCommandPresetRepository(deps.DB, transactor)),
 		SystemUpgrader:             systemUpgrade,
 		AptUpdater:                 aptUpdate,
 		NodeRebooter:               nodeReboot,

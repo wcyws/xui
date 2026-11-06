@@ -1,3 +1,4 @@
+import type { CommandPreset, CommandPresetInput, CommandPresetDelete } from './types';
 import type { CFXHTTPPreset, CFXHTTPPresetInput, HostnameBindingInput } from '../features/certificates/types';
 import type { DNSRecords, DNSUpsertInput } from './types';
 import type { CoreVersions, OfficialCoreVersions } from './types';
@@ -51,6 +52,7 @@ import type {
 
 const DASHBOARD_SUMMARY_PATH = '/api/v1/dashboard/summary';
 const NODES_PATH = '/api/v1/nodes';
+const COMMAND_PRESETS_PATH = '/api/v1/system/command-presets';
 const TASKS_PATH = '/api/v1/tasks?limit=20';
 const KERNELS_PATH = (nodeId: string) =>
   `/api/v1/nodes/${encodeURIComponent(nodeId)}/system/kernels`;
@@ -135,6 +137,13 @@ function parseUnavailableEnvelope(body: unknown): boolean {
   }
   if (!isObject(body.error)) return false;
   return body.error.code === 'UNAVAILABLE' && isNonEmptyString(body.error.message);
+}
+
+function isCommandPreset(value: unknown): value is CommandPreset {
+  return isObject(value) && Object.keys(value).length === 5 && isNonEmptyString(value.id) &&
+    typeof value.name === 'string' && typeof value.command === 'string' &&
+    isTimestamp(value.created_at) && value.created_at.endsWith('Z') &&
+    isTimestamp(value.updated_at) && value.updated_at.endsWith('Z');
 }
 
 function isPort(value: unknown): value is number {
@@ -1002,6 +1011,25 @@ class RestApiClient implements ApiClient {
     }, { services: request.services, packages: request.packages, snapshot: request.snapshot }, 202);
   }
 
+  listCommandPresets(): Promise<Result<CommandPreset[]>> {
+    return onboardingRequest(COMMAND_PRESETS_PATH, 'GET',
+      (v): v is CommandPreset[] => Array.isArray(v) && v.every(isCommandPreset), undefined, 200, undefined, 'Command preset library');
+  }
+
+  createCommandPreset({ name, command }: CommandPresetInput): Promise<Result<CommandPreset>> {
+    return onboardingRequest(COMMAND_PRESETS_PATH, 'POST', isCommandPreset, { name, command }, 201, undefined, 'Command preset library');
+  }
+
+  updateCommandPreset(id: string, { name, command }: CommandPresetInput): Promise<Result<CommandPreset>> {
+    return onboardingRequest(`${COMMAND_PRESETS_PATH}/${encodeURIComponent(id)}`, 'PUT',
+      (v): v is CommandPreset => isCommandPreset(v) && v.id === id, { name, command }, 200, undefined, 'Command preset library');
+  }
+
+  deleteCommandPreset(id: string): Promise<Result<CommandPresetDelete>> {
+    return onboardingRequest(`${COMMAND_PRESETS_PATH}/${encodeURIComponent(id)}`, 'DELETE',
+      (v): v is CommandPresetDelete => isObject(v) && Object.keys(v).length === 1 && v.preset_id === id, undefined, 200, undefined, 'Command preset library');
+  }
+
   runCustomCommand(nodeId: string, command: string): Promise<Result<TaskRecord>> {
     return onboardingRequest(`${NODES_PATH}/${encodeURIComponent(nodeId)}/commands`, 'POST', (v): v is TaskRecord => {
       const task = parseTaskRecord(v);
@@ -1445,17 +1473,17 @@ async function staticExportRequest<T>(input: StaticExportRequest | AllClientsExp
   return ok(body.data);
 }
 
-async function onboardingRequest<T>(path: string, method: 'GET' | 'POST' | 'PATCH' | 'PUT' | 'DELETE', accepts: (v: unknown) => v is T, input?: unknown, status = 200, signal?: AbortSignal): Promise<Result<T>> {
+async function onboardingRequest<T>(path: string, method: 'GET' | 'POST' | 'PATCH' | 'PUT' | 'DELETE', accepts: (v: unknown) => v is T, input?: unknown, status = 200, signal?: AbortSignal, subject = 'Node management'): Promise<Result<T>> {
   let response: Response;
   try { response = await fetch(path, { method, ...(signal ? { signal } : {}), ...(input === undefined ? {} : { headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(input) }) }); }
-  catch { return err('network', 'unreachable', 'Node management response is unreachable; operation result is unknown'); }
+  catch { return err('network', 'unreachable', `${subject} response is unreachable; operation result is unknown`); }
   let body: unknown;
   try { body = await response.json(); }
-  catch { return err('fetch', 'invalid_response', 'Node management response is invalid; operation result is unknown'); }
+  catch { return err('fetch', 'invalid_response', `${subject} response is invalid; operation result is unknown`); }
   const backendError = parseBackendError(body);
   if (backendError) return { ok: false, error: backendError };
   if (response.status !== status || !isObject(body) || body.ok !== true || !isNonEmptyString(body.request_id) || !accepts(body.data))
-    return err('fetch', 'invalid_response', 'Node management response is invalid; operation result is unknown');
+    return err('fetch', 'invalid_response', `${subject} response is invalid; operation result is unknown`);
   return ok(body.data);
 }
 
