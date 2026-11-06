@@ -82,6 +82,7 @@
 | Worker `internal/controller/export/xray_client.go`，新 `internal/controller/export/vless_tcp_mask_chain_native.go` | F06 多 TCP 候选分派和同次数组校验/原编码。既有 VLESS、HY2 叶和公共 provider 可直接调用 |
 | Worker `internal/controller/export/static_integration_test.go` | 原真实 provider 公共 seam 的最小行为证明 |
 | Worker 新 `tools/vless-tcp-mask-chain-proof/run.mjs`、`tools/vless-tcp-mask-chain-proof/normal-native.mjs`、`tools/vless-tcp-mask-chain-proof/README.md` | 上述可运行最小材料。新 fixture 与原件在 Worker assigned `.local/vless-tcp-mask-chain/`。本 Task 的 Worker 实际交付段记录来源和证据，由 PM 管冻结正文 |
+| PM `internal/controller/export/vless_sudoku_native_test.go` | `sup3883-pm-test-path-once` 授权后续 fixed-head 集成时，将 `TestVLESSSudokuPreciseExclusionsAndNoStatusPromotion` 中追加 `fragment` 的单条期望从 `.finalmask.tcp` 改为 `.finalmask.tcp[1].type`。沿用该 fixture、其余断言及 case，保留原失败记录并在同一产品 PR 核受影响检查 |
 | PM `docs/pm/PM15/workers/vless-tcp-mask-chain-native.md`、`docs/pm/PM15/README.md`、`docs/pm/PM15/PLAN.md`、`docs/pm/PM15/REFERENCE_NOTES.md` | 原位 current、完整合同、唯一接续与来源，最终证据取原 Issue/终包 |
 | PM `docs/pm/PM15/workers/static-links.md`、`docs/pm/PM15/workers/xray-client-json.md`、`docs/pm/PM15/workers/all-clients-export.md`、`docs/pm/PM16/README.md` | 共享来源/格式/ZIP 合同及既有 Clients 能力路由，仅更新实际增量 |
 | PM `docs/core/STATUS.md`、`docs/core/ARCHITECTURE.md`、`docs/core/REFERENCES.md`、`docs/catalog/reference_manifest.yaml`、`docs/catalog/API_COMMANDS.md` | 仅本能力当前入口、原导出单链、实际来源取舍及 C02-F55 完整语义 |
