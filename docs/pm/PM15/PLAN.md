@@ -6,6 +6,6 @@
 
 完整目标保留正常 FinalMask Save→同 DB/key 新 Controller/browser→完整 Compile→显式 Push→Clients 原 Blob/Core/source/ZIP、PM 不同输入亲验和唯一产品 PR/main/Role/资源收口。Core-only 不计产品交付；有效旧合同及 accepted 证明按版本复用。
 
-首真实身份前置已完成，Alder/Rowan-v2 先封存，后在两套新库与新 key 上通过四次 Create、两次 UpdateTx 和重开读回。SUP3800 授权本任沿唯一原 W 以 Alder-v2 和全新运行根、DB 接续正常链。首完整结果或重要反证及控制交回后，由 PM 核证据并报稳定 SUP 落实下一有限安排。前任午夜截止是历史事实。 [DELIVERY](../../core/DELIVERY.md#role-的防漂移与交接)
+两组 v2 的真实 Client 身份前置仍成立。SUP3800 于 3803 到界，原 W 的 Alder-v2 新根构建在 Node A 策略写入被拒绝，部分库和完整原件保全。两组封存均含合同域外的 `node_usage_mode=proxy`。原 W 已交回控制。当前 PM 漏核这项实际初始化前置即续派，按防漂移规则沿原任务交接。下一可靠段须新封合法 Node A 测试值和完整配对，先用新隔离库通过原完整准备入口，再决定原 W 正常接续。 [DELIVERY](../../core/DELIVERY.md#role-的防漂移与交接)
 
 历史 PM15 计划和旧任原文完整保留在 [基线 PLAN](https://github.com/wcyws/xui/blob/0e390dc9e2ea5d529d919fdbfead40383f452f22/docs/pm/PM15/PLAN.md)。当前领域合同和能力入口见 [README](README.md)，不恢复旧任务的 Worker、停派或资源许可。

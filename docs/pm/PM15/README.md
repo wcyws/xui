@@ -6,11 +6,11 @@ Integrating PM15-2226 直属稳定 SUPERVISOR，唯一产品分支 `codex/pm15-h
 
 11-05 首冻结由原 PM 用本机新隔离进程实跑固定官方 Core 的 prefix/standalone，记录了双向成功、两向单处错 header 的四秒观察、恢复、metadata 匹配反证和 standalone 透传。准确含义和原件见本题合同。正常 Save/同 DB-key 重开/完整 Compile/显式 Push/Clients Blob/ZIP、PM 独立终验和产品生命周期仍待验。
 
-原 `W15-2226` 候选提交至 `3dca9916`。公共证明和构建为原 W 报告，Alder v1 首次 Client Create 的输入反证保全。新 PM 封存的 Alder/Rowan-v2 已通过两独立新库的四次 Create、两次 UpdateTx 与重开读回。SUP3800 据此前置授权唯一原 W 用 Alder-v2 接续完整正常链，至首完整结果或重要反证及安全交回。实际取版与单写权交回归同一原链，PM 的 Rowan 独立正常终验待后续区间。
+原 `W15-2226` 产品候选至 `3dca9916`，Alder v1 首次 Client Create 的输入反证保全。Alder/Rowan-v2 的两独立新库通过四次 Create、两次 UpdateTx 与重开读回。SUP3800 接续原 W 后，Alder-v2 的正常构建在 `fixture-init` 被真实 Node A quota provider 拒绝，两套 v2 封存都沿用了合同域外的 `node_usage_mode=proxy`。首反证 3803 已核，原 W 已自然结束，Task 与 VM23 归稳定 PM。完整准备与正常链待同任务交接后的有限安排。
 
 PM 集成与独立亲验、Worker 实现与最小材料、SUP 高层纠偏沿原职责。前任 11-06 00:00 截止及 SUP 手动交接属于上一段；本任结束条件以实际恢复授权和本题三字段为准。 [职责原话](../../archive/2026-11-05_USER_ROLE_RESPONSIBILITY.md)
 
-[#2222 VLESS 单 TCP header-custom](workers/vless-tcp-header-custom-native.md)、VLESS TCP Sudoku、HY2 Sudoku/GECKO、VLESS encryption 与原三格式/ZIP 的有效合同及证明按版本复用。旧 accepted 链、#1403 与文档原未 Submit、指定树/refs/bundles/DB-key 和输入预期沿原保全边界。原 PM 在 11-05 15:06 UTC 记录了 VM23 canonical 未安装及归还控制。本任在 11-06 02:43 UTC 独立核对了同一 VM23 的实际系统、canonical、服务、进程与端口，后续现场写入由当前授予的单写者在用前核实。资源权限取[最新 NAS/双 VM 规范](../../user/USER_REQUIREMENTS.md#测试资源与宿主边界)。
+[#2222 VLESS 单 TCP header-custom](workers/vless-tcp-header-custom-native.md)、VLESS TCP Sudoku、HY2 Sudoku/GECKO、VLESS encryption 与原三格式/ZIP 的有效合同及证明按版本复用。旧 accepted 链、#1403 与文档原未 Submit、指定树/refs/bundles/DB-key 和输入预期沿原保全边界。原 PM 的 11-05 15:06 UTC VM23 观察保留。11-06 本任在 02:43 UTC 派前和 02:58 UTC 接回后只读核对同一 VM23，相关 canonical、服务、进程与监听均未出现。后续使用前由当时单写者 fresh 核。资源权限取[最新 NAS/双 VM 规范](../../user/USER_REQUIREMENTS.md#测试资源与宿主边界)。
 
 旧任个人状态、签署和当时判断的完整原版保留在 [基线 README](https://github.com/wcyws/xui/blob/0e390dc9e2ea5d529d919fdbfead40383f452f22/docs/pm/PM15/README.md)，不再作为 current 启动指令。有效能力仍直接进入下列原任务，不递归加载旧任过程。
 

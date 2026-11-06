@@ -6,7 +6,7 @@
 
 完整目标是正常管理员配置 HY2 单 UDP header-custom→Save→同 DB/key 新 Controller/browser 全文回读→完整 Compile→显式 Push→Clients 同次原 Blob/ZIP→固定官方 Core 双向真实消费，以及 source/身份/资格边界、PM 不同输入亲验、唯一产品 PR/main、Worker/PM/资源闭环。[Issue2226](https://github.com/wcyws/xui/issues/2226)与同 authority 目录 `pm-assignment.md`、`capability-decision.md` 是指派来源。
 
-原 3794 换绑与身份前置区间已完成，授权及裁决入口为 `/work/xui/.local/supervisor-hy2-udp-header-custom-20261105/` 下的 `manual-successor-20261106/user-resume-authorization.md` 与 `pm3792-review.md`。当前正常链接续取同子目录 `sup3800-decision.md`、`pm3800-next-interval.json` 和指令 `sup3800-original-worker-normal`，三字段如下。
+原 3794 换绑与身份前置区间已完成，授权及裁决入口为 `/work/xui/.local/supervisor-hy2-udp-header-custom-20261105/` 下的 `manual-successor-20261106/user-resume-authorization.md` 与 `pm3792-review.md`。本任最近执行区间取同子目录 `sup3800-decision.md`、`pm3800-next-interval.json` 和指令 `sup3800-original-worker-normal`，已在 3803 首反证和控制交回到界，原三字段如下。
 
 - scope：同一PM15-2226在原Issue/branch/assigned及固定允许路径内，先fresh核VM23/Task实际单写者和正常材料可消费已封Alder-v2，再由本人续派原W15-2226执行原正常Save/同DB-key新Controller-browser重开/完整Compile/显式Push/同次原Blob与ZIP/固定Core双向及既定有限负控恢复、Save-only Y/source边界，至首完整正常结果或首重要反证并安全交回控制。
 - end_condition：原W正常链首完整结果或首重要反证/精确依赖由PM核原始公开证据、保全与执行权后向稳定SUP报告；PM提出有据下一有限安排，SUP落实接续后结束本段。产品未完整验收不delivered/accept；本段不做PM不同输入正常终验、最终产品review/PR/merge。
@@ -14,7 +14,7 @@
 
 原 W 的候选提交至 `3dca9916`，首次正常初始化被 PM v1 首尾空白认证阻断，停在真实 Client Create。W 已于 3790/3793 交回 VM23 和 Task，SUP3800 接续前核原 W 最新 turn 自然 completed/error=null、队列为空。原派前“完整前置已通过”的错误原文保留在不可变 `c0e9982d`/`29285786`、原请求及 3792 报告，当前结论以真实前置为准。原包保全及本任接续取 assigned `.local/pm15-2226-first-freeze/pm3792-handoff.md`。
 
-原 23:30/23:40/24:00 和 SUP 手动交接属于 11-05 历史，原文在 authority 的 `user-deadline-20261105.md`。本任以原 W 首完整正常结果、重要反证或精确依赖及控制交回到界。
+原 23:30/23:40/24:00 和 SUP 手动交接属于 11-05 历史，原文在 authority 的 `user-deadline-20261105.md`。本任在 3803 后只作事实核对、保全和交回，接续取本 Task 末节。
 
 ## 启动与完整适用合同
 
@@ -105,7 +105,7 @@ PM 亲读最终 diff/完整适用合同、实际复用和所有执行材料的�
 
 ## 精确路径建议与单写者
 
-**SUP3787 已将固定 f3f9d5d6 的下列两代码块及字段列表落实为精确授权**，由 PM/Worker 按职责单写；授权不会随此文将来修改自动扩大。Task 与 VM23 的单写权由 3790/3793 交回稳定 PM，本段先由 PM 同步原三 current，再按本次取版和资源回执将 Task 与 VM23 交唯一 W，并在 W 安全交回后接收。
+**SUP3787 已将固定 f3f9d5d6 的下列两代码块及字段列表落实为精确授权**，由 PM/Worker 按职责单写；授权不会随此文将来修改自动扩大。本次原 W 取版 `ab10c445` 后取得 Task 与 VM23 单写权，3803 已由 W 交回稳定 PM，实际回执在 assigned `.local/hy2-udp-header-custom/pm3800-normal-resume/control-return-3803.json`。
 
 原 Worker 产品/证明固定逐文件范围：
 
@@ -154,9 +154,9 @@ catalog 仅六行对应镜像：F06 的 input/output/debug_event/test/paths/acti
 
 执行单写者顺序为 PM 准备/核资源→明确交唯一 Worker 本次写入权→Worker 停止并交回原运行/资源证据→PM 接管独立新输入正常验证→PM 清自己对象/交回稳定 SUP custody。两者不并行控制同一 VM/canonical services；可在同 VM 顺序运行两套新 DB-key，第二 VM 仅实际必要才启用，不复制旧 DB/oracle/凭据。PM 已于 2026-11-05 22:30 实查 VM23：Debian12、PID1=systemd、machine_id 固定，XUI canonical 文件与 Agent/Core units 均未安装，无既有 XUI 运行；磁盘约8.6GB可用、MemAvailable约742MB。只读原件在 `.local/pm15-2226-first-freeze/prepare-3787/vm23-baseline.json`。本题仅追加一条新 owned SSH 公钥，原 authorized_keys 前缀完整保留，已验新key root登录；专用 private key/known_hosts/受限 provider.json 在 `.local/hy2-udp-header-custom/resource/`，不公开凭据。新remote root不存在、Alder显式端口可bind、本机Controller端口可用，见worker-ports-before.json；22:30准备时writer为PM，随后交唯一W，3790/3793已收回；该历史端口/内存观测不是后续ready，依新适用区间在用前fresh核。VM22未占，NAS未用。
 
-11-06 02:43 UTC 本任只读核 VM23 机器身份匹配、PID1 为 systemd、canonical 文件和本次新根未出现、相关服务未安装且无 XUI 进程和目标监听。本地 Controller 目标端口当时可用。原件在 assigned `.local/hy2-udp-header-custom/pm3800-normal-resume/vm23-fresh.json`，实际运行前由本段单写者再核。VM22/NAS 本段无需。后继确需 NAS 中心部署时，仅 Docker UI/Controller、自建 test 对象最小权限、禁 privileged/等价扩权/宿主额外影响，用完回收。154 已过期。旧 #2222/#2218/accepted、树/refs/bundles/DB-key/input/expected/seals 与全部成功失败原件按原入口保全；#1403 与文档连接器原未 Submit 草稿保留，2224/2225 已闭合。
+11-06 02:43 UTC 派前及 02:58 UTC 交回后，本任只读核 VM23 机器身份匹配、PID1 为 systemd、canonical 文件和本次新根未出现、相关服务未安装且无 XUI 进程和目标监听。原件在 assigned `.local/hy2-udp-header-custom/pm3800-normal-resume/` 的 `vm23-fresh.json` 与 `vm23-return-3803.json`，后续实际运行前由届时单写者核对。VM22/NAS 本段未占用。后继确需 NAS 中心部署时，仅 Docker UI/Controller、自建 test 对象最小权限、禁 privileged/等价扩权/宿主额外影响，用完回收。154 已过期。旧 #2222/#2218/accepted、树/refs/bundles/DB-key/input/expected/seals 与全部成功失败原件按原入口保全；#1403 与文档连接器原未 Submit 草稿保留，2224/2225 已闭合。
 
-## W15-2226 正常链接续区间（SUP3800）
+## W15-2226 正常链接续区间（SUP3800，已到界）
 
 原 thread `01a1ac27-3ca2-7053-aba1-ec865ae188ae`、原 assigned/detached 和 Sol/high、never/full 保持。本段取版、授权、Alder-v2 私有保管及现场单写者以原 PM 指令和受限 RESOURCE 为准。W 只接本 Task 的精确已发布版本，回执本 Task 的来源版本和实际本地取版提交；`3dca9916` 原签署与失败事实按该提交保全。
 
@@ -184,4 +184,6 @@ PM→W交VM23后，PM只读观察/管理、不并发改canonical服务或输入�
 
 原 3794 的交接原因是派前只核 typed Document 而漏核 Client provider。11-06 本任在封存后首次实际执行，两独立新库使用原 Controller key loader、migrations 和 transactor。每组 main/ZIP 通过真实 `ClientCreator.CreateClient`，Y 经 `ClientUpdater.UpdateClient` 同事务 `UpdateTx` 成功。四次 Create、两次 UpdateTx 全部提交，重开读回核完整身份，Y 的 ID/stat/created_at 和 ZIP 原记录保持。原始退出码 0，封存与指定 v1/失败现场保全项复核相符。公开短包在 assigned `.local/hy2-udp-header-custom/pm3792-v2/provider-checkpoint.md`。
 
-SUP3800 已据首真实身份前置结果授权同一原 W 接续正常链。原 Task 与 VM23 顺序单写，W 返回首完整正常结果或首重要反证后由稳定 PM 核原始公开证据并报 SUP。PM 的 Rowan 独立终验及产品生命周期待后续区间。
+SUP3800 首反证 3803 已核。原 W 取版 `ab10c445`，实际新根的 typecheck、嵌入 SPA、四 Go 构建和固定 Core version 均退出 0；`fixture-init` 的原 `PutNodeQuota` 退出 2，外层 build 退出 1。真实库已有 credential/Node 各一行、Client/Binding/B 各两行，Node A 与 Task 零行。封存 `runtime_rule.policy.node_usage_mode=proxy` 超出真实 `NodeQuotaPolicy.Validate` 的三值 `max_in_out`、`sum_in_out`、`outbound_only`。本次实际运行 Alder，Rowan v2 的封存也有同一合同冲突。两组封存、v1、失败库和 sidecars、证书/key/日志均沿原路径保全。W `e3668279` 只记 Task 事实，最新 turn completed/error=null，完整队列为空，VM23 和 Task 已交回。公开读回与交接入口在 assigned `.local/hy2-udp-header-custom/pm3800-normal-resume/pm3803-handoff.md`。
+
+当前 PM 续派前核了材料解析、完整 oracle 配对和 Client 身份前置，漏核同一 `prepare init` 的实际 Node A quota provider 就推进依赖动作。本任据 DELIVERY 停新增并交同任务换任。下一可靠段须另行封存合法 Node A 测试输入及适用完整配对，在新隔离根/库通过原完整 `prepare init` 及必要读回，再据实安排唯一原 W 正常接续。正常 Save/重开/Compile/Push/Blob/Core/负控/Y/ZIP、PM Rowan 独立终验和产品生命周期待后续区间。
