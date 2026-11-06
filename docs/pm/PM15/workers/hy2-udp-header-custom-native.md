@@ -6,11 +6,11 @@
 
 完整目标是正常管理员配置 HY2 单 UDP header-custom→Save→同 DB/key 新 Controller/browser 全文回读→完整 Compile→显式 Push→Clients 同次原 Blob/ZIP→固定官方 Core 双向真实消费，以及 source/身份/资格边界、PM 不同输入亲验、唯一产品 PR/main、Worker/PM/资源闭环。[Issue2226](https://github.com/wcyws/xui/issues/2226)与同 authority 目录 `pm-assignment.md`、`capability-decision.md` 是指派来源。
 
-本任换绑/两组准备依据保持 SUP3804；SUP3811 已在原W首远端inventory反证到界，现场和控制已核交回。当前依据为 authority `manual-successor-20261106/sup3817-decision.md`、`pm3817-next-interval.json` 及指令 `sup3817-inventory-normal`。本任续任仅因刚亲核两无消费者观测、失败发生在写入前和完整保管链，可直接核精确小改并沿原W续首normal结果；另一个材料/现场依赖或可靠性下降即失效重判，不惯性累计修复。原 SUP3817 三字段如下；现已在 W3824/PM3826 首完整normal结果到界，后续独验及资源安排待SUP有限裁决。
+本任换绑/两组准备与首完整W normal的原版本来源保持。当前执行依据为 authority `manual-successor-20261106/sup3826-decision.md`、`pm3826-next-interval.json` 及指令 `sup3826-pm-independent-normal`。续任仅基于本任亲封Rowan并核完整prepare、刚核W正常结果及VM23已安装停止的控制变化；据此独立审精确候选和亲跑不同输入，无需重建历史。新资源/材料/合同依赖或可靠性下降即停依赖重判，不延至PR收口。当前三字段如下。
 
-- scope：同PM/原W在原normal-native.mjs材料路径仅移除无消费者的memory_max/memory_events两项cgroup观测，保留其余现场守卫；PM核精确候选版本及fresh资源/单写后原W用未改Alder-v3全新根完整build+run至首完整normal结果或首重要反证。
-- end_condition：原W首完整normal结果或首重要反证/unknown已安全交回原PM，PM核材料改动/实际原件与Task/VM控制后报SUP；SUP据实落实下一有限接续或依赖。不自动PM正常终验/最终review/PR/merge/accept。
-- review_triggers：所需改动超出两非必需观测或发现另一个材料/现场依赖、真实产品/输入预期反证、未知写入或单写者不清、返修扩大或上下文可靠性下降时先交回重判。
+- scope：同PM15-2226 Astra/medium对精确f10dbe52候选及全部实际材料独立审查，用本人预封Rowan-v3、全新独立根/DB-key亲跑完整正常链；优先只读核VM22原用途/单写者/保全及冷现场，确认无冲突后本PM唯一控制，不改VM23成功现场。
+- end_condition：PM独立完整normal首结果或首重要反证/精确资源依赖已公开报SUP，并交清候选审查结论、输入/原件/现场控制及剩余产品生命周期；SUP落实下一有限接续或依赖。本段不产品PR/merge/accept，原W保持不重跑。
+- review_triggers：候选/材料/spec或独立预期不符，VM22对象归属/在途/凭据来源不清或不适用现材料，需改输入/生产/材料、资源处置扩段、上下文可靠性下降时先交回，不沿旧成功无限推进。
 
 原 W 的候选提交至 `3dca9916`，首次正常初始化被 PM v1 首尾空白认证阻断，停在真实 Client Create。W 已于 3790/3793 交回 VM23 和 Task，SUP3800 接续前核原 W 最新 turn 自然 completed/error=null、队列为空。原派前“完整前置已通过”的错误原文保留在不可变 `c0e9982d`/`29285786`、原请求及 3792 报告，当前结论以真实前置为准。原 3794 包保全取 assigned `.local/pm15-2226-first-freeze/pm3792-handoff.md`；本任直接接续包为 `pm3800-normal-resume/pm3803-handoff.md` 完整补充。
 
@@ -233,3 +233,10 @@ PM 发布 `268fe42b`、W仅取Task至 `e2e3d783`；精确材料候选 `f10dbe529
 实际reserve/SFTP/bootstrap及cleanup均已执行；两服务stop0、七Core和三Controller退出0，SSH公钥metadata保持。W首收尾严格bind短暂未回收，后置检查及PM04:01 UTC fresh无reuse bind均通过，marker已消失、无本机或远端运行进程。原W最新 `01a1aefc` completed/error=null、完整queue空，Task/VM23已交回稳定PM，无在途/unknown。VM23此刻canonical CLI/Agent/Core/config/state/units及 `/opt/xui-pm15-2226-sup3817-alder-v3` 保留，服务loaded/inactive/MainPID0；不再cold，后续须fresh owner及对象处置，不能盲删原件或直套cold runner。
 
 直接公开包为PM assigned `.local/hy2-udp-header-custom/pm3817-normal/checkpoint-3824.md`、`pm-result-readback-3824.json`、`control-return-3824.json`，W原件取其 `checkpoint-alder-v3-3817.md` 指定新根。所有旧失败/prepare/success根、DB/WAL/SHM/key/certs、seals/logs、树/refs/bundles保全，Rowan仍私有。首完整结果已报稳定SUP decision3826。PM核W原件不等于PM不同输入亲验；下一仅建议独立Rowan normal及fresh资源安排，由SUP明确决定，不自行操作VM22或处置VM23。本段未做PM正常终验/最终产品review/PR/merge/accept，能力未delivered。
+
+
+## SUP3826 PM独立审查与Rowan亲验当前段
+
+本人完整审精确 `f10dbe5298a40003902791abb65d78321493fe28` 的产品/spec/公共行为测试/四材料及实际provider-consumer，不取W未提交差异、不代W改产品。未改Rowan-v3独立三native与X/Y完整14字段literal、载荷及该组key，在本人全新源码/依赖/normal根/DB完整build+run；只解析原声明path/cert/pin。原W保持不重跑，VM23成功canonical和原件不动。
+
+SUP已协调VM22供本段，最大权限无需重复申请，但先仅只读核现有本项目受限资源profile的合法管理入口、实际用途/owner/保管及机器/SSH/systemd/canonical/units/process/listeners/端口/资源。只有无冲突、符合既有cold材料且新根未占，才本人唯一控制；已安装/未知对象或凭据来源不清即精确依赖，不能盲删/重装/改材料规避。首独验完整结果或首反证/资源依赖报SUP并交清控制/原件；本段不产品PR/merge/accept或最终资源回收。

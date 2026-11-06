@@ -6,6 +6,6 @@
 
 完整目标保留正常 FinalMask Save→同 DB/key 新 Controller/browser→完整 Compile→显式 Push→Clients 原 Blob/Core/source/ZIP、PM 不同输入亲验和唯一产品 PR/main/Role/资源收口。Core-only 不计产品交付；有效旧合同及 accepted 证明按版本复用。
 
-两组 v2 身份成功、非法Node A失败、v3完整本地准备成功及首remote inventory失败的原件均按Task入口保全。SUP3817仅收敛两无消费者诊断观测，PM核f10dbe52精确差异后，fresh交权原W用未改Alder-v3新根完成首次完整normal。PM已核X/Y完整Save/重开/Compile、一次Push、原Blob/Core双向、有限负控恢复/Y-source资格和原两ClientZIP，以及实际cleanup和控制交回，首结果报SUP3826。VM23现已安装但停止、保全canonical及成功根，不能再套cold前置。本段已到界，下一PM Rowan独立正常验证及资源安排待SUP有限裁决；不自动最终review/PR/merge/accept，不重派已完成原W normal。 [DELIVERY](../../core/DELIVERY.md#role-的防漂移与交接)
+两组 v2 身份成功、非法Node A失败、v3完整本地准备成功及首remote inventory失败的原件均按Task入口保全。SUP3817仅收敛两无消费者诊断观测，PM核f10dbe52精确差异后，fresh交权原W用未改Alder-v3新根完成首次完整normal。PM已核X/Y完整Save/重开/Compile、一次Push、原Blob/Core双向、有限负控恢复/Y-source资格和原两ClientZIP，以及实际cleanup和控制交回，首结果报SUP3826。VM23现已安装但停止、保全canonical及成功根，不能再套cold前置。该段已到界，SUP3826现明确授权PM精确候选独审和Rowan完整normal亲验，先只读核VM22实际owner/凭据来源/冷现场，无冲突才本PM唯一控制；资源不适用即交依赖，不改VM23。首结果/反证到界，不产品PR/merge/accept，不重派已完成原W normal。 [DELIVERY](../../core/DELIVERY.md#role-的防漂移与交接)
 
 历史 PM15 计划和旧任原文完整保留在 [基线 PLAN](https://github.com/wcyws/xui/blob/0e390dc9e2ea5d529d919fdbfead40383f452f22/docs/pm/PM15/PLAN.md)。当前领域合同和能力入口见 [README](README.md)，不恢复旧任务的 Worker、停派或资源许可。
