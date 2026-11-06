@@ -1,11 +1,9 @@
 # PM15 当前能力与接续
 
-唯一当前能力为 [#2222 VLESS 单 TCP header-custom 原生导出与真实消费](workers/vless-tcp-header-custom-native.md)，由 PM15-2222 integrating，稳定 parent=SUPERVISOR。完整合同、当前区间及所有支持边界只在该任务；产品/Role 实时事实取原 Issue 与消息箱。
+唯一当前能力为 [#2226 HY2 单 UDP header-custom 原生导出与真实消费](workers/hy2-udp-header-custom-native.md)，integrating PM15-2226，直属稳定SUP `01a1af50-f403-7e60-b7b5-31555fbb8513`，原PM/W及唯一分支保持。当前SUP3846三字段、续任依据与结束条件取[原Task](workers/hy2-udp-header-custom-native.md#当前结果职责与区间)，不从旧截止/历史停派推权限。
 
-完整首冻结81b9e08a、SUP3734/3738/3748和当前SUP3762保持。原唯一未accepted W15已完成有限材料修正；当前PM3762完整审必要原交付、自身一次调用输入配对后，以5a680077自构建在独立新场完成Ilex首轮WS/TLS正常链，原expected/业务值/payload保持。原pm3762-execution-interval已到首轮结果，稳定SUP已明确pm3772-next-interval作为当前唯一收口段：完成同唯一产品PR的必要current/catalog/API/Reference同步、最终review/merge/main及原W/资源收口，完整目标合格后向SUP delivered；不新增能力或重复正常矩阵。
+已完成固定f10dbe52产品/spec/provider/四材料独审和focused0、W Alder及PM不同预封Rowan完整normal；产品八文件以c06d4379精确集成，必要current/Reference/API/catalog同轮对齐，535 Functions/永久owner/实际调用边保持。证明边界、失败与原始退出、全部原件直接索引在Task，不用产品输出造oracle，不重复旧accepted矩阵。
 
-完整目标保持：唯一Worker交实现/接线/可运行材料 → PM以原不同输入亲跑正常Save/重开/Compile/Push/原Blob/Core/两方向错误及恢复/source/ZIP → 按当前明确区间以同唯一产品PR完成必要文档、review/merge/main及Worker/资源收口 → 完整目标合格后delivered，由SUP管理PM验收归档。当前区间只到本单能力完整收口或真实无法按原合同收口的依赖；不跨下一能力，不等普通ack或新增审批。
+本段完成原能力最终review、唯一PR/merge-main、原W验收归档及资源停止/原件保管交清，再向SUP交完整终包；首实质冲突或可靠性下降即交回。实际终态取原Issue/Task终包，不预写merge/accept。PM自身收口由SUP负责，不接下一能力，不重跑normal。
 
-本任到界或上下文承压时按 [DELIVERY](../../core/DELIVERY.md#role-的防漂移与交接)作具体续任或同任务交回；旧结论按版本和证明范围复用，不重做 accepted 能力。#1403 未Submit、本地#2218材料/refs及全部原输入/密钥保全保持。NAS已按用户最新四轮纠正回收四自建容器及已核专属附件；后续资源只按USER_REQUIREMENTS的NAS有限/VM最大授权和最小权限，不恢复旧容器/永久保留指令。
-
-历史 PM15 计划和旧任原文完整保留在 [基线 PLAN](https://github.com/wcyws/xui/blob/0e390dc9e2ea5d529d919fdbfead40383f452f22/docs/pm/PM15/PLAN.md)。当前领域合同和能力入口见 [README](README.md)，不恢复旧任务的 Worker、停派或资源许可。
+VM23/Task本段仍PM唯一执行writer，最终交回后由稳定SUP持续保管协调，下一writer须明确授权并fresh；Alder停止canonical恢复、Rowan完整canonical归档迁存，两成功根和3834失败/坏deps、全部DB-key/sidecars/seals/trees/refs/bundles保持。VM22活动旧服务、NAS/154本段不动。历史阶段原文保留在[e61455d1 Task](https://github.com/wcyws/xui/blob/e61455d1b9ccdfc73de7f765b7cc3455001d018d/docs/pm/PM15/workers/hy2-udp-header-custom-native.md)，旧领域计划取[原基线PLAN](https://github.com/wcyws/xui/blob/0e390dc9e2ea5d529d919fdbfead40383f452f22/docs/pm/PM15/PLAN.md)。领域入口见[README](README.md)。

@@ -76,6 +76,10 @@ reference_projects/<owner>__<repository>/
 
 每个 PM README 已进一步写明“哪些功能看哪个项目、参考什么、明确不采用什么”。
 
+### HY2 单 UDP header-custom #2226
+
+[本题](../pm/PM15/workers/hy2-udp-header-custom-native.md)复用首冻结固定Core `5ca6f4b7` 的UDPItem/HeaderCustomUDP.Build、完整udp/evaluator/state/config、range与真实Hysteria包裹入口阅读及指定fresh `a52db8f6` 定向比较；3x-ui `2730e4d0`/`83ea59fb` 的streamData/tlsData/genHy只作完整native层次对照，不复制GPL代码。采用mode/两单数组/七字段及共享类型/长度/纯uint64事实，保MPL精确来源；metadata matcher反证、standalone透传、采用排除与两个独立normal证明取[PM15记录](../pm/PM15/REFERENCE_NOTES.md#hy2-单-udp-header-custom-2226)。不移动共享pin，不称整个latest同义。
+
 ### VLESS单TCP header-custom #2222
 
 [本题](../pm/PM15/workers/vless-tcp-header-custom-native.md)定向读固定Core `5ca6f4b7` 的FinalMask Build/CustomTransform/参数验证、header/custom完整config/tcp/evaluator/state与metadata/错误测试、TCP manager/dial/listen及相关transport消费，比较指定fresh `a52db8f6`；3x-ui固定 `2730e4d0` /指定fresh `83ea59fb` 的streamData/genVless及直接TLS/REALITY单元用于完整native结构对照。生产直接复用XUI四个private helper/encoder，必要Core适配仅类型/长度/纯uint64事实并保MPL精确来源，不引Core依赖或GPL代码。metadata/NAT反证、采用/排除、Worker RAW/TLS与PM独立Ilex WS/TLS的精确证明范围见Task及PM15 Reference Notes，不改共享pin或把定向比较冒整个latest源码相同。

@@ -1,6 +1,8 @@
 package export_test
 
 import (
+	"archive/zip"
+	"bytes"
 	"context"
 	"crypto/ecdh"
 	"encoding/base64"
@@ -26,6 +28,7 @@ import (
 	"github.com/wcyws/xui/internal/xraymodel/ir"
 	"github.com/wcyws/xui/internal/xraymodel/security"
 	"github.com/wcyws/xui/internal/xraymodel/transport"
+	"io"
 	"net/url"
 	"path/filepath"
 	"reflect"
@@ -494,6 +497,123 @@ func TestStaticExportRealProvidersSourcesLimitsAndReadOnly(t *testing.T) {
 	}
 	_, err = db.Exec(`PRAGMA query_only=OFF`)
 	must(err)
+	// HY2 UDP header-custom keeps the real immutable source and current gates.
+	obs.err = errors.New("optional observation offline")
+	_, err = clients.NewClientCreator(cr).CreateClient(ctx, clients.GlobalClient{ID: "udp-second", Name: "UDP ZIP", Email: "udp-second@xui.test", VLESSUUID: "44444444-4444-4444-8444-444444444444", HY2Auth: "zip:%41+ 雨", XrayUserStatIdentity: "udp-second-stat"})
+	must(err)
+	_, err = clients.NewClientAssigner(cr).AssignClientToNode(ctx, clients.NodeClientBinding{NodeID: "node", ClientID: "udp-second", InboundIDs: []string{"h"}, Enabled: true})
+	must(err)
+	_, err = pr.PutClientPolicy(ctx, traffic.GlobalClientPolicy{ClientID: "udp-second", QuotaBytes: 100, Enabled: true})
+	must(err)
+	udpX := `{"udp":[{"type":"header-custom","settings":{"mode":"prefix","client":[{"transform":{"op":"le64","args":[{"u64":18446744073709551615}]}}],"server":[{"type":"str","packet":"UDP-X"}]}}]}`
+	udpY := `{"udp":[{"type":"header-custom","settings":{"mode":"standalone","client":[{"packet":null}],"server":[{"type":"str","packet":"UDP-Y"}]}}]}`
+	_, err = clients.NewClientUpdater(tx, cr).UpdateClient(ctx, "client", clients.ClientPatch{HY2Auth: str("UDP-X:%41+ 雪")})
+	must(err)
+	ins[1].AdvertisedAddress, ins[1].Security.TLS.ServerName = "udp-x.test", "udp-x-sni.test"
+	must(json.Unmarshal([]byte(udpX), &ins[1].FinalMask))
+	_, err = drafts.NewPatchService(dr).PatchDraft(ctx, "node", drafts.Patch{Inbounds: &ins})
+	must(err)
+	udpFrozen, err := preview.CompileFrozen(ctx, "node")
+	must(err)
+	udpRev, err := drafts.NewRevisionService(dr).CreateRevision(ctx, udpFrozen)
+	must(err)
+	must(dr.SetAppliedRevision(ctx, "node", udpRev.RevisionID))
+	_, err = clients.NewClientUpdater(tx, cr).UpdateClient(ctx, "client", clients.ClientPatch{HY2Auth: str("UDP-Y:%41+ 花")})
+	must(err)
+	ins[1].AdvertisedAddress, ins[1].Security.TLS.ServerName = "udp-y.test", "udp-y-sni.test"
+	must(json.Unmarshal([]byte(udpY), &ins[1].FinalMask))
+	_, err = drafts.NewPatchService(dr).PatchDraft(ctx, "node", drafts.Patch{Inbounds: &ins})
+	must(err)
+	req.Selection = []ex.Selection{{NodeID: "node", InboundID: "h", EndpointSource: "hostname_binding", Advertised: ex.Advertised{Port: 33712}}}
+	_, err = db.Exec(`PRAGMA query_only=ON`)
+	must(err)
+	for _, source := range []string{"applied", "saved_draft"} {
+		req.Source = source
+		got := evaluate()
+		if got.Artifact == nil || got.Rows[0].URI != nil || got.Rows[0].Status != "exportable" || !hasReason(got.Rows[0], "standard_uri_unavailable") || got.Rows[0].Source.Unapplied != (source == "saved_draft") {
+			t.Fatal(got)
+		}
+		wantHost, wantSNI, wantAuth, wantMask := "udp-x.test", "udp-x-sni.test", "UDP-X:%41+ 雪", udpX
+		if source == "saved_draft" {
+			wantHost, wantSNI, wantAuth, wantMask = "udp-y.test", "udp-y-sni.test", "UDP-Y:%41+ 花", udpY
+		} else if *got.Rows[0].Source.RevisionID != udpRev.RevisionID || !*got.Rows[0].Identity.ChangedSinceSource {
+			t.Fatal(got)
+		}
+		var config struct {
+			Outbounds []struct {
+				Settings struct{ Address string }
+				Stream   struct {
+					HY   struct{ Auth string }       `json:"hysteriaSettings"`
+					TLS  struct{ ServerName string } `json:"tlsSettings"`
+					Mask json.RawMessage             `json:"finalmask"`
+				} `json:"streamSettings"`
+			}
+		}
+		must(json.Unmarshal([]byte(got.Artifact.Content), &config))
+		if config.Outbounds[0].Settings.Address != wantHost || config.Outbounds[0].Stream.TLS.ServerName != wantSNI || config.Outbounds[0].Stream.HY.Auth != wantAuth {
+			t.Fatal(got)
+		}
+		var actual, expected any
+		decode := func(raw string, target *any) {
+			d := json.NewDecoder(strings.NewReader(raw))
+			d.UseNumber()
+			must(d.Decode(target))
+		}
+		decode(string(config.Outbounds[0].Stream.Mask), &actual)
+		decode(wantMask, &expected)
+		if !reflect.DeepEqual(actual, expected) {
+			t.Fatal(got.Artifact.Content)
+		}
+	}
+	req.Source = "applied"
+	secondReq := req
+	secondReq.ClientID = "udp-second"
+	batch, err := service.ExportAllClients(ctx, ex.ExportAllClientsRequest{Clients: []ex.ExportRequest{req, secondReq}})
+	must(err)
+	if batch.Artifact == nil || len(batch.Clients) != 2 || batch.Clients[0].Result.Rows[0].URI != nil || batch.Clients[1].Result.Rows[0].URI != nil {
+		t.Fatal(batch)
+	}
+	zipBytes, err := base64.StdEncoding.DecodeString(batch.Artifact.Content)
+	must(err)
+	zr, err := zip.NewReader(bytes.NewReader(zipBytes), int64(len(zipBytes)))
+	must(err)
+	for i, f := range zr.File {
+		reader, err := f.Open()
+		must(err)
+		body, err := io.ReadAll(reader)
+		must(err)
+		must(reader.Close())
+		if string(body) != batch.Clients[i].Result.Artifact.Content {
+			t.Fatal("ZIP changed original native file")
+		}
+	}
+	secondReq.Format = "raw"
+	mixed, err := service.ExportAllClients(ctx, ex.ExportAllClientsRequest{Clients: []ex.ExportRequest{req, secondReq}})
+	must(err)
+	if mixed.Artifact != nil || mixed.Clients[0].Result.Artifact == nil || mixed.Clients[1].Result.Artifact != nil {
+		t.Fatal(mixed)
+	}
+	_, err = db.Exec(`PRAGMA query_only=OFF`)
+	must(err)
+	binding.Enabled = false
+	_, err = clients.NewClientAssigner(cr).AssignClientToNode(ctx, binding)
+	must(err)
+	if got := evaluate(); got.Artifact != nil || got.Rows[0].Status != "blocked" || !hasReason(got.Rows[0], "binding_disabled") {
+		t.Fatal(got)
+	}
+	binding.Enabled = true
+	_, err = clients.NewClientAssigner(cr).AssignClientToNode(ctx, binding)
+	must(err)
+	policy.Enabled = false
+	_, err = pr.PutClientPolicy(ctx, policy)
+	must(err)
+	if got := evaluate(); got.Artifact != nil || got.Rows[0].Status != "blocked" || !hasReason(got.Rows[0], "center_client_disabled") {
+		t.Fatal(got)
+	}
+	policy.Enabled = true
+	_, err = pr.PutClientPolicy(ctx, policy)
+	must(err)
+
 	for _, maskType := range []string{"sudoku", "header-custom"} {
 		obs.err = errors.New("optional observation offline")
 		limits.Decisions[2].Allowed = true

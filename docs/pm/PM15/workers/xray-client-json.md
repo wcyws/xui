@@ -1,6 +1,10 @@
 # 单连接 Xray 客户端 JSON #1984
 
-## 当前 native 表达 #2222
+## 当前 native 表达 #2226
+
+[HY2单UDP header-custom](hy2-udp-header-custom-native.md)保同次历史auth、显式endpoint/TLS与完整原finalmask.udp数组/settings，单SOCKS/唯一hysteria proxy、两空格UTF8/末LF不变。空/prefix/standalone、client/server单数组及七字段/17表达按固定Core类型/长度/纯uint64事实校验，保null/顺序/原数字；client capture长度可供server fallback。实际选中metadata递归拒绝，不模拟动态bytes或放宽有效TCP/QUIC、多UDP、原TLS/h3/version守卫。合法且原资格允许才URI-null/artifact；raw/Base64或mixed缺项保持null。完整值和W Alder/PM Rowan原Blob、同次ZIP第二原文件真实消费证明取Task，非公网信任或强制header认证证明。
+
+## 已有 native 表达 #2222
 
 [VLESS单TCP header-custom](vless-tcp-header-custom-native.md)复用同次PreparedEndpoint、原VLESS公开参数和四个private helper/encoder，成品保完整authored mask及全部业务值，单SOCKS/唯一proxy和source/身份/当前资格均保持。单TCP、既有RAW/WS/gRPC/非H3 XHTTP及原security/flow守卫不变；UDP/QUIC/multiple mask、clients/servers递归端点metadata等按Task精准unsupported，errors-only合法metadata仍保留。原八字段/17表达只作类型、长度与纯uint64静态事实校验，不新增Core解释器或动态bytes来源。
 
@@ -180,7 +184,7 @@
 | HY2 GECKO：同次私有 PreparedEndpoint 的历史 final member、显式endpoint/TLS和finalmask单UDP Salamander | 同层settings.version/address/port、hysteriaSettings.version/auth和原TLS；finalmask.udp保完整password与合法正packetSize整数/数字或范围字符串原值。范围按固定Core实际min/max解释，输出不改原字符串；不经标准URI。完整范围及最小正常链只取[#2208](hy2-gecko-native.md)。 |
 | HY2 Sudoku：同次 final/member、显式 endpoint/TLS 与单 UDP Sudoku | 原 HY2 version=2/address/port、auth/TLS 和 `finalmask.udp`；保十字段、canonical/alias、缺省/null、有效 ASCII/custom pattern 及 uint32 padding 原值。native URI=null；raw/Base64 不支持。完整字段及正常产品证明取 [#2211](hy2-sudoku-native.md)。 |
 
-native覆盖当前原标准URI支持的VLESS/HY2、[#2208](hy2-gecko-native.md)冻结的单UDP Salamander有效正packetSize GECKO，以及[#2211](hy2-sudoku-native.md)的同级单UDP Sudoku。Sudoku保原十字段/alias/null/未规范化有效ASCII/custom pattern/uint32 padding；只校验固定Core实际输入和生效值，完整raw settings写入原HY2/TLS层次，URI=null/raw-Base64 unsupported/null不变。Worker Acer与PM派前封存不同Willow已分别完成原FinalMask控件Save、同DB/key重开Compile、显式Push applied、正常Clients原Blob、固定Core26.7.28双向/仅错PSK/未改Blob恢复及Y/source/ZIP边界；原runner/外层退出及旧unknown准确分列，完整证据取#2211。GECKO格式可完整表达且原资格允许时row status=exportable、uri=null、保全部来源/身份/限制诊断并说明标准URI不可用；标准URI不因此放宽。源/当前Binding/B/A/runtime已知blocked仍blocked/null；本native格式不可表达仍精确unsupported/null。不得先清F04的unsupported或任意业务blocked理由再造文件，不以config-test成功代替来源语义。#1984原独立证明仍只证明当时VLESS/标准HY2；GECKO正常产品集成和PM派前不同Bamboo新p1本人亲验已通过，完整Source/Push/原Blob/Core双向载荷、负控恢复与准确限制取#2208，不冒旧marker为新增能力通过。
+native另含上文#2214单TCP Sudoku、#2222单TCP与#2226单UDP header-custom；既有范围覆盖原标准URI支持的VLESS/HY2、[#2208](hy2-gecko-native.md)冻结的单UDP Salamander有效正packetSize GECKO，以及[#2211](hy2-sudoku-native.md)的同级单UDP Sudoku。Sudoku保原十字段/alias/null/未规范化有效ASCII/custom pattern/uint32 padding；只校验固定Core实际输入和生效值，完整raw settings写入原HY2/TLS层次，URI=null/raw-Base64 unsupported/null不变。Worker Acer与PM派前封存不同Willow已分别完成原FinalMask控件Save、同DB/key重开Compile、显式Push applied、正常Clients原Blob、固定Core26.7.28双向/仅错PSK/未改Blob恢复及Y/source/ZIP边界；原runner/外层退出及旧unknown准确分列，完整证据取#2211。GECKO格式可完整表达且原资格允许时row status=exportable、uri=null、保全部来源/身份/限制诊断并说明标准URI不可用；标准URI不因此放宽。源/当前Binding/B/A/runtime已知blocked仍blocked/null；本native格式不可表达仍精确unsupported/null。不得先清F04的unsupported或任意业务blocked理由再造文件，不以config-test成功代替来源语义。#1984原独立证明仍只证明当时VLESS/标准HY2；GECKO正常产品集成和PM派前不同Bamboo新p1本人亲验已通过，完整Source/Push/原Blob/Core双向载荷、负控恢复与准确限制取#2208，不冒旧marker为新增能力通过。
 
 ## 固定 Reference 与信任边界
 

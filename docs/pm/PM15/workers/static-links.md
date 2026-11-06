@@ -1,6 +1,10 @@
 # 静态链接共享合同与两P0 raw原证明 — #1978/#1982/#1984/#1986/#2171/#2204
 
-## 当前 native 扩展 #2222：VLESS 单 TCP header-custom
+## 当前 native 扩展 #2226：HY2 单 UDP header-custom
+
+[#2226](hy2-udp-header-custom-native.md)从同次PreparedEndpoint/final/member和同Frozen端点直接构建完整native，保原HY2两version/TLS/h3与当前Binding/B/A/runtime。单UDP的mode（空/prefix/standalone）、client/server单数组、七字段/17表达、null/presence/精确uint64保持；实际选中递归metadata因UDP matcher无地址context而精准unsupported，未选择的null/空metadata不误拒。原URI不放宽：native成功URI=null及standard_uri_unavailable，raw/Base64 artifact=null，mixed整ZIP=null。W Alder与PM不同Rowan完整正常Save/重开/Compile/Push/原Blob/Core/有限负控恢复/source/ZIP分别通过；standalone非强制header认证，精确证明取Task。
+
+## 已有 native 扩展 #2222：VLESS 单 TCP header-custom
 
 [#2222](vless-tcp-header-custom-native.md)沿同一PreparedEndpoint/final/member及同Frozen端点输出完整native，成功URI=null；raw/Base64仍unsupported/artifact=null，当前Binding/B/A/runtime及历史认证保持。保原完整mask、三数组、八TCPItem字段与17表达结构；仅做固定Core来源的类型/长度和纯uint64事实校验，不模拟动态字节。clients/servers递归端点metadata精准unsupported，errors-only合法metadata保持；完整范围与Worker RAW/TLS、PM独立WS/TLS正常Save/重开/Compile/显式Push/原Blob/Core/两向负控恢复/source/ZIP证据取Task，不声明全transport运行。
 
