@@ -150,10 +150,21 @@ Worker 原件根为其 assigned `.local/command-presets/`，总索引 `remote-ch
 - PM 交叉核原 GET、SSE、正常 Tasks DOM 与 SQLite 中同一九字段 Task 和六条日志，SQLite `success`、HTTP `succeeded` 分列。退出 0、`output_complete=true`，stdout 与无末 LF 的 stderr 均等于预封字节。同 DB/key 新 Controller/Chromium 回读库和原 Task，精确删除另一条已存记录后，已载入文本及 Task 保留。再开前后的标记字节各为同一行，命令 POST 与 Task 总量各为 1。PM 只读核保全的 SQLite 原件，汇总 `.local/command-presets/pm-remote-evidence-eb10dddf.json`。
 - Worker 三个 Controller 均退出。先保存标记后只清准确文件和自有空目录，`vm22-worker-release.json` 明确释放写入权。PM 在其后用原 pin/key 严格只读复核，前后原件逐字节相同，boot、三服务/PID、unit、SSH 材料、监听和 Agent socket 保持，`/tmp/xui-pm13-2235-worker-larch` 确认空缺。PM 原始前/后态 `.local/command-presets/{vm22-before-worker.txt,vm22-pm-after-worker.txt}` 同 SHA256 `0788f71ef91341b26655f473f7d5c8121ac9fd7f3e1d7402ac3d59d4cdf14250`。PM 以 writer=null 交 SUP，交接取 `.local/command-presets/vm22-writer.json`。
 
-### 当前 PM 独立亲验与收口区间
+### PM 独立亲验与收口区间
 
 - **范围**。保持原 PM/Worker、唯一分支与 Issue。PM 亲读固定 `eb10dddf` 实现、spec 和证明源，用自己新 build/DB-key/browser 与封存 Maple 独立亲跑 Save、Update、同库重开、原值载入和同值失效、编辑/Cancel 零 POST、一次 Confirm/202/Task/认证 SSH 双流和 exit、单次效果、原 Tasks、精确删除和同库再开。随交 runner 的 `other`、`remote` 由封存 `other_record`、`remote_directory`、`expected` 字段逐值映射，保原封和输入对照。PM 单写 VM22 的唯一 Maple 临时路径，先后严查原 pin、服务、路径与保全，退出后以 writer=null 交 SUP。Worker 只在 PM 另明确顺序交权时可以写 VM。
 - **结束条件**。PM 独验合格后在唯一分支集成固定产品，按授权原位更新 current/catalog，完成唯一 PR 固定头审查、实际合并/main、Issue/tracking，以及原 Worker 完整 delivered 后的验收和精确归档。核实际 head、工作树用途、证据和资源保全，PM assigned 保留待 SUP 核完整交付。PM 独验 checkpoint 用于纠偏，继续已授权收口。按实际结果整体 delivered，单列尚在办理的机械尾项。
 - **提前反思信号**。独验反证、unknown、需改封存业务值或期待、关键裁决或删除、授权/writer/路径冲突、材料或返修增长、新输入或上下文可靠性下降。保原请求与结果，不盲重放。原 Worker 如需随交或返修，从原线程先取确切当前文档。若不能可靠承担，沿原任务交回。
 
 同一 PM 可直接消费已核产品接点、Larch 原件、VM22 前后态以及独立 Maple 期待，在下一次写入前核准确目标并比较实际差异。固定头、来源、单写归还和已验/未验边界均可复核。续任止于同一能力亲验及收口。
+
+### PM 独立亲验结果
+
+PM 在自己 assigned 的私有构建目录从 clean detached `eb10dddf27d9976da0e6bc9ebc87912cdbb7c21b` 运行原 `web/build-production.sh`，明确指定该构建目录的 `GIT_DIR` 与 `GIT_WORK_TREE`。正常 build exit 0，实读二进制 VCS revision 相同、`modified=false`，SHA256 `7c3b84a1c69238cae847f14cebd2391f51aebb4d7a0d057bd69a10d2e8d60a37`。PM 用自己的 Playwright/新 Chromium、全新 DB 和 key 运行一次正常生产证明，运行记录和原始 SQLite/HTTP/DOM/SSE/标记在 assigned `.local/command-presets/maple-production-eb10dddf/`。
+
+- 预封 Maple SHA256 保持 `95cbdbc0b77111bb05d718834d8b55e6a98c5220df8043b55a36f4a572a9907a`。运行映射逐字段同值，`maple-input-map.json` 记录源和目标，映射输入 SHA256 `8ac545750e82607cf2ad83ead7ec7becca41becbebdb416c5f659a976875e139`。此次名称、命令、Node、预期双流和效果均独立于 Larch。
+- 正常页面无 Node 时 Save 201、完整 Update 200，保持 id 和 created_at。两个准确不同名称、带引号/UTF-8/多行/无末 LF 的值从同库的新 Controller/Chromium 回读。显式 Load 与同值失效、执行框编辑和 Cancel 均实证，Cancel 前后命令 POST 和标记皆零。原确认发一次 POST，HTTP 202 返回同 Node `5dfa4e511fd930255c7a3a3c6329ecc8` 与原 Task `9c5f1e5bba02659fc59b563c4a9aaaf5`，request ID `376b7281c8c76ef938e15349d4b114e3`。
+- 原 SSH 认证和持久 Node trust 与已钉住主机指纹吻合。真实 exit 0、stdout 和无末 LF 的 stderr 分别与封存字节全等，`output_complete=true`。SQLite `success`，原 HTTP/SSE/Tasks `succeeded`，同一 Task 与六条日志逐项相合。同 DB/key 再开新 Controller 和 Chromium 回看，原 Task、一次标记与两流保留。精确删除另一库记录保已复制副本和原 Task。新库 28 项/最高 3015，随后两次启动零新增，实测 route_count=103。
+- 三个 PM Controller PID 2987115、2987932、2989507 已退出。只清理本次标记与空目录。PM 以原专用 key 和固定 pin 只读前后检，`vm22-maple-before.txt` 与 `vm22-maple-after.txt` 的 SHA256 同为 `315d098f357ce8606db8bcb49ffa66d427254e4d8a3ef532b11566ce21ef0273`，覆盖 boot、服务/PID、SSH 材料、监听和 Agent socket，Maple 与 Larch 路径均空缺。VM22 以 writer=null 交 SUP，取 `vm22-maple-writer.json`。PM 实查摘要为 `pm-maple-evidence.json`，Worker 证据和原失败均另按固定版本保留。
+
+PM 审查了完整原 provider/consumer、产品 diff 和随交脚本后亲跑上述生产链。指定 #2235 的唯一产品 PR 按与该已验源码无差异的 fixed head 收口。真实 merge/main、Issue/tracking、原 Worker 完整交付/验收/归档及必要保全取原 Issue 和 role-mailbox 最终结果。
