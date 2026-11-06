@@ -1,8 +1,8 @@
 # 每 Node 管理健康与逐入口真实代理检查 #2056
 
-## 同一导出输入扩展 #2226
+## HY2 UDP mask 的原导出输入
 
-[HY2单UDP header-custom](../../PM15/workers/hy2-udp-header-custom-native.md)由原F09/F06返回同次完整native artifact，URI-null不阻止既有消费者；原source/历史认证/current资格/显式端点及客户端依赖不变。GET/选择/十分钟调度未改，本题正常Blob/Core与ZIP证明不冒新增监测执行。
+原 F09/F06 为既有执行器返回完整 applied native artifact，URI 可为 null。HY2 单 UDP header-custom 和有序组合均沿这个入口消费原文件，source、历史认证、当前资格及显式端点取同次结果。产品证据覆盖 Clients Blob 和 ZIP 的固定 Core 消费，GET、选择及调度按下文的监测合同。[单项 #2226](../../PM15/workers/hy2-udp-header-custom-native.md) · [组合 #2228](../../PM15/workers/hy2-udp-mask-chain-native.md)
 
 ## 同一导出输入扩展 #2222
 

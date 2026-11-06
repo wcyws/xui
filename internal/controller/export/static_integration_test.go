@@ -614,6 +614,57 @@ func TestStaticExportRealProvidersSourcesLimitsAndReadOnly(t *testing.T) {
 	_, err = pr.PutClientPolicy(ctx, policy)
 	must(err)
 
+	chain := `{"udp":[
+		{"type":"salamander","settings":{"password":" 枫 repeated ","packetSize":0}},
+		{"type":"header-custom","settings":{"mode":"standalone","client":[{"type":"str","packet":"first?"}],"server":[{"type":"str","packet":"first!"}]}},
+		{"type":"header-custom","settings":{"mode":"standalone","client":[{"type":"str","packet":"other?"}],"server":[{"transform":{"op":"le64","args":[{"u64":18446744073709551614}]}}]}},
+		{"type":"salamander","settings":{"password":" 枫 repeated ","packetSize":0}},
+		{"type":"sudoku","settings":{"customTable":null,"custom_table":"PPXXVVVV","padding_min":4294967295}}
+	]}`
+	must(json.Unmarshal([]byte(chain), &ins[1].FinalMask))
+	_, err = drafts.NewPatchService(dr).PatchDraft(ctx, "node", drafts.Patch{Inbounds: &ins})
+	must(err)
+	req.Source = "saved_draft"
+	got := evaluate()
+	if got.Artifact == nil || got.Rows[0].Status != "exportable" || got.Rows[0].URI != nil || !hasReason(got.Rows[0], "standard_uri_unavailable") {
+		t.Fatal("expected full native chain", got)
+	}
+	var config struct {
+		Outbounds []struct {
+			Stream struct {
+				Mask json.RawMessage `json:"finalmask"`
+			} `json:"streamSettings"`
+		}
+	}
+	must(json.Unmarshal([]byte(got.Artifact.Content), &config))
+	var actualChain, expectedChain any
+	actualDecoder := json.NewDecoder(bytes.NewReader(config.Outbounds[0].Stream.Mask))
+	actualDecoder.UseNumber()
+	must(actualDecoder.Decode(&actualChain))
+	expectedDecoder := json.NewDecoder(strings.NewReader(chain))
+	expectedDecoder.UseNumber()
+	must(expectedDecoder.Decode(&expectedChain))
+	if !reflect.DeepEqual(actualChain, expectedChain) {
+		t.Fatal("native chain changed member order or values", got.Artifact.Content)
+	}
+
+	udp := ins[1].FinalMask.UDP
+	udp[3], udp[4] = udp[4], udp[3]
+	_, err = drafts.NewPatchService(dr).PatchDraft(ctx, "node", drafts.Patch{Inbounds: &ins})
+	must(err)
+	got = evaluate()
+	if got.Artifact != nil || got.Rows[0].Status != "unsupported" || got.Rows[0].URI != nil {
+		t.Fatal("expected misplaced Sudoku to suppress the file", got)
+	}
+	misplaced := false
+	for _, reason := range got.Rows[0].Reasons {
+		misplaced = misplaced || reason.Code == "unsupported_parameter" && reason.Path == "compiled.inbounds[1].streamSettings.finalmask.udp[3].type"
+	}
+	if !misplaced {
+		t.Fatal("expected actual Sudoku member path", got.Rows[0].Reasons)
+	}
+	must(json.Unmarshal([]byte(udpY), &ins[1].FinalMask))
+
 	for _, maskType := range []string{"sudoku", "header-custom"} {
 		obs.err = errors.New("optional observation offline")
 		limits.Decisions[2].Allowed = true

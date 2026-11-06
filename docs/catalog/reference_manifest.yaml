@@ -241,6 +241,19 @@ repositories:
     rejected: per-read uuid, SSH reconnect or changed kernel release alone as reboot proof, writing boot markers, direct QEMU kernel boot as GRUB-default proof, operating-system boot as Core or limit readiness
     verification: fixed Linux and current SSH source read; independent dated Debian12 qcow2 and exact Linux50 deb verified against official SHA512 and SHA256; original pre-dispatch cloud input and verified downloads retained; updated pre-operation caller VM input used actual installed52 and original GRUB default UI, real kernel boot IDs53-to52 and a later same52 boot independently observed through normal System-Task-SSH; old boot at300seconds remained unknown with actual exit0, no replay; full same-boot SystemInfo, canonical Node-state and center preservation proven, no Core or Docker readiness claim
 - id: xray-core
+  hy2_udp_mask_chain_native_2228_reference:
+    document: docs/pm/PM15/REFERENCE_NOTES.md
+    reviewed_at: '2026-11-06'
+    commit: 5ca6f4b7d4dc20a881d4330e498892697627ec0c
+    latest_compared_commit: 043d2e47fc6698181baff7de5606e90c4e7891a7
+    license: MPL-2.0
+    files: [LICENSE, infra/conf/common.go, infra/conf/transport_finalmask.go, infra/conf/transport_internet.go, transport/internet/memory_settings.go, transport/internet/finalmask/finalmask.go, transport/internet/finalmask/sudoku/config.go, transport/internet/finalmask/sudoku/conn_udp.go, transport/internet/finalmask/salamander/config.go, transport/internet/finalmask/salamander/conn.go, transport/internet/finalmask/salamander/gecko.go, transport/internet/finalmask/header/custom/config.go, transport/internet/finalmask/header/custom/udp.go, transport/internet/finalmask/header/custom/evaluator.go, transport/internet/finalmask/header/custom/state.go, transport/internet/finalmask/header/custom/udp_runtime_test.go, transport/internet/finalmask/header/custom/metadata_test.go, transport/internet/hysteria/dialer.go, transport/internet/hysteria/hub.go]
+    units_read: [UDP_mask_loader_and_three_leaf_builders, fixed_UDP_manager_reverse_wrapper_order_and_HeaderConn_groups, Hysteria_dialer_hub_and_memory_settings, Salamander_GECKO_and_Sudoku_UDP_construction_and_io, UDP_header_custom_packet_match_and_measure]
+    adopted: full original ordered UDP array with repeats and multiple standalone members, fixed Sudoku final-position rule, existing XUI leaf checks and native encoder
+    rejected: reordering or pruning masks, standalone count limit, dynamic packet interpreter, Core upgrade, raw or Base64 approximation
+    comparison: focused manager interface and Sudoku constructor differ; specified UDP leaf I/O units match the fixed version within the documented reads
+    proof_boundary: fixed Core wrapping, position and overlapping standalone packet trace, plus separate Lichen and independent Garnet normal original Blob and ZIP consumption and finite wrong-order recovery
+    code_copied: false
   hy2_udp_header_custom_native_2226_reference:
     document: docs/pm/PM15/workers/hy2-udp-header-custom-native.md
     reviewed_at: '2026-11-05'

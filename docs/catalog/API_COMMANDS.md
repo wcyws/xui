@@ -168,7 +168,9 @@ System经同一REST边界下载`xui-controller-v1`原tar.gz，恰含`controller.
 
 import的202仅接受；同ID/created_at Task经root排空/换库/重开/全依赖重建、全部Node纯贡献→原周期/F12之后回读complete/partial/unknown，domain success沿原HTTP映射succeeded。C27-F02 admission只直接CreateTask；真正直接C01-F04的caller是C00-F06所述`cmd/xpanel-controller.runController`，provider不调用Build/Start。旧Task不重放；安装/重开/新listener失败保原副本与cause，不能以202或已安装DB冒全部可用。R1-A中心时间点恢复、Node保全及完整字段/失败行为取[唯一合同](../pm/PM14/workers/controller-recovery.md)。
 
-### C02-F55 静态文件、native JSON与多Client ZIP（#1978/#1982/#1984/#1986/#2171/#2208/#2211/#2214/#2222/#2226）
+### C02-F55 静态文件、native JSON与多Client ZIP（#1978/#1982/#1984/#1986/#2171/#2208/#2211/#2214/#2222/#2226/#2228）
+
+原 `xray_json` 响应支持 HY2 有序 UDP mask 的完整 artifact 和 URI-null。精确叶失败走原 200 行诊断，Sudoku 非末位指向实际 `udp[j].type`。raw/Base64 仍返回 unsupported 和空 artifact，原 all-clients 逐项结果保留且任一缺项整 ZIP 为空。两 Client 的成功 ZIP 条目各用本次原 content，来源、历史认证、显式端点及当前限制沿原字段。[正常请求与固定 Core 证据](../pm/PM15/workers/hy2-udp-mask-chain-native.md)
 
 [#2226](../pm/PM15/workers/hy2-udp-header-custom-native.md)在同一xray_json/all-clients wire消费HY2单UDP header-custom完整native，无新route/DTO/字段。mode空/prefix/standalone、client/server单数组/七字段/17表达、null/presence/精确uint64原值保留；实际选中递归metadata精准unsupported，null/空未选metadata不误拒。原HY2两version/TLS/h3/source/历史auth/当前Binding/B/A/runtime守卫保持；native可URI-null+standard_uri_unavailable，raw/Base64 unsupported/artifact-null、mixed整ZIP-null，mandatory原cause/零partial。W Alder及PM不同Rowan完整正常产品/原文件双向与有限负控恢复已分别核实，standalone不冒强制认证；错误语义及读取前校验不变。
 
