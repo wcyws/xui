@@ -19,7 +19,7 @@
 
 唯一 integrating PM 为 `PM13-2235`，直属 `SUPERVISOR`。用中心持久命令库保存常用文本，重开后可明确复制到原 System 编辑框，再按原 Node、命令与影响确认执行一次。快捷库管理与载入是中心操作。C25-F10 参数化受控模板仍未交。 [#2235](https://github.com/wcyws/xui/issues/2235) · [PM13 tracking #1076](https://github.com/wcyws/xui/issues/1076)
 
-首冻结 `6329b7fa`、首本地生产 `739e4f17` 与原 Worker 的 VM22 生产证据 `eb10dddf` 已核。PM 对照真实 Confirm 一次、原 Task、认证 SSH 双流/退出与一次标记效果、原 Tasks 和同库重开。Worker 已交还写入权，PM 只读后检一致，VM22 以 writer=null 交 SUP。当前止于 Worker 远端证据边界，PM 独立 Maple 亲验与产品收口待明确接续。行为、精确路径和证据取[本题任务](workers/command-presets.md)。固定与 fresh 1Panel 的取舍取[本题 Reference](REFERENCE_NOTES.md#2235-system-自存快捷命令)。
+首冻结 `6329b7fa`、首本地生产 `739e4f17` 与原 Worker 的 VM22 生产证据 `eb10dddf` 已核。按 `sup3910-2235-maple-closeout`，PM 为本段 VM22 唯一写者，使用预封 Maple、新 build/DB-key/browser 独立亲验。合格后在同一产品分支完成必要文档、唯一 PR/main、原 Worker 验收归档及资源交回。本段只收口 #2235。行为、路径、阶段证据及三区间取[本题任务](workers/command-presets.md)。固定与 fresh 1Panel 的取舍取[本题 Reference](REFERENCE_NOTES.md#2235-system-自存快捷命令)。
 
 Worker 原 thread `01a1b103-fd7f-7023-b6fc-d9d54f54cf07` 的远端区间已自然完成、空队列，保 clean detached 成果待原链验收。创建原件与 VM22 单写交接在 PM assigned `.local/command-presets/`。
 
