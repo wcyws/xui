@@ -21,6 +21,8 @@
 
 首完整冻结 `6329b7fa` 已核。当前按 SUP 指令 `sup3901-2235-local-continuation` 接续到首份正常生产本地证据，由唯一 `WORKER-PM13-2235` 承担产品和材料单写，PM 亲读固定提交、正常构建及保存/更新/同库重开/载入/Cancel 的实际证据。本段使用本地 Controller 与浏览器，VM22 的实际执行另取明确单写安排。行为、精确路径、当前区间和亲验责任统一取[本题任务](workers/command-presets.md)。固定与 fresh 1Panel 的取舍取[本题 Reference](REFERENCE_NOTES.md#2235-system-自存快捷命令)。
 
+Worker 已从 `135461d0` 在 assigned detached 树实际启动，thread `01a1b103-fd7f-7023-b6fc-d9d54f54cf07`。PM 已核首轮和持久列表，Worker 已按同一提交回执区间。创建原件取 assigned `.local/command-presets/{worker-request.json,worker-result.json}`。
+
 ## 任务目标
 
 实现 Debian apt/kernel/tuning/custom command 的 Controller/Node 垂直功能和 REST/IPC adapters。
