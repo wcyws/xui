@@ -6,9 +6,9 @@
 
 首业务动作前实核请求、结果和实际首输入两段。附加的 `scope`、`end_condition`、`review_triggers` 逐字一致。本机 root 自有 `/root`、`/root/.codex`、当前 `gh` 认证。原生 `thread/list` 按 cwd 找到独立持久非 ephemeral 的 `01a1af94-1886-7a30-a4df-ff29dd0eca69`，本会话元数据 fork 来源为空。非空首 turn `01a1af94-18d8-7b12-8da6-e44b01fc340c` 实际 `gpt-6.1-sol/max`、`never/danger-full-access`。启动时工作树干净，HEAD 和 fresh origin/main 同基线，#2228 open，#2227 已合并，#2226 已收口。本段首 status 及运行原件入口见[下文](#原件和保管)。
 
-本段范围是完整适用合同、真实 provider/consumer、固定及最新 Reference 对照和本人新本机 Core 实调用。结束条件是首完整冻结或首实质反证交直属 SUP。组合语义反证、合法范围缩减、关键产品取舍、新 API/schema/生成器或业务删除、单写不清、unknown、材料增长或可靠性下降提前交回。首段仅这四份 PM15 文档及本人新 `.local/hy2-udp-mask-chain/` 有写权。
+首段的 Core 实调用与反证记录保留于 `b4072c96`。稳定 SUP 已处理消息 3853，并在同一 PM 线程以 Sol/max、never/full 启动续任 turn `01a1afab-79ce-77e2-af04-832971adcf2b`。指令 `sup3853-scope-correction-and-continuation` 与精确三区间取原任命目录 `sup3853-decision.md`、`sup3853-pm-interval.json`。PM 原 assigned、分支、#2228 和完整结果继续使用。
 
-**已达到首实质反证。** 现有单项校验加 Sudoku 末位判断不足以承诺同序多层 standalone 的文件可消费。先交 SUP 确定产品支持边界。下面的稳定合同、证据和实施安排供该决定使用。产品实现、正常生产链、Worker 交付和 PM 独验均待进行。
+本任当前范围是冻结下述合同、PM 独立预封输入、VM23 fresh 单写和唯一 Worker，管理至首个真实正常集成 checkpoint 及 PM 初审，或首实质合同、资源、材料反证。到界给出同能力独验与生命周期段的具体接续依据。任意连通保证、缩减已决可表达范围、解释器/Core/API/schema、超路径或业务删除、资源原件或写权冲突、unknown、材料增长及上下文失准触发提前交回。冻结和派工后可继续本任已授权初审。
 
 ## 本人固定 Core 实调用
 
@@ -25,7 +25,7 @@
 | 两个 standalone，请求 `op2228-A?` / `op2228-B?`，各自回复 A! / B! | 两端同序同值，curl 0、marker 1、双向原字节 |
 | 两个 standalone，保持顺序和回复，仅把靠网络一层请求改为相同的 `op2228-A?` | 两端同序同值、语法测试 0、Core 均启动。curl 28、marker 0。pcap 中两次相同的 9 字节请求均收到 B!，没有 A! |
 
-最后一组中，靠原 UDP 的 standalone 先读到请求。它的服务端匹配后应答并继续读，靠 QUIC 的一层收不到该请求。外层客户端等待的回复与内层给出的回复不同。只按 type、位置或每项静态类型/测长检查无法区分表中两个嵌套结果。对含 capture、随机或表达式的通用匹配重叠推导超出已有静态检查。保留两份原配置和四个真实 UDP 报文。
+最后一组中，靠原 UDP 的 standalone 先读到请求。它的服务端匹配后应答并继续读，靠 QUIC 的一层收不到该请求。外层客户端等待的回复与内层给出的回复不同。这是固定 Core 的运行语义。相同原数组在两端可构造，三秒内的真实结果仍是超时和零 marker。格式资格沿原单项静态类型、测长和纯 uint64 事实。保留两份原配置和四个真实 UDP 报文，按本次精确版本复用。
 
 首次 `seam-r1` 把无效的 `be` 写成字节打包 op，且 readiness 匹配了 logger started，错误地进入请求。服务端实际启动退出 255，客户端 curl 56，原日志保留。新封的 `seam-r2` 改用固定版已有 `le64`、等待真实 Core 启动标志，并用现有标准 Salamander 支持的缺省 `packetSize` 形状替代 r1 的显式 null。r2 为新输入及新执行根，未修改 r1。r2 的 12 份配置语法测试均为 0，实际结果以上表为准。
 
@@ -43,23 +43,31 @@
 
 已用 CSV 正常解析并对照完整 MD 镜像及直接调用边。范围为 C24-F01/F03/F04/F05/F06/F07/F08/F09、C02-F55、C29-F15 与直接来源 C01-F12、C09-F07、C10-F06、C23-F12/F01/F10、C22-F03，原消费者 C22-F08。F08 的空 calls 在 MD 显示为 `—`。实际配置/身份读链和调用不由 catalog 计数代证。现有调用方向和 ownership 可直接使用。[Catalog 导航](../../../catalog/README.md)
 
-## 唯一结果与实施前裁决
+## 唯一结果与格式资格
 
-目标仍是正常 HY2 有序组合从原 FinalMask 控件保存、同 DB/key 新 Controller/browser 完整回读、完整 Compile、一次显式 Push 成功，到 Clients 原 Blob 与两 Client 同次 ZIP 原文件的固定 Core 双向消费。一个 Worker 交完整实现、生产接线和下述最小可运行材料， integrating PM 负责独立验收、唯一产品 PR 合并/main 读回、原 Issue 与 Worker 验收归档、现场退出和保管交清。
+目标是正常 HY2 有序组合从原 FinalMask 控件保存、同 DB/key 新 Controller/browser 完整回读、完整 Compile、一次显式 Push 成功，到 Clients 原 Blob 与两 Client 同次 ZIP 原文件的固定 Core 双向消费。唯一 `W15-2228` 交完整实现、生产接线和最小可运行材料。Integrating PM 负责独立验收、唯一产品 PR 合并/main 读回、原 Issue 与 Worker 验收归档、现场退出和保管交清。
 
-**待 SUP 的具体产品选择。** 建议在固定版多 UDP 的 native 支持范围内允许一个 standalone，第二个在 `.udp[j].settings.mode` 给明确 unsupported。该规则会排除实证可用的双 standalone 不同请求例，须明确裁决后才能冻结。若要求保留可用的多层 standalone，先明确以何种可验证条件承诺消费并处理反例。仅承诺能生成同序配置会改变本任务用户结果。一般匹配解释器、运行子进程作生产资格判断、Core 升级和裁剪原配置均不在授权内。正常保存/应用的业务和旧单项行为沿各自原合同。
+**SUP3853 冻结的格式资格。** 支持原三类叶通过现有校验和固定 Core 构造守卫的有序数组，包含重复和多层 standalone。全值按原序送入固定 Core。相同请求/不同回复的重叠配置在满足原表达与构造资格、来源及限制时同样返回原数组。保碰撞实证的有限窗口，按用例证明运行消费。沿原 `exportable` 的格式及来源资格含义。Sudoku 非末位是固定构造拒绝，返回实际 `.udp[j].type` unsupported，artifact=null。复用既有 UDP metadata 等叶守卫，原数据保真。动态匹配解释、运行进程作资格探测、自动改序/剪枝、Core 升级及附加上限均超出本题。
 
-待裁决后，公共 seam 在 `TestStaticExportRealProvidersSourcesLimitsAndReadOnly` 以真实 SQLite/冻结 provider 做一条有序混合正例与精确失败路径回归。断言整个数组顺序、重复、精确原 settings、URI/null artifact、源隔离及原同次 ZIP 内层。保一条 known blocked 与 mixed ZIP null 的相关守卫，原标准/单叶测试复用。没有改动 HTTP、REST、Web、Compiler、Node、DB、监测或 exporter 以外的生产接线需求。
+公共 seam 在 `static_integration_test.go` 以原真实 SQLite/冻结 provider 核完整有序数组，含双 standalone、重复和精确原值，及 Sudoku 非末位的精准失败。重点断言公开输出与失败，不为原未变分支另建矩阵。原 known blocked、source、raw/Base64 和 mixed ZIP null 由同一次正常链及既有守卫覆盖。HTTP、REST、Web、Compiler、Node、DB、监测沿现有生产接线。
 
-最小可运行材料复用 tracked `tools/hy2-udp-header-custom-proof` 的真实 typed seed、锁定构建、嵌入 SPA、Playwright 控件、真实 Push/系统回执及原 Blob 执行单元。新 runner 的差异是多行列表控件、按不同数组输入的完整 oracle、一个能区分真实顺序的失败/恢复、以及本次新资源前提。保留独立 `input`、完整 `compile` 和 native literals、上/下载 payload、原 SHA256、实际命令/退出及源/进程身份。新 root 以真实浏览器录下 X 的 Save、新进程同库回读和完整 Compile、一个 applied Task/运行 readback、单项 Blob 双向、同次两 Client ZIP 条目等于各自响应内 content 且直接消费第二原文件。只 Save Y 后核 saved Y/applied X 与历史 auth，必要 blocked、raw/Base64 和 mixed 整 ZIP=null 走同次链。网络错序对照只改变新测试副本的顺序，用不变原 Blob 恢复。负控按已裁定范围选取，保原窗口和结果。
+最小可运行材料复用 tracked `tools/hy2-udp-header-custom-proof` 的真实 typed seed、锁定构建、嵌入 SPA、Playwright 控件、真实 Push/系统回执及原 Blob 执行单元。新 runner 的差异是多行列表控件、按不同数组输入的完整 oracle、一个能区分真实顺序的失败/恢复、以及本次 VM 保全前置。保留独立 input、完整 Compile/native literals、上/下载 payload、源与二进制 SHA256、实际命令和退出。真实浏览器录下 X 的 Save、新进程同库回读和完整 Compile、一个 applied Task/运行 readback、单项 Blob 双向、同次两 Client ZIP 条目等于各自响应内 content 且直接消费第二原文件。代表正例用两个请求可区分的 standalone，并含其他原掩码和重复。只 Save Y 后核 saved Y/applied X 与历史 auth，必要 blocked、raw/Base64 和 mixed 整 ZIP=null 走同次链。网络错序对照只调换副本两项，保其他字段和 Sudoku 末位，用不变原 Blob 恢复。有限对照保原退出、请求窗口和 marker。
 
-PM 派前另用本人新输入、独立完整 Compile/native/ZIP literals 和 payload 预封。输入选择不同的 mask 次序、值、端点和两个不同 Client auth，覆盖已裁定的 standalone 边界并用不同 DB/key 和浏览器 profile。预期来自已决 source/固定 wire 与明确变量，先封后运行。PM 自建 exact 候选，先审 spec/provider/脚本输入断言，亲跑上述关键生产链与一个相关失败恢复。原老矩阵及原已验材料不重新采集。首 Core 接缝的合成输入和结果不作为该正常生产 oracle。
+沿 tracked runner 的参数协议使用 `build|run INPUT EXPECTED NEW_ROOT RESOURCE`，新 schemas 为 `xui-hy2-udp-mask-chain-proof/v1`、`xui-hy2-udp-mask-chain-oracle/v1` 和 `xui-hy2-udp-mask-chain-resource/v1`。原输入字段形状复用，增加明确 `wrong_order_swap` 两个下标。预期继续三份 native literals `applied_x/zip_x/saved_y` 和完整十四字段 `compile.x/y`。只按预声明 token 解析证书路径和叶 pin。资源文件由 PM 提供，本题脚本只用严格 pin 的专用 SSH 入口。首正常 checkpoint 必须含真实 ZIP 和第二原文件消费，旧 runner 在首单 Blob 提前结束的 checkpoint 分支不满足本题。
 
-## 待 SUP 授权的精确路径和字段
+PM 已在 Worker 派前封存独立 Garnet 输入、完整 Compile/native/ZIP literals 和二进制 payload。完整输入只给 PM 后续亲验，Worker 自行先封不同数组、端点、身份和 key。PM 自建 exact 候选，先审 spec/provider/脚本输入断言，再在自己新 DB/key 和浏览器 profile 亲跑关键生产链与一个失败恢复。首 Core 接缝的合成结果仅作为固定版行为事实。原已验矩阵按版本复用。
 
-以下为可裁定后的候选范围。本段写权仍仅 README、PLAN、REFERENCE_NOTES、本任务及本人新本地包。
+## Worker 启动与本任区间
 
-Worker 候选逐文件范围：
+Worker assigned `/work/xui/.worktrees/w15-hy2-udp-mask-chain-2228`，以 PM 推送的本冻结版本 detached，parent PM15-2228，沿原 #2228。初始 `gpt-6.1-sol/xhigh`、never/full、root 自有环境、独立持久非 fork。产品代码改动有界，首真实 Debian/systemd、浏览器、多行保存和同次 ZIP 证据需同一个 Worker 可靠串起，因此在默认 high 上升一档。启动实读本合同与适用完整正文，fresh 核请求/result/非空实际 turn/model/effort/权限/列表/cwd/HEAD、允许路径及 VM 写权，再显式首 status。
+
+- scope 为在精确路径内交原 F06 的完整实现、公共行为回归及自建真实生产材料，完成自己独立新输入的正常 Save/重开/Compile/Push/Blob/同次 ZIP、最小对照和 source/限制证明。
+- end_condition 为给 PM 首个正常集成 checkpoint、精确候选与最小复跑入口，记录真实退出和交清 VM 执行权。完整 Worker 结果满足时再用 delivered 和自然 final，未完成按原事实与区间交回。
+- review_triggers 为需要修改既定范围、生产新接缝、业务删除、材料显著增长、实际运行反证、保全单写不清、unknown 或上下文失准。停受影响动作，保原请求、失败和证据给 PM。
+
+## 精确授权路径和字段
+
+SUP3853 授权范围固定于 `b4072c96` 对应清单，以下逐文件执行。Worker：
 
 ```text
 internal/controller/export/xray_client.go
@@ -73,9 +81,9 @@ tools/hy2-udp-mask-chain-proof/README.md
 docs/pm/PM15/workers/hy2-udp-mask-chain-native.md
 ```
 
-`hysteria2_native.go` 只在确需提取共用 Salamander 检查时动私有单元，原 GECKO 行为保留。本任务仅在 PM 冻结并交写权后允许 Worker 记本人取版、采用、实现及证明。实际授权仍由 SUP 确认，产品唯一分支由 PM 写，Worker detached 提交。PM 与 Worker 不同时写任务正文。若需要超范围路径或删除业务，按原链先给作用、原因、影响。
+`hysteria2_native.go` 只在确需提取共用 Salamander 检查时动私有单元，原 GECKO 行为保留。本任务在 PM 冻结后交 Worker 记录本人取版、采用、实现及证明，产品唯一分支由 PM 写，Worker detached 提交。PM 与 Worker 不同时写任务正文。若需要超范围路径或删除业务，按原链先给作用、原因、影响。
 
-PM 同唯一产品 PR 的候选文档范围：
+PM 同唯一产品 PR 的文档范围：
 
 ```text
 docs/pm/PM15/README.md
@@ -102,12 +110,16 @@ PM16 只更新原 Clients consumer，PM09 只更新已用 exporter 的支持说�
 
 本人受限包在 assigned `.local/hy2-udp-mask-chain/`。首 status 原回执为 `startup-status-receipt.json`。原请求/结果的 SHA、实际启动核验、接缝结果和退出核对取 `checkpoint.json`。源文件对象 ID 及差异取 `reference/source-blobs.tsv` 和 `reference/diff/`。官方 ZIP、release 摘要、二进制 hash/version 在 `core/`。保全两场完整配置、脚本、预封输入/预期、stdout/stderr、原双向 marker、`seam-r2/nested-collision.pcap` 及可读摘要。文件摘要见 `SHA256SUMS`。测试凭据仅用于该隔离环境，原件留本地受限目录。两场进程已收束，r2 中用于实拨的 12 个正常 Core 进程和 1 个 tcpdump 均退出 0，预期失败的 server 另记 255，marker 已关闭。
 
-当前 VM writer 未移交。稳定 SUP 保管 VM23，06:09 UTC 是 #2226 历史观测。原 Alder 九对象/140 清单、Rowan 全件、成功/失败根及全部 DB-key/input/expected/seals/trees/refs/bundles 原址保全。VM22 有历史活动服务，实际用途和 writer 待 fresh。当前证据不足以把任一机当作 cold。旧 tracked runner 的 reserve 需要无既存 canonical，不能把旧 gate 用于这两台历史现场直接启动。
+SUP3853 将 VM23 本题唯一执行控制交 PM15-2228，SUP 持续跨任务保管。PM 于 07:06 UTC 以现有可信 host pin 核 machine/boot、systemd、两 unit enabled/inactive/MainPID=0、SSH、UDS、端口、路径、容量。历史 06:09 观察保持原边界。旧 Alder、Rowan 成功失败根及受保全原件留原处。VM22 仍未分配，NAS/154 按当前资源规则。
 
-后续先由 SUP 指定一台 VM 与 PM 唯一控制权，PM 实核 host pin、machine/boot ID、服务/PID、canonical/UDS、端口、磁盘和已占用路径，核保护清单和本次无冲突的新根。须有可证的独立运行或明确 canonical 处置，才能让 Worker 在唯一写窗口用真实 Debian/systemd/Agent/Core 和普通 SSH/Push。Worker 自己的运行根、唯一端口、签封证据与受限连接资料各自持有。Worker 先止并精确交清，再由 PM 接回并 fresh 核同样前置，用自己的新根与输入运行。只停本题验证过归属的进程和服务，保存原 Task/receipt、失败、DB/key 与远端 root 的本地保全，核监听和原件后交回 SUP。任何 remote unknown 保原命令和对象交单写者核验。双 VM 权限、NAS 官方 Docker 中心 UI 限定与用完回收取 [用户资源规则](../../../user/USER_REQUIREMENTS.md#测试资源与宿主边界)。
+PM 于 07:09 UTC 在同一 VM 将九组原 canonical 原子移至 `/opt/xui-pm15-2228-custody-3853/original/`，23 个文件、目录、链接的字节摘要和元数据复核一致。原 unit 及 enable 链接在保全内，daemon-reload 后实际 not-found/inactive、PID 0。旧 run 只核顶层元数据，SSH 进程保持。仅附加本题专用公钥并已用严格 pin/key 实际读回保全 manifest。原 authorized_keys 保存于同一受限 custody，原 bytes/hash 保留。具体受限原件在本题 `continuation-3853/vm23-fresh.json`、`vm23-stage-result.json` 和本次 root 的 before/prepared。该安排是由 PM 核明并准备的 canonical 窗口。
+
+唯一 Worker 写窗口随正式派遣生效。Worker 仅有本题新运行根 `/opt/xui-pm15-2228-worker-3853`、本题 canonical 正常安装/应用和专用端口，负责本题进程及退出。读取保全 manifest 校验，保全目录及旧运行根不参加本题 bootstrap。Worker 接入前对照授权资源文件的 machine/boot、custody hash、端口、实际 inactive/canonical 前置，使用真 Debian/systemd/Agent/Core 和普通 SSH/Push。启动结果 unknown 先核原请求。
+
+Worker 停止并核本题服务、浏览器/Controller/marker/消费者、端口和命令终态，保新 canonical 与所有本题记录，明确把 VM 执行权交回 PM。PM 在 Worker 书面交回和实际退出验证后接手。下一 PM 亲验使用独立新根 `/opt/xui-pm15-2228-pm-3853`。PM 负责归档本题 canonical 并逐组恢复原文件、链接、权限、原 authorized_keys，daemon-reload 后读回原服务/SSH/监听和完整原件，再交还 SUP。未获实际交回前 PM 不与 Worker 并写。任何 remote unknown 保原命令和对象定向核验。现行权限取[用户资源规则](../../../user/USER_REQUIREMENTS.md#测试资源与宿主边界)。
 
 ## 接续决定
 
-本任到界依据是已实证的多层 standalone 请求重叠。下一动作归稳定 SUP，在原 #2228 裁定支持边界、精确路径及 VM 单写方案，并落实有限续任或唯一同任务交接。若保留当前 PM，建议下一段仅从裁决取版开始，到完成最终合同、派前 PM 输入预封、确认资源前置并实际启动唯一正式 Worker 或交回首个新前置反证。Worker 承接同一完整产品结果。首个正常集成 checkpoint 后再核下一段。
+SUP3853 已实际续任本 PM。连续性是同一作者把双层真实包迹、固定位置规则和完整数组映射到 Worker 的产品断言与正常入口。已复核首任四文档及 174 原件摘要、原失败与恢复、实际新 turn 和 VM 保管，能区分格式资格、固定 Core-only 事实和新正常证据。该依据只覆盖唯一 Worker 首正常集成与 PM 初审。到界沿原 Task 将独立亲验、验收合并、归档和资源责任交下一有限段或同任务继任。
 
-连续性收益是本人能把同一组对照的两个原数组、真实报文和末位规则直接映射到精确拒绝路径及派工断言，避免把语法测试、运行消费和原 Blob 验收混为一谈。可继续的依据是 request/turn、授权路径、两版 Core、原件与前后进程退出均能独立定位，失败实验和正常证据分别保全，原 Task 和资源职责清楚。若决定要求通用匹配解释、缩减/改写其他已决合法范围、需新增生产接缝、资源 writer/旧原件无法确定、出现 unknown 或无法保持上下文可靠，下一段理由失效并立即沿原链交回。到界后先等 SUP 的实际区间决定。
+若需新增生产接缝、缩减已决范围、超精确路径、资源 writer/原件冲突、unknown 或上下文不可靠，续任理由失效。保全实证并沿直属链交回。

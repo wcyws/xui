@@ -10,11 +10,13 @@ PM15-2228 在本任本人核共享官方 Xray checkout 为 clean，tag `v26.7.28
 | 固定 `transport/internet/finalmask/finalmask.go` 两端完整 manager、`memory_settings.go` 构造和 HY2 dialer/hub 的实 wrap、QUIC/TLS/h3 入口 | 原数组反向构造，末位靠原 UDP。连续 `HeaderConn` 成组，遇普通 wrapper 结组。固定 Salamander 只有标准版进组，GECKO/UDP header-custom/Sudoku 均独立 |
 | 固定 `sudoku/{config,conn_udp}.go`、`salamander/{config,conn,gecko}.go` 的完整两侧构造及数据读写 | 固定 Sudoku 构造要求 `level==levelCount`，原数组仅末位可用。GECKO 用首字节高位选择分片并原样恢复底层载荷。依真实 Core 执行，无另一个 wrapper 或字段重写 |
 | 固定 `header/custom/{config,udp}.go` 全文及 `evaluator.go` 的 UDP 测长/求值相关单元、UDP 原 matcher 用例 | prefix 是普通 wrapper，读侧消费每包前缀。standalone 等长且匹配才由该层应答并拦截，其余包向上一层交付。两层匹配重叠能让外层等不到自己的回复。已用包迹核反例，无新匹配解释器 |
-| XUI `ExportXrayClientJSON` 与三叶及原 F01/F09/F08/F07、生产 root、正常 Clients 和 PM09 原执行 source | 复用既有 F06 参数读取/encoder 和静态检查。新增设计只针对同次 PreparedEndpoint 的多 UDP 原数组。当前原件证明只到 Core，产品接线和正常验收待裁决后执行 |
+| XUI `ExportXrayClientJSON` 与三叶及原 F01/F09/F08/F07、生产 root、正常 Clients 和 PM09 原执行 source | 复用既有 F06 参数读取/encoder 和静态检查。新增设计只针对同次 PreparedEndpoint 的多 UDP 原数组。首段原件证明到固定 Core，真实生产链另取本题正常证据 |
 
 最新源码以 `NewFinalMask`、`UDPMask`、Dial/Listen 替代旧 manager API，仍反向处理和分组。最新 Sudoku wrapper 已移除固定版的 level 参数及末位显式判断，定向检索未见该目录实现 `HandleDial/HandleListen`。本次没有执行最新 Core。固定和最新的 `sudoku/conn_udp.go`、Salamander `conn.go/gecko.go`、UDP header-custom `udp.go/evaluator.go/state.go` 及 `udp_runtime_test.go` 对象相同。新接口和其他 mask、Hop 变更不用于解释固定产物。面板结构直接沿 XUI 已有实现，采用既有 3x-ui 对照记录，无新增面板源码采用。
 
 本次新下载的官方 linux/amd64 ZIP SHA256 为 `8195d909f1109b8f3d99eefe401a3c451d7bf4af71f24d3815420f77e5dd2a40`，binary SHA256 为 `64d46afb80adea1bf97a0d467e83f4a9ac1ebd0995891e84bca3f1a1d1affb1d`，实际输出 `26.7.28/5ca6f4b`。Core-only 实调用、错序恢复、Sudoku 双端拒绝和 standalone 的范围与首反例取 [#2228 任务](workers/hy2-udp-mask-chain-native.md#本人固定-core-实调用)。[官方发布](https://github.com/XTLS/Xray-core/releases/tag/v26.7.28)
+
+SUP3853 采用固定版格式和构造事实，保可完整表达的多层 standalone 原序原值。请求重叠的失败按原 pcap 和三秒窗口记录，正常正例选择请求可区分的双层。位置等可直接判断的拒绝沿固定版，通用动态匹配由 Core 负责。[冻结资格](workers/hy2-udp-mask-chain-native.md#唯一结果与格式资格)
 
 ## HY2 单 UDP header-custom #2226
 

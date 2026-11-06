@@ -2,9 +2,9 @@
 
 ## 当前唯一任务｜HY2 有序 UDP mask #2228
 
-Integrating PM15-2228 直属稳定 SUPERVISOR，原 #2228 和唯一分支 `codex/pm15-hy2-udp-mask-chain-2228`。目标是已有 HY2 UDP masks 的合法有序组合沿原保存/应用和同次 Clients native/ZIP 文件链真实消费。当前首段已核合同、Reference、原 provider，固定 Core 混合原序双向、错序失败和原文件恢复已实证。多层 standalone 的请求拦截反例交 SUP 裁定，实施范围和后续单写权取实际接续决定。[当前任务与原件](workers/hy2-udp-mask-chain-native.md)
+Integrating PM15-2228 直属稳定 SUPERVISOR，原 #2228 和唯一分支 `codex/pm15-hy2-udp-mask-chain-2228`。目标是已有 HY2 UDP masks 的合法有序组合沿原保存/应用和同次 Clients native/ZIP 文件链真实消费。SUP3853 已冻结格式资格，保原完整有序数组、重复和多层 standalone，按固定 Core 原叶规则及 Sudoku 末位约束判断。碰撞反例保为 Core 运行语义，正常消费由本题代表用例实证。[当前任务与原件](workers/hy2-udp-mask-chain-native.md)
 
-本段写权仅本 PM15 四份文档和本人新本地包，现场只用本机隔离进程。VM23 由稳定 SUP 保管，VM22 有历史活动服务，后续使用按本题独立核实单写者及现场。[当前计划](PLAN.md)
+原 PM 有界续任，已封本人独立输入并 fresh 准备 VM23。唯一 Worker 使用冻结 detached、精确路径和独占 VM 写窗口。本 PM 本段到首正常集成及初审，或首实质反证。共享文档和产品结果同唯一产品 PR。[当前计划](PLAN.md)
 
 ## 逐入口监测的原导出消费者 #2056
 
