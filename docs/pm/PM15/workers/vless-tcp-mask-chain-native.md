@@ -6,11 +6,15 @@
 
 `PM15-2230` 直属稳定 `SUPERVISOR`。assigned `/work/xui/.worktrees/pm15-vless-tcp-mask-chain-2230`，唯一分支 `codex/pm15-vless-tcp-mask-chain-2230`，基线 `d3e2288a36f98b829d1bc2a5e9bd8536f04c5d2f`。独立持久非 fork thread `01a1b015-e31c-70e3-9760-4ee31ad63cdc`，实际首 turn `01a1b015-e365-7133-9385-51354b941d7d`。初始 `gpt-6.1-sol/max`，因为两类叶、provider 与 helper 已明确，首段是有界组合与材料冻结。root 自有 HOME/CODEX_HOME、never/full，无 helper。首次核对 request、result 和实际首输入与附加区间一致，已用 mailbox 报 status。创建和授权原件在 `/work/xui/.local/supervisor-vless-tcp-mask-chain-20261106/` 的 `pm-request.json`、`pm-result.json`、`capability-decision.md`、`path-owner-preparation.json`。
 
-- **Scope** 涵盖完整适用合同、固定与 fresh Reference、实际 provider/consumer、本机最小 Core 实调用、Worker 材料及 PM 独验与资源责任。
-- **结束条件** 为首个可核的 scope-frozen checkpoint，或改变合同的实质反证。首段只写本 Task、PM15 README/PLAN/REFERENCE_NOTES 和本人 `.local/vless-tcp-mask-chain/`。Worker 启动、产品改动及 VM 写入归后续明确区间。
-- **提前复核** 见原三字段。真实源码反证、关键产品取舍或业务删除、owner/基线/单写冲突、材料明显增长、动态行为 unknown、新输入或上下文可靠性降低都须复议。普通技术、输入和执行安排归本 PM。业务删除须先沿直属链报作用、原因和影响，取得用户确认。
+首段冻结提交 `2a3909f4d4f485ba6a3ffb6d8829cc6ed7227605` 由直属 SUP 以消息 3880 接收。本任按 `sup3880-pm2230-continue-once` 续原 thread，Sol/max、never/full，首个实际续任 turn `01a1b02c-9b41-7cc3-b1ab-953e46e07fa1`。区间权威是原授权目录 `sup3880-continuation.md` 和 `sup3880-pm-interval.json`。
 
-初始并发口径按 `sup3878-pm2230-startup-scope-once`。fresh metadata 无其他未 paused、未 accepted 的活动产品 PM/Worker。历史 paused/held 未收口对象、独立维护 Role 及已 accepted 的 #2228/#2226/#2214/#2222 沿原边界保全，已验结果按版本复用。本 Task 的证据和阶段与旧任独立。
+- `scope` — 原PM15-2230在#2230同thread/Issue/branch续任：依2a3909f4完整冻结先预封不同WS/TLS input/literal expected，核VM23 fresh现场与单writer/保全，发布原Task新版并从该版本启动唯一W15-2230，管理一个完整实现与材料结果，向SUP转交首个真实产品集成checkpoint或实质反证。
+- `end_condition` — Worker首个真实产品集成检查点已有PM核过的目标/真实入口/证据范围/剩余项，或实质反证、精确真实依赖且独立工作穷尽；向直属SUP report checkpoint/decision后由SUP落实下一有限区间或同任务交接。冻结/首集成不是完整产品交付，不提前accept；不机械中断仍在其授权区间内的Worker，保持PM单写协调与必要子链照管。
+- `review_triggers` — 真实合同/源码/资格反证、主线或owner/path冲突、需业务删除或关键产品新裁决、资源单写和保全不清、材料明显增长、新输入unknown或上下文可靠性下降时提前复核；无充分续任依据沿原Role交回，不重建替代Worker。
+
+同任续段直接承接已核的 typed/final 表示差异、外层包裹、Freedom 精确 allow 和保留失败对照，能把这些具体运行前提接进 Worker RAW/TLS、PM 独立 WS/TLS 与 VM 单写窗口。已复核原线程、冻结 head、Issue、主线基线和首阶段完整证据，已有和未验结果分列，判断仍可靠。依据止于 PM 核清首真实产品集成检查点或实质反证。后续扩段由直属 SUP 明确，失去依据沿同一 Role/Issue/branch 交回。业务删除先沿直属链报告作用、原因和影响，取得用户确认。
+
+本轮并发按 SUP 最新口径。历史 paused/held 未收口对象、独立维护 Role 及已 accepted 的 #2228/#2226/#2214/#2222 沿原边界保全，已验结果按版本复用。
 
 ## 适用合同与实际生产链
 
@@ -57,15 +61,19 @@
 
 ## 唯一 Worker 结果与 PM 独验
 
-下一获准区间拟由 `W15-2230` 直属本 PM，沿同一 Issue，从本冻结提交分配独立 detached 工作树，提交交回唯一产品分支。建议默认 `gpt-6.1-sol/high`、never/full，因为组合行为已核清且正常材料有成熟来源。Worker 的有限区间以一个可验收结果为单位，止于完整实现、最小正常材料及控制证据交回或实质反证，首次完整正常链用 checkpoint，合同交齐用 delivered 后自然结束。前置反证、owner 冲突、材料增长或上下文压力按本 Task 和 DELIVERY 复核。
+唯一 `W15-2230` 直属本 PM，沿 #2230，从本段发布的准确 Task commit 分配 `/work/xui/.worktrees/w15-vless-tcp-mask-chain-2230` 为 detached，提交交回唯一产品分支。初始 `gpt-6.1-sol/high`、never/full，因为组合行为已核清且正常材料有成熟来源。首 turn 核本人实际 request/result/三字段、独立持久 Session、非空 turn、当前版本和允许路径，报告取版与安排。
+
+- Worker scope — 实现本合同的一条完整 VLESS TCP native 用户链，交公共 RED→GREEN、自己预封 RAW/TLS 的正常实际集成和可运行最小材料。正常现场仅用 PM 下发的 #2230 当次 VM23 资源。
+- Worker 结束条件 — 完整实现、正常证据、精确 commits、可运行材料、单写权和清理证据交直属 PM 后自然结束，或用原件报告实质反证/准确阻塞。首次真实集成及时 checkpoint 并在原区间内继续可授权动作。
+- Worker 提前复核 — 实际源码或规格反证、业务删除/路径/owner/VM 冲突、运行 unknown、材料明显增长、反复失败或上下文可靠性下降，按 DELIVERY 交回具体问题。
 
 1. **公共 RED→GREEN** 在现 `static_integration_test.go` 的真实 SQLite、Patch/CompileFrozen/原 applied reader 入口走 F09。用新 literal 对照验证完整文件和有序数组，包含精确重复、Sudoku 非末位、保 settings presence/null/alias 和大整数。补一个能定位实际成员的失败和一个复用叶限制的字段失败，结合既有 fixture 验证 applied X 与 saved Y/历史身份、当前 blocked 和 query_only 零写。断言公开 artifact、rows 和精确路径，避免私有 helper 镜像与旧全矩阵。
 2. **正常 Worker 路径** 选择 RAW/TLS、两层不同的 header-custom 和居中的 Sudoku，新 Client/ZIP Client、独立 payload、端点与 DB/key。按原 FinalMask 列表控件从空列表加项并 Submit/Save X，同 DB/key 的新 Controller PID/browser profile 实际回读完整 typed Document 和每项原控件。完整十四字段 Compile 与派前 literal 对照。测试 marker 通过已支持的 typed Freedom `final_rules` 只允许本次 exact TCP/loopback/port，纳入封存 Compile literal。
 3. **正常应用与原文件** 在真实 Node 上从正常页面显式 Push 一次。记录实际 Task/revision、原六阶段回执、Agent/Core/配置与当次运行观察。只有符合来源和观察窗口的事实才作运行确认。Clients 单 POST 的完整预览、原 Blob 与 literal 比对，固定 Core 直接读取 Blob 核双方实际载荷和进程退出。单个错序副本只交换预封的两项，以失败且无 marker 作有限负控，随后同一未改 Blob 恢复。原 Add to ZIP/Preview/Download 取两个不同 Client 各自同次原 artifact，逐条解包与同响应 content 逐字节比，第二原文件直接运行固定 Core。
 4. **来源与失败** 用正常入口只 Save Y 并改当前主 Client 身份，核 saved_draft Y 的新值/unapplied 与 applied X 的历史 UUID、同源端点及原 mask，X 原文件继续消费。跑受影响的一项当前 Binding 阻断及恢复、raw/Base64 unsupported 与 mixed 整 ZIP-null。原 B/A/runtime 已知阻断和只读由公共 seam/未变真实 provider 合同核对。失败/unknown 留原请求和窗口，缺连续证据时保 unknown。
 5. **最小材料** 复用 `tools/vless-tcp-header-custom-proof/prepare.go` 的真实新 DB、typed wire、身份与新证书生成，直接构建该 tracked 源。正常 browser/transport/原 Blob 以同目录 `run.mjs` 的完整单元适配，逐项控件、完整 Compile/ZIP 比对和 fresh VM custody 复用 `tools/hy2-udp-mask-chain-proof/{run.mjs,normal-native.mjs}` 对应单元。改动集中在本题 TCP 列表、一个错序恢复、显式新资源与证据入口。原单项/UDP runner 不能直接运行本题或引用其旧 writer/root。禁止为证明改变生产入口或用假 Apply。
-6. **材料入口** 为 `node tools/vless-tcp-mask-chain-proof/run.mjs build INPUT EXPECTED NEW_ROOT RESOURCE` 和 `run INPUT EXPECTED SAME_ROOT RESOURCE`。私有 INPUT 沿原真实 typed source/identity/policy/TLS 结构，明确 `sources.x/y`、独立两 Client 与 `wrong_order_swap` 两下标。EXPECTED 给 `compile.x/y`、三份完整 `native.applied_x/zip_x/saved_y` 及独立上/下载 bytes 和 hash。只解析预声明的新证书路径、key path、leaf DER pin token，实际 Save 前封存。RESOURCE 由 PM 给当前唯一 writer、已核 machine/boot、专用严格 SSH key/host pin、端口、当前隔离根与保全清单摘要。build 封源码/二进制/输入且无远端写入。run 交原 HTTP/Task/Blob/ZIP、Core/marker/退出/运行观察和保全交回记录。保失败原件，实际 unknown 不盲重放。
-7. **PM 亲验** 在派遣前另封自己的 WS/TLS 输入，代表链为两种不同 Sudoku 包围一个 header-custom，另选 UUID、端点、精确 payload、同次两 Client 与 Save-only Y。该选择验证不同布局和 transport，完整输入、literal、DB/key 及现场在下一获准区间准备。PM 独立审 fixed head、实际复用、provider、材料和断言，以自构建新 DB/key/新进程/browser 亲跑上面关键路径。结果不足由原未验收 Worker 补其应交材料。本 PM 负责产品验收、同一 PR/main、Issue、Worker 自然终态/接受/归档与资源收口。直属 SUP 核能力与 PM 生命周期。
+6. **材料入口** 为 `node tools/vless-tcp-mask-chain-proof/run.mjs build INPUT EXPECTED NEW_ROOT RESOURCE` 和 `run INPUT EXPECTED SAME_ROOT RESOURCE`。私有 INPUT 为 `xui-vless-tcp-mask-chain-proof/v1`，沿原真实 typed source/identity/policy/TLS 结构，明确 `sources.x/y`、独立两 Client 与 `wrong_order_swap` 两下标。EXPECTED 为 `xui-vless-tcp-mask-chain-oracle/v1`，给 `compile.x/y`、三份完整 `native.applied_x/zip_x/saved_y` 及独立上/下载 bytes 和 hash。只解析预声明的新证书路径、key path、leaf DER pin token，实际 Save 前封存。RESOURCE 为 `xui-vless-tcp-mask-chain-resource/v1`，由 PM 给 `control_owner`、唯一 `writer`、当次 `grant`、`machine_id/boot_id`、严格 SSH host/port/user、专用 key/known_hosts 路径与摘要、`ports`、`remote_root`、`custody_root/custody_manifest_sha256`。build 封源码/二进制/输入且无远端写入。run 交原 HTTP/Task/Blob/ZIP、Core/marker/退出/运行观察和保全交回记录。保失败原件，实际 unknown 不盲重放。
+7. **PM 亲验** 已派前预封独立 Maple/Slate WS/TLS 输入。X 为两种 Sudoku 包围一个含 capture/reuse 和精确 uint64 的 header-custom，Y 调整顺序、端点和 WS 值，并换主 Client UUID。两个独立 Client、三份完整 native literals、两份十四字段 Compile、独立二进制 payload、独立密钥及预封脚本存 PM assigned `.local/vless-tcp-mask-chain/sup3880/pm-independent-maple/`，预封清单 SHA256 `b6b46d0a7e1f85086e5edaeb69e27680b681a858b487239a572885f94a1b3493`。Worker 自备不同输入，只取得本 Task 和自己的资源。PM 在后段审 fixed head、真实复用、provider、材料及断言，用自构建新 DB/key/新进程/browser 亲跑上面关键路径。结果不足由原未验收 Worker 补材料。产品验收、同一 PR/main、Issue、Worker 自然终态/接受/归档与资源收口归本 PM，直属 SUP 核能力与 PM 生命周期。
 
 ## 后续允许路径与文档责任
 
@@ -79,10 +87,14 @@
 | PM `docs/core/STATUS.md`、`docs/core/ARCHITECTURE.md`、`docs/core/REFERENCES.md`、`docs/catalog/reference_manifest.yaml`、`docs/catalog/API_COMMANDS.md` | 仅本能力当前入口、原导出单链、实际来源取舍及 C02-F55 完整语义 |
 | PM `docs/catalog/active_function_ownership.csv` 与 `docs/catalog/FUNCTION_CONTRACTS.md` | 精确六行镜像。C24-F06 可更新 `input/output/debug_event/test/paths/active_worker_task/responsibility/state_contract`。C24-F09/F07/F08、C02-F55、C29-F15 仅 `output/test/active_worker_task/state_contract` 的实际消费增量 |
 
-表内权限取原 #2230 与授权文件，属于下一明确工作区间。原 F01、HTTP/router/store、Compiler、Web、Node/Agent、go.mod/migrations 及旧工具只读。当前没有需改 UI 的接线缺口。任何确需越界的证据先沿 PM→SUP 核定。共享文档由 integrating PM 单写并随产品同 PR，永久 owner、ID/kind/points、实际 calls/callers/edges 保原值，只有实际影响的行/字段才改。
+表内权限取原 #2230、首冻结及 SUP3880 同任务续任。原 F01、HTTP/router/store、Compiler、Web、Node/Agent、go.mod/migrations 及旧工具只读。当前没有需改 UI 的接线缺口。任何确需越界的证据先沿 PM→SUP 核定。共享文档由 integrating PM 单写并随产品同 PR，永久 owner、ID/kind/points、实际 calls/callers/edges 保原值，只有实际影响的行/字段才改。
 
 ## 资源保管与到界接续
 
-VM23 最近一次交接观察为 2026-11-06 08:17:44 UTC，稳定 SUP 保管，当前无 writer。后续由 SUP 指定唯一 writer，负责 PM fresh 核现场并按时序交回。VM22 active 且未分配。双 VM 既有最大测试权限继续适用。NAS 仅中心 UI 官方 Docker 与自建 test 最小权限，用完回收，禁 privileged/等价扩权或额外宿主影响。154 授权已过期。旧 Alder 九对象/140 清单、Rowan、Lichen/Garnet、全部成功失败及 DB-key/input/expected/seals/trees/refs 按原址保全。Lichen unknown/window_invalid 和 Garnet 连续 confirmed 分列，#2226 派生 verification 的无预写 hash 重建保原证据性质。当前持有本题本地材料，无在途探针进程或 VM 写入控制权。
+VM23 由稳定 SUP 移交本 PM 作 #2230 唯一协调与单写 owner。08:17:44 UTC 是上任历史观察。本 PM 09:27 UTC 以项目固定 host pin fresh 核同一机器、boot、SSH 及监听，原两项 unit loaded/enabled/inactive、MainPID=0，原 Agent UDS 不存在。派前实际写入须再次核同机/boot、空端口、无冲突进程和本题私有 custody；以当次 manifest 及严格 SSH 回执核原 canonical 与 authorized_keys 保全。精确资源和 writer 证据取 PM assigned `.local/vless-tcp-mask-chain/sup3880/`。
 
-本任到界于本合同及本机证据可核。建议同 Role 由 SUP 明确下一有限区间，先准备独立输入/预期和 fresh 单写者条件，执行派前核对后才启动唯一 Worker，止于 Worker 首个真实产品集成检查点或实质反证。连续性收益是直接使用本 PM 已核的 typed/final 表示差异、Freedom 精确 allow 及次序负控，避免继任重判同一材料和读取边界。可靠性依据为已核原请求/区间、未改产品基线、独立封存/真载荷/原失败、两个现有叶和明确单写路径。若候选区间到界、真实运行改变合同、owner/资源冲突、材料增长或上下文判断失去依据，重新复核并由直属 SUP 落实续任或沿原 Role/Issue/branch 交接。产品实现、正常路径独验和收口仍归 integrating PM。
+VM23 现场准备阶段由本 PM 单写。仅在 fresh 保全完成、专用 key/pin 实证通过后，在唯一 W 的 assigned `.local/vless-tcp-mask-chain/resource.json` 发布实际 writer grant。W 的唯一写入限当前 grant 的新运行根、测试端口和本题 canonical Node 生命周期。控制交回需给确切进程、unit/端口和原件位置。W 持有现场写权时，PM 只读核证、负责协调，随后按真实交回再接手。遇未知写入核原请求和同 revision，保持原件和现 writer。
+
+VM22 active 未分配。双 VM 既有权限沿当前用户要求。NAS 限中心 UI 官方 Docker 与自建 test 最小权限，用完回收。154 授权已过期。旧 Alder 九对象/140 清单、Rowan、Lichen/Garnet 及全部成功失败、DB-key/input/expected/seals/trees/refs 按原址保全。Lichen unknown/window_invalid 和 Garnet 连续 confirmed 分列，#2226 无预写 hash 的派生 verification 保原证据性质。
+
+本任到界以 Worker 首真实产品集成 checkpoint 或实质反证为准。报告实际已验/未验、writer/交回、上下文续任依据和下一接续点。产品独验和最终收口仍沿原 #2230。
