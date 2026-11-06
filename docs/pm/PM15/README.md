@@ -6,7 +6,7 @@ Integrating PM15-2226 直属稳定 SUPERVISOR，唯一产品分支 `codex/pm15-h
 
 11-05 首冻结由原 PM 用本机新隔离进程实跑固定官方 Core 的 prefix/standalone，记录了双向成功、两向单处错 header 的四秒观察、恢复、metadata 匹配反证和 standalone 透传。准确含义和原件见本题合同。原 W 的正常 Save/同 DB-key 重开/完整 Compile/显式 Push/Clients Blob/ZIP 已在 SUP3817 首完整结果中由 PM 核原件；PM 不同输入独立终验和产品生命周期仍待验。
 
-原 `W15-2226` 候选产品基于 `3dca9916`，两轮输入前置失败及一次远端 inventory 失败均保全。SUP3817 仅准删两无消费者诊断项，PM 核 `f10dbe52` 恰删148字节，其余守卫原样。原 W 新 Alder-v3 根完整 build/run 均0；X/Y Save与重开、两完整Compile、唯一Push、同次Blob/Core双向、有限负控恢复、Y/source/资格及两Client原ZIP均已核原件。首完整结果已报 SUP3826，该段到界且高层核定；SUP3826现授权PM完整审精确候选并用独立Rowan亲跑，先只读核VM22合法入口/用途/冷现场，无冲突才唯一控制。原W不重跑且未accepted，VM23保全。PM独验尚未完成，本段不产品PR/merge/accept，未delivered。
+原 `W15-2226` 候选产品基于 `3dca9916`，两轮输入前置失败及一次远端 inventory 失败均保全。SUP3817 仅准删两无消费者诊断项，PM 核 `f10dbe52` 恰删148字节，其余守卫原样。原 W 新 Alder-v3 根完整 build/run 均0；X/Y Save与重开、两完整Compile、唯一Push、同次Blob/Core双向、有限负控恢复、Y/source/资格及两Client原ZIP均已核原件。首完整结果已报 SUP3826，该段到界且高层核定；SUP3826现授权PM完整审精确候选并用独立Rowan亲跑，先只读核VM22合法入口/用途/冷现场，无冲突才唯一控制。原W不重跑且未accepted，VM23保全。VM22 fresh已发现既有Agent/Xray26.9.9正在运行，canonical/state/units/UDS及32881/32885监听均在，不符合cold材料；首资源依赖已报SUP3829，未写现场或启动Rowan。候选独审只完成部分，PM独验尚未完成，本段不产品PR/merge/accept，未delivered。
 
 PM 集成与独立亲验、Worker 实现与最小材料、SUP 高层纠偏沿原职责。前任 11-06 00:00 截止及 SUP 手动交接属于上一段；本任结束条件以实际恢复授权和本题三字段为准。 [职责原话](../../archive/2026-11-05_USER_ROLE_RESPONSIBILITY.md)
 

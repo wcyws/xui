@@ -6,7 +6,7 @@
 
 完整目标是正常管理员配置 HY2 单 UDP header-custom→Save→同 DB/key 新 Controller/browser 全文回读→完整 Compile→显式 Push→Clients 同次原 Blob/ZIP→固定官方 Core 双向真实消费，以及 source/身份/资格边界、PM 不同输入亲验、唯一产品 PR/main、Worker/PM/资源闭环。[Issue2226](https://github.com/wcyws/xui/issues/2226)与同 authority 目录 `pm-assignment.md`、`capability-decision.md` 是指派来源。
 
-本任换绑/两组准备与首完整W normal的原版本来源保持。当前执行依据为 authority `manual-successor-20261106/sup3826-decision.md`、`pm3826-next-interval.json` 及指令 `sup3826-pm-independent-normal`。续任仅基于本任亲封Rowan并核完整prepare、刚核W正常结果及VM23已安装停止的控制变化；据此独立审精确候选和亲跑不同输入，无需重建历史。新资源/材料/合同依赖或可靠性下降即停依赖重判，不延至PR收口。当前三字段如下。
+本任换绑/两组准备与首完整W normal的原版本来源保持。当前执行依据为 authority `manual-successor-20261106/sup3826-decision.md`、`pm3826-next-interval.json` 及指令 `sup3826-pm-independent-normal`。续任仅基于本任亲封Rowan并核完整prepare、刚核W正常结果及VM23已安装停止的控制变化；据此独立审精确候选和亲跑不同输入，无需重建历史。新资源/材料/合同依赖或可靠性下降即停依赖重判，不延至PR收口。原SUP3826三字段如下；本次已于首VM22资源依赖到界，精确结果取末节，后续需SUP有限决定。
 
 - scope：同PM15-2226 Astra/medium对精确f10dbe52候选及全部实际材料独立审查，用本人预封Rowan-v3、全新独立根/DB-key亲跑完整正常链；优先只读核VM22原用途/单写者/保全及冷现场，确认无冲突后本PM唯一控制，不改VM23成功现场。
 - end_condition：PM独立完整normal首结果或首重要反证/精确资源依赖已公开报SUP，并交清候选审查结论、输入/原件/现场控制及剩余产品生命周期；SUP落实下一有限接续或依赖。本段不产品PR/merge/accept，原W保持不重跑。
@@ -235,8 +235,17 @@ PM 发布 `268fe42b`、W仅取Task至 `e2e3d783`；精确材料候选 `f10dbe529
 直接公开包为PM assigned `.local/hy2-udp-header-custom/pm3817-normal/checkpoint-3824.md`、`pm-result-readback-3824.json`、`control-return-3824.json`，W原件取其 `checkpoint-alder-v3-3817.md` 指定新根。所有旧失败/prepare/success根、DB/WAL/SHM/key/certs、seals/logs、树/refs/bundles保全，Rowan仍私有。首完整结果已报稳定SUP decision3826。PM核W原件不等于PM不同输入亲验；下一仅建议独立Rowan normal及fresh资源安排，由SUP明确决定，不自行操作VM22或处置VM23。本段未做PM正常终验/最终产品review/PR/merge/accept，能力未delivered。
 
 
-## SUP3826 PM独立审查与Rowan亲验当前段
+## SUP3826 PM独立审查与Rowan亲验段（资源依赖已到界）
 
 本人完整审精确 `f10dbe5298a40003902791abb65d78321493fe28` 的产品/spec/公共行为测试/四材料及实际provider-consumer，不取W未提交差异、不代W改产品。未改Rowan-v3独立三native与X/Y完整14字段literal、载荷及该组key，在本人全新源码/依赖/normal根/DB完整build+run；只解析原声明path/cert/pin。原W保持不重跑，VM23成功canonical和原件不动。
 
 SUP已协调VM22供本段，最大权限无需重复申请，但先仅只读核现有本项目受限资源profile的合法管理入口、实际用途/owner/保管及机器/SSH/systemd/canonical/units/process/listeners/端口/资源。只有无冲突、符合既有cold材料且新根未占，才本人唯一控制；已安装/未知对象或凭据来源不清即精确依赖，不能盲删/重装/改材料规避。首独验完整结果或首反证/资源依赖报SUP并交清控制/原件；本段不产品PR/merge/accept或最终资源回收。
+
+
+## SUP3826 VM22资源依赖与独审进度
+
+PM以已发布 `6b2d52ce` 三current进入独审与只读资源核查。合法管理入口来自本项目受限 `/work/xui/.local/user-resources/node-test-vm-20261012.json` 的用户直接来源和key/known_hosts引用，未展示/复制凭据或读他Role个人认证。该profile已有“原SSH/Agent/Core保留运行”的历史说明。04:09 UTC本人strict SSH只读实核：VM22 systemd，Agent PID391与Xray26.9.9 PID435均loaded/active，canonical CLI/Agent/配置/state DB/bootstrap/units/UDS均在，监听32881及loopback32885；拟新根不存在。既有对象确实不是cold材料允许的空现场，其旧交付Role/当前保管义务尚未明确，不从SUP当前无其他在途派工推断可停可删。
+
+已亲读精确f10dbe52全部产品增量、两项新增公共行为测试单位、适用spec及直接共享header/HY2/TLS/native/F09 dispatch/F07 ZIP单元；四材料既有完整阅读按未变版本复用。已读部分未见实质偏差，**完整独立F09/provider追踪审查尚未完成、未新跑focused tests，未称候选审查通过**。Rowan-v3全部seal复核未变；未创建normal根/DB或新RESOURCE，未build/run，未操作VM23，未派原W重跑，无在途/unknown。
+
+直接公开包在PM assigned `.local/hy2-udp-header-custom/pm3826-independent/checkpoint-resource-dependency.md`、`dependency-public.json`、`vm22-readonly-raw.json`、`vm22-profile-source-public.json`，已报SUP decision3829。最小所需决定是既有VM22对象用途/保管及明确适用的资源处置或下一方案，不请求用户重复最大权限；当前不停止/删除/重装、不改材料规避、不覆盖VM23成功现场。下一接续须先落实该依赖，再完成剩余候选独审和Rowan亲验；产品PR/merge/accept与最终资源回收仍未做。原全部代码/refs/树、成功失败根、DB/key/sidecars/seals/logs保全。
