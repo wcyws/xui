@@ -6,9 +6,9 @@
 
 这是 `C29-F13` 的中心保存和 `C25-F11` 的文本入口。 `C25-F10 RunCommandTemplate(nodeID, templateID, params)` 与计划的 `/api/v1/nodes/{id}/command-templates/{template}/run` 仍未交，原 params 合同独立。范围只含用户自存文本、CRUD 和载入。预置目录、插值或 secret 参数、按预设 ID 执行、计划/批量、PTY、执行器及 Node IPC 属于范围外。
 
-唯一 integrating owner 为 `PM13-2235`，直属 `SUPERVISOR` 当前 `01a1b0de-c050-7220-9aa2-4378286981ff`。唯一产品分支 `codex/pm13-command-presets-2235`，assigned `/work/xui/.worktrees/pm13-command-presets-2235`，基线 `58b908b573127d7d9484d53989f7a6529dbd39d4`。完整委任和选题取 `/work/xui/.local/supervisor-independent-capability-20261106/{assignment.md,capability-decision.md}`。同目录 `pm2235-request.json`、`pm2235-result.json` 与实际首 input 两个 text 已核一致。实际配置为 root 自有环境、独立持久非 fork、`gpt-6.1-sol/max`、never/full。已有单次执行及确认链，新增部分是有界中心文本和生产页面接线。 [#2235](https://github.com/wcyws/xui/issues/2235) · [PM13 tracking #1076](https://github.com/wcyws/xui/issues/1076)
+唯一 integrating owner 为 `PM13-2235`，直属 `SUPERVISOR` 当前 `01a1b122-0ed4-7691-a2f2-1bf2b0b5b90c`（登记 3910）。唯一产品分支 `codex/pm13-command-presets-2235`，assigned `/work/xui/.worktrees/pm13-command-presets-2235`，基线 `58b908b573127d7d9484d53989f7a6529dbd39d4`。完整委任和选题取 `/work/xui/.local/supervisor-independent-capability-20261106/{assignment.md,capability-decision.md}`。同目录 `pm2235-request.json`、`pm2235-result.json` 与实际首 input 两个 text 已核一致。实际配置为 root 自有环境、独立持久非 fork、`gpt-6.1-sol/max`、never/full。已有单次执行及确认链，新增部分是有界中心文本和生产页面接线。 [#2235](https://github.com/wcyws/xui/issues/2235) · [PM13 tracking #1076](https://github.com/wcyws/xui/issues/1076)
 
-首完整冻结提交 `6329b7fadb18747c53d51b9365a9c340014e8e6c`，SUP 已核 checkpoint 3905。当前续任依据为 `sup3901-2235-local-continuation`，回执 3906。仍是同一 #2235 的完整目标，当前区间止于首份本地生产集成证据。
+首冻结 `6329b7fa` 的 checkpoint 3905 和首本地生产 checkpoint 3909 已由 SUP 核对。当前由 `sup3910-takeover-2235-remote`（回执 3912）授权沿同一 #2235 续至真实远端证据与 VM22 写入权交回。该阶段与后续 PM 独立亲验、合并和归档分开。
 
 启动按 [docs/README](../../../README.md#唯一启动链) → USER_REQUIREMENTS/DELIVERY → PM_INDEX → PM13 current。完整适用 [PRODUCT](../../../core/PRODUCT.md) 的产品定义、Controller 运行、P0、Task 列表 ownership、非目标/产品边界及裁决，以及 [ARCHITECTURE](../../../core/ARCHITECTURE.md) 的总体、垂直领域、System 装配、HTTP 注册和依赖方向。读 [当前 catalog](../../../catalog/FUNCTION_CONTRACTS.md) 的 C29-F13、C25-F11、C02-F53、C02-F01、C00-F02/F03/F04、C01-F01/F02、C02-F02/F03/F04 与 C25-F10 区分项，查实际调用边和 [API 合同](../../../catalog/API_COMMANDS.md)。旧执行链的完整适用合同取 [#2041](custom-command.md#产品输入执行和结果)，按本版本实际 provider/consumer 复核。Role 创建、通信、交接及提交动作按 [WORKFLOW](../../../core/CODEX_ROLE_WORKFLOW.md) 与 [GITHUB](../../../core/GITHUB.md)。统一入口为 `/work/xui/tools/role-mailbox/role-mailbox`。
 
@@ -107,12 +107,35 @@ PM 亲读适用 spec、实现和随交材料，再用本人新 build、新 DB/ke
 
 ## 保全与本任接续
 
-#2232/mask 维持用户停令及原暂停，`seam.py` 和既有执行不复跑。本题只复用现已交 System 入口。VM22 当前 active 未分配，后续真 SSH 仅在 SUP 交唯一 writer 后由 Worker、PM 顺序使用。VM23 保持 SUP 保管、writer=null，历史认证只作历史。NAS 仅中心 UI 官方 Docker 自建 test 最小权限、可保留，禁止 privileged/等价扩权及额外宿主影响，154 已过期。当前本地证据区间零 NAS/VM 操作。原九/21/W/PM21/Alder 九/140、DB-key/input/expected/seals/refs/trees 和 #2230/#2228/#2226 原件沿原入口保全。
+#2232/mask 维持用户停令及原暂停，`seam.py` 和既有执行不复跑。本题只复用现已交 System 入口。VM22 既有 SSH、Agent 和 Xray 服务 active，本段由 SUP 分配 PM13-2235 管理，实际写入按下方唯一 writer 交接。VM23 保持 SUP 保管、writer=null，历史认证只作历史。NAS 仅中心 UI 官方 Docker 自建 test 最小权限、可保留，禁止 privileged/等价扩权及额外宿主影响，154 已过期。VM23/NAS 在本段范围外。原九/21/W/PM21/Alder 九/140、DB-key/input/expected/seals/refs/trees 和 #2230/#2228/#2226 原件沿原入口保全。
 
-### 当前本地生产证据区间
+### 本地生产证据区间
 
 - PM 已 fresh 核对 `origin/main` 仍为 `58b908b5`，#2235 开放且唯一产品分支无 PR，3015 在当前迁移组合空闲。公开 open PR 核对到的七个旧迁移 PR 仅写其它领域文件，未占 3015，当前共享写路径无交集。PM 本段只建立并核验唯一 Worker、亲读其 exact commit 和真实本地材料，给 SUP 首本地证据 checkpoint、反证和下一有限接续依据。
 - Worker 本段在 assigned detached 树实现完整能力的获准产品和随交路径，验证正常构建和本地 Controller/SQLite/HTTP/嵌入 SPA。使用 Worker 自己的输入、新 DB/key 与浏览器，证明 Save、Update、同 DB/key 新 Controller/browser 重开、显式 Load、同值使旧 review 失效、重新核对后 Cancel 零 commands POST。通过正常 Controller API 注册本地有效 Node 即可进入原确认，现场只用本地测试目标，无远端命令或 SSH 执行。组件/定向 Go 可覆盖确认入口契约，线上 Task/SSH 效果留后续。
 - SUP 已允许在 `internal/controller/app/migrations_test.go` 修正 `TestTemplateMigrationForwardFromOriginal14PreservesOldRows` 的过时计数和索引。按真实追加 identity 序列断言，保原 credential 哨兵和关库重开证明，保留基线失败原件。把修复该旧断言与从 3014 库只追加 3015、原数据保留的实际证明分列。
 - 到本地证据完整时，Worker 以 `checkpoint` 报 PM，给 exact commit、正常 build、原始输入输出、行为判据及剩余边界。本区间到此交清，Worker 在原线程等待有权接续。PM 亲读并核对原件后给 SUP checkpoint，本地证据只用于纠偏。真远端、PM 独立全链验收、合并和归档取后续明确区间。
 - 实际 spec/Reference 反证、关键裁决/删除、共享路径/3015 冲突、原字节/原确认反证、材料或返修增长、unknown、新输入及上下文可靠性下降时提前沿原链反思。续任收益来自把首冻结已实测的 SQLite/字节和已核的 onCommand/旧备份边界落到同一生产入口。到本段结束重新判断，缺可靠续任依据时交原任务。
+
+### 首份本地生产证据与 PM 核读
+
+唯一 Worker 从 `135461d033ce5db88891e0ce7dd7b8c6ceae1d11` 取得合同和三区间，原生首轮、配置和独立持久列表均已核，Worker 回执同头。产品实施为 `59cf344f5516fb2f5b37e765de4f3cf7f20c03ab`，含随交入口的证据头为 `739e4f179a6357505ededfdcd1fb26ce84f95c6a`。25 个变更文件全在获准路径。Worker checkpoint 3907 后原 turn 自然 completed、error=null、空队列，assigned clean detached 保留。此时 PM 的唯一分支只持合同/current。
+
+原件根为 Worker assigned `.local/command-presets/`，索引 `checkpoint.md`。 `production-build-exact.log` 显示从 assigned tree 显式设置 `GIT_DIR`、`GIT_WORK_TREE` 后运行原 `web/build-production.sh`，exit 0。PM 读了实际二进制，内嵌 exact head、`vcs.modified=false`，SHA256 `72516d15406f1919fbb8e08031e132a647f61a18b85829f84bcaf9596170c551`。首次构建的 VCS 字段指到外层 main，原件保留在 `production-build-final.log`，此处引用的是已纠正构建。
+
+- PM 对照不同于 Maple 的 Larch 输入、`save-http.json`、`update-http.json`、`reopen-http.json` 和 SQLite 字节。无 Node 的正常页面成功 POST 201、PUT 200，更新保同 id/created_at。新 Controller PID 与新 Chromium 回读同一 DB/key 的两条不同精确名称。GET 按名称读回完整记录。DELETE 200 只删明确 ID，已载入副本仍可核对。
+- `reopen-dom.json` 原确认区保载入的 CRLF，Chromium textarea 的浏览器值显示为 LF。已存文本直接进入原 `onCommand`，同值载入关掉旧确认，重新核对与编辑后 Cancel 各自零 commands POST，原列表保已存文字。PM 复核了各阶段请求、拦截空记录与保全 SQLite/WAL 的只读副本，末态 Task 和 TaskLog 皆 0。原 Node 内核/default GET 和到本地不监听端口的轮询拒绝单列，无真实 SSH 会话。
+- `3014-to-3015.log` 实证真实 27 项旧库只追加 3015，旧 schema/identity 与原 relay 行字节保持，再重开零追加。新生产库 28 项，同库新进程零新增。 `old-migration-assertion-fixed.log` 单列已修的 Original14 断言及原哨兵测试，原失败仍保留。定向 Go 实查原 common/真实 SQL 回滚和重名等契约，REST/组件均通过。
+
+上述运行原件在 Worker `local-production-739e4f17/`。PM 独立核读汇总为自己 assigned `.local/command-presets/pm-local-evidence-739e4f17.json`。这次是对 Worker 本地原件的核读，之后的 PM 独立真实验收仍用自己的 Maple 输入和新环境。既有执行链和 C25-F10 边界未改。 `web/src/api/types.ts` 中原 KernelPackage 注释随新增类型错位，下一次获准写入时由原 Worker 将该注释放回原类型。
+
+### 当前 VM22 真实远端证据区间
+
+PM fresh 核 main 仍为 `58b908b5`、#2235 开放且无 PR，原 Worker `739e4f17` clean detached，原 turn 自然 completed、空队列。沿原线程和固定产品头复用本地已验接线，补全 `tools/command-presets-proof/` 已授权文件中的最小远端材料，并将 `web/src/api/types.ts` 中原 KernelPackage 注释放回其类型。Worker 在依赖前实际取得本 PM 文档提交并回执所读版本与集成头。PM 持产品分支及文档，Worker 持材料和获准修正单写。
+
+- VM22 管理与实际写入分开。PM 以项目受限 profile 现有专用密钥和固定 host pin fresh 认证成功，保全前态为 PM assigned `.local/command-presets/vm22-before-worker.txt`。SSH、xnode-agent、xray 均 enabled/active，记录 boot、PID、unit、监听、Agent socket 和 SSH key 材料的安全对照。PM 通过 `vm22-writer.json` 与原 Worker 指令交实际写入权。PM 在 Worker 持有期间不写 VM，Worker 交回后 PM 只读核验并以 writer=null 交 SUP。
+- 实际远端效果限预声明且已核不存在的 `/tmp/xui-pm13-2235-worker-larch` 和其中一份标记文件。Worker 用自身不同输入和期待，提前记录后以原 Controller/共享 SSH 执行。现有服务与旧文件不属于实验目标。先保原输出和一次标记字节，再清理本次创建的准确文件/空目录，保退出和范围证据。遇占用或结果 unknown 先保现场、原 Task 与输入，避免重放或清理未知对象。
+- 从正常嵌入 SPA 显式载入并编辑，先 Cancel 零 POST，再明确 Confirm 一次。核原 POST 202 九字段与同一 Node/Task，真实认证 SSH stdout/stderr、实际 exit 和一次标记。原 GET/events/Tasks 与 SQLite 保留同一记录，domain `success` 与 HTTP `succeeded` 分列。用同 DB/key 的新 Controller 和 Chromium 回读库与原 Task，执行次数保持。给 PM 固定提交、原正常构建和实际二进制身份、输入、HTTP/DOM/SQLite/Task 日志、效果原件、保全及写入权交回。达此点报 `checkpoint` 并结束本段。
+- PM 亲读上述原件，核写入权和现场退出，给 SUP 精确版本、已验边界和 writer=null 交回。PM 独立 Maple 输入 SHA256 `95cbdbc0b77111bb05d718834d8b55e6a98c5220df8043b55a36f4a572a9907a`，后续在明确区间内用新 build/DB-key/browser 亲验和收口。
+
+同一 PM/Worker 直接承接已核原字节、review 代际、固定 binary 和本地重开证据，只补 Confirm 到真实共享 SSH 接缝。原始材料、单写者及已验/未验边界仍清楚。若出现授权/共享 writer、认证、路径/schema、原文本/确认/执行反证、unknown、新输入、明显返修增长或上下文压力，提前保原证据并沿直属链反思。到本段的远端证据和资源交回点重新决定，下一段需 SUP 明确接续。
