@@ -2,7 +2,7 @@
 
 ## 当前能力
 
-[#2230 VLESS 有序 TCP mask](workers/vless-tcp-mask-chain-native.md) 由 integrating PM15-2230 承接，合同覆盖同次 PreparedEndpoint 的 Sudoku/header-custom 原序、重复及原 Blob/ZIP 消费。Worker 的 RAW/TLS 首集成已核，原 PM 接续精确头与独立 WS/TLS 验证。[当前计划](PLAN.md)
+[#2230 VLESS 有序 TCP mask](workers/vless-tcp-mask-chain-native.md) 由 integrating PM15-2230 承接，合同覆盖同次 PreparedEndpoint 的 Sudoku/header-custom 原序、重复及原 Blob/ZIP 消费。已核 Worker RAW/TLS 首集成和 PM 精确头独立 WS/TLS。[当前计划](PLAN.md)
 
 ### 最近已交的 HY2 有序 UDP mask #2228
 

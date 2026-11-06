@@ -132,3 +132,23 @@ VM22 active 未分配。双 VM 既有权限沿当前用户要求。NAS 限中心
 | `cobalt-russet-run2-qualifications/`，09:48:33–09:48:37 UTC | 用停止后的原 Controller DB/key 逐字节副本、新 Controller/browser 续核已修正 raw/Base64、manual、当前 Binding 禁用/恢复及 mixed ZIP-null；退出 0。VM Core 保持停止，独立运行观察按实际为 unknown。此尾段零 Push、零 VM 写，原现场窗口与停止后尾段各自保留。最后修正后的整场入口交 PM 独立运行 |
 
 VM23 本任最后写入为原生产生命周期清理。专用 key/pin 的 fresh 只读 `vm23-control-readback.json` 证明同 machine/boot、两 canonical unit loaded/inactive 且 MainPID 0、Agent socket absent、32131–32135 空闲、消费者/marker/Agent/Core 进程均已退出。原 SSH PID 332/starttime/exe、authorized_keys 摘要及 custody manifest 摘要保持。四个 Controller 正常退出，相关 Chrome profiles 无剩余进程。保留停止后的 canonical、远端根 `/opt/xui-pm15-2230-worker`、原 seal 与全部回执；远端及本地 `remote-evidence.tar` 同 SHA256 `b1688ef8239369029b2c0c81115a66bf190983890a0f763d2db04d5d099f7980`。本任以最终 mailbox delivery 结束现场唯一写入权，由 PM15-2230 接回协调与独验。PM 的接续点为集成此 detached commits、同步旧断言并按自己预封输入亲验；用户链的运行结论限于本次实际 RAW/TLS 与固定 Core。
+
+## PM 精确头独立 WS/TLS 结果
+
+2026-11-06，PM 亲验 `71e97dd2b5086574ec40cef65d94f2af059ad11e`。W `a78d3f52` 七路径精确集成，产品、测试及材料六路径与 W 交回逐字节一致，Task 保 PM 正文并原样接入 W 交付段。PM 另提交唯一授权的 fragment 期望 `.finalmask.tcp[1].type`。`go test -count=1 ./internal/controller/export ./internal/controller/httpapi/export`、两个 runner 的 Node 语法检查、SPA typecheck/build 和 Controller/CLI/Agent 自构建通过。
+
+Maple/Slate 原预封 `b6b46d0a7e1f85086e5edaeb69e27680b681a858b487239a572885f94a1b3493` 前后全等，完整输入/预期和载荷与实跑副本同字节。仅解析预声明的两证书路径及新叶 DER pin。Build seal `3a61b15248bfebb8c3f35a42735ff0d2325e9ea36f7fe54abe41296ada4a620a` 封 1490 个源码文件与实跑二进制，build/run 均退出 0。Go 1.25 的 VCS 标签取外层 `.git` 目录，实跑二进制内嵌标签为基线 `d3e2288a`。已核 Go 模块和 export 源目录为本树，实跑 Controller 含新增组合符号，本树复建 Controller、CLI 和 Agent 与实跑产物逐字节相同。
+
+| 环节 | PM 核过的原件结果 |
+|---|---|
+| 原控件 Save、重开、Compile | X `[Sudoku, header-custom, Sudoku]` 和重排的 Y 各以同新 DB/key 的不同 Controller PID 和 browser profile 回读。两份完整 typed 文档和各项原控件值一致，两份十四字段 Compile 与预封值全等 |
+| 显式 Push、运行来源 | 只读 SQLite 核唯一 `node.push`。Task `12a07814334ae3bdc3d28f656b4d4930` 六阶段 succeeded/applied，revision `c02f52d1f149fa16af2e9759b28102ed`。10:21:27.496–10:21:56.425 UTC 的 13 个实读点确认同 revision、Core boot `47312:6891668`、同 Agent 与配置，退出前回收的 active Core JSON 与 Compile X 全等 |
+| 原 Blob 与两 Client ZIP | 单 POST 预览/下载 Blob 与响应 content 同字节。ZIP 同次响应的两项解包后各与其原 content 同字节。Blob/ZIP 首项 SHA256 `b14ce59ddd87ad4a7430a938969b0de086073f660b6a11c02ac0d85c70892e16`，ZIP 第二项 `f2487f63fac32da8305e0074339d73b90aecb3ecb09c39726f295f9bb281f3e4`，ZIP `baf2e3591570be3106ed30ca08337f606cea581e74afbdd5dcfa370913457d0e` |
+| 固定 Core 消费 | 单原 Blob、第二原 ZIP 项、同 Blob 恢复、只 Save Y 后历史 X 四场均 curl/Core 0，分别上传 32542 字节、回复 38178 字节且逐字节全等，每场一条 marker。仅交换预封两下标的副本 curl 56、零 marker、无回复；恢复重用原 Blob。运行结论覆盖本 WS/TLS 输入和实际观察窗口 |
+| 保存源、当前资格、格式 | 只 Save Y 后，saved_draft 带新 UUID、端点、WS 路径和 mask，标 unapplied；applied X 仍旧 UUID、同 revision 与同字节 Blob。Manual 使用显式端点，Binding 禁用给 blocked/null，恢复后原 native 项可用。raw/Base64 各给原 `.finalmask` 诊断和空 artifact，混合两 Client ZIP 整体为空、逐项结果保留 |
+
+PM 当次实际单写。实跑后 Controller、五个 Core 客户端、marker、Node Agent/Core 均退出，VM23 10:24:36 UTC fresh 只读核原 SSH PID/starttime、两 unit inactive/PID0、测试端口空闲及 Agent socket absent。原九组 21 个对象和另行保全的 W 九组 21 个测试对象的字节及元数据均匹配，W 原远端根和 PM 新场原件保留。现场无在途写入，VM23 回 PM 保管，专用 SSH key 仍按当次保全状态留存。PM 本地和远端原证据 tar 同 SHA256 `98af6df31ef571965391d1e3483144a2d7681b9b5a22b46b9c91ef3bf3dd8542`。
+
+本轮原件位于 PM assigned `.local/vless-tcp-mask-chain/pm-maple-slate-71e97dd2/`，命令、资源、复建及只读审计位于同树 `sup3889/`。`maple-slate-raw-audit.json` 摘要 `c47c9ba347babcb30ecc7258f77b592b2ac4e202d0e10ce97420065494543681`，`vm23-return-readback.json` 摘要 `bd47ec60c1a95e324bbd21ab2b0e158353169a9878d0c5747a98ac1417e30c94`。原 Worker RAW/TLS 首场、末段失败和修正后尾段各按原证据性质保存。
+
+本任在提交上述独验结果后到界。建议原 PM 接续至 #2230 唯一产品 PR/main、Worker 生命周期和 VM23 原保全回收完成，或具体反证交回。原任可沿本次已核的 exact-head 差异、旧诊断单行、目录/产物来源和两套保全清单直接同步授权合同及 catalog，并对照同 PR 的实际差异完成业务验收和资源交回。当前 main 仍为原基线，W 原 turn completed、交付 3886 待验收，现场无在途控制。此依据只到本能力收口；出现 main/owner/写入冲突、需新增业务决定或无法核清原件时先由直属 SUP 复核。当前接续入口是授权共享文档与 catalog 的实际增量、唯一 PR 的精确头，以及原 W 和 VM23 的收口顺序。
