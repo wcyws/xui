@@ -114,12 +114,20 @@ SUP3853 将 VM23 本题唯一执行控制交 PM15-2228，SUP 持续跨任务保�
 
 PM 于 07:09 UTC 在同一 VM 将九组原 canonical 原子移至 `/opt/xui-pm15-2228-custody-3853/original/`，23 个文件、目录、链接的字节摘要和元数据复核一致。原 unit 及 enable 链接在保全内，daemon-reload 后实际 not-found/inactive、PID 0。旧 run 只核顶层元数据，SSH 进程保持。仅附加本题专用公钥并已用严格 pin/key 实际读回保全 manifest。原 authorized_keys 保存于同一受限 custody，原 bytes/hash 保留。具体受限原件在本题 `continuation-3853/vm23-fresh.json`、`vm23-stage-result.json` 和本次 root 的 before/prepared。该安排是由 PM 核明并准备的 canonical 窗口。
 
-唯一 Worker 写窗口随正式派遣生效。Worker 仅有本题新运行根 `/opt/xui-pm15-2228-worker-3853`、本题 canonical 正常安装/应用和专用端口，负责本题进程及退出。读取保全 manifest 校验，保全目录及旧运行根不参加本题 bootstrap。Worker 接入前对照授权资源文件的 machine/boot、custody hash、端口、实际 inactive/canonical 前置，使用真 Debian/systemd/Agent/Core 和普通 SSH/Push。启动结果 unknown 先核原请求。
+唯一 Worker 使用本题运行根、本题 canonical 正常安装/应用和专用端口。首场 `/opt/xui-pm15-2228-worker-3853` 因 runner 把合法 SSH 200 错判为必须 409，止于 Save/Push 前。PM 接回，保原根，另封其 19 个 canonical 对象后授权原 W 在 `/opt/xui-pm15-2228-worker-3853-r3` 运行。Lichen 本机原超时和预期空数组错误保留。下一版只按固定 Core 补测试 marker 的明确 Freedom allow 及对应 Compile literal，并按原源码校正空 findings。固定 Core 同序短预检成功后才开始 r3，实际 machine/boot、保全 manifest 和新根/端口记录见本题受限包。
 
-Worker 停止并核本题服务、浏览器/Controller/marker/消费者、端口和命令终态，保新 canonical 与所有本题记录，明确把 VM 执行权交回 PM。PM 在 Worker 书面交回和实际退出验证后接手。下一 PM 亲验使用独立新根 `/opt/xui-pm15-2228-pm-3853`。PM 负责归档本题 canonical 并逐组恢复原文件、链接、权限、原 authorized_keys，daemon-reload 后读回原服务/SSH/监听和完整原件，再交还 SUP。未获实际交回前 PM 不与 Worker 并写。任何 remote unknown 保原命令和对象定向核验。现行权限取[用户资源规则](../../../user/USER_REQUIREMENTS.md#测试资源与宿主边界)。
+Worker 通过 3865、3866 安全交回 VM23。PM 已 fresh 复核 r3 canonical 的 Core/Agent 配置、state DB 和固定 Core SHA 与原退出包相等，两 unit inactive/PID 0、专用端口及 UDS 空、原 SSH 与 custody 摘要相等。r3 已应用的配置和本题新根留作后续验证，旧 canonical 持续保全。独立亲验使用新根 `/opt/xui-pm15-2228-pm-3853`。最终 PM 归档本题 canonical 并逐组恢复原文件、链接、权限、原 authorized_keys，daemon-reload 后读回原服务/SSH/监听及原件，再交还 SUP。任何 remote unknown 保原命令和对象定向核验。现行权限取[用户资源规则](../../../user/USER_REQUIREMENTS.md#测试资源与宿主边界)。
 
 ## 接续决定
 
-SUP3853 已实际续任本 PM。连续性是同一作者把双层真实包迹、固定位置规则和完整数组映射到 Worker 的产品断言与正常入口。已复核首任四文档及 174 原件摘要、原失败与恢复、实际新 turn 和 VM 保管，能区分格式资格、固定 Core-only 事实和新正常证据。该依据只覆盖唯一 Worker 首正常集成与 PM 初审。到界沿原 Task 将独立亲验、验收合并、归档和资源责任交下一有限段或同任务继任。
+SUP3853 的 PM 区间已到首正常集成及初审。上级 `sup3856-supervisor-continuation` 已回执 3858，上级本任来源为原 authority 的 `sup3856-continuation.md` 与 `sup3856-supervisor-interval.json`。本 PM 的 sup3853 区间未扩展。
+
+PM 在 `600a3717` 核八个实施与材料路径、实际 source/binary seals，按原件验证 Lichen r3 的 8 行 mask 完整回读及 14 字段 Compile、同 DB/key 的新 Controller、显式 Push 六阶段与实际 Node confirmation。Task `21a9d81231e992b7144dd2487d0886ab`，applied revision `dd7bc0cbed51697aacb19b6fed9ce489`。原 Blob 和 ZIP 第二原条目均 curl 0 且双向字节相等，两个 ZIP 条目与同一次响应的各自 artifact 字节相等。PM 初审索引为 `continuation-3853/pm-first-normal-review.json`。
+
+r3 错序副本只换下标 2、3，语法检查 0，curl 56、marker 零增量。runner 误限定 28，结束在原文件恢复及现场 Y 前。断言窄修 `ed1dea29` 尚待实跑，原首 checkpoint 保持。W 在 r3 applied DB 的隔离副本验证 Y、来源和资格行为，现场 Node 与原 Blob 恢复仍待执行。实际运行 head 与最后干净 detached `6d983368` 分开，后者只在前者之上增加该 runner 修正和 W 记录。W 的首 turn 已自然 completed，原 W 与 Task 写权已交回，尚待完整结果。
+
+PM 派前 Garnet 原封保留，`continuation-3853/pm-garnet-preseal-r2/` 仅据原 `ValidateGraph` 和 Freedom renderer 源码另封两个形状修正。两个 Compile 的 findings 为 `[]`，其 config/json 的 Freedom 出站带原默认 sockopt。input、payload、native 预期及原摘要保持，两个版本均尚未亲跑。
+
+建议 SUP 在同一 #2228 续任一段。先 fresh 核停止的 r3 canonical、DB/key 与无在途，再给原 W 一次有界窗口，用现有同 revision 的正常恢复确认和原文件补错序后恢复及现场 source/资格，保各次观察和单写交回。确实不能安全承接原现场时交精确前置反证。Worker 完整返回后，PM 自构建并用 Garnet r2 独立亲验，随后按实际授权完成唯一产品 PR、main、Worker 验收归档和 VM23 原物恢复。连续性来自同一 PM 已对齐固定 Core 语义、两套输入与实际 r3 applied/原字节及 stopped canonical，能直接复用本题真实来源而不用重建启动或回放请求。
 
 若需新增生产接缝、缩减已决范围、超精确路径、资源 writer/原件冲突、unknown 或上下文不可靠，续任理由失效。保全实证并沿直属链交回。

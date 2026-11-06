@@ -4,7 +4,7 @@
 
 Integrating PM15-2228 直属稳定 SUPERVISOR，原 #2228 和唯一分支 `codex/pm15-hy2-udp-mask-chain-2228`。目标是已有 HY2 UDP masks 的合法有序组合沿原保存/应用和同次 Clients native/ZIP 文件链真实消费。SUP3853 已冻结格式资格，保原完整有序数组、重复和多层 standalone，按固定 Core 原叶规则及 Sudoku 末位约束判断。碰撞反例保为 Core 运行语义，正常消费由本题代表用例实证。[当前任务与原件](workers/hy2-udp-mask-chain-native.md)
 
-原 PM 有界续任，已封本人独立输入并 fresh 准备 VM23。唯一 Worker 使用冻结 detached、精确路径和独占 VM 写窗口。本 PM 本段到首正常集成及初审，或首实质反证。共享文档和产品结果同唯一产品 PR。[当前计划](PLAN.md)
+唯一 Worker 的 Lichen r3 已通过首正常 Save、重开 Compile、显式 Push、原 Blob 与同次 ZIP 第二原条目的双向消费，PM 初审核了精确候选和原件。错序实证与 runner 的提前收尾分列，仍待原文件恢复和现场来源/资格。VM23 写权已回到 PM，Garnet 独立输入及预期已分版封存。共享文档和产品结果同唯一产品 PR。[当前计划](PLAN.md)
 
 ## 逐入口监测的原导出消费者 #2056
 
