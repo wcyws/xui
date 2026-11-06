@@ -1,9 +1,9 @@
 # PM15 当前能力与接续
 
-唯一当前能力为 [#2226 HY2 单 UDP header-custom 原生导出与真实消费](workers/hy2-udp-header-custom-native.md)，integrating PM15-2226，直属稳定SUP `01a1af50-f403-7e60-b7b5-31555fbb8513`，原PM/W及唯一分支保持。当前SUP3846三字段、续任依据与结束条件取[原Task](workers/hy2-udp-header-custom-native.md#当前结果职责与区间)，不从旧截止/历史停派推权限。
+唯一当前能力是 HY2 有序 UDP mask 的同次 native/ZIP 文件和真实消费。原 #2228、唯一 integrating PM15-2228 和直属 SUP 保持。首段完成条件、证据和剩余责任见[当前任务](workers/hy2-udp-mask-chain-native.md)。
 
-已完成固定f10dbe52产品/spec/provider/四材料独审和focused0、W Alder及PM不同预封Rowan完整normal；产品八文件以c06d4379精确集成，必要current/Reference/API/catalog同轮对齐，535 Functions/永久owner/实际调用边保持。证明边界、失败与原始退出、全部原件直接索引在Task，不用产品输出造oracle，不重复旧accepted矩阵。
+首段已到界。固定 Core 的 mixed 同序成功、错序失败和原文件恢复给出了可实施主链，Sudoku 位置已明确。两个 standalone 的请求碰撞在相同数组的两端实证失败，另一个双 standalone 正例可用。先由 SUP 明确支持边界及下一有限区间。产品和独立终验待进行。[已证与待裁决](workers/hy2-udp-mask-chain-native.md#唯一结果与实施前裁决)
 
-本段完成原能力最终review、唯一PR/merge-main、原W验收归档及资源停止/原件保管交清，再向SUP交完整终包；首实质冲突或可靠性下降即交回。实际终态取原Issue/Task终包，不预写merge/accept。PM自身收口由SUP负责，不接下一能力，不重跑normal。
+建议接续到可执行唯一 Worker 的条件落实。取 SUP 裁决，完成原任务精确合同和派前独立输入预封，确认现用 VM 的单写及保护条件，按授权创建原目标的唯一 Worker。Worker 交完整产品、接线和最小可运行材料，PM 对不同预封输入亲验，最后沿原 Issue 和唯一产品 PR 完成合并、验收、归档与资源交回。[接续依据与失效点](workers/hy2-udp-mask-chain-native.md#接续决定)
 
-VM23/Task本段仍PM唯一执行writer，最终交回后由稳定SUP持续保管协调，下一writer须明确授权并fresh；Alder停止canonical恢复、Rowan完整canonical归档迁存，两成功根和3834失败/坏deps、全部DB-key/sidecars/seals/trees/refs/bundles保持。VM22活动旧服务、NAS/154本段不动。历史阶段原文保留在[e61455d1 Task](https://github.com/wcyws/xui/blob/e61455d1b9ccdfc73de7f765b7cc3455001d018d/docs/pm/PM15/workers/hy2-udp-header-custom-native.md)，旧领域计划取[原基线PLAN](https://github.com/wcyws/xui/blob/0e390dc9e2ea5d529d919fdbfead40383f452f22/docs/pm/PM15/PLAN.md)。领域入口见[README](README.md)。
+首段现场限本机隔离进程。VM23 保管、VM22 历史活动状态及双 VM、NAS 使用前置见[本题资源入口](workers/hy2-udp-mask-chain-native.md#原件和保管)。已收口的 #2226 保原结果、材料与资源，按版复用其公开合同。领域入口见 [README](README.md)。

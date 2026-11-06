@@ -1,14 +1,10 @@
 # PM15 — Reuse, Static Export & Template Repository
 
-## 当前唯一任务：HY2 单 UDP header-custom #2226
+## 当前唯一任务｜HY2 有序 UDP mask #2228
 
-Integrating PM15-2226直属稳定SUP `01a1af50-f403-7e60-b7b5-31555fbb8513`，原PM/W不变，唯一产品分支 `codex/pm15-hy2-udp-header-custom-2226`、base `fc1bfb2a`。完整合同、本任SUP3846三字段、固定八产品/十六PM路径、验证和保管入口只取[本题任务](workers/hy2-udp-header-custom-native.md#当前结果职责与区间)。
+Integrating PM15-2228 直属稳定 SUPERVISOR，原 #2228 和唯一分支 `codex/pm15-hy2-udp-mask-chain-2228`。目标是已有 HY2 UDP masks 的合法有序组合沿原保存/应用和同次 Clients native/ZIP 文件链真实消费。当前首段已核合同、Reference、原 provider，固定 Core 混合原序双向、错序失败和原文件恢复已实证。多层 standalone 的请求拦截反例交 SUP 裁定，实施范围和后续单写权取实际接续决定。[当前任务与原件](workers/hy2-udp-mask-chain-native.md)
 
-产品/spec/provider及四材料独审已完成，原W Alder与PM独立预封Rowan完整正常链均通过；固定候选 `f10dbe52` 八文件以 `c06d4379` 精确集成。正常Save/同DB-key重开/完整14字段Compile/单Push/原Blob与两Client同次ZIP/Core双向、有限负控恢复/source/资格均按各自原件取证；standalone不是强制header认证，不冒新增监测执行。原失败、辅助诊断和新成功分列保全，完整来源见Task证据索引。
-
-本任负责最终exact-head review、唯一产品PR/main、原W验收归档及资源停止/原件保管交清；实际终态取原Issue/Task终包，PM自身收口由稳定SUP负责。不重跑normal或重建原PM/W。其他已accepted能力直接取下列合同，不重建旧流程。
-
-VM23本段执行writer为PM，终包交回后稳定SUP承担持续保管协调、明确下一唯一writer；Alder停止canonical已恢复，Rowan canonical与两成功运行根、3834失败根及全部DB-key/sidecars/seals/refs保留；资源不是cold，使用前须fresh与适用授权。VM22活动旧服务、NAS/154本段不动。[测试资源规范](../../user/USER_REQUIREMENTS.md#测试资源与宿主边界)和Task当前保管入口有效。历史个人状态/旧任指令保存在[旧基线README](https://github.com/wcyws/xui/blob/0e390dc9e2ea5d529d919fdbfead40383f452f22/docs/pm/PM15/README.md)，不作current启动指令。
+本段写权仅本 PM15 四份文档和本人新本地包，现场只用本机隔离进程。VM23 由稳定 SUP 保管，VM22 有历史活动服务，后续使用按本题独立核实单写者及现场。[当前计划](PLAN.md)
 
 ## 逐入口监测的原导出消费者 #2056
 
@@ -122,6 +118,8 @@ PM09执行时经app adapter调用原C24-F09，固定applied/xray_json、单selec
 - 导出/模板不拥有账本、节点部署或限额执行，仍保持静态/LAN范围。
 
 ## 当前状态
+
+[#2226 HY2 单 UDP header-custom](workers/hy2-udp-header-custom-native.md)已按固定版经真实 Save、Compile、显式 Push、Clients 原 Blob 及同次两 Client ZIP 双向消费。独立 Alder/Rowan、原失败和保管入口见原任务。产品 [PR #2227](https://github.com/wcyws/xui/pull/2227) 已合，原 Issue 及 PM/Worker 已收口，按已验版本复用。
 
 [#2171 既有 VLESS Encryption 静态导出与真实消费](workers/vless-encryption-export.md#pm-独立验收结果)已接通所选 final decryption → 公开 encryption → 原 URI/native/Base64/ZIP/Clients Blob，保 none、原身份/限制与 immutable applied。唯一 Worker 先证两认证的官方 Core 握手/负控，再交正常生产材料；integrating PM15-2171 完整审产品与材料，以派前不同 Juniper/X25519/26.9.9、Saffron/ML-KEM768/26.7.28 输入和完整 native oracle、新 DB-key/profile 自构建亲跑通过。正常 Save/Compile/完整 Binding/显式 Push succeeded、原 Blob 握手及仅换公钥失败/恢复成功、applied X 与 Save-only Y/同库新 Controller-browser、各格式字节和当前 Binding 阻断均闭合；每组 13 次导出零持久写，原 poll 独立写分开记录。授权 current 与三 catalog 行同唯一 [PR2172](https://github.com/wcyws/xui/pull/2172)集成，精确产品 head/merge、Worker 验收归档和原件保全 owner 取该任务、Issue #2171 与原消息箱。没有新监测执行、宿主 systemd 或公网信任声明；#2165/#2168 保持原接受结果。
 
