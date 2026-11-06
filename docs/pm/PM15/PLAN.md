@@ -6,6 +6,6 @@
 
 完整目标保留正常 FinalMask Save→同 DB/key 新 Controller/browser→完整 Compile→显式 Push→Clients 原 Blob/Core/source/ZIP、PM 不同输入亲验和唯一产品 PR/main/Role/资源收口。Core-only 不计产品交付；有效旧合同及 accepted 证明按版本复用。
 
-当前按稳定SUP `01a1af12-4f43-7ae0-b255-3221f1d8ed44` 的 SUP3832 有限区间完成精确f10dbe52候选独审：产品/spec/provider-consumer/四材料未见实质缺陷，最小focused退出0，Rowan-v3封存未改。该结论不代不同输入normal。VM23只读核原成功canonical仍停止，已给完整保管后顺序复用/恢复方案，尚未执行任何处置或normal；VM22活动服务不动，原W成功不重跑。三字段与直接证据见[原Task](workers/hy2-udp-header-custom-native.md#当前结果职责与区间)及末节；首完整审查/资源方案交SUP落实下一有限安排，本段不PR/merge/accept，未delivered。
+当前按稳定SUP的 SUP3834 精确有限授权进入PM Rowan独验段：复用已完成f10dbe52独审/最小focused退出0与未改Rowan封存，先fresh VM23全对象/单写/端口/空间，再完整归档、本机副本并非覆盖迁存九canonical对象，原cold全部满足后一次新根/DB build+run；保管Rowan结果后恢复Alder原停止canonical。精确保管路径、三字段与动作边界见[原Task](workers/hy2-udp-header-custom-native.md#当前结果职责与区间)。本段未运行结果不称通过；首结果/反证及恢复事实交SUP，不重跑、不改材料/预期，不动VM22/NAS/154，不唤醒原W，不PR/merge/accept。
 
 历史 PM15 计划和旧任原文完整保留在 [基线 PLAN](https://github.com/wcyws/xui/blob/0e390dc9e2ea5d529d919fdbfead40383f452f22/docs/pm/PM15/PLAN.md)。当前领域合同和能力入口见 [README](README.md)，不恢复旧任务的 Worker、停派或资源许可。

@@ -6,7 +6,7 @@ Integrating PM15-2226 直属稳定 SUPERVISOR，唯一产品分支 `codex/pm15-h
 
 11-05 首冻结由原 PM 用本机新隔离进程实跑固定官方 Core 的 prefix/standalone，记录了双向成功、两向单处错 header 的四秒观察、恢复、metadata 匹配反证和 standalone 透传。准确含义和原件见本题合同。原 W 的正常 Save/同 DB-key 重开/完整 Compile/显式 Push/Clients Blob/ZIP 已在 SUP3817 首完整结果中由 PM 核原件；PM 不同输入独立终验和产品生命周期仍待验。
 
-当前按稳定SUP `01a1af12-4f43-7ae0-b255-3221f1d8ed44` 的 SUP3832 有限区间完成精确f10dbe52候选独审：产品/spec/provider-consumer/四材料未见实质缺陷，最小focused退出0，Rowan-v3封存未改。该结论不代不同输入normal。VM23只读核原成功canonical仍停止，已给完整保管后顺序复用/恢复方案，尚未执行任何处置或normal；VM22活动服务不动，原W成功不重跑。三字段与直接证据见[原Task](workers/hy2-udp-header-custom-native.md#当前结果职责与区间)及末节；首完整审查/资源方案交SUP落实下一有限安排，本段不PR/merge/accept，未delivered。
+当前按稳定SUP的 SUP3834 精确有限授权进入PM Rowan独验段：复用已完成f10dbe52独审/最小focused退出0与未改Rowan封存，先fresh VM23全对象/单写/端口/空间，再完整归档、本机副本并非覆盖迁存九canonical对象，原cold全部满足后一次新根/DB build+run；保管Rowan结果后恢复Alder原停止canonical。精确保管路径、三字段与动作边界见[原Task](workers/hy2-udp-header-custom-native.md#当前结果职责与区间)。本段未运行结果不称通过；首结果/反证及恢复事实交SUP，不重跑、不改材料/预期，不动VM22/NAS/154，不唤醒原W，不PR/merge/accept。
 
 PM 集成与独立亲验、Worker 实现与最小材料、SUP 高层纠偏沿原职责。前任 11-06 00:00 截止及 SUP 手动交接属于上一段；本任结束条件以实际恢复授权和本题三字段为准。 [职责原话](../../archive/2026-11-05_USER_ROLE_RESPONSIBILITY.md)
 
