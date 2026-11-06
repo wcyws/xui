@@ -8,7 +8,7 @@
 
 唯一 integrating owner 为 `PM13-2235`，直属 `SUPERVISOR` 当前 `01a1b0de-c050-7220-9aa2-4378286981ff`。唯一产品分支 `codex/pm13-command-presets-2235`，assigned `/work/xui/.worktrees/pm13-command-presets-2235`，基线 `58b908b573127d7d9484d53989f7a6529dbd39d4`。完整委任和选题取 `/work/xui/.local/supervisor-independent-capability-20261106/{assignment.md,capability-decision.md}`。同目录 `pm2235-request.json`、`pm2235-result.json` 与实际首 input 两个 text 已核一致。实际配置为 root 自有环境、独立持久非 fork、`gpt-6.1-sol/max`、never/full。已有单次执行及确认链，新增部分是有界中心文本和生产页面接线。 [#2235](https://github.com/wcyws/xui/issues/2235) · [PM13 tracking #1076](https://github.com/wcyws/xui/issues/1076)
 
-本任只完成适用合同、直接依赖、Reference、真实本地接缝、唯一写入范围和随交/亲验计划的首冻结。结束条件是本任务文档已提交并以 `checkpoint` 交 SUP，或独立准备穷尽且给出精确依赖。首段写入限本 README 路由、Reference 记录、本任务和 assigned `.local/command-presets/`。产品、Worker、NAS/VM 属于首段以外。产品反证、关键裁决/删除、owner/路径冲突、与 #2232/mask 实质重复、文本/确认接缝不闭合、证据明显增长、unknown、新输入或上下文可靠性下降时提前沿直属链纠偏。
+首完整冻结提交 `6329b7fadb18747c53d51b9365a9c340014e8e6c`，SUP 已核 checkpoint 3905。当前续任依据为 `sup3901-2235-local-continuation`，回执 3906。仍是同一 #2235 的完整目标，当前区间止于首份本地生产集成证据。
 
 启动按 [docs/README](../../../README.md#唯一启动链) → USER_REQUIREMENTS/DELIVERY → PM_INDEX → PM13 current。完整适用 [PRODUCT](../../../core/PRODUCT.md) 的产品定义、Controller 运行、P0、Task 列表 ownership、非目标/产品边界及裁决，以及 [ARCHITECTURE](../../../core/ARCHITECTURE.md) 的总体、垂直领域、System 装配、HTTP 注册和依赖方向。读 [当前 catalog](../../../catalog/FUNCTION_CONTRACTS.md) 的 C29-F13、C25-F11、C02-F53、C02-F01、C00-F02/F03/F04、C01-F01/F02、C02-F02/F03/F04 与 C25-F10 区分项，查实际调用边和 [API 合同](../../../catalog/API_COMMANDS.md)。旧执行链的完整适用合同取 [#2041](custom-command.md#产品输入执行和结果)，按本版本实际 provider/consumer 复核。Role 创建、通信、交接及提交动作按 [WORKFLOW](../../../core/CODEX_ROLE_WORKFLOW.md) 与 [GITHUB](../../../core/GITHUB.md)。统一入口为 `/work/xui/tools/role-mailbox/role-mailbox`。
 
@@ -60,7 +60,7 @@
 
 ## 精确路径与单写
 
-首冻结三个 Git 文件只由 PM 写入，`docs/pm/PM13/README.md` 作 current 路由，`REFERENCE_NOTES.md` 落源码取舍，本 task 是唯一完整行为合同。PM 的启动、接缝和独立输入原件留 assigned `.local/command-presets/`。后续取得 SUP 明确实施区间后，同一 #2235 只设一个正式 Worker。Worker 从确切冻结提交使用单独 assigned detached 树返回产品提交，PM 持唯一产品分支及 PR、全部 current/catalog 和最终验收。产品共享文件在 Worker 实施期间仅由该 Worker 写入，永久 owner 保持。当前尚无 Worker 分配。
+三个 PM13 文档只由 PM 写入，`docs/pm/PM13/README.md` 作 current 路由，`REFERENCE_NOTES.md` 落源码取舍，本 task 是唯一完整行为合同。PM 的启动、接缝和独立输入原件留 assigned `.local/command-presets/`。唯一正式 Worker 标识为 `WORKER-PM13-2235`，直属 `PM13-2235`，assigned `/work/xui/.worktrees/worker-pm13-command-presets-2235`。它从含本区间的确切冻结提交 detached 开始，返回固定提交。初始 `gpt-6.1-sol/high`、never/full，既有校验/确认链已核，新增持久及本地生产行为有明确可观察证据，按 Worker 默认档。实际创建和启动核验入口在 PM assigned `.local/command-presets/{worker-request.json,worker-result.json}`。PM 持唯一产品分支和 PR、全部 current/catalog 以及最终验收。产品共享文件由该 Worker 单写，永久 owner 保持。
 
 | 后续 Worker 精确写入范围 | 直接用途 |
 |---|---|
@@ -77,7 +77,7 @@
 
 表中同目录测试路径只为实现所需的证明保留，优先真实 root/HTTP、REST 和组件入口，薄 adapter 的行为在一处证实即可。Worker 只操作获分配树/本题私有运行目录。额外路径、写入交集或业务代码删除先带作用、原因和影响给 PM。业务代码删除由 PM→SUP 向用户确认。
 
-后续 PM 同唯一产品 PR 原位整理下表，产品验收以实际行为为准。首冻结只写前三个 PM13 文件。
+PM 同唯一产品 PR 原位整理下表，产品验收以实际行为为准。本地证据区间的 PM 文档仍限 PM13 current 和本任务。
 
 | PM 单写文件 | 该文件的必要变化 |
 |---|---|
@@ -107,6 +107,12 @@ PM 亲读适用 spec、实现和随交材料，再用本人新 build、新 DB/ke
 
 ## 保全与本任接续
 
-#2232/mask 维持用户停令及原暂停，`seam.py` 和既有执行不复跑。本题只复用现已交 System 入口。VM22 当前 active 未分配，后续真 SSH 仅在 SUP 交唯一 writer 后由 Worker、PM 顺序使用。VM23 保持 SUP 保管、writer=null，历史认证只作历史。NAS 仅中心 UI 官方 Docker 自建 test 最小权限、可保留，禁止 privileged/等价扩权及额外宿主影响，154 已过期。本任零远端操作。原九/21/W/PM21/Alder 九/140、DB-key/input/expected/seals/refs/trees 和 #2230/#2228/#2226 原件沿原入口保全。
+#2232/mask 维持用户停令及原暂停，`seam.py` 和既有执行不复跑。本题只复用现已交 System 入口。VM22 当前 active 未分配，后续真 SSH 仅在 SUP 交唯一 writer 后由 Worker、PM 顺序使用。VM23 保持 SUP 保管、writer=null，历史认证只作历史。NAS 仅中心 UI 官方 Docker 自建 test 最小权限、可保留，禁止 privileged/等价扩权及额外宿主影响，154 已过期。当前本地证据区间零 NAS/VM 操作。原九/21/W/PM21/Alder 九/140、DB-key/input/expected/seals/refs/trees 和 #2230/#2228/#2226 原件沿原入口保全。
 
-本次反思点是首完整冻结。建议由同一 PM 经 SUP 明确扩段后，从本提交 fresh 核 main/Issue/Role/共享路径和 3015，再落唯一 Worker 的实际启动与冻结回执，接到 Worker 首份正常生产本地 SQLite/HTTP/嵌入 SPA 证据，覆盖保存、同库重开、载入和原确认 Cancel。连续性在于刚实证的原字节/原库迁移身份与原 review generation 需要在同一次生产接线中判定。已验的是原 SQLite 和校验器，原确认目前是源码核对，当前 owner、写入范围和未验证项清楚。此建议止于上述证据及 PM 下一次反思，真 SSH 和产品终验另按实际资源及区间接续。若出现迁移身份占用、共享文件 writer 冲突、原字节或原确认反证、材料增长或上下文可靠性下降，先保原证据并沿 SUP 交回对应动作。首段报告 `checkpoint` 后等待直属 SUP 的明确扩段或同任务接续。
+### 当前本地生产证据区间
+
+- PM 已 fresh 核对 `origin/main` 仍为 `58b908b5`，#2235 开放且唯一产品分支无 PR，3015 在当前迁移组合空闲。公开 open PR 核对到的七个旧迁移 PR 仅写其它领域文件，未占 3015，当前共享写路径无交集。PM 本段只建立并核验唯一 Worker、亲读其 exact commit 和真实本地材料，给 SUP 首本地证据 checkpoint、反证和下一有限接续依据。
+- Worker 本段在 assigned detached 树实现完整能力的获准产品和随交路径，验证正常构建和本地 Controller/SQLite/HTTP/嵌入 SPA。使用 Worker 自己的输入、新 DB/key 与浏览器，证明 Save、Update、同 DB/key 新 Controller/browser 重开、显式 Load、同值使旧 review 失效、重新核对后 Cancel 零 commands POST。通过正常 Controller API 注册本地有效 Node 即可进入原确认，现场只用本地测试目标，无远端命令或 SSH 执行。组件/定向 Go 可覆盖确认入口契约，线上 Task/SSH 效果留后续。
+- SUP 已允许在 `internal/controller/app/migrations_test.go` 修正 `TestTemplateMigrationForwardFromOriginal14PreservesOldRows` 的过时计数和索引。按真实追加 identity 序列断言，保原 credential 哨兵和关库重开证明，保留基线失败原件。把修复该旧断言与从 3014 库只追加 3015、原数据保留的实际证明分列。
+- 到本地证据完整时，Worker 以 `checkpoint` 报 PM，给 exact commit、正常 build、原始输入输出、行为判据及剩余边界。本区间到此交清，Worker 在原线程等待有权接续。PM 亲读并核对原件后给 SUP checkpoint，本地证据只用于纠偏。真远端、PM 独立全链验收、合并和归档取后续明确区间。
+- 实际 spec/Reference 反证、关键裁决/删除、共享路径/3015 冲突、原字节/原确认反证、材料或返修增长、unknown、新输入及上下文可靠性下降时提前沿原链反思。续任收益来自把首冻结已实测的 SQLite/字节和已核的 onCommand/旧备份边界落到同一生产入口。到本段结束重新判断，缺可靠续任依据时交原任务。
