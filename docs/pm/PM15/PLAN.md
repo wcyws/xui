@@ -6,6 +6,6 @@
 
 完整目标保留正常 FinalMask Save→同 DB/key 新 Controller/browser→完整 Compile→显式 Push→Clients 原 Blob/Core/source/ZIP、PM 不同输入亲验和唯一产品 PR/main/Role/资源收口。Core-only 不计产品交付；有效旧合同及 accepted 证明按版本复用。
 
-两组 v2 的真实 Client 身份前置仍成立。SUP3800 于 3803 到界，原 W 的 Alder-v2 新根构建在 Node A 策略写入被拒绝，部分库和完整原件保全。两组封存均含合同域外的 `node_usage_mode=proxy`。原 W 已交回控制。前任漏核同一完整初始化前置后已交接。本任 SUP3804 三字段取 Task：只亲核和封存两组 v3、原完整本地 build/init 及必要提交重开读回，首次结果/反证即交 SUP。现两组使用合法 Node A 值、独立新根/库/key，全部原准备入口与 Credential/Node/Client/Binding/B/A、Update Y 和恢复 X 提交重开均通过。公开 checkpoint/保管路径在 Task 末节。该有限段已到界，下一业务段由 SUP 决定，不自动派 W normal、PM 正常终验或产品 PR/review/merge/accept。 [DELIVERY](../../core/DELIVERY.md#role-的防漂移与交接)
+两组 v2 的真实 Client 身份前置仍成立。SUP3800 于 3803 到界，原 W 的 Alder-v2 新根构建在 Node A 策略写入被拒绝，部分库和完整原件保全。两组封存均含合同域外的 `node_usage_mode=proxy`。原 W 已交回控制。前任漏核同一完整初始化前置后已交接。本任 SUP3804 三字段取 Task：只亲核和封存两组 v3、原完整本地 build/init 及必要提交重开读回，首次结果/反证即交 SUP。现两组使用合法 Node A 值、独立新根/库/key，全部原准备入口与 Credential/Node/Client/Binding/B/A、Update Y 和恢复 X 提交重开均通过。公开 checkpoint/保管路径在 Task 末节。该准备段已到界。SUP3811 明确授权同 PM/原 W 下一有限 normal 段，精确三字段和依据取 Task 当前入口及末节：发布取版、fresh W/VM23、Alder-v3 新 normal 根至首完整结果/反证交回。Rowan 私有保留；本段仍不 PM 正常终验或产品 PR/review/merge/accept。 [DELIVERY](../../core/DELIVERY.md#role-的防漂移与交接)
 
 历史 PM15 计划和旧任原文完整保留在 [基线 PLAN](https://github.com/wcyws/xui/blob/0e390dc9e2ea5d529d919fdbfead40383f452f22/docs/pm/PM15/PLAN.md)。当前领域合同和能力入口见 [README](README.md)，不恢复旧任务的 Worker、停派或资源许可。

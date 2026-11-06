@@ -6,11 +6,11 @@
 
 完整目标是正常管理员配置 HY2 单 UDP header-custom→Save→同 DB/key 新 Controller/browser 全文回读→完整 Compile→显式 Push→Clients 同次原 Blob/ZIP→固定官方 Core 双向真实消费，以及 source/身份/资格边界、PM 不同输入亲验、唯一产品 PR/main、Worker/PM/资源闭环。[Issue2226](https://github.com/wcyws/xui/issues/2226)与同 authority 目录 `pm-assignment.md`、`capability-decision.md` 是指派来源。
 
-当前来源为 `/work/xui/.local/supervisor-hy2-udp-header-custom-20261105/` 的 `pm3804-request.json`、`pm3804-result.json`、`pm3804-next-interval.json`、`pm3804-review.md` 及 `manual-successor-20261106/sup3804-decision.md`、`user-resume-authorization.md`。原 assignment 的旧 SUP/初始阶段及 SUP3800 是历史。原 SUP3804 三字段如下，本次两组完整本地准备与必要读回已到界，下一业务段由稳定 SUP 决定。
+本任换绑/准备来源仍为 authority 的 SUP3804 原请求、结果及 READY；两组完整本地准备到界已由稳定 SUP 高层核定。当前有限正常段以 `/work/xui/.local/supervisor-hy2-udp-header-custom-20261105/manual-successor-20261106/sup3811-decision.md`、`pm3811-next-interval.json` 和 `sup3811-original-worker-normal` 为执行依据。续任理由是本任刚亲核两组 v3 的完整 prepare/配对与保管链，原 W 已交回控制且无业务在途；沿相同来源管理首 normal 结果仍有连续、可核依据。新区间如下。
 
-- scope：同任务承接PM15-2226/#2226原assigned/branch及唯一W，先只读准备并经SUP独审、fresh本人换绑；亲核完整准备消费者，另封合法v3输入与全部配对预期，在两个全新隔离根/库用原真实完整prepare/init及必要提交重开读回证明Alder与Rowan准备可用。
-- end_condition：两组完整真实prepare/init首次结果及必要读回，或首重要反证/精确依赖已交稳定SUP，原件、控制和剩余normal链交清；由SUP据实落实下一有限安排或同任务接续。此段不派原W normal、不做PM正常终验或产品PR/review/merge/accept，未完不delivered；旧午夜为历史。
-- review_triggers：输入/独立预期/实际provider仍有不符，所需改动越原allowlist、生产规则或新业务选择，材料明显增长、原件/单写者/在途unknown不清、职责或上下文可靠性下降时提前交回。
+- scope：原PM15-2226保持Astra/medium，原Issue/assigned/branch及唯一W保持；基于两组完整v3本地准备，fresh核原W和VM23/Task单写者、发布精确Task取版并交原W，用预封Alder-v3和全新normal根走既定完整正常链至首完整结果或首重要反证。
+- end_condition：原W完整normal首结果或首重要反证/unknown，已由PM核真实原件、输入/预期未改与Task/VM控制交回后向SUP报告；SUP据实落实下一有限安排或精确依赖。本段不做PM Rowan正常终验、最终产品review/PR/merge/accept，不把本段结果冒完整交付。
+- review_triggers：正常保存/重开/Compile/Push/Blob/Core/source/Y/ZIP出现新反证，材料或返修明显增长，输入/独立预期/实际provider不符，未知远端请求或现场对象归属/单写者不清，越固定路径/产品选择或上下文可靠性下降即提前交回。
 
 原 W 的候选提交至 `3dca9916`，首次正常初始化被 PM v1 首尾空白认证阻断，停在真实 Client Create。W 已于 3790/3793 交回 VM23 和 Task，SUP3800 接续前核原 W 最新 turn 自然 completed/error=null、队列为空。原派前“完整前置已通过”的错误原文保留在不可变 `c0e9982d`/`29285786`、原请求及 3792 报告，当前结论以真实前置为准。原 3794 包保全取 assigned `.local/pm15-2226-first-freeze/pm3792-handoff.md`；本任直接接续包为 `pm3800-normal-resume/pm3803-handoff.md` 完整补充。
 
@@ -82,7 +82,7 @@ prefix（含空 mode）：每个发送 datagram 加所选方向原 pattern，接
 
 ## 唯一 Worker 的完整结果与最小材料
 
-SUP3787 已授权原段必要实施路径；唯一正式 `W15-2226` 已在指定detached `c0e9982d`真实启动，Sol/high、never/full、非fork持久、直属PM15-2226。本段从原候选 `3dca99162b77c11d98c53c2ca5b306fa6f6e887c` 和四最小材料接续。旧 W 的完整本人事实和反证保留在该提交的本 Task，该段 SUP3800 已到界，当前 SUP3804 不授权原 W normal。
+SUP3787 已授权原段必要实施路径；唯一正式 `W15-2226` 已在指定detached `c0e9982d`真实启动，Sol/high、never/full、非fork持久、直属PM15-2226。本段从原候选 `3dca99162b77c11d98c53c2ca5b306fa6f6e887c` 和四最小材料接续。旧 W 的完整本人事实和反证保留在该提交的本 Task，该段 SUP3800 已到界，SUP3804 准备不授权 normal；当前仅 SUP3811 末节限定原 W 接续。
 
 同一结果包含：本 F06 native 分支/UDP适配、公共 seam 的完整文件及精准失败证明、正常生产所需材料；不能只交 packet demo 或让 PM 开发缺失 runner。最小材料建议四文件：`tools/hy2-udp-header-custom-proof/{prepare.go,run.mjs,normal-native.mjs,README.md}`，引用本题新 INPUT/EXPECTED/RESOURCE、全新 run root。理解后直接复用 tracked `vless-tcp-header-custom-proof` 的 SecretCodec/typed Document/正常 Save-reopen-Compile-Push/原 Blob/两 Client ZIP/二进制载荷/进程回执，必要差异仅 HY2 协议与 transport 两个显式 version 字段、UDP模式与单数组、有限负控、VM provider；不运行旧容器 provider 或加载旧私料/已验 run。
 
@@ -194,4 +194,15 @@ SUP3800 首反证 3803 已核。原 W 取版 `ab10c445`，实际新根的 typech
 
 每库 Credential/Node/A 各1、Client/Binding/B 各2，Draft/Revision/Task 均0。init 后关闭重开核全 provider 字段与 Credential 解密；真实 UpdateClient Y 提交重开核完整身份/稳定字段/绑定，再恢复 X 提交重开，全部通过。init 原库/key/现存 sidecars 事前快照保留。typed wire 的既有 tcp/quicParams null 与 UDP 精确大整数已分开核对；不改变封存预期或生产规则。
 
-公开结果/完整来源/原件及控制入口为 assigned `.local/hy2-udp-header-custom/pm3804-v3/checkpoint.md` 和 `prepare-result-public.json`。旧 v1/v2、两轮失败及全部日志保全继续取 `pm3800-normal-resume/pm3803-handoff.md` 完整补充，不递归重建。原 W 不变；仅通知必要换绑与控制未授 normal。本任无远端写入，Task/VM23 仍由稳定 PM 保管；未来使用前 fresh 现场。当前结果只证明完整本地准备，正常链/PM 独立终验/产品生命周期均未做，未 delivered/accepted。下一有限安排由稳定 SUP 据此裁决。
+公开结果/完整来源/原件及控制入口为 assigned `.local/hy2-udp-header-custom/pm3804-v3/checkpoint.md` 和 `prepare-result-public.json`。旧 v1/v2、两轮失败及全部日志保全继续取 `pm3800-normal-resume/pm3803-handoff.md` 完整补充，不递归重建。原 W 不变；仅通知必要换绑与控制未授 normal。本任无远端写入，Task/VM23 仍由稳定 PM 保管；未来使用前 fresh 现场。当前结果只证明完整本地准备，正常链/PM 独立终验/产品生命周期均未做，未 delivered/accepted。该准备结果经 SUP3811 核定；当前下一有限段如下。
+
+
+## W15-2226 正常链当前区间（SUP3811）
+
+原 W/thread/assigned、Sol/high never/full 保持。只取 PM 发布的本 Task 精确提交和 blob，在原 detached 树仅同步此 Task 并提交，回执来源及本地实际提交；原产品与四材料固定 `3dca9916`，`e3668279` 仅历史 Task 事实。九/十六路径及六 catalog 字段不扩，不改 provider/API/DB/Compiler/部署生产；首新反证交回，不改输入/oracle迁就。
+
+- scope：原 W 用 PM 同 Role 本机交付的预封 Alder-v3 七原件及原封存关联 RESOURCE、本次单写 RESOURCE，全部先核摘要；全新 normal 根/数据库使用预封 key，不复制准备或失败数据库。PM fresh 现场并明确交 Task/VM23 写权后，原四材料执行完整 build+run：FinalMask Submit/Save、同DB-key新Controller/browser完整回读与14字段Compile、显式Push/Task applied、同次Blob/固定Core双向、两向有限错header及原Blob恢复、Save-only Y/source/资格、两Client原ZIP及第二原文件消费。
+- end_condition：首完整normal结果或首重要反证/unknown即向PM报告，保全全部原件、已发请求及未知状态，安全交回Task/VM23控制。checkpoint模式不能替代完整run。
+- review_triggers：输入/独立预期/实际provider、正常链新反证，材料/返修明显增长，越allowlist或产品选择、未知远端请求/现场对象归属冲突、上下文不可靠即提前交回。
+
+Rowan-v3只留PM后续独验，禁止W读取。PM本段不正常终验/产品review/PR/merge/accept。VM23现场以本次派前fresh原件和明确grant为准；旧02:43/02:58及本地prepare不构成现场ready。W执行期间PM不并发修改canonical/输入/Task；首结果交清后PM核原始证据报SUP，后续另定有限段。原件与资源/未Submit/accepted边界保持。
