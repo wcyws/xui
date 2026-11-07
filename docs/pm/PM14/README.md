@@ -11,7 +11,7 @@
 
 核心仍是完整Document→明确目标当前Version+1→一次同库F03/SaveTx→实际保存值；File bytes/lossless/四文本/原编辑Compile贯通，Save≠Push，source不盲恢复target身份/metadata/applied，不写独立Client/Binding/A-B/history。nullable只读适配含两Copy及RelayPanel、HostnameBindingEditor、TemplatesPage，保已有Clients/文本guard、显式选择/required条件和持久null；C27-F06 name/input/output/MD镜像同文，不扩三个领域业务。
 
-PM继续capi/gpt-6.1-sol/max/never/full；W默认Sol/high，合同/直接消费已核清，无升降档依据。SUP已实核稳定绑定新thread，本PM/原3951/3954和旧归档不重做。连续性/可靠性/提前失效点取任务末节，首独立run无论passed/needs-fix均到界；不自动二修run/换W/产品PR或merge收口/远端/第二能力。PM单写已授领域与精确catalog/current字段，产品未证不预写已交，SUP只写#1403。原一次provider/Reference按版复用，所有旧资源/accepted与2232/mask暂停保全。唯一Worker任务[#2240](https://github.com/wcyws/xui/issues/2240) 已登记，W14-2240待原生创建；当前执行和私料入口取本题.local，不把普通ack或W完成称产品验收。
+PM继续capi/gpt-6.1-sol/max/never/full；W默认Sol/high，合同/直接消费已核清，无升降档依据。SUP已实核稳定绑定新thread，本PM/原3951/3954和旧归档不重做。连续性/可靠性/提前失效点取任务末节，首独立run无论passed/needs-fix均到界；不自动二修run/换W/产品PR或merge收口/远端/第二能力。PM单写已授领域与精确catalog/current字段，产品未证不预写已交，SUP只写#1403。原一次provider/Reference按版复用，所有旧资源/accepted与2232/mask暂停保全。唯一Worker任务[#2240](https://github.com/wcyws/xui/issues/2240) 已原生创建，W14-2240在独立assigned detached任务seed `58a2c801d4cb2c7f128b375606b74fa8f31bbbb5` 实施；实际Sol/high、never/full、持久nonfork/no-parent与首input三区间已核，首次自检已回PM。PM独立输入/完整typed期望已派前封存，首完整包和一次独立正常proof尚待完成；当前执行与私料入口取本题.local，不把普通ack或W完成称产品验收。
 
 ## 已交独立能力 #2237：已保存 Draft JSON
 

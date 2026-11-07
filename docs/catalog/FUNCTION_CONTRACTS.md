@@ -6416,15 +6416,15 @@
 | Paths | internal/controller/backup/draft_export.go;internal/controller/backup/draft_export_test.go |
 | Worker task | docs/pm/PM14/workers/draft-json-export.md |
 
-## C27-F06 — `ImportNodeDraft(nodeID, file)`
+## C27-F06 — `ImportNodeDraft(ctx context.Context, nodeID string, source drafts.Draft) (drafts.Draft, error)`
 
 | Field | Current contract |
 |---|---|
 | Owner | PM14 / DD/Reinstall & Backup/Restore |
 | Kind / points | service / 3 |
 | Responsibility | 导入为 Draft。 |
-| Input | 节点/文件 |
-| Output | Draft |
+| Input | ctx context.Context；nodeID string（唯一明确目标path）；source drafts.Draft（File原JSON bytes经现HTTP typed DecodeJSON，仅Document为替换内容，源metadata不作目标身份/版本/时间/applied依据） |
+| Output | drafts.Draft, error：原同库事务成功后返回目标完整六字段实际保存Draft（目标当前Version+1、原CreatedAt/LastApplied、本次UpdatedAt、完整typed Document）；失败零Draft并保原code/cause，不隐式初始化/Compile/Push |
 | Caller / actor | backup/import/export HTTP API/task handler |
 | Calls | C10-F03 |
 | State / side effect | 仅操作本Function明确职责对应的领域状态或注入依赖；路径ownership见active_module_map。 |

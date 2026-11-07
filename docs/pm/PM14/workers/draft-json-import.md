@@ -240,13 +240,13 @@ expected文件是派前独立literal：documents(initial_target/initial_other/im
 
 3955修正完整首冻结已审，SUP3957明确让原PM有界续任到首完整集成及一次独立正常proof首结果。连续性收益仍是刚核Templates源可选链/目标四selector与索引、两Copy源缺项/target required条件、Xray立即Relay和Hostname现呈现链，这些共同决定唯一W最小路径和真实定向断言；现在交接会重复这项必要消费判断。核心service/HTTP/独立状态合同和原一次provider/Reference不重新调查或执行。
 
-可靠性依据：新明确三区间/产品与共享精确权限、单writer、稳定parent与原唯一分支对齐；原3951/3954/归档已完成且不重做，未把静态单元或W checkpoint称产品验收。PM先封存自己不同literal完整期望，才创建正式独立持久W；模型PM Sol/max、W默认Sol/high，原HEAD是产品基线，任务seed/集成commit在同分支按实际记录。当前尚未派W/写产品/准备既有私料的运行，普通依赖定位只取当前源码/自己的新环境，不展开旧私料。
+可靠性依据：新明确三区间/产品与共享精确权限、单writer、稳定parent与原唯一分支对齐；原3951/3954/归档已完成且不重做，未把静态单元或W checkpoint称产品验收。PM先封存自己不同literal完整期望，才创建正式独立持久W；模型PM Sol/max、W Sol/high，原HEAD是产品基线，任务seed/集成commit在同分支按实际记录。唯一W已在detached精确seed实施并回首次自检；PM输入/完整typed期望派前封存、尚无已集成产品或PM独立proof。普通依赖定位只取当前源码/自己的新环境，不展开旧私料；本次接续仍是核唯一W首完整包与封存期望的实际链，而非以W在运行作为无限续任依据。
 
 失效点是首独立正常run首passed/needs-fix结果，或新停令/业务删除取舍、原PM/W/owner单写冲突、与mask实质重复、清单外反证/新增路径、unknown/明显返修或材料负担增长、上下文可靠性下降。到点当次能力checkpoint交SUP，区分W证明/PM亲验/源码与原材料、完整值/状态/未验和剩余责任，给具体有限续任或唯一同任务交回建议；不自动第二修正run、换W、merge、远端或第二能力。不因目标未完、W还在运行或普通ack而扩大区间。
 
 ## 唯一Worker分配与交付
 
-唯一Worker任务Issue已建 [#2240](https://github.com/wcyws/xui/issues/2240)，Role `W14-2240` 直属PM14-2239；assigned `/work/xui/.worktrees/w14-draft-json-import-2240`，由PM在原分支发布完整本Task种子后detached到该实际commit。PM自己的不同literal/完整typed期望与最小Compile来源已派前封存，最初准备稿保全；不把类型展开称产品运行。原生request/result与首非空input/三区间/模型权限/持久列表核验入口为PM assigned `.local/draft-json-import/pm3957/worker2240-{request,result,verification}.json`，本seed发布时尚未create，不虚构thread/turn/HEAD；实际元数据沿上述原结果/verification与Issue取得，精确seed由原Issue与创建prompt公布。W只改上表产品/材料与自己的.local、标准ignored产物，以及下方唯一“Worker交付”小节；Task合同/PM领域及共享文档仅PM写。W不建branch/PR/helper，完成后正常delivered/final，PM独立处理证据，accepted不是自动结果。
+唯一Worker任务Issue已建 [#2240](https://github.com/wcyws/xui/issues/2240)，Role `W14-2240` 直属PM14-2239；assigned `/work/xui/.worktrees/w14-draft-json-import-2240`，detached seed `58a2c801d4cb2c7f128b375606b74fa8f31bbbb5` 已由PM在原唯一分支发布。PM自己的不同literal/完整typed期望与最小Compile来源已派前封存，最初准备稿保全；不把类型展开称产品运行。原生request/result与首非空input/三区间/模型权限/持久列表核验入口为PM assigned `.local/draft-json-import/pm3957/worker2240-{request,result,verification}.json`；唯一实际thread `01a1b495-1ee5-77d1-aee0-dfc13f6f2fe1`、首turn `01a1b495-1f73-75e1-90d3-bce0736432de` 已核持久nonfork/no-parent、Sol/high、never/full，首次自检回PM，完整源码采用随交付核。W只改上表产品/材料与自己的.local、标准ignored产物，以及下方唯一“Worker交付”小节；Task合同/PM领域及共享文档仅PM写。W不建branch/PR/helper，完成后正常delivered/final，PM独立处理证据，accepted不是自动结果。
 
 ### Worker交付
 
