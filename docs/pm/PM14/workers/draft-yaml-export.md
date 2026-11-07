@@ -1,6 +1,6 @@
 # #2243 正常 Xray 下载已保存 Draft YAML
 
-状态：**原4499470e完整实现/接线/六材料及W/public与PM派前不同输入各一次正常PASS保留；首正式审查发现唯一P1合法JSON字符串语义缺陷，尚无本P1运行复现。4020完整source-only最小建议已交清，稳定SUP明确授权首修正/两批focused/七文档/原PR首repaired fixed head有限区间。当前进入修前focused准备，产品accept/merge/normal2/正式复审均未授。** 唯一 integrating PM14-2243，原 [#2243](https://github.com/wcyws/xui/issues/2243)/[#1081](https://github.com/wcyws/xui/issues/1081)/[PR #2245](https://github.com/wcyws/xui/pull/2245)/W14-2244保持；原正常仅对原输入/原产品版本成立，后续focused不替新head正常证明。
+状态：**首正式P1字符串修正已由原W交回并由PM首集成；三Go包focused及PM一批修前/一批修后真实SQLite/F05接口对照已完成：原三组失败均转为完整语义通过、原JSONbytes不变。当前完成七限定文档与原PR首repaired fixed head checkpoint；产品accept/merge/normal2/正式复审未授。** 原W/public与PM派前不同输入各一次正常PASS及全部原件仅对原输入/原产品版本成立，不能用于新head正常证明；原 [#2243](https://github.com/wcyws/xui/issues/2243)/[#1081](https://github.com/wcyws/xui/issues/1081)/[PR #2245](https://github.com/wcyws/xui/pull/2245)/W14-2244与保全保持。
 
 ## 身份、启动与当前权限
 
@@ -10,7 +10,7 @@ PM assigned `/work/xui/.worktrees/pm14-draft-yaml-export-2243`，唯一分支 `c
 
 首合同区间已以 checkpoint3994交回，三文档提交 `9a2c4bd04579688a20bae51684cc94fd9701ae5d` 和原接口/负例保留。稳定SUP经 `sup3994-pm2243-implementation-first-normal` 明确授权同任务有限续任，已handled3996；接续时原PM thread/branch/capi HOME/CODEX_HOME、Sol/max、clean9a2c与原对象已定向复核，不recreate/register。该已执行区间授权本页下方精确22路径由唯一新正式W实现/接线/六材料，本PM集成和写11文档题内单元；原#2243/#1081/唯一W #2244和原分支保持。PM派前不同输入/完整typed预期/状态规则/newkey独立封存，W/PM各一次完整正常链已完成，原指令/三区间/原件在自有 `.local/draft-yaml-export/implementation-interval/`，不再借此区间新增实现或运行。
 
-4007首PM正常结果及4008原事项已处理；稳定SUP通过原指令 `sup4007-pm2243-pr-formal-review` 明确本页下方新的PR/正式审查有限区间，received4010、handled4011。本次原PM turn `01a1b65a-4cdd-7013-a91d-9dd91970f7b3` 实际Sol/max、never/full、原assigned与capi HOME/CODEX_HOME；原请求/result hash、持久nonfork/native no-parent对象与分支启动HEAD `6d254b46931791380d5e672af4869dd6cb1cb4ed` 保持。完整原指令、三区间和新turn配置/单写核验在自有 `.local/draft-yaml-export/pr-formal-review/startup-receipt.json`。本段只形成原分支唯一产品PR、整理本题11文档限定current并配合SUP管理的唯一Reviewer固定head正式独立审查；产品实现、normal run、accept/merge、创建或控制Reviewer均不授。私有input/expected/DB/key/oracle仍只由PM保管，公开hash/时间/规则/控制结果；原W保持delivered未accepted且不唤醒补验。
+4007首PM正常结果及4008原事项已处理；稳定SUP通过原指令 `sup4007-pm2243-pr-formal-review` 明确本页下方新的PR/正式审查有限区间，received4010、handled4011。该PR段原PM turn `01a1b65a-4cdd-7013-a91d-9dd91970f7b3` 实际Sol/max、never/full、原assigned与capi HOME/CODEX_HOME；原请求/result hash、持久nonfork/native no-parent对象与分支启动HEAD `6d254b46931791380d5e672af4869dd6cb1cb4ed` 保持。完整原指令、三区间和新turn配置/单写核验在自有 `.local/draft-yaml-export/pr-formal-review/startup-receipt.json`。该已执行PR段当时只形成原分支唯一产品PR、整理本题11文档限定current并配合SUP管理的唯一Reviewer固定head正式独立审查；产品实现、normal run、accept/merge、创建或控制Reviewer均不授。私有input/expected/DB/key/oracle仍只由PM保管，公开hash/时间/规则/控制结果；原W保持delivered未accepted且不唤醒补验。
 
 ## 用户结果与保真基准
 
@@ -47,7 +47,7 @@ Query 只接受一个 `format` key 的一个精确值；不 trim/猜测/降级�
 |---|---|
 | C29-F04 / REST | `exportNodeDraft(nodeId, signal?, format?: DraftExportFormat)`，`DraftExportFormat='json'|'yaml'`，默认 JSON；保前两个参数与 `Result<DraftExportAttachment>`。Attachment.filename 为两个固定文件名的 union，Blob 不重建 |
 | C02-F01 薄附属 handler | 同 route/同 exporter，仅 query 格式选择调用原 JSON 方法或新增 YAML 方法。成功直接 bytes，不走 success envelope；失败仍原 C02-F03/common |
-| C27-F05 | 保 `ExportNodeDraft(ctx,nodeID)([]byte,error)` 原实现；新增 `ExportNodeDraftYAML(ctx,nodeID)([]byte,error)`，只调用原方法一次，成功后做纯格式转换 |
+| C27-F05 | 保 `ExportNodeDraft(ctx,nodeID)([]byte,error)` 原实现；新增 `ExportNodeDraftYAML(ctx,nodeID)([]byte,error)`，只调用原方法一次，成功后以标准JSONToken/UseNumber→完整Node做纯格式转换，string/key明确引用、number沿原字面值 |
 | C01-F02 / C01-F21 | 原 caller DB 的一次 WithTx callback→原 GetTx→完整 Draft JSON；原 tx 成功后才把 bytes 给 YAML 转换。新 YAML 方法无第二 tx、SQL、GetOrCreate、身份/编译/缓存/后台/落附件文件 |
 | C00-F04 | 现 `transactor=NewTransactor(deps.DB)`、同库 draftRepository 和 `Services.DraftExporter` 已装配；constructor 仅注入，不执行导出。app/controller.go/router.go 无需产品变化 |
 
@@ -70,7 +70,7 @@ Reference 按 REFERENCES/manifest/PM14 notes 路由，完整来源/版本/hash�
 1. 固定 Xray `5ca6f4b7...` 与 fresh `1c8bf406...` 的完整 DecodeYAMLConfig/LoadYAMLConfig 同文，调用 ghodss.YAMLToJSON→typed JSON→Build，只是参考的 Core 输入路径。
 2. ghodss 固定/fresh `d8423dc...` JSONToYAML 和依赖 yaml.v2 实读并实调；v2 会把部分 raw 数值构造为 float64，本题真实七处反证说明不能直接采用其转换。
 3. 选择 root go.sum 已有的 `gopkg.in/yaml.v3 v3.0.1`（tag commit `f6f7691b...`，MIT/libyaml 与 Apache-2.0）。完整 Node parse/direct-node decode/node emit/resolve 单元与 fresh stable `go.yaml.in/yaml/v3 v3.0.6`（`5a62aba6...`）同文；不升级 shared Reference 或整模块。
-4. `yaml.Unmarshal(originalF05JSON,&yaml.Node)` 保 scalar.Value。只把 mapping/sequence FlowStyle 清为 block；JSON quoted string 保 string，plain JSON number 按是否含 `.eE` 明确 `!!int`/`!!float`，覆盖超 uint64 integer 和超 float64 exponent 的 resolver tag；Encoder 直接 emit Value。数值不取 resolver 返回的 Go 值重编码；原 resolver 仅参与 tag 分类，scalar.Value 不变。无字段 mapper、validator、format 框架或第二来源。
+4. 首接口曾采用JSON当YAML的Node parse，数值三案通过但首正式P1发现它不兼容完整合法JSON strings；该旧接口/七处数值反证按版保留。首修正改为原F05 bytes→标准 `json.Decoder.Token/UseNumber`→完整pair/list Node；string/key用解码后值、`!!str/DoubleQuotedStyle`，number只`json.Number.String()`写scalar.Value，再沿原block/numeric Tag适配及Encoder直接emit。无Go/JS float数值往返/字段map/投影/第二源/额外validator；固定库不升级，失败nil bytes/cause与原只读一次保存源保持。
 
 goccy fresh JSONToYAML 的实际单位仍先 Unmarshal 到 generic values 再 Marshal，未提供本题更短的保精度路径；只核 source，未称其真实接口通过/失败。未采用直接 yaml.Marshal(Draft)：JSON-only tags/嵌入/custom JSON/raw carriers 无法由默认 YAML struct marshal 保持原 F05 形状。原 XUI 的附件/GPL 片段与公开正常材料直接复用，不重造下载框架。
 
@@ -216,7 +216,7 @@ PR固定后，剩余必需输入是稳定SUP管理的唯一正式Reviewer对该e
 
 ## 当前本任工作区间（4020明确授权：首P1修正固定head）
 
-原4007区间已由首正式结论及4020完整最小建议checkpoint交清。稳定SUP的新明确指令 `sup4020-pm2243-first-p1-repair` 已handled4022，非普通ack扩权。原PM新turn `01a1b6b1-bf3e-7a60-8fad-9d939ae444b1` fresh Sol/max、原assigned/branch/capi HOME/CODEX_HOME、never/full；原PM/W对象不变，原W fresh delivered未accepted、idle/completed/null、Sol/high、clean detached103f，两个Go blob与4499逐一相同。原请求/result/非fork持久native对象按已核原件复用，不recreate/register。上个source-only提案turn的runtime诊断原址保留；该段4020已交，当前new turn inProgress/error=null，未以旧诊断代当前失败或重做旧工作。
+原4007区间已由首正式结论及4020完整最小建议checkpoint交清。稳定SUP的新明确指令 `sup4020-pm2243-first-p1-repair` 已handled4022，非普通ack扩权。本首修正段启动turn `01a1b6b1-bf3e-7a60-8fad-9d939ae444b1` 当时fresh Sol/max、原assigned/branch/capi HOME/CODEX_HOME、never/full；原PM/W对象不变，原W当时delivered未accepted、idle/completed/null、Sol/high、clean detached103f，两个Go blob与4499逐一相同。原请求/result/非fork持久native对象按已核原件复用，不recreate/register。上个source-only提案turn的runtime诊断原址保留。收到原事项通知后，当前原PM turn `01a1b6ce-7e53-7fb0-8b5a-7c7f5026db74` 实际Sol/max、never/full、原assigned，inProgress/error=null；attention ready且4024/4025已处理，定向确认上次七文档写入成功和首集成/修后结果，沿同一4020区间完成字段核验及首repaired固定head，不重置结束条件或重做已验批次。配置和恢复原件取自有`p1-repair-01/PM-current-turn-context-receipt.json`及原结果。
 
 ```json
 {
@@ -241,6 +241,26 @@ PR固定后，剩余必需输入是稳定SUP管理的唯一正式Reviewer对该e
 一批修前focused先核三个4020public literal的触发bytes确由真实保存/F05保留，再记实际source/YAML/错误、完整最小DB schema/table/row/BLOB、query_only/total_changes与各导出一次WithTx/GetTx；新nodeID/完整typed预期/metadata执行前固定。PM安排薄driver，不创建Controller/browser，不读取或改私有oracle；本P1实际结果出来前仍source-only。随后原W两Go路径修正+三观察类别真实SQLite/F05回归，保原rich/absent/null/精确number/cause/计数，首原三Go包focused。PM首集成后仅一批修后focused实际调用新ExportNodeDraftYAML，与前置public expected及原F05完整JSON作独立ruamel pure YAML1.2 int/Decimal对照，核原JSON bytes不变；不取旧probe.candidateYAML作被验实现。全部setup写在窗口前，完整原件/log/hash/命令/退出在新的自有 `.local/draft-yaml-export/p1-repair-01/`，原probe/normal材料/私料/seal不改。
 
 唯一Reviewer P1与直接源/手工三组literal/候选完整值取4020原件 `.local/draft-yaml-export/p1-review-proposal/` 及[正式评论](https://github.com/wcyws/xui/pull/2245#issuecomment-6708701916)。续任具体收益是原RawMessage/Save/GetTx/F05→三scanner缺陷→Token/Number/Node writer的已核对应直接用于检查原W是否只修转换并保旧正常证明限制；fresh原身份/单链/产品blob/授权与public source一致，不混source-only、Revieweraccepted、原normal与repairedPASS。只续到本段首repaired固定head/focused checkpoint或更早上述trigger；到界稳定SUP处理turn落实同能力下一有限证明/审查/收口或唯一接续，不自动normal2/第二修正/accept/merge。此依据到首修正checkpoint失效，不以时长/压缩次数或完整用户目标未完延长。
+
+### PM首P1修前/修后focused实际结果与交回边界
+
+原W首修正产品commit `baca0ca5`、交付记录`3ee0840e`由PM完整核源码/原focused日志/preseal后首集成为`87de6681`/`5cdce401`，无冲突；原两Go blob同W，原rich/absent/null/精确数值/source/cause测试全文未改。W首且唯一原三包 `-run DraftExport -count=1` exit0；4024/4025已handle但W仍delivered未accepted，native自然completed/null/idle、clean detached3ee0840e，未唤醒补验或归档清理。
+
+新public三literal来自4020先行manual plan，nodeID/完整六字段和EmptyDocument typed expected/metadata于15:56:11Z封存，再执行原产品blob同4499的一批修前focused。原F05 trigger bytes确实保留、六字段/完整Document与前置预期/SQL一致，三例YAML均nil/0 bytes：slash unknown escape、有效pair invalid Unicode escape、typed/raw literalNEL完整fixture语法error。第三例原summary以为输出differences而断言失败，实际该完整fixture为error；原tool chunk519f0e、collector/verify logs/错误/预期原址保留，无第二batch或改expected，未将source折叠推导当实际变值。
+
+PM同一薄Go driver源码（无本地候选converter，直接调用实际新 `ExportNodeDraftYAML`）在5cdce401重构建后，仅一批修后focused。独立复用public ruamel0.19.1 pure YAML1.2 compose→int/Decimal，对前置完整manual expected与同库F05/SQL：
+
+| public case | 修前实际 | 修后YAML bytes/完整语义 | 原JSON bytes |
+|---|---|---|---|
+| slash raw key/value | conversion error / nil | 454 / 差异0，slash正确 | 同修前逐byte一致 |
+| 有效UTF16 pair raw key/value | conversion error / nil | 485 / 差异0，U+1F600正确 | 同修前逐byte一致 |
+| typed/raw literalNEL | conversion error / nil | 482 / 差异0，U+0085原值保持 | 同修前逐byte一致 |
+
+两批分别为新最小库，实际均5schema对象/3表（node_drafts3、node_revisions0、schema_migrations3），不套旧normal63/28数量。每个JSON/YAML窗口完整schema/table/allrow/typed cell/BLOB hex及DBhash前后完全一致，query_only=1、total_changes12→12；每格式一次WithTx/GetTx，各批总6/6。setup写在窗口前，两collector exit0仅表示采集完成；修前独立verifier exit1记录P1，修后exit0。各driver进程真实退出、PID已不存在，无Controller/browser/normal或SSH。原模块/F05/provider/HTTP/front/六材料未改，fixedyaml.v3实际源与Reference同文。完整输入/预期/seal、命令/stdout/stderr/exit、原JSON/YAML、全SQL、source/preseal和W包索引在自有`.local/draft-yaml-export/p1-repair-01/`；原4020/source-only、原probe与全部正常/失败私料单独保全。
+
+本区间只到上述首修正源码/独立focused、七文档限定单元和原PR第一个repaired固定head checkpoint，精确head取原Issue/PR与该根公开索引，不递归补本Task自身SHA。产品blob中两个Go路径相对4499改变，13个其它产品blob及六材料与原生产build/normal来源保持；**新head未做production SPA/Controller build或normal2，focused不替新head真实HTTP/Blob/保四文本-form/全root-WAL/reopen证明**，旧normal不能外推。产品/W accept、正式复审和merge未授。
+
+到界续任建议：稳定SUP在处理turn核本首结果后明确同任务下一有限正常证明段（如PM不同输入的一次normal2）或唯一接续；需新的前置完整typed预期/metadata/state规则/key，私有值和脚本只由PM持有，不向SUP/W/Reviewer给值，不重启已accepted Reviewer。连续性收益为本PM刚独立核原F05/三类真实错误→新Token/Number/quoted Node→同public预期/原JSONbytes/全SQL对应，紧接核新字节经原HTTP-Blob/四文本及form/全root与reopen会重复最少必要理解且保私有custody；可靠证据为原对象/单写/固定源码/完整公开原件与准确已验未验，没有新unknown/跨scope。该建议只到下一首次完整正常结果checkpoint或更早string/number/完整源/Blob/零写新反证、owner/删除/候选外资源、材料证明增长/上下文不可靠即失效；须先取得SUP明确下一段，不由本结果自动normal2/第二修正/复审/accept/merge。
 
 ## PM首次正常结果与4007到界接续（已执行）
 
