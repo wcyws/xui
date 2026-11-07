@@ -196,11 +196,26 @@ PM派前私有input/完整typed expected/metadata/状态规则/newkey独自固�
 
 ## Worker交付（仅此子节允许 W 更新）
 
-W14-2244原thread `01a1b5ef-df7d-7540-b078-7cb40220a1d4` 已核：capi自有HOME/CODEX_HOME、Sol/high、never/full、持久nonfork/native无parent、assigned clean detached seed7145；原request/result/首Task input三区间逐值一致，实际startup receipt/list在本人 `.local/draft-yaml-export/startup/`，直属PM指令 `pm2243-w2244-startup-exact` 已handled3997。首startup脚本误选AGENTS注入被assert阻断，未有产品动作；后按ordinal11首Task input纠正并真实写成receipt后report，原说明保留。
+W14-2244原thread `01a1b5ef-df7d-7540-b078-7cb40220a1d4` 已核：capi自有HOME/CODEX_HOME、Sol/high、never/full、持久nonfork/native无parent、assigned clean detached seed7145；原request/result/首Task input三区间逐值一致。实际startup receipt/list在本人 `.local/draft-yaml-export/startup/`。直属PM启动指令已handled3997；已fetch定向读published `dd64c21189ac78d053c86f61fdd75082cb795483` Task/PM14实际元数据并纳入自有local receipt，handled3999，无PM-owned文档cherry-pick。首脚本误选AGENTS注入assert阻断、无产品动作；纠正首Task ordinal11及真实receipt原件保留。
 
-当前原F05完整JSON→固定yaml.v3 Node、同route格式guard/REST原Blob/两按钮与来源代际首实现已接线；focused Go与Web通过，六材料已成文，生产build及本人一次public正常链待核。仅Task指定产品/六材料路径，无helper/其它Role/分支/PR、业务删除或PM私料读取。
+完整首实现与六材料commit **`99ab545d2fa86e58d6d18d491501573ac966e13d`**，仅22条已授权实际产品/材料与本子节；`go.sum`无变、go.mod仅固定yaml.v3 v3.0.1 direct require。最终说明commit由本次原Git交付回执提供。原F05方法直接调用一次→完整JSON→yaml.Node仅block Style/数字Tag小适配，无SQL/validator/cache/第二源；同route/HTTP guard/原错误与bytes、REST原Blob/旧JSON默认、两按钮共用pending/代际完整接线。构造/router/XrayPage/Basic form/import/store/types均未改，原永久owner/route保持。GPL来源注释与固定/fresh采用依据保留。
 
-本次连续性自查：仍在原W区间内，完整已读provider/consumer与固定/fresh Node源码、原Blob/表单状态及已成文公开typed预期直接耦合到下一唯一正常链；现在交接会拆断已固定输入→实际Save/原附件/全DB→同库重开的证明对应。可靠依据是可复核startup原对象/区间/seed、现有真实focused原件和静态源码，未将测试或runner状态冒正常能力。只续到本次生产build/首public完整normal结果与准确交PM；完整typed/raw/Blob/只读反证、候选外path/provider/schema/关键业务/删除/owner/mask冲突、第二normal需求或上下文可靠性下降即失效，提前交直属PM，不自动扩段。
+Focused与本人production embedded build通过：原三Go包`-run DraftExport`真实SQLite完整源/精度/null/只读/missing-cause、HTTP query/body前拒绝/两格式/原errors、same-DB route；TS typecheck、REST同Blob/headers/error/abort和JSON保持、YAML Node/API/ABA/unmount及正常页面组件。最初focused空mapping断言误把合同允许`{}`当必须block，已按本题空集合合同修正，仅测试改动，原失败日志与r2通过均在 `.local/draft-yaml-export/checks/`。Go实际工具为自有go1.27.1，未改module Go版本或升级依赖；生产build常规chunk/install-script提示不影响exit0。
+
+本人新public input/full typed expected在产品run前独立静态成文并固定于 `.local/draft-yaml-export/public-seal/`，`2026-11-07T12:30:32.170916+00:00`：input SHA256 `76e5309d15bf9422942ae1b5ddcfd57deb4c834738a5c9da90d5c99e15176bef`，expected `dbd73cacc2bd436785bef77a47df02f9d1c3734c4bbfebea697aa749d46836a1`，版本均为十进制string；原件/0400字节与hash保持，未读PM私料或从候选输出造expected。六材料完整接口/复现/普通来源与限制取 [materials README](draft-yaml-export-materials/README.md)。production binary SHA256 `06f35fc325c2548f5982f4f6594cd38fc542e68cdd5ccd5fa1acd9e7b3b58056`；build/SPA/setup/source原hash在seal receipt。
+
+**本人唯一一次public完整正常链通过**，原址 `.local/draft-yaml-export/public-normal-01/`，wrapper exit0、`verification.json`与实际附件/HTTP/UI/全state原件齐全：正常saved Node→四lossless文本→唯一真实Save/PATCH，saved version **9007199254741018**、完整typed expected/CreatedAt/applied保持/UpdatedAt仅Save改变；写四unsaved文本含invalid raw_patch、真实Basic dialog修改tag不Submit，再分别真实JSON/YAML按钮下载。每次capture全四文本/完整dialog fields与DOM，全部保持，source均为持久Draft。每下载窗口63schema对象/28表/全row/BLOB query_only完整前后及saved state一致，零持久业务写。正常HTTP/polling保持，无Compile/Push/Node/Core/SSH listener/API stub。
+
+| 实际附件 | first / reopened bytes与SHA256 |
+|---|---|
+| JSON `xui-node-draft.json` | 两次11747 bytes，`55f00bde801d021021327f3a8d8e0aee4c56170226d99f94066ed3ec10580d68` |
+| YAML `xui-node-draft.yaml` | 两次18956 bytes，`55617b4e19aa4b4ad2ae7680e923a84da983bf3265a27a09fa915b136342e678` |
+
+四个真实Browser download事件/固定name与HTTP header均有据，每个file=实际HTTP bytes，同格式restart逐byte一致；独立ruamel0.19.1 pure YAML1.2 compose→Pythonint/Decimal核完整六字段/所有typed与raw精确数值/null/presence/metadata/列表顺序，不用JS Number/float或字段投影。YAML scalar counts str860/int114/float12/null82/bool53。原CDP与native-fetch观察器只读真实response.clone且返回原Promise/原参数，未替换product响应；本次Inspector body读失败0。
+
+真实退出后同DB/key、新ControllerPID/新Chromeprofile不再Save，第二正常进程仅GET并再次下载两个原附件。Controller/Chrome四实际PID **4143062/4143093/4144494/4144535** 均capi UID1002、同隔离namespace `net:[4026533639]`、实际exit0并在host `/proc`均不存在；host namespace `net:[4026533405]`保持，隔离namespace无残留capi进程/listener、无persistent namespace注册。首setup前实际only-lo/无外路由/零原listener、HTTP18080/CDP18081/fixtureSSHPort1不同。root仅unshare/lo并setpriv回capi，正常key原址保全；`host-cleanup-receipt.json`、`network-isolation.json`、`processes.json`、`cleanup.json`均有据。
+
+本任到界：完整实现/接线、focused、六材料与一次public正常原件已交清，**Worker delivered≠PM accepted**。下一接续点是唯一PM14-2243按原不同派前封存输入首集成/自构建及独立亲验；W无第二normal、其它Role/分支/PR/PM-private/远端或mask权限。若PM发现明确返修，以同任务精确有限决定恢复原W；原数据/refs/失败与成功根/keys/输入expected/seals/消息保留，不回收。
 
 ## 保全
 
