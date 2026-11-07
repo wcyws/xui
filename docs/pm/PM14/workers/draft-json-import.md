@@ -236,6 +236,17 @@ W的setup.go/run.mjs必须能读调用者给的外部input/expected、原primary
 
 expected文件是派前独立literal：documents(initial_target/initial_other/imported/edited/nullable/restored)完整typed Document；versions为各次明确保存的精确int64；metadata为明确目标/原CreatedAt/LastApplied及实际writer UpdatedAt规则；compile列当前14字段和本次源/身份/映射/支持Core预期；cancel与独立表/otherDraft/A fixture保持规则。调用入口只读其原bytes。PM自己的第一份准备稿发现UI direct与非法/缺失VLESS payload，未派W/运行产品；旧根封存不改，新正确literal按freedom与每个VLESS decryption/flow写定，最小Compile依据是当前源码，不是复跑产品或从输出造期望。无须W读PM旧/新期望值；普通接口接线方法由W自主选择并写README原argv。
 
+派前封存的外部材料使用下列字段名和形状；这里仅公开接口，不公开任何PM literal值。W首材料读取器尚使用另一套大小写/键名，PM源码审查已定位，须在原材料路径对齐后交完整包，不修改或投影掉调用者期望：
+
+- `credential` 为 `ID/Name/Kind/Username/PlainSecret`；Node/Client/Binding仍取现Go实体字段。
+- `a_marker` 为 `client_id/node_id/uplink/downlink`；`b_marker` 为 `client_id/uplink/downlink/version`。以当前本地counter/Controller B usage、水位、immutable history schema准备非零标记并披露，不能因未匹配JSON字段而静默写零值。`b_marker.version`不是当前usage/history/watermark的列，原输入补充字段保全且明确未消费，不为它新增业务列或传播规则；本次版本证明仍取目标Draft五次保存的精确版本。
+- `expected.documents` 六个stage已是完整typed Document，原bytes只读，不能由实际输出回填。`expected.metadata` 为 `node_id/created_at/last_applied_revision/updated_at_rule`，不得重新编码成另一套字段丢失约束。
+- `expected.versions` 为 `initial/after_primary_import/after_explicit_edit_save/after_nullable_import/after_restore_save`；它们分别对应 `initial_target/imported/edited/nullable/restored`，不能用stage名直接取不存在的键。
+- `expected.compile` 为 `required_fields/node_id/core_type/target_version/api_address/selected_client_id/stat_identity/inbound_id/outbound_ids/service_identities/relay_outbounds/nullable_before_explicit_restore_error`。完整14字段实际响应与源/身份/路由映射按这些预封值核，空service/relay保持原provider的null/空边界，不将fixture计为空业务成员；预封的optional失败期望与实际未执行边界分别报告。
+- `expected.cancel` 是 `import_POST_count/DB_changes/local_text_changes` 的对象；`expected.preserve` 是 `other_draft/tables/node_A/applied` 的对象；`expected.numeric_tokens` 是数组。读取器不能按旧样例的string/count结构删去这些断言。
+
+W可继续选用一个外部 `--edits` 包装或独立文本argv；PM只从原封存编辑文本和输入组装调用包装，不改变literal或typed期望，也不从W结果制造新oracle。正常原Basic Submit应先核完整local结果再Save，不能用文本覆写隐藏原表单失值。W公开例子按相同键名使用自己的literal，所有先前运行的原input/expected/root和失败继续保留；修复读取/观察材料属于原首完整结果，不增加产品路径、Role、业务或PM proof次数。
+
 ## 本次有界续任依据与下一接续点
 
 3955修正完整首冻结已审，SUP3957明确让原PM有界续任到首完整集成及一次独立正常proof首结果。连续性收益仍是刚核Templates源可选链/目标四selector与索引、两Copy源缺项/target required条件、Xray立即Relay和Hostname现呈现链，这些共同决定唯一W最小路径和真实定向断言；现在交接会重复这项必要消费判断。核心service/HTTP/独立状态合同和原一次provider/Reference不重新调查或执行。
