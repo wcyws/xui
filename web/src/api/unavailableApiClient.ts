@@ -1,4 +1,4 @@
-import type { DraftExportAttachment } from './types';
+import type { DraftExportAttachment, DraftExportFormat } from './types';
 import type { CommandPreset, CommandPresetInput, CommandPresetDelete } from './types';
 import type { CFXHTTPPreset, CFXHTTPPresetInput, HostnameBindingInput } from '../features/certificates/types';
 import type { DNSRecords, DNSUpsertInput } from './types';
@@ -63,7 +63,7 @@ class UnavailableApiClient implements ApiClient {
   deleteRelay(_id: string): Promise<Result<RelayMutation>> { return unavailable(); }
   deployRelay(_id: string): Promise<Result<TaskRecord[]>> { return unavailable(); }
 
-  exportNodeDraft(_nodeId: string, _signal?: AbortSignal): Promise<Result<DraftExportAttachment>> { return unavailable(); }
+  exportNodeDraft(_nodeId: string, _signal?: AbortSignal, _format?: DraftExportFormat): Promise<Result<DraftExportAttachment>> { return unavailable(); }
   backupController(_signal?: AbortSignal): Promise<Result<ControllerBackup>> { return unavailable(); }
   previewControllerRestore(_file: File, _signal?: AbortSignal): Promise<Result<ControllerRestorePreview>> { return unavailable(); }
   restoreController(_file: File): Promise<Result<TaskRecord>> { return unavailable(); }

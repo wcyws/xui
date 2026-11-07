@@ -1,8 +1,8 @@
 # PM00 — Controller Platform, Store Core & Task Runtime
 
-## 已保存 Draft JSON 附属装配 #2237
+## 已保存 Draft JSON/YAML 附属装配 #2243（保原#2237）
 
-Integrating PM14-2237 在原 caller-owned DB/transactor/draftRepository 上装配 `Services.DraftExporter`，构造只注入；C02-F01 下薄 `recovery.NewDraftExportHandler` 注册 bodyless/queryless `GET /api/v1/nodes/{id}/draft/export`。C27-F05 一次 WithTx→原 C01-F21.GetTx→完整 Draft JSON，缺行/读失败保原错误，不初始化或读取 NodeClients；C02-F03 只处理失败 envelope，成功为原 JSON 附件 bytes。C01-F02 的本题 GET 只读 caller 不改变原 B GET 或事务算法；C02-F54 仍 DD。合同、正常嵌入 SPA 与独立验收状态取 [唯一任务](../PM14/workers/draft-json-export.md)，永久平台 ownership 和原资源生命周期保持。
+Integrating PM14-2243保#2237原caller-owned DB/transactor/draftRepository与Services.DraftExporter装配，仅原C02-F01薄recovery.NewDraftExportHandler接受精确path/空body和可选format=json或yaml；无query保原JSON。C27-F05一次WithTx→C01-F21.GetTx→完整JSON，YAML在原JSON后薄Node转换；不初始化或读取NodeClients，不改变C01-F02 supplied-tx或provider算法。成功固定JSON/YAML原bytes附件，错误仍C02-F03安全envelope，C02-F54 DD、当前105路由不新增。完整合同/六材料、原版本normal2与首P1/P2证明、完整R3判断/PM产品验收及唯一PR实际收口事实取 [唯一任务](../PM14/workers/draft-yaml-export.md)，永久平台ownership和原资源生命周期保持；原#2239 JSON导入装配保持。
 
 ## Controller Docker 部署 #2032
 

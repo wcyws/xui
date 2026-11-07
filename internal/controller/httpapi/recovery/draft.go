@@ -4,6 +4,7 @@ import (
 	"errors"
 	"io"
 	"net/http"
+	"net/url"
 	"strconv"
 	"strings"
 
@@ -31,8 +32,18 @@ func (h *DraftExportHandler) Handle(w http.ResponseWriter, r *http.Request) erro
 		return errors.Join(err, common.WriteAPIResultContext(w, r.Context(), result.Err[any](err)))
 	}
 	nodeID := r.PathValue("id")
-	if nodeID == "" || strings.TrimSpace(nodeID) != nodeID || r.URL.RawQuery != "" || r.URL.ForceQuery {
-		return fail(derrors.New(derrors.CodeInvalid, "Draft export requires an exact Node path and no query"))
+	format := "json"
+	query, queryErr := url.ParseQuery(r.URL.RawQuery)
+	if nodeID == "" || strings.TrimSpace(nodeID) != nodeID || queryErr != nil ||
+		r.URL.RawQuery == "" && r.URL.ForceQuery {
+		return fail(derrors.New(derrors.CodeInvalid, "Draft export requires an exact Node path and format"))
+	}
+	if r.URL.RawQuery != "" {
+		values := query["format"]
+		if len(query) != 1 || len(values) != 1 || (values[0] != "json" && values[0] != "yaml") {
+			return fail(derrors.New(derrors.CodeInvalid, "Draft export format must be json or yaml"))
+		}
+		format = values[0]
 	}
 	if r.Body != nil {
 		var first [1]byte
@@ -41,7 +52,13 @@ func (h *DraftExportHandler) Handle(w http.ResponseWriter, r *http.Request) erro
 			return fail(derrors.New(derrors.CodeInvalid, "Draft export requires an empty body").WithWrap(err))
 		}
 	}
-	body, err := h.service.ExportNodeDraft(r.Context(), nodeID)
+	var body []byte
+	var err error
+	if format == "yaml" {
+		body, err = h.service.ExportNodeDraftYAML(r.Context(), nodeID)
+	} else {
+		body, err = h.service.ExportNodeDraft(r.Context(), nodeID)
+	}
 	if err != nil {
 		return fail(err)
 	}
@@ -52,6 +69,10 @@ func (h *DraftExportHandler) Handle(w http.ResponseWriter, r *http.Request) erro
 	w.Header().Set(common.RequestIDHeader, requestID)
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.Header().Set("Content-Disposition", "attachment; filename=xui-node-draft.json")
+	if format == "yaml" {
+		w.Header().Set("Content-Type", "application/yaml")
+		w.Header().Set("Content-Disposition", "attachment; filename=xui-node-draft.yaml")
+	}
 	w.Header().Set("Content-Length", strconv.Itoa(len(body)))
 	w.WriteHeader(http.StatusOK)
 	_, err = w.Write(body)

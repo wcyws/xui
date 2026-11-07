@@ -13,22 +13,24 @@ try {
   globalThis.IS_REACT_ACT_ENVIRONMENT = true;
   const { testDraftExport } = await vite.ssrLoadModule('/src/api/draft-export.test.ts');
   await testDraftExport(assert);
+  await runDraftExportPageTest(vite);
   const { DraftExport } = await vite.ssrLoadModule('/src/features/xray/DraftExport.tsx');
   const pending = [], clicked = [], blobs = [], revoked = [];
   const blob = new Blob(['{"big":9007199254740993123}']);
-  const makeClient = () => ({ exportNodeDraft: (nodeId, signal) => new Promise(resolve => pending.push({ nodeId, signal, resolve })) });
+  const makeClient = () => ({ exportNodeDraft: (nodeId, signal, format) => new Promise(resolve => pending.push({ nodeId, signal, format, resolve })) });
   const a = makeClient(), b = makeClient();
   URL.createObjectURL = value => { blobs.push(value); return 'blob:original'; };
   URL.revokeObjectURL = value => revoked.push(value);
   globalThis.document = { createElement: () => ({ click() { clicked.push(this.download); }, remove() {} }), body: { appendChild() {} } };
   const props = (client = a, nodeId = 'A', disabled = false) => ({ client, nodeId, disabled });
   const render = p => React.createElement(DraftExport, p);
-  const button = () => renderer.root.findByType('button');
-  const start = async () => { await act(async () => { button().props.onClick(); button().props.onClick(); }); return pending.at(-1); };
-  const finish = async (request, error = false) => act(async () => request.resolve(error ? { ok: false, error: { phase: 'fetch', cause: 'backend_error', message: 'old-error', code: 'NOT_FOUND', requestId: 'old-source' } } : { ok: true, value: { blob, filename: 'xui-node-draft.json' } }));
+  const button = (format = 'json') => renderer.root.findAllByType('button').find(b => b.children.join('') === `Download saved Draft ${format.toUpperCase()}`);
+  const start = async (format = 'yaml') => { await act(async () => { button(format).props.onClick(); button(format === 'yaml' ? 'json' : 'yaml').props.onClick(); }); return pending.at(-1); };
+  const finish = async (request, error = false) => act(async () => request.resolve(error ? { ok: false, error: { phase: 'fetch', cause: 'backend_error', message: 'old-error', code: 'NOT_FOUND', requestId: 'old-source' } } : { ok: true, value: { blob, filename: `xui-node-draft.${request.format}` } }));
   await act(async () => { renderer = create(render(props())); });
   let request = await start(); assert.equal(pending.length, 1); assert.equal(button().props.disabled, true);
-  await finish(request); assert.equal(blobs[0], blob); assert.deepEqual(clicked, ['xui-node-draft.json']); assert.deepEqual(revoked, ['blob:original']);
+  await finish(request); assert.equal(blobs[0], blob); assert.deepEqual(clicked, ['xui-node-draft.yaml']); assert.equal(request.format, 'yaml'); assert.deepEqual(revoked, ['blob:original']);
+  request = await start('json'); await finish(request); assert.equal(clicked.at(-1), 'xui-node-draft.json');
   const clicks = clicked.length;
   // Direct prop transitions also test ABA even without an enclosing remount.
   request = await start(); await act(async () => renderer.update(render(props(a, 'B')))); assert.equal(request.signal.aborted, true);
@@ -63,7 +65,7 @@ export async function runDraftExportPageTest(vite) {
   const ok = value => ({ ok: true, value });
   const nodes = ['A', 'B'].map(id => ({ id, alias: id, host: 'synthetic', sshPort: 22, credentialId: 'synthetic', createdAt: saved.created_at, updatedAt: saved.updated_at }));
   let listResolve, listFailure = false;
-  const a = Object.assign(Object.create(unavailableApiClient), { listNodes: async () => ok(nodes), getDraft: async id => ok({ draft: { ...saved, node_id: id }, node_clients: [] }), exportNodeDraft: (id, signal) => new Promise(resolve => pending.push({ id, signal, resolve })) });
+  const a = Object.assign(Object.create(unavailableApiClient), { listNodes: async () => ok(nodes), getDraft: async id => ok({ draft: { ...saved, node_id: id }, node_clients: [] }), exportNodeDraft: (id, signal, format) => new Promise(resolve => pending.push({ id, signal, format, resolve })) });
   const b = Object.assign(Object.create(a), { listNodes: () => new Promise(resolve => { listResolve = () => resolve(listFailure ? { ok: false, error: { phase: 'fetch', cause: 'backend_error', message: 'list failure' } } : ok(nodes)); }) });
   let swapClient, navigate, renderer;
   function Harness() {
@@ -76,9 +78,9 @@ export async function runDraftExportPageTest(vite) {
   const area = group => renderer.root.findAllByType('textarea').find(a => a.props['aria-label'] === group);
   const texts = () => Object.fromEntries(['inbounds', 'outbounds', 'core', 'raw_patch'].map(g => [g, area(g).props.value]));
   const markup = () => JSON.stringify(renderer.toJSON());
-  const download = async () => { await act(async () => { button('Download saved Draft JSON').props.onClick(); }); return pending.at(-1); };
+  const download = async () => { await act(async () => { button('Download saved Draft YAML').props.onClick(); }); return pending.at(-1); };
   const blob = new Blob(['{"node_id":"A","draft_version":1}']);
-  const finish = async request => act(async () => request.resolve(ok({ blob, filename: 'xui-node-draft.json' })));
+  const finish = async request => act(async () => request.resolve(ok({ blob, filename: `xui-node-draft.${request.format}` })));
   try {
     URL.createObjectURL = b => { seenBlobs.push(b); return 'blob:saved'; }; URL.revokeObjectURL = () => {};
     globalThis.document = { createElement: () => ({ click() { clicked.push(this.download); }, remove() {} }), body: { appendChild() {} } };

@@ -5,6 +5,7 @@ import (
 	"context"
 	"database/sql"
 	"encoding/json"
+	"gopkg.in/yaml.v3"
 	"net/http/httptest"
 	"net/url"
 	"testing"
@@ -50,6 +51,28 @@ func TestBuildControllerDraftExportUsesSameSavedDatabase(t *testing.T) {
 		if w.Code != 200 || !bytes.Equal(w.Body.Bytes(), want) {
 			t.Fatalf("%d %s", w.Code, w.Body)
 		}
+	}
+	yamlWant, err := controller.Services.DraftExporter.ExportNodeDraftYAML(ctx, nodeID)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, suffix := range []string{"?format=json", "?format=yaml"} {
+		w := httptest.NewRecorder()
+		router.ServeHTTP(w, httptest.NewRequest("GET", "/api/v1/nodes/"+url.PathEscape(nodeID)+"/draft/export"+suffix, nil))
+		expected := want
+		if suffix == "?format=yaml" {
+			expected = yamlWant
+		}
+		if w.Code != 200 || !bytes.Equal(w.Body.Bytes(), expected) {
+			t.Fatalf("%s: %d %s", suffix, w.Code, w.Body)
+		}
+	}
+	var node yaml.Node
+	if err = yaml.Unmarshal(yamlWant, &node); err != nil {
+		t.Fatal(err)
+	}
+	if node.Content[0].Kind != yaml.MappingNode || len(node.Content[0].Content) != 12 {
+		t.Fatal("six fields")
 	}
 	db.QueryRow("SELECT total_changes()").Scan(&after)
 	if before != after {
