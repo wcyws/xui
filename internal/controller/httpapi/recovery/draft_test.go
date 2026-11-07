@@ -90,7 +90,7 @@ func TestDraftExportHandlerRejectsInputsBeforeReading(t *testing.T) {
 			case "id-space":
 				r.SetPathValue("id", " node")
 			case "query":
-				r.URL.RawQuery = "format=json"
+				r.URL.RawQuery = "format=unknown"
 			case "bare-query":
 				r.URL.ForceQuery = true
 			case "body":
@@ -125,5 +125,68 @@ func TestDraftExportHandlerOriginalErrorsRemainSafe(t *testing.T) {
 	err := NewDraftExportHandler(nil).Handle(w, draftExportRequest(nil))
 	if err == nil || w.Code != 503 {
 		t.Fatal("unavailable")
+	}
+}
+
+func TestDraftExportHandlerFormatsAndGuards(t *testing.T) {
+	for _, format := range []string{"json", "yaml"} {
+		reader := &draftExportRead{}
+		service := backup.NewDraftExportService(draftExportTx{}, reader)
+		h := NewDraftExportHandler(service)
+		r := draftExportRequest(nil)
+		r.URL.RawQuery = "format=" + format
+		w := httptest.NewRecorder()
+		if e := h.Handle(w, r); e != nil {
+			t.Fatal(e)
+		}
+		var want []byte
+		var e error
+		mime := "application/json; charset=utf-8"
+		if format == "yaml" {
+			want, e = service.ExportNodeDraftYAML(r.Context(), r.PathValue("id"))
+			mime = "application/yaml"
+		} else {
+			want, e = service.ExportNodeDraft(r.Context(), r.PathValue("id"))
+		}
+		if e != nil || w.Code != 200 || !bytes.Equal(w.Body.Bytes(), want) || reader.calls != 2 || w.Result().ContentLength != int64(len(want)) {
+			t.Fatalf("%s: %d %v", format, w.Code, e)
+		}
+		if w.Header().Get("Content-Type") != mime || w.Header().Get("Content-Disposition") != "attachment; filename=xui-node-draft."+format {
+			t.Fatal(w.Header())
+		}
+	}
+	for _, query := range []string{"format=", "format", "format=YAML", "format=%20yaml", "format=yaml&format=json", "source=saved", "format=yaml&other=x", "format=%zz", "format=yaml;x=x", "&"} {
+		reader := &draftExportRead{}
+		r := draftExportRequest(nil)
+		r.URL.RawQuery = query
+		w := httptest.NewRecorder()
+		e := NewDraftExportHandler(backup.NewDraftExportService(draftExportTx{}, reader)).Handle(w, r)
+		if e == nil || w.Code != 400 || reader.calls != 0 || w.Header().Get("Content-Disposition") != "" {
+			t.Fatalf("query %q: %d calls %d", query, w.Code, reader.calls)
+		}
+	}
+	for _, format := range []string{"json", "yaml"} {
+		cause := errors.New("original private cause")
+		for _, row := range []struct {
+			code   de.Code
+			status int
+		}{{de.CodeNotFound, 404}, {"drafts.repo_get_failed", 500}, {de.CodeUnavailable, 503}} {
+			reader := &draftExportRead{err: de.New(row.code, "safe").WithWrap(cause)}
+			r := draftExportRequest(nil)
+			r.URL.RawQuery = "format=" + format
+			w := httptest.NewRecorder()
+			e := NewDraftExportHandler(backup.NewDraftExportService(draftExportTx{}, reader)).Handle(w, r)
+			if !errors.Is(e, cause) || w.Code != row.status || strings.Contains(w.Body.String(), cause.Error()) || w.Header().Get("Content-Disposition") != "" {
+				t.Fatal(w.Code, e)
+			}
+		}
+		reader := &draftExportRead{}
+		r := draftExportRequest(strings.NewReader("{}"))
+		r.URL.RawQuery = "format=" + format
+		w := httptest.NewRecorder()
+		e := NewDraftExportHandler(backup.NewDraftExportService(draftExportTx{}, reader)).Handle(w, r)
+		if e == nil || w.Code != 400 || reader.calls != 0 {
+			t.Fatal("body read provider")
+		}
 	}
 }

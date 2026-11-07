@@ -11,6 +11,8 @@ import (
 	"testing"
 	"time"
 
+	"gopkg.in/yaml.v3"
+
 	"github.com/wcyws/xui/internal/controller/app"
 	"github.com/wcyws/xui/internal/controller/backup"
 	"github.com/wcyws/xui/internal/controller/drafts"
@@ -43,7 +45,7 @@ func TestDraftExportSavedSQLiteIsCompleteAndReadOnly(t *testing.T) {
 		t.Fatal(err)
 	}
 	repo := storedrafts.NewRepository(db, storecore.NewTransactor(db))
-	raw := `{"schema_version":"xui-draft/v1","inbounds":[{"id":"z","tag":"z","protocol":"vless","port":0,"protocol_config":{"big":9007199254740993123},"transport":{"Kind":"xhttp","Raw":{},"XHTTP":{"ScMaxBufferedPosts":9223372036854775807}},"security":{"Kind":"tls","TLS":{"ServerName":"秘密","Certificates":[{"ocspStapling":18446744073709551615}]}},"sockopt":{"tcpFastOpen":false,"happyEyeballs":{"tryDelayMs":18446744073709551615}},"final_mask":{"tcp":[{"type":"unknown","settings":{"decimal":2.370,"big":9007199254740993123}},{"type":"unknown","settings":null}],"quicParams":{"maxIdleTimeout":9223372036854775807}},"xmux":{"hKeepAlivePeriod":9223372036854775807}},{"id":"a","tag":"a","protocol":"hysteria2","port":0}],"outbounds":[{"id":"z","tag":"z","protocol":"freedom","protocol_config":{"big":-9223372036854775808},"vless":{"id":"unselected","download_settings":{"address":"download","transport":{"Kind":"xhttp","XHTTP":{"Mode":"auto"}},"security":{"Kind":"none"}}},"wireguard":{"private_key":"synthetic","reserved":"AQID"}},{"id":"a","tag":"a","protocol":"blackhole"}],"core":{"core_type":"xray","target_version":"synthetic","api_address":"127.0.0.1:19085"},"raw_patch":{"present":true,"value":{"big":9007199254740993123,"decimal":2.370,"exponent":1e+7,"null":null,"list":["z","a","z"]}}}`
+	raw := `{"schema_version":"xui-draft/v1","inbounds":[{"id":"z","tag":"z","protocol":"vless","port":0,"protocol_config":{"big":9007199254740993123},"transport":{"Kind":"xhttp","Raw":{},"XHTTP":{"ScMaxBufferedPosts":9223372036854775807}},"security":{"Kind":"tls","TLS":{"ServerName":"秘密","Certificates":[{"ocspStapling":18446744073709551615}]}},"sockopt":{"tcpFastOpen":false,"happyEyeballs":{"tryDelayMs":18446744073709551615}},"final_mask":{"tcp":[{"type":"unknown","settings":{"decimal":2.370,"big":9007199254740993123}},{"type":"unknown","settings":null}],"quicParams":{"maxIdleTimeout":9223372036854775807}},"xmux":{"hKeepAlivePeriod":9223372036854775807}},{"id":"a","tag":"a","protocol":"hysteria2","port":0}],"outbounds":[{"id":"z","tag":"z","protocol":"freedom","protocol_config":{"big":-9223372036854775808},"vless":{"id":"unselected","download_settings":{"address":"download","transport":{"Kind":"xhttp","XHTTP":{"Mode":"auto"}},"security":{"Kind":"none"}}},"wireguard":{"private_key":"synthetic","reserved":"AQID"}},{"id":"a","tag":"a","protocol":"blackhole"}],"core":{"core_type":"xray","target_version":"synthetic","api_address":"127.0.0.1:19085"},"raw_patch":{"present":true,"value":{"big":9007199254740993123,"decimal":2.370,"long":0.27182818284590452353602874713526624977572470936995,"huge":123456789012345678901234567890123456789,"overflow":7e4000,"underflow":7e-4000,"exponent":1e+7,"null":null,"list":["z","a","z"]}}}`
 	var document drafts.Document
 	if err = json.Unmarshal([]byte(raw), &document); err != nil {
 		t.Fatal(err)
@@ -96,6 +98,11 @@ func TestDraftExportSavedSQLiteIsCompleteAndReadOnly(t *testing.T) {
 		if !bytes.Equal(body, wantBytes) {
 			t.Fatal("export differs from complete saved Draft")
 		}
+		yamlBody, yamlErr := service.ExportNodeDraftYAML(ctx, id)
+		if yamlErr != nil {
+			t.Fatal(yamlErr)
+		}
+		assertDraftYAMLJSON(t, yamlBody, wantBytes)
 		var fields map[string]json.RawMessage
 		json.Unmarshal(body, &fields)
 		if len(fields) != 6 {
@@ -116,11 +123,11 @@ func TestDraftExportSavedSQLiteIsCompleteAndReadOnly(t *testing.T) {
 			}
 		}
 	}
-	if txCalls != 3 || reads != 3 {
+	if txCalls != 6 || reads != 6 {
 		t.Fatalf("calls %d/%d", txCalls, reads)
 	}
 	for _, id := range []string{"missing", "bad"} {
-		body, e := service.ExportNodeDraft(ctx, id)
+		body, e := service.ExportNodeDraftYAML(ctx, id)
 		if body != nil || e == nil {
 			t.Fatalf("%s: %q/%v", id, body, e)
 		}
@@ -154,7 +161,7 @@ func TestDraftExportReturnsNoBytesWhenTransactionFailsAfterRead(t *testing.T) {
 		reads++
 		return drafts.Draft{Document: drafts.EmptyDocument()}, nil
 	}})
-	body, err := s.ExportNodeDraft(context.Background(), "node")
+	body, err := s.ExportNodeDraftYAML(context.Background(), "node")
 	if body != nil || !errors.Is(err, cause) || reads != 1 {
 		t.Fatalf("body/error/reads=%q/%v/%d", body, err, reads)
 	}
@@ -167,7 +174,7 @@ func TestDraftExportPreservesMarshalAndContextCauses(t *testing.T) {
 		d.RawPatch.Value = json.RawMessage("{")
 		return drafts.Draft{Document: d}, nil
 	}})
-	body, err := s.ExportNodeDraft(context.Background(), "node")
+	body, err := s.ExportNodeDraftYAML(context.Background(), "node")
 	var syntax *json.SyntaxError
 	if body != nil || !errors.As(err, &syntax) {
 		t.Fatalf("marshal cause=%v", err)
@@ -175,8 +182,77 @@ func TestDraftExportPreservesMarshalAndContextCauses(t *testing.T) {
 	ctx, cancel := context.WithCancel(context.Background())
 	cancel()
 	s = backup.NewDraftExportService(storecore.NewTransactor(nil), exportReader{})
-	body, err = s.ExportNodeDraft(ctx, "node")
+	body, err = s.ExportNodeDraftYAML(ctx, "node")
 	if body != nil || !errors.Is(err, context.Canceled) {
 		t.Fatal(err)
+	}
+}
+
+// Compare every JSON value through Node scalar text, never float64 decoding.
+func assertDraftYAMLJSON(t *testing.T, body, want []byte) {
+	t.Helper()
+	var document yaml.Node
+	if err := yaml.Unmarshal(body, &document); err != nil {
+		t.Fatal(err)
+	}
+	var encode func(*yaml.Node) json.RawMessage
+	encode = func(n *yaml.Node) json.RawMessage {
+		switch n.Kind {
+		case yaml.DocumentNode:
+			return encode(n.Content[0])
+		case yaml.MappingNode:
+			if len(n.Content) > 0 && n.Style&yaml.FlowStyle != 0 {
+				t.Fatal("nonempty mapping must be block")
+			}
+			m := map[string]json.RawMessage{}
+			for i := 0; i < len(n.Content); i += 2 {
+				m[n.Content[i].Value] = encode(n.Content[i+1])
+			}
+			b, e := json.Marshal(m)
+			if e != nil {
+				t.Fatal(e)
+			}
+			return b
+		case yaml.SequenceNode:
+			if len(n.Content) > 0 && n.Style&yaml.FlowStyle != 0 {
+				t.Fatal("nonempty sequence must be block")
+			}
+			a := make([]json.RawMessage, 0, len(n.Content))
+			for _, c := range n.Content {
+				a = append(a, encode(c))
+			}
+			b, e := json.Marshal(a)
+			if e != nil {
+				t.Fatal(e)
+			}
+			return b
+		case yaml.ScalarNode:
+			switch n.Tag {
+			case "!!int", "!!float", "!!bool", "!!null":
+				return json.RawMessage(n.Value)
+			case "!!str":
+				b, e := json.Marshal(n.Value)
+				if e != nil {
+					t.Fatal(e)
+				}
+				return b
+			default:
+				t.Fatalf("unexpected scalar tag %s", n.Tag)
+			}
+		}
+		t.Fatal("unexpected YAML node")
+		return nil
+	}
+	decode := func(b []byte) any {
+		var v any
+		d := json.NewDecoder(bytes.NewReader(b))
+		d.UseNumber()
+		if e := d.Decode(&v); e != nil {
+			t.Fatal(e)
+		}
+		return v
+	}
+	if !reflect.DeepEqual(decode(encode(&document)), decode(want)) {
+		t.Fatal("complete YAML differs from original JSON values/types/number text")
 	}
 }

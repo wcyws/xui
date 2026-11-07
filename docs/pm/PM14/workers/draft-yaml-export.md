@@ -196,7 +196,11 @@ PM派前私有input/完整typed expected/metadata/状态规则/newkey独自固�
 
 ## Worker交付（仅此子节允许 W 更新）
 
-唯一W14-2244当前启动待核、未交付。由其在原assigned detached seed内填actual commits、允许路径、focused与一次public正常原件/限制；W通过只证明其交付，PM独立亲验另记。
+W14-2244原thread `01a1b5ef-df7d-7540-b078-7cb40220a1d4` 已核：capi自有HOME/CODEX_HOME、Sol/high、never/full、持久nonfork/native无parent、assigned clean detached seed7145；原request/result/首Task input三区间逐值一致，实际startup receipt/list在本人 `.local/draft-yaml-export/startup/`，直属PM指令 `pm2243-w2244-startup-exact` 已handled3997。首startup脚本误选AGENTS注入被assert阻断，未有产品动作；后按ordinal11首Task input纠正并真实写成receipt后report，原说明保留。
+
+当前原F05完整JSON→固定yaml.v3 Node、同route格式guard/REST原Blob/两按钮与来源代际首实现已接线；focused Go与Web通过，六材料已成文，生产build及本人一次public正常链待核。仅Task指定产品/六材料路径，无helper/其它Role/分支/PR、业务删除或PM私料读取。
+
+本次连续性自查：仍在原W区间内，完整已读provider/consumer与固定/fresh Node源码、原Blob/表单状态及已成文公开typed预期直接耦合到下一唯一正常链；现在交接会拆断已固定输入→实际Save/原附件/全DB→同库重开的证明对应。可靠依据是可复核startup原对象/区间/seed、现有真实focused原件和静态源码，未将测试或runner状态冒正常能力。只续到本次生产build/首public完整normal结果与准确交PM；完整typed/raw/Blob/只读反证、候选外path/provider/schema/关键业务/删除/owner/mask冲突、第二normal需求或上下文可靠性下降即失效，提前交直属PM，不自动扩段。
 
 ## 保全
 

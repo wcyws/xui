@@ -1,4 +1,4 @@
-import type { DraftExportAttachment } from './types';
+import type { DraftExportAttachment, DraftExportFormat } from './types';
 import type { CommandPreset, CommandPresetInput, CommandPresetDelete } from './types';
 import type { CFXHTTPPreset, CFXHTTPPresetInput, HostnameBindingInput } from '../features/certificates/types';
 import type { DNSRecords, DNSUpsertInput } from './types';
@@ -578,21 +578,24 @@ class RestApiClient implements ApiClient {
   deployRelay(id: string): Promise<Result<TaskRecord[]>> { return onboardingRequest('/api/v1/relays/'+encodeURIComponent(id)+'/deploy','POST',(v): v is TaskRecord[] => Array.isArray(v) && v.length===2 && v.every(t=>parseTaskRecord(t)!==null),{}); }
 
   // Reuses backupNode's same-origin fetch/error/raw Blob attachment flow.
-  async exportNodeDraft(nodeId: string, signal?: AbortSignal): Promise<Result<DraftExportAttachment>> {
+  async exportNodeDraft(nodeId: string, signal?: AbortSignal, format: DraftExportFormat = 'json'): Promise<Result<DraftExportAttachment>> {
+    const filename = format === 'yaml' ? 'xui-node-draft.yaml' : 'xui-node-draft.json';
+    const mime = format === 'yaml' ? 'application/yaml' : 'application/json';
+    const query = format === 'yaml' ? '?format=yaml' : '';
     let response: Response;
-    try { response = await fetch(`/api/v1/nodes/${encodeURIComponent(nodeId)}/draft/export`, { method: 'GET', cache: 'no-store', signal }); }
+    try { response = await fetch(`/api/v1/nodes/${encodeURIComponent(nodeId)}/draft/export${query}`, { method: 'GET', cache: 'no-store', signal }); }
     catch { return err('network', signal?.aborted ? 'aborted' : 'unreachable', 'Saved Draft download unavailable.'); }
     if (response.status !== 200) {
       try { const error = parseBackendError(await response.json()); if (error) return { ok: false, error }; } catch { /* invalid response below */ }
       return err('fetch', 'invalid_response', 'Saved Draft export response is invalid.');
     }
-    if (response.headers.get('Content-Type')?.split(';')[0] !== 'application/json' ||
-        response.headers.get('Content-Disposition') !== 'attachment; filename=xui-node-draft.json') {
-      return err('fetch', 'invalid_response', 'Saved Draft export is not a JSON attachment.');
+    if (response.headers.get('Content-Type')?.split(';')[0] !== mime ||
+        response.headers.get('Content-Disposition') !== `attachment; filename=${filename}`) {
+      return err('fetch', 'invalid_response', 'Saved Draft export attachment format is invalid.');
     }
     try {
       const blob = await response.blob();
-      return blob.size > 0 ? ok({ blob, filename: 'xui-node-draft.json' }) : err('fetch', 'invalid_response', 'Saved Draft download is incomplete.');
+      return blob.size > 0 ? ok({ blob, filename }) : err('fetch', 'invalid_response', 'Saved Draft download is incomplete.');
     } catch { return err('network', signal?.aborted ? 'aborted' : 'unreachable', 'Saved Draft download interrupted.'); }
   }
   async backupNode(nodeId: string, signal?: AbortSignal): Promise<Result<NodeBackup>> {

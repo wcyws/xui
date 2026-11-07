@@ -1276,4 +1276,5 @@ export interface ClientSync {
 export type { DNSRecord, DNSRecords, DNSUpsertInput } from '../features/certificates/types';
 
 /** The original HTTP response Blob; consumers save it without decoding JSON. */
-export interface DraftExportAttachment { blob: Blob; filename: string; }
+export type DraftExportFormat = 'json' | 'yaml';
+export interface DraftExportAttachment { blob: Blob; filename: 'xui-node-draft.json' | 'xui-node-draft.yaml'; }

@@ -1,0 +1,843 @@
+{
+  "node_id": "w2244-public-node-竹",
+  "node_alias": "W2244 public saved source",
+  "initial_draft_version": "9007199254741017",
+  "initial_created_at": "2026-11-03T01:23:45.123456789Z",
+  "initial_updated_at": "2026-11-04T02:34:56.987654321Z",
+  "initial_last_applied_revision": "public-fixture-marker-not-applied",
+  "document": {
+    "schema_version": "xui-draft/v1",
+    "inbounds": [
+      {
+        "id": "w2244-ib-z",
+        "tag": "public-saved-竹",
+        "protocol": "vless",
+        "port": 24444,
+        "transport": {
+          "Kind": "raw",
+          "Raw": {
+            "AcceptProxyProtocol": false,
+            "Header": {
+              "Type": "http",
+              "Request": {
+                "Version": "1.1",
+                "Method": "GET",
+                "Path": [
+                  "/third",
+                  "/first",
+                  "/third"
+                ],
+                "Headers": {
+                  "X-Order": [
+                    "z",
+                    "a",
+                    "z"
+                  ]
+                }
+              },
+              "Response": {
+                "Version": "1.1",
+                "Status": "200",
+                "Reason": "yes",
+                "Headers": {}
+              }
+            }
+          },
+          "XHTTP": {
+            "Mode": "auto",
+            "Host": "inactive-xhttp.example",
+            "Path": "/kept",
+            "XPaddingBytes": "17-33",
+            "SessionIDLength": 17,
+            "ScMaxBufferedPosts": 9223372036854775799,
+            "NoSSEHeader": false,
+            "Headers": {}
+          },
+          "WS": {
+            "Host": "inactive-ws.example",
+            "Path": "/ws",
+            "Headers": {},
+            "AcceptProxyProtocol": false,
+            "HeartbeatPeriod": 17
+          },
+          "GRPC": {
+            "ServiceName": "inactive-grpc",
+            "Authority": "kept",
+            "MultiMode": false,
+            "IdleTimeout": 0,
+            "HealthCheckTimeout": 0,
+            "PermitWithoutStream": false,
+            "InitialWindowsSize": 2147483647,
+            "UserAgent": "007"
+          },
+          "Hysteria": {
+            "Auth": "public-unusable",
+            "Version": 2,
+            "UDPIdleTimeout": 0,
+            "Masquerade": {
+              "Type": "string",
+              "Content": "false",
+              "StatusCode": 200,
+              "Headers": {},
+              "RewriteHost": false
+            }
+          }
+        },
+        "security": {
+          "Kind": "tls",
+          "TLS": {
+            "ServerName": "2026-11-07",
+            "ALPN": [
+              "h2",
+              "http/1.1",
+              "h2"
+            ],
+            "MinVersion": "",
+            "MaxVersion": "",
+            "CipherSuites": "",
+            "AllowInsecure": false,
+            "Fingerprint": "",
+            "RejectUnknownSNI": false,
+            "DisableSystemRoot": false,
+            "EnableSessionResumption": false,
+            "CurvePreferences": [],
+            "PinnedPeerCertSHA256": "",
+            "VerifyPeerCertByName": "",
+            "ECHServerKeys": "",
+            "ECHConfigList": "",
+            "Certificates": [
+              {
+                "certificateFile": "/public/unusable/cert",
+                "keyFile": "/public/unusable/key",
+                "usage": "encipherment",
+                "ocspStapling": 18446744073709551607,
+                "oneTimeLoading": true
+              },
+              {}
+            ]
+          },
+          "Reality": {
+            "Target": "inactive.example:443",
+            "ServerNames": [],
+            "PrivateKey": "public-unusable",
+            "ShortIDs": [
+              "aa",
+              "bb",
+              "aa"
+            ],
+            "Fingerprint": "",
+            "ServerName": "false",
+            "PublicKey": "",
+            "ShortID": "",
+            "SpiderX": "/kept"
+          }
+        },
+        "sockopt": {
+          "mark": 31,
+          "tcpFastOpen": false,
+          "tproxy": "",
+          "acceptProxyProtocol": false,
+          "domainStrategy": "",
+          "dialerProxy": "",
+          "tcpKeepAliveInterval": 0,
+          "tcpKeepAliveIdle": 0,
+          "tcpCongestion": "",
+          "tcpWindowClamp": 0,
+          "tcpMaxSeg": 0,
+          "penetrate": false,
+          "tcpUserTimeout": 0,
+          "v6only": false,
+          "interface": "",
+          "tcpMptcp": false,
+          "customSockopt": [
+            {
+              "system": "linux",
+              "network": "tcp",
+              "level": "SOL_TCP",
+              "opt": "TCP_KEEPIDLE",
+              "value": "007",
+              "type": "int"
+            }
+          ],
+          "addressPortStrategy": "",
+          "happyEyeballs": {
+            "prioritizeIPv6": true,
+            "tryDelayMs": 18446744073709551603,
+            "interleave": 3,
+            "maxConcurrentTry": 4
+          },
+          "trustedXForwardedFor": [
+            "z",
+            "a",
+            "z"
+          ]
+        },
+        "final_mask": {
+          "tcp": [
+            {
+              "type": "public-opaque-z",
+              "settings": {
+                "giant": 1234567890123456789012345678901234567890123,
+                "negative": -1234567890123456789012345678901234567890123,
+                "decimal": 0.161803398874989484820458683436563811772030917980576286213,
+                "large_exp": 3.25e4000,
+                "tiny_exp": 9.125e-4000,
+                "null": null,
+                "empty_array": [],
+                "empty_object": {},
+                "strings": [
+                  "9007199254740999",
+                  "false",
+                  "2026-11-07",
+                  "null",
+                  "yes",
+                  "1e4000",
+                  "001"
+                ],
+                "ordered": [
+                  "third",
+                  "first",
+                  "third"
+                ],
+                "nested": [
+                  {
+                    "n": 1234567890123456789012345678901234567890123
+                  },
+                  null,
+                  true,
+                  false
+                ]
+              }
+            },
+            {
+              "type": "public-opaque-a",
+              "settings": null
+            }
+          ],
+          "udp": [],
+          "quicParams": {
+            "congestion": "bbr",
+            "debug": false,
+            "bbrProfile": "",
+            "brutalUp": "17mbps",
+            "brutalDown": "",
+            "udpHop": {
+              "ports": {
+                "range": [
+                  {
+                    "from": 100,
+                    "to": 102
+                  },
+                  {
+                    "from": 100,
+                    "to": 102
+                  }
+                ]
+              },
+              "interval": {
+                "from": 5,
+                "to": 7
+              }
+            },
+            "initStreamReceiveWindow": 18446744073709551601,
+            "maxStreamReceiveWindow": 0,
+            "initConnectionReceiveWindow": 0,
+            "maxConnectionReceiveWindow": 0,
+            "maxIdleTimeout": 9223372036854775797,
+            "keepAlivePeriod": 0,
+            "disablePathMTUDiscovery": false,
+            "maxIncomingStreams": -9223372036854775807
+          }
+        },
+        "xmux": {
+          "maxConcurrency": "007",
+          "maxConnections": "",
+          "cMaxReuseTimes": "",
+          "hMaxRequestTimes": "",
+          "hMaxReusableSecs": "",
+          "hKeepAlivePeriod": 9223372036854775795
+        },
+        "listen": "127.0.0.1",
+        "advertised_address": "saved-w2244.example",
+        "default_outbound_id": "w2244-ob-z",
+        "profile_refs": [
+          {
+            "profile_id": "public-unused-profile"
+          }
+        ],
+        "traffic_policy_ref": "public-unused-policy",
+        "protocol_config": {
+          "decryption": "none",
+          "flow": "",
+          "raw": {
+            "giant": 1234567890123456789012345678901234567890123,
+            "negative": -1234567890123456789012345678901234567890123,
+            "decimal": 0.161803398874989484820458683436563811772030917980576286213,
+            "large_exp": 3.25e4000,
+            "tiny_exp": 9.125e-4000,
+            "null": null,
+            "empty_array": [],
+            "empty_object": {},
+            "strings": [
+              "9007199254740999",
+              "false",
+              "2026-11-07",
+              "null",
+              "yes",
+              "1e4000",
+              "001"
+            ],
+            "ordered": [
+              "third",
+              "first",
+              "third"
+            ],
+            "nested": [
+              {
+                "n": 1234567890123456789012345678901234567890123
+              },
+              null,
+              true,
+              false
+            ]
+          }
+        },
+        "ui_only_fields": {
+          "saved": "文档",
+          "numeric-string": "007"
+        }
+      },
+      {
+        "id": "w2244-ib-a",
+        "tag": "w2244-ib-a",
+        "protocol": "hysteria2",
+        "port": 24445,
+        "transport": {
+          "Kind": "hysteria",
+          "Raw": null,
+          "XHTTP": null,
+          "WS": null,
+          "GRPC": null,
+          "Hysteria": {
+            "Version": 2,
+            "UDPIdleTimeout": 17
+          }
+        },
+        "security": {
+          "Kind": "none",
+          "TLS": null,
+          "Reality": null
+        },
+        "sockopt": {
+          "mark": 0,
+          "tcpFastOpen": null,
+          "tproxy": "",
+          "acceptProxyProtocol": false,
+          "domainStrategy": "",
+          "dialerProxy": "",
+          "tcpKeepAliveInterval": 0,
+          "tcpKeepAliveIdle": 0,
+          "tcpCongestion": "",
+          "tcpWindowClamp": 0,
+          "tcpMaxSeg": 0,
+          "penetrate": false,
+          "tcpUserTimeout": 0,
+          "v6only": false,
+          "interface": "",
+          "tcpMptcp": false,
+          "customSockopt": null,
+          "addressPortStrategy": "",
+          "happyEyeballs": null,
+          "trustedXForwardedFor": null
+        },
+        "final_mask": {
+          "tcp": null,
+          "udp": null,
+          "quicParams": null
+        },
+        "xmux": {
+          "maxConcurrency": "",
+          "maxConnections": "",
+          "cMaxReuseTimes": "",
+          "hMaxRequestTimes": "",
+          "hMaxReusableSecs": "",
+          "hKeepAlivePeriod": 0
+        },
+        "protocol_config": null
+      }
+    ],
+    "outbounds": [
+      {
+        "id": "w2244-ob-z",
+        "tag": "saved-out-z",
+        "protocol": "freedom",
+        "sockopt": {
+          "mark": 0,
+          "tcpFastOpen": null,
+          "tproxy": "",
+          "acceptProxyProtocol": false,
+          "domainStrategy": "",
+          "dialerProxy": "",
+          "tcpKeepAliveInterval": 0,
+          "tcpKeepAliveIdle": 0,
+          "tcpCongestion": "",
+          "tcpWindowClamp": 0,
+          "tcpMaxSeg": 0,
+          "penetrate": false,
+          "tcpUserTimeout": 0,
+          "v6only": false,
+          "interface": "",
+          "tcpMptcp": false,
+          "customSockopt": null,
+          "addressPortStrategy": "",
+          "happyEyeballs": null,
+          "trustedXForwardedFor": null
+        },
+        "xmux": {
+          "maxConcurrency": "",
+          "maxConnections": "",
+          "cMaxReuseTimes": "",
+          "hMaxRequestTimes": "",
+          "hMaxReusableSecs": "",
+          "hKeepAlivePeriod": 0
+        },
+        "mux": {
+          "enabled": false,
+          "concurrency": 0,
+          "xudpConcurrency": 0,
+          "xudpProxyUDP443": ""
+        },
+        "freedom": {
+          "domain_strategy": "AsIs",
+          "user_level": 4294967295,
+          "fragment": {
+            "packets": "tlshello",
+            "length": {
+              "from": 10,
+              "to": 20
+            }
+          },
+          "noises": [
+            {
+              "type": "str",
+              "packet": "yes",
+              "apply_to": "ip"
+            }
+          ],
+          "final_rules": [
+            {
+              "action": "keep",
+              "network": [
+                "tcp",
+                "udp",
+                "tcp"
+              ],
+              "port": [
+                {
+                  "from": 80,
+                  "to": 81
+                }
+              ]
+            }
+          ]
+        },
+        "vless": {
+          "address": "inactive-vless.example",
+          "port": 443,
+          "service_uuid": "",
+          "encryption": "none",
+          "transport": {
+            "Kind": "",
+            "Raw": null,
+            "XHTTP": null,
+            "WS": null,
+            "GRPC": null,
+            "Hysteria": null
+          },
+          "security": {
+            "Kind": "",
+            "TLS": null,
+            "Reality": null
+          },
+          "final_mask": {
+            "tcp": null,
+            "udp": null,
+            "quicParams": null
+          },
+          "id": "public-unusable-id",
+          "level": 0,
+          "flow": "kept",
+          "download_settings": {
+            "address": "inactive-download.example",
+            "port": 8443,
+            "transport": {
+              "Kind": "raw",
+              "Raw": {
+                "AcceptProxyProtocol": false,
+                "Header": {
+                  "Type": "http",
+                  "Request": {
+                    "Version": "1.1",
+                    "Method": "GET",
+                    "Path": [
+                      "/third",
+                      "/first",
+                      "/third"
+                    ],
+                    "Headers": {
+                      "X-Order": [
+                        "z",
+                        "a",
+                        "z"
+                      ]
+                    }
+                  },
+                  "Response": {
+                    "Version": "1.1",
+                    "Status": "200",
+                    "Reason": "yes",
+                    "Headers": {}
+                  }
+                }
+              },
+              "XHTTP": {
+                "Mode": "auto",
+                "Host": "inactive-xhttp.example",
+                "Path": "/kept",
+                "XPaddingBytes": "17-33",
+                "SessionIDLength": 17,
+                "ScMaxBufferedPosts": 9223372036854775799,
+                "NoSSEHeader": false,
+                "Headers": {}
+              },
+              "WS": {
+                "Host": "inactive-ws.example",
+                "Path": "/ws",
+                "Headers": {},
+                "AcceptProxyProtocol": false,
+                "HeartbeatPeriod": 17
+              },
+              "GRPC": {
+                "ServiceName": "inactive-grpc",
+                "Authority": "kept",
+                "MultiMode": false,
+                "IdleTimeout": 0,
+                "HealthCheckTimeout": 0,
+                "PermitWithoutStream": false,
+                "InitialWindowsSize": 2147483647,
+                "UserAgent": "007"
+              },
+              "Hysteria": {
+                "Auth": "public-unusable",
+                "Version": 2,
+                "UDPIdleTimeout": 0,
+                "Masquerade": {
+                  "Type": "string",
+                  "Content": "false",
+                  "StatusCode": 200,
+                  "Headers": {},
+                  "RewriteHost": false
+                }
+              }
+            },
+            "security": {
+              "Kind": "",
+              "TLS": null,
+              "Reality": null
+            },
+            "sockopt": {
+              "mark": 0,
+              "tcpFastOpen": null,
+              "tproxy": "",
+              "acceptProxyProtocol": false,
+              "domainStrategy": "",
+              "dialerProxy": "",
+              "tcpKeepAliveInterval": 0,
+              "tcpKeepAliveIdle": 0,
+              "tcpCongestion": "",
+              "tcpWindowClamp": 0,
+              "tcpMaxSeg": 0,
+              "penetrate": false,
+              "tcpUserTimeout": 0,
+              "v6only": false,
+              "interface": "",
+              "tcpMptcp": false,
+              "customSockopt": null,
+              "addressPortStrategy": "",
+              "happyEyeballs": null,
+              "trustedXForwardedFor": null
+            },
+            "final_mask": {
+              "tcp": null,
+              "udp": null,
+              "quicParams": null
+            },
+            "xmux": {
+              "maxConcurrency": "",
+              "maxConnections": "",
+              "cMaxReuseTimes": "",
+              "hMaxRequestTimes": "",
+              "hMaxReusableSecs": "",
+              "hKeepAlivePeriod": 0
+            }
+          }
+        },
+        "hysteria2": {
+          "version": 2,
+          "address": "inactive-hy.example",
+          "port": 443,
+          "transport": {
+            "Kind": "",
+            "Raw": null,
+            "XHTTP": null,
+            "WS": null,
+            "GRPC": null,
+            "Hysteria": null
+          },
+          "security": {
+            "Kind": "",
+            "TLS": null,
+            "Reality": null
+          },
+          "final_mask": {
+            "tcp": null,
+            "udp": null,
+            "quicParams": null
+          }
+        },
+        "wireguard": {
+          "private_key": "public-unusable",
+          "addresses": [
+            "10.22.44.1/32",
+            "fd22::44/128"
+          ],
+          "peers": [
+            {
+              "endpoint": "inactive-peer.example:17",
+              "public_key": "public-unusable",
+              "pre_shared_key": "unused"
+            }
+          ],
+          "reserved": "AQIH",
+          "interface": "public-unused",
+          "mtu": 1444,
+          "workers": 3,
+          "no_kernel_tun": true,
+          "domain_strategy": "ForceIP"
+        },
+        "socks": {
+          "address": "inactive-socks.example",
+          "port": 1080,
+          "user_level": 4294967294,
+          "username": "yes",
+          "password": "public-unusable"
+        },
+        "http": {
+          "address": "inactive-http.example",
+          "port": 8080,
+          "user_level": 17
+        },
+        "blackhole": {
+          "response": {
+            "type": "http"
+          }
+        },
+        "protocol_config": {
+          "giant": 1234567890123456789012345678901234567890123,
+          "negative": -1234567890123456789012345678901234567890123,
+          "decimal": 0.161803398874989484820458683436563811772030917980576286213,
+          "large_exp": 3.25e4000,
+          "tiny_exp": 9.125e-4000,
+          "null": null,
+          "empty_array": [],
+          "empty_object": {},
+          "strings": [
+            "9007199254740999",
+            "false",
+            "2026-11-07",
+            "null",
+            "yes",
+            "1e4000",
+            "001"
+          ],
+          "ordered": [
+            "third",
+            "first",
+            "third"
+          ],
+          "nested": [
+            {
+              "n": 1234567890123456789012345678901234567890123
+            },
+            null,
+            true,
+            false
+          ]
+        },
+        "ui_only_fields": {
+          "saved": "false"
+        },
+        "send_through": "127.0.0.1"
+      },
+      {
+        "id": "w2244-ob-a",
+        "tag": "w2244-ob-a",
+        "protocol": "blackhole",
+        "sockopt": {
+          "mark": 0,
+          "tcpFastOpen": null,
+          "tproxy": "",
+          "acceptProxyProtocol": false,
+          "domainStrategy": "",
+          "dialerProxy": "",
+          "tcpKeepAliveInterval": 0,
+          "tcpKeepAliveIdle": 0,
+          "tcpCongestion": "",
+          "tcpWindowClamp": 0,
+          "tcpMaxSeg": 0,
+          "penetrate": false,
+          "tcpUserTimeout": 0,
+          "v6only": false,
+          "interface": "",
+          "tcpMptcp": false,
+          "customSockopt": null,
+          "addressPortStrategy": "",
+          "happyEyeballs": null,
+          "trustedXForwardedFor": null
+        },
+        "xmux": {
+          "maxConcurrency": "",
+          "maxConnections": "",
+          "cMaxReuseTimes": "",
+          "hMaxRequestTimes": "",
+          "hMaxReusableSecs": "",
+          "hKeepAlivePeriod": 0
+        },
+        "mux": {
+          "enabled": false,
+          "concurrency": 0,
+          "xudpConcurrency": 0,
+          "xudpProxyUDP443": ""
+        },
+        "freedom": {},
+        "vless": {
+          "address": "",
+          "port": 0,
+          "service_uuid": "",
+          "encryption": "",
+          "transport": {
+            "Kind": "",
+            "Raw": null,
+            "XHTTP": null,
+            "WS": null,
+            "GRPC": null,
+            "Hysteria": null
+          },
+          "security": {
+            "Kind": "",
+            "TLS": null,
+            "Reality": null
+          },
+          "final_mask": {
+            "tcp": null,
+            "udp": null,
+            "quicParams": null
+          }
+        },
+        "hysteria2": {
+          "version": 0,
+          "address": "",
+          "port": 0,
+          "transport": {
+            "Kind": "",
+            "Raw": null,
+            "XHTTP": null,
+            "WS": null,
+            "GRPC": null,
+            "Hysteria": null
+          },
+          "security": {
+            "Kind": "",
+            "TLS": null,
+            "Reality": null
+          },
+          "final_mask": {
+            "tcp": null,
+            "udp": null,
+            "quicParams": null
+          }
+        },
+        "wireguard": {
+          "private_key": "",
+          "addresses": null,
+          "peers": null
+        },
+        "socks": {
+          "address": "",
+          "port": 0,
+          "user_level": 0
+        },
+        "http": {
+          "address": "",
+          "port": 0,
+          "user_level": 0
+        },
+        "blackhole": {
+          "response": {
+            "type": "none"
+          }
+        }
+      }
+    ],
+    "core": {
+      "core_type": "xray",
+      "target_version": "public-not-compiled",
+      "api_address": "127.0.0.1:24446"
+    },
+    "raw_patch": {
+      "present": true,
+      "value": {
+        "giant": 1234567890123456789012345678901234567890123,
+        "negative": -1234567890123456789012345678901234567890123,
+        "decimal": 0.161803398874989484820458683436563811772030917980576286213,
+        "large_exp": 3.25e4000,
+        "tiny_exp": 9.125e-4000,
+        "null": null,
+        "empty_array": [],
+        "empty_object": {},
+        "strings": [
+          "9007199254740999",
+          "false",
+          "2026-11-07",
+          "null",
+          "yes",
+          "1e4000",
+          "001"
+        ],
+        "ordered": [
+          "third",
+          "first",
+          "third"
+        ],
+        "nested": [
+          {
+            "n": 1234567890123456789012345678901234567890123
+          },
+          null,
+          true,
+          false
+        ]
+      }
+    }
+  },
+  "unsaved_texts": {
+    "inbounds": "[\n {\n  \"id\": \"w2244-ib-z\",\n  \"tag\": \"public-unsaved-list\",\n  \"protocol\": \"vless\",\n  \"port\": 24444,\n  \"transport\": {\n   \"Kind\": \"raw\"\n  },\n  \"security\": {\n   \"Kind\": \"none\"\n  }\n }\n]",
+    "outbounds": "[{\"id\":\"public-unsaved-ob\",\"tag\":\"unsaved-out\",\"protocol\":\"freedom\"}]",
+    "core": "{\"core_type\":\"xray\",\"target_version\":\"public-unsaved-core\",\"api_address\":\"127.0.0.1:29999\"}",
+    "raw_patch": "{\"present\":true,\"value\": INVALID_PUBLIC_UNSAVED_RAW"
+  },
+  "unsaved_form": {
+    "inbound_id": "w2244-ib-z",
+    "tag": "public-unsubmitted-Basic-竹"
+  }
+}
