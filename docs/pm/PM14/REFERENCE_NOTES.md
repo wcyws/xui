@@ -21,6 +21,8 @@
 
 代码直接调用现XUI符号，必要UI小片段遵循现文件的来源标注。XUI既有recovery/DraftExport已记录3x-ui fixed SHA/单元/GNU GPL v3；复用这些既有片段时保相关标注，GPL正文仍取 `internal/contracts/trafficpolicy/LICENSE.3x-ui`。首冻结阶段没有产品代码拷贝；本次W首实现沿原provider/页面链，完整来源与最终提交随唯一W首完整包核验，PM尚未产品验收。
 
+原W终包145bfe9e及第一新接口正常passed已经交回，PM完整新runner/README和未变版setup/provider/consumer审查仍复用上述来源。当前实际新缺口是材料setup额外private_key-only guard，与公开Go CredentialKind接口及PM原封存不兼容；PM在正常launch前静态确认并按3966 review_trigger交SUP，未集成/proof=0。这是原材料接口修正，不是新的Reference/provider业务结论；原seal/固定来源与全部成功失败保全，下一有限段由稳定SUP落实。
+
 ## #2237 已保存 Draft JSON
 
 首冻结依据为 XUI `8b9eeb65df5a626f7d281a61e3d593fd7a84f110`，唯一任务为 [draft-json-export](workers/draft-json-export.md)。本节只记录本能力，未读取旧 accepted 验收 input/key/oracle。

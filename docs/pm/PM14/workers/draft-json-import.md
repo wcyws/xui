@@ -1,6 +1,6 @@
 # #2239 正常 Xray 导入 Draft JSON：完整冻结与首实现/独立proof合同（SUP3957有限段）
 
-本文件初版由 SUP3949 委任，原 PM 的首冻结 SHA256 为 `f8d8422a8047f817b06a8cfd3780a884db14ff6c7b40032d9239c5ccb56ec7c1`。2026-11-07 唯一同任务继任按 SUP3950 的完整裁决原位补齐 nullable 直接消费和签名，本次SUP3957下唯一W已提交首实现，PM尚未集成、独立亲验或产品交付。唯一 integrating PM14-2239 直属 SUPERVISOR；Issue https://github.com/wcyws/xui/issues/2239，PM14 tracking #1081，父目标 #1403。assigned `/work/xui/.worktrees/pm14-draft-json-import-2239`，唯一分支 `codex/pm14-draft-json-import-2239`，基线 `77920df46a3ae5a2730a12ed17dee6cd30d08940`。原三文档未提交成果合法保留并原位修订，修订前副本在 `.local/draft-json-import/pm3951-successor/original/`；本冻结仍随未来唯一产品 PR 交付，首段不另开 PR。
+本文件初版由 SUP3949 委任，原 PM 的首冻结 SHA256 为 `f8d8422a8047f817b06a8cfd3780a884db14ff6c7b40032d9239c5ccb56ec7c1`。2026-11-07 唯一同任务继任按 SUP3950 的完整裁决原位补齐 nullable 直接消费和签名；本次SUP3957下唯一W首完整包已交回，PM运行前静态发现材料Kind限制与原封存接口不兼容，已按3966 review_trigger交SUP，PM尚未集成、独立亲验或产品交付。唯一 integrating PM14-2239 直属 SUPERVISOR；Issue https://github.com/wcyws/xui/issues/2239，PM14 tracking #1081，父目标 #1403。assigned `/work/xui/.worktrees/pm14-draft-json-import-2239`，唯一分支 `codex/pm14-draft-json-import-2239`，基线 `77920df46a3ae5a2730a12ed17dee6cd30d08940`。原三文档未提交成果合法保留并原位修订，修订前副本在 `.local/draft-json-import/pm3951-successor/original/`；本冻结仍随未来唯一产品 PR 交付，首段不另开 PR。
 
 本次必须处理的直属裁决是 `/work/xui/.local/supervisor-independent-capability-20261106/sup3950-freeze-review.md`：核心导入语义和原 provider 证据有据，但原消费清单不完整，旧建议直接实现段未批准。修正冻结已由3955审结；SUP3957原生指令 `sup3957-2239-first-implementation-proof` 明确授本次有限实现、至多一正式Worker、一次独立正常proof与下表精确权限，正文保存在PM assigned `.local/draft-json-import/pm3957/instruction.json`。首冻结旧权限/等待不再适用，W首实现已有提交，PM完整集成、独立proof与验收未完成。
 
@@ -49,6 +49,8 @@ SUP3957已明确授本次有限段，不再等旧首冻结许可。产品/材料
 ```
 
 消息箱仍 `/work/xui/tools/role-mailbox/role-mailbox`，本人PM14-2239仅向稳定SUPERVISOR报告；当前SUP实际绑定 `01a1b478-b45e-7240-ae4b-7643c9720b3c`，不私发历史thread。本任Linux/HOME/CODEX_HOME、自有认证、native model/effort/never-full/cwd、首非空input三区间、持久列表/nonfork/no-parent和原request/result已实际核；完整理解与finish原回执在 `pm3966-successor-ready.md` / `pm3966/finish-handoff-result.json`。原3951/3954/旧归档保持，3966对应旧turn真实release且自然completed/error=null/fullqueue空后已finish、归档complete，不重create/register或代release。已审3955及原三文档/静态消费原件保存在 `pm3957/approved-original/`，旧provider/Reference与所有私料原址保留。
+
+本任当前因“原封存或公开接口实际矛盾”触发运行前交回：W delivered3977的最终材料setup在117行额外要求Kind=private_key，而公开接口沿原合法CredentialKind；PM私有静态核原seal确认不兼容，没有启动setup/Controller/browser或正常proof。原9件seal hash/0400均未变、新旧计划proof-root均不存在，PM未集成/proof_run_count=0。具体完整checkpoint在 assigned `.local/draft-json-import/pm3966/pre-run-interface-checkpoint.md`；SUP/W不读PM私料，下一有限段由稳定SUP处理turn落实，当前不自动修材料、再派W或启动run。
 
 本段须执行到一W首完整包集成与一次正常独立proof首结果checkpoint，run无论passed/needs-fix即到界；不自动第二修正run、换W、产品merge、远端测试或第二能力。到界/反证/可靠性信号先按DELIVERY反思，给直属SUP完整结果与有限续任或交回依据，由SUP处理turn落实接续；不把W delivered当PM accepted。真实依赖且无独立动作才blocked，按原事件恢复，不循环wait。
 
@@ -236,9 +238,9 @@ W的setup.go/run.mjs必须能读调用者给的外部input/expected、原primary
 
 expected文件是派前独立literal：documents(initial_target/initial_other/imported/edited/nullable/restored)完整typed Document；versions为各次明确保存的精确int64；metadata为明确目标/原CreatedAt/LastApplied及实际writer UpdatedAt规则；compile列当前14字段和本次源/身份/映射/支持Core预期；cancel与独立表/otherDraft/A fixture保持规则。调用入口只读其原bytes。PM自己的第一份准备稿发现UI direct与非法/缺失VLESS payload，未派W/运行产品；旧根封存不改，新正确literal按freedom与每个VLESS decryption/flow写定，最小Compile依据是当前源码，不是复跑产品或从输出造期望。无须W读PM旧/新期望值；普通接口接线方法由W自主选择并写README原argv。
 
-派前封存的外部材料使用下列字段名和形状；这里仅公开接口，不公开任何PM literal值。W已保全原四材料接口修订diff，剩余cancel/preserve/numeric_tokens/service-relay数组断言与五件同接口材料待完成。公开类型8c83583e已由W实际读取/hash核验；在原材料路径接清后交首完整包，不修改或投影掉调用者期望：
+派前封存的外部材料使用下列字段名和形状；这里仅公开接口，不公开任何PM literal值。W五材料60052d78和唯一Worker段145bfe9e已交回，cancel/preserve/numeric_tokens/service-relay数组断言已接且第一自有新接口正常自检passed；PM终包审查另发现setup额外Kind限制不兼容原封存，尚未集成或亲验。调用者原期望不修改或投影，不能把W自有例子通过当全部外部接口已闭合：
 
-- `credential` 为 `ID/Name/Kind/Username/PlainSecret`；Node/Client/Binding仍取现Go实体字段。
+- `credential` 为 `ID/Name/Kind/Username/PlainSecret`；Kind沿现Go CredentialKind合法范围，W自有private_key例子不构成调用者限制；Node/Client/Binding仍取现Go实体字段。当前setup额外Kind guard须在原封存与纯中心无SSH边界内修正，不改调用者literal。
 - `a_marker` 为 `client_id/node_id/uplink/downlink`；`b_marker` 为 `client_id/uplink/downlink/version`。以当前本地counter/Controller B usage、水位、immutable history schema准备非零标记并披露，不能因未匹配JSON字段而静默写零值。`b_marker.version`不是当前usage/history/watermark的列，原输入补充字段保全且明确未消费，不为它新增业务列或传播规则；本次版本证明仍取目标Draft五次保存的精确版本。
 - `expected.documents` 六个stage已是完整typed Document，原bytes只读，不能由实际输出回填。`expected.metadata` 为 `node_id/created_at/last_applied_revision/updated_at_rule`，不得重新编码成另一套字段丢失约束。
 - `expected.versions` 为 `initial/after_primary_import/after_explicit_edit_save/after_nullable_import/after_restore_save`；它们分别对应 `initial_target/imported/edited/nullable/restored`，不能用stage名直接取不存在的键。
@@ -253,11 +255,11 @@ W3963/3965请求的公开类型补充：`preserve.other_draft/node_A/applied`均
 
 3955修正完整首冻结已审，SUP3957精确权限及3966同任务剩余区间明确止于首完整集成和一次独立正常proof首结果。连续性收益是本任已核原完整合同、PM自己的派前seal和公开材料类型，已只读审W首实现完整diff/主链及五nullable消费者；剩余材料接线可以沿同一W和原期望闭合，无须重做provider/Reference或另建链。当前续任依据是这些具体已核事实与有限剩余段，不以目标未完或W存在作为依据。
 
-可靠性依据：本任首input三区间与创建者原request/result逐值一致，实际Sol/max/never-full/自有认证/原assigned和唯一分支、稳定parent及唯一W已核。前任对应turn真实交回、自然completed/null/fullqueue空后才finish，单写职责已接；原9件派前seal hash/0400/来源未变，既有provider/Compiler/Reference适用源码未变版复用。W安全返回仅待同一PM实质send，未有清单外产品反证；PM仍未集成/proof=0，完整终包断言和正常独立结果尚待核，不把W旧r4或focused checks冒充PM验收。
+可靠性依据：本任首input三区间与创建者原request/result逐值一致，实际Sol/max/never-full/自有认证/原assigned和唯一分支、稳定parent及唯一W已核。前任对应turn真实交回、自然completed/null/fullqueue空后才finish，单写职责已接；原9件派前seal hash/0400/来源未变，既有provider/Compiler/Reference适用源码未变版复用。W第一新接口首结果已交并自然completed/null/fullqueue空，产品源码未有新的运行反例；PM静态定位了材料Kind guard与原封存的实际矛盾，在launch前交回，未集成/proof=0，不把W成功冒充PM亲验或通过改seal回避问题。
 
 失效点是首独立正常run首passed/needs-fix结果，或新停令/业务删除取舍、原PM/W/owner单写冲突、与mask实质重复、清单外反证/新增路径、unknown/明显返修或材料负担增长、上下文可靠性下降。到点当次能力checkpoint交SUP，区分W证明/PM亲验/源码与原材料、完整值/状态/未验和剩余责任，给具体有限续任或唯一同任务交回建议；不自动第二修正run、换W、merge、远端或第二能力。不因目标未完、W还在运行或普通ack而扩大区间。
 
-前任thread `01a1b455-57ec-70d3-9cf8-297f3ae67797` 因上下文可靠性下降交回decision **3966**，已停止产品判断/集成/新run，只完成公开shape与安全交回；其原 `pm3957/pm-handoff.md`、checkpoint、提交和失败均原址保全。本任已沿SUP原根 `pm3966-successor-{request,result}.json` 完成同任务换绑并一次decision takeover-complete报告3973；SUP按实际绑定处理3966，非许可申请。唯一W的安全turn已自然completed/null、四材料diff/r1-r4保全，needs_decision仅待可靠PM实质send。下一接续点是同一W补原五材料最小段、第一新接口自检首结果与首完整包；PM再独立终审、同分支首集成并用原派前seal/新唯一proof-root亲跑一次正常首结果。首自检有反证/明显增长先交回，不无限修材料或加run；本任首独立run无论结果到界交SUP。产品仍未PM集成/proof_run_count=0，未delivered/accepted。
+前任thread `01a1b455-57ec-70d3-9cf8-297f3ae67797` 因上下文可靠性下降交回decision **3966**，已停止产品判断/集成/新run，只完成公开shape与安全交回；其原 `pm3957/pm-handoff.md`、checkpoint、提交和失败均原址保全。本任已沿SUP原根 `pm3966-successor-{request,result}.json` 完成同任务换绑并一次decision takeover-complete报告3973；SUP按实际绑定处理3966，非许可申请。同一W随后按实质v3 send完成五材料/唯一新接口自检，原完整包delivered3977、最终HEAD145bfe9e/clean，fresh自然completed/null/fullqueue空，无产品writer或运行在途，W未accepted。PM完整终包源码/断言审查在正常launch前发现setup Kind额外限制不兼容原封存，触发review_trigger；原派前seal保全，未集成/proof=0。当前具体交回与三依据在 `pm3966/pre-run-interface-checkpoint.md`。建议稳定SUP落实同PM/同W下一有限段，仅补原材料兼容与无SSH准备，完整运行前条件闭合后首集成及原一次PM正常proof首结果即到界；新的材料增长/路径或业务改变先交回，不自动二修run/换W/PR或merge/远端/第二能力。
 
 ## 唯一Worker分配与交付
 
@@ -265,4 +267,82 @@ W3963/3965请求的公开类型补充：`preserve.other_draft/node_A/applied`均
 
 ### Worker交付
 
-尚未开始。唯一W交付时在此记录实际提交、Reference源码采用、测试/typecheck/build及完整可运行材料/原成功失败与未验边界；不改其他Task小节，不带PM私料，不把本段自身运行当PM独立proof。
+W14-2240 首完整产品提交：`01f21792d0b4bf3cb2a88f753cb181ff14222458`；同接口五材料提交：`60052d782dfc1759d1a3cb8da83ecf95d408b451`。由 assigned detached seed `58a2c801d4cb2c7f128b375606b74fa8f31bbbb5` 原地提交，精确27路径，无branch/PR/push/merge/helper或第二Role。直属稳定PM14-2239；原创建者三区间已在首次 `.local/draft-json-import/worker-startup.md` 核实并报告 implementing。实际本人native独立持久nonfork/no-parent、capi自有环境、Sol/high、never/full核验见同目录 `identity.json`，未重复create/register。
+
+完整主链已接：raw File→POST `/api/v1/nodes/{id}/draft/import`→原 DecodeJSON/common error/cause→一次原 WithTx/GetTx→target-current+1→原 F03 NewReplaceService 的 Save→SaveTx adapter→actual saved Draft→原 REST lossless parse→原 Xray begin/finish/active/key/acceptView/source/local/forms链。仅完整source.Document参与替换，目标CreatedAt/LastApplied和writer UpdatedAt保留，不初始化或修改独立身份／Binding／A-B／history。两列表各自array|null，Patch仍数组，四文本持久null；两Copy、Relay、Hostname、Templates四target selector及原索引只取空只读集合，原无引用允许、required、显式__none__、重置与选择业务保留。
+
+**实际源码采用。** 只读授权Reference cached六完整单元及units/diff，并核整文件和单元SHA256未变：fixed `2730e4d071ae7d05225d44930463fccfa89b630e`、原fresh `e535df03745c5ad003ae48e812024eb5fdc2124d`，没有新查latest或移动pin。OutboundsTab `mutate`/`importOutbounds`（195–205/300–323；fresh197–207/302–325）采用选择与显式确认分离，落实于新DraftImport，排除JSON Number parse／append／clone列表；XrayPage `onSaveAll`（194–217）采用显式提交边界，直接沿现DraftEditor动作链，排除balancer healing／循环检查；useXraySetting `saveMut`/`saveAll`（248–264/286–288；fresh253–269/291–293）采用实际成功才保存／失效原则，直接复用acceptView与formsEditKey和Node/API remount，不建第二saved state；backend `SaveXraySetting`（27–44；fresh57–77）采用原错误传播和显式保存，排除unwrap修复／Core前置／stats或DNS默认路由，fresh多出的RewriteDNSOutboundQTypeZero不引入。本库实际直接调用 `drafts.NewReplaceService`、`storecore.Transactor.WithTx`、`storedrafts.Repository.GetTx/SaveTx`；adapter沿 `templates.copyDraftTx`，HTTP沿原recovery/common、REST沿draftRequest/response.text/lossless-json，nullable呈现沿ClientsPage现 `?? []` 和Templates已有可选链。新UI保留fixed SHA/单元/GNU GPL v3来源说明，原GPL正文/既有标注未改。
+
+**检查原命令与结果。** 私有原日志统一在 assigned `.local/draft-json-import/`；源码检查后仅材料／测试／本小节变化，标准产品binary仍是下列build的原产物。
+
+| 原 argv（assigned root） | 实际结果与原日志 |
+| --- | --- |
+| `/home/capi/.local/go1.27.1/bin/go test -count=1 -v ./internal/controller/backup ./internal/controller/httpapi/recovery ./internal/controller/app ./internal/controller/httpapi -run '^(TestDraftImport.*\|TestBuildControllerDraftImport.*\|TestBuildRouter)$'` | 首exit1：新backup/HTTP和TestBuildRouter105通过；新app fixture缺Node导致失败，`go-focused-r1.log`保留 |
+| `/home/capi/.local/go1.27.1/bin/go test -count=1 -v ./internal/controller/app -run '^TestBuildControllerDraftImport'` | 补本测试现Node/credential fixture后exit0，`go-app-r2.log`；实际同库装配／router／GET通过 |
+| `node web/tests/DraftImport.rest.test.mjs` | exit0，`rest-r1.log`及最后去掉无意义条件guard后的`rest-r2.log`；原File body/signal、独立两null、精确大数／fraction／target和错误 |
+| `node web/tests/DraftImport.component.test.mjs` | 最终exit0，`component-r3.log`；真实Xray/两Copy/Relay/Hostname/Templates含四条件selector、无引用／required／__none__／reset、取消／pending／late／ABA／source／form失效。首两轮本测试标签／缺Template source字段失败原`component-r1/r2.log`保留；此项是transport seam证据 |
+| `npm --prefix web run typecheck` | strict exit0，`typecheck-r1.log` |
+| `PATH=/home/capi/.local/go1.27.1/bin:$PATH web/build-production.sh` | 标准production/嵌入Controller build exit0，`build-r1.log`；原npm audit／bundle-size等提示保留，未运行audit fix或扩改依赖 |
+| `/home/capi/.local/go1.27.1/bin/go build -o .local/draft-json-import/setup docs/pm/PM14/workers/draft-json-import-materials/setup.go` | exit0，`setup-build-r1.log` |
+| `git diff --check` | exit0；精确27路径已核，本小节外Task原文与seed相同 |
+
+**可运行材料与自己的正常结果。** 五文件接口和原命令在 [materials/README](draft-json-import-materials/README.md)。setup只准备全新自有fixture DB／随机持久key，使用原migrations/repositories；snapshot只读全schema／table／row／BLOB；expected模式只用原Go types读调用者预先封存的文件，不读取产品结果或写expected。runner用标准built `web/xpanel-controller` 和真实Chrome原页面／控件，读取外部不可变input/expected、primary/null原bytes、明确编辑文本、新root。公开input/expected全是本W自己的无secret literal；原filename/argv/hash、实际HTTP／截图／进程／全状态在私有root，不读PM/provider/accepted input/expected/DB/key。
+
+首三根 `normal-r1`、`normal-r2`、`normal-r3` 的全部原成功／失败／input／expected／DB／key／日志保全：r1/r2正常取消和导入回读通过，后续CDP不能读取File POST／no-store被evict而timeout，未冒称后续成功；材料改为透明被动native-fetch观察原File和实际response clone，原fetch参数／Promise／结果不替换。r3原bytes、同DB/key新进程回读和原Basic Save通过，真实Compile因W自己额外VLESS `worker_literal` 被原parser拒绝。只读自有root诊断原cause见 `compile-diagnostic-r1.log`；完整原 `parseVLESSProtocolConfig` 明确仅decryption/flow字符串。只修自己的预定义公开input/expected及新external文件（不是从输出回填，也未改产品validator），旧原件仍在原根。Compile原响应改用独立序号保存，避免两个响应互相覆盖。
+
+本任在原checkpoint3960/3961向唯一PM报告真实材料缺口与上下文自查：三区间／owner／单写未变，续任仅已定位示例修正后的normal-r4一次有界完整运行，新unknown或负担增长即decision交回，不滚动扩段。该次原命令为：
+
+```sh
+node docs/pm/PM14/workers/draft-json-import-materials/run.mjs \
+  --input docs/pm/PM14/workers/draft-json-import-materials/input.json \
+  --expected docs/pm/PM14/workers/draft-json-import-materials/expected.json \
+  --primary .local/draft-json-import/worker-example-v2/primary.json \
+  --nullable .local/draft-json-import/worker-example-v2/nullable.json \
+  --edits .local/draft-json-import/worker-example-v2/edits.json \
+  --root .local/draft-json-import/normal-r4 \
+  --setup .local/draft-json-import/setup --binary web/xpanel-controller
+```
+
+实际exit0、`normal-r4/result.json` passed及`normal-r4.log`：正常取消零POST／整DB和四非法local不变；原File bytes精确相等、完整typed／int64 target-current+1／目标metadata；Controller PID99922→100298、Chrome99944→100332新profile同DB/key正常回读；原Basic编辑／四文本Save和两次原完整14字段Compile；第二文件null持久／GET／四文本、立即Relay、两Copy源／目标读取、Certificates保存TLS读取、Templates源／目标选择及原文本恢复Save／Compile均通过。完整schema和每表每行／BLOB、other Draft／Client／Binding／独立A-B fixture／history/applied保持；只target Document/version/UpdatedAt随每次明确Save变化。两Controller和两Chrome均native exit0，最终/proc核无残留PID；两Compile完整原body分别`compile-1.json`／`compile-2.json`。
+
+**未验与接续。** A只是新本地traffic_counters fixture，history/applied是明确fixture；不证明真实Node应用／采集。未运行Node/Core/Agent/SSH/remote/VM/NAS，也未恢复mask或唤醒／重验#2237/#2235及旧accepted。conditional Templates完整分支是上述实际component证据，正常browser是独立真实产品链；两者不互代。PM自己的独立封存输入／正常proof、源码审查、集成／接受／merge和领域/current文档仍由稳定PM14-2239接续；本W仅delivered原首完整结果后自然结束，不代PMaccepted，不追加run或第二能力。原全部私料只在本assigned `.local`保全，不入Git/GitHub。
+
+**最新首完整包／第一新接口本任到界。** 原3965因公开类型缺项blocked、3969按types-v2安全交回及四材料diff均在原checkpoint／safe-return-types-v2.md／safe-return-metadata.json保全，未将旧r4称新接口或PM验收。8c83583e公开类型已核；可靠稳定PM实际换绑后的实质指令 `pm2239-w2240-3966-material-first-interface-v3` 明确结束停新增，仅授权五材料接清／预先封存自有bytes／必要语法与setup build／一次第一新接口正常自检首结果交回。received3974、handled3975；完整本任依据在自己的 `material-v3-start.md`。
+
+实际receipt最新公开Task `4e4cca466f3db6da3b5db40912feb89e29a49d95`，SHA256=`fa5191fac2b6f01cf5d40b48b75704be4c3201d233d7fcd13ad1ccd61b66557a`，完整当前权限／27路径／材料接口／末节区间已读。未checkout/cherry-pick该版本或覆盖PM合同；本assigned Task在Worker段之前保持seed原字节。PM集成应保其4e4cca4最新合同，合入本唯一Worker交付段，不以本detached旧seed Task覆盖PM正文。当前self仍唯一thread `01a1b495-1ee5-77d1-aee0-dfc13f6f2fe1`、turn `01a1b4dd-7e3b-79a1-b56a-fc920a5876a7`、Sol/high、never/full、原assigned／detached链，无helper或重复Role。
+
+五材料现在接清：PlainSecret、非零A node/client counters／B usage／watermark／immutable history及明确未消费b_marker.version；lossless直接读原完整expected、Go只读typed Document比较值和精确五版本键／目标metadata；cancel三成员分别核零POST／零DB及完整四local；preserve描述不解析去跳过，tables成员核存在且全schema／独立行／BLOB／other完整六字段／applied与revision固定保全；numeric_tokens string[]按原primary/null File字节及各适用typed持久值／目标版本核，不把source metadata词元要求进target。Basic Submit原完整四local先核后Save，后续文本不覆写掩盖form失值。两Compile都保完整14字段、所选Client/stat/inbound／outbound ID和原明确source route映射；service/relay预期为无成员数组，实际provider null/[]边界记录，不改响应成count。optional nullable-before-restore错误code只保留原期望并明报未验，未新增失败run。
+
+本次五材料SHA256（与封存时及运行后逐字节相同）：
+
+| 材料 | SHA256 |
+| --- | --- |
+| `README.md` | `48da16a784bd54cb1b6c1864581735a385af574992d33128b83b6c5463eeaf15` |
+| `setup.go` | `8c9db48a5040849ed99f38ee2b200ee05109ff78977bf7322da6bb5c13d44510` |
+| `run.mjs` | `194b8c85b45d90b75fd59eabe201557559935b31db829ecf573a4d7a9b8d0ef5` |
+| `input.json` | `fe7b3f9dae8fb016b9b4a117f6a73c21e30d2b0aaf4443cb6f50cefa8e50e72f` |
+| `expected.json` | `276e0300e11a1b33ebed3a4ab85886fc8f2675f53d5dbcecd837888532f110f1` |
+
+自有新seal `.local/draft-json-import/interface-v3-seal/` 中input/expected/primary/nullable/edits五原bytes及manifest均在运行前0400封存，来源为W原独立作者literal及公开接口键适配，Document期望未改值、不取产品输出或PM私料。manifest记录来源／hash／mode、当时唯一运行根尚不存在及first-interface run count=0；运行后原源／hash／mode未变。新root为 `.local/draft-json-import/normal-interface-v3-first/`；与旧r1-r4和seal分开，未覆盖任何原根。
+
+必要新增checks原argv：`node --check docs/pm/PM14/workers/draft-json-import-materials/run.mjs` exit0（`syntax-interface-v3.log`）；`/home/capi/.local/go1.27.1/bin/go build -o .local/draft-json-import/setup-interface-v3 docs/pm/PM14/workers/draft-json-import-materials/setup.go` exit0（`setup-build-interface-v3.log`）；`git diff --check` exit0。完整argv/exit见 `material-v3-checks.json`。旧focused Go／REST／实际component／strict typecheck／标准production build复用原通过版；本次只改五材料，不重跑旧矩阵。标准 `web/xpanel-controller` hash与safe-return时相同；新setup binary原件另存不覆盖v1或旧setup。
+
+唯一第一新接口正常自检原argv：
+
+```sh
+node docs/pm/PM14/workers/draft-json-import-materials/run.mjs \
+  --input .local/draft-json-import/interface-v3-seal/input.json \
+  --expected .local/draft-json-import/interface-v3-seal/expected.json \
+  --primary .local/draft-json-import/interface-v3-seal/primary.json \
+  --nullable .local/draft-json-import/interface-v3-seal/nullable.json \
+  --edits .local/draft-json-import/interface-v3-seal/edits.json \
+  --root .local/draft-json-import/normal-interface-v3-first \
+  --setup .local/draft-json-import/setup-interface-v3 \
+  --binary web/xpanel-controller
+```
+
+实际只执行一次，exit0／result.json passed、phase complete（同级 `normal-interface-v3-first.log` 保原stdout）。正常Cancel三零与全DB／四local保持、两原File bytes、完整typed值及五精确int64版本／目标metadata、同DB/key新Controller/browser回读且整DB零写、原Basic完整local／Save／两次14字段Compile、null真实Relay／两Copy／Certificates／Templates只读链、明确原文本restore Save／Compile和全独立状态均通过。数字74/82仅核原文件源metadata，uint64/raw大数及目标五版本按适用stage核；numericEvidence保存实际阶段。b_marker.version原值明确unconsumed。两Compile的service_identities/relay_outbounds均实际null、无成员，compile-1.json/compile-2.json保存完整原body；optional error期望仍not executed。
+
+Controller PID766783→767152、Chrome766806→767183，四进程均native exit0且最终/proc核不存在；无在途产品请求／材料writer或Controller/browser控制冲突。原HTTP／截图／整schema表行BLOB／fixture DB/key／setup操作与hash在唯一新root保持；首passed已在checkpoint3976准确交稳定PM。没有第二修正run、追加产品修复、Node/Core/Agent/SSH/远端/accepted/mask运行，五消费者与provider代码未变。
+
+首完整同接口结果现在由W delivered交稳定PM14-2239后自然结束；实际最终HEAD在同级 `material-v3-delivery.md` 和消息箱终包报告取得。只五材料commit及本唯一Worker段更新，不建branch/PR/push/merge。不把W自检、组件seam或本地A/applied fixture当PM独立proof／真实Node应用。PM独立源码审查／首集成／原seal一次正常proof／验收和下一有限段仍由可靠稳定PM执行；本任到界，不自行追加run或扩段。
