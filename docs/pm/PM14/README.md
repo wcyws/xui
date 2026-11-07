@@ -9,7 +9,7 @@
 
 唯一 integrating PM 为新独立 PM14-2237，直属 SUPERVISOR，tracking #1081、父目标 #1403；沿 `codex/pm14-draft-json-export-2237`、基线 `8b9eeb65df5a626f7d281a61e3d593fd7a84f110` 推进。完整首冻结取 [唯一任务](workers/draft-json-export.md)，固定与 fresh Reference 的实际比较取 [本题采用依据](REFERENCE_NOTES.md#2237-已保存-draft-json)。
 
-本任只完成合同与真实 SQLite/GetTx→JSON 只读接缝。接缝三份完整六字段 Draft、大整数/raw patch/顺序及 28 表全库不变已核；产品尚未实现，未派 Worker、未建产品 PR。正常 Xray 明确保存 Node→原 GetTx 事务快照→JSON 附件→原响应 Blob 的实现和独立正常页面亲验，须由 SUP 核首冻结后明确下一有限段。C27-F05 的 JSON 独立结果与 C29-F04/C02-F01/C00-F04 必要消费接线一并交清；旧 C27-F05→C10-F01 规划边须纠正，实际 WithTx 的 C01-F02 reciprocal 字段最小授权缺口见任务。永久 ownership 保持，C02-F54 仍为 DD；YAML/C27-F06 导入未交，不宣称完整备份恢复完成。不动暂停的 #2232/mask 或旧 accepted 链及资源。
+首冻结0894与三份六字段/精度/raw patch/顺序/28表纯读接缝已经SUP完整审查，3928决定明确接续仅#2237至完整用户结果和生命周期交清：唯一正式W全链实施并随交正常嵌入SPA Save→实际原Blob→保编辑→同库新PID/profile材料，PM派前封存不同输入亲验，spec/复用/call/docs同唯一产品PR集成/merge与W验收收口。C01-F02 caller/state镜像及本地新DB/key/FK必要synthetic unusable credential/Node准备已精确获准；无VM/NAS/真实SSH或身份Binding/A-B业务写。当前唯一W待create，产品未交、PR未建；实际启动及终态取唯一任务public控制材料。C27-F05→C10-F01旧边纠正为同库WithTx/GetTx，永久ownership保持，C02-F54仍为DD；YAML/C27-F06未交，不宣称整个备份恢复完成。#2232/mask暂停与全部accepted资源保持。
 
 ## 文档责任与恢复入口
 

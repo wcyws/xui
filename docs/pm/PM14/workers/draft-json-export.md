@@ -1,6 +1,6 @@
 # #2237：正常 Xray 下载已保存完整 Draft JSON
 
-状态：**首冻结与原 GetTx 接缝完成，产品未交付，Worker 未创建/指派，产品 PR 未创建。** 本文件为 SUP 审核下一有限段的完整建议，不是自动实施授权。
+状态：**首冻结 `0894db2d092be422f09465068f0928837e3b516f` 已经 SUP 完整审查；原 #2237 实施接续已明确授权，产品未交付，唯一 Worker 待创建，产品 PR 未创建。** 本文件为当前实施合同；首区间原文与原证据保留于上述提交与 assigned 材料。
 
 ## 本任工作区间与身份
 
@@ -8,15 +8,27 @@
 
 原 create request/result 取 `/work/xui/.local/supervisor-independent-capability-20261106/sup3925-pm-{request,result}.json`；本人证据取 assigned `.local/draft-json-export/preflight/identity.json`。原启动 input 非空（6246 字符）；thread `01a1b397-98b9-7311-8558-3a482d2ea47a`、实际启动 turn `01a1b397-9926-7871-bf88-6ec186e6251f`，持久 rollout 存在，原 thread/list 核 `forkedFromId=null/parentThreadId=null/ephemeral=false`。capi 自有 uid/HOME/CODEX_HOME/认证，实际 `gpt-6.1-sol/max/never/dangerFullAccess`；没有 helper、复制 root 认证或重复 create。
 
-| 区间字段 | 本任已核原授权 |
+| 区间字段 | 当前已核授权 |
 |---|---|
-| scope | 完整核适用合同/provider-consumer/固定与 fresh Reference，冻结本能力及最小产品证明，执行新 SQLite 上原 GetTx→encoding/json→typed 读回最不确定接缝 |
-| end_condition | 交可审冻结、接缝原始输入/输出/命令/exit/只读依据、下一有限段具体建议与续任依据/失效点；SUP 核后明确有限接续或唯一交接 |
-| review_triggers | 停令/owner 冲突、#2232/mask 实质重复、关键业务裁决/删除、资源单写不清、unknown/反证、材料返修增长或上下文可靠性下降 |
-| 当前可写 | assigned `.local/draft-json-export/` 与本文件、PM14 README 本题段、PM14 REFERENCE_NOTES 本题段；可在唯一分支提交这三个文档 |
-| 当前边界 | 不派 W、不写产品/跨域 doc、不建产品 PR/合并、不授 VM、不跨第二能力；冻结不是 delivered/accepted |
+| scope | 仅 #2237：创建/管理唯一正式独立持久非fork Worker 实施完整 service/HTTP/same-DB/API/正常Xray/必要tests/Reference及正常嵌入SPA可复用材料；PM派前封存独立不同输入，亲跑正常关键路径并完成spec/源码复用/call/docs、唯一产品PR review/集成/merge与Worker及资源Role收口 |
+| end_condition | #2237完整用户结果、必要文档与真实产品集成、PM独立亲验、Worker验收/生命周期及资源交清后 delivered 给SUP，同时提出下一接续建议；由SUP核完整结果后明确下一有限能力或唯一同任务交接；本任不跨第二能力 |
+| review_triggers | 新停令/owner冲突/mask实质重复；保存来源/typed业务含义或业务删除；额外provider/schema/path/资源；只读精度/正常Blob链反证；材料返修明显增长、源码授权变化无法定向恢复、上下文可靠性下降 |
+| 当前可写 | 原能力产品/文档精确允许路径与 assigned `.local/draft-json-export/` 已生效；另仅 C01-F02.called_by_or_actor/state_contract、FUNCTION_CONTRACTS对应镜像与真实active_call_edges获追加授权。产品实现交唯一Worker，PM单写跨域current/catalog及集成分支 |
+| 当前边界 | 一名正式Worker，原PM thread/cwd/branch/gpt-6.1-sol/max保持；无第二能力/Reviewer/helper/另条分支PR，无VM/NAS/真实Node/身份Binding/A-B业务写，首接缝/W delivered/单次merge均不替完整产品交付 |
 
 已按原消息箱发送首 `status/contract-reading`，含完整区间、身份/配置/cwd/branch/HEAD/thread/turn/下一动作。SUP 的 `sup3925-existing-go-path` 与 `sup3925-event-driven-continuation` 已显式 `ack handled`（3926/3927）：Go 用现有绝对路径、保原失败；完整首冻结后原 `report --kind checkpoint` 重要事件原生唤醒 SUP，不等待普通回执、不新增轮询。统一入口 `/work/xui/tools/role-mailbox/role-mailbox`，唯一 DB `/work/xui/.local/role-mailbox/state.sqlite3`。
+
+### 3928 审查后的本次明确接续
+
+已全文读取 `/work/xui/.local/supervisor-independent-capability-20261106/sup3925-freeze-3928-decision.md` 与 `sup3925-2237-implementation`。SUP核195行任务、21行Reference、原接缝与bootstrap、66材料hash及唯一PM/branch后，明确同能力续任至本题完整交清；上表是当前三区间，不重复 create/register PM。C01-F02最小doc grant与本地新DB/key/FK必要synthetic encrypted unusable credential/Node准备已授权，不再等待许可。其余原产品/文档allowlist不扩大，旧资源保全与业务删除须用户确认保持。
+
+本次续任收益仍是 GetTx纯读/保存规范化/同库真实边/source-list→editor-key→原Blob的耦合能直接约束实施与独立证明；原身份、基线、源码pin、只验provider而未验SPA边界清楚，未混入旧accepted前提。只续至本题完整交清；上述反证、资源/路径增长、理解或上下文失可靠时先交清，不借本决定滚动跨题。
+
+Worker预定标识 `W14-2237`，唯一直接PM为 `PM14-2237`；初始 `gpt-6.1-sol/high/never/danger-full-access`，理由是已核清的有界完整链使用DELIVERY默认；仅按矩阵在原thread自然结束后的必要新turn升档。Worker cwd/detached实际分配与唯一create/request/result/首非空turn/持久非fork核验另存本题public控制材料；模型和slot事实未核前不冒报启动成功。PM与Worker分别只写本人工作树，本任务的Worker交付段由W维护，PM在交回后写验收段，避免同一段双写。
+
+正常材料的最小输入界面固定为 literal JSON `node_id`、`node_alias`、`initial_draft_version`（十进制字符串，避免准备器JS数转换）、`initial_created_at`、`initial_updated_at`、`initial_last_applied_revision`（仅synthetic metadata，不创建Revision/声称已应用）、完整 `document`、`unsaved_texts`（四组中明确提供的原文本）；命令接受 `--input <文件> --out <新目录>`，并可用 `--key-file <已封存本地Base64 key文件>` 使用亲验者自己的key。Fixture读取/填写须沿已有lossless-json或raw group文本保大整数，不能先JS JSON.parse/stringify再送Save。PM派前封存自己的不同literal/typed期望/规则与key，仅记录封存事实和hash，不向W或SUP交验收私料。
+
+PM已在派前完成独立不同literal、原基线typed完整Document期望、六字段/保编辑/再下载规则及本人新key封存。原decoder对准备输入的range形状反证和最小修正留在本人私料，不改产品或期望迎合运行结果。public receipt仅含时间、基线、材料hash及派前事实：assigned `.local/draft-json-export/control/pm-seal-receipt.json`；私料仅供PM本人亲验，不交W/SUP。
 
 ## 适用依据与实际链
 
@@ -140,17 +152,17 @@ C00-F04 只构造/注入原 DB、transactor、repository、exporter；启动不�
 |---|---|
 | C27-F05 | name=上述 ExportNodeDraft 签名；input=ctx/exact Node/same DB tx-reader；output=六字段 JSON bytes/error；calls=C01-F02;C01-F21；caller=C02-F01；debug=复用原 transaction/DRAFT_REPO_GET 及安全原错误；test/paths/task/responsibility/state 写本文件对应完整只读、Blob、来源及最小证明，JSON 已交后仍明确 YAML 未交 |
 | C01-F21 / C10-F01 | 前者 caller 增 C27-F05、指明 supplied-tx GetTx 纯读；后者仅移除 C27-F05 caller 与相应错误规划语义，不改既有 GetOrCreateDraft 业务 |
-| C01-F02 | **原精确字段 grant 未列此行。后段需 SUP 最小追加 `called_by_or_actor` 及对应 `state_contract`/FUNCTION_CONTRACTS 镜像**：加 C27-F05 caller；将原“新GET不调用此mutationrunner”限定为前述 B 状态 GET，并明确本题同库短只读 tx。不改 WithTx 算法、其他 B 合同或 owner |
+| C01-F02 | **3928已精确准许 `called_by_or_actor`/`state_contract`/FUNCTION_CONTRACTS镜像和真实边**：加C27-F05 caller，将原“新GET不调用此mutationrunner”限定为前述B状态GET并明确本题同库短只读tx；不改WithTx算法、原B GET业务或owner |
 | direct edges | 移除 C27-F05→C10-F01；增 C27-F05→C01-F21、C27-F05→C01-F02、C29-F04→C02-F01、C02-F01→C27-F05；同步双方 caller/calls 和 MD 镜像。原 C02-F01→C02-F03 复用错误支线，不重复建边 |
 | C00-F04 / C02-F01 / C02-F03 / C29-F04 | 仅本能力注入/HTTP成功附件与错误common/正常已保存Node与Blob消费、相关路径与最小证明；构造不是业务执行边，不编造 C00-F04→C27-F05 startup call |
 | catalog/API/current | API_COMMANDS 添上述 GET/六字段/附件/errors；ownership/CONTRACTS/edges 同一真实对象同步；STATUS 与 ARCH 仅本题已验事实/纯读分支和剩余边界，不在首冻结写“已交” |
 | owner README | PM14 本题任务/Reference；PM00 仅同库 composition/附属HTTP/事务；PM17 仅 GetTx 纯读 caller 与 GetOrCreate 区分；PM16 仅正常 Xray/原 Blob/来源隔离。不改其他题、计数或旧 accepted 证据 |
 
-这是唯一必要字段授权补充；当前仅在本任务提出，未写 C01-F02 或任何跨域 doc。C02-F54 保持 DD HandleStartDD、不充当 export handler；C27-F06 import 未实现或验证。
+这是唯一追加字段授权，3928决定已准许；仅按本题真实边实施，不改变WithTx或原B GET业务。C02-F54 保持 DD HandleStartDD、不充当 export handler；C27-F06 import 未实现或验证。
 
 ## 后段允许源路径
 
-以下为 SUP 核首冻结后才生效的原能力范围，当前未修改：
+以下原能力范围已由3928决定明确生效；当前尚未修改产品：
 
 | 层 | 精确产品允许路径 |
 |---|---|
@@ -162,15 +174,17 @@ C00-F04 只构造/注入原 DB、transactor、repository、exporter；启动不�
 | normal UI | `web/src/pages/XrayPage.tsx`、必要 `web/src/features/xray/DraftExport*` 页面专属组件 |
 | UI tests | `web/tests/XrayPage.component.test.mjs`、本题 `web/tests/DraftExport.component.test.mjs` |
 
-运行材料只在 assigned `.local/draft-json-export/`。后段文档仅 PM14 三文件、PM00/16/17 README 本题段、core STATUS/ARCH、catalog API_COMMANDS/active_function_ownership/FUNCTION_CONTRACTS/active_call_edges 的上述精确字段，加 SUP 明确批准的 C01-F02 最小补充。不改 provider/types/shared hooks/schema/go.mod/依赖/后台/通用框架、#2232/mask 或第二能力；业务删除先说明作用/原因/影响并取得用户确认。
+运行材料只在各自 assigned `.local/draft-json-export/`。文档仅 PM14 三文件、PM00/16/17 README 本题段、core STATUS/ARCH、catalog API_COMMANDS/active_function_ownership/FUNCTION_CONTRACTS/active_call_edges 的上述精确字段，加3928已准许的 C01-F02 最小补充。不改 provider/types/shared hooks/schema/go.mod/依赖/后台/通用框架、#2232/mask 或第二能力；业务删除先说明作用/原因/影响并取得用户确认。
 
 ## 一名 Worker 随交的最小正常证明
 
-SUP 授下一有限段后，由本 PM 一次创建一名正式非 fork持久 Worker，确切 cwd/detached HEAD/权限/原非空 input/单写由原 create/result fresh 核定；本题仍唯一 PM branch/产品 PR，不建辅助分支、helper或验证专项。Worker 一项完整任务承担 service/HTTP/真实装配/API/正常页面/必要测试/源码复用及可复用正常材料，不能仅交内部 provider/helper。未分配任何 Worker ID/cwd，当前不 create。
+本 PM 已获3928明确授权，先更新原任务/三区间/封存独立输入，再一次创建唯一正式非fork持久Worker；确切 cwd/detached HEAD/权限/原非空input/单写由原create/result fresh核定，不明只核原对象不重建。本题仍唯一PM branch/产品PR，不建辅助分支、helper或验证专项。Worker一项完整任务承担 service/HTTP/真实装配/API/正常页面/必要测试/源码复用及可复用正常材料，不能仅交内部provider/helper。
+
+Worker本任scope为上述完整内聚实现及正常随交材料，产品与本文件Worker交付段是唯一写范围；end_condition为完整结果/原件/实际commit/剩余边界 delivered 给PM14-2237并自然结束本turn，PM独立验收/accepted/close或同任务定向返修，不自主跨题；review_triggers为停令/owner冲突、typed/来源反证、需删除业务或额外path/provider/schema/资源、真实只读/Blob错误、材料返修增长/上下文承压。W不管理tracking/current/catalog、不开第二分支PR、不读PM验收私料、不联系SUP越级。工作树分配后PM须核原生默认cwd仍为原assigned；若工具改变，只用本机已核公开thread/settings/update恢复后续默认cwd并读回，不改登记到W、不resume/interrupt/start原turn。
 
 材料须可由 literal input 与新 out 目录运行，保原 input/source/commands/stdout/stderr/exit/HTTP body/实际附件/SQL行/DOM/Controller PID/browser profile。复用原 npm production build→SPA stage→实际 `cmd/xpanel-controller` 嵌入二进制；正常同源 REST、原 BuildController/services/router/GetTx/PATCH；不以 Vite/helper/API stub 或 direct curl 成功替代产品入口，不覆写旧产物。
 
-证明使用本人/Worker 各自新本地完整-schema DB/key 与明确已存 Node。**正常保存 Node 的 schema 有 SSH credential FK，不能用“缺凭据 Node”假设凑 fixture。** 下一段材料只在本地 setup 预置该 FK 所需 synthetic encrypted unusable private-key credential/Node（不是 root/真实 Node 认证，不调用身份/Binding/A-B 编辑业务），其余身份/Binding/A-B 表为空且主链不写。原 manager ResolveAuth/SSH config parse 在 dial 前，正常命令既有 polling 可如实失败/unavailable；用本地非 SSH TCP 接受计数核全过程零连接，不能按短时间绕过立即 polling，也不改 product poller/启动 provider。该本地 fixture 准备及零 SSH 的实际执行证据须纳入 SUP 下一段授权与 Worker材料；若原 provider/环境反证该准备，不修改产品来迎合 fixture，交回具体反证。
+证明使用本人/Worker各自新本地完整-schema DB/key与明确已存Node。**正常保存Node的schema有SSH credential FK，不能用“缺凭据Node”假设凑fixture。** 3928已经授权只在本地setup预置FK所需synthetic encrypted unusable private-key credential/Node（不是root/真实Node认证，不调用身份/Binding/A-B编辑业务），其余身份/Binding/A-B表为空且主链不写。原manager ResolveAuth/SSH config parse在dial前，正常命令既有polling可如实失败/unavailable；以本地非SSH接受计数核全过程零连接，不按短时间避开立即polling、不改product poller/认证/连接逻辑。W材料与PM亲验均保此原日志/计数；原provider/环境反证时交回具体原因，不修改产品迎合fixture。
 
 1. 正常 `/xray` 选择真实已存 Node进入原 editor，四组输入完整 literal typed配置，原 Save→真实 PATCH/版本与时间/完整行读取；不 Compile/Push，不新身份/Binding/A-B。
 2. 保存后继续写明显不同的未保存编辑（包括无效 JSON 的可用性由定向 component check覆盖），点击真实 Download saved Draft JSON。保该 GET 原完整 response bytes 与浏览器实际下载文件，SHA256逐字节相同；后续 typed/lossless 断言只用于验证，不能进入产品保存 Blob 链。
@@ -182,14 +196,22 @@ SUP 授下一有限段后，由本 PM 一次创建一名正式非 fork持久 Wor
 
 PM 在 Worker交回后亲自复用可运行材料，以**独立、不同、事先封存输入**与自己新 DB/key/profile 运行同一 Save→正常实际附件→保未保存编辑→同库新 PID/profile 再下载关键路径，同时核 spec/源码复用/真实call/完整 Document/错误与文档。未来 PM 验收 private input/expected/key/oracle 不给 Worker或SUP；public首接缝不是这些私料。PM 收到 Worker delivered 不等于 accepted；只有独立验收、同唯一产品 PR 的必要文档与真实集成/merge/Worker acceptance及资源/Role尾项完成才交本能力 delivered 给 SUP。
 
-## 本次反思与下一有限段建议
+## 首冻结反思、已执行接续与失效点
 
-本次触发：恢复上下文、已知 PATH/解析工具错误修正、完成首接缝并准备到首冻结边界。核原区间/owner/限制未变；普通两条 SUP 调度指令已回执，均明确不扩段；业务输入和 product 文件未改。单条已阻断工具错误不等于语义漂移，原输入/失败/成功均留原址。当前继续只把已运行接缝与已读链落成完整可审冻结/首 checkpoint，未自动承担产品责任。
+首冻结时触发为上下文恢复、已知PATH/解析工具错误修正与到首边界；当时仅完成完整冻结/原接缝/3928交回，没有自动承担产品责任，原件留原址。此后SUP全文审查并明确扩至本页当前实施区间；本次直接按新授权执行，业务输入/未验产品与旧accepted范围仍明确。
 
-建议 SUP 授**下一有限区间仅 #2237**：明确上述产品/跨域doc精确 grant、C01-F02最小 caller/状态镜像补充、本地最小 fixture准备；一名正式 Worker完整实施并随交正常可复用材料，本 PM 独立不同输入亲验、spec/复用/调用/文档同一产品 PR review/集成/merge及准确收口，交本能力给SUP；到 #2237交清或下述提前失效点，再由SUP在其原区间作有限接续/唯一交接，不跨第二能力。SUP也可安排唯一同任务继任；此建议本身不授权执行。
+首冻结向SUP建议的上述仅#2237有限区间已经3928决定采纳，实际接续授权取本页当前三区间与原决定；一名W全链随交、PM独立不同封存输入亲验及同一产品PR/文档/生命周期完整交清均属本任责任。不跨第二能力，完成时给SUP完整结果和下一具体建议，由SUP另决接续或唯一交接。
 
-续任具体收益：GetTx纯读与原 GetOrCreate初始化的区分、全 typed 保存规范化与 raw token边界、同库 WithTx真实边、源 list 到 editor key到 Blob click 的耦合已由本任逐段实读/接缝取得；下一段 Worker合同/PM证明必须共同使用这些细节，立即换任会重建同一链和 fixture规范化判断。上下文可靠证据为原 create/input/持久非fork配置、当前单 branch/基线、最新Issue/两指令、保留的全部原接缝与source pin，以及清楚的已验provider/未验SPA与未授权产品边界；不是以目标未完或未出错为理由。
+续任具体收益：GetTx纯读与原GetOrCreate初始化、完整typed保存规范化/raw token界、同库WithTx真实边、source list→editor key→Blob click耦合已逐段实读/接缝取得，Worker合同与PM证明必须共同使用；立即换任会重建同一链与fixture判断。可靠证据是原create/input/持久非fork配置、单branch/基线、最新Issue与三条原指令、原接缝/source pin和3928明确授权，已验provider/未验SPA边界清楚；不是以目标未完或未出错作理由。
 
 本建议只续到本能力交清。提前失效点：新停令/owner冲突或mask实质重复；必须删除业务/改变保存来源或 typed语义；需要额外 provider/schema/身份业务写/VM/SSH/路径或未知生命周期；当前真实只读/精度/正常原Blob证明反证；fixture/验证/返修明显增长；源码/授权变化不能定向恢复或上下文不能可靠承担剩余review。发生时保原件，沿直属链 blocked/decision/具体同任务交接，不换名/加helper/造新证明来绕过。
 
-首冻结完整落盘/文档提交后只发送原 `report --kind checkpoint --phase scope-frozen`，引用本文件、Reference和raw seam/exit/只读证据及确切文档commit；由重要事件唤醒SUP核完整建议、明确下一有限段或唯一交接。当前首段结束动作不采用 delivered、不等待普通回执、不提前派 W 或写产品。
+首冻结 checkpoint 3928 已实际进入原SUP队列并获全文审查。本次按明确实施授权直接更新任务/status并创建唯一W，后续仅实质集成checkpoint/真实异常或完整delivered事件唤醒SUP，不循环等普通回执。完整交清不能仅凭首接缝、W delivered或一次merge。
+
+## Worker交付（仅唯一W写）
+
+待唯一W记录本任实现、实际commit、正常嵌入SPA原件/命令/exit及剩余边界。
+
+## PM验收与生命周期（W交回后由PM写）
+
+尚未亲验产品、创建产品PR或验收Worker；派前封存不构成产品接受。
