@@ -212,7 +212,25 @@ PM 在 Worker交回后亲自复用可运行材料，以**独立、不同、事�
 
 ## Worker交付（仅唯一W写）
 
-待唯一W记录本任实现、实际commit、正常嵌入SPA原件/命令/exit及剩余边界。
+W14-2237 完成 #2237 精确允许路径内的完整内聚实现。产品实际 commit `823e2c434948b7000b68ff7bf18476396ac13197`；本人 assigned detached 树、初始 HEAD `29e1c8408ebcb15d20c9d1d39ee7b414b9bd3cd1`、持久非fork thread `01a1b3ce-6886-7f52-94f4-8b671b2017cc`、首实际启动turn `01a1b3ce-68ec-7292-9d6d-2b75fd2f0b49`、capi自有 HOME/CODEX_HOME 与实际 gpt-6.1-sol/high/never/dangerFullAccess 核验原件在本人 `.local/draft-json-export/intake/`。未新建角色/helper/fork/branch/PR/Issue，未 push，未读PM验收私料或root认证。
+
+实现为原 TxRunner/DraftReader 的一次 WithTx→原 GetTx→json.Marshal(full Draft)，事务成功后才返回 bytes，原cause保留、missing/坏行不初始化；同 app DB 装配 GET `/api/v1/nodes/{id}/draft/export` 的薄 recovery handler，完整6字段原bytes、fixed filename/JSON/attachment/no-store/length/request-id及common 400/404/500/503安全原error；C02-F54 DD未变。REST成功只 response.blob()，正常Xray Saved Node沿现成source-tagged useSystemNodes/原ApiDraftEditor递增key，Save近旁页面专属DraftExport对node/client/ABA/unmount与旧Blob/错误隔离。导出pending只阻重复导出，不改变编辑/Node选择；未保存无效JSON仍可下载持久行。未增加保存/Compile/Push/Task/cache/迁移/身份写或共享hook/framework。
+
+实际复用原 XUI GetTx/transactor、recovery/common、backupNode和ControllerRecoveryPanel原Blob ObjectURL/anchor下载片段；源码保GNU GPL v3出处：固定实际2730e4d071ae7d05225d44930463fccfa89b630e的3x-ui FileManager.downloadTextFile/getDb，并对照public fresh e535df03745c5ad003ae48e812024eb5fdc2124d三单元原bytes。必要差异是完整已保存typed Draft原Blob与本页来源隔离，Reference本地未保存列表JSON.stringify不作为provider。详细来源/差异/命令/限制在本人 `.local/draft-json-export/delivery.md`，catalog/Reference Notes其它段归PM。
+
+首次真实集成checkpoint3931已报直属PM：Go真实SQLite/fullDraft/只读/失败cause、same-app-DB PATCH→route与API原Blob/隔离组件均exit0。最终必要checks：`/usr/local/go/bin/go test ./internal/controller/backup ./internal/controller/httpapi/recovery ./internal/controller/app ./internal/controller/httpapi -run 'DraftExport|^TestBuildRouter$' -count=1` exit0（checks-01/go）；fresh顺序 `env XUI_DRAFT_EXPORT_ONLY=1 node web/tests/XrayPage.component.test.mjs` 与 `node web/tests/DraftExport.component.test.mjs` exit0（checks-03）；原 `bash web/build-production.sh` exit0（checks-02/build），已实际npm ci→tsc/vite→stage嵌入SPA→Controller二进制。定向component只是模拟transport；下述正常生产链才是实际入口证明。
+
+全部原失败/命令/env/退出码保全：checks01/page=-15（本人test harness自await，仅停本人测试PID），checks02/page=1（并行npmci导致react-router-dom暂不可读），build01=2（test Response cast）；只修材料/测试后fresh串行成功，PM原纠正指令pm2237-3931-evidence-correction已handled3934。normal-run01 selector在Save/export前失败exit1，server原日志/exit0/zero-SSH保留，其失败DOM缺失如实列为限制；修runner selector后正常链成功。partial input准备时raw后缀截取失败也保note/原turn；没有覆写原件或用产品修复迎合材料。
+
+本人 `.local/draft-json-export/normal-run-02/` 正常生产PASS：四组复杂lossless typed文本经真实Save/PATCH持久化→明显不同四组未保存文本→正常按钮实际下载→原GET body与文件一致→保全部四组编辑/完整SQL行→停本人进程→同库/key新Controller PID/profile再下载且无再Save。两文件36175bytes，SHA256 `12dd7d900eebb329ca2e884f6eabe77ec856def3bf8a6418075a3949082073ac`；Controller PID1837736/1837912均exit0。原HTTP/附件/完整六字段/typed/大数/raw token/顺序/SQL/DOM/文本/PID/profile/命令/exit均在该原目录；执行源快照在material-source。
+
+PM公开partial反馈pm2237-material-partial-texts已handled3938。最终runner仅填明确提供的合法组，逐字段核原文本，仍保存比较全部四组before/after。本人原literal派生partial（inbounds/raw_patch；Document前缀原bytes不变）与已有本人key实际运行 `python3 .local/draft-json-export/run.py --input .local/draft-json-export/worker-partial-input.literal.json --out .local/draft-json-export/normal-run-03-partial --key-file .local/draft-json-export/normal-run-02/controller.key` exit0；wrapper命令/输出/exit在normal-run-03-partial-command。partial-texts.json额外核未提供outbounds/core保原加载saved文本。正常Save→下载→同DB/key PID1871393/1873790、独立browser profile再下载仍PASS，server均exit0；两实际文件36175bytes、SHA256 `d0beeae6b036772b6ca882ec34fe661aaec055452f60dfeb8a309bb96de0da85` 与各自原HTTP body一致。
+
+两次正常成功均保存版本9007199254740994（初始十进制string9007199254740993），完整typed expected与所有数值token精度一致；下载前后Draft六字段不变，整库表差异仅setup→first的node_drafts一次原Save，first→second无差异。合法加密synthetic unusable credential/Node满足原fullschema FK，原默认立即polling未改变且SSH_AUTH `ssh: no key found` 在dial前失败；zero-ssh.json全过程accept_count=0。非Draft observation无变化另记；自有Controller/browser已全部停止，最终owned-process-cleanup.json有实际PID核验。不存在Compile/Push/Task/Core/网络/YAML/import/VM/NAS/真实SSH结论。
+
+随交接口固定 `python3 .local/draft-json-export/run.py --input <literal文件> --out <全新目录> [--key-file <已有本地Base64 key>]`；正常setup只建fullschema/合法synthetic FK与初始空Draft元数据，最终Document必须由原页面四组Save写入。输入仍原冻结字段，unsaved_texts允许明确partial原字符串。已有Go1.25.0/Node/Chrome/本地playwright及原production build二进制，具体依赖、准备命令、自己的明示输入、所有限制见delivery.md。最终材料和hash在final-material与normal-run-03-partial/material-source；browser.mjs SHA256 `055616bab219c0d642c223cd7a9e1589dd892713ae3aee46ba6de94ad6cc4696`、run.py `58f7d1a759c9fb08cbc7480cafb92b85702f2a67a9d805953ed88867744255df`；product-source.json绑定actual产品commit、源码与已测binary，不重写原build时HEAD。
+
+上下文恢复续任判断：原三区间/owner/授权未变，剩余仅公开partial接口小修与已验证源码→build→正常原件的冻结、实际commit/本Worker段/直属PM delivered；续这有限收尾保连续证据耦合，立即交接会重复该源与原件对应核查。partial正常实跑已解决该具体反馈，未出现业务反证或扩path，失败/成功/命令/队列均保原址。若再有owner/typed/来源/只读反证或返修显著增长则沿PM同任务决策/交接；到delivered即结束本turn，不等普通回执、不自动扩段。下一具体接续人PM14-2237：独立不同封存输入亲跑最终材料/审spec源码错误原件，持有唯一产品branch/PR集成两个actual commits及PM-owned catalog/current/docs，决定accepted/merge/close；W delivered不等PM accepted。
 
 ## PM验收与生命周期（W交回后由PM写）
 
