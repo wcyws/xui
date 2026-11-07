@@ -217,6 +217,13 @@ Focused与本人production embedded build通过：原三Go包`-run DraftExport`�
 
 本任到界：完整实现/接线、focused、六材料与一次public正常原件已交清，**Worker delivered≠PM accepted**。下一接续点是唯一PM14-2243按原不同派前封存输入首集成/自构建及独立亲验；W无第二normal、其它Role/分支/PR/PM-private/远端或mask权限。若PM发现明确返修，以同任务精确有限决定恢复原W；原数据/refs/失败与成功根/keys/输入expected/seals/消息保留，不回收。
 
+
+### PM 正常运行前的 rules 材料合同有限修正
+
+按直属PM指令 `pm2243-w2244-rules-contract-only`（handled4002）在原W/thread/assigned clean detached fcb7上有限接续：scope仅verify.py、材料README与本Worker交付子节，移除expected.rules额外all-string限定，接受冻结的JSON规则对象；end_condition为最小修正/source/syntax回执交PM后自然结束；review_triggers为其它路径、产品语义/删除/owner冲突、第二normal、材料增长或原对象/上下文不可靠即交PM。本次连续性收益是保持首次public原件与PM派前独立输入，只纠正PMnormal前发现的真实接口收窄；可靠依据为原Role/fcb7与完整Task材料单元没有all-string规定、原material源码及本次精确一行差异。到本次修正交清即失效，下一接续点由唯一PM集成后执行其本人首次正常链。完整三区间及命令/exit在本人 `.local/draft-yaml-export/rules-contract-only/receipt.json`。
+
+材料实际commit **`fdd65799a9ddfec6b4192e1d9e0a71ffa50ae4bc`**：仅将 `assert all(isinstance(v, str) for v in expected['rules'].values())` 改为 `assert isinstance(expected['rules'], dict)`，README最小一句明示JSON规则对象可含结构值；无产品改动。`python3 -c`读取verify.py并`compile(..., 'exec')`的syntax检查exit0，不import或执行main、不生成pycache；原public input/expected/seal/DB-key/normal根/verification/result及成功失败原件未改。原一次public正常PASS仅引用原版证据，本次未重跑setup/Controller/browser/独立verify或第二normal，未读PM私有值；修正交付仍不冒PM accepted。
+
 ## 保全
 
 #2239/#2237/#2235与全部旧accepted复用，旧PM/W不唤醒。#2232/mask暂停禁恢复/重试/换名/seam.py/规避；本题格式转换不执行mask/Core能力。全部旧树refs/DB-key/input-expected/seal/成功失败/消息原址保持，custody不授回收。VM22/23 writer=null不等于idle，NAS与既有宿主保护/正常Agent/Core保持，本段零远端操作。shared/local main占用与旧2237 remote缺席差异不动。关键业务或删除业务代码沿PM→SUP→用户具体说明作用/原因/影响；普通技术按已核Reference自主执行。
