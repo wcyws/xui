@@ -38,11 +38,11 @@ ghodss rich七处反证包括 `0.31415926535897932384626433832795028841971693993
 
 ### 当前产品适配与首次不同输入正常结果
 
-固定依赖已由原W实用为go.mod一项direct yaml.v3 v3.0.1，go.sum原两校验和未变。实际backup/draft_export_yaml.go一次调用原F05/同库完整JSON后Node parse→block Style/numeric Tag→原scalar.Value emit；原HTTP薄format选择、REST原Blob、同组件两按钮沿已读Reference与消费者直接复用，无新provider/字段/数值范围/配置源。完整源码/三Go包及TS/REST-component检查已核，PM标准production build exit0。原W首次空mapping断言误判纠正保留；PM材料审发现rules额外all-string收窄与初始setup log覆写，原W仅材料两处有限修正后取版d73be6e4，未重跑原public normal，原日志缺口按原址保存。
+产品采用go.mod一项direct yaml.v3 v3.0.1，go.sum原两校验和未变。实际backup/draft_export_yaml.go一次调用原F05/同库完整JSON后Node parse→block Style/numeric Tag→原scalar.Value emit；原HTTP薄format选择、REST原Blob、同组件两按钮沿上述Reference与消费者直接复用，无新provider/字段/数值范围/配置源。保真基准仍为原F05已持久typed JSON，不修复更早decoder的unknown-field/omitempty/float64固有限制。
 
-PM input/完整typed expected/metadata/状态规则/key在W创建前独立封存，使用本人自构建、完整新SQLite root/WAL/真实embedded SPA/Chrome一次正常四文本Save，再四unsaved文本+未Submit Basic form下载两格式，同DB/key新PID/profile不Save重开再下载。本人独立pure ruamel1.2 int/Decimal全值与所有schema/table/row/BLOB SQLite只读差异0；JSON12531/YAML18841 bytes均原HTTP=file、同格式restart逐byte一致，文本/form保持、四PID exit0与namespace清理有据，原setup stdout/stderr与snapshot分别保留。只公开hash/时间/规则与控制结果，私有input/expected/DB/key/oracle不交W/SUP；公开receipt在本人`.local/draft-yaml-export/implementation-interval/pm-first-normal-public-result.json`，完整事实/未验/接续见Task。
+PM自构建后使用W创建前独立封存的不同输入，完成一次正常Save/两格式实际下载/保四文本及未提交表单/全库纯读/同DB-key新PID-profile重开证明；独立pure YAML1.2 compose→int/Decimal完整语义比较通过。原W初始setup日志覆写缺口保留，材料定向修正后由PM首次正常核新原日志分开保存。完整源码/命令/原结果、失败限制、公共hash与私有证明保管边界只取 [本题Task](workers/draft-yaml-export.md)，不从接口或W通过推PM验收。
 
-这是首次PM正常结果checkpoint，正式独立审查/产品PR/merge/整体acceptance尚未执行；本段无第二normal、YAML导入/Core客户端配置、Compile/Push、VM/NAS或旧accepted重验。本题Reference pin/fixed-fresh来源与原七处反证保留，不以新正常结果宣称整个库/版本或备份恢复全能力通过。
+首次PM正常结果已形成，本题进入唯一产品PR与固定head正式独立审查阶段，首审查结论和产品accept/merge分别取原Task/Issue实际记录；本段无第二normal、YAML导入/Core客户端配置、Compile/Push、VM/NAS或旧accepted重验。本题Reference pin/fixed-fresh来源与原七处反证保留，不以新正常结果宣称整个库/版本或备份恢复全能力通过。
 
 
 ## #2239 正常 Xray 导入 Draft JSON
