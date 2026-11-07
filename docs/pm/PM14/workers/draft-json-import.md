@@ -1,8 +1,8 @@
 # #2239 正常 Xray 导入 Draft JSON：完整冻结与首实现/独立proof合同（SUP3957有限段）
 
-本文件初版由 SUP3949 委任，原 PM 的首冻结 SHA256 为 `f8d8422a8047f817b06a8cfd3780a884db14ff6c7b40032d9239c5ccb56ec7c1`。2026-11-07 唯一同任务继任按 SUP3950 的完整裁决原位补齐 nullable 直接消费和签名，当前没有产品实现或交付。唯一 integrating PM14-2239 直属 SUPERVISOR；Issue https://github.com/wcyws/xui/issues/2239，PM14 tracking #1081，父目标 #1403。assigned `/work/xui/.worktrees/pm14-draft-json-import-2239`，唯一分支 `codex/pm14-draft-json-import-2239`，基线 `77920df46a3ae5a2730a12ed17dee6cd30d08940`。原三文档未提交成果合法保留并原位修订，修订前副本在 `.local/draft-json-import/pm3951-successor/original/`；本冻结仍随未来唯一产品 PR 交付，首段不另开 PR。
+本文件初版由 SUP3949 委任，原 PM 的首冻结 SHA256 为 `f8d8422a8047f817b06a8cfd3780a884db14ff6c7b40032d9239c5ccb56ec7c1`。2026-11-07 唯一同任务继任按 SUP3950 的完整裁决原位补齐 nullable 直接消费和签名，本次SUP3957下唯一W已提交首实现，PM尚未集成、独立亲验或产品交付。唯一 integrating PM14-2239 直属 SUPERVISOR；Issue https://github.com/wcyws/xui/issues/2239，PM14 tracking #1081，父目标 #1403。assigned `/work/xui/.worktrees/pm14-draft-json-import-2239`，唯一分支 `codex/pm14-draft-json-import-2239`，基线 `77920df46a3ae5a2730a12ed17dee6cd30d08940`。原三文档未提交成果合法保留并原位修订，修订前副本在 `.local/draft-json-import/pm3951-successor/original/`；本冻结仍随未来唯一产品 PR 交付，首段不另开 PR。
 
-本次必须处理的直属裁决是 `/work/xui/.local/supervisor-independent-capability-20261106/sup3950-freeze-review.md`：核心导入语义和原 provider 证据有据，但原消费清单不完整，旧建议直接实现段未批准。修正冻结已由3955审结；SUP3957原生指令 `sup3957-2239-first-implementation-proof` 明确授本次有限实现、至多一正式Worker、一次独立正常proof与下表精确权限，正文保存在PM assigned `.local/draft-json-import/pm3957/instruction.json`。首冻结旧权限/等待不再适用，产品尚未实现或验收。
+本次必须处理的直属裁决是 `/work/xui/.local/supervisor-independent-capability-20261106/sup3950-freeze-review.md`：核心导入语义和原 provider 证据有据，但原消费清单不完整，旧建议直接实现段未批准。修正冻结已由3955审结；SUP3957原生指令 `sup3957-2239-first-implementation-proof` 明确授本次有限实现、至多一正式Worker、一次独立正常proof与下表精确权限，正文保存在PM assigned `.local/draft-json-import/pm3957/instruction.json`。首冻结旧权限/等待不再适用，W首实现已有提交，PM完整集成、独立proof与验收未完成。
 
 ## 目标与用户要求摘要
 
@@ -29,7 +29,7 @@ Reference：3x-ui固定2730e4d071ae7d05225d44930463fccfa89b630e；SUP fresh e535
 1. 文件载体与完整typed范围：#2237六字段JSON能被正常上传/读取；源metadata与目标身份/版本/时间/applied如何区分。不得盲恢复源Node、版本或应用事实。是否仅Document作为导入内容、明确目标如何选择、缺行如何处理，须按完整已有合同说明技术选择依据，不能从旧PM建议推业务已定。
 2. C27-F06如何显式构造目标完整Draft并调用现F03；目标version、时间/LastApplied由谁负责；完整替换与不merge/不改独立Client-Binding/A-B/revision的闭环。既有正常编辑允许基础schema有效但尚不可Compile，不能无依据新增整套Core校验或限制矩阵。若有实际新业务差异须先decision。
 3. 正常页面选文件、看目标/替换影响、取消/明确提交、pending/source隔离、成功回读与未保存本地编辑的处理；是何时持久化须清楚，不能把本地加载称中央导入。文件字节/typed大数/raw patch/presence按已保存语义保持，不借JS Number静默损失；错误保原cause且不回显secret。
-4. 原任已以一次最小真实现有 provider 调用验证最不确定接缝（F03 caller→真实Save/SaveTx→完整typed与metadata回读，新自有SQLite）；原始命令/源/输入依据/实际结果与限制在本题.local。本任按未变版本复用，不重跑 provider/run1、不读取原 input/expected/DB/key 建自己的期望。新HTTP/页面尚未存在，不伪称已证明。
+4. 原任已以一次最小真实现有 provider 调用验证最不确定接缝（F03 caller→真实Save/SaveTx→完整typed与metadata回读，新自有SQLite）；原始命令/源/输入依据/实际结果与限制在本题.local。本任按未变版本复用，不重跑 provider/run1、不读取原 input/expected/DB/key 建自己的期望。原冻结时新HTTP/页面尚未存在；本次W首实现已写，PM完整集成及独立证明仍未完成，不伪称已证明。
 5. 提交逐文件实现/材料/current候选allowlist、精确catalog字段/边/镜像、错误和日志、最小正常产品证明方案。Worker未来交必要可运行材料；PM派前准备不同输入/期望并亲自核正常UI导入→同DB/key新Controller/browser回读→继续编辑/Compile和独立状态保全，测试只证本结果，不复跑旧矩阵。版本及原材料失败如实保留。无获准债。
 
 ## 本次权限、区间与实际执行权
@@ -247,6 +247,8 @@ expected文件是派前独立literal：documents(initial_target/initial_other/im
 
 W可继续选用一个外部 `--edits` 包装或独立文本argv；PM只从原封存编辑文本和输入组装调用包装，不改变literal或typed期望，也不从W结果制造新oracle。正常原Basic Submit应先核完整local结果再Save，不能用文本覆写隐藏原表单失值。W公开例子按相同键名使用自己的literal，所有先前运行的原input/expected/root和失败继续保留；修复读取/观察材料属于原首完整结果，不增加产品路径、Role、业务或PM proof次数。
 
+W3963/3965请求的公开类型补充：`preserve.other_draft/node_A/applied`均为string约束描述，`preserve.tables`为string[]表名；固定验证仍是other Draft完整六字段、原schema/所有独立表行/BLOB和原applied指针/revision保全，不解析描述文字去跳过约束。`compile.service_identities/relay_outbounds`均为数组，不是count；本fixture无成员，实际provider的null/[]边界如实记录并核无成员，不改响应。`numeric_tokens`为string[] JSON数字词元（成员为JSON数字词元字符串），按完整typed保存值/精确版本/原File bytes及相应阶段核，不把source metadata词元要求进target metadata。`nullable_before_explicit_restore_error`为string错误code期望，原cause与common运输映射按源码；未执行optional失败则明报未验。以上没有公开PM的任何Node/Client ID、数值、时间或私料原件。
+
 ## 本次有界续任依据与下一接续点
 
 3955修正完整首冻结已审，SUP3957明确让原PM有界续任到首完整集成及一次独立正常proof首结果。连续性收益仍是刚核Templates源可选链/目标四selector与索引、两Copy源缺项/target required条件、Xray立即Relay和Hostname现呈现链，这些共同决定唯一W最小路径和真实定向断言；现在交接会重复这项必要消费判断。核心service/HTTP/独立状态合同和原一次provider/Reference不重新调查或执行。
@@ -254,6 +256,8 @@ W可继续选用一个外部 `--edits` 包装或独立文本argv；PM只从原�
 可靠性依据：新明确三区间/产品与共享精确权限、单writer、稳定parent与原唯一分支对齐；原3951/3954/归档已完成且不重做，未把静态单元或W checkpoint称产品验收。PM先封存自己不同literal完整期望，才创建正式独立持久W；模型PM Sol/max、W Sol/high，原HEAD是产品基线，任务seed/集成commit在同分支按实际记录。唯一W已在detached精确seed实施并回首次自检；PM输入/完整typed期望派前封存、尚无已集成产品或PM独立proof。普通依赖定位只取当前源码/自己的新环境，不展开旧私料；本次接续仍是核唯一W首完整包与封存期望的实际链，而非以W在运行作为无限续任依据。
 
 失效点是首独立正常run首passed/needs-fix结果，或新停令/业务删除取舍、原PM/W/owner单写冲突、与mask实质重复、清单外反证/新增路径、unknown/明显返修或材料负担增长、上下文可靠性下降。到点当次能力checkpoint交SUP，区分W证明/PM亲验/源码与原材料、完整值/状态/未验和剩余责任，给具体有限续任或唯一同任务交回建议；不自动第二修正run、换W、merge、远端或第二能力。不因目标未完、W还在运行或普通ack而扩大区间。
+
+本任已因上下文可靠性下降触发交接，原消息箱request-handoff decision **3966** 已提交稳定SUPERVISOR；本人停止产品判断/集成/新运行与新增派遣，仅补已决公开类型、协调正常安全交回并保全。产品尚未PM集成，PM proof_run_count=0；W首实现及旧接口normal-r4有其报告/原件，新接口材料仍待完整交付，不替代PM亲验。具体原件/单写/未验/下一接续点在PM assigned `.local/draft-json-import/pm3957/pm-handoff.md` 和原checkpoint。SUP沿3966已创建唯一继任thread `01a1b4ca-8c15-7b62-a7f1-bd25fe2f43a8`，原request/result为SUP原根 `pm3966-successor-{request,result}.json`，实际换绑尚未确认。继任接原assigned/branch/唯一W/封存，不重做已完成3951/3954/旧归档，不用旧3951 result/release跨当前turn。W保持原writer，停新增而正常交清，不用pause挡交回；后续材料、首完整审查与一次独立proof由稳定PM的可靠接续者落实有限段。
 
 ## 唯一Worker分配与交付
 

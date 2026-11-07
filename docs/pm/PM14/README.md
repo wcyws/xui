@@ -7,11 +7,13 @@
 
 ## 当前独立能力 #2239：正常 Xray 导入 Draft JSON
 
-唯一 integrating PM14-2239 直属稳定SUPERVISOR，assigned `/work/xui/.worktrees/pm14-draft-json-import-2239`、分支 `codex/pm14-draft-json-import-2239`、产品基线 `77920df46a3ae5a2730a12ed17dee6cd30d08940`；tracking#1081/父#1403。3955修正首冻结已完整审结，SUP3957原生指令明确授同PM有限实现段：派前封存自己的不同literal完整typed期望与最小可Compile依据，至多一正式独立持久无helper W交完整实现/接线/材料，PM首集成和一次正常独立proof首结果checkpoint。产品仍未实现或交付。唯一[完整任务](workers/draft-json-import.md)保留已审语义、精确本段允许路径与三区间，Reference采用取[本题依据](REFERENCE_NOTES.md#2239-正常-xray-导入-draft-json)。
+唯一 integrating PM14-2239 直属稳定SUPERVISOR，assigned `/work/xui/.worktrees/pm14-draft-json-import-2239`、分支 `codex/pm14-draft-json-import-2239`、产品基线 `77920df46a3ae5a2730a12ed17dee6cd30d08940`；tracking#1081/父#1403。3955修正首冻结已完整审结，SUP3957原生指令明确授同PM有限实现段：派前封存自己的不同literal完整typed期望与最小可Compile依据，至多一正式独立持久无helper W交完整实现/接线/材料，PM首集成和一次正常独立proof首结果checkpoint。唯一W已有首实现提交；PM尚未集成、独立亲验或交付。唯一[完整任务](workers/draft-json-import.md)保留已审语义、精确本段允许路径与三区间，Reference采用取[本题依据](REFERENCE_NOTES.md#2239-正常-xray-导入-draft-json)。
 
 核心仍是完整Document→明确目标当前Version+1→一次同库F03/SaveTx→实际保存值；File bytes/lossless/四文本/原编辑Compile贯通，Save≠Push，source不盲恢复target身份/metadata/applied，不写独立Client/Binding/A-B/history。nullable只读适配含两Copy及RelayPanel、HostnameBindingEditor、TemplatesPage，保已有Clients/文本guard、显式选择/required条件和持久null；C27-F06 name/input/output/MD镜像同文，不扩三个领域业务。
 
 PM继续capi/gpt-6.1-sol/max/never/full；W默认Sol/high，合同/直接消费已核清，无升降档依据。SUP已实核稳定绑定新thread，本PM/原3951/3954和旧归档不重做。连续性/可靠性/提前失效点取任务末节，首独立run无论passed/needs-fix均到界；不自动二修run/换W/产品PR或merge收口/远端/第二能力。PM单写已授领域与精确catalog/current字段，产品未证不预写已交，SUP只写#1403。原一次provider/Reference按版复用，所有旧资源/accepted与2232/mask暂停保全。唯一Worker任务[#2240](https://github.com/wcyws/xui/issues/2240) 已原生创建，W14-2240在独立assigned detached任务seed `58a2c801d4cb2c7f128b375606b74fa8f31bbbb5` 实施；实际Sol/high、never/full、持久nonfork/no-parent与首input三区间已核，首次自检已回PM。PM独立输入/完整typed期望已派前封存，首完整包和一次独立正常proof尚待完成；当前执行与私料入口取本题.local，不把普通ack或W完成称产品验收。
+
+原#2239 PM thread `01a1b455-57ec-70d3-9cf8-297f3ae67797` 因上下文可靠性下降已登记同任务交接decision3966，停止产品/新run与新增派遣，只补公开材料类型并协调安全交回；原Task及PM `.local/draft-json-import/pm3957/pm-handoff.md` 保留实际W提交/旧接口normal-r4与失败原件、新接口材料未交、PM proof=0、单写和接续点。SUP沿3966已创建唯一继任thread `01a1b4ca-8c15-7b62-a7f1-bd25fe2f43a8`，原request/result为SUP原根 `pm3966-successor-{request,result}.json`；实际换绑尚未确认。继任接原assigned/branch/唯一W/派前seal，不重做3951/3954/旧归档。此为未完目标交回，不是产品交付或验收。
 
 ## 已交独立能力 #2237：已保存 Draft JSON
 
