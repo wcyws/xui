@@ -5,6 +5,12 @@
 - PM 工作区是持久记录，具体 Agent 会话可以在里程碑间结束并重新创建，不要求长期占用同一上下文。
 - Worker 按可验收结果组织任务，所涉 Function IDs 用于合同与 ownership 定位；任务粒度、跨域授权和反证处理统一见 [DELIVERY](../../core/DELIVERY.md#pm-与-worker-的实际工作方式)。
 
+## 当前独立能力 #2237：已保存 Draft JSON
+
+唯一 integrating PM 为新独立 PM14-2237，直属 SUPERVISOR，tracking #1081、父目标 #1403；沿 `codex/pm14-draft-json-export-2237`、基线 `8b9eeb65df5a626f7d281a61e3d593fd7a84f110` 推进。完整首冻结取 [唯一任务](workers/draft-json-export.md)，固定与 fresh Reference 的实际比较取 [本题采用依据](REFERENCE_NOTES.md#2237-已保存-draft-json)。
+
+本任只完成合同与真实 SQLite/GetTx→JSON 只读接缝。接缝三份完整六字段 Draft、大整数/raw patch/顺序及 28 表全库不变已核；产品尚未实现，未派 Worker、未建产品 PR。正常 Xray 明确保存 Node→原 GetTx 事务快照→JSON 附件→原响应 Blob 的实现和独立正常页面亲验，须由 SUP 核首冻结后明确下一有限段。C27-F05 的 JSON 独立结果与 C29-F04/C02-F01/C00-F04 必要消费接线一并交清；旧 C27-F05→C10-F01 规划边须纠正，实际 WithTx 的 C01-F02 reciprocal 字段最小授权缺口见任务。永久 ownership 保持，C02-F54 仍为 DD；YAML/C27-F06 导入未交，不宣称完整备份恢复完成。不动暂停的 #2232/mask 或旧 accepted 链及资源。
+
 ## 文档责任与恢复入口
 
 按 [PM 路由](../../routes/PM_INDEX.md) 和 [DELIVERY 文档责任](../../core/DELIVERY.md#文档与完成责任)执行；模型、正式 Session、并发和合并规则只引用 DELIVERY，不从历史任务复制。
