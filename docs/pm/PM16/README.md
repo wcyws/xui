@@ -1,8 +1,8 @@
 # PM16 — Web Application & Operations UI
 
-## 正常 Xray 已保存 Draft JSON #2237：integrating PM14
+## 正常 Xray 已保存 Draft JSON/YAML #2243：integrating PM14
 
-C29-F04 在 Save 旁下载当前保存 Node 的中心完整 typed Draft，复用 source-tagged `useSystemNodes` 与原 editor key，页面专属导出生命周期隔离 Node/API/ABA/卸载的迟返 Blob 和错误。REST 成功只取 `response.blob()`，原 Blob/ObjectURL/anchor 保存附件，不 parse/stringify；下载排除且保留全部未保存编辑，独立 pending 不锁编辑或 Node 选择。真实直接边为 C29-F04→C02-F01→C27-F05，原 Save/Compile/Push 分离。合同、正常嵌入 SPA 随交材料与 PM 不同派前输入亲验状态取 [唯一任务](../PM14/workers/draft-json-export.md)；YAML/导入未交，永久 UI ownership 保持。
+C29-F04在Save旁两个真实按钮下载当前保存Node的完整typed Draft JSON/YAML，沿原source-tagged useSystemNodes/editor key和DraftExport生命周期隔离Node/API/ABA/卸载迟返。REST exportNodeDraft第三可选格式保原第二AbortSignal与JSON默认，原response.blob/ObjectURL/anchor保存固定附件，不parse/stringify或重建Blob。两按钮共用独立pending/abort/代际，不锁编辑或Node选择、不触发父view/text/form key，完整保四未保存texts（含invalid rawpatch）及未提交Basic form。原C29-F04→C02-F01→C27-F05直接边、JSON导入/Save/Compile/Push保持。完整六材料/派前不同输入首次PM正常PASS与正式审查/PR/merge待定状态取 [唯一任务](../PM14/workers/draft-yaml-export.md)；JSON导入#2239已accepted，YAML导入/Core客户端配置不在本题，永久UI ownership保持。
 
 ## 已有 TLS 入站域名/证书绑定 #2204：integrating PM12
 

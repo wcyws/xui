@@ -34,7 +34,16 @@ ghodss rich七处反证包括 `0.31415926535897932384626433832795028841971693993
 
 原件入口 `.local/draft-yaml-export/interface-01/{receipt.json,semantic-comparison.json,sql-before.json,sql-after.json,*.source.json,*.ghodss.yaml,*.node.yaml,probe.sqlite}` 和 `probe/{main.go,verify.py,input.literal.json,interface-01-command.json,build-receipt.json,*stdout.txt,*stderr.txt}`；所有原负例与源hash保留，公开普通接口输入不是未来PM独验私料。
 
-本次只证最不确定转换与原SQLite接口（Draft migrations/journal_mode=delete），未证新HTTP/REST/UI/正常WAL全root/保编辑/同DB-key新PID-profile。Task下一段材料直接复用已核公开原JSON export的完整准备/Save→原download/四文本/实际原HTTP字节与公开 accepted JSON import材料的namespace/process/ports/CDP/只读全schema-table-row-BLOB单元；不复用旧私有fixture、导入/Compile/mask链或旧正常现场。Future normal材料新增独立YAML比较、真实未提交Basic tag和JSON/YAML两个原附件，PM派前不同输入封存后独立亲验。本首接口不冒整能力已交。 3994已交稳定SUP并经完整核验获同任务有限实现/一次正常结果授权；本段固定选型/来源/七处反证不重跑或共享升级，真实产品适配和正常材料由唯一新W交付，PM派前不同私有输入封存后首集成独验。当前正常产品结果仍未验证。
+本次只证最不确定转换与原SQLite接口（Draft migrations/journal_mode=delete），未证新HTTP/REST/UI/正常WAL全root/保编辑/同DB-key新PID-profile。Task下一段材料直接复用已核公开原JSON export的完整准备/Save→原download/四文本/实际原HTTP字节与公开 accepted JSON import材料的namespace/process/ports/CDP/只读全schema-table-row-BLOB单元；不复用旧私有fixture、导入/Compile/mask链或旧正常现场。Future normal材料新增独立YAML比较、真实未提交Basic tag和JSON/YAML两个原附件，PM派前不同输入封存后独立亲验。本首接口不冒整能力已交。 3994已交稳定SUP并经完整核验获同任务有限实现/一次正常结果授权；本段固定选型/来源/七处反证不重跑或共享升级，真实产品适配和正常材料由唯一新W交付，PM派前不同私有输入封存后首集成独验。首次正常产品结果已由本人派前不同输入完成，见下方当前结果；此句前段为首接口的准确限制，不由接口pass推出产品通过。
+
+### 当前产品适配与首次不同输入正常结果
+
+固定依赖已由原W实用为go.mod一项direct yaml.v3 v3.0.1，go.sum原两校验和未变。实际backup/draft_export_yaml.go一次调用原F05/同库完整JSON后Node parse→block Style/numeric Tag→原scalar.Value emit；原HTTP薄format选择、REST原Blob、同组件两按钮沿已读Reference与消费者直接复用，无新provider/字段/数值范围/配置源。完整源码/三Go包及TS/REST-component检查已核，PM标准production build exit0。原W首次空mapping断言误判纠正保留；PM材料审发现rules额外all-string收窄与初始setup log覆写，原W仅材料两处有限修正后取版d73be6e4，未重跑原public normal，原日志缺口按原址保存。
+
+PM input/完整typed expected/metadata/状态规则/key在W创建前独立封存，使用本人自构建、完整新SQLite root/WAL/真实embedded SPA/Chrome一次正常四文本Save，再四unsaved文本+未Submit Basic form下载两格式，同DB/key新PID/profile不Save重开再下载。本人独立pure ruamel1.2 int/Decimal全值与所有schema/table/row/BLOB SQLite只读差异0；JSON12531/YAML18841 bytes均原HTTP=file、同格式restart逐byte一致，文本/form保持、四PID exit0与namespace清理有据，原setup stdout/stderr与snapshot分别保留。只公开hash/时间/规则与控制结果，私有input/expected/DB/key/oracle不交W/SUP；公开receipt在本人`.local/draft-yaml-export/implementation-interval/pm-first-normal-public-result.json`，完整事实/未验/接续见Task。
+
+这是首次PM正常结果checkpoint，正式独立审查/产品PR/merge/整体acceptance尚未执行；本段无第二normal、YAML导入/Core客户端配置、Compile/Push、VM/NAS或旧accepted重验。本题Reference pin/fixed-fresh来源与原七处反证保留，不以新正常结果宣称整个库/版本或备份恢复全能力通过。
+
 
 ## #2239 正常 Xray 导入 Draft JSON
 

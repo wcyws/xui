@@ -28,7 +28,7 @@
 | POST | `/api/v1/nodes/{id}/outbounds/{outbound_id}/copy` | C08-F07 附属HTTP，无新Function ID | C08-F07；原四required string+optional download目标ID，普通四matching/原六完整typed、三引用、原同Tx Patch保存 | PM15；[完整合同](../pm/PM15/workers/cross-node-vless-outbound-copy.md) |
 | POST | `/api/v1/nodes/{id}/clone` | C02-F16 | C08-F05 | PM15 |
 | GET | `/api/v1/nodes/{id}/draft` | C02-F17 | C10-F01 | PM17；PM00 #1296 已接入真实 Controller/Services/BuildRouter |
-| GET | `/api/v1/nodes/{id}/draft/export` | C02-F01 附属 NewDraftExportHandler；成功原 JSON bytes，失败 C02-F03 envelope | C27-F05：同库 WithTx→C01-F21.GetTx 完整已保存 typed Draft | integrating PM14 #2237；[精确合同](../pm/PM14/workers/draft-json-export.md) |
+| GET | `/api/v1/nodes/{id}/draft/export` | C02-F01 附属 NewDraftExportHandler；可选 format=json/yaml，成功原附件 bytes，失败 C02-F03 envelope | C27-F05：同库 WithTx→C01-F21.GetTx 完整已保存 typed Draft→原JSON或薄YAML | integrating PM14 #2243；[精确合同](../pm/PM14/workers/draft-yaml-export.md) |
 | POST | `/api/v1/nodes/{id}/draft/import` | C02-F01 附属 NewDraftImportHandler；File 原 JSON bytes/common envelope/no-store | C27-F06：同库 WithTx/GetTx→目标当前 Version+1→原 C10-F03/SaveTx 完整替换/读回 | integrating PM14 #2239；[精确合同](../pm/PM14/workers/draft-json-import.md) |
 | PATCH | `/api/v1/nodes/{id}/draft` | C02-F18 | C10-F02 | PM17 |
 | POST | `/api/v1/nodes/{id}/draft/validate` | C02-F19 | C10-F05 | PM17 |
@@ -307,11 +307,11 @@ source dependency/common dialer/一层 typed `vless.download_settings.sockopt.di
 
 原同库一次WithTx/GetTx→C13-F01完整deep carrier（含id/level/七arms/advanced/download/opaque）→原PatchService(copyDraftTx)仅目标Outbounds末尾append→原SaveTx/readback→commit。只target document/draft_version/updated_at且版本+1，不初始化缺Draft、不写身份/Binding/A-B/Task/revision/applied/key；原GET初始化准备另列。Web取view.draft saved source、保source local/失败三参数，原目标六字段独立Save、同DB-key新PID-profile实际控件/full12 Compile及Inbound Basic显式副本ID路由。旧模板四参数pure caller未传下载覆写保原值，template独立six gate不扩。仅append、不补Freedom/自动route；canonical排序可能改变implicit default，原提示保持。完整合同、证明/生命周期与defaultFreedom集合缺口取[唯一本题](../pm/PM15/workers/cross-node-vless-outbound-copy.md)，[#1965](../pm/PM15/workers/cross-node-outbound-copy.md)仅原六历史证明；无新Core/网络/Push/applied结果。
 
-### C27-F05 已保存 Draft JSON 附属 GET（#2237）
+### C27-F05 已保存 Draft JSON/YAML 附属 GET（#2243，保原#2237）
 
-`GET /api/v1/nodes/{id}/draft/export` 的唯一输入为精确保存 Node path ID，无 body/query；非法输入400，未装配503。一次原 same-DB WithTx→GetTx→encoding/json 返回完整 `node_id/draft_version/document/created_at/updated_at/last_applied_revision` 六字段，保全部 typed Document、列表顺序及 raw_patch presence/null/数值；不使用 GetOrCreateDraft、身份视图或 Compiler。缺行404、坏存储/事务/编码500，保原 cause，common 安全 code/message/request_id；无初始化或空成功。
+`GET /api/v1/nodes/{id}/draft/export` 仅精确保存 Node path ID、空body；可选唯一 `format=json` 或 `format=yaml`，无query保原JSON。未知参数/重复format/空值/坏编码/裸问号或非法path/body在provider前400；未装配503。原same-DB一次WithTx→GetTx→encoding/json完整六字段；YAML直接复用该JSON以固定yaml.v3 v3.0.1 Node转换，不先转float。完整 `node_id/draft_version/document/created_at/updated_at/last_applied_revision`、全部typed/default/inactive/nested arms、精确整数/长小数/指数、raw_patch presence/null和列表次序以原保存typed语义为准；不初始化、身份投影或Compiler。缺行404、坏存储/事务/JSON或YAML编码500，保原cause和common安全code/message/request_id，失败零附件，无空成功。
 
-200 是原 JSON bytes，无成功 envelope：`Content-Type: application/json; charset=utf-8`、`Content-Disposition: attachment; filename=xui-node-draft.json`、`Cache-Control: no-store`、正确 Content-Length 与非空 X-Request-Id。C02-F03 仅错误；C02-F54仍DD。C29-F04 `exportNodeDraft` 成功只取 response.blob，再保存同 Blob；失败不产附件。正常 Xray 当前来源 Node list/editor key/页面请求代际隔离迟返，未保存编辑不入文件且保留。完整 typed 持久语义及正常 Save/原附件/保编辑/同库新PID-profile 证明与准确交付状态见 [唯一任务](../pm/PM14/workers/draft-json-export.md)；本题未交 YAML/导入，不宣称整项备份恢复完成。
+200直接返回原格式bytes，无成功envelope；JSON `Content-Type: application/json; charset=utf-8` / `attachment; filename=xui-node-draft.json`，YAML `Content-Type: application/yaml` / `attachment; filename=xui-node-draft.yaml`，两者均no-store、正确Content-Length、非空X-Request-Id。C02-F03仅错误，C02-F54仍DD；原GET/105 route registry不新增。C29-F04 `exportNodeDraft(nodeId,signal?,format?)` 成功只取原response.blob；两按钮共用原pending/abort/来源代际，四未保存texts及未提交Basic form完整保持。一次真实Save→两附件HTTPbytes=file→各窗口全schema/table/row/BLOB零写→同DB-key新ControllerPID/Chromeprofile无另Save再下载的W/PM不同输入首结果及限制见 [唯一任务](../pm/PM14/workers/draft-yaml-export.md)。JSON导入已由#2239独立accepted，原POST保持；本题不包含YAML导入/Core客户端配置或整项备份恢复，首次PM正常PASS不代表正式审查/PR/merge/完整acceptance。
 
 ### C27-F06 Draft JSON 附属 POST（#2239）
 

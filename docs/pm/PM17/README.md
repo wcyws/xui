@@ -1,8 +1,8 @@
 # PM17 — Drafts, Revisions & Configuration Workspace
 
-## 已保存 Draft 的 JSON 只读消费者 #2237
+## 已保存 Draft 的 JSON/YAML 只读消费者 #2243（保原#2237）
 
-Integrating PM14-2237 的 C27-F05 直接在同库原 WithTx 中消费 C01-F21.GetTx，完整持久 Draft 六字段经 encoding/json 输出；Document、raw presence/null、typed大整数和列表顺序以现有 typed 持久语义为准。原 C10-F01.GetOrCreateDraft 仍为页面加载/现有消费者初始化并读 NodeClients，本题导出不调用它，旧 C27-F05→C10-F01 规划边移除。缺行/坏存储保原错误和零输出，export 不建行/保存/改时间或 applied；Save/Compile/Push 与原 decoder/schema/事务算法保持。完整冻结、真实纯读接缝及正常产品独立验收状态取 [唯一任务](../PM14/workers/draft-json-export.md)，永久 Draft ownership 不变。
+Integrating PM14-2243的C27-F05沿#2237直接在同库一次WithTx消费C01-F21.GetTx，完整持久Draft六字段经encoding/json输出；YAML复用原JSON作固定Node薄转换，保Document全部typed/default/inactive/raw presence-null/精确数值和列表次序，不建第二源或改原decoder/schema/provider。C10-F01仍为原页面加载初始化/读NodeClients，下载不调用它。缺行/坏存储/事务/编码保原cause与零输出；不建行/Save/改时间或applied，导出各窗口全schema/table/row/BLOB纯读。原Save/Compile/Push与#2239 JSON导入保持。完整合同/六材料/PM不同输入首次正常PASS及正式审查/PR/merge待定状态取 [唯一任务](../PM14/workers/draft-yaml-export.md)，永久Draft ownership/原调用边不变。
 
 - 建议波次：Wave 2
 - 范围规模：23 个 Function ID / 65 Function Points
