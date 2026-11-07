@@ -1,30 +1,28 @@
 # #2237：正常 Xray 下载已保存完整 Draft JSON
 
-状态：**首冻结 `0894db2d092be422f09465068f0928837e3b516f` 已经 SUP 完整审查；原 #2237 实施接续已明确授权，唯一 Worker W14-2237 已核启动，产品未交付，产品 PR 未创建。** 本文件为当前实施合同；首区间原文与原证据保留于上述提交与 assigned 材料。
+状态：**原 #2237 完整实施授权保持；SUP 创建的唯一同任务 PM 继任已完成原 Role 换绑，原 W14-2237 产品已实际集成，本 PM 使用原派前封存的不同输入完成独立正常亲验。** 本文件保留完整行为合同与证明边界；唯一产品 PR、合并、Worker 验收及能力交付的实际生命周期以 [原 Issue #2237](https://github.com/wcyws/xui/issues/2237) 和原消息箱为准。首冻结原文保留于 `0894db2d092be422f09465068f0928837e3b516f` 与 assigned 原件。
 
 ## 本任工作区间与身份
 
-唯一 integrating PM 为新独立持久、非 fork PM14-2237，直属 SUPERVISOR；[能力 #2237](https://github.com/wcyws/xui/issues/2237)、[领域 #1081](https://github.com/wcyws/xui/issues/1081)、[父目标 #1403](https://github.com/wcyws/xui/issues/1403)。本任不是旧 accepted PM 的继任。唯一 assigned cwd 为 `/home/capi/.codex/worktrees/pm14-draft-json-export-2237/xui`，唯一分支 `codex/pm14-draft-json-export-2237`，冻结基线 `8b9eeb65df5a626f7d281a61e3d593fd7a84f110`。
+唯一 integrating PM 仍为直属 SUPERVISOR 的 PM14-2237；本任是 SUP 明确创建的同任务独立持久、非 fork 继任，承接 [能力 #2237](https://github.com/wcyws/xui/issues/2237)、交接 3936/交回 3941，领域 [#1081](https://github.com/wcyws/xui/issues/1081)、父目标 [#1403](https://github.com/wcyws/xui/issues/1403)。唯一 assigned cwd 为 `/home/capi/.codex/worktrees/pm14-draft-json-export-2237/xui`，唯一分支 `codex/pm14-draft-json-export-2237`，产品基线 `8b9eeb65df5a626f7d281a61e3d593fd7a84f110`；本题完整能力尚待 SUP 验收，没有 accepted 后重验或另建任务。
 
-原 create request/result 取 `/work/xui/.local/supervisor-independent-capability-20261106/sup3925-pm-{request,result}.json`；本人证据取 assigned `.local/draft-json-export/preflight/identity.json`。原启动 input 非空（6246 字符）；thread `01a1b397-98b9-7311-8558-3a482d2ea47a`、实际启动 turn `01a1b397-9926-7871-bf88-6ec186e6251f`，持久 rollout 存在，原 thread/list 核 `forkedFromId=null/parentThreadId=null/ephemeral=false`。capi 自有 uid/HOME/CODEX_HOME/认证，实际 `gpt-6.1-sol/max/never/dangerFullAccess`；没有 helper、复制 root 认证或重复 create。
+本任唯一原请求/result 为 `/work/xui/.local/supervisor-independent-capability-20261106/pm3936-successor-{request,result}.json`，实际 thread `01a1b3e2-81dc-7281-bb44-0adaf0b0d29c`、首非空 turn `01a1b3e2-8214-7d63-bea6-f53dff0a1cd2`；真实 uid/HOME/CODEX_HOME、自有认证、持久非 fork/non-ephemeral 列表及 `gpt-6.1-sol/max/never/dangerFullAccess` 已核，配置保持。理解回执取 assigned `.local/draft-json-export/control/pm-successor-3936-ready.md`。fresh 核旧任最新 turn `01a1b3e0-f0d4-7962-83a3-7b67bb74f544` 自然 completed/null 与完整空 queue 后才沿原 result `finish-handoff`；没有跨 turn 使用 3941 的旧交回、代报 release、强停或重复 create/register。原 PM 归档 state=complete；原绑定、精确归档与 takeover-complete 3944 分别保存在原 result/原消息箱，不以归档代替产品验收。
 
 | 区间字段 | 当前已核授权 |
 |---|---|
-| scope | 仅 #2237：创建/管理唯一正式独立持久非fork Worker 实施完整 service/HTTP/same-DB/API/正常Xray/必要tests/Reference及正常嵌入SPA可复用材料；PM派前封存独立不同输入，亲跑正常关键路径并完成spec/源码复用/call/docs、唯一产品PR review/集成/merge与Worker及资源Role收口 |
-| end_condition | #2237完整用户结果、必要文档与真实产品集成、PM独立亲验、Worker验收/生命周期及资源交清后 delivered 给SUP，同时提出下一接续建议；由SUP核完整结果后明确下一有限能力或唯一同任务交接；本任不跨第二能力 |
-| review_triggers | 新停令/owner冲突/mask实质重复；保存来源/typed业务含义或业务删除；额外provider/schema/path/资源；只读精度/正常Blob链反证；材料返修明显增长、源码授权变化无法定向恢复、上下文可靠性下降 |
+| scope | 同任务承接PM14-2237/原#2237/交接3936，核原包和最新执行权后换绑，管理原唯一W完成完整正常Save→原Blob下载→保编辑→同DB新PID/profile材料，继承原PM派前封存独立不同输入亲验，并完成唯一产品PR/spec/复用/call/docs/merge及W验收与准确生命周期。 |
+| end_condition | #2237完整用户结果/真实独立亲验/文档与产品集成/Worker及资源Role交清后向SUP delivered并给下一建议，SUP核后落实下一有限能力或唯一交接；或真实依赖/反证并交清。不得把检查点/W完成/单次merge当产品交付，不跨第二能力。 |
+| review_triggers | 停令/owner冲突/mask重复，混淆检查/正常产品证明或源码review/已集成，typed来源/精度/业务删除，额外schema/provider/path/资源，原请求unknown/新旧turn或单写冲突，材料返修增长/上下文不可靠。 |
 | 当前可写 | 原能力产品/文档精确允许路径与 assigned `.local/draft-json-export/` 已生效；另仅 C01-F02.called_by_or_actor/state_contract、FUNCTION_CONTRACTS对应镜像与真实active_call_edges获追加授权。产品实现交唯一Worker，PM单写跨域current/catalog及集成分支 |
-| 当前边界 | 一名正式Worker，原PM thread/cwd/branch/gpt-6.1-sol/max保持；无第二能力/Reviewer/helper/另条分支PR，无VM/NAS/真实Node/身份Binding/A-B业务写，首接缝/W delivered/单次merge均不替完整产品交付 |
+| 当前边界 | 原唯一W保持，PM同Role已换绑到本任实际thread，原cwd/branch/gpt-6.1-sol/max保持；无第二能力/Reviewer/helper/另条分支PR，无VM/NAS/真实Node/身份Binding/A-B业务写，首接缝/W delivered/单次merge均不替完整产品交付 |
 
-已按原消息箱发送首 `status/contract-reading`，含完整区间、身份/配置/cwd/branch/HEAD/thread/turn/下一动作。SUP 的 `sup3925-existing-go-path` 与 `sup3925-event-driven-continuation` 已显式 `ack handled`（3926/3927）：Go 用现有绝对路径、保原失败；完整首冻结后原 `report --kind checkpoint` 重要事件原生唤醒 SUP，不等待普通回执、不新增轮询。统一入口 `/work/xui/tools/role-mailbox/role-mailbox`，唯一 DB `/work/xui/.local/role-mailbox/state.sqlite3`。
+统一入口 `/work/xui/tools/role-mailbox/role-mailbox`，唯一 DB `/work/xui/.local/role-mailbox/state.sqlite3`。取得原 Role 后已恢复 working 三区间并以原链通知唯一 W 实际接续人；已接受的 3934/3938 原指令没有重发。普通回执不新增检查点；实质集成、异常与完整 delivered 使用原生事件交直属 SUP，不循环轮询。原启动、3926/3927 指令回执及全部旧链保留于原材料和消息箱。
 
-### 3928 审查后的本次明确接续
+### 原实施授权与唯一 Worker 接续
 
-已全文读取 `/work/xui/.local/supervisor-independent-capability-20261106/sup3925-freeze-3928-decision.md` 与 `sup3925-2237-implementation`。SUP核195行任务、21行Reference、原接缝与bootstrap、66材料hash及唯一PM/branch后，明确同能力续任至本题完整交清；上表是当前三区间，不重复 create/register PM。C01-F02最小doc grant与本地新DB/key/FK必要synthetic encrypted unusable credential/Node准备已授权，不再等待许可。其余原产品/文档allowlist不扩大，旧资源保全与业务删除须用户确认保持。
+本任全文读取原整体交回 `control/pm-handoff-3933.md`、SUP 原指派及 `sup3925-freeze-3928-decision.md`、`sup3925-pm-handoff-3933-decision.md`。3928 的完整实施区间已替代首冻结限制；3936 停止旧任没有撤销原产品授权。旧任在 3932/3931 handle 中误把 API/component 成功当 page02 成功，纠正与原失败保留，不以一次修报告、源码 review 或换档撤销交接。C01-F02 caller/state 最小 grant、本地新 DB/key 与 FK 必要 synthetic encrypted unusable credential/Node 已获授权；其余 allowlist、资源保全及业务删除须用户确认均保持。
 
-本次续任收益仍是 GetTx纯读/保存规范化/同库真实边/source-list→editor-key→原Blob的耦合能直接约束实施与独立证明；原身份、基线、源码pin、只验provider而未验SPA边界清楚，未混入旧accepted前提。只续至本题完整交清；上述反证、资源/路径增长、理解或上下文失可靠时先交清，不借本决定滚动跨题。
-
-Worker预定标识 `W14-2237`，唯一直接PM为 `PM14-2237`；初始 `gpt-6.1-sol/high/never/danger-full-access`，理由是已核清的有界完整链使用DELIVERY默认；仅按矩阵在原thread自然结束后的必要新turn升档。Worker cwd/detached实际分配与唯一create/request/result/首非空turn/持久非fork核验另存本题public控制材料；模型和slot事实未核前不冒报启动成功。PM与Worker分别只写本人工作树，本任务的Worker交付段由W维护，PM在交回后写验收段，避免同一段双写。
+原唯一 Worker `W14-2237` 直接 parent 仍为 PM14-2237，初始及已核最近 `gpt-6.1-sol/high/never/danger-full-access` 保持；只按矩阵在原 thread 自然结束后的必要新 turn 升档。原 W 独立树单写产品与本文件 Worker 交付段，PM 单写本树 current/catalog 并集成唯一产品分支；取得 Role 后核原 W 的最终提交、原件、当前报告/turn 和 queue，未重建或重跑其已交正常材料。
 
 实际唯一create：W14-2237 thread `01a1b3ce-6886-7f52-94f4-8b671b2017cc`，首turn `01a1b3ce-68ec-7292-9d6d-2b75fd2f0b49`；assigned cwd为PM树下 `.worktrees/w14-draft-json-export-2237`，detached `29e1c8408ebcb15d20c9d1d39ee7b414b9bd3cd1`。原request/result、native live/thread-list及原rollout首完整6707字符input已核，`gpt-6.1-sol/high/never/dangerFullAccess`、`forkedFromId/parentThreadId=null/ephemeral=false`，持久rollout存在。public receipt为assigned `.local/draft-json-export/control/worker-start-receipt.json`；PM登记与原生cwd在分配和create后均保持原assigned，未改登记或强停turn。
 
@@ -164,7 +162,7 @@ C00-F04 只构造/注入原 DB、transactor、repository、exporter；启动不�
 
 ## 后段允许源路径
 
-以下原能力范围已由3928决定明确生效；当前尚未修改产品：
+以下原能力范围已由3928决定明确生效，原 W 产品已在唯一 PM 分支实际集成；路径范围保持：
 
 | 层 | 精确产品允许路径 |
 |---|---|
@@ -180,7 +178,7 @@ C00-F04 只构造/注入原 DB、transactor、repository、exporter；启动不�
 
 ## 一名 Worker 随交的最小正常证明
 
-本 PM 已获3928明确授权，先更新原任务/三区间/封存独立输入，再一次创建唯一正式非fork持久Worker；确切 cwd/detached HEAD/权限/原非空input/单写由原create/result fresh核定，不明只核原对象不重建。本题仍唯一PM branch/产品PR，不建辅助分支、helper或验证专项。Worker一项完整任务承担 service/HTTP/真实装配/API/正常页面/必要测试/源码复用及可复用正常材料，不能仅交内部provider/helper。
+原 PM 已按3928明确授权更新原任务/三区间、派前封存独立输入并一次创建唯一正式非fork持久Worker；本任承接原对象，确切 cwd/detached HEAD/权限/原非空input/单写由原create/result与当前事实核定，不明只核原对象不重建。本题仍唯一PM branch/产品PR，不建辅助分支、helper或验证专项。Worker一项完整任务承担 service/HTTP/真实装配/API/正常页面/必要测试/源码复用及可复用正常材料，不能仅交内部provider/helper。
 
 Worker本任scope为上述完整内聚实现及正常随交材料，产品与本文件Worker交付段是唯一写范围；end_condition为完整结果/原件/实际commit/剩余边界 delivered 给PM14-2237并自然结束本turn，PM独立验收/accepted/close或同任务定向返修，不自主跨题；review_triggers为停令/owner冲突、typed/来源反证、需删除业务或额外path/provider/schema/资源、真实只读/Blob错误、材料返修增长/上下文承压。W不管理tracking/current/catalog、不开第二分支PR、不读PM验收私料、不联系SUP越级。工作树分配后PM须核原生默认cwd仍为原assigned；若工具改变，只用本机已核公开thread/settings/update恢复后续默认cwd并读回，不改登记到W、不resume/interrupt/start原turn。
 
@@ -196,19 +194,15 @@ Worker本任scope为上述完整内聚实现及正常随交材料，产品与本
 
 最小定向 checks：Go 新 service 的真实 SQLite/fullDraft/原 missing 与读失败/只读，thin handler 的 bytes/headers/错误/writer cause，app/router 的实际 same-DB 注入与正常 route；REST 成功直接返回同 Blob、错误 envelope 与 unavailable；页面当前保存来源可用性、保编辑、Node/API/ABA/unmount 迟返不 click 与 list 失败；实际 production build。仅对新链检查，不重跑旧 accepted 核心/网络/安全矩阵，不把 component/API checks 当正常产品证明。
 
-PM 在 Worker交回后亲自复用可运行材料，以**独立、不同、事先封存输入**与自己新 DB/key/profile 运行同一 Save→正常实际附件→保未保存编辑→同库新 PID/profile 再下载关键路径，同时核 spec/源码复用/真实call/完整 Document/错误与文档。未来 PM 验收 private input/expected/key/oracle 不给 Worker或SUP；public首接缝不是这些私料。PM 收到 Worker delivered 不等于 accepted；只有独立验收、同唯一产品 PR 的必要文档与真实集成/merge/Worker acceptance及资源/Role尾项完成才交本能力 delivered 给 SUP。
+PM 在 Worker交回后亲自复用可运行材料，以**独立、不同、事先封存输入**与自己新 DB/key/profile 运行同一 Save→正常实际附件→保未保存编辑→同库新 PID/profile 再下载关键路径，同时核 spec/源码复用/真实call/完整 Document/错误与文档。原 PM 验收 private input/expected/key/oracle 只由取得同 Role 的本任本人读取，不给 Worker或SUP；public首接缝不是这些私料。PM 收到 Worker delivered 不等于 accepted；只有独立验收、同唯一产品 PR 的必要文档与真实集成/merge/Worker acceptance及资源/Role尾项完成才交本能力 delivered 给 SUP。
 
-## 首冻结反思、已执行接续与失效点
+## 本任上下文恢复自查与接续点
 
-首冻结时触发为上下文恢复、已知PATH/解析工具错误修正与到首边界；当时仅完成完整冻结/原接缝/3928交回，没有自动承担产品责任，原件留原址。此后SUP全文审查并明确扩至本页当前实施区间；本次直接按新授权执行，业务输入/未验产品与旧accepted范围仍明确。
+本次触发为独立正常亲验后的上下文恢复，三区间、owner、暂停边界和完整实施授权未变。原 W 产品18文件在本任实际集成后逐字节匹配，原派前独立封存未变，本 PM 已完成同一嵌入 SPA 正常关键路径；当前尚未宣称 SUP accepted。余项仅为 PM-owned current/catalog 精确审查、唯一产品 PR review/merge、原 W 验收归档与保全交清、完整 delivered 及下一建议。
 
-首冻结向SUP建议的上述仅#2237有限区间已经3928决定采纳，实际接续授权取本页当前三区间与原决定；一名W全链随交、PM独立不同封存输入亲验及同一产品PR/文档/生命周期完整交清均属本任责任。不跨第二能力，完成时给SUP完整结果和下一具体建议，由SUP另决接续或唯一交接。
+续任收益是将本人已核的原封存期望、实际源码→二进制→正常原件，与同一 PR 和原 W 验收对象准确绑定；此时交接会重复独立输入来源与正常证明/定向 checks 的必要区分并拆断这一收口。可靠依据为当前 assigned branch/HEAD、原 Role 实际换绑且 paused=0、原失败与修正的独立来源、公开 `control/pm-normal-01-verified-public.json` 与受保护原件；不存在按旧 3932 错结论验收或把源码 review 当产品接入。
 
-续任具体收益：GetTx纯读与原GetOrCreate初始化、完整typed保存规范化/raw token界、同库WithTx真实边、source list→editor key→Blob click耦合已逐段实读/接缝取得，Worker合同与PM证明必须共同使用；立即换任会重建同一链与fixture判断。可靠证据是原create/input/持久非fork配置、单branch/基线、最新Issue与三条原指令、原接缝/source pin和3928明确授权，已验provider/未验SPA边界清楚；不是以目标未完或未出错作理由。
-
-本建议只续到本能力交清。提前失效点：新停令/owner冲突或mask实质重复；必须删除业务/改变保存来源或 typed语义；需要额外 provider/schema/身份业务写/VM/SSH/路径或未知生命周期；当前真实只读/精度/正常原Blob证明反证；fixture/验证/返修明显增长；源码/授权变化不能定向恢复或上下文不能可靠承担剩余review。发生时保原件，沿直属链 blocked/decision/具体同任务交接，不换名/加helper/造新证明来绕过。
-
-首冻结 checkpoint 3928 已实际进入原SUP队列并获全文审查。本次按明确实施授权直接更新任务/status并创建唯一W，后续仅实质集成checkpoint/真实异常或完整delivered事件唤醒SUP，不循环等普通回执。完整交清不能仅凭首接缝、W delivered或一次merge。
+仅续至上表本题完整交清，不跨第二能力。新停令/owner冲突/mask重复、源码或 typed 来源/精度反证、业务删除、额外 schema/provider/path/资源、未知 lifecycle/queue 或单写冲突、材料返修增长、无法定向恢复的上下文负担使本依据失效时，沿直属链交清并登记唯一同任务交接。到完整 delivered 后由 SUP 核结果并落实下一有限区间或唯一交接；普通回执不作为继续或等待的门槛。
 
 ## Worker交付（仅唯一W写）
 
@@ -234,4 +228,18 @@ PM公开partial反馈pm2237-material-partial-texts已handled3938。最终runner�
 
 ## PM验收与生命周期（W交回后由PM写）
 
-尚未亲验产品、创建产品PR或验收Worker；派前封存不构成产品接受。
+本任已实际 cherry-pick 原 W 产品 `823e2c434948b7000b68ff7bf18476396ac13197` 与 Worker 文档 `c88f2d00df1e543f1a395927677955677610582b`，对应 PM 产品 `a33b979297d1c9e90863d89e7cbb572845a0a7bf`、文档 `77cc5ef87b3b62470438d95a4fde4408f63d8fb7`；18产品文件与 W 提交逐字节相同。原 provider 接缝按未变版本复用；本任完整源码/spec/Reference/调用审查与实际产品集成分别有据，不混作同一事实。
+
+本人在原派前 sealed input-v2/typed expected/rules/key 不变且未使用 W literal 的前提下，使用最终随交材料、新本地完整 schema DB、本人 key 和真实 production 嵌入 SPA 二进制运行正常 Save→下载→保四组未保存编辑→同 DB/key 新 PID/profile 再下载，无第二次 Save。原封存 `verify-files.py` 未改，亲跑通过；另外逐路径比较146个数值 token、完整63项 schema/28表/行/BLOB、只一次原 Save 三列与版本+1，以及两次下载前后状态。partial unsaved_texts 仅填写提供的 core/raw_patch，两次下载均保四组编辑。所有6字段/原 raw 数值/顺序均按原 typed 期望核。
+
+| 本 PM 正常证明 | 实际来源与结果 |
+|---|---|
+| 自身 production build | 原 `bash web/build-production.sh` exit0；构建时 HEAD `77cc5ef87b3b62470438d95a4fde4408f63d8fb7`，Controller SHA256 `6dfe5f8967ecf83e2de2cd6e2d3e002467fd3ea9172121c779e1d27884aa36db`，不冒称后来文档 HEAD 为构建源码 |
+| 实际 HTTP/附件 | 两次原 body 与浏览器文件逐字节相同，各12410 bytes，SHA256 `c78c024d34d34b47b8ab66629742838190b22bbfddc78104e99cad8130ca1c90`；完整 headers/length/request-id 已核 |
+| 同库重开 | Controller PID2126116/2126285、独立 browser PID2126123/2126292/profile，第二次无 Save；两 Controller 均 exit0，自有进程/profile已结束 |
+| 数据与网络边界 | 两次 GET 整库不写；仅 setup→第一次 Save 有原 node_drafts 三列变化。原立即 polling 的 SSH_AUTH 在 dial 前失败，两次原日志保留，全过程 TCP accepts=0 |
+| 公开来源 | assigned `.local/draft-json-export/control/pm-normal-01-execution-source.json`、`pm-normal-01-verified-public.json`；原命令/build/exit、冻结5份运行材料及18产品源码 hash均保原址 |
+
+原独立 input/expected/rules/normalizer/key 及完整正常原件保留于本人 assigned 受保护目录，不发布其内容给 W、SUP 或 Git。Worker normal02/normal03与实际来源已按最终 hash核，不重跑已交材料；自身独立亲验另外成证。原检查事实保持 page01=-15/page02=1、Go/API/component=0、build01=2/build02=0、后来 checks03 API/page=0；3932 及旧 handle 的误报、3933 修正和所有原失败保留，checks03 仍只是定向检查。
+
+唯一 PR 的 spec/复用/call/docs review、merge、原 W14-2237 delivered3939 的接受与原 thread 归档、PM 整能力交付分别记原 Issue/PR 与消息箱实际结果；本段亲验通过不自行宣称这些后续事实。所有旧树/refs/DB/key/输入/失败成功/消息保全；VM22/23 writer=null 与 NAS 已有最小授权资源仍归 SUP，本题没有创建或回收它们。

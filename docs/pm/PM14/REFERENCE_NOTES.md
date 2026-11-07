@@ -16,6 +16,6 @@ SUP 元信息记录上述三单元相对旧 fresh `b54325dcc9d1dd640d5d11482e0a1
 
 本题实现优先直接调用 XUI：`storedrafts.Repository.GetTx`、原 `storecore.Transactor.WithTx`、已有 `drafts.TxRunner/DraftReader`、`encoding/json`；不从 Reference 重写存储或配置生成器。前端复用 `restApiClient.backupController/backupNode` 的 fetch/error/response.blob 与 `ControllerRecoveryPanel/NodeRecoveryPanel` 的原 Blob→ObjectURL→anchor 下载片段，以及已有 `useSystemNodes` 的 source-tagged list 和页面 source/key 隔离。恢复/Task/upload/确认等无关支线不复制。
 
-XUI 的 `httpapi/recovery/controller.go`、`node.go` 及 recovery panels 已保留 3x-ui 固定 SHA、单元和 GNU GPL v3 来源。后续新附件 handler/下载组件保留其实际复用的来源说明；已有 GPL 文本可核 `internal/contracts/trafficpolicy/LICENSE.3x-ui`。首冻结未复制外部产品代码、未新增许可体系；不得把“读过 Reference”写成已完成产品复用。
+XUI 的 `httpapi/recovery/controller.go`、`node.go` 及 recovery panels 已保留 3x-ui 固定 SHA、单元和 GNU GPL v3 来源。本题实际 `httpapi/recovery/draft.go`、`web/src/features/xray/DraftExport.tsx` 已保留所复用 XUI 附件片段的固定 SHA/单元/GPL 来源，PM 已读实际源码与对应 Reference 单元；已有 GPL 文本取 `internal/contracts/trafficpolicy/LICENSE.3x-ui`。实现沿原 XUI provider/Blob 链，没有移植局部未保存列表 stringify、DB backup 或 import，也没有新增许可体系。正常关键路径证明与源码来源审查分别取本题任务及原 Issue。
 
 全部本任原件在 assigned `.local/draft-json-export/reference/`：`metadata.json` 含各 argv/exit/固定及 fresh SHA/原文件 SHA256/HTTP 状态和 copy equality；`ls-remote.stdout.txt` 保原远端输出，`fixed-*`/`fresh-*`/`upstream-fresh-*` 保三组完整源码，`units.json` 与 `*.unit.diff` 保精确单元及实际差异。它们是本题 public 首冻结材料，不是未来 PM 独立验收私料。共享 Reference 保持原址。
