@@ -425,6 +425,22 @@ Focused与本人production embedded build通过：原三Go包`-run DraftExport`�
 
 本次连续性收益是沿刚完成P1的同Token/number/Style代码只补Mapping最后值，旧P1/rich/cause回归可直接保留；可靠依据为原thread/clean3ee和PM发布seed同blob、已冻结public原语义及before实据。理由到首有限交付或更早trigger失效；首非预期失败/范围增长向原PM交原件与最小建议，不自动修第二批/normal/产品accepted。原成功失败/树refs/封存/log缺口及两个accepted Reviewer、#2232mask暂停、零SSH/VM/NAS保持。
 
+#### 原W首次P2实际结果与交付
+
+取版指令handled4044、before依赖报告4045后，直属PM `pm2243-w2244-p2-before-obtained-begin-first-repair` 已明确解除门槛（handled4046），同一首P2区间继续，未重置或扩段。实际seed **`ff1c91bc459c7789691b4336a4638058718ad78f`** / Task SHA256 `4054670119373e25c04c380fee7a62c6410c39ce4b7daa82d5747511255c3137`、完整三区间与19source blob核同；capi UID1002、自有HOME/CODEX_HOME、native新turn `01a1b7c8-0c82-7023-ab48-61c542c4fb67` Sol/high/never-full保持。原thread/persistent/nonfork/no-parent已按取版实际列表复用，未recreate/register/branch/helper。原3ee/refs/reflog/旧local保持。
+
+实际公开before源/consumer/receipt与master-preseal必要单位已定向读：master于2026-11-07T20:50:41.067514Z在任何YAML/W修改前封存，公开DB SHA256 `63a678d1c13eb9d64b88499f1664cebd13ac97a5c4c5e8da5c999ea2d267481c`。两例HTTP import保target Version+1/Created/applied、源metadata不恢复/UpdatedAt在预先窗口；before各JSON/YAML一次均非空error=nil，但普通consumer与独立unique-key compose拒重复。实际4/4读取、query_only1/changes0→0、5schema/3table/2drafts0revisions3migrations全窗口/DBbytes保持，不能写为API错误或normal。W未打开/复制/运行PM master/driver；所读公开before源/receipt hash在本人新local核前后未变。
+
+产品/回归/README实际commit **`59cefdfa34b0d5dd7cb2e0505b71d5592a6bc177`**。唯一产品差异为 `draftYAMLNode` Mapping局部16行：decoded key.Value→value槽位，后项替换整个value指针，首次key节点/位置保留；原Token/UseNumber/number.String/!!str/DoubleQuotedStyle/block/numericTag/encoder/cause及Sequence/递归原文保持，无排序/合并/casefold/Unicode归一/floatmap/validator/新库或第二源。完整值依据是实际raw UseNumber→Decode(any)→objectInterface后项整个value赋值，不改原HTTP import/F05/Replace/SaveTx/Get/provider/schema/REST/UI/mod/sum。
+
+新增 `TestDraftExportHTTPImportedDuplicateKeysUseLastWholeValue` 只复用原Draft迁移/最小SQLite与真实原HTTP DraftImportHandler/common.DecodeJSON→Import/Replace/SaveTx；两public原literal/manual effective Document在test源码及source-preseal先行固定，非YAML输出倒造。先核HTTP/SQL完整Draft、target精确version+1/Created/applied、source metadata不恢复、Save-generated UpdatedAt在事前窗口，再核F05完整原bytes与原raw重复成员确实抵达。普通固定 `yaml.Unmarshal` 仅用于这两可表示范围case的可消费判定，未移入旧rich helper，所得浮点值不用作精度oracle；完整六字段/Document/精确数值词法/type仍沿原Node/UseNumber比较manual最后值。k1→k2、k/\u006b同解码键、obj仅后项b而非合并、nullable保null成员、两重复对象/两keep不去重、longdecimal/exponent及number-string均通过；额外核首次键顺序。每格式1/1、合计4/4、query_only1、2drafts0revisions3migrations、total_changes保持与整个SQLite文件逐byte不变。原rich/P1三字符串/absence/null/cause/计数测试正文逐byte保留，无扩矩阵。
+
+README仅原72/74两段加“Initial Worker”历史限定与当前Task/Reference指针；原11747/18956、首run作用/原hash/失败与setup日志覆写缺口全文保持，其余五材料未改。本Task仅本P2子节追加本记录，PM-owned正文及旧Worker交付事实保持。
+
+**首且唯一三包focused通过，exit0**：`/home/capi/.local/go1.27.1/bin/go test ./internal/controller/backup ./internal/controller/httpapi/recovery ./internal/controller/app -run DraftExport -count=1`；backup 0.079s、recovery 0.010s、app 0.045s，实际2026-11-07T20:55:45.610124Z→20:57:36.163906Z。事前声明并实际使用新 `.local/draft-yaml-export/p2-first-repair/go-build-cache`，GOMODCACHE为capi原固定依赖、GOTOOLCHAIN=local/GOFLAGS=-mod=readonly/GOMAXPROCS=2；旧cache不迁移/清理。完整argv/env/stdout/stderr/exit/sourcehash、begin/取版回执、preseal/源码边界及candidate/delivered diff在本人 `.local/draft-yaml-export/p2-first-repair/`。首次无失败或新反证，不重复focused；四允许路径、原非Mapping代码/旧测试/README两段外正文、原F05/provider/mod/sum均核保持。
+
+本段到界：续任收益是以同P1 Token/Style/number源直接完成真实重复键consumer反证→最短Mapping最后整值→两原HTTP import/F05回归，避免拆断这条对应；可靠依据为已核ff1/三区间/同blob、PM封存和before实据、先行manual source-preseal与唯一focused结果，未混入私料/旧accepted或重建原件。此收益到首交清即失效；完整diff/actual commits/首结果/限制交唯一PM首集成并一次after，随后由PM沿原链交稳定SUP决定后段，W自然结束。W本段零normal、第二修正批次/再focused、Controller/browser、SSH/VM/NAS/helper/mask执行，不联系SUP/Reviewer、不读private504/旧input-expected/DB-key/oracle/scripts、不写或运行PM proof；所有原成功失败/封存/树refs/日志/资源原址保持。delivered仅本有限修正任务，非产品/W accepted；首public PASS仍只原输入/原版本且setup stdout不可恢复缺口保持，未用本次focused冒新normalPASS。
+
 ## 保全
 
 #2239/#2237/#2235与全部旧accepted复用，旧PM/W不唤醒。#2232/mask暂停禁恢复/重试/换名/seam.py/规避；本题格式转换不执行mask/Core能力。全部旧树refs/DB-key/input-expected/seal/成功失败/消息原址保持，custody不授回收。VM22/23 writer=null不等于idle，NAS与既有宿主保护/正常Agent/Core保持，本段零远端操作。shared/local main占用与旧2237 remote缺席差异不动。关键业务或删除业务代码沿PM→SUP→用户具体说明作用/原因/影响；普通技术按已核Reference自主执行。
