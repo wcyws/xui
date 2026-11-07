@@ -1,5 +1,9 @@
 # PM16 — Web Application & Operations UI
 
+## 正常 Xray 已保存 Draft JSON #2237：integrating PM14
+
+C29-F04 在 Save 旁下载当前保存 Node 的中心完整 typed Draft，复用 source-tagged `useSystemNodes` 与原 editor key，页面专属导出生命周期隔离 Node/API/ABA/卸载的迟返 Blob 和错误。REST 成功只取 `response.blob()`，原 Blob/ObjectURL/anchor 保存附件，不 parse/stringify；下载排除且保留全部未保存编辑，独立 pending 不锁编辑或 Node 选择。真实直接边为 C29-F04→C02-F01→C27-F05，原 Save/Compile/Push 分离。合同、正常嵌入 SPA 随交材料与 PM 不同派前输入亲验状态取 [唯一任务](../PM14/workers/draft-json-export.md)；YAML/导入未交，永久 UI ownership 保持。
+
 ## 已有 TLS 入站域名/证书绑定 #2204：integrating PM12
 
 [完整合同与唯一 Worker](../PM12/workers/hostname-binding.md)由 PM12-2204 集成，PM16 永久 owner 保持。正常 Certificates 明确同 Node hostname/匹配 Profile、已有合法 TLS 目标及服务端证书条目或追加，预览/Cancel/确认后原完整列表 Patch 保存；回读可继续编辑，原空 Tag/其他配置/身份 Binding/A-B 保持。正常 Clients 明确所选配置与绑定地址模式，同次服务端取 address/SNI再由原 exporter/Blob 消费；原手填缓冲、公开端口和失效链保持，页面不拿当前 Draft 标签填 applied 值。完整实施/材料/PM 独立正常路径与接受状态只取该 Task，配置保存与显式 Push/运行分开。

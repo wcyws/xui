@@ -12,6 +12,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { parse, stringify } from 'lossless-json';
 import { useApiClient, type ApiError, type DraftView, type NodeDraft, type DraftPatch, type DraftValidation, type DraftCompilation, type DraftDiff } from '../api';
 import { RelayPanel } from '../features/relay/RelayPanel';
+import { DraftExport } from '../features/xray/DraftExport';
 import { CoreVersionPanel } from '../features/xray/CoreVersionPanel';
 import { DraftRevisionsPanel } from '../features/xray/DraftRevisionsPanel';
 import { InboundRawEditor } from '../features/xray/InboundRawEditor';
@@ -51,7 +52,7 @@ import { CFXHTTPPresetEditor } from '../features/xray/CFXHTTPPresetEditor';
 import { OutboundDirectEditor } from '../features/xray/OutboundDirectEditor';
 import { DraftDiffPanel } from '../features/xray/DraftDiffPanel';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { useNode, useNodes, useXrayConfig } from '../hooks/useApiData';
+import { useNode, useSystemNodes, useXrayConfig } from '../hooks/useApiData';
 import { useWatchTask } from '../hooks/useWatchTask';
 import { useTasks } from '../hooks/useApiData';
 import { ErrorBlock, EmptyState, Logs, PageHeader, Pill, Spinner, TaskPhases } from '../components';
@@ -66,7 +67,7 @@ const draftTexts = (draft: NodeDraft): DraftTexts => ({
 });
 
 function DraftWorkspace({ nodeId }: { nodeId: string | undefined }) {
-  const nodes = useNodes();
+  const nodes = useSystemNodes();
   const client = useApiClient();
   const navigate = useNavigate();
   const [busy, setBusy] = useState(false);
@@ -237,6 +238,7 @@ function DraftEditor({ nodeId, onBusy, coreBusy, onCorePending }: { nodeId: stri
       <div className="draft-actions">
         <button type="button" disabled={editorDisabled} onClick={reload}>Reload saved Draft</button>
         <button type="button" disabled={editorDisabled || !view || Object.keys(edits.errors).length > 0} onClick={save}>Save Draft</button>
+        {view ? <DraftExport client={client} nodeId={nodeId} disabled={editorDisabled} /> : null}
         <button type="button" disabled={editorDisabled || !view} onClick={validate}>Validate saved Draft</button>
         <button type="button" disabled={editorDisabled || !view} onClick={compile}>Compile saved Draft</button>
         <button type="button" disabled={editorDisabled || !view} onClick={compare}>Compare saved Draft with last confirmed applied revision</button>

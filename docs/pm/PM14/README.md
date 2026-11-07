@@ -5,6 +5,12 @@
 - PM 工作区是持久记录，具体 Agent 会话可以在里程碑间结束并重新创建，不要求长期占用同一上下文。
 - Worker 按可验收结果组织任务，所涉 Function IDs 用于合同与 ownership 定位；任务粒度、跨域授权和反证处理统一见 [DELIVERY](../../core/DELIVERY.md#pm-与-worker-的实际工作方式)。
 
+## 当前独立能力 #2237：已保存 Draft JSON
+
+唯一 integrating PM14-2237 直属 SUPERVISOR，本任为 SUP 创建并实际换绑的原 #2237 同任务继任，承接3936/3941；tracking #1081、父目标 #1403，原唯一分支 `codex/pm14-draft-json-export-2237`、产品基线 `8b9eeb65df5a626f7d281a61e3d593fd7a84f110` 保持。完整行为合同和实际证明边界取 [唯一任务](workers/draft-json-export.md)，固定/fresh Reference 与实际复用差异取 [采用依据](REFERENCE_NOTES.md#2237-已保存-draft-json)。
+
+已实际集成原唯一 W14-2237 的 service/HTTP/same-DB/ApiClient/正常 Xray 原 Blob 下载，复用同库一次 WithTx→GetTx→完整 typed Draft 六字段 JSON；固定附件 `xui-node-draft.json`，导出不改编辑或保存状态。Worker 完整正常材料已交，本 PM 使用原派前封存的不同输入独立亲跑嵌入 SPA Save→实际下载→保四组编辑→同 DB/key 新 PID/profile 无另 Save 再下载；两次12410字节附件与 HTTP 原 body一致，原 typed 期望/146数值 token及完整63项 schema/28表纯读均通过。独立正常证明、原失败/修正、唯一产品 PR review/merge、W 验收归档与 PM 能力交付分别取唯一任务及 [原 Issue](https://github.com/wcyws/xui/issues/2237)/消息箱实际记录。原 W/thread/detached树与 PM 配置保持，不另建 Role/PR；C27-F05→C10-F01旧边已按真实纯读调用纠正，535 Functions与永久ownership不变，C02-F54仍为DD。YAML/C27-F06与整项备份恢复仍未交；#2232/mask暂停、全部accepted和旧资源保持，本题无VM/NAS/真实SSH或身份Binding/A-B业务写。
+
 ## 文档责任与恢复入口
 
 按 [PM 路由](../../routes/PM_INDEX.md) 和 [DELIVERY 文档责任](../../core/DELIVERY.md#文档与完成责任)执行；模型、正式 Session、并发和合并规则只引用 DELIVERY，不从历史任务复制。

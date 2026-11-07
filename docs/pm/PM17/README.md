@@ -1,5 +1,9 @@
 # PM17 — Drafts, Revisions & Configuration Workspace
 
+## 已保存 Draft 的 JSON 只读消费者 #2237
+
+Integrating PM14-2237 的 C27-F05 直接在同库原 WithTx 中消费 C01-F21.GetTx，完整持久 Draft 六字段经 encoding/json 输出；Document、raw presence/null、typed大整数和列表顺序以现有 typed 持久语义为准。原 C10-F01.GetOrCreateDraft 仍为页面加载/现有消费者初始化并读 NodeClients，本题导出不调用它，旧 C27-F05→C10-F01 规划边移除。缺行/坏存储保原错误和零输出，export 不建行/保存/改时间或 applied；Save/Compile/Push 与原 decoder/schema/事务算法保持。完整冻结、真实纯读接缝及正常产品独立验收状态取 [唯一任务](../PM14/workers/draft-json-export.md)，永久 Draft ownership 不变。
+
 - 建议波次：Wave 2
 - 范围规模：23 个 Function ID / 65 Function Points
 - PM 工作区是持久记录，具体 Agent 会话可以在里程碑间结束并重新创建，不要求长期占用同一上下文。

@@ -1,3 +1,4 @@
+import type { DraftExportAttachment } from './types';
 import type { CommandPreset, CommandPresetInput, CommandPresetDelete } from './types';
 import type { CFXHTTPPreset, CFXHTTPPresetInput, HostnameBindingInput } from '../features/certificates/types';
 import type { DNSRecords, DNSUpsertInput } from './types';
@@ -73,6 +74,7 @@ export interface TaskRecordObserver {
 }
 
 export interface ApiClient {
+  exportNodeDraft(nodeId: string, signal?: AbortSignal): Promise<Result<DraftExportAttachment>>;
   bindHostnameToInbound(nodeId: string, inboundId: string, input: HostnameBindingInput): Promise<Result<NodeDraft>>;
   buildCFXHTTPPreset(nodeId: string, input: CFXHTTPPresetInput, signal?: AbortSignal): Promise<Result<CFXHTTPPreset>>;
   getCoreVersions(): Promise<Result<CoreVersions>>;

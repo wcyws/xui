@@ -1,3 +1,4 @@
+import type { DraftExportAttachment } from './types';
 import type { CommandPreset, CommandPresetInput, CommandPresetDelete } from './types';
 import type { DNSRecords, DNSUpsertInput } from './types';
 import type { CFXHTTPPreset, CFXHTTPPresetInput, HostnameBindingInput } from '../features/certificates/types';
@@ -182,6 +183,7 @@ class MockApiClient implements ApiClient {
   deleteRelay(id: string): Promise<Result<RelayMutation>> { return unavailableApiClient.deleteRelay(id); }
   deployRelay(id: string): Promise<Result<TaskRecord[]>> { return unavailableApiClient.deployRelay(id); }
 
+  exportNodeDraft(nodeId: string, signal?: AbortSignal): Promise<Result<DraftExportAttachment>> { return unavailableApiClient.exportNodeDraft(nodeId, signal); }
   backupController(signal?: AbortSignal): Promise<Result<ControllerBackup>> { return unavailableApiClient.backupController(signal); }
   previewControllerRestore(file: File, signal?: AbortSignal): Promise<Result<ControllerRestorePreview>> { return unavailableApiClient.previewControllerRestore(file, signal); }
   restoreController(file: File): Promise<Result<TaskRecord>> { return unavailableApiClient.restoreController(file); }

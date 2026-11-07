@@ -1274,3 +1274,6 @@ export interface ClientSync {
 }
 
 export type { DNSRecord, DNSRecords, DNSUpsertInput } from '../features/certificates/types';
+
+/** The original HTTP response Blob; consumers save it without decoding JSON. */
+export interface DraftExportAttachment { blob: Blob; filename: string; }
