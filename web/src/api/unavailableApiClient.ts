@@ -198,6 +198,8 @@ class UnavailableApiClient implements ApiClient {
  async instantiateTemplate(_id: string, _input: TemplateInstantiateInput): Promise<Result<TemplateInstantiateResult>> { return unavailable(); }
   async copyOutbound(_sourceNodeId: string, _outboundId: string, _input: CopyOutboundInput): Promise<Result<CopyOutboundResult>> { return unavailable(); }
   async copyInbound(_sourceNodeId: string, _inboundId: string, _input: CopyInboundInput): Promise<Result<CopyInboundResult>> { return unavailable(); }
+  async importNodeDraft(_nodeId: string, _file: File, _signal?: AbortSignal): Promise<Result<NodeDraft>> { return unavailable(); }
+
   async getDraft(_nodeId: string): Promise<Result<DraftView>> {
     return unavailable();
   }

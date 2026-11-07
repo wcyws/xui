@@ -37,7 +37,8 @@ export function HostnameBindingEditor({ client, nodeId, hostnames, profiles, req
     if (response.ok) setDraft(response.value.draft); else setError(response.error);
     setReading(false);
   }
-  const inbound = draft?.document.inbounds.find(i => i.id === inboundId);
+  const inbounds = draft?.document.inbounds ?? [];
+  const inbound = inbounds.find(i => i.id === inboundId);
   const hostname = hostnames.find(h => h.id === hostnameId && h.node_id === nodeId);
   const profile = profiles.find(p => p.id === profileId && p.node_id === nodeId && p.hostname_id === hostnameId);
   const certificates = inbound?.security.TLS?.Certificates ?? [];
@@ -61,7 +62,7 @@ export function HostnameBindingEditor({ client, nodeId, hostnames, profiles, req
     <fieldset disabled={requestPending || reading}>
       <button type="button" disabled={!nodeId} onClick={() => void read()}>Read saved TLS targets</button>
       <label>Existing TLS inbound<select aria-label="Binding inbound" value={inboundId} onChange={e => { invalidate(); setInboundId(e.target.value); setCertificateIndex(''); }}>
-        <option value="">Choose an existing TLS inbound</option>{draft?.document.inbounds.filter(legalTLS).map(i => <option key={i.id} value={i.id}>{i.tag || '(empty tag)'} ({i.id})</option>)}
+        <option value="">Choose an existing TLS inbound</option>{inbounds.filter(legalTLS).map(i => <option key={i.id} value={i.id}>{i.tag || '(empty tag)'} ({i.id})</option>)}
       </select></label>
       <label>Binding hostname<select aria-label="Binding hostname" value={hostnameId} onChange={e => { invalidate(); setHostnameId(e.target.value); setProfileId(''); }}>
         <option value="">Choose a saved hostname</option>{hostnames.filter(h => h.node_id === nodeId).map(h => <option key={h.id} value={h.id}>{h.fqdn}</option>)}

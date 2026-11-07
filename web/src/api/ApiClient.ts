@@ -185,6 +185,7 @@ export interface ApiClient {
   restoreDraft(nodeId: string, revisionId: string): Promise<Result<NodeDraft>>;
   copyOutbound(sourceNodeId: string, outboundId: string, input: CopyOutboundInput): Promise<Result<CopyOutboundResult>>;
   copyInbound(sourceNodeId: string, inboundId: string, input: CopyInboundInput): Promise<Result<CopyInboundResult>>;
+  importNodeDraft(nodeId: string, file: File, signal?: AbortSignal): Promise<Result<NodeDraft>>;
   getDraft(nodeId: string): Promise<Result<DraftView>>;
   patchDraft(nodeId: string, patch: DraftPatch): Promise<Result<NodeDraft>>;
   validateDraft(nodeId: string): Promise<Result<DraftValidation>>;

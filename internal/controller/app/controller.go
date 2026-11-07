@@ -272,6 +272,7 @@ func BuildController(deps Dependencies) (*Controller, error) {
 	nodeDetail := domainnodes.NewNodeDetailReader(nodeRepository, telemetry.NewSavedObservationViewReader(storesnapshots.NewRepository(deps.DB, transactor)))
 	services := httpapi.Services{
 		DraftExporter:              backup.NewDraftExportService(transactor, draftRepository),
+		DraftImporter:              backup.NewDraftImportService(transactor, draftRepository),
 		WARP:                       domainwarp.NewService(),
 		NodeRecovery:               nodeRecovery,
 		NodeDD:                     nodeDD,

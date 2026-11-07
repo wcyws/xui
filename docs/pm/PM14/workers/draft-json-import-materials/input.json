@@ -1,0 +1,298 @@
+{
+  "target": {
+    "ID": "w14-worker-target",
+    "Alias": "w14-worker-target",
+    "Host": "127.0.0.1",
+    "SSHPort": 1,
+    "CredentialID": "w14-local-invalid-key",
+    "CreatedAt": "2024-08-09T10:11:12.123456789Z",
+    "UpdatedAt": "2025-09-10T11:12:13.234567891Z"
+  },
+  "other": {
+    "ID": "w14-worker-other",
+    "Alias": "w14-worker-other",
+    "Host": "127.0.0.1",
+    "SSHPort": 1,
+    "CredentialID": "w14-local-invalid-key",
+    "CreatedAt": "2024-08-09T10:11:12.123456789Z",
+    "UpdatedAt": "2025-09-10T11:12:13.234567891Z"
+  },
+  "credential": {
+    "ID": "w14-local-invalid-key",
+    "Name": "Worker local fixture",
+    "Kind": "private_key",
+    "Username": "fixture",
+    "Secret": "INVALID-W14-PRIVATE-KEY-FIXTURE"
+  },
+  "initial_target": {
+    "node_id": "w14-worker-target",
+    "draft_version": 9007199254741041,
+    "document": {
+      "schema_version": "xui-draft/v1",
+      "inbounds": [
+        {
+          "id": "w14-maple",
+          "tag": "w14-before-maple",
+          "protocol": "vless",
+          "listen": "127.0.0.1",
+          "port": 19443,
+          "default_outbound_id": "w14-freedom",
+          "protocol_config": {
+            "decryption": "none",
+            "flow": ""
+          },
+          "transport": {
+            "Kind": "raw",
+            "Raw": {}
+          },
+          "security": {
+            "Kind": "none"
+          },
+          "sockopt": {},
+          "final_mask": {},
+          "xmux": {}
+        }
+      ],
+      "outbounds": [
+        {
+          "id": "w14-freedom",
+          "tag": "w14-before-freedom",
+          "protocol": "freedom",
+          "sockopt": {},
+          "xmux": {},
+          "mux": {},
+          "freedom": {}
+        }
+      ],
+      "core": {
+        "core_type": "xray",
+        "target_version": "26.7.28",
+        "api_address": "127.0.0.1:19867"
+      },
+      "raw_patch": {
+        "present": false,
+        "value": null
+      }
+    },
+    "created_at": "2024-08-09T10:11:12.123456789Z",
+    "updated_at": "2025-09-10T11:12:13.234567891Z",
+    "last_applied_revision": "w14-worker-history"
+  },
+  "initial_other": {
+    "node_id": "w14-worker-other",
+    "draft_version": 29,
+    "document": {
+      "schema_version": "xui-draft/v1",
+      "inbounds": [
+        {
+          "id": "w14-other-in",
+          "tag": "w14-other",
+          "protocol": "vless",
+          "listen": "127.0.0.1",
+          "port": 19448,
+          "default_outbound_id": "w14-freedom",
+          "protocol_config": {
+            "decryption": "none",
+            "flow": ""
+          },
+          "transport": {
+            "Kind": "raw",
+            "Raw": {}
+          },
+          "security": {
+            "Kind": "none"
+          },
+          "sockopt": {},
+          "final_mask": {},
+          "xmux": {}
+        }
+      ],
+      "outbounds": [
+        {
+          "id": "w14-freedom",
+          "tag": "w14-other-freedom",
+          "protocol": "freedom"
+        }
+      ],
+      "core": {
+        "core_type": "xray",
+        "target_version": "26.7.28",
+        "api_address": "127.0.0.1:19867"
+      },
+      "raw_patch": {
+        "present": false,
+        "value": null
+      }
+    },
+    "created_at": "2024-08-09T10:11:12.123456789Z",
+    "updated_at": "2025-09-10T11:12:13.234567891Z",
+    "last_applied_revision": ""
+  },
+  "primary": {
+    "node_id": "w14-foreign-file",
+    "draft_version": 74,
+    "document": {
+      "schema_version": "xui-draft/v1",
+      "inbounds": [
+        {
+          "id": "w14-cedar",
+          "tag": "w14-file-cedar",
+          "protocol": "vless",
+          "listen": "127.0.0.1",
+          "port": 19445,
+          "default_outbound_id": "w14-freedom",
+          "protocol_config": {
+            "decryption": "none",
+            "flow": ""
+          },
+          "transport": {
+            "Kind": "raw",
+            "Raw": {}
+          },
+          "security": {
+            "Kind": "tls",
+            "TLS": {
+              "ServerName": "w14.worker.invalid",
+              "Certificates": [
+                {
+                  "certificateFile": "/fixture/w14.pem",
+                  "keyFile": "/fixture/w14.key",
+                  "ocspStapling": 18446744073709551615
+                }
+              ]
+            }
+          },
+          "sockopt": {},
+          "final_mask": {},
+          "xmux": {}
+        },
+        {
+          "id": "w14-maple",
+          "tag": "w14-file-maple",
+          "protocol": "vless",
+          "listen": "127.0.0.1",
+          "port": 19446,
+          "default_outbound_id": "w14-freedom",
+          "protocol_config": {
+            "decryption": "none",
+            "flow": ""
+          },
+          "transport": {
+            "Kind": "raw",
+            "Raw": {}
+          },
+          "security": {
+            "Kind": "none"
+          },
+          "sockopt": {},
+          "final_mask": {},
+          "xmux": {}
+        }
+      ],
+      "outbounds": [
+        {
+          "id": "w14-freedom",
+          "tag": "w14-file-freedom",
+          "protocol": "freedom",
+          "sockopt": {},
+          "xmux": {},
+          "mux": {},
+          "freedom": {},
+          "vless": {
+            "address": "inactive.worker.invalid",
+            "port": 1234,
+            "download_settings": {
+              "address": "inactive-download.worker.invalid",
+              "port": 1235
+            }
+          }
+        }
+      ],
+      "core": {
+        "core_type": "xray",
+        "target_version": "26.7.28",
+        "api_address": "127.0.0.1:19867"
+      },
+      "raw_patch": {
+        "present": true,
+        "value": {
+          "remarks": "w14-file-original",
+          "literal": 9007199254741071
+        }
+      }
+    },
+    "created_at": "2005-06-07T08:09:10Z",
+    "updated_at": "2006-07-08T09:10:11Z",
+    "last_applied_revision": "w14-foreign-applied"
+  },
+  "nullable": {
+    "node_id": "w14-foreign-null",
+    "draft_version": 82,
+    "document": {
+      "schema_version": "xui-draft/v1",
+      "inbounds": null,
+      "outbounds": null,
+      "core": {
+        "core_type": "xray",
+        "target_version": "26.7.28",
+        "api_address": "127.0.0.1:19867"
+      },
+      "raw_patch": {
+        "present": true,
+        "value": null
+      }
+    },
+    "created_at": "2007-08-09T10:11:12Z",
+    "updated_at": "2008-09-10T11:12:13Z",
+    "last_applied_revision": "w14-null-applied"
+  },
+  "clients": [
+    {
+      "ID": "w14-worker-client",
+      "Name": "W14 worker literal",
+      "Email": "w14.worker@invalid",
+      "VLESSUUID": "615dc79b-4c4c-43ed-b885-d16187d30b2c",
+      "HY2Auth": "w14-synthetic-hy2",
+      "XrayUserStatIdentity": "w14-stable-stat",
+      "CreatedAt": "2024-08-09T10:11:12.123456789Z",
+      "UpdatedAt": "2025-09-10T11:12:13.234567891Z"
+    }
+  ],
+  "bindings": [
+    {
+      "NodeID": "w14-worker-target",
+      "ClientID": "w14-worker-client",
+      "InboundIDs": [
+        "w14-maple"
+      ],
+      "Enabled": true,
+      "CreatedAt": "2024-08-09T10:11:12.123456789Z",
+      "UpdatedAt": "2025-09-10T11:12:13.234567891Z"
+    }
+  ],
+  "a_marker": {
+    "UplinkTotal": 151,
+    "DownlinkTotal": 163,
+    "CycleUsage": 79,
+    "LastRawUplink": 47,
+    "LastRawDownlink": 53,
+    "BootID": "w14-fixture-boot"
+  },
+  "b_marker": {
+    "ClientID": "w14-worker-client",
+    "QuotaBytes": 987654,
+    "LifetimeUplink": 173,
+    "LifetimeDownlink": 181,
+    "CycleUplink": 31,
+    "CycleDownlink": 37
+  },
+  "revision_id": "w14-worker-history",
+  "edit_tag": "w14-explicit-edited-maple",
+  "edit_inbound_id": "w14-maple",
+  "invalid_texts": {
+    "inbounds": "w14 invalid unsaved JSON",
+    "outbounds": "[{\"worker\":\"unsaved\"}]",
+    "core": "{\"worker\":\"local core\"}",
+    "raw_patch": "{\"present\":true,\"value\":\"worker unsaved\"}"
+  }
+}

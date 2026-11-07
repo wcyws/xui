@@ -323,6 +323,8 @@ class MockApiClient implements ApiClient {
  instantiateTemplate(id: string, input: TemplateInstantiateInput): Promise<Result<TemplateInstantiateResult>> { return unavailableApiClient.instantiateTemplate(id, input); }
   copyOutbound(sourceNodeId: string, outboundId: string, input: CopyOutboundInput): Promise<Result<CopyOutboundResult>> { return unavailableApiClient.copyOutbound(sourceNodeId, outboundId, input); }
   copyInbound(sourceNodeId: string, inboundId: string, input: CopyInboundInput): Promise<Result<CopyInboundResult>> { return unavailableApiClient.copyInbound(sourceNodeId, inboundId, input); }
+  importNodeDraft(nodeId: string, file: File, signal?: AbortSignal): Promise<Result<NodeDraft>> { return unavailableApiClient.importNodeDraft(nodeId, file, signal); }
+
   async getDraft(_nodeId: string): Promise<Result<DraftView>> {
     return err('network', 'unreachable', 'Persisted Draft workspace is unavailable from the explicit mock.');
   }
