@@ -116,7 +116,7 @@ async function download(label,format){
 try {
  const args=['--input',opts.input,'--root',opts.root,'--node-port',String(ports.fixture_ssh)];if(opts['key-file'])args.push('--key-file',opts['key-file']);
  const setupResult=spawnSync(opts.setup,args,{cwd:repo,encoding:'utf8'});prepared=true;commands.push({label:'setup',argv:[opts.setup,...args],exit:setupResult.status});
- await writeFile(resolve(opts.root,'setup.stdout.txt'),setupResult.stdout??'');await writeFile(resolve(opts.root,'setup.stderr.txt'),setupResult.stderr??'');assert.equal(setupResult.status,0,setupResult.stderr);
+ await writeFile(resolve(opts.root,'setup-fixture.stdout.txt'),setupResult.stdout??'');await writeFile(resolve(opts.root,'setup-fixture.stderr.txt'),setupResult.stderr??'');assert.equal(setupResult.status,0,setupResult.stderr);
  await write('network-isolation.json',{...isolation,ports});await write('sources.json',{argv:process.argv,input_sha256:hash(inputBytes),expected_sha256:hash(expectedBytes),binary_sha256:hash(await readFile(opts.binary)),setup_sha256:hash(await readFile(opts.setup)),git_head:spawnSync('git',['rev-parse','HEAD'],{cwd:repo,encoding:'utf8'}).stdout.trim()});
  await writeFile(resolve(opts.root,'input.original.json'),inputBytes,{mode:0o600});await writeFile(resolve(opts.root,'expected.original.json'),expectedBytes,{mode:0o600});
  await write('controller.json',{database:{path:resolve(opts.root,'controller.sqlite3'),busy_timeout:'5s'},http:{enabled:true,bind_address:'127.0.0.1',port:ports.http},https:{enabled:false},secret_codec:{key_file:resolve(opts.root,'controller.key')}});

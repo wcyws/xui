@@ -57,6 +57,8 @@ CDP events and raw read errors are retained. The directly reused passive native-
 
 `verify.py --input ... --expected ... --root ...` can independently reread the completed raw proof. The run root preserves immutable source copies/hashes, actual setup/inspection commands/stdout/stderr/exit, production binary hash, initial/saved and every download-window full snapshot, four attachment directories, HTTP body bytes/headers and inspector errors, exact texts/form/DOM/screenshots, native requests, Controller/Chrome logs, four PID exits and cleanup. `verification.json` contains complete checks and actual hashes. Failure retains the original phase/error, originals, failure UI/HTTP/full snapshot when available and cleanup errors in `result.json`; runner exit alone is not proof.
 
+Initial fixture setup now writes `setup-fixture.stdout.txt`/`setup-fixture.stderr.txt`; the initial snapshot keeps `setup.stdout.txt`/`setup.stderr.txt`, with command labels unchanged. In the original Worker public run, the snapshot overwrote the fixture setup logs; the original fixture stdout cannot be recovered. That run and its evidence remain unchanged, and these material corrections have only source/syntax checks, with no normal rerun.
+
 After the wrapper exits, record its actual exit and verify every child PID is absent and the original host namespace is unchanged. The unnamed namespace is released when its last process exits; it is not registered persistently. Preserve all run roots, keys, original fixtures and failures at their original paths. This Worker interval permits one normal run; report its first failure before any second normal run/root/key is considered.
 
 Focused checks are limited to this change:
