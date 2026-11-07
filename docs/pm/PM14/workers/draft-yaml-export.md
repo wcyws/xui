@@ -303,6 +303,26 @@ Focused与本人production embedded build通过：原三Go包`-run DraftExport`�
 
 准确限制：原 `.local/draft-yaml-export/public-normal-01/` 初始fixture setup stdout/stderr已被后续snapshot('setup')覆写，原初始setup stdout不能重造/恢复。现存原log、commands、verification/result/raw/DB-key/seals/input/expected及所有失败成功原件原址保持，未修补原proof或重跑。新回执 `.local/draft-yaml-export/setup-log-preserve/receipt.json` 保留精确命令/exit、原件hash/mtime、source检查与三区间；不读PM私有值、不冒PM accepted，交回唯一PM完成后续原setup日志分开保存的亲验。
 
+### 唯一首 P1：合法 JSON 字符串语义修正
+
+直属PM `pm2243-w2244-first-p1-repair`（handled4023）在原Role/thread/assigned clean detached **`103f89146b92b5b1f011e3b48ad418531db1a643`** 上明确授权本段，不重置首正常/材料区间。当前native turn `01a1b6c0-4cd6-7a93-8ed0-f5aeddd9cc2e` 实核Sol/high、never/danger-full-access、capi UID1002及自有HOME/CODEX_HOME；原两个Go blob与PM4499470e相同，原7145seed/request/result、持久nonfork/native无parent保持，不recreate/register/branch/helper。startup与完整三区间原件在本人 `.local/draft-yaml-export/first-p1-repair/startup-receipt.json`。
+
+| 本段字段 | 实际区间 |
+|---|---|
+| scope | 原W14-2244在原assigned/detached103f同源产品上，仅修正#2243新增YAML入口的合法JSON字符串语义；按PM已核Token/UseNumber→完整Node方案改原两Go路径，增加三已观察类别SQLite/F05回归并跑原三包focused，在Task仅Worker交付子节记真实证据，零normal/辅助/跨能力。 |
+| end_condition | 首两Go路径修正及三类新回归/原完整数值-source-cause-计数checks的首focused结果、commit和原件交直属PM；通过时delivered的是本有限修正任务而非产品accepted，失败或真实依赖做尽独立可做工作后checkpoint/decision交回；不自动第二修正批次、normal2或产品验收，由PM首集成和一次修后focused后交稳定SUP。 |
+| review_triggers | 用户停令、业务/删除/owner或单写冲突，完整source/string/number/null/presence/零写反证，需两Go路径及Task交付子节外路径/资源、normal2，材料/返修证明明显增长、原对象unknown或上下文不可靠；先给直属PM具体首结果及最小建议，不重建角色/分支/PR/helper。 |
+
+本段修正依据为PM公开修前三例实际nil/0 bytes错误（slash unknown escape、有效pair invalid Unicode escape、完整NEL fixture语法错误；原错误与此前summary断言失败保持），以及直接源码Go1.27.1 stdlib JSON Token/More/UseNumber/RawMessage/convertNumber/Number.String/unquoteBytes、固定yaml.v3 v3.0.1 Node/encode node/double-quoted emitter。标准JSON解slash/有效pair、保NEL；固定writer将NEL发为`\N`。无需更早typed decoder语义变化或库升级；已读未改F05/Save/SaveTx/GetTx/decodeDocument/Document/RawPatch和三包完整DraftExport测试。
+
+产品/回归实际commit **`baca0ca5c8ebfc0b73a90e24300687c7f30d0629`**，仅 `internal/controller/backup/draft_export_yaml.go` 与 `internal/controller/backup/draft_export_test.go`。ExportNodeDraftYAML仍只调用一次原F05；成功JSON bytes由`json.NewDecoder`/`UseNumber`/`Token`递归构完整Mapping/Sequence/Scalar Node，按原pair/list顺序append Content，不map/排序/投影。所有key/string用标准JSON解码值、`!!str`和DoubleQuotedStyle；number只`json.Number.String()`传scalar.Value，保原block/numericTag适配；bool/null显式type，DocumentNode包根。原encoder/indent/Encode/Close、nilbytes/cause保持；无Float64/Int64、额外validator/fallback/SQL/cache/第二源。F05/provider/module/go.sum/HTTP/front/六材料均未改。
+
+三新真实SQLite/Save/F05回归的literal及manual decoded key/value/typed TargetVersion在执行前固定于test源码与公开plan副本，source-preseal含完整hash/time：slash `{"a\/b":"c\/d"}` → `a/b`/`c/d`；有效 `\ud83d\ude00` pair → U+1F600 key/value；literal U+0085 → `raw<NEL>key`/`raw<NEL>tail` 和 typed `typed<NEL>tail`。各例先核原JSON完整六字段/EmptyDocument typed基准/原RawMessage及手写字符串、精确version和静态SQL metadata，再比较YAML完整JSON值/type/number text；NEL quoted escape亦核。每格式一次tx/read、总6/6、query_only=1、3drafts/0revisions和total_changes不变。原rich/absent/null精确int64/uint64/raw huge/longdecimal/±exponent、完整源与cause测试全文保留；未从YAML输出造expected或扩Unicode矩阵。
+
+**本段首批且唯一focused通过，exit0**：实际 `/home/capi/.local/go1.27.1/bin/go test ./internal/controller/backup ./internal/controller/httpapi/recovery ./internal/controller/app -run DraftExport -count=1`，GOTOOLCHAIN=local、GOMAXPROCS=2、GOFLAGS=-mod=readonly；backup 0.068s、recovery 0.006s、app 0.035s。原命令/stdout/stderr/exit与时间在 `.local/draft-yaml-export/first-p1-repair/focused-{command,result}.json`、`focused.stdout.txt`/`focused.stderr.txt`/`focused.exit`；source/check/preseal与候选diff同根保留。源码允许路径、完整preseal、原测试正文/F05/provider/module字节保持及`git diff --check`均通过，无首次失败或新反证，未重复focused/第二修正批次。
+
+到界决定：本次续任收益是保住原导出完整源/数字小适配与三公开字符串反证之间的对应，只完成明确首P1有限修正；上下文可靠依据为103f/4499470e实际blob、完整directsource、执行前manual预期和首focused原件，无混入私料或重建旧验收。上述首源码/回归/结果交清即失效；本段以delivered交唯一PM首集成和其一次修后focused，再由PM沿原链交稳定SUP决定后段。W本段零normal、web build、Controller/browser、PM验收、SSH/VM/NAS/helper/mask执行，不联系SUP/Reviewer。原public一次PASS只属原输入/原版本，setup原stdout覆写缺口及两材料source/syntax修正事实不变；所有旧根/日志/失败成功/refs/seals/DB-key/私料原址保持，未以本次focused冒产品accepted或新normalPASS。
+
 ## 保全
 
 #2239/#2237/#2235与全部旧accepted复用，旧PM/W不唤醒。#2232/mask暂停禁恢复/重试/换名/seam.py/规避；本题格式转换不执行mask/Core能力。全部旧树refs/DB-key/input-expected/seal/成功失败/消息原址保持，custody不授回收。VM22/23 writer=null不等于idle，NAS与既有宿主保护/正常Agent/Core保持，本段零远端操作。shared/local main占用与旧2237 remote缺席差异不动。关键业务或删除业务代码沿PM→SUP→用户具体说明作用/原因/影响；普通技术按已核Reference自主执行。
