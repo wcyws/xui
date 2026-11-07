@@ -5,7 +5,15 @@
 - PM 工作区是持久记录，具体 Agent 会话可以在里程碑间结束并重新创建，不要求长期占用同一上下文。
 - Worker 按可验收结果组织任务，所涉 Function IDs 用于合同与 ownership 定位；任务粒度、跨域授权和反证处理统一见 [DELIVERY](../../core/DELIVERY.md#pm-与-worker-的实际工作方式)。
 
-## 当前独立能力 #2237：已保存 Draft JSON
+## 当前独立能力 #2239：正常 Xray 导入 Draft JSON
+
+唯一 integrating PM14-2239 直属稳定SUPERVISOR，assigned `/work/xui/.worktrees/pm14-draft-json-import-2239`、分支 `codex/pm14-draft-json-import-2239`、产品基线 `77920df46a3ae5a2730a12ed17dee6cd30d08940`；tracking#1081/父#1403。3955修正首冻结已完整审结，SUP3957原生指令明确授同PM有限实现段：派前封存自己的不同literal完整typed期望与最小可Compile依据，至多一正式独立持久无helper W交完整实现/接线/材料，PM首集成和一次正常独立proof首结果checkpoint。产品仍未实现或交付。唯一[完整任务](workers/draft-json-import.md)保留已审语义、精确本段允许路径与三区间，Reference采用取[本题依据](REFERENCE_NOTES.md#2239-正常-xray-导入-draft-json)。
+
+核心仍是完整Document→明确目标当前Version+1→一次同库F03/SaveTx→实际保存值；File bytes/lossless/四文本/原编辑Compile贯通，Save≠Push，source不盲恢复target身份/metadata/applied，不写独立Client/Binding/A-B/history。nullable只读适配含两Copy及RelayPanel、HostnameBindingEditor、TemplatesPage，保已有Clients/文本guard、显式选择/required条件和持久null；C27-F06 name/input/output/MD镜像同文，不扩三个领域业务。
+
+PM继续capi/gpt-6.1-sol/max/never/full；W默认Sol/high，合同/直接消费已核清，无升降档依据。SUP已实核稳定绑定新thread，本PM/原3951/3954和旧归档不重做。连续性/可靠性/提前失效点取任务末节，首独立run无论passed/needs-fix均到界；不自动二修run/换W/产品PR或merge收口/远端/第二能力。PM单写已授领域与精确catalog/current字段，产品未证不预写已交，SUP只写#1403。原一次provider/Reference按版复用，所有旧资源/accepted与2232/mask暂停保全。唯一Worker任务[#2240](https://github.com/wcyws/xui/issues/2240) 已登记，W14-2240待原生创建；当前执行和私料入口取本题.local，不把普通ack或W完成称产品验收。
+
+## 已交独立能力 #2237：已保存 Draft JSON
 
 唯一 integrating PM14-2237 直属 SUPERVISOR，本任为 SUP 创建并实际换绑的原 #2237 同任务继任，承接3936/3941；tracking #1081、父目标 #1403，原唯一分支 `codex/pm14-draft-json-export-2237`、产品基线 `8b9eeb65df5a626f7d281a61e3d593fd7a84f110` 保持。完整行为合同和实际证明边界取 [唯一任务](workers/draft-json-export.md)，固定/fresh Reference 与实际复用差异取 [采用依据](REFERENCE_NOTES.md#2237-已保存-draft-json)。
 

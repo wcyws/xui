@@ -1,0 +1,253 @@
+# #2239 正常 Xray 导入 Draft JSON：完整冻结与首实现/独立proof合同（SUP3957有限段）
+
+本文件初版由 SUP3949 委任，原 PM 的首冻结 SHA256 为 `f8d8422a8047f817b06a8cfd3780a884db14ff6c7b40032d9239c5ccb56ec7c1`。2026-11-07 唯一同任务继任按 SUP3950 的完整裁决原位补齐 nullable 直接消费和签名，当前没有产品实现或交付。唯一 integrating PM14-2239 直属 SUPERVISOR；Issue https://github.com/wcyws/xui/issues/2239，PM14 tracking #1081，父目标 #1403。assigned `/work/xui/.worktrees/pm14-draft-json-import-2239`，唯一分支 `codex/pm14-draft-json-import-2239`，基线 `77920df46a3ae5a2730a12ed17dee6cd30d08940`。原三文档未提交成果合法保留并原位修订，修订前副本在 `.local/draft-json-import/pm3951-successor/original/`；本冻结仍随未来唯一产品 PR 交付，首段不另开 PR。
+
+本次必须处理的直属裁决是 `/work/xui/.local/supervisor-independent-capability-20261106/sup3950-freeze-review.md`：核心导入语义和原 provider 证据有据，但原消费清单不完整，旧建议直接实现段未批准。修正冻结已由3955审结；SUP3957原生指令 `sup3957-2239-first-implementation-proof` 明确授本次有限实现、至多一正式Worker、一次独立正常proof与下表精确权限，正文保存在PM assigned `.local/draft-json-import/pm3957/instruction.json`。首冻结旧权限/等待不再适用，产品尚未实现或验收。
+
+## 目标与用户要求摘要
+
+正常 Xray 工作区能将管理员提供的 Draft JSON 文件导入为中央完整可编辑 Draft，并沿正常回读/后续编辑/Compile消费；保存不等于Push或节点运行。C27-F06主能力、C10-F03直接provider、C29-F04正常consumer；必要装配C00-F04/C02-F01、同库C01-F02/F21/F22保持永久owner。本PM对本能力整体集成、独立验收、未来唯一产品PR/领域与必要全局文档、Worker生命周期负责；本段止于首完整集成和一次独立正常proof首结果，产品PR/merge收口须下段决定。
+
+最高优先理解后直接复用：先现XUI provider，再适用Reference源码及必要适配，不能只有链接声明。最短路径、不新建SQL/validator/缓存/队列/配置框架，不扩YAML/Profile/模板/Clone/Controller或Node备份恢复。普通技术完整核来源后自主择优；会改变关键产品行为、owner冲突或删除业务代码则给精确依据沿PM→SUP。完整选题比较、已核来源与待核边界见 `/work/xui/.local/supervisor-independent-capability-20261106/sup3949-capability-decision.md`，其源证据可直接引用。
+
+#2237完整JSON下载已accepted，#2235及全部旧accepted复用，不唤醒、不重验；不得读原PM/W input/expected/key/oracle/DB或借其封存值做本题。#2232/mask暂停，禁恢复/重试/换名、执行seam.py或任何规避措施；旧cyberPolicy不证明项目安全问题。新JSON输入不构成运行mask许可。全部旧树/refs/DB/key/输入预期/成功失败/消息保全，归档不授权删除。
+
+## 唯一 startup 和完整适用来源
+
+PM按docs/README→完整USER_REQUIREMENTS/适用DELIVERY→PM_INDEX→本PM README当前领域及本任务；PM14旧#2237一节是已交能力，不是本Role/current指派。STATUS只取本轮限制，更多历史按明确缺项补读，不递归旧handoff/accepted私料。WORKFLOW首次连接/回执报告/管理/创建/首冻结所需动作；到交接才取完整对应章节；GITHUB在提交发布前全文。
+
+正式Worker按docs/README→完整USER_REQUIREMENTS/适用DELIVERY→本Task作为Worker route，PM14 README/REFERENCE_NOTES只取本题完整章节与已交格式限制；不套PM管理权、不读PM/SUP历史handoff或私料。Reference公开源码可只读PM assigned `.local/draft-json-import/reference/{units.json,fixed-*,fresh-*,unit-*.diff}`（仅这组源码/hash，不含PM输入期望/DB/key）；不得展开PM其余.local。六单元固定/原fresh取版已核，W实际读必要完整源码并记直接采用/差异，不再查latest或改变公共pin。
+
+本题完整产品来源：PRODUCT的产品定义/P0功能/高级配置与用户身份/中心保存与节点应用，以及涉及身份、traffic和applied独立状态的适用段；ARCH总体框架/依赖方向及配置单一生成路径中本题语义。按catalog导航读C27-F06、C10-F03、C01-F21/F22/F02、C29-F04及真实直接边/API相关完整段，MD/CSV同文则一次。PM17 README完整replacement接口与workers/c10-f03-replace-draft.md完整冻结合同，PM14 #2237只取已交格式/边界和Reference。拟改current先读完整语义单元与直接引用。
+
+真实provider：internal/controller/drafts/{types.go,document.go,replace.go,patch.go,reset_to_revision.go}、store/drafts/{repository.go,get.go,save.go}及templates/{clone_node.go,instantiate_node.go}的实际调用。F03只保存caller明确NodeID/Version/完整Document；F22不建行、不用源时间/applied，schema检查不是Compile。consumer：正常 XrayPage 的四文本/acceptView/立即 RelayPanel、两 CrossNode Copy、CertificatesManager→HostnameBindingEditor、TemplatesPage 源与目标选择、ClientsPage 的既有 null 投影，及 api interface/types/restApiClient/unavailable/mock adapter；HTTP recovery、router和app同库composition。nullable 的完整直接单元和必要适配见下表，不能只查 Import/Copy 或搜索一行；原来源代际/明确Node/本地编辑与成功回读贯通，不另起编辑状态源。
+
+Reference：3x-ui固定2730e4d071ae7d05225d44930463fccfa89b630e；SUP fresh e535df03745c5ad003ae48e812024eb5fdc2124d。定向实际读OutboundsTab importOutbounds/mutate、XrayPage onSaveAll、hooks/useXraySetting saveMut/saveAll、internal/web/service/xray_setting.go SaveXraySetting完整unit及必要调用。固定/最新单位差异取sup3925-successor-native/reference-check.json与fresh源。参考append/JS Number、wrapper healing/路由注入/Core检查不等XUI F03完整typed替换；优先直接采用现XUI服务与source隔离。无需移动共享pin；若仍不足按当前Reference顺序补必要来源。
+
+## 首冻结必须完整回答
+
+1. 文件载体与完整typed范围：#2237六字段JSON能被正常上传/读取；源metadata与目标身份/版本/时间/applied如何区分。不得盲恢复源Node、版本或应用事实。是否仅Document作为导入内容、明确目标如何选择、缺行如何处理，须按完整已有合同说明技术选择依据，不能从旧PM建议推业务已定。
+2. C27-F06如何显式构造目标完整Draft并调用现F03；目标version、时间/LastApplied由谁负责；完整替换与不merge/不改独立Client-Binding/A-B/revision的闭环。既有正常编辑允许基础schema有效但尚不可Compile，不能无依据新增整套Core校验或限制矩阵。若有实际新业务差异须先decision。
+3. 正常页面选文件、看目标/替换影响、取消/明确提交、pending/source隔离、成功回读与未保存本地编辑的处理；是何时持久化须清楚，不能把本地加载称中央导入。文件字节/typed大数/raw patch/presence按已保存语义保持，不借JS Number静默损失；错误保原cause且不回显secret。
+4. 原任已以一次最小真实现有 provider 调用验证最不确定接缝（F03 caller→真实Save/SaveTx→完整typed与metadata回读，新自有SQLite）；原始命令/源/输入依据/实际结果与限制在本题.local。本任按未变版本复用，不重跑 provider/run1、不读取原 input/expected/DB/key 建自己的期望。新HTTP/页面尚未存在，不伪称已证明。
+5. 提交逐文件实现/材料/current候选allowlist、精确catalog字段/边/镜像、错误和日志、最小正常产品证明方案。Worker未来交必要可运行材料；PM派前准备不同输入/期望并亲自核正常UI导入→同DB/key新Controller/browser回读→继续编辑/Compile和独立状态保全，测试只证本结果，不复跑旧矩阵。版本及原材料失败如实保留。无获准债。
+
+## 本次权限、区间与实际执行权
+
+SUP3957已明确授本次有限段，不再等旧首冻结许可。产品/材料精确路径取下方唯一允许表，由PM创建管理的至多一个正式Worker先单写，PM之后集成；PM单写本题领域/共享文档及自己的 `.local/draft-json-import/`，SUP只维护#1403。永久owner、535 ID/kind/points/模块/Reference pin不改。业务删除仍沿原链说明作用/原因/影响并由用户决定，普通实现不增门槛。
+
+原PM14-2239/thread `01a1b455-57ec-70d3-9cf8-297f3ae67797`、capi/gpt-6.1-sol/max/never/full、assigned/唯一分支维持。基线仍 `77920df46a3ae5a2730a12ed17dee6cd30d08940`，本段允许在原分支提交/推送完整任务种子和集成成果。正式Worker在项目 `.worktrees` 独立cwd、detached到PM发布的精确任务commit，不建第二实现分支/PR或helper；初始 `gpt-6.1-sol/high`：合同/直接调用/消费条件已清，默认可胜任有界实现，难点按DELIVERY区分合同/环境/model后处理，PM不降档。先独立封存PM不同literal完整typed期望和最小可Compile依据，后创建至多一W；正式W自身不得读取PM私有input/expected/DB/key，PM也不取W期望作自己的oracle。
+
+本任三区间由SUP3957确定，实际新turn `01a1b47f-6dd1-7053-aa9b-533f82913603` 首次status确认：
+
+```json
+{
+  "scope": "沿同一PM14-2239/#2239/assigned/唯一分支，依已审3955完整冻结和本SUP精确权限，派前封存自己的不同literal输入与完整typed期望；由本人创建管理至多一个正式独立持久无helper Worker交首完整实现、接线、可运行最小材料；本人集成首完整包并亲跑一次合同约定的正常独立proof。维持capi/gpt-6.1-sol/max/never/full，产品/证明与领域current由本人负责。",
+  "end_condition": "首完整实现集成与一次正常独立proof首passed/needs-fix结果、源码与原材料入口、完整值/状态保全/未验边界及本人续任或交接建议以能力checkpoint交SUP；SUP在处理turn核完整结果和剩余职责并落实下一有限段或唯一接续。首独立run无论结果均到界，不自动第二修正run/换W/产品merge/远端测试/第二能力；具体真实依赖且独立工作穷尽则准确报告。",
+  "review_triggers": "用户新停令或业务/删除决策、原PM/W/owner或单写冲突、与2232/mask实质重复、nullable既定清单外反证/新增路径或范围增长、执行unknown/明显返修或材料负担增长/上下文可靠性下降；出现时沿原链交回，不等犯错，不以持续授权无限扩段。"
+}
+```
+
+消息箱仍 `/work/xui/tools/role-mailbox/role-mailbox`，本人PM14-2239仅向稳定SUPERVISOR报告；当前SUP已实核绑定 `01a1b478-b45e-7240-ae4b-7643c9720b3c`，不私发历史thread。本任持久nonfork/native no-parent、自有认证/权限与原assigned已核；原3951 request/result、3954takeover与旧PM归档complete均保持，不重create/finish/release/归档。已审3955及原三文档/静态消费原件保存在 `pm3957/approved-original/`，旧provider/Reference与所有私料原址保留。
+
+本段须执行到一W首完整包集成与一次正常独立proof首结果checkpoint，run无论passed/needs-fix即到界；不自动第二修正run、换W、产品merge、远端测试或第二能力。到界/反证/可靠性信号先按DELIVERY反思，给直属SUP完整结果与有限续任或交回依据，由SUP处理turn落实接续；不把W delivered当PM accepted。真实依赖且无独立动作才blocked，按原事件恢复，不循环wait。
+
+VM22/23仍SUP custody writer=null，本段不VM/NAS/SSH/remote；已有最大资源测试权不重复请示，NAS官方Docker中心test最小权限保持。SUP不管理/联系/验收W或替PM产品实现/亲验。
+
+## 首冻结事实与完整来源
+
+首次身份、原 native request/result、三区间与已验/未验入口为 assigned `.local/draft-json-import/startup.md` 及其原生输出。fetch `--no-prune` 后 assigned HEAD 与 origin/main 均为基线；GitHub 本人 wcyws、repository ADMIN，#2239/#1081/#1403 OPEN。#1403 完整当前主线段仍绑定本原 thread/assigned/基线与首区间，历史发布段未展开；父 runtime 没有冒报本人实核。全状态 `"C27-F06"` 搜索 total10/incomplete=false，新增的唯一在途导入能力为 #2239；39 个远端 heads 不证明旧 #2237 remote head 仍存在。只查公共 tracking/原请求和本人的 native 对象，未读旧 accepted 私料、父会话或绕过原生 self/direct-child 权限。
+
+| 完整适用来源单元 | 本题核定结果 |
+|---|---|
+| 唯一 README → 全部 USER_REQUIREMENTS、适用 DELIVERY/PM_INDEX/WORKFLOW，发布前 GITHUB；SUP3949 委任 | 首段边界与用户原文一致，完整能力尚未交。跨段/跨 owner 写入由直属链明确；本题与 mask、旧 accepted 独立 |
+| PRODUCT 产品/P0/高级 typed 与身份/保存应用/traffic 权威；ARCHITECTURE 总体/依赖方向/单一生成路径 | Document 是中央配置源。Client/Binding、A/B、历史和实际 applied 分离；Compile 消费保存数据，保存不要求配置已可 Compile |
+| C27-F06、C10-F03、C01-F02/F21/F22、C00-F04、C02-F01、C29-F04 的适用 active 字段与镜像/直接边 | 原 C27-F06 只有节点/文件→Draft→F03 的规划。8 行适用字段镜像经 Markdown `\|` 还原后全部同文；r1/r2 的 C02 Output false 是表示差异，原件保留在 r3 前 |
+| PM17 README 完整 replacement 接口、完整 `workers/c10-f03-replace-draft.md`；typed Draft/Document、Replace/Patch/Reset/Get、F21/F22/事务源码 | F03 仅检查基础 schema 并一次 Save，caller 明确目标/版本/完整 Document；F22 UPDATE 既有行并读回，不建行、不用 caller 时间/applied。GetTx 纯读，GetOrCreate 属显式初始化 |
+| Node Clone/Instantiate 与 `templates/copy_inbound.go` 的 supplied-tx adapter | 已有一次 WithTx→GetTx→F03→SaveTx 可直接复用。Clone 的 API 地址替换及无 Binding 条件属于 Clone，不能移作导入限制 |
+| 正常 XrayPage、DraftExport/Revisions、ApiClient/types/rest/unavailable/mock；PM16 WEB 的正常 typed workspace/production 单元 | 原 Node/source 递增 key、四文本、editGroup/formsEditKey、begin/finish/acceptView 是唯一编辑链。现 wire validator 仅接受列表数组，但 Go typed slice 持久时可为 null，须作下述必要接线 |
+| recovery/common decoder/router/app 原同库装配；`web/build-production.sh`、标准 `cmd/xpanel-controller` 启动与嵌入 SPA | 复用同 DB/transactor/repository 和原 JSON/common error。标准生产构建嵌入 SPA，不能用临时自建 HTTP 或开发页代替产品证明 |
+| 3x-ui fixed/fresh 的 importOutbounds/mutate、onSaveAll、saveMut/saveAll、SaveXraySetting 完整单元及必要调用 | 前五单元相同；fresh Save 多 DNS qtype 重写。参考的本地 append、Number、healing/路由注入/Core 检查与本题 typed 完整替换不同，实际采用见 REFERENCE_NOTES |
+
+原公共 source/搜索/镜像/Reference SHA、单元 diff 与新 SQLite 接缝保存在本题 `.local/draft-json-import/`；读取版及冻结版哈希分别取 source-basis/checkpoint 文件。本表只列适用单元，不表示递归读取所有历史或重新验收任何旧能力。Serena Go 工具不可用时定向改用源码读取和本机已存在 Go1.27.1，未安装依赖或修改产品来修工具。
+
+## 冻结输入、目标与完整 typed 范围
+
+正常 `/xray` 或 `/nodes/:nodeId/xray` 从当前 API 来源的已保存 Node list 明确选择目标，先完成原 DraftView 读取。管理员选择 Draft JSON 文件，确认后将**文件的完整 Document 保存到该目标中央 Draft**。这是保存操作，后续原 Save、回读和 Compile 消费同一源。
+
+文件载体沿已交 #2237 六字段 JSON：`node_id`、`draft_version`、`document`、`created_at`、`updated_at`、`last_applied_revision`。服务输入是 HTTP 已按现有类型解码的 `drafts.Draft`；仅 `Document` 是导入内容，元数据按现有 JSON 类型解码，不要求源 Node/Revision 存在，也不将元数据作为目标的并发令牌或运行事实。允许 metadata 缺省为现类型零值；目标始终由精确 path 指定。
+
+| 持久结果 | 唯一来源/冻结行为 |
+|---|---|
+| NodeID | 当前明确目标 path；文件 NodeID 不参与选目标，不创建 Node 或源 Draft 行 |
+| Version | 一次 supplied transaction 中 GetTx 的目标当前 Version +1；F03 保存这个显式版本。不是源版本、初始化版本或额外 CAS |
+| Document | source.Document 全部替换：schema/inbounds/outbounds/core/raw_patch、顺序、重复条目、全部 typed arms 和已有 RawMessage。Core type/version/API address 保文件值，后续由管理员原编辑明确修改 |
+| CreatedAt / UpdatedAt | F22 保目标 CreatedAt，生成本次数据库 UpdatedAt 并读回；源时间不用于写目标 |
+| LastAppliedRevision | 原目标行保持，不能从文件、Save 或 Compile 推定节点应用 |
+| 缺目标 Draft | GetTx 的原 not_found；不在导入服务调用 GetOrCreate。原正常 GET 的显式初始化行为保持，初始化之后才可导入 |
+
+保真基准为现有 typed 持久状态：所有 Go int64/uint64 与 RawMessage 数字按现 decoder/encoder 保持，不经过 JS Number 重编码；RawPatch.Present 与 Value 的 null/对象/数值独立保持。零值/omitempty、map 顺序、空白、转义、inactive arm null→typed 零值等仍按原 F22 规范化；未知非 typed 字段不是可恢复内容。Sockopt.TCPFastOpen 的 `any` 数字仍受既有 float64 decoder 语义约束，不许诺 arbitrary authored JSON 的未保存词法或任意大整数。
+
+Go `Document.Inbounds/Outbounds` 允许 nil slice，已有 typed 导出可出现 JSON null；导入保留这一范围，不能仅为现 UI validator 而拒绝或默改成 []。`DraftDocument` 两列表各自为数组或 null，`isNodeDraft` 只放宽这两项，其余 schema/metadata/core/raw_patch 条件保持。`draftTexts` 原 lossless stringify 将 null 原样放入文本；DraftPatch 的既有非 null group 合同保持，管理员可在原文本中明确改为 []/列表。
+
+### nullable 直接消费与最小呈现/选择
+
+已在同基线完整核以下实际消费单元及同类直接链。`?? []` 只在组件的只读查找/呈现值上使用，或沿已有可选链读取；不赋回 Document、不提交规范化 PATCH、不清身份/关联。原实际单元、行位/hash、搜索范围、已有 guard 与未运行边界在 `.local/draft-json-import/pm3951-successor/consumer-basis.json`。本次必要补充是 Relay、证书和模板三个文件，不增加这三个领域的业务能力。
+
+| 实际来源/消费（基线行位） | 最小语义与必要路径 |
+|---|---|
+| `XrayPage.tsx` draftTexts 64–67、acceptView/edits/action/四文本 127–362、247 有 view 即 render Relay | wire null 仍显示为文本 `null`；Import 成功后实际 saved Draft 进原 acceptView，Relay 的 disabled 不能阻止其 render。页面接线已在原候选路径，不能隐藏 Relay 或把 null 变成 [] 来避错。 |
+| `CrossNodeInboundCopyEditor.tsx` 完整 CopyForm/外层，35 find、94 filter、107 target map | 对源 inbounds 和目标 outbounds 的只读列表取空选择集；源无项沿原 `!source` 条件禁用提交。目标仍可由用户明确选 No explicit mapping，未选状态仍是 null；不自动选、不改 Binding/defaults/Copy provider。 |
+| `CrossNodeOutboundCopyEditor.tsx` 完整 CopyForm/外层，40 find、107 filter、119/123/127 target map | 源 outbounds null 无来源，原提交禁用；目标 null 无 dependency/dialer/download ID 可选，required 条件仍阻止提交。无对应引用时保持原空值/允许条件，不能因目标 null blanket 禁用原无引用 Copy。 |
+| `features/relay/RelayPanel.tsx` 完整 read/begin/mutate/deploy/edit/render，109 sources filter | 仅用 `(view.draft.document.inbounds ?? []).filter(...)` 呈现源选项。null 时无源 checkbox，新建仍沿原 `inbounds.length > 0` 条件；已有 links/Task/编辑状态保留。update/delete/deploy、owned 对象和两端保存/执行合同不改。 |
+| `features/certificates/HostnameBindingEditor.tsx` 完整 read/lookup/ready/save/render，40 find、64 filter；CertificatesManager 165 直接挂载 | 从 `draft?.document.inbounds ?? []` 同一只读集合 find/filter。null 无 TLS 入站，原 ready 为假值、无证书位置/append/确认可提交；hostname/profile 的原列表与关系保留。读取仍原 getDraft，不自动绑定、签发或保存。 |
+| `TemplatesPage.tsx` 完整 workspace，selectSource/Target/Template 重置、instantiate 247 索引、568/589/611/633 map | 目标 outbounds 用同一只读空集合支撑四 selector 和原默认出口索引。空选择保持 Select explicitly；仅明确 `__none__` 才发送空 default ID，实际索引只从该目标展示的数组选择，沿原重置/禁用条件，不猜第一项。required 三引用缺项仍禁用；无引用、node 模板资格与原 CRUD/实例化/替换 provider 不改。源450–466的 `(source-list)?.filter(...).map(...)` 为连续可选链，null已安全，不机械改写源筛选。 |
+| `ClientsPage.tsx` 完整 BindingEditor，302 `view?.draft.document.inbounds ?? []`，缺失引用/子组件传参 | 已有空集合与 missing 引用呈现，null 时旧 Binding IDs仍显示为 unavailable，交原显式编辑。无需新产品路径，不自动 detach/重写 Binding 或复验旧订阅/身份产品矩阵。 |
+| 原文本 reader `xhttpFields`/`inboundBasicFields`/`outboundProxyFields`/`outboundHysteriaFields`/`outboundDirectFields`/`outboundWireGuardFields` 与 Create/Copy/Delete直接调用 | 输入来自页面四文本，先 parse/Array.isArray 再操作数组；null 沿原数组错误提示/禁用，有效原文本保留，管理员可明确改 [] 后使用原表单。不放宽原 PATCH 或扩表单业务，无新增这些文件路径。 |
+
+最小定向证明随本能力新两份 focused 入口交付：REST 证明独立两 nullable 字段被原 GET/新 Import 的 isNodeDraft 接受、值/大数/原 bytes 保持；component 证明 Import 返回 null 后真实 XrayPage→RelayPanel 立即 render，打开两 Copy 的 null source/target、Hostname 的 getDraft null、Templates 的源null和目标null四 selector。Templates 用原 inbound template 和 required 三引用的 outbound template 仅开启条件分支，核原空选/显式 no mapping/禁用条件；不调用 Copy/Relay mutation/hostname binding/template CRUD或instantiate。不得 stub 掉出错 consumer 只测投影 helper。Clients 已有 missing 呈现可在同次 null 只读检查中核，不另加旧矩阵。标准 strict typecheck 关闭共享 wire 的类型缺口；若出现本清单外的真实消费反证，交原 PM→SUP 修冻结/路径，不越权补文件或用类型断言绕过。
+
+基础 schema 使用原 xui-draft/v1/F03/F22，不新增协议/Core/Binding/Profile 限制矩阵。完整 typed 保存可暂不可 Compile。原 enabled Binding 指向文件中已不存在的 inbound 时由原 Compile 返回真实引用错误；禁自动 detach/复制身份/改 Enable 或先清空关联。PM16 当前完整 JSON/local delete 单元已有“配置删除不撤身份、无 zero-Binding gate、显式关系编辑、dangling Compile 失败”的同一行为，故本题没有新业务例外。
+
+## 冻结现 provider 调用、HTTP 与错误
+
+最小服务位置为 `internal/controller/backup/draft_import.go`：`NewDraftImportService(tx drafts.TxRunner, repository DraftImportRepository)`，`ImportNodeDraft(ctx context.Context, nodeID string, source drafts.Draft) (drafts.Draft, error)`。此完整签名同时是 C27-F06 的唯一候选 name/MD heading，不再保留 `ImportNodeDraft(nodeID, file)`。narrow repository 只需已有 `GetTx` 与 `SaveTx`；复用 templates 原 Save→SaveTx 的小 adapter，不依赖整个 Template service。
+
+一次原 WithTx 中：GetTx 精确目标→以目标 NodeID/Version+1 与 source.Document 构造完整 Draft→原 `NewReplaceService(adapter).ReplaceDraft` 一次→原 SaveTx 更新及读回→原事务 commit。外层失败返回零 Draft 与原 cause，成功只返回真实读回值。没有新的 SQL、decoder、事务框架、retry、初始化、缓存、Queue/Task 或 Compile/Push。
+
+唯一新 HTTP 为 **POST `/api/v1/nodes/{id}/draft/import`**；path 是唯一目标，禁止 query/空白目标。body 是所选 File 的原 JSON bytes，`Content-Type: application/json`，不包 multipart、payload envelope 或另存 Artifact。`recovery.NewDraftImportHandler` 是 C02-F01 的薄附属 adapter，BuildController 注入 `Services.DraftImporter`，沿原 C02-F02 `common.DecodeJSON`，包括原固定 1 MiB body 边界、单 JSON 值和原类型错误。无新增 MIME/扩展名业务校验、上传配置或认证/RBAC 层。
+
+成功为原 HTTP200/common `{ok:true,request_id,data}`、no-store；data 是完整实际保存六字段 NodeDraft。`ApiClient.importNodeDraft(nodeId:string,file:File,signal?:AbortSignal):Promise<Result<NodeDraft>>` 在原 draftRequest 上增加必要 File body/signal 接线：File/Blob 原 body 与原 JSON patch body 区分，响应仍 `response.text()`→lossless parse→isNodeDraft，且必须匹配所请求目标 node_id。不能复用 controllerUpload 的 `response.json()` 去损失 Draft 数字。Mock/unavailable adapter 对此新方法返回真实 unavailable。
+
+| 失败条件 | 现错误合同与写入事实 |
+|---|---|
+| path/query 或 JSON 语法/类型/空 body/超原 1 MiB/尾随值 | 原 INVALID_ARGUMENT 或 API_BAD_JSON 400；不调用导入 provider |
+| 既有目标、基础 schema 不符 | 原 F03 INVALID_ARGUMENT 400；可以读目标，但不 Save |
+| 缺 Draft | 原 NOT_FOUND 404/cause；不建行 |
+| 缺 service/dependency | 原 UNAVAILABLE 503 |
+| F21/F22/SQL/事务/context 错误 | 原 code/cause，未知沿 common500；失败不返回假 saved Draft |
+| 发送后断网/取消且提交结果未知 | 不声称 DB 回滚，不自动重发。保原 local，管理员沿原回读核目标实际版本 |
+
+新代码只记录必要 op/phase/opaque node ID/request_id，保原 errors.Is/As 因果链；不用 error.Error/body/Document/secret 作新日志或公共提示。原 common API 的安全 code/message/request_id 保持；handler 的 Handle 返回原错误，writer error 使用现 join 风格。
+
+## 冻结正常页面与本地编辑
+
+新 `DraftImport.tsx` 仅管理所选 File 和确认，confirmed import 放在原 DraftEditor action，复用 begin/finish/active、API/Node 递增 key 与 acceptView。选择文件无需 JS JSON parse 或第二份配置 state。
+
+1. 目标未读完、原 operation pending/Core busy 或来源无效时入口禁用。选择文件只留当前 File；显示目标 Node/文件名、整份中央及四组本地替换影响、现有 Client/Binding 仍保持及 Save≠Push。当前有本地编辑时明确提醒这些文本将被替换，确认前不 Save 本地内容。
+2. Cancel/换文件/关确认不发 POST、不改 view/texts/saved/validation/preview/diff。独立确认按钮才发当前目标和文件，沿原 pending 锁住冲突动作及 Node picker。
+3. parent operation 持有 AbortController，unmount/source/Node 变化走原 remount/active guard 并取消请求；晚成功/错误、忽略 Abort、A→B→A 都不能更新新工作区。文件不存在异步预解析链，不新增代际框架。
+4. 成功只把实际返回 Draft 接 `acceptView({...view,draft:savedDraft})`，保当前只读 node_clients，saved=true、四文本取实际持久结果，并递增原 formsEditKey 使所有旧 form preparation 失效。正常手动 GET 再核完整 DraftView。
+5. JSON/provider 失败保 view 与四 local 文本，显示原安全错误。begin 与原 Save 一样失效旧 validation/preview/diff；不能宣称失败保全部旧预览。没有假 saved、隐式 Save/Compile/Push 或后台重试。
+
+## 首段真实接缝结果与证明边界
+
+一次实际执行在 `.local/draft-json-import/provider/`：`main.go`、`source.json`、派前 `expected.json`、`command-r1.json`、build/run 原日志、`execution-r1.json`，以及新 `run1/controller.sqlite3`、before/saved/reopened/result/migrations。已有 `/home/capi/.local/go1.27.1/bin/go` 构建 exit0；唯一 probe execution exit0，F03 calls=1。输入/expected/source 运行后 SHA 与运行前记录一致，没有重跑/覆写原根或触及旧 DB/key。
+
+原 app.OpenControllerDB/RunControllerMigrations→F21 显式建立本题 fixture→F22 保存目标 v17→一次原 WithTx/GetTx/F03/SaveTx→commit→关闭、重开同 SQLite/GetTx。实得精确目标 `pm14-target-2239`、v18，源文件 v9007199254740993 与源 Node 没有变成目标；目标 CreatedAt=2025-01-02、原 nonempty applied marker 保持，UpdatedAt 是 writer 本次值。完整 decoded typed Document 相等；uint64 最大值18446744073709551615、int64/ProtocolConfig/raw patch 9007199254740993、present=true/explicit null 原值保持；新连接完整 Draft 相等，只有目标一行。
+
+fixture 的 `transport.network` 不是当前 carrier 的 `Kind`，被原 decoder 忽略为未配置 Kind；该原输入和结果保留，完整比较按 decoded typed Document，不把它当正常 Compile 输入。它进一步限定本次不是 authored-unknown-field/词法保真证明。未来正常材料使用实际 Go-cased carrier，并在独立流程核 Compile。
+
+本次没有 Import service/HTTP/REST/UI、Controller 进程或浏览器运行，也没有证明 Node 存在/部署/运行、全部独立表保全或错误矩阵。新 SQLite 的 applied 字符串是保存保全 fixture，不代表真实节点已应用。Draft provider 不需要 SecretCodec；没有创建/读取旧 key。不能将本接缝/首冻结作为 delivered/accepted。
+
+## 本段精确允许路径（SUP3957已授）
+
+| 执行者与精确路径 | 最小修改/责任 |
+|---|---|
+| Worker：`internal/controller/backup/draft_import.go` | 原task已冻结caller/薄HTTP/同库装配/唯一路由及相关有界真实tests；不改F03/F21/F22 |
+| Worker：`internal/controller/backup/draft_import_test.go` | 原task已冻结caller/薄HTTP/同库装配/唯一路由及相关有界真实tests；不改F03/F21/F22 |
+| Worker：`internal/controller/httpapi/recovery/draft_import.go` | 原task已冻结caller/薄HTTP/同库装配/唯一路由及相关有界真实tests；不改F03/F21/F22 |
+| Worker：`internal/controller/httpapi/recovery/draft_import_test.go` | 原task已冻结caller/薄HTTP/同库装配/唯一路由及相关有界真实tests；不改F03/F21/F22 |
+| Worker：`internal/controller/app/controller.go` | 原task已冻结caller/薄HTTP/同库装配/唯一路由及相关有界真实tests；不改F03/F21/F22 |
+| Worker：`internal/controller/app/draft_import_integration_test.go` | 原task已冻结caller/薄HTTP/同库装配/唯一路由及相关有界真实tests；不改F03/F21/F22 |
+| Worker：`internal/controller/httpapi/router.go` | 原task已冻结caller/薄HTTP/同库装配/唯一路由及相关有界真实tests；不改F03/F21/F22 |
+| Worker：`internal/controller/httpapi/router_test.go` | 原task已冻结caller/薄HTTP/同库装配/唯一路由及相关有界真实tests；不改F03/F21/F22 |
+| Worker：`web/src/api/ApiClient.ts` | 原task已冻结API/File/lossless/wire与Xray确认/source/local/forms或两Copy只读nullable适配 |
+| Worker：`web/src/api/types.ts` | 原task已冻结API/File/lossless/wire与Xray确认/source/local/forms或两Copy只读nullable适配 |
+| Worker：`web/src/api/restApiClient.ts` | 原task已冻结API/File/lossless/wire与Xray确认/source/local/forms或两Copy只读nullable适配 |
+| Worker：`web/src/api/unavailableApiClient.ts` | 原task已冻结API/File/lossless/wire与Xray确认/source/local/forms或两Copy只读nullable适配 |
+| Worker：`web/src/api/mockApiClient.ts` | 原task已冻结API/File/lossless/wire与Xray确认/source/local/forms或两Copy只读nullable适配 |
+| Worker：`web/src/pages/XrayPage.tsx` | 原task已冻结API/File/lossless/wire与Xray确认/source/local/forms或两Copy只读nullable适配 |
+| Worker：`web/src/features/xray/DraftImport.tsx` | 原task已冻结API/File/lossless/wire与Xray确认/source/local/forms或两Copy只读nullable适配 |
+| Worker：`web/src/features/xray/CrossNodeInboundCopyEditor.tsx` | 原task已冻结API/File/lossless/wire与Xray确认/source/local/forms或两Copy只读nullable适配 |
+| Worker：`web/src/features/xray/CrossNodeOutboundCopyEditor.tsx` | 原task已冻结API/File/lossless/wire与Xray确认/source/local/forms或两Copy只读nullable适配 |
+| Worker：`web/src/features/relay/RelayPanel.tsx` | 仅109只读sources/filter接受null；原link/Task/mutation/deploy不改 |
+| Worker：`web/src/features/certificates/HostnameBindingEditor.tsx` | 只读同一入站集合find/filter，保原ready/append/确认条件；不改绑定/签发 |
+| Worker：`web/src/pages/TemplatesPage.tsx` | 只读目标四selector/索引，保源可选链及显式选择/重置/required；不改CRUD/instantiate |
+| Worker：`web/tests/DraftImport.rest.test.mjs` | 两个新focused入口，含原取消/ABA/forms及真实nullable consumer呈现/条件选择；不跑旧accepted矩阵 |
+| Worker：`web/tests/DraftImport.component.test.mjs` | 两个新focused入口，含原取消/ABA/forms及真实nullable consumer呈现/条件选择；不跑旧accepted矩阵 |
+| Worker：`docs/pm/PM14/workers/draft-json-import-materials/README.md` | 完整最小正常embedded Controller/browser可运行材料；public input/expected仅W自己的无secret例子，运行私料放自己的.local |
+| Worker：`docs/pm/PM14/workers/draft-json-import-materials/setup.go` | 完整最小正常embedded Controller/browser可运行材料；public input/expected仅W自己的无secret例子，运行私料放自己的.local |
+| Worker：`docs/pm/PM14/workers/draft-json-import-materials/run.mjs` | 完整最小正常embedded Controller/browser可运行材料；public input/expected仅W自己的无secret例子，运行私料放自己的.local |
+| Worker：`docs/pm/PM14/workers/draft-json-import-materials/input.json` | 完整最小正常embedded Controller/browser可运行材料；public input/expected仅W自己的无secret例子，运行私料放自己的.local |
+| Worker：`docs/pm/PM14/workers/draft-json-import-materials/expected.json` | 完整最小正常embedded Controller/browser可运行材料；public input/expected仅W自己的无secret例子，运行私料放自己的.local |
+| Worker：自己的assigned `.local/draft-json-import/`、标准ignored `web/dist/`、`internal/controller/app/spa/dist/`（保tracked markers）、`web/xpanel-controller`，及本Task唯一“Worker交付”小节 | 原始运行根/DB/key/input/expected/logs保全、标准build；只写交付小节，不改PM合同/领域/current |
+| PM：`docs/pm/PM14/README.md`、`docs/pm/PM14/REFERENCE_NOTES.md`、本Task、自己的 `.local/draft-json-import/`、`docs/pm/PM17/README.md`、`docs/pm/PM16/WEB.md` | PM14本题；PM17仅replacement handoff；PM16仅本题typed workspace；PM私有期望/DB/key独立保全 |
+| PM：`docs/catalog/active_function_ownership.csv`、`docs/catalog/FUNCTION_CONTRACTS.md`、`docs/catalog/active_call_edges.csv`、`docs/catalog/API_COMMANDS.md`、`docs/core/STATUS.md`、`docs/core/ARCHITECTURE.md` | 仅下表8行字段/4边/API唯一POST和本JSON/单一保存路径；真实产品未证不预写已交，不写#1403 |
+
+本表已由SUP3957逐路径明确授本有限段，仍按执行者单写。相比3950仅补上表三个真实 nullable 消费文件，证明放入原两个新 focused 候选入口；Clients和已有文本 reader无需产品修改。TemplatesPage原C29-F09、HostnameBindingEditor原C29-F12路径已在catalog登记，Relay等原领域provider/调用边不变；这些组件读取保存结果，不直接调用F06，不新增它们→F06的虚假边。无需改 F03/F21/F22 源码、schema/migration、主程序、构建脚本、任何旧 accepted task/私料或远端。本seed发布时Worker尚未创建；PM派前独立封存已完成，唯一Issue/Role/cwd与原创建request/result入口在下节。永久 C27/PM14、C10/F21/F22/PM17、C00/C02/F02/PM00、C29/PM16 ownership 保持。
+
+### 精确 catalog/镜像字段
+
+SUP3957只授以下8个Function rows的必要字段并同步FUNCTION_CONTRACTS同文项；来源filename/实际测试名以唯一产品结果为准，规划不写成已实现：
+
+| 行 | 候选 CSV 字段及改变 |
+|---|---|
+| C27-F06 | name/input/output采用下表完整同文值；responsibility/calls/called_by_or_actor/debug_event/test/paths/active_owned_paths/active_worker_task/state_contract：明确完整目标替换、F02/F21/F03、File HTTP/UI/错误和实际证明路径 |
+| C10-F03 | state_contract/active_worker_task：原 planned C27 consumer 更新为本次实际 supplied-tx consumer 并引用任务；原 input/output/calls/provider 代码保持 |
+| C01-F21 | called_by_or_actor/state_contract/active_worker_task：追加 C27-F06 GetTx reader，注明不初始化 |
+| C01-F22 | state_contract/active_worker_task：F03 经 adapter 用原 SaveTx，原 F03→F22 provider 与 UPDATE 权威保持 |
+| C01-F02 | called_by_or_actor/state_contract/active_worker_task：本题一次原 WithTx；保事务 owner/行为 |
+| C00-F04 | input/output/state_contract/debug_event/test/paths/active_owned_paths/active_worker_task：同 DB 注入 DraftImporter，构造不执行导入；仅追加本题实际装配及测试路径 |
+| C02-F01 | input/output/state_contract/debug_event/test/paths/active_owned_paths/active_worker_task：唯一 POST/raw JSON/common200及 route_count105；仅追加本题路由路径，不改 C02-F54 DD |
+| C29-F04 | input/output/calls/state_contract/debug_event/test/paths/active_owned_paths/active_worker_task：原工作区确认/保存/回读、source/local/forms隔离与 null wire适配 |
+
+C27-F06 的 CSV 字段与 `FUNCTION_CONTRACTS.md` 同文项使用以下值；ctx/目标/source为 service 输入，File→typed 解码只属于既定 HTTP adapter，不能留两个签名：
+
+| CSV 字段 / MD 同文项 | 完整候选值 |
+|---|---|
+| name / `## C27-F06` heading | `ImportNodeDraft(ctx context.Context, nodeID string, source drafts.Draft) (drafts.Draft, error)` |
+| input / Input | `ctx context.Context；nodeID string（唯一明确目标path）；source drafts.Draft（File原JSON bytes经现HTTP typed DecodeJSON，仅Document为替换内容，源metadata不作目标身份/版本/时间/applied依据）` |
+| output / Output | `drafts.Draft, error：原同库事务成功后返回目标完整六字段实际保存Draft（目标当前Version+1、原CreatedAt/LastApplied、本次UpdatedAt、完整typed Document）；失败零Draft并保原code/cause，不隐式初始化/Compile/Push` |
+
+`active_call_edges.csv` 新增4条：C27-F06→C01-F02（PM14→PM00）、C27-F06→C01-F21（PM14→PM17）、C02-F01→C27-F06（PM00→PM14）、C29-F04→C27-F06（PM16→PM14）；各 caller/callee_function,module,pm 与 active_caller_pm/active_callee_pm 同永久 owner，cross_module=True、cross_pm/active_cross_pm=true。保原 C27-F06→C10-F03→C01-F22，不添加绕过 F03 的 business Save。C00 仅构造注入，不为构造添加运行边。旧导出边/成果保持。
+
+API_COMMANDS 仅新增 POST 表行和本题完整行为/错误单元；ARCH 单一保存生成路径只增本入口；STATUS 原 Draft导入未交表述仅在真实产品已证后精确关闭 JSON 部分，YAML/其它格式与 mask 仍分开。535 Functions、ID/kind/points/pm/ownership、模块划分及 Reference pin 不改。首冻结不作 current 已交声明。
+
+## 最小实现交付与 PM 独立验收安排
+
+Worker 交付必要源码、Reference 实读/复用位置、focused test/typecheck/正常 build 原 argv/exit、完整 runnable 材料和原成功失败/fixture/DB/key所在私料入口。材料需从标准 `web/build-production.sh` 的真实嵌入 SPA/`cmd/xpanel-controller` 跑本能力，目标是当前已保存 Node，披露自己的 fixture 初始化和不可连 SSH 准备；不以 mock/component/helper seam 或 exit0 代产品流程。
+
+新 backend tests 只测本 caller/HTTP/实际装配；原 `TestBuildRouter` 的 route-count assertion 必须过。Web 两个新 focused mjs 入口按当前 Vite/React-test-renderer 模式运行；原 typecheck 与生产 build 为相关必需检查。不跑全仓、旧 exporter、mask/Core网络/VM或全部旧 accepted 矩阵。
+
+PM 必须在派 Worker 前于自己的新材料中准备并封存**不同于 provider 与 Worker 的 literal 输入和完整 typed 期望**，不得读 Worker 期望或旧 accepted 私料作 oracle。候选独立输入用自己的 target/source/other Node、不同元数据/大数/顺序、原 target Version 超 JS safe integer、已有独立 Client/Binding/A/B/历史 marker；固定期望是 target-current+1、source Document 持久语义与目标 metadata，不能从实际输出回填或让 runner 自动制造。本PM先根据现typed/Compiler/持久provider复核独立fixture最小可Compile依据后派工，不运行旧provider或accepted矩阵。
+
+一个有界正常 proof run 至少包含：
+
+1. 新自有 DB/key、标准生产 binary 和 browser；正常 Node→Draft GET、原四组 local 编辑（包括非法未保存文本）；选独立完整 JSON、Cancel 验零 POST/零 DB/local保持，再确认实际 POST 原 file bytes→actual saved NodeDraft→页面四组实际回读。完整 typed 值/数值 token/metadata、其它 Draft/Client/Binding/A-B/history/applied 按封存期望与 before 核。
+2. 保同 DB/key，正常停旧 Controller并核退出，起新 PID、新 browser profile；不另 Save，正常 GET/四实际文本再次读取导入结果与版本，完成 original form/text编辑→Save→完整现有14字段 Compile（含原service_identities/relay_outbounds）。保存允许尚不可 Compile：可在同预定流程记录一个真实 dangling/未配置失败，再原编辑明确修正，禁止偷偷改 oracle或把失败当成功。
+3. 第二份预定不同 literal 文件覆盖 typed null 列表及 RawPatch present/null/值，确认保存、原 GET/四文本保持 null，真实 Xray立即Relay呈现与原两Copy source/target、Certificates已保存TLS目标读取、Templates已保存源/目标选择不异常；仅本题GET/打开选择，不执行 Copy、Relay写/部署、证书绑定/签发或模板写/实例化。条件selector的完整null分支用上表focused component证据补齐，不复建这些旧业务产品矩阵。原文本明确编辑列表/Save/Compile仍沿正常链。这个必要新输入补共享wire范围，不唤醒或重验旧 accepted。
+
+component/fetch 材料只证取消/晚结果/ABA/忽略 Abort/现表单 preparation失效，不能替代以上正常产品链。PM亲验报告分开列正常 UI/同DB新进程、完整值与状态保全、错误与组件 seams；任何失败保原根/输入/期望/命令/日志，按原 PM→SUP 的真实增长触发停止裁决，不无界增加证明/返修。单次允许范围/原材料失败与未验点不可改名抹平。未来 PR 由 integrating PM 审查、独立判断、必要返修/merge和域/current收口，完整目标到那时才可 delivered。
+
+## 可运行材料最小接口
+
+W的setup.go/run.mjs必须能读调用者给的外部input/expected、原primary/null文件、编辑文本和新独立运行根；不得在runner生成或回填expected，不读取PM私料开发。公开例子用W自己的literal，只定义相同材料接口供PM复用。fixture input JSON包括target/other Node实体、credential、initial_target/initial_other/primary/nullable六字段typed Draft、clients/bindings、a_marker/b_marker/revision_id/edit_tag；Node/Client/Binding字段沿现Go实体大小写。setup使用新DB/key与现migrations/repositories，披露固定时间/applied/历史/独立账本与A counter的fixture准备；A用本地独立traffic_counters fixture不启动Node/Agent/Core，不称真实采集或节点运行证明。
+
+expected文件是派前独立literal：documents(initial_target/initial_other/imported/edited/nullable/restored)完整typed Document；versions为各次明确保存的精确int64；metadata为明确目标/原CreatedAt/LastApplied及实际writer UpdatedAt规则；compile列当前14字段和本次源/身份/映射/支持Core预期；cancel与独立表/otherDraft/A fixture保持规则。调用入口只读其原bytes。PM自己的第一份准备稿发现UI direct与非法/缺失VLESS payload，未派W/运行产品；旧根封存不改，新正确literal按freedom与每个VLESS decryption/flow写定，最小Compile依据是当前源码，不是复跑产品或从输出造期望。无须W读PM旧/新期望值；普通接口接线方法由W自主选择并写README原argv。
+
+## 本次有界续任依据与下一接续点
+
+3955修正完整首冻结已审，SUP3957明确让原PM有界续任到首完整集成及一次独立正常proof首结果。连续性收益仍是刚核Templates源可选链/目标四selector与索引、两Copy源缺项/target required条件、Xray立即Relay和Hostname现呈现链，这些共同决定唯一W最小路径和真实定向断言；现在交接会重复这项必要消费判断。核心service/HTTP/独立状态合同和原一次provider/Reference不重新调查或执行。
+
+可靠性依据：新明确三区间/产品与共享精确权限、单writer、稳定parent与原唯一分支对齐；原3951/3954/归档已完成且不重做，未把静态单元或W checkpoint称产品验收。PM先封存自己不同literal完整期望，才创建正式独立持久W；模型PM Sol/max、W默认Sol/high，原HEAD是产品基线，任务seed/集成commit在同分支按实际记录。当前尚未派W/写产品/准备既有私料的运行，普通依赖定位只取当前源码/自己的新环境，不展开旧私料。
+
+失效点是首独立正常run首passed/needs-fix结果，或新停令/业务删除取舍、原PM/W/owner单写冲突、与mask实质重复、清单外反证/新增路径、unknown/明显返修或材料负担增长、上下文可靠性下降。到点当次能力checkpoint交SUP，区分W证明/PM亲验/源码与原材料、完整值/状态/未验和剩余责任，给具体有限续任或唯一同任务交回建议；不自动第二修正run、换W、merge、远端或第二能力。不因目标未完、W还在运行或普通ack而扩大区间。
+
+## 唯一Worker分配与交付
+
+唯一Worker任务Issue已建 [#2240](https://github.com/wcyws/xui/issues/2240)，Role `W14-2240` 直属PM14-2239；assigned `/work/xui/.worktrees/w14-draft-json-import-2240`，由PM在原分支发布完整本Task种子后detached到该实际commit。PM自己的不同literal/完整typed期望与最小Compile来源已派前封存，最初准备稿保全；不把类型展开称产品运行。原生request/result与首非空input/三区间/模型权限/持久列表核验入口为PM assigned `.local/draft-json-import/pm3957/worker2240-{request,result,verification}.json`，本seed发布时尚未create，不虚构thread/turn/HEAD；实际元数据沿上述原结果/verification与Issue取得，精确seed由原Issue与创建prompt公布。W只改上表产品/材料与自己的.local、标准ignored产物，以及下方唯一“Worker交付”小节；Task合同/PM领域及共享文档仅PM写。W不建branch/PR/helper，完成后正常delivered/final，PM独立处理证据，accepted不是自动结果。
+
+### Worker交付
+
+尚未开始。唯一W交付时在此记录实际提交、Reference源码采用、测试/typecheck/build及完整可运行材料/原成功失败与未验边界；不改其他Task小节，不带PM私料，不把本段自身运行当PM独立proof。
