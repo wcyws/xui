@@ -6,6 +6,8 @@ The one chain uses a new full-schema SQLite DB and persistent key with a legitim
 
 `input.json` uses `node_id`, `node_alias`, `initial_draft_version` (decimal string), `initial_created_at`, `initial_updated_at`, `initial_last_applied_revision`, complete `document`, four string `unsaved_texts`, and `unsaved_form={inbound_id,tag}`. `expected.json` requires exactly `node_id`, `expected_saved_version` (decimal string), `created_at`, `initial_updated_at`, `last_applied_revision`, complete typed `document`, `unsaved_texts`, `unsaved_form`, and `rules`. Metadata is UTC RFC3339Nano. The fixture applied marker is an opaque saved value and does not claim application.
 
+`rules` is a JSON object whose values may include structured JSON values; it does not require all values to be strings.
+
 The complete static Document contains default/null/empty/inactive/nested arms, embedded outbound fields, custom XHTTP number/string ranges, WireGuard base64, int64/uint64, raw integers beyond 64 bits, long decimals and exponents beyond float64, quoted-looking strings, and repeated ordered elements. The verifier compares all six fields and the full tree using Python int/Decimal. ruamel pure YAML1.2 compose preserves scalar text and never constructs float values. The existing earlier JSON decoder/omitempty/default behavior remains the baseline; export does not recover unknown authored fields or earlier `TCPFastOpen any` rounding.
 
 Build from the assigned repository as capi (use an installed Go version satisfying current dependencies, without changing the module's Go directive):

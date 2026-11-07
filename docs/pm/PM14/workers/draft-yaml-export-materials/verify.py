@@ -77,7 +77,7 @@ def main():
     same(inp['unsaved_texts'], expected['unsaved_texts'])
     same(inp['unsaved_form'], expected['unsaved_form'])
     assert set(inp['unsaved_texts']) == {'inbounds', 'outbounds', 'core', 'raw_patch'}
-    assert all(isinstance(v, str) for v in expected['rules'].values())
+    assert isinstance(expected['rules'], dict)
     setup, saved = read_json(root / 'database-setup.json'), read_json(root / 'database-saved.json')
     initial, persisted = row(setup, expected['node_id']), row(saved, expected['node_id'])
     assert persisted['draft_version'] == int(expected['expected_saved_version'])
