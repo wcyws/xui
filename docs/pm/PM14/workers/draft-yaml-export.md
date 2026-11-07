@@ -224,6 +224,16 @@ Focused与本人production embedded build通过：原三Go包`-run DraftExport`�
 
 材料实际commit **`fdd65799a9ddfec6b4192e1d9e0a71ffa50ae4bc`**：仅将 `assert all(isinstance(v, str) for v in expected['rules'].values())` 改为 `assert isinstance(expected['rules'], dict)`，README最小一句明示JSON规则对象可含结构值；无产品改动。`python3 -c`读取verify.py并`compile(..., 'exec')`的syntax检查exit0，不import或执行main、不生成pycache；原public input/expected/seal/DB-key/normal根/verification/result及成功失败原件未改。原一次public正常PASS仅引用原版证据，本次未重跑setup/Controller/browser/独立verify或第二normal，未读PM私有值；修正交付仍不冒PM accepted。
 
+### 同材料 setup 原日志保全有限补充
+
+直属PM `pm2243-w2244-setup-log-preserve`（handled4004）明确追加唯一材料路径run.mjs；原rules修正已提交，原顺序为材料 **`fdd65799a9ddfec6b4192e1d9e0a71ffa50ae4bc`** → Task记录 **`74d71eaeb655eac1c4a04160c9d2aa4640321338`** → 本次日志材料 **`7da2dd249bb9a1898b584e25a44d3229dc49a4aa`**。4003摘要中的Task commit占位文字更正为上述实际74d71eae；原消息保留。
+
+当前scope仅verify.py的rules根object兼容、run.mjs初始setup两原log名称、材料README及本Worker交付子节；end仍为最小源码/syntax/实际commit与原件限制交清后自然结束，PM集成继续本人首次normal；其它路径、产品语义/删除/owner冲突、第二normal、材料增长或原对象/上下文不可靠即交PM，不自扩。上下文恢复后已实核原Role/thread/Sol-high、capi自有HOME/CODEX_HOME、clean detached74d71eae和完整材料/source。续任收益是保持刚交rules材料/原首次public证据，只完成同一runner真实log覆写的两名称修正；可靠依据为原两commit、精确source差异、原commands的fixture/snapshot两条setup exit0及原stdout等于database-setup的hash。到此最小修正交清即失效，下一接续点仅为PM集成/独立首次亲验。
+
+本次run.mjs仅将初始fixture setup stdout/stderr改写到固定 `setup-fixture.stdout.txt` / `setup-fixture.stderr.txt`；snapshot的 `setup.stdout.txt` / `setup.stderr.txt`、commands标签/argv/exit与流程均保持。README最小说明新名称及原件限制。`node --check run.mjs`、Python `compile`（不import/main）和`git diff --check`均exit0；未运行setup/Controller/browser/verify主流程，未新增normal。本次与rules修正仅有source/syntax证明，原public一次PASS仍仅引用原版。
+
+准确限制：原 `.local/draft-yaml-export/public-normal-01/` 初始fixture setup stdout/stderr已被后续snapshot('setup')覆写，原初始setup stdout不能重造/恢复。现存原log、commands、verification/result/raw/DB-key/seals/input/expected及所有失败成功原件原址保持，未修补原proof或重跑。新回执 `.local/draft-yaml-export/setup-log-preserve/receipt.json` 保留精确命令/exit、原件hash/mtime、source检查与三区间；不读PM私有值、不冒PM accepted，交回唯一PM完成后续原setup日志分开保存的亲验。
+
 ## 保全
 
 #2239/#2237/#2235与全部旧accepted复用，旧PM/W不唤醒。#2232/mask暂停禁恢复/重试/换名/seam.py/规避；本题格式转换不执行mask/Core能力。全部旧树refs/DB-key/input-expected/seal/成功失败/消息原址保持，custody不授回收。VM22/23 writer=null不等于idle，NAS与既有宿主保护/正常Agent/Core保持，本段零远端操作。shared/local main占用与旧2237 remote缺席差异不动。关键业务或删除业务代码沿PM→SUP→用户具体说明作用/原因/影响；普通技术按已核Reference自主执行。
