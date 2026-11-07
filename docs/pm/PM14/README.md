@@ -7,7 +7,7 @@
 
 ## 当前独立能力 #2243：正常 Xray 下载已保存 Draft YAML
 
-本能力在正常Xray下载中央已保存完整Draft YAML；原JSON默认下载/导入、四未保存文本和未提交Basic form保持，下载零持久业务写。实现沿原F05一次完整JSON→标准JSON Token/UseNumber→固定yaml.v3 v3.0.1完整Node（string/key引用、number字面值）→原GET bytes/REST原Blob→同组件两按钮；YAML导入、Core客户端配置、Compile/Push不在本题。
+本能力在正常Xray下载中央已保存完整Draft YAML；原JSON默认下载/导入、四未保存文本和未提交Basic form保持，下载零持久业务写。实现沿原F05一次完整JSON→标准JSON Token/UseNumber→固定yaml.v3 v3.0.1完整Node（string/key引用、number字面值，同解码Mapping键取最后完整值/保首次位置，Sequence不去重）→原GET bytes/REST原Blob→同组件两按钮；YAML导入、Core客户端配置、Compile/Push不在本题。
 
 原W/public和PM首次派前不同输入各一次旧正常PASS及原件保留，仅对原输入/原版本成立。首正式审查唯一P1为JSON当YAML解析不兼容合法strings；原W首字符串修正/三回归与三Go包focused已交并首集成，PM前置新public完整typed预期后的一批修前三例失败、一批修后独立SQLite/F05/ruamel语义均通过，原JSONbytes不变，每批5schema/3table全状态只读与6/6单读有据。首修正checkpoint当时未有新head正常证明；完整合同、Reference、原错误/summary断言失败、源码/实际结果与未验取 [唯一Task](workers/draft-yaml-export.md)。
 
@@ -15,7 +15,9 @@
 
 唯一 [W14-2244 / #2244](https://github.com/wcyws/xui/issues/2244) 仍delivered未accepted，原native自然结束；其原public初始setup日志覆写缺口及两材料修正/成功失败原件保持，PM首次旧normal核新原日志分开保存的事实保留。PM私有input/expected/DB/key/oracle与脚本由PM保管，仅公开hash/时间/规则/控制结果。
 
-当前交原 [PR #2245](https://github.com/wcyws/xui/pull/2245) 的首normal2完整结果checkpoint；最后可审head只有四current文档更新，21产品/材料blob与实际build/run5298相同，精确版本取原Task/Issue。由稳定SUP实际决定同能力下一有限正式审查/收口或唯一接续；原integrating PM14-2243/#2243/tracking #1081保持。当前三区间/证据限制及续任三依据取 [Task](workers/draft-yaml-export.md#当前本任工作区间4026明确授权5298产品一次normal2)。normal3/产品材料返修/正式复审/W或产品accept/merge未授。535/permanent owner/原调用边、JSON accepted、#2232/mask及全部旧树refs/成功失败私料保持，零SSH/VM/NAS/helper。
+当前原 [PR #2245](https://github.com/wcyws/xui/pull/2245) 形成首P2 repaired fixed-head checkpoint：原HTTP import封存同一个master后，两新public案例的一次before均有成功API bytes但普通/独立consumer拒重复；原W仅Mapping首修正、两真实回归/三Go包exit0交回并首集成。PM仅一次同master after，普通consumer可消费、完整六字段/Document/int/Decimal/数值词法差异0，JSON441/699 bytes与before不变，YAML479/778 bytes；每批4/4单读、query_only1/changes0→0及实际5schema/3table全窗口/DBbytes保持。完整原件与准确版本取 [唯一Task](workers/draft-yaml-export.md) 和原Issue。
+
+当前只交首修正focused与固定head；原normal2仍只原输入5298，不标成新Go head正常PASS。七doc题内current/算法与C27-F05.state_contract精确一句镜像保持535/permanent owner/原边及531非目标。稳定SUP收到checkpoint后实际落实下一有限正式审查/收口或原链修正；原PM/W/#2243/#2244/#1081保持，W未accepted。normal3、二修、产品/Waccept/merge、新Reviewer管理不授，JSON accepted、#2232/mask及全部旧原件/私料保持，零SSH/VM/NAS/helper。
 
 ## 已接受独立能力 #2239：正常 Xray 导入 Draft JSON
 

@@ -36,9 +36,9 @@ ghodss rich七处反证包括 `0.31415926535897932384626433832795028841971693993
 
 本次只证最不确定转换与原SQLite接口（Draft migrations/journal_mode=delete），未证新HTTP/REST/UI/正常WAL全root/保编辑/同DB-key新PID-profile。Task下一段材料直接复用已核公开原JSON export的完整准备/Save→原download/四文本/实际原HTTP字节与公开 accepted JSON import材料的namespace/process/ports/CDP/只读全schema-table-row-BLOB单元；不复用旧私有fixture、导入/Compile/mask链或旧正常现场。Future normal材料新增独立YAML比较、真实未提交Basic tag和JSON/YAML两个原附件，PM派前不同输入封存后独立亲验。本首接口不冒整能力已交。 3994已交稳定SUP并经完整核验获同任务有限实现/一次正常结果授权；本段固定选型/来源/七处反证不重跑或共享升级，真实产品适配和正常材料由唯一新W交付，PM派前不同私有输入封存后首集成独验。首次正常产品结果已由本人派前不同输入完成，见下方当前结果；此句前段为首接口的准确限制，不由接口pass推出产品通过。
 
-### 当前产品适配、首P1 focused与normal2边界
+### 当前产品适配、P1/P2 focused与normal2边界
 
-固定yaml.v3 v3.0.1 direct require及原go.sum保持。原F05一次同库完整JSON后，实际新draftYAMLJSONNode用stdlib Token/UseNumber消费完整pair/list，解码string/key后明确!!str/DoubleQuotedStyle，number仅Number.String沿scalar.Value和原Tag适配，bool/null明确定型；DocumentNode由原Encoder emit。原F05/provider/HTTP/REST Blob/两按钮保持，原typed decoder unknown/omitempty/any-float固有限制未修，新增入口不缩合法string范围。
+固定yaml.v3 v3.0.1 direct require及原go.sum保持。原F05一次同库完整JSON后，实际新draftYAMLJSONNode用stdlib Token/UseNumber消费完整pair/list，解码string/key后明确!!str/DoubleQuotedStyle，number仅Number.String沿scalar.Value和原Tag适配，bool/null明确定型；P2只在现draftYAMLNode Mapping按decoded key.Value保首次键位置、后项替换整个value节点，Sequence不去重；DocumentNode由原Encoder emit。原F05/provider/HTTP/REST Blob/两按钮保持，原typed decoder unknown/omitempty/any-float固有限制未修，新增入口不缩合法string范围。
 
 首Reviewer P1来源为RawMessage/Marshal/appendCompact保slash/pair escape、typed/raw literalNEL，而YAML input scanner缺slash分支/拒surrogate codepoint/把NEL认作换行。完整Go1.27.1 Token/UseNumber/convertNumber/unquoteBytes和固定Node/marshalDoc/node/quoted emitter直接来源已核，fixed/fresh stable完整flow scalar同文；当前实际模块文件与固定Reference完全同文，不因P1升级。公开原source-unit/hash索引在`.local/draft-yaml-export/p1-review-proposal/`，当前实际来源和W源码/preseal在`p1-repair-01/`。
 
@@ -52,7 +52,15 @@ PM15:56:11Z先成文新public三literal/完整六字段-EmptyDocument typed expe
 
 真实63schema/28表/31行/1BLOB全快照及4个下载窗口DB/WAL/SHM/key/config只读bytes/stat均保持，只有一次Save变原三列。setup/Save WAL/关闭checkpoint与只读重开空WAL/SHM的物理变化、setup期一次非稳定WAL读取均原址保留并与下载窗口分开说明。四主PID exit0/不存在、初末0listener、同fresh only-lo namespace/host保持有据；既存sshd ns-link权限读取缺口通过定向只读net/dev确认在测试隔离外，未用root读/SSH。附加prebuild检查误把venv解析为系统Python的首失败与旧生成物额外副本未执行事实保留，正确venv0.19.1已核，实际productionbuild仍仅一次成功；未重跑旧tests或normal。
 
-公开版本/hash/时点/规则/控制结果取PM自有`normal2-interval/`及原Task/Issue，504件新私有原件seal由原PM独自保管，值/DB/key/oracle脚本不交SUP/W/Reviewer。附加原件分析import原verify.py产生材料目录中一个未跟踪Python bytecode缓存，生成位置未事前重定向到自有忽略根；首clean-tree推送前检查失败（未push）、原cache/副本与首失败保留、不提交、不清理，六材料源和产品blob不变，准确限制交SUP，不冒whole tree clean。实际fixed5298正常PASS仅对本次新输入成立，最后可审head仅四current文档同产品blob；normal3、产品材料返修、正式复审/W或产品accept/merge仍须SUP明确下一有限区间，当前只交首完整结果checkpoint。
+公开版本/hash/时点/规则/控制结果取PM自有`normal2-interval/`及原Task/Issue，504件新私有原件seal由原PM独自保管，值/DB/key/oracle脚本不交SUP/W/Reviewer。附加原件分析import原verify.py产生材料目录中一个未跟踪Python bytecode缓存，生成位置未事前重定向到自有忽略根；首clean-tree推送前检查失败（未push）、原cache/副本与首失败保留、不提交、不清理，六材料源和产品blob不变，准确限制交SUP，不冒whole tree clean。实际fixed5298正常PASS仅对该次新输入成立，normal2交回当时最后可审head仅四current文档同产品blob；P2当前取下方首修正focused，不改标其为repaired Go head正常PASS。normal3、二修、产品/Waccept与merge仍未授。
+
+### 首P2：重复成员的现有JSON消费与一次focused
+
+原HTTP DraftImportHandler/common.DecodeJSON→Import/Replace/SaveTx/Get/F05确实保留RawMessage重复成员；实际`drafts/preview.go`的decodeRawPatch使用Decoder.UseNumber→Decode(any)，Go1.27.1 decode.go/objectInterface对相同解码string key赋最后完整value。故最短适配仅现Mapping局部value-slot索引，保首次key位置、整值替换而非RFC7396合并，不排序/casefold/Unicode归一；null/presence/数组重复与number.String、原quoted string/Tag/encoder保持。固定yaml.v3默认mapping uniqueKeys与独立pure-compose值检查是本题可消费依据，不泛称所有JSON/YAML parser策略相同，不改原导入/F05或限制raw范围；原source-only Reviewer方向经本次before才成为实际反证。
+
+4040两新public File及完整manual预期先行成文，原HTTP import各一次后封存同一个关闭master（20:50:41.067514Z，24件hash，DB63a678d1…）。fixed12c同产品一次before API成功JSON441/699、YAML492/873 bytes，但普通consumer报k及k/obj/nullable重复、独立唯一键值检查拒绝。原W only-Mapping16行/两HTTP import-SQL-F05回归与唯一三包focused exit0首交回，PMff-only集成其34c796cb；同一未改driver用actual API构建后一次after（21:05:56.775–21:05:56.790Z），普通consumer无duplicate error，pure ruamel0.19.1 YAML1.2 compose→int/Decimal对完整six fields/Document/manual最后整值差异0，2/7赢得number lexeme原文及number-string type保持。JSON与before/master逐byte相同、YAML479/778；每批4/4单读、query_only1/changes0→0，实际5schema/3table/2drafts0revisions3migrations/0BLOB每call全状态与DBbytes/hash相同。setup和基准读取计数另列，普通Go解码数值不用作精度oracle，before失败的partial scalar计数不冒完整YAML值比较。
+
+原source与完整两个public literals取`p2-duplicate-proposal-4037/`的4040索引，实际新source-preseal/首W提交/命令stdout-stderr-exit/单master前置/两batch及完整语义与零写原件取PM自有`p2-repair-01/`与Task；原W公开提交原件保其assigned新local。原P1/rich/null/absence/cause/count回归在这唯一三包内保留，不重复旧probe/normal。非重复Node/Style/Tag/encoder、Sequence及HTTP/REST/Blob/UI/source未变，故本有限首小改未要求normal3；旧normal2只属5298/原输入，其211token/63schema28表/20ms无SQLcounter/slashpair0-NEL28/private504及旧setup缺口/辅助失败/越根cache/所有原件保持。七doc仅题内单元、catalog仅C27-F05.state_contract一句镜像，当前首P2 checkpoint交稳定SUP实际落实下一有限判断/收口，W和产品未accepted、未merge，两个accepted Reviewer不重启。
 
 ## #2239 正常 Xray 导入 Draft JSON
 

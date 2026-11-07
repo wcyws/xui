@@ -1,6 +1,6 @@
 # #2243 正常 Xray 下载已保存 Draft YAML
 
-状态：**sup4040明确授权首次P2有限修正，原PM恢复working。起点fixed12c/5298产品未改；新Review唯一P2仍source-only，先同HTTP import master封存和一次before，再原W局部Mapping修正、首集成/一次after及必要回归/七题内文档，到原PR2245首P2 repaired fixed-head checkpoint。无normal3、二修、产品/Waccept、merge或新Reviewer权限。** 原#2243/#2244/#1081/PR2245、PM/W对象与旧原件保全保持。
+状态：**sup4040首次P2有限修正已首集成；同封存HTTP import master的两例修前consumer拒重复证据、一次修后完整值/只读对照与首三Go包回归通过。当前形成原PR2245首P2 repaired fixed-head checkpoint，交稳定SUP实际落实下一有限范围；非整能力delivered或产品/Waccept。无normal3、二修、merge或新Reviewer权限。** 原#2243/#2244/#1081/PR2245、PM/W对象与全部旧原件保持。
 
 ## 身份、启动与当前权限
 
@@ -14,7 +14,7 @@ PM assigned `/work/xui/.worktrees/pm14-draft-yaml-export-2243`，唯一分支 `c
 
 ## 当前本任工作区间（4040明确授权：首次P2修正至首repaired fixed head）
 
-原`sup4040-pm2243-first-p2-repair`已handled4043。原PM当前turn `01a1b7a0-3880-77a1-a68b-23dbbeaeb4ed` fresh Sol/max、never/full、capi自有HOME/CODEX_HOME、原assigned/branch、persistent nonfork/native no-parent；首非空input明示本有限授权并引用SUP相邻`pm-work-interval.json`，三个字段逐字落自有`.local/draft-yaml-export/p2-repair-01/work-interval.json`。原PR2245 OPEN/unmerged，起点base d3d4fc04/head12c61bab；原W clean detached3ee0840e、Sol/high、completed/null、unpaused delivered未accepted，仅原PM控制。原两Go与README blob同12c；原PM request/result/原W request/result不重建，known材料__pycache__原址保留。原完整sup4037方案/67公件/两public plan/candidate与实际新SUP决定均按hash复用，不重载未变startup或旧私料。
+原`sup4040-pm2243-first-p2-repair`已handled4043。原PM当前turn `01a1b7a0-3880-77a1-a68b-23dbbeaeb4ed` fresh Sol/max、never/full、capi自有HOME/CODEX_HOME、原assigned/branch、persistent nonfork/native no-parent；首非空input明示本有限授权并引用SUP相邻`pm-work-interval.json`，三个字段逐字落自有`.local/draft-yaml-export/p2-repair-01/work-interval.json`。原PR2245 OPEN/unmerged，起点base d3d4fc04/head12c61bab；本段启动时原W clean detached3ee0840e、Sol/high、completed/null、unpaused delivered未accepted，仅原PM控制。原两Go与README blob同12c；原PM request/result/原W request/result不重建，known材料__pycache__原址保留。原完整sup4037方案/67公件/两public plan/candidate与实际新SUP决定均按hash复用，不重载未变startup或旧私料。
 
 ```json
 {
@@ -26,7 +26,7 @@ PM assigned `/work/xui/.worktrees/pm14-draft-yaml-export-2243`，唯一分支 `c
 
 当前W tracked允许路径仅`internal/controller/backup/draft_export_yaml.go`（Mapping适配）、`internal/controller/backup/draft_export_test.go`（必要回归）、`docs/pm/PM14/workers/draft-yaml-export-materials/README.md`（原72/74首Worker阶段限定和Task/Reference指针）、本Task仅“Worker交付”子节。PM唯一集成七doc：本Task、PM14 README/REFERENCE_NOTES、ARCHITECTURE原2243算法句、STATUS本题current/限制、ownership CSV仅C27-F05.state_contract及FUNCTION_CONTRACTS同field逐字镜像；采用4040 catalog-field-candidate.json的精确before/after插句，其他字段/535永久owner/531非目标/边表保持。Task串行写：PM先发布当前合同/精确范围，原W实际fetch/read/integrate回执后PM不写Task，W仅其交付子节，交回后PM集成及收口；无并行改Task。
 
-P2冻结规则取实际raw `Decoder.UseNumber→Decode(&any)` 的objectInterface：相同解码string key后项替换整个前value，非RFC7396合并。只在现Node Mapping建立局部key→value槽位索引、保首次位置，递归留下节点；Sequence不去重，数值只沿json.Number.String原文、string/key引用、null/presence/default/inactive和六字段meta保持。不得改原JSON import/F05保存源、拒raw或引入新validator/floatmap/库升级。现fixed12c仍逐pair，尚未实跑本P2或实施修正，不把Reviewer方向/源码推论写为运行结论。
+P2冻结规则取实际raw `Decoder.UseNumber→Decode(&any)` 的objectInterface：相同解码string key后项替换整个前value，非RFC7396合并。只在现Node Mapping建立局部key→value槽位索引、保首次位置，递归留下节点；Sequence不去重，数值只沿json.Number.String原文、string/key引用、null/presence/default/inactive和六字段meta保持。不得改原JSON import/F05保存源、拒raw或引入新validator/floatmap/库升级。fixed12c逐pair的P2已由下方唯一before实际复现；原W仅Mapping首修正、PM首次集成后的唯一after完整值对照通过，不以源码推论或runner exit0代替该实际证据。
 
 执行顺序：PM只用4040 public-case-plan.json两新公开File/完整manual expected，原HTTP DraftImportHandler/common.DecodeJSON→Import/Replace/SaveTx各一次；目标先存在，target version+1/created/applied保持，source node/version/applied/time不恢复，UpdatedAt按事前import窗口/改变/SQL=import=F05规则。所有setup和基准读另列；在任何YAML/W修正前关闭/确认完整SQLite并封存一个master DB/input/manual expected/原source/hash。一次fixed12c before及首集成后一次actual repaired API after均从该完整master复制，两case各JSON/YAML一次；每次1WithTx/1GetTx、成功每批4/4，单连接query_only/total_changes及逐call全部schema/table/row/celltype/BLOB/DBbytes/hash按实际记录。before预期是API有bytes、固定普通consumer和pure compose拒duplicate，这是取得证据后可继续首修正的预期结果；其它首次非预期失败或源未达即保原件交精确缺项，不改input/expected重跑。
 
@@ -35,6 +35,22 @@ after必须普通yaml.Unmarshal可消费、独立ruamel pure YAML1.2 compose→i
 不要求本首次小改normal3，条件是实际diff仅重复Mapping局部表达、非重复节点/Style/Tag/encoder及HTTP/REST/Blob/UI/source接线未变且focused无新反证；旧normal2只属原输入5298，不改标为repaired Go head normalPASS。README原11747/18956字节和原段作用、setup覆写缺口/两材料source-syntax/旧失败/cache越根、normal2 20ms与无SQLcounter/slashpair0/NEL28、原126公件及199=195live+4Git5298按版保持。两个accepted Reviewer不重启，原W仍delivered未accepted；零helper/SSH/VM/NAS/mask恢复或清理。
 
 续任三依据：刚核通raw最后完整值→局部Mapping→普通consumer/精确compose→同master纯读对应，继续由原PM直接核首W改动与证据可保持这一理解；固定source/新public手工预期/原对象权限及67索引和实际SUP独核可靠，不以P1或normal2冒P2 PASS。该收益只到首P2 fixed-head checkpoint或更早trigger，届时向最新稳定SUP交源码/证据/限制和具体下一有限建议；SUP处理turn实际落实接续，不自动二修/二跑或验收merge。
+
+### 首P2实际结果与首fixed-head交回边界
+
+PM先于任何YAML/W产品修改，以原HTTP DraftImportHandler/common.DecodeJSON→Import/Replace/SaveTx各一次保存4040两新public File；目标先存在，完整six fields/Document的manual预期先行固定。SQL/import/F05核target version+1、CreatedAt/applied保持、源metadata不恢复及UpdatedAt在事前窗口；两次setup/两次F05基准读与导出计数分开。完整关闭的唯一master于2026-11-07T20:50:41.067514Z封存，DB SHA256 `63a678d1c13eb9d64b88499f1664cebd13ac97a5c4c5e8da5c999ea2d267481c`；24件封存文件在两batch前后均未改，不各自Save重造metadata，不读旧private504/oracle。
+
+一次before（20:50:41.299–20:50:41.340Z）使用fixed12c同产品blob：两例JSON/YAML API均error=nil且body非空，JSON441/699 bytes、YAML492/873 bytes；固定普通yaml.Unmarshal分别报告k与k/obj/nullable重复键，独立pure-compose值检查也拒duplicate。这是实际可达的consumer拒绝，不是API错误或YAML完整语义PASS。取得预期证据后才实际向原W开始首修正，未改literal/expected或再跑before。
+
+原W产品/新回归/README交付commit `59cefdfa34b0d5dd7cb2e0505b71d5592a6bc177`，仅Worker P2子节交付commit `34c796cb4bed1ca09f2f8741f36537bb88919323`；PM完整核exact四路径及source-preseal后ff-only首集成，Task写权串行交回PM。产品只有Mapping局部16行插入，其余转换/原tests逐byte保持。首且唯一Go1.27.1三包 `go test ./internal/controller/backup ./internal/controller/httpapi/recovery ./internal/controller/app -run DraftExport -count=1` 在原W20:55:45.610124–20:57:36.163906Z exit0，backup/recovery/app均ok；PM核首集成同产品blob复用，不仪式重跑。
+
+PM同一未改薄driver以实际首集成产品API构建exit0后，仅一次after（21:05:56.775–21:05:56.790Z）。普通consumer两例可消费；独立ruamel0.19.1 pure YAML1.2 compose→唯一键值/int/Decimal与manual完整六字段/Document及同库F05有效值差异0，赢得数值词法2/7项保持。k/\u006b同解码键按最后完整值，obj仅后项b而非合并，nullable保null成员、重复数组对象/元素保留、长小数/exponent与number-string定型保持。JSON441/699 bytes与master/before逐byte相同；YAML现479/778 bytes。每batch各4WithTx/4GetTx，每格式每例一次且各1/1，单连接query_only=1、total_changes0→0；实际5schema/3table（2drafts、0revisions、3migrations）/0BLOB及每batch四个完整schema/allrow/celltype/BLOB/DBbytes/hash窗口一致。此为最小Draft SQLite focused，未冒正常全app/WAL/HTTP/Blob/UI/reopen或正常SQL计数。
+
+原normal2的六字段/211token/四文本-Basic form/63schema28表31行1BLOB/12快照4窗/同DB-key新PID-profile不Save重开/四PID exit0仍只原输入5298。本次diff仅重复Mapping局部表达，非重复分支仍append原节点，Style/Tag/encoder/Sequence与HTTP/REST/Blob/UI/source同blob，故本有限小改未要求normal3；不改标旧normal2为本repaired Go head正常PASS。slash/pair0、NEL28、20ms间隙/normal无SQLcounter、原W setup覆写缺口/两材料source-syntax、辅助失败/越根cache及private504seal均保持。原W4047仅delivered未accepted，4048自然completed/null；两accepted Reviewer不重启，零SSH/VM/NAS/helper/mask恢复。
+
+七doc仅本题current/算法/P2与结果限制；C27-F05.state_contract按4040精确一句插入、CSV/MD逐字镜像，535永久owner/531非目标及原边不变。完整before/after命令/stdout/stderr/exit/source/全状态与原W公开交付核验取自有`.local/draft-yaml-export/p2-repair-01/`，最终base/head/diff与索引取原Issue/PR/checkpoint，不递归填写Task自己的SHA。
+
+到本首P2 checkpoint，原4040区间终止，不自动二修/normal3/验收merge。建议稳定SUP独核首fixed head/完整材料后，明确原PM下一有限固定版本正式审查配合段，由SUP管理唯一新判断者、原PM只解释完整源/公开证明与七doc单field；首完整结论回到原PM时再给具体收口或原链返修checkpoint。续任收益是同PM能保持raw最后整值→同master真实拒绝→局部Mapping→完整值/数值/状态与旧normal版本界限的对应；可靠依据为原身份权限/实际两批封存与counter/source同blob/原件、完整手工预期及零写、exact文档单写无冲突；依据仅到下一首正式结论或原trigger。需改源/head/owner、normal3、额外路径/资源、关键业务删除或证明显著增长/上下文不可靠时先沿原SUP交清，不自扩段。是否采用及实际下一范围由稳定SUP该处理turn落实。
 
 ## 用户结果与保真基准
 
@@ -53,6 +69,8 @@ after必须普通yaml.Unmarshal可消费、独立ruamel pure YAML1.2 compose→i
 以**原 `GetTx→encoding/json.Marshal(fullDraft)` 输出的已持久 typed 语义**为唯一格式基准。内嵌 outbound 的 JSON flatten、transport/security 原大小写、XHTTPRange 的数字或 string、自定义 marshaler、所有 raw carriers（包括 ProtocolConfig/Mask/RawPatch）、null/空集合、列表次序与重复元素均保持；WireGuard `[]byte` 保原 JSON 的 base64 string。RawPatch.Present 与 Value 分别保持，`false/null`、`true/null`、其他原 JSON value 不被等同或覆盖。typed int64/uint64 与 raw JSON integer/decimal/exponent 不能经过浮点值转换再输出；JSON 看起来像数字、布尔或日期的 string 仍为 string。
 
 原 decoder 的 unknown-field 丢弃、omitempty/zero、UTC、`TCPFastOpen any` 已有 JSON float64 等既有 typed 限制仍取原保存/F05 合同；本题不修复更早的源转换，也不新增可导出字段/数值范围限制。YAML 不承诺 JSON whitespace、object key 顺序、转义和 number 词法逐 byte 相同；承诺完整值、精确数值、类型/presence/null 与列表顺序。JSON 下载继续直接返回原 F05 JSON bytes。
+
+P2合法raw重复成员仍保在原JSON保存/F05 bytes；YAML同一Mapping的相同解码string key按现raw any/UseNumber语义取最后完整value并保首次键位置，非对象合并，null成员保留、Sequence不去重。不新增禁止raw重复键或改导入/保存源规则。
 
 ## 最小格式接口与真实调用链
 
@@ -94,7 +112,7 @@ Reference 按 REFERENCES/manifest/PM14 notes 路由，完整来源/版本/hash�
 1. 固定 Xray `5ca6f4b7...` 与 fresh `1c8bf406...` 的完整 DecodeYAMLConfig/LoadYAMLConfig 同文，调用 ghodss.YAMLToJSON→typed JSON→Build，只是参考的 Core 输入路径。
 2. ghodss 固定/fresh `d8423dc...` JSONToYAML 和依赖 yaml.v2 实读并实调；v2 会把部分 raw 数值构造为 float64，本题真实七处反证说明不能直接采用其转换。
 3. 选择 root go.sum 已有的 `gopkg.in/yaml.v3 v3.0.1`（tag commit `f6f7691b...`，MIT/libyaml 与 Apache-2.0）。完整 Node parse/direct-node decode/node emit/resolve 单元与 fresh stable `go.yaml.in/yaml/v3 v3.0.6`（`5a62aba6...`）同文；不升级 shared Reference 或整模块。
-4. 首接口曾采用JSON当YAML的Node parse，数值三案通过但首正式P1发现它不兼容完整合法JSON strings；该旧接口/七处数值反证按版保留。首修正改为原F05 bytes→标准 `json.Decoder.Token/UseNumber`→完整pair/list Node；string/key用解码后值、`!!str/DoubleQuotedStyle`，number只`json.Number.String()`写scalar.Value，再沿原block/numeric Tag适配及Encoder直接emit。无Go/JS float数值往返/字段map/投影/第二源/额外validator；固定库不升级，失败nil bytes/cause与原只读一次保存源保持。
+4. 首接口曾采用JSON当YAML的Node parse，数值三案通过但首正式P1发现它不兼容完整合法JSON strings；该旧接口/七处数值反证按版保留。首修正改为原F05 bytes→标准 `json.Decoder.Token/UseNumber`→完整pair/list Node；string/key用解码后值、`!!str/DoubleQuotedStyle`，number只`json.Number.String()`写scalar.Value，再沿原block/numeric Tag适配及Encoder直接emit。当前P2仅在现draftYAMLNode Mapping以decoded key.Value→value槽位保首次位置、后项替换整个value，递归留下节点，Sequence不去重；索引不存JSON数值或做RFC7396合并。无Go/JS float数值往返/字段map/投影/第二源/额外validator；固定库不升级，失败nil bytes/cause与原只读一次保存源保持。
 
 goccy fresh JSONToYAML 的实际单位仍先 Unmarshal 到 generic values 再 Marshal，未提供本题更短的保精度路径；只核 source，未称其真实接口通过/失败。未采用直接 yaml.Marshal(Draft)：JSON-only tags/嵌入/custom JSON/raw carriers 无法由默认 YAML struct marshal 保持原 F05 形状。原 XUI 的附件/GPL 片段与公开正常材料直接复用，不重造下载框架。
 
