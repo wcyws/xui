@@ -1,51 +1,183 @@
 # #2243 正常 Xray 下载已保存 Draft YAML
 
-唯一 integrating PM14-2243，直属稳定 SUPERVISOR/#1403，领域 tracking #1081。SUP 当前实际 thread `01a1b591-536e-78c2-9e35-5e03ee9716a1`，Astra/high/capi；后续始终向稳定 Role 报告。PM assigned `/work/xui/.worktrees/pm14-draft-yaml-export-2243`，唯一分支 `codex/pm14-draft-yaml-export-2243`，产品基线 `d3d4fc041c8fd3a0d9004fbd2a6179ab68cf3ce5`，创建者仅在其上放入本Task seed。PM 初始 `gpt-6.1-sol/max`：已核单一能力与成熟provider，默认档负责完整冻结/接口判断；never/full、自有capi HOME/CODEX_HOME、独立持久nonfork/native no-parent，无helper。
+状态：**首合同和最小真实序列化接口已核；正常 YAML service/HTTP/页面尚未实施或终验。** 唯一 integrating PM14-2243 直属稳定 SUPERVISOR/#1403，tracking [#1081](https://github.com/wcyws/xui/issues/1081)，原能力 [#2243](https://github.com/wcyws/xui/issues/2243)保持。本任务是新的 YAML 能力，#2239 JSON 导入和 #2237 JSON 下载按已 accepted 结果复用。
 
-## 用户结果、优先理由和提醒
+## 身份、启动与当前权限
 
-正常 Xray 在明确已保存 Node 下下载完整中央已保存 Draft YAML，供管理员可读保存和查看；六字段/全Document、typed/raw数值、presence/null/列表顺序/metadata保持，未保存本地编辑保持，导出零持久写。不把JSON改扩展名冒可读YAML，不把Core final JSON或Clients客户端配置当Draft。现JSON下载与JSON导入已交，YAML导入不属本能力；不扩Profile/模板/Clone/备份恢复/Node应用。
+PM assigned `/work/xui/.worktrees/pm14-draft-yaml-export-2243`，唯一分支 `codex/pm14-draft-yaml-export-2243`；产品基线 `d3d4fc041c8fd3a0d9004fbd2a6179ab68cf3ce5`，原 Task seed/启动 HEAD `e23d0e0ba1473ec2e83b1351c9a7f3fd0013ec00`。实际原生 thread `01a1b599-6158-7742-a23a-059d2ed8dc94`、首非空 turn `01a1b599-619a-7021-af62-a2f4fe5bcab2`；capi、`HOME=/home/capi`、`CODEX_HOME=/home/capi/.codex`、`gpt-6.1-sol/max`、never/full，持久 nonfork/native no-parent，无 helper。原 request/result 仅核 `/work/xui/.local/supervisor-independent-capability-20261106/sup3992-pm-{request,result}.json`，首 input 三个区间字段与原请求逐值相同，原生持久列表可见、`ephemeral=false`、`forkedFromId/parentThreadId=null`。未重建或重复 register。
 
-原比较前提改变：#2239 JSON导入已经完整accepted。C25-F10具体受控模板目录、Profile真实覆盖provider和内部Relay Copy双端身份仍需不同的跨域工作；本题完整保存源和正常下载consumer已实有，因此优先闭合明示YAML余项。完整本次SUP选择、来源与未验边界：`/work/xui/.local/supervisor-independent-capability-20261106/sup3992-capability-decision.md`；必要公开源：同根 `sup3991-successor-native/candidate-facts.md`、`yaml-reference.json`及两份ghodss/fresh Xray公开源码。不是旧候选自动派工。
+稳定 SUP 当前绑定 `01a1b591-536e-78c2-9e35-5e03ee9716a1`，始终通过 role-mailbox 向 `SUPERVISOR` 报告。原 `sup3992-pm2243-first-contract` 已 handled（3993），回执只确认理解与安排。启动/原对象/hash/原生配置/区间/读范围证据在 assigned `.local/draft-yaml-export/startup-20261107/receipt.json`；当前 Task/doc commit 与 checkpoint 的实际状态取原 Issue 和本题交回，不以启动回执推定交付。
 
-理解后直接复用最高优先；先实际XUI provider，再必要Reference源码/真实调用，只有必需差异自行适配。最短路径，不另造SQL/validator/缓存/格式框架/第二来源。具体普通技术完整核来源后自主决策，不以合同未逐字段写实现方法作为用户审批。实际改变关键业务或删除业务代码须具体说明后沿PM→SUP→用户；不越级用户。
+本段只写本 Task、PM14 README 本题 current/入口、PM14 REFERENCE_NOTES 本题，以及自有 `.local/draft-yaml-export/`。允许本分支文档 commit、本题 Issue/#1081 维护，以及隔离 local 的真实 SQLite→原 F05→候选 YAML 最小调用。产品源码、root go.mod/go.sum、shared current/catalog、W/Reviewer/helper、产品 PR/push/merge、正常 Controller/browser 全 run、VM/NAS/SSH 均未授。本页后续路径/字段是下一段权限候选。
 
-## 唯一启动与完整必要来源
+## 用户结果与保真基准
 
-从 assigned docs/README 唯一startup：完整USER_REQUIREMENTS、适用DELIVERY→PM_INDEX→PM14 README本题current/边界/接口与live #2243/#1081/#1403；WORKFLOW连接/报告/管理/等待，本次不创建W。已核model/effort/never-full/capi/cwd/branch/HEAD、首input三区间/列表可见、nonfork/no-parent后report status并写证据。
+正常 Xray 在当前 ApiClient 来源的明确已保存 Node 下，下载中央已经持久的完整 Draft YAML，供管理员可读保存/查看。沿原保存源和下载 consumer，保全部未保存 JSON 文本及未提交表单；导出端零持久业务写。JSON 下载的默认调用、附件与原 Blob 保持，已 accepted JSON 导入的原 File/完整 Document 替换/Save≠Push 合同保持。YAML 导入、Core final JSON/Clients 客户端配置、Profile/模板/Clone/备份恢复/Compile/Push/Node 应用不在本能力。
 
-完整读 PRODUCT 产品定义/Controller交付/P0/高级身份/保存应用/非目标/不可违反边界；ARCH总体框架/依赖方向/单一配置生成路径及本题保存导出相邻完整语义单元。catalog取C27-F05与直接C01-F02/C01-F21、C00-F04、C02-F01、C29-F04本题完整单元，源CSV与MD同文读取一次。JSON导出的既有完整语义直接依赖，完整读 `docs/pm/PM14/workers/draft-json-export.md` 的适用依据、输出/状态、服务/HTTP/错误、正常页面来源隔离和Reference章节；其已accepted验收全文/私料不重读。JSON导入只复用已accepted边界，不需读其私料或重跑。
+文件是一个 UTF-8、block mapping/sequence 的 YAML document；空集合可保持 `[]`/`{}`，字符串适当引用。顶层恰为现 F05 的六字段：
 
-实际source：backup/draft_export.go，store/drafts/get.go/repository.go，drafts/types.go/document.go及本题必要typed/raw序列化，store/core/transactor.go，httpapi/recovery/draft.go、app/controller.go、httpapi/router.go，web ApiClient/restApiClient/types、features/xray/DraftExport.tsx与pages/XrayPage真实consumer；需要时取完整直接依赖，禁止全仓递归或按文件名推定。
+| 字段 | 完整输出合同 |
+|---|---|
+| `node_id` | 同一保存行的精确 string，不从别的 Node/来源或本地编辑恢复 |
+| `draft_version` | 同一行原 int64 数值，保持超过 JS 安全整数范围的精确值 |
+| `document` | 原 typed `xui-draft/v1` 完整 Document：schema_version/inbounds/outbounds/core/raw_patch；全部已持久 typed 字段和不活跃 arm 均随原 JSON 语义输出 |
+| `created_at` / `updated_at` | 原 GetTx 的 UTC RFC3339Nano string；不使用下载时间，不变成 YAML timestamp 类型 |
+| `last_applied_revision` | 同一行原 string，包括空值；不创建 Revision 或声称 fixture marker 已应用 |
 
-Reference以docs/core/REFERENCES、manifest/PM14 REFERENCE_NOTES本题适用单元路由。固定Xray5ca6f4b7与fresh1c8bf406的完整DecodeYAMLConfig/LoadYAMLConfig均调用ghodss YAMLToJSON后typed解码，仅证明参考转换路径，非XUI/YAML export证明。ghodss yaml固定/最新d8423dcdf3440d0a5baffc6f90a11e4128545620的JSONToYAML用go-yaml处理数值类型；须完整读其实际依赖并最小实调判适用性。不要先假设可直接yaml.Marshal(Draft)：JSON-only tag/嵌入字段/custom Marshal/raw carriers必须核对。候选不适用可定向取成熟同类source并最小适配，不追新全量升级共享Reference。原3x-ui附件片段已经XUI复用，保固定SHA/GPL标注，不重造下载框架。
+以**原 `GetTx→encoding/json.Marshal(fullDraft)` 输出的已持久 typed 语义**为唯一格式基准。内嵌 outbound 的 JSON flatten、transport/security 原大小写、XHTTPRange 的数字或 string、自定义 marshaler、所有 raw carriers（包括 ProtocolConfig/Mask/RawPatch）、null/空集合、列表次序与重复元素均保持；WireGuard `[]byte` 保原 JSON 的 base64 string。RawPatch.Present 与 Value 分别保持，`false/null`、`true/null`、其他原 JSON value 不被等同或覆盖。typed int64/uint64 与 raw JSON integer/decimal/exponent 不能经过浮点值转换再输出；JSON 看起来像数字、布尔或日期的 string 仍为 string。
 
-## 首段精确权限与必须交回的合同
+原 decoder 的 unknown-field 丢弃、omitempty/zero、UTC、`TCPFastOpen any` 已有 JSON float64 等既有 typed 限制仍取原保存/F05 合同；本题不修复更早的源转换，也不新增可导出字段/数值范围限制。YAML 不承诺 JSON whitespace、object key 顺序、转义和 number 词法逐 byte 相同；承诺完整值、精确数值、类型/presence/null 与列表顺序。JSON 下载继续直接返回原 F05 JSON bytes。
 
-只写：
-- `docs/pm/PM14/workers/draft-yaml-export.md`（此原Task整体冻结）
-- `docs/pm/PM14/README.md` 本题current/入口及受影响过时本题说明，保有效旧合同/证据入口
-- `docs/pm/PM14/REFERENCE_NOTES.md` 本题完整来源/实际复用/必要差异
-- 自有 `.local/draft-yaml-export/` 普通非私有源/本题接口材料、独立数据库和证据（不改任何旧本地资源）
+## 最小格式接口与真实调用链
 
-允许本分支文档commit/本题Issue与#1081领域tracking维护；不建产品PR/merge。当前不授产品源码/go.mod/go.sum/shared current/catalog写入，不创建W/Reviewer/helper，不SSH/VM/NAS或正常Controller/browser大链run。需要标准库/依赖的隔离local最小调用属于本段自主技术准备，不修改root模块。SUP不读PM未来私有proof输入/expected/DB/key/全值oracle。
+复用既有 `GET /api/v1/nodes/{id}/draft/export`，不增加 route 或 Function ID：
 
-冻结须完整回答：用户结果/精确输入与完整六字段输出、完整保真基准及既有限制、格式选择的最小接口与旧JSON兼容、真实同库只读service/HTTP/REST/页面链和原错误/零输出、未保存编辑/来源代际边界；明确逐文件后续实现/测试/运行材料和全部必要文档/catalog行字段/边候选（不是已授权）；一名W交完整实现接线和最小正常材料、PM独立不同输入正常Controller/browser亲验哪条关键路径。实现与接线/材料同一可验收结果，不机械拆函数或另建验证专项。
+| 请求 | 结果 |
+|---|---|
+| 无 query | 原 JSON 默认行为；旧 `exportNodeDraft(nodeId, signal?)` 调用保持 |
+| `?format=json` | 显式 JSON，原 JSON bytes/headers/文件名 |
+| `?format=yaml` | 完整 saved Draft YAML bytes |
+| 其他 query、重复/空/未知/非小写 format、坏 query 编码、bare `?`、非空 body、不精确/空 path ID | 原 invalid/400，读取 provider 前拒绝，零附件 |
 
-先取得最不确定接缝的最小真实依据：自有SQLite/合法已保存Draft→原F05完整JSON→候选Reference YAML输出与独立语义读回，核完整typed/raw/null与数值、同一六字段来源和只读。避免读旧accepted私料；本题自造公开普通数据，不用产品输出倒造期望。该调用不是完整产品终验，不能报已有YAML页面或整能力通过。若依赖存在真实反证，原结果保留、说明最小适配方向/影响，不盲重跑或猜业务。
+Query 只接受一个 `format` key 的一个精确值；不 trim/猜测/降级为另一格式。Body 检查沿原空 body/EOF 规则。两种请求各自只有一次保存源读取，不承诺分开的 JSON/YAML GET 与其他用户 Save 之间跨请求原子性。
 
-不要求把JSON byte词法/空白保真扩大成新业务：范围为已保存typed语义、准确数值和raw值/presence/null，具体库固有限制据实际结果明确。不能静默丢字段/精度或以新不支持限制回避原完整源合同。真正需改变可导出业务范围时交SUP准确依据。
+| 层与永久 ID | 必要实现合同 |
+|---|---|
+| C29-F04 / REST | `exportNodeDraft(nodeId, signal?, format?: DraftExportFormat)`，`DraftExportFormat='json'|'yaml'`，默认 JSON；保前两个参数与 `Result<DraftExportAttachment>`。Attachment.filename 为两个固定文件名的 union，Blob 不重建 |
+| C02-F01 薄附属 handler | 同 route/同 exporter，仅 query 格式选择调用原 JSON 方法或新增 YAML 方法。成功直接 bytes，不走 success envelope；失败仍原 C02-F03/common |
+| C27-F05 | 保 `ExportNodeDraft(ctx,nodeID)([]byte,error)` 原实现；新增 `ExportNodeDraftYAML(ctx,nodeID)([]byte,error)`，只调用原方法一次，成功后做纯格式转换 |
+| C01-F02 / C01-F21 | 原 caller DB 的一次 WithTx callback→原 GetTx→完整 Draft JSON；原 tx 成功后才把 bytes 给 YAML 转换。新 YAML 方法无第二 tx、SQL、GetOrCreate、身份/编译/缓存/后台/落附件文件 |
+| C00-F04 | 现 `transactor=NewTransactor(deps.DB)`、同库 draftRepository 和 `Services.DraftExporter` 已装配；constructor 仅注入，不执行导出。app/controller.go/router.go 无需产品变化 |
 
-## 保全与职责
+成功共用 `Cache-Control: no-store`、实际 `Content-Length`、原 request_id、HTTP200：JSON 为 `application/json; charset=utf-8` / `attachment; filename=xui-node-draft.json`；YAML 为 RFC9512 `application/yaml` / `attachment; filename=xui-node-draft.yaml`。文件名不含用户 path。失败返回 nil bytes 与原 error/cause；invalid400、missing404、unavailable503、读/tx/JSON/YAML 编码失败500，经现 common 安全 error envelope，不生成空文件或 200。日志沿 transaction/DRAFT_REPO_GET/request_id，不输出 Document/secret；HTTP write error 沿原传播。
 
-#2239/#2237/#2235及全部旧accepted复用，旧PM/W不唤醒。#2232/mask暂停禁恢复/重试/换名/seam.py/规避；本题格式工作不开展mask能力或Core运行。旧树refs/DB-key/input-expected/seal/全部成功失败/消息原址保全，SUP接custody不授权回收。VM22/23 writer=null不是idle，已有最大测试权不重问；本段不远端。NAS官方Docker最小test无需回收/宿主保护保持。shared main/local main占用和2237 remote缺席差异不动。
+REST 成功只校验所选 MIME/固定 filename/非空 Blob，消费 `response.blob()`；不 parse/text/stringify 或重建 success Blob。错误保原 parseBackendError/requestId/AbortSignal。mock/unavailable 接受同签名，继续原诚实 unavailable。
 
-## 本任工作区间
+正常页面在原 Save 旁提供 `Download saved Draft JSON`、`Download saved Draft YAML` 两按钮，调用同一个 `download(format)` 与原下载片段；保固定 3x-ui SHA/GPL 注释。两按钮共用 export pending，防重复发起，不锁文本/表单编辑或 Node 选择，不调用 begin/acceptView/formsEditKey/Save/Compile/Push。不改变 import/restore/preview/diff、保存标签或本地错误；无效未保存 JSON 也可下载已保存源。
 
+沿原 source-tagged `useSystemNodes`、ApiDraftEditor 单调 key 和 DraftExport 请求对象/token/mounted/Abort 隔离：未选/加载失败不可用，已持久 v1 空态可下载；Node/API/ABA/unmount 使旧 Blob/错误失效，迟返不能创建 ObjectURL、触发旧下载或覆盖新 error。仅当前请求可清自己的 pending/error，ObjectURL/anchor 按原生命周期释放。
+
+## 已核来源与普通技术决定
+
+按 assigned docs/README 唯一 startup 完整 USER_REQUIREMENTS/适用 DELIVERY→PM_INDEX→PM14 current/live #2243/#1081/#1403，WORKFLOW 的连接/回执报告/管理等待，及 GITHUB 文档责任。产品取 PRODUCT 定义/Controller/Docker/P0/高级身份/Save≠Push/非目标/不可违反边界，ARCH 总体/依赖方向/单一生成源与相邻导出/导入完整行为单元。
+
+C27-F05/C01-F02/C01-F21 全直接合同与 C00-F04/C02-F01/C29-F04 本题完整单元已从 ownership CSV/CONTRACTS 同文核读；六对象比较的 responsibility/input/output/caller/calls/state/debug/test/paths/task 均相同，原四条真实边已有。原 JSON 导出 Task 仅展开适用依据、六字段/状态、service/HTTP/errors、来源隔离和 Reference/正常材料输入合同；旧 accepted 验收/私料不展开。实际完整 provider 为 `backup/draft_export.go`、`store/drafts/get.go/repository.go`、`drafts/types.go/document.go`、`store/core/transactor.go`，必要 typed/custom JSON 单元均核；实际 consumer 为 recovery/draft.go、同 DB composition/router、ApiClient/types/REST/mock/unavailable、DraftExport/XrayPage/useSystemNodes。当前 API index 是显式 export，新增格式类型需要补 public type export。
+
+Reference 按 REFERENCES/manifest/PM14 notes 路由，完整来源/版本/hash及选用差异取 [本题采用依据](../REFERENCE_NOTES.md#2243-已保存-draft-yaml)。最高优先直接复用原 F05 和原 Blob consumer。普通技术决定如下，非用户审批点：
+
+1. 固定 Xray `5ca6f4b7...` 与 fresh `1c8bf406...` 的完整 DecodeYAMLConfig/LoadYAMLConfig 同文，调用 ghodss.YAMLToJSON→typed JSON→Build，只是参考的 Core 输入路径。
+2. ghodss 固定/fresh `d8423dc...` JSONToYAML 和依赖 yaml.v2 实读并实调；v2 会把部分 raw 数值构造为 float64，本题真实七处反证说明不能直接采用其转换。
+3. 选择 root go.sum 已有的 `gopkg.in/yaml.v3 v3.0.1`（tag commit `f6f7691b...`，MIT/libyaml 与 Apache-2.0）。完整 Node parse/direct-node decode/node emit/resolve 单元与 fresh stable `go.yaml.in/yaml/v3 v3.0.6`（`5a62aba6...`）同文；不升级 shared Reference 或整模块。
+4. `yaml.Unmarshal(originalF05JSON,&yaml.Node)` 保 scalar.Value。只把 mapping/sequence FlowStyle 清为 block；JSON quoted string 保 string，plain JSON number 按是否含 `.eE` 明确 `!!int`/`!!float`，覆盖超 uint64 integer 和超 float64 exponent 的 resolver tag；Encoder 直接 emit Value。数值不取 resolver 返回的 Go 值重编码；原 resolver 仅参与 tag 分类，scalar.Value 不变。无字段 mapper、validator、format 框架或第二来源。
+
+goccy fresh JSONToYAML 的实际单位仍先 Unmarshal 到 generic values 再 Marshal，未提供本题更短的保精度路径；只核 source，未称其真实接口通过/失败。未采用直接 yaml.Marshal(Draft)：JSON-only tags/嵌入/custom JSON/raw carriers 无法由默认 YAML struct marshal 保持原 F05 形状。原 XUI 的附件/GPL 片段与公开正常材料直接复用，不重造下载框架。
+
+## 首次最小真实接口结果与限制
+
+2026-11-07 11:13 UTC 一次有界 batch：自造公开 `probe/input.literal.json` 在 run 前成文/hash `83bbbc25d02e2bffcaa739cf778d0b524dd41c314156313f2426f6ac741eddad`；原 Draft migrations、Repository.GetOrCreate/Save 仅用于独立 fixture 准备，再 `query_only=1`。同一真实 SQLite/原 tx/repository 的 F05 完整 JSON，同时送原 ghodss 和候选 Node 转换。独立 ruamel.yaml 0.19.1 YAML1.2 pure compose 保 scalar text，以 Python int/Decimal 对照预先 literal metadata/raw 与完整保存 SQLite 六列，不从候选输出造 expected。
+
+| 原 fixture / JSON→候选 YAML bytes | 实际结果 |
+|---|---|
+| rich，7424→11295 | 六字段/完整 typed Document/内嵌及 inactive arms、int64/uint64、raw 超64位 integer/长小数/±4000 exponent、quoted string/null/列表重复次序，独立语义差异0 |
+| absent，340→379 | raw false/null、两空列表、空 metadata，差异0 |
+| present-null，414→453 | raw true/null、inbounds null 与 outbounds [] 保持，差异0 |
+| missing | 原 not_found/sql.ErrNoRows cause、nil/零 bytes，未初始化保存行 |
+
+三成功加 missing 共4次原 WithTx/GetTx。完整行/schema、`total_changes 12→12`、SQLite SHA256 `ee1e163d4a3cd3348f8506d787412af2b823b17eb2d7ba14cebe59346fcb59d2` 前后相同。ghodss 两空态通过，rich 七处原反证保留（超64位 integer 变近似值、长 decimal 舍入、极小 exponent 变0）；本题最小 Node 适配全部通过。隔离 build/probe/comparison exit0，root go.mod/go.sum hash 未变；Go1.26 仅为本机已核隔离调用工具，不改产品 Go 版本。
+
+原件均在 assigned `.local/draft-yaml-export/`：`probe/{input.literal.json,main.go,verify.py,go.mod,go.sum,build-receipt.json,interface-01-command.json,*stdout.txt,*stderr.txt}`，`interface-01/{probe.sqlite,migrations.json,sql-before.json,sql-after.json,receipt.json,semantic-comparison.json,*.source.json,*.ghodss.yaml,*.node.yaml}`，`reference/` 的 source/tag/module/完整单位/hash/diff。它们是公开普通首接口材料，非未来 PM 私有独验 oracle；失败/反证不覆盖或回收。
+
+本次只运行原 Draft migrations/F05 的直接 SQLite 接口，journal_mode=delete；**未运行 app root/HTTP/REST/新 YAML UI、正常 Controller/browser/W、restart proof 或产品/Node/Core终验**。Full YAML 切换、真实 HTTP bytes/headers、未保存表单与文本、原 Blob、正常 WAL/全 schema/同 DB-key restart/zero-SSH 必须在下一段实际证明。
+
+## 后续产品逐文件候选（未授权）
+
+一名新 W 交完整实现、接线、focused checks 与下面正常材料；原 PM 单独管理集成/独验和 PM-owned current/catalog。永久 owner/ID/kind/points 保持。
+
+| 精确路径 | 必要变化 |
+|---|---|
+| `go.mod`；`go.sum`仅必要校验条目 | 单一 yaml.v3 v3.0.1 direct require；两 checksum 已在 root sum，预期 sum 无变，不全量 tidy/升级 |
+| `internal/controller/backup/draft_export_yaml.go`（新） | ExportNodeDraftYAML 与上述薄 Node 转换；原 draft_export.go 方法/依赖直接调用、无需改写 |
+| `internal/controller/backup/draft_export_test.go` | 新公开方法的真实 SQLite、完整保存源/精度/null、query_only、missing/cause/零 bytes；保原 JSON checks |
+| `internal/controller/httpapi/recovery/draft.go`、`internal/controller/httpapi/recovery/draft_test.go` | 唯一 format guard/方法与 headers 分支、body/query/provider 前拒绝、原安全 errors/原 bytes |
+| `internal/controller/app/draft_export_integration_test.go` | 原 same-DB build/router 同一保存行分别 JSON/YAML；constructor 与 route 源不改，route_count105保持 |
+| `web/src/api/ApiClient.ts`、`web/src/api/types.ts`、`web/src/api/index.ts` | optional 第三格式参数、fixed filename union/public export |
+| `web/src/api/restApiClient.ts`、`web/src/api/mockApiClient.ts`、`web/src/api/unavailableApiClient.ts` | 默认 path 不变，YAML query/附件校验/同 Blob；原 unavailable 和 error/abort |
+| `web/src/api/draft-export.test.ts` | 两格式/旧默认/固定 MIME名、success 同 Blob 禁 decode、原 errors/signal |
+| `web/src/features/xray/DraftExport.tsx`、`web/tests/DraftExport.component.test.mjs` | 共用 download(format)/pending/代际，两按钮；YAML 来源迟返隔离与 JSON 保持，未保存编辑不入参 |
+
+`app/controller.go`、`httpapi/router.go`、`XrayPage.tsx`、`InboundBasicEditor.tsx`、shared hook/API root、store/types/migrations、原 JSON import 与 Core/客户端代码均无需产品变化；若实际出现必要差异先给 PM 精确原因/路径。后两 form/page 的保状态由实际正常材料与源码链证明，不新增并行实现或测试专项。
+
+## 后续文档/catalog 精确候选（未授权）
+
+| 对象/路径 | 精确必要字段或本题单元 |
+|---|---|
+| 本 Task / PM14 README / REFERENCE_NOTES | 完整实施/材料/独验/实际生命周期和版本/限制；整理本题 current/入口，保 #2237/#2239 有效合同/原件 |
+| `docs/catalog/active_function_ownership.csv` C27-F05 + `docs/catalog/FUNCTION_CONTRACTS.md` 同文镜像 | name（保 JSON 方法并列 YAML 方法）、input、output、responsibility、state_contract、test、paths（加新 YAML 文件）、active_worker_task（本 Task）；去过时“C27-F06导入未交”，分清已 accepted JSON import 和本题进度。calls/caller/debug/owner/计数不变 |
+| 同两文件 C02-F01 | 仅 input/output/state_contract/test 的 #2237 导出完整单元扩成 optional format/两附件/旧 errors/正常证明；已有 handler/test 路径与 calls/caller 不变，无新route/count |
+| 同两文件 C29-F04 | 仅 input/output/state_contract/test 的 #2237 saved-source/两按钮/原 Blob/完整保编辑及代际单元；永久 UI owner/直接 calls/既有路径不变 |
+| 同两文件 C00-F04 | 仅 test 的本题 same-DB/正常两格式证明入口改到本 Task；装配 input/output/state、代码/calls不变 |
+| C01-F02 / C01-F21 / C02-F03 | 原只读 supplied-tx/cause/provider 与 common错误已覆盖，不需要新算法、caller/字段或ID变化 |
+| `docs/catalog/active_call_edges.csv` | **无需变化**：C29-F04→C02-F01→C27-F05 与 C27-F05→C01-F02/C01-F21 已实有；不建 constructor业务边、self-edge 或库函数ID |
+| `docs/catalog/API_COMMANDS.md` 现 saved Draft GET 完整单元 | optional format 语法、六字段/MIME/filename/no-store/errors/零写/原 Blob；原 POST JSON import 相邻单元保持 |
+| `docs/core/ARCHITECTURE.md` 现 #2237 导出段；`docs/core/STATUS.md` 本题 current | 同源 JSON→薄 YAML、真实consumer/证明与剩余；生命周期只按实际记录，不提前写已交 |
+| `docs/pm/PM00/README.md` 开头附属装配/HTTP；`docs/pm/PM16/README.md` 开头 saved Draft consumer；`docs/pm/PM17/README.md` 开头 GetTx 只读 consumer | 各自本题合同扩两格式/入口及去过时“导入未交”；无跨owner业务吸收。PM17 provider算法保持 |
+
+无 PRODUCT/CONFIG_FIELDS/manifest/其它 Function 或共享目录扩写需要；普通序列化库的精确来源留本题 notes。CSV/MD 同对象逐字段同文，数值/owner/调用不漂移；若发现单写冲突沿 PM→SUP，不让 W 擅写 PM-owned 文档。
+
+## 完整 W 材料和最小正常证明合同
+
+下一段才创建唯一 W、分配 assigned detached seed 和原 Task 工作区间，当前无 W。创建提示必须给真实 Role/Issue/assigned/seed、本人 HOME/CODEX_HOME、原生默认模型/effort/never-full、持久nonfork/no-parent与本题完整允许路径；启动实际核原请求/首三区间/环境/HEAD/list并向PM回执，无helper、不越级SUP。
+
+| W 工作区间候选 | 到界责任 |
+|---|---|
+| scope | 在PM获明确授权的本题精确产品/六材料路径内，完整实现同保存源YAML/原JSON保持、必要HTTP/REST/正常页面接线、focused checks、随交正常材料和本人一次新公开输入正常链；只改单一结果，本Task仅Worker交付段 |
+| end_condition | 完整实现接线/材料、actual commits/原件/限制和一次正常结果交直属PM；通过时完整delivered，失败时准确checkpoint/decision交回，不冒PM accepted；交清后自然结束，由PM集成/独立验收或同任务定向返修 |
+| review_triggers | 新停令、owner/单写或mask重复、需关键业务/删除/候选外path/provider/schema/资源、完整typed/raw/只读/Blob反证、需要第二normal run、材料/返修增长、原对象unknown或上下文不可靠；提前向PM给证据，不另建角色/分支/PR或盲重跑 |
+
+建议随同一产品包交 `docs/pm/PM14/workers/draft-yaml-export-materials/{README.md,setup.go,run.mjs,verify.py,input.json,expected.json}` 六文件及自有 `.local/draft-yaml-export/` 原件；每个都有产品结果用途，不拆实现/接线/材料或另建验证 Role。
+
+| 材料 | 完整接口/责任 |
+|---|---|
+| input.json | W自造 public literal：node_id/node_alias，initial_draft_version **十进制 string**，initial_created_at/initial_updated_at/initial_last_applied_revision，完整 document，unsaved_texts（inbounds/outbounds/core/raw_patch 中明确提供的 string），unsaved_form={inbound_id,tag}。Rich含完整 typed/default/inactive/nested arms、精确数值/raw/null/顺序；至少 raw_patch 提供无效未保存 JSON，其余供 Basic 编辑的列表仍合法 |
+| expected.json | W自造 public 完整 baseline typed Document 与规则；metadata 含 node_id、expected_saved_version（精确十进制 string）、created_at/last_applied_revision、updated_at 仅显式 Save 改且两格式/restart保持；raw/number/null/list/form/text/full-state 规则完整。expected 在产品run前固定，不取候选输出倒造，和 PM 私料无关 |
+| setup.go | 复用公开原 JSON export 的 schema/合法 synthetic encrypted unusable Credential/Node、同 key 和 EmptyDocument准备；最终 rich Document 必须由正常 SPA四组文本→Save 写入。snapshot 模式复用已 accepted公开 setup 的 query_only 全 schema/table/row/BLOB只读观察；无新DDL、身份/客户端编译fixture。保合法 Go CredentialKind，材料如接受kind不额外施加private_key-only限制 |
+| run.mjs | `--input/--expected/--root <新目录>/--setup <本人build>/--binary <本人production build>/--python <本人ruamel环境>`，可 `--key-file <本人预封key>`。复用公开正常 process/CDP/真实React编辑/原下载与 namespace 单元，原文件/命令/exit/失败均保留；不装 route/API stub、不替换请求/response或产品状态 |
+| verify.py | 采用本题已实调的独立 ruamel pure YAML1.2 compose→int/Decimal；对真实 JSON/YAML 文件完整六字段及 typed/raw expected、实际保存 SQL metadata、null/list/form/全DB状态作比较。不 yaml.load→float、JS Number、字段投影或期待文件从产品生成 |
+| README.md | 准确 public fixtures/全部 flags、源码→`web/build-production.sh`→embeddedSPA/binary hash、setup/独立parser安装、namespace/capi准备、执行/原件/限制/接续与复现命令；注明 W通过不是PM accepted |
+
+正常运行前按已 accepted公开 `draft-json-import-materials` 的 namespace/process/port 单元和 README 命令直接复用：root只创建新 net namespace/启lo，setpriv回capi并保本人 HOME/CODEX_HOME；本题 env 标识用 `XUI_DRAFT_YAML_EXPORT_PARENT_NETNS`。首 setup/DB 创建前核 parent不同、仅lo地址/路由、零原listener；HTTP/CDP/fixture SSHPort明确不同，不创建SSH listener、不替换 resolver/dialer/polling。子 Controller/Chrome PID 实核同 namespace/uid。这里只是必要纯中心环境隔离，first-interface未运行此环境或Controller。
+
+一条正常有界 proof含：
+
+1. 本人生产构建/原嵌入SPA，独立新DB/key与合法已保存Node。正常 list/选Node/加载，四lossless文本填 authored完整Doc，**仅一次真实 Save/PATCH**；核实际保存 Document、Version+1、CreatedAt/applied保持、UpdatedAt改变。
+2. 填明确 unsaved_texts，包含无效 raw_patch；用 `Existing local inbound`/`Edit inbound basic fields` 打开真实 Basic弹窗，改 `Inbound tag`，不 Submit/Save。逐字capture全部四组文本及弹窗/field值，然后分别点击 JSON/YAML 两按钮。每个actual download name/body/headers/len/hash与原成功HTTP bytes一致、完整六字段值等于已保存source/原typed expected；不含unsaved值，四文本与未提交form都保持。
+3. 每次 download 窗口前后独立只读 full schema/table/row/BLOB比较，无持久写/Task/身份/Compile/Push。正常 polling 保持，其他区间若有真实变化逐项记录，不能忽略整表或造expected。
+4. 真实正常退出Controller/Chrome；同DB/key，新的Controller PID/独立Chrome profile，再不Save分别正常下载JSON/YAML。保存值/metadata保持，分别与第一次同格式文件及实际HTTP bytes一致。全部PID正常退出/原失败/清理结果与namespace/zero-SSH边界保留。
+
+CDP no-store body若被evict，只能复用公开只读 native-fetch observer：原参数/原Promise原样返回，仅clone取原bytes作为证据；实际文件仍由原页面/Blob下载。记录Inspector读失败，不用观察器制造成功。不能以probe、focused tests、源码review或runner exit0代替上述原件。
+
+Focused最小 checks覆盖原 JSON默认和YAML完整源/精度/null/零bytes/zero-write、query/body前拒绝与原errors、真实same-DB route、REST同Blob/headers、YAML Node/API/ABA/unmount迟返及原 JSON保持。现 `DraftExport.component.test.mjs` 已实际调用 `testDraftExport`（REST）；不需要扩 general REST runner。参考执行为 root 的 `go test ./internal/controller/backup ./internal/controller/httpapi/recovery ./internal/controller/app -run DraftExport`，web cwd 的 `npm run typecheck`、`node tests/DraftExport.component.test.mjs`，以及一次正常材料。checks通过无新变更/反证不扩旧 accepted矩阵；第一次真实normal结果即交PM，返修/第二normal run由PM给同任务具体有界决定。
+
+## PM 独立亲验与到界接续
+
+后续派 W 前，本 PM 在本人自有local**独自**成文并封存不同新literal/完整baseline typed expected/六字段和全状态规则/新key，记录时间、基线和hash公开receipt；内容不交W/SUP、不取W或本次候选输出生成oracle，旧accepted私料不读。输入的Node/metadata/typed/raw数字/列表/unsaved string/form value与W public和本次首probe不同。先审完整材料/schema/flags/normal路径与独立expected兼容，再首集成本人生产build，亲跑同一完整正常链：Save→两实际附件→保四文本/未提交form→全DB零写→同DB/key新PID/profile无Save再下载。PM独立原值核查、实际请求/文件/进程/完整state与源码spec/Reference/call图共同形成能力证明；W delivered与PM acceptance/SUP接受分别记录。正常原件/失败保原址，不自动第二独验run。
+
+本任区间仍为原创建者三字段，未因完整冻结扩实现：
+
+```json
 {
   "scope": "作为唯一 integrating PM14-2243 冻结正常Xray下载已保存Draft YAML完整用户能力；完整核适用spec/Reference和真实provider-consumer，在本题三文档及自有.local内形成完整合同、精确后续候选路径/字段、最小W材料与PM独验安排，并完成最不确定序列化依赖的一次最小真实接口检查。本段不产品代码/W/远端/PR或merge。",
   "end_condition": "完整冻结与真实SQLite/原F05输出到候选YAML转换的最小接口结果形成首checkpoint，连同证据、未验边界、后续精确路径和有界续任/交接建议报告稳定SUPERVISOR；SUP在处理turn实际落实同能力下一有限段或唯一同任务接续。PM此处不自动扩实现，不用delivered冒完整能力已交；真实依赖且独立工作穷尽则准确decision交回。",
   "review_triggers": "新用户停令/关键业务或删除取舍、owner单写冲突、与已accepted或暂停mask实质重复、真实Reference不能保持完整typed/raw值而需改产品语义、源码/证明材料范围明显增长、未知原请求或上下文可靠性下降；提前复核并沿原PM任务交SUP，不自扩段。"
 }
+```
 
-首checkpoint报告稳定SUP，给完整冻结/实际接口/未验范围/精确后续候选权限以及具体连续性收益、当前可靠证据、下一失效点；此处不自动扩实现、不发delivered冒完整目标完成。SUP处理turn落实同能力有限接续或唯一同任务交接，岗位持续目标不因一个合同停止。收到原指令按WORKFLOW ack，普通status与checkpoint/decision分开；只向直属SUP报告。
+上下文恢复反思：原区间/owner/seed/原请求与可写范围未变；本任继续只到本页完整冻结、真实接口原件和首checkpoint。立即交接会拆断已读Node scalar/精度反证→薄适配→真实同库结果→后续允许路径/不同输入证明的对应；现依据为可复核startup/source/hash/原batch结果，已验与未验明确，没有混用#2239权限或旧oracle。若原source不可恢复、业务/删除/owner/mask冲突、数值需改变产品语义、范围/证明明显增长或上下文不可靠，提前交SUP。
+
+首checkpoint建议**同PM有限续任**至“按上述候选精确授权管理一名W完整实现/接线/材料；PM派前不同输入封存、首集成、自构建一次完整正常亲验，首结果checkpoint即到界”。收益是保持本题完整源/数字标记反证与最小正常证据安排的一致，避免新任重复必要来源与接口解释；可靠依据为本页完整冻结、原对象/配置/区间和版本、独立接口0差异且无产品run的准确边界。明确失效点为候选外路径/业务取舍/owner冲突、需第二normal proof或上下文可靠性下降；到首正常结果重新决定。若SUP判断不宜续任，沿原#2243启动唯一同任务继任，移交本页/原request-result/三文档commit/全部本题public source和原反证，不唤醒旧accepted。
+
+**首checkpoint发出后PM不自动扩段或写产品，不报delivered。** SUP在处理turn完整核并实际落实同能力下一有限段或唯一同任务接续，再结束其turn；普通ack不构成扩段。本PM的具体下一接续点是原#2243/本页“后续候选→W材料→PM一次正常结果”，待直属SUP明确决定。
+
+## 保全
+
+#2239/#2237/#2235与全部旧accepted复用，旧PM/W不唤醒。#2232/mask暂停禁恢复/重试/换名/seam.py/规避；本题格式转换不执行mask/Core能力。全部旧树refs/DB-key/input-expected/seal/成功失败/消息原址保持，custody不授回收。VM22/23 writer=null不等于idle，NAS与既有宿主保护/正常Agent/Core保持，本段零远端操作。shared/local main占用与旧2237 remote缺席差异不动。关键业务或删除业务代码沿PM→SUP→用户具体说明作用/原因/影响；普通技术按已核Reference自主执行。

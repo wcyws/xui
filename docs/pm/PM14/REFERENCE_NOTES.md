@@ -1,5 +1,41 @@
 # PM14 Reference 采用依据
 
+## #2243 已保存 Draft YAML
+
+XUI产品读取基线 `d3d4fc041c8fd3a0d9004fbd2a6179ab68cf3ce5`，assigned seed `e23d0e0ba1473ec2e83b1351c9a7f3fd0013ec00`；完整行为/权限/未验/后续材料取 [原 Task 完整冻结](workers/draft-yaml-export.md)。按 REFERENCES/manifest 的本题路由实际读原 F05/存储/完整 typed/raw JSON 单元、原 HTTP/REST/页面与既有有效 JSON 导出 Reference记录；旧 accepted input/expected/DB/key 不读，共享 Reference checkout/pin 不改。
+
+最高优先直接复用 `backup.DraftExportService.ExportNodeDraft`→原同库 WithTx/GetTx→`encoding/json.Marshal(fullDraft)`，不重写 SQL/validator/投影。完整 Draft 的 JSON-only tags、嵌入 flatten、XHTTPRange custom JSON、transport/security大小写及 RawMessage/raw_patch决定转换输入必须是这个完整 JSON，不能用默认 yaml.Marshal(Draft) 改形状。现 DraftExport/REST/同来源单调 key/原 Blob下载已实读，保既有 3x-ui `2730e4d...`/单元/GPL注释，来源与旧 fixed/fresh对比取下方 #2237有效记录；没有本任新实测3x-ui latest的声明。
+
+| 实际完整 source 单元 | 固定/fresh实际结果 | 本题采用/必要差异 |
+|---|---|---|
+| Xray `infra/conf/serial/loader.go` 的 DecodeYAMLConfig/LoadYAMLConfig | [固定5ca6f4b7](https://github.com/XTLS/Xray-core/blob/5ca6f4b7d4dc20a881d4330e498892697627ec0c/infra/conf/serial/loader.go) 与本次 upstream HEAD [1c8bf406](https://github.com/XTLS/Xray-core/blob/1c8bf4067b881e5f21442882013d0617e4d5dc6d/infra/conf/serial/loader.go) 同文，read→ghodss.YAMLToJSON→typed JSON→Build | 核参考格式转换方向；这是 Core 输入，未证明 XUI Draft/YAML输出，不移植Core reader/Builder |
+| ghodss yaml.go JSONToYAML/YAMLToJSON 及实际 v2 numeric resolve/emit 路径 | fixed/current HEAD均 [d8423dc](https://github.com/ghodss/yaml/blob/d8423dcdf3440d0a5baffc6f90a11e4128545620/yaml.go)，两源 SHA256 `cbb466a0ddb307f4baa34ca4d9d880a623d8104fe23cb23984f3b7d591c716c9`；实际调用版 `v1.0.1-0.20220118164431-d8423dcdf344`/yaml.v2 v2.4.0 | generic Go值重编码可保 int64/uint64，但部分 raw >64bit/decimal/underflow变float64；一次同SQLite来源rich七处实际差异，不能直接采用 |
+| [go-yaml/yaml v3.0.1](https://github.com/go-yaml/yaml/tree/f6f7691b1fdeb513f56608cd2c32c51f8194bf51) decode.go parser.node / decoder.unmarshal，encode.go encoder.node，resolve.go resolve | 原包 `gopkg.in/yaml.v3 v3.0.1` tag实核 `f6f7691b1fdeb513f56608cd2c32c51f8194bf51`；fresh stable `go.yaml.in/yaml/v3 v3.0.6` tag peeled [5a62aba6](https://github.com/yaml/go-yaml/tree/5a62aba63b773192cd10ab954e21e143d7b00c7a)，四完整单位同文 | 直接采用Node parse/emit，不取resolver返回的Go数值重编码；root sum已有固定版两个校验和，未来只需direct require，选固定成熟最小版本，无全库升级 |
+| goccy JSONToYAML 完整单位与 AST numeric 类型 | 本次HEAD [edee2f91](https://github.com/goccy/go-yaml/blob/edee2f91616c6d73112a13e7c0dbde72ce938877/yaml.go)；JSONToYAML仍先Unmarshal generic值再Marshal，AST Float.Value为float64 | source未提供更短保精度路径，不增加这套依赖；只核source，未做其real-interface pass/fail声明 |
+| [RFC9512 media registration](https://www.rfc-editor.org/rfc/rfc9512.html#section-2.1) | application/yaml；.yaml优先，无必需/可选参数 | 新YAML附件用application/yaml/xui-node-draft.yaml，旧JSON MIME/filename保持；不使用未注册旧alias |
+
+yaml.v3 Node的parser保 scalar.Value，direct-node decode不构造scalar Go value，encoder直接 emit Value。必要小适配只递归清 mapping/sequence FlowStyle，让输出可读block YAML；对 plain JSON数值按 `.eE` 明确 `!!int/!!float`，防原resolver把超uint64整数归float、超float64指数归str。JSON原 quoted string/time仍str；RawMessage各位置由整树转换，无字段选择、数值解析/rounding/范围拒绝。未新增format框架或缓存。其libyaml移植文件遵循MIT，其余Apache-2.0；作为依赖保原license/notice，原3x-ui片段GPL标注保持。
+
+本次实际upstream查询在 2026-11-07；gopkg固定包和fresh stable相关单位比对见 assigned `.local/draft-yaml-export/reference/{source-metadata.json,version-tags.jsonl,module-versions.json,go-yaml-fixed-latest-unit-diff.json,xray-yaml-fixed-latest.json}`及完整source/module cache。yaml/go-yaml master HEAD `2008d62a...`不是本题选择版；只比较实际必要stable单位，不称整个库/所有版本行为等价。Generic序列化依赖的精准pin/依据记录在本题，不扩共享manifest/catalog。
+
+### 一次真实接口与独立读回
+
+唯一batch原 SQLite Draft migrations/Repository fixture准备后 query_only=1，原 F05 四次WithTx/GetTx（三成功+一missing）。run前本人新公开literal hash `83bbbc25d02e2bffcaa739cf778d0b524dd41c314156313f2426f6ac741eddad`；每份原JSON送ghodss和候选Node输出。本次调用程序是本人隔离local代码，没有产品变化或正常Controller/browser执行。
+
+独立采用 [ruamel.yaml 0.19.1](https://yaml.dev/doc/ruamel.yaml/) 的实际 `YAML.compose`/`Composer.compose_scalar_node`/ScalarNode单元：compose representation tree保 event.value，不构造Pythonfloat；YAML1.2 pure解析后Python int/Decimal逐值对照预先literal metadata/raw与完整保存SQL六列。PyPI官方wheelSHA256 `27592957fedf6e0b62f281e96effd28043345e0e66001f97683aa9a40c667c93`已核、本人隔离环境安装；不以ghodss roundtrip或产品同库decoder作为独立数值oracle。
+
+| case | 原JSON / 候选YAML bytes | 独立语义结果 |
+|---|---:|---|
+| rich | 7424 / 11295 | 完整sixfields/全typed/inactive arms/int64-uint64/raw整数与长decimal/±4000exponent/null/string/重复列表，差异0 |
+| absent | 340 / 379 | raw false/null、[]/空metadata，差异0 |
+| present-null | 414 / 453 | raw true/null、inbounds null与outbounds []，差异0 |
+
+ghodss rich七处反证包括 `0.31415926535897932384626433832795028841971693993751`→`0.3141592653589793`、raw超64bit integer近似、`1e-4000`→0；其两空态通过，不能据此缩减原完整源合同。候选三案全部通过；原missing保not_found/sql.ErrNoRows/零bytes。SQL完整行/schema/total_changes12→12与DBhash前后一致，隔离build/probe/comparison均exit0，root go.mod/go.sum未变。
+
+原件入口 `.local/draft-yaml-export/interface-01/{receipt.json,semantic-comparison.json,sql-before.json,sql-after.json,*.source.json,*.ghodss.yaml,*.node.yaml,probe.sqlite}` 和 `probe/{main.go,verify.py,input.literal.json,interface-01-command.json,build-receipt.json,*stdout.txt,*stderr.txt}`；所有原负例与源hash保留，公开普通接口输入不是未来PM独验私料。
+
+本次只证最不确定转换与原SQLite接口（Draft migrations/journal_mode=delete），未证新HTTP/REST/UI/正常WAL全root/保编辑/同DB-key新PID-profile。Task下一段材料直接复用已核公开原JSON export的完整准备/Save→原download/四文本/实际原HTTP字节与公开 accepted JSON import材料的namespace/process/ports/CDP/只读全schema-table-row-BLOB单元；不复用旧私有fixture、导入/Compile/mask链或旧正常现场。Future normal材料新增独立YAML比较、真实未提交Basic tag和JSON/YAML两个原附件，PM派前不同输入封存后独立亲验。本首接口不冒整能力已交。
+
 ## #2239 正常 Xray 导入 Draft JSON
 
 读取基线为 XUI `77920df46a3ae5a2730a12ed17dee6cd30d08940`，行为与证明边界取 [原任务首冻结](workers/draft-json-import.md)。本题没有打开旧 accepted 私有 input/expected/DB/key，原 #2237 文档只作为已交六字段 typed格式及限制来源。
