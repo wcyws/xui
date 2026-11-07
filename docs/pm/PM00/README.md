@@ -1,5 +1,9 @@
 # PM00 — Controller Platform, Store Core & Task Runtime
 
+## 已保存 Draft JSON 附属装配 #2237
+
+Integrating PM14-2237 在原 caller-owned DB/transactor/draftRepository 上装配 `Services.DraftExporter`，构造只注入；C02-F01 下薄 `recovery.NewDraftExportHandler` 注册 bodyless/queryless `GET /api/v1/nodes/{id}/draft/export`。C27-F05 一次 WithTx→原 C01-F21.GetTx→完整 Draft JSON，缺行/读失败保原错误，不初始化或读取 NodeClients；C02-F03 只处理失败 envelope，成功为原 JSON 附件 bytes。C01-F02 的本题 GET 只读 caller 不改变原 B GET 或事务算法；C02-F54 仍 DD。合同、正常嵌入 SPA 与独立验收状态取 [唯一任务](../PM14/workers/draft-json-export.md)，永久平台 ownership 和原资源生命周期保持。
+
 ## Controller Docker 部署 #2032
 
 Integrating PM00-2032 已交可 save/load/run 的 `linux/amd64` Controller 镜像 `xui-controller:2033-b43c6f15`，原生产单程序/API/嵌入SPA/SQLite/加密凭据/共享出站SSH和Linux直接运行合同保持，永久ownership不变。PM独立正常LAN UI/API、外部Node SSH/System/两次固定apt、同整DB/key新容器/新browser回读与继续控制、旧Task/log不重放、key/TLS拒绝及原key恢复和SIGTERMexit0已通过。实际版本、原件及[build/save/load/run说明](CONTROLLER_DEPLOYMENT.md)、[唯一合同与亲验](workers/controller-docker-deployment.md)是入口。实测LAN；普通-p/public/生产证书信任未实测，受限host runtime不成为产品部署平台要求；本轮完成后的用户手动root接续取任务正文。

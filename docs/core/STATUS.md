@@ -1,5 +1,7 @@
 # XUI 当前状态
 
+[#2237 已保存 Draft JSON](../pm/PM14/workers/draft-json-export.md)由唯一新 integrating PM14-2237 在已审首冻结后实施：一名正式非fork Worker 负责同库 GetTx→完整六字段 JSON 附件及正常 Xray 原 Blob 入口，PM派前封存不同输入亲验 Save→下载→保编辑→同库新PID/profile再下载。产品实现、独立验收、同一产品 PR 与 Role/资源收口状态以该唯一任务及消息箱为准，首接缝或 Worker delivered 不替产品交付。C27-F05 的JSON独立结果，不包含 YAML/C27-F06导入或整项备份恢复；永久owner及暂停 #2232/mask、全部accepted资源保持。
+
 VLESS 有序 TCP mask 已接入同次 Clients native/Blob/ZIP。Sudoku/header-custom 数组保原序、重复和原值，TCP Sudoku 可在任意位置。Worker RAW/TLS 有效阶段与 PM 独立 Maple/Slate WS/TLS 整场取各自固定 Core 原件，格式资格与实测动态连通范围分开。产品、生命周期和保管取原任务与 Issue。[能力与独验证据 #2230](../pm/PM15/workers/vless-tcp-mask-chain-native.md)
 
 HY2 有序 UDP mask 已接通同次 Clients native/ZIP。Lichen 和 PM 独立 Garnet 在固定 Core 上分别验证正常保存、应用、原文件双向、错序及原文件恢复。格式资格保原顺序、重复和多层 standalone，固定 Sudoku 只在末位。原来源、历史认证、当前资格、raw/Base64 与 ZIP 空包语义沿共享合同。[产品与原件 #2228](../pm/PM15/workers/hy2-udp-mask-chain-native.md)

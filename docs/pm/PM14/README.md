@@ -9,7 +9,7 @@
 
 唯一 integrating PM 为新独立 PM14-2237，直属 SUPERVISOR，tracking #1081、父目标 #1403；沿 `codex/pm14-draft-json-export-2237`、基线 `8b9eeb65df5a626f7d281a61e3d593fd7a84f110` 推进。完整首冻结取 [唯一任务](workers/draft-json-export.md)，固定与 fresh Reference 的实际比较取 [本题采用依据](REFERENCE_NOTES.md#2237-已保存-draft-json)。
 
-首冻结0894与三份六字段/精度/raw patch/顺序/28表纯读接缝已经SUP完整审查，3928决定明确接续仅#2237至完整用户结果和生命周期交清：唯一正式W全链实施并随交正常嵌入SPA Save→实际原Blob→保编辑→同库新PID/profile材料，PM派前封存不同输入亲验，spec/复用/call/docs同唯一产品PR集成/merge与W验收收口。C01-F02 caller/state镜像及本地新DB/key/FK必要synthetic unusable credential/Node准备已精确获准；无VM/NAS/真实SSH或身份Binding/A-B业务写。当前唯一W待create，产品未交、PR未建；实际启动及终态取唯一任务public控制材料。C27-F05→C10-F01旧边纠正为同库WithTx/GetTx，永久ownership保持，C02-F54仍为DD；YAML/C27-F06未交，不宣称整个备份恢复完成。#2232/mask暂停与全部accepted资源保持。
+首冻结0894与三份六字段/精度/raw patch/顺序/28表纯读接缝已经SUP完整审查，3928决定明确接续仅#2237至完整用户结果和生命周期交清：唯一正式W全链实施并随交正常嵌入SPA Save→实际原Blob→保编辑→同库新PID/profile材料，PM派前封存不同输入亲验，spec/复用/call/docs同唯一产品PR集成/merge与W验收收口。C01-F02 caller/state镜像及本地新DB/key/FK必要synthetic unusable credential/Node准备已精确获准；无VM/NAS/真实SSH或身份Binding/A-B业务写。唯一W14-2237已一次create并核实际 `gpt-6.1-sol/high/never/full`、独立detached树、原完整6707字符首input与持久非fork；PM原生目录保持，独立私料已派前封存。产品未交、PR未建；原request/result及实际thread/turn取assigned `.local/draft-json-export/control/worker-start-receipt.json`，终态取唯一任务。C27-F05→C10-F01旧边纠正为同库WithTx/GetTx，永久ownership保持，C02-F54仍为DD；YAML/C27-F06未交，不宣称整个备份恢复完成。#2232/mask暂停与全部accepted资源保持。
 
 ## 文档责任与恢复入口
 

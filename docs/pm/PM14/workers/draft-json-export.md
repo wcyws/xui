@@ -1,6 +1,6 @@
 # #2237：正常 Xray 下载已保存完整 Draft JSON
 
-状态：**首冻结 `0894db2d092be422f09465068f0928837e3b516f` 已经 SUP 完整审查；原 #2237 实施接续已明确授权，产品未交付，唯一 Worker 待创建，产品 PR 未创建。** 本文件为当前实施合同；首区间原文与原证据保留于上述提交与 assigned 材料。
+状态：**首冻结 `0894db2d092be422f09465068f0928837e3b516f` 已经 SUP 完整审查；原 #2237 实施接续已明确授权，唯一 Worker W14-2237 已核启动，产品未交付，产品 PR 未创建。** 本文件为当前实施合同；首区间原文与原证据保留于上述提交与 assigned 材料。
 
 ## 本任工作区间与身份
 
@@ -25,6 +25,8 @@
 本次续任收益仍是 GetTx纯读/保存规范化/同库真实边/source-list→editor-key→原Blob的耦合能直接约束实施与独立证明；原身份、基线、源码pin、只验provider而未验SPA边界清楚，未混入旧accepted前提。只续至本题完整交清；上述反证、资源/路径增长、理解或上下文失可靠时先交清，不借本决定滚动跨题。
 
 Worker预定标识 `W14-2237`，唯一直接PM为 `PM14-2237`；初始 `gpt-6.1-sol/high/never/danger-full-access`，理由是已核清的有界完整链使用DELIVERY默认；仅按矩阵在原thread自然结束后的必要新turn升档。Worker cwd/detached实际分配与唯一create/request/result/首非空turn/持久非fork核验另存本题public控制材料；模型和slot事实未核前不冒报启动成功。PM与Worker分别只写本人工作树，本任务的Worker交付段由W维护，PM在交回后写验收段，避免同一段双写。
+
+实际唯一create：W14-2237 thread `01a1b3ce-6886-7f52-94f4-8b671b2017cc`，首turn `01a1b3ce-68ec-7292-9d6d-2b75fd2f0b49`；assigned cwd为PM树下 `.worktrees/w14-draft-json-export-2237`，detached `29e1c8408ebcb15d20c9d1d39ee7b414b9bd3cd1`。原request/result、native live/thread-list及原rollout首完整6707字符input已核，`gpt-6.1-sol/high/never/dangerFullAccess`、`forkedFromId/parentThreadId=null/ephemeral=false`，持久rollout存在。public receipt为assigned `.local/draft-json-export/control/worker-start-receipt.json`；PM登记与原生cwd在分配和create后均保持原assigned，未改登记或强停turn。
 
 正常材料的最小输入界面固定为 literal JSON `node_id`、`node_alias`、`initial_draft_version`（十进制字符串，避免准备器JS数转换）、`initial_created_at`、`initial_updated_at`、`initial_last_applied_revision`（仅synthetic metadata，不创建Revision/声称已应用）、完整 `document`、`unsaved_texts`（四组中明确提供的原文本）；命令接受 `--input <文件> --out <新目录>`，并可用 `--key-file <已封存本地Base64 key文件>` 使用亲验者自己的key。Fixture读取/填写须沿已有lossless-json或raw group文本保大整数，不能先JS JSON.parse/stringify再送Save。PM派前封存自己的不同literal/typed期望/规则与key，仅记录封存事实和hash，不向W或SUP交验收私料。
 

@@ -28,6 +28,7 @@
 | POST | `/api/v1/nodes/{id}/outbounds/{outbound_id}/copy` | C08-F07 附属HTTP，无新Function ID | C08-F07；原四required string+optional download目标ID，普通四matching/原六完整typed、三引用、原同Tx Patch保存 | PM15；[完整合同](../pm/PM15/workers/cross-node-vless-outbound-copy.md) |
 | POST | `/api/v1/nodes/{id}/clone` | C02-F16 | C08-F05 | PM15 |
 | GET | `/api/v1/nodes/{id}/draft` | C02-F17 | C10-F01 | PM17；PM00 #1296 已接入真实 Controller/Services/BuildRouter |
+| GET | `/api/v1/nodes/{id}/draft/export` | C02-F01 附属 NewDraftExportHandler；成功原 JSON bytes，失败 C02-F03 envelope | C27-F05：同库 WithTx→C01-F21.GetTx 完整已保存 typed Draft | integrating PM14 #2237；[精确合同](../pm/PM14/workers/draft-json-export.md) |
 | PATCH | `/api/v1/nodes/{id}/draft` | C02-F18 | C10-F02 | PM17 |
 | POST | `/api/v1/nodes/{id}/draft/validate` | C02-F19 | C10-F05 | PM17 |
 | POST | `/api/v1/nodes/{id}/draft/compile` | C02-F20 | C10-F06 | PM17 |
@@ -304,6 +305,12 @@ source dependency/common dialer/一层 typed `vless.download_settings.sockopt.di
 200 common data `{draft,outbound_id}`为真实目标readback。JSON语法/类型/非对象/尾随API_BAD_JSON400；原required/null/unknown、optional显式null、同Node/空tag/不支持或坏matching、三引用presence/ID-tag歧义INVALID_ARGUMENT400；缺保存Draft/源对象/映射NOT_FOUND404；保留新tag冲突CONFLICT409；unavailable503。provider code/cause/request_id保持，未知事务失败 `templates.copy_outbound_failed`→INTERNAL_ERROR500；全部失败零结果、零Copy提交，无retry/fake200。
 
 原同库一次WithTx/GetTx→C13-F01完整deep carrier（含id/level/七arms/advanced/download/opaque）→原PatchService(copyDraftTx)仅目标Outbounds末尾append→原SaveTx/readback→commit。只target document/draft_version/updated_at且版本+1，不初始化缺Draft、不写身份/Binding/A-B/Task/revision/applied/key；原GET初始化准备另列。Web取view.draft saved source、保source local/失败三参数，原目标六字段独立Save、同DB-key新PID-profile实际控件/full12 Compile及Inbound Basic显式副本ID路由。旧模板四参数pure caller未传下载覆写保原值，template独立six gate不扩。仅append、不补Freedom/自动route；canonical排序可能改变implicit default，原提示保持。完整合同、证明/生命周期与defaultFreedom集合缺口取[唯一本题](../pm/PM15/workers/cross-node-vless-outbound-copy.md)，[#1965](../pm/PM15/workers/cross-node-outbound-copy.md)仅原六历史证明；无新Core/网络/Push/applied结果。
+
+### C27-F05 已保存 Draft JSON 附属 GET（#2237）
+
+`GET /api/v1/nodes/{id}/draft/export` 的唯一输入为精确保存 Node path ID，无 body/query；非法输入400，未装配503。一次原 same-DB WithTx→GetTx→encoding/json 返回完整 `node_id/draft_version/document/created_at/updated_at/last_applied_revision` 六字段，保全部 typed Document、列表顺序及 raw_patch presence/null/数值；不使用 GetOrCreateDraft、身份视图或 Compiler。缺行404、坏存储/事务/编码500，保原 cause，common 安全 code/message/request_id；无初始化或空成功。
+
+200 是原 JSON bytes，无成功 envelope：`Content-Type: application/json; charset=utf-8`、`Content-Disposition: attachment; filename=xui-node-draft.json`、`Cache-Control: no-store`、正确 Content-Length 与非空 X-Request-Id。C02-F03 仅错误；C02-F54仍DD。C29-F04 `exportNodeDraft` 成功只取 response.blob，再保存同 Blob；失败不产附件。正常 Xray 当前来源 Node list/editor key/页面请求代际隔离迟返，未保存编辑不入文件且保留。完整 typed 持久语义及正常 Save/原附件/保编辑/同库新PID-profile 证明与准确交付状态见 [唯一任务](../pm/PM14/workers/draft-json-export.md)；本题未交 YAML/导入，不宣称整项备份恢复完成。
 
 ### C02-F17 Draft GET HTTP冻结
 
