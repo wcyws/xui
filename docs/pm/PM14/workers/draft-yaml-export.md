@@ -246,6 +246,8 @@ Controller/Chrome四实际PID **3270951/3270963/3271178/3271190** 均capi UID100
 
 504件新私有原件/脚本已独自封存，公开seal SHA256 `a3449e3e3fae59fb5bd431a4b5bf6303ed30674682b5f83c4e0a36a8e5af108c`；input/expected/key的hash与0400保持。对外仅版本/hash/时点/规则及控制统计，值/DB/key/oracle脚本不给SUP/W/Reviewer。附加prebuild检查误用resolved系统Python导致ruamel缺失的首失败及未执行旧生成物额外副本事实保留，原标准构建独立成功且旧proof根/refs/seals不改；实际venv0.19.1已定向核。fixture author工具输入语法失败、gh旧CLI不支持baseRefOid、全部旧失败和原W初始setup日志覆写缺口不重造。六材料及其通用Worker限制文字不改，本次执行者确为原PM新独立输入；normal1仍只属旧输入/旧产品，normal2只属本输入/5298，不称全库全部输入或产品accepted。
 
+附加原件分析的importlib读取原verify.py时，Python于17:32:29Z在材料目录生成一个未跟踪`__pycache__/verify.cpython-312.pyc`（14435 bytes、UID1002）；六材料源和全部产品blob不变。首次推送前clean-tree检查因此失败，尚未执行push，首失败有据。该缓存生成位置不在预定自有忽略根；原文件原址和自有public副本保全、不提交、不删除/迁移、不改材料或再跑。此生成位置限制随首checkpoint明确交SUP，不能写成整个working tree全clean；实际tracked tree只含获授四文档，私有504原件seal仍不变。
+
 当前首结果checkpoint的后续提供者为稳定SUP：建议明确同任务唯一新固定head正式审查区间，按版复用未变原判断，核完整spec/Reference/原PR、两Go修正和本次正常证据限制；不重启已accepted Reviewer，PM不创建/管理Reviewer。没有新反证时无需normal3/产品材料返修；正式结论后由SUP另定原PM/W验收及正常merge收口范围。本PM到界不自动扩段或报整能力delivered，交checkpoint后以blocked等SUP实际下一有限区间/唯一接续，普通ack不是所需输入。
 
 本人下一有限续任建议仅限固定head审查配合与首结论checkpoint。连续性收益是本PM刚把完整保存源、三类修正、新私有派前预期和HTTP/Blob/编辑/全root/reopen的实际对应核清，能直接解释证据归属而不重建私有oracle；可靠依据为原对象/单写、21同blob、一次run、完整原件和准确归一化/日志/取证限制，无产品新反证；失效点为首正式结论或更早固定源改变、precision/完整值/零写反证、owner/业务删除/候选外资源/需normal3、证明显著增长或上下文不可靠。此建议须SUP明确实际委任，当前4026区间不延长；不适合续任则由SUP沿唯一原任务落实同任务接续。

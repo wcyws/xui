@@ -52,7 +52,7 @@ PM15:56:11Z先成文新public三literal/完整六字段-EmptyDocument typed expe
 
 真实63schema/28表/31行/1BLOB全快照及4个下载窗口DB/WAL/SHM/key/config只读bytes/stat均保持，只有一次Save变原三列。setup/Save WAL/关闭checkpoint与只读重开空WAL/SHM的物理变化、setup期一次非稳定WAL读取均原址保留并与下载窗口分开说明。四主PID exit0/不存在、初末0listener、同fresh only-lo namespace/host保持有据；既存sshd ns-link权限读取缺口通过定向只读net/dev确认在测试隔离外，未用root读/SSH。附加prebuild检查误把venv解析为系统Python的首失败与旧生成物额外副本未执行事实保留，正确venv0.19.1已核，实际productionbuild仍仅一次成功；未重跑旧tests或normal。
 
-公开版本/hash/时点/规则/控制结果取PM自有`normal2-interval/`及原Task/Issue，504件新私有原件seal由原PM独自保管，值/DB/key/oracle脚本不交SUP/W/Reviewer。实际fixed5298正常PASS仅对本次新输入成立，最后可审head仅四current文档同产品blob；normal3、产品材料返修、正式复审/W或产品accept/merge仍须SUP明确下一有限区间，当前只交首完整结果checkpoint。
+公开版本/hash/时点/规则/控制结果取PM自有`normal2-interval/`及原Task/Issue，504件新私有原件seal由原PM独自保管，值/DB/key/oracle脚本不交SUP/W/Reviewer。附加原件分析import原verify.py产生材料目录中一个未跟踪Python bytecode缓存，生成位置未事前重定向到自有忽略根；首clean-tree推送前检查失败（未push）、原cache/副本与首失败保留、不提交、不清理，六材料源和产品blob不变，准确限制交SUP，不冒whole tree clean。实际fixed5298正常PASS仅对本次新输入成立，最后可审head仅四current文档同产品blob；normal3、产品材料返修、正式复审/W或产品accept/merge仍须SUP明确下一有限区间，当前只交首完整结果checkpoint。
 
 ## #2239 正常 Xray 导入 Draft JSON
 
