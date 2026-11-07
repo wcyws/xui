@@ -15,13 +15,13 @@
 
 完整单位 hash/equality取 `reference/units.json` 与 `unit-*.diff`：前五相同，Save不同。文件整份不同不等于适用单元改变；原实际读取/本任版本复核与新消费核查分别记录，不把SUP旧summary冒称本任独立实测。
 
-原源码复用顺序已落实到一次可运行provider材料：F03原schema→单次writer.Save；`templates/copy_inbound.go` 的 Save→SaveTx adapter；原F21 GetTx/F22 SaveTx/事务读回。本次唯一W首实现已沿正常Xray原source-taggedNode/递增key/四文本/active/formsEditKey、REST raw File/common error/lossless response与standard JSON/common adapter接线；PM只读首实现已核，终包材料/集成/独立proof尚未完成。原provider新SQLite仅证明metadata/全typed/数值/重开，未运行产品或Core；null兼容来自现Go slice/F22 typed范围，Reference数组append不构成拒绝该范围的依据。
+原源码复用顺序已落实到一次可运行provider材料：F03原schema→单次writer.Save；`templates/copy_inbound.go` 的 Save→SaveTx adapter；原F21 GetTx/F22 SaveTx/事务读回。本次唯一W首实现已沿正常Xray原source-taggedNode/递增key/四文本/active/formsEditKey、REST raw File/common error/lossless response与standard JSON/common adapter接线；PM原22产品同版完整审查已核，875bb01e材料兼容终包已首集成，独立proof尚未完成。原provider新SQLite仅证明metadata/全typed/数值/重开，未运行产品或Core；null兼容来自现Go slice/F22 typed范围，Reference数组append不构成拒绝该范围的依据。
 
-3950纠偏的普通技术直接采用本库既有 `ClientsPage` 的 `view?.draft.document.inbounds ?? []` 只读呈现方式，结合两Copy/Relay/Hostname完整实际选择条件与Templates已有连续可选链；新增精确路径仅RelayPanel、HostnameBindingEditor、TemplatesPage三个文件，源筛选已null安全处保持。完整消费行为/原位签名与最小证明以 [任务对应章节](workers/draft-json-import.md#nullable-直接消费与最小呈现选择) 为唯一合同，原逐单元行位/hash及冻结边界取 `.local/draft-json-import/pm3951-successor/consumer-basis.json`。3955完整修正已审，SUP3957精确权限保持，3966原段保留，当前按SUP3980明确有限续接；唯一W首实现含五消费者最小只读适配及focused结果报告，PM未集成/独立亲验，不复跑旧accepted矩阵。
+3950纠偏的普通技术直接采用本库既有 `ClientsPage` 的 `view?.draft.document.inbounds ?? []` 只读呈现方式，结合两Copy/Relay/Hostname完整实际选择条件与Templates已有连续可选链；新增精确路径仅RelayPanel、HostnameBindingEditor、TemplatesPage三个文件，源筛选已null安全处保持。完整消费行为/原位签名与最小证明以 [任务对应章节](workers/draft-json-import.md#nullable-直接消费与最小呈现选择) 为唯一合同，原逐单元行位/hash及冻结边界取 `.local/draft-json-import/pm3951-successor/consumer-basis.json`。3955完整修正已审，SUP3957精确权限保持，3966原段保留，当前按SUP3980明确有限续接；唯一W首实现含五消费者最小只读适配及focused结果报告，PM已首集成但尚未独立亲验，不复跑旧accepted矩阵。
 
 代码直接调用现XUI符号，必要UI小片段遵循现文件的来源标注。XUI既有recovery/DraftExport已记录3x-ui fixed SHA/单元/GNU GPL v3；复用这些既有片段时保相关标注，GPL正文仍取 `internal/contracts/trafficpolicy/LICENSE.3x-ui`。首冻结阶段没有产品代码拷贝；本次W首实现沿原provider/页面链，完整来源与最终提交随唯一W首完整包核验，PM尚未产品验收。
 
-原W终包145bfe9e及第一新接口正常passed已交回，PM完整新runner/README和未变版setup/provider/consumer审查复用上述来源。3979静态反证是setup额外private_key-only guard与公开合法Go CredentialKind及原封存不兼容；原记录/九件seal与proof=0保留。SUP3980已明确同PM/同W有限接续原材料兼容及纯中心无SSH准备，静态/语法/setup build验证后由PM首集成和原一次独立正常proof；不授第二W正常run。完整必要实际源码显示标准root立即启用polling，原config无停用开关，auth resolver合法支持password/private_key，password经原net.Dialer再SSH handshake；本机既有Linux独立网络namespace可用。最小材料准备优先用这个本地运行环境隔离，保持fixture/原key/正常启动与产品路径，不改变固定Reference/provider合同；具体最终材料和运行前核验随原W交付审查。PM当前仍未集成/亲验，原seal/固定来源及全部成功失败保全。
+原W终包145bfe9e及第一新接口正常passed已交回，PM完整新runner/README和未变版setup/provider/consumer审查复用上述来源。3979静态反证是setup额外private_key-only guard与公开合法Go CredentialKind及原封存不兼容；原记录/九件seal与proof=0保留。SUP3980已明确同PM/同W有限接续原材料兼容及纯中心无SSH准备，静态/语法/setup build验证后由PM首集成和原一次独立正常proof；不授第二W正常run。完整必要实际源码显示标准root立即启用polling，原config无停用开关，auth resolver合法支持password/private_key，password经原net.Dialer再SSH handshake；本机既有Linux独立网络namespace可用。最小材料准备优先用这个本地运行环境隔离，保持fixture/原key/正常启动与产品路径，不改变固定Reference/provider合同；原W875bb01e终包仅setup/run/README三文件完成此最小兼容，完整diff与静态/空namespace准备及原文件保全已审，PM首集成0b545a1d五材料与终包逐byte一致。PM当前已首集成、proof=0尚未亲验，原seal/固定来源及全部成功失败保全。
 
 ## #2237 已保存 Draft JSON
 

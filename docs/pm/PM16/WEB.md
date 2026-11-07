@@ -584,7 +584,8 @@ Save returns a real persisted version and database timestamps; manual re-read
 uses GET. Save/preview never Push, create Task/revision, update applied identity,
 or write PM04/traffic policy state. Validation displays backend `valid` and
 findings rather than treating `ok:true` as configuration success. Compile
-retains the full twelve-field backend artifact; final `json` is rendered from
+retains the full fourteen-field backend artifact, including the original
+`service_identities` and `relay_outbounds` values; final `json` is rendered from
 the backend object, with warnings/maps/trace available. Missing Profile and other
 backend errors remain errors. Editing/saving invalidates older results; the
 compile wire has no source Draft version, so the UI cannot claim an atomic
@@ -593,9 +594,27 @@ confirmed identity and cannot establish that a new edit is applied.
 
 The original snapshot/live rich Task UI and explicit mock provider remain;
 unavailable production snapshot methods do not block the Draft workspace.
-Mock/unavailable clients return structured unavailable for the four new
-methods rather than fabricate a saved Draft or compiled result. The existing
+Mock/unavailable clients return structured unavailable for the Draft methods
+and JSON import rather than fabricate a saved Draft or compiled result. The existing
 Deployments link leads to a separate explicit Push of saved data.
+
+The [Draft JSON import contract](../PM14/workers/draft-json-import.md) adds an
+explicit File confirmation for the currently selected persisted Node.
+`importNodeDraft(nodeId, file, signal)` sends the original File bytes and reads
+the complete saved response through the existing lossless Draft decoder.
+Cancel preserves the local editor and sends no import request. Success uses
+the original action/source guards and `acceptView` to replace all four editor
+texts and invalidate prepared forms; file metadata never selects the target
+or restores its version, timestamps, identity, or applied revision.
+
+Only `DraftDocument.inbounds` and `outbounds` additionally accept wire null.
+Their editor texts remain `null`. The two Copy editors, Relay source list,
+Hostname binding lookup, and Templates target selectors use empty collections
+only for read-only lookup and presentation, retaining their original explicit
+selection, required-reference, reset, and missing-reference conditions.
+They do not assign an empty list back to the Document. The existing four-group
+PATCH null rejection and original Clients guards remain; administrators restore
+lists explicitly through the original editor before Save and Compile.
 
 The [frozen task](workers/draft-workspace-ui.md) defines the exact carrier/error
 contract and minimum production browser evidence. Production verification uses

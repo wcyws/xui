@@ -1,8 +1,8 @@
 # #2239 正常 Xray 导入 Draft JSON：完整冻结与首实现/独立proof合同（SUP3957权限 / SUP3980当前有限段）
 
-本文件初版由 SUP3949 委任，原 PM 的首冻结 SHA256 为 `f8d8422a8047f817b06a8cfd3780a884db14ff6c7b40032d9239c5ccb56ec7c1`。2026-11-07 唯一同任务继任按 SUP3950 的完整裁决原位补齐 nullable 直接消费和签名；原SUP3957下唯一W首完整包已交回，PM按3966 review_trigger交3979运行前材料Kind反证；现SUP3980已明确同PM/同W有限续接兼容与纯中心无SSH准备、首集成及原一次独立正常proof。原反证/成功失败保留，PM当前尚未集成、独立亲验或产品交付。唯一 integrating PM14-2239 直属 SUPERVISOR；Issue https://github.com/wcyws/xui/issues/2239，PM14 tracking #1081，父目标 #1403。assigned `/work/xui/.worktrees/pm14-draft-json-import-2239`，唯一分支 `codex/pm14-draft-json-import-2239`，基线 `77920df46a3ae5a2730a12ed17dee6cd30d08940`。原三文档未提交成果合法保留并原位修订，修订前副本在 `.local/draft-json-import/pm3951-successor/original/`；本冻结仍随未来唯一产品 PR 交付，首段不另开 PR。
+本文件初版由 SUP3949 委任，原 PM 的首冻结 SHA256 为 `f8d8422a8047f817b06a8cfd3780a884db14ff6c7b40032d9239c5ccb56ec7c1`。2026-11-07 唯一同任务继任按 SUP3950 的完整裁决原位补齐 nullable 直接消费和签名；原SUP3957下唯一W首完整包已交回，PM按3966 review_trigger交3979运行前材料Kind反证；现SUP3980已明确同PM/同W有限续接兼容与纯中心无SSH准备、首集成及原一次独立正常proof。原反证/成功失败保留，PM已在原唯一分支首集成完整产品和最终五材料，独立proof_run_count=0，尚未独立亲验或产品交付。唯一 integrating PM14-2239 直属 SUPERVISOR；Issue https://github.com/wcyws/xui/issues/2239，PM14 tracking #1081，父目标 #1403。assigned `/work/xui/.worktrees/pm14-draft-json-import-2239`，唯一分支 `codex/pm14-draft-json-import-2239`，基线 `77920df46a3ae5a2730a12ed17dee6cd30d08940`。原三文档未提交成果合法保留并原位修订，修订前副本在 `.local/draft-json-import/pm3951-successor/original/`；本冻结仍随未来唯一产品 PR 交付，首段不另开 PR。
 
-此前首冻结必须处理的直属裁决是 `/work/xui/.local/supervisor-independent-capability-20261106/sup3950-freeze-review.md`：核心导入语义和原 provider 证据有据，但原消费清单不完整，旧建议直接实现段未批准。修正冻结已由3955审结；SUP3957原生指令 `sup3957-2239-first-implementation-proof` 明确授本次有限实现、至多一正式Worker、一次独立正常proof与下表精确权限，正文保存在PM assigned `.local/draft-json-import/pm3957/instruction.json`。首冻结旧权限/等待不再适用，W首实现已有提交，PM完整集成、独立proof与验收未完成。
+此前首冻结必须处理的直属裁决是 `/work/xui/.local/supervisor-independent-capability-20261106/sup3950-freeze-review.md`：核心导入语义和原 provider 证据有据，但原消费清单不完整，旧建议直接实现段未批准。修正冻结已由3955审结；SUP3957原生指令 `sup3957-2239-first-implementation-proof` 明确授本次有限实现、至多一正式Worker、一次独立正常proof与下表精确权限，正文保存在PM assigned `.local/draft-json-import/pm3957/instruction.json`。首冻结旧权限/等待不再适用，W首实现已有提交，PM首完整集成已完成，独立proof与验收未完成。
 
 ## 目标与用户要求摘要
 
@@ -29,8 +29,8 @@ Reference：3x-ui固定2730e4d071ae7d05225d44930463fccfa89b630e；SUP fresh e535
 1. 文件载体与完整typed范围：#2237六字段JSON能被正常上传/读取；源metadata与目标身份/版本/时间/applied如何区分。不得盲恢复源Node、版本或应用事实。是否仅Document作为导入内容、明确目标如何选择、缺行如何处理，须按完整已有合同说明技术选择依据，不能从旧PM建议推业务已定。
 2. C27-F06如何显式构造目标完整Draft并调用现F03；目标version、时间/LastApplied由谁负责；完整替换与不merge/不改独立Client-Binding/A-B/revision的闭环。既有正常编辑允许基础schema有效但尚不可Compile，不能无依据新增整套Core校验或限制矩阵。若有实际新业务差异须先decision。
 3. 正常页面选文件、看目标/替换影响、取消/明确提交、pending/source隔离、成功回读与未保存本地编辑的处理；是何时持久化须清楚，不能把本地加载称中央导入。文件字节/typed大数/raw patch/presence按已保存语义保持，不借JS Number静默损失；错误保原cause且不回显secret。
-4. 原任已以一次最小真实现有 provider 调用验证最不确定接缝（F03 caller→真实Save/SaveTx→完整typed与metadata回读，新自有SQLite）；原始命令/源/输入依据/实际结果与限制在本题.local。本任按未变版本复用，不重跑 provider/run1、不读取原 input/expected/DB/key 建自己的期望。原冻结时新HTTP/页面尚未存在；本次W首实现已写，PM完整集成及独立证明仍未完成，不伪称已证明。
-5. 提交逐文件实现/材料/current候选allowlist、精确catalog字段/边/镜像、错误和日志、最小正常产品证明方案。Worker未来交必要可运行材料；PM派前准备不同输入/期望并亲自核正常UI导入→同DB/key新Controller/browser回读→继续编辑/Compile和独立状态保全，测试只证本结果，不复跑旧矩阵。版本及原材料失败如实保留。无获准债。
+4. 原任已以一次最小真实现有 provider 调用验证最不确定接缝（F03 caller→真实Save/SaveTx→完整typed与metadata回读，新自有SQLite）；原始命令/源/输入依据/实际结果与限制在本题.local。本任按未变版本复用，不重跑 provider/run1、不读取原 input/expected/DB/key 建自己的期望。原冻结时新HTTP/页面尚未存在；本次W首实现已写，PM首完整集成已完成，独立证明仍未完成，不伪称已证明。
+5. 提交逐文件实现/材料/current候选allowlist、精确catalog字段/边/镜像、错误和日志、最小正常产品证明方案。Worker已交必要可运行材料；PM使用原派前封存不同输入/期望并亲自核正常UI导入→同DB/key新Controller/browser回读→继续编辑/Compile和独立状态保全，测试只证本结果，不复跑旧矩阵。版本及原材料失败如实保留。无获准债。
 
 ## 本次权限、区间与实际执行权
 
@@ -62,7 +62,7 @@ SUP3957已明确授本次有限段，不再等旧首冻结许可。产品/材料
 
 消息箱仍 `/work/xui/tools/role-mailbox/role-mailbox`，本人PM14-2239仅向稳定SUPERVISOR报告；原3966实际换绑时SUP为 `01a1b478-b45e-7240-ae4b-7643c9720b3c`；当前SUP3980正式指令所载实际thread为 `01a1b502-f2d8-7353-8eaf-56c7e9301d1f`，按原稳定Role投递，不私发历史thread。本任Linux/HOME/CODEX_HOME、自有认证、native model/effort/never-full/cwd、首非空input三区间、持久列表/nonfork/no-parent和原request/result已实际核；完整理解与finish原回执在 `pm3966-successor-ready.md` / `pm3966/finish-handoff-result.json`。原3951/3954/旧归档保持，3966对应旧turn真实release且自然completed/error=null/fullqueue空后已finish、归档complete，不重create/register或代release。已审3955及原三文档/静态消费原件保存在 `pm3957/approved-original/`，旧provider/Reference与所有私料原址保留。
 
-3979运行前交回的原事实保留：W delivered3977材料setup117行额外要求Kind=private_key，而公开接口沿原合法CredentialKind；PM静态核原seal确认不兼容，没有启动setup/Controller/browser或正常proof。原9件seal hash/0400未变，新旧计划proof-root不存在，PM未集成/proof_run_count=0。原完整checkpoint在 assigned `.local/draft-json-import/pm3966/pre-run-interface-checkpoint.md`。现SUP3980已落实上述下一有限区间，PM已handled并定向核实际路径，按原W单写继续最小材料修正；先发布当前Task让原W实际取得/阅读并回执，再审材料闭合条件和首集成/原一次proof。SUP/W不读PM私料；本次不授第二W正常run、第二PM正常run、PR/merge或远端。
+3979运行前交回的原事实保留：W delivered3977材料setup117行额外要求Kind=private_key，而公开接口沿原合法CredentialKind；PM静态核原seal确认不兼容，没有启动setup/Controller/browser或正常proof。原9件seal hash/0400未变，新旧计划proof-root不存在，PM未集成/proof_run_count=0。原完整checkpoint在 assigned `.local/draft-json-import/pm3966/pre-run-interface-checkpoint.md`。现SUP3980已落实上述下一有限区间，PM已handled并定向核实际路径，原W已实际取得并完整阅读233a162a/Task SHA256 3f3f171f22f81548b49f4678f7c14ab306b5f4d6bb482912e0e3907bc09e42c9，handled回执3983；875bb01e终包delivered3984/自然completed/null/fullqueue空，PM已完整只读审查并handle3984/3985，未accepted。三材料兼容及无SSH准备条件闭合，PM已首集成，继续原一次独立正常proof。SUP/W不读PM私料；本次不授第二W正常run、第二PM正常run、PR/merge或远端。
 
 本段须执行到一W首完整包集成与一次正常独立proof首结果checkpoint，run无论passed/needs-fix即到界；不自动第二修正run、换W、产品merge、远端测试或第二能力。到界/反证/可靠性信号先按DELIVERY反思，给直属SUP完整结果与有限续任或交回依据，由SUP处理turn落实接续；不把W delivered当PM accepted。真实依赖且无独立动作才blocked，按原事件恢复，不循环wait。
 
@@ -250,9 +250,9 @@ W的setup.go/run.mjs必须能读调用者给的外部input/expected、原primary
 
 expected文件是派前独立literal：documents(initial_target/initial_other/imported/edited/nullable/restored)完整typed Document；versions为各次明确保存的精确int64；metadata为明确目标/原CreatedAt/LastApplied及实际writer UpdatedAt规则；compile列当前14字段和本次源/身份/映射/支持Core预期；cancel与独立表/otherDraft/A fixture保持规则。调用入口只读其原bytes。PM自己的第一份准备稿发现UI direct与非法/缺失VLESS payload，未派W/运行产品；旧根封存不改，新正确literal按freedom与每个VLESS decryption/flow写定，最小Compile依据是当前源码，不是复跑产品或从输出造期望。无须W读PM旧/新期望值；普通接口接线方法由W自主选择并写README原argv。
 
-派前封存的外部材料使用下列字段名和形状；这里仅公开接口，不公开任何PM literal值。W五材料60052d78和唯一Worker段145bfe9e已交回，cancel/preserve/numeric_tokens/service-relay数组断言已接且第一自有新接口正常自检passed；PM终包审查另发现setup额外Kind限制不兼容原封存，尚未集成或亲验。调用者原期望不修改或投影，不能把W自有例子通过当全部外部接口已闭合：
+派前封存的外部材料使用下列字段名和形状；这里仅公开接口，不公开任何PM literal值。W五材料60052d78和唯一Worker段145bfe9e已交回，cancel/preserve/numeric_tokens/service-relay数组断言已接且第一自有新接口正常自检passed；3979 PM终包审查发现setup额外Kind限制不兼容原封存；SUP3980下875bb01e三材料已闭合合法Kind与纯中心无SSH准备并首集成，PM尚未亲验。调用者原期望不修改或投影，不能把W自有例子通过当全部外部接口已闭合：
 
-- `credential` 为 `ID/Name/Kind/Username/PlainSecret`；Kind沿现Go CredentialKind合法范围，W自有private_key例子不构成调用者限制；Node/Client/Binding仍取现Go实体字段。当前setup额外Kind guard须在原封存与纯中心无SSH边界内修正，不改调用者literal。
+- `credential` 为 `ID/Name/Kind/Username/PlainSecret`；Kind沿现Go CredentialKind合法范围，W自有private_key例子不构成调用者限制；Node/Client/Binding仍取现Go实体字段。当前setup已移除额外Kind guard，保原Codec/repository的password/private_key合法范围；run在任何setup前核独立仅lo/无外向route和listener，HTTP/CDP排除fixture SSHPort，以capi原HOME/CODEX_HOME正常启动。调用者literal不改。
 - `a_marker` 为 `client_id/node_id/uplink/downlink`；`b_marker` 为 `client_id/uplink/downlink/version`。以当前本地counter/Controller B usage、水位、immutable history schema准备非零标记并披露，不能因未匹配JSON字段而静默写零值。`b_marker.version`不是当前usage/history/watermark的列，原输入补充字段保全且明确未消费，不为它新增业务列或传播规则；本次版本证明仍取目标Draft五次保存的精确版本。
 - `expected.documents` 六个stage已是完整typed Document，原bytes只读，不能由实际输出回填。`expected.metadata` 为 `node_id/created_at/last_applied_revision/updated_at_rule`，不得重新编码成另一套字段丢失约束。
 - `expected.versions` 为 `initial/after_primary_import/after_explicit_edit_save/after_nullable_import/after_restore_save`；它们分别对应 `initial_target/imported/edited/nullable/restored`，不能用stage名直接取不存在的键。
@@ -271,7 +271,15 @@ SUP3980已明确同PM/同W下一有限段，原SUP3957精确权限与3966创建�
 
 失效点：材料条件按完整源码闭合后，首完整集成和原一次独立正常proof首passed/needs-fix结果即checkpoint交稳定SUP，由SUP处理turn落实同能力下一有限段或唯一同任务接续。新停令/关键业务或删除取舍、owner/单写冲突、mask重复、nullable清单外反证/新增产品路径或业务、改seal需求、新材料反证或实质返修增长、unknown/上下文可靠性下降均提前交回。本段不自动第二W正常run、第二PM正常run、换W、PR/merge、远端或第二能力，不因未消耗一次run而扩大试错。
 
-前任thread `01a1b455-57ec-70d3-9cf8-297f3ae67797` 因上下文可靠性下降交回3966并停止产品判断/集成/新运行，其原 `pm3957/pm-handoff.md`/checkpoint/准备稿/提交及失败原址保全。本PM沿原 `pm3966-successor-{request,result}.json`实际finish，一次takeover-complete报告3973及旧归档complete保留。同一W按实质v3 send完成五材料和唯一新接口自检，delivered3977/终HEAD145bfe9e及passed事实不改。3979材料Kind静态反证及三依据保存在 `pm3966/pre-run-interface-checkpoint.md`；3977/3978已handle审查/交回和自然终态，未accepted W。现已实际received SUP3980并handled3981，按上述明确段修原材料；不是等待用户再审批，也不修改旧创建区间或原结果。首完整独立结果仍由PM亲验并交SUP，当前未集成/proof=0。
+前任thread `01a1b455-57ec-70d3-9cf8-297f3ae67797` 因上下文可靠性下降交回3966并停止产品判断/集成/新运行，其原 `pm3957/pm-handoff.md`/checkpoint/准备稿/提交及失败原址保全。本PM沿原 `pm3966-successor-{request,result}.json`实际finish，一次takeover-complete报告3973及旧归档complete保留。同一W按实质v3 send完成五材料和唯一新接口自检，delivered3977/终HEAD145bfe9e及passed事实不改。3979材料Kind静态反证及三依据保存在 `pm3966/pre-run-interface-checkpoint.md`；3977/3978已handle审查/交回和自然终态，未accepted W。现已实际received SUP3980并handled3981，按上述明确段修原材料；不是等待用户再审批，也不修改旧创建区间或原结果。首完整独立结果仍由PM亲验并交SUP，当前首集成完成/proof=0，尚未亲验。
+
+## PM首集成与原一次独立proof当前状态
+
+2026-11-07，PM在原分支首cherry-pick产品01f21792形成cc8d8f58；随后只取875bb01ecdf0c1b850620a721823ca1545fecf12的最终五材料，形成0b545a1d88aca6b6c72469a82008efd01dd86df4。22产品/测试文件与原W产品逐文件hash一致，五材料与终包逐byte一致；SUP3980本次仅setup/run/README三文件修正，公开input/expected和W旧2008文件hash/mode保持。原W取得233a162a合同后已静态/语法/setup build和空namespace检查exit0，没有新增W正常run，合法Kind及真实Controller/Chrome子PID/CDP运行留给PM原一次亲验。
+
+PM完整审查原产品/spec/diff/provider-consumer、公开外部材料shape和原九件seal/原包装，3979额外Kind限制在保原Codec/repository范围与独立Linux仅lo无外向运行环境下闭合；不新增产品开关、不停原polling或复验旧provider/Reference。原8行精确字段与4条真实calls边及MD镜像已随首产品集成同步，535 ID/永久owner/kind/points/模块/Reference pin不改，原独立状态和accepted文档保持。
+
+当前proof_run_count=0，没有运行setup/Controller/browser；新唯一正常根为assigned `.local/draft-json-import/pm3966/proof-run1`，仍不存在。下一动作仅本人focused检查/标准production自构建与新setup构建后，以原九件0400封存输入/期望和原包装正常File→同DB-key新PID/profile→原Basic/四文本Save→完整14字段Compile→null五消费者/显式恢复及全独立状态保全。首passed/needs-fix即checkpoint交稳定SUP，由SUP处理turn落实下一有限段；不自动第二PM正常run、第二W正常run、PR/merge或远端。
 
 ## 唯一Worker分配与交付
 
@@ -358,3 +366,28 @@ node docs/pm/PM14/workers/draft-json-import-materials/run.mjs \
 Controller PID766783→767152、Chrome766806→767183，四进程均native exit0且最终/proc核不存在；无在途产品请求／材料writer或Controller/browser控制冲突。原HTTP／截图／整schema表行BLOB／fixture DB/key／setup操作与hash在唯一新root保持；首passed已在checkpoint3976准确交稳定PM。没有第二修正run、追加产品修复、Node/Core/Agent/SSH/远端/accepted/mask运行，五消费者与provider代码未变。
 
 首完整同接口结果现在由W delivered交稳定PM14-2239后自然结束；实际最终HEAD在同级 `material-v3-delivery.md` 和消息箱终包报告取得。只五材料commit及本唯一Worker段更新，不建branch/PR/push/merge。不把W自检、组件seam或本地A/applied fixture当PM独立proof／真实Node应用。PM独立源码审查／首集成／原seal一次正常proof／验收和下一有限段仍由可靠稳定PM执行；本任到界，不自行追加run或扩段。
+
+
+**SUP3980同W材料最小兼容包（本次到界）。** 直属稳定PM实质指令`pm2239-w2240-3980-kind-compatible-materials`本任三区间已核，received3982／handled3983；实际fetch --no-prune并完整取得公开Task233a162abb471261b1e9fad8cf9a602805758cd1，SHA256=`3f3f171f22f81548b49f4678f7c14ab306b5f4d6bb482912e0e3907bc09e42c9`，README／REFERENCE_NOTES当前#2239段同版已读。原assigned／稳定W14-2240→PM14-2239／唯一thread／Sol-high never-full和detached链不变；live当前turn01a1b513-a376-72f3-9a29-1c9b8e8ae1bd正常。续任收益／可靠性／失效点及首次status在自己的`kind3980/start.md`，不重复Role/helper/分支/PR，不读PM私料。PM集成时保持233a162a当前合同前缀，仅合本Worker段；本Task前缀仍逐字节等于原seed。
+
+本次实际材料commit **`bda9a4d64783d70d29a97a88a83af8cc99ce8baf`**（原HEAD145bfe9e→此commit），仅`draft-json-import-materials/setup.go`、`run.mjs`、`README.md`三文件，68行加入／14行移除。setup仅去额外private_key-only材料guard，仍直接现SecretCodec.Encode→原credential Repository.Create→原validateCredential，password/private_key合法范围及正常密文／Node端点／全部fixture不改。run在任何setup模式、建root／DB前核独立netns／唯一启用lo／loopback地址与路由／无gateway、default、TCP listener，失败直接停准备；HTTP与明确CDP端口从18080–18084排除两fixture SSHPort，可选HTTP同样不得冲突。正常Controller／Chrome仍是原binary和真实browser，同原DB/key再起新PID/profile，材料记录并核其UID/netns，沿原stop/cancel/cleanup；清掉本进程中HTTP/HTTPS enable/bind/port环境覆盖以让既有config实际使用这两个端口。README给完整sudo/unshare/ip/setpriv回capi、保HOME/CODEX_HOME的标准build／setup-build／外部argv，无新产品开关、proxy/SSH mock/LD_PRELOAD、provider/schema或断言改变。
+
+本次完整实际source采用：`cmd/xpanel-controller/main.go` runController/buildControllerGeneration→`app.StartController`，现ControllerConfig/LoadControllerConfig无停polling参数；`NewProductionNodePollingScheduler`→`ScheduleNodePolling`即刻poll→`PollNode`／`ReadNodeSnapshot`→ConnectionManager.Run/GetConnection→AuthResolver.ResolveAuth→Dialer.Dial/dialRaw。完整相关函数／当前配置与startup、credential types/create/repository、现runner启动/port/PID/close单元已定向读；hash在`kind3980/source-hashes.json`，全部产品source未改。password构造原ssh.Password，dialRaw直接net.Dialer.DialContext后原ssh.NewClientConn；原自有invalid private-key例子只能在原authenticationMethod解析密钥时于dial之前失败，不能作为公共Kind限制或password无SSH依据。采用真实Linux网络边界，不绕过resolver/dialer/SecretCodec，不删产品业务；本能力原公共Reference完整源码／采用排除与GPL沿上文未变版复用，不重跑provider或accepted。
+
+必要检查均原exit0：`node --check docs/pm/PM14/workers/draft-json-import-materials/run.mjs`；`/home/capi/.local/go1.27.1/bin/gofmt -d docs/pm/PM14/workers/draft-json-import-materials/setup.go`无差异；`/home/capi/.local/go1.27.1/bin/go build -o .local/draft-json-import/kind3980/setup-kind3980 docs/pm/PM14/workers/draft-json-import-materials/setup.go`（独立新artifact，未执行）；README完整命令及空namespace准备脚本`sh -n`；`git diff --check`。argv/stdout/stderr/exit与setup binary hash在`kind3980/checks.json`。原focused Go/route105/REST/真实components/strict typecheck/标准production build复用01f产品未变版，不跑旧矩阵。
+
+仅一次必要**空namespace准备核验**：`sh .local/draft-json-import/kind3980/empty-namespace.sh`，与README同bootstrap，仅把正常runner参数替为从现run.mjs逐字取networkIsolation/localPorts/processIdentity函数的只读空环境检查；不是Controller/browser正常proof或mock/helper seam。实际sudo unshare→ip lo up→setpriv capi：parent net:[4026533405]／new net:[4026533639]，PID1469989 uid1002/gid0、CapEff0、自有HOME=/home/capi／CODEX_HOME=/home/capi/.codex；只有lo和127.0.0.1／::1原本地route，tcp/tcp6 listener均空，公开原fixture SSHPort1排除后HTTP18080／CDP18081。原stderr为空、native exit0，/proc PID已无，匿名namespace无持久名或活进程；原argv／完整内核输出／来源hash与cleanup在`kind3980/empty-namespace-check.json`／`empty-namespace.stdout`／`empty-namespace-cleanup.json`。
+
+本次五材料hash：
+
+| 材料 | SHA256 |
+| --- | --- |
+| `README.md` | `bd19079e1046014e34e0432215a8e2cfbb26e1bb43baf8c42c86c80b5da69ef4` |
+| `setup.go` | `1af462a0f1626392aa985a46f40bf7f962a0a0fb63d100898c99c45984037146` |
+| `run.mjs` | `41cb1ff8ed2f60fb700e7999cf5ecd8a1e6bdef08c89880cd288a92d9eb76236` |
+| `input.json` | `fe7b3f9dae8fb016b9b4a117f6a73c21e30d2b0aaf4443cb6f50cefa8e50e72f` |
+| `expected.json` | `276e0300e11a1b33ebed3a4ab85886fc8f2675f53d5dbcecd837888532f110f1` |
+
+**保全与准确未验。** 22产品／测试逐字节等01f21792；原public input/expected值、hash、mode未改。原interface-v3-seal五件+manifest0400与所有normal-r1/r2/r3失败、r4旧接口成功、normal-interface-v3-first原passed／DB/key／input-expected／HTTP／日志／browser目录原件共2008非修改文件按`kind3980/preservation-before.json`逐件核hash/mode未变；`preservation-check.json`记当前五材料／22产品／标准binary hash。旧setup／build原件不覆盖。本段**零setup建DB／零Controller／零Chrome／零SSH／零新增正常run**；只空namespace self PID核验，正常Controller/Chrome子PID继承／实际CDP／合法password正常流程尚未运行，不把旧v3 passed当本修正已正常验过。保原File bytes／五精确version／全typed与target metadata／Cancel三零／Basic全local先核Save／两次完整14字段Compile／null五consumer／显式restore与全schema／独立表行BLOB/applied断言；optional nullable失败仍未验、b_marker.version仍明确未消费、A/applied仍fixture不证明Node应用。
+
+本任最小包与此唯一Worker段分别commit；实际Task commit／最终HEAD／完整delta在同级`kind3980/delivery.md`及终包消息箱report。W delivered稳定PM后自然final，无在途正常产品PID／请求／单写冲突，不自开第二段／新run。PM负责独立审查、首集成及其原派前九件seal的一次正常embedded proof和accepted/merge；本交付不代PM验收，不恢复mask/accepted/provider、Node/Core/Agent/remote/VM/NAS，不push/PR/merge。

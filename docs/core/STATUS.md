@@ -1,5 +1,7 @@
 # XUI 当前状态
 
+[#2239 正常 Xray Draft JSON 导入](../pm/PM14/workers/draft-json-import.md)已由唯一 PM14-2239 在原分支首集成原 W 产品与 875bb01e 最终五材料；SUP3980 的合法 CredentialKind/纯中心无 SSH 材料修正已完成静态审查，原九件 seal 保持，PM 正常独立 proof_run_count=0，尚未产品验收。当前段只至本 PM 自构建 embedded Controller/browser 的原一次正常 proof 首结果 checkpoint；原 W 3984 delivered/同 turn 自然 completed/完整队列空且未 accepted。唯一产品 PR、merge、后续有限段与正式收口尚未执行，不能由 W 旧 passed 推定；JSON 导入缺口待这次独立正常结果核定，YAML/完整备份恢复仍不在本段。
+
 [#2237 已保存 Draft JSON](../pm/PM14/workers/draft-json-export.md)已在原唯一产品分支接通同库 WithTx/GetTx→完整六字段附件和正常 Xray 原 Blob 下载；SUP 创建的唯一 PM14-2237 同任务继任使用原派前封存的不同输入完成独立嵌入 SPA Save→下载→保四组编辑→同 DB/key 新 PID/profile 无另 Save 再下载。两附件/原 HTTP bytes一致，完整 typed 期望、数值精度及整库纯读通过。唯一产品 PR、merge、W 验收归档、PM 完整能力交付与 SUP acceptance取原任务、[Issue](https://github.com/wcyws/xui/issues/2237)和消息箱实际记录，各项不相互推定。C27-F05 的JSON独立结果，不包含 YAML/C27-F06导入或整项备份恢复；永久owner及暂停 #2232/mask、全部accepted资源保持。
 
 VLESS 有序 TCP mask 已接入同次 Clients native/Blob/ZIP。Sudoku/header-custom 数组保原序、重复和原值，TCP Sudoku 可在任意位置。Worker RAW/TLS 有效阶段与 PM 独立 Maple/Slate WS/TLS 整场取各自固定 Core 原件，格式资格与实测动态连通范围分开。产品、生命周期和保管取原任务与 Issue。[能力与独验证据 #2230](../pm/PM15/workers/vless-tcp-mask-chain-native.md)
