@@ -386,8 +386,8 @@ function isNodeDraft(value: unknown): value is NodeDraft {
       !isTimestamp(value.created_at) || !isTimestamp(value.updated_at) ||
       typeof value.last_applied_revision !== 'string' || !isObject(value.document)) return false;
   const document = value.document;
-  return document.schema_version === 'xui-draft/v1' && Array.isArray(document.inbounds) &&
-    Array.isArray(document.outbounds) && isObject(document.core) &&
+  return document.schema_version === 'xui-draft/v1' && (document.inbounds === null || Array.isArray(document.inbounds)) &&
+    (document.outbounds === null || Array.isArray(document.outbounds)) && isObject(document.core) &&
     typeof document.core.core_type === 'string' && typeof document.core.target_version === 'string' &&
     typeof document.core.api_address === 'string' && isObject(document.raw_patch) &&
     typeof document.raw_patch.present === 'boolean' && Object.hasOwn(document.raw_patch, 'value');
@@ -458,15 +458,15 @@ function isDraftDiff(value: unknown, nodeId: string): value is DraftDiff {
 
 async function draftRequest<T>(
   nodeId: string, suffix: string, method: 'GET' | 'PATCH' | 'POST',
-  accepts: (value: unknown) => value is T, patch?: DraftPatch | CopyOutboundInput | CopyInboundInput | { revision_id: string },
+  accepts: (value: unknown) => value is T, patch?: DraftPatch | CopyOutboundInput | CopyInboundInput | { revision_id: string } | File, signal?: AbortSignal,
 ): Promise<Result<T>> {
   let response: Response;
   try {
     response = await fetch(`/api/v1/nodes/${encodeURIComponent(nodeId)}${suffix}`, {
-      method,
+      method, signal,
       ...(method === 'GET' ? {} : {
         headers: { 'Content-Type': 'application/json' },
-        body: patch === undefined ? '{}' : stringify(patch),
+        body: patch instanceof Blob ? patch : patch === undefined ? '{}' : stringify(patch),
       }),
     });
   } catch {
@@ -1200,6 +1200,10 @@ class RestApiClient implements ApiClient {
         value.draft.node_id === input.target_node_id && isNonEmptyString(value.inbound_id) &&
         Array.isArray(value.bindings) && value.bindings.every((binding) =>
           isNodeClientBinding(binding) && binding.node_id === input.target_node_id), input);
+  }
+
+  importNodeDraft(nodeId: string, file: File, signal?: AbortSignal): Promise<Result<NodeDraft>> {
+    return draftRequest(nodeId, '/draft/import', 'POST', (value): value is NodeDraft => isNodeDraft(value) && value.node_id === nodeId, file, signal);
   }
 
   getDraft(nodeId: string): Promise<Result<DraftView>> {

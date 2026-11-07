@@ -1,5 +1,17 @@
 # XUI 当前状态
 
+[#2239 正常 Xray Draft JSON 导入](../pm/PM14/workers/draft-json-import.md)已由唯一 PM14-2239 首集成原W产品与875bb01e最终五材料，并在48bb6c4e自构建embedded Controller/browser、使用原派前九件seal亲跑原一次独立正常proof passed（13.728s，proof_run_count=1）。正常File确认/取消/完整typed-metadata、同DB-key新PID/profile、原Basic/Save与两次完整14字段Compile、null五消费者只读及显式恢复通过；七snapshot的65项schema/29表45行及BLOB、独立身份Binding/A-B/history/applied保持，四主进程exit0/无残留，原seal/hash/0400不变。optional未执行、条件selector仅component及A/applied fixture非Node应用边界取原Task。同版产品、领域及必要current文档由integrating PM14-2239随唯一产品PR交付；SUP3986明确同能力最终review/正常合并、原W验收和完整收口，具体Git/Issue/验收归档记录取原#2239/#2240及终包，PM能力验收归档由SUP负责。JSON导入正常独立结果已证明，YAML/完整备份恢复仍为后继；本段不追加正常run、修改产品或执行材料。
+
+SUP3986本任区间：
+
+```json
+{
+  "scope": "沿原PM14-2239/#2239/assigned/唯一分支，在SUP已核3986首完整独立proof passed的同版产品基础上，完成已有精确权限内文档收口、唯一产品PR/最终review及正常合并/main同步、原W14-2240接受归档和本能力Git/Issue/资源保全交清，以完整PM能力delivered交SUP；不建新W或第二链、不跨第二能力。",
+  "end_condition": "唯一产品PR合并、必要current/领域/API/catalog与Task完整整理，原W已由PM真实验收并归档或明确原机械待办，原Issue/分支与保全责任交清，完整PM能力delivered及证据交稳定SUP；SUP在处理turn核全目标、接PM生命周期并实际落实项目下一有限段或唯一同任务接续。真实依赖且独立工作穷尽则准确交回，机械归档pending不挡已交清职责。",
+  "review_triggers": "新用户停令或关键业务/删除决策，原owner/单写冲突，产品或setup/run/input/expected需变化、证明source不匹配、需要第二正常run/改seal、新反证或实质材料范围增长，unknown/上下文可靠性下降；提前交SUP，不自动扩段或第二能力。"
+}
+```
+
 [#2237 已保存 Draft JSON](../pm/PM14/workers/draft-json-export.md)已在原唯一产品分支接通同库 WithTx/GetTx→完整六字段附件和正常 Xray 原 Blob 下载；SUP 创建的唯一 PM14-2237 同任务继任使用原派前封存的不同输入完成独立嵌入 SPA Save→下载→保四组编辑→同 DB/key 新 PID/profile 无另 Save 再下载。两附件/原 HTTP bytes一致，完整 typed 期望、数值精度及整库纯读通过。唯一产品 PR、merge、W 验收归档、PM 完整能力交付与 SUP acceptance取原任务、[Issue](https://github.com/wcyws/xui/issues/2237)和消息箱实际记录，各项不相互推定。C27-F05 的JSON独立结果，不包含 YAML/C27-F06导入或整项备份恢复；永久owner及暂停 #2232/mask、全部accepted资源保持。
 
 VLESS 有序 TCP mask 已接入同次 Clients native/Blob/ZIP。Sudoku/header-custom 数组保原序、重复和原值，TCP Sudoku 可在任意位置。Worker RAW/TLS 有效阶段与 PM 独立 Maple/Slate WS/TLS 整场取各自固定 Core 原件，格式资格与实测动态连通范围分开。产品、生命周期和保管取原任务与 Issue。[能力与独验证据 #2230](../pm/PM15/workers/vless-tcp-mask-chain-native.md)

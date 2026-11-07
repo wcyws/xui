@@ -106,7 +106,7 @@ export function RelayPanel({ client, view, disabled, onBusy, onSaved }: {
   const locked = pending || disabled;
   const valid = !!landing && inbounds.length > 0 && connection.landing_port > 0 && connection.landing_port <= 65535 && ['landing_address', 'landing_listen', 'reality_target', 'server_name', 'fingerprint'].every(key => !!connection[key as keyof RelayConnection]);
   const serviceInboundIds = links.filter(link => link.landing_node_id === nodeId).map(link => link.landing_inbound_id);
-  const sources = view.draft.document.inbounds.filter(inbound => !serviceInboundIds.includes(inbound.id));
+  const sources = (view.draft.document.inbounds ?? []).filter(inbound => !serviceInboundIds.includes(inbound.id));
   const own = links.filter(link => link.source_node_id === nodeId);
   const fields: [keyof Omit<RelayConnection, 'landing_port' | 'flow'>, string][] = [
     ['landing_address', '落地代理地址'], ['landing_listen', '落地监听地址'], ['reality_target', 'REALITY target（host:port）'], ['server_name', 'REALITY SNI'], ['fingerprint', '客户端 fingerprint'],

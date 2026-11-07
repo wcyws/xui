@@ -29,6 +29,7 @@
 | POST | `/api/v1/nodes/{id}/clone` | C02-F16 | C08-F05 | PM15 |
 | GET | `/api/v1/nodes/{id}/draft` | C02-F17 | C10-F01 | PM17；PM00 #1296 已接入真实 Controller/Services/BuildRouter |
 | GET | `/api/v1/nodes/{id}/draft/export` | C02-F01 附属 NewDraftExportHandler；成功原 JSON bytes，失败 C02-F03 envelope | C27-F05：同库 WithTx→C01-F21.GetTx 完整已保存 typed Draft | integrating PM14 #2237；[精确合同](../pm/PM14/workers/draft-json-export.md) |
+| POST | `/api/v1/nodes/{id}/draft/import` | C02-F01 附属 NewDraftImportHandler；File 原 JSON bytes/common envelope/no-store | C27-F06：同库 WithTx/GetTx→目标当前 Version+1→原 C10-F03/SaveTx 完整替换/读回 | integrating PM14 #2239；[精确合同](../pm/PM14/workers/draft-json-import.md) |
 | PATCH | `/api/v1/nodes/{id}/draft` | C02-F18 | C10-F02 | PM17 |
 | POST | `/api/v1/nodes/{id}/draft/validate` | C02-F19 | C10-F05 | PM17 |
 | POST | `/api/v1/nodes/{id}/draft/compile` | C02-F20 | C10-F06 | PM17 |
@@ -311,6 +312,16 @@ source dependency/common dialer/一层 typed `vless.download_settings.sockopt.di
 `GET /api/v1/nodes/{id}/draft/export` 的唯一输入为精确保存 Node path ID，无 body/query；非法输入400，未装配503。一次原 same-DB WithTx→GetTx→encoding/json 返回完整 `node_id/draft_version/document/created_at/updated_at/last_applied_revision` 六字段，保全部 typed Document、列表顺序及 raw_patch presence/null/数值；不使用 GetOrCreateDraft、身份视图或 Compiler。缺行404、坏存储/事务/编码500，保原 cause，common 安全 code/message/request_id；无初始化或空成功。
 
 200 是原 JSON bytes，无成功 envelope：`Content-Type: application/json; charset=utf-8`、`Content-Disposition: attachment; filename=xui-node-draft.json`、`Cache-Control: no-store`、正确 Content-Length 与非空 X-Request-Id。C02-F03 仅错误；C02-F54仍DD。C29-F04 `exportNodeDraft` 成功只取 response.blob，再保存同 Blob；失败不产附件。正常 Xray 当前来源 Node list/editor key/页面请求代际隔离迟返，未保存编辑不入文件且保留。完整 typed 持久语义及正常 Save/原附件/保编辑/同库新PID-profile 证明与准确交付状态见 [唯一任务](../pm/PM14/workers/draft-json-export.md)；本题未交 YAML/导入，不宣称整项备份恢复完成。
+
+### C27-F06 Draft JSON 附属 POST（#2239）
+
+`POST /api/v1/nodes/{id}/draft/import` 以精确 path 指定既有目标，不接 query；body 是所选 File 的原 JSON bytes，`Content-Type: application/json`，没有 multipart 或 payload envelope。原 common.DecodeJSON 保持单值、typed decoder 和 1 MiB 边界。六字段载体中仅 Document 为替换内容，源 NodeID/Version/时间/applied 不作目标写入依据；两 typed 列表 null 合法，未知非 typed 字段和既有 any/float64 限制不扩。
+
+原一次 WithTx/GetTx 读取目标当前值，将其 Version+1 和完整 source.Document 交原 C10-F03，经 importDraftTx.Save→原 SaveTx 一次 UPDATE/readback 后 commit。缺目标不初始化；保目标 NodeID/CreatedAt/LastAppliedRevision，本次 UpdatedAt 由原数据库 writer 生成。失败外层零 Draft/原 code/cause，无部分成功、重试、Compile、Push 或身份/Binding/A-B/history 写入。
+
+成功 HTTP200/no-store，原 common `{ok:true,request_id,data}` 的 data 为完整实际保存六字段 Draft。path/query 或基础 schema 非法为 INVALID_ARGUMENT400，JSON 语法/类型/空 body/超限/尾随为 API_BAD_JSON400；缺 Draft404、unavailable503，未知存储/事务错误沿原500。解码失败不调用 provider；writer error 保原 join/cause，日志不记录 File/Document/secret。
+
+正常 Xray 的 `importNodeDraft(nodeId,File,signal)` 沿 lossless Draft 解码并核目标 ID。明确 Cancel 零 POST/零 DB/local 保持；成功沿原 action/acceptView/四文本和表单代际接实际保存值。网络结果未知不自动重发，管理员原回读核实际版本。完整 typed/null、正常编辑 Save/14字段 Compile、全独立状态证明及准确未验边界取[唯一任务](../pm/PM14/workers/draft-json-import.md)，JSON 导入不宣称整项备份恢复完成。
 
 ### C02-F17 Draft GET HTTP冻结
 

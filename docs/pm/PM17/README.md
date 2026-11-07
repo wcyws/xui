@@ -290,7 +290,7 @@ saved, err := replace.ReplaceDraft(ctx, drafts.Draft{
 })
 ```
 
-`db` 为已迁移的真实 Controller DB，目标 Draft 必须已存在；需要初始化时由 caller 显式调用 GetOrCreate。caller 决定目标 NodeID/Version，Document 整份替换；返回数据库实际值，missing 返回 NotFound。C08-F05/C10-F04/C27-F06 后继接入必须遵循此责任，本片没有实现这三个 caller。基础 schema 可保存尚未可编译的编辑，实际编译检查仍由预览承担。
+`db` 为已迁移的真实 Controller DB，目标 Draft 必须已存在；需要初始化时由 caller 显式调用 GetOrCreate。caller 决定目标 NodeID/Version，Document 整份替换；返回数据库实际值，missing 返回 NotFound。C08-F05/C10-F04 的原 caller 接入责任保持，不由本 provider 片实现。[#2239 C27-F06](../PM14/workers/draft-json-import.md)已在原同库 WithTx 中以 GetTx 读既有目标，显式提供目标当前 Version+1 和完整 source.Document，经原 F03 的 importDraftTx.Save→SaveTx 一次保存/读回；不初始化或恢复源 metadata，保目标 CreatedAt/applied，UpdatedAt 仍由数据库生成。原 standalone/provider 合同不变。基础 schema 可保存尚未可编译的编辑，实际编译检查仍由预览承担。
 
 既有编译预览：
 

@@ -647,8 +647,8 @@ export interface DraftCore {
 export interface DraftRawPatch { present: boolean; value: DraftJSONValue }
 export interface DraftDocument {
   schema_version: 'xui-draft/v1';
-  inbounds: DraftInbound[];
-  outbounds: DraftOutbound[];
+  inbounds: DraftInbound[] | null;
+  outbounds: DraftOutbound[] | null;
   core: DraftCore;
   raw_patch: DraftRawPatch;
 }

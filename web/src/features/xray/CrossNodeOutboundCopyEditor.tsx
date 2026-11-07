@@ -37,7 +37,7 @@ function CopyForm({ client, view, onCancel }: { client: ApiClient; view: DraftVi
     });
     return () => { active.current = false; generation.current++; };
   }, [client, view]);
-  const source = view.draft.document.outbounds.find((row) => row.id === sourceId);
+  const source = (view.draft.document.outbounds ?? []).find((row) => row.id === sourceId);
   const needsDependency = !!source?.dependency_outbound_id;
   const needsDialer = !!source?.sockopt?.dialerProxy;
   const needsDownloadDialer = !!source?.vless?.download_settings?.sockopt?.dialerProxy;
@@ -104,7 +104,7 @@ function CopyForm({ client, view, onCancel }: { client: ApiClient; view: DraftVi
       setSourceId(event.target.value); setDependency(''); setDialer(''); setDownloadDialer(''); setError(null); setSaved(null);
     }}>
       <option value="">Select a saved outbound</option>
-      {view.draft.document.outbounds.filter(canCopy).map((row) =>
+      {(view.draft.document.outbounds ?? []).filter(canCopy).map((row) =>
         <option key={row.id} value={row.id}>{row.id} · {row.tag} · {row.protocol}</option>)}
     </select></label>
     <label>Target Node<select aria-label="Cross-node outbound copy target" disabled={blocked} value={targetId} onChange={(event) => { void selectTarget(event.target.value); }}>
@@ -116,15 +116,15 @@ function CopyForm({ client, view, onCancel }: { client: ApiClient; view: DraftVi
     {source ? <>
       {needsDependency ? <label>Target dependency outbound<select aria-label="Target dependency outbound" disabled={!targetView || blocked} value={dependency} onChange={(event) => setDependency(event.target.value)}>
         <option value="">Select a target outbound explicitly</option>
-        {targetView?.draft.document.outbounds.map((row, index) => <option key={index} value={row.id}>{row.id} · {row.tag} · {row.protocol}</option>)}
+        {(targetView?.draft.document.outbounds ?? []).map((row, index) => <option key={index} value={row.id}>{row.id} · {row.tag} · {row.protocol}</option>)}
       </select></label> : <p>Dependency: Source has no reference; kept empty</p>}
       {needsDialer ? <label>Target dialer proxy outbound<select aria-label="Target dialer proxy outbound" disabled={!targetView || blocked} value={dialer} onChange={(event) => setDialer(event.target.value)}>
         <option value="">Select a target outbound explicitly</option>
-        {targetView?.draft.document.outbounds.map((row, index) => <option key={index} value={row.id}>{row.id} · {row.tag} · {row.protocol}</option>)}
+        {(targetView?.draft.document.outbounds ?? []).map((row, index) => <option key={index} value={row.id}>{row.id} · {row.tag} · {row.protocol}</option>)}
       </select></label> : <p>Dialer: Source has no reference; kept empty</p>}
       {needsDownloadDialer ? <label>Target download dialer proxy outbound<select aria-label="Target download dialer proxy outbound" disabled={!targetView || blocked} value={downloadDialer} onChange={(event) => setDownloadDialer(event.target.value)}>
         <option value="">Select a target outbound explicitly</option>
-        {targetView?.draft.document.outbounds.map((row, index) => <option key={index} value={row.id}>{row.id} · {row.tag} · {row.protocol}</option>)}
+        {(targetView?.draft.document.outbounds ?? []).map((row, index) => <option key={index} value={row.id}>{row.id} · {row.tag} · {row.protocol}</option>)}
       </select></label> : <p>Download dialer: Source has no reference; kept empty</p>}
       <p className="muted">Confirm reuse of the saved upstream authentication and connection settings. Sensitive values are hidden; inspect them in the original editor. Source IP, interfaces, upstreams and certificate/key files must fit the target environment. Files and networks are not checked or deployed.</p>
       <section aria-label="Saved outbound environment values"><dl className="kv">
