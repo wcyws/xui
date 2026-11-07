@@ -9,9 +9,11 @@
 
 唯一 integrating PM14-2243 直属稳定 SUPERVISOR/#1403；assigned `/work/xui/.worktrees/pm14-draft-yaml-export-2243`、唯一分支 `codex/pm14-draft-yaml-export-2243`，产品基线 `d3d4fc041c8fd3a0d9004fbd2a6179ab68cf3ce5`、原 Task seed `e23d0e0ba1473ec2e83b1351c9a7f3fd0013ec00`，tracking [#1081](https://github.com/wcyws/xui/issues/1081)。实际 thread `01a1b599-6158-7742-a23a-059d2ed8dc94` / `gpt-6.1-sol/max`、capi 自有 HOME/CODEX_HOME、never/full、持久 nonfork/native no-parent，无 helper；原对象/首 input 三区间/列表/HEAD 已核并 report status，原指令已 handled3993。
 
-[完整合同与首 checkpoint](workers/draft-yaml-export.md)已冻结完整六字段/typed Document/raw/null/精确数值、原同库纯读和 Blob/保全部未保存编辑。原 F05→候选 yaml.v3 Node 的一次真实 SQLite batch，三份新公开输入独立语义差异0、total_changes 12→12；原 ghodss 七处精度反证保留，采用/必要差异取 [Reference](REFERENCE_NOTES.md#2243-已保存-draft-yaml)。当前只交三文档和自有 local 最小接口证据，未授或执行产品源码、W/Reviewer、root模块/shared catalog、正常 Controller/browser、产品 PR/merge/远端。正常 YAML 下载尚未实施或终验，不发整能力 delivered。
+[完整合同与首 checkpoint](workers/draft-yaml-export.md)已以3994交回，三文档commit `9a2c4bd04579688a20bae51684cc94fd9701ae5d`、原SQLite/F05三份全值0差异/零写和ghodss七处反证保留。稳定SUP已完整核本题关键来源与边界，发 `sup3994-pm2243-implementation-first-normal` 明确同任务有限续任，已handled3996；按Task精确授权22产品/材料路径给唯一新正式W、11文档题内单元由本PM集成，模型/原thread/branch/capi环境保持。
 
-下一接续点为原 #2243 同任务完整实现接线与六份最小正常材料、PM派前不同输入/expected/key封存后首集成并亲跑一次完整正常链的首结果 checkpoint。逐文件/各 catalog 行字段/原调用边、完整 W 材料和独验安排已在 Task，属下一段候选；直属 SUP 在处理turn 实际落实有限续任或唯一同任务接续，PM不因普通 ack自动扩段。JSON 下载/导入保持，YAML 导入/Core客户端配置不在本题，#2232/mask及全部旧 accepted/树refs/成功失败私料保全。
+PM派前不同新input/完整typed expected/metadata/状态规则/newkey已于 `2026-11-07T12:10:40.157968+00:00` 独立成文封存，公开receipt仅hash/时间/规则，不交W或SUP值。唯一W [W14-2244 / #2244](https://github.com/wcyws/xui/issues/2244) assigned `/work/xui/.worktrees/w14-draft-yaml-export-2244`、detached seed，默认Sol/high、never/full、持久nonfork/native no-parent、无helper；Issue已创建，actual原生thread/非空turn/环境/seed/列表回执待核，不预写Active。
+
+当前在实际派遣完整实现/接线/六材料。W最多一次本人新public正常链；本PM首集成/自构建后最多一次派前不同输入完整正常亲验，首结果checkpoint即到界交稳定SUP。精确接口/零写/Blob/四文本及Basic form/同DB-key新PID-profile、catalog限定字段与原4边和运行条件见Task；当前尚无YAML实现、正常run或产品终验，不发整能力delivered、不自动第二normal run/产品PR/review/merge。JSON下载/导入保持，YAML导入/Core客户端配置不在本题，#2232/mask及全部旧accepted/树refs/成功失败私料保全，零SSH/VM/NAS。
 
 ## 已接受独立能力 #2239：正常 Xray 导入 Draft JSON
 
@@ -23,7 +25,7 @@
 
 唯一 integrating PM14-2237 直属 SUPERVISOR，本任为 SUP 创建并实际换绑的原 #2237 同任务继任，承接3936/3941；tracking #1081、父目标 #1403，原唯一分支 `codex/pm14-draft-json-export-2237`、产品基线 `8b9eeb65df5a626f7d281a61e3d593fd7a84f110` 保持。完整行为合同和实际证明边界取 [唯一任务](workers/draft-json-export.md)，固定/fresh Reference 与实际复用差异取 [采用依据](REFERENCE_NOTES.md#2237-已保存-draft-json)。
 
-已实际集成原唯一 W14-2237 的 service/HTTP/same-DB/ApiClient/正常 Xray 原 Blob 下载，复用同库一次 WithTx→GetTx→完整 typed Draft 六字段 JSON；固定附件 `xui-node-draft.json`，导出不改编辑或保存状态。Worker 完整正常材料已交，本 PM 使用原派前封存的不同输入独立亲跑嵌入 SPA Save→实际下载→保四组编辑→同 DB/key 新 PID/profile 无另 Save 再下载；两次12410字节附件与 HTTP 原 body一致，原 typed 期望/146数值 token及完整63项 schema/28表纯读均通过。独立正常证明、原失败/修正、唯一产品 PR review/merge、W 验收归档与 PM 能力交付分别取唯一任务及 [原 Issue](https://github.com/wcyws/xui/issues/2237)/消息箱实际记录。原 W/thread/detached树与 PM 配置保持，不另建 Role/PR；C27-F05→C10-F01旧边已按真实纯读调用纠正，535 Functions与永久ownership不变，C02-F54仍为DD。JSON 导入 C27-F06 已由 #2239 accepted；YAML 由上方 #2243 首冻结接续、产品未交，整项备份恢复不由本 JSON 导出证明；#2232/mask暂停、全部accepted和旧资源保持，本题无VM/NAS/真实SSH或身份Binding/A-B业务写。
+已实际集成原唯一 W14-2237 的 service/HTTP/same-DB/ApiClient/正常 Xray 原 Blob 下载，复用同库一次 WithTx→GetTx→完整 typed Draft 六字段 JSON；固定附件 `xui-node-draft.json`，导出不改编辑或保存状态。Worker 完整正常材料已交，本 PM 使用原派前封存的不同输入独立亲跑嵌入 SPA Save→实际下载→保四组编辑→同 DB/key 新 PID/profile 无另 Save 再下载；两次12410字节附件与 HTTP 原 body一致，原 typed 期望/146数值 token及完整63项 schema/28表纯读均通过。独立正常证明、原失败/修正、唯一产品 PR review/merge、W 验收归档与 PM 能力交付分别取唯一任务及 [原 Issue](https://github.com/wcyws/xui/issues/2237)/消息箱实际记录。原 W/thread/detached树与 PM 配置保持，不另建 Role/PR；C27-F05→C10-F01旧边已按真实纯读调用纠正，535 Functions与永久ownership不变，C02-F54仍为DD。JSON 导入 C27-F06 已由 #2239 accepted；YAML 由上方 #2243 明确有限实施接续、产品未交，整项备份恢复不由本 JSON 导出证明；#2232/mask暂停、全部accepted和旧资源保持，本题无VM/NAS/真实SSH或身份Binding/A-B业务写。
 
 ## 文档责任与恢复入口
 

@@ -34,7 +34,7 @@ ghodss rich七处反证包括 `0.31415926535897932384626433832795028841971693993
 
 原件入口 `.local/draft-yaml-export/interface-01/{receipt.json,semantic-comparison.json,sql-before.json,sql-after.json,*.source.json,*.ghodss.yaml,*.node.yaml,probe.sqlite}` 和 `probe/{main.go,verify.py,input.literal.json,interface-01-command.json,build-receipt.json,*stdout.txt,*stderr.txt}`；所有原负例与源hash保留，公开普通接口输入不是未来PM独验私料。
 
-本次只证最不确定转换与原SQLite接口（Draft migrations/journal_mode=delete），未证新HTTP/REST/UI/正常WAL全root/保编辑/同DB-key新PID-profile。Task下一段材料直接复用已核公开原JSON export的完整准备/Save→原download/四文本/实际原HTTP字节与公开 accepted JSON import材料的namespace/process/ports/CDP/只读全schema-table-row-BLOB单元；不复用旧私有fixture、导入/Compile/mask链或旧正常现场。Future normal材料新增独立YAML比较、真实未提交Basic tag和JSON/YAML两个原附件，PM派前不同输入封存后独立亲验。本首接口不冒整能力已交。
+本次只证最不确定转换与原SQLite接口（Draft migrations/journal_mode=delete），未证新HTTP/REST/UI/正常WAL全root/保编辑/同DB-key新PID-profile。Task下一段材料直接复用已核公开原JSON export的完整准备/Save→原download/四文本/实际原HTTP字节与公开 accepted JSON import材料的namespace/process/ports/CDP/只读全schema-table-row-BLOB单元；不复用旧私有fixture、导入/Compile/mask链或旧正常现场。Future normal材料新增独立YAML比较、真实未提交Basic tag和JSON/YAML两个原附件，PM派前不同输入封存后独立亲验。本首接口不冒整能力已交。 3994已交稳定SUP并经完整核验获同任务有限实现/一次正常结果授权；本段固定选型/来源/七处反证不重跑或共享升级，真实产品适配和正常材料由唯一新W交付，PM派前不同私有输入封存后首集成独验。当前正常产品结果仍未验证。
 
 ## #2239 正常 Xray 导入 Draft JSON
 
