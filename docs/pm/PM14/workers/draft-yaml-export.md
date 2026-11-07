@@ -126,7 +126,7 @@ goccy fresh JSONToYAML 的实际单位仍先 Unmarshal 到 generic values 再 Ma
 
 ## 完整 W 材料和最小正常证明合同
 
-本段唯一正式 W14-2244 / [#2244](https://github.com/wcyws/xui/issues/2244)，直属PM14-2243，assigned `/work/xui/.worktrees/w14-draft-yaml-export-2244`、detached冻结seed，无第二产品分支/PR。PM派前独立封存已于 `2026-11-07T12:10:40.157968+00:00` 完成（18项完整typed struct静态字段核对、input/完整expected/状态规则/newkey）；只公开hash/时间/规则描述，receipt在PM自有 `.local/draft-yaml-export/implementation-interval/pm-seal-public.json`，私有值不交W/SUP。当前Issue已创建、原生W正在准备创建，actual thread/首turn/config/seed/list原回执待核，不预写Active。创建提示必须给真实 Role/Issue/assigned/seed、本人 HOME/CODEX_HOME、原生默认模型/effort/never-full、持久nonfork/no-parent与本题完整允许路径；启动实际核原请求/首三区间/环境/HEAD/list并向PM回执，无helper、不越级SUP。
+本段唯一正式 W14-2244 / [#2244](https://github.com/wcyws/xui/issues/2244)，直属PM14-2243，assigned `/work/xui/.worktrees/w14-draft-yaml-export-2244`、detached冻结seed，无第二产品分支/PR。PM派前独立封存已于 `2026-11-07T12:10:40.157968+00:00` 完成（18项完整typed struct静态字段核对、input/完整expected/状态规则/newkey）；只公开hash/时间/规则描述，receipt在PM自有 `.local/draft-yaml-export/implementation-interval/pm-seal-public.json`，私有值不交W/SUP。原Issue/原native请求result已创建，actual thread `01a1b5ef-df7d-7540-b078-7cb40220a1d4`、首turn `01a1b5ef-dfba-7f32-9475-96235a23cda2`，detached seed `7145eeb9653face6d106975b4106c1703f50af8f`；PM独立核首非空input三区间、Sol/high never/full、持久列表/nonfork/native no-parent及W本人capi HOME/CODEX_HOME/UID/HEAD回执全部相同。公开manager回执在PM `.local/draft-yaml-export/implementation-interval/w2244-startup-validation-complete.json`；原startup选AGENTS脚本assert失败/原件已保留且定向核真实Task input后通过，未有产品动作，不替换原对象。当前W正在完整直接合同/source读取后实施。创建提示必须给真实 Role/Issue/assigned/seed、本人 HOME/CODEX_HOME、原生默认模型/effort/never-full、持久nonfork/no-parent与本题完整允许路径；启动实际核原请求/首三区间/环境/HEAD/list并向PM回执，无helper、不越级SUP。
 
 | W 工作区间（派遣时逐字写入原请求） | 到界责任 |
 |---|---|

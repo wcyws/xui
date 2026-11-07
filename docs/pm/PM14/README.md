@@ -11,7 +11,7 @@
 
 [完整合同与首 checkpoint](workers/draft-yaml-export.md)已以3994交回，三文档commit `9a2c4bd04579688a20bae51684cc94fd9701ae5d`、原SQLite/F05三份全值0差异/零写和ghodss七处反证保留。稳定SUP已完整核本题关键来源与边界，发 `sup3994-pm2243-implementation-first-normal` 明确同任务有限续任，已handled3996；按Task精确授权22产品/材料路径给唯一新正式W、11文档题内单元由本PM集成，模型/原thread/branch/capi环境保持。
 
-PM派前不同新input/完整typed expected/metadata/状态规则/newkey已于 `2026-11-07T12:10:40.157968+00:00` 独立成文封存，公开receipt仅hash/时间/规则，不交W或SUP值。唯一W [W14-2244 / #2244](https://github.com/wcyws/xui/issues/2244) assigned `/work/xui/.worktrees/w14-draft-yaml-export-2244`、detached seed，默认Sol/high、never/full、持久nonfork/native no-parent、无helper；Issue已创建，actual原生thread/非空turn/环境/seed/列表回执待核，不预写Active。
+PM派前不同新input/完整typed expected/metadata/状态规则/newkey已于 `2026-11-07T12:10:40.157968+00:00` 独立成文封存，公开receipt仅hash/时间/规则，不交W或SUP值。唯一W [W14-2244 / #2244](https://github.com/wcyws/xui/issues/2244) assigned `/work/xui/.worktrees/w14-draft-yaml-export-2244`、detached seed，默认Sol/high、never/full、持久nonfork/native no-parent、无helper；原native请求/result已实际创建，thread `01a1b5ef-df7d-7540-b078-7cb40220a1d4` / 首turn `01a1b5ef-dfba-7f32-9475-96235a23cda2`、seed `7145eeb9653face6d106975b4106c1703f50af8f`；PM与W本人已独立核真实首input三区间、Sol/high never/full、自有环境/UID/HEAD、持久列表/nonfork/native no-parent，manager回执在本人 `.local/draft-yaml-export/implementation-interval/w2244-startup-validation-complete.json`。当前W活动并读取完整直接来源后实施，startup单脚本assert原件已保留并定向纠正，未有产品run。
 
 当前在实际派遣完整实现/接线/六材料。W最多一次本人新public正常链；本PM首集成/自构建后最多一次派前不同输入完整正常亲验，首结果checkpoint即到界交稳定SUP。精确接口/零写/Blob/四文本及Basic form/同DB-key新PID-profile、catalog限定字段与原4边和运行条件见Task；当前尚无YAML实现、正常run或产品终验，不发整能力delivered、不自动第二normal run/产品PR/review/merge。JSON下载/导入保持，YAML导入/Core客户端配置不在本题，#2232/mask及全部旧accepted/树refs/成功失败私料保全，零SSH/VM/NAS。
 
