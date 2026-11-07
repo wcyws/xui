@@ -85,6 +85,22 @@ func draftYAMLJSONNode(decoder *json.Decoder) (*yaml.Node, error) {
 }
 
 func draftYAMLNode(node *yaml.Node) {
+	if node.Kind == yaml.MappingNode {
+		// Match the raw JSON value consumer: the last decoded key replaces the
+		// entire value. Keep each key's first position and leave lists intact.
+		slots := make(map[string]int, len(node.Content)/2)
+		content := node.Content[:0]
+		for i := 0; i < len(node.Content); i += 2 {
+			key, value := node.Content[i], node.Content[i+1]
+			if slot, exists := slots[key.Value]; exists {
+				content[slot] = value
+			} else {
+				slots[key.Value] = len(content) + 1
+				content = append(content, key, value)
+			}
+		}
+		node.Content = content
+	}
 	if node.Kind == yaml.MappingNode || node.Kind == yaml.SequenceNode {
 		node.Style &^= yaml.FlowStyle
 	}
