@@ -7,13 +7,25 @@
 
 ## 当前独立能力 #2239：正常 Xray 导入 Draft JSON
 
-唯一 integrating PM14-2239 直属稳定SUPERVISOR，assigned `/work/xui/.worktrees/pm14-draft-json-import-2239`、分支 `codex/pm14-draft-json-import-2239`、产品基线 `77920df46a3ae5a2730a12ed17dee6cd30d08940`；tracking#1081/父#1403。3955完整修正已审，SUP3957精确产品/材料/共享字段权限保持；SUP3980原生指令 `sup3980-2239-kind-compatible-first-proof` 明确续接同PM/同W原剩余段：先在原五材料最小子集闭合法CredentialKind与纯中心无SSH准备，再由PM首集成并用原派前seal亲跑原一次正常独立proof，首结果checkpoint到界。唯一[完整任务](workers/draft-json-import.md)保留原3966创建区间、SUP3980当前三区间和已审合同，Reference采用取[本题依据](REFERENCE_NOTES.md#2239-正常-xray-导入-draft-json)。PM首完整集成与原一次正常独立亲验passed，proof=1；本段首结果到界，唯一产品PR/merge、W接受归档与完整能力交付尚未收口。
+唯一 integrating PM14-2239 直属稳定SUPERVISOR，assigned `/work/xui/.worktrees/pm14-draft-json-import-2239`、分支 `codex/pm14-draft-json-import-2239`、产品基线 `77920df46a3ae5a2730a12ed17dee6cd30d08940`；tracking#1081/父#1403。3955完整修正已审，SUP3957精确产品/材料/共享字段权限保持；SUP3980原生指令 `sup3980-2239-kind-compatible-first-proof` 明确续接同PM/同W原剩余段：先在原五材料最小子集闭合法CredentialKind与纯中心无SSH准备，再由PM首集成并用原派前seal亲跑原一次正常独立proof，首结果checkpoint到界。唯一[完整任务](workers/draft-json-import.md)保留原3966创建区间、SUP3980原有限段三区间与SUP3986当前收口三区间和已审合同，Reference采用取[本题依据](REFERENCE_NOTES.md#2239-正常-xray-导入-draft-json)。PM首完整集成与原一次正常独立亲验passed，proof=1；SUP完整核读checkpoint3986后，SUP3986明确授同版唯一产品PR/最终review/正常合并/main同步、原W真实验收归档及完整能力收口；正式Git/Role结果见原#2239/#2240与终包。
 
 核心仍是完整Document→明确目标当前Version+1→一次同库F03/SaveTx→实际保存值；File bytes/lossless/四文本/原编辑Compile贯通，Save≠Push，source不盲恢复target身份/metadata/applied，不写独立Client/Binding/A-B/history。nullable只读适配含两Copy及RelayPanel、HostnameBindingEditor、TemplatesPage，保已有Clients/文本guard、显式选择/required条件和持久null；C27-F06 name/input/output/MD镜像同文，不扩三个领域业务。
 
-PM继续capi/gpt-6.1-sol/max/never/full；唯一W14-2240继续Sol/high，独立assigned `/work/xui/.worktrees/w14-draft-json-import-2240`、detached原seed `58a2c801d4cb2c7f128b375606b74fa8f31bbbb5`、thread `01a1b495-1ee5-77d1-aee0-dfc13f6f2fe1`，原request/result不重建。产品01f21792、五材料60052d78、首包终HEAD145bfe9e/clean及唯一第一新接口normal-interface-v3-first passed已交回并自然completed/null/fullqueue空，W未accepted；SUP3980本次三材料终包bda9a4d6/875bb01e已delivered3984，PM已核完整diff/静态检查/语法/setup build与空namespace准备及自然completed/fullqueue空，首集成产品cc8d8f58和最终五材料0b545a1d；**不授第二W正常run**。PM独占W管理/材料审查/集成/独立亲验和原11文档、8行精确字段/4边；不建PR/merge、第二链或远端。原一次provider/Compiler/Reference按未变版复用，#2237/#2235及旧accepted、2232/mask暂停和所有旧资源保全。
+PM继续capi/gpt-6.1-sol/max/never/full；唯一W14-2240继续Sol/high，独立assigned `/work/xui/.worktrees/w14-draft-json-import-2240`、detached原seed `58a2c801d4cb2c7f128b375606b74fa8f31bbbb5`、thread `01a1b495-1ee5-77d1-aee0-dfc13f6f2fe1`，原request/result不重建。产品01f21792、五材料60052d78、首包终HEAD145bfe9e/clean及唯一第一新接口normal-interface-v3-first passed已交回并自然completed/null/fullqueue空，初包交回时W未accepted；SUP3980本次三材料终包bda9a4d6/875bb01e已delivered3984，PM已核完整diff/静态检查/语法/setup build与空namespace准备及自然completed/fullqueue空，首集成产品cc8d8f58和最终五材料0b545a1d；**不授第二W正常run**。PM独占W管理/材料审查/集成/独立亲验和原11文档、8行精确字段/4边；当前SUP3986允许原唯一产品PR/正常push/merge/main同步；不追加正常run、产品或执行材料变更、第二链或远端测试。原一次provider/Compiler/Reference按未变版复用，#2237/#2235及旧accepted、2232/mask暂停和所有旧资源保全。
 
-原PM thread `01a1b455-57ec-70d3-9cf8-297f3ae67797` 因上下文可靠性下降交回3966，其原 `pm3957/pm-handoff.md`/准备稿/旧接口r4及失败保留；本PM thread `01a1b4ca-8c15-7b62-a7f1-bd25fe2f43a8` 已沿原3966 result实际finish，旧归档complete，一次takeover-complete事实报告3973保持。运行前静态反证3979定位setup额外private_key-only限制，与公开合法Go CredentialKind及原封存不兼容，原checkpoint在 `.local/draft-json-import/pm3966/pre-run-interface-checkpoint.md`，3979当时PM未launch，九件seal未改；材料兼容闭合并首集成后，PM在48bb6c4e自构建原一次正常亲验已passed/13.728s；完整原封存值、七snapshot/65 schema/29表45行+BLOB、两次14字段Compile和四PID退出已核。现SUP3980已明确接续，不再等普通ack；当前SUP正式指令所载thread `01a1b502-f2d8-7353-8eaf-56c7e9301d1f`，始终向稳定SUPERVISOR发报告。完整必要正常启动/polling/auth/dial源码已定向核，既有启动配置没有polling开关，本机新的空网络namespace能力已核可用；最终材料同时保原合法Kind和新独立仅lo/无外向route或listener、HTTP/CDP避SSHPort、capi原HOME/CODEX_HOME；原polling/正常root保留，真实正常运行已由PM原一次亲验通过；原9件hash/0400和包装未变，源metadata/独立状态保持、五消费者仅只读及optional/fixture未验边界取Task首结果。连续性、可靠性与首结果/新反证提前失效点取Task对应节；W结果不冒PM独立proof，seal/input/expected/DB/key不给SUP/W。
+原PM thread `01a1b455-57ec-70d3-9cf8-297f3ae67797` 因上下文可靠性下降交回3966，其原 `pm3957/pm-handoff.md`/准备稿/旧接口r4及失败保留；本PM thread `01a1b4ca-8c15-7b62-a7f1-bd25fe2f43a8` 已沿原3966 result实际finish，旧归档complete，一次takeover-complete事实报告3973保持。运行前静态反证3979定位setup额外private_key-only限制，与公开合法Go CredentialKind及原封存不兼容，原checkpoint在 `.local/draft-json-import/pm3966/pre-run-interface-checkpoint.md`，3979当时PM未launch，九件seal未改；材料兼容闭合并首集成后，PM在48bb6c4e自构建原一次正常亲验已passed/13.728s；完整原封存值、七snapshot/65 schema/29表45行+BLOB、两次14字段Compile和四PID退出已核。SUP3980材料/首proof段已交首passed，当前SUP3986明确同版产品收口，不再等普通ack；当前SUP正式指令所载thread `01a1b502-f2d8-7353-8eaf-56c7e9301d1f`，始终向稳定SUPERVISOR发报告。完整必要正常启动/polling/auth/dial源码已定向核，既有启动配置没有polling开关，本机新的空网络namespace能力已核可用；最终材料同时保原合法Kind和新独立仅lo/无外向route或listener、HTTP/CDP避SSHPort、capi原HOME/CODEX_HOME；原polling/正常root保留，真实正常运行已由PM原一次亲验通过；原9件hash/0400和包装未变，源metadata/独立状态保持、五消费者仅只读及optional/fixture未验边界取Task首结果。连续性、可靠性与首结果/新反证提前失效点取Task对应节；W结果不冒PM独立proof，seal/input/expected/DB/key不给SUP/W。
+
+SUP3986本任收口区间（原3966/3980区间及首结果原件保留；到界完整能力delivered交稳定SUP，PM接受/归档由SUP负责）：
+
+```json
+{
+  "scope": "沿原PM14-2239/#2239/assigned/唯一分支，在SUP已核3986首完整独立proof passed的同版产品基础上，完成已有精确权限内文档收口、唯一产品PR/最终review及正常合并/main同步、原W14-2240接受归档和本能力Git/Issue/资源保全交清，以完整PM能力delivered交SUP；不建新W或第二链、不跨第二能力。",
+  "end_condition": "唯一产品PR合并、必要current/领域/API/catalog与Task完整整理，原W已由PM真实验收并归档或明确原机械待办，原Issue/分支与保全责任交清，完整PM能力delivered及证据交稳定SUP；SUP在处理turn核全目标、接PM生命周期并实际落实项目下一有限段或唯一同任务接续。真实依赖且独立工作穷尽则准确交回，机械归档pending不挡已交清职责。",
+  "review_triggers": "新用户停令或关键业务/删除决策，原owner/单写冲突，产品或setup/run/input/expected需变化、证明source不匹配、需要第二正常run/改seal、新反证或实质材料范围增长，unknown/上下文可靠性下降；提前交SUP，不自动扩段或第二能力。"
+}
+```
+
+连续性、当前可靠证据和下一失效点取Task的SUP3986对应节；STATUS仅记录能力/证明边界与负责入口，精确PR和W生命周期落原Issue/终包。
 
 ## 已交独立能力 #2237：已保存 Draft JSON
 

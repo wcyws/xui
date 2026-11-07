@@ -120,7 +120,7 @@ Node Platform 只维护 Agent、UDS common、DB core 和 Meta State。当前运�
 
 ### 4. Xray 配置有单一生成路径
 
-[#2237 已保存 Draft JSON](../pm/PM14/workers/draft-json-export.md)是持久 typed 源的人工保存消费者：正常 Xray 当前保存 Node→附属 GET→C27-F05 在原同 DB WithTx 中纯读 C01-F21.GetTx→encoding/json 完整六字段 bytes→REST 原响应 Blob→页面附件。原 DraftRepository/decoder/Save 链保持；不经 GetOrCreateDraft/身份投影/Compiler，不构建第二配置源。source-tagged Node list、原 editor key 与页面专属导出请求代际隔离旧来源迟返；本地未保存编辑留在原编辑状态，文件只反映事务中已持久源。C00-F04 仅装配，C02-F01 薄附属 handler，C02-F03 仅失败 envelope；C02-F54仍DD，YAML/导入未交。
+[#2237 已保存 Draft JSON](../pm/PM14/workers/draft-json-export.md)是持久 typed 源的人工保存消费者：正常 Xray 当前保存 Node→附属 GET→C27-F05 在原同 DB WithTx 中纯读 C01-F21.GetTx→encoding/json 完整六字段 bytes→REST 原响应 Blob→页面附件。原 DraftRepository/decoder/Save 链保持；不经 GetOrCreateDraft/身份投影/Compiler，不构建第二配置源。source-tagged Node list、原 editor key 与页面专属导出请求代际隔离旧来源迟返；本地未保存编辑留在原编辑状态，文件只反映事务中已持久源。C00-F04 仅装配，C02-F01 薄附属 handler，C02-F03 仅失败 envelope；C02-F54仍DD；#2237仅交JSON导出，JSON导入见#2239，YAML仍为后继。
 
 [#2239 Draft JSON 导入](../pm/PM14/workers/draft-json-import.md)是同一持久源的另一入口：正常 Xray 明确目标/File 确认→原 bytes/typed HTTP→C27-F06 原同库 WithTx/GetTx→目标当前 Version+1/完整 source.Document→原 C10-F03/SaveTx 一次替换/实际读回。源 metadata 不恢复目标身份、时间或 applied；不初始化、merge、Compile、Push 或写独立 Binding/A-B/history。真实保存值沿原 action/acceptView 更新四 lossless 文本与表单代际，之后原编辑 Save/CompileFrozen/BuildNodeIR/唯一 Compiler 消费同一 Draft。两列表 null 持久和文本保持，仅五直接消费者的只读选择/查找适配空集合，原 PATCH/显式恢复条件不变；无第二配置源或三个领域的新业务。首集成与独立正常证明的实际状态取该 Task，原 #2237 导出事实保持。
 
