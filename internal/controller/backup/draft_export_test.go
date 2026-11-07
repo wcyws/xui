@@ -149,6 +149,113 @@ func TestDraftExportSavedSQLiteIsCompleteAndReadOnly(t *testing.T) {
 	}
 }
 
+func TestDraftExportSavedSQLitePreservesJSONStrings(t *testing.T) {
+	// Public literals and decoded string expectations are fixed before export.
+	cases := []struct {
+		id, literal, key, value, targetVersion string
+	}{
+		{"slash", `{"a\/b":"c\/d"}`, "a/b", "c/d", "p1-public-slash"},
+		{"surrogate_pair", `{"\ud83d\ude00":"\ud83d\ude00"}`, "\U0001f600", "\U0001f600", "p1-public-pair"},
+		{"literal_nel", "{\"raw\u0085key\":\"raw\u0085tail\"}", "raw\u0085key", "raw\u0085tail", "typed\u0085tail"},
+	}
+	ctx := context.Background()
+	db, err := app.OpenControllerDB(ctx, app.ControllerConfig{DatabasePath: filepath.Join(t.TempDir(), "controller.sqlite3"), DatabaseBusyTimeout: time.Second})
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer db.Close()
+	if _, err = app.RunControllerMigrations(ctx, db); err != nil {
+		t.Fatal(err)
+	}
+	txRunner := storecore.NewTransactor(db)
+	repo := storedrafts.NewRepository(db, txRunner)
+	wants := make([]drafts.Draft, 0, len(cases))
+	createdAt := time.Date(2026, 11, 7, 1, 2, 3, 123456789, time.UTC)
+	updatedAt := time.Date(2026, 11, 7, 4, 5, 6, 987654321, time.UTC)
+	for _, tc := range cases {
+		d, err := repo.GetOrCreate(ctx, tc.id)
+		if err != nil {
+			t.Fatal(err)
+		}
+		d.Version = 9007199254740993
+		d.Document = drafts.EmptyDocument()
+		d.Document.Core.TargetVersion = tc.targetVersion
+		d.Document.RawPatch = drafts.RawPatch{Present: true, Value: json.RawMessage(tc.literal)}
+		if _, err = repo.Save(ctx, d); err != nil {
+			t.Fatal(err)
+		}
+		d.CreatedAt, d.UpdatedAt, d.LastAppliedRevision = createdAt, updatedAt, "p1-public-applied"
+		wants = append(wants, d)
+	}
+	if _, err = db.Exec(`UPDATE node_drafts SET created_at=?, updated_at=?, last_applied_revision=?`, createdAt.Format(time.RFC3339Nano), updatedAt.Format(time.RFC3339Nano), "p1-public-applied"); err != nil {
+		t.Fatal(err)
+	}
+	if _, err = db.Exec(`PRAGMA query_only=1`); err != nil {
+		t.Fatal(err)
+	}
+	var before int
+	if err = db.QueryRow(`SELECT total_changes()`).Scan(&before); err != nil {
+		t.Fatal(err)
+	}
+	txCalls, reads := 0, 0
+	service := backup.NewDraftExportService(exportTx{func(c context.Context, f func(*sql.Tx) error) error {
+		txCalls++
+		return txRunner.WithTx(c, f)
+	}}, exportReader{func(c context.Context, tx *sql.Tx, id string) (drafts.Draft, error) {
+		reads++
+		return repo.GetTx(c, tx, id)
+	}})
+	for i, tc := range cases {
+		t.Run(tc.id, func(t *testing.T) {
+			wantBytes, err := json.Marshal(wants[i])
+			if err != nil {
+				t.Fatal(err)
+			}
+			body, err := service.ExportNodeDraft(ctx, tc.id)
+			if err != nil || !bytes.Equal(body, wantBytes) {
+				t.Fatalf("complete saved JSON/metadata: %s / %v", body, err)
+			}
+			var saved drafts.Draft
+			if err = json.Unmarshal(body, &saved); err != nil {
+				t.Fatal(err)
+			}
+			var raw map[string]string
+			if err = json.Unmarshal(saved.Document.RawPatch.Value, &raw); err != nil {
+				t.Fatal(err)
+			}
+			if !reflect.DeepEqual(raw, map[string]string{tc.key: tc.value}) || saved.Document.Core.TargetVersion != tc.targetVersion || !saved.Document.RawPatch.Present {
+				t.Fatalf("F05 differs from manual string expectations: %q / %q", raw, saved.Document.Core.TargetVersion)
+			}
+			if txCalls != i*2+1 || reads != i*2+1 {
+				t.Fatalf("JSON tx/read calls %d/%d", txCalls, reads)
+			}
+			yamlBody, err := service.ExportNodeDraftYAML(ctx, tc.id)
+			if err != nil || len(yamlBody) == 0 {
+				t.Fatalf("YAML body/error: %q / %v", yamlBody, err)
+			}
+			assertDraftYAMLJSON(t, yamlBody, wantBytes)
+			if tc.id == "literal_nel" && !bytes.Contains(yamlBody, []byte(`\N`)) {
+				t.Fatal("NEL must be emitted as a quoted escape")
+			}
+			if txCalls != i*2+2 || reads != i*2+2 {
+				t.Fatalf("YAML tx/read calls %d/%d", txCalls, reads)
+			}
+		})
+	}
+	var after, count, revisions, queryOnly int
+	for _, query := range []struct {
+		sql string
+		dst *int
+	}{{`SELECT total_changes()`, &after}, {`SELECT COUNT(*) FROM node_drafts`, &count}, {`SELECT COUNT(*) FROM node_revisions`, &revisions}, {`PRAGMA query_only`, &queryOnly}} {
+		if err = db.QueryRow(query.sql).Scan(query.dst); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if txCalls != 6 || reads != 6 || before != after || count != 3 || revisions != 0 || queryOnly != 1 {
+		t.Fatalf("calls=%d/%d changes=%d/%d drafts=%d revisions=%d query_only=%d", txCalls, reads, before, after, count, revisions, queryOnly)
+	}
+}
+
 func TestDraftExportReturnsNoBytesWhenTransactionFailsAfterRead(t *testing.T) {
 	cause := errors.New("commit failure")
 	reads := 0
