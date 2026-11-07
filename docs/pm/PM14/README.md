@@ -5,7 +5,7 @@
 - PM 工作区是持久记录，具体 Agent 会话可以在里程碑间结束并重新创建，不要求长期占用同一上下文。
 - Worker 按可验收结果组织任务，所涉 Function IDs 用于合同与 ownership 定位；任务粒度、跨域授权和反证处理统一见 [DELIVERY](../../core/DELIVERY.md#pm-与-worker-的实际工作方式)。
 
-## 当前独立能力 #2243：正常 Xray 下载已保存 Draft YAML
+## 已验收能力 #2243：正常 Xray 下载已保存 Draft YAML
 
 本能力在正常Xray下载中央已保存完整Draft YAML；原JSON默认下载/导入、四未保存文本和未提交Basic form保持，下载零持久业务写。实现沿原F05一次完整JSON→标准JSON Token/UseNumber→固定yaml.v3 v3.0.1完整Node（string/key引用、number字面值，同解码Mapping键取最后完整值/保首次位置，Sequence不去重）→原GET bytes/REST原Blob→同组件两按钮；YAML导入、Core客户端配置、Compile/Push不在本题。
 
@@ -13,11 +13,11 @@
 
 随后稳定SUP4026明确授权，原PM于17:13:32Z独自封存新不同完整typed预期/key，自productionbuild后在固定5298产品/六材料上仅一次normal2 **PASS**（17:25:23–17:25:32Z）。一次真实Save、JSON27355/YAML43312-byte原HTTP=实际文件/原Blob、四未保存文本及未提交Basic全form保持、63schema/28表/31行/1BLOB完整纯读、四下载DB/WAL窗口不变、同DB-key新PID/profile无Save重开同格式bytes一致、四主进程exit0/清理均有据。211数值token与完整六字段/typed/raw/null/presence保持；正常Save将slash/pair escape归一化为解码值，F05对应escape计数0、literalNEL实际28，仅声称真实抵达的语义覆盖，原三focused触发证明按版复用。
 
-唯一 [W14-2244 / #2244](https://github.com/wcyws/xui/issues/2244) 仍delivered未accepted，原native自然结束；其原public初始setup日志覆写缺口及两材料修正/成功失败原件保持，PM首次旧normal核新原日志分开保存的事实保留。PM私有input/expected/DB/key/oracle与脚本由PM保管，仅公开hash/时间/规则/控制结果。
+唯一 [W14-2244 / #2244](https://github.com/wcyws/xui/issues/2244) 已由原PM按完整任务与本人独立证明验收accepted，原native archivecomplete，不唤醒或重派；其原public初始setup日志覆写缺口及两材料修正/成功失败原件保持，PM首次旧normal核新原日志分开保存的事实保留。PM私有input/expected/DB/key/oracle与脚本由PM保管，仅公开hash/时间/规则/控制结果。
 
-当前原 [PR #2245](https://github.com/wcyws/xui/pull/2245) 形成首P2 repaired fixed-head checkpoint：原HTTP import封存同一个master后，两新public案例的一次before均有成功API bytes但普通/独立consumer拒重复；原W仅Mapping首修正、两真实回归/三Go包exit0交回并首集成。PM仅一次同master after，普通consumer可消费、完整六字段/Document/int/Decimal/数值词法差异0，JSON441/699 bytes与before不变，YAML479/778 bytes；每批4/4单读、query_only1/changes0→0及实际5schema/3table全窗口/DBbytes保持。完整原件与准确版本取 [唯一Task](workers/draft-yaml-export.md) 和原Issue。
+原 [PR #2245](https://github.com/wcyws/xui/pull/2245) 的首P2 repaired fixed-head checkpoint已交清：原HTTP import封存同一个master后，两新public案例的一次before均有成功API bytes但普通/独立consumer拒重复；原W仅Mapping首修正、两真实回归/三Go包exit0交回并首集成。PM仅一次同master after，普通consumer可消费、完整六字段/Document/int/Decimal/数值词法差异0，JSON441/699 bytes与before不变，YAML479/778 bytes；每批4/4单读、query_only1/changes0→0及实际5schema/3table全窗口/DBbytes保持。完整原件与准确版本取 [唯一Task](workers/draft-yaml-export.md) 和原Issue。
 
-当前只交首修正focused与固定head；原normal2仍只原输入5298，不标成新Go head正常PASS。七doc题内current/算法与C27-F05.state_contract精确一句镜像保持535/permanent owner/原边及531非目标。稳定SUP收到checkpoint后实际落实下一有限正式审查/收口或原链修正；原PM/W/#2243/#2244/#1081保持，W未accepted。normal3、二修、产品/Waccept/merge、新Reviewer管理不授，JSON accepted、#2232/mask及全部旧原件/私料保持，零SSH/VM/NAS/helper。
+原PM独立产品验收合格，fixedac5d的完整R3正式判断Standards/Spec均0可操作发现、P2闭合；15产品+六材料21blob等实际Wfocused/PMafterbuild34c。本能力用户结果/精确值/原源-HTTP-Blob-UI/保编辑与零写由原normal2和首P1/P2按版证明合看，旧normal2仍只原输入5298，不标为最终Go head新跑normalPASS。实际唯一PR正常merge、Issue收口、W验收归档及PM交付/SUP能力验收事实统一取 [原Issue #2243](https://github.com/wcyws/xui/issues/2243) 与 [唯一Task](workers/draft-yaml-export.md)，不预造最终SHA。catalog/API/535永久owner/原边和531非目标保持，本任仅8题内文档事实/正常合并与生命周期，无新build/test/run/normal3/二修。JSON accepted、#2232/mask和全部旧原件/私料保全，零SSH/VM/NAS/helper。
 
 ## 已接受独立能力 #2239：正常 Xray 导入 Draft JSON
 
@@ -29,7 +29,7 @@
 
 唯一 integrating PM14-2237 直属 SUPERVISOR，本任为 SUP 创建并实际换绑的原 #2237 同任务继任，承接3936/3941；tracking #1081、父目标 #1403，原唯一分支 `codex/pm14-draft-json-export-2237`、产品基线 `8b9eeb65df5a626f7d281a61e3d593fd7a84f110` 保持。完整行为合同和实际证明边界取 [唯一任务](workers/draft-json-export.md)，固定/fresh Reference 与实际复用差异取 [采用依据](REFERENCE_NOTES.md#2237-已保存-draft-json)。
 
-已实际集成原唯一 W14-2237 的 service/HTTP/same-DB/ApiClient/正常 Xray 原 Blob 下载，复用同库一次 WithTx→GetTx→完整 typed Draft 六字段 JSON；固定附件 `xui-node-draft.json`，导出不改编辑或保存状态。Worker 完整正常材料已交，本 PM 使用原派前封存的不同输入独立亲跑嵌入 SPA Save→实际下载→保四组编辑→同 DB/key 新 PID/profile 无另 Save 再下载；两次12410字节附件与 HTTP 原 body一致，原 typed 期望/146数值 token及完整63项 schema/28表纯读均通过。独立正常证明、原失败/修正、唯一产品 PR review/merge、W 验收归档与 PM 能力交付分别取唯一任务及 [原 Issue](https://github.com/wcyws/xui/issues/2237)/消息箱实际记录。原 W/thread/detached树与 PM 配置保持，不另建 Role/PR；C27-F05→C10-F01旧边已按真实纯读调用纠正，535 Functions与永久ownership不变，C02-F54仍为DD。JSON 导入 C27-F06 已由 #2239 accepted；YAML由上方#2243已完成首实现/不同输入正常PASS，正式产品acceptance待下一明确接续，整项备份恢复不由本 JSON 导出证明；#2232/mask暂停、全部accepted和旧资源保持，本题无VM/NAS/真实SSH或身份Binding/A-B业务写。
+已实际集成原唯一 W14-2237 的 service/HTTP/same-DB/ApiClient/正常 Xray 原 Blob 下载，复用同库一次 WithTx→GetTx→完整 typed Draft 六字段 JSON；固定附件 `xui-node-draft.json`，导出不改编辑或保存状态。Worker 完整正常材料已交，本 PM 使用原派前封存的不同输入独立亲跑嵌入 SPA Save→实际下载→保四组编辑→同 DB/key 新 PID/profile 无另 Save 再下载；两次12410字节附件与 HTTP 原 body一致，原 typed 期望/146数值 token及完整63项 schema/28表纯读均通过。独立正常证明、原失败/修正、唯一产品 PR review/merge、W 验收归档与 PM 能力交付分别取唯一任务及 [原 Issue](https://github.com/wcyws/xui/issues/2237)/消息箱实际记录。原 W/thread/detached树与 PM 配置保持，不另建 Role/PR；C27-F05→C10-F01旧边已按真实纯读调用纠正，535 Functions与永久ownership不变，C02-F54仍为DD。JSON 导入 C27-F06 已由 #2239 accepted；YAML由上方#2243结合原版本normal2、首P1/P2与完整R3判断完成PM产品验收，唯一PR和角色收口事实取原Issue，整项备份恢复不由本 JSON 导出证明；#2232/mask暂停、全部accepted和旧资源保持，本题无VM/NAS/真实SSH或身份Binding/A-B业务写。
 
 ## 文档责任与恢复入口
 

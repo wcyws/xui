@@ -2,7 +2,7 @@
 
 ## 已保存 Draft JSON/YAML 附属装配 #2243（保原#2237）
 
-Integrating PM14-2243保#2237原caller-owned DB/transactor/draftRepository与Services.DraftExporter装配，仅原C02-F01薄recovery.NewDraftExportHandler接受精确path/空body和可选format=json或yaml；无query保原JSON。C27-F05一次WithTx→C01-F21.GetTx→完整JSON，YAML在原JSON后薄Node转换；不初始化或读取NodeClients，不改变C01-F02 supplied-tx或provider算法。成功固定JSON/YAML原bytes附件，错误仍C02-F03安全envelope，C02-F54 DD、当前105路由不新增。完整冻结/六材料/PM不同输入首次正常PASS及正式审查/PR/merge待定状态取 [唯一任务](../PM14/workers/draft-yaml-export.md)，永久平台ownership和原资源生命周期保持；原#2239 JSON导入装配保持。
+Integrating PM14-2243保#2237原caller-owned DB/transactor/draftRepository与Services.DraftExporter装配，仅原C02-F01薄recovery.NewDraftExportHandler接受精确path/空body和可选format=json或yaml；无query保原JSON。C27-F05一次WithTx→C01-F21.GetTx→完整JSON，YAML在原JSON后薄Node转换；不初始化或读取NodeClients，不改变C01-F02 supplied-tx或provider算法。成功固定JSON/YAML原bytes附件，错误仍C02-F03安全envelope，C02-F54 DD、当前105路由不新增。完整合同/六材料、原版本normal2与首P1/P2证明、完整R3判断/PM产品验收及唯一PR实际收口事实取 [唯一任务](../PM14/workers/draft-yaml-export.md)，永久平台ownership和原资源生命周期保持；原#2239 JSON导入装配保持。
 
 ## Controller Docker 部署 #2032
 

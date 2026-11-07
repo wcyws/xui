@@ -1,20 +1,42 @@
 # #2243 正常 Xray 下载已保存 Draft YAML
 
-状态：**sup4040首次P2有限修正已首集成；同封存HTTP import master的两例修前consumer拒重复证据、一次修后完整值/只读对照与首三Go包回归通过。当前形成原PR2245首P2 repaired fixed-head checkpoint，交稳定SUP实际落实下一有限范围；非整能力delivered或产品/Waccept。无normal3、二修、merge或新Reviewer权限。** 原#2243/#2244/#1081/PR2245、PM/W对象与全部旧原件保持。
+状态：**正常Xray完整已保存Draft JSON/YAML下载已由原PM独立验收合格；fixedac5d完整R3两轴0可操作发现，原W已accepted且原native archivecomplete。sup4054明确授权本任产品/W验收与原PR正常合并收口；实际merge SHA、PR状态、PM交付及SUP验收按[原Issue #2243](https://github.com/wcyws/xui/issues/2243)与原消息箱记录。** 15产品+六材料共21blob固定ac5d；本任无新增实现/build/test/run/normal3/二修，全部原版本证据与保全保持。
 
 ## 身份、启动与当前权限
 
 PM assigned `/work/xui/.worktrees/pm14-draft-yaml-export-2243`，唯一分支 `codex/pm14-draft-yaml-export-2243`；产品基线 `d3d4fc041c8fd3a0d9004fbd2a6179ab68cf3ce5`，原 Task seed/启动 HEAD `e23d0e0ba1473ec2e83b1351c9a7f3fd0013ec00`。实际原生 thread `01a1b599-6158-7742-a23a-059d2ed8dc94`、首非空 turn `01a1b599-619a-7021-af62-a2f4fe5bcab2`；capi、`HOME=/home/capi`、`CODEX_HOME=/home/capi/.codex`、`gpt-6.1-sol/max`、never/full，持久 nonfork/native no-parent，无 helper。原 request/result 仅核 `/work/xui/.local/supervisor-independent-capability-20261106/sup3992-pm-{request,result}.json`，首 input 三个区间字段与原请求逐值相同，原生持久列表可见、`ephemeral=false`、`forkedFromId/parentThreadId=null`。未重建或重复 register。
 
-稳定 SUP 当前实际绑定 `01a1b797-1fa8-7631-aab4-f15e086b5c0a`；fixed12c审查/4040方案段原绑定 `01a1b737-2dc5-7ca0-982f-ada433f63e32` 已沿唯一4042原result finish成功，旧latest799 completed/null后archivecomplete；原normal2段绑定 `01a1b696-87cf-7581-8394-ed69d57fe04a` 为当时事实；原4007段绑定 `01a1b64f-f857-7711-98ac-2a85b33563b8` 已自然completed/null并archive complete；原 `01a1b591-536e-78c2-9e35-5e03ee9716a1` 已自然completed/null并native archive complete，始终通过 role-mailbox 向稳定角色 `SUPERVISOR` 报告，不私发旧thread。原 `sup3992-pm2243-first-contract` 已 handled（3993），回执只确认理解与安排。启动/原对象/hash/原生配置/区间/读范围证据在 assigned `.local/draft-yaml-export/startup-20261107/receipt.json`；当前 Task/doc commit 与 checkpoint 的实际状态取原 Issue 和本题交回，不以启动回执推定交付。
+稳定 SUP 当前实际绑定 `01a1b832-45c2-77e1-a334-4a6800a0b324`；原4054判断段绑定 `01a1b797-1fa8-7631-aab4-f15e086b5c0a` 已沿唯一sup4054 result finish、原turn自然completed/null并archivecomplete；fixed12c审查/4040方案段原绑定 `01a1b737-2dc5-7ca0-982f-ada433f63e32` 已沿唯一4042原result finish成功，旧latest799 completed/null后archivecomplete；原normal2段绑定 `01a1b696-87cf-7581-8394-ed69d57fe04a` 为当时事实；原4007段绑定 `01a1b64f-f857-7711-98ac-2a85b33563b8` 已自然completed/null并archive complete；原 `01a1b591-536e-78c2-9e35-5e03ee9716a1` 已自然completed/null并native archive complete，始终通过 role-mailbox 向稳定角色 `SUPERVISOR` 报告，不私发旧thread。原 `sup3992-pm2243-first-contract` 已 handled（3993），回执只确认理解与安排。启动/原对象/hash/原生配置/区间/读范围证据在 assigned `.local/draft-yaml-export/startup-20261107/receipt.json`；当前 Task/doc commit 与 checkpoint 的实际状态取原 Issue 和本题交回，不以启动回执推定交付。
 
 首合同区间已以 checkpoint3994交回，三文档提交 `9a2c4bd04579688a20bae51684cc94fd9701ae5d` 和原接口/负例保留。稳定SUP经 `sup3994-pm2243-implementation-first-normal` 明确授权同任务有限续任，已handled3996；接续时原PM thread/branch/capi HOME/CODEX_HOME、Sol/max、clean9a2c与原对象已定向复核，不recreate/register。该已执行区间授权本页下方精确22路径由唯一新正式W实现/接线/六材料，本PM集成和写11文档题内单元；原#2243/#1081/唯一W #2244和原分支保持。PM派前不同输入/完整typed预期/状态规则/newkey独立封存，W/PM各一次完整正常链已完成，原指令/三区间/原件在自有 `.local/draft-yaml-export/implementation-interval/`，不再借此区间新增实现或运行。
 
 4007首PM正常结果及4008原事项已处理；稳定SUP通过原指令 `sup4007-pm2243-pr-formal-review` 明确本页下方新的PR/正式审查有限区间，received4010、handled4011。该PR段原PM turn `01a1b65a-4cdd-7013-a91d-9dd91970f7b3` 实际Sol/max、never/full、原assigned与capi HOME/CODEX_HOME；原请求/result hash、持久nonfork/native no-parent对象与分支启动HEAD `6d254b46931791380d5e672af4869dd6cb1cb4ed` 保持。完整原指令、三区间和新turn配置/单写核验在自有 `.local/draft-yaml-export/pr-formal-review/startup-receipt.json`。该已执行PR段当时只形成原分支唯一产品PR、整理本题11文档限定current并配合SUP管理的唯一Reviewer固定head正式独立审查；产品实现、normal run、accept/merge、创建或控制Reviewer均不授。私有input/expected/DB/key/oracle仍只由PM保管，公开hash/时间/规则/控制结果；原W保持delivered未accepted且不唤醒补验。
 
-## 当前本任工作区间（4040明确授权：首次P2修正至首repaired fixed head）
+## 本任收口工作区间（4054明确授权：最终产品判断、正常merge与完整能力收口）
 
-原`sup4040-pm2243-first-p2-repair`已handled4043。原PM当前turn `01a1b7a0-3880-77a1-a68b-23dbbeaeb4ed` fresh Sol/max、never/full、capi自有HOME/CODEX_HOME、原assigned/branch、persistent nonfork/native no-parent；首非空input明示本有限授权并引用SUP相邻`pm-work-interval.json`，三个字段逐字落自有`.local/draft-yaml-export/p2-repair-01/work-interval.json`。原PR2245 OPEN/unmerged，起点base d3d4fc04/head12c61bab；本段启动时原W clean detached3ee0840e、Sol/high、completed/null、unpaused delivered未accepted，仅原PM控制。原两Go与README blob同12c；原PM request/result/原W request/result不重建，known材料__pycache__原址保留。原完整sup4037方案/67公件/两public plan/candidate与实际新SUP决定均按hash复用，不重载未变startup或旧私料。
+原`sup4054-pm2243-final-closeout`已handled4057；原PM实际turn `01a1b82f-6d30-7930-ac76-632f603a8208` fresh Sol/max、never/full、capi自有环境、原assigned/branch与持久nonfork/no-parent保持。sup4049固定R3配合所需首完整结论已实际到达；本区间单独替换旧区间，不由普通ack/checkpoint扩权。后续`sup4058-binding-and-branch-preservation`已handled4059，最新SUP绑定与本次必要repo单字段协调落同根；原request/result/PM/W/PR不重建。
+
+```json
+{
+  "scope": "原PM14-2243在原W14-2244/Issue2243/PR2245唯一链，依据首完整fixedac5d正式判断及原真实normal2/首P1-P2证据，自行完成本能力最终产品判断、必要8题内文档事实收口、原PR正常合并、原W完整任务验收及原native归档、Issue/tracking和资源保全，交首完整能力收口结果。产品/材料以ac5da669的21blob冻结，无新增实现或运行。",
+  "end_condition": "原#2243正常已保存Draft YAML完整能力的首完整收口包delivered交稳定SUP，或首真实失败/未核关键依赖且独立授权工作穷尽时交实际结果/精确缺项；SUP核完整目标和生命周期，合格才验收PM能力，并在处理turn落实后续有限接续或唯一继任。本段不自动二修/normal3/第二能力。",
+  "review_triggers": "用户停令或关键业务/业务删除、源或21产品材料blob变化、需要改合同/API/schema/库/原normal输入/expected或新产品run、merge规则或冲突影响行为、owner单写/权限/accepted暂停冲突、清理保全对象、证明显著增长或上下文不可靠。按DELIVERY沿原SUP交清，不自扩或绕过。"
+}
+```
+
+独立产品判断已成文合格：原完整用户结果/F05单保存源/API-HTTP原bytes-REST原Blob-两真实按钮/保编辑/精确值/零写，与原normal2及首P1/P2的真实证据按版本对应，fixedac5d完整R3正式判断Standards/Spec均0可操作发现。原W完整任务已由本PMclose其原delivery4047，businessaccepted和原native archivecomplete分别有实际回执，不唤醒W或三个accepted Reviewer。详细依据与读取模式取原PM `.local/draft-yaml-export/final-closeout-4054/{product-acceptance.md,W-acceptance.md,W-close.stdout.json,PM-read-and-review-verification.json}`。
+
+本任只按实际需要维护本Task、PM14 README/REFERENCE_NOTES、ARCHITECTURE原#2243段、STATUS本题current及PM00/PM16/PM17本题入口这8既有文档。15产品+六材料的21blob固定ac5d并等实际Wfocused/PMafterbuild34c；catalog CSV/MD/API_COMMANDS/原调用边和go.sum按ac5d bytes保持，不改合同/永久owner/Function。SUP不并写，Task原W交付子节已收口，历史范围均为当时权限，不恢复旧实现或运行授权。
+
+正常合并仅原PR2245；文档提交后的实际final head及与固定21blob关系、normal merge SHA/PR状态、Issue与资源事实取原Issue和本根最终收口包，不递归把自身SHA补进Task。合并前核真实checks/冲突，不admin绕过/强推/另PR，不切换或修改共享root HEAD、localmain及旧2237ref。仅准备马上可正常merge时，按sup4058鲜核原delete_branch_on_merge=true，单字段临时false并GET核实，正常merge后核原branch/exact head仍在，再恢复原true并GET核实；其它repo字段/checks/protection不改，unknown核原请求不盲重发，不删后重建分支。
+
+原normal2只属派前不同私有input/5298产品；原P1三字符串与P2两新public同master一次before/after、计数/全值/纯读及固定source按版复用，不标为最终Go head新跑正常PASS。无本任build/test/normal3/二修或oracle重跑。完整目标真正收口后才由本PMdelivered给稳定SUP，SUP另行核能力和PM归档；失败/具体依赖则准确交未完，不自动跨能力。
+
+具体续任依据：本人独立normal2与首P2真实证据直接对应到固定21blob、完整R3判断与原W全任务，避免重建私有期望/现场；原对象/权限/封存/真实结果与单写可核，只剩事实与生命周期；仅至本次首完整#2243收口结果或更早原trigger有效。全部旧新原件/失败/树refs/cache/DB-key/input-expected/oracle保全，私有504和值/脚本不交SUP/Reviewer/W，mask暂停、零helper/SSH/VM/NAS。
+
+## 已执行工作区间（4040明确授权：首次P2修正至首repaired fixed head）
+
+原`sup4040-pm2243-first-p2-repair`已handled4043。该段原PM turn `01a1b7a0-3880-77a1-a68b-23dbbeaeb4ed` fresh Sol/max、never/full、capi自有HOME/CODEX_HOME、原assigned/branch、persistent nonfork/native no-parent；首非空input明示本有限授权并引用SUP相邻`pm-work-interval.json`，三个字段逐字落自有`.local/draft-yaml-export/p2-repair-01/work-interval.json`。原PR2245 OPEN/unmerged，起点base d3d4fc04/head12c61bab；本段启动时原W clean detached3ee0840e、Sol/high、completed/null、unpaused delivered未accepted，仅原PM控制。原两Go与README blob同12c；原PM request/result/原W request/result不重建，known材料__pycache__原址保留。原完整sup4037方案/67公件/两public plan/candidate与实际新SUP决定均按hash复用，不重载未变startup或旧私料。
 
 ```json
 {
@@ -24,7 +46,7 @@ PM assigned `/work/xui/.worktrees/pm14-draft-yaml-export-2243`，唯一分支 `c
 }
 ```
 
-当前W tracked允许路径仅`internal/controller/backup/draft_export_yaml.go`（Mapping适配）、`internal/controller/backup/draft_export_test.go`（必要回归）、`docs/pm/PM14/workers/draft-yaml-export-materials/README.md`（原72/74首Worker阶段限定和Task/Reference指针）、本Task仅“Worker交付”子节。PM唯一集成七doc：本Task、PM14 README/REFERENCE_NOTES、ARCHITECTURE原2243算法句、STATUS本题current/限制、ownership CSV仅C27-F05.state_contract及FUNCTION_CONTRACTS同field逐字镜像；采用4040 catalog-field-candidate.json的精确before/after插句，其他字段/535永久owner/531非目标/边表保持。Task串行写：PM先发布当前合同/精确范围，原W实际fetch/read/integrate回执后PM不写Task，W仅其交付子节，交回后PM集成及收口；无并行改Task。
+该4040段W tracked允许路径仅`internal/controller/backup/draft_export_yaml.go`（Mapping适配）、`internal/controller/backup/draft_export_test.go`（必要回归）、`docs/pm/PM14/workers/draft-yaml-export-materials/README.md`（原72/74首Worker阶段限定和Task/Reference指针）、本Task仅“Worker交付”子节。PM唯一集成七doc：本Task、PM14 README/REFERENCE_NOTES、ARCHITECTURE原2243算法句、STATUS本题current/限制、ownership CSV仅C27-F05.state_contract及FUNCTION_CONTRACTS同field逐字镜像；采用4040 catalog-field-candidate.json的精确before/after插句，其他字段/535永久owner/531非目标/边表保持。Task串行写：PM先发布当前合同/精确范围，原W实际fetch/read/integrate回执后PM不写Task，W仅其交付子节，交回后PM集成及收口；无并行改Task。
 
 P2冻结规则取实际raw `Decoder.UseNumber→Decode(&any)` 的objectInterface：相同解码string key后项替换整个前value，非RFC7396合并。只在现Node Mapping建立局部key→value槽位索引、保首次位置，递归留下节点；Sequence不去重，数值只沿json.Number.String原文、string/key引用、null/presence/default/inactive和六字段meta保持。不得改原JSON import/F05保存源、拒raw或引入新validator/floatmap/库升级。fixed12c逐pair的P2已由下方唯一before实际复现；原W仅Mapping首修正、PM首次集成后的唯一after完整值对照通过，不以源码推论或runner exit0代替该实际证据。
 
@@ -36,7 +58,7 @@ after必须普通yaml.Unmarshal可消费、独立ruamel pure YAML1.2 compose→i
 
 续任三依据：刚核通raw最后完整值→局部Mapping→普通consumer/精确compose→同master纯读对应，继续由原PM直接核首W改动与证据可保持这一理解；固定source/新public手工预期/原对象权限及67索引和实际SUP独核可靠，不以P1或normal2冒P2 PASS。该收益只到首P2 fixed-head checkpoint或更早trigger，届时向最新稳定SUP交源码/证据/限制和具体下一有限建议；SUP处理turn实际落实接续，不自动二修/二跑或验收merge。
 
-### 首P2实际结果与首fixed-head交回边界
+### 首P2实际结果与首fixed-head交回边界（已执行）
 
 PM先于任何YAML/W产品修改，以原HTTP DraftImportHandler/common.DecodeJSON→Import/Replace/SaveTx各一次保存4040两新public File；目标先存在，完整six fields/Document的manual预期先行固定。SQL/import/F05核target version+1、CreatedAt/applied保持、源metadata不恢复及UpdatedAt在事前窗口；两次setup/两次F05基准读与导出计数分开。完整关闭的唯一master于2026-11-07T20:50:41.067514Z封存，DB SHA256 `63a678d1c13eb9d64b88499f1664cebd13ac97a5c4c5e8da5c999ea2d267481c`；24件封存文件在两batch前后均未改，不各自Save重造metadata，不读旧private504/oracle。
 
@@ -151,7 +173,7 @@ goccy fresh JSONToYAML 的实际单位仍先 Unmarshal 到 generic values 再 Ma
 
 `app/controller.go`、`httpapi/router.go`、`XrayPage.tsx`、`InboundBasicEditor.tsx`、shared hook/API root、store/types/migrations、原 JSON import 与 Core/客户端代码均无需产品变化；若实际出现必要差异先给 PM 精确原因/路径。后两 form/page 的保状态由实际正常材料与源码链证明，不新增并行实现或测试专项。
 
-## 已执行PR段的 PM 文档/catalog 允许单元（当时七单元4020/四current4026；当前七单元取4040）
+## 已执行PR段的 PM 文档/catalog 允许单元（当时七单元4020/四current4026/首P2七单元4040）
 
 | 对象/路径 | 精确必要字段或本题单元 |
 |---|---|
@@ -363,7 +385,7 @@ PM本人capi标准 `web/build-production.sh`（npm ci/build→正常embedded SPA
 
 到界触发：3994当前区间已达到首次完整PM正常结果，以下原授权scope/end/triggers保留为已执行区间依据，PM不自动扩实现/第二normal或发布产品PR。本次连续性收益是保存刚核全源码→原F05/Node精度适配→本人不同派前expected→HTTP原Blob/文本-form/全DB/reopen证据的对应；当前可靠依据为原Role/请求/branch/产品hash/准确材料修正、完整私有seal与正常原件、535/永久owner/原调用边单写一致，当前无unknown或跨能力冲突。建议SUP在处理turn明确原PM有限续任到唯一产品PR/正式独立审查结论checkpoint（Reviewer由SUP管理，产品接受/merge仅按下一明确权限），不默认第二normal；到审查结论或更早新语义/删除/owner/精度/Blob/零写反证、需第二normal/材料增长/上下文不可靠即重新判断。若SUP不认可此连续性，则唯一同任务PM接续，交原对象/本分支精确HEAD/11文档与public证据索引、原Widle交付/原址私有seal custody边界，不能重建旧accepted或取私有值给W/SUP。具体下一有限段必须由SUP实际落实，本checkpoint不冒整能力delivered。
 
-## Worker交付（仅此子节允许 W 更新）
+## Worker交付（已验收归档；原交付子节原文保全）
 
 W14-2244原thread `01a1b5ef-df7d-7540-b078-7cb40220a1d4` 已核：capi自有HOME/CODEX_HOME、Sol/high、never/full、持久nonfork/native无parent、assigned clean detached seed7145；原request/result/首Task input三区间逐值一致。实际startup receipt/list在本人 `.local/draft-yaml-export/startup/`。直属PM启动指令已handled3997；已fetch定向读published `dd64c21189ac78d053c86f61fdd75082cb795483` Task/PM14实际元数据并纳入自有local receipt，handled3999，无PM-owned文档cherry-pick。首脚本误选AGENTS注入assert阻断、无产品动作；纠正首Task ordinal11及真实receipt原件保留。
 
@@ -423,7 +445,7 @@ Focused与本人production embedded build通过：原三Go包`-run DraftExport`�
 
 到界决定：本次续任收益是保住原导出完整源/数字小适配与三公开字符串反证之间的对应，只完成明确首P1有限修正；上下文可靠依据为103f/4499470e实际blob、完整directsource、执行前manual预期和首focused原件，无混入私料或重建旧验收。上述首源码/回归/结果交清即失效；本段以delivered交唯一PM首集成和其一次修后focused，再由PM沿原链交稳定SUP决定后段。W本段零normal、web build、Controller/browser、PM验收、SSH/VM/NAS/helper/mask执行，不联系SUP/Reviewer。原public一次PASS只属原输入/原版本，setup原stdout覆写缺口及两材料source/syntax修正事实不变；所有旧根/日志/失败成功/refs/seals/DB-key/私料原址保持，未以本次focused冒产品accepted或新normalPASS。
 
-### 原W首次P2：同解码Mapping键最后完整value（当前有限段）
+### 原W首次P2：同解码Mapping键最后完整value（已执行有限段）
 
 本段仅原PM管理原W14-2244/native01a1b5ef，在原assigned clean detached3ee与fixed12c三个产品/README同blob上接续；无helper/新Role/branch/PR/Reviewer或normal。PM先发布本Task新区间，实际邮件给精确commit/path/diff；原W在同assigned取得该发布commit作detached seed（原3ee对象/refs/reflog/日志不清理），fetch/read/integrate后回执实际HEAD/native新turn/Sol-high/never-full/capi环境/nonfork/no-parent及字段范围。此时只取版/读合同，收到PM同master preseal和一次before实际重复键证据后，才在同一有限段开始产品修正。
 
