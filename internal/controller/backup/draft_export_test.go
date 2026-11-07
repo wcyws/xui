@@ -1,0 +1,182 @@
+package backup_test
+
+import (
+	"bytes"
+	"context"
+	"database/sql"
+	"encoding/json"
+	"errors"
+	"path/filepath"
+	"reflect"
+	"testing"
+	"time"
+
+	"github.com/wcyws/xui/internal/controller/app"
+	"github.com/wcyws/xui/internal/controller/backup"
+	"github.com/wcyws/xui/internal/controller/drafts"
+	storecore "github.com/wcyws/xui/internal/controller/store/core"
+	storedrafts "github.com/wcyws/xui/internal/controller/store/drafts"
+)
+
+type exportTx struct {
+	run func(context.Context, func(*sql.Tx) error) error
+}
+
+func (x exportTx) WithTx(c context.Context, f func(*sql.Tx) error) error { return x.run(c, f) }
+
+type exportReader struct {
+	read func(context.Context, *sql.Tx, string) (drafts.Draft, error)
+}
+
+func (x exportReader) GetTx(c context.Context, t *sql.Tx, id string) (drafts.Draft, error) {
+	return x.read(c, t, id)
+}
+
+func TestDraftExportSavedSQLiteIsCompleteAndReadOnly(t *testing.T) {
+	ctx := context.Background()
+	db, err := app.OpenControllerDB(ctx, app.ControllerConfig{DatabasePath: filepath.Join(t.TempDir(), "controller.sqlite3"), DatabaseBusyTimeout: time.Second})
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer db.Close()
+	if _, err = app.RunControllerMigrations(ctx, db); err != nil {
+		t.Fatal(err)
+	}
+	repo := storedrafts.NewRepository(db, storecore.NewTransactor(db))
+	raw := `{"schema_version":"xui-draft/v1","inbounds":[{"id":"z","tag":"z","protocol":"vless","port":0,"protocol_config":{"big":9007199254740993123},"transport":{"Kind":"xhttp","Raw":{},"XHTTP":{"ScMaxBufferedPosts":9223372036854775807}},"security":{"Kind":"tls","TLS":{"ServerName":"秘密","Certificates":[{"ocspStapling":18446744073709551615}]}},"sockopt":{"tcpFastOpen":false,"happyEyeballs":{"tryDelayMs":18446744073709551615}},"final_mask":{"tcp":[{"type":"unknown","settings":{"decimal":2.370,"big":9007199254740993123}},{"type":"unknown","settings":null}],"quicParams":{"maxIdleTimeout":9223372036854775807}},"xmux":{"hKeepAlivePeriod":9223372036854775807}},{"id":"a","tag":"a","protocol":"hysteria2","port":0}],"outbounds":[{"id":"z","tag":"z","protocol":"freedom","protocol_config":{"big":-9223372036854775808},"vless":{"id":"unselected","download_settings":{"address":"download","transport":{"Kind":"xhttp","XHTTP":{"Mode":"auto"}},"security":{"Kind":"none"}}},"wireguard":{"private_key":"synthetic","reserved":"AQID"}},{"id":"a","tag":"a","protocol":"blackhole"}],"core":{"core_type":"xray","target_version":"synthetic","api_address":"127.0.0.1:19085"},"raw_patch":{"present":true,"value":{"big":9007199254740993123,"decimal":2.370,"exponent":1e+7,"null":null,"list":["z","a","z"]}}}`
+	var document drafts.Document
+	if err = json.Unmarshal([]byte(raw), &document); err != nil {
+		t.Fatal(err)
+	}
+	for _, id := range []string{"rich", "absent", "null"} {
+		d, e := repo.GetOrCreate(ctx, id)
+		if e != nil {
+			t.Fatal(e)
+		}
+		d.Version = 9007199254740993
+		d.Document = document
+		if id != "rich" {
+			d.Document = drafts.EmptyDocument()
+			d.Document.RawPatch.Present = id == "null"
+		}
+		if _, e = repo.Save(ctx, d); e != nil {
+			t.Fatal(e)
+		}
+	}
+	if _, err = db.Exec(`UPDATE node_drafts SET created_at='2026-11-01T01:02:03.123456789Z', updated_at='2026-11-02T04:05:06.987654321Z', last_applied_revision='synthetic-applied'`); err != nil {
+		t.Fatal(err)
+	}
+	if _, err = db.Exec(`INSERT INTO node_drafts(node_id,draft_version,document,created_at,updated_at) VALUES('bad',1,'{"schema_version":"unsupported","secret":"hidden"}','bad-time','bad-time')`); err != nil {
+		t.Fatal(err)
+	}
+	if _, err = db.Exec(`PRAGMA query_only=1`); err != nil {
+		t.Fatal(err)
+	}
+	var before int
+	db.QueryRow(`SELECT total_changes()`).Scan(&before)
+	txRunner := storecore.NewTransactor(db)
+	txCalls, reads := 0, 0
+	service := backup.NewDraftExportService(exportTx{func(c context.Context, f func(*sql.Tx) error) error { txCalls++; return txRunner.WithTx(c, f) }}, exportReader{func(c context.Context, tx *sql.Tx, id string) (drafts.Draft, error) {
+		reads++
+		return repo.GetTx(c, tx, id)
+	}})
+	for _, id := range []string{"rich", "absent", "null"} {
+		var want drafts.Draft
+		if err = txRunner.WithTx(ctx, func(tx *sql.Tx) error { var e error; want, e = repo.GetTx(ctx, tx, id); return e }); err != nil {
+			t.Fatal(err)
+		}
+		body, e := service.ExportNodeDraft(ctx, id)
+		if e != nil {
+			t.Fatal(e)
+		}
+		wantBytes, e := json.Marshal(want)
+		if e != nil {
+			t.Fatal(e)
+		}
+		if !bytes.Equal(body, wantBytes) {
+			t.Fatal("export differs from complete saved Draft")
+		}
+		var fields map[string]json.RawMessage
+		json.Unmarshal(body, &fields)
+		if len(fields) != 6 {
+			t.Fatalf("fields=%v", fields)
+		}
+		var got drafts.Draft
+		if e = json.Unmarshal(body, &got); e != nil {
+			t.Fatal(e)
+		}
+		if !reflect.DeepEqual(got, want) {
+			t.Fatal("typed roundtrip differs")
+		}
+		if id == "rich" {
+			for _, token := range []string{"9007199254740993", "9223372036854775807", "18446744073709551615", "9007199254740993123", "-9223372036854775808", "2.370", "1e+7", "unselected"} {
+				if !bytes.Contains(body, []byte(token)) {
+					t.Fatalf("missing %s", token)
+				}
+			}
+		}
+	}
+	if txCalls != 3 || reads != 3 {
+		t.Fatalf("calls %d/%d", txCalls, reads)
+	}
+	for _, id := range []string{"missing", "bad"} {
+		body, e := service.ExportNodeDraft(ctx, id)
+		if body != nil || e == nil {
+			t.Fatalf("%s: %q/%v", id, body, e)
+		}
+		if id == "missing" && !errors.Is(e, sql.ErrNoRows) {
+			t.Fatal(e)
+		}
+		if id == "bad" {
+			var de interface{ Unwrap() error }
+			if !errors.As(e, &de) || de.Unwrap() == nil {
+				t.Fatal("lost read cause")
+			}
+		}
+	}
+	var after, count int
+	db.QueryRow(`SELECT total_changes()`).Scan(&after)
+	db.QueryRow(`SELECT COUNT(*) FROM node_drafts`).Scan(&count)
+	if before != after || count != 4 {
+		t.Fatalf("read mutated DB %d/%d rows=%d", before, after, count)
+	}
+}
+
+func TestDraftExportReturnsNoBytesWhenTransactionFailsAfterRead(t *testing.T) {
+	cause := errors.New("commit failure")
+	reads := 0
+	s := backup.NewDraftExportService(exportTx{func(c context.Context, f func(*sql.Tx) error) error {
+		if e := f(nil); e != nil {
+			return e
+		}
+		return cause
+	}}, exportReader{func(context.Context, *sql.Tx, string) (drafts.Draft, error) {
+		reads++
+		return drafts.Draft{Document: drafts.EmptyDocument()}, nil
+	}})
+	body, err := s.ExportNodeDraft(context.Background(), "node")
+	if body != nil || !errors.Is(err, cause) || reads != 1 {
+		t.Fatalf("body/error/reads=%q/%v/%d", body, err, reads)
+	}
+}
+
+func TestDraftExportPreservesMarshalAndContextCauses(t *testing.T) {
+	tx := exportTx{func(c context.Context, f func(*sql.Tx) error) error { return f(nil) }}
+	s := backup.NewDraftExportService(tx, exportReader{func(context.Context, *sql.Tx, string) (drafts.Draft, error) {
+		d := drafts.EmptyDocument()
+		d.RawPatch.Value = json.RawMessage("{")
+		return drafts.Draft{Document: d}, nil
+	}})
+	body, err := s.ExportNodeDraft(context.Background(), "node")
+	var syntax *json.SyntaxError
+	if body != nil || !errors.As(err, &syntax) {
+		t.Fatalf("marshal cause=%v", err)
+	}
+	ctx, cancel := context.WithCancel(context.Background())
+	cancel()
+	s = backup.NewDraftExportService(storecore.NewTransactor(nil), exportReader{})
+	body, err = s.ExportNodeDraft(ctx, "node")
+	if body != nil || !errors.Is(err, context.Canceled) {
+		t.Fatal(err)
+	}
+}
