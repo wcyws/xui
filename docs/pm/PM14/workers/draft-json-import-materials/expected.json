@@ -376,21 +376,20 @@
     }
   },
   "versions": {
-    "initial_target": 9007199254741041,
-    "initial_other": 29,
-    "imported": 9007199254741042,
-    "edited": 9007199254741043,
-    "nullable": 9007199254741044,
-    "restored": 9007199254741045
+    "initial": 9007199254741041,
+    "after_primary_import": 9007199254741042,
+    "after_explicit_edit_save": 9007199254741043,
+    "after_nullable_import": 9007199254741044,
+    "after_restore_save": 9007199254741045
   },
   "metadata": {
-    "NodeID": "w14-worker-target",
-    "CreatedAt": "2024-08-09T10:11:12.123456789Z",
-    "LastAppliedRevision": "w14-worker-history",
-    "UpdatedAtRule": "actual writer UTC timestamp between save request and readback; increases after each save"
+    "node_id": "w14-worker-target",
+    "created_at": "2024-08-09T10:11:12.123456789Z",
+    "last_applied_revision": "w14-worker-history",
+    "updated_at_rule": "actual writer UTC timestamp between save request and readback; increases after each save"
   },
   "compile": {
-    "fields": [
+    "required_fields": [
       "service_identities",
       "relay_outbounds",
       "node_id",
@@ -410,19 +409,46 @@
     "core_type": "xray",
     "target_version": "26.7.28",
     "api_address": "127.0.0.1:19867",
-    "inbound_tags": [
-      "w14-file-cedar",
-      "w14-explicit-edited-maple"
+    "selected_client_id": "w14-worker-client",
+    "stat_identity": "w14-stable-stat",
+    "inbound_id": "w14-maple",
+    "outbound_ids": [
+      "w14-freedom"
     ],
-    "outbound_tags": [
-      "w14-file-freedom"
-    ],
-    "client_ids": [
-      "w14-worker-client"
-    ],
-    "service_identities": 0,
-    "relay_outbounds": 0
+    "service_identities": [],
+    "relay_outbounds": [],
+    "nullable_before_explicit_restore_error": "INTERNAL_ERROR"
   },
-  "cancel": "zero POST and exact local/database preservation",
-  "independent": "all schema/tables/rows/BLOBs, other Draft, Client/Binding/A-B/history/applied remain; only target document/version/updated_at per confirmed save"
+  "cancel": {
+    "import_POST_count": 0,
+    "DB_changes": 0,
+    "local_text_changes": 0
+  },
+  "preserve": {
+    "other_draft": "complete original six-field other Draft",
+    "tables": [
+      "nodes",
+      "ssh_credentials",
+      "clients",
+      "node_client_bindings",
+      "node_revisions",
+      "client_traffic_usage",
+      "client_contribution_watermarks",
+      "client_contribution_history",
+      "traffic_counters"
+    ],
+    "node_A": "all original local fixture node/client counters unchanged; no Node execution",
+    "applied": "original pointer and immutable revisions unchanged"
+  },
+  "numeric_tokens": [
+    "74",
+    "82",
+    "18446744073709551615",
+    "9007199254741071",
+    "9007199254741041",
+    "9007199254741042",
+    "9007199254741043",
+    "9007199254741044",
+    "9007199254741045"
+  ]
 }

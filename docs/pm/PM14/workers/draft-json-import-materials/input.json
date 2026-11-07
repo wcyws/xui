@@ -22,7 +22,7 @@
     "Name": "Worker local fixture",
     "Kind": "private_key",
     "Username": "fixture",
-    "Secret": "INVALID-W14-PRIVATE-KEY-FIXTURE"
+    "PlainSecret": "INVALID-W14-PRIVATE-KEY-FIXTURE"
   },
   "initial_target": {
     "node_id": "w14-worker-target",
@@ -271,20 +271,16 @@
     }
   ],
   "a_marker": {
-    "UplinkTotal": 151,
-    "DownlinkTotal": 163,
-    "CycleUsage": 79,
-    "LastRawUplink": 47,
-    "LastRawDownlink": 53,
-    "BootID": "w14-fixture-boot"
+    "client_id": "w14-worker-client",
+    "node_id": "w14-worker-target",
+    "uplink": 151,
+    "downlink": 163
   },
   "b_marker": {
-    "ClientID": "w14-worker-client",
-    "QuotaBytes": 987654,
-    "LifetimeUplink": 173,
-    "LifetimeDownlink": 181,
-    "CycleUplink": 31,
-    "CycleDownlink": 37
+    "client_id": "w14-worker-client",
+    "uplink": 173,
+    "downlink": 181,
+    "version": 127
   },
   "revision_id": "w14-worker-history",
   "edit_tag": "w14-explicit-edited-maple",

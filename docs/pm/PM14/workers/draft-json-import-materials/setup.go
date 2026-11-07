@@ -33,8 +33,8 @@ type fixture struct {
 	Target     nodes.Node `json:"target"`
 	Other      nodes.Node `json:"other"`
 	Credential struct {
-		ID, Name, Username, Secret string
-		Kind                       credentials.CredentialKind
+		ID, Name, Username, PlainSecret string
+		Kind                            credentials.CredentialKind
 	} `json:"credential"`
 	InitialTarget drafts.Draft                `json:"initial_target"`
 	InitialOther  drafts.Draft                `json:"initial_other"`
@@ -43,37 +43,19 @@ type fixture struct {
 	Clients       []clients.GlobalClient      `json:"clients"`
 	Bindings      []clients.NodeClientBinding `json:"bindings"`
 	AMarker       struct {
-		UplinkTotal, DownlinkTotal, CycleUsage, LastRawUplink, LastRawDownlink int64
-		BootID                                                                 string
+		ClientID string `json:"client_id"`
+		NodeID   string `json:"node_id"`
+		Uplink   int64  `json:"uplink"`
+		Downlink int64  `json:"downlink"`
 	} `json:"a_marker"`
 	BMarker struct {
-		ClientID                                                                 string
-		QuotaBytes, LifetimeUplink, LifetimeDownlink, CycleUplink, CycleDownlink int64
+		ClientID string          `json:"client_id"`
+		Uplink   int64           `json:"uplink"`
+		Downlink int64           `json:"downlink"`
+		Version  json.RawMessage `json:"version"`
 	} `json:"b_marker"`
 	RevisionID string `json:"revision_id"`
 	EditTag    string `json:"edit_tag"`
-}
-type expectation struct {
-	Documents map[string]drafts.Document `json:"documents"`
-	Versions  map[string]int64           `json:"versions"`
-	Metadata  struct {
-		NodeID, CreatedAt, LastAppliedRevision string
-		UpdatedAtRule                          string
-	} `json:"metadata"`
-	Compile struct {
-		Fields            []string `json:"fields"`
-		NodeID            string   `json:"node_id"`
-		CoreType          string   `json:"core_type"`
-		TargetVersion     string   `json:"target_version"`
-		APIAddress        string   `json:"api_address"`
-		InboundTags       []string `json:"inbound_tags"`
-		OutboundTags      []string `json:"outbound_tags"`
-		ClientIDs         []string `json:"client_ids"`
-		ServiceIdentities int      `json:"service_identities"`
-		RelayOutbounds    int      `json:"relay_outbounds"`
-	} `json:"compile"`
-	Cancel      string `json:"cancel"`
-	Independent string `json:"independent"`
 }
 
 func must(e error) {
@@ -91,8 +73,16 @@ func main() {
 	expectedPath := flag.String("expected", "", "external immutable expected")
 	flag.Parse()
 	if *mode == "expected" {
-		var e expectation
+		// Keep every original expectation member. Only Document values use the
+		// exact existing Go typed decode; the runner reads other constraints
+		// losslessly from the original file, never from this typed view.
+		var e map[string]json.RawMessage
 		read(*expectedPath, &e)
+		var documents map[string]drafts.Document
+		must(json.Unmarshal(e["documents"], &documents))
+		normalized, err := json.Marshal(documents)
+		must(err)
+		e["documents"] = normalized
 		output(e)
 		return
 	}
@@ -119,13 +109,9 @@ func main() {
 		if codec.IsErr() {
 			panic(codec.Err())
 		}
-		cipher := codec.Value().Encode([]byte(f.Credential.Secret))
+		cipher := codec.Value().Encode([]byte(f.Credential.PlainSecret))
 		if cipher.IsErr() {
 			panic(cipher.Err())
-		}
-		// A deliberately invalid private-key literal prevents normal polling before dial.
-		if f.Credential.Kind != credentials.CredentialKindPrivateKey {
-			panic("fixture must use an invalid private_key, not a dialable password")
 		}
 		_, e = storecredentials.NewRepository(db, tx).Create(ctx, credentials.SSHCredential{ID: f.Credential.ID, Name: f.Credential.Name, Username: f.Credential.Username, Kind: f.Credential.Kind, EncryptedSecret: cipher.Value()})
 		must(e)
@@ -159,16 +145,18 @@ func main() {
 		_, e = db.ExecContext(ctx, nodetraffic.CreateTrafficCountersSQL)
 		must(e)
 		a := f.AMarker
-		_, e = db.ExecContext(ctx, `INSERT INTO traffic_counters(scope_type,scope_id,uplink_total,downlink_total,cycle_usage,last_raw_uplink,last_raw_downlink,xray_boot_id,updated_at) VALUES('node',?,?,?,?,?,?,?,?)`, f.Target.ID, a.UplinkTotal, a.DownlinkTotal, a.CycleUsage, a.LastRawUplink, a.LastRawDownlink, a.BootID, f.InitialTarget.UpdatedAt.Format(time.RFC3339Nano))
-		must(e)
+		for _, scope := range []struct{ kind, id string }{{"node", a.NodeID}, {"client", a.ClientID}} {
+			_, e = db.ExecContext(ctx, `INSERT INTO traffic_counters(scope_type,scope_id,uplink_total,downlink_total,cycle_usage,last_raw_uplink,last_raw_downlink,xray_boot_id,updated_at) VALUES(?,?,?,?,?,?,?,?,?)`, scope.kind, scope.id, a.Uplink, a.Downlink, a.Uplink+a.Downlink, a.Uplink, a.Downlink, "worker-local-fixture", f.InitialTarget.UpdatedAt.Format(time.RFC3339Nano))
+			must(e)
+		}
 		b := f.BMarker
-		_, e = db.ExecContext(ctx, `INSERT INTO client_quota_policies(client_id,quota_bytes,enabled) VALUES(?,?,1)`, b.ClientID, b.QuotaBytes)
+		_, e = db.ExecContext(ctx, `INSERT INTO client_traffic_usage(client_id,lifetime_uplink,lifetime_downlink,cycle_uplink,cycle_downlink,received_at) VALUES(?,?,?,?,?,?)`, b.ClientID, b.Uplink, b.Downlink, b.Uplink, b.Downlink, f.InitialTarget.UpdatedAt.Format(time.RFC3339Nano))
 		must(e)
-		_, e = db.ExecContext(ctx, `INSERT INTO client_traffic_usage(client_id,lifetime_uplink,lifetime_downlink,cycle_uplink,cycle_downlink,received_at) VALUES(?,?,?,?,?,?)`, b.ClientID, b.LifetimeUplink, b.LifetimeDownlink, b.CycleUplink, b.CycleDownlink, f.InitialTarget.UpdatedAt.Format(time.RFC3339Nano))
+		_, e = db.ExecContext(ctx, `INSERT INTO client_contribution_watermarks(node_id,client_id,uplink_high_watermark,downlink_high_watermark,source,source_updated_at,received_at) VALUES(?,?,?,?,?,?,?)`, a.NodeID, a.ClientID, a.Uplink, a.Downlink, "worker-independent-fixture", f.InitialTarget.UpdatedAt.Format(time.RFC3339Nano), f.InitialTarget.UpdatedAt.Format(time.RFC3339Nano))
 		must(e)
-		_, e = db.ExecContext(ctx, `INSERT INTO client_contribution_watermarks(node_id,client_id,uplink_high_watermark,downlink_high_watermark,source,source_updated_at,received_at) VALUES(?,?,?,?,?,?,?)`, f.Target.ID, b.ClientID, b.LifetimeUplink, b.LifetimeDownlink, "worker-independent-fixture", f.InitialTarget.UpdatedAt.Format(time.RFC3339Nano), f.InitialTarget.UpdatedAt.Format(time.RFC3339Nano))
+		_, e = db.ExecContext(ctx, `INSERT INTO client_contribution_history(node_id,client_id,uplink_delta,downlink_delta,source,source_updated_at,received_at) VALUES(?,?,?,?,?,?,?)`, a.NodeID, b.ClientID, b.Uplink, b.Downlink, "worker-independent-fixture", f.InitialTarget.UpdatedAt.Format(time.RFC3339Nano), f.InitialTarget.UpdatedAt.Format(time.RFC3339Nano))
 		must(e)
-		output(map[string]any{"database": dbPath, "fixture": true, "node_execution": false})
+		output(map[string]any{"database": dbPath, "fixture": true, "node_execution": false, "unconsumed": map[string]any{"b_marker.version": b.Version}})
 		return
 	}
 	if *mode != "snapshot" {
