@@ -15,11 +15,11 @@
 
 完整单位 hash/equality取 `reference/units.json` 与 `unit-*.diff`：前五相同，Save不同。文件整份不同不等于适用单元改变；原实际读取/本任版本复核与新消费核查分别记录，不把SUP旧summary冒称本任独立实测。
 
-原源码复用顺序已落实到一次可运行provider材料：F03原schema→单次writer.Save；`templates/copy_inbound.go` 的 Save→SaveTx adapter；原F21 GetTx/F22 SaveTx/事务读回。正常Xray原source-taggedNode/递增key/四文本/active/formsEditKey、REST raw fetch/common error/lossless response与standard JSON/common adapter仍是候选产品直接复用链，尚未实现导入。原新SQLite已证metadata/全typed/数值/重开，未运行产品或Core；null兼容来自现Go slice/F22 typed范围，Reference数组append不构成拒绝该范围的依据。
+原源码复用顺序已落实到一次可运行provider材料：F03原schema→单次writer.Save；`templates/copy_inbound.go` 的 Save→SaveTx adapter；原F21 GetTx/F22 SaveTx/事务读回。本次唯一W首实现已沿正常Xray原source-taggedNode/递增key/四文本/active/formsEditKey、REST raw File/common error/lossless response与standard JSON/common adapter接线；PM只读首实现已核，终包材料/集成/独立proof尚未完成。原provider新SQLite仅证明metadata/全typed/数值/重开，未运行产品或Core；null兼容来自现Go slice/F22 typed范围，Reference数组append不构成拒绝该范围的依据。
 
-3950纠偏的普通技术直接采用本库既有 `ClientsPage` 的 `view?.draft.document.inbounds ?? []` 只读呈现方式，结合两Copy/Relay/Hostname完整实际选择条件与Templates已有连续可选链；新增产品候选仅RelayPanel、HostnameBindingEditor、TemplatesPage三个文件，源筛选已null安全处保持。完整消费行为/原位签名与最小证明以 [任务对应章节](workers/draft-json-import.md#nullable-直接消费与最小呈现选择) 为唯一合同，逐单元行位/hash及未运行边界取 `.local/draft-json-import/pm3951-successor/consumer-basis.json`。不复制新的validator/列表业务层，不复跑这些旧accepted产品矩阵；3955完整修正已审，SUP3957已授上述精确产品路径与一次独立proof有限段；实际代码由唯一正式Worker交付，当前尚未实现/验证。
+3950纠偏的普通技术直接采用本库既有 `ClientsPage` 的 `view?.draft.document.inbounds ?? []` 只读呈现方式，结合两Copy/Relay/Hostname完整实际选择条件与Templates已有连续可选链；新增精确路径仅RelayPanel、HostnameBindingEditor、TemplatesPage三个文件，源筛选已null安全处保持。完整消费行为/原位签名与最小证明以 [任务对应章节](workers/draft-json-import.md#nullable-直接消费与最小呈现选择) 为唯一合同，原逐单元行位/hash及冻结边界取 `.local/draft-json-import/pm3951-successor/consumer-basis.json`。3955完整修正已审，SUP3957和3966原有限段继续有效；唯一W首实现含五消费者最小只读适配及focused结果报告，PM未集成/独立亲验，不复跑旧accepted矩阵。
 
-未来代码优先调用现XUI符号，必要UI小片段遵循现文件的来源标注。XUI既有recovery/DraftExport已记录3x-ui fixed SHA/单元/GNU GPL v3；复制这些既有片段时保相关标注，GPL正文仍取 `internal/contracts/trafficpolicy/LICENSE.3x-ui`。没有引入新的FileManager、validator、事务或许可体系；首冻结尚无产品代码拷贝。
+代码直接调用现XUI符号，必要UI小片段遵循现文件的来源标注。XUI既有recovery/DraftExport已记录3x-ui fixed SHA/单元/GNU GPL v3；复用这些既有片段时保相关标注，GPL正文仍取 `internal/contracts/trafficpolicy/LICENSE.3x-ui`。首冻结阶段没有产品代码拷贝；本次W首实现沿原provider/页面链，完整来源与最终提交随唯一W首完整包核验，PM尚未产品验收。
 
 ## #2237 已保存 Draft JSON
 

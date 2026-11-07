@@ -36,19 +36,19 @@ Reference：3x-ui固定2730e4d071ae7d05225d44930463fccfa89b630e；SUP fresh e535
 
 SUP3957已明确授本次有限段，不再等旧首冻结许可。产品/材料精确路径取下方唯一允许表，由PM创建管理的至多一个正式Worker先单写，PM之后集成；PM单写本题领域/共享文档及自己的 `.local/draft-json-import/`，SUP只维护#1403。永久owner、535 ID/kind/points/模块/Reference pin不改。业务删除仍沿原链说明作用/原因/影响并由用户决定，普通实现不增门槛。
 
-原PM14-2239/thread `01a1b455-57ec-70d3-9cf8-297f3ae67797`、capi/gpt-6.1-sol/max/never/full、assigned/唯一分支维持。基线仍 `77920df46a3ae5a2730a12ed17dee6cd30d08940`，本段允许在原分支提交/推送完整任务种子和集成成果。正式Worker在项目 `.worktrees` 独立cwd、detached到PM发布的精确任务commit，不建第二实现分支/PR或helper；初始 `gpt-6.1-sol/high`：合同/直接调用/消费条件已清，默认可胜任有界实现，难点按DELIVERY区分合同/环境/model后处理，PM不降档。先独立封存PM不同literal完整typed期望和最小可Compile依据，后创建至多一W；正式W自身不得读取PM私有input/expected/DB/key，PM也不取W期望作自己的oracle。
+稳定PM14-2239已沿3966唯一原result实际换绑到thread `01a1b4ca-8c15-7b62-a7f1-bd25fe2f43a8`，首turn `01a1b4ca-8c51-7fb0-80c1-15dd613d0b2f`；capi/gpt-6.1-sol/max/never/full、独立持久nonfork/native no-parent、assigned/唯一分支维持，无helper。基线仍 `77920df46a3ae5a2730a12ed17dee6cd30d08940`，本段允许在原分支提交/推送必要任务修订和首集成成果，不自动产品PR/merge收口。唯一原W保持独立cwd和detached seed，不checkout、换W、建第二实现分支/PR或helper；实际 `gpt-6.1-sol/high`：合同/直接调用/消费条件已清，原有限材料段无升降档依据。PM派前不同literal完整typed期望与最小可Compile依据已封存，唯一W已创建，不重做；同PM继任可核自己原seal的hash/模式/来源并用原件，禁止改seal或从输出回填期望。SUP/W不得读取PM私有input/expected/DB/key，PM不取W期望作自己的oracle。
 
-本任三区间由SUP3957确定，实际新turn `01a1b47f-6dd1-7053-aa9b-533f82913603` 首次status确认：
+本任三区间由SUP创建3966同任务继任时确定，与唯一原request/result逐值核对一致；原SUP3957精确产品/文档/字段权限继续有效：
 
 ```json
 {
-  "scope": "沿同一PM14-2239/#2239/assigned/唯一分支，依已审3955完整冻结和本SUP精确权限，派前封存自己的不同literal输入与完整typed期望；由本人创建管理至多一个正式独立持久无helper Worker交首完整实现、接线、可运行最小材料；本人集成首完整包并亲跑一次合同约定的正常独立proof。维持capi/gpt-6.1-sol/max/never/full，产品/证明与领域current由本人负责。",
-  "end_condition": "首完整实现集成与一次正常独立proof首passed/needs-fix结果、源码与原材料入口、完整值/状态保全/未验边界及本人续任或交接建议以能力checkpoint交SUP；SUP在处理turn核完整结果和剩余职责并落实下一有限段或唯一接续。首独立run无论结果均到界，不自动第二修正run/换W/产品merge/远端测试/第二能力；具体真实依赖且独立工作穷尽则准确报告。",
-  "review_triggers": "用户新停令或业务/删除决策、原PM/W/owner或单写冲突、与2232/mask实质重复、nullable既定清单外反证/新增路径或范围增长、执行unknown/明显返修或材料负担增长/上下文可靠性下降；出现时沿原链交回，不等犯错，不以持续授权无限扩段。"
+  "scope": "同任务承接稳定PM14-2239/#2239/交接3966、原assigned/唯一分支和唯一W14-2240；核原已审合同/公开材料接口与原PM封存证据，接管原W剩余材料有限段及第一新接口自检/完整交付；独立审查并集成首完整包，使用原派前seal亲跑一次正常独立proof。维持SUP3957精确产品/共享字段权限及所有保全，不另建PM/W链。",
+  "end_condition": "原唯一W首完整实现/材料交回，PM完成首完整集成和一次正常独立proof首passed/needs-fix结果后，连同源码/材料/全值及状态保全/未验和本人有界续任或交接建议checkpoint交SUP；由SUP处理turn落实下一有限段或唯一接续。首独立run无论结果到界；不自动第二修正run/换W/merge/远端/第二能力。真实依赖且独立工作穷尽则准确报告。",
+  "review_triggers": "最新用户停令或业务/删除决策、原PM/W执行权/owner/单写冲突、与2232/mask重复、nullable清单外反证/路径范围增长、原封存或公开接口实际矛盾、unknown/明显材料返修增长/上下文可靠性下降；无充分依据立即安全交回，不滚动扩段。"
 }
 ```
 
-消息箱仍 `/work/xui/tools/role-mailbox/role-mailbox`，本人PM14-2239仅向稳定SUPERVISOR报告；当前SUP已实核绑定 `01a1b478-b45e-7240-ae4b-7643c9720b3c`，不私发历史thread。本任持久nonfork/native no-parent、自有认证/权限与原assigned已核；原3951 request/result、3954takeover与旧PM归档complete均保持，不重create/finish/release/归档。已审3955及原三文档/静态消费原件保存在 `pm3957/approved-original/`，旧provider/Reference与所有私料原址保留。
+消息箱仍 `/work/xui/tools/role-mailbox/role-mailbox`，本人PM14-2239仅向稳定SUPERVISOR报告；当前SUP实际绑定 `01a1b478-b45e-7240-ae4b-7643c9720b3c`，不私发历史thread。本任Linux/HOME/CODEX_HOME、自有认证、native model/effort/never-full/cwd、首非空input三区间、持久列表/nonfork/no-parent和原request/result已实际核；完整理解与finish原回执在 `pm3966-successor-ready.md` / `pm3966/finish-handoff-result.json`。原3951/3954/旧归档保持，3966对应旧turn真实release且自然completed/error=null/fullqueue空后已finish、归档complete，不重create/register或代release。已审3955及原三文档/静态消费原件保存在 `pm3957/approved-original/`，旧provider/Reference与所有私料原址保留。
 
 本段须执行到一W首完整包集成与一次正常独立proof首结果checkpoint，run无论passed/needs-fix即到界；不自动第二修正run、换W、产品merge、远端测试或第二能力。到界/反证/可靠性信号先按DELIVERY反思，给直属SUP完整结果与有限续任或交回依据，由SUP处理turn落实接续；不把W delivered当PM accepted。真实依赖且无独立动作才blocked，按原事件恢复，不循环wait。
 
@@ -236,7 +236,7 @@ W的setup.go/run.mjs必须能读调用者给的外部input/expected、原primary
 
 expected文件是派前独立literal：documents(initial_target/initial_other/imported/edited/nullable/restored)完整typed Document；versions为各次明确保存的精确int64；metadata为明确目标/原CreatedAt/LastApplied及实际writer UpdatedAt规则；compile列当前14字段和本次源/身份/映射/支持Core预期；cancel与独立表/otherDraft/A fixture保持规则。调用入口只读其原bytes。PM自己的第一份准备稿发现UI direct与非法/缺失VLESS payload，未派W/运行产品；旧根封存不改，新正确literal按freedom与每个VLESS decryption/flow写定，最小Compile依据是当前源码，不是复跑产品或从输出造期望。无须W读PM旧/新期望值；普通接口接线方法由W自主选择并写README原argv。
 
-派前封存的外部材料使用下列字段名和形状；这里仅公开接口，不公开任何PM literal值。W首材料读取器尚使用另一套大小写/键名，PM源码审查已定位，须在原材料路径对齐后交完整包，不修改或投影掉调用者期望：
+派前封存的外部材料使用下列字段名和形状；这里仅公开接口，不公开任何PM literal值。W已保全原四材料接口修订diff，剩余cancel/preserve/numeric_tokens/service-relay数组断言与五件同接口材料待完成。公开类型8c83583e已由W实际读取/hash核验；在原材料路径接清后交首完整包，不修改或投影掉调用者期望：
 
 - `credential` 为 `ID/Name/Kind/Username/PlainSecret`；Node/Client/Binding仍取现Go实体字段。
 - `a_marker` 为 `client_id/node_id/uplink/downlink`；`b_marker` 为 `client_id/uplink/downlink/version`。以当前本地counter/Controller B usage、水位、immutable history schema准备非零标记并披露，不能因未匹配JSON字段而静默写零值。`b_marker.version`不是当前usage/history/watermark的列，原输入补充字段保全且明确未消费，不为它新增业务列或传播规则；本次版本证明仍取目标Draft五次保存的精确版本。
@@ -251,13 +251,13 @@ W3963/3965请求的公开类型补充：`preserve.other_draft/node_A/applied`均
 
 ## 本次有界续任依据与下一接续点
 
-3955修正完整首冻结已审，SUP3957明确让原PM有界续任到首完整集成及一次独立正常proof首结果。连续性收益仍是刚核Templates源可选链/目标四selector与索引、两Copy源缺项/target required条件、Xray立即Relay和Hostname现呈现链，这些共同决定唯一W最小路径和真实定向断言；现在交接会重复这项必要消费判断。核心service/HTTP/独立状态合同和原一次provider/Reference不重新调查或执行。
+3955修正完整首冻结已审，SUP3957精确权限及3966同任务剩余区间明确止于首完整集成和一次独立正常proof首结果。连续性收益是本任已核原完整合同、PM自己的派前seal和公开材料类型，已只读审W首实现完整diff/主链及五nullable消费者；剩余材料接线可以沿同一W和原期望闭合，无须重做provider/Reference或另建链。当前续任依据是这些具体已核事实与有限剩余段，不以目标未完或W存在作为依据。
 
-可靠性依据：新明确三区间/产品与共享精确权限、单writer、稳定parent与原唯一分支对齐；原3951/3954/归档已完成且不重做，未把静态单元或W checkpoint称产品验收。PM先封存自己不同literal完整期望，才创建正式独立持久W；模型PM Sol/max、W Sol/high，原HEAD是产品基线，任务seed/集成commit在同分支按实际记录。唯一W已在detached精确seed实施并回首次自检；PM输入/完整typed期望派前封存、尚无已集成产品或PM独立proof。普通依赖定位只取当前源码/自己的新环境，不展开旧私料；本次接续仍是核唯一W首完整包与封存期望的实际链，而非以W在运行作为无限续任依据。
+可靠性依据：本任首input三区间与创建者原request/result逐值一致，实际Sol/max/never-full/自有认证/原assigned和唯一分支、稳定parent及唯一W已核。前任对应turn真实交回、自然completed/null/fullqueue空后才finish，单写职责已接；原9件派前seal hash/0400/来源未变，既有provider/Compiler/Reference适用源码未变版复用。W安全返回仅待同一PM实质send，未有清单外产品反证；PM仍未集成/proof=0，完整终包断言和正常独立结果尚待核，不把W旧r4或focused checks冒充PM验收。
 
 失效点是首独立正常run首passed/needs-fix结果，或新停令/业务删除取舍、原PM/W/owner单写冲突、与mask实质重复、清单外反证/新增路径、unknown/明显返修或材料负担增长、上下文可靠性下降。到点当次能力checkpoint交SUP，区分W证明/PM亲验/源码与原材料、完整值/状态/未验和剩余责任，给具体有限续任或唯一同任务交回建议；不自动第二修正run、换W、merge、远端或第二能力。不因目标未完、W还在运行或普通ack而扩大区间。
 
-本任已因上下文可靠性下降触发交接，原消息箱request-handoff decision **3966** 已提交稳定SUPERVISOR；本人停止产品判断/集成/新运行与新增派遣，仅补已决公开类型、协调正常安全交回并保全。产品尚未PM集成，PM proof_run_count=0；W首实现及旧接口normal-r4有其报告/原件，新接口材料仍待完整交付，不替代PM亲验。具体原件/单写/未验/下一接续点在PM assigned `.local/draft-json-import/pm3957/pm-handoff.md` 和原checkpoint。SUP沿3966已创建唯一继任thread `01a1b4ca-8c15-7b62-a7f1-bd25fe2f43a8`，原request/result为SUP原根 `pm3966-successor-{request,result}.json`，实际换绑尚未确认。继任接原assigned/branch/唯一W/封存，不重做已完成3951/3954/旧归档，不用旧3951 result/release跨当前turn。W保持原writer，停新增而正常交清，不用pause挡交回；后续材料、首完整审查与一次独立proof由稳定PM的可靠接续者落实有限段。
+前任thread `01a1b455-57ec-70d3-9cf8-297f3ae67797` 因上下文可靠性下降交回decision **3966**，已停止产品判断/集成/新run，只完成公开shape与安全交回；其原 `pm3957/pm-handoff.md`、checkpoint、提交和失败均原址保全。本任已沿SUP原根 `pm3966-successor-{request,result}.json` 完成同任务换绑并一次decision takeover-complete报告3973；SUP按实际绑定处理3966，非许可申请。唯一W的安全turn已自然completed/null、四材料diff/r1-r4保全，needs_decision仅待可靠PM实质send。下一接续点是同一W补原五材料最小段、第一新接口自检首结果与首完整包；PM再独立终审、同分支首集成并用原派前seal/新唯一proof-root亲跑一次正常首结果。首自检有反证/明显增长先交回，不无限修材料或加run；本任首独立run无论结果到界交SUP。产品仍未PM集成/proof_run_count=0，未delivered/accepted。
 
 ## 唯一Worker分配与交付
 

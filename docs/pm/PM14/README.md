@@ -13,7 +13,7 @@
 
 PM继续capi/gpt-6.1-sol/max/never/full；W默认Sol/high，合同/直接消费已核清，无升降档依据。SUP已实核稳定绑定新thread，本PM/原3951/3954和旧归档不重做。连续性/可靠性/提前失效点取任务末节，首独立run无论passed/needs-fix均到界；不自动二修run/换W/产品PR或merge收口/远端/第二能力。PM单写已授领域与精确catalog/current字段，产品未证不预写已交，SUP只写#1403。原一次provider/Reference按版复用，所有旧资源/accepted与2232/mask暂停保全。唯一Worker任务[#2240](https://github.com/wcyws/xui/issues/2240) 已原生创建，W14-2240在独立assigned detached任务seed `58a2c801d4cb2c7f128b375606b74fa8f31bbbb5` 实施；实际Sol/high、never/full、持久nonfork/no-parent与首input三区间已核，首次自检已回PM。PM独立输入/完整typed期望已派前封存，首完整包和一次独立正常proof尚待完成；当前执行与私料入口取本题.local，不把普通ack或W完成称产品验收。
 
-原#2239 PM thread `01a1b455-57ec-70d3-9cf8-297f3ae67797` 因上下文可靠性下降已登记同任务交接decision3966，停止产品/新run与新增派遣，只补公开材料类型并协调安全交回；原Task及PM `.local/draft-json-import/pm3957/pm-handoff.md` 保留实际W提交/旧接口normal-r4与失败原件、新接口材料未交、PM proof=0、单写和接续点。SUP沿3966已创建唯一继任thread `01a1b4ca-8c15-7b62-a7f1-bd25fe2f43a8`，原request/result为SUP原根 `pm3966-successor-{request,result}.json`；实际换绑尚未确认。继任接原assigned/branch/唯一W/派前seal，不重做3951/3954/旧归档。此为未完目标交回，不是产品交付或验收。
+原#2239 PM thread `01a1b455-57ec-70d3-9cf8-297f3ae67797` 因上下文可靠性下降交回decision3966，仅完成公开材料类型与安全交回；其原 `.local/draft-json-import/pm3957/pm-handoff.md` 保留提交/旧接口normal-r4和失败/单写/未验。唯一继任thread `01a1b4ca-8c15-7b62-a7f1-bd25fe2f43a8` 已核完整理解、对应旧turn真实release及自然completed/error=null/fullqueue空，沿SUP原根 `pm3966-successor-{request,result}.json` 实际finish，旧归档complete；一次takeover-complete事实报告3973已给稳定SUP。原assigned/branch/唯一W/派前9件seal继续，不重做3951/3954或旧归档。W安全返回后仍唯一产品/材料writer，原五材料有限段、第一新接口自检与首完整包待接；PM尚未集成/proof=0，下一步为完整review/首集成及一次正常独立proof首结果checkpoint，未delivered/accepted。
 
 ## 已交独立能力 #2237：已保存 Draft JSON
 
