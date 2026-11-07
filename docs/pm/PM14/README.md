@@ -9,11 +9,13 @@
 
 本能力在正常Xray下载中央已保存完整Draft YAML；原JSON默认下载/导入、四未保存文本和未提交Basic form保持，下载零持久业务写。实现沿原F05一次完整JSON→标准JSON Token/UseNumber→固定yaml.v3 v3.0.1完整Node（string/key引用、number字面值）→原GET bytes/REST原Blob→同组件两按钮；YAML导入、Core客户端配置、Compile/Push不在本题。
 
-原W/public和PM派前不同输入各一次完整正常PASS及原件保留，仅对原输入/原版本成立。首正式审查唯一P1为JSON当YAML解析不兼容合法strings；原W首字符串修正/三回归与三Go包focused已交并首集成，PM前置新public完整typed预期后的一批修前三例失败、一批修后独立SQLite/F05/ruamel语义均通过，原JSONbytes不变，每批5schema/3table全状态只读与6/6单读有据。**这是首修正focused，尚无新head正常证明。** 完整合同、Reference、原错误/summary断言失败、源码/实际结果与未验取 [唯一Task](workers/draft-yaml-export.md)。
+原W/public和PM首次派前不同输入各一次旧正常PASS及原件保留，仅对原输入/原版本成立。首正式审查唯一P1为JSON当YAML解析不兼容合法strings；原W首字符串修正/三回归与三Go包focused已交并首集成，PM前置新public完整typed预期后的一批修前三例失败、一批修后独立SQLite/F05/ruamel语义均通过，原JSONbytes不变，每批5schema/3table全状态只读与6/6单读有据。首修正checkpoint当时未有新head正常证明；完整合同、Reference、原错误/summary断言失败、源码/实际结果与未验取 [唯一Task](workers/draft-yaml-export.md)。
+
+随后稳定SUP4026明确授权，原PM于17:13:32Z独自封存新不同完整typed预期/key，自productionbuild后在固定5298产品/六材料上仅一次normal2 **PASS**（17:25:23–17:25:32Z）。一次真实Save、JSON27355/YAML43312-byte原HTTP=实际文件/原Blob、四未保存文本及未提交Basic全form保持、63schema/28表/31行/1BLOB完整纯读、四下载DB/WAL窗口不变、同DB-key新PID/profile无Save重开同格式bytes一致、四主进程exit0/清理均有据。211数值token与完整六字段/typed/raw/null/presence保持；正常Save将slash/pair escape归一化为解码值，F05对应escape计数0、literalNEL实际28，仅声称真实抵达的语义覆盖，原三focused触发证明按版复用。
 
 唯一 [W14-2244 / #2244](https://github.com/wcyws/xui/issues/2244) 仍delivered未accepted，原native自然结束；其原public初始setup日志覆写缺口及两材料修正/成功失败原件保持，PM首次旧normal核新原日志分开保存的事实保留。PM私有input/expected/DB/key/oracle与脚本由PM保管，仅公开hash/时间/规则/控制结果。
 
-当前交原 [PR #2245](https://github.com/wcyws/xui/pull/2245) 的首repaired固定head checkpoint，由稳定SUP决定同能力下一有限证明/审查/收口或唯一接续；原integrating PM14-2243/#2243/tracking #1081保持。当前三区间/实际版本取 [Task](workers/draft-yaml-export.md#当前本任工作区间4020明确授权首p1修正固定head)。本段不normal2/第二修正批次/正式复审/W或产品accept/merge。535/permanent owner/原调用边、JSON accepted、#2232/mask及全部旧树refs/成功失败私料保持，零SSH/VM/NAS/helper。
+当前交原 [PR #2245](https://github.com/wcyws/xui/pull/2245) 的首normal2完整结果checkpoint；最后可审head只有四current文档更新，21产品/材料blob与实际build/run5298相同，精确版本取原Task/Issue。由稳定SUP实际决定同能力下一有限正式审查/收口或唯一接续；原integrating PM14-2243/#2243/tracking #1081保持。当前三区间/证据限制及续任三依据取 [Task](workers/draft-yaml-export.md#当前本任工作区间4026明确授权5298产品一次normal2)。normal3/产品材料返修/正式复审/W或产品accept/merge未授。535/permanent owner/原调用边、JSON accepted、#2232/mask及全部旧树refs/成功失败私料保持，零SSH/VM/NAS/helper。
 
 ## 已接受独立能力 #2239：正常 Xray 导入 Draft JSON
 

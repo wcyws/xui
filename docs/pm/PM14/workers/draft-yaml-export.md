@@ -1,6 +1,6 @@
 # #2243 正常 Xray 下载已保存 Draft YAML
 
-状态：**首正式P1字符串修正已由原W交回并由PM首集成；三Go包focused及PM一批修前/一批修后真实SQLite/F05接口对照已完成：原三组失败均转为完整语义通过、原JSONbytes不变。当前完成七限定文档与原PR首repaired fixed head checkpoint；产品accept/merge/normal2/正式复审未授。** 原W/public与PM派前不同输入各一次正常PASS及全部原件仅对原输入/原产品版本成立，不能用于新head正常证明；原 [#2243](https://github.com/wcyws/xui/issues/2243)/[#1081](https://github.com/wcyws/xui/issues/1081)/[PR #2245](https://github.com/wcyws/xui/pull/2245)/W14-2244与保全保持。
+状态：**稳定SUP的4026明确区间已执行：原PM独立新输入在5298首修正产品/六材料上自生产构建，唯一一次normal2完整正常链与独立对照PASS；当前交首完整结果checkpoint。四current文档更新不改产品blob，旧正常/全部原件按版保留；normal3、产品/Waccept、正式复审和merge未授。** 原#2243/#2244/#1081/PR2245、PM/W对象与保全保持。
 
 ## 身份、启动与当前权限
 
@@ -109,7 +109,7 @@ goccy fresh JSONToYAML 的实际单位仍先 Unmarshal 到 generic values 再 Ma
 
 `app/controller.go`、`httpapi/router.go`、`XrayPage.tsx`、`InboundBasicEditor.tsx`、shared hook/API root、store/types/migrations、原 JSON import 与 Core/客户端代码均无需产品变化；若实际出现必要差异先给 PM 精确原因/路径。后两 form/page 的保状态由实际正常材料与源码链证明，不新增并行实现或测试专项。
 
-## 已执行PR段的 PM 文档/catalog 允许单元（当前七单元见4020区间）
+## 已执行PR段的 PM 文档/catalog 允许单元（当时七单元见4020；当前四current见4026）
 
 | 对象/路径 | 精确必要字段或本题单元 |
 |---|---|
@@ -178,7 +178,7 @@ Focused最小 checks覆盖原 JSON默认和YAML完整源/精度/null/零bytes/ze
 
 3994首checkpoint曾建议**同PM有限续任**至“按上述候选精确授权管理一名W完整实现/接线/材料；PM派前不同输入封存、首集成、自构建一次完整正常亲验，首结果checkpoint即到界”。收益是保持本题完整源/数字标记反证与最小正常证据安排的一致，避免新任重复必要来源与接口解释；可靠依据为本页完整冻结、原对象/配置/区间和版本、独立接口0差异且无产品run的准确边界。明确失效点为候选外路径/业务取舍/owner冲突、需第二normal proof或上下文可靠性下降；到首正常结果重新决定。若SUP判断不宜续任，沿原#2243启动唯一同任务继任，移交本页/原request-result/三文档commit/全部本题public source和原反证，不唤醒旧accepted。
 
-**3994首checkpoint后未自动扩段或报delivered。** SUP已在处理turn完整核来源/合同/接口/未验边界并发出上述明确授权；普通ack未作为扩段。本页22路径/11文档限定单元和下面3994区间保留已执行事实，当前权限取4007明确续任区间。
+**3994首checkpoint后未自动扩段或报delivered。** SUP已在处理turn完整核来源/合同/接口/未验边界并发出上述明确授权；普通ack未作为扩段。本页22路径/11文档限定单元和下面3994区间保留已执行事实，当时权限取4007明确续任区间；当前权限取本页4026 normal2明确区间。
 
 ## 已执行工作区间（3994 明确续任，4007首正常结果到界）
 
@@ -212,11 +212,47 @@ PM派前私有input/完整typed expected/metadata/状态规则/newkey独自固�
 
 以PR checkpoint交唯一URL、exact base/head、changed paths/doc delta及公开证据索引，由SUP实际创建管理唯一正式Reviewer；PM不创建或管理Reviewer，固定head后无新反证不改产品或运行。首审查结论由SUP转回原PM后形成问题/owner/证据与有界收口或修正建议checkpoint；accept/merge仅依下一明确范围。Reviewer仅核完整本题spec/必要Reference/代码diff/11文档17字段与公共证明，不接触PM私有input/expected/DB/key/oracle；Reviewer管理与任何明确修正仍沿原PM/SUP链。
 
-PR固定后，剩余必需输入是稳定SUP管理的唯一正式Reviewer对该exact base/head的首完整审查结论；本PM在取得结论前已无本段独立可执行工作，按DELIVERY向直属SUP记录blocked等待此结果，保原Role/thread/branch与固定head。提供者为稳定SUP，解除动作是SUP沿原任务给出正式结论/依据，PM以status恢复working并核具体问题/owner/证据、交有界收口或修正建议checkpoint；普通ack不作为此输入，尚未取得结论不推产品accept/merge。
+当时4007区间PR固定后，剩余必需输入是稳定SUP管理的唯一正式Reviewer对该exact base/head的首完整审查结论；本PM在取得结论前已无该段独立可执行工作，按DELIVERY向直属SUP记录blocked等待此结果，保原Role/thread/branch与固定head。提供者为稳定SUP，解除动作是SUP沿原任务给出正式结论/依据，PM以status恢复working并核具体问题/owner/证据、交有界收口或修正建议checkpoint；普通ack不作为此输入。当时结论已经取得并沿4020修正、4026正常证明接续，不作当前等待项。
 
-## 当前本任工作区间（4020明确授权：首P1修正固定head）
+## 当前本任工作区间（4026明确授权：5298产品一次normal2）
 
-原4007区间已由首正式结论及4020完整最小建议checkpoint交清。稳定SUP的新明确指令 `sup4020-pm2243-first-p1-repair` 已handled4022，非普通ack扩权。本首修正段启动turn `01a1b6b1-bf3e-7a60-8fad-9d939ae444b1` 当时fresh Sol/max、原assigned/branch/capi HOME/CODEX_HOME、never/full；原PM/W对象不变，原W当时delivered未accepted、idle/completed/null、Sol/high、clean detached103f，两个Go blob与4499逐一相同。原请求/result/非fork持久native对象按已核原件复用，不recreate/register。上个source-only提案turn的runtime诊断原址保留。收到原事项通知后，当前原PM turn `01a1b6ce-7e53-7fb0-8b5a-7c7f5026db74` 实际Sol/max、never/full、原assigned，inProgress/error=null；attention ready且4024/4025已处理，定向确认上次七文档写入成功和首集成/修后结果，沿同一4020区间完成字段核验及首repaired固定head，不重置结束条件或重做已验批次。配置和恢复原件取自有`p1-repair-01/PM-current-turn-context-receipt.json`及原结果。
+稳定SUP原绑定01a1b696-87cf-7581-8394-ed69d57fe04a通过`sup4026-pm2243-fixed-product-normal2`明确授权，不由普通ack/checkpoint扩权。原PM当前turn01a1b6ed-38d1-71d2-b4d6-a90425eeb160 fresh Sol/max、never/full、capi自有HOME/CODEX_HOME与原assigned/唯一branch；原request/result和持久nonfork/native no-parent对象保留。fresh PR2245唯一原head5298/base d3d4fc04 OPEN未merged、15产品/六材料逐blob同5298、共享root clean与题内单写无冲突。原4020首修正/两focused/七docs/首fixed-head已通过4026交回；4027缺项已由SUP实际处理，这次明确恢复working。原199public索引/原件不改，允许变化的四current文档旧5298 bytes由Git及新public根fixed5298-docs保全。
+
+```json
+{
+  "scope": "仅原#2243/PR2245：原PM在5298d8e0c8bdc316bc5134026f6cd134a5561ba8的全部产品与六材料blob上，独立前置封存一套新的不同私有完整typed input/expected/metadata/state规则/key，自productionbuild并完成一次标准embedded Controller/browser normal2；核实际Save/双附件/HTTP原bytes与Blob/四未保存文本和未提交Basicform/全app状态纯读/同DB-key新PID-profile重开及清理，更新限定current文档与原PR证据。",
+  "end_condition": "该一次normal2首完整真实结果（通过或失败）、实际产品/构建/材料版本、公开hash/时间/规则与全值/状态/进程控制统计、源码同blob和题内文档形成checkpoint交稳定SUP；构建或真实前置依赖使后续不可执行时交首实际结果/具体缺项和最小建议。SUP处理turn落实下一有限同能力缺证/正式审查/收口或唯一继任；不自动再跑normal、修产品/材料、正式复审、W或产品accept/merge。",
+  "review_triggers": "新停令/关键业务或删除、owner/单写/交权冲突、accepted或mask重复；完整F05/string/number/null/presence/HTTP-Blob/全状态零写新反证；需要产品或材料改动/额外路径资源/normal3；构建或证明明显增长、原对象unknown、上下文不再可靠。提前按DELIVERY交原SUP具体依据和下一接续点，不自扩或换链。"
+}
+```
+
+本段不派W、不改产品/六材料/catalog/ARCH/边，不重启accepted Reviewer。只写本Task/#2243 PM14 README/REFERENCE_NOTES及STATUS的current单元，原Issue/#1081/原PR证据；旧W交付/accepted/保全原文不变。新正常仅一套另定不同私有input/完整typed expected/metadata/state规则/newkey，运行前完整核schema/flags并独自封存；值与脚本不交SUP/W/Reviewer，也不从旧私料/Wpublic/focused/candidate输出生成。原完整材料/PM独验单元按版复用；normal2开始前fresh namespace/lo/零listener、真实capi身份、生产build及全源hash有据。已观察字符串类在实际Save后F05 bytes/解码值核真实覆盖，若归一化精确限定；下载全app状态与HTTP/file/Blob/四文本-form、同DB-key新PID-profile无Save重开和清理按原完整正常合同，不套focused5/3或旧normal数量。
+
+连续性依据复用已获SUP接受的F05→三真实错误→新Token/quoted Node→完整公共值/SQL状态对应，紧接核原HTTP/Blob/编辑/全root/reopen；fresh原对象/固定源码/准确已验未验与私有custody清楚。只到本次normal2首完整结果或更早上述trigger失效；构建/前置/首run失败保原件与独立解释后交SUP，不自动改输入/预期/产品材料/normal3/复审/acceptmerge。新原件公开版本/hash/时间/规则/控制统计在自有`.local/draft-yaml-export/normal2-interval/`，私有值/DB-key/oracle在本人新私有根。
+
+### normal2首完整实际结果与接续
+
+`sup4026-pm2243-fixed-product-normal2`已handled4028并恢复working，不等待普通ack。本人新input/完整typed expected/metadata/state规则/key于 **2026-11-07T17:13:32.062251Z** 独自封存，46项完整静态struct核对；新hash与原PM公开seal及W fixtures不同，旧私料未读。唯一标准productionbuild **17:16:01.700–17:16:23.048Z exit0**，原setup编译exit0。构建source HEAD5298，仅本Task尚未提交文档dirty，15产品与六材料逐blob同5298；binary SHA256 `71704b251f1f075e765beddb4d8f0961f778143b0f4f34be7db07e7d682aa56d`，实际新binary/embedded SPA副本已保全。最后可审head只增加本题四文档，精确base/head及21同blob关系取本根`final-head-and-scope.json`和原PR/Issue，不递归填写Task自身SHA。
+
+唯一normal2 **17:25:23.448–17:25:32.782Z，wrapper exit0，完整独立验证PASS**。正常选Node/四lossless文本后一次真实Save/PATCH；保存Version精确+1，CreatedAt/applied保持、UpdatedAt改变且重开保持。随后四未保存文本（含无效raw）及真实未提交Basic tag和全部form字段，在两实际下载前后逐字不变。原六字段/完整Document、typed/raw、精确值、null/presence、metadata与列表对本人派前完整预期一致；pure ruamel YAML1.2 int/Decimal无float构造，211个原F05数值token逐字保持，JSON→YAML完整mapping次序保持。JSON **27355 bytes** / YAML **43312 bytes**，各实际Chrome附件=原成功HTTP bytes，固定filename/MIME/no-store保持；原REST Blob产品源未变。真实退出后同DB/key、新ControllerPID/Chromeprofile不再Save，两格式分别与本次首次同格式bytes完全一致。
+
+实际全app为 **63项schema/28表/31行/1个BLOB cell**，12份全schema/columns/allrow/cell type/BLOB快照均原址保存；四下载窗口及两停止/重开完整状态等于saved基准，无整表省略。setup→saved只变node_drafts的draft_version/document/updated_at；第一页面实际GET8/PATCH1，重开GET8/PATCH0，全部200，native-read/CDP/page errors均0。正常未加SQL计数器；四export GET实际有据，原F05同blob单读与focused6/6计数按版复用，不冒normal2实测tx计数。
+
+本人纯文件只读observer（零SQL连接，20ms采样）记录26项变化/marker原件。四下载窗口DB/WAL/SHM/key/config完整bytes/stat均不变；setup期一次WAL非稳定读取在所有下载窗口外保留。非下载变化逐项保留：setup migrations/fixture写，Save追加32992-byte WAL，首Controller退出时主DB由278528到303104 bytes并清空/移除WAL；随后只读停止快照及SQLite重开产生空WAL/SHM，完整业务状态不变。此物理变化不冒下载写，观察采样不冒未观测瞬时行为。
+
+真实Save后F05 JSON中 **escaped slash=0、有效UTF16 pair escape=0、literal NEL UTF8=28**：原正常lossless/Save将前两类escape归一化，完整解码string/key与预期一致（含92项slash、4项nonBMP、28项NEL），只声明对应语义正常覆盖，不宣称escaped scanner触发bytes抵达F05。原三类真实focused错误→修后PASS及NEL实际error/nil、源码折叠推断的区分永久保留，不缩合法字符串范围或扩Unicode矩阵。
+
+Controller/Chrome四实际PID **3270951/3270963/3271178/3271190** 均capi UID1002、同fresh namespace `net:[4026533639]`、exit0且host `/proc`不存在；namespace runner3270922及sudo3270921也退出不存在。初始/末次零listener、仅lo、HTTP18080/CDP18081/fixtureSSHPort1不同，host `net:[4026533405]`保持。全capi扫描首个既存sshd ns-link权限读取缺口保留；定向只读net/dev确认该12:18已启动进程含非lo接口，在本次only-lo隔离外，不以root读或SSH操作补证。真实启动依据为原spawn后即时/proc UID/namespace核对和loaded捕获，记录精确退出时间，不补造启动时刻。
+
+504件新私有原件/脚本已独自封存，公开seal SHA256 `a3449e3e3fae59fb5bd431a4b5bf6303ed30674682b5f83c4e0a36a8e5af108c`；input/expected/key的hash与0400保持。对外仅版本/hash/时点/规则及控制统计，值/DB/key/oracle脚本不给SUP/W/Reviewer。附加prebuild检查误用resolved系统Python导致ruamel缺失的首失败及未执行旧生成物额外副本事实保留，原标准构建独立成功且旧proof根/refs/seals不改；实际venv0.19.1已定向核。fixture author工具输入语法失败、gh旧CLI不支持baseRefOid、全部旧失败和原W初始setup日志覆写缺口不重造。六材料及其通用Worker限制文字不改，本次执行者确为原PM新独立输入；normal1仍只属旧输入/旧产品，normal2只属本输入/5298，不称全库全部输入或产品accepted。
+
+当前首结果checkpoint的后续提供者为稳定SUP：建议明确同任务唯一新固定head正式审查区间，按版复用未变原判断，核完整spec/Reference/原PR、两Go修正和本次正常证据限制；不重启已accepted Reviewer，PM不创建/管理Reviewer。没有新反证时无需normal3/产品材料返修；正式结论后由SUP另定原PM/W验收及正常merge收口范围。本PM到界不自动扩段或报整能力delivered，交checkpoint后以blocked等SUP实际下一有限区间/唯一接续，普通ack不是所需输入。
+
+本人下一有限续任建议仅限固定head审查配合与首结论checkpoint。连续性收益是本PM刚把完整保存源、三类修正、新私有派前预期和HTTP/Blob/编辑/全root/reopen的实际对应核清，能直接解释证据归属而不重建私有oracle；可靠依据为原对象/单写、21同blob、一次run、完整原件和准确归一化/日志/取证限制，无产品新反证；失效点为首正式结论或更早固定源改变、precision/完整值/零写反证、owner/业务删除/候选外资源/需normal3、证明显著增长或上下文不可靠。此建议须SUP明确实际委任，当前4026区间不延长；不适合续任则由SUP沿唯一原任务落实同任务接续。
+
+## 已执行工作区间（4020首P1修正固定head，4026已交清）
+
+原4007区间已由首正式结论及4020完整最小建议checkpoint交清。稳定SUP的新明确指令 `sup4020-pm2243-first-p1-repair` 已handled4022，非普通ack扩权。本首修正段启动turn `01a1b6b1-bf3e-7a60-8fad-9d939ae444b1` 当时fresh Sol/max、原assigned/branch/capi HOME/CODEX_HOME、never/full；原PM/W对象不变，原W当时delivered未accepted、idle/completed/null、Sol/high、clean detached103f，两个Go blob与4499逐一相同。原请求/result/非fork持久native对象按已核原件复用，不recreate/register。上个source-only提案turn的runtime诊断原址保留。收到该段原事项通知后，当时原PM turn `01a1b6ce-7e53-7fb0-8b5a-7c7f5026db74` 实际Sol/max、never/full、原assigned，inProgress/error=null；attention ready且4024/4025已处理，定向确认上次七文档写入成功和首集成/修后结果，沿同一4020区间完成字段核验及首repaired固定head，不重置结束条件或重做已验批次。配置和恢复原件取自有`p1-repair-01/PM-current-turn-context-receipt.json`及原结果。
 
 ```json
 {
@@ -258,7 +294,7 @@ PM同一薄Go driver源码（无本地候选converter，直接调用实际新 `E
 
 两批分别为新最小库，实际均5schema对象/3表（node_drafts3、node_revisions0、schema_migrations3），不套旧normal63/28数量。每个JSON/YAML窗口完整schema/table/allrow/typed cell/BLOB hex及DBhash前后完全一致，query_only=1、total_changes12→12；每格式一次WithTx/GetTx，各批总6/6。setup写在窗口前，两collector exit0仅表示采集完成；修前独立verifier exit1记录P1，修后exit0。各driver进程真实退出、PID已不存在，无Controller/browser/normal或SSH。原模块/F05/provider/HTTP/front/六材料未改，fixedyaml.v3实际源与Reference同文。完整输入/预期/seal、命令/stdout/stderr/exit、原JSON/YAML、全SQL、source/preseal和W包索引在自有`.local/draft-yaml-export/p1-repair-01/`；原4020/source-only、原probe与全部正常/失败私料单独保全。
 
-本区间只到上述首修正源码/独立focused、七文档限定单元和原PR第一个repaired固定head checkpoint，精确head取原Issue/PR与该根公开索引，不递归补本Task自身SHA。产品blob中两个Go路径相对4499改变，13个其它产品blob及六材料与原生产build/normal来源保持；**新head未做production SPA/Controller build或normal2，focused不替新head真实HTTP/Blob/保四文本-form/全root-WAL/reopen证明**，旧normal不能外推。产品/W accept、正式复审和merge未授。
+本区间只到上述首修正源码/独立focused、七文档限定单元和原PR第一个repaired固定head checkpoint，精确head取原Issue/PR与该根公开索引，不递归补本Task自身SHA。产品blob中两个Go路径相对4499改变，13个其它产品blob及六材料与原生产build/normal来源保持；**4026首修正checkpoint当时的新head未做production SPA/Controller build或normal2，focused不替当时未验的真实HTTP/Blob/保四文本-form/全root-WAL/reopen证明**，旧normal不能外推。产品/W accept、正式复审和merge未授。
 
 到界续任建议：稳定SUP在处理turn核本首结果后明确同任务下一有限正常证明段（如PM不同输入的一次normal2）或唯一接续；需新的前置完整typed预期/metadata/state规则/key，私有值和脚本只由PM持有，不向SUP/W/Reviewer给值，不重启已accepted Reviewer。连续性收益为本PM刚独立核原F05/三类真实错误→新Token/Number/quoted Node→同public预期/原JSONbytes/全SQL对应，紧接核新字节经原HTTP-Blob/四文本及form/全root与reopen会重复最少必要理解且保私有custody；可靠证据为原对象/单写/固定源码/完整公开原件与准确已验未验，没有新unknown/跨scope。该建议只到下一首次完整正常结果checkpoint或更早string/number/完整源/Blob/零写新反证、owner/删除/候选外资源、材料证明增长/上下文不可靠即失效；须先取得SUP明确下一段，不由本结果自动normal2/第二修正/复审/accept/merge。
 
