@@ -13,7 +13,7 @@
 
 r2一次真实最小前置已成立，原8调用/三阶段完整比较、primary/restore两次14字段/config=json/六字段/每次Version+1及29表保全通过；r1原失败、r2源据12补项/240成员/264键/其余四文件与原比较不变，以及补充恢复SaveTx计数exit1/真实Patch读tx与Save写tx边界全部保留于[原r2结果](workers/draft-yaml-import.md#r2-源据补项封存一次最小结果与到界)。不再次修改PM seal/expected或最小调用；W自造不同普通literal/完整事前期望，不读PM私有input/expected/DB/key/oracle/raw。
 
-唯一正式[W14-2247/#2247](https://github.com/wcyws/xui/issues/2247)已由PM创建于独立detached工作树，Sol/max/never-full、原native首input三区间/实际parent/权限/持久非fork-no-parent和完整queue已核；实际启动原件取Task当前W单元，本人首次status及实物尚待报告。产品当前仍仅JSON导入，YAML接线和8材料尚待W完整提交/PM首审集成。正常File Cancel/import、同DB-key新Controller-browser回读、Basic四完整文本/原Save/两完整14、nullable五只读consumer/五版本/全部历史保全仍未验；focused/build或最小接口不冒正常证明。本段不normal Controller-browser/公P2master、终验/产品PR/merge、W accepted或PM delivered；首完整集成checkpoint/首具体反证交本任SUP在处理turn明确下一有限段或唯一同任务接续。
+唯一正式[W14-2247/#2247](https://github.com/wcyws/xui/issues/2247)已由PM创建于独立detached工作树，Sol/max/never-full、原native首input三区间/实际parent/权限/持久非fork-no-parent和完整queue已核；实际启动原件取Task当前W单元，本人已report startup-reading并实核自身环境/Task三区间，指定源码补读与实物仍在本段内。产品当前仍仅JSON导入，YAML接线和8材料尚待W完整提交/PM首审集成。正常File Cancel/import、同DB-key新Controller-browser回读、Basic四完整文本/原Save/两完整14、nullable五只读consumer/五版本/全部历史保全仍未验；focused/build或最小接口不冒正常证明。本段不normal Controller-browser/公P2master、终验/产品PR/merge、W accepted或PM delivered；首完整集成checkpoint/首具体反证交本任SUP在处理turn明确下一有限段或唯一同任务接续。
 
 原#2243/#2239及全部accepted不唤醒，2232mask暂停/failed与全部旧新树refs/cache/failure/private seals保全，零helper/SSH/VM/NAS/清理。来源和必要适配见[Reference本题](REFERENCE_NOTES.md#2246-完整-draft-yaml-读取与原-import)。
 
