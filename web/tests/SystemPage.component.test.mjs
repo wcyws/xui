@@ -109,6 +109,7 @@ try {
   let kernelCalls = 0;
   const client = {
     kind: 'rest',
+    listCommandPresets: async () => ({ ok: true, value: [] }),
     getKernelDefault: async () => ({ ok: false, error: { phase: 'fetch', cause: 'unavailable', message: 'GRUB unavailable in this fixture' } }),
     getDashboardSummary: async () => ({ ok: true, value: {} }),
     listNodes: async () => ({ ok: true, value: [node] }),
@@ -311,11 +312,29 @@ try {
   await act(async () => button('Refresh').props.onClick()); await act(async () => preRefresh()); assert.equal(upgrades.length, 2);
   await act(async () => renderer.unmount());
   const commands = []; let settleCommand;
-  const commandClient = { ...upgradeClient, runCustomCommand: (id, command) => { commands.push({ id, command }); return new Promise(resolve => { settleCommand = resolve; }); } };
+  const preset = { id: 'existing-preset', name: '已保存', command: "  printf '%s' '引号'\r\n\tprintf last  ",
+    created_at: node.createdAt, updated_at: node.updatedAt };
+  const commandClient = { ...upgradeClient, listCommandPresets: async () => ({ ok: true, value: [preset] }), runCustomCommand: (id, command) => { commands.push({ id, command }); return new Promise(resolve => { settleCommand = resolve; }); } };
   await act(async () => { renderer = TestRenderer.create(React.createElement(ApiProvider, { client: commandClient }, React.createElement(SystemPage))); });
+  const choosePreset = () => renderer.root.findByProps({ type: 'radio', name: 'command-preset' }).props.onChange();
+  await act(async () => choosePreset());
+  assert.equal(button('载入编辑框').props.disabled, true);
   await act(async () => select().props.onChange({ target: { value: node.id } }));
   const textarea = () => renderer.root.findByProps({ id: 'custom-command-text' });
   assert.equal(textarea().props.value, ''); assert.equal(button('核对命令与影响').props.disabled, true);
+  assert.equal(button('载入编辑框').props.disabled, false);
+  await act(async () => button('载入编辑框').props.onClick());
+  assert.equal(textarea().props.value, preset.command);
+  await act(async () => button('核对命令与影响').props.onClick());
+  const beforeSameLoad = button('确认执行命令').props.onClick;
+  await act(async () => {
+    button('载入编辑框').props.onClick();
+    beforeSameLoad();
+  });
+  assert.equal(textarea().props.value, preset.command);
+  assert.equal(button('确认执行命令'), undefined);
+  assert.deepEqual(commands, []);
+
   const command = "  printf '%s' '<ordinary> | quote'\n echo err >&2  ";
   await act(async () => textarea().props.onChange({ target: { value: command } }));
   await act(async () => button('核对命令与影响').props.onClick());
@@ -334,7 +353,15 @@ try {
   await act(async () => button('核对重启影响').props.onClick()); await act(async () => staleCommand()); assert.deepEqual(commands, []);
   await act(async () => button('取消').props.onClick());
   await act(async () => button('核对命令与影响').props.onClick());
-  await act(async () => { button('确认执行命令').props.onClick(); button('确认执行命令').props.onClick(); aptButton().props.onClick(); });
+  const loadBeforeSubmit = button('载入编辑框').props.onClick;
+  await act(async () => {
+    button('确认执行命令').props.onClick();
+    button('确认执行命令').props.onClick();
+    loadBeforeSubmit();
+    aptButton().props.onClick();
+  });
+  assert.equal(button('载入编辑框').props.disabled, true);
+  assert.equal(textarea().props.value, command);
   assert.deepEqual(commands, [{ id: node.id, command }]); assert.equal(textarea().props.disabled, true); assert.equal(button('核对重启影响').props.disabled, true);
   await act(async () => settleCommand({ ok: true, value: { id: 'accepted-command', node_id: node.id, kind: 'node.custom.command', status: 'queued' } }));
   assert.match(JSON.stringify(renderer.toJSON()), /tasks\?task_id=accepted-command/);

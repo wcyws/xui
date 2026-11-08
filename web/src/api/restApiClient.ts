@@ -1,3 +1,5 @@
+import type { DraftExportAttachment, DraftExportFormat } from './types';
+import type { CommandPreset, CommandPresetInput, CommandPresetDelete } from './types';
 import type { CFXHTTPPreset, CFXHTTPPresetInput, HostnameBindingInput } from '../features/certificates/types';
 import type { DNSRecords, DNSUpsertInput } from './types';
 import type { CoreVersions, OfficialCoreVersions } from './types';
@@ -51,6 +53,7 @@ import type {
 
 const DASHBOARD_SUMMARY_PATH = '/api/v1/dashboard/summary';
 const NODES_PATH = '/api/v1/nodes';
+const COMMAND_PRESETS_PATH = '/api/v1/system/command-presets';
 const TASKS_PATH = '/api/v1/tasks?limit=20';
 const KERNELS_PATH = (nodeId: string) =>
   `/api/v1/nodes/${encodeURIComponent(nodeId)}/system/kernels`;
@@ -135,6 +138,13 @@ function parseUnavailableEnvelope(body: unknown): boolean {
   }
   if (!isObject(body.error)) return false;
   return body.error.code === 'UNAVAILABLE' && isNonEmptyString(body.error.message);
+}
+
+function isCommandPreset(value: unknown): value is CommandPreset {
+  return isObject(value) && Object.keys(value).length === 5 && isNonEmptyString(value.id) &&
+    typeof value.name === 'string' && typeof value.command === 'string' &&
+    isTimestamp(value.created_at) && value.created_at.endsWith('Z') &&
+    isTimestamp(value.updated_at) && value.updated_at.endsWith('Z');
 }
 
 function isPort(value: unknown): value is number {
@@ -376,8 +386,8 @@ function isNodeDraft(value: unknown): value is NodeDraft {
       !isTimestamp(value.created_at) || !isTimestamp(value.updated_at) ||
       typeof value.last_applied_revision !== 'string' || !isObject(value.document)) return false;
   const document = value.document;
-  return document.schema_version === 'xui-draft/v1' && Array.isArray(document.inbounds) &&
-    Array.isArray(document.outbounds) && isObject(document.core) &&
+  return document.schema_version === 'xui-draft/v1' && (document.inbounds === null || Array.isArray(document.inbounds)) &&
+    (document.outbounds === null || Array.isArray(document.outbounds)) && isObject(document.core) &&
     typeof document.core.core_type === 'string' && typeof document.core.target_version === 'string' &&
     typeof document.core.api_address === 'string' && isObject(document.raw_patch) &&
     typeof document.raw_patch.present === 'boolean' && Object.hasOwn(document.raw_patch, 'value');
@@ -448,15 +458,15 @@ function isDraftDiff(value: unknown, nodeId: string): value is DraftDiff {
 
 async function draftRequest<T>(
   nodeId: string, suffix: string, method: 'GET' | 'PATCH' | 'POST',
-  accepts: (value: unknown) => value is T, patch?: DraftPatch | CopyOutboundInput | CopyInboundInput | { revision_id: string },
+  accepts: (value: unknown) => value is T, patch?: DraftPatch | CopyOutboundInput | CopyInboundInput | { revision_id: string } | File, signal?: AbortSignal,
 ): Promise<Result<T>> {
   let response: Response;
   try {
     response = await fetch(`/api/v1/nodes/${encodeURIComponent(nodeId)}${suffix}`, {
-      method,
+      method, signal,
       ...(method === 'GET' ? {} : {
         headers: { 'Content-Type': 'application/json' },
-        body: patch === undefined ? '{}' : stringify(patch),
+        body: patch instanceof Blob ? patch : patch === undefined ? '{}' : stringify(patch),
       }),
     });
   } catch {
@@ -567,6 +577,27 @@ class RestApiClient implements ApiClient {
   deleteRelay(id: string): Promise<Result<RelayMutation>> { return onboardingRequest('/api/v1/relays/'+encodeURIComponent(id),'DELETE',isRelayMutation); }
   deployRelay(id: string): Promise<Result<TaskRecord[]>> { return onboardingRequest('/api/v1/relays/'+encodeURIComponent(id)+'/deploy','POST',(v): v is TaskRecord[] => Array.isArray(v) && v.length===2 && v.every(t=>parseTaskRecord(t)!==null),{}); }
 
+  // Reuses backupNode's same-origin fetch/error/raw Blob attachment flow.
+  async exportNodeDraft(nodeId: string, signal?: AbortSignal, format: DraftExportFormat = 'json'): Promise<Result<DraftExportAttachment>> {
+    const filename = format === 'yaml' ? 'xui-node-draft.yaml' : 'xui-node-draft.json';
+    const mime = format === 'yaml' ? 'application/yaml' : 'application/json';
+    const query = format === 'yaml' ? '?format=yaml' : '';
+    let response: Response;
+    try { response = await fetch(`/api/v1/nodes/${encodeURIComponent(nodeId)}/draft/export${query}`, { method: 'GET', cache: 'no-store', signal }); }
+    catch { return err('network', signal?.aborted ? 'aborted' : 'unreachable', 'Saved Draft download unavailable.'); }
+    if (response.status !== 200) {
+      try { const error = parseBackendError(await response.json()); if (error) return { ok: false, error }; } catch { /* invalid response below */ }
+      return err('fetch', 'invalid_response', 'Saved Draft export response is invalid.');
+    }
+    if (response.headers.get('Content-Type')?.split(';')[0] !== mime ||
+        response.headers.get('Content-Disposition') !== `attachment; filename=${filename}`) {
+      return err('fetch', 'invalid_response', 'Saved Draft export attachment format is invalid.');
+    }
+    try {
+      const blob = await response.blob();
+      return blob.size > 0 ? ok({ blob, filename }) : err('fetch', 'invalid_response', 'Saved Draft download is incomplete.');
+    } catch { return err('network', signal?.aborted ? 'aborted' : 'unreachable', 'Saved Draft download interrupted.'); }
+  }
   async backupNode(nodeId: string, signal?: AbortSignal): Promise<Result<NodeBackup>> {
     let response: Response;
     try { response = await fetch(`/api/v1/nodes/${encodeURIComponent(nodeId)}/backup`, { method: 'POST', cache: 'no-store', signal }); }
@@ -1002,6 +1033,25 @@ class RestApiClient implements ApiClient {
     }, { services: request.services, packages: request.packages, snapshot: request.snapshot }, 202);
   }
 
+  listCommandPresets(): Promise<Result<CommandPreset[]>> {
+    return onboardingRequest(COMMAND_PRESETS_PATH, 'GET',
+      (v): v is CommandPreset[] => Array.isArray(v) && v.every(isCommandPreset), undefined, 200, undefined, 'Command preset library');
+  }
+
+  createCommandPreset({ name, command }: CommandPresetInput): Promise<Result<CommandPreset>> {
+    return onboardingRequest(COMMAND_PRESETS_PATH, 'POST', isCommandPreset, { name, command }, 201, undefined, 'Command preset library');
+  }
+
+  updateCommandPreset(id: string, { name, command }: CommandPresetInput): Promise<Result<CommandPreset>> {
+    return onboardingRequest(`${COMMAND_PRESETS_PATH}/${encodeURIComponent(id)}`, 'PUT',
+      (v): v is CommandPreset => isCommandPreset(v) && v.id === id, { name, command }, 200, undefined, 'Command preset library');
+  }
+
+  deleteCommandPreset(id: string): Promise<Result<CommandPresetDelete>> {
+    return onboardingRequest(`${COMMAND_PRESETS_PATH}/${encodeURIComponent(id)}`, 'DELETE',
+      (v): v is CommandPresetDelete => isObject(v) && Object.keys(v).length === 1 && v.preset_id === id, undefined, 200, undefined, 'Command preset library');
+  }
+
   runCustomCommand(nodeId: string, command: string): Promise<Result<TaskRecord>> {
     return onboardingRequest(`${NODES_PATH}/${encodeURIComponent(nodeId)}/commands`, 'POST', (v): v is TaskRecord => {
       const task = parseTaskRecord(v);
@@ -1153,6 +1203,10 @@ class RestApiClient implements ApiClient {
         value.draft.node_id === input.target_node_id && isNonEmptyString(value.inbound_id) &&
         Array.isArray(value.bindings) && value.bindings.every((binding) =>
           isNodeClientBinding(binding) && binding.node_id === input.target_node_id), input);
+  }
+
+  importNodeDraft(nodeId: string, file: File, signal?: AbortSignal): Promise<Result<NodeDraft>> {
+    return draftRequest(nodeId, '/draft/import', 'POST', (value): value is NodeDraft => isNodeDraft(value) && value.node_id === nodeId, file, signal);
   }
 
   getDraft(nodeId: string): Promise<Result<DraftView>> {
@@ -1445,17 +1499,17 @@ async function staticExportRequest<T>(input: StaticExportRequest | AllClientsExp
   return ok(body.data);
 }
 
-async function onboardingRequest<T>(path: string, method: 'GET' | 'POST' | 'PATCH' | 'PUT' | 'DELETE', accepts: (v: unknown) => v is T, input?: unknown, status = 200, signal?: AbortSignal): Promise<Result<T>> {
+async function onboardingRequest<T>(path: string, method: 'GET' | 'POST' | 'PATCH' | 'PUT' | 'DELETE', accepts: (v: unknown) => v is T, input?: unknown, status = 200, signal?: AbortSignal, subject = 'Node management'): Promise<Result<T>> {
   let response: Response;
   try { response = await fetch(path, { method, ...(signal ? { signal } : {}), ...(input === undefined ? {} : { headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(input) }) }); }
-  catch { return err('network', 'unreachable', 'Node management response is unreachable; operation result is unknown'); }
+  catch { return err('network', 'unreachable', `${subject} response is unreachable; operation result is unknown`); }
   let body: unknown;
   try { body = await response.json(); }
-  catch { return err('fetch', 'invalid_response', 'Node management response is invalid; operation result is unknown'); }
+  catch { return err('fetch', 'invalid_response', `${subject} response is invalid; operation result is unknown`); }
   const backendError = parseBackendError(body);
   if (backendError) return { ok: false, error: backendError };
   if (response.status !== status || !isObject(body) || body.ok !== true || !isNonEmptyString(body.request_id) || !accepts(body.data))
-    return err('fetch', 'invalid_response', 'Node management response is invalid; operation result is unknown');
+    return err('fetch', 'invalid_response', `${subject} response is invalid; operation result is unknown`);
   return ok(body.data);
 }
 

@@ -1,5 +1,9 @@
 # PM16 — Web Application & Operations UI
 
+## 正常 Xray 已保存 Draft JSON/YAML #2243：integrating PM14
+
+C29-F04在Save旁两个真实按钮下载当前保存Node的完整typed Draft JSON/YAML，沿原source-tagged useSystemNodes/editor key和DraftExport生命周期隔离Node/API/ABA/卸载迟返。REST exportNodeDraft第三可选格式保原第二AbortSignal与JSON默认，原response.blob/ObjectURL/anchor保存固定附件，不parse/stringify或重建Blob。两按钮共用独立pending/abort/代际，不锁编辑或Node选择、不触发父view/text/form key，完整保四未保存texts（含invalid rawpatch）及未提交Basic form。原C29-F04→C02-F01→C27-F05直接边、JSON导入/Save/Compile/Push保持。完整六材料、派前不同输入的原版本normal2与首P1/P2证明、完整R3判断/PM产品验收及唯一PR实际收口事实取 [唯一任务](../PM14/workers/draft-yaml-export.md)；JSON导入#2239已accepted，YAML导入/Core客户端配置不在本题，永久UI ownership保持。
+
 ## 已有 TLS 入站域名/证书绑定 #2204：integrating PM12
 
 [完整合同与唯一 Worker](../PM12/workers/hostname-binding.md)由 PM12-2204 集成，PM16 永久 owner 保持。正常 Certificates 明确同 Node hostname/匹配 Profile、已有合法 TLS 目标及服务端证书条目或追加，预览/Cancel/确认后原完整列表 Patch 保存；回读可继续编辑，原空 Tag/其他配置/身份 Binding/A-B 保持。正常 Clients 明确所选配置与绑定地址模式，同次服务端取 address/SNI再由原 exporter/Blob 消费；原手填缓冲、公开端口和失效链保持，页面不拿当前 Draft 标签填 applied 值。完整实施/材料/PM 独立正常路径与接受状态只取该 Task，配置保存与显式 Push/运行分开。
@@ -182,6 +186,8 @@ DD及原Node/Controller恢复面板共用System已有beginRequest/pending，直�
 Integrating PM00-2032 已交可运行 `linux/amd64` Controller Docker 镜像，永久 PM16 Web producer/SPA ownership 保持。固定 Node22/Go1.25 实际两次执行原 `web/build-production.sh`，fresh SPA内嵌到新binary、最终镜像仅Controller和CA；原脚本无需修改。PM独立正常LAN UI/API、容器原SSH外部Node/System/fixedapt、同DB-key新container/browser回读与继续控制、旧Task不重放及key/TLS失败/恢复通过。实际版本、保存加载/运行输入和Linux直接运行见[部署说明](../PM00/CONTROLLER_DEPLOYMENT.md)，独立证明与LAN/publish/public/TLS信任边界见[唯一任务](../PM00/workers/controller-docker-deployment.md)。
 
 ## 真实 Task 进展、持久日志与 System 内核操作
+
+System 的自存快捷库使用当前 ApiClient，从中心读回完整名称和命令。管理员可独立于 Node 管理库，在有效 Node 上显式载入后继续编辑。即使载入同值也使原 review 失效，只有原确认调用 `runCustomCommand`。独立 Maple 亲验覆盖 Save/Update、同库新浏览器回读、Cancel 零提交、原 Task/真实认证 SSH 一次执行和同库回看。C25-F10 参数化受控模板仍未交。 [#2235 合同与亲验](../PM13/workers/command-presets.md#pm-独立亲验结果)
 
 正常 `/tasks` 保持最近20条列表，打开精确Task ID后读取九字段当前记录并订阅同库持久日志；支持保存URL、显式重连/分页回放和同DB/key新Controller、新browser回看。runner/node.push写安全system记录，当前node.apt.update/node.kernel.install/node.kernel.default/node.reboot/node.system.upgrade/node.custom.command/node.network.tuning/node.provider.cleanup分别提供固定索引刷新、准确包安装、标准GRUB默认、一次标准重启、明确模式系统包升级、单次用户命令、有限网络调优与明确服务stop/包remove的真实双流/安全system；阶段/原始进度来自Task，不从payload推造历史。读失败保最后已知状态，关闭详情不取消后台；旧无日志如实为空，旧queued/running按原域failed/unknown分类、不自动重放。[#2041](../PM13/workers/custom-command.md)command合法UTF8/普通URI/长行/无末尾换行原文增量保全，非法byte可见表示；真实exit与output_complete分开，unknown不自动retry。原每批256/连接1024/Tasks每页1024支持显式Next/Read from start/重连，已持久全部记录可分页回看；其它领域输出、旧rich Task/history、Retry/Cancel/artifacts仍未接。
 
@@ -623,7 +629,7 @@ Deployments 的独立真实区域已消费持久 Node 选择、POST `{}` 的 que
 
 Node添加/SSH/确认/Bootstrap网页链已实现，最终生产浏览器与独占VM验收由 [PM02任务](../PM02/workers/node-onboarding.md)记录：真实安全凭据→持久Node→显式fresh SSH→变化/legacy候选确认→再测试→精确安装→手动exact Task。202只接受，managed不推断业务应用；已有 Node/凭据维护的独立正常保存与安全控件回读分别见 [#2001](workers/node-edit.md#pm-独立验收与交付)和 [#2005](workers/credential-edit.md#pm-独立验收与交付)，不扩大旧安装证明。
 
-未完成的产品目标仍保留：全范围 Nodes 复制（#1995有界克隆已交）； #2011最近完整观察详情、#2056独立管理readiness/逐入口检查和#2061每Node最近system/Xray资源已接通，#2063补同份traffic观察与中心当前A纯读；Node/三scope/system/Xray时间范围由#2065/#2067/#2069已交，中央B单Client正入账范围由[#2071](../PM10/workers/client-b-history.md)独立接入，[#2073](workers/client-b-overview.md)复用同页事件提供全体/Client/来源Node总览，范围/固定上界和已加载小计保持；人数及其它全量计量、当前全局执行仍后继；System其它运维写操作/模板与独立Node IPC（#2044有限三键网络调优、#2046明确服务stop/包remove已接通，亲验及限制各取唯一task）；旧rich Task/history与其他远端stdout/stderr（#2018已交正常TaskRecord事件及安全system日志，#2020/#2022/#2024/#2026/#2035/#2041/#2044/#2046已接固定apt索引刷新/准确内核包安装/标准GRUB默认/一次重启/明确模式包升级/单次用户命令/有限网络调优/明确服务stop与包remove的双流及真实回读、新boot-SystemInfo、包对照、命令退出、网络调优运行/自有file输入及清理before/after_stop/after的真实completed/applied/partial/unknown）；完整协议表单、Binding partial/独立解绑与流量目标、直接历史部署。各子集交付不等于这些目标完成，也不授权删除目标。#1793 的验收覆盖真实 Push/精确 Task consumer 的成功/unknown 两条链；#1797 覆盖真实 Draft 工作区及数据持久化。两者均未重开整个Apply/恢复矩阵；#1801另验证本次真实身份/完整关联入口、独立双Node持久化和已有Compiler消费。各片均不证明Bootstrap、Agent周期、Profile provider或持续限制/资格同步。
+未完成的产品目标仍保留：全范围 Nodes 复制（#1995有界克隆已交）； #2011最近完整观察详情、#2056独立管理readiness/逐入口检查和#2061每Node最近system/Xray资源已接通，#2063补同份traffic观察与中心当前A纯读；Node/三scope/system/Xray时间范围由#2065/#2067/#2069已交，中央B单Client正入账范围由[#2071](../PM10/workers/client-b-history.md)独立接入，[#2073](workers/client-b-overview.md)复用同页事件提供全体/Client/来源Node总览，范围/固定上界和已加载小计保持；人数及其它全量计量、当前全局执行仍后继；System 其它运维写操作、C25-F10 参数化受控模板与独立 Node IPC（#2044有限三键网络调优、#2046明确服务stop/包remove已接通，亲验及限制各取唯一task）；旧rich Task/history与其他远端stdout/stderr（#2018已交正常TaskRecord事件及安全system日志，#2020/#2022/#2024/#2026/#2035/#2041/#2044/#2046已接固定apt索引刷新/准确内核包安装/标准GRUB默认/一次重启/明确模式包升级/单次用户命令/有限网络调优/明确服务stop与包remove的双流及真实回读、新boot-SystemInfo、包对照、命令退出、网络调优运行/自有file输入及清理before/after_stop/after的真实completed/applied/partial/unknown）；完整协议表单、Binding partial/独立解绑与流量目标、直接历史部署。各子集交付不等于这些目标完成，也不授权删除目标。#1793 的验收覆盖真实 Push/精确 Task consumer 的成功/unknown 两条链；#1797 覆盖真实 Draft 工作区及数据持久化。两者均未重开整个Apply/恢复矩阵；#1801另验证本次真实身份/完整关联入口、独立双Node持久化和已有Compiler消费。各片均不证明Bootstrap、Agent周期、Profile provider或持续限制/资格同步。
 
 ## Dashboard 节点健康、代理检查、最近资源与计量
 

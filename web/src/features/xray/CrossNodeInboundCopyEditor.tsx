@@ -32,7 +32,7 @@ function CopyForm({ client, view, onCancel }: { client: ApiClient; view: DraftVi
   const members = view.node_clients.filter((member) => member.Binding.InboundIDs?.includes(sourceId));
   const existing = new Map(targetView?.node_clients.map((member) => [member.ClientID, member.Binding]));
   const newMembers = members.filter((member) => !existing.has(member.ClientID));
-  const source = view.draft.document.inbounds.find((inbound) => inbound.id === sourceId);
+  const source = (view.draft.document.inbounds ?? []).find((inbound) => inbound.id === sourceId);
   // These are saved wire fields, not an object/configuration dump.
   const masquerade = (source?.transport?.Hysteria as {
     Masquerade?: { Type?: string; Dir?: string; URL?: string; Content?: string; Headers?: Record<string, string> };
@@ -91,7 +91,7 @@ function CopyForm({ client, view, onCancel }: { client: ApiClient; view: DraftVi
       setSourceId(event.target.value); setChoices({}); setError(null); setSaved(null);
     }}>
       <option value="">Select a saved inbound</option>
-      {view.draft.document.inbounds.filter((inbound) => inbound.protocol === 'vless' || inbound.protocol === 'hysteria2')
+      {(view.draft.document.inbounds ?? []).filter((inbound) => inbound.protocol === 'vless' || inbound.protocol === 'hysteria2')
         .map((inbound) => <option key={inbound.id} value={inbound.id}>{inbound.id} · {inbound.tag} · {inbound.protocol}</option>)}
     </select></label>
     <label>Target Node<select aria-label="Cross-node copy target" disabled={pending || !!saved} value={targetId} onChange={(event) => { void selectTarget(event.target.value); }}>
@@ -104,7 +104,7 @@ function CopyForm({ client, view, onCancel }: { client: ApiClient; view: DraftVi
     <label>Target outbound<select aria-label="Target default outbound" disabled={!targetView || pending || !!saved} value={outbound === null ? 'unselected' : `id:${outbound}`} onChange={(event) => setOutbound(event.target.value === 'unselected' ? null : event.target.value.slice(3))}>
       <option value="unselected">Select a target outbound or no mapping</option>
       <option value="id:">No explicit mapping</option>
-      {targetView?.draft.document.outbounds.map((row) => <option key={row.id} value={`id:${row.id}`}>{row.id} · {row.tag}</option>)}
+      {(targetView?.draft.document.outbounds ?? []).map((row) => <option key={row.id} value={`id:${row.id}`}>{row.id} · {row.tag}</option>)}
     </select></label>
     <p className="muted">All saved source members, including disabled members, are copied as references to the same Global Clients. The target node-level Enabled state determines compilation for all their target inbounds.</p>
     {source && targetView ? <ul>{members.map((member) => {

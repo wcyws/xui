@@ -228,6 +228,7 @@ export function TemplatesWorkspace({ client }: { client: ApiClient }) {
     } else setError(result.error);
     setPending("");
   }
+  const targetOutbounds = target?.draft.document.outbounds ?? [];
   async function instantiate() {
     if (!view || !target) return;
     if (view.type === "node" && nodeAction === "replace" && !confirmReplace) return;
@@ -244,7 +245,7 @@ export function TemplatesWorkspace({ client }: { client: ApiClient }) {
             default_outbound_id:
               defaultId === "__none__"
                 ? ""
-                : target.draft.document.outbounds[Number(defaultId)].id,
+                : targetOutbounds[Number(defaultId)].id,
             dialer_proxy_outbound_id: dialer,
           }
         : {
@@ -565,7 +566,7 @@ export function TemplatesWorkspace({ client }: { client: ApiClient }) {
               >
                 <option value="">Select explicitly</option>
                 <option value="__none__">No explicit mapping</option>
-                {target?.draft.document.outbounds.map((row, index) => (
+                {targetOutbounds.map((row, index) => (
                   <option key={index} value={String(index)}>
                     {row.id} · {row.tag}
                   </option>
@@ -586,7 +587,7 @@ export function TemplatesWorkspace({ client }: { client: ApiClient }) {
               }}
             >
               <option value="">Select a target ID explicitly</option>
-              {target?.draft.document.outbounds.map((row, index) => (
+              {targetOutbounds.map((row, index) => (
                 <option key={index} value={row.id}>
                   {row.id} · {row.tag}
                 </option>
@@ -608,7 +609,7 @@ export function TemplatesWorkspace({ client }: { client: ApiClient }) {
               }}
             >
               <option value="">Select a target ID independently</option>
-              {target?.draft.document.outbounds.map((row, index) => (
+              {targetOutbounds.map((row, index) => (
                 <option key={index} value={row.id}>
                   {row.id} · {row.tag}
                 </option>
@@ -630,7 +631,7 @@ export function TemplatesWorkspace({ client }: { client: ApiClient }) {
               }}
             >
               <option value="">Select a target ID independently</option>
-              {target?.draft.document.outbounds.map((row, index) => (
+              {targetOutbounds.map((row, index) => (
                 <option key={index} value={row.id}>
                   {row.id} · {row.tag}
                 </option>

@@ -18,7 +18,10 @@ try {
   const { XrayPage } = await vite.ssrLoadModule('/src/pages/XrayPage.tsx');
   const { ApiProvider } = await vite.ssrLoadModule('/src/api/context.tsx');
   const { restApiClient } = await vite.ssrLoadModule('/src/api/restApiClient.ts');
-  if (process.env.XUI_CFXHTTP_ONLY === '1') {
+  if (process.env.XUI_DRAFT_EXPORT_ONLY === '1') {
+    const { runDraftExportPageTest } = await import('./DraftExport.component.test.mjs');
+    await runDraftExportPageTest(vite);
+  } else if (process.env.XUI_CFXHTTP_ONLY === '1') {
     const {runPresetPageTest}=await import('./CFXHTTPPresetEditor.component.test.mjs');
     await runPresetPageTest(vite);
   } else {

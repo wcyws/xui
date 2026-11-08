@@ -1,3 +1,5 @@
+import type { DraftExportAttachment, DraftExportFormat } from './types';
+import type { CommandPreset, CommandPresetInput, CommandPresetDelete } from './types';
 import type { CFXHTTPPreset, CFXHTTPPresetInput, HostnameBindingInput } from '../features/certificates/types';
 import type { DNSRecords, DNSUpsertInput } from './types';
 import type { CoreVersions, OfficialCoreVersions } from './types';
@@ -72,6 +74,7 @@ export interface TaskRecordObserver {
 }
 
 export interface ApiClient {
+  exportNodeDraft(nodeId: string, signal?: AbortSignal, format?: DraftExportFormat): Promise<Result<DraftExportAttachment>>;
   bindHostnameToInbound(nodeId: string, inboundId: string, input: HostnameBindingInput): Promise<Result<NodeDraft>>;
   buildCFXHTTPPreset(nodeId: string, input: CFXHTTPPresetInput, signal?: AbortSignal): Promise<Result<CFXHTTPPreset>>;
   getCoreVersions(): Promise<Result<CoreVersions>>;
@@ -164,6 +167,10 @@ export interface ApiClient {
   applyNetworkTuning(nodeId: string, preset: NetworkTuningPreset): Promise<Result<TaskRecord>>;
   prepareProviderCleanup(nodeId: string, selection: CleanupSelection, signal?: AbortSignal): Promise<Result<CleanupPlan>>;
   removeProviderBloat(nodeId: string, request: CleanupRequest): Promise<Result<TaskRecord>>;
+  listCommandPresets(): Promise<Result<CommandPreset[]>>;
+  createCommandPreset(input: CommandPresetInput): Promise<Result<CommandPreset>>;
+  updateCommandPreset(id: string, input: CommandPresetInput): Promise<Result<CommandPreset>>;
+  deleteCommandPreset(id: string): Promise<Result<CommandPresetDelete>>;
   runCustomCommand(nodeId: string, command: string): Promise<Result<TaskRecord>>;
   runSystemUpgrade(nodeId: string, mode: SystemUpgradeMode): Promise<Result<TaskRecord>>;
   runAptUpdate(nodeId: string): Promise<Result<TaskRecord>>;
@@ -178,6 +185,7 @@ export interface ApiClient {
   restoreDraft(nodeId: string, revisionId: string): Promise<Result<NodeDraft>>;
   copyOutbound(sourceNodeId: string, outboundId: string, input: CopyOutboundInput): Promise<Result<CopyOutboundResult>>;
   copyInbound(sourceNodeId: string, inboundId: string, input: CopyInboundInput): Promise<Result<CopyInboundResult>>;
+  importNodeDraft(nodeId: string, file: File, signal?: AbortSignal): Promise<Result<NodeDraft>>;
   getDraft(nodeId: string): Promise<Result<DraftView>>;
   patchDraft(nodeId: string, patch: DraftPatch): Promise<Result<NodeDraft>>;
   validateDraft(nodeId: string): Promise<Result<DraftValidation>>;

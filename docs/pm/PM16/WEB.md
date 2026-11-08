@@ -76,6 +76,10 @@ default is the same-origin `restApiClient`. The connected contracts are:
 | `rebootNode(nodeID)` / System exact Node and disconnection confirmation | Bodyless, queryless `POST /api/v1/nodes/{encodeURIComponent(nodeID)}/system/reboot` | HTTP202 original nine-field queued TaskRecord matching Node and `node.reboot`; original Tasks shows actual nullable exit, command outcome and before/after Linux boot ID plus complete SystemInfo. A different boot with complete information within the same new boot confirms rebooted/100 ([#2026](../PM13/workers/node-reboot.md)) |
 | `runSystemUpgrade(nodeID, mode)` / System explicit mode and Node/service influence confirmation | `POST /api/v1/nodes/{encodeURIComponent(nodeID)}/system/upgrade`, exactly one required nonnull string `mode` = `upgrade` or `dist-upgrade` | HTTP202 original nine-field queued Task matching Node and `node.system.upgrade`; opaque payload retains actual nullable exit, complete dpkg before/after/changes or unknown, and sourced optional kernel reboot hint ([#2035](../PM13/workers/system-upgrade.md)) |
 | `runCustomCommand(nodeID, command)` / System exact Node and complete shell text confirmation | `POST /api/v1/nodes/{encodeURIComponent(nodeID)}/commands`, exactly one required nonnull string `command` | HTTP202 original nine-field queued Task matching Node and `node.custom.command`; original Tasks retains actual stdout/stderr, exit or unknown/null, and output completeness. See [the sole command contract](../PM13/workers/custom-command.md). |
+| `listCommandPresets()` / System saved command library | `GET /api/v1/system/command-presets` | HTTP200 complete `id/name/command/created_at/updated_at` records ordered by name and ID, with `[]` for an empty library. |
+| `createCommandPreset(input)` / explicit Save | `POST /api/v1/system/command-presets` with exactly `name` and `command` strings | HTTP201 complete five-field record after commit. |
+| `updateCommandPreset(id, input)` / explicit Update | `PUT /api/v1/system/command-presets/{encodeURIComponent(id)}` with the same two fields | HTTP200 complete five-field record with the same ID and creation time. |
+| `deleteCommandPreset(id)` / exact selected record after confirmation | Bodyless `DELETE /api/v1/system/command-presets/{encodeURIComponent(id)}` | HTTP200 with `{preset_id}`. The loaded command copy and Tasks remain independent. [System library contract](../PM13/workers/command-presets.md#中心状态与-http) |
 | `runAptUpdate(nodeID)` / System explicit “刷新 apt 索引” | Bodyless, queryless `POST /api/v1/nodes/{encodeURIComponent(nodeID)}/system/apt-update` | HTTP202 exact nine-field queued TaskRecord, matching `node_id` and fixed `node.apt.update`; retain original Task link |
 | `listTaskRecords` / independent Tasks | `GET /api/v1/tasks?limit=20` | Nine-field `TaskRecord[]`; opaque kind/payload, no rich Task conversion |
 | `pushNodeConfig(nodeID)` / Deployments | `POST /api/v1/nodes/{encodeURIComponent(nodeID)}/push`, JSON `{}` only | HTTP 202 complete queued `TaskRecord`; retain `data.id` |
@@ -580,7 +584,8 @@ Save returns a real persisted version and database timestamps; manual re-read
 uses GET. Save/preview never Push, create Task/revision, update applied identity,
 or write PM04/traffic policy state. Validation displays backend `valid` and
 findings rather than treating `ok:true` as configuration success. Compile
-retains the full twelve-field backend artifact; final `json` is rendered from
+retains the full fourteen-field backend artifact, including the original
+`service_identities` and `relay_outbounds` values; final `json` is rendered from
 the backend object, with warnings/maps/trace available. Missing Profile and other
 backend errors remain errors. Editing/saving invalidates older results; the
 compile wire has no source Draft version, so the UI cannot claim an atomic
@@ -589,9 +594,27 @@ confirmed identity and cannot establish that a new edit is applied.
 
 The original snapshot/live rich Task UI and explicit mock provider remain;
 unavailable production snapshot methods do not block the Draft workspace.
-Mock/unavailable clients return structured unavailable for the four new
-methods rather than fabricate a saved Draft or compiled result. The existing
+Mock/unavailable clients return structured unavailable for the Draft methods
+and JSON import rather than fabricate a saved Draft or compiled result. The existing
 Deployments link leads to a separate explicit Push of saved data.
+
+The [Draft JSON import contract](../PM14/workers/draft-json-import.md) adds an
+explicit File confirmation for the currently selected persisted Node.
+`importNodeDraft(nodeId, file, signal)` sends the original File bytes and reads
+the complete saved response through the existing lossless Draft decoder.
+Cancel preserves the local editor and sends no import request. Success uses
+the original action/source guards and `acceptView` to replace all four editor
+texts and invalidate prepared forms; file metadata never selects the target
+or restores its version, timestamps, identity, or applied revision.
+
+Only `DraftDocument.inbounds` and `outbounds` additionally accept wire null.
+Their editor texts remain `null`. The two Copy editors, Relay source list,
+Hostname binding lookup, and Templates target selectors use empty collections
+only for read-only lookup and presentation, retaining their original explicit
+selection, required-reference, reset, and missing-reference conditions.
+They do not assign an empty list back to the Document. The existing four-group
+PATCH null rejection and original Clients guards remain; administrators restore
+lists explicitly through the original editor before Save and Compile.
 
 The [frozen task](workers/draft-workspace-ui.md) defines the exact carrier/error
 contract and minimum production browser evidence. Production verification uses
@@ -715,7 +738,7 @@ The [PM17 Diff contract and independent acceptance](../PM17/workers/draft-applie
 ## Tech debt (milestone scope)
 
 - Old rich Task/history/`watchTask` and other remote stdout/stderr remain unavailable; normal TaskRecord events/safe system logs are connected under #2018, fixed apt/kernel/default streams under #2020/#2022/#2024, explicit reboot under #2026, two-mode upgrade under [#2035](../PM13/workers/system-upgrade.md) and single-command output/exit/unknown rereads under [#2041](../PM13/workers/custom-command.md). Other domains and old rich history remain separate. Node detail and the original rich Xray snapshot client reads remain unavailable.
-- The bounded saved-source new Node Clone is connected under #1995; full Node copy/detail/CRUD and System optimization/templates and independent Node IPC remain product goals; explicit upgrade/dist-upgrade is connected within [#2035](../PM13/workers/system-upgrade.md), without changing distribution sources or claiming every package is current, and single noninteractive commands are connected within [#2041](../PM13/workers/custom-command.md); explicit Node reboot is connected and independently verified under #2026 above; exact selected kernel package installation is connected under #2022 and installed-kernel GRUB default read/confirmation/set is connected under #2024 above. Existing-Node four-field editing is connected and independently verified under #2001 above. Same-ID authentication invalidation is delivered under #2003; the bounded existing-credential editor/management state is connected and independently verified under #2005 above. Single unreferenced credential deletion is connected and independently verified under #2007 above, including the original reference/SQL failures and same-key new Controller/browser safe controls. Full CRUD remains a successor.
+- The bounded saved-source new Node Clone is connected under #1995; full Node copy/detail/CRUD and other System operations, C25-F10 parameterized command templates and independent Node IPC remain product goals; explicit upgrade/dist-upgrade is connected within [#2035](../PM13/workers/system-upgrade.md), without changing distribution sources or claiming every package is current, and single noninteractive commands are connected within [#2041](../PM13/workers/custom-command.md); explicit Node reboot is connected and independently verified under #2026 above; exact selected kernel package installation is connected under #2022 and installed-kernel GRUB default read/confirmation/set is connected under #2024 above. Existing-Node four-field editing is connected and independently verified under #2001 above. Same-ID authentication invalidation is delivered under #2003; the bounded existing-credential editor/management state is connected and independently verified under #2005 above. Single unreferenced credential deletion is connected and independently verified under #2007 above, including the original reference/SQL failures and same-key new Controller/browser safe controls. Full CRUD remains a successor.
 - Mock data is for explicit development, test, or demo injection only.
 - Minimal styling; no design system yet.
 - Most Wave 3-5 pages remain placeholders. Deployments connects saved-config Push

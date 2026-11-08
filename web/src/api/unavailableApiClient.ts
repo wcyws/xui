@@ -1,3 +1,5 @@
+import type { DraftExportAttachment, DraftExportFormat } from './types';
+import type { CommandPreset, CommandPresetInput, CommandPresetDelete } from './types';
 import type { CFXHTTPPreset, CFXHTTPPresetInput, HostnameBindingInput } from '../features/certificates/types';
 import type { DNSRecords, DNSUpsertInput } from './types';
 import type { CoreVersions, OfficialCoreVersions } from './types';
@@ -61,6 +63,7 @@ class UnavailableApiClient implements ApiClient {
   deleteRelay(_id: string): Promise<Result<RelayMutation>> { return unavailable(); }
   deployRelay(_id: string): Promise<Result<TaskRecord[]>> { return unavailable(); }
 
+  exportNodeDraft(_nodeId: string, _signal?: AbortSignal, _format?: DraftExportFormat): Promise<Result<DraftExportAttachment>> { return unavailable(); }
   backupController(_signal?: AbortSignal): Promise<Result<ControllerBackup>> { return unavailable(); }
   previewControllerRestore(_file: File, _signal?: AbortSignal): Promise<Result<ControllerRestorePreview>> { return unavailable(); }
   restoreController(_file: File): Promise<Result<TaskRecord>> { return unavailable(); }
@@ -159,6 +162,11 @@ class UnavailableApiClient implements ApiClient {
   prepareProviderCleanup(_nodeId: string, _selection: CleanupSelection, _signal?: AbortSignal): Promise<Result<CleanupPlan>> { return unavailable(); }
   removeProviderBloat(_nodeId: string, _request: CleanupRequest): Promise<Result<TaskRecord>> { return unavailable(); }
 
+  listCommandPresets(): Promise<Result<CommandPreset[]>> { return unavailable(); }
+  createCommandPreset(_input: CommandPresetInput): Promise<Result<CommandPreset>> { return unavailable(); }
+  updateCommandPreset(_id: string, _input: CommandPresetInput): Promise<Result<CommandPreset>> { return unavailable(); }
+  deleteCommandPreset(_id: string): Promise<Result<CommandPresetDelete>> { return unavailable(); }
+
   runCustomCommand(_nodeId: string, _command: string): Promise<Result<TaskRecord>> {
     return unavailable();
   }
@@ -190,6 +198,8 @@ class UnavailableApiClient implements ApiClient {
  async instantiateTemplate(_id: string, _input: TemplateInstantiateInput): Promise<Result<TemplateInstantiateResult>> { return unavailable(); }
   async copyOutbound(_sourceNodeId: string, _outboundId: string, _input: CopyOutboundInput): Promise<Result<CopyOutboundResult>> { return unavailable(); }
   async copyInbound(_sourceNodeId: string, _inboundId: string, _input: CopyInboundInput): Promise<Result<CopyInboundResult>> { return unavailable(); }
+  async importNodeDraft(_nodeId: string, _file: File, _signal?: AbortSignal): Promise<Result<NodeDraft>> { return unavailable(); }
+
   async getDraft(_nodeId: string): Promise<Result<DraftView>> {
     return unavailable();
   }

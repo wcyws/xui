@@ -28,6 +28,8 @@
 | POST | `/api/v1/nodes/{id}/outbounds/{outbound_id}/copy` | C08-F07 附属HTTP，无新Function ID | C08-F07；原四required string+optional download目标ID，普通四matching/原六完整typed、三引用、原同Tx Patch保存 | PM15；[完整合同](../pm/PM15/workers/cross-node-vless-outbound-copy.md) |
 | POST | `/api/v1/nodes/{id}/clone` | C02-F16 | C08-F05 | PM15 |
 | GET | `/api/v1/nodes/{id}/draft` | C02-F17 | C10-F01 | PM17；PM00 #1296 已接入真实 Controller/Services/BuildRouter |
+| GET | `/api/v1/nodes/{id}/draft/export` | C02-F01 附属 NewDraftExportHandler；可选 format=json/yaml，成功原附件 bytes，失败 C02-F03 envelope | C27-F05：同库 WithTx→C01-F21.GetTx 完整已保存 typed Draft→原JSON或薄YAML | integrating PM14 #2243；[精确合同](../pm/PM14/workers/draft-yaml-export.md) |
+| POST | `/api/v1/nodes/{id}/draft/import` | C02-F01 附属 NewDraftImportHandler；File 原 JSON bytes/common envelope/no-store | C27-F06：同库 WithTx/GetTx→目标当前 Version+1→原 C10-F03/SaveTx 完整替换/读回 | integrating PM14 #2239；[精确合同](../pm/PM14/workers/draft-json-import.md) |
 | PATCH | `/api/v1/nodes/{id}/draft` | C02-F18 | C10-F02 | PM17 |
 | POST | `/api/v1/nodes/{id}/draft/validate` | C02-F19 | C10-F05 | PM17 |
 | POST | `/api/v1/nodes/{id}/draft/compile` | C02-F20 | C10-F06 | PM17 |
@@ -74,6 +76,10 @@
 | POST | `/api/v1/nodes/{id}/system/kernel/install` | C02-F51；C29-F13原列表选择/显式确认 | C25-F05 | PM13；已接准确name/version/architecture → 原202 queued node.kernel.install；真实apt/dpkg及同库Task回看见[#2022](../pm/PM13/workers/kernel-install.md) |
 | POST | `/api/v1/nodes/{id}/system/reboot` | C02-F52：bodyless/queryless、精确path Node，原common/Request-ID | C25-F07：原HTTP202九字段queued Task kind=node.reboot；一次标准SSH重启，有界只读新boot/完整系统信息观察，unknown不重放 | PM13；[唯一合同与实际验收状态](../pm/PM13/workers/node-reboot.md)，不改既有default/next/prev，不新增Node IPC |
 | POST | `/api/v1/nodes/{id}/commands` | C02-F53局部strict command；C29-F13准确Node/完整命令最终确认 | C25-F11原Task/单Dispatcher/共享认证RunStream | 恰一个required非null string command，拒重复/unknown/非对象，沿原单JSON/1MiB/EOF；命令原文不trim，仅空/全空白/NUL400，缺Node404/runtime503/create500。原202匹配Node/kind node.custom.command的queued九字段Task；按SSH账号shell -c单次非交互执行，原Tasks真实双流/exit或unknown/null及output_complete持久回看，同DB-key重开不重放。完整输出/权限/确认与分页边界见[#2041唯一合同](../pm/PM13/workers/custom-command.md) |
+| GET | `/api/v1/system/command-presets` | C02-F01 附属 HTTP，C29-F13 正常 System | PM13 中心自存库 | 200 全部 `id/name/command/created_at/updated_at`，按 name、id 排序，空库 `[]`。零 Task/SSH。 |
+| POST | `/api/v1/system/command-presets` | C02-F01 附属 HTTP，C29-F13 明确保存 | PM13 同库事务写读 | 恰 `name`、`command` 两个必填非 null 字符串，经 common 单 JSON/1 MiB/EOF 及局部严格字段检查。提交后 201 完整五字段。 |
+| PUT | `/api/v1/system/command-presets/{id}` | C02-F01 附属 HTTP，C29-F13 明确更新 | PM13 同库事务写读 | 同 POST 输入，按 path ID 完整替换。提交后 200，同 id 和 created_at，返回完整记录。 |
+| DELETE | `/api/v1/system/command-presets/{id}` | C02-F01 附属 HTTP，C29-F13 确认目标 | PM13 同库精确删除 | 空请求体，200 `{preset_id}`。原 common/no-store/request_id，输入 400、缺行 404、重名 409、依赖 503、SQL 500。 [完整 CRUD 与载入边界](../pm/PM13/workers/command-presets.md#中心状态与-http) |
 | POST | `/api/v1/nodes/{id}/dd` | C02-F54 | C26-F01 | PM14 |
 | POST | `/api/v1/subscriptions/export`；附属 `/api/v1/subscriptions/export/all-clients` | C02-F55 | C24-F09；附属 C24-F07 | PM15；raw/base64/xray_json、原source/显式endpoint；native恰一连接及显式local端口→同次rows/可空URI/diagnostics/artifact；集合/ZIP已接通并由PM独立亲验原文件消费，完整合同见下节 |
 | GET | `/api/v1/tasks/{id}` | C02-F56 | C06-F10 | PM00 |
@@ -105,7 +111,7 @@
 | POST | `/api/v1/nodes/{id}/system/tuning` | C02-F01领域adapter；C29-F13明确Node/三设置影响确认 | C25-F08 | 恰一个required非null string `{"preset":"bbr-fq-tfo"}` → 原common202/no-store匹配Node-kind `node.network.tuning` queued九字段Task；fq/bbr/3真实运行回读及marked自有sysctl.d文件字节才applied，实际partial/unknown和旧授权不重放见[#2044](../pm/PM13/workers/network-tuning.md)；不保证加速、重启或所有连接/应用生效 |
 | GET | `/api/v1/nodes/{id}/system/services/remove?service={exact}&package={name:architecture}` | C02-F01领域adapter；C29-F13明确Node读侧 | C25-F09附属prepare | bodyless重复service/package query；真实服务/包前态与完整APT动作、ready/blocked/unsupported及snapshot，不创建Task或执行授权，见[#2046](#c25-f09-明确服务停止与软件包移除-2046) |
 | POST | `/api/v1/nodes/{id}/system/services/remove` | C02-F01领域adapter；C29-F13实际影响最终确认 | C25-F09 | 恰services/packages/snapshot三个required非null字段→原common202/no-store匹配Node-kind `node.provider.cleanup` queued九字段Task；stop和准确APT remove后分别保存真实观察/退出及partial/unknown，不重放；见[#2046](#c25-f09-明确服务停止与软件包移除-2046) |
-| POST | `/api/v1/nodes/{id}/command-templates/{template}/run` | C02-F01领域adapter | C25-F10 | PM13；params → Task |
+| POST | `/api/v1/nodes/{id}/command-templates/{template}/run` | 计划中的 C02-F01 领域 adapter | C25-F10 | PM13 参数化受控模板仍未交。原 `params → Task` 合同独立于 #2235 自存文本。 |
 | POST | `/api/v1/tasks/{id}/dd/resume` | C02-F01领域adapter | C26-F09 | PM14；taskID → Task |
 | POST | `/api/v1/backup/controller` | C02-F01 recovery adapter | C27-F01 | bodyless/no query → 200原tar.gz附件，完整SQLite及安全配置/manifest |
 | POST | `/api/v1/restore/controller/preview` | C02-F01 recovery adapter | C27-F02附属纯预检 | multipart恰一file/no query → 200安全源/目标/兼容/key检查摘要，零Task/live写 |
@@ -300,6 +306,22 @@ source dependency/common dialer/一层 typed `vless.download_settings.sockopt.di
 200 common data `{draft,outbound_id}`为真实目标readback。JSON语法/类型/非对象/尾随API_BAD_JSON400；原required/null/unknown、optional显式null、同Node/空tag/不支持或坏matching、三引用presence/ID-tag歧义INVALID_ARGUMENT400；缺保存Draft/源对象/映射NOT_FOUND404；保留新tag冲突CONFLICT409；unavailable503。provider code/cause/request_id保持，未知事务失败 `templates.copy_outbound_failed`→INTERNAL_ERROR500；全部失败零结果、零Copy提交，无retry/fake200。
 
 原同库一次WithTx/GetTx→C13-F01完整deep carrier（含id/level/七arms/advanced/download/opaque）→原PatchService(copyDraftTx)仅目标Outbounds末尾append→原SaveTx/readback→commit。只target document/draft_version/updated_at且版本+1，不初始化缺Draft、不写身份/Binding/A-B/Task/revision/applied/key；原GET初始化准备另列。Web取view.draft saved source、保source local/失败三参数，原目标六字段独立Save、同DB-key新PID-profile实际控件/full12 Compile及Inbound Basic显式副本ID路由。旧模板四参数pure caller未传下载覆写保原值，template独立six gate不扩。仅append、不补Freedom/自动route；canonical排序可能改变implicit default，原提示保持。完整合同、证明/生命周期与defaultFreedom集合缺口取[唯一本题](../pm/PM15/workers/cross-node-vless-outbound-copy.md)，[#1965](../pm/PM15/workers/cross-node-outbound-copy.md)仅原六历史证明；无新Core/网络/Push/applied结果。
+
+### C27-F05 已保存 Draft JSON/YAML 附属 GET（#2243，保原#2237）
+
+`GET /api/v1/nodes/{id}/draft/export` 仅精确保存 Node path ID、空body；可选唯一 `format=json` 或 `format=yaml`，无query保原JSON。未知参数/重复format/空值/坏编码/裸问号或非法path/body在provider前400；未装配503。原same-DB一次WithTx→GetTx→encoding/json完整六字段；YAML直接复用该JSON以固定yaml.v3 v3.0.1 Node转换，不先转float。完整 `node_id/draft_version/document/created_at/updated_at/last_applied_revision`、全部typed/default/inactive/nested arms、精确整数/长小数/指数、raw_patch presence/null和列表次序以原保存typed语义为准；不初始化、身份投影或Compiler。缺行404、坏存储/事务/JSON或YAML编码500，保原cause和common安全code/message/request_id，失败零附件，无空成功。
+
+200直接返回原格式bytes，无成功envelope；JSON `Content-Type: application/json; charset=utf-8` / `attachment; filename=xui-node-draft.json`，YAML `Content-Type: application/yaml` / `attachment; filename=xui-node-draft.yaml`，两者均no-store、正确Content-Length、非空X-Request-Id。C02-F03仅错误，C02-F54仍DD；原GET/105 route registry不新增。C29-F04 `exportNodeDraft(nodeId,signal?,format?)` 成功只取原response.blob；两按钮共用原pending/abort/来源代际，四未保存texts及未提交Basic form完整保持。一次真实Save→两附件HTTPbytes=file→各窗口全schema/table/row/BLOB零写→同DB-key新ControllerPID/Chromeprofile无另Save再下载的W/PM不同输入首结果及限制见 [唯一任务](../pm/PM14/workers/draft-yaml-export.md)。JSON导入已由#2239独立accepted，原POST保持；本题不包含YAML导入/Core客户端配置或整项备份恢复，首次PM正常PASS不代表正式审查/PR/merge/完整acceptance。
+
+### C27-F06 Draft JSON 附属 POST（#2239）
+
+`POST /api/v1/nodes/{id}/draft/import` 以精确 path 指定既有目标，不接 query；body 是所选 File 的原 JSON bytes，`Content-Type: application/json`，没有 multipart 或 payload envelope。原 common.DecodeJSON 保持单值、typed decoder 和 1 MiB 边界。六字段载体中仅 Document 为替换内容，源 NodeID/Version/时间/applied 不作目标写入依据；两 typed 列表 null 合法，未知非 typed 字段和既有 any/float64 限制不扩。
+
+原一次 WithTx/GetTx 读取目标当前值，将其 Version+1 和完整 source.Document 交原 C10-F03，经 importDraftTx.Save→原 SaveTx 一次 UPDATE/readback 后 commit。缺目标不初始化；保目标 NodeID/CreatedAt/LastAppliedRevision，本次 UpdatedAt 由原数据库 writer 生成。失败外层零 Draft/原 code/cause，无部分成功、重试、Compile、Push 或身份/Binding/A-B/history 写入。
+
+成功 HTTP200/no-store，原 common `{ok:true,request_id,data}` 的 data 为完整实际保存六字段 Draft。path/query 或基础 schema 非法为 INVALID_ARGUMENT400，JSON 语法/类型/空 body/超限/尾随为 API_BAD_JSON400；缺 Draft404、unavailable503，未知存储/事务错误沿原500。解码失败不调用 provider；writer error 保原 join/cause，日志不记录 File/Document/secret。
+
+正常 Xray 的 `importNodeDraft(nodeId,File,signal)` 沿 lossless Draft 解码并核目标 ID。明确 Cancel 零 POST/零 DB/local 保持；成功沿原 action/acceptView/四文本和表单代际接实际保存值。网络结果未知不自动重发，管理员原回读核实际版本。完整 typed/null、正常编辑 Save/14字段 Compile、全独立状态证明及准确未验边界取[唯一任务](../pm/PM14/workers/draft-json-import.md)，JSON 导入不宣称整项备份恢复完成。
 
 ### C02-F17 Draft GET HTTP冻结
 

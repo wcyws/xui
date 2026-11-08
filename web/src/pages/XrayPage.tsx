@@ -12,6 +12,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { parse, stringify } from 'lossless-json';
 import { useApiClient, type ApiError, type DraftView, type NodeDraft, type DraftPatch, type DraftValidation, type DraftCompilation, type DraftDiff } from '../api';
 import { RelayPanel } from '../features/relay/RelayPanel';
+import { DraftImport } from '../features/xray/DraftImport';
+import { DraftExport } from '../features/xray/DraftExport';
 import { CoreVersionPanel } from '../features/xray/CoreVersionPanel';
 import { DraftRevisionsPanel } from '../features/xray/DraftRevisionsPanel';
 import { InboundRawEditor } from '../features/xray/InboundRawEditor';
@@ -51,7 +53,7 @@ import { CFXHTTPPresetEditor } from '../features/xray/CFXHTTPPresetEditor';
 import { OutboundDirectEditor } from '../features/xray/OutboundDirectEditor';
 import { DraftDiffPanel } from '../features/xray/DraftDiffPanel';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { useNode, useNodes, useXrayConfig } from '../hooks/useApiData';
+import { useNode, useSystemNodes, useXrayConfig } from '../hooks/useApiData';
 import { useWatchTask } from '../hooks/useWatchTask';
 import { useTasks } from '../hooks/useApiData';
 import { ErrorBlock, EmptyState, Logs, PageHeader, Pill, Spinner, TaskPhases } from '../components';
@@ -66,7 +68,7 @@ const draftTexts = (draft: NodeDraft): DraftTexts => ({
 });
 
 function DraftWorkspace({ nodeId }: { nodeId: string | undefined }) {
-  const nodes = useNodes();
+  const nodes = useSystemNodes();
   const client = useApiClient();
   const navigate = useNavigate();
   const [busy, setBusy] = useState(false);
@@ -113,6 +115,7 @@ function DraftEditor({ nodeId, onBusy, coreBusy, onCorePending }: { nodeId: stri
   const [preview, setPreview] = useState<DraftCompilation | null>(null);
   const [diff, setDiff] = useState<DraftDiff | null>(null);
   const active = useRef(false);
+  const importAbort = useRef<AbortController | null>(null);
   const [saved, setSaved] = useState(false);
   const [relayBusy, setRelayBusy] = useState(false);
   const relayPending = useCallback((busy: boolean) => { setRelayBusy(busy); onBusy(busy); }, [onBusy]);
@@ -143,7 +146,7 @@ function DraftEditor({ nodeId, onBusy, coreBusy, onCorePending }: { nodeId: stri
 
   useEffect(() => {
     active.current = true;
-    return () => { active.current = false; };
+    return () => { active.current = false; importAbort.current?.abort(); };
   }, []);
 
   const baseline = view ? draftTexts(view.draft) : null;
@@ -188,6 +191,20 @@ function DraftEditor({ nodeId, onBusy, coreBusy, onCorePending }: { nodeId: stri
       setSaved(true);
     }
     else if (!result.ok) setError(result.error);
+    finish();
+  }
+  async function importDraft(file: File) {
+    if (editorDisabled || !view || importAbort.current) return;
+    begin('Importing and saving Draft');
+    importAbort.current = new AbortController();
+    const result = await client.importNodeDraft(nodeId, file, importAbort.current.signal);
+    if (!active.current) return;
+    importAbort.current = null;
+    if (result.ok) {
+      acceptView({ ...view, draft: result.value });
+      setSaved(true);
+      setFormsEditKey((key) => key + 1);
+    } else setError(result.error);
     finish();
   }
   async function restore(revisionId: string) {
@@ -237,11 +254,13 @@ function DraftEditor({ nodeId, onBusy, coreBusy, onCorePending }: { nodeId: stri
       <div className="draft-actions">
         <button type="button" disabled={editorDisabled} onClick={reload}>Reload saved Draft</button>
         <button type="button" disabled={editorDisabled || !view || Object.keys(edits.errors).length > 0} onClick={save}>Save Draft</button>
+        {view ? <DraftExport client={client} nodeId={nodeId} disabled={editorDisabled} /> : null}
         <button type="button" disabled={editorDisabled || !view} onClick={validate}>Validate saved Draft</button>
         <button type="button" disabled={editorDisabled || !view} onClick={compile}>Compile saved Draft</button>
         <button type="button" disabled={editorDisabled || !view} onClick={compare}>Compare saved Draft with last confirmed applied revision</button>
         <Link className="link-button" to="/deployments">Open explicit Push</Link>
       </div>
+      {view ? <DraftImport nodeId={nodeId} disabled={editorDisabled} hasLocalEdits={changed.length > 0} onConfirm={file => { void importDraft(file); }} /> : null}
       {view ? <RelayPanel client={client} view={view} disabled={!!pending || warpBusy || presetBusy || changed.length > 0} onBusy={relayPending} onSaved={acceptView} /> : null}
       {view ? <DraftRevisionsPanel nodeId={nodeId} disabled={editorDisabled} onRestore={restore} /> : null}
       {pending ? <Spinner label={`${pending}…`} /> : null}

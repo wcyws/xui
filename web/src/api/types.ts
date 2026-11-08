@@ -128,6 +128,21 @@ export interface NodeDetail extends NodeSummary {
   lastSeenAt?: string;
 }
 
+export interface CommandPresetInput {
+  name: string;
+  command: string;
+}
+
+export interface CommandPreset extends CommandPresetInput {
+  id: string;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface CommandPresetDelete {
+  preset_id: string;
+}
+
 /** Read-only kernel package available from a node's Debian package sources. */
 export interface KernelPackage {
   name: string;
@@ -632,8 +647,8 @@ export interface DraftCore {
 export interface DraftRawPatch { present: boolean; value: DraftJSONValue }
 export interface DraftDocument {
   schema_version: 'xui-draft/v1';
-  inbounds: DraftInbound[];
-  outbounds: DraftOutbound[];
+  inbounds: DraftInbound[] | null;
+  outbounds: DraftOutbound[] | null;
   core: DraftCore;
   raw_patch: DraftRawPatch;
 }
@@ -1259,3 +1274,7 @@ export interface ClientSync {
 }
 
 export type { DNSRecord, DNSRecords, DNSUpsertInput } from '../features/certificates/types';
+
+/** The original HTTP response Blob; consumers save it without decoding JSON. */
+export type DraftExportFormat = 'json' | 'yaml';
+export interface DraftExportAttachment { blob: Blob; filename: 'xui-node-draft.json' | 'xui-node-draft.yaml'; }

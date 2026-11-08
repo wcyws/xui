@@ -15,13 +15,16 @@ import (
 	derrors "github.com/wcyws/xui/internal/contracts/errors"
 	"github.com/wcyws/xui/internal/controller/app"
 	storecore "github.com/wcyws/xui/internal/controller/store/core"
+	certificatemigrations "github.com/wcyws/xui/migrations/controller/certificates"
 	clientmigrations "github.com/wcyws/xui/migrations/controller/clients"
 	coremigrations "github.com/wcyws/xui/migrations/controller/core"
 	credentialmigrations "github.com/wcyws/xui/migrations/controller/credentials"
 	draftmigrations "github.com/wcyws/xui/migrations/controller/drafts"
 	nodemigrations "github.com/wcyws/xui/migrations/controller/nodes"
+	relaymigrations "github.com/wcyws/xui/migrations/controller/relay"
 	snapshotmigrations "github.com/wcyws/xui/migrations/controller/snapshots"
 	taskmigrations "github.com/wcyws/xui/migrations/controller/tasks"
+	templatemigrations "github.com/wcyws/xui/migrations/controller/templates"
 	trafficmigrations "github.com/wcyws/xui/migrations/controller/traffic"
 	"modernc.org/sqlite"
 )
@@ -51,8 +54,8 @@ const (
 	wantClientQuotaName           = "create_client_quota_policies"
 	wantContributionLedgerVersion = 2012
 	wantContributionLedgerName    = "create_client_contribution_ledger"
-	wantAppliedVersion            = 3014
-	wantAppliedName               = "create_relay_links"
+	wantAppliedVersion            = 3015
+	wantAppliedName               = "create_system_command_presets"
 )
 
 func TestRunControllerMigrations_RegistersPersistedNodeDraftAndQuotaMigrations(t *testing.T) {
@@ -66,13 +69,13 @@ func TestRunControllerMigrations_RegistersPersistedNodeDraftAndQuotaMigrations(t
 		t.Fatal("RunControllerMigrations() applied no migrations, want persisted draft and node quota migrations")
 	}
 	if got := report.Applied[len(report.Applied)-1]; got != (storecore.AppliedMigration{Version: wantAppliedVersion, Name: wantAppliedName}) {
-		t.Fatalf("last applied migration = %#v, want 3014/create_relay_links", got)
+		t.Fatalf("last applied migration = %#v, want 3015/create_system_command_presets", got)
 	}
 	if report.CurrentVersion != wantAppliedVersion {
 		t.Fatalf("current migration version = %d, want %d", report.CurrentVersion, wantAppliedVersion)
 	}
 	if got := migrationMetadata(t, db); got[len(got)-1] != (storecore.AppliedMigration{Version: wantAppliedVersion, Name: wantAppliedName}) {
-		t.Fatalf("last migration metadata = %#v, want 3014/create_relay_links", got[len(got)-1])
+		t.Fatalf("last migration metadata = %#v, want 3015/create_system_command_presets", got[len(got)-1])
 	}
 	if got := countRows(t, db, "node_proxy_probes"); got != 0 {
 		t.Fatalf("node_proxy_probes rows after migration = %d, want 0", got)
@@ -144,13 +147,14 @@ func TestRunControllerMigrations_RealCallerBoundaryIsIdempotentAcrossReopen(t *t
 			{Version: 3011, Name: "create_dns_providers"},
 			{Version: 3012, Name: "create_hostnames"},
 			{Version: 3013, Name: "create_certificate_profiles"},
+			{Version: 3014, Name: "create_relay_links"},
 			{Version: wantAppliedVersion, Name: wantAppliedName},
 		},
 		CurrentVersion: wantAppliedVersion,
 	}); !reflect.DeepEqual(first, want) {
 		t.Fatalf("first migration report = %#v, want %#v", first, want)
 	}
-	if tables := controllerTables(t, db); !reflect.DeepEqual(tables, []string{"certificate_profiles", "client_contribution_history", "client_contribution_watermarks", "client_cycle_state", "client_quota_policies", "client_sync_state", "client_traffic_usage", "clients", "dns_providers", "hostnames", "node_client_bindings", "node_drafts", "node_observations", "node_proxy_probes", "node_quota_policies", "node_revisions", "node_snapshots", "node_ssh_host_keys", "node_traffic_history", "nodes", "relay_links", coremigrations.SchemaMigrationsTable, "ssh_credentials", "task_logs", "tasks", "templates"}) {
+	if tables := controllerTables(t, db); !reflect.DeepEqual(tables, []string{"certificate_profiles", "client_contribution_history", "client_contribution_watermarks", "client_cycle_state", "client_quota_policies", "client_sync_state", "client_traffic_usage", "clients", "dns_providers", "hostnames", "node_client_bindings", "node_drafts", "node_observations", "node_proxy_probes", "node_quota_policies", "node_revisions", "node_snapshots", "node_ssh_host_keys", "node_traffic_history", "nodes", "relay_links", coremigrations.SchemaMigrationsTable, "ssh_credentials", "system_command_presets", "task_logs", "tasks", "templates"}) {
 		t.Fatalf("first tables = %#v, want controller tables including node_drafts and node_revisions", tables)
 	}
 	if got := countRows(t, db, "ssh_credentials"); got != 0 {
@@ -186,6 +190,7 @@ func TestRunControllerMigrations_RealCallerBoundaryIsIdempotentAcrossReopen(t *t
 		{Version: 3011, Name: "create_dns_providers"},
 		{Version: 3012, Name: "create_hostnames"},
 		{Version: 3013, Name: "create_certificate_profiles"},
+		{Version: 3014, Name: "create_relay_links"},
 		{Version: wantAppliedVersion, Name: wantAppliedName},
 	}) {
 		t.Fatalf("first migration metadata = %#v, want all controller migration records", got)
@@ -205,7 +210,7 @@ func TestRunControllerMigrations_RealCallerBoundaryIsIdempotentAcrossReopen(t *t
 		t.Fatalf("second RunControllerMigrations() error = %v", err)
 	}
 	if len(second.Applied) != 0 || second.CurrentVersion != wantAppliedVersion {
-		t.Fatalf("second migration report = %#v, want no applied migrations/current 3014", second)
+		t.Fatalf("second migration report = %#v, want no applied migrations/current 3015", second)
 	}
 	if got := migrationMetadata(t, reopened); !reflect.DeepEqual(got, first.Applied) {
 		t.Fatalf("second migration metadata = %#v, want %#v", got, first.Applied)
@@ -258,12 +263,12 @@ func TestRunControllerMigrations_LogsSafeLifecycleForSuccess(t *testing.T) {
 		if err != nil {
 			t.Fatalf("RunControllerMigrations() error = %v", err)
 		}
-		if report.CurrentVersion != wantAppliedVersion || len(report.Applied) != 27 {
-			t.Fatalf("migration report = %#v, want twenty-seven applied/current 3014", report)
+		if report.CurrentVersion != wantAppliedVersion || len(report.Applied) != 28 {
+			t.Fatalf("migration report = %#v, want twenty-eight applied/current 3015", report)
 		}
 	})
 	assertLifecycleLog(t, output, 1, 1)
-	if !strings.Contains(output, "applied_count=27") || !strings.Contains(output, "current_version=3014") {
+	if !strings.Contains(output, "applied_count=28") || !strings.Contains(output, "current_version=3015") {
 		t.Fatalf("success log = %q, want safe report counters", output)
 	}
 	assertNoSensitiveMigrationLogData(t, output)
@@ -353,7 +358,7 @@ func TestRunControllerMigrations_RecordedNameConflictPreservesMetadata(t *testin
 			t.Fatal("conflicting metadata error = nil")
 		}
 		if report.CurrentVersion != wantAppliedVersion || len(report.Applied) != 0 {
-			t.Fatalf("conflicting metadata report = %#v, want current 3014/no applied", report)
+			t.Fatalf("conflicting metadata report = %#v, want current 3015/no applied", report)
 		}
 		assertMigrationCode(t, err, storecore.CodeMigrationConflict)
 	})
@@ -386,6 +391,7 @@ func TestRunControllerMigrations_RecordedNameConflictPreservesMetadata(t *testin
 		{Version: 3011, Name: "create_dns_providers"},
 		{Version: 3012, Name: "create_hostnames"},
 		{Version: 3013, Name: "create_certificate_profiles"},
+		{Version: 3014, Name: "create_relay_links"},
 		{Version: wantAppliedVersion, Name: wantAppliedName},
 	}) {
 		t.Fatalf("conflicting metadata was changed: %#v", got)
@@ -605,7 +611,23 @@ func TestTemplateMigrationForwardFromOriginal14PreservesOldRows(t *testing.T) {
 		t.Fatal(err)
 	}
 	forward, err := app.RunControllerMigrations(ctx, db)
-	if err != nil || len(forward.Applied) != 7 || forward.CurrentVersion != wantAppliedVersion || forward.Applied[0] != (storecore.AppliedMigration{Version: 2015, Name: "add_node_a_fixed_reset"}) || forward.Applied[2] != (storecore.AppliedMigration{Version: 3006, Name: "create_templates"}) || forward.Applied[6] != (storecore.AppliedMigration{Version: wantAppliedVersion, Name: wantAppliedName}) {
+	wantForward := []storecore.AppliedMigration{
+		{Version: 2015, Name: "add_node_a_fixed_reset"},
+		{Version: 2016, Name: "add_client_b_fixed_cycle"},
+		{Version: 2017, Name: "create_client_contribution_history"},
+		{Version: 2018, Name: "create_client_sync_state"},
+		{Version: 3006, Name: "create_templates"},
+		{Version: 3007, Name: "create_node_observations"},
+		{Version: 3008, Name: "create_task_logs"},
+		{Version: 3009, Name: "create_node_proxy_probes"},
+		{Version: 3010, Name: "create_node_traffic_history"},
+		{Version: 3011, Name: "create_dns_providers"},
+		{Version: 3012, Name: "create_hostnames"},
+		{Version: 3013, Name: "create_certificate_profiles"},
+		{Version: 3014, Name: "create_relay_links"},
+		{Version: wantAppliedVersion, Name: wantAppliedName},
+	}
+	if err != nil || forward.CurrentVersion != wantAppliedVersion || !reflect.DeepEqual(forward.Applied, wantForward) {
 		t.Fatalf("forward %#v %v", forward, err)
 	}
 	db.Close()
@@ -622,4 +644,90 @@ func TestTemplateMigrationForwardFromOriginal14PreservesOldRows(t *testing.T) {
 	if err = db.QueryRow(`SELECT hex(encrypted_secret),name,updated_at FROM ssh_credentials WHERE id='old-sentinel'`).Scan(&payload, &name, &stamp); err != nil || payload != "00FF" || name != "old-name" || stamp != "2026-01-01T00:00:00Z" {
 		t.Fatal("old row changed")
 	}
+}
+
+func TestCommandPresetsMigrationForwardFrom3014PreservesSchemaAndRows(t *testing.T) {
+	ctx := t.Context()
+	cfg := app.ControllerConfig{
+		DatabasePath:        filepath.Join(t.TempDir(), "controller.db"),
+		DatabaseBusyTimeout: time.Second,
+	}
+	open := func() *sql.DB {
+		t.Helper()
+		db, err := app.OpenControllerDB(ctx, cfg)
+		if err != nil {
+			t.Fatal(err)
+		}
+		t.Cleanup(func() { _ = db.Close() })
+		return db
+	}
+	schema := func(db *sql.DB) storecore.ControllerSchema {
+		t.Helper()
+		v, err := storecore.ReadControllerSchema(ctx, db)
+		if err != nil {
+			t.Fatal(err)
+		}
+		return v
+	}
+	db := open()
+	var oldDefinitions []storecore.Migration
+	for _, domain := range [][]storecore.Migration{
+		credentialmigrations.Definitions(), nodemigrations.Definitions(), clientmigrations.Definitions(),
+		taskmigrations.Definitions(), snapshotmigrations.Definitions(), draftmigrations.Definitions(),
+		trafficmigrations.Definitions(), templatemigrations.Definitions(), certificatemigrations.Definitions(),
+		relaymigrations.Definitions(),
+	} {
+		oldDefinitions = append(oldDefinitions, domain...)
+	}
+	old, err := storecore.NewMigrator(db, oldDefinitions).Migrate(ctx)
+	if err != nil || len(old.Applied) != 27 || old.CurrentVersion != 3014 ||
+		old.Applied[26] != (storecore.AppliedMigration{Version: 3014, Name: "create_relay_links"}) {
+		t.Fatalf("3014 source: %+v, %v", old, err)
+	}
+	if _, err := db.Exec(`INSERT INTO relay_links VALUES(?,?,?,?,?,?)`,
+		"old-relay", "old-source", "old-landing", []byte{0, 255, 10}, "old-created", "old-updated"); err != nil {
+		t.Fatal(err)
+	}
+	before := schema(db)
+	if err := db.Close(); err != nil {
+		t.Fatal(err)
+	}
+
+	db = open()
+	forward, err := app.RunControllerMigrations(ctx, db)
+	want := []storecore.AppliedMigration{{Version: 3015, Name: "create_system_command_presets"}}
+	if err != nil || forward.CurrentVersion != 3015 || !reflect.DeepEqual(forward.Applied, want) {
+		t.Fatalf("3014 → 3015: %+v, %v", forward, err)
+	}
+	after := schema(db)
+	var existingObjects []string
+	var presetObjects int
+	for _, object := range after.Objects {
+		if strings.HasPrefix(object, "table:system_command_presets:") {
+			presetObjects++
+		} else {
+			existingObjects = append(existingObjects, object)
+		}
+	}
+	if presetObjects != 1 || !reflect.DeepEqual(existingObjects, before.Objects) ||
+		!reflect.DeepEqual(after.Migrations, append(before.Migrations, want...)) {
+		t.Fatalf("schema changed beyond 3015: %+v", after)
+	}
+	if err := db.Close(); err != nil {
+		t.Fatal(err)
+	}
+
+	db = open()
+	again, err := app.RunControllerMigrations(ctx, db)
+	if err != nil || again.CurrentVersion != 3015 || len(again.Applied) != 0 || !reflect.DeepEqual(schema(db), after) {
+		t.Fatalf("3015 reopen: %+v, %v", again, err)
+	}
+	var id, source, landing, payload, created, updated string
+	if err := db.QueryRow(`SELECT id,source_node_id,landing_node_id,hex(payload),created_at,updated_at FROM relay_links`).
+		Scan(&id, &source, &landing, &payload, &created, &updated); err != nil ||
+		id != "old-relay" || source != "old-source" || landing != "old-landing" || payload != "00FF0A" ||
+		created != "old-created" || updated != "old-updated" {
+		t.Fatal("3014 relay row changed", err)
+	}
+	t.Logf("old identities=%d, appended=%+v, reapplied=%d, old relay bytes=%s", len(old.Applied), forward.Applied, len(again.Applied), payload)
 }

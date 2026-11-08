@@ -1174,8 +1174,8 @@ repositories:
   repository: 1Panel-dev/1Panel
   local_path: reference_projects/1panel-20260912
   classification: [user_requested_reference]
-  users: [REVIEWER, PM04, PM07, PM08, PM09, PM10, PM16]
-  reference_scope: ['node selection UI and config check/apply/result; system network monitoring limitations']
+  users: [REVIEWER, PM04, PM07, PM08, PM09, PM10, PM13, PM16]
+  reference_scope: ['node selection UI and config check/apply/result; system network monitoring limitations', 'named command text storage and selection for #2235']
   excluded_scope: [commercial_billing, copying_transport_topology]
   clone_when: user-requested systematic documentation review
   pinned_ref: v2.2.5
@@ -1191,6 +1191,17 @@ repositories:
     adopted_behavior: preserve current originals and recover time-point state; XUI current readable local facts and central identity-B-ledger remain authoritative as specified in PRODUCT
     actual_code_choice: existing XUI Node package/SQLite/private staging primitives are shorter; no 1Panel framework code copied
     rejected: whole-machine Docker/application recovery, global stages/retry/Cron/RestartPanel, claiming an active CopyDir is a cross-DB-ACME consistency proof
+  command_presets_2235_evidence:
+    contract: docs/pm/PM13/workers/command-presets.md
+    pinned_commit: e7ef35740ccd5ea026e091ee15168a2ba35ab923
+    compared_upstream_commit: d7783e72cb5ea6d0b5e17cb42afc4b6cff730791
+    verified_at: '2026-11-06'
+    source_files: [core/app/model/command.go, core/app/dto/command.go, core/app/repo/command.go, core/app/service/command.go, frontend/src/views/terminal/command/operate/index.vue, frontend/src/views/terminal/terminal/index.vue, frontend/src/views/terminal/terminal/terminal/index.vue]
+    adopted_behavior: named text CRUD and selection of the complete persisted text
+    actual_code_choice: reuse XUI validation, caller SQLite and original onCommand and Confirm path
+    rejected: GORM globals, groups, import, export, PTY auto-send and batch execution
+    license: GPL-3.0
+    code_copied: false
 
 - id: acme-sh
   repository: acmesh-official/acme.sh
