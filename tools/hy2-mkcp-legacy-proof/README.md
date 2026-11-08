@@ -74,7 +74,8 @@ expected output, key, runtime root or dependency directory.
 
 Before product output, independently author and seal:
 
-- input schema `xui-hy2-mkcp-legacy-proof/v1` with original helper fixture fields;
+- input schema `xui-hy2-mkcp-legacy-proof/v1` with original helper fixture fields
+  and Document `schema_version` string `xui-draft/v1`;
 - expected schema `xui-hy2-mkcp-legacy-oracle/v1`, same fixture_id, complete
   `native.saved_x`, `native.zip_x`, `native.saved_y` objects and full fourteen
   fields in each `compile.x` and `compile.y`;
@@ -131,8 +132,11 @@ W15-2232 first preflight, independent fixture seals, fixed source comparison,
 original RED/setup errors and directed GREEN live under its new
 `.local/hy2-mkcp-legacy/`. Original fixture was preserved; before consuming any
 functional output, `fixture-v2` corrected the statistics-identity expectation
-against the actual four-field ClientPatch contract. Test fixture corrections
-also preserve the original failure logs. Build/run results must be reported
+against the actual four-field ClientPatch contract. Before any normal output,
+`fixture-v3` corrected only the Document schema string; its three native and
+two full Compile expected objects are unchanged from v2. The first build's
+prepare/init type error and its entire root remain preserved. Test fixture
+corrections also preserve the original failure logs. Build/run results must be reported
 with their actual root, exact source commit, full response files, traffic
 commands/exits and cleanup; an exit zero or config-test alone is insufficient.
 

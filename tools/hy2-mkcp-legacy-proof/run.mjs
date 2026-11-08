@@ -11,6 +11,7 @@ process.umask(0o077);
 const [mode,inputPath,expectedPath,rootPath,depsPath]=process.argv.slice(2);
 assert.ok(['build','run'].includes(mode) && process.argv.length===7,'build|run INPUT EXPECTED NEW_ROOT DEPS');
 const root=resolve(rootPath),deps=resolve(depsPath),go='/usr/local/go/bin/go';
+process.env.TMPDIR=resolve(deps,'tmp');
 const {parse:losslessParse,stringify,LosslessNumber}=await import(pathToFileURL(resolve(deps,'web/node_modules/lossless-json/lib/esm/index.js')));
 const number=s=>Number.isSafeInteger(Number(s))?Number(s):new LosslessNumber(s);
 const parse=raw=>losslessParse(String(raw),undefined,number);
@@ -51,7 +52,7 @@ async function record(response,name,status=200){
 }
 async function browser(label,fn){
  const {chromium}=await import(pathToFileURL(resolve(deps,'browser/node_modules/playwright/index.mjs')));
- const ctx=await chromium.launchPersistentContext(resolve(root,'profile-'+(++browserNumber)),{executablePath:'/usr/bin/google-chrome',headless:true,acceptDownloads:true,args:['--no-sandbox']});
+ const ctx=await chromium.launchPersistentContext(resolve(root,'profile-'+(++browserNumber)),{executablePath:'/usr/bin/google-chrome',headless:true,acceptDownloads:true,env:{...buildEnv,XDG_CONFIG_HOME:resolve(root,'chrome-config'),XDG_CACHE_HOME:resolve(root,'chrome-cache')},args:['--no-sandbox','--disable-crash-reporter','--disable-breakpad']});
  const page=ctx.pages()[0];page.setDefaultTimeout(30000);
  try{return await fn(page)}catch(e){await page.screenshot({path:resolve(root,label+'-failure.png')});throw e}finally{await ctx.close()}
 }
@@ -202,6 +203,7 @@ async function build(){
   const args=['build',...(binary==='controller'?['-overlay',resolve(root,'overlay.json')]:[]),'-o',resolve(root,binary),pkg];await command(go,args,resolve(root,'build-'+binary+'.json'),{env:buildEnv});
  }
  await copyFile(resolve(deps,'xray'),resolve(root,'xray'));assert.equal(hash(await readFile(resolve(root,'xray'))),'64d46afb80adea1bf97a0d467e83f4a9ac1ebd0995891e84bca3f1a1d1affb1d');
+ await copyFile(resolve(deps,'official-core.zip'),resolve(root,'official-core.zip'));assert.equal(hash(await readFile(resolve(root,'official-core.zip'))),'8195d909f1109b8f3d99eefe401a3c451d7bf4af71f24d3815420f77e5dd2a40');
  await command(resolve(root,'xray'),['version'],resolve(root,'official-core-version.json'));
  const binaries={};for(const n of ['prepare','controller','xray'])binaries[n]={sha256:hash(await readFile(resolve(root,n))),build_info:n==='xray'?null:(await command(go,['version','-m',resolve(root,n)],resolve(root,'build-info-'+n+'.json'))).stdout};
  await command('ssh-keygen',['-q','-t','ed25519','-N','','-f',resolve(root,'local-fixture-key')],resolve(root,'fixture-key-command.json'));
