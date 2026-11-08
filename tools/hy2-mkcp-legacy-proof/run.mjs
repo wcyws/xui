@@ -11,7 +11,10 @@ process.umask(0o077);
 const [mode,inputPath,expectedPath,rootPath,depsPath]=process.argv.slice(2);
 assert.ok(['build','run'].includes(mode) && process.argv.length===7,'build|run INPUT EXPECTED NEW_ROOT DEPS');
 const root=resolve(rootPath),deps=resolve(depsPath),go='/usr/local/go/bin/go';
-process.env.TMPDIR=resolve(deps,'tmp');
+// Chrome's Unix singleton socket cannot fit this assigned worktree's deep
+// absolute TMPDIR. This descriptor names the same caller-owned directory.
+const browserTemp=mode==='run'?await open(resolve(deps,'tmp'),'r'):null;
+process.env.TMPDIR=browserTemp?`/proc/${process.pid}/fd/${browserTemp.fd}`:resolve(deps,'tmp');
 const {parse:losslessParse,stringify,LosslessNumber}=await import(pathToFileURL(resolve(deps,'web/node_modules/lossless-json/lib/esm/index.js')));
 const number=s=>Number.isSafeInteger(Number(s))?Number(s):new LosslessNumber(s);
 const parse=raw=>losslessParse(String(raw),undefined,number);
@@ -52,7 +55,7 @@ async function record(response,name,status=200){
 }
 async function browser(label,fn){
  const {chromium}=await import(pathToFileURL(resolve(deps,'browser/node_modules/playwright/index.mjs')));
- const ctx=await chromium.launchPersistentContext(resolve(root,'profile-'+(++browserNumber)),{executablePath:'/usr/bin/google-chrome',headless:true,acceptDownloads:true,env:{...buildEnv,XDG_CONFIG_HOME:resolve(root,'chrome-config'),XDG_CACHE_HOME:resolve(root,'chrome-cache')},args:['--no-sandbox','--disable-crash-reporter','--disable-breakpad']});
+ const ctx=await chromium.launchPersistentContext(resolve(root,'profile-'+(++browserNumber)),{executablePath:'/usr/bin/google-chrome',headless:true,acceptDownloads:true,env:{...buildEnv,TMPDIR:process.env.TMPDIR,XDG_CONFIG_HOME:resolve(root,'chrome-config'),XDG_CACHE_HOME:resolve(root,'chrome-cache')},args:['--no-sandbox','--disable-crash-reporter','--disable-breakpad']});
  const page=ctx.pages()[0];page.setDefaultTimeout(30000);
  try{return await fn(page)}catch(e){await page.screenshot({path:resolve(root,label+'-failure.png')});throw e}finally{await ctx.close()}
 }
@@ -251,6 +254,7 @@ if(mode==='build'){await build();console.log('Local build sealed: '+root)}else{
  let failure;try{await run()}catch(e){failure=e;await writeFile(resolve(root,'failure.json'),stringify({at:new Date().toISOString(),message:e.message,stack:e.stack},null,2))}finally{
   for(const c of [...children].reverse())await stop(c);
   await native.cleanup();
+  await browserTemp.close();
   await writeFile(resolve(root,'controller-cleanup.json'),stringify({children:children.map(c=>({pid:c.pid,exit:c.exitCode,signal:c.signalCode})),local_material_completed:!failure,full_normal_acceptance:false},null,2));
  }
  if(failure)throw failure;console.log('Local checkpoint materials complete: '+root);

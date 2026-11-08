@@ -112,6 +112,9 @@ original tracked `tools/hy2-udp-mask-chain-proof/prepare.go`. That helper runs
 inside NEW_ROOT to satisfy the normal repositories; no SSH command, connection,
 trust confirmation or remote operation is performed. Exact source hashes,
 commit, binary build info, commands/exits and resolved literals are sealed.
+Chrome temp files use an open-directory descriptor under `/proc` naming the
+same DEPS/tmp directory, so its Unix singleton socket fits the path bound in
+deep assigned worktrees. Files still reside in the caller's own directory.
 
 Run uses the real browser FinalMask form and Save, stops/reopens Controller on
 the same DB/key, opens a new browser profile, compares the saved document and
@@ -139,6 +142,10 @@ prepare/init type error and its entire root remain preserved. Test fixture
 corrections also preserve the original failure logs. Build/run results must be reported
 with their actual root, exact source commit, full response files, traffic
 commands/exits and cleanup; an exit zero or config-test alone is insufficient.
+The first normal attempt in `build-normal` stopped before Save when Chrome's
+deep TMPDIR singleton socket exceeded its Unix path limit (SIGABRT). Its raw
+error and Controller cleanup remain preserved; the descriptor adaptation does
+not alter input or expectations. Only one corrected local attempt follows.
 
 This local material ends at a **checkpoint**, with saved_draft runtime
 `unapplied` and no applied revision. The complete normal chain still needs one
