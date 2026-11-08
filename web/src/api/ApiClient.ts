@@ -1,4 +1,4 @@
-import type { DraftExportAttachment, DraftExportFormat } from './types';
+import type { DraftExportAttachment, DraftExportFormat, DraftImportFormat } from './types';
 import type { CommandPreset, CommandPresetInput, CommandPresetDelete } from './types';
 import type { CFXHTTPPreset, CFXHTTPPresetInput, HostnameBindingInput } from '../features/certificates/types';
 import type { DNSRecords, DNSUpsertInput } from './types';
@@ -185,7 +185,7 @@ export interface ApiClient {
   restoreDraft(nodeId: string, revisionId: string): Promise<Result<NodeDraft>>;
   copyOutbound(sourceNodeId: string, outboundId: string, input: CopyOutboundInput): Promise<Result<CopyOutboundResult>>;
   copyInbound(sourceNodeId: string, inboundId: string, input: CopyInboundInput): Promise<Result<CopyInboundResult>>;
-  importNodeDraft(nodeId: string, file: File, signal?: AbortSignal): Promise<Result<NodeDraft>>;
+  importNodeDraft(nodeId: string, file: File, signal?: AbortSignal, format?: DraftImportFormat): Promise<Result<NodeDraft>>;
   getDraft(nodeId: string): Promise<Result<DraftView>>;
   patchDraft(nodeId: string, patch: DraftPatch): Promise<Result<NodeDraft>>;
   validateDraft(nodeId: string): Promise<Result<DraftValidation>>;

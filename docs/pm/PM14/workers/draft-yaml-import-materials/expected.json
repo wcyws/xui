@@ -1,0 +1,2645 @@
+{
+  "documents": {
+    "initial_target": {
+      "schema_version": "xui-draft/v1",
+      "inbounds": [],
+      "outbounds": [],
+      "core": {
+        "core_type": "xray",
+        "target_version": "26.7.28",
+        "api_address": "127.0.0.1:10147"
+      },
+      "raw_patch": {
+        "present": false,
+        "value": {
+          "initial_marker": 9007199254747221
+        }
+      }
+    },
+    "initial_other": {
+      "schema_version": "xui-draft/v1",
+      "inbounds": null,
+      "outbounds": null,
+      "core": {
+        "core_type": "xray",
+        "target_version": "26.7.28",
+        "api_address": "127.0.0.1:10149"
+      },
+      "raw_patch": {
+        "present": true,
+        "value": {
+          "other_marker": 9007199254749443
+        }
+      }
+    },
+    "imported": {
+      "schema_version": "xui-draft/v1",
+      "inbounds": [
+        {
+          "id": "w14-in-beta-2247",
+          "tag": "beta-yaml-2247",
+          "protocol": "vless",
+          "listen": "127.0.0.1",
+          "port": 27142,
+          "advertised_address": "w14-in-beta-2247.example.invalid",
+          "default_outbound_id": "w14-out-beta-2247",
+          "protocol_config": {
+            "decryption": "none",
+            "flow": ""
+          },
+          "ui_only_fields": {
+            "ordinary_source": "w14-in-beta-2247"
+          },
+          "transport": {
+            "Kind": "raw",
+            "Raw": {
+              "AcceptProxyProtocol": false
+            },
+            "XHTTP": null,
+            "WS": null,
+            "GRPC": null,
+            "Hysteria": null
+          },
+          "security": {
+            "Kind": "none",
+            "TLS": null,
+            "Reality": null
+          },
+          "sockopt": {
+            "mark": 0,
+            "tcpFastOpen": null,
+            "tproxy": "",
+            "acceptProxyProtocol": false,
+            "domainStrategy": "",
+            "dialerProxy": "",
+            "tcpKeepAliveInterval": 0,
+            "tcpKeepAliveIdle": 0,
+            "tcpCongestion": "",
+            "tcpWindowClamp": 0,
+            "tcpMaxSeg": 0,
+            "penetrate": false,
+            "tcpUserTimeout": 0,
+            "v6only": false,
+            "interface": "",
+            "tcpMptcp": false,
+            "customSockopt": null,
+            "addressPortStrategy": "",
+            "happyEyeballs": null,
+            "trustedXForwardedFor": null
+          },
+          "final_mask": {
+            "tcp": null,
+            "udp": null,
+            "quicParams": null
+          },
+          "xmux": {
+            "maxConcurrency": "",
+            "maxConnections": "",
+            "cMaxReuseTimes": "",
+            "hMaxRequestTimes": "",
+            "hMaxReusableSecs": "",
+            "hKeepAlivePeriod": 0
+          }
+        },
+        {
+          "id": "w14-in-alpha-2247",
+          "tag": "alpha-yaml-2247",
+          "protocol": "vless",
+          "listen": "127.0.0.1",
+          "port": 27141,
+          "advertised_address": "w14-in-alpha-2247.example.invalid",
+          "default_outbound_id": "w14-out-alpha-2247",
+          "protocol_config": {
+            "decryption": "none",
+            "flow": ""
+          },
+          "ui_only_fields": {
+            "ordinary_source": "w14-in-alpha-2247"
+          },
+          "transport": {
+            "Kind": "raw",
+            "Raw": {
+              "AcceptProxyProtocol": false
+            },
+            "XHTTP": null,
+            "WS": null,
+            "GRPC": null,
+            "Hysteria": null
+          },
+          "security": {
+            "Kind": "none",
+            "TLS": null,
+            "Reality": null
+          },
+          "sockopt": {
+            "mark": 0,
+            "tcpFastOpen": null,
+            "tproxy": "",
+            "acceptProxyProtocol": false,
+            "domainStrategy": "",
+            "dialerProxy": "",
+            "tcpKeepAliveInterval": 0,
+            "tcpKeepAliveIdle": 0,
+            "tcpCongestion": "",
+            "tcpWindowClamp": 0,
+            "tcpMaxSeg": 0,
+            "penetrate": false,
+            "tcpUserTimeout": 0,
+            "v6only": false,
+            "interface": "",
+            "tcpMptcp": false,
+            "customSockopt": null,
+            "addressPortStrategy": "",
+            "happyEyeballs": null,
+            "trustedXForwardedFor": null
+          },
+          "final_mask": {
+            "tcp": null,
+            "udp": null,
+            "quicParams": null
+          },
+          "xmux": {
+            "maxConcurrency": "",
+            "maxConnections": "",
+            "cMaxReuseTimes": "",
+            "hMaxRequestTimes": "",
+            "hMaxReusableSecs": "",
+            "hKeepAlivePeriod": 0
+          }
+        }
+      ],
+      "outbounds": [
+        {
+          "id": "w14-out-beta-2247",
+          "tag": "beta-direct-2247",
+          "protocol": "freedom",
+          "ui_only_fields": {
+            "ordinary_source": "w14-out-beta-2247"
+          },
+          "sockopt": {
+            "mark": 212,
+            "tcpFastOpen": false,
+            "tproxy": "",
+            "acceptProxyProtocol": false,
+            "domainStrategy": "UseIPv6",
+            "dialerProxy": "",
+            "tcpKeepAliveInterval": 12,
+            "tcpKeepAliveIdle": 39,
+            "tcpCongestion": "cubic",
+            "tcpWindowClamp": 65536,
+            "tcpMaxSeg": 1400,
+            "penetrate": false,
+            "tcpUserTimeout": 1200,
+            "v6only": false,
+            "interface": "lo",
+            "tcpMptcp": false,
+            "customSockopt": [
+              {
+                "system": "linux",
+                "network": "tcp",
+                "level": "SOL_SOCKET",
+                "opt": "SO_KEEPALIVE",
+                "value": "1",
+                "type": "int"
+              }
+            ],
+            "addressPortStrategy": "none",
+            "happyEyeballs": {
+              "prioritizeIPv6": true,
+              "tryDelayMs": 43,
+              "interleave": 0,
+              "maxConcurrentTry": 0
+            },
+            "trustedXForwardedFor": [
+              "127.0.0.1"
+            ]
+          },
+          "xmux": {
+            "maxConcurrency": "",
+            "maxConnections": "",
+            "cMaxReuseTimes": "",
+            "hMaxRequestTimes": "",
+            "hMaxReusableSecs": "",
+            "hKeepAlivePeriod": 0
+          },
+          "mux": {
+            "enabled": false,
+            "concurrency": 0,
+            "xudpConcurrency": 0,
+            "xudpProxyUDP443": ""
+          },
+          "freedom": {
+            "domain_strategy": "UseIPv6",
+            "user_level": 9
+          },
+          "vless": {
+            "address": "",
+            "port": 0,
+            "service_uuid": "",
+            "encryption": "",
+            "transport": {
+              "Kind": "",
+              "Raw": null,
+              "XHTTP": null,
+              "WS": null,
+              "GRPC": null,
+              "Hysteria": null
+            },
+            "security": {
+              "Kind": "",
+              "TLS": null,
+              "Reality": null
+            },
+            "final_mask": {
+              "tcp": null,
+              "udp": null,
+              "quicParams": null
+            }
+          },
+          "hysteria2": {
+            "version": 0,
+            "address": "",
+            "port": 0,
+            "transport": {
+              "Kind": "",
+              "Raw": null,
+              "XHTTP": null,
+              "WS": null,
+              "GRPC": null,
+              "Hysteria": null
+            },
+            "security": {
+              "Kind": "",
+              "TLS": null,
+              "Reality": null
+            },
+            "final_mask": {
+              "tcp": null,
+              "udp": null,
+              "quicParams": null
+            }
+          },
+          "wireguard": {
+            "private_key": "",
+            "addresses": null,
+            "peers": null
+          },
+          "socks": {
+            "address": "",
+            "port": 0,
+            "user_level": 0
+          },
+          "http": {
+            "address": "",
+            "port": 0,
+            "user_level": 0
+          },
+          "blackhole": {
+            "response": {
+              "type": ""
+            }
+          }
+        },
+        {
+          "id": "w14-out-alpha-2247",
+          "tag": "alpha-direct-2247",
+          "protocol": "freedom",
+          "ui_only_fields": {
+            "ordinary_source": "w14-out-alpha-2247"
+          },
+          "sockopt": {
+            "mark": 211,
+            "tcpFastOpen": true,
+            "tproxy": "",
+            "acceptProxyProtocol": false,
+            "domainStrategy": "UseIPv4",
+            "dialerProxy": "",
+            "tcpKeepAliveInterval": 12,
+            "tcpKeepAliveIdle": 39,
+            "tcpCongestion": "cubic",
+            "tcpWindowClamp": 65536,
+            "tcpMaxSeg": 1400,
+            "penetrate": false,
+            "tcpUserTimeout": 1200,
+            "v6only": false,
+            "interface": "lo",
+            "tcpMptcp": false,
+            "customSockopt": [
+              {
+                "system": "linux",
+                "network": "tcp",
+                "level": "SOL_SOCKET",
+                "opt": "SO_KEEPALIVE",
+                "value": "1",
+                "type": "int"
+              }
+            ],
+            "addressPortStrategy": "none",
+            "happyEyeballs": {
+              "prioritizeIPv6": false,
+              "tryDelayMs": 37,
+              "interleave": 0,
+              "maxConcurrentTry": 0
+            },
+            "trustedXForwardedFor": [
+              "127.0.0.1"
+            ]
+          },
+          "xmux": {
+            "maxConcurrency": "",
+            "maxConnections": "",
+            "cMaxReuseTimes": "",
+            "hMaxRequestTimes": "",
+            "hMaxReusableSecs": "",
+            "hKeepAlivePeriod": 0
+          },
+          "mux": {
+            "enabled": false,
+            "concurrency": 0,
+            "xudpConcurrency": 0,
+            "xudpProxyUDP443": ""
+          },
+          "freedom": {
+            "domain_strategy": "UseIPv4",
+            "user_level": 7
+          },
+          "vless": {
+            "address": "",
+            "port": 0,
+            "service_uuid": "",
+            "encryption": "",
+            "transport": {
+              "Kind": "",
+              "Raw": null,
+              "XHTTP": null,
+              "WS": null,
+              "GRPC": null,
+              "Hysteria": null
+            },
+            "security": {
+              "Kind": "",
+              "TLS": null,
+              "Reality": null
+            },
+            "final_mask": {
+              "tcp": null,
+              "udp": null,
+              "quicParams": null
+            }
+          },
+          "hysteria2": {
+            "version": 0,
+            "address": "",
+            "port": 0,
+            "transport": {
+              "Kind": "",
+              "Raw": null,
+              "XHTTP": null,
+              "WS": null,
+              "GRPC": null,
+              "Hysteria": null
+            },
+            "security": {
+              "Kind": "",
+              "TLS": null,
+              "Reality": null
+            },
+            "final_mask": {
+              "tcp": null,
+              "udp": null,
+              "quicParams": null
+            }
+          },
+          "wireguard": {
+            "private_key": "",
+            "addresses": null,
+            "peers": null
+          },
+          "socks": {
+            "address": "",
+            "port": 0,
+            "user_level": 0
+          },
+          "http": {
+            "address": "",
+            "port": 0,
+            "user_level": 0
+          },
+          "blackhole": {
+            "response": {
+              "type": ""
+            }
+          }
+        }
+      ],
+      "core": {
+        "core_type": "xray",
+        "target_version": "26.7.28",
+        "api_address": "127.0.0.1:10147"
+      },
+      "raw_patch": {
+        "present": false,
+        "value": {
+          "long_integer": 7777777777777777777777777777777777777777777777777777,
+          "fraction": 0.314159265358979323846264338327950288419716939937510,
+          "tiny": 1e-4000,
+          "huge": 1e4000,
+          "authored_fraction": 6.700,
+          "quoted_number": "9007199254748229",
+          "quoted_bool": "true",
+          "quoted_null": "null",
+          "quoted_date": "2024-09-17",
+          "text": "W14 普通 literal🌿\nsecond line",
+          "empty_object": {},
+          "empty_array": []
+        }
+      }
+    },
+    "edited": {
+      "schema_version": "xui-draft/v1",
+      "inbounds": [
+        {
+          "id": "w14-in-beta-2247",
+          "tag": "beta-yaml-2247",
+          "protocol": "vless",
+          "listen": "127.0.0.1",
+          "port": 27142,
+          "advertised_address": "w14-in-beta-2247.example.invalid",
+          "default_outbound_id": "w14-out-beta-2247",
+          "protocol_config": {
+            "decryption": "none",
+            "flow": ""
+          },
+          "ui_only_fields": {
+            "ordinary_source": "w14-in-beta-2247"
+          },
+          "transport": {
+            "Kind": "raw",
+            "Raw": {
+              "AcceptProxyProtocol": false
+            },
+            "XHTTP": null,
+            "WS": null,
+            "GRPC": null,
+            "Hysteria": null
+          },
+          "security": {
+            "Kind": "none",
+            "TLS": null,
+            "Reality": null
+          },
+          "sockopt": {
+            "mark": 0,
+            "tcpFastOpen": null,
+            "tproxy": "",
+            "acceptProxyProtocol": false,
+            "domainStrategy": "",
+            "dialerProxy": "",
+            "tcpKeepAliveInterval": 0,
+            "tcpKeepAliveIdle": 0,
+            "tcpCongestion": "",
+            "tcpWindowClamp": 0,
+            "tcpMaxSeg": 0,
+            "penetrate": false,
+            "tcpUserTimeout": 0,
+            "v6only": false,
+            "interface": "",
+            "tcpMptcp": false,
+            "customSockopt": null,
+            "addressPortStrategy": "",
+            "happyEyeballs": null,
+            "trustedXForwardedFor": null
+          },
+          "final_mask": {
+            "tcp": null,
+            "udp": null,
+            "quicParams": null
+          },
+          "xmux": {
+            "maxConcurrency": "",
+            "maxConnections": "",
+            "cMaxReuseTimes": "",
+            "hMaxRequestTimes": "",
+            "hMaxReusableSecs": "",
+            "hKeepAlivePeriod": 0
+          }
+        },
+        {
+          "id": "w14-in-alpha-2247",
+          "tag": "alpha-yaml-edited-2247",
+          "protocol": "vless",
+          "listen": "127.0.0.1",
+          "port": 27141,
+          "advertised_address": "w14-in-alpha-2247.example.invalid",
+          "default_outbound_id": "w14-out-alpha-2247",
+          "protocol_config": {
+            "decryption": "none",
+            "flow": ""
+          },
+          "ui_only_fields": {
+            "ordinary_source": "w14-in-alpha-2247"
+          },
+          "transport": {
+            "Kind": "raw",
+            "Raw": {
+              "AcceptProxyProtocol": false
+            },
+            "XHTTP": null,
+            "WS": null,
+            "GRPC": null,
+            "Hysteria": null
+          },
+          "security": {
+            "Kind": "none",
+            "TLS": null,
+            "Reality": null
+          },
+          "sockopt": {
+            "mark": 0,
+            "tcpFastOpen": null,
+            "tproxy": "",
+            "acceptProxyProtocol": false,
+            "domainStrategy": "",
+            "dialerProxy": "",
+            "tcpKeepAliveInterval": 0,
+            "tcpKeepAliveIdle": 0,
+            "tcpCongestion": "",
+            "tcpWindowClamp": 0,
+            "tcpMaxSeg": 0,
+            "penetrate": false,
+            "tcpUserTimeout": 0,
+            "v6only": false,
+            "interface": "",
+            "tcpMptcp": false,
+            "customSockopt": null,
+            "addressPortStrategy": "",
+            "happyEyeballs": null,
+            "trustedXForwardedFor": null
+          },
+          "final_mask": {
+            "tcp": null,
+            "udp": null,
+            "quicParams": null
+          },
+          "xmux": {
+            "maxConcurrency": "",
+            "maxConnections": "",
+            "cMaxReuseTimes": "",
+            "hMaxRequestTimes": "",
+            "hMaxReusableSecs": "",
+            "hKeepAlivePeriod": 0
+          }
+        }
+      ],
+      "outbounds": [
+        {
+          "id": "w14-out-beta-2247",
+          "tag": "beta-direct-2247",
+          "protocol": "freedom",
+          "ui_only_fields": {
+            "ordinary_source": "w14-out-beta-2247"
+          },
+          "sockopt": {
+            "mark": 212,
+            "tcpFastOpen": false,
+            "tproxy": "",
+            "acceptProxyProtocol": false,
+            "domainStrategy": "UseIPv6",
+            "dialerProxy": "",
+            "tcpKeepAliveInterval": 12,
+            "tcpKeepAliveIdle": 39,
+            "tcpCongestion": "cubic",
+            "tcpWindowClamp": 65536,
+            "tcpMaxSeg": 1400,
+            "penetrate": false,
+            "tcpUserTimeout": 1200,
+            "v6only": false,
+            "interface": "lo",
+            "tcpMptcp": false,
+            "customSockopt": [
+              {
+                "system": "linux",
+                "network": "tcp",
+                "level": "SOL_SOCKET",
+                "opt": "SO_KEEPALIVE",
+                "value": "1",
+                "type": "int"
+              }
+            ],
+            "addressPortStrategy": "none",
+            "happyEyeballs": {
+              "prioritizeIPv6": true,
+              "tryDelayMs": 43,
+              "interleave": 0,
+              "maxConcurrentTry": 0
+            },
+            "trustedXForwardedFor": [
+              "127.0.0.1"
+            ]
+          },
+          "xmux": {
+            "maxConcurrency": "",
+            "maxConnections": "",
+            "cMaxReuseTimes": "",
+            "hMaxRequestTimes": "",
+            "hMaxReusableSecs": "",
+            "hKeepAlivePeriod": 0
+          },
+          "mux": {
+            "enabled": false,
+            "concurrency": 0,
+            "xudpConcurrency": 0,
+            "xudpProxyUDP443": ""
+          },
+          "freedom": {
+            "domain_strategy": "UseIPv6",
+            "user_level": 9
+          },
+          "vless": {
+            "address": "",
+            "port": 0,
+            "service_uuid": "",
+            "encryption": "",
+            "transport": {
+              "Kind": "",
+              "Raw": null,
+              "XHTTP": null,
+              "WS": null,
+              "GRPC": null,
+              "Hysteria": null
+            },
+            "security": {
+              "Kind": "",
+              "TLS": null,
+              "Reality": null
+            },
+            "final_mask": {
+              "tcp": null,
+              "udp": null,
+              "quicParams": null
+            }
+          },
+          "hysteria2": {
+            "version": 0,
+            "address": "",
+            "port": 0,
+            "transport": {
+              "Kind": "",
+              "Raw": null,
+              "XHTTP": null,
+              "WS": null,
+              "GRPC": null,
+              "Hysteria": null
+            },
+            "security": {
+              "Kind": "",
+              "TLS": null,
+              "Reality": null
+            },
+            "final_mask": {
+              "tcp": null,
+              "udp": null,
+              "quicParams": null
+            }
+          },
+          "wireguard": {
+            "private_key": "",
+            "addresses": null,
+            "peers": null
+          },
+          "socks": {
+            "address": "",
+            "port": 0,
+            "user_level": 0
+          },
+          "http": {
+            "address": "",
+            "port": 0,
+            "user_level": 0
+          },
+          "blackhole": {
+            "response": {
+              "type": ""
+            }
+          }
+        },
+        {
+          "id": "w14-out-alpha-2247",
+          "tag": "alpha-direct-2247",
+          "protocol": "freedom",
+          "ui_only_fields": {
+            "ordinary_source": "w14-out-alpha-2247"
+          },
+          "sockopt": {
+            "mark": 211,
+            "tcpFastOpen": true,
+            "tproxy": "",
+            "acceptProxyProtocol": false,
+            "domainStrategy": "UseIPv4",
+            "dialerProxy": "",
+            "tcpKeepAliveInterval": 12,
+            "tcpKeepAliveIdle": 39,
+            "tcpCongestion": "cubic",
+            "tcpWindowClamp": 65536,
+            "tcpMaxSeg": 1400,
+            "penetrate": false,
+            "tcpUserTimeout": 1200,
+            "v6only": false,
+            "interface": "lo",
+            "tcpMptcp": false,
+            "customSockopt": [
+              {
+                "system": "linux",
+                "network": "tcp",
+                "level": "SOL_SOCKET",
+                "opt": "SO_KEEPALIVE",
+                "value": "1",
+                "type": "int"
+              }
+            ],
+            "addressPortStrategy": "none",
+            "happyEyeballs": {
+              "prioritizeIPv6": false,
+              "tryDelayMs": 37,
+              "interleave": 0,
+              "maxConcurrentTry": 0
+            },
+            "trustedXForwardedFor": [
+              "127.0.0.1"
+            ]
+          },
+          "xmux": {
+            "maxConcurrency": "",
+            "maxConnections": "",
+            "cMaxReuseTimes": "",
+            "hMaxRequestTimes": "",
+            "hMaxReusableSecs": "",
+            "hKeepAlivePeriod": 0
+          },
+          "mux": {
+            "enabled": false,
+            "concurrency": 0,
+            "xudpConcurrency": 0,
+            "xudpProxyUDP443": ""
+          },
+          "freedom": {
+            "domain_strategy": "UseIPv4",
+            "user_level": 7
+          },
+          "vless": {
+            "address": "",
+            "port": 0,
+            "service_uuid": "",
+            "encryption": "",
+            "transport": {
+              "Kind": "",
+              "Raw": null,
+              "XHTTP": null,
+              "WS": null,
+              "GRPC": null,
+              "Hysteria": null
+            },
+            "security": {
+              "Kind": "",
+              "TLS": null,
+              "Reality": null
+            },
+            "final_mask": {
+              "tcp": null,
+              "udp": null,
+              "quicParams": null
+            }
+          },
+          "hysteria2": {
+            "version": 0,
+            "address": "",
+            "port": 0,
+            "transport": {
+              "Kind": "",
+              "Raw": null,
+              "XHTTP": null,
+              "WS": null,
+              "GRPC": null,
+              "Hysteria": null
+            },
+            "security": {
+              "Kind": "",
+              "TLS": null,
+              "Reality": null
+            },
+            "final_mask": {
+              "tcp": null,
+              "udp": null,
+              "quicParams": null
+            }
+          },
+          "wireguard": {
+            "private_key": "",
+            "addresses": null,
+            "peers": null
+          },
+          "socks": {
+            "address": "",
+            "port": 0,
+            "user_level": 0
+          },
+          "http": {
+            "address": "",
+            "port": 0,
+            "user_level": 0
+          },
+          "blackhole": {
+            "response": {
+              "type": ""
+            }
+          }
+        }
+      ],
+      "core": {
+        "core_type": "xray",
+        "target_version": "26.7.28",
+        "api_address": "127.0.0.1:10147"
+      },
+      "raw_patch": {
+        "present": false,
+        "value": {
+          "long_integer": 7777777777777777777777777777777777777777777777777777,
+          "fraction": 0.314159265358979323846264338327950288419716939937510,
+          "tiny": 1e-4000,
+          "huge": 1e4000,
+          "authored_fraction": 6.700,
+          "quoted_number": "9007199254748229",
+          "quoted_bool": "true",
+          "quoted_null": "null",
+          "quoted_date": "2024-09-17",
+          "text": "W14 普通 literal🌿\nsecond line",
+          "empty_object": {},
+          "empty_array": []
+        }
+      }
+    },
+    "nullable": {
+      "schema_version": "xui-draft/v1",
+      "inbounds": null,
+      "outbounds": null,
+      "core": {
+        "core_type": "xray",
+        "target_version": "26.7.28",
+        "api_address": "127.0.0.1:10147"
+      },
+      "raw_patch": {
+        "present": true,
+        "value": null
+      }
+    },
+    "restored": {
+      "schema_version": "xui-draft/v1",
+      "inbounds": [
+        {
+          "id": "w14-in-beta-2247",
+          "tag": "beta-yaml-2247",
+          "protocol": "vless",
+          "listen": "127.0.0.1",
+          "port": 27142,
+          "advertised_address": "w14-in-beta-2247.example.invalid",
+          "default_outbound_id": "w14-out-beta-2247",
+          "protocol_config": {
+            "decryption": "none",
+            "flow": ""
+          },
+          "ui_only_fields": {
+            "ordinary_source": "w14-in-beta-2247"
+          },
+          "transport": {
+            "Kind": "raw",
+            "Raw": {
+              "AcceptProxyProtocol": false
+            },
+            "XHTTP": null,
+            "WS": null,
+            "GRPC": null,
+            "Hysteria": null
+          },
+          "security": {
+            "Kind": "none",
+            "TLS": null,
+            "Reality": null
+          },
+          "sockopt": {
+            "mark": 0,
+            "tcpFastOpen": null,
+            "tproxy": "",
+            "acceptProxyProtocol": false,
+            "domainStrategy": "",
+            "dialerProxy": "",
+            "tcpKeepAliveInterval": 0,
+            "tcpKeepAliveIdle": 0,
+            "tcpCongestion": "",
+            "tcpWindowClamp": 0,
+            "tcpMaxSeg": 0,
+            "penetrate": false,
+            "tcpUserTimeout": 0,
+            "v6only": false,
+            "interface": "",
+            "tcpMptcp": false,
+            "customSockopt": null,
+            "addressPortStrategy": "",
+            "happyEyeballs": null,
+            "trustedXForwardedFor": null
+          },
+          "final_mask": {
+            "tcp": null,
+            "udp": null,
+            "quicParams": null
+          },
+          "xmux": {
+            "maxConcurrency": "",
+            "maxConnections": "",
+            "cMaxReuseTimes": "",
+            "hMaxRequestTimes": "",
+            "hMaxReusableSecs": "",
+            "hKeepAlivePeriod": 0
+          }
+        },
+        {
+          "id": "w14-in-alpha-2247",
+          "tag": "alpha-yaml-edited-2247",
+          "protocol": "vless",
+          "listen": "127.0.0.1",
+          "port": 27141,
+          "advertised_address": "w14-in-alpha-2247.example.invalid",
+          "default_outbound_id": "w14-out-alpha-2247",
+          "protocol_config": {
+            "decryption": "none",
+            "flow": ""
+          },
+          "ui_only_fields": {
+            "ordinary_source": "w14-in-alpha-2247"
+          },
+          "transport": {
+            "Kind": "raw",
+            "Raw": {
+              "AcceptProxyProtocol": false
+            },
+            "XHTTP": null,
+            "WS": null,
+            "GRPC": null,
+            "Hysteria": null
+          },
+          "security": {
+            "Kind": "none",
+            "TLS": null,
+            "Reality": null
+          },
+          "sockopt": {
+            "mark": 0,
+            "tcpFastOpen": null,
+            "tproxy": "",
+            "acceptProxyProtocol": false,
+            "domainStrategy": "",
+            "dialerProxy": "",
+            "tcpKeepAliveInterval": 0,
+            "tcpKeepAliveIdle": 0,
+            "tcpCongestion": "",
+            "tcpWindowClamp": 0,
+            "tcpMaxSeg": 0,
+            "penetrate": false,
+            "tcpUserTimeout": 0,
+            "v6only": false,
+            "interface": "",
+            "tcpMptcp": false,
+            "customSockopt": null,
+            "addressPortStrategy": "",
+            "happyEyeballs": null,
+            "trustedXForwardedFor": null
+          },
+          "final_mask": {
+            "tcp": null,
+            "udp": null,
+            "quicParams": null
+          },
+          "xmux": {
+            "maxConcurrency": "",
+            "maxConnections": "",
+            "cMaxReuseTimes": "",
+            "hMaxRequestTimes": "",
+            "hMaxReusableSecs": "",
+            "hKeepAlivePeriod": 0
+          }
+        }
+      ],
+      "outbounds": [
+        {
+          "id": "w14-out-beta-2247",
+          "tag": "beta-direct-2247",
+          "protocol": "freedom",
+          "ui_only_fields": {
+            "ordinary_source": "w14-out-beta-2247"
+          },
+          "sockopt": {
+            "mark": 212,
+            "tcpFastOpen": false,
+            "tproxy": "",
+            "acceptProxyProtocol": false,
+            "domainStrategy": "UseIPv6",
+            "dialerProxy": "",
+            "tcpKeepAliveInterval": 12,
+            "tcpKeepAliveIdle": 39,
+            "tcpCongestion": "cubic",
+            "tcpWindowClamp": 65536,
+            "tcpMaxSeg": 1400,
+            "penetrate": false,
+            "tcpUserTimeout": 1200,
+            "v6only": false,
+            "interface": "lo",
+            "tcpMptcp": false,
+            "customSockopt": [
+              {
+                "system": "linux",
+                "network": "tcp",
+                "level": "SOL_SOCKET",
+                "opt": "SO_KEEPALIVE",
+                "value": "1",
+                "type": "int"
+              }
+            ],
+            "addressPortStrategy": "none",
+            "happyEyeballs": {
+              "prioritizeIPv6": true,
+              "tryDelayMs": 43,
+              "interleave": 0,
+              "maxConcurrentTry": 0
+            },
+            "trustedXForwardedFor": [
+              "127.0.0.1"
+            ]
+          },
+          "xmux": {
+            "maxConcurrency": "",
+            "maxConnections": "",
+            "cMaxReuseTimes": "",
+            "hMaxRequestTimes": "",
+            "hMaxReusableSecs": "",
+            "hKeepAlivePeriod": 0
+          },
+          "mux": {
+            "enabled": false,
+            "concurrency": 0,
+            "xudpConcurrency": 0,
+            "xudpProxyUDP443": ""
+          },
+          "freedom": {
+            "domain_strategy": "UseIPv6",
+            "user_level": 9
+          },
+          "vless": {
+            "address": "",
+            "port": 0,
+            "service_uuid": "",
+            "encryption": "",
+            "transport": {
+              "Kind": "",
+              "Raw": null,
+              "XHTTP": null,
+              "WS": null,
+              "GRPC": null,
+              "Hysteria": null
+            },
+            "security": {
+              "Kind": "",
+              "TLS": null,
+              "Reality": null
+            },
+            "final_mask": {
+              "tcp": null,
+              "udp": null,
+              "quicParams": null
+            }
+          },
+          "hysteria2": {
+            "version": 0,
+            "address": "",
+            "port": 0,
+            "transport": {
+              "Kind": "",
+              "Raw": null,
+              "XHTTP": null,
+              "WS": null,
+              "GRPC": null,
+              "Hysteria": null
+            },
+            "security": {
+              "Kind": "",
+              "TLS": null,
+              "Reality": null
+            },
+            "final_mask": {
+              "tcp": null,
+              "udp": null,
+              "quicParams": null
+            }
+          },
+          "wireguard": {
+            "private_key": "",
+            "addresses": null,
+            "peers": null
+          },
+          "socks": {
+            "address": "",
+            "port": 0,
+            "user_level": 0
+          },
+          "http": {
+            "address": "",
+            "port": 0,
+            "user_level": 0
+          },
+          "blackhole": {
+            "response": {
+              "type": ""
+            }
+          }
+        },
+        {
+          "id": "w14-out-alpha-2247",
+          "tag": "alpha-direct-2247",
+          "protocol": "freedom",
+          "ui_only_fields": {
+            "ordinary_source": "w14-out-alpha-2247"
+          },
+          "sockopt": {
+            "mark": 211,
+            "tcpFastOpen": true,
+            "tproxy": "",
+            "acceptProxyProtocol": false,
+            "domainStrategy": "UseIPv4",
+            "dialerProxy": "",
+            "tcpKeepAliveInterval": 12,
+            "tcpKeepAliveIdle": 39,
+            "tcpCongestion": "cubic",
+            "tcpWindowClamp": 65536,
+            "tcpMaxSeg": 1400,
+            "penetrate": false,
+            "tcpUserTimeout": 1200,
+            "v6only": false,
+            "interface": "lo",
+            "tcpMptcp": false,
+            "customSockopt": [
+              {
+                "system": "linux",
+                "network": "tcp",
+                "level": "SOL_SOCKET",
+                "opt": "SO_KEEPALIVE",
+                "value": "1",
+                "type": "int"
+              }
+            ],
+            "addressPortStrategy": "none",
+            "happyEyeballs": {
+              "prioritizeIPv6": false,
+              "tryDelayMs": 37,
+              "interleave": 0,
+              "maxConcurrentTry": 0
+            },
+            "trustedXForwardedFor": [
+              "127.0.0.1"
+            ]
+          },
+          "xmux": {
+            "maxConcurrency": "",
+            "maxConnections": "",
+            "cMaxReuseTimes": "",
+            "hMaxRequestTimes": "",
+            "hMaxReusableSecs": "",
+            "hKeepAlivePeriod": 0
+          },
+          "mux": {
+            "enabled": false,
+            "concurrency": 0,
+            "xudpConcurrency": 0,
+            "xudpProxyUDP443": ""
+          },
+          "freedom": {
+            "domain_strategy": "UseIPv4",
+            "user_level": 7
+          },
+          "vless": {
+            "address": "",
+            "port": 0,
+            "service_uuid": "",
+            "encryption": "",
+            "transport": {
+              "Kind": "",
+              "Raw": null,
+              "XHTTP": null,
+              "WS": null,
+              "GRPC": null,
+              "Hysteria": null
+            },
+            "security": {
+              "Kind": "",
+              "TLS": null,
+              "Reality": null
+            },
+            "final_mask": {
+              "tcp": null,
+              "udp": null,
+              "quicParams": null
+            }
+          },
+          "hysteria2": {
+            "version": 0,
+            "address": "",
+            "port": 0,
+            "transport": {
+              "Kind": "",
+              "Raw": null,
+              "XHTTP": null,
+              "WS": null,
+              "GRPC": null,
+              "Hysteria": null
+            },
+            "security": {
+              "Kind": "",
+              "TLS": null,
+              "Reality": null
+            },
+            "final_mask": {
+              "tcp": null,
+              "udp": null,
+              "quicParams": null
+            }
+          },
+          "wireguard": {
+            "private_key": "",
+            "addresses": null,
+            "peers": null
+          },
+          "socks": {
+            "address": "",
+            "port": 0,
+            "user_level": 0
+          },
+          "http": {
+            "address": "",
+            "port": 0,
+            "user_level": 0
+          },
+          "blackhole": {
+            "response": {
+              "type": ""
+            }
+          }
+        }
+      ],
+      "core": {
+        "core_type": "xray",
+        "target_version": "26.7.28",
+        "api_address": "127.0.0.1:10147"
+      },
+      "raw_patch": {
+        "present": false,
+        "value": {
+          "long_integer": 7777777777777777777777777777777777777777777777777777,
+          "fraction": 0.314159265358979323846264338327950288419716939937510,
+          "tiny": 1e-4000,
+          "huge": 1e4000,
+          "authored_fraction": 6.700,
+          "quoted_number": "9007199254748229",
+          "quoted_bool": "true",
+          "quoted_null": "null",
+          "quoted_date": "2024-09-17",
+          "text": "W14 普通 literal🌿\nsecond line",
+          "empty_object": {},
+          "empty_array": []
+        }
+      }
+    }
+  },
+  "versions": {
+    "initial": 9007199254747013,
+    "after_primary_import": 9007199254747014,
+    "after_explicit_edit_save": 9007199254747015,
+    "after_nullable_import": 9007199254747016,
+    "after_restore_save": 9007199254747017
+  },
+  "metadata": {
+    "node_id": "w14-yaml-target-2247",
+    "created_at": "2020-02-13T04:15:26Z",
+    "last_applied_revision": "w14-applied-kept-2247",
+    "initial_updated_at": "2021-03-14T05:16:27Z",
+    "updated_at_rule": "Each writer UTC UpdatedAt is inside its actual operation interval; reopen/read/Compile retain the complete saved value. Source node/version/times/applied never replace target metadata."
+  },
+  "compile": {
+    "required_fields": [
+      "node_id",
+      "core_type",
+      "target_version",
+      "api_address",
+      "config",
+      "json",
+      "client_identities",
+      "service_identities",
+      "relay_outbounds",
+      "inbound_bindings",
+      "outbound_identities",
+      "warnings",
+      "validation",
+      "trace"
+    ],
+    "node_id": "w14-yaml-target-2247",
+    "core_type": "xray",
+    "target_version": "26.7.28",
+    "api_address": "127.0.0.1:10147",
+    "selected_client_id": "w14-client-alpha-2247",
+    "stat_identity": "w14.stat.alpha.2247",
+    "inbound_id": "w14-in-alpha-2247",
+    "outbound_ids": [
+      "w14-out-alpha-2247",
+      "w14-out-beta-2247"
+    ],
+    "service_identities": [],
+    "relay_outbounds": [],
+    "nullable_before_explicit_restore_error": "invalid",
+    "full_responses": {
+      "edited": {
+        "node_id": "w14-yaml-target-2247",
+        "core_type": "xray",
+        "target_version": "26.7.28",
+        "api_address": "127.0.0.1:10147",
+        "config": {
+          "api": {
+            "tag": "xui-api",
+            "services": [
+              "StatsService",
+              "HandlerService"
+            ]
+          },
+          "inbounds": [
+            {
+              "tag": "xui-api",
+              "listen": "127.0.0.1",
+              "port": 10147,
+              "protocol": "dokodemo-door",
+              "settings": {
+                "address": "127.0.0.1",
+                "network": "tcp"
+              }
+            },
+            {
+              "tag": "alpha-yaml-edited-2247",
+              "listen": "127.0.0.1",
+              "port": 27141,
+              "protocol": "vless",
+              "settings": {
+                "clients": [
+                  {
+                    "id": "f9a713ab-7441-4227-8af7-1144227700aa",
+                    "email": "w14.stat.alpha.2247"
+                  }
+                ],
+                "decryption": "none"
+              },
+              "streamSettings": {
+                "network": "tcp",
+                "security": "none",
+                "sockopt": {
+                  "mark": 0,
+                  "tcpFastOpen": null,
+                  "tproxy": "",
+                  "acceptProxyProtocol": false,
+                  "domainStrategy": "",
+                  "dialerProxy": "",
+                  "tcpKeepAliveInterval": 0,
+                  "tcpKeepAliveIdle": 0,
+                  "tcpCongestion": "",
+                  "tcpWindowClamp": 0,
+                  "tcpMaxSeg": 0,
+                  "penetrate": false,
+                  "tcpUserTimeout": 0,
+                  "v6only": false,
+                  "interface": "",
+                  "tcpMptcp": false,
+                  "customSockopt": null,
+                  "addressPortStrategy": "",
+                  "happyEyeballs": null,
+                  "trustedXForwardedFor": null
+                },
+                "finalmask": {},
+                "tcpSettings": {
+                  "acceptProxyProtocol": false
+                }
+              }
+            },
+            {
+              "tag": "beta-yaml-2247",
+              "listen": "127.0.0.1",
+              "port": 27142,
+              "protocol": "vless",
+              "settings": {
+                "clients": [
+                  {
+                    "id": "c691355d-577c-4720-b02e-1144227700bb",
+                    "email": "w14.stat.beta.2247"
+                  }
+                ],
+                "decryption": "none"
+              },
+              "streamSettings": {
+                "network": "tcp",
+                "security": "none",
+                "sockopt": {
+                  "mark": 0,
+                  "tcpFastOpen": null,
+                  "tproxy": "",
+                  "acceptProxyProtocol": false,
+                  "domainStrategy": "",
+                  "dialerProxy": "",
+                  "tcpKeepAliveInterval": 0,
+                  "tcpKeepAliveIdle": 0,
+                  "tcpCongestion": "",
+                  "tcpWindowClamp": 0,
+                  "tcpMaxSeg": 0,
+                  "penetrate": false,
+                  "tcpUserTimeout": 0,
+                  "v6only": false,
+                  "interface": "",
+                  "tcpMptcp": false,
+                  "customSockopt": null,
+                  "addressPortStrategy": "",
+                  "happyEyeballs": null,
+                  "trustedXForwardedFor": null
+                },
+                "finalmask": {},
+                "tcpSettings": {
+                  "acceptProxyProtocol": false
+                }
+              }
+            }
+          ],
+          "outbounds": [
+            {
+              "tag": "alpha-direct-2247",
+              "protocol": "freedom",
+              "settings": {
+                "domainStrategy": "UseIPv4",
+                "userLevel": 7
+              },
+              "streamSettings": {
+                "sockopt": {
+                  "mark": 211,
+                  "tcpFastOpen": true,
+                  "tproxy": "",
+                  "acceptProxyProtocol": false,
+                  "domainStrategy": "UseIPv4",
+                  "dialerProxy": "",
+                  "tcpKeepAliveInterval": 12,
+                  "tcpKeepAliveIdle": 39,
+                  "tcpCongestion": "cubic",
+                  "tcpWindowClamp": 65536,
+                  "tcpMaxSeg": 1400,
+                  "penetrate": false,
+                  "tcpUserTimeout": 1200,
+                  "v6only": false,
+                  "interface": "lo",
+                  "tcpMptcp": false,
+                  "customSockopt": [
+                    {
+                      "system": "linux",
+                      "network": "tcp",
+                      "level": "SOL_SOCKET",
+                      "opt": "SO_KEEPALIVE",
+                      "value": "1",
+                      "type": "int"
+                    }
+                  ],
+                  "addressPortStrategy": "none",
+                  "happyEyeballs": {
+                    "prioritizeIPv6": false,
+                    "tryDelayMs": 37,
+                    "interleave": 1,
+                    "maxConcurrentTry": 4
+                  },
+                  "trustedXForwardedFor": [
+                    "127.0.0.1"
+                  ]
+                }
+              },
+              "mux": {
+                "enabled": false,
+                "concurrency": 0,
+                "xudpConcurrency": 0,
+                "xudpProxyUDP443": "reject"
+              }
+            },
+            {
+              "tag": "beta-direct-2247",
+              "protocol": "freedom",
+              "settings": {
+                "domainStrategy": "UseIPv6",
+                "userLevel": 9
+              },
+              "streamSettings": {
+                "sockopt": {
+                  "mark": 212,
+                  "tcpFastOpen": false,
+                  "tproxy": "",
+                  "acceptProxyProtocol": false,
+                  "domainStrategy": "UseIPv6",
+                  "dialerProxy": "",
+                  "tcpKeepAliveInterval": 12,
+                  "tcpKeepAliveIdle": 39,
+                  "tcpCongestion": "cubic",
+                  "tcpWindowClamp": 65536,
+                  "tcpMaxSeg": 1400,
+                  "penetrate": false,
+                  "tcpUserTimeout": 1200,
+                  "v6only": false,
+                  "interface": "lo",
+                  "tcpMptcp": false,
+                  "customSockopt": [
+                    {
+                      "system": "linux",
+                      "network": "tcp",
+                      "level": "SOL_SOCKET",
+                      "opt": "SO_KEEPALIVE",
+                      "value": "1",
+                      "type": "int"
+                    }
+                  ],
+                  "addressPortStrategy": "none",
+                  "happyEyeballs": {
+                    "prioritizeIPv6": true,
+                    "tryDelayMs": 43,
+                    "interleave": 1,
+                    "maxConcurrentTry": 4
+                  },
+                  "trustedXForwardedFor": [
+                    "127.0.0.1"
+                  ]
+                }
+              },
+              "mux": {
+                "enabled": false,
+                "concurrency": 0,
+                "xudpConcurrency": 0,
+                "xudpProxyUDP443": "reject"
+              }
+            }
+          ],
+          "policy": {
+            "levels": {
+              "0": {
+                "statsUserUplink": true,
+                "statsUserDownlink": true,
+                "statsUserOnline": true
+              }
+            },
+            "system": {
+              "statsInboundUplink": true,
+              "statsInboundDownlink": true,
+              "statsOutboundUplink": true,
+              "statsOutboundDownlink": true
+            }
+          },
+          "routing": {
+            "rules": [
+              {
+                "type": "field",
+                "inboundTag": [
+                  "xui-api"
+                ],
+                "outboundTag": "xui-api"
+              },
+              {
+                "type": "field",
+                "inboundTag": [
+                  "alpha-yaml-edited-2247"
+                ],
+                "outboundTag": "alpha-direct-2247"
+              },
+              {
+                "type": "field",
+                "inboundTag": [
+                  "beta-yaml-2247"
+                ],
+                "outboundTag": "beta-direct-2247"
+              }
+            ]
+          },
+          "stats": {}
+        },
+        "json": {
+          "api": {
+            "tag": "xui-api",
+            "services": [
+              "StatsService",
+              "HandlerService"
+            ]
+          },
+          "inbounds": [
+            {
+              "tag": "xui-api",
+              "listen": "127.0.0.1",
+              "port": 10147,
+              "protocol": "dokodemo-door",
+              "settings": {
+                "address": "127.0.0.1",
+                "network": "tcp"
+              }
+            },
+            {
+              "tag": "alpha-yaml-edited-2247",
+              "listen": "127.0.0.1",
+              "port": 27141,
+              "protocol": "vless",
+              "settings": {
+                "clients": [
+                  {
+                    "id": "f9a713ab-7441-4227-8af7-1144227700aa",
+                    "email": "w14.stat.alpha.2247"
+                  }
+                ],
+                "decryption": "none"
+              },
+              "streamSettings": {
+                "network": "tcp",
+                "security": "none",
+                "sockopt": {
+                  "mark": 0,
+                  "tcpFastOpen": null,
+                  "tproxy": "",
+                  "acceptProxyProtocol": false,
+                  "domainStrategy": "",
+                  "dialerProxy": "",
+                  "tcpKeepAliveInterval": 0,
+                  "tcpKeepAliveIdle": 0,
+                  "tcpCongestion": "",
+                  "tcpWindowClamp": 0,
+                  "tcpMaxSeg": 0,
+                  "penetrate": false,
+                  "tcpUserTimeout": 0,
+                  "v6only": false,
+                  "interface": "",
+                  "tcpMptcp": false,
+                  "customSockopt": null,
+                  "addressPortStrategy": "",
+                  "happyEyeballs": null,
+                  "trustedXForwardedFor": null
+                },
+                "finalmask": {},
+                "tcpSettings": {
+                  "acceptProxyProtocol": false
+                }
+              }
+            },
+            {
+              "tag": "beta-yaml-2247",
+              "listen": "127.0.0.1",
+              "port": 27142,
+              "protocol": "vless",
+              "settings": {
+                "clients": [
+                  {
+                    "id": "c691355d-577c-4720-b02e-1144227700bb",
+                    "email": "w14.stat.beta.2247"
+                  }
+                ],
+                "decryption": "none"
+              },
+              "streamSettings": {
+                "network": "tcp",
+                "security": "none",
+                "sockopt": {
+                  "mark": 0,
+                  "tcpFastOpen": null,
+                  "tproxy": "",
+                  "acceptProxyProtocol": false,
+                  "domainStrategy": "",
+                  "dialerProxy": "",
+                  "tcpKeepAliveInterval": 0,
+                  "tcpKeepAliveIdle": 0,
+                  "tcpCongestion": "",
+                  "tcpWindowClamp": 0,
+                  "tcpMaxSeg": 0,
+                  "penetrate": false,
+                  "tcpUserTimeout": 0,
+                  "v6only": false,
+                  "interface": "",
+                  "tcpMptcp": false,
+                  "customSockopt": null,
+                  "addressPortStrategy": "",
+                  "happyEyeballs": null,
+                  "trustedXForwardedFor": null
+                },
+                "finalmask": {},
+                "tcpSettings": {
+                  "acceptProxyProtocol": false
+                }
+              }
+            }
+          ],
+          "outbounds": [
+            {
+              "tag": "alpha-direct-2247",
+              "protocol": "freedom",
+              "settings": {
+                "domainStrategy": "UseIPv4",
+                "userLevel": 7
+              },
+              "streamSettings": {
+                "sockopt": {
+                  "mark": 211,
+                  "tcpFastOpen": true,
+                  "tproxy": "",
+                  "acceptProxyProtocol": false,
+                  "domainStrategy": "UseIPv4",
+                  "dialerProxy": "",
+                  "tcpKeepAliveInterval": 12,
+                  "tcpKeepAliveIdle": 39,
+                  "tcpCongestion": "cubic",
+                  "tcpWindowClamp": 65536,
+                  "tcpMaxSeg": 1400,
+                  "penetrate": false,
+                  "tcpUserTimeout": 1200,
+                  "v6only": false,
+                  "interface": "lo",
+                  "tcpMptcp": false,
+                  "customSockopt": [
+                    {
+                      "system": "linux",
+                      "network": "tcp",
+                      "level": "SOL_SOCKET",
+                      "opt": "SO_KEEPALIVE",
+                      "value": "1",
+                      "type": "int"
+                    }
+                  ],
+                  "addressPortStrategy": "none",
+                  "happyEyeballs": {
+                    "prioritizeIPv6": false,
+                    "tryDelayMs": 37,
+                    "interleave": 1,
+                    "maxConcurrentTry": 4
+                  },
+                  "trustedXForwardedFor": [
+                    "127.0.0.1"
+                  ]
+                }
+              },
+              "mux": {
+                "enabled": false,
+                "concurrency": 0,
+                "xudpConcurrency": 0,
+                "xudpProxyUDP443": "reject"
+              }
+            },
+            {
+              "tag": "beta-direct-2247",
+              "protocol": "freedom",
+              "settings": {
+                "domainStrategy": "UseIPv6",
+                "userLevel": 9
+              },
+              "streamSettings": {
+                "sockopt": {
+                  "mark": 212,
+                  "tcpFastOpen": false,
+                  "tproxy": "",
+                  "acceptProxyProtocol": false,
+                  "domainStrategy": "UseIPv6",
+                  "dialerProxy": "",
+                  "tcpKeepAliveInterval": 12,
+                  "tcpKeepAliveIdle": 39,
+                  "tcpCongestion": "cubic",
+                  "tcpWindowClamp": 65536,
+                  "tcpMaxSeg": 1400,
+                  "penetrate": false,
+                  "tcpUserTimeout": 1200,
+                  "v6only": false,
+                  "interface": "lo",
+                  "tcpMptcp": false,
+                  "customSockopt": [
+                    {
+                      "system": "linux",
+                      "network": "tcp",
+                      "level": "SOL_SOCKET",
+                      "opt": "SO_KEEPALIVE",
+                      "value": "1",
+                      "type": "int"
+                    }
+                  ],
+                  "addressPortStrategy": "none",
+                  "happyEyeballs": {
+                    "prioritizeIPv6": true,
+                    "tryDelayMs": 43,
+                    "interleave": 1,
+                    "maxConcurrentTry": 4
+                  },
+                  "trustedXForwardedFor": [
+                    "127.0.0.1"
+                  ]
+                }
+              },
+              "mux": {
+                "enabled": false,
+                "concurrency": 0,
+                "xudpConcurrency": 0,
+                "xudpProxyUDP443": "reject"
+              }
+            }
+          ],
+          "policy": {
+            "levels": {
+              "0": {
+                "statsUserUplink": true,
+                "statsUserDownlink": true,
+                "statsUserOnline": true
+              }
+            },
+            "system": {
+              "statsInboundUplink": true,
+              "statsInboundDownlink": true,
+              "statsOutboundUplink": true,
+              "statsOutboundDownlink": true
+            }
+          },
+          "routing": {
+            "rules": [
+              {
+                "type": "field",
+                "inboundTag": [
+                  "xui-api"
+                ],
+                "outboundTag": "xui-api"
+              },
+              {
+                "type": "field",
+                "inboundTag": [
+                  "alpha-yaml-edited-2247"
+                ],
+                "outboundTag": "alpha-direct-2247"
+              },
+              {
+                "type": "field",
+                "inboundTag": [
+                  "beta-yaml-2247"
+                ],
+                "outboundTag": "beta-direct-2247"
+              }
+            ]
+          },
+          "stats": {}
+        },
+        "client_identities": [
+          {
+            "ClientID": "w14-client-alpha-2247",
+            "CoreEmail": "w14.stat.alpha.2247"
+          },
+          {
+            "ClientID": "w14-client-beta-2247",
+            "CoreEmail": "w14.stat.beta.2247"
+          }
+        ],
+        "service_identities": null,
+        "relay_outbounds": null,
+        "inbound_bindings": [
+          {
+            "ServiceIDs": null,
+            "InboundID": "w14-in-alpha-2247",
+            "Tag": "alpha-yaml-edited-2247",
+            "Protocol": "vless",
+            "ClientIDs": [
+              "w14-client-alpha-2247"
+            ]
+          },
+          {
+            "ServiceIDs": null,
+            "InboundID": "w14-in-beta-2247",
+            "Tag": "beta-yaml-2247",
+            "Protocol": "vless",
+            "ClientIDs": [
+              "w14-client-beta-2247"
+            ]
+          }
+        ],
+        "outbound_identities": [
+          {
+            "OutboundID": "w14-out-alpha-2247",
+            "Tag": "alpha-direct-2247",
+            "Protocol": "freedom"
+          },
+          {
+            "OutboundID": "w14-out-beta-2247",
+            "Tag": "beta-direct-2247",
+            "Protocol": "freedom"
+          }
+        ],
+        "warnings": null,
+        "validation": {
+          "valid": true,
+          "findings": []
+        },
+        "trace": {
+          "node": {
+            "w14-yaml-target-2247": [
+              ""
+            ]
+          },
+          "inbound": {
+            "w14-in-alpha-2247": [
+              "/inbounds/1"
+            ],
+            "w14-in-beta-2247": [
+              "/inbounds/2"
+            ]
+          },
+          "outbound": {
+            "w14-out-alpha-2247": [
+              "/outbounds/0"
+            ],
+            "w14-out-beta-2247": [
+              "/outbounds/1"
+            ]
+          },
+          "client": {
+            "w14-client-alpha-2247": [
+              "/inbounds/1/settings/clients/0"
+            ],
+            "w14-client-beta-2247": [
+              "/inbounds/2/settings/clients/0"
+            ]
+          }
+        }
+      },
+      "restored": {
+        "node_id": "w14-yaml-target-2247",
+        "core_type": "xray",
+        "target_version": "26.7.28",
+        "api_address": "127.0.0.1:10147",
+        "config": {
+          "api": {
+            "tag": "xui-api",
+            "services": [
+              "StatsService",
+              "HandlerService"
+            ]
+          },
+          "inbounds": [
+            {
+              "tag": "xui-api",
+              "listen": "127.0.0.1",
+              "port": 10147,
+              "protocol": "dokodemo-door",
+              "settings": {
+                "address": "127.0.0.1",
+                "network": "tcp"
+              }
+            },
+            {
+              "tag": "alpha-yaml-edited-2247",
+              "listen": "127.0.0.1",
+              "port": 27141,
+              "protocol": "vless",
+              "settings": {
+                "clients": [
+                  {
+                    "id": "f9a713ab-7441-4227-8af7-1144227700aa",
+                    "email": "w14.stat.alpha.2247"
+                  }
+                ],
+                "decryption": "none"
+              },
+              "streamSettings": {
+                "network": "tcp",
+                "security": "none",
+                "sockopt": {
+                  "mark": 0,
+                  "tcpFastOpen": null,
+                  "tproxy": "",
+                  "acceptProxyProtocol": false,
+                  "domainStrategy": "",
+                  "dialerProxy": "",
+                  "tcpKeepAliveInterval": 0,
+                  "tcpKeepAliveIdle": 0,
+                  "tcpCongestion": "",
+                  "tcpWindowClamp": 0,
+                  "tcpMaxSeg": 0,
+                  "penetrate": false,
+                  "tcpUserTimeout": 0,
+                  "v6only": false,
+                  "interface": "",
+                  "tcpMptcp": false,
+                  "customSockopt": null,
+                  "addressPortStrategy": "",
+                  "happyEyeballs": null,
+                  "trustedXForwardedFor": null
+                },
+                "finalmask": {},
+                "tcpSettings": {
+                  "acceptProxyProtocol": false
+                }
+              }
+            },
+            {
+              "tag": "beta-yaml-2247",
+              "listen": "127.0.0.1",
+              "port": 27142,
+              "protocol": "vless",
+              "settings": {
+                "clients": [
+                  {
+                    "id": "c691355d-577c-4720-b02e-1144227700bb",
+                    "email": "w14.stat.beta.2247"
+                  }
+                ],
+                "decryption": "none"
+              },
+              "streamSettings": {
+                "network": "tcp",
+                "security": "none",
+                "sockopt": {
+                  "mark": 0,
+                  "tcpFastOpen": null,
+                  "tproxy": "",
+                  "acceptProxyProtocol": false,
+                  "domainStrategy": "",
+                  "dialerProxy": "",
+                  "tcpKeepAliveInterval": 0,
+                  "tcpKeepAliveIdle": 0,
+                  "tcpCongestion": "",
+                  "tcpWindowClamp": 0,
+                  "tcpMaxSeg": 0,
+                  "penetrate": false,
+                  "tcpUserTimeout": 0,
+                  "v6only": false,
+                  "interface": "",
+                  "tcpMptcp": false,
+                  "customSockopt": null,
+                  "addressPortStrategy": "",
+                  "happyEyeballs": null,
+                  "trustedXForwardedFor": null
+                },
+                "finalmask": {},
+                "tcpSettings": {
+                  "acceptProxyProtocol": false
+                }
+              }
+            }
+          ],
+          "outbounds": [
+            {
+              "tag": "alpha-direct-2247",
+              "protocol": "freedom",
+              "settings": {
+                "domainStrategy": "UseIPv4",
+                "userLevel": 7
+              },
+              "streamSettings": {
+                "sockopt": {
+                  "mark": 211,
+                  "tcpFastOpen": true,
+                  "tproxy": "",
+                  "acceptProxyProtocol": false,
+                  "domainStrategy": "UseIPv4",
+                  "dialerProxy": "",
+                  "tcpKeepAliveInterval": 12,
+                  "tcpKeepAliveIdle": 39,
+                  "tcpCongestion": "cubic",
+                  "tcpWindowClamp": 65536,
+                  "tcpMaxSeg": 1400,
+                  "penetrate": false,
+                  "tcpUserTimeout": 1200,
+                  "v6only": false,
+                  "interface": "lo",
+                  "tcpMptcp": false,
+                  "customSockopt": [
+                    {
+                      "system": "linux",
+                      "network": "tcp",
+                      "level": "SOL_SOCKET",
+                      "opt": "SO_KEEPALIVE",
+                      "value": "1",
+                      "type": "int"
+                    }
+                  ],
+                  "addressPortStrategy": "none",
+                  "happyEyeballs": {
+                    "prioritizeIPv6": false,
+                    "tryDelayMs": 37,
+                    "interleave": 1,
+                    "maxConcurrentTry": 4
+                  },
+                  "trustedXForwardedFor": [
+                    "127.0.0.1"
+                  ]
+                }
+              },
+              "mux": {
+                "enabled": false,
+                "concurrency": 0,
+                "xudpConcurrency": 0,
+                "xudpProxyUDP443": "reject"
+              }
+            },
+            {
+              "tag": "beta-direct-2247",
+              "protocol": "freedom",
+              "settings": {
+                "domainStrategy": "UseIPv6",
+                "userLevel": 9
+              },
+              "streamSettings": {
+                "sockopt": {
+                  "mark": 212,
+                  "tcpFastOpen": false,
+                  "tproxy": "",
+                  "acceptProxyProtocol": false,
+                  "domainStrategy": "UseIPv6",
+                  "dialerProxy": "",
+                  "tcpKeepAliveInterval": 12,
+                  "tcpKeepAliveIdle": 39,
+                  "tcpCongestion": "cubic",
+                  "tcpWindowClamp": 65536,
+                  "tcpMaxSeg": 1400,
+                  "penetrate": false,
+                  "tcpUserTimeout": 1200,
+                  "v6only": false,
+                  "interface": "lo",
+                  "tcpMptcp": false,
+                  "customSockopt": [
+                    {
+                      "system": "linux",
+                      "network": "tcp",
+                      "level": "SOL_SOCKET",
+                      "opt": "SO_KEEPALIVE",
+                      "value": "1",
+                      "type": "int"
+                    }
+                  ],
+                  "addressPortStrategy": "none",
+                  "happyEyeballs": {
+                    "prioritizeIPv6": true,
+                    "tryDelayMs": 43,
+                    "interleave": 1,
+                    "maxConcurrentTry": 4
+                  },
+                  "trustedXForwardedFor": [
+                    "127.0.0.1"
+                  ]
+                }
+              },
+              "mux": {
+                "enabled": false,
+                "concurrency": 0,
+                "xudpConcurrency": 0,
+                "xudpProxyUDP443": "reject"
+              }
+            }
+          ],
+          "policy": {
+            "levels": {
+              "0": {
+                "statsUserUplink": true,
+                "statsUserDownlink": true,
+                "statsUserOnline": true
+              }
+            },
+            "system": {
+              "statsInboundUplink": true,
+              "statsInboundDownlink": true,
+              "statsOutboundUplink": true,
+              "statsOutboundDownlink": true
+            }
+          },
+          "routing": {
+            "rules": [
+              {
+                "type": "field",
+                "inboundTag": [
+                  "xui-api"
+                ],
+                "outboundTag": "xui-api"
+              },
+              {
+                "type": "field",
+                "inboundTag": [
+                  "alpha-yaml-edited-2247"
+                ],
+                "outboundTag": "alpha-direct-2247"
+              },
+              {
+                "type": "field",
+                "inboundTag": [
+                  "beta-yaml-2247"
+                ],
+                "outboundTag": "beta-direct-2247"
+              }
+            ]
+          },
+          "stats": {}
+        },
+        "json": {
+          "api": {
+            "tag": "xui-api",
+            "services": [
+              "StatsService",
+              "HandlerService"
+            ]
+          },
+          "inbounds": [
+            {
+              "tag": "xui-api",
+              "listen": "127.0.0.1",
+              "port": 10147,
+              "protocol": "dokodemo-door",
+              "settings": {
+                "address": "127.0.0.1",
+                "network": "tcp"
+              }
+            },
+            {
+              "tag": "alpha-yaml-edited-2247",
+              "listen": "127.0.0.1",
+              "port": 27141,
+              "protocol": "vless",
+              "settings": {
+                "clients": [
+                  {
+                    "id": "f9a713ab-7441-4227-8af7-1144227700aa",
+                    "email": "w14.stat.alpha.2247"
+                  }
+                ],
+                "decryption": "none"
+              },
+              "streamSettings": {
+                "network": "tcp",
+                "security": "none",
+                "sockopt": {
+                  "mark": 0,
+                  "tcpFastOpen": null,
+                  "tproxy": "",
+                  "acceptProxyProtocol": false,
+                  "domainStrategy": "",
+                  "dialerProxy": "",
+                  "tcpKeepAliveInterval": 0,
+                  "tcpKeepAliveIdle": 0,
+                  "tcpCongestion": "",
+                  "tcpWindowClamp": 0,
+                  "tcpMaxSeg": 0,
+                  "penetrate": false,
+                  "tcpUserTimeout": 0,
+                  "v6only": false,
+                  "interface": "",
+                  "tcpMptcp": false,
+                  "customSockopt": null,
+                  "addressPortStrategy": "",
+                  "happyEyeballs": null,
+                  "trustedXForwardedFor": null
+                },
+                "finalmask": {},
+                "tcpSettings": {
+                  "acceptProxyProtocol": false
+                }
+              }
+            },
+            {
+              "tag": "beta-yaml-2247",
+              "listen": "127.0.0.1",
+              "port": 27142,
+              "protocol": "vless",
+              "settings": {
+                "clients": [
+                  {
+                    "id": "c691355d-577c-4720-b02e-1144227700bb",
+                    "email": "w14.stat.beta.2247"
+                  }
+                ],
+                "decryption": "none"
+              },
+              "streamSettings": {
+                "network": "tcp",
+                "security": "none",
+                "sockopt": {
+                  "mark": 0,
+                  "tcpFastOpen": null,
+                  "tproxy": "",
+                  "acceptProxyProtocol": false,
+                  "domainStrategy": "",
+                  "dialerProxy": "",
+                  "tcpKeepAliveInterval": 0,
+                  "tcpKeepAliveIdle": 0,
+                  "tcpCongestion": "",
+                  "tcpWindowClamp": 0,
+                  "tcpMaxSeg": 0,
+                  "penetrate": false,
+                  "tcpUserTimeout": 0,
+                  "v6only": false,
+                  "interface": "",
+                  "tcpMptcp": false,
+                  "customSockopt": null,
+                  "addressPortStrategy": "",
+                  "happyEyeballs": null,
+                  "trustedXForwardedFor": null
+                },
+                "finalmask": {},
+                "tcpSettings": {
+                  "acceptProxyProtocol": false
+                }
+              }
+            }
+          ],
+          "outbounds": [
+            {
+              "tag": "alpha-direct-2247",
+              "protocol": "freedom",
+              "settings": {
+                "domainStrategy": "UseIPv4",
+                "userLevel": 7
+              },
+              "streamSettings": {
+                "sockopt": {
+                  "mark": 211,
+                  "tcpFastOpen": true,
+                  "tproxy": "",
+                  "acceptProxyProtocol": false,
+                  "domainStrategy": "UseIPv4",
+                  "dialerProxy": "",
+                  "tcpKeepAliveInterval": 12,
+                  "tcpKeepAliveIdle": 39,
+                  "tcpCongestion": "cubic",
+                  "tcpWindowClamp": 65536,
+                  "tcpMaxSeg": 1400,
+                  "penetrate": false,
+                  "tcpUserTimeout": 1200,
+                  "v6only": false,
+                  "interface": "lo",
+                  "tcpMptcp": false,
+                  "customSockopt": [
+                    {
+                      "system": "linux",
+                      "network": "tcp",
+                      "level": "SOL_SOCKET",
+                      "opt": "SO_KEEPALIVE",
+                      "value": "1",
+                      "type": "int"
+                    }
+                  ],
+                  "addressPortStrategy": "none",
+                  "happyEyeballs": {
+                    "prioritizeIPv6": false,
+                    "tryDelayMs": 37,
+                    "interleave": 1,
+                    "maxConcurrentTry": 4
+                  },
+                  "trustedXForwardedFor": [
+                    "127.0.0.1"
+                  ]
+                }
+              },
+              "mux": {
+                "enabled": false,
+                "concurrency": 0,
+                "xudpConcurrency": 0,
+                "xudpProxyUDP443": "reject"
+              }
+            },
+            {
+              "tag": "beta-direct-2247",
+              "protocol": "freedom",
+              "settings": {
+                "domainStrategy": "UseIPv6",
+                "userLevel": 9
+              },
+              "streamSettings": {
+                "sockopt": {
+                  "mark": 212,
+                  "tcpFastOpen": false,
+                  "tproxy": "",
+                  "acceptProxyProtocol": false,
+                  "domainStrategy": "UseIPv6",
+                  "dialerProxy": "",
+                  "tcpKeepAliveInterval": 12,
+                  "tcpKeepAliveIdle": 39,
+                  "tcpCongestion": "cubic",
+                  "tcpWindowClamp": 65536,
+                  "tcpMaxSeg": 1400,
+                  "penetrate": false,
+                  "tcpUserTimeout": 1200,
+                  "v6only": false,
+                  "interface": "lo",
+                  "tcpMptcp": false,
+                  "customSockopt": [
+                    {
+                      "system": "linux",
+                      "network": "tcp",
+                      "level": "SOL_SOCKET",
+                      "opt": "SO_KEEPALIVE",
+                      "value": "1",
+                      "type": "int"
+                    }
+                  ],
+                  "addressPortStrategy": "none",
+                  "happyEyeballs": {
+                    "prioritizeIPv6": true,
+                    "tryDelayMs": 43,
+                    "interleave": 1,
+                    "maxConcurrentTry": 4
+                  },
+                  "trustedXForwardedFor": [
+                    "127.0.0.1"
+                  ]
+                }
+              },
+              "mux": {
+                "enabled": false,
+                "concurrency": 0,
+                "xudpConcurrency": 0,
+                "xudpProxyUDP443": "reject"
+              }
+            }
+          ],
+          "policy": {
+            "levels": {
+              "0": {
+                "statsUserUplink": true,
+                "statsUserDownlink": true,
+                "statsUserOnline": true
+              }
+            },
+            "system": {
+              "statsInboundUplink": true,
+              "statsInboundDownlink": true,
+              "statsOutboundUplink": true,
+              "statsOutboundDownlink": true
+            }
+          },
+          "routing": {
+            "rules": [
+              {
+                "type": "field",
+                "inboundTag": [
+                  "xui-api"
+                ],
+                "outboundTag": "xui-api"
+              },
+              {
+                "type": "field",
+                "inboundTag": [
+                  "alpha-yaml-edited-2247"
+                ],
+                "outboundTag": "alpha-direct-2247"
+              },
+              {
+                "type": "field",
+                "inboundTag": [
+                  "beta-yaml-2247"
+                ],
+                "outboundTag": "beta-direct-2247"
+              }
+            ]
+          },
+          "stats": {}
+        },
+        "client_identities": [
+          {
+            "ClientID": "w14-client-alpha-2247",
+            "CoreEmail": "w14.stat.alpha.2247"
+          },
+          {
+            "ClientID": "w14-client-beta-2247",
+            "CoreEmail": "w14.stat.beta.2247"
+          }
+        ],
+        "service_identities": null,
+        "relay_outbounds": null,
+        "inbound_bindings": [
+          {
+            "ServiceIDs": null,
+            "InboundID": "w14-in-alpha-2247",
+            "Tag": "alpha-yaml-edited-2247",
+            "Protocol": "vless",
+            "ClientIDs": [
+              "w14-client-alpha-2247"
+            ]
+          },
+          {
+            "ServiceIDs": null,
+            "InboundID": "w14-in-beta-2247",
+            "Tag": "beta-yaml-2247",
+            "Protocol": "vless",
+            "ClientIDs": [
+              "w14-client-beta-2247"
+            ]
+          }
+        ],
+        "outbound_identities": [
+          {
+            "OutboundID": "w14-out-alpha-2247",
+            "Tag": "alpha-direct-2247",
+            "Protocol": "freedom"
+          },
+          {
+            "OutboundID": "w14-out-beta-2247",
+            "Tag": "beta-direct-2247",
+            "Protocol": "freedom"
+          }
+        ],
+        "warnings": null,
+        "validation": {
+          "valid": true,
+          "findings": []
+        },
+        "trace": {
+          "node": {
+            "w14-yaml-target-2247": [
+              ""
+            ]
+          },
+          "inbound": {
+            "w14-in-alpha-2247": [
+              "/inbounds/1"
+            ],
+            "w14-in-beta-2247": [
+              "/inbounds/2"
+            ]
+          },
+          "outbound": {
+            "w14-out-alpha-2247": [
+              "/outbounds/0"
+            ],
+            "w14-out-beta-2247": [
+              "/outbounds/1"
+            ]
+          },
+          "client": {
+            "w14-client-alpha-2247": [
+              "/inbounds/1/settings/clients/0"
+            ],
+            "w14-client-beta-2247": [
+              "/inbounds/2/settings/clients/0"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "cancel": {
+    "import_POST_count": 0,
+    "DB_changes": 0,
+    "local_text_changes": 0
+  },
+  "preserve": {
+    "other_draft": "Complete other six-field Draft and every column remain unchanged.",
+    "node_A": "Both nonzero local A fixture rows remain unchanged; no Node process runs.",
+    "applied": "Target/other applied pointers, complete revision/B/history/watermark state and encrypted credential BLOB remain unchanged.",
+    "tables": [
+      "certificate_profiles",
+      "client_contribution_history",
+      "client_contribution_watermarks",
+      "client_cycle_state",
+      "client_quota_policies",
+      "client_sync_state",
+      "client_traffic_usage",
+      "clients",
+      "dns_providers",
+      "hostnames",
+      "node_client_bindings",
+      "node_drafts",
+      "node_observations",
+      "node_proxy_probes",
+      "node_quota_policies",
+      "node_revisions",
+      "node_snapshots",
+      "node_ssh_host_keys",
+      "node_traffic_history",
+      "nodes",
+      "relay_links",
+      "schema_migrations",
+      "sqlite_sequence",
+      "ssh_credentials",
+      "system_command_presets",
+      "task_logs",
+      "tasks",
+      "templates",
+      "traffic_counters"
+    ]
+  },
+  "numeric_tokens": [
+    "9007199254747013",
+    "9007199254747014",
+    "9007199254747015",
+    "9007199254747016",
+    "9007199254747017",
+    "9007199254748017",
+    "9007199254748059",
+    "9007199254749033",
+    "9007199254747221",
+    "9007199254749443",
+    "7777777777777777777777777777777777777777777777777777",
+    "0.314159265358979323846264338327950288419716939937510",
+    "1e-4000",
+    "1e4000",
+    "6.700"
+  ]
+}

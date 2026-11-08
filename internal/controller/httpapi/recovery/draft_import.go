@@ -2,6 +2,7 @@ package recovery
 
 import (
 	"errors"
+	"mime"
 	"net/http"
 	"strings"
 
@@ -32,7 +33,14 @@ func (h *DraftImportHandler) Handle(w http.ResponseWriter, r *http.Request) erro
 		return fail(derrors.New(derrors.CodeInvalid, "Draft import requires an exact Node path and no query"))
 	}
 	var source drafts.Draft
-	if err := common.DecodeJSON(r, &source); err != nil {
+	mediaType, _, mediaErr := mime.ParseMediaType(r.Header.Get("Content-Type"))
+	if mediaErr == nil && mediaType == "application/yaml" {
+		var err error
+		source, err = backup.ReadDraftYAML(http.MaxBytesReader(nil, r.Body, common.MaxJSONBody))
+		if err != nil {
+			return fail(derrors.New(derrors.CodeInvalid, "Draft YAML body is invalid").WithWrap(err))
+		}
+	} else if err := common.DecodeJSON(r, &source); err != nil {
 		return fail(err)
 	}
 	saved, err := h.service.ImportNodeDraft(r.Context(), nodeID, source)

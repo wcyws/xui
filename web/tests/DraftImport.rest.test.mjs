@@ -24,13 +24,25 @@ try {
     assert.equal((await api.getDraft('worker /? import')).ok, true);
     globalThis.fetch = async (url, init) => { calls.push({ url, init }); return new Response(`{"ok":true,"request_id":"worker-request","data":${response}}`, { status: 200 }); };
   }
+  const yamlFile = new File(['node_id: unrelated\ndraft_version: 9007199254748117\n'], 'explicit-format.json', { type: 'application/json' });
+  response = draft('null', 'null');
+  for (const [format, selectedFile, media] of [[undefined, yamlFile, 'application/json'], ['json', yamlFile, 'application/json'], ['yaml', yamlFile, 'application/yaml'], ['yaml', file, 'application/yaml']]) {
+    const r = await api.importNodeDraft('worker /? import', selectedFile, abort.signal, format);
+    assert.equal(r.ok, true); assert.equal(String(r.value.draft_version), '9007199254741033');
+    const { url, init } = calls.at(-1); assert.equal(url, '/api/v1/nodes/worker%20%2F%3F%20import/draft/import');
+    assert.equal(init.body, selectedFile); assert.equal(init.signal, abort.signal); assert.equal(init.headers['Content-Type'], media);
+  }
+  assert.equal((await api.patchDraft('worker /? import', { raw_patch: { present: true, value: null } })).ok, true);
+  assert.equal(calls.at(-1).init.headers['Content-Type'], 'application/json', 'YAML import does not change later draft requests');
   response = draft('{}', '[]'); assert.equal((await api.importNodeDraft('worker /? import', file)).ok, false);
   response = draft('[]', '[]', 'wrong-target'); assert.equal((await api.importNodeDraft('worker /? import', file)).ok, false);
   globalThis.fetch = async () => new Response('{"ok":false,"request_id":"bad-file","error":{"code":"API_BAD_JSON","message":"request body has the wrong type"}}', { status: 400 });
   const failure = await api.importNodeDraft('worker /? import', file); assert.equal(failure.ok, false); assert.equal(failure.error.code, 'API_BAD_JSON'); assert.equal(failure.error.requestId, 'bad-file');
+  globalThis.fetch = async () => new Response('{"ok":false,"request_id":"bad-yaml","error":{"code":"INVALID_ARGUMENT","message":"Draft YAML body is invalid"}}', { status: 400 });
+  const yamlFailure = await api.importNodeDraft('worker /? import', yamlFile, abort.signal, 'yaml'); assert.equal(yamlFailure.ok, false); assert.equal(yamlFailure.error.code, 'INVALID_ARGUMENT'); assert.equal(yamlFailure.error.requestId, 'bad-yaml');
   globalThis.fetch = async () => { throw new Error('disconnect'); }; assert.equal((await api.importNodeDraft('worker /? import', file)).ok, false);
-  assert.equal((await unavailableApiClient.importNodeDraft('worker', file)).ok, false);
+  assert.equal((await unavailableApiClient.importNodeDraft('worker', file, abort.signal, 'yaml')).ok, false);
   // The explicit mock delegates the new method to the unavailable adapter.
-  assert.equal((await mockApiClient.importNodeDraft('worker', file)).ok, false);
-  console.log('Draft import REST: PASS (original File body, independent null lists, lossless saved response, errors/target)');
+  assert.equal((await mockApiClient.importNodeDraft('worker', file, abort.signal, 'yaml')).ok, false);
+  console.log('Draft import REST: PASS (default/explicit format header, original File/node/signal, independent null lists, lossless saved response, errors/target)');
 } finally { globalThis.fetch = originalFetch; await vite.close(); }

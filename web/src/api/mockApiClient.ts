@@ -1,4 +1,4 @@
-import type { DraftExportAttachment, DraftExportFormat } from './types';
+import type { DraftExportAttachment, DraftExportFormat, DraftImportFormat } from './types';
 import type { CommandPreset, CommandPresetInput, CommandPresetDelete } from './types';
 import type { DNSRecords, DNSUpsertInput } from './types';
 import type { CFXHTTPPreset, CFXHTTPPresetInput, HostnameBindingInput } from '../features/certificates/types';
@@ -323,7 +323,7 @@ class MockApiClient implements ApiClient {
  instantiateTemplate(id: string, input: TemplateInstantiateInput): Promise<Result<TemplateInstantiateResult>> { return unavailableApiClient.instantiateTemplate(id, input); }
   copyOutbound(sourceNodeId: string, outboundId: string, input: CopyOutboundInput): Promise<Result<CopyOutboundResult>> { return unavailableApiClient.copyOutbound(sourceNodeId, outboundId, input); }
   copyInbound(sourceNodeId: string, inboundId: string, input: CopyInboundInput): Promise<Result<CopyInboundResult>> { return unavailableApiClient.copyInbound(sourceNodeId, inboundId, input); }
-  importNodeDraft(nodeId: string, file: File, signal?: AbortSignal): Promise<Result<NodeDraft>> { return unavailableApiClient.importNodeDraft(nodeId, file, signal); }
+  importNodeDraft(nodeId: string, file: File, signal?: AbortSignal, format?: DraftImportFormat): Promise<Result<NodeDraft>> { return unavailableApiClient.importNodeDraft(nodeId, file, signal, format); }
 
   async getDraft(_nodeId: string): Promise<Result<DraftView>> {
     return err('network', 'unreachable', 'Persisted Draft workspace is unavailable from the explicit mock.');

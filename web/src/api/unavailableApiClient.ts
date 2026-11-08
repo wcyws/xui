@@ -1,4 +1,4 @@
-import type { DraftExportAttachment, DraftExportFormat } from './types';
+import type { DraftExportAttachment, DraftExportFormat, DraftImportFormat } from './types';
 import type { CommandPreset, CommandPresetInput, CommandPresetDelete } from './types';
 import type { CFXHTTPPreset, CFXHTTPPresetInput, HostnameBindingInput } from '../features/certificates/types';
 import type { DNSRecords, DNSUpsertInput } from './types';
@@ -198,7 +198,7 @@ class UnavailableApiClient implements ApiClient {
  async instantiateTemplate(_id: string, _input: TemplateInstantiateInput): Promise<Result<TemplateInstantiateResult>> { return unavailable(); }
   async copyOutbound(_sourceNodeId: string, _outboundId: string, _input: CopyOutboundInput): Promise<Result<CopyOutboundResult>> { return unavailable(); }
   async copyInbound(_sourceNodeId: string, _inboundId: string, _input: CopyInboundInput): Promise<Result<CopyInboundResult>> { return unavailable(); }
-  async importNodeDraft(_nodeId: string, _file: File, _signal?: AbortSignal): Promise<Result<NodeDraft>> { return unavailable(); }
+  async importNodeDraft(_nodeId: string, _file: File, _signal?: AbortSignal, _format?: DraftImportFormat): Promise<Result<NodeDraft>> { return unavailable(); }
 
   async getDraft(_nodeId: string): Promise<Result<DraftView>> {
     return unavailable();
