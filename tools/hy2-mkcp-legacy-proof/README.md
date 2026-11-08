@@ -132,6 +132,48 @@ Blob must succeed unchanged. Y Save/reopen/full Compile/current identity native
 export and raw/base64, Binding-disabled and whole-ZIP-null qualifications are
 recorded. No second functional POST is used to manufacture a browser download.
 
+## Real Node invocation under a fresh PM grant
+
+The same files accept one explicit `PM_RESOURCE` after DEPS. Its schema is
+`xui-hy2-mkcp-legacy-resource/v1`; control_owner and writer are PM15-2232.
+SUP coordinates the actual available VM, fresh SSH host identity, boot/machine
+identity, exact remote_root and canonical custody/return scope under the
+existing authorization. No VM request is made by build. Do not copy an old
+task's grant or credentials, or treat an old no-writer observation as current.
+
+The resource contains host/ssh_port/user=root, caller-accessible key_path and
+known_hosts_path with their SHA256 and host_key_algorithm, a grant reference,
+the exact ports object, and custody_manifest_path/custody_manifest_sha256/
+custody_object_count. These are resource facts, independent of the sealed
+business input and oracle; keep authentication contents private.
+
+```sh
+node tools/hy2-mkcp-legacy-proof/run.mjs build INPUT EXPECTED NEW_ROOT DEPS PM_RESOURCE
+node tools/hy2-mkcp-legacy-proof/run.mjs run INPUT EXPECTED NEW_ROOT DEPS PM_RESOURCE
+```
+
+Build also produces xnode/xnode-agent and uses the real resource for the normal
+SSH credential repository; only the already declared certificate paths and
+leaf pin tokens resolve differently. Run reuses the tracked mask-chain proof's
+necessary SSH/CLI bootstrap/systemd control unit, with current #2232 resource
+facts in place of its old hardcoded grant. The old material is unchanged.
+
+The real UI confirms the fresh SSH fingerprint, saves/reopens/compiles X,
+performs one explicit Push, and verifies the six succeeded apply stages, Task
+and Node revision/runtime and fixed Core hash. Clients **applied** original
+Blob and second original ZIP entry must pass bidirectional bytes. The declared
+single AES wrong-value control then fails and the unmodified Blob succeeds.
+Save-only Y is reopened and fully compiled; saved Y uses current identity,
+while applied X retains its original revision/auth and reports identity change.
+The original Binding/format/whole-ZIP rules remain part of that same chain.
+
+Cleanup retains the canonical installation and all new evidence, stops only
+owned processes, checks the actual identities/ports and downloads this run's
+original evidence. Returning the preexisting canonical state follows the
+fresh custody grant. Unknown remote mutations or a pending Push preserve the
+original request and Controller; resolve those facts before further control.
+Runner material completion is separate from PM independent review/acceptance.
+
 ## Evidence and remaining normal chain
 
 W15-2232 first preflight, independent fixture seals, fixed source comparison,
@@ -195,7 +237,7 @@ original complete server JSON: 5962 bytes, SHA256
 `565dbd06ae9ba2b75fddc8ed16066e136203377e45d5d7a841cfaacb7fb4a9e4`.
 Both official Core processes loaded these original files, passed config-test and
 actually started. First traffic failed: curl exit28 after 8001ms, zero response
-bytes and `marker_count=0`. The cause remains undetermined; the readiness warning
+bytes and `marker_count=0`. At that checkpoint the cause was undetermined; the readiness warning
 about `xui-api` is not established as its cause. ZIP, negative control/restoration
 and Y did not execute. There is no successful bidirectional or complete normal
 claim. The raw traffic command retains exit28; `failure.json` retains the later
@@ -210,7 +252,28 @@ previous root, seal and failure is preserved. No third functional run is part of
 this interval; the next finite point is source-backed diagnosis of the actual
 first traffic failure, followed by an explicitly bounded original-file run.
 
-## Worker interval reflection and PM continuation
+The later user-authorized diagnosis confirmed Core's default private-target
+block for hysteria: direct marker upload/reply passed, while the server logged
+the blocked loopback destination. PM v5 added only an explicit allow for its
+own single marker to the source-authored complete Freedom outbound in X/Y;
+the three native literals, identities, masks and payloads remained unchanged.
+The original r2 timeout and separate diagnostic failure remain preserved.
+
+PM `pm-normal-r3`, built from `a6ad333a4ec8cac36fbc97fdd31c4a2a9e3bb437`,
+then passed both Save/reopen/full fourteen-field Compile comparisons, original
+Clients Blob and both ZIP bytes, fixed official Core bidirectional consumption
+of the original Blob and second ZIP file, single AES wrong-value failure and
+unchanged Blob restoration, Y and original qualification flow. PM separately
+verified the complete literals, original files, eight exited processes, five
+released ports, all 1519 sealed source files and three binaries. This closes
+the local saved_draft chain; real Push/applied and final acceptance remain
+separate steps under the current finite Task interval and resource grant.
+
+## Original Worker interval reflection and PM continuation
+
+This section records the original first Worker return. The user-authorized
+current PM interval and r3 result above supersede its ended local run boundary;
+the original request, source facts and unexecuted-step history remain preserved.
 
 The first production checkpoint is mailbox message 4106. Production is inside
 the original nine-file allowlist and directed SQLite/HTTP checks pass; the

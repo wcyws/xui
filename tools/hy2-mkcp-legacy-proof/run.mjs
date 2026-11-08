@@ -1,4 +1,5 @@
-// Local materials for the existing Controller/SPA saved_draft native export.
+// Normal Controller/SPA export materials. An explicit fresh PM resource grant
+// adds the existing SSH, Agent/systemd Push and applied consumption path.
 import assert from 'node:assert/strict';
 import {readFile,writeFile,mkdir,open,readdir,readlink,copyFile} from 'node:fs/promises';
 import {spawn,spawnSync} from 'node:child_process';
@@ -6,10 +7,10 @@ import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {createHash} from 'node:crypto';
 import {createServer as netServer} from 'node:net';
-import {normalNative} from './normal-native.mjs';
+import {normalNative,remoteNative} from './normal-native.mjs';
 process.umask(0o077);
-const [mode,inputPath,expectedPath,rootPath,depsPath]=process.argv.slice(2);
-assert.ok(['build','run'].includes(mode) && process.argv.length===7,'build|run INPUT EXPECTED NEW_ROOT DEPS');
+const [mode,inputPath,expectedPath,rootPath,depsPath,providerPath]=process.argv.slice(2);
+assert.ok(['build','run'].includes(mode) && [7,8].includes(process.argv.length),'build|run INPUT EXPECTED NEW_ROOT DEPS [PM_RESOURCE]');
 const root=resolve(rootPath),deps=resolve(depsPath),go='/usr/local/go/bin/go';
 // Chrome's Unix singleton socket cannot fit this assigned worktree's deep
 // absolute TMPDIR. This descriptor names the same caller-owned directory.
@@ -37,9 +38,9 @@ for(const [name,b] of [['input-original.json',inputBytes],['expected-original.js
 for(const [name,e] of Object.entries(expected.payloads)){const b=await readFile(resolve(inputPath,'..',name));assert.equal(hash(b),e.sha256);assert.equal(b.length,e.bytes);if(mode==='build')await writeFile(resolve(root,name),b);else assert.deepEqual(await readFile(resolve(root,name)),b)}
 if(mode==='build')await writeFile(resolve(root,'input-seal.json'),stringify({input_sha256:hash(inputBytes),expected_sha256:hash(expectedBytes),at:new Date().toISOString()}));
 const ports=input.ports,base=`http://127.0.0.1:${ports.controller}`,nodeID=input.node_id,clientID=input.client.id,inboundID=input.sources.x.inbounds[0].id;
-const native=await normalNative(root,input,expected);
-let sources,configs,compileExpected,controller,browserNumber=0;
-const children=[];
+const native=providerPath?await remoteNative(root,input,resolve(providerPath),deps):await normalNative(root,input,expected);
+let sources,configs,compileExpected,controller,browserNumber=0,pushPending=false;
+const children=[],trafficAttempts=[];
 async function waitFor(fn){for(let n=0;n<300;n++){if(await fn())return;await new Promise(ok=>setTimeout(ok,100))}throw Error('readiness timeout')}
 async function ready(){try{return(await fetch(base+'/api/v1/clients')).status===200}catch{return false}}
 async function start(label){
@@ -150,21 +151,21 @@ async function blocked(enabled){return browser('binding-'+enabled,async page=>{
 })}
 
 function exportRequest(source='saved_draft',id=clientID,format='xray_json') {return {client_id:id,source,format,local_socks_port:ports.socks,selection:[{node_id:nodeID,inbound_id:inboundID,endpoint_source:'hostname_binding',advertised:{host:'',port:ports.hy2},tls:{server_name:'',pin_sha256:configs.x.outbounds[0].streamSettings.tlsSettings.pinnedPeerCertSha256}}]}}
-async function qualifications(){
+async function qualifications(source='saved_draft'){
  for(const format of ['raw','base64']) {
   const value=await browser(format,async page=>{
-   await configure(page,'saved_draft',format);const [r]=await Promise.all([page.waitForResponse(r=>r.url().endsWith('/subscriptions/export')),page.getByRole('button',{name:'Preview static links',exact:true}).click()]);return record(r,format);
+   await configure(page,source,format);const [r]=await Promise.all([page.waitForResponse(r=>r.url().endsWith('/subscriptions/export')),page.getByRole('button',{name:'Preview static links',exact:true}).click()]);return record(r,format);
   });assert.equal(value.artifact,null);assert.equal(value.rows[0].uri,null);assert.equal(value.rows[0].status,'unsupported');assert.ok(value.rows[0].reasons.some(r=>r.code==='unsupported_parameter'&&r.path.endsWith('.streamSettings.finalmask.udp')));
  }
- await blocked(false);const denied=await http('/subscriptions/export',exportRequest(),'binding-blocked');assert.equal(denied.artifact,null);assert.equal(denied.rows[0].status,'blocked');assert.ok(denied.rows[0].reasons.some(r=>r.code==='binding_disabled'));await blocked(true);
+ await blocked(false);const denied=await http('/subscriptions/export',exportRequest(source),'binding-blocked');assert.equal(denied.artifact,null);assert.equal(denied.rows[0].status,'blocked');assert.ok(denied.rows[0].reasons.some(r=>r.code==='binding_disabled'));await blocked(true);
 
- const mixed=await http('/subscriptions/export/all-clients',{clients:[exportRequest(),exportRequest('saved_draft',input.zip_client.id,'raw')]},'mixed-null');assert.equal(mixed.artifact,null);assert.ok(mixed.clients[0].result.artifact);assert.equal(mixed.clients[1].result.artifact,null);
+ const mixed=await http('/subscriptions/export/all-clients',{clients:[exportRequest(source),exportRequest(source,input.zip_client.id,'raw')]},'mixed-null');assert.equal(mixed.artifact,null);assert.ok(mixed.clients[0].result.artifact);assert.equal(mixed.clients[1].result.artifact,null);
 }
 
-async function zipOriginals(){
+async function zipOriginals(source='saved_draft'){
  await browser('zip',async page=>{
   let posts=0;page.on('request',r=>{if(r.url().endsWith('/subscriptions/export/all-clients'))posts++});
-  for(const [index,id] of [clientID,input.zip_client.id].entries()){await configure(page,'saved_draft','xray_json',id,index===0);await page.getByRole('button',{name:'Add to ZIP',exact:true}).click()}
+  for(const [index,id] of [clientID,input.zip_client.id].entries()){await configure(page,source,'xray_json',id,index===0);await page.getByRole('button',{name:'Add to ZIP',exact:true}).click()}
   await page.getByRole('button',{name:'Open Client ZIP',exact:true}).click();
   const [r]=await Promise.all([page.waitForResponse(r=>r.url().endsWith('/export/all-clients')),page.getByRole('button',{name:'Preview Client ZIP',exact:true}).click()]);const value=await record(r,'zip');assert.equal(value.artifact.filename,'xui-all-clients.zip');
   assert.equal(value.artifact.media_type,'application/zip');
@@ -203,21 +204,25 @@ async function build(){
  const dist=resolve(root,'spa/dist');await command(process.execPath,[resolve(deps,'web/node_modules/vite/bin/vite.js'),'build','--outDir',dist,'--emptyOutDir'],resolve(root,'spa-build.json'),{cwd:resolve(deps,'web')});
  const Replace={};async function assets(dir,relative=''){for(const e of await readdir(dir,{withFileTypes:true})){const p=relative+e.name;if(e.isDirectory())await assets(resolve(dir,e.name),p+'/');else Replace[resolve('internal/controller/app/spa/dist',p)]=resolve(dir,e.name)}}await assets(dist);
  await writeFile(resolve(root,'overlay.json'),stringify({Replace}));
- for(const [binary,pkg] of [['prepare','./tools/hy2-udp-mask-chain-proof/prepare.go'],['controller','./cmd/xpanel-controller']]){
+ for(const [binary,pkg] of [['prepare','./tools/hy2-udp-mask-chain-proof/prepare.go'],...(providerPath?[['xnode','./cmd/xnode'],['xnode-agent','./cmd/xnode-agent']]:[]),['controller','./cmd/xpanel-controller']]){
   const args=['build',...(binary==='controller'?['-overlay',resolve(root,'overlay.json')]:[]),'-o',resolve(root,binary),pkg];await command(go,args,resolve(root,'build-'+binary+'.json'),{env:buildEnv});
  }
  await copyFile(resolve(deps,'xray'),resolve(root,'xray'));assert.equal(hash(await readFile(resolve(root,'xray'))),'64d46afb80adea1bf97a0d467e83f4a9ac1ebd0995891e84bca3f1a1d1affb1d');
  await copyFile(resolve(deps,'official-core.zip'),resolve(root,'official-core.zip'));assert.equal(hash(await readFile(resolve(root,'official-core.zip'))),'8195d909f1109b8f3d99eefe401a3c451d7bf4af71f24d3815420f77e5dd2a40');
  await command(resolve(root,'xray'),['version'],resolve(root,'official-core-version.json'));
- const binaries={};for(const n of ['prepare','controller','xray'])binaries[n]={sha256:hash(await readFile(resolve(root,n))),build_info:n==='xray'?null:(await command(go,['version','-m',resolve(root,n)],resolve(root,'build-info-'+n+'.json'))).stdout};
- await command('ssh-keygen',['-q','-t','ed25519','-N','','-f',resolve(root,'local-fixture-key')],resolve(root,'fixture-key-command.json'));
- const providerPath=resolve(root,'local-fixture-provider.json');
- await writeFile(providerPath,stringify({host:'127.0.0.1',ssh_port:52337,user:'capi',key_path:resolve(root,'local-fixture-key')}));
- await command(resolve(root,'prepare'),['init',root,resolve(root,'input-original.json'),providerPath],resolve(root,'fixture-init.json'));
+ const binaries={};for(const n of ['prepare',...(providerPath?['xnode','xnode-agent']:[]),'controller','xray'])binaries[n]={sha256:hash(await readFile(resolve(root,n))),build_info:n==='xray'?null:(await command(go,['version','-m',resolve(root,n)],resolve(root,'build-info-'+n+'.json'))).stdout};
+ let fixtureProvider;
+ if(providerPath)fixtureProvider=resolve(providerPath);
+ else{
+  await command('ssh-keygen',['-q','-t','ed25519','-N','','-f',resolve(root,'local-fixture-key')],resolve(root,'fixture-key-command.json'));
+  fixtureProvider=resolve(root,'local-fixture-provider.json');
+  await writeFile(fixtureProvider,stringify({host:'127.0.0.1',ssh_port:52337,user:'capi',key_path:resolve(root,'local-fixture-key')}));
+ }
+ await command(resolve(root,'prepare'),['init',root,resolve(root,'input-original.json'),fixtureProvider],resolve(root,'fixture-init.json'));
  const leaf=parse(await readFile(resolve(root,'leaf-pin.json'))).sha256;
  const certificates={
-  [input.runtime_rule.server_certificate_file_token]:root+'/node/var/lib/xui/proof-server.crt',
-  [input.runtime_rule.server_key_file_token]:root+'/node/var/lib/xui/proof-server.key',
+  [input.runtime_rule.server_certificate_file_token]:(native.remoteRoot??root)+'/node/var/lib/xui/proof-server.crt',
+  [input.runtime_rule.server_key_file_token]:(native.remoteRoot??root)+'/node/var/lib/xui/proof-server.key',
  };
  sources=resolveTokens(input.sources,certificates);
  await writeFile(resolve(root,'runtime-sources.json'),stringify(sources,null,2));await command(resolve(root,'prepare'),['document-wire',root,resolve(root,'runtime-sources.json')],resolve(root,'document-wire-command.json'));
@@ -225,9 +230,9 @@ async function build(){
  compileExpected=resolveTokens(expected.compile,certificates);
  await writeFile(resolve(root,'expected-compile-resolved.json'),stringify(compileExpected,null,2));
  await writeFile(resolve(root,'expected-resolved.json'),stringify(configs,null,2));
- assert.deepEqual(await sourceFiles(),files);await writeFile(resolve(root,'build-seal.json'),stringify({head,files,binaries,overlay_assets:Replace,document_sha256:hash(await readFile(resolve(root,'document-wire.json'))),expected_sha256:hash(await readFile(resolve(root,'expected-resolved.json'))),compile_sha256:hash(await readFile(resolve(root,'expected-compile-resolved.json'))),at:new Date().toISOString()},null,2));
+ assert.deepEqual(await sourceFiles(),files);await writeFile(resolve(root,'build-seal.json'),stringify({head,files,binaries,resource_sha256:native.resourceHash??null,overlay_assets:Replace,document_sha256:hash(await readFile(resolve(root,'document-wire.json'))),expected_sha256:hash(await readFile(resolve(root,'expected-resolved.json'))),compile_sha256:hash(await readFile(resolve(root,'expected-compile-resolved.json'))),at:new Date().toISOString()},null,2));
 }
-async function run(){
+async function runLocal(){
  const seal=parse(await readFile(resolve(root,'build-seal.json')));assert.deepEqual(await sourceFiles(),seal.files);
  for(const [n,v] of Object.entries(seal.binaries))assert.equal(hash(await readFile(resolve(root,n))),v.sha256);
  for(const [name,key] of [['document-wire.json','document_sha256'],['expected-resolved.json','expected_sha256'],['expected-compile-resolved.json','compile_sha256']])assert.equal(hash(await readFile(resolve(root,name))),seal[key]);
@@ -254,12 +259,81 @@ async function run(){
  const previous=controller.pid;await stop(controller);controller=await start('controller-reopened-y');assert.notEqual(previous,controller.pid);await rereadCompile('y');await exportNative('saved_draft','y','blob-y');
  await writeFile(resolve(root,'local-checkpoint.json'),stringify({first_controller_pid:firstPID,final_controller_pid:controller.pid,source:'saved_draft',original_blob_sha256:hash(original),full_14_field_compile_x_y:true,local_bidirectional_original_blob_and_zip:true,remaining:['explicit single Push six applied stages','Clients applied JSON/ZIP','runtime confirmation','PM independent final acceptance']},null,2));
 }
-if(mode==='build'){await build();console.log('Local build sealed: '+root)}else{
- let failure;try{await run()}catch(e){failure=e;await writeFile(resolve(root,'failure.json'),stringify({at:new Date().toISOString(),message:e.message,stack:e.stack},null,2))}finally{
-  for(const c of [...children].reverse())await stop(c);
-  await native.cleanup();
-  await browserTemp.close();
-  await writeFile(resolve(root,'controller-cleanup.json'),stringify({children:children.map(c=>({pid:c.pid,exit:c.exitCode,signal:c.signalCode})),local_material_completed:!failure,full_normal_acceptance:false},null,2));
+async function productTrust(){return browser('product-trust',async page=>{
+ await page.goto(base+'/nodes');await page.getByLabel('管理已有 Node',{exact:true}).selectOption(nodeID);
+ for(let n=1;n<=2;n++){
+  const [r]=await Promise.all([page.waitForResponse(r=>r.url().endsWith('/test-ssh')&&r.request().method()==='POST'),page.getByRole('button',{name:'测试 SSH（fresh）',exact:true}).click()]);
+  const raw=await r.text();await writeFile(resolve(root,'trust-fresh-'+n+'.json'),stringify({url:r.url(),status:r.status(),headers:await r.headersArray(),raw},null,2));
+  if(n===1&&r.status()===409){
+   const form=page.getByLabel('SSH 信任确认',{exact:true});await form.waitFor();assert.ok((await form.textContent()).includes(native.hostKeyFingerprint));
+   const [confirmed]=await Promise.all([page.waitForResponse(r=>r.url().endsWith('/ssh-host-key/confirm')&&r.request().method()==='POST'),form.getByRole('button',{name:'确认此主机密钥',exact:true}).click()]);await record(confirmed,'trust-confirm');
+  }else{const v=parse(raw);assert.equal(r.status(),200);assert.equal(v.ok,true);for(const step of ['dns','connect','auth','command'])assert.equal(v.data[step],true)}
  }
- if(failure)throw failure;console.log('Local checkpoint materials complete: '+root);
+})}
+async function pushRemote(){return browser('push',async page=>{
+ await page.goto(base+'/deployments');await page.getByLabel('Select a node',{exact:true}).selectOption(nodeID);
+ let posts=0;page.on('request',r=>{if(r.url().endsWith('/push')&&r.method()==='POST'){pushPending=true;posts++}});
+ const [r]=await Promise.all([page.waitForResponse(r=>r.url().endsWith('/push')&&r.request().method()==='POST'),page.getByRole('button',{name:'Push saved configuration',exact:true}).click()]);
+ const task=await record(r,'push',202);let result,reads=0;
+ await waitFor(async()=>{
+  const response=await fetch(base+'/api/v1/tasks/'+task.id),raw=await response.text();await writeFile(resolve(root,`push-task-read-${++reads}.json`),stringify({url:response.url,status:response.status,headers:[...response.headers],raw},null,2));
+  assert.equal(response.status,200);result=parse(raw);return ['succeeded','failed','canceled','interrupted'].includes(result.data.status);
+ });
+ pushPending=false;assert.equal(posts,1);await writeFile(resolve(root,'push-result.json'),stringify(result,null,2));
+ assert.equal(result.data.status,'succeeded');assert.equal(result.data.phase,'applied');
+ const p=result.data.payload,receipt=p.receipt;assert.equal(p.outcome,'applied');assert.equal(p.revision_id,task.payload.revision_id);assert.equal(receipt.ok,true);
+ const a=receipt.data.apply,e=receipt.data.enforcement;assert.equal(a.runningRevisionId,p.revision_id);assert.equal(a.runtimeState,'applied');assert.equal(e.Complete,true);assert.ok(e.CoreBootID);
+ assert.deepEqual(a.stages.map(v=>v.name),['validate','check-config','apply-config','reconcile-limits','apply-policy','record']);
+ for(const stage of a.stages){assert.equal(stage.status,'succeeded');assert.equal(stage.detail.revision_id,p.revision_id)}
+ assert.equal(a.stages[1].detail.binary_sha256,'64d46afb80adea1bf97a0d467e83f4a9ac1ebd0995891e84bca3f1a1d1affb1d');
+ const events=await fetch(base+'/api/v1/tasks/'+task.id+'/events');await writeFile(resolve(root,'push-events.txt'),await events.text());return result.data;
+})}
+async function trafficRemote(path,label,success){
+ trafficAttempts.push(label);const original=await readFile(path),v=await native.traffic(path,label);assert.equal(v.blob_sha256,hash(original));assert.deepEqual(await readFile(path),original);
+ if(success){assert.equal(v.curl.status,0);assert.equal(v.response.bytes,expected.payloads['expected-download.bin'].bytes);assert.equal(v.response.sha256,expected.payloads['expected-download.bin'].sha256);assert.equal(v.markers_after,v.markers_before+1);assert.equal(v.markers[0].upload_match,true);assert.equal(v.markers[0].sha256,expected.payloads['upload.bin'].sha256)}
+ else{assert.notEqual(v.curl.status,0);assert.equal(v.markers_after,v.markers_before)}
+ return v;
+}
+async function runRemote(){
+ const seal=parse(await readFile(resolve(root,'build-seal.json')));assert.deepEqual(await sourceFiles(),seal.files);assert.equal(native.resourceHash,seal.resource_sha256);
+ for(const [n,v] of Object.entries(seal.binaries))assert.equal(hash(await readFile(resolve(root,n))),v.sha256);
+ for(const [name,key] of [['document-wire.json','document_sha256'],['expected-resolved.json','expected_sha256'],['expected-compile-resolved.json','compile_sha256']])assert.equal(hash(await readFile(resolve(root,name))),seal[key]);
+ sources=parse(await readFile(resolve(root,'document-wire.json')));configs=parse(await readFile(resolve(root,'expected-resolved.json')));compileExpected=parse(await readFile(resolve(root,'expected-compile-resolved.json')));
+ await new Promise((ok,reject)=>{const s=netServer();s.once('error',reject);s.listen(ports.controller,'127.0.0.1',()=>s.close(ok))});
+ await native.setup();controller=await start('controller');await productTrust();await save('x');const firstPID=controller.pid;
+ await stop(controller);controller=await start('controller-reopened-x');assert.notEqual(firstPID,controller.pid);await rereadCompile('x');
+ const task=await pushRemote(),applied=await native.gate('push-applied'),confirmation=applied.snapshot.data.runtime_confirmation;
+ assert.equal(confirmation.error,null);assert.equal(confirmation.value.confirmed,true);assert.equal(confirmation.value.node_id,nodeID);assert.equal(confirmation.value.revision_id,task.payload.revision_id);assert.equal(confirmation.value.core_boot_id,task.payload.receipt.data.enforcement.CoreBootID);
+ const first=await exportNative('applied','x','blob-x');assert.equal(first.rows[0].source.revision_id,task.payload.revision_id);assert.equal(first.rows[0].runtime.state,'applied');
+ const blob=resolve(root,'blob-x.json'),original=await readFile(blob);await trafficRemote(blob,'first',true);await zipOriginals('applied');await trafficRemote(resolve(root,'zip-entry-1-original.json'),'zip-client-b',true);
+ const control=input.negative_control,member=input.sources.x.inbounds[0].final_mask.udp[control.index];
+ assert.equal(control.kind,'wrong_mkcp_aes_value');assert.equal(member.type,'mkcp-legacy');assert.equal(member.settings.header??'','');assert.equal(typeof member.settings.value,'string');assert.notEqual(member.settings.value,'');assert.equal(typeof control.value,'string');assert.notEqual(control.value,member.settings.value);
+ const wrong=clone(parse(original));wrong.outbounds[0].streamSettings.finalmask.udp[control.index].settings.value=control.value;const wrongPath=resolve(root,'wrong-aes-value.json');await writeFile(wrongPath,stringify(wrong,null,2)+'\n');
+ await trafficRemote(wrongPath,'wrong-aes-value',false);await trafficRemote(blob,'restored',true);assert.deepEqual(await readFile(blob),original);
+ await nativeHTTP('/clients/'+clientID,input.identity_y,'identity-y');await save('y');const previous=controller.pid;await stop(controller);controller=await start('controller-reopened-y');assert.notEqual(previous,controller.pid);await rereadCompile('y');
+ const stillApplied=await native.gate('after-y');assert.equal(stillApplied.snapshot.data.runtime_confirmation.value.revision_id,task.payload.revision_id);
+ const history=await exportNative('applied','x','applied-after-y');assert.equal(history.rows[0].identity.changed_since_source,true);assert.equal(history.rows[0].source.revision_id,task.payload.revision_id);
+ await exportNative('saved_draft','y','blob-y');await qualifications('applied');await native.gate('finished');
+ await writeFile(resolve(root,'product-proof.json'),stringify({task_id:task.id,revision_id:task.payload.revision_id,first_controller_pid:firstPID,final_controller_pid:controller.pid,original_blob_sha256:hash(original),full_14_field_compile_x_y:true,original_blob_and_second_zip_bidirectional:true,source_y_save_only:true,applied_x_historical_identity_preserved:true,single_explicit_push:true},null,2));
+}
+async function remoteComparisons(){
+ const comparisons=[],required=['first','zip-client-b','restored'];
+ for(const label of required)for(const [suffix,wanted] of [['payload','upload.bin'],['response','expected-download.bin']]){
+  const path='remote-evidence/consumer/'+label+'-'+suffix+'.bin',actual=await readFile(resolve(root,path)),expectedBytes=await readFile(resolve(root,wanted));comparisons.push({path,bytes:actual.length,sha256:hash(actual),equal:actual.equals(expectedBytes)});
+ }
+ const markers=(await readFile(resolve(root,'remote-evidence/marker-events.jsonl'),'utf8')).trim().split('\n').filter(Boolean).map(line=>parse(line));
+ for(let i=0;i<markers.length;i++){const path='remote-evidence/marker-upload-'+i+'.bin',b=await readFile(resolve(root,path));comparisons.push({path,bytes:b.length,sha256:hash(b),equal:b.equals(await readFile(resolve(root,'upload.bin')))})}
+ const exact=required.every(label=>trafficAttempts.includes(label))&&comparisons.every(v=>v.equal)&&markers.length===required.length&&markers.every(v=>v.upload_match&&v.sha256===expected.payloads['upload.bin'].sha256&&v.response_sha256===expected.payloads['expected-download.bin'].sha256);
+ await writeFile(resolve(root,'remote-exact-bytes.json'),stringify({comparisons,marker_count:markers.length,exact_download_comparisons:exact},null,2));assert.equal(exact,true);return exact;
+}
+if(mode==='build'){await build();console.log('Build sealed; no remote write: '+root)}else{
+ let failure;try{await (providerPath?runRemote():runLocal())}catch(e){failure=e;await writeFile(resolve(root,'failure.json'),stringify({at:new Date().toISOString(),message:e.message,stack:e.stack},null,2))}finally{
+  if(pushPending){await writeFile(resolve(root,'pending-push.json'),stringify({controller_pid:controller.pid,action:'Resolve the original Push request/Task before stopping or writing'}));throw failure}
+  for(const c of [...children].reverse())await stop(c);
+  try{await native.cleanup()}catch(e){await writeFile(resolve(root,'cleanup-failure.json'),stringify({message:e.message,stack:e.stack}));throw e}
+  let exact=false;if(providerPath&&!failure)exact=await remoteComparisons();
+  await browserTemp.close();
+  await writeFile(resolve(root,'controller-cleanup.json'),stringify({children:children.map(c=>({pid:c.pid,exit:c.exitCode,signal:c.signalCode})),local_material_completed:!failure,full_normal_material_completed:!!providerPath&&!failure&&exact,full_normal_acceptance:false},null,2));
+ }
+ if(failure)throw failure;console.log((providerPath?'Normal product materials complete: ':'Local checkpoint materials complete: ')+root);
 }

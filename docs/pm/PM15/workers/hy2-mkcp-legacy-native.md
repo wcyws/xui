@@ -14,6 +14,14 @@
 
 当前有界接续只用新 `pm-normal-r3` 自构建并完整执行既有本机材料。具体收益是已证实的默认目标规则与既有正常链直接相接，修正仅一个源码明确的测试访问条件，不改协议或通过删数组凑成功；可信边界仍为本人封存/唯一分支/固定 Core/原 source/完整 literal。该依据到 r3 实际结果或新材料/来源/平台/资源反证即失效，随后据结果落实完整 Push/applied/独立终验的下一有限段，不沿用旧 r2 理由无限运行。
 
+`pm-normal-r3` 已自然 exit0，构建源 `a6ad333a4ec8cac36fbc97fdd31c4a2a9e3bb437`。X/Y 原 FinalMask Save、同 DB/key 新 Controller/profile 全回读和各完整 14 字段 Compile、原单 POST/preview/Blob、同次两 Client ZIP 原字节通过。固定官方 Core 消费原 Blob 与 ZIP 第二文件，分别收到完整 2089-byte upload、返回原 2270-byte download；AES index2 唯一错值 curl56/marker delta0，恢复未改原 Blob 后再次双向通过。PM 另核两份完整 oracle/Document、ZIP 各 entry 与同次 artifact、所有原件 hash、1519 源文件及三个 binary 不变，八进程 exit0/原 PID 消失、五端口释放。receipt 为本人 `pm-normal-r3/pm-independent-post-run-receipt.json`；仍只证明 saved_draft 本机链，不能推出 Push/applied 或完整终验。r2 原 curl28 和诊断原失败不删除。
+
+据用户继续完整 #2232 的明确授权，现落实下一有限段：在既有 `tools/hy2-mkcp-legacy-proof/{run,normal-native}.mjs` 内复用 tracked mask-chain/header-custom 的真实 SSH、CLI bootstrap、Agent/systemd、单次显式 Push 和原 Clients 消费，仅补本题必要接线；不修改旧 runner、provider 产品代码、mask、身份或共享 Core pin。先交 SUP 精确 VM 单写需求及保全/归还步骤，未取得实际 grant 不写 VM/NAS；本人独立 v5 输入/完整 literal 及双向 bytes 继续事前持有，现场只代入原声明的 cert/key/leaf token，真实 host/SSH 的资源 metadata 独立记录。现场同次正常流程须亲核 Task 六阶段 succeeded/applied、Node revision/runtime、原 applied JSON/ZIP 官方 Core 双向、Save-only Y 与历史 applied X/当前资格。无实现反证不重复已通过的 Go 范围或本机 r3。
+
+续任的具体收益是刚完整走通的同生产 Save/Compile/Clients 材料与完整本人 oracle 可直接连接真实 Push，交接会拆开这组独立封存及唯一 Core/marker 访问条件的理解；当前唯一绑定/paused0、精确九文件实现、原对象和权限、完整已验与未验分界都已定向核实，W 原 4107 仍 pending，未由 SUP 越级控制 W。此理由只到本次真实现场 normal 结果及独立审查 checkpoint；grant/现场 owner 或保全反证、未知写入结果、新平台拒绝、材料明显增长或上下文不可靠均提前结束。资源等待时只做不依赖 grant 的必要材料，不借目标未完增加运行；到点据完整目标是否已闭合落实交付或下一明确有限接续。
+
+W 原 4107 交接已决定且旧 turn completed；PM 不以已亲验 r3、普通 handle 或 delivered 代替真实接续。沿原创建权落实唯一同任务 W15-2232 继任，保持原 assigned/detached 和正式 Worker 身份、Sol/high、持久 nonfork/no-parent、零 helper/Reviewer。其有限结果是完整交回原生产接入与当前可运行 normal 材料：取得本次发布版本，全文自查适用 spec/provider/consumer 与原实现及必要 SSH/Push 材料接线，复用未变的本 Role 公共入口功能证据；必要修正仅上述 proof 三文件，生产反证先交 PM。不为回执/材料重跑已验网络，不读 PM/旧 W 私有 input/expected/key/DB，PM 只给一份不含值的 r3 安全 receipt；不占 VM/NAS。到唯一换绑、完整产物/版本取得和本 W 范围实际 delivered 或明确反证即交回 PM，完整产品 normal/独立终验仍由 PM 自有输入执行。最近独立 v5 原件已事前封存，不能用本次 W 输出重造。准备期只写新 W 自有安全 notes，实际 result/绑定和旧 4107 处理各取真实工具事实。
+
 ## 当前原任务与本任区间
 
 唯一 integrating PM15-2232，直属稳定 SUPERVISOR actual `01a1ba15-ce61-73e3-8d2b-3107344358e0`。原 [Issue #2232](https://github.com/wcyws/xui/issues/2232)、本 Task、分支 `codex/pm15-hy2-mkcp-legacy-2232` 和 assigned `/work/xui/.worktrees/pm15-hy2-mkcp-legacy-2232` 保持。初始基线 `af71f997a3645b4c74c0548f415d143697c221b8`、原 clean HEAD `f83b857a265518738a78e9e40686294c1d68c25e` 保留；新任正常集成 origin/main `26f1aa8b0eb8ad399a123936170bd86a2310c1ad` 为 `568ae1324e5a0dd5127759cdbacb0acbaf9f1e33`，没有另建产品分支。
@@ -120,7 +128,7 @@ Worker 本任只到上述实现/本机可验 checkpoint 和准确剩余 normal�
 
 PM 功能输出前，直接全文核 `httpapi/clients/update.go`、`clients/update_client.go` 与 `ClientPatch`：只有 name/email/vless_uuid/hy2_auth 可 PATCH，statistics identity 保持 immutable。v2 的手写 Y PATCH 错含 stat 字段，已在新 `private-acceptance-v3` 用自行确定的 UUID 替换该字段，并把完整 Compile Y 的两个 server tree/email 和 client_identities/CoreEmail 恢复为原统计身份；三个 native、Compile X、UDP 原数组、key/payload 均不变。v3 seal input=`437127666ca3daba854e99d212427525e6d07bf37f13ea0cc8023369d271d893`、expected=`803f2401efd6da631d7db55e814ecfa055449b5e273523e06eb132721a1c7353`，source hashes 与前后 seal 对应完整记录。此次是 Worker 返回后、任何 PM 功能输出前的公共 source 契约修正，不把 v3 整件称为派 W 前。
 
-当前有效 `private-acceptance-v4/seal.json` 在 r1 真实停止后、下一功能输出前封存：input 仍为上述 v3 hash，expected=`56a10689cd8f6c69128237608c55daebb6cc93fb17f297e83d9f878f1fe65315`。直接已读 producer 定义为 `ir.ValidateGraph` 的空 findings=[]，新预期只改两个 Compile.validation.findings 及 basis 的前后来源说明；没有读实际响应生成 expected。v1/v2/v3、r1 全部原件保持原址，旧 source 写法错误与实测失败不抹去；没有用 exporter/编译/W 输出倒造 expected。
+r2 使用的 `private-acceptance-v4/seal.json` 在 r1 真实停止后、下一功能输出前封存：input 仍为上述 v3 hash，expected=`56a10689cd8f6c69128237608c55daebb6cc93fb17f297e83d9f878f1fe65315`。直接已读 producer 定义为 `ir.ValidateGraph` 的空 findings=[]，新预期只改两个 Compile.validation.findings 及 basis 的前后来源说明；没有读实际响应生成 expected。v1/v2/v3、r1 全部原件保持原址，旧 source 写法错误与实测失败不抹去；没有用 exporter/编译/W 输出倒造 expected。当前 r3 使用的 v5 原件与具体 source 修正取本文顶部的当前接续，不覆盖任何旧版。
 
 PM 独审完整 spec、直接 provider/consumer、精确实现 diff 和全部材料，再在原产品分支自构建，使用本人上述封存输入/预期亲跑关键本机链。Worker 本机成功只是 Worker 证据，PM 首独核集成 checkpoint 如实分清已执行与未执行；原 source/count/query-only/错误/ZIP 公共 seam 只按必要变化验证，不重跑所有旧 accepted 矩阵。
 
@@ -132,8 +140,9 @@ PM 独审完整 spec、直接 provider/consumer、精确实现 diff 和全部材
 | 定向公有入口 | 原 baseline 两生产文件 overlay 的 mkcp unsupported RED 保留。PM `go test ./internal/controller/export ./internal/controller/httpapi/export -run 'MkcpLegacy\|MaskChain' -count=1` 两包通过；SQLite saved/applied/history、原值/重复、DNS 构造边界、精确字段、当前资格、ZIP 原 bytes/整包 null 和 query_only 在本题测试范围内。 |
 | PM r1 | 自构建、Save/重开/Compile 实际响应保留；只因独立预期空 findings 写法错误停止。原根、v1/v2/v3 和失败不抹去，v4 由真实 producer 修正。 |
 | PM r2 | 自构建与 Save/重开/完整 14 字段 Compile-X 通过；原单 POST/preview/Blob bytes2883、SHA256=`dd5e107c6c99b1a0ba8c2ae57f17f48e7b391090f93fc7fbfe6f3ece18d6aad7`。原完整 server JSON bytes5962、SHA256=`565dbd06ae9ba2b75fddc8ed16066e136203377e45d5d7a841cfaacb7fb4a9e4`；官方 Core 两端配置检查及真实启动通过，首 curl28/零 marker，双向未通过。 |
+| PM r3 / 当前已验 | 默认目标规则已由一次 logging-only 诊断确认；v5 在下一输出前只补本人 marker 的精确 allow。X/Y Save、同 DB/key 新进程/profile 全回读、各完整 14 字段 Compile、原 Blob/两个 ZIP entry、官方 Core 原 Blob/ZIP 第二文件双向、AES 唯一错值失败及原文件恢复、Y 和原资格通过。原 Blob SHA256=`3c26bd576bd8e31f57a01d737d5a044ad87dbe5cdcc2f01166fd7068f560ad8b`；八进程/五端口和全 seal/source/binary 另亲核。 |
 | 清理 / 原件 | PM 新根 `.local/pm2232-successor-01/pm-normal-r1/`、`pm-normal-r2/` 各保完整命令/响应/原文件/失败与 `pm-independent-post-run-receipt.json`。r2 四进程均消失、五端口释放，原完整 server/Blob hash 保持。旧 PM/W 根、seal、失败、树、ref、key/DB 均原址保持。 |
-| 未执行 / 下一点 | 本机 ZIP 原文件消费、AES 有意义负控/原 Blob 恢复、Save-only Y/资格链，以及正常 Push 六阶段/applied 与 PM 完整独立终验仍未完成。先在原任务范围定向诊断首 curl28 的实际原因，再决定唯一有界下一运行；本段不第三 run、不 merge/accept/PMdelivered。 |
+| 未执行 / 下一点 | 正常 Push 六阶段/applied、真实 Node/runtime、Save-only Y 对历史 applied X 的同链及 PM 完整独立终验仍未完成。用户已授权当前有限真实 normal 接线段；沿原资源权协调 actual grant，未取得不写 VM/NAS，不 merge/accept/PMdelivered。旧 r2 首 checkpoint 的停止限制及真实失败保持为该历史区间事实。 |
 
 新产品文档随同原分支发布；尚无 Worker 对本次新文档 commit 的 fetch/read 取得回执，留在下一正式接续步骤，不由旧 turn completed 推定最新文档已取得。独立预期与私有 input/key/DB 不向 Worker、共享 Git 或 Issue 公开；公开 checkpoint 只给来源、hash、退出值及已验/未验边界。
 
