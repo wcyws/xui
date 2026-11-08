@@ -7,17 +7,17 @@
 
 ## 当前唯一能力 #2246：正常 Xray 完整 Draft YAML 导入
 
-唯一正式PM14-2246/Issue2246直属稳定SUPERVISOR/#1403，tracking#1081；SUP现actual01a1b981-3100-7110-aea2-4165a1e84a8e，原PM01a1b862/assigned/唯一branch及原唯一W14-2247/#2247保持，不新建或唤醒旧accepted。完整合同与接续只取[当前Task](workers/draft-yaml-import.md#当前本任区间原-w-一次公开-normal-与首安全-checkpoint)/[Issue2246](https://github.com/wcyws/xui/issues/2246)。
+唯一PM14-2246现实际绑定`01a1b9c8-62c0-7830-aaf8-057a21cc0835`，直属稳定SUPERVISOR/#1403 actual01a1b981，原assigned/branch/Issue2246-tracking1081/唯一W14-2247保持。同一4085原result在旧PM真实c2已交清、自然completed/null/完整空queue后finish-handoff成功，旧archive另为complete；decision4090确认接任，原三区间/native首input/持久Sol-max never-full已亲核。完整当前授权和结果只取[当前Task](workers/draft-yaml-import.md#当前本任区间唯一同任务继任与公开结果只读复核)/[Issue2246](https://github.com/wcyws/xui/issues/2246)。
 
-sup4079的一次公开normal有限段已到界：先在f83c3960原位纠正Task摘要/当前区间，四受影响文档提交发布全文回读，原W完整Task95366bytes/SHA845e9b55取得handled4082后才运行。原4072首集成4077、固定W5f3→PM6672/e7ef的23blob/必要checks及其余已审文档复用；17catalog字段/72镜像、永久owner/output/calls不变，未为文档变化重跑tests/build。
+产品固定W5f3→PM6672/e7ef的15代码/8材料23blob与必要checks按4077已审版复用，本任逐blob核相符。原Task第7行在f83已原位修、W取得全95366bytes/SHA845e9b55及handled4082后，原五seal/完整八参/同源码binary在唯一normal-public-once-01 root于05:33:19.289491Z–05:33:33.743044Z仅一次正常Controller-browser运行，原exit0/passed-complete；额度1已用1，不再setup/normal/provider或重建。17catalog字段/72镜像/535行及永久owner/output/calls不改，不为文档重跑tests/build，不称e7ef当时八文档全过。
 
-产品固定W5f3dfb02094f2fda7117f8770a57cdd2925e2943→PM6672d715e1ef270ecbcc7156ecdb60da1820aaa3/e7ef74c8cbe7e39671e3223cf2da5eb653637927的同23blob：成熟Node→原typed→Import同tx/F03/SaveTx→lossless/acceptView完整接通，必要Go/REST/component/typecheck/标准build最终exit0；原setup仅build/runner语法检查与五ordinary文件0400事前封存保留。原W已delivered非accepted，首turn自然completed/null/notLoaded，PM仍唯一控制与文档单写者。
+原22白名单仅元摘要的读取缺口经SUP4090在同interval06内精确追加25已交JSON解除；本唯一PM完整只读13逻辑快照opaque密文/BLOB，SUP/W仍不读raw。本任实核25文件SHA/bytes、原File/HTTP六字段、五阶段全Document/metadata与五连续版本、同DB逻辑重开GET/Basic-local零写、两Save/两全14-config=json、nullable读与全13快照29表65schema/列行BLOB独立保全相符，原四主PID stopped0及六指定PID当前不存在。四文本/Basic先核后Save/五consumer DOM和不同profile是原runner真实断言，无逐阶段DOM dump；逻辑零写不冒物理SQL/WAL。
 
-唯一actor原W14-2247 actual01a1b923/current99f，在原`/work/xui/.worktrees/w14-draft-yaml-import-2247/.local/draft-yaml-import/normal-public-once-01`事前不存在root，以原五seal/八参数/同源码binary仅一次05:33:19.289491Z–05:33:33.743044Z正常Controller-browser运行，原normal exit0/passed-complete；checkpoint4083/delivered4084/自然completed-null与settled4086已由PM处理，未accepted。PM亲审两File六字段/四文本、同DB-key新PID-profile无Save回读、Basic四local先核后Save、两全14/config=json、null正常只读空视图、五版本/13份29表65schema完整保全与六PID退出。Conditional Templates分支仅原component证据、Clients missing未作本次normal证明，可选null Compile未执行。
+15原数字词元中13适用保存、两值仅source draft_version；源六字段仅解码，Document进目标Version+1。原PM全15落DB附加exit1/4085、W IndexError与LosslessNumber200对JS200两exit1/CDP request2-response2均保原件。本任首读取edited_texts KeyError/exit1与后次附加unconsumed B-version primitive类型比较exit1也保留：该原诊断为LosslessNumber描述符，value精确等于公开源词元；925项业务原值比较相符，失败脚本/false输出不改不重跑，不称审查全绿。完整安全比较与证明限制见Task interval06入口。
 
-原PMr1失败/r2仅12源据补项240成员264键与一次最低8调用/两14/29表通过、补充restore SaveTx摘要exit1/Patch读tx→Save写tx且内部SQL未实测、W首focused普通fixture失败、PM静态restored=primary错误与edited tag保留全如原；PM r2私有seal不动且本段不运行。无PM私有normal/新最小批次、终验PR-merge/accept/PM delivered或第二能力；#2243/#2239及全部accepted不唤醒，2232mask paused-failed和全部旧新树refs/cache/failure/private seals保持，零helper/SSH/VM/NAS/清理。来源见[Reference本题](REFERENCE_NOTES.md#2246-完整-draft-yaml-读取与原-import)。
+Conditional Templates required/default/__none__/切换仅component，Clients missing本次normal UI未验，可选null Compile未跑；A/applied是fixture，无Node/Core/Agent/SSH/真实流量。PM私有不同输入normal/产品终验/PR-merge/W accept/PM delivered/第二能力未执行。原r1/r2/12补项240成员264键/d15dda、SaveTx摘要exit1/Patch读tx→Save-writeDraft写tx/内部SQL未实测、focused与static restored=primary失败及edited tag保持；PM私有r2 seal/177原件不读不改。原W4083/4084/4086由旧PM处理非accepted，绑定通知与额度/保全安排本任已合并一次send，不新工作或普通ack gating。全部旧新树refs/cache/failure/private seals、accepted及2232mask paused-failed保持，零helper/SSH/VM/NAS/清理。
 
-两File CDP缓存读取request2/response2、W post-normal IndexError与只读LosslessNumber200对JS200比较两exit1均保留。PM附加全15词元落DB检查exit1也保留：两值仅源draft_version，原合同不复制，目标完整比较无损；未修断言或重跑。此边界误判及首结果到界使本人不续下一独验，已4085登记唯一同任务PM交接/needs_decision；current SUP981按原创建权实际落实，当前仅安全checkpoint/必要事实发布，未release或授权并写。
+本任只到原结果独立复核、必要四current/原Issue发布及首安全checkpoint；原完整目标仍在[Task](workers/draft-yaml-import.md)，稳定SUP在处理turn决定下一有限段或唯一同任务接续。Reference首集成授权/当时未normal已原位转历史，当前本段权限见[本题Reference](REFERENCE_NOTES.md#2246-完整-draft-yaml-读取与原-import)。
 
 ## 已验收能力 #2243：正常 Xray 下载已保存 Draft YAML
 

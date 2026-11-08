@@ -6,11 +6,41 @@ Owner PM14-2246，直属稳定SUPERVISOR/#1403；领域tracking #1081；唯一�
 
 管理员在正常Xray明确当前已保存Node，选择完整Draft YAML文件，看到中央和本地编辑替换影响，Cancel零提交，明确导入保存完整Document，正常回读/同DB-key新Controller-browser重开后继续原编辑、Save和完整Compile。现#2243已交YAML下载与#2239 JSON导入分别复用；YAML reader及原HTTP/REST/页面接线已集成；原W一次公开Controller/browser用户链已运行且原比较通过，具体未验分支见本段结果。PM私有不同输入独验及产品终验尚未执行。
 
-直接复用是最高优先：原C27-F06一次WithTx/GetTx→target.Version+1→C10-F03→SaveTx/readback、原HTTP/Common/REST lossless和DraftEditor action/acceptView必须优先采用，不另造SQL/validator/缓存/配置来源或通用解析框架。普通技术先完整Reference自主择优；关键业务改变或业务删除须沿PM→SUP说明，不自行决定。SUP不管理/读取/验收W，Worker只归PM；首区间、r2窄段与4072首集成区间均已结束；当前sup4079的一次公开normal已到首结果交回点，4085已登记唯一同任务PM交接；本人只完成本段安全checkpoint和必要事实发布，不运行PM私有normal或新最小批次，终验/产品PR-merge/accept/PM delivered仍未授权。
+直接复用是最高优先：原C27-F06一次WithTx/GetTx→target.Version+1→C10-F03→SaveTx/readback、原HTTP/Common/REST lossless和DraftEditor action/acceptView必须优先采用，不另造SQL/validator/缓存/配置来源或通用解析框架。普通技术先完整Reference自主择优；关键业务改变或业务删除须沿PM→SUP说明，不自行决定。SUP不管理/读取/验收W，Worker只归PM；首区间、r2窄段与4072/4079段均已结束。4085同任务交接已真实换绑到本任c8；当前仅按原interval06与SUP4090的25原件精确追加作同一次公开normal只读复核、必要四current/原Issue发布及首安全checkpoint。私有PM normal、新最小批次、终验/产品PR-merge/accept/PM delivered和第二能力仍未授权。
 
 源文件只提供Document，目标由当前path明确；目标当前Version+1、原CreatedAt/LastApplied保持、本次DB UpdatedAt。缺目标不初始化；不merge/默认填充，不复制源Node/身份/Binding/A-B/history，不自动Compile/Push/Task。原基础schema可保存而暂不可Compile；null/presence/typed大整数及RawMessage完整值保持，原JSON输入/错误/无query/单值1MiB等现行为不能因新格式悄悄改变。格式选择和读取技术在本次冻结明确，可作必要题内适配，但不得使用JS Number/通用float往返损失原导出能表达的值，不新加未要求的协议/Core/Binding限制。
 
-## 当前本任区间：原 W 一次公开 normal 与首安全 checkpoint
+## 当前本任区间：唯一同任务继任与公开结果只读复核
+
+稳定PM14-2246现actual `01a1b9c8-62c0-7830-aaf8-057a21cc0835`、首turn `01a1b9c8-62f8-78a3-b803-df91dc03b71f`，直属稳定SUPERVISOR/#1403 actual `01a1b981-3100-7110-aea2-4165a1e84a8e`；原assigned/branch/Issue2246-tracking1081/唯一W2247保持。原4085唯一request/result完整核过，creator/request/result/native首业务input三区间逐项相同，capi自有HOME/CODEX_HOME与认证仅stat、Sol-max never/full、持久nonfork/native no-parent已亲核。原PM真实c2 turn明确交回，fresh自然completed/error=null/完整空queue，无在途并写；同一result finish-handoff成功，archive另返回complete。decision4090已确认真实接任，4085由SUP在换绑后处理，不替原PMack。
+
+原22文件安全白名单最初只有审查摘要/opaque hash，完整HTTP/两14/13快照读取缺口曾准确报告，未把前任布尔当亲验。直属 `sup4090-pm2246-bound-original-evidence-01` / handled4092在原interval06内明确追加25个已交JSON，精确范围为`/work/xui/.local/supervisor-independent-capability-20261106/sup4090-result/pm-only-submitted-normal-read-scope.json`。仅当前实际绑定PM可完整只读比较13逻辑快照的普通fixture opaque密文/BLOB，不解密/输出credential；SUP/W的原排除仍保持。不读真实SQLite/WAL/key/controller配置、PM私有r1/r2 oracle/seal或表外文件，不运行normal/setup/provider/旧失败脚本，不改原输入expected/断言/输出。
+
+原创建请求/result/首input与以下三区间保持不变：
+
+```json
+{
+  "scope": "以唯一同账号同任务PM14-2246继任承接原Issue2246/Task/branch/assigned和原W14-2247；先核创建器三区间、真实身份及完整适用合同/公开固定结果、原4085决定与安全checkpoint，在执行权交清后原result换绑。仅对已完成的一次公开normal作可靠独立只读复核，厘清源metadata两个版本词元不复制与原附加失败的准确含义，核完整File-保存回读-同DB重开-Basic四local再Save-两14-nullable五consumer-五版本-13快照29表65schema-退出保全，补真正必要的四current文档/原Issue，全部失败原件和23blob/五seal保持。",
+  "end_condition": "原一次公开normal现有证据复核、实际绑定及必要当前事实发布完成后交首安全checkpoint，或首真实反证/具体依赖且独立可做穷尽即交回；明确每个已验未验及最短同能力接续，由稳定SUP处理turn独核并落实下一有限区间或唯一同任务接续。该段不再normal/provider/setup/旧失败脚本重跑，不PM私有normal/新expected/第三最小批次/第二修正run/终验PRmerge/accept/PMdelivered或第二能力。",
+  "review_triggers": "用户停令/关键业务删除；旧新实际turn、队列、暂停或owner单写执行权冲突/原对象unknown；安全白名单缺失或私有oracle/DB/key读取需求；完整合同或公开正常证据真实反证；任何产品/材料/断言/输入expected修订、额外run/新root/资源或证明明显增长、上下文不可靠。依DELIVERY三具体依据到界决定，不沿旧理由滚动，既定4085交接不撤销。"
+}
+```
+
+### 本任原件比较结果、限制与接续
+
+25原件共908351bytes的SHA/bytes逐一与已交pin相符，原五公开输入及23固定产品材料不变。五阶段完整Document/六字段metadata/五版本、other完整Draft、原File字节与HTTP六字段、同DB逻辑GET、两Save及两次完整14字段/config=json、13全快照29表65schema和独立全列行opaque/BLOB保全已独立比较相符；仅目标document/draft_version/updated_at允许变化。before/cancel、imported/reopened/basic-local、两组Compile前后、nullable-saved/nullable的完整原快照分别相等。实际非GET恰两import+两PATCH Save+两Compile，41原HTTP均200/loopback。原四PID stopped0/signal=null，连同原runner/outer六指定PID当前不存在；不冒全宿主证明。
+
+公开15数字词元中13适用保存，另外两个仅`/primary/draft_version`和`/nullable/draft_version`，与原numericEvidence的file/stages及原期望指针一致；完整typed解码六源字段，只有Document进入明确目标当前Version+1。原PM附加全15落DB的exit1与原4085决定保持。本任审查也分列保失败：首读把可缺省edited_texts按必填取值而KeyError/exit1，首脚本/输出保留；后次925项相符后附加unconsumed B-version的primitive类型条件exit1，原result该字段为LosslessNumber描述符，其value逐字等于原公开词元，来源为setup RawMessage→lossless parse→native JSON.stringify，不是新的持久传播规则。该附加条件不适用，原false/exit1不改不重跑，本任不称审查全绿；剩余原网络/退出元值另只读核相符。安全比较/失败源定位取`.local/draft-yaml-import/interval-06/public-normal-review-completion.json`与其中精确原件/hash。
+
+四文本/Cancel local、Basic先核四完整local再Save、nullable五真实DOM空选择与新profile取原固定runner真实断言/原complete结果，没有逐阶段DOM dump；本任不新开browser。writer UTC已独立核全run内且按四写严格递增，逐operation窗口仍是原runner证据。逻辑全状态相等不冒物理SQL/WAL观测。Conditional Templates required/default/__none__/切换仅原component，Clients missing未有本次normal UI证明，可选nullable-before-restore Compile未跑；A/applied只是fixture，无真实Node/Core/Agent/SSH/Apply/流量证明。
+
+原W绑定及额度/保全/剩余安排已合并一次`pm2246-w2247-successor-binding-interval06` send，额度1已用1，原root/结果/资源/失败保持，不重发、不新run或改产品8材料，不以普通ack/新checkpoint作为本任工作的门槛，W仍delivered非accepted且只由稳定PM管理。原r1/r2/240成员264键/d15dda、SaveTx摘要exit1/Patch读tx→Save-writeDraft写tx/内部SQL未实测、W focused旧fixture、PM静态restored=primary/edited tag与全部私有seal/177原件、旧树refs/cache/失败、accepted及2232mask暂停-failed按原址保全。
+
+本次恢复自查只续完成此原结果的必要四current原位纠偏、原branch发布全文回读、原Issue2246/1081/2247必要事实及首安全checkpoint。收益是已完成原值比较与本次绑定直接交清；当前授权/owner/13与15/诊断类型及已验未验均有具体原件，两个本任观察失败未冒产品反证或全绿。失效点仍为本次首安全checkpoint/真实反证或具体依赖，表外材料/新expected/provider/run/产品材料修订或上下文不可靠即停受影响动作交SUP。本段到界，由稳定SUP在处理turn决定下一有限段或唯一同任务接续；本任无PM私有normal、第二修正run/第三最小批次、终验产品PR/merge/W accept/PM delivered或第二能力。
+
+<a id="当前本任区间原-w-一次公开-normal-与首安全-checkpoint"></a>
+
+## 上一有限区间（已结束，aa00原记录）：原 W 一次公开 normal 与首安全 checkpoint
 
 `sup4079-pm2246-public-normal-once-01` 明确授原PM有界续任，handled4080。稳定SUPERVISOR/#1403现actual `01a1b981-3100-7110-aea2-4165a1e84a8e`，首turn01a1b981-3139-7b81-99e3-1e755835c3f6；只沿稳定parent报告，不私发旧SUP。原PM actual01a1b862-4ab0-7673-b944-b370f436c333/启动native turn01a1b98a-43db-7320-9b3d-fa391c02f1de；通知续回native turn01a1b9bc-5b31-70d3-a550-ee79ea7613a7仅完成已登记交接的材料，capi自有HOME/CODEX_HOME/认证owner-mode、Sol/max never/full、原assigned/branch/持久nonfork/native no-parent保持。原914自然completed/null，首集成4077已交；本段不是重建PM/W或延用4072无normal区间。
 
