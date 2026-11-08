@@ -169,6 +169,47 @@ released TCP/UDP ports. This hung run ended by controlled SIGTERM, not exit zero
 Original fixture seals and files remain unchanged; no actual output was used
 to modify the sealed expectations.
 
+PM integrated the four Worker commits into the original product branch at
+`82227ca5`. PM's own directed Go checks passed. Its private inputs, key, complete
+native/Compile expectations and payloads belong to the successor's own root;
+Worker fixtures or output are not PM's oracle. PM kept the original seals and
+corrected only source-contract mistakes in fresh versions: before PM functional
+output, v3 replaced the invalid statistics-identity PATCH with a declared mutable
+UUID and retained the immutable statistics identity. After r1 stopped, v4 changed
+the two empty `validation.findings` expectations from null to [] using the full
+`ir.ValidateGraph`/BuildNodeIR/CompileNode/HTTP producer source. It did not copy
+the observed response into the oracle or weaken the complete literal comparison.
+
+PM `pm-normal-r1`, built at `ef4ceff6`, passed Save-X and same DB/key reopen and
+retained the full Compile-X response. It stopped only at the independent empty
+findings expectation; Blob/Core/ZIP/negative/Y were not executed. Original v1-v3,
+r1 response and failure remain in place. Both Controllers exited and PM verified
+their disappearance and all five released ports.
+
+The one bounded PM `pm-normal-r2` used the sealed v4 and source
+`4e5803b03489e396478c97c7cb1be83cc21a55ad`. Save-X, fresh Controller/profile reread,
+the complete fourteen-field Compile-X and the original single-POST Clients
+preview/Blob comparison passed. Original Blob: 2883 bytes, SHA256
+`dd5e107c6c99b1a0ba8c2ae57f17f48e7b391090f93fc7fbfe6f3ece18d6aad7`;
+original complete server JSON: 5962 bytes, SHA256
+`565dbd06ae9ba2b75fddc8ed16066e136203377e45d5d7a841cfaacb7fb4a9e4`.
+Both official Core processes loaded these original files, passed config-test and
+actually started. First traffic failed: curl exit28 after 8001ms, zero response
+bytes and `marker_count=0`. The cause remains undetermined; the readiness warning
+about `xui-api` is not established as its cause. ZIP, negative control/restoration
+and Y did not execute. There is no successful bidirectional or complete normal
+claim. The raw traffic command retains exit28; `failure.json` retains the later
+ENOENT when the material read a nonexistent response file. The current material
+checks curl success before that file read to expose the first failure, has syntax
+validation and has not been rerun. This change does not fix the transfer.
+
+The r2 cleanup and PM's independent post-run receipt confirm both Controllers
+and both Core processes exited, all four PIDs disappeared, all five ports were
+released, the marker closed and original file hashes stayed unchanged. Every
+previous root, seal and failure is preserved. No third functional run is part of
+this interval; the next finite point is source-backed diagnosis of the actual
+first traffic failure, followed by an explicitly bounded original-file run.
+
 ## Worker interval reflection and PM continuation
 
 The first production checkpoint is mailbox message 4106. Production is inside

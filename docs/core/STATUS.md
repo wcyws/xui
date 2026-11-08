@@ -8,7 +8,7 @@
 
 VLESS 有序 TCP mask 已接入同次 Clients native/Blob/ZIP。Sudoku/header-custom 数组保原序、重复和原值，TCP Sudoku 可在任意位置。Worker RAW/TLS 有效阶段与 PM 独立 Maple/Slate WS/TLS 整场取各自固定 Core 原件，格式资格与实测动态连通范围分开。产品、生命周期和保管取原任务与 Issue。[能力与独验证据 #2230](../pm/PM15/workers/vless-tcp-mask-chain-native.md)
 
-HY2 有序 UDP mask 已接通同次 Clients native/ZIP。Lichen 和 PM 独立 Garnet 在固定 Core 上分别验证正常保存、应用、原文件双向、错序及原文件恢复。格式资格保原顺序、重复和多层 standalone，固定 Sudoku 只在末位。原来源、历史认证、当前资格、raw/Base64 与 ZIP 空包语义沿共享合同。[产品与原件 #2228](../pm/PM15/workers/hy2-udp-mask-chain-native.md)
+HY2 有序 UDP mask 已接通同次 Clients native/ZIP。#2228 的 Lichen 与独立 Garnet 固定 Core 正常保存、应用、双向和原文件恢复证据保持原范围。新增 #2232 mkcp-legacy 单项及合法组合已由唯一 W15-2232 实现、PM15-2232 审查集成；定向真实 SQLite/HTTP、来源/资格/零写与 ZIP 字节检查通过。PM 新根独验已到 Save/重开/完整14字段 Compile-X/原 Blob 和官方 server/client 启动，首次流量 curl28、零 marker，原因未定；ZIP 动态消费、负控恢复、Y、真实 Push/applied 与最终独验尚未完成，未 merge/accept/delivered。本任停止继续运行，原失败/封存/树/ref 保全，下一有限本机诊断及正常补完由原链明确；尚未占 NAS/VM。原序、重复、末位 Sudoku、历史身份/当前资格和 raw/Base64/整 ZIP-null 保持。[原组合 #2228](../pm/PM15/workers/hy2-udp-mask-chain-native.md) · [当前实现、反证与接续 #2232](../pm/PM15/workers/hy2-mkcp-legacy-native.md)
 
 [#2226 HY2单UDP header-custom](../pm/PM15/workers/hy2-udp-header-custom-native.md)已实现并集成固定候选完整native/Clients原Blob/ZIP，产品/spec/provider独审及不同预封Alder/Rowan完整正常链已通过。保mode/null/顺序/精确uint64、历史auth和当前Binding/B/A/runtime；UDP实际选中metadata精准unsupported，URI-null不放宽raw/Base64或mixed整ZIP-null。五正例原bytes与有限负控恢复的准确范围取Task，standalone不是强制认证。最终产品review/唯一PR/main、Role验收归档与资源保管按本题终包及原Issue实际记录；535 Functions、owner及实际边不变。
 

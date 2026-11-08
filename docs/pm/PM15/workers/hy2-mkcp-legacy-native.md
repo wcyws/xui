@@ -20,9 +20,13 @@
 
 PM 续任只做首独核集成 checkpoint。`pm-normal-r1` 自构建通过并真实执行 X Save、同 DB/key 新 Controller/browser 全回读及完整 14 字段 Compile 响应；完整 config/json、身份、映射和 trace 与独立预期一致，唯一差异为手写 validation.findings=null、实际 []。run 已停止，未执行 PM Blob/ZIP/Core/负控/Y，两 Controller exit0、PID 消失及五端口释放已亲核，原根/响应/失败保留。全文核真实 `ir.ValidateGraph`，它明确把 nil findings 变为 []；BuildNodeIR、CompileNode 和 HTTP 保原 report。新 v4 仅按此 producer 修正 X/Y 两处完整 literal 和来源说明，input/key/payload/三个 native/其他 Compile 值均不变。
 
-在用户现有明确继续授权下，本次仅延续原 scope 中尚未完成的关键本机独验，不跨原 end_condition 或第二能力：下一小段用新 `pm-normal-r2`、有效 v4 seal 再做一次完整关键链。连续性收益是刚核实的单个报告 shape 与同生产源码、原输入、完整 config/json 及尚未执行的 Blob/ZIP/Core 直接相接；现在换任会拆开这项真实源核对和有界材料执行。当前唯一 owner/原分支/权限、全量旧根/封存、真实已验/未验边界仍可核，没有修改生产行为或从结果拷贝 expected。原材料按 input 的实际 index/value 选 AES 单负控，保数组和原文件，native x/zip_x/y 直接对齐。此理由仅到 r2 的实际结果或新的材料/来源/平台/权限反证即失效，随后交首可验 checkpoint 与精确下一接续点；不自动第三次运行、不重新派 W。按 [DELIVERY 恢复自查](../../../core/DELIVERY.md#上下文恢复自查)到点重新决定；扩原有限区间仍须明确授权。
+用户明确继续授权下的有限 `pm-normal-r2` 已完成一次实际执行，构建源 `4e5803b03489e396478c97c7cb1be83cc21a55ad`、有效 v4 seal。原续任收益是刚核实的单个报告 shape 与同生产源码、原输入及未执行 Blob/Core 直接相接；本次并未改生产行为或从结果拷贝 expected。X 正常 FinalMask Save、同 DB/key 新 Controller/profile 完整回读、完整 14 字段 Compile-X 和同次 Clients 单 POST/原 preview/下载 Blob 均通过。原完整 compiled server JSON 和原 Blob 由固定官方 Core 两端加载并真实启动；首个双向尝试却 curl exit28、8001ms 零返回字节、marker_count=0，原因尚未确定。材料随后读不存在的 response 文件，原 failure.json 保留 ENOENT，first-traffic-command.json 保留真实 curl 错误。两个 Controller、两个 Core 已退出，PM 独立核四 PID 消失及五端口释放；ZIP/负控恢复/Y 均未执行。
 
-本段生产实现已集成，PM 本机独验和完整正常终验尚待；冻结、公共 seam 和 Core 启动均不是完整交付。不占 NAS/VM，不 merge、accept 或 PMdelivered。PM 是唯一 Worker 控制者；零 helper，无新 Reviewer。新请求若再次被平台拒绝，保存原请求/错误并停止该请求，不改词重试、不另 create 替代；不隐藏 mkcp-legacy 的实际封装含义或编写规避检查的提示。
+本次 r2 已到原续任理由的明确失效点，按 [DELIVERY 恢复自查](../../../core/DELIVERY.md#上下文恢复自查)交清首可验实现 checkpoint；不自动第三次运行、不重新派 W、不占 NAS/VM。当前事实能可靠对齐唯一 owner、原区间/分支/权限、四版独立封存、真实已验/未验边界，但不足以再滚动增加材料修正和功能运行。材料只把 curl 成功检查移到 response 文件读取前，以保首错，未复跑，也未证明传输问题已修复。下一有限接续应先核原文件、Core 两端日志和固定 UDP 包裹/实际 HY2 调用，确定首个传输失败的具体依据；不得以 API readiness 的 xui-api warning 猜根因，或改 mask 顺序/原值凑成功。接续后仍须完成原 Blob 与 ZIP 第二文件双向、AES 单负控/原文件恢复、Y 和完整 Push/applied/PM 独立终验。
+
+用户本次明确无需通知 SUP。消息箱仅以普通 status 保存已执行的独审/集成/本机 checkpoint 和下一接续点；未调用会“沿原parent生成并通知decision”的 [request-handoff](../../../core/CODEX_ROLE_WORKFLOW.md#交接共用操作)，不冒称已登记 PM 换任。PM 保持原绑定/单写责任，W 的原 4107 交接请求保留，后续唯一同任务继任仍须沿原直接管理链创建；不由普通 handle 解除 W 交接，也不自行新建 PM 或以目标未完续跑。完整目标未 delivered。
+
+本段生产实现已集成并有 PM 首独核 checkpoint，Core 双向及完整正常终验尚待；冻结、公共 seam 和 Core 启动均不是完整交付。不占 NAS/VM，不 merge、accept 或 PMdelivered。PM 是唯一 Worker 控制者；零 helper，无新 Reviewer。新请求若再次被平台拒绝，保存原请求/错误并停止该请求，不改词重试、不另 create 替代；不隐藏 mkcp-legacy 的实际封装含义或编写规避检查的提示。
 
 ## 唯一产品结果与直接链
 
@@ -105,6 +109,19 @@ PM 功能输出前，直接全文核 `httpapi/clients/update.go`、`clients/upda
 当前有效 `private-acceptance-v4/seal.json` 在 r1 真实停止后、下一功能输出前封存：input 仍为上述 v3 hash，expected=`56a10689cd8f6c69128237608c55daebb6cc93fb17f297e83d9f878f1fe65315`。直接已读 producer 定义为 `ir.ValidateGraph` 的空 findings=[]，新预期只改两个 Compile.validation.findings 及 basis 的前后来源说明；没有读实际响应生成 expected。v1/v2/v3、r1 全部原件保持原址，旧 source 写法错误与实测失败不抹去；没有用 exporter/编译/W 输出倒造 expected。
 
 PM 独审完整 spec、直接 provider/consumer、精确实现 diff 和全部材料，再在原产品分支自构建，使用本人上述封存输入/预期亲跑关键本机链。Worker 本机成功只是 Worker 证据，PM 首独核集成 checkpoint 如实分清已执行与未执行；原 source/count/query-only/错误/ZIP 公共 seam 只按必要变化验证，不重跑所有旧 accepted 矩阵。
+
+### 首可验实现 checkpoint（2026-11-08）
+
+| 层次 | 实际结果与边界 |
+| --- | --- |
+| 生产实现 / PM 集成 | 唯一 W 四提交正常集成至 `82227ca5`；薄叶、单项分派和原 chain/encoder/provider/consumer 完整审读。PM `ef4ceff6` 只纠正材料 oracle 名称、声明的 AES index 和命令级 safe.directory/MPL 说明；未改 UDP 原值。 |
+| 定向公有入口 | 原 baseline 两生产文件 overlay 的 mkcp unsupported RED 保留。PM `go test ./internal/controller/export ./internal/controller/httpapi/export -run 'MkcpLegacy\|MaskChain' -count=1` 两包通过；SQLite saved/applied/history、原值/重复、DNS 构造边界、精确字段、当前资格、ZIP 原 bytes/整包 null 和 query_only 在本题测试范围内。 |
+| PM r1 | 自构建、Save/重开/Compile 实际响应保留；只因独立预期空 findings 写法错误停止。原根、v1/v2/v3 和失败不抹去，v4 由真实 producer 修正。 |
+| PM r2 | 自构建与 Save/重开/完整 14 字段 Compile-X 通过；原单 POST/preview/Blob bytes2883、SHA256=`dd5e107c6c99b1a0ba8c2ae57f17f48e7b391090f93fc7fbfe6f3ece18d6aad7`。原完整 server JSON bytes5962、SHA256=`565dbd06ae9ba2b75fddc8ed16066e136203377e45d5d7a841cfaacb7fb4a9e4`；官方 Core 两端配置检查及真实启动通过，首 curl28/零 marker，双向未通过。 |
+| 清理 / 原件 | PM 新根 `.local/pm2232-successor-01/pm-normal-r1/`、`pm-normal-r2/` 各保完整命令/响应/原文件/失败与 `pm-independent-post-run-receipt.json`。r2 四进程均消失、五端口释放，原完整 server/Blob hash 保持。旧 PM/W 根、seal、失败、树、ref、key/DB 均原址保持。 |
+| 未执行 / 下一点 | 本机 ZIP 原文件消费、AES 有意义负控/原 Blob 恢复、Save-only Y/资格链，以及正常 Push 六阶段/applied 与 PM 完整独立终验仍未完成。先在原任务范围定向诊断首 curl28 的实际原因，再决定唯一有界下一运行；本段不第三 run、不 merge/accept/PMdelivered。 |
+
+新产品文档随同原分支发布；尚无 Worker 对本次新文档 commit 的 fetch/read 取得回执，留在下一正式接续步骤，不由旧 turn completed 推定最新文档已取得。独立预期与私有 input/key/DB 不向 Worker、共享 Git 或 Issue 公开；公开 checkpoint 只给来源、hash、退出值及已验/未验边界。
 
 原完整用户结果仍须 Save→重开→Compile→正常显式一次 Push 的 Task/Agent/systemd 六阶段 succeeded/applied→Clients applied JSON/ZIP 原 bytes→固定官方 Core 双向消费、原文件恢复、Save-only Y/applied X 历史身份与当前资格→PM 不同输入的独立终验。**本段不操作 NAS/VM，此完整 normal 和最终 review/merge/accept 尚未完成。** 本机 server/Core 启动不是 Push，也不造 applied revision/runtime confirmation。现场资源依赖交 SUP 具体目标、步骤、fresh owner 和单写需求，沿已有授权协调，不逐普通检查点向用户加审批。到首实现 checkpoint，由 SUP 处理并落实下一有限段或唯一同任务接续，本任不得自扩。
 

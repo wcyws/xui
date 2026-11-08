@@ -2,7 +2,7 @@
 
 ## HY2 有序 UDP mask 组合 #2228
 
-两个 Client 各经一次 F09/F06/F08 取得自己的完整 native 文件。ZIP 保本次各项原 content 字节，合法 native 的 URI 可为 null。任一项缺 artifact 时整包为空，仍保逐 Client 原结果。Lichen 和独立 Garnet 均核两条目与同一次响应逐字节一致，并由固定 Core 直接消费第二原文件。[组合合同与原件](hy2-udp-mask-chain-native.md)
+两个 Client 各经一次 F09/F06/F08 取得自己的完整 native 文件；同链新增单项及合法组合 mkcp-legacy，保各自原数组、header/value、认证与来源资格。ZIP 保本次各项原 content 字节，合法 native 的 URI 可为 null。任一项缺 artifact 时整包为空，仍保逐 Client 原结果；mandatory 保 cause/零整体结果，不产生 partial。Lichen 和独立 Garnet 的两原条目及第二原文件消费保持 #2228 原范围。#2232 已有真实 SQLite/HTTP 的两条目原字节和 mixed-null 检查；其 PM 本机流程停于首 Blob 流量超时，真实 ZIP 动态消费与完整正常未验。[原组合与原件](hy2-udp-mask-chain-native.md) · [mkcp 当前合同与剩余](hy2-mkcp-legacy-native.md)
 
 ## HY2 单 UDP header-custom #2226
 

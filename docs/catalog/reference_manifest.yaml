@@ -241,6 +241,21 @@ repositories:
     rejected: per-read uuid, SSH reconnect or changed kernel release alone as reboot proof, writing boot markers, direct QEMU kernel boot as GRUB-default proof, operating-system boot as Core or limit readiness
     verification: fixed Linux and current SSH source read; independent dated Debian12 qcow2 and exact Linux50 deb verified against official SHA512 and SHA256; original pre-dispatch cloud input and verified downloads retained; updated pre-operation caller VM input used actual installed52 and original GRUB default UI, real kernel boot IDs53-to52 and a later same52 boot independently observed through normal System-Task-SSH; old boot at300seconds remained unknown with actual exit0, no replay; full same-boot SystemInfo, canonical Node-state and center preservation proven, no Core or Docker readiness claim
 - id: xray-core
+  hy2_mkcp_legacy_native_2232_reference:
+    document: docs/pm/PM15/REFERENCE_NOTES.md
+    contract: docs/pm/PM15/workers/hy2-mkcp-legacy-native.md
+    reviewed_at: '2026-11-08'
+    commit: 5ca6f4b7d4dc20a881d4330e498892697627ec0c
+    latest_compared_commit: 3d3a5041593ff1ddae7b7742c6bd85f62c6ab848
+    license: MPL-2.0
+    files: [infra/conf/transport_finalmask.go, infra/conf/loader.go, transport/internet/finalmask/finalmask.go, transport/internet/finalmask/mkcp/original/config.go, transport/internet/finalmask/mkcp/original/conn.go, transport/internet/finalmask/mkcp/aes128gcm/config.go, transport/internet/finalmask/mkcp/aes128gcm/conn.go, transport/internet/finalmask/mkcp/header/config.go, transport/internet/finalmask/mkcp/header/conn.go, transport/internet/finalmask/mkcp/header/header_dns.go, transport/internet/finalmask/mkcp/header/header_dtls.go, transport/internet/finalmask/mkcp/header/header_srtp.go, transport/internet/finalmask/mkcp/header/header_utp.go, transport/internet/finalmask/mkcp/header/header_wechat.go, transport/internet/finalmask/mkcp/header/header_wireguard.go, transport/internet/hysteria/dialer.go, transport/internet/hysteria/hub.go]
+    units_read: [MkcpLegacy_and_Mask_Build, original_AES_and_six_headers, complete_DNS_pack, fixed_UDP_manager_and_HY2_wrap_sites]
+    adopted: existing XUI same-source chain builder and native encoder; header-value leaf eligibility and exact DNS byte construction; original order, repeats, null and values
+    rejected: Core upgrade, new transport or URI, dynamic packet interpreter, defaults writeback, DNS hostname rules replacing the fixed constructor
+    comparison: the two Build units and DNS source match within the compared reads; latest UDP manager API differs and is not adopted
+    code_copied: true
+    code_copied_scope: packDomainName renamed, comments and empty default omitted; caller rejects the fixed constructor slice overflow
+    proof_boundary: directed SQLite and HTTP checks pass; independent local full Compile-X and original server JSON and Blob loaded by actual fixed Core pair; first transfer curl28 with zero marker; complete normal remains unverified
   vless_tcp_mask_chain_native_2230_reference:
     document: docs/pm/PM15/REFERENCE_NOTES.md
     contract: docs/pm/PM15/workers/vless-tcp-mask-chain-native.md
@@ -501,6 +516,19 @@ repositories:
     code_copied: false
 
 - id: 3x-ui
+  hy2_mkcp_legacy_native_2232_reference:
+    document: docs/pm/PM15/REFERENCE_NOTES.md
+    contract: docs/pm/PM15/workers/hy2-mkcp-legacy-native.md
+    reviewed_at: '2026-11-08'
+    commit: 2730e4d071ae7d05225d44930463fccfa89b630e
+    latest_compared_commit: e535df03745c5ad003ae48e812024eb5fdc2124d
+    license: GPL-3.0
+    files: [internal/sub/json_service.go]
+    latest_form_file: frontend/FinalMaskForm.tsx
+    units_read: [streamData, applyGlobalFinalMask, genHysteriaOutbound, targeted_UDP_mkcp_settings_and_form]
+    adopted: native outbound and stream layering comparison; actual production reuses XUI PreparedEndpoint, public parameters, encoder and original Clients consumers
+    rejected: copied GPL implementation, global mask merge or defaults, server-only filter or Hop as XUI restrictions, listen-derived endpoints and masquerade
+    code_copied: false
   vless_tcp_mask_chain_native_2230_reference:
     document: docs/pm/PM15/REFERENCE_NOTES.md
     contract: docs/pm/PM15/workers/vless-tcp-mask-chain-native.md

@@ -84,6 +84,10 @@ reference_projects/<owner>__<repository>/
 
 固定 Xray `5ca6f4b7` 的 UDP loader、manager 和两端 HY2 入口决定反向包裹与标准 Salamander 分组，固定 Sudoku 构造决定末位约束。UDP header-custom 原 matcher 的拦截和透传由双 standalone 实拨及碰撞包迹核对。定向比较 `043d2e47` 的 wrapper 接口和位置规则变化后，产品采用固定版行为，复用 XUI 的叶检查和 encoder。正常原文件消费由 Lichen 和 Garnet 分别验证。[原件与 MPL-2.0 来源](../pm/PM15/REFERENCE_NOTES.md#hy2-有序-udp-mask-组合-2228)
 
+### HY2 mkcp-legacy #2232
+
+固定 Xray `5ca6f4b7` 的 MkcpLegacy/Mask Build、original/AES128GCM、六 header 和 DNS pack 决定 header/value 及构造资格。生产在 XUI 原数组 builder 内增加薄叶并复用同次 PreparedEndpoint、公开 HY2 参数、encoder 和 F09/F07/HTTP/Blob；仅 DNS 字节算法作 MPL-2.0 适配，保精确来源及 256-byte slice 限制。所比 Core `3d3a5041` 的两 Build/DNS 同义，manager API 有差异；3x-ui 固定 `2730e4d0` 与所比 `e535df03` 只作完整结构/form 对照，未复制 GPL 代码或默认值。公开构造接缝、定向生产检查与真实本机传输失败分别取证，完整正常未验。[实际采用与差异](../pm/PM15/REFERENCE_NOTES.md#hy2-mkcp-legacy-2232)
+
 ### HY2 单 UDP header-custom #2226
 
 [本题](../pm/PM15/workers/hy2-udp-header-custom-native.md)复用首冻结固定Core `5ca6f4b7` 的UDPItem/HeaderCustomUDP.Build、完整udp/evaluator/state/config、range与真实Hysteria包裹入口阅读及指定fresh `a52db8f6` 定向比较；3x-ui `2730e4d0`/`83ea59fb` 的streamData/tlsData/genHy只作完整native层次对照，不复制GPL代码。采用mode/两单数组/七字段及共享类型/长度/纯uint64事实，保MPL精确来源；metadata matcher反证、standalone透传、采用排除与两个独立normal证明取[PM15记录](../pm/PM15/REFERENCE_NOTES.md#hy2-单-udp-header-custom-2226)。不移动共享pin，不称整个latest同义。

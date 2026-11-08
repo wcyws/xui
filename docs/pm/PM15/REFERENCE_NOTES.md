@@ -6,7 +6,7 @@
 
 | 完整适用单元 | 实际采用与必要差异 |
 |---|---|
-| 固定 infra/conf 的 UDP loader、MkcpLegacy/Mask Build 和 loader.go；mkcp original/AES/header config/conn、六 header constructor、完整 DNS pack | header/value 两 string，缺省/null 的真实空语义；空 header 空 value original、非空 value AES128GCM、case-insensitive 六 header，DNS 默认只由 Core 内部使用。只校验实际固定构造，保原字段和值；DNS 薄适配如复制来源须精确 MPL-2.0 标注 |
+| 固定 infra/conf 的 UDP loader、MkcpLegacy/Mask Build 和 loader.go；mkcp original/AES/header config/conn、六 header constructor、完整 DNS pack | 生产 `hysteria2_mkcp_legacy_native.go` 实际复用 headerFields/headerString 并适配固定 packDomainName，保 header/value、null 和原值；改函数名、省注释/空 default，MPL-2.0 与固定源码链接已标注。空 header/value 为 original、空 header 且非空 value 为 AES128GCM、六 header case-insensitive 且不 trim，DNS 内部默认不写回；仅拒构造失败或越过 256-byte slice。逐代码 token 比对仅上述非行为差异 |
 | 固定 UDP manager 反向包裹/HeaderConn 分组、HY2 dialer/hub 实调用与已交叶构造；指定最新 manager/Build/DNS | MkcpLegacy.Build、Mask.Build、整个 header_dns.go 与所比 latest 相同；manager 新接口不能套固定 Core。Sudoku 末位与既有原序/重复/多层 standalone 不改，不另解释动态包或升级 Core |
 | XUI F01/F09/F06/F08/F07、hysteria2Query、xrayClientParameters/encodeXrayClient 和原叶校验；生产 root、Draft/frozen/applied、REST/两 Dialog/Blob、FinalMask/Save/Compile | 原同次 prepared/final/member/源/资格闭环直接复用。新增只单 mkcp 分派和原 chain 的叶 case，不另编码、造 URI、source 或框架 |
 | tracked hy2-udp-mask-chain-proof 的完整 prepare/run/normal-native/README 与 header-custom README | 新本机材料直接调用原 prepare 的 init/document-wire，必要适配正常 browser/固定 build/Core/Blob/ZIP 单元；原远端 custody/硬编码模式不假冒适用于 #2232，不改旧 runner/证据 |
@@ -14,7 +14,7 @@
 
 新下载官方 ZIP `8195d909f1109b8f3d99eefe401a3c451d7bf4af71f24d3815420f77e5dd2a40`、binary `64d46afb80adea1bf97a0d467e83f4a9ac1ebd0995891e84bca3f1a1d1affb1d`，实 version 26.7.28/5ca6f4b。公开 browser URL 首下载 HTTP504 保留，公开 release asset API 正常取得并校验；没有重放旧 probe。
 
-本人事前封存 `core-constructor-r1` 七组：null/original、AES、混合 DNS/空白 Unicode/escaped dot、63-byte label、254-byte name 实际 listener 成功并 stop exit0；64-byte label config-test0但 listener255/bad rdata，255-byte name config-test0但 listener2/原 slice-bounds panic。按固定 256-byte buffer 实构造拒绝失败 value，不能据 config-test0 放行。全命令/原失败/七子进程 reaped 在本人新根，只有 Core 接缝、没有产品 normal 或双向链声明。PM 主验三个完整 native/两个14字段 Compile/双向文件派 W 前独立 seal；完整实现、normal 与最终验收取 [唯一 Task](workers/hy2-mkcp-legacy-native.md)。
+本人事前封存 `core-constructor-r1` 七组：null/original、AES、混合 DNS/空白 Unicode/escaped dot、63-byte label、254-byte name 实际 listener 成功并 stop exit0；64-byte label config-test0但 listener255/bad rdata，255-byte name config-test0但 listener2/原 slice-bounds panic。按固定 256-byte buffer 实构造拒绝失败 value，不能据 config-test0 放行。全命令/原失败/七子进程 reaped 在本人新根，原接缝没有产品双向声明。唯一 W 九文件已集成；PM 定向公有入口检查通过，独立材料的 ClientPatch 统计身份和空 findings 写法经真实源纠正并保原 seal/失败。PM r2 完整 Compile-X、同次原 Blob 与官方两端真实启动通过，首 curl28/零 marker，后续 ZIP/负控/Y 与完整正常未执行；材料检查顺序已改为先保实际 curl 失败，未再 run。来源、前后封存和首可验 checkpoint 取 [唯一 Task](workers/hy2-mkcp-legacy-native.md)。
 
 ## VLESS 有序 TCP mask #2230
 

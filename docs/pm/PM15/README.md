@@ -2,7 +2,7 @@
 
 ## 当前能力
 
-当前唯一 [#2232 HY2 mkcp-legacy UDP FinalMask](workers/hy2-mkcp-legacy-native.md) 由正式同任务继任 PM15-2232 沿原 Issue/Task/分支继续。唯一 W15-2232 已交回九文件实现与公共 SQLite/HTTP 功能证据；F06 单项分派和薄新叶已正常集成，直接复用 XUI 导出链和 tracked 正常材料。Worker 本机材料仅到 X Save/重开/完整 Compile/原 Blob/官方 server 启动。用户直接授权解除本次暂停后，PM 正按本人独立封存输入进行一次有界本机独验；完整 Push/applied JSON/ZIP/Core 与独立终验未完成，不 merge/accept/PMdelivered。区间、源码采用、原 failed/cyberPolicy、封存修正及准确剩余均取原 Task。 [当前计划](PLAN.md)
+当前唯一 [#2232 HY2 mkcp-legacy UDP FinalMask](workers/hy2-mkcp-legacy-native.md) 由正式同任务继任 PM15-2232 沿原 Issue/Task/分支继续。唯一 W15-2232 已交回九文件实现与公共 SQLite/HTTP 功能证据；F06 单项分派和薄新叶已由 PM 独审、正常集成，直接复用 XUI 导出链和 tracked 正常材料。用户直接授权解除本次暂停后，PM 用本人封存输入自构建亲验，r2 正常 Save/重开/完整 14 字段 Compile-X、原单 POST/preview/Blob 和固定官方 Core 两端加载/真实启动通过，首双向尝试 curl28、零 marker，原因未知。本段已交首可验 checkpoint，未执行本机 ZIP/负控恢复/Y，完整 Push/applied JSON/ZIP/Core 与独立终验仍缺，不 merge/accept/PMdelivered。原 failed/cyberPolicy、全部失败/封存修正、清理和准确下一接续点均取原 Task。 [当前计划](PLAN.md)
 
 VLESS 有序 TCP mask 已接通正常 FinalMask Save、显式 Push 与 Clients 原 Blob/ZIP。原 native `xray_json` 保同次 PreparedEndpoint 内 Sudoku/header-custom 的完整顺序、重复和原值，来源、历史认证与当前资格沿原合同。固定 Core 的 RAW/TLS 有效阶段和 PM 精确头 WS/TLS 整场各有原件。[产品合同与独验证据 #2230](workers/vless-tcp-mask-chain-native.md) · [当前计划](PLAN.md)
 

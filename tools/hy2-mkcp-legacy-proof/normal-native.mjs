@@ -66,9 +66,10 @@ export async function normalNative(root,input,expected) {
   } finally {ended=await stop(client);await store(label+'-exit.json',ended)}
   assert.deepEqual(await readFile(path),original);assert.deepEqual(await readFile(serverPath),serverOriginal);
   const after=events.length;let response=null;
+  if(success)assert.equal(curl.exit,0,curl.stderr);
   try {const b=await readFile(resolve(root,label+'-response.bin'));response={bytes:b.length,sha256:hash(b)};if(success)assert.deepEqual(b,await readFile(resolve(root,'expected-download.bin')))}catch(e){if(e.code!=='ENOENT')throw e;if(success)throw e}
   await store(label+'-result.json',{success_expected:success,original_config_sha256:hash(original),server_config_sha256:hash(serverOriginal),curl,process_exit:ended,markers_before:before,markers_after:after,response});
-  if(success){assert.equal(curl.exit,0,curl.stderr);assert.equal(after,before+1);assert.equal(events[before].upload_match,true);assert.equal(events[before].sha256,expected.payloads['upload.bin'].sha256);assert.equal(response.sha256,expected.payloads['expected-download.bin'].sha256)}
+  if(success){assert.equal(after,before+1);assert.equal(events[before].upload_match,true);assert.equal(events[before].sha256,expected.payloads['upload.bin'].sha256);assert.equal(response.sha256,expected.payloads['expected-download.bin'].sha256)}
   else {assert.notEqual(curl.exit,0);assert.equal(after,before)}
  }
  async function cleanup() {
