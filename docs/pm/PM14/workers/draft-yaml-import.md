@@ -220,3 +220,49 @@ PM须在未来派W前，用自己的新普通literal封存**不同于本首provi
 3. 失效点：原理由只至这份完整checkpoint。新生产路径/业务行为或删除、typed/YAML精度反证、owner/暂停/旧accepted/私料冲突、需要显著新增材料或上下文判断不可靠立即交SUP，不能沿本首理由继续实现/正常proof/PR。
 
 直属SUP下一接续点：独核本Task完整冻结、原首结果/target metadata/call状态与精确候选字段，明确同能力下一有限区间或唯一同任务接续。建议下一产品段先完成PM派前不同normal literal与实际Compiler最小依据，再唯一W交回完整读取/HTTP/REST/页面接线和8个可运行材料、相关focused/build结果，由PM首审查/首集成形成checkpoint；该建议在首区间尚无创建权；现SUP已授权上方新区间及前置成立后创建唯一正式W，normal额度、PR/merge仍未授权。SUP如判当前上下文不适合该段则安排唯一同任务继任，继续原#2246/branch/Task/证据与保全，不另选能力、不唤醒旧accepted或解除#2232。
+
+## 本段首封存、真实 Compiler 反证与到界
+
+本段指令已在原native turn明确handled回执4066，首次status确认实际首input三区间与Task新区间相等；capi/Sol-max/never-full/assigned/原PM及SUP实际绑定和persistent/no-parent都实核，paused=0、queue空。f238841完整冻结和新区间文档 `0db648315e71625b931a0c9f6fb15da76ef3af19` 已发布原唯一branch，三份文档的origin全文readback相等；原Issue2246/tracking1081体已发布必要新区间并全文readback相等，原历史保留。当前产品相对26f1aa8未改。
+
+### 派前独立 normal 封存元证据
+
+自有新seal版本1于 `2026-11-08T01:05:40.324903+00:00` 先于任何本段candidate/DB/Compiler输出封存；五文件uid1002/mode0400，原未来normal根不存在。input含新独立source/target/other六字段、metadata、大数/非规范排序和Client/Binding/A-B/history非零普通literal；expected含六完整Document阶段、五次版本/metadata、三Cancel零变化/全保全/数字词元，且事前给原14字段完整Compiler投影。edits的四非法文本、指定Basic tag及四恢复文本也事前给定。新源值/DB/key/oracle只归本PM，不供W或SUP读；公开只交此元证据与下方结果摘要。
+
+| 封存原文件 | SHA256 |
+|---|---|
+| input.json | `41b2cedb8972e3d191c5a974c208b4e65310592b33e1a3fe5231b482cce21d1f` |
+| expected.json | `a239311a21f3df9682768ddba7576651c19002f8ebc8eb6bcb6b6afbe08fc17d` |
+| primary.yaml | `61aa671b857a5ce3ce92d9adaaa380c58f182c148084985a64e9c28b0ab2b66e` |
+| nullable.yaml | `5ffcf1b6a56a974e53d42edb958057744a73ef967fa1b912a6110435390688d9` |
+| edits.json | `4b1fcfa8aa4c89ffe5cf9971b6aa04a6ea54f7ea7623d3af6c941bd901128789` |
+
+normal封存完整并不证明其Compiler预期正确。原seal/author-source hash、mtime/权限/原运行根不存在的证据取自有 `interval-02/seal-metadata.json`；此元文件无fixture值或key/DB内容。原五文件与manifest没有改写或另封成“通过”。
+
+### 原真实入口、首结果与首反证
+
+补读真实`drafts.FrozenCompilation/CompileFrozen`、`previewSnapshot.buildInput/projectInbound/projectClientIdentity/decodeRawPatch`、`xraymodel.BuildNodeIR`完整入口与实际VLESS/RAW/TLS/当前Core/API/身份约束、`compiler.CompileNode`及正常十四字段`CompileHandler`；独立literal使用当前受支持xray/26.7.28与明确loopback API。原Controller的relay装配也保持：原Service/Repository的`ReadRelaysTx`只读本次零Relay行，未建Relay或执行mask用例。首反证说明本人派前的Freedom输出投影漏掉了原stream/Sockopt分支，不能把这些来源的读取当完整normal预期已经通过。
+
+用Go1.27.1、原本地file-proxy/自有cache、`-mod=readonly`构建原公开JSON材料setup及自有最小调用（两个build均exit0）。只借setup的真实新DB/随机持久key/原迁移/repo准备自己的封存literal，不运行其normal runner。原计划一批primary→nullable→显式restore，其中两次原Compile；实际一次执行在首primary完整比较失败立即停下，后两阶段没有调用。
+
+实际primary调用 `2026-11-08T01:12:53.676412787Z` 至 `01:12:53.688713324Z`：原文件YAML→现Node/精确数字候选→原typed→原Import/F03/SaveTx/同SQLtx→完整新回读；调用exit0。原CompileHandler→CompilePreview→CompileFrozen→BuildNodeIR→CompileNode也返回HTTP200/error=null，完整14字段；不是启动Controller/browser/Core或正常用户证明。原Compiler只读的一次SQLtx包含Draft.GetTx一次、Binding list一次、GlobalClient.GetTx两次、原Relay.ReadRelaysTx一次；所有callback/return/close error为空。
+
+原事前完整六字段source、完整Document/typed/raw数值/string/null、目标Version+1、CreatedAt/applied保持、writer UTC UpdatedAt区间、同SQLtx Import和新GetTx均与literal相符。完整29表/schema/全部行/BLOB只变目标document/draft_version/updated_at，其他对象与source值保全；Compiler后的完整saved Draft仍等于保存return/readback，config与json全值相等。这些结果在第一份验证的失败点之前完成，不能改报整个批次通过。
+
+独立完整14字段比较 **exit1**，首差异为`Compile.config.outbounds[0]`完整keyset。后续只读原件定位：12字段与事前literal逐值相等，config/json均在两个Freedom出口多了本人事前预期遗漏的`streamSettings.sockopt`；其余完整config与每个outbound原有成员相等，实际sockopt逐值等于事前持久Sockopt。原因来自当前原`internal/xraymodel/compiler/outbounds.go:188`的`renderOutboundStreamSettings`，对Freedom/Socks/HTTP/WireGuard均返回原RenderSockopt的streamSettings。该源码SHA256 `e9785870dbc7b2e50eb377ca01db55e62e4264b180abc985ce430e47a3c8c564`，是原产品行为；本题没有产品故障修复或业务删除决定。
+
+原首次验证/HTTP/SQL/callback和新DB都留在自有`interval-02/`，私有raw入口不给W/SUP。原primary receipt SHA256 `09ce444066ff8b0127a10c57b163cdcb7c7b9242a0aae88ce5daa068ea5947e8`；原失败result SHA256 `3182c263f4db243e005bcbda8b3f8fbac4c3c8aef0f830a7f201d63af233e99a`。只读解释 `compiler-first-counter-analysis.json` 不替换原失败验证，不修改seal/expected/输入/调用材料，不再次跑provider到绿。
+
+### 已证、未证、控制与精确接续点
+
+已证派前封存存在/完整形状与来源独立、首primary真实YAML→typed/原Import/SQLite保存及一次实际可Compile返回；完整normal预期的首反证已定位。未证explicit restore最小Compiler阶段与完整前置；原nullable/restore调用、normal Controller/browser/Cancel/重开/Basic/五版本用户链均未执行。未建W/Reviewer，无产品代码/8公开材料提交、focused/typecheck/production build、PM亲审产品集成或完整产品验收。没有产品PR/merge、W验收或PM delivered。
+
+本段15代码/8材料/8文档与三catalog指定字段授权保持，但W创建依赖前置完整成立；此处不派W。所有原branch/旧新树/refs/failure/cache/private seals保全，accepted旧Role不唤醒，2232mask暂停不解除/重试/改名/seam绕行，零helper/SSH/VM/NAS/清理。
+
+本次触发为首真实Compiler预期反证，原“前置成立后派W/首集成”的续任依据已到失效点。本人只继续该原区间内独立的逐字段定位、公开元结果/合同/current/Reference/Issue整理并交checkpoint，不能借技术原因清楚自行改原seal再跑。三具体依据：
+
+1. 连续性收益：首seal的事前输入/全14字段投影、真实源File/同SQLtx和首失败输出均由本人刚形成，立即将其对应及未执行阶段交清能避免继任把HTTP200、12字段相符或只读解释误当完整normal前置；不需再运行任何provider来交清。
+2. 可靠证据：原PM/新SUP/current interval、严格前置/单写/保全界仍实核且可准确复述；原失败exit1未替换、五seal hash/0400保持，2个后续阶段没有receipt，当前无W/产品写入。本人明确承认事前Freedom投影不完整，不将它归因于新YAML reader或原Compiler故障。
+3. 失效点：仅完成这份首反证checkpoint的只读定位和文档发布/readback；到点不继续任何fixture/expected修订、provider调用、派W或产品实现。下一段需SUP重新独核完整现源与封存预期合同并明确同能力有限段或唯一同任务PM接续；不会沿本段理由自动反复试验。
+
+独立可做的本段剩余项已穷尽，交直属SUP处理。建议由SUP先决定如何在保留原seal/失败、禁止从输出回造期望的前提下接续完整Compiler前置；必要时优先唯一同任务PM继任，不另建能力/Task/branch。当前没有子链或在途写入/控制冲突，原DB已正常关闭；准确未验边界与单写者可直接交清。

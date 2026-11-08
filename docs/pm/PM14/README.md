@@ -7,9 +7,9 @@
 
 ## 当前唯一能力 #2246：正常 Xray 完整 Draft YAML 导入
 
-新正式PM14-2246直属稳定SUPERVISOR/#1403，tracking #1081，唯一 [Task](workers/draft-yaml-import.md#2246-首完整冻结与真实接口结果)/[Issue #2246](https://github.com/wcyws/xui/issues/2246)。产品当前仍只有JSON导入；首完整冻结与一次YAML→原typed Import→自有新SQLite已形成checkpoint4063。SUP已正式授权原PM下一有限段：先独立不同normal封存和真实Compiler前置，成立后唯一正式W完成完整接线/8材料/必要focused-typecheck-build，PM亲审并原branch集成至首完整集成checkpoint。当前未建W，normal Controller/browser、产品PR/merge、终验/Worker验收/PM delivered仍未授权。模型/原对象/cwd/seed/首三区间与回执取Task及自有startup证据，不是旧accepted继任。
+新正式PM14-2246直属稳定SUPERVISOR/#1403，tracking #1081，唯一 [Task](workers/draft-yaml-import.md#2246-首完整冻结与真实接口结果)/[Issue #2246](https://github.com/wcyws/xui/issues/2246)。产品当前仍只有JSON导入；首完整冻结与一次YAML→原typed Import→自有新SQLite已形成checkpoint4063。SUP已正式授权原PM下一有限段：先独立不同normal封存和真实Compiler前置，成立后唯一正式W完成完整接线/8材料/必要focused-typecheck-build，PM亲审并原branch集成至首完整集成checkpoint。normal五文件已事前0400封存；首primary真实Import/Compile返回完整14字段，但事前预期漏原Freedom streamSettings.sockopt而比较exit1，原封存/失败保留，nullable/restore前置未执行，当前未建W。首反证到界交SUP，normal Controller/browser、产品PR/merge、终验/Worker验收/PM delivered仍未授权。模型/原对象/cwd/seed/首三区间与回执取Task及自有startup证据，不是旧accepted继任。
 
-完整冻结与首三案均已形成：现yaml.v3 Node读取/精确数值→原JSON标签→原F06一次WithTx/GetTx/目标Version+1/F03/SaveTx/读回；目标metadata、full raw/typed/null/presence、原File/lossless/页面保存编辑和14字段Compile合同保持，首完整值/真实调用/SQL差量取Task首结果。接口不等于产品入口已实现。15代码（含公共API type出口）、8材料和8文档/精确catalog字段现已正式授权至首完整集成checkpoint；PM不同normal输入的派前seal/Compiler前置仍须先成立，完整normal亲验留后续明确区间。
+完整冻结与首三案均已形成：现yaml.v3 Node读取/精确数值→原JSON标签→原F06一次WithTx/GetTx/目标Version+1/F03/SaveTx/读回；目标metadata、full raw/typed/null/presence、原File/lossless/页面保存编辑和14字段Compile合同保持，首完整值/真实调用/SQL差量取Task首结果。接口不等于产品入口已实现。15代码（含公共API type出口）、8材料和8文档/精确catalog字段现已正式授权至首完整集成checkpoint；PM不同normal seal已形成，但首完整Compiler预期反证使前置尚未成立；已证/未证和接续取 [首反证](workers/draft-yaml-import.md#本段首封存真实-compiler-反证与到界)，完整normal亲验留后续明确区间。
 
 本段与恢复自查取 [当前本任区间](workers/draft-yaml-import.md#当前本任区间首完整集成-checkpoint)；稳定SUP当前actual为01a1b88f-d4d0-7233-98a3-41ba92a5342f。首集成checkpoint/首真实反证到界交直属SUP在处理turn独核并明确下一有限段或唯一同任务接续，本任不自动normal/终验。原#2243/#2239及所有accepted不唤醒、#2232/mask暂停与全部旧树refs/cache/failure/private seals保全；本题所有通信仅原role-mailbox。来源/成熟实际调用与必要差异取 [本题Reference](REFERENCE_NOTES.md#2246-完整-draft-yaml-读取与原-import)。
 
