@@ -23,9 +23,10 @@ export async function normalNative(root,input,expected) {
   assert.equal(hash(await readFile(core)),coreHash);
   const test=await command(core,['run','-test','-config',path],label+'-config-test');assert.equal(test.exit,0,test.stderr);
   const log=await open(resolve(root,label+'-core.log'),'a',0o600);
-  const c=spawn(core,['run','-config',path],{detached:true,stdio:['ignore',log.fd,log.fd]});await log.close();children.push(c);
+  const c=spawn(core,['run','-config',path],{detached:true,stdio:['ignore',log.fd,log.fd]});children.push(c);
   c.closed=new Promise(ok=>c.once('exit',(exit,signal)=>ok({pid:c.pid,exit,signal})));
-  await new Promise((ok,reject)=>{c.once('spawn',ok);c.once('error',reject)});
+  const spawned=new Promise((ok,reject)=>{c.once('spawn',ok);c.once('error',reject)});
+  await log.close();await spawned;
   const stat=await readFile(`/proc/${c.pid}/stat`,'utf8');
   await store(label+'-pid.json',{pid:c.pid,argv:[core,'run','-config',path],starttime:stat.slice(stat.lastIndexOf(') ')+2).split(' ')[19],exe:await readlink(`/proc/${c.pid}/exe`),binary_sha256:coreHash,config_sha256:hash(await readFile(path))});
   return c;

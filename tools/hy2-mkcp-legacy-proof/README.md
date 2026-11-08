@@ -145,10 +145,52 @@ commands/exits and cleanup; an exit zero or config-test alone is insufficient.
 The first normal attempt in `build-normal` stopped before Save when Chrome's
 deep TMPDIR singleton socket exceeded its Unix path limit (SIGABRT). Its raw
 error and Controller cleanup remain preserved; the descriptor adaptation does
-not alter input or expectations. Only one corrected local attempt follows.
+not alter input or expectations. The one corrected attempt is retained at
+`normal-corrected`, built at `eea54d401c2c421ea272dd41413b20577c584dee`.
 
-This local material ends at a **checkpoint**, with saved_draft runtime
-`unapplied` and no applied revision. The complete normal chain still needs one
+That attempt passed browser FinalMask Save-X, same DB/key Controller reopen,
+fresh browser reread, the full literal fourteen-field Compile-X comparison,
+Clients saved_draft preview and the unedited original Blob download. The
+official Core consumed the original complete server JSON: config-test exited
+zero and the actual server process started. The material then hung because
+`normalNative.start` registered the `spawn` listener after awaiting log closure,
+missing the already emitted event. No client Core, traffic, ZIP, negative
+control, restore or Y step ran. This is a runner defect, not product proof of
+the unexecuted steps. The minimal listener-order correction is committed for
+PM review and has syntax validation; it has not been rerun.
+
+`normal-corrected/manual-cleanup.json` records the exact runner/Controller/Core
+PID, starttime, executable/arguments, fixed binary and original server hashes,
+SIGTERM actions, disappearance after children were reaped, and all five
+released TCP/UDP ports. This hung run ended by controlled SIGTERM, not exit zero.
+Original fixture seals and files remain unchanged; no actual output was used
+to modify the sealed expectations.
+
+## Worker interval reflection and PM continuation
+
+The first production checkpoint is mailbox message 4106. Production is inside
+the original nine-file allowlist and directed SQLite/HTTP checks pass; the
+actual normal artifact evidence above is only X through the started server.
+Material preparation errors plus the runner lifecycle defect triggered the
+assigned review boundary. After the one corrected local attempt, Worker stops
+new runs and returns the original task to PM; no second correction run is
+authorized by this handoff.
+
+Continuation would directly reuse the fixed byte qualification, current
+production tests and sealed X native/Compile facts, but another material run
+needs a fresh bounded decision after these concrete defects. Object, owner,
+permissions and production contract remain reliable; unexecuted Y/ZIP/traffic
+expectations have not been independently verified. PM's next point is to read
+the exact diff and cleanup receipt, review the listener-order correction, and
+decide one bounded local material interval or the unique same-task successor.
+That interval must start from a new caller-owned root, preserve all existing
+roots and seals, and stop on the next material/source/runtime contradiction.
+
+This partial local material ends at a **checkpoint/decision**, with saved_draft
+runtime `unapplied` and no applied revision. The remaining local steps are
+original Blob/second ZIP-entry bidirectional traffic, the finite AES negative
+and original-file restoration, ZIP/qualification flow and Save/reopen/full
+Compile-Y/current-identity export. The complete normal chain still needs one
 explicit Push with the six succeeded applied stages, Clients **applied** native
 JSON/ZIP, real Node/runtime confirmation and PM independent final acceptance.
 PM alone decides the next bounded resource interval and integration. No NAS/VM,
