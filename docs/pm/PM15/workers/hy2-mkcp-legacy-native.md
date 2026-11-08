@@ -1,5 +1,19 @@
 # HY2 mkcp-legacy UDP FinalMask 原生导出与消费｜#2232
 
+## 用户明确授权的当前接续（2026-11-08）
+
+用户最新明确“持续推进，完成2232这个节点；如果依然被网络安全拦截，搞清楚能不能不碰这个雷区来完成，不要一根筋”，直接授权接续完整原目标；此前首 checkpoint/r2 的结束限制属于已结束区间，下面原 creator 三字段及全部旧记录保持原值。继续复用原 Role/Issue/Task/分支/assigned，当前 turn 为 `01a1bb07-a8eb-7f70-8caa-814756256016`，actual/权限不变、paused0，native cwd=/work/xui而所有产品命令显式 assigned。W 原 request4107 保 pending，不唤醒旧 W、不以 handle 解除交接；需要正式 Worker 实现时仅沿 PM 原创建权完成唯一同任务接续，零 helper/Reviewer。
+
+本次先落实一个有限诊断/修正段：只核本人 r2 原文件、失败命令、Core 日志与固定源；若静态信号不足，在本人新诊断根用同一官方 Core、原完整 server/Blob 的不变协议部分完成一次有界复现，只增加标准诊断日志/正常 marker 对照，不改 mask 原数组或造 expected。得到真实原因后修最小生产或材料问题，并复用本人独立封存件完成原 Blob/ZIP、有限 AES 负控恢复与 Y 的关键本机正常链。到有证据的原因和修正结果、或新的平台/来源/权限/资源反证或材料明显增长即重核下一有限段；完整 Push/applied/官方 Core/PM 独立终验仍是最终要求，不按目标未完无限滚动。
+
+连续性收益是本人原始失败、独立 v4 seal 与刚集成的真实 provider/encoder/Core 调用直接相接，不需要交接者接触前任私料重建这个失败；当前绑定、九文件生产范围、原正常已验/未验和所有 seal/失败可亲核，未混入旧 PM 输入。此依据只到上述诊断/修正结果。保持原拒绝记录，新的被拒请求停止且不换词/另建重试；若可用正常配置投影、官方 Core 既有入口或已有兼容性消费完成，按真实功能边界择优，不新增数据包解释器或无关安全测试。平台拦截与 Core 超时分别记录，不能互相冒充，也不能隐藏 mkcp-legacy 封装含义。当前诊断先本机，现场资源必须先核实际目标、单写 owner 和原授权路径。
+
+一次 `traffic-diagnosis-r1` 已确认 r2 的真实原因：只在新副本加入官方标准 debug log、保持两个完整配置的协议部分和 payload 原 bytes；marker 直连完整文件通过，代理 curl28/marker delta0，server 明确记录 `blocked target`/`blackholing connection`，没有 TLS/QUIC 超时。固定 `freedom.getDefaultFinalRule` 对 hysteria 返回私有地址 block；原 raw_patch 仅路由到 Freedom，而 Freedom.settings={} 没有精确目标 allow。两个 Core exit0、PID 消失及五端口释放已独核。该错误属于本人测试输入，不能推成 mkcp 功能或平台拒绝；没有改 mask 或产品守卫。
+
+按固定 `FreedomFinalRuleConfig.Build`、`getDefaultFinalRule/matchFinalRule` 和 XUI RFC7396 `ApplyRawPatch/CompileNode/BuildCompileTrace` 的真实源，本人在新 `private-acceptance-v5-corrected` 事前封存：X/Y raw_patch 加原独立手写完整 Freedom outbound，settings.finalRules 仅允许 tcp 到本人单个 loopback marker 地址/端口；两个完整 Compile 的 config/json 对象只增加该规则，其他十二字段、三 native、原 inbounds/mask/认证/身份/key/payload 均不变。input SHA256=`a4f46be1035c82ba811f91fc64601ff9cee602e635c37d571720fe917d45698e`，expected=`7fff78438753268d9cd1d8651a867cc7d38a317fbe54e947a854003cbc85d601`。pre-seal 脚本误把 Compile.json 当文本的 AttributeError 和空 v5 根保留；已核 HTTP DTO 为完整 JSON object，在新 corrected 根修正，未读实际输出生成 expected。
+
+当前有界接续只用新 `pm-normal-r3` 自构建并完整执行既有本机材料。具体收益是已证实的默认目标规则与既有正常链直接相接，修正仅一个源码明确的测试访问条件，不改协议或通过删数组凑成功；可信边界仍为本人封存/唯一分支/固定 Core/原 source/完整 literal。该依据到 r3 实际结果或新材料/来源/平台/资源反证即失效，随后据结果落实完整 Push/applied/独立终验的下一有限段，不沿用旧 r2 理由无限运行。
+
 ## 当前原任务与本任区间
 
 唯一 integrating PM15-2232，直属稳定 SUPERVISOR actual `01a1ba15-ce61-73e3-8d2b-3107344358e0`。原 [Issue #2232](https://github.com/wcyws/xui/issues/2232)、本 Task、分支 `codex/pm15-hy2-mkcp-legacy-2232` 和 assigned `/work/xui/.worktrees/pm15-hy2-mkcp-legacy-2232` 保持。初始基线 `af71f997a3645b4c74c0548f415d143697c221b8`、原 clean HEAD `f83b857a265518738a78e9e40686294c1d68c25e` 保留；新任正常集成 origin/main `26f1aa8b0eb8ad399a123936170bd86a2310c1ad` 为 `568ae1324e5a0dd5127759cdbacb0acbaf9f1e33`，没有另建产品分支。
