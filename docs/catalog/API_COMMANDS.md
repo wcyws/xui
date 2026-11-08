@@ -29,7 +29,7 @@
 | POST | `/api/v1/nodes/{id}/clone` | C02-F16 | C08-F05 | PM15 |
 | GET | `/api/v1/nodes/{id}/draft` | C02-F17 | C10-F01 | PM17；PM00 #1296 已接入真实 Controller/Services/BuildRouter |
 | GET | `/api/v1/nodes/{id}/draft/export` | C02-F01 附属 NewDraftExportHandler；可选 format=json/yaml，成功原附件 bytes，失败 C02-F03 envelope | C27-F05：同库 WithTx→C01-F21.GetTx 完整已保存 typed Draft→原JSON或薄YAML | integrating PM14 #2243；[精确合同](../pm/PM14/workers/draft-yaml-export.md) |
-| POST | `/api/v1/nodes/{id}/draft/import` | C02-F01 附属 NewDraftImportHandler；File 原 JSON bytes/common envelope/no-store | C27-F06：同库 WithTx/GetTx→目标当前 Version+1→原 C10-F03/SaveTx 完整替换/读回 | integrating PM14 #2239；[精确合同](../pm/PM14/workers/draft-json-import.md) |
+| POST | `/api/v1/nodes/{id}/draft/import` | C02-F01 原 NewDraftImportHandler；exact path/no query（含ForceQuery），原File bytes/default JSON common.DecodeJSON；仅parsed application/yaml（成熟MIME参数）读单doc Node→原typed Draft，同原一次1MiB/EOF、转换后不二次限额。其它Content-Type保原JSON/API_BAD_JSON，不猜或重试格式；YAML读取拒绝安全400 INVALID_ARGUMENT/cause-before-provider | C27-F06原同库WithTx/GetTx→目标当前Version+1→C10-F03/SaveTx完整Document替换/读回；源metadata不选目标/覆盖身份或applied，missing不初始化，不merge/补默认/Compile-Push/改Binding-history；原common200完整六字段/no-store/request_id | integrating PM14 #2239/#2246；[原JSON合同](../pm/PM14/workers/draft-json-import.md)/[YAML完整合同与实际未验](../pm/PM14/workers/draft-yaml-import.md)，105 routes不变 |
 | PATCH | `/api/v1/nodes/{id}/draft` | C02-F18 | C10-F02 | PM17 |
 | POST | `/api/v1/nodes/{id}/draft/validate` | C02-F19 | C10-F05 | PM17 |
 | POST | `/api/v1/nodes/{id}/draft/compile` | C02-F20 | C10-F06 | PM17 |

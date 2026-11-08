@@ -28,7 +28,7 @@ Owner PM14-2246，直属稳定SUPERVISOR/#1403；领域tracking #1081；唯一�
 
 ### 本次恢复自查与首集成续任三依据
 
-本次触发为稳定SUP换绑后的明确新有限授权及上下文恢复。本人已完整读本Task当前363行、interval-03安全checkpoint与sup4070-successor-ready；28完整源文件和26完整适用单元的54份hash与原读取版本逐项未变，缺少的实现/材料审查上下文按此Task定向补取。fresh自有原Role/live turn、native turn_context/first input、完整queue与持久列表相符，paused=0；HEAD=origin=e7105b15 clean，产品仍26f1aa8，无W/Reviewer/产品PR或单写冲突。当前首input是未加JSON fence的三个原文field行，已准确取值；最初fence提取断言失败与parent status权限拒绝保留，没有越权绕读或依赖该提取展开业务。实际区间、身份与读取元回执保存在自有`interval-04/startup/`；原安全包入口不授私有读取权。
+本段启动自查的触发为稳定SUP换绑后的明确新有限授权及上下文恢复。本人启动时已完整读当时Task363行、interval-03安全checkpoint与sup4070-successor-ready；28完整源文件和26完整适用单元的54份hash与原读取版本逐项未变，缺少的实现/材料审查上下文按此Task定向补取。启动时fresh自有原Role/live turn、native turn_context/first input、完整queue与持久列表相符，paused=0；HEAD=origin=e7105b15 clean，产品仍26f1aa8，无W/Reviewer/产品PR或单写冲突。当前首input是未加JSON fence的三个原文field行，已准确取值；最初fence提取断言失败与parent status权限拒绝保留，没有越权绕读或依赖该提取展开业务。实际区间、身份与读取元回执保存在自有`interval-04/startup/`；原安全包入口不授私有读取权。
 
 1. 连续性收益：下一唯一W的完整接线和可外部注入8材料须逐项兑现本人已冻结的YAML→typed精度、原目标事务、六字段/五版本、完整14字段和29表保全契约。本人刚把原r2与原consumer接续限度核清，可直接审W已提交的File/HTTP/acceptView与材料断言；此时换任会重复同一provider-consumer和材料契约对照。这项收益只到首完整集成，不以持有私有seal无限续任。
 2. 上下文仍可靠：本次原对象/权限/54来源和当前完整Task相符；本人清楚r1失败、r2源据修正后的真实最小通过、补充摘要失败及恢复内部SQL未实测四者的区别，没有把后者变成产品修复。首接口/最小Compiler与必要focused-build只证明各自层次，正常File Cancel、同DB新Controller-browser、Basic四文本/Save、nullable五consumer、五版本/完整14用户链仍未验。可可靠承担这一个完整提交审查与集成区间，不按历史旧前提派工。
@@ -38,7 +38,7 @@ Owner PM14-2246，直属稳定SUPERVISOR/#1403；领域tracking #1081；唯一�
 
 ### 唯一正式 W 的完整派工合同与原创建回执
 
-唯一正式W14-2247/Issue[2247](https://github.com/wcyws/xui/issues/2247)已由PM14-2246按唯一原create结果创建，沿同一#2246能力/本Task交一个完整结果。actual `01a1b923-23cb-73f3-97b3-ecdf4dab2fba`，首turn `01a1b923-240a-7852-9b7b-55b0ac053542`，assigned `/work/xui/.worktrees/w14-draft-yaml-import-2247`、detached完整冻结HEAD `d6093060a2ce8be673e0565cae5c6d2c0cbf854d`；原create结果stage=turn_started/rollout_exists=true。PM实核原登记parent=PM14-2246、paused0、原生首input三个未加fence JSON字段与创建request/本Task W区间相等、Sol/max never/full/capi原生owner/persistent nonfork no-parent、完整queue空/持久列表唯一命中。本人已在2026-11-08T03:13:46.100+00:00 report startup-reading，全文通用规则/原Task和自身身份/三区间核验相符；正在补完整指定spec/source/公开材料/Reference，实物尚未交付，不把启动或首status当实现或交付；原件取PM自有`interval-04/worker/{create-request.json,create-result.json,creation-proof.json}`。W创建前已取得d6093060全文合同与15/8精确路径，后续此处仅登记实际启动事实，不改变其冻结行为/写权。唯一实现分支仍`codex/pm14-draft-yaml-import-2246`；Worker分配独立`.worktrees/` detached工作树返回提交，不另建分支/PR。初始选`gpt-6.1-sol/max`：虽然单一格式和现provider充分，完整raw数值/typed边界、原HTTP兼容/Abort-ABA与14字段/五版本/29表材料共同需要领域判断；在DELIVERY获准升档内，不借helper分拆。
+唯一正式W14-2247/Issue[2247](https://github.com/wcyws/xui/issues/2247)已由PM14-2246按唯一原create结果创建，沿同一#2246能力/本Task交一个完整结果。actual `01a1b923-23cb-73f3-97b3-ecdf4dab2fba`，首turn `01a1b923-240a-7852-9b7b-55b0ac053542`，assigned `/work/xui/.worktrees/w14-draft-yaml-import-2247`、detached完整冻结HEAD `d6093060a2ce8be673e0565cae5c6d2c0cbf854d`；原create结果stage=turn_started/rollout_exists=true。PM实核原登记parent=PM14-2246、paused0、原生首input三个未加fence JSON字段与创建request/本Task W区间相等、Sol/max never/full/capi原生owner/persistent nonfork no-parent、完整queue空/持久列表唯一命中。其首status于2026-11-08T03:13:46.100+00:00 report startup-reading，全文通用规则/原Task和自身身份/三区间核验相符；随后完成本段完整接线/材料/必要检查，以4074 checkpoint及4075 delivered交固定提交5f3dfb02094f2fda7117f8770a57cdd2925e2943，首turn自然completed/error=null、paused0/完整queue空。PM已亲审并集成6672d715e1ef270ecbcc7156ecdb60da1820aaa3；W仍delivered非accepted，详情见下方；原件取PM自有`interval-04/worker/{create-request.json,create-result.json,creation-proof.json}`。W创建前已取得d6093060全文合同与15/8精确路径，此处登记原创建/启动及本段固定交付事实，不改变其冻结行为/写权。唯一实现分支仍`codex/pm14-draft-yaml-import-2246`；Worker分配独立`.worktrees/` detached工作树返回提交，不另建分支/PR。初始选`gpt-6.1-sol/max`：虽然单一格式和现provider充分，完整raw数值/typed边界、原HTTP兼容/Abort-ABA与14字段/五版本/29表材料共同需要领域判断；在DELIVERY获准升档内，不借helper分拆。
 
 W先沿docs/README→USER_REQUIREMENTS→DELIVERY→本Task的唯一Worker route，全文读有效行为/15代码8材料allowlist、原JSON Task完整适用行为与材料、F03合同及点名current/spec/provider/consumer/Reference；Task历史只是已验边界，不跟随进入PM私有local input/expected/DB/key/oracle/raw或旧accepted私料。仅Task指定公开参考源和现Go依赖可用。最高优先理解后直接复用原Import/F03/SaveTx/HTTP/REST/页面和成熟yaml.v3 Node，不重造provider/框架。W不写本Task或其余shared8文档，不改go.mod/go.sum/router/manifest/module或5 nullable consumer源码；材料README交本题来源适配、命令/环境/exit/源码HEAD、真实证明限度及下一normal命令。W自有local只保存其本人事前材料、启动/源码阅读/必要focused-build/cache/交付原件，不读取PM私有根、不normal或最小Compiler另批次。
 
@@ -49,6 +49,33 @@ W先沿docs/README→USER_REQUIREMENTS→DELIVERY→本Task的唯一Worker route
   "review_triggers": "用户停令/业务删除或关键行为、owner单写/权限暂停冲突、旧accepted重复或2232mask绕行、typed精度/真实provider反证、本人normal input-expected来源或完整断言错误需修订、额外路径资源/材料证明明显增长、normal/PM私有oracle需求、原create-send对象unknown或上下文不可靠；停受影响动作保存原件沿W到PM报告，按DELIVERY三依据有界接续或唯一同任务交回，不改输入-期望反复跑绿。"
 }
 ```
+
+### 首完整产品接线、材料与 PM 集成结果
+
+唯一W14-2247已提交 `5f3dfb02094f2fda7117f8770a57cdd2925e2943`（parent为完整冻结 `d6093060a2ce8be673e0565cae5c6d2c0cbf854d`），仅15代码/测试与8材料。PM全文亲审完整diff/8材料/必要原命令和源码消费后，在原branch以cherry-pick -x集成为 `6672d715e1ef270ecbcc7156ecdb60da1820aaa3`，parent `2c2cb35bbab2f745d8c99276ed2b8272ae40d36b`；23个blob逐项等于W固定提交。W首turn自然completed/null、detached assigned/paused0、完整queue空，无继续实现写入；原4074/4075与runtime-settled4076仍区分交付、自然终态和验收，本段没有W accepted或PM delivered。
+
+完整调用为原Xray已保存目标/默认JSON或明确YAML/原File确认→ApiClient原前三参加第四可选format/public type出口→REST原File/node/signal，仅本请求YAML header→原handler exact/no-query与成熟MIME，仅parsed application/yaml读现yaml.v3 Node/同一次原输入1MiB/单doc EOF→原json.Unmarshal完整六字段Draft→原Import同WithTx/GetTx/目标当前Version+1→F03/importDraftTx.Save→同SQLtx SaveTx/实际回读→原lossless目标校验/acceptView，保node_clients并更新四文本/saved/formsEditKey。切格式只清File-confirm；失败local、busy锁、Abort/Node-API ABA与迟到成功失败仍隔离。原JSON/common.DecodeJSON/API_BAD_JSON与其它Content-Type忽略行为保持，YAML转换后不二次限额；源metadata只解码、只Document替换，不初始化/merge/补默认/自动Compile-Push/写Binding-A/B-history。
+
+15代码完整diff已核；mature Node容器/duplicate/merge、alias循环、标量number文本/json.Number/big.Int与原typed/null/presence/any归一化复用；Import/F03/SaveTx/原HTTP装配105routes/五nullable consumer生产源码保持。五consumer仍只读原空选择，不自动把null写为[]、Copy/关联/部署或模板写；原Basic显式local与Save/Compile仍各自原入口。
+
+[8公开可运行材料](draft-yaml-import-materials/README.md)及完整setup/run/input/expected/primary.yaml/nullable.yaml/edits已逐份亲审。接口为`--input --expected --primary --nullable --edits --root --setup --binary`，root事前不存在；沿原真实codec/repos/schema/29表/columns/rows/BLOB、正常embedded Controller/Chrome/File/native-fetch与同DB-key新PID/profile，YAML只比较原bytes/hash。W普通不同literal五文件于2026-11-08T03:30:58.245466Z在任何reader/Compiler/provider/normal输出前0400封存，公开文件SHA逐字相同，未来root仍不存在；W报告未读取PM private seal/input/expected/DB/key/oracle/raw，PM没有用W材料重造自己的原r2期望。
+
+静态全值核对保initial_target/initial_other/imported/edited/nullable/restored完整Document，edited只改指定现有inbound.tag；restored四文本完整保留这个edited tag。两完整14字段期望/config=json、全部身份/Binding/路由/trace/validation/warnings/null边界、两个Freedom各20Sockopt及HappyEyeballs 1/4/Mux reject现源默认、五Version initial/+1/+2/+3/+4、目标metadata、三项Cancel零、numeric_tokens/四非法文本/所有29表保全均预定，没有从产品输出生成expected。PM首次静态断言误把restored当原primary的exit1原件保留，全文读事前edits后按完整原值核清；未改input/expected/原runner断言，也未作真实provider/Compiler调用。
+
+必要检查实际原件全部已读并对上固定blob：
+
+- `go test ./internal/controller/backup ./internal/controller/httpapi/recovery ./internal/controller/app ./internal/controller/httpapi -run '^(TestReadDraftYAML.*|TestDraftImport.*|TestBuildControllerDraft(YAML)?ImportUsesSameDatabase|TestBuildRouter)$' -count=1`：W go-focused-r2 exit0，含reader F05/typed/raw/native/null/error、JSON/YAML MIME/单doc/同限/cause-before-provider、真实同DB装配和原TestBuildRouter(105)。
+- `node web/tests/DraftImport.rest.test.mjs`与`node web/tests/DraftImport.component.test.mjs`：最终exit0，原File/格式/Cancel/pending、Node/API双向迟到ABA、formsEditKey与五nullable只读选择。
+- `npm --prefix web run typecheck`、`web/build-production.sh`：strict TypeScript及标准npm-ci/tsc-vite/SPA staging/Controller build exit0。
+- `go build -o .local/draft-yaml-import/draft-yaml-import-setup ./docs/pm/PM14/workers/draft-yaml-import-materials/setup.go`、`node --check docs/pm/PM14/workers/draft-yaml-import-materials/run.mjs`：exit0，仅构建/语法；没有执行任何setup mode或normal。
+
+W实际checks的源码HEAD为d609+逐文件工作树hash，固定提交15代码与setup/runner消费hash逐项相等；不补造在新HEAD重新执行。PM集成23blob仍相同，只有本题文档变化，不重复已通过检查。完整argv/env/UTC/exit/stdout-stderr/source hash与PM亲审/静态比较/集成原件取自有`interval-04/review/`安全包。Go首focused r1缺原身份reader所需已保存Node，首exit1保留，W只补普通测试credential/Node fixture，production provider与normal五seal未改；component首r1 exit0但有并行Vite port提示，单独r2 exit0且原提示保留。
+
+共享8文档及三catalog由PM单写，C27-F06/PM14仅7指定字段、C02-F01/PM00仅4字段、C29-F04/PM16仅6字段，共17个CSV字段与MD对应镜像；MD只为C27-F06/C29-F04补其既有CSV active_owned_paths的对应行。其它row/owner/ID/kind/points/output/calls/caller/edges、C01-F02/F21/F22、C10-F03、C00-F04及router/module/manifest/go.mod/go.sum不变。ARCH仅原#2239导入unit的YAML延伸，API只原import行，无新Function/route。
+
+本段**没有normal Controller/browser或新的最小Compiler批次**。正常File Cancel/import、同DB-key新PID/browser无Save回读、Basic先四完整local/原Save/完整14 Compile、nullable五consumer只读与显式恢复/Save/第二完整14、五Version/29表历史保全仍分列未验；W样本真实Compiler/normal尚未运行。原PM r1失败/r2有限纠正后一次最小通过、补充摘要SaveTx假设失败/恢复内部SQL未实测、原normal r2 seal与全部旧新树refs/cache/failure保留；零helper/SSH/VM/NAS/清理，不唤醒accepted或2232mask。
+
+首集成安全checkpoint向本任稳定SUPERVISOR/#1403 actual01a1b909交固定完整发布/readback、W与PM提交关系、15/8/8和17字段镜像、参考适配、必要检查/未验和控制状态。本人复用本段三依据：同typed/事务/14字段五版本保全合同与一个完整W提交直接耦合；当前Task/source/实际身份/已验未验可可靠判断，没有混入旧前提；只到这份首完整集成结果，任何新反证/权限/材料/normal/私料/上下文失效立即交回。到界由SUP处理turn独核并明确同能力下一有限段或唯一同任务接续；建议下一段仅在现固定产品/材料上明确W公开literal与PM原r2不同seal各自一次正常额度/新root与首失败停止点，PR/merge/accept仍另定，不自动执行。
 
 ## 上一窄区间（已结束）：r2 源据补项与一次最小批次
 
@@ -154,7 +181,7 @@ PM只以status/checkpoint报告，不以delivered冒全能力完成。首报告�
 
 ## #2246 首完整冻结与真实接口结果
 
-本节保留首区间完整冻结及原接口结果。产品当前仍只有JSON导入；下述YAML接线、材料、文档及精确catalog字段现已由SUP授权至上方首集成checkpoint，尚未实施。首区间历史权限不限制或扩展当前新区间。
+本节保留首区间完整冻结及原接口结果。首冻结时产品只有JSON导入；下述YAML接线、8材料及精确文档/catalog已按sup4072首集成区间实施，固定提交与已证未证见上方当前结果。首区间历史权限不限制或扩展当前新区间。
 
 ### 原对象、读取与首次状态
 
