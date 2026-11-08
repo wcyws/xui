@@ -22,6 +22,10 @@
 
 W 原 4107 交接已决定且旧 turn completed；PM 不以已亲验 r3、普通 handle 或 delivered 代替真实接续。沿原创建权落实唯一同任务 W15-2232 继任，保持原 assigned/detached 和正式 Worker 身份、Sol/high、持久 nonfork/no-parent、零 helper/Reviewer。其有限结果是完整交回原生产接入与当前可运行 normal 材料：取得本次发布版本，全文自查适用 spec/provider/consumer 与原实现及必要 SSH/Push 材料接线，复用未变的本 Role 公共入口功能证据；必要修正仅上述 proof 三文件，生产反证先交 PM。不为回执/材料重跑已验网络，不读 PM/旧 W 私有 input/expected/key/DB，PM 只给一份不含值的 r3 安全 receipt；不占 VM/NAS。到唯一换绑、完整产物/版本取得和本 W 范围实际 delivered 或明确反证即交回 PM，完整产品 normal/独立终验仍由 PM 自有输入执行。最近独立 v5 原件已事前封存，不能用本次 W 输出重造。准备期只写新 W 自有安全 notes，实际 result/绑定和旧 4107 处理各取真实工具事实。
 
+该唯一 W 已真实接续：actual `01a1bb3c-4c87-7550-95df-ab084aeb6c91`、首 turn `01a1bb3c-4cd6-74c1-8c41-df5babce7f38`，原 assigned/detached、Sol/high、never/full、持久 nonfork/no-parent 及三字段/原首 input 已独核；同一 `w15-2232-successor-request.json/result.json` 完成原绑定，handoff=null/paused0。旧 4107 和新 4111 仅在真实换绑后由 PM handle，原 W 四提交/private/失败/树保全；原返回 `faa5b00c` 增加保全 ref `refs/preservation/pm15-2232/w15-original-return-faa5b00c`。W 已取得 `ff1b692a`，全文自查生产/完整 spec/provider/consumer/Reference 及当前 normal 材料后以 4112 **W delivered**、4113 自然 completed/error=null 交回 clean detached `1b86391fdbe200f76626433ad762d83a9947cc32`。未新跑网络或读取旧 W/PM 私有值，也未 accepted。
+
+W 只修材料把 F01 行 Runtime.State 误写为 Node 状态 `applied` 的断言：真实 `projectRuntime` 在确认同 revision/Core/选定限制且允许时输出 `observed_allow`，Node apply 回执仍必须 `applied`、六阶段 succeeded 和精确 revision/boot/binary。PM 全文另核 producer 并正常 cherry-pick 为 `9c5a347f5af56d1d2ac8423269e6d321a420b595`；两文件差异已审、JS syntax/diff 检查通过，生产 Go 可执行逻辑未变，不重跑已验公共矩阵。该源码明确的单个断言修正在第一次现场输出前完成，不减任何正常链条件。真实现场尚未执行，SUP 资源 checkpoint4110 已发；只有 fresh 单写 grant/access/custody metadata 尚缺，未借旧无 writer 事实写 VM/NAS。
+
 ## 当前原任务与本任区间
 
 唯一 integrating PM15-2232，直属稳定 SUPERVISOR actual `01a1ba15-ce61-73e3-8d2b-3107344358e0`。原 [Issue #2232](https://github.com/wcyws/xui/issues/2232)、本 Task、分支 `codex/pm15-hy2-mkcp-legacy-2232` 和 assigned `/work/xui/.worktrees/pm15-hy2-mkcp-legacy-2232` 保持。初始基线 `af71f997a3645b4c74c0548f415d143697c221b8`、原 clean HEAD `f83b857a265518738a78e9e40686294c1d68c25e` 保留；新任正常集成 origin/main `26f1aa8b0eb8ad399a123936170bd86a2310c1ad` 为 `568ae1324e5a0dd5127759cdbacb0acbaf9f1e33`，没有另建产品分支。
