@@ -7,15 +7,15 @@
 
 ## 当前唯一能力 #2246：正常 Xray 完整 Draft YAML 导入
 
-唯一正式PM14-2246/Issue2246直属稳定SUPERVISOR/#1403，tracking #1081，完整合同与接续只取[原Task](workers/draft-yaml-import.md)/[Issue2246](https://github.com/wcyws/xui/issues/2246)。SUP已换绑actual01a1b909-4eae-7af1-b48f-10139a227d82，原PM actual01a1b862-4ab0-7673-b944-b370f436c333/assigned/唯一branch不变；旧SUP不再唤醒。
+唯一正式PM14-2246/Issue2246直属稳定SUPERVISOR/#1403，tracking#1081；SUP现actual01a1b981-3100-7110-aea2-4165a1e84a8e，原PM01a1b862/assigned/唯一branch及原唯一W14-2247/#2247保持，不新建或唤醒旧accepted。完整合同与接续只取[当前Task](workers/draft-yaml-import.md#当前本任区间原-w-一次公开-normal-与首安全-checkpoint)/[Issue2246](https://github.com/wcyws/xui/issues/2246)。
 
-当前[sup4072首产品集成区间](workers/draft-yaml-import.md#当前本任区间唯一-w-完整接线与首产品集成-checkpoint)正式授权本PM创建管理唯一正式W：完整15代码/8可外部注入材料及必要focused/typecheck/标准build由W交回，PM亲审已提交结果并在原branch集成，只有PM单写8共享文档和三catalog精确字段。创建前先发布/全文读回新区间及本人三依据，Worker独立detached工作树/完整Task/实际首input与权限需实核；不用helper、前后端分拆或第二能力。
+sup4079明授原PM有界续任：先原位纠正Task第7行“当前YAML读取尚未接入”为reader/HTTP-REST-页面已集成、完整正常链尚未验证，更新当前区间/必要文档并原branch发布全文回读，再管理原W一次公开normal。原4072区间已以checkpoint4077交回；不把e7ef当前摘要残留当八文档整体通过。其余已审产品/材料/检查/文档复用，17catalog字段/72镜像及永久owner/output/calls不变，文档修订不重跑产品tests。
 
-r2一次真实最小前置已成立，原8调用/三阶段完整比较、primary/restore两次14字段/config=json/六字段/每次Version+1及29表保全通过；r1原失败、r2源据12补项/240成员/264键/其余四文件与原比较不变，以及补充恢复SaveTx计数exit1/真实Patch读tx与Save写tx边界全部保留于[原r2结果](workers/draft-yaml-import.md#r2-源据补项封存一次最小结果与到界)。不再次修改PM seal/expected或最小调用；W自造不同普通literal/完整事前期望，不读PM私有input/expected/DB/key/oracle/raw。
+产品固定W5f3dfb02094f2fda7117f8770a57cdd2925e2943→PM6672d715e1ef270ecbcc7156ecdb60da1820aaa3/e7ef74c8cbe7e39671e3223cf2da5eb653637927的同23blob：成熟Node→原typed→Import同tx/F03/SaveTx→lossless/acceptView完整接通，必要Go/REST/component/typecheck/标准build最终exit0；原setup仅build/runner语法检查与五ordinary文件0400事前封存保留。原W已delivered非accepted，首turn自然completed/null/notLoaded，PM仍唯一控制与文档单写者。
 
-唯一正式[W14-2247/#2247](https://github.com/wcyws/xui/issues/2247)已按原detached/Task/首input/配置交固定`5f3dfb02094f2fda7117f8770a57cdd2925e2943`，首turn自然completed/null、paused0/完整queue空，W仍delivered非accepted。PM亲审完整15代码/8材料/实际检查原件并在原branch集成`6672d715e1ef270ecbcc7156ecdb60da1820aaa3`，23blob与W相等；原File→成熟Node→typed→原Import/F03/SaveTx→lossless/acceptView完整接通。必要Go focused/REST-component/strict typecheck/标准production build均exit0，setup仅构建、runner仅语法；完整外部八参数/事前literal/五版本/两14字段/29表材料与原件见[本段集成结果](workers/draft-yaml-import.md#首完整产品接线材料与-pm-集成结果)。PM单写8文档/三catalog的17指定字段，其它owner/调用边/行保持。正常File Cancel/import、同DB-key新Controller-browser、Basic四完整local/原Save/两完整14、nullable五只读consumer/五版本/历史保全仍未验；focused/build不冒normal。本段不normal/公P2master、终验/产品PR-merge、W accepted或PM delivered；首完整checkpoint交本任SUP处理turn独核并明确下一有限段或唯一同任务接续，不自动运行。
+本次唯一actor=原W14-2247 actual01a1b923-23cb-73f3-97b3-ecdf4dab2fba，具体新root `/work/xui/.worktrees/w14-draft-yaml-import-2247/.local/draft-yaml-import/normal-public-once-01`，原五seal/完整八参数runner/setup与已核同源码controller/setup binary仅一次normal。先取得新Task全文版本回执并自核三区间/三依据/权限、队列暂停与root不存在；原File Cancel/import六字段、同DB-key新Controller-browser、Basic四local先核后Save/两完整14、nullable五消费者/五版本/29表与退出保全仍待此次实际结果。首失败保存原HTTP/日志/snapshot/截图/PID退出，停后续且不修input/expected/断言或换root再跑，交PM亲审首安全checkpoint后由SUP实际有限接续或唯一同任务继任。
 
-原#2243/#2239及全部accepted不唤醒，2232mask暂停/failed与全部旧新树refs/cache/failure/private seals保全，零helper/SSH/VM/NAS/清理。来源和必要适配见[Reference本题](REFERENCE_NOTES.md#2246-完整-draft-yaml-读取与原-import)。
+原PMr1失败/r2仅12源据补项240成员264键与一次最低8调用/两14/29表通过、补充restore SaveTx摘要exit1/Patch读tx→Save写tx且内部SQL未实测、W首focused普通fixture失败、PM静态restored=primary错误与edited tag保留全如原；PM r2私有seal不动且本段不运行。无PM私有normal/新最小批次、终验PR-merge/accept/PM delivered或第二能力；#2243/#2239及全部accepted不唤醒，2232mask paused-failed和全部旧新树refs/cache/failure/private seals保持，零helper/SSH/VM/NAS/清理。来源见[Reference本题](REFERENCE_NOTES.md#2246-完整-draft-yaml-读取与原-import)。
 
 ## 已验收能力 #2243：正常 Xray 下载已保存 Draft YAML
 
