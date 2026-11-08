@@ -298,8 +298,10 @@ state and installed objects remain preserved under the assigned remote root;
 older original canonical state was neither parsed nor downloaded. The single
 temporary public key was removed and original authorized_keys restored exactly.
 The PM stopped onsite writes and returns writer control to SUP at this checkpoint.
-Final review, W4112 acceptance and PM merge/delivery remain pending; this result
-does not authorize a second normal. Original run failures and two PM review-script
+PM final product review is qualified. PM owns the original product merge and
+W4112 acceptance; SUP checks full PM delivery and accepts PM. Actual lifecycle
+is recorded in the original Issue and role-mailbox; this result does not authorize
+a second normal. Original run failures and two PM review-script
 assumption errors remain preserved; they did not alter product, oracle or run bytes.
 
 ## Original Worker interval reflection and PM continuation
