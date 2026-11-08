@@ -2,7 +2,7 @@
 
 ## #2246 完整 Draft YAML 读取与原 Import
 
-实际产品基线`26f1aa8b0eb8ad399a123936170bd86a2310c1ad`、首assigned seed `020072c8fb12e514fc1ca68366995baf0be95d98`为原首接口/首集成读取来源；下表及这些历史结果按固定版本复用。当前产品W5f3→PM6672/e7ef同23blob，唯一PM14-2246已实际换绑c8、直属稳定SUP981，三区间及SUP4090同结果25 JSON精确只读范围见[当前Task](workers/draft-yaml-import.md#当前本任区间唯一同任务继任与公开结果只读复核)。源六字段仅解码、Document用于目标Version+1；本任直接比较原公开15词元/两source-only指针及完整原值，不新查远端、运行provider或读PM私有oracle/W author，原旧合同不提供新的运行额度。
+实际产品基线`26f1aa8b0eb8ad399a123936170bd86a2310c1ad`、首assigned seed `020072c8fb12e514fc1ca68366995baf0be95d98`为原首接口/首集成读取来源；下表及历史结果按固定版本复用。当前d5fc/5f3→PM6672/e7ef同23blob，唯一PM14-2246已按4094新result真实换绑01a1ba1e、直属稳定SUP01a1ba15，creator三区间未变，当前权限见[Task](workers/draft-yaml-import.md#当前本任区间唯一同任务继任与公开结果只读复核)。本任亲核原JSON nullable/最小独验完整单元、现保存TemplateView和Clients独立Binding/GET来源及公开八参runner接口；原31集成/43来源/一次normal与925业务比较已审复用，不第三复审raw25/925。六源字段仅解码、Document进目标Version+1，raw25例外只属旧c8，本actual不继承；私有r1/r2/177/DB-key/W author不读，未启动产品或改材料。
 
 | 实际适用源码/版本 | 采用 | 必要差异与证据边界 |
 |---|---|---|
@@ -28,7 +28,7 @@
 
 该首集成段W14-2247完整提交`5f3dfb02094f2fda7117f8770a57cdd2925e2943`已由原PM亲审15代码/8材料/完整真实命令与源码hash，在原branch集成`6672d715e1ef270ecbcc7156ecdb60da1820aaa3`，23blob相等。yaml.v3成熟Node/container/duplicate/merge直接调用，必要数值拼写仅原文本/json.Number/big.Int适配→原json.Unmarshal；原Import/F03/SaveTx/105routes/nullable consumer、其它JSON Content-Type/error行为及lossless/acceptView/Abort-ABA保持。8材料完整外部输入、五0400普通literal seal、恢复edited tag、两完整14/20Sockopt和全29表比较已静态亲审，必要Go/REST/component/typecheck/标准build原件通过且与固定源码一致，当时setup未执行、normal未运行。PM原r1/r2及补充摘要失败不改；当时只首集成checkpoint，W未accepted，产品正常证明/终验/PR-merge/PM delivered和下一段由SUP明确。
 
-本段公开normal消费固定23blob和原五seal/八参，Task f83全本已取得回执，原normal exit0。两File CDP缓存读取错误保留，实际原File/native-fetch完整body及Compile/snapshot原比较有据；W两只读观察exit1及PM附加全15词元落DB断言exit1都保首原件、未改/重跑。原PM定向源核只缺两源draft_version词元，原typed→Import只取Document规则明确排除复制；不把此附加误判当产品数值反证或称附加检查全绿。nullable正常证据限五页实际空视图/零写，Conditional Templates分支仅原component，Clients missing正常呈现未单独证明。原PM4085交接已由同一result真实换绑本任c8，当前稳定SUP981已给SUP4090精确25 JSON追加读取；25原bytes/hash与完整File/五Document-metadata/两14/13个29表65schema全值及opaque保全由本任独立比较相符。原13适用保存与两个source draft_version的numericEvidence去向已亲核。本任读取edited_texts KeyError/exit1与附加unconsumed B-version诊断primitive类型条件exit1另保原件：该LosslessNumber描述符value与源词元逐字相同，原runner lossless parse后native JSON.stringify说明其诊断形状，非持久传播规则；925项业务比较相符而审查整体不称全绿，失败不改不重跑。原W绑定及保全安排已一次send；当前只完成必要四current事实/原Issue全文回读及首安全checkpoint，下一有限段或唯一接续由稳定SUP处理turn决定，无PM私有normal/新最小批次/终验PR-merge/accept/PM delivered。
+原W一次公开normal与旧c8原25JSON/925业务比较相符按固定版复用；W IndexError/LosslessNumber200-JS200、两File CDP request2-response2缓存、旧PM全15落DB误断言、c8 edited_texts KeyError/诊断Number描述符primitive类型exit1、r1/r2/SaveTx/focused/static全部失败保原件，不称全审查绿或重跑。13适用保存词元/两source-only draft_version、源metadata只解码与独立Binding保留均已审。原JSON122/243明确Conditional Templates可用focused补完整null分支；固定component83–90已有default未选/__none__、三required禁用、required→free/type需重读target，不能冒所有source/target切换组合已运行。正常条件UI仍未观察：Templates必须选真实saved TemplateView，当前setup无template准备、runner未选Current template；Clients必须原Binding.InboundIDs继续引用而saved inbounds缺失，公开input已有两target Binding/nullable null，原normal未开Clients，可在PM同次nullable只读补，PM私有前提未读。bc7cf728 runner84/143实际只读full_responses.edited/restored，原r2公开长阶段键只说明接口待核，不能推断未读private缺alias；下一先SUP给原五seal精确path-SHA/metadata及本actor只读范围、PM新有限静态核，再由原W经PM按真缺口最小修材料读取/只读观察，写权及PM一次normal需分别恢复。原expected/产品行为不改，不新input/expected/第三最小批次/第二修正run/PRmerge/accept/PM delivered。当前只四current/原Issue全文发布回读及首安全checkpoint；W delivered非accepted/quota1used1不唤醒补绑定，SUP决定下一有限段，optional nullable Compile/DOM/SQL-WAL/Node等限制不新增必跑。
 
 ## #2243 已保存 Draft YAML
 

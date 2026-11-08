@@ -7,17 +7,15 @@
 
 ## 当前唯一能力 #2246：正常 Xray 完整 Draft YAML 导入
 
-唯一PM14-2246现实际绑定`01a1b9c8-62c0-7830-aaf8-057a21cc0835`，直属稳定SUPERVISOR/#1403 actual01a1b981，原assigned/branch/Issue2246-tracking1081/唯一W14-2247保持。同一4085原result在旧PM真实c2已交清、自然completed/null/完整空queue后finish-handoff成功，旧archive另为complete；decision4090确认接任，原三区间/native首input/持久Sol-max never-full已亲核。完整当前授权和结果只取[当前Task](workers/draft-yaml-import.md#当前本任区间唯一同任务继任与公开结果只读复核)/[Issue2246](https://github.com/wcyws/xui/issues/2246)。
+唯一PM14-2246实际actor `01a1ba1e-1f87-7080-8fc1-4539da7315fc` 已按4094唯一新result于08:01:39Z换绑；原c8自然completed/null/完整空queue，archive另complete。稳定SUPERVISOR/#1403 actual `01a1ba15-ce61-73e3-8d2b-3107344358e0` 已handle4094并确认原creator三区间不变；takeover-complete4098/本任handled4099。原assigned/branch/Issue2246-tracking1081/唯一W14-2247保持，Sol/max never/full持久nonfork/no-parent/capi身份实核。当前完整合同及动作只取[Task当前](workers/draft-yaml-import.md#当前本任区间唯一同任务继任与公开结果只读复核)/[Issue2246](https://github.com/wcyws/xui/issues/2246)。
 
-产品固定W5f3→PM6672/e7ef的15代码/8材料23blob与必要checks按4077已审版复用，本任逐blob核相符。原Task第7行在f83已原位修、W取得全95366bytes/SHA845e9b55及handled4082后，原五seal/完整八参/同源码binary在唯一normal-public-once-01 root于05:33:19.289491Z–05:33:33.743044Z仅一次正常Controller-browser运行，原exit0/passed-complete；额度1已用1，不再setup/normal/provider或重建。17catalog字段/72镜像/535行及永久owner/output/calls不改，不为文档重跑tests/build，不称e7ef当时八文档全过。
+固定d5fc/5f3→6672/e7ef的15代码8材料23blob、首31集成/43来源/原focused-typecheck-standard build已审复用。原W唯一normal、旧c8原25 JSON的925业务项相符及附加诊断false/exit1分列复用；原W/CDP/旧PM/r1-r2/SaveTx/focused/static错误保留，不第三复审raw25/925或重跑。Task第7行f83已修、Reference旧27/29已转历史，不重复要求修同句或称e7ef八文档当时全通过。raw25例外仅旧c8，本任不继承；42安全文件仅read/hash，私有r1/r2/177、实际DB/WAL/key/config不读。
 
-原22白名单仅元摘要的读取缺口经SUP4090在同interval06内精确追加25已交JSON解除；本唯一PM完整只读13逻辑快照opaque密文/BLOB，SUP/W仍不读raw。本任实核25文件SHA/bytes、原File/HTTP六字段、五阶段全Document/metadata与五连续版本、同DB逻辑重开GET/Basic-local零写、两Save/两全14-config=json、nullable读与全13快照29表65schema/列行BLOB独立保全相符，原四主PID stopped0及六指定PID当前不存在。四文本/Basic先核后Save/五consumer DOM和不同profile是原runner真实断言，无逐阶段DOM dump；逻辑零写不冒物理SQL/WAL。
+原JSON Task122/243允许Conditional Templates用实际workspace focused补证：固定83–90已覆盖默认未选→__none__、三required空选禁用、required→free/type需重读target；真实saved-template条件正常UI仍未观察。现setup无template保存/runner未选Current template，若另补UI需真实保存DTO及专门准备权，不能因此新增另一normal/旧矩阵。Clients missing本次normal未开；公开input已有两条target Binding、nullable入站null前提，PM自己的原sealed Binding须先核，可放PM同一次nullable只读阶段 `/clients`→已有Client→Saved Node，不新fixture/Binding写或第二run。
 
-15原数字词元中13适用保存、两值仅source draft_version；源六字段仅解码，Document进目标Version+1。原PM全15落DB附加exit1/4085、W IndexError与LosslessNumber200对JS200两exit1/CDP request2-response2均保原件。本任首读取edited_texts KeyError/exit1与后次附加unconsumed B-version primitive类型比较exit1也保留：该原诊断为LosslessNumber描述符，value精确等于公开源词元；925项业务原值比较相符，失败脚本/false输出不改不重跑，不称审查全绿。完整安全比较与证明限制见Task interval06入口。
+PM不同输入normal仍是完整目标必需且未运行。现bc7cf728 runner84/143只读完整 `compile.full_responses.edited/restored`；r2公开记录长阶段键，未读private不能断言缺alias或相容。最短先由SUP给原r2五seal精确绝对path-SHA/metadata及本actor只读范围，同一PM新有限静态段核完整八参/六stage/五version/14-response与既有Binding；确认缺口才由原W经PM最小改runner读取/nullable只读位置、需另恢复必要材料写权，随后另授同一PM一次normal。原封存expected不改，不从W公开期望生成PM值，旧seal不自动授读取/运行权。
 
-Conditional Templates required/default/__none__/切换仅component，Clients missing本次normal UI未验，可选null Compile未跑；A/applied是fixture，无Node/Core/Agent/SSH/真实流量。PM私有不同输入normal/产品终验/PR-merge/W accept/PM delivered/第二能力未执行。原r1/r2/12补项240成员264键/d15dda、SaveTx摘要exit1/Patch读tx→Save-writeDraft写tx/内部SQL未实测、focused与static restored=primary失败及edited tag保持；PM私有r2 seal/177原件不读不改。原W4083/4084/4086由旧PM处理非accepted，绑定通知与额度/保全安排本任已合并一次send，不新工作或普通ack gating。全部旧新树refs/cache/failure/private seals、accepted及2232mask paused-failed保持，零helper/SSH/VM/NAS/清理。
-
-本任只到原结果独立复核、必要四current/原Issue发布及首安全checkpoint；原完整目标仍在[Task](workers/draft-yaml-import.md)，稳定SUP在处理turn决定下一有限段或唯一同任务接续。Reference首集成授权/当时未normal已原位转历史，当前本段权限见[本题Reference](REFERENCE_NOTES.md#2246-完整-draft-yaml-读取与原-import)。
+本任仅静态合同/公开source就绪与四current/原Issue全文发布回读及首安全checkpoint，入口 `.local/draft-yaml-import/interval-07/checkpoint.md/json`、`safe-evidence-whitelist.json`；稳定SUP独核决定下一有限段/真实依赖或唯一接续，不本任扩段。W fresh e0 completed/null/full空queue/paused0，detached5f3/delivered非accepted、quota1used1，不为绑定唤醒；可选nullable Compile、DOM/SQL-WAL/Node-Core-Agent/SSH/流量限制不新增必跑。原所有失败/树refs/cache/private seals、accepted、2232mask paused-failed保原址，零helper/SSH/VM/NAS/清理，不tests/build/normal/PRmerge/accept/PM delivered/第二能力。[Reference当前](REFERENCE_NOTES.md#2246-完整-draft-yaml-读取与原-import)保原首集成历史及本段实际来源。
 
 ## 已验收能力 #2243：正常 Xray 下载已保存 Draft YAML
 
