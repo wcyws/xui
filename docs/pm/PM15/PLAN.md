@@ -1,9 +1,9 @@
 # PM15 当前能力与接续
 
-当前原任务为 [#2232 HY2 mkcp-legacy UDP FinalMask native](workers/hy2-mkcp-legacy-native.md)。唯一正式继任 PM15-2232 actual `01a1ba89-cd38-7e31-bb8b-b8b65f47281b` 已真实绑定；原 Issue/Task/assigned/分支及旧 failed/cyberPolicy 保留。latest request.work_interval 取代旧首冻结限制，本段沿固定 Core 和现 F01/F06/F09/F07/HTTP/Clients 复用，完成唯一 Worker 接入与本机功能证据、PM 独审集成的首可验 checkpoint。
+当前原任务为 [#2232 HY2 mkcp-legacy UDP FinalMask native](workers/hy2-mkcp-legacy-native.md)。唯一正式 PM15-2232 actual `01a1ba89-cd38-7e31-bb8b-b8b65f47281b` 沿原 Issue/Task/assigned/分支继续，用户最新明确授权完成原完整目标；原 creator 首区间、全部 failed/cyberPolicy 与保全保持。唯一正式 W15-2232 继任 actual `01a1bb3c-4c87-7550-95df-ab084aeb6c91` 已完整 delivered/自然 completed，PM 独审集成 `1b86391f` 为 `9c5a347f`，尚未接受。
 
-已做：正常集成有效 current；完整适用合同、provider/consumer、固定及定向 latest Reference 已核；唯一 detached W15-2232 返回九文件实现与公共 SQLite/HTTP GREEN，PM 已独审并正常集成。PM 定向两 Go 包通过；本人 r1/r2 自构建与独立封存来源修正均保原件。r2 正常 Save/同 DB-key 重开/完整 14 字段 Compile-X、原单 POST/preview/Blob 及官方 Core 两端加载/真实启动通过，首 curl28/零 marker，双向未通过且原因尚未确定。PM 亲核四进程退出及五端口释放；本机 ZIP/负控恢复/Y 未执行。首可验 checkpoint 已在原 Task 分层交清，材料仅前移真实 curl 首错检查且未复跑；本段不第三次运行、不派新 W，旧根/失败/全部 seal 保持。
+已做：完整适用 spec/provider/consumer、固定及定向 latest Reference、原九文件生产接入与公共 SQLite/HTTP GREEN 和 PM 两 Go 包检查均已审。本人 r2 原件及固定 Core 诊断确认默认私有目标 block；仅在事前 v5 seal 中增加本人单个 TCP marker 的精确 allow，协议、mask/身份和原 bytes 不变。r3 自构建亲验 X/Y 正常 Save/重开、两完整14字段 Compile、原 Blob/ZIP、两原文件官方 Core 双向、AES 单负控/原 Blob 恢复及 Y/资格通过，PM 另核原件、源/三个 binary、八进程退出和五端口释放。完整 SSH/CLI bootstrap/Agent/systemd/单 Push 及原 applied 消费材料已接通并经唯一 W 全文审查；F01 行 Runtime 为 observed_allow，Node receipt 仍要求 applied/六阶段/revision/boot/hash，不凭材料完成声称现场通过。
 
-本段先本机，不占 NAS/VM。下一接续先从 r2 原文件/命令/Core 两端日志和固定 UDP 包裹/HY2 调用核首传输失败，不凭 API warning 猜根因或改数组凑成功；再决定原 Blob/ZIP 双向、AES 负控恢复及 Y 的唯一有界运行。完整 Save→重开→Compile→显式 Push→Clients applied JSON/ZIP→官方 Core 消费及 PM 独立终验仍需后续有限段；未验不 merge/accept/PMdelivered。用户本次明确无需通知 SUP，首 checkpoint、原三区间及实际接续动作只取原 Task/消息箱，不以目标未完无限续任。
+当前有限段只到一次真实现场正常结果及 PM 独立审查 checkpoint，续任收益/可信证据/提前失效点取原 Task。SUP 资源 checkpoint4110 已交清单个既有 VM、PM 唯一 writer、fresh access/host/custody/保全与归还步骤；取得实际 grant 前不写 VM/NAS。随后本人沿独立已封 v5 输入完成 Save→重开→Compile→显式 Push→Clients applied 原 Blob/ZIP→固定 Core 双向、Save-only Y/历史 applied X 与最终独验；未验不 merge/accept/PMdelivered，不增加普通批准点或无关安全矩阵。旧失败/原根/所有 seal 保持，平台新被拒请求停止且不改词/另建重试。
 
 已交 [#2230 VLESS 有序 TCP mask](workers/vless-tcp-mask-chain-native.md)、[#2228 HY2 有序 UDP mask](workers/hy2-udp-mask-chain-native.md) 和 [#2226 HY2 header-custom](workers/hy2-udp-header-custom-native.md) 沿原结果/来源/资格按版复用，不恢复 accepted。产品、Role 与资源状态各取原 Issue/消息箱及 [领域入口](README.md)。

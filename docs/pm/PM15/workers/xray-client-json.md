@@ -8,7 +8,7 @@
 
 ## HY2 有序 UDP mask 组合 #2228
 
-同次 PreparedEndpoint 的实际 HY2 final 含多项 UDP，或单项为 mkcp-legacy 时，F06 复用原数组 builder、TLS/h3、两个 version、显式端点及来源资格。支持通过各叶检查的标准 Salamander、GECKO、mkcp-legacy、UDP header-custom 和末位 Sudoku，保完整数组、顺序、重复、presence/null、多层 standalone 及原值。mkcp-legacy 的空 header/value 为 original、空 header 非空 value 为 AES128GCM，六 header 按固定 Build 的 case-insensitive 且不 trim 规则；DNS 沿真实字节构造和 256-byte slice 边界，内部默认不写回文件。成功 URI=null，`standard_uri_unavailable` 指向实际 `finalmask.udp`；坏 header/value 和项类型定位实际 `udp[j].settings.header/value` 或 `.type`，Sudoku 非末位定位 `.type`，整文件为空。固定 Core 执行动态匹配，exportable 只表示文件表达及来源资格；#2232 的本机原 Blob/官方 Core 首次流量超时保留，完整正常未验。[原组合证据](hy2-udp-mask-chain-native.md) · [mkcp 完整合同与反证](hy2-mkcp-legacy-native.md)
+同次 PreparedEndpoint 的实际 HY2 final 含多项 UDP，或单项为 mkcp-legacy 时，F06 复用原数组 builder、TLS/h3、两个 version、显式端点及来源资格。支持通过各叶检查的标准 Salamander、GECKO、mkcp-legacy、UDP header-custom 和末位 Sudoku，保完整数组、顺序、重复、presence/null、多层 standalone 及原值。mkcp-legacy 的空 header/value 为 original、空 header 非空 value 为 AES128GCM，六 header 按固定 Build 的 case-insensitive 且不 trim 规则；DNS 沿真实字节构造和 256-byte slice 边界，内部默认不写回文件。成功 URI=null，`standard_uri_unavailable` 指向实际 `finalmask.udp`；坏 header/value 和项类型定位实际 `udp[j].settings.header/value` 或 `.type`，Sudoku 非末位定位 `.type`，整文件为空。固定 Core 执行动态匹配，exportable 只表示文件表达及来源资格；#2232 本机 r3 原 Blob 与 ZIP 第二原文件的官方 Core 双向、AES 单负控/原 Blob 恢复及 Y/资格已验；r2 首超时与其测试目标规则原因保留，真实 Node Push/applied 和最终独验尚未完成。[原组合证据](hy2-udp-mask-chain-native.md) · [mkcp 完整合同与反证](hy2-mkcp-legacy-native.md)
 
 ## 单 UDP header-custom #2226
 
