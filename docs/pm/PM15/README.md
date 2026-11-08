@@ -2,7 +2,7 @@
 
 ## 当前能力
 
-当前唯一 [#2232 HY2 mkcp-legacy UDP FinalMask](workers/hy2-mkcp-legacy-native.md) 沿原 PM/Issue/Task/分支继续，用户已明确授权完成本节点。原九文件生产接入与公共 SQLite/HTTP 证据已由 PM 独审集成；唯一同任务 W15-2232 继任已完整 delivered，必要 normal 材料修正另核 F01 `observed_allow` 与 Node `applied` 的不同契约后集成。PM 独立 r3 已通过 X/Y 正常 Save、同 DB/key 新 Controller/profile 回读、两份完整14字段 Compile、原 Blob/同次两 Client ZIP、固定官方 Core 两次原文件双向及 AES 单负控后原 Blob 恢复、Y/当前资格；2089-byte upload 与2270-byte download 全字节一致。r2 超时已定位为本人测试输入缺少精确 marker 目标 allow，原错误/封存不删除。真实 SSH/Agent/systemd 单 Push 六阶段 applied、历史 applied X 和最终独验尚未执行，fresh 单写 grant/access/custody 由原资源链协调，未占 NAS/VM，不 merge/accept/PMdelivered。准确版本、区间和证据取原 Task。 [当前计划](PLAN.md)
+当前唯一 [#2232 HY2 mkcp-legacy UDP FinalMask](workers/hy2-mkcp-legacy-native.md)沿原PM/Issue/Task/分支继续。薄叶/原provider-encoder-Blob/ZIP生产接入与真实SQLite/HTTP已独审集成；唯一正式W继任完整delivered/自然completed，F01 observed_allow与Node applied的必要材料断言修正已审。PM本次从 `94c4d687` 自构建，在VM23正常SSH/CLI bootstrap/Agent/systemd后显式一次Push，六阶段succeeded/applied及Node/Agent/Core同revision亲核；原applied Blob/同次ZIP第二原文件由固定Core完整双向消费，AES唯一错值失败/原Blob恢复、Save-only Y/历史applied X/当前资格均经事前v5完整独立预期核对。原九组21对象、SSH/auth及两unit逐项归回，本场八远端/三Controller进程退出、端口释放；writer交回SUP。完整normal独审已通过，SUP最终review及W4112/PM正式验收、合并仍待收口。 r3/r2及全部原平台失败、封存、树/ref保持，准确版本/区间与剩余职责取原Task。[当前计划](PLAN.md)
 
 VLESS 有序 TCP mask 已接通正常 FinalMask Save、显式 Push 与 Clients 原 Blob/ZIP。原 native `xray_json` 保同次 PreparedEndpoint 内 Sudoku/header-custom 的完整顺序、重复和原值，来源、历史认证与当前资格沿原合同。固定 Core 的 RAW/TLS 有效阶段和 PM 精确头 WS/TLS 整场各有原件。[产品合同与独验证据 #2230](workers/vless-tcp-mask-chain-native.md) · [当前计划](PLAN.md)
 

@@ -86,7 +86,7 @@ reference_projects/<owner>__<repository>/
 
 ### HY2 mkcp-legacy #2232
 
-固定 Xray `5ca6f4b7` 的 MkcpLegacy/Mask Build、original/AES128GCM、六 header 和 DNS pack 决定 header/value 及构造资格。生产在 XUI 原数组 builder 内增加薄叶并复用同次 PreparedEndpoint、公开 HY2 参数、encoder 和 F09/F07/HTTP/Blob；仅 DNS 字节算法作 MPL-2.0 适配，保精确来源及 256-byte slice 限制。所比 Core `3d3a5041` 的两 Build/DNS 同义，manager API 有差异；3x-ui 固定 `2730e4d0` 与所比 `e535df03` 只作完整结构/form 对照，未复制 GPL 代码或默认值。公开构造接缝、定向生产检查与独立 r3 原 Blob/ZIP/Core 双向分别取证；r2 原失败及固定 Freedom 私有目标规则的测试输入原因保留，真实 Node Push/applied 与最终独验尚未完成。[实际采用与差异](../pm/PM15/REFERENCE_NOTES.md#hy2-mkcp-legacy-2232)
+固定 Xray `5ca6f4b7` 的 MkcpLegacy/Mask Build、original/AES128GCM、六 header 和 DNS pack 决定 header/value 及构造资格。生产在 XUI 原数组 builder 内增加薄叶并复用同次 PreparedEndpoint、公开 HY2 参数、encoder 和 F09/F07/HTTP/Blob；仅 DNS 字节算法作 MPL-2.0 适配，保精确来源及 256-byte slice 限制。所比 Core `3d3a5041` 的两 Build/DNS 同义，manager API 有差异；3x-ui 固定 `2730e4d0` 与所比 `e535df03` 只作完整结构/form 对照，未复制 GPL 代码或默认值。公开构造接缝、定向生产检查与独立 r3 原 Blob/ZIP/Core 双向分别取证；r2 原失败及固定 Freedom 私有目标规则的测试输入原因保留，PM本次从 `94c4d687` 自构建，在VM23正常SSH/CLI bootstrap/Agent/systemd后显式一次Push，六阶段succeeded/applied及Node/Agent/Core同revision亲核；原applied Blob/同次ZIP第二原文件由固定Core完整双向消费，AES唯一错值失败/原Blob恢复、Save-only Y/历史applied X/当前资格均经事前v5完整独立预期核对。原九组21对象、SSH/auth及两unit逐项归回，本场八远端/三Controller进程退出、端口释放；writer交回SUP。完整normal独审已通过，SUP最终review及W4112/PM正式验收、合并仍待收口。[实际采用与差异](../pm/PM15/REFERENCE_NOTES.md#hy2-mkcp-legacy-2232)
 
 ### HY2 单 UDP header-custom #2226
 

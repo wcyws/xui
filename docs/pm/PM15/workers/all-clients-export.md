@@ -2,7 +2,7 @@
 
 ## HY2 有序 UDP mask 组合 #2228
 
-两个 Client 各经一次 F09/F06/F08 取得自己的完整 native 文件；同链新增单项及合法组合 mkcp-legacy，保各自原数组、header/value、认证与来源资格。ZIP 保本次各项原 content 字节，合法 native 的 URI 可为 null。任一项缺 artifact 时整包为空，仍保逐 Client 原结果；mandatory 保 cause/零整体结果，不产生 partial。Lichen 和独立 Garnet 的两原条目及第二原文件消费保持 #2228 原范围。#2232 已有真实 SQLite/HTTP 的两条目原字节和 mixed-null 检查；PM 独立 r3 已核同次 ZIP 两 entry 与各 artifact 全字节一致，第二原文件由固定 Core 完整双向消费，单负控恢复/Y 通过。r2 原超时与测试目标规则原因保留，真实 Node Push/applied 原 ZIP 及最终独验未完成。[原组合与原件](hy2-udp-mask-chain-native.md) · [mkcp 当前合同与剩余](hy2-mkcp-legacy-native.md)
+两个 Client 各经一次 F09/F06/F08 取得自己的完整 native 文件；同链新增单项及合法组合 mkcp-legacy，保各自原数组、header/value、认证与来源资格。ZIP 保本次各项原 content 字节，合法 native 的 URI 可为 null。任一项缺 artifact 时整包为空，仍保逐 Client 原结果；mandatory 保 cause/零整体结果，不产生 partial。Lichen 和独立 Garnet 的两原条目及第二原文件消费保持 #2228 原范围。#2232 已有真实 SQLite/HTTP 的两条目原字节和 mixed-null 检查；PM 独立 r3 已核同次 ZIP 两 entry 与各 artifact 全字节一致，第二原文件由固定 Core 完整双向消费，单负控恢复/Y 通过。r2 原超时与测试目标规则原因保留，PM本次从 `94c4d687` 自构建，在VM23正常SSH/CLI bootstrap/Agent/systemd后显式一次Push，六阶段succeeded/applied及Node/Agent/Core同revision亲核；原applied Blob/同次ZIP第二原文件由固定Core完整双向消费，AES唯一错值失败/原Blob恢复、Save-only Y/历史applied X/当前资格均经事前v5完整独立预期核对。原九组21对象、SSH/auth及两unit逐项归回，本场八远端/三Controller进程退出、端口释放；writer交回SUP。完整normal独审已通过，SUP最终review及W4112/PM正式验收、合并仍待收口。[原组合与原件](hy2-udp-mask-chain-native.md) · [mkcp 当前合同与剩余](hy2-mkcp-legacy-native.md)
 
 ## HY2 单 UDP header-custom #2226
 

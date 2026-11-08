@@ -278,6 +278,30 @@ released ports, all 1519 sealed source files and three binaries. This closes
 the local saved_draft chain; real Push/applied and final acceptance remain
 separate steps under the current finite Task interval and resource grant.
 
+## PM real Node result and independent review
+
+PM `pm-real-normal-r1` built from `94c4d687efac62aec75441435cc5f33b933d9126`
+and ran once on the granted VM23 root. Normal SSH trust/CLI bootstrap/Agent/systemd,
+X/Y Save and fresh Controller/profile reread, both full 14-field Compile results,
+one explicit Push with all six stages succeeded/applied and actual runtime
+revision/identity, original applied Blob and second same-ZIP file consumption,
+complete bidirectional payloads, one AES wrong-value control and unchanged Blob
+restoration, saved Y/historical applied X and current qualification passed PM's
+independent review against the original sealed v5 full literals and payload bytes.
+Build/run exited 0. The PM separately checked 1519 sources and five binaries;
+runner flags or config-test exit 0 were not used as acceptance.
+
+The installed canonical baseline was preserved and restored byte/hash, owner,
+mode, mtime and inode exactly; original SSH/auth and enabled/inactive units were
+restored, all original own PID/starttimes and ports cleared. New run evidence,
+state and installed objects remain preserved under the assigned remote root;
+older original canonical state was neither parsed nor downloaded. The single
+temporary public key was removed and original authorized_keys restored exactly.
+The PM stopped onsite writes and returns writer control to SUP at this checkpoint.
+Final review, W4112 acceptance and PM merge/delivery remain pending; this result
+does not authorize a second normal. Original run failures and two PM review-script
+assumption errors remain preserved; they did not alter product, oracle or run bytes.
+
 ## Original Worker interval reflection and PM continuation
 
 This section records the original first Worker return. The user-authorized

@@ -10,7 +10,21 @@
 
 结束条件为本次真实normal结果、PM独立审查和保全/归还checkpoint，或具体必需依赖且独立工作穷尽；向SUP交准确source/PR、真实exit/原失败、已验未验与W4112生命周期剩余，由SUP落实最终review/收口或最短纠偏下一有限段。未完整验证不merge/accept/PMdelivered。续任具体收益是同一PM的独立v5与刚走通同生产/r3原文件链直接接上缺失Push/applied，交接会拆断独立作者和封存理解；当前实际绑定/版本、私料边界、W唯一控制权及已验未验均对齐。此依据仅到本次现场结果和归还审查checkpoint；机器/owner/保护对象反证、unknown mutation、新平台拒绝、材料/资源明显增长或上下文不可靠提前失效，只停受影响动作并保原错误，不换词/另建重试。
 
-本人13:48:40Z用原密码正常SSH/严格pin重新亲核，九组21对象/SSH/auth/unit/机器/端口/原根均与grant一致，独立before封存；原manifest有9个保护根，21是递归对象数，两者如实分开。单把本场key已追加，原auth完整备份/inode2274与原hashc0bf104c保留。新access辅助脚本首个远端Python字符串SyntaxError发生在执行前、无auth写入；原命令/error/source保留，raw literal/新日志标签修正后仅追加该原key。静态control提取器首漏remoteRoot token的本机AssertionError同样无VM操作，已按实际声明路径补齐。当前一个normal尚未执行。精确保全/归还适配及原官方ZIP复用仅原normal-native.mjs，当前resource/hash/before和静态语法来源在本人vm23-control-syntax.json；原v5 input/expected与生产Go字节未改。
+准备期原记录：本人13:48:40Z用原密码正常SSH/严格pin重新亲核，九组21对象/SSH/auth/unit/机器/端口/原根均与grant一致，独立before封存；原manifest有9个保护根，21是递归对象数，两者如实分开。单把本场key已追加，原auth完整备份/inode2274与原hashc0bf104c保留。新access辅助脚本首个远端Python字符串SyntaxError发生在执行前、无auth写入；原命令/error/source保留，raw literal/新日志标签修正后仅追加该原key。静态control提取器首漏remoteRoot token的本机AssertionError同样无VM操作，已按实际声明路径补齐。该准备checkpoint时一个normal尚未执行；实际结果取下段。精确保全/归还适配及原官方ZIP复用仅原normal-native.mjs，当前resource/hash/before和静态语法来源在本人vm23-control-syntax.json；原v5 input/expected与生产Go字节未改。
+
+### 本次实际结果、独立审查与归还 checkpoint
+
+唯一一次 `pm-real-normal-r1` 从 `94c4d687efac62aec75441435cc5f33b933d9126` 自构建，build 14:00:27Z→14:00:49Z exit0；真实normal 14:03:15Z→14:04:07Z自然exit0，没有第二normal或新平台拒绝。执行源与此后仅文档更新的PR head分开，不把后续doc head称重新运行。固定官方Core/共享pin、原六Go生产范围与v5输入、完整literal和payload均未改。
+
+正常SSH fresh/pin、CLI bootstrap、真实Agent/systemd接线、FinalMask X Save/同DB-key新Controller与profile全回读、完整14字段Compile实际完成；显式单Push Task `3280eb56aae4c9cd05c361aea616acc5`，revision `d4956a077e9167a5576e147bbc194839`。validate/check-config/apply-config/reconcile-limits/apply-policy/record六阶段全部succeeded，Node运行applied、enforcement Complete；原Controller持久Task恰一次。实际Core PID50157/starttime25504375、Agent49903/25503607，CoreBootID50157:25504375，在全部消费者及Save-only Y后保持同revision/identity。首次Push正常重启过Core，初始PID49739与后续50157分别保留，不能混称未重启。
+
+正常Clients applied原preview/Blob与同次两Client ZIP原字节按本人v5三个完整native对象核对；完整14字段Compile X/Y也逐字段独核。原Blob、ZIP第二原文件、恢复未改原Blob均由官方Core实际双向消费，三次各完整2089-byte upload/2270-byte download与本人事前payload逐字节相等、marker0→1→2→3；仅AES index2.value的事前错值curl56、marker2→2，其他原数组/值/身份未改。Save-only Y只PATCH四个可变身份字段，完整Y保存/重开/Compile/native相符；历史applied X保原Blob bytes/认证和revision，changed_since_source=true、当前资格observed_allow；当前Y明确saved_draft/unapplied。raw/Base64、Binding阻断与mixed整ZIP-null沿原合同，成功项映射保留、缺文件项entry_name=null。
+
+PM独立审查receipt为本人 `.local/pm2232-successor-01/pm-real-normal-r1/pm-independent-post-run-receipt.json`，七组实际核对通过；本人原oracle/Document/运行前encoding seal、1519源码/五binary/资源hash、fresh leaf DER、原附件/ZIP、全部实际snapshot/Controller DB与真实命令exit分别复核，未用runner exit0/布尔标志冒完整normal。私有review脚本先误把原base64-key文件当raw bytes，后误要求mixed所有entry_name为空；两次原错误/source/correction receipt保留，按tracked prepare.go:101和原all-clients-export.md:60精确纠正，产品/预期/normal原件均不变。原Go1.25worktree嵌入父main stamp与实际assigned源码seal的差异仍保留，不改stamp。
+
+本场原canonical九组21对象已逐项保全并归回，完整内容/hash/mode/uid/gid/mtime/inode与独立before/grant相等。原SSH22/原MainPID332及原认证保留；本场唯一追加公钥已仅移除自身、auth hashc0bf104c/inode2274/mode0600/mtime/bytes精确恢复。14:07:27Z本人原认证fresh after全检查true；另只读核12个本场snapshot的所有八个独立Core/Agent/marker/consumer PID-starttime均已消失，三个本机Controller自然exit0/原PID消失，五端口空闲。原两unit enabled/inactive/MainPID0、Agent UDS不存在。旧保全根/原失败/原state不删不重放；本场新state与安装对象留 `/opt/xui-pm15-2232-normal-01/canonical-after/`，原件不下载或解析。本场完成后不再写VM，按当前指令将writer及安全元证据交回SUP。
+
+本次有限段的真实normal、PM独审及保全归还结果已满足；此后只完成原current/Issue/草稿PR同步和原checkpoint报告，由SUP按既有授权落实最终review/收口或最短纠偏下一有限段。具体可复用基础是本人的事前v5、精确执行94c与完整独审receipt，生产没有新增反证或第二run需要；本段不自动跨入正式merge/accept/PMdelivered。唯一W4112已delivered/4113自然completed并handled，尚未accepted；原PM/旧W真实失败、树/ref和私料边界保持。没有把原平台拒绝隐藏为完成，新的被拒请求仍停止且不换词或另建重试。
 
 下方用户接续及原creator区间为已执行历史；现场资源缺失已由本指令解除，其余原产品与保全要求保持。
 
@@ -93,7 +107,7 @@ applied 只取 immutable revision 的同次 final/member 与 Frozen.Draft 元数
 
 合格且资格允许时 row=exportable、uri=null，追加 `standard_uri_unavailable` 指向实际 `compiled.inbounds[i].streamSettings.finalmask.udp`；不清原原因。raw/Base64 仍 unsupported/uri=null/artifact=null，不用近似 URI 或把 JSON 字符串塞入订阅。不能完整表达时 `unsupported_parameter` 指实际下标/字段，artifact=null；known blocked 原状态保留。
 
-集合原 `{clients: []ExportRequest}` 非空、精确 ClientID 唯一，每项独立 read/source 非原子快照。全部原 artifact 可用才发布 `xui-all-clients.zip/application/zip/encoding=base64`，编号 `client-%04d/原 filename`；内层 bytes 等于该项原 content，外层标准 padded Base64 只解一次。任一无文件则整 ZIP=null，仍保各 Client 原完整结果和 entry_name=null；mandatory 零整体结果。原 malformed JSON=400 API_BAD_JSON、shape/选择/端口=400 INVALID_ARGUMENT、真实 Client/Node 缺=404、mandatory cause=503/500、业务/格式行诊断=200、optional unknown 不变。导出零持久写，不再 F01/DB/Compile/SSH，不新 cache、事务、renderer 或第二来源。
+集合原 `{clients: []ExportRequest}` 非空、精确 ClientID 唯一，每项独立 read/source 非原子快照。全部原 artifact 可用才发布 `xui-all-clients.zip/application/zip/encoding=base64`，编号 `client-%04d/原 filename`；内层 bytes 等于该项原 content，外层标准 padded Base64 只解一次。任一无文件则整 ZIP=null，仍保各 Client 原完整结果；自己的原 artifact=null 时 entry_name=null，其他成功 Client 的原映射仍保留（原 all-clients-export.md 的完整合同）；mandatory 零整体结果。原 malformed JSON=400 API_BAD_JSON、shape/选择/端口=400 INVALID_ARGUMENT、真实 Client/Node 缺=404、mandatory cause=503/500、业务/格式行诊断=200、optional unknown 不变。导出零持久写，不再 F01/DB/Compile/SSH，不新 cache、事务、renderer 或第二来源。
 
 ## mkcp-legacy 完整叶合同
 
