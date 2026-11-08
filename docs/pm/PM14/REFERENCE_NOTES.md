@@ -16,9 +16,13 @@
 
 本首一次接口的新ordinary literal/完整期望预先0400封存，原F05自己新source三案生成实际YAML，再入原Import/真实新SQLite，独立full-value核对通过：typed大int/uint64、超Go raw整数/decimal/±4000 exponent、quoted数字/bool/null/date/NEL/Unicode与nullable/presence及目标metadata全部按原预期；不是用候选输出制造expected。原F05/Import/GetTx各调用状态、五行/三表完整状态差量、argv/退出/本地file-proxy缓存范围和首成功根见Task。只有首接口证据，未HTTP/SPA/同DB新Controller-browser/14字段Compile/正常A-B证明，也未建Worker；到界只checkpoint交SUP。
 
-SUP本条 `sup4063-pm2246-integrated-checkpoint-20261108` 已授权首完整集成有限段；PM先定向完整读取真实Compiler/FrozenCompilation/buildInput/BuildNodeIR/CompileNode并以自己不同normal封存取得最小可Compile依据，再派唯一正式W。五份不同normal文件已事前0400封存；首primary实际可Compile且返回完整14字段，但事前投影漏原Freedom streamSettings.sockopt，完整比较exit1。原seal/失败保留，nullable/restore未调用，完整前置仍未成立，不派W。最小调用不等于正常Controller/browser证明；新normal私有input/expected/DB/key/oracle不供W或SUP读取，只交seal元证据和结果摘要。
+上一SUP指令 `sup4063-pm2246-integrated-checkpoint-20261108` 曾授权首完整集成有限段；PM先定向完整读取真实Compiler/FrozenCompilation/buildInput/BuildNodeIR/CompileNode并以自己不同normal封存取得最小可Compile依据，再派唯一正式W。五份不同normal文件已事前0400封存；首primary实际可Compile且返回完整14字段，但事前投影漏原Freedom streamSettings.sockopt，完整比较exit1。原r1 seal/失败保留，r1批次nullable/restore未调用，r1完整前置未成立，该段未派W；后续r2结果见下文。最小调用不等于正常Controller/browser证明；新normal私有input/expected/DB/key/oracle不供W或SUP读取，只交seal元证据和结果摘要。
 
 实际原Compiler/FrozenCompilation→buildInput/当前Binding-Client→BuildNodeIR→CompileNode/原14字段HTTP映射取Task首反证；正常Controller的原Relay Service只读零行原装配也采用。`compiler/outbounds.go:188`原renderOutboundStreamSettings对Freedom等返回RenderSockopt（SHA256 e9785870dbc7b2e50eb377ca01db55e62e4264b180abc985ce430e47a3c8c564），这是被本PM事前预期遗漏的既有产品输出，不能据首接口可保存或源码摘要推完整Compile预期已核。只读原件定位没有修改expected/重跑provider或采用新第三方代码/依赖。
+
+本次 `sup4067-pm2246-r2-compiler-once-20261108` 只授权原PM按当前完整Freedom→CloneSockopt→CompileOutbounds→renderOutboundStreamSettings→RenderSockopt/NormalizeSockopt/HappyEyeballs与CompileNode最终config/json源链，为原两个Freedom补事前遗漏；20 JSON成员无omitempty、slice/null及存在HappyEyeballs的默认要逐字段源据，不能用r1actual或运行renderer/Compiler生成期望。r1所有原件保留；r2其它四文件字节/expected其它成员/原断言不变，r2只上述有限补项已封存，其余四文件字节/expected原成员与数字词元不变；一次新根三阶段原8调用/原严格比较及两次14字段通过，r1仍失败、原件未改。此窄段不派W/产品/8公开材料/normal，首结果checkpoint到界交SUP另定接续。
+
+本段完整20成员/源行、12补入子树/240成员/264键的准确有限指针与hash见Task r2结果，来自r1事前literal与当前原源，没有用actual/reader/Compiler造expected。原Patch恢复入口交baseDrafts，先GetOrCreate读tx、再Save在写tx直调writeDraft；不会产生Draft.SaveTx observer事件。补充摘要误假设该事件而exit1已保，原严比较/结果未改，恢复内部两callback-only事务/SQL细节边界如实记录，不加观测或第二批次。最小接口不证明normal/产品接线；到界只checkpoint交SUP另定有限段。
 
 ## #2243 已保存 Draft YAML
 

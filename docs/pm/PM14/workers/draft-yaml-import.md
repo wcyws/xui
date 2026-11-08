@@ -6,11 +6,37 @@ Owner PM14-2246，直属稳定SUPERVISOR/#1403；领域tracking #1081；唯一�
 
 管理员在正常Xray明确当前已保存Node，选择完整Draft YAML文件，看到中央和本地编辑替换影响，Cancel零提交，明确导入保存完整Document，正常回读/同DB-key新Controller-browser重开后继续原编辑、Save和完整Compile。现#2243已交YAML下载与#2239 JSON导入分别复用，当前YAML读取尚未接入。
 
-直接复用是最高优先：原C27-F06一次WithTx/GetTx→target.Version+1→C10-F03→SaveTx/readback、原HTTP/Common/REST lossless和DraftEditor action/acceptView必须优先采用，不另造SQL/validator/缓存/配置来源或通用解析框架。普通技术先完整Reference自主择优；关键业务改变或业务删除须沿PM→SUP说明，不自行决定。SUP不管理/读取/验收W，Worker只归PM；首区间没有Worker，本段须先成立PM封存/Compiler前置再派唯一W。
+直接复用是最高优先：原C27-F06一次WithTx/GetTx→target.Version+1→C10-F03→SaveTx/readback、原HTTP/Common/REST lossless和DraftEditor action/acceptView必须优先采用，不另造SQL/validator/缓存/配置来源或通用解析框架。普通技术先完整Reference自主择优；关键业务改变或业务删除须沿PM→SUP说明，不自行决定。SUP不管理/读取/验收W，Worker只归PM；首区间没有Worker；当前窄段仅r2源据补项/一次最小批次，不创建W，后续完整实现由SUP另行明确区间。
 
 源文件只提供Document，目标由当前path明确；目标当前Version+1、原CreatedAt/LastApplied保持、本次DB UpdatedAt。缺目标不初始化；不merge/默认填充，不复制源Node/身份/Binding/A-B/history，不自动Compile/Push/Task。原基础schema可保存而暂不可Compile；null/presence/typed大整数及RawMessage完整值保持，原JSON输入/错误/无query/单值1MiB等现行为不能因新格式悄悄改变。格式选择和读取技术在本次冻结明确，可作必要题内适配，但不得使用JS Number/通用float往返损失原导出能表达的值，不新加未要求的协议/Core/Binding限制。
 
-## 当前本任区间：首完整集成 checkpoint
+## 当前本任区间：r2 源据补项与一次最小批次
+
+SUP指令 `sup4067-pm2246-r2-compiler-once-20261108` 明确结束上一“前置后W/首集成”区间，原r1完整预期比较仍失败、checkpoint4067已由SUP独核。原PM14-2246/Issue2246/Task/branch/assigned不变，稳定parent SUPERVISOR/#1403 actual01a1b88f-d4d0-7233-98a3-41ba92a5342f；本次原native turn `01a1b8c9-7292-7351-b712-cc5be9cd7e95`，handled4069。不重新create/register PM，不把r2成功当旧区间自动恢复。
+
+```json
+{
+  "scope": "保持原PM14-2246/Issue2246/Task/branch/assigned及Sol-max；保留interval-02 r1全部私有seal/author/source/DB/原失败不改，只依据当前完整Freedom→RenderSockopt源合同和r1事前literal为原预定Compile阶段补两个Freedom streamSettings.sockopt的完整expected投影，形成独立r2封存，其余四文件字节不变；一次新根原primary→nullable→explicit restore最小批次，完整比较与状态保全后交SUP。",
+  "end_condition": "r2一次最小批次完整14字段/六字段/目标差量和29表保全结果或首新失败形成，完成安全checkpoint及原Task/原Issue必要公开记录后交SUP，由SUP在处理turn独核并实际明确下一有限段或唯一同任务接续；无W创建、产品代码/8公开材料实施、normal Controller-browser、终验PR-merge/accept/delivered或第二能力。",
+  "review_triggers": "新增期望差异超出原两个Freedom的streamSettings.sockopt、任何input/YAML/edits/其它expected值或比较断言变化、再次失败/反证或需要第二修订批次、路径材料资源明显增长、owner/权限/暂停/私料/原对象unknown或上下文不可靠；保存原件停受影响步骤并交SUP，不修到绿或按时长压缩机械换任。"
+}
+```
+
+本窄段写权只有自有`.local/draft-yaml-import/interval-03/`的新r2源据、封存/最小调度/结果，以及本Task、PM14 README/REFERENCE_NOTES/STATUS本题与原branch/Issue2246/tracking1081必要发布回读。原15代码/8公开材料/8文档及三catalog字段只保留为完整后续目标，当前不授W创建或产品/8材料/catalog实施；normal/终验/PR/merge/accept/delivered与第二能力仍无额度。
+
+原interval-02五文件/manifest/author/reader/调用/比较源/二进制/DB/key/raw输出/首失败及其hash/mode不改。新r2只为原预定Compile投影的两个Freedom出口补`streamSettings.sockopt`，config及JSON一致；每个20成员及存在HappyEyeballs的原默认按完整现源和r1事前literal推得，不复制actual输出或调用reader/Compiler生成expected。其它四文件逐字不变、expected其它成员及完整比较断言不变。先留准确JSON pointers/数量/逐字段来源，0400/hash/时间封存，再一次事前不存在的新SQLite/key/output根按原primary→nullable→explicit restore与两次Compile最小批次；首新差异即停，不能第二修订/批次。
+
+### 本次恢复自查与窄段续任三依据
+
+本次触发为SUP对4067独核后的明确新窄授权；本人实核actual首input三区间逐字相等、原Role/当前turn/稳定SUP metadata、Sol/max/never-full/capi自有HOME-CODEX_HOME-auth/assigned和原f9d812c2 clean，persistent/nonfork/no-parent、paused=0、fullqueue空。未变startup规则按已读版本复用。r1五seal/作者/失败hash保持，全部interval-02原文件事前保全指纹已存私有；无W/Reviewer/产品或控制冲突。原生items查询误用方法名的错误已保原件，按服务明确的thread/items/list成功取当前首input；没有借错误改输入或扩读取旧会话。
+
+1. 连续性收益：本人是r1事前ordinary literal与完整14字段投影作者，刚把Freedom遗漏与原保存/同SQLtx及未执行阶段对上；可直接逐字段映射现源回r1自己的literal并证明只增加指定遗漏，再沿原三阶段调用，避免此窄段继任重建整份私有投影或另造fixture/provider。
+2. 可靠证据：r1严格比较在派W前及时挡住、原failed exit1/verified_stages=[]和0400/hash不改；现原对象/权限/区间/单写/保全界与SUP独核相符，无修到绿、依赖越权或子链。本人区分旧r1失败、新r2事后源据修正和normal未验；完整20字段及归一化必要单元将定向完整补读，不以“actual等Sockopt”或上级允许替代逐字段源据。
+3. 失效点：仅到这份r2一次新根最小checkpoint或首新反证；两个Freedom的streamSettings.sockopt之外任何expected/input/YAML/edits/断言变化、第二修订或批次/额外路径资源/owner权限暂停私料或上下文不可靠立即保原件交SUP。不能沿本理由自动派W或展开产品/normal。
+
+直属SUP下一接续点：r2一次批次实际执行/未执行阶段、六字段/两次14字段/目标差量/29表保全、原argv-env-exit-source-binary hash和r1/r2有限差异安全元证据；在处理turn独核并实际明确下一有限段或唯一同任务接续。本段只status/checkpoint，原根/所有accepted/2232mask暂停/refs/cache/failure/private seals保留，零helper/SSH/VM/NAS/清理。
+
+## 上一有限区间（已因4067首反证到界）：首完整集成 checkpoint
 
 SUP指令 `sup4063-pm2246-integrated-checkpoint-20261108` 已将同能力下一有限段正式交原PM本人。逻辑parent仍SUPERVISOR/#1403，当前actual为 `01a1b88f-d4d0-7233-98a3-41ba92a5342f`；PM仍 `01a1b862-4ab0-7673-b944-b370f436c333`，当前实际turn `01a1b8a0-03c1-7321-abe1-f038b0c3b59a`。不重新create/register PM，不重做首checkpoint4063或4064。首区间已结束，其合同和原件作为下面的历史保留。
 
@@ -266,3 +292,72 @@ normal封存完整并不证明其Compiler预期正确。原seal/author-source ha
 3. 失效点：仅完成这份首反证checkpoint的只读定位和文档发布/readback；到点不继续任何fixture/expected修订、provider调用、派W或产品实现。下一段需SUP重新独核完整现源与封存预期合同并明确同能力有限段或唯一同任务PM接续；不会沿本段理由自动反复试验。
 
 独立可做的本段剩余项已穷尽，交直属SUP处理。建议由SUP先决定如何在保留原seal/失败、禁止从输出回造期望的前提下接续完整Compiler前置；必要时优先唯一同任务PM继任，不另建能力/Task/branch。当前没有子链或在途写入/控制冲突，原DB已正常关闭；准确未验边界与单写者可直接交清。
+
+## r2 源据补项封存、一次最小结果与到界
+
+`sup4067-pm2246-r2-compiler-once-20261108` 已handled4069；本次actual首input三区间与Task逐字相等、原Role/assigned/branch/Sol-max/never-full/capi自有环境/稳定SUP及持久nonfork/no-parent实核，原PM当前turn01a1b8c9-7292-7351-b712-cc5be9cd7e95。r1完整比较仍exit1，不以新r2通过改写r1；原interval-02全部177份文件/hash/uid/mode/mtime保持。当前无W/Reviewer/产品/8公开材料/normal或控制冲突。
+
+### 准确有限补项与独立封存
+
+r2是**首r1失败后依据既有源码纠正事前投影遗漏的新版本**，不是原seal零改通过。源据完整取BuildFreedomOutboundIR/cloneOutboundSockopt、CompileOutbounds/compileOutbound/renderOutboundStreamSettings、SockoptJSON/RenderSockopt、SockoptConfig/NormalizeSockopt/ValidateSockopt、HappyEyeballs和CompileNode最终Config/JSON。所用7份源全文与原r1 build 0db64831及f9d812c2逐字相同；outbounds.go SHA256仍e9785870dbc7b2e50eb377ca01db55e62e4264b180abc985ce430e47a3c8c564。
+
+只按r1事前作者literal补原两个Freedom的`streamSettings.sockopt`，不取r1actual/候选reader/Compiler/renderer输出来造expected。r1原JSON serializer隔离复用，先确认未改expected全文bytes能重建，再逐类型/值/数组序/数字词元核其它成员不变。原三份预定投影`/compile/primary_precondition_response`、`/compile/full_responses/after_explicit_edit_save`、`/compile/full_responses/after_restore_save`各有config与json两表示，各原两个Freedom，**12个streamSettings补入子树、每个20个Sockopt成员，共240个Sockopt成员/264个新增对象键**。本次批次只调用primary与restore两次Compile，after_explicit_edit_save的normal调用仍未执行。
+
+精确新增指针为上述每个响应前缀下的`/config/outbounds/{0,1}/streamSettings`与`/json/outbounds/{0,1}/streamSettings`，每项只有`/sockopt`与下表完整20成员。私有有限diff保管具体值；安全`expected-correction-metadata.json`只列每条精确JSON pointer/数目/来源规则及hash。把12补入子树去掉后，与r1 expected每个原成员/数字词元/原序均相等且原bytes可重建；其它四文件逐字/hash相同。
+
+| Sockopt JSON成员 | Go成员及原渲染来源 | 源规则 |
+|---|---|---|
+| `mark` | `Mark`，`sockopt_render.go:50` | copy original typed literal unchanged; no omitempty; ValidateSockopt does not mutate |
+| `tcpFastOpen` | `TCPFastOpen`，`sockopt_render.go:51` | copy original typed literal unchanged; no omitempty; ValidateSockopt does not mutate |
+| `tproxy` | `TProxy`，`sockopt_render.go:52` | copy original typed literal unchanged; no omitempty; ValidateSockopt does not mutate |
+| `acceptProxyProtocol` | `AcceptProxyProtocol`，`sockopt_render.go:53` | copy original typed literal unchanged; no omitempty; ValidateSockopt does not mutate |
+| `domainStrategy` | `DomainStrategy`，`sockopt_render.go:54` | copy original typed literal unchanged; no omitempty; ValidateSockopt does not mutate |
+| `dialerProxy` | `DialerProxy`，`sockopt_render.go:55` | copy original typed literal unchanged; no omitempty; ValidateSockopt does not mutate |
+| `tcpKeepAliveInterval` | `TCPKeepAliveInterval`，`sockopt_render.go:56` | copy original typed literal unchanged; no omitempty; ValidateSockopt does not mutate |
+| `tcpKeepAliveIdle` | `TCPKeepAliveIdle`，`sockopt_render.go:57` | copy original typed literal unchanged; no omitempty; ValidateSockopt does not mutate |
+| `tcpCongestion` | `TCPCongestion`，`sockopt_render.go:58` | copy original typed literal unchanged; no omitempty; ValidateSockopt does not mutate |
+| `tcpWindowClamp` | `TCPWindowClamp`，`sockopt_render.go:59` | copy original typed literal unchanged; no omitempty; ValidateSockopt does not mutate |
+| `tcpMaxSeg` | `TCPMaxSeg`，`sockopt_render.go:60` | copy original typed literal unchanged; no omitempty; ValidateSockopt does not mutate |
+| `penetrate` | `Penetrate`，`sockopt_render.go:61` | copy original typed literal unchanged; no omitempty; ValidateSockopt does not mutate |
+| `tcpUserTimeout` | `TCPUserTimeout`，`sockopt_render.go:62` | copy original typed literal unchanged; no omitempty; ValidateSockopt does not mutate |
+| `v6only` | `V6Only`，`sockopt_render.go:63` | copy original typed literal unchanged; no omitempty; ValidateSockopt does not mutate |
+| `interface` | `Interface`，`sockopt_render.go:64` | copy original typed literal unchanged; no omitempty; ValidateSockopt does not mutate |
+| `tcpMptcp` | `TCPMPTCP`，`sockopt_render.go:65` | copy original typed literal unchanged; no omitempty; ValidateSockopt does not mutate |
+| `customSockopt` | `CustomSockopt`，`sockopt_render.go:66` | clone preserves nil/empty/nonempty; all six CustomSockopt JSON members retained |
+| `addressPortStrategy` | `AddressPortStrategy`，`sockopt_render.go:67` | copy original typed literal unchanged; no omitempty; ValidateSockopt does not mutate |
+| `happyEyeballs` | `HappyEyeballs`，`sockopt_render.go:68` | nil remains null; when present preserve four fields except zero interleave=1/maxConcurrentTry=4 |
+| `trustedXForwardedFor` | `TrustedXForwardedFor`，`sockopt_render.go:69` | clone preserves nil/empty/nonempty and every original string |
+
+全部20 JSON字段无omitempty，含原zero/null；clone保CustomSockopt/TrustedXForwardedFor的nil/空/非空差别并隔离副本。NormalizeSockopt只克隆这两列表及在HappyEyeballs存在时按原四字段归一化（零Interleave→1、零MaxConcurrentTry→4），不改其它字段或字符串；Validate只检查不回写。配置及json最终来自CompileNode同一final树。不是只凭“实际等Sockopt”概括。
+
+r2版本2于 `2026-11-08T02:15:23.006298+00:00`、调用前封存；五文件uid1002/mode0400，r2根/原请求当时不存在，author/来源metadata与manifest也保hash/权限；文件原件和Source hash取自有interval-03安全元记录。新私有literal/DB/key/oracle/raw不供W/SUP读。
+
+| 文件 | r1→r2 SHA256 |
+|---|---|
+| input.json | `41b2cedb8972e3d191c5a974c208b4e65310592b33e1a3fe5231b482cce21d1f`（逐字不变） |
+| expected.json | `a239311a21f3df9682768ddba7576651c19002f8ebc8eb6bcb6b6afbe08fc17d` → `4e3d81dd6994ef15ec272e1d8b5dc22b59c9dbdfa9d7211cec6593fddff8878e`（只上述补项） |
+| primary.yaml | `61aa671b857a5ce3ce92d9adaaa380c58f182c148084985a64e9c28b0ab2b66e`（逐字不变） |
+| nullable.yaml | `5ffcf1b6a56a974e53d42edb958057744a73ef967fa1b912a6110435390688d9`（逐字不变） |
+| edits.json | `4b1fcfa8aa4c89ffe5cf9971b6aa04a6ea54f7ea7623d3af6c941bd901128789`（逐字不变） |
+
+### 一次真实批次与调用/保全结果
+
+仅一次新root/新SQLite-key原批次，UTC `2026-11-08T02:17:56.763561+00:00` 至 `2026-11-08T02:17:57.116185+00:00`，原8个调用全部exit0。沿primary→nullable→explicit restore严格顺序；三阶段原完整literal验证均通过，primary与restore各一次原Compile HTTP200/全14字段逐值与r2期望相等、config=json。nullable只原导入/保存回读，不调用Compile。三次完整返回六字段/完整Document、RawMessage/typed/null-presence/数字词元、目标各Version+1（相对initial +1/+2/+3）、CreatedAt/applied保留、writer UTC UpdatedAt在原规定调用区间全部与原literal相符；每次完整29表schema/列/行/BLOB仅目标document/draft_version/updated_at变化，其余source/other/Client/Binding/A-B/history/revision保全。Compiler后持久Draft仍等保存return/readback。
+
+primary与nullable各一次原Import→WithTx/GetTx/F03/SaveTx并有同SQLtx真实trace。两次Compiler均一次SQLtx内Draft.GetTx、Binding list、GlobalClient.GetTx两次、Relay.ReadRelaysTx，所有callback/return/DB close error为空。原Go1.27.1最小二进制复用、未重build：setup `cf13ea9db599028321321422a62d91722a57d1de241b7eb7e1d4560b89cc0518`，compiler-interface `a2183240727a29f0a531cac148eea27477a0bef90dbe9e5ddb32cf9c767a3d34`。原比较源SHA256 `d15dda5542aca49556b1802c0f8e0f07838e2fa344ebee13e14e2b149f370020`未改；最小调度新副本只3行路径差异（r2 root和原2 binary位置），delta SHA与准确argv/env/exit/原件由安全元记录索引，Python -B/PYTHONDONTWRITEBYTECODE保原r1缓存。
+
+原r2 result SHA256 `46e8f557bd835c72b9578525a55998575de5c3404650ce69f8161181c14ae158`；三receipt hash/调用时间/8 argv/完整实际字段及保全摘要见`interval-03/r2-minimum-result-metadata.json`（私有root参数只在安全副本替换），原完整argv/stdout-stderr/raw/DB仍私有保留。r1 failed result SHA256仍 `3182c263f4db243e005bcbda8b3f8fbac4c3c8aef0f830a7f201d63af233e99a`，原177份原件及r2 seal/author/source/dispatch权限与hash均不变，未第二修订或批次。
+
+### 补充汇总失败与真实恢复事务证明边界
+
+批次结束后，本PM补充摘要错误假设所有阶段都有一个`Draft.SaveTx` observer事件，stdin line32断言exit1；原失败记录/hash/原turn命令保留，不回填成第一次汇总通过。该摘要失败未运行provider、未修改r1/r2 expected、输入或原严比较断言，原一次r2 batch仍passed=true。只读完整源定位：原最小入口main.go:237把`baseDrafts`交PatchService；`drafts/patch.go:55,74`先GetOrCreate再Save，`store/drafts/repository.go:80`是读tx，`save.go:58-62,156-221`在另一次写tx直调writeDraft/update/readback，**不调用SaveTx方法**。restore原receipt确有两个内部callback-only事务回调、回读及一Compiler同tx，无Get/Save内部SQL名称，不冒该阶段是Import GetTx-SaveTx trace或整个Patch只一事务；原strict verifier本就分别对Import/restore核验。该既有原Patch/Save语义保留，本题没有改生产路径或新增观测/重跑来补明细。
+
+### 到界与三依据/下一接续点
+
+本窄区间一次r2最小结果已形成，源据/有限diff/原件/失败解释与四文档/原Issue必要发布readback收口后即checkpoint交直属SUP，不因全过自动恢复旧首集成段派W。未正常Controller/browser、三Cancel/重开/Basic/five-version用户链、W独立材料/15代码接线/focused-typecheck-production build、亲审产品集成/终验PR-merge/accept/delivered或第二能力。
+
+1. 连续性收益：本人把r1作者literal、20成员源规则与新r2原三阶段/两次14字段对上，立即交清有限补项、真实事务差别和未执行normal能避免下一任混淆r1失败/r2源据修正/补充摘要错误/正常证明；无需再调用provider。
+2. 可靠证据：本次actual首input/原PM与稳定SUP/模型权限/assigned/区间/单写界仍相符；原177份r1与r2 seal/hash/mode保持、原比较d15dda未改，实际8调用/三阶段/两14与完整29表证据可准确复述，无W/产品/控制冲突或第二修订/批次。补充摘要计数假设已诚实保留并按完整原源解释，不以错误汇总或source-only内部SQL细节冒实测。
+3. 失效点：只完成这份原窄段安全结果与公开记录/readback/checkpoint；不能继续输入/期望/断言修订、第二批次/补观测、派W/产品/normal。本段到界由SUP处理turn独核后实际明确下一有限段或唯一同任务接续；原“前置后W/首集成”区间不会自行恢复。
+
+下一接续点是SUP独核r2源据有限差异/原实际结果与恢复明细边界、完整正常用户目标和精确15代码/8材料/8文档/三catalog后续清单，明确同能力下一有限段或唯一同任务接续。当前数据库均正常关闭、无在途子链/写入；原r1/r2/source/failure/cache/private seals及所有旧新树refs保持，旧accepted不唤醒、2232mask暂停/failed不解除/重试/改名/seam绕行，零helper/SSH/VM/NAS/清理。只checkpoint，不PM delivered。
