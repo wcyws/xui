@@ -1074,3 +1074,172 @@ func TestVLESSTransportRealFinalPatchProvider(t *testing.T) {
 		t.Fatal(result)
 	}
 }
+
+func TestMkcpLegacySQLiteSourcesZIPQualificationsReadOnly(t *testing.T) {
+
+	ctx := context.Background()
+	db, err := app.OpenControllerDB(ctx, app.ControllerConfig{DatabasePath: filepath.Join(t.TempDir(), "controller.db"), DatabaseBusyTimeout: time.Second})
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer db.Close()
+	must := func(err error) {
+		t.Helper()
+		if err != nil {
+			t.Fatal(err)
+		}
+	}
+	_, err = app.RunControllerMigrations(ctx, db)
+	must(err)
+	tx := core.NewTransactor(db)
+	nr := sn.NewRepository(db, tx)
+	cr := sc.NewRepository(db, tx)
+	dr := sd.NewRepository(db, tx)
+	pr := st.NewRepository(db)
+	ledger := st.NewContributionRepository(db)
+	_, err = cred.NewRepository(db, tx).Create(ctx, credentials.SSHCredential{ID: "mkcp-cred", Name: "mkcp fixture", Kind: credentials.CredentialKindPassword, Username: "worker", EncryptedSecret: []byte("opaque")})
+	must(err)
+	_, err = nr.Create(ctx, nodes.Node{ID: "mkcp-node", Alias: "mkcp", Host: "ssh-only.test", SSHPort: 22, CredentialID: "mkcp-cred"})
+	must(err)
+	for i, id := range []string{"mkcp-a", "mkcp-b"} {
+		uuid := []string{"11111111-1111-4111-8111-111111111111", "22222222-2222-4222-8222-222222222222"}[i]
+		_, err = clients.NewClientCreator(cr).CreateClient(ctx, clients.GlobalClient{ID: id, Name: id, Email: id + "@xui.test", VLESSUUID: uuid, HY2Auth: id + ":雪X", XrayUserStatIdentity: id + "-stat"})
+		must(err)
+		_, err = clients.NewClientAssigner(cr).AssignClientToNode(ctx, clients.NodeClientBinding{NodeID: "mkcp-node", ClientID: id, InboundIDs: []string{"mkcp-in"}, Enabled: true})
+		must(err)
+		_, err = pr.PutClientPolicy(ctx, traffic.GlobalClientPolicy{ClientID: id, QuotaBytes: 100, Enabled: true})
+		must(err)
+	}
+	_, err = pr.PutNodeQuota(ctx, traffic.NodeQuotaPolicy{NodeID: "mkcp-node", QuotaBytes: 100, Mode: trafficpolicy.NodeUsageModeSumInOut})
+	must(err)
+	const chain = `{"udp":[{"type":"mkcp-legacy","settings":{"header":"","value":" AES 雪 "}},{"type":"mkcp-legacy","settings":null},{"type":"mkcp-legacy","settings":{"header":"DnS","value":"leaf\\.雪..example"}},{"type":"mkcp-legacy","settings":{"header":"","value":" AES 雪 "}},{"type":"sudoku","settings":null}]}`
+	ins := []drafts.InboundConfig{{ID: "mkcp-in", Tag: "mkcp-in", Protocol: ir.ProtocolHysteria2, Port: 52333, DefaultOutboundID: "direct", ProtocolConfig: json.RawMessage(`{"version":2}`), AdvertisedAddress: "source-x.test", Transport: transport.Config{Kind: transport.KindHysteria, Hysteria: &transport.HysteriaSettings{Version: 2}}, Security: security.SecurityConfig{Kind: security.KindTLS, TLS: &security.TLSSettings{ServerName: "sni-x.test", ALPN: []string{"h3"}}}}}
+	must(json.Unmarshal([]byte(chain), &ins[0].FinalMask))
+	outs := []drafts.OutboundConfig{{OutboundConfig: ir.OutboundConfig{ID: "direct", Tag: "direct", Protocol: ir.ProtocolFreedom}}}
+	meta := drafts.CoreMetadata{CoreType: "xray", TargetVersion: "26.7.28", APIAddress: "127.0.0.1:52335"}
+	_, err = drafts.NewPatchService(dr).PatchDraft(ctx, "mkcp-node", drafts.Patch{Inbounds: &ins, Outbounds: &outs, Core: &meta})
+	must(err)
+	preview := drafts.NewPreviewService(tx, dr, cr)
+	service := ex.NewService(cr, nr, traffic.NewClientNodeReader(cr, ledger), traffic.NewClientEligibilityService(pr, ledger), traffic.NewPolicyService(pr, nr, cr, nil, nil), drafts.NewAppliedExportSourceReader(tx, dr, dr), preview, nil)
+	port := 52334
+	req := ex.ExportRequest{ClientID: "mkcp-a", Source: "saved_draft", Format: "xray_json", LocalSOCKSPort: &port, Selection: []ex.Selection{{NodeID: "mkcp-node", InboundID: "mkcp-in", EndpointSource: "hostname_binding", Advertised: ex.Advertised{Port: 52333}}}}
+
+	frozen, err := preview.CompileFrozen(ctx, "mkcp-node")
+	must(err)
+	rev, err := drafts.NewRevisionService(dr).CreateRevision(ctx, frozen)
+	must(err)
+	must(dr.SetAppliedRevision(ctx, "mkcp-node", rev.RevisionID))
+	auth := "mkcp-a:春Y"
+	_, err = clients.NewClientUpdater(tx, cr).UpdateClient(ctx, "mkcp-a", clients.ClientPatch{HY2Auth: &auth})
+	must(err)
+	const single = `{"udp":[{"type":"mkcp-legacy","settings":{"header":null,"value":"霜"}}]}`
+	ins[0].AdvertisedAddress = "source-y.test"
+	ins[0].Security.TLS.ServerName = "sni-y.test"
+	must(json.Unmarshal([]byte(single), &ins[0].FinalMask))
+	_, err = drafts.NewPatchService(dr).PatchDraft(ctx, "mkcp-node", drafts.Patch{Inbounds: &ins})
+	must(err)
+	readonly := func(fn func()) {
+		t.Helper()
+		_, err = db.Exec("PRAGMA query_only=ON")
+		must(err)
+		var before, after int
+		must(db.QueryRow("SELECT total_changes()").Scan(&before))
+		fn()
+		must(db.QueryRow("SELECT total_changes()").Scan(&after))
+		if before != after {
+			t.Fatal("export wrote SQL", before, after)
+		}
+		_, err = db.Exec("PRAGMA query_only=OFF")
+		must(err)
+	}
+	for _, source := range []string{"applied", "saved_draft"} {
+		t.Run(source, func(t *testing.T) {
+			req.Source = source
+			readonly(func() {
+				got, err := service.ExportStaticSubscription(ctx, req)
+				must(err)
+				if got.Artifact == nil || got.Rows[0].URI != nil || got.Rows[0].Status != "exportable" || got.Rows[0].Source.Unapplied != (source == "saved_draft") || got.Rows[0].Runtime.State != map[string]string{"applied": "unknown", "saved_draft": "unapplied"}[source] || !hasReason(got.Rows[0], "standard_uri_unavailable") {
+					t.Fatal(got)
+				}
+				mask, host, sni, wantAuth := chain, "source-x.test", "sni-x.test", "mkcp-a:雪X"
+				if source == "saved_draft" {
+					mask, host, sni, wantAuth = single, "source-y.test", "sni-y.test", auth
+				}
+				literal := `{"inbounds":[{"tag":"socks","listen":"127.0.0.1","port":52334,"protocol":"socks","settings":{"auth":"noauth","udp":true}}],"outbounds":[{"tag":"proxy","protocol":"hysteria","settings":{"version":2,"address":"` + host + `","port":52333},"streamSettings":{"network":"hysteria","security":"tls","hysteriaSettings":{"version":2,"auth":"` + wantAuth + `"},"tlsSettings":{"serverName":"` + sni + `","alpn":["h3"]},"finalmask":` + mask + `}}]}`
+				var actual, wanted any
+				must(json.Unmarshal([]byte(got.Artifact.Content), &actual))
+				must(json.Unmarshal([]byte(literal), &wanted))
+				if !reflect.DeepEqual(actual, wanted) {
+					t.Fatal(got.Artifact.Content)
+				}
+				if source == "applied" && (*got.Rows[0].Source.RevisionID != rev.RevisionID || !*got.Rows[0].Identity.ChangedSinceSource) {
+					t.Fatal(got.Rows[0])
+				}
+				second := req
+				second.ClientID = "mkcp-b"
+				zipResult, err := service.ExportAllClients(ctx, ex.ExportAllClientsRequest{Clients: []ex.ExportRequest{req, second}})
+				must(err)
+				if zipResult.Artifact == nil {
+					t.Fatal(zipResult)
+				}
+				raw, err := base64.StdEncoding.DecodeString(zipResult.Artifact.Content)
+				must(err)
+				zr, err := zip.NewReader(bytes.NewReader(raw), int64(len(raw)))
+				must(err)
+				if len(zr.File) != 2 {
+					t.Fatal(zr.File)
+				}
+				for i, f := range zr.File {
+					r, err := f.Open()
+					must(err)
+					b, err := io.ReadAll(r)
+					must(err)
+					must(r.Close())
+					if string(b) != zipResult.Clients[i].Result.Artifact.Content {
+						t.Fatal("ZIP differs from original artifact")
+					}
+				}
+				second.Format = "raw"
+				mixed, err := service.ExportAllClients(ctx, ex.ExportAllClientsRequest{Clients: []ex.ExportRequest{req, second}})
+				must(err)
+				if mixed.Artifact != nil || mixed.Clients[0].Result.Artifact == nil || mixed.Clients[1].Result.Artifact != nil {
+					t.Fatal(mixed)
+				}
+			})
+		})
+	}
+	req.Source = "saved_draft"
+	for _, tc := range []struct{ mask, path string }{
+		{`{"udp":[{"type":"mkcp-legacy","settings":{"header":" dns"}}]}`, "[0].settings.header"},
+		{`{"udp":[{"type":"mkcp-legacy","settings":{"header":"dns","value":"` + strings.Repeat("a", 64) + `"}}]}`, "[0].settings.value"},
+		{`{"udp":[{"type":"mkcp-legacy","settings":{"header":"dns","value":"` + strings.Repeat("a", 63) + `.` + strings.Repeat("b", 63) + `.` + strings.Repeat("c", 63) + `.` + strings.Repeat("d", 63) + `"}}]}`, "[0].settings.value"},
+		{`{"udp":[{"type":"mkcp-legacy","settings":false}]}`, "[0].settings"},
+		{`{"udp":[{"type":"mkcp-legacy","settings":null},{"type":"header-custom","settings":{"client":[{"transform":{"op":"be16","args":[{"metadata":"local_port"}]}}]}}]}`, "[1].settings.client[0].transform.args[0].metadata"},
+		{`{"udp":[{"type":"sudoku","settings":null},{"type":"mkcp-legacy","settings":null}]}`, "[0].type"},
+	} {
+		must(json.Unmarshal([]byte(tc.mask), &ins[0].FinalMask))
+		_, err = drafts.NewPatchService(dr).PatchDraft(ctx, "mkcp-node", drafts.Patch{Inbounds: &ins})
+		must(err)
+		readonly(func() {
+			got, err := service.ExportStaticSubscription(ctx, req)
+			must(err)
+			if got.Artifact != nil || got.Rows[0].URI != nil || got.Rows[0].Status != "unsupported" || !slices.ContainsFunc(got.Rows[0].Reasons, func(r ex.Reason) bool {
+				return r.Code == "unsupported_parameter" && r.Path == "compiled.inbounds[1].streamSettings.finalmask.udp"+tc.path
+			}) {
+				t.Fatal(tc.path, got)
+			}
+		})
+	}
+	must(json.Unmarshal([]byte(single), &ins[0].FinalMask))
+	_, err = drafts.NewPatchService(dr).PatchDraft(ctx, "mkcp-node", drafts.Patch{Inbounds: &ins})
+	must(err)
+	_, err = clients.NewClientAssigner(cr).AssignClientToNode(ctx, clients.NodeClientBinding{NodeID: "mkcp-node", ClientID: "mkcp-a", InboundIDs: []string{"mkcp-in"}, Enabled: false})
+	must(err)
+	readonly(func() {
+		got, err := service.ExportStaticSubscription(ctx, req)
+		must(err)
+		if got.Artifact != nil || !hasReason(got.Rows[0], "binding_disabled") {
+			t.Fatal(got)
+		}
+	})
+}

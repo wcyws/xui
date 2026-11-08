@@ -1,0 +1,144 @@
+# HY2 mkcp-legacy native export proof
+
+Original product [Issue #2232](https://github.com/wcyws/xui/issues/2232) and
+[Worker Task](../../docs/pm/PM15/workers/hy2-mkcp-legacy-native.md), frozen at
+`d08baf411fb08563c0d6f857a5b60091f749b610`. PM15-2232 owns integration and
+acceptance. These materials exercise UDP FinalMask packet encapsulation on HY2.
+
+## Fixed source and adopted behavior
+
+The production change adds the mkcp leaf to the existing ordered UDP validator
+and routes a single mkcp member through the same chain builder. It reuses F09,
+`hysteria2Query`, `headerFields`/`headerString`, native parameter projection,
+the existing encoder, F07 ZIP, HTTP and Clients Blob/download consumers.
+
+Read-only Core `/work/xui/reference_projects/Xray-core` is pinned at
+`5ca6f4b7d4dc20a881d4330e498892697627ec0c`. The applicable source units are
+`infra/conf/transport_finalmask.go` (`MkcpLegacy.Build`, mask loader/build),
+`transport/internet/finalmask/finalmask.go`, mkcp original/AES/header config
+and connections, all six header serializers, and the HY2 dialer/listener wrap
+sites. Empty header/value selects original; a nonempty value with empty header
+selects AES128GCM with the original UTF-8 password. The six case-insensitive
+headers are dns/dtls/srtp/utp/wechat/wireguard. Value on the five non-DNS headers
+is ignored by Core but retained in the exported file. No trimming or default
+writeback occurs.
+
+DNS eligibility uses the fixed `packDomainName(domain+".", buffer256)` byte
+construction, including escaped dots/backslashes, empty labels and Unicode.
+The copied function is MPL-2.0, linked to its exact source commit in the leaf
+file; only its function name changes. The caller also rejects an offset beyond
+the buffer because the fixed constructor slices that offset. A 64-byte label
+is unsupported, as is a 255-byte four-label name whose returned offset is 257.
+The 63-byte label and 254-byte name remain eligible. This is not a general DNS
+validator and does not replace Core semantics with theoretical DNS limits.
+
+Panel `/work/xui/reference_projects/MHSanaei__3x-ui` is pinned at
+`2730e4d071ae7d05225d44930463fccfa89b630e`. Read the mkcp form/schema and
+`streamData`/`genHysteriaOutbound`/global-mask call sites. Adopt the native HY2
+stream shape and explicit mkcp leaf fields; do not copy GPL panel code or global
+defaults. Public latest files were independently read at Core
+`3d3a5041593ff1ddae7b7742c6bd85f62c6ab848` and panel
+`e535df03745c5ad003ae48e812024eb5fdc2124d`: mkcp Build and DNS construction are
+unchanged, while the latest mask-manager UDP API differs and is not adopted.
+Latest panel UI/control-flow differences do not change the fixed leaf contract.
+
+## Directed production checks
+
+Use caller-owned caches and temporary directories under a new proof root:
+
+```sh
+GOCACHE="$DEPS/go-cache" GOMODCACHE="$DEPS/go-mod" GOTMPDIR="$DEPS/go-tmp" TMPDIR="$DEPS/tmp" \
+  /usr/local/go/bin/go test ./internal/controller/export ./internal/controller/httpapi/export \
+  -run '^TestMkcpLegacy' -count=1
+```
+
+Tests use public native export, real SQLite repositories/frozen compilation,
+static HTTP and All Clients HTTP. They cover single/default/null values, all
+headers, byte DNS boundaries, ordered duplicates/Sudoku placement, precise bad
+leaf and metadata paths, applied history versus current saved source, current
+Binding, original ZIP entry bytes, whole-ZIP null and SQLite `query_only`.
+They do not rerun the already accepted full mask matrix.
+
+The original single native RED is retained. Public SQLite/HTTP baseline RED
+uses a Go overlay containing only the two unchanged production files from
+`d08baf41`; the baseline files and overlay stay in the caller's private root.
+Current production is tested without that overlay. Fixture setup failures and
+subsequent corrected checks remain recorded separately from the product RED.
+
+## Local material preparation and invocation
+
+The caller supplies both **NEW_ROOT** and **DEPS**. Worker uses its own new
+`.local/hy2-mkcp-legacy/`; PM must use its own successor directory. No private
+PM path is built into the runner. Do not supply another Role's DB, fixture,
+expected output, key, runtime root or dependency directory.
+
+Before product output, independently author and seal:
+
+- input schema `xui-hy2-mkcp-legacy-proof/v1` with original helper fixture fields;
+- expected schema `xui-hy2-mkcp-legacy-oracle/v1`, same fixture_id, complete
+  `native.saved_x`, `native.zip_x`, `native.saved_y` objects and full fourteen
+  fields in each `compile.x` and `compile.y`;
+- `upload.bin` and `expected-download.bin`, with independent byte/hash facts
+  in `expected.payloads`.
+
+The runner substitutes only the declared certificate paths and fresh leaf DER
+pin tokens. All other expected fields are literal. `identity_y` contains the
+four mutable Client fields (name/email/vless_uuid/hy2_auth); statistics identity
+remains the original immutable identity. X must have an AES mkcp first member
+so its bounded changed-value negative control has a real meaning. Author the
+Freedom allow rule for exactly the loopback marker address/port; the fixed
+Core otherwise blocks private destinations. All selected ports must be free.
+
+DEPS contains exact tracked `web/` sources with `npm ci` dependencies,
+`browser/node_modules/playwright`, caller-owned Go/npm/tmp caches, and `xray`.
+The runner uses local `/usr/bin/google-chrome`. Official Xray 26.7.28
+`Xray-linux-64.zip` has SHA256
+`8195d909f1109b8f3d99eefe401a3c451d7bf4af71f24d3815420f77e5dd2a40`;
+extracted binary SHA256 is
+`64d46afb80adea1bf97a0d467e83f4a9ac1ebd0995891e84bca3f1a1d1affb1d`.
+Download the official release into the caller's new root, verify both hashes,
+and preserve its version output. No Core source or go.mod dependency is added.
+
+```sh
+node tools/hy2-mkcp-legacy-proof/run.mjs build INPUT EXPECTED NEW_ROOT DEPS
+node tools/hy2-mkcp-legacy-proof/run.mjs run INPUT EXPECTED NEW_ROOT DEPS
+```
+
+Build copies/seals input and payloads, verifies SPA sources, typechecks/builds
+the real SPA, builds Controller with an embed overlay and directly builds the
+original tracked `tools/hy2-udp-mask-chain-proof/prepare.go`. That helper runs
+`init` and `document-wire`. A fresh local-only fixture key/provider is created
+inside NEW_ROOT to satisfy the normal repositories; no SSH command, connection,
+trust confirmation or remote operation is performed. Exact source hashes,
+commit, binary build info, commands/exits and resolved literals are sealed.
+
+Run uses the real browser FinalMask form and Save, stops/reopens Controller on
+the same DB/key, opens a new browser profile, compares the saved document and
+the full Compile response, and retains the original complete compiled server
+JSON. Clients saved_draft preview and download must match the same response
+artifact bytes; ZIP download and both extracted entries must also match their
+original artifacts. The original full server JSON and unedited Blob/ZIP entry
+files are actually consumed by the fixed official local Core pair. Upload and
+download bytes must match. A changed AES value must fail within one finite
+eight-second traffic attempt without reaching the marker, then the original
+Blob must succeed unchanged. Y Save/reopen/full Compile/current identity native
+export and raw/base64, Binding-disabled and whole-ZIP-null qualifications are
+recorded. No second functional POST is used to manufacture a browser download.
+
+## Evidence and remaining normal chain
+
+W15-2232 first preflight, independent fixture seals, fixed source comparison,
+original RED/setup errors and directed GREEN live under its new
+`.local/hy2-mkcp-legacy/`. Original fixture was preserved; before consuming any
+functional output, `fixture-v2` corrected the statistics-identity expectation
+against the actual four-field ClientPatch contract. Test fixture corrections
+also preserve the original failure logs. Build/run results must be reported
+with their actual root, exact source commit, full response files, traffic
+commands/exits and cleanup; an exit zero or config-test alone is insufficient.
+
+This local material ends at a **checkpoint**, with saved_draft runtime
+`unapplied` and no applied revision. The complete normal chain still needs one
+explicit Push with the six succeeded applied stages, Clients **applied** native
+JSON/ZIP, real Node/runtime confirmation and PM independent final acceptance.
+PM alone decides the next bounded resource interval and integration. No NAS/VM,
+Agent/systemd or another user's services are touched by these local materials.

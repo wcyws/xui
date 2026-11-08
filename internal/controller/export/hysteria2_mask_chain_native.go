@@ -57,6 +57,8 @@ func validateHysteria2MaskChain(udp []any, path string) *Reason {
 		}
 		settingsPath := memberPath + ".settings"
 		switch text(member["type"]) {
+		case "mkcp-legacy":
+			reason = validateMkcpLegacySettings(member["settings"], settingsPath)
 		case "salamander":
 			cfg := object(member["settings"])
 			reason = validateSalamanderFields(cfg, settingsPath)
