@@ -4,15 +4,15 @@ Owner PM14-2246，直属稳定SUPERVISOR/#1403；领域tracking #1081；唯一�
 
 ## 完整目标与本Role用户要求摘要
 
-管理员在正常Xray明确当前已保存Node，选择完整Draft YAML文件，看到中央和本地编辑替换影响，Cancel零提交，明确导入保存完整Document，正常回读/同DB-key新Controller-browser重开后继续原编辑、Save和完整Compile。现#2243已交YAML下载与#2239 JSON导入分别复用；YAML reader及原HTTP/REST/页面接线已集成，完整正常Controller/browser链尚未验证。
+管理员在正常Xray明确当前已保存Node，选择完整Draft YAML文件，看到中央和本地编辑替换影响，Cancel零提交，明确导入保存完整Document，正常回读/同DB-key新Controller-browser重开后继续原编辑、Save和完整Compile。现#2243已交YAML下载与#2239 JSON导入分别复用；YAML reader及原HTTP/REST/页面接线已集成；原W一次公开Controller/browser用户链已运行且原比较通过，具体未验分支见本段结果。PM私有不同输入独验及产品终验尚未执行。
 
-直接复用是最高优先：原C27-F06一次WithTx/GetTx→target.Version+1→C10-F03→SaveTx/readback、原HTTP/Common/REST lossless和DraftEditor action/acceptView必须优先采用，不另造SQL/validator/缓存/配置来源或通用解析框架。普通技术先完整Reference自主择优；关键业务改变或业务删除须沿PM→SUP说明，不自行决定。SUP不管理/读取/验收W，Worker只归PM；首区间、r2窄段与4072首集成区间均已结束；当前sup4079仅授原PM管理原唯一W一次公开normal至首安全checkpoint，不运行PM私有normal或新最小批次，终验/产品PR-merge/accept/PM delivered仍未授权。
+直接复用是最高优先：原C27-F06一次WithTx/GetTx→target.Version+1→C10-F03→SaveTx/readback、原HTTP/Common/REST lossless和DraftEditor action/acceptView必须优先采用，不另造SQL/validator/缓存/配置来源或通用解析框架。普通技术先完整Reference自主择优；关键业务改变或业务删除须沿PM→SUP说明，不自行决定。SUP不管理/读取/验收W，Worker只归PM；首区间、r2窄段与4072首集成区间均已结束；当前sup4079的一次公开normal已到首结果交回点，4085已登记唯一同任务PM交接；本人只完成本段安全checkpoint和必要事实发布，不运行PM私有normal或新最小批次，终验/产品PR-merge/accept/PM delivered仍未授权。
 
 源文件只提供Document，目标由当前path明确；目标当前Version+1、原CreatedAt/LastApplied保持、本次DB UpdatedAt。缺目标不初始化；不merge/默认填充，不复制源Node/身份/Binding/A-B/history，不自动Compile/Push/Task。原基础schema可保存而暂不可Compile；null/presence/typed大整数及RawMessage完整值保持，原JSON输入/错误/无query/单值1MiB等现行为不能因新格式悄悄改变。格式选择和读取技术在本次冻结明确，可作必要题内适配，但不得使用JS Number/通用float往返损失原导出能表达的值，不新加未要求的协议/Core/Binding限制。
 
 ## 当前本任区间：原 W 一次公开 normal 与首安全 checkpoint
 
-`sup4079-pm2246-public-normal-once-01` 明确授原PM有界续任，handled4080。稳定SUPERVISOR/#1403现actual `01a1b981-3100-7110-aea2-4165a1e84a8e`，首turn01a1b981-3139-7b81-99e3-1e755835c3f6；只沿稳定parent报告，不私发旧SUP。原PM actual01a1b862-4ab0-7673-b944-b370f436c333/current native turn01a1b98a-43db-7320-9b3d-fa391c02f1de，capi自有HOME/CODEX_HOME/认证owner-mode、Sol/max never/full、原assigned/branch/持久nonfork/native no-parent保持。原914自然completed/null，首集成4077已交；本段不是重建PM/W或延用4072无normal区间。
+`sup4079-pm2246-public-normal-once-01` 明确授原PM有界续任，handled4080。稳定SUPERVISOR/#1403现actual `01a1b981-3100-7110-aea2-4165a1e84a8e`，首turn01a1b981-3139-7b81-99e3-1e755835c3f6；只沿稳定parent报告，不私发旧SUP。原PM actual01a1b862-4ab0-7673-b944-b370f436c333/启动native turn01a1b98a-43db-7320-9b3d-fa391c02f1de；通知续回native turn01a1b9bc-5b31-70d3-a550-ee79ea7613a7仅完成已登记交接的材料，capi自有HOME/CODEX_HOME/认证owner-mode、Sol/max never/full、原assigned/branch/持久nonfork/native no-parent保持。原914自然completed/null，首集成4077已交；本段不是重建PM/W或延用4072无normal区间。
 
 SUP指出原Task当前第7行残留“当前YAML读取尚未接入”，本次原位纠正为已集成而完整正常链未验；不追加提醒掩盖旧句，也不称e7ef的八文档整体已通过。15代码8材料/原必要checks及其余已审文档复用，本段仅本题受影响当前文档同步，不改17catalog字段/72镜像、owner/output/calls或任何产品/材料。
 
@@ -56,9 +56,9 @@ node /work/xui/.worktrees/w14-draft-yaml-import-2247/docs/pm/PM14/workers/draft-
 
 实际外层按公开README的task_uid/task_gid/task_node/parent-netns、sudo -n --preserve-env=HOME,CODEX_HOME→unshare --net→仅lo up→setpriv回capi执行原runner，事前记录真实argv/env/namespace/UID与root不存在。合法原codec/resolver/polling保持；每个Controller/Chrome PID同独立namespace/capiUID，无SSH服务/外部连接/VM/NAS/Core/Agent或停用开关，旧root/seal/cache原址不动。
 
-### 原 W 当前有限区间及版本取得
+### 原 W 此次有限区间及版本取得（已交付，非验收）
 
-本段Task/必要当前文档先由唯一PM原branch提交推送、全文readback；同一条原W指令提供精确发布commit与Task SHA。原W保持detached产品5f3，不改shared Task，实际用原同仓提交取得完整Task到自有local/核全文hash后回执；先自查本区间/三依据/实际原对象latest/fullqueue/暂停与权限，再正常执行，不依赖旧d609 Task的无normal禁令。若原send/create unknown先查原结果/原ID，零新W/helper，不接受W腾槽。
+本段先由唯一PM在原branch发布`f83c3960c9ea5d4684edc79192252b5085d46267`，四受影响文档全文readback。原W实际取得完整Task95366bytes/SHA `845e9b55d78e609440cf86e18414158d75fe94db4c2220093e889a431e474f3d`，received4081/handled4082；新native first input的三区间与此原发布版一致，actual turn99f/Sol-max never-full/持久nonfork-no-parent/队列暂停/root不存在均已实核。未新建W或改detached5f3产品/shared Task，不接受W腾槽。下方保留实际派工三区间，原W已checkpoint4083/delivered4084、自然completed/null并settled4086，均已由PM处理但未accepted。
 
 ```json
 {
@@ -71,6 +71,22 @@ node /work/xui/.worktrees/w14-draft-yaml-import-2247/docs/pm/PM14/workers/draft-
 完整顺序仍为已保存Node/四非法local→明确YAML File Cancel零POST/DB/local→原File确认/原HTTP完整六字段与四文本→同DB-key正常关Controller/Chrome核退出、新PID/profile无另Save GET回读→原Basic Submit先核四完整local再Save/第一完整14→nullable File导入/GET/null文本/InboundCopy-OutboundCopy-Relay-Hostname-Templates五只读consumer→原文本明确恢复数组/Save/第二完整14。十四字段/config=json、五Version initial/+1/+2/+3/+4及全部29表schema/columns/rows/BLOB、other/Client/Binding/A-B/周期/watermark/history/revision/applied严格比原封存；Conditional Templates与Clients missing呈现的实际证据范围准确分开，不用component冒normal UI。A/applied只是fixture，无真实Node运行声明。
 
 原W结果或首失败/依赖及时沿原W→PM交，原HTTP/log/snapshot/screenshot/PID退出与保全原件不删；PM先亲审实际完整比较及每项已验未验，再以安全checkpoint交当前SUP，不等自然final才传真实失败。安全包只含已提交来源/公开seal元证据/实际调用与比较元结果，DB/key和PM私有值不公开；SUP不越级联系/验收W、不读其未提交私有author或PM私有literal/input/expected/DB/key/oracle/raw/177原件。到界不PM私有normal/终验PR-merge/accept/PM delivered/第二能力或新run，由SUP实际决定有限接续或唯一同任务继任。原r1/r2/补充与focused/static失败、旧新树refs/cache/private seals、所有accepted和2232mask paused-failed保持，零helper/SSH/VM/NAS/清理。
+
+### 本段一次公开 normal 实际结果与安全交回
+
+原actor W14-2247/actual01a1b923/current turn01a1b99f-9914-7792-90a3-e3f47264dd21，仅一次于`2026-11-08T05:33:19.289491Z`至`05:33:33.743044Z`执行上方原八参数，在已事前核不存在的唯一`normal-public-once-01`新root运行。受测Task为f83全本，产品/8材料仍固定W5f3→PM6672d715/e7ef同23blob；原runner/setup与两可执行artifact hash均如上，复用原标准build来源，未新build/test或改变任何产品/材料/输入/期望/原比较。实际normal outer/node **exit0**，固定原runner `status=passed/phase=complete`；额度1/已用1，没有第二normal或最小批次。
+
+PM亲审原实际HTTP/File/native-fetch、两Compile全body与13个完整snapshot：Cancel原三零及四非法local原样；primary/nullable原File bytes、application/yaml与HTTP200完整六字段等于同DB回读；同DB/key关闭Controller/Chrome后新PID/profile无Save GET完全相同；原Basic Submit先核四完整local为事前edited值且DB零变化，再原Save；两次完整14字段各逐键/值/数组序/精确数字词元等于原公开expected，config=json，实际service_identities/relay_outbounds为null。四文本显式恢复保持事前edited tag再Save/第二Compile；五版本严格为9007199254747013/+1/+2/+3/+4。13快照各29表/65 schema项的完整列/行/BLOB、other Draft/Client/Binding/A-B/周期/watermark/history/revision/applied保全，只有目标document/draft_version/updated_at按原合同变化；Cancel/重开/Basic local/Compile/null消费者阶段完整逻辑DB状态零变化，不冒内部SQL或物理WAL计数。
+
+nullable原GET与四文本保持null；本次正常UI实达Relay空source、两Copy空选项/Cancel、Hostname TLS目标空选项、Templates source/target选择与source outbound空选项，且全DB零写。**Conditional Templates required/default/__none__/切换仅有原focused/component证据，Clients既有missing UI未作本次normal证明**；可选nullable-before-restore Compile未执行。四文本/空选项的正常检查来自固定runner原真实DOM断言，没有单独逐阶段DOM dump。A/applied均为本地fixture，不声明真实Node/Core/Agent/SSH运行。
+
+实际first Controller3364976/Chrome3365000与reopened Controller3365433/Chrome3365488同capi UID1002/独立`net:[4026533249]`，parent`net:[4026533405]`；仅lo，HTTP18080/CDP18081避fixture SSH22247/22347，无外向路由/初始listener。四主PID原stopped code0/signal=null；PMfresh连同runner3364861/outer3364860共六PID均不存在。W可读proc无同新namespace对象，12个不可读/竞态proc不扩大成全宿主证明；原root/key/日志/快照/截图与全部旧根保留。
+
+观察失败全部分列，不以normal exit0抹掉：两File的CDP各有No post data available/inspector cache evicted（request2/response2），原native-fetch原File/response.clone完整body仍由原严比较与PM全文亲审相符。W在normal退出后摘要IndexError/统一exec exit1，另一只读汇总把LosslessNumber200与JS200严格比较也exit1，均保首原件/源且未修或重跑。PM自己的附加只读审查22项中21相符，错误要求15个numeric_tokens全部落保存值而exit1；原脚本/结果hash保留，未改断言重跑。定向源核仅缺两个词元，只在input `/primary/draft_version`、`/nullable/draft_version`，原numericEvidence对应file且stages空；原合同只解码源metadata而不复制源版本，实际13个适用保存词元与五阶段完整字面值均相符。这是PM附加断言扩大边界，不能称附加审查全绿或产品数值失败。
+
+本任反思与已执行接续：原连续性收益已兑现至同一公开结果；本人在明确源metadata合同下另加不适用断言，下一独立验证的可靠续任依据不足；首结果已到失效点，选择优先唯一同任务PM继任。已`request-handoff` **4085**，current SUP981 queued/error=null，原PM state=needs_decision。此决定不由普通handle/下一turn解除；通知续回turnbc仅完成本题四current文档/原Issue/安全checkpoint交回，尚未release、不允许继任并写。由稳定SUP按原创建权独核并实际落实唯一同任务接续，不自动normal/PR-merge/W accepted/PM delivered。
+
+安全原件入口为本PM自有`.local/draft-yaml-import/interval-05/checkpoint.md/json`、`handoff-decision.md`、`review/normal-personal-review.json`（exit1保留）、`review/auxiliary-numeric-source-trace.json`、W已交final-receipt及原branch/三个Issue的全文readback元记录。SUP只取安全checkpoint白名单/固定公开代码材料，不读PM私有r2 input/expected/DB/key/oracle/raw/177原件或W私有author。原r1/r2/240成员264键/d15dda、SaveTx摘要exit1/Patch读tx→Save-writeDraft写tx/内部SQL未实测、W focused旧fixture失败、PM静态restored=primary错误及所有seal/refs/cache/failure、accepted、2232mask暂停-failed全保留。下一独立证明须SUP给明确有限区间和执行权；本任不续。
 
 ## 上一有限区间（已结束）：唯一 W 完整接线与首产品集成 checkpoint
 

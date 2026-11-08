@@ -9,13 +9,15 @@
 
 唯一正式PM14-2246/Issue2246直属稳定SUPERVISOR/#1403，tracking#1081；SUP现actual01a1b981-3100-7110-aea2-4165a1e84a8e，原PM01a1b862/assigned/唯一branch及原唯一W14-2247/#2247保持，不新建或唤醒旧accepted。完整合同与接续只取[当前Task](workers/draft-yaml-import.md#当前本任区间原-w-一次公开-normal-与首安全-checkpoint)/[Issue2246](https://github.com/wcyws/xui/issues/2246)。
 
-sup4079明授原PM有界续任：先原位纠正Task第7行“当前YAML读取尚未接入”为reader/HTTP-REST-页面已集成、完整正常链尚未验证，更新当前区间/必要文档并原branch发布全文回读，再管理原W一次公开normal。原4072区间已以checkpoint4077交回；不把e7ef当前摘要残留当八文档整体通过。其余已审产品/材料/检查/文档复用，17catalog字段/72镜像及永久owner/output/calls不变，文档修订不重跑产品tests。
+sup4079的一次公开normal有限段已到界：先在f83c3960原位纠正Task摘要/当前区间，四受影响文档提交发布全文回读，原W完整Task95366bytes/SHA845e9b55取得handled4082后才运行。原4072首集成4077、固定W5f3→PM6672/e7ef的23blob/必要checks及其余已审文档复用；17catalog字段/72镜像、永久owner/output/calls不变，未为文档变化重跑tests/build。
 
 产品固定W5f3dfb02094f2fda7117f8770a57cdd2925e2943→PM6672d715e1ef270ecbcc7156ecdb60da1820aaa3/e7ef74c8cbe7e39671e3223cf2da5eb653637927的同23blob：成熟Node→原typed→Import同tx/F03/SaveTx→lossless/acceptView完整接通，必要Go/REST/component/typecheck/标准build最终exit0；原setup仅build/runner语法检查与五ordinary文件0400事前封存保留。原W已delivered非accepted，首turn自然completed/null/notLoaded，PM仍唯一控制与文档单写者。
 
-本次唯一actor=原W14-2247 actual01a1b923-23cb-73f3-97b3-ecdf4dab2fba，具体新root `/work/xui/.worktrees/w14-draft-yaml-import-2247/.local/draft-yaml-import/normal-public-once-01`，原五seal/完整八参数runner/setup与已核同源码controller/setup binary仅一次normal。先取得新Task全文版本回执并自核三区间/三依据/权限、队列暂停与root不存在；原File Cancel/import六字段、同DB-key新Controller-browser、Basic四local先核后Save/两完整14、nullable五消费者/五版本/29表与退出保全仍待此次实际结果。首失败保存原HTTP/日志/snapshot/截图/PID退出，停后续且不修input/expected/断言或换root再跑，交PM亲审首安全checkpoint后由SUP实际有限接续或唯一同任务继任。
+唯一actor原W14-2247 actual01a1b923/current99f，在原`/work/xui/.worktrees/w14-draft-yaml-import-2247/.local/draft-yaml-import/normal-public-once-01`事前不存在root，以原五seal/八参数/同源码binary仅一次05:33:19.289491Z–05:33:33.743044Z正常Controller-browser运行，原normal exit0/passed-complete；checkpoint4083/delivered4084/自然completed-null与settled4086已由PM处理，未accepted。PM亲审两File六字段/四文本、同DB-key新PID-profile无Save回读、Basic四local先核后Save、两全14/config=json、null正常只读空视图、五版本/13份29表65schema完整保全与六PID退出。Conditional Templates分支仅原component证据、Clients missing未作本次normal证明，可选null Compile未执行。
 
 原PMr1失败/r2仅12源据补项240成员264键与一次最低8调用/两14/29表通过、补充restore SaveTx摘要exit1/Patch读tx→Save写tx且内部SQL未实测、W首focused普通fixture失败、PM静态restored=primary错误与edited tag保留全如原；PM r2私有seal不动且本段不运行。无PM私有normal/新最小批次、终验PR-merge/accept/PM delivered或第二能力；#2243/#2239及全部accepted不唤醒，2232mask paused-failed和全部旧新树refs/cache/failure/private seals保持，零helper/SSH/VM/NAS/清理。来源见[Reference本题](REFERENCE_NOTES.md#2246-完整-draft-yaml-读取与原-import)。
+
+两File CDP缓存读取request2/response2、W post-normal IndexError与只读LosslessNumber200对JS200比较两exit1均保留。PM附加全15词元落DB检查exit1也保留：两值仅源draft_version，原合同不复制，目标完整比较无损；未修断言或重跑。此边界误判及首结果到界使本人不续下一独验，已4085登记唯一同任务PM交接/needs_decision；current SUP981按原创建权实际落实，当前仅安全checkpoint/必要事实发布，未release或授权并写。
 
 ## 已验收能力 #2243：正常 Xray 下载已保存 Draft YAML
 
