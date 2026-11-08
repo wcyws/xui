@@ -36,9 +36,9 @@ Owner PM14-2246，直属稳定SUPERVISOR/#1403；领域tracking #1081；唯一�
 
 下一接续点由本任稳定SUP在处理turn独核已提交完整用户链、8材料/精确文档与必要检查及未验边界，实际明确同能力下一有限段或唯一同任务接续。原accepted/2232mask暂停-failed、root detached26f1aa8/localmain e0b/2237ref d149与全部旧新树refs/cache/failure/private seals保持；零helper/SSH/VM/NAS/清理。
 
-### 唯一正式 W 的完整派工合同（创建前冻结）
+### 唯一正式 W 的完整派工合同与原创建回执
 
-Worker只归PM14-2246，沿同一#2246能力/本Task交一个完整结果；Worker任务Issue和actual/首turn/assigned冻结提交由PM按原创建结果填实际值，不虚报已创建。唯一实现分支仍`codex/pm14-draft-yaml-import-2246`；Worker分配独立`.worktrees/` detached工作树返回提交，不另建分支/PR。初始选`gpt-6.1-sol/max`：虽然单一格式和现provider充分，完整raw数值/typed边界、原HTTP兼容/Abort-ABA与14字段/五版本/29表材料共同需要领域判断；在DELIVERY获准升档内，不借helper分拆。
+唯一正式W14-2247/Issue[2247](https://github.com/wcyws/xui/issues/2247)已由PM14-2246按唯一原create结果创建，沿同一#2246能力/本Task交一个完整结果。actual `01a1b923-23cb-73f3-97b3-ecdf4dab2fba`，首turn `01a1b923-240a-7852-9b7b-55b0ac053542`，assigned `/work/xui/.worktrees/w14-draft-yaml-import-2247`、detached完整冻结HEAD `d6093060a2ce8be673e0565cae5c6d2c0cbf854d`；原create结果stage=turn_started/rollout_exists=true。PM实核原登记parent=PM14-2246、paused0、原生首input三个未加fence JSON字段与创建request/本Task W区间相等、Sol/max never/full/capi原生owner/persistent nonfork no-parent、完整queue空/持久列表唯一命中。本人首次status/完整源码读取与实物交付尚待其原报告，不把启动当实现或交付；原件取PM自有`interval-04/worker/{create-request.json,create-result.json,creation-proof.json}`。W创建前已取得d6093060全文合同与15/8精确路径，后续此处仅登记实际启动事实，不改变其冻结行为/写权。唯一实现分支仍`codex/pm14-draft-yaml-import-2246`；Worker分配独立`.worktrees/` detached工作树返回提交，不另建分支/PR。初始选`gpt-6.1-sol/max`：虽然单一格式和现provider充分，完整raw数值/typed边界、原HTTP兼容/Abort-ABA与14字段/五版本/29表材料共同需要领域判断；在DELIVERY获准升档内，不借helper分拆。
 
 W先沿docs/README→USER_REQUIREMENTS→DELIVERY→本Task的唯一Worker route，全文读有效行为/15代码8材料allowlist、原JSON Task完整适用行为与材料、F03合同及点名current/spec/provider/consumer/Reference；Task历史只是已验边界，不跟随进入PM私有local input/expected/DB/key/oracle/raw或旧accepted私料。仅Task指定公开参考源和现Go依赖可用。最高优先理解后直接复用原Import/F03/SaveTx/HTTP/REST/页面和成熟yaml.v3 Node，不重造provider/框架。W不写本Task或其余shared8文档，不改go.mod/go.sum/router/manifest/module或5 nullable consumer源码；材料README交本题来源适配、命令/环境/exit/源码HEAD、真实证明限度及下一normal命令。W自有local只保存其本人事前材料、启动/源码阅读/必要focused-build/cache/交付原件，不读取PM私有根、不normal或最小Compiler另批次。
 
