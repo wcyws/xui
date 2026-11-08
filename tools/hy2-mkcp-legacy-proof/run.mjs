@@ -304,7 +304,7 @@ async function runRemote(){
  await stop(controller);controller=await start('controller-reopened-x');assert.notEqual(firstPID,controller.pid);await rereadCompile('x');
  const task=await pushRemote(),applied=await native.gate('push-applied'),confirmation=applied.snapshot.data.runtime_confirmation;
  assert.equal(confirmation.error,null);assert.equal(confirmation.value.confirmed,true);assert.equal(confirmation.value.node_id,nodeID);assert.equal(confirmation.value.revision_id,task.payload.revision_id);assert.equal(confirmation.value.core_boot_id,task.payload.receipt.data.enforcement.CoreBootID);
- const first=await exportNative('applied','x','blob-x');assert.equal(first.rows[0].source.revision_id,task.payload.revision_id);assert.equal(first.rows[0].runtime.state,'applied');
+ const first=await exportNative('applied','x','blob-x');assert.equal(first.rows[0].source.revision_id,task.payload.revision_id);assert.equal(first.rows[0].runtime.state,'observed_allow');
  const blob=resolve(root,'blob-x.json'),original=await readFile(blob);await trafficRemote(blob,'first',true);await zipOriginals('applied');await trafficRemote(resolve(root,'zip-entry-1-original.json'),'zip-client-b',true);
  const control=input.negative_control,member=input.sources.x.inbounds[0].final_mask.udp[control.index];
  assert.equal(control.kind,'wrong_mkcp_aes_value');assert.equal(member.type,'mkcp-legacy');assert.equal(member.settings.header??'','');assert.equal(typeof member.settings.value,'string');assert.notEqual(member.settings.value,'');assert.equal(typeof control.value,'string');assert.notEqual(control.value,member.settings.value);

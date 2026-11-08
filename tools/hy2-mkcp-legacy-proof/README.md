@@ -160,9 +160,12 @@ facts in place of its old hardcoded grant. The old material is unchanged.
 
 The real UI confirms the fresh SSH fingerprint, saves/reopens/compiles X,
 performs one explicit Push, and verifies the six succeeded apply stages, Task
-and Node revision/runtime and fixed Core hash. Clients **applied** original
-Blob and second original ZIP entry must pass bidirectional bytes. The declared
-single AES wrong-value control then fails and the unmodified Blob succeeds.
+and Node revision/runtime and fixed Core hash. Clients **applied** export rows
+use F01's `observed_allow` state when the matching revision and
+selected limits are confirmed; `applied` belongs to the Node apply receipt.
+Their original Blob and second original ZIP entry must pass bidirectional
+bytes. The declared single AES wrong-value control then fails and the
+unmodified Blob succeeds.
 Save-only Y is reopened and fully compiled; saved Y uses current identity,
 while applied X retains its original revision/auth and reports identity change.
 The original Binding/format/whole-ZIP rules remain part of that same chain.
