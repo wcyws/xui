@@ -2,6 +2,8 @@
 
 ## 当前能力
 
+当前唯一 [#2232 HY2 mkcp-legacy UDP FinalMask](workers/hy2-mkcp-legacy-native.md) 由正式同任务继任 PM15-2232 实际绑定后继续。沿原 Issue/Task/分支，已正常集成 current、读固定/最新相关 Core 与现 provider/consumer，冻结单项及合法有序组合 native JSON/ZIP 最小合同；只缺 F06 分派与新叶资格，直接复用 XUI 导出链和 tracked 正常材料。本任先本机，由唯一 Worker 交实现/实际功能与材料、PM 独审集成至首可验 checkpoint；完整正常 Push/Core 与独立终验未完成，不 merge/accept/PMdelivered。区间、独立事前 seal、原 failed/cyberPolicy 保全和准确剩余均取原 Task。 [当前计划](PLAN.md)
+
 VLESS 有序 TCP mask 已接通正常 FinalMask Save、显式 Push 与 Clients 原 Blob/ZIP。原 native `xray_json` 保同次 PreparedEndpoint 内 Sudoku/header-custom 的完整顺序、重复和原值，来源、历史认证与当前资格沿原合同。固定 Core 的 RAW/TLS 有效阶段和 PM 精确头 WS/TLS 整场各有原件。[产品合同与独验证据 #2230](workers/vless-tcp-mask-chain-native.md) · [当前计划](PLAN.md)
 
 ### HY2 有序 UDP mask #2228

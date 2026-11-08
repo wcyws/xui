@@ -1,7 +1,105 @@
-# HY2 mkcp-legacy UDP mask native — #2232
+# HY2 mkcp-legacy UDP FinalMask 原生导出与消费｜#2232
 
-当前只为首次PM冻结入口，尚未产品实现或运行验收。
+## 当前原任务与本任区间
 
-[唯一Issue](https://github.com/wcyws/xui/issues/2232)；唯一integrating PM15-2232直属SUPERVISOR。初始baseline af71f997a3645b4c74c0548f415d143697c221b8。正式目标、完整稳定输入输出、首区间、精确后续paths/catalog字段、Reference/最小验证与用户纠正在 `/work/xui/.local/supervisor-hy2-mkcp-legacy-20261106/assignment.md`，首启动全文读取后由PM在本Task完整冻结。
+唯一 integrating PM15-2232，直属稳定 SUPERVISOR actual `01a1ba15-ce61-73e3-8d2b-3107344358e0`。原 [Issue #2232](https://github.com/wcyws/xui/issues/2232)、本 Task、分支 `codex/pm15-hy2-mkcp-legacy-2232` 和 assigned `/work/xui/.worktrees/pm15-hy2-mkcp-legacy-2232` 保持。初始基线 `af71f997a3645b4c74c0548f415d143697c221b8`、原 clean HEAD `f83b857a265518738a78e9e40686294c1d68c25e` 保留；新任正常集成 origin/main `26f1aa8b0eb8ad399a123936170bd86a2310c1ad` 为 `568ae1324e5a0dd5127759cdbacb0acbaf9f1e33`，没有另建产品分支。
 
-本任只到首完整合同与本机隔离固定Core接缝checkpoint；不建W、不写产品、不操作NAS/VM。最新用户NAS最小权限不用回收，其他限制不变。冻结不是交付，首区间到界交SUP明确下一有限段。按assigned docs/README唯一启动，按DELIVERY作具体有据续任或同任务交接。
+唯一继任 actual `01a1ba89-cd38-7e31-bb8b-b8b65f47281b` / 首 turn `01a1ba89-cd6d-7a12-9f2b-4bd8070b3339` 已以原 result finish-handoff 真实绑定。capi 自有环境、Sol/max、never/full，native 持久、ephemeral=false、forkedFromId=null、parentThreadId=null，Role paused=0/handoff=null。自有 HOME/CODEX_HOME/认证只 stat，未读旧任私有 input/expected/key/DB。原任 actual `01a1b0a7-fabc-7883-b5b2-01128ae57876` 仍真实 archived/notLoaded；旧最新 turn `01a1b0d7-8e79-7b41-9fa3-06801d7f84ea` 的 failed/cyberPolicy 与平台反馈未知结论保留，不推成 completed。原失败、树、ref、私料与资源全部保留。
+
+创建者权威原件为 `/work/xui/.local/supervisor-independent-capability-20261106/sup2232-pm-successor-request.json`、同目录 `sup2232-pm-successor-result.json` 和 `sup2232-resumption-decision.md`。本任三个字段已逐值核 request/result/native 首 input 一致，旧首段“只冻结、不建 W/产品”的区间由本次具体实施区间取代；原 assignment 产品语义及保全不减。SUP 的 `sup2232-bound-implementation-01` 只确认绑定并复述本区间，PM handled 回执 4103；换绑 decision 4102 只发一次。
+
+```json
+{
+  "scope": "唯一接续PM15-2232原Role/Issue/Task/branch/assigned，核完整spec/provider/consumer/固定及最新参考，实际绑定后直接复用官方Core与XUI导出管线，原位冻结最小合同并派唯一Worker完成mkcp-legacy UDP FinalMask的HY2原生JSON/ZIP导出接入、关键功能证据及必要正常材料；PM独立审实现并集成。保留真实技术范围和原cyberPolicy记录，正常接受平台检查，不新增无关安全专项或规避检查。",
+  "end_condition": "唯一PM真实绑定、唯一Worker交回本段实现与实际功能证据、PM首独核集成checkpoint说明完整正常链已验及剩余精确步骤；或真实反证/依赖且本段独立工作穷尽。由SUP在处理turn审结果并落实获授权下一有限段或唯一同任务接续；本段不以配置测试或静态检查冒完整normal/独立终验，不在未验时merge/accept/PMdelivered，不跨第二能力。",
+  "review_triggers": "用户停令/关键业务变更/业务删除；原对象或执行权/队列/暂停冲突；平台再次拒绝；来源/合同/功能反证；证明材料或返修明显增长；需NAS/VM写入或扩大路径；上下文不可靠。保原错误/旧原件，拒绝请求不改词重试或另建替代，不读旧PM私有输入/expected/DB-key，不由SUP越级管Worker；按DELIVERY三项具体依据接续。"
+}
+```
+
+本次恢复自查决定继续原区间：下一小段把已读固定 Core Build/loader、现有 F06 encoder 与 F09/F07 来源闭环落入合同，以 PM 事前独立输入创建唯一 Worker；立即换任会拆开已核来源比对、合同和实施交接。授权、owner、路径与已验/未验边界仍能定向对齐，没有混入旧首段限制；所需缺项只补直接单元。理由只到本段 Worker 交回后的 PM 首独核集成 checkpoint，或上述触发命中；扩段须 SUP 明确决定。按 [DELIVERY 恢复自查](../../../core/DELIVERY.md#上下文恢复自查)到点留下具体接续依据与动作。
+
+本段先本机，尚未产品实现或完整正常终验；冻结和 Core 接缝均不是交付。不占 NAS/VM，不 merge、accept 或 PMdelivered。PM 是唯一 Worker 控制者；零 helper，无新 Reviewer。新请求若再次被平台拒绝，保存原请求/错误并停止该请求，不改词重试、不另 create 替代；不隐藏 mkcp-legacy 的实际封装含义或编写规避检查的提示。
+
+## 唯一产品结果与直接链
+
+在原 `format=xray_json` 及同次 Clients JSON/ZIP 中，增加 HY2 的 `mkcp-legacy` **UDP 数据包封装**，支持单项，以及与已交 Salamander/GECKO、UDP header-custom、Sudoku 的合法有序组合。它不是 mKCP transport。只增加此叶和单项分派；无新 API、DTO、format、身份源、Core 版本、provider、保存或应用流程。
+
+真实链为 `app.NewService` 原同实例 exporter → C24-F09 `ExportStaticSubscription` → F01 同次 `PreparedEndpoint` → F06 原 `hysteria2Query` / `xrayClientParameters` / `encodeXrayClient` → F08 原结果投影 → C02-F55 common envelope → Clients 原 preview/Blob；集合 F07 按输入顺序每 Client 原 F09 一次，用同次 artifact.content 的原 UTF8 bytes 入 ZIP。多 UDP 复用现 `exportHysteria2MaskChain`；单 mkcp-legacy 也进入此原 builder，不复制 HY2/TLS/encoder 或 source 准备。
+
+完整直接合同和适用正文必须读取：
+
+- [PRODUCT](../../../core/PRODUCT.md)的身份、保存/显式应用、中心 B/节点 A 与 Core；[CONFIG_FIELDS C16.2](../../../core/CONFIG_FIELDS.md#c162-finalmask-与-quic-params-字段覆盖) 的 opaque settings/UDP；[ARCHITECTURE](../../../core/ARCHITECTURE.md)的唯一生成链、静态 source 与错误边界。
+- [static-links](static-links.md)的 `ExportRequest`、F01 来源与身份/资格、四层 DTO/错误/页面；[xray-client-json](xray-client-json.md)的完整 wire、映射/信任与原 F06；[all-clients-export](all-clients-export.md)的完整集合、每项独立源、ZIP 和页面字节合同。
+- [HY2 chain](hy2-udp-mask-chain-native.md#唯一结果与格式资格)、[GECKO](hy2-gecko-native.md)、[Sudoku 完整字段](hy2-sudoku-native.md#真实-provider格式与完整值)、[UDP header-custom](hy2-udp-header-custom-native.md#headercustomudp-与共享表达的准确边界)的现有叶语义；只展开当前适用合同，不递归旧 accepted/交接/私有证明。
+- 实读 provider/consumer：`export/{types,endpoints,static,all_clients,xray_client,hysteria2,hysteria2_native,hysteria2_sudoku_native,hysteria2_header_custom_native,hysteria2_mask_chain_native,vless_header_custom_native}.go`；`drafts/{frozen_compilation,read_export_source}.go`；`app/controller.go` 原 exporter 注入；`httpapi/export/static.go`；原 REST decoder、Clients 两 Dialog/原 Blob，`XrayPage` Save/Compile 与 `finalMaskFields`/`InboundFinalMaskLists`。普通技术依真实 Reference 自行择优，不逐检查点加审批。
+
+## 输入、来源、原资格与文件
+
+原 `source=applied|saved_draft`，省略仍 applied；native 恰一 selection，显式整数 local_socks_port/public advertised.port 都为 1..65535，沿原读取前 validation。manual 明确 host/SNI；hostname_binding 只用同所选 Frozen.Draft 中同 inbound_id 的公开地址和 TLS.ServerName，手填 host/server_name 为空/省略，公开 port 仍明确；不从 Node.Host、当前 Draft、Profile 或 DNS 推测。
+
+applied 只取 immutable revision 的同次 final/member 与 Frozen.Draft 元数据；saved_draft 原一次 CompileFrozen 并标 unapplied。认证取所选历史 final member 的完整非空 auth；当前 GlobalClient 只作原比较，不替换历史 auth/stat。当前 Binding、中心 B/A 与所属 Node 的 runtime 限制各沿原事实，known blocked 不因 native 变 exportable；optional observation 缺失保 safe unknown，不冒 Node 已应用。mandatory provider 真错误保 cause 且零整体结果，不造空来源或 partial。
+
+新增仍要求 final protocol=`hysteria`/settings.version=2，stream network=`hysteria`/hysteriaSettings.version=2，原 TLS/h3 可表达范围。有效非空 TCP/QUIC/Hop、其他未交 mask、custom ALPN/ECH/额外不可表达 TLS 或 stream 参数继续精准 unsupported。现有标准/VLESS/GECKO/Sudoku/header-custom 与已交组合按未改版复用。
+
+成功为 `xui-xray-client.json` / `application/json`，UTF8、无 BOM、两空格缩进、一个末 LF；一个 tag=`socks`、127.0.0.1、显式端口、noauth/udp=true 入站，一个 tag=`proxy` 的 hysteria 出站。保 settings.version/address/port、hysteriaSettings.version/完整 auth、TLS serverName/h3/可选 leaf pin 和**实际 finalmask.udp 的完整原数组**。保类型和值大小写、空白、Unicode、顺序、重复、settings presence/null 与原数字，不 trim、默认填充、重排或删字段。原 typed 保存层将 absent settings 编译为 null 的行为保持；导出保最终实际 JSON。无 server clients/证书/key/masquerade、allowInsecure、direct/block/routing/DNS/mux/备用连接。native exact leaf pin 和无 pin 正常 CA/SNI 信任沿原合同。
+
+合格且资格允许时 row=exportable、uri=null，追加 `standard_uri_unavailable` 指向实际 `compiled.inbounds[i].streamSettings.finalmask.udp`；不清原原因。raw/Base64 仍 unsupported/uri=null/artifact=null，不用近似 URI 或把 JSON 字符串塞入订阅。不能完整表达时 `unsupported_parameter` 指实际下标/字段，artifact=null；known blocked 原状态保留。
+
+集合原 `{clients: []ExportRequest}` 非空、精确 ClientID 唯一，每项独立 read/source 非原子快照。全部原 artifact 可用才发布 `xui-all-clients.zip/application/zip/encoding=base64`，编号 `client-%04d/原 filename`；内层 bytes 等于该项原 content，外层标准 padded Base64 只解一次。任一无文件则整 ZIP=null，仍保各 Client 原完整结果和 entry_name=null；mandatory 零整体结果。原 malformed JSON=400 API_BAD_JSON、shape/选择/端口=400 INVALID_ARGUMENT、真实 Client/Node 缺=404、mandatory cause=503/500、业务/格式行诊断=200、optional unknown 不变。导出零持久写，不再 F01/DB/Compile/SSH，不新 cache、事务、renderer 或第二来源。
+
+## mkcp-legacy 完整叶合同
+
+mask item 只含原 `type/settings`；settings 缺省/null 取 Core Mask.Build 的空对象语义，非 object 和未知字段按实际路径 unsupported。settings 仅 `header/value` 两个 JSON string，字段缺省/null 均沿 Go string 空值语义；坏类型精确 `.settings.header` 或 `.settings.value`。保 authored 两字段及 null，不把内部解析结果写回。
+
+| 原 header/value | 固定 Core 实际消费 |
+|---|---|
+| header 空、value 空 | original 的 FNV/XOR UDP 封装；不是独立认证机制 |
+| header 空、value 非空 | AES128GCM，sha256(value) 前 16 bytes 作 key；value 原 UTF8/空白字节保留，无 Salamander 四字节限制 |
+| header 为 case-insensitive `dns` | value 作为 DNS query header domain；空 value 的 `www.baidu.com` 仅 Core 内部默认，artifact 不补默认 |
+| case-insensitive `dtls/srtp/utp/wechat/wireguard` | 分别原五种数据包 header；非空 value 被 Core 忽略但仍在 artifact 完整保留。没有额外认证保证 |
+| 其他 header，包括有首尾空白的名字 | 固定 Build 拒绝，精确 `.settings.header`；只 lower-case 判断，不 TrimSpace |
+
+DNS 仅沿固定 `NewHeaderDNS` → `packDomainName(domain+".", 256-byte buffer)` 的实际构造资格：保 escaped-dot/backslash 的原逐 byte 算法、每 label <64 bytes 和最终 returned offset ≤256。空 label、空白/Unicode 或一般 hostname 规则不另限；不套泛 DNS validator、253-byte 理论限制或直接改写 domain。需要源码适配时准确标注固定文件/commit/MPL-2.0。构造失败及越过 256 的结果精确 `.settings.value` unsupported；不借配置 test 的成功放行。
+
+组合逐项复用现 Salamander/GECKO、header-custom 与 Sudoku 校验，完整数组原样进入 encoder。标准 Salamander password/packetSize 边界、GECKO 1..2048 数字/范围原值、header-custom mode/两有序单数组/七字段/17 op/实际 metadata 资格、Sudoku 十字段/alias/null/uint32 及生效 ASCII/pattern 均沿上述完整叶合同。固定 UDP Sudoku 仍只在末位，非末位精确 `.udp[j].type`，不重排；重复 mkcp-legacy 与多层 standalone 不设无来源的数量限制。动态包处理由官方 Core 执行，不另建解释器或假定错 header/错序必然认证失败。
+
+## 固定与最新 Reference、已做接缝
+
+固定官方 Xray `26.7.28` / `5ca6f4b7d4dc20a881d4330e498892697627ec0c`；官方 linux/amd64 ZIP SHA256 `8195d909f1109b8f3d99eefe401a3c451d7bf4af71f24d3815420f77e5dd2a40`，binary `64d46afb80adea1bf97a0d467e83f4a9ac1ebd0995891e84bca3f1a1d1affb1d`。新任重新公开下载并核实际 version，不借旧 PM 私有 binary。共享 checkout 只读且 pin 不动。
+
+完整适用源已读：`infra/conf/transport_finalmask.go` 的 loader/MkcpLegacy/Mask Build 及 `loader.go`；`finalmask/mkcp/{original,aes128gcm,header}/{config,conn}.go`、六 header constructor、完整 DNS pack；UDP manager 和 HY2 dialer/hub 实包裹单元。定向比较 latest Xray `3d3a5041593ff1ddae7b7742c6bd85f62c6ab848` 的对应 Build/Mask/DNS 和 manager；前三单元相同，wrapper 已改 NewFinalMask/UDPMask/Dial-Listen API，不套最新接口或升级 Core。MPL-2.0 源码可作薄资格适配，实际代码来源随实现记录。
+
+固定 3x-ui `2730e4d071ae7d05225d44930463fccfa89b630e` 与定向 latest `e535df03745c5ad003ae48e812024eb5fdc2124d`：完整 streamData/applyGlobalFinalMask/genHy 单元及相关 UDP settings/form 作结构对照。latest server-only filter、UDP Hop/global merge 和版本化 genHy 周边有差异。直接用 XUI 现 provider/encoder/正常材料，不复制 GPL 面板、masquerade/global defaults、listen/SNI 猜测或 HY2 form 只列 Salamander 的限制。实读范围、采用与差异落 [REFERENCE_NOTES](../REFERENCE_NOTES.md#hy2-mkcp-legacy-2232)。
+
+新任 `core-constructor-r1` 的独立新 input/expected 事前 seal：null→original、非空 value→AES、混合大小写 DNS/空白 Unicode/escaped dot、63-byte label 和 254-byte name 实际 listener 成功，停止后 exit0；64-byte label 配置 test0 但 listener exit255/bad rdata，255-byte name 配置 test0 但 listener exit2/原 slice-bounds panic。七个 Core listener 均已 reaped。原输入、预期、完整 stdout/stderr 与命令在 assigned `.local/pm2232-successor-01/core-constructor-r1/`，不覆盖/重复运行。这个已预期的固定构造限制用于叶资格，**只证明 Core 接缝，尚无正常 Save/Push/Clients 或双向产品证据**。
+
+## 唯一 Worker 的精确实现与本段交回
+
+PM 分配唯一正式 native `W15-2232`、detached 工作树 `/work/xui/.worktrees/w15-hy2-mkcp-legacy-2232`，基线为本冻结 commit；Sol/high、never/full，独立持久/no-parent/nonfork，直属 PM15-2232，无 helper。首次实际核 assigned/detached/HEAD、Model/effort/native 权限和完整 Task 后报 status，存在差异先交 PM，不自行换树/分支。
+
+允许 Worker 生产路径仅：
+
+- `internal/controller/export/xray_client.go`：单 mkcp-legacy candidate 分派原 HY2 chain builder。
+- `internal/controller/export/hysteria2_mask_chain_native.go`：多/单数组共用的新叶校验 case。
+- 新 `internal/controller/export/hysteria2_mkcp_legacy_native.go` 与同名 `_test.go`：薄 settings/固定构造资格、定向公开功能证明。
+- `internal/controller/export/static_integration_test.go`、`internal/controller/httpapi/export/static_test.go`：复用真实 SQLite/public F09/common HTTP 的定向 RED→GREEN、source/资格/零写和同次 ZIP 证据；无 HTTP 生产变更。
+- 新 `tools/hy2-mkcp-legacy-proof/{run.mjs,normal-native.mjs,README.md}`：必要本机正常材料及完整正常链的剩余说明。直接调用已读 tracked `tools/hy2-udp-mask-chain-proof/prepare.go` 的 init/document-wire；原 runner/helper 不改、不复制整个框架。new prepare.go 若确需再给具体原因，本冻结不加重复 helper。runner 的 NEW_ROOT/DEPS 使用调用者明确传入的本人新目录；PM 使用自身 successor 目录，不能硬编码或探查旧 PM private 根。
+- Worker 自有新 `.local/hy2-mkcp-legacy/` 只作私有 fixture/build/run/evidence；不读 PM 私有 input/expected/key/DB 或旧 Role 私料。Task 和其他 shared/current/catalog 由 PM 单写；Worker 维护允许的 proof README 与原 Issue/原消息箱证据。
+
+其他路径、新文件/配置、业务删除、来源或合同反证给 PM 准确原因；删除业务代码必须先询用户。原树/ref/accepted/资源/失败材料不动。最短实现复用既有包内 helper，无新 Core 依赖、通用框架、retry/fallback、额外安全矩阵或第二身份源。
+
+本段 Worker 交一个连贯结果：生产接入、定向真实公有入口与官方 Core 功能证据、必要可参数化正常材料、精确 commit/paths/commands/exit/原失败/清理与未完 normal。首本机关键链为原 FinalMask 控件 Save X → 同 DB/key 新 Controller/browser 全回读与完整 14 字段 Compile → 正常 Clients saved_draft 单 POST/原 preview/下载 Blob 与同次两 Client ZIP → **原完整 compiled server JSON 与原客户端下载文件由一对官方 Core 本机真实消费，完整双向文件对照** → 只改 mkcp AES value 的有意义负控与原 Blob 恢复 → Save-only Y/新 Controller 完整 Compile/native 和当前 Binding/raw-Base64/mixed ZIP-null 的必要事实。不能称本机启动是正常 Push，saved_draft/unknown 事实保持。
+
+Worker 本任只到上述实现/本机可验 checkpoint 和准确剩余 normal，报告 checkpoint/decision 交 PM 后自然结束本 turn；原 Goal 尚未全链验收，不报完整 delivered、不自行 merge/accept。平台新拒绝保原错误并停原请求，不改词重试/另 create。提前反思同产品变更/删除、执行权或暂停冲突、平台拒绝、来源反证、材料或返修明显增长、NAS/VM/路径扩大、上下文不可靠。PM 决定下个有限 Worker 区间或同任务接续，不以任务未完无限执行。
+
+## PM 独立验收、剩余 normal 与文档
+
+派 W 前 PM 本人封存不同两 Client/两源输入、三个完整 native 对象、两个各 14 字段完整 Compile literal、两个双向文件与自身 key；只允许 runtime cert/key path/预先生成 leaf DER pin 的具名 token 替换。有效 seal 为 assigned `.local/pm2232-successor-01/private-acceptance-v2/seal.json`：input `1b1ab62d9b3c548cc7b4b77e8273b7722f912609785495ea8a5cbd4e2bedc475`，expected `93d00ab1faa93bba8470d521f170122aded417d7496a6d5311ac96e65cb4f2ea`；0400 原件、700 目录。v1 手写 SOCKS tag 误写 `socks-in`，派 W 前按已存在 encoder literal=`socks` 修正唯一标签，v1 在原址保留，input/key/payload 不变；没有用 exporter/编译/W 输出倒造 expected。
+
+PM 独审完整 spec、直接 provider/consumer、精确实现 diff 和全部材料，再在原产品分支自构建，使用本人上述封存输入/预期亲跑关键本机链。Worker 本机成功只是 Worker 证据，PM 首独核集成 checkpoint 如实分清已执行与未执行；原 source/count/query-only/错误/ZIP 公共 seam 只按必要变化验证，不重跑所有旧 accepted 矩阵。
+
+原完整用户结果仍须 Save→重开→Compile→正常显式一次 Push 的 Task/Agent/systemd 六阶段 succeeded/applied→Clients applied JSON/ZIP 原 bytes→固定官方 Core 双向消费、原文件恢复、Save-only Y/applied X 历史身份与当前资格→PM 不同输入的独立终验。**本段不操作 NAS/VM，此完整 normal 和最终 review/merge/accept 尚未完成。** 本机 server/Core 启动不是 Push，也不造 applied revision/runtime confirmation。现场资源依赖交 SUP 具体目标、步骤、fresh owner 和单写需求，沿已有授权协调，不逐普通检查点向用户加审批。到首实现 checkpoint，由 SUP 处理并落实下一有限段或唯一同任务接续，本任不得自扩。
+
+PM 同一产品 PR 单写本 Task、PM15 README/PLAN/REFERENCE_NOTES；相应 static-links/xray-client-json/all-clients 的格式和 consumer 正文；PM16 README 仅 Clients 消费；STATUS 仅本静态能力/剩余，ARCHITECTURE 仅原 F06 生成链，REFERENCES/manifest 仅本题阅读采用，不动共享 pin。API_COMMANDS 仅原两 export 入口新增格式资格。catalog 精确 28 个字段：C24-F06 的 input/output/debug_event/test/paths/active_worker_task/responsibility/state_contract；C24-F07/F08/F09、C02-F55、C29-F15 各 output/test/active_worker_task/state_contract，CSV/MD 同镜像。永久 owner/ID/module/kind/points/calls/callers/active_owned_paths 及所有边不改。必要路径外先交 SUP，不另建台账、审核者或能力。
+
+发布精确 commit/原 Issue 并按 [GITHUB 同步](../../../core/GITHUB.md#相关文档的及时同步)交 Worker 实际 fetch/read/取得回执；文档准备 checkpoint 用于纠偏，无具体反证不等追加批准。所有完整正常证据、产品合并、Worker/PM acceptance 与归档分别取原 Issue 和消息箱事实，不能互推。
