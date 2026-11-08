@@ -26,7 +26,8 @@ writeback occurs.
 DNS eligibility uses the fixed `packDomainName(domain+".", buffer256)` byte
 construction, including escaped dots/backslashes, empty labels and Unicode.
 The copied function is MPL-2.0, linked to its exact source commit in the leaf
-file; only its function name changes. The caller also rejects an offset beyond
+file; its name changes and explanatory comments and the empty default branch
+are omitted. The caller also rejects an offset beyond
 the buffer because the fixed constructor slices that offset. A 64-byte label
 is unsupported, as is a 255-byte four-label name whose returned offset is 257.
 The 63-byte label and 254-byte name remain eligible. This is not a general DNS
@@ -77,7 +78,7 @@ Before product output, independently author and seal:
 - input schema `xui-hy2-mkcp-legacy-proof/v1` with original helper fixture fields
   and Document `schema_version` string `xui-draft/v1`;
 - expected schema `xui-hy2-mkcp-legacy-oracle/v1`, same fixture_id, complete
-  `native.saved_x`, `native.zip_x`, `native.saved_y` objects and full fourteen
+  `native.x`, `native.zip_x`, `native.y` objects and full fourteen
   fields in each `compile.x` and `compile.y`;
 - `upload.bin` and `expected-download.bin`, with independent byte/hash facts
   in `expected.payloads`.
@@ -85,8 +86,10 @@ Before product output, independently author and seal:
 The runner substitutes only the declared certificate paths and fresh leaf DER
 pin tokens. All other expected fields are literal. `identity_y` contains the
 four mutable Client fields (name/email/vless_uuid/hy2_auth); statistics identity
-remains the original immutable identity. X must have an AES mkcp first member
-so its bounded changed-value negative control has a real meaning. Author the
+remains the original immutable identity. `negative_control.index` selects an
+AES mkcp member with empty header and a nonempty value anywhere in X's original
+array; `negative_control.value` supplies the independently authored wrong value.
+The bounded control changes only that value and retains the array order. Author the
 Freedom allow rule for exactly the loopback marker address/port; the fixed
 Core otherwise blocks private destinations. All selected ports must be free.
 

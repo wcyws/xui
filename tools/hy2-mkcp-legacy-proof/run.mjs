@@ -31,7 +31,7 @@ if(mode==='build')await mkdir(root,{recursive:false,mode:0o700});
 const inputBytes=await readFile(resolve(inputPath)),expectedBytes=await readFile(resolve(expectedPath));
 const input=parse(inputBytes),expected=parse(expectedBytes);
 assert.equal(input.fixture_id,expected.fixture_id);assert.equal(input.schema,'xui-hy2-mkcp-legacy-proof/v1');assert.equal(expected.schema,'xui-hy2-mkcp-legacy-oracle/v1');
-assert.deepEqual(Object.keys(expected.native).sort(),['saved_x','saved_y','zip_x']);assert.deepEqual(Object.keys(expected.compile).sort(),['x','y']);
+assert.deepEqual(Object.keys(expected.native).sort(),['x','y','zip_x']);assert.deepEqual(Object.keys(expected.compile).sort(),['x','y']);
 for(const value of Object.values(expected.compile))assert.equal(Object.keys(value).length,14);
 for(const [name,b] of [['input-original.json',inputBytes],['expected-original.json',expectedBytes]])if(mode==='build')await writeFile(resolve(root,name),b);else assert.deepEqual(await readFile(resolve(root,name)),b);
 for(const [name,e] of Object.entries(expected.payloads)){const b=await readFile(resolve(inputPath,'..',name));assert.equal(hash(b),e.sha256);assert.equal(b.length,e.bytes);if(mode==='build')await writeFile(resolve(root,name),b);else assert.deepEqual(await readFile(resolve(root,name)),b)}
@@ -149,7 +149,7 @@ async function blocked(enabled){return browser('binding-'+enabled,async page=>{
  const [r]=await Promise.all([page.waitForResponse(r=>r.url().endsWith('/assign')&&r.request().method()==='POST'),page.getByRole('button',{name:'Save Binding',exact:true}).click()]);await record(r,'binding-'+enabled);
 })}
 
-function exportRequest(source='saved_draft',id=clientID,format='xray_json') {return {client_id:id,source,format,local_socks_port:ports.socks,selection:[{node_id:nodeID,inbound_id:inboundID,endpoint_source:'hostname_binding',advertised:{host:'',port:ports.hy2},tls:{server_name:'',pin_sha256:configs.saved_x.outbounds[0].streamSettings.tlsSettings.pinnedPeerCertSha256}}]}}
+function exportRequest(source='saved_draft',id=clientID,format='xray_json') {return {client_id:id,source,format,local_socks_port:ports.socks,selection:[{node_id:nodeID,inbound_id:inboundID,endpoint_source:'hostname_binding',advertised:{host:'',port:ports.hy2},tls:{server_name:'',pin_sha256:configs.x.outbounds[0].streamSettings.tlsSettings.pinnedPeerCertSha256}}]}}
 async function qualifications(){
  for(const format of ['raw','base64']) {
   const value=await browser(format,async page=>{
@@ -171,7 +171,7 @@ async function zipOriginals(){
   assert.equal(value.artifact.encoding,'base64');
   assert.deepEqual(value.clients.map(c=>c.client_id),[clientID,input.zip_client.id]);
   for(const [index,c] of value.clients.entries()){
-   assert.equal(c.result.rows[0].uri,null);assert.deepEqual(parse(c.result.artifact.content),configs[index===0?'saved_x':'zip_x']);assert.equal(await page.getByLabel('ZIP file preview '+c.client_id,{exact:true}).textContent(),c.result.artifact.content);
+   assert.equal(c.result.rows[0].uri,null);assert.deepEqual(parse(c.result.artifact.content),configs[index===0?'x':'zip_x']);assert.equal(await page.getByLabel('ZIP file preview '+c.client_id,{exact:true}).textContent(),c.result.artifact.content);
   }
   const [d]=await Promise.all([page.waitForEvent('download'),page.getByRole('button',{name:'Download xui-all-clients.zip',exact:true}).click()]);await d.saveAs(resolve(root,'blob.zip'));assert.deepEqual(await readFile(resolve(root,'blob.zip')),Buffer.from(value.artifact.content,'base64'));
   const listing=await command('unzip',['-Z1',resolve(root,'blob.zip')],resolve(root,'zip-entries.json'));
@@ -191,11 +191,12 @@ async function zipOriginals(){
 }
 
 async function sourceFiles(){
- const r=spawnSync('git',['ls-files','-z'],{encoding:'utf8'});assert.equal(r.status,0);
+ const r=spawnSync('git',['-c','safe.directory='+resolve('.'),'ls-files','-z'],{encoding:'utf8'});assert.equal(r.status,0);
  const files={};for(const p of r.stdout.split('\0').filter(p=>p&&(/\.go$/.test(p)||p.startsWith('web/')||p.startsWith('tools/hy2-mkcp-legacy-proof/')||['go.mod','go.sum'].includes(p))))files[p]=hash(await readFile(resolve(p)));return files;
 }
 async function build(){
- const files=await sourceFiles(),head=spawnSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).stdout.trim();
+ const files=await sourceFiles(),revision=spawnSync('git',['-c','safe.directory='+resolve('.'),'rev-parse','HEAD'],{encoding:'utf8'});assert.equal(revision.status,0);
+ const head=revision.stdout.trim();
  // Dependencies and copied SPA sources stay in this task's private directory.
  for(const [p,sha] of Object.entries(files))if(p.startsWith('web/'))assert.equal(hash(await readFile(resolve(deps,p))),sha,'Copied SPA source differs: '+p);
  await command('npm',['run','typecheck'],resolve(root,'typecheck.json'),{cwd:resolve(deps,'web')});
@@ -234,20 +235,23 @@ async function run(){
  await new Promise((ok,reject)=>{const s=netServer();s.once('error',reject);s.listen(ports.controller,'127.0.0.1',()=>s.close(ok))});
  controller=await start('controller');await save('x');const firstPID=controller.pid;
  await stop(controller);controller=await start('controller-reopened-x');assert.notEqual(firstPID,controller.pid);await rereadCompile('x');
- const first=await exportNative('saved_draft','saved_x','blob-x');
+ const first=await exportNative('saved_draft','x','blob-x');
  assert.equal(first.rows[0].runtime.state,'unapplied');assert.equal(first.rows[0].source.revision_id,null);
  const original=await readFile(resolve(root,'blob-x.json'));
  await native.setup(resolve(root,'compiled-server-x.json'));
  await native.traffic(resolve(root,'blob-x.json'),'first',true);
  await zipOriginals();await native.traffic(resolve(root,'zip-entry-1-original.json'),'zip-client-b',true);
- const wrong=clone(parse(original));wrong.outbounds[0].streamSettings.finalmask.udp[0].settings.value=input.sources.x.inbounds[0].final_mask.udp[0].settings.value+' wrong';
+ const control=input.negative_control,member=input.sources.x.inbounds[0].final_mask.udp[control.index];
+ assert.equal(control.kind,'wrong_mkcp_aes_value');assert.equal(member.type,'mkcp-legacy');assert.equal(member.settings.header??'','');
+ assert.equal(typeof member.settings.value,'string');assert.notEqual(member.settings.value,'');assert.equal(typeof control.value,'string');assert.notEqual(control.value,member.settings.value);
+ const wrong=clone(parse(original));wrong.outbounds[0].streamSettings.finalmask.udp[control.index].settings.value=control.value;
  await writeFile(resolve(root,'wrong-aes-value.json'),stringify(wrong,null,2)+'\n');
  await native.traffic(resolve(root,'wrong-aes-value.json'),'wrong-aes-value',false);
  await native.traffic(resolve(root,'blob-x.json'),'restored',true);assert.deepEqual(await readFile(resolve(root,'blob-x.json')),original);
  await qualifications();
  const noApplied=await http('/subscriptions/export',exportRequest('applied'),'no-applied');assert.equal(noApplied.artifact,null);assert.ok(noApplied.rows[0].reasons.some(r=>r.code==='no_applied_revision'));
  await nativeHTTP('/clients/'+clientID,input.identity_y,'identity-y');await save('y');
- const previous=controller.pid;await stop(controller);controller=await start('controller-reopened-y');assert.notEqual(previous,controller.pid);await rereadCompile('y');await exportNative('saved_draft','saved_y','blob-y');
+ const previous=controller.pid;await stop(controller);controller=await start('controller-reopened-y');assert.notEqual(previous,controller.pid);await rereadCompile('y');await exportNative('saved_draft','y','blob-y');
  await writeFile(resolve(root,'local-checkpoint.json'),stringify({first_controller_pid:firstPID,final_controller_pid:controller.pid,source:'saved_draft',original_blob_sha256:hash(original),full_14_field_compile_x_y:true,local_bidirectional_original_blob_and_zip:true,remaining:['explicit single Push six applied stages','Clients applied JSON/ZIP','runtime confirmation','PM independent final acceptance']},null,2));
 }
 if(mode==='build'){await build();console.log('Local build sealed: '+root)}else{

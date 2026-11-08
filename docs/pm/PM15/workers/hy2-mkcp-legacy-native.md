@@ -4,7 +4,7 @@
 
 唯一 integrating PM15-2232，直属稳定 SUPERVISOR actual `01a1ba15-ce61-73e3-8d2b-3107344358e0`。原 [Issue #2232](https://github.com/wcyws/xui/issues/2232)、本 Task、分支 `codex/pm15-hy2-mkcp-legacy-2232` 和 assigned `/work/xui/.worktrees/pm15-hy2-mkcp-legacy-2232` 保持。初始基线 `af71f997a3645b4c74c0548f415d143697c221b8`、原 clean HEAD `f83b857a265518738a78e9e40686294c1d68c25e` 保留；新任正常集成 origin/main `26f1aa8b0eb8ad399a123936170bd86a2310c1ad` 为 `568ae1324e5a0dd5127759cdbacb0acbaf9f1e33`，没有另建产品分支。
 
-唯一继任 actual `01a1ba89-cd38-7e31-bb8b-b8b65f47281b` / 首 turn `01a1ba89-cd6d-7a12-9f2b-4bd8070b3339` 已以原 result finish-handoff 真实绑定。capi 自有环境、Sol/max、never/full，native 持久、ephemeral=false、forkedFromId=null、parentThreadId=null，Role paused=0/handoff=null。自有 HOME/CODEX_HOME/认证只 stat，未读旧任私有 input/expected/key/DB。原任 actual `01a1b0a7-fabc-7883-b5b2-01128ae57876` 仍真实 archived/notLoaded；旧最新 turn `01a1b0d7-8e79-7b41-9fa3-06801d7f84ea` 的 failed/cyberPolicy 与平台反馈未知结论保留，不推成 completed。原失败、树、ref、私料与资源全部保留。
+唯一继任 actual `01a1ba89-cd38-7e31-bb8b-b8b65f47281b` / 首 turn `01a1ba89-cd6d-7a12-9f2b-4bd8070b3339` 已以原 result finish-handoff 真实绑定。capi 自有环境、Sol/max、never/full，native 持久、ephemeral=false、forkedFromId=null、parentThreadId=null。首 turn 后来真实 failed/cyberPolicy，原生一页原响应保存在本人 `.local/pm2232-successor-01/pm-first-turn-failed-page.json`；SUP 因此暂停自动续跑。用户随后明确“不必通知supervisor, 我授权你继续”，PM 按原链本人 unpause，现 paused=0/handoff=null，未发送本次暂停报告或重建会话。当前用户 turn `01a1baca-b6fe-7142-90b2-16251b5c30e8` 的 native cwd 为 `/work/xui`；所有产品命令显式使用 assigned，原 Role/Task/分支/执行目录不换。自有 HOME/CODEX_HOME/认证只 stat，未读旧任私有 input/expected/key/DB。原任 actual `01a1b0a7-fabc-7883-b5b2-01128ae57876` 仍真实 archived/notLoaded；旧最新 turn `01a1b0d7-8e79-7b41-9fa3-06801d7f84ea` 的 failed/cyberPolicy 与平台反馈未知结论保留，不推成 completed。原失败、树、ref、私料与资源全部保留。
 
 创建者权威原件为 `/work/xui/.local/supervisor-independent-capability-20261106/sup2232-pm-successor-request.json`、同目录 `sup2232-pm-successor-result.json` 和 `sup2232-resumption-decision.md`。本任三个字段已逐值核 request/result/native 首 input 一致，旧首段“只冻结、不建 W/产品”的区间由本次具体实施区间取代；原 assignment 产品语义及保全不减。SUP 的 `sup2232-bound-implementation-01` 只确认绑定并复述本区间，PM handled 回执 4103；换绑 decision 4102 只发一次。
 
@@ -16,9 +16,11 @@
 }
 ```
 
-本次恢复自查决定继续原区间：下一小段把已读固定 Core Build/loader、现有 F06 encoder 与 F09/F07 来源闭环落入合同，以 PM 事前独立输入创建唯一 Worker；立即换任会拆开已核来源比对、合同和实施交接。授权、owner、路径与已验/未验边界仍能定向对齐，没有混入旧首段限制；所需缺项只补直接单元。理由只到本段 Worker 交回后的 PM 首独核集成 checkpoint，或上述触发命中；扩段须 SUP 明确决定。按 [DELIVERY 恢复自查](../../../core/DELIVERY.md#上下文恢复自查)到点留下具体接续依据与动作。
+本次因 Worker 交回、材料返修增长和原平台失败重新自查；用户直接授权继续原区间，未扩三个字段。唯一 W15-2232 actual `01a1baa4-8146-70c0-80d3-803480d88e78` 的首 turn 自然 completed/error=null，clean detached 返回 `faa5b00cdfc5f65699b0a9d1f0b70bd4d227c827`，4106/4107 为首功能 checkpoint/提前反思 decision。九文件已完整审读，正常 cherry-pick 四提交至原分支 `82227ca5`；固定 DNS 字节算法仅省注释/空 default 并改名，公共 SQLite/HTTP 定向 GREEN 和原 RED 保留。Worker 正常材料只到 X Save、同 DB/key 重开、完整 14 字段 Compile、原 Blob 和官方 server 启动；spawn 监听修正没有功能复跑。
 
-本段先本机，尚未产品实现或完整正常终验；冻结和 Core 接缝均不是交付。不占 NAS/VM，不 merge、accept 或 PMdelivered。PM 是唯一 Worker 控制者；零 helper，无新 Reviewer。新请求若再次被平台拒绝，保存原请求/错误并停止该请求，不改词重试、不另 create 替代；不隐藏 mkcp-legacy 的实际封装含义或编写规避检查的提示。
+PM 续任只做首独核集成 checkpoint：复用刚审的原生产链、Core 构造资格和本人事前完整 oracle，下一小段在本人新根 `pm-normal-r1` 自构建并进行一次本机关键链独验。立即交接会拆开精确源码/材料缺陷与固定输入对照；当前直接授权、owner、九路径、真实 partial/未执行边界及封存来源可核，尚未发生 PM 功能输出后的 oracle 修正。原材料消除 AES 首项假设，按独立输入的实际 index/value 做单个负控，native oracle 的 x/zip_x/y 名称直接对齐；没有修改原数组或 provider。理由在这一次结果或新的材料/来源/平台/权限反证时失效，不滚动修正 run，不重新派 W；到首 checkpoint 或外部依赖时沿原有限区间交清下一接续点。按 [DELIVERY 恢复自查](../../../core/DELIVERY.md#上下文恢复自查)到点重新决定；扩段仍须明确授权。
+
+本段生产实现已集成，PM 本机独验和完整正常终验尚待；冻结、公共 seam 和 Core 启动均不是完整交付。不占 NAS/VM，不 merge、accept 或 PMdelivered。PM 是唯一 Worker 控制者；零 helper，无新 Reviewer。新请求若再次被平台拒绝，保存原请求/错误并停止该请求，不改词重试、不另 create 替代；不隐藏 mkcp-legacy 的实际封装含义或编写规避检查的提示。
 
 ## 唯一产品结果与直接链
 
@@ -94,7 +96,9 @@ Worker 本任只到上述实现/本机可验 checkpoint 和准确剩余 normal�
 
 ## PM 独立验收、剩余 normal 与文档
 
-派 W 前 PM 本人封存不同两 Client/两源输入、三个完整 native 对象、两个各 14 字段完整 Compile literal、两个双向文件与自身 key；只允许 runtime cert/key path/预先生成 leaf DER pin 的具名 token 替换。有效 seal 为 assigned `.local/pm2232-successor-01/private-acceptance-v2/seal.json`：input `1b1ab62d9b3c548cc7b4b77e8273b7722f912609785495ea8a5cbd4e2bedc475`，expected `93d00ab1faa93bba8470d521f170122aded417d7496a6d5311ac96e65cb4f2ea`；0400 原件、700 目录。v1 手写 SOCKS tag 误写 `socks-in`，派 W 前按已存在 encoder literal=`socks` 修正唯一标签，v1 在原址保留，input/key/payload 不变；没有用 exporter/编译/W 输出倒造 expected。
+派 W 前 PM 本人封存不同两 Client/两源输入、三个完整 native 对象、两个各 14 字段完整 Compile literal、两个双向文件与自身 key；只允许 runtime cert/key path/预先生成 leaf DER pin 的具名 token 替换。原事前 seal 为 assigned `.local/pm2232-successor-01/private-acceptance-v2/seal.json`：input `1b1ab62d9b3c548cc7b4b77e8273b7722f912609785495ea8a5cbd4e2bedc475`，expected `93d00ab1faa93bba8470d521f170122aded417d7496a6d5311ac96e65cb4f2ea`；0400 原件、700 目录。v1 手写 SOCKS tag 误写 `socks-in`，派 W 前按已存在 encoder literal=`socks` 修正唯一标签，v1 在原址保留，input/key/payload 不变。
+
+PM 功能输出前，直接全文核 `httpapi/clients/update.go`、`clients/update_client.go` 与 `ClientPatch`：只有 name/email/vless_uuid/hy2_auth 可 PATCH，statistics identity 保持 immutable。v2 的手写 Y PATCH 错含 stat 字段，已在新 `private-acceptance-v3` 用自行确定的 UUID 替换该字段，并把完整 Compile Y 的两个 server tree/email 和 client_identities/CoreEmail 恢复为原统计身份；三个 native、Compile X、UDP 原数组、key/payload 均不变。有效 v3 seal input=`437127666ca3daba854e99d212427525e6d07bf37f13ea0cc8023369d271d893`、expected=`803f2401efd6da631d7db55e814ecfa055449b5e273523e06eb132721a1c7353`，source hashes 与前后 seal 对应完整记录。此次是 Worker 返回后、任何 PM 功能输出前的公共 source 契约修正，不把 v3 整件称为派 W 前；v1/v2/原失败保持原址，没有用 exporter/编译/W 输出倒造 expected。
 
 PM 独审完整 spec、直接 provider/consumer、精确实现 diff 和全部材料，再在原产品分支自构建，使用本人上述封存输入/预期亲跑关键本机链。Worker 本机成功只是 Worker 证据，PM 首独核集成 checkpoint 如实分清已执行与未执行；原 source/count/query-only/错误/ZIP 公共 seam 只按必要变化验证，不重跑所有旧 accepted 矩阵。
 

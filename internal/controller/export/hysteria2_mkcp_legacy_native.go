@@ -42,8 +42,9 @@ func validateMkcpLegacySettings(value any, path string) *Reason {
 
 // This function is adapted from Xray-core, licensed under MPL-2.0:
 // https://github.com/XTLS/Xray-core/blob/5ca6f4b7d4dc20a881d4330e498892697627ec0c/transport/internet/finalmask/mkcp/header/header_dns.go
-// Adaptation: rename packDomainName only. Keep its byte, escape, empty-label
-// and trailing-offset behavior; the caller checks the Core slice bound.
+// Adaptation: rename packDomainName and omit comments and the empty default
+// branch. Keep its byte, escape, empty-label and trailing-offset behavior;
+// the caller checks the Core slice bound.
 func packMkcpLegacyDomainName(s string, msg []byte) (off1 int, err error) {
 	off := 0
 	ls := len(s)
