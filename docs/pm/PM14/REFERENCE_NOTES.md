@@ -2,7 +2,7 @@
 
 ## #2246 完整 Draft YAML 读取与原 Import
 
-实际产品读基线`26f1aa8b0eb8ad399a123936170bd86a2310c1ad`，assigned seed/读HEAD `020072c8fb12e514fc1ca68366995baf0be95d98`；唯一完整行为/候选权限/原首次结果/normal未验与接续取 [本Task冻结](workers/draft-yaml-import.md#2246-首完整冻结与真实接口结果)。只读Task指定公开来源与当前已提交源码，不读旧accepted私料或W未提交，不跑公P2master；本首段无远端查询。原已交JSON/YAML合同按同版复用，不继承旧运行额度。
+实际产品读基线`26f1aa8b0eb8ad399a123936170bd86a2310c1ad`，assigned seed/读HEAD `020072c8fb12e514fc1ca68366995baf0be95d98`；唯一完整行为/正式授权精确路径/原首次结果/normal未验与接续取 [本Task冻结](workers/draft-yaml-import.md#2246-首完整冻结与真实接口结果)。只读Task指定公开来源与当前已提交源码，不读旧accepted私料或W未提交，不跑公P2master；本首段无远端查询。原已交JSON/YAML合同按同版复用，不继承旧运行额度。
 
 | 实际适用源码/版本 | 采用 | 必要差异与证据边界 |
 |---|---|---|
@@ -10,11 +10,13 @@
 | ghodss fixed=current `d8423dcdf3440d0a5baffc6f90a11e4128545620` 完整`YAMLToJSON/yamlToJSON/convertToJSONableObject`，`ghodss-yaml.go` SHA256 `cbb466a0ddb307f4baa34ca4d9d880a623d8104fe23cb23984f3b7d591c716c9` | 复用其先转换、再JSON标签解码的边界判断 | 泛型Go numeric resolver/JSON重编码不能覆盖当前F05所有raw字面数值；不采用其generic转换/reflect字符串coercion或加新依赖。本任仅源码判断，未运行ghodss“反证”或复制旧七差异输入 |
 | 现产品`gopkg.in/yaml.v3 v3.0.1` / `f6f7691b1fdeb513f56608cd2c32c51f8194bf51`，完整Node、Decoder.Decode/Node.Decode、parser.node、unmarshal Node分支、scalar/mapping/sequence/merge与resolve | 直接调用成熟Node读取/容器/duplicate/merge；`map[string]yaml.Node`/`[]yaml.Node`保Value而非generic数值 | 现F05数值Tag/原值可保：JSON数字用json.Number，非JSON YAML数字拼写作最小精确文字/big.Int转换，不经float。库隐式YAML标量及原JSON typed/omitempty保留；alias不能表示JSON的循环返回读取错。首local三案证明有限范围，剩余native拼写/alias/HTTP等待focused |
 | XUI完整`backup/draft_import.go`、`drafts.ReplaceDraft`、`storedrafts.GetTx/SaveTx`与原transactor；原F05 JSON/YAML完整输出 | 首接口实际调用原F05→真实文件→新读取候选→原typed/F06→F03/SaveTx/新GetTx；同一个自有新SQLite | 只读候选是local代码，未产品实施；不重写SQL/validator/事务，fixture初始化/时间applied固定与业务事务分开。完整源/实际SQL/回调和全部六字段取Task原件 |
-| XUI原DraftImport/XrayPage/REST/API完整import/draftRequest与五nullable消费；公开JSON import完整README/setup/run | 未来直接采用原File/确认/begin/acceptView/lossless/late/Basic/Save/Compile，成熟公开normal材料结构 | 仅明确YAML format/HTTP头/读取及外部文件/数值判断需接；JSON默认/错误/查询与nullable既有只读语义保留，原YAML文件不交JS JSON parser。未来候选，不冒source已读为正常产品证明 |
+| XUI原DraftImport/XrayPage/REST/API完整import/draftRequest与五nullable消费；公开JSON import完整README/setup/run | 未来直接采用原File/确认/begin/acceptView/lossless/late/Basic/Save/Compile，成熟公开normal材料结构 | 仅明确YAML format/HTTP头/读取及外部文件/数值判断需接；JSON默认/错误/查询与nullable既有只读语义保留，原YAML文件不交JS JSON parser。现获完整接线/材料实现授权，须先PM独立封存/真实Compiler前置成立；不冒source已读为正常产品证明 |
 
 许可保持现依赖的Apache-2.0及libyaml port MIT；yaml.v3原LICENSE/NOTICE已完整读取并在自有 `.local/draft-yaml-import/reference/`保原文本/hash，不升级/改go.mod/go.sum或共享Reference checkout/manifest。Xray/ghodss只用于架构比较，未复制其业务源码；原XUI页面的3x-ui固定2730e4d/GNU GPL v3标注与已有许可正文保持。精确原source/module文件hash、完整来源单位、未运行范围见本题 `reference/source-metadata.json` 和 `read-evidence/source-units.json`。
 
 本首一次接口的新ordinary literal/完整期望预先0400封存，原F05自己新source三案生成实际YAML，再入原Import/真实新SQLite，独立full-value核对通过：typed大int/uint64、超Go raw整数/decimal/±4000 exponent、quoted数字/bool/null/date/NEL/Unicode与nullable/presence及目标metadata全部按原预期；不是用候选输出制造expected。原F05/Import/GetTx各调用状态、五行/三表完整状态差量、argv/退出/本地file-proxy缓存范围和首成功根见Task。只有首接口证据，未HTTP/SPA/同DB新Controller-browser/14字段Compile/正常A-B证明，也未建Worker；到界只checkpoint交SUP。
+
+SUP本条 `sup4063-pm2246-integrated-checkpoint-20261108` 已授权首完整集成有限段；PM先定向完整读取真实Compiler/FrozenCompilation/buildInput/BuildNodeIR/CompileNode并以自己不同normal封存取得最小可Compile依据，再派唯一正式W。当前该前置尚未形成。最小调用不等于正常Controller/browser证明；新normal私有input/expected/DB/key/oracle不供W或SUP读取，只交seal元证据和结果摘要。
 
 ## #2243 已保存 Draft YAML
 

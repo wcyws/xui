@@ -6,11 +6,41 @@ Owner PM14-2246，直属稳定SUPERVISOR/#1403；领域tracking #1081；唯一�
 
 管理员在正常Xray明确当前已保存Node，选择完整Draft YAML文件，看到中央和本地编辑替换影响，Cancel零提交，明确导入保存完整Document，正常回读/同DB-key新Controller-browser重开后继续原编辑、Save和完整Compile。现#2243已交YAML下载与#2239 JSON导入分别复用，当前YAML读取尚未接入。
 
-直接复用是最高优先：原C27-F06一次WithTx/GetTx→target.Version+1→C10-F03→SaveTx/readback、原HTTP/Common/REST lossless和DraftEditor action/acceptView必须优先采用，不另造SQL/validator/缓存/配置来源或通用解析框架。普通技术先完整Reference自主择优；关键业务改变或业务删除须沿PM→SUP说明，不自行决定。SUP不管理/读取/验收W，后续Worker只归PM；本段没有Worker。
+直接复用是最高优先：原C27-F06一次WithTx/GetTx→target.Version+1→C10-F03→SaveTx/readback、原HTTP/Common/REST lossless和DraftEditor action/acceptView必须优先采用，不另造SQL/validator/缓存/配置来源或通用解析框架。普通技术先完整Reference自主择优；关键业务改变或业务删除须沿PM→SUP说明，不自行决定。SUP不管理/读取/验收W，Worker只归PM；首区间没有Worker，本段须先成立PM封存/Compiler前置再派唯一W。
 
 源文件只提供Document，目标由当前path明确；目标当前Version+1、原CreatedAt/LastApplied保持、本次DB UpdatedAt。缺目标不初始化；不merge/默认填充，不复制源Node/身份/Binding/A-B/history，不自动Compile/Push/Task。原基础schema可保存而暂不可Compile；null/presence/typed大整数及RawMessage完整值保持，原JSON输入/错误/无query/单值1MiB等现行为不能因新格式悄悄改变。格式选择和读取技术在本次冻结明确，可作必要题内适配，但不得使用JS Number/通用float往返损失原导出能表达的值，不新加未要求的协议/Core/Binding限制。
 
-## assigned、单写与首工作区间
+## 当前本任区间：首完整集成 checkpoint
+
+SUP指令 `sup4063-pm2246-integrated-checkpoint-20261108` 已将同能力下一有限段正式交原PM本人。逻辑parent仍SUPERVISOR/#1403，当前actual为 `01a1b88f-d4d0-7233-98a3-41ba92a5342f`；PM仍 `01a1b862-4ab0-7673-b944-b370f436c333`，当前实际turn `01a1b8a0-03c1-7321-abe1-f038b0c3b59a`。不重新create/register PM，不重做首checkpoint4063或4064。首区间已结束，其合同和原件作为下面的历史保留。
+
+```json
+{
+  "scope": "保持唯一PM14-2246/Issue2246/原Task和codex/pm14-draft-yaml-import-2246，由原PM本人先派W前独立封存不同normal input/expected/primary.yaml/nullable.yaml/edits.json并取得真实typed/Compiler最小可Compile依据；依据成立后PM创建管理唯一正式W，完整交付YAML读取、原HTTP/REST/页面接线和8材料/必要focused-typecheck-build，PM亲审提交实物、原branch集成及本题8文档/三catalog指定字段，形成首完整集成checkpoint。",
+  "end_condition": "首完整产品接线/8材料/必要focused-typecheck-build和PM亲审集成checkpoint形成，或首具体真实反证/依赖且独立可做已穷尽，即以原checkpoint交直属SUP，交清完整用户链、精确commit/路径/验证命令原件/未验边界与本任三依据，由SUP在处理turn明确下一有限段或唯一同任务接续。当前不正常Controller/browser run、不完整产品终验/产品PR/merge/Worker验收/PM delivered、不第二能力。",
+  "review_triggers": "用户停令、关键业务或业务代码删除、owner单写/权限/执行权/暂停冲突、旧accepted重复或2232mask绕行、YAML/typed精度或真实Compiler/provider反证、路径材料证明明显增长、正常run/额外资源/私有oracle需求、原对象unknown或上下文判断不可靠；停止受影响依赖动作，保存原件并沿PM到SUP报告，按DELIVERY三具体依据反思，扩段由SUP明确，不因时长/压缩机械换任。"
+}
+```
+
+本段正式授权下文15代码/8公开材料/8文档与三catalog精确字段。PM本人只写本Task、PM14 README/REFERENCE_NOTES本题、ARCH原2239导入单元的YAML延伸、STATUS本能力事实、原API import单元及指定CSV/MD镜像；shared current/catalog由PM单写，永久owner与其它字段/能力不变。15代码和8公开可运行材料只交唯一正式W实现，W不共享这8文档控制。PM自有`.local/draft-yaml-import/`仍可保存封存/最小Compiler调用/审查/集成原件。普通Git提交和原branch发布、原Issue2246/tracking1081必要状态获准；产品PR/merge、正常Controller/browser流程、完整终验/Worker验收/PM delivered尚未授权。
+
+严格顺序：PM先在新自有根独立封存不同normal `input.json/expected.json/primary.yaml/nullable.yaml/edits.json`，按原typed/schema与真实Compiler逐项事前给普通literal，目标Version仍超JS safe integer、全部保全标记非零且独立；读取真实drafts Compiler/FrozenCompilation→previewSnapshot.buildInput→BuildNodeIR→CompileNode，取得自己封存primary和显式恢复阶段的最小真实可Compile依据。此处不启动正常产品/Core/外部网络，不能从首接口可保存推可Compile。新normal私有值/DB/key/oracle不供W或SUP读取，只报告seal存在/hash/版本元证据与最小结果摘要。首具体typed/Compiler反证保原封存/结果并报告，不能读输出修期望或反复换fixture跑绿；前置未成立不派依赖W。
+
+前置成立才由PM创建管理唯一正式W，完整交付15代码的reader/handler/REST/原页面、8份自己不同literal的可运行材料及必要focused/typecheck/标准production build。W不正常Controller/browser run、不PR/merge、不读PM normal私料或旧oracle。PM亲审完整提交/8材料/实际调用与相关检查，在原branch集成，shared8文档/catalog只由PM按实物与已证/未验状态更新。第一份完整集成checkpoint或首真实反证/依赖且独立可做已穷尽即交直属SUP，由SUP在处理turn明确下一有限段或唯一同任务接续，PM到界不自行扩段。
+
+### 本次恢复自查与有界续任依据
+
+本次触发为SUP新有限授权及上下文恢复。已实核HEAD f238841/原branch clean ahead1未push、原Role/当前turn/模型权限/assigned与actual首input三区间一致；paused=0、handoff=null、原持久列表唯一可见、当前完整queue为空，无下级。原first input与新input分开，原首三案只证明typed/Import/SQLite，normal seal与Compiler前置均尚未形成。可复用已核合同与未变源，缺少的真实Compiler单元将定向完整补取，未把旧accepted输入/运行额度或SUP许可当技术证明。
+
+1. 连续性收益：本人刚判断过Node原数值适配、完整typed/RawMessage归一化和同SQLtx Import/Replace/SaveTx；这直接决定新normal大数/nullable/metadata事前期望与Compiler前置的输入形状，并须一次交清给唯一W完整HTTP/File/原页面链。现在交接会再次拆开这三个相耦合的约束。
+2. 可靠证据：f238841保完整合同/首三案事前literal/原调用和状态；本次原生metadata、实际首input、turn_context、持久列表和原指令一致，账号/权限/目标不变，无产品越权、修输入重跑或待交回子链。本人仍能区分首接口、最小Compiler前置、focused实现证据与尚未获准的normal/终验。
+3. 失效点：仅续至这份首完整集成checkpoint或首具体真实反证/依赖。新路径/材料/正常运行或额外资源/私料、业务删除或关键行为、精度/provider反证、owner/单写/权限/暂停冲突、原对象unknown或本人判断不可靠即停受影响动作并向SUP交回；这份理由不滚动授权下一段。
+
+原生与首input元证据取本PM自有`interval-02/startup/identity-receipt.json`；此文件不代替Task授权。下一接续点是本段首Compiler结果（失败先报告）及首完整集成checkpoint，仍只status/checkpoint。
+
+## 首区间（已结束，历史保留）
+
+## assigned、单写与首工作区间（历史）
 
 capi自有HOME/CODEX_HOME/认证，gpt-6.1-sol/max、never/full，独立持久nonfork/native no-parent、无helper。assigned `/work/xui/.worktrees/pm14-draft-yaml-import-2246`；唯一branch `codex/pm14-draft-yaml-import-2246`，产品基线26f1aa8b0eb8ad399a123936170bd86a2310c1ad，启动seed另见原create request。默认Sol/max适合既有provider充分、单一格式读取/集成的明确有限判断。
 
@@ -22,7 +52,7 @@ capi自有HOME/CODEX_HOME/认证，gpt-6.1-sol/max、never/full，独立持久no
 }
 ```
 
-当前写入allowlist仅：本文件、`docs/pm/PM14/README.md` 本题current/索引、`docs/pm/PM14/REFERENCE_NOTES.md` 本题完整来源、assigned `.local/draft-yaml-import/`（含最小接口调用、普通自有输入/预先期望、来源/结果及Go缓存）。Git合同发布只本唯一分支；不得checkout共享根、改其它旧树或创建另一个替代工作区。没有产品/go.mod/go.sum/shared current/catalog写权、无W/Reviewer/产品PR/merge、无正常Controller/browser run、无SSH/VM/NAS或清理。未来精确路径由checkpoint提出，SUP按完整链判断授权。
+首区间当时写入allowlist仅：本文件、`docs/pm/PM14/README.md` 本题current/索引、`docs/pm/PM14/REFERENCE_NOTES.md` 本题完整来源、assigned `.local/draft-yaml-import/`（含最小接口调用、普通自有输入/预先期望、来源/结果及Go缓存）。Git合同发布只本唯一分支；不得checkout共享根、改其它旧树或创建另一个替代工作区。没有产品/go.mod/go.sum/shared current/catalog写权、无W/Reviewer/产品PR/merge、无正常Controller/browser run、无SSH/VM/NAS或清理。首区间未来精确路径由checkpoint提出；现已由SUP本条新有限指令正式授权，当前以本Task上方新区间为准。
 
 ## 唯一启动与完整必要来源
 
@@ -44,7 +74,7 @@ SUP选择及fresh比较：`/work/xui/.local/supervisor-independent-capability-20
 
 首完整checkpoint还须给：完整冻结的正常用户行为、格式选择/HTTP/错误与JSON兼容、全调用消费、精确未来代码/测试材料/文档/catalog字段allowlist、真实运行条件/最小W可运行材料，以及PM派前独立不同完整输入和亲验安排。后续正常证明需真实嵌入SPA YAML文件取消/确认/保存→同DB-key新PID/browser回读→原编辑Save/完整Compile和独立状态保全；优先复用公开JSON import材料结构，普通输入自造，原生polling用本地隔离避免SSH，无需VM/NAS。当前仅冻结安排，不执行正常流程。
 
-PM只以status/checkpoint报告，不以delivered冒全能力完成。首报告确认实际环境/seed/本任三区间与native persistent/no-parent；首完整checkpoint报告已证/未证/首反证、准确源和路径、三具体续任或交接依据，随后等SUP明确下一有限段，不因checkpoint发出自动产品实施。消息箱只用role-mailbox，直属稳定Role为SUPERVISOR；本PM标识PM14-2246，初始SUP绑定01a1b85a-4814-7523-a786-feea0ad99b73，不私发旧thread。
+PM只以status/checkpoint报告，不以delivered冒全能力完成。首报告确认实际环境/seed/本任三区间与native persistent/no-parent；首完整checkpoint报告已证/未证/首反证、准确源和路径、三具体续任或交接依据。首checkpoint4063已结束；当前按上方SUP明确新区间推进，不因下次checkpoint发出自动normal/PR/merge。消息箱只用role-mailbox，直属稳定Role为SUPERVISOR；本PM标识PM14-2246，初始SUP绑定01a1b85a-4814-7523-a786-feea0ad99b73，不私发旧thread。
 
 ## 保全、文档与接续
 
@@ -58,7 +88,7 @@ PM只以status/checkpoint报告，不以delivered冒全能力完成。首报告�
 
 ## #2246 首完整冻结与真实接口结果
 
-本节是本能力的当前冻结，初始首区间与权限保持。产品当前仍只有JSON导入；下述YAML HTTP/页面接线、正常材料与共享文档均是待SUP明确下一段后的候选，不是已实施或已授权写入。
+本节保留首区间完整冻结及原接口结果。产品当前仍只有JSON导入；下述YAML接线、材料、文档及精确catalog字段现已由SUP授权至上方首集成checkpoint，尚未实施。首区间历史权限不限制或扩展当前新区间。
 
 ### 原对象、读取与首次状态
 
@@ -120,11 +150,11 @@ rich完整字面数值含typed ScMaxBufferedPosts=`9223372036854775789`、XMUX=`
 
 完整值、每案原YAML/reader JSON、SQL全schema/列/行before/after、真实callback状态与首独立比较取 `.local/draft-yaml-import/first-interface-r1/{receipt.json,literal-verification.json,before.json,after-*.json,*.f05.yaml,*.reader.json}`。本结果只证这个最不确定真实接口与三案，不证HTTP/REST/SPA、跨进程正常保存、所有outbound arms或14字段Compile/独立A-B保全；没有正常Controller/browser/Node、第二次接口或产品测试。
 
-### 精确未来候选路径与 catalog 字段
+### 本段正式授权的精确路径与 catalog 字段
 
-下列只提候选；当前写权仍仅首区间三文档与自有local。SUP若授权，由PM向唯一W传完整允许列表；shared docs/catalog只有明确integrating PM单写，永久owner不变。同一个Task/branch，不另拆第二能力/PR；无需修改F06/Replace/SaveTx、构造根/router或go.mod/go.sum。
+下列由SUP本条新有限指令正式授权；由PM在Compiler前置成立后向唯一正式W传完整代码/材料允许列表，shared docs/catalog由本PM作为integrating PM单写，永久owner不变。同一个Task/branch，不另拆第二能力/PR；无需修改F06/Replace/SaveTx、构造根/router或go.mod/go.sum。
 
-未来代码/相关测试仅15个精确文件（含实际公共API的必要type出口）：
+本段代码/相关测试仅15个精确文件（含实际公共API的必要type出口）：
 
 ```text
 internal/controller/backup/draft_import_yaml.go
@@ -144,7 +174,7 @@ web/tests/DraftImport.rest.test.mjs
 web/tests/DraftImport.component.test.mjs
 ```
 
-未来最小公开可运行材料仅8文件，普通input/expected由W自造而与本PM/provider区分：
+本段最小公开可运行材料仅8文件，普通input/expected由W自造而与本PM/provider区分：
 
 ```text
 docs/pm/PM14/workers/draft-yaml-import-materials/README.md
@@ -157,7 +187,7 @@ docs/pm/PM14/workers/draft-yaml-import-materials/nullable.yaml
 docs/pm/PM14/workers/draft-yaml-import-materials/edits.json
 ```
 
-未来文档只本Task、PM14 README本题current/索引、PM14 REFERENCE_NOTES本题；以及明确获权后的 `docs/core/ARCHITECTURE.md` 单一配置路径#2239导入单元的YAML扩展、`docs/core/STATUS.md` 本能力/owner/未验/保全单元、`docs/catalog/API_COMMANDS.md` 原import行、`FUNCTION_CONTRACTS.md` 与 `active_function_ownership.csv` 下表单元。没有其它global/framework/PRODUCT/PM/manifest写入。
+本段文档只本Task、PM14 README本题current/索引、PM14 REFERENCE_NOTES本题；以及现明确获权的 `docs/core/ARCHITECTURE.md` 单一配置路径#2239导入单元的YAML扩展、`docs/core/STATUS.md` 本能力/owner/未验/保全单元、`docs/catalog/API_COMMANDS.md` 原import行、`FUNCTION_CONTRACTS.md` 与 `active_function_ownership.csv` 下表单元。没有其它global/framework/PRODUCT/PM/manifest写入。
 
 | Function/永久owner | CSV精确字段（MD仅对应镜像） | 本题字段内容 |
 |---|---|---|
@@ -165,7 +195,7 @@ docs/pm/PM14/workers/draft-yaml-import-materials/edits.json
 | C02-F01 / PM00 | input,state_contract,test,active_worker_task | 原服务/route不变，import本题unit写exact/no-query/原JSON API_BAD_JSON及显式application/yaml/单doc同限/invalid-before-provider；测试追加同原handler和真实装配，task映射补本Task |
 | C29-F04 / PM16 | input,state_contract,test,paths,active_owned_paths,active_worker_task | 原Xray/File/lossless/late/nullable/Save/Compile语义保持，增加显式format选择/传参/HTTP头；新增types定位及本题正常材料/既有focused入口，task映射补本Task |
 
-只原位整理这些字段的本题语义，保其它能力正文；return DTO/calls/caller/edge与C01-F02/F21/F22、C10-F03、C00-F04不改。无新Function、route或module/edge/reference_manifest变化。机器可读候选导出取 `.local/draft-yaml-import/future-candidate-allowlist.json`，本Task仍是唯一合同，不将该文件当额外授权。
+只原位整理这些字段的本题语义，保其它能力正文；return DTO/calls/caller/edge与C01-F02/F21/F22、C10-F03、C00-F04不改。无新Function、route或module/edge/reference_manifest变化。首区间机器可读候选原件 `.local/draft-yaml-import/future-candidate-allowlist.json` 保留；本段授权快照取 `interval-02/authorized-allowlist.json`。本Task仍是唯一合同，local文件不成为额外授权。
 
 ### 正常材料、不同输入与最小证明安排
 
@@ -189,4 +219,4 @@ PM须在未来派W前，用自己的新普通literal封存**不同于本首provi
 2. 上下文可靠证据：原三区间/唯一cwd/seed/branch/parent/模型权限及JSON/typed/null/目标metadata规则仍相符，三案首运行及独立预期全值通过，没有修输入重跑或混入旧oracle。长来源读取与一次上下文恢复已做定向自查；尚未实施/尚未取得normal seal、Compiler依据与新授权的事实明确，不靠首接口冒产品验收。
 3. 失效点：原理由只至这份完整checkpoint。新生产路径/业务行为或删除、typed/YAML精度反证、owner/暂停/旧accepted/私料冲突、需要显著新增材料或上下文判断不可靠立即交SUP，不能沿本首理由继续实现/正常proof/PR。
 
-直属SUP下一接续点：独核本Task完整冻结、原首结果/target metadata/call状态与精确候选字段，明确同能力下一有限区间或唯一同任务接续。建议下一产品段先完成PM派前不同normal literal与实际Compiler最小依据，再唯一W交回完整读取/HTTP/REST/页面接线和8个可运行材料、相关focused/build结果，由PM首审查/首集成形成checkpoint；该建议没有创建权、normal额度、PR/merge授权。SUP如判当前上下文不适合该段则安排唯一同任务继任，继续原#2246/branch/Task/证据与保全，不另选能力、不唤醒旧accepted或解除#2232。
+直属SUP下一接续点：独核本Task完整冻结、原首结果/target metadata/call状态与精确候选字段，明确同能力下一有限区间或唯一同任务接续。建议下一产品段先完成PM派前不同normal literal与实际Compiler最小依据，再唯一W交回完整读取/HTTP/REST/页面接线和8个可运行材料、相关focused/build结果，由PM首审查/首集成形成checkpoint；该建议在首区间尚无创建权；现SUP已授权上方新区间及前置成立后创建唯一正式W，normal额度、PR/merge仍未授权。SUP如判当前上下文不适合该段则安排唯一同任务继任，继续原#2246/branch/Task/证据与保全，不另选能力、不唤醒旧accepted或解除#2232。
