@@ -7,13 +7,15 @@
 
 ## 当前唯一能力 #2246：正常 Xray 完整 Draft YAML 导入
 
-原正式PM14-2246/Issue2246直属稳定SUPERVISOR/#1403，tracking #1081，唯一[Task](workers/draft-yaml-import.md)/[Issue2246](https://github.com/wcyws/xui/issues/2246)。产品仍只有JSON导入。首三案typed Import/SQLite接口checkpoint4063保留；上一首集成区间因r1事前预期漏原Freedom streamSettings.sockopt、完整14字段比较exit1而到界，checkpoint4067已独核，原r1封存/失败不改。
+唯一正式PM14-2246/Issue2246直属稳定SUPERVISOR/#1403，tracking #1081，完整合同与接续只取[原Task](workers/draft-yaml-import.md)/[Issue2246](https://github.com/wcyws/xui/issues/2246)。SUP已换绑actual01a1b909-4eae-7af1-b48f-10139a227d82，原PM actual01a1b862-4ab0-7673-b944-b370f436c333/assigned/唯一branch不变；旧SUP不再唤醒。
 
-SUP现明确原PM只续[r2源据补项与一次最小批次](workers/draft-yaml-import.md#当前本任区间r2-源据补项与一次最小批次)：以完整Freedom/Sockopt20字段及HappyEyeballs源合同和r1事前literal，只补原两个Freedom config/json的streamSettings.sockopt；其余四文件字节、expected其它成员与比较断言不变，独立封存后一次新根primary→nullable→explicit restore最小批次。r2已依源只补指定遗漏并0400封存，一次新根primary/nullable/restore原8调用与三阶段完整比较通过、primary/restore两次全14字段/config=json/29表保全通过；原r1失败与全部原件保留。补充汇总的恢复SaveTx计数错误原件与原Patch读tx/Save写tx证明边界见[本段结果](workers/draft-yaml-import.md#r2-源据补项封存一次最小结果与到界)。当前不授W创建、15产品代码/8公开材料或catalog实施；normal Controller/browser、终验/PR/merge/accept/delivered和第二能力仍未授权，不能因r2通过自动恢复旧首集成区间。
+当前[sup4072首产品集成区间](workers/draft-yaml-import.md#当前本任区间唯一-w-完整接线与首产品集成-checkpoint)正式授权本PM创建管理唯一正式W：完整15代码/8可外部注入材料及必要focused/typecheck/标准build由W交回，PM亲审已提交结果并在原branch集成，只有PM单写8共享文档和三catalog精确字段。创建前先发布/全文读回新区间及本人三依据，Worker独立detached工作树/完整Task/实际首input与权限需实核；不用helper、前后端分拆或第二能力。
 
-原File/lossless/typed/null-presence/目标metadata/一次WithTx-F03-SaveTx与后续正常保存编辑/完整14字段用户目标、15代码/8材料/8文档及三catalog精确后续清单仍取Task完整冻结。原PM actual01a1b862-4ab0-7673-b944-b370f436c333和稳定SUP actual01a1b88f-d4d0-7233-98a3-41ba92a5342f不变；本次三区间/恢复自查三依据与handled4069取Task。首结果或首新反证交SUP在处理turn决定下一有限段或唯一同任务接续，不额外等普通receipt。
+r2一次真实最小前置已成立，原8调用/三阶段完整比较、primary/restore两次14字段/config=json/六字段/每次Version+1及29表保全通过；r1原失败、r2源据12补项/240成员/264键/其余四文件与原比较不变，以及补充恢复SaveTx计数exit1/真实Patch读tx与Save写tx边界全部保留于[原r2结果](workers/draft-yaml-import.md#r2-源据补项封存一次最小结果与到界)。不再次修改PM seal/expected或最小调用；W自造不同普通literal/完整事前期望，不读PM私有input/expected/DB/key/oracle/raw。
 
-原#2243/#2239及所有accepted不唤醒；2232mask暂停/failed与全部旧新树refs/cache/failure/private seals保全，零helper/SSH/VM/NAS/清理。本题所有通信仅原role-mailbox；来源见[Reference本题](REFERENCE_NOTES.md#2246-完整-draft-yaml-读取与原-import)。
+产品当前仍仅JSON导入，YAML接线和8材料尚待W完整提交/PM首审集成。正常File Cancel/import、同DB-key新Controller-browser回读、Basic四完整文本/原Save/两完整14、nullable五只读consumer/五版本/全部历史保全仍未验；focused/build或最小接口不冒正常证明。本段不normal Controller-browser/公P2master、终验/产品PR/merge、W accepted或PM delivered；首完整集成checkpoint/首具体反证交本任SUP在处理turn明确下一有限段或唯一同任务接续。
+
+原#2243/#2239及全部accepted不唤醒，2232mask暂停/failed与全部旧新树refs/cache/failure/private seals保全，零helper/SSH/VM/NAS/清理。来源和必要适配见[Reference本题](REFERENCE_NOTES.md#2246-完整-draft-yaml-读取与原-import)。
 
 ## 已验收能力 #2243：正常 Xray 下载已保存 Draft YAML
 

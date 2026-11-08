@@ -6,11 +6,51 @@ Owner PM14-2246，直属稳定SUPERVISOR/#1403；领域tracking #1081；唯一�
 
 管理员在正常Xray明确当前已保存Node，选择完整Draft YAML文件，看到中央和本地编辑替换影响，Cancel零提交，明确导入保存完整Document，正常回读/同DB-key新Controller-browser重开后继续原编辑、Save和完整Compile。现#2243已交YAML下载与#2239 JSON导入分别复用，当前YAML读取尚未接入。
 
-直接复用是最高优先：原C27-F06一次WithTx/GetTx→target.Version+1→C10-F03→SaveTx/readback、原HTTP/Common/REST lossless和DraftEditor action/acceptView必须优先采用，不另造SQL/validator/缓存/配置来源或通用解析框架。普通技术先完整Reference自主择优；关键业务改变或业务删除须沿PM→SUP说明，不自行决定。SUP不管理/读取/验收W，Worker只归PM；首区间没有Worker；当前窄段仅r2源据补项/一次最小批次，不创建W，后续完整实现由SUP另行明确区间。
+直接复用是最高优先：原C27-F06一次WithTx/GetTx→target.Version+1→C10-F03→SaveTx/readback、原HTTP/Common/REST lossless和DraftEditor action/acceptView必须优先采用，不另造SQL/validator/缓存/配置来源或通用解析框架。普通技术先完整Reference自主择优；关键业务改变或业务删除须沿PM→SUP说明，不自行决定。SUP不管理/读取/验收W，Worker只归PM；首区间与r2窄段均已结束；当前由sup4072明确原PM创建管理唯一正式W至首完整集成checkpoint，normal/终验/产品PR-merge仍未授权。
 
 源文件只提供Document，目标由当前path明确；目标当前Version+1、原CreatedAt/LastApplied保持、本次DB UpdatedAt。缺目标不初始化；不merge/默认填充，不复制源Node/身份/Binding/A-B/history，不自动Compile/Push/Task。原基础schema可保存而暂不可Compile；null/presence/typed大整数及RawMessage完整值保持，原JSON输入/错误/无query/单值1MiB等现行为不能因新格式悄悄改变。格式选择和读取技术在本次冻结明确，可作必要题内适配，但不得使用JS Number/通用float往返损失原导出能表达的值，不新加未要求的协议/Core/Binding限制。
 
-## 当前本任区间：r2 源据补项与一次最小批次
+## 当前本任区间：唯一 W 完整接线与首产品集成 checkpoint
+
+`sup4072-pm2246-product-integration-01` 明确授原PM14-2246/Issue2246/本Task/原branch有界续任，handled4073。稳定SUPERVISOR/#1403已换绑actual `01a1b909-4eae-7af1-b48f-10139a227d82`；旧SUP不再报告或唤醒。PM仍actual `01a1b862-4ab0-7673-b944-b370f436c333`，本次native turn `01a1b914-5c20-7602-9ee0-1858e2c5f3c0`，capi自有HOME/CODEX_HOME/认证、gpt-6.1-sol/max、never/full、assigned与唯一branch不变，持久nonfork/native no-parent。r2一次真实最小前置已成立，由SUP独核原安全包接续；不是恢复旧区间、第三次最小调用或再次修改expected。
+
+```json
+{
+  "scope": "保持唯一原PM/Issue2246/Task/branch与所有封存，完整核当前spec/provider/consumer/Reference；由你独占PM控制权创建管理唯一正式W（非helper），完成本Task已冻的YAML读取→原HTTP→ApiClient/REST→原页面完整接线、8可执行材料和必要focused/typecheck/标准build。你亲审W已提交结果、在原PM branch完整集成，单写8允许文档及三catalog精确字段。",
+  "end_condition": "你交首完整集成checkpoint，含固定提交/远端回读、15代码与8材料闭环、你亲审/必要focused-typecheck-standard build结果、精确8文档与三catalog镜像、已验/未验边界；或首具体真实反证/依赖且独立可做已穷尽。无normal Controller-browser、终验/产品PR/merge、PM delivered/accept。把checkpoint交本任SUP，由SUP在处理turn独核并实际明确下一有限段或唯一同任务接续。W交付不自动W accepted，不跨本段。",
+  "review_triggers": "用户停令/关键业务或删除；owner单写/权限执行权暂停冲突；旧accepted重做或2232mask绕行；YAML/typed精度/provider新反证；r1-r2/输入expected改动或再次最小调用需求；路径材料证明明显增长；normal/额外资源/私有oracle需求；原对象unknown或上下文不可靠。按DELIVERY三具体依据有界续任/交回，不按时长或压缩机械换任。"
+}
+```
+
+本区间正式授权下方15代码/测试与8公开可执行材料，由本PM创建管理的**唯一正式Worker**完成；不能按后端/前端/测试拆分或用helper代替。共享8文档及三catalog精确镜像字段只有本PM单写。W必须先取得本Task发布版本和独立assigned/冻结提交，完成完整reader→原HTTP→ApiClient/REST→DraftImport/XrayPage链与8材料，交固定提交及focused/typecheck/标准production build原件；PM亲审已提交实物和材料后在唯一原branch集成。W交付不自动accepted；PM本段只status/checkpoint，不normal Controller-browser、终验/产品PR/merge、accept/delivered或第二能力。
+
+原PM normal r2 seal已经存在，不新封PM expected或再最小调用。r1原failed、r2事后源据纠正的12补项/240成员/264键、四文件与其它expected/原断言不变、一次8调用/三阶段/两完整14及29表保全，以及补充restore SaveTx计数exit1与GetOrCreate读tx/Save-writeDraft写tx的实测限度，全部按下方历史与原interval-03安全checkpoint保留。私有input/expected/YAML/edits/DB/key/oracle/raw不供W/SUP读取。W的8材料使用其本人独立不同ordinary literal和按现源事前写定的完整expected，接口为`--input --expected --primary --nullable --edits --root --setup --binary`，root事前不存在；本段仅交可运行normal材料并静态审查，不执行normal或公P2master。
+
+### 本次恢复自查与首集成续任三依据
+
+本次触发为稳定SUP换绑后的明确新有限授权及上下文恢复。本人已完整读本Task当前363行、interval-03安全checkpoint与sup4070-successor-ready；28完整源文件和26完整适用单元的54份hash与原读取版本逐项未变，缺少的实现/材料审查上下文按此Task定向补取。fresh自有原Role/live turn、native turn_context/first input、完整queue与持久列表相符，paused=0；HEAD=origin=e7105b15 clean，产品仍26f1aa8，无W/Reviewer/产品PR或单写冲突。当前首input是未加JSON fence的三个原文field行，已准确取值；最初fence提取断言失败与parent status权限拒绝保留，没有越权绕读或依赖该提取展开业务。实际区间、身份与读取元回执保存在自有`interval-04/startup/`；原安全包入口不授私有读取权。
+
+1. 连续性收益：下一唯一W的完整接线和可外部注入8材料须逐项兑现本人已冻结的YAML→typed精度、原目标事务、六字段/五版本、完整14字段和29表保全契约。本人刚把原r2与原consumer接续限度核清，可直接审W已提交的File/HTTP/acceptView与材料断言；此时换任会重复同一provider-consumer和材料契约对照。这项收益只到首完整集成，不以持有私有seal无限续任。
+2. 上下文仍可靠：本次原对象/权限/54来源和当前完整Task相符；本人清楚r1失败、r2源据修正后的真实最小通过、补充摘要失败及恢复内部SQL未实测四者的区别，没有把后者变成产品修复。首接口/最小Compiler与必要focused-build只证明各自层次，正常File Cancel、同DB新Controller-browser、Basic四文本/Save、nullable五consumer、五版本/完整14用户链仍未验。可可靠承担这一个完整提交审查与集成区间，不按历史旧前提派工。
+3. 明确失效点：只至唯一W完整15代码/8材料与必要检查已提交、PM亲审原branch集成及8文档/三catalog一致的首checkpoint；或首具体真实反证/依赖且独立动作穷尽。任何owner/单写/权限/暂停冲突、业务删除/关键行为、typed/provider新反证、PM原input/expected改动或再最小调用、材料路径/证明明显增长、normal/私料/额外资源或上下文不可靠，立即保原件停受影响动作并交SUP，不自行延长或第二修正normal run。
+
+下一接续点由本任稳定SUP在处理turn独核已提交完整用户链、8材料/精确文档与必要检查及未验边界，实际明确同能力下一有限段或唯一同任务接续。原accepted/2232mask暂停-failed、root detached26f1aa8/localmain e0b/2237ref d149与全部旧新树refs/cache/failure/private seals保持；零helper/SSH/VM/NAS/清理。
+
+### 唯一正式 W 的完整派工合同（创建前冻结）
+
+Worker只归PM14-2246，沿同一#2246能力/本Task交一个完整结果；Worker任务Issue和actual/首turn/assigned冻结提交由PM按原创建结果填实际值，不虚报已创建。唯一实现分支仍`codex/pm14-draft-yaml-import-2246`；Worker分配独立`.worktrees/` detached工作树返回提交，不另建分支/PR。初始选`gpt-6.1-sol/max`：虽然单一格式和现provider充分，完整raw数值/typed边界、原HTTP兼容/Abort-ABA与14字段/五版本/29表材料共同需要领域判断；在DELIVERY获准升档内，不借helper分拆。
+
+W先沿docs/README→USER_REQUIREMENTS→DELIVERY→本Task的唯一Worker route，全文读有效行为/15代码8材料allowlist、原JSON Task完整适用行为与材料、F03合同及点名current/spec/provider/consumer/Reference；Task历史只是已验边界，不跟随进入PM私有local input/expected/DB/key/oracle/raw或旧accepted私料。仅Task指定公开参考源和现Go依赖可用。最高优先理解后直接复用原Import/F03/SaveTx/HTTP/REST/页面和成熟yaml.v3 Node，不重造provider/框架。W不写本Task或其余shared8文档，不改go.mod/go.sum/router/manifest/module或5 nullable consumer源码；材料README交本题来源适配、命令/环境/exit/源码HEAD、真实证明限度及下一normal命令。W自有local只保存其本人事前材料、启动/源码阅读/必要focused-build/cache/交付原件，不读取PM私有根、不normal或最小Compiler另批次。
+
+```json
+{
+  "scope": "负责唯一#2246原Task的一个完整结果，在PM独立分配的detached工作树内，仅实现指定15代码/测试和8公开可执行材料：成熟YAML读取到原typed Draft、原HTTP/ApiClient-REST/File/页面完整接线，以及本人独立ordinary literal/完整事前expected和八参数normal材料；完成必要focused/typecheck/标准production build，保原JSON/目标事务/null-presence/数值/Abort-ABA和全部保全合同。无helper或共享文档写权。",
+  "end_condition": "首完整15代码/8材料、必要focused/typecheck/标准build及源码复用/实际命令原件形成固定提交后，以checkpoint及本段完整任务交付报告交直属PM14-2246，或首具体真实反证/依赖且独立可做已穷尽时保原件交PM；由PM亲审并原branch集成后交SUP决定后续。W到界不normal Controller-browser/公P2master、产品PR-merge、accepted或第二能力，不以交付冒产品终验。",
+  "review_triggers": "用户停令/业务删除或关键行为、owner单写/权限暂停冲突、旧accepted重复或2232mask绕行、typed精度/真实provider反证、本人normal input-expected来源或完整断言错误需修订、额外路径资源/材料证明明显增长、normal/PM私有oracle需求、原create-send对象unknown或上下文不可靠；停受影响动作保存原件沿W到PM报告，按DELIVERY三依据有界接续或唯一同任务交回，不改输入-期望反复跑绿。"
+}
+```
+
+## 上一窄区间（已结束）：r2 源据补项与一次最小批次
 
 SUP指令 `sup4067-pm2246-r2-compiler-once-20261108` 明确结束上一“前置后W/首集成”区间，原r1完整预期比较仍失败、checkpoint4067已由SUP独核。原PM14-2246/Issue2246/Task/branch/assigned不变，稳定parent SUPERVISOR/#1403 actual01a1b88f-d4d0-7233-98a3-41ba92a5342f；本次原native turn `01a1b8c9-7292-7351-b712-cc5be9cd7e95`，handled4069。不重新create/register PM，不把r2成功当旧区间自动恢复。
 
