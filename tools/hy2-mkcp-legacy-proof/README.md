@@ -144,7 +144,10 @@ task's grant or credentials, or treat an old no-writer observation as current.
 The resource contains host/ssh_port/user=root, caller-accessible key_path and
 known_hosts_path with their SHA256 and host_key_algorithm, a grant reference,
 the exact ports object, and custody_manifest_path/custody_manifest_sha256/
-custody_object_count. These are resource facts, independent of the sealed
+custody_object_count. The installed allocation also supplies canonical_before
+(nine protected roots and 21 object entries), canonical_object_count, units_before,
+ssh_before and auth_metadata_with_key after the single permitted temporary key.
+These are resource facts, independent of the sealed
 business input and oracle; keep authentication contents private.
 
 ```sh
@@ -170,10 +173,13 @@ Save-only Y is reopened and fully compiled; saved Y uses current identity,
 while applied X retains its original revision/auth and reports identity change.
 The original Binding/format/whole-ZIP rules remain part of that same chain.
 
-Cleanup retains the canonical installation and all new evidence, stops only
-owned processes, checks the actual identities/ports and downloads this run's
-original evidence. Returning the preexisting canonical state follows the
-fresh custody grant. Unknown remote mutations or a pending Push preserve the
+Reserve compares every granted canonical entry and preserves the original
+objects by rename under the new run root, retaining bytes and inodes. Bootstrap
+uses the unchanged official ZIP. Cleanup stops owned processes, retains this
+run's canonical objects and state, and returns the original objects and units
+against the fresh before snapshot. Only this run's evidence is downloaded;
+original opaque canonical trees remain on the VM. The caller then removes only
+its temporary public-key addition and restores the original auth metadata. Unknown remote mutations or a pending Push preserve the
 original request and Controller; resolve those facts before further control.
 Runner material completion is separate from PM independent review/acceptance.
 

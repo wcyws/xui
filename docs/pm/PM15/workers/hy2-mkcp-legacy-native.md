@@ -1,5 +1,19 @@
 # HY2 mkcp-legacy UDP FinalMask 原生导出与消费｜#2232
 
+## 当前 VM23 真实 normal 区间（2026-11-08）
+
+稳定 SUP 的实际执行指令 `sup4114-pm2232-vm23-real-normal-02` 已交清 VM23 的唯一 PM 单写权、原认证/严格 pin、原九组21个 canonical 对象及 SSH/auth/unit 恢复依据；原未发送01只保原件，不重发。当前 actual 仍为01a1ba89，fresh turn `01a1bb61-2d97-7e10-8259-37b6bfb8da33`、Sol/max never/full、paused0/handoff=null，native cwd 已由 SUP 正常修复为原 assigned。历史 cwd changed 与 failed/cyberPolicy 不删除；本段只用 VM23，不占 VM22/NAS，不新建 PM/W/helper/Reviewer。
+
+本任负责：以已亲验 r3 的有效生产源码、本人事前 v5 完整 native/两14字段 Compile/payload 原件，在全新 `/opt/xui-pm15-2232-normal-01` 通过既有正常 SSH/CLI bootstrap/Agent/systemd接线自构建并执行一次显式 Push，亲核六阶段 succeeded/applied、Node/Agent/Core revision/identity、原 Clients applied Blob/同次ZIP第二原文件官方Core双向、单AES错值/原文件恢复、Save-only Y 的saved/current及历史applied X/当前资格。现场只代入已声明的host/path/token资源事实，不由实际输出造预期。源基线为e40f1ebb；原无变化Go范围/r3不重跑。
+
+原grant及fresh再次确认已全文取得并逐项比较：`/work/xui/.local/supervisor-independent-capability-20261106/sup4110-vm23/resource-grant.json`（49766fb0）与 `sup4114-cwd-resource/resource-confirmation.json`/`vm23-fresh.json`（275bc992）；九组21对象、unit、auth、SSH/listener、boot/machine均相等且全部检查true，原新根不存在。本人执行前另取自己的原before。既有材料reserve仍假设canonical缺失，与本次已安装保管基线不相同；只在已授权两个proof文件适配精确before比较、原对象不改内容/保inode的本场保全和逐项归还，不把旧state删掉或cold/replay未知原请求。密码仅正常SSH调用进程内读取；如正常材料需要key，仅本场单把新私有key，保原authorized_keys后追加本题公钥，结束仅移除本题追加并精确归回。旧根、原DB/key/预期不展开。
+
+结束条件为本次真实normal结果、PM独立审查和保全/归还checkpoint，或具体必需依赖且独立工作穷尽；向SUP交准确source/PR、真实exit/原失败、已验未验与W4112生命周期剩余，由SUP落实最终review/收口或最短纠偏下一有限段。未完整验证不merge/accept/PMdelivered。续任具体收益是同一PM的独立v5与刚走通同生产/r3原文件链直接接上缺失Push/applied，交接会拆断独立作者和封存理解；当前实际绑定/版本、私料边界、W唯一控制权及已验未验均对齐。此依据仅到本次现场结果和归还审查checkpoint；机器/owner/保护对象反证、unknown mutation、新平台拒绝、材料/资源明显增长或上下文不可靠提前失效，只停受影响动作并保原错误，不换词/另建重试。
+
+本人13:48:40Z用原密码正常SSH/严格pin重新亲核，九组21对象/SSH/auth/unit/机器/端口/原根均与grant一致，独立before封存；原manifest有9个保护根，21是递归对象数，两者如实分开。单把本场key已追加，原auth完整备份/inode2274与原hashc0bf104c保留。新access辅助脚本首个远端Python字符串SyntaxError发生在执行前、无auth写入；原命令/error/source保留，raw literal/新日志标签修正后仅追加该原key。静态control提取器首漏remoteRoot token的本机AssertionError同样无VM操作，已按实际声明路径补齐。当前一个normal尚未执行。精确保全/归还适配及原官方ZIP复用仅原normal-native.mjs，当前resource/hash/before和静态语法来源在本人vm23-control-syntax.json；原v5 input/expected与生产Go字节未改。
+
+下方用户接续及原creator区间为已执行历史；现场资源缺失已由本指令解除，其余原产品与保全要求保持。
+
 ## 用户明确授权的当前接续（2026-11-08）
 
 用户最新明确“持续推进，完成2232这个节点；如果依然被网络安全拦截，搞清楚能不能不碰这个雷区来完成，不要一根筋”，直接授权接续完整原目标；此前首 checkpoint/r2 的结束限制属于已结束区间，下面原 creator 三字段及全部旧记录保持原值。继续复用原 Role/Issue/Task/分支/assigned，当前 turn 为 `01a1bb07-a8eb-7f70-8caa-814756256016`，actual/权限不变、paused0，native cwd=/work/xui而所有产品命令显式 assigned。唯一正式 W15-2232 已沿 PM 原创建权真实同任务接续并完整 delivered，旧4107在真实绑定后handled；原交接不是由handle解除。当前 W actual01a1bb3c、返回1b86391f→PM集成9c5a347f，4112/4113已按独立审实现/自然终态处理，尚未accept。零 helper/Reviewer，真实现场仍待fresh单写grant。

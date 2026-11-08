@@ -99,13 +99,17 @@ export async function remoteNative(root,input,providerPath,deps) {
  const options=['-F','/dev/null','-i',provider.key_path,'-o','BatchMode=yes','-o','IdentitiesOnly=yes','-o','GlobalKnownHostsFile=/dev/null','-o','ConnectTimeout=15','-o','StrictHostKeyChecking=yes','-o','UpdateHostKeys=no','-o','HostKeyAlgorithms='+provider.host_key_algorithm,'-o','UserKnownHostsFile='+provider.known_hosts_path];
  const fingerprint=spawnSync('ssh-keygen',['-lf',provider.known_hosts_path,'-E','sha256'],{encoding:'utf8'});assert.equal(fingerprint.status,0);const hostKeyFingerprint=fingerprint.stdout.split(/\s+/)[1];
  let reserved=false,unknownControl=false,baseline;
- const controlSource=String.raw`import datetime,hashlib,http.server,json,os,pathlib,shutil,signal,socket,subprocess,sys,tarfile,time,zipfile
+ const controlSource=String.raw`import datetime,hashlib,http.server,json,os,pathlib,shutil,signal,socket,stat,subprocess,sys,tarfile,time
 os.umask(0o077)
 root=pathlib.Path(${stringify(remoteRoot)})
 bootid=${stringify(provider.boot_id)}
 custody=pathlib.Path(${stringify(provider.custody_manifest_path)})
 custody_hash=${stringify(provider.custody_manifest_sha256)}
 machineid=${stringify(provider.machine_id)}
+expected_canonical=${stringify(provider.canonical_before)}
+expected_units=${stringify(provider.units_before)}
+expected_ssh=${stringify(provider.ssh_before)}
+expected_auth=${stringify(provider.auth_metadata_with_key)}
 ports=${stringify(input.ports)}
 nodeid=${stringify(input.node_id)}
 corehash='64d46afb80adea1bf97a0d467e83f4a9ac1ebd0995891e84bca3f1a1d1affb1d'
@@ -120,10 +124,24 @@ def run(args,check=True,stdin=None):
  return v
 def meta(path):
  p=pathlib.Path(path);s=p.stat();return {'sha256':hashlib.sha256(p.read_bytes()).hexdigest(),'mode':s.st_mode&0o7777,'uid':s.st_uid,'gid':s.st_gid,'bytes':s.st_size}
+def tree(path):
+ p=pathlib.Path(path)
+ if not os.path.lexists(p):return {}
+ paths=[p]+(sorted(p.rglob('*')) if p.is_dir() and not p.is_symlink() else [])
+ values={}
+ for q in paths:
+  st=q.lstat();v={'mode':st.st_mode&0o7777,'uid':st.st_uid,'gid':st.st_gid,'mtime_ns':st.st_mtime_ns,'ino':st.st_ino,'dev':st.st_dev}
+  if stat.S_ISLNK(st.st_mode):v.update(kind='link',target=os.readlink(q))
+  elif stat.S_ISDIR(st.st_mode):v.update(kind='dir')
+  elif stat.S_ISREG(st.st_mode):v.update(kind='file',bytes=st.st_size,sha256=hashlib.sha256(q.read_bytes()).hexdigest())
+  else:raise RuntimeError('unexpected canonical object kind')
+  values['.' if q==p else str(q.relative_to(p))]=v
+ return values
+def canonical():return {p:tree(p) for p in expected_canonical}
 def proc(pid):
  p=pathlib.Path('/proc')/str(pid);raw=(p/'stat').read_text().rsplit(') ',1)[1].split();return {'pid':pid,'state':raw[0],'starttime':raw[19],'exe':os.readlink(p/'exe'),'argv':(p/'cmdline').read_bytes().decode().split('\0')[:-1]}
 def service(name):
- r=run(['systemctl','show',name,'-p','LoadState','-p','ActiveState','-p','MainPID'],False);return dict(v.split('=',1) for v in r['stdout'].splitlines() if '=' in v)
+ r=run(['systemctl','show',name,'-p','LoadState','-p','ActiveState','-p','MainPID','-p','UnitFileState'],False);return dict(v.split('=',1) for v in r['stdout'].splitlines() if '=' in v)
 def identity():
  assert pathlib.Path('/etc/machine-id').read_text().strip()==machineid
  assert pathlib.Path('/proc/sys/kernel/random/boot_id').read_text().strip()==bootid
@@ -150,17 +168,28 @@ def loaded(label):
 mode=sys.argv[1]
 if mode=='reserve':
  protected=identity()
- assert len(protected)==${stringify(provider.custody_object_count)}
- assert all(not os.path.lexists(p) for p in [*protected,root,'/run/xui/agent.sock'])
+ assert len(protected)==${stringify(provider.custody_object_count)} and set(protected)==set(expected_canonical)
+ assert not os.path.lexists(root) and not os.path.lexists('/run/xui/agent.sock')
  before=inventory()
+ before.update(canonical=canonical(),ssh=service('ssh.service'),auth_metadata={k:v for k,v in meta('/root/.ssh/authorized_keys').items() if k!='bytes'})
  clear_ports(before)
- assert all(v=={'MainPID':'0','LoadState':'not-found','ActiveState':'inactive'} for v in before['services'].values())
+ assert before['canonical']==expected_canonical and sum(len(v) for v in before['canonical'].values())==${stringify(provider.canonical_object_count)}
+ assert before['services']==expected_units and before['ssh']==expected_ssh and before['auth_metadata']==expected_auth
  root.mkdir(mode=0o700)
  save('before.json',before)
+ preserved=root/'canonical-before';preserved.mkdir(mode=0o700)
+ for path in protected:
+  destination=preserved/path.lstrip('/');destination.parent.mkdir(parents=True,exist_ok=True)
+  os.rename(path,destination)
+ original={path:tree(preserved/path.lstrip('/')) for path in protected}
+ assert original==expected_canonical
+ save('canonical-before-manifest.json',{'at':now(),'objects':original,'preserved_path':str(preserved),'content_and_inodes_unchanged':True})
+ run(['systemctl','daemon-reload'])
+ assert all(not os.path.lexists(p) for p in protected)
  print(json.dumps(before))
 elif mode=='bootstrap':
  assert (root/'before.json').exists() and meta(root/'xray')['sha256']==corehash
- with zipfile.ZipFile(root/'official-core.zip','w',compression=zipfile.ZIP_DEFLATED) as z:z.write(root/'xray','xray')
+ assert meta(root/'official-core.zip')['sha256']=='8195d909f1109b8f3d99eefe401a3c451d7bf4af71f24d3815420f77e5dd2a40'
  api=ports['api'];cfg={'api':{'tag':'api','services':['HandlerService','StatsService']},'stats':{},'policy':{'system':{'statsInboundUplink':True,'statsInboundDownlink':True,'statsOutboundUplink':True,'statsOutboundDownlink':True}},'inbounds':[{'tag':'api','listen':'127.0.0.1','port':api,'protocol':'dokodemo-door','settings':{'address':'127.0.0.1'}}],'outbounds':[{'protocol':'freedom'}],'routing':{'rules':[{'type':'field','inboundTag':['api'],'outboundTag':'api'}]}}
  identity()
  supplied={'node_id':nodeid,'node_release':'0.0.0-dev','core':{'type':'xray','version':'26.7.28','api_address':'127.0.0.1:'+str(api)},'agent_binary':str(root/'xnode-agent'),'agent_sha256':meta(root/'xnode-agent')['sha256'],'cli_sha256':meta(root/'xnode')['sha256'],'core_archive':str(root/'official-core.zip'),'core_archive_sha256':meta(root/'official-core.zip')['sha256'],'core_config':cfg,'task_id':'mkcp-legacy-initial-'+nodeid,'plan_id':'mkcp-legacy-initial-'+nodeid};save('bootstrap-input.json',supplied)
@@ -240,12 +269,28 @@ elif mode=='cleanup':
   journal=run(['journalctl','--no-pager','-o','short-iso-precise','--since','@'+str(int(since.timestamp())),'-u',unit],False)
   (root/(unit+'.journal')).write_text(journal['stdout'])
  v={'at':now(),'after':after,'stop_results':stopped,'unit_exits':exits,'consumer_exits':consumer_exits,'canonical_files_and_state_preserved':True,'no_remote_control_request_inflight':True}
+ # Preserve this run's own state before returning the original opaque objects.
+ for name,path in [('node-state.db','/var/lib/xui/state.db'),('agent-config.json','/etc/xui/agent/config.json'),('active-core.json','/etc/xui/core/config.json')]:
+  if pathlib.Path(path).exists():shutil.copy2(path,root/name)
+ current=canonical();save('canonical-after-manifest.json',{'at':now(),'objects':current})
+ preserved=root/'canonical-before'
+ assert {path:tree(preserved/path.lstrip('/')) for path in expected_canonical}==expected_canonical
+ retained=root/'canonical-after';retained.mkdir(mode=0o700)
+ for path in expected_canonical:
+  destination=retained/path.lstrip('/');destination.parent.mkdir(parents=True,exist_ok=True)
+  if os.path.lexists(path):os.rename(path,destination)
+  original=preserved/path.lstrip('/');assert os.path.lexists(original) and not os.path.lexists(path)
+  os.rename(original,path)
+ run(['systemctl','daemon-reload'])
+ restored=inventory();restored.update(canonical=canonical(),ssh=service('ssh.service'))
+ clear_ports(restored)
+ assert restored['canonical']==expected_canonical and restored['services']==expected_units and restored['ssh']==expected_ssh
+ restoration={'at':now(),'canonical_exact':True,'content_mode_owner_mtime_inode_exact':True,'original_state_not_deleted_or_replayed':True,'units_exact':True,'ssh_exact':True,'own_after_preserved':str(retained),'restored':restored}
+ save('canonical-restoration.json',restoration);v['restoration']=restoration
  save('final-control.json',v)
  with tarfile.open(root/'evidence.tar','w') as archive:
   for p in root.iterdir():
-   if p.name not in ['evidence.tar','xnode','xnode-agent','xray','official-core.zip']:archive.add(p,arcname=p.name)
-  for name,path in [('node-state.db','/var/lib/xui/state.db'),('agent-config.json','/etc/xui/agent/config.json'),('active-core.json','/etc/xui/core/config.json')]:
-   if pathlib.Path(path).exists():archive.add(path,arcname=name)
+   if p.name not in ['evidence.tar','xnode','xnode-agent','xray','official-core.zip','canonical-before','canonical-after']:archive.add(p,arcname=p.name)
  print(json.dumps(v))
 else:raise RuntimeError('unknown control mode')`;
  async function shell(program,args,label,stdin) {
@@ -260,7 +305,7 @@ else:raise RuntimeError('unknown control mode')`;
  async function setup() {
   await writeFile(resolve(root,'native-control.py'),controlSource,{mode:0o600});
   const before=parse(await shell('ssh',['-p',String(provider.ssh_port),...options,target,'python3 -c '+quote(controlSource)+' reserve'],'remote-before'));reserved=true;assert.equal(before.machine_id,provider.machine_id);
-  await upload(['xnode','xnode-agent','xray','upload.bin','expected-download.bin'].map(n=>resolve(root,n)),remoteRoot+'/','upload-build');
+  await upload(['xnode','xnode-agent','xray','official-core.zip','upload.bin','expected-download.bin'].map(n=>resolve(root,n)),remoteRoot+'/','upload-build');
   await upload([resolve(root,'native-control.py')],remoteRoot+'/control.py','upload-control');
   await ssh('mkdir -p -m 700 '+quote(remoteRoot+'/node/var/lib/xui')+' '+quote(remoteRoot+'/consumer'),'prepare-evidence-paths');
   await upload(['proof-server.crt','proof-server.key'].map(n=>resolve(root,'node/var/lib/xui',n)),remoteRoot+'/node/var/lib/xui/','upload-certificates');
