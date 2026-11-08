@@ -15,7 +15,7 @@ func ExportXrayClientJSON(endpoints []PreparedEndpoint, localSOCKSPort int) (Exp
 	if len(endpoints) == 1 && endpoints[0].Row.Protocol == "hysteria" {
 		e := endpoints[0]
 		mask := object(object(e.Final["streamSettings"])["finalmask"])
-		if udp := array(mask["udp"]); len(udp) > 1 {
+		if udp := array(mask["udp"]); len(udp) > 1 || len(udp) == 1 && text(object(udp[0])["type"]) == "mkcp-legacy" {
 			return exportHysteria2MaskChain(e, localSOCKSPort, mask, udp)
 		}
 	}

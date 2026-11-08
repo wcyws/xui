@@ -202,7 +202,7 @@ PM00使用同一已迁移DB/transactor及真实Draft/Client repositories，经Se
 
 静态导出在同一个生成/读侧接入Clients persisted Binding IDs与显式advertised/TLS：C02-F55→C24-F09一次C24-F01准备；raw原F04，base64经F05调用F04一次包装完整UTF8/LF列表；xray_json经F06消费同次prepared及显式local_socks_port，原标准VLESS/HY2仍调用F04一次投影URI，GECKO/Sudoku从同次private PreparedEndpoint的final/member与原TLS参数直接构建单loopback SOCKS/唯一proxy完整配置，成功uri可null并保source/身份/Binding/B/A/runtime限制；raw/Base64标准URI不支持GECKO/Sudoku保持；Sudoku十字段/alias/null/uint32原值和固定Core实际校验见[#2211](../pm/PM15/workers/hy2-sudoku-native.md)。F08只投影同结果给预览/原Blob。F06不再F01/DB/SSH/Compile、不导入任意用户URI，Web不重建JSON，无第二身份来源、DNS/routing/direct/block/模板。
 
-HY2 多 UDP native 在同一 F06 消费原 PreparedEndpoint，复用原 TLS/h3、三类叶检查及 encoder。完整数组按原序送入原 artifact，Sudoku 非末位指向实际数组项。正常 Clients 及既有探测执行器继续消费同次文件，raw/Base64、整 ZIP-null、来源和资格沿原合同。[有序组合 #2228](../pm/PM15/workers/hy2-udp-mask-chain-native.md)
+HY2 有序 UDP native 在同一 F06 消费原 PreparedEndpoint，复用原 TLS/h3、叶检查及 encoder。单项 mkcp-legacy 也分派到原数组 builder；新增薄 header/value 校验，DNS 资格直接适配固定 Core 的字节构造及 256-byte slice 边界。完整数组保原序、重复、presence/null 和原值，Sudoku 非末位指向实际数组项。正常 Clients 及既有探测执行器继续消费同次文件，raw/Base64、整 ZIP-null、来源和资格沿原合同；文件资格与实际运行分开取证。[有序组合 #2228](../pm/PM15/workers/hy2-udp-mask-chain-native.md) · [mkcp-legacy #2232](../pm/PM15/workers/hy2-mkcp-legacy-native.md)
 
 HY2 单 UDP header-custom 复用同次 PreparedEndpoint 和 UDP 叶规则。client/server 单数组及七 UDPItem 字段保原值和精确 uint64，client capture 长度可供 server 匹配使用，实际选中递归 metadata 精准拒绝。[单项 #2226](../pm/PM15/workers/hy2-udp-header-custom-native.md)
 

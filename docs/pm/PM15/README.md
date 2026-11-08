@@ -2,6 +2,8 @@
 
 ## 当前能力
 
+[#2232 HY2 mkcp-legacy UDP FinalMask](workers/hy2-mkcp-legacy-native.md)已经接入原同次Clients native JSON/ZIP，保完整原数组/值、来源、历史身份和当前资格。真实SQLite/HTTP及PM自有封存的一次VM23完整Save/重开/两14字段Compile/唯一Push六阶段applied/官方Core原Blob与ZIP第二文件双向/AES负控恢复/Y-历史X链已独验，PM最终产品审查合格；原失败/封存、固定及对比Reference按版保留。PM负责最终产品review、原PR合并与唯一W验收，SUP核完整PM交付并接受PM，实际产品/Role生命周期见[原Issue](https://github.com/wcyws/xui/issues/2232)和消息箱；VM23已由SUP接回，writer=null。完整合同、原件及证据取原Task。[计划与领域边界](PLAN.md)
+
 VLESS 有序 TCP mask 已接通正常 FinalMask Save、显式 Push 与 Clients 原 Blob/ZIP。原 native `xray_json` 保同次 PreparedEndpoint 内 Sudoku/header-custom 的完整顺序、重复和原值，来源、历史认证与当前资格沿原合同。固定 Core 的 RAW/TLS 有效阶段和 PM 精确头 WS/TLS 整场各有原件。[产品合同与独验证据 #2230](workers/vless-tcp-mask-chain-native.md) · [当前计划](PLAN.md)
 
 ### HY2 有序 UDP mask #2228

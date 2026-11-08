@@ -8,7 +8,7 @@
 
 VLESS 有序 TCP mask 已接入同次 Clients native/Blob/ZIP。Sudoku/header-custom 数组保原序、重复和原值，TCP Sudoku 可在任意位置。Worker RAW/TLS 有效阶段与 PM 独立 Maple/Slate WS/TLS 整场取各自固定 Core 原件，格式资格与实测动态连通范围分开。产品、生命周期和保管取原任务与 Issue。[能力与独验证据 #2230](../pm/PM15/workers/vless-tcp-mask-chain-native.md)
 
-HY2 有序 UDP mask 已接通同次 Clients native/ZIP。Lichen 和 PM 独立 Garnet 在固定 Core 上分别验证正常保存、应用、原文件双向、错序及原文件恢复。格式资格保原顺序、重复和多层 standalone，固定 Sudoku 只在末位。原来源、历史认证、当前资格、raw/Base64 与 ZIP 空包语义沿共享合同。[产品与原件 #2228](../pm/PM15/workers/hy2-udp-mask-chain-native.md)
+HY2有序UDP mask已接通同次Clients native/ZIP，#2228 Lichen/独立Garnet仍只取原已交范围。#2232原九文件mkcp单项/合法组合、公共SQLite/HTTP、来源资格/零写与ZIP bytes已由PM独审集成；唯一W完整delivered/自然completed，F01 observed_allow与Node applied区分保持。PM本次从 `94c4d687` 自构建，在VM23正常SSH/CLI bootstrap/Agent/systemd后显式一次Push，六阶段succeeded/applied及Node/Agent/Core同revision亲核；原applied Blob/同次ZIP第二原文件由固定Core完整双向消费，AES唯一错值失败/原Blob恢复、Save-only Y/历史applied X/当前资格均经事前v5完整独立预期核对。原九组21对象、SSH/auth及两unit逐项归回，本场八远端/三Controller进程退出、端口释放；VM23已由SUP实际亲核接回，writer=null、稳定SUP保管。完整normal独审及PM最终产品审查已合格；PM负责原PR正常合并与唯一W验收，SUP核PM完整交付并接受PM，实际PR/Role收口状态取原Issue和消息箱。r3/r2原证据、测试marker目标规则原因和全部failed/cyberPolicy/封存/树/ref保持。原序/重复/末位Sudoku/原值、历史身份/当前资格、raw/Base64/整ZIP-null不变。[原组合 #2228](../pm/PM15/workers/hy2-udp-mask-chain-native.md) · [#2232 当前结果与接续](../pm/PM15/workers/hy2-mkcp-legacy-native.md)
 
 [#2226 HY2单UDP header-custom](../pm/PM15/workers/hy2-udp-header-custom-native.md)已实现并集成固定候选完整native/Clients原Blob/ZIP，产品/spec/provider独审及不同预封Alder/Rowan完整正常链已通过。保mode/null/顺序/精确uint64、历史auth和当前Binding/B/A/runtime；UDP实际选中metadata精准unsupported，URI-null不放宽raw/Base64或mixed整ZIP-null。五正例原bytes与有限负控恢复的准确范围取Task，standalone不是强制认证。最终产品review/唯一PR/main、Role验收归档与资源保管按本题终包及原Issue实际记录；535 Functions、owner及实际边不变。
 
@@ -25,7 +25,7 @@ HY2 有序 UDP mask 已接通同次 Clients native/ZIP。Lichen 和 PM 独立 Ga
 | 资源 | 当前事实与接续入口 |
 |---|---|
 | VM `10.1.2.22` | 既有最大权限测试VM；#2226只读发现既有Agent/Core服务活动及canonical/UDS，不符合cold材料，未停/删/重装。旧服务具体用途不据此推断，后续使用须fresh核owner/状态；本题改用VM23顺序验证。 |
-| VM `10.1.2.23` | #2230 在 2026-11-06 10:39 UTC 用原认证重新连接，核原九组 21 个 canonical 对象、原 `authorized_keys`、原 SSH/监听和两 unit enabled/inactive/MainPID0。两把本题临时公钥已移除，W 与 PM 的停机对象及运行根各自保全。现由稳定 SUPERVISOR 保管，使用前核 fresh 和唯一 writer。此前 #2228、Lichen/Garnet、Alder/Rowan 的范围和清单各自留存。[#2230 复位与保管](../pm/PM15/workers/vless-tcp-mask-chain-native.md#vm23-恢复与保管交回) · [#2228 原件](../pm/PM15/workers/hy2-udp-mask-chain-native.md#原件和保管) · [#2226 原件](../pm/PM15/workers/hy2-udp-header-custom-native.md) |
+| VM `10.1.2.23` | `sup4114-pm2232-vm23-real-normal-02`交唯一PM15-2232单写，仅新根 `/opt/xui-pm15-2232-normal-01`。source94c的一次真实normal和PM独审完成；本场Core/Agent/marker/四consumer共八独立PID及三本机Controller退出，端口释放。本人14:07:27Z原认证fresh核九组21canonical对象完整hash/mode/owner/mtime/inode、原SSH/auth及两unit enabled/inactive/MainPID0全部归回；后续只读核首次Push重启前后所有PID-starttime均消失。本场state/安装对象和原失败保留，旧#2230及更早根不展开/重跑，VM22/NAS不在本场授权。SUP已于2026-11-08T14:57:23Z用原认证/严格pin再次亲核并实际接回，writer=null、稳定SUP保管，本题不再现场写入；PM负责最终产品review/合并/W验收，SUP核PM交付及接受PM，产品/Role实际生命周期取原Issue/消息箱。[#2232 实际结果与归还](../pm/PM15/workers/hy2-mkcp-legacy-native.md#本次实际结果独立审查与归还-checkpoint) · [#2230 原保管](../pm/PM15/workers/vless-tcp-mask-chain-native.md#vm23-恢复与保管交回) |
 | NAS `10.1.2.3` | 本轮4个自建Node测试容器、2专用镜像和 `test/xui-pm15-2222`、`test/pm04-binding-patch-2218` 已回收，必要证据移存本地；用户4个容器关键状态保持。旧运行曾使用privileged不改写为最小权限证明，不复建；其他旧资料目录未据名称删除。原件 `/work/xui/.local/supervisor-header-custom-native-20261105/nas-cleanup-independent-final.json`。 |
 
 VM23 相关的产品合并、Role 验收和资源交回分别取对应 Issue 与 role-mailbox。[#2230](https://github.com/wcyws/xui/issues/2230) · [#2228](https://github.com/wcyws/xui/issues/2228)
