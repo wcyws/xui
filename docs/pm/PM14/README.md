@@ -5,6 +5,14 @@
 - PM 工作区是持久记录，具体 Agent 会话可以在里程碑间结束并重新创建，不要求长期占用同一上下文。
 - Worker 按可验收结果组织任务，所涉 Function IDs 用于合同与 ownership 定位；任务粒度、跨域授权和反证处理统一见 [DELIVERY](../../core/DELIVERY.md#pm-与-worker-的实际工作方式)。
 
+## 当前唯一能力 #2246：正常 Xray 完整 Draft YAML 导入
+
+新正式PM14-2246直属稳定SUPERVISOR/#1403，tracking #1081，唯一 [Task](workers/draft-yaml-import.md#2246-首完整冻结与真实接口结果)/[Issue #2246](https://github.com/wcyws/xui/issues/2246)。产品当前仍只有JSON导入；本首区间只完整读取/冻结及一次最不确定YAML→原typed Import→自有新SQLite接口，未建Worker/Reviewer、未产品实施或正常Controller/browser/PR/远端。模型/原对象/cwd/seed/首三区间与回执取Task及自有startup证据，不是旧accepted继任。
+
+完整冻结与首三案均已形成：现yaml.v3 Node读取/精确数值→原JSON标签→原F06一次WithTx/GetTx/目标Version+1/F03/SaveTx/读回；目标metadata、full raw/typed/null/presence、原File/lossless/页面保存编辑和14字段Compile合同保持，首完整值/真实调用/SQL差量取Task首结果。接口不等于产品入口已实现。未来15代码（含公共API type出口）、8材料及精确shared/catalog字段只候选，未获当前写权；PM不同normal输入的派前seal/Compiler依据和亲验安排在Task，首段未运行它。
+
+首完整checkpoint到界交直属SUP独核并明确同能力下一有限段或唯一同任务接续，本任不自动展开。原#2243/#2239及所有accepted不唤醒、#2232/mask暂停与全部旧树refs/cache/failure/private seals保全；本题所有通信仅原role-mailbox。来源/成熟实际调用与必要差异取 [本题Reference](REFERENCE_NOTES.md#2246-完整-draft-yaml-读取与原-import)。
+
 ## 已验收能力 #2243：正常 Xray 下载已保存 Draft YAML
 
 本能力在正常Xray下载中央已保存完整Draft YAML；原JSON默认下载/导入、四未保存文本和未提交Basic form保持，下载零持久业务写。实现沿原F05一次完整JSON→标准JSON Token/UseNumber→固定yaml.v3 v3.0.1完整Node（string/key引用、number字面值，同解码Mapping键取最后完整值/保首次位置，Sequence不去重）→原GET bytes/REST原Blob→同组件两按钮；YAML导入、Core客户端配置、Compile/Push不在本题。
@@ -109,7 +117,7 @@
 | DD/Reinstall | `bin456789/reinstall` | 网络、磁盘、引导和重连 |
 | 重装后 Xray 布局 | `XTLS/Xray-install` | 目录和 systemd |
 | Controller SQLite 备份恢复 | `MHSanaei/3x-ui` | 本题固定源码的上传暂存、校验、保原库与失败重开、附件与文件上传 UI；XUI 原在线备份直接调用，必要不足按 REFERENCES 功能映射取其它来源 |
-| 已保存 Draft YAML | `go-yaml/yaml` / Xray / ghodss | 原 F05 JSON 与现 Blob 直接复用；固定 yaml.v3 Node 完整单位/精确数字小适配与原 ghodss反证取本题 Reference，不把 Core 输入转换当导出证明 |
+| 完整 Draft YAML 导出/导入 | `go-yaml/yaml` / Xray / ghodss | 导出原F05 JSON/Node与Blob保持；新导入直接Node读取→现typed JSON/原Import，不用generic float往返。来源、完整成熟单位/必要数字适配与首接口边界取各本题Reference，Core输入转换不能替代Draft或正常产品证明 |
 
 实现细节按 [USER_REQUIREMENTS 的“参考项目与提问顺序”](../../user/USER_REQUIREMENTS.md#参考项目与提问顺序)执行：先实际阅读适用参考源码、模板与调用流程，再结合 XUI 择优；记录 commit、文件及采用/不采用原因。需要本地副本时放到 `reference_projects/<owner>__<repository>/`，不把本地未缓存当作没有参考。
 
@@ -155,7 +163,7 @@ Controller结果的Worker[#2134](https://github.com/wcyws/xui/issues/2134)、产
 
 ## 接口与任务证据
 
-[#2243 已保存 Draft YAML](workers/draft-yaml-export.md)是本题 current/首合同与真实接口入口；#2237 JSON 下载、#2239 JSON 导入的有效行为与原证据分别取上方链接。本题产品实施/正常验收和接续只按原 #2243/直属 SUP 明确区间。
+[#2246 完整 Draft YAML 导入](workers/draft-yaml-import.md)是当前唯一能力的冻结/首真实接口入口。#2243 YAML下载、#2237 JSON下载、#2239 JSON导入的有效合同与原证据取上方原链接；新能力产品实施/正常验收和接续仅按#2246/直属SUP明确有限区间。
 
 远端新增交付记录按 [固定提交的本领域证据目录](https://github.com/wcyws/xui/tree/9d1e38cf58e9fd40337b530a104032c1f7230cef/docs/pm/PM14/workers) 定向查阅。该目录保留实现与PR来源；其中旧Session、模型、派遣步骤和Slot目标不构成current执行指令，恢复只遵循上方现行合同和PM路由。
 
