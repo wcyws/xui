@@ -1,10 +1,12 @@
 # Draft YAML import：公开正常材料（W14-2247）
 
-这八个文件给未来获授权的正常检查使用。生产入口仍是原 Xray 页、原 File 确认、`POST /api/v1/nodes/{id}/draft/import`、原 Import/F03/SaveTx 和同库回读；默认 JSON，明确选择 YAML 才发 `application/yaml`。本 W 区间完成接线、材料静态审、focused/typecheck/标准 production build；**未执行 setup、normal Controller/browser 或新的最小 Compiler 批次**。W 交付与 PM 验收分开。
+这八个文件给未来获授权的正常检查使用。生产入口仍是原 Xray 页、原 File 确认、`POST /api/v1/nodes/{id}/draft/import`、原 Import/F03/SaveTx 和同库回读；默认 JSON，明确选择 YAML 才发 `application/yaml`。首接线区间完成材料静态审、focused/typecheck/标准 production build，当时未执行 setup 或 normal。后来获授权的一次公开 normal 额度已用 1/1，原结果和失败原件保留。本次 SUP4123 仅修订 runner 与本 README、执行静态检查；W 材料交付与 PM 验收分开。
 
 ## 来源与必要适配
 
 读取依据为冻结 Task `draft-yaml-import.md`（版本 `d6093060a2ce8be673e0565cae5c6d2c0cbf854d`）、原 JSON import Task/公开 README/setup/run、F03 合同、PRODUCT/ARCH/Catalog/API 的完整适用单位。产品基线为 `26f1aa8b0eb8ad399a123936170bd86a2310c1ad`。没有读 PM 的私有 fixture/oracle、旧 accepted 私料或 PM local reader 候选。
+
+本次两材料修订依据为原 PM 指令 `pm2246-w2247-material-revision-sup4123-01` 及公开合同 commit `81d32d538355f59b19ef247490db35f786efa9ae` 的 YAML/JSON import Task。产品、setup 和五个公开输入/期望文件保持原样。
 
 | 当前源码/公开材料 | 实际复用或适配 |
 | --- | --- |
@@ -14,7 +16,7 @@
 | `api/{types,index,ApiClient,restApiClient,unavailableApiClient,mockApiClient}` | 原前三参数后加可选 format；原 File/node/signal 直传，YAML 仅改此请求 header。原 lossless 六字段校验及目标校验保持，其它请求仍 JSON。 |
 | `DraftImport.tsx`、`XrayPage.tsx` | 明确格式选择，默认 JSON；切格式只清 File/confirmation。继续原 begin/finish/active/Abort、单调 Node/API remount key、acceptView/四文本/saved/formsEditKey；保 node_clients、失败 local 和迟到/ABA/忙锁。 |
 | 两 Copy、RelayPanel、HostnameBindingEditor、TemplatesWorkspace 及 Clients BindingEditor 的完整适用源码 | 五 nullable 消费者已支持空选择，全部只读复用。无 null→[] 赋回、自动 PATCH、Copy/关联/部署。 |
-| `draft-json-import-materials/setup.go` | 原真实 OpenDB/migrations/SecretCodec/repos、固定 fixture metadata、全 schema/columns/rows/BLOB snapshot；仅注释标明本题。只构建，不执行。 |
+| `draft-json-import-materials/setup.go` | 原真实 OpenDB/migrations/SecretCodec/repos、固定 fixture metadata、全 schema/columns/rows/BLOB snapshot；仅注释标明本题。首接线段只构建，本次修订未执行。 |
 | `draft-json-import-materials/run.mjs` | 复用正常 embedded SPA/Chrome、原网络隔离、原 File/native-fetch 观察、重开/Basic/Save/Compile/消费者。必要适配为 YAML 选择/文件名、数字适用判断不用 JSON parse YAML、完整预写 14 字段比较和全六字段/零写核对。 |
 
 指定 Reference 仅为 `/work/xui/.local/supervisor-independent-capability-20261106/sup4060-successor-native/reference/` 的 comparison、fresh loader、ghodss YAML 及两个 source metadata。Xray `1c8bf4067b881e5f21442882013d0617e4d5dc6d` 的 loader SHA256 为 `a7fb75832f37012a73b5d32107a6794eec99ac5c4be1a50be11ba3871e1bc394`；comparison 证明固定版的 DecodeYAMLConfig/LoadYAMLConfig 单元未变。ghodss `d8423dcdf3440d0a5baffc6f90a11e4128545620` 的 yaml.go SHA256 为 `cbb466a0ddb307f4baa34ca4d9d880a623d8104fe23cb23984f3b7d591c716c9`。复用其 YAML→JSON→原 typed 标签/方法的桥接原则，不复用泛型 YAML float 中转。yaml.v3 为现有依赖，Apache-2.0/MIT libyaml 许可；没有新增依赖、tags、router、module 或 manifest。
@@ -25,7 +27,9 @@
 
 `primary.yaml` 是独立完整源 Draft，`nullable.yaml` 是另一源 Draft（两个列表 null、RawPatch true/null）。原 metadata 被解码但只 Document 参与目标替换。`edits.json` 提供四个非法 local 文本、指定现有 inbound/tag 和四份完整 restored texts；Basic Submit 必须先产生完整 edited 四组，再原 Save，不能用文本覆盖掩盖丢字段。
 
-`expected.json` 保持原完整形状：documents 的六 stage、versions 的五个明确 int64、完整 metadata/UpdatedAt 规则、cancel 三零、完整 preserve 描述/29 表名、numeric_tokens 字符串数组。`compile.full_responses.edited/restored` 各有完整十四字段和值，含完整 config 与 json、全部身份/Binding/outbound/warnings/validation/trace。两个 Freedom 各完整 20 个 Sockopt 成员；已存在 HappyEyeballs 的 interleave/maxConcurrentTry 在 Compile 投影中明确为原默认 1/4，持久源仍为原零值。无成员 service/relay 的原约束数组仍保留，完整响应期望按现源明确 null，不把它们改成数组。可选 nullable-before-restore 错误码保留并报告未执行，runner 不新增该 Compile。
+`expected.json` 保持原完整形状：documents 的六 stage、versions 的五个明确 int64、完整 metadata/UpdatedAt 规则、cancel 三零、完整 preserve 描述与本 W 样例的 29 表名、numeric_tokens 字符串数组。调用者的 `preserve.tables` 是 string[] 保全清单，每项必须实际存在；清单可为全库表名的子集。实际表数仍固定核为 29，全部实际表的 schema/columns/rows/BLOB、other 完整六字段及全部独立状态仍保全，不按清单缩小比较范围。
+
+`compile.full_responses` 两阶段可用 `edited/restored`，也可用外部完整键 `after_explicit_edit_save/after_restore_save`；短键优先，两读取处共用直接引用原完整对象的映射视图。每阶段仍有完整十四字段和值，含完整 config 与 json、全部身份/Binding/outbound/warnings/validation/trace。两个 Freedom 各完整 20 个 Sockopt 成员；已存在 HappyEyeballs 的 interleave/maxConcurrentTry 在 Compile 投影中明确为原默认 1/4，持久源仍为原零值。无成员 service/relay 的原约束数组仍保留，完整响应期望按现源明确 null，不把它们改成数组。可选 nullable-before-restore 错误码保留并报告未执行，runner 不新增该 Compile。
 
 JSON 对象按完整 key/value 无序比较；数组顺序和数字词元精确比较。yaml.v3 成熟 mapping 经 json.Marshal 可以重排 RawMessage 对象成员，不能因此用 JS Number、丢字段或修改期望。source metadata 数字不要求出现在目标 metadata；数字适用判断来自原 input/typed expected，YAML 原文件只按 bytes/hash 验证。
 
@@ -41,7 +45,7 @@ JSON 对象按完整 key/value 无序比较；数组顺序和数字词元精确�
 
 fixture credential 接受原 password/private_key，使用原 codec，不限制为无效 key。公开密码仅为普通本地 fixture；namespace 无 SSH listener。Node/Client/Binding writer 时间取原 provider 实际值再完整保全，未用猜测值代替。A 是同测试 DB 内原 traffic_counters 的 node/client 两个非零 fixture；B usage/watermark/immutable history 与 revision/applied 也是显式 fixture。b_marker.version 原样保留但现表没有该列，setup 明确报告 unconsumed；不造传播规则、真 Node 流量或真实 applied。
 
-## 构建和 focused 检查
+## 原首接线段构建和 focused 检查
 
 从 assigned 根运行，capi 的 HOME/CODEX_HOME 不改。使用现 Go1.27.1、Node、原 package-lock 和标准构建。W 实际调用的 argv、source HEAD/逐文件 hash、所需 env、exit、原 stdout/stderr 在 `.local/draft-yaml-import/checks/<name>/{command.json,result.json,stdout.txt,stderr.txt}`。这些是开发证据，不是正常用户证明。
 
@@ -64,7 +68,7 @@ node --check docs/pm/PM14/workers/draft-yaml-import-materials/run.mjs
 
 Go 本地 file proxy 的 downloading 日志仅取现公开缓存。标准 build 自带 npm ci、tsc/vite、SPA staging 和 controller binary 构建；生成的 ignored artifacts 是本 assigned 的 node_modules/web dist/SPA dist/web controller binary 与 W 自有 cache/setup binary，原件保持。
 
-当前必要检查全部 exit0：
+原首接线段必要检查全部 exit0：
 
 | 检查原件目录 | 实际结果 |
 | --- | --- |
@@ -77,6 +81,13 @@ Go 本地 file proxy 的 downloading 日志仅取现公开缓存。标准 build 
 | runner-syntax-r2 | 最终 runner 仅 node --check 通过，未执行 top-level normal。 |
 
 Go 首 focused r1 的新增同库测试在原 DraftView 第二身份读失败：该测试只建 Draft 行，漏了身份 provider 要求的已保存 Node。按现 GetService/ListBindingsByNode 和原 JSON 测试的真实 repo fixture 补 credential/Node，保首失败输出，r2 通过；未改 production provider 或本人 normal seal。并行 Vite focused 的首次 component 运行记录了共用 websocket port 提示，单独 component-r2 通过；原 React Router future-flag 提示保在 stderr，不以其代替正常证明。
+
+本次两材料修订仅从原 assigned detached `5f3dfb02094f2fda7117f8770a57cdd2925e2943` 执行以下静态检查，capi/HOME/CODEX_HOME 沿原环境；argv/exit/stdout/stderr 和 diff 保在本人 `.local/draft-yaml-import/material-revision-sup4123-01/`。原 focused/typecheck/build 不重复。
+
+```sh
+node --check docs/pm/PM14/workers/draft-yaml-import-materials/run.mjs
+git -c gc.auto=0 -c maintenance.auto=false diff --check
+```
 
 ## 未来获授权的 normal 命令与顺序
 
@@ -107,8 +118,10 @@ sudo -n --preserve-env=HOME,CODEX_HOME unshare --net -- \
 
 任何 setup mode 前核新的 network namespace、capi/HOME、仅 up lo/loopback 地址、无外向 route/gateway/TCP listener。HTTP/CDP 默认从 18080–18084 选不同端口且避开两个 fixture SSHPort；可选 `--port` 仍受原条件约束。每个 Controller/Chrome PID 核同 namespace/capi UID；DB 与随机持久 key 只在新 root，重开使用同 DB/key 和新 PID/profile。正常 resolver/codec/polling 不改，不加停用开关、替身、seam、SSH 服务或假响应。
 
-正常固定顺序为：已保存 Node/四非法 local→明确 YAML File/Cancel 三零与全 DB-local→确认完整六字段返回/四文本→同 DB/key 新 PID/profile 回读→原 Basic Submit 四完整 local/原 Save→完整十四字段 Compile→nullable YAML Save/GET/null 文本及五消费者只读→原文本显式恢复数组/Save/第二次完整十四字段 Compile。五次 Version 为 initial、primary+1、edit+2、nullable+3、restore+4。每阶段保六字段、metadata、other/身份/Binding/A/B/history/applied，以及全 schema/29 表所有 columns/rows/BLOB；Compile 和 nullable 消费者另核全库零写。
+正常固定顺序为：已保存 Node/四非法 local→明确 YAML File/Cancel 三零与全 DB-local→确认完整六字段返回/四文本→同 DB/key 新 PID/profile 回读→原 Basic Submit 四完整 local/原 Save→完整十四字段 Compile→nullable YAML Save/GET/null 文本及五消费者和 Clients saved Binding 只读→原文本显式恢复数组/Save/第二次完整十四字段 Compile。五次 Version 为 initial、primary+1、edit+2、nullable+3、restore+4。每阶段保六字段、metadata、other/身份/Binding/A/B/history/applied，以及全 schema/29 表所有 columns/rows/BLOB；Compile 和 nullable 消费者（含 Clients 访问）另核全库零写。
+
+Clients 访问放在 Certificates 读取后、原 Templates 导航前：`/clients`→`Exact Client ID`（`expected.compile.selected_client_id`）→`Read identity`→`Saved Node`（`input.target.ID`）。原 Binding 从 `input.bindings` 的同 NodeID/ClientID 选择。等待 BindingEditor 挂载的自动 DraftView GET 完成，核完整 nullable Draft/inbounds=null、原 Binding.InboundIDs、每个 Unavailable checkbox 仍 checked、missing 说明和 disabled Save Binding；不额外 Reload 或移除/Save/PATCH/Unassign 引用。原 nullableSaved→nullable 全库零写和非 GET guard 覆盖此访问，Templates 截图及五消费者保持。
 
 root 保原五文件 bytes（YAML 使用正确文件名）、来源/binary/setup hash、argv/env、network/PID/exit、实际 HTTP/两完整 Compile body、全 DB snapshots、四文本核对、cancel/numeric/未消费字段和 Controller/Chrome 日志。被动 native-fetch 观察沿原代码调用同一 fetch/原 args/原 Promise，仅读 File 和实际 response.clone 记录原 bytes/header；Inspector 缓存读取失败另记，不能制造成功。首失败保 root、输入/期望、实际 body/错误/snapshot/截图及退出清理记录；不解封换输入、修 expected 或重复跑绿。
 
-正常链、重开、本人样本的真实 Compiler 前提和完整 expected 反证仍未运行；当前只给完整可执行材料及 focused/build 证据。Conditional Templates required/default/__none__/切换失效由真实 component focused 另证。任何这些检查均不证明 Node/Core/Agent 应用、真实网络/证书文件/流量，也不冒 PM accepted、PR/merge 或下一能力。
+本次修改后的正常链未执行，原一次公开 normal 的结果、日志和全部失败原件保持，额度仍为 1/1。本次交付仅含两材料及静态检查。Conditional Templates required/default/__none__/切换失效沿用原真实 component focused 证据，saved-template 条件的正常 UI 仍未观察；不新增 fixture 或 normal。可选 nullable Compile、DOM、SQL-WAL 及真实 Node/Core/Agent/SSH/流量不新增必跑要求，也不冒 PM accepted、PR/merge 或下一能力。
