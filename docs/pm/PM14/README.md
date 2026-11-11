@@ -15,7 +15,9 @@
 
 Conditional Templates required/default/__none__/条件切换按原JSON119/122/243及未变真实workspace focused83–90已经足够；正常saved-template条件UI仍未观察，本段不新fixture/normal或扩旧矩阵。PM不同输入完整normal仍必需且未执行，原r2最小批次不代原主链。稳定SUP下一先决定精确run.mjs/必要README材料写权，原PM再合并具体指令给原W；PM亲核材料结果后再另授一次normal的provider/setup/新DB-key/root/Controller-browser执行及精确artifact/root，原五读授权不重复申请。当前未派W/改材料/运行。
 
-interval08安全检查点 `.local/draft-yaml-import/interval-08/checkpoint.md/json` 与精确白名单列全部已验未验/下一owner与未active三区间，到界交稳定SUP独核并实际落实接续。仅本Task/本题README current及必要原Issue2246/1081/2247沿原分支发布全文回读，历史/其它能力/Reference/STATUS/catalog/owner不动。原W e0 completed/null/完整queue空/paused0、detached5f3/delivered非accepted/quota1used1，不唤醒或重置；所有原失败/私有seal/树refs/cache保原址。最新SUP4121状态2232 accepted/VM23 writer=null，本段无现场动作，旧paused/failed仅历史。零其它私料/产品材料写/provider/Compiler/normal/tests/build/PRmerge/accept/PMdelivered/第二能力/helper/SSH/VM/NAS/清理。
+本次首两文档commit已成功，Git因首调用漏关automatic maintenance尝试后台整理并报两条shared ref错误，原输出保在interval08安全证据；后续Git逐调用关闭gc.auto/maintenance.auto，不修/重试ref或清理。两文档commit/23blob/原五seal事实另核；后台维护的全部共享资源影响本段未独立审计，交稳定SUP原root/ref保全owner处理，非新的产品normal反证。
+
+interval08安全检查点 `.local/draft-yaml-import/interval-08/checkpoint.md/json` 与精确白名单列全部已验未验/下一owner与未active三区间，到界交稳定SUP独核并实际落实接续。仅本Task/本题README current及必要原Issue2246/1081/2247沿原分支发布全文回读，历史/其它能力/Reference/STATUS/catalog/owner不动。原W e0 completed/null/完整queue空/paused0、detached5f3/delivered非accepted/quota1used1，不唤醒或重置；所有原失败/私有seal/树refs/cache保原址。最新SUP4121状态2232 accepted/VM23 writer=null，本段无现场动作，旧paused/failed仅历史。零其它私料/产品材料写/provider/Compiler/normal/tests/build/PRmerge/accept/PMdelivered/第二能力/helper/SSH/VM/NAS；未手动清理。
 
 ## 已验收能力 #2243：正常 Xray 下载已保存 Draft YAML
 
