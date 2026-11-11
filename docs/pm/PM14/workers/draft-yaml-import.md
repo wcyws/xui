@@ -6,13 +6,52 @@ Owner PM14-2246，直属稳定SUPERVISOR/#1403；领域tracking #1081；唯一�
 
 管理员在正常Xray明确当前已保存Node，选择完整Draft YAML文件，看到中央和本地编辑替换影响，Cancel零提交，明确导入保存完整Document，正常回读/同DB-key新Controller-browser重开后继续原编辑、Save和完整Compile。现#2243已交YAML下载与#2239 JSON导入分别复用；YAML reader及原HTTP/REST/页面接线已集成；原W一次公开Controller/browser用户链已运行且原比较通过，具体未验分支见本段结果。PM私有不同输入独验及产品终验尚未执行。
 
-直接复用是最高优先：原C27-F06一次WithTx/GetTx→target.Version+1→C10-F03→SaveTx/readback、原HTTP/Common/REST lossless和DraftEditor action/acceptView必须优先采用，不另造SQL/validator/缓存/配置来源或通用解析框架。普通技术先完整Reference自主择优；关键业务改变或业务删除须沿PM→SUP说明，不自行决定。SUP不管理/读取/验收W，Worker只归PM。首区间、r2窄段、4072/4079、c8 interval06及本actor interval07均已结束；4094原唯一result绑定01a1ba1e保持，当前SUP4121授原r2五seal与指定安全meta精确只读，亲核完整材料、正常UI前提及最小接续并交interval08安全checkpoint。raw25例外仅旧c8，本任不继承；除本次五原件外的私料、材料写入/normal、新最小批次、终验/产品PR-merge/accept/PM delivered及第二能力仍未授权。
+直接复用是最高优先：原C27-F06一次WithTx/GetTx→target.Version+1→C10-F03→SaveTx/readback、原HTTP/Common/REST lossless和DraftEditor action/acceptView必须优先采用，不另造SQL/validator/缓存/配置来源或通用解析框架。普通技术先完整Reference自主择优；关键业务改变或业务删除须沿PM→SUP说明，不自行决定。SUP不管理/读取/验收W，Worker只归PM。首区间、r2窄段、4072/4079、c8 interval06及本actor interval07/08均已结束；4094原唯一result绑定01a1ba1e保持，SUP4121原五seal精确只读继续仅属本PM，SUP4123原唯一W两材料已交回4132并经PM亲核整合3b5ddc9。用户后发要求本轮自然收尾后停止新派、手动交接；当前仅必要两current/原Issue发布及interval09安全checkpoint后自然final。raw25例外仅旧c8，本任不继承；其它私料/产品材料、新input-expected/fixture/normal/最小批次/终验PR-merge/accept/PMdelivered及第二能力/自动继任仍未授权。
 
 源文件只提供Document，目标由当前path明确；目标当前Version+1、原CreatedAt/LastApplied保持、本次DB UpdatedAt。缺目标不初始化；不merge/默认填充，不复制源Node/身份/Binding/A-B/history，不自动Compile/Push/Task。原基础schema可保存而暂不可Compile；null/presence/typed大整数及RawMessage完整值保持，原JSON输入/错误/无query/单值1MiB等现行为不能因新格式悄悄改变。格式选择和读取技术在本次冻结明确，可作必要题内适配，但不得使用JS Number/通用float往返损失原导出能表达的值，不新加未要求的协议/Core/Binding限制。
 
 <a id="当前本任区间唯一同任务继任与公开结果只读复核"></a>
 
-## 当前本任区间：SUP4121 原r2五seal只读材料就绪
+## 当前本任区间：SUP4123 两材料收尾，等待用户手动交接
+
+唯一PM14-2246 actual `01a1ba1e-1f87-7080-8fc1-4539da7315fc`、原Task/assigned/branch/Issue2246-tracking1081和原唯一W14-2247保持；直属稳定SUPERVISOR/#1403 actual `01a1bbd5-e66c-7cf3-9796-7bf0c53642c3`。SUP4121批准的原五seal精确只读仍仅属本PM；SUP4123两材料修订指令已handled4125，原W已合并实际任务与绑定通知并handled4129，没有新Role/helper或额度重置。
+
+用户后发原话：**“本轮PM自然收尾后停止新派, 我准备手动交接”**。`sup-manual-closeout-pm2246-01` 已handled4131；该指令取代原材料checkpoint后的自动下一有限段/自动接续要求。原sup4123三区间留在 `.local/draft-yaml-import/interval-09/work-interval.json`，原request/result/首input和历史不改；当前收窄如下：
+
+```json
+{
+  "scope": "原sup4123两材料任务已有执行的必要收尾和安全交回。",
+  "end_condition": "本轮材料安全checkpoint/真实阻点交稳定SUP，原执行责任和下一步写清后自然结束，等待手动交接而非自动续派。",
+  "review_triggers": "用户变更、执行/队列冲突、平台拒绝、私料/运行扩段或上下文不可靠。"
+}
+```
+
+**实际材料交回与PM亲核。** 原W交回4132：clean detached commit `79283e568d5eacc4c611d5391336d77f81922cb1`，parent仍为原 `5f3dfb02094f2fda7117f8770a57cdd2925e2943`，只改run.mjs/同目录README；当前W native `01a1c860-ac88-7d43-af6e-7ac66457897f` completed/error=null、完整queue空/paused0，delivered非accepted、normal quota1used1。PM完整读两文件最小diff及W安全receipt/原检查和拒绝记录，核19项当前安全hash、21保护blob/物理SHA与全部原五材料接口；整合commit `3b5ddc9fcc96bd6454f0d8ce1e5efd723acb845d`。W与PM的node --check均exit0且不执行top-level，W git diff --check exit0；只有材料及必要两current发布，不重跑产品focused/typecheck/build。
+
+| 当前材料 | 本次固定SHA256 |
+|---|---|
+| `docs/pm/PM14/workers/draft-yaml-import-materials/run.mjs` | `bfbbfa4ad9616c3922815b4e43f051d7721897eae6a9d388431078a994325807` |
+| 同目录 `README.md` | `61425eaa43b87aa6834d678def1030fce4a123f8f893f96312245f3dee90697d` |
+
+| 亲核事项 | 本次真实结论 |
+|---|---|
+| Compile完整长短键 | `compileResponses`仅将原short edited/restored或原long after_explicit_edit_save/after_restore_save对象直接引用到两读取处，short优先，无对象复制/原expected改写。原两完整14字段、Config=json、全部key/value、数组顺序、数字词元、身份/Binding/路由/validation/trace及Compile全DB零写比较保持；公开短键样本和本PM原长键材料接口均相容。这是静态材料结果，未运行改后Compile/normal。 |
+| 十项清单与全29表 | **SUP4123发现上一interval08遗漏：原preserve清单为10项，旧runner156却要求实际29表全名等于该清单，静态不相容。** 上一checkpoint原文与26安全SHA全部保持，不改成原本已通过。本次改初始核验为清单每项实际存在，实际29表数量仍断言；原unchanged()成员保护和schema/全部实际表columns/rows/BLOB、other完整六字段/身份/Binding/A-B/history/applied保护全文未变，不缩为10表、不造表名expected。 |
+| Clients同次只读链 | 两原输入均有选定保存Client及启用target Binding，原引用primary存在、nullable.inbounds=null后missing。现入口是Certificates后/原Templates前 `/clients`→Exact Client ID→Read identity→Saved Node，等BindingEditor挂载自动GET；核实际完整nullable Draft/原InboundIDs、每个Unavailable仍checked、missing说明和disabled Save Binding。字段只取原input.bindings/target.ID/expected.compile.selected_client_id，不给W私有literal/ID，不额外Reload/Remove/Save/PATCH/Unassign。原nullableSaved→nullable全DB零写与非GET guard覆盖新增访问；Templates截图和原五消费者未移动。此正常UI尚未执行，不能冒静态接线为已观察。 |
+| 原五与完整主链约束 | 五原SHA/bytes/UID1002/0400/mtime均保；亲核35个直接读取字段入口（唯一absent的edited_texts受原可选guard），六Document/五Version/metadata/Cancel三零/Basic四local/全restore/九数字与两完整14source语义复用未变interval08及SUP4100。两source-only metadata数字不要求落目标DB；全部原数值和完整响应不缩成局部assert。 |
+| Conditional Templates及PM独验 | 原JSON Task119/122/243允许focused补required/default/__none__/切换；未变真实workspace component83–90按原合同足够，saved-template条件normal UI仍未观察。PM不同输入完整normal仍必需且未执行，旧r2最小批次/W一次公开normal/925业务比较不代该证明。用户现要求手动交接，本轮不启动normal，也不增saved-template fixture、optional Compile/DOM/SQL-WAL/Node-Core-Agent-SSH-traffic矩阵。 |
+
+**原错误与当前恢复。** 原PM `01a1c843-a4fa-7283-b9a6-7cda6ba04dd2`、原W `01a1c84c-f723-7f02-ae34-390894248e16` 两模型请求failed/403 Insufficient user quota，原错误完整留；completedAt只代表失败请求已终止。W后续c860同actor/native source=vscode、首input类别environment_context（431bytes/SHA `1b9ac1ba346f4e52125acb4388243b25741ba147defe676af1b84e5eb02cb19e`），在原sup4123授权内完成两材料；外部配额恢复原因未核，不声称原请求修绿或根因解决。W父live查询拒绝 `Read only self or direct child status` 原argv/stderr保留并停止查询，没有private turn或同拒绝重试。W安全摘录补丁误计及usage原件/校正原件保留；本PM原schema KeyError、作者顺序false、此次Draft外层误取inbounds的KeyError与源路径查询exit2均保，补实际Draft.document/source定位不改原false/expected。原W/CDP/r1-r2/旧PM/SaveTx/focused/static/925诊断及两收尾结构错误全部继续保原址，不重跑旧失败脚本/raw25审查。
+
+**精确产物与手动接续点。** 只对原Task已引用的 `/work/xui/.worktrees/w14-draft-yaml-import-2247/web/xpanel-controller`（SHA `072caf1a2e55d0ab0db04fea2de7fee054a0d1581b494d8c1b22c22ae57af6af`）和同树 `.local/draft-yaml-import/draft-yaml-import-setup`（SHA `a293c6113c23ef7c91bb190a9903b05b253a75c0c5db69da5a3dd0c33251b594`）做stat/hash/buildinfo静态核，bytes/UID1002/0770与原已审来源相符。Controller仍是原d609+固定消费hash的标准embedded build，不冒新HEAD重建；setup源码仍cb5f029a。PM树通用两artifact位置不存在，但上述两named既有provider可作候选，无需本轮build/copy。事前不存在候选root `/work/xui/.worktrees/pm14-draft-yaml-import-2246/.local/draft-yaml-import/normal-original-r2-once-01` 未创建或启动。
+
+现由稳定SUP收本轮安全checkpoint、保存PM/W状态和未完项，随后停止新派等待用户手动交接。用户手动指定接收者后，下一真实动作是确认原Role/assigned/branch/唯一W及权限、核本材料版本和原五seal/上述artifact pins与新root不存在；若另明确授权一次完整PM normal，原runner八绝对参数、五原文件形状、newroot/provider/setup/Controller-browser用途及首失败保原规则均见interval09安全checkpoint/手动交接清单。actor改变时本PM五seal例外不自动继承，raw25/旧r1/private oracle/177/实际旧DB-WAL-key-config仍禁读；本轮不申请或执行该下一段，不新input/expected/fixture、第三最小批次/第二修正run/产品PR-merge/Waccept/PMdelivered/第二能力或自动继任。
+
+Git原自动维护错误按SUP4123两named reflog/1012引用对象可读、无维护进程及原保护refs/root clean的有限独核结论复用，未宣称根因解决/全部历史bytes审计；本轮每条Git显式gc.auto=0/maintenance.auto=false，未repair/prune/gc/clean/ref删除/目录回收。15产品和其它6材料/Reference/STATUS/catalog/owner/全部旧树refs缓存失败保留；2232 accepted/VM23 writer=null按稳定SUP最新事实保留，本段无现场动作/SSH/VM/NAS。
+
+三具体依据：本PM已亲读原五及所有实际入口，接收原W已提交最小diff并发布原两current直接闭合已有责任，收益是避免手动接收者重做同一材料收尾；固定SHA/完整最小diff、21保护blob、current native/queue与所有反证原件使本轮上下文可靠；结束条件是材料安全checkpoint和准确未运行/依赖已交清，用户明确手动交接优先于持续推进，交回后自然final，不自动下一有限段。
+
+## 上一有限区间（已结束，interval08 / SUP4121原记录）：原r2五seal只读材料就绪
 
 唯一PM14-2246 actual `01a1ba1e-1f87-7080-8fc1-4539da7315fc` 与原Task/assigned/branch/Issue2246-tracking1081/唯一W2247保持；直属稳定SUPERVISOR/#1403现actual `01a1bbd5-e66c-7cf3-9796-7bf0c53642c3`。用户明确同意当前负责人只读原五封存材料，原暂停已解除；`sup4121-pm2246-original-seal-read-01` 已handled4122。4094原唯一result/真实换绑及interval07原区间、原失败保留为已结束历史，不重新create/register/换绑或唤醒W补形式回执。native capi/Sol-max/never-full/assigned/持久nonfork-no-parent亲核，当前PM/W完整queue空/paused0，W e0 completed/null。
 
