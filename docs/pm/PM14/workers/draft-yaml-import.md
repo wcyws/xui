@@ -6,13 +6,42 @@ Owner PM14-2246，直属稳定SUPERVISOR/#1403；领域tracking #1081；唯一�
 
 管理员在正常Xray明确当前已保存Node，选择完整Draft YAML文件，看到中央和本地编辑替换影响，Cancel零提交，明确导入保存完整Document，正常回读/同DB-key新Controller-browser重开后继续原编辑、Save和完整Compile。现#2243已交YAML下载与#2239 JSON导入分别复用；YAML reader及原HTTP/REST/页面接线已集成；原W一次公开Controller/browser用户链已运行且原比较通过，具体未验分支见本段结果。PM私有不同输入独验及产品终验尚未执行。
 
-直接复用是最高优先：原C27-F06一次WithTx/GetTx→target.Version+1→C10-F03→SaveTx/readback、原HTTP/Common/REST lossless和DraftEditor action/acceptView必须优先采用，不另造SQL/validator/缓存/配置来源或通用解析框架。普通技术先完整Reference自主择优；关键业务改变或业务删除须沿PM→SUP说明，不自行决定。SUP不管理/读取/验收W，Worker只归PM。首区间、r2窄段、4072/4079、原c8 interval06均已结束；4094唯一新result已真实换绑本任01a1ba1e，当前只静态亲核剩余正常UI/PM独验合同与材料就绪、必要四current/原Issue发布及首安全checkpoint。raw25例外仅旧c8，本任不继承；私有r1/r2读取、normal、新最小批次、终验/产品PR-merge/accept/PM delivered和第二能力仍未授权。
+直接复用是最高优先：原C27-F06一次WithTx/GetTx→target.Version+1→C10-F03→SaveTx/readback、原HTTP/Common/REST lossless和DraftEditor action/acceptView必须优先采用，不另造SQL/validator/缓存/配置来源或通用解析框架。普通技术先完整Reference自主择优；关键业务改变或业务删除须沿PM→SUP说明，不自行决定。SUP不管理/读取/验收W，Worker只归PM。首区间、r2窄段、4072/4079、c8 interval06及本actor interval07均已结束；4094原唯一result绑定01a1ba1e保持，当前SUP4121授原r2五seal与指定安全meta精确只读，亲核完整材料、正常UI前提及最小接续并交interval08安全checkpoint。raw25例外仅旧c8，本任不继承；除本次五原件外的私料、材料写入/normal、新最小批次、终验/产品PR-merge/accept/PM delivered及第二能力仍未授权。
 
 源文件只提供Document，目标由当前path明确；目标当前Version+1、原CreatedAt/LastApplied保持、本次DB UpdatedAt。缺目标不初始化；不merge/默认填充，不复制源Node/身份/Binding/A-B/history，不自动Compile/Push/Task。原基础schema可保存而暂不可Compile；null/presence/typed大整数及RawMessage完整值保持，原JSON输入/错误/无query/单值1MiB等现行为不能因新格式悄悄改变。格式选择和读取技术在本次冻结明确，可作必要题内适配，但不得使用JS Number/通用float往返损失原导出能表达的值，不新加未要求的协议/Core/Binding限制。
 
 <a id="当前本任区间唯一同任务继任与公开结果只读复核"></a>
 
-## 当前本任区间：decision4094 唯一继任与最短剩余证明就绪
+## 当前本任区间：SUP4121 原r2五seal只读材料就绪
+
+唯一PM14-2246 actual `01a1ba1e-1f87-7080-8fc1-4539da7315fc` 与原Task/assigned/branch/Issue2246-tracking1081/唯一W2247保持；直属稳定SUPERVISOR/#1403现actual `01a1bbd5-e66c-7cf3-9796-7bf0c53642c3`。用户明确同意当前负责人只读原五封存材料，原暂停已解除；`sup4121-pm2246-original-seal-read-01` 已handled4122。4094原唯一result/真实换绑及interval07原区间、原失败保留为已结束历史，不重新create/register/换绑或唤醒W补形式回执。native capi/Sol-max/never-full/assigned/持久nonfork-no-parent亲核，当前PM/W完整queue空/paused0，W e0 completed/null。
+
+```json
+{
+  "scope": "原PM14-2246 actual01a1ba1e-1f87-7080-8fc1-4539da7315fc继续原Task/assigned/branch。用户已明确同意当前负责人只读原r2五封存材料；仅按本指令path-SHA表核五文件及指定安全meta，静态亲读完整输入/预期/YAML/edits并对现八参runner及完整原合同，确定真实接口相容性、原Binding missing前提、最小必要材料修订位置及owner。不新建输入/预期、不运行provider/setup/Compiler/normal、不派W或改产品/可执行材料。",
+  "end_condition": "一次安全材料就绪checkpoint：原五SHA/来源确认，完整六stage/五version/metadata/cancel/preserve/numeric/edits/两14响应接口及原Binding前提逐项核清，给确切不相容字段/最小必要文件与建议接续段；或首来源/hash/权限具体反证。交稳定SUP在该处理turn独核并实际决定下一有限段或唯一接续；不自行扩大为材料改写、normal或终验。",
+  "review_triggers": "用户停令；当前原actual/cwd/model/queue/暂停/版本或唯一W控制冲突；原五SHA不符；需其它私料/原r1或raw25/177/实际DB-WAL-key-config/输出造期望；需要新增输入预期、材料/产品写权、provider/setup/normal调用或明显扩大证明；任何平台拒绝保原错误停止原请求；上下文不可靠。"
+}
+```
+
+**本次精确读授权与来源。** 唯一授权证据 `/work/xui/.local/supervisor-independent-capability-20261106/sup4121-seal-read-user-authorization.json`、五path-SHA表 `sup4121-authorized-five-seal-paths.json`。只读原 `.local/draft-yaml-import/interval-03/normal-seal-01/` 的input/expected/primary.yaml/nullable.yaml/edits五原件及原seal-metadata/expected-correction-metadata/r2-minimum-result-metadata安全meta；先核五SHA/bytes/UID1002/0400/mtime再全文读，结束后全相同。原源head f9d812c2与7条Compiler correction-source hash核清，12子树240成员/264新增键修正和其它expected/四文件原保留。只在自有interval08写安全关系/计数/SHA，不复制私有literal/ID/密码/完整expected给SUP，不沿r1/private-author/diff/argv/raw/DB-key索引读取。五读权已恢复；材料改写及normal执行仍未恢复。
+
+| 亲核事项 | 本次真实结果与最小下一动作 |
+|---|---|
+| 完整原五封存与八参接口 | YAML完整AST/原input六字段相符，六Document阶段、五精确版本/目标metadata、Cancel三零/四非法local、preserve/完整状态、九数字适用项、Basic唯一tag变化/四restore保持edited全文、两完整14响应/Config=json/身份/绑定/路由/null/validation/trace齐备；source-only两metadata版本不要求落DB。没有新fixture/expected或运行。 |
+| 实际Compile键缺口 | 原r2只有 `compile.full_responses.after_explicit_edit_save/after_restore_save`，无edited/restored alias；固定bc7cf728 runner84/143只读短键，故现runner不能直接消费原r2，这是静态不相容而非新normal失败。下一最小材料修改只在两读取位置作edited→after_explicit_edit_save、restored→after_restore_save的原对象映射，保公开W短键入口、完整14/config=json/数字及全状态断言，不改原seal或setup。 |
+| Clients missing前提及未验UI | 原材料已有保存Client和一条启用的selected target Binding，原引用在primary存在/nullable.inbounds=null后缺失；另一个非selected primary dangling Binding原为disabled。原normal没有Clients访问。最短在现nullable Certificates读174后/Template导航175前加 `/clients`→Exact Client ID→Read identity→Saved Node，待原GET DraftView.node_clients.Binding加载，核checked Unavailable inbound/说明/disabled Save Binding；不Remove/Save/写Binding。沿原177全状态相等/178 GET guard覆盖，同次PM独验即可，不新fixture/第二run/旧矩阵。 |
+| Conditional Templates | 原JSON Task119/122/243允许fixed真实workspace focused补required/default/__none__/条件切换，未变component83–90按原合同足够；真实saved-template条件normal UI仍未观察。本段不新保存template DTO/fixture/normal，也不新增optional Compile/DOM/SQL-WAL/Node-Core-SSH-traffic强制证据。 |
+
+**失败及source界限。** 原W/CDP/旧PM/r1-r2/SaveTx/focused/static全部保原false/exit1，不第三审925/raw25或重跑旧脚本。自己的静态检查Client字段名误取StatIdentity而KeyError/exit1保在interval08安全记录，实际是XrayUserStatIdentity；直接按Document作者数组顺序对identity的false也保留，现node.go→NormalizeDraft按inbound(tag,id,port)/outbound(tag,id)排序，完整原expected恰符合源顺序，补源定位不改原false/expected。原7source/12子树240成员按真实identity逐项相符。
+
+**最短接续及未恢复权限。** 稳定SUP先实际决定原唯一PM管理原唯一W的一个材料修订有限段，仅开放 `docs/pm/PM14/workers/draft-yaml-import-materials/run.mjs`（当前SHA bc7cf728cb3c87a69a064dffe308d8b9aa9f49b3201f3780fd3496e118af32bb）及必要同目录README（e51340294f309036c5be3a421739ab084eb18e7132e7a271a25a45155618f135），完成两读取映射和上述既有Clients GET位置；当前不派W/改材料。原W只材料diff/必要语法文档检查，quota1used1不重置，PM亲核后交一次安全材料就绪结果。此后SUP另授同一PM一次完整独立normal，恢复provider/setup/新DB-key/root/Controller-browser执行，并固定新root事前不存在和原标准embedded binary/setup精确path-SHA；沿原README81–114 namespace/lo/capi与八绝对参数，前五取已准原seal，setup source cb5f029a9595baac71ec86dbbe16c904c7cd6a34bebacb3969fe390df19912be。旧r2最小三阶段/两Compile不代Cancel/新PID-profile/Basic/五version/完整UI；首失败保原根，不第二修正run/第三最小批次/新expected/PRmerge/Waccept/PMdelivered。原五只读批准不重复申请。
+
+本次亲核、SHA/源映射、已验未验、具体owner/恢复动作及未active下一三区间在 `.local/draft-yaml-import/interval-08/checkpoint.md/json` 与精确安全白名单。fb4c固定15代码8材料23blob、首31集成/43来源/原checks/W唯一normal及c8原925业务审查按未变版本复用；当前只写Task及本题PM14 README、原branch/必要原Issue2246/1081/2247全文发布回读，Reference/STATUS/catalog/其它文档/owner/接口/依赖及原Task全部历史保持。仅文档不tests/build；零provider/setup/Compiler/normal/helper/SSH/VM/NAS/清理、无其它私料读取。W detached5f3/delivered非accepted、quota1used1、不唤醒。最新SUP4121确定2232 accepted/VM23 writer=null，本段无现场动作，旧paused/failed记录仅保历史。
+
+三具体依据：同一actual现已亲核原五source和真实Binding，直接修两材料访问并同次只读的收益明确；三区间/native Sol-max/never-full/固定hash及观察错误源定位使上下文可靠；此首安全材料checkpoint即本段到界且无在途产品，具体未恢复材料写权/normal执行权须交稳定SUP处理turn独核落实下一有限段/唯一接续，不自行扩段。
+
+## 上一有限区间（已结束，interval07 / decision4094原记录）：唯一继任与最短剩余证明就绪
 
 唯一PM14-2246 actual `01a1ba1e-1f87-7080-8fc1-4539da7315fc`、原生首turn `01a1ba1e-1ffc-7a52-8444-b0b86770af24`，按唯一 `/work/xui/.local/supervisor-independent-capability-20261106/sup4094-pm-successor-result.json` 于08:01:39Z实际换绑。原c8最新首turncompleted/error=null/完整queue空、无暂停冲突，自然结束无需补release；旧archive另为complete。稳定SUPERVISOR/#1403 actual `01a1ba15-ce61-73e3-8d2b-3107344358e0` 已在真实绑定后handle4094；本任takeover-complete4098及 `sup4095-pm4094-bound-readiness-01` handled4099只确认原区间。creator request/result与native首input三区间逐值一致，capi UID1002自有HOME/CODEX_HOME/认证仅stat，Sol/max never/full、assigned cwd、持久ephemeral=false/forkedFromId=null/parentThreadId=null。未create/register/helper、未代旧PM ack/release、未查SUP私有turn。
 
