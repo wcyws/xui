@@ -72,6 +72,10 @@ W初始配置按DELIVERY默认 `gpt-6.1-sol/high`、never/full：完整业务/No
 
 **C01-F29目录字段范围复核（第四段提前反思）：** PM核原C25-F10源码persist直接UpdatePayload、RecoverInterrupted直接UpdateStatus，对应既有TaskRepo C01-F29；该provider代码未改，原Task持久结果/unknown恢复行为已授。但原精确catalog字段表和next-interval:19只列C01-F07/F34等callee caller/task，未列C01-F29；不在清单外修改或漏真实边凑一致。本任 `catalog-c01f29-source-check.md` / proposal.patch准备最小C25 Calls、C01-F29 caller/task及对应edge/正文补充，catalog未写。交直属SUP在本处理turn核此精确补充及原有限接续，不造新Function/path或Task平台。W原完整实现/首normal/4153恢复授权不依赖目录发布，继续原唯一actual/区间/单writer；PM不同输入独验/验收/merge后续明确，当前不进入。
 
+**SUP4181精确补充已取得与源级目录同步：** 指令 `sup4181-exact-c01f29-catalog-supplement`（正文SHA256 `818831aedd7c6e79404098a83c8b3676d693d4ba125481320ba142c62657650c`）解除上述字段清单缺项。C25-F10 Calls纳入实际C01-F29，C01-F29仅追加caller及原Task，正文在现有Worker task行原位追加；对应边保永久及active PM13→PM00，原provider/输入输出/owner/points均不变。三个catalog同时按W已提交源码 `6a039895481270c3e3e2bffcc2988ca09bd935e6` 同步实际C05-F04 stdin、同库C01-F58准确账号及N12已决关系，保535个原单元、所有无关行/边与既有Markdown转义；逐字段核验入口为本任 `catalog-source-integration-verified.json`，早期proposal及核验失败原件保留。源码和开发focused已有，完整正常执行/两步恢复及PM产品验收、源码合并仍未完成。
+
+本次复用4160有限第四段及4170/4176/4181的具体续任依据：刚核清的同一repo调用直接落入准确目录，53路径、单PM/唯一W、4153保管和九字段账号合同不变，尚无normal/验收循环或新增业务/资源反证。范围和结束条件不重置，继续至唯一W首完整实现/接线/正常材料及实际首结果/限制/两步恢复的高层checkpoint，或下一重要反证/真实依赖；届时由SUP在该处理turn落实下一有限接续。owner/路径扩大、证明显著增长或理解/上下文可靠性失效提前触发交接。W无需等待目录发布，当前仍由其在原36路径/新自有local完成独立准备和已授首normal。
+
 ## VM23反证4153与已决接续（2026-11-15）
 
 现PM于09:26:23Z完成唯一只读VM23 fresh核，使用用户当前受限资源profile和其known_hosts，SSH认证/已知host key验证成功，未复制认证。machine_id相同，但boot已变；原xnode-agent/xray两canonical unit现均enabled/active（PID332/378），对应真实标准binary及 `/run/xui/agent.sock`，与保管收据的enabled/inactive不同。当前发现的是这两个原canonical服务进程，不据此冒称另一正式Role writer。新W/PM run根、两个journal unit及CA均不存在，33551/33552和32550–32553所需端口空闲。
@@ -273,7 +277,7 @@ PM 的新公开 dummy 与完整手写独立 expected 于 `2026-11-15T08:02:32Z` 
 
 | Function ID | CSV 具体允许字段 / 对应正文 |
 |---|---|
-| C25-F10 | name 保参数化职责；input/output/responsibility/state_contract/debug_event/test/paths/active_owned_paths/active_worker_task；calls 明确 C05-F04、C01-F07/F34/F58、C06-F01/F04/F05；called_by_or_actor 增 C06-F03，保 C02-F01 |
+| C25-F10 | name 保参数化职责；input/output/responsibility/state_contract/debug_event/test/paths/active_owned_paths/active_worker_task；calls 明确 C05-F04、C01-F07/F29/F34/F58、C06-F01/F04/F05；called_by_or_actor 增 C06-F03，保 C02-F01 |
 | C02-F01 | input/output/state_contract/test/paths/active_worker_task 加三路由、新 service 注入和真实计数；calls 保 C25-F10 |
 | C29-F13 | input/output/responsibility/state_contract/debug_event/test/paths/active_worker_task 加本 panel、三 API、确认/secret/shared pending/Tasks。当前 CSV 比正文多 NodeDDPanel 路径是既有差异，本题不顺带修旧矩阵 |
 | N02-F19 | input/output/responsibility/state_contract/debug_event/test/paths/active_owned_paths/active_worker_task 明确 command/stdin/身份/Task/原 wire；calls 保 N11-F09、caller 保 N02-F03 |
@@ -282,10 +286,11 @@ PM 的新公开 dummy 与完整手写独立 expected 于 `2026-11-15T08:02:32Z` 
 | C05-F04 / C05-F05 | called_by_or_actor + active_worker_task：F04 加 C25-F10，F05 移除原 planned C25-F10；两现 provider 代码不改 |
 | C01-F07 / C01-F34 / C06-F01/F04/F05 | called_by_or_actor/active_worker_task 增实际 C25-F10 caller；原 repo/Task/Feedback 输入输出保持 |
 | C01-F58 | SUP4160精确补充：called_by_or_actor保既有caller并追加C25-F10、active_worker_task追加本题Task；对应Caller/actor正文同步。原Input/Output/责任/owner/points/provider不改，不记成C04-F08公开GetCredential |
+| C01-F29 | SUP4181精确补充：called_by_or_actor及active_worker_task保原全部内容并追加C25-F10/本题Task；正文Caller / actor和现有Worker task行原位同步。其余列/输入输出/责任/State/Paths/owner/points/provider保持原值，实际直接调用为persist UpdatePayload及RecoverInterrupted UpdateStatus |
 | C06-F03 | calls/active_worker_task 加真实新 kind handler C25-F10；不增加第二 Dispatcher |
 | N12-F01 | 真实实现后按上述 SUP 来源仅移除 N11-F09 的 called_by_or_actor/对应 edge；保独立未交能力及 PM09职责/输出/provider/owner，其他 caller 不动 |
 
-调用边范围与上表一致：保 C02-F01→C25-F10、N02-F03→N02-F19→N11-F09；C25-F10→C05-F05 换为 F04，追加真实 Node.Get/Task创建/反馈/旧Task查询与 C06-F03→C25-F10；SUP4160另授C25-F10→C01-F58当前凭据只读账号边，既有C01-F58 caller保留。N11-F09→N12-F01 按上述 SUP 已决来源在真实实现后仅一致移除该 planned 关系，保 PM09 独立未交及其他边；现在不预写完成，实际不存在的候选边不为凑表添加。C02-F01 input/output 的 Markdown `\\|` 与 CSV 的 `|` 已核为转义差异，不当业务冲突。无新 Function ID、ownership points 或 owner 迁移。
+调用边范围与上表一致：保 C02-F01→C25-F10、N02-F03→N02-F19→N11-F09；C25-F10→C05-F05 换为 F04，追加真实 Node.Get/Task创建/反馈/旧Task查询与 C06-F03→C25-F10；SUP4160另授C25-F10→C01-F58当前凭据只读账号边，既有C01-F58 caller保留；SUP4181另授实际C25-F10→C01-F29持久结果/中断分类边，保永久及active PM13→PM00和既有caller。N11-F09→N12-F01 按上述 SUP 已决来源在真实实现后仅一致移除该 planned 关系，保 PM09 独立未交及其他边；正常证明/验收仍按未完成记录，实际不存在的候选边不为凑表添加。C02-F01 input/output 的 Markdown `\\|` 与 CSV 的 `|` 已核为转义差异，不当业务冲突。无新 Function ID、ownership points 或 owner 迁移。
 
 ## 单一 W 完整交付和 PM 不同输入亲验安排
 
