@@ -31,6 +31,7 @@ ACTUAL = '01a1df4f-a0a3-7ff2-8fb1-43aab839d86e'
 GIT = ['git', '-c', 'gc.auto=0', '-c', 'maintenance.auto=false']
 TASK_CONTRACT = 'ce2cf475829a219717bb9e523c5ed97e41cbee18'
 LATEST_ENTRY = datetime.fromisoformat('2026-11-15T15:17:00+00:00').timestamp()
+PREPARATION_STOP = datetime.fromisoformat('2026-11-15T15:16:30+00:00').timestamp()
 PRODUCT_STOP = datetime.fromisoformat('2026-11-15T15:28:30+00:00').timestamp()
 
 
@@ -43,6 +44,10 @@ def save(root, name, value):
 
 
 def command(root, name, argv, env, cwd=REPO, stdin=None, timeout=600):
+    deadline = PRODUCT_STOP if (root / 'normal-started.json').exists() else PREPARATION_STOP
+    timeout = min(timeout, deadline - time.time() - 5)
+    if timeout <= 0:
+        raise RuntimeError('local command deadline reached; preserve logs and return safely')
     with (root / name).open('wb') as log:
         result = subprocess.Popen(argv, cwd=cwd, env=env, stdin=subprocess.PIPE if stdin is not None else subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
         try:
@@ -93,8 +98,14 @@ def prepare(root, bundle):
     browser_path = subprocess.check_output(['node', '--input-type=module', '-e', 'import {chromium} from ' + json.dumps(module.as_uri()) + ';process.stdout.write(chromium.executablePath())'], env=env, text=True)
     archive = root / 'chromium-linux.zip'
     url = 'https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium/1194/chromium-linux.zip'
-    with urllib.request.urlopen(url, timeout=60) as response, archive.open('wb') as output:
-        shutil.copyfileobj(response, output)
+    remaining = PREPARATION_STOP - time.time() - 5
+    if remaining <= 0:
+        raise RuntimeError('browser preparation deadline reached; no normal or VM activity')
+    with urllib.request.urlopen(url, timeout=min(60, remaining)) as response, archive.open('wb') as output:
+        while block := response.read(1024 * 1024):
+            if time.time() >= PREPARATION_STOP - 5:
+                raise RuntimeError('browser download deadline reached; preserve partial archive')
+            output.write(block)
     assert digest(archive.read_bytes()) == '5ad70cf662e7090354edbe84e1a01ac531fd217f37f5001f0d2efbe0d152b396', 'official Chromium archive changed'
     destination = Path(browser_path).parent.parent
     destination.mkdir(parents=True)
