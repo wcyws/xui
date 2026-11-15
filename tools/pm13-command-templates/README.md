@@ -52,6 +52,10 @@ The VM phase stops original Agent/Core normally while retaining enable links,
 confirms DB holders exited, saves all nine current canonical groups in an archive
 and records the actual DB/WAL/SHM set. Mutated canonical objects are moved intact
 into the authorized W root. It installs an independent Node DB/identity and
+binds a new runtime directory from that same W root over `/run/xui`, retaining
+the stopped original runtime directory and its inodes underneath. It unmounts
+the temporary directory before the stationary comparison; no cross-filesystem
+rename of `/run` is required. It installs
 standard binaries, preserves the original Core read-only, uses official TLS
 trust updating and a bounded receiver whose credentials enter only stdin.
 It does not restore an old boot/PID/inactive state, a historical DB hash or a row

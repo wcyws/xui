@@ -113,7 +113,7 @@ import os,sys,json,stat,hashlib,subprocess,socket,sqlite3,time,shutil
 from pathlib import Path
 ROOT=Path('/opt/xui-pm13-2250-normal/w-normal-01-juniper')
 CANON=['/usr/local/bin/xnode','/usr/local/bin/xnode-agent','/etc/xui','/var/lib/xui','/opt/xui/cores/xray','/etc/systemd/system/xray.service','/etc/systemd/system/xnode-agent.service','/etc/systemd/system/multi-user.target.wants/xray.service','/etc/systemd/system/multi-user.target.wants/xnode-agent.service']
-MOVED=['/usr/local/bin/xnode','/usr/local/bin/xnode-agent','/etc/xui','/var/lib/xui','/run/xui']
+MOVED=['/usr/local/bin/xnode','/usr/local/bin/xnode-agent','/etc/xui','/var/lib/xui']
 UNIT='xui-pm13-2250-w-journal.service'
 CA=Path('/usr/local/share/ca-certificates/xui-pm13-2250-w.crt')
 def run(*args):return subprocess.check_output(args,stderr=subprocess.STDOUT).decode()
@@ -182,6 +182,8 @@ class VM:
 assert not ROOT.exists() and not ROOT.is_symlink(),'W root already exists'
 assert not Path('/etc/systemd/system/'+UNIT).exists() and not Path('/etc/systemd/system/'+UNIT).is_symlink(),'journal unit already exists'
 assert not CA.exists() and not CA.is_symlink(),'CA already exists'
+assert Path('/run/xui').is_dir() and not Path('/run/xui').is_symlink(),'runtime directory identity conflict'
+assert not any(line.split()[4]=='/run/xui' for line in Path('/proc/self/mountinfo').read_text().splitlines()),'runtime directory already mounted'
 for port in (32550,32551):
  s=socket.socket();s.bind(('0.0.0.0',port));s.close()
 state=services()
@@ -217,13 +219,19 @@ for process in Path('/proc').iterdir():
 point={'boot_id':boot(),'identity':json.loads((ROOT/'before.json').read_text())['identity'],'identity_source':'running before normal stop','canonical':inventory(CANON+['/run/xui']),'db_members':[name for name in ('state.db','state.db-wal','state.db-shm') if (Path('/var/lib/xui')/name).exists()]}
 write('stationary.json',point)
 moved=[];write('moved.json',moved)
-with (ROOT/'canonical-save.log').open('wb') as log:subprocess.run(['tar','--atime-preserve=system','--acls','--xattrs','--numeric-owner','-cpf',str(ROOT/'canonical-save.tar'),'-C','/']+[name.lstrip('/') for name in CANON],check=True,stdout=log,stderr=subprocess.STDOUT)
+with (ROOT/'canonical-save.log').open('wb') as log:subprocess.run(['tar','--atime-preserve=system','--acls','--xattrs','--numeric-owner','-cpf',str(ROOT/'canonical-save.tar'),'-C','/']+[name.lstrip('/') for name in CANON+['/run/xui']],check=True,stdout=log,stderr=subprocess.STDOUT)
 (ROOT/'originals').mkdir()
 for name in MOVED:
  p=Path(name)
  if p.exists() or p.is_symlink():
   target=ROOT/'originals'/name.lstrip('/');target.parent.mkdir(parents=True,exist_ok=True);p.rename(target)
  moved.append(name);write('moved.json',moved)
+# /run can be tmpfs. Retain the original directory and all its inode metadata
+# underneath a bind of the new runtime directory already inside the W root.
+runtime=ROOT/'new-objects/run/xui';runtime.mkdir(parents=True)
+subprocess.run(['mount','--bind',str(runtime),'/run/xui'],check=True)
+observed=runtime.stat()
+write('runtime-mount.json',{'source':str(runtime),'st_dev':observed.st_dev,'st_ino':observed.st_ino})
 # The other original groups remain untouched and are fully inventoried.
 print(json.dumps(point))
 '''))
@@ -239,7 +247,6 @@ print(json.dumps(point))
 guard()
 Path('/etc/xui/agent').mkdir(parents=True)
 Path('/var/lib/xui').mkdir()
-Path('/run/xui').mkdir()
 for name in ('xnode','xnode-agent'):shutil.copy2(ROOT/name,'/usr/local/bin/'+name)
 Path('/etc/xui/agent/config.json').write_text(json.dumps({'traffic_interval':'5s','state_db_path':'/var/lib/xui/state.db','ipc_socket_path':'/run/xui/agent.sock','core':{'type':'xray','api_address':'127.0.0.1:33711'}}))
 os.chmod('/etc/xui/agent/config.json',0o600)
@@ -338,6 +345,12 @@ for name in json.loads((ROOT/'moved.json').read_text()):
  if p.exists() or p.is_symlink():
   target=ROOT/'new-objects'/name.lstrip('/');target.parent.mkdir(parents=True,exist_ok=True);p.rename(target)
  if original.exists() or original.is_symlink():original.rename(p)
+if (ROOT/'runtime-mount.json').exists():
+ saved=json.loads((ROOT/'runtime-mount.json').read_text());runtime=Path('/run/xui').stat()
+ assert any(line.split()[4]=='/run/xui' for line in Path('/proc/self/mountinfo').read_text().splitlines()),'runtime mount disappeared'
+ assert (runtime.st_dev,runtime.st_ino)==(saved['st_dev'],saved['st_ino']),'runtime mount owner changed'
+ write('temporary-runtime-final.json',inventory(['/run/xui']))
+ subprocess.run(['umount','--','/run/xui'],check=True)
 point=json.loads((ROOT/'stationary.json').read_text());actual=inventory(CANON+['/run/xui'])
 assert actual==point['canonical'],'stationary canonical metadata/content mismatch'
 # Exact complete DB/WAL/SHM bytes carry the saved identity. Do not open
