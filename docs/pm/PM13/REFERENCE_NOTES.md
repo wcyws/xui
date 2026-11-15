@@ -1,5 +1,15 @@
 # PM13 参考选择
 
+## #2250 参数化受控命令模板的派前来源
+
+上级派前已核现 XUI 原 Task/Dispatcher/SSH/正常 System/Tasks 主链，首选直接调用并只作必要适配。原 `CustomCommandService` 保存完整 command，不能据此推 secret 参数已安全消费；现自存库没有参数 provider。PM 首段须实际核完整定义、注册、调用与所需差异，并在此原位写实际采用的版本、源码及理由。
+
+1Panel 固定 `e7ef35740ccd5ea026e091ee15168a2ba35ab923` 的 CommandOperate/Create/Update、单条 onSubmit 和 loadCommandTree/executeCommand 只证明保存/选择完整文本后直接送 PTY。2026-11-15 上级只核 fresh HEAD `c4ff0603caf3e067fa1e2781e4b9a3c3185b3bf7`，尚未比较本次相关差量；不沿用 #2235 的旧 fresh 结论。不能把它当参数化或本项目确认边界的 provider。
+
+补充同类 [OliveTin 固定源](https://github.com/OliveTin/OliveTin/tree/1fbd2150273b8f4ad62b4af83f7affbc2335bd11)：上级读 `config.Action/ActionArgument`、executor 参数准备/解析分支、arguments 的渲染/类型/显示函数、log_arguments 保存筛选及 `tpl/templates.go` 全文。它使用 Go `text/template` 的 `missingkey=error`，区分 action/参数、执行原值与 password 显示/日志；但 debug 参数日志和原值 ReplaceAll 不能直接作为 XUI secret 保全方案。AGPLv3；目前未复制产品代码。实体/环境/旧语法/ACL/队列/cron/restart 不属于本题。
+
+精确公开源、hash 和上级实际读取范围存 `/work/xui/.local/supervisor-independent-capability-20261106/manual-resume-20261115/sup4142-closeout/reference/` 及 `capability-decision.md`。PM须亲读适用完整单元和当前库源码，确定直接调用标准库/XUI或必要最小移植，记录来源/许可证/差异与首实际结果；上级调查不能替代领域冻结或产品证明。
+
 ## #2235 System 自存快捷命令
 
 1Panel 固定 `v2.2.5@e7ef35740ccd5ea026e091ee15168a2ba35ab923`。2026-11-06 核公开默认分支 `dev-v2` 的 HEAD 为 `d7783e72cb5ea6d0b5e17cb42afc4b6cff730791`，逐文件对照两版本。`core/app/{model,dto,repo,service}/command.go` 分别同 blob `0c76e13f`、`59d40704`、`807df054`、`099f5f37`。源码来自登记的固定 checkout 和上游精确 SHA。 [固定提交](https://github.com/1Panel-dev/1Panel/tree/e7ef35740ccd5ea026e091ee15168a2ba35ab923) · [当次 fresh 提交](https://github.com/1Panel-dev/1Panel/tree/d7783e72cb5ea6d0b5e17cb42afc4b6cff730791)
