@@ -66,6 +66,8 @@ W初始配置按DELIVERY默认 `gpt-6.1-sol/high`、never/full：完整业务/No
 
 **4165材料增长复核（仍在第四段）：** PM全文读W安全checkpoint及535行runner/71行browser；增长主要为原六步同库新PID、SQL/SSE/DOM、完整独立行/BLOB和原9组静止保管/两步归还，没有新业务矩阵或平台。刚形成的Task/账号投影与当前保管方式直接决定这些材料，原版本/actual/单writer、normal及VM mutation零和未验边界仍可靠；继续仅至原首完整W结果/恢复或下一反证，材料/owner/理解出现新负担即沿直属链再核，不自行扩段。源级检查指出静止期间SQLite只读连接可能影响sidecar物理metadata、journal生命周期选取、端点证据层级及部分失败build不能冒prepared；已通过原W指令在正常前纠正，不作PM提前停启演练或另增审批。PM本地独立SQLite3.45.1只观察首次新WAL/SHM和第二次SHM mtime_ns变、内容hash保持，未观察VM，不放宽任何精确比较；旧新失败/本任误放的新pycompile cache完整保留于W自有local，原缓存不动。
 
+**4168 W首窗口前交接决定：** 唯一W在detached `6a039895481270c3e3e2bffcc2988ca09bd935e6` 形成完整源码/五材料，报告focused/SPA/六binary构建通过，Chromium普通下载在途；normal/SSH/VM mutation零，尚无恢复或完整W交付。PM全文核其pre-window-reflection：恢复关键语义已需反复重建，能交清源码/开发证据但不足支持首停服/完整DB保管/两步恢复；当前尚无在途VM链，决定原W/2251/assigned/detached唯一同任务继任。旧W仅收齐已发普通构建并安全交回，不新增VM动作；旧Juniper私料原址保全，继任独立新local/input/expected，不能读旧oracle/DB-key/config/截图。原初始request/result保全，本任唯一新request/result及交回/理解入口取 `.local/command-templates/interval-02-20261115/w2251-handoff-plan.md`。此为SUP4160第四PM区间内管理原W，53path/VM23范围/账号9字段/N12/4153不变，不扩PM验收合并段；换绑及实际单writer交清另取真实收据，准备/普通ack不冒接手。
+
 ## VM23反证4153与已决接续（2026-11-15）
 
 现PM于09:26:23Z完成唯一只读VM23 fresh核，使用用户当前受限资源profile和其known_hosts，SSH认证/已知host key验证成功，未复制认证。machine_id相同，但boot已变；原xnode-agent/xray两canonical unit现均enabled/active（PID332/378），对应真实标准binary及 `/run/xui/agent.sock`，与保管收据的enabled/inactive不同。当前发现的是这两个原canonical服务进程，不据此冒称另一正式Role writer。新W/PM run根、两个journal unit及CA均不存在，33551/33552和32550–32553所需端口空闲。
