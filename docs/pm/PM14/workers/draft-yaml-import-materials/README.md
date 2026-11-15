@@ -1,12 +1,12 @@
 # Draft YAML import：公开正常材料（W14-2247）
 
-这八个文件给未来获授权的正常检查使用。生产入口仍是原 Xray 页、原 File 确认、`POST /api/v1/nodes/{id}/draft/import`、原 Import/F03/SaveTx 和同库回读；默认 JSON，明确选择 YAML 才发 `application/yaml`。首接线区间完成材料静态审、focused/typecheck/标准 production build，当时未执行 setup 或 normal。后来获授权的一次公开 normal 额度已用 1/1，原结果和失败原件保留。本次 SUP4123 仅修订 runner 与本 README、执行静态检查；W 材料交付与 PM 验收分开。
+这八个文件供独立调用者沿正常embedded Controller/Chrome/File链验证完整Draft YAML导入。原JSON默认/显式YAML、C27-F06/F03/SaveTx及同库回读保持；首接线focused/typecheck/标准build与原W一次公开normal各按原版本保全，W额度仍1/1。SUP4123两材料修订已交4132并由PM整合，最终runner bfbbfa4a；本PMinterval11以独立五封存输入实际完整normal并逐链独核通过，本次仅同步README的结果说明。
 
 ## 来源与必要适配
 
 读取依据为冻结 Task `draft-yaml-import.md`（版本 `d6093060a2ce8be673e0565cae5c6d2c0cbf854d`）、原 JSON import Task/公开 README/setup/run、F03 合同、PRODUCT/ARCH/Catalog/API 的完整适用单位。产品基线为 `26f1aa8b0eb8ad399a123936170bd86a2310c1ad`。没有读 PM 的私有 fixture/oracle、旧 accepted 私料或 PM local reader 候选。
 
-本次两材料修订依据为原 PM 指令 `pm2246-w2247-material-revision-sup4123-01` 及公开合同 commit `81d32d538355f59b19ef247490db35f786efa9ae` 的 YAML/JSON import Task。产品、setup 和五个公开输入/期望文件保持原样。
+SUP4123两材料修订依据为原PM指令 `pm2246-w2247-material-revision-sup4123-01` 和公开合同commit81d32d538355f59b19ef247490db35f786efa9ae；run的完整长短Compile键、保全子清单/全库关系及Clients只读观察已闭合。产品、setup和五个公开输入/期望文件保持原样；固定材料5eb0de0f与PM正常运行源4b8a4a26分列。
 
 | 当前源码/公开材料 | 实际复用或适配 |
 | --- | --- |
@@ -16,7 +16,7 @@
 | `api/{types,index,ApiClient,restApiClient,unavailableApiClient,mockApiClient}` | 原前三参数后加可选 format；原 File/node/signal 直传，YAML 仅改此请求 header。原 lossless 六字段校验及目标校验保持，其它请求仍 JSON。 |
 | `DraftImport.tsx`、`XrayPage.tsx` | 明确格式选择，默认 JSON；切格式只清 File/confirmation。继续原 begin/finish/active/Abort、单调 Node/API remount key、acceptView/四文本/saved/formsEditKey；保 node_clients、失败 local 和迟到/ABA/忙锁。 |
 | 两 Copy、RelayPanel、HostnameBindingEditor、TemplatesWorkspace 及 Clients BindingEditor 的完整适用源码 | 五 nullable 消费者已支持空选择，全部只读复用。无 null→[] 赋回、自动 PATCH、Copy/关联/部署。 |
-| `draft-json-import-materials/setup.go` | 原真实 OpenDB/migrations/SecretCodec/repos、固定 fixture metadata、全 schema/columns/rows/BLOB snapshot；仅注释标明本题。首接线段只构建，本次修订未执行。 |
+| `draft-json-import-materials/setup.go` | 原真实 OpenDB/migrations/SecretCodec/repos、固定 fixture metadata、全 schema/columns/rows/BLOB snapshot；仅注释标明本题。首接线与SUP4123修订当时未执行；PM interval11只在新的隔离正常根调用原既有setup。 |
 | `draft-json-import-materials/run.mjs` | 复用正常 embedded SPA/Chrome、原网络隔离、原 File/native-fetch 观察、重开/Basic/Save/Compile/消费者。必要适配为 YAML 选择/文件名、数字适用判断不用 JSON parse YAML、完整预写 14 字段比较和全六字段/零写核对。 |
 
 指定 Reference 仅为 `/work/xui/.local/supervisor-independent-capability-20261106/sup4060-successor-native/reference/` 的 comparison、fresh loader、ghodss YAML 及两个 source metadata。Xray `1c8bf4067b881e5f21442882013d0617e4d5dc6d` 的 loader SHA256 为 `a7fb75832f37012a73b5d32107a6794eec99ac5c4be1a50be11ba3871e1bc394`；comparison 证明固定版的 DecodeYAMLConfig/LoadYAMLConfig 单元未变。ghodss `d8423dcdf3440d0a5baffc6f90a11e4128545620` 的 yaml.go SHA256 为 `cbb466a0ddb307f4baa34ca4d9d880a623d8104fe23cb23984f3b7d591c716c9`。复用其 YAML→JSON→原 typed 标签/方法的桥接原则，不复用泛型 YAML float 中转。yaml.v3 为现有依赖，Apache-2.0/MIT libyaml 许可；没有新增依赖、tags、router、module 或 manifest。
@@ -82,14 +82,14 @@ Go 本地 file proxy 的 downloading 日志仅取现公开缓存。标准 build 
 
 Go 首 focused r1 的新增同库测试在原 DraftView 第二身份读失败：该测试只建 Draft 行，漏了身份 provider 要求的已保存 Node。按现 GetService/ListBindingsByNode 和原 JSON 测试的真实 repo fixture 补 credential/Node，保首失败输出，r2 通过；未改 production provider 或本人 normal seal。并行 Vite focused 的首次 component 运行记录了共用 websocket port 提示，单独 component-r2 通过；原 React Router future-flag 提示保在 stderr，不以其代替正常证明。
 
-本次两材料修订仅从原 assigned detached `5f3dfb02094f2fda7117f8770a57cdd2925e2943` 执行以下静态检查，capi/HOME/CODEX_HOME 沿原环境；argv/exit/stdout/stderr 和 diff 保在本人 `.local/draft-yaml-import/material-revision-sup4123-01/`。原 focused/typecheck/build 不重复。
+SUP4123两材料段仅从原 assigned detached `5f3dfb02094f2fda7117f8770a57cdd2925e2943` 执行以下静态检查，capi/HOME/CODEX_HOME 沿原环境；argv/exit/stdout/stderr 和 diff 保在本人 `.local/draft-yaml-import/material-revision-sup4123-01/`。原 focused/typecheck/build 不重复。
 
 ```sh
 node --check docs/pm/PM14/workers/draft-yaml-import-materials/run.mjs
 git -c gc.auto=0 -c maintenance.auto=false diff --check
 ```
 
-## 未来获授权的 normal 命令与顺序
+## 正常命令、顺序与实际结果
 
 调用者先独立写定不同 input/expected/YAML/edits，完整源据审其 typed/Compile 投影，再在所选 **root 事前不存在** 时封存五文件/hash/mode/作者时间。以下八参数全为绝对路径，runner 不写输入或期望、不生成它们，也不复用旧 run root。PM 取自己的原 seal，W 示例不作为 PM oracle。
 
@@ -122,6 +122,8 @@ sudo -n --preserve-env=HOME,CODEX_HOME unshare --net -- \
 
 Clients 访问放在 Certificates 读取后、原 Templates 导航前：`/clients`→`Exact Client ID`（`expected.compile.selected_client_id`）→`Read identity`→`Saved Node`（`input.target.ID`）。原 Binding 从 `input.bindings` 的同 NodeID/ClientID 选择。等待 BindingEditor 挂载的自动 DraftView GET 完成，核完整 nullable Draft/inbounds=null、原 Binding.InboundIDs、每个 Unavailable checkbox 仍 checked、missing 说明和 disabled Save Binding；不额外 Reload 或移除/Save/PATCH/Unassign 引用。原 nullableSaved→nullable 全库零写和非 GET guard 覆盖此访问，Templates 截图及五消费者保持。
 
+本次PM正常调用直接复用原W既有 `/work/xui/.worktrees/w14-draft-yaml-import-2247/.local/draft-yaml-import/draft-yaml-import-setup`（SHA256 a293c6113c23ef7c91bb190a9903b05b253a75c0c5db69da5a3dd0c33251b594）和 `/work/xui/.worktrees/w14-draft-yaml-import-2247/web/xpanel-controller`（SHA256 072caf1a2e55d0ab0db04fea2de7fee054a0d1581b494d8c1b22c22ae57af6af），来源与15产品blob已核；没有新build/copy。原五seal和八绝对参数只由原PM使用，入口/原件索引在Task，不公开业务值。
+
 root 保原五文件 bytes（YAML 使用正确文件名）、来源/binary/setup hash、argv/env、network/PID/exit、实际 HTTP/两完整 Compile body、全 DB snapshots、四文本核对、cancel/numeric/未消费字段和 Controller/Chrome 日志。被动 native-fetch 观察沿原代码调用同一 fetch/原 args/原 Promise，仅读 File 和实际 response.clone 记录原 bytes/header；Inspector 缓存读取失败另记，不能制造成功。首失败保 root、输入/期望、实际 body/错误/snapshot/截图及退出清理记录；不解封换输入、修 expected 或重复跑绿。
 
-本次修改后的正常链未执行，原一次公开 normal 的结果、日志和全部失败原件保持，额度仍为 1/1。本次交付仅含两材料及静态检查。Conditional Templates required/default/__none__/切换失效沿用原真实 component focused 证据，saved-template 条件的正常 UI 仍未观察；不新增 fixture 或 normal。可选 nullable Compile、DOM、SQL-WAL 及真实 Node/Core/Agent/SSH/流量不新增必跑要求，也不冒 PM accepted、PR/merge 或下一能力。
+PM interval11于2026-11-15T04:23:54.209946Z—04:24:08.649657Z以原五不同输入实际执行一次完整normal，passed/complete且原始六Document/五Version/metadata、两完整14响应/Config=json/全部状态和数组数字、File/Cancel/重开/Basic/六nullable consumer含Clients/restore与13全库快照逐链独核相符。运行时README SHA61425eaa与runner SHA bfbbfa4ad9616c3922815b4e43f051d7721897eae6a9d388431078a994325807固定；此后仅README结果说明变化，未重跑normal或产品检查。原W首公开normal及全部失败、interval10首依赖exit1、CDP两File request2/response2缓存缺项、只读Client traffic-policy GET404、npm阻止esbuild postinstall warning均保原。四主进程正常退出/六记录PID不存在及原封不变有据；新正常根和全部原件保留，不能重用。完整源码/输入来源及安全证据见Task interval11/12和原Issue2246/2247，五PM原值不供W/SUP。Conditional Templates required/default/__none__/切换按原JSON合同与component focused足够，saved-template条件正常UI未另观察；optional nullable Compile/逐阶段DOM/物理SQL-WAL/真实Node-Core-Agent-SSH-Apply-traffic不新增矩阵，A/applied仍fixture。完整产品PR和W生命周期由integrating PM负责，PM自身接受归档由SUP。

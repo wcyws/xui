@@ -4,15 +4,39 @@ Owner PM14-2246，直属稳定SUPERVISOR/#1403；领域tracking #1081；唯一�
 
 ## 完整目标与本Role用户要求摘要
 
-管理员在正常Xray明确当前已保存Node，选择完整Draft YAML文件，看到中央和本地编辑替换影响，Cancel零提交，明确导入保存完整Document，正常回读/同DB-key新Controller-browser重开后继续原编辑、Save和完整Compile。现#2243已交YAML下载与#2239 JSON导入分别复用；YAML reader及原HTTP/REST/页面接线已集成；原W一次公开Controller/browser用户链与原比较通过。PM派前不同输入normal的interval10首调用exit1保原；interval11原lock恢复后新增一次完整normal exit0/complete，本PM完整原始结果独核通过。产品终审、Waccept、PR/merge与PMdelivered仍由后续明确收口段负责。
+管理员在正常Xray明确当前已保存Node，选择完整Draft YAML文件，看到中央和本地编辑替换影响，Cancel零提交，明确导入保存完整Document，正常回读/同DB-key新Controller-browser重开后继续原编辑、Save和完整Compile。现#2243已交YAML下载与#2239 JSON导入分别复用；YAML reader及原HTTP/REST/页面接线已集成；原W一次公开Controller/browser用户链与原比较通过。PM派前不同输入normal的interval10首调用exit1保原；interval11原lock恢复后新增一次完整normal exit0/complete，本PM完整原始结果独核通过。SUP4140现已明确授权原PM完成两轴终审、唯一产品PR/正常merge、完整Waccept/归档和PMdelivered；PM自身验收仍归稳定SUP。
 
-直接复用是最高优先：原C27-F06一次WithTx/GetTx→target.Version+1→C10-F03→SaveTx/readback、原HTTP/Common/REST lossless和DraftEditor action/acceptView必须优先采用，不另造SQL/validator/缓存/配置来源或通用解析框架。普通技术先完整Reference自主择优；关键业务改变或业务删除须沿PM→SUP说明，不自行决定。SUP不管理/读取/验收W，Worker只归PM。首区间、r2窄段、4072/4079、c8 interval06及本actor interval07/08均已结束；4094原唯一result绑定01a1ba1e保持，SUP4121原五seal精确只读继续仅属本PM，SUP4123原唯一W两材料已交回4132并经PM亲核整合3b5ddc9。interval09两材料安全checkpoint4134已交回并结束。用户2026-11-15明确“继续自动推进”，稳定SUP现actual01a1dd43；本PM沿sup-manual-resume-20261115-pm2246-normal-once-01恢复原五只读caller用途及一次完整normal必要prepare/execute，interval10原固定入口首调用MODULE_NOT_FOUND/exit1已收下。SUP4138同一指令已实际完成一次原lock恢复和新增一次完整normal；interval11 exit0/complete后，本PM逐链独核完整原始响应与保全均通过。raw25例外仅旧c8，本任不继承；不新建或改input/expected/fixture、不改产品或可执行材料、不第二修正run/第三最小批次、终验PR-merge/Waccept/PMdelivered或第二能力。
+直接复用是最高优先：原C27-F06一次WithTx/GetTx→target.Version+1→C10-F03→SaveTx/readback、原HTTP/Common/REST lossless和DraftEditor action/acceptView必须优先采用，不另造SQL/validator/缓存/配置来源或通用解析框架。普通技术先完整Reference自主择优；关键业务改变或业务删除须沿PM→SUP说明，不自行决定。SUP不管理/读取/验收W，Worker只归PM。首区间、r2窄段、4072/4079、c8 interval06及本actor interval07/08均已结束；4094原唯一result绑定01a1ba1e保持，SUP4121原五seal精确只读继续仅属本PM，SUP4123原唯一W两材料已交回4132并经PM亲核整合3b5ddc9。interval09两材料安全checkpoint4134已交回并结束。用户2026-11-15明确“继续自动推进”，稳定SUP现actual01a1dd43；本PM沿sup-manual-resume-20261115-pm2246-normal-once-01恢复原五只读caller用途及一次完整normal必要prepare/execute，interval10原固定入口首调用MODULE_NOT_FOUND/exit1已收下。SUP4138同一指令已实际完成一次原lock恢复和新增一次完整normal；interval11 exit0/complete后，本PM逐链独核完整原始响应与保全均通过。raw25例外仅旧c8，本任不继承；本SUP4140收口段只整理获授权九文档/三catalog精确字段与原Issue并完成唯一PR、merge、Waccept/归档及完整PM交付；不新建或改input/expected/fixture、不改产品或可执行材料、不第二修正run/第三最小批次或第二能力。
 
 源文件只提供Document，目标由当前path明确；目标当前Version+1、原CreatedAt/LastApplied保持、本次DB UpdatedAt。缺目标不初始化；不merge/默认填充，不复制源Node/身份/Binding/A-B/history，不自动Compile/Push/Task。原基础schema可保存而暂不可Compile；null/presence/typed大整数及RawMessage完整值保持，原JSON输入/错误/无query/单值1MiB等现行为不能因新格式悄悄改变。格式选择和读取技术在本次冻结明确，可作必要题内适配，但不得使用JS Number/通用float往返损失原导出能表达的值，不新加未要求的协议/Core/Binding限制。
 
 <a id="当前本任区间唯一同任务继任与公开结果只读复核"></a>
 
-## 当前本任区间结果：SUP4138 锁依赖恢复与一次PM完整normal独核通过
+## 当前本任区间：完整产品终审与唯一PR收口（SUP4140）
+
+稳定SUP actual01a1dd43-fda2-76f2-8a83-1c34c6eaa46f已独核interval11完整正常证明，sup4140-pm2246-product-closeout-03授权原PM actual01a1ba1e-1f87-7080-8fc1-4539da7315fc沿原assigned/branch/Issue2246-tracking1081完成本能力收口，已handled4141。唯一W14-2247的完整实现、原公开normal和最终4132两材料均由本PM亲验；无新增W工作或形式回执。
+
+```json
+{
+  "scope": "对本题完整有效合同、原15产品/8材料、实际provider/consumer/Reference与最终全部差异作Standards和Spec终审；复用固定focused/typecheck/标准build和interval11一次PM完整normal。沿原branch fresh查唯一PR，不存在创建并attach_artifact，有则继续；无遗留且必要检查满足后正常merge，核实际merge/main/remote head。仅授权九文档本题current与原catalog精确字段，永久owner/其它能力/边不改。验完整W实现/Wnormal/最终4132材料与PM独验合格后，由PMclose W/验accepted和原生archive/Issue2247，再产品2246/1081本题收口与安全终包report delivered；PM自身accept/archive归SUP。",
+  "end_condition": "最终Standards/Spec review、唯一PR正常merge、完整W验收/真实归档状态、必要current/原Issue及原资源保全安全终包交SUP；或首具体产品/版本/执行冲突/拒绝保原交decision。本任到完整本能力交SUP即结束，不跨能力；若登记archive机械待办，精确对象/owner/恢复，不冒完成或重启accepted Role。",
+  "review_triggers": "actual/assigned/配置/queue/单写或版本冲突，产品/可执行材料反证或业务删除，新input/expected/运行/私料范围，平台拒绝/unknown、上下文不可靠。原五仅本PM只读，不raw25/177/r1/private-author-oracle/实际DB-WAL-key-config；不产品暗改/新normal/npm/build/provider/VM/SSH/NAS/helper/Reviewer。"
+}
+```
+
+**产品与完整证明。** 原15产品、setup/run和五公开输入/期望按固定5eb0de0f/4b8a4a26源复用；两材料修订已整合3b5ddc9f，run.mjs仍bfbbfa4a。首focused/REST/component、TestBuildRouter(105)、strict typecheck和标准production build按相同产品blob复用，材料语法检查按interval09复用。本PM派前独立五seal与W公开五份各自不同，未从W或实际输出制造期望。interval11于2026-11-15T04:23:54.209946Z—04:24:08.649657Z仅一次完整normal passed/complete；六完整Document、五Version/metadata、两完整14字段Compile及Config=json/数组顺序/数字词元逐链独核相等。
+
+File Cancel三零、两原File六字段保存、同DB-key新Controller/profile无Save回读、Basic四local先核再Save、nullable六consumer含Clients原Binding missing/checked/说明/disabled Save的自动GET、显式restore保edited均有原证据。13快照各65schema/29表/173列/44行/1opaque BLOB完整保全，10项清单只逐项必在；六个全库零写边界、28独立表/其它Draft六字段/身份Binding/A-B/watermark/history/revision/applied均保持。九数字七项适用保存、两项仅source metadata，B_version仍未消费。原四主native stop exit0、六记录PID fresh均不在，parent namespace不变；一个旧sshd namespace不可读且开始早于本次，不改它。
+
+**终审与必要文档。** 本PM以main dd97376f、head36fc7c81、merge-base26f1aa8b亲审全部本题差异；15产品和8材料在5eb/4b/head/W79283e5及原合并预览树的23blob一致。main已验收导出能力与本题产品没有交叉，仅五共享文档自动合并，未重验旧accepted。Standards与Spec分别核完整有效Task/原JSON nullable与最小独验合同、F03、实际provider/consumer/Reference：产品和可执行材料无可操作反证。本次只在九个获授权文档的本题current、结果说明与三catalog精确字段同步已核能力；运行时4b源与此后文档差量分开，原完整合同、所有已结束区间及其它能力保持。完整最终base/head、两轴判断、文档全文复核、PR/main与W生命周期事实见interval12终包及原Issue，未预写未来merge/accept/archive。
+
+**限制与原件。** Conditional Templates的required/default/__none__/切换沿原JSON122/243与固定component83—90已足够；saved-template条件正常UI未另观察，optional nullable Compile/逐阶段DOM/物理SQL-WAL/真实Node-Core-Agent-SSH-Apply-traffic未新增必跑或冒证，A/applied仍fixture。原CDP两File request2/response2缓存缺项、Client未配置traffic-policy只读GET404、npm esbuild postinstall被阻止warning保留；完整字节/返回依据原被动native-fetch，六业务写和全部目标Draft GET200。interval10首环境exit1、原W/r1-r2/925/SaveTx/focused/static/29对10反证及自有诊断错误全部原址保全，不修到绿或重置次数。原W normal quota1used1保持。
+
+五原seal仍仅本PM精确只读，SUP/W不读业务值；不扩旧r1/raw25/177/private-author-oracle/实际DB-WAL-key-config读取。normal-original-r2-once-01已存在，成功失败原根/响应/截图/日志/profile/输入及旧树refs/cache/其它资源留原址，不复用或回收。原parent status拒绝保持停止；本任无新npm/build/normal/provider、input/expected/fixture、产品或可执行材料修订、第三最小批次/第二修正run/helper/VM/SSH/NAS。
+
+**续任三依据与交清点。** 同PM已亲读原五并执行/独核完整链，直接终审和收口可保持原证据判断连续；冻结产品/原封/完整比较与fresh身份、完整queue和Git/Issue互证可靠；只续到本能力完整交稳定SUP或首review触发，不跨第二能力。唯一产品PR、实际合并/main/remote head、完整W接受/原生归档与原Issue由本PM按本授权完成并如实交回；PM本人accept/archive归SUP。机械归档尾项若存在，写明原对象/owner/恢复，不重启accepted Role。安全终包仅授权精确白名单读/hash，嵌套原件路径只是索引；已冻结interval11 checkpoint/25安全包不改。Git逐条关闭gc.auto/maintenance.auto，只允许正常合并后的本题远端head删除，本地所有树/ref保留。
+
+## 上一有限区间（已结束，interval11原记录）：锁依赖恢复与PM完整normal独核通过
 
 原唯一PM actual01a1ba1e-1f87-7080-8fc1-4539da7315fc/assigned/branch/Issue2246-tracking1081/唯一W保持，稳定SUP actual01a1dd43-fda2-76f2-8a83-1c34c6eaa46f。sup4138-pm2246-dependencies-and-normal-once-02 已handled4139，明确串行授权本PM在assigned一次原 npm --prefix web ci，原createRequire(web/package.json)加载lossless-json检查成功后，再新增一次完整normal；不再等准备checkpoint或单独许可。interval10首启动exit1/外层0/无root与24原安全SHA完整保留，新次数不重置原失败或Wquota。
 
