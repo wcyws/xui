@@ -1,14 +1,22 @@
 # PM13 参考选择
 
-## #2250 参数化受控命令模板的派前来源
+## #2250 参数化受控命令模板的实际来源与取舍
 
-上级派前已核现 XUI 原 Task/Dispatcher/SSH/正常 System/Tasks 主链，首选直接调用并只作必要适配。原 `CustomCommandService` 保存完整 command，不能据此推 secret 参数已安全消费；现自存库没有参数 provider。PM 首段须实际核完整定义、注册、调用与所需差异，并在此原位写实际采用的版本、源码及理由。
+本人PM13-2250在 `da4532e7`/首授权 `60114a64` 亲读定义、注册、consumer和适用Reference后，选现XUI + Go标准库 + Node已有系统工具。未移植外部产品代码、未改go.mod/go.sum，不继承外部配置/执行平台。完整目录、API/secret/Node接线和证据见 [首合同](workers/command-templates.md#首合同模板目录参数和用户结果)。
 
-1Panel 固定 `e7ef35740ccd5ea026e091ee15168a2ba35ab923` 的 CommandOperate/Create/Update、单条 onSubmit 和 loadCommandTree/executeCommand 只证明保存/选择完整文本后直接送 PTY。2026-11-15 上级只核 fresh HEAD `c4ff0603caf3e067fa1e2781e4b9a3c3185b3bf7`，尚未比较本次相关差量；不沿用 #2235 的旧 fresh 结论。不能把它当参数化或本项目确认边界的 provider。
+| 来源及实际版本 | 亲读适用完整单元 | 采用/差异 |
+|---|---|---|
+| 当前XUI产品 `da4532e722b2c494681972da6e52f35eed3fd9e4` | systemops/custom_command、custom_command_output；Task Dispatcher/Registry/Feedback；Run/RunStream；app/router/start；SystemPage/CustomCommandPanel与REST；command contract/IPC registry/dispatch、RunAgent；CLI forwardCommand | 直接复用单Task/队列、一次admission、UTF-8双流生产者、原Feedback/库/Tasks、shared auth/trust、同CLI/UDS unary。原F11写完整command不能承载secret；RunStream无stdin，选现Run。缺system.command provider和新source必须补实，不复活accepted2235/2041 |
+| Go实际 `go1.25.0`，与go.mod一致 | 本机 `/usr/local/go/src/text/template/doc.go` 信任/无自动escaping说明、option.go的missingkey、exec.go Execute完整单元；Go标准库BSD3许可 | 直接text/template.Option("missingkey=error")；只固定受控模板，shell值复用XUI cleanupQuote，curl配置按消费语法单独quoting；公开投影先排除secret原值，再renderer，不把标准库当自动shellescape |
+| 实际curl `8.5.0`（本机8.5.0-2ubuntu10.11） | 本机curl --manual的--config完整单元：双引号/反斜杠escape、stdin "-"、即使用-K仍会读取默认curlrc；-q为首参数禁用 | 固定curl -q/config-stdin、Basic/HTTPS、无redirect、限时、body/headers丢弃/状态码；固定安全stderr。无密码shellargv、verbose/debug或原值ReplaceAll。首接口只核本地HTTP消费，不冒TLS或生产选项已证 |
+| OliveTin fresh `1fbd2150273b8f4ad62b4af83f7affbc2335bd11`，AGPLv3 | config.Action/ActionArgument；executor参数准备/parseAction分支；arguments的parseExecArrayAction/parseActionArguments/redactShellCommand/TypeSafetyCheck；log_arguments完整筛选单元；tpl/templates.go全文 | 采用显式action/参数、执行原值与password显示/保存分离、missingkey=error成熟模式；直接XUI/stdlib实现，不复制AGPL源码。debug raw参数日志和对shell原值ReplaceAll不作为secret证明；entities/env/ACL/cron/restart/通用parser不属于本题 |
+| 1Panel固定 `e7ef35740ccd5ea026e091ee15168a2ba35ab923` 和本人11-15 fresh dev-v2 `c4ff0603caf3e067fa1e2781e4b9a3c3185b3bf7`，GPLv3 | 两版CommandOperate、CommandService List/SearchForTree/Create/Update、单条onSubmit；固定loadCommandTree/executeCommand和fresh loadCommandTree/sendToTerminals/handleQuickCommandChange | DTO/service两版字节相同，单条onSubmit保存调用同一；fresh终端改store发送仍只把所选完整文本加换行送PTY，未提供参数模板/秘密边界。#2235结论按版本保留；本题不采用PTY消费者、不复制GPL实现 |
 
-补充同类 [OliveTin 固定源](https://github.com/OliveTin/OliveTin/tree/1fbd2150273b8f4ad62b4af83f7affbc2335bd11)：上级读 `config.Action/ActionArgument`、executor 参数准备/解析分支、arguments 的渲染/类型/显示函数、log_arguments 保存筛选及 `tpl/templates.go` 全文。它使用 Go `text/template` 的 `missingkey=error`，区分 action/参数、执行原值与 password 显示/日志；但 debug 参数日志和原值 ReplaceAll 不能直接作为 XUI secret 保全方案。AGPLv3；目前未复制产品代码。实体/环境/旧语法/ACL/队列/cron/restart 不属于本题。
+本人 `2026-11-15T08:10:44Z` live核两上游默认分支，OliveTin与SUP提供固定源相同；1Panel四个相关文件已取fresh精确SHA到本人local并直接比较，不能沿用旧fresh日期冒当前结论。1Panel DTO blob `59d40704f517e54b3fd4733741ddd0a183a85e0f`、service `099f5f37f56a120757bf93b3a55fdde1aee29dbd` 与固定一致；operate `44a24e2965780e89146add216e43a0c14e4ca883`、terminal `a2a6889e2def9a8584dc10f83950ba1bc64bb345` 的必要consumer全文已核。 [1Panel固定源](https://github.com/1Panel-dev/1Panel/tree/e7ef35740ccd5ea026e091ee15168a2ba35ab923) · [本次fresh](https://github.com/1Panel-dev/1Panel/tree/c4ff0603caf3e067fa1e2781e4b9a3c3185b3bf7) · [OliveTin精确源](https://github.com/OliveTin/OliveTin/tree/1fbd2150273b8f4ad62b4af83f7affbc2335bd11) · [Go1.25模板选项](https://cs.opensource.google/go/go/+/refs/tags/go1.25.0:src/text/template/option.go) · [curl8.5配置文档](https://github.com/curl/curl/blob/curl-8_5_0/docs/cmdline-opts/config.d)
 
-精确公开源、hash 和上级实际读取范围存 `/work/xui/.local/supervisor-independent-capability-20261106/manual-resume-20261115/sup4142-closeout/reference/` 及 `capability-decision.md`。PM须亲读适用完整单元和当前库源码，确定直接调用标准库/XUI或必要最小移植，记录来源/许可证/差异与首实际结果；上级调查不能替代领域冻结或产品证明。
+SUP的公开来源入口 `/work/xui/.local/supervisor-independent-capability-20261106/manual-resume-20261115/sup4142-closeout/reference/` 和capability-decision.md已按本题亲读；不是旧author/oracle入口。关键OliveTin公开源码SHA256：arguments `b53d661722325e7f6b9a64f78c5b3ef186dc3c643edab608da0580e9fecf6e04`，log_arguments `eb1a35a8a7985f1780367cc1df0dea1550cc9f32f4a08bfc0069adedaadc4aed`，executor `c43aadf8550275f1a623a96fa5b9c598536270a486ba031ef68e6f9a6295be77`，config `03f490d818e07a69f614841a133cd8c5bdfcda4d73fda8af79947ea7716872b6`；完整来源/hash与AGPL许可保SUP公开reference/sources.json，本人fresh收据和读取的source保自有local。
+
+首证据根 `/work/xui/.worktrees/pm13-command-templates-2250/.local/command-templates/interval-01-20261115/`。input/expected在08:02:32Z事前独立封存；08:04:22–08:04:31Z唯一实际renderer→stdin→/bin/sh/curl调用，13检查true，一次真实Basic-auth消费、200换行/exit0、正文不输出、missingkey零追加执行。公开Task序列化投影不含password；当前原TaskLog接口确实拒绝node.command.template。原seal/首stdout/stderr/receipt和hash不改，没有第二修正run。此结果不证明生产Task/SQLite/Node/HTTPS/正常System或sameDB/key；N12-F01缺provider和跨owner的planned edge已在完整Task列来源/差异/影响交SUP，不靠Reference猜造第二事件平台。
 
 ## #2235 System 自存快捷命令
 

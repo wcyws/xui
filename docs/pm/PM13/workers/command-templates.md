@@ -26,28 +26,221 @@ assigned `/work/xui/.worktrees/pm13-command-templates-2250`，唯一分支 `code
 
 现有 #2235 的中心状态/正常 System/直接调用章节、#2041 的完整产品输入执行结果及直接依赖按版本复用；不恢复 accepted PM/W。上级完整选题/源码读取与保全依据为 `/work/xui/.local/supervisor-independent-capability-20261106/manual-resume-20261115/sup4142-closeout/capability-decision.md`，最新有效比较的旧前提已逐项说明，无需再全局重选。
 
-## 必须冻结的完整合同及真实接点
+## 首合同：模板目录、参数和用户结果
 
-1. `C25-F10 RunCommandTemplate(nodeID, templateID, params)` 的明确受控模板来源、可供用户选择的完整最小有用范围、参数定义/值、渲染及 secret 除外的最终显示。不得把 #2235 任意自存文本记录改名冒参数化 provider，也不能把本地测试 printf 示例冒正式产品目录。先按既定 System 需求和成熟模式核具体范围，原位说明采用/不采用的实际原因；本首合同须回答清楚，不能留给 Worker 猜业务。
-2. 输入从正常页面经明确模板 ID/params、当前 Node/原认证到一次 Task 的真实生产调用链。选择、参数编辑、重新读取、Cancel、source/Node 换代需和原 System 的明确确认/共享 pending 相容；Cancel 零执行，202 仅接受。只核本新增的关键行为，不重做原八操作全部矩阵。
-3. `API_COMMANDS` 规定中心解析模板后复用 `system.command`，当前 `N02-F19/N11-F09` 没有实际实现；C25-F10 当前 calls 又指向共享 C05-F05。必须核该约定的适用来源与真实依赖，不把缺实现说成已接，不静默删约定。若需必要 Node 适配/注册，它属于完整结果的候选路径与同一 PM 集成责任；任何实际跨域冲突先交 SUP，首段不改生产源。
-4. 原 `CustomCommandService` 实际将完整 command 写入 Task payload，再经一次性 admission/单 Dispatcher/共享 RunStream/原 UTF-8 双流持久日志。secret 模板不能直接套该明文持久路径。按完整合同确定执行原值、可显示/可存的结果、必要输出边界和失败语义；不套通用秘密平台，不新增与本次参数无关的安全专项，不隐式缩减原 F11 行为。
-5. Task 接受、真实执行/退出、输出完整性、持久结果与未知各自有来源；旧未完授权不重放，网页关闭不伪称取消后台。模板执行不改独立 Draft/Binding/A-B/history/host trust，可能影响实际系统的命令必须有准确目标和影响确认。最终行为、状态保全及同库重开的证明由完整产品链交付，不从原接口 PASS 推断。
+本首合同采用两个固定内置模板，版本均为 `1`。目录由当前 Controller 的 C25-F10 直接提供；管理员不上传脚本、管理模板文件或把 #2235 文本记录变成模板。它们覆盖 System 的准确系统日志读取和带一次性账号参数的 HTTPS 状态读取，不新增系统修改业务。
 
-原 XUI 直接复用候选：`systemops/custom_command.go`/`custom_command_output.go`、原 Task/Dispatcher/Feedback、共享 sshtransport、`httpapi/systemops/custom_command.go`/common、`app/controller.go`、`httpapi/router.go`、`SystemPage.tsx`/`CustomCommandPanel.tsx` 与 REST/Tasks。所有调用必须实际核到定义、注册和 consumer，不能只列路径。
+| ID / 名称 | 必填参数，均无默认值 | 最终行为及输出 |
+|---|---|---|
+| `journal-unit` / 读取准确服务日志 | `unit`：一个完整、准确的 `.service` ID，复用现 `CleanupSelection.Valid` 的单 service 身份规则；不接受路径、通配或空实例。`lines`：十进制字符串 1–200，无前导零 | 在所选 Node 非交互读取最近 N 条日志；原 stdout/stderr 和真实退出分别回原 Task。无日志仍按 journalctl 的实际结果显示，不宣称服务存在或运行 |
+| `https-basic-status` / 读取 HTTPS 状态 | `url`：公开的绝对 HTTPS URL，有 host、无 userinfo。`username`：公开、非空 UTF-8，无冒号及 ASCII 控制字符。`password`：secret，非空 UTF-8，无 ASCII 控制字符；引号、反斜杠、空格和非 ASCII 原值保留，不 trim | 从所选 Node 向该 URL 发一次 Basic-auth GET；核验正常 TLS 信任、不跟随重定向，连接/总时限 10/30 秒。只返回 curl 的真实 HTTP 状态码和真实进程退出；响应正文/headers 不输出。HTTP 401 与 curl 退出 0 分列，不能把进程成功说成认证成功 |
 
-## 首实际接口与后续最小证明
+参数集合必须恰好匹配所选模板，值均为 non-null string；缺失、额外字段、重复 JSON 字段、错误类型及尾值拒绝。复用原 common 请求大小和错误信封，不新增参数平台或额外理论限制。URL 按原字符串消费和显示，解析仅核上述 HTTP 输入边界，不悄悄规范化。password 不做复杂度要求。
 
-PM 在自己的 `.local/command-templates/` 用新的普通公开 literal 和事先独立预期，实际调用所选成熟渲染接口、真实本地 shell 或必要原 SQLite 接口，证明参数进入命令/实际消费及显示边界；按最不确定处择最小调用。原样记录第一个结果/反证，source-only、局部接口、完整 normal 分开。可以自行准备假名/公开 dummy secret 测试值，不读任何历史私料或凭据；不得用 fake/no-op 执行器替代实际消费。
+`journal-unit` 最终命令为 `journalctl --no-pager --output=cat --unit=<quoted unit> --lines=<canonical lines>`；准确 unit 直接复用同包 `cleanupQuote` 的 POSIX 引号函数，不调用服务清理流程。
 
-首次明确反证保原交 checkpoint；不要反复改输入/期望凑通过。必要本地依赖允许，版本/pin和实际来源记录；若必须增加环境/运行规模，先交所缺接口/owner/下一动作，不在首段擅自扩成远端或正常 UI 运行。
+`https-basic-status` 的完整固定 shell 为：
 
-首 checkpoint 同时交：未来精确产品/可运行材料/文档路径和 catalog 字段候选、W 一体化结果与 PM 预先不同输入独立亲验安排。最终最小正常证明必须含正常嵌入 SPA 选择模板/参数/安全显示、Cancel 零执行、明确 Confirm 一次原 Task→真实 Node 消费、原日志/真实退出或 unknown、同 DB/key 新 Controller/browser 回看不重放及必要状态保持。材料随实现/接线交付；不另建测试专项，不复制旧全部业务矩阵。
+~~~sh
+curl -q --config - --basic --request GET --proto '=https' --silent --output /dev/null --write-out '%{http_code}\n' --connect-timeout 10 --max-time 30 2>/dev/null
+rc=$?
+if [ "$rc" -ne 0 ]; then printf 'HTTPS request exited %s\n' "$rc" >&2; fi
+exit "$rc"
+~~~
+
+stdin 是 curl 配置两行 `url = "<escaped URL>"`、`user = "<escaped username:password>"`。直接调用 Go `text/template` 的 `missingkey=error`；配置值按 curl 的双引号语法转义反斜杠和双引号。输入不进入 shell 插值，`-q` 为第一个参数，禁用额外 .curlrc。固定 stderr 只含实际退出整数；禁止 curl verbose/debug、响应正文/headers 或配置诊断进入公开结果。HTTP 状态本身是本模板选择的真实输出边界；此规则不缩减 F11 任意命令的完整双流。
+
+公开渲染先从类型化参数排除 password 原值，以 `<secret>` 替代，再调用同一 renderer；不得对执行串或日志做原值 ReplaceAll 冒秘密保全。最终确认完整展示公开命令、公开 stdin、Node 的当前 alias/ID/host/SSH port/账号、模板 ID/version 和下述影响。目录元数据不带用户值。
+
+**影响确认：** journal 模板只读所选服务日志；HTTPS 模板说明请求由该 Node 发往所示公开 URL，Basic 凭据将交给该 HTTPS 目标，返回状态及进程退出，正文不显示；两者无系统安装、重启、清理、tuning 或 Core/Draft 写入。执行身份为现 SSH 账号，经现 CLI/UDS 交给 root Agent；不加 sudo 或偷偷改服务账号。缺 journalctl/curl、Node CLI/Agent 或 root 权限如实报错；没有实际子命令退出证据时为 unknown，不能自动安装或退回明文 F11。
+
+## 正常 System 和 API
+
+初始模板、Node 和参数均无执行选择。目录来自当前 ApiClient；用户明确选模板和当前保存 Node、填写参数后点击核对，取得公开 preview，再明确 Confirm。Cancel、参数编辑（包括改回同值）、模板/source/Node/list 换代、重新读取、其他 System 操作和 unmount 均使旧确认失效。复用 SystemPage 当前统一 pending ref 和读取 generation，所有现有确认互相失效；迟到的 preview/202 必须匹配本次 source、读取代、模板/version、Node 和参数代。只补本能力的边界测试，不复活原八操作全矩阵。
+
+preview 不创建 Task、不启动 SSH。Cancel 零 run/Task/执行；最终按钮到实际请求 settle 期间全页共享执行锁，一次 Confirm 只 POST 一次 run。secret 仅留当前输入/确认闭包，Cancel、source/Node/template 改变、unmount 和 run settle 后清除引用与输入，不进 localStorage/sessionStorage 或错误详情。普通网页关闭不取消已接受 Task。
+
+C02-F01 新增三条薄领域路由，沿原 common request_id/no-store/envelope：
+
+| 路由 | 输入 | 输出与副作用 |
+|---|---|---|
+| GET `/api/v1/system/command-templates` | bodyless/queryless | 200 `{templates:[...]}`；每项恰 `id/version/name/parameters/effect/output_policy`，参数项恰 `name/label/type/required/secret/help`；type 为 string/integer。固定上述两项，零 Node/Task/SSH |
+| POST `/api/v1/nodes/{id}/command-templates/{template}/preview` | 恰 `{template_version:"1",params:{...}}`，版本与当前目录准确匹配 | Node.Get + 参数验证 + 纯 renderer；200 恰 `node_id/template_id/template_version/params/display_command/display_stdin/effect/output_policy`。params 是公开参数投影；journal 的 display_stdin 为空字符串，HTTPS 为 masked 配置。零 Task/admission/SSH |
+| POST `/api/v1/nodes/{id}/command-templates/{template}/run` | 与 preview 同一精确 body，重新核版本/Node/参数 | 原 202/no-store 的 queued 九字段 Task，kind `node.command.template`，node_id 匹配。C25-F10 只接受一次本进程 admission；202 只证明接受 |
+
+版本是固定目录的版本一致性检查，无 preview token、通用 CAS、持久执行许可或二次配置源。原 `RunCommandTemplate(nodeID, templateID, params)` 的参数化职责保留，preview/目录是同一完整 Function 的附属接口。REST/mock/unavailable 三套 ApiClient 同步三方法；mock/unavailable 返回真实 unavailable，不伪造目录或成功。
+
+202 后只连接原 Task/Tasks 页面；用户看真实日志和领域结果，不能从按钮、HTTP 202 或 runner 状态推断成功。新的明确用户操作可以创建新 Task，刷新、页面恢复和未知结果均不自动重试。
+
+## 已亲读的真实 provider–consumer 与必要 Node 接线
+
+核查基于产品 `da4532e7` 和首授权 `60114a64`，定义、注册与调用分别取证，未把计划接口当 provider。
+
+| 完整单元 / 源码 | 当前事实 | 最小完整接线 |
+|---|---|---|
+| PRODUCT 的 Task API ownership；ARCH 的 System 装配单元；C02-F01/C29-F13 | SystemPage→REST→领域服务→原 Task/Dispatcher/Feedback/Tasks 已运行；router 当前 105 条。templates 尚无生产 provider/consumer | 同原构造根装配新服务、kind、三路由和 System panel；预计 108 条须未来实测 |
+| C25-F10 / API_COMMANDS command-templates 与 system.command 单元 | calls 目前写 C05-F05；API 明确“中心解析模板后复用 system.command”。源码没有 RunCommandTemplate 或 system.command 注册 | 保留 system.command 约定，不能删掉 Node 原语或冒实现已交；用现 C05-F04 的 stdin 完成传输 |
+| C25-F11 `systemops/custom_command.go` / `custom_command_output.go` | 原 command 全文进入 Task payload；一次性 admission、单 Dispatcher、RunStream、原 UTF-8 双流生产者和 Feedback 已接 | 复用 admission/Task/输出生产者的现有结构和直接可调用 helper；新服务只保存公开投影，不能调用 F11 明文入口来带 secret |
+| C05-F04 `sshtransport/run.go` / C05-F05 `run_stream.go` | Run 接受 stdin[]byte，诊断只记 command_name；RunStream 无 stdin | 使用同 ConnectionManager/原认证与 host trust 的 Run，不新增 SSH 签名、owner 或平台。C25-F10→C05-F04 明确替换该 planned call；F11 保持 RunStream |
+| `cmd/xnode/snapshot.go` 的 forwardCommand；`internal/contracts/command/command.go`；`ipc/common/handle_command.go`/registry | command.xui/v1 + request_id、NDJSON 单一 response，成功/失败可有领域 data；没有流帧。CLI 已核 request_id 并保响应。Agent RunAgent 用同 DB identity 构造唯一 registry，尚无 system.command | 新 `xnode system command --json` 直接复用 forwardCommand，stdin→原信封→同 UDS registry→N02-F19→N11-F09；不改通用 framing/response，不新增 streaming |
+| N02-F19/N11-F09 | catalog 为 command/stdin、root 非交互；两个 provider 目录尚不存在。标准 bootstrap 的 ServiceUser 是 root，其他部署不能据此假定 root | N02-F19 薄验证/注册适配，N11-F09 用现 Node ID 和实际 EUID 核 root，标准 /bin/sh -c 与 stdin，一次进程，完整分离输出/真实退出或 unknown |
+| `contracts/task/log.go` / `migrations/controller/tasks/migrations.go` | ValidInput 的闭合 source 没有 node.command.template；首真实调用返回 false。SQL source 为 TEXT，无对应 SQL allowlist | 原 source 常量/ValidInput 添加一个 source；原 Feedback/库/SSE/Tasks 通用 string 直接消费，不迁移 DB |
+| N11-F09→N12-F01 / N12-F01 完整单元 | catalog 声称调用 PM09 AppendEvent(type,payload)→sequence；当前 node/events 只有现 runtime/recovery 单元，没有该 provider；职责写 quota/reset/restart/cert/deploy | **待 SUP 明确的依赖处置**见下一段，首段不修改 catalog、不实现跨 owner 事件框架、不制造 sequence |
+
+新的领域请求 DTO 放 `internal/contracts/systemops/command.go`，不把领域字段塞进通用 command contract：
+- request 恰 `node_id/task_id/command/stdin`；node_id 是现 Meta 身份，task_id 为当前外层 Task ID，command 是固定模板最终 shell，stdin[]byte 是私有配置（journal 为空）。
+- data 恰 `node_id/task_id/started/stdout/stderr/exit_code/output_complete/error_code`，stdout/stderr 为分离 bytes，exit_code 为 nullable integer，其余为安全 typed 字段。
+- Node 核本机 ID 和精确 schema，Task ID 只校验非空合法 opaque 形状并原样关联，不查或新建 Node Task 授权库。CLI 用原 request_id 关联；中心只采匹配 Node/Task 的领域 data，不能把 CLI 的退出或 wire/诊断当成模板命令退出/stdout。
+- 传输固定 CLI `/opt/xui/bin/xnode system command --json`；整个领域 JSON 经 SSH stdin 传入。secret 不在 shell argv、通用 error/context 或 response data。
+- Node 返回完整单一结果后，中心直接复用 UTF-8 输出生产者→C06-F05。日志在 Node 完成后写入，不承诺实时逐字流；原 Tasks 仍正常 SSE/持久回看。
+
+**需要直属 SUP 的一项裁决：** 真实来源为 FUNCTION_CONTRACTS 的 N11-F09 Calls、N12-F01 Owner/Responsibility/Output，以及 active_call_edges 的 N11-F09→N12-F01。与源码的差异是 provider 不存在且跨 PM09；把它悄悄略过会虚报 catalog 调用，把新事件平台加进本题会扩大原目标。建议本能力以原中心 Task/TaskLog 为持久执行结果，明确该 planned Node event edge 不作为 #2250 执行前置，N12-F01 能力保留独立待交；SUP 在下一有限区间明确相关 calls/called_by/edge 字段处理。此建议尚未获裁决。冻结用户/API/secret 和其他独立接线不等待该字段，产品实施依赖这项 owner 处置和未来 allowlist 授权；不联系 PM09 或 accepted 角色。
+
+## secret、Task 状态及同库重开
+
+执行原值仅在当前 run 的请求、不可变一次性 admission、SSH stdin/CLI/UDS 和本次 Node 子进程内存使用。Task 持久 payload 恰 `node_id/template_id/template_version/params/display_command/display_stdin/effect/output_policy/outcome/exit_code/output_complete/error_code`；params 排除 password 字段，display_stdin 使用 marker，其他字段为公开投影或固定安全值。元数据、202、GET/SSE/DOM、系统日志、TaskLog、Task payload/SQLite 和 restart 输入不存原 password、私有 stdin 或可恢复凭据；不存真实 password 的 hash，不做日志搜索替换。普通公开 URL/username 按其明确的公开字段保存，不承诺清洗与本参数无关的系统日志。
+
+状态与证据分开：
+- queued：原 CreateTask 与不可变 admission 在 Dispatcher 的同一接受锁内完成，退出 null、output_complete=false。执行只受进程 ctx 控制，网页关闭不取消。
+- running：TaskRunner/Feedback 记录开始，只 LoadAndDelete 一次 admission；无 admission 的旧 Task 不执行。
+- completed / failed：只有匹配的实际 Node 子进程非负退出整数才填写 exit_code，0 为 completed、非0 为 failed。Node 已收齐 stdout/stderr 且中心全部日志/领域结果实际写入，才 output_complete=true；非0 也可具有真实完整输出，不能沿用 SSH CLI exit 冒子命令 exit。
+- 退出缺失/信号/传输中断/领域信封不匹配为 unknown，exit_code=null，output_complete=false，保留实际已经收到并提交的命令输出；不把 wire 片段充成输出。权限/工具启动前的明确拒绝为 failed、exit null，并给固定 error_code，不能假称已执行。
+- Feedback/结果写入失败保原提交前缀和实际首错误，不补写假成功、不重放来凑输出。原 runner 终态与领域执行事实各自保存；unknown 对应失败 Task，不能变成 exit 0。
+
+新服务的 RecoverInterrupted 在同原启动序列、Dispatcher.Start 之前将本 kind 的旧 queued/running 分类为 failed/unknown，保原安全输入和已提交日志；不恢复 secret、不从 payload 重建授权或 Node 调用。原 terminal 不改。不同 PID、同 DB/key 和新 browser 从原 Task GET/SSE/SQL/DOM 回看，真实 fixture 请求次数保持；模板执行不改独立 Draft/Binding/A-B/history/credentials/host trust、Node identity 或其他 Task。
+
+本能力没有 Node 持久 dedup/第二队列/缓存/事务重放库；既有进程 Dispatcher + 一次性 admission 就是一次接受的一次执行来源。Node 断连后可能仍完成，UI 必须保 unknown，不能自动创建第二次请求。
+
+## 首次实际接口结果和来源
+
+PM 的新公开 dummy 与完整手写独立 expected 于 `2026-11-15T08:02:32Z` 封存后执行；不读取旧 oracle、输出或个人私料。唯一一次 `go run -mod=readonly` 于 `08:04:22–08:04:31Z` 调用 Go1.25 text/template→/bin/sh→真实 curl8.5 stdin→loopback Basic-auth receiver。receiver 比较独立的 username/password/GET/path，并故意回应含 URL-escaped/quoted dummy 的正文。
+
+结果：13 项断言均 true；准确消费 UTF-8/单双引号/反斜杠/literal shell substitution 文本，1 次请求，stdout `200\n`、stderr 空、exit 0；公开 config 的完整 bytes 与封存预期一致，missing key 拒绝且零追加执行。真实当前 Task 类型的公开序列化无 password 原值/字段，当前新 TaskLog source **被拒绝**。这是源码接线反证，不是已支持新 source。
+
+原材料根 `/work/xui/.worktrees/pm13-command-templates-2250/.local/command-templates/interval-01-20261115/`：
+- `preflight.json`：原请求/result、实配置/绑定/初始完整空 queue 与取得的文档版本；`git-fetch-first.txt` 保首次网络失败及唯一有界 HTTP/1.1 follow-up。
+- `first-interface/input.json` SHA256 `1d1f085e8b35c16d14eb88f7f7599d31ece2bf30456f842f27c433ea85a541e8`；`expected.json` SHA256 `0954a5ddf8e904573d5e02587e9e905170962150402cb3b7e481e1a61da27fdd`，均 0444，原件不改。
+- `seal.json/probe.go/first.stdout.json/first.stderr.txt/first.receipt.json` 保唯一调用、原输出、源/hash/退出及边界。seal 的 run_count=0 是执行前事实；实际 receipt 的 run_count=1。不 rerun 或修改 expected。
+- `reference-current/receipt.json`：本人 11-15 fresh 上游 SHA 与四个相关 1Panel 文件；`final-file-candidates.json` 逐文件存在性/只读源 hash；安全短证据和下一接续点写 `checkpoint.md`。
+
+**已证范围：** renderer、curl 配置 quoting、私有 stdin 的真实本地消费、公开投影，以及当前原 TaskLog 校验接口。**未证：** 产品 GET/preview/run、真实生产 Node/CLI/UDS、HTTPS/TLS、浏览器/SSH、SQLite 持久边界及同 DB/key normal。首 probe 用 HTTP loopback、较短 shell 只核消费接口，未运行本合同新增 HTTPS/固定 stderr 生产选项；不得把局部 PASS 升为完整能力。
+
+亲读的固定/fresh 源、许可证、直接复用和排除理由见 [本题 Reference](../REFERENCE_NOTES.md#2250-参数化受控命令模板的实际来源与取舍)。
+
+## 后续产品与材料逐文件候选
+
+以下是 **下一段候选，不是本首段写入许可**。产品、材料、文档共同属于一项完整 W 结果。现存/新增已用真实文件核对；无 go.mod/go.sum、DB migration 或原 F11/SSH/Task store 业务修改。
+
+| 产品文件 | 当前 | 用途 |
+|---|---|---|
+| `internal/controller/systemops/command_templates.go` | 新 | 两项目录/类型化验证、私有与公开渲染、Run/HandleTask/RecoverInterrupted；复用原 Task/反馈/输出 helper |
+| `internal/controller/systemops/command_templates_test.go` | 新 | 独立 expected 的 quoting/secret 投影、一次 admission、退出/unknown、反馈失败与不重放 |
+| `internal/controller/httpapi/systemops/command_templates.go` | 新 | 三条薄 adapter，严格 body/公开响应/202 |
+| `internal/controller/httpapi/systemops/command_templates_test.go` | 新 | preview 零执行、严格参数、secret 不入错误/202、run 一次接受 |
+| `internal/contracts/systemops/command.go` | 新 | request/result 领域 DTO 与合法安全形状 |
+| `internal/node/systemops/custom_command.go` | 新 | 实际 root 非交互 /bin/sh、stdin、分流、真实退出/unknown |
+| `internal/node/systemops/custom_command_test.go` | 新 | 本机实际 shell/stdin/非0/信号，禁止 fake 退出 |
+| `internal/node/ipc/systemops/custom_command.go` | 新 | N02-F19 薄 handler，精确解码/NodeID/TaskID/安全 data |
+| `internal/node/ipc/systemops/custom_command_test.go` | 新 | 一次 dispatch、目标/信封错误、原 cause 与安全 projection |
+| `internal/node/agent/run.go` | 现存 | 同 Node identity、同 registry 注册 system.command provider |
+| `internal/node/agent/system_command_integration_test.go` | 新 | 真实 registry/UDS consumer 链，非额外 Agent owner |
+| `cmd/xnode/version.go` | 现存 | 原 dispatch 增 system 子命令 |
+| `cmd/xnode/system.go` | 新 | private stdin→现 forwardCommand→原响应，失败保 data |
+| `cmd/xnode/system_test.go` | 新 | 真 UDS 请求/响应关联、child exit 与 CLI exit 分离 |
+| `internal/controller/app/controller.go` | 现存 | 同 stores/ConnectionManager/TaskRunner 装配和 register kind、注入三 API |
+| `internal/controller/app/start_controller.go` | 现存 | 新 kind 中断分类先于原 Dispatcher.Start |
+| `internal/controller/app/command_templates_production_test.go` | 新 | normal 材料 fresh seed、真实 app/router/Task 公开持久链 |
+| `internal/controller/httpapi/router.go` | 现存 | 三路由/provider/实际路由计数 |
+| `internal/controller/httpapi/router_test.go` | 现存 | 原构造根注册验证 |
+| `internal/contracts/task/log.go` | 现存 | 只增 node.command.template source |
+| `internal/controller/tasks/feedback_test.go` | 现存 | 新合法 source 经原 Feedback/SQLite 接受，现 closed-source 拒绝边界保留 |
+| `web/src/api/ApiClient.ts` | 现存 | 三个明确模板方法 |
+| `web/src/api/types.ts` | 现存 | catalog/preview/参数和安全 result 类型 |
+| `web/src/api/restApiClient.ts` | 现存 | 当前 REST consumer/形状检查/真实错误 |
+| `web/src/api/mockApiClient.ts` | 现存 | 三方法 unavailable |
+| `web/src/api/unavailableApiClient.ts` | 现存 | 三方法 unavailable |
+| `web/src/pages/SystemPage.tsx` | 现存 | 原 source/Node/代/pending/互斥确认与新 panel 接线 |
+| `web/src/features/system/CommandTemplatesPanel.tsx` | 新 | 明确目录/参数、password 输入、公开最终命令/影响/Cancel/Confirm/原 Task link |
+| `web/tests/CommandTemplatesPanel.component.test.mjs` | 新 | 用户选择/secret 不进 DOM/编辑失效/一 Confirm |
+| `web/tests/SystemPage.component.test.mjs` | 现存 | 新确认与当前共享 pending/source/Node ABA，不扩旧全部矩阵 |
+| `web/tests/restApiClient.contract.test.mjs` | 现存 | 三方法/精确参数/公开 accepted/错误 |
+
+| 完整可运行材料文件，均新增 | 用途与原材料复用 |
+|---|---|
+| `tools/pm13-command-templates/run.py` | 外部独立输入、fresh run/DB/key、原 normalbuild/生产 Controller、真实 Node/SSH/CLI/UDS/Agent、重开和停止收据；参考现公开 pm13-custom-command/run.py 的 build/seed/start/SQL=GET=SSE=DOM 方法，不执行旧入口或读旧 profile/oracle |
+| `tools/pm13-command-templates/browser.mjs` | 正常 System 操作及 Tasks；复用现公开 browser.mjs 的真实 Playwright 操作方式，改为 schema 投影后记录 POST，不把原 raw body 捕获用于 secret |
+| `tools/pm13-command-templates/https-fixture.go` | 真实 TLS/Basic-auth status/故意含 transformed dummy 正文的独立消费者；记录请求次数及 match，支持有界 hold，非模板 executor/provider |
+| `tools/pm13-command-templates/example-input.json` | W 新公开 dummy 的独立完整输入/expected 示例，非认证 profile，不供 PM当自己的 oracle |
+| `tools/pm13-command-templates/README.md` | 一条正常运行入口、环境/参数/预封输入、证据/首失败保全、同库 key 使用与逐项清理 |
+
+原公开 run.py 顶层立即运行并读取固定认证 profile、旧 browser 记录 raw POST，故不直接 import/调用；只复用已理解的必要材料方法并保持来源。新入口使用下一段获准的资源和当前本人认证入口，不复制旧个人例外。TLS fixture 必须真受信/验证，不用 -k/fake server response 冒生产证明；证书/授权配置准备只在获准 normal 区间，首段不动 Node。
+
+## 后续文档和 catalog 字段候选
+
+均为下一段由 SUP 划 allowlist 的候选。PM13 原 task/current/Reference 同结果维护；其他 owner 文档由 integrating PM 明确交清，shared current/catalog 仍由 SUP 控制，不能靠 branch 自动同步。
+
+| 文档文件 | 本题精确内容 |
+|---|---|
+| `docs/pm/PM13/workers/command-templates.md` | 本完整合同、真实实现/接线/运行材料、W/PM独验结果和区间/下一接续点 |
+| `docs/pm/PM13/README.md` | #2250 当前状态和原任务索引；#2235/#2041仍按原版本 |
+| `docs/pm/PM13/REFERENCE_NOTES.md` | 本题实际采用源、pin/hash/license、最小差异和反证 |
+| `docs/pm/PM00/README.md` | 实际新 Task kind/source、单构造根/三路由与实测计数，无新迁移 |
+| `docs/pm/PM01/README.md` | 同 Agent registry/CLI/UDS 的 system.command 实际 provider，root/一次执行/结果边界 |
+| `docs/pm/PM16/README.md` | 当前正常 System 新目录/参数/公开确认/原 Tasks consumer |
+| `docs/pm/PM16/WEB.md` | System/API 三方法、当前互斥与 secret 输入/输出边界、templates 缺口改为实际交付 |
+| `docs/core/PRODUCT.md` | Task ownership/System 能力单元追加本题明确模板结果，保部署/非目标 |
+| `docs/core/ARCHITECTURE.md` | System 构造根、新 kind 与现 CLI/UDS/provider 的实际装配 |
+| `docs/core/STATUS.md` | 仅在真实完成后改本能力 gap/current owner/evidence，由 SUP 写 |
+| `docs/core/DELIVERY_STAGES.md` | 当前 System→Task→Node templates 主链交付状态，由 SUP 核 |
+| `docs/core/REFERENCES.md` | 本题直接 XUI/Go/curl、1Panel/OliveTin 取舍入口 |
+| `docs/catalog/reference_manifest.yaml` | 相关 Reference adopted/rejected/evidence/source version 字段，不扩新外部依赖 |
+| `docs/catalog/API_COMMANDS.md` | 三路由/精确输入投影/202；system.command 原约定、stdin/领域 data/真实子进程退出 |
+| `docs/catalog/active_function_ownership.csv` | 下表逐 ID 原位同步 fields；points/owner 不变 |
+| `docs/catalog/FUNCTION_CONTRACTS.md` | 同一行对应 Input/Output/Responsibility/State/Caller/Calls/Paths/Result/Test/active task 正文同步 |
+| `docs/catalog/active_call_edges.csv` | 对应真实调用边同步，不制造 provider 或只改一份目录 |
+
+| Function ID | CSV 具体字段候选 / 对应正文 |
+|---|---|
+| C25-F10 | name 保参数化职责；input/output/responsibility/state_contract/debug_event/test/paths/active_owned_paths/active_worker_task；calls 明确 C05-F04、C01-F07/F34、C06-F01/F04/F05；called_by_or_actor 增 C06-F03，保 C02-F01 |
+| C02-F01 | input/output/state_contract/test/paths/active_worker_task 加三路由、新 service 注入和真实计数；calls 保 C25-F10 |
+| C29-F13 | input/output/responsibility/state_contract/debug_event/test/paths/active_worker_task 加本 panel、三 API、确认/secret/shared pending/Tasks。当前 CSV 比正文多 NodeDDPanel 路径是既有差异，本题不顺带修旧矩阵 |
+| N02-F19 | input/output/responsibility/state_contract/debug_event/test/paths/active_owned_paths/active_worker_task 明确 command/stdin/身份/Task/原 wire；calls 保 N11-F09、caller 保 N02-F03 |
+| N11-F09 | name/input/output/responsibility/state_contract/debug_event/test/paths/active_owned_paths/active_worker_task 明确 ctx/command/stdin、实际 root/分流/exit/unknown；N12-F01 calls 处置由 SUP 决定 |
+| N02-F03 / N01-F03 | input/output/state_contract/paths/active_worker_task 对应原 dispatcher 与 RunAgent 注册；不改通用 framing、原 runtime owner/配置或其他 command 行为 |
+| C05-F04 / C05-F05 | called_by_or_actor + active_worker_task：F04 加 C25-F10，F05 移除原 planned C25-F10；两现 provider 代码不改 |
+| C01-F07 / C01-F34 / C06-F01/F04/F05 | called_by_or_actor/active_worker_task 增实际 C25-F10 caller；原 repo/Task/Feedback 输入输出保持 |
+| C06-F03 | calls/active_worker_task 加真实新 kind handler C25-F10；不增加第二 Dispatcher |
+| N12-F01 | 仅待 SUP 对 N11-F09 的 called_by_or_actor/对应 edge 明确处置；保 PM09能力，不擅改输出/provider/owner |
+
+调用边候选与上表一致：保 C02-F01→C25-F10、N02-F03→N02-F19→N11-F09；C25-F10→C05-F05 换为 F04，追加真实 Node.Get/Task创建/反馈/旧Task查询与 C06-F03→C25-F10。N11-F09→N12-F01 不静默删。C02-F01 input/output 的 Markdown `\\|` 与 CSV 的 `|` 已核为转义差异，不当业务冲突。无新 Function ID、ownership points 或 owner 迁移。
+
+## 单一 W 完整交付和 PM 不同输入亲验安排
+
+下一段经 SUP 明确权限/依赖后，由本人 PM 委任 **一个完整 W** 交两模板、真实全链、必要材料和相关文档，不把 renderer、Node 接线、前端或 normal 拆成互等的研究任务。W 使用自己的新公开 `Juniper-2250-W` fixture/账号/secret，PM 使用独立 `Cedar-2250-PM`；完整值、URL/准确 unit/lines/公开显示 bytes/逐流结果/退出/次数/状态保全在各自首次运行前独立封存。PM 不读 W 的 author/oracle/seals/private DB-key/config/截图，W报告和代码/公开可运行入口用于判定可验，不替代 PM自己的 expected。
+
+最小完整正常安排：
+1. 各自新 normal build、fresh非空 DB/key、新 Controller PID/browser；真实生产 xnode/xnode-agent 在 SUP 指定 Node 与现 auth/trust/AgentConfig 正常启动。W/PM证据分根，不改旧根。提供准确 journal fixture unit 和真受信 HTTPS Basic-auth receiver；预先独立准备输入及完整公共显示、真实输出/退出、请求次数和独立状态预期。
+2. 正常嵌入 SPA 选择模板/Node/参数，核完整公开最终 shell/stdin/影响且 DOM 不含 password；preview 与 Cancel 零 run/Task/SSH/fixture 请求。参数/Node/source 换代使确认失效，Confirm 只一次202/原 Task/真实 Node消费。
+3. journal 使用已知独立日志条数/内容；HTTPS 正确新参数实际200且故意含 transformed dummy正文仍不输出。错误认证实际401与 curl exit0分列；一个拒绝连接 case 真实 curl非0/000和固定安全stderr，不能用 fake退出。参数错误/missing key零执行。原 TaskLog/SQL=GET=SSE=DOM 对本题结果完整对应。
+4. 一个真实在途 held HTTPS 请求做有界断连/Controller退出，保实际收到结果或 unknown；另一个同 kind queued Task 用原 Dispatcher排队并在旧进程退出后不执行。收据记录 running/queued前态、Node实际请求次数/进程退出和新Controller分类，不造unknown。关浏览器不视作后台取消，未知不重试。
+5. 同 DB/key新Controller/PID与每次新browser从原Tasks回看terminal/unknown/原已提交日志，fixture次数保持。完整原非空独立 schema/rows/BLOB前后比较保护Draft/Binding/A-B/history/credentials/host trust/identity；只看本新增链必要保全，不扩旧业务操作矩阵。新Task公开投影/日志/新库实际持久结果核secret原值及其JSON/config/Base64变体不泄漏，不借扫描代替消费/输出证明。
+6. 首失败、expected、input、run根、失败输出、build/环境/SQL和清理原件保留；不修改expected凑绿、不自动第二修正run。停止本runController/browser/fixture/匹配Node子进程，逐项恢复获准fixture/CA变更并交writer收据。真实provider故障以原反证交PM，由PM作有限修正/复验决定；资源/业务/owner扩大交SUP。
+
+提供者/权限：代码/材料由下一完整W，终验由本人不同输入；normal Node writer 和资源范围由 SUP 下一有限区间另明确。本首段 VM23 custody仍 SUP、writer=null，VM22/NAS不动，没有正常运行或远端授权。材料能运行/exit0不是产品验收，W完成不是PM终验，PM终验不是SUP完整能力accept。
+
+## 本任恢复自查、checkpoint 和下一接续点
+
+首个业务动作前已核创建者原 scope/end_condition/review_triggers，与用户本任区间一致；不重建 Role/request。原创建入口仍为上级 `sup4142-closeout/pm2250-request.json` 与 `pm2250-result.json`。本人实际 thread `01a1de27-ab6f-7321-935b-03e1d3678749`，直属实际 SUP `01a1dde8-f89b-7402-8eba-fb03b5975d61`；初始完整 inbox/outbox/instructions 为空，capi自有 UID/HOME/CODEX_HOME、assigned HEAD/branch、gpt-6.1-sol/max、approval never/full 已 fresh 核，版本收据见 preflight。
+
+本次触发为上下文恢复及首接口返回后完成冻结。区间和owner未变，复用原授权，只续到三PM文档提交/push、#2250/#1076本题更新及直属checkpoint：
+- 连续性收益：刚核的 curl私有stdin/公开投影、原明文Task与Node unary wire直接决定这份完整合同；当前完成事实/差异/候选路径一并交清可避免交接拆断首证据与接线判断。
+- 上下文可靠：仍只三PM文档/自有local写入；首执行已封且仅一次；产品/Node/UI/SQLite normal未证，N12跨owner待SUP明确，无Worker或远端writer；未混入旧accepted/private材料。
+- 失效点：本checkpoint交回即结束此续任依据。下一段实施、W或normal必须取得直属SUP明确有限区间；新业务/权限/owner冲突、重要首失败、材料明显增长或理解漂移提前转直属链反思，不用目标未完无限延长。
+
+checkpoint 附本 Task、精确提交/Issue和安全短证据 `checkpoint.md`；完整目标仍未完成，报告用 checkpoint，**不 report delivered**。请直属SUP在处理turn裁决上述N12 planned edge，核两个模板的完整用户结果与候选路径，明确同能力下一有限区间或沿原创建权安排唯一同任务继任；不读取上级私turn、不自行联系W/accepted链。普通 receipt/handle 不作为扩段许可。
 
 ## 首段允许路径、单写者与保全
 
-PM 可写本 task、`docs/pm/PM13/README.md` 本题 current/索引、`docs/pm/PM13/REFERENCE_NOTES.md` 本题来源，以及 assigned `.local/command-templates/`；可在本分支提交/推送这些文档并更新 #2250/#1076 本题段。首段产品代码、shared current/catalog、依赖清单均只读；未来路径必须逐文件核实际存在/新增及用途，由首 checkpoint 交 SUP 定界。原 accepted 任务文件不修改。
+本首段仅本 Task、PM13 README本题 current/索引、REFERENCE_NOTES本题和 assigned `.local/command-templates/` 可写；仅本分支文档提交/push及#2250/#1076本题段可写。上述全部未来候选、shared current/catalog、产品/go.mod/go.sum仍只读；原accepted任务不改。不存在未授权业务删除。
 
-不创建 Worker/Reviewer/helper，不产品 PR/merge，不运行 Controller/browser/normal/SSH/VM/NAS。本段没有远端 writer 转移；VM23 仍稳定 SUP custody、writer=null；VM22/NAS及已有服务不动。全部旧新树/ref/bundle/cache/正常失败根、原 seals/author/oracle/DB-WAL-key-config/原截图原址保留，旧个人私料例外不继承。每条 Git 关闭 `gc.auto` 和 `maintenance.auto`，无 prune/clean/gc/ref修删/目录回收。
-
-初始模板未实现、未终验，尚无 Worker/PR；无获准未完成债。首结果用 checkpoint 保完整目标和下一段建议，事项按原 role-mailbox 处理，不拿普通准备或父级回执当产品验收。
+不创建W/Reviewer/helper，不产品PR/merge，不Controller/browser/normal/SSH/VM/NAS，不建替代工作区。所有旧树refs/cache/失败/normal根/private seals原址保全；不读旧PM/W author/oracle/DB-WAL-key-config/截图、不继承个人例外、不恢复quota。每条Git关闭gc.auto/maintenance.auto；无prune/clean/gc/删ref或目录。本题无远端writer转移；VM23 SUP custody、writer=null，VM22/NAS不动。
