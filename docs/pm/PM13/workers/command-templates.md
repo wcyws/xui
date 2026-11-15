@@ -34,6 +34,8 @@ assigned `/work/xui/.worktrees/pm13-command-templates-2250`，唯一分支 `code
 
 W初始配置按DELIVERY默认 `gpt-6.1-sol/high`、never/full：完整业务/Node接口及精确边界已核清，剩余是有界实现与材料，采用默认；正式actual/assigned/detached基线/配置以PM唯一创建result及fresh native回执登记，不预填创建事实。
 
+**唯一W实际启动：** [#2251](https://github.com/wcyws/xui/issues/2251) / `W13-command-templates-2251`，assigned `/work/xui/.worktrees/w13-command-templates-2251`，初始detached `4e82a223f9869ac5ecd52925b9c61e2cf979f979`、fresh全树clean/UID1002。唯一request/result在PM本任 `.local/command-templates/interval-02-20261115/worker-request.json` / `worker-result.json`；2026-11-15T10:05:31Z实际thread `01a1deab-4e3f-7a20-9546-168388558b4e`、首turn `01a1deab-4ea6-73f2-bd2b-8cedec8b42a5`，配置Sol/high、never/full、capi。fresh native metadata/limit1/完整queue核inProgress/error=null、assigned/配置相符、queue为空，仅启动不冒理解/执行/产品验收。PM resource-writer.json已登记该actual为唯一VM23 writer，阶段先代码/材料、normal窗口未开始；原指令 `pm2250-w2251-resource-authority` 已真实accepted/steer到此W，W显式handled回执4156说明代码/材料阶段、normal/远端mutation零并理解完整恢复边界，PM已handle；该ack不冒完整Task取得或产品交付，实际阶段另核，PM不并发远端写。首完整W结果仍待交回。
+
 **结束条件：** W首份完整实现、真实接线、正常可运行材料及实际首结果/限制交PM；PM核完整目标、真实入口/材料/执行/恢复/单写者后向稳定SUP高层checkpoint，或先出现下一项重要反证/真实外部依赖。SUP在该处理turn落实后续有限区间或唯一同任务接续。PM产品不同输入独立终验、Worker验收/返修及产品合并仍归后续明确PM区间，当前不accept PM或用W完成冒产品验收。
 
 **续任依据与失效点：** 本PM刚完成完整合同/源/标准CLI及Cedar预封，首VM观察已被SUP直接转为W可执行的恢复边界，可把资源判断接入一个完整W而不重建Task；原合同/路径/N12和已证未证明确，无实现/验收失败循环，探针遗漏已离线区分、未越前提执行，上下文可靠。本依据仅至上述首完整W结果或下一反证；新owner冲突、恢复方案超出原9组/fixture范围、证明明显增长或理解漂移/承压提前按DELIVERY交直属链，不等实际出错，不按时长/压缩次数自动换任。普通ack/取版不是再审批点。

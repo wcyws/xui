@@ -25,7 +25,9 @@ assigned `/work/xui/.worktrees/pm13-command-templates-2250`，唯一分支 `code
 
 当前 [第三有限区间](workers/command-templates.md#当前第三有限区间完整w与当前状态保管) 已由实际指令 `sup4153-current-vm23-and-full-w` 授同PM有界续任：原53路径不变，唯一完整W单写31代码/5材料，PM单写17文档；管理到两模板/三API/System/原Task/SSH/标准CLI/UDS/Agent实现接线与正常可运行材料首完整结果并向SUP高层checkpoint，或下一重要反证/真实依赖。标准CLI亲核纠正为 `/usr/local/bin/xnode system command --json`。W先代码/材料，normal前自行fresh→正常停原Agent/Core→一致保存→暂切→完整normal→两步归还；PM不先停服务等代码。VM23由PM管理授实际W唯一writer，精确新根/units/CA/current canonical边界取完整Task；VM22/NAS保持原边界。Cedar input/expected已独立预封、run_count=0。
 
-09:26Z只读fresh的 [4153反证与已决](workers/command-templates.md#vm23反证4153与已决接续2026-11-15) 原样保留：同VM新boot、原两服务enabled/active，DB/WAL/SHM变化，其他20对象已观察共同字段/内容hash一致，metadata遗漏及profile摘要差异不冒完整一致/secret变化。SUP独立复算后已纠正恢复前提：原21/旧boot/旧DB/旧inactive不作目标，采用W正常停服后的当前一致保存点；先静止原数据/canonical逐项回置，再恢复两原服务enabled/active、实际新PID/UDS/SSH。Role writer=null不代表原Agent DB静止。W尚未创建、PM/W normal未跑、远端零写，下一动作是实际创建唯一完整W；完整独验/合并仍由后续明确PM区间完成。 [#2250](https://github.com/wcyws/xui/issues/2250) · [#1076](https://github.com/wcyws/xui/issues/1076)
+09:26Z只读fresh的 [4153反证与已决](workers/command-templates.md#vm23反证4153与已决接续2026-11-15) 原样保留：同VM新boot、原两服务enabled/active，DB/WAL/SHM变化，其他20对象已观察共同字段/内容hash一致，metadata遗漏及profile摘要差异不冒完整一致/secret变化。SUP独立复算后已纠正恢复前提：原21/旧boot/旧DB/旧inactive不作目标，采用W正常停服后的当前一致保存点；先静止原数据/canonical逐项回置，再恢复两原服务enabled/active、实际新PID/UDS/SSH。Role writer=null不代表原Agent DB静止。完整独验/合并仍由后续明确PM区间完成。
+
+唯一完整 [W #2251](https://github.com/wcyws/xui/issues/2251) 已实际启动：`W13-command-templates-2251` / actual `01a1deab-4e3f-7a20-9546-168388558b4e`，assigned `/work/xui/.worktrees/w13-command-templates-2251`、detached基线4e82a223、Sol/high/never-full/capi，fresh native首turn inProgress、完整空queue。PM已给该actual单writer，先代码/材料后normal窗口，尚未normal/首完整结果；启动/消息accepted不冒Worker理解或产品accept。原Task/17文档仍PM单写。 [#2250](https://github.com/wcyws/xui/issues/2250) · [#1076](https://github.com/wcyws/xui/issues/1076)
 
 ## System 自存快捷命令 #2235
 
