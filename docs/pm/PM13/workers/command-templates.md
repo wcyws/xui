@@ -4,7 +4,7 @@
 
 管理员在正常 System 选择明确模板及当前 Node、填写参数，核对最终命令（secret 除外）和实际影响，显式确认后单次执行；原 Tasks 显示真实输出、退出或 unknown，同 DB/key 重开可以回看但不重放。实现、接线、必要可运行材料、PM 独立亲验及文档共同构成完整结果，不以 renderer/helper 或自存文本库代替能力。
 
-唯一 integrating PM 为新 `PM13-2250`，直属稳定 `SUPERVISOR`（实际 `01a1dde8-f89b-7402-8eba-fb03b5975d61`）；PM 对产品实现委任、终验、合并和唯一 Worker 管理负责。全局优先级与跨 owner 范围归 SUP。 [任务 #2250](https://github.com/wcyws/xui/issues/2250) · [领域 #1076](https://github.com/wcyws/xui/issues/1076) · [SUP #1403](https://github.com/wcyws/xui/issues/1403)
+唯一 integrating PM 为 `PM13-2250`，直属稳定 `SUPERVISOR`；首授权 SUP actual 为 `01a1dde8-f89b-7402-8eba-fb03b5975d61`，当前稳定 parent 已换绑为 `01a1de5c-1d43-7912-9497-4121fc7d3985`（原指令 `sup4148-pm2250-same-task-succession`）。PM 对完整产品实现委任、终验、合并和唯一 Worker 管理负责，职责不转给 SUP。全局优先级与跨 owner 范围归 SUP。 [任务 #2250](https://github.com/wcyws/xui/issues/2250) · [领域 #1076](https://github.com/wcyws/xui/issues/1076) · [SUP #1403](https://github.com/wcyws/xui/issues/1403)
 
 assigned `/work/xui/.worktrees/pm13-command-templates-2250`，唯一分支 `codex/pm13-command-templates-2250`，产品基线 `da4532e722b2c494681972da6e52f35eed3fd9e4`。本文件及 README 的派前提交是启动冻结版本，实际 SHA、请求/result、首 turn 与配置在 #2250 和 SUP 原材料登记，不从文件内预填创建事实。新 PM 配置 `gpt-6.1-sol/max`、never/full，使用 capi 自有 HOME/CODEX_HOME；既有主链明确，首段为领域合同/接口核查，采用默认配置。无 helper/Reviewer。
 
@@ -244,6 +244,8 @@ checkpoint 附本 Task、精确提交/Issue和安全短证据 `checkpoint.md`；
 **到界自查与已执行接续：** 首合同/唯一局部接口已全封，无在途产品执行/验证、子链或远端writer要本turn延续；原续任收益止于首checkpoint。下一 Node provider、完整W实现接线/材料与正常资源区间尚未开始，不会拆断当前执行链。完整冻结和已决来源已可直接交同Role fresh PM，不能仅因目标未完或能复述事实而扩段；本PM选择唯一同任务自动接续，已向稳定parent登记 `decision 4148`。原Role `PM13-2250`、#2250/1076、assigned/branch及完整目标均保留，不重建能力或自建第二PM。登记原result为本树 `.local/command-templates/interval-01-20261115/handoff-request-result.json`；证据为同根 `decision-closeout.md`，继任 actual/result 仍由parent创建并提供，不猜或重复创建。当前只完成已决三文档/Issue/回执和交清；下一供者是换绑后的稳定SUP，恢复动作是原创建权安排唯一PM及同能力下一有限区间/精确路径/资源/单写者。接续者按本Task公开冻结和安全短证据复用首结果，不继承旧author/oracle/DB-WAL-key-config/截图例外、不重复首probe；新亲验使用自己的新公开input/独立expected。普通进展不撤销该交接登记，未换绑前无产品/W/normal/远端动作。
 
 ## 首段允许路径、单写者与保全
+
+新稳定 SUP 已确认本PM的 decision4148 同任务交接成立，将沿原Role创建唯一PM，沿最近实际 Sol/max、never/full、原assigned/branch/Issue/contract；不是第二能力或重派首冻结。唯一新对象名为 parent 指定目录中的 `pm2250-successor-request.json` / `pm2250-successor-result.json`，原 sup4142-closeout 初始创建文件不覆盖；确切创建结果/继任actual由parent提供，当前不猜或自建。旧PM只交清已在途N12收据/准确版本、完整queue与未交职责，安全包为本树 `.local/command-templates/interval-01-20261115/execution-handover.md`。新PM启动并理解后由有权者在唯一result记真实交回；旧PM自然completed且无在途/queue时无需额外release turn。下一有限区间/精确allowlist/资源writer由当前稳定SUP授唯一PM，首W完整实现接线与正常材料共同交回，最终独验/合并仍归PM。
 
 本首段仅本 Task、PM13 README本题 current/索引、REFERENCE_NOTES本题和 assigned `.local/command-templates/` 可写；仅本分支文档提交/push及#2250/#1076本题段可写。上述全部未来候选、shared current/catalog、产品/go.mod/go.sum仍只读；原accepted任务不改。不存在未授权业务删除。
 
