@@ -26,7 +26,7 @@ UNIT = 'xui-pm13-2250-w-journal.service'
 CA = '/usr/local/share/ca-certificates/xui-pm13-2250-w.crt'
 RESOURCE = '/work/xui/.local/user-resources/node-test-vm-23-20261105.json'
 WRITER = Path('/work/xui/.worktrees/pm13-command-templates-2250/.local/command-templates/interval-02-20261115/resource-writer.json')
-ACTUAL = '01a1def5-2391-72c1-89cc-efc9e745d9af'
+ACTUAL = '01a1df26-e837-73a1-ba67-5bc474424873'
 GIT = ['git', '-c', 'gc.auto=0', '-c', 'maintenance.auto=0']
 
 
@@ -53,7 +53,7 @@ def prepare(root, bundle):
     save(root, 'seal.json', {'sha256': digest((root / 'sealed.json').read_bytes()), 'sealed_at': time.time(), 'normal_count': 0, 'expected_origin': 'external independent literals; never executor/output'})
     assert subprocess.check_output(GIT + ['status', '--porcelain'], cwd=REPO) == b'', 'commit actual source before building'
     head = subprocess.check_output(GIT + ['rev-parse', 'HEAD'], cwd=REPO, text=True).strip()
-    save(root, 'source.json', {'source_commit': head, 'task_contract': '16a9edc0f594bd1f4e8716661be974f51bbeb988', 'actual': ACTUAL})
+    save(root, 'source.json', {'source_commit': head, 'task_contract': '3733ed184bfbba760d939dc5ea02f51c6943b2ee', 'actual': ACTUAL})
     source = root / 'build-source'
     source.mkdir()
     for raw in subprocess.check_output(GIT + ['ls-files', '-z'], cwd=REPO).split(b'\0'):
@@ -74,8 +74,18 @@ def prepare(root, bundle):
     command(root, 'playwright-install.log', ['npm', 'install', '--prefix', str(root / 'automation'), 'playwright@1.56.1'], env, source)
     env['PLAYWRIGHT_BROWSERS_PATH'] = str(root / 'browsers')
     module = root / 'automation/node_modules/playwright/index.mjs'
-    command(root, 'chromium-install.log', ['node', str(root / 'automation/node_modules/playwright/cli.js'), 'install', 'chromium', '--no-shell'], env, source, timeout=1800)
+    revision = next(item['revision'] for item in json.loads((root / 'automation/node_modules/playwright-core/browsers.json').read_text())['browsers'] if item['name'] == 'chromium')
+    assert revision == '1194', 'pinned Playwright Chromium revision changed'
     browser_path = subprocess.check_output(['node', '--input-type=module', '-e', 'import {chromium} from ' + json.dumps(module.as_uri()) + ';process.stdout.write(chromium.executablePath())'], env=env, text=True)
+    archive = root / 'chromium-linux.zip'
+    url = 'https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium/1194/chromium-linux.zip'
+    with urllib.request.urlopen(url, timeout=60) as response, archive.open('wb') as output:
+        shutil.copyfileobj(response, output)
+    assert digest(archive.read_bytes()) == '5ad70cf662e7090354edbe84e1a01ac531fd217f37f5001f0d2efbe0d152b396', 'official Chromium archive changed'
+    destination = Path(browser_path).parent.parent
+    destination.mkdir(parents=True)
+    command(root, 'chromium-install.log', ['unzip', '-q', str(archive), '-d', str(destination)], env, source, timeout=120)
+    save(root, 'chromium-archive.json', {'url': url, 'revision': revision, 'sha256': digest(archive.read_bytes()), 'bytes': archive.stat().st_size, 'extraction': 'system unzip; same Playwright executable launched below'})
     command(root, 'chromium-launch.log', ['node', '--input-type=module', '-e', 'import {chromium} from ' + json.dumps(module.as_uri()) + ';const browser=await chromium.launch({executablePath:' + json.dumps(browser_path) + ',headless:true,args:["--no-sandbox"]});console.log(await browser.version());await browser.close();'], env, source)
     (root / 'secret-key').write_bytes(base64.b64encode(os.urandom(32)) + b'\n')
     os.chmod(root / 'secret-key', 0o600)

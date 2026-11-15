@@ -6,6 +6,10 @@ explicit seed test binaries. Build copies are only for building. Dependencies,
 browsers, keys, successful and failed logs stay under this task's `.local`.
 The seed uses existing migrations/repositories and production credential/trust
 services. Its declared offline state is preservation data, not Core readiness.
+Browser preparation pins Playwright 1.56.1 and its Chromium 1194 official ZIP,
+verifies the archive SHA256, and extracts it with the existing system `unzip`.
+It then launches and closes the same executable returned by Playwright that
+the normal browser cases use; download or extraction alone is not readiness.
 
 Provide one external JSON file with `input` and independently written `expected`
 (as illustrated by `example-input.json`). Author all public preview bytes,
