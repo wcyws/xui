@@ -23,13 +23,13 @@
 
 assigned `/work/xui/.worktrees/pm13-command-templates-2250`，唯一分支 `codex/pm13-command-templates-2250`，产品基线 `da4532e7`、首授权 `60114a64`。decision4148已落实唯一同Role换绑：现PM actual `01a1de66-478e-7740-94b5-91c12383f3d0`（Sol/max、never/full、capi），直属稳定SUP actual `01a1de5c-1d43-7912-9497-4121fc7d3985`；前任最新turn completed、完整queue空、archive complete。原唯一request/result直接复用。
 
-当前 [第三有限区间](workers/command-templates.md#当前第三有限区间完整w与当前状态保管) 已由实际指令 `sup4153-current-vm23-and-full-w` 授同PM有界续任：原53路径不变，唯一完整W单写31代码/5材料，PM单写17文档；管理到两模板/三API/System/原Task/SSH/标准CLI/UDS/Agent实现接线与正常可运行材料首完整结果并向SUP高层checkpoint，或下一重要反证/真实依赖。标准CLI亲核纠正为 `/usr/local/bin/xnode system command --json`。W先代码/材料，normal前自行fresh→正常停原Agent/Core→一致保存→暂切→完整normal→两步归还；PM不先停服务等代码。VM23由PM管理授实际W唯一writer，精确新根/units/CA/current canonical边界取完整Task；VM22/NAS保持原边界。Cedar input/expected已独立预封、run_count=0。
+当前 [第四有限区间](workers/command-templates.md#当前第四有限区间准确账号与完整w接续) 已由实际 `sup4160-account-projection-full-w` 授同PM有界续任：保实际SSH账号确认，只在本题preview新增ssh_username、读当前Node对应同库C01-F58，恰9字段；原凭据四字段/Node七字段/Task12字段/202不改。原53路径仍31代码/5材料W单写、17文档PM单写，catalog只实际可证后补精确账号边。实际下发同W续任并管理到首完整实现/接线/五材料/首实际结果限制及两步恢复或下一重要反证，SUP该处理turn落实接续；PM不同输入独验/验收/合并后续明确。4153当前一致停服保存点/两步enabled-active归还保持，PM不先停服务等代码，VM22/NAS保持；Cedar独立原seal run0未改。
 
 09:26Z只读fresh的 [4153反证与已决](workers/command-templates.md#vm23反证4153与已决接续2026-11-15) 原样保留：同VM新boot、原两服务enabled/active，DB/WAL/SHM变化，其他20对象已观察共同字段/内容hash一致，metadata遗漏及profile摘要差异不冒完整一致/secret变化。SUP独立复算后已纠正恢复前提：原21/旧boot/旧DB/旧inactive不作目标，采用W正常停服后的当前一致保存点；先静止原数据/canonical逐项回置，再恢复两原服务enabled/active、实际新PID/UDS/SSH。Role writer=null不代表原Agent DB静止。完整独验/合并仍由后续明确PM区间完成。
 
-唯一完整 [W #2251](https://github.com/wcyws/xui/issues/2251) 已实际启动：`W13-command-templates-2251` / actual `01a1deab-4e3f-7a20-9546-168388558b4e`，assigned `/work/xui/.worktrees/w13-command-templates-2251`、detached基线4e82a223、Sol/high/never-full/capi，fresh native首turn inProgress、完整空queue。PM已给该actual单writer，先代码/材料后normal窗口，尚未normal/首完整结果；启动/消息accepted不冒Worker理解或产品accept。原Task/17文档仍PM单写。 [#2250](https://github.com/wcyws/xui/issues/2250) · [#1076](https://github.com/wcyws/xui/issues/1076)
+唯一完整 [W #2251](https://github.com/wcyws/xui/issues/2251) / actual01a1deab-4e3f-7a20-9546-168388558b4e保持Sol/high/never-full/capi、原assigned，初始detached4e82a223；反证安全交回commit011aaead / 23允许文件，PM核clean/全部source hash、latest completed/error=null/完整空queue。focused只证开发接口，SystemPage/五材料/Juniper seal/六步normal及恢复未交；normal/VM mutation零、无在途服务，VM23 writer登记保留且窗口未开始。PM给同W有据有限续任，取准确新合同并补曾截断的适用ARCH/C02正文，不改W detached基线或并发写树，启动/ack/局部commit不冒产品accept。 [#2250](https://github.com/wcyws/xui/issues/2250) · [#1076](https://github.com/wcyws/xui/issues/1076)
 
-当前 [账号反证4157](workers/command-templates.md#ssh账号展示反证与接续4157) 已触发第三段到界：W报告及PM亲核确认现公开CredentialView/NodeSummary不含实际SSH username，与首合同账号展示及精确8字段preview冲突。PM保留原要求，建议SUP明确本题独立ssh_username载体/只读来源；不猜root、不冒credentialId或隐藏effect披露。W只收齐在途核心focused自检/commit，normal/VM mutation仍零；实际账号裁决及下一有限区间由直属SUP该turn落实，不用普通ack或原目标未完扩段。
+[账号反证4157与已决](workers/command-templates.md#ssh账号展示反证与接续4157) 保留真实源：原公开CredentialView/NodeSummary没有username，与旧8字段/账号展示冲突。SUP4160明确本题专用ssh_username准确载体/只读来源并授第四段，未放宽原CredentialView/CRUD或执行账号；SSH登录名和HTTPS Basic用户名、root Agent UID分别说明，不藏effect、不猜root。旧首冻结/局部首接口及全部成功失败/seals原件保持，字段修订不冒正常运行。
 
 ## System 自存快捷命令 #2235
 

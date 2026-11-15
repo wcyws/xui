@@ -44,11 +44,25 @@ W初始配置按DELIVERY默认 `gpt-6.1-sol/high`、never/full：完整业务/No
 
 2026-11-15T10:13:30Z唯一W向PM交decision4157，第三有限区间的“下一重要反证”已到界。PM在原assigned亲读 `credentials/view.go`、reader.go、list.go完整单元和现测试：CredentialView明确只有id/name/type/updated_at，username留在私有SSHCredential；Get/List均走MaskCredential，测试排除username字段及值。NodeSummary也只有credentialId，无法提供首合同要求的实际SSH账号；本题preview又精确8字段。不能猜root、把credentialId冒账号或把内部username藏入effect绕公开边界。
 
-PM建议保留实际账号展示，在本题preview明确新增独立ssh_username字段、读当前Node对应同库CredentialGetter/C01-F58的Username，并正式明确专用公开披露/9字段及必要调用边；不解密secret、不调用SSH或改原CredentialView/CRUD。此建议尚未授权或实施；若保持8字段，则须由SUP明确将最终确认改为“SSH凭据引用”，不冒满足原账号要求。SUP在此处理turn决定准确合同及下一有限区间或唯一接续，PM不自行扩段。
+直属SUP已通过实际指令 `sup4160-account-projection-full-w` 保留实际账号要求并明确批准本题preview独立ssh_username、同库只读C01-F58来源及精确9字段，原CredentialView/CRUD保持；完整准确合同取下方正常System/API，实际有界续任取第四段。原4157反证与提案版本保留，不把字段修订冒已产品验收。
 
 当前W仍原Role/assigned/detached，normal=0、VM mutation=0，尚无Juniper normal seal；只收齐已在途核心focused自检/commit与安全交回，受影响前端确认/normal不新增。PM已实际下发 `pm2250-w2251-account-counterproof-closeout`；完整材料、六步正常及两步恢复未交，Cedar sealed run0和全部旧新原件保持，VM23唯一writer登记仍在W且窗口未开始，PM不并发远端写。
 
-到界三依据：刚核的公开投影与同库只读seam直接决定此W未完System确认，同一PM可将准确账号决定接入刚建立的唯一W和4153资源边界；当前仅单项新反证、零normal/远端写和无验收失败循环，53path/N12/actual/已证未证可靠，未混旧私料；本次只核事实、发布并交直属SUP处理。建议下一有限段为按SUP已决账号载体整合并实际下发同W续任，管理到首完整实现/接线/材料与实际首结果/限制/恢复或下一反证，随后再由SUP落实接续；若新增跨owner合同/路径、证明明显增长、owner冲突或上下文可靠性失效，优先同Role交接。PM独立终验/Worker验收/返修/合并仍在后续明确区间。安全依据在本任 `account-decision-checkpoint.md` / `account-source-check.json`。
+到界三依据：刚核的公开投影与同库只读seam直接决定此W未完System确认，同一PM可将准确账号决定接入刚建立的唯一W和4153资源边界；当前仅单项新反证、零normal/远端写和无验收失败循环，53path/N12/actual/已证未证可靠，未混旧私料；本次只核事实、发布并交直属SUP处理。SUP已实际授下述第四有限段，管理到首完整实现/接线/材料与实际首结果/限制/恢复或下一反证，随后再由SUP落实接续；若新增跨owner合同/路径、证明明显增长、owner冲突或上下文可靠性失效，优先同Role交接。PM独立终验/Worker验收/返修/合并仍在后续明确区间。安全依据在本任 `account-decision-checkpoint.md` / `account-source-check.json`。
+
+## 当前第四有限区间：准确账号与完整W接续
+
+稳定SUP实际指令 `sup4160-account-projection-full-w` 于2026-11-15T10:22:08.276+00:00下发，正文SHA256 `7388b05ac58222420912b66d453f5ba386ce61f6d2e4abd58574f4cce1bdb207`，完整取得收据在本任 `sup4160-acquisition.json`。第三段因4157/PM decision4160已到界；当前同PM/2250/assigned/branch和唯一W2251保持，Sol/max与W Sol/high、never/full不变，没有第二能力/helper/W。
+
+**范围：** 本PM原位整合本次9字段/准确账号同库来源、17文档内必要Task/API/current合同并commit/push/取得回执，实际下发原唯一完整W准确版本与有限续任；管理到其首完整两模板/三API/System/原Task/SSH/标准CLI/UDS/Agent实现接线、五份正常可运行材料、实际首结果/限制及4153两步恢复。W仍31代码+5材料/自有local单写，PM仍17文档单写；catalog新增C25-F10→C01-F58精确授权取下表，实际实现可证后更新，不预写完成。
+
+**同W续任决定与依据：** W已按反证交回点提交 `011aaeadccc183c8c36476bb187081193fb4fa95` / 23允许文件，PM核clean detached、全部报告source hash、真实latest completed/error=null与完整空queue，安全focused结果只证开发接口，首失败保留。新账号字段直接接其在途command-template service/types/panel与同构造根，续同一W可保刚新增DTO/CLI/Task接线理解，避免重建这条链；W明确完整SystemPage/五材料/normal/Juniper seal/恢复未做，normal/VM mutation零、未消费VM认证、无在途服务，无产品验收失败循环或私料混入，可靠。其完整Task和Reference已读；曾截断的ARCH/C02适用正文须在续接受影响实现前定向补齐，不把局部代码commit冒全文启动取得。PM实际新指令明确覆盖W树旧4e82 Task的本次修订，取版不改其assigned/detached HEAD、不并发写W树。
+
+**W下一有限区间：** 先完整补取该实际合同版本及缺失适用源并核原目标/权限，随后在同一assigned/detached代码完成专用SSH登录账号、SystemPage共享pending/代际/迟到/secret接线与必要focused证据、五材料；独立Juniper input/expected事前封存后，由同actual唯一VM23 writer按4153完整fresh/正常停服/一致保存/暂切/六步normal/两步归还交首完整结果或下一重要反证/真实依赖。普通取版/ack不加审批，原旧失败和局部结果不重放或冒完整交付；首sealed normal失败保全并交PM，不自动第二normal。
+
+**本PM结束条件：** 该首完整W结果经PM高层核真实目标/入口/材料/首实际执行及限制/恢复/单writer后向直属稳定SUP checkpoint，或先出现下一重要反证/真实依赖；SUP该处理turn落实有据下一有限区间或唯一同任务接续。PM完整不同输入独立终验、W验收/返修及产品合并仍在后续明确区间，当前不accept。
+
+**续任失效点：** 本PM刚独立核公开四字段/同库Getter并建立唯一W实际启动/资源链，可把单项已决账号载体直接接同W未完确认；当前授权/53path/N12/4153资源/Cedar run0/actual/已证未证可靠，尚无normal或验收循环。本依据只到上述首完整结果或下一反证；新owner冲突、53path外需求、验证材料明显增长、理解漂移/上下文承压提前按DELIVERY沿直属链处理。没有充分依据优先原Role唯一同任务交接，不等实际出错，不按时长或压缩次数机械换任。
 
 ## VM23反证4153与已决接续（2026-11-15）
 
@@ -96,7 +110,7 @@ exit "$rc"
 
 stdin 是 curl 配置两行 `url = "<escaped URL>"`、`user = "<escaped username:password>"`。直接调用 Go `text/template` 的 `missingkey=error`；配置值按 curl 的双引号语法转义反斜杠和双引号。输入不进入 shell 插值，`-q` 为第一个参数，禁用额外 .curlrc。固定 stderr 只含实际退出整数；禁止 curl verbose/debug、响应正文/headers 或配置诊断进入公开结果。HTTP 状态本身是本模板选择的真实输出边界；此规则不缩减 F11 任意命令的完整双流。
 
-公开渲染先从类型化参数排除 password 原值，以 `<secret>` 替代，再调用同一 renderer；不得对执行串或日志做原值 ReplaceAll 冒秘密保全。最终确认完整展示公开命令、公开 stdin、Node 的当前 alias/ID/host/SSH port/账号、模板 ID/version 和下述影响。目录元数据不带用户值。
+公开渲染先从类型化参数排除 password 原值，以 `<secret>` 替代，再调用同一 renderer；不得对执行串或日志做原值 ReplaceAll 冒秘密保全。最终确认完整展示公开命令、公开 stdin、Node 的当前 alias/ID/host/SSH port、本次preview的ssh_username（SSH登录账号快照，与HTTPS Basic的params.username分别标识）、模板 ID/version 和下述影响。目录元数据不带用户值。
 
 **影响确认：** journal 模板只读所选服务日志；HTTPS 模板说明请求由该 Node 发往所示公开 URL，Basic 凭据将交给该 HTTPS 目标，返回状态及进程退出，正文不显示；两者无系统安装、重启、清理、tuning 或 Core/Draft 写入。执行身份为现 SSH 账号，经现 CLI/UDS 交给 root Agent；不加 sudo 或偷偷改服务账号。缺 journalctl/curl、Node CLI/Agent 或 root 权限如实报错；没有实际子命令退出证据时为 unknown，不能自动安装或退回明文 F11。
 
@@ -111,8 +125,12 @@ C02-F01 新增三条薄领域路由，沿原 common request_id/no-store/envelope
 | 路由 | 输入 | 输出与副作用 |
 |---|---|---|
 | GET `/api/v1/system/command-templates` | bodyless/queryless | 200 `{templates:[...]}`；每项恰 `id/version/name/parameters/effect/output_policy`，参数项恰 `name/label/type/required/secret/help`；type 为 string/integer。固定上述两项，零 Node/Task/SSH |
-| POST `/api/v1/nodes/{id}/command-templates/{template}/preview` | 恰 `{template_version:"1",params:{...}}`，版本与当前目录准确匹配 | Node.Get + 参数验证 + 纯 renderer；200 恰 `node_id/template_id/template_version/params/display_command/display_stdin/effect/output_policy`。params 是公开参数投影；journal 的 display_stdin 为空字符串，HTTPS 为 masked 配置。零 Task/admission/SSH |
+| POST `/api/v1/nodes/{id}/command-templates/{template}/preview` | 恰 `{template_version:"1",params:{...}}`，版本与当前目录准确匹配 | Node.Get → 当前CredentialID对应同库CredentialGetter.Get/C01-F58，仅提取Username + 参数验证 + 纯renderer；200恰 `node_id/template_id/template_version/params/display_command/display_stdin/effect/output_policy/ssh_username` 九字段。params 是公开参数投影；journal 的 display_stdin 为空字符串，HTTPS 为 masked 配置。零 Task/admission/SSH |
 | POST `/api/v1/nodes/{id}/command-templates/{template}/run` | 与 preview 同一精确 body，重新核版本/Node/参数 | 原 202/no-store 的 queued 九字段 Task，kind `node.command.template`，node_id 匹配。C25-F10 只接受一次本进程 admission；202 只证明接受 |
+
+账号专用公开边界已由SUP4160明确：只在本能力preview/对应确认视图展示准确ssh_username；来源为本次Node的CredentialID→同构造根现DB的CredentialGetter/C01-F58→实体Username。repo内部会读取opaque密文，不能称没有读取密文；只提取账号，不解密secret、不调用AuthResolver/SecretCodec、SSH/CLI/Agent，不开DB/写repo/缓存，不公开或记录整个实体。缺Node/凭据、空/不可用账号或repo失败按现本能力安全错误规则处理，零Task/admission/SSH，不猜默认账号或返回可确认的伪成功。
+
+SSH登录账号与HTTPS params.username、root Agent子进程UID分开。公开command/stdin/effect字节不加入账号；原CredentialView/Create/Get/List/PATCH仍四字段、NodeSummary仍七字段、Task payload仍12字段、202仍九字段Task。SSH账号/实体/密文/SSH密码私钥不进Task/admission/日志/错误/重开输入。run body不接收客户端ssh_username，也不用浏览器缓存名替代当前Node/认证/host trust/ConnectionManager；preview不是未来配置冻结，不加跨请求事务/CAS，现Node/source/list/参数/读代/其他操作/unmount迟到隔离及Confirm一次保持。
 
 版本是固定目录的版本一致性检查，无 preview token、通用 CAS、持久执行许可或二次配置源。原 `RunCommandTemplate(nodeID, templateID, params)` 的参数化职责保留，preview/目录是同一完整 Function 的附属接口。REST/mock/unavailable 三套 ApiClient 同步三方法；mock/unavailable 返回真实 unavailable，不伪造目录或成功。
 
@@ -247,7 +265,7 @@ PM 的新公开 dummy 与完整手写独立 expected 于 `2026-11-15T08:02:32Z` 
 
 | Function ID | CSV 具体允许字段 / 对应正文 |
 |---|---|
-| C25-F10 | name 保参数化职责；input/output/responsibility/state_contract/debug_event/test/paths/active_owned_paths/active_worker_task；calls 明确 C05-F04、C01-F07/F34、C06-F01/F04/F05；called_by_or_actor 增 C06-F03，保 C02-F01 |
+| C25-F10 | name 保参数化职责；input/output/responsibility/state_contract/debug_event/test/paths/active_owned_paths/active_worker_task；calls 明确 C05-F04、C01-F07/F34/F58、C06-F01/F04/F05；called_by_or_actor 增 C06-F03，保 C02-F01 |
 | C02-F01 | input/output/state_contract/test/paths/active_worker_task 加三路由、新 service 注入和真实计数；calls 保 C25-F10 |
 | C29-F13 | input/output/responsibility/state_contract/debug_event/test/paths/active_worker_task 加本 panel、三 API、确认/secret/shared pending/Tasks。当前 CSV 比正文多 NodeDDPanel 路径是既有差异，本题不顺带修旧矩阵 |
 | N02-F19 | input/output/responsibility/state_contract/debug_event/test/paths/active_owned_paths/active_worker_task 明确 command/stdin/身份/Task/原 wire；calls 保 N11-F09、caller 保 N02-F03 |
@@ -255,10 +273,11 @@ PM 的新公开 dummy 与完整手写独立 expected 于 `2026-11-15T08:02:32Z` 
 | N02-F03 / N01-F03 | input/output/state_contract/paths/active_worker_task 对应原 dispatcher 与 RunAgent 注册；不改通用 framing、原 runtime owner/配置或其他 command 行为 |
 | C05-F04 / C05-F05 | called_by_or_actor + active_worker_task：F04 加 C25-F10，F05 移除原 planned C25-F10；两现 provider 代码不改 |
 | C01-F07 / C01-F34 / C06-F01/F04/F05 | called_by_or_actor/active_worker_task 增实际 C25-F10 caller；原 repo/Task/Feedback 输入输出保持 |
+| C01-F58 | SUP4160精确补充：called_by_or_actor保既有caller并追加C25-F10、active_worker_task追加本题Task；对应Caller/actor正文同步。原Input/Output/责任/owner/points/provider不改，不记成C04-F08公开GetCredential |
 | C06-F03 | calls/active_worker_task 加真实新 kind handler C25-F10；不增加第二 Dispatcher |
 | N12-F01 | 真实实现后按上述 SUP 来源仅移除 N11-F09 的 called_by_or_actor/对应 edge；保独立未交能力及 PM09职责/输出/provider/owner，其他 caller 不动 |
 
-调用边范围与上表一致：保 C02-F01→C25-F10、N02-F03→N02-F19→N11-F09；C25-F10→C05-F05 换为 F04，追加真实 Node.Get/Task创建/反馈/旧Task查询与 C06-F03→C25-F10。N11-F09→N12-F01 按上述 SUP 已决来源在真实实现后仅一致移除该 planned 关系，保 PM09 独立未交及其他边；现在不预写完成，实际不存在的候选边不为凑表添加。C02-F01 input/output 的 Markdown `\\|` 与 CSV 的 `|` 已核为转义差异，不当业务冲突。无新 Function ID、ownership points 或 owner 迁移。
+调用边范围与上表一致：保 C02-F01→C25-F10、N02-F03→N02-F19→N11-F09；C25-F10→C05-F05 换为 F04，追加真实 Node.Get/Task创建/反馈/旧Task查询与 C06-F03→C25-F10；SUP4160另授C25-F10→C01-F58当前凭据只读账号边，既有C01-F58 caller保留。N11-F09→N12-F01 按上述 SUP 已决来源在真实实现后仅一致移除该 planned 关系，保 PM09 独立未交及其他边；现在不预写完成，实际不存在的候选边不为凑表添加。C02-F01 input/output 的 Markdown `\\|` 与 CSV 的 `|` 已核为转义差异，不当业务冲突。无新 Function ID、ownership points 或 owner 迁移。
 
 ## 单一 W 完整交付和 PM 不同输入亲验安排
 
