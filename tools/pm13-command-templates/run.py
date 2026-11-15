@@ -26,7 +26,7 @@ UNIT = 'xui-pm13-2250-w-journal.service'
 CA = '/usr/local/share/ca-certificates/xui-pm13-2250-w.crt'
 RESOURCE = '/work/xui/.local/user-resources/node-test-vm-23-20261105.json'
 WRITER = Path('/work/xui/.worktrees/pm13-command-templates-2250/.local/command-templates/interval-02-20261115/resource-writer.json')
-ACTUAL = '01a1deab-4e3f-7a20-9546-168388558b4e'
+ACTUAL = '01a1def5-2391-72c1-89cc-efc9e745d9af'
 GIT = ['git', '-c', 'gc.auto=0', '-c', 'maintenance.auto=0']
 
 
@@ -53,7 +53,7 @@ def prepare(root, bundle):
     save(root, 'seal.json', {'sha256': digest((root / 'sealed.json').read_bytes()), 'sealed_at': time.time(), 'normal_count': 0, 'expected_origin': 'external independent literals; never executor/output'})
     assert subprocess.check_output(GIT + ['status', '--porcelain'], cwd=REPO) == b'', 'commit actual source before building'
     head = subprocess.check_output(GIT + ['rev-parse', 'HEAD'], cwd=REPO, text=True).strip()
-    save(root, 'source.json', {'source_commit': head, 'task_contract': '74373846428562f32937c01ca3b1a81797331712'})
+    save(root, 'source.json', {'source_commit': head, 'task_contract': '16a9edc0f594bd1f4e8716661be974f51bbeb988', 'actual': ACTUAL})
     source = root / 'build-source'
     source.mkdir()
     for raw in subprocess.check_output(GIT + ['ls-files', '-z'], cwd=REPO).split(b'\0'):
@@ -76,10 +76,11 @@ def prepare(root, bundle):
     module = root / 'automation/node_modules/playwright/index.mjs'
     command(root, 'chromium-install.log', ['node', str(root / 'automation/node_modules/playwright/cli.js'), 'install', 'chromium'], env, source)
     browser_path = subprocess.check_output(['node', '--input-type=module', '-e', 'import {chromium} from ' + json.dumps(module.as_uri()) + ';process.stdout.write(chromium.executablePath())'], env=env, text=True)
+    command(root, 'chromium-launch.log', ['node', '--input-type=module', '-e', 'import {chromium} from ' + json.dumps(module.as_uri()) + ';const browser=await chromium.launch({headless:true,args:["--no-sandbox"]});console.log(await browser.version());await browser.close();'], env, source)
     (root / 'secret-key').write_bytes(base64.b64encode(os.urandom(32)) + b'\n')
     os.chmod(root / 'secret-key', 0o600)
     save(root, 'controller.json', {'database': {'path': str(root / 'controller.db'), 'busy_timeout': '5s'}, 'secret_codec': {'key_file': str(root / 'secret-key')}, 'http': {'enabled': True, 'bind_address': '127.0.0.1', 'port': 33551}, 'https': {'enabled': False}})
-    save(root, 'build.json', {'source_commit': head, 'binaries': {name: digest((root / name).read_bytes()) for name in ('xpanel-controller', 'xnode', 'xnode-agent', 'https-fixture', 'controller-seed.test', 'node-seed.test')}, 'playwright': str(module), 'chromium': browser_path, 'source_copy': 'build only, no implementation edits'})
+    save(root, 'build.json', {'source_commit': head, 'binaries': {name: digest((root / name).read_bytes()) for name in ('xpanel-controller', 'xnode', 'xnode-agent', 'https-fixture', 'controller-seed.test', 'node-seed.test')}, 'playwright': str(module), 'chromium': browser_path, 'browser_launch_verified': True, 'source_copy': 'build only, no implementation edits', 'preparation_hashes': {name: digest((root / name).read_bytes()) for name in ('source.json', 'seal.json', 'secret-key', 'controller.json', 'chromium-launch.log')}})
 
 
 def verify_prepared(root, bundle):
@@ -99,6 +100,9 @@ def verify_prepared(root, bundle):
         assert Path(build[name]).is_file(), 'missing browser material'
     assert os.access(build['chromium'],os.X_OK)
     assert (root/'secret-key').is_file() and (root/'controller.json').is_file()
+    assert build['browser_launch_verified'] is True
+    for name, expected in build['preparation_hashes'].items():
+        assert digest((root / name).read_bytes()) == expected, 'preparation material changed: ' + name
     return build
 
 
@@ -478,6 +482,18 @@ def normal(root, bundle):
             assert before['rows'][table], 'empty independent state: ' + table
         start(1); pid1 = process.pid
         browser('cancel', 'https-success')
+        rejected = []
+        for template, params in [('journal-unit', {'unit': UNIT, 'lines': '01'}), ('https-basic-status', {'url': 'https://127.0.0.1:32551/ok', 'username': 'missing-secret'})]:
+            request = urllib.request.Request(base + '/api/v1/nodes/' + bundle['input']['node_id'] + '/command-templates/' + template + '/run', data=json.dumps({'template_version': '1', 'params': params}).encode(), headers={'Content-Type': 'application/json'})
+            try:
+                urllib.request.urlopen(request, timeout=10)
+                raise AssertionError('invalid template request was accepted')
+            except urllib.error.HTTPError as error:
+                assert error.code == 400 and error.headers['Cache-Control'] == 'no-store'
+                response = json.loads(error.read())
+                assert response['request_id'] and 'data' not in response
+                rejected.append({'template': template, 'status': error.code, 'response': response})
+        save(root, 'invalid-parameters-zero-execution.json', rejected)
         with sqlite3.connect(root / 'controller.db') as db:
             assert db.execute("SELECT count(*) FROM tasks WHERE kind='node.command.template'").fetchone()[0] == 0
         assert vm.fixture_log() == ''
@@ -560,6 +576,7 @@ def main():
     parser.add_argument('--run', type=Path, required=True)
     parser.add_argument('--prepare-only', action='store_true')
     args = parser.parse_args()
+    assert os.environ.get('CODEX_THREAD_ID') == ACTUAL, 'run only as the actual bound Worker'
     root = args.run.resolve()
     assert root.is_relative_to(REPO / '.local'), 'all build/dependency/evidence files belong to this task local area'
     bundle = json.loads(args.case_file.read_text())

@@ -3,10 +3,12 @@
 package main
 
 import (
+	"encoding/base64"
 	"encoding/json"
 	"flag"
 	"fmt"
 	"net/http"
+	"net/url"
 	"os"
 	"strconv"
 	"time"
@@ -42,7 +44,8 @@ func main() {
 			time.Sleep(time.Duration(expected.HeldSeconds) * time.Second)
 		}
 		w.WriteHeader(status)
-		fmt.Fprintf(w, "%d\n", status)
+		quoted, _ := json.Marshal(expected.Password)
+		fmt.Fprintf(w, "%d\nurl=%s\nquoted=%s\nbase64=%s\n", status, url.QueryEscape(expected.Password), quoted, base64.StdEncoding.EncodeToString([]byte(expected.Password)))
 	})
 	server := http.Server{Addr: *address, Handler: mux, ReadHeaderTimeout: 5 * time.Second}
 	if server.ListenAndServeTLS(*cert, *key) != nil {
