@@ -38,7 +38,7 @@ func (s *CommandService) RunCustomCommand(ctx context.Context, request contract.
 	cmd.Stdout, cmd.Stderr = &stdout, &stderr
 	if err := cmd.Start(); err != nil {
 		r.ErrorCode = "command.start_failed"
-		return r, errors.New("system command child could not start")
+		return r, errors.Join(errors.New("system command child could not start"), err)
 	}
 	r.Started = true
 	err := cmd.Wait()

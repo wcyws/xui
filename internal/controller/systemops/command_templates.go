@@ -18,6 +18,7 @@ import (
 	derrors "github.com/wcyws/xui/internal/contracts/errors"
 	contract "github.com/wcyws/xui/internal/contracts/systemops"
 	contracttask "github.com/wcyws/xui/internal/contracts/task"
+	"github.com/wcyws/xui/internal/controller/credentials"
 	"github.com/wcyws/xui/internal/controller/sshtransport"
 	"github.com/wcyws/xui/internal/controller/tasks"
 	"golang.org/x/crypto/ssh"
@@ -49,7 +50,7 @@ type CommandTemplate struct {
 type CommandTemplateCatalog struct {
 	Templates []CommandTemplate `json:"templates"`
 }
-type CommandTemplatePreview struct {
+type CommandTemplatePublic struct {
 	NodeID          string            `json:"node_id"`
 	TemplateID      string            `json:"template_id"`
 	TemplateVersion string            `json:"template_version"`
@@ -59,8 +60,12 @@ type CommandTemplatePreview struct {
 	Effect          string            `json:"effect"`
 	OutputPolicy    string            `json:"output_policy"`
 }
+type CommandTemplatePreview struct {
+	CommandTemplatePublic
+	SSHUsername string `json:"ssh_username"`
+}
 type CommandTemplateResult struct {
-	CommandTemplatePreview
+	CommandTemplatePublic
 	Outcome        string `json:"outcome"`
 	ExitCode       *int   `json:"exit_code"`
 	OutputComplete bool   `json:"output_complete"`
@@ -70,21 +75,22 @@ type CommandTemplateRunner interface {
 	Run(context.Context, string, string, []byte) (sshtransport.CommandResult, error)
 }
 type commandTemplateAdmission struct {
-	preview CommandTemplatePreview
+	preview CommandTemplatePublic
 	command string
 	stdin   []byte
 }
 type CommandTemplateService struct {
-	nodes      AptNodeReader
-	runner     CommandTemplateRunner
-	creator    *tasks.TaskCreator
-	store      AptTaskStore
-	dispatcher *tasks.Dispatcher
-	admission  sync.Map
+	nodes       AptNodeReader
+	credentials credentials.CredentialGetter
+	runner      CommandTemplateRunner
+	creator     *tasks.TaskCreator
+	store       AptTaskStore
+	dispatcher  *tasks.Dispatcher
+	admission   sync.Map
 }
 
-func NewCommandTemplateService(nodes AptNodeReader, runner CommandTemplateRunner, creator *tasks.TaskCreator, store AptTaskStore, dispatcher *tasks.Dispatcher) *CommandTemplateService {
-	return &CommandTemplateService{nodes: nodes, runner: runner, creator: creator, store: store, dispatcher: dispatcher}
+func NewCommandTemplateService(nodes AptNodeReader, getter credentials.CredentialGetter, runner CommandTemplateRunner, creator *tasks.TaskCreator, store AptTaskStore, dispatcher *tasks.Dispatcher) *CommandTemplateService {
+	return &CommandTemplateService{nodes: nodes, credentials: getter, runner: runner, creator: creator, store: store, dispatcher: dispatcher}
 }
 func (*CommandTemplateService) ListCommandTemplates(context.Context) (CommandTemplateCatalog, error) {
 	return CommandTemplateCatalog{Templates: []CommandTemplate{
@@ -175,19 +181,20 @@ func renderCommandTemplate(id string, params map[string]string) (string, []byte,
 	return output.String(), []byte{}, nil
 }
 
-func (s *CommandTemplateService) prepare(ctx context.Context, nodeID, id, version string, params map[string]string) (commandTemplateAdmission, error) {
+func (s *CommandTemplateService) prepare(ctx context.Context, nodeID, id, version string, params map[string]string) (commandTemplateAdmission, string, error) {
 	var a commandTemplateAdmission
 	if version != "1" {
-		return a, derrors.New(derrors.CodeInvalid, "template version does not match")
+		return a, "", derrors.New(derrors.CodeInvalid, "template version does not match")
 	}
 	if err := ValidateCommandTemplateParams(id, params); err != nil {
-		return a, err
+		return a, "", err
 	}
 	if s == nil || s.nodes == nil {
-		return a, derrors.New(derrors.CodeUnavailable, "command templates are unavailable")
+		return a, "", derrors.New(derrors.CodeUnavailable, "command templates are unavailable")
 	}
-	if _, err := s.nodes.Get(ctx, nodeID); err != nil {
-		return a, err
+	node, err := s.nodes.Get(ctx, nodeID)
+	if err != nil {
+		return a, "", err
 	}
 	public := make(map[string]string, len(params))
 	for name, value := range params {
@@ -205,33 +212,48 @@ func (s *CommandTemplateService) prepare(ctx context.Context, nodeID, id, versio
 	}
 	displayCommand, displayStdin, err := renderCommandTemplate(id, display)
 	if err != nil {
-		return a, err
+		return a, "", err
 	}
 	command, stdin, err := renderCommandTemplate(id, params)
 	if err != nil {
-		return a, err
+		return a, "", err
 	}
 	catalog, _ := s.ListCommandTemplates(ctx)
 	for _, item := range catalog.Templates {
 		if item.ID == id {
-			a = commandTemplateAdmission{preview: CommandTemplatePreview{nodeID, id, version, public, displayCommand, string(displayStdin), item.Effect, item.OutputPolicy}, command: command, stdin: append([]byte{}, stdin...)}
+			a = commandTemplateAdmission{preview: CommandTemplatePublic{nodeID, id, version, public, displayCommand, string(displayStdin), item.Effect, item.OutputPolicy}, command: command, stdin: append([]byte{}, stdin...)}
 		}
 	}
-	return a, nil
+	return a, node.CredentialID, nil
 }
 func (s *CommandTemplateService) PreviewCommandTemplate(ctx context.Context, nodeID, id, version string, params map[string]string) (CommandTemplatePreview, error) {
-	a, err := s.prepare(ctx, nodeID, id, version, params)
-	return a.preview, err
+	a, credentialID, err := s.prepare(ctx, nodeID, id, version, params)
+	if err != nil {
+		return CommandTemplatePreview{}, err
+	}
+	if s.credentials == nil {
+		return CommandTemplatePreview{}, derrors.New(derrors.CodeUnavailable, "template SSH account is unavailable")
+	}
+	entity, err := s.credentials.Get(ctx, credentialID)
+	if err != nil {
+		return CommandTemplatePreview{}, err
+	}
+	// Get reads the opaque persisted secret too. Only Username is projected;
+	// no codec/auth resolver or execution is involved in this preview.
+	if entity.Username == "" || strings.TrimSpace(entity.Username) != entity.Username || !utf8.ValidString(entity.Username) {
+		return CommandTemplatePreview{}, derrors.New(derrors.CodeInvalid, "template SSH account is unavailable")
+	}
+	return CommandTemplatePreview{CommandTemplatePublic: a.preview, SSHUsername: entity.Username}, nil
 }
 func (s *CommandTemplateService) RunCommandTemplate(ctx context.Context, nodeID, id, version string, params map[string]string) (contracttask.Task, error) {
-	a, err := s.prepare(ctx, nodeID, id, version, params)
+	a, _, err := s.prepare(ctx, nodeID, id, version, params)
 	if err != nil {
 		return contracttask.Task{}, err
 	}
 	if s.runner == nil || s.creator == nil || s.store == nil || s.dispatcher == nil {
 		return contracttask.Task{}, derrors.New(derrors.CodeUnavailable, "command template runtime is unavailable")
 	}
-	raw, err := json.Marshal(CommandTemplateResult{CommandTemplatePreview: a.preview, Outcome: "queued"})
+	raw, err := json.Marshal(CommandTemplateResult{CommandTemplatePublic: a.preview, Outcome: "queued"})
 	if err != nil {
 		return contracttask.Task{}, err
 	}
@@ -250,7 +272,7 @@ func (s *CommandTemplateService) HandleTask(ctx context.Context, t contracttask.
 		return errors.New("command template was not accepted by this process")
 	}
 	a := input.(commandTemplateAdmission)
-	r := CommandTemplateResult{CommandTemplatePreview: a.preview, Outcome: "unknown", ErrorCode: "command.exit_unknown"}
+	r := CommandTemplateResult{CommandTemplatePublic: a.preview, Outcome: "unknown", ErrorCode: "command.exit_unknown"}
 	feedback := tasks.NewFeedback(s.store)
 	cause := feedback.SetPhase(ctx, t.ID, "command_running", 0)
 	if cause == nil {
@@ -325,7 +347,7 @@ func decodeTemplateWire(raw []byte, nodeID, taskID string) (contract.CommandResu
 		return contract.CommandResult{}, invalid
 	}
 	r, err := contract.DecodeCommandResult(envelope.Data)
-	if err != nil || r.NodeID != nodeID || r.TaskID != taskID || r.ExitCode != nil && (*envelope.OK != (*r.ExitCode == 0)) || !r.Started && (*envelope.OK || r.ErrorCode == "") {
+	if err != nil || r.NodeID != nodeID || r.TaskID != taskID || r.ExitCode != nil && (*envelope.OK != (*r.ExitCode == 0)) || r.ExitCode == nil && *envelope.OK || !r.Started && r.ErrorCode == "" {
 		return contract.CommandResult{}, invalid
 	}
 	return r, nil

@@ -244,7 +244,7 @@ func BuildController(deps Dependencies) (*Controller, error) {
 	if err := registry.RegisterHandler(domainsystemops.NetworkTuningTaskKind, networkTuning.HandleTask); err != nil {
 		return nil, buildControllerError("network_tuning_handler", err)
 	}
-	commandTemplates := domainsystemops.NewCommandTemplateService(nodeRepository, connectionManager, domaintasks.NewTaskCreator(taskRepository), taskRepository, dispatcher)
+	commandTemplates := domainsystemops.NewCommandTemplateService(nodeRepository, repository, connectionManager, domaintasks.NewTaskCreator(taskRepository), taskRepository, dispatcher)
 	if err := registry.RegisterHandler(domainsystemops.CommandTemplateTaskKind, commandTemplates.HandleTask); err != nil {
 		return nil, buildControllerError("command_template_handler", err)
 	}

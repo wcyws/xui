@@ -108,6 +108,7 @@ try {
 
   let kernelCalls = 0;
   const client = {
+    listCommandTemplates: async () => ({ ok: true, value: [] }),
     kind: 'rest',
     listCommandPresets: async () => ({ ok: true, value: [] }),
     getKernelDefault: async () => ({ ok: false, error: { phase: 'fetch', cause: 'unavailable', message: 'GRUB unavailable in this fixture' } }),

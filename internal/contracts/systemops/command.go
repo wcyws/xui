@@ -124,5 +124,17 @@ func DecodeCommandResult(raw []byte) (CommandResult, error) {
 	default:
 		return CommandResult{}, errors.New("invalid system command error code")
 	}
+	if result.ExitCode != nil {
+		if *result.ExitCode == 0 && result.ErrorCode != "" || *result.ExitCode != 0 && result.ErrorCode != "command.nonzero_exit" {
+			return CommandResult{}, errors.New("inconsistent system command exit")
+		}
+	} else if result.Started {
+		if result.ErrorCode != "command.exit_unknown" {
+			return CommandResult{}, errors.New("inconsistent system command unknown")
+		}
+	} else if len(result.Stdout) != 0 || len(result.Stderr) != 0 || result.ErrorCode != "command.root_required" && result.ErrorCode != "command.start_failed" && result.ErrorCode != "command.cancelled" {
+		return CommandResult{}, errors.New("inconsistent system command rejection")
+	}
+
 	return result, nil
 }

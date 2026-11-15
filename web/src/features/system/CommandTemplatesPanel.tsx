@@ -26,9 +26,12 @@ export function CommandTemplatesPanel({ node, control: c }: { node?: NodeSummary
     </div>)}
     <button type="button" disabled={!node || !template || c.pending || c.reading} onClick={c.onReview}>{c.reading ? '正在核对…' : '核对模板命令'}</button>
     {node && c.preview ? <div role="dialog" aria-label="确认模板命令">
-      <p>目标：{node.alias} · {node.id} · {node.host}:{node.sshPort} · SSH 凭据引用 {node.credentialId}</p>
+      <p>目标：{node.alias} · {node.id} · {node.host}:{node.sshPort} </p>
+      <p>SSH 登录账号（本次核对）：{c.preview.ssh_username}；命令由 root Agent 子进程执行。</p>
+      {c.preview.template_id === 'https-basic-status' ? <p>HTTPS Basic 用户名：{c.preview.params.username}</p> : null}
       <p>{c.preview.template_id} · version {c.preview.template_version}</p>
       <pre>{c.preview.display_command}</pre><pre>{c.preview.display_stdin}</pre>
+      <p>执行使用当前 Node 的凭据与信任配置；本次核对不冻结后续配置。</p>
       <p>{c.preview.effect}</p><p>{c.preview.output_policy}</p>
       <button type="button" disabled={c.pending} onClick={c.onCancel}>取消模板执行</button>
       <button type="button" disabled={c.pending} onClick={c.onConfirm}>{c.pending ? '正在提交…' : '确认执行模板'}</button>

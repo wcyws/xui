@@ -1042,7 +1042,7 @@ class RestApiClient implements ApiClient {
   }
   previewCommandTemplate(nodeId: string, templateId: string, input: CommandTemplateInput): Promise<Result<CommandTemplatePreview>> {
     return onboardingRequest(`${NODES_PATH}/${encodeURIComponent(nodeId)}/command-templates/${encodeURIComponent(templateId)}/preview`, 'POST',
-      (v): v is CommandTemplatePreview => isCommandTemplatePreview(v, nodeId, templateId, input.template_version), { template_version: input.template_version, params: input.params }, 200, undefined, 'Command template preview');
+      (v): v is CommandTemplatePreview => isCommandTemplatePreview(v, nodeId, templateId, input.template_version, input.params), { template_version: input.template_version, params: input.params }, 200, undefined, 'Command template preview');
   }
   runCommandTemplate(nodeId: string, templateId: string, input: CommandTemplateInput): Promise<Result<TaskRecord>> {
     return onboardingRequest(`${NODES_PATH}/${encodeURIComponent(nodeId)}/command-templates/${encodeURIComponent(templateId)}/run`, 'POST', (v): v is TaskRecord => {
@@ -1846,9 +1846,9 @@ function isCommandTemplate(v: unknown): v is CommandTemplate {
   const names = v.id === 'journal-unit' ? ['unit', 'lines'] : ['url', 'username', 'password'];
   return v.parameters.length === names.length && v.parameters.every((p, index) => isObject(p) && Object.keys(p).length === 7 && p.name === names[index] && typeof p.label === 'string' && p.type === (p.name === 'lines' ? 'integer' : 'string') && p.required === true && p.secret === (p.name === 'password') && typeof p.help === 'string');
 }
-function isCommandTemplatePreview(v: unknown, nodeId: string, templateId: string, version: string): v is CommandTemplatePreview {
+function isCommandTemplatePreview(v: unknown, nodeId: string, templateId: string, version: string, input: Record<string, string>): v is CommandTemplatePreview {
   const names = templateId === 'journal-unit' ? ['unit', 'lines'] : ['url', 'username'];
   if (!isObject(v) || !isObject(v.params)) return false;
   const params = v.params;
-  return Object.keys(v).length === 8 && v.node_id === nodeId && v.template_id === templateId && v.template_version === version && Object.keys(params).length === names.length && names.every(name => typeof params[name] === 'string') && typeof v.display_command === 'string' && typeof v.display_stdin === 'string' && typeof v.effect === 'string' && typeof v.output_policy === 'string';
+  return Object.keys(v).length === 9 && v.node_id === nodeId && v.template_id === templateId && v.template_version === version && Object.keys(params).length === names.length && names.every(name => typeof params[name] === 'string' && params[name] === input[name]) && typeof v.ssh_username === 'string' && v.ssh_username !== '' && typeof v.display_command === 'string' && typeof v.display_stdin === 'string' && typeof v.effect === 'string' && typeof v.output_policy === 'string';
 }

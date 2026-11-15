@@ -11,14 +11,15 @@ import (
 	"github.com/wcyws/xui/internal/contracts/command"
 	contract "github.com/wcyws/xui/internal/contracts/systemops"
 	contracttask "github.com/wcyws/xui/internal/contracts/task"
+	"github.com/wcyws/xui/internal/controller/credentials"
 	"github.com/wcyws/xui/internal/controller/sshtransport"
 	"github.com/wcyws/xui/internal/controller/tasks"
 )
 
 func TestCommandTemplatePublicProjectionAndExactValues(t *testing.T) {
-	s := NewCommandTemplateService(upgradeNodeReader{}, nil, nil, nil, nil)
+	s := NewCommandTemplateService(upgradeNodeReader{}, templateCredentialGetter{}, nil, nil, nil, nil)
 	params := map[string]string{"url": "https://example.test/a?quoted=\"raw\"", "username": " Juniper '用户\\name ", "password": " W-独立'\"\\secret "}
-	a, err := s.prepare(t.Context(), "node", "https-basic-status", "1", params)
+	a, _, err := s.prepare(t.Context(), "node", "https-basic-status", "1", params)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -97,7 +98,7 @@ func TestCommandTemplateAdmissionExitAndFeedback(t *testing.T) {
 			registry := tasks.NewHandlerRegistry()
 			dispatcher := tasks.NewDispatcher(tasks.NewTaskRunner(store, registry))
 			runner := &templateTestRunner{exit: tc.exit, mismatch: tc.mismatch, transport: tc.transport}
-			service := NewCommandTemplateService(upgradeNodeReader{}, runner, tasks.NewTaskCreator(store), store, dispatcher)
+			service := NewCommandTemplateService(upgradeNodeReader{}, templateCredentialGetter{}, runner, tasks.NewTaskCreator(store), store, dispatcher)
 			if err := registry.RegisterHandler(CommandTemplateTaskKind, service.HandleTask); err != nil {
 				t.Fatal(err)
 			}
@@ -133,4 +134,10 @@ func TestCommandTemplateAdmissionExitAndFeedback(t *testing.T) {
 			}
 		})
 	}
+}
+
+type templateCredentialGetter struct{}
+
+func (templateCredentialGetter) Get(context.Context, string) (credentials.SSHCredential, error) {
+	return credentials.SSHCredential{Username: "login-Juniper", EncryptedSecret: []byte("opaque-never-decode")}, nil
 }

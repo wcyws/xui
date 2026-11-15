@@ -1,0 +1,232 @@
+{
+  "input": {
+    "node_id": "example-template-node",
+    "node_alias": "Example-2250-W",
+    "preserved_node_id": "example-independent-node",
+    "client_id": "example-independent-client",
+    "original_installation": {
+      "/usr/local/bin/xnode": "98d1dd1b1994f8e9046e88aec87dcb648b5878cc5bba404b48d25fa3ac8926ed",
+      "/usr/local/bin/xnode-agent": "f8ef75e15b9e0b33a7ceb12cafc5d728b430a33f45a0d42d02f12589ef00d9cd",
+      "/etc/xui/agent/config.json": "7886d0c6511aa95ef114d51bcb644e86539adfc5d72900af379d16df2354610b",
+      "/etc/xui/core/config.json": "1488b9feadfaad2c903328a93e98f4f2458c42b4292f9fe4082bf5d5d56809d1",
+      "/etc/systemd/system/xray.service": "90e4ee54c9e7813ea58e92ada562f9cb24b545c9fb22f990d698a1cc7190fb1e",
+      "/etc/systemd/system/xnode-agent.service": "daae240d56bd325e74b813be52fe2c3cb78950f1dbbacb3bb9d17c0a71a78e90",
+      "/opt/xui/cores/xray/26.7.28/xray": "64d46afb80adea1bf97a0d467e83f4a9ac1ebd0995891e84bca3f1a1d1affb1d"
+    },
+    "journal_stdout": "Example-2250-W 第一行日志\nExample-2250-W 第二行日志\n",
+    "fixture": {
+      "username": " Example '用户\\name ",
+      "password": " Example \"值\\secret $(literal) ",
+      "held_seconds": 20
+    },
+    "cases": [
+      {
+        "id": "journal",
+        "template_id": "journal-unit",
+        "params": {
+          "unit": "xui-pm13-2250-w-journal.service",
+          "lines": "2"
+        }
+      },
+      {
+        "id": "https-success",
+        "template_id": "https-basic-status",
+        "params": {
+          "url": "https://127.0.0.1:32551/ok?quoted=%22example%22",
+          "username": " Example '用户\\name ",
+          "password": " Example \"值\\secret $(literal) "
+        }
+      },
+      {
+        "id": "https-wrong",
+        "template_id": "https-basic-status",
+        "params": {
+          "url": "https://127.0.0.1:32551/wrong",
+          "username": " Example '用户\\name ",
+          "password": " Wrong \"值\\secret "
+        }
+      },
+      {
+        "id": "https-refused",
+        "template_id": "https-basic-status",
+        "params": {
+          "url": "https://127.0.0.1:32550/refused",
+          "username": " Example '用户\\name ",
+          "password": " Example \"值\\secret $(literal) "
+        }
+      },
+      {
+        "id": "held",
+        "template_id": "https-basic-status",
+        "params": {
+          "url": "https://127.0.0.1:32551/held",
+          "username": " Example '用户\\name ",
+          "password": " Example \"值\\secret $(literal) "
+        }
+      },
+      {
+        "id": "queued",
+        "template_id": "https-basic-status",
+        "params": {
+          "url": "https://127.0.0.1:32551/queued",
+          "username": " Example '用户\\name ",
+          "password": " Example \"值\\secret $(literal) "
+        }
+      }
+    ]
+  },
+  "expected": {
+    "ssh_username": "root",
+    "cases": {
+      "journal": {
+        "outcome": "completed",
+        "exit_code": 0,
+        "output_complete": true,
+        "stdout": "Example-2250-W 第一行日志\nExample-2250-W 第二行日志\n",
+        "stderr": "",
+        "preview": {
+          "node_id": "example-template-node",
+          "template_id": "journal-unit",
+          "template_version": "1",
+          "params": {
+            "unit": "xui-pm13-2250-w-journal.service",
+            "lines": "2"
+          },
+          "display_command": "journalctl --no-pager --output=cat --unit='xui-pm13-2250-w-journal.service' --lines=2",
+          "display_stdin": "",
+          "effect": "只读所选 Node 的准确服务日志；不安装、重启、清理或修改 Core/Draft。经当前 SSH 账号交给 root Agent 非交互执行。",
+          "output_policy": "原 stdout/stderr 和实际进程退出；无日志不证明服务存在或运行。",
+          "ssh_username": "root"
+        }
+      },
+      "https-success": {
+        "outcome": "completed",
+        "exit_code": 0,
+        "output_complete": true,
+        "stdout": "200\n",
+        "stderr": "",
+        "preview": {
+          "node_id": "example-template-node",
+          "template_id": "https-basic-status",
+          "template_version": "1",
+          "params": {
+            "url": "https://127.0.0.1:32551/ok?quoted=%22example%22",
+            "username": " Example '用户\\name "
+          },
+          "display_command": "curl -q --config - --basic --request GET --proto '=https' --silent --output /dev/null --write-out '%{http_code}\\n' --connect-timeout 10 --max-time 30 2>/dev/null\nrc=$?\nif [ \"$rc\" -ne 0 ]; then printf 'HTTPS request exited %s\\n' \"$rc\" >&2; fi\nexit \"$rc\"",
+          "display_stdin": "url = \"https://127.0.0.1:32551/ok?quoted=%22example%22\"\nuser = \" Example '用户\\\\name :<secret>\"\n",
+          "effect": "请求由所选 Node 发往所示公开 HTTPS URL，Basic 凭据交给该目标。正常 TLS 验证，不跟随重定向；连接/总时限 10/30 秒。经当前 SSH 账号交给 root Agent 非交互执行。",
+          "output_policy": "只显示 HTTP 状态和真实进程退出；正文/headers 不显示，401 与 curl exit 0 分列。",
+          "ssh_username": "root"
+        },
+        "private_stdin": "url = \"https://127.0.0.1:32551/ok?quoted=%22example%22\"\nuser = \" Example '用户\\\\name : Example \\\"值\\\\secret $(literal) \"\n"
+      },
+      "https-wrong": {
+        "outcome": "completed",
+        "exit_code": 0,
+        "output_complete": true,
+        "stdout": "401\n",
+        "stderr": "",
+        "preview": {
+          "node_id": "example-template-node",
+          "template_id": "https-basic-status",
+          "template_version": "1",
+          "params": {
+            "url": "https://127.0.0.1:32551/wrong",
+            "username": " Example '用户\\name "
+          },
+          "display_command": "curl -q --config - --basic --request GET --proto '=https' --silent --output /dev/null --write-out '%{http_code}\\n' --connect-timeout 10 --max-time 30 2>/dev/null\nrc=$?\nif [ \"$rc\" -ne 0 ]; then printf 'HTTPS request exited %s\\n' \"$rc\" >&2; fi\nexit \"$rc\"",
+          "display_stdin": "url = \"https://127.0.0.1:32551/wrong\"\nuser = \" Example '用户\\\\name :<secret>\"\n",
+          "effect": "请求由所选 Node 发往所示公开 HTTPS URL，Basic 凭据交给该目标。正常 TLS 验证，不跟随重定向；连接/总时限 10/30 秒。经当前 SSH 账号交给 root Agent 非交互执行。",
+          "output_policy": "只显示 HTTP 状态和真实进程退出；正文/headers 不显示，401 与 curl exit 0 分列。",
+          "ssh_username": "root"
+        },
+        "private_stdin": "url = \"https://127.0.0.1:32551/wrong\"\nuser = \" Example '用户\\\\name : Wrong \\\"值\\\\secret \"\n"
+      },
+      "https-refused": {
+        "outcome": "failed",
+        "exit_code": 7,
+        "output_complete": true,
+        "stdout": "000\n",
+        "stderr": "HTTPS request exited 7\n",
+        "preview": {
+          "node_id": "example-template-node",
+          "template_id": "https-basic-status",
+          "template_version": "1",
+          "params": {
+            "url": "https://127.0.0.1:32550/refused",
+            "username": " Example '用户\\name "
+          },
+          "display_command": "curl -q --config - --basic --request GET --proto '=https' --silent --output /dev/null --write-out '%{http_code}\\n' --connect-timeout 10 --max-time 30 2>/dev/null\nrc=$?\nif [ \"$rc\" -ne 0 ]; then printf 'HTTPS request exited %s\\n' \"$rc\" >&2; fi\nexit \"$rc\"",
+          "display_stdin": "url = \"https://127.0.0.1:32550/refused\"\nuser = \" Example '用户\\\\name :<secret>\"\n",
+          "effect": "请求由所选 Node 发往所示公开 HTTPS URL，Basic 凭据交给该目标。正常 TLS 验证，不跟随重定向；连接/总时限 10/30 秒。经当前 SSH 账号交给 root Agent 非交互执行。",
+          "output_policy": "只显示 HTTP 状态和真实进程退出；正文/headers 不显示，401 与 curl exit 0 分列。",
+          "ssh_username": "root"
+        },
+        "private_stdin": "url = \"https://127.0.0.1:32550/refused\"\nuser = \" Example '用户\\\\name : Example \\\"值\\\\secret $(literal) \"\n"
+      },
+      "held": {
+        "outcome": "unknown",
+        "exit_code": null,
+        "output_complete": false,
+        "stdout": "",
+        "stderr": "",
+        "preview": {
+          "node_id": "example-template-node",
+          "template_id": "https-basic-status",
+          "template_version": "1",
+          "params": {
+            "url": "https://127.0.0.1:32551/held",
+            "username": " Example '用户\\name "
+          },
+          "display_command": "curl -q --config - --basic --request GET --proto '=https' --silent --output /dev/null --write-out '%{http_code}\\n' --connect-timeout 10 --max-time 30 2>/dev/null\nrc=$?\nif [ \"$rc\" -ne 0 ]; then printf 'HTTPS request exited %s\\n' \"$rc\" >&2; fi\nexit \"$rc\"",
+          "display_stdin": "url = \"https://127.0.0.1:32551/held\"\nuser = \" Example '用户\\\\name :<secret>\"\n",
+          "effect": "请求由所选 Node 发往所示公开 HTTPS URL，Basic 凭据交给该目标。正常 TLS 验证，不跟随重定向；连接/总时限 10/30 秒。经当前 SSH 账号交给 root Agent 非交互执行。",
+          "output_policy": "只显示 HTTP 状态和真实进程退出；正文/headers 不显示，401 与 curl exit 0 分列。",
+          "ssh_username": "root"
+        },
+        "private_stdin": "url = \"https://127.0.0.1:32551/held\"\nuser = \" Example '用户\\\\name : Example \\\"值\\\\secret $(literal) \"\n"
+      },
+      "queued": {
+        "outcome": "unknown",
+        "exit_code": null,
+        "output_complete": false,
+        "stdout": "",
+        "stderr": "",
+        "preview": {
+          "node_id": "example-template-node",
+          "template_id": "https-basic-status",
+          "template_version": "1",
+          "params": {
+            "url": "https://127.0.0.1:32551/queued",
+            "username": " Example '用户\\name "
+          },
+          "display_command": "curl -q --config - --basic --request GET --proto '=https' --silent --output /dev/null --write-out '%{http_code}\\n' --connect-timeout 10 --max-time 30 2>/dev/null\nrc=$?\nif [ \"$rc\" -ne 0 ]; then printf 'HTTPS request exited %s\\n' \"$rc\" >&2; fi\nexit \"$rc\"",
+          "display_stdin": "url = \"https://127.0.0.1:32551/queued\"\nuser = \" Example '用户\\\\name :<secret>\"\n",
+          "effect": "请求由所选 Node 发往所示公开 HTTPS URL，Basic 凭据交给该目标。正常 TLS 验证，不跟随重定向；连接/总时限 10/30 秒。经当前 SSH 账号交给 root Agent 非交互执行。",
+          "output_policy": "只显示 HTTP 状态和真实进程退出；正文/headers 不显示，401 与 curl exit 0 分列。",
+          "ssh_username": "root"
+        },
+        "private_stdin": "url = \"https://127.0.0.1:32551/queued\"\nuser = \" Example '用户\\\\name : Example \\\"值\\\\secret $(literal) \"\n"
+      }
+    },
+    "fixture_log": "request /ok status 200\nrequest /wrong status 401\nrequest /held status 200\n",
+    "nonempty_tables": [
+      "schema_migrations",
+      "nodes",
+      "ssh_credentials",
+      "node_drafts",
+      "node_revisions",
+      "clients",
+      "node_client_bindings",
+      "node_quota_policies",
+      "client_quota_policies",
+      "client_contribution_watermarks",
+      "client_contribution_history",
+      "client_traffic_usage",
+      "node_ssh_host_keys",
+      "tasks",
+      "task_logs"
+    ]
+  }
+}

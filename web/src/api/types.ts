@@ -1290,4 +1290,5 @@ export interface CommandTemplateInput { template_version: string; params: Record
 export interface CommandTemplatePreview {
   node_id: string; template_id: string; template_version: string; params: Record<string, string>;
   display_command: string; display_stdin: string; effect: string; output_policy: string;
+  ssh_username: string;
 }

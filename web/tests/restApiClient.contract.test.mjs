@@ -9,6 +9,24 @@ const vite = await createServer({
 });
 
 try {
+  if (process.env.XUI_COMMAND_TEMPLATES_ONLY === '1') {
+    const { restApiClient } = await vite.ssrLoadModule('/src/api/restApiClient.ts?command-templates');
+    const calls = [], node = 'node /?', id = 'https-basic-status';
+    const input = { template_version: '1', params: { url: 'https://example.test/?quoted="x"', username: ' Basic\\ 用户 ', password: ' secret"\\值 ' } };
+    const preview = { node_id: node, template_id: id, template_version: '1', params: { url: input.params.url, username: input.params.username }, display_command: 'curl fixed', display_stdin: '<secret>', effect: 'request', output_policy: 'status', ssh_username: 'ssh-login' };
+    const response = (data, status=200) => { globalThis.fetch = async (...args) => { calls.push(args); return new Response(JSON.stringify({ ok: true, request_id: 'templates', data }), { status }); }; };
+    response(preview); assert.deepEqual(await restApiClient.previewCommandTemplate(node,id,input), { ok:true,value:preview });
+    assert.equal(calls[0][0], '/api/v1/nodes/node%20%2F%3F/command-templates/https-basic-status/preview');
+    assert.deepEqual(JSON.parse(calls[0][1].body), input); assert.equal(calls[0][1].headers['Content-Type'], 'application/json');
+    for (const changed of [{ ...preview, ssh_username: null }, { ...preview, ssh_username: '' }, { ...preview, extra: true }, { ...preview, params: { ...input.params } }, { ...preview, params: { ...preview.params, username:'changed' } }]) { response(changed); assert.equal((await restApiClient.previewCommandTemplate(node,id,input)).ok,false); }
+    const task = { id:'task-once', kind:'node.command.template', node_id:node, status:'queued', phase:'', progress:0, payload:{}, created_at:'2026-11-15T00:00:00Z', updated_at:'2026-11-15T00:00:00Z' };
+    response(task,202); assert.deepEqual(await restApiClient.runCommandTemplate(node,id,input),{ok:true,value:task});
+    assert.deepEqual(Object.keys(JSON.parse(calls.at(-1)[1].body)).sort(), ['params','template_version']);
+    response(task,200); assert.equal((await restApiClient.runCommandTemplate(node,id,input)).ok,false);
+    globalThis.fetch = async () => { throw new Error(input.params.password); };
+    assert.ok(!JSON.stringify(await restApiClient.runCommandTemplate(node,id,input)).includes(input.params.password));
+    console.log('Command templates REST exact preview/account/run: PASS');
+  } else {
   const { testCommandPresets } = await vite.ssrLoadModule('/src/api/command-presets.test.ts');
   await testCommandPresets(assert);
   console.log('Command preset REST: PASS');
@@ -1075,6 +1093,7 @@ try {
     for (const client of [mockApiClient, unavailableApiClient]) assert.equal((await client.applyNetworkTuning(task.node_id, 'bbr-fq-tfo')).ok, false);
   }
   console.log('restApiClient contract test: PASS');
+  }
   }
   }
 } finally {
