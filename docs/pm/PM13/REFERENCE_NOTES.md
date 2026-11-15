@@ -20,6 +20,8 @@
 
 现唯一PM换绑后完整取得原Task/已决增量并亲核标准CLI源：`cmd/xnode/core_bootstrap.go` 实际 `installVerifiedCLI` target、`internal/controller/bootstrap/node_state.go` 常量及 `confirm_existing.go` 标准对象均为 `/usr/local/bin/xnode`，既有traffic/cert用PATH的xnode。本题固定接线纠正为 `/usr/local/bin/xnode system command --json`，沿现Run(stdin)→forwardCommand→同Agent registry/UDS→N02-F19/N11-F09；不造另一安装。另亲读Go信任/missingkey完整单元及OliveTin模板全文/参数日志筛选，只取公开投影与固定模板所需模式。SUP `sup4145-closeout/pm2250-next-interval.md` 已授53路径和VM23必要可逆部署：31代码/5材料W单写，17文档PM单写，catalog仅实现可证后同步精确字段。具体单writer、新根/fixture/CA/canonical恢复和首完整W结果区间取 [原Task](workers/command-templates.md#当前允许路径单写者及资源恢复)；Cedar新独立input/expected已预封、尚未normal，前任/对方私料例外不继承。
 
+现任09:26Z直接只读VM23时发现保管前提变化：同machine的新boot、原Agent/Core unit真实active、state.db hash变及WAL/SHM新增；CLI/Agent/Core/config/unit内容hash保持。首preflight省略物理metadata导致直接字典比较false，原收据保留，按已有共同字段离线归因不冒完整metadata或第二normal；原canonical PID不当作另一Role writer，whole-profile摘要差异不冒secret变化。实际源/完整未证/当前恢复目标决定与下一有限接续取 [原Task反证](workers/command-templates.md#当前资源反证与到界接续点2026-11-15)，当前无W/normal/远端mutation，不盲套旧恢复脚本。
+
 ## #2235 System 自存快捷命令
 
 1Panel 固定 `v2.2.5@e7ef35740ccd5ea026e091ee15168a2ba35ab923`。2026-11-06 核公开默认分支 `dev-v2` 的 HEAD 为 `d7783e72cb5ea6d0b5e17cb42afc4b6cff730791`，逐文件对照两版本。`core/app/{model,dto,repo,service}/command.go` 分别同 blob `0c76e13f`、`59d40704`、`807df054`、`099f5f37`。源码来自登记的固定 checkout 和上游精确 SHA。 [固定提交](https://github.com/1Panel-dev/1Panel/tree/e7ef35740ccd5ea026e091ee15168a2ba35ab923) · [当次 fresh 提交](https://github.com/1Panel-dev/1Panel/tree/d7783e72cb5ea6d0b5e17cb42afc4b6cff730791)

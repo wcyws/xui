@@ -26,6 +26,18 @@ assigned `/work/xui/.worktrees/pm13-command-templates-2250`，唯一分支 `code
 
 **提前反思：** 业务/权限/资源扩大，重要反证，验证材料显著增长，owner或单写者冲突，理解漂移与上下文承压，按 [DELIVERY](../../../core/DELIVERY.md#role-的防漂移与交接) 三依据沿直属SUP处理。连续性收益是已核完整首合同、真实标准CLI/Run(stdin)/原Task/同Agent接线和独立Cedar预封，可直接管理一个完整W；上下文可靠性来自本任区间/actual/权限/读源和旧终态完整空queue均fresh取得，已证未证和单写者明确，尚无在途产品或远端writer；失效点为上述首完整结果checkpoint或提前反证，不以完整目标未完无限扩段。上下文恢复按 [恢复自查](../../../core/DELIVERY.md#上下文恢复自查) 重新核依据。
 
+## 当前资源反证与到界接续点（2026-11-15）
+
+现PM于09:26:23Z完成唯一只读VM23 fresh核，使用用户当前受限资源profile和其known_hosts，SSH认证/已知host key验证成功，未复制认证。machine_id相同，但boot已变；原xnode-agent/xray两canonical unit现均enabled/active（PID332/378），对应真实标准binary及 `/run/xui/agent.sock`，与保管收据的enabled/inactive不同。当前发现的是这两个原canonical服务进程，不据此冒称另一正式Role writer。新W/PM run根、两个journal unit及CA均不存在，33551/33552和32550–32553所需端口空闲。
+
+首preflight直接比较canonical字典时遗漏了mtime/inode/dev/bytes，原false收据完整保留；已仅在本机对已有观察按共同字段离线归因，没有第二normal或远端修正run。原21对象中20个已观察的kind/mode/uid/gid/link/content hash一致，CLI/Agent/Core/config/unit内容hash保持；真实变化集中在 `/var/lib/xui/state.db` content hash及新增state.db-wal/state.db-shm，当前9组23对象。完整物理metadata一致性尚未观察，不能把该归因冒bit-exact归还。SSH仍active/enabled，仅PID随boot变；整个资源profile摘要变更不证明认证secret变更。
+
+这项真实反证触及本任提前结束条件：原21对象/旧boot/结束inactive的恢复前提与当前活动store不同。W尚未创建，PM/W normal均未执行，远端mutation=0、Role writer=null；不回滚当前Node DB到旧receipt、不直接停止或覆盖当前canonical。安全原preflight、离线归因及源在本任 `.local/command-templates/interval-02-20261115/vm23-preflight.json`、`vm23-normalized-drift.json`、`vm23-preflight.py`，原收据/失败/所有旧根保持。
+
+下一提供者为直属稳定SUP：在本反证处理turn核当前原canonical/runtime owner，明确当前boot/store变更前的一致保全与精确恢复目标（当前active或原inactive、WAL/SHM边界），再落实有据下一有限PM区间或唯一同任务接续。建议沿同PM/原2250和完整53路径继续一个完整W到首实现接线/正常可运行材料结果及高层checkpoint，保持产品独验/合并后续明确；不能以等档、局部接口或发指令结束。
+
+到界三依据：连续性收益是刚取得的真实VM差异、已核完整Task/标准CLI和已预封Cedar可直接交成一份精确资源决定；可靠性是只读当前源与旧metadata分开、探针自身字段缺口已明确、真实DB/boot/unit差异和未观察项未混淆，单PM无W/远端写；失效点是当前反证checkpoint，下一资源恢复或W创建须取得该处理turn明确区间，不把普通回执或原目标未完当自动续任。若接续材料/判断超出当前可靠边界，优先沿原Role交接。
+
 ## 本 Role 用户要求摘要与必读来源
 
 复用是实现选择最高优先：先理解现 XUI/Reference 源码并直接调用或必要移植，只做需求要求的差异；禁止第二执行平台、空 schema/fake provider 和无需求兜底。普通技术自主择优；合同未列每行实现不构成用户审批门槛。真正改变业务、未授权业务删除或跨 owner 冲突才以具体来源/差异/影响交 SUP。保留失败，不能改变封存期望或从输出反造期望。
