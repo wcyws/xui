@@ -19,9 +19,9 @@
 
 唯一 integrating `PM13-2250` 直属稳定 `SUPERVISOR`，继续负责正常 System 明确模板/参数/Node→公开最终命令与影响确认→单次 Task→真实 Node 输出/退出或 unknown→同 DB/key 重开不重放的完整产品能力。 [完整首合同](workers/command-templates.md) 采用 `journal-unit` 和 `https-basic-status` 两项固定模板，明确全部参数、secret仅私有stdin、三API和原Task/CLI/UDS接线；#2235/#2041按已验版本复用。
 
-首接口已用本人事前独立封存的新公开literal完成唯一一次真实 renderer→stdin→本地shell/curl消费，13检查true、一次请求、200/exit0；原TaskLog当前拒绝新source，system.command provider及N12-F01 planned事件依赖均列真实缺口。 [实际来源/取舍](REFERENCE_NOTES.md#2250-参数化受控命令模板的实际来源与取舍) · [首证据与边界](workers/command-templates.md#首次实际接口结果和来源)。未产品实施、未Worker、未normal/终验，不把局部PASS当delivered。
+首接口已用本人事前独立封存的新公开literal完成唯一一次真实 renderer→stdin→本地shell/curl消费，13检查true、一次请求、200/exit0；原TaskLog当前拒绝新source、system.command provider仍缺。稳定SUP已高层核checkpoint4145，并批准原中心Task/TaskLog持久闭环，N11-F09→N12-F01 planned edge不作本题前置，PM09能力保独立未交。 [实际来源/取舍](REFERENCE_NOTES.md#2250-参数化受控命令模板的实际来源与取舍) · [首证据与边界](workers/command-templates.md#首次实际接口结果和来源)。未产品实施、未Worker、未normal/终验，不把局部PASS当delivered。
 
-assigned `/work/xui/.worktrees/pm13-command-templates-2250`，唯一分支 `codex/pm13-command-templates-2250`，产品基线 `da4532e7`、首授权 `60114a64`；本题仅三PM文档/自有local写入。首checkpoint交直属SUP裁决N12 planned edge并明确同能力下一有限区间或唯一同任务接续；原允许范围和恢复自查在Task，不自行跨入产品/W/normal/远端。 [#2250](https://github.com/wcyws/xui/issues/2250) · [#1076](https://github.com/wcyws/xui/issues/1076)
+assigned `/work/xui/.worktrees/pm13-command-templates-2250`，唯一分支 `codex/pm13-command-templates-2250`，产品基线 `da4532e7`、首授权 `60114a64`；本题仅三PM文档/自有local写入。首区间到界，稳定SUP选择唯一同Role继任，本PM已登记原任务自动接续decision4148；完整冻结/已决来源与依据在Task。换绑后的稳定parent按原创建权安排唯一PM并明确同能力下一有限区间/精确路径/资源，当前无新实施/W/normal/远端授权。 [#2250](https://github.com/wcyws/xui/issues/2250) · [#1076](https://github.com/wcyws/xui/issues/1076)
 
 ## System 自存快捷命令 #2235
 

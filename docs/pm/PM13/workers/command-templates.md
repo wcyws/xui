@@ -85,7 +85,7 @@ C02-F01 新增三条薄领域路由，沿原 common request_id/no-store/envelope
 | `cmd/xnode/snapshot.go` 的 forwardCommand；`internal/contracts/command/command.go`；`ipc/common/handle_command.go`/registry | command.xui/v1 + request_id、NDJSON 单一 response，成功/失败可有领域 data；没有流帧。CLI 已核 request_id 并保响应。Agent RunAgent 用同 DB identity 构造唯一 registry，尚无 system.command | 新 `xnode system command --json` 直接复用 forwardCommand，stdin→原信封→同 UDS registry→N02-F19→N11-F09；不改通用 framing/response，不新增 streaming |
 | N02-F19/N11-F09 | catalog 为 command/stdin、root 非交互；两个 provider 目录尚不存在。标准 bootstrap 的 ServiceUser 是 root，其他部署不能据此假定 root | N02-F19 薄验证/注册适配，N11-F09 用现 Node ID 和实际 EUID 核 root，标准 /bin/sh -c 与 stdin，一次进程，完整分离输出/真实退出或 unknown |
 | `contracts/task/log.go` / `migrations/controller/tasks/migrations.go` | ValidInput 的闭合 source 没有 node.command.template；首真实调用返回 false。SQL source 为 TEXT，无对应 SQL allowlist | 原 source 常量/ValidInput 添加一个 source；原 Feedback/库/SSE/Tasks 通用 string 直接消费，不迁移 DB |
-| N11-F09→N12-F01 / N12-F01 完整单元 | catalog 声称调用 PM09 AppendEvent(type,payload)→sequence；当前 node/events 只有现 runtime/recovery 单元，没有该 provider；职责写 quota/reset/restart/cert/deploy | **待 SUP 明确的依赖处置**见下一段，首段不修改 catalog、不实现跨 owner 事件框架、不制造 sequence |
+| N11-F09→N12-F01 / N12-F01 完整单元 | catalog 声称调用 PM09 AppendEvent(type,payload)→sequence；当前 node/events 只有现 runtime/recovery 单元，没有该 provider；职责写 quota/reset/restart/cert/deploy | **SUP 已决：不作本题执行前置**，原中心 Task/TaskLog 持久闭环，N12 独立未交；真实实现后按下述来源一致同步对应字段/边，首段 catalog 仍只读 |
 
 新的领域请求 DTO 放 `internal/contracts/systemops/command.go`，不把领域字段塞进通用 command contract：
 - request 恰 `node_id/task_id/command/stdin`；node_id 是现 Meta 身份，task_id 为当前外层 Task ID，command 是固定模板最终 shell，stdin[]byte 是私有配置（journal 为空）。
@@ -94,7 +94,7 @@ C02-F01 新增三条薄领域路由，沿原 common request_id/no-store/envelope
 - 传输固定 CLI `/opt/xui/bin/xnode system command --json`；整个领域 JSON 经 SSH stdin 传入。secret 不在 shell argv、通用 error/context 或 response data。
 - Node 返回完整单一结果后，中心直接复用 UTF-8 输出生产者→C06-F05。日志在 Node 完成后写入，不承诺实时逐字流；原 Tasks 仍正常 SSE/持久回看。
 
-**需要直属 SUP 的一项裁决：** 真实来源为 FUNCTION_CONTRACTS 的 N11-F09 Calls、N12-F01 Owner/Responsibility/Output，以及 active_call_edges 的 N11-F09→N12-F01。与源码的差异是 provider 不存在且跨 PM09；把它悄悄略过会虚报 catalog 调用，把新事件平台加进本题会扩大原目标。建议本能力以原中心 Task/TaskLog 为持久执行结果，明确该 planned Node event edge 不作为 #2250 执行前置，N12-F01 能力保留独立待交；SUP 在下一有限区间明确相关 calls/called_by/edge 字段处理。此建议尚未获裁决。冻结用户/API/secret 和其他独立接线不等待该字段，产品实施依赖这项 owner 处置和未来 allowlist 授权；不联系 PM09 或 accepted 角色。
+**直属 SUP 已决的 N12 处置（2026-11-15）：** 真实差异来源为 FUNCTION_CONTRACTS 的 N11-F09 Calls、N12-F01 Owner/Responsibility/Output，以及 active_call_edges 的 N11-F09→N12-F01：provider 不存在且跨 PM09。稳定 SUP 高层核 checkpoint4145 后批准本题采用原中心 Task/TaskLog 持久闭环，该 planned Node event edge 不作为 #2250 执行前置；两个只读模板不承诺 quota/reset/restart/cert/deploy 事件，N12-F01 保 PM09 独立未交，不增事件平台、不删业务代码。真实实现后只同步 N11-F09 Calls、N12-F01 Caller / actor 与对应 CSV edge，以及实际 C25 调用；原其他边/PM09职责/输出不动。决定完整来源 `/work/xui/.local/supervisor-independent-capability-20261106/manual-resume-20261115/sup4145-closeout/checkpoint-decision.md`，已亲读全文，SHA256 `4f7a3057ef4fc8dd90fa32ff0dc94788757386c3672350ea926117abe3518a4e`。当前仅交清决定，shared catalog/产品仍只读，下一实施区间/allowlist/资源由换绑后的稳定 SUP 明确。
 
 ## secret、Task 状态及同库重开
 
@@ -205,14 +205,14 @@ PM 的新公开 dummy 与完整手写独立 expected 于 `2026-11-15T08:02:32Z` 
 | C02-F01 | input/output/state_contract/test/paths/active_worker_task 加三路由、新 service 注入和真实计数；calls 保 C25-F10 |
 | C29-F13 | input/output/responsibility/state_contract/debug_event/test/paths/active_worker_task 加本 panel、三 API、确认/secret/shared pending/Tasks。当前 CSV 比正文多 NodeDDPanel 路径是既有差异，本题不顺带修旧矩阵 |
 | N02-F19 | input/output/responsibility/state_contract/debug_event/test/paths/active_owned_paths/active_worker_task 明确 command/stdin/身份/Task/原 wire；calls 保 N11-F09、caller 保 N02-F03 |
-| N11-F09 | name/input/output/responsibility/state_contract/debug_event/test/paths/active_owned_paths/active_worker_task 明确 ctx/command/stdin、实际 root/分流/exit/unknown；N12-F01 calls 处置由 SUP 决定 |
+| N11-F09 | name/input/output/responsibility/state_contract/debug_event/test/paths/active_owned_paths/active_worker_task 明确 ctx/command/stdin、实际 root/分流/exit/unknown；真实实现后按 SUP 已决处置移除本题 N12-F01 planned calls |
 | N02-F03 / N01-F03 | input/output/state_contract/paths/active_worker_task 对应原 dispatcher 与 RunAgent 注册；不改通用 framing、原 runtime owner/配置或其他 command 行为 |
 | C05-F04 / C05-F05 | called_by_or_actor + active_worker_task：F04 加 C25-F10，F05 移除原 planned C25-F10；两现 provider 代码不改 |
 | C01-F07 / C01-F34 / C06-F01/F04/F05 | called_by_or_actor/active_worker_task 增实际 C25-F10 caller；原 repo/Task/Feedback 输入输出保持 |
 | C06-F03 | calls/active_worker_task 加真实新 kind handler C25-F10；不增加第二 Dispatcher |
-| N12-F01 | 仅待 SUP 对 N11-F09 的 called_by_or_actor/对应 edge 明确处置；保 PM09能力，不擅改输出/provider/owner |
+| N12-F01 | 真实实现后按上述 SUP 来源仅移除 N11-F09 的 called_by_or_actor/对应 edge；保独立未交能力及 PM09职责/输出/provider/owner，其他 caller 不动 |
 
-调用边候选与上表一致：保 C02-F01→C25-F10、N02-F03→N02-F19→N11-F09；C25-F10→C05-F05 换为 F04，追加真实 Node.Get/Task创建/反馈/旧Task查询与 C06-F03→C25-F10。N11-F09→N12-F01 不静默删。C02-F01 input/output 的 Markdown `\\|` 与 CSV 的 `|` 已核为转义差异，不当业务冲突。无新 Function ID、ownership points 或 owner 迁移。
+调用边候选与上表一致：保 C02-F01→C25-F10、N02-F03→N02-F19→N11-F09；C25-F10→C05-F05 换为 F04，追加真实 Node.Get/Task创建/反馈/旧Task查询与 C06-F03→C25-F10。N11-F09→N12-F01 按上述 SUP 已决来源在真实实现后仅一致移除该 planned 关系，保 PM09 独立未交及其他边；当前不改 catalog。C02-F01 input/output 的 Markdown `\\|` 与 CSV 的 `|` 已核为转义差异，不当业务冲突。无新 Function ID、ownership points 或 owner 迁移。
 
 ## 单一 W 完整交付和 PM 不同输入亲验安排
 
@@ -234,12 +234,14 @@ PM 的新公开 dummy 与完整手写独立 expected 于 `2026-11-15T08:02:32Z` 
 
 本次触发为上下文恢复及首接口返回后完成冻结。区间和owner未变，复用原授权，只续到三PM文档提交/push、#2250/#1076本题更新及直属checkpoint：
 - 连续性收益：刚核的 curl私有stdin/公开投影、原明文Task与Node unary wire直接决定这份完整合同；当前完成事实/差异/候选路径一并交清可避免交接拆断首证据与接线判断。
-- 上下文可靠：仍只三PM文档/自有local写入；首执行已封且仅一次；产品/Node/UI/SQLite normal未证，N12跨owner待SUP明确，无Worker或远端writer；未混入旧accepted/private材料。
+- 上下文可靠：仍只三PM文档/自有local写入；首执行已封且仅一次；产品/Node/UI/SQLite normal未证，当时 N12跨owner待SUP明确，无Worker或远端writer；未混入旧accepted/private材料。
 - 失效点：本checkpoint交回即结束此续任依据。下一段实施、W或normal必须取得直属SUP明确有限区间；新业务/权限/owner冲突、重要首失败、材料明显增长或理解漂移提前转直属链反思，不用目标未完无限延长。
 
-checkpoint 附本 Task、精确提交/Issue和安全短证据 `checkpoint.md`；完整目标仍未完成，报告用 checkpoint，**不 report delivered**。请直属SUP在处理turn裁决上述N12 planned edge，核两个模板的完整用户结果与候选路径，明确同能力下一有限区间或沿原创建权安排唯一同任务继任；不读取上级私turn、不自行联系W/accepted链。普通 receipt/handle 不作为扩段许可。
+checkpoint 附本 Task、精确提交/Issue和安全短证据 `checkpoint.md`；完整目标仍未完成，报告用 checkpoint，**不 report delivered**。直属SUP已高层核两个模板、完整W/PM不同输入安排及首局部接口，并作上述 N12 决定；未产品accept、未授下一实施区间。稳定SUP选择同Role唯一自动继任，换绑后的稳定parent负责明确同能力下一有限区间或原任务PM接续；不读取上级私turn、不自行联系W/accepted链。普通 receipt/handle 不作为扩段许可。
 
-实际首结果已于 2026-11-15 发 `checkpoint 4145` 给直属稳定 SUP；完整冻结 `4381c444083012009e71ab4261a78071d21c6fb7` 已 push，#2250/#1076 本题已更新。原回报/通知收据为本树 `.local/command-templates/interval-01-20261115/checkpoint-report.json`：通知进入 SUP 原 thread 的队列，尚未表示处理或验收。本人完整 mailbox 和分页 native queue 已 fresh 核空，见同根 `checkpoint-verification.json`。下一动作提供者明确为 SUP，恢复动作是原链下发 N12 处置及同能力下一有限区间；未收到前只保全/交清首结果，无产品或远端动作。
+实际首结果已于 2026-11-15 发 `checkpoint 4145` 给直属稳定 SUP；完整冻结 `4381c444083012009e71ab4261a78071d21c6fb7` 和仅加回执的 `7a453c918c41e56edeae73c182659b0628db030c` 已 push，#2250/#1076 本题已更新。原通知 queued 收据在本树 `.local/command-templates/interval-01-20261115/checkpoint-report.json`，原 queue/版本在同根 `checkpoint-verification.json`。后续指令 `sup4145-n12-decision-and-same-role-succession` 明确上述高层核/N12决定/SUP唯一继任；决定取得版本见同根 `sup4145-decision-acquisition.json`，不将高层核当产品accept。
+
+**到界自查与已执行接续：** 首合同/唯一局部接口已全封，无在途产品执行/验证、子链或远端writer要本turn延续；原续任收益止于首checkpoint。下一 Node provider、完整W实现接线/材料与正常资源区间尚未开始，不会拆断当前执行链。完整冻结和已决来源已可直接交同Role fresh PM，不能仅因目标未完或能复述事实而扩段；本PM选择唯一同任务自动接续，已向稳定parent登记 `decision 4148`。原Role `PM13-2250`、#2250/1076、assigned/branch及完整目标均保留，不重建能力或自建第二PM。登记原result为本树 `.local/command-templates/interval-01-20261115/handoff-request-result.json`；证据为同根 `decision-closeout.md`，继任 actual/result 仍由parent创建并提供，不猜或重复创建。当前只完成已决三文档/Issue/回执和交清；下一供者是换绑后的稳定SUP，恢复动作是原创建权安排唯一PM及同能力下一有限区间/精确路径/资源/单写者。接续者按本Task公开冻结和安全短证据复用首结果，不继承旧author/oracle/DB-WAL-key-config/截图例外、不重复首probe；新亲验使用自己的新公开input/独立expected。普通进展不撤销该交接登记，未换绑前无产品/W/normal/远端动作。
 
 ## 首段允许路径、单写者与保全
 
