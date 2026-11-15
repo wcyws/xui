@@ -74,7 +74,7 @@ def prepare(root, bundle):
     command(root, 'playwright-install.log', ['npm', 'install', '--prefix', str(root / 'automation'), 'playwright@1.56.1'], env, source)
     env['PLAYWRIGHT_BROWSERS_PATH'] = str(root / 'browsers')
     module = root / 'automation/node_modules/playwright/index.mjs'
-    command(root, 'chromium-install.log', ['node', str(root / 'automation/node_modules/playwright/cli.js'), 'install', 'chromium'], env, source)
+    command(root, 'chromium-install.log', ['node', str(root / 'automation/node_modules/playwright/cli.js'), 'install', 'chromium'], env, source, timeout=1800)
     browser_path = subprocess.check_output(['node', '--input-type=module', '-e', 'import {chromium} from ' + json.dumps(module.as_uri()) + ';process.stdout.write(chromium.executablePath())'], env=env, text=True)
     command(root, 'chromium-launch.log', ['node', '--input-type=module', '-e', 'import {chromium} from ' + json.dumps(module.as_uri()) + ';const browser=await chromium.launch({headless:true,args:["--no-sandbox"]});console.log(await browser.version());await browser.close();'], env, source)
     (root / 'secret-key').write_bytes(base64.b64encode(os.urandom(32)) + b'\n')
