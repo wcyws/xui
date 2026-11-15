@@ -34,6 +34,8 @@
 
 4203安全包和safe readback已由PM全文核、独立复算：原stop后/run/xui=null与tar Cannot stat精确对应，moved=[]且原九组仍canonical；完整静止canonical/DB集合equal的原remote收据在start前已生成，restore实际失败为启动后xray ExecStart动态串（stable argv不变）。原标准进程/Node身份/UDS/新SSH和content/owner/link/xattrs恢复有证据；Core config inode/mtime、unit mtime变化如实保留待来源，当前源RunAgent→traffic runtime首次scheduledTick→reconcile无window→RestoreConfirmedConfig→InstallEffectiveConfig/BindXrayService提供可能写入链，尚不能只凭读源把实际原因判为已证。无需从partial tar回灌或再停启。W自然终态/完整空queue与4202唯一同任务交回保留，当前第五只安全归还，完整prepare实启已证而完整产品normal/验收未成。
 
+13:26Z原W2251第三次唯一同Role换绑已沿固定successor03-result完成，actual01a1df4f-a0a3-7ff2-8fb1-43aab839d86e、原assigned/Sol-high/never-full/fa；PM全文核完整理解及12文档/原控制安全包hash、精确53路径，旧自然终态/完整空queue/owned进程和SSH交清，新任原始finish返回旧01a1df26 archive.complete正确ID/path保留。PM fresh真实绑定后准确登记单writer并13:32Z原链实际下发第五只安全归还的最短只读归因，不重复静止比较/start、不新root/第二normal/产品修正，正常不同输入PM独验/验收merge仍后续。
+
 ## #2235 System 自存快捷命令
 
 1Panel 固定 `v2.2.5@e7ef35740ccd5ea026e091ee15168a2ba35ab923`。2026-11-06 核公开默认分支 `dev-v2` 的 HEAD 为 `d7783e72cb5ea6d0b5e17cb42afc4b6cff730791`，逐文件对照两版本。`core/app/{model,dto,repo,service}/command.go` 分别同 blob `0c76e13f`、`59d40704`、`807df054`、`099f5f37`。源码来自登记的固定 checkout 和上游精确 SHA。 [固定提交](https://github.com/1Panel-dev/1Panel/tree/e7ef35740ccd5ea026e091ee15168a2ba35ab923) · [当次 fresh 提交](https://github.com/1Panel-dev/1Panel/tree/d7783e72cb5ea6d0b5e17cb42afc4b6cff730791)
