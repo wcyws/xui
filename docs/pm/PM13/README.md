@@ -35,6 +35,8 @@ assigned `/work/xui/.worktrees/pm13-command-templates-2250`，唯一分支 `code
 
 SUP4181精确补充已由PM落实原Task/三个catalog并push `7c657314879f1b76bde5937d8968ea809b1fc8ba`：C25-F10真实Calls含C01-F29、C01-F58及C05-F04 stdin，原C01-F29 Worker task行追加本题，N12已决关系一致同步。535原单元/所有无关字段、caller、edge与owner/points保持；这是W源码6a039895的接线记录，完整normal/PM验收未交。已实际下发原同W取得版本，父第四区间原4160/4170/4176/4181依据及结束条件不重置。此前W材料 `9b4aa321a0564df5dd98497510481d2a83854351` 的新根prepare已失败，首dat解压停留原因未证，前4728 Chromium600秒超时/缺launch-build.json原件保留，normal/SSH/VM0；独立input/expected不改。
 
+**当前PM交接：** 2026-11-15T13:43:51Z原PM真实登记request-handoff/decision4210，沿稳定SUP申请唯一同任务继任。多轮失败及归还材料中反复重建metadata/静止/active边界已影响后续审查可靠性，停止新增业务判断/派遣，仅交清来源、版本和控制；新PM尚未创建/换绑。原1df4f仍是唯一W及VM23 writer，继续已授一次最短只读归因，不因PM候选或归档释放writer。可靠继任只接第五安全归还和待审查结果，完整能力、独验/验收/merge后续明确区间保持。 [原Task及具体交接依据](workers/command-templates.md#当前第五有限区间首normal1只安全归还)
+
 ## System 自存快捷命令 #2235
 
 唯一 integrating PM 为 `PM13-2235`，直属 `SUPERVISOR`。用中心持久命令库保存常用文本，重开后可明确复制到原 System 编辑框，再按原 Node、命令与影响确认执行一次。快捷库管理与载入是中心操作。C25-F10 参数化受控模板仍未交。 [#2235](https://github.com/wcyws/xui/issues/2235) · [PM13 tracking #1076](https://github.com/wcyws/xui/issues/1076)
