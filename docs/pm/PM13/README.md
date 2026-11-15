@@ -21,7 +21,7 @@
 
 前任首接口用事前独立封存的新公开literal完成唯一一次真实 renderer→stdin→本地shell/curl消费，13检查true、一次请求、200/exit0；原TaskLog拒绝新source、system.command provider仍缺。稳定SUP已高层核checkpoint4145，并批准原中心Task/TaskLog持久闭环，N11-F09→N12-F01 planned edge不作本题前置，PM09能力保独立未交。 [实际来源/取舍](REFERENCE_NOTES.md#2250-参数化受控命令模板的实际来源与取舍) · [首证据与边界](workers/command-templates.md#首次实际接口结果和来源)。首证据和失败保原址，不重跑、不把局部PASS当delivered。
 
-assigned `/work/xui/.worktrees/pm13-command-templates-2250`，唯一分支 `codex/pm13-command-templates-2250`，产品基线 `da4532e7`、首授权 `60114a64`。decision4148已落实唯一同Role换绑：现PM actual `01a1de66-478e-7740-94b5-91c12383f3d0`（Sol/max、never/full、capi），直属稳定SUP现actual `01a1df25-f794-7842-889e-fd2eebc96465`（4191真实同Role换绑、Astra/high；原01a1de5c事实保Task）；前任最新turn completed、完整queue空、archive complete。原唯一request/result直接复用。
+assigned `/work/xui/.worktrees/pm13-command-templates-2250`，唯一分支 `codex/pm13-command-templates-2250`，产品基线 `da4532e7`、首授权 `60114a64`。4210已沿唯一PM02 result真实同Role换绑：现PM actual `01a1df75-8263-72e2-922f-9d24581abf85`（Sol/max、never/full、capi），直属稳定SUP已证actual `01a1df25-f794-7842-889e-fd2eebc96465`（4191真实同Role换绑、Astra/high）；旧PM1de66最新1df7d自然completed/error=null、完整queue空、同turnrelease及archive.complete均核。此前4148/首result和全部原件保Task，不复用旧已完成result或创建新Role。
 
 当前 [第五有限区间](workers/command-templates.md#当前第五有限区间首normal1只安全归还) 已由实际 `sup4200-original-normal1-safe-return-only` 授同PM/同W只完成本次原资源安全归还。原第四已因4198/4200首normal保管/归还反证到界；先核当次安全包和原件/metadata/进程，有充分证据且在4153范围内直接向唯一W派一次最短必要归还，不等普通批准。两项恢复证据/限制/单writer交清后交稳定SUP落实下一段，或新重要反证提前交回。原九字段SSH账号/C01-F58、53path、N12和7c精确目录不变，PM不同输入独验/W验收返修/merge仍后续明确。
 
@@ -29,13 +29,13 @@ assigned `/work/xui/.worktrees/pm13-command-templates-2250`，唯一分支 `code
 
 唯一完整 [W #2251](https://github.com/wcyws/xui/issues/2251) 已沿4202安全交清及SUP4200第五授权落实第三次同Role唯一继任，现actual `01a1df4f-a0a3-7ff2-8fb1-43aab839d86e`、Sol/high/capi/never-full、原assigned/detached fa（6a/9b/011/4e82保持）。PM全文核完整understanding/12文档和安全控制包hash/53路径，旧01a1df26自然终态完整空queue及owned进程/SSH退出；同result03真实finish后fresh核绑定，原始旧archive.complete匹配ID/path，准确登记现actual唯一VM23 writer并原链实际start第五只安全归还/最短只读归因。原第一/第二result及全部私料/source/失败/cache/root保全，非新Role/helper/第二W，完整产品及验收未成立。
 
-前两prepare失败/旧私料/cache原址保留、old installer根因未证。fa148cff完整prepare/六binary/SPA与同Chromium实启有W安全收据。首normal1在stop后/run/xui缺失却被tar无条件归档而exit2，moved=[]/原canonical未暂切/accepted0；finally原静止全字段比较和remote收据已通过、两服务已正常start，adapter在xray ExecStart动态字段比较失败。PM独立复算原静止相等、现原Agent38797/Core38845/SSH341 enabled-active/标准对象/Node identity/UDS健康与新strict SSH；Core config inode/mtime及unit mtime启动后差异尚待归因，完整adapter/正式writer交清未完成，不重复停启凑绿。W4202原同Role交回已真实落实第三继任/唯一writer，继续第五最短只读归因；当前第五只安全归还，不第二normal/PM独验验收merge。 [本次有限段](workers/command-templates.md#当前第五有限区间首normal1只安全归还) · [#2250](https://github.com/wcyws/xui/issues/2250) · [#1076](https://github.com/wcyws/xui/issues/1076)
+前两prepare失败/旧私料/cache原址保留、old installer根因未证。fa148cff完整prepare/六binary/SPA与同Chromium实启有W安全收据。首normal1在stop后/run/xui缺失却被tar无条件归档而exit2，moved=[]/原canonical未暂切/accepted0；finally原静止完整集合/remote收据已通过、两服务已正常start，adapter在xray ExecStart动态字段比较失败。PM02已独立复核完整canonical JSON/实际停库state.db集合相等，以及原Agent38797/Core38845/SSH341同boot enabled-active/标准binary/身份/UDS与strict SSH安全事实；实际installed fc1bfb2a的11个源码对象、一次限定journal及物理特征交叉支持config候选替换/unit重写来源。无direct write/rename PID/调用级事件，NodeID/config hash未fresh读取的限制保留，原adapter仍失败。原唯一W1df4f无owned进程/SSH且4220确认本段writer_returned=true，PM远端动作0；checkpoint4221已获SUP全文处理，只安全结清、非产品accept。 [完整证据与限制](workers/command-templates.md#当前第五有限区间首normal1只安全归还) · [#2250](https://github.com/wcyws/xui/issues/2250) · [#1076](https://github.com/wcyws/xui/issues/1076)
 
 [账号反证4157与已决](workers/command-templates.md#ssh账号展示反证与接续4157) 保留真实源：原公开CredentialView/NodeSummary没有username，与旧8字段/账号展示冲突。SUP4160明确本题专用ssh_username准确载体/只读来源并授第四段，未放宽原CredentialView/CRUD或执行账号；SSH登录名和HTTPS Basic用户名、root Agent UID分别说明，不藏effect、不猜root。旧首冻结/局部首接口及全部成功失败/seals原件保持，字段修订不冒正常运行。
 
 SUP4181精确补充已由PM落实原Task/三个catalog并push `7c657314879f1b76bde5937d8968ea809b1fc8ba`：C25-F10真实Calls含C01-F29、C01-F58及C05-F04 stdin，原C01-F29 Worker task行追加本题，N12已决关系一致同步。535原单元/所有无关字段、caller、edge与owner/points保持；这是W源码6a039895的接线记录，完整normal/PM验收未交。已实际下发原同W取得版本，父第四区间原4160/4170/4176/4181依据及结束条件不重置。此前W材料 `9b4aa321a0564df5dd98497510481d2a83854351` 的新根prepare已失败，首dat解压停留原因未证，前4728 Chromium600秒超时/缺launch-build.json原件保留，normal/SSH/VM0；独立input/expected不改。
 
-**当前PM交接：** 2026-11-15T13:43:51Z原PM真实登记request-handoff/decision4210，沿稳定SUP申请唯一同任务继任。多轮失败及归还材料中反复重建metadata/静止/active边界已影响后续审查可靠性，停止新增业务判断/派遣，仅交清来源、版本和控制；新PM尚未创建/换绑。原1df4f仍是唯一W及VM23 writer，继续已授一次最短只读归因，不因PM候选或归档释放writer。可靠继任只接第五安全归还和待审查结果，完整能力、独验/验收/merge后续明确区间保持。 [原Task及具体交接依据](workers/command-templates.md#当前第五有限区间首normal1只安全归还)
+**当前接续点：** 原PM4210已真实完成唯一PM02接续，现PM1df75已独立审查4212/4213并向稳定SUP交第五安全checkpoint；原W1df4f完整能力/assigned/fa保持，本段执行写权已交清。SUP4221处理turn明确继续17 PM文档/2250-1076本题-2251既有事实闭环，并已决定SUP同稳定Role唯一接续；候选不冒新parent。PM保可靠原合同及限制，下一产品段的最小建议交真实接手的稳定SUP明确。当前没有第二normal/产品修正run/PM独验验收merge授权，所有原树/失败/seals不重放。 [原Task与本段交清](workers/command-templates.md#当前第五有限区间首normal1只安全归还)
 
 ## System 自存快捷命令 #2235
 
