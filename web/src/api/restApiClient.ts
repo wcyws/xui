@@ -1,4 +1,4 @@
-import type { DraftExportAttachment, DraftExportFormat } from './types';
+import type { DraftExportAttachment, DraftExportFormat, DraftImportFormat } from './types';
 import type { CommandPreset, CommandPresetInput, CommandPresetDelete } from './types';
 import type { CFXHTTPPreset, CFXHTTPPresetInput, HostnameBindingInput } from '../features/certificates/types';
 import type { DNSRecords, DNSUpsertInput } from './types';
@@ -459,13 +459,14 @@ function isDraftDiff(value: unknown, nodeId: string): value is DraftDiff {
 async function draftRequest<T>(
   nodeId: string, suffix: string, method: 'GET' | 'PATCH' | 'POST',
   accepts: (value: unknown) => value is T, patch?: DraftPatch | CopyOutboundInput | CopyInboundInput | { revision_id: string } | File, signal?: AbortSignal,
+  format: DraftImportFormat = 'json',
 ): Promise<Result<T>> {
   let response: Response;
   try {
     response = await fetch(`/api/v1/nodes/${encodeURIComponent(nodeId)}${suffix}`, {
       method, signal,
       ...(method === 'GET' ? {} : {
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': format === 'yaml' ? 'application/yaml' : 'application/json' },
         body: patch instanceof Blob ? patch : patch === undefined ? '{}' : stringify(patch),
       }),
     });
@@ -1205,8 +1206,8 @@ class RestApiClient implements ApiClient {
           isNodeClientBinding(binding) && binding.node_id === input.target_node_id), input);
   }
 
-  importNodeDraft(nodeId: string, file: File, signal?: AbortSignal): Promise<Result<NodeDraft>> {
-    return draftRequest(nodeId, '/draft/import', 'POST', (value): value is NodeDraft => isNodeDraft(value) && value.node_id === nodeId, file, signal);
+  importNodeDraft(nodeId: string, file: File, signal?: AbortSignal, format?: DraftImportFormat): Promise<Result<NodeDraft>> {
+    return draftRequest(nodeId, '/draft/import', 'POST', (value): value is NodeDraft => isNodeDraft(value) && value.node_id === nodeId, file, signal, format);
   }
 
   getDraft(nodeId: string): Promise<Result<DraftView>> {

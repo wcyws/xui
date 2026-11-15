@@ -5,6 +5,7 @@ import (
 	"database/sql"
 	"encoding/json"
 	"errors"
+	"io"
 	"net/http"
 	"net/http/httptest"
 	"strings"
@@ -121,5 +122,118 @@ func TestDraftImportHandlerRejectsBeforeProvider(t *testing.T) {
 				}
 			}
 		})
+	}
+}
+
+func TestDraftImportHandlerYAMLAndOriginalJSONMediaTypes(t *testing.T) {
+	const yaml = "node_id: ignored-source\ndraft_version: 9007199254741771\ndocument:\n  schema_version: xui-draft/v1\n  inbounds: null\n  outbounds: []\n  raw_patch: {present: false, value: {n: !!int 888888888888888888888888888888888888888888, decimal: 8.900}}\n"
+	const originalJSON = `{"document":{"schema_version":"xui-draft/v1","inbounds":[],"outbounds":null,"raw_patch":{"present":true,"value":null}}}`
+	for _, media := range []string{"application/yaml", "Application/YAML; charset=utf-8", "", "application/json", "text/yaml", "application/x-yaml", "application/octet-stream", "invalid media type", "application/yaml; broken"} {
+		t.Run(media, func(t *testing.T) {
+			repo := &importHandlerRepo{}
+			h := NewDraftImportHandler(backup.NewDraftImportService(importHandlerTx{}, repo))
+			body := originalJSON
+			isYAML := media == "application/yaml" || media == "Application/YAML; charset=utf-8"
+			if isYAML {
+				body = yaml
+			}
+			r := importHandlerRequest(body).WithContext(common.WithRequestID(context.Background(), "yaml-focused-request"))
+			r.Header.Set("Content-Type", media)
+			w := httptest.NewRecorder()
+			if err := h.Handle(w, r); err != nil || w.Code != 200 || repo.reads != 1 || repo.writes != 1 || repo.ctx != r.Context() || repo.id != r.PathValue("id") || w.Header().Get("Cache-Control") != "no-store" || w.Header().Get(common.RequestIDHeader) != "yaml-focused-request" {
+				t.Fatalf("original provider/transport differs: %d %v", w.Code, err)
+			}
+			if isYAML && (!strings.Contains(w.Body.String(), `888888888888888888888888888888888888888888`) || !strings.Contains(w.Body.String(), `8.900`) || repo.input.Document.RawPatch.Present || repo.input.Document.Inbounds != nil || repo.input.Document.Outbounds == nil) {
+				t.Fatal("YAML raw/presence/null changed")
+			}
+			// The target's original current version wins over source metadata.
+			if repo.input.Version != 9007199254741012 || repo.input.NodeID != r.PathValue("id") {
+				t.Fatal("source metadata used as target or concurrency token")
+			}
+		})
+	}
+	for _, media := range []string{"", "application/json", "text/plain", "application/yaml; broken"} {
+		r := importHandlerRequest("{")
+		r.Header.Set("Content-Type", media)
+		w := httptest.NewRecorder()
+		if err := NewDraftImportHandler(nil).Handle(w, r); err == nil || w.Code != 400 || !strings.Contains(w.Body.String(), `"code":"API_BAD_JSON"`) {
+			t.Fatal("original ignored media-type / API_BAD_JSON behavior changed")
+		}
+	}
+}
+
+type yamlImportBodyError struct{ cause error }
+
+func (r yamlImportBodyError) Read([]byte) (int, error) { return 0, r.cause }
+
+func TestDraftImportHandlerYAMLBoundsAndCauseBeforeProvider(t *testing.T) {
+	for _, kind := range []string{"empty", "comment", "empty-doc", "syntax", "type", "doc-type", "trailing", "size", "io", "path", "query", "bare-query", "duplicate", "cycle"} {
+		t.Run(kind, func(t *testing.T) {
+			repo := &importHandlerRepo{}
+			h := NewDraftImportHandler(backup.NewDraftImportService(importHandlerTx{}, repo))
+			r := importHandlerRequest("{}")
+			cause := errors.New("private raw I/O cause")
+			switch kind {
+			case "empty":
+				r = importHandlerRequest("")
+			case "comment":
+				r = importHandlerRequest("# comment\n")
+			case "empty-doc":
+				r = importHandlerRequest("---\n...\n")
+			case "syntax":
+				r = importHandlerRequest("node_id: [")
+			case "type":
+				r = importHandlerRequest("draft_version: wrong")
+			case "doc-type":
+				r = importHandlerRequest("document: {inbounds: true}")
+			case "trailing":
+				r = importHandlerRequest("{}\n---\n{}")
+			case "size":
+				r = importHandlerRequest(strings.Repeat("#", int(common.MaxJSONBody)+1))
+			case "io":
+				r.Body = io.NopCloser(yamlImportBodyError{cause})
+			case "path":
+				r.SetPathValue("id", " worker")
+			case "query":
+				r.URL.RawQuery = "format=yaml"
+			case "bare-query":
+				r.URL.ForceQuery = true
+			case "duplicate":
+				r = importHandlerRequest("node_id: first\nnode_id: second")
+			case "cycle":
+				r = importHandlerRequest("document: {raw_patch: {value: &loop [*loop]}}")
+			}
+			r.Header.Set("Content-Type", "application/yaml")
+			w := httptest.NewRecorder()
+			err := h.Handle(w, r)
+			if err == nil || w.Code != 400 || repo.reads != 0 || repo.writes != 0 || !strings.Contains(w.Body.String(), `"code":"INVALID_ARGUMENT"`) || strings.Contains(w.Body.String(), cause.Error()) {
+				t.Fatalf("before-provider/safe invalid error differs: %d %v", w.Code, err)
+			}
+			if kind == "type" {
+				var typed *json.UnmarshalTypeError
+				if !errors.As(err, &typed) {
+					t.Fatal("original typed cause lost")
+				}
+			}
+			if kind == "size" {
+				var size *http.MaxBytesError
+				if !errors.As(err, &size) {
+					t.Fatal("original body limit cause lost")
+				}
+			}
+			if kind == "io" && !errors.Is(err, cause) {
+				t.Fatal("original reader cause lost")
+			}
+		})
+	}
+	const prefix = "document: {schema_version: xui-draft/v1, inbounds: [], outbounds: [], raw_patch: {present: false, value: null}}\n#"
+	for _, body := range []string{prefix + strings.Repeat("x", int(common.MaxJSONBody)-len(prefix)), "document: {schema_version: xui-draft/v1, raw_patch: {present: false, value: '" + strings.Repeat("<", 190000) + "'}}"} {
+		repo := &importHandlerRepo{}
+		r := importHandlerRequest(body)
+		r.Header.Set("Content-Type", "application/yaml")
+		w := httptest.NewRecorder()
+		if err := NewDraftImportHandler(backup.NewDraftImportService(importHandlerTx{}, repo)).Handle(w, r); err != nil || w.Code != 200 || repo.reads != 1 || repo.writes != 1 {
+			t.Fatalf("exact body boundary or escaped JSON expansion rejected: %d %v", w.Code, err)
+		}
 	}
 }

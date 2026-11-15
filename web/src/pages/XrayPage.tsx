@@ -10,7 +10,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { parse, stringify } from 'lossless-json';
-import { useApiClient, type ApiError, type DraftView, type NodeDraft, type DraftPatch, type DraftValidation, type DraftCompilation, type DraftDiff } from '../api';
+import { useApiClient, type ApiError, type DraftImportFormat, type DraftView, type NodeDraft, type DraftPatch, type DraftValidation, type DraftCompilation, type DraftDiff } from '../api';
 import { RelayPanel } from '../features/relay/RelayPanel';
 import { DraftImport } from '../features/xray/DraftImport';
 import { DraftExport } from '../features/xray/DraftExport';
@@ -193,11 +193,11 @@ function DraftEditor({ nodeId, onBusy, coreBusy, onCorePending }: { nodeId: stri
     else if (!result.ok) setError(result.error);
     finish();
   }
-  async function importDraft(file: File) {
+  async function importDraft(file: File, format: DraftImportFormat) {
     if (editorDisabled || !view || importAbort.current) return;
     begin('Importing and saving Draft');
     importAbort.current = new AbortController();
-    const result = await client.importNodeDraft(nodeId, file, importAbort.current.signal);
+    const result = await client.importNodeDraft(nodeId, file, importAbort.current.signal, format);
     if (!active.current) return;
     importAbort.current = null;
     if (result.ok) {
@@ -260,7 +260,7 @@ function DraftEditor({ nodeId, onBusy, coreBusy, onCorePending }: { nodeId: stri
         <button type="button" disabled={editorDisabled || !view} onClick={compare}>Compare saved Draft with last confirmed applied revision</button>
         <Link className="link-button" to="/deployments">Open explicit Push</Link>
       </div>
-      {view ? <DraftImport nodeId={nodeId} disabled={editorDisabled} hasLocalEdits={changed.length > 0} onConfirm={file => { void importDraft(file); }} /> : null}
+      {view ? <DraftImport nodeId={nodeId} disabled={editorDisabled} hasLocalEdits={changed.length > 0} onConfirm={(file, format) => { void importDraft(file, format); }} /> : null}
       {view ? <RelayPanel client={client} view={view} disabled={!!pending || warpBusy || presetBusy || changed.length > 0} onBusy={relayPending} onSaved={acceptView} /> : null}
       {view ? <DraftRevisionsPanel nodeId={nodeId} disabled={editorDisabled} onRestore={restore} /> : null}
       {pending ? <Spinner label={`${pending}…`} /> : null}

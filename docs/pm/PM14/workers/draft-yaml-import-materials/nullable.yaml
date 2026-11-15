@@ -1,0 +1,17 @@
+# W14-2247 independent nullable complete Draft literal
+"node_id": "w14-yaml-null-source-2247"
+"draft_version": !!int 9007199254748059
+"document":
+  "schema_version": "xui-draft/v1"
+  "inbounds": null
+  "outbounds": null
+  "core":
+    "core_type": "xray"
+    "target_version": "26.7.28"
+    "api_address": "127.0.0.1:10147"
+  "raw_patch":
+    "present": true
+    "value": null
+"created_at": "2022-10-21T12:23:34Z"
+"updated_at": "2023-11-22T13:24:35Z"
+"last_applied_revision": "w14-null-source-applied-2247"

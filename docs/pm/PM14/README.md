@@ -5,6 +5,16 @@
 - PM 工作区是持久记录，具体 Agent 会话可以在里程碑间结束并重新创建，不要求长期占用同一上下文。
 - Worker 按可验收结果组织任务，所涉 Function IDs 用于合同与 ownership 定位；任务粒度、跨域授权和反证处理统一见 [DELIVERY](../../core/DELIVERY.md#pm-与-worker-的实际工作方式)。
 
+## 当前能力 #2246：正常 Xray 完整 Draft YAML 导入
+
+正常Xray可明确选择JSON（默认）或YAML File，确认完整中央Document和四local编辑的替换影响，保存后沿原回读、编辑、Save与Compile消费。YAML使用现yaml.v3 Node与原JSON typed解码，保null/presence/完整typed和raw数值；原目标当前Version+1、metadata及独立Client/Binding/A-B/history/applied保持，保存仍需显式Push才应用。
+
+完整产品证明已齐：本PM派前不同于W的原五封存输入在固定4b8a4a26源/5eb0de0f产品材料上，于2026-11-15T04:23:54.209946Z—04:24:08.649657Z一次正常链通过并逐链独核。File Cancel三零、两File六字段保存、同DB-key新Controller/profile重开、Basic四local先核Save、nullable六consumer含Clients原Binding missing/checked/说明/disabled Save自动GET、显式restore保edited、两完整14字段Compile/Config=json/数组顺序和九数字适用边界均核清。六Document/五Version/metadata全文相符，13快照各65schema/29表/173列/44行/1BLOB和六零写边界保持，10项清单不缩全库。
+
+Standards与Spec由原integrating PM亲审全部差异和真实provider/consumer/Reference；原15产品和可执行材料未变，必要focused/typecheck/标准build按固定源复用。原runner bfbbfa4a支持Compile完整长短键、全库保全与Clients只读观察；此后仅本题获授权文档同步实际能力。原W全部实现/公开normal/4132两材料与PM独验合并判断，唯一产品PR/main、W接受归档和完整PM交付的精确事实取[原Issue2246](https://github.com/wcyws/xui/issues/2246)/[2247](https://github.com/wcyws/xui/issues/2247)及[Task current](workers/draft-yaml-import.md#当前本任区间唯一同任务继任与公开结果只读复核)，PM自身生命周期归SUP。
+
+本SUP4140有限区间只到此能力产品收口安全终包；三依据为同PM原五/完整正常链亲审的连续性、冻结源和保全/fresh状态互证、到完整交SUP或首反证即止。Conditional Templates原JSON合同允许focused补足required/default/__none__/切换，saved-template条件正常UI未另观察；optional Compile/DOM/SQL-WAL/真实Node-Core-Agent-SSH-Apply-traffic不新增矩阵，A/applied仍fixture。原GET traffic-policy404、CDP两File缓存缺项、npm esbuild warning与interval10及全部历史失败保留；W quota1used1不重置。原五仅本PM只读，全部正常根/原件/旧树refs-cache保全，无新产品/材料/输入/期望/运行/helper/VM/SSH/NAS，正常合并只删本题远端head而保本地。
+
 ## 已验收能力 #2243：正常 Xray 下载已保存 Draft YAML
 
 本能力在正常Xray下载中央已保存完整Draft YAML；原JSON默认下载/导入、四未保存文本和未提交Basic form保持，下载零持久业务写。实现沿原F05一次完整JSON→标准JSON Token/UseNumber→固定yaml.v3 v3.0.1完整Node（string/key引用、number字面值，同解码Mapping键取最后完整值/保首次位置，Sequence不去重）→原GET bytes/REST原Blob→同组件两按钮；YAML导入、Core客户端配置、Compile/Push不在本题。
@@ -109,7 +119,7 @@
 | DD/Reinstall | `bin456789/reinstall` | 网络、磁盘、引导和重连 |
 | 重装后 Xray 布局 | `XTLS/Xray-install` | 目录和 systemd |
 | Controller SQLite 备份恢复 | `MHSanaei/3x-ui` | 本题固定源码的上传暂存、校验、保原库与失败重开、附件与文件上传 UI；XUI 原在线备份直接调用，必要不足按 REFERENCES 功能映射取其它来源 |
-| 已保存 Draft YAML | `go-yaml/yaml` / Xray / ghodss | 原 F05 JSON 与现 Blob 直接复用；固定 yaml.v3 Node 完整单位/精确数字小适配与原 ghodss反证取本题 Reference，不把 Core 输入转换当导出证明 |
+| 完整 Draft YAML 导出/导入 | `go-yaml/yaml` / Xray / ghodss | 导出原F05 JSON/Node与Blob保持；新导入直接Node读取→现typed JSON/原Import，不用generic float往返。来源、完整成熟单位/必要数字适配与首接口边界取各本题Reference，Core输入转换不能替代Draft或正常产品证明 |
 
 实现细节按 [USER_REQUIREMENTS 的“参考项目与提问顺序”](../../user/USER_REQUIREMENTS.md#参考项目与提问顺序)执行：先实际阅读适用参考源码、模板与调用流程，再结合 XUI 择优；记录 commit、文件及采用/不采用原因。需要本地副本时放到 `reference_projects/<owner>__<repository>/`，不把本地未缓存当作没有参考。
 
@@ -155,7 +165,7 @@ Controller结果的Worker[#2134](https://github.com/wcyws/xui/issues/2134)、产
 
 ## 接口与任务证据
 
-[#2243 已保存 Draft YAML](workers/draft-yaml-export.md)是本题 current/首合同与真实接口入口；#2237 JSON 下载、#2239 JSON 导入的有效行为与原证据分别取上方链接。本题产品实施/正常验收和接续只按原 #2243/直属 SUP 明确区间。
+[#2246 完整 Draft YAML 导入](workers/draft-yaml-import.md)是当前唯一能力的冻结/首真实接口入口。#2243 YAML下载、#2237 JSON下载、#2239 JSON导入的有效合同与原证据取上方原链接；新能力产品实施/正常验收和接续仅按#2246/直属SUP明确有限区间。
 
 远端新增交付记录按 [固定提交的本领域证据目录](https://github.com/wcyws/xui/tree/9d1e38cf58e9fd40337b530a104032c1f7230cef/docs/pm/PM14/workers) 定向查阅。该目录保留实现与PR来源；其中旧Session、模型、派遣步骤和Slot目标不构成current执行指令，恢复只遵循上方现行合同和PM路由。
 

@@ -1,5 +1,35 @@
 # PM14 Reference 采用依据
 
+## #2246 完整 Draft YAML 读取与原 Import
+
+实际产品基线`26f1aa8b0eb8ad399a123936170bd86a2310c1ad`与首assigned seed020072c8为原接口/Reference来源；原15产品和8材料已整合，固定5eb0de0f/运行4b8a4a26与此后仅文档差量分列。下表源码采用、原首接口与原集成历史按固定版复用；本PM完整终审与派前不同输入一次正常证明见[Task](workers/draft-yaml-import.md#当前本任区间唯一同任务继任与公开结果只读复核)。原五seal精确只读仅属当前PM，raw25例外仍只属旧c8，SUP/W不读五原值；不重审925或旧私料。
+
+| 实际适用源码/版本 | 采用 | 必要差异与证据边界 |
+|---|---|---|
+| Xray fixed `5ca6f4b7d4dc20a881d4330e498892697627ec0c` / SUP fresh `1c8bf4067b881e5f21442882013d0617e4d5dc6d` 的完整`DecodeYAMLConfig/LoadYAMLConfig`，公开`xray-fresh-loader.go` SHA256 `a7fb75832f37012a73b5d32107a6794eec99ac5c4be1a50be11ba3871e1bc394` | YAML→JSON→已有typed decoder方向，接回XUI原typed源 | SUP公开comparison两单位同文，本PM完整读当前公开源并核hash，未另做fresh远端查询；不移植Core Build/宽松JSON注释reader或无界ReadAll |
+| ghodss fixed=current `d8423dcdf3440d0a5baffc6f90a11e4128545620` 完整`YAMLToJSON/yamlToJSON/convertToJSONableObject`，`ghodss-yaml.go` SHA256 `cbb466a0ddb307f4baa34ca4d9d880a623d8104fe23cb23984f3b7d591c716c9` | 复用其先转换、再JSON标签解码的边界判断 | 泛型Go numeric resolver/JSON重编码不能覆盖当前F05所有raw字面数值；不采用其generic转换/reflect字符串coercion或加新依赖。本任仅源码判断，未运行ghodss“反证”或复制旧七差异输入 |
+| 现产品`gopkg.in/yaml.v3 v3.0.1` / `f6f7691b1fdeb513f56608cd2c32c51f8194bf51`，完整Node、Decoder.Decode/Node.Decode、parser.node、unmarshal Node分支、scalar/mapping/sequence/merge与resolve | 直接调用成熟Node读取/容器/duplicate/merge；`map[string]yaml.Node`/`[]yaml.Node`保Value而非generic数值 | 现F05数值Tag/原值以json.Number、精确文字/big.Int转换保持，不经float；原JSON typed/omitempty和不能表示JSON的循环alias错误保持。首local三案、reader/native/alias/duplicate/null与JSON-YAML HTTP focused分层有据；固定产品原W公开normal及本PM不同封存输入完整normal均通过，条件Templates按原合同focused足够，实际限制见Task |
+| XUI完整`backup/draft_import.go`、`drafts.ReplaceDraft`、`storedrafts.GetTx/SaveTx`与原transactor；原F05 JSON/YAML完整输出 | 首接口实际调用原F05→真实文件→新读取候选→原typed/F06→F03/SaveTx/新GetTx；同一个自有新SQLite | 首接口时只读候选是local代码；本段产品reader已按固定W提交接原handler，Import/F03/SaveTx生产源码保持；不重写SQL/validator/事务，fixture初始化/时间applied固定与业务事务分开。完整源/实际SQL/回调和全部六字段取Task原件 |
+| XUI原DraftImport/XrayPage/REST/API完整import/draftRequest与五nullable消费；公开JSON import完整README/setup/run | 本段已采用原File/确认/begin/acceptView/lossless/late/Basic/Save/Compile和成熟公开normal材料结构 | 题内适配仅明确YAML格式/HTTP头/读取与外部文件/数值判断，直接沿原JSON保存/错误/无query/lossless与nullable只读语义。原W公开normal、旧c8业务比较和失败保持；最终run bfbbfa4a复用完整长短Compile键、10项必在/全29表保全和Clients自动GET。原PM五预封输入独立于W，interval11一次完整File/重开/Basic/Save/两14/nullable六consumer/restore和完整原期望逐链相符，不从实际结果制造expected；产品与生命周期精确结果取原Issue |
+
+许可保持现依赖的Apache-2.0及libyaml port MIT；yaml.v3原LICENSE/NOTICE已完整读取并在自有 `.local/draft-yaml-import/reference/`保原文本/hash，不升级/改go.mod/go.sum或共享Reference checkout/manifest。Xray/ghodss只用于架构比较，未复制其业务源码；原XUI页面的3x-ui固定2730e4d/GNU GPL v3标注与已有许可正文保持。精确原source/module文件hash、完整来源单位、未运行范围见本题 `reference/source-metadata.json` 和 `read-evidence/source-units.json`。
+
+本首一次接口的新ordinary literal/完整期望预先0400封存，原F05自己新source三案生成实际YAML，再入原Import/真实新SQLite，独立full-value核对通过：typed大int/uint64、超Go raw整数/decimal/±4000 exponent、quoted数字/bool/null/date/NEL/Unicode与nullable/presence及目标metadata全部按原预期；不是用候选输出制造expected。原F05/Import/GetTx各调用状态、五行/三表完整状态差量、argv/退出/本地file-proxy缓存范围和首成功根见Task。只有首接口证据，未HTTP/SPA/同DB新Controller-browser/14字段Compile/正常A-B证明，也未建Worker；到界只checkpoint交SUP。
+
+上一SUP指令 `sup4063-pm2246-integrated-checkpoint-20261108` 曾授权首完整集成有限段；PM先定向完整读取真实Compiler/FrozenCompilation/buildInput/BuildNodeIR/CompileNode并以自己不同normal封存取得最小可Compile依据，再派唯一正式W。五份不同normal文件已事前0400封存；首primary实际可Compile且返回完整14字段，但事前投影漏原Freedom streamSettings.sockopt，完整比较exit1。原r1 seal/失败保留，r1批次nullable/restore未调用，r1完整前置未成立，该段未派W；后续r2结果见下文。最小调用不等于正常Controller/browser证明；新normal私有input/expected/DB/key/oracle不供W或SUP读取，只交seal元证据和结果摘要。
+
+实际原Compiler/FrozenCompilation→buildInput/当前Binding-Client→BuildNodeIR→CompileNode/原14字段HTTP映射取Task首反证；正常Controller的原Relay Service只读零行原装配也采用。`compiler/outbounds.go:188`原renderOutboundStreamSettings对Freedom等返回RenderSockopt（SHA256 e9785870dbc7b2e50eb377ca01db55e62e4264b180abc985ce430e47a3c8c564），这是被本PM事前预期遗漏的既有产品输出，不能据首接口可保存或源码摘要推完整Compile预期已核。只读原件定位没有修改expected/重跑provider或采用新第三方代码/依赖。
+
+本次 `sup4067-pm2246-r2-compiler-once-20261108` 只授权原PM按当前完整Freedom→CloneSockopt→CompileOutbounds→renderOutboundStreamSettings→RenderSockopt/NormalizeSockopt/HappyEyeballs与CompileNode最终config/json源链，为原两个Freedom补事前遗漏；20 JSON成员无omitempty、slice/null及存在HappyEyeballs的默认要逐字段源据，不能用r1actual或运行renderer/Compiler生成期望。r1所有原件保留；r2其它四文件字节/expected其它成员/原断言不变，r2只上述有限补项已封存，其余四文件字节/expected原成员与数字词元不变；一次新根三阶段原8调用/原严格比较及两次14字段通过，r1仍失败、原件未改。此窄段不派W/产品/8公开材料/normal，首结果checkpoint到界交SUP另定接续。
+
+本段完整20成员/源行、12补入子树/240成员/264键的准确有限指针与hash见Task r2结果，来自r1事前literal与当前原源，没有用actual/reader/Compiler造expected。原Patch恢复入口交baseDrafts，先GetOrCreate读tx、再Save在写tx直调writeDraft；不会产生Draft.SaveTx observer事件。补充摘要误假设该事件而exit1已保，原严比较/结果未改，恢复内部两callback-only事务/SQL细节边界如实记录，不加观测或第二批次。最小接口不证明normal/产品接线；到界只checkpoint交SUP另定有限段。
+
+上一首集成段（已结束，历史）的授权来自`sup4072-pm2246-product-integration-01`：原PM亲自继续至唯一正式W完整15代码/8材料、必要focused/typecheck/标准build与8文档/三catalog的首集成checkpoint；r2窄段已结束，当时不是重跑最小批次或修改PM expected。当时稳定SUP actual01a1b909；该段三区间/原PM三依据与完整用户链见Task已结束首集成单元。原54源hash未变，既有读取按版本复用，W必须完整阅读公开适用源码并记录实际调用/适配；不得读取PM private seal/oracle或旧accepted私料。当时normal Controller-browser、终验/PR/merge、W accepted/PM delivered均待后续明确区间。
+
+该首集成段W14-2247完整提交`5f3dfb02094f2fda7117f8770a57cdd2925e2943`已由原PM亲审15代码/8材料/完整真实命令与源码hash，在原branch集成`6672d715e1ef270ecbcc7156ecdb60da1820aaa3`，23blob相等。yaml.v3成熟Node/container/duplicate/merge直接调用，必要数值拼写仅原文本/json.Number/big.Int适配→原json.Unmarshal；原Import/F03/SaveTx/105routes/nullable consumer、其它JSON Content-Type/error行为及lossless/acceptView/Abort-ABA保持。8材料完整外部输入、五0400普通literal seal、恢复edited tag、两完整14/20Sockopt和全29表比较已静态亲审，必要Go/REST/component/typecheck/标准build原件通过且与固定源码一致，当时setup未执行、normal未运行。PM原r1/r2及补充摘要失败不改；当时只首集成checkpoint，W未accepted，产品正常证明/终验/PR-merge/PM delivered和下一段由SUP明确。
+
+原W一次公开normal与旧c8原25JSON/925业务比较已审结论按固定版复用，全部W/CDP/PM/r1-r2/SaveTx/focused/static失败保原。原JSON122/243允许Conditional Templates由实际component83—90补完整条件分支：default未选/__none__、三required禁用、required→free/type重新读target；不冒所有切换组合已正常运行。最终runner bfbbfa4a的完整长短Compile对象映射与全29表保全已按原五接口亲核，Clients原Binding非空InboundIDs在nullable后仍保存，本PM同次normal实际自动GET/checked/missing说明/disabled Save及全库零写通过。六源metadata仅解码、13原W适用词元/2source-only与本PM九词元适用范围分别保持。PM原五只读/此次caller授权、完整正常证明、两轴终审和SUP4140唯一产品收口见Task，SUP/W仍无五原值、旧r1/raw25/177/实际DB-WAL-key-config权限；原W quota1used1保持。saved-template条件正常UI、optional nullable Compile/DOM/物理SQL-WAL/真实Node/Core/Agent/SSH/Apply/traffic不新增必跑，A/applied仍fixture。
+
 ## #2243 已保存 Draft YAML
 
 XUI产品读取基线 `d3d4fc041c8fd3a0d9004fbd2a6179ab68cf3ce5`，assigned seed `e23d0e0ba1473ec2e83b1351c9a7f3fd0013ec00`；完整行为/权限/未验/后续材料取 [原 Task 完整冻结](workers/draft-yaml-export.md)。按 REFERENCES/manifest 的本题路由实际读原 F05/存储/完整 typed/raw JSON 单元、原 HTTP/REST/页面与既有有效 JSON 导出 Reference记录；旧 accepted input/expected/DB/key 不读，共享 Reference checkout/pin 不改。

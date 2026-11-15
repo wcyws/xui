@@ -24,7 +24,7 @@ try {
   const forbid = () => { mutations++; throw new Error('readonly consumer performed mutation'); };
   const a = Object.assign(Object.create(unavailableApiClient), {
     listNodes: async () => ok(nodes), getDraft: async id => ok({ draft: { ...saved, node_id: id }, node_clients: [] }), listRelays: async () => ok([]), listTaskRecords: async () => ok([]), listRevisions: async () => ok([]),
-    importNodeDraft: (id, file, signal) => new Promise(resolve => requests.push({ id, file, signal, resolve })),
+    importNodeDraft: (id, file, signal, format) => new Promise(resolve => requests.push({ id, file, signal, format, resolve })),
     copyInbound: forbid, copyOutbound: forbid, createRelay: forbid, bindHostnameToInbound: forbid, instantiateTemplate: forbid, createTemplate: forbid, updateTemplate: forbid, deleteTemplate: forbid,
   });
   let navigate, swap;
@@ -35,22 +35,37 @@ try {
   const click = async text => { assert.ok(button(text), text); await act(async () => button(text).props.onClick()); };
   const texts = () => Object.fromEntries(['inbounds','outbounds','core','raw_patch'].map(g => [g, field(g).props.value]));
   const file = new File(['{"literal":"worker-file"}'], 'worker-file.json');
-  const selectFile = async () => act(async () => field('Draft JSON file').props.onChange({ target: { files: [file], value: file.name } }));
+  const yamlFile = new File(['node_id: unrelated-source\ndocument: {inbounds: null, outbounds: null}\n'], 'explicit-yaml.json', { type: 'application/json' });
+  const selectFile = async (selected = file) => act(async () => field(field('Draft import format').props.value === 'yaml' ? 'Draft YAML file' : 'Draft JSON file').props.onChange({ target: { files: [selected], value: selected.name } }));
   const mount = async component => { if (renderer) await act(async () => renderer.unmount()); await act(async () => { renderer = create(React.createElement(MemoryRouter, null, component)); }); };
   await act(async () => { renderer = create(React.createElement(MemoryRouter, { initialEntries: ['/nodes/worker-A/xray'] }, React.createElement(Harness))); });
   for (const [group,value] of Object.entries({ inbounds: 'invalid worker local', outbounds: '[{"id":"worker-unsaved"}]', core: '{"local":"worker"}', raw_patch: '{"present":true,"value":"worker"}' })) await change(group,value);
   const local = texts(), before = JSON.stringify(renderer.toJSON()); await selectFile(); assert.match(JSON.stringify(renderer.toJSON()), /unsaved local edits will be replaced/);
   await click('Cancel Draft import'); assert.equal(requests.length,0); assert.deepEqual(texts(),local); assert.equal(JSON.stringify(renderer.toJSON()),before);
-  await selectFile(); await click('Import and save Draft'); const request = requests.at(-1); assert.equal(request.id,'worker-A'); assert.equal(request.file,file); assert.equal(field('core').props.disabled,true); assert.equal(button('Save Draft').props.disabled,true);
+  assert.equal(field('Draft import format').props.value,'json'); await selectFile(); await change('Draft import format','yaml'); assert.equal(button('Import and save Draft'),undefined); assert.deepEqual(texts(),local); assert.equal(requests.length,0); assert.ok(field('Draft YAML file'));
+  await selectFile(yamlFile); await change('Draft import format','json'); assert.equal(button('Import and save Draft'),undefined); assert.deepEqual(texts(),local); assert.equal(JSON.stringify(renderer.toJSON()),before);
+  await selectFile(); await click('Import and save Draft'); const request = requests.at(-1); assert.equal(request.id,'worker-A'); assert.equal(request.file,file); assert.equal(request.format,'json'); assert.equal(field('core').props.disabled,true); assert.equal(button('Save Draft').props.disabled,true); assert.equal(field('Draft import format').props.disabled,true);
   await act(async () => request.resolve(ok(nullDraft))); assert.equal(field('inbounds').props.value,'null'); assert.equal(field('outbounds').props.value,'null'); assert.match(JSON.stringify(renderer.toJSON()), /Central Draft saved/); assert.ok(renderer.root.findAll(n => n.props['aria-label']==='Encrypted Relay').length); assert.equal(renderer.root.findAll(n => String(n.props['aria-label']).startsWith('Relay source inbound ')).length,0);
   await click('Copy saved inbound to another node'); assert.equal(field('Saved inbound copy source').findAllByType('option').length,1); assert.equal(button('Copy and save to target').props.disabled,true); await click('Cancel cross-node copy');
   await click('Copy saved outbound to another node'); assert.equal(field('Saved outbound copy source').findAllByType('option').length,1); assert.equal(button('Copy and save outbound to target').props.disabled,true); await click('Cancel cross-node outbound copy');
+  await change('Draft import format','yaml'); const yamlBefore = JSON.stringify(renderer.toJSON()), yamlTexts=texts(); await selectFile(yamlFile); assert.ok(renderer.root.findAll(n=>n.props['aria-label']==='Confirm Draft YAML import').length); await click('Cancel Draft import'); assert.equal(requests.length,1); assert.deepEqual(texts(),yamlTexts); assert.equal(JSON.stringify(renderer.toJSON()),yamlBefore);
+  await selectFile(yamlFile); await click('Import and save Draft'); const yamlRequest=requests.at(-1); assert.equal(yamlRequest.file,yamlFile); assert.equal(yamlRequest.format,'yaml'); assert.equal(yamlRequest.id,'worker-A'); assert.equal(yamlRequest.signal.aborted,false); assert.equal(field('Draft YAML file').props.disabled,true); assert.equal(field('Draft import format').props.disabled,true);
+  await act(async()=>yamlRequest.resolve(ok({...nullDraft,draft_version:13}))); assert.deepEqual(texts(),yamlTexts); assert.match(JSON.stringify(renderer.toJSON()),/Central Draft saved/);
   // Ignored Abort and ABA must not accept old results or errors into the new editor.
   await selectFile(); await click('Import and save Draft'); const late=requests.at(-1);
   await act(async () => navigate('/nodes/worker-B/xray')); await act(async () => navigate('/nodes/worker-A/xray')); assert.equal(late.signal.aborted,true);
   await act(async () => late.resolve(ok(nullDraft))); assert.equal(field('inbounds').props.value,'[]');
   await selectFile(); await click('Import and save Draft'); const old=requests.at(-1); const b=Object.create(a); await act(async () => swap(b)); await act(async () => swap(a)); assert.equal(old.signal.aborted,true);
   await act(async () => old.resolve({ ok:false,error:{ phase:'fetch',cause:'backend_error',message:'old import error',code:'OLD' } })); assert.doesNotMatch(JSON.stringify(renderer.toJSON()),/old import error/);
+  // Exercise the other result direction for both ABA targets with YAML selected.
+  for(const target of ['Node','API']) {
+    await change('Draft import format','yaml'); await selectFile(yamlFile); await click('Import and save Draft'); const pending=requests.at(-1); assert.equal(pending.format,'yaml');
+    if(target==='Node'){await act(async()=>navigate('/nodes/worker-B/xray'));await act(async()=>navigate('/nodes/worker-A/xray'));}
+    else {await act(async()=>swap(b));await act(async()=>swap(a));}
+    assert.equal(pending.signal.aborted,true); const current=texts();
+    await act(async()=>pending.resolve(target==='Node'?{ok:false,error:{phase:'fetch',cause:'backend_error',message:'late YAML node error',code:'OLD'}}:ok(nullDraft)));
+    assert.deepEqual(texts(),current);assert.doesNotMatch(JSON.stringify(renderer.toJSON()),/late YAML node error/);assert.equal(field('Draft import format').props.value,'json');
+  }
   await change('inbounds','worker failure local'); await selectFile(); await click('Import and save Draft'); await act(async () => requests.at(-1).resolve({ ok:false,error:{phase:'fetch',cause:'backend_error',message:'safe import error',code:'API_BAD_JSON',requestId:'worker-fail'} })); assert.equal(field('inbounds').props.value,'worker failure local'); assert.match(JSON.stringify(renderer.toJSON()),/safe import error/);
   // A prepared existing editor is invalidated by successful import.
   await change('inbounds','[]'); await click('Add inbound'); const createBefore = renderer.root.findAll(n => n.props.role==='dialog').length; assert.ok(createBefore>0);
@@ -73,5 +88,5 @@ try {
   await change('Current template','worker-template-in'); await change('Template target Node','worker-B'); await change('Template new tag','worker-template-new'); await change('Template new port','16443'); assert.equal(field('Template target default').props.value,''); assert.equal(field('Template target default').findAllByType('option').length,2); assert.equal(button('Instantiate and save inbound').props.disabled,true); await change('Template target default','__none__'); assert.equal(button('Instantiate and save inbound').props.disabled,false);
   await change('Current template','worker-template-out'); await change('Template target Node','worker-B'); await change('Template new tag','worker-template-new'); for(const label of ['Template target dependency','Template target dialer','Template target download dialer']) {assert.equal(field(label).props.value,'');assert.equal(field(label).findAllByType('option').length,1);} assert.equal(button('Instantiate and save outbound').props.disabled,true);
   await change('Current template','worker-template-free'); await change('Template target Node','worker-B'); await change('Template new tag','worker-template-new'); assert.equal(button('Instantiate and save outbound').props.disabled,false); assert.equal(mutations,0);
-  console.log('Draft import components: PASS (cancel/pending/local/saved/ABA/source/forms, real Relay/Copy/Hostname/Templates null consumers, explicit/required selections; transport seams only)');
+  console.log('Draft import components: PASS (JSON/YAML choice, format clears only File/confirmation, Cancel/pending/local/saved/Node-API ABA/forms, real read-only null consumers/explicit selections; focused API seams)');
 } finally { if(renderer)await act(async()=>renderer.unmount());delete globalThis.IS_REACT_ACT_ENVIRONMENT;await vite.close(); }

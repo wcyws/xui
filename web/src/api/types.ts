@@ -1277,4 +1277,5 @@ export type { DNSRecord, DNSRecords, DNSUpsertInput } from '../features/certific
 
 /** The original HTTP response Blob; consumers save it without decoding JSON. */
 export type DraftExportFormat = 'json' | 'yaml';
+export type DraftImportFormat = 'json' | 'yaml';
 export interface DraftExportAttachment { blob: Blob; filename: 'xui-node-draft.json' | 'xui-node-draft.yaml'; }
