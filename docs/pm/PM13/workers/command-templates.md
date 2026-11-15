@@ -4,13 +4,31 @@
 
 管理员在正常 System 选择明确模板及当前 Node、填写参数，核对最终命令（secret 除外）和实际影响，显式确认后单次执行；原 Tasks 显示真实输出、退出或 unknown，同 DB/key 重开可以回看但不重放。实现、接线、必要可运行材料、PM 独立亲验及文档共同构成完整结果，不以 renderer/helper 或自存文本库代替能力。
 
-唯一 integrating PM 为 `PM13-2250`，直属稳定 `SUPERVISOR`；首授权 SUP actual 为 `01a1dde8-f89b-7402-8eba-fb03b5975d61`，稳定 parent 曾换绑为 `01a1de5c-1d43-7912-9497-4121fc7d3985`（原指令 `sup4148-pm2250-same-task-succession`），现已由真实 `sup4191-actual-takeover-original-pm-interval` 换绑为 `01a1df25-f794-7842-889e-fd2eebc96465`（Astra/high、capi/never-full，稳定Role仍SUPERVISOR）。PM 对完整产品实现委任、终验、合并和唯一 Worker 管理负责，职责不转给 SUP。全局优先级与跨 owner 范围归 SUP。 [任务 #2250](https://github.com/wcyws/xui/issues/2250) · [领域 #1076](https://github.com/wcyws/xui/issues/1076) · [SUP #1403](https://github.com/wcyws/xui/issues/1403)
+唯一 integrating PM 为 `PM13-2250`，直属稳定 `SUPERVISOR`；首授权 SUP actual 为 `01a1dde8-f89b-7402-8eba-fb03b5975d61`，稳定 parent 曾换绑为 `01a1de5c-1d43-7912-9497-4121fc7d3985`（原指令 `sup4148-pm2250-same-task-succession`），经 `sup4191-actual-takeover-original-pm-interval` 换绑为 `01a1df25-f794-7842-889e-fd2eebc96465`，现已由真实 `sup4222-actual-takeover-sixth-product-interval` 确认稳定SUP actual `01a1df94-432f-7292-a931-2207c83ecff3`（Astra/high、capi/never-full、assigned `/work/xui`），原SUP1df25 archive.complete。PM 对完整产品实现委任、终验、合并和唯一 Worker 管理负责，职责不转给 SUP。全局优先级与跨 owner 范围归 SUP。 [任务 #2250](https://github.com/wcyws/xui/issues/2250) · [领域 #1076](https://github.com/wcyws/xui/issues/1076) · [SUP #1403](https://github.com/wcyws/xui/issues/1403)
 
 assigned `/work/xui/.worktrees/pm13-command-templates-2250`，唯一分支 `codex/pm13-command-templates-2250`，产品基线 `da4532e722b2c494681972da6e52f35eed3fd9e4`。首完整冻结为 `4381c444`，仅回执 `7a453c91`、已决来源/交清增量 `e960efa4`、前任最后版本 `5f19ebfb` 均保留。现唯一 PM actual 为 `01a1df75-8263-72e2-922f-9d24581abf85`，沿前任最近实际 `gpt-6.1-sol/max`、never/full，使用 capi 自有 HOME/CODEX_HOME；本次PM02换绑及唯一request/result取下方checkpoint，此前接续事实在末段保留。无 helper/Reviewer。
 
-## 当前第五有限区间：首normal1只安全归还
+## 当前第六有限区间：必要材料修正及一次新完整W结果
 
-原第四段及SUP对应区间已因W4198/PM4200重要反证到界。稳定SUP已实际下发 `sup4200-original-normal1-safe-return-only`（正文SHA256 `5042c7c19cfca9aa611e5b0cefbc81fb26b7b6a11bbbdad774bfd9023ce873e0`），原2250/assigned/branch及Sol/max、Sol/high/never-full保持；该授权初发时唯一W actual为 `01a1df26-e837-73a1-ba67-5bc474424873`，随后实际同W接续和当前writer交清取下方PM02结果。当前只安全归还，不自动第二normal或PM产品独验/验收/merge。
+稳定SUP真实换绑后已下发 `sup4222-actual-takeover-sixth-product-interval`（正文SHA256 `ec79f65c3b7d9967de77e21b8e33c88be928c8556d4d0f2243a3f27fb8dc7afa`），明确覆盖第五段当时无下一normal的临时限制。原完整2250/2251目标、31产品/测试+5材料由W单写、17文档由PM单写的精确53路径及三表不变。唯一PM仍actual1df75、原assigned/branch/Sol-max，唯一完整W仍actual `01a1df4f-a0a3-7ff2-8fb1-43aab839d86e`、Sol/high/capi/never-full、原assigned/detached `fa148cffa2c5e84d7a4136d3d811e0827d8fb1b9` 起；不新建Role/helper/另一实现分支或第二writer。
+
+**范围及当前实际：** PM原位完成受影响current/三Issue与原资源安排，向同W准确发布版本并核完整取得/理解；W只在既有五材料内修正停服后成员可不存在而tar无条件列入、跨重启ExecStart动态字段比较及本任actual/自有独立输入/新根所必需适配，完成必要本地准备后执行一次完整Task六步正常链。不存在成员按本次真实保存点记录，临时runtime端点创建及归还仍须闭环；固定标准binary/argv/config/身份与新PID分别核，不删除验证或放宽完整静止集合/已记录字段。具体最小实现与必要编译/语法/接缝验证由原W自主完成，不重跑旧focused矩阵或修改31产品业务。当前本版本发布时第六段尚未向W完成新窗口派遣，新增normal0；原normal1次数1、accepted0和全部失败保留，准备/提交/派遣不能冒首新完整结果。
+
+**唯一新窗口：** 仅VM23 `10.1.2.23`，远端新根精确 `/opt/xui-pm13-2250-normal/w-normal-02-juniper`；执行前由W核不存在，冲突交PM不覆盖。原 `/opt/xui-pm13-2250-normal/w-normal-01-juniper`、marker、partial tar86773760/moved=[]/Task0和所有旧新root/seals原址保留。Controller33551、HTTPS32551、拒连32550、`xui-pm13-2250-w-journal.service`、CA `/usr/local/share/ca-certificates/xui-pm13-2250-w.crt` 及官方trust更新沿原许可，先核实际空闲/不存在或明确归属；PM Cedar根/端口不启动。原9组及必要/run/xui不扩，Core binary只读、SSH/auth/hostkeys保持，VM22/NAS不动。PM fresh核同W控制后在原 `.local/command-templates/interval-02-20261115/resource-writer.json` 原位登记本段新根及一次授权，明确通知再让W进入；第五段writer_returned=true是前段交清事实，不凭旧记录启动，PM不先停原服务或并发远端写。
+
+**完整证明与归还：** 同W在自有新local事前准备独立新input及完整手写expected并预封，不读旧Cedar/Juniper私有input/expected/oracle/DB-key/config/截图，不从旧输出反造。正常System明确两模板/当前saved Node/参数、公开九字段及C01-F58准确SSH账号、Cancel/preview零执行、一次202/原Task/真实SSH→标准CLI→UDS→同Agent/root child、200/401-child0/真实拒连、held-running和queued分类、真实child退出或unknown、原TaskLog/同DB-key新PID/browser回看不重放、独立非空schema/rows/BLOB及secret无泄漏仍按下方完整六步执行。两version1/原CredentialView4、NodeSummary7、Task12及2029、pending/代际/迟到隔离、secret私有stdin与N12独立非本题前置不变。
+
+新窗口自身fresh核机器/boot/原标准binary-config-unit身份/服务/SSH→正常停原Agent/Core、保持enabled/SSH→原进程与DB writer退出→完整本次静止canonical及DB/WAL/SHM实际集合/全部已记录metadata/content保存点→独立测试DB与可逆暂切→六步。归还先停本题进程/恢复fixture-CA，在原服务停止时逐项精确比本次完整保存点，随后正常启动原服务核标准身份/binary/config、enabled-active、新PID、UDS、新strict SSH。原库不开来补metadata，sidecar自然关库消失可记录、存在全保全，active原Agent合法DB变化不回滚；新owner/身份/保存点/数据冲突或窗口boot变化保现状交原链。4221原静止及active证据和installed fc1bfb2a归因/非fresh内容身份/无direct write或rename调用证据限制复用，不重探原现场，也不替新保存点或产品证明。
+
+**本任复核及到界：** 连续性收益是本PM刚独立区分真实tar缺项、静止归还成功与动态ExecStart adapter失败，并亲读材料protect/restore/main/prepare，可直接向已交清的同W传准确差异。可靠性来自完整389行Task/92表行/53路径、W4224真实Git取得与当前fa clean、七份安全材料及11个installed源码对象核验，已证/未证和私料边界明确，没有新产品失败循环。仅续至首新完整W产品结果/限制、两步归还、owned进程/SSH退出和单writer交清的PM高层checkpoint，或先重要反证/真实外部依赖；SUP在处理turn落实后续段。owner/路径/资源/保全扩大、证明显著增长、理解或上下文可靠性下降提前按DELIVERY反思，无充分依据优先同Role接续；本轮用户手动交接优先，不自动创建SUP继任。本段不做PM本人不同输入产品独验/W产品验收/merge，不提前accept/delivered完整能力，一次正常后不自动下一修正run。
+
+**用户本轮硬停止与手动交接：** 已全文取得 `sup4222-user-midnight-manual-handoff` 指向的 `/work/xui/.local/supervisor-independent-capability-20261106/manual-resume-20261115/sup4221-closeout/user-midnight-manual-handoff.md`（SHA256 `e03c7e57d297323b8f09fc3e32c3b70e944d51a83f50bdaa4cc06fb2b93a7bc6`）。北京时间2026-11-16 00:00（UTC11-15 16:00）前停止本题Role执行及全部owned Controller/browser/fixture/build/SSH活动，原canonical Agent/Core/SSH保持enabled-active；安全归还前不pause挡住退出。暂定23:20（15:20Z）最迟进入、23:30（15:30Z）最迟转安全归还、23:50（15:50Z）前完成owned退出/两步归还/writer交清，按W真实准备/六步/恢复耗时只可提前收紧，不能保证归还的长步骤不新开。剩余时间持续有效整理证据/current及手动包，末段核真实最新turn/完整队列和安全点后显式暂停本轮链供用户手动接续；不改expected、验收或保全赶时间。
+
+第六段本PM理解、执行权及取得原件在自有 `.local/command-templates/interval-04-product-normal2/understanding.md` 和同根收据；稳定SUP此前native403运行错误独立保留，不冒父线程健康，也不据此推断当前PM/W暂停。当前PM attention=ready/paused0/handoffnull、唯一W空闲/完整空queue有fresh记录；实际请求unknown只沿原ID核，不盲重发或改认证/额度/Role。
+
+## 第五有限区间（已结清）：首normal1只安全归还
+
+原第四段及SUP对应区间已因W4198/PM4200重要反证到界。稳定SUP当时实际下发 `sup4200-original-normal1-safe-return-only`（正文SHA256 `5042c7c19cfca9aa611e5b0cefbc81fb26b7b6a11bbbdad774bfd9023ce873e0`），原2250/assigned/branch及Sol/max、Sol/high/never-full保持；该授权初发时唯一W actual为 `01a1df26-e837-73a1-ba67-5bc474424873`，随后实际同W接续和本段writer交清取下方PM02结果。第五段当时只安全归还，无下一normal或PM产品独验/验收/merge；该临时产品限制已由上方第六真实授权接续，历史失败及归还证据不变。
 
 **已发生与未证：** PM已全文核W4203安全包、completeprepare收据、原safe readback并独立复算。fa148cffa2c5e84d7a4136d3d811e0827d8fb1b9六binary/SPA及同Chromium141.0.7390.37实启、完整prepare exit0已有W安全证据；未把old installer根因改为已证。首真实normal1正常stop两原服务后/run/xui实际为null，而tar无条件包含该路径，原log为Cannot stat/exit2；moved=[]，九组原件仍canonical，partial tar86773760字节不冒完整备份，accepted0/六步产品未执行。finally已静止逐字段比较完整canonical/DB集合equal，remote stationary-return确实生成（实际DB仅state.db，sidecar自然关库后不在集合），随后原两服务正常start；失败在xray ExecStart全字符串动态start_time/pid比较，stable path/argv相等，不能沿4198初报误称静止归还失败或当前仍inactive。本地adapter active/整包返回缺失、writer未交回的原failure保留。
 
@@ -28,7 +46,7 @@ PM原始readback复算确认同machine/boot、原Agent38797/Core38845及SSH341 e
 
 PM02独立比较已有完整静止canonical JSON/实际state.db集合相等，复用原enabled-active/标准binary与身份/UDS/strict SSH两项安全事实；W一次只读七份材料hash与实际installed `fc1bfb2a17b0d26775f9b0951de5f6639c19850a` 的11个Git源码对象均亲核。首scheduledTick恢复路径、候选config写mtime由rename保留/新inode、unit同inode重写，与限定27原entry/14白名单事件及第二次Core启停PID38845交叉支持metadata来源。没有write/rename PID、调用级事件或rename瞬时，NodeID/config内容hash只原安全证明与进程/DB-file连续性，未fresh读取；限定窗口不代表全部业务恢复。无已证必要再回置，不改原adapter失败、partial tar、accepted0和六步未进。
 
-SSH退出/owned0、owner通知turn自然终态/完整空queue和本地本题probe无残留均核，PM正式记录原resource的 `writer_returned=true`；W4220全文取得PM checkpoint并核SHA、确认执行写权交回，新增现场/检查/normal均0。安全结果及限制取本树 `.local/command-templates/interval-03-pm-successor/fifth-safe-return-checkpoint.md`（SHA256 `cec35da7f8d03c1d38f29b260f32ec618a714a9f60500dc68382d09abb4d9774`）和同根 `writer-return-receipt.json`，所有原件/失败/refs/cache原址保留。SUP已全文处理4221并通过 `sup4221-fifth-checkpoint-and-sup-succession` 明确只结清第五安全段、完成既有PM文档/Issue闭环；完整产品未accept，下一产品有限段由真实接手的稳定SUP明确，当前无第二normal/产品修正run/PM独验/验收/merge授权。SUP同Role唯一接续已决，候选不冒新parent actual。
+SSH退出/owned0、owner通知turn自然终态/完整空queue和本地本题probe无残留均核，PM正式记录原resource的 `writer_returned=true`；W4220全文取得PM checkpoint并核SHA、确认执行写权交回，新增现场/检查/normal均0。安全结果及限制取本树 `.local/command-templates/interval-03-pm-successor/fifth-safe-return-checkpoint.md`（SHA256 `cec35da7f8d03c1d38f29b260f32ec618a714a9f60500dc68382d09abb4d9774`）和同根 `writer-return-receipt.json`，所有原件/失败/refs/cache原址保留。SUP已全文处理4221并通过 `sup4221-fifth-checkpoint-and-sup-succession` 明确只结清第五安全段、完成既有PM文档/Issue闭环；完整产品未accept。第五结清当时尚无下一产品授权，现取上方真实SUP1df94的第六段；不以此前候选或普通ack冒接续。
 
 ## 首有限区间（已结束）
 
