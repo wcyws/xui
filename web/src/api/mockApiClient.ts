@@ -1,3 +1,4 @@
+import type { CommandTemplate, CommandTemplateInput, CommandTemplatePreview } from './types';
 import type { DraftExportAttachment, DraftExportFormat, DraftImportFormat } from './types';
 import type { CommandPreset, CommandPresetInput, CommandPresetDelete } from './types';
 import type { DNSRecords, DNSUpsertInput } from './types';
@@ -285,6 +286,10 @@ class MockApiClient implements ApiClient {
 
   prepareProviderCleanup(nodeId: string, selection: CleanupSelection, signal?: AbortSignal): Promise<Result<CleanupPlan>> { return unavailableApiClient.prepareProviderCleanup(nodeId, selection, signal); }
   removeProviderBloat(nodeId: string, request: CleanupRequest): Promise<Result<TaskRecord>> { return unavailableApiClient.removeProviderBloat(nodeId, request); }
+
+  listCommandTemplates(): Promise<Result<CommandTemplate[]>> { return unavailableApiClient.listCommandTemplates(); }
+  previewCommandTemplate(nodeId: string, templateId: string, input: CommandTemplateInput): Promise<Result<CommandTemplatePreview>> { return unavailableApiClient.previewCommandTemplate(nodeId, templateId, input); }
+  runCommandTemplate(nodeId: string, templateId: string, input: CommandTemplateInput): Promise<Result<TaskRecord>> { return unavailableApiClient.runCommandTemplate(nodeId, templateId, input); }
 
   listCommandPresets(): Promise<Result<CommandPreset[]>> { return unavailableApiClient.listCommandPresets(); }
   createCommandPreset(input: CommandPresetInput): Promise<Result<CommandPreset>> { return unavailableApiClient.createCommandPreset(input); }

@@ -110,6 +110,11 @@ func StartController(ctx context.Context, controller *Controller) (resultErr err
 				return startControllerError(err)
 			}
 		}
+		if controller.commandTemplates != nil {
+			if err := controller.commandTemplates.RecoverInterrupted(childCtx); err != nil {
+				return startControllerError(err)
+			}
+		}
 		if controller.customCommand != nil {
 			if err := controller.customCommand.RecoverInterrupted(childCtx); err != nil {
 				return startControllerError(err)
