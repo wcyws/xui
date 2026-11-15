@@ -6,15 +6,25 @@
 
 唯一 integrating PM 为 `PM13-2250`，直属稳定 `SUPERVISOR`；首授权 SUP actual 为 `01a1dde8-f89b-7402-8eba-fb03b5975d61`，当前稳定 parent 已换绑为 `01a1de5c-1d43-7912-9497-4121fc7d3985`（原指令 `sup4148-pm2250-same-task-succession`）。PM 对完整产品实现委任、终验、合并和唯一 Worker 管理负责，职责不转给 SUP。全局优先级与跨 owner 范围归 SUP。 [任务 #2250](https://github.com/wcyws/xui/issues/2250) · [领域 #1076](https://github.com/wcyws/xui/issues/1076) · [SUP #1403](https://github.com/wcyws/xui/issues/1403)
 
-assigned `/work/xui/.worktrees/pm13-command-templates-2250`，唯一分支 `codex/pm13-command-templates-2250`，产品基线 `da4532e722b2c494681972da6e52f35eed3fd9e4`。本文件及 README 的派前提交是启动冻结版本，实际 SHA、请求/result、首 turn 与配置在 #2250 和 SUP 原材料登记，不从文件内预填创建事实。新 PM 配置 `gpt-6.1-sol/max`、never/full，使用 capi 自有 HOME/CODEX_HOME；既有主链明确，首段为领域合同/接口核查，采用默认配置。无 helper/Reviewer。
+assigned `/work/xui/.worktrees/pm13-command-templates-2250`，唯一分支 `codex/pm13-command-templates-2250`，产品基线 `da4532e722b2c494681972da6e52f35eed3fd9e4`。首完整冻结为 `4381c444`，仅回执 `7a453c91`、已决来源/交清增量 `e960efa4`、前任最后版本 `5f19ebfb` 均保留。现唯一 PM actual 为 `01a1de66-478e-7740-94b5-91c12383f3d0`，沿前任最近实际 `gpt-6.1-sol/max`、never/full，使用 capi 自有 HOME/CODEX_HOME；同任务换绑事实和原唯一 request/result 见本文件末段。无 helper/Reviewer。
 
-## 本任首有限区间
+## 首有限区间（已结束）
 
 **范围：** 完整冻结本能力的用户行为、输入输出、直接依赖、实现/文档逐文件候选路径与最小正常证明；先实际调用最不确定的参数渲染/消费接口，核真实运行条件。首段仅做合同与接口核查，不是产品实施授权。
 
 **结束条件：** 交回首份完整冻结与实际接口结果 checkpoint（或首个真实反证/必需依赖），说明已证、未证、剩余 owner、下一有限区间建议；SUP 在处理 turn 高层核并明确同能力下一段或唯一同任务接续。目标未完成，不 report delivered，不自动进入 Worker 实现或正常运行。
 
 **提前反思：** 范围/权限/资源扩大、完整合同或 ownership 冲突、重要反证、证明材料明显增长、理解漂移/上下文承压。按 DELIVERY 三项依据反思；当前段无冲突的独立工作继续，不能用旧验收或父任务未完无限延长本任。
+
+## 当前第二有限区间：唯一继任与完整 W
+
+授权来源为稳定 SUP 的 `/work/xui/.local/supervisor-independent-capability-20261106/manual-resume-20261115/sup4145-closeout/pm2250-next-interval.md`、`pm2250-succession-control.md` 和原唯一 `pm2250-successor-request.json` / `pm2250-successor-result.json`。2026-11-15 已真实 finish-handoff；原 decision4148 成立并完成同 Role 换绑，未重建能力。首冻结和 N12 已决直接复用，不重跑首接口。
+
+**范围：** 真实接手同 PM13-2250/原2250；原位整合下列精确53路径、VM23单写者与标准CLI常量；创建管理唯一完整W，交两模板实现、三API/System/原Task/SSH/CLI/UDS/Agent全链及最小正常可运行材料。W独占31代码/测试和5材料，PM独占17文档；文件许可不要求为数量新增实现或测试。
+
+**结束条件：** 收到首份完整W实现接线及正常可运行材料结果，PM高层核目标、真实入口、材料、实际执行/限制、剩余owner和writer交回后向稳定SUP checkpoint，或先出现重要反证/真实外部依赖。SUP在该处理turn落实有据下一有限区间或唯一同任务接续；不以局部接口、编译或派指令结束。完整产品独立终验/合并仍归PM，由后续明确区间完成，本段不报PM delivered/accept。
+
+**提前反思：** 业务/权限/资源扩大，重要反证，验证材料显著增长，owner或单写者冲突，理解漂移与上下文承压，按 [DELIVERY](../../../core/DELIVERY.md#role-的防漂移与交接) 三依据沿直属SUP处理。连续性收益是已核完整首合同、真实标准CLI/Run(stdin)/原Task/同Agent接线和独立Cedar预封，可直接管理一个完整W；上下文可靠性来自本任区间/actual/权限/读源和旧终态完整空queue均fresh取得，已证未证和单写者明确，尚无在途产品或远端writer；失效点为上述首完整结果checkpoint或提前反证，不以完整目标未完无限扩段。上下文恢复按 [恢复自查](../../../core/DELIVERY.md#上下文恢复自查) 重新核依据。
 
 ## 本 Role 用户要求摘要与必读来源
 
@@ -91,7 +101,7 @@ C02-F01 新增三条薄领域路由，沿原 common request_id/no-store/envelope
 - request 恰 `node_id/task_id/command/stdin`；node_id 是现 Meta 身份，task_id 为当前外层 Task ID，command 是固定模板最终 shell，stdin[]byte 是私有配置（journal 为空）。
 - data 恰 `node_id/task_id/started/stdout/stderr/exit_code/output_complete/error_code`，stdout/stderr 为分离 bytes，exit_code 为 nullable integer，其余为安全 typed 字段。
 - Node 核本机 ID 和精确 schema，Task ID 只校验非空合法 opaque 形状并原样关联，不查或新建 Node Task 授权库。CLI 用原 request_id 关联；中心只采匹配 Node/Task 的领域 data，不能把 CLI 的退出或 wire/诊断当成模板命令退出/stdout。
-- 传输固定 CLI `/opt/xui/bin/xnode system command --json`；整个领域 JSON 经 SSH stdin 传入。secret 不在 shell argv、通用 error/context 或 response data。
+- 传输固定 CLI `/usr/local/bin/xnode system command --json`；整个领域 JSON 经 SSH stdin 传入。现任亲核 `cmd/xnode/core_bootstrap.go` 的实际 `installVerifiedCLI` 目标、`internal/controller/bootstrap/node_state.go` 和 `confirm_existing.go` 均为 `/usr/local/bin/xnode`，既有traffic/cert沿PATH调用xnode。此处纠正首合同字面 `/opt/xui/bin/xnode`，不造第二安装或symlink；原首冻结/失败不改写。secret 不在 shell argv、通用 error/context 或 response data。
 - Node 返回完整单一结果后，中心直接复用 UTF-8 输出生产者→C06-F05。日志在 Node 完成后写入，不承诺实时逐字流；原 Tasks 仍正常 SSE/持久回看。
 
 **直属 SUP 已决的 N12 处置（2026-11-15）：** 真实差异来源为 FUNCTION_CONTRACTS 的 N11-F09 Calls、N12-F01 Owner/Responsibility/Output，以及 active_call_edges 的 N11-F09→N12-F01：provider 不存在且跨 PM09。稳定 SUP 高层核 checkpoint4145 后批准本题采用原中心 Task/TaskLog 持久闭环，该 planned Node event edge 不作为 #2250 执行前置；两个只读模板不承诺 quota/reset/restart/cert/deploy 事件，N12-F01 保 PM09 独立未交，不增事件平台、不删业务代码。真实实现后只同步 N11-F09 Calls、N12-F01 Caller / actor 与对应 CSV edge，以及实际 C25 调用；原其他边/PM09职责/输出不动。决定完整来源 `/work/xui/.local/supervisor-independent-capability-20261106/manual-resume-20261115/sup4145-closeout/checkpoint-decision.md`，已亲读全文，SHA256 `4f7a3057ef4fc8dd90fa32ff0dc94788757386c3672350ea926117abe3518a4e`。当前仅交清决定，shared catalog/产品仍只读，下一实施区间/allowlist/资源由换绑后的稳定 SUP 明确。
@@ -127,9 +137,9 @@ PM 的新公开 dummy 与完整手写独立 expected 于 `2026-11-15T08:02:32Z` 
 
 亲读的固定/fresh 源、许可证、直接复用和排除理由见 [本题 Reference](../REFERENCE_NOTES.md#2250-参数化受控命令模板的实际来源与取舍)。
 
-## 后续产品与材料逐文件候选
+## 产品与材料逐文件实施许可
 
-以下是 **下一段候选，不是本首段写入许可**。产品、材料、文档共同属于一项完整 W 结果。现存/新增已用真实文件核对；无 go.mod/go.sum、DB migration 或原 F11/SSH/Task store 业务修改。
+以下31个产品/测试和5个材料path已由上述SUP有限区间转为实施许可，与 `successor-paths-fresh.json` 逐一相同，均由唯一W在PM指定单一detached工作树单写。产品、材料共同属于一项完整W结果，原Task及相关17文档由PM单写整合。现存/新增已用真实文件核对；无 go.mod/go.sum、DB migration 或原 F11/SSH/Task store 业务修改。
 
 | 产品文件 | 当前 | 用途 |
 |---|---|---|
@@ -173,11 +183,11 @@ PM 的新公开 dummy 与完整手写独立 expected 于 `2026-11-15T08:02:32Z` 
 | `tools/pm13-command-templates/example-input.json` | W 新公开 dummy 的独立完整输入/expected 示例，非认证 profile，不供 PM当自己的 oracle |
 | `tools/pm13-command-templates/README.md` | 一条正常运行入口、环境/参数/预封输入、证据/首失败保全、同库 key 使用与逐项清理 |
 
-原公开 run.py 顶层立即运行并读取固定认证 profile、旧 browser 记录 raw POST，故不直接 import/调用；只复用已理解的必要材料方法并保持来源。新入口使用下一段获准的资源和当前本人认证入口，不复制旧个人例外。TLS fixture 必须真受信/验证，不用 -k/fake server response 冒生产证明；证书/授权配置准备只在获准 normal 区间，首段不动 Node。
+原公开 run.py 顶层立即运行并读取固定认证 profile、旧 browser 记录 raw POST，故不直接 import/调用；只复用已理解的必要材料方法并保持来源。新入口使用本题VM23精确授权及capi当前受限认证入口，不复制旧个人例外。TLS fixture 必须真受信/验证，不用 -k/fake server response 冒生产证明；必要证书/标准AgentConfig准备仅沿末段可逆部署与恢复边界。
 
-## 后续文档和 catalog 字段候选
+## 文档和 catalog 的逐项实施许可
 
-均为下一段由 SUP 划 allowlist 的候选。PM13 原 task/current/Reference 同结果维护；其他 owner 文档由 integrating PM 明确交清，shared current/catalog 仍由 SUP 控制，不能靠 branch 自动同步。
+以下17个path由本次SUP明确委托integrating PM单写本题必要单元，包括STATUS同唯一产品PR；W不得编辑。原Task/current/Reference现先整合权限和真实接续，其他current/catalog在实际实现可证后同结果更新，不能预写完成。SUP只核高层正文和独立协调材料，不并发写这些文件；永久owner不迁移，不能靠branch自动同步。
 
 | 文档文件 | 本题精确内容 |
 |---|---|
@@ -190,7 +200,7 @@ PM 的新公开 dummy 与完整手写独立 expected 于 `2026-11-15T08:02:32Z` 
 | `docs/pm/PM16/WEB.md` | System/API 三方法、当前互斥与 secret 输入/输出边界、templates 缺口改为实际交付 |
 | `docs/core/PRODUCT.md` | Task ownership/System 能力单元追加本题明确模板结果，保部署/非目标 |
 | `docs/core/ARCHITECTURE.md` | System 构造根、新 kind 与现 CLI/UDS/provider 的实际装配 |
-| `docs/core/STATUS.md` | 仅在真实完成后改本能力 gap/current owner/evidence，由 SUP 写 |
+| `docs/core/STATUS.md` | 仅在真实完成后改本能力gap/current owner/evidence，本次委托PM同PR单写、SUP核高层正文 |
 | `docs/core/DELIVERY_STAGES.md` | 当前 System→Task→Node templates 主链交付状态，由 SUP 核 |
 | `docs/core/REFERENCES.md` | 本题直接 XUI/Go/curl、1Panel/OliveTin 取舍入口 |
 | `docs/catalog/reference_manifest.yaml` | 相关 Reference adopted/rejected/evidence/source version 字段，不扩新外部依赖 |
@@ -199,7 +209,7 @@ PM 的新公开 dummy 与完整手写独立 expected 于 `2026-11-15T08:02:32Z` 
 | `docs/catalog/FUNCTION_CONTRACTS.md` | 同一行对应 Input/Output/Responsibility/State/Caller/Calls/Paths/Result/Test/active task 正文同步 |
 | `docs/catalog/active_call_edges.csv` | 对应真实调用边同步，不制造 provider 或只改一份目录 |
 
-| Function ID | CSV 具体字段候选 / 对应正文 |
+| Function ID | CSV 具体允许字段 / 对应正文 |
 |---|---|
 | C25-F10 | name 保参数化职责；input/output/responsibility/state_contract/debug_event/test/paths/active_owned_paths/active_worker_task；calls 明确 C05-F04、C01-F07/F34、C06-F01/F04/F05；called_by_or_actor 增 C06-F03，保 C02-F01 |
 | C02-F01 | input/output/state_contract/test/paths/active_worker_task 加三路由、新 service 注入和真实计数；calls 保 C25-F10 |
@@ -212,23 +222,25 @@ PM 的新公开 dummy 与完整手写独立 expected 于 `2026-11-15T08:02:32Z` 
 | C06-F03 | calls/active_worker_task 加真实新 kind handler C25-F10；不增加第二 Dispatcher |
 | N12-F01 | 真实实现后按上述 SUP 来源仅移除 N11-F09 的 called_by_or_actor/对应 edge；保独立未交能力及 PM09职责/输出/provider/owner，其他 caller 不动 |
 
-调用边候选与上表一致：保 C02-F01→C25-F10、N02-F03→N02-F19→N11-F09；C25-F10→C05-F05 换为 F04，追加真实 Node.Get/Task创建/反馈/旧Task查询与 C06-F03→C25-F10。N11-F09→N12-F01 按上述 SUP 已决来源在真实实现后仅一致移除该 planned 关系，保 PM09 独立未交及其他边；当前不改 catalog。C02-F01 input/output 的 Markdown `\\|` 与 CSV 的 `|` 已核为转义差异，不当业务冲突。无新 Function ID、ownership points 或 owner 迁移。
+调用边范围与上表一致：保 C02-F01→C25-F10、N02-F03→N02-F19→N11-F09；C25-F10→C05-F05 换为 F04，追加真实 Node.Get/Task创建/反馈/旧Task查询与 C06-F03→C25-F10。N11-F09→N12-F01 按上述 SUP 已决来源在真实实现后仅一致移除该 planned 关系，保 PM09 独立未交及其他边；现在不预写完成，实际不存在的候选边不为凑表添加。C02-F01 input/output 的 Markdown `\\|` 与 CSV 的 `|` 已核为转义差异，不当业务冲突。无新 Function ID、ownership points 或 owner 迁移。
 
 ## 单一 W 完整交付和 PM 不同输入亲验安排
 
-下一段经 SUP 明确权限/依赖后，由本人 PM 委任 **一个完整 W** 交两模板、真实全链、必要材料和相关文档，不把 renderer、Node 接线、前端或 normal 拆成互等的研究任务。W 使用自己的新公开 `Juniper-2250-W` fixture/账号/secret，PM 使用独立 `Cedar-2250-PM`；完整值、URL/准确 unit/lines/公开显示 bytes/逐流结果/退出/次数/状态保全在各自首次运行前独立封存。PM 不读 W 的 author/oracle/seals/private DB-key/config/截图，W报告和代码/公开可运行入口用于判定可验，不替代 PM自己的 expected。
+由当前唯一PM委任 **一个完整W** 交两模板、真实全链和必要正常材料，不把renderer、Node接线、前端或normal拆成互等的研究任务。W只写上述36文件和自有本题local，通过安全交付说明与tools README回事实，17文档由PM整合。W使用自己的新公开 `Juniper-2250-W` fixture/账号/secret，PM使用独立 `Cedar-2250-PM`；完整值、URL/准确unit/lines/公开显示bytes/逐流结果/退出/次数/状态保全在各自首次运行前独立封存。PM的Cedar input/expected已于2026-11-15T09:06:09Z封存，run_count=0，具体值不交W；W的Juniper自行预封。PM不读W的author/oracle/seals/private DB-key/config/截图，W不得读PM对应私料；安全报告/代码/公开可运行入口用于判定可验，不替代PM自己的expected。
 
 最小完整正常安排：
-1. 各自新 normal build、fresh非空 DB/key、新 Controller PID/browser；真实生产 xnode/xnode-agent 在 SUP 指定 Node 与现 auth/trust/AgentConfig 正常启动。W/PM证据分根，不改旧根。提供准确 journal fixture unit 和真受信 HTTPS Basic-auth receiver；预先独立准备输入及完整公共显示、真实输出/退出、请求次数和独立状态预期。
+1. 各自新 normal build、fresh非空 DB/key、新 Controller PID/browser；真实生产 `/usr/local/bin/xnode`、`/usr/local/bin/xnode-agent` 在本题VM23与现auth/trust/标准AgentConfig正常启动。W/PM证据分根，不改旧根。提供准确journal fixture unit和真受信HTTPS Basic-auth receiver；预先独立准备输入及完整公共显示、真实输出/退出、请求次数和独立状态预期。
 2. 正常嵌入 SPA 选择模板/Node/参数，核完整公开最终 shell/stdin/影响且 DOM 不含 password；preview 与 Cancel 零 run/Task/SSH/fixture 请求。参数/Node/source 换代使确认失效，Confirm 只一次202/原 Task/真实 Node消费。
 3. journal 使用已知独立日志条数/内容；HTTPS 正确新参数实际200且故意含 transformed dummy正文仍不输出。错误认证实际401与 curl exit0分列；一个拒绝连接 case 真实 curl非0/000和固定安全stderr，不能用 fake退出。参数错误/missing key零执行。原 TaskLog/SQL=GET=SSE=DOM 对本题结果完整对应。
 4. 一个真实在途 held HTTPS 请求做有界断连/Controller退出，保实际收到结果或 unknown；另一个同 kind queued Task 用原 Dispatcher排队并在旧进程退出后不执行。收据记录 running/queued前态、Node实际请求次数/进程退出和新Controller分类，不造unknown。关浏览器不视作后台取消，未知不重试。
 5. 同 DB/key新Controller/PID与每次新browser从原Tasks回看terminal/unknown/原已提交日志，fixture次数保持。完整原非空独立 schema/rows/BLOB前后比较保护Draft/Binding/A-B/history/credentials/host trust/identity；只看本新增链必要保全，不扩旧业务操作矩阵。新Task公开投影/日志/新库实际持久结果核secret原值及其JSON/config/Base64变体不泄漏，不借扫描代替消费/输出证明。
 6. 首失败、expected、input、run根、失败输出、build/环境/SQL和清理原件保留；不修改expected凑绿、不自动第二修正run。停止本runController/browser/fixture/匹配Node子进程，逐项恢复获准fixture/CA变更并交writer收据。真实provider故障以原反证交PM，由PM作有限修正/复验决定；资源/业务/owner扩大交SUP。
 
-提供者/权限：代码/材料由下一完整W，终验由本人不同输入；normal Node writer 和资源范围由 SUP 下一有限区间另明确。本首段 VM23 custody仍 SUP、writer=null，VM22/NAS不动，没有正常运行或远端授权。材料能运行/exit0不是产品验收，W完成不是PM终验，PM终验不是SUP完整能力accept。
+提供者/权限：代码/材料及首份正常生产链结果由唯一完整W，VM23 writer由PM按末段fresh核后授实际W；PM保持单writer管理和必要交回核查。独立终验由本人不同输入在后续明确区间真正执行。本段止于首完整W结果高层checkpoint，不提前PM产品验收；W完成不是PM终验，PM终验不是SUP完整能力accept。
 
-## 本任恢复自查、checkpoint 和下一接续点
+## 首区间恢复自查与实际 checkpoint（历史保全）
+
+以下是前任首区间当时的来源、续任依据和已决交清记录。当前唯一actual、本任区间和实施/资源权限取本文件前段及末段，不把历史首段限制或旧actual冒当前状态；原证据和失败根保持原址。
 
 首个业务动作前已核创建者原 scope/end_condition/review_triggers，与用户本任区间一致；不重建 Role/request。原创建入口仍为上级 `sup4142-closeout/pm2250-request.json` 与 `pm2250-result.json`。本人实际 thread `01a1de27-ab6f-7321-935b-03e1d3678749`，直属实际 SUP `01a1dde8-f89b-7402-8eba-fb03b5975d61`；初始完整 inbox/outbox/instructions 为空，capi自有 UID/HOME/CODEX_HOME、assigned HEAD/branch、gpt-6.1-sol/max、approval never/full 已 fresh 核，版本收据见 preflight。
 
@@ -243,10 +255,18 @@ checkpoint 附本 Task、精确提交/Issue和安全短证据 `checkpoint.md`；
 
 **到界自查与已执行接续：** 首合同/唯一局部接口已全封，无在途产品执行/验证、子链或远端writer要本turn延续；原续任收益止于首checkpoint。下一 Node provider、完整W实现接线/材料与正常资源区间尚未开始，不会拆断当前执行链。完整冻结和已决来源已可直接交同Role fresh PM，不能仅因目标未完或能复述事实而扩段；本PM选择唯一同任务自动接续，已向稳定parent登记 `decision 4148`。原Role `PM13-2250`、#2250/1076、assigned/branch及完整目标均保留，不重建能力或自建第二PM。登记原result为本树 `.local/command-templates/interval-01-20261115/handoff-request-result.json`；证据为同根 `decision-closeout.md`，继任 actual/result 仍由parent创建并提供，不猜或重复创建。当前只完成已决三文档/Issue/回执和交清；下一供者是换绑后的稳定SUP，恢复动作是原创建权安排唯一PM及同能力下一有限区间/精确路径/资源/单写者。接续者按本Task公开冻结和安全短证据复用首结果，不继承旧author/oracle/DB-WAL-key-config/截图例外、不重复首probe；新亲验使用自己的新公开input/独立expected。普通进展不撤销该交接登记，未换绑前无产品/W/normal/远端动作。
 
-## 首段允许路径、单写者与保全
+## 当前允许路径、单写者及资源恢复
 
-新稳定 SUP 已确认本PM的 decision4148 同任务交接成立，将沿原Role创建唯一PM，沿最近实际 Sol/max、never/full、原assigned/branch/Issue/contract；不是第二能力或重派首冻结。唯一新对象名为 parent 指定目录中的 `pm2250-successor-request.json` / `pm2250-successor-result.json`，原 sup4142-closeout 初始创建文件不覆盖；确切创建结果/继任actual由parent提供，当前不猜或自建。旧PM只交清已在途N12收据/准确版本、完整queue与未交职责，安全包为本树 `.local/command-templates/interval-01-20261115/execution-handover.md`。新PM启动并理解后由有权者在唯一result记真实交回；旧PM自然completed且无在途/queue时无需额外release turn。下一有限区间/精确allowlist/资源writer由当前稳定SUP授唯一PM，首W完整实现接线与正常材料共同交回，最终独验/合并仍归PM。
+原唯一继任对象位于 `/work/xui/.local/supervisor-independent-capability-20261106/manual-resume-20261115/sup4145-closeout/pm2250-successor-request.json` / `pm2250-successor-result.json`，初始 `sup4142-closeout/pm2250-request.json` / `pm2250-result.json` 不覆盖。旧PM `01a1de27-ab6f-7321-935b-03e1d3678749` 安全交回包为原树 `.local/command-templates/interval-01-20261115/execution-handover.md`。fresh核其原生cwd已恢复assigned、最新turn `01a1de68-ca33-7743-904a-ff7cd4eae3ba` completed/error=null、完整queue为空且无在途/远端writer后，沿同一result finish-handoff，2026-11-15T09:10:58Z真实绑定现PM、前任archive complete。候选未代前任release或修其runtime；本任安全receipt在 assigned `.local/command-templates/interval-02-20261115/`。
 
-本首段仅本 Task、PM13 README本题 current/索引、REFERENCE_NOTES本题和 assigned `.local/command-templates/` 可写；仅本分支文档提交/push及#2250/#1076本题段可写。上述全部未来候选、shared current/catalog、产品/go.mod/go.sum仍只读；原accepted任务不改。不存在未授权业务删除。
+53个path以原Task上述三表和SUP `successor-paths-fresh.json` 冻结：W单一detached工作树独占31产品/测试+5材料及自有本题local；PM单写17文档和自有 `.local/command-templates`、#2250/#1076本题段，仅原一条产品集成分支。原Task/PM13 README/REFERENCE_NOTES由PM写，W只返回安全事实。共享current/catalog仅实际实现可证的本题单元，无go.mod/go.sum/迁移/共享SSH/原F11业务或未批准业务删除权；accepted YAML/#2232/#2235/#2041保持原已验边界，旧PM/W不重启。
 
-不创建W/Reviewer/helper，不产品PR/merge，不Controller/browser/normal/SSH/VM/NAS，不建替代工作区。所有旧树refs/cache/失败/normal根/private seals原址保全；不读旧PM/W author/oracle/DB-WAL-key-config/截图、不继承个人例外、不恢复quota。每条Git关闭gc.auto/maintenance.auto；无prune/clean/gc/删ref或目录。本题无远端writer转移；VM23 SUP custody、writer=null，VM22/NAS不动。
+VM23 `10.1.2.23` 的资源管理owner现为PM13-2250；fresh核canonical/身份/units/SSH、无冲突与原保管收据后，PM在本题resource receipt登记实际W thread与远端阶段，才转唯一writer。W/PM不并发远端写，W交付必须逐项恢复并给实际writer交回，不能从delivered推断资源已返还。VM22/NAS/已到期服务器不动。
+
+只用独立 `/opt/xui-pm13-2250-normal/` 下新根：W `/opt/xui-pm13-2250-normal/w-normal-01-juniper`，后续PM独验 `/opt/xui-pm13-2250-normal/pm-normal-01-cedar`，使用前核根不存在。Controller/browser在各自本机新根运行，W local Controller端口33551、VM23 HTTPS fixture端口32551/拒绝连接端口32550；PM相应33552/32552/32553。使用前fresh核端口空闲，实际冲突留证交PM，不盲覆盖或改变已有seal。
+
+journal仅准确新fixture unit `xui-pm13-2250-w-journal.service` / `xui-pm13-2250-pm-journal.service`；CA仅 `/usr/local/share/ca-certificates/xui-pm13-2250-w.crt` / `xui-pm13-2250-pm.crt` 及官方trust工具关联更新。HTTPS用正常受信TLS，禁止-k；fixture、CA、units原有同名对象先核，存在即明确owner/差异，不能覆盖。
+
+原canonical以 `/work/xui/.local/supervisor-independent-capability-20261106/sup4116-review/vm23-return-fresh.json` 的9组21对象为保管依据，实际使用前fresh核而非盲套旧安装脚本。允许本题必要可逆暂切标准CLI/Agent、`/etc/xui`、`/var/lib/xui`、原 `xray.service`/`xnode-agent.service` 两unit及启用链接、`/run/xui`端点，使fresh独立DB/key/Node身份正常启动；变更前在本题独立根完整保原对象和metadata/identity/units/PID/boot、恢复方法，原数据只作恢复保管而非oracle。既有Core binary只读复用，SSH可达/认证/host keys保持，不改用户SSH key、不重装机器。结束恢复每个原对象/身份、原enable/inactive状态并逐项验证，保留新对象/构建/fixture/失败于独立根，交具体恢复receipt。
+
+认证只沿capi当前已有受限资源入口使用，不复制认证进Git/GitHub/报告，不继承旧Role私料例外。所有旧树refs/cache/成功失败/normal根/private seals原址保全，不读旧author/oracle/DB-WAL-key-config/截图、不恢复quota。每条Git关闭gc.auto/maintenance.auto；无prune/clean/gc/删ref或目录。首失败/input/expected/源码/结果/run根保留，不改变sealed expected、不自动第二修正run；普通技术按真实源/Reference自主择优，重要反证/资源业务owner扩大沿直属SUP作有限决定。

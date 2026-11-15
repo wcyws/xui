@@ -19,9 +19,11 @@
 
 唯一 integrating `PM13-2250` 直属稳定 `SUPERVISOR`，继续负责正常 System 明确模板/参数/Node→公开最终命令与影响确认→单次 Task→真实 Node 输出/退出或 unknown→同 DB/key 重开不重放的完整产品能力。 [完整首合同](workers/command-templates.md) 采用 `journal-unit` 和 `https-basic-status` 两项固定模板，明确全部参数、secret仅私有stdin、三API和原Task/CLI/UDS接线；#2235/#2041按已验版本复用。
 
-首接口已用本人事前独立封存的新公开literal完成唯一一次真实 renderer→stdin→本地shell/curl消费，13检查true、一次请求、200/exit0；原TaskLog当前拒绝新source、system.command provider仍缺。稳定SUP已高层核checkpoint4145，并批准原中心Task/TaskLog持久闭环，N11-F09→N12-F01 planned edge不作本题前置，PM09能力保独立未交。 [实际来源/取舍](REFERENCE_NOTES.md#2250-参数化受控命令模板的实际来源与取舍) · [首证据与边界](workers/command-templates.md#首次实际接口结果和来源)。未产品实施、未Worker、未normal/终验，不把局部PASS当delivered。
+前任首接口用事前独立封存的新公开literal完成唯一一次真实 renderer→stdin→本地shell/curl消费，13检查true、一次请求、200/exit0；原TaskLog拒绝新source、system.command provider仍缺。稳定SUP已高层核checkpoint4145，并批准原中心Task/TaskLog持久闭环，N11-F09→N12-F01 planned edge不作本题前置，PM09能力保独立未交。 [实际来源/取舍](REFERENCE_NOTES.md#2250-参数化受控命令模板的实际来源与取舍) · [首证据与边界](workers/command-templates.md#首次实际接口结果和来源)。首证据和失败保原址，不重跑、不把局部PASS当delivered。
 
-assigned `/work/xui/.worktrees/pm13-command-templates-2250`，唯一分支 `codex/pm13-command-templates-2250`，产品基线 `da4532e7`、首授权 `60114a64`；本题仅三PM文档/自有local写入。首区间到界，稳定SUP选择唯一同Role继任，本PM已登记原任务自动接续decision4148；完整冻结/已决来源与依据在Task。换绑后的稳定parent按原创建权安排唯一PM并明确同能力下一有限区间/精确路径/资源，当前无新实施/W/normal/远端授权。 [#2250](https://github.com/wcyws/xui/issues/2250) · [#1076](https://github.com/wcyws/xui/issues/1076)
+assigned `/work/xui/.worktrees/pm13-command-templates-2250`，唯一分支 `codex/pm13-command-templates-2250`，产品基线 `da4532e7`、首授权 `60114a64`。decision4148已落实唯一同Role换绑：现PM actual `01a1de66-478e-7740-94b5-91c12383f3d0`（Sol/max、never/full、capi），直属稳定SUP actual `01a1de5c-1d43-7912-9497-4121fc7d3985`；前任最新turn completed、完整queue空、archive complete。原唯一request/result直接复用。
+
+当前 [第二有限区间](workers/command-templates.md#当前第二有限区间唯一继任与完整-w) 已获SUP精确53路径授权：唯一完整W单写31代码/5材料，PM单写17文档；管理到两模板/三API/System/原Task/SSH/标准CLI/UDS/Agent实现接线与正常可运行材料首完整结果并向SUP高层checkpoint，或重要反证。标准CLI亲核纠正为 `/usr/local/bin/xnode system command --json`。VM23由PM管理、fresh核后授实际W唯一writer，独立新根/units/CA/canonical恢复取完整Task；VM22/NAS保持原边界。Cedar input/expected已独立预封、run_count=0。下一动作是创建唯一完整W，完整独验/合并由后续明确PM区间完成。 [#2250](https://github.com/wcyws/xui/issues/2250) · [#1076](https://github.com/wcyws/xui/issues/1076)
 
 ## System 自存快捷命令 #2235
 
