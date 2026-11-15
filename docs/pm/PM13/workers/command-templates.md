@@ -40,6 +40,16 @@ W初始配置按DELIVERY默认 `gpt-6.1-sol/high`、never/full：完整业务/No
 
 **续任依据与失效点：** 本PM刚完成完整合同/源/标准CLI及Cedar预封，首VM观察已被SUP直接转为W可执行的恢复边界，可把资源判断接入一个完整W而不重建Task；原合同/路径/N12和已证未证明确，无实现/验收失败循环，探针遗漏已离线区分、未越前提执行，上下文可靠。本依据仅至上述首完整W结果或下一反证；新owner冲突、恢复方案超出原9组/fixture范围、证明明显增长或理解漂移/承压提前按DELIVERY交直属链，不等实际出错，不按时长/压缩次数自动换任。普通ack/取版不是再审批点。
 
+### SSH账号展示反证与接续（4157）
+
+2026-11-15T10:13:30Z唯一W向PM交decision4157，第三有限区间的“下一重要反证”已到界。PM在原assigned亲读 `credentials/view.go`、reader.go、list.go完整单元和现测试：CredentialView明确只有id/name/type/updated_at，username留在私有SSHCredential；Get/List均走MaskCredential，测试排除username字段及值。NodeSummary也只有credentialId，无法提供首合同要求的实际SSH账号；本题preview又精确8字段。不能猜root、把credentialId冒账号或把内部username藏入effect绕公开边界。
+
+PM建议保留实际账号展示，在本题preview明确新增独立ssh_username字段、读当前Node对应同库CredentialGetter/C01-F58的Username，并正式明确专用公开披露/9字段及必要调用边；不解密secret、不调用SSH或改原CredentialView/CRUD。此建议尚未授权或实施；若保持8字段，则须由SUP明确将最终确认改为“SSH凭据引用”，不冒满足原账号要求。SUP在此处理turn决定准确合同及下一有限区间或唯一接续，PM不自行扩段。
+
+当前W仍原Role/assigned/detached，normal=0、VM mutation=0，尚无Juniper normal seal；只收齐已在途核心focused自检/commit与安全交回，受影响前端确认/normal不新增。PM已实际下发 `pm2250-w2251-account-counterproof-closeout`；完整材料、六步正常及两步恢复未交，Cedar sealed run0和全部旧新原件保持，VM23唯一writer登记仍在W且窗口未开始，PM不并发远端写。
+
+到界三依据：刚核的公开投影与同库只读seam直接决定此W未完System确认，同一PM可将准确账号决定接入刚建立的唯一W和4153资源边界；当前仅单项新反证、零normal/远端写和无验收失败循环，53path/N12/actual/已证未证可靠，未混旧私料；本次只核事实、发布并交直属SUP处理。建议下一有限段为按SUP已决账号载体整合并实际下发同W续任，管理到首完整实现/接线/材料与实际首结果/限制/恢复或下一反证，随后再由SUP落实接续；若新增跨owner合同/路径、证明明显增长、owner冲突或上下文可靠性失效，优先同Role交接。PM独立终验/Worker验收/返修/合并仍在后续明确区间。安全依据在本任 `account-decision-checkpoint.md` / `account-source-check.json`。
+
 ## VM23反证4153与已决接续（2026-11-15）
 
 现PM于09:26:23Z完成唯一只读VM23 fresh核，使用用户当前受限资源profile和其known_hosts，SSH认证/已知host key验证成功，未复制认证。machine_id相同，但boot已变；原xnode-agent/xray两canonical unit现均enabled/active（PID332/378），对应真实标准binary及 `/run/xui/agent.sock`，与保管收据的enabled/inactive不同。当前发现的是这两个原canonical服务进程，不据此冒称另一正式Role writer。新W/PM run根、两个journal unit及CA均不存在，33551/33552和32550–32553所需端口空闲。

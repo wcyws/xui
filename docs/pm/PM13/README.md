@@ -29,6 +29,8 @@ assigned `/work/xui/.worktrees/pm13-command-templates-2250`，唯一分支 `code
 
 唯一完整 [W #2251](https://github.com/wcyws/xui/issues/2251) 已实际启动：`W13-command-templates-2251` / actual `01a1deab-4e3f-7a20-9546-168388558b4e`，assigned `/work/xui/.worktrees/w13-command-templates-2251`、detached基线4e82a223、Sol/high/never-full/capi，fresh native首turn inProgress、完整空queue。PM已给该actual单writer，先代码/材料后normal窗口，尚未normal/首完整结果；启动/消息accepted不冒Worker理解或产品accept。原Task/17文档仍PM单写。 [#2250](https://github.com/wcyws/xui/issues/2250) · [#1076](https://github.com/wcyws/xui/issues/1076)
 
+当前 [账号反证4157](workers/command-templates.md#ssh账号展示反证与接续4157) 已触发第三段到界：W报告及PM亲核确认现公开CredentialView/NodeSummary不含实际SSH username，与首合同账号展示及精确8字段preview冲突。PM保留原要求，建议SUP明确本题独立ssh_username载体/只读来源；不猜root、不冒credentialId或隐藏effect披露。W只收齐在途核心focused自检/commit，normal/VM mutation仍零；实际账号裁决及下一有限区间由直属SUP该turn落实，不用普通ack或原目标未完扩段。
+
 ## System 自存快捷命令 #2235
 
 唯一 integrating PM 为 `PM13-2235`，直属 `SUPERVISOR`。用中心持久命令库保存常用文本，重开后可明确复制到原 System 编辑框，再按原 Node、命令与影响确认执行一次。快捷库管理与载入是中心操作。C25-F10 参数化受控模板仍未交。 [#2235](https://github.com/wcyws/xui/issues/2235) · [PM13 tracking #1076](https://github.com/wcyws/xui/issues/1076)
