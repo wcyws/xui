@@ -16,7 +16,7 @@ assigned `/work/xui/.worktrees/pm13-command-templates-2250`，唯一分支 `code
 
 **提前反思：** 范围/权限/资源扩大、完整合同或 ownership 冲突、重要反证、证明材料明显增长、理解漂移/上下文承压。按 DELIVERY 三项依据反思；当前段无冲突的独立工作继续，不能用旧验收或父任务未完无限延长本任。
 
-## 当前第二有限区间：唯一继任与完整 W
+## 第二有限区间：唯一继任与4153反证（已到界）
 
 授权来源为稳定 SUP 的 `/work/xui/.local/supervisor-independent-capability-20261106/manual-resume-20261115/sup4145-closeout/pm2250-next-interval.md`、`pm2250-succession-control.md` 和原唯一 `pm2250-successor-request.json` / `pm2250-successor-result.json`。2026-11-15 已真实 finish-handoff；原 decision4148 成立并完成同 Role 换绑，未重建能力。首冻结和 N12 已决直接复用，不重跑首接口。
 
@@ -26,15 +26,27 @@ assigned `/work/xui/.worktrees/pm13-command-templates-2250`，唯一分支 `code
 
 **提前反思：** 业务/权限/资源扩大，重要反证，验证材料显著增长，owner或单写者冲突，理解漂移与上下文承压，按 [DELIVERY](../../../core/DELIVERY.md#role-的防漂移与交接) 三依据沿直属SUP处理。连续性收益是已核完整首合同、真实标准CLI/Run(stdin)/原Task/同Agent接线和独立Cedar预封，可直接管理一个完整W；上下文可靠性来自本任区间/actual/权限/读源和旧终态完整空queue均fresh取得，已证未证和单写者明确，尚无在途产品或远端writer；失效点为上述首完整结果checkpoint或提前反证，不以完整目标未完无限扩段。上下文恢复按 [恢复自查](../../../core/DELIVERY.md#上下文恢复自查) 重新核依据。
 
-## 当前资源反证与到界接续点（2026-11-15）
+## 当前第三有限区间：完整W与当前状态保管
+
+稳定SUP于2026-11-15T09:37:22Z实际下发 `sup4153-current-vm23-and-full-w`，正文SHA256 `ebcf67331e4b06c3b506327ea484a3c1198709f368ceea76d37d46f40333b3d2`，完整取得收据在本任 `.local/command-templates/interval-02-20261115/sup4153-acquisition.json`。同PM/2250/assigned/branch/53路径保持，沿Sol/max、never/full，4153原反证和首probe原样保留。
+
+**范围：** 将4153当前一致保全/恢复决定原位整合原Task及PM13 README/Reference并push/回执，实际分配创建唯一完整W。W在原31代码+5材料/自有local完成全部模板/API/System/原Task/SSH/标准CLI/UDS/Agent接线及正常可运行材料；先代码/材料准备，normal前由实际唯一W按下列fresh→正常停服→一致保全→可逆暂切→完整normal→恢复执行，PM不先停原服务等代码或另派准备专项。
+
+W初始配置按DELIVERY默认 `gpt-6.1-sol/high`、never/full：完整业务/Node接口及精确边界已核清，剩余是有界实现与材料，采用默认；正式actual/assigned/detached基线/配置以PM唯一创建result及fresh native回执登记，不预填创建事实。
+
+**结束条件：** W首份完整实现、真实接线、正常可运行材料及实际首结果/限制交PM；PM核完整目标、真实入口/材料/执行/恢复/单写者后向稳定SUP高层checkpoint，或先出现下一项重要反证/真实外部依赖。SUP在该处理turn落实后续有限区间或唯一同任务接续。PM产品不同输入独立终验、Worker验收/返修及产品合并仍归后续明确PM区间，当前不accept PM或用W完成冒产品验收。
+
+**续任依据与失效点：** 本PM刚完成完整合同/源/标准CLI及Cedar预封，首VM观察已被SUP直接转为W可执行的恢复边界，可把资源判断接入一个完整W而不重建Task；原合同/路径/N12和已证未证明确，无实现/验收失败循环，探针遗漏已离线区分、未越前提执行，上下文可靠。本依据仅至上述首完整W结果或下一反证；新owner冲突、恢复方案超出原9组/fixture范围、证明明显增长或理解漂移/承压提前按DELIVERY交直属链，不等实际出错，不按时长/压缩次数自动换任。普通ack/取版不是再审批点。
+
+## VM23反证4153与已决接续（2026-11-15）
 
 现PM于09:26:23Z完成唯一只读VM23 fresh核，使用用户当前受限资源profile和其known_hosts，SSH认证/已知host key验证成功，未复制认证。machine_id相同，但boot已变；原xnode-agent/xray两canonical unit现均enabled/active（PID332/378），对应真实标准binary及 `/run/xui/agent.sock`，与保管收据的enabled/inactive不同。当前发现的是这两个原canonical服务进程，不据此冒称另一正式Role writer。新W/PM run根、两个journal unit及CA均不存在，33551/33552和32550–32553所需端口空闲。
 
 首preflight直接比较canonical字典时遗漏了mtime/inode/dev/bytes，原false收据完整保留；已仅在本机对已有观察按共同字段离线归因，没有第二normal或远端修正run。原21对象中20个已观察的kind/mode/uid/gid/link/content hash一致，CLI/Agent/Core/config/unit内容hash保持；真实变化集中在 `/var/lib/xui/state.db` content hash及新增state.db-wal/state.db-shm，当前9组23对象。完整物理metadata一致性尚未观察，不能把该归因冒bit-exact归还。SSH仍active/enabled，仅PID随boot变；整个资源profile摘要变更不证明认证secret变更。
 
-这项真实反证触及本任提前结束条件：原21对象/旧boot/结束inactive的恢复前提与当前活动store不同。W尚未创建，PM/W normal均未执行，远端mutation=0、Role writer=null；不回滚当前Node DB到旧receipt、不直接停止或覆盖当前canonical。安全原preflight、离线归因及源在本任 `.local/command-templates/interval-02-20261115/vm23-preflight.json`、`vm23-normalized-drift.json`、`vm23-preflight.py`，原收据/失败/所有旧根保持。
+这项真实反证触及第二区间提前结束条件：原21对象/旧boot/结束inactive的恢复前提与当前活动store不同。当时W尚未创建，PM/W normal均未执行，远端mutation=0、Role writer=null；不回滚当前Node DB到旧receipt、不直接停止或覆盖当前canonical。writer=null只指无本题Role执行测试变更，原Agent仍是运行DB的写进程。安全原preflight、离线归因及源在本任 `.local/command-templates/interval-02-20261115/vm23-preflight.json`、`vm23-normalized-drift.json`、`vm23-preflight.py`，原收据/失败/所有旧根保持。
 
-下一提供者为直属稳定SUP：在本反证处理turn核当前原canonical/runtime owner，明确当前boot/store变更前的一致保全与精确恢复目标（当前active或原inactive、WAL/SHM边界），再落实有据下一有限PM区间或唯一同任务接续。建议沿同PM/原2250和完整53路径继续一个完整W到首实现接线/正常可运行材料结果及高层checkpoint，保持产品独验/合并后续明确；不能以等档、局部接口或发指令结束。
+直属稳定SUP已在4153处理turn独立按安全观察复算：原21共同字段20对象一致、只有DB与新WAL/SHM差异，未accepted/paused的实际产品owner仅本SUP与该PM，没有并行产品owner；两PID是原canonical运行进程，不从boot推断谁重启。已明确采用当前一致停服保存点及恢复enabled/active，旧inactive/旧boot/21数量/旧DB bytes不作恢复目标，完整边界取末段。第三区间已授同一PM继续唯一完整W，不再等待准备审批。
 
 到界三依据：连续性收益是刚取得的真实VM差异、已核完整Task/标准CLI和已预封Cedar可直接交成一份精确资源决定；可靠性是只读当前源与旧metadata分开、探针自身字段缺口已明确、真实DB/boot/unit差异和未观察项未混淆，单PM无W/远端写；失效点是当前反证checkpoint，下一资源恢复或W创建须取得该处理turn明确区间，不把普通回执或原目标未完当自动续任。若接续材料/判断超出当前可靠边界，优先沿原Role交接。
 
@@ -273,12 +285,19 @@ checkpoint 附本 Task、精确提交/Issue和安全短证据 `checkpoint.md`；
 
 53个path以原Task上述三表和SUP `successor-paths-fresh.json` 冻结：W单一detached工作树独占31产品/测试+5材料及自有本题local；PM单写17文档和自有 `.local/command-templates`、#2250/#1076本题段，仅原一条产品集成分支。原Task/PM13 README/REFERENCE_NOTES由PM写，W只返回安全事实。共享current/catalog仅实际实现可证的本题单元，无go.mod/go.sum/迁移/共享SSH/原F11业务或未批准业务删除权；accepted YAML/#2232/#2235/#2041保持原已验边界，旧PM/W不重启。
 
-VM23 `10.1.2.23` 的资源管理owner现为PM13-2250；fresh核canonical/身份/units/SSH、无冲突与原保管收据后，PM在本题resource receipt登记实际W thread与远端阶段，才转唯一writer。W/PM不并发远端写，W交付必须逐项恢复并给实际writer交回，不能从delivered推断资源已返还。VM22/NAS/已到期服务器不动。
+VM23 `10.1.2.23` 的资源管理owner现为PM13-2250；SUP已核当前原canonical进程及无并行产品owner，PM在本题resource receipt登记实际W thread和远端窗口，才转唯一Role writer。W先代码/材料准备，normal前由其fresh核并实施下述全过程；PM不先停服占住资源，不另派准备专项，不以普通回执加审批。W/PM不并发远端写，W交付必须给两步实际恢复及writer交回，不能从delivered推断已返还。VM22/NAS/已到期服务器不动。
 
 只用独立 `/opt/xui-pm13-2250-normal/` 下新根：W `/opt/xui-pm13-2250-normal/w-normal-01-juniper`，后续PM独验 `/opt/xui-pm13-2250-normal/pm-normal-01-cedar`，使用前核根不存在。Controller/browser在各自本机新根运行，W local Controller端口33551、VM23 HTTPS fixture端口32551/拒绝连接端口32550；PM相应33552/32552/32553。使用前fresh核端口空闲，实际冲突留证交PM，不盲覆盖或改变已有seal。
 
 journal仅准确新fixture unit `xui-pm13-2250-w-journal.service` / `xui-pm13-2250-pm-journal.service`；CA仅 `/usr/local/share/ca-certificates/xui-pm13-2250-w.crt` / `xui-pm13-2250-pm.crt` 及官方trust工具关联更新。HTTPS用正常受信TLS，禁止-k；fixture、CA、units原有同名对象先核，存在即明确owner/差异，不能覆盖。
 
-原canonical以 `/work/xui/.local/supervisor-independent-capability-20261106/sup4116-review/vm23-return-fresh.json` 的9组21对象为保管依据，实际使用前fresh核而非盲套旧安装脚本。允许本题必要可逆暂切标准CLI/Agent、`/etc/xui`、`/var/lib/xui`、原 `xray.service`/`xnode-agent.service` 两unit及启用链接、`/run/xui`端点，使fresh独立DB/key/Node身份正常启动；变更前在本题独立根完整保原对象和metadata/identity/units/PID/boot、恢复方法，原数据只作恢复保管而非oracle。既有Core binary只读复用，SSH可达/认证/host keys保持，不改用户SSH key、不重装机器。结束恢复每个原对象/身份、原enable/inactive状态并逐项验证，保留新对象/构建/fixture/失败于独立根，交具体恢复receipt。
+保管路径范围仍取 `/work/xui/.local/supervisor-independent-capability-20261106/sup4116-review/vm23-return-fresh.json` 原已授9组：标准CLI/Agent、`/etc/xui`、`/var/lib/xui`、`/opt/xui/cores/xray`、原 `xray.service`/`xnode-agent.service` 两unit及其启用链接，另有必要 `/run/xui`端点及上述新根/2journal/2CA。11月8日21对象/旧boot/旧DB hash/旧inactive只是历史收据，当前恢复目标由4153纠正。原Core binary只读复用，SSH可达/认证/host keys保持，不改用户SSH key、不重装机器；原数据仅保管/恢复，不作W/PM oracle，不公开原credentials/config内容。
+
+当前一致保全与恢复完整结果边界：
+1. 实际唯一W进入normal窗口前fresh确认同机器、当前boot、原标准binary/config/unit身份、两服务启用/活动状态、SSH、新根/端口；记录真实前态，当前两原服务为enabled/active，结束恢复原当前安装与enabled/active。PID可为恢复后新PID，不恢复旧PID/boot。出现新owner/原安装身份冲突或窗口内boot改变，保现状交PM/SUP，不盲重放。
+2. 允许按标准systemd正常停止原Agent及Core，保持enabled和SSH；确认原进程与DB写入已退出，取得一致停服保存点，再完整保存当时canonical及 `/var/lib/xui` DB文件集合/成员/identity/metadata/hash后可逆暂切。用同文件系统保留/回置等现工具最短方法避免改原内容/metadata，不另造保管平台；live DB逐文件hash/copy不能叫一致备份。
+3. 正常关库可能自行checkpoint或移除sidecar；停服后集合为本次原数据一致保存点，仍有DB/WAL/SHM则一起保全。不手工删除sidecar/清表/归零历史/凑21，不恢复11月8日旧DB或用旧hash覆盖当前累计状态。本题使用fresh独立Node/DB及Juniper/Cedar新根，不从原DB/config派生产品oracle。
+4. 完整normal按上述六步真实链执行，所有首失败/input/expected/源码/结果保持。停止本题实际Controller/browser/fixture/Node匹配进程，fixture/CA在原范围恢复，原保护对象及本题新对象/成功失败留指定根；恢复失败保现状与原保护对象，交确切剩余owner/动作，不自动复跑。
+5. 归还分两项事实：原Agent/Core仍停止时，回置本次原canonical与完整DB集合，逐项比第2步静止保存点的原identity/config/启用链接/内容及已记录metadata；通过后正常启动原两服务，核标准原binary/config/Node身份、enabled/active、新PID、Agent UDS和SSH可达。原Agent合法运行可再改DB/WAL/SHM，不要求active期间DB bytes静止，不因此回滚停服副本；收据分别证明静止数据回置与运行状态恢复，不冒本题Core业务功能验收。
 
 认证只沿capi当前已有受限资源入口使用，不复制认证进Git/GitHub/报告，不继承旧Role私料例外。所有旧树refs/cache/成功失败/normal根/private seals原址保全，不读旧author/oracle/DB-WAL-key-config/截图、不恢复quota。每条Git关闭gc.auto/maintenance.auto；无prune/clean/gc/删ref或目录。首失败/input/expected/源码/结果/run根保留，不改变sealed expected、不自动第二修正run；普通技术按真实源/Reference自主择优，重要反证/资源业务owner扩大沿直属SUP作有限决定。

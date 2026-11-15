@@ -23,9 +23,9 @@
 
 assigned `/work/xui/.worktrees/pm13-command-templates-2250`，唯一分支 `codex/pm13-command-templates-2250`，产品基线 `da4532e7`、首授权 `60114a64`。decision4148已落实唯一同Role换绑：现PM actual `01a1de66-478e-7740-94b5-91c12383f3d0`（Sol/max、never/full、capi），直属稳定SUP actual `01a1de5c-1d43-7912-9497-4121fc7d3985`；前任最新turn completed、完整queue空、archive complete。原唯一request/result直接复用。
 
-当前 [第二有限区间](workers/command-templates.md#当前第二有限区间唯一继任与完整-w) 已获SUP精确53路径授权：唯一完整W单写31代码/5材料，PM单写17文档；管理到两模板/三API/System/原Task/SSH/标准CLI/UDS/Agent实现接线与正常可运行材料首完整结果并向SUP高层checkpoint，或重要反证。标准CLI亲核纠正为 `/usr/local/bin/xnode system command --json`。VM23由PM管理、fresh核后授实际W唯一writer，独立新根/units/CA/canonical恢复取完整Task；VM22/NAS保持原边界。Cedar input/expected已独立预封、run_count=0。
+当前 [第三有限区间](workers/command-templates.md#当前第三有限区间完整w与当前状态保管) 已由实际指令 `sup4153-current-vm23-and-full-w` 授同PM有界续任：原53路径不变，唯一完整W单写31代码/5材料，PM单写17文档；管理到两模板/三API/System/原Task/SSH/标准CLI/UDS/Agent实现接线与正常可运行材料首完整结果并向SUP高层checkpoint，或下一重要反证/真实依赖。标准CLI亲核纠正为 `/usr/local/bin/xnode system command --json`。W先代码/材料，normal前自行fresh→正常停原Agent/Core→一致保存→暂切→完整normal→两步归还；PM不先停服务等代码。VM23由PM管理授实际W唯一writer，精确新根/units/CA/current canonical边界取完整Task；VM22/NAS保持原边界。Cedar input/expected已独立预封、run_count=0。
 
-09:26Z只读fresh已出现 [当前资源反证](workers/command-templates.md#当前资源反证与到界接续点2026-11-15)：同VM新boot、原Agent/Core两unit enabled/active，state.db hash变化及新WAL/SHM，原保管的21/inactive恢复前提已漂移；已观察其他20对象共同字段/内容hash一致，探针遗漏物理metadata和whole-profile摘要差异如实区分。W尚未创建、PM/W normal未跑、远端零写、Role writer=null；向直属SUP交具体反证及当前保全/恢复目标决定，再在该处理turn落实下一有据有限区间或唯一同任务接续。完整独验/合并仍由后续明确PM区间完成。 [#2250](https://github.com/wcyws/xui/issues/2250) · [#1076](https://github.com/wcyws/xui/issues/1076)
+09:26Z只读fresh的 [4153反证与已决](workers/command-templates.md#vm23反证4153与已决接续2026-11-15) 原样保留：同VM新boot、原两服务enabled/active，DB/WAL/SHM变化，其他20对象已观察共同字段/内容hash一致，metadata遗漏及profile摘要差异不冒完整一致/secret变化。SUP独立复算后已纠正恢复前提：原21/旧boot/旧DB/旧inactive不作目标，采用W正常停服后的当前一致保存点；先静止原数据/canonical逐项回置，再恢复两原服务enabled/active、实际新PID/UDS/SSH。Role writer=null不代表原Agent DB静止。W尚未创建、PM/W normal未跑、远端零写，下一动作是实际创建唯一完整W；完整独验/合并仍由后续明确PM区间完成。 [#2250](https://github.com/wcyws/xui/issues/2250) · [#1076](https://github.com/wcyws/xui/issues/1076)
 
 ## System 自存快捷命令 #2235
 
