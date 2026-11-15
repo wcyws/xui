@@ -8,6 +8,18 @@
 
 assigned `/work/xui/.worktrees/pm13-command-templates-2250`，唯一分支 `codex/pm13-command-templates-2250`，产品基线 `da4532e722b2c494681972da6e52f35eed3fd9e4`。首完整冻结为 `4381c444`，仅回执 `7a453c91`、已决来源/交清增量 `e960efa4`、前任最后版本 `5f19ebfb` 均保留。现唯一 PM actual 为 `01a1de66-478e-7740-94b5-91c12383f3d0`，沿前任最近实际 `gpt-6.1-sol/max`、never/full，使用 capi 自有 HOME/CODEX_HOME；同任务换绑事实和原唯一 request/result 见本文件末段。无 helper/Reviewer。
 
+## 当前第五有限区间：首normal1只安全归还
+
+原第四段及SUP对应区间已因W4198/PM4200重要反证到界。稳定SUP已实际下发 `sup4200-original-normal1-safe-return-only`（正文SHA256 `5042c7c19cfca9aa611e5b0cefbc81fb26b7b6a11bbbdad774bfd9023ce873e0`），同PM/原2250/assigned/branch、唯一W2251 actual `01a1df26-e837-73a1-ba67-5bc474424873`、Sol/max及Sol/high/never-full不变。当前只安全归还，不自动第二normal或PM产品独验/验收/merge。
+
+**已发生与未证：** W报告首真实normal1 fresh后正常stop原Agent/Core，stationary/moved已写，canonical-save tar exit2，未到暂切/install/Controller/202 Task（accepted0）；finally restore失败，完整两步adapter收据未交/正式writer未returned。PM已读原first-failure/restore-failure、fa148cffa2c5e84d7a4136d3d811e0827d8fb1b9两材料diff及protect/restore完整单元，两个本地failure只给remote status1，不猜实际失败字段。W4199后报只读readback已退出SSH、tar缺/run/xui/moved空、remote静止receipt和当前enabled-active存在；这是后续报告，须读原安全包核准，不能沿初报声称当前原服务仍inactive，也不能由本地返回缺失外推远端静止收据不存在。完整prepare/同executable launch细节待安全包，不以diff替代实际证明。原前置pycache guard阻断normal0和这次真实normal1分开保留。
+
+**范围：** PM核原W已开始的最短只读安全事实，查准本次原error、已执行动作、moved、原件位置/完整性、静止保存点/DB实际成员与当前metadata差异和实际writer/进程。资料及现场足以证明下一动作安全且仍在4153原9组/root/必要端点归还范围内，直接向原唯一W下发一次有界的只归还接续，不再等普通SUP批准/ack。没有证明move就不从partial tar回灌/覆盖canonical；partial tar不冒一致备份，源码顺序不冒现场未动。对实际必要变更做有据最短回置；若已有当次完整静止比较或运行恢复真实完成，核原收据直接复用，不再重复停启原服务凑runner。
+
+**归还合同：** 原服务停止时，核当次完整canonical/DB集合及身份/metadata/content，仅恢复应恢复的实际不等字段；随后核原标准binary/config/Node身份、两服务enabled-active、新PID、UDS与SSH。静止回置和运行恢复分别给证据；active后原Agent合法DB/WAL/SHM变化不回滚到旧副本。禁止新开SQLite来补物理比较、手删sidecar/清历史/改expected/放宽字段/旧21对象或boot或DB目标，不再次安装/执行产品normal/fixture业务。原全部failure/tar/log/normal-started、canonical保护对象、成功失败/旧新roots/私料/seals及refs/cache原址保全，PM不成为第二远端writer。
+
+**本任依据及结束条件：** 连续性收益仅为当前同W刚完成本次停服/失败finally和只读交清、PM刚核绑定/写权/完整源，可按同一现场责任链形成一次准确归还；可靠性来自3733/d737完整原合同、4200真实授权与实际normal1/accepted0/通用error和未知字段分开，没有冒已归还或第二normal。本PM段止于原始error/实际已变对象/一次必要归还动作与结果、静止与enabled-active两项证据、限制/唯一writer交清的高层checkpoint，或先无法在原约束内归还的重要反证/真实依赖，由SUP在该处理turn落实下一有限段或唯一同任务接续。owner/路径/机器/身份/数据/必要保存点冲突、需放宽保全、一次归还新重要失败、证明显著增长或理解/上下文可靠性下降提前交回，无充分依据优先同Role交接。PM须向同W明确相应只安全归还的有限段并核三依据，确需交接先交清现场控制，候选创建不释放writer。
+
 ## 首有限区间（已结束）
 
 **范围：** 完整冻结本能力的用户行为、输入输出、直接依赖、实现/文档逐文件候选路径与最小正常证明；先实际调用最不确定的参数渲染/消费接口，核真实运行条件。首段仅做合同与接口核查，不是产品实施授权。
@@ -51,6 +63,8 @@ W初始配置按DELIVERY默认 `gpt-6.1-sol/high`、never/full：完整业务/No
 到界三依据：刚核的公开投影与同库只读seam直接决定此W未完System确认，同一PM可将准确账号决定接入刚建立的唯一W和4153资源边界；当前仅单项新反证、零normal/远端写和无验收失败循环，53path/N12/actual/已证未证可靠，未混旧私料；本次只核事实、发布并交直属SUP处理。SUP已实际授下述第四有限段，管理到首完整实现/接线/材料与实际首结果/限制/恢复或下一反证，随后再由SUP落实接续；若新增跨owner合同/路径、证明明显增长、owner冲突或上下文可靠性失效，优先同Role交接。PM独立终验/Worker验收/返修/合并仍在后续明确区间。安全依据在本任 `account-decision-checkpoint.md` / `account-source-check.json`。
 
 ## 当前第四有限区间：准确账号与完整W接续
+
+> 本段已因4198/4200重要反证到界；当前只安全归还的第五段见本文件前部，以下保留第四段合同及当时依据。
 
 稳定SUP实际指令 `sup4160-account-projection-full-w` 于2026-11-15T10:22:08.276+00:00下发，正文SHA256 `7388b05ac58222420912b66d453f5ba386ce61f6d2e4abd58574f4cce1bdb207`，完整取得收据在本任 `sup4160-acquisition.json`。第三段因4157/PM decision4160已到界；当前同PM/2250/assigned/branch和唯一W2251保持，Sol/max与W Sol/high、never/full不变，没有第二能力/helper/W。
 
