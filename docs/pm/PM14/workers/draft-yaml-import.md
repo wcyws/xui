@@ -4,15 +4,41 @@ Owner PM14-2246，直属稳定SUPERVISOR/#1403；领域tracking #1081；唯一�
 
 ## 完整目标与本Role用户要求摘要
 
-管理员在正常Xray明确当前已保存Node，选择完整Draft YAML文件，看到中央和本地编辑替换影响，Cancel零提交，明确导入保存完整Document，正常回读/同DB-key新Controller-browser重开后继续原编辑、Save和完整Compile。现#2243已交YAML下载与#2239 JSON导入分别复用；YAML reader及原HTTP/REST/页面接线已集成；原W一次公开Controller/browser用户链已运行且原比较通过，具体未验分支见本段结果。PM派前不同输入normal首调用在启动依赖处exit1，未进入产品正常链；产品终验尚未执行。
+管理员在正常Xray明确当前已保存Node，选择完整Draft YAML文件，看到中央和本地编辑替换影响，Cancel零提交，明确导入保存完整Document，正常回读/同DB-key新Controller-browser重开后继续原编辑、Save和完整Compile。现#2243已交YAML下载与#2239 JSON导入分别复用；YAML reader及原HTTP/REST/页面接线已集成；原W一次公开Controller/browser用户链与原比较通过。PM派前不同输入normal的interval10首调用exit1保原；interval11原lock恢复后新增一次完整normal exit0/complete，本PM完整原始结果独核通过。产品终审、Waccept、PR/merge与PMdelivered仍由后续明确收口段负责。
 
-直接复用是最高优先：原C27-F06一次WithTx/GetTx→target.Version+1→C10-F03→SaveTx/readback、原HTTP/Common/REST lossless和DraftEditor action/acceptView必须优先采用，不另造SQL/validator/缓存/配置来源或通用解析框架。普通技术先完整Reference自主择优；关键业务改变或业务删除须沿PM→SUP说明，不自行决定。SUP不管理/读取/验收W，Worker只归PM。首区间、r2窄段、4072/4079、c8 interval06及本actor interval07/08均已结束；4094原唯一result绑定01a1ba1e保持，SUP4121原五seal精确只读继续仅属本PM，SUP4123原唯一W两材料已交回4132并经PM亲核整合3b5ddc9。interval09两材料安全checkpoint4134已交回并结束。用户2026-11-15明确“继续自动推进”，稳定SUP现actual01a1dd43；本PM沿sup-manual-resume-20261115-pm2246-normal-once-01恢复原五只读caller用途及一次完整normal必要prepare/execute，原固定入口唯一调用已以MODULE_NOT_FOUND首环境失败到界，未开始setup或正常UI链。raw25例外仅旧c8，本任不继承；不新建或改input/expected/fixture、不改产品或可执行材料、不第二修正run/第三最小批次、终验PR-merge/Waccept/PMdelivered或第二能力。
+直接复用是最高优先：原C27-F06一次WithTx/GetTx→target.Version+1→C10-F03→SaveTx/readback、原HTTP/Common/REST lossless和DraftEditor action/acceptView必须优先采用，不另造SQL/validator/缓存/配置来源或通用解析框架。普通技术先完整Reference自主择优；关键业务改变或业务删除须沿PM→SUP说明，不自行决定。SUP不管理/读取/验收W，Worker只归PM。首区间、r2窄段、4072/4079、c8 interval06及本actor interval07/08均已结束；4094原唯一result绑定01a1ba1e保持，SUP4121原五seal精确只读继续仅属本PM，SUP4123原唯一W两材料已交回4132并经PM亲核整合3b5ddc9。interval09两材料安全checkpoint4134已交回并结束。用户2026-11-15明确“继续自动推进”，稳定SUP现actual01a1dd43；本PM沿sup-manual-resume-20261115-pm2246-normal-once-01恢复原五只读caller用途及一次完整normal必要prepare/execute，interval10原固定入口首调用MODULE_NOT_FOUND/exit1已收下。SUP4138同一指令已实际完成一次原lock恢复和新增一次完整normal；interval11 exit0/complete后，本PM逐链独核完整原始响应与保全均通过。raw25例外仅旧c8，本任不继承；不新建或改input/expected/fixture、不改产品或可执行材料、不第二修正run/第三最小批次、终验PR-merge/Waccept/PMdelivered或第二能力。
 
 源文件只提供Document，目标由当前path明确；目标当前Version+1、原CreatedAt/LastApplied保持、本次DB UpdatedAt。缺目标不初始化；不merge/默认填充，不复制源Node/身份/Binding/A-B/history，不自动Compile/Push/Task。原基础schema可保存而暂不可Compile；null/presence/typed大整数及RawMessage完整值保持，原JSON输入/错误/无query/单值1MiB等现行为不能因新格式悄悄改变。格式选择和读取技术在本次冻结明确，可作必要题内适配，但不得使用JS Number/通用float往返损失原导出能表达的值，不新加未要求的协议/Core/Binding限制。
 
 <a id="当前本任区间唯一同任务继任与公开结果只读复核"></a>
 
-## 当前本任区间：2026-11-15 原五seal一次PM完整normal
+## 当前本任区间结果：SUP4138 锁依赖恢复与一次PM完整normal独核通过
+
+原唯一PM actual01a1ba1e-1f87-7080-8fc1-4539da7315fc/assigned/branch/Issue2246-tracking1081/唯一W保持，稳定SUP actual01a1dd43-fda2-76f2-8a83-1c34c6eaa46f。sup4138-pm2246-dependencies-and-normal-once-02 已handled4139，明确串行授权本PM在assigned一次原 npm --prefix web ci，原createRequire(web/package.json)加载lossless-json检查成功后，再新增一次完整normal；不再等准备checkpoint或单独许可。interval10首启动exit1/外层0/无root与24原安全SHA完整保留，新次数不重置原失败或Wquota。
+
+```json
+{
+  "scope": "一次原lock依赖恢复，成功后一次完整正常调用及PM独核/安全checkpoint、必要原Task/PM14 README和原Issue当前状态；准备和execute同一指令串行，无需另等准备checkpoint或许可。",
+  "end_condition": "首安装/加载/pin/正常执行失败或unknown立即保原并停受影响动作，或一次完整normal结果及精确清理/原封保全已交；随后由SUP再定下一有限段。不自动再次npm/normal修正重跑、新input/expected/断言、第三最小批次、产品merge/Waccept/PMdelivered或第二能力。",
+  "review_triggers": "actual/cwd/配置/队列/单写者矛盾，package-lock/原五/产物pins变化，新平台拒绝或未知执行，需产品/可执行材料/私料扩大或业务删除，源据/上下文不可靠。原父status拒绝保持停止。"
+}
+```
+
+**实际首结果与独核。** 一次原 `npm --prefix /work/xui/.worktrees/pm14-draft-yaml-import-2246/web ci` exit0，原createRequire基址加载lossless-json4.3.0 exit0；package SHA bc9717c1c8b46668e9e6a80200ee7251297e748b01b829a62b1d9815d75001cc和lock SHA b2423f6cbf2866c48807666e900ba050d7757a1bc32e4c09186ed4de88e949f7未改。npm allowScripts阻止esbuild postinstall的原warning保留，该script未批准或重试；本次只调用已有named产物，没有build/copy或借W模块。模块检查不计normal。新增一次完整normal实际为2026-11-15T04:23:54.209946Z—04:24:08.649657Z，exit0、passed/complete；本PM随后只读逐链独核原结果，不以runner exit0替代全文比较。
+
+运行采用interval09索引的原八绝对参数；原五seal、两W named Controller/setup、runner bfbbfa4a和材料README61425eaa pins在运行前后相符，五原封SHA/bytes/UID1002/0400/mtime不变。运行source HEAD为4b8a4a262c149888a1872239d2ef863d65c1f012，仅原两current文档相对固定5eb有变化，15产品/8材料未改。root `/work/xui/.worktrees/pm14-draft-yaml-import-2246/.local/draft-yaml-import/normal-original-r2-once-01` 事前不存在，现已存在并保留完整原件，不能再作为不存在的新根使用。原Controller/setup直接调用，没有新build/copy；不派/唤醒W，原clean detached79283e5/current c860自然completed/null/完整queue空，仍delivered非accepted/quota1used1。
+
+**本PM独立正常链证明。** File Cancel三零/完整四local与DB保持，两次原YAML File字节/application-yaml/200及完整六字段返回，同DB-key新Controller/profile无Save回读、原Basic四local先全文核再Save、nullable六consumer和原显式四文本restore保edited均通过。六Document阶段与五Version/metadata逐值相符；两Compile分别完整14字段、Config=json、全部状态/数组顺序/精确数字词元与派前原封期望全文相等，service_identities/relay_outbounds原实际null保持。九数字中七项有保存stage、两项只属原File-source draft_version，不要求写进目标；原b_marker.version仍未消费。
+
+13份快照各65项schema/29表/173列/44行/1个opaque BLOB全值保全，原10表清单仅逐项必在；28独立表、其它Draft完整六字段、身份/Binding/A-B/watermark/history/revision/applied不变，目标只允许document/draft_version/updated_at三列按显式保存变化。Cancel、重开、Basic local、两次Compile及nullable全部consumer六个全库零写边界均独核相等。Clients在同次正常导航中按原Client/Binding自动GET：完整nullable Draft及原非空InboundIDs仍在，missing项checked/说明/disabled Save Binding的实际DOM断言通过；没有Reload/Remove/Save/PATCH/Unassign。DOM检查证据是固定runner实际执行的原断言，未增加逐阶段DOM或Clients截图。
+
+**采集限制与清理原件。** 原CDP两File request2/response2缓存缺项仍在，用原被动native-fetch File/response clone完整证据核字节和返回，不修原记录。50条HTTP为49条200和一条GET Client traffic-policy NOT_FOUND/404；原ClientPolicyEditor:30明确将后者呈现为“尚未配置”，未创建策略，六个预期业务写及所有目标Draft GET均200，nullable六consumer只有GET。两Controller/两Chrome的四native stop均exit0，runner/外层及四主PID共六个记录PID fresh均不在，parent namespace不变、可读capi进程无本次namespace残留；一个无法读namespace的旧sshd开始于03:32，早于本次04:23运行，不改它。新root/DB-key/config/profile/响应/截图/日志全部留原址，实际DB/WAL/key/config未另读或复制。
+
+Conditional Templates required/default/__none__/切换按原合同focused已足够，保存template条件UI未另观察；optional nullable Compile、逐阶段DOM、物理SQL-WAL、真实Node/Core/Agent/SSH/Apply/traffic未新增或冒证。A/applied仍fixture。interval10首环境exit1、原W/CDP/r1-r2/925/SaveTx/focused和所有原诊断false/exit1、29对10反证均保留。本段结构摘要误输出两私有对象标识及一未消费source数字、自有两次错误公开source路径rg exit2及保全metadata补充脚本KeyError分列保在interval11安全失误记录，未将这些原值写入公开文档或SUP白名单。
+
+**到界与下一实际动作。** 原五、完整接口和本次原始结果已由同一PM亲审，可继续最短产品收口；固定源/原封/完整比较和fresh单写状态使本次证据可靠；本段以这一次首完整结果及安全checkpoint到界，不据持续目标无限续任。结果和精确白名单见本assigned `.local/draft-yaml-import/interval-11/checkpoint.md/json`，仅安全元数据供稳定SUP读/hash，五原值和新raw结果仍PM私有。下一owner为稳定SUP：先独核本checkpoint，再另定原PM同能力产品终审/Waccept/原PR与merge/PMdelivered的有限收口段；本段不创建PR或执行这些后续动作，也不再npm/normal或第三批次。原parent status拒绝保持停止，原树refs-cache/根及2232accepted/VM23保管保持；Git关闭auto gc/maintenance，不clean/prune/gc/修ref或目录回收，无VM/SSH/NAS。
+
+## 上一有限区间（已结束，interval10原记录）：原normal首环境失败
 
 原唯一PM14-2246 actual `01a1ba1e-1f87-7080-8fc1-4539da7315fc`、assigned `/work/xui/.worktrees/pm14-draft-yaml-import-2246`、原branch/Issue2246-tracking1081和唯一W2247保持；直属稳定SUPERVISOR/#1403已实际换绑为 `01a1dd43-fda2-76f2-8a83-1c34c6eaa46f`。用户“继续自动推进”及新指令取代上一轮停止新派/normal未授权状态，原4094/4121/4085不重用换绑。新指令已handled4136。原历史、五seal和全部失败原件保留；当前三区间记录于 `.local/draft-yaml-import/interval-10/work-interval.json`。
 
