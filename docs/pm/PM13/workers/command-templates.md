@@ -4,7 +4,7 @@
 
 管理员在正常 System 选择明确模板及当前 Node、填写参数，核对最终命令（secret 除外）和实际影响，显式确认后单次执行；原 Tasks 显示真实输出、退出或 unknown，同 DB/key 重开可以回看但不重放。实现、接线、必要可运行材料、PM 独立亲验及文档共同构成完整结果，不以 renderer/helper 或自存文本库代替能力。
 
-唯一 integrating PM 为 `PM13-2250`，直属稳定 `SUPERVISOR`；首授权 SUP actual 为 `01a1dde8-f89b-7402-8eba-fb03b5975d61`，当前稳定 parent 已换绑为 `01a1de5c-1d43-7912-9497-4121fc7d3985`（原指令 `sup4148-pm2250-same-task-succession`）。PM 对完整产品实现委任、终验、合并和唯一 Worker 管理负责，职责不转给 SUP。全局优先级与跨 owner 范围归 SUP。 [任务 #2250](https://github.com/wcyws/xui/issues/2250) · [领域 #1076](https://github.com/wcyws/xui/issues/1076) · [SUP #1403](https://github.com/wcyws/xui/issues/1403)
+唯一 integrating PM 为 `PM13-2250`，直属稳定 `SUPERVISOR`；首授权 SUP actual 为 `01a1dde8-f89b-7402-8eba-fb03b5975d61`，稳定 parent 曾换绑为 `01a1de5c-1d43-7912-9497-4121fc7d3985`（原指令 `sup4148-pm2250-same-task-succession`），现已由真实 `sup4191-actual-takeover-original-pm-interval` 换绑为 `01a1df25-f794-7842-889e-fd2eebc96465`（Astra/high、capi/never-full，稳定Role仍SUPERVISOR）。PM 对完整产品实现委任、终验、合并和唯一 Worker 管理负责，职责不转给 SUP。全局优先级与跨 owner 范围归 SUP。 [任务 #2250](https://github.com/wcyws/xui/issues/2250) · [领域 #1076](https://github.com/wcyws/xui/issues/1076) · [SUP #1403](https://github.com/wcyws/xui/issues/1403)
 
 assigned `/work/xui/.worktrees/pm13-command-templates-2250`，唯一分支 `codex/pm13-command-templates-2250`，产品基线 `da4532e722b2c494681972da6e52f35eed3fd9e4`。首完整冻结为 `4381c444`，仅回执 `7a453c91`、已决来源/交清增量 `e960efa4`、前任最后版本 `5f19ebfb` 均保留。现唯一 PM actual 为 `01a1de66-478e-7740-94b5-91c12383f3d0`，沿前任最近实际 `gpt-6.1-sol/max`、never/full，使用 capi 自有 HOME/CODEX_HOME；同任务换绑事实和原唯一 request/result 见本文件末段。无 helper/Reviewer。
 
@@ -26,7 +26,7 @@ assigned `/work/xui/.worktrees/pm13-command-templates-2250`，唯一分支 `code
 
 **提前反思：** 业务/权限/资源扩大，重要反证，验证材料显著增长，owner或单写者冲突，理解漂移与上下文承压，按 [DELIVERY](../../../core/DELIVERY.md#role-的防漂移与交接) 三依据沿直属SUP处理。连续性收益是已核完整首合同、真实标准CLI/Run(stdin)/原Task/同Agent接线和独立Cedar预封，可直接管理一个完整W；上下文可靠性来自本任区间/actual/权限/读源和旧终态完整空queue均fresh取得，已证未证和单写者明确，尚无在途产品或远端writer；失效点为上述首完整结果checkpoint或提前反证，不以完整目标未完无限扩段。上下文恢复按 [恢复自查](../../../core/DELIVERY.md#上下文恢复自查) 重新核依据。
 
-## 当前第三有限区间：完整W与当前状态保管
+## 第三有限区间：完整W与当前状态保管（已接续至第四）
 
 稳定SUP于2026-11-15T09:37:22Z实际下发 `sup4153-current-vm23-and-full-w`，正文SHA256 `ebcf67331e4b06c3b506327ea484a3c1198709f368ceea76d37d46f40333b3d2`，完整取得收据在本任 `.local/command-templates/interval-02-20261115/sup4153-acquisition.json`。同PM/2250/assigned/branch/53路径保持，沿Sol/max、never/full，4153原反证和首probe原样保留。
 
@@ -75,6 +75,14 @@ W初始配置按DELIVERY默认 `gpt-6.1-sol/high`、never/full：完整业务/No
 **SUP4181精确补充已取得与源级目录同步：** 指令 `sup4181-exact-c01f29-catalog-supplement`（正文SHA256 `818831aedd7c6e79404098a83c8b3676d693d4ba125481320ba142c62657650c`）解除上述字段清单缺项。C25-F10 Calls纳入实际C01-F29，C01-F29仅追加caller及原Task，正文在现有Worker task行原位追加；对应边保永久及active PM13→PM00，原provider/输入输出/owner/points均不变。三个catalog同时按W已提交源码 `6a039895481270c3e3e2bffcc2988ca09bd935e6` 同步实际C05-F04 stdin、同库C01-F58准确账号及N12已决关系，保535个原单元、所有无关行/边与既有Markdown转义；逐字段核验入口为本任 `catalog-source-integration-verified.json`，早期proposal及核验失败原件保留。源码和开发focused已有，完整正常执行/两步恢复及PM产品验收、源码合并仍未完成。
 
 本次复用4160有限第四段及4170/4176/4181的具体续任依据：刚核清的同一repo调用直接落入准确目录，53路径、单PM/唯一W、4153保管和九字段账号合同不变，尚无normal/验收循环或新增业务/资源反证。范围和结束条件不重置，继续至唯一W首完整实现/接线/正常材料及实际首结果/限制/两步恢复的高层checkpoint，或下一重要反证/真实依赖；届时由SUP在该处理turn落实下一有限接续。owner/路径扩大、证明显著增长或理解/上下文可靠性失效提前触发交接。W无需等待目录发布，当前仍由其在原36路径/新自有local完成独立准备和已授首normal。
+
+## 4190复核与4191实际同链接续
+
+稳定SUP完整核4186/4188安全交回与计划，真实4190决定（SHA256 `f47507cd2d520b483987acb37659cabe694550ecbfc665b02a23d1e4db4dfca7`）明确同PM继续原第四段，范围和结束条件不重置；收益为已亲核9b/6a三材料差异、精确7c目录及旧执行权可直接交成唯一同W接续，可靠性为准备失败/原因未知/normal0/原活动DB与单writer分开，没有产品或资源扩大/验收循环。下一首完整W高层结果或重要反证/真实依赖，以及owner/53path/证明负担/理解压力使依据失效。SUP自身已唯一同任务换绑，真实4191通知（SHA256 `55ec9082bd24daff8f63ec8a35f7e59ce8d44558b51ae25444cab4ac5f46c914`）保持同一授权；不等旧SUP final/archive。
+
+PM已修本次固定request首入口斜线并补3733当前Task/完整4190后，仅一次create原W2251第二唯一同任务继任：本任w2251-successor-02-request.json/result.json，actual `01a1df26-e837-73a1-ba67-5bc474424873` / 首turn `01a1df26-e879-7702-aaa4-0c58635fdc9d`，Sol/high、capi UID1002/自有HOME/CODEX_HOME、never/full、原assigned及detached9b保持。PM核真实首turn/持久列表/完整queue和安全完整understanding/work_interval，七文档hash逐项匹配3733 Git对象、20适用完整Function已取得。旧actual01a1def5最新自然completed/error=null/完整queue空、已交安全包且无在途构建/VM职责，候选同result真实finish-handoff；原始返回的旧archive.complete及正确旧ID/path保留，不代旧release/finish、不另起旧turn/重放archive，原第一result及全部source/失败原址保全。
+
+PM fresh核Role现已真实绑定新actual/原parent/assigned/High、未paused，并已将本题VM23唯一正式writer登记新actual，原链 `pm2250-w2251-successor-02-writer-and-sup4191` 真实steer下发writer权限和稳定SUP新actual。当前仍无normal/认证/SSH/VM mutation、无静止保存点/两步归还或PM产品验收；原Agent自身仍可能合法写DB。新W原31代码+5材料/自有新local自主完成浏览器成熟解压/同executable实启、独立新Juniper input/手写expected/身份/DB-key/config及完整prepare后，继续原首六步normal/4153两步归还。前两prepare失败/ZIP/partial cache及所有旧W/PM私料/seals保持，不读对方oracle，不改expected凑绿，不自动第二normal；原53path/9组/端点/root/端口/journal/CA、九字段SSH账号和N12独立非前置不变。当前段仍到首完整W实现/真实接线/五正常材料及实际首结果限制/归还高层checkpoint或下一重要反证，由稳定SUP在处理turn落实有限接续；产品不同输入PM独验、W验收返修/merge后续明确。
 
 ## 第四段提前复核：4186准备缺口与唯一W安全交回
 
