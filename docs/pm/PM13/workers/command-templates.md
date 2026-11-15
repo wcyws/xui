@@ -64,6 +64,8 @@ W初始配置按DELIVERY默认 `gpt-6.1-sol/high`、never/full：完整业务/No
 
 **续任失效点：** 本PM刚独立核公开四字段/同库Getter并建立唯一W实际启动/资源链，可把单项已决账号载体直接接同W未完确认；当前授权/53path/N12/4153资源/Cedar run0/actual/已证未证可靠，尚无normal或验收循环。本依据只到上述首完整结果或下一反证；新owner冲突、53path外需求、验证材料明显增长、理解漂移/上下文承压提前按DELIVERY沿直属链处理。没有充分依据优先原Role唯一同任务交接，不等实际出错，不按时长或压缩次数机械换任。
 
+**4165材料增长复核（仍在第四段）：** PM全文读W安全checkpoint及535行runner/71行browser；增长主要为原六步同库新PID、SQL/SSE/DOM、完整独立行/BLOB和原9组静止保管/两步归还，没有新业务矩阵或平台。刚形成的Task/账号投影与当前保管方式直接决定这些材料，原版本/actual/单writer、normal及VM mutation零和未验边界仍可靠；继续仅至原首完整W结果/恢复或下一反证，材料/owner/理解出现新负担即沿直属链再核，不自行扩段。源级检查指出静止期间SQLite只读连接可能影响sidecar物理metadata、journal生命周期选取、端点证据层级及部分失败build不能冒prepared；已通过原W指令在正常前纠正，不作PM提前停启演练或另增审批。PM本地独立SQLite3.45.1只观察首次新WAL/SHM和第二次SHM mtime_ns变、内容hash保持，未观察VM，不放宽任何精确比较；旧新失败/本任误放的新pycompile cache完整保留于W自有local，原缓存不动。
+
 ## VM23反证4153与已决接续（2026-11-15）
 
 现PM于09:26:23Z完成唯一只读VM23 fresh核，使用用户当前受限资源profile和其known_hosts，SSH认证/已知host key验证成功，未复制认证。machine_id相同，但boot已变；原xnode-agent/xray两canonical unit现均enabled/active（PID332/378），对应真实标准binary及 `/run/xui/agent.sock`，与保管收据的enabled/inactive不同。当前发现的是这两个原canonical服务进程，不据此冒称另一正式Role writer。新W/PM run根、两个journal unit及CA均不存在，33551/33552和32550–32553所需端口空闲。
