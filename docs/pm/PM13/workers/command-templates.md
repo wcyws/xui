@@ -76,6 +76,16 @@ W初始配置按DELIVERY默认 `gpt-6.1-sol/high`、never/full：完整业务/No
 
 本次复用4160有限第四段及4170/4176/4181的具体续任依据：刚核清的同一repo调用直接落入准确目录，53路径、单PM/唯一W、4153保管和九字段账号合同不变，尚无normal/验收循环或新增业务/资源反证。范围和结束条件不重置，继续至唯一W首完整实现/接线/正常材料及实际首结果/限制/两步恢复的高层checkpoint，或下一重要反证/真实依赖；届时由SUP在该处理turn落实下一有限接续。owner/路径扩大、证明显著增长或理解/上下文可靠性失效提前触发交接。W无需等待目录发布，当前仍由其在原36路径/新自有local完成独立准备和已授首normal。
 
+## 第四段提前复核：4186准备缺口与唯一W安全交回
+
+当前W actual `01a1def5-2391-72c1-89cc-efc9e745d9af` 已按4186真实request-handoff登记。PM全文核本任安全反思、9b准备收据及execution-handover.md，fresh核detached `9b4aa321a0564df5dd98497510481d2a83854351` clean，6a→9b仅原允许run.py/https-fixture.go/README三材料。W已实际取得7c657314完整Task/18适用Function单元和关键CSV/边，handled4187收据的四文档hash由PM逐项核与Git对象相符。
+
+本任4728 Chromium600秒超时、9b下载成功但首icudtl.dat解压停留，均缺marker/实际launch/build.json；具体原因未证明。W精确停止本任owned installer，outer exit1、子进程退出据原安全收据；normal/认证/SSH/VM mutation0，未进入停服保存点或归还。两prepare失败/ZIP/partial cache/独立input-expected和全部旧新私料原址保全，不把六binary或下载100%冒prepared。W自述多轮准备/材料判断后不足可靠承担首VM复合窗口，优先唯一同任务交回，不自动第三prepare/normal。
+
+12:10Z原生thread/read（includeTurns=false）、turns/list（limit1/notLoaded）核最新turn自然completed/error=null，完整queue分页为空，现安全职责已可交清；PM未为closeout另起旧turn或代release。当前同W仍是resource-writer登记actual，窗口未入，未提前填新writer/归还。固定下一唯一同Role计划为本任w2251-successor-02-plan.md及w2251-successor-02-request.json/result.json，候选尚未创建；原worker及第一继任request/result全部保留，不复用已完成result创建，不拆helper/第二W。
+
+本次不是首完整W交付，W自身到界不自动完成父第四段。第二次W安全交回和真实正常浏览器材料缺口触发父本任提前复核，范围/原结束条件不自行重置；具体已证未证、连续性/可靠性/失效点及下一完整W接续方案取本任preparation-4186-and-unique-w-checkpoint.md，由直属稳定SUP在处理turn明确原区间保持或到界后的有限续任/唯一同PM接续。普通浏览器技术仍由实际唯一W沿原材料/自有新local自主择优，当前不安排新prepare/normal；PM不同输入产品独验、Worker验收返修和merge仍后续明确区间。
+
 ## VM23反证4153与已决接续（2026-11-15）
 
 现PM于09:26:23Z完成唯一只读VM23 fresh核，使用用户当前受限资源profile和其known_hosts，SSH认证/已知host key验证成功，未复制认证。machine_id相同，但boot已变；原xnode-agent/xray两canonical unit现均enabled/active（PID332/378），对应真实标准binary及 `/run/xui/agent.sock`，与保管收据的enabled/inactive不同。当前发现的是这两个原canonical服务进程，不据此冒称另一正式Role writer。新W/PM run根、两个journal unit及CA均不存在，33551/33552和32550–32553所需端口空闲。
