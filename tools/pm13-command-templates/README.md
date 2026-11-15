@@ -24,7 +24,7 @@ One normal entry, from this assigned tree after committing the actual source:
 ```sh
 python3 tools/pm13-command-templates/run.py \
   --case-file /absolute/path/to/independently-sealed-input-expected.json \
-  --run "$PWD/.local/command-templates/normal-01-juniper"
+  --run "$PWD/.local/command-templates/interval-06-normal2/normal-02-juniper"
 ```
 
 `--prepare-only` performs the build without reading VM authentication or making
@@ -37,7 +37,7 @@ Build failure logs and the first normal failure are preserved; never rewrite
 expectations or retry a failed sealed normal to obtain a pass.
 
 This Worker adapter is deliberately limited to the authorized VM23, W remote
-root `/opt/xui-pm13-2250-normal/w-normal-01-juniper`, local port 33551, TLS port
+root `/opt/xui-pm13-2250-normal/w-normal-02-juniper`, local port 33551, TLS port
 32551, refused port 32550, W journal unit and W CA. It consumes the user's
 existing root-only resource and known_hosts in memory through narrow `sudo -n`,
 uses strict host-key validation, and never copies authentication into a profile.
@@ -54,10 +54,15 @@ must be absent/free; original Agent/Core and SSH must be enabled/active.
 
 The VM phase stops original Agent/Core normally while retaining enable links,
 confirms DB holders exited, saves all nine current canonical groups in an archive
-and records the actual DB/WAL/SHM set. Mutated canonical objects are moved intact
+and records the actual DB/WAL/SHM set. Every protected path's existence is
+recorded in `archive-members.json`; only actually present paths enter tar.
+Mutated canonical objects are moved intact
 into the authorized W root. It installs an independent Node DB/identity and
 binds a new runtime directory from that same W root over `/run/xui`, retaining
-the stopped original runtime directory and its inodes underneath. It unmounts
+the stopped original runtime directory and its inodes underneath. If normal
+stop removed that directory, a temporary mount target is created and its exact
+identity recorded; after unmount only that new empty target is removed to
+restore the original absence. It unmounts
 the temporary directory before the stationary comparison; no cross-filesystem
 rename of `/run` is required. It installs
 standard binaries, preserves the original Core read-only, uses official TLS
@@ -84,7 +89,9 @@ mode/owner/link/xattrs/mtime/inode/device metadata and the complete stopped DB
 set compare against this run's stationary point. The saved running identity is
 carried by the same full stopped DB collection; no SQLite connection is opened
 after normal stop or during stationary verification. It then starts the original
-two units and checks original standard identities/config/enablement, new PIDs,
+two units and checks original standard identities/config/enablement, stable
+ExecStart path/argv/flags and new PIDs. Full before/after startup fields are
+retained separately; PID and start time are not static equality targets. It checks
 an actual correlated Agent UDS health response and a new authenticated SSH
 TCP connection. Core health fields are diagnostic, not Core business acceptance. The stationary and active receipts are separate. Legitimate
 Agent DB changes after starting are not compared to stationary bytes or rolled
@@ -98,3 +105,13 @@ original/new objects and failures remain in the W root. Missing restoration,
 boot changes or unexpected owners preserve current objects and are reported to
 the direct PM with exact remaining actions; they are not bypassed or replayed.
 Worker completion is not PM independent acceptance or product merge.
+
+This adapter is bound to W actual `01a1df4f-a0a3-7ff2-8fb1-43aab839d86e`
+and Task contract `ce2cf475829a219717bb9e523c5ed97e41cbee18`. The original
+normal-01 root, marker, partial tar and adapter failure remain preserved.
+The sixth interval permits exactly one independently sealed normal-02 window,
+only if complete preparation and the current resource writer agree. For the
+user's midnight manual handoff, entry must precede 2026-11-15 15:17 UTC;
+product checkpoints stop new work before 15:28:30 UTC, reserving bounded
+in-flight calls and cleanup before 15:30. These limits never waive a check.
+Timeouts terminate the owned local command process group and preserve logs.
