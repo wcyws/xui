@@ -8,7 +8,25 @@
 
 assigned `/work/xui/.worktrees/pm13-command-templates-2250`，唯一分支 `codex/pm13-command-templates-2250`，产品基线 `da4532e722b2c494681972da6e52f35eed3fd9e4`。首完整冻结为 `4381c444`，仅回执 `7a453c91`、已决来源/交清增量 `e960efa4`、前任最后版本 `5f19ebfb` 均保留。现唯一 PM actual 为 `01a1df75-8263-72e2-922f-9d24581abf85`，沿前任最近实际 `gpt-6.1-sol/max`、never/full，使用 capi 自有 HOME/CODEX_HOME；本次PM02换绑及唯一request/result取下方checkpoint，此前接续事实在末段保留。无 helper/Reviewer。
 
-## 当前第七有限区间：完整prepare与一次新正常结果
+## 当前第八有限区间：seed当前地址与一次完整正常结果
+
+稳定SUP actual1e21f已独立全文处理PM checkpoint4245及五份高层源、a545完整433合同/92表53、W b078的seed完整90–208与runner消费点，并实际下发 `sup4245-seed-host-eighth-normal-interval`（正文SHA256 `acd5b6c5b08b2be16b82f221c8b37dccf075dcfd3c8f1e6eae03c3562b07202d`）。同一PM1df75/Sol-max/原assigned及唯一branch、唯一完整W1df4f/Sol-high/原assigned-detached/capi never-full保持，不新Role/helper/第二实现分支/能力。完整Goal、31产品测试+5材料W单写/17文档PM单写及精确53/92表行不变；第七433/W427及0执行/反证交清只保历史，本段依赖前W须真实Git全文取得当前完整行为合同/必要current和本次差量，PM独立核安全取得/理解，不以发链接或普通ACK冒完成。
+
+**精确新增实施权：** 原31测试中 `internal/controller/app/command_templates_production_test.go` 仅TestCommandTemplateProductionSeed当前114行的host literal `10.1.2.23` 改为 `10.1.2.6`，就是原475字节未应用proposal；保JSON Decode/Username/Password/Port校验和后续seed所有逻辑，不删/放宽guard、不接受假旧host、不加配置/替代seed。其他30产品/测试文件本段保持原版本。原五材料只作已有当前host/actual/新root/有效budget及完整browserprepare所需的必要最小适配，采用已理解当前源码/成熟Reference自主最短方式，必要语法/原编译/真实接缝与完整正常流程验证足够，不加新测试平台、不重跑旧focused矩阵/单独现场探针。17文档仍PM单写，仅必要Task/README/STATUS本题资源current及三Issue先同步；不扩53path/go.mod/go.sum/迁移/共享SSH/原F11或未授权业务删除。
+
+**本段一次完整结果：** 原同W在自有新local、新独立input/完整手写expected事前预封，完整browser依赖/实际同executable实启prepare完成后，fresh原机器/boot/标准身份及服务/端点/单writer门槛成立，执行仅一次新根上的下方完整六步，交actual child退出或unknown、原同DB-key新PID/browser回看不重放及所有真实限制、当次两步归还/owned与写权交清。PM只核非私料高层材料/真实入口/执行数/退出/两步恢复/单writer后checkpoint给稳定SUP，或首新重要反证/真实依赖先到界；SUP在处理turn落实下一有据有限段或原Role唯一接续。PM不同输入终验、W产品accept及merge仍下一明确段，不以prepare/首W结果冒完整能力验收，不自动第二normal/修正run或改expected凑绿。
+
+**当前资源、新根和预算：** 仅原VM23当前 `10.1.2.6/27`，新远端根精确 `/opt/xui-pm13-2250-normal/w-normal-04-juniper`，W实际进入前fresh核根不存在/端点空闲或明确归属，冲突保现状交原链；第七root03未被本段使用不等于fresh全局不存在，不覆盖旧根。原9组canonical/必要run、Controller33551/VM HTTPS32551/拒连32550、准确W journal `xui-pm13-2250-w-journal.service`、CA `/usr/local/share/ca-certificates/xui-pm13-2250-w.crt` 及官方trust工具保持，Core只读/SSH-auth-hostkeys不改，VM22.5/NAS不动。新的2026-11-16 UTC预算为prepare04:30（北京时间12:30）、最迟normal入口04:35（12:35）、停新增产品05:05（13:05）、最迟开始归还05:07（13:07）、两步归还/全部owned退出/writer目标05:30（13:30）、PM首高层checkpoint目标05:40（13:40）。依据已知184.158秒仅45MB partial且未实启，给超过一小时完整本地compile/download/实际同exe launch、30分钟产品和23分钟归还余量，预算不冒实际证明；准备成功即可提前进入，不开余量不足长步骤，首次重要反证立即交回。第七与旧午夜guard已经关闭，不沿用或盲顺延已过期/已入窗失败。
+
+**原完整保全与私料边界：** 新窗口自己fresh当前机器/boot/标准binary-config-unit/Node身份、enabled-active/SSH，再正常停原Agent/Core且保持enabled/SSH，确认原进程及DB writer退出后完整当次一致canonical及DB/WAL/SHM实际集合/全部已记录identity/metadata/content保存点，再独立测试DB/可逆暂切/完整六步。归还先退出本题Controller/browser/fixture/匹配child及恢复fixture-CA，原服务仍停止时逐项精确比当次完整保存点，然后正常start核标准原身份/binary/config、enabled-active、新PID、UDS及新strictSSH；不开原SQLite补metadata、不手删sidecar、存在全保全、active合法变化不回滚，不拿旧21/boot/PID/DB hash作新目标，窗口boot/owner/安装身份/原保存点数据冲突保现状交原链。两v1/公开九字段C01-F58准确SSH账号、CredentialView4/NodeSummary7/Task12及2029、一次Confirm/原202/原Task/真SSH→标准CLI→UDS→同Agent/root child、pending/代际/迟到隔离、secret私有一次stdin、200/401-child0/真实拒连、held-running/queued、同库回看不重放、独立非空schema/rows/BLOB/secret无泄漏与N12独立非前置全保持。旧Cedar/Juniper或对方author/oracle/input/expected/DB-key/config/截图不读不复制，不从旧输出反造预期；PM只核安全hash/存在/预封时点和结果边界。
+
+**当前单writer安排和复用限制：** 第七已独立source反证/0新执行/owned交清，原resource owner1df75/soleW1df4f returned=true、currentnormal0；该记录不自行授第八。PM在本段实际版本/同W绑定-终态全queue/资源权fresh核后，原位登记实际W及root04/新有限窗口再真实send，不凭候选或普通ACK/旧Role存在启动，PM不并发远端写、不先停原服务等prepare。原第五静止与标准active两事实/原start成功但adapter失败、installedfc1b源/限定journal相关性且nonfreshNodeID-config/无directwrite-rename调用级证明直接复用，不重probe/static/start；第六partial/prepare-only失败、第七source未执行反证和所有旧新root/inputs/expected/failed/private/seals/cache/refs保原址，原所有normal次数如实保留，不恢复旧partial tar或旧DB状态。
+
+**本任续任复核：** 本PM刚独立核明确guard与真实消费次序、同W全文取版/纯3global b078与returned，直接把原53内唯一地址差异接回原完整W能保持必要源/权限与执行链，不重建第七理解或拆新任务。可靠性是a545完整433/SHA b22d2033/92表53、当前PM/W实际配置/cwd/owner/全queue与0新执行、原第五已证未证/私料界相符，无新VM链或本题产品失败循环；SUP已全文独立核并明确本次有界扩段，本人自查仍可靠。失效点仅上述首完整W正常/两步归还/单writer高层checkpoint或更早重要反证/真实依赖；owner/原53/机器身份或窗口boot/原保存点数据/保全比较冲突、证明显著增长/反复重建理解或上下文可靠性下降提前反思，无充分依据原Role唯一交接，不因目标未完无限续任或按时长/压缩机械换任。SUP真实continuation源及本任理解/当前版本和执行权在自有 `.local/command-templates/interval-06-eighth-normal4/understanding.md`、`eighth-work-interval.json`；原PM02/W03唯一request/result不重建，Git每条禁auto gc/maintenance/fetch no-auto-maintenance，无prune/clean/gc/删refs或目录。
+
+## 第七有限区间（已到界）：首源级反证与写权交清
+
+> 第七原事实/预算/取版和反证保留以下，当前实施权及正常窗口只取上方第八实际授权。
 
 **首源级反证到界（W4242，2026-11-16）：** W已实际全文取得93ee1c09完整Task427/92表行/53顺序及当前README，以4241回执；仅获准三全局纯文档89f在原detached集成为 `b078555e73c6602cb9bb71fddec8b31f5fd59d19`，三blob与PM/main完全相同、产品/材料仍ad7未变。PM独立全文读acquisition/understanding及首counterproof/一行未应用proposal/clearance/反思，12份非私料manifest hash均核。31测试文件 `internal/controller/app/command_templates_production_test.go` 的TestCommandTemplateProductionSeed第114行仍强制profile.Host为10.1.2.23（Git源SHA256 `4d734d44178d0545cf8eedac08f83df1e4dd8b6f51f0c483f1f6a1013ac68840`），当前真实10.1.2.6会被拒；run.py prepare只编译该seed，normal在VM preflight/protect/install后才调用。这是未执行的源级范围反证，未发生本轮prepare/test/normal错误，不猜网络或迁移失败。此path虽在原31测试/53内，但第七只授五材料适配，不能自行修该行/伪旧host/patch build copy/删或放宽校验。
 
@@ -417,7 +435,7 @@ checkpoint 附本 Task、精确提交/Issue和安全短证据 `checkpoint.md`；
 
 原VM23当前 `10.1.2.6` 的资源管理owner为PM13-2250（历史地址10.1.2.23保留于旧原件）；SUP已核当前原canonical进程及无并行产品owner，PM在本题resource receipt登记实际W thread和远端窗口，才转唯一Role writer。W先代码/材料准备，normal前由其fresh核并实施下述全过程；PM不先停服占住资源，不另派准备专项，不以普通回执加审批。W/PM不并发远端写，W交付必须给两步实际恢复及writer交回，不能从delivered推断已返还。VM22/NAS/已到期服务器不动。
 
-只用独立 `/opt/xui-pm13-2250-normal/` 下新根：本段W `/opt/xui-pm13-2250-normal/w-normal-03-juniper`，原已用01及第六02根原址保全不重放；后续PM独验 `/opt/xui-pm13-2250-normal/pm-normal-01-cedar`，使用前核根不存在。Controller/browser在各自本机新根运行，W local Controller端口33551、VM23 HTTPS fixture端口32551/拒绝连接端口32550；PM相应33552/32552/32553。使用前fresh核端口空闲，实际冲突留证交PM，不盲覆盖或改变已有seal。
+只用独立 `/opt/xui-pm13-2250-normal/` 下新根：本段W `/opt/xui-pm13-2250-normal/w-normal-04-juniper`，原01/02/03根及失败原址保全不重放，03未由第七访问不冒全局不存在；后续PM独验 `/opt/xui-pm13-2250-normal/pm-normal-01-cedar`，使用前核根不存在。Controller/browser在各自本机新根运行，W local Controller端口33551、VM23 HTTPS fixture端口32551/拒绝连接端口32550；PM相应33552/32552/32553。使用前fresh核端口空闲，实际冲突留证交PM，不盲覆盖或改变已有seal。
 
 journal仅准确新fixture unit `xui-pm13-2250-w-journal.service` / `xui-pm13-2250-pm-journal.service`；CA仅 `/usr/local/share/ca-certificates/xui-pm13-2250-w.crt` / `xui-pm13-2250-pm.crt` 及官方trust工具关联更新。HTTPS用正常受信TLS，禁止-k；fixture、CA、units原有同名对象先核，存在即明确owner/差异，不能覆盖。
 
