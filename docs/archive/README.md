@@ -17,6 +17,10 @@
 
 ## 用户原始表达
 
+- [2026-11-16 手动接续后持续推进与 VM 固定 IP](2026-11-16_USER_RESUME_AND_VM_STATIC_IP.md)：两台 VM 的固定地址改为 `10.1.2.5`、`10.1.2.6`；提供最终交接入口后明确持续自动推进。当前资源取 [USER_REQUIREMENTS](../user/USER_REQUIREMENTS.md#测试资源与宿主边界)，实际接续取 [#1403](https://github.com/wcyws/xui/issues/1403)。
+
+- [2026-11-15 午夜前停止与手动安全交接](2026-11-15_USER_MIDNIGHT_MANUAL_HANDOFF.md)：继续推进，12点前停止所有活动并由用户手动安全交接，尽量靠近期限；本轮实际安排取 [#1403](https://github.com/wcyws/xui/issues/1403)，不改通用规则。
+
 - [2026-11-06 NAS测试环境保留授权纠正](2026-11-06_USER_NAS_RETENTION_CORRECTION.md)：完整保留3897真实用户首input中的“最小权限不用回收”；3898明确撤销旧回收解释，仅此纠正，其他限制不变。当前规则取 [USER_REQUIREMENTS](../user/USER_REQUIREMENTS.md#测试资源与宿主边界)。
 
 - [2026-11-05 NAS权限收窄与自建测试资源清理](2026-11-05_USER_NAS_SCOPE_AND_CLEANUP.md)：保留NAS权限、第二VM与扩容、正式spec及立即交接的完整用户原话（密码遮蔽）；现行NAS/Node VM权限及收口责任取 [USER_REQUIREMENTS](../user/USER_REQUIREMENTS.md)，不以旧DD授权扩大NAS权限。
