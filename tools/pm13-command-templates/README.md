@@ -24,7 +24,7 @@ One normal entry, from this assigned tree after committing the actual source:
 ```sh
 python3 tools/pm13-command-templates/run.py \
   --case-file /absolute/path/to/independently-sealed-input-expected.json \
-  --run "$PWD/.local/command-templates/interval-06-normal2/normal-02-juniper"
+  --run "$PWD/.local/command-templates/interval-08-normal4/normal-04-juniper"
 ```
 
 `--prepare-only` performs the build without reading VM authentication or making
@@ -36,8 +36,8 @@ prepared root. An existing `normal-started.json` rejects any second normal.
 Build failure logs and the first normal failure are preserved; never rewrite
 expectations or retry a failed sealed normal to obtain a pass.
 
-This Worker adapter is deliberately limited to the authorized VM23, W remote
-root `/opt/xui-pm13-2250-normal/w-normal-02-juniper`, local port 33551, TLS port
+This Worker adapter is deliberately limited to the authorized VM23 at current 10.1.2.6, W remote
+root `/opt/xui-pm13-2250-normal/w-normal-04-juniper`, local port 33551, TLS port
 32551, refused port 32550, W journal unit and W CA. It consumes the user's
 existing root-only resource and known_hosts in memory through narrow `sudo -n`,
 uses strict host-key validation, and never copies authentication into a profile.
@@ -107,11 +107,14 @@ the direct PM with exact remaining actions; they are not bypassed or replayed.
 Worker completion is not PM independent acceptance or product merge.
 
 This adapter is bound to W actual `01a1df4f-a0a3-7ff2-8fb1-43aab839d86e`
-and Task contract `ce2cf475829a219717bb9e523c5ed97e41cbee18`. The original
+and Task contract `1d01b5ac0aa4a4a520a343fa2a0cb988db14bfde`. The original
 normal-01 root, marker, partial tar and adapter failure remain preserved.
-The sixth interval permits exactly one independently sealed normal-02 window,
-only if complete preparation and the current resource writer agree. For the
-user's midnight manual handoff, entry must precede 2026-11-15 15:17 UTC;
-product checkpoints stop new work before 15:28:30 UTC, reserving bounded
-in-flight calls and cleanup before 15:30. These limits never waive a check.
+The eighth interval permits exactly one independently sealed normal-04 window,
+only if complete preparation and the current resource writer agree. The seed's
+resource host guard follows the current 10.1.2.6 address; all other checks remain.
+Preparation must complete by 2026-11-16 04:30 UTC; entry must precede 04:35 UTC.
+Product checkpoints stop new work before 05:05 UTC, with safe return beginning
+by 05:07 and owned-process/writer return targeted by 05:30. These limits never
+waive a check. Prior normal roots, private seals, partials and failures remain
+preserved; old midnight and seventh deadlines are historical.
 Timeouts terminate the owned local command process group and preserve logs.

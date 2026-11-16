@@ -111,7 +111,7 @@ func TestCommandTemplateProductionSeed(t *testing.T) {
 		Password string `json:"password"`
 		Port     int    `json:"ssh_port"`
 	}
-	if json.NewDecoder(os.Stdin).Decode(&profile) != nil || profile.Host != "10.1.2.23" || profile.Username == "" || profile.Password == "" || profile.Port == 0 {
+	if json.NewDecoder(os.Stdin).Decode(&profile) != nil || profile.Host != "10.1.2.6" || profile.Username == "" || profile.Password == "" || profile.Port == 0 {
 		t.Fatal("restricted resource input unavailable")
 	}
 	cfg := ControllerConfig{DatabasePath: filepath.Join(root, "controller.db"), DatabaseBusyTimeout: 5 * time.Second, SecretKeyFile: filepath.Join(root, "secret-key")}

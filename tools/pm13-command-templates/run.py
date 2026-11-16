@@ -22,17 +22,17 @@ import urllib.request
 from datetime import datetime
 
 REPO = Path(__file__).resolve().parents[2]
-REMOTE = '/opt/xui-pm13-2250-normal/w-normal-02-juniper'
+REMOTE = '/opt/xui-pm13-2250-normal/w-normal-04-juniper'
 UNIT = 'xui-pm13-2250-w-journal.service'
 CA = '/usr/local/share/ca-certificates/xui-pm13-2250-w.crt'
 RESOURCE = '/work/xui/.local/user-resources/node-test-vm-23-20261105.json'
 WRITER = Path('/work/xui/.worktrees/pm13-command-templates-2250/.local/command-templates/interval-02-20261115/resource-writer.json')
 ACTUAL = '01a1df4f-a0a3-7ff2-8fb1-43aab839d86e'
 GIT = ['git', '-c', 'gc.auto=0', '-c', 'maintenance.auto=false']
-TASK_CONTRACT = 'ce2cf475829a219717bb9e523c5ed97e41cbee18'
-LATEST_ENTRY = datetime.fromisoformat('2026-11-15T15:17:00+00:00').timestamp()
-PREPARATION_STOP = datetime.fromisoformat('2026-11-15T15:16:30+00:00').timestamp()
-PRODUCT_STOP = datetime.fromisoformat('2026-11-15T15:28:30+00:00').timestamp()
+TASK_CONTRACT = '1d01b5ac0aa4a4a520a343fa2a0cb988db14bfde'
+LATEST_ENTRY = datetime.fromisoformat('2026-11-16T04:35:00+00:00').timestamp()
+PREPARATION_STOP = datetime.fromisoformat('2026-11-16T04:30:00+00:00').timestamp()
+PRODUCT_STOP = datetime.fromisoformat('2026-11-16T05:05:00+00:00').timestamp()
 
 
 def digest(data):
@@ -146,7 +146,7 @@ def verify_prepared(root, bundle):
 REMOTE_COMMON = r'''
 import os,sys,json,stat,hashlib,subprocess,socket,sqlite3,time,shutil
 from pathlib import Path
-ROOT=Path('/opt/xui-pm13-2250-normal/w-normal-02-juniper')
+ROOT=Path('/opt/xui-pm13-2250-normal/w-normal-04-juniper')
 CANON=['/usr/local/bin/xnode','/usr/local/bin/xnode-agent','/etc/xui','/var/lib/xui','/opt/xui/cores/xray','/etc/systemd/system/xray.service','/etc/systemd/system/xnode-agent.service','/etc/systemd/system/multi-user.target.wants/xray.service','/etc/systemd/system/multi-user.target.wants/xnode-agent.service']
 MOVED=['/usr/local/bin/xnode','/usr/local/bin/xnode-agent','/etc/xui','/var/lib/xui']
 UNIT='xui-pm13-2250-w-journal.service'
@@ -482,7 +482,7 @@ def normal(root, bundle):
         s.bind(('127.0.0.1', 33551))
     save(root, 'normal-started.json', {'time': time.time(), 'actual': ACTUAL, 'normal_count': 1})
     profile = json.loads(subprocess.check_output(['sudo', '-n', 'cat', RESOURCE]))
-    assert profile['host_current'] == '10.1.2.23' and profile['user'] == bundle['expected']['ssh_username']
+    assert profile['host_current'] == '10.1.2.6' and profile['user'] == bundle['expected']['ssh_username']
     env = dict(os.environ, COMMAND_TEMPLATES_PRODUCTION_ROOT=str(root), COMMAND_TEMPLATES_PLAYWRIGHT=build['playwright'], COMMAND_TEMPLATES_CHROMIUM=build['chromium'])
     vm, process, log, protected = None, None, None, False
     base = 'http://127.0.0.1:33551'

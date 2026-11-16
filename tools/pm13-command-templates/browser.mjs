@@ -36,7 +36,7 @@ try {
   assert.equal(Object.keys(envelope.data).length,9);assert.ok(isDeepStrictEqual(envelope.data,expected.preview),'public preview differs from independent expected');
   const dialog=page.getByRole('dialog',{name:'确认模板命令'});await dialog.waitFor();
   assert.deepEqual(await dialog.locator('pre').allTextContents(),[expected.preview.display_command,expected.preview.display_stdin]);
-  const text=await dialog.textContent();for(const value of [bundle.input.node_id,bundle.input.node_alias,'10.1.2.23',expected.preview.ssh_username,expected.preview.effect,expected.preview.output_policy])assert.ok(text.includes(value));
+  const text=await dialog.textContent();for(const value of [bundle.input.node_id,bundle.input.node_alias,'10.1.2.6',expected.preview.ssh_username,expected.preview.effect,expected.preview.output_policy])assert.ok(text.includes(value));
   if(input.params.password)assert.ok(!text.includes(input.params.password));
   await fs.writeFile(path.join(root,caseId+'-'+action+'-review.html'),await dialog.evaluate(e=>e.outerHTML));
   if(action==='cancel'){
