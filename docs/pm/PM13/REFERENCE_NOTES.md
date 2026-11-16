@@ -4,6 +4,8 @@
 
 前任PM13-2250在 `da4532e7`/首授权 `60114a64` 亲读定义、注册、consumer和适用Reference后，选现XUI + Go标准库 + Node已有系统工具；下表和首接口保留该首冻结来源，现唯一同任务PM直接复用。未移植外部产品代码、未改go.mod/go.sum，不继承外部配置/执行平台。完整目录、API/secret/Node接线和证据见 [首合同](workers/command-templates.md#首合同模板目录参数和用户结果)。
 
+当前source与安全证据取本次而非旧第八预算：唯一W detached `474ad2d8dfc594dc25b63a45187151054a81fd80`仅seed host.23→.6及run/browser/README必要适配，完整prepare595.824888s/六binary/公开完整Chromium ZIP182333649及同exe141实启成立；一次normal04首Cancel选项超时，03:57 Core inactive guard即时state/PID未知。PM03 actual1e29f已先读W interval09明确allow/deny，再独立核一次04:32owner原件与本次完整保存点：same machine/boot、moved4/unmoved5、tar成员与原DB集合对应，Core failed/PID0仅该观察时点。旧直接seal独验撤回、原材料保全且不继承任何私料例外；源码/metadata/路径可见不赋PM读取seal/input/expected/key/config/DB权限。sup4252安全范围、sup4264实际接管和PM04:50:51Z同W accepted必要归还1e2b1取[当前Task](workers/command-templates.md#当前仅安全有限区间normal04-owner核与必要归还)；动作前guard与完整静止/standardactive及ownedSSH仍须实际证据，不新probe/normal/产品修正。以下Reference与旧接口/历史归还均按当时范围保留，不作本次产品验收或安全已结清证明。
+
 | 来源及实际版本 | 亲读适用完整单元 | 采用/差异 |
 |---|---|---|
 | 当前XUI产品 `da4532e722b2c494681972da6e52f35eed3fd9e4` | systemops/custom_command、custom_command_output；Task Dispatcher/Registry/Feedback；Run/RunStream；app/router/start；SystemPage/CustomCommandPanel与REST；command contract/IPC registry/dispatch、RunAgent；CLI forwardCommand | 直接复用单Task/队列、一次admission、UTF-8双流生产者、原Feedback/库/Tasks、shared auth/trust、同CLI/UDS unary。原F11写完整command不能承载secret；RunStream无stdin，选现Run。缺system.command provider和新source必须补实，不复活accepted2235/2041 |
