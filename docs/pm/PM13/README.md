@@ -23,7 +23,9 @@
 
 assigned `/work/xui/.worktrees/pm13-command-templates-2250`，唯一分支 `codex/pm13-command-templates-2250`，产品基线 `da4532e7`、首授权 `60114a64`。4210已沿唯一PM02 result真实同Role换绑：现PM actual `01a1df75-8263-72e2-922f-9d24581abf85`（Sol/max、never/full、capi），直属稳定SUP当前已真实takeover为 `01a1e21f-0b31-7d73-9833-6ded53a669bb`（2026-11-16用户手动恢复、Astra/high、assigned `/work/xui`），原SUP1df94最新1e21e自然completed/error=null/完整queue0后换绑、归档独立，旧SUP1df25 archive.complete；旧PM1de66最新1df7d自然completed/error=null、完整queue空、同turnrelease及archive.complete均核。此前4148/首result和全部原件保Task，不复用旧已完成result或创建新Role。
 
-当前 [第八有限区间](workers/command-templates.md#当前第八有限区间seed当前地址与一次完整正常结果) 已由稳定SUP真实sup4245指令明确：原31测试仅TestCommandTemplateProductionSeed114 host literal .23→.6，保全校验和全部seed逻辑、其他30文件不改，原五材料只必要host/actual/root04/有效budget/完整browserprepare适配；原53路径/17PM文档/完整目标保持。同W依赖前真实全文取得当前合同/本次差量，完整自有新预封/完整browser同exe实启prepare后，只一次新完整六步与当次两步归还/ownedwriter，或首新重要反证给PM高层核交SUP，后者在处理turn落实下一有限段或同Role唯一接续；无PM独验/Waccept/merge或自动第二normal授权。
+当前 [仅安全有限区间](workers/command-templates.md#当前仅安全有限区间normal04-owner核与必要归还) 已由sup4252实际明确：同原PM/W只一次有界owner/boot/savepoint/精确对象只读核，PM先核非私证据，原合同满足即同W必要安全归还，不等普通SUP审批；未知owner/boot/原件冲突交回。原root04/9组/run/端点/Wjournal-CA保持，31+5源码474ad不产品修正，只同W自有.local安全脚本/收据，17文档PM单写。当前writer_returned=false，先完整静止逐项回置再原standard enabled-active/新PID/UDS/strictSSH及owned/SSH终态，PM核后才交回。
+
+第八首真实normal重要反证4252已到界：完整新prepare595.825s/六binary/完整Chromium141同exe实启exit0已PM实际核；normal04仅一次36.789618s/exit1，首Cancel select已找到但选项缺失超时，未到preview/Confirm/产品六case。restore最先Core inactive guard阻断，实际state/PID未知、远端Agent/fixture/journal/CA/runtime/原件回置未由该调用执行，两步归还/远端owned0未证。WTask0报告不冒PM SQL独验。旧第五事实与所有失败保存点不替代本次安全；完整2250/2251目标未验未accept。
 
 历史 [第七有限区间（已到界）](workers/command-templates.md#第七有限区间已到界首源级反证与写权交清) 已在W4242首次源级反证到界：W4241全文取得93ee1c09 Task427/current/92表/53顺序，三全球纯文档89f仅3path在原detached真实集成b078555e，blob与PM/main相同、产品/材料仍ad7。PM独立核12非私料hash、完整seed单元及runner实际消费次序：31测试内TestCommandTemplateProductionSeed第114行必须host.23，当前真.6会被拒，prepare只编译、normal暂切部署后才调用；未运行该失败。一行.literal .23→.6保全部校验的proposal未应用，七段五材料许可不允许自行扩到此31测试文件。新预封/build/prepare/normal/Task/VM认证SSH观察变更均0，未创建新localrun根、无本次保存点/两项归还/fresh原健康证明。W1e23c自然completed/errornull/fullqueue0与本题owned0核后，PM03:02:48Z在原resource登记本段writer_returned=true、当前normal授权0。完整2250/2251能力未accept/delivered，无PM独验/Waccept/merge权限；首高层checkpoint由稳定SUP在处理turn落实下一有限段或原Role唯一接续。
 
@@ -39,7 +41,7 @@ assigned `/work/xui/.worktrees/pm13-command-templates-2250`，唯一分支 `code
 
 SUP4181精确补充已由PM落实原Task/三个catalog并push `7c657314879f1b76bde5937d8968ea809b1fc8ba`：C25-F10真实Calls含C01-F29、C01-F58及C05-F04 stdin，原C01-F29 Worker task行追加本题，N12已决关系一致同步。535原单元/所有无关字段、caller、edge与owner/points保持；这是W源码6a039895的接线记录，完整normal/PM验收未交。已实际下发原同W取得版本，父第四区间原4160/4170/4176/4181依据及结束条件不重置。此前W材料 `9b4aa321a0564df5dd98497510481d2a83854351` 的新根prepare已失败，首dat解压停留原因未证，前4728 Chromium600秒超时/缺launch-build.json原件保留，normal/SSH/VM0；独立input/expected不改。
 
-**当前接续点与预算：** 第七checkpoint4245已被SUP全文处理，其单行source阻断准确转为第八实施权，不是自动scope放宽。原同W b078/full427取版和第七returned只历史，第八先当前合同/差量全文取得及singlewriter fresh→必要一行/五材料→新独立input/完整手写expected预封和browser实启prepare→一次完整六步/当次两步归还/owned退出写权交回；新根w-normal-04-juniper仅VM23当前.6，VM22.5/NAS不动，原9组/run/33551-32551-32550/Wjournal-CA及保护标准不扩。2026-11-16 UTCprepare04:30/entry04:35/stopnew05:05/beginreturn05:07/ownedwriter05:30/PMcheckpoint05:40，准备完成可提前进入、余量不足长步骤不新开，旧午夜/第七guard已关闭。原第五静止-active两事实/adapterfailed与nonfresh-direct限制直接复用，不重probe/static/start，旧失败/root/private/cache/refs/seals保原址；没有新保存点不冒归还，产品完整目标仍未accept/delivered。 [当前有限区间与三依据](workers/command-templates.md#当前第八有限区间seed当前地址与一次完整正常结果)
+**当前接续点：** 原实际W1df4f在root04保管本次原件且returnedfalse。先当前只安全权限/准确取版和resource→一次有界owner与保存点核→PM独立事实核→仅有据必要静止回置/标准active两步及owned-SSH→准确writer交清/checkpoint，或先真实冲突交SUP。无新产品normal、选项诊断修正、PM独验/Waccept/merge，不用文档尾务或产品动作填充安全等待。私料边界更正留原件，后续只核明确allowed材料；owner/路径/boot/保全或可靠性冲突无充分依据同Role交清。 [当前完整Task](workers/command-templates.md#当前仅安全有限区间normal04-owner核与必要归还)
 
 ## System 自存快捷命令 #2235
 

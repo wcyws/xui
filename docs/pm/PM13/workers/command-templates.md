@@ -8,7 +8,21 @@
 
 assigned `/work/xui/.worktrees/pm13-command-templates-2250`，唯一分支 `codex/pm13-command-templates-2250`，产品基线 `da4532e722b2c494681972da6e52f35eed3fd9e4`。首完整冻结为 `4381c444`，仅回执 `7a453c91`、已决来源/交清增量 `e960efa4`、前任最后版本 `5f19ebfb` 均保留。现唯一 PM actual 为 `01a1df75-8263-72e2-922f-9d24581abf85`，沿前任最近实际 `gpt-6.1-sol/max`、never/full，使用 capi 自有 HOME/CODEX_HOME；本次PM02换绑及唯一request/result取下方checkpoint，此前接续事实在末段保留。无 helper/Reviewer。
 
-## 当前第八有限区间：seed当前地址与一次完整正常结果
+## 当前仅安全有限区间：normal04 owner核与必要归还
+
+稳定SUP actual1e21f已实际下发sup4252-normal04-safe-owner-return-only（正文SHA47cbf794019a2f13f4f3995c7ad902cf4c1886322ca10b4316aec560b49655e5），明确原同PM1df75/Sol-max与唯一W1df4f/Sol-high只续一个安全区间。第八首真实normal04已到重要反证：新源474ad完整prepare595.825秒/exit0/完整Chromium同exe实启是真成果；normal03:56:32至03:57:09、36.789618秒/exit1/唯一marker1，首Cancel的select已找到但选项缺失30秒超时，尚未到preview/Confirm/产品六case。finally最先Core必须inactive的guard失败，实际state/PID/owner未打印；在停止远端Agent/fixture/journal、CA、原件/runtime回置、静止比较和原start之前，不能冒本次两步归还或远端owned0。当前产品normal权关闭，writer_returned=false保留原实际W责任。
+
+**一次有界必要只读owner核：** 仅原VM23当前10.1.2.6及root04/原9组/run，核当前机器/boot与本次before、marker、stationary/moved/originals/trust/runtime保护件存在/完整性/安全metadata-hash，Core/Agent实际ActiveState/SubState/MainPID/starttime/unit/标准binary-exe/配置路径及归属、fixture/journal/UDS/端点、本地owned与SSH。不开原SQLite，不读原配置业务内容或公开secret/完整敏感argv，不扫旧根或重复第五probe。只用已明确非私料入口；PM不因源码可见/metadata推定私料可读，本次读取边界更正和原件在自有interval-06-eighth-normal4/private-boundary-correction.md，直接seal读取不作核验依据。
+
+**先核证据再必要归还：** PM先独立核本次非私料owner/savepoint，符合原合同即可让同W执行必要安全归还，不另等SUP普通审批。仅停已证本题测试对象或明确原标准服务且恢复确需停下的精确对象；Core二进制只读，不盲重放restore/删放owner guard。未知owner、机器/boot变化、原件缺失或矛盾是实际冲突，保现状交SUP，不自行推断。保存全部失败与现场对象，按actual moved回原件、清理已证拥有的fixture/journal/CA-trust/runtime，先完整原canonical及实际SQLite全集合静止逐项一致，再原标准enabled-active/新PID/UDS/strictSSH和原身份；不手删sidecar/回滚旧DB/混旧根保存点/弱化比较/清空历史/无界重试。有限状态等候和必要动作复核是安全归还，不是新normal。
+
+**单writer与本任结束点：** 原resource仍PM单写、owner1df75/soleW1df4f/returnedfalse。全本地owned与SSH终态、两步归还经PM独立高层核才实际returnedtrue；此前不pause/close/release挡住返回、PM不并发远端写。原33551/32551-32550/Wjournal-CA/SSH-auth-hostkeys边界不扩，VM22.5/NAS不动。31产品测试与5材料保持474ad，不作产品修正；只同W自有.local最小安全脚本/收据，17文档PM单写、53路径/92表与完整Goal保持，所有旧新根/失败/预封/private/refs/cache原址保留。止于首实际两步归还+owned/SSH+writer交清或首具体真实冲突的PM高层checkpoint，由SUP当次明确接续/同Role交接；没有模板选项诊断修正、第二normal、PM不同输入独验/Waccept/merge权限。
+
+**续任复核与实际入口：** 连续性收益限同W亲历root04暂切且仍持保存点、PM刚核完整451/源差异及两个first error/guard顺序，接同一安全责任链能避免拆writer或混原件。真实当前Core owner仍未知，不据源码归因；25个非私入口和W4250逐六步已证未证/本地owned0待实际独立核，Task0不冒SQL亲验。私料读取边界已向SUP交清并撤回相关表述，安全判断只用新明确非私证据，不作未来产品独验资格假定。owner/53path/身份或boot/原件保存点/保全比较冲突、证据或上下文可靠性变化提前反思，无充分依据同Role交清，不无限续任。精确执行权、当前取得/owner核/归还结果取原resource及自有.local/command-templates/interval-07-normal04-safe-return/。
+
+## 第八有限区间（已到首反证）：seed当前地址与一次完整正常结果
+
+> 第八完整准备与首normal失败保以下历史；当前仅安全权限取上方，旧正常预算不再授新产品执行。
 
 稳定SUP actual1e21f已独立全文处理PM checkpoint4245及五份高层源、a545完整433合同/92表53、W b078的seed完整90–208与runner消费点，并实际下发 `sup4245-seed-host-eighth-normal-interval`（正文SHA256 `acd5b6c5b08b2be16b82f221c8b37dccf075dcfd3c8f1e6eae03c3562b07202d`）。同一PM1df75/Sol-max/原assigned及唯一branch、唯一完整W1df4f/Sol-high/原assigned-detached/capi never-full保持，不新Role/helper/第二实现分支/能力。完整Goal、31产品测试+5材料W单写/17文档PM单写及精确53/92表行不变；第七433/W427及0执行/反证交清只保历史，本段依赖前W须真实Git全文取得当前完整行为合同/必要current和本次差量，PM独立核安全取得/理解，不以发链接或普通ACK冒完成。
 
