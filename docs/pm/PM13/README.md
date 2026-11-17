@@ -21,6 +21,8 @@
 
 稳定SUPERVISOR实际 `01a1e957-05b9-7460-b277-40ca2b10bede`（root/Astra-high），PM实际 `01a1e944-1e81-7050-85b3-5c615390c897`（root/Astra-medium），唯一W实际 `01a1e8fc-acfd-79f0-9085-6388126086c9`（root/Sol-high）；原assigned/PM branch/W detached474ad、31+5/17单写及53路径/92表不变。原resource仍唯一权威，returnedfalse、恢复两总门false。
 
+当前执行依据为 `sup4608-fixed-producer-existing-filter-once`：采用已核固定producer的现有fstat整数来源与consumer既有全局过滤，撤销尚未实施的二键专属整数前置，不删任何guard、不新增类型/位置校验。原唯一W继任真实执行权和完整保管交清后，只合并真实PM/W身份与schema.keys准确补anchor_dev/anchor_ino及直接pins；以合成安全数据经实际consumer验证正常/失败记录保留两整数和未知键拒绝，不重跑历史矩阵或现场。PM已全文10项原候选（expected含301 trust成员），并核原control准确许可/hash及12采用子树、嵌入CONTROL逐字段相等；仍须独核修订与必要验证、完整G/正常失败/partial-rename工具退出预算，尚未签permit或现场。SUP手动交接不暂停该已授段，首新增准确冲突或原唯一窗口结果仍报稳定SUP；不自动扩段。
+
 2026-11-17 PM4582已沿唯一result实际接续，旧PM1e4bd归档完成，原resource仅PM管理owner交本人，同soleW1e8fc及全部原责任/门/计数不变。4586提前owner断言已撤回，11:38:23Z真实交接及完整其它字段不变见原interval20的pm4582-resource-transfer.json。本任首源/owner冲突：4581候选read4572.py固定旧PM1e4bd，实际approved_permit要求resource.owner_thread及permit.PM_actual同旧PM，与现合法owner1e944不相容；必要真实入口静态核明，未运行候选。本人10项manifest许可/hash/bytes通过，但完整schema/expected/G/正常失败预算未审成，不能冒完整通过或预算失败。已decision4590交直属SUP，建议下一有限段同PM同W仅准确更新绑定/pins后完成原独审；未获新段不修源、不签permit、不现场。入口pm4582-first-source-owner-conflict.md，完整产品未交。
 
 SUP4590随后明确一次仅当前PM绑定窄适配及原完整审查；首业务前发现原W已登记auto4592可靠性交接、停止新增业务/候选修改。PM许可/hash全文核其两安全交接件及live handoff后，以decision4596交回该首控制前置冲突：不让旧W带交接决定继续修源，不擅自把仅PM身份差量扩大到新W身份。当前未派修/未改源/未现场；建议沿原PM创建权唯一同RoleW接续、实接保管后准确适配双方真实身份，再完成原全源/G/预算独审。4592未实际交清前不冒已处理，完整产品未交。
