@@ -16,7 +16,9 @@
 
 SUP4590随后明确一次仅当前PM绑定窄适配及原完整审查；首业务前发现原W已登记auto4592可靠性交接、停止新增业务/候选修改。PM许可/hash全文核其两安全交接件及live handoff后，以decision4596交回该首控制前置冲突：不让旧W带交接决定继续修源，不擅自把仅PM身份差量扩大到新W身份。当前未派修/未改源/未现场；建议沿原PM创建权唯一同RoleW接续、实接保管后准确适配双方真实身份，再完成原全源/G/预算独审。4592未实际交清前不冒已处理，完整产品未交。
 
-SUP实际1e957的 `sup4596-W-control-custody-real-identities-once` 已明确下一有限段：PM沿原4592办理唯一同RoleW继任，独核实际配置/理解/执行权与完整责任后，仅原resource的writer_thread转实际继任，owner保持PM1e944；创建不冒保管。其后保全旧4581候选，只一次最小适配真实PM/W身份及直接pins/manifest引用，不改固定业务expected、原12+3、完整G或预算；身份与业务expected混合则交首冲突。PM补完全部未审准确源/schema/expected/control及嵌入CONTROL/producer-safe_remote-consumer/正常失败退出与总预算，审成后可自行签原同一未执行窗口一次permit。当前未创建新W候选、未修源/permit/现场；以实际接续回执更新，不重派整份4581准备。止于下一首准确冲突或唯一窗口独核结果，完整产品未交。
+SUP实际1e957的 `sup4596-W-control-custody-real-identities-once` 已明确下一有限段：PM沿原4592办理唯一同RoleW继任，独核实际配置/理解/执行权与完整责任后，仅原resource的writer_thread转实际继任，owner保持PM1e944；创建不冒保管。其后保全旧4581候选，只一次最小适配真实PM/W身份及直接pins/manifest引用，不改固定业务expected、原12+3、完整G或预算；身份与业务expected混合则交首冲突。PM补完全部未审准确源/schema/expected/control及嵌入CONTROL/producer-safe_remote-consumer/正常失败退出与总预算，审成后可自行签原同一未执行窗口一次permit。唯一同Role继任候选actual1e961已启动且配置/rollout实核，当前仍旧W1e8fc保管；未修源/permit/现场，以实际接续回执更新，不重派整份4581准备。止于下一首准确冲突或唯一窗口独核结果，完整产品未交。
+
+本段首新增跨层源冲突已由PM独核并decision4605交SUP：remote.open_proc把anchor_dev/anchor_ino写入进程身份操作target，正常kernel缺exe收据及对应失败记录保留该字段，但closed schema.keys缺这两键，真实safe_remote递归拒绝、consumer记frame_schema_rejected。仅静态源码/字段核对，未运行候选或fixture；不冒现场/预算失败。本人9/10项全文，expected仅程序核嵌入CONTROL相等，原control逐字段来源及完整G/预算总体仍未审成。停止业务适配；已创建唯一W继任只继续理解/执行权/完整保管交清，未转writer。下一字段契约修正须由SUP明确，不自动扩大仅身份差量。
 
 4556三关系静态段已完成PM独核：八旧digest与同次前后字段逐member对应；temporary-services完整expected/十保护项及archive、五unmoved完整baseline来源缺项撤销。旧内容至动作时保护尚未证，非G不可行或用户/外部provider待办。旧4459成果/phase5未到及所有旧窗口关闭计数保留。
 
