@@ -19,11 +19,13 @@
 
 ### 当前控制与有限区间
 
-稳定SUPERVISOR实际 `01a1e90f-1386-7821-b674-632828a3f2bd`（root/Astra-high），PM实际 `01a1e944-1e81-7050-85b3-5c615390c897`（root/Astra-medium），唯一W实际 `01a1e8fc-acfd-79f0-9085-6388126086c9`（root/Sol-high）；原assigned/PM branch/W detached474ad、31+5/17单写及53路径/92表不变。原resource仍唯一权威，returnedfalse、恢复两总门false。
+稳定SUPERVISOR实际 `01a1e957-05b9-7460-b277-40ca2b10bede`（root/Astra-high），PM实际 `01a1e944-1e81-7050-85b3-5c615390c897`（root/Astra-medium），唯一W实际 `01a1e8fc-acfd-79f0-9085-6388126086c9`（root/Sol-high）；原assigned/PM branch/W detached474ad、31+5/17单写及53路径/92表不变。原resource仍唯一权威，returnedfalse、恢复两总门false。
 
 2026-11-17 PM4582已沿唯一result实际接续，旧PM1e4bd归档完成，原resource仅PM管理owner交本人，同soleW1e8fc及全部原责任/门/计数不变。4586提前owner断言已撤回，11:38:23Z真实交接及完整其它字段不变见原interval20的pm4582-resource-transfer.json。本任首源/owner冲突：4581候选read4572.py固定旧PM1e4bd，实际approved_permit要求resource.owner_thread及permit.PM_actual同旧PM，与现合法owner1e944不相容；必要真实入口静态核明，未运行候选。本人10项manifest许可/hash/bytes通过，但完整schema/expected/G/正常失败预算未审成，不能冒完整通过或预算失败。已decision4590交直属SUP，建议下一有限段同PM同W仅准确更新绑定/pins后完成原独审；未获新段不修源、不签permit、不现场。入口pm4582-first-source-owner-conflict.md，完整产品未交。
 
 SUP4590随后明确一次仅当前PM绑定窄适配及原完整审查；首业务前发现原W已登记auto4592可靠性交接、停止新增业务/候选修改。PM许可/hash全文核其两安全交接件及live handoff后，以decision4596交回该首控制前置冲突：不让旧W带交接决定继续修源，不擅自把仅PM身份差量扩大到新W身份。当前未派修/未改源/未现场；建议沿原PM创建权唯一同RoleW接续、实接保管后准确适配双方真实身份，再完成原全源/G/预算独审。4592未实际交清前不冒已处理，完整产品未交。
+
+SUP实际1e957的 `sup4596-W-control-custody-real-identities-once` 已明确下一有限段：PM沿原4592办理唯一同RoleW继任，独核实际配置/理解/执行权与完整责任后，仅原resource的writer_thread转实际继任，owner保持PM1e944；创建不冒保管。其后保全旧4581候选，只一次最小适配真实PM/W身份及直接pins/manifest引用，不改固定业务expected、原12+3、完整G或预算；身份与业务expected混合则交首冲突。PM补完全部未审准确源/schema/expected/control及嵌入CONTROL/producer-safe_remote-consumer/正常失败退出与总预算，审成后可自行签原同一未执行窗口一次permit。当前未创建新W候选、未修源/permit/现场；以实际接续回执更新，不重派整份4581准备。止于下一首准确冲突或唯一窗口独核结果，完整产品未交。
 
 4556三关系静态段已完成PM独核：八旧digest与同次前后字段逐member对应；temporary-services完整expected/十保护项及archive、五unmoved完整baseline来源缺项撤销。旧内容至动作时保护尚未证，非G不可行或用户/外部provider待办。旧4459成果/phase5未到及所有旧窗口关闭计数保留。
 
