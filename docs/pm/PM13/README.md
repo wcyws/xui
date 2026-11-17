@@ -19,6 +19,8 @@
 
 ### 当前控制与有限区间
 
+当前新边界PM4626：本PM按明确manifest核bytes/hash并独读完整read/remote/entry及预算后，发现remote4572.py:455首次rooted根目录的直接os.fstat(fd)绕过现有io，未计该次syscall、512预留和声明stat JSON metadata/read_bytes。此为正常可达的另一累计账调用点，非现场超限实证；SUP4619首新准确预算冲突终点已触发，已沿原消息箱交稳定SUP决定下一有界安排。names/两schema键/身份pins尚未派工，未签permit、未执行窗口，不自行把原names许可扩为第二源修正。建议根首次fstat仅接现有io而不改G/expected/预算，尚未实施；原W唯一账号迁移/保管仍可独立交清。三依据、具体源和恢复动作见原P/pm4626-first-root-fstat-budget-conflict.md。
+
 稳定SUPERVISOR实际 `01a1e98a-eda8-7822-854d-586ba8312550`（capi/Astra-high），PM实际 `01a1e992-ea87-7881-ac73-2fb38ea64c65`（capi/Astra-medium）已按用户本轮账号迁移真实接管。原resource唯一权威已仅将owner_thread从1e944转PM1e992，完整readback SHA83b1901778ab38291ba3fd172612537efb5e63329e1f7158394c59107537de3c，其他字段不变。原root W1e961/Sol-high的4592绑定、保管及617ede19合同回执已闭合，不重做；本次唯一capi继任候选 `01a1e998-4ba0-7080-9ef8-bb26f3cd916c` 沿原W/2251/assigned/detached474ad、Sol-high启动，当前仅理解和执行权准备。PM须独核实际配置、完整合同/源/责任理解及旧执行权，真实换绑后原resource只writer_thread窄转并完整读回、取得安全保管回执后才派技术；候选创建不冒资源交清，旧writer暂仍1e961。原PM准确归档独立完成，不阻原工作。
 
 本任完整授权取SUP4619 `sup4619-capi-next-arrangement.md`：在原固定G/读集/预算内，仅修已有listxattr成功返回names后的累计记账时机，后续首失败已经入账且正常路径不双计；同次最小适配真实PM/W身份、closed schema的anchor_dev/anchor_ino两准确键及直接pins/manifest。旧4581/4572候选原件保全。原producer仍现有proc目录FD fstat整数来源，consumer仍现有通用值过滤/未知键拒绝；SUP4608撤销的字段专属整数前置不恢复，不删guard、不加位置特判、fallback或额外层。固定业务expected不改，身份与业务expected混合不能伪造旧owner或改期望。
