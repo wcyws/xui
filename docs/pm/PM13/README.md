@@ -19,17 +19,21 @@
 
 ### 当前控制与有限区间
 
-稳定SUPERVISOR实际 `01a1e8e6-1d01-7572-b9e6-20ae9f2a54de`（root/Astra-high），PM实际 `01a1e4bd-75f9-7560-97c5-57daa6004758`（root/Astra-medium），唯一W实际 `01a1e8b0-eb3b-7c93-b367-7c434e3b8b82`（root/Sol-high）；原assigned/PM branch/W detached474ad、31+5/17单写及53路径/92表不变。原resource仍唯一权威，returnedfalse、恢复两总门false。
+稳定SUPERVISOR实际 `01a1e90f-1386-7821-b674-632828a3f2bd`（root/Astra-high），PM实际 `01a1e4bd-75f9-7560-97c5-57daa6004758`（root/Astra-medium），唯一W实际 `01a1e8fc-acfd-79f0-9085-6388126086c9`（root/Sol-high）；原assigned/PM branch/W detached474ad、31+5/17单写及53路径/92表不变。原resource仍唯一权威，returnedfalse、恢复两总门false。
 
 4556三关系静态段已完成PM独核：八旧digest与同次前后字段逐member对应；temporary-services完整expected/十保护项及archive、五unmoved完整baseline来源缺项撤销。旧内容至动作时保护尚未证，非G不可行或用户/外部provider待办。旧4459成果/phase5未到及所有旧窗口关闭计数保留。
 
 本段依据 `sup4556-fresh-content-complete-G-once`，明确选择动作当次内容等固定保存点：新独立条件窗口仅原W内存流式摘要固定8个originals regular（49017566bytes）、canonical-save.tar（86773760bytes）和五unmoved中的3regular（37720815bytes），合计12项173512141bytes。此差量仅替代本新窗口“不重读八内容”限制；禁止解析/提取/输出/复制内容、SQLite查询或读额外canonical测试内容，PM/SUP只审安全投影。固定expected、准确group-member、nofollow/noatime、前后identity/规定metadata/xattrs与完整成员保护不降。
 
+4572首源读集差量已独核；本段依据 `sup4572-three-exact-content-full-G-once` 在同一尚未执行的4556窗口增加三个准确对象内存摘要：R/new-objects/xui-pm13-2250-w-journal.service按原expected size157/SHA50f25d32及完整metadata/xattrs；R/new-objects/xui-pm13-2250-w.crt按原expected size1151/SHA3d7458c7及完整metadata/xattrs；R/tls.crt保留同一固定CA SHA，前向容量上限1151bytes，不冒其历史size或新增完整baseline。第三项先核实际regular/路径对应/size，未知、负值或超过1151先停；0–1151按实际size有界完整读取，不截断算hash、不要求size等1151冒旧guard。三项前后身份/规定metadata/xattrs稳定，仅安全投影，不解析/输出/复制正文，不删原sha保护。
+
+12+3单遍内容上限173514600bytes（三项上限2459），不含保护记录/trust-before/bundle/procFD或有限重复guard，实际完整源须固定全部次数/总读量与正常失败出口；180/240/265秒、64KiB及最多一次连接/认证/批次不增。未知尚未审成不冒预算失败。原窗口计数不重置，当前新source/schema/permit/现场仍0。首准确源/权限/保护覆盖/owner/完整预算冲突或唯一窗口PM独核结果即到界，不能自动第二段。真实保管已由PM独核转soleW1e8fc，旧W准确归档完成，不重做交接。
+
 PM先审明确manifest许可/hash、完整源/直接调用/安全输出/失败退出及实际总读量/PID/FD/成员预算；通过才签新独立permit管理原W最多一次strict连接/认证/远端批次。remote工作及退出180秒、SSH收流关闭240秒、本地入口含wait265秒、安全输出64KiB不增，不连测速/预probe、不重试。共享profile及准确pin只由原W在本次窄内存消费；源准备不等于获准实际执行，当前新permit未签/现场0。
 
 固定12项当次内容等值只补内容关系，不替完整G：同machine/boot/root04、真实soleW/无并发、完整保护记录/四保管/五unmoved/runtime、原unit/tree/flags/enabled/MainPID0且inactive或failed、无live/residual/DBwriter及固定fixture/journal/32551-32550/相关namespace-FD覆盖均须成立。未知/拒绝/变化/超限停。原trust-before、两trust top和唯一bundle许可沿4530；仅所有G与前trust仅多准确两member、07:37全metadata/target/xattrs及receiver原父同FS/非重定向/专属空缺成立，才逐项rename两link本体至原R/new-objects/trust-links-return-01，随后完整trust比较。两次非事务，首冲突保实际位置，不补跑/回滚。
 
-本任仅最小源审到首具体冲突，或条件成立后一次窗口首结果经PM独核交SUP；不自动第二内容/现场段或四moved/runtime。旧4480held、local2061771/start9303339及完整后代孤儿/exe-only/33551责任不销；无stop/kill/resetfailed、journalCA/update/hooks重放、四moved/runtime/start/产品normal/PM终验/accept/merge。全部原件/private/失败/refs/cache保留，完整归还与产品六步未交。入口为PM原interval20的sup4556-fresh-content-complete-G-once.md、three-protection4546-PM-first-result.md、current-next.json；下方历史窗口不覆盖本段。
+本任按SUP4572仅最小源审到首具体冲突，或条件成立后一次窗口首结果经PM独核交SUP；不自动第二内容/现场段或四moved/runtime。旧4480held、local2061771/start9303339及完整后代孤儿/exe-only/33551责任不销；无stop/kill/resetfailed、journalCA/update/hooks重放、四moved/runtime/start/产品normal/PM终验/accept/merge。全部原件/private/失败/refs/cache保留，完整归还与产品六步未交。入口为PM原interval20的sup4572-three-exact-content-full-G-once.md、sup4556-fresh-content-complete-G-once.md、fresh4556-PM-first-source-conflict.md、current-next.json；下方历史窗口不覆盖本段。
 
 
 
