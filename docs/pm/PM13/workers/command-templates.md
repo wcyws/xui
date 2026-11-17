@@ -10,6 +10,14 @@
 
 ## 当前安全未归还：动作当次完整内容与两link条件窗口
 
+PM4692已完成SUP4685唯一journal not-found离线候选首份独立实质审查。28项明确PM许可/privatefalse/bytes-SHA全核，W已实际取得df80b59完整Task/README和从ae2ca9a的完整差量；新root专属收据、完整差量/实际unit/main phase1/5/11/sample/cleanup/consumer/预封输入断言结果亲核。仅remote.unit增加180bytes，新remote63123/SHA68d75a1b160107f3932c776e7b880d89428e2639b66cc2bfcb7a4a8c6eb95d29；其他remote顶层AST、reader/schema/entry/expected逐字保持。完整谓词符合授权：仅index3且实际LoadState=not-found，精确七键空ExecStart或精确六键唯一缺ExecStart，原returncode0or1/MainPID0/inactive/dead/ControlGroup空/UnitFileState空全成立；不补缺键成空、不放其他缺/多/重复键，其他unit/状态七键和原flags/SSH active保持，原not-found未新增stderr0门。
+
+预封17:06:59Z inputs2362/e42d11f1与expected2496/00566810，首次17:09:31Z八case实际unit/unique/io/account/cleanup和既有consume/safeRemote通过：七键空/六键缺行接受，非空/错unit/非not-found/其他缺键/extra/duplicate拒绝；合法六键仍返回缺失字段，consumer精确end==frame/protocoltrue/firstfailnull。无候选失败/修正/重跑，PM只读核原代码输入断言结果，局部gap envelope不冒main/全G。PM比较命令括号语法错误和摘录尾LF约定差已保留并定向纠正，不改候选/期待且不冒候选失败。实际静态payload31249→31304/command31550→31605均符合原界；纯内存差量无新增IO/退出，完整正常失败partial/G预算按PM4638/4672/4676准确版复用。
+
+首独审结论P/pm4692-journal-offline-independent-review.md、independent-comparisons-safe、W-acquisition-independent-review明确SUP_read_allowed=true/private=false，W原件权限不外扩。该候选符合离线表示政策；现场缺键/状态、目标systemd版本补丁、D-Bus空数组/根因仍unknown，完整G和两link最后位置未证。reader/entry仍原已关闭sup4662 RUN/许可，新pins不是现场授权。resource82276/5970de28、六1/1/1/1/0/0/所有旧耗窗、两恢复门false/returnedfalse、新observerheldfalse但后代unproven和全部旧held不变，7partial content108585不冒零读；无新现场/permit/normal/产品acceptmerge/delivered。
+
+本任三依据对应的同源打印语义→状态谓词→consumer/预算离线闭环已完成，首独立实质结果使本段依据失效。以decision交稳定SUP actual1ea57当turn复议下一有限安排或唯一接续，不自动第二策略/窗口。最短建议由SUP据已审候选和保留unknown决定是否另授必要入口/pins适配及一次新完整G条件窗，本PM未签许可、不先设版本/旧stdout探针门。原W仅保管并取得必要本结果正文，普通收口不挡SUP决定；完整原产品合同/53paths/92表、31+5冻结、17文档PM单写和全部原件保全。以下原授权和历史结果原文保留，当前执行状态以上述首独审到界为准。
+
 当前明确接续为稳定SUP1ea57的sup4685-journal-not-found-offline-20261117：原PM1e992/Astra-medium管理唯一W1e998/Sol-high，仅在W原assigned自有.local/command-templates/sup4685-journal-not-found-offline/形成一个保全旧版的离线候选。执行owner先核准确目录专属/不存在，冲突原址保留交回，不换路径盲试；原sup4662 candidate/result-once/所有旧版不动。仅改remote.unit状态相关键形状/not-found次序与必要pins/manifest，原fixedexpected81564/024111e8、CONTROL业务值、safe schema/consumer、resource82276/5970de28保持。
 
 新表示合同准确为：仅index3准确journal且真实LoadState=not-found，允许精确原七键且ExecStart空，或精确原六键且唯一缺ExecStart；无其他缺键、额外/重复键，原returncode0或1、MainPID0、inactive/dead、ControlGroup空、UnitFileState空全成立。存在非空ExecStart仍拒绝；index0–2及journal非not-found仍原七键及所有值/flags/SSH active检查。不得缺行补成“观测到空串”、全局get-default/跳unit或删guard；原UTF8/逐行unique、双流wait/cleanup/错误策略保持，不给原not-found加stderr0门。公共v255仅支持此特定表示政策；现场具体缺键/状态、目标版本/补丁仍unknown，不声称根因修复，不新增raw/键集输出或取样前置门。
