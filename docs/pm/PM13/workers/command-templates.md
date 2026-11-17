@@ -10,7 +10,11 @@
 
 ## 当前安全未归还：动作当次完整内容与两link条件窗口
 
-稳定SUPERVISOR实际 `01a1e98a-eda8-7822-854d-586ba8312550`（capi/Astra-high），PM实际 `01a1e992-ea87-7881-ac73-2fb38ea64c65`（capi/Astra-medium），原W唯一capi继任实际 `01a1e998-4ba0-7080-9ef8-bb26f3cd916c`（Sol-high）均已真实换绑，原assigned/PM分支/W detached474ad保持。原PM管理owner窄转后SHA83b19017；13:18:47Z唯一原resource仅writer_thread从root1e961窄转新W1e998，完整readback SHA2bbbc87d2d6ea4ec1c0c3770c00b6af889dfb3b3f21f999a9929bbfd2e3a5d28，77306bytes、其他全部字段不变。PM已核W完整理解/配置/旧自然终态空队列/实际绑定；本次W已全文核原resource与before/after，安全保管回执11598bytes/SHA c7827c17af6810989432467b1123d61e6c588679b41a1873077a9a5617ea5f78已获PM独核，全部旧责任和准确5e36ced8合同实际取得均已交清；13:25:08Z向该实际W派同候选完整计账接线修正/必要合成验证，非现场permit。原4592成果与保管/617ede回执不重做，旧PM/W准确归档独立不挡业务；候选创建不冒保管。
+当前下一有限安排：真实接管的SUP1e9dd按sup4644-bound-type-evidence-readonly-20261117授权原PM本人只读既有明确许可非私源/安全首结果及定向Linux官方proc ABI/实现公共来源，核完整identity/status parser、类型分类/consumer调用关系、历史实际保留字段/具体缺键unknown、ABI适用性及一个最短下一建议。本次不新增现场或本机proc采样，不执行候选/entry/SSH，不改类型策略/guard/源/G/expected/预算/保护/读集，不开第二窗口；旧permit/once已消耗不复用。53paths/92表、31产品测试+5材料冻结及原17文档单写保持。原PM自核适任：刚独审同一源和首结果，已有准确许可/版本及完整新旧held边界可直接复用；本次只核语义和保留证据，不需重建全史或新增私料，立即换任将重复该必要理解。已核源审与历史实证/未证范围清楚，无在途源写/现场；终点为首份PM独立实质结论或更早不可消解来源/许可/owner/固定约束冲突，出现上下文不可靠则提前交回。首结论安全高层checkpoint/decision交稳定SUP，由SUP复议下一有限段或唯一交接；此依据不支持自动修源或执行。af2a三Issue及实际W取得/关闭资源保管收口已PM4649独核完成，不重做迁移或旧取得。
+
+以下SUP4626范围与首结果为已结束区间的有效记录，保留固定事实与约束；当前调查范围以上段为准。
+
+稳定SUPERVISOR实际 `01a1e9dd-8e1b-7900-a02d-a16bb9460eba`（capi/Astra-high），PM实际 `01a1e992-ea87-7881-ac73-2fb38ea64c65`（capi/Astra-medium），原W唯一capi继任实际 `01a1e998-4ba0-7080-9ef8-bb26f3cd916c`（Sol-high）均已真实换绑，原assigned/PM分支/W detached474ad保持。原PM管理owner窄转后SHA83b19017；13:18:47Z唯一原resource仅writer_thread从root1e961窄转新W1e998，完整readback SHA2bbbc87d2d6ea4ec1c0c3770c00b6af889dfb3b3f21f999a9929bbfd2e3a5d28，77306bytes、其他全部字段不变。PM已核W完整理解/配置/旧自然终态空队列/实际绑定；本次W已全文核原resource与before/after，安全保管回执11598bytes/SHA c7827c17af6810989432467b1123d61e6c588679b41a1873077a9a5617ea5f78已获PM独核，全部旧责任和准确5e36ced8合同实际取得均已交清；13:25:08Z向该实际W派同候选完整计账接线修正/必要合成验证，非现场permit。原4592成果与保管/617ede回执不重做，旧PM/W准确归档独立不挡业务；候选创建不冒保管。
 
 本任完整当前安排为SUP4626 `sup4626-accounting-next-arrangement.md`，沿SUP4619及4530/4556/4572/4608准确固定合同。PM4626首根fstat预算反证已由SUP明确接续，非新审批门：同一固定候选在原W自有.local保留旧4581/4572原件，按既有io/account机制一并修listxattr成功返回names后及时累计（后续首失败不漏、正常不双计）、首次根目录fstat接入现有io再保原meta/guard，以及完整静态审查发现的同类正常或已有失败路径真实可达漏接/漏计/双计。根fstat具体用现有io('fstat', subject('/', 'resource_directory'), os.fstat, fd)，记该次syscall、512预留和九声明stat字段JSON字节。每个同类准确调用点、来源、前后行为和必要验证记入同次差量，不逐点机械请示；不新增采样、guard、异常或类型策略、抽象层、平台及理论性全异常补强，须改变业务行为/保护语义/机制即超界。
 
