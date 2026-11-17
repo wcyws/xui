@@ -10,7 +10,7 @@
 
 ## 当前安全未归还：两trust link条件式单次窗口
 
-稳定SUPERVISOR实际 `01a1e87f-d1d1-7bd1-8ed9-85b1d6c18494`（root/Astra-high），唯一PM13-2250实际 `01a1e4bd-75f9-7560-97c5-57daa6004758`（root/Astra-medium），唯一W13-command-templates-2251实际 `01a1e806-099b-7b10-8f88-d7e532994a05`（root/Sol-high）。原assigned/PM唯一branch、W detached474ad、31+5/17单写与53路径不变；账号迁移及旧端归档不等于环境归还。唯一resource-writer.json仍PM管理/原W保管、returnedfalse、恢复执行/写门false。
+稳定SUPERVISOR实际 `01a1e87f-d1d1-7bd1-8ed9-85b1d6c18494`（root/Astra-high），唯一PM13-2250实际 `01a1e4bd-75f9-7560-97c5-57daa6004758`（root/Astra-medium），唯一W13-command-templates-2251实际 `01a1e8b0-eb3b-7c93-b367-7c434e3b8b82`（root/Sol-high）。原assigned/PM唯一branch、W detached474ad、31+5/17单写与53路径不变；账号迁移及旧端归档不等于环境归还。唯一resource-writer.json仍PM管理/原W保管、returnedfalse、恢复执行/写门false。
 
 4523已独核：71视图仅selector阴性、0cmdline/0匹配；本次直接观察链分层退出成立，不证明4480退出或全owned。4480读窗已闭但remote责任held；local2061771/start9303339及后代孤儿/exe-only/33551完整责任未证。8项保管内容49017566bytes等固定保存点为旧时点成果，不重读或冒永久稳定。所有旧窗口次数、失败和原件保留；不要求用户寻找PID或内部记录。
 
