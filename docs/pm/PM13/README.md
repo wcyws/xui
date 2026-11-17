@@ -19,7 +19,9 @@
 
 ### 当前控制与有限区间
 
-稳定SUPERVISOR实际 `01a1e90f-1386-7821-b674-632828a3f2bd`（root/Astra-high），PM实际 `01a1e4bd-75f9-7560-97c5-57daa6004758`（root/Astra-medium），唯一W实际 `01a1e8fc-acfd-79f0-9085-6388126086c9`（root/Sol-high）；原assigned/PM branch/W detached474ad、31+5/17单写及53路径/92表不变。原resource仍唯一权威，returnedfalse、恢复两总门false。
+稳定SUPERVISOR实际 `01a1e90f-1386-7821-b674-632828a3f2bd`（root/Astra-high），PM实际 `01a1e944-1e81-7050-85b3-5c615390c897`（root/Astra-medium），唯一W实际 `01a1e8fc-acfd-79f0-9085-6388126086c9`（root/Sol-high）；原assigned/PM branch/W detached474ad、31+5/17单写及53路径/92表不变。原resource仍唯一权威，returnedfalse、恢复两总门false。
+
+2026-11-17 PM4582已沿唯一result实际接续，旧PM1e4bd归档完成，原resource仅PM管理owner交本人，同soleW1e8fc及全部原责任/门/计数不变。4586提前owner断言已撤回，11:38:23Z真实交接及完整其它字段不变见原interval20的pm4582-resource-transfer.json。本任首源/owner冲突：4581候选read4572.py固定旧PM1e4bd，实际approved_permit要求resource.owner_thread及permit.PM_actual同旧PM，与现合法owner1e944不相容；必要真实入口静态核明，未运行候选。本人10项manifest许可/hash/bytes通过，但完整schema/expected/G/正常失败预算未审成，不能冒完整通过或预算失败。已decision4590交直属SUP，建议下一有限段同PM同W仅准确更新绑定/pins后完成原独审；未获新段不修源、不签permit、不现场。入口pm4582-first-source-owner-conflict.md，完整产品未交。
 
 4556三关系静态段已完成PM独核：八旧digest与同次前后字段逐member对应；temporary-services完整expected/十保护项及archive、五unmoved完整baseline来源缺项撤销。旧内容至动作时保护尚未证，非G不可行或用户/外部provider待办。旧4459成果/phase5未到及所有旧窗口关闭计数保留。
 
@@ -27,7 +29,7 @@
 
 4572首源读集差量已独核；本段依据 `sup4572-three-exact-content-full-G-once` 在同一尚未执行的4556窗口增加三个准确对象内存摘要：R/new-objects/xui-pm13-2250-w-journal.service按原expected size157/SHA50f25d32及完整metadata/xattrs；R/new-objects/xui-pm13-2250-w.crt按原expected size1151/SHA3d7458c7及完整metadata/xattrs；R/tls.crt保留同一固定CA SHA，前向容量上限1151bytes，不冒其历史size或新增完整baseline。第三项先核实际regular/路径对应/size，未知、负值或超过1151先停；0–1151按实际size有界完整读取，不截断算hash、不要求size等1151冒旧guard。三项前后身份/规定metadata/xattrs稳定，仅安全投影，不解析/输出/复制正文，不删原sha保护。
 
-12+3单遍内容上限173514600bytes（三项上限2459），不含保护记录/trust-before/bundle/procFD或有限重复guard，实际完整源须固定全部次数/总读量与正常失败出口；180/240/265秒、64KiB及最多一次连接/认证/批次不增。未知尚未审成不冒预算失败。原窗口计数不重置，当前新source/schema/permit/现场仍0。首准确源/权限/保护覆盖/owner/完整预算冲突或唯一窗口PM独核结果即到界，不能自动第二段。真实保管已由PM独核转soleW1e8fc，旧W准确归档完成，不重做交接。
+12+3单遍内容上限173514600bytes（三项上限2459），不含保护记录/trust-before/bundle/procFD或有限重复guard，实际完整源须固定全部次数/总读量与正常失败出口；180/240/265秒、64KiB及最多一次连接/认证/批次不增。未知尚未审成不冒预算失败。原窗口计数不重置；原4581首source/schema候选已形成，permit未签/现场0。首准确源/权限/保护覆盖/owner/完整预算冲突或唯一窗口PM独核结果即到界，不能自动第二段。真实保管已由PM独核转soleW1e8fc，旧W准确归档完成，不重做交接。
 
 PM先审明确manifest许可/hash、完整源/直接调用/安全输出/失败退出及实际总读量/PID/FD/成员预算；通过才签新独立permit管理原W最多一次strict连接/认证/远端批次。remote工作及退出180秒、SSH收流关闭240秒、本地入口含wait265秒、安全输出64KiB不增，不连测速/预probe、不重试。共享profile及准确pin只由原W在本次窄内存消费；源准备不等于获准实际执行，当前新permit未签/现场0。
 
