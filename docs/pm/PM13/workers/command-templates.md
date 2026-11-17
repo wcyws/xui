@@ -14,6 +14,8 @@
 
 2026-11-17 PM4582已沿唯一result实际接续，旧PM1e4bd归档完成，原resource仅PM管理owner交本人，同soleW1e8fc及全部原责任/门/计数不变。4586提前owner断言已撤回，11:38:23Z真实交接及完整其它字段不变见原interval20的pm4582-resource-transfer.json。本任首源/owner冲突：4581候选read4572.py固定旧PM1e4bd，实际approved_permit要求resource.owner_thread及permit.PM_actual同旧PM，与现合法owner1e944不相容；必要真实入口静态核明，未运行候选。本人10项manifest许可/hash/bytes通过，但完整schema/expected/G/正常失败预算未审成，不能冒完整通过或预算失败。已decision4590交直属SUP，建议下一有限段同PM同W仅准确更新绑定/pins后完成原独审；未获新段不修源、不签permit、不现场。入口pm4582-first-source-owner-conflict.md，完整产品未交。
 
+SUP4590随后明确一次仅当前PM绑定窄适配及原完整审查；首业务前发现原W已登记auto4592可靠性交接、停止新增业务/候选修改。PM许可/hash全文核其两安全交接件及live handoff后，以decision4596交回该首控制前置冲突：不让旧W带交接决定继续修源，不擅自把仅PM身份差量扩大到新W身份。当前未派修/未改源/未现场；建议沿原PM创建权唯一同RoleW接续、实接保管后准确适配双方真实身份，再完成原全源/G/预算独审。4592未实际交清前不冒已处理，完整产品未交。
+
 4556三关系静态段已完成PM独核：八旧digest与同次前后字段逐member对应；temporary-services完整expected/十保护项及archive、五unmoved完整baseline来源缺项撤销。旧内容至动作时保护尚未证，非G不可行或用户/外部provider待办。旧4459成果/phase5未到及所有旧窗口关闭计数保留。
 
 本段依据 `sup4556-fresh-content-complete-G-once`，明确选择动作当次内容等固定保存点：新独立条件窗口仅原W内存流式摘要固定8个originals regular（49017566bytes）、canonical-save.tar（86773760bytes）和五unmoved中的3regular（37720815bytes），合计12项173512141bytes。此差量仅替代本新窗口“不重读八内容”限制；禁止解析/提取/输出/复制内容、SQLite查询或读额外canonical测试内容，PM/SUP只审安全投影。固定expected、准确group-member、nofollow/noatime、前后identity/规定metadata/xattrs与完整成员保护不降。
