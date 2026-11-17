@@ -10,7 +10,11 @@
 
 ## 当前安全未归还：动作当次完整内容与两link条件窗口
 
-当前有限安排为已真实接管SUP1e9f9的sup4652-bound-stat-type-offline-20261117：由原PM1e992管理唯一W1e998，在原W本题.local另存保全新候选，只把当前candidate4627的类型唯一来源由status Kthread改为已完整有界读取的stat字段9/tail[6]，按明确PF_KTHREAD=0x00200000提取0/1并保原kthread载体。此为明确类型来源契约替换，不冒SUP4626记账修正；不先补目标release/build或新观察者stat/status，既有官方源足以定义离线材料差量，新增样本当前没有必要。目标内核/补丁适用性与旧具体缺键仍unknown，不称修复现场根因或保证任意Linux。
+当前单一stat类型来源离线段已完成：唯一W4660交candidate4657，PM4660独核24项明确许可/bytes/SHA、完整实际差量/相关函数/consumer、预封存输入期望/首失败/最终结果及原完整G预算复用，结论为离线候选符合SUP4652批准契约，无需扩大读集、保护、consumer或预算。new remote62943bytes/SHA a54365bf267202d6a796382d45eaceae7f03b88332300dde24e434f9d632fa73；除PF_KTHREAD常量与proc_value外全部AST不变，read/schema/entry/expected逐字不变。八项必要实际parser/exe/consumer接缝合成成立；首KeyError及原verifier保留，仅可选issue取值改get，封存输入/期望和精确remote_end相等断言未改。目标内核/补丁适用性、旧具体缺键和真实G仍unknown，不称修复现场根因；新pins无执行权、旧once不可复用。
+
+本任首份PM独立实质结论已到界：原P/pm4660-stat-type-offline-independent-review.md及pm4660-independent-static-safe.json为明确SUP_read_allowed=true/private=false的安全高层，沿稳定SUP1e9f9交回；不开放W源。三依据是同一准确源/合同/唯一W连续链、完整差量与封存证据独核的可靠性、首离线结果终点实际满足；原续任依据到点失效，不自动第二技术段。下一最短建议由真实SUP据该候选和未证适用性决定必要最小安排，不能用旧permit/pins开现场，不预设新增版本采样门槛。PM只结清本次Task/README/三Issue读回与实际W取版，原28d3准确全文取得已独核不重做。W原turn自然completed/error=null；checkpoint后working引起的4661生命周期提醒随普通取得纠正为真实依赖blocked，无新技术失败或重跑。resource78454/9b1ee424、1/1/1/0、所有新旧held、两恢复门false/returnedfalse完整保持，环境及产品未delivered/accept。
+
+本次已完成离线独审所依据的有限安排为已真实接管SUP1e9f9的sup4652-bound-stat-type-offline-20261117：由原PM1e992管理唯一W1e998，在原W本题.local另存保全新候选，只把当前candidate4627的类型唯一来源由status Kthread改为已完整有界读取的stat字段9/tail[6]，按明确PF_KTHREAD=0x00200000提取0/1并保原kthread载体。此为明确类型来源契约替换，不冒SUP4626记账修正；不先补目标release/build或新观察者stat/status，既有官方源足以定义离线材料差量，新增样本当前没有必要。目标内核/补丁适用性与旧具体缺键仍unknown，不称修复现场根因或保证任意Linux。
 
 原W仅修改必要类型解析：status保Uid四值/Pid单值、重复/形状/Pid对应，不再要求或采用Kthread。有效stat解析是类型前提，失败沿已有gap/unknown停止，不默认0。保PID/starttime、nofollow目录FD/dev/ino、完整重复身份/类型相等、ENOENT仅type=1且前后相等才归kernel_exe_not_exported；非kernel ENOENT仍失败、kernel成功exe仍原拒绝，其他cgroup/namespace/cwd/FD采样和完整G不豁免。只比较type位，不把其他动态flags加入相等；不按UID/名称/ENOENT猜类型，无status→flags fallback、跳PID或新版本/诊断/执行平台。不新增每进程读取或输出字段，read4572/schema-safe可复用即逐字保持；plan/pins/manifest同步，旧candidate/expected/permit/once原址保留，新pins绝不是新现场许可。
 
