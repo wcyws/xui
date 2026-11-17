@@ -8,15 +8,17 @@
 
 历史分配与前任记录（assigned/分支仍有效，actual已接续）：assigned `/work/xui/.worktrees/pm13-command-templates-2250`，唯一分支 `codex/pm13-command-templates-2250`，产品基线 `da4532e722b2c494681972da6e52f35eed3fd9e4`，首冻结与历任成果全部保留。现唯一PM04 actual `01a1e2e7-2a19-7010-bdcf-f534796e2ce8`，按SUP4287选择 `gpt-6-astra/medium`、capi自有HOME/CODEX_HOME、never/full；原PM03因入口预算/relay负担登记4286，06:02:45Z真实release对应turn1e29f-8606，随后自然completed/error=null/fullqueue0。本任沿checkpoint-4287唯一pm2250-successor-04-result于06:03:50Z实际finish-handoff，正确旧1e29f archive.complete独立成立。原Role/Issue/assigned/branch保持，不create/register新Role、W/helper、树或分支。
 
-## 当前安全未归还：root原链与两link动作静态判断
+## 当前安全未归还：两trust link条件式单次窗口
 
 稳定SUPERVISOR实际 `01a1e87f-d1d1-7bd1-8ed9-85b1d6c18494`（root/Astra-high），唯一PM13-2250实际 `01a1e4bd-75f9-7560-97c5-57daa6004758`（root/Astra-medium），唯一W13-command-templates-2251实际 `01a1e806-099b-7b10-8f88-d7e532994a05`（root/Sol-high）。原assigned/PM唯一branch、W detached474ad、31+5/17单写与53路径不变；账号迁移及旧端归档不等于环境归还。唯一resource-writer.json仍PM管理/原W保管、returnedfalse、恢复执行/写门false。
 
 4523已独核：71视图仅selector阴性、0cmdline/0匹配；本次直接观察链分层退出成立，不证明4480退出或全owned。4480读窗已闭但remote责任held；local2061771/start9303339及后代孤儿/exe-only/33551完整责任未证。8项保管内容49017566bytes等固定保存点为旧时点成果，不重读或冒永久稳定。所有旧窗口次数、失败和原件保留；不要求用户寻找PID或内部记录。
 
-本段依据 `sup4523-two-links-action-interference-review`：仅静态判断4330两准确trust symlink本体移存固定receiver及完整trust比较的实际干扰链/最小fresh guard，并同步原入口；无probe、SSH/VM/localproc观察或恢复写。首方案结论为有条件可行、当前G未证不能放行：原已审只读链不能直接当trust写者，已做journalCA/update不重放；下一必要证据是当次unit/tree/flags/enabled/MainPID0且inactive或failed、无live/residual/DBwriter、完整原件/保护守卫、两link全metadata/target和专属空缺同FS receiver。原完整trust比较与canonical全字段比较均保持。方案不清4480/local held、不授四moved/runtime/产品。
+本段依据 `sup4530-conditional-two-links-one-window`：原4530静态方案已核，现允许原同W在本题.local准备独立两link入口；PM全文审实际源/直接调用/许可/pins/预算后，条件全部落实可签一次专用permit。最多一次strict连接/认证/远端批次，remote工作及退出180秒、SSH收流关闭240秒、本地直接入口等待265秒、安全输出64KiB。当前仅准备，permit未签、连接/批次/rename均0；原通用恢复两门保持false。原G完整原件/保存点保护与无live/residual/DBwriter、准确unit/tree/flags/enabled/MainPID0且inactive或failed全过，才可逐项将两link本体保管至固定root04/new-objects/trust-links-return-01并完整trust比较。允许守卫通过后仅创建该专属receiver（父已存在），不覆盖、不follow、不回滚部分结果。原journalCA/update/hooks不重放，四moved/runtime/标准start/产品不在本窗。
 
-本任scope止于上述首具体判断与文档同步；首结果或准确来源/owner/权限/覆盖冲突即decision交稳定SUP决定下一有限安排，不自动观察或扩段。PM管理、原soleW继续保管，完整恢复/正常六步/PM不同输入独验/产品accept与merge均未完成。当前安全高层统一引用PM原包 `.local/command-templates/interval-20-PM04-root-attribution/two-links-action-interference-review-4523.md`、`read4512-PM-first-result.md`、`read4480-existing-failure-PM-conclusion.md`、`current-next.json`；resource authority仍原interval02单份。下方4404及更早内容为历史事实和已闭授权，不能覆盖此当前入口。
+新窗口仅原root W内存窄消费既定VM23 .6共享profile及准确pin；原machine/boot/R不变。允许原trust-before准确SHA、两trust top完整非私字段及唯一bundle内存摘要前后比较，额外regular/未知成员即停。8原件摘要复用旧时点成果不重算，若既有证据加获准fresh守卫不能建立原G则首缺项交回，不拿metadata同冒内容同；非题argv/env/DB/config/key不读。源/消费复用4506已验链，不重跑fixture或重开旧窗口，真实remote exit/child wait/SSHclose分层记录，未知不填0。
+
+本任scope止于首源/权限/覆盖/原件/owner冲突，或本次唯一窗口首结果及PM独核；decision交稳定SUP再决定有限接续或唯一交接，不自动第二连接或串接后续写。PM管理、原soleW继续保管，原4480held/local完整责任不清，完整恢复/正常六步/PM不同输入独验/产品accept与merge均未完成。当前安全高层统一引用PM原包 `.local/command-templates/interval-20-PM04-root-attribution/two-links-action-interference-review-4523.md`、`read4512-PM-first-result.md`、`read4480-existing-failure-PM-conclusion.md`、`current-next.json`；resource authority仍原interval02单份。下方4404及更早内容为历史事实和已闭授权，不能覆盖此当前入口。
 
 ## 当前仅安全有限区间：normal04 owner核与必要归还
 
