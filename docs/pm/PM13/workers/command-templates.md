@@ -10,6 +10,16 @@
 
 ## 当前安全未归还：动作当次完整内容与两link条件窗口
 
+当前明确接续为稳定SUP1ea57的sup4685-journal-not-found-offline-20261117：原PM1e992/Astra-medium管理唯一W1e998/Sol-high，仅在W原assigned自有.local/command-templates/sup4685-journal-not-found-offline/形成一个保全旧版的离线候选。执行owner先核准确目录专属/不存在，冲突原址保留交回，不换路径盲试；原sup4662 candidate/result-once/所有旧版不动。仅改remote.unit状态相关键形状/not-found次序与必要pins/manifest，原fixedexpected81564/024111e8、CONTROL业务值、safe schema/consumer、resource82276/5970de28保持。
+
+新表示合同准确为：仅index3准确journal且真实LoadState=not-found，允许精确原七键且ExecStart空，或精确原六键且唯一缺ExecStart；无其他缺键、额外/重复键，原returncode0或1、MainPID0、inactive/dead、ControlGroup空、UnitFileState空全成立。存在非空ExecStart仍拒绝；index0–2及journal非not-found仍原七键及所有值/flags/SSH active检查。不得缺行补成“观测到空串”、全局get-default/跳unit或删guard；原UTF8/逐行unique、双流wait/cleanup/错误策略保持，不给原not-found加stderr0门。公共v255仅支持此特定表示政策；现场具体缺键/状态、目标版本/补丁仍unknown，不声称根因修复，不新增raw/键集输出或取样前置门。
+
+离线证明在执行前固定安全systemctl文本/index/returncode输入和期待，走候选真实字段解析/状态检查及既有safe consumer接缝，不另写替代解析器。最小覆盖七键空/六键唯一缺行接受，以及非空ExecStart、错误unit或非not-found、其他缺键、额外/重复键拒绝；依受影响分支合并，不重跑旧8类型、七fixture20wait、全G或normal矩阵。首失败与当次源码/输入/断言/结果保留，允许同差量必要最小离线修正，不改期待凑绿。PM按新明确PM_read_allowed/private=false manifest逐项核bytes/SHA，完整差量/unit/main的phase1/5/11及consumer/投影/实际输入断言结果独审；未变G/预算按PM4638/4672/4676准确版复用，无新增采样、调用、漏计或退出改变，需其他guard/读集/schema/consumer/权限变化即交回。
+
+本任首动作三依据：fresh本人actual1e992/原assigned/Astra-medium/parent、无pause-handoff；原W actual1e998/Sol-high/原assigned clean detached474ad、idle/latest completed-errornull及原单writer/owner和82276/5970de28未变。连续收益为刚完整核同源unit/真实argv/公共打印返回链及safe保留，直接耦合该唯一表示差量；可靠性为原源、unknown、全部新旧held、无在途写入或现场清楚。本PM有限终点为该离线候选及必要合成首份独立实质结论或更早准确冲突/可靠性变化，届时本依据失效，以安全高层交稳定SUP当turn复议，不自动第二策略或现场。当前正文/三Issue先发布，再经原链由实际W取得完整新合同及必要差量，旧ee912a/ae2ca9a回执不冒新授权。
+
+本段无entry/SSH/认证、本机或VM proc/systemctl样本、新permit或版本probe；旧新once不可复用/reset/延窗。全部G/15对象、单遍173514600与全窗regular174291069/29、MAX_IO402653184/syscalls1048576/180-240-265秒/64KiB及正常失败partial账保持。六计数1/1/1/1/0/0、accepted新begin/end、7partial content108585、完整G未成、两link位置unknown，新observerheldfalse/后代unproven及旧acceptedendnull/observerheld/4480/local2061771-start9303339全后代孤儿exe-only33551不变。两恢复门false/returnedfalse、四moved/runtime/start及全部原件责任不降；31+5冻结，17文档PM单写/53paths92表/完整六步产品合同保持；无normal/终验/acceptmerge/delivered。此前只读“不唤醒W”属于已结束阶段，本次仅按上述新离线范围向原唯一W派工，不重做已成保管/迁移。以下保留既有结论和完整合同。
+
 PM4684已完成稳定SUP actual01a1ea57-75ca-7822-b548-866a96dee7fb的sup4678-unit-output-contract-readonly-20261117有限只读核对，首份独立实质结论到界。原准确argv七属性--property并不保证七行：固定systemd v255/commitdb11bab38ccf1ed257f310d29070843d4c58ea01实现中--property已置SHOW_EMPTY，但ExecStart空结构数组专用打印不出行并返回已处理，通用打印不补行；单加--all不能修复该分支。原remote line663七键guard先于index3 not-found分支，存在公开实现支持的表示不匹配。现存safe只保unit_shape/line663/related wait unit3、stdout94/stderr0/exit0，没有实际键集/缺多键/LoadState；现场具体缺键与状态仍unknown，目标systemd版本/发行补丁unknown，公共来源不反填现场。SSH index2 MainPID341/active仍符合原源专门条件。
 
 首份安全结论P/pm4684-unit-output-contract-independent-conclusion.md、pm4684-public-source-manifest.json明确SUP_read_allowed=true/private=false；实际原source许可/pins及raw内存→解析→safe落盘链已独核复用。仅建议SUP另定一段journal not-found状态相关键形状的离线候选：其余六键完整及原全部not-found值/returncode条件成立、无额外或重复键时，仅允许ExecStart空或该唯一键不出行；其他unit/状态/缺键拒绝保持。它是明确替换原七键/ExecStart直接空值证明的表示合同，不声称已证目标空数组或现场根因；本段没有实施、合成、测试或新现场。建议不预设目标样本门槛，后续若执行仍须新明确许可，原once和permit不可复用。
