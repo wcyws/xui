@@ -19,9 +19,11 @@
 
 ### 当前控制与有限区间
 
-稳定SUPERVISOR实际 `01a1e957-05b9-7460-b277-40ca2b10bede`（root/Astra-high），PM实际 `01a1e944-1e81-7050-85b3-5c615390c897`（root/Astra-medium），唯一W实际 `01a1e8fc-acfd-79f0-9085-6388126086c9`（root/Sol-high）；原assigned/PM branch/W detached474ad、31+5/17单写及53路径/92表不变。原resource仍唯一权威，returnedfalse、恢复两总门false。
+稳定SUPERVISOR实际 `01a1e957-05b9-7460-b277-40ca2b10bede`（root/Astra-high），PM实际 `01a1e944-1e81-7050-85b3-5c615390c897`（root/Astra-medium），唯一W实际 `01a1e961-c9dc-7d63-8dff-1618352a210b`（root/Sol-high）；原assigned/PM branch/W detached474ad、31+5/17单写及53路径/92表不变。原resource仍唯一权威，returnedfalse、恢复两总门false。
 
-当前执行依据为 `sup4608-fixed-producer-existing-filter-once`：采用已核固定producer的现有fstat整数来源与consumer既有全局过滤，撤销尚未实施的二键专属整数前置，不删任何guard、不新增类型/位置校验。原唯一W继任真实执行权和完整保管交清后，只合并真实PM/W身份与schema.keys准确补anchor_dev/anchor_ino及直接pins；以合成安全数据经实际consumer验证正常/失败记录保留两整数和未知键拒绝，不重跑历史矩阵或现场。PM已全文10项原候选（expected含301 trust成员），并核原control准确许可/hash及12采用子树、嵌入CONTROL逐字段相等；仍须独核修订与必要验证、完整G/正常失败/partial-rename工具退出预算，尚未签permit或现场。SUP手动交接不暂停该已授段，首新增准确冲突或原唯一窗口结果仍报稳定SUP；不自动扩段。
+2026-11-17 SUP4608本段已到首准确完整预算关系冲突：未变remote4572.py的io仅对listxattr作预留检查，attributes在取得完整names后，仅各getxattr成功才累计当前name/value；数量、名称、值或权限/deadline首失败会漏记已返回names。402653184硬累计账的完整失败证明未成立，不声称现场超限或执行失败。PM已全文10项候选、81564-byte expected全部301 trust成员及原control被采用12子树来源/嵌入CONTROL对应，完整G/预算仍未审成。未修改候选/身份/schema、未本地验证、未签permit、原窗口连接/认证/批次/rename均0；停止扩审和修源，首证据pm4608-first-xattr-accounting-conflict.md已报稳定SUP，下一准确账修正范围由接续SUP裁决，不自动扩段。
+
+原4592唯一W继任1e961已实际换绑，PM全文独核许可/hash安全理解与完整责任、fresh原Role/配置/终态后，于12:19:59Z仅将原resource.writer_thread由旧1e8fc转1e961；owner仍1e944，全部其他字段逐字段相等，完整readback SHA256 b2ac38d1d9b06f81d2e1ac04de1876b621f5b414bfc422ac667f4ef768352356，收据W4592-resource-transfer.json。旧准确archive.complete单列；4480held及local2061771/start9303339全责任不消失，两总门false/returnedfalse保持。此为真实控制/保管交清，非产品验收。SUP按用户手动交接，PM交清首冲突及剩余owner，既有两键/身份差量未实施，不能借旧授权跨首冲突自动继续。
 
 2026-11-17 PM4582已沿唯一result实际接续，旧PM1e4bd归档完成，原resource仅PM管理owner交本人，同soleW1e8fc及全部原责任/门/计数不变。4586提前owner断言已撤回，11:38:23Z真实交接及完整其它字段不变见原interval20的pm4582-resource-transfer.json。本任首源/owner冲突：4581候选read4572.py固定旧PM1e4bd，实际approved_permit要求resource.owner_thread及permit.PM_actual同旧PM，与现合法owner1e944不相容；必要真实入口静态核明，未运行候选。本人10项manifest许可/hash/bytes通过，但完整schema/expected/G/正常失败预算未审成，不能冒完整通过或预算失败。已decision4590交直属SUP，建议下一有限段同PM同W仅准确更新绑定/pins后完成原独审；未获新段不修源、不签permit、不现场。入口pm4582-first-source-owner-conflict.md，完整产品未交。
 
