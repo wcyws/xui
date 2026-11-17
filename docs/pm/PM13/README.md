@@ -19,6 +19,14 @@
 
 ### 当前控制与有限区间
 
+新stat_full_G4662窗口首结果已由PM4676独核并关闭：UTC16:14:05.943仅entry1/connection1/auth1/remote batch1/receiver mkdir0/link rename0。13项明确PM许可/bytes-SHA及全部必要safe原件、准确源完整unit/main/links_action调用已核。accepted begin/end成立、consumer protocol_successtrue/first_failurenull；首remote gap为phase1 unit_shape，line663七props键集guard、related wait unit3（journal unit），具体缺/多键unknown，不读raw猜因或修guard。unit2=ssh.service的MainPID341/active符合原源index2专门要求，不是新的停机冲突或unit3原因。phase0的11保护/9canonical/runtime_equal及7partial content108585bytes已记录，完整G/15内容/后续干扰覆盖未成；phase9未到，两link本次没有rename，但最后位置/inode未独立采证unknown，不追加probe。
+
+reader1452141/start20653748、observer1452142/start20653753真实wait/exit1、cleanup空；remote32379/start13712144 accepted end gap/exit1，4实际工具全wait/exit0/no signals，SSH4241/0双流排空及channel/client/socket/transport关闭已证。wrapper0只包装返回；本新observerheldfalse、后代unproven仍true，旧observerheld及4480/local2061771-start9303339全后代孤儿exe-only33551不消责。16:20:41Z PM只在原resource新record记真实六计数1/1/1/1/0/0、permitfalse/same_unexecuted_windowfalse和准确首结果，完整readback82276bytes/SHA5970de28030abc7930314cbc0d38a7bae04e6cbff833ec089699696ab82d3c8f；所有旧字段与9b1ee424仍全等，owner/writer/两恢复门false/returnedfalse不变。签发permit原件保留作执行证据，gate关闭和once消耗不准复用延窗。
+
+本次首独立实质结果到界：P/pm4676-first-stat-full-G-result-independent-review.md、first-result-independent-facts及window-close-resource-receipt明确SUP_read_allowed=true/private=false交稳定SUP1ea29。连续性是精确源/许可/唯一W/原件链；可靠性是完整相关源和实际计数退出已核、unit3键未知及SSH active含义清楚；结束条件实际满足使本任依据失效，不自动第二修源/窗口。下一有据建议由SUP决定既有unit3七键/not-found分支及输出证据保留边界的有限只读核对，不预设新样本门槛，不改类型/guard/expected凑过。PM仅结清当前正文三Issue与原W关闭资源/版本取得，完整环境产品未delivered/accept。
+
+以下签发/入口与完整合同为已完成该窗口的记录，首结果和关闭现状以上文为准。
+
 PM4672已完成新窗口21项许可/完整入口差量/实际caller-consumer/全部正常失败partial与新路径预算独审：新reader34921/SHA33d2c85b0094804da8e554ebcb7e2d247c2c4f986bda64eb526949a3f9ca5d97；remote62943/a54365bf、schema/directwait/expected逐字保持candidate4657，execute仅三window标签，其余reader函数AST相同。原W已实际取得676cebf完整合同，准确新根专属/新RUN及收据缺省、原控制及自然终态已核。只按原授权在resource新增stat_full_G4662记录，先false/六0回读80346/1a3b1575，再签唯一P/pm4662-stat-full-G-once-permit.json（1043bytes/SHAc1823cdefaa1f00284ba5a11ab72f14a123ca5e230a06cd812f1f496a77221ad）并开新gate，完整readback80550/SHA b654f0b297bfc1cad9d492139fa2fec96fa96e6aca13f1bf64d3b227e68c2b03；全部旧字段/计数/两恢复门/returnedfalse/owner-writer/新旧held保持。真实UTC签发2026-11-17T16:11:13Z，截止16:31:13Z，最迟入口16:26:48Z留足265秒；过期未进交回不延窗。16:12:12Z唯一执行令pm4662-stat-full-G-execute-once已投原W1e998首turn1ea47-bb75，传输accepted不冒实际进入或结果；新六计数0为签发前事实，首结果尚待PM独核关闭记账。普通SUP不二次审批，原W只按精确许可核后一次执行；不自动第二修源/现场。
 
 当前有限安排为真实换绑SUPERVISOR actual01a1ea29-1168-7f10-84c3-2c70bf0f0ac4的sup4662-stat-full-G-once-20261117：将已独审candidate4657接入一次新的原完整G及两准确link条件窗口。原PM1e992/Astra-medium、唯一W1e998/Sol-high及assigned/PM唯一branch/W detached474ad、owner/writer不变，不重做迁移或保管。原1d622512全文/三Issue读回及W实际取得已由PM4665独核闭合；SUP已核PM4662首离线结论，本次有据续任不是旧permit延长。采用stat字段9/tail[6]/PF_KTHREAD0x00200000唯一类型来源，不预补target release/build或新自身stat/status探针；目标release/发行补丁和旧具体缺键仍unknown，第一方实现为本次选型依据，不冒目标ABI实测认证，不因理论定制版本新建证据链。
