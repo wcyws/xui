@@ -29,6 +29,8 @@ SUP实际1e957的 `sup4596-W-control-custody-real-identities-once` 已明确下�
 
 本段首新增跨层源冲突已由PM独核并decision4605交SUP：remote.open_proc把anchor_dev/anchor_ino写入进程身份操作target，正常kernel缺exe收据及对应失败记录保留该字段，但closed schema.keys缺这两键，真实safe_remote递归拒绝、consumer记frame_schema_rejected。仅静态源码/字段核对，未运行候选或fixture；不冒现场/预算失败。本人9/10项全文，expected仅程序核嵌入CONTROL相等，原control逐字段来源及完整G/预算总体仍未审成。停止业务适配；已创建唯一W继任只继续理解/执行权/完整保管交清，未转writer。下一字段契约修正须由SUP明确，不自动扩大仅身份差量。
 
+SUP4605明确条件许可两个既有safe anchor键及最小本地合成验证后，PM先决核验报4608：二字段唯一来自现有proc目录fstat设备号/inode整数，来源边界成立；但safe_remote当前为通用值过滤，不对二键强制整数。按其“现有类型约束不足先报回、不自动追加校验”要求，等待明确以固定producer来源加现有过滤为界，或另授最小字段值校验；未把非整数假设冒实际失败/泄漏，未自行扩机制。唯一W控制交清继续，业务小修及完整源审尚未完成。
+
 4556三关系静态段已完成PM独核：八旧digest与同次前后字段逐member对应；temporary-services完整expected/十保护项及archive、五unmoved完整baseline来源缺项撤销。旧内容至动作时保护尚未证，非G不可行或用户/外部provider待办。旧4459成果/phase5未到及所有旧窗口关闭计数保留。
 
 本段依据 `sup4556-fresh-content-complete-G-once`，明确选择动作当次内容等固定保存点：新独立条件窗口仅原W内存流式摘要固定8个originals regular（49017566bytes）、canonical-save.tar（86773760bytes）和五unmoved中的3regular（37720815bytes），合计12项173512141bytes。此差量仅替代本新窗口“不重读八内容”限制；禁止解析/提取/输出/复制内容、SQLite查询或读额外canonical测试内容，PM/SUP只审安全投影。固定expected、准确group-member、nofollow/noatime、前后identity/规定metadata/xattrs与完整成员保护不降。
