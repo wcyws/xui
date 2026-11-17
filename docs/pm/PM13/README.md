@@ -19,15 +19,18 @@
 
 ### 当前控制与有限区间
 
-稳定SUPERVISOR实际 `01a1e8c6-812e-71b3-bfc0-f75f4a899d0c`（root/Astra-high），唯一PM13-2250实际 `01a1e4bd-75f9-7560-97c5-57daa6004758`（root/Astra-medium），唯一W13-command-templates-2251实际 `01a1e8b0-eb3b-7c93-b367-7c434e3b8b82`（root/Sol-high）。原assigned/PM唯一branch、W detached474ad、31+5/17单写与53路径不变；真实保管已由PM独核并单写原resource转交同W。账号/控制交接不是环境归还，returnedfalse和恢复两总门false。
+稳定SUPERVISOR实际 `01a1e8e6-1d01-7572-b9e6-20ae9f2a54de`（root/Astra-high），PM实际 `01a1e4bd-75f9-7560-97c5-57daa6004758`（root/Astra-medium），唯一W实际 `01a1e8b0-eb3b-7c93-b367-7c434e3b8b82`（root/Sol-high）；原assigned/PM branch/W detached474ad、31+5/17单写及53路径/92表不变。原resource仍唯一权威，returnedfalse、恢复两总门false。
 
-原4530条件式两link段已在4546首G来源结果到界：完整source/schema/permit未成，连接/认证/批次/rename均0。4459安全结果的准确许可入口已找回，三保护关系未证，不能判G不可行、必须重hash八项或外部provider/用户待办。4523的71视图selector阴性/0cmdline/0匹配仅证本次直接观察链退出；4480held及local2061771/start9303339、完整后代孤儿/exe-only/33551责任保持。8项49017566bytes旧摘要成果复用，不再读八内容、不冒永久稳定。
+4556三关系静态段已完成PM独核：八旧digest与同次前后字段逐member对应；temporary-services完整expected/十保护项及archive、五unmoved完整baseline来源缺项撤销。旧内容至动作时保护尚未证，非G不可行或用户/外部provider待办。旧4459成果/phase5未到及所有旧窗口关闭计数保留。
 
-本段依据 `sup4546-three-protection-safe-source-once`，只消费已核4873/f6957973 manifest中的21519/83e00d22安全result，以及原PM interval14/source-access-check所列interval12许可wrapper/remote/helper的实际保护参数链。一次核清：八旧digest与同次前后九字段逐member关系及对拟议fresh守卫的证明边界；temporary-services.json完整expected字段/摘要的实际安全来源；archive及五unmoved完整字段/内容保护关系。ctime相同、metadata相同、当前无writer均不能单独替代内容保护；4459 phase5未到限制保留。许可链到边界即报准确对象/字段/用途/差量，不泛搜私料/全聊天或要求用户找记录。
+本段依据 `sup4556-fresh-content-complete-G-once`，明确选择动作当次内容等固定保存点：新独立条件窗口仅原W内存流式摘要固定8个originals regular（49017566bytes）、canonical-save.tar（86773760bytes）和五unmoved中的3regular（37720815bytes），合计12项173512141bytes。此差量仅替代本新窗口“不重读八内容”限制；禁止解析/提取/输出/复制内容、SQLite查询或读额外canonical测试内容，PM/SUP只审安全投影。固定expected、准确group-member、nofollow/noatime、前后identity/规定metadata/xattrs与完整成员保护不降。
 
-本任scope仅原PM/W本题.local安全判断与必要current同步，**无新source/schema制作、permit或现场许可**。首完整三关系结果或准确来源/权限/覆盖/owner冲突，经PM独核decision交稳定SUP即到界，不自动第二静态段或制源执行。无需重做fixture/迁移/八摘要；无profile/auth/SSH/VM/proc观察、stop/kill/resetfailed、journalCA/update/hooks重放、两link/四moved/runtime/start/产品normal/PM终验/accept/merge。
+PM先审明确manifest许可/hash、完整源/直接调用/安全输出/失败退出及实际总读量/PID/FD/成员预算；通过才签新独立permit管理原W最多一次strict连接/认证/远端批次。remote工作及退出180秒、SSH收流关闭240秒、本地入口含wait265秒、安全输出64KiB不增，不连测速/预probe、不重试。共享profile及准确pin只由原W在本次窄内存消费；源准备不等于获准实际执行，当前新permit未签/现场0。
 
-原4530完整G、准确两link本体及固定receiver、trust完整比较/canonical全字段、真实单writer与无干扰要求均不降；未签的独立4530permit及所有旧窗口次数不重置。全部原件/private/失败/根/refs/cache保全，完整静止保存点/标准active新PID-flags-UDS-newstrictSSH/fullowned/真正归还及产品六步/PM不同输入独验仍未完成。当前证据统一引用PM原包 `.local/command-templates/interval-20-PM04-root-attribution/G4545-PM-first-source-conclusion.md`、`G4545-exact-existing-source-entry.json`、`W4546-three-protection-static-once.md`、`current-next.json`；resource仍原interval02单份权威。下方4404及更早为历史事实和已闭授权，不覆盖本当前入口。
+固定12项当次内容等值只补内容关系，不替完整G：同machine/boot/root04、真实soleW/无并发、完整保护记录/四保管/五unmoved/runtime、原unit/tree/flags/enabled/MainPID0且inactive或failed、无live/residual/DBwriter及固定fixture/journal/32551-32550/相关namespace-FD覆盖均须成立。未知/拒绝/变化/超限停。原trust-before、两trust top和唯一bundle许可沿4530；仅所有G与前trust仅多准确两member、07:37全metadata/target/xattrs及receiver原父同FS/非重定向/专属空缺成立，才逐项rename两link本体至原R/new-objects/trust-links-return-01，随后完整trust比较。两次非事务，首冲突保实际位置，不补跑/回滚。
+
+本任仅最小源审到首具体冲突，或条件成立后一次窗口首结果经PM独核交SUP；不自动第二内容/现场段或四moved/runtime。旧4480held、local2061771/start9303339及完整后代孤儿/exe-only/33551责任不销；无stop/kill/resetfailed、journalCA/update/hooks重放、四moved/runtime/start/产品normal/PM终验/accept/merge。全部原件/private/失败/refs/cache保留，完整归还与产品六步未交。入口为PM原interval20的sup4556-fresh-content-complete-G-once.md、three-protection4546-PM-first-result.md、current-next.json；下方历史窗口不覆盖本段。
+
 
 
 
