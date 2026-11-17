@@ -10,21 +10,19 @@
 
 ## 当前安全未归还：动作当次完整内容与两link条件窗口
 
-稳定SUPERVISOR实际 `01a1e957-05b9-7460-b277-40ca2b10bede`（root/Astra-high），PM实际 `01a1e944-1e81-7050-85b3-5c615390c897`（root/Astra-medium），唯一W实际 `01a1e961-c9dc-7d63-8dff-1618352a210b`（root/Sol-high）；原assigned/PM branch/W detached474ad、31+5/17单写及53路径/92表不变。原resource仍唯一权威，returnedfalse、恢复两总门false。
+稳定SUPERVISOR实际 `01a1e98a-eda8-7822-854d-586ba8312550`（capi/Astra-high），PM实际 `01a1e992-ea87-7881-ac73-2fb38ea64c65`（capi/Astra-medium）已按用户本轮账号迁移真实接管。原resource唯一权威已仅将owner_thread从1e944转PM1e992，完整readback SHA83b1901778ab38291ba3fd172612537efb5e63329e1f7158394c59107537de3c，其他字段不变。原root W1e961/Sol-high的4592绑定、保管及617ede19合同回执已闭合，不重做；本次唯一capi继任候选 `01a1e998-4ba0-7080-9ef8-bb26f3cd916c` 沿原W/2251/assigned/detached474ad、Sol-high启动，当前仅理解和执行权准备。PM须独核实际配置、完整合同/源/责任理解及旧执行权，真实换绑后原resource只writer_thread窄转并完整读回、取得安全保管回执后才派技术；候选创建不冒资源交清，旧writer暂仍1e961。原PM准确归档独立完成，不阻原工作。
 
-2026-11-17 SUP4608本段已到首准确完整预算关系冲突：未变remote4572.py的io仅对listxattr作预留检查，attributes在取得完整names后，仅各getxattr成功才累计当前name/value；数量、名称、值或权限/deadline首失败会漏记已返回names。402653184硬累计账的完整失败证明未成立，不声称现场超限或执行失败。PM已全文10项候选、81564-byte expected全部301 trust成员及原control被采用12子树来源/嵌入CONTROL对应，完整G/预算仍未审成。未修改候选/身份/schema、未本地验证、未签permit、原窗口连接/认证/批次/rename均0；停止扩审和修源，首证据pm4608-first-xattr-accounting-conflict.md已报稳定SUP，下一准确账修正范围由接续SUP裁决，不自动扩段。
+本任完整授权取SUP4619 `sup4619-capi-next-arrangement.md`：在原固定G/读集/预算内，仅修已有listxattr成功返回names后的累计记账时机，后续首失败已经入账且正常路径不双计；同次最小适配真实PM/W身份、closed schema的anchor_dev/anchor_ino两准确键及直接pins/manifest。旧4581/4572候选原件保全。原producer仍现有proc目录FD fstat整数来源，consumer仍现有通用值过滤/未知键拒绝；SUP4608撤销的字段专属整数前置不恢复，不删guard、不加位置特判、fallback或额外层。固定业务expected不改，身份与业务expected混合不能伪造旧owner或改期望。
 
-原4592唯一W继任1e961已实际换绑，PM全文独核许可/hash安全理解与完整责任、fresh原Role/配置/终态后，于12:19:59Z仅将原resource.writer_thread由旧1e8fc转1e961；owner仍1e944，全部其他字段逐字段相等，完整readback SHA256 b2ac38d1d9b06f81d2e1ac04de1876b621f5b414bfc422ac667f4ef768352356，收据W4592-resource-transfer.json。旧准确archive.complete单列；4480held及local2061771/start9303339全责任不消失，两总门false/returnedfalse保持。此为真实控制/保管交清，非产品验收。SUP按用户手动交接，PM交清首冲突及剩余owner，既有两键/身份差量未实施，不能借旧授权跨首冲突自动继续。
+必要验证仅安全合成数据与现有真实consumer/记账入口：正常/失败operation记录保两anchor整数、未知键仍拒绝；一个已观察缺口所需的后续失败点及正常路径证明names先累计/不双计即可。不穷举、不建新框架，不运行现场entry/SSH/认证/原件样本，不重跑七fixture20wait、迁移或八历史摘要。若现有入口不能作最小可靠验证，报告具体源和必要差量，不另建平台。
 
-2026-11-17 PM4582已沿唯一result实际接续，旧PM1e4bd归档完成，原resource仅PM管理owner交本人，同soleW1e8fc及全部原责任/门/计数不变。4586提前owner断言已撤回，11:38:23Z真实交接及完整其它字段不变见原interval20的pm4582-resource-transfer.json。本任首源/owner冲突：4581候选read4572.py固定旧PM1e4bd，实际approved_permit要求resource.owner_thread及permit.PM_actual同旧PM，与现合法owner1e944不相容；必要真实入口静态核明，未运行候选。本人10项manifest许可/hash/bytes通过，但完整schema/expected/G/正常失败预算未审成，不能冒完整通过或预算失败。已decision4590交直属SUP，建议下一有限段同PM同W仅准确更新绑定/pins后完成原独审；未获新段不修源、不签permit、不现场。入口pm4582-first-source-owner-conflict.md，完整产品未交。
+原PM已审10候选/81564-byte expected全部301trust行、原control12采用子树/嵌入CONTROL准确对应的版本事实继续复用；本PM仍须按明确PM_read_allowed/private=false/hash/bytes独核完整适用实际源、直接provider-consumer、完整G及全部正常/失败/partial-rename预算，不能拿旧摘要或局部小修冒审成。首已知冲突pm4608-first-xattr-accounting-conflict.md是listxattr预留不等累计、后续失败漏记已返回names的静态账缺口，不是实测超限、非空xattr或泄漏；本次已明确授权修它，不再等待SUP另裁。MAX_IO=402653184和原有限计数、remote180/SSH240/local265秒、64KiB及同一窗口最多一次strict连接/认证/批次保持。
 
-SUP4590随后明确一次仅当前PM绑定窄适配及原完整审查；首业务前发现原W已登记auto4592可靠性交接、停止新增业务/候选修改。PM许可/hash全文核其两安全交接件及live handoff后，以decision4596交回该首控制前置冲突：不让旧W带交接决定继续修源，不擅自把仅PM身份差量扩大到新W身份。当前未派修/未改源/未现场；建议沿原PM创建权唯一同RoleW接续、实接保管后准确适配双方真实身份，再完成原全源/G/预算独审。4592未实际交清前不冒已处理，完整产品未交。
+真实控制/solewriter/pins一致且全审成，PM可自行签原同一个尚未执行窗口的独立条件permit，无普通SUP二次审批；先完整guard尝试，仅全部G和两link/receiver条件过才rename。未审成不permit，不预probe/测速，不扩大fixed expected/G/读集/预算/原件保护；unknown不填0。remote begin/end/实际exit、直接childwait与SSH排空/关闭分层保存。
 
-SUP实际1e957的 `sup4596-W-control-custody-real-identities-once` 已明确下一有限段：PM沿原4592办理唯一同RoleW继任，独核实际配置/理解/执行权与完整责任后，仅原resource的writer_thread转实际继任，owner保持PM1e944；创建不冒保管。其后保全旧4581候选，只一次最小适配真实PM/W身份及直接pins/manifest引用，不改固定业务expected、原12+3、完整G或预算；身份与业务expected混合则交首冲突。PM补完全部未审准确源/schema/expected/control及嵌入CONTROL/producer-safe_remote-consumer/正常失败退出与总预算，审成后可自行签原同一未执行窗口一次permit。唯一同Role继任候选actual1e961已启动且配置/rollout实核，当前仍旧W1e8fc保管；未修源/permit/现场，以实际接续回执更新，不重派整份4581准备。止于下一首准确冲突或唯一窗口独核结果，完整产品未交。
+本任只到首新的准确来源/权限/保护覆盖/owner/完整预算冲突，或该唯一窗口首结果经PM独核安全高层交SUP；到界留连续性收益、可靠性证据和明确失效点/下一建议，由直属链落实有界接续或交回，不自动第二修源/窗口。原31产品测试+5材料冻结474ad，安全候选只原W自有.local；PM17文档原位单写、push/三Issue读回及实际W取版，53paths/92表与完整业务正文保持。全部原址保全、每git禁auto gc/maintenance、fetch no-auto-maintenance。
 
-本段首新增跨层源冲突已由PM独核并decision4605交SUP：remote.open_proc把anchor_dev/anchor_ino写入进程身份操作target，正常kernel缺exe收据及对应失败记录保留该字段，但closed schema.keys缺这两键，真实safe_remote递归拒绝、consumer记frame_schema_rejected。仅静态源码/字段核对，未运行候选或fixture；不冒现场/预算失败。本人9/10项全文，expected仅程序核嵌入CONTROL相等，原control逐字段来源及完整G/预算总体仍未审成。停止业务适配；已创建唯一W继任只继续理解/执行权/完整保管交清，未转writer。下一字段契约修正须由SUP明确，不自动扩大仅身份差量。
-
-SUP4605明确条件许可两个既有safe anchor键及最小本地合成验证后，PM先决核验报4608：二字段唯一来自现有proc目录fstat设备号/inode整数，来源边界成立；但safe_remote当前为通用值过滤，不对二键强制整数。按其“现有类型约束不足先报回、不自动追加校验”要求，等待明确以固定producer来源加现有过滤为界，或另授最小字段值校验；未把非整数假设冒实际失败/泄漏，未自行扩机制。唯一W控制交清继续，业务小修及完整源审尚未完成。
+当前returnedfalse、恢复两总门false，原两link窗口permitfalse、连接/认证/批次/rename均0。旧4480held、local2061771/start9303339及全部后代孤儿/exe-only/33551完整责任连续，局部动作不冒fullowned/归还。无stop/kill/resetfailed、journalCA/update/hooks重放、四moved/runtime/start、产品normal、PM不同输入终验/accept/merge；VM.5/NAS/Corebinary/SSH密钥保持。完整环境归还及正常两模板六步与产品生命周期未成，不delivered。安全理解/原生核/owner收据及唯一W request/result在PM原interval20的pm4620与w4623入口，原4592/4618仅作为已成证据保留。
 
 4556三关系静态段已完成PM独核：八旧digest与同次前后字段逐member对应；temporary-services完整expected/十保护项及archive、五unmoved完整baseline来源缺项撤销。旧内容至动作时保护尚未证，非G不可行或用户/外部provider待办。旧4459成果/phase5未到及所有旧窗口关闭计数保留。
 
@@ -32,13 +30,13 @@ SUP4605明确条件许可两个既有safe anchor键及最小本地合成验证�
 
 4572首源读集差量已独核；本段依据 `sup4572-three-exact-content-full-G-once` 在同一尚未执行的4556窗口增加三个准确对象内存摘要：R/new-objects/xui-pm13-2250-w-journal.service按原expected size157/SHA50f25d32及完整metadata/xattrs；R/new-objects/xui-pm13-2250-w.crt按原expected size1151/SHA3d7458c7及完整metadata/xattrs；R/tls.crt保留同一固定CA SHA，前向容量上限1151bytes，不冒其历史size或新增完整baseline。第三项先核实际regular/路径对应/size，未知、负值或超过1151先停；0–1151按实际size有界完整读取，不截断算hash、不要求size等1151冒旧guard。三项前后身份/规定metadata/xattrs稳定，仅安全投影，不解析/输出/复制正文，不删原sha保护。
 
-12+3单遍内容上限173514600bytes（三项上限2459），不含保护记录/trust-before/bundle/procFD或有限重复guard，实际完整源须固定全部次数/总读量与正常失败出口；180/240/265秒、64KiB及最多一次连接/认证/批次不增。未知尚未审成不冒预算失败。原窗口计数不重置；原4581首source/schema候选已形成，permit未签/现场0。首准确源/权限/保护覆盖/owner/完整预算冲突或唯一窗口PM独核结果即到界，不能自动第二段。真实保管已由PM独核转soleW1e8fc，旧W准确归档完成，不重做交接。
+12+3单遍内容上限173514600bytes（三项上限2459），不含保护记录/trust-before/bundle/procFD或有限重复guard，实际完整源须固定全部次数/总读量与正常失败出口；180/240/265秒、64KiB及最多一次连接/认证/批次不增。未知尚未审成不冒预算失败。原窗口计数不重置；原4581首source/schema候选已形成，permit未签/现场0。首准确源/权限/保护覆盖/owner/完整预算冲突或唯一窗口PM独核结果即到界，不能自动第二段。旧1e8fc至1e961保管已成；本次capi迁移按本节实际候选与原resource办理，不重做旧接续。
 
 PM先审明确manifest许可/hash、完整源/直接调用/安全输出/失败退出及实际总读量/PID/FD/成员预算；通过才签新独立permit管理原W最多一次strict连接/认证/远端批次。remote工作及退出180秒、SSH收流关闭240秒、本地入口含wait265秒、安全输出64KiB不增，不连测速/预probe、不重试。共享profile及准确pin只由原W在本次窄内存消费；源准备不等于获准实际执行，当前新permit未签/现场0。
 
 固定12项当次内容等值只补内容关系，不替完整G：同machine/boot/root04、真实soleW/无并发、完整保护记录/四保管/五unmoved/runtime、原unit/tree/flags/enabled/MainPID0且inactive或failed、无live/residual/DBwriter及固定fixture/journal/32551-32550/相关namespace-FD覆盖均须成立。未知/拒绝/变化/超限停。原trust-before、两trust top和唯一bundle许可沿4530；仅所有G与前trust仅多准确两member、07:37全metadata/target/xattrs及receiver原父同FS/非重定向/专属空缺成立，才逐项rename两link本体至原R/new-objects/trust-links-return-01，随后完整trust比较。两次非事务，首冲突保实际位置，不补跑/回滚。
 
-本任按SUP4572仅最小源审到首具体冲突，或条件成立后一次窗口首结果经PM独核交SUP；不自动第二内容/现场段或四moved/runtime。旧4480held、local2061771/start9303339及完整后代孤儿/exe-only/33551责任不销；无stop/kill/resetfailed、journalCA/update/hooks重放、四moved/runtime/start/产品normal/PM终验/accept/merge。全部原件/private/失败/refs/cache保留，完整归还与产品六步未交。入口为PM原interval20的sup4572-three-exact-content-full-G-once.md、sup4556-fresh-content-complete-G-once.md、fresh4556-PM-first-source-conflict.md、current-next.json；下方历史窗口不覆盖本段。
+本任按SUP4619仅本次准确小修及完整源审到首新具体冲突，或条件成立后一次窗口首结果经PM独核交SUP；不自动第二内容/现场段或四moved/runtime。旧4480held、local2061771/start9303339及完整后代孤儿/exe-only/33551责任不销；无stop/kill/resetfailed、journalCA/update/hooks重放、四moved/runtime/start/产品normal/PM终验/accept/merge。全部原件/private/失败/refs/cache保留，完整归还与产品六步未交。入口为PM原interval20的sup4572-three-exact-content-full-G-once.md、sup4556-fresh-content-complete-G-once.md、fresh4556-PM-first-source-conflict.md、current-next.json；下方历史窗口不覆盖本段。
 
 ## 当前仅安全有限区间：normal04 owner核与必要归还
 
