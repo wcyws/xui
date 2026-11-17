@@ -19,6 +19,8 @@
 
 ### 当前控制与有限区间
 
+PM4672已完成新窗口21项许可/完整入口差量/实际caller-consumer/全部正常失败partial与新路径预算独审：新reader34921/SHA33d2c85b0094804da8e554ebcb7e2d247c2c4f986bda64eb526949a3f9ca5d97；remote62943/a54365bf、schema/directwait/expected逐字保持candidate4657，execute仅三window标签，其余reader函数AST相同。原W已实际取得676cebf完整合同，准确新根专属/新RUN及收据缺省、原控制及自然终态已核。只按原授权在resource新增stat_full_G4662记录，先false/六0回读80346/1a3b1575，再签唯一P/pm4662-stat-full-G-once-permit.json（1043bytes/SHAc1823cdefaa1f00284ba5a11ab72f14a123ca5e230a06cd812f1f496a77221ad）并开新gate，完整readback80550/SHA b654f0b297bfc1cad9d492139fa2fec96fa96e6aca13f1bf64d3b227e68c2b03；全部旧字段/计数/两恢复门/returnedfalse/owner-writer/新旧held保持。真实UTC签发2026-11-17T16:11:13Z，截止16:31:13Z，最迟入口16:26:48Z留足265秒；过期未进交回不延窗。16:12:12Z唯一执行令pm4662-stat-full-G-execute-once已投原W1e998首turn1ea47-bb75，传输accepted不冒实际进入或结果；新六计数0为签发前事实，首结果尚待PM独核关闭记账。普通SUP不二次审批，原W只按精确许可核后一次执行；不自动第二修源/现场。
+
 当前有限安排为真实换绑SUPERVISOR actual01a1ea29-1168-7f10-84c3-2c70bf0f0ac4的sup4662-stat-full-G-once-20261117：将已独审candidate4657接入一次新的原完整G及两准确link条件窗口。原PM1e992/Astra-medium、唯一W1e998/Sol-high及assigned/PM唯一branch/W detached474ad、owner/writer不变，不重做迁移或保管。原1d622512全文/三Issue读回及W实际取得已由PM4665独核闭合；SUP已核PM4662首离线结论，本次有据续任不是旧permit延长。采用stat字段9/tail[6]/PF_KTHREAD0x00200000唯一类型来源，不预补target release/build或新自身stat/status探针；目标release/发行补丁和旧具体缺键仍unknown，第一方实现为本次选型依据，不冒目标ABI实测认证，不因理论定制版本新建证据链。
 
 本PM首业务动作前核本任三依据：连续性是刚独审的同一候选/consumer/完整G与预算/唯一W/原resource可直接用于最小入口接线，换任会重复该必要理解；可靠性是当前Task1d622512/515行156773/c6f0e4ac、README与resource78454/9b1ee424 fresh相等，原PM/W真实配置/assigned/无pause-handoff、W自然completed/error=null且idle，无在途源写/现场，完整合同/封存/全部新旧held清楚；可观察终点是一次新完整G条件窗首份PM独立实质结果，或更早准确来源/许可/保护/控制/预算冲突。到点理由失效，安全高层交真实稳定SUP当turn落实下一有据有限安排或唯一接续；不自动第二窗口/第二修源或恢复其余对象，反复重建/控制冲突/上下文风险提前按DELIVERY交回。
