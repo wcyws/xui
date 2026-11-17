@@ -30,13 +30,13 @@
 
 4572首源读集差量已独核；本段依据 `sup4572-three-exact-content-full-G-once` 在同一尚未执行的4556窗口增加三个准确对象内存摘要：R/new-objects/xui-pm13-2250-w-journal.service按原expected size157/SHA50f25d32及完整metadata/xattrs；R/new-objects/xui-pm13-2250-w.crt按原expected size1151/SHA3d7458c7及完整metadata/xattrs；R/tls.crt保留同一固定CA SHA，前向容量上限1151bytes，不冒其历史size或新增完整baseline。第三项先核实际regular/路径对应/size，未知、负值或超过1151先停；0–1151按实际size有界完整读取，不截断算hash、不要求size等1151冒旧guard。三项前后身份/规定metadata/xattrs稳定，仅安全投影，不解析/输出/复制正文，不删原sha保护。
 
-12+3单遍内容上限173514600bytes（三项上限2459），不含保护记录/trust-before/bundle/procFD或有限重复guard，实际完整源须固定全部次数/总读量与正常失败出口；180/240/265秒、64KiB及最多一次连接/认证/批次不增。未知尚未审成不冒预算失败。原窗口计数不重置；原4581首source/schema候选已形成，permit未签/现场0。首准确源/权限/保护覆盖/owner/完整预算冲突或唯一窗口PM独核结果即到界，不能自动第二段。旧1e8fc至1e961保管已成；本次capi迁移按本节实际候选与原resource办理，不重做旧接续。
+12+3单遍内容上限173514600bytes（三项上限2459），不含保护记录/trust-before/bundle/procFD或有限重复guard，实际完整源须固定全部次数/总读量与正常失败出口；180/240/265秒、64KiB及最多一次连接/认证/批次不增。未知尚未审成不冒预算失败。原窗口计数不重置；原4581首source/schema候选已形成，permit未签/现场0。按SUP4626，终点为原唯一窗口首结果经PM独核交回，或首个超出既有机械计账接线的准确来源/权限/保护/owner/固定expected/G/读集/预算冲突，或必要本地验证显示须改变原行为的实质问题；同类已授漏接/漏计/双计在同次修正内处理，不逐点请示，不自动第二现场。旧1e8fc至1e961保管已成；本次capi PM/W迁移及原resource owner/writer窄转、完整回读与保管回执独核均已交清，最终修正候选及必要验证待PM独核，不重做旧接续。
 
 PM先审明确manifest许可/hash、完整源/直接调用/安全输出/失败退出及实际总读量/PID/FD/成员预算；通过才签新独立permit管理原W最多一次strict连接/认证/远端批次。remote工作及退出180秒、SSH收流关闭240秒、本地入口含wait265秒、安全输出64KiB不增，不连测速/预probe、不重试。共享profile及准确pin只由原W在本次窄内存消费；源准备不等于获准实际执行，当前新permit未签/现场0。
 
 固定12项当次内容等值只补内容关系，不替完整G：同machine/boot/root04、真实soleW/无并发、完整保护记录/四保管/五unmoved/runtime、原unit/tree/flags/enabled/MainPID0且inactive或failed、无live/residual/DBwriter及固定fixture/journal/32551-32550/相关namespace-FD覆盖均须成立。未知/拒绝/变化/超限停。原trust-before、两trust top和唯一bundle许可沿4530；仅所有G与前trust仅多准确两member、07:37全metadata/target/xattrs及receiver原父同FS/非重定向/专属空缺成立，才逐项rename两link本体至原R/new-objects/trust-links-return-01，随后完整trust比较。两次非事务，首冲突保实际位置，不补跑/回滚。
 
-本任按SUP4619仅本次准确小修及完整源审到首新具体冲突，或条件成立后一次窗口首结果经PM独核交SUP；不自动第二内容/现场段或四moved/runtime。旧4480held、local2061771/start9303339及完整后代孤儿/exe-only/33551责任不销；无stop/kill/resetfailed、journalCA/update/hooks重放、四moved/runtime/start/产品normal/PM终验/accept/merge。全部原件/private/失败/refs/cache保留，完整归还与产品六步未交。入口为PM原interval20的sup4572-three-exact-content-full-G-once.md、sup4556-fresh-content-complete-G-once.md、fresh4556-PM-first-source-conflict.md、current-next.json；下方历史窗口不覆盖本段。
+本任按SUP4626完成同一固定候选的完整既有采样计账接线、两schema键/真实身份pins及必要最小合成验证，由PM完整独核源/G/全部正常与已有失败预算；同类已授机械接线遗漏不另作单点审批终点。结束于原唯一窗口首结果经PM独核交SUP，或首个超出机械接线的准确来源/权限/保护/owner/固定expected/G/读集/预算冲突，或必要本地验证显示须改变原行为的实质问题；不自动第二内容/现场段或四moved/runtime。旧4480held、local2061771/start9303339及完整后代孤儿/exe-only/33551责任不销；无stop/kill/resetfailed、journalCA/update/hooks重放、四moved/runtime/start/产品normal/PM终验/accept/merge。全部原件/private/失败/refs/cache保留，完整归还与产品六步未交。入口为PM原interval20的sup4572-three-exact-content-full-G-once.md、sup4556-fresh-content-complete-G-once.md、fresh4556-PM-first-source-conflict.md、current-next.json；下方历史窗口不覆盖本段。
 
 ## 当前仅安全有限区间：normal04 owner核与必要归还
 
