@@ -10,7 +10,9 @@
 
 ## 当前安全未归还：动作当次完整内容与两link条件窗口
 
-当前下一有限安排：真实接管的SUP1e9dd按sup4644-bound-type-evidence-readonly-20261117授权原PM本人只读既有明确许可非私源/安全首结果及定向Linux官方proc ABI/实现公共来源，核完整identity/status parser、类型分类/consumer调用关系、历史实际保留字段/具体缺键unknown、ABI适用性及一个最短下一建议。本次不新增现场或本机proc采样，不执行候选/entry/SSH，不改类型策略/guard/源/G/expected/预算/保护/读集，不开第二窗口；旧permit/once已消耗不复用。53paths/92表、31产品测试+5材料冻结及原17文档单写保持。原PM自核适任：刚独审同一源和首结果，已有准确许可/版本及完整新旧held边界可直接复用；本次只核语义和保留证据，不需重建全史或新增私料，立即换任将重复该必要理解。已核源审与历史实证/未证范围清楚，无在途源写/现场；终点为首份PM独立实质结论或更早不可消解来源/许可/owner/固定约束冲突，出现上下文不可靠则提前交回。首结论安全高层checkpoint/decision交稳定SUP，由SUP复议下一有限段或唯一交接；此依据不支持自动修源或执行。af2a三Issue及实际W取得/关闭资源保管收口已PM4649独核完成，不重做迁移或旧取得。
+本次已执行的有限安排：真实接管的SUP1e9dd按sup4644-bound-type-evidence-readonly-20261117授权原PM本人只读既有明确许可非私源/安全首结果及定向Linux官方proc ABI/实现公共来源，核完整identity/status parser、类型分类/consumer调用关系、历史实际保留字段/具体缺键unknown、ABI适用性及一个最短下一建议。本次不新增现场或本机proc采样，不执行候选/entry/SSH，不改类型策略/guard/源/G/expected/预算/保护/读集，不开第二窗口；旧permit/once已消耗不复用。53paths/92表、31产品测试+5材料冻结及原17文档单写保持。原PM自核适任：刚独审同一源和首结果，已有准确许可/版本及完整新旧held边界可直接复用；本次只核语义和保留证据，不需重建全史或新增私料，立即换任将重复该必要理解。已核源审与历史实证/未证范围清楚，无在途源写/现场；终点为首份PM独立实质结论或更早不可消解来源/许可/owner/固定约束冲突，出现上下文不可靠则提前交回。首结论安全高层checkpoint/decision交稳定SUP，由SUP复议下一有限段或唯一交接；此依据不支持自动修源或执行。af2a三Issue及实际W取得/关闭资源保管收口已PM4649独核完成，不重做迁移或旧取得。
+
+当前首独立结论已到界：PM本人已核完整identity/status/type/consumer相关函数与调用上下文、33项原许可资料及官方proc ABI/实现。原status键集guard把Kthread必需前提用于最初自身identity；现存安全结果只有159行集合guard失败，不保存解析键集/flags，历史具体缺键及目标内核版本仍unknown。官方引入提交522dc4e5及上游v6.3/v6.4精确源证明Kthread字段存在版本边界，v6.4由PF_KTHREAD生成；stat字段9 flags已有成熟类型来源，原读取已含该字段，但替换类型唯一来源会改变原契约，不能当记账修正或回填现场根因。首结论见原P/pm4651-type-evidence-independent-conclusion.md（SUP_read_allowed=true/private=false），公共来源版本/URL/hash见pm4651-public-sources/public-source-manifest.json。唯一下一建议是先补目标内核ABI适用性既有许可来源，必要新取证只可由SUP另定新观察者自身release/build与stat/status最小安全字段；当前不实施类型变更或新窗口。此次只读区间首实质结论已形成，沿稳定SUP交回复议下一有限段或唯一交接；本PM不自动扩段，原1/1/1/0/全部旧新held/关闭门不变。
 
 以下SUP4626范围与首结果为已结束区间的有效记录，保留固定事实与约束；当前调查范围以上段为准。
 
