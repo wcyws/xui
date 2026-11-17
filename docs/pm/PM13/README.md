@@ -19,6 +19,14 @@
 
 ### 当前控制与有限区间
 
+PM4684已完成稳定SUP actual01a1ea57-75ca-7822-b548-866a96dee7fb的sup4678-unit-output-contract-readonly-20261117有限只读核对，首份独立实质结论到界。原准确argv七属性--property并不保证七行：固定systemd v255/commitdb11bab38ccf1ed257f310d29070843d4c58ea01实现中--property已置SHOW_EMPTY，但ExecStart空结构数组专用打印不出行并返回已处理，通用打印不补行；单加--all不能修复该分支。原remote line663七键guard先于index3 not-found分支，存在公开实现支持的表示不匹配。现存safe只保unit_shape/line663/related wait unit3、stdout94/stderr0/exit0，没有实际键集/缺多键/LoadState；现场具体缺键与状态仍unknown，目标systemd版本/发行补丁unknown，公共来源不反填现场。SSH index2 MainPID341/active仍符合原源专门条件。
+
+首份安全结论P/pm4684-unit-output-contract-independent-conclusion.md、pm4684-public-source-manifest.json明确SUP_read_allowed=true/private=false；实际原source许可/pins及raw内存→解析→safe落盘链已独核复用。仅建议SUP另定一段journal not-found状态相关键形状的离线候选：其余六键完整及原全部not-found值/returncode条件成立、无额外或重复键时，仅允许ExecStart空或该唯一键不出行；其他unit/状态/缺键拒绝保持。它是明确替换原七键/ExecStart直接空值证明的表示合同，不声称已证目标空数组或现场根因；本段没有实施、合成、测试或新现场。建议不预设目标样本门槛，后续若执行仍须新明确许可，原once和permit不可复用。
+
+本任三依据与结束动作：首业务动作fresh核ae2ca9a Task165570/9f8c98b9、README71961/5cbe5acb、原resource82276/5970de28及PM actual1e992/Astra-medium/assigned/parent无pause-handoff；PM4680普通W收尾已独核且无在途源写/现场。连续性收益为同一a54365bf源/consumer/13safe首结果直接对应公开输出合同，不重建历史；可靠性为unknown、partial/完整G、新acceptedend/全部旧held及原件许可清楚分列。本次source→公开语义→safe保留链的首结论已满足终点，原续任依据到此失效，不自动第二调查/修源/窗口；以decision交稳定SUP1ea57当turn复议下一有限段或唯一接续。待决提供者是稳定SUP，恢复动作为原Role明确安排，无需用户重派。
+
+原PM/W、owner/writer保持；原W本段不派工/不唤醒、不重做ae2ca9a/676cebf取得，新当前正文无需作为普通ACK门。原source/expected/CONTROL/pins冻结，resource无写入必要；新窗六计数1/1/1/1/0/0、旧窗已耗、两恢复门false/returnedfalse及全部新旧held保持。无源码/合成或测试/systemctl/本机proc/VM采样/SSH/新permit，无normal/产品终验/acceptmerge/delivered。以下原窗口首结果、历史阶段和完整合同原文保留；当前后续安排以上述首结论待稳定SUP裁定为准。
+
 新stat_full_G4662窗口首结果已由PM4676独核并关闭：UTC16:14:05.943仅entry1/connection1/auth1/remote batch1/receiver mkdir0/link rename0。13项明确PM许可/bytes-SHA及全部必要safe原件、准确源完整unit/main/links_action调用已核。accepted begin/end成立、consumer protocol_successtrue/first_failurenull；首remote gap为phase1 unit_shape，line663七props键集guard、related wait unit3（journal unit），具体缺/多键unknown，不读raw猜因或修guard。unit2=ssh.service的MainPID341/active符合原源index2专门要求，不是新的停机冲突或unit3原因。phase0的11保护/9canonical/runtime_equal及7partial content108585bytes已记录，完整G/15内容/后续干扰覆盖未成；phase9未到，两link本次没有rename，但最后位置/inode未独立采证unknown，不追加probe。
 
 reader1452141/start20653748、observer1452142/start20653753真实wait/exit1、cleanup空；remote32379/start13712144 accepted end gap/exit1，4实际工具全wait/exit0/no signals，SSH4241/0双流排空及channel/client/socket/transport关闭已证。wrapper0只包装返回；本新observerheldfalse、后代unproven仍true，旧observerheld及4480/local2061771-start9303339全后代孤儿exe-only33551不消责。16:20:41Z PM只在原resource新record记真实六计数1/1/1/1/0/0、permitfalse/same_unexecuted_windowfalse和准确首结果，完整readback82276bytes/SHA5970de28030abc7930314cbc0d38a7bae04e6cbff833ec089699696ab82d3c8f；所有旧字段与9b1ee424仍全等，owner/writer/两恢复门false/returnedfalse不变。签发permit原件保留作执行证据，gate关闭和once消耗不准复用延窗。
