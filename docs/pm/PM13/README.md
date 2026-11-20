@@ -19,15 +19,17 @@
 
 ### 当前控制与有限区间
 
-2026-11-20 当前直属稳定SUP为用户手动创建并实际换绑的actual01a1f794-a58b-70a1-a0fc-4da6a1fe6c2b（capi/gpt-6.2-astra/high）。原PM1e992与唯一W1e998、配置/assigned/原branch-detached474ad及owner/writer保持；PM4714已结清72ca6cc2全文实际取得及原关闭保管，不重做。三Issue2250/2251/1076仍沿原pending native Submit，未获实际提交结果，不重复/覆盖或绕过。
+2026-11-20 当前直属稳定SUP为用户手动创建并实际换绑的actual01a1f794-a58b-70a1-a0fc-4da6a1fe6c2b（capi/gpt-6.2-astra/high）。原PM13-2250 actual1e992、原branch/assigned及唯一W actual1e998保持。#2255已合并并完成两级实际取得：PM集成main7d56105b为78d4754e8bcce4aabfb237b08810aeed610d450f；W仅纯六路径d02314c8提交，实际detached9530e3e29512055e7569a52b9246298fe1281ca0，产品冻结blob基线另列474ad2d8dfc594dc25b63a45187151054a81fd80。六blob均等发布版，W其余2536tracked mode/type/blob不变、clean，回执4727已handle、SUP指令已handled4728，P/pm2255-two-level-independent-receipt-safe.json为独核依据。既有PM/W对话仍原Astra/medium与Sol/high；新建/继任按已发布6.2矩阵，不照抄旧版本配置。
 
-本PM按sup4718-reference-device-coverage有界复核同一设备集合论证：有充分既有字段才派唯一W离线候选，首候选独审或更早准确保护/读集冲突即交SUP。连续性来自刚核同一resource_match、phase2及实际引用链；可靠性由四源许可hash、原PM/W控制、无在途写源/现场及resource86273/e419089d未变支持；本次首实质结论是失效点，不以产品未完扩段。
+SUP4718设备覆盖段首结论PM4724已交decision4722并获SUP核：撤回PM4722“observer可达文件st_dev必在M”的无条件推论；异域只读samefs overlay可持有保护底层文件却返回D外设备，保护侧ext4或完整对象集合本身不能补引用侧映射。此为公开实现反例，不反填VM23/PID20。P/pm4724-SUP-safe-manifest.json保准确五高层及公共来源，原候选/guard未改。
 
-PM4724已核官方overlayfs及固定Linux v6.4实现，撤回PM4722中不带前提的“observer可达文件st_dev均在mountinfo设备集M”推论；只限定保护前缀/子挂载为ext4仍不够：异域只读samefs overlay能持有受保护底层文件，却向proc FD stat报告另一个overlay设备号。原已有字段没有与引用对象绑定的文件系统类型/底层关系，故D=M∪S∪E外设备不能证明无相关引用。此为公共实现反例，非VM23或PID20现场事实；原具体类型/原因仍unknown。
+最新技术授权为sup4722-bound-reference-type-offline：#2255闭合后，以最短离线方式判断原已枚举异mnt cwd/FD/存在exe的对象绑定FS类型/身份元数据或更小的充分正向条件；保原same-mnt/PID1-SSH/全部身份ns、路径对象端口cgroup命中和未知gap。须先据真实source/io核全部正常失败partial的读取、字节/内存、打开关闭及全窗预算；4N不是额度。必要时才派原唯一W离线候选及预封最小真实producer/consumer验证，首候选独审或首真实保护/预算/权限冲突交SUP，无现场样本、SSH/入口/permit/恢复normal或验收授权。
 
-本段在此准确保护证明缺口到界，PM未造候选、未唤醒W、未采样或运行合成。原同mnt逻辑与异mnt严格gap、全部G/读集/预算/源/expected/已耗permit和resource不变。P/pm4724-device-coverage-independent-review.md及pm4724-SUP-safe-manifest.json交实际SUP决定是否另授最小引用对象类型证据及完整预算审查；不自动加读、源修、现场或第二策略。旧新held/后代unproven、六1/1/1/1/0/0、两恢复门false/returnedfalse和link最后位置unknown全保，未delivered/accept。
+本PM现按DELIVERY提前决定同任务交接，尚未产生新PM或实际换绑。具体触发为在已纠正的双侧overlay反例后，native接口ABI、对象固定、mount-ID关联时序与预算耗尽时新增FD关闭需要同时重建证明，本人当前上下文负担已不能以刚审同源为由继续作新实质判断；不是时长或压缩次数自动换任。原连续收益存在，但新的对象绑定/失败链尚未闭合，现无在途W技术或现场，安全交清优于继续选型。准确入口P/pm4730-PM-handoff.md；沿原request-handoff唯一决定由直属SUP创建/管理同任务继任，原owner1e992与writer1e998保管不断档，创建不冒换绑，交清后才原resource窄转owner及完整读回。没有已审成的候选或预算不可行结论，不用未决技术难点冒冲突。本PM停新增技术/派遣，仅交清已有来源、请求与责任。
 
-以下4708现场窗口、其本任依据与已结清收尾按原历史时点保留；当前接续以以上4718授权和4724首结论为准。
+PM新段仅完成真实io/read_bytes/main退出及closed consumer、原PM4638/4627预算的定向复核；未派W新技术、未写候选、未跑合成/采样。继任从上述元数据最小差量/对象绑定/失败关闭预算接起，原53路径92表、31+5冻结、resource86273/e419089d、六1/1/1/1/0/0、两恢复门false/returnedfalse、全部新旧held/后代unproven及link最终位置unknown保持，完整产品未delivered/accept。三Issue2250/2251/1076原pending native Submit不重提、覆盖或绕过；旧72ca6cc取得/保管不重做。
+
+以下4708现场窗口、其本任依据与已结清收尾按原历史时点保留；当前接续取以上SUP4722范围与PM同任务交接决定。
 
 本次授权来源为稳定SUP actual01a1ea91-61bd-7710-bd4b-a9671af302bd（Astra/high、capi/never-full、原/work/xui）已实际发送的sup4692-journal-full-G-once-20261118；该一次新条件窗现已执行消耗并关闭，不续旧permit。原PM/W/assigned/branch-detached474ad及owner/writer保持。
 
