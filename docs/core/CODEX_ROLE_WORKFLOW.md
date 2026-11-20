@@ -72,7 +72,9 @@ JSON 从文件或 `--file -` 的 stdin 读取；输出原响应且不重试。�
 
 ## 创建与启动
 
-创建前按 DELIVERY 明确[本任工作区间](DELIVERY.md#本任工作区间)，再按默认/允许升档选定 model/effort，连同完整非空提示、已分配 `cwd`、Role/上级/目标/合同写入一个 `request.json`。保存初始配置；后续默认沿用最近已核值，新 turn 升档按 DELIVERY 和下方通信章节，不在运行中修改：
+用户在已信任的 XUI 项目根目录手动新开 Supervisor 对话时，[项目配置](../../.codex/config.toml)提供 Supervisor 默认模型和 effort。需要升档时按 DELIVERY 显式选择。其他正式 Role 由直属创建者在下面的创建与首 turn 请求中显式传入该 Role 的配置。
+
+创建前按 DELIVERY 明确[本任工作区间](DELIVERY.md#本任工作区间)，再按[当前模型表](DELIVERY.md#role-模型与-session-生命周期)的默认/允许升档选定 model/effort，连同完整非空提示、已分配 `cwd`、Role/上级/目标/合同写入一个 `request.json`。新建及继任都取当前模型版本；同任务继任按 DELIVERY 将最近配置对应到当前允许范围，不直接复制历史请求中的旧版本或已不允许的 effort。工具原样传递显式参数，不内置第二份模型矩阵或自动改写旧请求。保存初始配置；同一会话后续默认沿用最近已核值，新 turn 升档按 DELIVERY 和下方通信章节，不在运行中修改：
 
 ```json
 {
@@ -317,7 +319,7 @@ PM对Worker、Supervisor对Reviewer相同。`close`先核本地证据文件存�
 
 PM/Reviewer继任由Supervisor创建，Worker由PM创建，无parent的Supervisor由可运行前任或获授权人工终端创建。用户已创建或已有结果时只核原对象，不create/register替代。执行权、单写者与交回条件只取[DELIVERY](DELIVERY.md#安全交回与换任)。
 
-2. **创建并登记原接续。** 请求包含原`role`及[创建与启动](#创建与启动)的`create/start/work_interval`，按剩余任务重新确定继任本任区间，显式使用允许的最近配置；提示带同一原包、允许路径、停止位置及核验后动作。
+2. **创建并登记原接续。** 请求包含原`role`及[创建与启动](#创建与启动)的`create/start/work_interval`，按剩余任务重新确定继任本任区间，按 DELIVERY 将最近配置对应到当前允许的版本与 effort，显式写入一致的 create/start 配置；提示带同一原包、允许路径、停止位置及核验后动作。
 
 ```sh
 "$RM" create --successor --file successor.json --result /path/to/new-successor-result.json
