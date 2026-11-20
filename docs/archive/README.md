@@ -17,6 +17,8 @@
 
 ## 用户原始表达
 
+- [2026-11-18 Role 模型统一到 6.2](2026-11-18_USER_ROLE_MODELS_6_2.md)：最终重定 PM、Reviewer、Worker、辅助角色默认 Sol/max，可选 Astra/medium、high；Supervisor 默认 Astra/medium，可选 high，均为 6.2。后续对话用新策略、当前对话不变；当前矩阵与生效边界取 [DELIVERY](../core/DELIVERY.md#role-模型与-session-生命周期)。
+
 - [2026-11-16 手动接续后持续推进与 VM 固定 IP](2026-11-16_USER_RESUME_AND_VM_STATIC_IP.md)：两台 VM 的固定地址改为 `10.1.2.5`、`10.1.2.6`；提供最终交接入口后明确持续自动推进。当前资源取 [USER_REQUIREMENTS](../user/USER_REQUIREMENTS.md#测试资源与宿主边界)，实际接续取 [#1403](https://github.com/wcyws/xui/issues/1403)。
 
 - [2026-11-15 午夜前停止与手动安全交接](2026-11-15_USER_MIDNIGHT_MANUAL_HANDOFF.md)：继续推进，12点前停止所有活动并由用户手动安全交接，尽量靠近期限；本轮实际安排取 [#1403](https://github.com/wcyws/xui/issues/1403)，不改通用规则。

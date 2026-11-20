@@ -4,6 +4,8 @@ XUI 附属的 Codex Role 通信工具。统一安装、使用、验证说明只�
 [CODEX_ROLE_WORKFLOW](../../docs/core/CODEX_ROLE_WORKFLOW.md)，职责与模型只在
 [DELIVERY](../../docs/core/DELIVERY.md)。源码随项目版本化，运行依赖和各工作树共享的消息箱在项目 `.local/role-mailbox/`。
 
+创建与继任的模型版本、默认值及上限由创建者按 DELIVERY 选定，操作见[创建与启动](../../docs/core/CODEX_ROLE_WORKFLOW.md#创建与启动)。工具传递请求中的 model/effort 并核实际配置，不自动替换既有对话或历史请求；规则发布本身不触发换模。
+
 Reviewer读取管理者控制链时取[有界只读核查](../../docs/core/CODEX_ROLE_WORKFLOW.md#reviewer有界只读核查)；
 升级先migrate，既有Role不自动取得权限。status的登记目标/历史诊断与当前live事实分组见同页通信章节。
 
