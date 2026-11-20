@@ -15,6 +15,29 @@ try {
     const input = { template_version: '1', params: { url: 'https://example.test/?quoted="x"', username: ' Basic\\ 用户 ', password: ' secret"\\值 ' } };
     const preview = { node_id: node, template_id: id, template_version: '1', params: { url: input.params.url, username: input.params.username }, display_command: 'curl fixed', display_stdin: '<secret>', effect: 'request', output_policy: 'status', ssh_username: 'ssh-login' };
     const response = (data, status=200) => { globalThis.fetch = async (...args) => { calls.push(args); return new Response(JSON.stringify({ ok: true, request_id: 'templates', data }), { status }); }; };
+    const catalog = { templates: [
+      { id: 'journal-unit', version: '1', name: '读取准确服务日志', parameters: [
+        { name: 'unit', label: '准确服务 ID', type: 'string', required: true, secret: false, help: '完整 .service ID；不接受路径、通配或空实例。' },
+        { name: 'lines', label: '日志条数', type: 'integer', required: true, secret: false, help: '十进制字符串 1–200，无前导零。' },
+      ], effect: '只读所选 Node 的准确服务日志；不安装、重启、清理或修改 Core/Draft。经当前 SSH 账号交给 root Agent 非交互执行。', output_policy: '原 stdout/stderr 和实际进程退出；无日志不证明服务存在或运行。' },
+      { id: 'https-basic-status', version: '1', name: '读取 HTTPS 状态', parameters: [
+        { name: 'url', label: 'HTTPS URL', type: 'string', required: true, secret: false, help: '公开绝对 HTTPS URL，有 host、无 userinfo；按原值消费。' },
+        { name: 'username', label: '公开用户名', type: 'string', required: true, secret: false, help: '非空 UTF-8；无冒号或 ASCII 控制字符。' },
+        { name: 'password', label: '一次性密码', type: 'string', required: true, secret: true, help: '非空 UTF-8；无 ASCII 控制字符，保留引号、反斜杠和空格。' },
+      ], effect: '请求由所选 Node 发往所示公开 HTTPS URL，Basic 凭据交给该目标。正常 TLS 验证，不跟随重定向；连接/总时限 10/30 秒。经当前 SSH 账号交给 root Agent 非交互执行。', output_policy: '只显示 HTTP 状态和真实进程退出；正文/headers 不显示，401 与 curl exit 0 分列。' },
+    ] };
+    response(catalog);
+    assert.deepEqual(await restApiClient.listCommandTemplates(), { ok: true, value: catalog.templates });
+    assert.deepEqual(calls, [['/api/v1/system/command-templates', { method: 'GET' }]]);
+    response({ templates: [
+      { ...catalog.templates[0], parameters: [{ ...catalog.templates[0].parameters[0], extra: true }, catalog.templates[0].parameters[1]] },
+      catalog.templates[1],
+    ] });
+    const extraParameter = await restApiClient.listCommandTemplates();
+    assert.equal(extraParameter.ok, false);
+    assert.equal(extraParameter.error.cause, 'invalid_response');
+    assert.equal(calls.length, 2);
+    calls.length = 0;
     response(preview); assert.deepEqual(await restApiClient.previewCommandTemplate(node,id,input), { ok:true,value:preview });
     assert.equal(calls[0][0], '/api/v1/nodes/node%20%2F%3F/command-templates/https-basic-status/preview');
     assert.deepEqual(JSON.parse(calls[0][1].body), input); assert.equal(calls[0][1].headers['Content-Type'], 'application/json');
@@ -25,7 +48,7 @@ try {
     response(task,200); assert.equal((await restApiClient.runCommandTemplate(node,id,input)).ok,false);
     globalThis.fetch = async () => { throw new Error(input.params.password); };
     assert.ok(!JSON.stringify(await restApiClient.runCommandTemplate(node,id,input)).includes(input.params.password));
-    console.log('Command templates REST exact preview/account/run: PASS');
+    console.log('Command templates REST exact catalog/preview/account/run: PASS');
   } else {
   const { testCommandPresets } = await vite.ssrLoadModule('/src/api/command-presets.test.ts');
   await testCommandPresets(assert);

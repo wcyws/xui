@@ -1844,7 +1844,7 @@ function dnsTask(hostnameId: string, operation: 'upsert' | 'proxy', input: objec
 function isCommandTemplate(v: unknown): v is CommandTemplate {
   if (!isObject(v) || Object.keys(v).length !== 6 || (v.id !== 'journal-unit' && v.id !== 'https-basic-status') || v.version !== '1' || typeof v.name !== 'string' || typeof v.effect !== 'string' || typeof v.output_policy !== 'string' || !Array.isArray(v.parameters)) return false;
   const names = v.id === 'journal-unit' ? ['unit', 'lines'] : ['url', 'username', 'password'];
-  return v.parameters.length === names.length && v.parameters.every((p, index) => isObject(p) && Object.keys(p).length === 7 && p.name === names[index] && typeof p.label === 'string' && p.type === (p.name === 'lines' ? 'integer' : 'string') && p.required === true && p.secret === (p.name === 'password') && typeof p.help === 'string');
+  return v.parameters.length === names.length && v.parameters.every((p, index) => isObject(p) && Object.keys(p).length === 6 && p.name === names[index] && typeof p.label === 'string' && p.type === (p.name === 'lines' ? 'integer' : 'string') && p.required === true && p.secret === (p.name === 'password') && typeof p.help === 'string');
 }
 function isCommandTemplatePreview(v: unknown, nodeId: string, templateId: string, version: string, input: Record<string, string>): v is CommandTemplatePreview {
   const names = templateId === 'journal-unit' ? ['unit', 'lines'] : ['url', 'username'];
