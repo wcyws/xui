@@ -26,7 +26,7 @@ SUP4746首个实际本地网页结果已到界。PM从03597f63 Git对象构建�
 
 SUP4750由现稳定SUP actual01a1f800-01dd-7010-a067-b9acf1ce4daf授原PM直接离线核引用生命周期。首结论：跟随proc引用取得的O_PATH在存活期间可使fstat/fstatfs针对同一mount/dentry，能判特定对象命中，但原保护是R等前缀及其成员/子挂载，登记表并未覆盖全部。R/fixture.pid有原读取和独立元数据，未按该路径登记；即使补这一项，前缀内另一普通ext4文件也可通过bind别名被持有且未命中登记行。引用端固定对象和类型仍不足以排除它。原io在调用预算耗尽时可在close前拒绝，最终dir_cache清理未含临时FD。原guard维持，PID20后续引用未知，运行差量零。本段首保护缺项和固定Linux依据见P/pm4750-pinned-reference-review.md，交稳定SUP复议覆盖前提；原保管、所有held、两恢复门及returned=false保持。
 
-SUP4753本任仅准备一个独立只读的单对象观察入口，交PM首份离线独审。原PM4708确认phase2/383止于原machine/boot、PID20/start9、前三ns同/mnt异，未取得该对象cwd/FD/exe。原唯一W在原assigned本题新.local裁取既有严格连接、有界身份/引用观察、安全投影及分层退出；只核原对象，未知保留，既有可准确归属的命中、无登记命中仍未分类、实际没有该项须区分。不能打开被引用文件、扫描替代PID/保护树或沿入口到达任何恢复写入。只做离线材料、不执行入口/SSH/本机proc或VM、不签permit、不改G、资源门或产品源。PM独核身份/保护/预算/失败清理及退出的首结果或首确切冲突交稳定SUP；原03597f63及全部旧失败、held、两门和returned=false保留。
+SUP4753首份PM离线独审已到界。旧phase2/383未采PID20/start9的cwd、FD或exe。新入口遇第257个FD名称时产生fd_capacity，安全接收字段表遗漏此原因，整份末帧被拒；同一分支还把上一已观察项标成读取失败。真实目标数量未知。保留原材料，交稳定SUP复议，W仅保管。原两恢复门false、returned=false、旧失败与held、环境归还及03597f63完整产品六步/两套独立输入责任保持。
 
 以下4708现场窗口及其收尾按原历史时点保留。
 
