@@ -20,7 +20,7 @@ SUP4734原已持有目录的离线独审已到界。phase 0 打开的保护根 R
 
 现直属稳定SUP已换绑actual01a1f7de-62d6-7bf3-beeb-c7bfffe28f71。SUP4739本任区间仅从冻结474ad2d8静态归因normal04首个产品停点，原PM/W及保管不变。原PM安全记录定位browser.mjs:30的 #command-template，前一行Node选择已返回；首Cancel用例https-success按公开合同选择https-basic-status。Controller目录参数按原GET合同输出name、label、type、required、secret、help六键；restApiClient.ts:1847却要求每个参数恰七键，因此合规响应也会被整目录拒绝，SystemPage保留null，面板只有空占位项。原GET实际状态与响应形状未观察，未回填旧现场或宣称Cancel零执行已经验证。首份实质结论和精确blob见P/pm4739-normal04-template-selection.md，交稳定SUP复议该校验的后续处置。本段无源修或运行，六步产品和环境归还均待原链，原保护及冻结保持。
 
-SUP4741 当前区间从上段已定位的参数计数继续。原唯一W在原detached取得本版Task/README后，仅在 web/src/api/restApiClient.ts 把嵌套参数精确键数恢复为六，保六个具名字段的类型/值、模板顺序/版本、信封及其余检查；在 web/tests/restApiClient.contract.test.mjs 原模板REST入口实际调用 listCommandTemplates，核合规公开成功信封的两个模板可读，并核增加第七个无关参数键时拒绝。保存修前反证或同版可核源码、修后局部检查结果及准确两路径提交。产品基点474ad2d8、其余29+5和旧失败/seals原位保留。PM独立核同版provider→REST→option及真实本地消费，首独审或首权限/证据冲突到界交SUP，同时交清环境归还剩余责任。无浏览器、VM/SSH、normal、permit、归还执行、W验收或产品PR/合并。本段不重投原Issue。
+SUP4741两路径本地修正首份PM独审已成。授权版bd9ab703由原唯一W取得（4743），在原detached父9530e3e2提交03597f635ba23ca362ed86a4ad237eb291141ab6。完整产品源差量只改web/src/api/restApiClient.ts嵌套参数键数7→6；web/tests/restApiClient.contract.test.mjs原模板入口增加正常目录与第七键拒绝两项。PM核完整diff，独立用原Go目录真实序列化结果经成功信封送实际listCommandTemplates：原客户端拒绝合规目录，修后按序读得journal-unit/https-basic-status，单个参数加第七字段仍拒绝。PM另跑修正提交的原局部检查通过。SystemPage→option按来源核，未运行浏览器。详见P/pm4741-catalog-independent-review.md。产品基点474ad2d8、其余29+5和所有旧失败/seals保全。首实质结论交稳定SUP连同原环境责任复议：两link位置unknown、旧held与后代未证、两恢复门和returned=false；原PM/唯一W保管继续，W和PM的完整产品证明仍待原链。无产品PR/合并、W验收或现场。
 
 以下4708现场窗口及其收尾按原历史时点保留。
 
