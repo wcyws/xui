@@ -26,7 +26,7 @@ SUP4746首个实际本地网页结果已到界。PM从03597f63 Git对象构建�
 
 SUP4750由现稳定SUP actual01a1f800-01dd-7010-a067-b9acf1ce4daf授原PM直接离线核引用生命周期。首结论：跟随proc引用取得的O_PATH在存活期间可使fstat/fstatfs针对同一mount/dentry，能判特定对象命中，但原保护是R等前缀及其成员/子挂载，登记表并未覆盖全部。R/fixture.pid有原读取和独立元数据，未按该路径登记；即使补这一项，前缀内另一普通ext4文件也可通过bind别名被持有且未命中登记行。引用端固定对象和类型仍不足以排除它。原io在调用预算耗尽时可在close前拒绝，最终dir_cache清理未含临时FD。原guard维持，PID20后续引用未知，运行差量零。本段首保护缺项和固定Linux依据见P/pm4750-pinned-reference-review.md，交稳定SUP复议覆盖前提；原保管、所有held、两恢复门及returned=false保持。
 
-SUP4767批准由原唯一W按已独核末版四源，在原VM23只观察一次原machine/boot、PID20/start9的引用。原PM签本窗许可并核首结果；仅一次严格连接/认证/只读批次，原目标身份和前后namespace、预算和闭合投影均沿用，首错或partial即收口。两恢复总门false、returned=false及全部旧held持续。本段止于首现场独审或更早实质冲突。
+SUP4767单对象窗已在入口前关闭。调度turn中断，后续turn原生cwd为/work/xui，与原W登记assigned有实质差异。PM核W实际终态及空队列、许可材料和once/入口收据均未创建。入口/连接/认证/远端批次均0；PID20/start9的身份、cwd、FD、exe仍无本窗观察。原许可关门及六0已登记，旧held、两恢复总门false、returned=false和环境/产品责任保持。就原thread控制恢复及下一接续交稳定SUP复议。
 
 SUP4759原PM已独核单对象离线入口。相同封存输入经原版、首修、最终版；末版保住257已枚举/256已观察、最后成功项和未到的exe，安全接收原样gap/fd_capacity，41项通过。可提一次针对原PID20/start9的严格只读观察，是否许可由稳定SUP裁决，现场数量、身份及引用仍未知。原两门false、returned=false、全部held、环境归还和03597f63完整六步及两套独立输入责任保持。
 
