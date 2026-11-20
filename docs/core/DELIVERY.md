@@ -31,14 +31,17 @@
 
 | Role | 默认 model / effort | 默认至上限的可选升档 | 创建者 |
 |---|---|---|---|
-| Supervisor | `gpt-6-astra/medium` | `gpt-6-astra/high` | 用户（可在新账号直接创建）；通常由可运行的前任 Supervisor 创建 |
-| Reviewer | `gpt-6.1-sol/max` | `gpt-6-astra/medium`、`gpt-6-astra/high` | Supervisor |
-| PM | `gpt-6.1-sol/max` | `gpt-6-astra/medium` | Supervisor |
-| Worker | `gpt-6.1-sol/high` | `gpt-6.1-sol/xhigh`、`gpt-6.1-sol/max`、`gpt-6-astra/medium` | 所属 PM |
+| Supervisor | `gpt-6.2-astra/medium` | `gpt-6.2-astra/high` | 用户（可在新账号直接创建）；通常由可运行的前任 Supervisor 创建 |
+| Reviewer | `gpt-6.2-sol/max` | `gpt-6.2-astra/medium`、`gpt-6.2-astra/high` | Supervisor |
+| PM | `gpt-6.2-sol/max` | `gpt-6.2-astra/medium`、`gpt-6.2-astra/high` | Supervisor |
+| Worker | `gpt-6.2-sol/max` | `gpt-6.2-astra/medium`、`gpt-6.2-astra/high` | 所属 PM |
+| 获准辅助角色 | `gpt-6.2-sol/max` | `gpt-6.2-astra/medium`、`gpt-6.2-astra/high` | 所属父任务负责人 |
 
-创建者根据判断难度、实现风险和上下文选择表内初始配置，在原任务用一句话说明理由，model 与 effort 分别传参。已核清的有界工作用默认；难题可按表内授权顺序升档，该顺序不表示不同模型的 effort 或能力可直接等价比较。所有 Role 禁止 `ultra`；Sol 只允许 high/xhigh/max，Astra 只允许 medium/high，仍受各行上限约束。其余获准辅助角色用 `gpt-6.1-sol/max`，不借辅助角色绕过矩阵或职责。
+创建者根据判断难度、实现风险和上下文选择表内初始配置，在原任务用一句话说明理由，model 与 effort 分别传参。已核清的有界工作用默认；难题可按表内授权顺序升档，该顺序不表示不同模型的 effort 或能力可直接等价比较。所有 Role 禁止 `ultra`；Sol 只允许 max，Astra 只允许 medium/high，仍受各行允许范围约束。辅助角色仍须父任务获准使用，不借辅助角色绕过矩阵或职责。
 
-配置默认沿用最近已核值，只能升档，不自动降回默认。任务变化或反复返修暴露判断/实现难点时，直接管理者先区分合同缺口、环境故障与模型能力，在原任务说明维持或升档的依据；额度失败本身不要求升档。允许范围内无需逐次请用户，Supervisor 自身配置由用户或正式交接的创建者选择。
+[2026-11-18 用户最终调整](../archive/2026-11-18_USER_ROLE_MODELS_6_2.md#用户重新制定)：后续新建及继任会话按本表使用 Sol 6.2 或 Astra 6.2。同任务继任将最近已核配置对应到当前矩阵：Sol 使用 max，Astra 保留已核 medium/high，不照抄旧版本或已不允许的 effort，也不因提高上限自动升到 Astra/high。既有对话不因本次规则发布换模，历史请求、结果与实际配置原样保留；当前 Supervisor 对话按用户要求保持原配置。
+
+同一会话配置默认沿用最近已核值，只能升档，不自动降回默认。任务变化或反复返修暴露判断/实现难点时，直接管理者先区分合同缺口、环境故障与模型能力，在原任务说明维持或升档的依据；额度失败本身不要求升档。允许范围内无需逐次请用户，Supervisor 自身配置由用户或正式交接的创建者选择。
 
 **初始配置在创建前确定；后续升档只在原 thread 自然结束后的必要新 turn 生效。** 运行中不以 steer 换档，不中断、重建或重复派遣；未到可换档 turn 先记录决定，到时显式传参并核实际配置、记录生效 turn/config。新 turn 延续原目标、合同、权限、未完成工作及证据，已完成/accepted 任务不为换档重启。到本 Role 上限仍不能解决时沿原职责链处理，不突破上限。
 
@@ -159,7 +162,7 @@ Supervisor协调PM/Reviewer，PM协调自己的Worker。交回是在原任务交
 | 明确允许指定旧Role收尾 | 指定Role在旧账号完成一轮，再迁移尚未完成的原任务；已经完成的结果直接验收收口。指定低阶模型收尾仅属该次授权，不改变模型矩阵或自动降档。其余Role仍按整链迁移处理 |
 | 在原对话说“继续” | 表示旧账号额度已恢复，沿原Session/原链续跑；没有切换、继任或重派 |
 
-迁移保留原Role标识、直接上级、目标、合同、Issue/branch/PR、已交成果、消息/验收证据及显式暂停；不是新任务。accepted为终态，已交付待验收的结果由新直属上级处理，不为迁移重做成果。新任默认沿用前任最近已核模型配置，仍受本页矩阵及明确例外约束。
+迁移保留原Role标识、直接上级、目标、合同、Issue/branch/PR、已交成果、消息/验收证据及显式暂停；不是新任务。accepted为终态，已交付待验收的结果由新直属上级处理，不为迁移重做成果。新任按[模型规则](#role-模型与-session-生命周期)将前任最近已核配置对应到当前矩阵，版本与 effort 均须在允许范围内，明确例外仍按原授权处理。
 
 由直接上级逐层管理；Supervisor不越级读取Worker实现上下文或创建Worker。对应继任先读持久任务与摘要，缺失时通过已记录的旧服务定向读取前任必要turn/items，Worker自己归纳实现上下文。旧服务只读、清提醒和恢复归档可见性不等于运行旧模型；旧daemon不可用时保留原ID与接手资料缺口，不假称已读，也不要求旧模型额外产出交接。
 
