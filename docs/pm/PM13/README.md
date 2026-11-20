@@ -27,7 +27,9 @@ SUP4722本任首离线独审到界。PM在获准的原四件及全窗预算上�
 
 SUP4734原已持有目录的离线独审已到界。phase 0 打开的保护根 R 在观察者 dir_cache 中持续至最终清理；原 sample 枚举观察者自己的 FD 时，可凭同进程持续持有的缓存槽位及现有 fstat 核对，识别该条受保护目录引用。原例外限观察者自身。异 mnt 目标首先需要核对的 cwd 只经 readlink 和 stat 与保护记录匹配，缺少把它与已持有的特定非保护目录及挂载路径对应起来的证据。bind 别名可保留相同 dev/ino；即使一个 cwd 可排除，其他 FD（含可能持有下层保护文件的 overlay 引用）和存在的 exe 仍须分别成立。PID20 后续引用未知。完整依据见 P/pm4734-held-directory-review.md。PM直接静态核查，正常/失败/partial运行时差量均为零，原保护与预算、单W保管、两门及returned=false保持。首具体缺项交稳定SUP复议，未扩新接口、现场或产品验收。
 
-以下4708现场窗口及其收尾按原历史时点保留。当前接续以本页SUP4734结论为准。
+现直属稳定SUP已换绑actual01a1f7de-62d6-7bf3-beeb-c7bfffe28f71。SUP4739本任区间仅从冻结474ad2d8静态归因normal04首个产品停点，原PM/W及保管不变。原PM安全记录定位browser.mjs:30的 #command-template，前一行Node选择已返回；首Cancel用例https-success按公开合同选择https-basic-status。Controller目录参数按原GET合同输出name、label、type、required、secret、help六键；restApiClient.ts:1847却要求每个参数恰七键，因此合规响应也会被整目录拒绝，SystemPage保留null，面板只有空占位项。原GET实际状态与响应形状未观察，未回填旧现场或宣称Cancel零执行已经验证。首份实质结论和精确blob见P/pm4739-normal04-template-selection.md，交稳定SUP复议该校验的后续处置。本段无源修或运行，六步产品和环境归还均待原链，原保护及冻结保持。
+
+以下4708现场窗口及其收尾按原历史时点保留。
 
 本次授权来源为稳定SUP actual01a1ea91-61bd-7710-bd4b-a9671af302bd（Astra/high、capi/never-full、原/work/xui）已实际发送的sup4692-journal-full-G-once-20261118；该一次新条件窗现已执行消耗并关闭，不续旧permit。原PM/W/assigned/branch-detached474ad及owner/writer保持。
 
