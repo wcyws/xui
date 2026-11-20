@@ -33,6 +33,8 @@ SUP4741两路径本地修正首份PM独审已成。授权版bd9ab703由原唯一
 
 SUP4746首个实际本地网页结果已到界。PM从03597f63 Git对象构建生产embedded SPA/Controller，用新本地DB/key、loopback Node和真实浏览器按正常System完成HTTPS模板预览与取消。真实目录GET 1/200、两模板option可选；真实preview 1/200，完整公开命令/遮罩stdin、影响、SSH登录名与HTTPS用户名符合事前预期。仅点击Cancel，确认框消失、秘密输入清空、模板run 0、Task前0后0；还有四个独立页面GET。PM首个浏览器环境的本机地址解析错误已保留，修正仅放行数字loopback，原预期不变。自有进程和连接已收尾，准确证据P/pm4746-system-cancel-independent-review.md。该结论交稳定SUP复议，原环境归还及W六步、PM独立完整证明和所有原held仍待原链。
 
+SUP4750由现稳定SUP actual01a1f800-01dd-7010-a067-b9acf1ce4daf授原PM直接离线核引用生命周期。首结论：跟随proc引用取得的O_PATH在存活期间可使fstat/fstatfs针对同一mount/dentry，能判特定对象命中，但原保护是R等前缀及其成员/子挂载，登记表并未覆盖全部。R/fixture.pid有原读取和独立元数据，未按该路径登记；即使补这一项，前缀内另一普通ext4文件也可通过bind别名被持有且未命中登记行。引用端固定对象和类型仍不足以排除它。原io在调用预算耗尽时可在close前拒绝，最终dir_cache清理未含临时FD。原guard维持，PID20后续引用未知，运行差量零。本段首保护缺项和固定Linux依据见P/pm4750-pinned-reference-review.md，交稳定SUP复议覆盖前提；原保管、所有held、两恢复门及returned=false保持。
+
 以下4708现场窗口及其收尾按原历史时点保留。
 
 本次授权来源为稳定SUP actual01a1ea91-61bd-7710-bd4b-a9671af302bd（Astra/high、capi/never-full、原/work/xui）已实际发送的sup4692-journal-full-G-once-20261118；该一次新条件窗现已执行消耗并关闭，不续旧permit。原PM/W/assigned/branch-detached474ad及owner/writer保持。
