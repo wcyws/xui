@@ -16,7 +16,9 @@ PM 随后用独立的本地 Node 从正常 System 页面确认了一次服务日
 
 PM 在另行分配的 VM22（10.1.2.5）核实了第一个部署缺项。标准路径的 `xnode version` 返回 `v0.1.6`，查询 `xnode system command --help` 返回 `unknown command "system"`，退出码为 1。现有 CLI 无法把模板命令交给 Agent。本次没有提交网页任务、创建测试服务或读取远端测试日志。SSH、Agent、Xray 的服务状态、进程号与已核文件前后相同，PM 已向稳定 SUP 交回该独立时段。
 
-在随后单独分配的 4988 维护时段，PM 临时装入由产品提交 `b039348c` 构建的 CLI，在标准路径核实帮助中已有 `system command --json`。在役 Agent 的进程文件与安装文件摘要一致，其构建提交 `ccb31c88` 未注册 `system.command`。VM22 有已应用的 Xray 配置、对应配置包和当前策略。新版 Agent 启动即核对这些资料，核对及候选配置检查通过后会停止 Xray、替换活动配置并重启。此次只允许中断 Agent，PM 在切换前停止。网页确认和新增 Task 均为 0，远端日志及退出码仍待验证。PM 已恢复同一原 CLI，复核三个服务的启用、运行状态及进程号、Agent socket 和已核文件，14:28:52 UTC 交回 VM22。下一步由稳定 SUP 确认可允许上述 Xray 操作的独立测试环境。
+在随后单独分配的 4988 维护时段，PM 临时装入由产品提交 `b039348c` 构建的 CLI，在标准路径核实帮助中已有 `system command --json`。在役 Agent 的进程文件与安装文件摘要一致，其构建提交 `ccb31c88` 未注册 `system.command`。VM22 有已应用的 Xray 配置、对应配置包和当前策略。新版 Agent 启动即核对这些资料，核对及候选配置检查通过后会停止 Xray、替换活动配置并重启。此次只允许中断 Agent，PM 在切换前停止。网页确认和新增 Task 均为 0，远端日志及退出码仍待验证。PM 已恢复同一原 CLI，复核三个服务的启用、运行状态及进程号、Agent socket 和已核文件，14:28:52 UTC 交回 VM22。
+
+决定 4991 随后分配 VM22 承载独立的 Debian 12.15 来宾。PM 在来宾安装产品版 CLI、Agent 和 Xray 26.7.28，自建服务产生两行已知日志。生产 System 页面预览后只确认一次，返回 202，创建唯一 Task `83578ba56902043bff8a90e9096e6331`。Tasks 页回看同一记录，stdout 按顺序完整显示 `PM4991-journal-first` 和 `PM4991-journal-second`，远端子命令退出码为 0，输出完整。页面状态为 `succeeded`，检查脚本事前预期为 `success`，首次断言失败保留；PM 从首次记录独立核回，没有重跑。来宾已关机，PM 封存系统盘，关闭转发并核回 VM22 外层原服务，14:45:33 UTC 交回本段写权。这是单独的真实日志用例。
 
 W 与 PM 各自使用独立封存输入的真实 Node 六步、PM 独立终验及合并仍待完成。VM23 两条 trust link 的最终位置未知，恢复执行门、写门及 `writer_returned` 均为 false，全部历史 held 和首失败继续保全。归还顺序仍为先比对静止数据回置，再核标准服务恢复与写权交回。
 
