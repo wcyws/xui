@@ -4,13 +4,23 @@
 
 管理员在正常 System 选择明确模板及当前 Node、填写参数，核对最终命令（secret 除外）和实际影响，显式确认后单次执行；原 Tasks 显示真实输出、退出或 unknown，同 DB/key 重开可以回看但不重放。实现、接线、必要可运行材料、PM 独立亲验及文档共同构成完整结果，不以 renderer/helper 或自存文本库代替能力。
 
+## 当前产品集成与验收边界
+
+当前直属 SUPERVISOR 为 `01a1fb6c-0a18-71d3-9168-30bc7423a635`。PM13-2250 负责产品集成、独立终验和合并，原唯一 W 继续保管 VM23。产品提交 `b039348cf2d61ad21460d51af56bde163c93dac5` 已发布到 `codex/pm13-command-templates-2250`。其 28 个有差量的产品或测试文件和 5 项运行材料已集成，合同的 36 个产品、测试与材料路径均与修正版 `03597f63` 一致。草稿 PR 原请求待 Submit。
+
+管理员在 System 选择已保存的 Node 和模板，核对命令、公开 stdin、执行账号与影响后可取消或确认。确认接入原 Task，结果及日志从 Tasks 回看。normal04 原停点是模板选择超时。修正六字段目录校验后，PM 在本地生产页面实际读到两种模板，HTTPS 预览后取消，秘密输入清空，模板 run 请求和新增 Task 均为 0。原失败和独审出处见下方 SUP4739、4741、4746 记录。
+
+W 与 PM 各自使用独立封存输入的真实 Node 六步仍待完成。VM23 的两条 trust link 位置未知，执行门、写门及 returned 均为 false，全部历史 held 保留。归还仍须先核静止数据回置，再核标准服务恢复与保管交回。
+
+### 历史控制沿革
+
 历史控制沿革（当前actual以本页当前入口为准）：唯一 integrating PM 为 `PM13-2250`，直属稳定 `SUPERVISOR`；首授权 SUP actual 为 `01a1dde8-f89b-7402-8eba-fb03b5975d61`，稳定 parent 曾换绑为 `01a1de5c-1d43-7912-9497-4121fc7d3985`（原指令 `sup4148-pm2250-same-task-succession`），经 `sup4191-actual-takeover-original-pm-interval` 换绑为 `01a1df25-f794-7842-889e-fd2eebc96465`，其后真实 `sup4222-actual-takeover-sixth-product-interval` 绑定SUP actual `01a1df94-432f-7292-a931-2207c83ecff3`，原SUP1df25 archive.complete；2026-11-16用户手动恢复后稳定SUP已真实takeover为 `01a1e21f-0b31-7d73-9833-6ded53a669bb`（Astra/high、capi/never-full、assigned `/work/xui`），旧SUP最新1e21e自然completed/error=null/完整queue0后换绑，归档独立。PM 对完整产品实现委任、终验、合并和唯一 Worker 管理负责，职责不转给 SUP。全局优先级与跨 owner 范围归 SUP。 [任务 #2250](https://github.com/wcyws/xui/issues/2250) · [领域 #1076](https://github.com/wcyws/xui/issues/1076) · [SUP #1403](https://github.com/wcyws/xui/issues/1403)
 
 历史分配与前任记录（assigned/分支仍有效，actual已接续）：assigned `/work/xui/.worktrees/pm13-command-templates-2250`，唯一分支 `codex/pm13-command-templates-2250`，产品基线 `da4532e722b2c494681972da6e52f35eed3fd9e4`，首冻结与历任成果全部保留。现唯一PM04 actual `01a1e2e7-2a19-7010-bdcf-f534796e2ce8`，按SUP4287选择 `gpt-6-astra/medium`、capi自有HOME/CODEX_HOME、never/full；原PM03因入口预算/relay负担登记4286，06:02:45Z真实release对应turn1e29f-8606，随后自然completed/error=null/fullqueue0。本任沿checkpoint-4287唯一pm2250-successor-04-result于06:03:50Z实际finish-handoff，正确旧1e29f archive.complete独立成立。原Role/Issue/assigned/branch保持，不create/register新Role、W/helper、树或分支。
 
 ## 当前安全未归还：动作当次完整内容与两link条件窗口
 
-决定4729已沿原result实际换绑。直属稳定SUP actual01a1f794-a58b-70a1-a0fc-4da6a1fe6c2b，PM13-2250 actual01a1f7c8-9cbd-7aa1-966b-2580557b73e9，原assigned/branch，capi、gpt-6.2-astra/medium、never/full。前任1e992自然completed/error=null、队列空，原ID归档complete。原resource只窄转owner_thread，完整核回86273/SHA50dd1c4ed4689e5b8b9d4051c74052b453674cc381f6318706d8e0bcda214034；W1e998仍唯一writer、既有Sol/high，detached9530e3e2，产品冻结474ad2d8。接管报告4731、原W核回4732及保管事项4733已落实。#2255原两级取得已结清。前任交接包P/pm4730-PM-handoff.md与6e4340e5版本保留。
+以下为各次决定当时的证据与授权。决定4729已沿原result实际换绑。当时直属稳定SUP actual01a1f794-a58b-70a1-a0fc-4da6a1fe6c2b，PM13-2250 actual01a1f7c8-9cbd-7aa1-966b-2580557b73e9，原assigned/branch，capi、gpt-6.2-astra/medium、never/full。前任1e992自然completed/error=null、队列空，原ID归档complete。原resource只窄转owner_thread，完整核回86273/SHA50dd1c4ed4689e5b8b9d4051c74052b453674cc381f6318706d8e0bcda214034；W1e998仍唯一writer、既有Sol/high，detached9530e3e2，产品冻结474ad2d8。接管报告4731、原W核回4732及保管事项4733已落实。#2255原两级取得已结清。前任交接包P/pm4730-PM-handoff.md与6e4340e5版本保留。
 
 SUP4722本任首离线独审到界。PM在获准的原四件及全窗预算上核对最短无新FD方式：一次statx可将本次引用属性与mount ID绑定，但原先读取并关闭的observer mountinfo既不包含全部异域引用挂载，也不固定所读行的挂载代际。固定v6.4源码显示表按指定namespace/root迭代，mount销毁后ID可再分配，前后PID/ns相同不足以建立行与引用的同代性。只在同一观察中取得ID仍不足以把旧表类型赋给该对象；仅有FS类型、D外设备、共享FS或低PID也不足以排除受保护底层引用。旧公开材料的f9b3a753是v6.4标签对象，解引用commit为6995e2de，本次使用的六份相关缓存与该commit逐字相同。首结果P/pm4731-mount-generation-review.md（SUP_read_allowed=true/private=false），接口/保护/预算及失败前缀均有出处。
 

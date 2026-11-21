@@ -19,6 +19,10 @@
 
 ### 当前控制与有限区间
 
+`codex/pm13-command-templates-2250` 已发布产品提交 `b039348c`，包含 System 的服务日志模板、HTTPS 状态模板及五项运行材料。当前直属 SUPERVISOR 为 `01a1fb6c-0a18-71d3-9168-30bc7423a635`，PM13-2250 负责集成与终验，原唯一 W 继续保管 VM23。本地 HTTPS 预览后取消已证实模板 run 和新增 Task 均为 0。W 与 PM 两套真实 Node 六步、VM23 两步归还及产品终验合并仍待原链完成。[当前产品集成与验收边界](workers/command-templates.md#当前产品集成与验收边界)
+
+### 历次控制与核验记录
+
 决定4729已沿原result实际换绑。直属稳定SUP actual01a1f794-a58b-70a1-a0fc-4da6a1fe6c2b，PM13-2250 actual01a1f7c8-9cbd-7aa1-966b-2580557b73e9，原assigned/branch，capi、gpt-6.2-astra/medium、never/full。前任1e992自然completed/error=null、队列空，原ID归档complete。原resource只窄转owner_thread，完整核回86273/SHA50dd1c4ed4689e5b8b9d4051c74052b453674cc381f6318706d8e0bcda214034；W1e998仍唯一writer、既有Sol/high，detached9530e3e2，产品冻结474ad2d8。接管报告4731、原W核回4732及保管事项4733已落实。#2255原两级取得已结清。前任交接包P/pm4730-PM-handoff.md与6e4340e5版本保留。
 
 SUP4722本任首离线独审到界。PM在获准的原四件及全窗预算上核对最短无新FD方式：一次statx可将本次引用属性与mount ID绑定，但原先读取并关闭的observer mountinfo既不包含全部异域引用挂载，也不固定所读行的挂载代际。固定v6.4源码显示表按指定namespace/root迭代，mount销毁后ID可再分配，前后PID/ns相同不足以建立行与引用的同代性。只在同一观察中取得ID仍不足以把旧表类型赋给该对象；仅有FS类型、D外设备、共享FS或低PID也不足以排除受保护底层引用。旧公开材料的f9b3a753是v6.4标签对象，解引用commit为6995e2de，本次使用的六份相关缓存与该commit逐字相同。首结果P/pm4731-mount-generation-review.md（SUP_read_allowed=true/private=false），接口/保护/预算及失败前缀均有出处。
@@ -206,7 +210,7 @@ SUP4181精确补充已由PM落实原Task/三个catalog并push `7c657314879f1b76b
 
 ## System 自存快捷命令 #2235
 
-唯一 integrating PM 为 `PM13-2235`，直属 `SUPERVISOR`。用中心持久命令库保存常用文本，重开后可明确复制到原 System 编辑框，再按原 Node、命令与影响确认执行一次。快捷库管理与载入是中心操作。C25-F10 参数化受控模板仍未交。 [#2235](https://github.com/wcyws/xui/issues/2235) · [PM13 tracking #1076](https://github.com/wcyws/xui/issues/1076)
+唯一 integrating PM 为 `PM13-2235`，直属 `SUPERVISOR`。用中心持久命令库保存常用文本，重开后可明确复制到原 System 编辑框，再按原 Node、命令与影响确认执行一次。快捷库管理与载入是中心操作。C25-F10 参数化受控模板的集成与验收进度见上方 #2250。 [#2235](https://github.com/wcyws/xui/issues/2235) · [PM13 tracking #1076](https://github.com/wcyws/xui/issues/1076)
 
 PM13-2235 已用不同于 Worker Larch 的预封 Maple、新 build/DB-key/browser 独立亲验。中心 Save/Update、重开回读、原值载入和同值使旧确认失效，编辑后仍走原 Node 确认。Cancel 零提交，Confirm 一次原202/Task/共享认证 SSH，双流和真实退出由原 Tasks 持久回看，同库重开保持一次效果。精确删除只改库行，已复制文本及 Task 保留。 [完整合同与 PM 独验](workers/command-presets.md#pm-独立亲验结果)
 
@@ -290,7 +294,7 @@ PM13-2235 已用不同于 Worker Larch 的预封 Maple、新 build/DB-key/browse
 
 ## 当前领域合同
 
-- 内核列表 GET 通过 C25-F04/共享SSH返回 apt available，只读且不创建Task；[#2020](workers/apt-update.md)/[#2022](workers/kernel-install.md)沿原同库Task/单Dispatcher/SSH提供索引刷新与准确包安装，安装不等于运行。独立[#2024](workers/kernel-default.md)补真实installed/image/current GRUB菜单与默认状态读取、full ID/snapshot影响确认→原POST202/Task→标准fixed-ID配置生成及有效回读→原Tasks/System显式刷新/同DB-key重开；保env/其它菜单参数，下一次覆盖与持久默认分开，无重启/运行保证。显式节点重启由[#2026](workers/node-reboot.md)接通；[#2035](workers/system-upgrade.md)以当前sources/索引下明确upgrade或dist-upgrade确认→原202/同Task-单Dispatcher/共享SSH→真实exit与dpkg前后变化、具名kernel重启提示→原Tasks持久回看接通包升级。普通升级保需变化依赖包，dist-upgrade可能安装/移除依赖；不改发行版源、不自动索引刷新/重启，exit0不冒所有最新/Core ready。[#2041单次用户命令](workers/custom-command.md)经原commands/同Task/共享认证SSH一次非交互执行，原Tasks合法UTF8原文双流、真实exit或unknown/null与output_complete持久回看，同DB-key重开不重放；不套apt URI变换。[#2044有限网络调优](workers/network-tuning.md#worker交付与pm独立亲验)经明确Node/唯一bbr-fq-tfo、三个键值与权限/运行/持久影响确认→原tuning202/同Task/共享认证SSH，真实运行fq/bbr/3和自有sysctl.d字节回读才applied；持久失败partial保运行事实，不rollback/retry。BBR新连接/listener、FQ不替换现队列、TFO仍需应用支持，不保证加速或重启后/所有连接生效。[#2046明确组件清理](workers/provider-cleanup.md)只手工准确.service和package:architecture，prepare显示真实服务/包前态、传播与全部APT动作，额外目标blocked；snapshot最终确认后原remove202/同Task-单Dispatcher-共享认证SSH一次stop→after_stop→标准remove，actual V3 hook在dpkg前核批准范围。stop不禁自启、remove保conffile；原包拥有unit卸载后消失按实际归属/文件事实解释，不误报failed。真实partial/unknown/null与同DB-key持久回看保持，不自动扩大目标/重试/回滚或推Core ready。模板、其它运维操作与独立Node IPC仍后继。
+- 内核列表 GET 通过 C25-F04/共享SSH返回 apt available，只读且不创建Task；[#2020](workers/apt-update.md)/[#2022](workers/kernel-install.md)沿原同库Task/单Dispatcher/SSH提供索引刷新与准确包安装，安装不等于运行。独立[#2024](workers/kernel-default.md)补真实installed/image/current GRUB菜单与默认状态读取、full ID/snapshot影响确认→原POST202/Task→标准fixed-ID配置生成及有效回读→原Tasks/System显式刷新/同DB-key重开；保env/其它菜单参数，下一次覆盖与持久默认分开，无重启/运行保证。显式节点重启由[#2026](workers/node-reboot.md)接通；[#2035](workers/system-upgrade.md)以当前sources/索引下明确upgrade或dist-upgrade确认→原202/同Task-单Dispatcher/共享SSH→真实exit与dpkg前后变化、具名kernel重启提示→原Tasks持久回看接通包升级。普通升级保需变化依赖包，dist-upgrade可能安装/移除依赖；不改发行版源、不自动索引刷新/重启，exit0不冒所有最新/Core ready。[#2041单次用户命令](workers/custom-command.md)经原commands/同Task/共享认证SSH一次非交互执行，原Tasks合法UTF8原文双流、真实exit或unknown/null与output_complete持久回看，同DB-key重开不重放；不套apt URI变换。[#2044有限网络调优](workers/network-tuning.md#worker交付与pm独立亲验)经明确Node/唯一bbr-fq-tfo、三个键值与权限/运行/持久影响确认→原tuning202/同Task/共享认证SSH，真实运行fq/bbr/3和自有sysctl.d字节回读才applied；持久失败partial保运行事实，不rollback/retry。BBR新连接/listener、FQ不替换现队列、TFO仍需应用支持，不保证加速或重启后/所有连接生效。[#2046明确组件清理](workers/provider-cleanup.md)只手工准确.service和package:architecture，prepare显示真实服务/包前态、传播与全部APT动作，额外目标blocked；snapshot最终确认后原remove202/同Task-单Dispatcher-共享认证SSH一次stop→after_stop→标准remove，actual V3 hook在dpkg前核批准范围。stop不禁自启、remove保conffile；原包拥有unit卸载后消失按实际归属/文件事实解释，不误报failed。真实partial/unknown/null与同DB-key持久回看保持，不自动扩大目标/重试/回滚或推Core ready。其它运维操作与独立Node IPC仍后继。
 - 会影响Core运行的操作必须保留中心目标配置、节点持久账本与已知限制，恢复后按PM08/PM10确认状态，不绕过额度停用。
 
 ## 当前状态
@@ -309,7 +313,7 @@ PM13-2235 已用不同于 Worker Larch 的预封 Maple、新 build/DB-key/browse
   [#1093](https://github.com/wcyws/xui/pull/1093) 接入 production
   `GET /api/v1/nodes/{id}/system/kernels`，handler、router 与 `BuildController` 的真实 provider 注入均存在。
 - 下游[#1095](https://github.com/wcyws/xui/pull/1095)原available列表保持；System可显式apt索引刷新、准确三字段包安装、[#2024](workers/kernel-default.md)已安装内核的准确GRUB默认选择或[#2026](workers/node-reboot.md)明确Node的一次标准重启。默认区同路径GET实际installed/menu/default，确认列来源/目标/next与prev影响及fixed取代saved来源，POST仅entry_id/snapshot，202匹配原Node/kind queued九字段Task；apt/install/default/reboot/upgrade/command/tuning/cleanup八种POST局部pending至实际settle，source/Node含ABA/list/选择换代/unmount隔离迟到结果。有限网络调优仍确认三个设置/权限及自有file影响；清理先读实际计划/服务包前态、完整选择与snapshot确认，八操作互相失效旧review/迟到结果。原Tasks分别记录运行/file或before/after_stop/after/APT动作与真实exit，持久失败或部分卸载保partial；退出0不等于有效default，旧未完授权不重放/真实事实保持。各Refresh独立只读，设置不等于运行目标内核。
-- 原#2020派工前独立节点/包名/版本、新DB/key正常Controller/SPA与真实Debian/认证SSH证明：索引A变化、B保持，真0/100/断连、SQL=SSE=页面/SSH双流及17表/schema保全，原[验收](workers/apt-update.md#pm独立验收与交付)保持。#2022 PM另用预先声明的Debian12 Bookworm真实包、独立Node A/B及fresh DB/key亲跑正常System确认→原202/Task→共享SSH真apt/dpkg→原Tasks/同key新Controller-browser；准确已配置包/官方镜像hash、真实initramfs/hooks和依赖原件、B真实apt锁失败/未安装、旧queued/running不重放及17表/schema保全通过，见[独立验收](workers/kernel-install.md#pm-独立验收与收口)。独立#2024已由PM预先Bookworm50→47/新Node-DBkey正常生产亲验默认设置成功、另一节点只读write2失败/默认保持，SQL=SSE=DOM、同key新Controller-browser、旧任务不重放及17表/远端字节保全通过，见[默认设置亲验](workers/kernel-default.md#worker-交付与-pm-验收)。安装和设置均不等于运行目标，next/prev覆盖保持。[#2044](workers/network-tuning.md)有限preset运行和自有持久文件已接通；模板、其它领域Task与独立Node IPC仍缺；旧[#1303/#1304](https://github.com/wcyws/xui/pull/1304)仅历史文档修复。
+- 原#2020派工前独立节点/包名/版本、新DB/key正常Controller/SPA与真实Debian/认证SSH证明：索引A变化、B保持，真0/100/断连、SQL=SSE=页面/SSH双流及17表/schema保全，原[验收](workers/apt-update.md#pm独立验收与交付)保持。#2022 PM另用预先声明的Debian12 Bookworm真实包、独立Node A/B及fresh DB/key亲跑正常System确认→原202/Task→共享SSH真apt/dpkg→原Tasks/同key新Controller-browser；准确已配置包/官方镜像hash、真实initramfs/hooks和依赖原件、B真实apt锁失败/未安装、旧queued/running不重放及17表/schema保全通过，见[独立验收](workers/kernel-install.md#pm-独立验收与收口)。独立#2024已由PM预先Bookworm50→47/新Node-DBkey正常生产亲验默认设置成功、另一节点只读write2失败/默认保持，SQL=SSE=DOM、同key新Controller-browser、旧任务不重放及17表/远端字节保全通过，见[默认设置亲验](workers/kernel-default.md#worker-交付与-pm-验收)。安装和设置均不等于运行目标，next/prev覆盖保持。[#2044](workers/network-tuning.md)有限preset运行和自有持久文件已接通；其它领域Task与独立Node IPC仍缺；旧[#1303/#1304](https://github.com/wcyws/xui/pull/1304)仅历史文档修复。
 
 ## 接口与任务证据
 
