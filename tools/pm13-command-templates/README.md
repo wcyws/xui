@@ -99,7 +99,12 @@ refused connection with curl exit 7 and fixed stderr. One held HTTPS request is
 observed running with a real root child, a second task is genuinely queued in the
 original Dispatcher, and the first Controller is killed. A new PID and browser
 reuse the same DB/key, recover unknown tasks without admission replay, and read
-all original results. SQL = GET = SSE = DOM is checked for every case, including
+all original results. After the old Controller exits and before the new one
+starts, one read transaction saves the two accepted task IDs, their stored
+states and every committed log row in sequence. The new Controller must retain
+the exact rows for both IDs, including an empty list when there were no logs.
+The separate HTTP and receiver observations record when they were read.
+SQL = GET = SSE = DOM is checked for every case, including
 reopen. All schema/columns/rows/BLOBs are retained; seeded independent state and
 old terminal Tasks/logs compare completely. Original polling's new observation
 rows are separately retained, rather than represented as template effects.
@@ -120,7 +125,9 @@ Agent DB changes after starting are not compared to stationary bytes or rolled
 back. The inventory does not claim restoration of kernel-maintained ctime.
 
 Evidence: `seal.json`, `build.json`, original build/browser/Controller logs,
-`pre-interruption.json`, held-child process receipts, per-case SQL/GET/SSE/DOM,
+`pre-interruption.json`, `held-fixture-before.json`,
+`interrupted-tasks-before-reopen.json`, `interrupted-tasks-after-reopen.json`,
+held-child process receipts, per-case SQL/GET/SSE/DOM,
 complete independent snapshots, fixture requests, `normal-result.json` or
 `first-failure.json`, and separate stationary/active return receipts. All remote
 original/new objects and failures remain in the W root. Missing restoration,

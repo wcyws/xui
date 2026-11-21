@@ -22,6 +22,7 @@ import subprocess
 import time
 import urllib.request
 import zipfile
+from contextlib import closing
 from datetime import datetime
 
 REPO = Path(__file__).resolve().parents[2]
@@ -51,6 +52,7 @@ SEEDS = {'controller-seed.test': './internal/controller/app', 'node-seed.test': 
 PREPARATION_FILES = ('source.json', 'seal.json', 'secret-key', 'controller.json', 'chromium-launch.log')
 CHROMIUM_ARCHIVE_SHA256 = '5ad70cf662e7090354edbe84e1a01ac531fd217f37f5001f0d2efbe0d152b396'
 GO = '/usr/local/go/bin/go'
+INTERRUPTED_TASK_STATES = {'held': 'running', 'queued': 'queued'}
 LATEST_ENTRY = datetime.fromisoformat('2026-11-16T04:35:00+00:00').timestamp()
 PREPARATION_STOP = datetime.fromisoformat('2026-11-16T04:30:00+00:00').timestamp()
 PRODUCT_STOP = datetime.fromisoformat('2026-11-16T05:05:00+00:00').timestamp()
@@ -664,6 +666,44 @@ def snapshot(root):
     return json.loads(json.dumps({'schema': schema, 'columns': columns, 'rows': rows}, default=lambda b: {'blob_hex': b.hex()}))
 
 
+def read_task_logs(db, task_id):
+    return [dict(row) for row in db.execute(
+        'SELECT task_id, sequence, stream, source, message, created_at FROM task_logs WHERE task_id=? ORDER BY sequence',
+        (task_id,))]
+
+
+def read_interrupted_tasks(path, accepted_ids):
+    records = {}
+    with closing(sqlite3.connect(path.as_uri() + '?mode=ro', uri=True)) as db:
+        db.row_factory = sqlite3.Row
+        db.execute('BEGIN')
+        for case, task_id in accepted_ids.items():
+            row = db.execute('SELECT id, kind, status, phase FROM tasks WHERE id=?', (task_id,)).fetchone()
+            records[case] = {'accepted_id': task_id, 'task': dict(row) if row is not None else None,
+                             'logs': read_task_logs(db, task_id)}
+    return records
+
+
+def verify_interrupted_tasks(records, *, before=None):
+    ids = [records[case]['accepted_id'] for case in INTERRUPTED_TASK_STATES]
+    assert all(isinstance(task_id, str) and task_id for task_id in ids) and ids[0] != ids[1], (
+        'two distinct accepted Task IDs required')
+    for case, status in INTERRUPTED_TASK_STATES.items():
+        record = records[case]
+        task_id = record['accepted_id']
+        row = record['task']
+        assert row is not None, case + ' accepted Task missing from database'
+        assert row['id'] == task_id and row['kind'] == 'node.command.template', (
+            case + ' stored Task does not match accepted ID and kind')
+        if before is None:
+            assert row['status'] == status, case + ' unexpected stored status before reopen'
+        else:
+            assert task_id == before[case]['accepted_id'], case + ' accepted Task ID changed across reopen'
+            assert row['status'] == 'failed' and row['phase'] == 'unknown', case + ' stored Task recovered to an unexpected state'
+            # Recovery classifies the Task rows and does not append any log.
+            assert record['logs'] == before[case]['logs'], case + ' committed Task logs changed across reopen'
+
+
 def normal(root, bundle):
     import paramiko  # dependency is checked before any remote mutation
     del paramiko
@@ -713,26 +753,33 @@ def normal(root, bundle):
     def browser(action, case, suffix=''):
         product_budget(65)
         command(root, case + suffix + '-' + action + '-browser.log', ['node', str(REPO / 'tools/pm13-command-templates/browser.mjs'), str(root), base, action, case, suffix], dict(env, COMMAND_TEMPLATES_NODE_HOST=node_host), timeout=60)
-    def task(case):
-        id = json.loads((root / (case + '-accepted.json')).read_text())['data']['id']
-        return json.loads(get('/api/v1/tasks/' + id))['data']
-    def wait_task(case, state=None):
+    def accepted_task_id(case):
+        return json.loads((root / (case + '-accepted.json')).read_text())['data']['id']
+    def task(task_id):
+        row = json.loads(get('/api/v1/tasks/' + task_id))['data']
+        assert row['id'] == task_id, 'GET returned a different Task ID'
+        return row
+    def wait_task(task_id, state=None):
         for _ in range(300):
-            row = task(case)
+            row = task(task_id)
             if row['status'] == state if state else row['status'] in ('succeeded', 'failed'):
                 return row
             time.sleep(.1)
-        raise RuntimeError('Task state not observed: ' + case)
-    def evidence(case, suffix=''):
-        row = wait_task(case)
-        raw = get('/api/v1/tasks/' + row['id'] + '/events')
+        raise RuntimeError('Task state not observed: ' + task_id)
+    def evidence(case, suffix='', *, task_id=None):
+        task_id = accepted_task_id(case) if task_id is None else task_id
+        row = wait_task(task_id)
+        raw = get('/api/v1/tasks/' + task_id + '/events')
         (root / (case + suffix + '-events.sse')).write_bytes(raw)
         browser('read', case, suffix)
         with sqlite3.connect(root / 'controller.db') as db:
-            logs = [dict(zip(('sequence', 'stream', 'source', 'message'), r)) for r in db.execute('SELECT sequence,stream,source,message FROM task_logs WHERE task_id=? ORDER BY sequence', (row['id'],))]
-            payload = json.loads(db.execute('SELECT payload FROM tasks WHERE id=?', (row['id'],)).fetchone()[0])
+            db.row_factory = sqlite3.Row
+            stored_logs = read_task_logs(db, task_id)
+            payload = json.loads(db.execute('SELECT payload FROM tasks WHERE id=?', (task_id,)).fetchone()[0])
         dom = json.loads((root / (case + suffix + '-tasks-dom.json')).read_text())
         events = [json.loads(b.split('\ndata: ', 1)[1]) for b in raw.decode().split('\n\n') if 'event: log\n' in b]
+        assert dom['id'] == task_id and all(log['task_id'] == task_id for log in events), 'Task display ID differs from accepted ID'
+        logs = [{field: log[field] for field in ('sequence', 'stream', 'source', 'message')} for log in stored_logs]
         normalize = lambda ls: [(str(l['sequence']), l['stream'], l['source'], l['message']) for l in ls]
         assert normalize(logs) == normalize(dom['logs']) == normalize(events)
         assert dom['payload'] == payload == row['payload'] and len(payload) == 12
@@ -789,21 +836,48 @@ def normal(root, bundle):
         assert vm.fixture_log() == ''
         for case in ('journal', 'https-success', 'https-wrong', 'https-refused'):
             browser('submit', case); evidence(case)
-        browser('submit', 'held'); wait_task('held', 'running')
+        browser('submit', 'held')
+        held_id = accepted_task_id('held')
+        wait_task(held_id, 'running')
         for _ in range(100):
-            if '/held ' in vm.fixture_log(): break
+            received = vm.fixture_log()
+            if '/held ' in received:
+                save(root, 'held-fixture-before.json', {'observed_at': time.time(), 'log': received})
+                break
             time.sleep(.1)
         else: raise RuntimeError('held receiver request not observed')
         held_processes = vm.command_processes()
         save(root, 'held-node-processes-before.json', held_processes)
         assert any(p['exe'].endswith('/curl') and p['uid'].split()[0] == '0' for p in held_processes), 'real root child not observed'
         browser('submit', 'queued')
-        assert task('queued')['status'] == 'queued'
-        save(root, 'pre-interruption.json', {c: task(c) for c in ('held', 'queued')})
+        interrupted_ids = {'held': held_id, 'queued': accepted_task_id('queued')}
+        observed = {}
+        observed_at = {}
+        for case, task_id in interrupted_ids.items():
+            observed[case] = task(task_id)
+            observed_at[case] = time.time()
+        observed['get_observed_at'] = observed_at
+        save(root, 'pre-interruption.json', observed)
+        assert observed['queued']['status'] == 'queued'
+
+        old_controller = process
         stop(hard=True)
-        start(2); pid2 = process.pid; assert pid1 != pid2
+        # Capture the last committed rows after wait() and before recovery.
+        old_exit_observed_at = time.time()
+        interrupted_before = read_interrupted_tasks(root / 'controller.db', interrupted_ids)
+        save(root, 'interrupted-tasks-before-reopen.json',
+             {'pid': pid1, 'exit_code': old_controller.returncode, 'exit_observed_at': old_exit_observed_at,
+              'observed_at': time.time(), 'tasks': interrupted_before})
+        verify_interrupted_tasks(interrupted_before)
+
+        start(2); pid2 = process.pid
+        interrupted_after = read_interrupted_tasks(root / 'controller.db', interrupted_ids)
+        save(root, 'interrupted-tasks-after-reopen.json',
+             {'pid': pid2, 'observed_at': time.time(), 'tasks': interrupted_after})
+        assert pid1 != pid2
+        verify_interrupted_tasks(interrupted_after, before=interrupted_before)
         for case in ('journal', 'https-success', 'https-wrong', 'https-refused', 'held', 'queued'):
-            evidence(case, '-reopen')
+            evidence(case, '-reopen', task_id=interrupted_ids.get(case))
         product_budget(bundle['input']['fixture']['held_seconds']+60)
         time.sleep(bundle['input']['fixture']['held_seconds'])
         after_processes = vm.command_processes()
@@ -836,7 +910,7 @@ def normal(root, bundle):
             if not private: continue
             private_stdin = bundle['expected']['cases'][case['id']]['private_stdin']
             variants = [private.encode(), json.dumps(private, ensure_ascii=False).encode()[1:-1], json.dumps(private).encode()[1:-1], base64.b64encode(private.encode()), private_stdin.encode(), base64.b64encode(private_stdin.encode()), json.dumps(private_stdin, ensure_ascii=False).encode()[1:-1]]
-            public = [p for p in root.iterdir() if p.is_file() and (p.suffix in ('.html', '.sse') or 'accepted' in p.name or 'http.json' in p.name or 'sql-get.json' in p.name or p.name.startswith('controller-') and p.suffix == '.log')]
+            public = [p for p in root.iterdir() if p.is_file() and (p.suffix in ('.html', '.sse') or 'accepted' in p.name or 'http.json' in p.name or 'sql-get.json' in p.name or p.name.startswith('interrupted-tasks-') or p.name.startswith('controller-') and p.suffix == '.log')]
             for p in public:
                 data = p.read_bytes(); assert not any(v in data for v in variants), 'private value leaked to ' + p.name
             encoded_config = private.replace('\\', '\\\\').replace('"', '\\"').encode()
@@ -847,7 +921,7 @@ def normal(root, bundle):
                             if not isinstance(cell,(str,bytes)):continue
                             data=cell.encode() if isinstance(cell,str) else cell
                             assert not any(v in data for v in variants + [encoded_config]), 'private value reached SQLite Task state'
-        save(root, 'normal-result.json', {'complete': True, 'pid1': pid1, 'pid2': pid2, 'source_commit': build['source_commit'], 'cases': list(bundle['expected']['cases']), 'schema_columns_equal': True, 'seeded_independent_rows_blobs_equal': True, 'temporary_node_state_equal': True, 'polling_observations_separately_retained': True, 'fixture_log_equal': True, 'normal_count': 1})
+        save(root, 'normal-result.json', {'complete': True, 'pid1': pid1, 'pid2': pid2, 'source_commit': build['source_commit'], 'cases': list(bundle['expected']['cases']), 'schema_columns_equal': True, 'seeded_independent_rows_blobs_equal': True, 'interrupted_task_logs_equal': True, 'temporary_node_state_equal': True, 'polling_observations_separately_retained': True, 'fixture_log_equal': True, 'normal_count': 1})
     except BaseException as failure:
         save(root, 'first-failure.json', {'type': type(failure).__name__, 'cause': str(failure), 'normal_count': 1, 'automatic_second_run': False})
         raise
