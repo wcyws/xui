@@ -10,6 +10,7 @@ import base64
 import hashlib
 import inspect
 import json
+import mmap
 import os
 from pathlib import Path
 import shlex
@@ -20,6 +21,7 @@ import sqlite3
 import subprocess
 import time
 import urllib.request
+import zipfile
 from datetime import datetime
 
 REPO = Path(__file__).resolve().parents[2]
@@ -31,6 +33,24 @@ WRITER = Path('/work/xui/.worktrees/pm13-command-templates-2250/.local/command-t
 ACTUAL = '01a1df4f-a0a3-7ff2-8fb1-43aab839d86e'
 GIT = ['git', '-c', 'gc.auto=0', '-c', 'maintenance.auto=false']
 TASK_CONTRACT = '1d01b5ac0aa4a4a520a343fa2a0cb988db14bfde'
+PREPARE_SOURCE = '2f37142fe72baa96139f71a1a1f6ba5dbd33c72b'
+PREPARE_CONTRACT = 'bed1143e3a53523eb404a88f546b8d54f261ffa8'
+MATERIALS = 'tools/pm13-command-templates'
+BUILD_INPUTS = (
+    '.gitignore', '.gitattributes', '.npmrc', 'go.mod', 'go.sum', 'go.work', 'go.work.sum',
+    'cmd', 'internal', 'migrations', 'web',
+    MATERIALS + '/https-fixture.go', MATERIALS + '/browser.mjs', MATERIALS + '/example-input.json',
+)
+PROGRAMS = {
+    'xpanel-controller': './cmd/xpanel-controller',
+    'xnode': './cmd/xnode',
+    'xnode-agent': './cmd/xnode-agent',
+    'https-fixture': './' + MATERIALS,
+}
+SEEDS = {'controller-seed.test': './internal/controller/app', 'node-seed.test': './internal/node/agent'}
+PREPARATION_FILES = ('source.json', 'seal.json', 'secret-key', 'controller.json', 'chromium-launch.log')
+CHROMIUM_ARCHIVE_SHA256 = '5ad70cf662e7090354edbe84e1a01ac531fd217f37f5001f0d2efbe0d152b396'
+GO = '/usr/local/go/bin/go'
 LATEST_ENTRY = datetime.fromisoformat('2026-11-16T04:35:00+00:00').timestamp()
 PREPARATION_STOP = datetime.fromisoformat('2026-11-16T04:30:00+00:00').timestamp()
 PRODUCT_STOP = datetime.fromisoformat('2026-11-16T05:05:00+00:00').timestamp()
@@ -38,6 +58,11 @@ PRODUCT_STOP = datetime.fromisoformat('2026-11-16T05:05:00+00:00').timestamp()
 
 def digest(data):
     return hashlib.sha256(data).hexdigest()
+
+
+def file_digest(path):
+    with path.open('rb') as stream:
+        return hashlib.file_digest(stream, 'sha256').hexdigest()
 
 
 def save(root, name, value):
@@ -89,8 +114,8 @@ def verify_test_node_state(state, node_id, *, before=None):
         assert state == before, 'temporary Node identity or Node A counter changed'
 
 
-def command(root, name, argv, env, cwd=REPO, stdin=None, timeout=600):
-    deadline = PRODUCT_STOP if (root / 'normal-started.json').exists() else PREPARATION_STOP
+def command(root, name, argv, env, cwd=REPO, stdin=None, timeout=600, *, preparation_stop=PREPARATION_STOP):
+    deadline = PRODUCT_STOP if (root / 'normal-started.json').exists() else preparation_stop
     timeout = min(timeout, deadline - time.time() - 5)
     if timeout <= 0:
         raise RuntimeError('local command deadline reached; preserve logs and return safely')
@@ -110,33 +135,62 @@ def command(root, name, argv, env, cwd=REPO, stdin=None, timeout=600):
         raise RuntimeError(name + ' failed; original log preserved')
 
 
-def prepare(root, bundle):
-    root.mkdir(parents=True, exist_ok=False)
-    os.chmod(root, 0o700)
+def prepare(root, bundle, *, local_actual=None):
+    local_only = local_actual is not None
+    preparation_stop = time.time() + 1800 if local_only else PREPARATION_STOP
+    root.mkdir(mode=0o700, parents=True, exist_ok=False)
     save(root, 'sealed.json', bundle)
     save(root, 'input.json', bundle['input'])
     save(root, 'seal.json', {'sha256': digest((root / 'sealed.json').read_bytes()), 'sealed_at': time.time(), 'normal_count': 0, 'expected_origin': 'external independent literals; never executor/output'})
     assert subprocess.check_output(GIT + ['status', '--porcelain'], cwd=REPO) == b'', 'commit actual source before building'
-    head = subprocess.check_output(GIT + ['rev-parse', 'HEAD'], cwd=REPO, text=True).strip()
-    save(root, 'source.json', {'source_commit': head, 'task_contract': TASK_CONTRACT, 'actual': ACTUAL})
+    head = PREPARE_SOURCE if local_only else subprocess.check_output(GIT + ['rev-parse', 'HEAD'], cwd=REPO, text=True).strip()
+    source_info = {'source_commit': head, 'task_contract': TASK_CONTRACT, 'actual': ACTUAL}
+    if local_only:
+        source_info.update(task_contract=PREPARE_CONTRACT, actual=local_actual, prepare_only=True)
+    save(root, 'source.json', source_info)
     source = root / 'build-source'
     source.mkdir()
-    for raw in subprocess.check_output(GIT + ['ls-files', '-z'], cwd=REPO).split(b'\0'):
-        if raw:
-            relative = Path(os.fsdecode(raw))
-            target = source / relative
-            target.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(REPO / relative, target)
-    env = dict(os.environ, GOCACHE=str(root / 'go-build'), GOMODCACHE=str(root / 'go-mod'), CGO_ENABLED='0', GOOS='linux', GOARCH='amd64', npm_config_cache=str(root / 'npm-cache'))
-    command(root, 'npm-ci.log', ['npm', 'ci', '--prefix', 'web'], env, source)
-    command(root, 'spa-build.log', ['npm', 'run', 'build', '--prefix', 'web'], env, source)
+    env = dict(os.environ, CGO_ENABLED='0', GOOS='linux', GOARCH='amd64',
+               GIT_CONFIG_COUNT='2', GIT_CONFIG_KEY_0='gc.auto', GIT_CONFIG_VALUE_0='0',
+               GIT_CONFIG_KEY_1='maintenance.auto', GIT_CONFIG_VALUE_1='false')
+    if local_only:
+        env.update(GOTOOLCHAIN='local', npm_config_prefer_offline='true',
+                   npm_config_audit='false', npm_config_fund='false')
+        # Give Go a real Git directory at the source it compiles.
+        common_git = subprocess.check_output(
+            GIT + ['rev-parse', '--path-format=absolute', '--git-common-dir'],
+            cwd=REPO, text=True).strip()
+        subprocess.run(GIT + ['init', '-q', '--template='], cwd=source, check=True)
+        (source / '.git/objects/info/alternates').write_text(str(Path(common_git) / 'objects') + '\n')
+        subprocess.run(GIT + ['update-ref', '--no-deref', 'HEAD', head], cwd=source, check=True)
+        subprocess.run(GIT + ['read-tree', head], cwd=source, check=True)
+        subprocess.run(GIT + ['checkout-index', '--all'], cwd=source, check=True)
+        assert subprocess.check_output(GIT + ['status', '--porcelain'], cwd=source) == b'', 'build copy does not match committed files'
+    else:
+        for raw in subprocess.check_output(GIT + ['ls-files', '-z'], cwd=REPO).split(b'\0'):
+            if raw:
+                relative = Path(os.fsdecode(raw))
+                target = source / relative
+                target.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(REPO / relative, target)
+        env.update(GOCACHE=str(root / 'go-build'), GOMODCACHE=str(root / 'go-mod'),
+                   npm_config_cache=str(root / 'npm-cache'))
+
+    def build(log, argv, timeout=600):
+        command(root, log, argv, env, source, timeout=timeout, preparation_stop=preparation_stop)
+
+    build('npm-ci.log', ['npm', 'ci', '--prefix', 'web'])
+    build('spa-build.log', ['npm', 'run', 'build', '--prefix', 'web'])
     stage = source / 'internal/controller/app/spa/dist'
     shutil.copytree(source / 'web/dist', stage, dirs_exist_ok=True)
-    for name, package in [('xpanel-controller', './cmd/xpanel-controller'), ('xnode', './cmd/xnode'), ('xnode-agent', './cmd/xnode-agent'), ('https-fixture', './tools/pm13-command-templates/https-fixture.go')]:
-        command(root, name + '-build.log', ['/usr/local/go/bin/go', 'build', '-mod=readonly', '-o', str(root / name), package], env, source)
-    for name, package in [('controller-seed.test', './internal/controller/app'), ('node-seed.test', './internal/node/agent')]:
-        command(root, name + '-build.log', ['/usr/local/go/bin/go', 'test', '-mod=readonly', '-c', '-o', str(root / name), package], env, source)
-    command(root, 'playwright-install.log', ['npm', 'install', '--prefix', str(root / 'automation'), 'playwright@1.56.1'], env, source)
+    vcs = ['-buildvcs=true'] if local_only else []
+    for name, package in PROGRAMS.items():
+        if not local_only and name == 'https-fixture':
+            package += '/https-fixture.go'
+        build(name + '-build.log', [GO, 'build', '-mod=readonly', *vcs, '-o', str(root / name), package])
+    for name, package in SEEDS.items():
+        build(name + '-build.log', [GO, 'test', '-mod=readonly', *vcs, '-c', '-o', str(root / name), package])
+    build('playwright-install.log', ['npm', 'install', '--prefix', str(root / 'automation'), 'playwright@1.56.1'])
     env['PLAYWRIGHT_BROWSERS_PATH'] = str(root / 'browsers')
     module = root / 'automation/node_modules/playwright/index.mjs'
     revision = next(item['revision'] for item in json.loads((root / 'automation/node_modules/playwright-core/browsers.json').read_text())['browsers'] if item['name'] == 'chromium')
@@ -144,47 +198,127 @@ def prepare(root, bundle):
     browser_path = subprocess.check_output(['node', '--input-type=module', '-e', 'import {chromium} from ' + json.dumps(module.as_uri()) + ';process.stdout.write(chromium.executablePath())'], env=env, text=True)
     archive = root / 'chromium-linux.zip'
     url = 'https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium/1194/chromium-linux.zip'
-    remaining = PREPARATION_STOP - time.time() - 5
+    remaining = preparation_stop - time.time() - 5
     if remaining <= 0:
         raise RuntimeError('browser preparation deadline reached; no normal or VM activity')
     with urllib.request.urlopen(url, timeout=min(60, remaining)) as response, archive.open('wb') as output:
         while block := response.read(1024 * 1024):
-            if time.time() >= PREPARATION_STOP - 5:
+            if time.time() >= preparation_stop - 5:
                 raise RuntimeError('browser download deadline reached; preserve partial archive')
             output.write(block)
-    assert digest(archive.read_bytes()) == '5ad70cf662e7090354edbe84e1a01ac531fd217f37f5001f0d2efbe0d152b396', 'official Chromium archive changed'
+    assert file_digest(archive) == CHROMIUM_ARCHIVE_SHA256, 'official Chromium archive changed'
     destination = Path(browser_path).parent.parent
     destination.mkdir(parents=True)
-    command(root, 'chromium-install.log', ['unzip', '-q', str(archive), '-d', str(destination)], env, source, timeout=120)
-    save(root, 'chromium-archive.json', {'url': url, 'revision': revision, 'sha256': digest(archive.read_bytes()), 'bytes': archive.stat().st_size, 'extraction': 'system unzip; same Playwright executable launched below'})
-    command(root, 'chromium-launch.log', ['node', '--input-type=module', '-e', 'import {chromium} from ' + json.dumps(module.as_uri()) + ';const browser=await chromium.launch({executablePath:' + json.dumps(browser_path) + ',headless:true,args:["--no-sandbox"]});console.log(await browser.version());await browser.close();'], env, source)
+    build('chromium-install.log', ['unzip', '-q', str(archive), '-d', str(destination)], timeout=120)
+    save(root, 'chromium-archive.json', {'url': url, 'revision': revision, 'sha256': CHROMIUM_ARCHIVE_SHA256, 'bytes': archive.stat().st_size, 'extraction': 'system unzip; same Playwright executable launched below'})
+    build('chromium-launch.log', ['node', '--input-type=module', '-e', 'import {chromium} from ' + json.dumps(module.as_uri()) + ';const browser=await chromium.launch({executablePath:' + json.dumps(browser_path) + ',headless:true,args:["--no-sandbox"]});console.log(await browser.version());await browser.close();'])
     (root / 'secret-key').write_bytes(base64.b64encode(os.urandom(32)) + b'\n')
     os.chmod(root / 'secret-key', 0o600)
     save(root, 'controller.json', {'database': {'path': str(root / 'controller.db'), 'busy_timeout': '5s'}, 'secret_codec': {'key_file': str(root / 'secret-key')}, 'http': {'enabled': True, 'bind_address': '127.0.0.1', 'port': 33551}, 'https': {'enabled': False}})
-    save(root, 'build.json', {'source_commit': head, 'binaries': {name: digest((root / name).read_bytes()) for name in ('xpanel-controller', 'xnode', 'xnode-agent', 'https-fixture', 'controller-seed.test', 'node-seed.test')}, 'playwright': str(module), 'chromium': browser_path, 'browser_launch_verified': True, 'source_copy': 'build only, no implementation edits', 'preparation_hashes': {name: digest((root / name).read_bytes()) for name in ('source.json', 'seal.json', 'secret-key', 'controller.json', 'chromium-launch.log')}})
+    save(root, 'build.json', {'source_commit': head, 'binaries': {name: file_digest(root / name) for name in (*PROGRAMS, *SEEDS)}, 'playwright': str(module), 'chromium': browser_path, 'browser_launch_verified': True, 'source_copy': 'build only, no implementation edits', 'preparation_hashes': {name: file_digest(root / name) for name in PREPARATION_FILES}})
 
 
-def verify_prepared(root, bundle):
+def verify_prepared(root, bundle, *, local_actual=None):
     if not (root / 'build.json').is_file():
         raise RuntimeError('preparation incomplete; preserve this failed root, no normal or authentication consumption')
     build = json.loads((root / 'build.json').read_text())
     assert subprocess.check_output(GIT + ['status', '--porcelain'], cwd=REPO) == b'', 'actual source must be committed'
-    assert build['source_commit'] == subprocess.check_output(GIT + ['rev-parse', 'HEAD'], cwd=REPO, text=True).strip(), 'build does not match actual current source'
+    source = json.loads((root / 'source.json').read_bytes())
+    if local_actual is None:
+        assert source.get('prepare_only') is not True, 'offline preparation grants no normal entry'
+        head = subprocess.check_output(GIT + ['rev-parse', 'HEAD'], cwd=REPO, text=True).strip()
+        assert build['source_commit'] == head, 'build does not match actual current source'
+    else:
+        expected_source = {'source_commit': PREPARE_SOURCE, 'task_contract': PREPARE_CONTRACT,
+                           'actual': local_actual, 'prepare_only': True}
+        assert source == expected_source and build['source_commit'] == PREPARE_SOURCE, 'offline package source or author differs'
+        assert set(build['preparation_hashes']) == set(PREPARATION_FILES), 'incomplete preparation hashes'
     assert json.loads((root / 'sealed.json').read_text()) == bundle
     assert json.loads((root / 'seal.json').read_text())['sha256'] == digest((root / 'sealed.json').read_bytes())
-    names = ('xpanel-controller','xnode','xnode-agent','https-fixture','controller-seed.test','node-seed.test')
+    names = (*PROGRAMS, *SEEDS)
     assert set(build['binaries']) == set(names), 'incomplete build receipt'
     for name in names:
         path = root / name
-        assert path.is_file() and os.access(path,os.X_OK) and digest(path.read_bytes()) == build['binaries'][name], 'missing or changed build material: '+name
+        assert path.is_file() and os.access(path,os.X_OK) and file_digest(path) == build['binaries'][name], 'missing or changed build material: '+name
     for name in ('playwright','chromium'):
         assert Path(build[name]).is_file(), 'missing browser material'
     assert os.access(build['chromium'],os.X_OK)
     assert (root/'secret-key').is_file() and (root/'controller.json').is_file()
     assert build['browser_launch_verified'] is True
     for name, expected in build['preparation_hashes'].items():
-        assert digest((root / name).read_bytes()) == expected, 'preparation material changed: ' + name
+        assert file_digest(root / name) == expected, 'preparation material changed: ' + name
     return build
+
+
+def verify_local_artifacts(root, build):
+    source = root / 'build-source'
+    top, revision = subprocess.check_output(GIT + ['rev-parse', '--show-toplevel', 'HEAD'], cwd=source, text=True).splitlines()
+    assert Path(top) == source and revision == PREPARE_SOURCE, 'offline build copy has a different commit'
+    assert not subprocess.check_output(GIT + ['--no-optional-locks', 'status', '--porcelain'], cwd=source), 'offline build copy has changed'
+    for name, package in (PROGRAMS | SEEDS).items():
+        info = subprocess.check_output([GO, 'version', '-m', root / name], text=True).splitlines()
+        package_path = 'github.com/wcyws/xui/' + package.removeprefix('./')
+        if name in SEEDS:
+            package_path += '.test'
+        required = (f'\tpath\t{package_path}', f'\tbuild\tvcs.revision={PREPARE_SOURCE}',
+                    '\tbuild\tvcs.modified=false', '\tbuild\tGOOS=linux', '\tbuild\tGOARCH=amd64', '\tbuild\tCGO_ENABLED=0')
+        assert all(field in info for field in required), 'compiled version or package differs: ' + name
+
+    dist = source / 'web/dist'
+    staged = source / 'internal/controller/app/spa/dist'
+    assets = {}
+    with (root / 'xpanel-controller').open('rb') as stream, mmap.mmap(stream.fileno(), 0, access=mmap.ACCESS_READ) as image:
+        for path in sorted(dist.rglob('*')):
+            if path.is_file():
+                relative = path.relative_to(dist)
+                data = path.read_bytes()
+                assert data and data == (staged / relative).read_bytes() and image.find(data) >= 0, 'embedded SPA asset differs: ' + str(relative)
+                assets[relative.as_posix()] = digest(data)
+    assert ('index.html' in assets and any(p.endswith('.js') for p in assets)
+            and any(p.endswith('.css') for p in assets)), 'incomplete embedded SPA'
+
+    playwright = root / 'automation/node_modules/playwright'
+    browser = root / 'browsers/chromium-1194/chrome-linux/chrome'
+    assert Path(build['playwright']) == playwright / 'index.mjs' and Path(build['chromium']) == browser, 'browser paths differ from the prepared package'
+    assert json.loads((playwright / 'package.json').read_bytes())['version'] == '1.56.1', 'Playwright version changed'
+    assert json.loads((playwright.with_name('playwright-core') / 'package.json').read_bytes())['version'] == '1.56.1', 'Playwright Core version changed'
+    archive = root / 'chromium-linux.zip'
+    assert file_digest(archive) == CHROMIUM_ARCHIVE_SHA256, 'official Chromium archive changed'
+    with zipfile.ZipFile(archive) as chromium, chromium.open('chrome-linux/chrome') as executable:
+        browser_sha256 = file_digest(browser)
+        assert hashlib.file_digest(executable, 'sha256').hexdigest() == browser_sha256, 'prepared Chromium executable changed'
+    version = (root / 'chromium-launch.log').read_text().strip()
+    return assets, {'playwright': '1.56.1', 'chromium_revision': '1194', 'version_at_launch': version,
+                    'executable_sha256': browser_sha256}
+
+
+def prepare_only(root, case_file):
+    actual = os.environ.get('CODEX_THREAD_ID')
+    assert actual, 'local preparation requires the current task identity'
+    assert case_file.parent == root.parent, 'offline input and build must share the private directory'
+    parent = root.parent.stat()
+    assert parent.st_uid == os.geteuid() and parent.st_mode & 0o077 == 0, 'offline preparation requires an owned private directory'
+    assert not subprocess.check_output(GIT + ['status', '--porcelain'], cwd=REPO), 'commit preparation materials before use'
+    entry = subprocess.check_output(GIT + ['rev-parse', 'HEAD'], cwd=REPO, text=True).strip()
+    current, pinned = (subprocess.check_output(GIT + ['ls-tree', '-z', rev, '--', *BUILD_INPUTS], cwd=REPO)
+                       for rev in (entry, PREPARE_SOURCE))
+    assert current and current == pinned, 'current build inputs differ from the pinned source'
+    bundle = json.loads(case_file.read_bytes())
+    assert set(bundle) == {'input', 'expected'}
+    reused = root.exists()
+    if reused:
+        assert root.stat().st_mode & 0o077 == 0, 'offline package must be private'
+        assert not (root / 'normal-started.json').exists(), 'offline package has a normal marker'
+    else:
+        prepare(root, bundle, local_actual=actual)
+    build = verify_prepared(root, bundle, local_actual=actual)
+    assets, browser = verify_local_artifacts(root, build)
+    entry_blob, materials_tree = subprocess.check_output(
+        GIT + ['rev-parse', f'{entry}:{MATERIALS}/run.py', f'{entry}:{MATERIALS}'], cwd=REPO, text=True).splitlines()
+    print(json.dumps({'entry_commit': entry, 'entry_blob': entry_blob, 'materials_tree': materials_tree,
+                      'build_inputs_sha256': digest(current), 'build_source': PREPARE_SOURCE,
+                      'task_contract': PREPARE_CONTRACT, 'reused': reused, 'binaries': build['binaries'],
+                      'embedded_spa': assets, 'browser': browser}, indent=2))
 
 
 # This script runs only through the current root SSH connection. Inventory
@@ -737,9 +871,13 @@ def main():
     parser.add_argument('--run', type=Path, required=True)
     parser.add_argument('--prepare-only', action='store_true')
     args = parser.parse_args()
-    assert os.environ.get('CODEX_THREAD_ID') == ACTUAL, 'run only as the actual bound Worker'
+    if not args.prepare_only:
+        assert os.environ.get('CODEX_THREAD_ID') == ACTUAL, 'run only as the actual bound Worker'
     root = args.run.resolve()
     assert root.is_relative_to(REPO / '.local'), 'all build/dependency/evidence files belong to this task local area'
+    if args.prepare_only:
+        prepare_only(root, args.case_file.resolve())
+        return
     bundle = json.loads(args.case_file.read_text())
     assert set(bundle) == {'input', 'expected'}
     if not root.exists():
@@ -747,11 +885,8 @@ def main():
     else:
         assert json.loads((root / 'sealed.json').read_text()) == bundle
     verify_prepared(root, bundle)
-    if args.prepare_only:
-        print('Production build prepared; no VM authentication consumed or remote action.')
-    else:
-        normal(root, bundle)
-        print('First normal and two return receipts saved:', root)
+    normal(root, bundle)
+    print('First normal and two return receipts saved:', root)
 
 if __name__ == '__main__':
     main()

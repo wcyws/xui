@@ -1,6 +1,6 @@
 # Two command templates: normal entry
 
-This entry builds the actual committed source, an embedded production SPA,
+This entry builds the pinned production source, an embedded production SPA,
 `xpanel-controller`, standard `xnode`/`xnode-agent`, the TLS receiver and two
 explicit seed test binaries. Build copies are only for building. Dependencies,
 browsers, keys, successful and failed logs stay under this task's `.local`.
@@ -19,7 +19,32 @@ and distinct fixture inputs. Do not take expected values from the executor or
 an earlier run. The public example is illustrative; it is not the Worker's
 private Juniper seal or PM's Cedar oracle.
 
-One normal entry, from this assigned tree after committing the actual source:
+## Local preparation
+
+From a clean checkout with commit 2f37142f available, use your own sealed case
+file and preparation directory under the same private parent in this checkout's
+.local directory. Use the current session's CODEX_THREAD_ID. For example:
+
+~~~sh
+python3 tools/pm13-command-templates/run.py --prepare-only \
+  --case-file "$PWD/.local/my-preparation/case-file.json" \
+  --run "$PWD/.local/my-preparation/prepared"
+~~~
+
+A new directory builds from the fixed 2f37142f source. An existing preparation
+directory is checked in place using the same sealed input, author and contract.
+An incomplete or mismatched package is rejected before a build can replace it.
+The command prints the entry commit, script blob and materials
+tree separately from the fixed build source and the six binary digests. It
+compares the committed Go and web source trees, both seeds, dependency locks,
+fixture and other fixed material objects before accepting the build. It checks
+the compiled version in the six binaries and the embedded page assets. On
+reuse, the report carries the recorded browser launch version and verifies the
+executable against the pinned archive.
+
+## Historical normal entry
+
+One normal entry, from the assigned tree and the original authorized window:
 
 ```sh
 python3 tools/pm13-command-templates/run.py \
@@ -27,14 +52,11 @@ python3 tools/pm13-command-templates/run.py \
   --run "$PWD/.local/command-templates/interval-08-normal4/normal-04-juniper"
 ```
 
-`--prepare-only` performs the build without reading VM authentication or making
-remote changes. A prepared root must have all six hashed executable materials, browser files,
-matching seal and actual committed source, plus the key/config. A missing build
-receipt or partial build is rejected before normal marking or authentication.
-Calling the same entry without that flag continues that exact
-prepared root. An existing `normal-started.json` rejects any second normal.
-Build failure logs and the first normal failure are preserved; never rewrite
-expectations or retry a failed sealed normal to obtain a pass.
+The normal entry requires the historical Worker binding and its own prepared
+root with the matching commit, seal, executables, browser, key and configuration.
+The original window, writer and normal count are checked before authentication.
+An offline-only package or an existing normal-started.json closes this entry.
+Preserve build and first-normal failure logs and the sealed expectations.
 
 This Worker adapter is deliberately limited to the authorized VM23 at current 10.1.2.6, W remote
 root `/opt/xui-pm13-2250-normal/w-normal-04-juniper`, local port 33551, TLS port
