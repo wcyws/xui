@@ -19,7 +19,9 @@
 
 ### 当前控制与有限区间
 
-`codex/pm13-command-templates-2250` 已发布产品提交 `b039348c`，包含 System 的服务日志模板、HTTPS 状态模板及五项运行材料。当前直属 SUPERVISOR 为 `01a1fb6c-0a18-71d3-9168-30bc7423a635`，PM13-2250 负责集成与终验，原唯一 W 继续保管 VM23。本地 HTTPS 预览后取消已证实模板 run 和新增 Task 均为 0。W 与 PM 两套真实 Node 六步、VM23 两步归还及产品终验合并仍待原链完成。[当前产品集成与验收边界](workers/command-templates.md#当前产品集成与验收边界)
+稳定 `SUPERVISOR` 管理 `PM13-2250`。PM 负责集成、独立终验及 VM23 资源管理，直属 `W13-command-templates-2251` 持唯一写权。实际绑定查 role-mailbox，逐字段保管核回见 4968、4969。原分支已发布产品提交 `b039348c`，包含 System 的服务日志模板、HTTPS 状态模板及五项运行材料。本地 HTTPS 预览后取消，模板 run 和新增 Task 均为 0。W 与 PM 各自的真实 Node 六步及产品终验合并仍待完成。
+
+决定 4975 关闭本地核查段。VM23 两条 trust link 最终位置未知，恢复执行门、写门及 `writer_returned` 均为 false，两步归还仍待完成。取得独立、获准且原保护可采信的现场归属或正式维护交回证据，或用户明确变更具体恢复条件后，由原 PM 核实，交稳定 SUPERVISOR 决定后续动作。[当前产品集成与验收边界](workers/command-templates.md#当前产品集成与验收边界)
 
 ### 历次控制与核验记录
 
