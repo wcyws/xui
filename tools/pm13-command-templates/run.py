@@ -483,6 +483,7 @@ def normal(root, bundle):
     save(root, 'normal-started.json', {'time': time.time(), 'actual': ACTUAL, 'normal_count': 1})
     profile = json.loads(subprocess.check_output(['sudo', '-n', 'cat', RESOURCE]))
     assert profile['host_current'] == '10.1.2.6' and profile['user'] == bundle['expected']['ssh_username']
+    node_host = profile['host_current']
     env = dict(os.environ, COMMAND_TEMPLATES_PRODUCTION_ROOT=str(root), COMMAND_TEMPLATES_PLAYWRIGHT=build['playwright'], COMMAND_TEMPLATES_CHROMIUM=build['chromium'])
     vm, process, log, protected = None, None, None, False
     base = 'http://127.0.0.1:33551'
@@ -515,7 +516,7 @@ def normal(root, bundle):
         process = None
     def browser(action, case, suffix=''):
         product_budget(65)
-        command(root, case + suffix + '-' + action + '-browser.log', ['node', str(REPO / 'tools/pm13-command-templates/browser.mjs'), str(root), base, action, case, suffix], env, timeout=60)
+        command(root, case + suffix + '-' + action + '-browser.log', ['node', str(REPO / 'tools/pm13-command-templates/browser.mjs'), str(root), base, action, case, suffix], dict(env, COMMAND_TEMPLATES_NODE_HOST=node_host), timeout=60)
     def task(case):
         id = json.loads((root / (case + '-accepted.json')).read_text())['data']['id']
         return json.loads(get('/api/v1/tasks/' + id))['data']
@@ -566,6 +567,11 @@ def normal(root, bundle):
             assert before['rows'][table], 'empty independent state: ' + table
         start(1); pid1 = process.pid
         browser('cancel', 'https-success')
+        with sqlite3.connect(root / 'controller.db') as db:
+            task_count = db.execute('SELECT count(*) FROM tasks').fetchone()[0]
+            for action in ('edit-parameter', 'switch-node'):
+                browser(action, 'https-success')
+                assert db.execute('SELECT count(*) FROM tasks').fetchone()[0] == task_count, action + ' created a Task'
         rejected = []
         for template, params in [('journal-unit', {'unit': UNIT, 'lines': '01'}), ('https-basic-status', {'url': 'https://127.0.0.1:32551/ok', 'username': 'missing-secret'})]:
             request = urllib.request.Request(base + '/api/v1/nodes/' + bundle['input']['node_id'] + '/command-templates/' + template + '/run', data=json.dumps({'template_version': '1', 'params': params}).encode(), headers={'Content-Type': 'application/json'})

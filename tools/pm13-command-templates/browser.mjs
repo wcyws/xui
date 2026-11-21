@@ -7,9 +7,18 @@ const [root, base, action, caseId, suffix = ''] = process.argv.slice(2);
 const { chromium } = await import(pathToFileURL(process.env.COMMAND_TEMPLATES_PLAYWRIGHT).href);
 const bundle=JSON.parse(await fs.readFile(path.join(root,'sealed.json'),'utf8'));
 const input=bundle.input.cases.find(c=>c.id===caseId), expected=bundle.expected.cases[caseId];
+const invalidatesReview = action === 'edit-parameter' || action === 'switch-node';
+const nodeHost = process.env.COMMAND_TEMPLATES_NODE_HOST ?? bundle.input.node_host;
+if (action !== 'read') assert.ok(nodeHost, 'expected node host is required for preview');
 const browser=await chromium.launch({executablePath:process.env.COMMAND_TEMPLATES_CHROMIUM,headless:true,args:['--no-sandbox']});
 const page=await browser.newPage(), requests=[];
 const save=async(name,value)=>fs.writeFile(path.join(root,name),JSON.stringify(value,null,2)+'\n');
+async function taskIDs() {
+ const response = await page.request.get(base + '/api/v1/tasks?limit=20');
+ const tasks = (await response.json()).data;
+ assert.ok(response.ok() && Array.isArray(tasks), 'could not read task list');
+ return tasks.map(task => task.id);
+}
 // Project the exact request schema before adding it to any retained collection.
 // Private parameters never enter the capture, including malformed diagnostics.
 page.on('request',r=>{
@@ -22,11 +31,13 @@ page.on('request',r=>{
  requests.push({url:r.url(),body:{template_version:body.template_version,params}});
 });
 try {
- if(action==='submit'||action==='cancel'){
+ if(action==='submit'||action==='cancel'||invalidatesReview){
   await page.goto(base+'/system');
-  assert.equal(await page.locator('#system-node').inputValue(),'');
+  const nodeSelect = page.locator('#system-node');
+  assert.equal(await nodeSelect.inputValue(),'');
   assert.equal(await page.locator('#command-template').inputValue(),'');
-  await page.locator('#system-node').selectOption(bundle.input.node_id);
+  await nodeSelect.selectOption(bundle.input.node_id);
+  const before = invalidatesReview ? await taskIDs() : null;
   await page.locator('#command-template').selectOption(input.template_id);
   for(const[name,value]of Object.entries(input.params))await page.locator('#template-'+name).fill(value);
   const previewResponse=page.waitForResponse(r=>r.request().method()==='POST'&&r.url().endsWith('/preview'));
@@ -36,12 +47,49 @@ try {
   assert.equal(Object.keys(envelope.data).length,9);assert.ok(isDeepStrictEqual(envelope.data,expected.preview),'public preview differs from independent expected');
   const dialog=page.getByRole('dialog',{name:'确认模板命令'});await dialog.waitFor();
   assert.deepEqual(await dialog.locator('pre').allTextContents(),[expected.preview.display_command,expected.preview.display_stdin]);
-  const text=await dialog.textContent();for(const value of [bundle.input.node_id,bundle.input.node_alias,'10.1.2.6',expected.preview.ssh_username,expected.preview.effect,expected.preview.output_policy])assert.ok(text.includes(value));
-  if(input.params.password)assert.ok(!text.includes(input.params.password));
-  await fs.writeFile(path.join(root,caseId+'-'+action+'-review.html'),await dialog.evaluate(e=>e.outerHTML));
+  const text=await dialog.textContent();for(const value of [bundle.input.node_id,bundle.input.node_alias,expected.preview.ssh_username,expected.preview.effect,expected.preview.output_policy])assert.ok(text.includes(value));
+  assert.ok((await dialog.locator('p').first().textContent()).includes(` · ${nodeHost}:`), 'preview target host differs from expected host');
+  const reviewHTML = await dialog.evaluate(element => element.outerHTML);
+  if (input.params.password) assert.ok(!text.includes(input.params.password) && !reviewHTML.includes(input.params.password), 'private value reached preview');
+  await fs.writeFile(path.join(root,caseId+'-'+action+'-review.html'),reviewHTML);
   if(action==='cancel'){
    await dialog.getByRole('button',{name:'取消模板执行',exact:true}).click();
    assert.equal(requests.filter(r=>r.url.endsWith('/run')).length,0);
+  }else if(invalidatesReview){
+   const confirm = page.getByRole('button', {name:'确认执行模板',exact:true});
+   assert.ok(await confirm.isEnabled(), 'original confirmation was unavailable');
+   const reviewClosed = async () => {
+    await dialog.waitFor({state:'detached'});
+    assert.equal(await confirm.count(), 0, 'old confirmation is still available');
+   };
+   let editedParameter;
+   if (action === 'edit-parameter') {
+    const name = input.template_id === 'journal-unit' ? 'lines' : 'username';
+    const original = input.params[name];
+    const changed = name === 'lines' ? (original === '1' ? '2' : '1') : `${original} edited`;
+    const field = page.locator(`#template-${name}`);
+    await field.fill(changed);
+    assert.equal(await field.inputValue(), changed);
+    await reviewClosed();
+    await field.fill(original);
+    assert.equal(await field.inputValue(), original);
+    editedParameter = name;
+   } else {
+    const nextNode = bundle.input.preserved_node_id;
+    assert.ok(nextNode && nextNode !== bundle.input.node_id, 'a different saved node is required');
+    await nodeSelect.selectOption(nextNode);
+    assert.equal(await nodeSelect.inputValue(), nextNode);
+   }
+   await reviewClosed();
+   const after = await taskIDs();
+   assert.deepEqual(after, before, 'task list changed after invalidating the preview');
+   assert.equal(requests.filter(r=>r.url.endsWith('/preview')).length, 1);
+   assert.equal(requests.filter(r=>r.url.endsWith('/run')).length, 0);
+   await save(caseId+'-'+action+'-invalidation.json', {
+    action, preview_status: response.status(), selected_node_id: await nodeSelect.inputValue(),
+    edited_parameter: editedParameter,
+    old_confirmation_available: false, run_requests: 0, task_ids_before: before, task_ids_after: after,
+   });
   }else{
    const accepted=page.waitForResponse(r=>r.request().method()==='POST'&&r.url().endsWith('/run'));
    // One actual browser click; the focused test covers same-tick contenders.
@@ -56,9 +104,9 @@ try {
    await page.getByRole('link',{name:'查看原模板任务 '+task.data.id,exact:true}).waitFor();
    await save(caseId+'-accepted.json',task);
   }
-  if(input.params.password)assert.equal(await page.locator('#template-password').inputValue(),'');
+  if (!invalidatesReview && input.params.password) assert.equal(await page.locator('#template-password').inputValue(),'');
   // Full-page capture is only taken after the private input has cleared.
-  await fs.writeFile(path.join(root,caseId+'-'+action+'-dom.html'),await page.content());
+  if (!invalidatesReview) await fs.writeFile(path.join(root,caseId+'-'+action+'-dom.html'),await page.content());
  }else if(action==='read'){
   const accepted=JSON.parse(await fs.readFile(path.join(root,caseId+'-accepted.json'),'utf8')),id=accepted.data.id;
   await page.goto(base+'/tasks?task_id='+encodeURIComponent(id));
