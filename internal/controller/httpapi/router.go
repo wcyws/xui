@@ -36,7 +36,7 @@ const (
 	// EventRouterBuilt identifies the single construction-time router log.
 	EventRouterBuilt = "HTTP_ROUTER_BUILT"
 
-	routerRouteCount = 105
+	routerRouteCount = 108
 )
 
 // Services is the caller-owned dependency bundle for BuildRouter. It contains
@@ -63,6 +63,7 @@ type Services struct {
 	ProviderCleaner            systemopshttp.ProviderCleaner
 	NetworkTuner               systemopshttp.NetworkTuner
 	CustomCommandRunner        systemopshttp.CustomCommandRunner
+	CommandTemplates           systemopshttp.CommandTemplates
 	CommandPresets             *domainsystemops.CommandPresetService
 	SystemUpgrader             systemopshttp.SystemUpgrader
 	AptUpdater                 systemopshttp.AptUpdater
@@ -152,6 +153,10 @@ func BuildRouter(services Services) http.Handler {
 	api.Handle("GET /api/v1/nodes/{id}/system/services/remove", systemopshttp.NewProviderCleanupHandler(services.ProviderCleaner))
 	api.Handle("POST /api/v1/nodes/{id}/system/services/remove", systemopshttp.NewProviderCleanupHandler(services.ProviderCleaner))
 	api.Handle("POST /api/v1/nodes/{id}/system/tuning", systemopshttp.NewNetworkTuningHandler(services.NetworkTuner))
+	templates := systemopshttp.NewCommandTemplateHandler(services.CommandTemplates)
+	api.HandleFunc("GET /api/v1/system/command-templates", templates.List)
+	api.HandleFunc("POST /api/v1/nodes/{id}/command-templates/{template}/preview", templates.Preview)
+	api.HandleFunc("POST /api/v1/nodes/{id}/command-templates/{template}/run", templates.Run)
 	api.Handle("POST /api/v1/nodes/{id}/commands", systemopshttp.NewCustomCommandHandler(services.CustomCommandRunner))
 	commandPresets := systemopshttp.NewCommandPresetsHandler(services.CommandPresets)
 	api.Handle("GET /api/v1/system/command-presets", commandPresets)

@@ -1,0 +1,681 @@
+#!/usr/bin/env python3
+"""One externally sealed input/expected bundle; production build and one normal.
+
+Preparation never reads VM authentication or stops services. All source copies
+are build-only. Normal preserves current stopped canonical state, then returns
+it before starting the original services. No second normal is admitted.
+"""
+import argparse
+import base64
+import hashlib
+import json
+import os
+from pathlib import Path
+import shlex
+import shutil
+import signal
+import socket
+import sqlite3
+import subprocess
+import time
+import urllib.request
+from datetime import datetime
+
+REPO = Path(__file__).resolve().parents[2]
+REMOTE = '/opt/xui-pm13-2250-normal/w-normal-04-juniper'
+UNIT = 'xui-pm13-2250-w-journal.service'
+CA = '/usr/local/share/ca-certificates/xui-pm13-2250-w.crt'
+RESOURCE = '/work/xui/.local/user-resources/node-test-vm-23-20261105.json'
+WRITER = Path('/work/xui/.worktrees/pm13-command-templates-2250/.local/command-templates/interval-02-20261115/resource-writer.json')
+ACTUAL = '01a1df4f-a0a3-7ff2-8fb1-43aab839d86e'
+GIT = ['git', '-c', 'gc.auto=0', '-c', 'maintenance.auto=false']
+TASK_CONTRACT = '1d01b5ac0aa4a4a520a343fa2a0cb988db14bfde'
+LATEST_ENTRY = datetime.fromisoformat('2026-11-16T04:35:00+00:00').timestamp()
+PREPARATION_STOP = datetime.fromisoformat('2026-11-16T04:30:00+00:00').timestamp()
+PRODUCT_STOP = datetime.fromisoformat('2026-11-16T05:05:00+00:00').timestamp()
+
+
+def digest(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def save(root, name, value):
+    (root / name).write_text(json.dumps(value, indent=2, ensure_ascii=False) + '\n')
+
+
+def command(root, name, argv, env, cwd=REPO, stdin=None, timeout=600):
+    deadline = PRODUCT_STOP if (root / 'normal-started.json').exists() else PREPARATION_STOP
+    timeout = min(timeout, deadline - time.time() - 5)
+    if timeout <= 0:
+        raise RuntimeError('local command deadline reached; preserve logs and return safely')
+    with (root / name).open('wb') as log:
+        result = subprocess.Popen(argv, cwd=cwd, env=env, stdin=subprocess.PIPE if stdin is not None else subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
+        try:
+            result.communicate(input=stdin, timeout=timeout)
+        except subprocess.TimeoutExpired:
+            os.killpg(result.pid, signal.SIGTERM)
+            try:
+                result.wait(timeout=5)
+            except subprocess.TimeoutExpired:
+                os.killpg(result.pid, signal.SIGKILL)
+                result.wait()
+            raise
+    if result.returncode:
+        raise RuntimeError(name + ' failed; original log preserved')
+
+
+def prepare(root, bundle):
+    root.mkdir(parents=True, exist_ok=False)
+    os.chmod(root, 0o700)
+    save(root, 'sealed.json', bundle)
+    save(root, 'input.json', bundle['input'])
+    save(root, 'seal.json', {'sha256': digest((root / 'sealed.json').read_bytes()), 'sealed_at': time.time(), 'normal_count': 0, 'expected_origin': 'external independent literals; never executor/output'})
+    assert subprocess.check_output(GIT + ['status', '--porcelain'], cwd=REPO) == b'', 'commit actual source before building'
+    head = subprocess.check_output(GIT + ['rev-parse', 'HEAD'], cwd=REPO, text=True).strip()
+    save(root, 'source.json', {'source_commit': head, 'task_contract': TASK_CONTRACT, 'actual': ACTUAL})
+    source = root / 'build-source'
+    source.mkdir()
+    for raw in subprocess.check_output(GIT + ['ls-files', '-z'], cwd=REPO).split(b'\0'):
+        if raw:
+            relative = Path(os.fsdecode(raw))
+            target = source / relative
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(REPO / relative, target)
+    env = dict(os.environ, GOCACHE=str(root / 'go-build'), GOMODCACHE=str(root / 'go-mod'), CGO_ENABLED='0', GOOS='linux', GOARCH='amd64', npm_config_cache=str(root / 'npm-cache'))
+    command(root, 'npm-ci.log', ['npm', 'ci', '--prefix', 'web'], env, source)
+    command(root, 'spa-build.log', ['npm', 'run', 'build', '--prefix', 'web'], env, source)
+    stage = source / 'internal/controller/app/spa/dist'
+    shutil.copytree(source / 'web/dist', stage, dirs_exist_ok=True)
+    for name, package in [('xpanel-controller', './cmd/xpanel-controller'), ('xnode', './cmd/xnode'), ('xnode-agent', './cmd/xnode-agent'), ('https-fixture', './tools/pm13-command-templates/https-fixture.go')]:
+        command(root, name + '-build.log', ['/usr/local/go/bin/go', 'build', '-mod=readonly', '-o', str(root / name), package], env, source)
+    for name, package in [('controller-seed.test', './internal/controller/app'), ('node-seed.test', './internal/node/agent')]:
+        command(root, name + '-build.log', ['/usr/local/go/bin/go', 'test', '-mod=readonly', '-c', '-o', str(root / name), package], env, source)
+    command(root, 'playwright-install.log', ['npm', 'install', '--prefix', str(root / 'automation'), 'playwright@1.56.1'], env, source)
+    env['PLAYWRIGHT_BROWSERS_PATH'] = str(root / 'browsers')
+    module = root / 'automation/node_modules/playwright/index.mjs'
+    revision = next(item['revision'] for item in json.loads((root / 'automation/node_modules/playwright-core/browsers.json').read_text())['browsers'] if item['name'] == 'chromium')
+    assert revision == '1194', 'pinned Playwright Chromium revision changed'
+    browser_path = subprocess.check_output(['node', '--input-type=module', '-e', 'import {chromium} from ' + json.dumps(module.as_uri()) + ';process.stdout.write(chromium.executablePath())'], env=env, text=True)
+    archive = root / 'chromium-linux.zip'
+    url = 'https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium/1194/chromium-linux.zip'
+    remaining = PREPARATION_STOP - time.time() - 5
+    if remaining <= 0:
+        raise RuntimeError('browser preparation deadline reached; no normal or VM activity')
+    with urllib.request.urlopen(url, timeout=min(60, remaining)) as response, archive.open('wb') as output:
+        while block := response.read(1024 * 1024):
+            if time.time() >= PREPARATION_STOP - 5:
+                raise RuntimeError('browser download deadline reached; preserve partial archive')
+            output.write(block)
+    assert digest(archive.read_bytes()) == '5ad70cf662e7090354edbe84e1a01ac531fd217f37f5001f0d2efbe0d152b396', 'official Chromium archive changed'
+    destination = Path(browser_path).parent.parent
+    destination.mkdir(parents=True)
+    command(root, 'chromium-install.log', ['unzip', '-q', str(archive), '-d', str(destination)], env, source, timeout=120)
+    save(root, 'chromium-archive.json', {'url': url, 'revision': revision, 'sha256': digest(archive.read_bytes()), 'bytes': archive.stat().st_size, 'extraction': 'system unzip; same Playwright executable launched below'})
+    command(root, 'chromium-launch.log', ['node', '--input-type=module', '-e', 'import {chromium} from ' + json.dumps(module.as_uri()) + ';const browser=await chromium.launch({executablePath:' + json.dumps(browser_path) + ',headless:true,args:["--no-sandbox"]});console.log(await browser.version());await browser.close();'], env, source)
+    (root / 'secret-key').write_bytes(base64.b64encode(os.urandom(32)) + b'\n')
+    os.chmod(root / 'secret-key', 0o600)
+    save(root, 'controller.json', {'database': {'path': str(root / 'controller.db'), 'busy_timeout': '5s'}, 'secret_codec': {'key_file': str(root / 'secret-key')}, 'http': {'enabled': True, 'bind_address': '127.0.0.1', 'port': 33551}, 'https': {'enabled': False}})
+    save(root, 'build.json', {'source_commit': head, 'binaries': {name: digest((root / name).read_bytes()) for name in ('xpanel-controller', 'xnode', 'xnode-agent', 'https-fixture', 'controller-seed.test', 'node-seed.test')}, 'playwright': str(module), 'chromium': browser_path, 'browser_launch_verified': True, 'source_copy': 'build only, no implementation edits', 'preparation_hashes': {name: digest((root / name).read_bytes()) for name in ('source.json', 'seal.json', 'secret-key', 'controller.json', 'chromium-launch.log')}})
+
+
+def verify_prepared(root, bundle):
+    if not (root / 'build.json').is_file():
+        raise RuntimeError('preparation incomplete; preserve this failed root, no normal or authentication consumption')
+    build = json.loads((root / 'build.json').read_text())
+    assert subprocess.check_output(GIT + ['status', '--porcelain'], cwd=REPO) == b'', 'actual source must be committed'
+    assert build['source_commit'] == subprocess.check_output(GIT + ['rev-parse', 'HEAD'], cwd=REPO, text=True).strip(), 'build does not match actual current source'
+    assert json.loads((root / 'sealed.json').read_text()) == bundle
+    assert json.loads((root / 'seal.json').read_text())['sha256'] == digest((root / 'sealed.json').read_bytes())
+    names = ('xpanel-controller','xnode','xnode-agent','https-fixture','controller-seed.test','node-seed.test')
+    assert set(build['binaries']) == set(names), 'incomplete build receipt'
+    for name in names:
+        path = root / name
+        assert path.is_file() and os.access(path,os.X_OK) and digest(path.read_bytes()) == build['binaries'][name], 'missing or changed build material: '+name
+    for name in ('playwright','chromium'):
+        assert Path(build[name]).is_file(), 'missing browser material'
+    assert os.access(build['chromium'],os.X_OK)
+    assert (root/'secret-key').is_file() and (root/'controller.json').is_file()
+    assert build['browser_launch_verified'] is True
+    for name, expected in build['preparation_hashes'].items():
+        assert digest((root / name).read_bytes()) == expected, 'preparation material changed: ' + name
+    return build
+
+
+# This script runs only through the current root SSH connection. Inventory
+# reads regular files with O_NOATIME and retains physical metadata separately.
+REMOTE_COMMON = r'''
+import os,sys,json,stat,hashlib,subprocess,socket,sqlite3,time,shutil
+from pathlib import Path
+ROOT=Path('/opt/xui-pm13-2250-normal/w-normal-04-juniper')
+CANON=['/usr/local/bin/xnode','/usr/local/bin/xnode-agent','/etc/xui','/var/lib/xui','/opt/xui/cores/xray','/etc/systemd/system/xray.service','/etc/systemd/system/xnode-agent.service','/etc/systemd/system/multi-user.target.wants/xray.service','/etc/systemd/system/multi-user.target.wants/xnode-agent.service']
+MOVED=['/usr/local/bin/xnode','/usr/local/bin/xnode-agent','/etc/xui','/var/lib/xui']
+UNIT='xui-pm13-2250-w-journal.service'
+CA=Path('/usr/local/share/ca-certificates/xui-pm13-2250-w.crt')
+def run(*args):return subprocess.check_output(args,stderr=subprocess.STDOUT).decode()
+def boot():return Path('/proc/sys/kernel/random/boot_id').read_text().strip()
+def services():
+ out={}
+ for unit in ('xnode-agent.service','xray.service','ssh.service'):
+  out[unit]=dict(line.split('=',1) for line in run('systemctl','show',unit,'--property=MainPID,ActiveState,UnitFileState,ExecStart').splitlines())
+ return out
+def stable_exec_start(value):
+ fields={}
+ for part in value.strip().strip('{}').split(';'):
+  key,separator,item=part.strip().partition('=')
+  if separator and key in ('path','argv[]','ignore_errors'):
+   assert key not in fields,'multiple ExecStart commands'
+   fields[key]=item.strip()
+ assert set(fields)=={'path','argv[]','ignore_errors'},'incomplete ExecStart identity'
+ return fields
+def inventory(paths):
+ out={}
+ for name in paths:
+  p=Path(name)
+  if not p.exists() and not p.is_symlink():out[name]=None;continue
+  members=[p]+sorted(p.rglob('*')) if p.is_dir() and not p.is_symlink() else [p]
+  rows={}
+  for child in members:
+   st=child.lstat();row={k:getattr(st,k) for k in ('st_mode','st_uid','st_gid','st_size','st_mtime_ns','st_ino','st_dev','st_nlink')}
+   if stat.S_ISREG(st.st_mode):
+    fd=os.open(child,os.O_RDONLY|os.O_NOATIME)
+    with os.fdopen(fd,'rb') as f:row['sha256']=hashlib.file_digest(f,'sha256').hexdigest()
+   if child.is_symlink():row['target']=os.readlink(child)
+   row['xattrs']={k:os.getxattr(child,k,follow_symlinks=False).hex() for k in os.listxattr(child,follow_symlinks=False)}
+   rows['.' if child==p else str(child.relative_to(p))]=row
+  out[name]=rows
+ return out
+def identity():
+ with sqlite3.connect('file:/var/lib/xui/state.db?mode=ro',uri=True) as db:return db.execute("SELECT value FROM node_meta WHERE key='node.id'").fetchone()[0]
+def write(name,value): (ROOT/name).write_text(json.dumps(value,indent=2)+'\n')
+def guard():
+ before=json.loads((ROOT/'before.json').read_text())
+ assert boot()==before['boot_id'],'window boot changed; preserve objects'
+ assert services()['ssh.service']['ActiveState']=='active','SSH changed'
+'''
+
+
+class VM:
+    def __init__(self, root, profile):
+        import paramiko
+        self.root = root
+        self.client = paramiko.SSHClient()
+        known = subprocess.check_output(['sudo', '-n', 'cat', profile['known_hosts']], text=True)
+        for line in known.splitlines():
+            if line and not line.startswith('#'):
+                entry = paramiko.hostkeys.HostKeyEntry.from_line(line)
+                for host in entry.hostnames:
+                    self.client.get_host_keys().add(host, entry.key.get_name(), entry.key)
+        self.client.set_missing_host_key_policy(paramiko.RejectPolicy())
+        self.client.connect(profile['host_current'], port=22, username=profile['user'], password=profile['password'], timeout=10, allow_agent=False, look_for_keys=False)
+
+    def remote(self, argv, stdin=b''):
+        pipe, out, error = self.client.exec_command(' '.join(shlex.quote(str(a)) for a in argv), timeout=60)
+        pipe.write(stdin); pipe.flush(); pipe.channel.shutdown_write()
+        stdout, stderr = out.read(), error.read()
+        status = out.channel.recv_exit_status()
+        if status:
+            (self.root / ('remote-failure-' + str(time.time_ns()) + '.log')).write_bytes(stdout + stderr)
+            raise RuntimeError('remote action failed with status ' + str(status) + '; original output preserved')
+        return stdout
+
+    def py(self, code):
+        return self.remote(['python3', '-'], (REMOTE_COMMON + '\n' + code).encode())
+
+    def preflight(self, installation):
+        data = json.loads(self.py(r'''
+assert not ROOT.exists() and not ROOT.is_symlink(),'W root already exists'
+assert not Path('/etc/systemd/system/'+UNIT).exists() and not Path('/etc/systemd/system/'+UNIT).is_symlink(),'journal unit already exists'
+assert not CA.exists() and not CA.is_symlink(),'CA already exists'
+assert Path('/run/xui').is_dir() and not Path('/run/xui').is_symlink(),'runtime directory identity conflict'
+assert not any(line.split()[4]=='/run/xui' for line in Path('/proc/self/mountinfo').read_text().splitlines()),'runtime directory already mounted'
+for port in (32550,32551):
+ s=socket.socket();s.bind(('0.0.0.0',port));s.close()
+state=services()
+for unit in state:
+ assert state[unit]['ActiveState']=='active' and state[unit]['UnitFileState']=='enabled',unit+' original service state conflict'
+assert os.readlink('/proc/'+state['xnode-agent.service']['MainPID']+'/exe')=='/usr/local/bin/xnode-agent'
+assert os.readlink('/proc/'+state['xray.service']['MainPID']+'/exe').startswith('/opt/xui/cores/xray/')
+print(json.dumps({'executables':{unit:os.readlink('/proc/'+state[unit]['MainPID']+'/exe') for unit in ('xnode-agent.service','xray.service')},'machine_id':Path('/etc/machine-id').read_text().strip(),'boot_id':boot(),'units':state,'identity':identity(),'canonical':inventory(CANON)}))
+'''))
+        save(self.root, 'vm-fresh-before.json', data)
+        assert data['machine_id'] == 'be4e98330343492b8d0a653f87155e4c'
+        for name, expected in installation.items():
+            assert next(rows['.' if name == top else name[len(top)+1:]]['sha256'] for top, rows in data['canonical'].items() if name == top or name.startswith(top + '/')) == expected, 'current installation identity conflict: ' + name
+        self.remote(['python3', '-c', 'from pathlib import Path;import sys;p=Path(sys.argv[1]);p.parent.mkdir(exist_ok=True);p.mkdir(mode=0o700)', REMOTE])
+        self.remote(['python3', '-c', 'import sys;open(sys.argv[1],"wb").write(sys.stdin.buffer.read())', REMOTE + '/before.json'], json.dumps(data).encode())
+        return data
+
+    def protect(self):
+        return json.loads(self.py(r'''
+guard()
+assert services()==json.loads((ROOT/'before.json').read_text())['units'],'original service owner changed before stop'
+subprocess.run(['systemctl','stop','xnode-agent.service','xray.service'],check=True)
+state=services()
+for unit in ('xnode-agent.service','xray.service'):
+ assert state[unit]['MainPID']=='0' and state[unit]['ActiveState']=='inactive' and state[unit]['UnitFileState']=='enabled'
+# No remaining process may hold any actual canonical DB member open.
+for process in Path('/proc').iterdir():
+ if not process.name.isdigit():continue
+ try:
+  for fd in (process/'fd').iterdir():
+   assert not os.readlink(fd).startswith('/var/lib/xui/state.db'),'DB holder remains'
+ except (FileNotFoundError,PermissionError):pass
+point={'boot_id':boot(),'identity':json.loads((ROOT/'before.json').read_text())['identity'],'identity_source':'running before normal stop','canonical':inventory(CANON+['/run/xui']),'db_members':[name for name in ('state.db','state.db-wal','state.db-shm') if (Path('/var/lib/xui')/name).exists()]}
+write('stationary.json',point)
+moved=[];write('moved.json',moved)
+archive_members={name:point['canonical'][name] is not None for name in CANON+['/run/xui']}
+write('archive-members.json',archive_members)
+with (ROOT/'canonical-save.log').open('wb') as log:subprocess.run(['tar','--atime-preserve=system','--acls','--xattrs','--numeric-owner','-cpf',str(ROOT/'canonical-save.tar'),'-C','/']+[name.lstrip('/') for name,present in archive_members.items() if present],check=True,stdout=log,stderr=subprocess.STDOUT)
+(ROOT/'originals').mkdir()
+for name in MOVED:
+ p=Path(name)
+ if p.exists() or p.is_symlink():
+  target=ROOT/'originals'/name.lstrip('/');target.parent.mkdir(parents=True,exist_ok=True);p.rename(target)
+ moved.append(name);write('moved.json',moved)
+# /run can be tmpfs. Retain the original directory and all its inode metadata
+# underneath a bind of the new runtime directory already inside the W root.
+runtime=ROOT/'new-objects/run/xui';runtime.mkdir(parents=True)
+target=Path('/run/xui')
+if point['canonical']['/run/xui'] is None:
+ assert not target.exists() and not target.is_symlink(),'runtime endpoint appeared after stationary point'
+ target.mkdir()
+ created=target.stat()
+ write('runtime-target-created.json',{'st_dev':created.st_dev,'st_ino':created.st_ino,'original_absent':True})
+subprocess.run(['mount','--bind',str(runtime),'/run/xui'],check=True)
+observed=runtime.stat()
+write('runtime-mount.json',{'source':str(runtime),'st_dev':observed.st_dev,'st_ino':observed.st_ino})
+# The other original groups remain untouched and are fully inventoried.
+print(json.dumps(point))
+'''))
+
+    def install(self, bundle):
+        sftp = self.client.open_sftp()
+        for name in ('xnode', 'xnode-agent', 'https-fixture', 'node-seed.test'):
+            sftp.put(str(self.root / name), REMOTE + '/' + name)
+            sftp.chmod(REMOTE + '/' + name, 0o755)
+        sftp.close()
+        inp = bundle['input']
+        code = r'''
+guard()
+Path('/etc/xui/agent').mkdir(parents=True)
+Path('/var/lib/xui').mkdir()
+for name in ('xnode','xnode-agent'):shutil.copy2(ROOT/name,'/usr/local/bin/'+name)
+Path('/etc/xui/agent/config.json').write_text(json.dumps({'traffic_interval':'5s','state_db_path':'/var/lib/xui/state.db','ipc_socket_path':'/run/xui/agent.sock','core':{'type':'xray','api_address':'127.0.0.1:33711'}}))
+os.chmod('/etc/xui/agent/config.json',0o600)
+env=dict(os.environ,COMMAND_TEMPLATES_NODE_DB='/var/lib/xui/state.db',COMMAND_TEMPLATES_NODE_ID=NODE_ID)
+with (ROOT/'node-seed.log').open('wb') as log:subprocess.run([str(ROOT/'node-seed.test'),'-test.run','^TestSystemCommandProductionSeed$','-test.v'],env=env,stdout=log,stderr=subprocess.STDOUT,check=True)
+subprocess.run(['openssl','req','-x509','-newkey','rsa:2048','-nodes','-days','2','-keyout',str(ROOT/'tls.key'),'-out',str(ROOT/'tls.crt'),'-subj','/CN=Juniper-2250-W','-addext','subjectAltName=IP:127.0.0.1'],check=True,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+write('trust-before.json',inventory(['/etc/ssl/certs','/usr/local/share/ca-certificates']))
+shutil.copy2(ROOT/'tls.crt',CA)
+with (ROOT/'trust-install.log').open('wb') as log:subprocess.run(['update-ca-certificates'],check=True,stdout=log,stderr=subprocess.STDOUT)
+(ROOT/'journal.sh').write_text('#!/bin/sh\nsleep 1\nprintf %s '+shlex_quote(JOURNAL_B64)+' | base64 -d\ntouch '+str(ROOT/'journal.ready')+'\nexec sleep 300\n')
+Path('/etc/systemd/system/'+UNIT).write_text('[Unit]\nDescription=Juniper command template journal fixture\n[Service]\nType=simple\nExecStart=/bin/sh '+str(ROOT/'journal.sh')+'\n')
+subprocess.run(['systemctl','daemon-reload'],check=True)
+subprocess.run(['systemctl','start',UNIT],check=True)
+subprocess.run(['systemctl','start','xnode-agent.service'],check=True)
+state=services();write('temporary-services.json',state)
+assert state['xnode-agent.service']['ActiveState']=='active' and state['xnode-agent.service']['UnitFileState']=='enabled'
+assert identity()==NODE_ID
+'''
+        code = 'import shlex\nshlex_quote=shlex.quote\nNODE_ID=' + repr(inp['node_id']) + '\nJOURNAL_B64=' + repr(base64.b64encode(inp['journal_stdout'].encode()).decode()) + '\n' + code
+        self.py(code)
+        command = REMOTE + '/https-fixture --listen 127.0.0.1:32551 --cert ' + REMOTE + '/tls.crt --key ' + REMOTE + '/tls.key --pid ' + REMOTE + '/fixture.pid >' + REMOTE + '/fixture.log 2>' + REMOTE + '/fixture.stderr'
+        stdin, self.fixture_out, self.fixture_error = self.client.exec_command(command)
+        stdin.write(json.dumps(inp['fixture'])); stdin.flush(); stdin.channel.shutdown_write()
+        for _ in range(50):
+            status = json.loads(self.py("print(json.dumps({'fixture':(ROOT/'fixture.pid').exists(),'socket':Path('/run/xui/agent.sock').exists(),'journal':(ROOT/'journal.ready').exists()}))"))
+            if status['fixture'] and status['socket'] and status['journal']:
+                break
+            time.sleep(.1)
+        else:
+            raise RuntimeError('fixture/Agent did not become available')
+
+    def fixture_log(self):
+        return self.remote(['cat', REMOTE + '/fixture.log']).decode()
+
+    def command_processes(self):
+        return json.loads(self.py(r'''
+agent=int(services()['xnode-agent.service']['MainPID'])
+rows={}
+for p in Path('/proc').iterdir():
+ if not p.name.isdigit():continue
+ try:
+  parts=(p/'stat').read_text().split(') ',1)[1].split()
+  rows[int(p.name)]={'pid':int(p.name),'ppid':int(parts[1]),'state':parts[0],'start_ticks':parts[19]}
+ except (FileNotFoundError,ProcessLookupError):pass
+selected={agent}
+for _ in range(10):
+ next_set=selected|{pid for pid,row in rows.items() if row['ppid'] in selected}
+ if next_set==selected:break
+ selected=next_set
+children=[]
+for pid in sorted(selected-{agent}):
+ try:
+  row=rows[pid];row['exe']=os.readlink('/proc/'+str(pid)+'/exe')
+  row['uid']=(Path('/proc')/str(pid)/'status').read_text().split('Uid:',1)[1].splitlines()[0].strip()
+  children.append(row)
+ except (FileNotFoundError,ProcessLookupError):pass
+print(json.dumps(children))
+'''))
+
+    def restore(self):
+        data = self.py(r'''
+guard()
+assert (ROOT/'stationary.json').exists(),'no consistent stationary point: preserve and hand back'
+normal=json.loads((ROOT/'temporary-services.json').read_text()) if (ROOT/'temporary-services.json').exists() else None
+state=services()
+assert state['xray.service']['ActiveState']=='inactive','unexpected Core owner'
+if state['xnode-agent.service']['ActiveState']=='active':
+ assert normal and state['xnode-agent.service']['MainPID']==normal['xnode-agent.service']['MainPID'],'unexpected Agent owner'
+ subprocess.run(['systemctl','stop','xnode-agent.service'],check=True)
+if Path('/etc/systemd/system/'+UNIT).exists():subprocess.run(['systemctl','stop',UNIT],check=True)
+if (ROOT/'fixture.pid').exists():
+ pid=int((ROOT/'fixture.pid').read_text())
+ if Path('/proc/'+str(pid)).exists():
+  assert os.readlink('/proc/'+str(pid)+'/exe')==str(ROOT/'https-fixture')
+  os.kill(pid,15)
+  for _ in range(100):
+   if not Path('/proc/'+str(pid)).exists():break
+   time.sleep(.1)
+  else:raise RuntimeError('fixture did not exit')
+(ROOT/'new-objects').mkdir(exist_ok=True)
+for name in ['/etc/systemd/system/'+UNIT,str(CA)]:
+ p=Path(name)
+ if p.exists():p.rename(ROOT/'new-objects'/p.name)
+if (ROOT/'trust-before.json').exists():
+ with (ROOT/'trust-restore.log').open('wb') as log:subprocess.run(['update-ca-certificates'],check=True,stdout=log,stderr=subprocess.STDOUT)
+ # Official trust rebuilding may update directory metadata, but old member
+ # contents, modes and symlink targets must return; retain complete inventories.
+ before=json.loads((ROOT/'trust-before.json').read_text());after=inventory(['/etc/ssl/certs','/usr/local/share/ca-certificates'])
+ for top,rows in before.items():
+  assert rows.keys()==after[top].keys(),'trust member set changed'
+  for key,row in rows.items():
+   for field in ('st_mode','st_uid','st_gid','sha256','target','xattrs'):assert row.get(field)==after[top][key].get(field),'trust original member changed'
+ write('trust-return.json',{'before':before,'after':after,'members_content_modes_links_equal':True})
+for name in json.loads((ROOT/'moved.json').read_text()):
+ p=Path(name);original=ROOT/'originals'/name.lstrip('/')
+ if p.exists() or p.is_symlink():
+  target=ROOT/'new-objects'/name.lstrip('/');target.parent.mkdir(parents=True,exist_ok=True);p.rename(target)
+ if original.exists() or original.is_symlink():original.rename(p)
+if (ROOT/'runtime-mount.json').exists():
+ saved=json.loads((ROOT/'runtime-mount.json').read_text());runtime=Path('/run/xui').stat()
+ assert any(line.split()[4]=='/run/xui' for line in Path('/proc/self/mountinfo').read_text().splitlines()),'runtime mount disappeared'
+ assert (runtime.st_dev,runtime.st_ino)==(saved['st_dev'],saved['st_ino']),'runtime mount owner changed'
+ write('temporary-runtime-final.json',inventory(['/run/xui']))
+ subprocess.run(['umount','--','/run/xui'],check=True)
+if (ROOT/'runtime-target-created.json').exists():
+ created=json.loads((ROOT/'runtime-target-created.json').read_text());target=Path('/run/xui');observed=target.stat()
+ assert (observed.st_dev,observed.st_ino)==(created['st_dev'],created['st_ino']),'temporary runtime target owner changed'
+ assert not target.is_symlink() and not any(target.iterdir()),'temporary runtime target not empty'
+ target.rmdir()
+point=json.loads((ROOT/'stationary.json').read_text());actual=inventory(CANON+['/run/xui'])
+assert actual==point['canonical'],'stationary canonical metadata/content mismatch'
+# Exact complete DB/WAL/SHM bytes carry the saved identity. Do not open
+# SQLite after the stationary comparison and before starting the Agent.
+receipt={'canonical_equal':True,'identity_equal':True,'originals_stopped':True,'identity_comparison':'same complete stopped database collection; running identity attested before stop','db_members':point['db_members'],'canonical':actual}
+write('stationary-return.json',receipt)
+subprocess.run(['systemctl','daemon-reload'],check=True)
+subprocess.run(['systemctl','start','xray.service','xnode-agent.service'],check=True)
+for _ in range(100):
+ state=services()
+ if all(state[u]['ActiveState']=='active' for u in state) and Path('/run/xui/agent.sock').exists():break
+ time.sleep(.1)
+else:raise RuntimeError('original runtime did not recover')
+before=json.loads((ROOT/'before.json').read_text())
+for unit in state:
+ assert state[unit]['UnitFileState']=='enabled'
+ assert stable_exec_start(state[unit]['ExecStart'])==stable_exec_start(before['units'][unit]['ExecStart']),'standard ExecStart path/argv/flags changed'
+for unit in ('xray.service','xnode-agent.service'):assert state[unit]['MainPID']!=before['units'][unit]['MainPID']
+for unit in ('xnode-agent.service','xray.service'):
+ assert os.readlink('/proc/'+state[unit]['MainPID']+'/exe')==before['executables'][unit]
+assert identity()==point['identity']
+# Actual UDS command/response correlation, distinct from socket-file existence.
+uds=socket.socket(socket.AF_UNIX,socket.SOCK_STREAM);uds.settimeout(5);uds.connect('/run/xui/agent.sock')
+request={'schema_version':'command.xui/v1','request_id':'w13-active-return','command':'agent.health','payload':{}}
+uds.sendall(json.dumps(request).encode()+b'\n');raw=b''
+while not raw.endswith(b'\n'):
+ part=uds.recv(65536)
+ assert part,'Agent UDS closed before response'
+ raw+=part
+uds.close();health=json.loads(raw)
+assert health['type']=='response' and health['request_id']==request['request_id'] and isinstance(health['ok'],bool) and health.get('data',{}).get('db_healthy') is True
+config_binary={name:inventory([name])[name] for name in ['/usr/local/bin/xnode','/usr/local/bin/xnode-agent','/etc/xui/agent/config.json','/etc/xui/core/config.json',before['executables']['xray.service']]}
+for name,rows in config_binary.items():
+ original=next(group['.' if name==top else name[len(top)+1:]] for top,group in point['canonical'].items() if name==top or name.startswith(top+'/'))
+ for field in ('st_mode','st_uid','st_gid','sha256','target','xattrs'):
+  assert rows['.'].get(field)==original.get(field),'active standard binary/config changed: '+name+' '+field
+active={'units':state,'before_units':before['units'],'stable_exec_start':{unit:stable_exec_start(state[unit]['ExecStart']) for unit in state},'original_identity':point['identity'],'boot_id':boot(),'agent_uds':{'socket_exists':Path('/run/xui/agent.sock').is_socket(),'request_response_matched':True,'health':health},'standard_config_binary':config_binary,'ssh_active':True,'running_db_bytes_not_compared':True}
+write('active-return.json',active)
+print(json.dumps({'stationary':receipt,'active':active}))
+''')
+        save(self.root, 'return-receipts.json', json.loads(data))
+        # A new authenticated connection independently verifies SSH restoration.
+        fresh_profile = json.loads(subprocess.check_output(['sudo', '-n', 'cat', RESOURCE]))
+        fresh = VM(self.root, fresh_profile)
+        try:
+            fresh.remote(['true'])
+            save(self.root, 'ssh-active-return.json', {'new_tcp_authenticated_connection': True, 'strict_existing_known_hosts': True, 'username': fresh_profile['user'], 'host': fresh_profile['host_current']})
+        finally:
+            fresh.client.close(); fresh_profile.clear()
+
+
+def snapshot(root):
+    with sqlite3.connect(root / 'controller.db') as db:
+        schema = list(db.execute("SELECT type,name,tbl_name,sql FROM sqlite_master WHERE name NOT LIKE 'sqlite_%' ORDER BY type,name"))
+        tables = [r[0] for r in db.execute("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' ORDER BY name")]
+        rows = {t: list(db.execute('SELECT * FROM "' + t + '" ORDER BY rowid')) for t in tables}
+        columns = {t: list(db.execute('PRAGMA table_info("' + t + '")')) for t in tables}
+    return json.loads(json.dumps({'schema': schema, 'columns': columns, 'rows': rows}, default=lambda b: {'blob_hex': b.hex()}))
+
+
+def normal(root, bundle):
+    import paramiko  # dependency is checked before any remote mutation
+    del paramiko
+    build = verify_prepared(root, bundle)
+    assert time.time()<LATEST_ENTRY,'new normal entry deadline passed; preserve preparation without VM activity'
+    writer = json.loads(WRITER.read_text())
+    assert writer['writer_thread'] == ACTUAL and writer['writer_role'] == 'W13-command-templates-2251' and writer['remote_root'] == REMOTE and not writer['pm_concurrent_remote_writes']
+    assert writer['owner_thread']=='01a1df75-8263-72e2-922f-9d24581abf85' and not writer['writer_returned'] and writer['pm_task_version']==TASK_CONTRACT
+    assert writer['current_window_normal_runs_allowed']==1 and writer['current_window_normal_runs_observed']==0
+    assert not (root / 'normal-started.json').exists(), 'first normal already started; preserve and report, never rerun'
+    with socket.socket() as s:
+        s.bind(('127.0.0.1', 33551))
+    save(root, 'normal-started.json', {'time': time.time(), 'actual': ACTUAL, 'normal_count': 1})
+    profile = json.loads(subprocess.check_output(['sudo', '-n', 'cat', RESOURCE]))
+    assert profile['host_current'] == '10.1.2.6' and profile['user'] == bundle['expected']['ssh_username']
+    env = dict(os.environ, COMMAND_TEMPLATES_PRODUCTION_ROOT=str(root), COMMAND_TEMPLATES_PLAYWRIGHT=build['playwright'], COMMAND_TEMPLATES_CHROMIUM=build['chromium'])
+    vm, process, log, protected = None, None, None, False
+    base = 'http://127.0.0.1:33551'
+    def product_budget(reserve=0):
+        if time.time()+reserve>=PRODUCT_STOP:
+            raise RuntimeError('product time budget reached; preserve partial result and begin safe return')
+    def get(path):
+        product_budget(40)
+        with urllib.request.urlopen(base + path, timeout=40) as r:
+            return r.read()
+    def start(index):
+        nonlocal process, log
+        log = (root / ('controller-' + str(index) + '.log')).open('wb')
+        process = subprocess.Popen([str(root / 'xpanel-controller'), '-config', str(root / 'controller.json')], stdout=log, stderr=subprocess.STDOUT, env=env)
+        for _ in range(100):
+            if process.poll() is not None:
+                raise RuntimeError('normal Controller exited; preserve first result')
+            try:
+                get('/api/v1/nodes'); return
+            except OSError:
+                time.sleep(.1)
+        raise RuntimeError('normal Controller listener unavailable')
+    def stop(hard=False):
+        nonlocal process
+        if process and process.poll() is None:
+            process.send_signal(signal.SIGKILL if hard else signal.SIGTERM)
+            process.wait(timeout=20)
+        if log:
+            log.close()
+        process = None
+    def browser(action, case, suffix=''):
+        product_budget(65)
+        command(root, case + suffix + '-' + action + '-browser.log', ['node', str(REPO / 'tools/pm13-command-templates/browser.mjs'), str(root), base, action, case, suffix], env, timeout=60)
+    def task(case):
+        id = json.loads((root / (case + '-accepted.json')).read_text())['data']['id']
+        return json.loads(get('/api/v1/tasks/' + id))['data']
+    def wait_task(case, state=None):
+        for _ in range(300):
+            row = task(case)
+            if row['status'] == state if state else row['status'] in ('succeeded', 'failed'):
+                return row
+            time.sleep(.1)
+        raise RuntimeError('Task state not observed: ' + case)
+    def evidence(case, suffix=''):
+        row = wait_task(case)
+        raw = get('/api/v1/tasks/' + row['id'] + '/events')
+        (root / (case + suffix + '-events.sse')).write_bytes(raw)
+        browser('read', case, suffix)
+        with sqlite3.connect(root / 'controller.db') as db:
+            logs = [dict(zip(('sequence', 'stream', 'source', 'message'), r)) for r in db.execute('SELECT sequence,stream,source,message FROM task_logs WHERE task_id=? ORDER BY sequence', (row['id'],))]
+            payload = json.loads(db.execute('SELECT payload FROM tasks WHERE id=?', (row['id'],)).fetchone()[0])
+        dom = json.loads((root / (case + suffix + '-tasks-dom.json')).read_text())
+        events = [json.loads(b.split('\ndata: ', 1)[1]) for b in raw.decode().split('\n\n') if 'event: log\n' in b]
+        normalize = lambda ls: [(str(l['sequence']), l['stream'], l['source'], l['message']) for l in ls]
+        assert normalize(logs) == normalize(dom['logs']) == normalize(events)
+        assert dom['payload'] == payload == row['payload'] and len(payload) == 12
+        expected = bundle['expected']['cases'][case]
+        for name in ('outcome', 'exit_code', 'output_complete'):
+            assert payload[name] == expected[name], case + ' ' + name
+        for stream in ('stdout', 'stderr'):
+            actual = ''.join(l['message'] for l in logs if l['stream'] == stream)
+            (root / (case + suffix + '-' + stream + '.txt')).write_text(actual)
+            assert actual == expected[stream], case + ' ' + stream + ' bytes mismatch'
+        save(root, case + suffix + '-sql-get.json', {'task': row, 'logs': logs, 'payload': payload})
+        return row
+    try:
+        vm = VM(root, profile)
+        before_vm = vm.preflight(bundle['input']['original_installation'])
+        protected = True
+        stationary = vm.protect()
+        save(root, 'vm-stationary.json', stationary)
+        product_budget(60)
+        vm.install(bundle)
+        safe_profile = {'host': profile['host_current'], 'username': profile['user'], 'password': profile['password'], 'ssh_port': 22}
+        product_budget(65)
+        command(root, 'seed.log', [str(root / 'controller-seed.test'), '-test.run', '^TestCommandTemplateProductionSeed$', '-test.v'], env, stdin=json.dumps(safe_profile).encode(), timeout=60)
+        profile.clear(); safe_profile.clear()
+        before = snapshot(root); save(root, 'independent-before.json', before)
+        # All declared independent rows must actually exist, including BLOBs.
+        for table in bundle['expected']['nonempty_tables']:
+            assert before['rows'][table], 'empty independent state: ' + table
+        start(1); pid1 = process.pid
+        browser('cancel', 'https-success')
+        rejected = []
+        for template, params in [('journal-unit', {'unit': UNIT, 'lines': '01'}), ('https-basic-status', {'url': 'https://127.0.0.1:32551/ok', 'username': 'missing-secret'})]:
+            request = urllib.request.Request(base + '/api/v1/nodes/' + bundle['input']['node_id'] + '/command-templates/' + template + '/run', data=json.dumps({'template_version': '1', 'params': params}).encode(), headers={'Content-Type': 'application/json'})
+            try:
+                urllib.request.urlopen(request, timeout=10)
+                raise AssertionError('invalid template request was accepted')
+            except urllib.error.HTTPError as error:
+                assert error.code == 400 and error.headers['Cache-Control'] == 'no-store'
+                response = json.loads(error.read())
+                assert response['request_id'] and 'data' not in response
+                rejected.append({'template': template, 'status': error.code, 'response': response})
+        save(root, 'invalid-parameters-zero-execution.json', rejected)
+        with sqlite3.connect(root / 'controller.db') as db:
+            assert db.execute("SELECT count(*) FROM tasks WHERE kind='node.command.template'").fetchone()[0] == 0
+        assert vm.fixture_log() == ''
+        for case in ('journal', 'https-success', 'https-wrong', 'https-refused'):
+            browser('submit', case); evidence(case)
+        browser('submit', 'held'); wait_task('held', 'running')
+        for _ in range(100):
+            if '/held ' in vm.fixture_log(): break
+            time.sleep(.1)
+        else: raise RuntimeError('held receiver request not observed')
+        held_processes = vm.command_processes()
+        save(root, 'held-node-processes-before.json', held_processes)
+        assert any(p['exe'].endswith('/curl') and p['uid'].split()[0] == '0' for p in held_processes), 'real root child not observed'
+        browser('submit', 'queued')
+        assert task('queued')['status'] == 'queued'
+        save(root, 'pre-interruption.json', {c: task(c) for c in ('held', 'queued')})
+        stop(hard=True)
+        start(2); pid2 = process.pid; assert pid1 != pid2
+        for case in ('journal', 'https-success', 'https-wrong', 'https-refused', 'held', 'queued'):
+            evidence(case, '-reopen')
+        product_budget(bundle['input']['fixture']['held_seconds']+60)
+        time.sleep(bundle['input']['fixture']['held_seconds'])
+        after_processes = vm.command_processes()
+        save(root, 'held-node-processes-after.json', after_processes)
+        assert not any((p['pid'],p['start_ticks']) in {(old['pid'],old['start_ticks']) for old in held_processes} for p in after_processes), 'held child did not exit within its bound'
+        requests = vm.fixture_log()
+        (root / 'fixture-requests.txt').write_text(requests)
+        assert requests == bundle['expected']['fixture_log'], 'fixture request count or non-replay mismatch'
+        stop()
+        after = snapshot(root); save(root, 'independent-after.json', after)
+        assert before['schema'] == after['schema'] and before['columns'] == after['columns']
+        # Original polling can append observation rows. All seeded independent
+        # state, including old Tasks/logs, compares without projecting columns.
+        for table, rows in before['rows'].items():
+            if table in ('tasks', 'task_logs'):
+                assert all(row in after['rows'][table] for row in rows)
+            elif table in ('node_snapshots', 'node_observations', 'node_traffic_history') and not rows:
+                continue
+            else:
+                assert rows == after['rows'][table], 'independent rows/BLOB changed: ' + table
+        # Check all newly public and persisted materials, excluding private
+        # input, key/config/DB files and build inputs. This supplements actual
+        # receiver consumption and bytes comparison; it is not the oracle.
+        for case in bundle['input']['cases']:
+            private = case['params'].get('password')
+            if not private: continue
+            private_stdin = bundle['expected']['cases'][case['id']]['private_stdin']
+            variants = [private.encode(), json.dumps(private, ensure_ascii=False).encode()[1:-1], json.dumps(private).encode()[1:-1], base64.b64encode(private.encode()), private_stdin.encode(), base64.b64encode(private_stdin.encode()), json.dumps(private_stdin, ensure_ascii=False).encode()[1:-1]]
+            public = [p for p in root.iterdir() if p.is_file() and (p.suffix in ('.html', '.sse') or 'accepted' in p.name or 'http.json' in p.name or 'sql-get.json' in p.name or p.name.startswith('controller-') and p.suffix == '.log')]
+            for p in public:
+                data = p.read_bytes(); assert not any(v in data for v in variants), 'private value leaked to ' + p.name
+            encoded_config = private.replace('\\', '\\\\').replace('"', '\\"').encode()
+            with sqlite3.connect(root / 'controller.db') as db:
+                for table in ('tasks', 'task_logs'):
+                    for row in db.execute('SELECT * FROM '+table):
+                        for cell in row:
+                            if not isinstance(cell,(str,bytes)):continue
+                            data=cell.encode() if isinstance(cell,str) else cell
+                            assert not any(v in data for v in variants + [encoded_config]), 'private value reached SQLite Task state'
+        save(root, 'normal-result.json', {'complete': True, 'pid1': pid1, 'pid2': pid2, 'source_commit': build['source_commit'], 'cases': list(bundle['expected']['cases']), 'schema_columns_equal': True, 'seeded_independent_rows_blobs_equal': True, 'polling_observations_separately_retained': True, 'fixture_log_equal': True, 'normal_count': 1})
+    except BaseException as failure:
+        save(root, 'first-failure.json', {'type': type(failure).__name__, 'cause': str(failure), 'normal_count': 1, 'automatic_second_run': False})
+        raise
+    finally:
+        stop()
+        if vm:
+            try:
+                if protected:
+                    try:
+                        vm.restore()
+                    except BaseException as failure:
+                        save(root, 'restore-failure.json', {'type': type(failure).__name__, 'cause': str(failure), 'writer_returned': False})
+                        raise
+            finally:
+                vm.client.close()
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--case-file', type=Path, required=True)
+    parser.add_argument('--run', type=Path, required=True)
+    parser.add_argument('--prepare-only', action='store_true')
+    args = parser.parse_args()
+    assert os.environ.get('CODEX_THREAD_ID') == ACTUAL, 'run only as the actual bound Worker'
+    root = args.run.resolve()
+    assert root.is_relative_to(REPO / '.local'), 'all build/dependency/evidence files belong to this task local area'
+    bundle = json.loads(args.case_file.read_text())
+    assert set(bundle) == {'input', 'expected'}
+    if not root.exists():
+        prepare(root, bundle)
+    else:
+        assert json.loads((root / 'sealed.json').read_text()) == bundle
+    verify_prepared(root, bundle)
+    if args.prepare_only:
+        print('Production build prepared; no VM authentication consumed or remote action.')
+    else:
+        normal(root, bundle)
+        print('First normal and two return receipts saved:', root)
+
+if __name__ == '__main__':
+    main()

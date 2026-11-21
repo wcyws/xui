@@ -1,3 +1,4 @@
+import type { CommandTemplate, CommandTemplateInput, CommandTemplatePreview } from './types';
 import type { DraftExportAttachment, DraftExportFormat, DraftImportFormat } from './types';
 import type { CommandPreset, CommandPresetInput, CommandPresetDelete } from './types';
 import type { CFXHTTPPreset, CFXHTTPPresetInput, HostnameBindingInput } from '../features/certificates/types';
@@ -1034,6 +1035,22 @@ class RestApiClient implements ApiClient {
     }, { services: request.services, packages: request.packages, snapshot: request.snapshot }, 202);
   }
 
+  async listCommandTemplates(): Promise<Result<CommandTemplate[]>> {
+    const result = await onboardingRequest('/api/v1/system/command-templates', 'GET',
+      (v): v is { templates: CommandTemplate[] } => isObject(v) && Object.keys(v).length === 1 && Array.isArray(v.templates) && v.templates.length === 2 && v.templates.every(isCommandTemplate) && v.templates[0].id === 'journal-unit' && v.templates[1].id === 'https-basic-status', undefined, 200, undefined, 'Command templates');
+    return result.ok ? ok(result.value.templates) : result;
+  }
+  previewCommandTemplate(nodeId: string, templateId: string, input: CommandTemplateInput): Promise<Result<CommandTemplatePreview>> {
+    return onboardingRequest(`${NODES_PATH}/${encodeURIComponent(nodeId)}/command-templates/${encodeURIComponent(templateId)}/preview`, 'POST',
+      (v): v is CommandTemplatePreview => isCommandTemplatePreview(v, nodeId, templateId, input.template_version, input.params), { template_version: input.template_version, params: input.params }, 200, undefined, 'Command template preview');
+  }
+  runCommandTemplate(nodeId: string, templateId: string, input: CommandTemplateInput): Promise<Result<TaskRecord>> {
+    return onboardingRequest(`${NODES_PATH}/${encodeURIComponent(nodeId)}/command-templates/${encodeURIComponent(templateId)}/run`, 'POST', (v): v is TaskRecord => {
+      const task = parseTaskRecord(v);
+      return isObject(v) && Object.keys(v).length === 9 && task !== null && task.kind === 'node.command.template' && task.node_id === nodeId && task.status === 'queued' && task.phase === '' && task.progress === 0;
+    }, { template_version: input.template_version, params: input.params }, 202, undefined, 'Command template');
+  }
+
   listCommandPresets(): Promise<Result<CommandPreset[]>> {
     return onboardingRequest(COMMAND_PRESETS_PATH, 'GET',
       (v): v is CommandPreset[] => Array.isArray(v) && v.every(isCommandPreset), undefined, 200, undefined, 'Command preset library');
@@ -1822,4 +1839,16 @@ function dnsTask(hostnameId: string, operation: 'upsert' | 'proxy', input: objec
     const task = parseTaskRecord(v);
     return task !== null && task.kind === `cloudflare.dns.${operation}` && task.status === 'queued' && task.node_id !== null;
   }, input, 202);
+}
+
+function isCommandTemplate(v: unknown): v is CommandTemplate {
+  if (!isObject(v) || Object.keys(v).length !== 6 || (v.id !== 'journal-unit' && v.id !== 'https-basic-status') || v.version !== '1' || typeof v.name !== 'string' || typeof v.effect !== 'string' || typeof v.output_policy !== 'string' || !Array.isArray(v.parameters)) return false;
+  const names = v.id === 'journal-unit' ? ['unit', 'lines'] : ['url', 'username', 'password'];
+  return v.parameters.length === names.length && v.parameters.every((p, index) => isObject(p) && Object.keys(p).length === 6 && p.name === names[index] && typeof p.label === 'string' && p.type === (p.name === 'lines' ? 'integer' : 'string') && p.required === true && p.secret === (p.name === 'password') && typeof p.help === 'string');
+}
+function isCommandTemplatePreview(v: unknown, nodeId: string, templateId: string, version: string, input: Record<string, string>): v is CommandTemplatePreview {
+  const names = templateId === 'journal-unit' ? ['unit', 'lines'] : ['url', 'username'];
+  if (!isObject(v) || !isObject(v.params)) return false;
+  const params = v.params;
+  return Object.keys(v).length === 9 && v.node_id === nodeId && v.template_id === templateId && v.template_version === version && Object.keys(params).length === names.length && names.every(name => typeof params[name] === 'string' && params[name] === input[name]) && typeof v.ssh_username === 'string' && v.ssh_username !== '' && typeof v.display_command === 'string' && typeof v.display_stdin === 'string' && typeof v.effect === 'string' && typeof v.output_policy === 'string';
 }

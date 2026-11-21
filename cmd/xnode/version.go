@@ -61,6 +61,8 @@ func run(args []string) error {
 		return nil
 	case "agent":
 		return cmdAgent(args[1:])
+	case "system":
+		return cmdSystem(args[1:])
 	case "snapshot":
 		return cmdSnapshot(args[1:])
 	case "traffic":
@@ -94,6 +96,7 @@ func printUsage(w io.Writer) {
 commands:
   version                print the xnode version
   agent health --json    query Agent and Core management health
+  system command --json  execute a confirmed command through the root Agent
   snapshot --json        forward the Agent snapshot response
   state <action> --json   complete Node package export/preview/prepare/import/status
   cert policy apply --json
