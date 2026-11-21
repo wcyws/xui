@@ -8,6 +8,7 @@ it before starting the original services. No second normal is admitted.
 import argparse
 import base64
 import hashlib
+import inspect
 import json
 import os
 from pathlib import Path
@@ -41,6 +42,51 @@ def digest(data):
 
 def save(root, name, value):
     (root / name).write_text(json.dumps(value, indent=2, ensure_ascii=False) + '\n')
+
+
+def read_test_node_state(path, agent_pid, seeded_database):
+    from contextlib import closing
+
+    database = path.stat()
+    file_id = [database.st_dev, database.st_ino]
+    assert file_id == seeded_database, 'temporary Node database differs from the seeded file'
+    for fd in (Path('/proc') / str(agent_pid) / 'fd').iterdir():
+        try:
+            opened = fd.stat()
+        except FileNotFoundError:
+            continue
+        if os.path.samestat(database, opened):
+            break
+    else:
+        raise AssertionError('test Agent does not have the temporary Node database open')
+
+    with closing(sqlite3.connect(path.as_uri() + '?mode=ro', uri=True)) as db:
+        db.row_factory = sqlite3.Row
+        db.execute('BEGIN')
+        identity = db.execute("SELECT value FROM node_meta WHERE key='node.id'").fetchone()
+        node_a = [dict(row) for row in db.execute('''
+            SELECT scope_id, uplink_total, downlink_total, cycle_usage,
+                   last_raw_uplink, last_raw_downlink, xray_boot_id, updated_at
+            FROM traffic_counters WHERE scope_type='node' ORDER BY scope_id
+        ''')]
+    assert os.path.samestat(database, path.stat()), 'temporary Node database changed during read'
+    return {
+        'database': file_id,
+        'agent_pid': agent_pid,
+        'node_id': identity['value'] if identity else None,
+        'node_a': node_a,
+    }
+
+
+def verify_test_node_state(state, node_id, *, before=None):
+    assert state['node_id'] == node_id, 'temporary Node identity mismatch'
+    rows = state['node_a']
+    assert len(rows) == 1 and rows[0]['scope_id'] == node_id, 'temporary Node A row missing or tied to the wrong Node'
+    for field in ('uplink_total', 'downlink_total', 'cycle_usage'):
+        value = rows[0][field]
+        assert type(value) is int and value > 0, 'missing positive temporary Node A counter: ' + field
+    if before is not None:
+        assert state == before, 'temporary Node identity or Node A counter changed'
 
 
 def command(root, name, argv, env, cwd=REPO, stdin=None, timeout=600):
@@ -147,6 +193,7 @@ REMOTE_COMMON = r'''
 import os,sys,json,stat,hashlib,subprocess,socket,sqlite3,time,shutil
 from pathlib import Path
 ROOT=Path('/opt/xui-pm13-2250-normal/w-normal-04-juniper')
+TEST_NODE_DB=Path('/var/lib/xui/state.db')
 CANON=['/usr/local/bin/xnode','/usr/local/bin/xnode-agent','/etc/xui','/var/lib/xui','/opt/xui/cores/xray','/etc/systemd/system/xray.service','/etc/systemd/system/xnode-agent.service','/etc/systemd/system/multi-user.target.wants/xray.service','/etc/systemd/system/multi-user.target.wants/xnode-agent.service']
 MOVED=['/usr/local/bin/xnode','/usr/local/bin/xnode-agent','/etc/xui','/var/lib/xui']
 UNIT='xui-pm13-2250-w-journal.service'
@@ -300,10 +347,12 @@ guard()
 Path('/etc/xui/agent').mkdir(parents=True)
 Path('/var/lib/xui').mkdir()
 for name in ('xnode','xnode-agent'):shutil.copy2(ROOT/name,'/usr/local/bin/'+name)
-Path('/etc/xui/agent/config.json').write_text(json.dumps({'traffic_interval':'5s','state_db_path':'/var/lib/xui/state.db','ipc_socket_path':'/run/xui/agent.sock','core':{'type':'xray','api_address':'127.0.0.1:33711'}}))
+Path('/etc/xui/agent/config.json').write_text(json.dumps({'traffic_interval':'5s','state_db_path':str(TEST_NODE_DB),'ipc_socket_path':'/run/xui/agent.sock','core':{'type':'xray','api_address':'127.0.0.1:33711'}}))
 os.chmod('/etc/xui/agent/config.json',0o600)
-env=dict(os.environ,COMMAND_TEMPLATES_NODE_DB='/var/lib/xui/state.db',COMMAND_TEMPLATES_NODE_ID=NODE_ID)
+env=dict(os.environ,COMMAND_TEMPLATES_NODE_DB=str(TEST_NODE_DB),COMMAND_TEMPLATES_NODE_ID=NODE_ID)
 with (ROOT/'node-seed.log').open('wb') as log:subprocess.run([str(ROOT/'node-seed.test'),'-test.run','^TestSystemCommandProductionSeed$','-test.v'],env=env,stdout=log,stderr=subprocess.STDOUT,check=True)
+seeded=TEST_NODE_DB.stat()
+write('test-node-db.json',[seeded.st_dev,seeded.st_ino])
 subprocess.run(['openssl','req','-x509','-newkey','rsa:2048','-nodes','-days','2','-keyout',str(ROOT/'tls.key'),'-out',str(ROOT/'tls.crt'),'-subj','/CN=Juniper-2250-W','-addext','subjectAltName=IP:127.0.0.1'],check=True,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
 write('trust-before.json',inventory(['/etc/ssl/certs','/usr/local/share/ca-certificates']))
 shutil.copy2(ROOT/'tls.crt',CA)
@@ -329,6 +378,19 @@ assert identity()==NODE_ID
             time.sleep(.1)
         else:
             raise RuntimeError('fixture/Agent did not become available')
+
+    def test_node_state(self):
+        # Use the same read-only capture in the normal and the local check.
+        return json.loads(self.py(inspect.getsource(read_test_node_state) + r'''
+guard()
+state=services()
+agent=state['xnode-agent.service']
+started=json.loads((ROOT/'temporary-services.json').read_text())['xnode-agent.service']
+assert agent['ActiveState']=='active' and agent['MainPID']==started['MainPID']!='0','temporary Agent changed'
+assert state['xray.service']['ActiveState']=='inactive' and state['xray.service']['MainPID']=='0','temporary Node unexpectedly has a running Core'
+seeded=json.loads((ROOT/'test-node-db.json').read_text())
+print(json.dumps(read_test_node_state(TEST_NODE_DB,int(agent['MainPID']),seeded)))
+'''))
 
     def fixture_log(self):
         return self.remote(['cat', REMOTE + '/fixture.log']).decode()
@@ -557,6 +619,10 @@ def normal(root, bundle):
         save(root, 'vm-stationary.json', stationary)
         product_budget(60)
         vm.install(bundle)
+        product_budget(65)
+        node_before = vm.test_node_state()
+        save(root, 'node-state-before.json', node_before)
+        verify_test_node_state(node_before, bundle['input']['node_id'])
         safe_profile = {'host': profile['host_current'], 'username': profile['user'], 'password': profile['password'], 'ssh_port': 22}
         product_budget(65)
         command(root, 'seed.log', [str(root / 'controller-seed.test'), '-test.run', '^TestCommandTemplateProductionSeed$', '-test.v'], env, stdin=json.dumps(safe_profile).encode(), timeout=60)
@@ -612,6 +678,10 @@ def normal(root, bundle):
         requests = vm.fixture_log()
         (root / 'fixture-requests.txt').write_text(requests)
         assert requests == bundle['expected']['fixture_log'], 'fixture request count or non-replay mismatch'
+        product_budget(65)
+        node_after = vm.test_node_state()
+        save(root, 'node-state-after.json', node_after)
+        verify_test_node_state(node_after, bundle['input']['node_id'], before=node_before)
         stop()
         after = snapshot(root); save(root, 'independent-after.json', after)
         assert before['schema'] == after['schema'] and before['columns'] == after['columns']
@@ -643,7 +713,7 @@ def normal(root, bundle):
                             if not isinstance(cell,(str,bytes)):continue
                             data=cell.encode() if isinstance(cell,str) else cell
                             assert not any(v in data for v in variants + [encoded_config]), 'private value reached SQLite Task state'
-        save(root, 'normal-result.json', {'complete': True, 'pid1': pid1, 'pid2': pid2, 'source_commit': build['source_commit'], 'cases': list(bundle['expected']['cases']), 'schema_columns_equal': True, 'seeded_independent_rows_blobs_equal': True, 'polling_observations_separately_retained': True, 'fixture_log_equal': True, 'normal_count': 1})
+        save(root, 'normal-result.json', {'complete': True, 'pid1': pid1, 'pid2': pid2, 'source_commit': build['source_commit'], 'cases': list(bundle['expected']['cases']), 'schema_columns_equal': True, 'seeded_independent_rows_blobs_equal': True, 'temporary_node_state_equal': True, 'polling_observations_separately_retained': True, 'fixture_log_equal': True, 'normal_count': 1})
     except BaseException as failure:
         save(root, 'first-failure.json', {'type': type(failure).__name__, 'cause': str(failure), 'normal_count': 1, 'automatic_second_run': False})
         raise
