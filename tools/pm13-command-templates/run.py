@@ -54,6 +54,18 @@ PREPARATION_FILES = ('source.json', 'seal.json', 'secret-key', 'controller.json'
 CHROMIUM_ARCHIVE_SHA256 = '5ad70cf662e7090354edbe84e1a01ac531fd217f37f5001f0d2efbe0d152b396'
 GO = '/usr/local/go/bin/go'
 INTERRUPTED_TASK_STATES = {'held': 'running', 'queued': 'queued'}
+TASK_PUBLIC_FIELDS = ('node_id', 'template_id', 'template_version', 'params',
+                      'display_command', 'display_stdin', 'effect', 'output_policy')
+# These classifications come from the Task contract and CommandTemplateService.
+# The sealed outcome, exit code and output completeness still come from the case.
+TASK_RESULT_CLASSES = {
+    'journal': ('completed', ''),
+    'https-success': ('completed', ''),
+    'https-wrong': ('completed', ''),
+    'https-refused': ('failed', 'command.nonzero_exit'),
+    'held': ('unknown', 'command.process_interrupted'),
+    'queued': ('unknown', 'command.process_interrupted'),
+}
 LATEST_ENTRY = datetime.fromisoformat('2026-11-16T04:35:00+00:00').timestamp()
 PREPARATION_STOP = datetime.fromisoformat('2026-11-16T04:30:00+00:00').timestamp()
 PRODUCT_STOP = datetime.fromisoformat('2026-11-16T05:05:00+00:00').timestamp()
@@ -705,10 +717,10 @@ def verify_interrupted_tasks(records, *, before=None):
             assert record['logs'] == before[case]['logs'], case + ' committed Task logs changed across reopen'
 
 
-class TaskDetailsIDs(HTMLParser):
+class TaskDetailsFields(HTMLParser):
     def __init__(self):
         super().__init__()
-        self.ids = []
+        self.fields = {'id': [], 'status': [], 'payload': []}
         self.drawer = False
         self.details = False
         self.field = None
@@ -735,8 +747,8 @@ class TaskDetailsIDs(HTMLParser):
             if tag == 'dt':
                 self.label = value
             else:
-                if self.label == 'id':
-                    self.ids.append(value)
+                if self.label in self.fields:
+                    self.fields[self.label].append(value)
                 self.label = ''
             self.field = None
 
@@ -745,26 +757,63 @@ class TaskDetailsIDs(HTMLParser):
             self.text.append(data)
 
 
-def verify_task_readback(root, stem, accepted_id):
-    details = TaskDetailsIDs()
+def verify_task_payload(source, payload, expected):
+    assert isinstance(payload, dict) and payload.keys() == expected.keys(), source + ' Task payload fields differ'
+    for field, value in expected.items():
+        actual = payload[field]
+        assert type(actual) is type(value) and actual == value, source + ' Task payload differs: ' + field
+
+
+def verify_task_results(root, case, stem, accepted_id, expected, details, task_events):
+    # browser.mjs compared all nine preview fields before confirming once.
+    preview = expected['preview']
+    assert set(preview) == {*TASK_PUBLIC_FIELDS, 'ssh_username'}, 'independent preview fields differ'
+    public = {field: preview[field] for field in TASK_PUBLIC_FIELDS}
+    outcome, error_code = TASK_RESULT_CLASSES[case]
+    assert expected['outcome'] == outcome, case + ' sealed outcome differs from the scenario'
+    assert expected.get('error_code', error_code) == error_code, case + ' sealed error code differs from the scenario'
+    terminal = dict(public, outcome=expected['outcome'], exit_code=expected['exit_code'],
+                    output_complete=expected['output_complete'], error_code=error_code)
+    waiting = dict(public, outcome='queued', exit_code=None, output_complete=False, error_code='')
+    sql_status, display_status = ('success', 'succeeded') if outcome == 'completed' else ('failed', 'failed')
+
+    accepted = json.loads((root / (case + '-accepted.json')).read_bytes())['data']
+    stored = json.loads((root / (stem + '-sql-get.json')).read_bytes())
+    dom = json.loads((root / (stem + '-tasks-dom.json')).read_bytes())
+    assert len(details['status']) == len(details['payload']) == 1, 'Task details must show one status and payload'
+    html = {'id': details['id'][0], 'status': details['status'][0], 'payload': json.loads(details['payload'][0])}
+    records = [('accepted', accepted, 'queued', waiting), ('SQLite', stored['sql_task'], sql_status, terminal),
+               ('GET', stored['task'], display_status, terminal), ('detail HTML', html, display_status, terminal)]
+    records.extend(('task event', event, display_status, terminal) for event in task_events)
+    for source, record, status, payload in records:
+        assert record is not None and record.get('id') == accepted_id, source + ' Task ID differs from accepted ID'
+        assert record.get('status') == status, source + ' Task status differs: expected ' + status
+        verify_task_payload(source, record.get('payload'), payload)
+    verify_task_payload('detail JSON', dom['payload'], terminal)
+
+
+def verify_task_readback(root, stem, accepted_id, *, expected=None):
+    details = TaskDetailsFields()
     details.feed((root / (stem + '-tasks-dom.html')).read_text(encoding='utf-8'))
     details.close()
     raw = (root / (stem + '-events.sse')).read_text(encoding='utf-8')
-    task_ids, logs = [], []
+    tasks, logs = [], []
     for block in raw.split('\n\n')[:-1]:
         header, _, data = block.partition('\ndata: ')
         event = header.split('\n')[-1]
         if event == 'event: task':
-            record = json.loads(data)
-            task_ids.append(record.get('id') if isinstance(record, dict) else None)
+            tasks.append(json.loads(data))
         elif event == 'event: log':
             logs.append(json.loads(data))
+    task_ids = [record.get('id') if isinstance(record, dict) else None for record in tasks]
     save(root, stem + '-readback-ids.json',
-         {'accepted_id': accepted_id, 'detail_ids': details.ids, 'task_event_ids': task_ids})
+         {'accepted_id': accepted_id, 'detail_ids': details.fields['id'], 'task_event_ids': task_ids})
     assert isinstance(accepted_id, str) and accepted_id, 'accepted Task ID missing'
-    assert details.ids == [accepted_id], 'Task details must show exactly one matching ID'
+    assert details.fields['id'] == [accepted_id], 'Task details must show exactly one matching ID'
     assert task_ids and all(task_id == accepted_id for task_id in task_ids), 'Task event ID missing or differs from accepted ID'
     assert all(log['task_id'] == accepted_id for log in logs), 'Task log event ID differs from accepted ID'
+    if expected is not None:
+        verify_task_results(root, stem.removesuffix('-reopen'), stem, accepted_id, expected, details.fields, tasks)
     return logs
 
 
@@ -837,24 +886,28 @@ def normal(root, bundle):
         raw = get('/api/v1/tasks/' + task_id + '/events')
         (root / (stem + '-events.sse')).write_bytes(raw)
         browser('read', case, suffix)
-        events = verify_task_readback(root, stem, task_id)
-        with sqlite3.connect(root / 'controller.db') as db:
+        with closing(sqlite3.connect((root / 'controller.db').as_uri() + '?mode=ro', uri=True)) as db:
             db.row_factory = sqlite3.Row
+            db.execute('BEGIN')
+            stored = db.execute('SELECT id, status, payload FROM tasks WHERE id=?', (task_id,)).fetchone()
+            sql_task = dict(stored) if stored is not None else None
             stored_logs = read_task_logs(db, task_id)
-            payload = json.loads(db.execute('SELECT payload FROM tasks WHERE id=?', (task_id,)).fetchone()[0])
-        dom = json.loads((root / (stem + '-tasks-dom.json')).read_text())
+        payload = json.loads(sql_task['payload']) if sql_task is not None else None
+        if sql_task is not None:
+            sql_task['payload'] = payload
         logs = [{field: log[field] for field in ('sequence', 'stream', 'source', 'message')} for log in stored_logs]
+        save(root, stem + '-sql-get.json', {'task': row, 'logs': logs, 'payload': payload, 'sql_task': sql_task})
+        outputs = {stream: ''.join(log['message'] for log in logs if log['stream'] == stream)
+                   for stream in ('stdout', 'stderr')}
+        for stream, actual in outputs.items():
+            (root / (stem + '-' + stream + '.txt')).write_text(actual)
+        expected = bundle['expected']['cases'][case]
+        events = verify_task_readback(root, stem, task_id, expected=expected)
+        dom = json.loads((root / (stem + '-tasks-dom.json')).read_bytes())
         normalize = lambda ls: [(str(l['sequence']), l['stream'], l['source'], l['message']) for l in ls]
         assert normalize(logs) == normalize(dom['logs']) == normalize(events)
-        assert dom['payload'] == payload == row['payload'] and len(payload) == 12
-        expected = bundle['expected']['cases'][case]
-        for name in ('outcome', 'exit_code', 'output_complete'):
-            assert payload[name] == expected[name], case + ' ' + name
-        for stream in ('stdout', 'stderr'):
-            actual = ''.join(l['message'] for l in logs if l['stream'] == stream)
-            (root / (stem + '-' + stream + '.txt')).write_text(actual)
+        for stream, actual in outputs.items():
             assert actual == expected[stream], case + ' ' + stream + ' bytes mismatch'
-        save(root, stem + '-sql-get.json', {'task': row, 'logs': logs, 'payload': payload})
         return row
     try:
         vm = VM(root, profile)

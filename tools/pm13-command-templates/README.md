@@ -108,6 +108,15 @@ SQL = GET = SSE = DOM is checked for every case, including reopen. The ID in
 the visible Task details and every task event must match the accepted ID.
 Both observations are required even when the Task has no logs. The check
 saves them alongside the original HTML and event stream.
+The accepted record must be queued. Its eight public fields and the same
+fields in SQLite, GET, the page, and the task events must match the sealed
+preview. The preview-only SSH username stays out of the Task payload. The
+readback checks stored and displayed Task status separately from the four
+result fields. A 401 with process exit 0 completes successfully, a refused
+connection fails with a nonzero exit, and interrupted tasks are failed with
+unknown outcome and no exit code. When an older seal omits the error code,
+the check takes it from the product classification for the named case.
+Raw readbacks and both output streams are saved before comparing the result.
 All schema/columns/rows/BLOBs are retained; seeded independent state and
 old terminal Tasks/logs compare completely. Original polling's new observation
 rows are separately retained, rather than represented as template effects.
