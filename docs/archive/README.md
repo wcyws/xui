@@ -17,7 +17,7 @@
 
 ## 用户原始表达
 
-- [2026-11-21 恢复后自动推进与测试资源授权](2026-11-21_USER_RESUME_AUTONOMY.md)记录暂停、限时停止、手动交接的当次效力，以及参考项目、虚拟机和本地容器的使用授权。
+- [2026-11-21 恢复后自动推进与测试资源授权](2026-11-21_USER_RESUME_AUTONOMY.md)记录暂停、限时停止、手动交接的当次效力，参考项目、虚拟机和本地容器的使用授权，以及当晚起十二小时无人值守的指令。
 
 - [2026-11-18 Role 模型统一到 6.2](2026-11-18_USER_ROLE_MODELS_6_2.md)：最终重定 PM、Reviewer、Worker、辅助角色默认 Sol/max，可选 Astra/medium、high；Supervisor 默认 Astra/medium，可选 high，均为 6.2。后续对话用新策略、当前对话不变；当前矩阵与生效边界取 [DELIVERY](../core/DELIVERY.md#role-模型与-session-生命周期)。
 
