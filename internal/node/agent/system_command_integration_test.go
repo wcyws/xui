@@ -3,13 +3,15 @@
 package agent
 
 import (
-	"github.com/wcyws/xui/internal/node/state/core"
 	"os"
 	"testing"
+
+	"github.com/wcyws/xui/internal/node/state/core"
+	"github.com/wcyws/xui/internal/node/state/counters"
 )
 
-// The normal material creates a genuinely independent Node database through
-// the existing migrations and identity repository, never from a saved DB.
+// The normal material seeds an independent Node database through the
+// same migrations and repositories that the Agent uses.
 func TestSystemCommandProductionSeed(t *testing.T) {
 	path := os.Getenv("COMMAND_TEMPLATES_NODE_DB")
 	if path == "" {
@@ -31,6 +33,11 @@ func TestSystemCommandProductionSeed(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := core.NewMetaRepository(db).SetMeta(core.NodeIDMetaKey, id); err != nil {
+		t.Fatal(err)
+	}
+	scope := counters.TrafficScope{Type: "node", ID: id}
+	delta := counters.TrafficDelta{Uplink: 120, Downlink: 80}
+	if _, err := counters.NewCounterRepo(db).AddDelta(scope, delta, delta.Uplink+delta.Downlink, delta.Uplink, delta.Downlink, "command-template-seed"); err != nil {
 		t.Fatal(err)
 	}
 }
