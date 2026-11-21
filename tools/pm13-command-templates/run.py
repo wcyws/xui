@@ -24,6 +24,7 @@ import urllib.request
 import zipfile
 from contextlib import closing
 from datetime import datetime
+from html.parser import HTMLParser
 
 REPO = Path(__file__).resolve().parents[2]
 REMOTE = '/opt/xui-pm13-2250-normal/w-normal-04-juniper'
@@ -704,6 +705,69 @@ def verify_interrupted_tasks(records, *, before=None):
             assert record['logs'] == before[case]['logs'], case + ' committed Task logs changed across reopen'
 
 
+class TaskDetailsIDs(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.ids = []
+        self.drawer = False
+        self.details = False
+        self.field = None
+        self.label = ''
+        self.text = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag == 'aside':
+            self.drawer = 'task-drawer' in (dict(attrs).get('class') or '').split()
+        elif tag == 'dl' and self.drawer:
+            self.details = 'task-details' in (dict(attrs).get('class') or '').split()
+            self.label = ''
+        elif self.details and tag in ('dt', 'dd'):
+            self.field = tag
+            self.text = []
+
+    def handle_endtag(self, tag):
+        if tag == 'aside':
+            self.drawer = False
+        elif tag == 'dl':
+            self.details = False
+        elif tag == self.field:
+            value = ''.join(self.text).strip()
+            if tag == 'dt':
+                self.label = value
+            else:
+                if self.label == 'id':
+                    self.ids.append(value)
+                self.label = ''
+            self.field = None
+
+    def handle_data(self, data):
+        if self.field is not None:
+            self.text.append(data)
+
+
+def verify_task_readback(root, stem, accepted_id):
+    details = TaskDetailsIDs()
+    details.feed((root / (stem + '-tasks-dom.html')).read_text(encoding='utf-8'))
+    details.close()
+    raw = (root / (stem + '-events.sse')).read_text(encoding='utf-8')
+    task_ids, logs = [], []
+    for block in raw.split('\n\n')[:-1]:
+        header, _, data = block.partition('\ndata: ')
+        event = header.split('\n')[-1]
+        if event == 'event: task':
+            record = json.loads(data)
+            task_ids.append(record.get('id') if isinstance(record, dict) else None)
+        elif event == 'event: log':
+            logs.append(json.loads(data))
+    save(root, stem + '-readback-ids.json',
+         {'accepted_id': accepted_id, 'detail_ids': details.ids, 'task_event_ids': task_ids})
+    assert isinstance(accepted_id, str) and accepted_id, 'accepted Task ID missing'
+    assert details.ids == [accepted_id], 'Task details must show exactly one matching ID'
+    assert task_ids and all(task_id == accepted_id for task_id in task_ids), 'Task event ID missing or differs from accepted ID'
+    assert all(log['task_id'] == accepted_id for log in logs), 'Task log event ID differs from accepted ID'
+    return logs
+
+
 def normal(root, bundle):
     import paramiko  # dependency is checked before any remote mutation
     del paramiko
@@ -768,17 +832,17 @@ def normal(root, bundle):
         raise RuntimeError('Task state not observed: ' + task_id)
     def evidence(case, suffix='', *, task_id=None):
         task_id = accepted_task_id(case) if task_id is None else task_id
+        stem = case + suffix
         row = wait_task(task_id)
         raw = get('/api/v1/tasks/' + task_id + '/events')
-        (root / (case + suffix + '-events.sse')).write_bytes(raw)
+        (root / (stem + '-events.sse')).write_bytes(raw)
         browser('read', case, suffix)
+        events = verify_task_readback(root, stem, task_id)
         with sqlite3.connect(root / 'controller.db') as db:
             db.row_factory = sqlite3.Row
             stored_logs = read_task_logs(db, task_id)
             payload = json.loads(db.execute('SELECT payload FROM tasks WHERE id=?', (task_id,)).fetchone()[0])
-        dom = json.loads((root / (case + suffix + '-tasks-dom.json')).read_text())
-        events = [json.loads(b.split('\ndata: ', 1)[1]) for b in raw.decode().split('\n\n') if 'event: log\n' in b]
-        assert dom['id'] == task_id and all(log['task_id'] == task_id for log in events), 'Task display ID differs from accepted ID'
+        dom = json.loads((root / (stem + '-tasks-dom.json')).read_text())
         logs = [{field: log[field] for field in ('sequence', 'stream', 'source', 'message')} for log in stored_logs]
         normalize = lambda ls: [(str(l['sequence']), l['stream'], l['source'], l['message']) for l in ls]
         assert normalize(logs) == normalize(dom['logs']) == normalize(events)
@@ -788,9 +852,9 @@ def normal(root, bundle):
             assert payload[name] == expected[name], case + ' ' + name
         for stream in ('stdout', 'stderr'):
             actual = ''.join(l['message'] for l in logs if l['stream'] == stream)
-            (root / (case + suffix + '-' + stream + '.txt')).write_text(actual)
+            (root / (stem + '-' + stream + '.txt')).write_text(actual)
             assert actual == expected[stream], case + ' ' + stream + ' bytes mismatch'
-        save(root, case + suffix + '-sql-get.json', {'task': row, 'logs': logs, 'payload': payload})
+        save(root, stem + '-sql-get.json', {'task': row, 'logs': logs, 'payload': payload})
         return row
     try:
         vm = VM(root, profile)

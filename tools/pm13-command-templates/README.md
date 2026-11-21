@@ -104,8 +104,11 @@ starts, one read transaction saves the two accepted task IDs, their stored
 states and every committed log row in sequence. The new Controller must retain
 the exact rows for both IDs, including an empty list when there were no logs.
 The separate HTTP and receiver observations record when they were read.
-SQL = GET = SSE = DOM is checked for every case, including
-reopen. All schema/columns/rows/BLOBs are retained; seeded independent state and
+SQL = GET = SSE = DOM is checked for every case, including reopen. The ID in
+the visible Task details and every task event must match the accepted ID.
+Both observations are required even when the Task has no logs. The check
+saves them alongside the original HTML and event stream.
+All schema/columns/rows/BLOBs are retained; seeded independent state and
 old terminal Tasks/logs compare completely. Original polling's new observation
 rows are separately retained, rather than represented as template effects.
 
