@@ -42,6 +42,66 @@ the compiled version in the six binaries and the embedded page assets. On
 reuse, the report carries the recorded browser launch version and verifies the
 executable against the pinned archive.
 
+## Normal entry for an assigned isolated Debian guest
+
+Use a clean committed checkout, your own existing preparation directory, an
+independently sealed case file, and a fresh run directory. The preparation may
+have used different case values; its source, owner, binary and browser receipts
+are checked in place. The guest run creates its own Controller database and key
+and builds only the guest-aware Controller seed from the reviewed test source.
+The fixed preparation binaries, embedded page and browser are reused.
+
+```sh
+python3 tools/pm13-command-templates/run.py \
+  --guest-profile "$PWD/.local/my-guest/assignment.json" \
+  --prepared "$PWD/.local/my-preparation/prepared" \
+  --case-file "$PWD/.local/my-guest/case-file.json" \
+  --run "$PWD/.local/my-guest/first-run"
+```
+
+The owner assigns one writer to a new guest and the writer records the actual
+assignment. Use the current session's `CODEX_THREAD_ID`. Keep the assignment,
+case file, preparation and key files in owner-private paths, and the new run
+directory under the checkout's `.local`. The assignment JSON contains:
+
+| Field | Required value |
+| --- | --- |
+| `assignment`, `writer_thread` | The current permission record's reference and the actual single writer's thread ID. The caller and resource owner enforce exclusive use of the guest. |
+| `latest_entry_utc`, `product_stop_utc` | This assignment's two UTC deadlines, as ISO 8601 strings with UTC offset. Leave time for the six cases before the product stop, and a separate margin after it for restoration. |
+| `case_sha256` | The SHA256 of the exact case file bytes, recorded after independently writing and sealing the input and expectations. |
+| `host`, `ssh_port`, `username` | `127.0.0.1`, the allocated guest's loopback SSH forwarding port, and `root`. |
+| `private_key_file`, `host_public_key_file` | Absolute paths to the writer's unencrypted guest login key and one independently verified OpenSSH Ed25519 host public key line for that guest. |
+| `machine_id`, `boot_id` | The guest's actual `/etc/machine-id` and `/proc/sys/kernel/random/boot_id` values. |
+| `remote_root`, `controller_port` | A fresh `/opt/xui-<name>` directory on the guest and a free port for the local loopback Controller. |
+| `original_installation` | SHA256 per path for `/usr/local/bin/xnode`, `/usr/local/bin/xnode-agent`, `/etc/xui/agent/config.json`, `/etc/xui/core/config.json`, `/etc/systemd/system/xnode-agent.service`, `/etc/systemd/system/xray.service`, and the running Xray executable beneath `/opt/xui/cores/xray/`. Obtain these from the assigned guest before the run. |
+
+Use the real `xnode bootstrap-managed` installation on a separately allocated
+Debian guest. SSH, Agent and Xray must be enabled and active, with the standard
+Agent unit and runtime directory. The guest needs Python 3, the Debian trust
+tools, OpenSSL, curl, systemd and the standard archive/mount tools. Set up and
+verify the guest SSH forward through the assigned resources before invocation.
+VM creation, outer host authentication, shutdown and withdrawal of the forward
+are handled by the guest owner. The run verifies the host key, machine, boot
+and installation before making changes.
+
+Keep the six case IDs and the independent `input` and `expected` format from
+`example-input.json`. Use a fresh journal service name and exact independently
+written expected lines. Use `https://127.0.0.1:<port>` on the guest for all five
+HTTPS cases, one free port for the receiver and a second free port for refusal.
+The held URL uses `/held`; choose the other paths and values independently.
+The case file's historical `input.original_installation` and `input.node_host`
+are irrelevant here: the live guest identity and installation come from the
+current assignment. The original nine-field browser preview still checks the
+actual selected Node host and compares against the sealed expectations.
+
+Once started, the run root and guest root preserve this attempt and its first
+failure. Keep both even when a case does not return. The shared normal cases
+and comparisons are described below. The guest mode uses the original standard
+unit and files for the two-step return, and stops the temporary receiver and
+journal service. It uses an independent entry record, `guest-started.json`.
+After the two return receipts, the resource owner verifies and hands back
+the guest and outer resources through the current assignment.
+
 ## Historical normal entry
 
 One normal entry, from the assigned tree and the original authorized window:

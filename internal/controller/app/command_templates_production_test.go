@@ -1,12 +1,24 @@
 package app
 
 import (
+	"bytes"
+	"encoding/json"
+	"net/http"
+	"net/http/httptest"
+	"os"
+	"path/filepath"
+	"strings"
+	"testing"
+	"time"
+
 	contracttask "github.com/wcyws/xui/internal/contracts/task"
 	trafficcontract "github.com/wcyws/xui/internal/contracts/traffic"
 	trafficpolicy "github.com/wcyws/xui/internal/contracts/trafficpolicy"
 	domainclients "github.com/wcyws/xui/internal/controller/clients"
-	"github.com/wcyws/xui/internal/xraymodel/compiler"
+	"github.com/wcyws/xui/internal/controller/credentials"
 	domaindrafts "github.com/wcyws/xui/internal/controller/drafts"
+	"github.com/wcyws/xui/internal/controller/httpapi"
+	"github.com/wcyws/xui/internal/controller/nodes"
 	storeclients "github.com/wcyws/xui/internal/controller/store/clients"
 	storecore "github.com/wcyws/xui/internal/controller/store/core"
 	storedrafts "github.com/wcyws/xui/internal/controller/store/drafts"
@@ -14,19 +26,8 @@ import (
 	storetraffic "github.com/wcyws/xui/internal/controller/store/traffic"
 	"github.com/wcyws/xui/internal/controller/tasks"
 	domaintraffic "github.com/wcyws/xui/internal/controller/traffic"
-	"os"
-	"path/filepath"
-	"time"
-
-	"encoding/json"
-	"github.com/wcyws/xui/internal/controller/credentials"
-	"github.com/wcyws/xui/internal/controller/nodes"
-	"net/http"
-	"net/http/httptest"
-	"strings"
-	"testing"
-
-	"github.com/wcyws/xui/internal/controller/httpapi"
+	"github.com/wcyws/xui/internal/xraymodel/compiler"
+	"golang.org/x/crypto/ssh"
 )
 
 func TestCommandTemplateProductionComposition(t *testing.T) {
@@ -106,12 +107,38 @@ func TestCommandTemplateProductionSeed(t *testing.T) {
 		t.Fatal("external input invalid")
 	}
 	var profile struct {
-		Host     string `json:"host"`
-		Username string `json:"username"`
-		Password string `json:"password"`
-		Port     int    `json:"ssh_port"`
+		Mode       string `json:"mode"`
+		Host       string `json:"host"`
+		Username   string `json:"username"`
+		Password   string `json:"password"`
+		PrivateKey string `json:"private_key"`
+		HostKey    string `json:"host_key"`
+		Port       int    `json:"ssh_port"`
 	}
-	if json.NewDecoder(os.Stdin).Decode(&profile) != nil || profile.Host != "10.1.2.6" || profile.Username == "" || profile.Password == "" || profile.Port == 0 {
+	if json.NewDecoder(os.Stdin).Decode(&profile) != nil {
+		t.Fatal("restricted resource input unavailable")
+	}
+	kind, secret := credentials.CredentialKindPassword, []byte(profile.Password)
+	var pin ssh.PublicKey
+	switch profile.Mode {
+	case "":
+		if profile.Host != "10.1.2.6" || profile.Username == "" || profile.Password == "" || profile.Port == 0 {
+			t.Fatal("restricted resource input unavailable")
+		}
+	case "guest":
+		if profile.Host != "127.0.0.1" || profile.Username != "root" || profile.Port < 1024 || profile.Port > 65535 || profile.Password != "" {
+			t.Fatal("isolated guest connection input invalid")
+		}
+		kind, secret = credentials.CredentialKindPrivateKey, []byte(profile.PrivateKey)
+		if _, err := ssh.ParsePrivateKey(secret); err != nil {
+			t.Fatal("isolated guest private key unavailable")
+		}
+		var err error
+		pin, _, _, _, err = ssh.ParseAuthorizedKey([]byte(profile.HostKey))
+		if err != nil || pin.Type() != ssh.KeyAlgoED25519 {
+			t.Fatal("isolated guest host key pin invalid")
+		}
+	default:
 		t.Fatal("restricted resource input unavailable")
 	}
 	cfg := ControllerConfig{DatabasePath: filepath.Join(root, "controller.db"), DatabaseBusyTimeout: 5 * time.Second, SecretKeyFile: filepath.Join(root, "secret-key")}
@@ -132,7 +159,7 @@ func TestCommandTemplateProductionSeed(t *testing.T) {
 		t.Fatal(err)
 	}
 	defer c.ReleaseUnstartedResources()
-	credential, err := c.Services.CredentialCreator.CreateCredential(t.Context(), credentials.CreateCredentialInput{Name: input.NodeID + "-SSH", Type: credentials.CredentialKindPassword, Username: profile.Username, Secret: []byte(profile.Password)})
+	credential, err := c.Services.CredentialCreator.CreateCredential(t.Context(), credentials.CreateCredentialInput{Name: input.NodeID + "-SSH", Type: kind, Username: profile.Username, Secret: secret})
 	if err != nil {
 		t.Fatal("resource credential preparation failed")
 	}
@@ -143,6 +170,9 @@ func TestCommandTemplateProductionSeed(t *testing.T) {
 	key, err := c.connectionManager.ObserveHostKey(t.Context(), node.ID)
 	if err != nil {
 		t.Fatal("production trust observation failed")
+	}
+	if pin != nil && (key.Algorithm != pin.Type() || !bytes.Equal(key.MarshaledPublicKey, pin.Marshal())) {
+		t.Fatal("isolated guest host key differs from the supplied pin")
 	}
 	if _, err := c.nodeRepository.SaveHostKey(t.Context(), key); err != nil {
 		t.Fatal(err)

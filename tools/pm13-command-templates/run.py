@@ -13,6 +13,7 @@ import json
 import mmap
 import os
 from pathlib import Path
+import re
 import shlex
 import shutil
 import signal
@@ -20,10 +21,11 @@ import socket
 import sqlite3
 import subprocess
 import time
+import urllib.parse
 import urllib.request
 import zipfile
 from contextlib import closing
-from datetime import datetime
+from datetime import datetime, timedelta
 from html.parser import HTMLParser
 
 REPO = Path(__file__).resolve().parents[2]
@@ -50,6 +52,13 @@ PROGRAMS = {
     'https-fixture': './' + MATERIALS,
 }
 SEEDS = {'controller-seed.test': './internal/controller/app', 'node-seed.test': './internal/node/agent'}
+CONTROLLER_SEED_SOURCE = 'internal/controller/app/command_templates_production_test.go'
+GUEST_SEED_BLOB = '00f9392bcb3c2ea6ad3dd23be859ba2d9530bcd2'
+GUEST_STANDARD_PATHS = {
+    '/usr/local/bin/xnode', '/usr/local/bin/xnode-agent',
+    '/etc/xui/agent/config.json', '/etc/xui/core/config.json',
+    '/etc/systemd/system/xnode-agent.service', '/etc/systemd/system/xray.service',
+}
 PREPARATION_FILES = ('source.json', 'seal.json', 'secret-key', 'controller.json', 'chromium-launch.log')
 CHROMIUM_ARCHIVE_SHA256 = '5ad70cf662e7090354edbe84e1a01ac531fd217f37f5001f0d2efbe0d152b396'
 GO = '/usr/local/go/bin/go'
@@ -307,17 +316,30 @@ def verify_local_artifacts(root, build):
                     'executable_sha256': browser_sha256}
 
 
+def verify_build_inputs():
+    assert not subprocess.check_output(GIT + ['status', '--porcelain'], cwd=REPO), 'commit the entry materials before use'
+    entry = subprocess.check_output(GIT + ['rev-parse', 'HEAD'], cwd=REPO, text=True).strip()
+    current, pinned = (subprocess.check_output(GIT + ['ls-tree', '-z', rev, '--', *BUILD_INPUTS], cwd=REPO)
+                       for rev in (entry, PREPARE_SOURCE))
+    seed_blob = subprocess.check_output(GIT + ['rev-parse', f'{entry}:{CONTROLLER_SEED_SOURCE}'],
+                                        cwd=REPO, text=True).strip()
+    if current != pinned:
+        # Only the reviewed guest test source can differ from the fixed build tree.
+        # All six preparation binaries still come from PREPARE_SOURCE.
+        assert seed_blob == GUEST_SEED_BLOB, 'current Controller seed differs from the reviewed guest source'
+        same = subprocess.run(GIT + ['diff', '--quiet', '--no-ext-diff', PREPARE_SOURCE, entry, '--',
+                                     *BUILD_INPUTS, ':(exclude)' + CONTROLLER_SEED_SOURCE], cwd=REPO)
+        assert same.returncode == 0, 'current build inputs differ from the pinned source'
+    return entry, pinned, seed_blob
+
+
 def prepare_only(root, case_file):
     actual = os.environ.get('CODEX_THREAD_ID')
     assert actual, 'local preparation requires the current task identity'
     assert case_file.parent == root.parent, 'offline input and build must share the private directory'
     parent = root.parent.stat()
     assert parent.st_uid == os.geteuid() and parent.st_mode & 0o077 == 0, 'offline preparation requires an owned private directory'
-    assert not subprocess.check_output(GIT + ['status', '--porcelain'], cwd=REPO), 'commit preparation materials before use'
-    entry = subprocess.check_output(GIT + ['rev-parse', 'HEAD'], cwd=REPO, text=True).strip()
-    current, pinned = (subprocess.check_output(GIT + ['ls-tree', '-z', rev, '--', *BUILD_INPUTS], cwd=REPO)
-                       for rev in (entry, PREPARE_SOURCE))
-    assert current and current == pinned, 'current build inputs differ from the pinned source'
+    entry, pinned, _ = verify_build_inputs()
     bundle = json.loads(case_file.read_bytes())
     assert set(bundle) == {'input', 'expected'}
     reused = root.exists()
@@ -331,7 +353,7 @@ def prepare_only(root, case_file):
     entry_blob, materials_tree = subprocess.check_output(
         GIT + ['rev-parse', f'{entry}:{MATERIALS}/run.py', f'{entry}:{MATERIALS}'], cwd=REPO, text=True).splitlines()
     print(json.dumps({'entry_commit': entry, 'entry_blob': entry_blob, 'materials_tree': materials_tree,
-                      'build_inputs_sha256': digest(current), 'build_source': PREPARE_SOURCE,
+                      'build_inputs_sha256': digest(pinned), 'build_source': PREPARE_SOURCE,
                       'task_contract': PREPARE_CONTRACT, 'reused': reused, 'binaries': build['binaries'],
                       'embedded_spa': assets, 'browser': browser}, indent=2))
 
@@ -347,6 +369,8 @@ CANON=['/usr/local/bin/xnode','/usr/local/bin/xnode-agent','/etc/xui','/var/lib/
 MOVED=['/usr/local/bin/xnode','/usr/local/bin/xnode-agent','/etc/xui','/var/lib/xui']
 UNIT='xui-pm13-2250-w-journal.service'
 CA=Path('/usr/local/share/ca-certificates/xui-pm13-2250-w.crt')
+FIXTURE_PORTS=(32550,32551)
+ISOLATED_GUEST=False
 def run(*args):return subprocess.check_output(args,stderr=subprocess.STDOUT).decode()
 def boot():return Path('/proc/sys/kernel/random/boot_id').read_text().strip()
 def services():
@@ -391,9 +415,17 @@ def guard():
 
 
 class VM:
+    remote_root = REMOTE
+    remote_program = REMOTE_COMMON
+    machine_id = 'be4e98330343492b8d0a653f87155e4c'
+    boot_id = None
+    journal_unit = UNIT
+    fixture_port = 32551
+
     def __init__(self, root, profile):
         import paramiko
         self.root = root
+        self.profile = profile
         self.client = paramiko.SSHClient()
         known = subprocess.check_output(['sudo', '-n', 'cat', profile['known_hosts']], text=True)
         for line in known.splitlines():
@@ -415,7 +447,21 @@ class VM:
         return stdout
 
     def py(self, code):
-        return self.remote(['python3', '-'], (REMOTE_COMMON + '\n' + code).encode())
+        return self.remote(['python3', '-'], (self.remote_program + '\n' + code).encode())
+
+    def seed_input(self):
+        profile = self.profile
+        data = json.dumps({'host': profile['host_current'], 'username': profile['user'],
+                           'password': profile['password'], 'ssh_port': 22}).encode()
+        profile.clear()
+        return data
+
+    def reconnect(self):
+        profile = json.loads(subprocess.check_output(['sudo', '-n', 'cat', RESOURCE]))
+        try:
+            return VM(self.root, profile), profile['user'], profile['host_current']
+        finally:
+            profile.clear()
 
     def preflight(self, installation):
         data = json.loads(self.py(r'''
@@ -424,21 +470,28 @@ assert not Path('/etc/systemd/system/'+UNIT).exists() and not Path('/etc/systemd
 assert not CA.exists() and not CA.is_symlink(),'CA already exists'
 assert Path('/run/xui').is_dir() and not Path('/run/xui').is_symlink(),'runtime directory identity conflict'
 assert not any(line.split()[4]=='/run/xui' for line in Path('/proc/self/mountinfo').read_text().splitlines()),'runtime directory already mounted'
-for port in (32550,32551):
+for port in FIXTURE_PORTS:
  s=socket.socket();s.bind(('0.0.0.0',port));s.close()
 state=services()
 for unit in state:
  assert state[unit]['ActiveState']=='active' and state[unit]['UnitFileState']=='enabled',unit+' original service state conflict'
 assert os.readlink('/proc/'+state['xnode-agent.service']['MainPID']+'/exe')=='/usr/local/bin/xnode-agent'
 assert os.readlink('/proc/'+state['xray.service']['MainPID']+'/exe').startswith('/opt/xui/cores/xray/')
+if ISOLATED_GUEST:
+ assert Path('/opt').is_dir() and not Path('/opt').is_symlink(),'guest run parent conflict'
+ assert run('systemctl','show',UNIT,'--property=LoadState','--value').strip()=='not-found','journal fixture already known to systemd'
+ unit=Path('/etc/systemd/system/xnode-agent.service')
+ assert not unit.is_symlink() and unit.read_text().splitlines().count('Wants=xray.service')==1,'standard guest Agent unit differs'
 print(json.dumps({'executables':{unit:os.readlink('/proc/'+state[unit]['MainPID']+'/exe') for unit in ('xnode-agent.service','xray.service')},'machine_id':Path('/etc/machine-id').read_text().strip(),'boot_id':boot(),'units':state,'identity':identity(),'canonical':inventory(CANON)}))
 '''))
         save(self.root, 'vm-fresh-before.json', data)
-        assert data['machine_id'] == 'be4e98330343492b8d0a653f87155e4c'
+        assert data['machine_id'] == self.machine_id
+        if self.boot_id is not None:
+            assert data['boot_id'] == self.boot_id, 'assigned guest boot differs'
+            assert installation.keys() == GUEST_STANDARD_PATHS | {data['executables']['xray.service']}, 'incomplete guest installation guard'
         for name, expected in installation.items():
             assert next(rows['.' if name == top else name[len(top)+1:]]['sha256'] for top, rows in data['canonical'].items() if name == top or name.startswith(top + '/')) == expected, 'current installation identity conflict: ' + name
-        self.remote(['python3', '-c', 'from pathlib import Path;import sys;p=Path(sys.argv[1]);p.parent.mkdir(exist_ok=True);p.mkdir(mode=0o700)', REMOTE])
-        self.remote(['python3', '-c', 'import sys;open(sys.argv[1],"wb").write(sys.stdin.buffer.read())', REMOTE + '/before.json'], json.dumps(data).encode())
+        self.py('ROOT.parent.mkdir(exist_ok=True);ROOT.mkdir(mode=0o700);write("before.json", ' + repr(data) + ')')
         return data
 
     def protect(self):
@@ -486,10 +539,10 @@ print(json.dumps(point))
 
     def install(self, bundle):
         sftp = self.client.open_sftp()
-        for name in ('xnode', 'xnode-agent', 'https-fixture', 'node-seed.test'):
-            sftp.put(str(self.root / name), REMOTE + '/' + name)
-            sftp.chmod(REMOTE + '/' + name, 0o755)
-        sftp.close()
+        with closing(sftp):
+            for name in ('xnode', 'xnode-agent', 'https-fixture', 'node-seed.test'):
+                sftp.put(str(self.root / name), self.remote_root + '/' + name)
+                sftp.chmod(self.remote_root + '/' + name, 0o755)
         inp = bundle['input']
         code = r'''
 guard()
@@ -502,12 +555,20 @@ env=dict(os.environ,COMMAND_TEMPLATES_NODE_DB=str(TEST_NODE_DB),COMMAND_TEMPLATE
 with (ROOT/'node-seed.log').open('wb') as log:subprocess.run([str(ROOT/'node-seed.test'),'-test.run','^TestSystemCommandProductionSeed$','-test.v'],env=env,stdout=log,stderr=subprocess.STDOUT,check=True)
 seeded=TEST_NODE_DB.stat()
 write('test-node-db.json',[seeded.st_dev,seeded.st_ino])
-subprocess.run(['openssl','req','-x509','-newkey','rsa:2048','-nodes','-days','2','-keyout',str(ROOT/'tls.key'),'-out',str(ROOT/'tls.crt'),'-subj','/CN=Juniper-2250-W','-addext','subjectAltName=IP:127.0.0.1'],check=True,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+subject='/CN=localhost' if ISOLATED_GUEST else '/CN=Juniper-2250-W'
+subprocess.run(['openssl','req','-x509','-newkey','rsa:2048','-nodes','-days','2','-keyout',str(ROOT/'tls.key'),'-out',str(ROOT/'tls.crt'),'-subj',subject,'-addext','subjectAltName=IP:127.0.0.1'],check=True,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
 write('trust-before.json',inventory(['/etc/ssl/certs','/usr/local/share/ca-certificates']))
 shutil.copy2(ROOT/'tls.crt',CA)
 with (ROOT/'trust-install.log').open('wb') as log:subprocess.run(['update-ca-certificates'],check=True,stdout=log,stderr=subprocess.STDOUT)
-(ROOT/'journal.sh').write_text('#!/bin/sh\nsleep 1\nprintf %s '+shlex_quote(JOURNAL_B64)+' | base64 -d\ntouch '+str(ROOT/'journal.ready')+'\nexec sleep 300\n')
-Path('/etc/systemd/system/'+UNIT).write_text('[Unit]\nDescription=Juniper command template journal fixture\n[Service]\nType=simple\nExecStart=/bin/sh '+str(ROOT/'journal.sh')+'\n')
+hold='infinity' if ISOLATED_GUEST else '300'
+(ROOT/'journal.sh').write_text('#!/bin/sh\nsleep 1\nprintf %s '+shlex_quote(JOURNAL_B64)+' | base64 -d\ntouch '+str(ROOT/'journal.ready')+'\nexec sleep '+hold+'\n')
+description='Command template journal fixture' if ISOLATED_GUEST else 'Juniper command template journal fixture'
+Path('/etc/systemd/system/'+UNIT).write_text('[Unit]\nDescription='+description+'\n[Service]\nType=simple\nExecStart=/bin/sh '+str(ROOT/'journal.sh')+'\n')
+if ISOLATED_GUEST:
+ unit=Path('/etc/systemd/system/xnode-agent.service')
+ original=ROOT/'originals'/str(unit).lstrip('/')
+ unit.write_text(original.read_text().replace('Wants=xray.service\n',''))
+ unit.chmod(0o644)
 subprocess.run(['systemctl','daemon-reload'],check=True)
 subprocess.run(['systemctl','start',UNIT],check=True)
 subprocess.run(['systemctl','start','xnode-agent.service'],check=True)
@@ -517,7 +578,10 @@ assert identity()==NODE_ID
 '''
         code = 'import shlex\nshlex_quote=shlex.quote\nNODE_ID=' + repr(inp['node_id']) + '\nJOURNAL_B64=' + repr(base64.b64encode(inp['journal_stdout'].encode()).decode()) + '\n' + code
         self.py(code)
-        command = REMOTE + '/https-fixture --listen 127.0.0.1:32551 --cert ' + REMOTE + '/tls.crt --key ' + REMOTE + '/tls.key --pid ' + REMOTE + '/fixture.pid >' + REMOTE + '/fixture.log 2>' + REMOTE + '/fixture.stderr'
+        remote = self.remote_root
+        command = (f'{remote}/https-fixture --listen 127.0.0.1:{self.fixture_port}'
+                   f' --cert {remote}/tls.crt --key {remote}/tls.key --pid {remote}/fixture.pid'
+                   f' >{remote}/fixture.log 2>{remote}/fixture.stderr')
         stdin, self.fixture_out, self.fixture_error = self.client.exec_command(command)
         stdin.write(json.dumps(inp['fixture'])); stdin.flush(); stdin.channel.shutdown_write()
         for _ in range(50):
@@ -542,7 +606,7 @@ print(json.dumps(read_test_node_state(TEST_NODE_DB,int(agent['MainPID']),seeded)
 '''))
 
     def fixture_log(self):
-        return self.remote(['cat', REMOTE + '/fixture.log']).decode()
+        return self.remote(['cat', self.remote_root + '/fixture.log']).decode()
 
     def command_processes(self):
         return json.loads(self.py(r'''
@@ -594,7 +658,8 @@ for name in ['/etc/systemd/system/'+UNIT,str(CA)]:
  p=Path(name)
  if p.exists():p.rename(ROOT/'new-objects'/p.name)
 if (ROOT/'trust-before.json').exists():
- with (ROOT/'trust-restore.log').open('wb') as log:subprocess.run(['update-ca-certificates'],check=True,stdout=log,stderr=subprocess.STDOUT)
+ args=['update-ca-certificates','--fresh'] if ISOLATED_GUEST else ['update-ca-certificates']
+ with (ROOT/'trust-restore.log').open('wb') as log:subprocess.run(args,check=True,stdout=log,stderr=subprocess.STDOUT)
  # Official trust rebuilding may update directory metadata, but old member
  # contents, modes and symlink targets must return; retain complete inventories.
  before=json.loads((ROOT/'trust-before.json').read_text());after=inventory(['/etc/ssl/certs','/usr/local/share/ca-certificates'])
@@ -661,13 +726,58 @@ print(json.dumps({'stationary':receipt,'active':active}))
 ''')
         save(self.root, 'return-receipts.json', json.loads(data))
         # A new authenticated connection independently verifies SSH restoration.
-        fresh_profile = json.loads(subprocess.check_output(['sudo', '-n', 'cat', RESOURCE]))
-        fresh = VM(self.root, fresh_profile)
+        fresh, username, host = self.reconnect()
         try:
             fresh.remote(['true'])
-            save(self.root, 'ssh-active-return.json', {'new_tcp_authenticated_connection': True, 'strict_existing_known_hosts': True, 'username': fresh_profile['user'], 'host': fresh_profile['host_current']})
+            save(self.root, 'ssh-active-return.json', {'new_tcp_authenticated_connection': True, 'strict_existing_known_hosts': True, 'username': username, 'host': host})
         finally:
-            fresh.client.close(); fresh_profile.clear()
+            fresh.client.close()
+
+
+class GuestVM(VM):
+    def __init__(self, root, profile, journal_unit, ports):
+        import paramiko
+        self.root, self.profile = root, profile
+        self.journal_unit = journal_unit
+        self.refused_port, self.fixture_port = ports
+        self.remote_root = profile['remote_root']
+        self.machine_id, self.boot_id = profile['machine_id'], profile['boot_id']
+        remote_settings = (
+            f'\nROOT=Path({self.remote_root!r})\nUNIT={journal_unit!r}\n'
+            f'CA=Path("/usr/local/share/ca-certificates")/(ROOT.name+".crt")\n'
+            f'FIXTURE_PORTS={ports!r}\nISOLATED_GUEST=True\n'
+            'MOVED.append("/etc/systemd/system/xnode-agent.service")\n'
+            f'assert os.geteuid()==0 and Path("/etc/machine-id").read_text().strip()=={self.machine_id!r}'
+            f' and boot()=={self.boot_id!r}, "assigned guest identity or boot differs"\n'
+        )
+        self.remote_program = REMOTE_COMMON + remote_settings
+        host_key = profile['host_public_key']
+        key = paramiko.Ed25519Key(data=base64.b64decode(host_key.split()[1], validate=True))
+        self.client = paramiko.SSHClient()
+        self.client.get_host_keys().add(f"[{profile['host']}]:{profile['ssh_port']}", key.get_name(), key)
+        self.client.set_missing_host_key_policy(paramiko.RejectPolicy())
+        try:
+            self.client.connect(profile['host'], port=profile['ssh_port'], username=profile['username'],
+                                key_filename=profile['private_key_file'], timeout=8, banner_timeout=8, auth_timeout=8,
+                                allow_agent=False, look_for_keys=False)
+            self.py('pass')
+        except BaseException:
+            self.client.close()
+            raise
+
+    def py(self, code):
+        return self.remote(['python3', '-I', '-'], (self.remote_program + '\n' + code).encode())
+
+    def seed_input(self):
+        profile = self.profile
+        return json.dumps({'mode': 'guest', 'host': profile['host'], 'ssh_port': profile['ssh_port'],
+                           'username': profile['username'], 'host_key': profile['host_public_key'],
+                           'private_key': Path(profile['private_key_file']).read_text()}).encode()
+
+    def reconnect(self):
+        profile = self.profile
+        return (GuestVM(self.root, profile, self.journal_unit, (self.refused_port, self.fixture_port)),
+                profile['username'], profile['host'])
 
 
 def snapshot(root):
@@ -832,12 +942,17 @@ def normal(root, bundle):
     save(root, 'normal-started.json', {'time': time.time(), 'actual': ACTUAL, 'normal_count': 1})
     profile = json.loads(subprocess.check_output(['sudo', '-n', 'cat', RESOURCE]))
     assert profile['host_current'] == '10.1.2.6' and profile['user'] == bundle['expected']['ssh_username']
-    node_host = profile['host_current']
+    run_cases(root, bundle, build, lambda: VM(root, profile), bundle['input']['original_installation'],
+              profile['host_current'], 33551, PRODUCT_STOP)
+
+
+def run_cases(root, bundle, build, connect, installation, node_host, controller_port, product_stop,
+              *, seed='controller-seed.test'):
     env = dict(os.environ, COMMAND_TEMPLATES_PRODUCTION_ROOT=str(root), COMMAND_TEMPLATES_PLAYWRIGHT=build['playwright'], COMMAND_TEMPLATES_CHROMIUM=build['chromium'])
     vm, process, log, protected = None, None, None, False
-    base = 'http://127.0.0.1:33551'
+    base = f'http://127.0.0.1:{controller_port}'
     def product_budget(reserve=0):
-        if time.time()+reserve>=PRODUCT_STOP:
+        if time.time()+reserve>=product_stop:
             raise RuntimeError('product time budget reached; preserve partial result and begin safe return')
     def get(path):
         product_budget(40)
@@ -865,7 +980,7 @@ def normal(root, bundle):
         process = None
     def browser(action, case, suffix=''):
         product_budget(65)
-        command(root, case + suffix + '-' + action + '-browser.log', ['node', str(REPO / 'tools/pm13-command-templates/browser.mjs'), str(root), base, action, case, suffix], dict(env, COMMAND_TEMPLATES_NODE_HOST=node_host), timeout=60)
+        command(root, case + suffix + '-' + action + '-browser.log', ['node', str(REPO / 'tools/pm13-command-templates/browser.mjs'), str(root), base, action, case, suffix], dict(env, COMMAND_TEMPLATES_NODE_HOST=node_host), timeout=60, preparation_stop=product_stop)
     def accepted_task_id(case):
         return json.loads((root / (case + '-accepted.json')).read_text())['data']['id']
     def task(task_id):
@@ -910,8 +1025,8 @@ def normal(root, bundle):
             assert actual == expected[stream], case + ' ' + stream + ' bytes mismatch'
         return row
     try:
-        vm = VM(root, profile)
-        before_vm = vm.preflight(bundle['input']['original_installation'])
+        vm = connect()
+        vm.preflight(installation)
         protected = True
         stationary = vm.protect()
         save(root, 'vm-stationary.json', stationary)
@@ -921,10 +1036,8 @@ def normal(root, bundle):
         node_before = vm.test_node_state()
         save(root, 'node-state-before.json', node_before)
         verify_test_node_state(node_before, bundle['input']['node_id'])
-        safe_profile = {'host': profile['host_current'], 'username': profile['user'], 'password': profile['password'], 'ssh_port': 22}
         product_budget(65)
-        command(root, 'seed.log', [str(root / 'controller-seed.test'), '-test.run', '^TestCommandTemplateProductionSeed$', '-test.v'], env, stdin=json.dumps(safe_profile).encode(), timeout=60)
-        profile.clear(); safe_profile.clear()
+        command(root, 'seed.log', [str(root / seed), '-test.run', '^TestCommandTemplateProductionSeed$', '-test.v'], env, stdin=vm.seed_input(), timeout=60, preparation_stop=product_stop)
         before = snapshot(root); save(root, 'independent-before.json', before)
         # All declared independent rows must actually exist, including BLOBs.
         for table in bundle['expected']['nonempty_tables']:
@@ -937,7 +1050,7 @@ def normal(root, bundle):
                 browser(action, 'https-success')
                 assert db.execute('SELECT count(*) FROM tasks').fetchone()[0] == task_count, action + ' created a Task'
         rejected = []
-        for template, params in [('journal-unit', {'unit': UNIT, 'lines': '01'}), ('https-basic-status', {'url': 'https://127.0.0.1:32551/ok', 'username': 'missing-secret'})]:
+        for template, params in [('journal-unit', {'unit': vm.journal_unit, 'lines': '01'}), ('https-basic-status', {'url': f'https://127.0.0.1:{vm.fixture_port}/ok', 'username': 'missing-secret'})]:
             request = urllib.request.Request(base + '/api/v1/nodes/' + bundle['input']['node_id'] + '/command-templates/' + template + '/run', data=json.dumps({'template_version': '1', 'params': params}).encode(), headers={'Content-Type': 'application/json'})
             try:
                 urllib.request.urlopen(request, timeout=10)
@@ -1056,18 +1169,156 @@ def normal(root, bundle):
                 vm.client.close()
 
 
+def owned_private(path):
+    info = path.stat()
+    assert info.st_uid == os.geteuid() and info.st_mode & 0o077 == 0, 'guest inputs and roots must be owned and private'
+    return path
+
+
+def guest_cases(bundle, username):
+    assert set(bundle) == {'input', 'expected'}, 'sealed input and independent expected are required'
+    inp, expected = bundle['input'], bundle['expected']
+    cases = {case['id']: case for case in inp['cases']}
+    assert len(inp['cases']) == len(cases) == len(TASK_RESULT_CLASSES)
+    assert cases.keys() == expected['cases'].keys() == TASK_RESULT_CLASSES.keys(), 'six named cases required'
+    assert expected['ssh_username'] == username
+    assert all(inp[name] for name in ('node_id', 'node_alias', 'preserved_node_id', 'client_id', 'journal_stdout'))
+    assert inp['node_id'] != inp['preserved_node_id'] and expected['nonempty_tables']
+    journal = cases['journal']['params']['unit']
+    assert cases['journal']['template_id'] == 'journal-unit'
+    assert re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_.-]{0,118}\.service', journal), 'guest journal fixture must be a new simple service'
+    ports = {}
+    for name, case in cases.items():
+        if name == 'journal':
+            continue
+        url = urllib.parse.urlsplit(case['params']['url'])
+        assert case['template_id'] == 'https-basic-status'
+        assert (url.scheme, url.hostname) == ('https', '127.0.0.1'), 'guest fixture URL is not loopback: ' + name
+        assert url.username is None and not url.fragment
+        assert url.port is not None and 1024 <= url.port <= 65535
+        path = urllib.parse.unquote(url.path)
+        assert path.startswith('/') and (path == '/held') == (name == 'held'), 'guest fixture path differs: ' + name
+        ports[name] = url.port
+    listener, refused = ports['https-success'], ports['https-refused']
+    assert refused != listener and all(port == listener for name, port in ports.items() if name != 'https-refused')
+    fixture = inp['fixture']
+    assert type(fixture['held_seconds']) is int and 1 <= fixture['held_seconds'] <= 25
+    assert fixture['username'] and fixture['password']
+    return journal, (refused, listener)
+
+
+def guest_window(value):
+    parsed = datetime.fromisoformat(value)
+    assert parsed.utcoffset() == timedelta(0), 'assignment times must have an explicit UTC offset'
+    return parsed.timestamp()
+
+
+def guest_normal(root, case_file, prepared, profile_path):
+    import paramiko  # check the dependency before claiming a run
+    del paramiko
+    os.umask(0o077)
+    assert case_file.is_file() and prepared.is_dir() and profile_path.is_file()
+    for path in (root.parent, case_file, prepared, profile_path):
+        owned_private(path)
+    assert not root.exists() and not root.is_symlink(), 'fresh guest run root required; never replay'
+    profile = json.loads(profile_path.read_bytes())
+    actual = os.environ.get('CODEX_THREAD_ID')
+    assert actual and profile['writer_thread'] == actual and profile['assignment'].strip(), 'current guest writer assignment required'
+    assert profile['host'] == '127.0.0.1' and profile['username'] == 'root', 'isolated guest requires its own loopback SSH endpoint'
+    for name in ('controller_port', 'ssh_port'):
+        assert type(profile[name]) is int and 1024 <= profile[name] <= 65535, 'invalid guest port: ' + name
+    assert profile['controller_port'] != profile['ssh_port']
+    assert re.fullmatch(r'[0-9a-f]{32}', profile['machine_id']) and profile['machine_id'] != VM.machine_id, 'assigned guest machine must differ from VM23'
+    assert re.fullmatch(r'[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}', profile['boot_id'])
+    assert re.fullmatch(r'/opt/xui-[a-z0-9][a-z0-9-]{0,63}', profile['remote_root']), 'isolated guest requires a fresh /opt/xui-* directory'
+    for name in ('private_key_file', 'host_public_key_file'):
+        path = Path(profile[name])
+        assert path.is_absolute() and path.is_file(), 'missing absolute guest key file: ' + name
+        owned_private(path)
+    profile['host_public_key'] = Path(profile['host_public_key_file']).read_text()
+    keys = profile['host_public_key'].split()
+    assert len(profile['host_public_key'].splitlines()) == 1 and len(keys) >= 2 and keys[0] == 'ssh-ed25519', 'expected one approved Ed25519 host public key'
+    installation = profile['original_installation']
+    assert len(installation) == len(GUEST_STANDARD_PATHS) + 1 and GUEST_STANDARD_PATHS <= installation.keys()
+    assert all(re.fullmatch(r'[0-9a-f]{64}', value) for value in installation.values())
+    latest_entry = guest_window(profile['latest_entry_utc'])
+    product_stop = guest_window(profile['product_stop_utc'])
+    assert time.time() < latest_entry <= product_stop - 65, 'guest writer window closed or lacks product time'
+    raw = case_file.read_bytes()
+    assert digest(raw) == profile['case_sha256'], 'sealed guest cases differ from the assigned digest'
+    bundle = json.loads(raw)
+    journal, ports = guest_cases(bundle, profile['username'])
+    with socket.socket() as listener:
+        listener.bind(('127.0.0.1', profile['controller_port']))
+    entry, pinned, seed_blob = verify_build_inputs()
+    assert seed_blob == GUEST_SEED_BLOB, 'the reviewed guest seed is required'
+    assert not any((prepared / name).exists() for name in ('normal-started.json', 'guest-started.json')), 'preparation was already a run root'
+    prepared_bundle = json.loads((prepared / 'sealed.json').read_bytes())
+    build = verify_prepared(prepared, prepared_bundle, local_actual=actual)
+    assets, browser = verify_local_artifacts(prepared, build)
+    assert time.time() < latest_entry, 'guest entry deadline passed before creating the run'
+    root.mkdir(mode=0o700)
+    (root / 'sealed.json').write_bytes(raw)
+    save(root, 'input.json', bundle['input'])
+    save(root, 'seal.json', {'sha256': digest(raw), 'assignment': profile['assignment'], 'prepared_separately': True})
+    for name in build['binaries']:
+        (root / name).symlink_to(prepared / name)
+    (root / 'secret-key').write_bytes(base64.b64encode(os.urandom(32)) + b'\n')
+    save(root, 'controller.json', {'database': {'path': str(root / 'controller.db'), 'busy_timeout': '5s'},
+                                  'secret_codec': {'key_file': str(root / 'secret-key')},
+                                  'http': {'enabled': True, 'bind_address': '127.0.0.1', 'port': profile['controller_port']},
+                                  'https': {'enabled': False}})
+    guest_seed = 'controller-guest-seed.test'
+    source = prepared / 'build-source'
+    seed_source = root / 'guest-seed-source.go'
+    seed_source.write_bytes(subprocess.check_output(GIT + ['cat-file', 'blob', seed_blob], cwd=REPO))
+    overlay = root / 'guest-seed-overlay.json'
+    save(root, overlay.name, {'Replace': {str(source / CONTROLLER_SEED_SOURCE): str(seed_source)}})
+    env = dict(os.environ, CGO_ENABLED='0', GOOS='linux', GOARCH='amd64', GOTOOLCHAIN='local',
+               GIT_CONFIG_COUNT='2', GIT_CONFIG_KEY_0='gc.auto', GIT_CONFIG_VALUE_0='0',
+               GIT_CONFIG_KEY_1='maintenance.auto', GIT_CONFIG_VALUE_1='false')
+    try:
+        command(root, 'guest-seed-build.log', [GO, 'test', '-mod=readonly', '-buildvcs=true', '-overlay', str(overlay),
+                                               '-c', '-o', str(root / guest_seed), SEEDS['controller-seed.test']],
+                env, cwd=source, timeout=120, preparation_stop=latest_entry)
+    except BaseException as failure:
+        save(root, 'first-failure.json', {'type': type(failure).__name__, 'cause': str(failure), 'normal_count': 0})
+        raise
+    save(root, 'build.json', {'entry_commit': entry, 'fixed_build_inputs_sha256': digest(pinned),
+                             'build_source': build['source_commit'], 'binaries': build['binaries'],
+                             'guest_seed_blob': seed_blob, 'guest_seed_sha256': file_digest(root / guest_seed),
+                             'embedded_spa': assets, 'browser': browser})
+    assert time.time() < latest_entry, 'guest entry deadline passed before authentication'
+    save(root, 'guest-started.json', {'time': time.time(), 'actual': actual, 'assignment': profile['assignment'],
+                                     'machine_id': profile['machine_id'], 'boot_id': profile['boot_id'],
+                                     'remote_root': profile['remote_root'], 'normal_count': 1})
+    run_cases(root, bundle, build, lambda: GuestVM(root, profile, journal, ports), installation,
+              profile['host'], profile['controller_port'], product_stop, seed=guest_seed)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--case-file', type=Path, required=True)
     parser.add_argument('--run', type=Path, required=True)
     parser.add_argument('--prepare-only', action='store_true')
+    parser.add_argument('--guest-profile', type=Path)
+    parser.add_argument('--prepared', type=Path)
     args = parser.parse_args()
-    if not args.prepare_only:
+    if not __debug__:
+        parser.error('run with Python assertions enabled')
+    if bool(args.guest_profile) != bool(args.prepared) or (args.guest_profile and args.prepare_only):
+        parser.error('--guest-profile and --prepared are required together for guest normal')
+    if not args.prepare_only and not args.guest_profile:
         assert os.environ.get('CODEX_THREAD_ID') == ACTUAL, 'run only as the actual bound Worker'
     root = args.run.resolve()
     assert root.is_relative_to(REPO / '.local'), 'all build/dependency/evidence files belong to this task local area'
     if args.prepare_only:
         prepare_only(root, args.case_file.resolve())
+        return
+    if args.guest_profile:
+        assert args.run.absolute() == root, 'new guest run must not use a symlink'
+        guest_normal(root, args.case_file.resolve(), args.prepared.resolve(), args.guest_profile.resolve())
+        print('Guest normal and two return receipts saved:', root)
         return
     bundle = json.loads(args.case_file.read_text())
     assert set(bundle) == {'input', 'expected'}
