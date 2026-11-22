@@ -1,5 +1,9 @@
 # PM10 — Traffic, Quota & Node Autonomy
 
+## 首次保存 A/B 后的中文反馈与下发 #2260
+
+节点额度 A 和客户端额度 B 的正常表单共用策略结果，分别显示中心保存、逐节点保存与本次执行。来源核对失败时给出首次下发条件及已有部署的检查动作，缺回执时可在节点工作区测试 SSH。部署仍由用户选同一节点、显式下发，并核对同号任务。[唯一任务和实测](workers/first-policy-feedback.md) · [固定 Docker 发行及安装命令](../PM00/CONTROLLER_DEPLOYMENT.md#一键部署简体中文管理中心-2260) · [主管 tracking #1403](https://github.com/wcyws/xui/issues/1403)
+
 ## Client B 最近同步尝试持久回看 #2168
 
 正常 Clients 已接通原 F12 的同库最近成功登记尝试、独立纯 GET 与历史读区；PM本人以派工前不同 Lark input/oracle、自构建正常程序、新DB/key和真实Node独立亲验。原Saved/业务cause与记录SQL故障分列，后登记unknown不退回旧完成；逐Node安全结果和本次资格/完整候选比较可在同DB/key新normalPID/browser回看，same/complete不确认当前执行。原Task/exact cycle/raw各自保持，无重放或新增后台。完整行为、固定Reference/实际复用、四运行材料、独立证明和限制只取[唯一合同与PM验收](workers/client-sync-readback.md#pm-独立验收与产品收口)。
