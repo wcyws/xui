@@ -104,7 +104,7 @@ try {
   await change('固定间隔秒', '97');
   await submit('保存节点额度 A');
   assert.match(text(), /中心已保存/);
-  assert.match(content(row('one')), /节点 已保存 · 适用：未知 · 执行：不可用.*失败阶段：来源.*policy\.transport_failed/s);
+  assert.match(content(row('one')), /节点 已保存 · 适用：未知 · 执行：不可用.*失败阶段：核对业务配置来源.*policy\.transport_failed/s);
   assert.match(content(result()), /traffic\.policy_sync_failed/);
   expectSourceGuidance(row('one'));
   await change('节点额度 A（字节）', '9223372036854775807');
@@ -141,7 +141,7 @@ try {
   await fillB();
   bSync = clientSync([], 'bindings');
   await submit('保存客户端额度 B');
-  assert.match(content(result()), /中心已保存额度 B.*traffic\.policy_sync_failed.*同步失败阶段：bindings.*目标节点未确认，执行未知/);
+  assert.match(content(result()), /中心已保存额度 B.*traffic\.policy_sync_failed.*同步失败阶段：读取节点绑定.*目标节点未确认，执行未知/);
   assert.doesNotMatch(content(result()), /暂无绑定节点/);
   assert.deepEqual(links(result()), []);
 
@@ -157,12 +157,12 @@ try {
     { node_id: 'missing-node', received: null, transport_error: 'eligibility.protocol_failed' },
   ], 'synchronize');
   await submit('保存客户端额度 B');
-  assert.match(content(result()), /中心已保存额度 B.*traffic\.policy_sync_failed/);
+  assert.match(content(result()), /中心已保存额度 B.*traffic\.policy_sync_failed.*同步失败阶段：同步客户端资格到节点/);
   assert.match(content(row('two')), /节点 已保存客户端资格.*执行：不可用.*eligibility\.transport_failed/s);
   expectSourceGuidance(row('two'));
   assert.match(content(row('one')), /节点 已保存客户端资格.*本次限制执行完成/);
   assert.deepEqual(links(row('one')), []);
-  assert.match(content(row('partial-node')), /执行：部分完成.*失败阶段：recovery.*eligibility\.transport_failed.*请核对该节点的失败阶段/s);
+  assert.match(content(row('partial-node')), /执行：部分完成.*失败阶段：恢复运行配置.*eligibility\.transport_failed.*请核对该节点的失败阶段/s);
   assert.deepEqual(JSON.parse(content(row('partial-node').findByType('pre'))), { enforcement: null, recovery });
   assert.deepEqual(links(row('partial-node')), []);
   assert.match(content(row('unmatched-node')), /不适用.*已保存资格，当前配置没有该成员/);

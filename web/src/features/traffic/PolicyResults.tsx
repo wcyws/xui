@@ -7,6 +7,25 @@ const saveExecutionLabels: Partial<Record<PolicyReceipt['execution'], string>> =
   error: '失败',
 };
 
+const saveFailurePhaseLabels: Record<string, string> = {
+  eligibility: '判定客户端资格',
+  bindings: '读取节点绑定',
+  synchronize: '同步客户端资格到节点',
+  owner: '节点处理策略请求',
+  save: '保存到节点',
+  source: '核对业务配置来源',
+  unavailable: '准备执行流量限制',
+  collection: '采集流量',
+  pairing: '核对当前运行状态',
+  evaluate: '计算流量限制',
+  enforcement: '执行流量限制',
+  recovery: '恢复运行配置',
+};
+
+function saveFailurePhaseLabel(phase: string) {
+  return Object.hasOwn(saveFailurePhaseLabels, phase) ? saveFailurePhaseLabels[phase] : stateLabel(phase);
+}
+
 function PolicySaveGuidance({ result }: { result: PolicyNodeResult }) {
   const receipt = result.received;
   if (!receipt) {
@@ -34,7 +53,7 @@ export function NodeResult({ result, policySave }: { result: PolicyNodeResult; p
     {!r ? <p>远端回执未知，不能确认节点保存或执行。</p> : <>
       <p>节点 {r.saved ? '已保存' : '未保存'}{policySave === 'eligibility' ? '客户端资格' : ''} · 适用：{stateLabel(r.applicability)} · 执行：{execution}</p>
       {complete ? <p>本次限制执行完成</p> : r.applicability === 'not_applicable' ? <p>已保存资格，当前配置没有该成员</p> : <p>尚未确认本次限制执行完成</p>}
-      {r.failure_phase ? <p>失败阶段：{stateLabel(r.failure_phase)}</p> : null}
+      {r.failure_phase ? <p>失败阶段：{policySave ? saveFailurePhaseLabel(r.failure_phase) : stateLabel(r.failure_phase)}</p> : null}
       <details><summary>本次执行与恢复报告</summary><pre>{JSON.stringify({ enforcement: r.enforcement, recovery: r.recovery }, null, 2)}</pre></details>
     </>}
     {result.transport_error ? <p>{policySave ? '同步错误码' : '远端传输/协议错误'}：{result.transport_error}</p> : null}
@@ -50,7 +69,7 @@ export function PolicyResults({ value }: { value: NodeQuotaSave | ClientTrafficS
     <p role="status">中心已保存{isClientPolicy ? '额度 B' : ''}。</p>
     {'node_usage_mode' in value.policy ? <p>中心自动周期：{reset ? `${reset.kind} · 首 UTC ${reset.first_reset_at}` : '关闭'}{reset?.kind === 'fixed' ? ` · 间隔 ${reset.interval_seconds} 秒` : null}。未来清零与施限以节点实际执行结果为准。</p> : null}
     {value.sync_error ? <p role="alert">策略同步未全部完成：{value.sync_error.code}</p> : null}
-    {isClientPolicy && sync.failure_phase ? <p>同步失败阶段：{stateLabel(sync.failure_phase)}</p> : null}
+    {isClientPolicy && sync.failure_phase ? <p>同步失败阶段：{saveFailurePhaseLabel(sync.failure_phase)}</p> : null}
     {nodes.length === 0 ? <p>{value.sync_error ? '目标节点未确认，执行未知。' : '中心已保存，暂无绑定节点，未执行'}</p> : <ul>{nodes.map((node) => <NodeResult key={node.node_id} result={node} policySave={isClientPolicy ? 'eligibility' : 'quota'} />)}</ul>}
   </section>;
 }
