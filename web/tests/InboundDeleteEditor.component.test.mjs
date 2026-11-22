@@ -26,22 +26,22 @@ try {
   const markup = () => JSON.stringify(renderer.toJSON());
   const dialogs = () => renderer.root.findAll(e => e.props.role === 'dialog');
   for (const index of [0, 1]) {
-    await click('Delete inbound');
+    await click('删除入站');
     assert.equal(renderer.root.findByType('select').props.value, '');
     assert.equal(renderer.root.findAllByType('option').length, 3);
-    assert.equal(button('Review inbound deletion').props.disabled, true);
-    await select(index); assert.equal(button('Review inbound deletion').props.disabled, false);
+    assert.equal(button('核对要删除的入站').props.disabled, true);
+    await select(index); assert.equal(button('核对要删除的入站').props.disabled, false);
     assert.match(markup(), /client-0/); assert.match(markup(), /client-1/);
-    assert.match(markup(), /false/); assert.match(markup(), /not an atomic snapshot/);
+    assert.match(markup(), /false/); assert.match(markup(), /删除时状态可能已变化/);
     assert.doesNotMatch(markup(), /hidden-key|hidden-opaque|hidden-stat|unrelated/);
     const count = submissions.length;
-    await click('Review inbound deletion');
+    await click('核对要删除的入站');
     assert.ok(markup().includes(rows[index].tag)); assert.match(markup(), /actual-node/);
     assert.equal(submissions.length, count);
-    await select(1 - index); assert.equal(button('Confirm inbound deletion to local Draft'), undefined);
-    await click('Cancel inbound deletion'); assert.equal(submissions.length, count);
-    await click('Delete inbound'); await select(index); await click('Review inbound deletion');
-    await click('Confirm inbound deletion to local Draft');
+    await select(1 - index); assert.equal(button('确认从本地草稿删除入站'), undefined);
+    await click('取消删除入站'); assert.equal(submissions.length, count);
+    await click('删除入站'); await select(index); await click('核对要删除的入站');
+    await click('确认从本地草稿删除入站');
     assert.equal(submissions.length, count + 1); assert.deepEqual(parse(submissions.at(-1)), rows.filter((_, i) => i !== index));
     if (index === 0) for (const token of ['18446744073709551615', '1.20e+30']) assert.ok(submissions.at(-1).includes(token));
     assert.equal(dialogs().length, 0); assert.equal(props.inboundsText, text);
@@ -50,24 +50,24 @@ try {
   for (const field of ['id', 'tag']) for (const conflict of [false, true]) {
     const changed = parse(text);
     if (conflict) changed[2][field] = changed[0][field]; else changed[0][field] = '';
-    await update({ inboundsText: stringify(changed) }); await click('Delete inbound'); await select(0);
-    assert.equal(button('Review inbound deletion').props.disabled, true);
+    await update({ inboundsText: stringify(changed) }); await click('删除入站'); await select(0);
+    assert.equal(button('核对要删除的入站').props.disabled, true);
     assert.ok(markup().includes(`inbounds[0].${field}`));
     if (conflict) assert.ok(markup().includes(`inbounds[2].${field}`));
-    await click('Cancel inbound deletion');
+    await click('取消删除入站');
   }
   await update({ inboundsText: stringify([rows[0], rows[1], rows[1]]), nodeClients: [] });
-  await click('Delete inbound'); await select(0);
-  assert.equal(button('Review inbound deletion').props.disabled, false);
-  assert.match(markup(), /No matching Bindings/); assert.match(markup(), /No matches do not guarantee/);
-  await click('Cancel inbound deletion');
+  await click('删除入站'); await select(0);
+  assert.equal(button('核对要删除的入站').props.disabled, false);
+  assert.match(markup(), /没有匹配绑定/); assert.match(markup(), /未找到匹配项仍需留意其他引用/);
+  await click('取消删除入站');
   for (const inboundsText of ['{', 'null', '{}', '[null]', '[[]]', '[{}]', '[]', stringify([rows[2]])]) {
-    await update({ inboundsText }); assert.equal(button('Delete inbound').props.disabled, true);
+    await update({ inboundsText }); assert.equal(button('删除入站').props.disabled, true);
   }
   for (const patch of [{ nodeId: 'changed' }, { inboundsText: text + ' ' }, { disabled: true }]) {
     await update({ nodeId: 'actual-node', inboundsText: text, disabled: false });
-    await click('Delete inbound'); await select(0); await click('Review inbound deletion');
+    await click('删除入站'); await select(0); await click('核对要删除的入站');
     await update(patch); assert.equal(dialogs().length, 0);
   }
-  console.log('Inbound deletion: PASS (two P0, explicit selection/final confirmation/Cancel, lossless single removal, safe disabled Binding view, identity ambiguity, existing lifetime)');
+  console.log('删除入站: PASS (two P0, explicit selection/final confirmation/Cancel, lossless single removal, safe disabled Binding view, identity ambiguity, existing lifetime)');
 } finally { if (renderer) await act(async () => renderer.unmount()); await vite.close(); }

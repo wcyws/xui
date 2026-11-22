@@ -8,10 +8,10 @@ function Presence({ original, member, action, onChange }: {
   original: Row; member: string; action: PresenceAction; onChange: (action: PresenceAction) => void;
 }) {
   return <div className="xhttp-field"><label>{member}
-    <select aria-label={`${member} action`} value={action} onChange={(event) => onChange(event.target.value as PresenceAction)}>
-      <option value="keep">Keep original</option><option value="use">Use object / list</option><option value="unset">Unset</option>
+    <select aria-label={`${member} 操作`} value={action} onChange={(event) => onChange(event.target.value as PresenceAction)}>
+      <option value="keep">保留原值</option><option value="use">使用对象或列表</option><option value="unset">取消设置</option>
     </select>
-  </label><span className="muted xhttp-original">Original: <code>{originalValue(original, member)}</code></span></div>;
+  </label><span className="muted xhttp-original">原值： <code>{originalValue(original, member)}</code></span></div>;
 }
 function Fields({ definitions, original, fields, onChange }: {
   definitions: FieldDefinition[]; original: Row; fields: FieldEdits; onChange: (name: string, edit: FieldEdit) => void;
@@ -26,12 +26,12 @@ function Strings({ name, original, edit, onChange }: {
     <Presence original={original} member={name} action={edit.action} onChange={(action) => onChange({ ...edit, action })} />
     {edit.action === 'use' ? <>
       {edit.rows.map((row, index) => <div className="xhttp-header-row" key={row.key}>
-        <input aria-label={`${name} row ${index + 1}`} value={row.value} spellCheck={false}
+        <input aria-label={`${name} 行 ${index + 1}`} value={row.value} spellCheck={false}
           onChange={(event) => onChange({ ...edit, rows: edit.rows.map((entry) => entry.key === row.key ? { ...entry, value: event.target.value } : entry) })} />
-        <button type="button" aria-label={`Remove ${name} row ${index + 1}`} onClick={() => onChange({ ...edit, rows: edit.rows.filter((entry) => entry.key !== row.key) })}>Remove</button>
+        <button type="button" aria-label={`移除 ${name} 行 ${index + 1}`} onClick={() => onChange({ ...edit, rows: edit.rows.filter((entry) => entry.key !== row.key) })}>移除</button>
       </div>)}
-      <button type="button" onClick={() => onChange({ ...edit, rows: [...edit.rows, { key: edit.nextKey, value: '' }], nextKey: edit.nextKey + 1 })}>Add {name} row</button>
-      <p className="muted">One string per row. Empty values, duplicates, whitespace and order are kept.</p>
+      <button type="button" onClick={() => onChange({ ...edit, rows: [...edit.rows, { key: edit.nextKey, value: '' }], nextKey: edit.nextKey + 1 })}>添加 {name} 行</button>
+      <p className="muted">每行一个字符串，保留空值、重复项、空格及顺序。</p>
     </> : null}
   </fieldset>;
 }
@@ -39,35 +39,35 @@ export function OutboundFreedomFinalRulesFields({ original, edit, onChange }: {
   original: Row; edit: FinalRulesEdit; onChange: (edit: FinalRulesEdit) => void;
 }) {
   const update = (key: number, change: (row: FinalRuleEdit) => FinalRuleEdit) => onChange({ ...edit, rows: edit.rows.map((row) => row.key === key ? change(row) : row) });
-  return <details className="xhttp-group"><summary>Freedom final rules</summary>
+  return <details className="xhttp-group"><summary>Freedom 最终规则</summary>
     <Presence original={original} member="final_rules" action={edit.action} onChange={(action) => onChange({ ...edit, action })} />
     {edit.action === 'use' ? <>
       {edit.rows.map((row, index) => {
-        const name = `Final rule ${index + 1}`;
+        const name = `最终规则 ${index + 1}`;
         return <fieldset key={row.key} aria-label={name} className="outbound-direct-noise"><legend>{name}</legend>
-          <button type="button" aria-label={`Remove final rule ${index + 1}`} onClick={() => onChange({ ...edit, rows: edit.rows.filter((entry) => entry.key !== row.key) })}>Remove final rule</button>
+          <button type="button" aria-label={`移除最终规则 ${index + 1}`} onClick={() => onChange({ ...edit, rows: edit.rows.filter((entry) => entry.key !== row.key) })}>移除最终规则</button>
           <Fields definitions={finalRuleFields} original={row.original} fields={row.fields} onChange={(field, value) => update(row.key, (entry) => ({ ...entry, fields: { ...entry.fields, [field]: value } }))} />
           {(['network', 'ip'] as const).map((member) => <Strings key={member} name={member} original={row.original} edit={row[member]}
             onChange={(value) => update(row.key, (entry) => ({ ...entry, [member]: value }))} />)}
-          <fieldset><legend>port</legend>
+          <fieldset><legend>端口</legend>
             <Presence original={row.original} member="port" action={row.port.action} onChange={(action) => update(row.key, (entry) => ({ ...entry, port: { ...entry.port, action } }))} />
             {row.port.action === 'use' ? <>
-              {row.port.rows.map((port, portIndex) => <fieldset key={port.key} aria-label={`${name} port ${portIndex + 1}`} className="outbound-direct-range"><legend>Port {portIndex + 1}</legend>
-                <button type="button" aria-label={`Remove port ${portIndex + 1}`} onClick={() => update(row.key, (entry) => ({ ...entry, port: { ...entry.port, rows: entry.port.rows.filter((p) => p.key !== port.key) } }))}>Remove port</button>
+              {row.port.rows.map((port, portIndex) => <fieldset key={port.key} aria-label={`${name} 端口 ${portIndex + 1}`} className="outbound-direct-range"><legend>端口 {portIndex + 1}</legend>
+                <button type="button" aria-label={`移除端口 ${portIndex + 1}`} onClick={() => update(row.key, (entry) => ({ ...entry, port: { ...entry.port, rows: entry.port.rows.filter((p) => p.key !== port.key) } }))}>移除端口</button>
                 <Fields definitions={finalPortFields} original={port.original} fields={port.fields} onChange={(field, value) => update(row.key, (entry) => ({ ...entry, port: { ...entry.port, rows: entry.port.rows.map((p) => p.key === port.key ? { ...p, fields: { ...p.fields, [field]: value } } : p) } }))} />
               </fieldset>)}
-              <button type="button" onClick={() => update(row.key, (entry) => ({ ...entry, port: { ...entry.port, rows: [...entry.port.rows, newFinalPort(entry.port.nextKey)], nextKey: entry.port.nextKey + 1 } }))}>Add port</button>
+              <button type="button" onClick={() => update(row.key, (entry) => ({ ...entry, port: { ...entry.port, rows: [...entry.port.rows, newFinalPort(entry.port.nextKey)], nextKey: entry.port.nextKey + 1 } }))}>添加端口</button>
             </> : null}
           </fieldset>
-          <fieldset aria-label={`${name} block_delay`} className="outbound-direct-range"><legend>block_delay</legend>
+          <fieldset aria-label={`${name} 阻断延时`} className="outbound-direct-range"><legend>阻断延时</legend>
             <Presence original={row.original} member="block_delay" action={row.delay.action} onChange={(action) => update(row.key, (entry) => ({ ...entry, delay: { ...entry.delay, action } }))} />
             {row.delay.action === 'use' ? <Fields definitions={finalDelayFields} original={(row.original.block_delay ?? {}) as Row} fields={row.delay.fields}
               onChange={(field, value) => update(row.key, (entry) => ({ ...entry, delay: { ...entry.delay, fields: { ...entry.delay.fields, [field]: value } } }))} /> : null}
           </fieldset>
         </fieldset>;
       })}
-      <button type="button" onClick={() => onChange({ ...edit, rows: [...edit.rows, newFinalRule(edit.nextKey)], nextKey: edit.nextKey + 1 })}>Add final rule</button>
+      <button type="button" onClick={() => onChange({ ...edit, rows: [...edit.rows, newFinalRule(edit.nextKey)], nextKey: edit.nextKey + 1 })}>添加最终规则</button>
     </> : null}
-    <p className="muted">Only explicit changes apply. Empty lists are omitted after Save; absent action or range endpoints become typed zero values. Compile does not prove Core acceptance or network behavior.</p>
+    <p className="muted">仅应用明确改动。保存后省略空列表，缺失的操作或范围端点会成为对应类型的零值。编译结果不能证明内核已接受配置或网络行为正常。</p>
   </details>;
 }

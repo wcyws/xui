@@ -1,3 +1,4 @@
+import { stateLabel } from '../components/taskLabels';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useApiClient } from '../api';
 import type { NodeHealthCard, TaskRecord } from '../api/types';
@@ -124,27 +125,27 @@ function HealthCard({ card, refreshKey, onRefresh, onDetailRead }: { card: NodeH
     setPending(false);
     if (result.ok) setTask(result.value); else setError(result.error.message);
   }
-  return <article className="panel" aria-label={`Node ${card.alias}`}>
+  return <article className="panel" aria-label={`节点 ${card.alias}`}>
     <h3>{card.alias} <small>{card.node_id}</small></h3>
-    <p>Management: <strong>{card.management.state}</strong> · Observed {card.management.observed_at ?? 'unavailable'}</p>
+    <p>管理状态： <strong>{stateLabel(card.management.state)}</strong> · 观测时间 {card.management.observed_at ?? '不可用'}</p>
     <NodeResources nodeId={card.node_id} refreshKey={refreshKey} onDetailRead={onDetailRead} />
-    {card.candidates.length === 0 && <p>No saved ingresses configured.</p>}
+    {card.candidates.length === 0 && <p>尚未配置已保存的入口。</p>}
     {card.candidates.map(candidate => {
       const record = card.selections.find(s => s.selection.inbound_id === candidate.inbound_id);
       const result = record?.result;
       return <div key={candidate.inbound_id}>
         <h4>{candidate.label} ({candidate.inbound_id})</h4>
-        {!record ? <p>Not selected — not checked</p> : <>
-          <p>User {record.selection.client_id} · {record.selection.advertised.host}:{record.selection.advertised.port}</p>
-          <p>Proxy: <strong>{result?.state ?? 'not checked'}</strong> · {result?.reason ?? 'Awaiting sample'}</p>
-          <p>Observed {result?.observed_at ?? '—'} · Source revision {result?.revision_id || 'unavailable'} · Next automatic check {record.next_due}</p>
+        {!record ? <p>未选择，尚未检查</p> : <>
+          <p>用户 {record.selection.client_id} · {record.selection.advertised.host}:{record.selection.advertised.port}</p>
+          <p>代理： <strong>{result?.state ? stateLabel(result.state) : '尚未检查'}</strong> · {result?.reason ?? '等待读取样本'}</p>
+          <p>观测时间 {result?.observed_at ?? '—'} · 来源修订版本 {result?.revision_id || '不可用'} · 下次自动检查 {record.next_due}</p>
         </>}
       </div>;
     })}
-    {card.selections.filter(s => !card.candidates.some(c => c.inbound_id === s.selection.inbound_id)).map(s => <p key={s.version}>Saved ingress {s.selection.inbound_id} no longer in current Draft: {s.result?.state ?? 'not checked'}</p>)}
+    {card.selections.filter(s => !card.candidates.some(c => c.inbound_id === s.selection.inbound_id)).map(s => <p key={s.version}>已保存的入口 {s.selection.inbound_id} 已不在当前草稿中： {s.result?.state ?? '尚未检查'}</p>)}
     <ProbeSelections card={card} onSaved={() => { token.current++; setTask(null); onRefresh(); }} />
-    <button type="button" disabled={pending || task?.status === 'queued' || task?.status === 'running'} onClick={() => void probe()}>Check selected connections now</button>
-    {task && <p>Task <a href={`/tasks?task=${encodeURIComponent(task.id)}`}>{task.id}</a>: {task.status} / {task.phase}</p>}
+    <button type="button" disabled={pending || task?.status === 'queued' || task?.status === 'running'} onClick={() => void probe()}>立即检查所选连接</button>
+    {task && <p>任务 <a href={`/tasks?task_id=${encodeURIComponent(task.id)}`}>{task.id}</a>: {stateLabel(task.status)} / {stateLabel(task.phase)}</p>}
     {error && <p role="alert">{error}</p>}
   </article>;
 }

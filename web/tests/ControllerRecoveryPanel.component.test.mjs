@@ -68,7 +68,7 @@ try {
   assert.equal(imports.length, 0, 'review cancellation does not import');
   await act(async () => { button('预检备份包').props.onClick(); });
   await act(async () => { button('核对恢复影响').props.onClick(); });
-  await act(async () => { const confirm = button('确认恢复 Controller'); confirm.props.onClick(); confirm.props.onClick(); });
+  await act(async () => { const confirm = button('确认恢复中心'); confirm.props.onClick(); confirm.props.onClick(); });
   assert.deepEqual(imports, [file], 'double click admits only the exact original File once');
   await act(async () => { button('回读原恢复任务').props.onClick(); });
   assert.match(JSON.stringify(renderer.toJSON()), /partial/);
@@ -90,7 +90,7 @@ try {
   for (const nodes of [[], null]) {
     const client = Object.assign(Object.create(unavailableApiClient), { listNodes: async () => nodes === null ? { ok: false, error: { phase: 'network', cause: 'unreachable', message: 'Nodes unavailable' } } : { ok: true, value: nodes } });
     await act(async () => { renderer = TestRenderer.create(React.createElement(ApiProvider, { client }, React.createElement(SystemPage))); });
-    assert.ok(button('下载 Controller 备份包'), 'Controller action is independent of missing/failed Nodes');
+    assert.ok(button('下载中心备份包'), 'Controller 操作 is independent of missing/failed Nodes');
     await act(async () => { renderer.unmount(); });
   }
   process.stdout.write('Controller recovery: real REST bytes/multipart/Task contract, honest unavailable sources, confirmation/cancellation/source isolation and Node independence verified.\n');

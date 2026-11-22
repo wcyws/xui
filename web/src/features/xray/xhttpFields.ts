@@ -2,32 +2,32 @@ import { isLosslessNumber, LosslessNumber, parse, stringify } from 'lossless-jso
 
 export type FieldDefinition = { name: string; kind: 'string' | 'mode' | 'boolean' | 'range' | 'int16' | 'int32' | 'int64' | 'uint32' | 'uint64' | 'port' | 'strings' | 'headers'; hint?: string; multiline?: boolean; sensitive?: boolean };
 export const xhttpGroups: { title: string; fields: FieldDefinition[] }[] = [
-  { title: 'Common', fields: [{ name: 'Host', kind: 'string' }, { name: 'Path', kind: 'string' }, { name: 'Mode', kind: 'mode' }] },
-  { title: 'Padding', fields: [
+  { title: '通用设置', fields: [{ name: 'Host', kind: 'string' }, { name: 'Path', kind: 'string' }, { name: 'Mode', kind: 'mode' }] },
+  { title: '填充设置', fields: [
     { name: 'XPaddingBytes', kind: 'range' }, { name: 'XPaddingObfsMode', kind: 'boolean' },
     { name: 'XPaddingKey', kind: 'string' }, { name: 'XPaddingHeader', kind: 'string' },
-    { name: 'XPaddingPlacement', kind: 'string', hint: 'cookie, header, query or queryInHeader' },
-    { name: 'XPaddingMethod', kind: 'string', hint: 'repeat-x or tokenish' },
+    { name: 'XPaddingPlacement', kind: 'string', hint: '可选 cookie、header、query 或 queryInHeader' },
+    { name: 'XPaddingMethod', kind: 'string', hint: '可选 repeat-x 或 tokenish' },
   ] },
-  { title: 'Session and sequence', fields: [
-    { name: 'SessionIDPlacement', kind: 'string', hint: 'path, cookie, header or query' },
+  { title: '会话与序号', fields: [
+    { name: 'SessionIDPlacement', kind: 'string', hint: '可选 path、cookie、header 或 query' },
     { name: 'SessionIDKey', kind: 'string' },
-    { name: 'SessionIDTable', kind: 'string', hint: 'Client session generation; saved/output only on this inbound. For example Base62 or an ASCII character set.' },
-    { name: 'SessionIDLength', kind: 'range', hint: 'Client session generation; saved/output only on this inbound.' },
-    { name: 'SeqPlacement', kind: 'string', hint: 'path, cookie, header or query' }, { name: 'SeqKey', kind: 'string' },
+    { name: 'SessionIDTable', kind: 'string', hint: '客户端会话生成方式，例如 Base62 或 ASCII 字符集。在此入站仅保存并输出。' },
+    { name: 'SessionIDLength', kind: 'range', hint: '客户端会话生成设置，在此入站仅保存并输出。' },
+    { name: 'SeqPlacement', kind: 'string', hint: '可选 path、cookie、header 或 query' }, { name: 'SeqKey', kind: 'string' },
   ] },
-  { title: 'Uplink and client requests', fields: [
-    { name: 'UplinkDataPlacement', kind: 'string', hint: 'auto, body, cookie or header; backend checks the mode combination.' },
+  { title: '上行与客户端请求', fields: [
+    { name: 'UplinkDataPlacement', kind: 'string', hint: '可选 auto、body、cookie 或 header，后端校验模式组合。' },
     { name: 'UplinkDataKey', kind: 'string' },
-    { name: 'UplinkHTTPMethod', kind: 'string', hint: 'Client request method; saved/output only on this inbound. Backend checks GET/mode.' },
-    { name: 'UplinkChunkSize', kind: 'range', hint: 'Client chunking; saved/output only on this inbound.' },
-    { name: 'Headers', kind: 'headers', hint: 'Client request headers, not server response headers. Use Host separately; backend rejects a Host header.' },
-    { name: 'NoGRPCHeader', kind: 'boolean', hint: 'Client request header control; saved/output only on this inbound.' },
+    { name: 'UplinkHTTPMethod', kind: 'string', hint: '客户端请求方法，在此入站仅保存并输出。后端校验 GET 与模式的组合。' },
+    { name: 'UplinkChunkSize', kind: 'range', hint: '客户端分块，在此入站仅保存并输出。' },
+    { name: 'Headers', kind: 'headers', hint: '客户端请求头。Host 须单独填写，后端会拒绝在列表中设置 Host。' },
+    { name: 'NoGRPCHeader', kind: 'boolean', hint: '客户端请求头控制，在此入站仅保存并输出。' },
   ] },
-  { title: 'Server and client tuning', fields: [
-    { name: 'NoSSEHeader', kind: 'boolean', hint: 'Inbound SSE response header control.' },
+  { title: '服务端与客户端调优', fields: [
+    { name: 'NoSSEHeader', kind: 'boolean', hint: '入站 SSE 响应头控制。' },
     { name: 'ScMaxEachPostBytes', kind: 'range' },
-    { name: 'ScMinPostsIntervalMs', kind: 'range', hint: 'Client upload interval; saved/output only on this inbound.' },
+    { name: 'ScMinPostsIntervalMs', kind: 'range', hint: '客户端上传间隔，在此入站仅保存并输出。' },
     { name: 'ScMaxBufferedPosts', kind: 'int64' }, { name: 'ScStreamUpServerSecs', kind: 'range' },
     { name: 'ServerMaxHeaderBytes', kind: 'int32' },
   ] },
@@ -47,15 +47,15 @@ export function readXHTTPInbounds(text: string): XHTTPInbound[] {
   const value = parse(text);
   if (!Array.isArray(value) || !value.every((row) => isObject(row) &&
       ['id', 'tag', 'protocol'].every((field) => typeof row[field] === 'string'))) {
-    throw new Error('inbounds must be an array with string id, tag and protocol fields.');
+    throw new Error('inbounds 必须是数组，各项 id、tag 和 protocol 均为字符串。');
   }
   return value as XHTTPInbound[];
 }
 export function readXHTTPObjects(inbound: XHTTPInbound) {
   if (!isObject(inbound.transport) || !isObject(inbound.transport.XHTTP)) {
-    throw new Error('Selected transport and XHTTP must be objects.');
+    throw new Error('所选传输配置和 XHTTP 必须是对象。');
   }
-  if (inbound.xmux != null && !isObject(inbound.xmux)) throw new Error('Selected XMUX must be an object, absent or null.');
+  if (inbound.xmux != null && !isObject(inbound.xmux)) throw new Error('所选 XMUX 必须是对象、缺失或 null。');
   return { xhttp: inbound.transport.XHTTP, xmux: (inbound.xmux ?? {}) as Row };
 }
 export function originalValue(object: Row, name: string) {
@@ -74,19 +74,19 @@ export function fieldEdits(object: Row, definitions: FieldDefinition[]): FieldEd
 }
 function integer(text: string, bits: 16 | 32 | 64, json: boolean) {
   const match = (json ? /^-?(0|[1-9]\d*)$/ : /^[+-]?\d+$/).exec(text);
-  if (!match || match[0] !== text) throw new Error('Use a decimal integer, without spaces, decimals or exponent.');
+  if (!match || match[0] !== text) throw new Error('请输入十进制整数，不含空格、小数或指数。');
   const number = BigInt(text), limit = 1n << BigInt(bits - 1);
-  if (number < -limit || number >= limit) throw new Error(`Integer must fit signed int${bits}.`);
+  if (number < -limit || number >= limit) throw new Error(`整数必须符合有符号 int${bits}.`);
   return json ? new LosslessNumber(text) : number;
 }
 function setValue(definition: FieldDefinition, edit: FieldEdit): unknown {
   switch (definition.kind) {
     case 'uint32': case 'uint64': case 'port': {
       const match = /^(0|[1-9]\d*)$/.exec(edit.text);
-      if (!match || match[0] !== edit.text) throw new Error('Use an unsigned decimal JSON integer, without signs, spaces, decimals or exponent.');
-      if (definition.kind === 'port' && (BigInt(edit.text) < 1n || BigInt(edit.text) > 65535n)) throw new Error('Port must be 1..65535.');
+      if (!match || match[0] !== edit.text) throw new Error('请输入无符号十进制 JSON 整数，不含符号、空格、小数或指数。');
+      if (definition.kind === 'port' && (BigInt(edit.text) < 1n || BigInt(edit.text) > 65535n)) throw new Error('端口范围为 1 至 65535。');
       const max = definition.kind === 'uint64' ? 18446744073709551615n : 4294967295n;
-      if (BigInt(edit.text) > max) throw new Error(`Integer must fit ${definition.kind} (0..${max}).`);
+      if (BigInt(edit.text) > max) throw new Error(`整数须符合类型范围： ${definition.kind} (0..${max}).`);
       return new LosslessNumber(edit.text);
     }
     case 'int16': return integer(edit.text, 16, true);
@@ -96,17 +96,17 @@ function setValue(definition: FieldDefinition, edit: FieldEdit): unknown {
       if (edit.rangeType === 'integer') return integer(edit.text, 32, true);
       if (edit.text !== '') {
         const match = /^([+-]?\d+)(?:-([+-]?\d+))?$/.exec(edit.text);
-        if (!match || match[0] !== edit.text) throw new Error('Range text must be empty, a signed integer or left-right.');
+        if (!match || match[0] !== edit.text) throw new Error('范围文本须为空、有符号整数或“左端-右端”。');
         integer(match[1], 32, false);
         if (match[2] !== undefined) integer(match[2], 32, false);
       }
       return edit.text;
     }
     case 'boolean':
-      if (edit.text !== 'true' && edit.text !== 'false') throw new Error('Choose true or false.');
+      if (edit.text !== 'true' && edit.text !== 'false') throw new Error('请选择 true 或 false。');
       return edit.text === 'true';
     case 'mode':
-      if (!['', 'auto', 'packet-up', 'stream-up', 'stream-one'].includes(edit.text)) throw new Error('Choose an XHTTP mode or an empty string.');
+      if (!['', 'auto', 'packet-up', 'stream-up', 'stream-one'].includes(edit.text)) throw new Error('请选择 XHTTP 模式或留空。');
       return edit.text;
     case 'headers': return Object.fromEntries(edit.headers);
     case 'strings': return [...(edit.strings ?? [])];

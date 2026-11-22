@@ -39,10 +39,10 @@ try {
   const refresh = async () => { await act(async () => { await renderer.root.findByType('button').props.onClick(); }); };
   await act(async () => { renderer = create(tree('first')); });
   assert.deepEqual(calls, ['/api/v1/clients/first/traffic']);
-  assert.match(markup(), /9007199254740993 bytes · 8 PiB/);
-  assert.match(markup(), /9223372036854775807 bytes · 8 EiB/);
-  assert.match(markup(), /1536 bytes · 1.5 KiB/);
-  assert.match(markup(), /0 bytes · 0 B/);
+  assert.match(markup(), /9007199254740993 字节 · 8 PiB/);
+  assert.match(markup(), /9223372036854775807 字节 · 8 EiB/);
+  assert.match(markup(), /1536 字节 · 1.5 KiB/);
+  assert.match(markup(), /0 字节 · 0 B/);
   assert.match(markup(), /historical-unbound/);
   assert.match(markup(), /zero-node/);
   assert.match(markup(), /2020-01-02T00:00:00.987654321Z/);
@@ -52,13 +52,13 @@ try {
   deferred = true;
   await act(async () => { void renderer.root.findByType('button').props.onClick(); });
   assert.match(markup(), /正在读取账本/);
-  assert.doesNotMatch(markup(), /9007199254740993 bytes/);
+  assert.doesNotMatch(markup(), /9007199254740993 字节/);
   assert.equal(renderer.root.findByType('button').props.disabled, true);
   await act(async () => { finish(); });
   failure = true;
   await refresh();
   assert.match(markup(), /账本读取失败|ledger-failure|UNAVAILABLE/);
-  assert.doesNotMatch(markup(), /9007199254740993 bytes|尚无全局 B 用量记录/);
+  assert.doesNotMatch(markup(), /9007199254740993 字节|尚无全局 B 用量记录/);
   failure = false;
   current = { client_id: 'first', usage: null, watermarks: ledger('first').watermarks };
   await refresh();
@@ -66,7 +66,7 @@ try {
   assert.equal(renderer.root.findAllByType('tr').length, 3, 'no usage must still show every watermark');
   current = { client_id: 'first', usage: { lifetime_uplink: 0, lifetime_downlink: 0, cycle_uplink: 0, cycle_downlink: 0, received_at: time }, watermarks: [] };
   await refresh();
-  assert.match(markup(), /0 bytes · 0 B/);
+  assert.match(markup(), /0 字节 · 0 B/);
   assert.match(markup(), /尚无节点贡献记录/);
   assert.doesNotMatch(markup(), /尚无全局 B 用量记录/);
   current = { client_id: 'first', usage: null, watermarks: [] };
@@ -80,14 +80,14 @@ try {
   await act(async () => { renderer.update(tree('second')); });
   await act(async () => { finish(); });
   assert.match(markup(), /second/);
-  assert.doesNotMatch(markup(), /historical-unbound|9007199254740993 bytes/);
+  assert.doesNotMatch(markup(), /historical-unbound|9007199254740993 字节/);
   // API replacement and unmount invalidate in-flight responses too.
   current = ledger('second'); deferred = true;
   await act(async () => { void renderer.root.findByType('button').props.onClick(); });
   await act(async () => { renderer.update(tree('second', unavailableApiClient)); });
   await act(async () => { finish(); });
   assert.match(markup(), /账本读取失败/);
-  assert.doesNotMatch(markup(), /9007199254740993 bytes/);
+  assert.doesNotMatch(markup(), /9007199254740993 字节/);
   deferred = true;
   await act(async () => { renderer.update(tree('second')); });
   await act(async () => { renderer.unmount(); finish(); });

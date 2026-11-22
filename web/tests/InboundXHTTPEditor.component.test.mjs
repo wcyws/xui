@@ -33,24 +33,24 @@ try {
   const button = (label) => renderer.root.findAllByType('button').find((entry) => entry.children.includes(label) || entry.props['aria-label'] === label);
   const change = async (label, value) => { await act(async () => { control(label).props.onChange({ target: { value } }); }); };
   const click = async (label) => { assert.equal(button(label).props.disabled ?? false, false); await act(async () => { button(label).props.onClick(); }); };
-  const open = async (index = 0) => { await change('Existing local XHTTP inbound', String(index)); await click('Edit inbound XHTTP fields'); };
+  const open = async (index = 0) => { await change('已有本地XHTTP 入站', String(index)); await click('编辑入站 XHTTP 设置'); };
   const set = async (name, value, type) => {
-    await change(`${name} action`, 'set');
-    if (type) await change(`${name} type`, type);
-    await change(`${name} value`, value);
+    await change(`${name} 操作`, 'set');
+    if (type) await change(`${name} 类型`, type);
+    await change(`${name} 值`, value);
   };
   const update = async (patch) => { props = { ...props, ...patch }; await act(async () => { renderer.update(React.createElement(InboundXHTTPEditor, props)); }); };
   const dialogs = () => renderer.root.findAll((entry) => entry.props.role === 'dialog');
-  assert.equal(control('Existing local XHTTP inbound').findAllByType('option').length, 3);
+  assert.equal(control('已有本地XHTTP 入站').findAllByType('option').length, 3);
   await open();
-  assert.equal(renderer.root.findAllByType('select').filter((entry) => entry.props['aria-label']?.endsWith(' action')).length, 33);
-  assert.match(markup(), /Original:|absent|null|9223372036854775807|-9223372036854775808|Client request headers/);
-  await click('Submit XHTTP to local Draft');
+  assert.equal(renderer.root.findAllByType('select').filter((entry) => entry.props['aria-label']?.endsWith('操作')).length, 33);
+  assert.match(markup(), /原值:|absent|null|9223372036854775807|-9223372036854775808|Client request headers/);
+  await click('提交 XHTTP 到本地草稿');
   assert.equal(submissions.at(-1), input); // Keep is byte-for-byte no-op, including null Mode and conflicting XMUX.
-  await open(); await set('Host', 'cancelled'); await click('Cancel XHTTP edit');
+  await open(); await set('Host', 'cancelled'); await click('取消编辑 XHTTP');
   assert.equal(submissions.length, 1);
   await open(); await set('Mode', 'stream-one'); await set('XPaddingObfsMode', 'false');
-  await click('Submit XHTTP to local Draft');
+  await click('提交 XHTTP 到本地草稿');
   const modeOnly = parse(input); modeOnly[0].transport.XHTTP.Mode = 'stream-one';
   assert.equal(stringify(parse(submissions.at(-1))), stringify(modeOnly));
   assert.match(submissions.at(-1), /kept-obfs-key|80-20|9223372036854775807|2\.370/);
@@ -69,10 +69,10 @@ try {
   for (const [name, [value, type]] of Object.entries(ranges)) await set(name, value, type);
   for (const [name, value] of Object.entries({ XPaddingObfsMode: 'true', NoGRPCHeader: 'false', NoSSEHeader: 'true',
     ScMaxBufferedPosts: '-9223372036854775808', ServerMaxHeaderBytes: '-2147483648', ...xmux })) await set(name, value);
-  await change('Headers action', 'set');
-  await click('Add header'); await change('Headers key 1', 'Custom'); await change('Headers value 1', '');
-  await click('Add header'); await change('Headers key 2', 'Second'); await change('Headers value 2', ' value ');
-  await click('Submit XHTTP to local Draft');
+  await change('Headers 操作', 'set');
+  await click('添加请求头'); await change('请求头名称 1', 'Custom'); await change('请求头值 1', '');
+  await click('添加请求头'); await change('请求头名称 2', 'Second'); await change('请求头值 2', ' value ');
+  await click('提交 XHTTP 到本地草稿');
   const all = parse(submissions.at(-1)), expected = parse(input), x = expected[0].transport.XHTTP;
   Object.assign(x, strings, { XPaddingObfsMode: true, NoGRPCHeader: false, NoSSEHeader: true,
     ScMaxBufferedPosts: parse('-9223372036854775808'), ServerMaxHeaderBytes: parse('-2147483648'), Headers: { Custom: '', Second: ' value ' } });
@@ -85,23 +85,23 @@ try {
   assert.equal(Object.hasOwn(all[0].transport.XHTTP, 'xmux'), false);
 
   await open();
-  await set('Host', ''); await change('Path action', 'unset'); await change('NoSSEHeader action', 'unset');
-  await change('XPaddingKey action', 'unset'); await change('maxConcurrency action', 'unset');
-  await change('Headers action', 'set'); // no rows remain after explicit removal => {}
-  await click('Submit XHTTP to local Draft');
+  await set('Host', ''); await change('Path 操作', 'unset'); await change('NoSSEHeader 操作', 'unset');
+  await change('XPaddingKey 操作', 'unset'); await change('maxConcurrency 操作', 'unset');
+  await change('Headers 操作', 'set'); // no rows remain after explicit removal => {}
+  await click('提交 XHTTP 到本地草稿');
   const unset = parse(input);
   for (const name of ['Path', 'NoSSEHeader', 'XPaddingKey']) delete unset[0].transport.XHTTP[name];
   delete unset[0].xmux.maxConcurrency;
   assert.equal(stringify(parse(submissions.at(-1))), stringify(unset));
   assert.equal(parse(submissions.at(-1))[0].xmux.maxConnections, '3');
-  await open(); await change('SessionIDKey action', 'unset'); await set('Host', '');
-  await click('Submit XHTTP to local Draft'); assert.equal(submissions.at(-1), input); // unset absent and same-value Set preserve text.
-  await open(); await change('Headers action', 'set'); await click('Add header');
-  await change('Headers key 1', 'hOsT'); await change('Headers value 1', 'backend-rejects');
-  await click('Submit XHTTP to local Draft');
+  await open(); await change('SessionIDKey 操作', 'unset'); await set('Host', '');
+  await click('提交 XHTTP 到本地草稿'); assert.equal(submissions.at(-1), input); // unset absent and same-value Set preserve text.
+  await open(); await change('Headers 操作', 'set'); await click('添加请求头');
+  await change('请求头名称 1', 'hOsT'); await change('请求头值 1', 'backend-rejects');
+  await click('提交 XHTTP 到本地草稿');
   assert.equal(parse(submissions.at(-1))[0].transport.XHTTP.Headers.hOsT, 'backend-rejects'); // Real backend combination checks stay there.
-  await open(); await change('Headers action', 'set'); await click('Add header'); await click('Remove header 1');
-  await click('Submit XHTTP to local Draft'); assert.equal(submissions.at(-1), input);
+  await open(); await change('Headers 操作', 'set'); await click('添加请求头'); await click('移除请求头 1');
+  await click('提交 XHTTP 到本地草稿'); assert.equal(submissions.at(-1), input);
 
   // Only edited representations are checked; signed endpoints, reverse/zero and exact int64 boundaries are expressible.
   await open(1);
@@ -112,24 +112,24 @@ try {
     ['hKeepAlivePeriod', ['9223372036854775808', '1.5'], ['-9223372036854775808', '9223372036854775807'], null],
     ['ServerMaxHeaderBytes', ['2147483648', '-2147483649', '1e2'], ['-2147483648', '2147483647', '0'], null],
   ]) {
-    for (const value of invalids) { await set(name, value, type); assert.equal(button('Submit XHTTP to local Draft').props.disabled, true, `${name}: ${value}`); }
-    for (const value of valids) { await set(name, value, type); assert.equal(button('Submit XHTTP to local Draft').props.disabled, false, `${name}: ${value}`); }
-    await change(`${name} action`, 'keep');
+    for (const value of invalids) { await set(name, value, type); assert.equal(button('提交 XHTTP 到本地草稿').props.disabled, true, `${name}: ${value}`); }
+    for (const value of valids) { await set(name, value, type); assert.equal(button('提交 XHTTP 到本地草稿').props.disabled, false, `${name}: ${value}`); }
+    await change(`${name} 操作`, 'keep');
   }
   await set('NoGRPCHeader', 'false'); await set('Mode', ''); await set('XPaddingBytes', '0', 'integer');
   await set('hKeepAlivePeriod', '-9223372036854775808');
-  await click('Submit XHTTP to local Draft');
+  await click('提交 XHTTP 到本地草稿');
   const created = parse(submissions.at(-1))[1];
   assert.equal(stringify(created.xmux), '{"hKeepAlivePeriod":-9223372036854775808}');
   assert.equal(stringify(created.transport.XHTTP), '{"Mode":"","XPaddingBytes":0,"NoGRPCHeader":false}');
-  await open(1); await change('maxConnections action', 'unset');
-  await click('Submit XHTTP to local Draft'); assert.equal(submissions.at(-1), input); // Does not replace null XMUX with {}.
+  await open(1); await change('maxConnections 操作', 'unset');
+  await click('提交 XHTTP 到本地草稿'); assert.equal(submissions.at(-1), input); // Does not replace null XMUX with {}.
   const absent = parse(input); delete absent[1].xmux;
   await update({ inboundsText: stringify(absent) }); await open(1); await set('maxConnections', '');
-  await click('Submit XHTTP to local Draft'); assert.equal(stringify(parse(submissions.at(-1))[1].xmux), '{"maxConnections":""}');
+  await click('提交 XHTTP 到本地草稿'); assert.equal(stringify(parse(submissions.at(-1))[1].xmux), '{"maxConnections":""}');
 
   await update({ inboundsText: input });
-  await open(); await set('Host', 'stale'); await change('Existing local XHTTP inbound', '1');
+  await open(); await set('Host', 'stale'); await change('已有本地XHTTP 入站', '1');
   assert.equal(dialogs().length, 0);
   for (const patch of [{ inboundsText: input + ' ' }, { disabled: true }]) {
     await update({ inboundsText: input, disabled: false }); await open(); await update(patch);
@@ -137,20 +137,20 @@ try {
   }
   const beforeBad = submissions.length;
   for (const value of ['{', 'null', '{}', '[null]', '[{"id":4,"tag":"bad","protocol":"vless"}]']) {
-    await update({ inboundsText: value, disabled: false }); assert.match(markup(), /Cannot edit XHTTP fields/);
-    assert.equal(control('Existing local XHTTP inbound').props.disabled, true);
+    await update({ inboundsText: value, disabled: false }); assert.match(markup(), /无法编辑XHTTP设置/);
+    assert.equal(control('已有本地XHTTP 入站').props.disabled, true);
   }
   for (const malformed of [{ XHTTP: null }, { XHTTP: [] }, { XHTTP: 5 }, { xmux: [] }, { xmux: false }, { xmux: 0 }]) {
     const bad = parse(input);
     if (Object.hasOwn(malformed, 'XHTTP')) bad[0].transport.XHTTP = malformed.XHTTP;
     else bad[0].xmux = malformed.xmux;
-    await update({ inboundsText: stringify(bad), disabled: false }); await change('Existing local XHTTP inbound', '0');
-    assert.match(markup(), /Cannot edit XHTTP fields/); assert.equal(button('Edit inbound XHTTP fields').props.disabled, true);
+    await update({ inboundsText: stringify(bad), disabled: false }); await change('已有本地XHTTP 入站', '0');
+    assert.match(markup(), /无法编辑XHTTP设置/); assert.equal(button('编辑入站 XHTTP 设置').props.disabled, true);
   }
   // Unknown/illegal fields keep their value until an explicit user Set/Unset.
   const unknown = parse(input); unknown[0].transport.XHTTP.Headers = ['bad']; unknown[0].transport.XHTTP.UplinkChunkSize = {};
   unknown[0].transport.XHTTP.Mode = 'unsupported';
-  await update({ inboundsText: stringify(unknown) }); await open(); await click('Submit XHTTP to local Draft');
+  await update({ inboundsText: stringify(unknown) }); await open(); await click('提交 XHTTP 到本地草稿');
   assert.equal(submissions.at(-1), stringify(unknown));
   assert.equal(submissions.length, beforeBad + 1);
   console.log('InboundXHTTPEditor public interactions: PASS (33 fields, Keep/Set/Unset, exact range/int64/presence, sibling XMUX, only target, no-op/cancel, JSON/shape and stale input isolation)');

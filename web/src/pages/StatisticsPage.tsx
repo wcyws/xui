@@ -64,28 +64,28 @@ export function StatisticsPage() {
  }
  const data = current?.data;
  return <div className="page statistics-page">
-  <PageHeader title="Statistics" subtitle="Node 接收观察历史" />
-  <p>中心接收观察时间不是 Node 采样时间；行 updated_at 不是统一快照时间。结果时间为 UTC，输入需带时区；范围 [from, to) 右端不含。</p>
-  <p>三项原累计 / cycle 用量不是区间消费或速率；cycle 下降不解释为某次 reset。当前 mode 不回算历史，不据历史点判断当前在线、ready 或施限。</p>
-  {!nodes && list?.source === source && !list.result.ok ? <><ReadError error={list.result.error} /><button onClick={() => {invalidate(); setListRetry(n => n+1);}}>重读 Node 列表</button></> : null}
-  {!nodes && !(list?.source === source) ? <p>正在读取 Node 列表…</p> : null}
-  {nodes?.length === 0 ? <p>尚无 Node。</p> : null}
+  <PageHeader title="用量统计" subtitle="查看中心收到的节点资源、流量和客户端用量记录。" />
+  <p>中心接收观察时间不是节点采样时间；行 updated_at 不是统一快照时间。结果时间为 UTC，输入需带时区；范围 [from, to) 右端不含。</p>
+  <p>三项原累计 / cycle 用量不是区间消费或速率；cycle 下降不解释为某次 reset。当前模式不回算历史，不据历史点判断当前在线、就绪或施限。</p>
+  {!nodes && list?.source === source && !list.result.ok ? <><ReadError error={list.result.error} /><button onClick={() => {invalidate(); setListRetry(n => n+1);}}>重读节点列表</button></> : null}
+  {!nodes && !(list?.source === source) ? <p>正在读取节点列表…</p> : null}
+  {nodes?.length === 0 ? <p>尚无节点。</p> : null}
   <form onSubmit={submit} className="statistics-query">
-   <label>Node<select aria-label="Node" value={selected ? nodeId : ''} onChange={e => changeNode(e.target.value)}><option value="">请选择 Node</option>{nodes?.map(n => <option key={n.id} value={n.id}>{n.alias} ({n.id})</option>)}</select></label>
-   <label>from (UTC RFC3339)<input aria-label="from" required placeholder="2026-10-16T00:00:00Z" value={from} onChange={e => {invalidate(); setFrom(e.target.value);}} /></label>
-   <label>to (UTC RFC3339，右端不含)<input aria-label="to" required placeholder="2026-10-17T00:00:00Z" value={to} onChange={e => {invalidate(); setTo(e.target.value);}} /></label>
+   <label>节点<select aria-label="节点" value={selected ? nodeId : ''} onChange={e => changeNode(e.target.value)}><option value="">请选择节点</option>{nodes?.map(n => <option key={n.id} value={n.id}>{n.alias} ({n.id})</option>)}</select></label>
+   <label>起始时间（UTC RFC3339）<input aria-label="起始时间" required placeholder="2026-10-16T00:00:00Z" value={from} onChange={e => {invalidate(); setFrom(e.target.value);}} /></label>
+   <label>结束时间（UTC RFC3339，右端不含）<input aria-label="结束时间" required placeholder="2026-10-17T00:00:00Z" value={to} onChange={e => {invalidate(); setTo(e.target.value);}} /></label>
    <label>每批点数<input aria-label="每批点数" type="number" min="1" max="500" required value={limit} onChange={e => {invalidate(); setLimit(e.target.value);}} /></label>
    <button type="submit" disabled={!selected}>查询历史</button>
   </form>
-  <section aria-label="中心当前 mode" className="panel">
-   <h2>中心当前保存设置；历史点当时 mode 未记录</h2>
-   {!selected ? <p>请选择 Node。</p> : !currentMode ? <p>正在读取当前 mode…</p> : currentMode.result.ok ? <p>{modeNames[currentMode.result.value.node_usage_mode]} ({currentMode.result.value.node_usage_mode})</p> : <>{currentMode.result.error.code === 'NOT_FOUND' ? <p>当前策略未配置（404）。</p> : <p>当前 mode 读取失败。</p>}<ReadError error={currentMode.result.error} /></>}
-   <button disabled={!selected} onClick={() => setModeRetry(n => n+1)}>重读当前 mode</button>
+  <section aria-label="中心当前模式" className="panel">
+   <h2>中心当前保存设置；历史点当时模式未记录</h2>
+   {!selected ? <p>请选择节点。</p> : !currentMode ? <p>正在读取当前模式…</p> : currentMode.result.ok ? <p>{modeNames[currentMode.result.value.node_usage_mode]} ({currentMode.result.value.node_usage_mode})</p> : <>{currentMode.result.error.code === 'NOT_FOUND' ? <p>当前策略未配置（404）。</p> : <p>当前模式读取失败。</p>}<ReadError error={currentMode.result.error} /></>}
+   <button disabled={!selected} onClick={() => setModeRetry(n => n+1)}>重读当前模式</button>
   </section>
-  <section aria-label="Node 接收观察历史" className="panel">
+  <section aria-label="查看中心收到的节点资源、流量和客户端用量记录。" className="panel">
    <h2>历史观察</h2>
-   {!current ? <p>选择 Node 和时间范围后显式查询；本页面只读中心记录。</p> : <>
-    <p>所查范围 [{data?.from ?? current.query.from}, {data?.to ?? current.query.to})，Node {current.query.nodeId}，每批 {current.query.limit} 点。</p>
+   {!current ? <p>选择节点和时间范围后显式查询；本页面只读中心记录。</p> : <>
+    <p>所查范围 [{data?.from ?? current.query.from}, {data?.to ?? current.query.to}），节点 {current.query.nodeId}，每批 {current.query.limit} 点。</p>
     <button onClick={() => void load(current.query)}>重读当前范围</button>
     {current.loading ? <p role="status">正在读取历史…</p> : null}
     {current.error ? <><p>{data ? '续读失败；保留已加载点，本次快照尚未读完。' : '历史读取失败。'}</p><ReadError error={current.error} /></> : null}
@@ -94,10 +94,10 @@ export function StatisticsPage() {
      <p>已加载 {data.items.length} 点；首个接收时间：{data.items[0]?.received_at ?? '—'}；最后接收时间：{data.items[data.items.length-1]?.received_at ?? '—'}；{data.next_cursor ? '还有记录' : '已读完本次快照'}。</p>
      {data.items.length === 0 ? <p>此范围没有接收观察记录；未补零。</p> : <>
       <TrafficHistoryChart data={data} />
-      <div className="statistics-table"><table><caption>精确原始计量（B）与逐行时间</caption><thead><tr>{['sample_id','source','state','received_at (UTC)','inbound_total (B)','outbound_total (B)','cycle_usage (B)','row updated_at (UTC)'].map(h => <th key={h}>{h}</th>)}</tr></thead><tbody>
+      <div className="statistics-table"><table><caption>精确原始计量（B）与逐行时间</caption><thead><tr>{['sample_id','source','state','接收时间（UTC）','入站总量（B）','出站总量（B）','周期用量（B）','记录更新时间（UTC）'].map(h => <th key={h}>{h}</th>)}</tr></thead><tbody>
        {data.items.map(item => <tr key={item.sample_id}><td>{item.sample_id}</td><td>{item.source ?? '—'}</td><td>{item.state}</td><td>{item.received_at}</td><td>{item.node?.inbound_total ?? '—'}</td><td>{item.node?.outbound_total ?? '—'}</td><td>{item.node?.cycle_usage ?? '—'}</td><td>{item.node?.updated_at ?? '—'}</td></tr>)}
       </tbody></table></div>
-      <p>available：可用原值（含真实 0）；traffic_error：流量段失败；source_mismatch：来源不可消费；node_missing：来源合法但缺 Node 行。</p>
+      <p>available：可用原值（含真实 0）；traffic_error：流量段失败；source_mismatch：来源不可消费；node_missing：来源合法但缺节点行。</p>
      </>}
      {data.next_cursor ? <button disabled={current.loading} onClick={() => void load(current.query, data.next_cursor!)}>{current.error ? '重试继续加载' : '继续加载'}</button> : null}
     </> : null}

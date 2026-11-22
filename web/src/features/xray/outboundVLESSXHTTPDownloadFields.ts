@@ -21,22 +21,22 @@ export const downloadEndpointFields: FieldDefinition[] = [
 ];
 export const downloadSecurityKind: FieldDefinition = { name: 'Kind', kind: 'string' };
 const hints: Record<string, string> = {
-  NoSSEHeader: 'Server SSE response header; saved and output, not consumed by this client.',
-  ScMaxBufferedPosts: 'Server upload queue; saved and output, not consumed by this client.',
-  ScStreamUpServerSecs: 'Server response timing; saved and output, not consumed by this client.',
-  ServerMaxHeaderBytes: 'Server header limit; saved and output, not consumed by this client.',
-  Mode: 'Saved and validated mode. The independent download request uses GET with the parent session.',
-  SessionIDTable: 'Saved and output; this download reuses the parent session ID.',
-  SessionIDLength: 'Saved and output; this download reuses the parent session ID.',
-  SeqPlacement: 'Saved and output; this download GET sends no upload sequence.',
-  SeqKey: 'Saved and output; this download GET sends no upload sequence.',
-  UplinkDataPlacement: 'Saved and output; this download GET has no upload body.',
-  UplinkDataKey: 'Saved and output; this download GET has no upload body.',
-  UplinkHTTPMethod: 'Saved and validated; this download request uses GET.',
-  UplinkChunkSize: 'Saved and output; this download GET has no upload body.',
-  NoGRPCHeader: 'Saved and output; this download GET has no upload body.',
-  ScMaxEachPostBytes: 'Saved and output; upload packet size does not control this download GET.',
-  ScMinPostsIntervalMs: 'Saved and output; upload interval does not control this download GET.',
+  NoSSEHeader: '服务端 SSE 响应头，保存并输出，当前客户端不使用。',
+  ScMaxBufferedPosts: '服务端上传队列，保存并输出，当前客户端不使用。',
+  ScStreamUpServerSecs: '服务端响应时序，保存并输出，当前客户端不使用。',
+  ServerMaxHeaderBytes: '服务端头部限制，保存并输出，当前客户端不使用。',
+  Mode: '保存并校验此模式。独立下载通过父会话发送 GET。',
+  SessionIDTable: '保存并输出，下载复用父会话 ID。',
+  SessionIDLength: '保存并输出，下载复用父会话 ID。',
+  SeqPlacement: '保存并输出，下载 GET 不发送上传序号。',
+  SeqKey: '保存并输出，下载 GET 不发送上传序号。',
+  UplinkDataPlacement: '保存并输出，下载 GET 没有上传正文。',
+  UplinkDataKey: '保存并输出，下载 GET 没有上传正文。',
+  UplinkHTTPMethod: '保存并校验，下载使用 GET。',
+  UplinkChunkSize: '保存并输出，下载 GET 没有上传正文。',
+  NoGRPCHeader: '保存并输出，下载 GET 没有上传正文。',
+  ScMaxEachPostBytes: '保存并输出，上传包大小不影响此下载 GET。',
+  ScMinPostsIntervalMs: '保存并输出，上传间隔不影响此下载 GET。',
 };
 export const downloadXHTTPGroups = xhttpGroups.map((group) => ({
   ...group,
@@ -44,13 +44,13 @@ export const downloadXHTTPGroups = xhttpGroups.map((group) => ({
 }));
 export const downloadXHTTPFields = downloadXHTTPGroups.flatMap((group) => group.fields);
 function object(value: unknown, path: string): Row {
-  if (value != null && !isObject(value)) throw new Error(`${path} must be an object, absent or null.`);
+  if (value != null && !isObject(value)) throw new Error(`${path} 必须是对象、缺失或 null。`);
   return (value ?? {}) as Row;
 }
 export function readDownloadObjects(endpoint: Row) {
   const download = object(endpoint.download_settings, 'download_settings');
   const transport = object(download.transport, 'download_settings.transport');
-  if (transport.Kind != null && transport.Kind !== '' && transport.Kind !== 'xhttp') throw new Error('download_settings transport must be XHTTP.');
+  if (transport.Kind != null && transport.Kind !== '' && transport.Kind !== 'xhttp') throw new Error('download_settings 的传输必须是 XHTTP。');
   const xhttp = object(transport.XHTTP, 'download_settings.transport.XHTTP');
   const security = object(download.security, 'download_settings.security');
   const tls = object(security.TLS, 'download_settings.security.TLS'),

@@ -5,19 +5,19 @@ type Row = Record<string, unknown>;
 export type ObjectAction = 'keep' | 'use' | 'unset';
 export type SockoptInbound = Row & { id: string; tag: string; protocol: string; transport?: Row; security?: Row };
 export const sockoptGroups: { title: string; fields: FieldDefinition[] }[] = [
-  { title: 'Common socket options', fields: [
-    { name: 'mark', kind: 'int32' }, { name: 'tproxy', kind: 'string', hint: 'For example off, redirect or tproxy.' },
+  { title: '通用套接字选项', fields: [
+    { name: 'mark', kind: 'int32' }, { name: 'tproxy', kind: 'string', hint: '例如 off、redirect 或 tproxy。' },
     { name: 'acceptProxyProtocol', kind: 'boolean' },
-    { name: 'domainStrategy', kind: 'string', hint: 'For example AsIs, UseIP, UseIPv6v4, UseIPv6, UseIPv4v6, UseIPv4 or the Force variants. Backend checks the strategy.' },
+    { name: 'domainStrategy', kind: 'string', hint: '例如 AsIs、UseIP、UseIPv6v4、UseIPv6、UseIPv4v6、UseIPv4 或 Force 系列，由后端校验策略。' },
     { name: 'dialerProxy', kind: 'string' },
   ] },
-  { title: 'TCP and interface', fields: [
+  { title: 'TCP 与网络接口', fields: [
     { name: 'tcpKeepAliveInterval', kind: 'int32' }, { name: 'tcpKeepAliveIdle', kind: 'int32' },
-    { name: 'tcpCongestion', kind: 'string', hint: 'For example bbr, cubic or reno.' },
+    { name: 'tcpCongestion', kind: 'string', hint: '例如 bbr、cubic 或 reno。' },
     { name: 'tcpWindowClamp', kind: 'int32' }, { name: 'tcpMaxSeg', kind: 'int32' },
     { name: 'penetrate', kind: 'boolean' }, { name: 'tcpUserTimeout', kind: 'int32' },
     { name: 'v6only', kind: 'boolean' }, { name: 'interface', kind: 'string' }, { name: 'tcpMptcp', kind: 'boolean' },
-    { name: 'addressPortStrategy', kind: 'string', hint: 'For example none, SrvPortOnly, SrvAddressOnly, SrvPortAndAddress, TxtPortOnly, TxtAddressOnly or TxtPortAndAddress. Backend checks the strategy.' },
+    { name: 'addressPortStrategy', kind: 'string', hint: '例如 none、SrvPortOnly、SrvAddressOnly、SrvPortAndAddress、TxtPortOnly、TxtAddressOnly 或 TxtPortAndAddress，由后端校验策略。' },
   ] },
 ];
 export const sockoptScalars = sockoptGroups.flatMap((group) => group.fields);
@@ -32,14 +32,14 @@ export type FastOpenEdit = { action: 'keep' | 'set' | 'unset'; type: 'boolean' |
 const isObject = (value: unknown): value is Row => value !== null && typeof value === 'object' && !Array.isArray(value) && !isLosslessNumber(value);
 export const readSockoptInbounds: (text: string) => SockoptInbound[] = readXHTTPInbounds;
 export function readSockoptObject(inbound: SockoptInbound) {
-  if (!inbound || !['vless', 'hysteria2'].includes(inbound.protocol)) throw new Error('Select an existing VLESS or Hysteria2.');
+  if (!inbound || !['vless', 'hysteria2'].includes(inbound.protocol)) throw new Error('请选择已有 VLESS 或 Hysteria2 配置。');
   return readSockoptValue(inbound.sockopt);
 }
 export function readSockoptValue(value: unknown) {
-  if (value != null && !isObject(value)) throw new Error('Selected sockopt must be an object, absent or null.');
+  if (value != null && !isObject(value)) throw new Error('所选 sockopt 必须是对象、缺失或 null。');
   const sockopt = (value ?? {}) as Row;
-  if (sockopt.happyEyeballs != null && !isObject(sockopt.happyEyeballs)) throw new Error('happyEyeballs must be an object, absent or null.');
-  if (sockopt.customSockopt != null && (!Array.isArray(sockopt.customSockopt) || !sockopt.customSockopt.every(isObject))) throw new Error('customSockopt must be an array of objects, absent or null.');
+  if (sockopt.happyEyeballs != null && !isObject(sockopt.happyEyeballs)) throw new Error('happyEyeballs 必须是对象、缺失或 null。');
+  if (sockopt.customSockopt != null && (!Array.isArray(sockopt.customSockopt) || !sockopt.customSockopt.every(isObject))) throw new Error('customSockopt 必须是对象数组、缺失或 null。');
   return sockopt;
 }
 export function customSockoptEdits(sockopt: Row): CustomSockoptEdit[] {
@@ -52,11 +52,11 @@ export function fastOpenEdit(sockopt: Row): FastOpenEdit {
 }
 function fastOpenValue(edit: FastOpenEdit) {
   if (edit.type === 'boolean') {
-    if (!['true', 'false'].includes(edit.booleanText)) throw new Error('Choose true or false.');
+    if (!['true', 'false'].includes(edit.booleanText)) throw new Error('请选择 true 或 false。');
     return edit.booleanText === 'true';
   }
   const match = /^-?(0|[1-9]\d*)(\.\d+)?([eE][+-]?\d+)?$/.exec(edit.numberText);
-  if (!match || match[0] !== edit.numberText || !Number.isFinite(Number(edit.numberText))) throw new Error('Use a finite JSON number, without surrounding spaces.');
+  if (!match || match[0] !== edit.numberText || !Number.isFinite(Number(edit.numberText))) throw new Error('请输入有限的 JSON 数字，前后不加空格。');
   return new LosslessNumber(edit.numberText);
 }
 export function fastOpenError(edit: FastOpenEdit): string | null {

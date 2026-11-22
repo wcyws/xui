@@ -21,28 +21,28 @@ export function OutboundSockoptEditor({ outboundsText, disabled, onSubmit }: {
     catch (cause) { shapeError = cause instanceof Error ? cause.message : String(cause); }
   }
   const current = opened && !disabled && opened.text === outboundsText && !shapeError;
-  return <section className="inbound-xhttp" aria-label="Outbound Sockopt editor">
-    <h3>Outbound Sockopt fields</h3>
-    <p className="muted">Select an existing Freedom/VLESS/Hysteria2/SOCKS5/HTTP/WireGuard outbound in this local Draft. Submit locally, then Save Draft centrally and use explicit Push to apply. Saving and compiling do not guarantee every socket option takes effect on every platform or UDP tunnel. HTTP remains TCP only.</p>
-    {inputs.error || shapeError ? <p role="alert" className="draft-edit-error">Cannot edit Sockopt fields: {inputs.error || shapeError} Original JSON is kept.</p> : null}
-    {!inputs.error && available.length === 0 ? <p>No existing Freedom/VLESS/Hysteria2/SOCKS5/HTTP/WireGuard outbounds in the local Draft.</p> : null}
+  return <section className="inbound-xhttp" aria-label="出站Sockopt编辑器">
+    <h3>出站Sockopt设置</h3>
+    <p className="muted">选择已有 Freedom/VLESS/Hysteria2/SOCKS5/HTTP/WireGuard 出站。提交并保存后手动下发。套接字选项的实际效果由平台或 UDP 隧道决定，HTTP 仍仅支持 TCP。</p>
+    {inputs.error || shapeError ? <p role="alert" className="draft-edit-error">无法编辑Sockopt设置： {inputs.error || shapeError} 已保留原始 JSON。</p> : null}
+    {!inputs.error && available.length === 0 ? <p>本地草稿中没有Freedom/VLESS/Hysteria2/SOCKS5/HTTP/WireGuard 出站。</p> : null}
     {available.length > 0 || inputs.error ? <>
-      <label>Existing local Sockopt outbound
-        <select aria-label="Existing local Sockopt outbound" value={selected} disabled={disabled || !!inputs.error}
+      <label>已有本地Sockopt 出站
+        <select aria-label="已有本地Sockopt 出站" value={selected} disabled={disabled || !!inputs.error}
           onChange={(event) => { setSelected(event.target.value); setOpened(null); }}>
-          <option value="">Select an existing Freedom/VLESS/Hysteria2/SOCKS5/HTTP/WireGuard outbound</option>
+          <option value="">选择已有Freedom/VLESS/Hysteria2/SOCKS5/HTTP/WireGuard 出站</option>
           {available.map(({ row, index }) => <option key={index} value={String(index)}>{row.id} · {row.tag} · {row.protocol}</option>)}
         </select>
       </label>
       <button type="button" disabled={disabled || !!inputs.error || !!shapeError || selected === ''}
-        onClick={() => setOpened({ index: Number(selected), text: outboundsText })}>Edit outbound Sockopt fields</button>
+        onClick={() => setOpened({ index: Number(selected), text: outboundsText })}>编辑出站 Sockopt 设置</button>
     </> : null}
-    {current ? <SockoptFields source={inputs.rows[opened.index]} label="Edit outbound Sockopt fields" onCancel={() => setOpened(null)}
+    {current ? <SockoptFields source={inputs.rows[opened.index]} label="编辑出站 Sockopt 设置" onCancel={() => setOpened(null)}
       onSubmit={(...edits) => { onSubmit(submitOutboundSockoptFields(outboundsText, opened.index, ...edits)); setOpened(null); }} >
-      <dl className="kv">{['id', 'tag', 'protocol', 'send_through', 'dependency_outbound_id'].map((name) => <div key={name}><dt>{name} (read-only)</dt><dd><code>{originalValue(inputs.rows[opened.index], name)}</code></dd></div>)}
+      <dl className="kv">{['id', 'tag', 'protocol', 'send_through', 'dependency_outbound_id'].map((name) => <div key={name}><dt>{name} （只读）</dt><dd><code>{originalValue(inputs.rows[opened.index], name)}</code></dd></div>)}
         {['vless', 'hysteria2'].includes(inputs.rows[opened.index].protocol) ? <>
-          <dt>transport (read-only)</dt><dd><code>{outboundHysteriaTLSReadOnly(inputs.rows[opened.index], [inputs.rows[opened.index].protocol, 'transport', 'Kind'])}</code></dd>
-          <dt>security (read-only)</dt><dd><code>{outboundHysteriaTLSReadOnly(inputs.rows[opened.index], [inputs.rows[opened.index].protocol, 'security', 'Kind'])}</code></dd>
+          <dt>传输方式（只读）</dt><dd><code>{outboundHysteriaTLSReadOnly(inputs.rows[opened.index], [inputs.rows[opened.index].protocol, 'transport', 'Kind'])}</code></dd>
+          <dt>安全方式（只读）</dt><dd><code>{outboundHysteriaTLSReadOnly(inputs.rows[opened.index], [inputs.rows[opened.index].protocol, 'security', 'Kind'])}</code></dd>
         </> : null}</dl>
     </SockoptFields> : null}
   </section>;

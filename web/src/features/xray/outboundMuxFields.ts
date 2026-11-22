@@ -5,13 +5,13 @@ import { applyFields, type FieldDefinition, type FieldEdits } from './xhttpField
 export const muxProtocols = ['freedom', 'blackhole', 'vless', 'hysteria2', 'socks', 'http', 'wireguard'];
 export const muxFields: FieldDefinition[] = [
   { name: 'enabled', kind: 'boolean' },
-  { name: 'concurrency', kind: 'int16', hint: 'Signed int16: -32768..32767.' },
-  { name: 'xudpConcurrency', kind: 'int16', hint: 'Signed int16: -32768..32767.' },
-  { name: 'xudpProxyUDP443', kind: 'string', hint: 'reject, allow or skip. Other strings are kept; Compile reports unsupported policies. An empty string is saved as empty and only renders as reject.' },
+  { name: 'concurrency', kind: 'int16', hint: '有符号 int16：−32768 至 32767。' },
+  { name: 'xudpConcurrency', kind: 'int16', hint: '有符号 int16：−32768 至 32767。' },
+  { name: 'xudpProxyUDP443', kind: 'string', hint: '可用 reject、allow 或 skip。其他字符串按输入保存，编译将报告不支持的策略。空字符串按空值保存，仅在渲染时采用 reject。' },
 ];
 export type MuxAction = 'keep' | 'use' | 'unset';
 export function readMuxObject(outbound: ProxyOutbound): Record<string, unknown> {
-  if (outbound.mux != null && !isObject(outbound.mux)) throw new Error('Selected mux must be an object, absent or null.');
+  if (outbound.mux != null && !isObject(outbound.mux)) throw new Error('所选 mux 必须是对象、缺失或 null。');
   return outbound.mux ?? {} as Record<string, unknown>;
 }
 export function submitOutboundMuxFields(text: string, index: number, action: MuxAction, edits: FieldEdits) {

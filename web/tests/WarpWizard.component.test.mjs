@@ -44,48 +44,48 @@ try {
   const click = async name => { assert.equal(button(name).props.disabled ?? false, false, name); await act(async () => { button(name).props.onClick(); }); };
   const change = async (label, next) => { await act(async () => control(label).props.onChange({ target: { value: next } })); };
   const update = async patch => { props = { ...props, ...patch }; await act(async () => renderer.update(React.createElement(WarpWizard, props))); };
-  const open = () => click('Prepare WARP outbound');
+  const open = () => click('准备 WARP 出站');
   const markup = () => JSON.stringify(renderer.toJSON());
-  await open(); await click('Generate WARP parameters');
+  await open(); await click('生成 WARP 参数');
   assert.equal(submitted.length, 0); assert.ok(!markup().includes('secret-token') && !markup().includes('secret-device') && !markup().includes('same-response'));
   let downloaded, clicked = false, revoked;
   URL.createObjectURL = blob => { downloaded = blob; return 'blob:warp-original'; };
   URL.revokeObjectURL = url => { revoked = url; };
   globalThis.document = { createElement: name => { assert.equal(name, 'a'); return { click() { clicked = true; } }; } };
-  await click('Download WARP account original');
+  await click('下载原 WARP 账户文件');
   assert.equal(clicked, true); assert.equal(revoked, 'blob:warp-original'); assert.deepEqual(JSON.parse(await downloaded.text()), account);
-  await change('WARP outbound tag', ' authored warp '); await click('Add WARP to local Draft');
+  await change('WARP 出站标签', ' authored warp '); await click('将 WARP 加入本地草稿');
   assert.equal(parse(submitted[0])[2].tag, ' authored warp '); assert.equal(submitted.length, 1);
 
-  await open(); await change('WARP account source', 'import');
+  await open(); await change('WARP 账户来源', 'import');
   for (const [key, raw] of Object.entries({ device_id: ' device ', access_token: ' token ', private_key: ' private ' })) await change('WARP '+key, raw);
   assert.equal(control('WARP access_token').props.type, 'password'); assert.equal(control('WARP private_key').props.type, 'password');
-  failure = true; await click('Import WARP parameters');
+  failure = true; await click('导入 WARP 参数');
   assert.deepEqual(requests.at(-1).input, { device_id: ' device ', access_token: ' token ', private_key: ' private ' });
   assert.equal(control('WARP access_token').props.value, ' token '); assert.ok(markup().includes('failed-import'));
-  assert.equal(submitted.length, 1); await click('Cancel WARP preparation'); failure = false;
+  assert.equal(submitted.length, 1); await click('取消准备 WARP'); failure = false;
 
   deferred = true;
   for (const invalidation of ['cancel', 'source', 'input', 'text', 'disabled', 'api']) {
     await update({ client, outboundsText: input, disabled: false }); await open();
-    await change('WARP account source', invalidation === 'input' ? 'import' : 'generate');
+    await change('WARP 账户来源', invalidation === 'input' ? 'import' : 'generate');
     if (invalidation === 'input') {
       for (const key of ['device_id', 'access_token', 'private_key']) await change('WARP '+key, 'original');
-      await click('Import WARP parameters');
-    } else await click('Generate WARP parameters');
+      await click('导入 WARP 参数');
+    } else await click('生成 WARP 参数');
     const request = requests.at(-1);
-    if (invalidation === 'cancel') await click('Cancel WARP preparation');
-    if (invalidation === 'source') await change('WARP account source', 'import');
+    if (invalidation === 'cancel') await click('取消准备 WARP');
+    if (invalidation === 'source') await change('WARP 账户来源', 'import');
     if (invalidation === 'input') await change('WARP device_id', 'changed');
     if (invalidation === 'text') { await update({ outboundsText: input+' ' }); await update({ outboundsText: input }); }
     if (invalidation === 'disabled') { await update({ disabled: true }); await update({ disabled: false }); }
     if (invalidation === 'api') { await update({ client: { ...client } }); await update({ client }); }
     assert.equal(request.signal.aborted, true, invalidation);
     await act(async () => request.resolve()); assert.equal(submitted.length, 1);
-    assert.equal(button('Add WARP to local Draft'), undefined);
-    if (button('Cancel WARP preparation')) await click('Cancel WARP preparation');
+    assert.equal(button('将 WARP 加入本地草稿'), undefined);
+    if (button('取消准备 WARP')) await click('取消准备 WARP');
   }
-  await open(); await change('WARP account source', 'generate'); await click('Generate WARP parameters');
+  await open(); await change('WARP 账户来源', 'generate'); await click('生成 WARP 参数');
   const outstanding = requests.at(-1);
   await act(async () => renderer.unmount()); renderer = null;
   assert.equal(outstanding.signal.aborted, true); await act(async () => outstanding.resolve());

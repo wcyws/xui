@@ -1,3 +1,4 @@
+import { stateLabel, taskFieldLabels } from '../components/taskLabels';
 /**
  * Explicit saved-configuration Push and manual exact-ID Task reads, alongside
  * the existing rich task history. Revision/compile/rollback remain deferred.
@@ -13,10 +14,10 @@ function RequestError({ error, title }: { error: ApiError; title: string }) {
     <div>
       <ErrorBlock error={error} title={title} />
       <dl className="kv">
-        {error.code ? <><dt>code</dt><dd>{error.code}</dd></> : null}
-        {error.requestId ? <><dt>request_id</dt><dd>{error.requestId}</dd></> : null}
+        {error.code ? <><dt>错误码</dt><dd>{error.code}</dd></> : null}
+        {error.requestId ? <><dt>请求 ID</dt><dd>{error.requestId}</dd></> : null}
         {error.details !== undefined ? (
-          <><dt>details</dt><dd><pre>{JSON.stringify(error.details, null, 2)}</pre></dd></>
+          <><dt>详情</dt><dd><pre>{JSON.stringify(error.details, null, 2)}</pre></dd></>
         ) : null}
       </dl>
     </div>
@@ -64,57 +65,65 @@ function SavedConfigPush() {
   }
 
   return (
-    <section className="panel" aria-label="Saved configuration Push">
-      <div className="panel__head"><h2>Push saved configuration</h2></div>
-      <p>Apply the centrally saved configuration to the selected node. This replaces its local configuration.</p>
-      {nodes.loading ? <Spinner label="Loading nodes…" /> : null}
-      {nodes.error ? <RequestError error={nodes.error} title="Failed to load nodes" /> : null}
-      {nodes.data && nodes.data.length === 0 ? <EmptyState>No nodes registered.</EmptyState> : null}
+    <section className="panel" aria-label="下发已保存配置">
+      <div className="panel__head"><h2>下发已保存配置</h2></div>
+      <p>将中心已保存的配置应用到所选节点，替换该节点的本地配置。</p>
+      <div className="setup-note">
+        <strong>首次下发准备</strong>
+        <ol>
+          <li>在<a href={selectedNode ? `/nodes?quota=${encodeURIComponent(selectedNode.id)}#node-quota` : '/nodes#saved-nodes'}>节点工作区设置额度与计量方式</a>。</li>
+          <li>在<a href={selectedNode ? `/nodes/${encodeURIComponent(selectedNode.id)}/xray` : '/xray'}>Xray 配置</a>中填写内核类型、目标版本及与初始化一致的 API 地址，添加至少一个业务入站，并保存完整草稿。</li>
+          <li>如需授权客户端，请在<a href="/clients">客户端</a>创建或选择身份，保存该身份与此节点业务入站的绑定。在同一客户端的“客户端额度 B 流量策略”中填写额度、选择启用或停用，保存后回到本页下发。</li>
+        </ol>
+      </div>
+      {nodes.loading ? <Spinner label="正在读取节点…" /> : null}
+      {nodes.error ? <RequestError error={nodes.error} title="节点列表读取失败" /> : null}
+      {nodes.data && nodes.data.length === 0 ? <EmptyState>尚未添加节点。</EmptyState> : null}
       {nodes.data && nodes.data.length > 0 ? (
         <>
-          <label htmlFor="deployment-node">Select a node</label>
+          <label htmlFor="deployment-node">选择节点</label>
           <select
             id="deployment-node"
             value={selectedNodeId}
             disabled={busy !== null}
             onChange={(event) => setSelectedNodeId(event.target.value)}
           >
-            <option value="">Choose a node</option>
+            <option value="">请选择节点</option>
             {nodes.data.map((node) => (
               <option key={node.id} value={node.id}>{node.alias} ({node.id})</option>
             ))}
           </select>
           <button className="link-button" type="button" disabled={!selectedNode || busy !== null} onClick={push}>
-            Push saved configuration
+            下发已保存配置
           </button>
         </>
       ) : null}
-      {busy === 'push' ? <Spinner label="Submitting Push…" /> : null}
+      {busy === 'push' ? <Spinner label="正在提交下发请求…" /> : null}
       {pushError ? (
         <RequestError
           error={pushError}
-          title={pushError.cause === 'backend_error' ? 'Push request rejected' : 'Application result unknown'}
+          title={pushError.cause === 'backend_error' ? '下发请求被拒绝' : '应用结果未知'}
         />
       ) : null}
       {task ? (
-        <section aria-label={`Saved Push Task ${task.id}`}>
+        <section aria-label={`配置下发任务 ${task.id}`}>
           <div className="panel__head">
-            <h3>Last accepted Task</h3>
-            <button className="link-button" type="button" disabled={busy !== null} onClick={refresh}>Refresh</button>
+            <h3>最近受理的任务</h3>
+            <button className="link-button" type="button" disabled={busy !== null} onClick={refresh}>刷新</button>
           </div>
           <p role="status">
-            {!hasRefreshed ? 'Push accepted; application is not yet confirmed. Refresh to read the result.'
-              : task.status === 'succeeded' && task.phase === 'applied' ? 'Application completed.'
-                : task.status === 'failed' && task.phase === 'unknown' ? 'Application result unknown.'
-                  : `Task status: ${task.status}; phase: ${task.phase}`}
+            {!hasRefreshed ? '下发请求已受理，尚未确认应用成功。请刷新查看结果。'
+              : task.status === 'succeeded' && task.phase === 'applied' ? '配置已应用。'
+                : task.status === 'failed' && task.phase === 'unknown' ? '应用结果未知。'
+                  : `任务状态：${stateLabel(task.status)}，阶段：${stateLabel(task.phase)}`}
           </p>
-          {busy === 'refresh' ? <Spinner label="Refreshing Task…" /> : null}
-          {refreshError ? <RequestError error={refreshError} title="Refresh failed; showing last Task response" /> : null}
+          {busy === 'refresh' ? <Spinner label="正在刷新任务…" /> : null}
+          {refreshError ? <RequestError error={refreshError} title="刷新失败，显示上次读取的任务结果" /> : null}
           <dl className="kv task-details">
             {(['id', 'kind', 'node_id', 'status', 'phase', 'progress', 'created_at', 'updated_at'] as const).map((field) => (
-              <Fragment key={field}><dt>{field}</dt><dd>{task[field] ?? '—'}</dd></Fragment>
+              <Fragment key={field}><dt>{taskFieldLabels[field]}</dt><dd>{field === 'kind' || field === 'status' || field === 'phase' ? stateLabel(task[field]) : task[field] ?? '—'}</dd></Fragment>
             ))}
-            <dt>payload</dt>
+            <dt>任务数据</dt>
             <dd><pre className="task-payload">{JSON.stringify(task.payload, null, 2)}</pre></dd>
           </dl>
         </section>
@@ -129,22 +138,22 @@ export function DeploymentsPage() {
   return (
     <div className="page">
       <PageHeader
-        title="Deployments"
-        subtitle="Saved configuration Push and deployment task history"
+        title="部署应用"
+        subtitle="将中心已保存配置下发到节点，并查看部署任务记录。"
       />
 
       <SavedConfigPush />
 
-      {loading ? <Spinner label="Loading deployments…" /> : null}
-      {error ? <ErrorBlock error={error} title="Failed to load deployments" /> : null}
+      {loading ? <Spinner label="正在读取部署记录…" /> : null}
+      {error ? <ErrorBlock error={error} title="部署记录读取失败" /> : null}
 
       {data && data.length === 0 ? (
-        <EmptyState>No deployment tasks recorded.</EmptyState>
+        <EmptyState>暂无部署任务记录。</EmptyState>
       ) : null}
 
       {data && data.length > 0
         ? data.map((task) => (
-            <section className="panel" key={task.id} aria-label={`Deployment task ${task.id}`}>
+            <section className="panel" key={task.id} aria-label={`部署任务 ${task.id}`}>
               <TaskCard task={task} />
               <Logs logs={task.logs} />
             </section>

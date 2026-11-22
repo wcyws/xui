@@ -44,10 +44,10 @@ export function DraftExport({ client, nodeId, disabled }: { client: ApiClient; n
   }
 
   return <div>
-    <button type="button" disabled={disabled || state.pending} onClick={() => download('json')}>Download saved Draft JSON</button>
-    <button type="button" disabled={disabled || state.pending} onClick={() => download('yaml')}>Download saved Draft YAML</button>
-    <p className="muted">Downloads the central saved Draft. Unsaved edits are not included.</p>
-    {state.pending ? <p role="status">Downloading saved Draft…</p> : null}
-    {state.error ? <ErrorBlock error={state.error} title="Saved Draft download failed" /> : null}
+    <button type="button" disabled={disabled || state.pending} onClick={() => download('json')}>下载已保存的 JSON 草稿</button>
+    <button type="button" disabled={disabled || state.pending} onClick={() => download('yaml')}>下载已保存的 YAML 草稿</button>
+    <p className="muted">下载中心已保存的草稿，本地未保存的修改不包含在内。</p>
+    {state.pending ? <p role="status">正在下载已保存草稿…</p> : null}
+    {state.error ? <ErrorBlock error={state.error} title="草稿下载失败" /> : null}
   </div>;
 }

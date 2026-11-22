@@ -8,9 +8,9 @@ export { vlessRealityFields };
 export function readOutboundVLESSRealityObjects(outbound: ReturnType<typeof readVLESSUpstreamOutbounds>[number]) {
   const objects = readVLESSUpstreamObjects(outbound);
   if (objects.transport.Kind !== 'xhttp' && objects.transport.Kind !== 'grpc') {
-    throw new Error('Selected ordinary VLESS transport must be XHTTP or gRPC.');
+    throw new Error('所选普通 VLESS 传输必须是 XHTTP 或 gRPC。');
   }
-  if (objects.security.Kind !== 'reality') throw new Error('Selected ordinary VLESS security must be REALITY with Kind reality.');
+  if (objects.security.Kind !== 'reality') throw new Error('所选普通 VLESS 安全设置必须是 Kind 为 reality 的 REALITY。');
   return { ...objects, reality: objects.security.Reality as Record<string, unknown> };
 }
 

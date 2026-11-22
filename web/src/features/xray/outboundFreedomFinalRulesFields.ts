@@ -2,7 +2,7 @@ import { isLosslessNumber } from 'lossless-json';
 import { applyFields, fieldEdits, fieldError, type FieldDefinition, type FieldEdits } from './xhttpFields';
 import type { PresenceAction, Row } from './finalMaskFields';
 
-export const finalRuleFields: FieldDefinition[] = [{ name: 'action', kind: 'string', hint: 'Core uses allow or block. Empty, whitespace and unknown values are kept exactly; no default is supplied.' }];
+export const finalRuleFields: FieldDefinition[] = [{ name: 'action', kind: 'string', hint: '内核使用 allow 或 block。空值、空格及未知值按原样保留，不自动填入默认值。' }];
 export const finalPortFields: FieldDefinition[] = ['from', 'to'].map((name) => ({ name, kind: 'uint32' }));
 export const finalDelayFields: FieldDefinition[] = ['from', 'to'].map((name) => ({ name, kind: 'int32' }));
 type ListEdit<T> = { action: PresenceAction; rows: T[]; nextKey: number };
@@ -17,17 +17,17 @@ export type FinalRulesEdit = ListEdit<FinalRuleEdit>;
 const isObject = (value: unknown): value is Row => value !== null && typeof value === 'object' && !Array.isArray(value) && !isLosslessNumber(value);
 export function readFreedomFinalRules(value: Row): Row[] {
   if (value.final_rules != null && (!Array.isArray(value.final_rules) || !value.final_rules.every(isObject))) {
-    throw new Error('final_rules must be an array of objects, absent or null.');
+    throw new Error('final_rules 必须是对象数组、缺失或 null。');
   }
   const rules = (value.final_rules ?? []) as Row[];
   for (const rule of rules) {
     for (const name of ['network', 'ip']) {
       if (rule[name] != null && (!Array.isArray(rule[name]) || !(rule[name] as unknown[]).every((entry) => typeof entry === 'string'))) {
-        throw new Error(`final_rules.${name} must be an array of strings, absent or null.`);
+        throw new Error(`final_rules.${name} 必须是字符串数组、缺失或 null。`);
       }
     }
-    if (rule.port != null && (!Array.isArray(rule.port) || !rule.port.every(isObject))) throw new Error('final_rules.port must be an array of objects, absent or null.');
-    if (rule.block_delay != null && !isObject(rule.block_delay)) throw new Error('final_rules.block_delay must be an object, absent or null.');
+    if (rule.port != null && (!Array.isArray(rule.port) || !rule.port.every(isObject))) throw new Error('final_rules.port 必须是对象数组、缺失或 null。');
+    if (rule.block_delay != null && !isObject(rule.block_delay)) throw new Error('final_rules.block_delay 必须是对象、缺失或 null。');
   }
   return rules;
 }
