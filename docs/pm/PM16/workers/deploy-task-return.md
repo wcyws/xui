@@ -27,3 +27,18 @@ Worker 以原组件测试证明受理链接使用原编码 ID、重新挂载仍�
 PM 用独立资源和正常嵌入式 SPA 验证一次显式下发获 202、点击精确详情读取原 ID、离开重开部署后用页面入口从原列表选择同 ID，核实际结果及找回全程新增下发为零；以原请求/结果、原日志和页面实见相互核对。复用 [#2260 固定版正式脱敏结果](https://github.com/wcyws/xui/issues/2260#issuecomment-7080179526) 对节点成功执行的证明。产品与领域说明沿唯一 PR，固定安装包沿原 `Dockerfile`、`tools/release/controller/package.sh` 和 `install.sh` 验证、发布。
 
 本任只交上述一个导航结果。Worker 完成、正式 delivered、自然结束后由 PM 独立验收与归档。PM 本任到正常入口独验、合并、可安装固定版、直属 W 收口和向主管正式脱敏交付。北京时间 **2026 年 11 月 23 日 00:00** 是两级及所有继任共同的最迟收口点。提早留出单写交回、实际归档及主管定稿时间。涉及 Task 历史/运行确认、越权写入、原保管资源、验证材料显著增长、时间余量不足或上下文承压时立即沿直属链复核。到界未完成，留原结果、未验项、分支和单写者，依原链交回，保留原 Task 和持久证据。
+
+## PM 独立验收
+
+唯一 Worker 从冻结提交 `f7098b3d` 启动，PM 核实际 Sol 6.2/max、never、完全访问及持久列表。交回的精确提交 `6c237e34cf63f6bab741c5e2e524342e89dd5703` 只改部署页和已有组件测试。PM 独立核对两个产品文件、原 Task 路由和 provider，在同版复跑生产构建、typecheck、DeploymentsPage、TasksPage 和 PolicyEntryPage 组件测试，均通过。REST 总表在候选和基线均因 Draft GET 的 `signal: undefined` 断言失败，其测试及 provider 无差异。
+
+PM 用独立 Debian 12.15 amd64 来宾、Docker 20.10.24（overlay2）和自己的新库、密钥及节点。通过现有 API 准备 SSH、初始化和已保存配置。准备中一次 Draft PATCH 返回 500，随后通过正常接口读回空 Draft，保留原响应并完成保存。初始化原任务保留。固定源码沿原 `Dockerfile`、`package.sh`、`install.sh` 构建并安装。实际从 GitHub 下载资产 `779430659`，校验包 SHA256 `cff4f7275d46ebd043027c0e4b1d2800a2f96e94d01738705be4aedf6fc2b1d8`，用 Docker 加载并运行镜像 `sha256:371be1c81c3971464dc1566150293a0e1439a68ea9f98fdf41f1309622c5e600`。通过 HTTP 获取的 SPA 资源与该源码构建字节一致。
+
+| 正常页面操作 | 实际读回 |
+| --- | --- |
+| 选择节点后手动下发一次 | 唯一 `POST {}` 返回 HTTP 202，任务 `c055b5f3254b4e4a9855f3546955c346` 为 `queued`。 |
+| 点受理卡“查看原任务详情与日志” | 浏览器进入原 ID 的精确地址，原 GET 和 events 均返回同号。任务终态 `succeeded/applied`、进度 `100`、修订 `be5012120ad5ccf195cdfa367405d22d`。 |
+| 离开、重开部署页后点页内“任务记录” | 部署历史读取失败仍可见，最近受理卡已卸载。列表发原 `limit=20` GET，从“下发节点配置”的节点、时间及 ID 识别并点击原行，显示同号的九字段及原 payload。 |
+| 在新标签打开保存的详情地址 | 同号原详情和六条独立 Task 日志均能读回。三条详情路径的 DOM 与保存的真实 GET、SSE 和同库 Task 日志相符。浏览器方法记录及 SQLite 确认总共只有一次手动下发，找回期间新增下发为零。 |
+
+执行结果为本次 Task 的原回执，独立节点运行覆盖沿用 [#2260 的正式成功与故障结果](https://github.com/wcyws/xui/issues/2260#issuecomment-7080179526)。产品合并和收口事实见 [唯一 PR #2264](https://github.com/wcyws/xui/pull/2264) 及原任务。用户安装命令和前提见 [固定发行](https://github.com/wcyws/xui/releases/tag/controller-2263-zh.1) 与 [部署说明](../../PM00/CONTROLLER_DEPLOYMENT.md#一键部署简体中文管理中心-2263)。

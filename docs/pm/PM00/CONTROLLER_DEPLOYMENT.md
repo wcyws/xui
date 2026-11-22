@@ -1,5 +1,25 @@
 # Controller Docker 与 Linux 运行说明
 
+## 一键部署简体中文管理中心 #2263
+
+在有 Docker 使用权限的 Linux amd64 宿主执行。终端提示密码时，输入自己的 GitHub 仓库读取令牌，私有仓库 Contents 只读权限即可。命令校验发布包 SHA256，安装器核对实际镜像 ID。
+
+~~~sh
+sh -c 'set -eu; d=$(mktemp -d); trap '"'"'rm -rf "$d"'"'"' EXIT; cd "$d"; curl -fsSL --user x-access-token -H "Accept: application/octet-stream" https://api.github.com/repos/wcyws/xui/releases/assets/779430659 -o xui.tar.gz; echo "cff4f7275d46ebd043027c0e4b1d2800a2f96e94d01738705be4aedf6fc2b1d8  xui.tar.gz" | sha256sum -c -; tar -xzf xui.tar.gz; ./install.sh'
+~~~
+
+宿主需要 Linux 容器模式的 Docker Engine、POSIX sh、curl、tar/gzip、sha256sum、openssl、flock、可写的 HOME 和空闲的本机 18032 端口。中心需能访问节点 SSH。初始化需能访问 GitHub 节点组件和固定 Xray 资产。
+
+浏览器打开 **http://127.0.0.1:18032/nodes**。远程 Docker 宿主可从自己电脑运行 `ssh -N -L 18032:127.0.0.1:18032 用户@Docker宿主` 后打开同一地址。默认只监听回环，中心没有内建登录。保留同一安装目录的 `data/` 和 `secrets/controller-key.b64`。已有旧版本的 `xui-controller` 容器时，先按[停止和替换](#正常控制停止和替换)核对原部署目录，再用原目录和密钥替换容器。
+
+在“部署应用”明确选择节点并下发。最近受理卡中的“查看原任务详情与日志”可以收藏。以后重开部署页，从“任务记录”进入最近 20 条，按“下发节点配置”、节点 ID、时间和任务 ID 找原记录。超出最近 20 条时打开收藏的详情地址。页面下方部署记录读取失败时，也可用上述入口。详情记录该次下发，节点当前健康及最近观察在“运行总览”查看。
+
+固定发行 [`controller-2263-zh.1`](https://github.com/wcyws/xui/releases/tag/controller-2263-zh.1)，源码 `6c237e34`，镜像 `xui-controller:2263-zh-6c237e34`。
+
+在 Debian 12.15 amd64、Docker 20.10.24 实际从 GitHub 下载并安装固定包，核对运行镜像与页面资源。浏览器手动下发一次，HTTP 202 返回 `c055b5f3254b4e4a9855f3546955c346`。从受理卡和重开的部署页分别找回该 ID，收藏链接也能独立打开。同号终态为 `succeeded/applied`，读出 6 条原任务日志。找回期间新增下发为零。节点执行的既有覆盖见 [#2260 独立节点验收](https://github.com/wcyws/xui/issues/2260#issuecomment-7080179526)。
+
+[产品 PR #2264](https://github.com/wcyws/xui/pull/2264) · [任务 #2263](https://github.com/wcyws/xui/issues/2263)
+
 ## 一键部署简体中文管理中心 #2260
 
 在有 Docker 使用权限的 Linux amd64 宿主执行下方命令。在 curl 的密码提示中输入自己的 GitHub 仓库读取令牌（私有仓库 Contents 只读权限即可）。命令核对发布包 SHA256，安装器核对镜像 ID，并为新安装保留数据库目录和加密密钥。
