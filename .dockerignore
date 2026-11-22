@@ -5,6 +5,8 @@
 !go.mod
 !go.sum
 !cmd/xpanel-controller/*.go
+!migrations/**
+migrations/**/*_test.go
 !internal/**
 internal/**/*_test.go
 internal/**/testdata
