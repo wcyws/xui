@@ -214,6 +214,50 @@ try {
  await click('取消模板执行');
  assert.equal(button('确认执行模板'),undefined);
  assert.deepEqual(deleteReviewWrites,[]);
+
+ await fill();
+ await click('编辑快捷命令');
+ await change('command-preset-name','Unsaved preset name');
+ await change('command-preset-text','echo unsaved');
+ await click('删除快捷命令');
+ const reverseDelete=renderer.root.findByProps({role:'dialog','aria-label':'确认删除快捷命令'});
+ assert.deepEqual(reverseDelete.findByType('p').children,[savedPreset.name,' · ',savedPreset.id]);
+ const deleteConfirm=button('确认删除');
+ assert.equal(deleteConfirm.props.disabled,false);
+ const staleDelete=deleteConfirm.props.onClick;
+ const startTemplateReview=button('核对模板命令').props.onClick;
+ const readsBeforeReverse=reads.length;
+ let pendingTemplateReview;
+ await act(()=>{
+   pendingTemplateReview=startTemplateReview();
+   staleDelete();
+ });
+ assert.deepEqual({
+   deletionVisible:Boolean(button('确认删除')),
+   writes:deleteReviewWrites,
+ },{deletionVisible:false,writes:[]},'Starting template review must revoke the existing deletion in the same update');
+ assert.equal(reads.length,readsBeforeReverse+1);
+ assert.ok(button('正在核对…'));
+ await act(async()=>staleDelete());
+ assert.deepEqual(deleteReviewWrites,[],'The captured delete cannot run while the preview is pending');
+ await act(async()=>{settleRead(ok(preview()));await pendingTemplateReview;});
+ assert.equal(button('确认执行模板').props.disabled,false);
+ await click('取消模板执行');
+ assert.equal(Boolean(button('确认删除')),false);
+ assert.deepEqual(presetRadios().map(r=>r.props.checked),[false,true]);
+ assert.equal(field('command-preset-name').props.value,'Unsaved preset name');
+ assert.equal(field('command-preset-text').props.value,'echo unsaved');
+ assert.equal(presetReads,1);
+
+ await click('删除快捷命令');
+ const reopenedDelete=renderer.root.findByProps({role:'dialog','aria-label':'确认删除快捷命令'});
+ assert.deepEqual(reopenedDelete.findByType('p').children,[savedPreset.name,' · ',savedPreset.id]);
+ assert.equal(button('确认删除').props.disabled,false);
+ await act(async()=>staleDelete());
+ assert.deepEqual(deleteReviewWrites,[],'Reopening the same record must not revive the earlier confirmation');
+ await click('取消删除');
+ assert.equal(Boolean(button('确认删除')),false);
+ assert.ok(view().includes(savedPreset.name) && view().includes(savedPreset.command));
  await act(async()=>renderer.unmount());
 
  await act(async()=>{renderer=TestRenderer.create(wrap(api));});

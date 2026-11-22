@@ -14,7 +14,7 @@ import type { SystemUpgradeMode } from '../api/types';
 import { CustomCommandPanel, type CustomCommandControl } from '../features/system/CustomCommandPanel';
 import { CommandTemplatesPanel, type CommandTemplatesControl } from '../features/system/CommandTemplatesPanel';
 import type { CommandTemplate, CommandTemplateInput, CommandTemplatePreview } from '../api/types';
-import { CommandPresetsPanel } from '../features/system/CommandPresetsPanel';
+import { CommandPresetsPanel, type CommandPresetDeleteReviewControl } from '../features/system/CommandPresetsPanel';
 import { NodeRebootPanel, type NodeRebootControl } from '../features/system/NodeRebootPanel';
 import { NetworkTuningPanel, type NetworkTuningControl } from '../features/system/NetworkTuningPanel';
 import type { NetworkTuningPreset, CleanupSelection, CleanupPlan } from '../api/types';
@@ -331,8 +331,10 @@ export function SystemPage() {
     };
   };
   useEffect(() => { current.current.mounted = true; return () => { current.current.mounted = false; }; }, []);
+  const presetDeleteReview = useRef<CommandPresetDeleteReviewControl>(null);
   const reviewTemplate = async () => {
     if (!current.current.mounted || pending.current || templateContext.current.form !== form || !selectedNode || !nodes.data || !form.id || templateCatalog.source !== client || !templateCatalog.templates?.some(t => t.id === form.id)) return;
+    presetDeleteReview.current?.cancelDeleteReview();
     invalidateCommand(); invalidateTuning(); invalidateCleanup(); invalidateDD();
     setKernelSelection(null); setDefaultSelection(null); setRebootSelection(null); setUpgradeSelection(null);
     // The private request is a memory copy; the preview contains only the public projection.
@@ -651,7 +653,7 @@ export function SystemPage() {
           }
         },
         onReview: reviewTemplate, onCancel: () => { if (!pending.current) invalidateTemplate(); }, onConfirm: confirmTemplate }}
-      commandPresets={<CommandPresetsPanel onDeleteReview={() => invalidateTemplate()} onLoad={selectedNode && !aptState.pending ? value => {
+      commandPresets={<CommandPresetsPanel deleteReviewRef={presetDeleteReview} onDeleteReview={() => invalidateTemplate()} onLoad={selectedNode && !aptState.pending ? value => {
         if (current.current.mounted && current.current.client === client &&
             current.current.generation === loadGeneration && loadCurrent.current === loadTarget) {
           customCommand.onCommand(value);

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useImperativeHandle, useRef, useState, type Ref } from 'react';
 import { useApiClient, type ApiClient, type ApiError, type Result } from '../../api';
 import type { CommandPreset, CommandPresetInput } from '../../api/types';
 import { ErrorBlock, Spinner } from '../../components';
@@ -11,6 +11,11 @@ type Scope = {
 };
 
 type Draft = CommandPresetInput & { id?: string };
+type DeleteReview = { preset: CommandPreset };
+
+export interface CommandPresetDeleteReviewControl {
+  cancelDeleteReview: () => void;
+}
 
 type Library = {
   scope: Scope;
@@ -22,7 +27,7 @@ type Library = {
   pending: boolean;
   selectedId: string | null;
   draft: Draft | null;
-  deleting: CommandPreset | null;
+  deleting: DeleteReview | null;
 };
 
 function empty(scope: Scope): Library {
@@ -32,9 +37,10 @@ function empty(scope: Scope): Library {
   };
 }
 
-export function CommandPresetsPanel({ onLoad, onDeleteReview }: {
+export function CommandPresetsPanel({ onLoad, onDeleteReview, deleteReviewRef }: {
   onLoad?: (command: string) => void;
   onDeleteReview?: () => void;
+  deleteReviewRef?: Ref<CommandPresetDeleteReviewControl>;
 }) {
   const client = useApiClient();
   const current = useRef<Scope>({ client, generation: 0, mounted: true, writing: false });
@@ -46,9 +52,21 @@ export function CommandPresetsPanel({ onLoad, onDeleteReview }: {
   const library = stored.scope === scope ? stored : empty(scope);
   const generation = scope.generation;
   const active = (expected: number) => current.current === scope && scope.mounted && scope.generation === expected;
+  const currentDeleteReview = useRef<DeleteReview | null>(null);
+  const cancelDeleteReview = (review: DeleteReview) => {
+    if (!active(generation) || currentDeleteReview.current !== review) return;
+    currentDeleteReview.current = null;
+    setLibrary(state => state.deleting === review ? { ...state, deleting: null } : state);
+  };
+  useImperativeHandle(deleteReviewRef, () => ({
+    cancelDeleteReview: () => {
+      if (currentDeleteReview.current) cancelDeleteReview(currentDeleteReview.current);
+    },
+  }));
 
   const read = async (notice = '') => {
     const version = ++scope.generation;
+    currentDeleteReview.current = null;
     setLibrary({ ...empty(scope), notice });
     const result = await client.listCommandPresets();
     if (!active(version)) return;
@@ -127,9 +145,11 @@ export function CommandPresetsPanel({ onLoad, onDeleteReview }: {
       if (selected) setLibrary(state => ({ ...state, draft: { id: selected.id, name: selected.name, command: selected.command } }));
     }}>编辑快捷命令</button>
     <button type="button" disabled={locked || !selected} onClick={() => {
-      if (!selected || locked || scope.writing || !active(generation)) return;
+      if (!selected || locked || scope.writing || currentDeleteReview.current || !active(generation)) return;
+      const review = { preset: selected };
+      currentDeleteReview.current = review;
       onDeleteReview?.();
-      setLibrary(state => ({ ...state, deleting: selected }));
+      setLibrary(state => ({ ...state, deleting: review }));
     }}>删除快捷命令</button>
 
     {draft ? <div>
@@ -142,10 +162,11 @@ export function CommandPresetsPanel({ onLoad, onDeleteReview }: {
     </div> : null}
 
     {deleting ? <div role="dialog" aria-label="确认删除快捷命令">
-      <p style={{ whiteSpace: 'pre-wrap' }}>{deleting.name} · {deleting.id}</p>
-      <button type="button" disabled={pending} onClick={() => setLibrary(state => ({ ...state, deleting: null }))}>取消删除</button>
+      <p style={{ whiteSpace: 'pre-wrap' }}>{deleting.preset.name} · {deleting.preset.id}</p>
+      <button type="button" disabled={pending} onClick={() => cancelDeleteReview(deleting)}>取消删除</button>
       <button type="button" disabled={pending} onClick={() => {
-        void write(() => client.deleteCommandPreset(deleting.id), '快捷命令已删除');
+        if (currentDeleteReview.current !== deleting) return;
+        void write(() => client.deleteCommandPreset(deleting.preset.id), '快捷命令已删除');
       }}>确认删除</button>
     </div> : null}
   </section>;
