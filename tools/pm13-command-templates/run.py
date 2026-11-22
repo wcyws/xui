@@ -414,6 +414,79 @@ def guard():
 '''
 
 
+REMOTE_GUEST_TRUST = r'''
+def restore_guest_trust_links(paths, before, after, fields):
+    from tempfile import TemporaryDirectory
+
+    certs, local = map(Path, paths)
+    originals, current = before[str(certs)], after[str(certs)]
+    old_local, new_local = before[str(local)], after[str(local)]
+    assert all(rows and stat.S_ISDIR(rows['.']['st_mode'])
+               for rows in (originals, current, old_local, new_local)), 'trust directory identity conflict'
+
+    def absent_from_inventory(path, rows):
+        for parent in reversed(path.parents):
+            member = rows.get(parent.as_posix())
+            if member is None:
+                return True
+            if not stat.S_ISDIR(member['st_mode']):
+                return False
+        return path.as_posix() not in rows
+
+    def missing_source(name):
+        seen = set()
+        while name not in seen:
+            seen.add(name)
+            link = originals.get(name)
+            if not link or not stat.S_ISLNK(link['st_mode']):
+                return None
+            observed = current.get(name)
+            if observed and any(observed.get(field) != link.get(field) for field in fields):
+                return None
+            target = Path(link['target'])
+            if target.is_absolute():
+                if not target.is_relative_to(local):
+                    return None
+                relative = target.relative_to(local)
+                if not relative.parts or '..' in relative.parts:
+                    return None
+                # A missing entry is proof only under recorded real directories.
+                if not all(absent_from_inventory(relative, rows) for rows in (old_local, new_local)):
+                    return None
+                try:
+                    target.lstat()
+                except FileNotFoundError:
+                    return target
+                return None
+            # Generated hash links point to a peer in the same directory.
+            if link['target'] != target.name or target.name in ('', '.', '..'):
+                return None
+            name = target.name
+        return None
+
+    missing = {}
+    for name in sorted(originals.keys() - current.keys()):
+        if name not in ('', '.', '..') and Path(name).name == name and (source := missing_source(name)) is not None:
+            missing[name] = source
+    if not missing:
+        return
+
+    # Check actual attributes on new links before publishing any missing name.
+    with TemporaryDirectory(dir=certs) as directory:
+        staged = Path(directory)
+        for name in missing:
+            expected = originals[name]
+            new_link = staged / name
+            new_link.symlink_to(expected['target'])
+            actual = inventory([str(new_link)])[str(new_link)]['.']
+            assert all(actual.get(field) == expected.get(field) for field in fields), 'trust original link attributes changed: ' + name
+        for name, source in missing.items():
+            assert not os.path.lexists(source), 'trust original link source now exists: ' + name
+            os.link(staged / name, certs / name, follow_symlinks=False)
+    assert all(not (certs / name).exists() for name in missing), 'trust original link became live'
+'''
+
+
 class VM:
     remote_root = REMOTE
     remote_program = REMOTE_COMMON
@@ -659,14 +732,21 @@ for name in ['/etc/systemd/system/'+UNIT,str(CA)]:
  if p.exists():p.rename(ROOT/'new-objects'/p.name)
 if (ROOT/'trust-before.json').exists():
  args=['update-ca-certificates','--fresh'] if ISOLATED_GUEST else ['update-ca-certificates']
- with (ROOT/'trust-restore.log').open('wb') as log:subprocess.run(args,check=True,stdout=log,stderr=subprocess.STDOUT)
+ log_path=ROOT/'trust-restore.log'
+ if ISOLATED_GUEST and log_path.exists():log_path=ROOT/('trust-restore-'+str(time.time_ns())+'.log')
+ with log_path.open('wb') as log:subprocess.run(args,check=True,stdout=log,stderr=subprocess.STDOUT)
  # Official trust rebuilding may update directory metadata, but old member
  # contents, modes and symlink targets must return; retain complete inventories.
- before=json.loads((ROOT/'trust-before.json').read_text());after=inventory(['/etc/ssl/certs','/usr/local/share/ca-certificates'])
+ paths=['/etc/ssl/certs','/usr/local/share/ca-certificates']
+ fields=('st_mode','st_uid','st_gid','sha256','target','xattrs')
+ before=json.loads((ROOT/'trust-before.json').read_text());after=inventory(paths)
+ if ISOLATED_GUEST:
+  restore_guest_trust_links(paths,before,after,fields)
+  after=inventory(paths)
  for top,rows in before.items():
   assert rows.keys()==after[top].keys(),'trust member set changed'
   for key,row in rows.items():
-   for field in ('st_mode','st_uid','st_gid','sha256','target','xattrs'):assert row.get(field)==after[top][key].get(field),'trust original member changed'
+   for field in fields:assert row.get(field)==after[top][key].get(field),'trust original member changed'
  write('trust-return.json',{'before':before,'after':after,'members_content_modes_links_equal':True})
 for name in json.loads((ROOT/'moved.json').read_text()):
  p=Path(name);original=ROOT/'originals'/name.lstrip('/')
@@ -750,7 +830,7 @@ class GuestVM(VM):
             f'assert os.geteuid()==0 and Path("/etc/machine-id").read_text().strip()=={self.machine_id!r}'
             f' and boot()=={self.boot_id!r}, "assigned guest identity or boot differs"\n'
         )
-        self.remote_program = REMOTE_COMMON + remote_settings
+        self.remote_program = REMOTE_COMMON + REMOTE_GUEST_TRUST + remote_settings
         host_key = profile['host_public_key']
         key = paramiko.Ed25519Key(data=base64.b64decode(host_key.split()[1], validate=True))
         self.client = paramiko.SSHClient()
