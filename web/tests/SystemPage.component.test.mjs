@@ -137,8 +137,31 @@ try {
   await act(async () => { aptButton().props.onClick(); aptButton().props.onClick(); });
   assert.deepEqual(requests, [node.id]);
   await act(async () => { select().props.onChange({ target: { value: '' } }); });
-  await act(async () => { finishPost({ ok: true, value: { id: 'late', kind: 'node.apt.update', node_id: node.id, status: 'queued' } }); });
-  assert.doesNotMatch(JSON.stringify(renderer.toJSON()), /任务已接受|late/);
+  const lateAptTask = { id: 'late', kind: 'node.apt.update', node_id: node.id, status: 'queued' };
+  await act(async () => { finishPost({ ok: true, value: lateAptTask }); });
+  const hasAptAcceptance = page => page.findAllByType('p').some(p =>
+    p.children.join('').startsWith('任务已接受：'),
+  );
+  const aptTaskHref = `/tasks?task_id=${encodeURIComponent(lateAptTask.id)}`;
+  const hasAptTaskLink = page => page.findAllByType('a').some(a => a.props.href === aptTaskHref);
+  assert.equal(hasAptAcceptance(renderer.root), false, 'Late apt result rendered an acceptance message');
+  assert.equal(hasAptTaskLink(renderer.root), false, 'Late apt result exposed a navigable Task link');
+
+  let acceptedView;
+  await act(async () => {
+    acceptedView = TestRenderer.create(React.createElement(SystemPageView, {
+      nodes: readyNodes,
+      kernels: readyKernels,
+      selectedNodeId: node.id,
+      onNodeChange: () => undefined,
+      onRefresh: () => undefined,
+      apt: { pending: false, error: null, task: lateAptTask, onStart: () => undefined },
+    }));
+  });
+  assert.equal(hasAptAcceptance(acceptedView.root), true, 'Accepted apt result renders its message');
+  assert.equal(hasAptTaskLink(acceptedView.root), true, 'Accepted apt result links to its original Task');
+  await act(async () => { acceptedView.unmount(); });
+
   await act(async () => { select().props.onChange({ target: { value: node.id } }); });
   await act(async () => { aptButton().props.onClick(); });
   const newClient = { ...liveClient, listNodes: () => new Promise(() => {}) };
