@@ -611,6 +611,8 @@ PM 的新公开 dummy 与完整手写独立 expected 于 `2026-11-15T08:02:32Z` 
 
 ## 产品与材料逐文件实施许可
 
+决定 5163 从 `914ebf7d` 接续，原唯一 W 在 `web/tests/SystemPage.component.test.mjs` 最小修正迟到 apt 受理用例的判定：切离所选 Node 后，以页面实际受理提示与原返回 ID 的可导航链接分别判断，核二者的有效对照，保原请求次数、重复点击、选取和迟到时序。PM 独立运行完整该文件与命令模板定向测试，按实际首错、到达断言及进程退出交回。单独的 NodeDDPanel / #2184 原失败继续按原记录。若仅测试变更使原固定输入检查拒绝，原 W 可在既有 run.py 两项准备版本与 README 定版，PM 核干净入口的来源与可用性。新的独立首错、写集或产品冲突交稳定主管裁定。
+
 决定 5154 从 `8dccb2c0` 的首次主动核对旧端口实证接续。原唯一 W 在 `web/src/pages/SystemPage.tsx`、按需 `web/src/features/system/CommandTemplatesPanel.tsx` 和 `web/tests/CommandTemplatesPanel.component.test.mjs` 落实：每次有效主动核对用当前 ApiClient.listNodes() 按所选 ID 取得本次保存目标，与本次九字段 preview 配对后才显示可执行确认；原选中对象、列表及读代仍隔离迟到结果。当前读取失败、缺 ID 或操作已失效时不得留下可执行确认；表单、secret、取消及既有 run 语义按原合同。修正随原分支发布后，原 W 仅在原 `run.py` 两项准备版本与同目录 README 定版。PM 从最终干净公开入口独立制包，以新库和两个正常页面验证先保存 B、同页首次主动核对的结果。仅取消，保留全部原场边界。
 
 决定 5128 以 `243c1e25` 为基线，单次增授原唯一 `W13-command-templates-2251` 写入 `web/src/features/system/CommandPresetsPanel.tsx`（对象 `4401ac3c`）的反向通知接收、当前删除核对及已捕获确认回调的同步失效检查。父侧接入原授权 `web/src/pages/SystemPage.tsx`（对象 `ddb4c18d`）接受有效模板核对、发起 preview 的位置，定向回归使用 `web/tests/CommandTemplatesPanel.component.test.mjs`。原 W 取得此正式许可后实施，PM13-2250 集成并独验。保留当前记录选择、草稿、读代、5115 正向通知及 #2235 的准确显示、取消与按原 ID 删除后回读行为。C29-F13 永久归 PM16。
