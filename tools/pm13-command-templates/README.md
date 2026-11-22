@@ -22,7 +22,7 @@ private Juniper seal or PM's Cedar oracle.
 ## Local preparation
 
 Use a clean checkout containing the updated preparation entry, with fixed
-source commit `f9700340d5d5d7c813eb1ea280f312d87a2d8609` available locally.
+source commit `91ae4926dbc19cc25f845dfb614b3327a58cb570` available locally.
 Place your sealed case file and preparation directory under the same private
 parent in this checkout's `.local` directory. Use the current session's
 `CODEX_THREAD_ID`. For example:
@@ -33,18 +33,18 @@ python3 tools/pm13-command-templates/run.py --prepare-only \
   --run "$PWD/.local/my-preparation/prepared"
 ~~~
 
-A new directory builds from `f9700340`, which includes the reviewed Controller
-seed and the normal-run browser check for the full visible target row. Before
-the final confirmation, the check compares the row with the Node alias and ID
-from the seal and the host and SSH port passed to the seed. Preparation records
-Task revision `4469e693`, whose Task file is identical in the fixed source.
+A new directory builds from `91ae4926`. Each template review reads the saved
+target by the selected Node ID before requesting the preview. The confirmation
+shows the target from that read and the SSH login from the preview. The source
+includes the reviewed Controller seed. Preparation records Task revision
+`d64f05c2`, whose Task file is identical in the fixed source.
 
 Use a new directory for this revision. Retain earlier packages, including
-`2ce8be59` / `0caf5bd7`, `a460c08e` / `17d39b72`, `d82d3001` / `b92a82e1`,
-`c5dc7d9b` / `b958ea4d` and `2f37142f` / `bed1143e`, with the evidence and
-entry versions that built them. These references apply to local and
-isolated-guest preparation. The historical VM23 entry uses its original Task
-contract and assigned window.
+`f9700340` / `4469e693`, `2ce8be59` / `0caf5bd7`, `a460c08e` / `17d39b72`,
+`d82d3001` / `b92a82e1`, `c5dc7d9b` / `b958ea4d` and `2f37142f` / `bed1143e`,
+with the evidence and entry versions that built them. These references apply
+to local and isolated-guest preparation. The historical VM23 entry uses its
+original Task contract and assigned window.
 
 An existing preparation directory is checked in place against the current
 fixed source, Task revision, author and sealed input. The entry rejects an
@@ -106,8 +106,10 @@ HTTPS cases, one free port for the receiver and a second free port for refusal.
 The held URL uses `/held`; choose the other paths and values independently.
 The case file's historical `input.original_installation` and `input.node_host`
 are irrelevant here: the live guest identity and installation come from the
-current assignment. The original nine-field browser preview still checks the
-actual selected Node host and compares against the sealed expectations.
+current assignment. The browser compares the nine preview fields with the
+sealed expectations. Before confirmation, it also compares the full visible
+target row with the sealed Node alias and ID and the host and SSH port passed
+to the seed.
 
 Once started, the run root and guest root preserve this attempt and its first
 failure. Keep both even when a case does not return. The shared normal cases
