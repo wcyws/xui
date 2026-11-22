@@ -149,7 +149,7 @@ App Server 0.158.0 尚无创建时强制落盘参数，底层发布至首次 tur
 ```
 
 每次 report 替换当前阶段、摘要、阻塞/待决策项、证据及更新时间；普通阶段变化才用 status，不定时汇报。
-无parent的Role允许本地`status`、`blocked`、`delivered`，返回`message_id=null`，不向自己排队。blocked须引用具体依赖、owner及恢复动作的证据，完整目标delivered同样须证据；两者结清已被此决定取代的continuation_missing事项及其待执行提醒，保留用户输入与合并的其他真实事项。普通阶段status恢复working但不解除pause。持续授权的Supervisor按[到界接续](DELIVERY.md#本任工作区间)判断，单能力完成仍保留岗位责任；交接继续用request-handoff，不用blocked替代。
+无parent的Role允许本地`status`、`blocked`、`delivered`，返回`message_id=null`，不向自己排队。顶层 blocked 除原 summary 与 evidence 外，须传 `--wait-for user-decision` 或 `external-input`、`--remaining-work '剩余用户流程为什么都要等该输入'`。前者引用用户保留的具体取舍或会改变用户行为的冲突，后者引用缺失输入、实际提供者或已查明的来源及恢复动作。本任窗口结束、单机占用和普通修正由原链调度；若只有某一步受限，记在原任务并继续可执行部分。工具在写入前校验声明，事实判断归主管；既有等待、显式暂停与下级报告沿原规则。完整目标delivered同样须证据；两者结清已被此决定取代的continuation_missing事项及其待执行提醒，保留用户输入与合并的其他真实事项。普通阶段status恢复working但不解除pause。持续授权的Supervisor按[到界接续](DELIVERY.md#本任工作区间)判断，单能力完成仍保留岗位责任；交接继续用request-handoff，不用blocked替代。
 `report/send/handle`仅返回精简执行回执，错误、unknown及投递结果仍保留，不证明业务完成。完整原文与证据已持久保存，按需从status、attention/inbox、instructions及获授权review-evidence读取，不为核回执额外查询一遍。
 `status`输出将初始目标放在`registration.goal`，当前任务事实在`role.summary/contract_ref/evidence`；历史诊断在`diagnostics.last_runtime_anomaly/last_check_error`。存储记录保持完整。只有`--live`的`live`及`observed_at`是本次原生核验；未查询不推断恢复。旧诊断没有可靠发生时间/thread时不补造，按原异常turn定向取证；新绑定健康不删除旧问题或消息，也不把旧503当当前失败。
 PM同一能力目标内的中间任务/PR完成用`status`携带结果证据，在本任区间内继续，整个获派目标完成才`delivered`；Worker/Reviewer按各自独立任务交付。[能力检查点](DELIVERY.md#能力检查点)用`checkpoint`，不把普通取版回执或每次提交转成检查点。

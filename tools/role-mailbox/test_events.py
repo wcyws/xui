@@ -107,7 +107,8 @@ class EventTests(unittest.TestCase):
         self.event_rpc.start()
         # These event fixtures wait for the test driver. Root-continuation tests
         # explicitly enter working; ordinary child-event tests keep this wait.
-        self.s.report('S', 'blocked', 'test-driver', 'waiting for next test input', ['test.md'])
+        self.s.report('S', 'blocked', 'test-driver', 'waiting for next test input', ['test.md'],
+                      'external-input', 'The test driver supplies the next event.')
 
     def tearDown(self):
         self.event_rpc.stop()
@@ -124,7 +125,11 @@ class EventTests(unittest.TestCase):
         return json.loads(out.getvalue()) if out.getvalue() else None
 
     def report(self, role, kind, summary='new fact'):
-        return self.cli('report', '--role', role, '--kind', kind, '--phase', 'test', '--summary', summary, '--evidence', 'test.md')
+        wait = ()
+        if role == 'S' and kind == 'blocked':
+            wait = ('--wait-for', 'user-decision', '--remaining-work', 'Both remaining actions need the user choice.')
+        return self.cli('report', '--role', role, '--kind', kind, '--phase', 'test', '--summary', summary,
+                        '--evidence', 'test.md', *wait)
 
     def test_direct_chains_coalesce_and_handle_is_not_accept(self):
         for child, manager in [('W', 'P'), ('P', 'S')]:
