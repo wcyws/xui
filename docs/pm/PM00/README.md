@@ -1,5 +1,9 @@
 # PM00 — Controller Platform, Store Core & Task Runtime
 
+## 用户一键安装与简体中文中心 #2256
+
+固定发行 `controller-2256-zh.1` 支持从空 Docker 宿主安装中文中心，在页面上添加自己的节点、初始化、保存草稿并下发。已按原 Task 校验独立 Node 的实际运行值。部署要求、可复制命令、正常操作步骤、截图和原始修订均见[用户部署说明](CONTROLLER_DEPLOYMENT.md#一键部署简体中文管理中心-2256)。[发布页](https://github.com/wcyws/xui/releases/tag/controller-2256-zh.1) · [任务 #2256](https://github.com/wcyws/xui/issues/2256)
+
 ## 已保存 Draft JSON/YAML 附属装配 #2243（保原#2237）
 
 Integrating PM14-2243保#2237原caller-owned DB/transactor/draftRepository与Services.DraftExporter装配，仅原C02-F01薄recovery.NewDraftExportHandler接受精确path/空body和可选format=json或yaml；无query保原JSON。C27-F05一次WithTx→C01-F21.GetTx→完整JSON，YAML在原JSON后薄Node转换；不初始化或读取NodeClients，不改变C01-F02 supplied-tx或provider算法。成功固定JSON/YAML原bytes附件，错误仍C02-F03安全envelope，C02-F54 DD、当前105路由不新增。完整合同/六材料、原版本normal2与首P1/P2证明、完整R3判断/PM产品验收及唯一PR实际收口事实取 [唯一任务](../PM14/workers/draft-yaml-export.md)，永久平台ownership和原资源生命周期保持；原#2239 JSON导入装配保持。

@@ -1,6 +1,44 @@
 # Controller Docker 与 Linux 运行说明
 
-本题交付可 save/load/run 的 `linux/amd64` 单 Controller 镜像。生产 SPA 和 API 在同一个新 Go executable 内，SQLite/凭据 key/TLS 外置，原共享 SSH 连接外部 Node。PM 已独立亲跑正常 LAN UI/API、真实 SSH/System/两次固定 apt、同 DB/key 新容器回读和继续控制、原 Task 不重放，以及 key/TLS 失败和直接 Linux 运行。完整证据见[唯一任务](workers/controller-docker-deployment.md#pm独立验收与收口)。
+## 一键部署简体中文管理中心 #2256
+
+在 Linux amd64 的 Docker 宿主终端粘贴下方命令。在 curl 的密码提示中输入自己的 GitHub 仓库读取令牌（本私有仓库 Contents 只读权限即可）。安装会核对发布包 SHA256 和镜像 ID，首次创建数据目录和随机加密密钥。重复执行同一版本沿用容器、数据库和密钥。
+
+~~~sh
+sh -c 'set -eu; d=$(mktemp -d); trap '"'"'rm -rf "$d"'"'"' EXIT; cd "$d"; curl -fsSL --user x-access-token -H "Accept: application/octet-stream" https://api.github.com/repos/wcyws/xui/releases/assets/778960923 -o xui.tar.gz; echo "1914471d848c4a075ec1eadc79c0531561c6dddbee232ee62fcaa3abf59b286f  xui.tar.gz" | sha256sum -c -; tar -xzf xui.tar.gz; ./install.sh'
+~~~
+
+宿主需要可运行 Linux 容器的 Docker Engine 和使用权限、POSIX sh、curl、tar/gzip、sha256sum、openssl、flock、可写的 HOME 和可用的本机 18032 端口。下载需能访问 GitHub API 与其发布资产。中心主动访问节点 SSH，初始化需要访问 GitHub 发布服务和 XTLS 的固定 Xray 资产。
+
+浏览器打开 **http://127.0.0.1:18032/nodes**。若 Docker 在远程机器，先在自己电脑的终端执行 `ssh -N -L 18032:127.0.0.1:18032 用户@Docker宿主`，再打开相同入口。默认只监听回环，中心没有内建登录。安装目录为 `$HOME/.local/share/xui-controller`，备份时同时保留 `data/` 和 `secrets/controller-key.b64`。
+
+从“节点工作区”创建自己的 SSH 凭据和节点，选择有节点安装权限的 SSH 身份。核对主机密钥指纹，完成 SSH 连接测试。空节点使用“初始化管理环境”，选择节点组件 **v0.1.6**、**Xray 26.7.28** 以及独立节点上的管理地址（例如 `127.0.0.1:10085`）。节点组件的 amd64/arm64 CLI、Agent 及校验清单可从[节点发布页](https://github.com/wcyws/xui-releases/releases/tag/v0.1.6)取得。
+
+首次下发前，设置节点额度 A 和计量方式，在 Xray 配置填写内核类型、版本及管理地址，添加自己的业务入站并保存草稿。在“客户端”创建身份、保存与该节点入站的绑定，显式填写客户端额度 B 和启用状态。额度单位为字节，按实际需要填写。“部署应用”选择节点，下发已保存配置。在“任务记录”打开本次任务，核对终态和运行版本。中心保存和下发是两个独立操作。
+
+部分汇总列表保留原有提供方未接入的提示。当前可用的客户端导出从“客户端”选择身份、节点和已保存绑定后操作。向外提供网络访问时，部署者负责限制入口及配置身份验证、HTTPS 和路由。
+
+固定发行 [controller-2256-zh.1](https://github.com/wcyws/xui/releases/tag/controller-2256-zh.1)，源码 `76002809`，Docker 镜像 `xui-controller:2256-zh-76002809`。
+
+## 从发布包独立验收
+
+Debian 12.15、Docker 20.10.24（overlay2）、Linux amd64。安装前镜像、容器、卷均为零，安装目录不存在；使用本页命令从私有发布实际下载，校验后加载。第二次执行保留同一容器和 0600 原密钥。浏览器通过 SSH 隧道访问回环端口。桌面 1440×960、窄屏 390×844 均逐项通过主导航打开 11 页，全部可见中文标题，页面无横向溢出。
+
+| 用户操作 | 原始读回 |
+| --- | --- |
+| 创建凭据和独立节点，测试 SSH | DNS、连接、认证、命令四项均为 true |
+| 初始化 Node | Task `e8a95c919f1d89248414c834e197af94`，`succeeded/completed`、`managed`。公开组件 v0.1.6，来源提交 `ccb31c88`、元数据 `f155ad28` |
+| 设置业务配置 | 空草稿起初无业务入站、无日志补丁。显式保存 10 GiB 节点额度 A（收发之和）、VLESS/RAW 入站、客户端身份和启用的绑定、5 GiB 客户端额度 B。首次尚无已应用业务版本时两项策略单独同步各报 `traffic.policy_sync_failed`，中心已保存。完整下发的 `reconcile-limits` 与 `apply-policy` 均成功 |
+| 下发和重开任务 | 受理与重开为同一 Task `da4f66bb4700d0ab9ca5665637de5596`，`succeeded/applied`，4086 bytes、SSH exit 0，六个阶段全部 succeeded |
+| 浏览器与远端交叉核对 | 中心最近应用、节点回执及独立快照的修订均为 `b00d2a34a87912f3884ba9c0fa12706c`，快照 `confirmed=true`。远端 Xray 26.7.28（当时 PID 901）实际加载 `/etc/xui/core/config.json`。从只有管理入站、未指定日志等级，变为新增 `local-check`、监听 `127.0.0.1:23556`、`log.loglevel=info`。该监听选择仅供本机验证 |
+
+旧预包 v0.1.3 的 Push `e713ceacb461ef8c6883421562858125` 仍是 `failed/unknown`。初次 A/B 保存的同步错误和旧预包结果均保留。公开互联网直连中心和外部客户端流量不在本次实测内。
+
+[下载 24 张脱敏截图](https://github.com/wcyws/xui/releases/download/controller-2256-zh.1/xui-zh-ui-screens.zip)（私有仓库需登录）。其中 22 张对应桌面和窄屏的全站页面，其余两张是本次成功任务和保存后的配置。
+
+## 早期独立 Docker 与 Linux 交付 #2032
+
+原 #2032 交付可 save/load/run 的 `linux/amd64` 单 Controller 镜像。生产 SPA 和 API 在同一个新 Go executable 内，SQLite/凭据 key/TLS 外置，原共享 SSH 连接外部 Node。PM 已独立亲跑正常 LAN UI/API、真实 SSH/System/两次固定 apt、同 DB/key 新容器回读和继续控制、原 Task 不重放，以及 key/TLS 失败和直接 Linux 运行。完整证据见[唯一任务](workers/controller-docker-deployment.md#pm独立验收与收口)。
 
 | 实际交付 | 固定身份 |
 |---|---|
@@ -37,7 +75,7 @@ docker load --input "$XUI_ARCHIVE"
 docker image inspect --format '{{.Id}} {{.Os}}/{{.Architecture}}' "$XUI_IMAGE"
 ```
 
-核上表 save SHA256 和加载的 image ID 后启动。上面普通Docker命令用于已获授权的部署环境。NAS `10.1.2.3` 官方Docker现仅获准中心UI/Controller部署测试，项目文件限test内自建对象；禁止privileged或等价扩权、改daemon/系统设置/用户已有对象，按实际需要最小权限。用完回收，只有明确下一用途/owner才保留；完整边界以[USER_REQUIREMENTS](../../user/USER_REQUIREMENTS.md#测试资源与宿主边界)为准，旧默认daemon禁用规则不再并行适用。
+核上表 save SHA256 和加载的 image ID 后启动。上面普通Docker命令用于已获授权的部署环境。NAS `10.1.2.3` 官方Docker现仅获准中心UI/Controller部署测试，项目文件限test内自建对象；禁止privileged或等价扩权、改daemon/系统设置/用户已有对象，按实际需要最小权限。本项目在授权 test 目录内自建的环境可按最小权限保留，无须用完回收；完整边界以[USER_REQUIREMENTS](../../user/USER_REQUIREMENTS.md#测试资源与宿主边界)为准，旧默认daemon禁用规则不再并行适用。
 
 ## 外置运行输入和 HTTP
 
@@ -140,6 +178,6 @@ XUI_CONTROLLER_HTTP_PORT=18032 \
 
 历史#2032使用test内独立Docker29.8.2/RootlessKit2.3.5及host-network/AppArmor-unconfined测试runtime，准确命令、当时权限/证明限制保留在[原Task](workers/controller-docker-deployment.md)和[固定历史说明](https://github.com/wcyws/xui/blob/0e390dc9e2ea5d529d919fdbfead40383f452f22/docs/pm/PM00/CONTROLLER_DEPLOYMENT.md)。这些旧配置不作当前NAS可重放步骤；当前现场权限统一取[USER_REQUIREMENTS](../../user/USER_REQUIREMENTS.md#测试资源与宿主边界)。NAS仅中心UI/Controller部署测试，Node/systemd/Agent/Core及整机高权限测试优先最大授权测试VM，实际清单取[STATUS](../../core/STATUS.md#测试资源与保管)；NAS不能借旧runtime放大权限或改变其他服务/目录/网络/存储。
 
-当前Dockerfile的ENTRYPOINT直接运行xpanel-controller，不需systemd、privileged、宿主Docker socket或宿主系统管理权；Dockerfile未声明USER，默认容器root，现有证明不冒非root/最小权限实跑。未来部署按实际必要权限配置，不因此修改产品Dockerfile或另造验证专项。必要本地DB/key/原输入/证据保留，NAS自建环境不用即回收，仅明确下一用途/owner才保留；未知旧对象不删。
+当前Dockerfile的ENTRYPOINT直接运行xpanel-controller，不需systemd、privileged、宿主Docker socket或宿主系统管理权；Dockerfile未声明USER，默认容器root，现有证明不冒非root/最小权限实跑。未来部署按实际必要权限配置，不因此修改产品Dockerfile或另造验证专项。必要本地DB/key/原输入/证据保留，NAS test 内自建环境按现行授权保留；未知旧对象不删。
 
 原Network证据只证明上述LAN，普通-p映射和公网未实测；测试SAN证书显式信任已验证，不证明生产证书或public客户端信任。公网部署仍须真实可达地址/路由/入站端口、外部SSH出站及正确证书。多架构、公开registry、完整Core/其它业务和旧reboot矩阵不属于原交付；本次只纠正现场权限与历史步骤路由，不扩大部署能力。
