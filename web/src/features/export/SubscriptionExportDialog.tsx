@@ -1,9 +1,12 @@
+import { ExportRowSummary } from './ExportRowSummary';
 import { stringify } from 'lossless-json';
 import { useEffect, useRef, useState } from 'react';
 import { useApiClient } from '../../api';
 import type { ApiError } from '../../api';
 import type { StaticExportRequest, StaticExportResult, NodeClientBinding, DraftInbound } from '../../api/types';
 import { ErrorBlock, Spinner } from '../../components';
+
+const connectionLabels = { host: '对外主机地址', port: '对外端口', sni: 'TLS 服务器名称', pin: '叶证书 SHA256 指纹（可选）', sid: 'REALITY 短 ID' };
 
 type Connection = { id: string; selected: boolean; endpointSource: 'manual' | 'hostname_binding'; host: string; port: string; sni: string; pin: string; sid: string; explicitSid: boolean };
 export function SubscriptionExportDialog({ clientId, nodeId, binding, inbounds, identityVersion, disabled = false, onAddToZIP, onInvalidate }: {
@@ -52,49 +55,46 @@ export function SubscriptionExportDialog({ clientId, nodeId, binding, inbounds, 
   const selected = connections.filter(c => c.selected);
   const cannotPreview = pending || selected.length === 0 || format === 'xray_json' && (selected.length !== 1 || !/^\d+$/.test(localSOCKSPort) || Number(localSOCKSPort) < 1 || Number(localSOCKSPort) > 65535) || selected.some(c => c.endpointSource === 'manual' && !c.host || !/^\d+$/.test(c.port) || Number(c.port) < 1 || Number(c.port) > 65535);
   return <>
-    <button type="button" disabled={disabled || binding.inbound_ids.length === 0} onClick={() => { invalidate(); setOpen(true); }}>Export static links</button>
-    {open ? <section className="panel" role="dialog" aria-label="Static links export">
-      <h3>Static links for {clientId} · {nodeId}</h3>
-      <p>Choose saved Binding inbounds and explicitly select the address mode. Preview reads saved state; downloaded links do not apply configuration.</p>
-      <label>Configuration source <select aria-label="Export source" value={source} onChange={e => { invalidate(); setSource(e.target.value as typeof source); }}>
-        <option value="applied">Last applied revision</option><option value="saved_draft">Saved Draft (unapplied)</option>
+    <button type="button" disabled={disabled || binding.inbound_ids.length === 0} onClick={() => { invalidate(); setOpen(true); }}>导出静态链接</button>
+    {open ? <section className="panel" role="dialog" aria-label="静态链接导出">
+      <h3>导出静态链接 · {clientId} · {nodeId}</h3>
+      <p>选择绑定中已保存的入站与地址模式。预览读取已保存状态，下载链接不会应用配置。</p>
+      <label>配置来源 <select aria-label="导出来源" value={source} onChange={e => { invalidate(); setSource(e.target.value as typeof source); }}>
+        <option value="applied">最近已应用版本</option><option value="saved_draft">已保存草稿（未应用）</option>
       </select></label>
-      <label>Export format <select aria-label="Export format" value={format} onChange={e => { invalidate(); setFormat(e.target.value as typeof format); }}>
-        <option value="raw">Raw links</option><option value="base64">Base64 subscription file</option><option value="xray_json">Xray client JSON</option>
+      <label>导出格式 <select aria-label="导出格式" value={format} onChange={e => { invalidate(); setFormat(e.target.value as typeof format); }}>
+        <option value="raw">原始链接</option><option value="base64">Base64 订阅文件</option><option value="xray_json">Xray 客户端 JSON</option>
       </select></label>
       {format === 'xray_json' ? <>
-        <label>Local SOCKS port <input aria-label="Local SOCKS port" value={localSOCKSPort} onChange={e => { invalidate(); setLocalSOCKSPort(e.target.value); }} /></label>
-        <p>GECKO, Sudoku and header-custom connections require this JSON file and have no standard share URI. Select one connection. Xray listens on 127.0.0.1 with unauthenticated SOCKS and UDP enabled. An exact leaf certificate pin establishes trust in Xray; without a pin, normal CA and server name verification apply. Official Hysteria URI clients require CA and server name verification in addition to a pin.</p>
+        <label>本地 SOCKS 端口 <input aria-label="本地 SOCKS 端口" value={localSOCKSPort} onChange={e => { invalidate(); setLocalSOCKSPort(e.target.value); }} /></label>
+        <p>GECKO、Sudoku 和 header-custom 连接没有标准分享 URI。请选择单个连接并使用此 JSON。Xray 将在 127.0.0.1 提供免认证 SOCKS 服务并启用 UDP。指定叶证书指纹时，Xray 按该指纹验证；未指定时按 CA 和服务器名称验证。官方 Hysteria URI 客户端还会验证 CA 和服务器名称。</p>
       </> : null}
-      <p>Base64 encodes the complete links file. Additional certificate trust is supplied in your client.</p>
+      <p>Base64 编码整个链接文件。如需额外的证书信任，请在客户端配置。</p>
       {connections.map((c, i) => <fieldset key={c.id}>
         <legend>{inbounds.find(v => v.id === c.id)?.tag ?? c.id} ({c.id})</legend>
-        <label><input type="checkbox" aria-label={`Export inbound ${c.id}`} checked={c.selected} onChange={e => change(i, { selected: e.target.checked })} />Include this inbound</label>
-        <label>Address mode<select aria-label={`Export address mode ${c.id}`} value={c.endpointSource} onChange={e => change(i, { endpointSource: e.target.value as Connection['endpointSource'] })}>
-          <option value="manual">Manual address and SNI</option><option value="hostname_binding">Hostname binding from selected configuration source</option>
+        <label><input type="checkbox" aria-label={`导出入站 ${c.id}`} checked={c.selected} onChange={e => change(i, { selected: e.target.checked })} />包含此入站</label>
+        <label>地址模式<select aria-label={`导出地址模式 ${c.id}`} value={c.endpointSource} onChange={e => change(i, { endpointSource: e.target.value as Connection['endpointSource'] })}>
+          <option value="manual">手动填写地址和 SNI</option><option value="hostname_binding">使用所选配置来源的主机名绑定</option>
         </select></label>
-        {c.endpointSource === 'hostname_binding' ? <p>Preview reads the address and SNI from the selected {source === 'applied' ? 'applied revision' : 'saved Draft'}. Enter the public port explicitly.</p> : null}
+        {c.endpointSource === 'hostname_binding' ? <p>预览从所选配置读取地址和 SNI： {source === 'applied' ? '已应用版本' : '已保存草稿'}。请手动填写对外端口。</p> : null}
         {(['host', 'port', 'sni', 'pin', 'sid'] as const).filter(field => c.endpointSource === 'manual' || field !== 'host' && field !== 'sni').map(field => <label key={field}>
-          {{ host: 'Advertised host', port: 'Advertised port', sni: 'TLS server name', pin: 'Optional leaf SHA256 pin', sid: 'REALITY short ID' }[field]}
-          <input aria-label={`Export ${field} ${c.id}`} value={c[field]} onChange={e => change(i, { [field]: e.target.value })} />
+          {connectionLabels[field]}
+          <input aria-label={`${connectionLabels[field]} · ${c.id}`} value={c[field]} onChange={e => change(i, { [field]: e.target.value })} />
         </label>)}
-        <label><input type="checkbox" aria-label={`Explicit short ID ${c.id}`} checked={c.explicitSid} onChange={e => change(i, { explicitSid: e.target.checked })} />Use explicit REALITY short ID (may be empty)</label>
+        <label><input type="checkbox" aria-label={`指定短 ID ${c.id}`} checked={c.explicitSid} onChange={e => change(i, { explicitSid: e.target.checked })} />指定 REALITY 短 ID（可留空）</label>
       </fieldset>)}
-      <button type="button" disabled={cannotPreview} onClick={preview}>Preview static links</button>
-      {onAddToZIP ? <button type="button" disabled={cannotPreview || disabled} onClick={() => { onAddToZIP(exportInput()); invalidate(); setOpen(false); }}>Add to ZIP</button> : null}
-      <button type="button" disabled={!result?.artifact || pending} onClick={download}>Download {result?.artifact?.filename ?? (format === 'xray_json' ? 'xui-xray-client.json' : format === 'base64' ? 'xui-subscription-base64.txt' : 'xui-links.txt')}</button>
-      <button type="button" onClick={() => { invalidate(); setOpen(false); }}>Close export</button>
-      {pending ? <Spinner label="Reading static link sources…" /> : null}
-      {error ? <ErrorBlock error={error} title="Static export failed" /> : null}
-      {format === 'xray_json' && result?.artifact ? <pre aria-label="Xray client JSON preview">{result.artifact.content}</pre> : null}
+      <button type="button" disabled={cannotPreview} onClick={preview}>预览静态链接</button>
+      {onAddToZIP ? <button type="button" disabled={cannotPreview || disabled} onClick={() => { onAddToZIP(exportInput()); invalidate(); setOpen(false); }}>加入 ZIP</button> : null}
+      <button type="button" disabled={!result?.artifact || pending} onClick={download}>下载 {result?.artifact?.filename ?? (format === 'xray_json' ? 'xui-xray-client.json' : format === 'base64' ? 'xui-subscription-base64.txt' : 'xui-links.txt')}</button>
+      <button type="button" onClick={() => { invalidate(); setOpen(false); }}>关闭导出</button>
+      {pending ? <Spinner label="正在读取静态链接来源…" /> : null}
+      {error ? <ErrorBlock error={error} title="静态导出失败" /> : null}
+      {format === 'xray_json' && result?.artifact ? <pre aria-label="Xray 客户端 JSON 预览">{result.artifact.content}</pre> : null}
       {result?.rows.map(row => <article key={row.inbound_id}>
-        <h4>{row.label} · {row.status}</h4>
-        <p>Source: {row.source?.kind ?? 'absent'}; {row.source?.unapplied ? 'unapplied' : row.source?.revision_id ?? 'no revision'}. Node runtime: {row.runtime.state}.</p>
-        <p>Identity changed since source: {String(row.identity.changed_since_source)}. Current Binding: {row.binding.present ? `${row.binding.enabled ? 'enabled' : 'disabled'}; ${row.binding.selected ? 'assigned' : 'unassigned'}` : 'absent'}.</p>
-        <p>Center Client B: {String(row.center_b.eligible)} {row.center_b.reason}. Center Node A: {row.center_a ? `${row.center_a.quota_bytes} (${row.center_a.usage_mode})` : 'unknown'}.</p>
-        <details><summary>Source and observed facts</summary><pre className="draft-json">{stringify({ source: row.source, endpoint: row.endpoint, identity: row.identity, binding: row.binding, center_b: row.center_b, center_a: row.center_a, runtime: row.runtime }, null, 2)}</pre></details>
+        <ExportRowSummary row={row} />
+        <details><summary>来源与观测记录</summary><pre className="draft-json">{stringify({ source: row.source, endpoint: row.endpoint, identity: row.identity, binding: row.binding, center_b: row.center_b, center_a: row.center_a, runtime: row.runtime }, null, 2)}</pre></details>
         {row.reasons.map((reason, i) => <p key={i}>{reason.code}{reason.path ? ` · ${reason.path}` : ''}: {reason.message}</p>)}
-        {row.uri ? <pre aria-label={`Preview URI ${row.inbound_id}`}>{row.uri}</pre> : null}
+        {row.uri ? <pre aria-label={`URI 预览 ${row.inbound_id}`}>{row.uri}</pre> : null}
       </article>)}
     </section> : null}
   </>;

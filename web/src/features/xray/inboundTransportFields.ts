@@ -7,23 +7,23 @@ export const transportFields: Record<'ws' | 'grpc', { common: FieldDefinition[];
   ws: {
     common: [{ name: 'Host', kind: 'string' }, { name: 'Path', kind: 'string' }],
     advanced: [
-      { name: 'Headers', kind: 'headers', hint: 'Client request headers; saved/output on this inbound. Legacy Headers.Host is interpreted by Core without changing the Draft.' },
-      { name: 'AcceptProxyProtocol', kind: 'boolean', hint: 'Accept PROXY protocol on this inbound.' },
-      { name: 'HeartbeatPeriod', kind: 'uint32', hint: 'Ping interval in seconds. 0 disables it; 0..4294967295.' },
+      { name: 'Headers', kind: 'headers', hint: '客户端请求头，在此入站保存并输出。旧 Headers.Host 由内核解释，草稿保留原值。' },
+      { name: 'AcceptProxyProtocol', kind: 'boolean', hint: '在此入站接受 PROXY 协议。' },
+      { name: 'HeartbeatPeriod', kind: 'uint32', hint: '心跳间隔（秒），0 表示关闭，范围 0 至 4294967295。' },
     ],
   },
   grpc: {
     common: [
-      { name: 'ServiceName', kind: 'string', hint: 'Service name or custom stream path, saved exactly as entered.' },
-      { name: 'Authority', kind: 'string', hint: 'Client authority; saved/output on this inbound.' },
-      { name: 'MultiMode', kind: 'boolean', hint: 'Client stream selection; the server supports both modes. Saved/output on this inbound.' },
+      { name: 'ServiceName', kind: 'string', hint: '服务名或自定义流路径，按输入保存。' },
+      { name: 'Authority', kind: 'string', hint: '客户端 authority，在此入站保存并输出。' },
+      { name: 'MultiMode', kind: 'boolean', hint: '客户端流模式，服务端支持两种模式。在此入站保存并输出。' },
     ],
     advanced: [
-      { name: 'IdleTimeout', kind: 'int32', hint: 'Keepalive seconds. Signed int32 is saved; compilation outputs 0 for nonpositive values.' },
-      { name: 'HealthCheckTimeout', kind: 'int32', hint: 'Keepalive timeout seconds. Signed int32 is saved; compilation outputs 0 for nonpositive values.' },
-      { name: 'PermitWithoutStream', kind: 'boolean', hint: 'Client keepalive; saved/output on this inbound.' },
-      { name: 'InitialWindowsSize', kind: 'int32', hint: 'Client window; signed int32 is saved. Compilation outputs 0 for negative values; inbound storage/output only.' },
-      { name: 'UserAgent', kind: 'string', hint: 'Client user agent; saved/output on this inbound without a UI default.' },
+      { name: 'IdleTimeout', kind: 'int32', hint: '保活间隔（秒），按有符号 int32 保存，非正值编译为 0。' },
+      { name: 'HealthCheckTimeout', kind: 'int32', hint: '保活超时（秒），按有符号 int32 保存，非正值编译为 0。' },
+      { name: 'PermitWithoutStream', kind: 'boolean', hint: '客户端保活，在此入站保存并输出。' },
+      { name: 'InitialWindowsSize', kind: 'int32', hint: '客户端窗口，按有符号 int32 保存，负值编译为 0。在入站端仅保存并输出。' },
+      { name: 'UserAgent', kind: 'string', hint: '客户端 User-Agent，在此入站按输入保存并输出，无界面默认值。' },
     ],
   },
 };
@@ -31,13 +31,13 @@ export const transportFields: Record<'ws' | 'grpc', { common: FieldDefinition[];
 export function readTransportObject(inbound: TransportInbound) {
   const config = inbound.transport;
   if (inbound.protocol !== 'vless' || !config || !['ws', 'grpc'].includes(String(config.Kind))) {
-    throw new Error('Select an existing VLESS WebSocket or gRPC inbound.');
+    throw new Error('请选择已有 VLESS WebSocket 或 gRPC 入站。');
   }
   const kind = config.Kind as 'ws' | 'grpc';
   const arm = kind === 'ws' ? 'WS' : 'GRPC';
   const value = config[arm];
   if (value === null || typeof value !== 'object' || Array.isArray(value) || isLosslessNumber(value)) {
-    throw new Error(`Selected transport.${arm} must be an object.`);
+    throw new Error(`所选传输配置 transport.${arm} 必须是对象。`);
   }
   return { kind, value: value as Record<string, unknown>, fields: transportFields[kind] };
 }

@@ -8,9 +8,9 @@ import { PageHeader } from '../components';
 export function NotFoundPage() {
   return (
     <div className="page">
-      <PageHeader title="Not found" subtitle="The page you requested does not exist." />
+      <PageHeader title="未找到" subtitle="找不到所请求的页面。" />
       <p>
-        <Link to="/">Go to the dashboard</Link>.
+        <Link to="/">返回运行总览</Link>.
       </p>
     </div>
   );

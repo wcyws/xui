@@ -56,12 +56,12 @@ try {
   await fill(); await click('核对重装影响');
   const oldReview = button('确认 DD').props.onClick;
   listed = [{ ...node, host: 'new-endpoint.invalid', updatedAt: '2026-10-24T00:01:00Z' }];
-  await click('Refresh');
+  await click('刷新');
   await act(async () => oldReview());
   assert.equal(posts.length, 1);
   assert.doesNotMatch(view(), /确认 DD 重装/);
 
-  await change('dd-task-id', 'original-unknown'); await click('只读刷新原 DD Task');
+  await change('dd-task-id', 'original-unknown'); await click('只读刷新原 DD 任务');
   const unknown = task('original-unknown', { status: 'failed' });
   unknown.payload.attempts.prepare = { id: 'installation-alpha', attempted: true, completed: false, outcome: 'unknown' };
   unknown.payload.phase = 'prepare'; unknown.payload.outcome = 'unknown';
@@ -79,7 +79,7 @@ try {
   assert.equal(unknown.payload.attempts.prepare.outcome, 'unknown', 'original unknown history is preserved');
 
   // Loss confirmation is offered only for a known capture failure with no destruction.
-  await change('dd-task-id', 'capture-failed'); await click('只读刷新原 DD Task');
+  await change('dd-task-id', 'capture-failed'); await click('只读刷新原 DD 任务');
   const capture = task('capture-failed', { status: 'failed' }); capture.payload.attempts.capture.outcome = 'failed'; capture.payload.outcome = 'failed';
   await act(async () => finishRead({ ok: true, value: capture }));
   assert.equal(button('核对继续原 DD').props.disabled, true);
@@ -89,7 +89,7 @@ try {
   await act(async () => settle(failure));
 
   // Late read and POST results cannot cross API source or unmount boundaries.
-  await change('dd-task-id', 'late-read'); await click('只读刷新原 DD Task');
+  await change('dd-task-id', 'late-read'); await click('只读刷新原 DD 任务');
   const other = { ...client, listNodes: async () => ({ ok: true, value: [node] }) };
   await act(async () => renderer.update(wrap(other)));
   await act(async () => finishRead({ ok: true, value: task('late-read') }));

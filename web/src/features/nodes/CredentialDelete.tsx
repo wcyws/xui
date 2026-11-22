@@ -37,8 +37,8 @@ export function CredentialDelete({ credential, onDeleted, onUnchecked, onCancel,
   return <section aria-label="确认删除凭据">
     <h3>确认删除凭据</h3>
     <p>{credential.name} · {credential.type} · {credential.id}</p>
-    <p>仅无 Node 引用的凭据可以删除。旧用户名和秘密无法从安全列表恢复。</p>
-    {error ? <><ErrorBlock error={error} title={unknown ? '删除结果未知' : '凭据删除失败'} /><p>code: {error.code ?? '—'}</p><p>request_id: {error.requestId ?? '—'}</p></> : null}
+    <p>仅无节点引用的凭据可以删除。旧用户名和秘密无法从安全列表恢复。</p>
+    {error ? <><ErrorBlock error={error} title={unknown ? '删除结果未知' : '凭据删除失败'} /><p>错误码： {error.code ?? '—'}</p><p>请求 ID： {error.requestId ?? '—'}</p></> : null}
     {unknown ? <p>可能已删除，请显式重读凭据列表核清结果。本确认不会重试。</p> : null}
     {pending ? <p role="status">正在删除凭据…</p> : null}
     <button disabled={pending || !!unknown} onClick={remove}>确认删除此凭据</button>

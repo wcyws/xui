@@ -20,28 +20,28 @@ export function InboundSockoptEditor({ inboundsText, disabled, onSubmit }: {
     catch (cause) { shapeError = cause instanceof Error ? cause.message : String(cause); }
   }
   const current = opened && !disabled && opened.text === inboundsText && !shapeError;
-  return <section className="inbound-xhttp" aria-label="Inbound Sockopt editor">
-    <h3>Inbound Sockopt fields</h3>
-    <p className="muted">Select an existing VLESS/Hysteria2 inbound in this local Draft. Submit locally, then Save Draft centrally and use explicit Push to apply.</p>
-    {inputs.error || shapeError ? <p role="alert" className="draft-edit-error">Cannot edit Sockopt fields: {inputs.error || shapeError} Original JSON is kept.</p> : null}
-    {!inputs.error && available.length === 0 ? <p>No existing VLESS/Hysteria2 inbounds in the local Draft.</p> : null}
+  return <section className="inbound-xhttp" aria-label="入站Sockopt编辑器">
+    <h3>入站Sockopt设置</h3>
+    <p className="muted">选择已有VLESS/Hysteria2 入站，提交到本地草稿后保存到中心。手动下发后应用。</p>
+    {inputs.error || shapeError ? <p role="alert" className="draft-edit-error">无法编辑Sockopt设置： {inputs.error || shapeError} 已保留原始 JSON。</p> : null}
+    {!inputs.error && available.length === 0 ? <p>本地草稿中没有VLESS/Hysteria2 入站。</p> : null}
     {available.length > 0 || inputs.error ? <>
-      <label>Existing local Sockopt inbound
-        <select aria-label="Existing local Sockopt inbound" value={selected} disabled={disabled || !!inputs.error}
+      <label>已有本地Sockopt 入站
+        <select aria-label="已有本地Sockopt 入站" value={selected} disabled={disabled || !!inputs.error}
           onChange={(event) => { setSelected(event.target.value); setOpened(null); }}>
-          <option value="">Select an existing VLESS/Hysteria2 inbound</option>
+          <option value="">选择已有VLESS/Hysteria2 入站</option>
           {available.map(({ row, index }) => <option key={index} value={String(index)}>{row.id} · {row.tag} · {row.protocol}</option>)}
         </select>
       </label>
       <button type="button" disabled={disabled || !!inputs.error || !!shapeError || selected === ''}
-        onClick={() => setOpened({ index: Number(selected), text: inboundsText })}>Edit inbound Sockopt fields</button>
+        onClick={() => setOpened({ index: Number(selected), text: inboundsText })}>编辑入站 Sockopt 设置</button>
     </> : null}
-    {current ? <SockoptFields source={inputs.rows[opened.index]} label="Edit inbound Sockopt fields" onCancel={() => setOpened(null)}
+    {current ? <SockoptFields source={inputs.rows[opened.index]} label="编辑入站 Sockopt 设置" onCancel={() => setOpened(null)}
       onSubmit={(...edits) => { onSubmit(submitSockoptFields(inboundsText, opened.index, ...edits)); setOpened(null); }} >
-      <dl className="kv"><dt>id (read-only)</dt><dd className="mono">{inputs.rows[opened.index].id}</dd><dt>tag (read-only)</dt><dd>{inputs.rows[opened.index].tag}</dd>
-        <dt>protocol (read-only)</dt><dd>{inputs.rows[opened.index].protocol}</dd>
-        <dt>transport (read-only)</dt><dd><code>{inputs.rows[opened.index].transport ? originalValue(inputs.rows[opened.index].transport!, 'Kind') : 'absent'}</code></dd>
-        <dt>security (read-only)</dt><dd><code>{inputs.rows[opened.index].security ? originalValue(inputs.rows[opened.index].security!, 'Kind') : 'absent'}</code></dd></dl>
+      <dl className="kv"><dt>ID（只读）</dt><dd className="mono">{inputs.rows[opened.index].id}</dd><dt>标签（只读）</dt><dd>{inputs.rows[opened.index].tag}</dd>
+        <dt>协议（只读）</dt><dd>{inputs.rows[opened.index].protocol}</dd>
+        <dt>传输方式（只读）</dt><dd><code>{inputs.rows[opened.index].transport ? originalValue(inputs.rows[opened.index].transport!, 'Kind') : 'absent'}</code></dd>
+        <dt>安全方式（只读）</dt><dd><code>{inputs.rows[opened.index].security ? originalValue(inputs.rows[opened.index].security!, 'Kind') : 'absent'}</code></dd></dl>
     </SockoptFields> : null}
   </section>;
 }

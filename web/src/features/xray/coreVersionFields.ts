@@ -5,8 +5,8 @@ export function normalizeCoreVersion(value: string): string | null {
 }
 export function submitCoreVersion(coreText: string, version: string): string {
   const target = normalizeCoreVersion(version);
-  if (!target) throw new Error('Select an exact supported Xray version.');
+  if (!target) throw new Error('请选择受支持的确切 Xray 版本。');
   const core = parse(coreText);
-  if (!core || typeof core !== 'object' || Array.isArray(core) || (core as Record<string, unknown>).core_type !== 'xray') throw new Error('A valid Xray core group is required.');
+  if (!core || typeof core !== 'object' || Array.isArray(core) || (core as Record<string, unknown>).core_type !== 'xray') throw new Error('需要有效的 Xray 内核配置。');
   return stringify({ ...core, target_version: target }, null, 2)!;
 }

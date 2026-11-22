@@ -11,18 +11,18 @@ export function DraftImport({ nodeId, disabled, hasLocalEdits, onConfirm }: {
   const [file, setFile] = useState<File | null>(null);
   const [format, setFormat] = useState<DraftImportFormat>('json');
   const label = format === 'yaml' ? 'YAML' : 'JSON';
-  return <section aria-label={`Draft ${label} import`}>
-    <label>File format<select aria-label="Draft import format" disabled={disabled} value={format} onChange={event => {
+  return <section aria-label={`草稿 ${label} 导入`}>
+    <label>文件格式<select aria-label="草稿导入格式" disabled={disabled} value={format} onChange={event => {
       setFormat(event.target.value as DraftImportFormat); setFile(null);
     }}><option value="json">JSON</option><option value="yaml">YAML</option></select></label>
-    <label>Draft {label} file<input aria-label={`Draft ${label} file`} type="file" disabled={disabled}
+    <label>草稿 {label} 文件<input aria-label={`草稿 ${label} 文件`} type="file" disabled={disabled}
       onChange={event => { setFile(event.target.files?.[0] ?? null); event.target.value = ''; }} /></label>
-    {file ? <div role="dialog" aria-label={`Confirm Draft ${label} import`}>
-      <p>Import {file.name} into saved Node {nodeId}.</p>
-      <p>This saves the file’s complete configuration to the central Draft and replaces all four local text groups. Clients and bindings remain unchanged. Explicit Push is still required.</p>
-      {hasLocalEdits ? <p>Your unsaved local edits will be replaced.</p> : null}
-      <button type="button" disabled={disabled} onClick={() => { onConfirm(file, format); setFile(null); }}>Import and save Draft</button>
-      <button type="button" disabled={disabled} onClick={() => setFile(null)}>Cancel Draft import</button>
+    {file ? <div role="dialog" aria-label={`确认草稿 ${label} 导入`}>
+      <p>导入 {file.name} 至已保存节点 {nodeId}.</p>
+      <p>此操作将完整文件保存到中心草稿，替换本地四组文本。现有客户端和绑定保留，需另行下发。</p>
+      {hasLocalEdits ? <p>本地未保存的修改将被替换。</p> : null}
+      <button type="button" disabled={disabled} onClick={() => { onConfirm(file, format); setFile(null); }}>导入并保存草稿</button>
+      <button type="button" disabled={disabled} onClick={() => setFile(null)}>取消导入草稿</button>
     </div> : null}
   </section>;
 }

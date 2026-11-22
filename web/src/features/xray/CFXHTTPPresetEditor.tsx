@@ -23,14 +23,14 @@ export function CFXHTTPPresetEditor({ client, nodeId, inboundsText, outboundsTex
   useEffect(() => { setOpened(null); }, [client, nodeId, inboundsText, outboundsText, disabled]);
   const current = opened && !disabled && opened.client === client && opened.nodeId === nodeId &&
     opened.inbounds === inboundsText && opened.outbounds === outboundsText && !inputs.error;
-  return <section className="inbound-xhttp" aria-label="CF XHTTP preset editor">
-    <h3>Cloudflare XHTTP preset</h3>
-    <p className="muted">Select a saved hostname and explicitly choose its certificate Profile. Build a VLESS Encryption + XHTTP + TLS inbound, then Add locally and Save Draft.</p>
-    <p className="muted">In Certificates, explicitly configure the Cloudflare address and proxy, then issue and install the selected Profile. After saving this inbound, associate an existing identity in Clients and save its Binding. Return here to Compile, use explicit Push in Deployments, and separately check DNS and Cloudflare connectivity.</p>
-    <Link className="link-button" to="/certificates">Open Certificates</Link>
-    {inputs.error ? <p role="alert" className="draft-edit-error">Cannot add preset: {inputs.error} Original JSON is kept.</p> : null}
+  return <section className="inbound-xhttp" aria-label="Cloudflare XHTTP 预设编辑器">
+    <h3>Cloudflare XHTTP 预设</h3>
+    <p className="muted">选择已保存的主机名和对应证书配置，生成 VLESS Encryption + XHTTP + TLS 入站，再添加至本地草稿并保存。</p>
+    <p className="muted">请先在证书页设置 Cloudflare 地址与代理，再签发并安装所选证书。保存入站后，在客户端页关联已有身份并保存绑定。返回此处编译，再到部署页手动下发，并单独核实 DNS 和 Cloudflare 连通性。</p>
+    <Link className="link-button" to="/certificates">打开证书管理</Link>
+    {inputs.error ? <p role="alert" className="draft-edit-error">无法添加预设： {inputs.error} 已保留原始 JSON。</p> : null}
     <button type="button" disabled={disabled || !!inputs.error || !!current}
-      onClick={() => setOpened({ client, nodeId, inbounds: inboundsText, outbounds: outboundsText })}>Prepare CF XHTTP inbound</button>
+      onClick={() => setOpened({ client, nodeId, inbounds: inboundsText, outbounds: outboundsText })}>准备 Cloudflare XHTTP 入站</button>
     {current ? <PresetForm client={client} nodeId={nodeId} ids={inputs.inbounds.map((row) => row.id)} outbounds={inputs.outbounds}
       onPending={onPending} onCancel={() => setOpened(null)} onSubmit={(preset) => {
         const text = appendCFXHTTPPreset(inboundsText, preset);
@@ -102,51 +102,51 @@ function PresetForm({ client, nodeId, ids, outbounds, onPending, onCancel, onSub
     request.current = null; setPending(false); onPending(false);
   }
   const showError = (e: ApiError) => <p role="alert" className="draft-edit-error">{e.message}{e.code ? ` · ${e.code}` : ''}
-    {e.requestId ? ` · request_id: ${e.requestId}` : ''}</p>;
-  return <div role="dialog" aria-label="Prepare CF XHTTP inbound" className="inbound-xhttp-form">
-    {!sources && !sourceError ? <p role="status">Reading saved hostname and Profile sources…</p> : null}
+    {e.requestId ? ` · 请求 ID： ${e.requestId}` : ''}</p>;
+  return <div role="dialog" aria-label="准备 Cloudflare XHTTP 入站" className="inbound-xhttp-form">
+    {!sources && !sourceError ? <p role="status">正在读取已保存的主机名与证书配置…</p> : null}
     {sourceError ? showError(sourceError) : null}
-    <label>Saved hostname<select aria-label="CF XHTTP hostname" value={fields.hostname_id} disabled={!sources}
+    <label>已保存的主机名<select aria-label="Cloudflare XHTTP 主机名" value={fields.hostname_id} disabled={!sources}
       onChange={(e) => change('hostname_id', e.target.value)}>
-      <option value="">Select a saved hostname</option>
+      <option value="">请选择已保存的主机名</option>
       {sources?.hostnames.map((h) => <option key={h.id} value={h.id}>{h.fqdn} · {h.id}</option>)}
     </select></label>
-    <label>Certificate Profile<select aria-label="CF XHTTP Profile" value={fields.profile_id} disabled={!hostname}
+    <label>证书配置<select aria-label="Cloudflare XHTTP 证书配置" value={fields.profile_id} disabled={!hostname}
       onChange={(e) => change('profile_id', e.target.value)}>
-      <option value="">Explicitly select a matching Profile</option>
+      <option value="">请选择匹配的证书配置</option>
       {profiles.map((p) => <option key={p.id} value={p.id}>{p.name} · {p.id}</option>)}
     </select></label>
-    {hostname && profiles.length === 0 ? <p>No saved matching Profile. Create one in Certificates.</p> : null}
-    {profile ? <dl className="kv"><dt>Hostname</dt><dd>{hostname?.fqdn}</dd><dt>Profile</dt><dd>{profile.name} · {profile.id}</dd>
-      <dt>Certificate file</dt><dd>{profile.certificate_path}</dd><dt>Private key file</dt><dd>{profile.private_key_path}</dd></dl> : null}
+    {hostname && profiles.length === 0 ? <p>暂无匹配配置，请先在证书页创建。</p> : null}
+    {profile ? <dl className="kv"><dt>主机名</dt><dd>{hostname?.fqdn}</dd><dt>证书配置</dt><dd>{profile.name} · {profile.id}</dd>
+      <dt>证书文件</dt><dd>{profile.certificate_path}</dd><dt>私钥文件</dt><dd>{profile.private_key_path}</dd></dl> : null}
     {(['inbound_id', 'tag', 'listen', 'port', 'decryption', 'flow', 'path', 'min_version', 'max_version'] as const).map((name) => <label key={name}>{name}
-      <input aria-label={`CF XHTTP ${name}`} value={fields[name]} type={name === 'decryption' ? 'password' : 'text'}
+      <input aria-label={`Cloudflare XHTTP ${name}`} value={fields[name]} type={name === 'decryption' ? 'password' : 'text'}
         autoComplete="off" spellCheck={false} onChange={(e) => change(name, e.target.value)} /></label>)}
-    <label>Default outbound<select aria-label="CF XHTTP default outbound" value={fields.default_outbound_id}
+    <label>默认出站<select aria-label="Cloudflare XHTTP 默认出站" value={fields.default_outbound_id}
       onChange={(e) => change('default_outbound_id', e.target.value)}>
-      <option value="">No explicit default mapping</option>
+      <option value="">未指定默认映射</option>
       {outbounds.map((o, i) => <option key={i} value={o.id}>{o.id} · {o.tag} · {o.protocol}</option>)}
     </select></label>
-    <label>Mode<select aria-label="CF XHTTP mode" value={fields.mode} onChange={(e) => change('mode', e.target.value as Fields['mode'])}>
+    <label>模式<select aria-label="Cloudflare XHTTP 模式" value={fields.mode} onChange={(e) => change('mode', e.target.value as Fields['mode'])}>
       {['auto', 'packet-up', 'stream-up', 'stream-one'].map((mode) => <option key={mode} value={mode}>{mode}</option>)}
     </select></label>
-    <label>ALPN (one entry per line)<textarea aria-label="CF XHTTP ALPN" value={fields.alpn.join('\n')}
+    <label>ALPN（每行一项）<textarea aria-label="Cloudflare XHTTP ALPN" value={fields.alpn.join('\n')}
       onChange={(e) => change('alpn', e.target.value === '' ? [] : e.target.value.split('\n'))} /></label>
-    <p className="muted">ALPN h2/http/1.1 and TLS 1.2/1.3 are editable suggestions. Host comes from the saved hostname. Certificate paths are copied once; later Profile edits do not update the Draft. Client advertised address and SNI remain explicit client configuration.</p>
-    {duplicate ? <p role="alert">Inbound ID already exists in the local Draft.</p> : null}
-    <button type="button" disabled={pending} onClick={() => run('generate')}>Generate CF XHTTP X25519 VLESS Encryption</button>
-    <p className="muted">Uses the original keypair provider: X25519, native, 600s server session parameter and default padding. The private value stays in this preparation until Add; no public twin is saved.</p>
-    <button type="button" disabled={pending || !valid} onClick={() => run('build')}>Build CF XHTTP preset</button>
-    {pending ? <p role="status">Preparing CF XHTTP preset…</p> : null}
+    <p className="muted">可调整建议的 ALPN h2/http/1.1 及 TLS 1.2/1.3。主机名取自已保存记录。证书路径仅复制一次，日后修改证书配置不会更新草稿。客户端对外地址和 SNI 需单独设置。</p>
+    {duplicate ? <p role="alert">本地草稿中已有此入站 ID。</p> : null}
+    <button type="button" disabled={pending} onClick={() => run('generate')}>为 Cloudflare XHTTP 生成 X25519 VLESS Encryption 密钥</button>
+    <p className="muted">使用既有密钥生成服务，参数为 X25519、native、600 秒服务端会话和默认填充。添加前私密值仅在本次编辑中保留，不保存成对的公开值。</p>
+    <button type="button" disabled={pending || !valid} onClick={() => run('build')}>生成 Cloudflare XHTTP 预设</button>
+    {pending ? <p role="status">正在准备 Cloudflare XHTTP 预设…</p> : null}
     {error ? showError(error) : null}
-    {prepared ? <section aria-label="CF XHTTP preset preview">
-      <p role="status">Built from {prepared.fqdn} · Profile {prepared.profile_id}. Ready to Add; not saved or applied.</p>
-      <dl className="kv"><dt>Inbound ID</dt><dd>{fields.inbound_id}</dd><dt>Tag</dt><dd>{fields.tag}</dd>
-        <dt>Listen / port</dt><dd>{fields.listen || 'Core default'} / {fields.port}</dd><dt>XHTTP Path / Mode</dt><dd>{fields.path} / {fields.mode}</dd>
-        <dt>TLS ALPN / versions</dt><dd>{fields.alpn.join(', ')} / {fields.min_version}–{fields.max_version}</dd></dl>
-      <p className="muted">Encryption value is hidden. Build does not test certificate installation or connectivity. Compiler and Core report mapping errors separately.</p>
-      <button type="button" onClick={() => { invalidate(); onSubmit(prepared); }}>Add CF XHTTP to local Draft</button>
+    {prepared ? <section aria-label="Cloudflare XHTTP 预设预览">
+      <p role="status">生成来源 {prepared.fqdn} · 证书配置 {prepared.profile_id}。可以添加到草稿，尚未保存或应用。</p>
+      <dl className="kv"><dt>入站 ID</dt><dd>{fields.inbound_id}</dd><dt>标签</dt><dd>{fields.tag}</dd>
+        <dt>监听地址 / 端口</dt><dd>{fields.listen || '内核默认值'} / {fields.port}</dd><dt>XHTTP 路径 / 模式</dt><dd>{fields.path} / {fields.mode}</dd>
+        <dt>TLS ALPN / 版本</dt><dd>{fields.alpn.join(', ')} / {fields.min_version}–{fields.max_version}</dd></dl>
+      <p className="muted">加密值已隐藏。生成预设不会测试证书安装或连通性。映射错误以编译器和内核报告为准。</p>
+      <button type="button" onClick={() => { invalidate(); onSubmit(prepared); }}>将 Cloudflare XHTTP 加入本地草稿</button>
     </section> : null}
-    <button type="button" onClick={() => { invalidate(); onCancel(); }}>Cancel CF XHTTP preparation</button>
+    <button type="button" onClick={() => { invalidate(); onCancel(); }}>取消准备 Cloudflare XHTTP 预设</button>
   </div>;
 }

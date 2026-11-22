@@ -9,22 +9,22 @@
 import type { ApiError, ApiErrorCause, ApiErrorPhase } from '../api';
 
 const PHASE_LABEL: Record<ApiErrorPhase, string> = {
-  fetch: 'Fetch',
-  task: 'Task',
-  network: 'Network',
-  not_found: 'Not found',
-  unknown: 'Unknown',
+  fetch: '读取',
+  task: '任务',
+  network: '网络',
+  not_found: '未找到',
+  unknown: '未知',
 };
 
 const CAUSE_LABEL: Record<ApiErrorCause, string> = {
-  aborted: 'aborted',
-  timeout: 'timeout',
-  unreachable: 'unreachable',
-  not_found: 'not found',
-  invalid_response: 'invalid response',
-  backend_error: 'backend error',
-  mock_fault: 'mock fault',
-  unknown: 'unknown',
+  aborted: '已取消',
+  timeout: '超时',
+  unreachable: '无法连接',
+  not_found: '未找到',
+  invalid_response: '响应格式无效',
+  backend_error: '后端错误',
+  mock_fault: '模拟故障',
+  unknown: '未知',
 };
 
 export interface ErrorBlockProps {
@@ -36,17 +36,19 @@ export interface ErrorBlockProps {
 export function ErrorBlock({ error, title }: ErrorBlockProps) {
   return (
     <div className="error-block" role="alert">
-      <div className="error-block__title">{title ?? 'Something went wrong'}</div>
+      <div className="error-block__title">{title ?? '请求失败'}</div>
       <div className="error-block__detail">
         <span className="error-block__phase">{PHASE_LABEL[error.phase]}</span>
         <span className="error-block__sep">/</span>
         <span className="error-block__cause">{CAUSE_LABEL[error.cause]}</span>
       </div>
-      <div className="error-block__message">{error.message}</div>
-      {error.refId ? <div className="error-block__ref">ref: {error.refId}</div> : null}
+      {/[a-z]/i.test(error.message) && !/[\u3400-\u9fff]/.test(error.message) ? (
+        <details className="error-block__underlying"><summary>查看原始错误</summary><pre>{error.message}</pre></details>
+      ) : <div className="error-block__message">{error.message}</div>}
+      {error.refId ? <div className="error-block__ref">关联标识： {error.refId}</div> : null}
       {error.underlying ? (
         <details className="error-block__underlying">
-          <summary>diagnostics</summary>
+          <summary>诊断信息</summary>
           <pre>{error.underlying}</pre>
         </details>
       ) : null}

@@ -49,36 +49,36 @@ export function ClientUnassignPanel({ client, node, disabled, onPending, onUnass
     } else setError(result.error);
   }
   const uncertain = error && (error.phase === 'network' || error.cause === 'invalid_response');
-  return <section aria-label="Unassign Client from Node">
-    <h3>Unassign from this Node</h3>
-    {confirmation ? <div role="group" aria-label="Confirm Node unassignment">
-      <p>Only remove this Client's Binding from this Node?</p>
+  return <section aria-label="解除客户端与节点的绑定">
+    <h3>解除与此节点的绑定</h3>
+    {confirmation ? <div role="group" aria-label="确认解除节点绑定">
+      <p>仅移除此客户端与此节点的绑定？</p>
       <dl className="kv">
-        <dt>Client ID</dt><dd className="mono">{client.id}</dd>
-        <dt>Name</dt><dd>{client.name}</dd>
-        <dt>Email</dt><dd>{client.email}</dd>
-        <dt>Node ID</dt><dd className="mono">{node.id}</dd>
-        <dt>Node alias</dt><dd>{node.alias}</dd>
-        <dt>Node host</dt><dd>{node.host}</dd>
+        <dt>客户端 ID</dt><dd className="mono">{client.id}</dd>
+        <dt>名称</dt><dd>{client.name}</dd>
+        <dt>邮箱</dt><dd>{client.email}</dd>
+        <dt>节点 ID</dt><dd className="mono">{node.id}</dd>
+        <dt>节点名称</dt><dd>{node.alias}</dd>
+        <dt>节点主机地址</dt><dd>{node.host}</dd>
       </dl>
-      <p>The global identity, other Bindings, Draft and traffic history are retained. Running nodes change only after an explicit Push.</p>
-      <button type="button" disabled={pending || disabled} onClick={confirm}>Confirm unassignment</button>{' '}
-      <button type="button" disabled={pending} onClick={() => { setConfirmation(false); setError(null); }}>Cancel unassignment</button>
+      <p>保留全局身份、其他绑定、草稿和流量历史。运行中的节点需手动下发后才会变更。</p>
+      <button type="button" disabled={pending || disabled} onClick={confirm}>确认解除绑定</button>{' '}
+      <button type="button" disabled={pending} onClick={() => { setConfirmation(false); setError(null); }}>取消解除绑定</button>
     </div> : <button type="button" disabled={disabled || pending} onClick={() => {
       setConfirmation(true);
       setReport(null);
       setError(null);
-    }}>Unassign from this Node</button>}
-    {pending ? <Spinner label="Unassigning Client…" /> : null}
+    }}>解除与此节点的绑定</button>}
+    {pending ? <Spinner label="正在解除绑定…" /> : null}
     {error ? <>
-      <ErrorBlock error={error} title="Client unassignment request failed" />
+      <ErrorBlock error={error} title="解除客户端绑定请求失败" />
       <pre className="draft-json">{JSON.stringify({ code: error.code, request_id: error.requestId }, null, 2)}</pre>
-      {uncertain ? <p role="status">The unassignment result has not been checked. Use Reload saved Binding to explicitly check central state before deciding what to do next.</p> : null}
+      {uncertain ? <p role="status">解除结果待核实。请重新读取已保存的绑定，核对中心状态后再操作。</p> : null}
     </> : null}
     {report ? <>
-      <p role="status">Central Binding removed for Client {report.client_id} from Node {report.affected_node_ids[0]}. This change has not been Pushed; node application has not been checked.</p>
-      <Link className="link-button" to={`/nodes/${encodeURIComponent(node.id)}/xray`}>Open Xray workspace to compile saved state</Link>{' '}
-      <Link className="link-button" to="/deployments">Open Deployments for an explicit Push</Link>
+      <p role="status">中心已移除客户端 {report.client_id} 与节点 {report.affected_node_ids[0]}的绑定。尚未下发，节点应用情况待核实。</p>
+      <Link className="link-button" to={`/nodes/${encodeURIComponent(node.id)}/xray`}>打开 Xray 工作区编译已保存的配置</Link>{' '}
+      <Link className="link-button" to="/deployments">前往部署页手动下发</Link>
     </> : null}
   </section>;
 }

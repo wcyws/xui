@@ -50,9 +50,9 @@ export async function runTasksPageTests() {
       watchers[0].observer.onLog({ task_id: 'task-A', sequence: '1', stream: 'system', source: 'node.push', message: '<script>safe literal</script>', created_at: stamp });
       watchers[0].observer.onError({ phase: 'fetch', cause: 'backend_error', message: 'real read error' });
     });
-    check(text().includes('running') && text().includes('apply') && text().includes('real read error'), 'read failure must retain last known task state');
+    check(text().includes('执行中') && text().includes('应用中') && text().includes('real read error'), 'read failure must retain last known task state');
     check(tree.root.findAllByType('script').length === 0 && text().includes('<script>safe literal</script>'), 'log messages must be React text');
-    await click('Reconnect');
+    await click('重新连接');
     check(watchers[0].stopped && watchers[1].after === '1', 'reconnect must clean previous subscription and retain cursor');
     await act(async () => {
       watchers[1].observer.onLog({ task_id: 'task-A', sequence: '1', stream: 'system', source: 'node.push', message: 'duplicate', created_at: stamp });
@@ -74,12 +74,12 @@ export async function runTasksPageTests() {
       observer.onPage('1024');
     });
     check(replacementWatchers[0].stopped && tree.root.findAllByType('li').length === 1024, 'page must be bounded even across reconnects');
-    await click('Next log page');
+    await click('下一页日志');
     check(replacementWatchers[1].after === '1024' && tree.root.findAllByType('li').length === 0, 'explicit next page must release previous logs and retain cursor');
     await act(async () => { replacementWatchers[1].observer.onEnd('1024'); });
-    check(text().includes('Task finished. Subscription closed.'), 'terminal end must be shown without another subscription');
+    check(text().includes('任务已结束，订阅已关闭。'), 'terminal end must be shown without another subscription');
     const count = replacementWatchers.length; await flush(); check(replacementWatchers.length === count, 'no automatic reconnect after terminal end');
-    await click('Read from start');
+    await click('从头读取');
     check(replacementWatchers.at(-1)?.after === '0', 'explicit replay must start at zero');
     await act(async () => { tree.unmount(); });
     check(replacementWatchers.at(-1)?.stopped, 'unmount must clean current stream');

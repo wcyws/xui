@@ -8,7 +8,7 @@ export const hysteriaUpstreamFields: FieldDefinition[] = [
 ];
 export const hysteriaTransportFields: FieldDefinition[] = [
   { name: 'Auth', kind: 'string', sensitive: true },
-  { name: 'UDPIdleTimeout', kind: 'uint32', hint: 'Backend accepts 0 or 2..600 seconds. Zero stays saved as zero and compiles to 60.' },
+  { name: 'UDPIdleTimeout', kind: 'uint32', hint: '后端接受 0 或 2 至 600 秒。0 按原值保存，编译输出为 60。' },
 ];
 const isObject = (value: unknown): value is Row => value !== null && typeof value === 'object' && !Array.isArray(value) && !isLosslessNumber(value);
 
@@ -16,16 +16,16 @@ export function readHysteriaOutbounds(text: string): HysteriaOutbound[] {
   const value = parse(text);
   if (!Array.isArray(value) || !value.every((row) => isObject(row) &&
       ['id', 'tag', 'protocol'].every((field) => typeof row[field] === 'string'))) {
-    throw new Error('outbounds must be an array with string id, tag and protocol fields.');
+    throw new Error('outbounds 必须是数组，且各项 id、tag 和 protocol 均为字符串。');
   }
   return value as HysteriaOutbound[];
 }
 export function readHysteriaObjects(outbound: HysteriaOutbound) {
   const endpoint = outbound.hysteria2;
-  if (!isObject(endpoint)) throw new Error('Selected Hysteria2 configuration must be an object.');
+  if (!isObject(endpoint)) throw new Error('所选 Hysteria2 配置必须是对象。');
   const transport = endpoint.transport;
   if (!isObject(transport) || transport.Kind !== 'hysteria' || !isObject(transport.Hysteria)) {
-    throw new Error('Selected transport must be Kind hysteria with a Hysteria object.');
+    throw new Error('传输 Kind 必须为 hysteria，且包含 Hysteria 对象。');
   }
   return { endpoint, transport, hysteria: transport.Hysteria };
 }

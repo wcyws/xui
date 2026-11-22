@@ -85,7 +85,7 @@ export function TemplatesWorkspace({ client }: { client: ApiClient }) {
     setDependency("");
     setDialer("");
     setDownloadDialer("");
-    setPending("Reading saved nodes and templates");
+    setPending("正在读取节点与模板");
     const [nodeResult, templateResult] = await Promise.all([
       client.listNodes(),
       client.listTemplates(),
@@ -115,7 +115,7 @@ export function TemplatesWorkspace({ client }: { client: ApiClient }) {
     setDialer("");
     setDownloadDialer("");
     if (!id) return;
-    setPending("Reading saved source Draft");
+    setPending("正在读取来源草稿");
     const result = await client.getDraft(id);
     if (!current(token)) return;
     if (result.ok) setSource(result.value);
@@ -132,7 +132,7 @@ export function TemplatesWorkspace({ client }: { client: ApiClient }) {
     setDialer("");
     setDownloadDialer("");
     if (!id) return;
-    setPending("Reading saved target Draft");
+    setPending("正在读取目标草稿");
     const result = await client.getDraft(id);
     if (!current(token)) return;
     if (result.ok) setTarget(result.value);
@@ -149,7 +149,7 @@ export function TemplatesWorkspace({ client }: { client: ApiClient }) {
     setDialer("");
     setDownloadDialer("");
     if (!id) return;
-    setPending("Reading current template");
+    setPending("正在读取当前模板");
     const result = await client.getTemplate(id);
     if (!current(token)) return;
     if (result.ok) {
@@ -172,7 +172,7 @@ export function TemplatesWorkspace({ client }: { client: ApiClient }) {
     if (!source || (type !== "node" && !outboundId)) return;
     const token = invalidate();
     setPending(
-      update ? "Updating current template version" : "Creating template",
+      update ? "正在更新当前模板版本" : "正在创建模板",
     );
     const input: TemplateInput =
       type === "node" ? {type, name, source_node_id: sourceId} : type === "inbound"
@@ -206,14 +206,14 @@ export function TemplatesWorkspace({ client }: { client: ApiClient }) {
         ].sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0)),
       );
       setNotice(
-        `Template saved at version ${String(result.value.version)}. Existing instances remain independent.`,
+        `模板已保存，版本 ${String(result.value.version)}. Existing instances remain independent.`,
       );
     } else setError(result.error);
     setPending("");
   }
   async function remove() {
     const token = invalidate();
-    setPending("Deleting template definition");
+    setPending("正在删除模板定义");
     const result = await client.deleteTemplate(selected);
     if (!current(token)) return;
     if (result.ok) {
@@ -223,7 +223,7 @@ export function TemplatesWorkspace({ client }: { client: ApiClient }) {
       setSelected("");
       setView(null);
       setNotice(
-        "Template definition deleted. Existing instances remain in their saved Drafts.",
+        "模板定义已删除。已有实例仍保存在各自的草稿中。",
       );
     } else setError(result.error);
     setPending("");
@@ -233,7 +233,7 @@ export function TemplatesWorkspace({ client }: { client: ApiClient }) {
     if (!view || !target) return;
     if (view.type === "node" && nodeAction === "replace" && !confirmReplace) return;
     const token = invalidate();
-    setPending(view.type === "node" ? "Instantiating and saving node configuration" : `Instantiating and saving one ${view.type}`);
+    setPending(view.type === "node" ? "正在从模板创建并保存节点配置" : `正在从模板创建并保存 ${view.type}`);
     const result = await client.instantiateTemplate(
       view.id,
       view.type === "node" ? {type: "node", target_node_id: targetId, api_address: apiAddress, ...(nodeAction === "replace" ? {replace_document: true as const} : {})} : view.type === "inbound"
@@ -267,35 +267,30 @@ export function TemplatesWorkspace({ client }: { client: ApiClient }) {
   return (
     <>
       <PageHeader
-        title="Templates"
-        subtitle="Independent complete saved node configurations, VLESS/Hysteria2 inbound configurations and Freedom, Blackhole, SOCKS5, HTTP, Hysteria2, WireGuard and ordinary VLESS outbounds."
+        title="配置模板"
+        subtitle="管理完整节点配置、VLESS / Hysteria2 入站，以及 Freedom、Blackhole、SOCKS5、HTTP、Hysteria2、WireGuard 和普通 VLESS 出站模板。"
       />
       <section
         className="panel templates-workspace"
-        aria-label="Saved configuration templates"
+        aria-label="已保存的配置模板"
       >
         <p>
-          Creating and updating use the backend saved source, never unsaved
-          browser edits. Updating or deleting a template does not change
-          existing instances.
+          创建或更新使用中心已保存的来源。更新或删除模板不会修改已有实例。
         </p>
         <p className="muted">
-          Reading a source or target Draft can initialize an empty central saved
-          Draft. If the later identity read fails, that independent
-          initialization remains. Template commands require saved rows and do
-          not initialize them.
+          读取来源或目标草稿时，中心可能初始化空草稿。若之后身份读取失败，此草稿仍保留。模板操作要求记录已保存，不会初始化记录。
         </p>
         <button
           onClick={() => {
             void reload();
           }}
         >
-          Reload templates and saved nodes
+          刷新模板和节点
         </button>
         {pending ? <Spinner label={`${pending}…`} /> : null}
         {error ? (
           <>
-            <ErrorBlock error={error} title="Template operation failed" />
+            <ErrorBlock error={error} title="模板操作失败" />
             <p role="alert">
               {error.code} · {error.requestId}
             </p>
@@ -303,49 +298,49 @@ export function TemplatesWorkspace({ client }: { client: ApiClient }) {
         ) : null}
         {notice ? <p role="status">{notice}</p> : null}
         <label>
-          Current template
+          当前模板
           <select
-            aria-label="Current template"
+            aria-label="当前模板"
             value={selected}
             onChange={(event) => {
               void selectTemplate(event.target.value);
             }}
           >
-            <option value="">Select a saved template</option>
+            <option value="">请选择已保存的模板</option>
             {templates.map((row) => (
               <option key={row.id} value={row.id}>
-                {row.name} · {row.type} · {row.type === "node" ? `${String(row.counts.inbounds)} inbounds / ${String(row.counts.outbounds)} outbounds` : row.protocol} · v
+                {row.name} · {row.type} · {row.type === "node" ? `${String(row.counts.inbounds)} 个入站 / ${String(row.counts.outbounds)} outbounds` : row.protocol} · v
                 {String(row.version)} ({row.id})
               </option>
             ))}
           </select>
         </label>
-        {templates.length === 0 && !pending ? <p>No saved templates.</p> : null}
+        {templates.length === 0 && !pending ? <p>暂无已保存的模板。</p> : null}
         {view ? (
-          <section aria-label="Template preview">
+          <section aria-label="模板预览">
             <h3>{view.name}</h3>
             <dl className="kv">
-              <dt>Template ID</dt>
+              <dt>模板 ID</dt>
               <dd>{view.id}</dd>
-              <dt>Current version</dt>
+              <dt>当前版本</dt>
               <dd>{String(view.version)}</dd>
-              <dt>Type</dt>
+              <dt>类型</dt>
               <dd>{view.type}</dd>
-              {view.type === "node" ? <><dt>Inbounds</dt><dd>{String(view.counts.inbounds)}</dd><dt>Outbounds</dt><dd>{String(view.counts.outbounds)}</dd></> : <><dt>Protocol</dt><dd>{view.protocol}</dd></>}
-              <dt>Saved source</dt>
+              {view.type === "node" ? <><dt>入站</dt><dd>{String(view.counts.inbounds)}</dd><dt>出站</dt><dd>{String(view.counts.outbounds)}</dd></> : <><dt>协议</dt><dd>{view.protocol}</dd></>}
+              <dt>已保存的来源</dt>
               <dd>
                 {view.source.node_id}{view.type === "node" ? "" : " / "}
                 {view.type === "node" ? null : view.type === "inbound"
                   ? view.source.inbound_id
                   : view.source.outbound_id}
               </dd>
-              <dt>Source Draft version</dt>
+              <dt>来源草稿版本</dt>
               <dd>{String(view.source.draft_version)}</dd>
-              <dt>Source saved at</dt>
+              <dt>来源保存时间</dt>
               <dd>{view.source.saved_at}</dd>
-              <dt>Created at</dt>
+              <dt>创建时间</dt>
               <dd>{view.created_at}</dd>
-              <dt>Updated at</dt>
+              <dt>更新时间</dt>
               <dd>{view.updated_at}</dd>
               {view.environment.map((item, index) => (
                 <Fragment key={index}>
@@ -355,10 +350,7 @@ export function TemplatesWorkspace({ client }: { client: ApiClient }) {
               ))}
             </dl>
             <p>
-              Sensitive values are hidden. Stored authentication and settings
-              are reused in full. Addresses, interfaces and certificate/key
-              files must fit the target; files and networks are not checked or
-              deployed.
+              敏感值已隐藏。认证和设置将完整复用，请核对地址、接口和证书文件是否适合目标环境。此处不会检查或部署文件和网络。
             </p>
             <button
               onClick={() => {
@@ -366,30 +358,30 @@ export function TemplatesWorkspace({ client }: { client: ApiClient }) {
                 setConfirmDelete(true);
               }}
             >
-              Delete template definition
+              删除模板定义
             </button>
             {confirmDelete ? (
-              <div role="dialog" aria-label="Delete template definition">
+              <div role="dialog" aria-label="删除模板定义">
                 <p>
-                  Delete this definition? Existing instances remain independent.
+                  删除此定义？已生成的实例仍独立保留。
                 </p>
                 <button
                   onClick={() => {
                     void remove();
                   }}
                 >
-                  Confirm delete definition
+                  确认删除定义
                 </button>
-                <button onClick={() => invalidate()}>Cancel delete</button>
+                <button onClick={() => invalidate()}>取消删除</button>
               </div>
             ) : null}
           </section>
         ) : null}
-        <h3>Create or explicitly update from a saved source</h3>
+        <h3>从已保存的来源创建或更新模板</h3>
         <label>
-          Template type
+          模板类型
           <select
-            aria-label="Template type"
+            aria-label="模板类型"
             value={type}
             onChange={(event) => {
               invalidate();
@@ -410,21 +402,21 @@ export function TemplatesWorkspace({ client }: { client: ApiClient }) {
               setTag("");
             }}
           >
-            <option value="node">Node (complete saved configuration)</option>
-            <option value="outbound">Outbound</option>
-            <option value="inbound">Inbound (VLESS / Hysteria2)</option>
+            <option value="node">节点（完整配置）</option>
+            <option value="outbound">出站</option>
+            <option value="inbound">入站（VLESS / Hysteria2）</option>
           </select>
         </label>
         <label>
-          Saved source Node
+          已保存的来源节点
           <select
-            aria-label="Template source Node"
+            aria-label="模板来源节点"
             value={sourceId}
             onChange={(event) => {
               void selectSource(event.target.value);
             }}
           >
-            <option value="">Select a saved Node</option>
+            <option value="">请选择已保存的节点</option>
             {nodes.map((node) => (
               <option key={node.id} value={node.id}>
                 {node.alias} ({node.id})
@@ -433,9 +425,9 @@ export function TemplatesWorkspace({ client }: { client: ApiClient }) {
           </select>
         </label>
         {type !== "node" ? <label>
-          Saved source {type}
+          已保存的来源 {type}
           <select
-            aria-label={`Template source ${type}`}
+            aria-label={`模板来源 ${type}`}
             value={outboundId}
             onChange={(event) => {
               invalidate();
@@ -446,7 +438,7 @@ export function TemplatesWorkspace({ client }: { client: ApiClient }) {
               setDownloadDialer("");
             }}
           >
-            <option value="">Select a saved {type}</option>
+            <option value="">请选择已保存的 {type}</option>
             {(type === "inbound"
               ? source?.draft.document.inbounds
               : source?.draft.document.outbounds
@@ -467,14 +459,14 @@ export function TemplatesWorkspace({ client }: { client: ApiClient }) {
         : null}
         {source ? (
           <p>
-            Source saved Draft version {String(source.draft.draft_version)} ·{" "}
+            来源草稿版本 {String(source.draft.draft_version)} ·{" "}
             {source.draft.updated_at}
           </p>
         ) : null}
         <label>
-          Template name
+          模板名称
           <input
-            aria-label="Template name"
+            aria-label="模板名称"
             value={name}
             onChange={(event) => {
               invalidate();
@@ -489,7 +481,7 @@ export function TemplatesWorkspace({ client }: { client: ApiClient }) {
               void store(false);
             }}
           >
-            Create template from saved source
+            从已保存来源创建模板
           </button>
           <button
             disabled={!!pending || !editable || !view || view.type !== type}
@@ -497,20 +489,20 @@ export function TemplatesWorkspace({ client }: { client: ApiClient }) {
               void store(true);
             }}
           >
-            Update current version from saved source
+            从已保存来源更新当前版本
           </button>
         </div>
-        <h3>Explicitly instantiate and save one {view?.type ?? type}</h3>
+        <h3>创建并保存一个独立的 {view?.type ?? type}</h3>
         <label>
-          Saved target Node
+          已保存的目标节点
           <select
-            aria-label="Template target Node"
+            aria-label="模板目标节点"
             value={targetId}
             onChange={(event) => {
               void selectTarget(event.target.value);
             }}
           >
-            <option value="">Select a saved Node</option>
+            <option value="">请选择已保存的节点</option>
             {nodes.map((node) => (
               <option key={node.id} value={node.id}>
                 {node.alias} ({node.id})
@@ -519,9 +511,9 @@ export function TemplatesWorkspace({ client }: { client: ApiClient }) {
           </select>
         </label>
         {(view?.type ?? type) !== "node" ? <label>
-          New {view?.type ?? type} tag
+          新 {view?.type ?? type} 标签
           <input
-            aria-label="Template new tag"
+            aria-label="模板新标签"
             value={tag}
             onChange={(event) => {
               invalidate();
@@ -531,19 +523,19 @@ export function TemplatesWorkspace({ client }: { client: ApiClient }) {
         </label>
         : null}
         {(view?.type ?? type) === "node" ? <>
-          <label>Node template action<select aria-label="Node template action" value={nodeAction} onChange={event => {invalidate(); setNodeAction(event.target.value as "instantiate" | "replace");}}>
-            <option value="instantiate">Instantiate into an unconfigured target</option>
-            <option value="replace">Replace the complete saved target configuration</option>
+          <label>节点模板操作<select aria-label="节点模板操作" value={nodeAction} onChange={event => {invalidate(); setNodeAction(event.target.value as "instantiate" | "replace");}}>
+            <option value="instantiate">在未配置的目标节点上创建</option>
+            <option value="replace">替换目标节点的完整已保存配置</option>
           </select></label>
-          <label>Target Core APIAddress<input aria-label="Template target APIAddress" value={apiAddress} onChange={event => {invalidate(); setAPIAddress(event.target.value);}} /></label>
-          {nodeAction === "instantiate" ? <p>The target must have an empty saved configuration, no applied revision and no bindings. Internal IDs, tags and references are kept. Check listeners, upstream addresses and files in Xray; associate existing users in Clients.</p> : <p>Replace Inbounds, Outbounds, Core and RawPatch from this complete template. All target bindings must be absent, including disabled bindings. The existing applied revision and running configuration stay unchanged. Check and Save in Xray, associate existing users in Clients, then explicitly Compile or Push.</p>}
+          <label>目标内核 API 地址<input aria-label="模板目标 API 地址" value={apiAddress} onChange={event => {invalidate(); setAPIAddress(event.target.value);}} /></label>
+          {nodeAction === "instantiate" ? <p>目标须有空的已保存配置，没有已应用修订或绑定。内部 ID、标签与引用将保留。请在 Xray 页核对监听、上游地址和文件，再在客户端页关联已有用户。</p> : <p>完整替换模板中的入站、出站、内核和原始补丁。目标节点不能有任何绑定，包括已停用绑定。保留现有已应用修订和运行配置。请在 Xray 页核对并保存，在客户端页关联已有用户，再手动编译或下发。</p>}
         </> : null}
         {view?.type === "inbound" ? (
           <>
             <label>
-              New inbound port
+              新入站端口
               <input
-                aria-label="Template new port"
+                aria-label="模板新端口"
                 type="number"
                 min="1"
                 max="65535"
@@ -555,17 +547,17 @@ export function TemplatesWorkspace({ client }: { client: ApiClient }) {
               />
             </label>
             <label>
-              Target default outbound
+              目标默认出站
               <select
-                aria-label="Template target default"
+                aria-label="模板目标默认出站"
                 value={defaultId}
                 onChange={(event) => {
                   invalidate();
                   setDefaultId(event.target.value);
                 }}
               >
-                <option value="">Select explicitly</option>
-                <option value="__none__">No explicit mapping</option>
+                <option value="">请选择</option>
+                <option value="__none__">未指定映射</option>
                 {targetOutbounds.map((row, index) => (
                   <option key={index} value={String(index)}>
                     {row.id} · {row.tag}
@@ -577,16 +569,16 @@ export function TemplatesWorkspace({ client }: { client: ApiClient }) {
         ) : null}
         {view?.type === "outbound" && view.references.dependency_required ? (
           <label>
-            Target dependency outbound
+            目标依赖出站
             <select
-              aria-label="Template target dependency"
+              aria-label="模板目标依赖"
               value={dependency}
               onChange={(event) => {
                 invalidate();
                 setDependency(event.target.value);
               }}
             >
-              <option value="">Select a target ID explicitly</option>
+              <option value="">请选择目标 ID</option>
               {targetOutbounds.map((row, index) => (
                 <option key={index} value={row.id}>
                   {row.id} · {row.tag}
@@ -595,20 +587,20 @@ export function TemplatesWorkspace({ client }: { client: ApiClient }) {
             </select>
           </label>
         ) : (
-          (view?.type ?? type) !== "node" ? <p>Dependency: absent in the template; kept empty.</p> : null
+          (view?.type ?? type) !== "node" ? <p>模板中未指定依赖，保持为空。</p> : null
         )}
         {view && view.type !== "node" && view.references.dialer_proxy_required ? (
           <label>
-            Target dialer proxy outbound
+            目标拨号代理出站
             <select
-              aria-label="Template target dialer"
+              aria-label="模板目标拨号代理"
               value={dialer}
               onChange={(event) => {
                 invalidate();
                 setDialer(event.target.value);
               }}
             >
-              <option value="">Select a target ID independently</option>
+              <option value="">请单独选择目标 ID</option>
               {targetOutbounds.map((row, index) => (
                 <option key={index} value={row.id}>
                   {row.id} · {row.tag}
@@ -617,20 +609,20 @@ export function TemplatesWorkspace({ client }: { client: ApiClient }) {
             </select>
           </label>
         ) : (
-          (view?.type ?? type) !== "node" ? <p>Dialer proxy: absent in the template; kept empty.</p> : null
+          (view?.type ?? type) !== "node" ? <p>模板中未指定拨号代理，保持为空。</p> : null
         )}
         {view?.type === "outbound" && view.references.download_dialer_proxy_required ? (
           <label>
-            Target download dialer proxy outbound
+            目标下载拨号代理出站
             <select
-              aria-label="Template target download dialer"
+              aria-label="模板目标下载拨号代理"
               value={downloadDialer}
               onChange={(event) => {
                 invalidate();
                 setDownloadDialer(event.target.value);
               }}
             >
-              <option value="">Select a target ID independently</option>
+              <option value="">请单独选择目标 ID</option>
               {targetOutbounds.map((row, index) => (
                 <option key={index} value={row.id}>
                   {row.id} · {row.tag}
@@ -638,17 +630,13 @@ export function TemplatesWorkspace({ client }: { client: ApiClient }) {
               ))}
             </select>
           </label>
-        ) : view?.type === "outbound" ? <p>Download dialer proxy: absent in the template; kept empty.</p> : null}
+        ) : view?.type === "outbound" ? <p>模板中未指定下载拨号代理，保持为空。</p> : null}
         <p className="muted">
-          Instantiation saves one independent configuration centrally. It does
-          not Push. Canonical sorting may change the implicit default outbound;
-          choose a target inbound route explicitly in the original workspace.
+          此操作在中心保存一份独立配置，尚未下发。排序可能改变隐含的默认出站，请在原工作区为目标入站明确选择路由。
         </p>
         {view?.type === "inbound" ? (
           <p>
-            Complete configuration includes environment settings and secrets. No
-            source members are copied. Associate existing users explicitly in
-            Clients before Compile.
+            完整配置包含环境设置和密钥，不复制来源成员。请在客户端页绑定已有用户，再编译。
           </p>
         ) : null}
         <button
@@ -676,13 +664,13 @@ export function TemplatesWorkspace({ client }: { client: ApiClient }) {
             } else void instantiate();
           }}
         >
-          {view?.type === "node" && nodeAction === "replace" ? "Review complete replacement" : `Instantiate and save ${view?.type ?? type}`}
+          {view?.type === "node" && nodeAction === "replace" ? "核对完整替换" : `从模板创建并保存 ${view?.type ?? type}`}
         </button>
-        {confirmReplace && view?.type === "node" && target ? <div role="dialog" aria-label="Replace complete saved configuration">
-          <p>Template {view.name} ({view.id}), version {String(view.version)} → target {nodes.find(node => node.id === targetId)?.alias} ({targetId}), read Draft version {String(target.draft.draft_version)}.</p>
-          <p>Replace all Inbounds, Outbounds, Core and RawPatch. Target Core APIAddress: {apiAddress}. All bindings must be absent. Keep the existing applied revision and running configuration; saving centrally does not apply it.</p>
-          <button onClick={() => {void instantiate();}}>Confirm complete replacement and save</button>
-          <button onClick={() => invalidate()}>Cancel replacement</button>
+        {confirmReplace && view?.type === "node" && target ? <div role="dialog" aria-label="替换完整已保存配置">
+          <p>模板 {view.name} ({view.id}），版本 {String(view.version)} → 目标 {nodes.find(node => node.id === targetId)?.alias} ({targetId}），已读取草稿版本 {String(target.draft.draft_version)}.</p>
+          <p>替换全部入站、出站、内核和原始补丁。目标内核 API 地址： {apiAddress}。目标不能有绑定。中心保存后保留现有已应用版本与运行配置，需另行下发。</p>
+          <button onClick={() => {void instantiate();}}>确认完整替换并保存</button>
+          <button onClick={() => invalidate()}>取消替换</button>
         </div> : null}
         <button
           onClick={() => {
@@ -694,20 +682,18 @@ export function TemplatesWorkspace({ client }: { client: ApiClient }) {
             setDownloadDialer("");
           }}
         >
-          Cancel pending template action
+          取消待执行的模板操作
         </button>
         {saved ? (
           <p role="status">
-            Central Draft saved: {saved.type === "node" ? `node configuration at Draft version ${String(saved.draft.draft_version)}` : (saved.inbound_id ?? saved.outbound_id)},
-            target {saved.draft.node_id}, template {saved.template_id} version {String(saved.template_version)}. Compile and
-            running state are separate.{" "}
+            中心已保存草稿： {saved.type === "node" ? `节点配置草稿版本 ${String(saved.draft.draft_version)}` : (saved.inbound_id ?? saved.outbound_id)}，目标 {saved.draft.node_id}，模板 {saved.template_id} 版本 {String(saved.template_version)}。编译与运行情况需单独核对。{" "}
             <Link to={`/nodes/${encodeURIComponent(saved.draft.node_id)}/xray`}>
-              Open target saved Draft to edit, Save or Compile
+              打开目标草稿，编辑、保存或编译
             </Link>
             {saved.type === "node" || saved.inbound_id ? (
               <>
                 {" "}
-                · <Link to="/clients">Associate existing users in Clients</Link>
+                · <Link to="/clients">前往客户端页关联已有用户</Link>
               </>
             ) : null}
           </p>

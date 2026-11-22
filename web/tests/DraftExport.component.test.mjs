@@ -24,7 +24,7 @@ try {
   globalThis.document = { createElement: () => ({ click() { clicked.push(this.download); }, remove() {} }), body: { appendChild() {} } };
   const props = (client = a, nodeId = 'A', disabled = false) => ({ client, nodeId, disabled });
   const render = p => React.createElement(DraftExport, p);
-  const button = (format = 'json') => renderer.root.findAllByType('button').find(b => b.children.join('') === `Download saved Draft ${format.toUpperCase()}`);
+  const button = (format = 'json') => renderer.root.findAllByType('button').find(b => b.children.join('') === `下载已保存的 ${format.toUpperCase()} 草稿`);
   const start = async (format = 'yaml') => { await act(async () => { button(format).props.onClick(); button(format === 'yaml' ? 'json' : 'yaml').props.onClick(); }); return pending.at(-1); };
   const finish = async (request, error = false) => act(async () => request.resolve(error ? { ok: false, error: { phase: 'fetch', cause: 'backend_error', message: 'old-error', code: 'NOT_FOUND', requestId: 'old-source' } } : { ok: true, value: { blob, filename: `xui-node-draft.${request.format}` } }));
   await act(async () => { renderer = create(render(props())); });
@@ -75,40 +75,40 @@ export async function runDraftExportPageTest(vite) {
       React.createElement(Route, { path: '/nodes/:nodeId/xray', element: React.createElement(XrayPage) })));
   }
   const button = label => renderer.root.findAllByType('button').find(b => b.children.join('') === label);
-  const area = group => renderer.root.findAllByType('textarea').find(a => a.props['aria-label'] === group);
+  const area = group => renderer.root.findAllByType('textarea').find(a => a.props.name === group);
   const texts = () => Object.fromEntries(['inbounds', 'outbounds', 'core', 'raw_patch'].map(g => [g, area(g).props.value]));
   const markup = () => JSON.stringify(renderer.toJSON());
-  const download = async () => { await act(async () => { button('Download saved Draft YAML').props.onClick(); }); return pending.at(-1); };
+  const download = async () => { await act(async () => { button('下载已保存的 YAML 草稿').props.onClick(); }); return pending.at(-1); };
   const blob = new Blob(['{"node_id":"A","draft_version":1}']);
   const finish = async request => act(async () => request.resolve(ok({ blob, filename: `xui-node-draft.${request.format}` })));
   try {
     URL.createObjectURL = b => { seenBlobs.push(b); return 'blob:saved'; }; URL.revokeObjectURL = () => {};
     globalThis.document = { createElement: () => ({ click() { clicked.push(this.download); }, remove() {} }), body: { appendChild() {} } };
     await act(async () => { renderer = create(React.createElement(MemoryRouter, { initialEntries: ['/xray'] }, React.createElement(Harness))); });
-    assert.equal(button('Download saved Draft JSON'), undefined);
+    assert.equal(button('下载已保存的 JSON 草稿'), undefined);
     await act(async () => navigate('/nodes/A/xray'));
-    assert.equal(button('Download saved Draft JSON').props.disabled, false); // persisted unconfigured v1
+    assert.equal(button('下载已保存的 JSON 草稿').props.disabled, false); // persisted unconfigured v1
     for (const [group, value] of Object.entries({ inbounds: 'invalid unsaved JSON', outbounds: '[{"id":"unsaved"}]', core: '{"unsaved":"core"}', raw_patch: '{"present":true,"value":{"unsaved":"raw"}}' })) {
       await act(async () => area(group).props.onChange({ target: { value } }));
     }
     const before = texts(); const statusBefore = markup();
-    assert.equal(button('Save Draft').props.disabled, true); assert.equal(button('Download saved Draft JSON').props.disabled, false);
+    assert.equal(button('保存草稿').props.disabled, true); assert.equal(button('下载已保存的 JSON 草稿').props.disabled, false);
     let request = await download();
     assert.equal(area('inbounds').props.disabled, false);
-    const selector = renderer.root.findAllByType('select').find(s => !s.props['aria-label']); assert.equal(selector.props.disabled, false);
+    const selector = renderer.root.findAllByType('select').find(s => s.props['aria-label'] === '已保存节点'); assert.equal(selector.props.disabled, false);
     await act(async () => area('core').props.onChange({ target: { value: '{"unsaved":"edited while downloading"}' } }));
     const during = texts(); await finish(request);
     assert.deepEqual(texts(), during); assert.equal(seenBlobs[0], blob); assert.equal(clicked.length, 1);
-    assert.match(statusBefore, /Local changes are not saved/); assert.match(markup(), /Local changes are not saved/);
+    assert.match(statusBefore, /本地修改尚未保存/); assert.match(markup(), /本地修改尚未保存/);
     assert.equal(before.inbounds, texts().inbounds);
     request = await download(); await act(async () => navigate('/nodes/B/xray')); await act(async () => navigate('/nodes/A/xray')); await finish(request);
     assert.equal(clicked.length, 1); assert.equal(request.signal.aborted, true);
     request = await download(); await act(async () => swapClient(b));
-    assert.equal(button('Download saved Draft JSON'), undefined); assert.match(markup(), /Loading saved nodes/);
+    assert.equal(button('下载已保存的 JSON 草稿'), undefined); assert.match(markup(), /正在读取已保存的节点/);
     await finish(request); assert.equal(clicked.length, 1); assert.equal(request.signal.aborted, true);
-    listFailure = true; await act(async () => listResolve()); assert.equal(button('Download saved Draft JSON'), undefined); assert.match(markup(), /list failure/);
-    await act(async () => swapClient(a)); assert.equal(button('Download saved Draft JSON').props.disabled, false);
-    await act(async () => navigate('/nodes/missing/xray')); assert.equal(button('Download saved Draft JSON'), undefined);
+    listFailure = true; await act(async () => listResolve()); assert.equal(button('下载已保存的 JSON 草稿'), undefined); assert.match(markup(), /list failure/);
+    await act(async () => swapClient(a)); assert.equal(button('下载已保存的 JSON 草稿').props.disabled, false);
+    await act(async () => navigate('/nodes/missing/xray')); assert.equal(button('下载已保存的 JSON 草稿'), undefined);
     await act(async () => navigate('/nodes/A/xray')); request = await download(); await act(async () => renderer.unmount()); await finish(request); assert.equal(clicked.length, 1);
     console.log('Xray saved Draft download page: PASS (component transport only)');
   } finally {

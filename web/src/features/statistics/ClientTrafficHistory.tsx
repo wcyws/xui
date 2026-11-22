@@ -52,11 +52,11 @@ export function ClientTrafficHistory() {
  const downlink = rows.reduce((sum, i) => sum + BigInt(i.downlink_delta), 0n);
  return <section aria-label="全局用户 B 中央入账历史" className="panel client-traffic-history">
   <h2>全局用户 B 中央入账历史</h2>
-  <p>独立查询全部 Client 的中央正入账记录，无需选择 Node。UTC [from,to) 右端不含；received_at 是原 F11 中央接收时间，source_updated_at 是来源行时间，read_at 仅本页读完成。</p>
-  <p>仅含启用后实际记录的正新增，启用前不可恢复；不补零点。晚到用量按中央接收范围查询，不是 Node 发生期消费或当前 B cycle；读完记录也不证明未上报节点已追平、当前在线或限制已执行。</p>
+  <p>独立查询全部客户端的中央正入账记录，无需选择节点。UTC [from,to) 右端不含；received_at 是原 F11 中央接收时间，source_updated_at 是来源行时间，read_at 仅本页读完成。</p>
+  <p>仅含启用后实际记录的正新增，启用前不可恢复；不补零点。晚到用量按中央接收范围查询，不是节点发生期消费或当前 B cycle；读完记录也不证明未上报节点已追平、当前在线或限制已执行。</p>
   <form onSubmit={submit} className="statistics-query" aria-label="B 入账历史查询">
-   <label>B from (UTC RFC3339)<input aria-label="B from" required value={from} onChange={e => {invalidate(); setFrom(e.target.value);}} placeholder="2026-10-16T00:00:00Z"/></label>
-   <label>B to (UTC RFC3339，右端不含)<input aria-label="B to" required value={to} onChange={e => {invalidate(); setTo(e.target.value);}} placeholder="2026-10-17T00:00:00Z"/></label>
+   <label>客户端用量起始时间（UTC RFC3339）<input aria-label="客户端用量起始时间" required value={from} onChange={e => {invalidate(); setFrom(e.target.value);}} placeholder="2026-10-16T00:00:00Z"/></label>
+   <label>客户端用量结束时间（UTC RFC3339，右端不含）<input aria-label="客户端用量结束时间" required value={to} onChange={e => {invalidate(); setTo(e.target.value);}} placeholder="2026-10-17T00:00:00Z"/></label>
    <label>B 每批记录数<input aria-label="B 每批记录数" type="number" min="1" max="500" required value={limit} onChange={e => {invalidate(); setLimit(e.target.value);}}/></label>
    <button type="submit">查询 B 入账历史</button>
   </form>
@@ -69,7 +69,7 @@ export function ClientTrafficHistory() {
     <p>本库 history_migration_at：{data.history_migration_at}（UTC 秒精度迁移记录，不是 writer 精确启用或首笔时间）。本页 read_at：{data.read_at}</p>
     <p>已加载全体事件 {data.items.length} 条；首个接收时间：{data.items[0]?.received_at ?? '—'}；最后接收时间：{data.items.at(-1)?.received_at ?? '—'}；{incomplete ? '还有记录，尚未读完' : '已读完本次记录上界'}。</p>
     <p>已加载页覆盖：{current.pages.map((page, index) => `第 ${index + 1} 页 ${page.count} 条，read_at ${page.readAt}`).join('；')}。</p>
-    {data.items.length === 0 ? <p>此范围没有已记录的正新增；不表示实际没有流量，也不判断当前 Client 是否存在。</p> : <>
+    {data.items.length === 0 ? <p>此范围没有已记录的正新增；不表示实际没有流量，也不判断当前客户端是否存在。</p> : <>
      <section aria-label="中央 B 入账总览">
       <h3>{coverage}</h3>
       <p>同一查询的已加载原事件，每事件在每种视图恰计一次；按原 ID 字符串升序显示全部组，不是人数或当前身份清单。</p>
@@ -79,12 +79,12 @@ export function ClientTrafficHistory() {
        <thead><tr><th>{field}</th><th>上传 (B)</th><th>下载 (B)</th></tr></thead>
        <tbody>{[...groups.keys()].sort().map(id => <tr key={id}><td>{id}</td><td>{groups.get(id)!.uplink.toString()}</td><td>{groups.get(id)!.downlink.toString()}</td></tr>)}</tbody>
       </table></div>)}
-      <p>来源 Node 分组仅为这些中央 B 入账的来源贡献，不是 Node A、接口总流量、服务商账单或 Node 实际发生期消费。</p>
+      <p>来源节点分组仅为这些中央 B 入账的来源贡献，不是节点额度 A、接口总流量、服务商账单或节点实际发生期消费。</p>
      </section>
-     <label>已加载页发现的 Client（{candidates.length} 个原 ID）<select aria-label="已加载页发现的 Client" value={selected} onChange={e => setClientId(e.target.value)}><option value="">请选择 ClientID</option>{candidates.map(id => <option key={id} value={id}>{id}</option>)}</select></label>
+     <label>已加载页发现的客户端（{candidates.length} 个原 ID）<select aria-label="已加载页发现的客户端" value={selected} onChange={e => setClientId(e.target.value)}><option value="">请选择 ClientID</option>{candidates.map(id => <option key={id} value={id}>{id}</option>)}</select></label>
      {!selected ? <p>请选择已加载页发现的原 ClientID；后页可发现新 ID。</p> : <>
-      <p>{incomplete ? '已加载入账增量小计' : '本范围、本次记录上界内的已记录入账增量合计'}：Client {selected}，上传 {uplink.toString()} B，下载 {downlink.toString()} B。</p>
-      <div className="statistics-table"><table><caption>所选 Client 跨 Node 精确入账增量（B）与来源时间</caption><thead><tr>{['event_id','client_id','node_id','uplink_delta (B)','downlink_delta (B)','source','source_updated_at (UTC)','received_at (UTC)'].map(h => <th key={h}>{h}</th>)}</tr></thead><tbody>
+      <p>{incomplete ? '已加载入账增量小计' : '本范围、本次记录上界内的已记录入账增量合计'}：客户端 {selected}，上传 {uplink.toString()} B，下载 {downlink.toString()} B。</p>
+      <div className="statistics-table"><table><caption>所选客户端跨节点精确入账增量（B）与来源时间</caption><thead><tr>{['event_id','client_id','node_id','上行增量（B）','下行增量（B）','source','来源更新时间（UTC）','接收时间（UTC）'].map(h => <th key={h}>{h}</th>)}</tr></thead><tbody>
        {rows.map(i => <tr key={i.event_id}><td>{i.event_id}</td><td>{i.client_id}</td><td>{i.node_id}</td><td>{i.uplink_delta}</td><td>{i.downlink_delta}</td><td>{i.source}</td><td>{i.source_updated_at}</td><td>{i.received_at}</td></tr>)}
       </tbody></table></div>
      </>}

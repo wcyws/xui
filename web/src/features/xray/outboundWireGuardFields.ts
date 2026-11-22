@@ -22,20 +22,20 @@ const isObject = (value: unknown): value is Row => value !== null && typeof valu
 export function readWireGuardOutbounds(text: string): WireGuardOutbound[] {
   const rows = parse(text);
   if (!Array.isArray(rows) || !rows.every((row) => isObject(row) && ['id', 'tag', 'protocol'].every((name) => typeof row[name] === 'string'))) {
-    throw new Error('outbounds must be an array with string id, tag and protocol fields.');
+    throw new Error('outbounds 必须是数组，且各项 id、tag 和 protocol 均为字符串。');
   }
   return rows as WireGuardOutbound[];
 }
 export function readWireGuardObject(outbound: WireGuardOutbound): Row {
   const value = outbound.wireguard;
-  if (!isObject(value)) throw new Error('Selected WireGuard configuration must be an object.');
+  if (!isObject(value)) throw new Error('所选 WireGuard 配置必须是对象。');
   if (value.addresses != null && (!Array.isArray(value.addresses) || !value.addresses.every((entry) => typeof entry === 'string'))) {
-    throw new Error('addresses must be a string list, absent or null.');
+    throw new Error('addresses 必须是字符串列表、缺失或 null。');
   }
   if (value.peers != null && (!Array.isArray(value.peers) || !value.peers.every(isObject))) {
-    throw new Error('peers must be an object list, absent or null.');
+    throw new Error('peers 必须是对象列表、缺失或 null。');
   }
-  if (value.reserved != null && typeof value.reserved !== 'string') throw new Error('reserved must be a Base64 string, absent or null.');
+  if (value.reserved != null && typeof value.reserved !== 'string') throw new Error('reserved 必须是 Base64 字符串、缺失或 null。');
   return value;
 }
 export function reservedBytes(value: string): number[] | null {
@@ -51,7 +51,7 @@ export function encodeReserved(text: string): string {
   if (parts.length !== 3 || parts.some((part) => {
     const match = /^[\t\n\v\f\r ]*\d+[\t\n\v\f\r ]*$/.exec(part);
     return !match || match[0] !== part || Number(part) > 255;
-  })) throw new Error('Use an empty value or three comma-separated decimal bytes (0..255).');
+  })) throw new Error('请输入空值或三个逗号分隔的十进制字节（0 至 255）。');
   return btoa(String.fromCharCode(...parts.map(Number)));
 }
 export function reservedError(edit: FieldEdit): string | null {

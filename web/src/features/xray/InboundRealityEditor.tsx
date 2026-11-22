@@ -24,21 +24,21 @@ export function InboundRealityEditor({ inboundsText, disabled, onSubmit, client 
     catch (cause) { shapeError = cause instanceof Error ? cause.message : String(cause); }
   }
   const current = opened && !disabled && opened.text === inboundsText && opened.client === client && !shapeError;
-  return <section className="inbound-xhttp" aria-label="Inbound REALITY editor">
-    <h3>Inbound REALITY fields</h3>
-    <p className="muted">Select an existing VLESS REALITY inbound in this local Draft. Submit locally, then Save Draft centrally and use explicit Push to apply.</p>
-    {inputs.error || shapeError ? <p role="alert" className="draft-edit-error">Cannot edit REALITY fields: {inputs.error || shapeError} Original JSON is kept.</p> : null}
-    {!inputs.error && available.length === 0 ? <p>No existing VLESS REALITY inbounds in the local Draft.</p> : null}
+  return <section className="inbound-xhttp" aria-label="入站REALITY编辑器">
+    <h3>入站REALITY设置</h3>
+    <p className="muted">选择已有VLESS REALITY 入站，提交到本地草稿后保存到中心。手动下发后应用。</p>
+    {inputs.error || shapeError ? <p role="alert" className="draft-edit-error">无法编辑REALITY设置： {inputs.error || shapeError} 已保留原始 JSON。</p> : null}
+    {!inputs.error && available.length === 0 ? <p>本地草稿中没有VLESS REALITY 入站。</p> : null}
     {available.length > 0 || inputs.error ? <>
-      <label>Existing local REALITY inbound
-        <select aria-label="Existing local REALITY inbound" value={selected} disabled={disabled || !!inputs.error}
+      <label>已有本地REALITY 入站
+        <select aria-label="已有本地REALITY 入站" value={selected} disabled={disabled || !!inputs.error}
           onChange={(event) => { setSelected(event.target.value); setOpened(null); }}>
-          <option value="">Select an existing VLESS REALITY inbound</option>
+          <option value="">选择已有VLESS REALITY 入站</option>
           {available.map(({ row, index }) => <option key={index} value={String(index)}>{row.id} · {row.tag} · {row.protocol} · reality</option>)}
         </select>
       </label>
       <button type="button" disabled={disabled || !!inputs.error || !!shapeError || selected === ''}
-        onClick={() => setOpened({ index: Number(selected), text: inboundsText, client })}>Edit inbound REALITY fields</button>
+        onClick={() => setOpened({ index: Number(selected), text: inboundsText, client })}>编辑入站 REALITY 设置</button>
     </> : null}
     {current ? <RealityForm client={client} inbound={inputs.rows[opened.index]} onCancel={() => setOpened(null)}
       onSubmit={(edits) => {
@@ -97,24 +97,24 @@ function RealityForm({ inbound, onCancel, onSubmit, client }: {
   const fields = (group: typeof realityGroups[number]) => <div className="xhttp-fields">{group.fields.map((definition) =>
     <XHTTPField key={definition.name} definition={definition} original={reality} edit={edits[definition.name]}
       onChange={(edit) => change(definition.name, edit)} />)}</div>;
-  return <div role="dialog" aria-label="Edit inbound REALITY fields" className="inbound-xhttp-form">
-    <dl className="kv"><dt>id (read-only)</dt><dd className="mono">{inbound.id}</dd>
-      <dt>tag (read-only)</dt><dd>{inbound.tag}</dd><dt>protocol (read-only)</dt><dd>{inbound.protocol}</dd>
-      <dt>transport (read-only)</dt><dd><code>{inbound.transport ? originalValue(inbound.transport, 'Kind') : 'absent'}</code></dd>
-      <dt>security (read-only)</dt><dd>reality</dd></dl>
-    <p className="muted">Keep original writes nothing; Set value writes your value; Unset removes only that field. Backend checks combinations. Collapsing groups keeps your edits.</p>
-    <button type="button" disabled={generating} onClick={() => generate('keypair')}>Generate REALITY key pair</button>
-    <button type="button" disabled={generating || shortIDs === null} onClick={() => generate('short-id')}>Generate and add one server ShortID</button>
-    <p className="muted">Adds one value to the server ShortIDs edits. Submit locally, then Save Draft and explicitly Push to apply.</p>
-    {shortIDs === null ? <p className="muted">Original ShortIDs is not a string list. Choose Set value or Unset to replace it before generating.</p> : null}
-    {generating ? <p role="status">Generating REALITY value…</p> : null}
+  return <div role="dialog" aria-label="编辑入站 REALITY 设置" className="inbound-xhttp-form">
+    <dl className="kv"><dt>ID（只读）</dt><dd className="mono">{inbound.id}</dd>
+      <dt>标签（只读）</dt><dd>{inbound.tag}</dd><dt>协议（只读）</dt><dd>{inbound.protocol}</dd>
+      <dt>传输方式（只读）</dt><dd><code>{inbound.transport ? originalValue(inbound.transport, 'Kind') : 'absent'}</code></dd>
+      <dt>安全方式（只读）</dt><dd>reality</dd></dl>
+    <p className="muted">保留原值不会写入，设置会写入输入值，取消设置仅移除此字段。后端校验组合，折叠分组会保留编辑内容。</p>
+    <button type="button" disabled={generating} onClick={() => generate('keypair')}>生成 REALITY 密钥对</button>
+    <button type="button" disabled={generating || shortIDs === null} onClick={() => generate('short-id')}>生成并添加一个服务端短 ID</button>
+    <p className="muted">将一个值加入服务端短 ID 列表，再提交到草稿、保存并手动下发。</p>
+    {shortIDs === null ? <p className="muted">原短 ID 不是字符串列表。请先选择设置新值或取消设置，再生成。</p> : null}
+    {generating ? <p role="status">正在生成 REALITY 值…</p> : null}
     {generationError ? <p role="alert" className="draft-edit-error">{generationError.message}
-      {generationError.code ? ` · ${generationError.code}` : ''}{generationError.requestId ? ` · request_id: ${generationError.requestId}` : ''}</p> : null}
+      {generationError.code ? ` · ${generationError.code}` : ''}{generationError.requestId ? ` · 请求 ID： ${generationError.requestId}` : ''}</p> : null}
     {fields(realityGroups[0])}
     <details className="xhttp-group"><summary>{realityGroups[1].title}</summary>{fields(realityGroups[1])}</details>
     <div className="draft-actions">
-      <button type="button" disabled={invalid || generating} onClick={() => { invalidate(); onSubmit(edits); }}>Submit REALITY to local Draft</button>
-      <button type="button" onClick={() => { invalidate(); onCancel(); }}>Cancel REALITY edit</button>
+      <button type="button" disabled={invalid || generating} onClick={() => { invalidate(); onSubmit(edits); }}>提交 REALITY 到本地草稿</button>
+      <button type="button" onClick={() => { invalidate(); onCancel(); }}>取消编辑 REALITY</button>
     </div>
   </div>;
 }

@@ -679,3 +679,11 @@ pre { max-width: 100%; overflow: auto; }
   .workflow-links a { padding: 10px 15px; }
   .statistics-query input { min-width: 0; }
 }
+.editor-group { border: 1px solid var(--border); background: var(--panel); border-radius: var(--radius); margin-block: 10px; padding: 12px 16px; }
+.editor-group > summary { color: var(--accent); }
+.editor-group[open] > summary { border-bottom: 1px solid var(--border); margin-bottom: 12px; padding-bottom: 10px; }
+.setup-note { margin: 0; padding: 12px 16px; background: #e9f3f0; border-left: 3px solid #438678; border-radius: 4px; }
+.setup-note ol { margin: 6px 0 0; padding-inline-start: 1.5em; }
+.setup-note li + li { margin-top: 4px; }
+.setup-note a, .node-next a { text-decoration: underline; text-underline-offset: .2em; }
+.node-next { display: flex; flex-wrap: wrap; gap: 8px 18px; }

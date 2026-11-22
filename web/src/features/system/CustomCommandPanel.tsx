@@ -32,7 +32,7 @@ export function CustomCommandPanel({ node, control }: { node: NodeSummary | unde
         <button type="button" disabled={control.pending} onClick={control.onConfirm}>{control.pending ? '正在提交…' : '确认执行命令'}</button>
       </div> : null}
     </section> : null}
-    {control.error ? <section className="panel"><ErrorBlock error={control.error} title="未确认命令任务接受" /><p>结果可能未知；先查看原 Tasks，页面不会自动重发。</p></section> : null}
-    {control.task ? <section className="panel"><p>命令任务已接受：{control.task.node_id} · {control.task.kind}</p><a href={`/tasks?task_id=${encodeURIComponent(control.task.id)}`}>查看原命令任务 {control.task.id}</a><p>202 只表示接受。真实输出、退出码或未知结果保存在原任务与日志；退出 0 不证明系统或 Core 已就绪。</p></section> : null}
+    {control.error ? <section className="panel"><ErrorBlock error={control.error} title="未确认命令任务接受" /><p>结果可能未知；先查看原任务记录，页面不会自动重发。</p></section> : null}
+    {control.task ? <section className="panel"><p>命令任务已接受：{control.task.node_id} · {control.task.kind}</p><a href={`/tasks?task_id=${encodeURIComponent(control.task.id)}`}>查看原命令任务 {control.task.id}</a><p>202 只表示接受。真实输出、退出码或未知结果保存在原任务与日志；退出 0 不证明系统或内核已就绪。</p></section> : null}
   </>;
 }

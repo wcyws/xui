@@ -13,9 +13,9 @@ export const isDeleteProtocol = (row: ProxyOutbound) => {
 
 export function readDeleteInputs(inboundsText: string, outboundsText: string) {
   const inbounds = parse(inboundsText);
-  if (!Array.isArray(inbounds)) throw new Error('inbounds must be an array of objects.');
+  if (!Array.isArray(inbounds)) throw new Error('inbounds 必须是对象数组。');
   inbounds.forEach((row, index) => {
-    if (!isObject(row)) throw new Error(`inbounds[${index}] must be an object.`);
+    if (!isObject(row)) throw new Error(`inbounds[${index}] 必须是对象。`);
   });
   return { inbounds: inbounds as Record<string, unknown>[], outbounds: readProxyOutbounds(outboundsText) };
 }
@@ -25,19 +25,19 @@ export function readDeleteInputs(inboundsText: string, outboundsText: string) {
 export function checkOutboundDeletion(inputs: ReturnType<typeof readDeleteInputs>, index: number) {
   const target = inputs.outbounds[index];
   const issues: string[] = [];
-  if (!target || !isDeleteProtocol(target)) throw new Error(`outbounds[${index}] is not an ordinary deletion candidate.`);
+  if (!target || !isDeleteProtocol(target)) throw new Error(`outbounds[${index}] 不属于可删除的普通出站。`);
   for (const field of ['id', 'tag'] as const) {
-    if (target[field] === '') issues.push(`outbounds[${index}].${field} is empty.`);
+    if (target[field] === '') issues.push(`outbounds[${index}].${field} 为空。`);
     inputs.outbounds.forEach((row, other) => {
       if (other !== index && row[field] === target[field]) {
-        issues.push(`outbounds[${index}].${field} conflicts with outbounds[${other}].${field}.`);
+        issues.push(`outbounds[${index}].${field} 与以下出站冲突：outbounds[${other}].${field}.`);
       }
     });
   }
   function reference(value: unknown, path: string, expected: string) {
     if (value == null || value === '') return;
-    if (typeof value !== 'string') issues.push(`${path} must be a string, absent or null.`);
-    else if (value === expected) issues.push(`${path} references the selected outbound.`);
+    if (typeof value !== 'string') issues.push(`${path} 必须是字符串、缺失或 null。`);
+    else if (value === expected) issues.push(`${path} 引用了所选出站。`);
   }
   function dialer(row: Record<string, unknown>, path: string) {
     if (row.sockopt == null) return;
@@ -54,10 +54,10 @@ export function checkOutboundDeletion(inputs: ReturnType<typeof readDeleteInputs
     dialer(row, `outbounds[${i}]`);
     if (row.vless == null) return;
     const path = `outbounds[${i}].vless`;
-    if (!isObject(row.vless)) issues.push(`${path} must be an object, absent or null.`);
+    if (!isObject(row.vless)) issues.push(`${path} 必须是对象、缺失或 null。`);
     else if (row.vless.download_settings != null) {
       const downloadPath = `${path}.download_settings`;
-      if (!isObject(row.vless.download_settings)) issues.push(`${downloadPath} must be an object, absent or null.`);
+      if (!isObject(row.vless.download_settings)) issues.push(`${downloadPath} 必须是对象、缺失或 null。`);
       else dialer(row.vless.download_settings, downloadPath);
     }
   });

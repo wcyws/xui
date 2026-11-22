@@ -14,11 +14,11 @@ export const vlessRealityFields: FieldDefinition[] = [
 export const readVLESSOutbounds = readProxyOutbounds;
 export function readVLESSObjects(outbound: ProxyOutbound) {
   const endpoint = outbound.vless;
-  if (outbound.protocol !== 'vless' || !isObject(endpoint)) throw new Error('Selected VLESS configuration must be an object.');
+  if (outbound.protocol !== 'vless' || !isObject(endpoint)) throw new Error('所选 VLESS 配置必须是对象。');
   const transport = endpoint.transport, security = endpoint.security;
-  if (!isObject(transport) || transport.Kind !== 'raw') throw new Error('Selected VLESS transport must be Kind raw.');
+  if (!isObject(transport) || transport.Kind !== 'raw') throw new Error('所选 VLESS 传输的 Kind 必须为 raw。');
   if (!isObject(security) || security.Kind !== 'reality' || !isObject(security.Reality)) {
-    throw new Error('Selected VLESS security must be Kind reality with a Reality object.');
+    throw new Error('所选 VLESS 安全设置的 Kind 必须为 reality，并包含 Reality 对象。');
   }
   return { endpoint, transport, security, reality: security.Reality };
 }

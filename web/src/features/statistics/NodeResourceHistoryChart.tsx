@@ -3,14 +3,14 @@ export type ResourceMetric = { id:string; label:string; unit:string; value:(i:No
 export function resourceMetrics(data:NodeResourceHistory):ResourceMetric[] {
  const metrics:ResourceMetric[] = [];
  if (data.resource === 'xray_online') {
-  metrics.push({id:'online',label:'在线 Client 身份数',unit:'身份',value:i=> i.section && i.section.error === null && i.section.value !== null ? String((i.section.value as SavedXrayOnline).client_ids.length) : null});
+  metrics.push({id:'online',label:'在线客户端身份数',unit:'身份',value:i=> i.section && i.section.error === null && i.section.value !== null ? String((i.section.value as SavedXrayOnline).client_ids.length) : null});
  } else if (data.resource === 'system') {
   const field = (id:string, label:string, unit:string, section:keyof SavedSystem, get:(s:SavedSystem) => string | number | null | undefined) => metrics.push({id,label,unit,value:i => {
    const s=i.section?.value as SavedSystem;
    if (!i.section || i.section.error !== null || s.unavailable?.[section]) return null;
    const v=get(s);return v === null || v === undefined ? null : String(v);
   }});
-  field('cpu','CPU busy','%', 'cpu',s=>s.cpu?.usage_percent);
+  field('cpu','CPU 使用率','%', 'cpu',s=>s.cpu?.usage_percent);
   for(const k of ['load1','load5','load15'] as const) field(k,k,'', 'load',s=>s.load?.[k]);
   for(const group of ['memory','swap','disk'] as const) {
    const keys=group==='memory' ? ['total_bytes','available_bytes','used_bytes'] as const : ['total_bytes','free_bytes','used_bytes'] as const;
@@ -20,7 +20,7 @@ export function resourceMetrics(data:NodeResourceHistory):ResourceMetric[] {
   const names=new Set(data.items.filter(i=>i.section?.error===null).flatMap(i=>(i.section!.value as SavedSystem).network?.map(n=>n.name) ?? []));
   for(const name of names) for(const [direction,key] of [['RX','received_bytes'],['TX','sent_bytes']] as const) field(`${direction}:${name}`,`${name} 累计 ${direction}`,'B','network',s=>s.network?.find(n=>n.name===name)?.[key]);
  } else {
-  for(const [id,label,unit] of [['rss','Xray RSS','B'],['restart','自动重启计数','次']] as const) metrics.push({id,label,unit,value:i=>{
+  for(const [id,label,unit] of [['rss','Xray 常驻内存','B'],['restart','自动重启计数','次']] as const) metrics.push({id,label,unit,value:i=>{
    const x=i.section?.value as SavedXray;
    if(!i.section || i.section.error!==null || x.unavailable?.[id==='rss'?'runtime':'automatic_restart_count'])return null;
    return id==='rss' ? x.runtime?.rss_bytes ?? null : x.automatic_restart_count;

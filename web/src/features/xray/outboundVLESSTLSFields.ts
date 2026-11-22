@@ -8,7 +8,7 @@ export const outboundVLESSTLSFields = outboundHysteriaTLSFields;
 
 export function readOutboundVLESSTLSObjects(outbound: ReturnType<typeof readVLESSUpstreamOutbounds>[number]) {
   const objects = readVLESSUpstreamObjects(outbound);
-  if (objects.security.Kind !== 'tls') throw new Error('Selected ordinary VLESS security must be TLS with Kind tls.');
+  if (objects.security.Kind !== 'tls') throw new Error('所选普通 VLESS 安全设置必须是 Kind 为 tls 的 TLS。');
   return { ...objects, tls: objects.security.TLS as Record<string, unknown> };
 }
 

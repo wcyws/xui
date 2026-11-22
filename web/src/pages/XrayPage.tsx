@@ -59,6 +59,7 @@ import { useTasks } from '../hooks/useApiData';
 import { ErrorBlock, EmptyState, Logs, PageHeader, Pill, Spinner, TaskPhases } from '../components';
 
 const draftGroups = ['inbounds', 'outbounds', 'core', 'raw_patch'] as const;
+const draftGroupLabels = { inbounds: '入站', outbounds: '出站', core: '内核配置', raw_patch: '原始补丁' };
 type DraftGroup = typeof draftGroups[number];
 type DraftTexts = Record<DraftGroup, string>;
 const jsonText = (value: unknown) => stringify(value, null, 2) ?? 'null';
@@ -74,22 +75,31 @@ function DraftWorkspace({ nodeId }: { nodeId: string | undefined }) {
   const [busy, setBusy] = useState(false);
   const selected = nodes.data?.find((node) => node.id === nodeId);
   return (
-    <section className="panel draft-workspace" aria-label="Draft workspace">
-      <h2>Draft workspace</h2>
-      <p className="muted">Edit the central Draft. Saving and previewing do not apply it to the node.</p>
-      {nodes.loading ? <Spinner label="Loading saved nodes…" /> : null}
-      {nodes.error ? <ErrorBlock error={nodes.error} title="Failed to load saved nodes" /> : null}
+    <section className="panel draft-workspace" aria-label="节点配置草稿">
+      <h2>节点配置草稿</h2>
+      <p className="muted">编辑并保存中心配置。预览或保存后，仍需在部署页手动下发到节点。</p>
+      {nodes.loading ? <Spinner label="正在读取已保存的节点…" /> : null}
+      {nodes.error ? <ErrorBlock error={nodes.error} title="已保存节点读取失败" /> : null}
       <label className="draft-node-selector">
-        Saved Node
-        <select value={selected?.id ?? ''} disabled={busy || nodes.loading || !!nodes.error}
+        已保存节点
+        <select aria-label="已保存节点" value={selected?.id ?? ''} disabled={busy || nodes.loading || !!nodes.error}
           onChange={(event) => navigate(event.target.value
             ? `/nodes/${encodeURIComponent(event.target.value)}/xray` : '/xray')}>
-          <option value="">Select a saved node</option>
+          <option value="">请选择已保存的节点</option>
           {nodes.data?.map((node) => <option key={node.id} value={node.id}>{node.alias} · {node.host} ({node.id})</option>)}
         </select>
       </label>
-      {nodes.data?.length === 0 ? <EmptyState>No saved nodes.</EmptyState> : null}
-      {nodeId && nodes.data && !selected ? <EmptyState>Selected node is not in the saved Node list.</EmptyState> : null}
+      {nodes.data?.length === 0 ? <EmptyState>暂无已保存的节点。</EmptyState> : null}
+      {nodeId && nodes.data && !selected ? <EmptyState>在已保存节点列表中找不到所选节点。</EmptyState> : null}
+      {selected && <div className="setup-note">
+        <strong>首次部署前</strong>
+        <ol>
+          <li><a href={`/nodes?quota=${encodeURIComponent(selected.id)}#node-quota`}>设置此节点的额度与计量方式</a>。</li>
+          <li>在“高级 JSON 编辑”的“内核配置”中填写内核类型（core_type）、目标版本（target_version）和 API 地址（api_address）。版本和地址请与节点初始化时的设置核对。</li>
+          <li>展开“入站配置”，至少添加一个承载客户端流量的业务入站。将入站加入本地草稿，再点击“保存草稿”。仅配置管理接口无法完成首次应用。</li>
+          <li>需要分配访问权限时，前往<a href="/clients">客户端</a>创建或选择身份，在“节点绑定”中选择此节点和已保存的入站，保存绑定，再在“客户端额度 B 流量策略”中填写额度并选择启用或停用。两项均保存后再下发。</li>
+        </ol>
+      </div>}
       {selected ? <ApiDraftEditor client={client} nodeId={selected.id} onBusy={setBusy} /> : null}
     </section>
   );
@@ -109,7 +119,7 @@ function DraftEditor({ nodeId, onBusy, coreBusy, onCorePending }: { nodeId: stri
   const [view, setView] = useState<DraftView | null>(null);
   const [texts, setTexts] = useState<DraftTexts | null>(null);
   const [formsEditKey, setFormsEditKey] = useState(0);
-  const [pending, setPending] = useState<string | null>('Loading saved Draft');
+  const [pending, setPending] = useState<string | null>('正在加载已保存草稿');
   const [error, setError] = useState<ApiError | null>(null);
   const [validation, setValidation] = useState<DraftValidation | null>(null);
   const [preview, setPreview] = useState<DraftCompilation | null>(null);
@@ -175,7 +185,7 @@ function DraftEditor({ nodeId, onBusy, coreBusy, onCorePending }: { nodeId: stri
   }
   function finish() { setPending(null); onBusy(false); }
   async function reload() {
-    begin('Reading saved Draft');
+    begin('正在读取已保存草稿');
     const result = await client.getDraft(nodeId);
     if (!active.current) return;
     if (result.ok) acceptView(result.value);
@@ -183,7 +193,7 @@ function DraftEditor({ nodeId, onBusy, coreBusy, onCorePending }: { nodeId: stri
     finish();
   }
   async function save() {
-    begin('Saving Draft');
+    begin('正在保存草稿');
     const result = await client.patchDraft(nodeId, edits.patch);
     if (!active.current) return;
     if (result.ok && view) {
@@ -195,7 +205,7 @@ function DraftEditor({ nodeId, onBusy, coreBusy, onCorePending }: { nodeId: stri
   }
   async function importDraft(file: File, format: DraftImportFormat) {
     if (editorDisabled || !view || importAbort.current) return;
-    begin('Importing and saving Draft');
+    begin('正在导入并保存草稿');
     importAbort.current = new AbortController();
     const result = await client.importNodeDraft(nodeId, file, importAbort.current.signal, format);
     if (!active.current) return;
@@ -208,7 +218,7 @@ function DraftEditor({ nodeId, onBusy, coreBusy, onCorePending }: { nodeId: stri
     finish();
   }
   async function restore(revisionId: string) {
-    begin('Restoring historical Document');
+    begin('正在恢复历史配置文档');
     const result = await client.restoreDraft(nodeId, revisionId);
     if (!active.current) return false;
     if (result.ok && view) {
@@ -219,7 +229,7 @@ function DraftEditor({ nodeId, onBusy, coreBusy, onCorePending }: { nodeId: stri
     return result.ok;
   }
   async function validate() {
-    begin('Validating saved Draft');
+    begin('正在校验已保存草稿');
     const result = await client.validateDraft(nodeId);
     if (!active.current) return;
     if (result.ok) setValidation(result.value);
@@ -227,7 +237,7 @@ function DraftEditor({ nodeId, onBusy, coreBusy, onCorePending }: { nodeId: stri
     finish();
   }
   async function compile() {
-    begin('Compiling saved Draft');
+    begin('正在编译已保存草稿');
     const result = await client.compileDraft(nodeId);
     if (!active.current) return;
     if (result.ok) setPreview(result.value);
@@ -235,7 +245,7 @@ function DraftEditor({ nodeId, onBusy, coreBusy, onCorePending }: { nodeId: stri
     finish();
   }
   async function compare() {
-    begin('Comparing saved Draft');
+    begin('正在比较已保存草稿');
     const result = await client.diffDraft(nodeId);
     if (!active.current) return;
     if (result.ok) setDiff(result.value);
@@ -252,36 +262,41 @@ function DraftEditor({ nodeId, onBusy, coreBusy, onCorePending }: { nodeId: stri
   return (
     <div className="draft-editor">
       <div className="draft-actions">
-        <button type="button" disabled={editorDisabled} onClick={reload}>Reload saved Draft</button>
-        <button type="button" disabled={editorDisabled || !view || Object.keys(edits.errors).length > 0} onClick={save}>Save Draft</button>
+        <button type="button" disabled={editorDisabled} onClick={reload}>重新读取已保存草稿</button>
+        <button type="button" disabled={editorDisabled || !view || Object.keys(edits.errors).length > 0} onClick={save}>保存草稿</button>
         {view ? <DraftExport client={client} nodeId={nodeId} disabled={editorDisabled} /> : null}
-        <button type="button" disabled={editorDisabled || !view} onClick={validate}>Validate saved Draft</button>
-        <button type="button" disabled={editorDisabled || !view} onClick={compile}>Compile saved Draft</button>
-        <button type="button" disabled={editorDisabled || !view} onClick={compare}>Compare saved Draft with last confirmed applied revision</button>
-        <Link className="link-button" to="/deployments">Open explicit Push</Link>
+        <button type="button" disabled={editorDisabled || !view} onClick={validate}>校验已保存草稿</button>
+        <button type="button" disabled={editorDisabled || !view} onClick={compile}>编译已保存草稿</button>
+        <button type="button" disabled={editorDisabled || !view} onClick={compare}>与最近确认应用的版本比较</button>
+        <Link className="link-button" to="/deployments">前往部署应用</Link>
       </div>
       {view ? <DraftImport nodeId={nodeId} disabled={editorDisabled} hasLocalEdits={changed.length > 0} onConfirm={(file, format) => { void importDraft(file, format); }} /> : null}
       {view ? <RelayPanel client={client} view={view} disabled={!!pending || warpBusy || presetBusy || changed.length > 0} onBusy={relayPending} onSaved={acceptView} /> : null}
       {view ? <DraftRevisionsPanel nodeId={nodeId} disabled={editorDisabled} onRestore={restore} /> : null}
       {pending ? <Spinner label={`${pending}…`} /> : null}
       {error ? <>
-        <ErrorBlock error={error} title="Draft operation failed" />
+        <ErrorBlock error={error} title="草稿操作失败" />
         <pre className="draft-json">{jsonText({ code: error.code, request_id: error.requestId, details: error.details })}</pre>
       </> : null}
       {view && texts ? <>
+        <details className="editor-group"><summary>内核版本</summary>
         <CoreVersionPanel client={client} nodeId={nodeId} coreText={texts.core} savedTarget={view.draft.document.core.target_version} disabled={!!pending || relayBusy || warpBusy || coreBusy || presetBusy} onPending={onCorePending} onSubmit={(text) => editGroup('core', text)} />
- <p role="status">{changed.length ? 'Local changes are not saved.' : saved ? 'Central Draft saved; explicit Push is still required.' : 'Central Draft loaded; node application is not confirmed by this workspace.'}</p>
-        <p className="muted">Reload replaces local edits. Save replaces only changed groups. Validate and Compile each read the backend saved Draft; they do not save local edits.</p>
+        </details>
+        <p role="status">{changed.length ? '本地修改尚未保存。' : saved ? '草稿已保存到中心。应用到节点前，请手动下发。' : '已读取中心草稿，尚未确认节点已应用。'}</p>
+        <p className="muted">重新读取会替换本地修改。保存只替换已修改的分组。校验和编译独立读取中心已保存草稿，不会保存本地修改。</p>
         <dl className="kv">
-          <dt>node_id</dt><dd className="mono">{view.draft.node_id}</dd>
-          <dt>draft_version</dt><dd>{String(view.draft.draft_version)}</dd>
-          <dt>created_at</dt><dd>{view.draft.created_at}</dd>
-          <dt>updated_at</dt><dd>{view.draft.updated_at}</dd>
-          <dt>last_applied_revision</dt><dd className="mono">{view.draft.last_applied_revision || 'None confirmed'}</dd>
+          <dt>节点 ID</dt><dd className="mono">{view.draft.node_id}</dd>
+          <dt>草稿版本</dt><dd>{String(view.draft.draft_version)}</dd>
+          <dt>创建时间</dt><dd>{view.draft.created_at}</dd>
+          <dt>更新时间</dt><dd>{view.draft.updated_at}</dd>
+          <dt>最近应用的修订</dt><dd className="mono">{view.draft.last_applied_revision || '尚未确认'}</dd>
         </dl>
-        <p className="muted">The last applied identifier does not prove that the current Draft has been applied.</p>
+        <p className="muted">最近应用的修订标识仅记录上次应用，当前草稿的应用情况需单独核对。</p>
+        <details className="editor-group"><summary>跨节点复制</summary>
         <CrossNodeInboundCopyEditor client={client} view={view} disabled={editorDisabled} />
         <CrossNodeOutboundCopyEditor client={client} view={view} disabled={editorDisabled} />
+        </details>
+        <details className="editor-group"><summary>入站配置</summary>
         <InboundCreateEditor key={`inbound-create-${formsEditKey}`} inboundsText={texts.inbounds} disabled={editorDisabled}
           onSubmit={(text) => editGroup('inbounds', text)} />
         <CFXHTTPPresetEditor key={`cfxhttp-${formsEditKey}`} client={client} nodeId={nodeId} inboundsText={texts.inbounds}
@@ -291,7 +306,7 @@ function DraftEditor({ nodeId, onBusy, coreBusy, onCorePending }: { nodeId: stri
           onSubmit={(text) => editGroup('inbounds', text)} />
         <InboundDeleteEditor key={`inbound-delete-${formsEditKey}`} nodeId={nodeId} inboundsText={texts.inbounds}
           nodeClients={view.node_clients} disabled={editorDisabled} onSubmit={(text) => editGroup('inbounds', text)} />
-        <Link className="link-button" to="/clients">Open Clients to associate saved inbounds</Link>
+        <Link className="link-button" to="/clients">前往客户端页关联已保存的入站</Link> · <Link to="/deployments">前往部署应用</Link>
         <InboundBasicEditor key={`basic-${formsEditKey}`} client={client} inboundsText={texts.inbounds} outboundsText={texts.outbounds} disabled={editorDisabled}
           onSubmit={(value) => editGroup('inbounds', value)} />
         <InboundRawEditor key={`inbound-raw-${formsEditKey}`} inboundsText={texts.inbounds} disabled={editorDisabled}
@@ -314,6 +329,8 @@ function DraftEditor({ nodeId, onBusy, coreBusy, onCorePending }: { nodeId: stri
           onSubmit={(value) => editGroup('inbounds', value)} />
         <WarpWizard key={`warp-${formsEditKey}`} client={client} outboundsText={texts.outbounds}
           disabled={!!pending || relayBusy || coreBusy || presetBusy} onPending={warpPending} onSubmit={(text) => editGroup('outbounds', text)} />
+        </details>
+        <details className="editor-group"><summary>出站配置</summary>
         <OutboundCreateEditor key={`outbound-create-${formsEditKey}`} outboundsText={texts.outbounds} disabled={editorDisabled}
           onSubmit={(text) => editGroup('outbounds', text)} />
         <OutboundCopyEditor key={`outbound-copy-${formsEditKey}`} outboundsText={texts.outbounds} disabled={editorDisabled}
@@ -350,28 +367,31 @@ function DraftEditor({ nodeId, onBusy, coreBusy, onCorePending }: { nodeId: stri
           onSubmit={(value) => editGroup('outbounds', value)} />
         <OutboundWireGuardEditor key={`wireguard-${formsEditKey}`} outboundsText={texts.outbounds} disabled={editorDisabled}
           onSubmit={(value) => editGroup('outbounds', value)} />
+        </details>
+        <details className="editor-group"><summary>高级 JSON 编辑</summary>
         <div className="draft-groups">
           {draftGroups.map((group) => <label className="draft-group" key={group}>
-            <span>{group}{changed.includes(group) ? ' · unsaved' : ''}</span>
-            <textarea aria-label={group} spellCheck={false} disabled={editorDisabled} value={texts[group]}
+            <span>{draftGroupLabels[group]}（{group}）{changed.includes(group) ? ' · 未保存' : ''}</span>
+            <textarea name={group} aria-label={`${draftGroupLabels[group]}（${group}）`} spellCheck={false} disabled={editorDisabled} value={texts[group]}
               onChange={(event) => editGroup(group, event.target.value)} />
-            {edits.errors[group] ? <span role="alert" className="draft-edit-error">JSON edit error: {edits.errors[group]}</span> : null}
+            {edits.errors[group] ? <span role="alert" className="draft-edit-error">JSON 编辑错误： {edits.errors[group]}</span> : null}
           </label>)}
         </div>
-        <p className="muted">Raw patch: present=false/value=null removes it; present=true/value=null is explicit JSON null. Keep provider field names and complete typed groups. Managed clients and bindings are read-only.</p>
-        <details><summary>Node clients (read-only, provider order)</summary><pre className="draft-json">{jsonText(view.node_clients)}</pre></details>
+        <p className="muted">原始补丁中，present=false/value=null 会移除补丁，present=true/value=null 表示显式 JSON null。请保留原字段名和完整类型分组。受管理的客户端与绑定为只读。</p>
+        </details>
+        <details><summary>节点客户端（只读，按来源顺序）</summary><pre className="draft-json">{jsonText(view.node_clients)}</pre></details>
       </> : null}
-      {validation ? <section aria-label="Saved Draft validation">
-        <h3>Saved Draft validation</h3>
-        <Pill tone={validation.valid ? 'good' : 'bad'}>{validation.valid ? 'Model validation passed' : 'Model validation failed'}</Pill>
-        <p className="muted">Backend read for this request. Model validation does not establish compilation or node application.</p>
+      {validation ? <section aria-label="已保存草稿校验">
+        <h3>已保存草稿校验</h3>
+        <Pill tone={validation.valid ? 'good' : 'bad'}>{validation.valid ? '模型校验通过' : '模型校验失败'}</Pill>
+        <p className="muted">本次校验读取后端已保存状态。编译与节点应用需另行确认。</p>
         <pre className="draft-json">{jsonText(validation)}</pre>
       </section> : null}
-      {preview ? <section aria-label="Compiled Draft preview">
-        <h3>Final JSON preview</h3>
-        <p className="muted">This request's backend read; no source Draft version is provided. Local edits are not included. No revision or node application was created.</p>
-        <pre className="draft-json" aria-label="Final compiled JSON">{jsonText(preview.json)}</pre>
-        <details><summary>Complete compiler result, maps, warnings, validation and trace</summary><pre className="draft-json">{jsonText(preview)}</pre></details>
+      {preview ? <section aria-label="已编译草稿预览">
+        <h3>最终 JSON 预览</h3>
+        <p className="muted">本次编译读取后端保存值，未提供来源草稿版本。本地修改未参与，也未创建修订或应用到节点。</p>
+        <pre className="draft-json" aria-label="最终编译 JSON">{jsonText(preview.json)}</pre>
+        <details><summary>完整编译结果、映射、警告、校验与跟踪</summary><pre className="draft-json">{jsonText(preview)}</pre></details>
       </section> : null}
       {diff ? <DraftDiffPanel diff={diff} /> : null}
     </div>
@@ -393,11 +413,11 @@ export function XrayPage() {
   return (
     <div className="page">
       <PageHeader
-        title="Xray"
-        subtitle={nodeId ? `Config snapshot for ${nodeId}` : 'Select a node'}
+        title="Xray 配置"
+        subtitle={nodeId ? `节点配置快照 · ${nodeId}` : '选择节点'}
         actions={
           <Link className="link-button" to="/nodes">
-            &larr; Nodes
+            ← 返回节点
           </Link>
         }
       />
@@ -405,11 +425,11 @@ export function XrayPage() {
       <DraftWorkspace nodeId={nodeId} />
 
       {!nodeId ? (
-        <EmptyState>No node selected.</EmptyState>
+        <EmptyState>尚未选择节点。</EmptyState>
       ) : null}
 
-      {node.loading ? <Spinner label="Loading node…" /> : null}
-      {node.error ? <ErrorBlock error={node.error} title="Failed to load node" /> : null}
+      {node.loading ? <Spinner label="正在读取节点…" /> : null}
+      {node.error ? <ErrorBlock error={node.error} title="节点读取失败" /> : null}
       {node.data ? (
         <section className="panel">
           <div className="panel__head">
@@ -419,17 +439,17 @@ export function XrayPage() {
             </Pill>
           </div>
           <dl className="kv">
-            <dt>Region</dt>
+            <dt>区域</dt>
             <dd>{node.data.region}</dd>
-            <dt>Address</dt>
+            <dt>地址</dt>
             <dd className="mono">{node.data.address}</dd>
-            <dt>Xray</dt>
+            <dt>Xray 配置</dt>
             <dd>{node.data.xrayVersion ?? '—'}</dd>
-            <dt>Last seen</dt>
+            <dt>最近在线时间</dt>
             <dd>{node.data.lastSeenAt ?? '—'}</dd>
             {node.data.notes ? (
               <>
-                <dt>Notes</dt>
+                <dt>备注</dt>
                 <dd>{node.data.notes}</dd>
               </>
             ) : null}
@@ -437,28 +457,28 @@ export function XrayPage() {
         </section>
       ) : null}
 
-      {xray.loading ? <Spinner label="Loading Xray config…" /> : null}
-      {xray.error ? <ErrorBlock error={xray.error} title="Failed to load Xray config" /> : null}
+      {xray.loading ? <Spinner label="正在读取 Xray 配置…" /> : null}
+      {xray.error ? <ErrorBlock error={xray.error} title="Xray 配置读取失败" /> : null}
       {xray.data ? (
         <section className="panel">
           <div className="panel__head">
-            <h2>Config snapshot</h2>
+            <h2>配置快照</h2>
             <Pill tone={xray.data.valid ? 'good' : 'bad'}>
               {xray.data.valid ? 'valid' : 'invalid'}
             </Pill>
           </div>
           <p className="muted">
-            Applied {xray.data.appliedAt} · {xray.data.ruleCount} routing rules · xray{' '}
+            已应用 {xray.data.appliedAt} · {xray.data.ruleCount} 条路由规则 · Xray{' '}
             {xray.data.xrayVersion}
           </p>
-          <h3>Inbounds ({xray.data.inbounds.length})</h3>
+          <h3>入站（{xray.data.inbounds.length})</h3>
           <table className="config-table">
             <thead>
               <tr>
-                <th>Tag</th>
-                <th>Protocol</th>
-                <th>Port</th>
-                <th>Enabled</th>
+                <th>标签</th>
+                <th>协议</th>
+                <th>端口</th>
+                <th>启用</th>
               </tr>
             </thead>
             <tbody>
@@ -469,20 +489,20 @@ export function XrayPage() {
                   <td>{ib.port}</td>
                   <td>
                     <Pill tone={ib.enabled ? 'good' : 'neutral'}>
-                      {ib.enabled ? 'on' : 'off'}
+                      {ib.enabled ? '启用' : '停用'}
                     </Pill>
                   </td>
                 </tr>
               ))}
             </tbody>
           </table>
-          <h3>Outbounds ({xray.data.outbounds.length})</h3>
+          <h3>出站（{xray.data.outbounds.length})</h3>
           <table className="config-table">
             <thead>
               <tr>
-                <th>Tag</th>
-                <th>Protocol</th>
-                <th>Enabled</th>
+                <th>标签</th>
+                <th>协议</th>
+                <th>启用</th>
               </tr>
             </thead>
             <tbody>
@@ -492,7 +512,7 @@ export function XrayPage() {
                   <td>{ob.protocol}</td>
                   <td>
                     <Pill tone={ob.enabled ? 'good' : 'neutral'}>
-                      {ob.enabled ? 'on' : 'off'}
+                      {ob.enabled ? '启用' : '停用'}
                     </Pill>
                   </td>
                 </tr>
@@ -505,11 +525,11 @@ export function XrayPage() {
       {runningTaskId ? (
         <section className="panel">
           <div className="panel__head">
-            <h2>Live task {runningTaskId}</h2>
+            <h2>当前任务 {runningTaskId}</h2>
             {watched.task ? <Pill tone="warn">{watched.task.state}</Pill> : null}
           </div>
-          {watched.loading && !watched.task ? <Spinner label="Watching task…" /> : null}
-          {watched.error ? <ErrorBlock error={watched.error} title="Task failure" /> : null}
+          {watched.loading && !watched.task ? <Spinner label="正在跟踪任务…" /> : null}
+          {watched.error ? <ErrorBlock error={watched.error} title="任务失败" /> : null}
           {watched.task ? <TaskPhases task={watched.task} /> : null}
           {watched.task ? <Logs logs={watched.task.logs} limit={20} /> : null}
         </section>

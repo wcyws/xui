@@ -13,10 +13,10 @@ export function readOutboundFinalMaskObjects(outbound: HysteriaOutbound) {
     const { endpoint } = read(outbound);
     return { endpoint, ...readFinalMaskValue(endpoint.final_mask) };
   }
-  if (!outbound || outbound.protocol !== 'hysteria2') throw new Error('Select an existing Hysteria2 outbound.');
+  if (!outbound || outbound.protocol !== 'hysteria2') throw new Error('请选择已有 Hysteria2 出站。');
   const endpoint = outbound.hysteria2;
   if (endpoint === null || typeof endpoint !== 'object' || Array.isArray(endpoint) || isLosslessNumber(endpoint)) {
-    throw new Error('Selected Hysteria2 configuration must be an object.');
+    throw new Error('所选 Hysteria2 配置必须是对象。');
   }
   return { endpoint: endpoint as Row, ...readFinalMaskValue((endpoint as Row).final_mask) };
 }

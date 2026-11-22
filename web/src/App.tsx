@@ -1,8 +1,3 @@
-/**
- * Route table. Dashboard/Nodes/Xray/Clients/Templates/Deployments/Tasks/System/NotFound are
- * implemented; the remaining Wave 3-5 pages are reserved placeholder slots.
- */
-
 import { createBrowserRouter, RouterProvider } from 'react-router-dom';
 import { AppShell } from './AppShell';
 import {
@@ -30,7 +25,6 @@ const router = createBrowserRouter([
       { path: 'nodes/:nodeId/xray', element: <XrayPage /> },
       { path: 'xray', element: <XrayPage /> },
       { path: 'clients', element: <ClientsPage /> },
-      // Reserved Wave 3-5 slots: reachable but intentionally empty.
       { path: 'templates', element: <TemplatesPage /> },
       { path: 'export', element: <PlaceholderPage /> },
       { path: 'deployments', element: <DeploymentsPage /> },

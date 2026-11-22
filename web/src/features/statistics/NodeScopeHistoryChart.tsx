@@ -20,7 +20,7 @@ export function NodeScopeHistoryChart({data, scopeId}: {data: NodeScopeHistory; 
     <svg role="img" aria-label={`${data.scope} ${label} 接收时间点图`} viewBox="0 0 720 190">
      <line x1="42" y1="18" x2="42" y2="150" stroke="currentColor"/><line x1="42" y1="150" x2="700" y2="150" stroke="currentColor"/>
      <text x="44" y="13">{max}</text><text x="2" y="150">{min}</text>
-     {points.map(({item, row}: {item: NodeScopeHistory['items'][number]; row: ScopeHistoryRow}) => <circle key={item.sample_id} data-sample-id={item.sample_id} cx={42 + Number(nanos(item.received_at)-from)/Number(to-from)*658} cy={150-(max===min?0:(Number(row[key])-min)/(max-min))*126} r="4" fill={color}><title>{`sample ${item.sample_id} · ${item.received_at} · ${row.scope_id} · ${key}: ${row[key]} B · row updated_at ${row.updated_at}`}</title></circle>)}
+     {points.map(({item, row}: {item: NodeScopeHistory['items'][number]; row: ScopeHistoryRow}) => <circle key={item.sample_id} data-sample-id={item.sample_id} cx={42 + Number(nanos(item.received_at)-from)/Number(to-from)*658} cy={150-(max===min?0:(Number(row[key])-min)/(max-min))*126} r="4" fill={color}><title>{`sample ${item.sample_id} · ${item.received_at} · ${row.scope_id} · ${key}: ${row[key]} B · 记录更新时间 ${row.updated_at}`}</title></circle>)}
      <text x="42" y="174" fontSize="10">{data.from}</text><text x="700" y="188" textAnchor="end" fontSize="10">{data.to} (不含)</text>
     </svg>
    </figure>;

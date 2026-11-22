@@ -23,21 +23,21 @@ export function InboundXHTTPEditor({ inboundsText, disabled, onSubmit }: {
     catch (cause) { shapeError = cause instanceof Error ? cause.message : String(cause); }
   }
   const current = opened && !disabled && opened.text === inboundsText && !shapeError;
-  return <section className="inbound-xhttp" aria-label="Inbound XHTTP editor">
-    <h3>Inbound XHTTP fields</h3>
-    <p className="muted">Select an existing VLESS/XHTTP inbound in this local Draft. Submit locally, then use Save Draft to save centrally and explicit Push to apply.</p>
-    {inputs.error || shapeError ? <p role="alert" className="draft-edit-error">Cannot edit XHTTP fields: {inputs.error || shapeError} Original JSON is kept.</p> : null}
-    {!inputs.error && available.length === 0 ? <p>No existing VLESS/XHTTP inbounds in the local Draft.</p> : null}
+  return <section className="inbound-xhttp" aria-label="入站XHTTP编辑器">
+    <h3>入站XHTTP设置</h3>
+    <p className="muted">选择已有VLESS/XHTTP 入站，提交到本地草稿后保存到中心。手动下发后应用。</p>
+    {inputs.error || shapeError ? <p role="alert" className="draft-edit-error">无法编辑XHTTP设置： {inputs.error || shapeError} 已保留原始 JSON。</p> : null}
+    {!inputs.error && available.length === 0 ? <p>本地草稿中没有VLESS/XHTTP 入站。</p> : null}
     {available.length > 0 || inputs.error ? <>
-      <label>Existing local XHTTP inbound
-        <select aria-label="Existing local XHTTP inbound" value={selected} disabled={disabled || !!inputs.error}
+      <label>已有本地XHTTP 入站
+        <select aria-label="已有本地XHTTP 入站" value={selected} disabled={disabled || !!inputs.error}
           onChange={(event) => { setSelected(event.target.value); setOpened(null); }}>
-          <option value="">Select an existing VLESS/XHTTP inbound</option>
+          <option value="">选择已有VLESS/XHTTP 入站</option>
           {available.map(({ row, index }) => <option key={index} value={String(index)}>{row.id} · {row.tag} · {row.protocol} · xhttp</option>)}
         </select>
       </label>
       <button type="button" disabled={disabled || !!inputs.error || !!shapeError || selected === ''}
-        onClick={() => setOpened({ index: Number(selected), text: inboundsText })}>Edit inbound XHTTP fields</button>
+        onClick={() => setOpened({ index: Number(selected), text: inboundsText })}>编辑入站 XHTTP 设置</button>
     </> : null}
     {current ? <XHTTPForm inbound={inputs.rows[opened.index]} onCancel={() => setOpened(null)}
       onSubmit={(xhttp, xmux) => {
@@ -61,13 +61,13 @@ function XHTTPForm({ inbound, onCancel, onSubmit }: {
   const fields = (group: typeof xhttpGroups[number]) => <div className="xhttp-fields">{group.fields.map((definition) =>
     <XHTTPField key={definition.name} definition={definition} original={xhttp} edit={edits[definition.name]}
       onChange={(edit) => change(definition.name, edit)} />)}</div>;
-  return <div role="dialog" aria-label="Edit inbound XHTTP fields" className="inbound-xhttp-form">
-    <dl className="kv"><dt>id (read-only)</dt><dd className="mono">{inbound.id}</dd>
-      <dt>tag (read-only)</dt><dd>{inbound.tag}</dd><dt>protocol (read-only)</dt><dd>{inbound.protocol}</dd>
-      <dt>transport (read-only)</dt><dd>{String(inbound.transport.Kind)}</dd></dl>
-    <p className="muted">Keep original writes nothing. Set value writes exactly your value; Unset removes only that field. Backend checks combinations. Collapsing a group or changing Mode/obfs keeps all other values.</p>
+  return <div role="dialog" aria-label="编辑入站 XHTTP 设置" className="inbound-xhttp-form">
+    <dl className="kv"><dt>ID（只读）</dt><dd className="mono">{inbound.id}</dd>
+      <dt>标签（只读）</dt><dd>{inbound.tag}</dd><dt>协议（只读）</dt><dd>{inbound.protocol}</dd>
+      <dt>传输方式（只读）</dt><dd>{String(inbound.transport.Kind)}</dd></dl>
+    <p className="muted">保留原值不会写入，设置会写入输入值，取消设置仅移除此字段。后端校验组合，切换模式或混淆、折叠分组均会保留其他值。</p>
     {fields(xhttpGroups[0])}
-    <details className="xhttp-group"><summary>Advanced XHTTP fields</summary>
+    <details className="xhttp-group"><summary>XHTTP 高级字段</summary>
       {xhttpGroups.slice(1).map((group) => <details className="xhttp-group" key={group.title}>
         <summary>{group.title}</summary>{fields(group)}
       </details>)}
@@ -75,8 +75,8 @@ function XHTTPForm({ inbound, onCancel, onSubmit }: {
         onChange={(name, edit) => setXMUXEdits((current) => ({ ...current, [name]: edit }))} />
     </details>
     <div className="draft-actions">
-      <button type="button" disabled={invalid} onClick={() => onSubmit(edits, xmuxEdits)}>Submit XHTTP to local Draft</button>
-      <button type="button" onClick={onCancel}>Cancel XHTTP edit</button>
+      <button type="button" disabled={invalid} onClick={() => onSubmit(edits, xmuxEdits)}>提交 XHTTP 到本地草稿</button>
+      <button type="button" onClick={onCancel}>取消编辑 XHTTP</button>
     </div>
   </div>;
 }
