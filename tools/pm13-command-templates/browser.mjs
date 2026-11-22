@@ -17,11 +17,53 @@ if (action !== 'read') {
 const browser=await chromium.launch({executablePath:process.env.COMMAND_TEMPLATES_CHROMIUM,headless:true,args:['--no-sandbox']});
 const page=await browser.newPage(), requests=[];
 const save=async(name,value)=>fs.writeFile(path.join(root,name),JSON.stringify(value,null,2)+'\n');
+const taskListLimit = 20;
 async function taskIDs() {
- const response = await page.request.get(base + '/api/v1/tasks?limit=20');
+ const response = await page.request.get(base + '/api/v1/tasks?limit=' + taskListLimit);
  const tasks = (await response.json()).data;
  assert.ok(response.ok() && Array.isArray(tasks), 'could not read task list');
  return tasks.map(task => task.id);
+}
+
+async function followJournalTask({ id, status, link }) {
+ const timeout = 10_000;
+ const runCount = () => requests.filter(request => new URL(request.url).pathname.endsWith('/run')).length;
+ const observed = { accepted_id: id, accepted_http_status: status, system_url: page.url() };
+ try {
+  try {
+   assert.ok(typeof id === 'string' && id, 'journal accepted response lacks a Task ID');
+   await link.waitFor({ timeout });
+   observed.href = await link.getAttribute('href', { timeout });
+  } finally {
+   await fs.writeFile(path.join(root, 'journal-submit-dom.html'), await page.content());
+  }
+  const href = '/tasks?task_id=' + encodeURIComponent(id);
+  const taskURL = new URL(href, base).href;
+  assert.equal(observed.href, href, 'journal Task link differs from the accepted ID');
+  observed.task_ids_before = await taskIDs();
+  observed.run_requests_before = runCount();
+  assert.ok(observed.task_ids_before.length < taskListLimit && observed.task_ids_before.includes(id),
+    'journal Task must be present in the complete pre-navigation list');
+  assert.equal(observed.run_requests_before, 1, 'journal must have exactly its original run before navigation');
+  await Promise.all([
+   page.waitForURL(url => url.href !== observed.system_url, { timeout, waitUntil: 'commit' }),
+   link.click({ timeout }),
+  ]);
+  observed.landed_url = page.url();
+  assert.equal(observed.landed_url, taskURL, 'journal Task link landed outside the expected URL');
+  const detailID = page.locator('aside.task-drawer dl.task-details > dt:text-is("id") + dd:visible');
+  await detailID.first().waitFor({ timeout });
+  observed.detail_ids = await detailID.allTextContents();
+  observed.task_ids_after = await taskIDs();
+  assert.equal(page.url(), taskURL, 'journal Task page left the expected URL during readback');
+  assert.deepEqual(observed.detail_ids, [id], 'journal Task details differ from the accepted ID');
+  assert.deepEqual([...observed.task_ids_after].sort(), [...observed.task_ids_before].sort(), 'journal navigation changed the Task list');
+  assert.equal(runCount(), observed.run_requests_before, 'journal navigation sent another run');
+ } finally {
+  observed.final_url = page.url();
+  observed.run_requests_after = runCount();
+  await save('journal-submit-link-http.json', observed);
+ }
 }
 // Project the exact request schema before adding it to any retained collection.
 // Private parameters never enter the capture, including malformed diagnostics.
@@ -36,6 +78,7 @@ page.on('request',r=>{
 });
 try {
  if(action==='submit'||action==='cancel'||invalidatesReview){
+  let journalTask;
   await page.goto(base+'/system');
   const nodeSelect = page.locator('#system-node');
   assert.equal(await nodeSelect.inputValue(),'');
@@ -107,12 +150,18 @@ try {
    if(input.params.password)assert.ok(!JSON.stringify(task).includes(input.params.password),'private response rejected before capture');
    assert.equal(task.data.node_id,bundle.input.node_id);assert.equal(task.data.kind,'node.command.template');assert.equal(task.data.status,'queued');
    assert.equal(requests.filter(r=>r.url.endsWith('/run')).length,1);
-   await page.getByRole('link',{name:'查看原模板任务 '+task.data.id,exact:true}).waitFor();
+   const link = page.getByRole('link',{name:'查看原模板任务 '+task.data.id,exact:true});
+   if (action === 'submit' && caseId === 'journal') {
+    journalTask = { id: task.data.id, status: runResponse.status(), link };
+   } else {
+    await link.waitFor();
+   }
    await save(caseId+'-accepted.json',task);
   }
   if (!invalidatesReview && input.params.password) assert.equal(await page.locator('#template-password').inputValue(),'');
   // Full-page capture is only taken after the private input has cleared.
-  if (!invalidatesReview) await fs.writeFile(path.join(root,caseId+'-'+action+'-dom.html'),await page.content());
+  if (journalTask) await followJournalTask(journalTask);
+  else if (!invalidatesReview) await fs.writeFile(path.join(root,caseId+'-'+action+'-dom.html'),await page.content());
  }else if(action==='read'){
   const accepted=JSON.parse(await fs.readFile(path.join(root,caseId+'-accepted.json'),'utf8')),id=accepted.data.id;
   await page.goto(base+'/tasks?task_id='+encodeURIComponent(id));
