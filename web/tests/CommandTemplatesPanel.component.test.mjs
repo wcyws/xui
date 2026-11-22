@@ -159,6 +159,63 @@ try {
  assert.deepEqual(enabledReviews,[]);
  assert.deepEqual(staleReviews,[]);
 
+ const otherPreset={id:'preset-other',name:'Other shortcut',command:'echo other'};
+ const savedPreset={id:'preset-selected',name:'Selected shortcut',command:'echo selected'};
+ let presetReads=0;
+ const deleteReviewWrites=[];
+ const unexpectedWrite=operation=>async()=>{
+   deleteReviewWrites.push(operation);
+   return {ok:false,error:{phase:'network',cause:'unreachable',message:'Unexpected write in review test'}};
+ };
+ const presetClient={
+   ...api,
+   listCommandPresets:async()=>{presetReads+=1;return ok([otherPreset,savedPreset]);},
+   deleteCommandPreset:unexpectedWrite('delete'),
+   runCommandTemplate:unexpectedWrite('run'),
+ };
+ await act(async()=>{renderer=TestRenderer.create(wrap(presetClient));});
+ const presetRadios=()=>renderer.root.findAllByType('input').filter(i=>i.props.name==='command-preset');
+ await act(async()=>presetRadios()[1].props.onChange());
+ const selectDelete=button('删除快捷命令').props.onClick;
+
+ const oldTemplateConfirm=await review();
+ assert.equal(button('确认删除'),undefined);
+ assert.equal(button('确认执行模板').props.disabled,false);
+ await click('删除快捷命令');
+ const deleteDialog=renderer.root.findByProps({role:'dialog','aria-label':'确认删除快捷命令'});
+ assert.deepEqual(deleteDialog.findByType('p').children,[savedPreset.name,' · ',savedPreset.id]);
+ assert.equal(button('确认删除').props.disabled,false);
+ assert.equal(Boolean(button('确认执行模板')),false,'Opening delete review must close the existing template confirmation');
+ await act(async()=>oldTemplateConfirm());
+ await click('取消删除');
+ assert.equal(button('确认删除'),undefined);
+ assert.equal(button('确认执行模板'),undefined);
+
+ const sameUpdateConfirm=await review();
+ let staleRun;
+ await act(()=>{
+   selectDelete();
+   staleRun=sameUpdateConfirm();
+ });
+ await act(async()=>staleRun);
+ assert.equal(button('确认执行模板'),undefined);
+ await click('取消删除');
+
+ const settlePendingPreview=await begin();
+ assert.ok(button('正在核对…'));
+ await click('删除快捷命令');
+ await click('取消删除');
+ await act(async()=>settlePendingPreview(ok(preview())));
+ assert.equal(button('确认执行模板'),undefined,'A preview started before delete review must stay invalid after cancellation');
+ assert.deepEqual(presetRadios().map(r=>r.props.checked),[false,true]);
+ assert.ok(view().includes(savedPreset.name) && view().includes(savedPreset.command));
+ assert.equal(presetReads,1);
+ await review();
+ await click('取消模板执行');
+ assert.equal(button('确认执行模板'),undefined);
+ assert.deepEqual(deleteReviewWrites,[]);
+ await act(async()=>renderer.unmount());
+
  await act(async()=>{renderer=TestRenderer.create(wrap(api));});
  assert.equal(field('system-node').props.value,'');assert.equal(field('command-template').props.value,'');
  let confirm=await review();

@@ -32,7 +32,10 @@ function empty(scope: Scope): Library {
   };
 }
 
-export function CommandPresetsPanel({ onLoad }: { onLoad?: (command: string) => void }) {
+export function CommandPresetsPanel({ onLoad, onDeleteReview }: {
+  onLoad?: (command: string) => void;
+  onDeleteReview?: () => void;
+}) {
   const client = useApiClient();
   const current = useRef<Scope>({ client, generation: 0, mounted: true, writing: false });
   if (current.current.client !== client) {
@@ -124,7 +127,9 @@ export function CommandPresetsPanel({ onLoad }: { onLoad?: (command: string) => 
       if (selected) setLibrary(state => ({ ...state, draft: { id: selected.id, name: selected.name, command: selected.command } }));
     }}>编辑快捷命令</button>
     <button type="button" disabled={locked || !selected} onClick={() => {
-      if (selected) setLibrary(state => ({ ...state, deleting: selected }));
+      if (!selected || locked || scope.writing || !active(generation)) return;
+      onDeleteReview?.();
+      setLibrary(state => ({ ...state, deleting: selected }));
     }}>删除快捷命令</button>
 
     {draft ? <div>

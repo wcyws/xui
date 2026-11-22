@@ -651,7 +651,7 @@ export function SystemPage() {
           }
         },
         onReview: reviewTemplate, onCancel: () => { if (!pending.current) invalidateTemplate(); }, onConfirm: confirmTemplate }}
-      commandPresets={<CommandPresetsPanel onLoad={selectedNode && !aptState.pending ? value => {
+      commandPresets={<CommandPresetsPanel onDeleteReview={() => invalidateTemplate()} onLoad={selectedNode && !aptState.pending ? value => {
         if (current.current.mounted && current.current.client === client &&
             current.current.generation === loadGeneration && loadCurrent.current === loadTarget) {
           customCommand.onCommand(value);
