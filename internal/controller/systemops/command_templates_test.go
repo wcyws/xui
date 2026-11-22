@@ -51,6 +51,27 @@ func TestCommandTemplatePublicProjectionAndExactValues(t *testing.T) {
 	}
 }
 
+func TestCommandTemplateHTTPSHostname(t *testing.T) {
+	for _, tt := range []struct {
+		name  string
+		url   string
+		valid bool
+	}{
+		{name: "port only", url: "https://:443/status"},
+		{name: "empty host", url: "https:///status"},
+		{name: "empty bracketed host", url: "https://[]:443/status"},
+		{name: "DNS", url: "https://example.test:8443/status", valid: true},
+		{name: "IPv6", url: "https://[2001:db8::1]:8443/status", valid: true},
+	} {
+		t.Run(tt.name, func(t *testing.T) {
+			params := map[string]string{"url": tt.url, "username": "test-user", "password": "test-password"}
+			if err := ValidateCommandTemplateParams("https-basic-status", params); (err == nil) != tt.valid {
+				t.Fatalf("ValidateCommandTemplateParams(%q) = %v, want valid=%t", tt.url, err, tt.valid)
+			}
+		})
+	}
+}
+
 type templateTestRunner struct {
 	calls     int
 	exit      int

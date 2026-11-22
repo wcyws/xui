@@ -139,7 +139,7 @@ func ValidateCommandTemplateParams(id string, params map[string]string) error {
 		}
 	} else {
 		u, err := url.Parse(params["url"])
-		if err != nil || u.Scheme != "https" || u.Host == "" || u.User != nil || strings.ContainsAny(params["url"], "\x00\r\n") {
+		if err != nil || u.Scheme != "https" || u.Hostname() == "" || u.User != nil || strings.ContainsAny(params["url"], "\x00\r\n") {
 			return invalid
 		}
 		for _, name := range []string{"username", "password"} {
