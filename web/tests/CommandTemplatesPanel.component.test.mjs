@@ -79,6 +79,86 @@ try {
  }
  assert.deepEqual(remainingConfirmations,templateEdits.map(({name})=>({name,dialogs:0,enabled:false})));
 
+ const click=async name=>act(async()=>button(name).props.onClick());
+ const kernel={name:'linux-image-fixture',version:'1',architecture:'amd64'};
+ const entry={entry_id:'fixture-entry',title:'Fixture kernel',release:'fixture',package:kernel};
+ const templatePreview={...preview(),template_id:journal.id,params:journalParams,display_command:'journalctl',display_stdin:''};
+ const editCases=[
+   ['确认升级系统包',async()=>{await change('system-upgrade-mode','upgrade');await click('核对升级影响');},'system-upgrade-mode','upgrade',templateEdits],
+   ['确认安装',async()=>{await click('选择内核');await click('核对安装影响');},null,null,templateEdits,'已选择'],
+   ['确认设置默认内核',async()=>{await click('选择默认项');await click('核对默认启动影响');},null,null,templateEdits,'已选择默认项'],
+   ['确认执行命令',async()=>{await change('custom-command-text','true');await click('核对命令与影响');},'custom-command-text','true',[templateEdits[1]]],
+   ['确认网络调优',async()=>{await change('network-tuning-preset','bbr-fq-tfo');await click('核对网络调优与影响');},'network-tuning-preset','bbr-fq-tfo',[templateEdits[1]]],
+   ['确认停止与卸载',async()=>{await change('provider-cleanup-services','fixture.service');await click('准备清理与读取影响');await click('核对清理与影响');},'provider-cleanup-services','fixture.service',[templateEdits[1]]],
+   ['确认 DD',async()=>{
+     for(const [id,value] of [['dd-os','13'],['dd-disk','/dev/test-fixture'],['dd-release','v0.1.5'],['dd-core','26.9.9'],['dd-api','127.0.0.1:10085']]) await change(id,value);
+     await click('核对重装影响');
+   },'dd-disk','/dev/test-fixture',[templateEdits[1]]],
+ ];
+ const staleReviews=[];
+ const enabledReviews=[];
+ for(const [confirm,open,retainedField,retainedValue,edits,retainedSelection] of editCases){
+   for(const {name,prepare,edit} of edits){
+     const label=confirm+' / '+name;
+     const writes=[];
+     const rejectWrite=operation=>()=>{writes.push(operation);throw new Error('Unexpected component write: '+operation);};
+     const previews=[];
+     const source={
+       ...api,
+       listCommandTemplates:async()=>ok([journal,template]),
+       listAvailableKernels:async()=>ok([kernel]),
+       getKernelDefault:async id=>ok({node_id:id,status:'ready',snapshot:'a'.repeat(64),installed:[],entries:[entry],default:null,next_entry:null}),
+       prepareProviderCleanup:async (id,selection)=>ok({node_id:id,selection,status:'ready',reasons:[],snapshot:'b'.repeat(64),before:{},apt_actions:[]}),
+       previewCommandTemplate:async (id,kind,request)=>{previews.push({id,kind,request});return ok(templatePreview);},
+       runSystemUpgrade:rejectWrite('upgrade'),
+       installKernel:rejectWrite('install'),
+       setDefaultKernel:rejectWrite('set default'),
+       runCustomCommand:rejectWrite('command'),
+       applyNetworkTuning:rejectWrite('tuning'),
+       removeProviderBloat:rejectWrite('cleanup'),
+       ddNode:rejectWrite('DD'),
+       resumeNodeDD:rejectWrite('resume DD'),
+       rebootNode:rejectWrite('reboot'),
+       runCommandTemplate:rejectWrite('template'),
+     };
+     await act(async()=>{renderer=TestRenderer.create(wrap(source));});
+     await change('system-node',node.id);
+     await prepare();
+     if(name==='editing a parameter') await change('template-unit',journalParams.unit);
+     await open();
+     const old=button(confirm);
+     assert.equal(old.props.disabled,false,label);
+     const captured=old.props.onClick;
+     await act(()=>{
+       // Trigger both in the same update so clearing the rendered dialog alone cannot pass.
+       const id=name==='selecting a template'?'command-template':'template-lines';
+       field(id).props.onChange({target:{value:id==='command-template'?journal.id:journalParams.lines}});
+       void captured().catch(error=>assert.match(error.message,/^Unexpected component write:/));
+     });
+     if(button(confirm)?.props.disabled===false) enabledReviews.push(label);
+     if(button(confirm) || writes.length) staleReviews.push({label,visible:!!button(confirm),writes});
+     if(retainedField) assert.equal(field(retainedField).props.value,retainedValue,label);
+     if(retainedSelection) assert.ok(button(retainedSelection),label);
+     if(!writes.length){
+       if(name==='selecting a template'){
+         await change('template-unit',journalParams.unit);
+         await change('template-lines',journalParams.lines);
+       }
+       assert.equal(field('template-unit').props.value,journalParams.unit,label);
+       assert.equal(field('template-lines').props.value,journalParams.lines,label);
+       assert.deepEqual(previews,[],label);
+       await click('核对模板命令');
+       assert.deepEqual(previews,[{id:node.id,kind:journal.id,request:{template_version:'1',params:journalParams}}],label);
+       await click('取消模板执行');
+       assert.equal(button('确认执行模板'),undefined,label);
+       assert.deepEqual(writes,[],label);
+     }
+     await act(async()=>renderer.unmount());
+   }
+ }
+ assert.deepEqual(enabledReviews,[]);
+ assert.deepEqual(staleReviews,[]);
+
  await act(async()=>{renderer=TestRenderer.create(wrap(api));});
  assert.equal(field('system-node').props.value,'');assert.equal(field('command-template').props.value,'');
  let confirm=await review();

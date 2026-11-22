@@ -267,7 +267,7 @@ export function SystemPage() {
   const selectedCommand = commandSelection?.source === client && commandSelection.generation === current.current.generation && commandSelection.node === selectedNode && commandSelection.list === nodes.data && commandSelection.command === command ? commandSelection : null;
   const commandCurrent = useRef(selectedCommand);
   commandCurrent.current = selectedCommand;
-  const invalidateCommand = () => { invalidateTemplate(); commandCurrent.current = null; setCommandSelection(null); };
+  const invalidateCommand = (clearTemplateSecret = true) => { invalidateTemplate(clearTemplateSecret); commandCurrent.current = null; setCommandSelection(null); };
   const [tuningInput, setTuningInput] = useState<{ generation: number; preset: NetworkTuningPreset | '' }>({ generation: 0, preset: '' });
   const preset = tuningInput.generation === current.current.generation ? tuningInput.preset : '';
   const [tuningSelection, setTuningSelection] = useState<{ generation: number; source: ApiClient; node: NodeSummary; list: NodeSummary[]; preset: NetworkTuningPreset } | null>(null);
@@ -305,6 +305,20 @@ export function SystemPage() {
   ddCurrent.current = { selection: selectedDD, node: selectedNode, list: nodes.data };
   const invalidateDD = () => { ddReadToken.current += 1; ddCurrent.current.selection = null; setDDSelection(null); setDDReading(false); };
   useEffect(() => () => { ddReadToken.current += 1; ddCurrent.current.selection = null; }, []);
+  const invalidateReviewsForTemplateEdit = (clearTemplateSecret: boolean) => {
+    invalidateCommand(clearTemplateSecret);
+    invalidateTuning();
+    invalidateCleanup();
+    invalidateDD();
+    rebootCurrent.current.selectedReboot = null;
+    upgradeCurrent.current.selectedUpgrade = null;
+    installCurrent.current.selectedKernel = null;
+    defaultCurrent.current.selectedDefault = null;
+    setRebootSelection(null);
+    setUpgradeSelection(null);
+    setKernelSelection(selection => selection?.confirming ? { ...selection, confirming: false } : selection);
+    setDefaultSelection(selection => selection?.confirming ? { ...selection, confirming: false } : selection);
+  };
   const pending = useRef(false);
   const beginRecoveryRequest = () => {
     if (!current.current.mounted || pending.current) return null;
@@ -626,17 +640,13 @@ export function SystemPage() {
       commandTemplates={{ templates: templateCatalog.source === client ? templateCatalog.templates : null, loading: templateCatalog.source !== client || templateCatalog.loading, templateId: form.id, params: form.params, reading: templateState.source === client && templateState.reading, pending: aptState.pending, preview: selectedTemplate?.preview ?? null, error: templateState.source === client ? templateState.error ?? templateCatalog.error : null, task: templateState.source === client ? templateState.task : null,
         onTemplate: id => {
           if (current.current.mounted && templateContext.current.form === form && !pending.current) {
-            rebootCurrent.current.selectedReboot = null;
-            setRebootSelection(null);
-            invalidateCommand(); invalidateTuning(); invalidateCleanup(); invalidateDD();
+            invalidateReviewsForTemplateEdit(true);
             setTemplateForm({ generation: current.current.generation, id, params: {} });
           }
         },
         onParam: (name, value) => {
           if (current.current.mounted && templateContext.current.form === form && !pending.current) {
-            rebootCurrent.current.selectedReboot = null;
-            setRebootSelection(null);
-            invalidateTemplate(false);
+            invalidateReviewsForTemplateEdit(false);
             setTemplateForm({ ...form, params: { ...form.params, [name]: value } });
           }
         },
