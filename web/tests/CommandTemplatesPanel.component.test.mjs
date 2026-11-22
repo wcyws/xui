@@ -8,7 +8,7 @@ try {
  const { ApiProvider } = await vite.ssrLoadModule('/src/api/context.tsx');
  const { SystemPage } = await vite.ssrLoadModule('/src/pages/SystemPage.tsx?templates');
  const node={id:'Juniper-node',alias:'Juniper',host:'fixture.test',sshPort:22,credentialId:'credential-ref',createdAt:'2026-11-15T00:00:00Z',updatedAt:'2026-11-15T00:00:00Z'};
- const template={id:'https-basic-status',version:'1',name:'HTTPS',parameters:['url','username','password'].map(name=>({name,label:name,type:'string',required:true,secret:name==='password',help:''})),effect:'request',output_policy:'status'};
+ const template={id:'https-basic-status',version:'2',name:'HTTPS',parameters:['url','username','password'].map(name=>({name,label:name,type:'string',required:true,secret:name==='password',help:''})),effect:'request',output_policy:'status'};
  const reads=[],runs=[]; let settleRead,settleRun;
  const ok=value=>({ok:true,value});
  const api={listNodes:async()=>ok([{...node},{...node,id:'other'}]),listAvailableKernels:async()=>ok([]),getKernelDefault:async()=>({ok:false,error:{phase:'fetch',cause:'unavailable',message:'fixture'}}),listCommandPresets:async()=>ok([]),listCommandTemplates:async()=>ok([template]),
@@ -23,11 +23,11 @@ try {
  const input={url:'https://fixture.test/?q="raw"',username:' Basic\\用户 ',password:' secret"\\独立 '};
  const fill=async()=>{await change('system-node',node.id);await change('command-template',template.id);for(const[n,v]of Object.entries(input))await change('template-'+n,v);};
  const begin=async()=>{await fill();await act(async()=>{button('核对模板命令').props.onClick();});return settleRead;};
- const preview=()=>({node_id:node.id,template_id:template.id,template_version:'1',params:{url:input.url,username:input.username},display_command:'fixed curl',display_stdin:'public <secret>',effect:'from Node to HTTPS',output_policy:'status only',ssh_username:'actual-login'});
+ const preview=()=>({node_id:node.id,template_id:template.id,template_version:'2',params:{url:input.url,username:input.username},display_command:'fixed curl',display_stdin:'public <secret>',effect:'from Node to HTTPS',output_policy:'status only',ssh_username:'actual-login'});
  const review=async()=>{const settle=await begin();await act(async()=>settle(ok(preview())));return button('确认执行模板').props.onClick;};
 
  const journal={
-   ...template,id:'journal-unit',name:'Journal',
+   ...template,id:'journal-unit',version:'1',name:'Journal',
    parameters:['unit','lines'].map(name=>({name,label:name,type:'string',required:true,secret:false,help:''})),
  };
  const journalParams={unit:'fixture.service',lines:'3'};
@@ -46,7 +46,7 @@ try {
      listCommandTemplates:async()=>ok([journal,template]),
      previewCommandTemplate:async(nodeID,templateID,request)=>{
        previewRequests.push({nodeID,templateID,request});
-       return ok({...preview(),template_id:journal.id,params:journalParams,display_command:'journalctl',display_stdin:''});
+       return ok({...preview(),template_id:journal.id,template_version:'1',params:journalParams,display_command:'journalctl',display_stdin:''});
      },
      rebootNode:()=>writes.push('reboot'),
      runCommandTemplate:()=>writes.push('run'),
@@ -82,7 +82,7 @@ try {
  const click=async name=>act(async()=>button(name).props.onClick());
  const kernel={name:'linux-image-fixture',version:'1',architecture:'amd64'};
  const entry={entry_id:'fixture-entry',title:'Fixture kernel',release:'fixture',package:kernel};
- const templatePreview={...preview(),template_id:journal.id,params:journalParams,display_command:'journalctl',display_stdin:''};
+ const templatePreview={...preview(),template_id:journal.id,template_version:'1',params:journalParams,display_command:'journalctl',display_stdin:''};
  const editCases=[
    ['确认升级系统包',async()=>{await change('system-upgrade-mode','upgrade');await click('核对升级影响');},'system-upgrade-mode','upgrade',templateEdits],
    ['确认安装',async()=>{await click('选择内核');await click('核对安装影响');},null,null,templateEdits,'已选择'],
@@ -318,6 +318,11 @@ try {
 
  await act(async()=>{renderer=TestRenderer.create(wrap(api));});
  assert.equal(field('system-node').props.value,'');assert.equal(field('command-template').props.value,'');
+ const settleWrongVersion = await begin();
+ assert.deepEqual(reads.at(-1), { n: node.id, id: template.id, input: { template_version: '2', params: input } });
+ await act(async () => settleWrongVersion(ok({ ...preview(), template_version: '1' })));
+ assert.equal(button('确认执行模板'), undefined);
+ assert.equal(runs.length, 0);
  let confirm=await review();
  assert.equal(field('template-password').props.type,'password');
  const dialog=renderer.root.findByProps({role:'dialog','aria-label':'确认模板命令'});
@@ -335,7 +340,7 @@ try {
  async()=>act(async()=>button('核对重启影响').props.onClick()),
  ]){const settle=await begin();await invalidate();await act(async()=>settle(ok(preview())));assert.equal(button('确认执行模板'),undefined);}
  confirm=await review();const oldRefresh=button('Refresh').props.onClick;
- await act(async()=>{confirm();confirm();});assert.equal(runs.length,1);assert.deepEqual(runs[0],{n:node.id,id:template.id,input:{template_version:'1',params:input}});
+ await act(async()=>{confirm();confirm();});assert.equal(runs.length,1);assert.deepEqual(runs[0],{n:node.id,id:template.id,input:{template_version:'2',params:input}});
  assert.equal(field('template-password').props.value,'');assert.equal((button('刷新 apt 索引')??button('正在提交…')).props.disabled,true);assert.equal(button('下载 Controller 备份包').props.disabled,true);
  await act(async()=>oldRefresh());await act(async()=>settleRun(ok({id:'late-task',node_id:node.id,kind:'node.command.template',status:'queued'})));assert.ok(!view().includes('late-task'));assert.equal(runs.length,1);
  await review();await act(async()=>{button('确认执行模板').props.onClick();});await act(async()=>settleRun(ok({id:'accepted-task',node_id:node.id,kind:'node.command.template',status:'queued'})));assert.ok(view().includes('accepted-task'));assert.equal(field('template-password').props.value,'');
@@ -350,7 +355,7 @@ try {
    listCommandTemplates: async () => ok([journal]),
    previewCommandTemplate: async (id, templateId, request) => {
      journalPreviews.push([id, templateId, request]);
-     return ok({ ...preview(), template_id: templateId, params: request.params, display_command: 'journalctl', display_stdin: '' });
+     return ok({ ...preview(), template_id: templateId, template_version: '1', params: request.params, display_command: 'journalctl', display_stdin: '' });
    },
    runCommandTemplate: async (id, templateId, request) => {
      journalRuns.push([id, templateId, request]);

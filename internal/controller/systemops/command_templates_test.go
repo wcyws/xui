@@ -9,6 +9,7 @@ import (
 	"time"
 
 	"github.com/wcyws/xui/internal/contracts/command"
+	derrors "github.com/wcyws/xui/internal/contracts/errors"
 	contract "github.com/wcyws/xui/internal/contracts/systemops"
 	contracttask "github.com/wcyws/xui/internal/contracts/task"
 	"github.com/wcyws/xui/internal/controller/credentials"
@@ -19,9 +20,16 @@ import (
 func TestCommandTemplatePublicProjectionAndExactValues(t *testing.T) {
 	s := NewCommandTemplateService(upgradeNodeReader{}, templateCredentialGetter{}, nil, nil, nil, nil)
 	params := map[string]string{"url": "https://example.test/a?quoted=\"raw\"", "username": " Juniper '用户\\name ", "password": " W-独立'\"\\secret "}
-	a, _, err := s.prepare(t.Context(), "node", "https-basic-status", "1", params)
+	a, _, err := s.prepare(t.Context(), "node", "https-basic-status", "2", params)
 	if err != nil {
 		t.Fatal(err)
+	}
+	wantCommand := `curl -q --globoff --config - --basic --request GET --proto '=https' --silent --output /dev/null --write-out '%{http_code}\n' --connect-timeout 10 --max-time 30 2>/dev/null
+rc=$?
+if [ "$rc" -ne 0 ]; then printf 'HTTPS request exited %s\n' "$rc" >&2; fi
+exit "$rc"`
+	if a.preview.TemplateVersion != "2" || a.preview.DisplayCommand != wantCommand || a.command != wantCommand {
+		t.Fatal("HTTPS v2 version or fixed command differs")
 	}
 	want := "url = \"https://example.test/a?quoted=\\\"raw\\\"\"\nuser = \" Juniper '用户\\\\name :<secret>\"\n"
 	if a.preview.DisplayStdin != want {
@@ -46,7 +54,7 @@ func TestCommandTemplatePublicProjectionAndExactValues(t *testing.T) {
 		}
 	}
 	j, err := s.PreviewCommandTemplate(t.Context(), "node", "journal-unit", "1", map[string]string{"unit": "fixture@exact.service", "lines": "200"})
-	if err != nil || j.DisplayCommand != "journalctl --no-pager --output=cat --unit='fixture@exact.service' --lines=200" || j.DisplayStdin != "" {
+	if err != nil || j.TemplateVersion != "1" || j.DisplayCommand != "journalctl --no-pager --output=cat --unit='fixture@exact.service' --lines=200" || j.DisplayStdin != "" {
 		t.Fatal(j, err)
 	}
 }
@@ -69,6 +77,33 @@ func TestCommandTemplateHTTPSHostname(t *testing.T) {
 				t.Fatalf("ValidateCommandTemplateParams(%q) = %v, want valid=%t", tt.url, err, tt.valid)
 			}
 		})
+	}
+}
+
+func TestCommandTemplateHTTPSVersionAtAdmission(t *testing.T) {
+	params := map[string]string{"url": "https://example.test/?item=[3-5]", "username": "test-user", "password": "test-password"}
+	service := NewCommandTemplateService(nil, nil, nil, nil, nil, nil)
+	_, err := service.PreviewCommandTemplate(t.Context(), "node", "https-basic-status", "1", params)
+	if !errors.Is(err, derrors.ErrInvalid) {
+		t.Fatal("HTTPS v1 preview reached the service dependencies", err)
+	}
+	task, err := service.RunCommandTemplate(t.Context(), "node", "https-basic-status", "1", params)
+	if !errors.Is(err, derrors.ErrInvalid) || task.ID != "" {
+		t.Fatal("HTTPS v1 reached admission", err)
+	}
+
+	store := &defaultTaskStore{tasks: map[string]contracttask.Task{}}
+	dispatcher := tasks.NewDispatcher(tasks.NewTaskRunner(store, tasks.NewHandlerRegistry()))
+	dispatcher.Start(t.Context())
+	defer dispatcher.Shutdown()
+	service = NewCommandTemplateService(upgradeNodeReader{}, templateCredentialGetter{}, &templateTestRunner{}, tasks.NewTaskCreator(store), store, dispatcher)
+	queued, err := service.RunCommandTemplate(t.Context(), "node", "https-basic-status", "2", params)
+	var payload CommandTemplateResult
+	if err != nil || queued.ID == "" || queued.Status != contracttask.StatusQueued ||
+		json.Unmarshal(queued.Payload, &payload) != nil || payload.TemplateVersion != "2" ||
+		!strings.HasPrefix(payload.DisplayCommand, "curl -q --globoff --config - ") ||
+		strings.Contains(string(queued.Payload), params["password"]) {
+		t.Fatal("HTTPS v2 admission did not retain the public version and command", err)
 	}
 }
 

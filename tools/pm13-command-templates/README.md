@@ -19,6 +19,12 @@ and distinct fixture inputs. Do not take expected values from the executor or
 an earlier run. The public example is illustrative; it is not the Worker's
 private Juniper seal or PM's Cedar oracle.
 
+For new runs, expect `https-basic-status` version `2` and `journal-unit`
+version `1`. Include the literal request target, including its query string,
+in the independent receiver log expectation. The HTTPS example uses a bracketed
+query value to check that the receiver sees one GET at that exact target.
+Earlier HTTPS tasks keep their saved version, command and results for readback.
+
 ## Local preparation
 
 Use a clean checkout containing the updated preparation entry, with fixed

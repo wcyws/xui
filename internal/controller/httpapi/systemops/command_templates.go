@@ -58,7 +58,7 @@ func decodeTemplateBody(raw []byte, id string) (string, map[string]string, error
 		return "", nil, invalid
 	}
 	var version *string
-	if json.Unmarshal(fields["template_version"], &version) != nil || version == nil || *version != "1" {
+	if json.Unmarshal(fields["template_version"], &version) != nil || version == nil || *version == "" || *version != domain.CommandTemplateVersion(id) {
 		return "", nil, invalid
 	}
 	names := []string{"unit", "lines"}

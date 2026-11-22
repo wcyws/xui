@@ -1130,8 +1130,21 @@ def run_cases(root, bundle, build, connect, installation, node_host, controller_
                 browser(action, 'https-success')
                 assert db.execute('SELECT count(*) FROM tasks').fetchone()[0] == task_count, action + ' created a Task'
         rejected = []
-        for template, params in [('journal-unit', {'unit': vm.journal_unit, 'lines': '01'}), ('https-basic-status', {'url': f'https://127.0.0.1:{vm.fixture_port}/ok', 'username': 'missing-secret'})]:
-            request = urllib.request.Request(base + '/api/v1/nodes/' + bundle['input']['node_id'] + '/command-templates/' + template + '/run', data=json.dumps({'template_version': '1', 'params': params}).encode(), headers={'Content-Type': 'application/json'})
+        https_params = next(case['params'] for case in bundle['input']['cases'] if case['id'] == 'https-success')
+        https_version = bundle['expected']['cases']['https-success']['preview']['template_version']
+        incomplete_https = {name: https_params[name] for name in ('url', 'username')}
+        invalid_requests = [
+            ('journal-unit', '1', 'run', {'unit': vm.journal_unit, 'lines': '01'}),
+            ('https-basic-status', https_version, 'run', incomplete_https),
+        ]
+        if https_version == '2':
+            old_params = {**incomplete_https, 'password': 'version-check-only'}
+            invalid_requests.extend([
+                ('https-basic-status', '1', 'preview', old_params),
+                ('https-basic-status', '1', 'run', old_params),
+            ])
+        for template, version, action, params in invalid_requests:
+            request = urllib.request.Request(base + '/api/v1/nodes/' + bundle['input']['node_id'] + '/command-templates/' + template + '/' + action, data=json.dumps({'template_version': version, 'params': params}).encode(), headers={'Content-Type': 'application/json'})
             try:
                 urllib.request.urlopen(request, timeout=10)
                 raise AssertionError('invalid template request was accepted')
@@ -1139,7 +1152,7 @@ def run_cases(root, bundle, build, connect, installation, node_host, controller_
                 assert error.code == 400 and error.headers['Cache-Control'] == 'no-store'
                 response = json.loads(error.read())
                 assert response['request_id'] and 'data' not in response
-                rejected.append({'template': template, 'status': error.code, 'response': response})
+                rejected.append({'template': template, 'version': version, 'action': action, 'status': error.code, 'response': response})
         save(root, 'invalid-parameters-zero-execution.json', rejected)
         with sqlite3.connect(root / 'controller.db') as db:
             assert db.execute("SELECT count(*) FROM tasks WHERE kind='node.command.template'").fetchone()[0] == 0

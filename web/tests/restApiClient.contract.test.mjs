@@ -12,15 +12,15 @@ try {
   if (process.env.XUI_COMMAND_TEMPLATES_ONLY === '1') {
     const { restApiClient } = await vite.ssrLoadModule('/src/api/restApiClient.ts?command-templates');
     const calls = [], node = 'node /?', id = 'https-basic-status';
-    const input = { template_version: '1', params: { url: 'https://example.test/?quoted="x"', username: ' Basic\\ 用户 ', password: ' secret"\\值 ' } };
-    const preview = { node_id: node, template_id: id, template_version: '1', params: { url: input.params.url, username: input.params.username }, display_command: 'curl fixed', display_stdin: '<secret>', effect: 'request', output_policy: 'status', ssh_username: 'ssh-login' };
+    const input = { template_version: '2', params: { url: 'https://example.test/?quoted="x"', username: ' Basic\\ 用户 ', password: ' secret"\\值 ' } };
+    const preview = { node_id: node, template_id: id, template_version: '2', params: { url: input.params.url, username: input.params.username }, display_command: 'curl fixed', display_stdin: '<secret>', effect: 'request', output_policy: 'status', ssh_username: 'ssh-login' };
     const response = (data, status=200) => { globalThis.fetch = async (...args) => { calls.push(args); return new Response(JSON.stringify({ ok: true, request_id: 'templates', data }), { status }); }; };
     const catalog = { templates: [
       { id: 'journal-unit', version: '1', name: '读取准确服务日志', parameters: [
         { name: 'unit', label: '准确服务 ID', type: 'string', required: true, secret: false, help: '完整 .service ID；不接受路径、通配或空实例。' },
         { name: 'lines', label: '日志条数', type: 'integer', required: true, secret: false, help: '十进制字符串 1–200，无前导零。' },
       ], effect: '只读所选 Node 的准确服务日志；不安装、重启、清理或修改 Core/Draft。经当前 SSH 账号交给 root Agent 非交互执行。', output_policy: '原 stdout/stderr 和实际进程退出；无日志不证明服务存在或运行。' },
-      { id: 'https-basic-status', version: '1', name: '读取 HTTPS 状态', parameters: [
+      { id: 'https-basic-status', version: '2', name: '读取 HTTPS 状态', parameters: [
         { name: 'url', label: 'HTTPS URL', type: 'string', required: true, secret: false, help: '公开绝对 HTTPS URL，有 host、无 userinfo；按原值消费。' },
         { name: 'username', label: '公开用户名', type: 'string', required: true, secret: false, help: '非空 UTF-8；无冒号或 ASCII 控制字符。' },
         { name: 'password', label: '一次性密码', type: 'string', required: true, secret: true, help: '非空 UTF-8；无 ASCII 控制字符，保留引号、反斜杠和空格。' },
@@ -37,14 +37,16 @@ try {
     assert.equal(extraParameter.ok, false);
     assert.equal(extraParameter.error.cause, 'invalid_response');
     assert.equal(calls.length, 2);
+    response({ templates: [catalog.templates[0], { ...catalog.templates[1], version: '1' }] });
+    assert.equal((await restApiClient.listCommandTemplates()).ok, false);
     calls.length = 0;
     response(preview); assert.deepEqual(await restApiClient.previewCommandTemplate(node,id,input), { ok:true,value:preview });
     assert.equal(calls[0][0], '/api/v1/nodes/node%20%2F%3F/command-templates/https-basic-status/preview');
     assert.deepEqual(JSON.parse(calls[0][1].body), input); assert.equal(calls[0][1].headers['Content-Type'], 'application/json');
-    for (const changed of [{ ...preview, ssh_username: null }, { ...preview, ssh_username: '' }, { ...preview, extra: true }, { ...preview, params: { ...input.params } }, { ...preview, params: { ...preview.params, username:'changed' } }]) { response(changed); assert.equal((await restApiClient.previewCommandTemplate(node,id,input)).ok,false); }
+    for (const changed of [{ ...preview, template_version: '1' }, { ...preview, ssh_username: null }, { ...preview, ssh_username: '' }, { ...preview, extra: true }, { ...preview, params: { ...input.params } }, { ...preview, params: { ...preview.params, username:'changed' } }]) { response(changed); assert.equal((await restApiClient.previewCommandTemplate(node,id,input)).ok,false); }
     const task = { id:'task-once', kind:'node.command.template', node_id:node, status:'queued', phase:'', progress:0, payload:{}, created_at:'2026-11-15T00:00:00Z', updated_at:'2026-11-15T00:00:00Z' };
     response(task,202); assert.deepEqual(await restApiClient.runCommandTemplate(node,id,input),{ok:true,value:task});
-    assert.deepEqual(Object.keys(JSON.parse(calls.at(-1)[1].body)).sort(), ['params','template_version']);
+    assert.deepEqual(JSON.parse(calls.at(-1)[1].body), input);
     response(task,200); assert.equal((await restApiClient.runCommandTemplate(node,id,input)).ok,false);
     globalThis.fetch = async () => { throw new Error(input.params.password); };
     assert.ok(!JSON.stringify(await restApiClient.runCommandTemplate(node,id,input)).includes(input.params.password));

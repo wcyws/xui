@@ -1,5 +1,5 @@
 // A bounded TLS receiver. Basic expectations arrive only on private stdin.
-// Response bodies contain a status; logs record public paths and status only.
+// Response bodies contain a status; logs record public request targets and status only.
 package main
 
 import (
@@ -39,7 +39,7 @@ func main() {
 		if r.Method == "GET" && ok && user == expected.Username && password == expected.Password {
 			status = 200
 		}
-		fmt.Printf("request %s status %d\n", r.URL.Path, status)
+		fmt.Printf("request %s status %d\n", r.RequestURI, status)
 		if r.URL.Path == "/held" {
 			time.Sleep(time.Duration(expected.HeldSeconds) * time.Second)
 		}

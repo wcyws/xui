@@ -92,6 +92,7 @@ try {
   const response=await previewResponse, envelope=await response.json();
   assert.equal(response.status(),200);assert.equal(response.headers()['cache-control'],'no-store');assert.ok(envelope.request_id);
   assert.equal(Object.keys(envelope.data).length,9);assert.ok(isDeepStrictEqual(envelope.data,expected.preview),'public preview differs from independent expected');
+  assert.equal(requests.find(r=>r.url.endsWith('/preview'))?.body.template_version, expected.preview.template_version);
   const dialog=page.getByRole('dialog',{name:'确认模板命令'});await dialog.waitFor();
   assert.deepEqual(await dialog.locator('pre').allTextContents(),[expected.preview.display_command,expected.preview.display_stdin]);
   const text=await dialog.textContent();for(const value of [bundle.input.node_id,bundle.input.node_alias,expected.preview.ssh_username,expected.preview.effect,expected.preview.output_policy])assert.ok(text.includes(value));
@@ -149,6 +150,8 @@ try {
    assert.deepEqual(Object.keys(task.data.payload.params).sort(),input.template_id==='journal-unit'?['lines','unit']:['url','username']);
    if(input.params.password)assert.ok(!JSON.stringify(task).includes(input.params.password),'private response rejected before capture');
    assert.equal(task.data.node_id,bundle.input.node_id);assert.equal(task.data.kind,'node.command.template');assert.equal(task.data.status,'queued');
+   assert.equal(task.data.payload.template_version, expected.preview.template_version);
+   assert.equal(requests.find(r=>r.url.endsWith('/run'))?.body.template_version, expected.preview.template_version);
    assert.equal(requests.filter(r=>r.url.endsWith('/run')).length,1);
    const link = page.getByRole('link',{name:'查看原模板任务 '+task.data.id,exact:true});
    if (action === 'submit' && caseId === 'journal') {

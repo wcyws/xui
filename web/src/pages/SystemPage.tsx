@@ -333,7 +333,8 @@ export function SystemPage() {
   useEffect(() => { current.current.mounted = true; return () => { current.current.mounted = false; }; }, []);
   const presetDeleteReview = useRef<CommandPresetDeleteReviewControl>(null);
   const reviewTemplate = async () => {
-    if (!current.current.mounted || pending.current || templateContext.current.form !== form || !selectedNode || !nodes.data || !form.id || templateCatalog.source !== client || !templateCatalog.templates?.some(t => t.id === form.id)) return;
+    const template = templateCatalog.source === client ? templateCatalog.templates?.find(item => item.id === form.id) : undefined;
+    if (!current.current.mounted || pending.current || templateContext.current.form !== form || !selectedNode || !nodes.data || !template) return;
     presetDeleteReview.current?.cancelDeleteReview();
     invalidateCommand(); invalidateTuning(); invalidateCleanup(); invalidateDD();
     setKernelSelection(null); setDefaultSelection(null); setRebootSelection(null); setUpgradeSelection(null);
@@ -343,7 +344,7 @@ export function SystemPage() {
       const now = templateContext.current;
       return current.current.mounted && now.source === client && now.node === node && now.list === list && now.generation === generation && templateToken.current === token;
     };
-    const input: CommandTemplateInput = { template_version: '1', params: { ...form.params } };
+    const input: CommandTemplateInput = { template_version: template.version, params: { ...form.params } };
     templatePrivate.current = input;
     // Keep the private input while reviewing; every invalidation clears it.
     setTemplateForm({ ...form, params: { ...input.params } });
@@ -357,9 +358,9 @@ export function SystemPage() {
       setTemplateState(s => ({ ...s, source: client, error }));
       return;
     }
-    const result = await client.previewCommandTemplate(node.id, form.id, input);
+    const result = await client.previewCommandTemplate(node.id, template.id, input);
     if (!isCurrentReview()) return;
-    if (result.ok && result.value.node_id === node.id && result.value.template_id === form.id && result.value.template_version === '1' && result.value.ssh_username) {
+    if (result.ok && result.value.node_id === node.id && result.value.template_id === template.id && result.value.template_version === input.template_version && result.value.ssh_username) {
       const next = { source: client, node, list, generation, token, input, target, preview: result.value };
       templateCurrent.current = next; setTemplateReview(next);
       setTemplateState(s => ({ ...s, reading: false }));

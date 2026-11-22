@@ -1283,7 +1283,7 @@ export interface CommandTemplateParameter {
   name: string; label: string; type: 'string' | 'integer'; required: boolean; secret: boolean; help: string;
 }
 export interface CommandTemplate {
-  id: 'journal-unit' | 'https-basic-status'; version: '1'; name: string;
+  id: 'journal-unit' | 'https-basic-status'; version: '1' | '2'; name: string;
   parameters: CommandTemplateParameter[]; effect: string; output_policy: string;
 }
 export interface CommandTemplateInput { template_version: string; params: Record<string, string>; }

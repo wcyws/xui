@@ -24,6 +24,7 @@ import (
 	storedrafts "github.com/wcyws/xui/internal/controller/store/drafts"
 	storetasks "github.com/wcyws/xui/internal/controller/store/tasks"
 	storetraffic "github.com/wcyws/xui/internal/controller/store/traffic"
+	domainsystemops "github.com/wcyws/xui/internal/controller/systemops"
 	"github.com/wcyws/xui/internal/controller/tasks"
 	domaintraffic "github.com/wcyws/xui/internal/controller/traffic"
 	"github.com/wcyws/xui/internal/xraymodel/compiler"
@@ -43,7 +44,13 @@ func TestCommandTemplateProductionComposition(t *testing.T) {
 	router := httpapi.BuildRouter(c.Services)
 	w := httptest.NewRecorder()
 	router.ServeHTTP(w, httptest.NewRequest("GET", "/api/v1/system/command-templates", nil))
-	if w.Code != 200 || w.Header().Get("Cache-Control") != "no-store" || !strings.Contains(w.Body.String(), "https-basic-status") {
+	var catalog struct {
+		Data domainsystemops.CommandTemplateCatalog `json:"data"`
+	}
+	if w.Code != http.StatusOK || w.Header().Get("Cache-Control") != "no-store" ||
+		json.Unmarshal(w.Body.Bytes(), &catalog) != nil || len(catalog.Data.Templates) != 2 ||
+		catalog.Data.Templates[0].ID != "journal-unit" || catalog.Data.Templates[0].Version != "1" ||
+		catalog.Data.Templates[1].ID != "https-basic-status" || catalog.Data.Templates[1].Version != "2" {
 		t.Fatal(w.Code, w.Body.String())
 	}
 	for _, action := range []string{"preview", "run"} {
@@ -65,12 +72,22 @@ func TestCommandTemplateProductionComposition(t *testing.T) {
 	if _, err := db.Exec("UPDATE ssh_credentials SET encrypted_secret=? WHERE id=?", []byte("not-codec-ciphertext"), credential.ID); err != nil {
 		t.Fatal(err)
 	}
+	httpsPath := "/api/v1/nodes/" + node.ID + "/command-templates/https-basic-status/"
+	httpsBody := `{"template_version":"2","params":{"url":"https://example.invalid/?item=[3-5]","username":"Basic-Juniper","password":"only-private"}}`
+	oldBody := strings.Replace(httpsBody, `"template_version":"2"`, `"template_version":"1"`, 1)
+	for _, action := range []string{"preview", "run"} {
+		w = httptest.NewRecorder()
+		router.ServeHTTP(w, httptest.NewRequest("POST", httpsPath+action, strings.NewReader(oldBody)))
+		if w.Code != http.StatusBadRequest || strings.Contains(w.Body.String(), "only-private") {
+			t.Fatalf("HTTPS v1 %s: status %d", action, w.Code)
+		}
+	}
 	w = httptest.NewRecorder()
-	router.ServeHTTP(w, httptest.NewRequest("POST", "/api/v1/nodes/"+node.ID+"/command-templates/https-basic-status/preview", strings.NewReader(`{"template_version":"1","params":{"url":"https://example.invalid/","username":"Basic-Juniper","password":"only-private"}}`)))
+	router.ServeHTTP(w, httptest.NewRequest("POST", httpsPath+"preview", strings.NewReader(httpsBody)))
 	var response struct {
 		Data map[string]json.RawMessage `json:"data"`
 	}
-	if w.Code != 200 || json.Unmarshal(w.Body.Bytes(), &response) != nil || len(response.Data) != 9 || string(response.Data["ssh_username"]) != `"ssh-Juniper-account"` || strings.Contains(w.Body.String(), "only-private") || strings.Contains(w.Body.String(), "not-codec-ciphertext") {
+	if w.Code != 200 || json.Unmarshal(w.Body.Bytes(), &response) != nil || len(response.Data) != 9 || string(response.Data["template_version"]) != `"2"` || string(response.Data["ssh_username"]) != `"ssh-Juniper-account"` || strings.Contains(w.Body.String(), "only-private") || strings.Contains(w.Body.String(), "not-codec-ciphertext") {
 		t.Fatal(w.Code, w.Body.String())
 	}
 	w = httptest.NewRecorder()
@@ -83,6 +100,43 @@ func TestCommandTemplateProductionComposition(t *testing.T) {
 	var count int
 	if err := db.QueryRow("SELECT COUNT(*) FROM tasks").Scan(&count); err != nil || count != 0 {
 		t.Fatal("preview/rejected run created Task", count, err)
+	}
+
+	oldCommand := `curl -q --config - --basic --request GET --proto '=https' --silent --output /dev/null --write-out '%{http_code}\n' --connect-timeout 10 --max-time 30 2>/dev/null
+rc=$?
+if [ "$rc" -ne 0 ]; then printf 'HTTPS request exited %s\n' "$rc" >&2; fi
+exit "$rc"`
+	exitCode := 0
+	v1Payload, err := json.Marshal(domainsystemops.CommandTemplateResult{
+		CommandTemplatePublic: domainsystemops.CommandTemplatePublic{
+			NodeID: node.ID, TemplateID: "https-basic-status", TemplateVersion: "1",
+			Params:         map[string]string{"url": "https://example.invalid/old", "username": "history"},
+			DisplayCommand: oldCommand,
+			DisplayStdin:   "url = \"https://example.invalid/old\"\nuser = \"history:<secret>\"\n",
+		},
+		Outcome: "completed", ExitCode: &exitCode, OutputComplete: true,
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	taskRepo := storetasks.NewRepository(db, storecore.NewTransactor(db))
+	oldTask, err := tasks.NewTaskCreator(taskRepo).CreateTask(t.Context(), "node.command.template", &node.ID, v1Payload)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := taskRepo.UpdateStatus(t.Context(), oldTask.ID, contracttask.StatusSuccess, "terminal", 100); err != nil {
+		t.Fatal(err)
+	}
+	if err := c.commandTemplates.RecoverInterrupted(t.Context()); err != nil {
+		t.Fatal(err)
+	}
+	w = httptest.NewRecorder()
+	router.ServeHTTP(w, httptest.NewRequest("GET", "/api/v1/tasks/"+oldTask.ID, nil))
+	response.Data = nil
+	if w.Code != http.StatusOK || json.Unmarshal(w.Body.Bytes(), &response) != nil ||
+		string(response.Data["id"]) != `"`+oldTask.ID+`"` || string(response.Data["status"]) != `"succeeded"` ||
+		!bytes.Equal(response.Data["payload"], v1Payload) {
+		t.Fatal("historical HTTPS v1 Task did not round-trip unchanged", w.Code)
 	}
 }
 

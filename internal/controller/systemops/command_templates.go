@@ -26,7 +26,7 @@ import (
 
 const CommandTemplateTaskKind = "node.command.template"
 const commandTemplateCLI = "/usr/local/bin/xnode system command --json"
-const httpsStatusCommand = `curl -q --config - --basic --request GET --proto '=https' --silent --output /dev/null --write-out '%{http_code}\n' --connect-timeout 10 --max-time 30 2>/dev/null
+const httpsStatusCommand = `curl -q --globoff --config - --basic --request GET --proto '=https' --silent --output /dev/null --write-out '%{http_code}\n' --connect-timeout 10 --max-time 30 2>/dev/null
 rc=$?
 if [ "$rc" -ne 0 ]; then printf 'HTTPS request exited %s\n' "$rc" >&2; fi
 exit "$rc"`
@@ -92,13 +92,26 @@ type CommandTemplateService struct {
 func NewCommandTemplateService(nodes AptNodeReader, getter credentials.CredentialGetter, runner CommandTemplateRunner, creator *tasks.TaskCreator, store AptTaskStore, dispatcher *tasks.Dispatcher) *CommandTemplateService {
 	return &CommandTemplateService{nodes: nodes, credentials: getter, runner: runner, creator: creator, store: store, dispatcher: dispatcher}
 }
+
+// CommandTemplateVersion returns the version accepted for new requests.
+func CommandTemplateVersion(id string) string {
+	switch id {
+	case "journal-unit":
+		return "1"
+	case "https-basic-status":
+		return "2"
+	default:
+		return ""
+	}
+}
+
 func (*CommandTemplateService) ListCommandTemplates(context.Context) (CommandTemplateCatalog, error) {
 	return CommandTemplateCatalog{Templates: []CommandTemplate{
-		{ID: "journal-unit", Version: "1", Name: "读取准确服务日志", Parameters: []CommandTemplateParameter{
+		{ID: "journal-unit", Version: CommandTemplateVersion("journal-unit"), Name: "读取准确服务日志", Parameters: []CommandTemplateParameter{
 			{Name: "unit", Label: "准确服务 ID", Type: "string", Required: true, Help: "完整 .service ID；不接受路径、通配或空实例。"},
 			{Name: "lines", Label: "日志条数", Type: "integer", Required: true, Help: "十进制字符串 1–200，无前导零。"},
 		}, Effect: "只读所选 Node 的准确服务日志；不安装、重启、清理或修改 Core/Draft。经当前 SSH 账号交给 root Agent 非交互执行。", OutputPolicy: "原 stdout/stderr 和实际进程退出；无日志不证明服务存在或运行。"},
-		{ID: "https-basic-status", Version: "1", Name: "读取 HTTPS 状态", Parameters: []CommandTemplateParameter{
+		{ID: "https-basic-status", Version: CommandTemplateVersion("https-basic-status"), Name: "读取 HTTPS 状态", Parameters: []CommandTemplateParameter{
 			{Name: "url", Label: "HTTPS URL", Type: "string", Required: true, Help: "公开绝对 HTTPS URL，有 host、无 userinfo；按原值消费。"},
 			{Name: "username", Label: "公开用户名", Type: "string", Required: true, Help: "非空 UTF-8；无冒号或 ASCII 控制字符。"},
 			{Name: "password", Label: "一次性密码", Type: "string", Required: true, Secret: true, Help: "非空 UTF-8；无 ASCII 控制字符，保留引号、反斜杠和空格。"},
@@ -183,7 +196,7 @@ func renderCommandTemplate(id string, params map[string]string) (string, []byte,
 
 func (s *CommandTemplateService) prepare(ctx context.Context, nodeID, id, version string, params map[string]string) (commandTemplateAdmission, string, error) {
 	var a commandTemplateAdmission
-	if version != "1" {
+	if version == "" || version != CommandTemplateVersion(id) {
 		return a, "", derrors.New(derrors.CodeInvalid, "template version does not match")
 	}
 	if err := ValidateCommandTemplateParams(id, params); err != nil {

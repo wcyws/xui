@@ -32,7 +32,7 @@
         "id": "https-success",
         "template_id": "https-basic-status",
         "params": {
-          "url": "https://127.0.0.1:32551/ok?quoted=%22example%22",
+          "url": "https://127.0.0.1:32551/ok?quoted=%22example%22&item=[3-5]",
           "username": " Example '用户\\name ",
           "password": " Example \"值\\secret $(literal) "
         }
@@ -108,18 +108,18 @@
         "preview": {
           "node_id": "example-template-node",
           "template_id": "https-basic-status",
-          "template_version": "1",
+          "template_version": "2",
           "params": {
-            "url": "https://127.0.0.1:32551/ok?quoted=%22example%22",
+            "url": "https://127.0.0.1:32551/ok?quoted=%22example%22&item=[3-5]",
             "username": " Example '用户\\name "
           },
-          "display_command": "curl -q --config - --basic --request GET --proto '=https' --silent --output /dev/null --write-out '%{http_code}\\n' --connect-timeout 10 --max-time 30 2>/dev/null\nrc=$?\nif [ \"$rc\" -ne 0 ]; then printf 'HTTPS request exited %s\\n' \"$rc\" >&2; fi\nexit \"$rc\"",
-          "display_stdin": "url = \"https://127.0.0.1:32551/ok?quoted=%22example%22\"\nuser = \" Example '用户\\\\name :<secret>\"\n",
+          "display_command": "curl -q --globoff --config - --basic --request GET --proto '=https' --silent --output /dev/null --write-out '%{http_code}\\n' --connect-timeout 10 --max-time 30 2>/dev/null\nrc=$?\nif [ \"$rc\" -ne 0 ]; then printf 'HTTPS request exited %s\\n' \"$rc\" >&2; fi\nexit \"$rc\"",
+          "display_stdin": "url = \"https://127.0.0.1:32551/ok?quoted=%22example%22&item=[3-5]\"\nuser = \" Example '用户\\\\name :<secret>\"\n",
           "effect": "请求由所选 Node 发往所示公开 HTTPS URL，Basic 凭据交给该目标。正常 TLS 验证，不跟随重定向；连接/总时限 10/30 秒。经当前 SSH 账号交给 root Agent 非交互执行。",
           "output_policy": "只显示 HTTP 状态和真实进程退出；正文/headers 不显示，401 与 curl exit 0 分列。",
           "ssh_username": "root"
         },
-        "private_stdin": "url = \"https://127.0.0.1:32551/ok?quoted=%22example%22\"\nuser = \" Example '用户\\\\name : Example \\\"值\\\\secret $(literal) \"\n"
+        "private_stdin": "url = \"https://127.0.0.1:32551/ok?quoted=%22example%22&item=[3-5]\"\nuser = \" Example '用户\\\\name : Example \\\"值\\\\secret $(literal) \"\n"
       },
       "https-wrong": {
         "outcome": "completed",
@@ -130,12 +130,12 @@
         "preview": {
           "node_id": "example-template-node",
           "template_id": "https-basic-status",
-          "template_version": "1",
+          "template_version": "2",
           "params": {
             "url": "https://127.0.0.1:32551/wrong",
             "username": " Example '用户\\name "
           },
-          "display_command": "curl -q --config - --basic --request GET --proto '=https' --silent --output /dev/null --write-out '%{http_code}\\n' --connect-timeout 10 --max-time 30 2>/dev/null\nrc=$?\nif [ \"$rc\" -ne 0 ]; then printf 'HTTPS request exited %s\\n' \"$rc\" >&2; fi\nexit \"$rc\"",
+          "display_command": "curl -q --globoff --config - --basic --request GET --proto '=https' --silent --output /dev/null --write-out '%{http_code}\\n' --connect-timeout 10 --max-time 30 2>/dev/null\nrc=$?\nif [ \"$rc\" -ne 0 ]; then printf 'HTTPS request exited %s\\n' \"$rc\" >&2; fi\nexit \"$rc\"",
           "display_stdin": "url = \"https://127.0.0.1:32551/wrong\"\nuser = \" Example '用户\\\\name :<secret>\"\n",
           "effect": "请求由所选 Node 发往所示公开 HTTPS URL，Basic 凭据交给该目标。正常 TLS 验证，不跟随重定向；连接/总时限 10/30 秒。经当前 SSH 账号交给 root Agent 非交互执行。",
           "output_policy": "只显示 HTTP 状态和真实进程退出；正文/headers 不显示，401 与 curl exit 0 分列。",
@@ -152,12 +152,12 @@
         "preview": {
           "node_id": "example-template-node",
           "template_id": "https-basic-status",
-          "template_version": "1",
+          "template_version": "2",
           "params": {
             "url": "https://127.0.0.1:32550/refused",
             "username": " Example '用户\\name "
           },
-          "display_command": "curl -q --config - --basic --request GET --proto '=https' --silent --output /dev/null --write-out '%{http_code}\\n' --connect-timeout 10 --max-time 30 2>/dev/null\nrc=$?\nif [ \"$rc\" -ne 0 ]; then printf 'HTTPS request exited %s\\n' \"$rc\" >&2; fi\nexit \"$rc\"",
+          "display_command": "curl -q --globoff --config - --basic --request GET --proto '=https' --silent --output /dev/null --write-out '%{http_code}\\n' --connect-timeout 10 --max-time 30 2>/dev/null\nrc=$?\nif [ \"$rc\" -ne 0 ]; then printf 'HTTPS request exited %s\\n' \"$rc\" >&2; fi\nexit \"$rc\"",
           "display_stdin": "url = \"https://127.0.0.1:32550/refused\"\nuser = \" Example '用户\\\\name :<secret>\"\n",
           "effect": "请求由所选 Node 发往所示公开 HTTPS URL，Basic 凭据交给该目标。正常 TLS 验证，不跟随重定向；连接/总时限 10/30 秒。经当前 SSH 账号交给 root Agent 非交互执行。",
           "output_policy": "只显示 HTTP 状态和真实进程退出；正文/headers 不显示，401 与 curl exit 0 分列。",
@@ -174,12 +174,12 @@
         "preview": {
           "node_id": "example-template-node",
           "template_id": "https-basic-status",
-          "template_version": "1",
+          "template_version": "2",
           "params": {
             "url": "https://127.0.0.1:32551/held",
             "username": " Example '用户\\name "
           },
-          "display_command": "curl -q --config - --basic --request GET --proto '=https' --silent --output /dev/null --write-out '%{http_code}\\n' --connect-timeout 10 --max-time 30 2>/dev/null\nrc=$?\nif [ \"$rc\" -ne 0 ]; then printf 'HTTPS request exited %s\\n' \"$rc\" >&2; fi\nexit \"$rc\"",
+          "display_command": "curl -q --globoff --config - --basic --request GET --proto '=https' --silent --output /dev/null --write-out '%{http_code}\\n' --connect-timeout 10 --max-time 30 2>/dev/null\nrc=$?\nif [ \"$rc\" -ne 0 ]; then printf 'HTTPS request exited %s\\n' \"$rc\" >&2; fi\nexit \"$rc\"",
           "display_stdin": "url = \"https://127.0.0.1:32551/held\"\nuser = \" Example '用户\\\\name :<secret>\"\n",
           "effect": "请求由所选 Node 发往所示公开 HTTPS URL，Basic 凭据交给该目标。正常 TLS 验证，不跟随重定向；连接/总时限 10/30 秒。经当前 SSH 账号交给 root Agent 非交互执行。",
           "output_policy": "只显示 HTTP 状态和真实进程退出；正文/headers 不显示，401 与 curl exit 0 分列。",
@@ -196,12 +196,12 @@
         "preview": {
           "node_id": "example-template-node",
           "template_id": "https-basic-status",
-          "template_version": "1",
+          "template_version": "2",
           "params": {
             "url": "https://127.0.0.1:32551/queued",
             "username": " Example '用户\\name "
           },
-          "display_command": "curl -q --config - --basic --request GET --proto '=https' --silent --output /dev/null --write-out '%{http_code}\\n' --connect-timeout 10 --max-time 30 2>/dev/null\nrc=$?\nif [ \"$rc\" -ne 0 ]; then printf 'HTTPS request exited %s\\n' \"$rc\" >&2; fi\nexit \"$rc\"",
+          "display_command": "curl -q --globoff --config - --basic --request GET --proto '=https' --silent --output /dev/null --write-out '%{http_code}\\n' --connect-timeout 10 --max-time 30 2>/dev/null\nrc=$?\nif [ \"$rc\" -ne 0 ]; then printf 'HTTPS request exited %s\\n' \"$rc\" >&2; fi\nexit \"$rc\"",
           "display_stdin": "url = \"https://127.0.0.1:32551/queued\"\nuser = \" Example '用户\\\\name :<secret>\"\n",
           "effect": "请求由所选 Node 发往所示公开 HTTPS URL，Basic 凭据交给该目标。正常 TLS 验证，不跟随重定向；连接/总时限 10/30 秒。经当前 SSH 账号交给 root Agent 非交互执行。",
           "output_policy": "只显示 HTTP 状态和真实进程退出；正文/headers 不显示，401 与 curl exit 0 分列。",
@@ -210,7 +210,7 @@
         "private_stdin": "url = \"https://127.0.0.1:32551/queued\"\nuser = \" Example '用户\\\\name : Example \\\"值\\\\secret $(literal) \"\n"
       }
     },
-    "fixture_log": "request /ok status 200\nrequest /wrong status 401\nrequest /held status 200\n",
+    "fixture_log": "request /ok?quoted=%22example%22&item=[3-5] status 200\nrequest /wrong status 401\nrequest /held status 200\n",
     "nonempty_tables": [
       "schema_migrations",
       "nodes",
