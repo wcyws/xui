@@ -22,7 +22,7 @@ private Juniper seal or PM's Cedar oracle.
 ## Local preparation
 
 Use a clean checkout containing the updated preparation entry, with fixed
-source commit `91ae4926dbc19cc25f845dfb614b3327a58cb570` available locally.
+source commit `315215de19550b356cf448934ed8c087a8d384c2` available locally.
 Place your sealed case file and preparation directory under the same private
 parent in this checkout's `.local` directory. Use the current session's
 `CODEX_THREAD_ID`. For example:
@@ -33,17 +33,19 @@ python3 tools/pm13-command-templates/run.py --prepare-only \
   --run "$PWD/.local/my-preparation/prepared"
 ~~~
 
-A new directory builds from `91ae4926`. Each template review reads the saved
-target by the selected Node ID before requesting the preview. The confirmation
-shows the target from that read and the SSH login from the preview. The source
-includes the reviewed Controller seed. Preparation records Task revision
-`d64f05c2`, whose Task file is identical in the fixed source.
+A new directory builds from `315215de`. Compared with `91ae4926`, the only
+changed build input is `web/tests/SystemPage.component.test.mjs`, which checks
+that an old apt result stays hidden after switching sources. The production
+sources, both seeds and browser driver are identical. Preparation records
+Task revision `88c89282`, whose Task file is identical in the fixed source.
 
 Use a new directory for this revision. Retain earlier packages, including
-`f9700340` / `4469e693`, `2ce8be59` / `0caf5bd7`, `a460c08e` / `17d39b72`,
-`d82d3001` / `b92a82e1`, `c5dc7d9b` / `b958ea4d` and `2f37142f` / `bed1143e`,
-with the evidence and entry versions that built them. These references apply
-to local and isolated-guest preparation. The historical VM23 entry uses its
+`91ae4926` / `d64f05c2`, `f9700340` / `4469e693`, `2ce8be59` / `0caf5bd7`,
+`a460c08e` / `17d39b72`, `d82d3001` / `b92a82e1`, `c5dc7d9b` / `b958ea4d`
+and `2f37142f` / `bed1143e`, with their receipts and matching entry versions.
+Their six binaries retain the Git revision from the original build. Reuse in
+the current local and isolated-guest entries requires a package built from
+`315215de` under the current contract. The historical VM23 entry uses its
 original Task contract and assigned window.
 
 An existing preparation directory is checked in place against the current

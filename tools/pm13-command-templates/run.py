@@ -37,8 +37,8 @@ WRITER = Path('/work/xui/.worktrees/pm13-command-templates-2250/.local/command-t
 ACTUAL = '01a1df4f-a0a3-7ff2-8fb1-43aab839d86e'
 GIT = ['git', '-c', 'gc.auto=0', '-c', 'maintenance.auto=false']
 TASK_CONTRACT = '1d01b5ac0aa4a4a520a343fa2a0cb988db14bfde'
-PREPARE_SOURCE = '91ae4926dbc19cc25f845dfb614b3327a58cb570'
-PREPARE_CONTRACT = 'd64f05c2fcc215abe6601953ac195e107c99fd05'
+PREPARE_SOURCE = '315215de19550b356cf448934ed8c087a8d384c2'
+PREPARE_CONTRACT = '88c89282b39331c833bd823d070bac99e929ac1e'
 MATERIALS = 'tools/pm13-command-templates'
 BUILD_INPUTS = (
     '.gitignore', '.gitattributes', '.npmrc', 'go.mod', 'go.sum', 'go.work', 'go.work.sum',
