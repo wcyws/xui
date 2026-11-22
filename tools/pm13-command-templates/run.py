@@ -37,8 +37,8 @@ WRITER = Path('/work/xui/.worktrees/pm13-command-templates-2250/.local/command-t
 ACTUAL = '01a1df4f-a0a3-7ff2-8fb1-43aab839d86e'
 GIT = ['git', '-c', 'gc.auto=0', '-c', 'maintenance.auto=false']
 TASK_CONTRACT = '1d01b5ac0aa4a4a520a343fa2a0cb988db14bfde'
-PREPARE_SOURCE = '2f37142fe72baa96139f71a1a1f6ba5dbd33c72b'
-PREPARE_CONTRACT = 'bed1143e3a53523eb404a88f546b8d54f261ffa8'
+PREPARE_SOURCE = 'c5dc7d9b186bea701d049803edd3c54d49468ccb'
+PREPARE_CONTRACT = 'b958ea4d85394585f54e0f422ca3bf0a0e710bc0'
 MATERIALS = 'tools/pm13-command-templates'
 BUILD_INPUTS = (
     '.gitignore', '.gitattributes', '.npmrc', 'go.mod', 'go.sum', 'go.work', 'go.work.sum',
@@ -321,15 +321,10 @@ def verify_build_inputs():
     entry = subprocess.check_output(GIT + ['rev-parse', 'HEAD'], cwd=REPO, text=True).strip()
     current, pinned = (subprocess.check_output(GIT + ['ls-tree', '-z', rev, '--', *BUILD_INPUTS], cwd=REPO)
                        for rev in (entry, PREPARE_SOURCE))
-    seed_blob = subprocess.check_output(GIT + ['rev-parse', f'{entry}:{CONTROLLER_SEED_SOURCE}'],
+    assert current and current == pinned, 'current build inputs differ from the pinned source'
+    seed_blob = subprocess.check_output(GIT + ['rev-parse', f'{PREPARE_SOURCE}:{CONTROLLER_SEED_SOURCE}'],
                                         cwd=REPO, text=True).strip()
-    if current != pinned:
-        # Only the reviewed guest test source can differ from the fixed build tree.
-        # All six preparation binaries still come from PREPARE_SOURCE.
-        assert seed_blob == GUEST_SEED_BLOB, 'current Controller seed differs from the reviewed guest source'
-        same = subprocess.run(GIT + ['diff', '--quiet', '--no-ext-diff', PREPARE_SOURCE, entry, '--',
-                                     *BUILD_INPUTS, ':(exclude)' + CONTROLLER_SEED_SOURCE], cwd=REPO)
-        assert same.returncode == 0, 'current build inputs differ from the pinned source'
+    assert seed_blob == GUEST_SEED_BLOB, 'pinned Controller seed differs from the reviewed guest source'
     return entry, pinned, seed_blob
 
 
@@ -339,7 +334,7 @@ def prepare_only(root, case_file):
     assert case_file.parent == root.parent, 'offline input and build must share the private directory'
     parent = root.parent.stat()
     assert parent.st_uid == os.geteuid() and parent.st_mode & 0o077 == 0, 'offline preparation requires an owned private directory'
-    entry, pinned, _ = verify_build_inputs()
+    entry, pinned, seed_blob = verify_build_inputs()
     bundle = json.loads(case_file.read_bytes())
     assert set(bundle) == {'input', 'expected'}
     reused = root.exists()
@@ -354,7 +349,8 @@ def prepare_only(root, case_file):
         GIT + ['rev-parse', f'{entry}:{MATERIALS}/run.py', f'{entry}:{MATERIALS}'], cwd=REPO, text=True).splitlines()
     print(json.dumps({'entry_commit': entry, 'entry_blob': entry_blob, 'materials_tree': materials_tree,
                       'build_inputs_sha256': digest(pinned), 'build_source': PREPARE_SOURCE,
-                      'task_contract': PREPARE_CONTRACT, 'reused': reused, 'binaries': build['binaries'],
+                      'task_contract': PREPARE_CONTRACT, 'guest_seed_blob': seed_blob,
+                      'reused': reused, 'binaries': build['binaries'],
                       'embedded_spa': assets, 'browser': browser}, indent=2))
 
 
@@ -1026,8 +1022,7 @@ def normal(root, bundle):
               profile['host_current'], 33551, PRODUCT_STOP)
 
 
-def run_cases(root, bundle, build, connect, installation, node_host, controller_port, product_stop,
-              *, seed='controller-seed.test'):
+def run_cases(root, bundle, build, connect, installation, node_host, controller_port, product_stop):
     env = dict(os.environ, COMMAND_TEMPLATES_PRODUCTION_ROOT=str(root), COMMAND_TEMPLATES_PLAYWRIGHT=build['playwright'], COMMAND_TEMPLATES_CHROMIUM=build['chromium'])
     vm, process, log, protected = None, None, None, False
     base = f'http://127.0.0.1:{controller_port}'
@@ -1117,7 +1112,7 @@ def run_cases(root, bundle, build, connect, installation, node_host, controller_
         save(root, 'node-state-before.json', node_before)
         verify_test_node_state(node_before, bundle['input']['node_id'])
         product_budget(65)
-        command(root, 'seed.log', [str(root / seed), '-test.run', '^TestCommandTemplateProductionSeed$', '-test.v'], env, stdin=vm.seed_input(), timeout=60, preparation_stop=product_stop)
+        command(root, 'seed.log', [str(root / 'controller-seed.test'), '-test.run', '^TestCommandTemplateProductionSeed$', '-test.v'], env, stdin=vm.seed_input(), timeout=60, preparation_stop=product_stop)
         before = snapshot(root); save(root, 'independent-before.json', before)
         # All declared independent rows must actually exist, including BLOBs.
         for table in bundle['expected']['nonempty_tables']:
@@ -1331,7 +1326,6 @@ def guest_normal(root, case_file, prepared, profile_path):
     with socket.socket() as listener:
         listener.bind(('127.0.0.1', profile['controller_port']))
     entry, pinned, seed_blob = verify_build_inputs()
-    assert seed_blob == GUEST_SEED_BLOB, 'the reviewed guest seed is required'
     assert not any((prepared / name).exists() for name in ('normal-started.json', 'guest-started.json')), 'preparation was already a run root'
     prepared_bundle = json.loads((prepared / 'sealed.json').read_bytes())
     build = verify_prepared(prepared, prepared_bundle, local_actual=actual)
@@ -1348,32 +1342,17 @@ def guest_normal(root, case_file, prepared, profile_path):
                                   'secret_codec': {'key_file': str(root / 'secret-key')},
                                   'http': {'enabled': True, 'bind_address': '127.0.0.1', 'port': profile['controller_port']},
                                   'https': {'enabled': False}})
-    guest_seed = 'controller-guest-seed.test'
-    source = prepared / 'build-source'
-    seed_source = root / 'guest-seed-source.go'
-    seed_source.write_bytes(subprocess.check_output(GIT + ['cat-file', 'blob', seed_blob], cwd=REPO))
-    overlay = root / 'guest-seed-overlay.json'
-    save(root, overlay.name, {'Replace': {str(source / CONTROLLER_SEED_SOURCE): str(seed_source)}})
-    env = dict(os.environ, CGO_ENABLED='0', GOOS='linux', GOARCH='amd64', GOTOOLCHAIN='local',
-               GIT_CONFIG_COUNT='2', GIT_CONFIG_KEY_0='gc.auto', GIT_CONFIG_VALUE_0='0',
-               GIT_CONFIG_KEY_1='maintenance.auto', GIT_CONFIG_VALUE_1='false')
-    try:
-        command(root, 'guest-seed-build.log', [GO, 'test', '-mod=readonly', '-buildvcs=true', '-overlay', str(overlay),
-                                               '-c', '-o', str(root / guest_seed), SEEDS['controller-seed.test']],
-                env, cwd=source, timeout=120, preparation_stop=latest_entry)
-    except BaseException as failure:
-        save(root, 'first-failure.json', {'type': type(failure).__name__, 'cause': str(failure), 'normal_count': 0})
-        raise
     save(root, 'build.json', {'entry_commit': entry, 'fixed_build_inputs_sha256': digest(pinned),
-                             'build_source': build['source_commit'], 'binaries': build['binaries'],
-                             'guest_seed_blob': seed_blob, 'guest_seed_sha256': file_digest(root / guest_seed),
+                             'build_source': build['source_commit'], 'task_contract': PREPARE_CONTRACT,
+                             'binaries': build['binaries'], 'guest_seed_blob': seed_blob,
+                             'guest_seed_sha256': build['binaries']['controller-seed.test'],
                              'embedded_spa': assets, 'browser': browser})
     assert time.time() < latest_entry, 'guest entry deadline passed before authentication'
     save(root, 'guest-started.json', {'time': time.time(), 'actual': actual, 'assignment': profile['assignment'],
                                      'machine_id': profile['machine_id'], 'boot_id': profile['boot_id'],
                                      'remote_root': profile['remote_root'], 'normal_count': 1})
     run_cases(root, bundle, build, lambda: GuestVM(root, profile, journal, ports), installation,
-              profile['host'], profile['controller_port'], product_stop, seed=guest_seed)
+              profile['host'], profile['controller_port'], product_stop)
 
 
 def main():

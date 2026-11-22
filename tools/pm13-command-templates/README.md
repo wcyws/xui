@@ -21,7 +21,7 @@ private Juniper seal or PM's Cedar oracle.
 
 ## Local preparation
 
-From a clean checkout with commit 2f37142f available, use your own sealed case
+From a clean checkout with commit `c5dc7d9b186bea701d049803edd3c54d49468ccb` available, use your own sealed case
 file and preparation directory under the same private parent in this checkout's
 .local directory. Use the current session's CODEX_THREAD_ID. For example:
 
@@ -31,25 +31,33 @@ python3 tools/pm13-command-templates/run.py --prepare-only \
   --run "$PWD/.local/my-preparation/prepared"
 ~~~
 
-A new directory builds from the fixed 2f37142f source. An existing preparation
-directory is checked in place using the same sealed input, author and contract.
-An incomplete or mismatched package is rejected before a build can replace it.
-The command prints the entry commit, script blob and materials
-tree separately from the fixed build source and the six binary digests. It
-compares the committed Go and web source trees, both seeds, dependency locks,
-fixture and other fixed material objects before accepting the build. It checks
-the compiled version in the six binaries and the embedded page assets. On
-reuse, the report carries the recorded browser launch version and verifies the
-executable against the pinned archive.
+A new directory builds from the fixed product source `c5dc7d9b`, including the
+System confirmation fix and the reviewed Controller seed for the isolated
+guest. The preparation records Task revision `b958ea4d`. Use a new directory
+for this revision and retain earlier `2f37142f` / `bed1143e` packages and their
+evidence with the materials that built them. These preparation references
+apply to local and isolated-guest preparation. The historical VM23 entry
+continues to use its original Task contract and assigned window.
+
+An existing preparation directory is checked in place against the current
+fixed source, Task revision, author and sealed input. The entry rejects an
+incomplete or mismatched package before attempting a build. The report
+records the entry commit, script blob, materials tree, build source, reviewed
+Controller seed source and six binary digests. Before building or reusing a
+package, the entry compares the full committed Go and web source trees, both
+seeds, dependency locks, fixture and other fixed inputs with the product
+source. It checks the compiled version in each binary and the embedded page
+assets. On reuse, it reports the recorded browser launch version and verifies
+the executable against the pinned archive.
 
 ## Normal entry for an assigned isolated Debian guest
 
 Use a clean committed checkout, your own existing preparation directory, an
 independently sealed case file, and a fresh run directory. The preparation may
 have used different case values; its source, owner, binary and browser receipts
-are checked in place. The guest run creates its own Controller database and key
-and builds only the guest-aware Controller seed from the reviewed test source.
-The fixed preparation binaries, embedded page and browser are reused.
+are checked in place. The guest run creates its own Controller database and
+key, and uses the verified preparation binaries, including the Controller
+seed, the embedded page and the browser.
 
 ```sh
 python3 tools/pm13-command-templates/run.py \
