@@ -6,6 +6,10 @@
 
 XUI/XPanel 是通过 SSH/SFTP 管理通常不超过 5 台 Debian 12/13 Xray 节点的中心管理服务。正式节点通常是外部供应商提供的虚拟机；当前用户提供的 VM 用于模拟节点环境。
 
+中心界面使用简体中文。菜单按管理员实际工作组织，节点接入、配置编辑和应用结果应能从正常页面找到。全站的导航、表单、操作、反馈、错误及空状态使用一致的中文术语；协议名、配置原值和节点原始输出保留原义。设计时实查现有管理面板的菜单和页面交互。[界面参考](REFERENCES.md)
+
+正式交付由集成 PM 亲自从用户能取得的固定发布物开始，在干净 Docker 环境粘贴交付命令，从中心 UI 新建凭据和独立节点，验证 SSH、按需初始化，调整配置、保存、应用并核对远端实际值及页面回读。向用户给出同一命令、适用环境、访问入口及实际走通的范围。[用户要求](../user/USER_REQUIREMENTS.md#当前接管与文档维护)
+
 - Controller：Web UI、配置 Draft/Template、Xray Compiler、Task、SSH/SFTP、部署和状态查看。
 - Node：`xray`、`xnode-agent`、`xnode` CLI、本地 SQLite、systemd/ACME/apt/DD adapters。
 - Controller 主动连接 Node；Node 不主动回连，不提供公网 HTTP 管理 API。
