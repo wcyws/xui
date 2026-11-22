@@ -37,8 +37,8 @@ WRITER = Path('/work/xui/.worktrees/pm13-command-templates-2250/.local/command-t
 ACTUAL = '01a1df4f-a0a3-7ff2-8fb1-43aab839d86e'
 GIT = ['git', '-c', 'gc.auto=0', '-c', 'maintenance.auto=false']
 TASK_CONTRACT = '1d01b5ac0aa4a4a520a343fa2a0cb988db14bfde'
-PREPARE_SOURCE = '756754bca3ec0a43154066d462b15c1d9ae4400b'
-PREPARE_CONTRACT = '11825bae4289ce878dcba6aad6714c3283483a71'
+PREPARE_SOURCE = '4031186369ac44ab817a70fdb72eecf70fb2e0b7'
+PREPARE_CONTRACT = 'b39b6ccafe38f228e45cc22eb29f267db6eb91e2'
 MATERIALS = 'tools/pm13-command-templates'
 BUILD_INPUTS = (
     '.gitignore', '.gitattributes', '.npmrc', 'go.mod', 'go.sum', 'go.work', 'go.work.sum',
@@ -53,7 +53,7 @@ PROGRAMS = {
 }
 SEEDS = {'controller-seed.test': './internal/controller/app', 'node-seed.test': './internal/node/agent'}
 CONTROLLER_SEED_SOURCE = 'internal/controller/app/command_templates_production_test.go'
-GUEST_SEED_BLOB = '00f9392bcb3c2ea6ad3dd23be859ba2d9530bcd2'
+GUEST_SEED_BLOB = 'f68fd3177ada6874c191b87551b7157d55eaa99b'
 GUEST_STANDARD_PATHS = {
     '/usr/local/bin/xnode', '/usr/local/bin/xnode-agent',
     '/etc/xui/agent/config.json', '/etc/xui/core/config.json',

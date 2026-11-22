@@ -28,7 +28,7 @@ Earlier HTTPS tasks keep their saved version, command and results for readback.
 ## Local preparation
 
 Use a clean checkout containing the updated preparation entry, with fixed
-source commit `756754bca3ec0a43154066d462b15c1d9ae4400b` available locally.
+source commit `4031186369ac44ab817a70fdb72eecf70fb2e0b7` available locally.
 Place your sealed case file and preparation directory under the same private
 parent in this checkout's `.local` directory. Use the current session's
 `CODEX_THREAD_ID`. For example:
@@ -39,21 +39,21 @@ python3 tools/pm13-command-templates/run.py --prepare-only \
   --run "$PWD/.local/my-preparation/prepared"
 ~~~
 
-A new directory builds from `756754bc`. The build input changes since
-`4234a75f` are the command-template panel and its component test. When the
-current result is unconfirmed, the panel labels any retained Task link as
-belonging to a previously accepted Task. Preparation records Task revision
-`11825bae`, whose Task file is identical in the fixed source.
+A new directory builds from `40311863` for the HTTPS version `2` and journal
+version `1` contract. Preparation records Task revision `b39b6cca`, whose
+Task file is identical in the fixed source. The Controller seed file includes
+new composition tests. The seed function itself is byte-for-byte identical
+to the one in `756754bc`.
 
 Use a new directory for this revision. Retain earlier packages, including
-`4234a75f` / `722156b3`, `315215de` / `88c89282`, `91ae4926` / `d64f05c2`,
-`f9700340` / `4469e693`, `2ce8be59` / `0caf5bd7`, `a460c08e` / `17d39b72`,
-`d82d3001` / `b92a82e1`, `c5dc7d9b` / `b958ea4d` and `2f37142f` / `bed1143e`,
-with their receipts and matching entry versions. Their six binaries retain
-the Git revision from the original build. Reuse in the current local and
-isolated-guest entries requires a package built from `756754bc` under the
-current contract. The historical VM23 entry uses its original Task contract
-and assigned window.
+`756754bc` / `11825bae`, `4234a75f` / `722156b3`, `315215de` / `88c89282`,
+`91ae4926` / `d64f05c2`, `f9700340` / `4469e693`, `2ce8be59` / `0caf5bd7`,
+`a460c08e` / `17d39b72`, `d82d3001` / `b92a82e1`, `c5dc7d9b` / `b958ea4d`
+and `2f37142f` / `bed1143e`, with their receipts and matching entry versions.
+Their six binaries retain the Git revision from the original build. Reuse in
+the current local and isolated-guest entries requires a package built from
+`40311863` under the current contract. The historical VM23 entry uses its
+original Task contract and assigned window.
 
 An existing preparation directory is checked in place against the current
 fixed source, Task revision, author and sealed input. The entry rejects an
