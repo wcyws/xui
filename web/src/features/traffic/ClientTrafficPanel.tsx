@@ -12,7 +12,7 @@ function Bytes({ value }: { value: DraftNumber }) {
   const hundredths = (bytes * 100n + scale / 2n) / scale;
   const fraction = (hundredths % 100n).toString().padStart(2, '0').replace(/0+$/, '');
   const readable = `${hundredths / 100n}${fraction ? `.${fraction}` : ''} ${units[unit]}`;
-  return <span className="mono">{bytes.toString()} bytes · {readable}</span>;
+  return <span className="mono">{bytes.toString()} 字节 · {readable}</span>;
 }
 
 export function ClientTrafficPanel({ clientId }: { clientId: string }) {
@@ -35,9 +35,9 @@ export function ClientTrafficPanel({ clientId }: { clientId: string }) {
   }
   useEffect(() => { void reload(); return () => { request.current++; }; }, [api, clientId]);
 
-  return <section className="panel" aria-label="Client B 账本">
+  return <section className="panel" aria-label="客户端额度 B 账本">
     <div className="draft-actions">
-      <h2>Client B 账本 · {clientId}</h2>
+      <h2>客户端额度 B 账本 · {clientId}</h2>
       <button type="button" disabled={loading} onClick={reload}>刷新账本</button>
     </div>
     <p className="muted">中心持久账本；精确 bytes 为权威，易读值按 1024 换算。</p>
@@ -59,7 +59,7 @@ export function ClientTrafficPanel({ clientId }: { clientId: string }) {
       <h3>全部节点已入账历史贡献</h3>
       <p className="muted">每节点已入账 lifetime 贡献，包含历史解绑节点；不是每节点 B 周期或实时流量。</p>
       {ledger.watermarks.length === 0 ? <EmptyState>尚无节点贡献记录</EmptyState> : <table className="node-table">
-        <thead><tr><th>Node ID</th><th>已入账 lifetime 上传</th><th>已入账 lifetime 下载</th><th>来源</th><th>源记录更新时间</th><th>中心接收时间</th></tr></thead>
+        <thead><tr><th>节点 ID</th><th>已入账 lifetime 上传</th><th>已入账 lifetime 下载</th><th>来源</th><th>源记录更新时间</th><th>中心接收时间</th></tr></thead>
         <tbody>{ledger.watermarks.map((w) => <tr key={w.node_id}>
           <td className="mono">{w.node_id}</td>
           <td><Bytes value={w.uplink_high_watermark} /></td><td><Bytes value={w.downlink_high_watermark} /></td>

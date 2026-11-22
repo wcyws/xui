@@ -27,7 +27,7 @@ try {
   await change('编辑凭据类型','private_key'); await change('替换 SSH 用户名',' 用户 '); await change('替换 SSH secret',' PEM 私钥\n');
   failure = { phase:'fetch',cause:'backend_error',code:'INVALID_ARGUMENT',requestId:'literal-failure',message:'failed' }; await click('保存凭据修改');
   assert.equal(control('替换 SSH secret').props.value,' PEM 私钥\n'); assert.equal(control('替换 SSH 用户名').props.value,' 用户 '); assert.equal(invalidated.length,0);
-  assert.match(JSON.stringify(renderer.toJSON()),/code:.*INVALID_ARGUMENT/); assert.match(JSON.stringify(renderer.toJSON()),/request_id:.*literal-failure/);
+  assert.match(JSON.stringify(renderer.toJSON()),/错误码：.*INVALID_ARGUMENT/); assert.match(JSON.stringify(renderer.toJSON()),/请求 ID：.*literal-failure/);
   failure = { phase:'network',cause:'unreachable',message:'unknown' }; const count=calls.length; await click('保存凭据修改'); assert.equal(calls.length,count+1);
   assert.match(JSON.stringify(renderer.toJSON()),/可能已保存/); assert.equal(control('替换 SSH secret').props.value,' PEM 私钥\n'); assert.deepEqual(invalidated,[first.id]);
   failure = null; await click('保存凭据修改'); assert.equal(control('替换 SSH secret').props.value,''); assert.equal(control('替换 SSH 用户名').props.value,'');

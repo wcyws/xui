@@ -31,71 +31,71 @@ try {
   const button = label => root().findAllByType('button').find(e => e.props['aria-label'] === label || e.children.includes(label));
   const change = async (label, value, group) => { await act(async () => control(label, group).props.onChange({ target: { value } })); };
   const click = async label => { assert.equal(button(label).props.disabled ?? false, false, label); await act(async () => button(label).props.onClick()); };
-  const open = async (index = 0) => { await change('Existing local WireGuard outbound', String(index)); await click('Edit outbound WireGuard fields'); };
-  const set = async (name, value, group) => { await change(`${name} action`, 'set', group); await change(`${name} value`, value, group); };
+  const open = async (index = 0) => { await change('已有本地WireGuard 出站', String(index)); await click('编辑出站 WireGuard 设置'); };
+  const set = async (name, value, group) => { await change(name==='reserved'?'保留字节操作':`${name} 操作`, 'set', group); await change(name==='reserved'?'保留字节值':`${name} 值`, value, group); };
   const update = async patch => { props = { ...props, ...patch }; await act(async () => renderer.update(React.createElement(OutboundWireGuardEditor, props))); };
   const submitted = () => parse(submissions.at(-1));
   const dialogs = () => root().findAll(e => e.props.role === 'dialog');
-  const submit = 'Submit WireGuard to local Draft', cancel = 'Cancel WireGuard edit';
-  assert.equal(control('Existing local WireGuard outbound').props.value, '');
-  assert.equal(control('Existing local WireGuard outbound').findAllByType('option').length, 4);
-  assert.equal(button('Edit outbound WireGuard fields').props.disabled, true);
+  const submit = '提交 WireGuard 到本地草稿', cancel = '取消编辑 WireGuard';
+  assert.equal(control('已有本地WireGuard 出站').props.value, '');
+  assert.equal(control('已有本地WireGuard 出站').findAllByType('option').length, 4);
+  assert.equal(button('编辑出站 WireGuard 设置').props.disabled, true);
   await open(); await click(submit); assert.equal(submissions.at(-1), input);
   await open(); await set('private_key', 'cancelled'); await click(cancel); assert.equal(submissions.length, 1);
-  await open(); await change('addresses action', 'use'); await change('peers action', 'use'); await click(submit); assert.equal(submissions.at(-1), input);
+  await open(); await change('addresses 操作', 'use'); await change('peers 操作', 'use'); await click(submit); assert.equal(submissions.at(-1), input);
 
-  await open(); await change('peers action', 'use');
+  await open(); await change('peers 操作', 'use');
   const originals = root().findAll(e => e.type === 'span' && e.props.className === 'muted xhttp-original').map(e => JSON.stringify(e.children.map(c => typeof c === 'string' ? c : c.children)));
   assert.ok(originals.every(text => !text.includes('original-private') && !text.includes('original-psk')));
-  await set('private_key', ' private raw '); assert.equal(control('private_key value').props.type, 'password');
-  await set('pre_shared_key', ' psk raw ', 'Peer 1'); assert.equal(control('pre_shared_key value', 'Peer 1').props.type, 'password');
-  await set('endpoint', ' endpoint raw ', 'Peer 1'); await set('public_key', '', 'Peer 1');
-  await change('pre_shared_key action', 'unset', 'Peer 2');
-  await change('addresses action', 'use'); await change('addresses row 1', ' duplicate '); await change('addresses row 2', ' duplicate ');
-  await click('Add addresses row'); assert.equal(control('addresses row 3').props.value, '');
+  await set('private_key', ' private raw '); assert.equal(control('private_key 值').props.type, 'password');
+  await set('pre_shared_key', ' psk raw ', '对端 1'); assert.equal(control('pre_shared_key 值', '对端 1').props.type, 'password');
+  await set('endpoint', ' endpoint raw ', '对端 1'); await set('public_key', '', '对端 1');
+  await change('pre_shared_key 操作', 'unset', '对端 2');
+  await change('addresses 操作', 'use'); await change('地址行 1', ' duplicate '); await change('地址行 2', ' duplicate ');
+  await click('添加地址行'); assert.equal(control('地址行 3').props.value, '');
   await set('reserved', ' 0 ,\t255, 17\r\n'); await set('mtu', '-2147483648');
-  await change('private_key action', 'keep'); await change('private_key action', 'set');
-  await change('peers action', 'unset'); await change('peers action', 'use');
-  assert.equal(control('pre_shared_key value', 'Peer 1').props.value, ' psk raw ');
-  await change('addresses action', 'keep'); await change('addresses action', 'use');
-  assert.equal(control('addresses row 2').props.value, ' duplicate ');
-  assert.deepEqual(root().findAllByType('summary').map(e => e.children.join('')), ['Peers', 'Reserved bytes and MTU']);
-  assert.equal(control('mtu value').props.value, '-2147483648');
+  await change('private_key 操作', 'keep'); await change('private_key 操作', 'set');
+  await change('peers 操作', 'unset'); await change('peers 操作', 'use');
+  assert.equal(control('pre_shared_key 值', '对端 1').props.value, ' psk raw ');
+  await change('addresses 操作', 'keep'); await change('addresses 操作', 'use');
+  assert.equal(control('地址行 2').props.value, ' duplicate ');
+  assert.deepEqual(root().findAllByType('summary').map(e => e.children.join('')), ['对端列表', '保留字节与 MTU']);
+  assert.equal(control('mtu 值').props.value, '-2147483648');
   await click(submit);
   const expected = parse(input), value = expected[0].wireguard;
   Object.assign(value, { private_key: ' private raw ', addresses: [' duplicate ', ' duplicate ', ''], reserved: 'AP8R', mtu: parse('-2147483648') });
   Object.assign(value.peers[0], { endpoint: ' endpoint raw ', public_key: '', pre_shared_key: ' psk raw ' }); delete value.peers[1].pre_shared_key;
   assert.deepEqual(submitted(), expected);
   for (const token of ['1.20e+30', '9007199254740993123', '2.370']) assert.ok(submissions.at(-1).includes(token));
-  assert.equal(root().findAll(e => e.props['aria-label'] === 'interface action' || e.props['aria-label'] === 'workers action').length, 0);
+  assert.equal(root().findAll(e => e.props['aria-label'] === 'interface 操作' || e.props['aria-label'] === 'workers 操作').length, 0);
 
   // Removing an earlier entry retains edited values and presence on stable rows.
-  await open(); await change('addresses action', 'use'); await change('addresses row 2', 'second stays'); await click('Add addresses row');
-  await change('addresses row 3', 'third stays'); await click('Remove addresses row 1');
-  assert.equal(control('addresses row 1').props.value, 'second stays'); assert.equal(control('addresses row 2').props.value, 'third stays');
-  await change('peers action', 'use'); await set('endpoint', 'second edited', 'Peer 2'); await change('pre_shared_key action', 'unset', 'Peer 2');
-  await click('Add peer'); await set('public_key', 'third edited', 'Peer 3'); await click('Remove peer 1');
-  assert.equal(control('endpoint value', 'Peer 1').props.value, 'second edited'); assert.equal(control('public_key value', 'Peer 2').props.value, 'third edited');
+  await open(); await change('addresses 操作', 'use'); await change('地址行 2', 'second stays'); await click('添加地址行');
+  await change('地址行 3', 'third stays'); await click('移除地址行 1');
+  assert.equal(control('地址行 1').props.value, 'second stays'); assert.equal(control('地址行 2').props.value, 'third stays');
+  await change('peers 操作', 'use'); await set('endpoint', 'second edited', '对端 2'); await change('pre_shared_key 操作', 'unset', '对端 2');
+  await click('添加对端'); await set('public_key', 'third edited', '对端 3'); await click('移除对端 1');
+  assert.equal(control('endpoint 值', '对端 1').props.value, 'second edited'); assert.equal(control('public_key 值', '对端 2').props.value, 'third edited');
   await click(submit);
   assert.deepEqual(submitted()[0].wireguard.addresses, ['second stays', 'third stays']);
   assert.deepEqual(submitted()[0].wireguard.peers, parse('[{"endpoint":"second edited","public_key":"pub-two","unknown":9007199254740993123},{"public_key":"third edited"}]'));
 
   for (const index of [1, 2]) {
     await open(index); await click(submit); assert.equal(submissions.at(-1), input);
-    await open(index); await change('addresses action', 'use'); await change('peers action', 'use'); await click(submit);
+    await open(index); await change('addresses 操作', 'use'); await change('peers 操作', 'use'); await click(submit);
     assert.deepEqual(submitted()[index].wireguard.addresses, []); assert.deepEqual(submitted()[index].wireguard.peers, []);
-    await open(index); for (const name of ['private_key', 'addresses', 'peers', 'reserved', 'mtu']) await change(`${name} action`, 'unset');
+    await open(index); for (const name of ['private_key', 'addresses', 'peers', 'reserved', 'mtu']) await change(name==='reserved'?'保留字节操作':`${name} 操作`, 'unset');
     await click(submit); assert.deepEqual(submitted()[index].wireguard, {});
   }
-  await open(); await change('addresses action', 'use'); await click('Remove addresses row 1'); await click('Remove addresses row 1');
-  await change('peers action', 'use'); await click('Remove peer 1'); await click('Remove peer 1'); await click(submit);
+  await open(); await change('addresses 操作', 'use'); await click('移除地址行 1'); await click('移除地址行 1');
+  await change('peers 操作', 'use'); await click('移除对端 1'); await click('移除对端 1'); await click(submit);
   assert.deepEqual(submitted()[0].wireguard.addresses, []); assert.deepEqual(submitted()[0].wireguard.peers, []);
   await open(1);
   for (const invalid of [' ', '1,2', '1,,3', '+1,2,3', '-1,2,3', '1.0,2,3', '1e1,2,3', '256,2,3', '1,2,3,4', '\u00a01,2,3']) {
     await set('reserved', invalid); assert.equal(button(submit).props.disabled, true, 'bad byte representation');
   }
-  await change('reserved action', 'keep'); assert.equal(button(submit).props.disabled, false);
-  await change('reserved action', 'set'); assert.equal(control('reserved value').props.value, '\u00a01,2,3');
+  await change('保留字节操作', 'keep'); assert.equal(button(submit).props.disabled, false);
+  await change('保留字节操作', 'set'); assert.equal(control('保留字节值').props.value, '\u00a01,2,3');
   await set('reserved', ''); await click(submit); assert.equal(submitted()[1].wireguard.reserved, '');
   await open(1); await set('reserved', '000,255,1'); await click(submit); assert.equal(submitted()[1].wireguard.reserved, 'AP8B');
   await open(1);
@@ -113,22 +113,22 @@ try {
     if (original === 'invalid!') assert.ok(root().findAll(e => e.props.role === 'alert').length > 0);
     await click(submit); assert.equal(submissions.at(-1), text);
     await open(); await set('reserved', '0,255,1'); await click(submit); assert.equal(submitted()[0].wireguard.reserved, 'AP8B');
-    await open(); await change('reserved action', 'unset'); await click(submit); assert.equal(Object.hasOwn(submitted()[0].wireguard, 'reserved'), false);
+    await open(); await change('保留字节操作', 'unset'); await click(submit); assert.equal(Object.hasOwn(submitted()[0].wireguard, 'reserved'), false);
   }
   await update({ outboundsText: input }); await open(); await set('private_key', 'stale');
-  await change('Existing local WireGuard outbound', '1'); assert.equal(dialogs().length, 0);
+  await change('已有本地WireGuard 出站', '1'); assert.equal(dialogs().length, 0);
   for (const patch of [{ outboundsText: input + ' ' }, { disabled: true }]) {
     await update({ outboundsText: input, disabled: false }); await open(); await update(patch); assert.equal(dialogs().length, 0);
   }
   const beforeBad = submissions.length;
   for (const text of ['{', 'null', '{}', '[null]', '[{"id":5,"tag":"bad","protocol":"wireguard"}]']) {
-    await update({ outboundsText: text, disabled: false }); assert.equal(button('Edit outbound WireGuard fields').props.disabled, true);
+    await update({ outboundsText: text, disabled: false }); assert.equal(button('编辑出站 WireGuard 设置').props.disabled, true);
   }
   for (const [member, malformed] of [['wireguard', null], ['wireguard', []], ['addresses', [null]], ['addresses', {}],
     ['peers', [null]], ['peers', [1]], ['peers', {}], ['reserved', [1,2,3]], ['reserved', 0]]) {
     const rows = parse(input); if (member === 'wireguard') rows[0].wireguard = malformed; else rows[0].wireguard[member] = malformed;
-    await update({ outboundsText: stringify(rows), disabled: false }); await change('Existing local WireGuard outbound', '0');
-    assert.equal(button('Edit outbound WireGuard fields').props.disabled, true); assert.equal(dialogs().length, 0);
+    await update({ outboundsText: stringify(rows), disabled: false }); await change('已有本地WireGuard 出站', '0');
+    assert.equal(button('编辑出站 WireGuard 设置').props.disabled, true); assert.equal(dialogs().length, 0);
   }
   assert.equal(submissions.length, beforeBad);
   for (const original of [{}, { no_kernel_tun: null, domain_strategy: null }, { no_kernel_tun: false, domain_strategy: 'unknown strategy' }]) {
@@ -141,7 +141,7 @@ try {
     assert.equal(submitted()[0].wireguard.domain_strategy, ' ForceIPv4v6 ');
     assert.equal(submitted()[0].wireguard.interface, 'hint');
     assert.ok(submissions.at(-1).includes('9007199254740993123'));
-    await open(); await change('no_kernel_tun action', 'unset'); await change('domain_strategy action', 'unset'); await click(submit);
+    await open(); await change('no_kernel_tun 操作', 'unset'); await change('domain_strategy 操作', 'unset'); await click(submit);
     assert.equal(Object.hasOwn(submitted()[0].wireguard, 'no_kernel_tun'), false);
     assert.equal(Object.hasOwn(submitted()[0].wireguard, 'domain_strategy'), false);
   }

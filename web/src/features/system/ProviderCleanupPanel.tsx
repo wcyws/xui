@@ -47,12 +47,12 @@ export function ProviderCleanupPanel({ node, control }: { node: NodeSummary | un
         <p>具体 remove 软件包与实际 APT 动作（版本、架构）：</p><pre>{JSON.stringify(plan.apt_actions, null, 2)}</pre>
         <p>实际前态、包提供的 unit 与已知传播影响：</p><pre>{JSON.stringify(plan.before, null, 2)}</pre>
         <p>stop 只停止当前服务，不禁止自启；socket、timer 或外部管理可能再次启动。remove 保留配置，标准 unit、维护脚本和 hooks 可能产生服务动作，失败可能部分改变，断连结果可能未知。</p>
-        <p>不执行 disable、mask、purge、autoremove、upgrade 或 reboot；不自动回滚、重试，不以系统操作结果判断 Core、配置或额度就绪。实际 APT 求解改变会在 dpkg 前拒绝，需重新准备和确认。</p>
+        <p>不执行 disable、mask、purge、autoremove、upgrade 或 reboot；不自动回滚、重试，不以系统操作结果判断内核、配置或额度就绪。实际 APT 求解改变会在 dpkg 前拒绝，需重新准备和确认。</p>
         <button type="button" disabled={control.pending} onClick={control.onCancel}>取消</button>
         <button type="button" disabled={control.pending || control.reading} onClick={control.onConfirm}>{control.pending ? '正在提交…' : '确认停止与卸载'}</button>
       </div> : null}
     </section> : null}
-    {control.error ? <section className="panel"><ErrorBlock error={control.error} title="未确认清理结果" /><p>先查看原 Tasks；页面不会自动重发。</p></section> : null}
+    {control.error ? <section className="panel"><ErrorBlock error={control.error} title="未确认清理结果" /><p>先查看原任务记录；页面不会自动重发。</p></section> : null}
     {control.task ? <section className="panel"><p>清理任务已接受：{control.task.node_id} · {control.task.kind}</p><a href={`/tasks?task_id=${encodeURIComponent(control.task.id)}`}>查看原清理任务 {control.task.id}</a><p>202 只表示接受。停止后与卸载后的实际状态、退出及部分或未知结果保存在原任务和日志。</p></section> : null}
   </>;
 }

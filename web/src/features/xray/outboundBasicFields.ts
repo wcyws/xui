@@ -5,7 +5,7 @@ import { applyFields, type FieldDefinition, type FieldEdits } from './xhttpField
 export const basicProtocols = ['freedom', 'blackhole', 'vless', 'hysteria2', 'socks', 'http', 'wireguard'];
 export const outboundBasicFields: FieldDefinition[] = [
   { name: 'tag', kind: 'string' },
-  { name: 'send_through', kind: 'string', hint: 'Optional source address string. Save and Compile do not prove host binding or network effects.' },
+  { name: 'send_through', kind: 'string', hint: '可选来源地址。保存和编译后，主机绑定和网络效果仍需核实。' },
 ];
 export const outboundTransportArms = { raw: 'Raw', xhttp: 'XHTTP', ws: 'WS', grpc: 'GRPC' } as const;
 export type OutboundCombination = { transport: keyof typeof outboundTransportArms; security: 'none' | 'tls' | 'reality' };
@@ -45,7 +45,7 @@ function applyCombination(outbound: ProxyOutbound, selected: OutboundCombination
 }
 export function readBasicOutbound(outbound: ProxyOutbound) {
   if (outbound.send_through != null && typeof outbound.send_through !== 'string') {
-    throw new Error('Selected send_through must be a string, absent or null.');
+    throw new Error('所选 send_through 必须是字符串、缺失或 null。');
   }
   return outbound;
 }

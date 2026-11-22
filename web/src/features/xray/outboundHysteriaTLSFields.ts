@@ -4,15 +4,15 @@ import { tlsFields } from './tlsFields';
 import { applyFields, originalValue, type FieldDefinition, type FieldEdits } from './xhttpFields';
 
 const hints: Record<string, string> = {
-  Fingerprint: 'Empty string means None. No fingerprint is selected automatically; Core interprets this value.',
-  PinnedPeerCertSHA256: 'Hex SHA256 certificate pin; the pinned Core also accepts comma-separated pins. Saved as one string and interpreted by Core.',
-  VerifyPeerCertByName: 'Certificate verification name, interpreted by Core. No name is filled automatically.',
-  ECHConfigList: 'Client ECH configuration, interpreted by Core.',
+  Fingerprint: '空字符串表示不指定指纹。界面不会自动选择，由内核解释。',
+  PinnedPeerCertSHA256: '十六进制 SHA256 证书指纹。固定版本内核也接受用逗号分隔的多个指纹，按单个字符串保存。',
+  VerifyPeerCertByName: '证书校验名称，由内核解释，不会自动填入。',
+  ECHConfigList: '客户端 ECH 配置，由内核解释。',
 };
 const groups = [
-  { title: 'Client TLS', names: ['ServerName', 'ALPN', 'Fingerprint'] },
-  { title: 'Certificate verification', names: ['PinnedPeerCertSHA256', 'VerifyPeerCertByName', 'DisableSystemRoot', 'AllowInsecure'] },
-  { title: 'Advanced TLS', names: ['MinVersion', 'MaxVersion', 'CipherSuites', 'EnableSessionResumption', 'CurvePreferences', 'ECHConfigList'] },
+  { title: '客户端 TLS', names: ['ServerName', 'ALPN', 'Fingerprint'] },
+  { title: '证书验证', names: ['PinnedPeerCertSHA256', 'VerifyPeerCertByName', 'DisableSystemRoot', 'AllowInsecure'] },
+  { title: 'TLS 高级设置', names: ['MinVersion', 'MaxVersion', 'CipherSuites', 'EnableSessionResumption', 'CurvePreferences', 'ECHConfigList'] },
 ];
 export const outboundHysteriaTLSGroups = groups.map(({ title, names }) => ({ title,
   fields: names.map((name): FieldDefinition => {
@@ -26,13 +26,13 @@ const isObject = (value: unknown): value is Row => value !== null && typeof valu
 
 export function readOutboundHysteriaTLSObjects(outbound: HysteriaOutbound) {
   if (!outbound || outbound.protocol !== 'hysteria2' || !isObject(outbound.hysteria2)) {
-    throw new Error('Select an existing Hysteria2 outbound with a hysteria2 object.');
+    throw new Error('请选择含 hysteria2 对象的已有 Hysteria2 出站。');
   }
   const endpoint = outbound.hysteria2;
   if (!isObject(endpoint.security) || endpoint.security.Kind !== 'tls') {
-    throw new Error('Selected Hysteria2 security must be a TLS object with Kind tls.');
+    throw new Error('所选 Hysteria2 安全设置的 Kind 必须为 tls，并包含 TLS 对象。');
   }
-  if (!isObject(endpoint.security.TLS)) throw new Error('Selected hysteria2.security.TLS must be an object.');
+  if (!isObject(endpoint.security.TLS)) throw new Error('所选 hysteria2.security.TLS 必须是对象。');
   return { endpoint, security: endpoint.security, tls: endpoint.security.TLS };
 }
 

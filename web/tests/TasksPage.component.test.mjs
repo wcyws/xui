@@ -43,13 +43,13 @@ try {
     }),
   );
   for (const heading of [
-    'Kind',
-    'Node',
-    'Status',
-    'Phase',
-    'Progress',
-    'Updated at',
-    'Created at',
+    '类型',
+    '节点',
+    '状态',
+    '阶段',
+    '进度',
+    '更新时间',
+    '创建时间',
     'ID',
   ]) {
     assert.match(readyMarkup, new RegExp(`<th>${heading}</th>`));
@@ -57,8 +57,8 @@ try {
   assert.ok(readyMarkup.indexOf('<th>Kind</th>') < readyMarkup.indexOf('<th>ID</th>'));
   assert.match(readyMarkup, /<td>node_provision<\/td>/);
   assert.match(readyMarkup, /<td>—<\/td>/);
-  assert.match(readyMarkup, /<td>running<\/td>/);
-  assert.match(readyMarkup, /<td>apply<\/td>/);
+  assert.match(readyMarkup, /<td>执行中<\/td>/);
+  assert.match(readyMarkup, /<td>应用中<\/td>/);
   assert.match(readyMarkup, />37</);
   assert.match(readyMarkup, /task-opaque-1/);
   assert.doesNotMatch(readyMarkup, /opaque-target|<dt>|Payload/);
@@ -69,7 +69,7 @@ try {
       tasks: { loading: true, error: null, data: null },
     }),
   );
-  assert.match(loadingMarkup, /Loading tasks…/);
+  assert.match(loadingMarkup, /正在读取任务…/);
 
   const failureMarkup = renderToStaticMarkup(
     React.createElement(TasksPageView, {
@@ -87,9 +87,9 @@ try {
       },
     }),
   );
-  assert.match(failureMarkup, /Failed to load tasks/);
+  assert.match(failureMarkup, /任务列表读取失败/);
   assert.match(failureMarkup, /task read failed/);
-  assert.match(failureMarkup, /Refresh/);
+  assert.match(failureMarkup, /刷新/);
 
   const detailMarkup = renderToStaticMarkup(
     React.createElement(TasksPageView, {
@@ -98,20 +98,10 @@ try {
       selectedTask: task,
     }),
   );
-  for (const field of [
-    'id',
-    'kind',
-    'node_id',
-    'status',
-    'phase',
-    'progress',
-    'payload',
-    'created_at',
-    'updated_at',
-  ]) {
+  for (const field of ['任务 ID', '类型', '节点 ID', '状态', '阶段', '进度', '任务数据', '创建时间', '更新时间']) {
     assert.match(detailMarkup, new RegExp(`<dt>${field}</dt>`));
   }
-  assert.match(detailMarkup, /<dt>node_id<\/dt><dd>—<\/dd>/);
+  assert.match(detailMarkup, /<dt>节点 ID<\/dt><dd>—<\/dd>/);
   assert.match(detailMarkup, /opaque-target/);
   assert.match(detailMarkup, /nested/);
   assert.doesNotMatch(detailMarkup, /<dt>target<\/dt>|<dt>global<\/dt>|%|<dt>phases<\/dt>|<dt>logs<\/dt>/);
@@ -168,7 +158,7 @@ try {
   shouldRecover = true;
   const refreshButton = renderer.root
     .findAllByType('button')
-    .find((button) => button.children.includes('Refresh'));
+    .find((button) => button.children.includes('刷新'));
   assert.ok(refreshButton);
   await act(async () => {
     refreshButton.props.onClick();

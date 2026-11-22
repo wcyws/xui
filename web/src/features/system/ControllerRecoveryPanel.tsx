@@ -118,17 +118,17 @@ export function ControllerRecoveryPanel({ pending = false, beginRequest }: { pen
   const busy = state.operation !== null;
   const requestBusy = busy || pending;
   return <section className="panel controller-recovery" aria-labelledby="controller-recovery-title">
-    <h2 id="controller-recovery-title">Controller 备份与恢复</h2>
-    <p>下载整个 Controller SQLite 状态和安全配置说明。包包含敏感数据，请妥善保管。</p>
+    <h2 id="controller-recovery-title">中心备份与恢复</h2>
+    <p>下载整个中心 SQLite 状态和安全配置说明。包包含敏感数据，请妥善保管。</p>
     <p>原加密 key 必须由目标部署单独提供；监听、数据库路径与 TLS PEM 使用目标实例配置。包不包含 key 或 PEM 内容。</p>
-    <button type="button" disabled={requestBusy} onClick={download}>{state.operation === 'export' ? '正在下载…' : '下载 Controller 备份包'}</button>
-    <label htmlFor="controller-recovery-file">选择原 Controller 备份包</label>
+    <button type="button" disabled={requestBusy} onClick={download}>{state.operation === 'export' ? '正在下载…' : '下载中心备份包'}</button>
+    <label htmlFor="controller-recovery-file">选择原中心备份包</label>
     <input ref={fileInput} id="controller-recovery-file" type="file" accept=".tar.gz,application/gzip" disabled={state.operation === 'restore' || state.operation === 'read'} onChange={event => {
       cancel();
       const file = event.target.files?.[0] ?? null;
       setState(s => ({ ...s, source: client, file, task: null }));
     }} />
-    {state.file ? <p>已选择：{state.file.name} · {state.file.size} bytes</p> : null}
+    {state.file ? <p>已选择：{state.file.name} · {state.file.size} 字节</p> : null}
     <button type="button" disabled={requestBusy || !state.file} onClick={preview}>{state.operation === 'preview' ? '正在预检…' : '预检备份包'}</button>
     {state.operation === 'preview' ? <button type="button" onClick={cancel}>取消预检</button> : null}
     {state.preview ? <div className="controller-recovery-preview">
@@ -139,22 +139,22 @@ export function ControllerRecoveryPanel({ pending = false, beginRequest }: { pen
       <details><summary>来源与目标部署配置、外部依赖</summary>
         <pre>{JSON.stringify({ source: state.preview.source_config, target: state.preview.target_config, external_dependencies: state.preview.manifest.external_dependencies }, null, 2)}</pre>
       </details>
-      <p>预检不会改库或创建 Task。导入时会重新校验原文件。</p>
+      <p>预检不会改库或创建任务。导入时会重新校验原文件。</p>
       <button type="button" disabled={busy} onClick={() => setState(s => ({ ...s, confirming: true }))}>核对恢复影响</button>
       <button type="button" disabled={busy} onClick={cancel}>取消恢复</button>
     </div> : null}
-    {state.confirming && state.preview ? <div role="dialog" aria-label="确认恢复 Controller">
+    {state.confirming && state.preview ? <div role="dialog" aria-label="确认恢复中心">
       <p>确认将当前中心恢复到 {state.preview.manifest.created_at} 的整个备份状态。</p>
-      <p>备份中的 Client 身份、绑定、enabled、额度和周期计划成为权威。备份后的中心编辑与手动 B 清零将丢失，先前的禁用或额度阻断可能重新允许新连接。</p>
-      <p>Node 当前配置、累计计数、counter-source、本机 A/到期和 ACME 状态保留。恢复后先整轮补账，再检查周期并重新下发 Client 策略；不会隐式 Push 或重置 Node。</p>
-      <p>服务会收完旧 HTTP/SSE、Task、轮询和 SSH 后换库。离线或同步失败可能产生 partial/unknown；202 只表示已接受，以同一原 Task 回读为准。关闭页面不会取消已接受的恢复。</p>
+      <p>备份中的客户端身份、绑定、enabled、额度和周期计划成为权威。备份后的中心编辑与手动 B 清零将丢失，先前的禁用或额度阻断可能重新允许新连接。</p>
+      <p>节点当前配置、累计计数、counter-来源、本机 A/到期和 ACME 状态保留。恢复后先整轮补账，再检查周期并重新下发客户端策略；不会隐式下发或重置节点。</p>
+      <p>服务会收完旧 HTTP/SSE、任务、轮询和 SSH 后换库。离线或同步失败可能产生 partial/unknown；202 只表示已接受，以同一原任务回读为准。关闭页面不会取消已接受的恢复。</p>
       <button type="button" disabled={busy} onClick={cancel}>取消</button>
-      <button type="button" disabled={requestBusy} onClick={confirm}>确认恢复 Controller</button>
+      <button type="button" disabled={requestBusy} onClick={confirm}>确认恢复中心</button>
     </div> : null}
     {state.operation === 'restore' ? <p>正在提交恢复，请勿重复提交…</p> : null}
-    {state.error ? <><ErrorBlock error={state.error} title="Controller 备份恢复响应未确认" /><p>页面不会自动重发导入。若响应中断，先在 Tasks 检查是否已接受及实际结果。</p></> : null}
+    {state.error ? <><ErrorBlock error={state.error} title="中心备份恢复响应未确认" /><p>页面不会自动重发导入。若响应中断，先在 Tasks 检查是否已接受及实际结果。</p></> : null}
     {state.task ? <div className="controller-recovery-task">
-      <p>原恢复 Task：{state.task.id} · {state.task.status} · {state.task.phase}</p>
+      <p>原恢复任务：{state.task.id} · {state.task.status} · {state.task.phase}</p>
       <a href={`/tasks?task_id=${encodeURIComponent(state.task.id)}`}>查看原恢复任务 {state.task.id}</a>
       <button type="button" disabled={requestBusy} onClick={readTask}>回读原恢复任务</button>
       <pre>{JSON.stringify(state.task, null, 2)}</pre>

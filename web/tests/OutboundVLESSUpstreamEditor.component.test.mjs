@@ -16,48 +16,48 @@ try {
  const button=label=>renderer.root.findAllByType('button').find(e=>e.children.includes(label));
  const change=async(label,value)=>act(async()=>control(label).props.onChange({target:{value}}));
  const click=async label=>{assert.equal(button(label).props.disabled??false,false);await act(async()=>button(label).props.onClick());};
- const open=async(index=0)=>{await change('Existing local VLESS upstream outbound',String(index));await click('Edit outbound VLESS upstream fields');};
- const set=async(name,value)=>{await change(`${name} action`,'set');await change(`${name} value`,value);};
+ const open=async(index=0)=>{await change('已有本地VLESS 上游 出站',String(index));await click('编辑出站 VLESS 上游 设置');};
+ const set=async(name,value)=>{await change(`${name} 操作`,'set');await change(`${name} 值`,value);};
  const update=async patch=>{props={...props,...patch};await act(async()=>renderer.update(React.createElement(Editor,props)));};
  const markup=()=>JSON.stringify(renderer.toJSON());
  const fields=['address','port','id','encryption','flow','level'];
- await open(); assert.equal(renderer.root.findAllByType('select').filter(e=>e.props['aria-label']?.endsWith(' action')).length,6);
- assert.doesNotMatch(markup(),/upstream-secret|internal-secret|service_uuid|Generate/);assert.match(markup(),/stored value \(hidden\)/);
- await change('id action','set');assert.equal(control('id value').props.type,'password');assert.equal(control('id value').props.value,'upstream-secret');
- await click('Submit VLESS upstream to local Draft');assert.equal(submissions.at(-1),input);
- await open();await set('address','cancel');await click('Cancel VLESS upstream edit');assert.equal(submissions.length,1);
+ await open(); assert.equal(renderer.root.findAllByType('select').filter(e=>e.props['aria-label']?.endsWith('操作')).length,6);
+ assert.doesNotMatch(markup(),/upstream-secret|internal-secret|service_uuid|Generate/);assert.match(markup(),/已保存的值（已隐藏）/);
+ await change('id 操作','set');assert.equal(control('id 值').props.type,'password');assert.equal(control('id 值').props.value,'upstream-secret');
+ await click('提交 VLESS 上游 到本地草稿');assert.equal(submissions.at(-1),input);
+ await open();await set('address','cancel');await click('取消编辑 VLESS 上游');assert.equal(submissions.length,1);
  const authored={address:' raw host ',port:'65535',id:' raw id ',encryption:'',flow:' unknown flow ',level:'4294967295'};
  for(const kind of ['raw','xhttp','ws','grpc']) {
   const rows=parse(input), arm={raw:'Raw',xhttp:'XHTTP',ws:'WS',grpc:'GRPC'}[kind];rows[0].vless.transport.Kind=kind;rows[0].vless.transport[arm]={keep:parse('9.010e+30'),array:[null,false,0,'']};
   await update({outboundsText:stringify(rows)});await open();for(const [k,v] of Object.entries(authored))await set(k,v);
-  await change('id action','keep');await change('id action','set');assert.equal(control('id value').props.value,authored.id);
-  await click('Submit VLESS upstream to local Draft');for(const [k,v] of Object.entries(authored))rows[0].vless[k]=['port','level'].includes(k)?parse(v):v;
+  await change('id 操作','keep');await change('id 操作','set');assert.equal(control('id 值').props.value,authored.id);
+  await click('提交 VLESS 上游 到本地草稿');for(const [k,v] of Object.entries(authored))rows[0].vless[k]=['port','level'].includes(k)?parse(v):v;
   assert.deepEqual(parse(submissions.at(-1)),parse(stringify(rows)));for(const token of ['9007199254740993123','9.010e+30','1.20e+30'])assert.ok(submissions.at(-1).includes(token));
  }
  for(const source of [undefined,null,''])for(const id of [undefined,null,'']) {
   const rows=parse(input);if(source===undefined)delete rows[0].vless.service_uuid;else rows[0].vless.service_uuid=source;
   if(id===undefined)delete rows[0].vless.id;else rows[0].vless.id=id;
-  await update({outboundsText:stringify(rows)});await open();await set('id','explicit-recovery');await set('level','0');await click('Submit VLESS upstream to local Draft');
+  await update({outboundsText:stringify(rows)});await open();await set('id','explicit-recovery');await set('level','0');await click('提交 VLESS 上游 到本地草稿');
   rows[0].vless.id='explicit-recovery';rows[0].vless.level=parse('0');assert.deepEqual(parse(submissions.at(-1)),parse(stringify(rows)));
  }
- await update({outboundsText:input});await open();for(const k of fields)await change(`${k} action`,'unset');await click('Submit VLESS upstream to local Draft');const unset=parse(input);for(const k of fields)delete unset[0].vless[k];assert.deepEqual(parse(submissions.at(-1)),unset);
+ await update({outboundsText:input});await open();for(const k of fields)await change(`${k} 操作`,'unset');await click('提交 VLESS 上游 到本地草稿');const unset=parse(input);for(const k of fields)delete unset[0].vless[k];assert.deepEqual(parse(submissions.at(-1)),unset);
  await open();for(const [field,values] of Object.entries({port:['0','65536','-1','1.0','1e2','01',' 1','1\n'],level:['4294967296','-1','+1','1.0','1e2','01',' 1']})){
-  for(const value of values){await set(field,value);assert.equal(button('Submit VLESS upstream to local Draft').props.disabled,true);}
-  await set(field,field==='port'?'1':'0');assert.equal(button('Submit VLESS upstream to local Draft').props.disabled,false);
- }await click('Cancel VLESS upstream edit');
- for(const value of [undefined,null,false,0,'']){const rows=parse(input);if(value===undefined)delete rows[0].vless.flow;else rows[0].vless.flow=value;await update({outboundsText:stringify(rows)});await open();await set('address','changed');await click('Submit VLESS upstream to local Draft');rows[0].vless.address='changed';assert.deepEqual(parse(submissions.at(-1)),parse(stringify(rows)));}
+  for(const value of values){await set(field,value);assert.equal(button('提交 VLESS 上游 到本地草稿').props.disabled,true);}
+  await set(field,field==='port'?'1':'0');assert.equal(button('提交 VLESS 上游 到本地草稿').props.disabled,false);
+ }await click('取消编辑 VLESS 上游');
+ for(const value of [undefined,null,false,0,'']){const rows=parse(input);if(value===undefined)delete rows[0].vless.flow;else rows[0].vless.flow=value;await update({outboundsText:stringify(rows)});await open();await set('address','changed');await click('提交 VLESS 上游 到本地草稿');rows[0].vless.address='changed';assert.deepEqual(parse(submissions.at(-1)),parse(stringify(rows)));}
  const before=submissions.length;
- for(const source of ['internal-secret',3,false,[],{}])for(const id of [undefined,'ordinary']){const rows=parse(input);rows[0].vless.service_uuid=source;rows[0].vless.id=id;await update({outboundsText:stringify(rows)});await change('Existing local VLESS upstream outbound','0');assert.equal(button('Edit outbound VLESS upstream fields').props.disabled,true);assert.doesNotMatch(markup(),/internal-secret/);}
+ for(const source of ['internal-secret',3,false,[],{}])for(const id of [undefined,'ordinary']){const rows=parse(input);rows[0].vless.service_uuid=source;rows[0].vless.id=id;await update({outboundsText:stringify(rows)});await change('已有本地VLESS 上游 出站','0');assert.equal(button('编辑出站 VLESS 上游 设置').props.disabled,true);assert.doesNotMatch(markup(),/internal-secret/);}
  for(const path of ['vless','transport','GRPC','security','TLS'])for(const value of [undefined,null,[],3,'wrong']){
   const rows=parse(input);const parent=path==='vless'?rows[0]:['transport','security'].includes(path)?rows[0].vless:path==='GRPC'?rows[0].vless.transport:rows[0].vless.security;parent[path]=value;
-  await update({outboundsText:stringify(rows)});await change('Existing local VLESS upstream outbound','0');assert.equal(button('Edit outbound VLESS upstream fields').props.disabled,true);
+  await update({outboundsText:stringify(rows)});await change('已有本地VLESS 上游 出站','0');assert.equal(button('编辑出站 VLESS 上游 设置').props.disabled,true);
  }
  for(const group of ['transport','security'])for(const kind of [undefined,null,[],['none'],false,3,'unsupported']){
-  const rows=parse(input);rows[0].vless[group].Kind=kind;await update({outboundsText:stringify(rows)});await change('Existing local VLESS upstream outbound','0');assert.equal(button('Edit outbound VLESS upstream fields').props.disabled,true);
+  const rows=parse(input);rows[0].vless[group].Kind=kind;await update({outboundsText:stringify(rows)});await change('已有本地VLESS 上游 出站','0');assert.equal(button('编辑出站 VLESS 上游 设置').props.disabled,true);
  }
- for(const text of ['{','null','{}','[null]']){await update({outboundsText:text});assert.match(markup(),/Cannot edit VLESS upstream fields/);}assert.equal(submissions.length,before);
- for(const kind of ['none','reality']){const rows=parse(input);rows[0].vless.security={Kind:kind,...(kind==='reality'?{Reality:{}}:{})};await update({outboundsText:stringify(rows)});await open();await click('Submit VLESS upstream to local Draft');assert.equal(submissions.at(-1),stringify(rows));}
+ for(const text of ['{','null','{}','[null]']){await update({outboundsText:text});assert.match(markup(),/无法编辑VLESS 上游设置/);}assert.equal(submissions.length,before);
+ for(const kind of ['none','reality']){const rows=parse(input);rows[0].vless.security={Kind:kind,...(kind==='reality'?{Reality:{}}:{})};await update({outboundsText:stringify(rows)});await open();await click('提交 VLESS 上游 到本地草稿');assert.equal(submissions.at(-1),stringify(rows));}
  for(const patch of [{outboundsText:input+' '},{disabled:true}]){await update({outboundsText:input,disabled:false});await open();await update(patch);assert.equal(renderer.root.findAll(e=>e.props.role==='dialog').length,0);}
- await update({outboundsText:input,disabled:false});await open();await change('Existing local VLESS upstream outbound','1');assert.equal(renderer.root.findAll(e=>e.props.role==='dialog').length,0);
+ await update({outboundsText:input,disabled:false});await open();await change('已有本地VLESS 上游 出站','1');assert.equal(renderer.root.findAll(e=>e.props.role==='dialog').length,0);
  console.log('VLESS ordinary upstream six-field component: PASS (four carriers, exact lossless/presence, sensitive controls, numeric boundaries, missing id recovery, source/shape gates, cancel/no-op/lifetime)');
 } finally {if(renderer)await act(async()=>renderer.unmount());delete globalThis.IS_REACT_ACT_ENVIRONMENT;await vite.close();}

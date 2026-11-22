@@ -27,73 +27,73 @@ try {
   const button=label=>renderer.root.findAllByType('button').find(e=>e.children.join('')===label);
   const change=async(label,value)=>{await act(async()=>control(label).props.onChange({target:{value}}));};
   const click=async label=>{assert.equal(button(label).props.disabled??false,false);await act(async()=>button(label).props.onClick());};
-  const open=async(index=0)=>{await change('Existing local VLESS TLS outbound',String(index));await click('Edit outbound VLESS TLS fields');};
+  const open=async(index=0)=>{await change('已有本地VLESS TLS 出站',String(index));await click('编辑出站 VLESS TLS 设置');};
   const update=async patch=>{props={...props,...patch};await act(async()=>renderer.update(React.createElement(OutboundVLESSTLSEditor,props)));};
   const dialogs=()=>renderer.root.findAll(e=>e.props.role==='dialog');
   const set=async(name,value)=>{
-    await change(`${name} action`,'set');
+    await change(`${name} 操作`,'set');
     if(Array.isArray(value)){
-      while(renderer.root.findAll(e=>e.type==='input'&&e.props['aria-label']?.startsWith(`${name} row `)).length) await act(async()=>renderer.root.find(e=>e.type==='button'&&e.props['aria-label']===`Remove ${name} row 1`).props.onClick());
-      for(const [i,row] of value.entries()){await click(`Add ${name} row`);await change(`${name} row ${i+1}`,row);}
-    }else await change(`${name} value`,String(value));
+      while(renderer.root.findAll(e=>e.type==='input'&&e.props['aria-label']?.startsWith(`${name} 行 `)).length) await act(async()=>renderer.root.find(e=>e.type==='button'&&e.props['aria-label']===`移除 ${name} 行 1`).props.onClick());
+      for(const [i,row] of value.entries()){await click(`添加 ${name} 行`);await change(`${name} 行 ${i+1}`,row);}
+    }else await change(`${name} 值`,String(value));
   };
-  assert.equal(control('Existing local VLESS TLS outbound').props.value,'');
+  assert.equal(control('已有本地VLESS TLS 出站').props.value,'');
   await open();
-  assert.deepEqual(renderer.root.findAllByType('select').filter(e=>e.props['aria-label']?.endsWith(' action')).map(e=>e.props['aria-label']),names.map(n=>`${n} action`));
-  assert.match(JSON.stringify(renderer.toJSON()),/1.20e\+30|read-only|None|Hex SHA256/);
+  assert.deepEqual(renderer.root.findAllByType('select').filter(e=>e.props['aria-label']?.endsWith('操作')).map(e=>e.props['aria-label']),names.map(n=>`${n} 操作`));
+  assert.match(JSON.stringify(renderer.toJSON()),/1.20e\+30|只读|None|十六进制 SHA256/);
   assert.doesNotMatch(JSON.stringify(renderer.toJSON()),/untouched-secret|Certificates action|RejectUnknownSNI action|ECHServerKeys action/);
-  await click('Submit VLESS TLS to local Draft');assert.equal(submissions.at(-1),input);
-  await open();await set('ServerName','cancelled');await click('Cancel VLESS TLS edit');assert.equal(submissions.length,1);
-  await open(1);for(const n of names)await change(`${n} action`,'unset');await click('Submit VLESS TLS to local Draft');assert.equal(submissions.at(-1),input);
+  await click('提交 VLESS TLS 到本地草稿');assert.equal(submissions.at(-1),input);
+  await open();await set('ServerName','cancelled');await click('取消编辑 VLESS TLS');assert.equal(submissions.length,1);
+  await open(1);for(const n of names)await change(`${n} 操作`,'unset');await click('提交 VLESS TLS 到本地草稿');assert.equal(submissions.at(-1),input);
   await open();
   for(const [name,value] of Object.entries(values))await set(name,value);
-  await change('ServerName action','keep');await change('ServerName action','set');assert.equal(control('ServerName value').props.value,values.ServerName);
-  for(const name of ['ALPN','CurvePreferences']) {await change(`${name} action`,'keep');await change(`${name} action`,'set');assert.deepEqual(values[name].map((_,i)=>control(`${name} row ${i+1}`).props.value),values[name]);}
-  await click('Submit VLESS TLS to local Draft');
+  await change('ServerName 操作','keep');await change('ServerName 操作','set');assert.equal(control('ServerName 值').props.value,values.ServerName);
+  for(const name of ['ALPN','CurvePreferences']) {await change(`${name} 操作`,'keep');await change(`${name} 操作`,'set');assert.deepEqual(values[name].map((_,i)=>control(`${name} 行 ${i+1}`).props.value),values[name]);}
+  await click('提交 VLESS TLS 到本地草稿');
   const expected=parse(input);Object.assign(expected[0].vless.security.TLS,values);
   assert.deepEqual(parse(submissions.at(-1)),expected);
   for(const token of ['9007199254740993123','2.370','1.20e+30'])assert.ok(submissions.at(-1).includes(token));
   assert.deepEqual(Object.keys(parse(submissions.at(-1))[0].vless.security.TLS),Object.keys(expected[0].vless.security.TLS));
-  await open();for(const n of names)await change(`${n} action`,'unset');await click('Submit VLESS TLS to local Draft');
+  await open();for(const n of names)await change(`${n} 操作`,'unset');await click('提交 VLESS TLS 到本地草稿');
   const unset=parse(input);for(const n of names)delete unset[0].vless.security.TLS[n];assert.deepEqual(parse(submissions.at(-1)),unset);
-  await open();await set('ALPN',[]);await set('CurvePreferences',[]);await set('AllowInsecure',false);await click('Submit VLESS TLS to local Draft');
+  await open();await set('ALPN',[]);await set('CurvePreferences',[]);await set('AllowInsecure',false);await click('提交 VLESS TLS 到本地草稿');
   const empty=parse(input);Object.assign(empty[0].vless.security.TLS,{ALPN:[],CurvePreferences:[],AllowInsecure:false});assert.deepEqual(parse(submissions.at(-1)),empty);
   for(const value of [undefined,null,'',false,0,[],{}]){
     const rows=parse(input);rows[0].vless.security.TLS.ServerName=value;const text=stringify(rows);
-    await update({outboundsText:text});await open();await set('ECHConfigList','changed');await click('Submit VLESS TLS to local Draft');
+    await update({outboundsText:text});await open();await set('ECHConfigList','changed');await click('提交 VLESS TLS 到本地草稿');
     rows[0].vless.security.TLS.ECHConfigList='changed';assert.deepEqual(parse(submissions.at(-1)),parse(stringify(rows)));
   }
-  await update({outboundsText:input});await open();await change('Existing local VLESS TLS outbound','1');assert.equal(dialogs().length,0);
+  await update({outboundsText:input});await open();await change('已有本地VLESS TLS 出站','1');assert.equal(dialogs().length,0);
   for(const patch of [{outboundsText:input+' '},{disabled:true}]){await update({outboundsText:input,disabled:false});await open();await update(patch);assert.equal(dialogs().length,0);}
   const beforeBad=submissions.length;
-  for(const text of ['{','null','{}','[null]']){await update({outboundsText:text,disabled:false});assert.match(JSON.stringify(renderer.toJSON()),/Cannot edit VLESS TLS fields/);}
+  for(const text of ['{','null','{}','[null]']){await update({outboundsText:text,disabled:false});assert.match(JSON.stringify(renderer.toJSON()),/无法编辑VLESS TLS设置/);}
   for(const target of ['vless','transport','security','TLS','Kind'])for(const malformed of [null,[],3,'bad',undefined]){
     const rows=parse(input);
     if(target==='vless')rows[0].vless=malformed;
     else if(target==='transport')rows[0].vless.transport=malformed;
     else if(target==='security')rows[0].vless.security=malformed;
     else rows[0].vless.security[target]=malformed;
-    await update({outboundsText:stringify(rows),disabled:false});await change('Existing local VLESS TLS outbound','0');
-    assert.equal(button('Edit outbound VLESS TLS fields').props.disabled,true);
+    await update({outboundsText:stringify(rows),disabled:false});await change('已有本地VLESS TLS 出站','0');
+    assert.equal(button('编辑出站 VLESS TLS 设置').props.disabled,true);
   }
   assert.equal(submissions.length,beforeBad);
   for(const [kind,arm] of Object.entries({raw:'Raw',xhttp:'XHTTP',ws:'WS',grpc:'GRPC'})) {
     const rows=parse(input);rows[0].vless.transport={Kind:kind,[arm]:{},other:{keep:parse('2.370')}};
     for(const source of [undefined,null,'']) for(const id of [undefined,null,'','ordinary']) {
       rows[0].vless.service_uuid=source;rows[0].vless.id=id;
-      const text=stringify(rows);await update({outboundsText:text});await open();await set('ServerName','edited');await click('Submit VLESS TLS to local Draft');
+      const text=stringify(rows);await update({outboundsText:text});await open();await set('ServerName','edited');await click('提交 VLESS TLS 到本地草稿');
       const expected=parse(text);expected[0].vless.security.TLS.ServerName='edited';assert.deepEqual(parse(submissions.at(-1)),expected);
     }
   }
   for(const source of ['internal',false,0,[],{}]) {
     const rows=parse(input);rows[0].vless.service_uuid=source;rows[0].vless.id='conflict';
-    await update({outboundsText:stringify(rows)});await change('Existing local VLESS TLS outbound','0');assert.equal(button('Edit outbound VLESS TLS fields').props.disabled,true);
+    await update({outboundsText:stringify(rows)});await change('已有本地VLESS TLS 出站','0');assert.equal(button('编辑出站 VLESS TLS 设置').props.disabled,true);
   }
   for(const security of [{Kind:'none'},{Kind:'reality',Reality:{}},{Kind:[],TLS:{}}]) {
-    const rows=parse(input);rows[0].vless.security=security;await update({outboundsText:stringify(rows)});await change('Existing local VLESS TLS outbound','0');assert.equal(button('Edit outbound VLESS TLS fields').props.disabled,true);
+    const rows=parse(input);rows[0].vless.security=security;await update({outboundsText:stringify(rows)});await change('已有本地VLESS TLS 出站','0');assert.equal(button('编辑出站 VLESS TLS 设置').props.disabled,true);
   }
   for(const transport of [{Kind:'raw',Raw:[]},{Kind:'grpc',GRPC:null},{Kind:'ws'},{Kind:[],Raw:{}}]) {
-    const rows=parse(input);rows[0].vless.transport=transport;await update({outboundsText:stringify(rows)});await change('Existing local VLESS TLS outbound','0');assert.equal(button('Edit outbound VLESS TLS fields').props.disabled,true);
+    const rows=parse(input);rows[0].vless.transport=transport;await update({outboundsText:stringify(rows)});await change('已有本地VLESS TLS 出站','0');assert.equal(button('编辑出站 VLESS TLS 设置').props.disabled,true);
   }
   console.log('OutboundVLESSTLSEditor: PASS (thirteen fields, exact strings/lists/presence/tokens, Keep/Set/Unset, cancel/no-op, relevant shape and stale isolation)');
 }finally{

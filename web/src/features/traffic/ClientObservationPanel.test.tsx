@@ -11,12 +11,12 @@ export async function testClientObservationPanel(assert: any, renderer: any) {
  const data=(client_id:string):ClientObservation=>({client_id,center_b:{value:{eligible:true,reason:'',expires_at:'2031-03-04T05:06:07.123456789Z'},unknown_reason:null,read_at:'2026-10-10T01:02:03.000000004Z'},nodes:[]});
  const text=(node:any):string=>typeof node==='string'?node:Array.isArray(node)?node.map(text).join(''):node?.children?text(node.children):'';
  const markup=()=>text(tree.toJSON());
- await act(()=>{tree=create(view());});assert.equal(pending.length,1);assert.equal(markup().includes('Reading B observation'),true);
+ await act(()=>{tree=create(view());});assert.equal(pending.length,1);assert.equal(markup().includes('正在读取额度 B 观测'),true);
  const oldA=pending[0];id='B';await act(()=>tree.update(view()));id='A';await act(()=>tree.update(view()));
- await act(()=>oldA.finish({ok:true,value:data('A')}));assert.equal(markup().includes('Center current B'),false);
- await act(()=>pending.at(-1)!.finish({ok:true,value:data('A')}));assert.equal(markup().includes('No current Bindings'),true);assert.equal(markup().includes('2031-03-04T05:06:07.123456789Z'),true);
- await act(()=>{void tree.root.findByType('button').props.onClick();});assert.equal(markup().includes('Center current B'),false);
- await act(()=>pending.at(-1)!.finish({ok:false,error:{phase:'fetch',cause:'internal',message:'read failed',code:'INTERNAL_ERROR',requestId:'failed'}}));assert.equal(markup().includes('B observation read failed'),true);assert.equal(markup().includes('INTERNAL_ERROR'),true);assert.equal(tree.root.findByType('input').props.defaultValue,'parent-edit');
- await act(()=>{void tree.root.findByType('button').props.onClick();});const oldSource=pending.at(-1)!;api=makeApi();await act(()=>tree.update(view()));const fresh=pending.at(-1)!;await act(()=>oldSource.finish({ok:true,value:data('wrong')}));assert.equal(markup().includes('Center current B'),false);await act(()=>fresh.finish({ok:true,value:data('A')}));
+ await act(()=>oldA.finish({ok:true,value:data('A')}));assert.equal(markup().includes('中心当前额度 B'),false);
+ await act(()=>pending.at(-1)!.finish({ok:true,value:data('A')}));assert.equal(markup().includes('暂无绑定'),true);assert.equal(markup().includes('2031-03-04T05:06:07.123456789Z'),true);
+ await act(()=>{void tree.root.findByType('button').props.onClick();});assert.equal(markup().includes('中心当前额度 B'),false);
+ await act(()=>pending.at(-1)!.finish({ok:false,error:{phase:'fetch',cause:'internal',message:'read failed',code:'INTERNAL_ERROR',requestId:'failed'}}));assert.equal(markup().includes('额度 B 观测读取失败'),true);assert.equal(markup().includes('INTERNAL_ERROR'),true);assert.equal(tree.root.findByType('input').props.defaultValue,'parent-edit');
+ await act(()=>{void tree.root.findByType('button').props.onClick();});const oldSource=pending.at(-1)!;api=makeApi();await act(()=>tree.update(view()));const fresh=pending.at(-1)!;await act(()=>oldSource.finish({ok:true,value:data('wrong')}));assert.equal(markup().includes('中心当前额度 B'),false);await act(()=>fresh.finish({ok:true,value:data('A')}));
  await act(()=>{void tree.root.findByType('button').props.onClick();});const unmounted=pending.at(-1)!;await act(()=>tree.unmount());await act(()=>unmounted.finish({ok:true,value:data('A')}));
 }

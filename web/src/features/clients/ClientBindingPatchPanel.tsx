@@ -22,33 +22,33 @@ export function ClientBindingPatchPanel({ binding, inbounds, disabled, onSave }:
     if (patch.inbound_ids !== undefined) setInboundIds([...result.value.inbound_ids]);
   }
 
-  return <section aria-label="Edit existing Binding fields">
-    <h3>Edit this Binding</h3>
-    <p>Save each field independently. Omitted fields keep their saved value. This saves central state; node application has not been checked.</p>
+  return <section aria-label="编辑已有绑定">
+    <h3>编辑此绑定</h3>
+    <p>每个字段单独保存，未提交的字段沿用原值。修改仅保存到中心，节点应用情况待核对。</p>
     <fieldset disabled={disabled}>
-      <legend>Binding enabled</legend>
-      <p>Currently saved: {binding.enabled ? 'Enabled' : 'Disabled'}</p>
-      <label>Pending enabled value
-        <select aria-label="Patch Binding enabled" value={String(enabled)} onChange={e => setEnabled(e.target.value === 'true')}>
-          <option value="true">Enabled</option><option value="false">Disabled</option>
+      <legend>绑定启用状态</legend>
+      <p>当前已保存： {binding.enabled ? '启用' : '停用'}</p>
+      <label>新启用状态
+        <select aria-label="修改绑定启用状态" value={String(enabled)} onChange={e => setEnabled(e.target.value === 'true')}>
+          <option value="true">启用</option><option value="false">停用</option>
         </select>
       </label>
-      <button type="button" onClick={() => void save({ enabled })}>Save Binding enabled</button>
+      <button type="button" onClick={() => void save({ enabled })}>保存启用状态</button>
     </fieldset>
     <fieldset disabled={disabled}>
-      <legend>Binding inbounds</legend>
-      <p>Currently saved in order: {JSON.stringify(binding.inbound_ids)}</p>
-      <ol aria-label="Pending Binding inbounds">{inboundIds.map((id, index) => <li key={`${index}:${id}`}>
-        {id}{inbounds.some(inbound => inbound.id === id) ? '' : ' (unavailable in saved Draft)'}{' '}
-        <button type="button" aria-label={`Remove Binding inbound entry ${index + 1}`} onClick={() => setInboundIds(values => values.filter((_, i) => i !== index))}>Remove this entry</button>
+      <legend>绑定入站</legend>
+      <p>当前已保存的顺序： {JSON.stringify(binding.inbound_ids)}</p>
+      <ol aria-label="待保存的入站">{inboundIds.map((id, index) => <li key={`${index}:${id}`}>
+        {id}{inbounds.some(inbound => inbound.id === id) ? '' : ' （已保存的草稿中不存在）'}{' '}
+        <button type="button" aria-label={`移除绑定入站条目 ${index + 1}`} onClick={() => setInboundIds(values => values.filter((_, i) => i !== index))}>移除此项</button>
       </li>)}</ol>
-      {inboundIds.length === 0 ? <p>No inbounds selected. Saving this empty list keeps the Binding row.</p> : null}
+      {inboundIds.length === 0 ? <p>尚未选择入站。保存空列表会保留此绑定。</p> : null}
       {inbounds.map(inbound => <label key={inbound.id}>
-        <input type="checkbox" aria-label={`Patch inbound ${inbound.id}`} checked={inboundIds.includes(inbound.id)} onChange={e =>
+        <input type="checkbox" aria-label={`修改入站 ${inbound.id}`} checked={inboundIds.includes(inbound.id)} onChange={e =>
           setInboundIds(values => e.target.checked ? [...values, inbound.id] : values.filter(id => id !== inbound.id))} />
         {inbound.tag} ({inbound.id})
       </label>)}
-      <button type="button" onClick={() => void save({ inbound_ids: inboundIds })}>Save Binding inbounds</button>
+      <button type="button" onClick={() => void save({ inbound_ids: inboundIds })}>保存绑定入站</button>
     </fieldset>
   </section>;
 }

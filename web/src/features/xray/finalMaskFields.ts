@@ -9,11 +9,11 @@ export const maskTypes = {
 };
 export const maskTypeField: FieldDefinition = { name: 'type', kind: 'string' };
 export const quicCommon: FieldDefinition[] = [
-  { name: 'congestion', kind: 'string', hint: 'Known values: reno, bbr, brutal, force-brutal. Backend checks support.' },
+  { name: 'congestion', kind: 'string', hint: '已知值：reno、bbr、brutal、force-brutal，支持情况由后端校验。' },
   { name: 'debug', kind: 'boolean' },
-  { name: 'bbrProfile', kind: 'string', hint: 'Known values: conservative, standard, aggressive.' },
-  { name: 'brutalUp', kind: 'string', hint: 'Bandwidth string, preserved as entered.' },
-  { name: 'brutalDown', kind: 'string', hint: 'Bandwidth string, preserved as entered.' },
+  { name: 'bbrProfile', kind: 'string', hint: '已知值：conservative、standard、aggressive。' },
+  { name: 'brutalUp', kind: 'string', hint: '带宽字符串按输入原样保留。' },
+  { name: 'brutalDown', kind: 'string', hint: '带宽字符串按输入原样保留。' },
 ];
 export const quicTuning: FieldDefinition[] = [
   ...['initStreamReceiveWindow', 'maxStreamReceiveWindow', 'initConnectionReceiveWindow', 'maxConnectionReceiveWindow'].map((name): FieldDefinition => ({ name, kind: 'uint64' })),
@@ -34,15 +34,15 @@ export type FinalMaskEdit = { action: PresenceAction; tcp: ListEdit<MaskEdit>; u
 const isObject = (value: unknown): value is Row => value !== null && typeof value === 'object' && !Array.isArray(value) && !isLosslessNumber(value);
 export const readFinalMaskInbounds = readXHTTPInbounds;
 function object(value: unknown, path: string): Row {
-  if (value != null && !isObject(value)) throw new Error(`${path} must be an object, absent or null.`);
+  if (value != null && !isObject(value)) throw new Error(`${path} 必须是对象、缺失或 null。`);
   return (value ?? {}) as Row;
 }
 function list(value: unknown, path: string): Row[] {
-  if (value != null && (!Array.isArray(value) || !value.every(isObject))) throw new Error(`${path} must be an array of objects, absent or null.`);
+  if (value != null && (!Array.isArray(value) || !value.every(isObject))) throw new Error(`${path} 必须是对象数组、缺失或 null。`);
   return (value ?? []) as Row[];
 }
 export function readFinalMaskObjects(inbound: Row) {
-  if (!inbound || !['vless', 'hysteria2'].includes(String(inbound.protocol))) throw new Error('Select an existing VLESS or Hysteria2 inbound.');
+  if (!inbound || !['vless', 'hysteria2'].includes(String(inbound.protocol))) throw new Error('请选择已有 VLESS 或 Hysteria2 入站。');
   return readFinalMaskValue(inbound.final_mask);
 }
 export function readFinalMaskValue(value: unknown) {
@@ -76,7 +76,7 @@ export function finalMaskValueEdit(value: unknown): FinalMaskEdit {
 }
 export function settingsError(edit: MaskEdit['settings']): string | null {
   if (edit.action !== 'set') return null;
-  try { parse(edit.text); return null; } catch { return 'Use one valid JSON value (object, array, string, number, boolean or null).'; }
+  try { parse(edit.text); return null; } catch { return '请输入一个有效 JSON 值（对象、数组、字符串、数字、布尔值或 null）。'; }
 }
 export function finalMaskInvalid(edit: FinalMaskEdit): boolean {
   if (edit.action !== 'use') return false;

@@ -29,11 +29,10 @@ export function OutboundVLESSXHTTPDownloadFields({
   const change = (group: 'endpoint' | 'xhttp' | 'security' | 'tls' | 'reality' | 'xmux') => (name: string, value: FieldEdit) =>
     onChange({ ...edit, [group]: { ...edit[group], [name]: value } });
   return (
-    <details className="xhttp-group" aria-label="Independent XHTTP download">
-      <summary>Independent download connection</summary>
+    <details className="xhttp-group" aria-label="独立 XHTTP 下载">
+      <summary>独立下载连接</summary>
       <p className="muted">
-        Use a separate explicit download endpoint. It reuses the parent session and account. Parent stream-one cannot use independent
-        download. Keep leaves saved values unchanged.
+        设置独立下载端点，复用父连接的会话和账户。父配置使用 stream-one 时不能启用独立下载。保留将沿用已保存值。
       </p>
       <FinalMaskPresence
         name="download_settings"
@@ -43,9 +42,9 @@ export function OutboundVLESSXHTTPDownloadFields({
       />
       {edit.action === 'use' ? (
         <>
-          <section aria-label="Download endpoint">{fields(downloadEndpointFields, o.download, edit.endpoint, change('endpoint'))}</section>
-          <p className="muted">transport.Kind (fixed): xhttp</p>
-          <section aria-label="Download XHTTP">
+          <section aria-label="下载端点">{fields(downloadEndpointFields, o.download, edit.endpoint, change('endpoint'))}</section>
+          <p className="muted">传输类型（固定）：xhttp</p>
+          <section aria-label="下载 XHTTP">
             <FinalMaskPresence
               name="XHTTP"
               original={o.transport}
@@ -61,8 +60,8 @@ export function OutboundVLESSXHTTPDownloadFields({
                 ))
               : null}
           </section>
-          <details className="xhttp-group" aria-label="Download security">
-            <summary>Download security</summary>
+          <details className="xhttp-group" aria-label="下载安全设置">
+            <summary>下载安全设置</summary>
             <FinalMaskPresence
               name="security"
               original={o.download}
@@ -73,32 +72,32 @@ export function OutboundVLESSXHTTPDownloadFields({
               <>
                 <div className="xhttp-field">
                   <label>
-                    Kind
+                    类型
                     <select
-                      aria-label="Kind action"
+                      aria-label="类型操作"
                       value={edit.security.Kind.action}
                       onChange={(event) =>
                         change('security')('Kind', { ...edit.security.Kind, action: event.target.value as FieldEdit['action'] })
                       }
                     >
-                      <option value="keep">Keep original</option>
-                      <option value="set">Set value</option>
-                      <option value="unset">Unset</option>
+                      <option value="keep">保留原值</option>
+                      <option value="set">设置新值</option>
+                      <option value="unset">取消设置</option>
                     </select>
                   </label>
                   <span className="muted">
-                    Original: <code>{originalValue(o.security, 'Kind')}</code>
+                    原值： <code>{originalValue(o.security, 'Kind')}</code>
                   </span>
                   {edit.security.Kind.action === 'set' ? (
                     <label>
-                      Security kind
+                      安全类型
                       <select
-                        aria-label="Kind value"
+                        aria-label="类型值"
                         value={edit.security.Kind.text}
                         onChange={(event) => change('security')('Kind', { ...edit.security.Kind, text: event.target.value })}
                       >
                         <option value="" disabled>
-                          Select security
+                          请选择安全方式
                         </option>
                         <option value="none">none</option>
                         <option value="tls">TLS</option>
@@ -108,10 +107,9 @@ export function OutboundVLESSXHTTPDownloadFields({
                   ) : null}
                 </div>
                 <p className="muted">
-                  Choose security and explicitly maintain its matching object. Kind changes keep both objects. No account or fingerprint is
-                  generated.
+                  请选择安全类型并维护对应对象。切换类型会保留两种对象，不会生成账户或指纹。
                 </p>
-                <section aria-label="Download TLS">
+                <section aria-label="下载 TLS">
                   <FinalMaskPresence
                     name="TLS"
                     original={o.security}
@@ -127,7 +125,7 @@ export function OutboundVLESSXHTTPDownloadFields({
                       ))
                     : null}
                 </section>
-                <section aria-label="Download REALITY">
+                <section aria-label="下载 REALITY">
                   <FinalMaskPresence
                     name="Reality"
                     original={o.security}
@@ -139,15 +137,15 @@ export function OutboundVLESSXHTTPDownloadFields({
               </>
             ) : null}
           </details>
-          <details className="xhttp-group" aria-label="Download Sockopt">
-            <summary>Download socket options</summary>
+          <details className="xhttp-group" aria-label="下载 Sockopt">
+            <summary>下载套接字选项</summary>
             <p className="muted">
-              Parent sockopt.penetrate=true replaces this entire socket object when Core dials. Both saved objects remain as authored.
+              父配置 sockopt.penetrate=true 时，内核拨号会替换整个下载套接字对象。两个对象仍按原输入保存。
             </p>
             <SockoptValueFields container={o.download} edit={edit.sockopt} onChange={(sockopt) => onChange({ ...edit, sockopt })} />
           </details>
-          <details className="xhttp-group" aria-label="Download FinalMask">
-            <summary>Download FinalMask</summary>
+          <details className="xhttp-group" aria-label="下载 FinalMask">
+            <summary>下载 FinalMask</summary>
             <FinalMaskPresence
               name="final_mask"
               original={o.download}
@@ -173,7 +171,7 @@ export function OutboundVLESSXHTTPDownloadFields({
               </>
             ) : null}
           </details>
-          <section aria-label="Download XMUX">
+          <section aria-label="下载 XMUX">
             <FinalMaskPresence
               name="xmux"
               original={o.download}

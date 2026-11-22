@@ -36,11 +36,11 @@ try {
     const tree=React.createElement(ApiProvider,{client:c},React.createElement(DashboardPage));
     if(renderer)renderer.update(tree);else renderer=create(tree);
   });
-  const overview=()=>renderer.root.findAllByType('section').find(s=>s.props['aria-label']==='跨 Node 最近已保存在线身份总览');
+  const overview=()=>renderer.root.findAllByType('section').find(s=>s.props['aria-label']==='跨节点最近已保存在线身份总览');
   const text=()=>flatten(overview()).replace(/\s+/g,' ');
   const resolve=async(p,value)=>act(async()=>p.resolve(value));
   const tick=async()=>act(async()=>timers[0].fn());
-  const article=id=>renderer.root.findAllByType('article').find(s=>s.props['aria-label']==='Node Alias '+id);
+  const article=id=>renderer.root.findAllByType('article').find(s=>s.props['aria-label']==='节点 Alias '+id);
   const click=async(id,label)=>act(async()=>article(id).findAllByType('button').find(n=>flatten(n.children)===label).props.onClick());
   await show(a); assert.equal(calls.length,2);assert.match(text(),/不可用/);assert.doesNotMatch(text(),/去重身份总数/);
   const idsA=['Shared',' A ','a'],idsB=['Shared','B'];
@@ -57,7 +57,7 @@ try {
   await click('A','重读已保存流量');assert.equal(calls.length,4);
   await resolve(pending.at(-1),ok(detail('A',[])));assert.match(text(),/去重身份总数\s*： 2/);
   assert.equal(timers[0].ms,30000);await tick();assert.equal(calls.length,6);assert.doesNotMatch(text(),/去重身份总数/);
-  await resolve(pending.at(-2),ok(detail('A',[])));assert.match(text(),/无法确定跨 Node 去重总数/);assert.doesNotMatch(text(),/身份总数\s*： 0/);
+  await resolve(pending.at(-2),ok(detail('A',[])));assert.match(text(),/无法确定跨节点去重总数/);assert.doesNotMatch(text(),/身份总数\s*： 0/);
   await resolve(pending.at(-1),ok(detail('B',[])));assert.match(text(),/去重身份总数\s*： 0/);assert.match(text(),/全部来源本次成功观察为空/);
   // Missing observation, old segment, safe section failure and null remain unavailable.
   for(const kind of ['missing','old','failed','null']) {
@@ -69,16 +69,16 @@ try {
     assert.match(text(),/不可用/);assert.doesNotMatch(text(),/去重身份总数|身份数\s*： 0/);
   }
   // The old successful directory cannot claim completeness while its reread is pending/failed.
-  holdDirectory=true;await tick();assert.match(text(),/正在读取 Node 目录/);assert.doesNotMatch(text(),/成功覆盖/);
+  holdDirectory=true;await tick();assert.match(text(),/正在读取节点目录/);assert.doesNotMatch(text(),/成功覆盖/);
   await resolve(pending.at(-2),ok(detail('A',idsA)));await resolve(pending.at(-1),ok(detail('B',idsB)));assert.doesNotMatch(text(),/去重身份总数/);
-  await resolve(directories.at(-1),failure);assert.match(text(),/Node 目录读取失败/);assert.doesNotMatch(text(),/成功覆盖|去重身份总数/);
-  await tick();await resolve(directories.at(-1),ok([]));assert.match(text(),/没有配置 Node/);assert.doesNotMatch(text(),/身份总数\s*： 0/);
+  await resolve(directories.at(-1),failure);assert.match(text(),/节点目录读取失败/);assert.doesNotMatch(text(),/成功覆盖|去重身份总数/);
+  await tick();await resolve(directories.at(-1),ok([]));assert.match(text(),/没有配置节点/);assert.doesNotMatch(text(),/身份总数\s*： 0/);
   await tick();await resolve(directories.at(-1),ok(cards));assert.match(text(),/没有成功来源/);
   // Removed/re-added Node, new refresh and source A-B-A must reject all prior replies.
   const old=pending.slice(-2);await tick();await resolve(directories.at(-1),ok([card('B')]));
   await resolve(old[0],ok(detail('A',['removed-late'])));assert.doesNotMatch(text(),/removed-late|Alias A/);
   await tick();await resolve(directories.at(-1),ok(cards));assert.doesNotMatch(text(),/removed-late/);
-  await show(b);await show(a);assert.match(text(),/正在读取 Node 目录/);
+  await show(b);await show(a);assert.match(text(),/正在读取节点目录/);
   await resolve(directories.at(-2),ok([card('B')]));assert.doesNotMatch(text(),/Alias B/);
   await resolve(directories.at(-1),ok(cards));const fresh=pending.slice(-2);
   await act(async()=>{for(const p of pending.slice(0,-2))p.resolve(ok(detail(p.id,['all-late'])));});assert.doesNotMatch(text(),/all-late/);

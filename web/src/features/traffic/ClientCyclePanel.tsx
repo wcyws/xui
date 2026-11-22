@@ -17,8 +17,8 @@ export function ClientCyclePanel({clientId}: {clientId: string}) {
  useEffect(()=>{void refresh();return()=>{request.current++;};},[api,clientId]);
  const cycle=value?.last_cycle;
  const current=cycle && value?.plan_id===cycle.plan_id;
- return <section className="panel" aria-label="Client B 自动周期">
-  <h2>Client B 自动周期 · {clientId}</h2>
+ return <section className="panel" aria-label="客户端额度 B 自动周期">
+  <h2>客户端额度 B 自动周期 · {clientId}</h2>
   <button type="button" disabled={pending} onClick={refresh}>刷新 B 自动周期</button>
   {pending ? <Spinner label="读取 B 自动周期"/> : null}
   {error ? <ErrorBlock error={error} title="自动周期读取失败"/> : null}
@@ -36,7 +36,7 @@ export function ClientCyclePanel({clientId}: {clientId: string}) {
      {cycle.sync.failure_phase ? <p>同步阶段：{cycle.sync.failure_phase}</p> : null}
      {cycle.sync.nodes.length===0 ? <p>{cycle.sync_error ? '目标节点未确认，执行未知。' : '无绑定节点，未执行。'}</p> : <ul>{cycle.sync.nodes.map(n=><li key={n.node_id}>
       <strong>{n.node_id}</strong>
-      {n.received ? <><p>Node {n.received.saved ? '已保存' : '未保存'} · 适用 {n.received.applicability} · 执行 {n.received.execution}</p>
+      {n.received ? <><p>节点 {n.received.saved ? '已保存' : '未保存'} · 适用 {n.received.applicability} · 执行 {n.received.execution}</p>
        <details><summary>那次执行与恢复报告</summary><pre>{JSON.stringify({enforcement:n.received.enforcement,recovery:n.received.recovery},null,2)}</pre></details></> : <p>远端保存与执行未知。</p>}
       {n.transport_error ? <p>传输/协议错误：{n.transport_error}</p> : null}
      </li>)}</ul>}
