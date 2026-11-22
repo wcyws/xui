@@ -1,5 +1,24 @@
 # Controller Docker 与 Linux 运行说明
 
+## 一键部署简体中文管理中心 #2260
+
+在有 Docker 使用权限的 Linux amd64 宿主执行下方命令。在 curl 的密码提示中输入自己的 GitHub 仓库读取令牌（私有仓库 Contents 只读权限即可）。命令核对发布包 SHA256，安装器核对镜像 ID，并为新安装保留数据库目录和加密密钥。
+
+~~~sh
+sh -c 'set -eu; d=$(mktemp -d); trap '"'"'rm -rf "$d"'"'"' EXIT; cd "$d"; curl -fsSL --user x-access-token -H "Accept: application/octet-stream" https://api.github.com/repos/wcyws/xui/releases/assets/779201539 -o xui.tar.gz; echo "563f4ca31fcc8023a88b76e6285590a997ded950da23c00ebe7b1e74e15afbcf  xui.tar.gz" | sha256sum -c -; tar -xzf xui.tar.gz; ./install.sh'
+~~~
+
+宿主需要 Linux 容器模式的 Docker Engine、POSIX sh、curl、tar/gzip、sha256sum、openssl、flock、可写的 HOME 和空闲的本机 18032 端口。中心要能访问节点 SSH，首次初始化还需访问 GitHub 节点组件及固定 Xray 资产。浏览器打开 **http://127.0.0.1:18032/nodes**。远程 Docker 宿主可从自己电脑运行 `ssh -N -L 18032:127.0.0.1:18032 用户@Docker宿主`，再访问同一个入口。默认监听回环，中心没有内建登录。备份时同时保留安装目录下的 `data/` 和 `secrets/controller-key.b64`。安装器遇到已有其他版本的同名容器会要求核对原安装。
+
+在“节点工作区”添加凭据和节点，测试 SSH。空节点在“初始化管理环境”选组件 **v0.1.6**、**Xray 26.7.28** 及节点内 API 地址。设置 A 和计量方式，在“Xray 配置”保存业务入站与草稿。要分配访问权限时，在“客户端”保存身份、节点入站绑定和额度 B。两张额度表单都从中心保存结果逐节点显示收到和执行的情况。
+
+- 节点从未成功下发过业务配置时，按结果中的条件指引进入“部署应用”，选择该节点，点击“下发已保存配置”。在“最近受理的任务”点击“刷新”，或到“任务记录”打开同一任务 ID 核对应用结果与修订。
+- 节点已成功下发但仍报来源核对失败时，先核对该节点最近的部署任务和运行版本，再查看本次执行与恢复报告。没有节点回执时，可到“节点工作区”选择相应节点并测试 SSH。
+
+固定发行 [controller-2260-zh.1](https://github.com/wcyws/xui/releases/tag/controller-2260-zh.1)，源码 `17d6117c`，Docker 镜像 `xui-controller:2260-zh-17d6117c`。
+
+在空 Docker 的 Debian 12.15 amd64 来宾实际下载、校验和安装本包。独立 Node 使用 v0.1.6 和 Xray 26.7.28，A、B 在首次下发前都返回中心和节点已保存、节点执行不可用。经页面链接进入部署后手动下发一次，同号任务 `119be4d01699c447d2c6fb4cb82475c3` 到达 `succeeded/applied`，六个阶段成功。节点实际监听本次保存的入站，独立确认的修订与任务一致。另实测无回执的 SSH 失败，以及成功应用后真实来源读失败，两处均显示对应检查动作。构造回执验证的分支和原 #2256 证据见[本次验收](../PM10/workers/first-policy-feedback.md#pm-独立验收)。
+
 ## 一键部署简体中文管理中心 #2256
 
 在 Linux amd64 的 Docker 宿主终端粘贴下方命令。在 curl 的密码提示中输入自己的 GitHub 仓库读取令牌（本私有仓库 Contents 只读权限即可）。安装会核对发布包 SHA256 和镜像 ID，首次创建数据目录和随机加密密钥。重复执行同一版本沿用容器、数据库和密钥。
