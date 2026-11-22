@@ -5,9 +5,10 @@
 !go.mod
 !go.sum
 !cmd/xpanel-controller/*.go
-!internal/**/*.go
+!internal/**
 internal/**/*_test.go
-!internal/controller/dd/assets/*
+internal/**/testdata
+internal/controller/app/spa/dist/**
 !internal/controller/app/spa/dist/.gitkeep
 !tools/release/controller/build-artifacts.sh
 !web/build-production.sh
