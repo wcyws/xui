@@ -613,6 +613,8 @@ PM 的新公开 dummy 与完整手写独立 expected 于 `2026-11-15T08:02:32Z` 
 
 ## 产品与材料逐文件实施许可
 
+决定 5168 从 `04ee2fff` 的第 169 行独立首错接续。原唯一 W 仅在 `web/tests/SystemPage.component.test.mjs` 修订同一 source 切换用例：新 client 的 Node 列表仍 pending 时核当前 Node 选择控件及实际 apt 启动能力；保持原请求计数与旧响应，复用受理段落和准确 Task 链接的独立判定。模板目录仍依其原来源显示。PM 从正式提交独立运行完整该文件，至文件终点或下一独立首错。若完整通过，再沿原 W 定版准备源与合同，在干净公开入口核来源与可用性；若先有新首错、产品泄漏或涉及其他写集，由主管裁定。
+
 决定 5163 从 `914ebf7d` 接续，原唯一 W 在 `web/tests/SystemPage.component.test.mjs` 最小修正迟到 apt 受理用例的判定：切离所选 Node 后，以页面实际受理提示与原返回 ID 的可导航链接分别判断，核二者的有效对照，保原请求次数、重复点击、选取和迟到时序。PM 独立运行完整该文件与命令模板定向测试，按实际首错、到达断言及进程退出交回。单独的 NodeDDPanel / #2184 原失败继续按原记录。若仅测试变更使原固定输入检查拒绝，原 W 可在既有 run.py 两项准备版本与 README 定版，PM 核干净入口的来源与可用性。新的独立首错、写集或产品冲突交稳定主管裁定。
 
 决定 5154 从 `8dccb2c0` 的首次主动核对旧端口实证接续。原唯一 W 在 `web/src/pages/SystemPage.tsx`、按需 `web/src/features/system/CommandTemplatesPanel.tsx` 和 `web/tests/CommandTemplatesPanel.component.test.mjs` 落实：每次有效主动核对用当前 ApiClient.listNodes() 按所选 ID 取得本次保存目标，与本次九字段 preview 配对后才显示可执行确认；原选中对象、列表及读代仍隔离迟到结果。当前读取失败、缺 ID 或操作已失效时不得留下可执行确认；表单、secret、取消及既有 run 语义按原合同。修正随原分支发布后，原 W 仅在原 `run.py` 两项准备版本与同目录 README 定版。PM 从最终干净公开入口独立制包，以新库和两个正常页面验证先保存 B、同页首次主动核对的结果。仅取消，保留全部原场边界。
