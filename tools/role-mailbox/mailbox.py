@@ -509,15 +509,23 @@ class Store:
         return self.one("SELECT * FROM messages WHERE id=?", (mid,))
 
     @serialized
-    def report(self, role, kind, phase, summary, evidence):
+    def report(self, role, kind, phase, summary, evidence, wait_for=None, remaining_work=None):
         record = self.actor(role)
         handoff = json.loads(record['handoff']) if record['handoff'] else None
         if handoff and handoff.get('request_message_id') and kind == 'delivered':
             raise ValueError('Pending risk handoff must transfer before delivering the goal')
         if not record["parent"] and kind not in ("status", "blocked", "delivered"):
             raise ValueError("Supervisor reports decisions/delivery to the user; mailbox status is local")
-        if not record["parent"] and kind == "blocked" and not evidence:
-            raise ValueError('Supervisor waiting needs evidence of the dependency, owner and resume action')
+        project_wait = not record["parent"] and kind == "blocked"
+        if project_wait:
+            if not any(ref.strip() for ref in evidence):
+                raise ValueError('Supervisor waiting needs evidence of the dependency, owner and resume action')
+            if wait_for not in ('user-decision', 'external-input') or not (remaining_work or '').strip():
+                raise ValueError('Project blocked requires --wait-for user-decision|external-input and '
+                                 '--remaining-work describing why the remaining user outcome depends on that input. '
+                                 'For a local action or work interval, keep working and continue the independent work.')
+        elif wait_for is not None or remaining_work is not None:
+            raise ValueError('Project wait arguments apply only to a root blocked report')
         if record["state"] == "accepted":
             raise ValueError("Task already accepted")
         if kind == "delivered" and not evidence:
@@ -525,10 +533,13 @@ class Store:
         state = {"status": "working", "checkpoint": "working", "blocked": "blocked", "decision": "needs_decision", "delivered": "delivered"}[kind]
         if handoff and handoff.get('request_message_id'):
             state = 'needs_decision'
+        blocker = summary if kind == 'blocked' else None
+        if project_wait:
+            blocker = f'{summary}\n{wait_for}: {remaining_work.strip()}'
         with self.db:
             self.db.execute(
                 "UPDATE roles SET state=?,phase=?,summary=?,blocker=?,decision=?,evidence=?,updated_at=? WHERE id=?",
-                (state, phase, summary, summary if kind == "blocked" else None,
+                (state, phase, summary, blocker,
                  summary if kind == "decision" else None, encoded(evidence), now(), role))
             mid = None
             if kind != "status" and record['parent']:
@@ -889,6 +900,9 @@ def main():
     p.add_argument("--phase", required=True)
     p.add_argument("--summary", required=True)
     p.add_argument("--evidence", action="append", default=[])
+    p.add_argument("--wait-for", choices=("user-decision", "external-input"),
+                   help="Root project wait: a reserved user decision or an unavailable external input")
+    p.add_argument("--remaining-work", help="Why the outstanding user outcome depends on this input")
     p = sub.add_parser('request-handoff', help='Record a concrete risk decision before creating its successor')
     p.add_argument('--from', dest='sender', required=True)
     p.add_argument('--role', required=True)
@@ -994,7 +1008,8 @@ def main():
                 except (RuntimeError, OSError) as error:
                     result['notification'] = {'state': 'held', 'reason': str(error)}
             elif args.cmd == "report":
-                result = store.report(args.role, args.kind, args.phase, args.summary, args.evidence)
+                result = store.report(args.role, args.kind, args.phase, args.summary, args.evidence,
+                                      args.wait_for, args.remaining_work)
                 if result["message_id"] and not events.local_gate(store, result["role"]["parent"]):
                     # The report is durable even if connecting or delivery fails.
                     try:
