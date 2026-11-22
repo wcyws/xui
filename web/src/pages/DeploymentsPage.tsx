@@ -5,6 +5,7 @@ import { stateLabel, taskFieldLabels } from '../components/taskLabels';
  */
 
 import { Fragment, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { useApiClient, type ApiError, type TaskRecord } from '../api';
 import { useNodes, useTasks } from '../hooks/useApiData';
 import { ErrorBlock, EmptyState, Logs, PageHeader, Spinner, TaskCard } from '../components';
@@ -117,6 +118,7 @@ function SavedConfigPush() {
                 : task.status === 'failed' && task.phase === 'unknown' ? '应用结果未知。'
                   : `任务状态：${stateLabel(task.status)}，阶段：${stateLabel(task.phase)}`}
           </p>
+          <p><Link to={`/tasks?task_id=${encodeURIComponent(task.id)}`}>查看原任务详情与日志</Link></p>
           {busy === 'refresh' ? <Spinner label="正在刷新任务…" /> : null}
           {refreshError ? <RequestError error={refreshError} title="刷新失败，显示上次读取的任务结果" /> : null}
           <dl className="kv task-details">
@@ -139,8 +141,14 @@ export function DeploymentsPage() {
     <div className="page">
       <PageHeader
         title="部署应用"
-        subtitle="将中心已保存配置下发到节点，并查看部署任务记录。"
+        subtitle="将中心已保存配置下发到节点，并查看该次下发结果。"
       />
+
+      <div className="setup-note">
+        <Link to="/tasks">任务记录</Link>
+        <p>在最近 20 条任务中，按“下发节点配置”、节点 ID 和时间查找，核对并点击任务 ID。超出最近 20 条时，可打开此前收藏的原任务详情链接。</p>
+        <p>下方部署记录读取失败时，仍可从任务记录查找原任务。任务详情只记录该次下发的结果。要了解节点当前运行情况，请另查“运行总览”的节点健康与最近观察。</p>
+      </div>
 
       <SavedConfigPush />
 
