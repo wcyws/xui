@@ -40,10 +40,29 @@ class SupervisorContinuationTests(unittest.TestCase):
         self.cli('check')
         self.assertEqual(len(self.root_events()), 1)
 
+    def test_local_limits_cannot_silence_project_continuation(self):
+        self.complete_children()
+        for reason in ('two links may be restored separately', 'test window ended',
+                       'VM23 restoration needs evidence', 'display change outside observation interval'):
+            with self.subTest(reason=reason), self.assertRaisesRegex(ValueError, 'wait-for'):
+                self.s.report('S', 'blocked', 'waiting', reason, ['original-task.md'])
+        self.assertEqual(self.s.role('S')['state'], 'working')
+        self.cli('check')
+        self.assertEqual(len(self.n.threads['S']['queue']), 1)
+
+    def test_project_wait_requires_a_remaining_dependency_and_a_supported_source(self):
+        self.complete_children()
+        for source, dependency in (('external-input', ' '), (None, 'a real dependency'),
+                                   ('work-interval', 'window elapsed')):
+            with self.subTest(source=source), self.assertRaisesRegex(ValueError, 'wait-for'):
+                self.s.report('S', 'blocked', 'wait', 'local observation', ['task.md'], source, dependency)
+        self.assertEqual(self.s.role('S')['state'], 'working')
+
     def test_explicit_root_blocker_is_local_and_status_resumes(self):
         self.complete_children()
         result = self.report('S', 'blocked', 'user owns unresolved product choice; evidence in task')
         self.assertIsNone(result['message_id'])
+        self.assertIn('user-decision: Both remaining actions', self.s.role('S')['blocker'])
         self.assertEqual(self.s.role('S')['state'], 'blocked')
         self.assertIsNone(self.cli('check', '--quiet'))
         self.assertEqual(self.n.threads['S']['queue'], [])
