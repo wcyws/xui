@@ -16,7 +16,6 @@ try {
  runCommandTemplate:(n,id,input)=>{runs.push({n,id,input:structuredClone(input)});return new Promise(r=>settleRun=r);}};
  const wrap=source=>React.createElement(ApiProvider,{client:source},React.createElement(SystemPage));
  const act=TestRenderer.act; let renderer;
- await act(async()=>{renderer=TestRenderer.create(wrap(api));});
  const button=name=>renderer.root.findAllByType('button').find(b=>b.children.join('')===name);
  const field=id=>renderer.root.findByProps({id});
  const change=async(id,value)=>act(async()=>field(id).props.onChange({target:{value}}));
@@ -26,6 +25,61 @@ try {
  const begin=async()=>{await fill();await act(async()=>{button('核对模板命令').props.onClick();});return settleRead;};
  const preview=()=>({node_id:node.id,template_id:template.id,template_version:'1',params:{url:input.url,username:input.username},display_command:'fixed curl',display_stdin:'public <secret>',effect:'from Node to HTTPS',output_policy:'status only',ssh_username:'actual-login'});
  const review=async()=>{const settle=await begin();await act(async()=>settle(ok(preview())));return button('确认执行模板').props.onClick;};
+
+ const journal={
+   ...template,id:'journal-unit',name:'Journal',
+   parameters:['unit','lines'].map(name=>({name,label:name,type:'string',required:true,secret:false,help:''})),
+ };
+ const journalParams={unit:'fixture.service',lines:'3'};
+ const selectJournal=()=>change('command-template',journal.id);
+ const editLines=()=>change('template-lines',journalParams.lines);
+ const templateEdits=[
+   {name:'selecting a template', prepare:async()=>{}, edit:selectJournal},
+   {name:'editing a parameter', prepare:selectJournal, edit:editLines},
+ ];
+ const remainingConfirmations=[];
+ for(const {name,prepare,edit} of templateEdits){
+   const writes=[];
+   const previewRequests=[];
+   const source={
+     ...api,
+     listCommandTemplates:async()=>ok([journal,template]),
+     previewCommandTemplate:async(nodeID,templateID,request)=>{
+       previewRequests.push({nodeID,templateID,request});
+       return ok({...preview(),template_id:journal.id,params:journalParams,display_command:'journalctl',display_stdin:''});
+     },
+     rebootNode:()=>writes.push('reboot'),
+     runCommandTemplate:()=>writes.push('run'),
+   };
+   await act(async()=>{renderer=TestRenderer.create(wrap(source));});
+   await change('system-node',node.id);
+   await prepare();
+   await act(async()=>button('核对重启影响').props.onClick());
+   const rebootDialog={role:'dialog','aria-label':'确认重启 Node'};
+   assert.equal(renderer.root.findAllByProps(rebootDialog).length,1,name);
+   const oldConfirm=button('确认重启 Node');
+   assert.equal(oldConfirm.props.disabled,false,name);
+   const staleConfirm=oldConfirm.props.onClick;
+   await edit();
+   const remaining=renderer.root.findAllByProps(rebootDialog).length;
+   remainingConfirmations.push({name,dialogs:remaining,enabled:button('确认重启 Node')?.props.disabled===false});
+   if(remaining===0) await act(async()=>staleConfirm());
+   assert.deepEqual(previewRequests,[],name);
+   assert.deepEqual(writes,[],name);
+   await change('template-unit',journalParams.unit);
+   if(field('template-lines').props.value!==journalParams.lines) await editLines();
+   assert.equal(button('核对模板命令').props.disabled,false,name);
+   await act(async()=>button('核对模板命令').props.onClick());
+   assert.deepEqual(previewRequests,[{nodeID:node.id,templateID:journal.id,request:{template_version:'1',params:journalParams}}],name);
+   assert.equal(button('确认执行模板').props.disabled,false,name);
+   await act(async()=>button('取消模板执行').props.onClick());
+   assert.equal(button('确认执行模板'),undefined,name);
+   assert.deepEqual(writes,[],name);
+   await act(async()=>renderer.unmount());
+ }
+ assert.deepEqual(remainingConfirmations,templateEdits.map(({name})=>({name,dialogs:0,enabled:false})));
+
+ await act(async()=>{renderer=TestRenderer.create(wrap(api));});
  assert.equal(field('system-node').props.value,'');assert.equal(field('command-template').props.value,'');
  let confirm=await review();
  assert.equal(field('template-password').props.type,'password');

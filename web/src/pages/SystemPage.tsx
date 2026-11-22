@@ -624,8 +624,22 @@ export function SystemPage() {
         onCancel: () => { invalidateTuning(); invalidateCleanup(); invalidateDD(); }, onConfirm: confirmTuning }}
       customCommand={customCommand}
       commandTemplates={{ templates: templateCatalog.source === client ? templateCatalog.templates : null, loading: templateCatalog.source !== client || templateCatalog.loading, templateId: form.id, params: form.params, reading: templateState.source === client && templateState.reading, pending: aptState.pending, preview: selectedTemplate?.preview ?? null, error: templateState.source === client ? templateState.error ?? templateCatalog.error : null, task: templateState.source === client ? templateState.task : null,
-        onTemplate: id => { if (current.current.mounted && templateContext.current.form === form && !pending.current) { invalidateCommand(); invalidateTuning(); invalidateCleanup(); invalidateDD(); setTemplateForm({ generation: current.current.generation, id, params: {} }); } },
-        onParam: (name, value) => { if (current.current.mounted && templateContext.current.form === form && !pending.current) { invalidateTemplate(false); setTemplateForm({ ...form, params: { ...form.params, [name]: value } }); } },
+        onTemplate: id => {
+          if (current.current.mounted && templateContext.current.form === form && !pending.current) {
+            rebootCurrent.current.selectedReboot = null;
+            setRebootSelection(null);
+            invalidateCommand(); invalidateTuning(); invalidateCleanup(); invalidateDD();
+            setTemplateForm({ generation: current.current.generation, id, params: {} });
+          }
+        },
+        onParam: (name, value) => {
+          if (current.current.mounted && templateContext.current.form === form && !pending.current) {
+            rebootCurrent.current.selectedReboot = null;
+            setRebootSelection(null);
+            invalidateTemplate(false);
+            setTemplateForm({ ...form, params: { ...form.params, [name]: value } });
+          }
+        },
         onReview: reviewTemplate, onCancel: () => { if (!pending.current) invalidateTemplate(); }, onConfirm: confirmTemplate }}
       commandPresets={<CommandPresetsPanel onLoad={selectedNode && !aptState.pending ? value => {
         if (current.current.mounted && current.current.client === client &&
