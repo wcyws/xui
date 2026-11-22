@@ -488,6 +488,7 @@ class VM:
     remote_program = REMOTE_COMMON
     machine_id = 'be4e98330343492b8d0a653f87155e4c'
     boot_id = None
+    ssh_port = 22
     journal_unit = UNIT
     fixture_port = 32551
 
@@ -503,7 +504,7 @@ class VM:
                 for host in entry.hostnames:
                     self.client.get_host_keys().add(host, entry.key.get_name(), entry.key)
         self.client.set_missing_host_key_policy(paramiko.RejectPolicy())
-        self.client.connect(profile['host_current'], port=22, username=profile['user'], password=profile['password'], timeout=10, allow_agent=False, look_for_keys=False)
+        self.client.connect(profile['host_current'], port=self.ssh_port, username=profile['user'], password=profile['password'], timeout=10, allow_agent=False, look_for_keys=False)
 
     def remote(self, argv, stdin=b''):
         pipe, out, error = self.client.exec_command(' '.join(shlex.quote(str(a)) for a in argv), timeout=60)
@@ -521,7 +522,7 @@ class VM:
     def seed_input(self):
         profile = self.profile
         data = json.dumps({'host': profile['host_current'], 'username': profile['user'],
-                           'password': profile['password'], 'ssh_port': 22}).encode()
+                           'password': profile['password'], 'ssh_port': self.ssh_port}).encode()
         profile.clear()
         return data
 
@@ -814,6 +815,7 @@ class GuestVM(VM):
     def __init__(self, root, profile, journal_unit, ports):
         import paramiko
         self.root, self.profile = root, profile
+        self.ssh_port = profile['ssh_port']
         self.journal_unit = journal_unit
         self.refused_port, self.fixture_port = ports
         self.remote_root = profile['remote_root']
@@ -830,10 +832,10 @@ class GuestVM(VM):
         host_key = profile['host_public_key']
         key = paramiko.Ed25519Key(data=base64.b64decode(host_key.split()[1], validate=True))
         self.client = paramiko.SSHClient()
-        self.client.get_host_keys().add(f"[{profile['host']}]:{profile['ssh_port']}", key.get_name(), key)
+        self.client.get_host_keys().add(f"[{profile['host']}]:{self.ssh_port}", key.get_name(), key)
         self.client.set_missing_host_key_policy(paramiko.RejectPolicy())
         try:
-            self.client.connect(profile['host'], port=profile['ssh_port'], username=profile['username'],
+            self.client.connect(profile['host'], port=self.ssh_port, username=profile['username'],
                                 key_filename=profile['private_key_file'], timeout=8, banner_timeout=8, auth_timeout=8,
                                 allow_agent=False, look_for_keys=False)
             self.py('pass')
@@ -846,7 +848,7 @@ class GuestVM(VM):
 
     def seed_input(self):
         profile = self.profile
-        return json.dumps({'mode': 'guest', 'host': profile['host'], 'ssh_port': profile['ssh_port'],
+        return json.dumps({'mode': 'guest', 'host': profile['host'], 'ssh_port': self.ssh_port,
                            'username': profile['username'], 'host_key': profile['host_public_key'],
                            'private_key': Path(profile['private_key_file']).read_text()}).encode()
 
@@ -1055,7 +1057,10 @@ def run_cases(root, bundle, build, connect, installation, node_host, controller_
         process = None
     def browser(action, case, suffix=''):
         product_budget(65)
-        command(root, case + suffix + '-' + action + '-browser.log', ['node', str(REPO / 'tools/pm13-command-templates/browser.mjs'), str(root), base, action, case, suffix], dict(env, COMMAND_TEMPLATES_NODE_HOST=node_host), timeout=60, preparation_stop=product_stop)
+        browser_env = dict(env, COMMAND_TEMPLATES_NODE_HOST=node_host, COMMAND_TEMPLATES_NODE_PORT=str(vm.ssh_port))
+        command(root, case + suffix + '-' + action + '-browser.log',
+                ['node', str(REPO / MATERIALS / 'browser.mjs'), str(root), base, action, case, suffix],
+                browser_env, timeout=60, preparation_stop=product_stop)
     def accepted_task_id(case):
         return json.loads((root / (case + '-accepted.json')).read_text())['data']['id']
     def task(task_id):

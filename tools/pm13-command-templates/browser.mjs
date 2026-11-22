@@ -9,7 +9,11 @@ const bundle=JSON.parse(await fs.readFile(path.join(root,'sealed.json'),'utf8'))
 const input=bundle.input.cases.find(c=>c.id===caseId), expected=bundle.expected.cases[caseId];
 const invalidatesReview = action === 'edit-parameter' || action === 'switch-node';
 const nodeHost = process.env.COMMAND_TEMPLATES_NODE_HOST ?? bundle.input.node_host;
-if (action !== 'read') assert.ok(nodeHost, 'expected node host is required for preview');
+const nodePort = Number(process.env.COMMAND_TEMPLATES_NODE_PORT);
+if (action !== 'read') {
+ assert.ok(nodeHost, 'expected node host is required for preview');
+ assert.ok(Number.isInteger(nodePort) && nodePort > 0 && nodePort <= 65535, 'expected node SSH port is missing or invalid');
+}
 const browser=await chromium.launch({executablePath:process.env.COMMAND_TEMPLATES_CHROMIUM,headless:true,args:['--no-sandbox']});
 const page=await browser.newPage(), requests=[];
 const save=async(name,value)=>fs.writeFile(path.join(root,name),JSON.stringify(value,null,2)+'\n');
@@ -48,7 +52,9 @@ try {
   const dialog=page.getByRole('dialog',{name:'确认模板命令'});await dialog.waitFor();
   assert.deepEqual(await dialog.locator('pre').allTextContents(),[expected.preview.display_command,expected.preview.display_stdin]);
   const text=await dialog.textContent();for(const value of [bundle.input.node_id,bundle.input.node_alias,expected.preview.ssh_username,expected.preview.effect,expected.preview.output_policy])assert.ok(text.includes(value));
-  assert.ok((await dialog.locator('p').first().textContent()).includes(` · ${nodeHost}:`), 'preview target host differs from expected host');
+  const target = dialog.locator('p').first();
+  const expectedTarget = `目标：${bundle.input.node_alias} · ${bundle.input.node_id} · ${nodeHost}:${nodePort} `;
+  assert.ok(await target.isVisible() && (await target.textContent()) === expectedTarget, 'preview target row differs from expected Node endpoint');
   const reviewHTML = await dialog.evaluate(element => element.outerHTML);
   if (input.params.password) assert.ok(!text.includes(input.params.password) && !reviewHTML.includes(input.params.password), 'private value reached preview');
   await fs.writeFile(path.join(root,caseId+'-'+action+'-review.html'),reviewHTML);
