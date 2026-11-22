@@ -21,7 +21,7 @@ private Juniper seal or PM's Cedar oracle.
 
 ## Local preparation
 
-From a clean checkout with commit `d82d30016ababdf7fc3e5bd317f6c40532ed4075`
+From a clean checkout with commit `a460c08e108908a35ea6fcb2870dd715a7799b0c`
 available, place your sealed case file and preparation directory under the
 same private parent in this checkout's `.local` directory. Use the current
 session's `CODEX_THREAD_ID`. For example:
@@ -32,15 +32,17 @@ python3 tools/pm13-command-templates/run.py --prepare-only \
   --run "$PWD/.local/my-preparation/prepared"
 ~~~
 
-A new directory builds from the fixed product source `d82d3001`, including the
-System confirmation fixes and the reviewed Controller seed for the isolated
-guest. The preparation records Task revision `b92a82e1`, whose command-template
-Task file is identical in the fixed product commit. Use a new directory for
-this revision. Retain the earlier `c5dc7d9b` / `b958ea4d` and `2f37142f` /
-`bed1143e` packages and their evidence with the entry versions that built
-them. These preparation references apply to local and isolated-guest
-preparation. The historical VM23 entry uses its original Task contract and
-assigned window.
+A new directory builds from the fixed product source `a460c08e`. This version
+dismisses the template confirmation when the user opens deletion review for
+a saved command preset. It includes the reviewed Controller seed for the
+isolated guest. The preparation records Task revision `17d39b72`, whose
+command-template Task file is identical in the fixed product commit.
+
+Use a new directory for this revision. Retain earlier packages, including
+`d82d3001` / `b92a82e1`, `c5dc7d9b` / `b958ea4d` and `2f37142f` /
+`bed1143e`, with the evidence and entry versions that built them. These
+preparation references apply to local and isolated-guest preparation. The
+historical VM23 entry uses its original Task contract and assigned window.
 
 An existing preparation directory is checked in place against the current
 fixed source, Task revision, author and sealed input. The entry rejects an
