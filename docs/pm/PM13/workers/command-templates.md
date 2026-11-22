@@ -579,6 +579,8 @@ PM 的新公开 dummy 与完整手写独立 expected 于 `2026-11-15T08:02:32Z` 
 
 ## 产品与材料逐文件实施许可
 
+决定 5115 在基线 `758bb9c6` 一次性增授原唯一 `W13-command-templates-2251` 写入 `web/src/features/system/CommandPresetsPanel.tsx` 的“打开所选快捷命令删除核对”接点。该文件来自 #2235 的 `59cf344f`，当前本分支与 main 的文件对象同为 `2a9045d122286550afadb28b98f91cf764ca78c1`。由子面板在实际进入该核对时通知父页面，复用已授权的 SystemPage 模板失效逻辑和定向组件测试。新增许可仅限这一接点；C29-F13 永久领域仍归 PM16，由原 PM13-2250 在本题分支集成并独验。本次增授叠加于下列原分工。
+
 以下31个产品/测试和5个材料path已由上述SUP有限区间转为实施许可，与 `successor-paths-fresh.json` 逐一相同，均由唯一W在PM指定单一detached工作树单写。产品、材料共同属于一项完整W结果，原Task及相关17文档由PM单写整合。现存/新增已用真实文件核对；无 go.mod/go.sum、DB migration 或原 F11/SSH/Task store 业务修改。
 
 | 产品文件 | 当前 | 用途 |
