@@ -22,7 +22,7 @@ private Juniper seal or PM's Cedar oracle.
 ## Local preparation
 
 Use a clean checkout containing the updated preparation entry, with fixed
-source commit `315215de19550b356cf448934ed8c087a8d384c2` available locally.
+source commit `4234a75fc243718f088b16eae103f10f752b815a` available locally.
 Place your sealed case file and preparation directory under the same private
 parent in this checkout's `.local` directory. Use the current session's
 `CODEX_THREAD_ID`. For example:
@@ -33,20 +33,19 @@ python3 tools/pm13-command-templates/run.py --prepare-only \
   --run "$PWD/.local/my-preparation/prepared"
 ~~~
 
-A new directory builds from `315215de`. Compared with `91ae4926`, the only
-changed build input is `web/tests/SystemPage.component.test.mjs`, which checks
-that an old apt result stays hidden after switching sources. The production
-sources, both seeds and browser driver are identical. Preparation records
-Task revision `88c89282`, whose Task file is identical in the fixed source.
+A new directory builds from `4234a75f`. Compared with `315215de`, the only
+changed build input is `browser.mjs`. The production sources and both seeds
+are identical. Preparation records Task revision `722156b3`, whose Task file
+is identical in the fixed source.
 
 Use a new directory for this revision. Retain earlier packages, including
-`91ae4926` / `d64f05c2`, `f9700340` / `4469e693`, `2ce8be59` / `0caf5bd7`,
-`a460c08e` / `17d39b72`, `d82d3001` / `b92a82e1`, `c5dc7d9b` / `b958ea4d`
-and `2f37142f` / `bed1143e`, with their receipts and matching entry versions.
-Their six binaries retain the Git revision from the original build. Reuse in
-the current local and isolated-guest entries requires a package built from
-`315215de` under the current contract. The historical VM23 entry uses its
-original Task contract and assigned window.
+`315215de` / `88c89282`, `91ae4926` / `d64f05c2`, `f9700340` / `4469e693`,
+`2ce8be59` / `0caf5bd7`, `a460c08e` / `17d39b72`, `d82d3001` / `b92a82e1`,
+`c5dc7d9b` / `b958ea4d` and `2f37142f` / `bed1143e`, with their receipts and
+matching entry versions. Their six binaries retain the Git revision from the
+original build. Reuse in the current local and isolated-guest entries requires
+a package built from `4234a75f` under the current contract. The historical
+VM23 entry uses its original Task contract and assigned window.
 
 An existing preparation directory is checked in place against the current
 fixed source, Task revision, author and sealed input. The entry rejects an
@@ -183,6 +182,15 @@ starts, one read transaction saves the two accepted task IDs, their stored
 states and every committed log row in sequence. The new Controller must retain
 the exact rows for both IDs, including an empty list when there were no logs.
 The separate HTTP and receiver observations record when they were read.
+
+The normal `submit journal` browser step saves the accepted response and the
+System page, then clicks the rendered Task link. It compares the link address,
+same-origin destination and visible Task details ID with the accepted ID.
+`journal-submit-link-http.json` records the Task IDs and run request counts
+before and after the click. Both must stay the same. The separate `read` step
+still opens the saved accepted ID and captures the persisted result and logs,
+including after reopen.
+
 SQL = GET = SSE = DOM is checked for every case, including reopen. The ID in
 the visible Task details and every task event must match the accepted ID.
 Both observations are required even when the Task has no logs. The check
