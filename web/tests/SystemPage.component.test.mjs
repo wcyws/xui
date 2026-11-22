@@ -142,10 +142,12 @@ try {
   const hasAptAcceptance = page => page.findAllByType('p').some(p =>
     p.children.join('').startsWith('任务已接受：'),
   );
-  const aptTaskHref = `/tasks?task_id=${encodeURIComponent(lateAptTask.id)}`;
-  const hasAptTaskLink = page => page.findAllByType('a').some(a => a.props.href === aptTaskHref);
+  const hasAptTaskLink = (page, taskId) => {
+    const href = `/tasks?task_id=${encodeURIComponent(taskId)}`;
+    return page.findAllByType('a').some(a => a.props.href === href);
+  };
   assert.equal(hasAptAcceptance(renderer.root), false, 'Late apt result rendered an acceptance message');
-  assert.equal(hasAptTaskLink(renderer.root), false, 'Late apt result exposed a navigable Task link');
+  assert.equal(hasAptTaskLink(renderer.root, lateAptTask.id), false, 'Late apt result exposed a navigable Task link');
 
   let acceptedView;
   await act(async () => {
@@ -159,16 +161,31 @@ try {
     }));
   });
   assert.equal(hasAptAcceptance(acceptedView.root), true, 'Accepted apt result renders its message');
-  assert.equal(hasAptTaskLink(acceptedView.root), true, 'Accepted apt result links to its original Task');
+  assert.equal(hasAptTaskLink(acceptedView.root, lateAptTask.id), true, 'Accepted apt result links to its original Task');
   await act(async () => { acceptedView.unmount(); });
 
   await act(async () => { select().props.onChange({ target: { value: node.id } }); });
   await act(async () => { aptButton().props.onClick(); });
-  const newClient = { ...liveClient, listNodes: () => new Promise(() => {}) };
+  assert.deepEqual(requests, [node.id, node.id]);
+  let newNodeReads = 0;
+  const newClient = { ...liveClient, listNodes: () => {
+    newNodeReads += 1;
+    return new Promise(() => {});
+  } };
   await act(async () => { renderer.update(React.createElement(ApiProvider, { client: newClient }, React.createElement(SystemPage))); });
-  assert.equal(renderer.root.findAllByType('select').length, 0);
-  await act(async () => { finishPost({ ok: true, value: { id: 'old-source', kind: 'node.apt.update', node_id: node.id, status: 'queued' } }); });
-  assert.doesNotMatch(JSON.stringify(renderer.toJSON()), /任务已接受|old-source/);
+  assert.equal(newNodeReads, 1);
+  const aptStartControl = () => renderer.root.findAllByType('h2')
+    .find(heading => heading.children.join('') === '刷新 apt 索引')
+    ?.parent.findAllByType('button')[0];
+  assert.equal(renderer.root.findAllByProps({ id: 'system-node' }).length, 0);
+  assert.equal(aptStartControl(), undefined, 'Apt has no start control while the new Node list is pending');
+  assert.deepEqual(requests, [node.id, node.id]);
+  const oldSourceTask = { id: 'old-source', kind: 'node.apt.update', node_id: node.id, status: 'queued' };
+  await act(async () => { finishPost({ ok: true, value: oldSourceTask }); });
+  assert.equal(hasAptAcceptance(renderer.root), false, 'Old source rendered an apt acceptance message');
+  assert.equal(hasAptTaskLink(renderer.root, oldSourceTask.id), false, 'Old source exposed its apt Task link');
+  assert.equal(aptStartControl(), undefined, 'Settling the old request cannot enable apt without a current Node');
+  assert.deepEqual(requests, [node.id, node.id]);
   await act(async () => { renderer.unmount(); });
 
   // Installation confirmation belongs to the current Node/source/list selection.
