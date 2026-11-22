@@ -1159,16 +1159,34 @@ def run_cases(root, bundle, build, connect, installation, node_host, controller_
         assert vm.fixture_log() == ''
         for case in ('journal', 'https-success', 'https-wrong', 'https-refused'):
             browser('submit', case); evidence(case)
+        held_url = next(case['params']['url'] for case in bundle['input']['cases'] if case['id'] == 'held')
+        held_preview = bundle['expected']['cases']['held']['preview']
+        assert held_url == held_preview['params']['url'], 'sealed held URL differs from its input'
+        parts = urllib.parse.urlsplit(held_url)
+        if held_preview['template_version'] == '1':
+            # The historical receiver logged the decoded path; v2 logs the request target.
+            held_target = urllib.parse.unquote(parts.path)
+        else:
+            _, separator, query = held_url.split('#', 1)[0].partition('?')
+            held_target = parts.path + separator + query
+        held_record = f'request {held_target} status 200'
+        assert bundle['expected']['fixture_log'].splitlines().count(held_record) == 1, (
+            'sealed fixture log must contain exactly one successful held record')
+        log_before_held = vm.fixture_log()
+        assert held_record not in log_before_held.splitlines(), 'held record was already present before its submit'
         browser('submit', 'held')
         held_id = accepted_task_id('held')
         wait_task(held_id, 'running')
         for _ in range(100):
             received = vm.fixture_log()
-            if '/held ' in received:
-                save(root, 'held-fixture-before.json', {'observed_at': time.time(), 'log': received})
+            if received != log_before_held:
                 break
             time.sleep(.1)
-        else: raise RuntimeError('held receiver request not observed')
+        save(root, 'held-fixture-before.json', {'observed_at': time.time(), 'held_id': held_id,
+             'expected_record': held_record, 'log_before_submit': log_before_held, 'log': received})
+        if received == log_before_held:
+            raise RuntimeError('held receiver request not observed')
+        assert received == log_before_held + held_record + '\n', 'held receiver record differs from the sealed successful request'
         held_processes = vm.command_processes()
         save(root, 'held-node-processes-before.json', held_processes)
         assert any(p['exe'].endswith('/curl') and p['uid'].split()[0] == '0' for p in held_processes), 'real root child not observed'
