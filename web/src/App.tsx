@@ -32,7 +32,7 @@ const router = createBrowserRouter([
       { path: 'clients', element: <ClientsPage /> },
       // Reserved Wave 3-5 slots: reachable but intentionally empty.
       { path: 'templates', element: <TemplatesPage /> },
-      { path: 'export', element: <PlaceholderPage title="Export" wave="Wave 4" /> },
+      { path: 'export', element: <PlaceholderPage /> },
       { path: 'deployments', element: <DeploymentsPage /> },
       { path: 'tasks', element: <TasksPage /> },
       { path: 'statistics', element: <StatisticsPage /> },

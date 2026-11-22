@@ -80,33 +80,36 @@ export function NodesPage() {
 
   return (
     <div className="page">
-      <PageHeader title="Nodes" subtitle="Persisted node records" />
-      <button disabled={loading} onClick={() => setRefreshKey((old) => old + 1)}>刷新 Node 列表</button>
+      <PageHeader title="节点工作区" subtitle="在中心保存 SSH 凭据，接入节点并验证连接。" actions={
+        <button disabled={loading} onClick={() => setRefreshKey(old => old + 1)}>刷新节点列表</button>
+      } />
       <NodeOnboarding nodesReady={nodesReady} deletingNodes={deletingNodes} editingNodes={nodeRequests.filter(w => w.client === client && w.kind === 'edit').map(w => w.id)} managementNodes={nodeRequests.filter(w => w.client === client && w.kind === 'management').map(w => w.id)} onNodePendingChange={pendingNode} deletingCredentials={deleting} savingCredentials={saving} onDeleteTargetChange={id => setDeleteTarget(id ? { client, id } : null)} onDeletePendingChange={(id, pending) => pendingCredential(id, pending, 'delete')} onSavePendingChange={(id, pending) => pendingCredential(id, pending, 'save')} credentialRefreshKey={credentialRefreshKey} onCredentialsChanged={() => setCredentialRefreshKey(v => v + 1)} nodes={nodes} refreshKey={refreshKey} onUpdated={updated} onCreated={() => setRefreshKey((old) => old + 1)} />
+      <details className="panel"><summary>从已有节点克隆</summary>
       <NodeClone key={source.generation} refreshKey={refreshKey} nodesReady={nodesReady} deletingNodes={deletingNodes} onNodePendingChange={(id, pending) => pendingNode(id, pending, 'clone')} credentialRefreshKey={credentialRefreshKey} deletingCredentials={deleting} savingCredentials={saving} onSavePendingChange={(id, pending) => pendingCredential(id, pending, 'save')} nodes={nodes} onCreated={() => setRefreshKey((old) => old + 1)} />
 
+      </details>
       {deleted?.client === client && deleted.generation === generation ? <p role="status">Node 已删除：{deleted.id}。列表读取结果如下。</p> : null}
       {uncheckedList?.client === client && uncheckedList.generation === generation && uncheckedList.refreshKey === refreshKey ? <p role="status">Node 删除结果需核清；请显式刷新 Node 列表后再操作。</p> : null}
       {currentDeletion && nodes.some(n => n.id === currentDeletion.node.id) ? <NodeDelete key={JSON.stringify([generation, currentDeletion.node.id])} node={currentDeletion.node} refreshKey={refreshKey} blocked={!nodesReady || busyNodes.includes(currentDeletion.node.id) || nodeRequests.some(w => w.client === client && w.id === currentDeletion.node.id && w.kind === 'delete')} onPendingChange={(id, pending) => pendingNode(id, pending, 'delete')} onDeleted={nodeDeleted} onUnchecked={deletionUnchecked} onReread={() => setRefreshKey(old => old + 1)} onCancel={() => setNodeDeletion(null)} /> : null}
 
-      {loading ? <Spinner label="Loading nodes…" /> : null}
-      {error ? <ErrorBlock error={error} title="Failed to load nodes" /> : null}
+      {loading ? <Spinner label="正在读取节点…" /> : null}
+      {error ? <ErrorBlock error={error} title="节点列表读取失败" /> : null}
 
-      {nodes.length === 0 ? (
-        <EmptyState>No nodes registered.</EmptyState>
+      {!loading && !error && nodes.length === 0 ? (
+        <EmptyState>还没有节点。请先选择或创建凭据，再添加节点。</EmptyState>
       ) : null}
 
       {nodes.length > 0 ? (
         <table className="node-table">
           <thead>
             <tr>
-              <th>ID</th><th>Traffic policy</th><th>删除</th><th>详情</th>
-              <th>Alias</th>
-              <th>Host</th>
-              <th>SSH port</th>
-              <th>Credential ID</th>
-              <th>Created at</th>
-              <th>Updated at</th>
+              <th>ID</th><th>流量策略</th><th>删除</th><th>详情</th>
+              <th>名称</th>
+              <th>主机地址</th>
+              <th>SSH 端口</th>
+              <th>凭据 ID</th>
+              <th>创建时间</th>
+              <th>更新时间</th>
             </tr>
           </thead>
           <tbody>

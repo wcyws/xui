@@ -5,7 +5,7 @@ import { ProbeSelections } from '../components/ProbeSelections';
 import { NodeResources, type DetailReadReporter, type NodeDetailRead } from '../features/dashboard/NodeResources';
 import { OnlineIdentityOverview } from '../features/dashboard/OnlineIdentityOverview';
 /**
- * Dashboard summary, per-Node management/proxy checks, and recently saved
+ * 就绪状态摘要, per-Node management/proxy checks, and recently saved
  * system/Xray/traffic observations and central A settings through existing REST contracts.
  */
 
@@ -20,28 +20,33 @@ export function DashboardPage() {
   return (
     <div className="page">
       <PageHeader
-        title="Dashboard"
-        subtitle="Readiness, provenance, and freshness"
+        title="运行总览"
+        subtitle="查看节点的管理状态、代理检查与最近一次采集结果。"
       />
 
-      {summary.loading ? <Spinner label="Loading dashboard…" /> : null}
+      <nav className="workflow-links" aria-label="常用操作">
+        <a href="/nodes"><strong>接入节点</strong><span>创建 SSH 凭据并验证连接</span></a>
+        <a href="/xray"><strong>编辑配置</strong><span>选择节点并保存 Xray 草稿</span></a>
+        <a href="/deployments"><strong>部署应用</strong><span>下发已保存配置并查看结果</span></a>
+      </nav>
+      {summary.loading ? <Spinner label="正在读取总览…" /> : null}
       {summary.error ? (
-        <ErrorBlock error={summary.error} title="Dashboard unavailable" />
+        <ErrorBlock error={summary.error} title="暂时无法取得就绪状态" />
       ) : null}
       {summary.data ? (
-        <section className="panel" aria-label="Dashboard summary">
+        <section className="panel" aria-label="就绪状态摘要">
           <div className="panel__head">
-            <h2>Readiness</h2>
+            <h2>管理就绪状态</h2>
             <Pill tone={summary.data.state === 'ready' ? 'good' : 'warn'}>
-              {summary.data.state === 'ready' ? 'Ready' : 'Not ready'}
+              {summary.data.state === 'ready' ? '已就绪' : '未就绪'}
             </Pill>
           </div>
           <dl className="kv">
-            <dt>Generated at</dt>
+            <dt>生成时间</dt>
             <dd>{summary.data.generatedAt}</dd>
-            <dt>Source</dt>
+            <dt>来源</dt>
             <dd className="mono">{summary.data.source.kind}</dd>
-            <dt>Observed at</dt>
+            <dt>观测时间</dt>
             <dd>{summary.data.source.observedAt}</dd>
           </dl>
         </section>
@@ -81,10 +86,10 @@ function HealthCards({ refreshKey, onRefresh }: { refreshKey: number; onRefresh:
   const shown = state?.generation === generation ? state : null;
   const directory = shown?.refreshKey === refreshKey ? shown : null;
   const reads = details?.generation === generation && details.refreshKey === refreshKey ? details.reads : {};
-  if (!shown) return <><OnlineIdentityOverview cards={null} reads={reads} /><p>Loading node health…</p></>;
-  return <section aria-label="Node health">
-    <h2>Management health and proxy checks</h2>
-    <p>Proxy results cover only each selected ingress and user, from this Controller to https://www.google.com/generate_204. A failed request does not identify a Node configuration fault.</p>
+  if (!shown) return <><OnlineIdentityOverview cards={null} reads={reads} /><p>正在读取节点健康状态…</p></>;
+  return <section aria-label="节点健康">
+    <h2>节点健康与代理检查</h2>
+    <p>中心通过所选入口和客户端访问 https://www.google.com/generate_204。检查失败时，请结合节点状态和网络情况排查。</p>
     <OnlineIdentityOverview cards={directory && !directory.error ? directory.cards : null} directoryError={directory?.error} reads={reads} />
     {shown.error && <p role="alert">{shown.error}</p>}
     {shown.cards.map(card => <HealthCard key={card.node_id} card={card} refreshKey={refreshKey} onRefresh={onRefresh} onDetailRead={onDetailRead} />)}
