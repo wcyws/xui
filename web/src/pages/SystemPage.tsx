@@ -245,7 +245,7 @@ export function SystemPage() {
   const form = templateForm.generation === current.current.generation ? templateForm : { generation: current.current.generation, id: '', params: {} };
   const templateToken = useRef(0);
   const templatePrivate = useRef<CommandTemplateInput | null>(null);
-  type TemplateReview = { source: ApiClient; node: NodeSummary; list: NodeSummary[]; generation: number; token: number; input: CommandTemplateInput; preview: CommandTemplatePreview };
+  type TemplateReview = { source: ApiClient; node: NodeSummary; list: NodeSummary[]; generation: number; token: number; input: CommandTemplateInput; target: NodeSummary; preview: CommandTemplatePreview };
   const [templateReview, setTemplateReview] = useState<TemplateReview | null>(null);
   const [templateState, setTemplateState] = useState<{ source: ApiClient; reading: boolean; error: ApiError | null; task: TaskRecord | null }>({ source: client, reading: false, error: null, task: null });
   const templateContext = useRef({ source: client, node: selectedNode, list: nodes.data, generation: current.current.generation, form });
@@ -338,19 +338,31 @@ export function SystemPage() {
     invalidateCommand(); invalidateTuning(); invalidateCleanup(); invalidateDD();
     setKernelSelection(null); setDefaultSelection(null); setRebootSelection(null); setUpgradeSelection(null);
     // The private request is a memory copy; the preview contains only the public projection.
-    const target = selectedNode, list = nodes.data, generation = current.current.generation, token = templateToken.current;
+    const node = selectedNode, list = nodes.data, generation = current.current.generation, token = templateToken.current;
+    const isCurrentReview = () => {
+      const now = templateContext.current;
+      return current.current.mounted && now.source === client && now.node === node && now.list === list && now.generation === generation && templateToken.current === token;
+    };
     const input: CommandTemplateInput = { template_version: '1', params: { ...form.params } };
     templatePrivate.current = input;
     // Keep the private input while reviewing; every invalidation clears it.
     setTemplateForm({ ...form, params: { ...input.params } });
     setTemplateState(s => ({ ...s, source: client, reading: true, error: null }));
-    const result = await client.previewCommandTemplate(target.id, form.id, input);
-    const now = templateContext.current;
-    if (!current.current.mounted || now.source !== client || now.node !== target || now.list !== list || now.generation !== generation || templateToken.current !== token) return;
-    setTemplateState(s => ({ ...s, source: client, reading: false, error: result.ok ? null : result.error }));
-    if (result.ok && result.value.node_id === target.id && result.value.template_id === form.id && result.value.template_version === '1' && result.value.ssh_username) {
-      const next = { source: client, node: target, list, generation, token, input, preview: result.value };
+    const saved = await client.listNodes();
+    if (!isCurrentReview()) return;
+    const target = saved.ok ? saved.value.find(item => item.id === node.id) : undefined;
+    if (!target) {
+      const error: ApiError = saved.ok ? { phase: 'not_found', cause: 'not_found', message: 'Selected Node is no longer saved' } : saved.error;
+      invalidateTemplate();
+      setTemplateState(s => ({ ...s, source: client, error }));
+      return;
+    }
+    const result = await client.previewCommandTemplate(node.id, form.id, input);
+    if (!isCurrentReview()) return;
+    if (result.ok && result.value.node_id === node.id && result.value.template_id === form.id && result.value.template_version === '1' && result.value.ssh_username) {
+      const next = { source: client, node, list, generation, token, input, target, preview: result.value };
       templateCurrent.current = next; setTemplateReview(next);
+      setTemplateState(s => ({ ...s, reading: false }));
     } else { invalidateTemplate(); setTemplateState(s => ({ ...s, source: client, error: result.ok ? { phase: 'fetch', cause: 'invalid_response', message: 'Template preview is invalid' } : result.error })); }
   };
   const confirmTemplate = async () => {
@@ -639,7 +651,9 @@ export function SystemPage() {
         onReview: () => { if (!pending.current && selectedNode && nodes.data && preset === 'bbr-fq-tfo') { invalidateCommand(); invalidateCleanup(); invalidateDD(); setKernelSelection(null); setDefaultSelection(null); setRebootSelection(null); setUpgradeSelection(null); setTuningSelection({ generation: current.current.generation, source: client, node: selectedNode, list: nodes.data, preset }); } },
         onCancel: () => { invalidateTuning(); invalidateCleanup(); invalidateDD(); }, onConfirm: confirmTuning }}
       customCommand={customCommand}
-      commandTemplates={{ templates: templateCatalog.source === client ? templateCatalog.templates : null, loading: templateCatalog.source !== client || templateCatalog.loading, templateId: form.id, params: form.params, reading: templateState.source === client && templateState.reading, pending: aptState.pending, preview: selectedTemplate?.preview ?? null, error: templateState.source === client ? templateState.error ?? templateCatalog.error : null, task: templateState.source === client ? templateState.task : null,
+      commandTemplates={{ templates: templateCatalog.source === client ? templateCatalog.templates : null, loading: templateCatalog.source !== client || templateCatalog.loading, templateId: form.id, params: form.params, reading: templateState.source === client && templateState.reading, pending: aptState.pending,
+        review: selectedTemplate ? { target: selectedTemplate.target, preview: selectedTemplate.preview } : null,
+        error: templateState.source === client ? templateState.error ?? templateCatalog.error : null, task: templateState.source === client ? templateState.task : null,
         onTemplate: id => {
           if (current.current.mounted && templateContext.current.form === form && !pending.current) {
             invalidateReviewsForTemplateEdit(true);

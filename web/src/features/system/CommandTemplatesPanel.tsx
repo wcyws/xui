@@ -5,12 +5,14 @@ import { ErrorBlock } from '../../components';
 export interface CommandTemplatesControl {
   templates: CommandTemplate[] | null; loading: boolean; templateId: string;
   params: Record<string, string>; reading: boolean; pending: boolean;
-  preview: CommandTemplatePreview | null; error: ApiError | null; task: TaskRecord | null;
+  review: { target: NodeSummary; preview: CommandTemplatePreview } | null;
+  error: ApiError | null; task: TaskRecord | null;
   onTemplate: (id: string) => void; onParam: (name: string, value: string) => void;
   onReview: () => void; onCancel: () => void; onConfirm: () => void;
 }
 export function CommandTemplatesPanel({ node, control: c }: { node?: NodeSummary; control: CommandTemplatesControl }) {
   const template = c.templates?.find(t => t.id === c.templateId);
+  const { target, preview } = c.review ?? {};
   return <section className="panel" aria-label="受控命令模板">
     <h2>受控命令模板</h2>
     {c.loading ? <p>正在读取模板目录…</p> : null}
@@ -25,14 +27,14 @@ export function CommandTemplatesPanel({ node, control: c }: { node?: NodeSummary
       <p>{p.help}</p>
     </div>)}
     <button type="button" disabled={!node || !template || c.pending || c.reading} onClick={c.onReview}>{c.reading ? '正在核对…' : '核对模板命令'}</button>
-    {node && c.preview ? <div role="dialog" aria-label="确认模板命令">
-      <p>目标：{node.alias} · {node.id} · {node.host}:{node.sshPort} </p>
-      <p>SSH 登录账号（本次核对）：{c.preview.ssh_username}；命令由 root Agent 子进程执行。</p>
-      {c.preview.template_id === 'https-basic-status' ? <p>HTTPS Basic 用户名：{c.preview.params.username}</p> : null}
-      <p>{c.preview.template_id} · version {c.preview.template_version}</p>
-      <pre>{c.preview.display_command}</pre><pre>{c.preview.display_stdin}</pre>
+    {node && target && preview ? <div role="dialog" aria-label="确认模板命令">
+      <p>目标：{target.alias} · {target.id} · {target.host}:{target.sshPort} </p>
+      <p>SSH 登录账号（本次核对）：{preview.ssh_username}；命令由 root Agent 子进程执行。</p>
+      {preview.template_id === 'https-basic-status' ? <p>HTTPS Basic 用户名：{preview.params.username}</p> : null}
+      <p>{preview.template_id} · version {preview.template_version}</p>
+      <pre>{preview.display_command}</pre><pre>{preview.display_stdin}</pre>
       <p>执行使用当前 Node 的凭据与信任配置；本次核对不冻结后续配置。</p>
-      <p>{c.preview.effect}</p><p>{c.preview.output_policy}</p>
+      <p>{preview.effect}</p><p>{preview.output_policy}</p>
       <button type="button" disabled={c.pending} onClick={c.onCancel}>取消模板执行</button>
       <button type="button" disabled={c.pending} onClick={c.onConfirm}>{c.pending ? '正在提交…' : '确认执行模板'}</button>
     </div> : null}

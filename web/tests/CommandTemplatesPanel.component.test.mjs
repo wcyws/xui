@@ -11,7 +11,7 @@ try {
  const template={id:'https-basic-status',version:'1',name:'HTTPS',parameters:['url','username','password'].map(name=>({name,label:name,type:'string',required:true,secret:name==='password',help:''})),effect:'request',output_policy:'status'};
  const reads=[],runs=[]; let settleRead,settleRun;
  const ok=value=>({ok:true,value});
- const api={listNodes:async()=>ok([node,{...node,id:'other'}]),listAvailableKernels:async()=>ok([]),getKernelDefault:async()=>({ok:false,error:{phase:'fetch',cause:'unavailable',message:'fixture'}}),listCommandPresets:async()=>ok([]),listCommandTemplates:async()=>ok([template]),
+ const api={listNodes:async()=>ok([{...node},{...node,id:'other'}]),listAvailableKernels:async()=>ok([]),getKernelDefault:async()=>({ok:false,error:{phase:'fetch',cause:'unavailable',message:'fixture'}}),listCommandPresets:async()=>ok([]),listCommandTemplates:async()=>ok([template]),
  previewCommandTemplate:(n,id,input)=>{reads.push({n,id,input:structuredClone(input)});return new Promise(r=>settleRead=r);},
  runCommandTemplate:(n,id,input)=>{runs.push({n,id,input:structuredClone(input)});return new Promise(r=>settleRun=r);}};
  const wrap=source=>React.createElement(ApiProvider,{client:source},React.createElement(SystemPage));
@@ -259,6 +259,62 @@ try {
  assert.equal(Boolean(button('确认删除')),false);
  assert.ok(view().includes(savedPreset.name) && view().includes(savedPreset.command));
  await act(async()=>renderer.unmount());
+
+ const savedTarget = { ...node, alias: 'Saved Node B', host: 'saved-b.example.test', sshPort: 29547 };
+ const listError = { phase: 'network', cause: 'unreachable', message: 'Saved Node list could not be read' };
+ const targetPreviews = [], targetRuns = [];
+ let nodeReads = 0;
+ let readNodes = async () => ok([node]);
+ const targetClient = {
+   ...api,
+   listNodes: () => { nodeReads += 1; return readNodes(); },
+   previewCommandTemplate: async (nodeId, templateId) => {
+     targetPreviews.push([nodeId, templateId]);
+     return ok(preview());
+   },
+   runCommandTemplate: async nodeId => {
+     targetRuns.push(nodeId);
+     return { ok: false, error: listError };
+   },
+ };
+ await act(async () => { renderer = TestRenderer.create(wrap(targetClient)); });
+ await fill();
+ readNodes = async () => ok([{ ...node, id: 'other' }, savedTarget]);
+ await click('核对模板命令');
+ const freshDialog = renderer.root.findByProps({ role: 'dialog', 'aria-label': '确认模板命令' });
+ const [targetRow, loginRow] = freshDialog.findAllByType('p');
+ assert.equal(targetRow.children.join(''), '目标：Saved Node B · Juniper-node · saved-b.example.test:29547 ');
+ assert.ok(loginRow.children.join('').includes(preview().ssh_username));
+ assert.equal(field('system-node').props.value, node.id);
+ assert.equal(field('system-node').findAllByType('option')[1].children.join(''), 'Juniper (Juniper-node)');
+ assert.equal(nodeReads, 2);
+ const oldTargetConfirm = button('确认执行模板').props.onClick;
+
+ for (const [result, message] of [
+   [{ ok: false, error: listError }, listError.message],
+   [ok([{ ...node, id: 'other' }]), 'Selected Node is no longer saved'],
+ ]) {
+   readNodes = async () => result;
+   await click('核对模板命令');
+   assert.equal(button('确认执行模板'), undefined);
+   assert.equal(button('核对模板命令').props.disabled, false);
+   assert.ok(view().includes(message));
+   assert.equal(field('template-username').props.value, input.username);
+   assert.equal(field('template-password').props.value, '');
+ }
+ await act(async () => oldTargetConfirm());
+
+ let settleNodes, pendingTargetReview;
+ readNodes = () => new Promise(resolve => { settleNodes = resolve; });
+ await act(async () => { pendingTargetReview = button('核对模板命令').props.onClick(); });
+ assert.ok(button('正在核对…').props.disabled);
+ await change('template-username', 'edited during target read');
+ await act(async () => { settleNodes(ok([savedTarget])); await pendingTargetReview; });
+ assert.equal(button('确认执行模板'), undefined);
+ assert.equal(field('template-username').props.value, 'edited during target read');
+ assert.deepEqual(targetPreviews, [[node.id, template.id]]);
+ assert.deepEqual(targetRuns, []);
+ await act(async () => renderer.unmount());
 
  await act(async()=>{renderer=TestRenderer.create(wrap(api));});
  assert.equal(field('system-node').props.value,'');assert.equal(field('command-template').props.value,'');
