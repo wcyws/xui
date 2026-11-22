@@ -121,15 +121,15 @@ export function NodeOnboarding({ nodes, onCreated, onUpdated, nodesReady = true,
     onCredentialsChanged?.();
   };
   const deleteBusy = !selectedCredential || deletingCredentials.includes(credential) || savingCredentials.includes(credential) || pendingCredentials.includes(credential) || !!editingCredential || busy || (node?.credentialId === credential && (managementBusy || installing));
-  return <section className="node-onboarding" aria-label="Node 添加与管理">
-    <h2>添加与管理 Node</h2>
+  return <section className="node-onboarding panel" aria-label="节点接入">
+    <h2>节点接入</h2>
     {error ? <><ErrorBlock error={error} title="Node 管理请求失败" /><p>{error.code} {error.requestId}</p></> : null}
     {message ? <p role="status">{message}</p> : null}
     {savedCredential ? <p aria-label="已保存凭据">已保存凭据：{savedCredential.name} · {savedCredential.type} · {savedCredential.id}</p> : null}
     {credentialError ? <><ErrorBlock error={credentialError} title="凭据列表重读失败" /><p>已保存结果以原保存回包为准；请显式重读凭据列表。</p></> : null}
     <button onClick={() => { closeDelete(); setEditingCredential(null); readCredentials(true); onCredentialsChanged?.(); }}>重读凭据列表</button>
     <fieldset disabled={busy || loadingCredentials}>
-      <legend>1. 选择或创建凭据</legend>
+      <legend>SSH 凭据</legend>
       {loadingCredentials ? <p role="status">正在读取凭据…</p> : null}
       <label>SSH 凭据 <select aria-label="SSH 凭据" value={credential} onChange={(e) => { setEditingCredential(null); closeDelete(); setCredential(e.target.value); }}>
         <option value="">请选择凭据</option>
@@ -140,28 +140,29 @@ export function NodeOnboarding({ nodes, onCreated, onUpdated, nodesReady = true,
       <button disabled={deleteBusy} onClick={() => { if (deleteBusy) return; setDeletingCredential(selectedCredential ?? null); onDeleteTargetChange?.(credential); setMessage(''); }}>删除此凭据</button>
       <details><summary>创建凭据</summary>
         <label>凭据名称 <input aria-label="凭据名称" value={input.name} onChange={(e) => setInput({ ...input, name: e.target.value })} /></label>
-        <label>凭据类型 <select aria-label="凭据类型" value={input.type} onChange={(e) => setInput({ ...input, type: e.target.value as CreateCredentialInput['type'] })}><option value="password">password</option><option value="private_key">private_key</option></select></label>
+        <label>凭据类型 <select aria-label="凭据类型" value={input.type} onChange={(e) => setInput({ ...input, type: e.target.value as CreateCredentialInput['type'] })}><option value="password">密码</option><option value="private_key">私钥</option></select></label>
         <label>SSH 用户名 <input aria-label="SSH 用户名" autoComplete="off" value={input.username} onChange={(e) => setInput({ ...input, username: e.target.value })} /></label>
         <label>{input.type === 'password' ? 'SSH 密码' : 'SSH 私钥'} {input.type === 'password'
-          ? <input aria-label="SSH secret" type="password" autoComplete="new-password" value={input.secret} onChange={(e) => setInput({ ...input, secret: e.target.value })} />
-          : <textarea aria-label="SSH secret" autoComplete="off" value={input.secret} onChange={(e) => setInput({ ...input, secret: e.target.value })} />}</label>
+          ? <input aria-label="SSH 密码" type="password" autoComplete="new-password" value={input.secret} onChange={(e) => setInput({ ...input, secret: e.target.value })} />
+          : <textarea aria-label="SSH 私钥" autoComplete="off" value={input.secret} onChange={(e) => setInput({ ...input, secret: e.target.value })} />}</label>
         <button disabled={busy || !!editingCredential || !input.name || !input.username || !input.secret} onClick={createCredential}>保存新凭据</button>
       </details>
     </fieldset>
     {deletingCredential ? <CredentialDelete credential={deletingCredential} onCancel={closeDelete} onDeleted={credentialDeleted} onUnchecked={deletionUnchecked} onPendingChange={(id, pending) => onDeletePendingChange?.(id, pending)} /> : null}
     {editingCredential ? <CredentialEdit credential={editingCredential} onCancel={() => setEditingCredential(null)} onSaved={credentialSaved} onAuthChanged={authChanged} onPendingChange={credentialPending} /> : null}
     <fieldset disabled={busy}>
-      <legend>2. 创建持久 Node</legend>
+      <legend>添加节点</legend>
       <label>Node 名称 <input aria-label="Node 名称" value={alias} onChange={(e) => setAlias(e.target.value)} /></label>
       <label>SSH 地址 <input aria-label="SSH 地址" value={host} onChange={(e) => setHost(e.target.value)} /></label>
       <label>SSH 端口 <input aria-label="SSH 端口" type="number" min="1" max="65535" value={port} onChange={(e) => setPort(e.target.value)} /></label>
       <button disabled={busy || loadingCredentials || !!credentialError || (!selectedCredential || deletingCredentials.includes(credential) || savingCredentials.includes(credential) || pendingCredentials.includes(credential) || editingCredential?.id === credential) || !alias || !host || !port} onClick={createNode}>创建 Node</button>
       <p>保存后使用持久地址执行管理动作；修改这些创建输入不会修改已有 Node。</p>
     </fieldset>
-    <label>管理已有 Node <select aria-label="管理已有 Node" disabled={!nodesReady || busy || installing} value={selected} onChange={(e) => { setEditing(false); setEditingCredential(null); setManagementBusy(false); setSelected(e.target.value); }}>
+    <label>选择管理节点 <select aria-label="管理已有 Node" disabled={!nodesReady || busy || installing} value={selected} onChange={(e) => { setEditing(false); setEditingCredential(null); setManagementBusy(false); setSelected(e.target.value); }}>
       <option value="">请选择 Node</option>
       {nodes.map((n) => <option key={n.id} value={n.id} disabled={deletingNodes.includes(n.id)}>{n.alias} · {n.host}:{n.sshPort} · {n.id}</option>)}
     </select></label>
+    {node && <a href={`/nodes/${encodeURIComponent(node.id)}/xray`}>编辑此节点的 Xray 配置</a>}
     {node ? <button disabled={!nodesReady || deletingNodes.includes(node.id) || editingNodes.includes(node.id) || managementNodes.includes(node.id) || busy || installing || managementBusy || pendingCredentials.includes(node.credentialId) || editing || !!editingCredential} onClick={() => { if (nodesReady && !deletingNodes.includes(node.id) && !editingNodes.includes(node.id) && !managementNodes.includes(node.id)) setEditing(true); }}>编辑此 Node</button> : null}
     {node && editing ? <NodeEdit key={node.id} refreshKey={refreshKey} blocked={!nodesReady || deletingNodes.includes(node.id) || editingNodes.includes(node.id) || managementNodes.includes(node.id)} onNodePendingChange={(id, pending) => onNodePendingChange?.(id, pending, 'edit')} credentialRefreshKey={credentialRefreshKey} deletingCredentials={deletingCredentials} savingCredentials={savingCredentials} onSavePendingChange={onSavePendingChange} node={node} onCancel={() => setEditing(false)} onSaved={saved => { setEditing(false); setMessage(`Node 已持久保存：${saved.ID}`); onUpdated?.(saved); }} /> : null}
     {node ? <PersistedNodeManagement key={JSON.stringify([node.id, node.host, node.sshPort, node.credentialId])} node={node} refreshKey={refreshKey} authRevision={authRevision} editing={!nodesReady || deletingNodes.includes(node.id) || editingNodes.includes(node.id) || managementNodes.includes(node.id) || editing || editingCredential?.id === node.credentialId || pendingCredentials.includes(node.credentialId)} onNodePendingChange={(id, pending) => onNodePendingChange?.(id, pending, 'management')} onBusyChange={setManagementBusy} onEdit={() => setReceiptRevision((value) => value + 1)} onBootstrapStart={() => { setAcceptedTask(null); setInstalling(true); }} onBootstrapEnd={(task) => { if (active.current && currentSource.current === client && sourceGeneration.current === sourceToken) { setInstalling(false); if (task) setAcceptedTask(task); } }} /> : null}
@@ -231,7 +232,7 @@ function PersistedNodeManagement({ node, authRevision, refreshKey, editing, onNo
     {test ? <pre>{JSON.stringify(test, null, 2)}</pre> : null}
     {challenge ? <SSHTrustConfirmation challenge={challenge} busy={busy || editing} onConfirm={confirm} onCancel={() => { setChallenge(null); setMessage('已取消确认，信任未更改。'); }} /> : null}
     <fieldset disabled={busy || editing}>
-      <legend>3. 管理基础安装</legend>
+      <legend>初始化管理环境</legend>
       <p>只安装 Node 管理基础；业务配置仍需另行保存与 Push。未知已有安装继续拒绝覆盖。</p>
       <label>Node release <select aria-label="Node release" value={release} onChange={(e) => { setRelease(e.target.value); onEdit(); }}><option value="">请选择精确版本</option><option value="v0.1.3">v0.1.3</option></select></label>
       <label>Core type <select aria-label="Core type" value={core} onChange={(e) => { setCore(e.target.value); onEdit(); }}><option value="">请选择 Core</option><option value="xray">xray</option></select></label>

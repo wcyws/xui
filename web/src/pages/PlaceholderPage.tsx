@@ -1,25 +1,11 @@
-/**
- * Generic placeholder for reserved route slots (Wave 3-5 pages). The route is
- * reachable so the nav is consistent, but content is intentionally not
- * implemented in this milestone.
- */
-
 import { PageHeader } from '../components';
 
-export interface PlaceholderPageProps {
-  title: string;
-  /** Wave this page belongs to, e.g. "Wave 3". */
-  wave?: string;
-}
-
-export function PlaceholderPage({ title, wave }: PlaceholderPageProps) {
-  return (
-    <div className="page">
-      <PageHeader title={title} subtitle="Reserved route — content not implemented yet" />
-      <p className="muted">
-        {wave ? `${wave}: ` : ''}This page is an empty slot. It will be implemented in a later
-        milestone.
-      </p>
-    </div>
-  );
+export function PlaceholderPage() {
+  return <div className="page">
+    <PageHeader title="导出" subtitle="选择数据来源，在对应工作区导出。" />
+    <nav className="workflow-links" aria-label="导出入口">
+      <a href="/clients"><strong>客户端订阅</strong><span>按节点绑定导出，或汇总为 ZIP 文件</span></a>
+      <a href="/xray"><strong>节点配置草稿</strong><span>选择节点后导出已保存的草稿</span></a>
+    </nav>
+  </div>;
 }
