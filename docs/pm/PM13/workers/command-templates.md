@@ -8,6 +8,10 @@
 
 稳定 `SUPERVISOR` 管理 `PM13-2250`。PM 负责产品集成、独立终验、合并和 VM23 资源管理，直属 `W13-command-templates-2251` 是 VM23 唯一写入者。当前绑定查 role-mailbox 的对应 Role；交接决定 4957、4959 及回执 4968、4969 记录了两次换绑和逐字段保管核回。
 
+**5220 已上线并独验。** [System 试用](http://10.1.2.5:18252/system) 的生产源为 `40311863`，公开准备入口为 `91c3d075`，冻结合同为 `b39b6cca`。选 **Journal Demo → 读取 HTTPS 状态**，输入 `https://127.0.0.1:32515/pm5220-larch-[1-2]`、演示账号 `demo` 和公开演示密码 `DemoStatus-2250`。核对框显示版本 2、含 `--globoff` 的完整命令、原 URL 和遮盖的密码。明确确认一次后点“查看原模板任务”。PM 正常浏览器一次预览、一次 run、一次 202；独立接收器只记录一次字面路径的成功 GET，两个展开路径各零。详情同号，succeeded/completed、stdout 为 `200` 加换行、stderr 空、exit_code 0、output_complete=true，全库 Task 2→3。[本次真实 HTTPS v2 Task](http://10.1.2.5:18252/tasks?task_id=360f91f07993161eab23b1a05fb4f915)
+
+PM 与 W 分别在实施前封存本次独立预期。PM 从干净入口新制包，六程序内置源与摘要、四项嵌入资源、Chromium 141 实启校验通过。实际包内 Controller 与接收端已在原试用来宾运行；数据库与 key 原位保留。旧 HTTPS v1 preview/run 与仅端口的空主机分别返回 400，拒绝阶段零新增 Task；DNS 与 IPv6 合法目标预览分别返回 200。旧 HTTPS 与 journal 原 ID 均经 GET 和页面详情核回原版本 1 与原结果。旧 HTTPS、两套来宾及原机六步沿各自版本和场地记录。VM22 继续承载试用，临时部署通道已关闭；VM23 两门和原机终验沿原合同。
+
 **5220 当前合同与版本。** HTTPS 模板 ID 仍为 `https-basic-status`，当前版本改为字符串 `2`；`journal-unit` 继续为 `1`。HTTPS v2 的固定 shell 只在首参数 `-q` 后插入 `--globoff`，其余命令字节、两行 stdin、public/secret 投影、TLS、输出与退出规则均沿用下文历史 v1 首合同。一次确认只对核对的字面 URL 发一次 Basic GET，URL 必须有非空 hostname。新目录、预览、执行、System 与新 Task 均取对应模板版本；HTTPS v1 请求须在受理前拒绝。原 v1 Task 依原 ID、当时版本、命令和结果回看。线上版本以实际部署收据为准。
 
 原唯一 W 在原有产品、测试及运行材料路径完成同一修正，按实际依赖更新 API、领域、System、目录解析、材料与相应定版；原 PM 负责集成、核包和 VM22 独立试用升级。两位作者分别在新位置、实施前由本合同独立封存预期，旧原件按版本保留。核正常页面、单次明确确认与独立接收端原 URL 的唯一 GET、Task 遮盖及真实结果、旧版拒绝、原 v1 历史和空主机。VM23 保管及原机关口见下文。
@@ -579,7 +583,7 @@ C02-F01 新增三条薄领域路由，沿原 common request_id/no-store/envelope
 | 路由 | 输入 | 输出与副作用 |
 |---|---|---|
 | GET `/api/v1/system/command-templates` | bodyless/queryless | 200 `{templates:[...]}`；每项恰 `id/version/name/parameters/effect/output_policy`，参数项恰 `name/label/type/required/secret/help`；type 为 string/integer。固定上述两项，零 Node/Task/SSH |
-| POST `/api/v1/nodes/{id}/command-templates/{template}/preview` | 恰 `{template_version:"1",params:{...}}`，版本与当前目录准确匹配 | Node.Get → 当前CredentialID对应同库CredentialGetter.Get/C01-F58，仅提取Username + 参数验证 + 纯renderer；200恰 `node_id/template_id/template_version/params/display_command/display_stdin/effect/output_policy/ssh_username` 九字段。params 是公开参数投影；journal 的 display_stdin 为空字符串，HTTPS 为 masked 配置。零 Task/admission/SSH |
+| POST `/api/v1/nodes/{id}/command-templates/{template}/preview` | 恰 `template_version`（字符串）及 `params`（对象），版本与当前目录准确匹配（journal 1、HTTPS 2） | Node.Get → 当前CredentialID对应同库CredentialGetter.Get/C01-F58，仅提取Username + 参数验证 + 纯renderer；200恰 `node_id/template_id/template_version/params/display_command/display_stdin/effect/output_policy/ssh_username` 九字段。params 是公开参数投影；journal 的 display_stdin 为空字符串，HTTPS 为 masked 配置。零 Task/admission/SSH |
 | POST `/api/v1/nodes/{id}/command-templates/{template}/run` | 与 preview 同一精确 body，重新核版本/Node/参数 | 原 202/no-store 的 queued 九字段 Task，kind `node.command.template`，node_id 匹配。C25-F10 只接受一次本进程 admission；202 只证明接受 |
 
 账号专用公开边界已由SUP4160明确：只在本能力preview/对应确认视图展示准确ssh_username；来源为本次Node的CredentialID→同构造根现DB的CredentialGetter/C01-F58→实体Username。repo内部会读取opaque密文，不能称没有读取密文；只提取账号，不解密secret、不调用AuthResolver/SecretCodec、SSH/CLI/Agent，不开DB/写repo/缓存，不公开或记录整个实体。缺Node/凭据、空/不可用账号或repo失败按现本能力安全错误规则处理，零Task/admission/SSH，不猜默认账号或返回可确认的伪成功。
