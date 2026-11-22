@@ -8,6 +8,12 @@
 
 稳定 `SUPERVISOR` 管理 `PM13-2250`。PM 负责产品集成、独立终验、合并和 VM23 资源管理，直属 `W13-command-templates-2251` 是 VM23 唯一写入者。当前绑定查 role-mailbox 的对应 Role；交接决定 4957、4959 及回执 4968、4969 记录了两次换绑和逐字段保管核回。
 
+**5217 试用与交付基线。** 评审范围为 main 合并基点 `7d56105b` 至 `a11768eb`，共 46 个差量路径。产品目录与 `756754bc` 相同，运行入口为 `e25269f0`。管理员可在 [System 试用页](http://10.1.2.5:18252/system) 选 Journal Demo，预览、确认后点击原任务链接。已核 [journal 实际日志和退出](http://10.1.2.5:18252/tasks?task_id=070ad5f2eddfd1b838be36f2c6f75c9a) 与 [HTTPS 状态和退出](http://10.1.2.5:18252/tasks?task_id=1758ccba53ac03b5c56b17e3c2627050)。完整输入及遮盖见本节 5212、5215；六例、重开与独立来宾归还见 5209。VM23 的原对象归属、两步归还、W/PM 原机六步及 PM 终验合并仍待原链。
+
+**Standards。** 复用 5015 在 `70b2e807` 对生产注册、Task 调度、SSH→CLI→Agent、退出分类及同库回看的独核。后续生产差量限于 SystemPage、CommandTemplatesPanel 和 CommandPresetsPanel；当前 client 按 ID 读取目标，有效核对使旧确认及回调失效。快捷面板两个接点分别有 5115、5128 的分工。差量中没有新迁移或第二套执行链。PM 在评审版重跑公开投影、受理与反馈、严格请求解码、生产组合四项 Go 测试，三个包均通过。对 main 的全差量空白检查通过。
+
+**Spec。** HTTPS v1 的单次目标约束与固定命令冲突。领域层接受带方括号区间的查询串，原字节进入两行 curl 配置。固定 shell 未关闭 URL 展开，curl 的 GLOBBING 规则会将区间解释成多个请求目标，无法保证只向所示 URL 发一次 GET。此结论来自产品源和 curl 语义；现有固定演示 URL 实收一次。首合同冻结完整 shell 和两行 stdin，正常入口逐字比较独立预期的 display_command。建议稳定主管裁定加入 `--globoff` 的版本衔接，保留旧包与两位作者原封预期，由原 W 实施、PM 独验。另有独立可修缺项：Go 将仅有端口的 authority 解析为非空 Host、空 Hostname，当前校验接受该值，违反 host 必填。PM 委任原唯一 W 在既有 `internal/controller/systemops/command_templates.go` 与同目录 `command_templates_test.go` 修正此校验，核有效普通主机及 IPv6。原 PR 表单待 Submit，按当前 head 查询 GitHub 全状态尚无 PR 编号。
+
 产品提交 `b039348cf2d61ad21460d51af56bde163c93dac5` 已发布到 `codex/pm13-command-templates-2250`。其 28 个有差量的产品或测试文件和 5 项运行材料已集成，合同的 36 个产品、测试与材料路径均与修正版 `03597f63` 一致。草稿 PR 原请求待 Submit。
 
 管理员在 System 选择已保存的 Node 和模板，核对命令、公开 stdin、执行账号与影响后可取消或确认。确认接入原 Task，结果及日志从 Tasks 回看。normal04 原停点是模板选择超时。修正六字段目录校验后，PM 在本地生产页面实际读到两种模板，HTTPS 预览后取消，秘密输入清空，模板 run 请求和新增 Task 均为 0。原失败和独审出处见下方 SUP4739、4741、4746 记录。
