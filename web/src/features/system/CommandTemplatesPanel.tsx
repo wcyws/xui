@@ -39,6 +39,6 @@ export function CommandTemplatesPanel({ node, control: c }: { node?: NodeSummary
       <button type="button" disabled={c.pending} onClick={c.onConfirm}>{c.pending ? '正在提交…' : '确认执行模板'}</button>
     </div> : null}
     {c.error ? <ErrorBlock error={c.error} title="未确认模板结果" /> : null}
-    {c.task ? <p>任务已接受：{c.task.node_id} · {c.task.kind} · <a href={`/tasks?task_id=${encodeURIComponent(c.task.id)}`}>查看原模板任务 {c.task.id}</a>。接受不等于执行完成；未知结果不自动重发。</p> : null}
+    {c.task ? <p>{c.error ? '先前任务已接受：' : '任务已接受：'}{c.task.node_id} · {c.task.kind} · <a href={`/tasks?task_id=${encodeURIComponent(c.task.id)}`}>查看原模板任务 {c.task.id}</a>。接受不等于执行完成；未知结果不自动重发。</p> : null}
   </section>;
 }

@@ -340,5 +340,56 @@ try {
  await act(async()=>oldRefresh());await act(async()=>settleRun(ok({id:'late-task',node_id:node.id,kind:'node.command.template',status:'queued'})));assert.ok(!view().includes('late-task'));assert.equal(runs.length,1);
  await review();await act(async()=>{button('确认执行模板').props.onClick();});await act(async()=>settleRun(ok({id:'accepted-task',node_id:node.id,kind:'node.command.template',status:'queued'})));assert.ok(view().includes('accepted-task'));assert.equal(field('template-password').props.value,'');
  const settle=await begin();await act(async()=>renderer.unmount());await act(async()=>settle(ok(preview())));assert.equal(runs.length,2);
+
+ const acceptedJournal = { id: 'accepted /journal A?', node_id: node.id, kind: 'node.command.template', status: 'queued' };
+ const unknownJournal = { ok: false, error: { phase: 'network', cause: 'unreachable', message: 'Template response was not received' } };
+ const journalPreviews = [], journalRuns = [];
+ let journalResult = unknownJournal;
+ const attributionClient = {
+   ...api,
+   listCommandTemplates: async () => ok([journal]),
+   previewCommandTemplate: async (id, templateId, request) => {
+     journalPreviews.push([id, templateId, request]);
+     return ok({ ...preview(), template_id: templateId, params: request.params, display_command: 'journalctl', display_stdin: '' });
+   },
+   runCommandTemplate: async (id, templateId, request) => {
+     journalRuns.push([id, templateId, request]);
+     return journalResult;
+   },
+ };
+ const submitJournal = async unit => {
+   await change('template-unit', unit);
+   await click('核对模板命令');
+   await click('确认执行模板');
+ };
+ await act(async () => { renderer = TestRenderer.create(wrap(attributionClient)); });
+ await change('system-node', node.id);
+ await selectJournal();
+ await editLines();
+ const templatePanel = renderer.root.findByProps({ 'aria-label': '受控命令模板' });
+ const outcome = () => ({
+   hints: templatePanel.findAllByProps({ className: 'error-block__title' }).map(title => title.children.join('')),
+   links: templatePanel.findAllByType('a').map(link => [link.children.join(''), link.props.href]),
+ });
+ const acceptedLink = [['查看原模板任务 ' + acceptedJournal.id, '/tasks?task_id=accepted%20%2Fjournal%20A%3F']];
+ await submitJournal('first-unknown.service');
+ assert.deepEqual(outcome(), { hints: ['未确认模板结果'], links: [] });
+ journalResult = ok(acceptedJournal);
+ await submitJournal('accepted-a.service');
+ assert.deepEqual(outcome(), { hints: [], links: acceptedLink });
+ const acceptanceText = () => templatePanel.findAllByType('a')[0].parent.children[0];
+ assert.equal(acceptanceText(), '任务已接受：');
+ journalResult = unknownJournal;
+ await submitJournal('unknown-b.service');
+ assert.equal(field('template-unit').props.value, 'unknown-b.service');
+ assert.equal(button('确认执行模板'), undefined);
+ assert.deepEqual(outcome(), { hints: ['未确认模板结果'], links: acceptedLink });
+ assert.equal(acceptanceText(), '先前任务已接受：');
+ const expectedJournalRequests = ['first-unknown.service', 'accepted-a.service', 'unknown-b.service'].map(unit =>
+   [node.id, journal.id, { template_version: journal.version, params: { ...journalParams, unit } }]);
+ assert.deepEqual(journalPreviews, expectedJournalRequests);
+ assert.deepEqual(journalRuns, expectedJournalRequests);
+ await act(async () => { renderer.unmount(); });
+
  console.log('Command templates System/confirm/account/ABA/pending/secret: PASS');
 } finally {await vite.close();}
