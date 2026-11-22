@@ -21,10 +21,11 @@ private Juniper seal or PM's Cedar oracle.
 
 ## Local preparation
 
-From a clean checkout with commit `2ce8be598e574aa53b4c89f94e2f2ef3334ee234`
-available, place your sealed case file and preparation directory under the
-same private parent in this checkout's `.local` directory. Use the current
-session's `CODEX_THREAD_ID`. For example:
+Use a clean checkout containing the updated preparation entry, with fixed
+source commit `f9700340d5d5d7c813eb1ea280f312d87a2d8609` available locally.
+Place your sealed case file and preparation directory under the same private
+parent in this checkout's `.local` directory. Use the current session's
+`CODEX_THREAD_ID`. For example:
 
 ~~~sh
 python3 tools/pm13-command-templates/run.py --prepare-only \
@@ -32,18 +33,18 @@ python3 tools/pm13-command-templates/run.py --prepare-only \
   --run "$PWD/.local/my-preparation/prepared"
 ~~~
 
-A new directory builds from the fixed product source `2ce8be59`. Starting
-template review dismisses the existing deletion confirmation for a saved
-command preset. Opening deletion review also dismisses the existing template
-confirmation. This source includes the reviewed Controller seed for the
-isolated guest. The preparation records Task revision `0caf5bd7`, whose
-command-template Task file is identical in the fixed product commit.
+A new directory builds from `f9700340`, which includes the reviewed Controller
+seed and the normal-run browser check for the full visible target row. Before
+the final confirmation, the check compares the row with the Node alias and ID
+from the seal and the host and SSH port passed to the seed. Preparation records
+Task revision `4469e693`, whose Task file is identical in the fixed source.
 
 Use a new directory for this revision. Retain earlier packages, including
-`a460c08e` / `17d39b72`, `d82d3001` / `b92a82e1`, `c5dc7d9b` / `b958ea4d`
-and `2f37142f` / `bed1143e`, with the evidence and entry versions that built
-them. These references apply to local and isolated-guest preparation. The
-historical VM23 entry uses its original Task contract and assigned window.
+`2ce8be59` / `0caf5bd7`, `a460c08e` / `17d39b72`, `d82d3001` / `b92a82e1`,
+`c5dc7d9b` / `b958ea4d` and `2f37142f` / `bed1143e`, with the evidence and
+entry versions that built them. These references apply to local and
+isolated-guest preparation. The historical VM23 entry uses its original Task
+contract and assigned window.
 
 An existing preparation directory is checked in place against the current
 fixed source, Task revision, author and sealed input. The entry rejects an
