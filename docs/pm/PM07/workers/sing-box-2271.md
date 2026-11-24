@@ -12,7 +12,7 @@ PM07-sing-box-2271 直属 SUPERVISOR，父项 #1403，领域 tracking #7。PM �
 
 选 VLESS TCP 是因为它能复用原 typed Draft 和正式身份/绑定，且固定客户端可独立验证。按官方 pinned 配置、CLI 和服务源直接调用发行二进制，复用 XUI SQLite Draft、PM04 冻结、标准 router、Task 与 Bundle。S-UI 前端 `461ec847b354d9c98ba80f2c74adc83eee3abade` 的 `Inbound.vue` 按类型组合 Listen/Users/Transport/TLS；浏览器采用现有中文同组件布局并只呈现所选组合。S-UI server `2404be4a6a4266eb5457c6a5a8e79ae115318a66` 的 `core/inbound_users.go` 使用嵌入内核的原地用户扩展，和 XUI 使用官方未修改二进制的要求不兼容。[官方版本](https://github.com/SagerNet/sing-box/releases/tag/v1.14.4) · [配置字段](https://github.com/SagerNet/sing-box/blob/c005f35300ce76427dc285481ec5695f5b179cd2/docs/configuration/inbound/vless.md) · [实际校验入口](https://github.com/SagerNet/sing-box/blob/c005f35300ce76427dc285481ec5695f5b179cd2/cmd/sing-box/cmd_check.go) · [前端参考](https://github.com/alireza0/s-ui-frontend/blob/461ec847b354d9c98ba80f2c74adc83eee3abade/src/layouts/modals/Inbound.vue) · [用户更新参考](https://github.com/alireza0/s-ui/blob/2404be4a6a4266eb5457c6a5a8e79ae115318a66/core/inbound_users.go)
 
-## 唯一在途 Worker #2272
+## Worker #2272
 
 `W07-sing-box-2272` 直属 PM07-sing-box-2271，在 `/work/xui/.worktrees/w07-sing-box-2272` 的 detached 合同提交开始。正式 Sol 6.2/max、never/full，进程和证据仅用本人 assigned 目录内的新 `.local/`；PM 的独立输入和来宾另持。Worker 本任做到下面正常生产 REST 保存、编译、实际官方校验及可复现入口，首次真实集成后交 checkpoint，完成本结果后向 PM 发 delivered 并自然退出。若需修改已发 Xray、额度或 Node Apply 事实，或材料范围明显扩大，先报准确调用点和影响。 [Worker 任务](https://github.com/wcyws/xui/issues/2272) · [回执与报告](../../../core/CODEX_ROLE_WORKFLOW.md#回执与报告)
 
@@ -31,11 +31,11 @@ Worker 交固定提交及实际启动／构建调用的最小可复查材料。�
 |---|---|
 | 中心选择节点与配置 | PM16 现 `NodeOnboarding.tsx`／`XrayPage.tsx`／`CoreSettingsForm.tsx` 和现有 REST client，复用表单、节点选择、Draft 保存/验证/编译。中文表单仅在真实提供方接通对应按钮；`#2272` 后先接普通配置，同一浏览器从 Save 能看出已保存、校验与应用各自事实。 |
 | 保存与修订编译 | PM17 `PatchService`／`PreviewService.CompileFrozen`、同库 PM04 `ListBindingsByNodeTx/GetTx` → PM06 `BuildNodeIR`／目标 renderer → 同一冻结对象。直接消费者含预览、Diff、Revision、Push、静态导出及 Relay。Xray 编译器仍只收其固定目标；Relay 含正式 relay projection 时拒绝 sing-box；Xray 静态导出仍只从其 `settings.clients/users` 解释历史源。 |
-| 受控初始化与应用 | PM07/PM03 `POST /bootstrap` → `bootstrap.BuildPlan`／`runManagedBootstrap` → `xnode bootstrap-managed`。现 version pin、`MarshalAgentConfig`、`InstallInitialCore` 与 `RunAgent` 均以 Xray 绑定，选 sing-box 必须接实际下载/摘要/版、单文件 systemd provider 和 Agent canonical config。PM07 `PrepareDeployment`、`BuildMatchedPolicyBundle`、Task/SSH、`xnode deploy apply`/UDS → PM08 `ApplyService.Apply`。共享 Bundle v2 支持 opaque Core JSON；有效配置由生产 `InstallEffectiveConfig` 实际调用候选校验，单独给 `CheckBundleConfig` 新 case 无法接通。 |
+| 受控初始化与应用 | PM07/PM03 `POST /bootstrap` → `bootstrap.BuildBootstrapPlan`／`runManagedBootstrap` → `xnode bootstrap-managed` 已接 sing-box 下载、摘要、官方校验、单文件 systemd 和 Agent 基础管理。PM07 `PrepareFrozenDeployment` → `BuildMatchedPolicyBundle`、Task/SSH、`xnode deploy apply`/UDS → PM08 `ApplyService.Apply` 仍待完成 sing-box 应用。Bundle v2 能运输 opaque JSON，生效配置和实际校验须在生产 `InstallEffectiveConfig` 路径接入。 |
 | 应用成败和运行事实 | PM07 `successfulReceipt` 要求同 node/revision/core、trusted binary、独立 boot、施限及策略/记录各阶段。PM08/PM09 `RunAgent`、`runtime_confirmation.go`、snapshot/parser 与已保存观察目前取 Xray live provider。接同一 `sing-box.service` 的已加载单配置、进程 PID/boot、正式 binary 和实际加载修订；failed/unknown 依现语义，保存/校验不推进 applied。 |
 | 中心代理检查 | PM09 `productionProbeSource` 现依 PM15 export 的已应用身份和 Xray formatter，`ExecuteProxyProbe` 固定 Xray 客户端。sing-box 后续用同次已应用 revision/绑定构建最小 native client、用固定官方版及原 Task/回读验证。保留中心目标及真实 TLS 行为。首场自建 HTTPS 目标只是原生数据路径。 |
 
-现有生产 Push 强制 `BuildMatchedPolicyBundle` 和真实限制执行。PM10/PM08 从匹配策略、本周期 A、最近 B/expiry、真正 Xray 用户/入站施限和复核判定。官方 1.14.4 标准 amd64 发行拒绝启用 `v2ray_api`，实测 Clash `/connections` 取得进程级原始 up/down，无持久稳定用户贡献和施限证明。后续沿原链核能否按同一 A/B 合同复用现有持久累计及真实租户限制 provider，或须主管裁定首条正常应用与暂缺 per-user 能力的准确边界。在真 provider 或明确裁决前，生产 Push 返回不可用。不能沿用空策略、伪造 `Complete`、把进程总量填入用户计量，或把确认降到 PID 即成功。同步 catalogue 的精确受影响合同为 C10-F05/F06、C02-F19/F20、C17-F01 的输入/输出、验证与 owned paths；Push 与后续进程部分只随实际实现更新调用/能力，不预先改已发合同。[A/B 合同](../../../core/PRODUCT.md#两层流量与限制) · [PM10](../../PM10/README.md#当前领域合同) · [PM08](../../PM08/README.md#生产入口与-pm07-消费) · [PM09](../../PM09/README.md#已交管理健康与逐入口真实代理检查-2056)
+现有 Push 要求 `BuildMatchedPolicyBundle` 和真实限制执行。PM10/PM08 以匹配策略、本周期 A、最近 B/expiry、实际认证和可复核的施限为输入。标准 amd64 1.14.4 拒绝启用 `v2ray_api`。同一官方包支持本机 `type: api`，以下实测确定连接观察、持久来源与内核执行的边界。当前生产 Push 仍在创建 revision 前返回 503。[A/B 合同](../../../core/PRODUCT.md#两层流量与限制) · [PM10](../../PM10/README.md#当前领域合同) · [PM08](../../PM08/README.md#生产入口与-pm07-消费) · [PM09](../../PM09/README.md#已交管理健康与逐入口真实代理检查-2056)
 
 ## 首份原生运行证据
 
@@ -47,17 +47,41 @@ Worker 交固定提交及实际启动／构建调用的最小可复查材料。�
 
 首任结束条件已满足。主管在同一 #2271/#2273 明确原 PM 有界续任至 #2272 不同输入独验集成、普通中文配置页 Save/原生 Validate/重开读回，以及从空节点正常 Bootstrap 安装官方版、核中心收据和节点真实管理配置。原 PM 持有已冻结的 UUID 来源、配置字节、同版校验器、独立证据和唯一 PR。用新来宾与独立浏览器接续，原生运行、浏览器配置、管理初始化、业务应用各取实际证据。完成浏览器与安装对照或发现最小业务行为冲突即复议。 [主管裁决](https://github.com/wcyws/xui/issues/2271#issuecomment-7122407816) · [本任规则](../../../core/DELIVERY.md#role-的防漂移与交接)
 
-PM 集成的中文配置路径为 `web/src/pages/XrayPage.tsx`、`web/src/features/xray/CoreSettingsForm.tsx`、新增 `web/src/features/xray/SingBoxInboundForm.tsx`，节点入口取 `web/src/features/nodes/NodeOnboarding.tsx`、`NodeList.tsx`。复用原地址、保存、校验、编译及客户端绑定，普通表单只产生 typed Draft。
+PM 集成的中文配置路径为 `web/src/pages/XrayPage.tsx`、`web/src/features/xray/CoreSettingsForm.tsx`、`web/src/features/xray/SingBoxInboundForm.tsx`，节点入口取 `web/src/features/nodes/NodeOnboarding.tsx`、`NodeList.tsx` 和 DTO `web/src/api/types.ts`。公共入口与用词同步到 `web/src/AppShell.tsx`、`ClientsPage.tsx`、`DeploymentsPage.tsx` 及直接受影响的两份既有测试。复用原地址、保存、校验、编译及客户端绑定，普通表单只产生 typed Draft。
 
-冷节点只安装无入站的管理配置，沿现 `POST /bootstrap`、CLI、Agent snapshot 与 Task 回执。路径为 `internal/controller/bootstrap/{plan,initial_core,download,verify}.go`、`cmd/xnode/core_bootstrap.go`、`internal/node/install/{agent_config,bootstrap,bootstrap_ownership,templates,xray_unit}.go`、`internal/node/slots/{core_install,initial_core}.go` 与新增 `core_install_singbox.go`、`internal/node/singbox/{assets,runtime}.go`、`internal/node/agent/{config,run}.go` 与新增 `singbox_management.go`、`internal/node/metrics/node_snapshot.go` 和 `internal/node/ipc/telemetry/snapshot_handler.go`。版本和运行从受控 systemd、同一进程原件与只读 loopback `/version` 取值；中心核管理收据中的 binary、两个配置散列、代际与 Agent 实际健康。当前节点无已应用业务修订时保持空，Xray 既有原件、DD、额度和节点确认的业务语义沿现合同。该管理配置未开业务入站，Xray 专用采集与 Apply 不把缺 provider 写成零或成功。节点 CLI 与 Agent 以新精确候选发布经原 GitHub resolver 消费。
+冷节点只安装无入站的管理配置，沿现 `POST /bootstrap`、CLI、Agent snapshot 与 Task 回执。路径为 `internal/controller/bootstrap/{plan,initial_core,download,verify}.go`、`cmd/xnode/core_bootstrap.go`、`internal/node/install/{agent_config,bootstrap,bootstrap_ownership,templates,xray_unit}.go`、`internal/node/slots/{core_install,initial_core,core_install_singbox}.go`、`internal/node/singbox/{assets,management_config,runtime}.go`、`internal/node/agent/{config,config_test,run,singbox_management}.go`、`internal/node/metrics/node_snapshot.go` 和 `internal/node/ipc/telemetry/snapshot_handler.go`。现有 `internal/controller/telemetry/management_health.go` 消费真实管理健康。版本和运行从受控 systemd、同一进程原件与只读 loopback `/version` 取值；中心核管理收据中的 binary、两个配置散列、代际与 Agent 实际健康。当前节点无已应用业务修订时回读为空。该管理配置未开业务入站，未装配的计量来源显示不可用。节点 CLI 与 Agent 以精确候选发布经原 GitHub resolver 消费。
+
+## 中文中心与冷节点验证
+
+1. 从空中心 SQLite 的嵌入中文页面新建合成凭据与节点，SSH 测试通过。只提交一次正常 Bootstrap，浏览器原 Task `f8ca3aab131952ffe87fee6f6803b985`（Node `bac46c98f6c03631b74c93faaf13d758`）为 succeeded/completed，已核 [节点候选 v0.1.7-pm07.1](https://github.com/wcyws/xui-releases/releases/tag/v0.1.7-pm07.1) 的两架构 CLI、Agent、manifest 与清单。节点源码 `c9dd55bdfe0c76e295d39be897fd0a1ef69cafd7`，公共 metadata `66541eee0c220265d177dff8e150e09d573bc7bc`。
+2. 独立 SSH 对照实际 systemd sing-box PID 784、Agent PID 824、Core 代际 `784:119265`、原生 1.14.4/官方源 commit、运行 exe 摘要、管理配置 `a33954e3d8aca0461f9d90b6b33a558a9dbdbe3f607db164ae98941d386e8cf0` 与 canonical Agent SHA。fresh CLI 请求 ID 与原 Task 不同，读取事实一致，实际管理配置无业务入站，runtime revision 仍空，traffic unavailable。
+3. 首接 W #2272 交付 `fadefb88e6bf825cf21b85cc000152e5151d633a`。在集成头 `acef8af3` 从生产构建取官方校验器和嵌入 SPA，独立运行为私有 chroot 中非 root 进程。PM 封存不同的端口、tags、身份与 UUID，通过中文页面保存草稿 v2，走已有 Clients 绑定，再点官方校验和编译。完整 native inbound、direct、route、loopback 及实际姓名/UUID 与独立输入一致。将该 JSON 交同 Node 官方 checker 退出 0；Push 返回 503，运行修订与 Task 数不变。同 SQLite/key 新 PID、新浏览器上下文回读完整 v2 及再一次校验成功，无 Save。随后独立非空 raw patch 负例 Compile 400、Validate 找到 `raw_patch.value`，revision/Task/绑定及 B usage 原值保持；通过显式保存恢复测试草稿 v4 并再次通过。
+4. 初次浏览器脚本 selector 过宽或过严，分别停在 Bootstrap 提交前与草稿写入前。保留错误，继续原节点与已确认未执行的动作，实际只执行一次 Bootstrap 和一次普通表单 Save。正式 Docker 中心固定包仍待实际从交付命令验收。原 `XrayPage.component.test.mjs` 在 57726ead 基线即存在断言失败，三项旧 bootstrap SSH fixture 在同基线亦失败；相关 Go 定向和生产浏览器事实另存。
+
+原始证据在 PM assigned `.local/console-proof/`，入口为 `initial-db/bootstrap-final.json`、`node/fresh-readback.txt`、`draft-evidence/events-console.json`、`events-reopen.json`、`negative-control.json` 和 `checkpoint.sha256`。浏览器重启前后的 PID 及读回独立记录。证据是管理初始化与中心草稿结果。
+
+## 本机计量来源与施限取证区间
+
+5324 到达中文中心和冷初始化的结束条件。SUPERVISOR 在同一 #2271 和 #2273 明确原 PM 有界续任，使用已核固定 binary、原独立节点、已封存的成员映射和同库观测，避免重做正常安装链。核 `SubscribeConnections` 的事件用户归属、关闭重读、同代重连和换代，分别判断 Node A 的入站/出站计量、持久 B 贡献及实际禁用、额度和到期执行能依赖哪些官方接口。测试使用独立身份和只绑定来宾 loopback 的临时配置，保留正常初始化文件和已有 Test Task。到首份能区分现行合同可实现部分与具体缺口的独立证据即复议。官方资产、所选身份/协议、两层额度或严格 Apply 回执需要改变时，先交直接影响。 [主管裁决](https://github.com/wcyws/xui/issues/2271#issuecomment-7123153011)
+
+### 官方 1.14.4 独立现场
+
+- 在原独立 Debian 12 amd64 节点使用已安装的同摘要官方 1.14.4。临时 server、两个官方客户端、本机 gRPC 与 HTTP 目标均绑定来宾 loopback。固定 `SubscribeConnections` 取得两名独立 VLESS 认证用户名、同一个入站、direct 出站及不同连接 ID 和字节。活跃时两次订阅 `reset=true` 读回相同连接，关闭重连仍取回早期四条完整记录。保原新建节点的管理 PID、Agent PID、两份配置与 Node DB SHA，临时进程结束后逐项一致。 [原生连接事件](https://github.com/SagerNet/sing-box/blob/c005f35300ce76427dc285481ec5695f5b179cd2/daemon/started_service.go#L794-L907) · [VLESS 用户来源](https://github.com/SagerNet/sing-box/blob/c005f35300ce76427dc285481ec5695f5b179cd2/protocol/vless/inbound.go#L170-L209)
+- **Node A**。停订阅期间发送 1004 条已验证实际 HTTP 200 的短连接，同一实例 Clash 与 `SubscribeStatus` 读取聚合上下行由 `244/11387` 增至 `57472/150943`。连接窗口已只剩 36 条，聚合仍保留先前字节。Node 现行 `CollectTrafficOnce` 需要映射的入站收发总和及映射的出站收发总和两条独立 lane，再计算 max/sum/outbound-only。Clash 和 `SubscribeStatus` 只有 tracker 的收发量，`outbound` 是逐连接选路标签。同一流量如何按这两个独立业务口径记账，仍缺一对可恢复来源。试验未将一个总量写成两条 lane。新进程重开后 raw 归零。 [已有 Node collector](../../../../internal/node/traffic/collect_once.go) · [上游总量](https://github.com/SagerNet/sing-box/blob/c005f35300ce76427dc285481ec5695f5b179cd2/common/trafficcontrol/manager.go#L89-L151)
+- **用户 B**。用现场真实快照及封存的 native name→稳定 ClientID，离线复用原 `CounterRepo`、`SnapshotTraffic` 和 `IngestClientContributions`，在独立 Node/Controller SQLite 取得两名用户累计上下行 `123/7302` 与 `121/4085`。活跃、关闭两个重复快照均零新增，重新打开两个库读回一致。该实验对同一代窗口中完整捕获的样本成立。停订阅期间短连接经过后，先前两条 cedar 明细在 reset 快照均消失。进程 1685→2805 后连明细和聚合都从空开始。官方窗口最大 1000 条且内存清理可更早移除，队列满丢事件，协议无游标、确认、连续序号或持久重放。重复不重扣可沿原后端实现，未采集连接的真实用户归属无法从余下的总量恢复。 [Node 快照](../../../../internal/node/traffic/snapshot.go) · [中心水位](../../../../internal/controller/store/traffic/contributions.go) · [官方事件协议](https://github.com/SagerNet/sing-box/blob/c005f35300ce76427dc285481ec5695f5b179cd2/daemon/started_service.proto#L156-L203) · [队列丢弃](https://github.com/SagerNet/sing/blob/5dc452e537bf75c5c51c54c8c4a4be1d19d85c4f/common/observable/subscriber.go#L14-L24)
+- **实际施限**。`CloseConnection` 真实断开了一条收到响应前缀的活跃连接，原 UUID 随后仍能完成新 HTTP 请求，未知 ID 亦返回 success。另以既有 `EvaluateAllPolicies` 计算测试输入，将决定投影到临时原生有效文件并官方 check、SIGHUP，禁用、收到 B 耗尽以及本地 expiry 后均实测限一名用户，另一名仍返回 200。过期时刻已到而尚未重建前，被测身份仍可访问。A 用量达到测试阈值时，去掉业务入站后两名都拒绝，本机 gRPC 管理仍报实版。每次 SIGHUP 保 PID 与 `/proc` start ticks，重建 API `GetStartedAt`；该值可用来识别同 PID 实例换代，现有运行确认仍需匹配 revision、配置、代际和实际施限。测试输入是隔离的 A/B/expiry provider 样本，未接受生产 Apply 或写入原账本。纯过滤和重建可独立推进，生产 Provider 必须在既有串行 owner 内处理最后采集、校验、失败/恢复和真实结果。 [原限制判定](../../../../internal/node/quota/evaluate_all_policies.go) · [官方关闭 RPC](https://github.com/SagerNet/sing-box/blob/c005f35300ce76427dc285481ec5695f5b179cd2/daemon/started_service.go#L1088-L1102) · [原生 reload](https://github.com/SagerNet/sing-box/blob/c005f35300ce76427dc285481ec5695f5b179cd2/cmd/sing-box/cmd_run.go#L187-L222)
+
+原始证据位于 assigned `.local/accounting-proof/` 的 `checkpoint.sha256`。核心读回为 `evidence/{attribution-loss,durable-ledger-replay,generation-a,generation-b,result}.json`、各限制阶段请求及 `target-hits.log`。首次运行在来宾 `/run` 的 `noexec` 阻止辅助查询，发生在任何业务请求之前，保全 `pre-observation/` 后从同来宾私有可执行路径复跑，未重作已通过的产品链。
 
 ## 两内核覆盖与后继
 
 | 能力 | 现有 Xray | sing-box 1.14.4 |
 |---|---|---|
-| 版本/安装 | 已有固定 26.7.28 与 26.9.9 的支持安装链，#2269 实测前者。 | amd64/arm64 官方 archive 和提取的 binary 已核摘要，amd64 实测实际 `version`；原管理安装/升级未接，arm64 现场未验。 |
-| 配置/校验 | 已有中心原生 Xray Draft、两 P0 入站和编译/应用，#2269 实测 VLESS RAW。 | 已核一个普通 VLESS TCP 和 `direct` 原生校验，#2272 接中心草稿与官方校验；路由、DNS、更多协议、传输、TLS 和高级编辑按后继覆盖。 |
-| 服务/日志/修订 | 已有 Xray systemd、日志及真实节点确认。 | 新来宾 systemd start/status/stop、journal、精确 PID 与配置散列已核；正常 Agent、Task 和修订未接。 |
-| 节点流量 | 已有该 Node A 读取、持久化和展示，#2269 检查实际字节。 | 官方 Clash 总量见首场，PM09/PM10 的采集、周期、展示和传输未接。 |
-| 用户身份与额度 | 全局身份/B、Node A、Binding 和 Xray 状态路径已有原合同。 | 能认证正常 VLESS UUID，错误 UUID 已拒绝；中心 Binding 消费依 #2272，用户流量、持久 B 贡献、实际 A/B/expiry 执行待核。 |
+| 版本/安装 | 已有固定 26.7.28 与 26.9.9 的支持安装链，#2269 实测前者。 | amd64/arm64 archive 和 binary 摘要已核；amd64 冷节点管理安装及实际版本通过，arm64 现场和升级待验。 |
+| 配置/校验 | 已有中心原生 Xray Draft、两 P0 入站和编译/应用，#2269 实测 VLESS RAW。 | 中文普通 VLESS TCP 与 direct 保存、绑定、官方校验、编译和重开已实测；更多原生路由、DNS、传输、TLS 待接。 |
+| 服务/日志/修订 | 已有 Xray systemd、日志及真实节点确认。 | systemd、实际 Agent、初始化 Task 与精确 PID/配置摘要已验。独立原生重建同 PID 会换实例。业务 Apply、运行修订、恢复和通用日志页面待接。 |
+| 节点流量 | 已有该 Node A 读取、持久化和展示，#2269 检查实际字节。 | 官方 Clash 与 `SubscribeStatus` 只给同实例方向总量。按现行两条 lane 的持久 A 来源、周期和生产采集待接。 |
+| 用户身份与额度 | 全局身份/B、Node A、Binding 和 Xray 状态路径已有原合同。 | 中心 Binding、官方认证和连接用户归属已验。原账本能按稳定身份消费已取得的样本。持续 B 来源缺可恢复明细，生产 A/B/expiry 执行待接。独立有效配置已证限制实际生效。 |
 | 导出与诊断 | 现有按应用修订的静态导出与中心代理检查，#2269 实测固定 204。 | 原生客户端真实 HTTPS 200 已核，中心任务和同修订导出未接；发行与浏览器验收仍缺。 |
+
+本任区间于独立 A、B 和实际施限证据到界。原 PM 持有同一来宾、固定官方构建、成员映射、两库读回和正常初始化对照。若继续，建议从现有 Apply 串行 owner 内冻结同 revision 的有效配置和实例确认，先取真实校验、限制决定与失败复核接口，再核中心已应用的单入站导出/探针可复用处。已有字节、Core 代际和原 Task 可直接作为回归对照。下一段只到取实际可接结果或暴露准确共享合同冲突。`max_in_out`/`sum_in_out`/`outbound_only`、离线补账、已允许连接的重建影响与 strict receipt 如需变更，沿直属链裁决；观测总量不承担 A/B。用户最终操作仍需真实 Apply、同修订读回、中心代理请求及固定包验收。 [应用合同](../../../core/PRODUCT.md#中心保存与节点应用) · [续任规则](../../../core/DELIVERY.md#本任工作区间)

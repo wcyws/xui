@@ -4,7 +4,7 @@
 
 PM07-sing-box-2271 直属 SUPERVISOR，在唯一产品分支 `codex/pm07-sing-box-2271` 集成。用户从固定安装包进入中文中心，为独立节点接入、初始化，保存并显式应用普通 sing-box 入站，回读同一节点的运行版本和修订，并亲自发起代理验证。[正式任务](https://github.com/wcyws/xui/issues/2271#issuecomment-7122125665) · [本期合同及覆盖](workers/sing-box-2271.md) · [领域跟踪 #7](https://github.com/wcyws/xui/issues/7)
 
-首片以固定官方 1.14.4 和普通 VLESS TCP 为限。#2272 承接原 Draft 保存后的原生编译与校验。独立 Debian 12 来宾已验证官方原生校验、systemd 启动和真实 HTTPS 响应。生产节点初始化、Apply、运行修订和中文浏览器的实际代理检查仍待接，现有 Xray 固定版及 A/B 业务继续取各自原合同。 [首份证据](workers/sing-box-2271.md#首份原生运行证据)
+候选从中文中心验证了冷节点 sing-box 1.14.4 管理初始化、普通 VLESS TCP 保存、身份绑定、官方校验和同库重开。独立节点验证真实 HTTPS、原生连接用户归属和通过有效配置执行限制。当前官方来源可提供实例总量和有界连接明细，持久 A/B 来源和正式施限仍待接。业务 Apply、同修订读回、中心代理检查及用户固定包待验。Xray 已发版取 #2269。[独立验收与覆盖](workers/sing-box-2271.md)
 
 ## 正常 Xray 版本安装与显式更新 #2165
 

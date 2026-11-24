@@ -36,7 +36,7 @@ export function CoreSettingsForm({ coreText, disabled, onChange }: {
     <legend>内核配置</legend>
     <div className="core-settings__fields">
       <label>内核类型
-        <select value={core_type} onChange={event => {
+        <select aria-label="内核类型" value={core_type} onChange={event => {
           const nextType = event.target.value;
           if (nextType === 'sing-box') {
             onChange(stringify({ ...core, core_type: nextType, target_version: '1.14.4', api_address }, null, 2)!);

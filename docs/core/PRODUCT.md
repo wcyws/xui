@@ -124,8 +124,7 @@ XUI 直接复用官方发布的 Xray/sing-box Core 二进制，只做外围管�
 - 服务 start/stop/reload/status 与 health probe；
 - 需要时再由流量统计、用户变更等专用 capability 接口扩展，因为两个 Core 的 API 语义并不相同。
 
-不得建立一个预判所有 Core 能力的巨大接口。目前只注册了 Xray adapter。sing-box 接入前继续明确返回 unsupported；产品验收要求每种内核分别从中心浏览器生成和校验配置、应用到独立节点，并核对实际运行修订及代理请求。未知第三种 Core
-不预留字段或框架。
+按实际提供的能力使用窄适配。#2271 候选在新节点接通 sing-box 1.14.4 管理初始化和普通 VLESS TCP 草稿保存、编译及官方校验。业务配置应用、节点实际修订、持久流量、限制执行和中心代理验证分别由实际 provider 接入；尚缺部分明确显示不可用。产品验收要求每种内核分别从中心浏览器生成和校验配置、应用到独立节点，并核对实际运行修订及代理请求。[当前证明和覆盖](../pm/PM07/workers/sing-box-2271.md)
 
 Bundle 的共享边界使用 Core 类型判别和通用 Core 配置组件，不以 `XrayJSON` 作为跨模块 API；现有 Xray
 compiler/runtime Function 仍是 P0 adapter 的实现，不因此改名或扩大为完整多 Core 能力。
@@ -149,14 +148,12 @@ compiler/runtime Function 仍是 P0 adapter 的实现，不因此改名或扩大
 }
 ```
 
-示例端口 `10085` 不是默认值。`core.type` 与 `core.api_address` 必填；P0 只接受 `xray`，API 地址必须是
-显式 loopback `host:port`。`traffic_interval` 为 Go duration string，缺省 `5s`；state DB 与 IPC socket
+示例端口 `10085` 不是默认值。`core.type` 与 `core.api_address` 必填，API 地址必须是显式 loopback `host:port`。已发 P0 接受 `xray`；#2271 候选增加新节点管理初始化的 `sing-box`。`traffic_interval` 为 Go duration string，缺省 `5s`；state DB 与 IPC socket
 路径缺省分别为 `/var/lib/xui/state.db` 和 `/run/xui/agent.sock`。稳定失败 code 为
 `node.agent_config_load_failed`，事件为 `NODE_AGENT_CONFIG_FAILED`，成功事件为 `NODE_AGENT_CONFIG_LOADED`；
 失败上下文包含 phase/path/field（适用时）并保留底层 cause，不回显配置内容。
 
-公共 `AgentHealth` 返回 active `core_type` 与 `core_healthy`，不得以 `xray_healthy` 固化消费者；P0 的具体
-health adapter 仍检查 `xray.service`。
+公共 `AgentHealth` 返回 active `core_type` 与 `core_healthy`。Xray 通过 `xray.service` 与本机管理 API 观察，sing-box 管理初始化通过 `sing-box.service` 与本机 Clash API `/version` 观察，实际管理配置、二进制和进程代际另有同次收据。
 
 ## Task 列表 API ownership
 

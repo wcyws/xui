@@ -250,7 +250,7 @@ function DraftEditor({ nodeId, onBusy, coreBusy, onCorePending, onCoreRead }: { 
     finish();
   }
   function editGroup(group: DraftGroup, value: string) {
-    if (group === 'inbounds' || group === 'outbounds') setFormsEditKey((key) => key + 1);
+    setFormsEditKey((key) => key + 1);
     setTexts((current) => current ? { ...current, [group]: value } : current);
     setValidation(null);
     setPreview(null);

@@ -281,9 +281,9 @@ C29-F02 [#2001合同与独立验收](../pm/PM16/workers/node-edit.md#pm-独立�
 
 ### C02-F15 管理 Bootstrap（#1813）
 
-`POST /api/v1/nodes/{id}/bootstrap` 只接受 `{ "node_release":"vX.Y.Z", "core":{"type":"xray","version":"26.7.28","api_address":"127.0.0.1:19813"}, "retry_of":"可选旧Task ID" }`。省略 retry_of 表示首次请求；所有提供字段非null、字符串非空，拒重复/未知/尾随JSON。API必须显式loopback；没有公开URL/checksum/arch/Agent-path/config覆盖。Node及加密SSH凭据由原中心存储解析。
+`POST /api/v1/nodes/{id}/bootstrap` 只接受 `{ "node_release":"vX.Y.Z", "core":{"type":"xray","version":"26.7.28","api_address":"127.0.0.1:19813"}, "retry_of":"可选旧Task ID" }`。#2271 候选也接受 `"type":"sing-box","version":"1.14.4"`。省略 retry_of 表示首次请求。所有提供字段非 null、字符串非空，拒重复/未知/尾随 JSON。API 必须显式 loopback；没有公开 URL/checksum/arch/Agent-path/config 覆盖。Node 及加密 SSH 凭据由原中心存储解析。
 
-固定 PUBLIC `wcyws/xui-releases` 精确tag解析公共metadata commit R，按R读取 `releases/<tag>.json`，与已核GitHub asset size/digest的manifest原字节一致。manifest的合法40位source_commit只声明私有源码H，Plan/Task同时保H与R，不要求相等、不请求私有源码或token；源码仓库继续PRIVATE。不使用latest或target_commitish。空typed Compiler只生成管理配置，无用户/A/B/Draft/revision。202 common data为完整queued九字段Task，kind=node.bootstrap；GET原success→succeeded投影保持。浏览器结束不取消执行。payload只保安全资产身份、实际阶段/动作和fresh回执；不含完整配置、SSH凭据或任意stdout。明确失败保真实phase；启动后失联/截断/错配为failed、phase/outcome=unknown，不自动重放。
+固定 PUBLIC `wcyws/xui-releases` 精确tag解析公共metadata commit R，按R读取 `releases/<tag>.json`，与已核GitHub asset size/digest的manifest原字节一致。manifest的合法40位source_commit只声明私有源码H，Plan/Task同时保H与R，不要求相等、不请求私有源码或token；源码仓库继续PRIVATE。不使用latest或target_commitish。Xray 经空 typed Compiler 生成管理配置。sing-box 使用原生无入站管理配置和 loopback Clash API。两者均不写用户、A/B、Draft 或 revision。202 common data为完整queued九字段Task，kind=node.bootstrap；GET原success→succeeded投影保持。浏览器结束不取消执行。payload只保安全资产身份、实际阶段/动作和fresh回执；不含完整配置、SSH凭据或任意stdout。明确失败保真实phase；启动后失联/截断/错配为failed、phase/outcome=unknown，不自动重放。
 
 显式retry_of必须引用同Node、failed、同冻结plan、非unknown Task；retry_root关联原安装marker。只续可证明停止且归属/字节未变的步骤，不归零已有counter。普通重复POST仍拒既有安装，不凭marker成功；共享Dispatcher由Controller在两领域恢复分类后一次启动。完整合同与正式发行/真systemd验收边界见[唯一任务](../pm/PM03/workers/bootstrap-managed-node.md)。
 
@@ -349,13 +349,15 @@ PM16 C29-F04网页仅显式保存改变的四组typed值并重读持久结果；
 
 F05 返回 error 且 findings 非空时，handler 运输该配置报告，直接 `HandleValidateDraft` 方法仍返回原 provider error/cause；writer 失败与其 join。error 且无 finding 的读取/事务/服务运行失败走 common error envelope，绝不伪装为成功报告。缺 Draft 404 且不创建；其他沿 common 映射，私有码/未知 500。公共 Result/envelope 不改，不新增 API_DRAFT_VALIDATE 错误码；该标识仅事件名。
 
-`BuildController` 复用同一 caller-owned DB/transactor 与 Draft/Client repositories 构造真实 ValidationService，另将与 Preview/Frozen 相同的 typed supplied-tx RelayReader 注入共用 readPreviewSnapshot→buildInput→BuildNodeIR；reader 只读当前保存 link/两端 owned 对象，不用默认伪来源。旧三参 caller 保持，HTTP request/response 不变。注入 `Services.DraftValidator`；`BuildRouter` 已将 `NewValidateHandler(DraftValidator)` 注册到本 POST，生产接线见 [PM00 task](../pm/PM00/workers/draft-validate-composition.md)。只读已有保存配置，不编译、不保存/初始化、不推进 applied、不 Push；模型校验通过不表示 compiler-only Core/API/raw patch 或 Push 通过。精确接口及真实持久验证见 [PM17 F19 task](../pm/PM17/workers/c02-f19-validate-draft-http.md)。
+`BuildController` 复用同一 caller-owned DB/transactor 与 Draft/Client repositories 构造真实 ValidationService，另将与 Preview/Frozen 相同的 typed supplied-tx RelayReader 注入共用 readPreviewSnapshot→buildInput→BuildNodeIR；reader 只读当前保存 link/两端 owned 对象，不用默认伪来源。旧三参 caller 保持，HTTP request/response 不变。注入 `Services.DraftValidator`；`BuildRouter` 已将 `NewValidateHandler(DraftValidator)` 注册到本 POST，生产接线见 [PM00 task](../pm/PM00/workers/draft-validate-composition.md)。Xray 沿原 IR 校验。sing-box 以同次冻结的 Draft 和 Binding 渲染后，调用固定 `/usr/local/lib/xui/sing-box` 的 `version` 和 `check --disable-color -c stdin`。配置拒绝按原 finding 返回，校验器不可用返回 503。两条路径都不保存、初始化、推进 applied 或 Push。[PM17 F19 原合同](../pm/PM17/workers/c02-f19-validate-draft-http.md) · [#2271 证据](../pm/PM07/workers/sing-box-2271.md#中文中心与冷节点验证)
 
 PM16 C29-F04网页显式POST{}校验中心已保存配置；ok:true且valid:false仍显示配置失败及真实finding，不暗中保存浏览器文本。
 
 ### C02-F20 Draft compile HTTP冻结
 
 `POST /api/v1/nodes/{id}/draft/compile` 使用path id与request context，一次调用 `DraftCompiler.CompilePreview`。body `{}` 经common.DecodeJSON空struct；null及unknown字段按原生decoder接受但无override含义，空body/错误类型/尾随值为API_BAD_JSON。target/Core/API/raw patch仅来自F06同次保存Document。
+
+`core_type=sing-box` 的普通输入限固定 1.14.4、一个 VLESS TCP、一个 typed Freedom 映射至 native direct、显式 loopback 管理地址和现有 enabled Binding。`data.json` 是 native JSON，`core_type` 和 `target_version` 如实返回。字段不支持时返回原 domain error，经 HTTP 映射为 400。官方执行校验由独立 Validate 入口完成。[#2271 普通输入](../pm/PM07/workers/sing-box-2271.md#冻结的普通配置)
 
 普通 VLESS 上游认证仅来自同次保存 `outbounds[].vless.id`/可选 `level`，由原 F06→BuildNodeIR→C17-F03 输出完整 flat settings；普通内部来源保持原 gate，缺/双来源或内部 level 为原 typed 构建/编译失败且无完整产物；#2143 仅同库可信 RelayReader 的准确 owned 对象走专属投影，不放开普通 Copy/Create 的内部来源门禁。完整行为和官方 Core 消费证明取 [#2081](../pm/PM05/workers/vless-upstream-draft.md)，HTTP 不改写最终 JSON，不生成或借用入口认证。
 
@@ -368,6 +370,8 @@ PM16 C29-F04网页显式POST{}预览中心已保存配置的完整后端产物�
 ### C02-F22 中心 Push 生产入口（#1789）
 
 `POST /api/v1/nodes/{id}/push` 的body必须是空对象 `{}`，null、额外字段或错误类型拒绝；不接受配置正文、Core覆盖或Slot选项。只消费该Node中心已保存的Draft/身份，一次冻结/编译并保存revision、生成匹配七字段策略后才接受Task。缺配置/Profile/A/B等保持provider真实错误，不生成默认输入。
+
+sing-box 编译通过后，本候选在创建 revision、读取 Node A/B 或接受 Task 前返回 503。[#2271 实际入口](../pm/PM07/workers/sing-box-2271.md#两内核覆盖与后继)
 
 成功接受返回 **202** common envelope，`data`为已持久的queued Task，`data.id`定位任务、`kind="node.push"`。公共Task九字段仍为 `id/kind/node_id/payload/status/phase/progress/created_at/updated_at`；既有 `GET /api/v1/tasks/{id}` 和必填正整数limit的Task列表读取真实结果，存储success只在HTTP投影为succeeded。浏览器请求结束不取消已接受任务；生产退出收完任务后再关SSH/DB，进程遗留任务标记unknown且不重放。
 
@@ -763,9 +767,9 @@ Node request 为NDJSON：`schema_version:"command.xui/v1"`、`request_id`、`com
 
 ### Bootstrap CLI 与四资产发行
 
-`xnode agent health --json` 沿 canonical `/etc/xui/agent/config.json` 与 UDS，不接受 Core/API覆盖；生产探针核固定service active及同源API非reset Stats。Agent `--version` 在读取配置前即时退出。
+`xnode agent health --json` 沿 canonical `/etc/xui/agent/config.json` 与 UDS，不接受 Core/API 覆盖。Xray 探针核固定 service active 及同源 API 非 reset Stats。sing-box 管理探针调用显式 loopback Clash `/version`。Agent `--version` 在读取配置前即时退出。
 
-公开 `xnode init --json --node-id ... --agent-binary ... --core-type xray --api-address ...` 写同源canonical配置；缺新增Core/API时仍保旧init行为并明确config未写。内部 `xnode bootstrap-managed --json` 仅消费Controller冻结stdin，负责已校验资产、归属冲突、原新库counter、官方config test、实际启动和fresh health/snapshot。管理成功不是业务revision/策略ready，缺source自治仍unavailable。
+公开 `xnode init --json --node-id ... --agent-binary ... --core-type xray --api-address ...` 写同源 canonical 配置，候选也识别 `--core-type sing-box`。缺 Core/API 时沿旧 init 行为。内部 `xnode bootstrap-managed --json` 仅消费 Controller 冻结 stdin，负责核资产、归属、状态初始化、官方 config check、实际启动和 fresh health/snapshot。`snapshot.xui/v1` 可带独立 `sing_box` 管理观察，含版本、PID、boot ID 和运行 binary/配置 SHA256。该管理入口的业务 revision 为空，traffic unavailable。[#2271 冷节点实测](../pm/PM07/workers/sing-box-2271.md#中文中心与冷节点验证)
 
 `tools/release/xnode/build-artifacts.sh <version> <outDir>` 同head构建linux amd64/arm64的xnode和xnode-agent四资产，以及含source_commit的manifest.json与SHA256SUMS。PM在clean精确实现H运行 `tools/release/xnode/publish.sh <new-vTag> <H>`：仅Contents API新增公共 `wcyws/xui-releases/releases/<tag>.json` 为manifest原字节，取得metadata R→新tag指向R→draft附六资产/API digest核验→公开显式prerelease；不push私有Git对象/源码/历史；真实HTTP→节点自下载验收后PM用 `gh release edit <tag> --repo wcyws/xui-releases --prerelease=false --latest=false` 原资产转正式。禁止替换同tag资产；失败候选保留诊断，新修复用新tag。Worker只代码/构建，不执行发布。
 
