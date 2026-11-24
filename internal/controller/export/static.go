@@ -29,6 +29,24 @@ func (s *Service) ExportStaticSubscription(ctx context.Context, r ExportRequest)
 	}
 	return PreviewExport(rendered), nil
 }
+
+// ExportProxyProbe projects the selected applied source with fresh runtime
+// confirmation and uses the same native Xray renderer as static export.
+func (s *Service) ExportProxyProbe(ctx context.Context, r ExportRequest, reader RuntimeConfirmationReader) (ExportResult, error) {
+	r.Source, r.Format = "applied", "xray_json"
+	if err := validateRequest(r); err != nil {
+		return ExportResult{}, err
+	}
+	endpoints, err := s.buildClientEndpoints(ctx, r, reader.ReadRuntimeConfirmation)
+	if err != nil {
+		return ExportResult{}, err
+	}
+	if err := ctx.Err(); err != nil {
+		return ExportResult{Rows: []Row{endpoints[0].Row}}, err
+	}
+	return ExportXrayClientJSON(endpoints, *r.LocalSOCKSPort)
+}
+
 func ExportRawLinks(endpoints []PreparedEndpoint) (ExportResult, error) {
 	result := ExportResult{Rows: make([]Row, 0, len(endpoints))}
 	links := make([]string, 0, len(endpoints))

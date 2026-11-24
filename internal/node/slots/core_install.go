@@ -13,6 +13,8 @@ import (
 	"os/exec"
 	"path/filepath"
 	"strings"
+
+	catalog "github.com/wcyws/xui/internal/contracts/coreversions"
 )
 
 // CoreInstallInput contains a previously selected official archive and its
@@ -36,7 +38,7 @@ type CoreInstallResult struct {
 
 func InstallCore(ctx context.Context, input CoreInstallInput) (CoreInstallResult, error) {
 	var out CoreInstallResult
-	if input.Type != "xray" || (input.Version != "26.7.28" && input.Version != "26.9.9") {
+	if _, supported := catalog.Lookup(catalog.Xray, input.Version); input.Type != catalog.Xray || !supported {
 		return out, errors.New("unsupported Core/version")
 	}
 	want, err := hex.DecodeString(input.ArchiveSHA256)

@@ -82,12 +82,39 @@ try {
     globalThis.fetch = async (...args) => { calls.push(args); return new Response(JSON.stringify({ ok: true, request_id: 'core-list', data: versions })); };
     assert.deepEqual(await restApiClient.getCoreVersions(), { ok: true, value: versions });
     assert.equal(calls[0][0], '/api/v1/core/versions');
+    const singBox = { versions: [{ version: '1.14.4', tag: 'v1.14.4', source_commit: 'sing-box', prerelease: false, release_id: 421998786 }], read_at: versions.read_at };
+    globalThis.fetch = async (...args) => { calls.push(args); return new Response(JSON.stringify({ ok: true, request_id: 'core-list-sing-box', data: singBox })); };
+    assert.deepEqual(await restApiClient.getCoreVersions('sing-box'), { ok: true, value: singBox });
+    assert.equal(calls.at(-1)[0], '/api/v1/core/versions?core=sing-box');
+    const official = { repository: 'SagerNet/sing-box', versions: [
+      { tag: 'v1.15.0-alpha.13', prerelease: true, published_at: versions.read_at, supported: false },
+      { tag: 'v1.14.4', prerelease: false, published_at: versions.read_at, supported: true },
+    ], read_at: versions.read_at };
+    globalThis.fetch = async (...args) => { calls.push(args); return new Response(JSON.stringify({ ok: true, request_id: 'core-official-sing-box', data: official })); };
+    assert.deepEqual(await restApiClient.getOfficialCoreVersions('sing-box'), { ok: true, value: official });
+    assert.equal(calls.at(-1)[0], '/api/v1/core/versions/official?core=sing-box');
+    assert.equal((await restApiClient.getOfficialCoreVersions('xray')).ok, false);
     const task = { id: 'core-task', kind: 'node.core.install', node_id: 'worker/fir', payload: { version: '26.9.9' }, status: 'queued', phase: '', progress: 0, created_at: '2026-10-21T00:00:00Z', updated_at: '2026-10-21T00:00:00Z' };
     globalThis.fetch = async (...args) => { calls.push(args); return new Response(JSON.stringify({ ok: true, request_id: 'core-install', data: task }), { status: 202 }); };
     assert.deepEqual(await restApiClient.installCore(task.node_id, '26.9.9'), { ok: true, value: task });
     assert.equal(calls.at(-1)[0], '/api/v1/nodes/worker%2Ffir/core/install');assert.deepEqual(JSON.parse(calls.at(-1)[1].body), { version: '26.9.9' });
     globalThis.fetch = async () => new Response(JSON.stringify({ ok: true, request_id: 'bad-core', data: { ...task, node_id: 'other' } }), { status: 202 });
     assert.equal((await restApiClient.installCore(task.node_id, '26.9.9')).ok, false);
+
+    const nodeId = 'observed-xray';
+    const at = versions.read_at;
+    const section = value => ({ value, duration_ns: '1', error: null });
+    const node = { id: nodeId, alias: 'node', host: 'localhost', ssh_port: 22, credential_id: 'cred', created_at: at, updated_at: at };
+    const online = { node_id: nodeId, source: 'xray.stats.GetAllOnlineUsers', revision_id: 'r-26119',
+      core_type: 'xray', core_version: '26.11.9', observed_at: at, client_ids: [] };
+    const observation = { node_id: nodeId, received_at: at, request_id: 'observed', schema_version: 'snapshot.xui/v1',
+      system: section({}), xray: section({}), running_config: section(null), runtime_confirmation: null, certificates: section([]),
+      traffic: section({ node: null, clients: [], inbounds: [], outbounds: [] }) };
+    for (const [coreVersion, accepted] of [['26.7.28', true], ['26.9.9', true], ['26.11.9', true], ['v26.11.9', false]]) {
+      globalThis.fetch = async () => new Response(JSON.stringify({ ok: true, request_id: 'node-online',
+        data: { node, observation: { ...observation, xray_online: section({ ...online, core_version: coreVersion }) }, read_at: at } }));
+      assert.equal((await restApiClient.getNodeDetail(nodeId)).ok, accepted);
+    }
   }
   if (process.env.XUI_CORE_UPDATE_ONLY === '1') {
     console.log('Core update REST contract: PASS (exact paths/body/202/identity validation)');

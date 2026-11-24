@@ -1,0 +1,133 @@
+// Package coreversions provides the fixed official releases used by XUI.
+package coreversions
+
+import (
+	_ "embed"
+	"encoding/json"
+	"slices"
+)
+
+const (
+	Xray          = "xray"
+	SingBox       = "sing-box"
+	ProxyClient   = "proxy_client"
+	ConfigChecker = "config_checker"
+)
+
+type Release struct {
+	Version      string `json:"version"`
+	SourceCommit string `json:"source_commit"`
+	Prerelease   bool   `json:"prerelease"`
+	ReleaseID    int64  `json:"release_id"`
+}
+
+func (r Release) Tag() string { return "v" + r.Version }
+
+type Asset struct {
+	URL           string `json:"url"`
+	ArchiveSHA256 string `json:"archive_sha256"`
+	BinarySHA256  string `json:"binary_sha256"`
+}
+
+type release struct {
+	Release
+	Bootstrap *bootstrapSelection `json:"bootstrap,omitempty"`
+	Assets    map[string]Asset    `json:"assets"`
+}
+
+type bootstrapSelection struct {
+	NodeRelease       string   `json:"node_release"`
+	RetryNodeReleases []string `json:"retry_node_releases"`
+}
+
+type core struct {
+	Repository string                         `json:"repository"`
+	Controller map[string]controllerSelection `json:"controller"`
+	Releases   []release                      `json:"releases"`
+}
+
+type controllerSelection struct {
+	Version     string `json:"version"`
+	AssetSuffix string `json:"asset_suffix,omitempty"`
+}
+
+//go:embed versions.json
+var source []byte
+
+var catalog = loadCatalog()
+
+func loadCatalog() map[string]core {
+	var cores map[string]core
+	if err := json.Unmarshal(source, &cores); err != nil {
+		panic(err)
+	}
+	return cores
+}
+
+func Repository(coreType string) string { return catalog[coreType].Repository }
+
+func Releases(coreType string) []Release {
+	entries := catalog[coreType].Releases
+	out := make([]Release, 0, len(entries))
+	for _, entry := range entries {
+		out = append(out, entry.Release)
+	}
+	return out
+}
+
+func Lookup(coreType, version string) (Release, bool) {
+	entry, ok := lookup(coreType, version)
+	return entry.Release, ok
+}
+
+// BootstrapNodeRelease returns the exact Node tag required by an eligible
+// Core release. An empty tag preserves compatibility with any trusted tag.
+func BootstrapNodeRelease(coreType, version string) (string, bool) {
+	entry, _ := lookup(coreType, version)
+	if entry.Bootstrap == nil {
+		return "", false
+	}
+	return entry.Bootstrap.NodeRelease, true
+}
+
+// AllowsBootstrapNodeRelease also permits a retired tag for an explicit
+// retry. The Controller still checks the original Task and frozen Plan ID.
+func AllowsBootstrapNodeRelease(coreType, version, nodeRelease string, retry bool) bool {
+	entry, _ := lookup(coreType, version)
+	sel := entry.Bootstrap
+	return sel != nil && (sel.NodeRelease == "" || sel.NodeRelease == nodeRelease ||
+		retry && slices.Contains(sel.RetryNodeReleases, nodeRelease))
+}
+
+func LookupAsset(coreType, version, arch string) (Asset, bool) {
+	entry, _ := lookup(coreType, version)
+	asset, ok := entry.Assets[arch]
+	return asset, ok
+}
+
+// ControllerAsset resolves the release pinned to a single Controller purpose.
+func ControllerAsset(coreType, purpose, arch string) (Release, Asset, bool) {
+	selection := catalog[coreType].Controller[purpose]
+	entry, _ := lookup(coreType, selection.Version)
+	asset, ok := entry.Assets[arch+selection.AssetSuffix]
+	return entry.Release, asset, ok
+}
+
+func HasBinaryDigest(coreType, version, digest string) bool {
+	entry, _ := lookup(coreType, version)
+	for _, asset := range entry.Assets {
+		if asset.BinarySHA256 == digest {
+			return true
+		}
+	}
+	return false
+}
+
+func lookup(coreType, version string) (release, bool) {
+	for _, entry := range catalog[coreType].Releases {
+		if entry.Version == version {
+			return entry, true
+		}
+	}
+	return release{}, false
+}

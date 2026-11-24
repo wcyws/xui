@@ -3,6 +3,8 @@ package app
 import (
 	"context"
 	"encoding/json"
+	"errors"
+	domainexport "github.com/wcyws/xui/internal/controller/export"
 	"github.com/wcyws/xui/internal/controller/httpapi"
 	"net/http/httptest"
 	"strings"
@@ -63,5 +65,36 @@ func TestNodeProbeProductionGetOnlyAndExplicitSelection(t *testing.T) {
 	}
 	if err := json.Unmarshal(response.Body.Bytes(), &accepted); err != nil || accepted.Data.Kind != "node.probe" || accepted.Data.NodeID != "probe-node" {
 		t.Fatal(accepted, err)
+	}
+}
+
+func TestProbeInputUsesCurrentAppliedConfirmation(t *testing.T) {
+	revision := "confirmed-applied-revision"
+	for _, test := range []struct {
+		name, runtime, rowStatus, reason, wantState, wantReason string
+		artifact, config                                        bool
+		err                                                     error
+	}{
+		{"allowed", "observed_allow", "exportable", "", "unavailable", "source_unavailable", true, true, nil},
+		{"unknown", "unknown", "exportable", "", "unavailable", "runtime_unknown", true, false, nil},
+		{"limited", "observed_block", "blocked", "runtime_client_blocked", "blocked", "runtime_client_blocked", false, false, nil},
+		{"stale revision", "source_mismatch", "blocked", "runtime_source_mismatch", "blocked", "runtime_source_mismatch", false, false, nil},
+		{"cancelled after source read", "unknown", "exportable", "", "unavailable", "source_unavailable", false, false, context.Canceled},
+	} {
+		t.Run(test.name, func(t *testing.T) {
+			row := domainexport.Row{Source: &domainexport.Source{RevisionID: &revision}, Runtime: domainexport.Runtime{State: test.runtime}, Status: test.rowStatus}
+			if test.reason != "" {
+				row.Reasons = []domainexport.Reason{{Code: test.reason}}
+			}
+			result := domainexport.ExportResult{Rows: []domainexport.Row{row}}
+			if test.artifact {
+				result.Artifact = &domainexport.Artifact{Content: "private renderer fixture"}
+			}
+			got, err := probeInputFromExport(result, test.err)
+			if !errors.Is(err, test.err) || got.RevisionID != revision || got.State != test.wantState ||
+				got.Reason != test.wantReason || (len(got.Config) != 0) != test.config {
+				t.Fatalf("revision=%s state=%s reason=%s config bytes=%d error=%v", got.RevisionID, got.State, got.Reason, len(got.Config), err)
+			}
+		})
 	}
 }

@@ -9,6 +9,8 @@ import (
 	"fmt"
 	"sort"
 	"time"
+
+	catalog "github.com/wcyws/xui/internal/contracts/coreversions"
 )
 
 const XrayOnlineSource = "xray.stats.GetAllOnlineUsers"
@@ -52,7 +54,8 @@ func ParseXrayOnline(raw []byte) (XrayOnline, error) {
 	if err := d.Decode(&v); err != nil {
 		return v, err
 	}
-	if v.NodeID == "" || v.RevisionID == "" || v.Source != XrayOnlineSource || v.CoreType != "xray" || (v.CoreVersion != "26.7.28" && v.CoreVersion != "26.9.9") || v.ObservedAt.IsZero() || v.ClientIDs == nil || !sort.StringsAreSorted(v.ClientIDs) {
+	_, supported := catalog.Lookup(catalog.Xray, v.CoreVersion)
+	if v.NodeID == "" || v.RevisionID == "" || v.Source != XrayOnlineSource || v.CoreType != catalog.Xray || !supported || v.ObservedAt.IsZero() || v.ClientIDs == nil || !sort.StringsAreSorted(v.ClientIDs) {
 		return XrayOnline{}, fmt.Errorf("invalid online observation")
 	}
 	for i, id := range v.ClientIDs {

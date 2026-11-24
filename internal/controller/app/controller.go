@@ -206,7 +206,8 @@ func BuildController(deps Dependencies) (*Controller, error) {
 	policyService := domaintraffic.NewTransactionalPolicyService(trafficRepository, nodeRepository, clientRepository,
 		domaintraffic.NewNodeQuotaSynchronizer(connectionManager),
 		eligibilitySync, transactor)
-	exporter := domainexport.NewService(clientRepository, nodeRepository, domaintraffic.NewClientNodeReader(clientRepository, ledger), domaintraffic.NewClientEligibilityService(trafficRepository, ledger), policyService, domaindrafts.NewAppliedExportSourceReader(transactor, draftRepository, draftRepository), previewService, telemetry.NewNodeObservationReader(nodeRepository, connectionManager))
+	nodeObservations := telemetry.NewNodeObservationReader(nodeRepository, connectionManager)
+	exporter := domainexport.NewService(clientRepository, nodeRepository, domaintraffic.NewClientNodeReader(clientRepository, ledger), domaintraffic.NewClientEligibilityService(trafficRepository, ledger), policyService, domaindrafts.NewAppliedExportSourceReader(transactor, draftRepository, draftRepository), previewService, nodeObservations)
 	probeRepo := storesnapshots.NewRepository(deps.DB, transactor)
 	probePoller := telemetry.NewCompleteNodeSnapshotPoller(connectionManager, telemetry.NewNodeSnapshotStore(domaintraffic.NewContributionCoordinator(ledger, domaintraffic.NewRecordedEligibilitySynchronizer(domaintraffic.NewClientEligibilityService(trafficRepository, ledger), domaintraffic.NewClientNodeReader(clientRepository, ledger), connectionManager, trafficRepository))), probeRepo).WithManagementHealth(probeRepo).WithTrafficHistory(probeRepo)
 	nodeRecovery := backup.NewNodeRecoveryService(deps.DB, nodeRepository, clientRepository, connectionManager, probePoller, domaintraffic.NewClientEligibilityService(trafficRepository, ledger), domaintasks.NewTaskCreator(taskRepository), taskRepository, dispatcher, relayService)
@@ -220,7 +221,7 @@ func BuildController(deps Dependencies) (*Controller, error) {
 	if err := registry.RegisterHandler(domaindd.TaskKind, nodeDD.HandleTask); err != nil {
 		return nil, buildControllerError("dd_handler", err)
 	}
-	proxyProber := &telemetry.ProxyProber{Repository: probeRepo, Source: productionProbeSource(exporter)}
+	proxyProber := &telemetry.ProxyProber{Repository: probeRepo, Source: productionProbeSource(exporter, nodeObservations)}
 	nodeCards := &controllerdashboard.NodeCards{Nodes: nodeRepository, Snapshots: probeRepo, Probes: probeRepo, Candidates: productionProbeCandidates(transactor, nodeRepository, draftRepository, clientRepository)}
 	probeService := &domainnodes.ProbeService{Nodes: nodeRepository, Creator: domaintasks.NewTaskCreator(taskRepository), Store: taskRepository, Dispatcher: dispatcher, Check: func(ctx context.Context, id string) error {
 		_, managementErr := probePoller.PollNode(ctx, id)

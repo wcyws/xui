@@ -13,6 +13,9 @@ import (
 // supported by Node IPC.
 const SchemaVersionV1 = "command.xui/v1"
 
+// RuntimeConfirmationCommand requests only the existing live confirmation section.
+const RuntimeConfirmationCommand = "runtime.confirmation"
+
 // CommandRequest is the newline-delimited JSON request accepted by Node IPC
 // command dispatch.
 type CommandRequest struct {

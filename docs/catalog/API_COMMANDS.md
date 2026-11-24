@@ -120,9 +120,15 @@
 | POST | `/api/v1/nodes/{id}/restore/preview` | C02-F01 recovery adapter | C27-F04附属预检 | multipart恰一file/no query → 只读完整包/目标/全部成员身份Binding/依赖核对与缺口说明，零Task/有效状态替换 |
 | POST | `/api/v1/nodes/{id}/restore` | C02-F01 recovery adapter | C27-F04 | 同一原file及唯一文本previous_instance_stopped=true，重新预检 → 202原node.restore九字段Task、准确NodeID |
 | GET | `/api/v1/nodes/{id}/restore/{taskID}/state` | C02-F01 recovery adapter | C27-F04附属原结果读取 | bodyless/no query → 按原Task/Node/包hash核对的Node安全收据；只读，不重放prepare/import，不改旧Task历史 |
-| GET | `/api/v1/core/versions` | C02-F01领域adapter，bodyless | C18-F01 | PM07；fixed两目标 `{versions,read_at}`，完整字段见[#2165](#正常-core-版本更新-2165) |
-| GET | `/api/v1/core/versions/official` | C02-F01领域adapter，bodyless | C18-F02 | PM07；本次默认一页 `{repository,versions,read_at}`，完整字段见[#2165](#正常-core-版本更新-2165) |
+| GET | `/api/v1/core/versions` | C02-F01领域adapter，bodyless | C18-F01 | PM07；按内核返回固定版本、读时和可选 Bootstrap 配对。见 [#2275](#固定内核目录与安装-2275) |
+| GET | `/api/v1/core/versions/official` | C02-F01领域adapter，bodyless | C18-F02 | PM07；按内核查询官方默认一页，含预发行及本项目验证状态。见 [#2275](#固定内核目录与安装-2275) |
 | DELETE | `/api/v1/nodes/{id}/core/versions/{version}` | C02-F01领域adapter | C18-F08 | PM07；version → Task |
+
+### 固定内核目录与安装 #2275
+
+版本与官方列表的 `core=xray|sing-box` 分别读各核记录，省略时为 Xray。固定列表为 `{versions:[{version,tag,source_commit,prerelease,release_id}],read_at}`。Xray 使用 `bootstrap=true` 可同时读取每一适用目标的 `node_release` 和实际 `available`。新建 26.11.9 固定 `v0.1.7-pm07.3`，原 .2 的明确失败重试须匹配原 Node、Task 与 Plan。官方列表返回 `{repository,versions,read_at}`，`supported` 对照该核固定记录。sing-box 发现和校验支持分别按实际用途，业务应用状态见 #2271。
+
+原 `POST /api/v1/nodes/{id}/core/install` 使用 `{version}`，裸值与前缀 `v` 均规范到已登记 Xray 版本。Task 样式、实际摘要/版本检查、明确失败和恢复继续按下节原合同。从受管节点升级及从空节点初始化的独立证据取 [#2275](../pm/PM07/workers/xray-26-11-9.md#固定包与独立验收)。
 
 ### 正常 Core 版本更新 #2165
 

@@ -1,5 +1,11 @@
 # PM07 — Controller Deployment & Push Planning
 
+## Xray 26.11.9 与内核版本目录 #2275
+
+中心按两种内核各自的官方记录查询可发现版本。已验证项目才进入对应安装计划，节点架构与用途分别固定官方归档及程序的摘要。用户从原界面显式安装、保存和下发；节点现场和中心探针分别报告实际版本。Alpine 包由固定运行底座和固定客户端构建。用户入口、已经实测的组合与单次版本更新步骤见 [#2275 实现与实测](workers/xray-26-11-9.md#固定包与独立验收)。
+
+sing-box 的管理安装、普通草稿与导出沿 [#2271](https://github.com/wcyws/xui/issues/2271)，真实业务应用仍依赖原节点的持久计量、限额和运行确认。 [sing-box 实测范围](https://github.com/wcyws/xui/blob/18703a00fb9d5839b81ed34949a28d64728f5d57/docs/pm/PM07/workers/sing-box-2271.md#两内核覆盖与后继)
+
 ## 正常 Xray 版本安装与显式更新 #2165
 
 integrating PM07-2165 直属稳定 SUPERVISOR，唯一结果合同 [normal-core-update](workers/normal-core-update.md)。保持26.7.28，限定新增26.9.9；安装、局部目标/Save、实际Push分别有来源。共享Apply在原连续owner选择可信已装目标，保持唯一cfg和当前A/最近B/expiry；跨binary先取得旧可信pair/source，失败仅原一次旧pair恢复。实现、材料、PM不同输入亲验、同一产品PR/current/catalog及资源收口全部完成才交付。

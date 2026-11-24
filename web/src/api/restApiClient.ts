@@ -2,7 +2,7 @@ import type { DraftExportAttachment, DraftExportFormat, DraftImportFormat } from
 import type { CommandPreset, CommandPresetInput, CommandPresetDelete } from './types';
 import type { CFXHTTPPreset, CFXHTTPPresetInput, HostnameBindingInput } from '../features/certificates/types';
 import type { DNSRecords, DNSUpsertInput } from './types';
-import type { CoreVersions, OfficialCoreVersions } from './types';
+import type { CoreVersions, OfficialCoreVersions, VersionedCore } from './types';
 import type { WARPImportInput, WARPParameters } from './types';
 import type { RelayView, RelayCreate, RelayConnection, RelayMutation } from './types';
 import type { CloudflareProvider, CreateCloudflareProvider, CertificateHostname, CreateCertificateHostname, CertificateProfile, CreateCertificateProfile, CertificateStatus } from './types';
@@ -67,6 +67,10 @@ function isObject(value: unknown): value is JsonObject {
 
 function isNonEmptyString(value: unknown): value is string {
   return typeof value === 'string' && value.trim().length > 0;
+}
+
+function isBareCoreVersion(value: unknown): value is string {
+  return typeof value === 'string' && /^[0-9]+\.[0-9]+\.[0-9]+$/.test(value);
 }
 
 function isWARPParameters(value: unknown): value is WARPParameters {
@@ -180,7 +184,10 @@ function isSavedXrayOnlineSection(c: unknown, id: string): boolean {
   if (!isObject(c) || !('value' in c) || typeof c.duration_ns !== 'string' || !/^-?\d+$/.test(c.duration_ns)) return false;
   if (c.error === null) {
     const v = c.value;
-    return isObject(v) && v.node_id === id && v.source === 'xray.stats.GetAllOnlineUsers' && v.core_type === 'xray' && (v.core_version === '26.7.28' || v.core_version === '26.9.9') && isNonEmptyString(v.revision_id) && isTimestamp(v.observed_at) && Array.isArray(v.client_ids) && v.client_ids.every(isNonEmptyString) && new Set(v.client_ids).size === v.client_ids.length;
+    // The API verifies the reported version against the fixed Xray catalogue.
+    return isObject(v) && v.node_id === id && v.source === 'xray.stats.GetAllOnlineUsers' && v.core_type === 'xray' &&
+      isBareCoreVersion(v.core_version) && isNonEmptyString(v.revision_id) && isTimestamp(v.observed_at) &&
+      Array.isArray(v.client_ids) && v.client_ids.every(isNonEmptyString) && new Set(v.client_ids).size === v.client_ids.length;
   }
   return ['source_unavailable','not_enabled','unsupported','generation_changed','read_failed','identity_unknown','invalid'].some(reason => c.error === `xray_online.${reason}`) && c.value === null;
 }
@@ -880,11 +887,30 @@ class RestApiClient implements ApiClient {
   confirmHostKey(nodeId: string, input: ConfirmHostKeyInput): Promise<Result<HostKeyConfirmation>> {
     return onboardingRequest(`${NODES_PATH}/${encodeURIComponent(nodeId)}/ssh-host-key/confirm`, 'POST', (v): v is HostKeyConfirmation => isObject(v) && v.node_id === nodeId && isSSHTrust(v.trusted) && v.trusted.confirmed, input);
   }
-  getCoreVersions(): Promise<Result<CoreVersions>> {
-    return onboardingRequest('/api/v1/core/versions', 'GET', (v): v is CoreVersions => isObject(v) && isTimestamp(v.read_at) && Array.isArray(v.versions) && v.versions.length === 2 && v.versions.every(r => isObject(r) && (r.version === '26.7.28' || r.version === '26.9.9') && r.tag === `v${r.version}` && isNonEmptyString(r.source_commit) && typeof r.prerelease === 'boolean' && typeof r.release_id === 'number'));
+  getCoreVersions(core?: VersionedCore, purpose?: 'bootstrap'): Promise<Result<CoreVersions>> {
+    const query = new URLSearchParams();
+    if (core !== undefined) query.set('core', core);
+    if (purpose === 'bootstrap') query.set('bootstrap', 'true');
+    return onboardingRequest(`/api/v1/core/versions${query.size ? '?' + query.toString() : ''}`, 'GET', (v): v is CoreVersions => {
+      if (!isObject(v) || !isTimestamp(v.read_at) || !Array.isArray(v.versions) || !v.versions.length) return false;
+      const versions = v.versions;
+      if (!versions.every(r => isObject(r) && isBareCoreVersion(r.version) &&
+        r.tag === `v${r.version}` && isNonEmptyString(r.source_commit) && typeof r.prerelease === 'boolean' &&
+        typeof r.release_id === 'number' && Number.isSafeInteger(r.release_id) && r.release_id > 0)) return false;
+      const known = new Set(versions.map(r => r.version));
+      return known.size === versions.length && (v.bootstrap === undefined || (isObject(v.bootstrap) &&
+        Object.entries(v.bootstrap).every(([version, entry]) => known.has(version) && isObject(entry) &&
+          typeof entry.available === 'boolean' && typeof entry.node_release === 'string' &&
+          (entry.node_release === '' || /^v[0-9]+\.[0-9]+\.[0-9]+(?:[-.][A-Za-z0-9.-]+)?$/.test(entry.node_release)))));
+    });
   }
-  getOfficialCoreVersions(): Promise<Result<OfficialCoreVersions>> {
-    return onboardingRequest('/api/v1/core/versions/official', 'GET', (v): v is OfficialCoreVersions => isObject(v) && v.repository === 'XTLS/Xray-core' && isTimestamp(v.read_at) && Array.isArray(v.versions) && v.versions.every(r => isObject(r) && isNonEmptyString(r.tag) && typeof r.prerelease === 'boolean' && isTimestamp(r.published_at) && typeof r.supported === 'boolean'));
+  getOfficialCoreVersions(core?: VersionedCore): Promise<Result<OfficialCoreVersions>> {
+    const query = core === undefined ? '' : `?core=${encodeURIComponent(core)}`;
+    const repository = core === 'sing-box' ? 'SagerNet/sing-box' : 'XTLS/Xray-core';
+    return onboardingRequest(`/api/v1/core/versions/official${query}`, 'GET', (v): v is OfficialCoreVersions =>
+      isObject(v) && v.repository === repository && isTimestamp(v.read_at) && Array.isArray(v.versions) &&
+      v.versions.every(r => isObject(r) && isNonEmptyString(r.tag) && typeof r.prerelease === 'boolean' &&
+        isTimestamp(r.published_at) && typeof r.supported === 'boolean'));
   }
   installCore(nodeId: string, version: string): Promise<Result<TaskRecord>> {
     return onboardingRequest(`${NODES_PATH}/${encodeURIComponent(nodeId)}/core/install`, 'POST', (v): v is TaskRecord => { const t = parseTaskRecord(v); return t !== null && t.node_id === nodeId && t.kind === 'node.core.install' && t.status === 'queued'; }, { version }, 202);

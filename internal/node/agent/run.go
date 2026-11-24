@@ -121,6 +121,9 @@ func RunAgent(ctx context.Context, cfg AgentConfig) error {
 	if err := registry.RegisterCommand(telemetry.CommandSnapshot, telemetry.NewSnapshotHandler(snapshot)); err != nil {
 		return fmt.Errorf("register snapshot command: %w", err)
 	}
+	if err := registry.RegisterCommand(command.RuntimeConfirmationCommand, telemetry.NewRuntimeConfirmationHandler(owner.CollectRuntimeConfirmation)); err != nil {
+		return fmt.Errorf("register runtime confirmation command: %w", err)
+	}
 	if err := registry.RegisterCommand(contracttraffic.NodeResetCommand, ipctraffic.NewNodeResetHandler(owner)); err != nil {
 		return fmt.Errorf("register Node traffic reset command: %w", err)
 	}

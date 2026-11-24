@@ -20,6 +20,7 @@ func cmdSnapshot(args []string) error {
 	fs := flag.NewFlagSet("snapshot", flag.ContinueOnError)
 	fs.SetOutput(stderr)
 	jsonOutput := fs.Bool("json", false, "print the raw snapshot response as JSON")
+	confirmationOnly := fs.Bool("runtime-confirmation-only", false, "read only the live runtime confirmation")
 	if err := fs.Parse(args); err != nil {
 		return err
 	}
@@ -35,7 +36,11 @@ func cmdSnapshot(args []string) error {
 		return fmt.Errorf("load Agent config: %w", err)
 	}
 
-	response, envelope, err := forwardSnapshot(cfg.IPCSocketPath)
+	read := forwardSnapshot
+	if *confirmationOnly {
+		read = forwardRuntimeConfirmation
+	}
+	response, envelope, err := read(cfg.IPCSocketPath)
 	if err != nil {
 		return err
 	}
@@ -59,6 +64,10 @@ type snapshotResponseEnvelope struct {
 // The response data is never decoded or re-encoded by the CLI.
 func forwardSnapshot(socketPath string) ([]byte, snapshotResponseEnvelope, error) {
 	return forwardCommand(socketPath, "snapshot", json.RawMessage(`{}`))
+}
+
+func forwardRuntimeConfirmation(socketPath string) ([]byte, snapshotResponseEnvelope, error) {
+	return forwardCommand(socketPath, command.RuntimeConfirmationCommand, json.RawMessage(`{}`))
 }
 
 func forwardCommand(socketPath, name string, payload json.RawMessage) ([]byte, snapshotResponseEnvelope, error) {

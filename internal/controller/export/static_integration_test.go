@@ -49,6 +49,12 @@ func (o *observing) ReadNodeObservation(context.Context, string) (telemetry.Read
 	return o.value, o.err
 }
 
+type probeRuntimeReader func(context.Context, string) (telemetry.ReadObservation, error)
+
+func (read probeRuntimeReader) ReadRuntimeConfirmation(ctx context.Context, nodeID string) (telemetry.ReadObservation, error) {
+	return read(ctx, nodeID)
+}
+
 type countingApplied struct {
 	calls  int
 	reader *drafts.AppliedExportSourceReader
@@ -254,6 +260,42 @@ func TestStaticExportRealProvidersSourcesLimitsAndReadOnly(t *testing.T) {
 	}
 	if checkNative(r, 1).Artifact != nil {
 		t.Fatal("native allowed selected Node block")
+	}
+	beforeObserved, beforeApplied, dedicatedCalls := obs.calls, applied.calls, 0
+	probeReader := probeRuntimeReader(func(_ context.Context, nodeID string) (telemetry.ReadObservation, error) {
+		dedicatedCalls++
+		if nodeID != "node" {
+			t.Fatal("wrong live confirmation target", nodeID)
+		}
+		return obs.value, nil
+	})
+	for _, tc := range []struct {
+		index int
+		state string
+		file  bool
+	}{{0, "observed_allow", true}, {1, "observed_block", false}} {
+		input := req
+		input.LocalSOCKSPort, input.Selection = &port, req.Selection[tc.index:tc.index+1]
+		got, err := service.ExportProxyProbe(ctx, input, probeReader)
+		must(err)
+		if len(got.Rows) != 1 || got.Rows[0].Runtime.State != tc.state || (got.Artifact != nil) != tc.file ||
+			got.Rows[0].Source.RevisionID == nil || *got.Rows[0].Source.RevisionID != rev.RevisionID {
+			t.Fatal("probe did not preserve applied source or original A/B decisions")
+		}
+	}
+	if obs.calls != beforeObserved || applied.calls != beforeApplied+2 || dedicatedCalls != 2 {
+		t.Fatal("probe touched full observation or read more than once", obs.calls, applied.calls, dedicatedCalls)
+	}
+	input := req
+	input.LocalSOCKSPort, input.Selection = &port, req.Selection[:1]
+	cancelCtx, cancelProbe := context.WithCancel(ctx)
+	cancelled, err := service.ExportProxyProbe(cancelCtx, input, probeRuntimeReader(func(context.Context, string) (telemetry.ReadObservation, error) {
+		cancelProbe()
+		return telemetry.ReadObservation{}, context.Canceled
+	}))
+	if !errors.Is(err, context.Canceled) || cancelled.Artifact != nil || len(cancelled.Rows) != 1 ||
+		cancelled.Rows[0].Source.RevisionID == nil || *cancelled.Rows[0].Source.RevisionID != rev.RevisionID {
+		t.Fatal("cancelled probe failed to retain the known source revision")
 	}
 	limits.Decisions[2].Allowed = true
 	// Change real center policies without changing the safe Node observation.
