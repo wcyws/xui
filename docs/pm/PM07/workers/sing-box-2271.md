@@ -43,6 +43,10 @@ Worker 交固定提交及实际启动／构建调用的最小可复查材料。�
 
 第一次结果读取在 Clash 输出的空行处失败，保留源输出。仅重读原记录，按实际 JSON 分隔与版本字符串核对，无重复请求。停止两个自建服务后均为 inactive/MainPID 0，来宾关机；虚拟盘、独立配置及取证仍由 PM07 持有。原始记录与 SHA 清单位于 assigned `.local/first-proof/native` 的 `inputs.sha256`、`observations.sha256`、`guest-start.stdout`、`guest-readback.stdout`、`preserved-observation-readback.txt`；凭据不进入 Git。这个校验和读回直接来自官方内核、真实 systemd 和独立请求；当前由实验配置启动，产品浏览器、正常 xnode bootstrap/Apply、XUI 已应用修订和中心检查尚未经过此场。
 
+## 本任接续判断
+
+首任结束条件已满足：原生真实运行、正式合同和唯一 Worker 均可复核。向直属主管提出有限续任至 #2272 不同输入独验及集成、普通中文配置页 Save/原生 Validate，同期核清从正常 Bootstrap 到只含管理配置的版本回读接点。下一段直接消费本任选定的 UUID 来源、配置字节、同版校验器和派前独立证据，原 PM 已冻结且持有独立来宾和 PR，可避免重复准备。当前事实仍明确区分了原生成功、产品未接、A/B 必需执行与尚无来源。证据升级到浏览器校验并交清 Node 接续点后再次反思，任何实际施限差异、旧节点或跨内核行为及判断边界不清均提前交直属主管。Worktree、测试证据和原 Worker 控制权保持由当前绑定 PM 持有，按主管明确决定续任或同岗交回。[本任规则](../../../core/DELIVERY.md#role-的防漂移与交接)
+
 ## 两内核覆盖与后继
 
 | 能力 | 现有 Xray | sing-box 1.14.4 |
