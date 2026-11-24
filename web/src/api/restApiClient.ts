@@ -69,6 +69,10 @@ function isNonEmptyString(value: unknown): value is string {
   return typeof value === 'string' && value.trim().length > 0;
 }
 
+function isBareCoreVersion(value: unknown): value is string {
+  return typeof value === 'string' && /^[0-9]+\.[0-9]+\.[0-9]+$/.test(value);
+}
+
 function isWARPParameters(value: unknown): value is WARPParameters {
   if (!isObject(value) || !isObject(value.account) || !isObject(value.wireguard)) return false;
   const a = value.account, w = value.wireguard;
@@ -180,7 +184,10 @@ function isSavedXrayOnlineSection(c: unknown, id: string): boolean {
   if (!isObject(c) || !('value' in c) || typeof c.duration_ns !== 'string' || !/^-?\d+$/.test(c.duration_ns)) return false;
   if (c.error === null) {
     const v = c.value;
-    return isObject(v) && v.node_id === id && v.source === 'xray.stats.GetAllOnlineUsers' && v.core_type === 'xray' && (v.core_version === '26.7.28' || v.core_version === '26.9.9') && isNonEmptyString(v.revision_id) && isTimestamp(v.observed_at) && Array.isArray(v.client_ids) && v.client_ids.every(isNonEmptyString) && new Set(v.client_ids).size === v.client_ids.length;
+    // The API verifies the reported version against the fixed Xray catalogue.
+    return isObject(v) && v.node_id === id && v.source === 'xray.stats.GetAllOnlineUsers' && v.core_type === 'xray' &&
+      isBareCoreVersion(v.core_version) && isNonEmptyString(v.revision_id) && isTimestamp(v.observed_at) &&
+      Array.isArray(v.client_ids) && v.client_ids.every(isNonEmptyString) && new Set(v.client_ids).size === v.client_ids.length;
   }
   return ['source_unavailable','not_enabled','unsupported','generation_changed','read_failed','identity_unknown','invalid'].some(reason => c.error === `xray_online.${reason}`) && c.value === null;
 }
@@ -884,7 +891,7 @@ class RestApiClient implements ApiClient {
     const query = core === undefined ? '' : `?core=${encodeURIComponent(core)}`;
     return onboardingRequest(`/api/v1/core/versions${query}`, 'GET', (v): v is CoreVersions =>
       isObject(v) && isTimestamp(v.read_at) && Array.isArray(v.versions) && v.versions.length > 0 &&
-      v.versions.every(r => isObject(r) && typeof r.version === 'string' && /^[0-9]+\.[0-9]+\.[0-9]+$/.test(r.version) &&
+      v.versions.every(r => isObject(r) && isBareCoreVersion(r.version) &&
         r.tag === `v${r.version}` && isNonEmptyString(r.source_commit) && typeof r.prerelease === 'boolean' &&
         typeof r.release_id === 'number' && Number.isSafeInteger(r.release_id) && r.release_id > 0) &&
       new Set(v.versions.map(r => r.version)).size === v.versions.length);

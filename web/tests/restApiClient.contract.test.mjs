@@ -100,6 +100,21 @@ try {
     assert.equal(calls.at(-1)[0], '/api/v1/nodes/worker%2Ffir/core/install');assert.deepEqual(JSON.parse(calls.at(-1)[1].body), { version: '26.9.9' });
     globalThis.fetch = async () => new Response(JSON.stringify({ ok: true, request_id: 'bad-core', data: { ...task, node_id: 'other' } }), { status: 202 });
     assert.equal((await restApiClient.installCore(task.node_id, '26.9.9')).ok, false);
+
+    const nodeId = 'observed-xray';
+    const at = versions.read_at;
+    const section = value => ({ value, duration_ns: '1', error: null });
+    const node = { id: nodeId, alias: 'node', host: 'localhost', ssh_port: 22, credential_id: 'cred', created_at: at, updated_at: at };
+    const online = { node_id: nodeId, source: 'xray.stats.GetAllOnlineUsers', revision_id: 'r-26119',
+      core_type: 'xray', core_version: '26.11.9', observed_at: at, client_ids: [] };
+    const observation = { node_id: nodeId, received_at: at, request_id: 'observed', schema_version: 'snapshot.xui/v1',
+      system: section({}), xray: section({}), running_config: section(null), runtime_confirmation: null, certificates: section([]),
+      traffic: section({ node: null, clients: [], inbounds: [], outbounds: [] }) };
+    for (const [coreVersion, accepted] of [['26.7.28', true], ['26.9.9', true], ['26.11.9', true], ['v26.11.9', false]]) {
+      globalThis.fetch = async () => new Response(JSON.stringify({ ok: true, request_id: 'node-online',
+        data: { node, observation: { ...observation, xray_online: section({ ...online, core_version: coreVersion }) }, read_at: at } }));
+      assert.equal((await restApiClient.getNodeDetail(nodeId)).ok, accepted);
+    }
   }
   if (process.env.XUI_CORE_UPDATE_ONLY === '1') {
     console.log('Core update REST contract: PASS (exact paths/body/202/identity validation)');
