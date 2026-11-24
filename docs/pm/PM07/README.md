@@ -4,7 +4,7 @@
 
 PM07-sing-box-2271 直属 SUPERVISOR，在唯一产品分支 `codex/pm07-sing-box-2271` 集成。用户从固定安装包进入中文中心，为独立节点接入、初始化，保存并显式应用普通 sing-box 入站，回读同一节点的运行版本和修订，并亲自发起代理验证。[正式任务](https://github.com/wcyws/xui/issues/2271#issuecomment-7122125665) · [本期合同及覆盖](workers/sing-box-2271.md) · [领域跟踪 #7](https://github.com/wcyws/xui/issues/7)
 
-候选从中文中心验证了冷节点 sing-box 1.14.4 管理初始化、普通 VLESS TCP 保存、身份绑定、官方校验和同库重开。独立节点验证真实 HTTPS、原生连接用户归属和通过有效配置执行限制。当前官方来源可提供实例总量和有界连接明细，持久 A/B 来源和正式施限仍待接。业务 Apply、同修订读回与中心代理检查待验。 [独立验收与覆盖](workers/sing-box-2271.md)
+同一 Alpine 固定候选按版本目录提供 Xray 26.11.9／.3 和 sing-box 1.14.4／.4。sing-box 冷 Debian 12 amd64 节点从中文中心完成管理初始化，读回官方 Core、Agent、健康和同代快照。已验普通 VLESS TCP 保存、官方校验、身份下载以及实际 Push 503 的中文提示。官方来源可提供实例总量和有界连接明细，持久 A/B、真实施限、业务 Apply、同修订读回与中心代理检查继续由本任务推进。 [固定候选](https://github.com/wcyws/xui/releases/tag/controller-2273-dual-core.1) · [独立验收与覆盖](workers/sing-box-2271.md)
 
 ## Xray 26.11.9 与内核版本目录 #2275
 

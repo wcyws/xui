@@ -97,6 +97,16 @@ PM 集成的中文配置路径为 `web/src/pages/XrayPage.tsx`、`web/src/featur
 
 采用主线 `c4aa7470` 的用户要求。共享的 `internal/contracts/coreversions/versions.json` 记录两种官方来源和用途。Debian 节点安装按所选内核及架构读普通资产。中心探针取 Xray 26.11.9。中心 sing-box 校验按 `config_checker` 取官方 1.14.4 musl 静态二进制，先核摘要和版本，再对本次实际编译配置执行 `check`。产品构建使用本次解析的官方 Alpine 3.24.4 index 摘要，独立 Debian 节点的运行组件继续按其既有用途安装。完整镜像和整套中文 UI 须在用户固定包验收后报交付。 [用户裁决](https://github.com/wcyws/xui/pull/2278) · [Alpine 兼容证明](https://github.com/wcyws/xui/issues/2271#issuecomment-7134076873)
 
+## 同一 Alpine 中心的固定管理候选
+
+[#2273](https://github.com/wcyws/xui/pull/2273) 已集成含 #2277 的 main。共用版本目录和原公开组件 resolver 精确配对 Xray 26.11.9／.3 与 sing-box 1.14.4／.4，保留历史 .2／.1 的同 Node、同 Task、同 Plan 明确失败重试。Xray 26.7.28 管理初始化与 DD 26.9.9 原入口仍受原合同约束。新增候选复用同一组件验证、官方发布及 Alpine 构建，不编译 Core。 [固定候选](https://github.com/wcyws/xui/releases/tag/controller-2273-dual-core.1) · [Node 组件 .4](https://github.com/wcyws/xui-releases/releases/tag/v0.1.7-pm07.4)
+
+原 .1 在两个独立新 Debian 12 amd64 节点的任务均于 Core 启动确认返回 unknown。官方 1.14.4 已运行，Agent 未启动。现场同代完整 Observe 用 5 秒预算时超时，另一次用 25 秒预算，实际 4.517 秒取得进程、回环 API、版本与摘要。保留两个原 Task 及现场，未重放或改写其结果。 [原失败与定向取证](https://github.com/wcyws/xui/issues/2271#issuecomment-7140886932)
+
+XUI Node .4 执行一次 systemd 启动，先有界读取轻量 Probe，再用独立有界观察核实际进程、官方二进制、配置、回环 API 和版本，留作后续同代对照。Agent 健康和新鲜快照、最终 boot 比对及官方摘要仍由生产入口严格核对。产品源于 `beab5a4b`。用 GitHub 原资产在独立 Docker 容器与空中心库打开正常中文页面，真实 SSH 及一次显式初始化，任务 `ef85d72d35770d3ebf1e598a019883e6` 为 succeeded/completed。浏览器重开该任务，独立节点读取另一请求的 Agent 健康和快照，与 receipt 同代，两个 systemd 单元均零重启。 [续任及成功条件](https://github.com/wcyws/xui/issues/2271#issuecomment-7140907829) · [安装和现场范围](https://github.com/wcyws/xui/releases/tag/controller-2273-dual-core.1)
+
+前一固定候选已验同组 Xray .3 冷初始化，以及普通 sing-box 草稿保存、官方校验、所选身份下载和实际 Push 503。新候选确认相同 Xray 配对和官方字节，复用未受启动修正影响的结果。现场为 Debian 12 amd64，arm64 仅核组件资产和原官方 Core。正式 Xray 发行继续提供 #2277 已验的应用、计量和代理检查。 [Xray 用户入口](https://github.com/wcyws/xui/releases/tag/controller-2277-alpine.2)
+
 ## 两内核覆盖与后继
 
 | 能力 | 现有 Xray | sing-box 1.14.4 |
