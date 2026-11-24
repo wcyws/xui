@@ -3,10 +3,10 @@
 // MHSanaei/3x-ui frontend/src/pages/nodes/NodeList.{tsx,css} (2730e4d).
 // Traffic and action placement follow Komari (11332f51e4ca) and
 // Remnawave (20fabab0d788), using XUI's saved observation and routes.
-import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useApiClient, type ApiError, type NodeSummary, type Result, type SavedNodeDetail } from '../../api';
 import type { NodeHealthCard } from '../../api/types';
+import { useAsync } from '../../hooks/useAsync';
 import { EmptyState, ErrorBlock, Spinner } from '../../components';
 import { stateLabel } from '../../components/taskLabels';
 
@@ -34,29 +34,24 @@ function ManagementStatus({ management, loading, failed }: {
 
 function NodeTrafficCell({ id, readable, refreshKey }: { id: string; readable: boolean; refreshKey: number }) {
   const client = useApiClient();
-  const [read, setRead] = useState<{ client: typeof client; refreshKey: number; result: Result<SavedNodeDetail> } | null>(null);
-  useEffect(() => {
-    setRead(null);
-    if (!readable) return;
-    let active = true;
-    void client.getNodeDetail(id).then(result => {
-      if (active) setRead({ client, refreshKey, result });
-    });
-    return () => { active = false; };
+  const query = useAsync(client, async source => {
+    const result: Result<SavedNodeDetail> | null = readable ? await source.getNodeDetail(id) : null;
+    return { ok: true, value: { source, refreshKey, result } };
   }, [client, id, readable, refreshKey]);
 
   if (!readable) return <span className="muted">等待节点列表确认</span>;
-  if (read?.client !== client || read.refreshKey !== refreshKey) return <span className="muted">正在读取用量…</span>;
-  if (!read.result.ok) {
-    const error = read.result.error;
+  const read = query.data?.source === client && query.data.refreshKey === refreshKey ? query.data.result : null;
+  const error = query.error ?? (read?.ok === false ? read.error : null);
+  if (error) {
     return <details className="node-list__metadata">
       <summary>用量读取失败</summary>
       <ErrorBlock title="节点详情读取失败" error={error} />
       <span className="node-list__secondary">{[error.code, error.requestId].filter(Boolean).join(' · ')}</span>
     </details>;
   }
+  if (!read?.ok) return <span className="muted">正在读取用量…</span>;
 
-  const { node, observation, read_at } = read.result.value;
+  const { node, observation, read_at } = read.value;
   if (node.id !== id || (observation && observation.node_id !== id)) return <span>节点观察来源不匹配</span>;
   if (!observation) return <span className="muted">尚无已保存观察</span>;
 
