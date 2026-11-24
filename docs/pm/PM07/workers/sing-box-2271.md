@@ -119,3 +119,13 @@ XUI Node .4 执行一次 systemd 启动，先有界读取轻量 Probe，再用�
 | 导出与诊断 | #2269 已发。#2277 独立普通 VLESS 的同修订中心真实 HTTPS 204 已核，实际探针 Xray 26.11.9，Alpine 固定包已发布。 | 中文中心两名普通 VLESS 成员的草稿文件下载及实际独立 HTTP 200 已核。无 applied 修订时，客户端页与中心探针均给出实况。固定管理候选可下载，正向同修订中心代理仍待接。 |
 
 下一接点是 Node 独占 owner 下可恢复的入站与出站 A、按稳定身份的 B 和同修订的实际施限确认。若需改变业务口径或官方发行基础，先以原任务交直属主管。之后验证正常显式 Push、实际运行与中心固定请求，并交用户可取得的固定包。Xray 26.11.9 的安装、显式应用、中心探针和打包证据沿 #2275/#2277。 [应用合同](../../../core/PRODUCT.md#中心保存与节点应用) · [Xray 候选](https://github.com/wcyws/xui/pull/2277)
+
+## 实例上传下载 #2279
+
+PM07-sing-box-2271 沿原 [#2273](https://github.com/wcyws/xui/pull/2273) 集成，对应 [直属本任区间](https://github.com/wcyws/xui/issues/2271#issuecomment-7141582782) 和 [#2279](https://github.com/wcyws/xui/issues/2279)。唯一 Worker `W07-singbox-instance-2279`，直接上级 PM07-sing-box-2271。受管 sing-box 节点在正常中文「节点工作区」的列表行及同节点详情中显示内核实例上传、下载字节和节点采样 UTC，两处沿原观察保中心接收 UTC。
+
+从已验证的节点配置回环 Clash API 读取官方 1.14.4 `GET /connections` 的两个顶层非负整数字段，时间取有效响应完成采样的节点 UTC。沿实际生产 Agent、独立可空 `snapshot.xui/v1` 观察段 `sing_box_instance_traffic`、原 SSH/CLI 与中心保存观察、详情 GET、安全前端读取接线。段只含来源和两个总量。HTTP 以原精确十进制字符串承载 64 位计数，成功来源须核同一 Node，内部进程核对不改变现有详情的 boot ID 公开边界。原观察跨同 PID 重载也仅表示那个时刻的实例绝对值。用既有接收时间提示历史，真实零、旧 sing-box 组件未采集、当次采集失败可辨，旧 Xray 路径不出现无关段。原官方二进制和原生产 A/B、策略、Apply 不变。
+
+实现允许在 assigned detached HEAD 修改 `internal/node/singbox/{runtime.go,instance_traffic*.go}`、`internal/node/agent/singbox_management.go`、`internal/node/metrics/node_snapshot*.go`、`internal/node/ipc/telemetry/snapshot_handler*.go`、`internal/controller/telemetry/{parse_node_snapshot*,saved_observation*,observation_view*,singbox_instance*}.go`、`internal/controller/nodes/get*.go`、`web/src/api/{index.ts,types.ts,restApiClient.ts,node-detail.test.ts}`、`web/src/features/nodes/{NodeList.tsx,NodeDetails.tsx,*InstanceTraffic.tsx}`、`web/tests/{NodeDetails,NodeManagement,NodesPage,SingBoxInstanceTraffic}.component.test.mjs`。涉及范围外必要直接路径先向 PM 交具体调用及影响。N10-F06/F07、N02-F08、C22-F03、C02-F10 沿原 [快照与详情合同](../../PM09/workers/node-latest-details.md) 和 API_COMMANDS 对应公共 wire，参考现有 `xray_online` 的可缺段与失败隔离，详情公共字段沿既有 allowlist。PM 负责版本配对、发行、原位文档和实际独立来宾/浏览器验收。
+
+定向证明使用官方封存同实例的原上下行 `244/11387`、`57472/150943`，独立 Node UTC `2030-01-02T03:04:05Z`、`2030-01-02T03:04:35Z`，中心接收各晚三秒。涵盖真实 0、超 JS 精度字节、缺字段、不输出连接明细、失败或错目标、正常页面两处消费。Worker 提供一个实现提交及可重跑现有入口，向 PM 报实际生产接线后交 `delivered` 并自然结束。PM 使用不同的官方真实非零输入检验同一固定候选中的生产采样和两处实际页面，到可取结果或该次实证首个具体依赖交回。统计口径、二进制、额外设施、正式应用行为变化先复议。
