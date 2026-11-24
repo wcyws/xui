@@ -15,6 +15,7 @@ import (
 
 type Provider interface {
 	Versions(context.Context, string) (domain.Versions, error)
+	VersionsForBootstrap(context.Context, string) (domain.Versions, error)
 	Official(context.Context, string) (domain.OfficialVersions, error)
 	Install(context.Context, string, string) (contracttask.Task, error)
 }
@@ -32,7 +33,11 @@ func NewHandler(p Provider, action string) http.Handler {
 				common.WriteAPIResultContext(w, r.Context(), result.Err[domain.Versions](err))
 				return
 			}
-			v, err := p.Versions(r.Context(), coreType)
+			read := p.Versions
+			if r.URL.Query().Get("bootstrap") == "true" {
+				read = p.VersionsForBootstrap
+			}
+			v, err := read(r.Context(), coreType)
 			if err != nil {
 				common.WriteAPIResultContext(w, r.Context(), result.Err[domain.Versions](err))
 				return

@@ -7,6 +7,7 @@ import (
 	catalog "github.com/wcyws/xui/internal/contracts/coreversions"
 	derrors "github.com/wcyws/xui/internal/contracts/errors"
 	contracttask "github.com/wcyws/xui/internal/contracts/task"
+	"github.com/wcyws/xui/internal/controller/bootstrap"
 	"github.com/wcyws/xui/internal/controller/credentials"
 	"github.com/wcyws/xui/internal/controller/nodes"
 	"github.com/wcyws/xui/internal/controller/sshtransport"
@@ -56,6 +57,28 @@ func (s *Service) Versions(_ context.Context, coreType string) (Versions, error)
 	}
 	return listVersions(coreType), nil
 }
+func (s *Service) VersionsForBootstrap(ctx context.Context, coreType string) (Versions, error) {
+	versions, err := s.Versions(ctx, coreType)
+	if err != nil {
+		return versions, err
+	}
+	resolver := bootstrap.NewGitHubResolver()
+	versions.Bootstrap = make(map[string]BootstrapVersion)
+	for _, version := range versions.Versions {
+		tag, supported := catalog.BootstrapNodeRelease(coreType, version.Version)
+		if !supported {
+			continue
+		}
+		available := true
+		if tag != "" {
+			_, err := resolver.Resolve(ctx, tag)
+			available = err == nil
+		}
+		versions.Bootstrap[version.Version] = BootstrapVersion{NodeRelease: tag, Available: available}
+	}
+	return versions, nil
+}
+
 func (s *Service) Official(ctx context.Context, coreType string) (OfficialVersions, error) {
 	if catalog.Repository(coreType) == "" {
 		return OfficialVersions{}, derrors.New(derrors.CodeInvalid, "unsupported Core type")

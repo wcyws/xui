@@ -18,6 +18,7 @@ import (
 	"time"
 
 	"github.com/wcyws/xui/internal/contracts/command"
+	catalog "github.com/wcyws/xui/internal/contracts/coreversions"
 	"github.com/wcyws/xui/internal/node/install"
 	"github.com/wcyws/xui/internal/node/slots"
 	"github.com/wcyws/xui/internal/node/state/core"
@@ -102,8 +103,19 @@ func runManagedBootstrap(ctx context.Context, in managedInput) (out managedRecei
 	if os.Geteuid() != 0 {
 		return out, errors.New("bootstrap requires root")
 	}
-	if in.Core.Type != "xray" || (in.Core.Version != "26.7.28" && in.Core.Version != "26.9.9") || in.NodeID == "" || in.NodeRelease == "" || !json.Valid(in.CoreConfig) {
+	tag, public := catalog.BootstrapNodeRelease(catalog.Xray, in.Core.Version)
+	if in.Core.Type != catalog.Xray || (!public && in.Core.Version != "26.9.9") ||
+		(tag != "" && tag != in.NodeRelease) || in.NodeID == "" || in.NodeRelease == "" || !json.Valid(in.CoreConfig) {
 		return out, errors.New("invalid explicit bootstrap input")
+	}
+	coreInstall := slots.CoreInstallInput{Type: in.Core.Type, Version: in.Core.Version, Archive: in.CoreArchive, ArchiveSHA256: in.CoreArchiveSHA256}
+	// Releases tied to an exact Node tag also pin both native Core digests.
+	if tag != "" {
+		asset, ok := catalog.LookupAsset(catalog.Xray, in.Core.Version, runtime.GOARCH)
+		if !ok || in.CoreArchiveSHA256 != asset.ArchiveSHA256 {
+			return out, errors.New("asset_digest_mismatch")
+		}
+		coreInstall.BinarySHA256 = asset.BinarySHA256
 	}
 	agentConfig, err := install.MarshalAgentConfig(install.AgentConfigInput{CoreType: in.Core.Type, APIAddress: in.Core.APIAddress})
 	if err != nil {
@@ -135,7 +147,7 @@ func runManagedBootstrap(ctx context.Context, in managedInput) (out managedRecei
 	}
 	out.CompletedActions = append(out.CompletedActions, "verified-assets")
 	out.Phase = "probe"
-	owner, err := install.BeginBootstrap("", in.TaskID, in.RetryOf, in.NodeID, in.PlanID)
+	owner, err := install.BeginBootstrap("", in.TaskID, in.RetryOf, in.NodeID, in.PlanID, in.Core.Version)
 	if err != nil {
 		return out, err
 	}
@@ -189,7 +201,7 @@ func runManagedBootstrap(ctx context.Context, in managedInput) (out managedRecei
 		return out, err
 	}
 	out.CompletedActions = append(out.CompletedActions, "installed-cli")
-	installed, err := slots.InstallCore(ctx, slots.CoreInstallInput{Type: in.Core.Type, Version: in.Core.Version, Archive: in.CoreArchive, ArchiveSHA256: in.CoreArchiveSHA256})
+	installed, err := slots.InstallCore(ctx, coreInstall)
 	if err != nil {
 		return out, err
 	}

@@ -28,7 +28,7 @@ for unit in xray.service xnode-agent.service; do
 done
 `)
 	if plan.RetryRoot == "" {
-		for _, path := range append(install.BootstrapPaths(), "/var/lib/xui/bootstrap-input.json") {
+		for _, path := range append(install.BootstrapPaths(plan.Options.Core.Version), "/var/lib/xui/bootstrap-input.json") {
 			fmt.Fprintf(&b, "[ ! -e %s ] && [ ! -L %s ] || fail existing_installation_conflict\n", shellSingleQuote(path), shellSingleQuote(path))
 		}
 	}
