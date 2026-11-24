@@ -25,11 +25,21 @@ try {
   const details = { type: 'ssh_trust_confirmation_required', node_id: first.id, trusted, observed };
   let conflict = true, failCredential = true, finishTest;
   let delayed = false, failTask = false, finishSave, delayedSave = false, finishList, delayedList = false;
+  let failManagement = false;
   let task = { id: 'task/exact', kind: 'node.bootstrap', node_id: first.id, status: 'queued', phase: 'queued', progress: 0, payload: { opaque: true }, created_at: timestamp, updated_at: timestamp };
   const calls = [];
   const response = (data, status = 200) => new Response(JSON.stringify({ ok: true, request_id: 'success', data }), { status });
   globalThis.fetch = async (path, options) => {
     calls.push([path, options]);
+    if (path === '/api/v1/dashboard/nodes') {
+      assert.equal(options.method, 'GET');
+      if (failManagement) return new Response(JSON.stringify({ ok: false, request_id: 'management-read-failed',
+        error: { code: 'UNAVAILABLE', message: 'saved management read failed' } }), { status: 503 });
+      return response([
+        { node_id: second.id, alias: 'different health alias', management: { state: 'not_ready', observed_at: timestamp }, candidates: [], selections: [] },
+        { node_id: 'other', alias: second.alias, management: { state: 'ready', observed_at: timestamp }, candidates: [], selections: [] },
+      ]);
+    }
     if (path === '/api/v1/credentials') {
       if (options.method === 'GET') return delayCredentialList ? new Promise(resolve => { finishCredentialList = resolve; }) : credentialListFailure ? new Response(JSON.stringify({ok:false,request_id:'list-failure',error:{code:'UNAVAILABLE',message:'read failed'}}),{status:503}) : response(failCredential ? [] : [credential]);
       if (failCredential) return new Response(JSON.stringify({ ok: false, request_id: 'credential-failure', error: { code: 'UNAVAILABLE', message: 'save failed' } }), { status: 503 });
@@ -75,7 +85,25 @@ try {
   const change = async (label, value) => { await act(async () => { control(label).props.onChange({ target: { value } }); }); };
   const click = async (label) => { assert.notEqual(button(label).props.disabled, true); await act(async () => { await button(label).props.onClick(); }); };
   await act(async () => { renderer = create(page(restApiClient)); });
-  assert.equal(calls.length, 3); // list plus two independent safe credential consumers
+  assert.equal(calls.length, 4); // persisted list, management status and two safe credential consumers
+  const nodeRow = id => renderer.root.findAllByType('tr').find(row =>
+    row.findAllByType('span').some(span => span.children.join('') === id));
+  assert.match(JSON.stringify(nodeRow(second.id).findByType('time').props), /2026-10-03T01:02:03Z/);
+  assert.equal(nodeRow(second.id).findByProps({ 'data-state': 'not_ready' }).type, 'span');
+  assert.doesNotMatch(markup(), /different health alias/);
+  failManagement = true;
+  await click('刷新节点列表');
+  assert.match(markup(), /管理状态读取失败|未取得/);
+  assert.ok(nodeRow(second.id));
+  assert.equal(nodeRow(second.id).findAllByType('time').length, 0);
+  failManagement = false;
+  await click('刷新节点列表');
+  const beforeForm = calls.length;
+  await click('添加节点');
+  assert.equal(renderer.root.findByProps({ id: 'node-form-title' }).children.join(''), '添加节点');
+  await click('取消');
+  await click('添加节点');
+  assert.equal(calls.length, beforeForm);
   await change('凭据名称', 'private'); await change('凭据类型', 'private_key'); await change('SSH 用户名', 'root'); await change('SSH 私钥', 'UTF-8 私钥\nline');
   await click('保存新凭据');
   assert.equal(control('SSH 私钥').props.value, 'UTF-8 私钥\nline');
@@ -387,9 +415,11 @@ try {
   const lists = [];
   const reads = [];
   const linkedClient = source => ({
-    ...restApiClient,
     listNodes: () => new Promise(resolve => lists.push(resolve)),
     listCredentials: async () => ({ ok: true, value: [] }),
+    getNodeHealthCards: async () => ({ ok: true, value: [] }),
+    getNodeQuota: async () => ({ ok: false, error: { code: 'NOT_FOUND', message: 'absent' } }),
+    getNodeTraffic: async () => ({ ok: false, error: { code: 'NOT_FOUND', message: 'absent' } }),
     getNodeDetail: id => new Promise(resolve => reads.push({ source, id, resolve })),
   });
   const a = linkedClient('A');
@@ -413,6 +443,7 @@ try {
   await click('刷新节点列表');
   await listed(other);
   assert.match(statusText(), /节点 node\/one 不可选/);
+  assert.equal(renderer.root.findAllByProps({ id: 'node-quota' }).length, 1);
   assert.equal(detailsPanels().length, 0);
   assert.deepEqual(readTargets(), []);
 
