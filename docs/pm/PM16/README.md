@@ -2,9 +2,9 @@
 
 ## 当前任务：在中文中心完成节点试用
 
-`PM16-ui-first-console` 直属 `SUPERVISOR`，唯一产品分支为 `codex/pm16-ui-first-console`。从可获取的固定 Docker 包空库开始，管理员在中文浏览器接入自己的节点、验证 SSH 及按需初始化、用普通表单配置 Xray、经现有身份绑定和 A/B 保存、显式应用、查原任务与同节点修订，再从运行总览发起并读回真实代理检查。11 个既有入口共享一套导航和响应式布局。主参考为固定 3x-ui 源码。 [#5 原指派](https://github.com/wcyws/xui/issues/5#issuecomment-7120820726) · [#1403 用户入口](https://github.com/wcyws/xui/issues/1403#issuecomment-7078528122)
+`PM16-ui-first-console` 直属 `SUPERVISOR`，唯一产品分支为 `codex/pm16-ui-first-console`。从可获取的固定 Docker 包空库开始，管理员在中文浏览器接入自己的节点、验证 SSH 及按需初始化、用普通表单配置 Xray、经现有身份绑定和 A/B 保存、显式应用、查原任务与同节点修订，再从运行总览发起并读回真实代理检查。11 个既有入口共享一套导航和响应式布局。节点展示借鉴 Komari，逐台管理采用 Remnawave 的组织，Xray 表单沿用 3x-ui。按台显示实际累计入、出、本周期和观测时间。sing-box 真实运行依赖沿 #2271 接续。 [#5 原指派](https://github.com/wcyws/xui/issues/5#issuecomment-7120820726) · [#1403 用户入口](https://github.com/wcyws/xui/issues/1403#issuecomment-7078528122)
 
-本任推进公共导航、节点接入首屏和首次内核配置的真实接线。到首个可运行关键屏交 SUPERVISOR 检查点，带上实际 provider/consumer、PM 已取得的证据和独立来宾亲验安排。涉及新增后端或业务、扩大真实测试、跨界删除、参考偏离、NAS/gateway、旧试用资源或上下文承压时提前核区间。后续版本验收、发行和合并归稳定 PM。原代码基线 `9347cda7`，已实际集成 #2267 的 `e5c840d1`。唯一 Worker 的合同、允许路径和接续取 [本任务](workers/ui-first-console.md) 与 [#2268](https://github.com/wcyws/xui/issues/2268)。
+本任推进公共导航、带真实逐节点用量的接入首屏和首次内核配置的真实接线。到首个可运行关键屏交 SUPERVISOR 检查点，带上实际 provider/consumer、PM 已取得的证据和独立来宾亲验安排。涉及新增后端或业务、扩大真实测试、跨界删除、参考偏离、NAS/gateway、旧试用资源或上下文承压时提前核区间。后续版本验收、发行和合并归稳定 PM。原代码基线 `9347cda7`，已实际集成 #2267 的 `e5c840d1` 与 #2270 的 `1be81d46`。唯一 Worker 的合同、允许路径和接续取 [本任务](workers/ui-first-console.md) 与 [#2268](https://github.com/wcyws/xui/issues/2268)。
 
 ## 从下发任务查看同一节点采集时的运行确认
 

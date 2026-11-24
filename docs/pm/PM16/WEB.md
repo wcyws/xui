@@ -8,6 +8,10 @@ the persisted global Client list and identity/Binding actions, Node onboarding w
 methods remain visibly unavailable. The mock client remains available only for explicit development,
 test, or demo injection.
 
+## 中文中心节点试用
+
+固定 Docker 安装完成后，管理员在中心浏览器完成节点接入、配置保存、显式下发、同节点运行确认和真实代理检查。当前公开安装步骤仍取 [#1403 置顶](https://github.com/wcyws/xui/issues/1403#issuecomment-7078528122)。新控制台的操作合同与独立验证边界见 [PM16 当前任务](workers/ui-first-console.md)。
+
 ## Stack
 
 - React 18 + TypeScript + Vite (versions pinned in `web/package.json` and the lockfile)
