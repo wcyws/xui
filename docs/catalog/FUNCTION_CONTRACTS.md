@@ -1410,7 +1410,7 @@
 | Owner | PM03 / SSH Transport & Node Bootstrap |
 | Kind / points | transport / 3 |
 | Responsibility | 接受已存在Node的显式管理安装，调用Bootstrap service冻结计划并入共享Dispatcher。 |
-| Input | path NodeID；精确对象 {node_release,core:{type,version,api_address},retry_of?}，必填非null字符串，拒重复/未知/尾随值。Xray 26.7.28 取可信组件，26.11.9 取 .3，历史 .2 仅供同计划重试。sing-box 1.14.4 取 .1。API 均为显式 loopback。 |
+| Input | path NodeID；精确对象 {node_release,core:{type,version,api_address},retry_of?}，必填非null字符串，拒重复/未知/尾随值。Xray 26.7.28 取可信组件，26.11.9 取 .3，历史 .2 仅供同计划重试。sing-box 1.14.4 取 .4，历史 .1 仅供同计划明确失败重试。API 均为显式 loopback。 |
 | Output | 202 common envelope + 完整queued九字段Task；400/404/409/依赖不可用沿common。 |
 | Caller / actor | C02-F01;C29-F02 |
 | Calls | C07-F09;C02-F02;C02-F03 |
@@ -3044,7 +3044,7 @@
 | Owner | PM03 / SSH Transport & Node Bootstrap |
 | Kind / points | pure_or_adapter / 2 |
 | Responsibility | 固定PUBLIC wcyws/xui-releases公开发行解析后，按 Core 生成唯一管理配置。Xray 走空 typed BuildNodeIR→CompileNode，sing-box 使用原生无入站配置及显式 loopback Clash API；不读取/保存业务Draft。 |
-| Input | NodeID；精确 Node 发行 tag；Xray 26.7.28 取可信组件，26.11.9 取 .3，历史 .2 仅供同计划重试。sing-box 1.14.4 取 .1。各用显式 loopback API，可选 retry_of。 |
+| Input | NodeID；精确 Node 发行 tag；Xray 26.7.28 取可信组件，26.11.9 取 .3，历史 .2 仅供同计划重试。sing-box 1.14.4 取 .4，历史 .1 仅供同计划明确失败重试。各用显式 loopback API，可选 retry_of。 |
 | Output | private Plan：manifest声明私有源码H、公共tag解析metadata R、release ID、API资产ID/size/URL/digest、两架构Core冻结资产、Compiled.JSON及同源Agent config、planID。 |
 | Caller / actor | C07-F09 |
 | Calls | C11-F04;C17-F01 |

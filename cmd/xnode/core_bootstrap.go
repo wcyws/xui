@@ -270,7 +270,14 @@ func runManagedBootstrap(ctx context.Context, in managedInput) (out managedRecei
 	provider := xray.NewRuntimeStatusProvider()
 	startCore := provider.StartConfiguredCore
 	readBoot := provider.GetXrayBootID
+	var singBoxStartup singbox.Runtime
 	if isSingBox {
+		observeManagement := func(ctx context.Context) (singbox.Runtime, error) {
+			// Full observation reads the installed executable and verifies the live API.
+			verifyCtx, cancel := context.WithTimeout(ctx, 20*time.Second)
+			defer cancel()
+			return singbox.Observe(verifyCtx, in.Core.APIAddress)
+		}
 		startCore = func(ctx context.Context, c xray.ConfiguredCore) (xray.RuntimeStatus, error) {
 			installer := install.NewUnitInstaller()
 			if err := installer.BindSingBoxService(c.Binary, c.ConfigPath); err != nil {
@@ -279,22 +286,28 @@ func runManagedBootstrap(ctx context.Context, in managedInput) (out managedRecei
 			if err := exec.CommandContext(ctx, "systemctl", "start", singbox.Unit).Run(); err != nil {
 				return xray.RuntimeStatus{}, err
 			}
-			// The native API becomes readable after the Type=simple start.
-			probeCtx, cancel := context.WithTimeout(ctx, 5*time.Second)
+			// Type=simple does not wait for the management API to become ready.
+			probeCtx, cancel := context.WithTimeout(ctx, 10*time.Second)
 			defer cancel()
 			for {
-				observed, err := singbox.Observe(probeCtx, in.Core.APIAddress)
+				err := singbox.Probe(probeCtx, in.Core.APIAddress)
 				if err == nil {
-					return xray.RuntimeStatus{PID: observed.PID}, nil
+					break
 				}
 				if probeCtx.Err() != nil {
 					return xray.RuntimeStatus{}, err
 				}
 				time.Sleep(50 * time.Millisecond)
 			}
+			observed, err := observeManagement(ctx)
+			if err != nil {
+				return xray.RuntimeStatus{}, err
+			}
+			singBoxStartup = observed
+			return xray.RuntimeStatus{PID: observed.PID}, nil
 		}
 		readBoot = func(ctx context.Context) (string, error) {
-			observed, err := singbox.Observe(ctx, in.Core.APIAddress)
+			observed, err := observeManagement(ctx)
 			return observed.BootID, err
 		}
 	}
@@ -321,13 +334,18 @@ func runManagedBootstrap(ctx context.Context, in managedInput) (out managedRecei
 		return out, startErr
 	}
 	out.Outcome = "unknown" // Every subsequent failed/missing receipt may be running.
-	out.CoreBootID, err = readBoot(ctx)
-	if err != nil {
-		return out, err
-	}
-	out.CoreConfigSHA256, err = install.FileSHA256("/etc/xui/core/config.json")
-	if err != nil {
-		return out, err
+	if isSingBox {
+		out.CoreBootID = singBoxStartup.BootID
+		out.CoreConfigSHA256 = singBoxStartup.ConfigSHA256
+	} else {
+		out.CoreBootID, err = readBoot(ctx)
+		if err != nil {
+			return out, err
+		}
+		out.CoreConfigSHA256, err = install.FileSHA256("/etc/xui/core/config.json")
+		if err != nil {
+			return out, err
+		}
 	}
 	if out.CoreConfigSHA256 != shaText(in.CoreConfig) {
 		return out, errors.New("Core config changed")

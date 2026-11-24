@@ -208,7 +208,7 @@ func TestPublicBootstrapUsesExactReleaseForXray26119(t *testing.T) {
 }
 
 func TestPublicBootstrapUsesExactReleaseForSingBox1144(t *testing.T) {
-	const tag = "v0.1.7-pm07.1"
+	const tag = "v0.1.7-pm07.4"
 	ctx := context.Background()
 	options := Options{NodeRelease: tag, Core: CoreOptions{Type: "sing-box", Version: "1.14.4", APIAddress: "127.0.0.1:19813"}}
 	plan, err := BuildBootstrapPlan(ctx, "cold-node", options, downloadRelease{})
@@ -229,6 +229,16 @@ func TestPublicBootstrapUsesExactReleaseForSingBox1144(t *testing.T) {
 	if err != nil || retry.ID != plan.ID {
 		t.Fatalf("retry changed frozen identity: %v", err)
 	}
+	options.NodeRelease = "v0.1.7-pm07.1"
+	previous, err := BuildBootstrapPlan(ctx, "cold-node", options, downloadRelease{})
+	if err != nil || previous.Release.Tag != options.NodeRelease || previous.ID == plan.ID {
+		t.Fatalf("original component did not keep its own retry plan: %v", err)
+	}
+	options.RetryOf = ""
+	if _, err := BuildBootstrapPlan(ctx, "cold-node", options, downloadRelease{}); err == nil {
+		t.Fatal("accepted the original component for a new sing-box installation")
+	}
+	options.RetryOf = "old-task"
 	options.NodeRelease = "v0.1.7-pm07.3"
 	if _, err := BuildBootstrapPlan(ctx, "cold-node", options, downloadRelease{}); err == nil {
 		t.Fatal("accepted an Xray Node component for a sing-box retry")

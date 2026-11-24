@@ -70,7 +70,7 @@
         "source_commit": "c005f35300ce76427dc285481ec5695f5b179cd2",
         "prerelease": false,
         "release_id": 421998786,
-        "bootstrap": { "node_release": "v0.1.7-pm07.1" },
+        "bootstrap": { "node_release": "v0.1.7-pm07.4", "retry_node_releases": ["v0.1.7-pm07.1"] },
         "assets": {
           "amd64": {
             "url": "https://github.com/SagerNet/sing-box/releases/download/v1.14.4/sing-box-1.14.4-linux-amd64.tar.gz",

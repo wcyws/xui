@@ -126,7 +126,7 @@
 
 ### 固定内核目录与安装 #2275
 
-版本与官方列表的 `core=xray|sing-box` 分别读各核记录，省略时为 Xray。固定列表为 `{versions:[{version,tag,source_commit,prerelease,release_id}],read_at}`。使用 `bootstrap=true` 可读取所选内核每一适用目标的 `node_release` 和实际 `available`。新建 Xray 26.11.9 固定 `v0.1.7-pm07.3`，原 .2 的明确失败重试须匹配原 Node、Task 与 Plan。sing-box 1.14.4 管理初始化固定 `v0.1.7-pm07.1`。官方列表返回 `{repository,versions,read_at}`，`supported` 对照该核固定记录。业务下发状态见 [#2271](../pm/PM07/workers/sing-box-2271.md)。
+版本与官方列表的 `core=xray|sing-box` 分别读各核记录，省略时为 Xray。固定列表为 `{versions:[{version,tag,source_commit,prerelease,release_id}],read_at}`。使用 `bootstrap=true` 可读取所选内核每一适用目标的 `node_release` 和实际 `available`。新建 Xray 26.11.9 固定 `v0.1.7-pm07.3`，原 .2 的明确失败重试须匹配原 Node、Task 与 Plan。新建 sing-box 1.14.4 管理初始化固定 `v0.1.7-pm07.4`，历史 .1 仅供同成功前明确失败计划的重试。官方列表返回 `{repository,versions,read_at}`，`supported` 对照该核固定记录。业务下发状态见 [#2271](../pm/PM07/workers/sing-box-2271.md)。
 
 原 `POST /api/v1/nodes/{id}/core/install` 使用 `{version}`，裸值与前缀 `v` 均规范到已登记 Xray 版本。Task 样式、实际摘要/版本检查、明确失败和恢复继续按下节原合同。从受管节点升级及从空节点初始化的独立证据取 [#2275](../pm/PM07/workers/xray-26-11-9.md#固定包与独立验收)。
 
