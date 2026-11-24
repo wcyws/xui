@@ -111,10 +111,10 @@ XUI Node .4 执行一次 systemd 启动，先有界读取轻量 Probe，再用�
 
 | 能力 | 现有 Xray | sing-box 1.14.4 |
 |---|---|---|
-| 版本/安装 | 已发固定 26.7.28。#2277 的普通 Debian 12 amd64 节点从 26.7.28 显式安装/应用到 26.11.9 已独验。26.9.9 现有安装链与有限兼容实测保持。公开 .3 的 26.11.9 冷初始化与 Alpine 固定包已验。 | amd64/arm64 archive 和 binary 摘要已核；.4 已从固定 Alpine 候选在 amd64 空节点完成管理安装和实际版本确认。arm64 现场与升级待验。 |
+| 版本/安装 | 已发固定 26.7.28。#2277 的普通 Debian 12 amd64 节点从 26.7.28 显式安装/应用到 26.11.9 已独验。26.9.9 现有安装链与有限兼容实测保持。公开 .3 的 26.11.9 冷初始化与 Alpine 固定包已验。 | amd64/arm64 archive 和 binary 摘要已核。.4、.5 分别从各自固定 Alpine 候选在 amd64 空节点完成管理安装和实际版本确认。arm64 现场与升级待验。 |
 | 配置/校验 | 已有中心原生 Xray Draft、两 P0 入站和编译/应用，#2269 实测 VLESS RAW。 | 中文普通 VLESS TCP 与 direct 保存、绑定、官方校验、编译和重开已实测；更多原生路由、DNS、传输、TLS 待接。 |
 | 服务/日志/修订 | 已有 Xray systemd、日志及真实节点确认。 | systemd、Agent、初始化 Task 与实际 PID/配置已核。Node Apply 独占入口已验同策略过滤候选的原生 checker 和当前管理代际。业务运行修订、正式施限、恢复和通用日志页面待接。 |
-| 节点流量 | 已有该 Node A 读取、持久化和展示，#2269 检查实际字节。 | 官方 Clash 与 `SubscribeStatus` 只给同实例方向总量。按现行两条 lane 的持久 A 来源、周期和生产采集待接。 |
+| 节点流量 | 已有该 Node A 读取、持久化和展示，#2269 检查实际字节。 | .5 的节点列表和详情已验官方实例上传、下载和节点采样 UTC。按现行两条 lane 的持久 A 来源、周期和生产采集待接。 |
 | 用户身份与额度 | 全局身份/B、Node A、Binding 和 Xray 状态路径已有原合同。 | 中心 Binding、官方认证和连接用户归属已验。原账本能按稳定身份消费已取得的样本。持续 B 来源缺可恢复明细，生产 A/B/expiry 执行待接。独立有效配置已证限制实际生效。 |
 | 导出与诊断 | #2269 已发。#2277 独立普通 VLESS 的同修订中心真实 HTTPS 204 已核，实际探针 Xray 26.11.9，Alpine 固定包已发布。 | 中文中心两名普通 VLESS 成员的草稿文件下载及实际独立 HTTP 200 已核。无 applied 修订时，客户端页与中心探针均给出实况。固定管理候选可下载，正向同修订中心代理仍待接。 |
 
@@ -122,10 +122,10 @@ XUI Node .4 执行一次 systemd 启动，先有界读取轻量 Probe，再用�
 
 ## 实例上传下载 #2279
 
-PM07-sing-box-2271 沿原 [#2273](https://github.com/wcyws/xui/pull/2273) 集成，对应 [直属本任区间](https://github.com/wcyws/xui/issues/2271#issuecomment-7141582782) 和 [#2279](https://github.com/wcyws/xui/issues/2279)。唯一 Worker `W07-singbox-instance-2279`，直接上级 PM07-sing-box-2271。受管 sing-box 节点在正常中文「节点工作区」的列表行及同节点详情中显示内核实例上传、下载字节和节点采样 UTC，两处沿原观察保中心接收 UTC。
+从 [固定 Alpine 候选](https://github.com/wcyws/xui/releases/tag/controller-2273-dual-core.2) 进入「节点工作区」，sing-box 节点的列表用量和「更多操作 → 详情」均显示内核实例上传、下载字节和节点采样 UTC。两处也显示原中心接收 UTC。超过 90 秒保原历史观察提示。旧 sing-box 快照显示尚未采集，读取失败显示采集失败，官方成功返回 0 时显示两个 0 B。Xray 沿已有观察。 [直属区间](https://github.com/wcyws/xui/issues/2271#issuecomment-7141582782)
 
-从已验证的节点配置回环 Clash API 读取官方 1.14.4 `GET /connections` 的两个顶层非负整数字段，时间取有效响应完成采样的节点 UTC。沿实际生产 Agent、独立可空 `snapshot.xui/v1` 观察段 `sing_box_instance_traffic`、原 SSH/CLI 与中心保存观察、详情 GET、安全前端读取接线。段只含来源和两个总量。HTTP 以原精确十进制字符串承载 64 位计数，成功来源须核同一 Node，内部进程核对不改变现有详情的 boot ID 公开边界。原观察跨同 PID 重载也仅表示那个时刻的实例绝对值。用既有接收时间提示历史，真实零、旧 sing-box 组件未采集、当次采集失败可辨，旧 Xray 路径不出现无关段。原官方二进制和原生产 A/B、策略、Apply 不变。
+.5 生产 Agent 从已配置的 Clash 回环 `/connections` 读取官方 1.14.4 的 `uploadTotal`、`downloadTotal`，在有效响应后记节点 UTC，并复核进程标识。实例数据随独立 `snapshot.xui/v1` 段进入原 SSH/CLI、中心保存和 `GET /api/v1/nodes/{id}`，以十进制字符串准确返回两个 64 位值。NodeID 在原保存与读回目标核对。连接明细留在节点，进程标识仅在内部观察。同 PID 的实例重建也可从零开始，页面按采样绝对值显示。持久节点 A、用户 B 与业务 Apply 继续沿各自现有入口。 [命令与详情 wire](../../../catalog/API_COMMANDS.md#node-最近完整观察-get-与生产采集-2011)
 
-实现允许在 assigned detached HEAD 修改 `internal/node/singbox/{runtime.go,instance_traffic*.go}`、`internal/node/agent/singbox_management.go`、`internal/node/metrics/node_snapshot*.go`、`internal/node/ipc/telemetry/snapshot_handler*.go`、`internal/controller/telemetry/{parse_node_snapshot*,saved_observation*,observation_view*,singbox_instance*}.go`、`internal/controller/nodes/get*.go`、`web/src/api/{index.ts,types.ts,restApiClient.ts,node-detail.test.ts}`、`web/src/features/nodes/{NodeList.tsx,NodeDetails.tsx,*InstanceTraffic.tsx}`、`web/tests/{NodeDetails,NodeManagement,NodesPage,SingBoxInstanceTraffic}.component.test.mjs`。涉及范围外必要直接路径先向 PM 交具体调用及影响。N10-F06/F07、N02-F08、C22-F03、C02-F10 沿原 [快照与详情合同](../../PM09/workers/node-latest-details.md) 和 API_COMMANDS 对应公共 wire，参考现有 `xray_online` 的可缺段与失败隔离，详情公共字段沿既有 allowlist。PM 负责版本配对、发行、原位文档和实际独立来宾/浏览器验收。
+本次产品源 `7fc78a073d3eae319f8728f94ab47228c1dac9b2`，继承 [#2279](https://github.com/wcyws/xui/issues/2279) 的唯一实现 `5c4e7595`。定向复用封存两组 `244/11387`、`57472/150943`，另核真零、大整数、旧缺段、段失败、历史、错目标和两处页面。PM 用与发布后逐字相同的发行资产装入独立容器，在空 Debian 12 amd64 节点经正常中文浏览器完成管理初始化，任务 `c996d48366e499d719af59a7dd939380`。实际官方 1.14.4 和 Node .5 的二进制摘要、进程 `669:168435` 与健康、快照均独立核对。 [Node .5](https://github.com/wcyws/xui-releases/releases/tag/v0.1.7-pm07.5) · [固定发行和 SHA256](https://github.com/wcyws/xui/releases/tag/controller-2273-dual-core.2)
 
-定向证明使用官方封存同实例的原上下行 `244/11387`、`57472/150943`，独立 Node UTC `2030-01-02T03:04:05Z`、`2030-01-02T03:04:35Z`，中心接收各晚三秒。涵盖真实 0、超 JS 精度字节、缺字段、不输出连接明细、失败或错目标、正常页面两处消费。Worker 提供一个实现提交及可重跑现有入口，向 PM 报实际生产接线后交 `delivered` 并自然结束。PM 使用不同的官方真实非零输入检验同一固定候选中的生产采样和两处实际页面，到可取结果或该次实证首个具体依赖交回。统计口径、二进制、额外设施、正式应用行为变化先复议。
+在同一来宾临时加载经官方校验的仅回环测试配置，独立 HTTP 200 请求取得官方上传 `11025 B`、下载 `47928 B`，原生窗口首尾值一致。中心保存的同一观察 `xnode-1795549174278336851`、详情 REST、两处浏览器所见相符，节点采样为 `2026-11-24T19:39:40.04707664Z`，中心接收为 `2026-11-24T19:39:40.652140386Z`。随后原管理配置恢复，同 PID、配置摘要和 Agent 均完成核对，中心读回真实 0／0。现场管理配置无业务入站或已应用修订。正式 Push 503 沿已验证的同代码，实例流量观察不进入 A/B。 [原管理与 Push 结果](https://github.com/wcyws/xui/issues/2271#issuecomment-7141243383)

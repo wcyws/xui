@@ -126,7 +126,7 @@
 
 ### 固定内核目录与安装 #2275
 
-版本与官方列表的 `core=xray|sing-box` 分别读各核记录，省略时为 Xray。固定列表为 `{versions:[{version,tag,source_commit,prerelease,release_id}],read_at}`。使用 `bootstrap=true` 可读取所选内核每一适用目标的 `node_release` 和实际 `available`。新建 Xray 26.11.9 固定 `v0.1.7-pm07.3`，原 .2 的明确失败重试须匹配原 Node、Task 与 Plan。新建 sing-box 1.14.4 管理初始化固定 `v0.1.7-pm07.4`，历史 .1 仅供同成功前明确失败计划的重试。官方列表返回 `{repository,versions,read_at}`，`supported` 对照该核固定记录。业务下发状态见 [#2271](../pm/PM07/workers/sing-box-2271.md)。
+版本与官方列表的 `core=xray|sing-box` 分别读各核记录，省略时为 Xray。固定列表为 `{versions:[{version,tag,source_commit,prerelease,release_id}],read_at}`。使用 `bootstrap=true` 可读取所选内核每一适用目标的 `node_release` 和实际 `available`。新建 Xray 26.11.9 固定 `v0.1.7-pm07.3`，原 .2 的明确失败重试须匹配原 Node、Task 与 Plan。新建 sing-box 1.14.4 管理初始化固定 `v0.1.7-pm07.5`，历史 .1 和 .4 仅供各自原明确失败计划的重试。官方列表返回 `{repository,versions,read_at}`，`supported` 对照该核固定记录。业务下发状态见 [#2271](../pm/PM07/workers/sing-box-2271.md)。
 
 原 `POST /api/v1/nodes/{id}/core/install` 使用 `{version}`，裸值与前缀 `v` 均规范到已登记 Xray 版本。Task 样式、实际摘要/版本检查、明确失败和恢复继续按下节原合同。从受管节点升级及从空节点初始化的独立证据取 [#2275](../pm/PM07/workers/xray-26-11-9.md#固定包与独立验收)。
 
@@ -440,6 +440,8 @@ TaskLog经前向3008独立持久化，不改旧Task九字段/迁移身份，不�
 原30秒polling复用共享SSH/CLI/Agent/parser，把实际目标完整五段与可空确认的原stdout和中心received_at保存同库node_observations（3007）。先完成原F11及提交后F12，再独立保存；任一阶段失败保各自cause和已提交事实，traffic错误不抹掉其他成功段。正常Nodes明确选择/重读经bodyless GET只读Node与已存观察，精确64位十进制字符串、逐行旧时间、段error/unavailable与历史确认分开呈现；不SSH、不写、不据ok推ready或据旧runtime推当前执行。node_observations与#2065新增node_traffic_history任意行均阻止原受限删除，409不删除附属行。[#2061 Dashboard资源](../pm/PM16/workers/dashboard-node-resources.md)与[#2063计量](../pm/PM16/workers/dashboard-node-traffic.md)按当前卡片逐Node复用同一GET的system/Xray及traffic四scope，原精确整数/单位、逐行updated_at、原received_at及本次read_at分列，沿同一30秒纯读；缺观察/段失败/字段unavailable/读错误分开，不遮中心A、健康/代理或其它Node。没有新接口、SSH、Task或保存，离线旧观察不证明当前ready或执行。
 
 #2048 的 `node_a_cycle` 是独立可缺段，同 `value/duration_ns/error` 形态。value精确九字段 `node_id/reset_policy/plan_id/next_reset_at/last_reset_at/last_committed_at/execution/failure_phase/observed_at`；reset_policy是明确fixed或null，fixed含首UTC时刻及精确十进制string间隔。plan_id是当前/最近关联ID；关闭时当前plan/next为null，保留last/commit/那次execution明确为历史。execution为null/pending/complete/partial/unavailable，failure_phase安全有限值，未发生时间null，不泄路径/SQL/凭据或完整cause。旧缺段未知，畸形仅该段不可消费，成功NodeID在直接read及default raw保存两入口核真实目标；五段/确认及原F11→提交后F12→独立raw保持。历史complete不确认现在在线、同步、施限或可信窗口，GET纯读同库。具体有限规则及独立正常生产证明见 [Node A fixed任务](../pm/PM10/workers/node-a-auto-cycle.md#pm-独立验收与产品收口)。
+
+#2279 的 `sing_box_instance_traffic` 沿同一 `value/duration_ns/error` 形态。成功 value 含 `node_id/source/core_version/observed_at/upload_bytes/download_bytes`，source 固定为 `sing-box.clash.connections`，字节及耗时为精确非负 64 位十进制字符串。保存和读取均校验成功段的 NodeID。节点采样时间与中心 `received_at` 分列。旧 sing-box 观察为 null，其它 Core 缺段，失败或畸形为 `value:null,error:"section_failed"`。列表和详情只读已保存的实例绝对值，中心接收超过 90 秒提示历史。 [实例流量](../pm/PM07/workers/sing-box-2271.md#实例上传下载-2279)
 
 ### Node 接收观察范围 GET #2065
 
@@ -768,6 +770,8 @@ Node request 为NDJSON：`schema_version:"command.xui/v1"`、`request_id`、`com
 `snapshot` 的实际返回 `data.schema_version="snapshot.xui/v1"` 版本化整个五段观察；它与请求的 `command.xui/v1` 独立。C22-F03 只接受实际返回的已支持版本，缺/未知版本报错，不以请求版本补齐。五段 `value/duration_ns/error` 保留来源类型、int64 纳秒、null或原错误文本；NodeObservation 与三字段 readiness 分离，解析成功不代表 ready/applied。公共 CommandResponse 信封不变。
 
 [#2075](../pm/PM09/workers/node-online-observation.md)的可缺 `xray_online` 沿同一 `value/duration_ns/error`：成功value含 `node_id/source/revision_id/core_type/core_version/observed_at/client_ids`，source固定 `xray.stats.GetAllOnlineUsers`；#2165限定增加xray/26.9.9@52a412d9，旧26.7.28@5ca6f4b7保持，实际新目标与受限new Agent独立现场已通过，边界取唯一合同。ClientID原值排序去重且成功空为[]。只在原owner亲历安装来源、实际有效flag与同代已核且RPC成功时可消费；旧缺段/未启用/来源缺证/跨代/未知key/RPC失败独立不可用，畸形只隔离本段。安全原因限 `source_unavailable/not_enabled/unsupported/generation_changed/read_failed/identity_unknown/invalid` 的xray_online前缀，内部cause保留，不公开IP/boot/file/API/credential。原polling/同库raw/latest及历史raw自然保段，成功NodeID按完整保存/安全详情共用guard核实际目标；HTTP安全value失败为null、duration_ns为精确十进制string，CLI仍原int64。Dashboard原同份Node detail GET显示列表长度为身份数及原observed_at/received_at/read_at，不跨Node求和冒人数，该#2075来源片不新增endpoint/调度/表；当前每Node在线身份历史由[#2077](../pm/PM09/workers/node-online-history.md)沿原resource-history/Statistics资源面板消费；读取不采集/恢复/改window或blocked，不以RuntimeConfirmation/配额成功作在线定义，新flag不加入原流量/Apply gate。
+
+sing-box .5 的可缺 `sing_box_instance_traffic` 读取已配置 Clash 回环 `/connections` 的 `uploadTotal/downloadTotal`。成功段含 NodeID、固定来源、Core 版本、进程 boot ID、节点 UTC 及两项 int64 字节，失败给 `sing_box_instance_traffic.read_failed` 和 null value。连接明细留在节点，进程 boot ID 留在内部快照。原持久计量仍取 `traffic`，实例绝对值随 Box 重建重新起算，同 PID 也适用。 [实际快照到页面](../pm/PM07/workers/sing-box-2271.md#实例上传下载-2279)
 
 #2143 online 只排除同代可信 service map 精确命中的官方 Core stat key；其它未知 key 仍为 identity_unknown/unavailable，不能按前缀或 UUID 泛化跳过。普通 client_ids 的安全 wire 与原历史观察语义不变。
 
