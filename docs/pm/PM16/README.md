@@ -2,7 +2,7 @@
 
 ## 从下发任务查看同一节点采集时的运行确认
 
-`PM16-5-push-node-confirmation` 负责本次集成，直属 `SUPERVISOR`。从真实下发任务进入同一已保存节点的详情，读出采集时刻、节点是否确认、运行修订及原因，供用户与原任务回执核对。沿用 C29-F17 原任务与 C29-F02 原节点列表、详情和中心保存的独立观察。用户先在部署应用发起下发，再从该次任务查看节点观察。原任务数据仍按九字段合同展示。独立浏览器验收、唯一 Worker、固定发行和交回以[本次合同](workers/push-node-confirmation.md)为入口。 [PM 指派及 tracking](https://github.com/wcyws/xui/issues/5#issuecomment-7119289830) · [Worker #2265](https://github.com/wcyws/xui/issues/2265) · [用户部署体验 #1403](https://github.com/wcyws/xui/issues/1403#issuecomment-7078528122)
+在原下发任务详情点击「查看节点运行确认」，进入同一持久节点的详情。用「采集时运行确认」读出节点是否确认、UTC 采集时刻、运行修订和已有原因，可展开原字段。原任务数据和日志可继续作为手动对照。C29-F17 沿用原任务，C29-F02 沿用原节点列表和已保存观察。PM 从新库、固定 Docker 发布包和独立节点跑通原下发、同节点确认及手动重读，操作期间额外下发为零。 [行为合同与独立验收](workers/push-node-confirmation.md) · [固定版安装](../PM00/CONTROLLER_DEPLOYMENT.md#一键部署并从原下发任务查看节点确认-2265) · [PM16 #5 指派](https://github.com/wcyws/xui/issues/5#issuecomment-7119289830) · [用户部署体验 #1403](https://github.com/wcyws/xui/issues/1403#issuecomment-7078528122)
 
 ## 正常 Xray 已保存 Draft JSON/YAML #2243：integrating PM14
 
