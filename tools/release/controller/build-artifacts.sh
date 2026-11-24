@@ -12,8 +12,10 @@ catalog="$repo_root/internal/contracts/coreversions/versions.json"
 controller_asset() {
  jq -er --arg core "$1" --arg purpose "$2" '
    .[$core] as $record
-   | $record.releases[] | select(.version == $record.controller[$purpose])
-   | [.version, .assets.amd64.url, .assets.amd64.archive_sha256, .assets.amd64.binary_sha256]
+   | $record.controller[$purpose] as $selection
+   | $record.releases[] | select(.version == $selection.version)
+   | .assets["amd64" + ($selection.asset_suffix // "")] as $asset
+   | [.version, $asset.url, $asset.archive_sha256, $asset.binary_sha256]
    | @tsv
  ' "$catalog"
 }
@@ -34,7 +36,8 @@ verify_digest "$xray_binary_sha" "$stage/xray"
 
 curl --fail --location --retry 0 --output "$stage/sing-box.tar.gz" "$sing_box_url"
 verify_digest "$sing_box_archive_sha" "$stage/sing-box.tar.gz"
-tar -xOzf "$stage/sing-box.tar.gz" "sing-box-${sing_box_version}-linux-amd64/sing-box" > "$stage/sing-box"
+sing_box_member=${sing_box_url##*/}
+tar -xOzf "$stage/sing-box.tar.gz" "${sing_box_member%.tar.gz}/sing-box" > "$stage/sing-box"
 verify_digest "$sing_box_binary_sha" "$stage/sing-box"
 
 mkdir -p "$out_dir/usr/local/lib/xui"

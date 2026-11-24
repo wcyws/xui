@@ -34,9 +34,14 @@ type release struct {
 }
 
 type core struct {
-	Repository string            `json:"repository"`
-	Controller map[string]string `json:"controller"`
-	Releases   []release         `json:"releases"`
+	Repository string                         `json:"repository"`
+	Controller map[string]controllerSelection `json:"controller"`
+	Releases   []release                      `json:"releases"`
+}
+
+type controllerSelection struct {
+	Version     string `json:"version"`
+	AssetSuffix string `json:"asset_suffix,omitempty"`
 }
 
 //go:embed versions.json
@@ -76,8 +81,9 @@ func LookupAsset(coreType, version, arch string) (Asset, bool) {
 
 // ControllerAsset resolves the release pinned to a single Controller purpose.
 func ControllerAsset(coreType, purpose, arch string) (Release, Asset, bool) {
-	entry, _ := lookup(coreType, catalog[coreType].Controller[purpose])
-	asset, ok := entry.Assets[arch]
+	selection := catalog[coreType].Controller[purpose]
+	entry, _ := lookup(coreType, selection.Version)
+	asset, ok := entry.Assets[arch+selection.AssetSuffix]
 	return entry.Release, asset, ok
 }
 
