@@ -13,8 +13,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends curl unzip && b
 FROM debian:bookworm-slim@sha256:7c7b2c966bc9ee8cedfeef67e0e279108992c77681fa595db4a9d65c06ccc587
 COPY --from=build /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/ca-certificates.crt
 COPY --from=build /src/web/xpanel-controller /usr/local/bin/xpanel-controller
-COPY --from=build /client/usr/local/lib/xui/xray /usr/local/lib/xui/xray
-COPY --from=build /src/web/src/LICENSE.3x-ui /src/tools/release/controller/LICENSE.Xray-core /src/tools/release/controller/THIRD_PARTY.md /usr/share/doc/xui-controller/
+COPY --from=build /client/usr/local/lib/xui/xray /client/usr/local/lib/xui/sing-box /usr/local/lib/xui/
+COPY --from=build /src/web/src/LICENSE.3x-ui /src/tools/release/controller/LICENSE.Xray-core /src/tools/release/controller/LICENSE.sing-box /src/tools/release/controller/THIRD_PARTY.md /usr/share/doc/xui-controller/
 WORKDIR /var/lib/xui
 EXPOSE 80 443
 ENTRYPOINT ["/usr/local/bin/xpanel-controller"]

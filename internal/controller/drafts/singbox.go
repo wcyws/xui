@@ -1,0 +1,184 @@
+package drafts
+
+import (
+	"bytes"
+	"net"
+	"reflect"
+	"strings"
+
+	derrors "github.com/wcyws/xui/internal/contracts/errors"
+	"github.com/wcyws/xui/internal/xraymodel"
+	"github.com/wcyws/xui/internal/xraymodel/advanced"
+	"github.com/wcyws/xui/internal/xraymodel/compiler"
+	"github.com/wcyws/xui/internal/xraymodel/ir"
+	"github.com/wcyws/xui/internal/xraymodel/outbound"
+	"github.com/wcyws/xui/internal/xraymodel/security"
+	"github.com/wcyws/xui/internal/xraymodel/transport"
+)
+
+func unsupportedDraftCore() error {
+	return derrors.Invalid("core type is unsupported (core.core_type)", previewOperation, "path", "core.core_type")
+}
+
+func (s previewSnapshot) compileSingBox(nodeID string) (compiler.CompiledNode, error) {
+	if err := s.checkSingBoxDraft(); err != nil {
+		return compiler.CompiledNode{}, err
+	}
+	input, identities, err := s.buildInput(nodeID)
+	if err != nil {
+		return compiler.CompiledNode{}, err
+	}
+	node, err := xraymodel.BuildNodeIR(input)
+	if err != nil {
+		return compiler.CompiledNode{}, err
+	}
+	return compiler.CompileSingBox(node, identities, s.draft.Document.Core.APIAddress)
+}
+
+func (s previewSnapshot) checkSingBoxDraft() error {
+	doc := s.draft.Document
+	version := doc.Core.TargetVersion
+	if version != compiler.SingBoxTargetVersion && version != "v"+compiler.SingBoxTargetVersion {
+		return singBoxDraftField("core.target_version", "target must be sing-box "+compiler.SingBoxTargetVersion, "", "")
+	}
+	if len(s.relays) != 0 {
+		return singBoxDraftField("relays", "Relay is unsupported for sing-box", "node", s.draft.NodeID)
+	}
+	if doc.RawPatch.Present && !emptyJSONObject(doc.RawPatch.Value) {
+		return singBoxDraftField("raw_patch.value", "raw patch is unsupported for sing-box", "", "")
+	}
+	if len(doc.Inbounds) != 1 {
+		return singBoxDraftField("inbounds", "sing-box requires one VLESS TCP inbound", "", "")
+	}
+	if len(doc.Outbounds) != 1 {
+		return singBoxDraftField("outbounds", "sing-box requires one Freedom outbound", "", "")
+	}
+	if err := checkSingBoxInbound(doc.Inbounds[0], doc.Outbounds[0].ID); err != nil {
+		return err
+	}
+	return checkSingBoxOutbound(doc.Outbounds[0])
+}
+
+func checkSingBoxInbound(in InboundConfig, outboundID string) error {
+	unsupported := func(field string) error {
+		return singBoxDraftField("inbounds[0]."+field, "inbound field is unsupported for sing-box", "inbound", in.ID)
+	}
+	switch {
+	case in.Protocol != ir.ProtocolVLESS:
+		return unsupported("protocol")
+	case strings.TrimSpace(in.Tag) == "":
+		return singBoxDraftField("inbounds[0].tag", "inbound tag is required", "inbound", in.ID)
+	case net.ParseIP(in.Listen) == nil:
+		return singBoxDraftField("inbounds[0].listen", "explicit listen IP is required", "inbound", in.ID)
+	case in.Port < 1 || in.Port > 65535:
+		return singBoxDraftField("inbounds[0].port", "listen port must be between 1 and 65535", "inbound", in.ID)
+	case in.DefaultOutboundID == "" || in.DefaultOutboundID != outboundID:
+		return singBoxDraftField("inbounds[0].default_outbound_id", "inbound must reference the Freedom outbound", "inbound", in.ID)
+	case len(in.ProfileRefs) != 0:
+		return unsupported("profile_refs")
+	case in.TrafficPolicyRef != "":
+		return unsupported("traffic_policy_ref")
+	case in.Transport.Kind != transport.KindRaw:
+		return unsupported("transport.Kind")
+	case in.Transport.Raw == nil:
+		return singBoxDraftField("inbounds[0].transport.Raw", "empty RAW settings are required", "inbound", in.ID)
+	case in.Transport.Raw.AcceptProxyProtocol != nil:
+		return unsupported("transport.Raw.AcceptProxyProtocol")
+	case in.Transport.Raw.Header != nil:
+		return unsupported("transport.Raw.Header")
+	case in.Transport.XHTTP != nil:
+		return unsupported("transport.XHTTP")
+	case in.Transport.WS != nil:
+		return unsupported("transport.WS")
+	case in.Transport.GRPC != nil:
+		return unsupported("transport.GRPC")
+	case in.Transport.Hysteria != nil:
+		return unsupported("transport.Hysteria")
+	case in.Security.Kind != security.KindNone:
+		return unsupported("security.Kind")
+	case in.Security.TLS != nil:
+		return unsupported("security.TLS")
+	case in.Security.Reality != nil:
+		return unsupported("security.Reality")
+	case !emptySingBoxSockopt(in.Sockopt):
+		return unsupported("sockopt")
+	case len(in.FinalMask.TCP) != 0 || len(in.FinalMask.UDP) != 0 || in.FinalMask.QuicParams != nil:
+		return unsupported("final_mask")
+	case in.XMUX != (advanced.XMUXConfig{}):
+		return unsupported("xmux")
+	}
+	return nil
+}
+
+func checkSingBoxOutbound(out OutboundConfig) error {
+	unsupported := func(field string) error {
+		return singBoxDraftField("outbounds[0]."+field, "outbound field is unsupported for sing-box", "outbound", out.ID)
+	}
+	freedom := out.Freedom
+	raw := bytes.TrimSpace(out.ProtocolConfig)
+	switch {
+	case out.Protocol != ir.ProtocolFreedom:
+		return unsupported("protocol")
+	case strings.TrimSpace(out.Tag) == "":
+		return singBoxDraftField("outbounds[0].tag", "outbound tag is required", "outbound", out.ID)
+	case out.SendThrough != "":
+		return unsupported("send_through")
+	case out.DependencyOutboundID != "":
+		return unsupported("dependency_outbound_id")
+	case len(raw) != 0 && !bytes.Equal(raw, []byte("null")) && !emptyJSONObject(raw):
+		return unsupported("protocol_config")
+	case !emptySingBoxSockopt(out.Sockopt):
+		return unsupported("sockopt")
+	case out.XMUX != (advanced.XMUXConfig{}):
+		return unsupported("xmux")
+	case out.Mux != (advanced.MuxConfig{}):
+		return unsupported("mux")
+	case freedom.DomainStrategy != "":
+		return unsupported("freedom.domain_strategy")
+	case freedom.Redirect != "":
+		return unsupported("freedom.redirect")
+	case freedom.UserLevel != 0:
+		return unsupported("freedom.user_level")
+	case freedom.Fragment != nil:
+		return unsupported("freedom.fragment")
+	case len(freedom.Noises) != 0:
+		return unsupported("freedom.noises")
+	case freedom.ProxyProtocol != 0:
+		return unsupported("freedom.proxy_protocol")
+	case len(freedom.FinalRules) != 0:
+		return unsupported("freedom.final_rules")
+	case !reflect.ValueOf(out.VLESS).IsZero():
+		return unsupported("vless")
+	case !reflect.ValueOf(out.Hysteria2).IsZero():
+		return unsupported("hysteria2")
+	case !reflect.ValueOf(out.WireGuard).IsZero():
+		return unsupported("wireguard")
+	case out.Socks != (outbound.SocksConfig{}):
+		return unsupported("socks")
+	case out.HTTP != (outbound.HTTPConfig{}):
+		return unsupported("http")
+	case out.Blackhole != (outbound.BlackholeConfig{}):
+		return unsupported("blackhole")
+	}
+	return nil
+}
+
+func emptySingBoxSockopt(settings advanced.SockoptConfig) bool {
+	if len(settings.CustomSockopt) == 0 {
+		settings.CustomSockopt = nil
+	}
+	if len(settings.TrustedXForwardedFor) == 0 {
+		settings.TrustedXForwardedFor = nil
+	}
+	return reflect.ValueOf(settings).IsZero()
+}
+
+func emptyJSONObject(raw []byte) bool {
+	trimmed := bytes.TrimSpace(raw)
+	return len(trimmed) >= 2 && trimmed[0] == '{' && trimmed[len(trimmed)-1] == '}' && len(bytes.TrimSpace(trimmed[1:len(trimmed)-1])) == 0
+}
+
+func singBoxDraftField(path, message, objectType, objectID string) error {
+	return derrors.Invalid(message+" ("+path+")", previewOperation,
+		"path", path, "object_type", objectType, "object_id", objectID)
+}

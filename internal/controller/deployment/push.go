@@ -10,6 +10,7 @@ import (
 	"time"
 
 	"github.com/wcyws/xui/internal/contracts/bundle"
+	derrors "github.com/wcyws/xui/internal/contracts/errors"
 	contracttask "github.com/wcyws/xui/internal/contracts/task"
 	"github.com/wcyws/xui/internal/controller/drafts"
 	"github.com/wcyws/xui/internal/controller/sshtransport"
@@ -17,6 +18,7 @@ import (
 	"github.com/wcyws/xui/internal/controller/telemetry"
 	"github.com/wcyws/xui/internal/controller/traffic"
 	"github.com/wcyws/xui/internal/node/metrics"
+	"github.com/wcyws/xui/internal/xraymodel/compiler"
 	"golang.org/x/crypto/ssh"
 )
 
@@ -162,6 +164,9 @@ func (s *Service) PrepareDeployment(ctx context.Context, nodeID string) (Deploym
 // the same revision, A/B and Bundle providers as ordinary single-Node Push.
 func (s *Service) PrepareFrozenDeployment(ctx context.Context, frozen drafts.FrozenCompilation) (DeploymentPlan, error) {
 	nodeID := frozen.Draft.NodeID
+	if frozen.Compiled.CoreType == compiler.SingBoxCoreType {
+		return DeploymentPlan{}, derrors.Unavailable("sing-box Push is unavailable", "deployment.Service.PrepareFrozenDeployment", "node_id", nodeID)
+	}
 	revision, err := s.revisions.CreateRevision(ctx, frozen)
 	if err != nil {
 		return DeploymentPlan{}, err
