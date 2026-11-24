@@ -17,7 +17,7 @@
 
 ## 用户原始表达
 
-- [2026-11-21 至 24 日恢复后自动推进与中心 UI 体验交付](2026-11-21_USER_RESUME_AUTONOMY.md)记录临时暂停的效力、测试资源授权、当晚起十二小时无人值守，以及自行部署后在中心 UI 实际测试、远程节点流量、按用途选择界面参考、双内核管理和 NAS 只读调查的原话。
+- [2026-11-21 至 24 日恢复后自动推进与中心 UI 体验交付](2026-11-21_USER_RESUME_AUTONOMY.md)记录临时暂停的效力、测试资源授权、当晚起十二小时无人值守，以及自行部署后在中心 UI 实际测试、远程节点流量、按用途选择界面参考、Xray 与 sing-box 的管理和持续升级、NAS 只读调查的原话。
 
 - [2026-11-18 Role 模型统一到 6.2](2026-11-18_USER_ROLE_MODELS_6_2.md)：最终重定 PM、Reviewer、Worker、辅助角色默认 Sol/max，可选 Astra/medium、high；Supervisor 默认 Astra/medium，可选 high，均为 6.2。后续对话用新策略、当前对话不变；当前矩阵与生效边界取 [DELIVERY](../core/DELIVERY.md#role-模型与-session-生命周期)。
 
