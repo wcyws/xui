@@ -1,5 +1,9 @@
 # PM16 — Web Application & Operations UI
 
+## 从下发任务查看同一节点采集时的运行确认
+
+在原下发任务详情点击「查看节点运行确认」，进入同一持久节点的详情。用「采集时运行确认」读出节点是否确认、UTC 采集时刻、运行修订和已有原因，可展开原字段。原任务数据和日志可继续作为手动对照。C29-F17 沿用原任务，C29-F02 沿用原节点列表和已保存观察。PM 从新库、固定 Docker 发布包和独立节点跑通原下发、同节点确认及手动重读，操作期间额外下发为零。 [行为合同与独立验收](workers/push-node-confirmation.md) · [固定版安装](../PM00/CONTROLLER_DEPLOYMENT.md#一键部署并从原下发任务查看节点确认-2265) · [PM16 #5 指派](https://github.com/wcyws/xui/issues/5#issuecomment-7119289830) · [用户部署体验 #1403](https://github.com/wcyws/xui/issues/1403#issuecomment-7078528122)
+
 ## 正常 Xray 已保存 Draft JSON/YAML #2243：integrating PM14
 
 C29-F04在Save旁两个真实按钮下载当前保存Node的完整typed Draft JSON/YAML，沿原source-tagged useSystemNodes/editor key和DraftExport生命周期隔离Node/API/ABA/卸载迟返。REST exportNodeDraft第三可选格式保原第二AbortSignal与JSON默认，原response.blob/ObjectURL/anchor保存固定附件，不parse/stringify或重建Blob。两按钮共用独立pending/abort/代际，不锁编辑或Node选择、不触发父view/text/form key，完整保四未保存texts（含invalid rawpatch）及未提交Basic form。原C29-F04→C02-F01→C27-F05直接边、JSON导入/Save/Compile/Push保持。完整六材料、派前不同输入的原版本normal2与首P1/P2证明、完整R3判断/PM产品验收及唯一PR实际收口事实取 [唯一任务](../PM14/workers/draft-yaml-export.md)；JSON导入#2239已accepted，YAML导入/Core客户端配置不在本题，永久UI ownership保持。
@@ -12,7 +16,7 @@ C29-F04在Save旁两个真实按钮下载当前保存Node的完整typed Draft JS
 
 完整合同及唯一Worker由[PM12 #2201 Task](../PM12/workers/cfxhttp-preset.md)拥有，PM16永久owner保持。正常Xray已接通保存的同Node hostname/明确Profile，核参数后Build完整typed入站、明确Add保完整旧列表，再原Save/同DB-key新Controller-browser回读/原Basic-XHTTP-TLS编辑/完整Compiler；仅本次准备值，未Add/Save不改业务真值。原明确keypair、formsEditKey与局部互斥复用；required ApiClient的Mock仅转原UNAVAILABLE，不给假预设。Worker和PM12不同封存输入的正常生产关键路径、完整Compile及固定官方Core配置接受已通过，准确产品/Role收口取原Task/tracking；配置输出、显式Push和CF实际连通分别成立，F10 已有 TLS 明确绑定由 #2204 独立承接。
 
-## 当前任务：原 Basic 显式 X25519 VLESS Encryption #2174
+## 已交原 Basic 显式 X25519 VLESS Encryption #2174
 
 唯一 integrating PM16-2174 直属 SUPERVISOR，完整授权、唯一 Worker 和永久 owner 取[本题合同](workers/vless-encryption-generation.md)。原 keypair API/C15-F05 → Basic pending decryption → 原 Submit/Save/同库回读/Compile/显式 Push → 原 native Blob/固定 Core 实际消费；PM已完成获准Cedarwave marker-allow-v2独立完整新随机链，旧2171不充当本题证据。
 
@@ -625,7 +629,7 @@ Web开发、API边界与生产构建见 [WEB.md](WEB.md)。
 
 已交付 SPA 壳、production REST provider、Dashboard readiness/provenance、全Node独立管理状态/逐入口代理检查与最近system/Xray资源 consumer 及生产 build artifact；[Nodes](workers/c29-f02-nodes-page.md)、[System](workers/c29-f13-system-page.md)、[Tasks](workers/c29-f17-tasks-page.md) 均已进入 main，PR #1009/#1095/#1140 均已合并。当前生产REST有summary、nodes、凭据创建/列表/同ID编辑/无引用单对象删除、Node创建/四字段编辑/未使用Node受限单删/fresh SSH/显式trust确认/精确Bootstrap、kernels/显式apt索引刷新/准确三字段内核包安装/已安装内核有效GRUB菜单默认读取与确认设置、明确Node的一次标准重启及有界新boot/SystemInfo、明确upgrade/dist-upgrade/真实包对照与具名kernel提示、单次原shell command确认/原202Task与真实输出退出回看、明确Node的有限BBR-FQ-TFO三键确认/原tuning202Task与运行和自有file输入观察、明确服务/包真实prepare与stop/remove确认/原202Task和独立停止-卸包后事实、tasks列表与按ID读取、显式已保存配置Push、Draft四组保存/校验/编译、已保存输入对中心确认applied的两层Diff及历史列表/明确Document恢复以及Client全局列表/明确选择/创建/按ID读取/四字段身份编辑/全局身份删除及全部Binding清理/完整Binding保存，精确路径/DTO 见 [WEB API boundary](WEB.md#api-boundary)。独立 `/tasks` 固定消费九字段 wire，展示真实列表/详情及 loading/error/刷新恢复；不解释 opaque kind/payload；#2018详情及#2020 apt/#2022 kernel-install/#2024 kernel-default/#2026 node.reboot/#2035 node.system.upgrade/#2041 node.custom.command/#2044 node.network.tuning/#2046 node.provider.cleanup消费独立持久日志/SSE，不从快照发明logs/phases。
 
-Deployments 的独立真实区域已消费持久 Node 选择、POST `{}` 的 queued Task 与按 ID GET 的九字段结果；202仅接受，手动 GET 的 `succeeded/applied` 才显示应用完成，`failed/unknown` 保持未知，运输错误不宣称 Node 确定失败。无轮询/自动重试/重放，kind/payload opaque。既有 rich 部署历史的生产 provider 仍不可用。下发获受理后，点击“查看原任务详情与日志”进入同一 ID 的可收藏 `/tasks?task_id=…`。离开或重开部署页，从页内“任务记录”进入独立最近 20 条，按“下发节点配置”、节点 ID、时间及任务 ID 找回原详情和独立持久日志。找回只读，本次任务结果和节点当前运行情况分别查看。详见 [#2263 合同与独立验收](workers/deploy-task-return.md)。Xray 的 typed JSON 编辑/保存/重读/校验/Compile 预览已连通；B额度/到期入口与账本/节点贡献读取见本页 #1811/#1827。完整协议表单、Binding partial/独立解绑、当前同步/执行保证、完整calendar、直接历史部署等操作页面继续按现行真实合同完成；Node A manual/fixed已分别由#1831/#2048接通，Client B fixed/纯读有限结果由#2050接通；#2016中心当前B/节点最近历史B独立读侧已接通并完成PM生产亲验，原件与边界取其任务；生产构建边界见[产物任务](workers/web-production-artifact-656.md)。
+Deployments 的独立真实区域已消费持久 Node 选择、POST `{}` 的 queued Task 与按 ID GET 的九字段结果；202仅接受，手动 GET 的 `succeeded/applied` 才显示应用完成，`failed/unknown` 保持未知，运输错误不宣称 Node 确定失败。无轮询/自动重试/重放，kind/payload opaque。既有 rich 部署历史的生产 provider 仍不可用。下发获受理后，点击“查看原任务详情与日志”进入同一 ID 的可收藏 `/tasks?task_id=…`。离开或重开部署页，从页内“任务记录”进入独立最近 20 条，按“下发节点配置”、节点 ID、时间及任务 ID 找回原详情和独立持久日志。找回只读。原取回入口及实测见 [#2263 合同与独立验收](workers/deploy-task-return.md)，从该任务读取独立节点历史确认见[本次合同](workers/push-node-confirmation.md)。Xray 的 typed JSON 编辑/保存/重读/校验/Compile 预览已连通；B额度/到期入口与账本/节点贡献读取见本页 #1811/#1827。完整协议表单、Binding partial/独立解绑、当前同步/执行保证、完整calendar、直接历史部署等操作页面继续按现行真实合同完成；Node A manual/fixed已分别由#1831/#2048接通，Client B fixed/纯读有限结果由#2050接通；#2016中心当前B/节点最近历史B独立读侧已接通并完成PM生产亲验，原件与边界取其任务；生产构建边界见[产物任务](workers/web-production-artifact-656.md)。
 
 Node添加/SSH/确认/Bootstrap网页链已实现，最终生产浏览器与独占VM验收由 [PM02任务](../PM02/workers/node-onboarding.md)记录：真实安全凭据→持久Node→显式fresh SSH→变化/legacy候选确认→再测试→精确安装→手动exact Task。202只接受，managed不推断业务应用；已有 Node/凭据维护的独立正常保存与安全控件回读分别见 [#2001](workers/node-edit.md#pm-独立验收与交付)和 [#2005](workers/credential-edit.md#pm-独立验收与交付)，不扩大旧安装证明。
 

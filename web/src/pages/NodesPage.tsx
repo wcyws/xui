@@ -1,6 +1,7 @@
 /** Nodes page: render every persisted node returned by the production API. */
 
 import { useEffect, useRef, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { NodeOnboarding } from '../features/nodes/NodeOnboarding';
 import { NodeClone } from '../features/nodes/NodeClone';
 import { NodeDetails } from '../features/nodes/NodeDetails';
@@ -45,8 +46,28 @@ export function NodesPage() {
   useEffect(() => {
     if (quotaVisible && typeof document !== 'undefined') document.getElementById('node-quota')?.focus();
   }, [selected, quotaVisible]);
+  const [params, setParams] = useSearchParams();
+  const requestedDetailId = params.get('detail');
   const [detailTarget, setDetailTarget] = useState<{client: typeof client; generation: number; id: string} | null>(null);
-  const detailNode = detailTarget?.client === client && detailTarget.generation === generation ? nodes.find(n => n.id === detailTarget.id) : undefined;
+  const linkedDetailNode = requestedDetailId && nodesReady ? data.nodes.find(n => n.id === requestedDetailId) : undefined;
+  const manualDetailNode = detailTarget?.client === client && detailTarget.generation === generation
+    ? (nodesReady ? data.nodes : nodes).find(n => n.id === detailTarget.id)
+    : undefined;
+  const detailNode = requestedDetailId ? linkedDetailNode : manualDetailNode;
+  useEffect(() => {
+    if (requestedDetailId) setDetailTarget(null);
+  }, [requestedDetailId]);
+  useEffect(() => {
+    if (linkedDetailNode && typeof document !== 'undefined') document.getElementById('node-details')?.focus();
+  }, [linkedDetailNode]);
+  const selectDetail = (id: string | null) => {
+    setDetailTarget(id === null ? null : { client, generation, id });
+    if (requestedDetailId) {
+      const next = new URLSearchParams(params);
+      next.delete('detail');
+      setParams(next, { replace: true });
+    }
+  };
   const [nodeDeletion, setNodeDeletion] = useState<{ client: typeof client; generation: number; node: NodeSummary } | null>(null);
   const [deleted, setDeleted] = useState<{ client: typeof client; generation: number; id: string } | null>(null);
   const [nodeRequests, setNodeRequests] = useState<{ client: typeof client; id: string; kind: string }[]>([]);
@@ -99,6 +120,9 @@ export function NodesPage() {
 
       {loading ? <Spinner label="正在读取节点…" /> : null}
       {error ? <ErrorBlock error={error} title="节点列表读取失败" /> : null}
+      {requestedDetailId && nodesReady && !linkedDetailNode ? (
+        <p role="status">节点 {requestedDetailId} 不可选：当前已保存的节点列表中没有此 ID。</p>
+      ) : null}
 
       {!loading && !error && nodes.length === 0 ? (
         <EmptyState>还没有节点。请先选择或创建凭据，再添加节点。</EmptyState>
@@ -123,7 +147,7 @@ export function NodesPage() {
               <tr key={node.id}>
                 <td className="mono">{node.id}</td><td><button disabled={!nodesReady || deletingNodes.includes(node.id)} onClick={() => { if (nodesReady && !deletingNodes.includes(node.id)) setSelected(node.id); }}>设置节点额度 · {node.id}</button></td>
                 <td><button disabled={!nodesReady || deletingNodes.includes(node.id) || busyNodes.includes(node.id)} onClick={() => { if (nodesReady && !deletingNodes.includes(node.id) && !busyNodes.includes(node.id)) setNodeDeletion({ client, generation, node }); }}>删除节点 · {node.id}</button></td>
-                <td><button disabled={!nodesReady} onClick={() => { if (nodesReady) setDetailTarget({ client, generation, id: node.id }); }}>详情 · {node.id}</button></td>
+                <td><button disabled={!nodesReady} onClick={() => { if (nodesReady) selectDetail(node.id); }}>详情 · {node.id}</button></td>
                 <td>{node.alias}</td>
                 <td className="mono">{node.host}</td>
                 <td>{node.sshPort}</td>
@@ -135,7 +159,7 @@ export function NodesPage() {
           </tbody>
         </table>
       ) : null}
-      {detailNode ? <NodeDetails node={detailNode} selectable={nodesReady} onClose={() => setDetailTarget(null)} /> : null}
+      {detailNode ? <NodeDetails node={detailNode} selectable={nodesReady} onClose={() => selectDetail(null)} /> : null}
       {selected && nodes.some((n) => n.id === selected) ? <NodeQuotaEditor key={selected} nodeId={selected} blocked={!nodesReady || deletingNodes.includes(selected)} onPendingChange={(id, pending) => pendingNode(id, pending, 'quota')} /> : null}
       {selected && nodes.some((n) => n.id === selected) ? <NodeTrafficPanel key={JSON.stringify(['traffic', selected])} nodeId={selected} blocked={!nodesReady || deletingNodes.includes(selected)} onPendingChange={(id, pending) => pendingNode(id, pending, 'traffic')} /> : null}
       <NodeResetPanel nodeId={selected} blocked={!selected || !nodes.some(n => n.id === selected) || !nodesReady || deletingNodes.includes(selected)} onPendingChange={(id, pending) => pendingNode(id, pending, 'reset')} />

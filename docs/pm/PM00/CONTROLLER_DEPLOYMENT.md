@@ -1,5 +1,21 @@
 # Controller Docker 与 Linux 运行说明
 
+## 一键部署并从原下发任务查看节点确认 #2265
+
+在有 Docker 使用权限的 Linux amd64 宿主执行。终端提示密码时，输入自己的 GitHub 仓库 Contents 只读令牌。命令校验发布包 SHA256，安装器核对实际镜像 ID。
+
+~~~sh
+sh -c 'set -eu; d=$(mktemp -d); trap '"'"'rm -rf "$d"'"'"' EXIT; cd "$d"; curl -fsSL --user x-access-token -H "Accept: application/octet-stream" https://api.github.com/repos/wcyws/xui/releases/assets/785356030 -o xui.tar.gz; echo "c7bd71ff173f87f946b35960b7c11adc91edd995981bbb3171a7d6672d848e64  xui.tar.gz" | sha256sum -c -; tar -xzf xui.tar.gz; ./install.sh'
+~~~
+
+宿主需要 Linux 容器模式 Docker Engine、POSIX sh、curl、tar/gzip、sha256sum、openssl、flock、可写 HOME 和空闲的本机 18032 端口。中心需能访问节点 SSH，首次初始化需能访问 GitHub 节点组件和固定 Xray 资产。
+
+浏览器打开 **http://127.0.0.1:18032/nodes**。远程 Docker 宿主可先运行 `ssh -N -L 18032:127.0.0.1:18032 用户@Docker宿主`。默认只监听回环，中心没有内建登录。已有同名中心容器时，先核对原部署目录、`data/` 和 `secrets/controller-key.b64`，再按[停止和替换](#正常控制停止和替换)操作。
+
+从「节点工作区」添加凭据和节点，测试 SSH，需要时初始化。保存配置后在「部署应用」选择节点，显式点击一次「下发已保存配置」。点「查看原任务详情与日志」，记下任务数据中的 `revision_id`，再点「查看节点运行确认」。同一节点的「采集时运行确认」显示原 UTC 采集时刻、结果和运行修订。只有采集时已确认且修订相同，才表示该采集时刻确认了这次版本。手动重读只读取中心已保存的观察。找回旧任务也可沿 [#2263 的入口](#一键部署简体中文管理中心-2263)。
+
+固定发行 `controller-2265-zh.1`，源码 `f45023df`，镜像 `xui-controller:2265-zh-f45023df`。已亲验从 GitHub 下载、校验、安装，从空库接入独立节点、在浏览器真实下发一次、打开及重读保存的运行确认。核对原任务、原节点、修订和采集时间，期间没有额外下发。 [固定发行](https://github.com/wcyws/xui/releases/tag/controller-2265-zh.1) · [独立验收](../PM16/workers/push-node-confirmation.md#pm-独立验收) · [产品 PR #2266](https://github.com/wcyws/xui/pull/2266)
+
 ## 一键部署简体中文管理中心 #2263
 
 在有 Docker 使用权限的 Linux amd64 宿主执行。终端提示密码时，输入自己的 GitHub 仓库读取令牌，私有仓库 Contents 只读权限即可。命令校验发布包 SHA256，安装器核对实际镜像 ID。
