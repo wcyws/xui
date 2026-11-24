@@ -32,6 +32,8 @@ VM23 相关的产品合并、Role 验收和资源交回分别取对应 Issue 与
 
 ## 当前协调与工作方式
 
+本轮 #1403 的交付停止点是整套中文中心 UI 在 Alpine 运行镜像上完成独立验收，并向用户交付可取得的固定包、部署命令、浏览器入口及实测范围。到时标记 **等待用户测试**，暂停自动推进。交付前继续沿原负责人完成已约定的节点管理和双内核操作。[用户原话](../archive/2026-11-21_USER_RESUME_AUTONOMY.md#11-月-24-日的中心镜像与用户测试) · [原任务入口](https://github.com/wcyws/xui/issues/1403#issuecomment-7078528122)
+
 当前面向用户的交付为 PM00 集成的固定版本一键 Docker 安装与全站简体中文界面。验收从干净安装开始，经过用户在 UI 添加凭据和独立节点、SSH 验证及按需初始化，到配置保存、应用及真实回读。原 #2250 与下列试用继续由原链保管。[部署与节点交付 #2256](https://github.com/wcyws/xui/issues/2256)
 
 用户内网试用由稳定主管及同岗继任维护。[System 节点体验](http://10.1.2.5:18252/system) 已升级至 `40311863`，可在 Journal Demo 读取服务日志（模板 v1），或向确认页所示的 HTTPS 地址发送一次 GET（模板 v2），并从自己的 Tasks 查看真实结果。升级前的 Task 可按原链接回看。[Clients](http://10.1.2.4:18250/clients) 沿用 `756754bc` 和原试用库，可选择 `xui-trial` 改名、保存并刷新回读。原 PM 继续维护试用来宾，VM23 原机保管归原链。[#1403 体验步骤与实测 Task](https://github.com/wcyws/xui/issues/1403#issuecomment-7077075201) · [#2250](https://github.com/wcyws/xui/issues/2250)
