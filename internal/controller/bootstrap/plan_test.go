@@ -154,3 +154,83 @@ func TestDDManagementPlanPreservesPublicVersionBoundary(t *testing.T) {
 		}
 	}
 }
+
+func TestPublicBootstrapUsesExactReleaseForXray26119(t *testing.T) {
+	const tag = "v0.1.7-pm07.3"
+	ctx := context.Background()
+	options := Options{NodeRelease: tag, Core: CoreOptions{Type: "xray", Version: "26.11.9", APIAddress: "127.0.0.1:19813"}}
+	plan, err := BuildBootstrapPlan(ctx, "cold-node", options, downloadRelease{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if plan.Release.Tag != tag || !strings.Contains(plan.CoreAssets["amd64"].URL, "/v26.11.9/") ||
+		plan.CoreAssets["amd64"].SHA256 != "b651f7e1d9966ee2c1b1ee1bf8b52c72771824d3065dce96bbc8bcc19ed95f82" || len(plan.CoreConfig) == 0 {
+		t.Fatalf("unexpected cold bootstrap plan: %#v", plan)
+	}
+	script, err := downloadScript(plan, "cold-task")
+	selectedPath := "/opt/xui/cores/xray/26.11.9/xray"
+	if err != nil || !strings.Contains(strings.SplitN(script, "phase=download", 2)[0], selectedPath) {
+		t.Fatalf("selected Core path missing from preflight: %v", err)
+	}
+	options.RetryOf = "old-task"
+	retry, err := BuildBootstrapPlan(ctx, "cold-node", options, downloadRelease{})
+	if err != nil || retry.ID != plan.ID {
+		t.Fatalf("retry changed frozen identity: %v", err)
+	}
+	options.RetryOf = ""
+	older := options
+	older.NodeRelease = "v0.1.7-pm07.2"
+	older.RetryOf = "persisted-old-task"
+	knownRetry, err := BuildBootstrapPlan(ctx, "cold-node", older, downloadRelease{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	// This is the .2 new-plan identity from before the tag change.
+	if knownRetry.ID != "ccf45afcf3e3287fbed7296997253f2f81966ae4bda2616fa6790bd5c5a3abe0" {
+		t.Fatalf("the original .2 Plan ID changed: %s", knownRetry.ID)
+	}
+	older.RetryOf = ""
+	if _, err := BuildBootstrapPlan(ctx, "cold-node", older, downloadRelease{}); err == nil {
+		t.Fatal("retired .2 tag was admitted for a new installation")
+	}
+	if _, err := BuildReinstallPlan(ctx, "cold-node", options, downloadRelease{}); err == nil {
+		t.Fatal("DD admitted the public-only Core version")
+	}
+	for _, change := range []Options{
+		{NodeRelease: "v0.1.7-pm07.1", Core: options.Core},
+		{NodeRelease: tag, Core: CoreOptions{Type: "xray", Version: "v26.11.9", APIAddress: options.Core.APIAddress}},
+		{NodeRelease: tag, Core: CoreOptions{Type: "sing-box", Version: "1.14.4", APIAddress: options.Core.APIAddress}},
+	} {
+		if _, err := BuildBootstrapPlan(ctx, "cold-node", change, downloadRelease{}); err == nil {
+			t.Fatalf("admitted unsupported Bootstrap input: %#v", change)
+		}
+	}
+}
+
+func TestPublicBootstrapUsesExactReleaseForSingBox1144(t *testing.T) {
+	const tag = "v0.1.7-pm07.1"
+	ctx := context.Background()
+	options := Options{NodeRelease: tag, Core: CoreOptions{Type: "sing-box", Version: "1.14.4", APIAddress: "127.0.0.1:19813"}}
+	plan, err := BuildBootstrapPlan(ctx, "cold-node", options, downloadRelease{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	asset := plan.CoreAssets["amd64"]
+	if plan.Release.Tag != tag || asset.Name != "sing-box-1.14.4-linux-amd64.tar.gz" ||
+		asset.SHA256 != "699a1b510aa4396b2176d32d1181920399ebf1e267835da6f3b598d0f7c24968" {
+		t.Fatalf("unexpected sing-box Bootstrap assets: %s, %#v", plan.Release.Tag, asset)
+	}
+	script, err := downloadScript(plan, "cold-task")
+	if err != nil || !strings.Contains(strings.SplitN(script, "phase=download", 2)[0], "/opt/xui/cores/sing-box/1.14.4/sing-box") {
+		t.Fatalf("sing-box path missing from preflight: %v", err)
+	}
+	options.RetryOf = "old-task"
+	retry, err := BuildBootstrapPlan(ctx, "cold-node", options, downloadRelease{})
+	if err != nil || retry.ID != plan.ID {
+		t.Fatalf("retry changed frozen identity: %v", err)
+	}
+	options.NodeRelease = "v0.1.7-pm07.3"
+	if _, err := BuildBootstrapPlan(ctx, "cold-node", options, downloadRelease{}); err == nil {
+		t.Fatal("accepted an Xray Node component for a sing-box retry")
+	}
+}

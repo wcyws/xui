@@ -28,9 +28,17 @@ try {
   let failManagement = false;
   let task = { id: 'task/exact', kind: 'node.bootstrap', node_id: first.id, status: 'queued', phase: 'queued', progress: 0, payload: { opaque: true }, created_at: timestamp, updated_at: timestamp };
   const calls = [];
+  const bootstrapVersions = { versions: [
+    { version: '26.7.28', tag: 'v26.7.28', source_commit: 'legacy', prerelease: true, release_id: 360920780 },
+    { version: '26.11.9', tag: 'v26.11.9', source_commit: 'candidate', prerelease: false, release_id: 438773896 },
+  ], read_at: timestamp, bootstrap: {
+    '26.7.28': { node_release: '', available: true },
+    '26.11.9': { node_release: 'v0.1.7-pm07.2', available: false },
+  } };
   const response = (data, status = 200) => new Response(JSON.stringify({ ok: true, request_id: 'success', data }), { status });
   globalThis.fetch = async (path, options) => {
     calls.push([path, options]);
+    if (path === '/api/v1/core/versions?core=xray&bootstrap=true') return response(bootstrapVersions);
     if (path === '/api/v1/dashboard/nodes') {
       assert.equal(options.method, 'GET');
       if (failManagement) return new Response(JSON.stringify({ ok: false, request_id: 'management-read-failed',
@@ -136,6 +144,8 @@ try {
   await click('测试 SSH 连接');
   assert.deepEqual(control('节点组件版本').findAllByType('option').map(option => option.props.value), ['', 'v0.1.6', 'v0.1.3']);
   await change('节点组件版本', 'v0.1.6'); await change('内核类型', 'xray'); await change('内核版本', '26.7.28');
+  assert.equal(control('内核版本').findByProps({ value: '26.11.9' }).props.disabled, true);
+  assert.equal(control('节点组件版本').findByProps({ value: 'v0.1.7-pm07.2' }).props.disabled, true);
   assert.equal(button('开始初始化').props.disabled, true);
   await change('内核 API 地址', '127.0.0.1:19085');
   const beforeBootstrap = calls.length;
@@ -263,6 +273,7 @@ try {
   const bNode = { id: first.id, alias: 'owned by B', host: 'b.example', sshPort: 24, credentialId: bCredential.id, createdAt: timestamp, updatedAt: timestamp };
   const alternate = {
     ...restApiClient,
+    getCoreVersions: async () => ({ ok: true, value: bootstrapVersions }),
     listNodes: () => { bCalls.push(['list']); return new Promise(resolve => { finishBList = resolve; }); },
     listCredentials: () => { bCalls.push(['credentials']); return new Promise(resolve => { bCredentialReads.push(resolve); }); },
     getNodeDetail: async id => ({ ok: true, value: { node: { ...bNode, id }, observation: null, read_at: timestamp } }),

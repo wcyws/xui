@@ -11,6 +11,7 @@ import (
 	"path"
 	"strings"
 
+	catalog "github.com/wcyws/xui/internal/contracts/coreversions"
 	derrors "github.com/wcyws/xui/internal/contracts/errors"
 	"github.com/wcyws/xui/internal/node/install"
 	"github.com/wcyws/xui/internal/node/singbox"
@@ -39,16 +40,15 @@ type Plan struct {
 }
 
 func BuildBootstrapPlan(ctx context.Context, nodeID string, options Options, resolver ReleaseResolver) (Plan, error) {
-	supported := options.Core.Type == "xray" && options.Core.Version == "26.7.28" ||
-		options.Core.Type == singbox.Type && options.Core.Version == singbox.Version
-	if !supported || !releaseTagPattern.MatchString(options.NodeRelease) {
+	if !releaseTagPattern.MatchString(options.NodeRelease) ||
+		!catalog.AllowsBootstrapNodeRelease(options.Core.Type, options.Core.Version, options.NodeRelease, options.RetryOf != "") {
 		return Plan{}, derrors.New(derrors.CodeInvalid, "unsupported Core/version or invalid exact Node release")
 	}
 	return buildManagementPlan(ctx, nodeID, options, resolver)
 }
 
 // BuildReinstallPlan is the DD domain's internal management plan. Public
-// Bootstrap keeps its original version and retry contract above.
+// Bootstrap uses the catalog eligibility and its original retry contract.
 func BuildReinstallPlan(ctx context.Context, nodeID string, options Options, resolver ReleaseResolver) (Plan, error) {
 	if options.RetryOf != "" || options.Core.Type != "xray" || (options.Core.Version != "26.7.28" && options.Core.Version != "26.9.9") || !releaseTagPattern.MatchString(options.NodeRelease) {
 		return Plan{}, derrors.New(derrors.CodeInvalid, "unsupported DD management input")

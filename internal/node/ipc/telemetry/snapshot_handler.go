@@ -7,6 +7,7 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"time"
 
 	"github.com/wcyws/xui/internal/contracts/command"
 	derrors "github.com/wcyws/xui/internal/contracts/errors"
@@ -76,15 +77,7 @@ func NewSnapshotHandler(provider NodeSnapshotProvider) command.Handler {
 		snapshot := provider.GetNodeSnapshot(ctx)
 		var confirmation *snapshotSection[metrics.RuntimeConfirmation]
 		if snapshot.RuntimeConfirmation != nil {
-			section := wireSnapshotSection(*snapshot.RuntimeConfirmation)
-			if snapshot.RuntimeConfirmation.Err != nil {
-				code := "runtime_confirmation.runtime_read_failed"
-				var safe *metrics.RuntimeConfirmationError
-				if errors.As(snapshot.RuntimeConfirmation.Err, &safe) {
-					code = safe.Error()
-				}
-				section.Error = &code
-			}
+			section := wireRuntimeConfirmation(*snapshot.RuntimeConfirmation)
 			confirmation = &section
 		}
 		var cycle *snapshotSection[trafficpolicy.NodeACycleObservation]
@@ -153,6 +146,36 @@ func NewSnapshotHandler(provider NodeSnapshotProvider) command.Handler {
 		}
 		return response, nil
 	}
+}
+
+// NewRuntimeConfirmationHandler uses the same owner and section as snapshot.
+func NewRuntimeConfirmationHandler(collect func(context.Context) (metrics.RuntimeConfirmation, error)) command.Handler {
+	return func(ctx context.Context, raw []byte) ([]byte, error) {
+		var request command.CommandRequest
+		var input map[string]json.RawMessage
+		if json.Unmarshal(raw, &request) != nil || json.Unmarshal(request.Payload, &input) != nil || input == nil || len(input) != 0 {
+			return nil, derrors.Invalid("runtime confirmation requires an empty object", "ipc.HandleRuntimeConfirmation")
+		}
+		start := time.Now()
+		value, err := collect(ctx)
+		section := wireRuntimeConfirmation(metrics.SnapshotSection[metrics.RuntimeConfirmation]{Value: value, Duration: time.Since(start), Err: err})
+		return json.Marshal(struct {
+			RuntimeConfirmation snapshotSection[metrics.RuntimeConfirmation] `json:"runtime_confirmation"`
+		}{RuntimeConfirmation: section})
+	}
+}
+
+func wireRuntimeConfirmation(section metrics.SnapshotSection[metrics.RuntimeConfirmation]) snapshotSection[metrics.RuntimeConfirmation] {
+	out := wireSnapshotSection(section)
+	if section.Err != nil {
+		code := "runtime_confirmation.runtime_read_failed"
+		var safe *metrics.RuntimeConfirmationError
+		if errors.As(section.Err, &safe) {
+			code = safe.Error()
+		}
+		out.Error = &code
+	}
+	return out
 }
 
 func wireSnapshotSection[T any](section metrics.SnapshotSection[T]) snapshotSection[T] {

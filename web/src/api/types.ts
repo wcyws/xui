@@ -1253,7 +1253,11 @@ export interface RelayMutation {
 
 export interface CoreVersion { version: string; tag: string; source_commit: string; prerelease: boolean; release_id: number }
 export type VersionedCore = 'xray' | 'sing-box';
-export interface CoreVersions { versions: CoreVersion[]; read_at: string }
+export interface CoreVersions {
+  versions: CoreVersion[];
+  read_at: string;
+  bootstrap?: Record<string, { node_release: string; available: boolean }>;
+}
 export interface OfficialCoreVersions { repository: 'XTLS/Xray-core' | 'SagerNet/sing-box'; versions: { tag: string; prerelease: boolean; published_at: string; supported: boolean }[]; read_at: string }
 
 /** Latest successfully registered central attempt; historical facts, not current execution. */

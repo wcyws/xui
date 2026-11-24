@@ -8,6 +8,7 @@
         "source_commit": "5ca6f4b7d4dc20a881d4330e498892697627ec0c",
         "prerelease": true,
         "release_id": 360920780,
+        "bootstrap": {},
         "assets": {
           "amd64": {
             "url": "https://github.com/XTLS/Xray-core/releases/download/v26.7.28/Xray-linux-64.zip",
@@ -44,6 +45,7 @@
         "source_commit": "676eaf66f8f05d4d558ee7a74b4736623d3feeb9",
         "prerelease": false,
         "release_id": 438773896,
+        "bootstrap": { "node_release": "v0.1.7-pm07.3", "retry_node_releases": ["v0.1.7-pm07.2"] },
         "assets": {
           "amd64": {
             "url": "https://github.com/XTLS/Xray-core/releases/download/v26.11.9/Xray-linux-64.zip",
@@ -68,6 +70,7 @@
         "source_commit": "c005f35300ce76427dc285481ec5695f5b179cd2",
         "prerelease": false,
         "release_id": 421998786,
+        "bootstrap": { "node_release": "v0.1.7-pm07.1" },
         "assets": {
           "amd64": {
             "url": "https://github.com/SagerNet/sing-box/releases/download/v1.14.4/sing-box-1.14.4-linux-amd64.tar.gz",

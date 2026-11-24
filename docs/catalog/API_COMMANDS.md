@@ -120,9 +120,15 @@
 | POST | `/api/v1/nodes/{id}/restore/preview` | C02-F01 recovery adapter | C27-F04附属预检 | multipart恰一file/no query → 只读完整包/目标/全部成员身份Binding/依赖核对与缺口说明，零Task/有效状态替换 |
 | POST | `/api/v1/nodes/{id}/restore` | C02-F01 recovery adapter | C27-F04 | 同一原file及唯一文本previous_instance_stopped=true，重新预检 → 202原node.restore九字段Task、准确NodeID |
 | GET | `/api/v1/nodes/{id}/restore/{taskID}/state` | C02-F01 recovery adapter | C27-F04附属原结果读取 | bodyless/no query → 按原Task/Node/包hash核对的Node安全收据；只读，不重放prepare/import，不改旧Task历史 |
-| GET | `/api/v1/core/versions` | C02-F01领域adapter，bodyless | C18-F01 | PM07；fixed两目标 `{versions,read_at}`，完整字段见[#2165](#正常-core-版本更新-2165) |
-| GET | `/api/v1/core/versions/official` | C02-F01领域adapter，bodyless | C18-F02 | PM07；本次默认一页 `{repository,versions,read_at}`，完整字段见[#2165](#正常-core-版本更新-2165) |
+| GET | `/api/v1/core/versions` | C02-F01领域adapter，bodyless | C18-F01 | PM07；按内核返回固定版本、读时和可选 Bootstrap 配对。见 [#2275](#固定内核目录与安装-2275) |
+| GET | `/api/v1/core/versions/official` | C02-F01领域adapter，bodyless | C18-F02 | PM07；按内核查询官方默认一页，含预发行及本项目验证状态。见 [#2275](#固定内核目录与安装-2275) |
 | DELETE | `/api/v1/nodes/{id}/core/versions/{version}` | C02-F01领域adapter | C18-F08 | PM07；version → Task |
+
+### 固定内核目录与安装 #2275
+
+版本与官方列表的 `core=xray|sing-box` 分别读各核记录，省略时为 Xray。固定列表为 `{versions:[{version,tag,source_commit,prerelease,release_id}],read_at}`。使用 `bootstrap=true` 可读取所选内核每一适用目标的 `node_release` 和实际 `available`。新建 Xray 26.11.9 固定 `v0.1.7-pm07.3`，原 .2 的明确失败重试须匹配原 Node、Task 与 Plan。sing-box 1.14.4 管理初始化固定 `v0.1.7-pm07.1`。官方列表返回 `{repository,versions,read_at}`，`supported` 对照该核固定记录。业务下发状态见 [#2271](../pm/PM07/workers/sing-box-2271.md)。
+
+原 `POST /api/v1/nodes/{id}/core/install` 使用 `{version}`，裸值与前缀 `v` 均规范到已登记 Xray 版本。Task 样式、实际摘要/版本检查、明确失败和恢复继续按下节原合同。从受管节点升级及从空节点初始化的独立证据取 [#2275](../pm/PM07/workers/xray-26-11-9.md#固定包与独立验收)。
 
 ### 正常 Core 版本更新 #2165
 
@@ -283,7 +289,7 @@ C29-F02 [#2001合同与独立验收](../pm/PM16/workers/node-edit.md#pm-独立�
 
 ### C02-F15 管理 Bootstrap（#1813）
 
-`POST /api/v1/nodes/{id}/bootstrap` 只接受 `{ "node_release":"vX.Y.Z", "core":{"type":"xray","version":"26.7.28","api_address":"127.0.0.1:19813"}, "retry_of":"可选旧Task ID" }`。#2271 候选也接受 `"type":"sing-box","version":"1.14.4"`。省略 retry_of 表示首次请求。所有提供字段非 null、字符串非空，拒重复/未知/尾随 JSON。API 必须显式 loopback；没有公开 URL/checksum/arch/Agent-path/config 覆盖。Node 及加密 SSH 凭据由原中心存储解析。
+`POST /api/v1/nodes/{id}/bootstrap` 只接受 `{ "node_release":"vX.Y.Z", "core":{"type":"xray","version":"26.7.28","api_address":"127.0.0.1:19813"}, "retry_of":"可选旧Task ID" }`。内核和组件有效配对见[固定版本目录](#固定内核目录与安装-2275)。省略 retry_of 表示首次请求。所有提供字段非 null、字符串非空，拒重复/未知/尾随 JSON。API 必须显式 loopback；没有公开 URL/checksum/arch/Agent-path/config 覆盖。Node 及加密 SSH 凭据由原中心存储解析。
 
 固定 PUBLIC `wcyws/xui-releases` 精确tag解析公共metadata commit R，按R读取 `releases/<tag>.json`，与已核GitHub asset size/digest的manifest原字节一致。manifest的合法40位source_commit只声明私有源码H，Plan/Task同时保H与R，不要求相等、不请求私有源码或token；源码仓库继续PRIVATE。不使用latest或target_commitish。Xray 经空 typed Compiler 生成管理配置。sing-box 使用原生无入站管理配置和 loopback Clash API。两者均不写用户、A/B、Draft 或 revision。202 common data为完整queued九字段Task，kind=node.bootstrap；GET原success→succeeded投影保持。浏览器结束不取消执行。payload只保安全资产身份、实际阶段/动作和fresh回执；不含完整配置、SSH凭据或任意stdout。明确失败保真实phase；启动后失联/截断/错配为failed、phase/outcome=unknown，不自动重放。
 

@@ -4,6 +4,7 @@ package coreversions
 import (
 	_ "embed"
 	"encoding/json"
+	"slices"
 )
 
 const (
@@ -30,7 +31,13 @@ type Asset struct {
 
 type release struct {
 	Release
-	Assets map[string]Asset `json:"assets"`
+	Bootstrap *bootstrapSelection `json:"bootstrap,omitempty"`
+	Assets    map[string]Asset    `json:"assets"`
+}
+
+type bootstrapSelection struct {
+	NodeRelease       string   `json:"node_release"`
+	RetryNodeReleases []string `json:"retry_node_releases"`
 }
 
 type core struct {
@@ -71,6 +78,25 @@ func Releases(coreType string) []Release {
 func Lookup(coreType, version string) (Release, bool) {
 	entry, ok := lookup(coreType, version)
 	return entry.Release, ok
+}
+
+// BootstrapNodeRelease returns the exact Node tag required by an eligible
+// Core release. An empty tag preserves compatibility with any trusted tag.
+func BootstrapNodeRelease(coreType, version string) (string, bool) {
+	entry, _ := lookup(coreType, version)
+	if entry.Bootstrap == nil {
+		return "", false
+	}
+	return entry.Bootstrap.NodeRelease, true
+}
+
+// AllowsBootstrapNodeRelease also permits a retired tag for an explicit
+// retry. The Controller still checks the original Task and frozen Plan ID.
+func AllowsBootstrapNodeRelease(coreType, version, nodeRelease string, retry bool) bool {
+	entry, _ := lookup(coreType, version)
+	sel := entry.Bootstrap
+	return sel != nil && (sel.NodeRelease == "" || sel.NodeRelease == nodeRelease ||
+		retry && slices.Contains(sel.RetryNodeReleases, nodeRelease))
 }
 
 func LookupAsset(coreType, version, arch string) (Asset, bool) {

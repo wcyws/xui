@@ -10,6 +10,7 @@ import (
 	"path/filepath"
 	"syscall"
 
+	catalog "github.com/wcyws/xui/internal/contracts/coreversions"
 	"github.com/wcyws/xui/internal/node/singbox"
 )
 
@@ -47,7 +48,18 @@ func BootstrapPaths() []string {
 	}
 }
 
-func SingBoxBootstrapPaths() []string {
+// BootstrapCorePaths adds the paths required by the selected management Core.
+func BootstrapCorePaths(coreType, version string) []string {
+	if coreType == catalog.Xray {
+		// The base paths cover 26.7.28. The DD CLI checks 26.9.9 under the same lock.
+		if tag, _ := catalog.BootstrapNodeRelease(coreType, version); tag != "" {
+			return []string{filepath.Join("/opt/xui/cores/xray", version, "xray")}
+		}
+		return nil
+	}
+	if coreType != singbox.Type {
+		return nil
+	}
 	paths := []string{singbox.BinaryPath(""), "/opt/xui/cores/xray/26.9.9/xray", "/usr/bin/sing-box", "/usr/local/bin/sing-box"}
 	for _, dir := range []string{"/etc/systemd/system", "/run/systemd/system", "/usr/lib/systemd/system", "/lib/systemd/system"} {
 		paths = append(paths, filepath.Join(dir, singbox.Unit), filepath.Join(dir, singbox.Unit+".d"))

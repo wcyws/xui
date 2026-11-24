@@ -2,7 +2,8 @@ import { stateLabel, taskFieldLabels } from '../../components/taskLabels';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { useApiClient, sshTrustChallenge } from '../../api';
-import type { ApiError, CredentialView, CreatedNode, CreateCredentialInput, NodeSummary, SSHTestResult, SSHTrustRequired, TaskRecord } from '../../api';
+import type { ApiError, CredentialView, CreatedNode, CreateCredentialInput, NodeSummary, Result, SSHTestResult, SSHTrustRequired, TaskRecord } from '../../api';
+import type { CoreVersions, VersionedCore } from '../../api/types';
 import { ErrorBlock } from '../../components';
 import { CredentialDelete } from './CredentialDelete';
 import { CredentialEdit } from './CredentialEdit';
@@ -268,10 +269,34 @@ function PersistedNodeManagement({ node, authRevision, refreshKey, editing, onNo
   const [test, setTest] = useState<SSHTestResult | null>(null);
   const [challenge, setChallenge] = useState<SSHTrustRequired | null>(null);
   const [message, setMessage] = useState('');
-  const [release, setRelease] = useState('');
-  const [core, setCore] = useState<'' | 'xray' | 'sing-box'>('');
-  const [version, setVersion] = useState('');
+  const [releaseChoice, setRelease] = useState<string | null>('');
+  const [core, setCore] = useState<'' | VersionedCore>('');
+  const [versionChoice, setVersion] = useState<string | null>('');
   const [api, setAPI] = useState('');
+  const [bootstrapCatalog, setBootstrapCatalog] = useState<{ client: typeof client; core: VersionedCore; result: Result<CoreVersions> } | null>(null);
+  useEffect(() => {
+    let current = true;
+    setBootstrapCatalog(null);
+    if (core) {
+      client.getCoreVersions(core, 'bootstrap').then(result => {
+        if (current) setBootstrapCatalog({ client, core, result });
+      });
+    }
+    return () => { current = false; };
+  }, [client, core]);
+  const catalogRead = bootstrapCatalog?.core === core && bootstrapCatalog.client === client ? bootstrapCatalog.result : null;
+  // The original form remains available while the new Node release is checked.
+  const bootstrapVersions = Object.entries(catalogRead?.ok && catalogRead.value.bootstrap
+    ? catalogRead.value.bootstrap
+    : core === 'xray' ? { '26.7.28': { node_release: '', available: true } } : {}).map(([version, entry]) => ({ version, ...entry }));
+  const nodeReleases = new Map(bootstrapVersions.filter(item => item.node_release).map(item => [item.node_release, item.available]));
+  const singBoxPair = core === 'sing-box' && bootstrapVersions.length === 1 ? bootstrapVersions[0] : undefined;
+  const release = releaseChoice ?? singBoxPair?.node_release ?? '';
+  const version = versionChoice ?? singBoxPair?.version ?? '';
+  const selectedVersion = bootstrapVersions.find(item => item.version === version);
+  const canBootstrap = !busy && !editing && !!test?.command && test.auth && !!core && !!release && !!api &&
+    nodeReleases.get(release) !== false && !!selectedVersion?.available &&
+    (!selectedVersion.node_release || selectedVersion.node_release === release);
   const testSSH = async () => {
     if (busy || editing) return;
     const token = ++request.current;
@@ -295,7 +320,7 @@ function PersistedNodeManagement({ node, authRevision, refreshKey, editing, onNo
     else { setError(result.error); setMessage('请再次显式测试 SSH，取得当前候选。'); }
   };
   const bootstrap = async () => {
-    if (busy || editing || !core) return;
+    if (!canBootstrap || !core) return;
     const token = ++request.current;
     setBusy(true); onBusyChange(true); onNodePendingChange(node.id, true); setError(null); setMessage(''); onBootstrapStart();
     const result = await client.bootstrapNode(node.id, { node_release: release, core: { type: core, version, api_address: api } });
@@ -317,28 +342,37 @@ function PersistedNodeManagement({ node, authRevision, refreshKey, editing, onNo
     {challenge ? <SSHTrustConfirmation challenge={challenge} busy={busy || editing} onConfirm={confirm} onCancel={() => { setChallenge(null); setMessage('已取消确认，信任未更改。'); }} /> : null}
     <fieldset disabled={busy || editing}>
       <legend>初始化管理环境</legend>
-      <p>初始化只安装管理组件。系统会拒绝覆盖无法识别的已有安装。</p>
+      <p>请选择与内核版本匹配的节点组件。初始化只安装管理组件，业务配置需另行保存与下发。系统会拒绝覆盖无法识别的已有安装。</p>
+      <label>节点组件版本 <select aria-label="节点组件版本" value={release} onChange={(e) => {
+        setRelease(e.target.value);
+        if (selectedVersion?.node_release && selectedVersion.node_release !== e.target.value) setVersion('');
+        onEdit();
+      }}>
+        <option value="">请选择精确版本</option>
+        {core !== 'sing-box' ? <><option value="v0.1.6">v0.1.6</option><option value="v0.1.3">v0.1.3</option></> : null}
+        {[...nodeReleases].map(([tag, available]) => <option key={tag} value={tag} disabled={!available}>{tag}{available ? '' : '（暂不可用）'}</option>)}
+      </select></label>
       <label>内核类型 <select aria-label="内核类型" value={core} onChange={(e) => {
         const type = e.target.value as typeof core;
         setCore(type);
         if (type === 'sing-box' || core === 'sing-box') {
-          setRelease(type === 'sing-box' ? 'v0.1.7-pm07.1' : '');
-          setVersion(type === 'sing-box' ? '1.14.4' : '');
+          const choice = type === 'sing-box' ? null : '';
+          setRelease(choice);
+          setVersion(choice);
         }
         onEdit();
       }}><option value="">请选择内核</option><option value="xray">xray</option><option value="sing-box">sing-box</option></select></label>
-      <label>节点组件版本 <select aria-label="节点组件版本" value={release} onChange={(e) => { setRelease(e.target.value); onEdit(); }}>
-        <option value="">请选择精确版本</option>
-        {core === 'sing-box' ? <option value="v0.1.7-pm07.1">v0.1.7-pm07.1</option> :
-          <><option value="v0.1.6">v0.1.6</option><option value="v0.1.3">v0.1.3</option></>}
-      </select></label>
       <label>内核版本 <select aria-label="内核版本" value={version} onChange={(e) => { setVersion(e.target.value); onEdit(); }}>
         <option value="">请选择精确版本</option>
-        {core === 'sing-box' ? <option value="1.14.4">1.14.4</option> : <option value="26.7.28">26.7.28</option>}
+        {bootstrapVersions.map(item => <option key={item.version} value={item.version}
+          disabled={!item.available || (!!item.node_release && item.node_release !== release)}>
+          {item.version}{item.node_release ? `（需 ${item.node_release}${item.available ? '' : '，组件暂不可用'}）` : ''}
+        </option>)}
       </select></label>
+      {catalogRead && !catalogRead.ok ? <p role="status">无法核对新版初始化组件。</p> : null}
       <label>内核 API 地址 <input aria-label="内核 API 地址" value={api} onChange={(e) => { setAPI(e.target.value); onEdit(); }} /></label>
-      {core === 'sing-box' ? <p>此版本支持配置校验和管理初始化，业务配置应用暂不可用。</p> : null}
-      <button disabled={busy || editing || !test?.command || !test.auth || !release || !core || !version || !api} onClick={bootstrap}>开始初始化</button>
+      {core === 'sing-box' ? <p>支持管理初始化与配置校验。业务下发暂不可用，仍需可恢复的节点与用户计量、节点实际施限和运行确认。</p> : null}
+      <button disabled={!canBootstrap} onClick={bootstrap}>开始初始化</button>
     </fieldset>
 
   </section>;

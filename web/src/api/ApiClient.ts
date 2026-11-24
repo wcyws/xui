@@ -77,7 +77,7 @@ export interface ApiClient {
   exportNodeDraft(nodeId: string, signal?: AbortSignal, format?: DraftExportFormat): Promise<Result<DraftExportAttachment>>;
   bindHostnameToInbound(nodeId: string, inboundId: string, input: HostnameBindingInput): Promise<Result<NodeDraft>>;
   buildCFXHTTPPreset(nodeId: string, input: CFXHTTPPresetInput, signal?: AbortSignal): Promise<Result<CFXHTTPPreset>>;
-  getCoreVersions(core?: VersionedCore): Promise<Result<CoreVersions>>;
+  getCoreVersions(core?: VersionedCore, purpose?: 'bootstrap'): Promise<Result<CoreVersions>>;
   getOfficialCoreVersions(core?: VersionedCore): Promise<Result<OfficialCoreVersions>>;
   installCore(nodeId: string, version: string): Promise<Result<TaskRecord>>;
   listRelays(): Promise<Result<RelayView[]>>;

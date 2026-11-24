@@ -35,11 +35,8 @@ case "$(uname -m)" in x86_64|amd64) arch=amd64;; aarch64|arm64) arch=arm64;; *) 
 done
 `)
 	if plan.RetryRoot == "" {
-		paths := append(install.BootstrapPaths(), "/var/lib/xui/bootstrap-input.json")
-		if plan.Options.Core.Type == singbox.Type {
-			paths = append(paths, install.SingBoxBootstrapPaths()...)
-		}
-		for _, path := range paths {
+		paths := append(install.BootstrapPaths(), install.BootstrapCorePaths(plan.Options.Core.Type, plan.Options.Core.Version)...)
+		for _, path := range append(paths, "/var/lib/xui/bootstrap-input.json") {
 			fmt.Fprintf(&b, "[ ! -e %s ] && [ ! -L %s ] || fail existing_installation_conflict\n", shellSingleQuote(path), shellSingleQuote(path))
 		}
 	}

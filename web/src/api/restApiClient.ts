@@ -887,14 +887,22 @@ class RestApiClient implements ApiClient {
   confirmHostKey(nodeId: string, input: ConfirmHostKeyInput): Promise<Result<HostKeyConfirmation>> {
     return onboardingRequest(`${NODES_PATH}/${encodeURIComponent(nodeId)}/ssh-host-key/confirm`, 'POST', (v): v is HostKeyConfirmation => isObject(v) && v.node_id === nodeId && isSSHTrust(v.trusted) && v.trusted.confirmed, input);
   }
-  getCoreVersions(core?: VersionedCore): Promise<Result<CoreVersions>> {
-    const query = core === undefined ? '' : `?core=${encodeURIComponent(core)}`;
-    return onboardingRequest(`/api/v1/core/versions${query}`, 'GET', (v): v is CoreVersions =>
-      isObject(v) && isTimestamp(v.read_at) && Array.isArray(v.versions) && v.versions.length > 0 &&
-      v.versions.every(r => isObject(r) && isBareCoreVersion(r.version) &&
+  getCoreVersions(core?: VersionedCore, purpose?: 'bootstrap'): Promise<Result<CoreVersions>> {
+    const query = new URLSearchParams();
+    if (core !== undefined) query.set('core', core);
+    if (purpose === 'bootstrap') query.set('bootstrap', 'true');
+    return onboardingRequest(`/api/v1/core/versions${query.size ? '?' + query.toString() : ''}`, 'GET', (v): v is CoreVersions => {
+      if (!isObject(v) || !isTimestamp(v.read_at) || !Array.isArray(v.versions) || !v.versions.length) return false;
+      const versions = v.versions;
+      if (!versions.every(r => isObject(r) && isBareCoreVersion(r.version) &&
         r.tag === `v${r.version}` && isNonEmptyString(r.source_commit) && typeof r.prerelease === 'boolean' &&
-        typeof r.release_id === 'number' && Number.isSafeInteger(r.release_id) && r.release_id > 0) &&
-      new Set(v.versions.map(r => r.version)).size === v.versions.length);
+        typeof r.release_id === 'number' && Number.isSafeInteger(r.release_id) && r.release_id > 0)) return false;
+      const known = new Set(versions.map(r => r.version));
+      return known.size === versions.length && (v.bootstrap === undefined || (isObject(v.bootstrap) &&
+        Object.entries(v.bootstrap).every(([version, entry]) => known.has(version) && isObject(entry) &&
+          typeof entry.available === 'boolean' && typeof entry.node_release === 'string' &&
+          (entry.node_release === '' || /^v[0-9]+\.[0-9]+\.[0-9]+(?:[-.][A-Za-z0-9.-]+)?$/.test(entry.node_release)))));
+    });
   }
   getOfficialCoreVersions(core?: VersionedCore): Promise<Result<OfficialCoreVersions>> {
     const query = core === undefined ? '' : `?core=${encodeURIComponent(core)}`;

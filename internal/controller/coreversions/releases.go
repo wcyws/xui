@@ -27,8 +27,13 @@ type Version struct {
 	ReleaseID    int64  `json:"release_id"`
 }
 type Versions struct {
-	Versions []Version `json:"versions"`
-	ReadAt   time.Time `json:"read_at"`
+	Versions  []Version                   `json:"versions"`
+	ReadAt    time.Time                   `json:"read_at"`
+	Bootstrap map[string]BootstrapVersion `json:"bootstrap,omitempty"`
+}
+type BootstrapVersion struct {
+	NodeRelease string `json:"node_release"`
+	Available   bool   `json:"available"`
 }
 type OfficialVersion struct {
 	Tag         string    `json:"tag"`

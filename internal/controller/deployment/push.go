@@ -165,7 +165,7 @@ func (s *Service) PrepareDeployment(ctx context.Context, nodeID string) (Deploym
 func (s *Service) PrepareFrozenDeployment(ctx context.Context, frozen drafts.FrozenCompilation) (DeploymentPlan, error) {
 	nodeID := frozen.Draft.NodeID
 	if frozen.Compiled.CoreType == compiler.SingBoxCoreType {
-		return DeploymentPlan{}, derrors.Unavailable("sing-box Push is unavailable", "deployment.Service.PrepareFrozenDeployment", "node_id", nodeID)
+		return DeploymentPlan{}, derrors.Unavailable("sing-box 业务下发暂不可用：仍需可恢复的节点与用户计量、节点实际施限和运行确认。", "deployment.Service.PrepareFrozenDeployment", "node_id", nodeID)
 	}
 	revision, err := s.revisions.CreateRevision(ctx, frozen)
 	if err != nil {

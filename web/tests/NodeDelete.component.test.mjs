@@ -69,6 +69,7 @@ try {
   let pageNodes = [target, survivor], deleteResolve, saveResolve, failList = false;
   const pageCalls = [];
   const pageApi = { kind: 'rest',
+    getCoreVersions: async () => failure,
     listNodes: async () => failList ? { ok: false, error: { phase: 'fetch', cause: 'backend_error', code: 'UNAVAILABLE', message: 'list failed after commit' } } : { ok: true, value: [...pageNodes] },
     listCredentials: async () => ({ ok: true, value: [{ id: 'credential', name: 'safe', type: 'password', updated_at: time }] }),
     updateNode: async id => { pageCalls.push(['save', id]); return new Promise(resolve => { saveResolve = resolve; }); },
