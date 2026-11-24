@@ -127,8 +127,9 @@ function DraftEditor({ nodeId, onBusy, coreBusy, onCorePending, onCoreRead }: { 
   const [presetBusy, setPresetBusy] = useState(false);
   const presetPending = useCallback((busy: boolean) => setPresetBusy(busy), []);
   const editorDisabled = !!pending || relayBusy || warpBusy || coreBusy || presetBusy;
-  const singBox = !!texts && readCore(texts.core)?.core_type === 'sing-box';
   const savedSingBox = view?.draft.document.core.core_type === 'sing-box';
+  const localCore = texts ? readCore(texts.core) : null;
+  const singBox = localCore ? localCore.core_type === 'sing-box' : savedSingBox;
   useEffect(() => { onBusy(editorDisabled); }, [editorDisabled, onBusy]);
 
   function acceptView(next: DraftView) {
@@ -249,7 +250,7 @@ function DraftEditor({ nodeId, onBusy, coreBusy, onCorePending, onCoreRead }: { 
     finish();
   }
   function editGroup(group: DraftGroup, value: string) {
-    setFormsEditKey((key) => key + 1);
+    if (group === 'inbounds' || group === 'outbounds') setFormsEditKey((key) => key + 1);
     setTexts((current) => current ? { ...current, [group]: value } : current);
     setValidation(null);
     setPreview(null);
