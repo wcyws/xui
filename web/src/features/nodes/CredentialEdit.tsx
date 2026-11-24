@@ -51,11 +51,11 @@ export function CredentialEdit({ credential, onSaved, onCancel, onAuthChanged, o
     <h3>编辑凭据：{credential.name}</h3>
     <p>{credential.type} · {credential.id}</p>
     <p>用户名和秘密仅用于新替换；留空保持原值。保存后通过原入口显式测试 SSH。</p>
-    {error ? <><ErrorBlock error={error} title={unknown ? '保存结果未知' : '凭据保存失败'} /><p>code: {error.code ?? '—'}</p><p>request_id: {error.requestId ?? '—'}</p></> : null}
+    {error ? <><ErrorBlock error={error} title={unknown ? '保存结果未知' : '凭据保存失败'} /><p>错误码： {error.code ?? '—'}</p><p>请求 ID： {error.requestId ?? '—'}</p></> : null}
     {unknown ? <p>可能已保存。本次输入保留，请明确重读或自行决定再次保存。</p> : null}
     <fieldset disabled={pending}>
       <label>名称 <input aria-label="编辑凭据名称" value={name} onChange={e => setName(e.target.value)} /></label>
-      <label>类型 <select aria-label="编辑凭据类型" value={type} onChange={e => setType(e.target.value as CredentialView['type'])}><option value="password">password</option><option value="private_key">private_key</option></select></label>
+      <label>类型 <select aria-label="编辑凭据类型" value={type} onChange={e => setType(e.target.value as CredentialView['type'])}><option value="password">密码</option><option value="private_key">私钥</option></select></label>
       <label>新用户名 <input aria-label="替换 SSH 用户名" autoComplete="off" value={username} onChange={e => setUsername(e.target.value)} /></label>
       <label>{type === 'password' ? '新密码（原文本）' : '新私钥'} <textarea aria-label="替换 SSH secret" autoComplete="off" value={secret} onChange={e => setSecret(e.target.value)} /></label>
       <button disabled={pending || !changed} onClick={save}>保存凭据修改</button>

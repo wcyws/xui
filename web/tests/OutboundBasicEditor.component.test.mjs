@@ -16,30 +16,30 @@ try {
  const button=label=>renderer.root.findAllByType('button').find(e=>e.children.join('')===label);
  const change=async(label,value)=>act(async()=>control(label).props.onChange({target:{value}}));
  const click=async(label)=>act(async()=>button(label).props.onClick());
- const open=async(index=0)=>{await change('Existing local basic outbound',String(index));await click('Edit outbound basic fields');};
- const set=async(name,value)=>{await change(`${name} action`,'set');await change(`${name} value`,value);};
- const submit=()=>click('Submit outbound basic to local Draft');
+ const open=async(index=0)=>{await change('已有本地基础 出站',String(index));await click('编辑出站基础设置');};
+ const set=async(name,value)=>{await change(`${name} 操作`,'set');await change(`${name} 值`,value);};
+ const submit=()=>click('提交 出站基础设置 到本地草稿');
  const update=async(patch)=>{props={...props,...patch};await act(async()=>renderer.update(React.createElement(OutboundBasicEditor,props)));};
  const dialogs=()=>renderer.root.findAll(e=>e.props.role==='dialog');
- assert.equal(control('Existing local basic outbound').findAllByType('option').length,8);
+ assert.equal(control('已有本地基础 出站').findAllByType('option').length,8);
  for(let i=0;i<7;i++){
-  await open(i);assert.deepEqual(control('tag action').findAllByType('option').map(e=>e.props.value),['keep','set']);
-  assert.deepEqual(control('send_through action').findAllByType('option').map(e=>e.props.value),['keep','set','unset']);
+  await open(i);assert.deepEqual(control('tag 操作').findAllByType('option').map(e=>e.props.value),['keep','set']);
+  assert.deepEqual(control('send_through 操作').findAllByType('option').map(e=>e.props.value),['keep','set','unset']);
   assert.ok(!JSON.stringify(renderer.toJSON()).includes('internal-kept'));await submit();assert.equal(submissions.at(-1),input);
   await open(i);await set('tag',' changed tag ');await set('send_through',' arbitrary source ');await submit();
   const e=parse(input);e[i].tag=' changed tag ';e[i].send_through=' arbitrary source ';assert.deepEqual(parse(submissions.at(-1)),e);
   for(const token of ['1.20e+30','2.370','9007199254740993123'])assert.ok(submissions.at(-1).includes(token));
   await open(i);await set('tag','');await set('send_through','');await submit();e[i].tag='';e[i].send_through='';assert.deepEqual(parse(submissions.at(-1)),e);
-  await open(i);await change('send_through action','unset');await submit();const unset=parse(input);delete unset[i].send_through;assert.deepEqual(parse(submissions.at(-1)),unset);if(i===1)assert.equal(submissions.at(-1),input);
+  await open(i);await change('send_through 操作','unset');await submit();const unset=parse(input);delete unset[i].send_through;assert.deepEqual(parse(submissions.at(-1)),unset);if(i===1)assert.equal(submissions.at(-1),input);
  }
  await open();await set('tag','tag-0');await set('send_through',' original ');await submit();assert.equal(submissions.at(-1),input);
- const count=submissions.length;await open();await set('tag','cancel');await click('Cancel outbound basic edit');assert.equal(submissions.length,count);assert.equal(dialogs().length,0);
- await open();await set('tag',' remembered ');await change('tag action','keep');await change('tag action','set');assert.equal(control('tag value').props.value,' remembered ');
- await set('send_through',' remembered source ');await change('send_through action','unset');await change('send_through action','set');assert.equal(control('send_through value').props.value,' remembered source ');
- await change('Existing local basic outbound','1');assert.equal(dialogs().length,0);
+ const count=submissions.length;await open();await set('tag','cancel');await click('取消编辑 出站基础设置');assert.equal(submissions.length,count);assert.equal(dialogs().length,0);
+ await open();await set('tag',' remembered ');await change('tag 操作','keep');await change('tag 操作','set');assert.equal(control('tag 值').props.value,' remembered ');
+ await set('send_through',' remembered source ');await change('send_through 操作','unset');await change('send_through 操作','set');assert.equal(control('send_through 值').props.value,' remembered source ');
+ await change('已有本地基础 出站','1');assert.equal(dialogs().length,0);
  await open();await update({disabled:true});assert.equal(dialogs().length,0);await update({disabled:false});await open();await update({outboundsText:input+' '});assert.equal(dialogs().length,0);
  for(const bad of ['{','null','[{}]',...['7.0','[]','{}','false'].map(s=>`[{"id":"bad","tag":${s},"protocol":"vless"}]`),...['7.0','[]','{}','false'].map(s=>`[{"id":"bad","tag":"bad","protocol":"vless","send_through":${s}}]`)]){
-  await update({outboundsText:bad});if(control('Existing local basic outbound').findAllByType('option').length>1)await change('Existing local basic outbound','0');assert.equal(dialogs().length,0);assert.equal(button('Edit outbound basic fields').props.disabled,true);
+  await update({outboundsText:bad});if(control('已有本地基础 出站').findAllByType('option').length>1)await change('已有本地基础 出站','0');assert.equal(dialogs().length,0);assert.equal(button('编辑出站基础设置').props.disabled,true);
  }
  // Unrelated protocol arms/unknown values are never examined or repaired.
  const opaque='[ {"id":"opaque","tag":"opaque","protocol":"vless","vless":false,"unknown":{"tag":"opaque","big":18446744073709551615}} ]';
@@ -49,13 +49,13 @@ try {
  for(const transport of ['raw','xhttp','ws','grpc'])for(const security of ['none','tls','reality']){
   const text=combinationInput(transport==='raw'?'xhttp':'raw',security==='none'?'tls':'none');
   await update({outboundsText:text});await open();
-  assert.deepEqual(control('Outbound transport').findAllByType('option').map(e=>e.props.value),['raw','xhttp','ws','grpc']);
-  assert.deepEqual(control('Outbound security').findAllByType('option').map(e=>e.props.value),['none','tls','reality']);
-  await change('Outbound transport',transport);await change('Outbound security',security);
+  assert.deepEqual(control('出站传输').findAllByType('option').map(e=>e.props.value),['raw','xhttp','ws','grpc']);
+  assert.deepEqual(control('出站安全').findAllByType('option').map(e=>e.props.value),['none','tls','reality']);
+  await change('出站传输',transport);await change('出站安全',security);
   if(transport==='ws'&&security==='reality'){
-   assert.equal(button('Submit outbound basic to local Draft').props.disabled,true);
+   assert.equal(button('提交 出站基础设置 到本地草稿').props.disabled,true);
    assert.match(JSON.stringify(renderer.toJSON()),/REALITY 不兼容 WebSocket/);
-   assert.equal(control('Outbound security').props.value,'reality');await change('Outbound security','tls');
+   assert.equal(control('出站安全').props.value,'reality');await change('出站安全','tls');
   }
   const chosenSecurity=transport==='ws'&&security==='reality'?'tls':security;
   await set('tag','new combo');await set('send_through',' source ');await submit();
@@ -65,21 +65,21 @@ try {
   assert.deepEqual(parse(submissions.at(-1)),expected);for(const token of ['1.20e+30','2.370','9007199254740993123'])assert.ok(submissions.at(-1).includes(token));
  }
  const combo=combinationInput();await update({outboundsText:combo});await open();
- await change('Outbound transport','grpc');await change('Outbound transport','xhttp');await change('Outbound security','reality');await change('Outbound security','tls');await submit();assert.equal(submissions.at(-1),combo);
- await open();await change('Outbound transport','grpc');await submit();const onlyTransport=parse(submissions.at(-1));assert.deepEqual(onlyTransport[0].vless.security,parse(combo)[0].vless.security);
- await open();await change('Outbound security','none');await submit();const onlySecurity=parse(submissions.at(-1));assert.deepEqual(onlySecurity[0].vless.transport,parse(combo)[0].vless.transport);
- await open();const cancelCount=submissions.length;await change('Outbound transport','grpc');await click('Cancel outbound basic edit');assert.equal(submissions.length,cancelCount);
- const legacy=combinationInput('ws','reality');await update({outboundsText:legacy});await open();assert.equal(button('Submit outbound basic to local Draft').props.disabled,false);await set('tag','legacy-tag');await submit();const legacyExpected=parse(legacy);legacyExpected[0].tag='legacy-tag';assert.deepEqual(parse(submissions.at(-1)),legacyExpected);
+ await change('出站传输','grpc');await change('出站传输','xhttp');await change('出站安全','reality');await change('出站安全','tls');await submit();assert.equal(submissions.at(-1),combo);
+ await open();await change('出站传输','grpc');await submit();const onlyTransport=parse(submissions.at(-1));assert.deepEqual(onlyTransport[0].vless.security,parse(combo)[0].vless.security);
+ await open();await change('出站安全','none');await submit();const onlySecurity=parse(submissions.at(-1));assert.deepEqual(onlySecurity[0].vless.transport,parse(combo)[0].vless.transport);
+ await open();const cancelCount=submissions.length;await change('出站传输','grpc');await click('取消编辑 出站基础设置');assert.equal(submissions.length,cancelCount);
+ const legacy=combinationInput('ws','reality');await update({outboundsText:legacy});await open();assert.equal(button('提交 出站基础设置 到本地草稿').props.disabled,false);await set('tag','legacy-tag');await submit();const legacyExpected=parse(legacy);legacyExpected[0].tag='legacy-tag';assert.deepEqual(parse(submissions.at(-1)),legacyExpected);
  for(const id of [undefined,null,''])for(const service of [undefined,null,'']){
   const value=parse(combo);if(id===undefined)delete value[0].vless.id;else value[0].vless.id=id;
   if(service===undefined)delete value[0].vless.service_uuid;else value[0].vless.service_uuid=service;
-  const text=(await import('lossless-json')).stringify(value);await update({outboundsText:text});await open();await change('Outbound transport','grpc');await submit();
+  const text=(await import('lossless-json')).stringify(value);await update({outboundsText:text});await open();await change('出站传输','grpc');await submit();
   assert.deepEqual(parse(submissions.at(-1))[0].vless.id,value[0].vless.id);assert.deepEqual(parse(submissions.at(-1))[0].vless.service_uuid,value[0].vless.service_uuid);
  }
  for(const mutate of [v=>v.service_uuid='internal-secret',v=>v.service_uuid=7,v=>v.transport=null,v=>v.transport=[],v=>delete v.transport.Kind,v=>v.transport.Kind='hysteria',v=>v.security=false,v=>v.security.Kind='unknown']){
   const value=parse(combo);mutate(value[0].vless);const text=(await import('lossless-json')).stringify(value);
-  await update({outboundsText:text});await open();assert.equal(renderer.root.findAll(e=>e.props['aria-label']==='Outbound transport').length,0);
-  assert.equal(button('Submit outbound basic to local Draft').props.disabled,false);await set('tag','common-only');await submit();const expected=parse(text);expected[0].tag='common-only';assert.deepEqual(parse(submissions.at(-1)),expected);
+  await update({outboundsText:text});await open();assert.equal(renderer.root.findAll(e=>e.props['aria-label']==='出站传输').length,0);
+  assert.equal(button('提交 出站基础设置 到本地草稿').props.disabled,false);await set('tag','common-only');await submit();const expected=parse(text);expected[0].tag='common-only';assert.deepEqual(parse(submissions.at(-1)),expected);
  }
  console.log('Ordinary VLESS combinations: PASS (four transports/three security, final-value/no-op, single-side preservation, shape/source gates, common fields, WS+REALITY correction, download/token preservation)');
  console.log('Outbound basic component: PASS (seven protocols, required tag actions, original strings, optional presence, lossless, Cancel/noop, selected shape and lifetime)');

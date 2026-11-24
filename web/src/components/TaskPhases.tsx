@@ -6,11 +6,11 @@
 import type { Task, TaskPhase, TaskPhaseStatus } from '../api';
 
 const STATUS_LABEL: Record<TaskPhaseStatus, string> = {
-  pending: 'Pending',
-  running: 'Running',
-  succeeded: 'Succeeded',
-  failed: 'Failed',
-  skipped: 'Skipped',
+  pending: '待执行',
+  running: '执行中',
+  succeeded: '成功',
+  failed: '失败',
+  skipped: '已跳过',
 };
 
 function PhaseRow({ phase }: { phase: TaskPhase }) {
@@ -43,10 +43,10 @@ export interface TaskPhasesProps {
 
 export function TaskPhases({ task }: TaskPhasesProps) {
   if (task.phases.length === 0) {
-    return <p className="muted">No phases reported.</p>;
+    return <p className="muted">暂无阶段记录。</p>;
   }
   return (
-    <section className="task-phases" aria-label={`Phases for task ${task.id}`}>
+    <section className="task-phases" aria-label={`任务阶段 ${task.id}`}>
       <ol className="phase-list">
         {task.phases.map((phase) => (
           <PhaseRow key={phase.id} phase={phase} />

@@ -64,26 +64,26 @@ export function NodeEdit({ node, onSaved, onCancel, refreshKey = 0, blocked = fa
     if (token !== request.current) return;
     setPending(false);
     if (!result.ok) { setError(result.error); return; }
-    if (result.value.ID !== node.id) { setError({ phase: 'fetch', cause: 'invalid_response', message: 'Node 保存目标不匹配' }); return; }
+    if (result.value.ID !== node.id) { setError({ phase: 'fetch', cause: 'invalid_response', message: '节点保存目标不匹配' }); return; }
     onSaved(result.value);
   }
-  return <section aria-label="编辑已有 Node">
+  return <section aria-label="编辑已有节点">
     <h3>编辑目标：{node.alias}</h3>
     <p>{node.id} · 已保存地址 {node.host}:{node.sshPort}</p>
     {credentialError ? <ErrorBlock error={credentialError} title="凭据读取失败" /> : null}
-    {error ? <><ErrorBlock error={error} title="Node 保存失败" /><p>code: {error.code ?? '—'}</p><p>request_id: {error.requestId ?? '—'}</p></> : null}
+    {error ? <><ErrorBlock error={error} title="节点保存失败" /><p>错误码： {error.code ?? '—'}</p><p>请求 ID： {error.requestId ?? '—'}</p></> : null}
     <fieldset disabled={pending}>
-      <label>名称 <input aria-label="编辑 Node 名称" value={alias} onChange={e => setAlias(e.target.value)} /></label>
+      <label>名称 <input aria-label="编辑节点名称" value={alias} onChange={e => setAlias(e.target.value)} /></label>
       <label>SSH 地址 <input aria-label="编辑 SSH 地址" value={host} onChange={e => setHost(e.target.value)} /></label>
       <label>SSH 端口 <input aria-label="编辑 SSH 端口" type="number" min="1" max="65535" step="1" value={port} onChange={e => setPort(e.target.value)} /></label>
       <label>已有凭据 <select aria-label="编辑 SSH 凭据" disabled={loading || !!credentialError} value={credential} onChange={e => setCredential(e.target.value)}>
         <option value="">请选择已有凭据</option>
         {credentials.map(c => <option key={c.id} value={c.id} disabled={deletingCredentials.includes(c.id)}>{c.name} · {c.type} · {c.id}</option>)}
       </select></label>
-      <button disabled={blocked || pending || saving.current || loading || !!credentialError || !valid || !changed || (deletingCredentials.includes(credential) || savingCredentials.includes(credential)) || !credentials.some(c => c.id === credential)} onClick={save}>保存 Node 修改</button>
+      <button disabled={blocked || pending || saving.current || loading || !!credentialError || !valid || !changed || (deletingCredentials.includes(credential) || savingCredentials.includes(credential)) || !credentials.some(c => c.id === credential)} onClick={save}>保存节点修改</button>
     </fieldset>
-    {pending ? <p role="status">正在保存 Node…</p> : null}
-    <button onClick={() => { request.current++; credentialRequest.current++; onCancel(); }}>取消 Node 编辑</button>
-    <p>保存仅修改中心 Node 元数据。连接信息变化后，请显式重新测试 SSH。</p>
+    {pending ? <p role="status">正在保存节点…</p> : null}
+    <button onClick={() => { request.current++; credentialRequest.current++; onCancel(); }}>取消节点编辑</button>
+    <p>保存仅修改中心节点元数据。连接信息变化后，请显式重新测试 SSH。</p>
   </section>;
 }

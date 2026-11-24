@@ -5,7 +5,7 @@ import { App } from './App';
 
 const rootElement = document.getElementById('root');
 if (!rootElement) {
-  throw new Error('Root element #root not found');
+  throw new Error('未找到根元素 #root');
 }
 
 createRoot(rootElement).render(

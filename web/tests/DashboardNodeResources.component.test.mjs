@@ -31,7 +31,7 @@ try {
   const requests=[];
   globalThis.fetch=async(url,init)=>{requests.push({url,init});return new Response(JSON.stringify({ok:true,request_id:'http-read',data:wire}),{status:200});};
   await show(restApiClient);
-  for(const expected of ['9007199254741217','18446744073709551615','0 % · 采样 100 ms','0.125 / 0.25 / 0.5','12 / 13 / 25 B','0 / 0 / 0 B','lo','veth0','RX','TX','18446744073709551615 s','kernel-exact','0 · 0 B','26.7.28','2026-10-14T00:00:00Z','exit_status','仅自动重启','空集合','987654321Z','123456789Z','9007199254741217 ns','非原子']) assert.ok(text().includes(expected),expected);
+  for(const expected of ['9007199254741217','18446744073709551615','0 % · 采样 100 ms','0.125 / 0.25 / 0.5','12 / 13 / 25 B','0 / 0 / 0 B','lo','veth0','RX','TX','18446744073709551615 s','kernel-exact','0 · 0 B','26.7.28','2026-10-14T00:00:00Z','进程退出状态','仅自动重启','空集合','987654321Z','123456789Z','9007199254741217 ns','非原子']) assert.ok(text().includes(expected),expected);
   const detailRequest=requests.find(r=>r.url==='/api/v1/nodes/A');
   assert.equal(detailRequest.init.method,'GET');assert.equal(detailRequest.init.cache,'no-store');assert.equal(detailRequest.init.body,undefined);
   for(const mode of ['http','network','invalid']) {
@@ -61,7 +61,7 @@ try {
  }
  for(const group of ['system','xray']) for(const key of Object.keys(detail().observation[group].value).filter(k=>k!=='unavailable')) {
   const d=detail();d.observation[group].value[key]=null;d.observation[group].value.unavailable={[key]:'unavailable'};
-  await show({getNodeDetail:async()=>ok(d)});assert.match(text(),/未取得（unavailable）/);
+  await show({getNodeDetail:async()=>ok(d)});assert.match(text(),/未取得（不可用）/);
  }
  await show({getNodeDetail:async()=>ok({...detail(),observation:null})});assert.match(text(),/未采集/);assert.match(text(),/123456789Z/);
  // Explicit/periodic reread, Node and source ABA, deletion/unmount reject late replies.
@@ -84,10 +84,10 @@ try {
   const mutations=[];let defer=false;const delayed=[];
   const c={...unavailableApiClient,getNodeQuota:id=>unavailableApiClient.getNodeQuota(id),getDashboardSummary:async()=>failure,getNodeHealthCards:async()=>ok(cards),getNodeDetail:id=>{calls.push(id);if(defer)return new Promise(resolve=>delayed.push({id,resolve}));return Promise.resolve(id==='node-1'?failure:id==='node-2'?ok({...detail(id),observation:null}):ok(detail(id)));},probeNode:async id=>{mutations.push(id);return failure;}};
   await act(async()=>{renderer=create(React.createElement(ApiProvider,{client:c},React.createElement(DashboardPage)));});
-  assert.equal(calls.length,7);assert.match(text(),/Card 6/);assert.match(text(),/资源读取失败/);assert.match(text(),/未采集/);assert.match(text(),/Management:.*ready/);assert.match(text(),/9007199254741217/);assert.equal(mutations.length,0);
+  assert.equal(calls.length,7);assert.match(text(),/Card 6/);assert.match(text(),/资源读取失败/);assert.match(text(),/未采集/);assert.match(text(),/管理状态：.*已就绪/);assert.match(text(),/9007199254741217/);assert.equal(mutations.length,0);
   assert.equal(timers[0].ms,30000);await act(async()=>timers[0].fn());assert.equal(calls.length,14);assert.equal(mutations.length,0);
-  await click('Choose monitored connections');assert.match(text(),/Save monitoring choices/);await click('Cancel');assert.equal(mutations.length,0);
-  await click('Check selected connections now');assert.equal(mutations.length,1);
+  await click('设置代理检查');assert.match(text(),/保存监测设置/);await click('取消');assert.equal(mutations.length,0);
+  await click('立即检查所选连接');assert.equal(mutations.length,1);
   defer=true;await act(async()=>timers[0].fn());cards=cards.slice(1);await act(async()=>timers[0].fn());
   await act(async()=>delayed.filter(p=>p.id==='node-0').forEach(p=>p.resolve(ok({...detail(p.id),read_at:'deleted-node-late'}))));assert.doesNotMatch(text(),/Card 0|deleted-node-late/);
   // Returning to A while its new card list is pending must not revive A's old cards.

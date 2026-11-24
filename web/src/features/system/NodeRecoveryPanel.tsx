@@ -102,7 +102,7 @@ export function NodeRecoveryPanel({ node, pending = false, beginRequest }: { nod
       } else {
         const result = await client.getTaskRecord(task.id);
         const matches = result.ok && result.value.id === task.id && result.value.node_id === node.id && result.value.kind === 'node.restore' && result.value.created_at === task.created_at;
-        finish(token, matches ? { task: result.value } : { error: result.ok ? { phase: 'fetch', cause: 'invalid_response', message: 'Original Node restore Task association differs' } : result.error });
+        finish(token, matches ? { task: result.value } : { error: result.ok ? { phase: 'fetch', cause: 'invalid_response', message: '原节点恢复任务的关联信息不一致' } : result.error });
       }
     } finally {
       release?.();
@@ -111,44 +111,44 @@ export function NodeRecoveryPanel({ node, pending = false, beginRequest }: { nod
   const busy = state.operation !== null;
   const requestBusy = busy || pending;
   return <section className="panel node-recovery" aria-labelledby="node-recovery-title">
-    <h2 id="node-recovery-title">Node 备份与恢复</h2>
+    <h2 id="node-recovery-title">节点备份与恢复</h2>
     <p>{node.alias} · {node.id} · {node.host}:{node.sshPort}</p>
-    <p>下载此 Node 的完整自治状态，包括累计用量、周期、完整配置及证书私钥和自治资料。包包含敏感数据，请妥善保管。</p>
-    <button type="button" disabled={requestBusy} onClick={download}>{state.operation === 'export' ? '正在下载…' : '下载 Node 备份包'}</button>
-    <label htmlFor="node-recovery-file">选择原 Node 备份包</label>
+    <p>下载此节点的完整自治状态，包括累计用量、周期、完整配置及证书私钥和自治资料。包包含敏感数据，请妥善保管。</p>
+    <button type="button" disabled={requestBusy} onClick={download}>{state.operation === 'export' ? '正在下载…' : '下载节点备份包'}</button>
+    <label htmlFor="node-recovery-file">选择原节点备份包</label>
     <input ref={fileInput} id="node-recovery-file" type="file" accept=".tar.gz,application/gzip" disabled={state.operation === 'restore' || state.operation === 'task' || state.operation === 'state'} onChange={event => {
       cancel(); const file = event.target.files?.[0] ?? null;
       setState(s => ({ ...s, source: client, file, task: null, receipt: null }));
     }} />
-    {state.file ? <p>已选择：{state.file.name} · {state.file.size} bytes</p> : null}
-    <button type="button" disabled={requestBusy || !state.file} onClick={preview}>{state.operation === 'preview' ? '正在预检…' : '预检 Node 备份包'}</button>
-    {state.operation === 'preview' ? <button type="button" onClick={cancel}>取消 Node 预检</button> : null}
+    {state.file ? <p>已选择：{state.file.name} · {state.file.size} 字节</p> : null}
+    <button type="button" disabled={requestBusy || !state.file} onClick={preview}>{state.operation === 'preview' ? '正在预检…' : '预检节点备份包'}</button>
+    {state.operation === 'preview' ? <button type="button" onClick={cancel}>取消节点预检</button> : null}
     {state.preview ? <div>
-      <h3>Node 预检结果</h3>
-      <p>同一逻辑 Node：{state.preview.target_node_id} · 包时间：{state.preview.manifest.created_at}</p>
-      <p>Core {state.preview.manifest.core_version} · {state.preview.manifest.architecture} · revision {state.preview.manifest.revision_id}</p>
+      <h3>节点预检结果</h3>
+      <p>同一逻辑节点：{state.preview.target_node_id} · 包时间：{state.preview.manifest.created_at}</p>
+      <p>内核 {state.preview.manifest.core_version} · {state.preview.manifest.architecture} · 修订版本 {state.preview.manifest.revision_id}</p>
       <p>完整包 SHA256：<code>{state.preview.package_sha256}</code> · 已核对全部 {state.preview.members_verified} 个成员。</p>
       <details><summary>包成员、文件、来源和目标准备信息</summary><pre className="task-payload">{JSON.stringify(state.preview, null, 2)}</pre></details>
       <p>预检不创建恢复任务或替换运行状态。确认时会重新核对同一原文件与当前事实。</p>
-      <button type="button" disabled={busy} onClick={() => setState(s => ({ ...s, confirming: true, stopped: false }))}>核对 Node 恢复影响</button>
-      <button type="button" disabled={busy} onClick={cancel}>取消 Node 恢复</button>
+      <button type="button" disabled={busy} onClick={() => setState(s => ({ ...s, confirming: true, stopped: false }))}>核对节点恢复影响</button>
+      <button type="button" disabled={busy} onClick={cancel}>取消节点恢复</button>
     </div> : null}
-    {state.confirming && state.preview ? <div role="dialog" aria-label="确认恢复 Node">
-      <p>目标：{node.alias} · {node.id} · {node.host}:{node.sshPort}；恢复 {state.preview.manifest.created_at} 的完整 Node 状态。</p>
+    {state.confirming && state.preview ? <div role="dialog" aria-label="确认恢复节点">
+      <p>目标：{node.alias} · {node.id} · {node.host}:{node.sshPort}；恢复 {state.preview.manifest.created_at} 的完整节点状态。</p>
       <p>当前本机事实可读时，保全真实累计、A、周期及清零进度。灾损时从包的时间点继续；备份后的未记用量、A 编辑和清零无法还原，可能多允许用量或再次受限。</p>
-      <p>当前中心身份、Binding、B 和账本保留。当前限制在首次业务启动前生效；不隐式 Push 旧配置为新成功。实际采集切点与停止之间的缺口会随结果披露。</p>
-      <p>替代机须先完成可信管理准备并在此 Node 保存、核对其 SSH 地址。将被替代的旧实例须已停用；同机恢复会停止当前运行后重建。202 只表示接受，以原 Task 和此次实际状态为准；断连可能留下 partial/unknown。</p>
+      <p>当前中心身份、绑定、B 和账本保留。当前限制在首次业务启动前生效；不隐式下发旧配置为新成功。实际采集切点与停止之间的缺口会随结果披露。</p>
+      <p>替代机须先完成可信管理准备并在此节点保存、核对其 SSH 地址。将被替代的旧实例须已停用；同机恢复会停止当前运行后重建。202 只表示接受，以原任务和此次实际状态为准；断连可能留下 partial/unknown。</p>
       <label><input type="checkbox" checked={state.stopped} disabled={busy} onChange={event => setState(s => ({ ...s, stopped: event.target.checked }))} />已核对目标准备，并停用将被替代的旧实例</label>
       <button type="button" disabled={busy} onClick={cancel}>取消</button>
-      <button type="button" disabled={requestBusy || !state.stopped} onClick={confirm}>确认恢复 Node</button>
+      <button type="button" disabled={requestBusy || !state.stopped} onClick={confirm}>确认恢复节点</button>
     </div> : null}
     {state.operation === 'restore' ? <p>正在提交恢复，请勿重复提交。关闭页面不会取消已接受的任务。</p> : null}
-    {state.error ? <><ErrorBlock error={state.error} title="Node 备份恢复响应未确认" /><p>页面不会自动重发恢复。响应中断时，先在 Tasks 检查原任务及实际结果。</p></> : null}
+    {state.error ? <><ErrorBlock error={state.error} title="节点备份恢复响应未确认" /><p>页面不会自动重发恢复。响应中断时，先在 Tasks 检查原任务及实际结果。</p></> : null}
     {state.task ? <div>
-      <p>原 Node 恢复 Task：{state.task.id} · {state.task.status} · {state.task.phase}</p>
+      <p>原节点恢复任务：{state.task.id} · {state.task.status} · {state.task.phase}</p>
       <a href={`/tasks?task_id=${encodeURIComponent(state.task.id)}`}>查看原恢复任务 {state.task.id}</a>
-      <button type="button" disabled={requestBusy} onClick={() => read(false)}>回读原 Node 恢复任务</button>
-      <button type="button" disabled={requestBusy} onClick={() => read(true)}>只读核对此次 Node 恢复</button>
+      <button type="button" disabled={requestBusy} onClick={() => read(false)}>回读原节点恢复任务</button>
+      <button type="button" disabled={requestBusy} onClick={() => read(true)}>只读核对此次节点恢复</button>
       <details><summary>原恢复任务记录</summary><pre className="task-payload">{JSON.stringify(state.task, null, 2)}</pre></details>
       {state.receipt ? <div><p>此次实际状态：{state.receipt.outcome} · {state.receipt.phase} · 缺口起点 {state.receipt.gap_after}</p><pre className="task-payload">{JSON.stringify(state.receipt, null, 2)}</pre></div> : null}
     </div> : null}

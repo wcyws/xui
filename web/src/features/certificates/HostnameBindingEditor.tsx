@@ -52,43 +52,43 @@ export function HostnameBindingEditor({ client, nodeId, hostnames, profiles, req
     try {
       const response = await client.bindHostnameToInbound(nodeId, inboundId, { hostname_id: hostnameId, profile_id: profileId, certificate_index: index });
       if (token !== generation.current) return;
-      if (response.ok) { setDraft(response.value); setConfirm(false); setNotice('Hostname binding saved in the center. Compile and Push remain explicit actions.'); }
+      if (response.ok) { setDraft(response.value); setConfirm(false); setNotice('主机名绑定已保存到中心。请另行编译并下发。'); }
       else setError(response.error);
     } finally { onRequestPending(false); }
   }
-  return <section className="panel" aria-label="Hostname binding">
-    <h2>Bind hostname to existing TLS inbound</h2>
-    <p>Select a saved hostname, its saved certificate profile and the server certificate position. Saving uses the profile file paths; issuance and applying the configuration are separate actions.</p>
+  return <section className="panel" aria-label="主机名绑定">
+    <h2>为已有 TLS 入站绑定主机名</h2>
+    <p>选择已保存的主机名、匹配的证书配置及服务端证书位置。保存时使用配置中的文件路径，签发和应用配置需另行操作。</p>
     <fieldset disabled={requestPending || reading}>
-      <button type="button" disabled={!nodeId} onClick={() => void read()}>Read saved TLS targets</button>
-      <label>Existing TLS inbound<select aria-label="Binding inbound" value={inboundId} onChange={e => { invalidate(); setInboundId(e.target.value); setCertificateIndex(''); }}>
-        <option value="">Choose an existing TLS inbound</option>{inbounds.filter(legalTLS).map(i => <option key={i.id} value={i.id}>{i.tag || '(empty tag)'} ({i.id})</option>)}
+      <button type="button" disabled={!nodeId} onClick={() => void read()}>读取已保存的 TLS 目标</button>
+      <label>已有 TLS 入站<select aria-label="绑定入站" value={inboundId} onChange={e => { invalidate(); setInboundId(e.target.value); setCertificateIndex(''); }}>
+        <option value="">请选择已有 TLS 入站</option>{inbounds.filter(legalTLS).map(i => <option key={i.id} value={i.id}>{i.tag || '（标签为空）'} ({i.id})</option>)}
       </select></label>
-      <label>Binding hostname<select aria-label="Binding hostname" value={hostnameId} onChange={e => { invalidate(); setHostnameId(e.target.value); setProfileId(''); }}>
-        <option value="">Choose a saved hostname</option>{hostnames.filter(h => h.node_id === nodeId).map(h => <option key={h.id} value={h.id}>{h.fqdn}</option>)}
+      <label>绑定主机名<select aria-label="绑定主机名" value={hostnameId} onChange={e => { invalidate(); setHostnameId(e.target.value); setProfileId(''); }}>
+        <option value="">请选择已保存的主机名</option>{hostnames.filter(h => h.node_id === nodeId).map(h => <option key={h.id} value={h.id}>{h.fqdn}</option>)}
       </select></label>
-      <label>Binding certificate profile<select aria-label="Binding profile" value={profileId} onChange={e => { invalidate(); setProfileId(e.target.value); }}>
-        <option value="">Choose a matching saved profile</option>{profiles.filter(p => p.node_id === nodeId && p.hostname_id === hostnameId).map(p => <option key={p.id} value={p.id}>{p.name}</option>)}
+      <label>绑定证书配置<select aria-label="绑定配置" value={profileId} onChange={e => { invalidate(); setProfileId(e.target.value); }}>
+        <option value="">请选择匹配的已保存配置</option>{profiles.filter(p => p.node_id === nodeId && p.hostname_id === hostnameId).map(p => <option key={p.id} value={p.id}>{p.name}</option>)}
       </select></label>
-      <label>Server certificate position<select aria-label="Binding certificate position" value={certificateIndex} onChange={e => { invalidate(); setCertificateIndex(e.target.value); }}>
-        <option value="">Choose a certificate position</option>{certificates.map((c, i) => <option key={i} value={i} disabled={!!c.usage && c.usage !== 'encipherment'}>{i}: {c.certificateFile || '(no file)'} · {c.usage || 'server'}</option>)}
-        {inbound && <option value={certificates.length}>Append server certificate</option>}
+      <label>服务端证书位置<select aria-label="绑定证书位置" value={certificateIndex} onChange={e => { invalidate(); setCertificateIndex(e.target.value); }}>
+        <option value="">请选择证书位置</option>{certificates.map((c, i) => <option key={i} value={i} disabled={!!c.usage && c.usage !== 'encipherment'}>{i}: {c.certificateFile || '（无文件）'} · {c.usage || 'server'}</option>)}
+        {inbound && <option value={certificates.length}>追加服务端证书</option>}
       </select></label>
-      <button type="button" disabled={!ready} onClick={() => setConfirm(true)}>Preview hostname binding</button>
-      {confirm && ready && <section role="dialog" aria-label="Confirm hostname binding">
-        <h3>Confirm hostname binding</h3>
-        <p>Node {nodeId} · inbound {inboundId} · profile {profile.name} · certificate {selected ? index : 'append'}</p>
-        <dl><dt>Public address</dt><dd>{inbound.advertised_address || '(unset)'} → {hostname.fqdn}</dd>
-          <dt>Client SNI</dt><dd>{inbound.security.TLS?.ServerName || '(unset)'} → {hostname.fqdn}</dd>
-          <dt>Certificate file</dt><dd>{selected?.certificateFile || '(new entry)'} → {profile.certificate_path}</dd>
-          <dt>Private key file</dt><dd>{selected?.keyFile || '(new entry)'} → {profile.private_key_path}</dd></dl>
-        <button type="button" onClick={() => void save()}>Save hostname binding</button>
-        <button type="button" onClick={() => { invalidate(); }}>Cancel hostname binding</button>
+      <button type="button" disabled={!ready} onClick={() => setConfirm(true)}>预览主机名绑定</button>
+      {confirm && ready && <section role="dialog" aria-label="确认主机名绑定">
+        <h3>确认主机名绑定</h3>
+        <p>节点 {nodeId} · 入站 {inboundId} · 配置 {profile.name} · 证书 {selected ? index : 'append'}</p>
+        <dl><dt>对外地址</dt><dd>{inbound.advertised_address || '(unset)'} → {hostname.fqdn}</dd>
+          <dt>客户端 SNI</dt><dd>{inbound.security.TLS?.ServerName || '(unset)'} → {hostname.fqdn}</dd>
+          <dt>证书文件</dt><dd>{selected?.certificateFile || '（新条目）'} → {profile.certificate_path}</dd>
+          <dt>私钥文件</dt><dd>{selected?.keyFile || '（新条目）'} → {profile.private_key_path}</dd></dl>
+        <button type="button" onClick={() => void save()}>保存主机名绑定</button>
+        <button type="button" onClick={() => { invalidate(); }}>取消主机名绑定</button>
       </section>}
     </fieldset>
-    {(reading || requestPending) && <Spinner label={reading ? 'Reading saved TLS targets' : 'Saving hostname binding'} />}
-    {error && <ErrorBlock error={error} title="Hostname binding failed" />}
+    {(reading || requestPending) && <Spinner label={reading ? '正在读取已保存的 TLS 目标' : '正在保存主机名绑定'} />}
+    {error && <ErrorBlock error={error} title="主机名绑定失败" />}
     {notice && <p role="status">{notice}</p>}
-    {inbound && <details><summary>Saved inbound configuration</summary><pre aria-label="Saved binding inbound">{stringify(inbound, null, 2)}</pre></details>}
+    {inbound && <details><summary>已保存的入站配置</summary><pre aria-label="已绑定的入站">{stringify(inbound, null, 2)}</pre></details>}
   </section>;
 }

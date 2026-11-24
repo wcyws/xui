@@ -6,24 +6,24 @@ export type HysteriaInbound = XHTTPInbound;
 export type MasqueradeAction = 'keep' | 'use' | 'unset';
 export const timeoutField: FieldDefinition = {
   name: 'UDPIdleTimeout', kind: 'uint32',
-  hint: 'Seconds, uint32 (0..4294967295). Saving 0 keeps 0; compilation outputs 60. Backend accepts 0 or 2..600.',
+  hint: '单位为秒，类型为 uint32（0 至 4294967295）。后端接受 0 或 2 至 600，0 按原值保存，编译输出为 60。',
 };
 export const masqueradeType: FieldDefinition = {
-  name: 'Type', kind: 'string', hint: 'Empty, 404, file, proxy or string. Saved exactly as entered; backend checks the type.',
+  name: 'Type', kind: 'string', hint: '可为空、404、file、proxy 或 string。按输入保存，由后端校验类型。',
 };
 export const masqueradeGroups: { title: string; fields: FieldDefinition[] }[] = [
-  { title: 'String response', fields: [
-    { name: 'Content', kind: 'string', multiline: true, hint: 'Response body; line breaks and empty content are kept.' },
-    { name: 'Headers', kind: 'headers', hint: 'Response headers for string masquerade. Keys and values are saved without trimming.' },
-    { name: 'StatusCode', kind: 'int32', hint: 'Signed int32. For string, 0 uses the Core default 200 at runtime; backend checks nonzero 100..999. Other types retain this value without consuming it.' },
+  { title: '字符串响应', fields: [
+    { name: 'Content', kind: 'string', multiline: true, hint: '响应正文，保留换行和空内容。' },
+    { name: 'Headers', kind: 'headers', hint: '字符串伪装的响应头。键和值按输入保存，保留空格。' },
+    { name: 'StatusCode', kind: 'int32', hint: '有符号 int32。字符串伪装中，0 表示运行时使用内核默认值 200；非零范围为 100 至 999。其他类型保留此值，仅字符串伪装使用。' },
   ] },
-  { title: 'File response', fields: [
-    { name: 'Dir', kind: 'string', hint: 'Existing directory read by the Node Core process. This form does not create or distribute files.' },
+  { title: '文件响应', fields: [
+    { name: 'Dir', kind: 'string', hint: '节点内核进程读取的已有目录。此表单不会创建或分发文件。' },
   ] },
-  { title: 'Proxy response', fields: [
-    { name: 'URL', kind: 'string', hint: 'Prepared reachable HTTP/HTTPS upstream. This form does not probe or deploy the upstream.' },
-    { name: 'RewriteHost', kind: 'boolean', hint: 'Use the upstream Host when true; retain the incoming Host when false.' },
-    { name: 'Insecure', kind: 'boolean', hint: 'Skip upstream TLS certificate verification when true. Does not change inbound TLS.' },
+  { title: '代理响应', fields: [
+    { name: 'URL', kind: 'string', hint: '已准备且可访问的 HTTP/HTTPS 上游。此表单不会探测或部署上游。' },
+    { name: 'RewriteHost', kind: 'boolean', hint: '为 true 时使用上游 Host，为 false 时保留传入 Host。' },
+    { name: 'Insecure', kind: 'boolean', hint: '为 true 时跳过上游 TLS 证书校验，入站 TLS 设置独立。' },
   ] },
 ];
 export const masqueradeFields = [masqueradeType, ...masqueradeGroups.flatMap((group) => group.fields)];
@@ -32,12 +32,12 @@ const isObject = (value: unknown): value is Record<string, unknown> =>
 
 export function readHysteriaObjects(inbound: HysteriaInbound) {
   if (!inbound || inbound.protocol !== 'hysteria2' || !isObject(inbound.transport) || inbound.transport.Kind !== 'hysteria') {
-    throw new Error('Select an existing Hysteria2 inbound with Hysteria transport.');
+    throw new Error('请选择使用 Hysteria 传输的已有 Hysteria2 入站。');
   }
   const hysteria = inbound.transport.Hysteria;
-  if (!isObject(hysteria)) throw new Error('Selected transport.Hysteria must be an object.');
+  if (!isObject(hysteria)) throw new Error('所选 transport.Hysteria 必须是对象。');
   if (hysteria.Masquerade != null && !isObject(hysteria.Masquerade)) {
-    throw new Error('Selected Masquerade must be an object, absent or null.');
+    throw new Error('所选 Masquerade 必须是对象、缺失或 null。');
   }
   return { hysteria, masquerade: (hysteria.Masquerade ?? {}) as Record<string, unknown> };
 }

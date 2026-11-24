@@ -19,14 +19,14 @@ try {
   const update=async patch=>{props={...props,...patch};await act(async()=>renderer.update(React.createElement(OutboundCopyEditor,props)));};
   const dialogs=()=>renderer.root.findAll(e=>e.props.role==='dialog');
   for(let i=0;i<6;i++) {
-    await click('Copy outbound');
-    assert.equal(control('Copied outbound tag').props.value,'');assert.equal(control('Local outbound copy source').props.value,'');
-    assert.equal(control('Local outbound copy source').findAllByType('option').length,8);
-    assert.equal(button('Copy outbound to local Draft').props.disabled,true);
-    await change('Local outbound copy source',String(i));assert.equal(button('Copy outbound to local Draft').props.disabled,true);
-    await change('Copied outbound tag','  ');const n=submissions.length;await click('Cancel outbound copy');assert.equal(submissions.length,n);
-    assert.equal(props.outboundsText,text);await click('Copy outbound');await change('Local outbound copy source',String(i));await change('Copied outbound tag',i===0?rows[i].tag:'  ');
-    await click('Copy outbound to local Draft');const result=parse(submissions.at(-1));
+    await click('复制出站');
+    assert.equal(control('出站副本标签').props.value,'');assert.equal(control('本地复制来源出站').props.value,'');
+    assert.equal(control('本地复制来源出站').findAllByType('option').length,8);
+    assert.equal(button('复制出站到本地草稿').props.disabled,true);
+    await change('本地复制来源出站',String(i));assert.equal(button('复制出站到本地草稿').props.disabled,true);
+    await change('出站副本标签','  ');const n=submissions.length;await click('取消复制出站');assert.equal(submissions.length,n);
+    assert.equal(props.outboundsText,text);await click('复制出站');await change('本地复制来源出站',String(i));await change('出站副本标签',i===0?rows[i].tag:'  ');
+    await click('复制出站到本地草稿');const result=parse(submissions.at(-1));
     assert.deepEqual(result.slice(0,-1),rows);assert.deepEqual(result.at(-1),{...rows[i],id:'outbound-2',tag:i===0?rows[i].tag:'  '});
     assert.deepEqual(Object.keys(result.at(-1)),Object.keys(rows[i]));
     for(const token of ['18446744073709551615','1.20e+30','9007199254740993123'])assert.ok(submissions.at(-1).includes(token));
@@ -43,9 +43,9 @@ try {
       if(credential!=='absent')source.vless.service_uuid=credential;
       if(upstreamID==='absent')delete source.vless.id;else source.vless.id=upstreamID;
       const original=stringify([source,rows[6],rows[8]],null,2);await update({outboundsText:original});
-      await click('Copy outbound');assert.equal(control('Local outbound copy source').findAllByType('option').length,2);
-      await change('Local outbound copy source','0');await change('Copied outbound tag','explicit-copy');await click('Cancel outbound copy');assert.equal(props.outboundsText,original);
-      await click('Copy outbound');await change('Local outbound copy source','0');await change('Copied outbound tag','explicit-copy');await click('Copy outbound to local Draft');
+      await click('复制出站');assert.equal(control('本地复制来源出站').findAllByType('option').length,2);
+      await change('本地复制来源出站','0');await change('出站副本标签','explicit-copy');await click('取消复制出站');assert.equal(props.outboundsText,original);
+      await click('复制出站');await change('本地复制来源出站','0');await change('出站副本标签','explicit-copy');await click('复制出站到本地草稿');
       const copied=parse(submissions.at(-1));assert.deepEqual(copied,[source,rows[6],rows[8],{...source,id:'outbound-2',tag:'explicit-copy'}]);
       assert.equal(isDeleteProtocol(copied.at(-1)),false);
       const repaired=parse(submitVLESSUpstreamFields(submissions.at(-1),3,{...Object.fromEntries(['address','port','encryption','flow','level'].map(k=>[k,{action:'keep',text:''}])),id:{action:'set',text:'explicit-repaired'}}));
@@ -60,19 +60,19 @@ try {
     ...[{Kind:'tls',TLS:null},{Kind:'reality',Reality:[]},{Kind:'unknown'},null,[],{Kind:3}].map(security=>({...base,vless:{...base.vless,security}}))];
   for(const source of invalid){
     assert.equal(isCopyProtocol(source),false);assert.throws(()=>copyOutbound(stringify([source]),0,'new'));
-    const original=stringify([source]);await update({outboundsText:original});assert.equal(button('Copy outbound').props.disabled,true);assert.equal(props.outboundsText,original);
+    const original=stringify([source]);await update({outboundsText:original});assert.equal(button('复制出站').props.disabled,true);assert.equal(props.outboundsText,original);
   }
   await update({outboundsText:text});
-  await update({outboundsText:submissions.at(-1)});await click('Copy outbound');await change('Local outbound copy source','0');await change('Copied outbound tag','another');await click('Copy outbound to local Draft');assert.equal(parse(submissions.at(-1)).at(-1).id,'outbound-4');
+  await update({outboundsText:submissions.at(-1)});await click('复制出站');await change('本地复制来源出站','0');await change('出站副本标签','another');await click('复制出站到本地草稿');assert.equal(parse(submissions.at(-1)).at(-1).id,'outbound-4');
   for(const bad of [undefined,null,[],false,3,'text']) {
     const row={id:'bad',tag:'bad',protocol:'http'};if(bad!==undefined)row.http=bad;
-    const original=JSON.stringify([row]);await update({outboundsText:original});await click('Copy outbound');await change('Local outbound copy source','0');await change('Copied outbound tag','new');
-    assert.equal(button('Copy outbound to local Draft').props.disabled,true);assert.ok(renderer.root.findAll(e=>e.props.role==='alert').length);assert.equal(props.outboundsText,original);await click('Cancel outbound copy');
+    const original=JSON.stringify([row]);await update({outboundsText:original});await click('复制出站');await change('本地复制来源出站','0');await change('出站副本标签','new');
+    assert.equal(button('复制出站到本地草稿').props.disabled,true);assert.ok(renderer.root.findAll(e=>e.props.role==='alert').length);assert.equal(props.outboundsText,original);await click('取消复制出站');
   }
   for(const bad of ['{','null','{}','[null]','[[]]','[{}]','[{"id":"x","tag":7,"protocol":"http"}]','[]','[{"id":"x","tag":"x","protocol":"vless","vless":{}}]']) {
-    await update({outboundsText:bad});assert.equal(button('Copy outbound').props.disabled,true);assert.equal(props.outboundsText,bad);
+    await update({outboundsText:bad});assert.equal(button('复制出站').props.disabled,true);assert.equal(props.outboundsText,bad);
   }
-  await update({outboundsText:text});await click('Copy outbound');await update({outboundsText:text+' '});assert.equal(dialogs().length,0);
-  await click('Copy outbound');await update({disabled:true});assert.equal(dialogs().length,0);assert.equal(button('Copy outbound').props.disabled,true);
-  console.log('Outbound copy: PASS (six original and four ordinary VLESS configurations, source/id gates, exact tokens/order/presence, explicit source/tag, IDs, Cancel, arm/row shapes and lifetime)');
+  await update({outboundsText:text});await click('复制出站');await update({outboundsText:text+' '});assert.equal(dialogs().length,0);
+  await click('复制出站');await update({disabled:true});assert.equal(dialogs().length,0);assert.equal(button('复制出站').props.disabled,true);
+  console.log('复制出站: PASS (six original and four ordinary VLESS configurations, source/id gates, exact tokens/order/presence, explicit source/tag, IDs, Cancel, arm/row shapes and lifetime)');
 } finally {if(renderer)await act(async()=>renderer.unmount());await vite.close();}

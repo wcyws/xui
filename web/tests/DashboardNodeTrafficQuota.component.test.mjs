@@ -53,9 +53,9 @@ try {
  quotaFailure=null;quota='9007199254741879';await click('重读中心 A 设置');assert.match(text(),/9007199254741879 B/);
  let release;quotaPending=new Promise(resolve=>release=resolve);await click('重读中心 A 设置');assert.match(text(),/正在读取中心 A 设置/);assert.match(text(),/93 B/);quotaPending=null;await act(async()=>release(new Response('{"ok":true,"request_id":"resumed","data":{"node_id":"A","quota_bytes":0,"node_usage_mode":"sum_in_out"}}')));
  d.observation.traffic.value.node=null;d.observation.traffic.value.inbounds=[];d.observation.traffic.value.outbounds=null;
- await click('重读已保存流量');assert.match(text(),/Node counter 未取得/);assert.match(text(),/空集合（当次成功观察）/);assert.match(text(),/未取得（未知）/);assert.match(text(),/historical-unbound-z/);
+ await click('重读已保存流量');assert.match(text(),/节点 counter 未取得/);assert.match(text(),/空集合（当次成功观察）/);assert.match(text(),/未取得（未知）/);assert.match(text(),/historical-unbound-z/);
  d.observation.traffic.error='section_failed';await click('重读已保存流量');assert.match(text(),/流量段采集失败/);assert.doesNotMatch(text(),/historical-unbound-z|37 B/);assert.match(text(),/surviving-kernel/);assert.match(text(),/node_usage_mode/);
- d.observation=null;await click('重读已保存流量');assert.match(text(),/中心没有该 Node 的流量观察/);assert.match(text(),/node_usage_mode/);
+ d.observation=null;await click('重读已保存流量');assert.match(text(),/中心没有该节点的流量观察/);assert.match(text(),/node_usage_mode/);
  assert.ok(requests.every(r=>r.method==='GET'&&r.body===undefined&&(/^\/api\/v1\/nodes\/A(?:\/traffic-policy)?$/).test(r.url)),JSON.stringify(requests));
  // Both read paths isolate API A→B→A, Node A→B→A, manual/timed refresh and unmount.
  const pending=[];const source=name=>({getNodeDetail:id=>new Promise(resolve=>pending.push({name,id,kind:'detail',resolve})),getNodeQuota:id=>new Promise(resolve=>pending.push({name,id,kind:'quota',resolve}))});

@@ -21,22 +21,22 @@ try {
  await act(async()=>{renderer=create(tree())});
  const button=label=>renderer.root.findAllByType('button').find(n=>n.children.includes(label));
  const click=async label=>{assert.equal(button(label).props.disabled??false,false,label);await act(async()=>{button(label).props.onClick()})};
- const select=async value=>{await act(async()=>renderer.root.findByProps({'aria-label':'Target version'}).props.onChange({target:{value}}))};
+ const select=async value=>{await act(async()=>renderer.root.findByProps({'aria-label':'目标版本'}).props.onChange({target:{value}}))};
  const markup=()=>JSON.stringify(renderer.toJSON());
  await select('26.9.9');await act(async()=>resolveVersions(versions));
- await click('Review Core installation');await click('Cancel installation');assert.equal(requests.length,0);
- await click('Submit target to local Draft');assert.equal(submits.length,1);assert.equal(submits[0],changed);assert.equal(requests.length,0);
- await click('Review Core installation');await select('26.7.28');await select('26.9.9');assert.equal(button('Confirm installation'),undefined);
- await click('Review Core installation');await click('Confirm installation');assert.deepEqual(requests,[{node:'worker-fir-node',version:'26.9.9'}]);assert.deepEqual(busy,[true]);assert.equal(button('Review Core installation').props.disabled,true);
+ await click('核对内核安装');await click('取消安装');assert.equal(requests.length,0);
+ await click('将目标版本加入本地草稿');assert.equal(submits.length,1);assert.equal(submits[0],changed);assert.equal(requests.length,0);
+ await click('核对内核安装');await select('26.7.28');await select('26.9.9');assert.equal(button('确认安装'),undefined);
+ await click('核对内核安装');await click('确认安装');assert.deepEqual(requests,[{node:'worker-fir-node',version:'26.9.9'}]);assert.deepEqual(busy,[true]);assert.equal(button('核对内核安装').props.disabled,true);
  await select('26.7.28');await select('26.9.9');assert.deepEqual(busy,[true]);
  await act(async()=>resolvePost({ok:true,value:{id:'late-old-task',status:'queued',phase:'probe',payload:{}}}));assert.deepEqual(busy,[true,false]);assert.doesNotMatch(markup(),/late-old-task/);
- await click('Review Core installation');await click('Refresh official releases');await select('26.7.28');await select('26.9.9');await act(async()=>resolveOfficial({ok:true,value:{repository:'late-page',versions:[],read_at:'old'}}));assert.doesNotMatch(markup(),/late-page/);assert.equal(button('Confirm installation'),undefined);
- await click('Review Core installation');await click('Confirm installation');const post=resolvePost;
+ await click('核对内核安装');await click('刷新官方版本');await select('26.7.28');await select('26.9.9');await act(async()=>resolveOfficial({ok:true,value:{repository:'late-page',versions:[],read_at:'old'}}));assert.doesNotMatch(markup(),/late-page/);assert.equal(button('确认安装'),undefined);
+ await click('核对内核安装');await click('确认安装');const post=resolvePost;
  await act(async()=>{props={...props,nodeId:'worker-fir-other',client:{...client}};renderer.update(tree())});
  await act(async()=>{props={...props,nodeId:'worker-fir-node',client};renderer.update(tree());resolveVersions(versions)});
  await act(async()=>post({ok:true,value:{id:'ABA-task',status:'queued',phase:'probe',payload:{}}}));assert.doesNotMatch(markup(),/ABA-task/);
  // Pending ends only at the original POST settle, even after unmount.
- await act(async()=>resolveVersions(versions));await select('26.9.9');await click('Review Core installation');await click('Confirm installation');const finalPost=resolvePost;assert.equal(busy.at(-1),true);
+ await act(async()=>resolveVersions(versions));await select('26.9.9');await click('核对内核安装');await click('确认安装');const finalPost=resolvePost;assert.equal(busy.at(-1),true);
  await act(async()=>renderer.unmount());renderer=null;assert.equal(busy.at(-1),true);await act(async()=>finalPost({ok:true,value:{id:'closed-task'}}));assert.equal(busy.at(-1),false);
  console.log('CoreVersionPanel cancellation, lossless local Submit, selection/API/Node ABA and settled POST: PASS');
 }finally{if(renderer)await act(async()=>renderer.unmount());delete globalThis.IS_REACT_ACT_ENVIRONMENT;await vite.close()}

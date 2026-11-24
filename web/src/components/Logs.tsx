@@ -19,13 +19,13 @@ export interface LogsProps {
   emptyLabel?: string;
 }
 
-export function Logs({ logs, limit, emptyLabel = 'No log entries.' }: LogsProps) {
+export function Logs({ logs, limit, emptyLabel = '暂无日志。' }: LogsProps) {
   const entries = limit ? logs.slice(-limit) : logs;
   if (entries.length === 0) {
     return <p className="muted">{emptyLabel}</p>;
   }
   return (
-    <ol className="logs" aria-label="Task log entries">
+    <ol className="logs" aria-label="任务日志">
       {entries.map((entry) => (
         <li key={entry.seq} className={`log ${LEVEL_CLASS[entry.level]}`}>
           <span className="log__seq">{entry.seq}</span>

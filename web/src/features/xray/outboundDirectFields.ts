@@ -5,16 +5,16 @@ import type { PresenceAction, Row } from './finalMaskFields';
 
 export type DirectOutbound = Row & { id: string; tag: string; protocol: string };
 export const freedomFields: FieldDefinition[] = [
-  { name: 'domain_strategy', kind: 'string', hint: 'For example AsIs or UseIP. Kept exactly as entered.' },
+  { name: 'domain_strategy', kind: 'string', hint: '例如 AsIs 或 UseIP，按输入保存。' },
   { name: 'redirect', kind: 'string' }, { name: 'user_level', kind: 'uint32' },
-  { name: 'proxy_protocol', kind: 'uint32', hint: 'Core commonly uses 1 or 2; no value is supplied automatically.' },
+  { name: 'proxy_protocol', kind: 'uint32', hint: '内核常用值为 1 或 2，表单不会自动填入。' },
 ];
-export const packetsFields: FieldDefinition[] = [{ name: 'packets', kind: 'string', hint: 'For example tlshello or a packet range. Backend/Core business rules are separate.' }];
+export const packetsFields: FieldDefinition[] = [{ name: 'packets', kind: 'string', hint: '例如 tlshello 或数据包范围，具体限制由后端及内核校验。' }];
 export const rangeFields: FieldDefinition[] = ['from', 'to'].map((name) => ({ name, kind: 'int32' }));
 export const fragmentRanges = ['length', 'interval', 'max_split'] as const;
 export const noiseFields: FieldDefinition[] = [
-  { name: 'type', kind: 'string', hint: 'Known values: rand, str, base64, hex.' },
-  { name: 'packet', kind: 'string' }, { name: 'apply_to', kind: 'string', hint: 'Known values: ip, ipv4, ipv6.' },
+  { name: 'type', kind: 'string', hint: '已知值：rand、str、base64、hex。' },
+  { name: 'packet', kind: 'string' }, { name: 'apply_to', kind: 'string', hint: '已知值：ip、ipv4、ipv6。' },
 ];
 const responseField: FieldDefinition = { name: 'type', kind: 'string' };
 export type DirectRangeEdit = { action: PresenceAction; fields: FieldEdits };
@@ -28,25 +28,25 @@ export type DirectEdit = {
 };
 const isObject = (value: unknown): value is Row => value !== null && typeof value === 'object' && !Array.isArray(value) && !isLosslessNumber(value);
 function object(value: unknown, path: string): Row {
-  if (value != null && !isObject(value)) throw new Error(`${path} must be an object, absent or null.`);
+  if (value != null && !isObject(value)) throw new Error(`${path} 必须是对象、缺失或 null。`);
   return (value ?? {}) as Row;
 }
 export function readDirectOutbounds(text: string): DirectOutbound[] {
   const rows = parse(text);
   if (!Array.isArray(rows) || !rows.every((row) => isObject(row) && ['id', 'tag', 'protocol'].every((name) => typeof row[name] === 'string'))) {
-    throw new Error('outbounds must be an array with string id, tag and protocol fields.');
+    throw new Error('outbounds 必须是数组，且各项 id、tag 和 protocol 均为字符串。');
   }
   return rows as DirectOutbound[];
 }
 export function readDirectObjects(outbound: DirectOutbound) {
   const value = outbound[outbound.protocol];
-  if (!isObject(value)) throw new Error('Selected Freedom or Blackhole configuration must be an object.');
+  if (!isObject(value)) throw new Error('所选 Freedom 或 Blackhole 配置必须是对象。');
   if (outbound.protocol === 'blackhole') return { value, response: object(value.response, 'response') };
   readFreedomFinalRules(value);
   const fragment = object(value.fragment, 'fragment');
   for (const name of fragmentRanges) object(fragment[name], `fragment.${name}`);
   if (value.noises != null && (!Array.isArray(value.noises) || !value.noises.every(isObject))) {
-    throw new Error('noises must be an array of objects, absent or null.');
+    throw new Error('noises 必须是对象数组、缺失或 null。');
   }
   const noises = (value.noises ?? []) as Row[];
   for (const row of noises) object(row.delay, 'noise.delay');
@@ -71,7 +71,7 @@ export function directEdit(outbound: DirectOutbound): DirectEdit {
   };
 }
 export function responseTypeError(edit: FieldEdit) {
-  return edit.action === 'set' && !['none', 'http'].includes(edit.text) ? 'Choose none or http explicitly.' : null;
+  return edit.action === 'set' && !['none', 'http'].includes(edit.text) ? '请选择 none 或 http。' : null;
 }
 const invalidFields = (definitions: FieldDefinition[], edits: FieldEdits) => definitions.some((d) => fieldError(d, edits[d.name]));
 const invalidRange = (edit: DirectRangeEdit) => edit.action === 'use' && invalidFields(rangeFields, edit.fields);

@@ -80,36 +80,36 @@ export function NodeClone({ nodes, onCreated, refreshKey = 0, nodesReady = true,
     else setError(value.error);
   }
   const selected = nodes.find(node => node.id === source);
-  const policyText = (policy: NodeQuotaPolicy | null) => policy ? `${String(policy.quota_bytes)} bytes · ${policy.node_usage_mode}` : '未配置';
-  return <section aria-label="克隆新 Node">
+  const policyText = (policy: NodeQuotaPolicy | null) => policy ? `${String(policy.quota_bytes)} 字节 · ${policy.node_usage_mode}` : '未配置';
+  return <section aria-label="克隆新节点">
     <h2>克隆新节点</h2>
     <p>选择已保存配置的源节点，填写新节点连接信息。仅中心保存；文件、证书和上游地址的适用性请在 Xray 工作区核查。</p>
     {credentialError ? <ErrorBlock error={credentialError} title="凭据读取失败" /> : null}
     {error ? <div role="alert"><ErrorBlock error={error} title="克隆失败" /><p>{error.code} {error.requestId}</p></div> : null}
-    <label>源节点 <select aria-label="Clone source Node" disabled={!nodesReady} value={source} onChange={e => { invalidate(); setSource(e.target.value); }}>
-      <option value="">请选择已保存的源 Node</option>
+    <label>源节点 <select aria-label="克隆来源节点" disabled={!nodesReady} value={source} onChange={e => { invalidate(); setSource(e.target.value); }}>
+      <option value="">请选择已保存的源节点</option>
       {nodes.map(node => <option key={node.id} value={node.id} disabled={deletingNodes.includes(node.id)}>{node.alias} · {node.host}:{node.sshPort} · {node.id}</option>)}
     </select></label>
-    <label>新名称 <input aria-label="Clone new alias" value={input.alias} onChange={e => edit('alias', e.target.value)} /></label>
-    <label>新 SSH 地址 <input aria-label="Clone new host" value={input.host} onChange={e => edit('host', e.target.value)} /></label>
-    <label>新 SSH 端口 <input aria-label="Clone SSH port" type="number" min="1" max="65535" value={input.port} onChange={e => edit('port', Number(e.target.value))} /></label>
-    <label>已有凭据 <select aria-label="Clone credential" disabled={loadingCredentials || !!credentialError} value={input.credential} onChange={e => edit('credential', e.target.value)}>
+    <label>新名称 <input aria-label="新节点名称" value={input.alias} onChange={e => edit('alias', e.target.value)} /></label>
+    <label>新 SSH 地址 <input aria-label="新节点主机地址" value={input.host} onChange={e => edit('host', e.target.value)} /></label>
+    <label>新 SSH 端口 <input aria-label="新节点 SSH 端口" type="number" min="1" max="65535" value={input.port} onChange={e => edit('port', Number(e.target.value))} /></label>
+    <label>已有凭据 <select aria-label="新节点凭据" disabled={loadingCredentials || !!credentialError} value={input.credential} onChange={e => edit('credential', e.target.value)}>
       <option value="">请选择已有凭据</option>
       {credentials.map(credential => <option key={credential.id} value={credential.id} disabled={deletingCredentials.includes(credential.id)}>{credential.name} · {credential.type} · {credential.id}</option>)}
     </select></label>
-    <label>新 Core API 地址 <input aria-label="Clone Core APIAddress" value={input.api_address} onChange={e => edit('api_address', e.target.value)} /></label>
+    <label>新内核 API 地址 <input aria-label="新节点内核 API 地址" value={input.api_address} onChange={e => edit('api_address', e.target.value)} /></label>
     <button disabled={nodeBlocked || pending || reading.current || saving.current || loadingCredentials || !!credentialError || (deletingCredentials.includes(input.credential) || savingCredentials.includes(input.credential)) || !credentials.some(c => c.id === input.credential) || !selected || !input.alias || !input.host || !input.credential || !input.api_address || !Number.isInteger(input.port) || input.port < 1 || input.port > 65535} onClick={confirm}>克隆新节点</button>
     <button onClick={invalidate}>取消克隆</button>
     {pending ? <p role="status">正在请求…</p> : null}
     {confirmation && selected ? <div aria-label="确认克隆">
       <p>源：{selected.alias} · {source}；新节点：{input.alias} · {input.host}:{input.port} · 凭据 {input.credential} · Core API {input.api_address}</p>
       <p>源 A：{policyText(confirmation.policy)}</p>
-      <p>复制源已保存的 A quota/mode，0 表示耗尽、缺失仍缺失；仅中心保存，不表示限制已同步。以克隆成功结果中的实际源保存版本和 A 为准。</p>
+      <p>复制源已保存的 A 额度/模式，0 表示耗尽、缺失仍缺失；仅中心保存，不表示限制已同步。以克隆成功结果中的实际源保存版本和 A 为准。</p>
       <button disabled={nodeBlocked || pending || reading.current || saving.current || loadingCredentials || !!credentialError || (deletingCredentials.includes(input.credential) || savingCredentials.includes(input.credential)) || !credentials.some(c => c.id === input.credential)} onClick={create}>确认克隆新节点</button>
     </div> : null}
     {result ? <div>
-      <p role="status">新 Node 已保存：{result.node.ID}；Draft 版本 {String(result.draft.draft_version)}；源 {result.source.node_id} 保存版本 {String(result.source.draft_version)} · {result.source.saved_at}；A：{policyText(result.node_policy)}。尚未应用。</p>
-      <Link to={`/nodes/${encodeURIComponent(result.node.ID)}/xray`}>打开新 Node Xray 工作区</Link>{' '}
+      <p role="status">新节点已保存：{result.node.ID}；草稿版本 {String(result.draft.draft_version)}；源 {result.source.node_id} 保存版本 {String(result.source.draft_version)} · {result.source.saved_at}；A：{policyText(result.node_policy)}。尚未应用。</p>
+      <Link to={`/nodes/${encodeURIComponent(result.node.ID)}/xray`}>打开新节点 Xray 工作区</Link>{' '}
       <Link to="/clients">打开 Clients，明确关联已有身份</Link>
     </div> : null}
   </section>;

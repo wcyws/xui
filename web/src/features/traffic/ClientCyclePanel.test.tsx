@@ -12,7 +12,7 @@ export async function testClientCyclePanel(assert: any){
  (globalThis as typeof globalThis & {IS_REACT_ACT_ENVIRONMENT:boolean}).IS_REACT_ACT_ENVIRONMENT=true;
  await act(async()=>{renderer=create(render('A'));});
  await act(async()=>{renderer.update(render('B'));});await act(async()=>finish(view('A')));
- let text=JSON.stringify(renderer.toJSON());assert.match(text,/Client B 自动周期 · /);assert.match(text,/历史计划成功周期/);assert.match(text,/收据未记录/);assert.doesNotMatch(text,/"A"/);
+ let text=JSON.stringify(renderer.toJSON());assert.match(text,/客户端额度 B 自动周期 · /);assert.match(text,/历史计划成功周期/);assert.match(text,/收据未记录/);assert.doesNotMatch(text,/"A"/);
  const refresh=renderer.root.findAllByType('button')[0];await act(async()=>refresh.props.onClick());assert.deepEqual(reads,['A','B','B']);
  await act(async()=>renderer.unmount());
 }

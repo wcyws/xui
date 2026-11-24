@@ -22,21 +22,21 @@ export function OutboundProxyEditor({ outboundsText, disabled, onSubmit }: {
     catch (cause) { shapeError = cause instanceof Error ? cause.message : String(cause); }
   }
   const current = opened && !disabled && opened.text === outboundsText && !shapeError;
-  return <section className="inbound-xhttp" aria-label="Outbound SOCKS5 and HTTP editor">
-    <h3>Outbound SOCKS5 / HTTP fields</h3>
-    <p className="muted">Select an existing SOCKS5 or HTTP outbound in this local Draft. Submit locally, then use Save Draft to save centrally and explicit Push to apply.</p>
-    {inputs.error || shapeError ? <p role="alert" className="draft-edit-error">Cannot edit proxy fields: {inputs.error || shapeError} Original JSON is kept.</p> : null}
-    {!inputs.error && available.length === 0 ? <p>No existing SOCKS5 or HTTP outbounds in the local Draft.</p> : null}
+  return <section className="inbound-xhttp" aria-label="出站SOCKS5 和 HTTP编辑器">
+    <h3>出站SOCKS5 / HTTP设置</h3>
+    <p className="muted">选择已有SOCKS5 或 HTTP 出站，提交到本地草稿后保存到中心。手动下发后应用。</p>
+    {inputs.error || shapeError ? <p role="alert" className="draft-edit-error">无法编辑代理设置： {inputs.error || shapeError} 已保留原始 JSON。</p> : null}
+    {!inputs.error && available.length === 0 ? <p>本地草稿中没有SOCKS5 或 HTTP 出站。</p> : null}
     {available.length > 0 || inputs.error ? <>
-      <label>Existing local SOCKS5 or HTTP outbound
-        <select aria-label="Existing local SOCKS5 or HTTP outbound" value={selected} disabled={disabled || !!inputs.error}
+      <label>已有本地SOCKS5 或 HTTP 出站
+        <select aria-label="已有本地SOCKS5 或 HTTP 出站" value={selected} disabled={disabled || !!inputs.error}
           onChange={(event) => { setSelected(event.target.value); setOpened(null); }}>
-          <option value="">Select an existing SOCKS5 or HTTP outbound</option>
+          <option value="">选择已有SOCKS5 或 HTTP 出站</option>
           {available.map(({ row, index }) => <option key={index} value={String(index)}>{row.id} · {row.tag} · {row.protocol}</option>)}
         </select>
       </label>
       <button type="button" disabled={disabled || !!inputs.error || !!shapeError || selected === ''}
-        onClick={() => setOpened({ index: Number(selected), text: outboundsText })}>Edit outbound proxy fields</button>
+        onClick={() => setOpened({ index: Number(selected), text: outboundsText })}>编辑出站 代理 设置</button>
     </> : null}
     {current ? <ProxyForm outbound={inputs.rows[opened.index]} onCancel={() => setOpened(null)}
       onSubmit={(edits) => { onSubmit(submitProxyFields(outboundsText, opened.index, edits)); setOpened(null); }} /> : null}
@@ -55,19 +55,19 @@ function ProxyForm({ outbound, onCancel, onSubmit }: {
   const group = (definitions: typeof proxyUpstreamFields) => <div className="xhttp-fields">{definitions.map((definition) =>
     <XHTTPField key={definition.name} definition={definition} original={value} edit={edits[definition.name]}
       onChange={(edit) => change(definition.name, edit)} />)}</div>;
-  return <div role="dialog" aria-label="Edit outbound proxy fields" className="inbound-xhttp-form">
+  return <div role="dialog" aria-label="编辑出站 代理 设置" className="inbound-xhttp-form">
     <dl className="kv">{['id', 'tag', 'protocol', 'send_through', 'dependency_outbound_id'].map((name) =>
-      <Fragment key={name}><dt>{name} (read-only)</dt><dd className="mono">{originalValue(outbound, name)}</dd></Fragment>)}</dl>
-    <p className="muted">Keep original writes nothing. Set value writes exactly your value; Unset removes only that field. Backend checks address and paired authentication.</p>
-    <h4>Upstream address and port</h4>
+      <Fragment key={name}><dt>{name} （只读）</dt><dd className="mono">{originalValue(outbound, name)}</dd></Fragment>)}</dl>
+    <p className="muted">保留不会写入，设置会写入输入值，取消设置仅移除此字段。后端检查地址和成对的认证信息。</p>
+    <h4>上游地址与端口</h4>
     {group(proxyUpstreamFields)}
-    <details className="xhttp-group"><summary>Optional upstream authentication and user level</summary>
-      <p className="muted">Username and password belong to this upstream proxy. HTTP supports TCP only.</p>
+    <details className="xhttp-group"><summary>上游认证和用户级别（可选）</summary>
+      <p className="muted">用户名和密码供此上游代理使用，HTTP 仅支持 TCP。</p>
       {group(proxyAuthFields)}
     </details>
     <div className="draft-actions">
-      <button type="button" disabled={invalid} onClick={() => onSubmit(edits)}>Submit proxy to local Draft</button>
-      <button type="button" onClick={onCancel}>Cancel proxy edit</button>
+      <button type="button" disabled={invalid} onClick={() => onSubmit(edits)}>提交 代理 到本地草稿</button>
+      <button type="button" onClick={onCancel}>取消编辑 代理</button>
     </div>
   </div>;
 }
