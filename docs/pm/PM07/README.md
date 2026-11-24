@@ -1,5 +1,11 @@
 # PM07 — Controller Deployment & Push Planning
 
+## sing-box 首条真实节点应用 #2271
+
+PM07-sing-box-2271 直属 SUPERVISOR，在唯一产品分支 `codex/pm07-sing-box-2271` 集成。用户从固定安装包进入中文中心，为独立节点接入、初始化，保存并显式应用普通 sing-box 入站，回读同一节点的运行版本和修订，并亲自发起代理验证。[正式任务](https://github.com/wcyws/xui/issues/2271#issuecomment-7122125665) · [本期合同及覆盖](workers/sing-box-2271.md) · [领域跟踪 #7](https://github.com/wcyws/xui/issues/7)
+
+首片以固定官方 1.14.4 和普通 VLESS TCP 为限。#2272 承接原 Draft 保存后的原生编译与校验。独立 Debian 12 来宾已验证官方原生校验、systemd 启动和真实 HTTPS 响应。生产节点初始化、Apply、运行修订和中文浏览器的实际代理检查仍待接，现有 Xray 固定版及 A/B 业务继续取各自原合同。 [首份证据](workers/sing-box-2271.md#首份原生运行证据)
+
 ## 正常 Xray 版本安装与显式更新 #2165
 
 integrating PM07-2165 直属稳定 SUPERVISOR，唯一结果合同 [normal-core-update](workers/normal-core-update.md)。保持26.7.28，限定新增26.9.9；安装、局部目标/Save、实际Push分别有来源。共享Apply在原连续owner选择可信已装目标，保持唯一cfg和当前A/最近B/expiry；跨binary先取得旧可信pair/source，失败仅原一次旧pair恢复。实现、材料、PM不同输入亲验、同一产品PR/current/catalog及资源收口全部完成才交付。
