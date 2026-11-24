@@ -156,7 +156,7 @@ func TestDDManagementPlanPreservesPublicVersionBoundary(t *testing.T) {
 }
 
 func TestPublicBootstrapUsesExactReleaseForXray26119(t *testing.T) {
-	const tag = "v0.1.7-pm07.2"
+	const tag = "v0.1.7-pm07.3"
 	ctx := context.Background()
 	options := Options{NodeRelease: tag, Core: CoreOptions{Type: "xray", Version: "26.11.9", APIAddress: "127.0.0.1:19813"}}
 	plan, err := BuildBootstrapPlan(ctx, "cold-node", options, downloadRelease{})
@@ -178,6 +178,21 @@ func TestPublicBootstrapUsesExactReleaseForXray26119(t *testing.T) {
 		t.Fatalf("retry changed frozen identity: %v", err)
 	}
 	options.RetryOf = ""
+	older := options
+	older.NodeRelease = "v0.1.7-pm07.2"
+	older.RetryOf = "persisted-old-task"
+	knownRetry, err := BuildBootstrapPlan(ctx, "cold-node", older, downloadRelease{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	// This is the .2 new-plan identity from before the tag change.
+	if knownRetry.ID != "ccf45afcf3e3287fbed7296997253f2f81966ae4bda2616fa6790bd5c5a3abe0" {
+		t.Fatalf("the original .2 Plan ID changed: %s", knownRetry.ID)
+	}
+	older.RetryOf = ""
+	if _, err := BuildBootstrapPlan(ctx, "cold-node", older, downloadRelease{}); err == nil {
+		t.Fatal("retired .2 tag was admitted for a new installation")
+	}
 	if _, err := BuildReinstallPlan(ctx, "cold-node", options, downloadRelease{}); err == nil {
 		t.Fatal("DD admitted the public-only Core version")
 	}

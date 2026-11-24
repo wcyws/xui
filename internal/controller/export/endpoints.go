@@ -38,6 +38,10 @@ type AppliedReader interface {
 type ObservationReader interface {
 	ReadNodeObservation(context.Context, string) (telemetry.ReadObservation, error)
 }
+
+type RuntimeConfirmationReader interface {
+	ReadRuntimeConfirmation(context.Context, string) (telemetry.ReadObservation, error)
+}
 type Service struct {
 	clients      ClientReader
 	nodes        NodeReader
@@ -98,6 +102,14 @@ func validateRequest(r ExportRequest) error {
 // BuildClientEndpoints reads each source and Node observation once, keeping the
 // independent center facts and their read times separate from historical auth.
 func (s *Service) BuildClientEndpoints(ctx context.Context, r ExportRequest) ([]PreparedEndpoint, error) {
+	var read func(context.Context, string) (telemetry.ReadObservation, error)
+	if s.observations != nil {
+		read = s.observations.ReadNodeObservation
+	}
+	return s.buildClientEndpoints(ctx, r, read)
+}
+
+func (s *Service) buildClientEndpoints(ctx context.Context, r ExportRequest, read func(context.Context, string) (telemetry.ReadObservation, error)) ([]PreparedEndpoint, error) {
 	client, err := s.clients.Get(ctx, r.ClientID)
 	if err != nil {
 		return nil, err
@@ -168,8 +180,8 @@ func (s *Service) BuildClientEndpoints(ctx context.Context, r ExportRequest) ([]
 		}
 	}
 	var obs telemetry.ReadObservation
-	if s.observations != nil {
-		obs, err = s.observations.ReadNodeObservation(ctx, nodeID)
+	if read != nil {
+		obs, err = read(ctx, nodeID)
 		if err != nil {
 			obs = telemetry.ReadObservation{}
 		}

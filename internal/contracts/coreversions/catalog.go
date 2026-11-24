@@ -4,6 +4,7 @@ package coreversions
 import (
 	_ "embed"
 	"encoding/json"
+	"slices"
 )
 
 const (
@@ -35,7 +36,8 @@ type release struct {
 }
 
 type bootstrapSelection struct {
-	NodeRelease string `json:"node_release"`
+	NodeRelease       string   `json:"node_release"`
+	RetryNodeReleases []string `json:"retry_node_releases"`
 }
 
 type core struct {
@@ -86,6 +88,15 @@ func BootstrapNodeRelease(coreType, version string) (string, bool) {
 		return "", false
 	}
 	return entry.Bootstrap.NodeRelease, true
+}
+
+// AllowsBootstrapNodeRelease also permits a retired tag for an explicit
+// retry. The Controller still checks the original Task and frozen Plan ID.
+func AllowsBootstrapNodeRelease(coreType, version, nodeRelease string, retry bool) bool {
+	entry, _ := lookup(coreType, version)
+	sel := entry.Bootstrap
+	return sel != nil && (sel.NodeRelease == "" || sel.NodeRelease == nodeRelease ||
+		retry && slices.Contains(sel.RetryNodeReleases, nodeRelease))
 }
 
 func LookupAsset(coreType, version, arch string) (Asset, bool) {

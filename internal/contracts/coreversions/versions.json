@@ -45,7 +45,7 @@
         "source_commit": "676eaf66f8f05d4d558ee7a74b4736623d3feeb9",
         "prerelease": false,
         "release_id": 438773896,
-        "bootstrap": { "node_release": "v0.1.7-pm07.2" },
+        "bootstrap": { "node_release": "v0.1.7-pm07.3", "retry_node_releases": ["v0.1.7-pm07.2"] },
         "assets": {
           "amd64": {
             "url": "https://github.com/XTLS/Xray-core/releases/download/v26.11.9/Xray-linux-64.zip",

@@ -39,8 +39,8 @@ type Plan struct {
 }
 
 func BuildBootstrapPlan(ctx context.Context, nodeID string, options Options, resolver ReleaseResolver) (Plan, error) {
-	tag, supported := catalog.BootstrapNodeRelease(catalog.Xray, options.Core.Version)
-	if options.Core.Type != catalog.Xray || !supported || !releaseTagPattern.MatchString(options.NodeRelease) || (tag != "" && tag != options.NodeRelease) {
+	if options.Core.Type != catalog.Xray || !releaseTagPattern.MatchString(options.NodeRelease) ||
+		!catalog.AllowsBootstrapNodeRelease(catalog.Xray, options.Core.Version, options.NodeRelease, options.RetryOf != "") {
 		return Plan{}, derrors.New(derrors.CodeInvalid, "unsupported Core/version or invalid exact Node release")
 	}
 	return buildManagementPlan(ctx, nodeID, options, resolver)

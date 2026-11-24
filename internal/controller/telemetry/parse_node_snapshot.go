@@ -79,40 +79,87 @@ type commandResponseEnvelope struct {
 // typed observation. Only the version in data is accepted; the request schema
 // version is not available here and cannot stand in for it.
 func ParseNodeSnapshot(raw []byte) (NodeObservation, error) {
-	var response commandResponseEnvelope
-	if err := json.Unmarshal(raw, &response); err != nil {
-		return NodeObservation{}, fmt.Errorf("parse node snapshot response: %w", err)
+	response, err := parseSnapshotEnvelope(raw)
+	if err != nil {
+		return NodeObservation{}, err
 	}
-	if response.Type == nil || *response.Type != command.ResponseType {
-		return NodeObservation{}, fmt.Errorf("parse node snapshot response: type must be %q", command.ResponseType)
-	}
-	if response.RequestID == nil || *response.RequestID == "" {
-		return NodeObservation{}, errors.New("parse node snapshot response: request_id is required")
-	}
-	if response.OK == nil {
-		return NodeObservation{}, errors.New("parse node snapshot response: ok is required")
-	}
-
-	rawCopy := append(json.RawMessage(nil), raw...)
-	if !*response.OK {
-		if response.Error == nil {
-			return NodeObservation{}, errors.New("parse node snapshot response: failed response error is required")
-		}
-		return NodeObservation{}, &NodeSnapshotCommandError{
-			Raw:          rawCopy,
-			RequestID:    *response.RequestID,
-			CommandError: *response.Error,
-		}
-	}
-
 	data, schemaVersion, err := parseSnapshotData(response.Data)
 	if err != nil {
 		return NodeObservation{}, err
 	}
 	data.SchemaVersion = schemaVersion
 	data.RequestID = *response.RequestID
-	data.Raw = rawCopy
+	data.Raw = append(json.RawMessage(nil), raw...)
 	return data, nil
+}
+
+func parseSnapshotEnvelope(raw []byte) (commandResponseEnvelope, error) {
+	var response commandResponseEnvelope
+	if err := json.Unmarshal(raw, &response); err != nil {
+		return commandResponseEnvelope{}, fmt.Errorf("parse node snapshot response: %w", err)
+	}
+	if response.Type == nil || *response.Type != command.ResponseType {
+		return commandResponseEnvelope{}, fmt.Errorf("parse node snapshot response: type must be %q", command.ResponseType)
+	}
+	if response.RequestID == nil || *response.RequestID == "" {
+		return commandResponseEnvelope{}, errors.New("parse node snapshot response: request_id is required")
+	}
+	if response.OK == nil {
+		return commandResponseEnvelope{}, errors.New("parse node snapshot response: ok is required")
+	}
+
+	if !*response.OK {
+		if response.Error == nil {
+			return commandResponseEnvelope{}, errors.New("parse node snapshot response: failed response error is required")
+		}
+		return commandResponseEnvelope{}, &NodeSnapshotCommandError{
+			Raw:          append(json.RawMessage(nil), raw...),
+			RequestID:    *response.RequestID,
+			CommandError: *response.Error,
+		}
+	}
+
+	return response, nil
+}
+
+const runtimeConfirmationSection = "runtime_confirmation"
+
+func isRuntimeConfirmationFrame(raw []byte) bool {
+	return bytes.HasSuffix(raw, []byte{'\n'}) && bytes.Count(raw, []byte{'\n'}) == 1
+}
+
+func parseRuntimeConfirmationResponse(raw []byte) (NodeObservationSection[metrics.RuntimeConfirmation], error) {
+	if !isRuntimeConfirmationFrame(raw) {
+		return NodeObservationSection[metrics.RuntimeConfirmation]{}, errors.New("invalid runtime confirmation frame")
+	}
+	response, err := parseSnapshotEnvelope(raw)
+	if err != nil {
+		return NodeObservationSection[metrics.RuntimeConfirmation]{}, err
+	}
+	var fields map[string]json.RawMessage
+	if err := json.Unmarshal(response.Data, &fields); err != nil || len(fields) != 1 {
+		return NodeObservationSection[metrics.RuntimeConfirmation]{}, errors.New("invalid runtime confirmation response")
+	}
+	section, err := parseRuntimeConfirmationSection(fields)
+	if err == nil && (section.DurationNS < 0 || response.Error != nil) {
+		err = errors.New("invalid runtime confirmation response")
+	}
+	return section, err
+}
+
+func parseRuntimeConfirmationSection(fields map[string]json.RawMessage) (NodeObservationSection[metrics.RuntimeConfirmation], error) {
+	section, err := decodeObservationSection[metrics.RuntimeConfirmation](fields, runtimeConfirmationSection)
+	if err != nil {
+		return section, err
+	}
+	var wire struct {
+		Value json.RawMessage `json:"value"`
+	}
+	if err := json.Unmarshal(fields[runtimeConfirmationSection], &wire); err != nil {
+		return section, err
+	}
+	section.Value, err = metrics.ParseRuntimeConfirmation(wire.Value)
+	return section, err
 }
 
 func parseSnapshotData(raw json.RawMessage) (NodeObservation, string, error) {
@@ -150,13 +197,8 @@ func parseSnapshotData(raw json.RawMessage) (NodeObservation, string, error) {
 	if observation.Certificates, err = decodeObservationSection[[]cert.CertificateSnapshot](fields, "certificates"); err != nil {
 		return NodeObservation{}, "", err
 	}
-	if _, present := fields["runtime_confirmation"]; present {
-		section, sectionErr := decodeObservationSection[metrics.RuntimeConfirmation](fields, "runtime_confirmation")
-		if sectionErr == nil {
-			var extension map[string]json.RawMessage
-			_ = json.Unmarshal(fields["runtime_confirmation"], &extension)
-			section.Value, sectionErr = metrics.ParseRuntimeConfirmation(extension["value"])
-		}
+	if _, present := fields[runtimeConfirmationSection]; present {
+		section, sectionErr := parseRuntimeConfirmationSection(fields)
 		if sectionErr != nil {
 			code := "runtime_confirmation.invalid"
 			section = NodeObservationSection[metrics.RuntimeConfirmation]{Error: &code}
