@@ -11,13 +11,17 @@ import (
 	"github.com/wcyws/xui/internal/contracts/command"
 	trafficcontract "github.com/wcyws/xui/internal/contracts/traffic"
 	"github.com/wcyws/xui/internal/node/cert"
+	"github.com/wcyws/xui/internal/node/deploy"
 	"github.com/wcyws/xui/internal/node/ipc/common"
+	"github.com/wcyws/xui/internal/node/ipc/deployment"
 	"github.com/wcyws/xui/internal/node/ipc/telemetry"
 	"github.com/wcyws/xui/internal/node/metrics"
 	"github.com/wcyws/xui/internal/node/singbox"
 	"github.com/wcyws/xui/internal/node/slots"
 	"github.com/wcyws/xui/internal/node/state/core"
+	"github.com/wcyws/xui/internal/node/state/counters"
 	stateslots "github.com/wcyws/xui/internal/node/state/slots"
+	"github.com/wcyws/xui/internal/node/state/trafficpolicy"
 )
 
 func serveSingBoxManagement(ctx context.Context, cfg AgentConfig, db *sql.DB, startedAt time.Time, meta *core.MetaRepository, nodeID string) error {
@@ -42,9 +46,21 @@ func serveSingBoxManagement(ctx context.Context, cfg AgentConfig, db *sql.DB, st
 		Certificates:     certificates.CollectCertificateSnapshot,
 	})
 	registry := common.NewCommandRegistry()
+	apply := deploy.NewSingBoxApplyService(deploy.MatchedBundleFailureOutcomeInput{
+		RunningRecord: deploy.MatchedBundleRunningRecordInput{SourceRetention: deploy.MatchedBundleSourceRetentionInput{
+			StateDBPath: cfg.StateDBPath,
+			PolicyCommit: deploy.MatchedBundlePolicyCommitInput{Enforcement: deploy.MatchedBundleEnforcementInput{
+				Install: deploy.MatchedBundleInstallInput{
+					Target: deploy.NewBundleTargetValidator(meta), Counter: counters.NewCounterRepo(db),
+					Eligibility: trafficpolicy.NewEligibilityStore(meta, trafficpolicy.NewRepository(db)),
+				},
+			}},
+		}},
+	}, cfg.Core.APIAddress)
 	handlers := map[string]command.Handler{
-		"agent.health":            common.NewAgentHealthHandler(health.AgentHealth),
-		telemetry.CommandSnapshot: telemetry.NewSnapshotHandler(snapshot),
+		"agent.health":                common.NewAgentHealthHandler(health.AgentHealth),
+		telemetry.CommandSnapshot:     telemetry.NewSnapshotHandler(snapshot),
+		deployment.CommandDeployApply: deployment.NewApplyHandler(apply),
 	}
 	for name, handler := range handlers {
 		if err := registry.RegisterCommand(name, handler); err != nil {

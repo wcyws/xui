@@ -30,7 +30,19 @@ type Runtime struct {
 }
 
 func CheckConfig(ctx context.Context, binary, config string) error {
-	return exec.CommandContext(ctx, binary, "check", "--disable-color", "-c", config).Run()
+	_, _, err := CheckConfigProcess(ctx, binary, config)
+	return err
+}
+
+// CheckConfigProcess returns the real native checker exit without transporting
+// its config diagnostics or credentials.
+func CheckConfigProcess(ctx context.Context, binary, config string) (started bool, exitCode int, err error) {
+	cmd := exec.CommandContext(ctx, binary, "check", "--disable-color", "-c", config)
+	err = cmd.Run()
+	if cmd.ProcessState == nil {
+		return false, 0, err
+	}
+	return true, cmd.ProcessState.ExitCode(), err
 }
 
 func VerifyVersion(ctx context.Context, binary string) error {

@@ -689,6 +689,8 @@ final response 的 `data` 为：`apply`（原 bundle.ApplyResult 的 nodeId/revi
 
 只有实际配置应用、限制、策略/来源与运行记录均确认才整体 ok=true；失败 data 可与 `error:{"code":"node.deploy_apply_failed","message":"Bundle apply failed","context":[{"key":"event","value":"CMD_DEPLOY_APPLY"}]}` 同时存在，ok=false。CLI stdout 原样输出完整单帧 NDJSON，失败随后非零并写安全诊断 stderr；只解析公共 envelope，不重编码 data。真实恢复/record/单阶段成功不能改成整体成功。
 
+sing-box 1.14.4 候选由同一 CLI、Agent 及 `ApplyService` 独占段核目标，使用同库当前限制和现行 policy evaluator 准备有效配置。`check-config` 给 revision、正式 version/binary SHA、候选配置 SHA 和实际 checker exit。成功检查后未找到持久计量来源时，`apply-config` 为 skipped，附前后相同的 Core boot 和当前配置 SHA。整体 `ok=false`、`failure_phase=accounting`、`runningRevisionId` 为空和 `Complete=false`。官方拒绝保 check 阶段，错目标在 target 拒绝，中心 Push 仍在接受前返回 503。 [Node 实测](../pm/PM07/workers/sing-box-2271.md#node-正常入口的有效配置检查)
+
 每独立请求Previous=nil，并先终止旧日常窗口；不跨独立调用缓存或制造成功身份。owner只在本人亲历成功Apply/F05或严格原source/当前限制实际受控重建后建立日常窗口，窗口内原样续用F05 Complete。traffic interval只取canonical配置，周期真实Stats/同库counter→当前A/最近B/本地expiry→实际F05；source/API/maps/boot等失配或partial先使收据失效，有效输入最多一次恢复，失败停止未知窗口自动mutation。日常unavailable保持snapshot/独立Apply；退出排空owner/handlers再关DB。该历史片只交traffic子链；#1813另注册health，cert/cleanup/reset不因此交付。前置拒绝保旧文件/策略/计数时，缺证仍可能 unknown/空 running ID，接收/绑定拒绝不造 manifest 或 stages。断连/运输/协议失败及 unknown 不证明完成，也不证明未执行；正常整体回包的中心确认已由PM07 #1789消费，丢回执只在原一次 snapshot 的独立确认满足 [#1823 合同](../pm/PM09/workers/runtime-confirmation.md) 时由 PM07 消费推进 applied，否则 unknown 且不重放；重启/恢复或失效窗口不补原 Push。中心Prepare/Push/Finalize见上述#1789入口；compiler和Bootstrap writer不在Node入口交付。实际核心证据与受控 system-manager 边界见 [#1779 任务](../pm/PM08/workers/node-deploy-entry-1779.md#交付证据)。
 
 ### traffic.eligibility.apply 合同（#1809）
