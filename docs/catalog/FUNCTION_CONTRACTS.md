@@ -4861,8 +4861,8 @@
 | Owner | PM07 / Controller Deployment & Push Planning |
 | Kind / points | service / 3 |
 | Responsibility | 提供明确固定支持集合给正常Xray版本面板；保旧目标，不用live latest推兼容。 |
-| Input | context；固定两支持目标26.7.28@5ca6f4b7及26.9.9@52a412d9，无执行参数。 |
-| Output | {versions:[{version,tag,source_commit,prerelease,release_id}],read_at}，bare规范值与准确tag/官方身份，实际支持完成状态取#2165。 |
+| Input | context；按可选内核从固定目录读取。默认 Xray，支持 Xray 与 sing-box 分开读取。Xray 含 26.7.28、26.9.9 和 26.11.9。 |
+| Output | {versions:[{version,tag,source_commit,prerelease,release_id}],read_at}，返回标准版本、官方发布及实际用途。Xray 可另读真实 Bootstrap 可用性。实测范围取 [#2275](../pm/PM07/workers/xray-26-11-9.md#固定包与独立验收)。 |
 | Caller / actor | C02-F01;C29-F04 |
 | Calls | — |
 | State / side effect | 纯读fixed metadata，无缓存/DB/SSH；不受官方观察请求失败影响，不提供任意版本。 |
@@ -4877,8 +4877,8 @@
 | Owner | PM07 / Controller Deployment & Push Planning |
 | Kind / points | service / 3 |
 | Responsibility | 正常面板手动观察本次官方release列表；直接适配固定3x-ui GetXrayVersions JSON/request循环并保GPL来源。 |
-| Input | context及caller-owned HTTP client；固定GitHub XTLS/Xray-core/releases默认一页，无用户URL。 |
-| Output | {repository:"XTLS/Xray-core",versions:[{tag,prerelease,published_at,supported}],read_at}；supported仅fixed集合相交。 |
+| Input | context、内核与 caller-owned HTTP client。按固定内核仓库 XTLS/Xray-core 或 SagerNet/sing-box 读取默认一页。 |
+| Output | {repository,versions:[{tag,prerelease,published_at,supported}],read_at}。supported 与本内核的固定目录相交。 |
 | Caller / actor | C02-F01;C29-F04 |
 | Calls | — |
 | State / side effect | 本次direct HTTP/JSON，无分页/history/cache/失败fallback/DB/SSH；错误保cause及safe公开UNAVAILABLE。 |
@@ -4893,7 +4893,7 @@
 | Owner | PM07 / Controller Deployment & Push Planning |
 | Kind / points | service / 3 |
 | Responsibility | 冻结本次安装信任输入给C18-F04；实际native架构/已装复用由Node验证，不在中心猜运行。 |
-| Input | 准确nodeID及26.7.28/26.9.9 bare或v-tag；fixed release ID/source commit与两native架构archive/binary信任摘要。 |
+| Input | 准确 nodeID 及固定目录中的 Xray bare 或 v-tag。冻结官方 release ID、源码提交与各架构归档、二进制摘要。 |
 | Output | 受理前冻结的private CoreInstallPlan；未执行arch/path/hash/installed均不伪造，目标规范为bare。 |
 | Caller / actor | C18-F04 |
 | Calls | — |
@@ -4909,7 +4909,7 @@
 | Owner | PM07 / Controller Deployment & Push Planning |
 | Kind / points | service / 3 |
 | Responsibility | 一次Dispatcher→shared SSH/private stdin→xnode core install --json→UDS→原InstallCore，消费真实receipt/阶段，保存安全结果及Feedback。 |
-| Input | 真实已保存Node及两准确版本；同DB Task creator/store/Feedback、单Dispatcher与authenticated/trust SSH runner，受理前冻结C18-F03 private plan。 |
+| Input | 真实已保存 Node 及固定目录中的 Xray 版本。使用同 DB Task、Feedback、Dispatcher 与认证 SSH，受理前冻结 C18-F03 的计划。 |
 | Output | 原queued Task及持久安装领域结果node_id/core_type/version/release_id/source_commit/plan_id/phase/outcome/architecture/archive_sha256/binary_path/binary_sha256/actual_version/installed/ssh_exit_code/error_code；未观察null，Task九字段/存储状态保持。 |
 | Caller / actor | C02-F34 |
 | Calls | C05-F04;C18-F03 |
@@ -8263,7 +8263,7 @@ applied 必须 succeeded 且 requested=running 非空；失败 unchanged/restore
 | Owner | PM08 / Node Core Runtime & Deployment Apply |
 | Kind / points | service / 3 |
 | Responsibility | 先核archive SHA256，只唯一xray member，候选binary hash/实际版本核验后独占发布，已有异值拒绝。 |
-| Input | Core xray固定26.7.28/26.9.9、对应官方native archive、冻结archive与binary SHA256及内部安装root；公开入口无URL/arch/hash override。 |
+| Input | 固定目录中的 Xray 版本、同架构官方归档、冻结的归档和程序 SHA256 及内部安装根路径。公开入口以固定计划决定可信资产。 |
 | Output | 可信实际binary path/version/hash及installed true新独占发布或false同值复用；error保原cause/准确类型供Task映射。 |
 | Caller / actor | N02-F03;C07-F07 |
 | Calls | — |
