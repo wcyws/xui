@@ -4,10 +4,10 @@ import { stateLabel, taskFieldLabels } from '../components/taskLabels';
  * the existing rich task history. Revision/compile/rollback remain deferred.
  */
 
-import { Fragment, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Fragment, useEffect, useState } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
 import { useApiClient, type ApiError, type TaskRecord } from '../api';
-import { useNodes, useTasks } from '../hooks/useApiData';
+import { useSystemNodes, useTasks } from '../hooks/useApiData';
 import { ErrorBlock, EmptyState, Logs, PageHeader, Spinner, TaskCard } from '../components';
 
 function RequestError({ error, title }: { error: ApiError; title: string }) {
@@ -27,8 +27,11 @@ function RequestError({ error, title }: { error: ApiError; title: string }) {
 
 function SavedConfigPush() {
   const client = useApiClient();
-  const nodes = useNodes();
-  const [selectedNodeId, setSelectedNodeId] = useState('');
+  const nodes = useSystemNodes();
+  const [params] = useSearchParams();
+  const requestedId = params.get('node_id') ?? '';
+  const [selectedNodeId, setSelectedNodeId] = useState(requestedId);
+  useEffect(() => { setSelectedNodeId(requestedId); }, [requestedId]);
   const [task, setTask] = useState<TaskRecord | null>(null);
   const [hasRefreshed, setHasRefreshed] = useState(false);
   const [busy, setBusy] = useState<'push' | 'refresh' | null>(null);
@@ -80,12 +83,13 @@ function SavedConfigPush() {
       {nodes.loading ? <Spinner label="正在读取节点…" /> : null}
       {nodes.error ? <RequestError error={nodes.error} title="节点列表读取失败" /> : null}
       {nodes.data && nodes.data.length === 0 ? <EmptyState>尚未添加节点。</EmptyState> : null}
+      {selectedNodeId && nodes.data && !selectedNode ? <p role="status">节点 {selectedNodeId} 不在当前已保存列表。</p> : null}
       {nodes.data && nodes.data.length > 0 ? (
         <>
           <label htmlFor="deployment-node">选择节点</label>
           <select
             id="deployment-node"
-            value={selectedNodeId}
+            value={selectedNode?.id ?? ''}
             disabled={busy !== null}
             onChange={(event) => setSelectedNodeId(event.target.value)}
           >

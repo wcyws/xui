@@ -1,5 +1,21 @@
 # Controller Docker 与 Linux 运行说明
 
+## 一键部署并在中文中心完成节点试用 #2269
+
+在具有 Docker 权限的 Linux amd64 宿主执行。终端提示密码时，输入自己的 GitHub 仓库 Contents 只读令牌。命令校验安装包 SHA256，安装器核对镜像 ID。
+
+~~~sh
+sh -c 'set -eu; d=$(mktemp -d); trap '"'"'rm -rf "$d"'"'"' EXIT; cd "$d"; curl -fsSL --user x-access-token -H "Accept: application/octet-stream" https://api.github.com/repos/wcyws/xui/releases/assets/785657606 -o xui.tar.gz; echo "03a6b3a397aeadcd9ac87891d5b008e8a3f478c203ed1a2b05abcb22bbe1b980  xui.tar.gz" | sha256sum -c -; tar -xzf xui.tar.gz; ./install.sh'
+~~~
+
+宿主需要 Docker Engine、POSIX sh、curl、tar/gzip、sha256sum、openssl、flock、可写 HOME 和空闲的 18032 端口。中心须能访问节点 SSH 和所选业务入站，节点初始化须能下载 GitHub 组件和固定 Xray。节点出口须能访问固定 HTTPS 探测目标。
+
+浏览器打开 **http://127.0.0.1:18032/nodes**。远程 Docker 宿主可先运行 `ssh -N -L 18032:127.0.0.1:18032 用户@Docker宿主`。默认在宿主回环监听，中心没有内建登录。已有同名容器时保留原安装目录、数据和密钥，再按[停止和替换](#正常控制停止和替换)操作。
+
+在「节点工作区」添加 SSH 凭据和独立节点、测试 SSH，需要时初始化。保存节点额度 A、Xray 普通入站和出站、客户端身份、入站绑定和额度 B。从「部署应用」显式下发同一节点，查原 Task 与同节点运行确认的修订。再从「运行总览」为已应用入口保存选定身份和中心可达的业务地址，点击「立即检查所选连接」，核观测时刻与来源修订。完整任务和日志可从「任务记录」打开。探测成功为中心经该连接请求固定 `https://www.google.com/generate_204` 得到 HTTP 204。
+
+固定版 `controller-2269-zh.1` 由源码 `394be2dd7d07b4902311a2410005b464a3bcb1f8` 构建，镜像 `xui-controller:2269-zh-394be2dd`。安装包与镜像携带许可和来源文件，同一发行页提供对应源码及校验。已从此资产空库、独立 Debian 节点亲验上述流程，并在桌面和手机各核 11 个入口。试验 DNS 使用保留地址，因此仅对本次节点的该地址设置 TCP 443 的 Freedom 规则。网页显示本版支持 Xray，sing-box 运行依赖见 #2271。 [发行、源码和证明](https://github.com/wcyws/xui/releases/tag/controller-2269-zh.1) · [独立验收](../PM16/workers/ui-first-console.md#固定发行与独立验收)
+
 ## 一键部署并从原下发任务查看节点确认 #2265
 
 在有 Docker 使用权限的 Linux amd64 宿主执行。终端提示密码时，输入自己的 GitHub 仓库 Contents 只读令牌。命令校验发布包 SHA256，安装器核对实际镜像 ID。

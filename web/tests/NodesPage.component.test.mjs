@@ -25,11 +25,21 @@ try {
   const details = { type: 'ssh_trust_confirmation_required', node_id: first.id, trusted, observed };
   let conflict = true, failCredential = true, finishTest;
   let delayed = false, failTask = false, finishSave, delayedSave = false, finishList, delayedList = false;
+  let failManagement = false;
   let task = { id: 'task/exact', kind: 'node.bootstrap', node_id: first.id, status: 'queued', phase: 'queued', progress: 0, payload: { opaque: true }, created_at: timestamp, updated_at: timestamp };
   const calls = [];
   const response = (data, status = 200) => new Response(JSON.stringify({ ok: true, request_id: 'success', data }), { status });
   globalThis.fetch = async (path, options) => {
     calls.push([path, options]);
+    if (path === '/api/v1/dashboard/nodes') {
+      assert.equal(options.method, 'GET');
+      if (failManagement) return new Response(JSON.stringify({ ok: false, request_id: 'management-read-failed',
+        error: { code: 'UNAVAILABLE', message: 'saved management read failed' } }), { status: 503 });
+      return response([
+        { node_id: second.id, alias: 'different health alias', management: { state: 'not_ready', observed_at: timestamp }, candidates: [], selections: [] },
+        { node_id: 'other', alias: second.alias, management: { state: 'ready', observed_at: timestamp }, candidates: [], selections: [] },
+      ]);
+    }
     if (path === '/api/v1/credentials') {
       if (options.method === 'GET') return delayCredentialList ? new Promise(resolve => { finishCredentialList = resolve; }) : credentialListFailure ? new Response(JSON.stringify({ok:false,request_id:'list-failure',error:{code:'UNAVAILABLE',message:'read failed'}}),{status:503}) : response(failCredential ? [] : [credential]);
       if (failCredential) return new Response(JSON.stringify({ ok: false, request_id: 'credential-failure', error: { code: 'UNAVAILABLE', message: 'save failed' } }), { status: 503 });
@@ -45,6 +55,11 @@ try {
       if (options.method === 'GET') return delayedList ? new Promise(resolve => { finishList = resolve; }) : response(nodes);
       nodes = [first, second];
       return response({ ID: first.id, Alias: first.alias, Host: first.host, SSHPort: first.ssh_port, CredentialID: first.credential_id, CreatedAt: timestamp, UpdatedAt: timestamp });
+    }
+    const detailNode = nodes.find(node => path === '/api/v1/nodes/' + encodeURIComponent(node.id));
+    if (options.method === 'GET' && detailNode) {
+      assert.equal(options.cache, 'no-store');
+      return response({ node: detailNode, observation: null, read_at: timestamp });
     }
     if (options.method === 'PATCH') {
       if (delayedSave) return new Promise(resolve => { finishSave = resolve; });
@@ -75,7 +90,26 @@ try {
   const change = async (label, value) => { await act(async () => { control(label).props.onChange({ target: { value } }); }); };
   const click = async (label) => { assert.notEqual(button(label).props.disabled, true); await act(async () => { await button(label).props.onClick(); }); };
   await act(async () => { renderer = create(page(restApiClient)); });
-  assert.equal(calls.length, 3); // list plus two independent safe credential consumers
+  assert.equal(calls.length, 5); // persisted list, management status, one detail and two safe credential consumers
+  const nodeRow = id => renderer.root.findAllByType('tr').find(row =>
+    row.findAllByType('span').some(span => span.children.join('') === id));
+  assert.match(JSON.stringify(nodeRow(second.id).findByType('time').props), /2026-10-03T01:02:03Z/);
+  assert.equal(nodeRow(second.id).findByProps({ 'data-state': 'not_ready' }).type, 'span');
+  assert.match(markup(), /尚无已保存观察/);
+  assert.doesNotMatch(markup(), /different health alias/);
+  failManagement = true;
+  await click('刷新节点列表');
+  assert.match(markup(), /管理状态读取失败|未取得/);
+  assert.ok(nodeRow(second.id));
+  assert.equal(nodeRow(second.id).findAllByType('time').length, 0);
+  failManagement = false;
+  await click('刷新节点列表');
+  const beforeForm = calls.length;
+  await click('添加节点');
+  assert.equal(renderer.root.findByProps({ id: 'node-form-title' }).children.join(''), '添加节点');
+  await click('取消');
+  await click('添加节点');
+  assert.equal(calls.length, beforeForm);
   await change('凭据名称', 'private'); await change('凭据类型', 'private_key'); await change('SSH 用户名', 'root'); await change('SSH 私钥', 'UTF-8 私钥\nline');
   await click('保存新凭据');
   assert.equal(control('SSH 私钥').props.value, 'UTF-8 私钥\nline');
@@ -152,7 +186,14 @@ try {
     await click('编辑此凭据');await change(outcome==='name'?'编辑凭据名称':'替换 SSH secret',outcome==='name'?'pending rename':'inflight secret');delayCredentialSave=true;
     const start=calls.length;await act(async()=>{button('保存凭据修改').props.onClick();});assert.equal(calls.length,start+1);
     if(hide==='cancel')await click('取消凭据编辑');
-    else if(hide==='reread')await click('重读凭据列表');
+    else if(hide==='reread') {
+      const panel = renderer.root.findByProps({ 'aria-label': '编辑已有凭据' });
+      assert.equal(button('重读凭据列表').props.disabled, true);
+      await act(async () => button('重读凭据列表').props.onClick());
+      assert.equal(renderer.root.findByProps({ 'aria-label': '编辑已有凭据' }), panel);
+      assert.equal(calls.length, start + 1);
+      await click('取消凭据编辑');
+    }
     else await change('选择管理节点',second.id);
     assert.equal(renderer.root.findAllByProps({'aria-label':'编辑已有凭据'}).length,0);
     assert.equal(button('测试 SSH 连接').props.disabled,true);assert.equal(button('开始初始化').props.disabled,true);assert.equal(button('编辑此凭据').props.disabled,true);assert.equal(button('编辑此节点').props.disabled,true);assert.equal(calls.filter(([p])=>p.endsWith('/test-ssh')||p.endsWith('/bootstrap')).length,calls.slice(0,start).filter(([p])=>p.endsWith('/test-ssh')||p.endsWith('/bootstrap')).length);
@@ -224,6 +265,7 @@ try {
     ...restApiClient,
     listNodes: () => { bCalls.push(['list']); return new Promise(resolve => { finishBList = resolve; }); },
     listCredentials: () => { bCalls.push(['credentials']); return new Promise(resolve => { bCredentialReads.push(resolve); }); },
+    getNodeDetail: async id => ({ ok: true, value: { node: { ...bNode, id }, observation: null, read_at: timestamp } }),
     updateNode: async (id, patch) => {
       bCalls.push(['save', id, patch]);
       return { ok: true, value: { ID: bNode.id, Alias: patch.alias, Host: bNode.host, SSHPort: bNode.sshPort, CredentialID: bCredential.id, CreatedAt: timestamp, UpdatedAt: timestamp } };
@@ -380,6 +422,89 @@ try {
   assert.deepEqual(confirmations, [{ id: bNode.id, input: { expected_version: deleteChallenge.trusted.version, ...deleteChallenge.observed } }]);
   console.log('NodesPage component: PASS (exact wire, errors, confirmation/retest, manual Task, target switch, pending/failed API source isolation)');
 
+  const modalCredential = { ...bCredential, name: 'modal original' };
+  const spareCredential = { ...bCredential, id: 'credential/modal-spare', name: 'modal spare' };
+  const spareNode = { ...bNode, id: 'node/modal-spare', credentialId: spareCredential.id };
+  let modalList = [modalCredential, spareCredential];
+  let finishModalPatch, finishModalDelete;
+  let modalReads = 0;
+  const modalWrites = [];
+  const modalAPI = {
+    ...isolated,
+    listNodes: async () => ({ ok: true, value: [bNode, spareNode] }),
+    listCredentials: async () => { modalReads++; return { ok: true, value: modalList }; },
+    updateCredential: (id, patch) => {
+      modalWrites.push(['PATCH', id, patch]);
+      return new Promise(resolve => { finishModalPatch = resolve; });
+    },
+    deleteCredential: id => {
+      modalWrites.push(['DELETE', id]);
+      return new Promise(resolve => { finishModalDelete = resolve; });
+    },
+  };
+  await act(async () => renderer.update(page(modalAPI)));
+  await change('选择管理节点', bNode.id);
+  await click('管理 SSH 凭据');
+  await change('SSH 凭据', modalCredential.id);
+  await click('编辑此凭据');
+  await change('替换 SSH 用户名', 'modal-update');
+  const pressEscape = () => renderer.root.findByType('dialog').props.onCancel({ preventDefault() {} });
+  const checkOuterActions = async (label, dialogTitle) => {
+    const panel = renderer.root.findByProps({ 'aria-label': label });
+    const readsBefore = modalReads;
+    assert.equal(button('取消').props.disabled, true);
+    assert.equal(button('重读凭据列表').props.disabled, true);
+    await act(async () => { button('取消').props.onClick(); pressEscape(); button('重读凭据列表').props.onClick(); });
+    assert.equal(renderer.root.findByProps({ id: 'node-form-title' }).children.join(''), dialogTitle);
+    assert.equal(renderer.root.findByProps({ 'aria-label': label }), panel);
+    assert.equal(modalReads, readsBefore);
+  };
+  await act(async () => { void button('保存凭据修改').props.onClick(); });
+  await checkOuterActions('编辑已有凭据', '管理 SSH 凭据');
+  assert.equal(button('测试 SSH 连接').props.disabled, true);
+  assert.deepEqual(modalWrites, [['PATCH', modalCredential.id, { username: 'modal-update' }]]);
+  const savedByModal = { ...modalCredential, name: 'modal saved result' };
+  modalList = [savedByModal, spareCredential];
+  await act(async () => finishModalPatch({ ok: true, value: savedByModal }));
+  assert.match(markup(), /已保存凭据：.*modal saved result/);
+  assert.equal(button('测试 SSH 连接').props.disabled, false);
+  await click('重读凭据列表');
+  await click('取消');
+
+  await change('选择管理节点', spareNode.id);
+  await click('添加节点');
+  await change('节点名称', 'modal node');
+  await change('SSH 地址', 'modal.example');
+  await change('SSH 凭据', spareCredential.id);
+  assert.equal(button('创建节点').props.disabled, false);
+  await click('删除此凭据');
+  assert.notEqual(button('取消').props.disabled, true, 'opening confirmation alone does not lock the modal');
+  await act(async () => { void button('确认删除此凭据').props.onClick(); });
+  await checkOuterActions('确认删除凭据', '添加节点');
+  assert.equal(button('创建节点').props.disabled, true);
+  await act(async () => button('创建节点').props.onClick());
+  assert.equal(modalWrites.length, 2);
+  await act(async () => finishModalDelete({ ok: false, error: {
+    phase: 'fetch', cause: 'backend_error', code: 'INTERNAL_ERROR', requestId: 'modal-delete-receipt', message: 'refused',
+  } }));
+  assert.match(markup(), /modal-delete-receipt/);
+  assert.notEqual(button('取消').props.disabled, true);
+  await change('选择管理节点', bNode.id);
+  await act(async () => { void button('确认删除此凭据').props.onClick(); });
+  await checkOuterActions('确认删除凭据', '添加节点');
+  assert.equal(button('测试 SSH 连接').props.disabled, false);
+  modalList = [savedByModal];
+  await act(async () => finishModalDelete({ ok: true, value: { id: spareCredential.id } }));
+  assert.match(markup(), /凭据已删除：credential\/modal-spare/);
+  assert.equal(control('SSH 凭据').props.value, '');
+  assert.equal(button('测试 SSH 连接').props.disabled, false);
+  await click('取消');
+  assert.deepEqual(modalWrites, [
+    ['PATCH', modalCredential.id, { username: 'modal-update' }],
+    ['DELETE', spareCredential.id], ['DELETE', spareCredential.id],
+  ]);
+  console.log('Node credentials modal: pending PATCH/DELETE keep inner component and response until settlement');
+
   await act(async () => renderer.unmount());
   const router = createMemoryRouter([{ path: '/nodes', element: React.createElement(NodesPage) }], {
     initialEntries: ['/nodes?detail=node%2Fone&quota=node%2Ftwo'],
@@ -387,51 +512,59 @@ try {
   const lists = [];
   const reads = [];
   const linkedClient = source => ({
-    ...restApiClient,
     listNodes: () => new Promise(resolve => lists.push(resolve)),
     listCredentials: async () => ({ ok: true, value: [] }),
+    getNodeHealthCards: async () => ({ ok: true, value: [] }),
+    getNodeQuota: async () => ({ ok: false, error: { code: 'NOT_FOUND', message: 'absent' } }),
+    getNodeTraffic: async () => ({ ok: false, error: { code: 'NOT_FOUND', message: 'absent' } }),
     getNodeDetail: id => new Promise(resolve => reads.push({ source, id, resolve })),
   });
   const a = linkedClient('A');
   const b = linkedClient('B');
   const other = { ...bNode, id: second.id, alias: 'other saved node' };
-  const readTargets = () => reads.map(({ source, id }) => [source, id]);
+  const readTargets = (source, id) => reads.filter(read => read.source === source && read.id === id);
   const resolveList = value => act(async () => lists.shift()(value));
   const listed = (...nodes) => resolveList({ ok: true, value: nodes });
-  const resolveDetail = (index, node, marker) => act(async () => reads[index].resolve({
-    ok: true, value: { node, observation: null, read_at: marker },
-  }));
+  const resolveDetails = (source, node, marker) => act(async () => {
+    for (const read of readTargets(source, node.id).filter(read => !read.settled)) {
+      read.settled = true;
+      read.resolve({ ok: true, value: { node, observation: null, read_at: marker } });
+    }
+  });
   const linkedPage = client => React.createElement(ApiProvider, { client }, React.createElement(RouterProvider, { router }));
   const detailsPanels = () => renderer.root.findAllByProps({ 'aria-label': '节点已保存详情' });
   const statusText = () => renderer.root.findAllByProps({ role: 'status' }).map(status => status.children.join('')).join(' ');
   await act(async () => { renderer = create(linkedPage(a)); });
   assert.match(markup(), /正在读取节点/);
-  assert.deepEqual(readTargets(), []);
+  assert.equal(reads.length, 0);
   await resolveList({ ok: false, error: { phase: 'fetch', cause: 'backend_error', message: 'list fixture failed' } });
   assert.match(markup(), /节点列表读取失败/);
-  assert.deepEqual(readTargets(), []);
+  assert.equal(reads.length, 0);
   await click('刷新节点列表');
   await listed(other);
   assert.match(statusText(), /节点 node\/one 不可选/);
+  assert.equal(renderer.root.findAllByProps({ id: 'node-quota' }).length, 1);
   assert.equal(detailsPanels().length, 0);
-  assert.deepEqual(readTargets(), []);
+  assert.equal(readTargets('A', first.id).length, 0);
+  assert.equal(readTargets('A', other.id).length, 1);
 
   await click('刷新节点列表');
   await listed(other, bNode);
-  assert.deepEqual(readTargets(), [['A', first.id]]);
+  assert.equal(readTargets('A', first.id).length, 2); // row and linked panel have independent reads
   await act(async () => renderer.update(linkedPage(b)));
   assert.match(markup(), /正在读取节点/);
   assert.equal(detailsPanels().length, 0);
-  await resolveDetail(0, bNode, 'late A detail');
+  await resolveDetails('A', bNode, 'late A detail');
   assert.doesNotMatch(markup(), /late A detail/);
-  assert.deepEqual(readTargets(), [['A', first.id]]);
+  assert.equal(readTargets('B', first.id).length, 0);
   await listed(other, bNode);
-  assert.deepEqual(readTargets(), [['A', first.id], ['B', first.id]]);
+  assert.equal(readTargets('B', first.id).length, 2);
+  assert.equal(readTargets('B', other.id).length, 1);
   await click(`详情 · ${other.id}`);
   assert.equal(router.state.location.search, '?quota=node%2Ftwo');
-  assert.deepEqual(readTargets(), [['A', first.id], ['B', first.id], ['B', other.id]]);
-  await resolveDetail(1, bNode, 'late linked detail');
-  await resolveDetail(2, other, 'manual other detail');
+  assert.equal(readTargets('B', other.id).length, 2);
+  await resolveDetails('B', bNode, 'late linked detail');
+  await resolveDetails('B', other, 'manual other detail');
   assert.doesNotMatch(markup(), /late linked detail/);
   assert.match(markup(), /manual other detail/);
 
@@ -441,27 +574,91 @@ try {
   await act(async () => router.navigate('/nodes'));
   assert.equal(detailsPanels().length, 0);
   await act(async () => router.navigate('/nodes?detail=node%2Fone'));
-  assert.deepEqual(readTargets().at(-1), ['B', first.id]);
+  assert.equal(readTargets('B', first.id).length, 3);
   await click('关闭详情');
   assert.equal(router.state.location.search, '');
-  await resolveDetail(3, bNode, 'late closed detail');
+  await resolveDetails('B', bNode, 'late closed detail');
   assert.equal(detailsPanels().length, 0);
   await click('刷新节点列表');
   await listed(other, bNode);
-  assert.equal(readTargets().length, 4);
+  assert.equal(readTargets('B', first.id).length, 4); // row reread only
   assert.equal(detailsPanels().length, 0);
 
   await act(async () => router.navigate('/nodes?detail=node%2Fone'));
-  assert.deepEqual(readTargets().at(-1), ['B', first.id]);
+  assert.equal(readTargets('B', first.id).length, 5);
   await click('刷新节点列表');
   assert.equal(detailsPanels().length, 0);
-  await resolveDetail(4, bNode, 'late removed detail');
+  await resolveDetails('B', bNode, 'late removed detail');
   await listed(other);
   assert.match(statusText(), /节点 node\/one 不可选/);
   assert.equal(detailsPanels().length, 0);
-  assert.equal(readTargets().length, 5);
+  assert.equal(readTargets('B', first.id).length, 5);
   router.dispose();
   console.log('NodesPage component: current saved list gates linked detail, changing source/target and closing isolate reads PASS');
+
+  await act(async () => renderer.unmount());
+  const trafficNodes = [first, second, ...['missing', 'failed', 'error', 'wrong'].map(suffix => ({ ...first, id: `node/${suffix}` }))];
+  const trafficReadAt = '2026-11-24T03:43:00Z';
+  const countTime = '2026-11-24T03:39:10.123456789Z';
+  const section = value => ({ value, error: null, duration_ns: '1000' });
+  function trafficObservation(node, counts, receivedAt = '2026-11-24T03:42:47.251Z') {
+    return { node_id: node.id, schema_version: 'snapshot.xui/v1', received_at: receivedAt, request_id: 'fixture-observation',
+      system: section({}), xray: section({}), running_config: section(null), certificates: section([]), runtime_confirmation: null,
+      traffic: section({ node_id: node.id, source: 'persisted_node_counters', node: counts, clients: [], inbounds: [], outbounds: [] }) };
+  }
+  const counts = { inbound_total: '9007199254740993123', outbound_total: '37', cycle_usage: '18', updated_at: countTime };
+  const oldReceivedAt = '2026-11-24T03:40:00.001Z';
+  const fixtureDetails = {
+    [first.id]: trafficObservation(first, counts, oldReceivedAt),
+    [second.id]: trafficObservation(second, { ...counts, inbound_total: '0', outbound_total: '0', cycle_usage: '0' }),
+    'node/missing': trafficObservation(trafficNodes[2], null),
+    'node/failed': { ...trafficObservation(trafficNodes[3], counts),
+      traffic: { ...trafficObservation(trafficNodes[3], counts).traffic, error: 'traffic.read_failed' } },
+    'node/wrong': trafficObservation(trafficNodes[5], counts),
+  };
+  fixtureDetails['node/wrong'].traffic.value.node_id = second.id;
+  let holdFirst = false, finishPreviousTraffic;
+  const trafficCalls = [];
+  globalThis.fetch = async (path, options) => {
+    trafficCalls.push([path, options]);
+    if (path === '/api/v1/nodes') return response(trafficNodes);
+    if (path === '/api/v1/dashboard/nodes' || path === '/api/v1/credentials') return response([]);
+    const target = trafficNodes.find(node => path === '/api/v1/nodes/' + encodeURIComponent(node.id));
+    assert.ok(target, path);
+    assert.deepEqual(options, { method: 'GET', cache: 'no-store' });
+    if (target.id === 'node/error') return new Response(JSON.stringify({ ok: false, request_id: 'detail-503',
+      error: { code: 'UNAVAILABLE', message: 'saved record unavailable' } }), { status: 503 });
+    if (target.id === first.id && holdFirst) return new Promise(resolve => { finishPreviousTraffic = resolve; });
+    return response({ node: target, observation: fixtureDetails[target.id], read_at: trafficReadAt });
+  };
+  await act(async () => { renderer = create(page(restApiClient)); });
+  const textContent = entry => typeof entry === 'string' ? entry : entry.children.map(textContent).join(' ');
+  const renderedTraffic = id => textContent(nodeRow(id).findByProps({ 'aria-label': '代理业务用量' })).replace(/\s+/g, ' ');
+  assert.match(renderedTraffic(first.id), /9007199254740993123 B.*37 B.*18 B/);
+  assert.match(renderedTraffic(first.id), /计数更新（UTC）.*123456789Z.*历史观察（超过 90 秒）.*中心接收（UTC）.*03:40:00\.001Z/);
+  assert.deepEqual(nodeRow(second.id).findByProps({ 'aria-label': '代理业务用量' }).findAllByType('dd').slice(0, 3)
+    .map(entry => entry.children.join('')), ['0 B', '0 B', '0 B']);
+  assert.doesNotMatch(renderedTraffic(second.id), /历史观察|9007199254740993123/);
+  assert.match(renderedTraffic('node/missing'), /已保存观察缺少节点计数/);
+  assert.match(renderedTraffic('node/failed'), /流量段采集失败.*traffic.read_failed/);
+  assert.doesNotMatch(renderedTraffic('node/failed'), /9007199254740993123/);
+  assert.match(renderedTraffic('node/error'), /用量读取失败.*UNAVAILABLE.*detail-503/);
+  assert.match(renderedTraffic('node/wrong'), /节点计数来源不匹配/);
+  assert.doesNotMatch(renderedTraffic('node/wrong'), /9007199254740993123/);
+  assert.equal(trafficCalls.filter(([path]) => path.startsWith('/api/v1/nodes/')).length, trafficNodes.length);
+
+  holdFirst = true;
+  await click('刷新节点列表');
+  assert.match(renderedTraffic(first.id), /正在读取用量/);
+  holdFirst = false;
+  fixtureDetails[first.id] = trafficObservation(first, { ...counts, cycle_usage: '42' });
+  await click('刷新节点列表');
+  await act(async () => finishPreviousTraffic(response({ node: first, read_at: trafficReadAt,
+    observation: trafficObservation(first, { ...counts, cycle_usage: '99' }) })));
+  assert.match(renderedTraffic(first.id), /42 B/);
+  assert.doesNotMatch(renderedTraffic(first.id), /99 B/);
+  assert.equal(trafficCalls.every(([, options]) => options.method === 'GET'), true);
+  console.log('Node list traffic: exact current/old/zero values and separate errors, mismatched and late responses PASS');
 } finally {
   if (renderer) await act(async () => renderer.unmount());
   globalThis.fetch = originalFetch;

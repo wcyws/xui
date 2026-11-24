@@ -8,7 +8,7 @@ import { createServer } from 'vite';
 
 const vite = await createServer({
   root: fileURLToPath(new URL('..', import.meta.url)),
-  server: { middlewareMode: true },
+  server: { middlewareMode: true, hmr: false },
   optimizeDeps: { noDiscovery: true, include: [] }, appType: 'custom',
 });
 const originalFetch = globalThis.fetch;
@@ -158,15 +158,48 @@ try {
   await mount();
   assert.deepEqual(calls, [['/api/v1/nodes', { method: 'GET' }]]);
   await act(async () => { renderer.root.findAllByType('select').find((entry) => entry.props['aria-label'] === '已保存节点').props.onChange({ target: { value: nodeId } }); });
-  assert.deepEqual(calls[1], [path, { method: 'GET' }]);
-  assert.match(markup(), /Draft workspace|Failed to load Xray config|old-applied-id|stable-stat/);
+  assert.deepEqual(calls[1], [path, { method: 'GET', signal: undefined }]);
+  assert.match(markup(), /old-applied-id/);
+  assert.match(markup(), /stable-stat/);
   assert.match(area('raw_patch').props.value, /9007199254740993123/);
   assert.match(area('raw_patch').props.value, /2\.370/);
   assert.match(area('inbounds').props.value, /"Kind"|"Custom"|"original-profile"/);
   assert.doesNotMatch(markup(), /online|region|xrayVersion/);
+  const coreVersion = () => renderer.root.findByProps({ 'aria-label': 'Xray 目标版本' });
+  assert.equal(coreVersion().props.value, 'explicit');
+  assert.deepEqual(renderer.root.findAllByType('a').filter(link => link.children.includes('前往部署应用'))
+    .map(link => link.props.href), Array(2).fill(`/deployments?node_id=${encodeURIComponent(nodeId)}`));
 
-
-  if (process.env.XUI_WARP_ONLY === '1') {
+  if (process.env.XUI_CORE_SETTINGS_ONLY === '1') {
+    const before = { ...stored.document.core };
+    const originalCore = area('core').props.value;
+    await edit('core', '{');
+    assert.match(markup(), /请先在“高级 JSON 编辑”中修正内核配置/);
+    assert.equal(button('保存草稿').props.disabled, true);
+    await edit('core', originalCore);
+    const count = calls.length;
+    await act(async () => coreVersion().props.onChange({ target: { value: '26.9.9' } }));
+    const expectedCore = { ...before, target_version: '26.9.9' };
+    assert.deepEqual(parse(area('core').props.value), expectedCore);
+    assert.equal(calls.length, count);
+    failSave = true;
+    await click('保存草稿');
+    assert.match(markup(), /INTERNAL_ERROR|req-failure/);
+    assert.deepEqual(stored.document.core, before);
+    assert.equal(coreVersion().props.value, '26.9.9');
+    failSave = false;
+    await click('保存草稿');
+    assert.deepEqual(parse(calls.at(-1)[1].body), { core: expectedCore });
+    assert.deepEqual(stored.document.core, expectedCore);
+    await click('重新读取已保存草稿');
+    assert.equal(coreVersion().props.value, '26.9.9');
+    await act(async () => renderer.unmount());
+    stored.document.core = { core_type: '', target_version: '', api_address: '' };
+    await mount(`/nodes/${encodeURIComponent(nodeId)}/xray`);
+    assert.equal(coreVersion().props.value, '');
+    assert.deepEqual(parse(area('core').props.value), stored.document.core);
+    console.log('Xray core form: PASS (shared text, local-only, failed save, complete core PATCH, empty and saved readback)');
+  } else if (process.env.XUI_WARP_ONLY === '1') {
     stored.document.inbounds.push({ id: 'warp-reality', tag: 'warp-reality', protocol: 'vless', port: 8443,
       protocol_config: { decryption: 'none' }, transport: { Kind: 'raw', Raw: {} },
       security: { Kind: 'reality', Reality: { Target: 'keep.test:443', PrivateKey: 'kept-private', ServerNames: ['keep.test'], ShortIDs: ['aabb'] } } });
@@ -2084,8 +2117,13 @@ try {
   assert.match(markup(), /JSON 编辑错误/);
   assert.doesNotMatch(markup(), /Final JSON preview|Model validation passed/);
   assert.equal(button('保存草稿').props.disabled, true);
+  assert.match(markup(), /请先在“高级 JSON 编辑”中修正内核配置/);
   const callCount = calls.length;
-  await edit('core', core.replace('explicit', 'edited-version'));
+  await edit('core', core);
+  await act(async () => coreVersion().props.onChange({ target: { value: 'edited-version' } }));
+  assert.deepEqual(parse(area('core').props.value), {
+    core_type: 'xray', target_version: 'edited-version', api_address: '127.0.0.1:19085',
+  });
   assert.equal(calls.length, callCount);
   // Validating dirty text must read saved Draft with {}, never save it first.
   await click('校验已保存草稿');
@@ -2108,8 +2146,9 @@ try {
   assert.doesNotMatch(markup(), /本地修改尚未保存/);
   assert.equal(stored.last_applied_revision, 'old-applied-id');
   await click('重新读取已保存草稿');
-  assert.deepEqual(calls.at(-1), [path, { method: 'GET' }]);
+  assert.deepEqual(calls.at(-1), [path, { method: 'GET', signal: undefined }]);
   assert.match(area('core').props.value, /edited-version/);
+  assert.equal(coreVersion().props.value, 'edited-version');
   assert.match(area('raw_patch').props.value, /9007199254740993123/);
 
   const inbound = parse(area('inbounds').props.value);

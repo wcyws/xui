@@ -1,0 +1,7 @@
+# Controller source and license notices
+
+- The Controller includes adaptations from [MHSanaei/3x-ui](https://github.com/MHSanaei/3x-ui/tree/2730e4d071ae7d05225d44930463fccfa89b630e), including the web sidebar, mobile drawer, node list, and form layout. See the GPL-3.0 license in `LICENSE.3x-ui` and the attribution in the corresponding XUI source.
+- The Controller embeds [bin456789/reinstall](https://github.com/bin456789/reinstall/tree/5c697ad66f686ced595a556bfc0691732e7db4fa) files under GPL-3.0. The exact files, local changes, and license are in `internal/controller/dd/assets/` in the corresponding XUI source.
+- The Controller includes the unmodified [Xray-core v26.7.28 Linux amd64 binary](https://github.com/XTLS/Xray-core/releases/tag/v26.7.28) for proxy checks. Its [corresponding source](https://github.com/XTLS/Xray-core/tree/5ca6f4b7d4dc20a881d4330e498892697627ec0c) is available under MPL-2.0. See `LICENSE.Xray-core`. Source files adapted from Xray-core retain their notices in the XUI source.
+
+The fixed release provides the corresponding XUI source archive alongside the installation package. The archive contains the Go and Web source, dependency manifests, build scripts, and installation scripts for that version. The release notes identify its commit and SHA256.
