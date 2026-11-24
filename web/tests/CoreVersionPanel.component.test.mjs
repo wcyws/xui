@@ -36,8 +36,13 @@ try {
  await act(async()=>{props={...props,nodeId:'worker-fir-other',client:{...client}};renderer.update(tree())});
  await act(async()=>{props={...props,nodeId:'worker-fir-node',client};renderer.update(tree());resolveVersions(versions)});
  await act(async()=>post({ok:true,value:{id:'ABA-task',status:'queued',phase:'probe',payload:{}}}));assert.doesNotMatch(markup(),/ABA-task/);
+ await act(async()=>resolveVersions(versions));
+ await click('核对内核安装');await click('确认安装');
+ await act(async()=>resolvePost({ok:true,value:{id:'exact/task',status:'queued',phase:'probe',payload:{}}}));
+ const taskLink=renderer.root.findAllByType('a').find(n=>n.children.includes('打开原安装任务'));
+ assert.equal(taskLink?.props.href,'/tasks?task_id=exact%2Ftask');
  // Pending ends only at the original POST settle, even after unmount.
- await act(async()=>resolveVersions(versions));await select('26.9.9');await click('核对内核安装');await click('确认安装');const finalPost=resolvePost;assert.equal(busy.at(-1),true);
+ await select('26.9.9');await click('核对内核安装');await click('确认安装');const finalPost=resolvePost;assert.equal(busy.at(-1),true);
  await act(async()=>renderer.unmount());renderer=null;assert.equal(busy.at(-1),true);await act(async()=>finalPost({ok:true,value:{id:'closed-task'}}));assert.equal(busy.at(-1),false);
  console.log('CoreVersionPanel cancellation, lossless local Submit, selection/API/Node ABA and settled POST: PASS');
 }finally{if(renderer)await act(async()=>renderer.unmount());delete globalThis.IS_REACT_ACT_ENVIRONMENT;await vite.close()}

@@ -87,7 +87,7 @@ export function CoreVersionPanel({ client, nodeId, coreText, savedTarget, disabl
    <ul>{official.versions.map(v => <li key={v.tag}>{v.tag} · {v.prerelease ? '预发布版' : '正式版'} · {v.supported ? '支持的目标' : '不支持的目标'} · {v.published_at}</li>)}</ul>
   </div> : null}
   {task ? <div><p>安装任务 {task.id}: {stateLabel(task.status)} · {stateLabel(task.phase)}</p>
-   <Link to={`/tasks/${encodeURIComponent(task.id)}`}>打开原安装任务</Link>
+   <Link to={`/tasks?task_id=${encodeURIComponent(task.id)}`}>打开原安装任务</Link>
    <button type="button" onClick={readTask}>读取安装任务</button>
    <pre>{stringify(task.payload, null, 2)}</pre>
   </div> : null}
