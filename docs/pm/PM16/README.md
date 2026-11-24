@@ -1,5 +1,11 @@
 # PM16 — Web Application & Operations UI
 
+## 在简体中文中心完成节点试用 #2269
+
+部署 [固定 Docker 包](../PM00/CONTROLLER_DEPLOYMENT.md#一键部署并在中文中心完成节点试用-2269) 后，在同一中文界面添加独立节点与凭据、验证 SSH、按需初始化、设置额度、编辑 Xray 草稿并显式下发。原任务与同一节点的运行确认可按修订核对，运行总览能从中心发起固定 HTTPS 代理检查。节点列表按台显示实际累计入、出、本周期及计数时刻。桌面和手机共用 11 个入口；「导出」引到客户端订阅和节点草稿的原工作区。
+
+PM 从该发行资产的新库和独立节点经正常操作取得固定 204，分别在 1365px 与 390px 核 11 个入口和关键页面。当前 Xray 真实运行已经验证，sing-box 能力归 #2271。 [行为与独立实测](workers/ui-first-console.md) · [产品 PR](https://github.com/wcyws/xui/pull/2269) · [原用户操作入口](https://github.com/wcyws/xui/issues/1403#issuecomment-7078528122)
+
 ## 从下发任务查看同一节点采集时的运行确认
 
 在原下发任务详情点击「查看节点运行确认」，进入同一持久节点的详情。用「采集时运行确认」读出节点是否确认、UTC 采集时刻、运行修订和已有原因，可展开原字段。原任务数据和日志可继续作为手动对照。C29-F17 沿用原任务，C29-F02 沿用原节点列表和已保存观察。PM 从新库、固定 Docker 发布包和独立节点跑通原下发、同节点确认及手动重读，操作期间额外下发为零。 [行为合同与独立验收](workers/push-node-confirmation.md) · [固定版安装](../PM00/CONTROLLER_DEPLOYMENT.md#一键部署并从原下发任务查看节点确认-2265) · [PM16 #5 指派](https://github.com/wcyws/xui/issues/5#issuecomment-7119289830) · [用户部署体验 #1403](https://github.com/wcyws/xui/issues/1403#issuecomment-7078528122)
