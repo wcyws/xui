@@ -1011,7 +1011,12 @@ export interface SavedXrayOnline {
  node_id: string; source: 'xray.stats.GetAllOnlineUsers'; revision_id: string;
  core_type: 'xray'; core_version: string; observed_at: string; client_ids: string[];
 }
+export interface SavedSingBoxInstanceTraffic {
+ node_id: string; source: 'sing-box.clash.connections'; core_version: string; observed_at: string;
+ upload_bytes: string; download_bytes: string;
+}
 export interface SavedObservation {
+ sing_box_instance_traffic?: SavedSection<SavedSingBoxInstanceTraffic | null> | null;
  xray_online?: SavedSection<SavedXrayOnline | null> | null;
  node_id: string; received_at: string; schema_version: string; request_id: string;
  system: SavedSection<SavedSystem>; xray: SavedSection<SavedXray>;

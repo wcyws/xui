@@ -9,9 +9,9 @@ import type { NodeHealthCard } from '../../api/types';
 import { useAsync } from '../../hooks/useAsync';
 import { EmptyState, ErrorBlock, Spinner } from '../../components';
 import { stateLabel } from '../../components/taskLabels';
+import { isHistoricalObservation, SingBoxInstanceTraffic } from './SingBoxInstanceTraffic';
 
 type Management = NodeHealthCard['management'];
-const trafficAgeHintMs = 90_000;
 
 function ManagementStatus({ management, loading, failed }: {
   management?: Management;
@@ -55,11 +55,12 @@ function NodeTrafficCell({ id, readable, refreshKey }: { id: string; readable: b
   if (node.id !== id || (observation && observation.node_id !== id)) return <span>节点观察来源不匹配</span>;
   if (!observation) return <span className="muted">尚无已保存观察</span>;
 
-  const { traffic, received_at, schema_version } = observation;
-  const delayed = Date.parse(read_at) - Date.parse(received_at) > trafficAgeHintMs;
+  const { traffic, received_at, schema_version, sing_box_instance_traffic } = observation;
+  const delayed = isHistoricalObservation(received_at, read_at);
   const counts = traffic.value.node;
   return <>
-    {traffic.error !== null ? <span>流量段采集失败 · {traffic.error}</span>
+    <SingBoxInstanceTraffic section={sing_box_instance_traffic} />
+    {traffic.error !== null ? <span>{sing_box_instance_traffic !== undefined ? '持久' : ''}流量段采集失败 · {traffic.error}</span>
       : traffic.value.node_id !== id || traffic.value.source !== 'persisted_node_counters' ? <span>节点计数来源不匹配</span>
         : !counts ? <span className="muted">已保存观察缺少节点计数</span>
           : <dl className="node-traffic">

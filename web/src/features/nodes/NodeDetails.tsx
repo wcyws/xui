@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useApiClient, type NodeSummary, type SavedNodeDetail, type SavedObservation, type SavedSection, type SavedTraffic } from '../../api';
 import type { ApiError } from '../../api/errors';
 import { ErrorBlock } from '../../components';
+import { isHistoricalObservation, SingBoxInstanceTraffic } from './SingBoxInstanceTraffic';
 
 function scalar(value: unknown): string {
   if (value === null || value === undefined) return '未取得';
@@ -88,6 +89,10 @@ export function NodeDetails({ node, selectable, onClose }: { node: NodeSummary; 
     {detail ? <>
       <p>本次中心读取完成时间：{detail.read_at}</p>
       {observation ? <p>中心最近收到时间：{observation.received_at}</p> : null}
+      {observation && observation.sing_box_instance_traffic !== undefined ? <>
+        {isHistoricalObservation(observation.received_at, detail.read_at) ? <p>历史观察（超过 90 秒）</p> : null}
+        <SingBoxInstanceTraffic section={observation.sing_box_instance_traffic} />
+      </> : null}
       <RuntimeConfirmation observation={detail.observation} />
       <h4>中心节点记录</h4><Fields value={detail.node} />
     </> : null}

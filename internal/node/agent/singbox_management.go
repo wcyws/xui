@@ -35,6 +35,9 @@ func serveSingBoxManagement(ctx context.Context, cfg AgentConfig, db *sql.DB, st
 		SingBox: func(ctx context.Context) (singbox.Runtime, error) {
 			return singbox.Observe(ctx, cfg.Core.APIAddress)
 		},
+		SingBoxInstanceTraffic: func(ctx context.Context, runtime singbox.Runtime) (*singbox.InstanceTraffic, error) {
+			return singbox.CollectInstanceTraffic(ctx, nodeID, runtime)
+		},
 		Xray: func(context.Context) metrics.XrayMetrics {
 			return metrics.XrayMetrics{Unavailable: map[string]string{"runtime": "xray is not the configured Core"}}
 		},

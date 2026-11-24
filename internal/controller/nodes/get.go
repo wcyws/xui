@@ -181,6 +181,15 @@ type ObservedXrayOnline struct {
 	ClientIDs   []string  `json:"client_ids"`
 }
 
+type ObservedSingBoxInstanceTraffic struct {
+	NodeID        string    `json:"node_id"`
+	Source        string    `json:"source"`
+	CoreVersion   string    `json:"core_version"`
+	ObservedAt    time.Time `json:"observed_at"`
+	UploadBytes   string    `json:"upload_bytes"`
+	DownloadBytes string    `json:"download_bytes"`
+}
+
 // SavedObservationView is an explicit allowlist, independent of internal raw
 // material, current readiness and currently applied configuration.
 type SavedObservationView struct {
@@ -197,6 +206,9 @@ type SavedObservationView struct {
 	Certificates        ObservationSection[[]ObservedCertificate]      `json:"certificates"`
 	NodeACycle          *ObservationSection[*ObservedNodeACycle]       `json:"node_a_cycle"`
 	RuntimeConfirmation *ObservationSection[*ObservedConfirmation]     `json:"runtime_confirmation"`
+
+	// Explicit null marks an older sing-box observation. Other Cores omit the field.
+	SingBoxInstanceTraffic **ObservationSection[*ObservedSingBoxInstanceTraffic] `json:"sing_box_instance_traffic,omitempty"`
 }
 type DetailNode struct {
 	ID           string    `json:"id"`

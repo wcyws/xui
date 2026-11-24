@@ -69,6 +69,10 @@ function isNonEmptyString(value: unknown): value is string {
   return typeof value === 'string' && value.trim().length > 0;
 }
 
+function isNonNegativeInt64String(value: unknown): value is string {
+  return typeof value === 'string' && /^(0|[1-9]\d*)$/.test(value) && BigInt(value) <= 9223372036854775807n;
+}
+
 function isBareCoreVersion(value: unknown): value is string {
   return typeof value === 'string' && /^[0-9]+\.[0-9]+\.[0-9]+$/.test(value);
 }
@@ -192,6 +196,15 @@ function isSavedXrayOnlineSection(c: unknown, id: string): boolean {
   return ['source_unavailable','not_enabled','unsupported','generation_changed','read_failed','identity_unknown','invalid'].some(reason => c.error === `xray_online.${reason}`) && c.value === null;
 }
 
+function isSavedSingBoxInstanceTrafficSection(section: unknown, id: string): boolean {
+  if (!isObject(section) || !isNonNegativeInt64String(section.duration_ns)) return false;
+  const value = section.value;
+  if (section.error !== null) return section.error === 'section_failed' && value === null;
+  return isObject(value) && value.node_id === id && value.source === 'sing-box.clash.connections' &&
+    isBareCoreVersion(value.core_version) && isTimestamp(value.observed_at) && value.observed_at.endsWith('Z') &&
+    isNonNegativeInt64String(value.upload_bytes) && isNonNegativeInt64String(value.download_bytes);
+}
+
 // The Go response is an explicit allowlist. Require the observation envelope,
 // section availability and exact strings without converting counters to Number.
 function isSavedObservation(value: unknown, id: string): value is SavedObservation {
@@ -209,6 +222,7 @@ function isSavedObservation(value: unknown, id: string): value is SavedObservati
    }
   }
   if (value.xray_online !== undefined && value.xray_online !== null && !isSavedXrayOnlineSection(value.xray_online, id)) return false;
+  if (value.sing_box_instance_traffic !== undefined && value.sing_box_instance_traffic !== null && !isSavedSingBoxInstanceTrafficSection(value.sing_box_instance_traffic, id)) return false;
   const traffic = (value.traffic as JsonObject).value;
   if (!isObject(traffic)) return false;
   const exact = (v: unknown) => typeof v === 'string' && /^-?\d+$/.test(v);
@@ -1754,7 +1768,7 @@ function isNodeScopeHistory(value: unknown, id: string, query: NodeScopeHistoryQ
 
 function isClientTrafficHistory(value: unknown, query: ClientTrafficHistoryQuery): value is ClientTrafficHistory {
  const utc = (v: unknown): v is string => isTimestamp(v) && v.endsWith('Z');
- const integer = (v: unknown): v is string => typeof v === 'string' && /^(0|[1-9]\d*)$/.test(v) && BigInt(v) <= 9223372036854775807n;
+ const integer = isNonNegativeInt64String;
  const text = (v: unknown) => typeof v === 'string' && v.length > 0;
  if (!isObject(value) || !utc(value.from) || !utc(value.to) || !utc(value.read_at) || !utc(value.history_migration_at) || !isTimestamp(query.from) || !isTimestamp(query.to) || resourceTime(value.from) !== resourceTime(query.from) || resourceTime(value.to) !== resourceTime(query.to) || resourceTime(value.from) >= resourceTime(value.to) || !Array.isArray(value.items) || value.items.length > query.limit || !(value.next_cursor === null || isNonEmptyString(value.next_cursor))) return false;
  return value.items.every(i => isObject(i) && integer(i.event_id) && BigInt(i.event_id) > 0n && text(i.client_id) && text(i.node_id) && text(i.source) && integer(i.uplink_delta) && integer(i.downlink_delta) && (BigInt(i.uplink_delta) > 0n || BigInt(i.downlink_delta) > 0n) && utc(i.source_updated_at) && utc(i.received_at) && resourceTime(i.received_at) >= resourceTime(value.from as string) && resourceTime(i.received_at) < resourceTime(value.to as string));

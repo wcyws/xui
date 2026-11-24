@@ -27,6 +27,8 @@ type NodeSnapshotCollectors struct {
 	NodeACycle          func(context.Context) (trafficpolicy.NodeACycleObservation, error)
 	RuntimeConfirmation func(context.Context) (RuntimeConfirmation, error)
 	SingBox             func(context.Context) (singbox.Runtime, error)
+
+	SingBoxInstanceTraffic func(context.Context, singbox.Runtime) (*singbox.InstanceTraffic, error)
 }
 
 // SnapshotSection retains one collector's value, elapsed call duration, and
@@ -51,6 +53,8 @@ type NodeSnapshot struct {
 	NodeACycle          *SnapshotSection[trafficpolicy.NodeACycleObservation]
 	RuntimeConfirmation *SnapshotSection[RuntimeConfirmation]
 	SingBox             *SnapshotSection[singbox.Runtime]
+
+	SingBoxInstanceTraffic *SnapshotSection[*singbox.InstanceTraffic]
 }
 
 // BuildNodeSnapshot invokes each supplied collector once, in F01 through F05
@@ -87,6 +91,14 @@ func BuildNodeSnapshot(ctx context.Context, collectors NodeSnapshotCollectors) N
 		startedAt := time.Now()
 		value, err := collectors.SingBox(ctx)
 		snapshot.SingBox = &SnapshotSection[singbox.Runtime]{Value: value, Err: err, Duration: time.Since(startedAt)}
+		if collectors.SingBoxInstanceTraffic != nil {
+			startedAt := time.Now()
+			var traffic *singbox.InstanceTraffic
+			if err == nil {
+				traffic, err = collectors.SingBoxInstanceTraffic(ctx, value)
+			}
+			snapshot.SingBoxInstanceTraffic = &SnapshotSection[*singbox.InstanceTraffic]{Value: traffic, Err: err, Duration: time.Since(startedAt)}
+		}
 	}
 	if collectors.NodeACycle != nil {
 		startedAt = time.Now()

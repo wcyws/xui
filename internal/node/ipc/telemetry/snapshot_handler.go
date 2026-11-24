@@ -59,6 +59,8 @@ type snapshotResponse struct {
 	RunningConfig       snapshotSection[*stateslots.RunningConfigState]              `json:"running_config"`
 	Traffic             snapshotSection[trafficcontract.TrafficContributionSnapshot] `json:"traffic"`
 	Certificates        snapshotSection[[]cert.CertificateSnapshot]                  `json:"certificates"`
+
+	SingBoxInstanceTraffic *snapshotSection[*singbox.InstanceTraffic] `json:"sing_box_instance_traffic,omitempty"`
 }
 
 // NewSnapshotHandler adapts the caller-owned Node snapshot service to the
@@ -127,6 +129,16 @@ func NewSnapshotHandler(provider NodeSnapshotProvider) command.Handler {
 			}
 			singBox = &section
 		}
+		var instanceTraffic *snapshotSection[*singbox.InstanceTraffic]
+		if snapshot.SingBoxInstanceTraffic != nil {
+			section := wireSnapshotSection(*snapshot.SingBoxInstanceTraffic)
+			if section.Error != nil {
+				code := "sing_box_instance_traffic.read_failed"
+				section.Error = &code
+				section.Value = nil
+			}
+			instanceTraffic = &section
+		}
 		response, err := json.Marshal(snapshotResponse{
 			SingBox:             singBox,
 			CertificateAutonomy: autonomy,
@@ -140,6 +152,8 @@ func NewSnapshotHandler(provider NodeSnapshotProvider) command.Handler {
 			RunningConfig:       wireSnapshotSection(snapshot.RunningConfig),
 			Traffic:             wireSnapshotSection(snapshot.Traffic),
 			Certificates:        wireSnapshotSection(snapshot.Certificates),
+
+			SingBoxInstanceTraffic: instanceTraffic,
 		})
 		if err != nil {
 			return nil, err

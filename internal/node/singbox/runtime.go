@@ -65,14 +65,9 @@ func Probe(ctx context.Context, address string) error {
 }
 
 func apiHealth(ctx context.Context, address string) error {
-	ctx, cancel := context.WithTimeout(ctx, 3*time.Second)
+	ctx, cancel := context.WithTimeout(ctx, managementReadTimeout)
 	defer cancel()
-	request, err := http.NewRequestWithContext(ctx, http.MethodGet, "http://"+address+"/version", nil)
-	if err != nil {
-		return err
-	}
-	client := http.Client{Transport: &http.Transport{DisableKeepAlives: true}, CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }}
-	response, err := client.Do(request)
+	response, err := getManagement(ctx, address, "/version")
 	if err != nil {
 		return err
 	}
@@ -82,6 +77,17 @@ func apiHealth(ctx context.Context, address string) error {
 		return errors.New("unexpected sing-box management version")
 	}
 	return nil
+}
+
+const managementReadTimeout = 3 * time.Second
+
+func getManagement(ctx context.Context, address, path string) (*http.Response, error) {
+	request, err := http.NewRequestWithContext(ctx, http.MethodGet, "http://"+address+path, nil)
+	if err != nil {
+		return nil, err
+	}
+	client := http.Client{Transport: &http.Transport{DisableKeepAlives: true}, CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }}
+	return client.Do(request)
 }
 
 // Observe verifies the configured unit, native version, and process identity.
@@ -120,19 +126,27 @@ func Observe(ctx context.Context, address string) (Runtime, error) {
 	if err != nil {
 		return Runtime{}, err
 	}
-	stat, err := os.ReadFile(process + "stat")
+	bootID, err := processBootID(pid)
 	if err != nil {
 		return Runtime{}, err
-	}
-	_, startFields, ok := strings.Cut(string(stat), ") ")
-	parts := strings.Fields(startFields)
-	if !ok || len(parts) <= 19 {
-		return Runtime{}, errors.New("sing-box process start time is unavailable")
 	}
 	if current, err := activePID(ctx); err != nil || current != pid {
 		return Runtime{}, errors.New("sing-box process changed during observation")
 	}
-	return Runtime{PID: pid, Version: Version, BootID: fmt.Sprintf("%d:%s", pid, parts[19]), BinarySHA256: binaryHash, ConfigSHA256: configHash, APIAddress: address}, nil
+	return Runtime{PID: pid, Version: Version, BootID: bootID, BinarySHA256: binaryHash, ConfigSHA256: configHash, APIAddress: address}, nil
+}
+
+func processBootID(pid int) (string, error) {
+	stat, err := os.ReadFile(fmt.Sprintf("/proc/%d/stat", pid))
+	if err != nil {
+		return "", err
+	}
+	_, startFields, ok := strings.Cut(string(stat), ") ")
+	parts := strings.Fields(startFields)
+	if !ok || len(parts) <= 19 {
+		return "", errors.New("sing-box process start time is unavailable")
+	}
+	return fmt.Sprintf("%d:%s", pid, parts[19]), nil
 }
 
 func activePID(ctx context.Context) (int, error) {
