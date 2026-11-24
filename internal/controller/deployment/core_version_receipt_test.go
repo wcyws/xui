@@ -2,19 +2,22 @@ package deployment
 
 import (
 	"encoding/json"
-	"github.com/wcyws/xui/internal/contracts/bundle"
 	"testing"
+
+	"github.com/wcyws/xui/internal/contracts/bundle"
 )
 
 func TestReceiptRequiresSameActualTrustedPairAtCheckAndApply(t *testing.T) {
-	for _, v := range []string{"26.7.28", "26.9.9"} {
+	for v, digest := range map[string]string{
+		"26.7.28": "64d46afb80adea1bf97a0d467e83f4a9ac1ebd0995891e84bca3f1a1d1affb1d",
+		"26.9.9":  "c4ae6798c38e0e5343b192406746333cd0ba7ff3eb984f8c4b9939dcb68c3f8a",
+		"26.11.9": "e87bce586acdb9136aa5b1f1d9c8db9f1ea1d145b6d86368c7f6f662f9f6a66d",
+	} {
 		plan := DeploymentPlan{Manifest: bundle.Manifest{NodeID: "node-a", RevisionID: "revision-a", CoreType: "xray", CoreVersion: v}, APIAddress: "127.0.0.1:19085"}
 		receipt := feedbackMatchedReceipt(plan)
-		if v == "26.9.9" {
-			for i := range receipt.Data.Apply.Stages {
-				if receipt.Data.Apply.Stages[i].Name == bundle.StageCheckConfig || receipt.Data.Apply.Stages[i].Name == bundle.StageApplyConfig {
-					receipt.Data.Apply.Stages[i].Detail["binary_sha256"] = "c4ae6798c38e0e5343b192406746333cd0ba7ff3eb984f8c4b9939dcb68c3f8a"
-				}
+		for i := range receipt.Data.Apply.Stages {
+			if receipt.Data.Apply.Stages[i].Name == bundle.StageCheckConfig || receipt.Data.Apply.Stages[i].Name == bundle.StageApplyConfig {
+				receipt.Data.Apply.Stages[i].Detail["binary_sha256"] = digest
 			}
 		}
 		if !successfulReceipt(plan, receipt) {
@@ -33,6 +36,11 @@ func TestReceiptRequiresSameActualTrustedPairAtCheckAndApply(t *testing.T) {
 			if successfulReceipt(plan, bad) {
 				t.Fatal("apply mismatch accepted", field)
 			}
+		}
+		receipt.Data.Apply.Stages[1].Detail["binary_sha256"] = "unregistered-digest"
+		receipt.Data.Apply.Stages[2].Detail["binary_sha256"] = "unregistered-digest"
+		if successfulReceipt(plan, receipt) {
+			t.Fatal("matching untrusted digests accepted", v)
 		}
 	}
 }

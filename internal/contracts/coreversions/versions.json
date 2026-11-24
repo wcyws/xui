@@ -1,0 +1,96 @@
+{
+  "xray": {
+    "repository": "XTLS/Xray-core",
+    "controller": { "proxy_client": { "version": "26.11.9" } },
+    "releases": [
+      {
+        "version": "26.7.28",
+        "source_commit": "5ca6f4b7d4dc20a881d4330e498892697627ec0c",
+        "prerelease": true,
+        "release_id": 360920780,
+        "assets": {
+          "amd64": {
+            "url": "https://github.com/XTLS/Xray-core/releases/download/v26.7.28/Xray-linux-64.zip",
+            "archive_sha256": "8195d909f1109b8f3d99eefe401a3c451d7bf4af71f24d3815420f77e5dd2a40",
+            "binary_sha256": "64d46afb80adea1bf97a0d467e83f4a9ac1ebd0995891e84bca3f1a1d1affb1d"
+          },
+          "arm64": {
+            "url": "https://github.com/XTLS/Xray-core/releases/download/v26.7.28/Xray-linux-arm64-v8a.zip",
+            "archive_sha256": "f5698bb218ada3b4022db26fafc39601c5f53b46b19eb76c9616325985807501",
+            "binary_sha256": "4b8af237444801bf17b3dc10a1c5c24581fbe3d433eba3d78c6c3a0da1df56fc"
+          }
+        }
+      },
+      {
+        "version": "26.9.9",
+        "source_commit": "52a412d9e2f5c2a5142b1b4e2ab3771dacb8b120",
+        "prerelease": true,
+        "release_id": 385102732,
+        "assets": {
+          "amd64": {
+            "url": "https://github.com/XTLS/Xray-core/releases/download/v26.9.9/Xray-linux-64.zip",
+            "archive_sha256": "1eb9175d0f0a8f8149c9230a7fc5ae66ce332ed20a53155ce61fe62e3f58b7df",
+            "binary_sha256": "c4ae6798c38e0e5343b192406746333cd0ba7ff3eb984f8c4b9939dcb68c3f8a"
+          },
+          "arm64": {
+            "url": "https://github.com/XTLS/Xray-core/releases/download/v26.9.9/Xray-linux-arm64-v8a.zip",
+            "archive_sha256": "3e38d72dfc5eb65c91df0e5583e9b6676c32232041da47de6ae73946b526d66c",
+            "binary_sha256": "c1defe42b6db958a97c5e049a02a00a4baaedaca7b51c1c229f0830e288acef5"
+          }
+        }
+      },
+      {
+        "version": "26.11.9",
+        "source_commit": "676eaf66f8f05d4d558ee7a74b4736623d3feeb9",
+        "prerelease": false,
+        "release_id": 438773896,
+        "assets": {
+          "amd64": {
+            "url": "https://github.com/XTLS/Xray-core/releases/download/v26.11.9/Xray-linux-64.zip",
+            "archive_sha256": "b651f7e1d9966ee2c1b1ee1bf8b52c72771824d3065dce96bbc8bcc19ed95f82",
+            "binary_sha256": "e87bce586acdb9136aa5b1f1d9c8db9f1ea1d145b6d86368c7f6f662f9f6a66d"
+          },
+          "arm64": {
+            "url": "https://github.com/XTLS/Xray-core/releases/download/v26.11.9/Xray-linux-arm64-v8a.zip",
+            "archive_sha256": "64ed6858982a7f5eb85d88b811089063bd4f17561f4c8f44e0f1dc8e6f6430be",
+            "binary_sha256": "c2d1e66a130556d32089adcf38202fcb6f9027e41fb456cc2cda9a5fabdc093a"
+          }
+        }
+      }
+    ]
+  },
+  "sing-box": {
+    "repository": "SagerNet/sing-box",
+    "controller": { "config_checker": { "version": "1.14.4", "asset_suffix": "-musl" } },
+    "releases": [
+      {
+        "version": "1.14.4",
+        "source_commit": "c005f35300ce76427dc285481ec5695f5b179cd2",
+        "prerelease": false,
+        "release_id": 421998786,
+        "assets": {
+          "amd64": {
+            "url": "https://github.com/SagerNet/sing-box/releases/download/v1.14.4/sing-box-1.14.4-linux-amd64.tar.gz",
+            "archive_sha256": "699a1b510aa4396b2176d32d1181920399ebf1e267835da6f3b598d0f7c24968",
+            "binary_sha256": "1264361b5f8868c8768f7555d3e77e20118bf503c41ac08bb290a0d99056aa3a"
+          },
+          "arm64": {
+            "url": "https://github.com/SagerNet/sing-box/releases/download/v1.14.4/sing-box-1.14.4-linux-arm64.tar.gz",
+            "archive_sha256": "436441f76ee2f7fe21b5b2d426d3cb261a480455a704865789ad533e4273ec26",
+            "binary_sha256": "d953af885f11d6b547c21a3c0ffe70796963afc802fab959d548311002b4908a"
+          },
+          "amd64-musl": {
+            "url": "https://github.com/SagerNet/sing-box/releases/download/v1.14.4/sing-box-1.14.4-linux-amd64-musl.tar.gz",
+            "archive_sha256": "8f7c5f0651238850d96a0e488e5473cd77ec1a0098f63942e943f475a12057ca",
+            "binary_sha256": "fe23d7000aaaa91f40b63641a65a1a84d96b5f179c65b63f34893e238884cd5c"
+          },
+          "arm64-musl": {
+            "url": "https://github.com/SagerNet/sing-box/releases/download/v1.14.4/sing-box-1.14.4-linux-arm64-musl.tar.gz",
+            "archive_sha256": "b95e25f921dc5e17a4cf13327243d1177642c7e35425bf5372862c477c359f56",
+            "binary_sha256": "709d6670c49019955e498872bc39b954461517ad8009968d1cf5592e9087b563"
+          }
+        }
+      }
+    ]
+  }
+}

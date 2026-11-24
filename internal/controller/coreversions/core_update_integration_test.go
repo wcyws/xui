@@ -217,8 +217,10 @@ func TestExactTargetsAndOfficialObservationHaveNoFallback(t *testing.T) {
 	if v, err := ParseVersion([]byte(`{"version":"v26.9.9"}`)); err != nil || v != "26.9.9" {
 		t.Fatal(v, err)
 	}
-	if len(GetVersions().Versions) != 2 {
-		t.Fatal("support set expanded")
+	targets := GetVersions().Versions
+	if len(targets) != 3 || targets[0].Version != "26.7.28" || targets[1].Version != "26.9.9" ||
+		targets[2] != (Version{"26.11.9", "v26.11.9", "676eaf66f8f05d4d558ee7a74b4736623d3feeb9", false, 438773896}) {
+		t.Fatal("unexpected Xray support set", targets)
 	}
 	r := &releasesTransport{}
 	c := &http.Client{Transport: r}
@@ -232,3 +234,44 @@ func TestExactTargetsAndOfficialObservationHaveNoFallback(t *testing.T) {
 		t.Fatal("cached fallback", got, err)
 	}
 }
+
+func TestLegacyCoreInstallPlanIDs(t *testing.T) {
+	for version, want := range map[string]string{
+		"26.7.28": "bd89e80035c2540f2ee153cf37b71cfe8e924752a39032ed9c27febbcd42ba9f",
+		"v26.9.9": "1942eb2dad76e9134d1dfd61df1b94d6b8cb504fb70099f3cc027b9fbc1f4379",
+	} {
+		plan, err := BuildPlan("w2275-legacy-fixture", version)
+		if err != nil || plan.PlanID != want {
+			t.Fatalf("legacy %s plan = %+v, %v", version, plan, err)
+		}
+	}
+}
+
+func TestOfficialSingBoxKeepsPrereleaseWithoutOfferingInstallation(t *testing.T) {
+	client := &http.Client{Transport: roundTripFunc(func(r *http.Request) (*http.Response, error) {
+		if r.URL.String() != "https://api.github.com/repos/SagerNet/sing-box/releases" {
+			t.Fatal(r.URL)
+		}
+		return &http.Response{StatusCode: 200, Body: io.NopCloser(strings.NewReader(`[
+			{"tag_name":"v1.15.0-alpha.13","prerelease":true,"published_at":"2026-11-24T00:00:00Z"},
+			{"tag_name":"v1.14.4","prerelease":false,"published_at":"2026-10-24T00:00:00Z"}
+		]`))}, nil
+	})}
+	service := &Service{client: client}
+	versions, err := service.Versions(context.Background(), "sing-box")
+	if err != nil || len(versions.Versions) != 1 || versions.Versions[0].Version != "1.14.4" {
+		t.Fatal(versions, err)
+	}
+	official, err := service.Official(context.Background(), "sing-box")
+	if err != nil || len(official.Versions) != 2 || !official.Versions[0].Prerelease ||
+		official.Versions[0].Supported || !official.Versions[1].Supported {
+		t.Fatal(official, err)
+	}
+	if _, err := BuildPlan("xray-node", "1.14.4"); err == nil {
+		t.Fatal("sing-box release was accepted by the Xray install endpoint")
+	}
+}
+
+type roundTripFunc func(*http.Request) (*http.Response, error)
+
+func (f roundTripFunc) RoundTrip(r *http.Request) (*http.Response, error) { return f(r) }

@@ -15,6 +15,7 @@ import (
 	"strings"
 	"time"
 
+	catalog "github.com/wcyws/xui/internal/contracts/coreversions"
 	"github.com/wcyws/xui/internal/node/deploy"
 	"github.com/wcyws/xui/internal/node/metrics"
 	"github.com/wcyws/xui/internal/node/xray"
@@ -82,7 +83,8 @@ func (o *trafficRuntime) observeOnline(ctx context.Context) (metrics.XrayOnline,
 	if err != nil {
 		return fail("source_unavailable", err)
 	}
-	if source.CoreType != "xray" || (source.CoreVersion != "26.7.28" && source.CoreVersion != "26.9.9") {
+	release, supported := catalog.Lookup(catalog.Xray, source.CoreVersion)
+	if source.CoreType != catalog.Xray || !supported {
 		return fail("unsupported", errors.New("unsupported Core"))
 	}
 	if source.Core != g.source.Core || source.RevisionID != g.source.RevisionID || !bytes.Equal(source.CompleteConfig, g.source.CompleteConfig) || !bytes.Equal(source.TrafficPolicyJSON, g.source.TrafficPolicyJSON) {
@@ -121,11 +123,7 @@ func (o *trafficRuntime) observeOnline(ctx context.Context) (metrics.XrayOnline,
 	if err != nil {
 		return fail("read_failed", err)
 	}
-	commit := "5ca6f4b"
-	if source.CoreVersion == "26.9.9" {
-		commit = "52a412d"
-	}
-	if !bytes.Contains(version, []byte("Xray "+source.CoreVersion+" ")) || !bytes.Contains(version, []byte(commit)) {
+	if !bytes.Contains(version, []byte("Xray "+source.CoreVersion+" ")) || !bytes.Contains(version, []byte(release.SourceCommit[:7])) {
 		return fail("unsupported", errors.New("running Core version differs"))
 	}
 	if err := onlineCapability(g.file); err != nil {

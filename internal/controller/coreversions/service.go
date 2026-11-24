@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	catalog "github.com/wcyws/xui/internal/contracts/coreversions"
 	derrors "github.com/wcyws/xui/internal/contracts/errors"
 	contracttask "github.com/wcyws/xui/internal/contracts/task"
 	"github.com/wcyws/xui/internal/controller/credentials"
@@ -49,9 +50,17 @@ type Service struct {
 func NewService(nodes NodeReader, runner Runner, creator *tasks.TaskCreator, store Store, dispatcher *tasks.Dispatcher, auth AuthResolver) *Service {
 	return &Service{nodes: nodes, runner: runner, creator: creator, store: store, dispatcher: dispatcher, auth: auth, client: &http.Client{Timeout: 10 * time.Second}}
 }
-func (s *Service) Versions(context.Context) (Versions, error) { return GetVersions(), nil }
-func (s *Service) Official(ctx context.Context) (OfficialVersions, error) {
-	return GetOfficialVersions(ctx, s.client)
+func (s *Service) Versions(_ context.Context, coreType string) (Versions, error) {
+	if catalog.Repository(coreType) == "" {
+		return Versions{}, derrors.New(derrors.CodeInvalid, "unsupported Core type")
+	}
+	return listVersions(coreType), nil
+}
+func (s *Service) Official(ctx context.Context, coreType string) (OfficialVersions, error) {
+	if catalog.Repository(coreType) == "" {
+		return OfficialVersions{}, derrors.New(derrors.CodeInvalid, "unsupported Core type")
+	}
+	return readOfficialVersions(ctx, s.client, coreType)
 }
 func (s *Service) Install(ctx context.Context, node, version string) (contracttask.Task, error) {
 	p, err := BuildPlan(node, version)

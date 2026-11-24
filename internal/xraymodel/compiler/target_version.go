@@ -11,9 +11,10 @@ import (
 const CodeTargetVersionUnsupported derr.Code = "xray.compiler.target_version_unsupported"
 
 // mapTargetVersion checks the final canonical/raw tree before maps and trace.
-// Only the three verified 26.9.9 differences are mapped; saved data is untouched.
+// The legacy wire is kept for 26.7.28. Registered targets using the current
+// wire reject the same removed fields before changing the final config.
 func mapTargetVersion(config map[string]any, target string) error {
-	if target != "26.9.9" {
+	if target == "26.7.28" {
 		return nil
 	}
 	fail := func(path, reason string) error {
