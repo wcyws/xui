@@ -24,12 +24,12 @@ export function CoreVersionPanel({ client, nodeId, coreText, savedTarget, disabl
  const generation = useRef(0), active = useRef(false);
  useEffect(() => { active.current = true; ++generation.current; let current = true;
   setReview(null); setVersions(null); setOfficial(null); setTask(null); setDetail(null);
-  client.getCoreVersions().then(r => { if (!current) return; if (r.ok) setVersions(r.value); else setError(r.error); });
+  client.getCoreVersions('xray').then(r => { if (!current) return; if (r.ok) setVersions(r.value); else setError(r.error); });
   return () => { current = false; active.current = false; ++generation.current; };
  }, [client, nodeId]);
  async function refreshOfficial() {
   const token = ++generation.current; setReview(null); setOfficial(null); setError(null);
-  const r = await client.getOfficialCoreVersions();
+  const r = await client.getOfficialCoreVersions('xray');
   if (!active.current || token !== generation.current) return;
   if (r.ok) setOfficial(r.value); else setError(r.error);
  }
@@ -55,21 +55,23 @@ export function CoreVersionPanel({ client, nodeId, coreText, savedTarget, disabl
   if (!active.current || token !== generation.current) return;
   if (r.ok) setDetail(r.value); else setError(r.error);
  }
- const selected = normalizeCoreVersion(version);
- const supported = selected && versions?.versions.some(v => v.version === selected);
+ const releases = versions?.versions ?? [];
+ const selected = normalizeCoreVersion(version, releases);
  function cancelReview() { ++generation.current; setReview(null); }
  return <section className="panel" aria-label="Xray 版本">
   <h3>Xray 版本</h3>
   <p>安装所选二进制文件，再将目标版本加入本地草稿。保存后需手动下发。</p>
   <p>已保存目标： <strong>{savedTarget || '尚未配置'}</strong>。安装不会变更当前运行的进程和配置。</p>
-  {versions ? <p>支持的目标版本： {versions.versions.map(v => `${v.tag}${v.prerelease ? ' (prerelease)' : ''}`).join(', ')} · 读取时间 {versions.read_at}</p> : null}
+  {versions ? <p>支持的目标版本： {releases.map(v => `${v.tag}${v.prerelease ? '（预发布版）' : ''}`).join('、')} · 读取时间 {versions.read_at}</p> : null}
   <label>目标版本 <input aria-label="目标版本" value={version} disabled={disabled} onChange={e => {
    ++generation.current; setReview(null); setVersion(e.target.value); setFieldError('');
   }} list="core-supported-versions" /></label>
   <datalist id="core-supported-versions">{versions?.versions.map(v => <option key={v.version} value={v.version} />)}</datalist>
-  <button type="button" disabled={disabled || pending || !supported} onClick={() => setReview({ version: selected!, generation: generation.current })}>核对内核安装</button>
-  <button type="button" disabled={disabled || pending || !supported} onClick={() => {
-   try { onSubmit(submitCoreVersion(coreText, version)); setFieldError(''); } catch (e) { setFieldError(e instanceof Error ? e.message : String(e)); }
+  <button type="button" disabled={disabled || pending || !selected} onClick={() => {
+   if (selected) setReview({ version: selected, generation: generation.current });
+  }}>核对内核安装</button>
+  <button type="button" disabled={disabled || pending || !selected} onClick={() => {
+   try { onSubmit(submitCoreVersion(coreText, version, releases)); setFieldError(''); } catch (e) { setFieldError(e instanceof Error ? e.message : String(e)); }
   }}>将目标版本加入本地草稿</button>
   <button type="button" disabled={disabled || pending} onClick={refreshOfficial}>刷新官方版本</button>
   {review ? <div role="dialog" aria-label="确认安装内核">

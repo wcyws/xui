@@ -1,0 +1,78 @@
+// Package coreversions provides the fixed official releases used by XUI.
+package coreversions
+
+import (
+	_ "embed"
+	"encoding/json"
+)
+
+const Xray = "xray"
+
+type Release struct {
+	Version      string `json:"version"`
+	SourceCommit string `json:"source_commit"`
+	Prerelease   bool   `json:"prerelease"`
+	ReleaseID    int64  `json:"release_id"`
+}
+
+func (r Release) Tag() string { return "v" + r.Version }
+
+type Asset struct {
+	URL           string `json:"url"`
+	ArchiveSHA256 string `json:"archive_sha256"`
+	BinarySHA256  string `json:"binary_sha256"`
+}
+
+type release struct {
+	Release
+	Assets map[string]Asset `json:"assets"`
+}
+
+type core struct {
+	Repository string    `json:"repository"`
+	Releases   []release `json:"releases"`
+}
+
+//go:embed versions.json
+var source []byte
+
+var catalog = loadCatalog()
+
+func loadCatalog() map[string]core {
+	var cores map[string]core
+	if err := json.Unmarshal(source, &cores); err != nil {
+		panic(err)
+	}
+	return cores
+}
+
+func Repository(coreType string) string { return catalog[coreType].Repository }
+
+func Releases(coreType string) []Release {
+	entries := catalog[coreType].Releases
+	out := make([]Release, 0, len(entries))
+	for _, entry := range entries {
+		out = append(out, entry.Release)
+	}
+	return out
+}
+
+func Lookup(coreType, version string) (Release, bool) {
+	entry, ok := lookup(coreType, version)
+	return entry.Release, ok
+}
+
+func LookupAsset(coreType, version, arch string) (Asset, bool) {
+	entry, _ := lookup(coreType, version)
+	asset, ok := entry.Assets[arch]
+	return asset, ok
+}
+
+func lookup(coreType, version string) (release, bool) {
+	for _, entry := range catalog[coreType].Releases {
+		if entry.Version == version {
+			return entry, true
+		}
+	}
+	return release{}, false
+}

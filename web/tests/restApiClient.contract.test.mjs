@@ -82,6 +82,18 @@ try {
     globalThis.fetch = async (...args) => { calls.push(args); return new Response(JSON.stringify({ ok: true, request_id: 'core-list', data: versions })); };
     assert.deepEqual(await restApiClient.getCoreVersions(), { ok: true, value: versions });
     assert.equal(calls[0][0], '/api/v1/core/versions');
+    const singBox = { versions: [{ version: '1.14.4', tag: 'v1.14.4', source_commit: 'sing-box', prerelease: false, release_id: 421998786 }], read_at: versions.read_at };
+    globalThis.fetch = async (...args) => { calls.push(args); return new Response(JSON.stringify({ ok: true, request_id: 'core-list-sing-box', data: singBox })); };
+    assert.deepEqual(await restApiClient.getCoreVersions('sing-box'), { ok: true, value: singBox });
+    assert.equal(calls.at(-1)[0], '/api/v1/core/versions?core=sing-box');
+    const official = { repository: 'SagerNet/sing-box', versions: [
+      { tag: 'v1.15.0-alpha.13', prerelease: true, published_at: versions.read_at, supported: false },
+      { tag: 'v1.14.4', prerelease: false, published_at: versions.read_at, supported: true },
+    ], read_at: versions.read_at };
+    globalThis.fetch = async (...args) => { calls.push(args); return new Response(JSON.stringify({ ok: true, request_id: 'core-official-sing-box', data: official })); };
+    assert.deepEqual(await restApiClient.getOfficialCoreVersions('sing-box'), { ok: true, value: official });
+    assert.equal(calls.at(-1)[0], '/api/v1/core/versions/official?core=sing-box');
+    assert.equal((await restApiClient.getOfficialCoreVersions('xray')).ok, false);
     const task = { id: 'core-task', kind: 'node.core.install', node_id: 'worker/fir', payload: { version: '26.9.9' }, status: 'queued', phase: '', progress: 0, created_at: '2026-10-21T00:00:00Z', updated_at: '2026-10-21T00:00:00Z' };
     globalThis.fetch = async (...args) => { calls.push(args); return new Response(JSON.stringify({ ok: true, request_id: 'core-install', data: task }), { status: 202 }); };
     assert.deepEqual(await restApiClient.installCore(task.node_id, '26.9.9'), { ok: true, value: task });
