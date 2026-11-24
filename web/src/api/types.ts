@@ -803,7 +803,7 @@ export interface SSHTrust { endpoint: string | null; algorithm: string; fingerpr
 export interface SSHTrustRequired { type: 'ssh_trust_confirmation_required'; node_id: string; trusted: SSHTrust; observed: HostKeyCandidate }
 export interface ConfirmHostKeyInput extends HostKeyCandidate { expected_version: string }
 export interface HostKeyConfirmation { node_id: string; trusted: SSHTrust }
-export interface BootstrapInput { node_release: string; core: { type: 'xray'; version: string; api_address: string }; retry_of?: string }
+export interface BootstrapInput { node_release: string; core: { type: 'xray' | 'sing-box'; version: string; api_address: string }; retry_of?: string }
 
 export interface NodeDDInput {
   os_version: '12' | '13';

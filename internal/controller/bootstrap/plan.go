@@ -13,6 +13,7 @@ import (
 
 	derrors "github.com/wcyws/xui/internal/contracts/errors"
 	"github.com/wcyws/xui/internal/node/install"
+	"github.com/wcyws/xui/internal/node/singbox"
 	"github.com/wcyws/xui/internal/node/xray"
 )
 
@@ -38,7 +39,9 @@ type Plan struct {
 }
 
 func BuildBootstrapPlan(ctx context.Context, nodeID string, options Options, resolver ReleaseResolver) (Plan, error) {
-	if options.Core.Type != "xray" || options.Core.Version != "26.7.28" || !releaseTagPattern.MatchString(options.NodeRelease) {
+	supported := options.Core.Type == "xray" && options.Core.Version == "26.7.28" ||
+		options.Core.Type == singbox.Type && options.Core.Version == singbox.Version
+	if !supported || !releaseTagPattern.MatchString(options.NodeRelease) {
 		return Plan{}, derrors.New(derrors.CodeInvalid, "unsupported Core/version or invalid exact Node release")
 	}
 	return buildManagementPlan(ctx, nodeID, options, resolver)
@@ -54,7 +57,7 @@ func BuildReinstallPlan(ctx context.Context, nodeID string, options Options, res
 }
 
 func buildManagementPlan(ctx context.Context, nodeID string, options Options, resolver ReleaseResolver) (Plan, error) {
-	compiled, err := compileInitialCore(nodeID, options.Core.Type, options.Core.Version, options.Core.APIAddress)
+	config, err := initialManagementConfig(nodeID, options.Core)
 	if err != nil {
 		return Plan{}, derrors.New(derrors.CodeInvalid, "invalid initial management input").WithWrap(err)
 	}
@@ -69,13 +72,20 @@ func buildManagementPlan(ctx context.Context, nodeID string, options Options, re
 	if err != nil {
 		return Plan{}, derrors.New(derrors.CodeUnavailable, "trusted Node release unavailable").WithWrap(err)
 	}
-	core, err := xray.BuildCoreInstallPlan(nodeID, options.Core.Version)
-	if err != nil {
-		return Plan{}, err
-	}
-	plan := Plan{NodeID: nodeID, Options: options, Release: release, CoreConfig: compiled.JSON, AgentConfig: agentConfig, CoreAssets: map[string]Asset{}}
-	for arch, asset := range core.Assets {
-		plan.CoreAssets[arch] = Asset{Name: path.Base(asset.URL), URL: asset.URL, SHA256: asset.ArchiveSHA256}
+	plan := Plan{NodeID: nodeID, Options: options, Release: release, CoreConfig: config, AgentConfig: agentConfig, CoreAssets: map[string]Asset{}}
+	if options.Core.Type == singbox.Type {
+		for _, arch := range []string{"amd64", "arm64"} {
+			asset, _ := singbox.OfficialAsset(arch)
+			plan.CoreAssets[arch] = Asset{Name: asset.Name, URL: asset.URL, SHA256: asset.ArchiveSHA256}
+		}
+	} else {
+		core, err := xray.BuildCoreInstallPlan(nodeID, options.Core.Version)
+		if err != nil {
+			return Plan{}, err
+		}
+		for arch, asset := range core.Assets {
+			plan.CoreAssets[arch] = Asset{Name: path.Base(asset.URL), URL: asset.URL, SHA256: asset.ArchiveSHA256}
+		}
 	}
 	identity := plan
 	identity.Options.RetryOf = ""

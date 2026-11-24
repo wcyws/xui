@@ -14,6 +14,7 @@ import (
 	"github.com/wcyws/xui/internal/contracts/trafficpolicy"
 	"github.com/wcyws/xui/internal/node/cert"
 	"github.com/wcyws/xui/internal/node/metrics"
+	"github.com/wcyws/xui/internal/node/singbox"
 	stateslots "github.com/wcyws/xui/internal/node/state/slots"
 )
 
@@ -45,6 +46,7 @@ type snapshotSection[T any] struct {
 }
 
 type snapshotResponse struct {
+	SingBox             *snapshotSection[singbox.Runtime]                            `json:"sing_box,omitempty"`
 	CertificateAutonomy *snapshotSection[cert.AutonomyObservation]                   `json:"certificate_autonomy,omitempty"`
 	XrayOnline          *snapshotSection[metrics.XrayOnline]                         `json:"xray_online,omitempty"`
 	ManagementHealth    *snapshotSection[metrics.ManagementHealth]                   `json:"management_health,omitempty"`
@@ -123,7 +125,17 @@ func NewSnapshotHandler(provider NodeSnapshotProvider) command.Handler {
 			}
 			autonomy = &section
 		}
+		var singBox *snapshotSection[singbox.Runtime]
+		if snapshot.SingBox != nil {
+			section := wireSnapshotSection(*snapshot.SingBox)
+			if section.Error != nil {
+				code := "sing_box.runtime_unavailable"
+				section.Error = &code
+			}
+			singBox = &section
+		}
 		response, err := json.Marshal(snapshotResponse{
+			SingBox:             singBox,
 			CertificateAutonomy: autonomy,
 			XrayOnline:          online,
 			ManagementHealth:    management,

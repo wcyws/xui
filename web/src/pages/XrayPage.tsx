@@ -14,7 +14,8 @@ import { useApiClient, type ApiError, type DraftImportFormat, type DraftView, ty
 import { RelayPanel } from '../features/relay/RelayPanel';
 import { DraftImport } from '../features/xray/DraftImport';
 import { DraftExport } from '../features/xray/DraftExport';
-import { CoreSettingsForm } from '../features/xray/CoreSettingsForm';
+import { CoreSettingsForm, readCore } from '../features/xray/CoreSettingsForm';
+import { SingBoxInboundForm } from '../features/xray/SingBoxInboundForm';
 import { CoreVersionPanel } from '../features/xray/CoreVersionPanel';
 import { DraftRevisionsPanel } from '../features/xray/DraftRevisionsPanel';
 import { InboundRawEditor } from '../features/xray/InboundRawEditor';
@@ -79,7 +80,6 @@ function DraftWorkspace({ nodeId }: { nodeId: string | undefined }) {
     <section className="panel draft-workspace" aria-label="节点配置草稿">
       <h2>节点配置草稿</h2>
       <p className="muted">编辑并保存中心配置。预览或保存后，仍需在部署页手动下发到节点。</p>
-      <p className="muted">当前运行支持 Xray。sing-box 运行尚不可用。</p>
       {nodes.loading ? <Spinner label="正在读取已保存的节点…" /> : null}
       {nodes.error ? <ErrorBlock error={nodes.error} title="已保存节点读取失败" /> : null}
       <label className="draft-node-selector">
@@ -127,6 +127,8 @@ function DraftEditor({ nodeId, onBusy, coreBusy, onCorePending }: { nodeId: stri
   const [presetBusy, setPresetBusy] = useState(false);
   const presetPending = useCallback((busy: boolean) => setPresetBusy(busy), []);
   const editorDisabled = !!pending || relayBusy || warpBusy || coreBusy || presetBusy;
+  const singBox = !!texts && readCore(texts.core)?.core_type === 'sing-box';
+  const savedSingBox = view?.draft.document.core.core_type === 'sing-box';
   useEffect(() => { onBusy(editorDisabled); }, [editorDisabled, onBusy]);
 
   function acceptView(next: DraftView) {
@@ -255,7 +257,7 @@ function DraftEditor({ nodeId, onBusy, coreBusy, onCorePending }: { nodeId: stri
   return (
     <div className="draft-editor">
       {texts ? <CoreSettingsForm coreText={texts.core} disabled={editorDisabled} onChange={(text) => editGroup('core', text)} /> : null}
-      {view ? <details className="setup-note">
+      {view && !singBox ? <details className="setup-note">
         <summary>首次部署前</summary>
         <ol>
           <li><Link to={`/nodes?quota=${encodeURIComponent(nodeId)}#node-quota`}>设置此节点的额度与计量方式</Link>。</li>
@@ -270,10 +272,10 @@ function DraftEditor({ nodeId, onBusy, coreBusy, onCorePending }: { nodeId: stri
         <button type="button" disabled={editorDisabled || !view} onClick={validate}>校验已保存草稿</button>
         <button type="button" disabled={editorDisabled || !view} onClick={compile}>编译已保存草稿</button>
         <button type="button" disabled={editorDisabled || !view} onClick={compare}>与最近确认应用的版本比较</button>
-        <Link className="link-button" to={`/deployments?node_id=${encodeURIComponent(nodeId)}`}>前往部署应用</Link>
+        {singBox ? <span>sing-box 业务配置应用暂不可用。</span> : <Link className="link-button" to={`/deployments?node_id=${encodeURIComponent(nodeId)}`}>前往部署应用</Link>}
       </div>
       {view ? <DraftImport nodeId={nodeId} disabled={editorDisabled} hasLocalEdits={changed.length > 0} onConfirm={(file, format) => { void importDraft(file, format); }} /> : null}
-      {view ? <RelayPanel client={client} view={view} disabled={!!pending || warpBusy || presetBusy || changed.length > 0} onBusy={relayPending} onSaved={acceptView} /> : null}
+      {view && !singBox ? <RelayPanel client={client} view={view} disabled={!!pending || warpBusy || presetBusy || changed.length > 0} onBusy={relayPending} onSaved={acceptView} /> : null}
       {view ? <DraftRevisionsPanel nodeId={nodeId} disabled={editorDisabled} onRestore={restore} /> : null}
       {pending ? <Spinner label={`${pending}…`} /> : null}
       {error ? <>
@@ -281,10 +283,10 @@ function DraftEditor({ nodeId, onBusy, coreBusy, onCorePending }: { nodeId: stri
         <pre className="draft-json">{jsonText({ code: error.code, request_id: error.requestId, details: error.details })}</pre>
       </> : null}
       {view && texts ? <>
-        <details className="editor-group"><summary>内核版本</summary>
+        {!singBox ? <details className="editor-group"><summary>内核版本</summary>
         <CoreVersionPanel client={client} nodeId={nodeId} coreText={texts.core} savedTarget={view.draft.document.core.target_version} disabled={!!pending || relayBusy || warpBusy || coreBusy || presetBusy} onPending={onCorePending} onSubmit={(text) => editGroup('core', text)} />
-        </details>
-        <p role="status">{changed.length ? '本地修改尚未保存。' : saved ? '草稿已保存到中心。应用到节点前，请手动下发。' : '已读取中心草稿，尚未确认节点已应用。'}</p>
+        </details> : null}
+        <p role="status">{changed.length ? '本地修改尚未保存。' : saved ? (savedSingBox ? '草稿已保存到中心。' : '草稿已保存到中心。应用到节点前，请手动下发。') : '已读取中心草稿，尚未确认节点已应用。'}</p>
         <p className="muted">重新读取会替换本地修改。保存只替换已修改的分组。校验和编译独立读取中心已保存草稿，不会保存本地修改。</p>
         <dl className="kv">
           <dt>节点 ID</dt><dd className="mono">{view.draft.node_id}</dd>
@@ -296,6 +298,8 @@ function DraftEditor({ nodeId, onBusy, coreBusy, onCorePending }: { nodeId: stri
           <dt>最近应用的修订</dt><dd className="mono">{view.draft.last_applied_revision || '尚未确认'}</dd>
         </dl>
         <p className="muted">最近应用的修订标识仅记录上次应用，当前草稿的应用情况需单独核对。</p>
+        {singBox ? <SingBoxInboundForm inboundsText={texts.inbounds} outboundsText={texts.outbounds} disabled={editorDisabled}
+          onChange={(inbounds, outbounds) => { editGroup('inbounds', inbounds); editGroup('outbounds', outbounds); }} /> : <>
         <details className="editor-group"><summary>跨节点复制</summary>
         <CrossNodeInboundCopyEditor client={client} view={view} disabled={editorDisabled} />
         <CrossNodeOutboundCopyEditor client={client} view={view} disabled={editorDisabled} />
@@ -372,6 +376,7 @@ function DraftEditor({ nodeId, onBusy, coreBusy, onCorePending }: { nodeId: stri
         <OutboundWireGuardEditor key={`wireguard-${formsEditKey}`} outboundsText={texts.outbounds} disabled={editorDisabled}
           onSubmit={(value) => editGroup('outbounds', value)} />
         </details>
+        </>}
         <details className="editor-group"><summary>高级 JSON 编辑</summary>
         <div className="draft-groups">
           {draftGroups.map((group) => <label className="draft-group" key={group}>
@@ -387,7 +392,9 @@ function DraftEditor({ nodeId, onBusy, coreBusy, onCorePending }: { nodeId: stri
       </> : null}
       {validation ? <section aria-label="已保存草稿校验">
         <h3>已保存草稿校验</h3>
-        <Pill tone={validation.valid ? 'good' : 'bad'}>{validation.valid ? '模型校验通过' : '模型校验失败'}</Pill>
+        <Pill tone={validation.valid ? 'good' : 'bad'}>{savedSingBox
+          ? (validation.valid ? 'sing-box 1.14.4 官方校验通过' : 'sing-box 草稿校验失败')
+          : (validation.valid ? '模型校验通过' : '模型校验失败')}</Pill>
         <p className="muted">本次校验读取后端已保存状态。编译与节点应用需另行确认。</p>
         <pre className="draft-json">{jsonText(validation)}</pre>
       </section> : null}
@@ -417,7 +424,7 @@ export function XrayPage() {
   return (
     <div className="page">
       <PageHeader
-        title="Xray 配置"
+        title="节点内核配置"
         subtitle={nodeId ? `节点配置快照 · ${nodeId}` : '选择节点'}
         actions={
           <Link className="link-button" to="/nodes">

@@ -10,6 +10,7 @@ import (
 
 	"github.com/wcyws/xui/internal/contracts/command"
 	"github.com/wcyws/xui/internal/node/metrics"
+	"github.com/wcyws/xui/internal/node/singbox"
 )
 
 // Receipt contains only safe, observed Bootstrap facts. It is domain payload,
@@ -67,8 +68,16 @@ func verifyBootstrap(plan Plan, r Receipt, required []string) error {
 		}
 	}
 	var snapshot struct {
-		Schema string `json:"schema_version"`
-		Xray   struct {
+		Schema  string `json:"schema_version"`
+		SingBox struct {
+			Value singbox.Runtime `json:"value"`
+			Error *string         `json:"error"`
+		} `json:"sing_box"`
+		ManagementHealth struct {
+			Value metrics.ManagementHealth `json:"value"`
+			Error *string                  `json:"error"`
+		} `json:"management_health"`
+		Xray struct {
 			Value metrics.XrayMetrics `json:"value"`
 			Error *string             `json:"error"`
 		} `json:"xray"`
@@ -92,14 +101,27 @@ func verifyBootstrap(plan Plan, r Receipt, required []string) error {
 	if err := json.Unmarshal(r.Snapshot, &snapshot); err != nil {
 		return invalid
 	}
-	if snapshot.Schema != "snapshot.xui/v1" || snapshot.Traffic.Error != nil || snapshot.Traffic.Value.NodeID != plan.NodeID || snapshot.Traffic.Value.Source != "persisted_node_counters" || snapshot.Traffic.Value.Node == nil {
+	if snapshot.Schema != "snapshot.xui/v1" || string(snapshot.Running.Value) != "null" {
+		return invalid
+	}
+	if plan.Options.Core.Type == singbox.Type {
+		s := snapshot.SingBox.Value
+		h := snapshot.ManagementHealth.Value
+		asset, exists := singbox.OfficialAsset(r.Arch)
+		if !exists || snapshot.Running.Error != nil || snapshot.SingBox.Error != nil || s.PID <= 0 || s.Version != r.CoreVersion ||
+			s.BootID != r.CoreBootID || !strings.HasPrefix(s.BootID, strconv.Itoa(s.PID)+":") ||
+			s.BinarySHA256 != asset.BinarySHA256 || s.ConfigSHA256 != r.CoreConfigSHA256 || s.APIAddress != plan.Options.Core.APIAddress ||
+			snapshot.ManagementHealth.Error != nil || h.NodeID != plan.NodeID || h.ObservedAt.IsZero() ||
+			!h.Health.DBHealthy || !h.Health.CoreHealthy || h.Health.CoreType != singbox.Type {
+			return invalid
+		}
+		return nil
+	}
+	if snapshot.Traffic.Error != nil || snapshot.Traffic.Value.NodeID != plan.NodeID || snapshot.Traffic.Value.Source != "persisted_node_counters" || snapshot.Traffic.Value.Node == nil {
 		return invalid
 	}
 	counter := snapshot.Traffic.Value.Node
 	if counter.Inbound != 0 || counter.Outbound != 0 || counter.Cycle != 0 {
-		return invalid
-	}
-	if string(snapshot.Running.Value) != "null" {
 		return invalid
 	}
 	x := snapshot.Xray.Value

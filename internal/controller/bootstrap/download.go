@@ -6,6 +6,7 @@ import (
 	"strings"
 
 	"github.com/wcyws/xui/internal/node/install"
+	"github.com/wcyws/xui/internal/node/singbox"
 )
 
 // downloadScript is frozen before execution. Only the Node chooses its native
@@ -21,14 +22,24 @@ func downloadScript(plan Plan, taskID string) (string, error) {
 case "$VERSION_ID" in 12|13) ;; *) fail unsupported_os;; esac
 case "$(uname -m)" in x86_64|amd64) arch=amd64;; aarch64|arm64) arch=arm64;; *) fail unsupported_arch;; esac
 [ -d /run/systemd/system ] || fail systemd_unavailable
-for unit in xray.service xnode-agent.service; do
+`)
+	units := "xray.service xnode-agent.service"
+	if plan.Options.Core.Type == singbox.Type {
+		units += " " + singbox.Unit
+	}
+	fmt.Fprintf(&b, "for unit in %s; do\n", units)
+	b.WriteString(`
  status=$(systemctl is-active "$unit" 2>/dev/null) || code=$?
  case "$status:${code:-0}" in inactive:3|inactive:4|failed:3) ;; *) fail existing_installation_conflict;; esac
  unset code
 done
 `)
 	if plan.RetryRoot == "" {
-		for _, path := range append(install.BootstrapPaths(), "/var/lib/xui/bootstrap-input.json") {
+		paths := append(install.BootstrapPaths(), "/var/lib/xui/bootstrap-input.json")
+		if plan.Options.Core.Type == singbox.Type {
+			paths = append(paths, install.SingBoxBootstrapPaths()...)
+		}
+		for _, path := range paths {
 			fmt.Fprintf(&b, "[ ! -e %s ] && [ ! -L %s ] || fail existing_installation_conflict\n", shellSingleQuote(path), shellSingleQuote(path))
 		}
 	}
@@ -42,15 +53,19 @@ case "$arch" in
 `)
 	for _, arch := range []string{"amd64", "arm64"} {
 		cli, agent, core := plan.Release.CLI[arch], plan.Release.Agent[arch], plan.CoreAssets[arch]
+		archive := "core.zip"
+		if plan.Options.Core.Type == singbox.Type {
+			archive = core.Name
+		}
 		fmt.Fprintf(&b, "%s)\n", arch)
 		for _, item := range []struct {
 			asset Asset
 			file  string
-		}{{cli, "xnode"}, {agent, "xnode-agent"}, {core, "core.zip"}} {
+		}{{cli, "xnode"}, {agent, "xnode-agent"}, {core, archive}} {
 			fmt.Fprintf(&b, "curl --http1.1 --fail --silent --show-error --location --proto '=https' --proto-redir '=https' %s -o \"$stage/%s\" || fail download_failed\n", shellSingleQuote(item.asset.URL), item.file)
 			fmt.Fprintf(&b, "phase=verify-assets\nprintf '%%s  %%s\\n' %s \"$stage/%s\" | sha256sum -c - >/dev/null || fail asset_digest_mismatch\nphase=download\n", shellSingleQuote(item.asset.SHA256), item.file)
 		}
-		input := map[string]any{"node_id": plan.NodeID, "node_release": plan.Options.NodeRelease, "core": plan.Options.Core, "agent_binary": stage + "/xnode-agent", "agent_sha256": agent.SHA256, "cli_sha256": cli.SHA256, "core_archive": stage + "/core.zip", "core_archive_sha256": core.SHA256, "core_config": plan.CoreConfig, "task_id": taskID, "retry_of": plan.RetryRoot, "plan_id": plan.ID}
+		input := map[string]any{"node_id": plan.NodeID, "node_release": plan.Options.NodeRelease, "core": plan.Options.Core, "agent_binary": stage + "/xnode-agent", "agent_sha256": agent.SHA256, "cli_sha256": cli.SHA256, "core_archive": stage + "/" + archive, "core_archive_sha256": core.SHA256, "core_config": plan.CoreConfig, "task_id": taskID, "retry_of": plan.RetryRoot, "plan_id": plan.ID}
 		data, err := json.Marshal(input)
 		if err != nil {
 			return "", err

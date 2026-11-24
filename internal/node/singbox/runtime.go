@@ -1,0 +1,159 @@
+package singbox
+
+import (
+	"bytes"
+	"context"
+	"crypto/sha256"
+	"encoding/hex"
+	"encoding/json"
+	"errors"
+	"fmt"
+	"io"
+	"net/http"
+	"os"
+	"os/exec"
+	"runtime"
+	"strconv"
+	"strings"
+	"time"
+)
+
+// Runtime reports the native management service and the exact process that
+// systemd started with the managed configuration.
+type Runtime struct {
+	PID          int    `json:"pid"`
+	Version      string `json:"version"`
+	BootID       string `json:"boot_id"`
+	BinarySHA256 string `json:"binary_sha256"`
+	ConfigSHA256 string `json:"config_sha256"`
+	APIAddress   string `json:"api_address"`
+}
+
+func CheckConfig(ctx context.Context, binary, config string) error {
+	return exec.CommandContext(ctx, binary, "check", "--disable-color", "-c", config).Run()
+}
+
+func VerifyVersion(ctx context.Context, binary string) error {
+	output, err := exec.CommandContext(ctx, binary, "version").Output()
+	if err != nil {
+		return err
+	}
+	line, _, _ := strings.Cut(string(output), "\n")
+	if line != "sing-box version "+Version {
+		return errors.New("unexpected official sing-box executable version")
+	}
+	return nil
+}
+
+func Probe(ctx context.Context, address string) error {
+	if _, err := activePID(ctx); err != nil {
+		return err
+	}
+	return apiHealth(ctx, address)
+}
+
+func apiHealth(ctx context.Context, address string) error {
+	ctx, cancel := context.WithTimeout(ctx, 3*time.Second)
+	defer cancel()
+	request, err := http.NewRequestWithContext(ctx, http.MethodGet, "http://"+address+"/version", nil)
+	if err != nil {
+		return err
+	}
+	client := http.Client{Transport: &http.Transport{DisableKeepAlives: true}, CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }}
+	response, err := client.Do(request)
+	if err != nil {
+		return err
+	}
+	defer response.Body.Close()
+	var value struct{ Version string }
+	if response.StatusCode != http.StatusOK || json.NewDecoder(io.LimitReader(response.Body, 4096)).Decode(&value) != nil || value.Version != "sing-box "+Version {
+		return errors.New("unexpected sing-box management version")
+	}
+	return nil
+}
+
+// Observe verifies the configured unit, native version, and process identity.
+// The config hash is the current file at that verified process's sole path.
+func Observe(ctx context.Context, address string) (Runtime, error) {
+	pid, err := activePID(ctx)
+	if err != nil {
+		return Runtime{}, err
+	}
+	process := fmt.Sprintf("/proc/%d/", pid)
+	binary := BinaryPath("")
+	args, err := os.ReadFile(process + "cmdline")
+	if err != nil || !bytes.Equal(args, []byte(binary+"\x00run\x00-c\x00"+ConfigPath+"\x00")) {
+		return Runtime{}, errors.New("sing-box process arguments do not match the managed service")
+	}
+	exe, err := os.Stat(process + "exe")
+	if err != nil {
+		return Runtime{}, err
+	}
+	installed, err := os.Stat(binary)
+	if err != nil || !os.SameFile(exe, installed) {
+		return Runtime{}, errors.New("sing-box process does not use the installed executable")
+	}
+	asset, ok := OfficialAsset(runtime.GOARCH)
+	if !ok {
+		return Runtime{}, errors.New("unsupported sing-box architecture")
+	}
+	binaryHash, err := fileHash(process + "exe")
+	if err != nil || binaryHash != asset.BinarySHA256 {
+		return Runtime{}, errors.New("sing-box process executable digest mismatch")
+	}
+	if err := apiHealth(ctx, address); err != nil {
+		return Runtime{}, err
+	}
+	configHash, err := fileHash(ConfigPath)
+	if err != nil {
+		return Runtime{}, err
+	}
+	stat, err := os.ReadFile(process + "stat")
+	if err != nil {
+		return Runtime{}, err
+	}
+	_, startFields, ok := strings.Cut(string(stat), ") ")
+	parts := strings.Fields(startFields)
+	if !ok || len(parts) <= 19 {
+		return Runtime{}, errors.New("sing-box process start time is unavailable")
+	}
+	if current, err := activePID(ctx); err != nil || current != pid {
+		return Runtime{}, errors.New("sing-box process changed during observation")
+	}
+	return Runtime{PID: pid, Version: Version, BootID: fmt.Sprintf("%d:%s", pid, parts[19]), BinarySHA256: binaryHash, ConfigSHA256: configHash, APIAddress: address}, nil
+}
+
+func activePID(ctx context.Context) (int, error) {
+	output, err := exec.CommandContext(ctx, "systemctl", "show", Unit, "-p", "ActiveState", "-p", "MainPID").Output()
+	if err != nil {
+		return 0, err
+	}
+	var pid int
+	var active bool
+	for _, line := range strings.Split(string(output), "\n") {
+		key, value, _ := strings.Cut(line, "=")
+		switch key {
+		case "ActiveState":
+			active = value == "active"
+		case "MainPID":
+			pid, err = strconv.Atoi(value)
+		}
+	}
+	if err != nil || !active || pid <= 0 {
+		return 0, errors.New("sing-box service is inactive")
+	}
+	return pid, nil
+}
+
+func fileHash(path string) (string, error) {
+	file, err := os.Open(path)
+	if err != nil {
+		return "", err
+	}
+	defer file.Close()
+	hash := sha256.New()
+	if _, err := io.Copy(hash, file); err != nil {
+		return "", err
+	}
+	return hex.EncodeToString(hash.Sum(nil)), nil
+}

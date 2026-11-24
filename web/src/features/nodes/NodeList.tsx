@@ -139,7 +139,7 @@ export function NodeList({
               <td>
                 <div className="node-list__actions">
                   <button type="button" disabled={blocked || managementBlocked} onClick={() => onManage(node.id)}>管理节点</button>
-                  {!blocked && <Link className="link-button" to={`/nodes/${encodeURIComponent(node.id)}/xray`}>Xray 配置</Link>}
+                  {!blocked && <Link className="link-button" to={`/nodes/${encodeURIComponent(node.id)}/xray`}>内核配置</Link>}
                   <details className="node-list__more">
                     <summary>更多操作</summary>
                     <div className="node-list__more-actions">

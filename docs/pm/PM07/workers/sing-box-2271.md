@@ -45,7 +45,11 @@ Worker 交固定提交及实际启动／构建调用的最小可复查材料。�
 
 ## 本任接续判断
 
-首任结束条件已满足：原生真实运行、正式合同和唯一 Worker 均可复核。向直属主管提出有限续任至 #2272 不同输入独验及集成、普通中文配置页 Save/原生 Validate，同期核清从正常 Bootstrap 到只含管理配置的版本回读接点。下一段直接消费本任选定的 UUID 来源、配置字节、同版校验器和派前独立证据，原 PM 已冻结且持有独立来宾和 PR，可避免重复准备。当前事实仍明确区分了原生成功、产品未接、A/B 必需执行与尚无来源。证据升级到浏览器校验并交清 Node 接续点后再次反思，任何实际施限差异、旧节点或跨内核行为及判断边界不清均提前交直属主管。Worktree、测试证据和原 Worker 控制权保持由当前绑定 PM 持有，按主管明确决定续任或同岗交回。[本任规则](../../../core/DELIVERY.md#role-的防漂移与交接)
+首任结束条件已满足。主管在同一 #2271/#2273 明确原 PM 有界续任至 #2272 不同输入独验集成、普通中文配置页 Save/原生 Validate/重开读回，以及从空节点正常 Bootstrap 安装官方版、核中心收据和节点真实管理配置。原 PM 持有已冻结的 UUID 来源、配置字节、同版校验器、独立证据和唯一 PR。用新来宾与独立浏览器接续，原生运行、浏览器配置、管理初始化、业务应用各取实际证据。完成浏览器与安装对照或发现最小业务行为冲突即复议。 [主管裁决](https://github.com/wcyws/xui/issues/2271#issuecomment-7122407816) · [本任规则](../../../core/DELIVERY.md#role-的防漂移与交接)
+
+PM 集成的中文配置路径为 `web/src/pages/XrayPage.tsx`、`web/src/features/xray/CoreSettingsForm.tsx`、新增 `web/src/features/xray/SingBoxInboundForm.tsx`，节点入口取 `web/src/features/nodes/NodeOnboarding.tsx`、`NodeList.tsx`。复用原地址、保存、校验、编译及客户端绑定，普通表单只产生 typed Draft。
+
+冷节点只安装无入站的管理配置，沿现 `POST /bootstrap`、CLI、Agent snapshot 与 Task 回执。路径为 `internal/controller/bootstrap/{plan,initial_core,download,verify}.go`、`cmd/xnode/core_bootstrap.go`、`internal/node/install/{agent_config,bootstrap,bootstrap_ownership,templates,xray_unit}.go`、`internal/node/slots/{core_install,initial_core}.go` 与新增 `core_install_singbox.go`、`internal/node/singbox/{assets,runtime}.go`、`internal/node/agent/{config,run}.go` 与新增 `singbox_management.go`、`internal/node/metrics/node_snapshot.go` 和 `internal/node/ipc/telemetry/snapshot_handler.go`。版本和运行从受控 systemd、同一进程原件与只读 loopback `/version` 取值；中心核管理收据中的 binary、两个配置散列、代际与 Agent 实际健康。当前节点无已应用业务修订时保持空，Xray 既有原件、DD、额度和节点确认的业务语义沿现合同。该管理配置未开业务入站，Xray 专用采集与 Apply 不把缺 provider 写成零或成功。节点 CLI 与 Agent 以新精确候选发布经原 GitHub resolver 消费。
 
 ## 两内核覆盖与后继
 

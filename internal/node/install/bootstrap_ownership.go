@@ -9,6 +9,8 @@ import (
 	"os"
 	"path/filepath"
 	"syscall"
+
+	"github.com/wcyws/xui/internal/node/singbox"
 )
 
 // BootstrapOwnership is an installation input/ownership record, never a
@@ -45,7 +47,15 @@ func BootstrapPaths() []string {
 	}
 }
 
-func BeginBootstrap(root, taskID, retryOf, nodeID, planID string) (*BootstrapOwnership, error) {
+func SingBoxBootstrapPaths() []string {
+	paths := []string{singbox.BinaryPath(""), "/opt/xui/cores/xray/26.9.9/xray", "/usr/bin/sing-box", "/usr/local/bin/sing-box"}
+	for _, dir := range []string{"/etc/systemd/system", "/run/systemd/system", "/usr/lib/systemd/system", "/lib/systemd/system"} {
+		paths = append(paths, filepath.Join(dir, singbox.Unit), filepath.Join(dir, singbox.Unit+".d"))
+	}
+	return paths
+}
+
+func BeginBootstrap(root, taskID, retryOf, nodeID, planID string, additionalPaths ...string) (*BootstrapOwnership, error) {
 	if taskID == "" || nodeID == "" || planID == "" {
 		return nil, errors.New("missing installation identity")
 	}
@@ -57,7 +67,8 @@ func BeginBootstrap(root, taskID, retryOf, nodeID, planID string) (*BootstrapOwn
 		lock.Close()
 		return nil, errors.New("bootstrap_in_progress")
 	}
-	out := &BootstrapOwnership{TaskID: taskID, NodeID: nodeID, PlanID: planID, Paths: BootstrapPaths(), Files: map[string]string{}, root: root, lock: lock}
+	paths := append(BootstrapPaths(), additionalPaths...)
+	out := &BootstrapOwnership{TaskID: taskID, NodeID: nodeID, PlanID: planID, Paths: paths, Files: map[string]string{}, root: root, lock: lock}
 	fail := func(err error) (*BootstrapOwnership, error) { out.Close(); return nil, err }
 	marker := filepath.Join(root, "/var/lib/xui/bootstrap-input.json")
 	data, err := os.ReadFile(marker)
@@ -74,7 +85,7 @@ func BeginBootstrap(root, taskID, retryOf, nodeID, planID string) (*BootstrapOwn
 		if out.Started {
 			return fail(errors.New("bootstrap_outcome_unknown: service start was attempted"))
 		}
-		for _, path := range BootstrapPaths() {
+		for _, path := range paths {
 			full := filepath.Join(root, path)
 			info, err := os.Lstat(full)
 			if os.IsNotExist(err) {

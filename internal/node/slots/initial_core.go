@@ -5,8 +5,10 @@ import (
 	"context"
 	"errors"
 	"os"
+	"os/exec"
 	"path/filepath"
 
+	"github.com/wcyws/xui/internal/node/singbox"
 	"github.com/wcyws/xui/internal/node/xray"
 )
 
@@ -31,7 +33,7 @@ type InitialCoreResult struct {
 // This path never writes a business revision, policy or confirmed Bundle.
 func InstallInitialCore(ctx context.Context, runtime InitialCoreRuntime, input InitialCoreInput) (out InitialCoreResult, err error) {
 	out.FailurePhase = "core-input"
-	if input.CoreType != "xray" || runtime == nil || len(input.Config) == 0 || !filepath.IsAbs(input.Core.ConfigPath) {
+	if (input.CoreType != "xray" && input.CoreType != singbox.Type) || runtime == nil || len(input.Config) == 0 || !filepath.IsAbs(input.Core.ConfigPath) {
 		return out, errors.New("invalid initial Core input")
 	}
 	dir := filepath.Dir(input.Core.ConfigPath)
@@ -51,7 +53,18 @@ func InstallInitialCore(ctx context.Context, runtime InitialCoreRuntime, input I
 	if err := candidate.Close(); err != nil {
 		return out, err
 	}
-	out.Check, err = xray.TestConfig(input.Core.Binary, candidate.Name())
+	if input.CoreType == singbox.Type {
+		err = singbox.CheckConfig(ctx, input.Core.Binary, candidate.Name())
+		var exit *exec.ExitError
+		switch {
+		case err == nil:
+			out.Check.Started = true
+		case errors.As(err, &exit):
+			out.Check.Started, out.Check.ExitCode = true, exit.ExitCode()
+		}
+	} else {
+		out.Check, err = xray.TestConfig(input.Core.Binary, candidate.Name())
+	}
 	if err != nil {
 		return out, err
 	}

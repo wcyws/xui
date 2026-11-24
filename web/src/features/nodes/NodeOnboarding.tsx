@@ -244,7 +244,7 @@ export function NodeOnboarding({ nodes, onCreated, onUpdated, nodesReady = true,
       </select></label>
       {node && <nav className="node-next" aria-label="所选节点的后续配置">
         <a href={`/nodes?quota=${encodeURIComponent(node.id)}#node-quota`}>设置此节点的额度与计量方式</a>
-        <Link to={`/nodes/${encodeURIComponent(node.id)}/xray`}>编辑此节点的 Xray 配置</Link>
+        <Link to={`/nodes/${encodeURIComponent(node.id)}/xray`}>编辑此节点的内核配置</Link>
       </nav>}
       {node ? <button disabled={!nodesReady || deletingNodes.includes(node.id) || editingNodes.includes(node.id) || managementNodes.includes(node.id) || busy || installing || managementBusy || pendingCredentials.includes(node.credentialId) || editing || !!editingCredential} onClick={() => { if (nodesReady && !deletingNodes.includes(node.id) && !editingNodes.includes(node.id) && !managementNodes.includes(node.id)) setEditing(true); }}>编辑此节点</button> : null}
       {node && editing ? <NodeEdit key={node.id} refreshKey={refreshKey} blocked={!nodesReady || deletingNodes.includes(node.id) || editingNodes.includes(node.id) || managementNodes.includes(node.id)} onNodePendingChange={(id, pending) => onNodePendingChange?.(id, pending, 'edit')} credentialRefreshKey={credentialRefreshKey} deletingCredentials={deletingCredentials} savingCredentials={savingCredentials} onSavePendingChange={onSavePendingChange} node={node} onCancel={() => setEditing(false)} onSaved={saved => { setEditing(false); setMessage(`节点已持久保存：${saved.ID}`); onUpdated?.(saved); }} /> : null}
@@ -269,7 +269,7 @@ function PersistedNodeManagement({ node, authRevision, refreshKey, editing, onNo
   const [challenge, setChallenge] = useState<SSHTrustRequired | null>(null);
   const [message, setMessage] = useState('');
   const [release, setRelease] = useState('');
-  const [core, setCore] = useState('');
+  const [core, setCore] = useState<'' | 'xray' | 'sing-box'>('');
   const [version, setVersion] = useState('');
   const [api, setAPI] = useState('');
   const testSSH = async () => {
@@ -295,10 +295,10 @@ function PersistedNodeManagement({ node, authRevision, refreshKey, editing, onNo
     else { setError(result.error); setMessage('请再次显式测试 SSH，取得当前候选。'); }
   };
   const bootstrap = async () => {
-    if (busy || editing) return;
+    if (busy || editing || !core) return;
     const token = ++request.current;
     setBusy(true); onBusyChange(true); onNodePendingChange(node.id, true); setError(null); setMessage(''); onBootstrapStart();
-    const result = await client.bootstrapNode(node.id, { node_release: release, core: { type: 'xray', version, api_address: api } });
+    const result = await client.bootstrapNode(node.id, { node_release: release, core: { type: core, version, api_address: api } });
     onNodePendingChange(node.id, false);
     onBootstrapEnd(token === request.current && result.ok ? result.value : null);
     if (token !== request.current) return;
@@ -317,11 +317,27 @@ function PersistedNodeManagement({ node, authRevision, refreshKey, editing, onNo
     {challenge ? <SSHTrustConfirmation challenge={challenge} busy={busy || editing} onConfirm={confirm} onCancel={() => { setChallenge(null); setMessage('已取消确认，信任未更改。'); }} /> : null}
     <fieldset disabled={busy || editing}>
       <legend>初始化管理环境</legend>
-      <p>新安装请选择节点组件 v0.1.6。初始化只安装管理组件，业务配置需另行保存与下发。系统会拒绝覆盖无法识别的已有安装。</p>
-      <label>节点组件版本 <select aria-label="节点组件版本" value={release} onChange={(e) => { setRelease(e.target.value); onEdit(); }}><option value="">请选择精确版本</option><option value="v0.1.6">v0.1.6</option><option value="v0.1.3">v0.1.3</option></select></label>
-      <label>内核类型 <select aria-label="内核类型" value={core} onChange={(e) => { setCore(e.target.value); onEdit(); }}><option value="">请选择内核</option><option value="xray">xray</option></select></label>
-      <label>内核版本 <select aria-label="内核版本" value={version} onChange={(e) => { setVersion(e.target.value); onEdit(); }}><option value="">请选择精确版本</option><option value="26.7.28">26.7.28</option></select></label>
+      <p>初始化只安装管理组件。系统会拒绝覆盖无法识别的已有安装。</p>
+      <label>内核类型 <select aria-label="内核类型" value={core} onChange={(e) => {
+        const type = e.target.value as typeof core;
+        setCore(type);
+        if (type === 'sing-box' || core === 'sing-box') {
+          setRelease(type === 'sing-box' ? 'v0.1.7-pm07.1' : '');
+          setVersion(type === 'sing-box' ? '1.14.4' : '');
+        }
+        onEdit();
+      }}><option value="">请选择内核</option><option value="xray">xray</option><option value="sing-box">sing-box</option></select></label>
+      <label>节点组件版本 <select aria-label="节点组件版本" value={release} onChange={(e) => { setRelease(e.target.value); onEdit(); }}>
+        <option value="">请选择精确版本</option>
+        {core === 'sing-box' ? <option value="v0.1.7-pm07.1">v0.1.7-pm07.1</option> :
+          <><option value="v0.1.6">v0.1.6</option><option value="v0.1.3">v0.1.3</option></>}
+      </select></label>
+      <label>内核版本 <select aria-label="内核版本" value={version} onChange={(e) => { setVersion(e.target.value); onEdit(); }}>
+        <option value="">请选择精确版本</option>
+        {core === 'sing-box' ? <option value="1.14.4">1.14.4</option> : <option value="26.7.28">26.7.28</option>}
+      </select></label>
       <label>内核 API 地址 <input aria-label="内核 API 地址" value={api} onChange={(e) => { setAPI(e.target.value); onEdit(); }} /></label>
+      {core === 'sing-box' ? <p>此版本支持配置校验和管理初始化，业务配置应用暂不可用。</p> : null}
       <button disabled={busy || editing || !test?.command || !test.auth || !release || !core || !version || !api} onClick={bootstrap}>开始初始化</button>
     </fieldset>
 
