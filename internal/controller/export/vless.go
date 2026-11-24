@@ -5,6 +5,7 @@ import (
 	"encoding/base64"
 	"encoding/hex"
 	derrors "github.com/wcyws/xui/internal/contracts/errors"
+	"github.com/wcyws/xui/internal/xraymodel/compiler"
 	"net"
 	"net/url"
 	"strconv"
@@ -170,6 +171,14 @@ func uri(scheme, auth string, e PreparedEndpoint, q url.Values) string {
 
 // RenderVLESS uses the final selected member and effective transport parameters.
 func RenderVLESS(e PreparedEndpoint) (string, *Reason, error) {
+	if e.coreType == compiler.SingBoxCoreType {
+		query := url.Values{"encryption": {"none"}, "type": {"tcp"}}
+		reason, err := tlsQuery(e, nil, query)
+		if err != nil || reason != nil {
+			return "", reason, err
+		}
+		return uri("vless", text(e.Member["uuid"]), e, query), nil, nil
+	}
 	encryption, network, reason := vlessProtocolParameters(e)
 	if reason != nil {
 		return "", reason, nil

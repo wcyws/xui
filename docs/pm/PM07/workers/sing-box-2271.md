@@ -83,6 +83,16 @@ PM 集成的中文配置路径为 `web/src/pages/XrayPage.tsx`、`web/src/featur
 
 相邻官方预发布 `1.15.0-alpha.13` 的独立 amd64 archive、实际 version `824dbcfb` 及同候选官方 `check` 退出 0 已核，未运行该版业务、未登记支持或改变任一正在运行的版本。 [官方相邻发行](https://github.com/SagerNet/sing-box/releases/tag/v1.15.0-alpha.13)
 
+## 普通 sing-box 客户端导出
+
+本段由 #2271 原位续任。延续同中心 SQLite、原 sing-box VLESS TCP 监听和合成绑定身份，验证当前版本草稿的客户端下载及最近已应用来源的真实返回。#2275 持有版本目录、包装、探针执行器和 Core UI。本段复用原静态导出格式，产品改动收敛到 `internal/controller/export/`。 [直属指派](https://github.com/wcyws/xui/issues/2271#issuecomment-7124013511)
+
+中文客户端页先读取身份及节点绑定，再打开“导出静态链接”。在“已保存草稿（未应用）”和“Xray 客户端 JSON”下填写入站的对外地址、端口及本地 SOCKS 端口，预览后下载。原 `POST /api/v1/subscriptions/export` 根据所选 Frozen 的 `InboundBindings`、`ClientIdentities` 和 native `listen_port/users[].name/uuid` 找对应入站及唯一成员。普通无 TLS VLESS TCP 用原渲染得到 raw、Base64、Xray 客户端 JSON，沿原当前 Binding、中心 A/B 和节点观察判断。业务连接实际应用仍依赖同 Node 的真实修订。 [API 合同](../../../catalog/API_COMMANDS.md#c02-f55-静态文件native-json与多client-zip197819821984198621712208221122142222222622282230)
+
+在原 Node `bac46c98f6c03631b74c93faaf13d758` 上，两名独立输入先经原中文身份、Binding 和额度 B 保存，随后分别下载草稿 v4 对应同一 `inbound-1` 的两个文件。每份只含所选身份的认证，响应的文件内容与浏览器下载字节相等。两行显示“尚未应用”。静态导出前后，Draft 与 Task 列表逐项相等。各自改选最近已应用版本，返回 HTTP 200 的 blocked 行、`no_applied_revision` 和空附件。运行总览显式发起原探针，原 Task `a4dd291821e2d293108e9d337027ff42` failed，实际代理结果 unavailable、`no_applied_revision`、空修订。
+
+在同一独立 Debian 12 amd64 来宾中，仅从实际编译的服务配置移除实验管理监听，另启官方 sing-box 1.14.4。使用浏览器原样下载的两份配置和固定官方 Xray 26.7.28 客户端，每份经自己的 SOCKS 和同一 VLESS 入站得到 HTTP 200，响应字节等于预封存标记。测试监听已退出，受管服务仍为 boot `784:119265`，受管配置摘要相同。该现场核验导出文件及普通 VLESS 互通。中心的应用/代理业务修订仍为空。证据在 assigned `.local/singbox-export-proof/checkpoint.sha256`，公开材料仅保 ID、结果和摘要。
+
 ## 两内核覆盖与后继
 
 | 能力 | 现有 Xray | sing-box 1.14.4 |
@@ -92,6 +102,6 @@ PM 集成的中文配置路径为 `web/src/pages/XrayPage.tsx`、`web/src/featur
 | 服务/日志/修订 | 已有 Xray systemd、日志及真实节点确认。 | systemd、Agent、初始化 Task 与实际 PID/配置已核。Node Apply 独占入口已验同策略过滤候选的原生 checker 和当前管理代际。业务运行修订、正式施限、恢复和通用日志页面待接。 |
 | 节点流量 | 已有该 Node A 读取、持久化和展示，#2269 检查实际字节。 | 官方 Clash 与 `SubscribeStatus` 只给同实例方向总量。按现行两条 lane 的持久 A 来源、周期和生产采集待接。 |
 | 用户身份与额度 | 全局身份/B、Node A、Binding 和 Xray 状态路径已有原合同。 | 中心 Binding、官方认证和连接用户归属已验。原账本能按稳定身份消费已取得的样本。持续 B 来源缺可恢复明细，生产 A/B/expiry 执行待接。独立有效配置已证限制实际生效。 |
-| 导出与诊断 | 现有按应用修订的静态导出与中心代理检查，#2269 实测固定 204。 | 原生客户端真实 HTTPS 200 已核，中心任务和同修订导出未接；发行与浏览器验收仍缺。 |
+| 导出与诊断 | 现有按应用修订的静态导出与中心代理检查，#2269 实测固定 204。 | 中文中心两名普通 VLESS 成员的草稿文件下载及实际独立 HTTP 200 已核。无 applied 修订时，客户端页与中心探针均给出实况。正向同修订中心代理与固定发布包待验。 |
 
-Node 配置检查这一段已到第一个生产入口结束点。下一直接接点是从同一已应用源组织中心代理候选，以及在原 owner 内落实可恢复的 A 入/出站、稳定 B、立即和周期施限、同修订与版本确认。原 PM 持有同一来宾、固定官方构建、同库中心、两份对应输入及相邻版本反证；Xray #2275 另有正在实施的有界 Worker。扩大 sing-box 流量/原生服务或跨入恢复前按证据复议。用户最终操作仍需真实 Apply、同修订读回、中心代理请求及固定包验收。 [应用合同](../../../core/PRODUCT.md#中心保存与节点应用) · [续任规则](../../../core/DELIVERY.md#本任工作区间)
+下一接点是 Node 独占 owner 下可恢复的入站与出站 A、按稳定身份的 B 和同修订的实际施限确认。若需改变业务口径或官方发行基础，先以原任务交直属主管。之后验证正常显式 Push、实际运行与中心固定请求，并交用户可取得的固定包。Xray 26.11.9 的安装、显式应用、中心探针和打包证据沿 #2275/#2277。 [应用合同](../../../core/PRODUCT.md#中心保存与节点应用) · [Xray 候选](https://github.com/wcyws/xui/pull/2277)
