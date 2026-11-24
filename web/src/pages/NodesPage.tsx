@@ -116,7 +116,8 @@ export function NodesPage() {
   const [credentialRefreshKey, setCredentialRefreshKey] = useState(0);
   const [deleteTarget, setDeleteTarget] = useState<{ client: typeof client; id: string } | null>(null);
   const [credentialWrites, setCredentialWrites] = useState<{ client: typeof client; id: string; kind: 'delete' | 'save' }[]>([]);
-  const deleting = [...credentialWrites.filter(w => w.client === client && w.kind === 'delete').map(w => w.id), ...(deleteTarget?.client === client ? [deleteTarget.id] : [])];
+  const deletingCredentialRequests = credentialWrites.filter(w => w.client === client && w.kind === 'delete').map(w => w.id);
+  const deleting = [...deletingCredentialRequests, ...(deleteTarget?.client === client ? [deleteTarget.id] : [])];
   const saving = credentialWrites.filter(w => w.client === client && w.kind === 'save').map(w => w.id);
   const pendingCredential = (id: string, pending: boolean, kind: 'delete' | 'save') => {
     setCredentialWrites(old => pending ? [...old, { client, id, kind }] : old.filter(w => !(w.client === client && w.id === id && w.kind === kind)));
@@ -130,7 +131,8 @@ export function NodesPage() {
         editingNodes={nodeRequests.filter(w => w.client === client && w.kind === 'edit').map(w => w.id)}
         managementNodes={nodeRequests.filter(w => w.client === client && w.kind === 'management').map(w => w.id)}
         onNodePendingChange={pendingNode}
-        deletingCredentials={deleting} savingCredentials={saving} credentialRefreshKey={credentialRefreshKey}
+        deletingCredentials={deleting} deletingCredentialRequests={deletingCredentialRequests}
+        savingCredentials={saving} credentialRefreshKey={credentialRefreshKey}
         onDeleteTargetChange={id => setDeleteTarget(id ? { client, id } : null)}
         onDeletePendingChange={(id, pending) => pendingCredential(id, pending, 'delete')}
         onSavePendingChange={(id, pending) => pendingCredential(id, pending, 'save')}

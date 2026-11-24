@@ -180,7 +180,14 @@ try {
     await click('编辑此凭据');await change(outcome==='name'?'编辑凭据名称':'替换 SSH secret',outcome==='name'?'pending rename':'inflight secret');delayCredentialSave=true;
     const start=calls.length;await act(async()=>{button('保存凭据修改').props.onClick();});assert.equal(calls.length,start+1);
     if(hide==='cancel')await click('取消凭据编辑');
-    else if(hide==='reread')await click('重读凭据列表');
+    else if(hide==='reread') {
+      const panel = renderer.root.findByProps({ 'aria-label': '编辑已有凭据' });
+      assert.equal(button('重读凭据列表').props.disabled, true);
+      await act(async () => button('重读凭据列表').props.onClick());
+      assert.equal(renderer.root.findByProps({ 'aria-label': '编辑已有凭据' }), panel);
+      assert.equal(calls.length, start + 1);
+      await click('取消凭据编辑');
+    }
     else await change('选择管理节点',second.id);
     assert.equal(renderer.root.findAllByProps({'aria-label':'编辑已有凭据'}).length,0);
     assert.equal(button('测试 SSH 连接').props.disabled,true);assert.equal(button('开始初始化').props.disabled,true);assert.equal(button('编辑此凭据').props.disabled,true);assert.equal(button('编辑此节点').props.disabled,true);assert.equal(calls.filter(([p])=>p.endsWith('/test-ssh')||p.endsWith('/bootstrap')).length,calls.slice(0,start).filter(([p])=>p.endsWith('/test-ssh')||p.endsWith('/bootstrap')).length);
@@ -407,6 +414,89 @@ try {
   await click('确认此主机密钥');
   assert.deepEqual(confirmations, [{ id: bNode.id, input: { expected_version: deleteChallenge.trusted.version, ...deleteChallenge.observed } }]);
   console.log('NodesPage component: PASS (exact wire, errors, confirmation/retest, manual Task, target switch, pending/failed API source isolation)');
+
+  const modalCredential = { ...bCredential, name: 'modal original' };
+  const spareCredential = { ...bCredential, id: 'credential/modal-spare', name: 'modal spare' };
+  const spareNode = { ...bNode, id: 'node/modal-spare', credentialId: spareCredential.id };
+  let modalList = [modalCredential, spareCredential];
+  let finishModalPatch, finishModalDelete;
+  let modalReads = 0;
+  const modalWrites = [];
+  const modalAPI = {
+    ...isolated,
+    listNodes: async () => ({ ok: true, value: [bNode, spareNode] }),
+    listCredentials: async () => { modalReads++; return { ok: true, value: modalList }; },
+    updateCredential: (id, patch) => {
+      modalWrites.push(['PATCH', id, patch]);
+      return new Promise(resolve => { finishModalPatch = resolve; });
+    },
+    deleteCredential: id => {
+      modalWrites.push(['DELETE', id]);
+      return new Promise(resolve => { finishModalDelete = resolve; });
+    },
+  };
+  await act(async () => renderer.update(page(modalAPI)));
+  await change('选择管理节点', bNode.id);
+  await click('管理 SSH 凭据');
+  await change('SSH 凭据', modalCredential.id);
+  await click('编辑此凭据');
+  await change('替换 SSH 用户名', 'modal-update');
+  const pressEscape = () => renderer.root.findByType('dialog').props.onCancel({ preventDefault() {} });
+  const checkOuterActions = async (label, dialogTitle) => {
+    const panel = renderer.root.findByProps({ 'aria-label': label });
+    const readsBefore = modalReads;
+    assert.equal(button('取消').props.disabled, true);
+    assert.equal(button('重读凭据列表').props.disabled, true);
+    await act(async () => { button('取消').props.onClick(); pressEscape(); button('重读凭据列表').props.onClick(); });
+    assert.equal(renderer.root.findByProps({ id: 'node-form-title' }).children.join(''), dialogTitle);
+    assert.equal(renderer.root.findByProps({ 'aria-label': label }), panel);
+    assert.equal(modalReads, readsBefore);
+  };
+  await act(async () => { void button('保存凭据修改').props.onClick(); });
+  await checkOuterActions('编辑已有凭据', '管理 SSH 凭据');
+  assert.equal(button('测试 SSH 连接').props.disabled, true);
+  assert.deepEqual(modalWrites, [['PATCH', modalCredential.id, { username: 'modal-update' }]]);
+  const savedByModal = { ...modalCredential, name: 'modal saved result' };
+  modalList = [savedByModal, spareCredential];
+  await act(async () => finishModalPatch({ ok: true, value: savedByModal }));
+  assert.match(markup(), /已保存凭据：.*modal saved result/);
+  assert.equal(button('测试 SSH 连接').props.disabled, false);
+  await click('重读凭据列表');
+  await click('取消');
+
+  await change('选择管理节点', spareNode.id);
+  await click('添加节点');
+  await change('节点名称', 'modal node');
+  await change('SSH 地址', 'modal.example');
+  await change('SSH 凭据', spareCredential.id);
+  assert.equal(button('创建节点').props.disabled, false);
+  await click('删除此凭据');
+  assert.notEqual(button('取消').props.disabled, true, 'opening confirmation alone does not lock the modal');
+  await act(async () => { void button('确认删除此凭据').props.onClick(); });
+  await checkOuterActions('确认删除凭据', '添加节点');
+  assert.equal(button('创建节点').props.disabled, true);
+  await act(async () => button('创建节点').props.onClick());
+  assert.equal(modalWrites.length, 2);
+  await act(async () => finishModalDelete({ ok: false, error: {
+    phase: 'fetch', cause: 'backend_error', code: 'INTERNAL_ERROR', requestId: 'modal-delete-receipt', message: 'refused',
+  } }));
+  assert.match(markup(), /modal-delete-receipt/);
+  assert.notEqual(button('取消').props.disabled, true);
+  await change('选择管理节点', bNode.id);
+  await act(async () => { void button('确认删除此凭据').props.onClick(); });
+  await checkOuterActions('确认删除凭据', '添加节点');
+  assert.equal(button('测试 SSH 连接').props.disabled, false);
+  modalList = [savedByModal];
+  await act(async () => finishModalDelete({ ok: true, value: { id: spareCredential.id } }));
+  assert.match(markup(), /凭据已删除：credential\/modal-spare/);
+  assert.equal(control('SSH 凭据').props.value, '');
+  assert.equal(button('测试 SSH 连接').props.disabled, false);
+  await click('取消');
+  assert.deepEqual(modalWrites, [
+    ['PATCH', modalCredential.id, { username: 'modal-update' }],
+    ['DELETE', spareCredential.id], ['DELETE', spareCredential.id],
+  ]);
+  console.log('Node credentials modal: pending PATCH/DELETE keep inner component and response until settlement');
 
   await act(async () => renderer.unmount());
   const router = createMemoryRouter([{ path: '/nodes', element: React.createElement(NodesPage) }], {

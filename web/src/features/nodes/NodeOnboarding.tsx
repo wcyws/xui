@@ -10,10 +10,10 @@ import { NodeEdit } from './NodeEdit';
 import { NodeFormModal } from './NodeFormModal';
 import { SSHTrustConfirmation } from './SSHTrustConfirmation';
 
-export function NodeOnboarding({ nodes, onCreated, onUpdated, nodesReady = true, deletingNodes = [], editingNodes = [], managementNodes = [], onNodePendingChange, refreshKey = 0, credentialRefreshKey = 0, deletingCredentials = [], savingCredentials = [], onDeleteTargetChange, onDeletePendingChange, onSavePendingChange, onCredentialsChanged, renderList }: {
+export function NodeOnboarding({ nodes, onCreated, onUpdated, nodesReady = true, deletingNodes = [], editingNodes = [], managementNodes = [], onNodePendingChange, refreshKey = 0, credentialRefreshKey = 0, deletingCredentials = [], deletingCredentialRequests = [], savingCredentials = [], onDeleteTargetChange, onDeletePendingChange, onSavePendingChange, onCredentialsChanged, renderList }: {
   nodesReady?: boolean; deletingNodes?: string[]; editingNodes?: string[]; managementNodes?: string[];
   onNodePendingChange?: (id: string, pending: boolean, kind: string) => void;
-  credentialRefreshKey?: number; deletingCredentials?: string[]; savingCredentials?: string[];
+  credentialRefreshKey?: number; deletingCredentials?: string[]; deletingCredentialRequests?: string[]; savingCredentials?: string[];
   onDeleteTargetChange?: (id: string | null) => void; onDeletePendingChange?: (id: string, pending: boolean) => void;
   onSavePendingChange?: (id: string, pending: boolean) => void; onCredentialsChanged?: () => void;
   nodes: NodeSummary[]; onCreated: () => void; onUpdated?: (node: CreatedNode) => void; refreshKey?: number;
@@ -141,6 +141,16 @@ export function NodeOnboarding({ nodes, onCreated, onUpdated, nodesReady = true,
   const credentialBlocked = loadingCredentials || !!credentialError || !selectedCredential ||
     deletingCredentials.includes(credential) || savingCredentials.includes(credential) ||
     pendingCredentials.includes(credential) || editingCredential?.id === credential;
+  const formPending = busy ||
+    (!!editingCredential && pendingCredentials.includes(editingCredential.id)) ||
+    (!!deletingCredential && deletingCredentialRequests.includes(deletingCredential.id));
+  function refreshCredentials() {
+    if (formPending) return;
+    closeDelete();
+    setEditingCredential(null);
+    readCredentials(true);
+    onCredentialsChanged?.();
+  }
   const currentNode = useRef(node); currentNode.current = node;
   const authChanged = (id: string) => { if (active.current && currentSource.current === client && sourceToken === sourceGeneration.current && currentNode.current?.credentialId === id) { setAuthRevision(v => v + 1); setReceiptRevision(v => v + 1); } };
   const credentialPending = (id: string, pending: boolean) => {
@@ -180,7 +190,7 @@ export function NodeOnboarding({ nodes, onCreated, onUpdated, nodesReady = true,
       managementBlocked: busy || installing,
     })}
     <NodeFormModal open={formMode !== null} title={formMode === 'credentials' ? '管理 SSH 凭据' : '添加节点'}
-      submitting={busy} onCancel={cancelForm} save={formMode !== 'credentials' ? (
+      submitting={formPending} onCancel={cancelForm} save={formMode !== 'credentials' ? (
         <button type="button" className="button-primary" disabled={busy || credentialBlocked || !alias || !host || !port}
           onClick={createNode}>创建节点</button>
       ) : null}>
@@ -189,8 +199,8 @@ export function NodeOnboarding({ nodes, onCreated, onUpdated, nodesReady = true,
         {formMode && message ? <p role="status">{message}</p> : null}
         {savedCredential ? <p aria-label="已保存凭据">已保存凭据：{savedCredential.name} · {savedCredential.type} · {savedCredential.id}</p> : null}
         {credentialError ? <><ErrorBlock error={credentialError} title="凭据列表重读失败" /><p>已保存结果以原保存回包为准；请显式重读凭据列表。</p></> : null}
-        <button type="button" onClick={() => { closeDelete(); setEditingCredential(null); readCredentials(true); onCredentialsChanged?.(); }}>重读凭据列表</button>
-        <fieldset disabled={busy || loadingCredentials}>
+        <button type="button" disabled={formPending} onClick={refreshCredentials}>重读凭据列表</button>
+        <fieldset disabled={formPending || loadingCredentials}>
           <legend>SSH 凭据</legend>
           {loadingCredentials ? <p role="status">正在读取凭据…</p> : null}
           <label>SSH 凭据 <select aria-label="SSH 凭据" value={credential} onChange={(e) => { setEditingCredential(null); closeDelete(); setCredential(e.target.value); }}>
