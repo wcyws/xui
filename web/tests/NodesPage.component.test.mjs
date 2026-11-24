@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { fileURLToPath } from 'node:url';
 import React from 'react';
 import { act, create } from 'react-test-renderer';
+import { createMemoryRouter, MemoryRouter, RouterProvider } from 'react-router-dom';
 import { createServer } from 'vite';
 
 const vite = await createServer({ root: fileURLToPath(new URL('..', import.meta.url)), server: { middlewareMode: true, hmr: false }, optimizeDeps: { noDiscovery: true, include: [] }, appType: 'custom' });
@@ -12,6 +13,7 @@ try {
   const { NodesPage } = await vite.ssrLoadModule('/src/pages/NodesPage.tsx');
   const { ApiProvider } = await vite.ssrLoadModule('/src/api/context.tsx');
   const { restApiClient } = await vite.ssrLoadModule('/src/api/restApiClient.ts');
+  const page = client => React.createElement(ApiProvider, { client }, React.createElement(MemoryRouter, null, React.createElement(NodesPage)));
   const timestamp = '2026-10-03T01:02:03Z';
   let finishCredentialSave, delayCredentialSave = false, credentialFailure = null, credentialListFailure = false, finishCredentialList, delayCredentialList = false;
   const credential = { id: 'credential/one', name: 'private', type: 'private_key', updated_at: timestamp };
@@ -64,7 +66,7 @@ try {
   };
   const markup = () => JSON.stringify(renderer.toJSON());
   const control = (label) => renderer.root.findByProps({ 'aria-label': label });
-  const button = (label) => renderer.root.findAllByType('button').find((b) => b.children.includes(label));
+  const button = (label) => renderer.root.findAllByType('button').find((b) => b.children.join('') === label);
   const exactTask = () => {
     const receipt=renderer.root.findByProps({'aria-label':'本次初始化任务'});
     const fields=Object.fromEntries(receipt.findAllByType('dt').map(dt=>[dt.children.join(''),dt.parent.findByType('dd').children.join('')]));
@@ -72,7 +74,7 @@ try {
   };
   const change = async (label, value) => { await act(async () => { control(label).props.onChange({ target: { value } }); }); };
   const click = async (label) => { assert.notEqual(button(label).props.disabled, true); await act(async () => { await button(label).props.onClick(); }); };
-  await act(async () => { renderer = create(React.createElement(ApiProvider, { client: restApiClient }, React.createElement(NodesPage))); });
+  await act(async () => { renderer = create(page(restApiClient)); });
   assert.equal(calls.length, 3); // list plus two independent safe credential consumers
   await change('凭据名称', 'private'); await change('凭据类型', 'private_key'); await change('SSH 用户名', 'root'); await change('SSH 私钥', 'UTF-8 私钥\nline');
   await click('保存新凭据');
@@ -229,7 +231,7 @@ try {
     testNodeSSH: async id => { bCalls.push(['test', id]); return { ok: true, value: { auth: true, command: true } }; },
     getNodeQuota: async id => { bCalls.push(['quota', id]); return { ok: false, error: { code: 'NOT_FOUND', message: 'absent' } }; },
   };
-  await act(async () => renderer.update(React.createElement(ApiProvider, { client: alternate }, React.createElement(NodesPage))));
+  await act(async () => renderer.update(page(alternate)));
   const noOldTargets = () => {
     assert.equal(button('编辑此节点'), undefined);
     assert.equal(button('测试 SSH 连接'), undefined);
@@ -281,7 +283,7 @@ try {
   await change('内核版本', '26.7.28'); await change('内核 API 地址', 'b-api-input');
   assert.equal(button('开始初始化').props.disabled, false);
   const third = { ...alternate, listNodes: async () => ({ ok: true, value: [bNode] }), listCredentials: async () => ({ ok: true, value: [bCredential] }) };
-  await act(async () => renderer.update(React.createElement(ApiProvider, { client: third }, React.createElement(NodesPage))));
+  await act(async () => renderer.update(page(third)));
   assert.equal(control('选择管理节点').props.value, '');
   await change('选择管理节点', bNode.id);
   for (const label of ['节点组件版本', '内核类型', '内核版本', '内核 API 地址']) assert.equal(control(label).props.value, '', label);
@@ -292,17 +294,17 @@ try {
   // A different credential Save cannot invalidate this Node's authentication UI.
   const unrelated={...bCredential,id:'unrelated-credential'};
   const unrelatedAPI={...third,listCredentials:async()=>({ok:true,value:[bCredential,unrelated]}),updateCredential:async(id,patch)=>({ok:true,value:{...unrelated,name:'unrelated saved'}})};
-  await act(async()=>renderer.update(React.createElement(ApiProvider,{client:unrelatedAPI},React.createElement(NodesPage))));
+  await act(async()=>renderer.update(page(unrelatedAPI)));
   await change('选择管理节点',bNode.id);await click('测试 SSH 连接');await change('节点组件版本','v0.1.3');await change('内核类型','xray');await change('内核版本','26.7.28');await change('内核 API 地址','unrelated-preserved');
   await change('SSH 凭据',unrelated.id);await click('编辑此凭据');await change('替换 SSH secret','unrelated new secret');
   assert.equal(button('测试 SSH 连接').props.disabled,false);await click('保存凭据修改');assert.equal(control('内核 API 地址').props.value,'unrelated-preserved');assert.equal(button('开始初始化').props.disabled,false);exactTask();
   // Old API Save settlement cannot unlock or invalidate a new source, even A→B→A.
   let lateAPI;
   const oldAPI={...third,listCredentials:async()=>({ok:true,value:[bCredential]}),updateCredential:async()=>new Promise(resolve=>{lateAPI=resolve;})};
-  await act(async()=>renderer.update(React.createElement(ApiProvider,{client:oldAPI},React.createElement(NodesPage))));
+  await act(async()=>renderer.update(page(oldAPI)));
   await change('选择管理节点',bNode.id);await change('SSH 凭据',bCredential.id);await click('编辑此凭据');await change('替换 SSH secret','old source secret');await act(async()=>{button('保存凭据修改').props.onClick();});
-  await act(async()=>renderer.update(React.createElement(ApiProvider,{client:third},React.createElement(NodesPage))));
-  await act(async()=>renderer.update(React.createElement(ApiProvider,{client:oldAPI},React.createElement(NodesPage))));
+  await act(async()=>renderer.update(page(third)));
+  await act(async()=>renderer.update(page(oldAPI)));
   await change('选择管理节点',bNode.id);await click('测试 SSH 连接');await change('节点组件版本','v0.1.3');await change('内核类型','xray');await change('内核版本','26.7.28');await change('内核 API 地址','new-source-preserved');
   await act(async()=>lateAPI({ok:true,value:{...bCredential,name:'late old API'}}));assert.equal(control('内核 API 地址').props.value,'new-source-preserved');assert.equal(button('开始初始化').props.disabled,false);assert.doesNotMatch(markup(),/late old API|old source secret/);
   // A/history state stays local across credential refresh and edit.
@@ -312,7 +314,7 @@ try {
     getNodeTraffic: async()=>({ok:false,error:{phase:'fetch',cause:'backend_error',code:'UNAVAILABLE',message:'traffic unavailable'}}),
     updateCredential: async(id,patch)=>({ok:true,value:{...bCredential,...patch}}),
   };
-  await act(async()=>renderer.update(React.createElement(ApiProvider,{client:isolated},React.createElement(NodesPage))));
+  await act(async()=>renderer.update(page(isolated)));
   const aButton=renderer.root.findAllByType('button').find(b=>b.children[0]==='设置节点额度 · '); await act(async()=>aButton.props.onClick());
   await change('节点额度 A（字节）','789'); await change('SSH 凭据',bCredential.id); await click('编辑此凭据');
   await change('替换 SSH secret','local secret'); await click('重读凭据列表');
@@ -333,7 +335,7 @@ try {
       deleteList = deleteList.filter(c => c.id !== id); return { ok: true, value: { id } };
     },
   };
-  await act(async () => renderer.update(React.createElement(ApiProvider, { client: deletionAPI }, React.createElement(NodesPage))));
+  await act(async () => renderer.update(page(deletionAPI)));
   await change('选择管理节点', bNode.id); await click('测试 SSH 连接');
   await change('节点组件版本', 'v0.1.3'); await change('内核类型', 'xray'); await change('内核版本', '26.7.28'); await change('内核 API 地址', 'delete-input-preserved');
   await change('节点额度 A（字节）', '789');
@@ -357,7 +359,7 @@ try {
     testNodeSSH: async () => ({ ok: false, error: { phase: 'fetch', cause: 'backend_error', code: 'CONFLICT', requestId: 'typed-trust-request', message: 'confirm trust', details: deleteChallenge } }),
     confirmHostKey: async (id, input) => { confirmations.push({ id, input }); return { ok: true, value: { node_id: id, trusted: { ...deleteChallenge.trusted, ...deleteChallenge.observed, confirmed: true } } }; },
   };
-  await act(async () => renderer.update(React.createElement(ApiProvider, { client: trustDeletionAPI }, React.createElement(NodesPage))));
+  await act(async () => renderer.update(page(trustDeletionAPI)));
   await change('选择管理节点', bNode.id); await click('测试 SSH 连接');
   await change('节点组件版本', 'v0.1.3'); await change('内核类型', 'xray'); await change('内核版本', '26.7.28'); await change('内核 API 地址', 'trust-delete-input'); await change('节点额度 A（字节）', '790');
   const trustBefore = renderer.root.findByProps({ 'aria-label': 'SSH 信任确认' });
@@ -377,6 +379,89 @@ try {
   await click('确认此主机密钥');
   assert.deepEqual(confirmations, [{ id: bNode.id, input: { expected_version: deleteChallenge.trusted.version, ...deleteChallenge.observed } }]);
   console.log('NodesPage component: PASS (exact wire, errors, confirmation/retest, manual Task, target switch, pending/failed API source isolation)');
+
+  await act(async () => renderer.unmount());
+  const router = createMemoryRouter([{ path: '/nodes', element: React.createElement(NodesPage) }], {
+    initialEntries: ['/nodes?detail=node%2Fone&quota=node%2Ftwo'],
+  });
+  const lists = [];
+  const reads = [];
+  const linkedClient = source => ({
+    ...restApiClient,
+    listNodes: () => new Promise(resolve => lists.push(resolve)),
+    listCredentials: async () => ({ ok: true, value: [] }),
+    getNodeDetail: id => new Promise(resolve => reads.push({ source, id, resolve })),
+  });
+  const a = linkedClient('A');
+  const b = linkedClient('B');
+  const other = { ...bNode, id: second.id, alias: 'other saved node' };
+  const readTargets = () => reads.map(({ source, id }) => [source, id]);
+  const resolveList = value => act(async () => lists.shift()(value));
+  const listed = (...nodes) => resolveList({ ok: true, value: nodes });
+  const resolveDetail = (index, node, marker) => act(async () => reads[index].resolve({
+    ok: true, value: { node, observation: null, read_at: marker },
+  }));
+  const linkedPage = client => React.createElement(ApiProvider, { client }, React.createElement(RouterProvider, { router }));
+  const detailsPanels = () => renderer.root.findAllByProps({ 'aria-label': '节点已保存详情' });
+  const statusText = () => renderer.root.findAllByProps({ role: 'status' }).map(status => status.children.join('')).join(' ');
+  await act(async () => { renderer = create(linkedPage(a)); });
+  assert.match(markup(), /正在读取节点/);
+  assert.deepEqual(readTargets(), []);
+  await resolveList({ ok: false, error: { phase: 'fetch', cause: 'backend_error', message: 'list fixture failed' } });
+  assert.match(markup(), /节点列表读取失败/);
+  assert.deepEqual(readTargets(), []);
+  await click('刷新节点列表');
+  await listed(other);
+  assert.match(statusText(), /节点 node\/one 不可选/);
+  assert.equal(detailsPanels().length, 0);
+  assert.deepEqual(readTargets(), []);
+
+  await click('刷新节点列表');
+  await listed(other, bNode);
+  assert.deepEqual(readTargets(), [['A', first.id]]);
+  await act(async () => renderer.update(linkedPage(b)));
+  assert.match(markup(), /正在读取节点/);
+  assert.equal(detailsPanels().length, 0);
+  await resolveDetail(0, bNode, 'late A detail');
+  assert.doesNotMatch(markup(), /late A detail/);
+  assert.deepEqual(readTargets(), [['A', first.id]]);
+  await listed(other, bNode);
+  assert.deepEqual(readTargets(), [['A', first.id], ['B', first.id]]);
+  await click(`详情 · ${other.id}`);
+  assert.equal(router.state.location.search, '?quota=node%2Ftwo');
+  assert.deepEqual(readTargets(), [['A', first.id], ['B', first.id], ['B', other.id]]);
+  await resolveDetail(1, bNode, 'late linked detail');
+  await resolveDetail(2, other, 'manual other detail');
+  assert.doesNotMatch(markup(), /late linked detail/);
+  assert.match(markup(), /manual other detail/);
+
+  await act(async () => router.navigate('/nodes?detail=missing'));
+  assert.match(statusText(), /节点 missing 不可选/);
+  assert.equal(detailsPanels().length, 0);
+  await act(async () => router.navigate('/nodes'));
+  assert.equal(detailsPanels().length, 0);
+  await act(async () => router.navigate('/nodes?detail=node%2Fone'));
+  assert.deepEqual(readTargets().at(-1), ['B', first.id]);
+  await click('关闭详情');
+  assert.equal(router.state.location.search, '');
+  await resolveDetail(3, bNode, 'late closed detail');
+  assert.equal(detailsPanels().length, 0);
+  await click('刷新节点列表');
+  await listed(other, bNode);
+  assert.equal(readTargets().length, 4);
+  assert.equal(detailsPanels().length, 0);
+
+  await act(async () => router.navigate('/nodes?detail=node%2Fone'));
+  assert.deepEqual(readTargets().at(-1), ['B', first.id]);
+  await click('刷新节点列表');
+  assert.equal(detailsPanels().length, 0);
+  await resolveDetail(4, bNode, 'late removed detail');
+  await listed(other);
+  assert.match(statusText(), /节点 node\/one 不可选/);
+  assert.equal(detailsPanels().length, 0);
+  assert.equal(readTargets().length, 5);
+  router.dispose();
+  console.log('NodesPage component: current saved list gates linked detail, changing source/target and closing isolate reads PASS');
 } finally {
   if (renderer) await act(async () => renderer.unmount());
   globalThis.fetch = originalFetch;

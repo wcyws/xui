@@ -2,7 +2,7 @@ import { stateLabel } from '../components/taskLabels';
 /** Independent recent-task records page. */
 
 import { useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import type { TaskRecord } from '../api';
 import { useTaskRecords } from '../hooks/useApiData';
 import { useTaskEvents } from '../hooks/useTaskEvents';
@@ -18,7 +18,7 @@ export interface TasksPageViewProps {
   details?: React.ReactNode;
 }
 
-function TaskDetails({ task, onClose }: { task: TaskRecord; onClose: () => void }) {
+function TaskDetails({ task, onClose, children }: { task: TaskRecord; onClose: () => void; children?: React.ReactNode }) {
   return (
     <aside className="task-drawer" role="dialog" aria-label={`任务详情 ${task.id}`}>
       <div className="panel__head">
@@ -27,6 +27,7 @@ function TaskDetails({ task, onClose }: { task: TaskRecord; onClose: () => void 
           关闭
         </button>
       </div>
+      {children}
       <dl className="kv task-details">
         <dt>任务 ID</dt>
         <dd className="mono">{task.id}</dd>
@@ -126,9 +127,14 @@ export function TasksPageView({
 
 function LiveTaskDetails({ taskId, onClose }: { taskId: string; onClose: () => void }) {
   const events = useTaskEvents(taskId);
+  const task = events.task;
   return (
     <section className="task-live-details" aria-label={`任务事件 ${taskId}`}>
-      {events.task ? <TaskDetails task={events.task} onClose={onClose} /> :
+      {task ? <TaskDetails task={task} onClose={onClose}>
+        {task.kind === 'node.push' && task.node_id ? (
+          <p><Link className="link-button" to={`/nodes?detail=${encodeURIComponent(task.node_id)}`}>查看节点运行确认</Link></p>
+        ) : null}
+      </TaskDetails> :
         <div className="panel__head"><h2>任务 {taskId}</h2><button type="button" className="link-button" onClick={onClose}>关闭</button></div>}
       <div className="task-log-panel">
         <h2>任务日志</h2>
