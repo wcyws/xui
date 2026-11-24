@@ -167,6 +167,8 @@ try {
   assert.doesNotMatch(markup(), /online|region|xrayVersion/);
   const coreVersion = () => renderer.root.findByProps({ 'aria-label': 'Xray 目标版本' });
   assert.equal(coreVersion().props.value, 'explicit');
+  assert.deepEqual(renderer.root.findAllByType('a').filter(link => link.children.includes('前往部署应用'))
+    .map(link => link.props.href), Array(2).fill(`/deployments?node_id=${encodeURIComponent(nodeId)}`));
 
   if (process.env.XUI_CORE_SETTINGS_ONLY === '1') {
     const before = { ...stored.document.core };

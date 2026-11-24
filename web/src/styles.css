@@ -714,7 +714,26 @@ pre { max-width: 100%; overflow: auto; }
 .node-list__dot[data-state="ready"] { background: var(--good); }
 .node-list__dot[data-state="not_ready"] { background: var(--warn); }
 .node-list__dot[data-state="offline"] { background: var(--bad); }
+.node-directory { table-layout: fixed; }
 .node-directory :is(th, td) { vertical-align: top; }
+.node-directory th:nth-child(1) { width: 23%; }
+.node-directory th:nth-child(2) { width: 16%; }
+.node-directory th:nth-child(3) { width: 38%; }
+.node-directory th:nth-child(4) { width: 23%; }
+.node-list__management time { display: block; }
+.node-traffic {
+  margin: 0;
+  display: grid;
+  gap: 3px;
+  font-size: 12px;
+}
+.node-traffic > div {
+  display: grid;
+  grid-template-columns: minmax(6.7em, auto) minmax(0, 1fr);
+  gap: 8px;
+}
+.node-traffic dt { color: var(--muted); }
+.node-traffic dd { margin: 0; text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; }
 .node-list__metadata { margin-top: 6px; font-size: 12px; }
 .node-list__metadata dl { margin-block: 6px 0; }
 .node-list__metadata dt { color: var(--muted); }
@@ -759,6 +778,7 @@ pre { max-width: 100%; overflow: auto; }
     background: var(--panel);
   }
   .node-directory td { padding: 0; border: 0; }
+  .node-directory td[aria-label="代理业务用量"] { border-block: 1px solid var(--border); padding-block: 8px; }
   .page :is(section, article, div, dd, input, label, select) { min-width: 0; }
   .kv { grid-template-columns: minmax(0,auto) minmax(0,1fr); }
   .workflow-links { grid-template-columns: 1fr; }

@@ -56,6 +56,11 @@ try {
       nodes = [first, second];
       return response({ ID: first.id, Alias: first.alias, Host: first.host, SSHPort: first.ssh_port, CredentialID: first.credential_id, CreatedAt: timestamp, UpdatedAt: timestamp });
     }
+    const detailNode = nodes.find(node => path === '/api/v1/nodes/' + encodeURIComponent(node.id));
+    if (options.method === 'GET' && detailNode) {
+      assert.equal(options.cache, 'no-store');
+      return response({ node: detailNode, observation: null, read_at: timestamp });
+    }
     if (options.method === 'PATCH') {
       if (delayedSave) return new Promise(resolve => { finishSave = resolve; });
       const patch = JSON.parse(options.body);
@@ -85,11 +90,12 @@ try {
   const change = async (label, value) => { await act(async () => { control(label).props.onChange({ target: { value } }); }); };
   const click = async (label) => { assert.notEqual(button(label).props.disabled, true); await act(async () => { await button(label).props.onClick(); }); };
   await act(async () => { renderer = create(page(restApiClient)); });
-  assert.equal(calls.length, 4); // persisted list, management status and two safe credential consumers
+  assert.equal(calls.length, 5); // persisted list, management status, one detail and two safe credential consumers
   const nodeRow = id => renderer.root.findAllByType('tr').find(row =>
     row.findAllByType('span').some(span => span.children.join('') === id));
   assert.match(JSON.stringify(nodeRow(second.id).findByType('time').props), /2026-10-03T01:02:03Z/);
   assert.equal(nodeRow(second.id).findByProps({ 'data-state': 'not_ready' }).type, 'span');
+  assert.match(markup(), /尚无已保存观察/);
   assert.doesNotMatch(markup(), /different health alias/);
   failManagement = true;
   await click('刷新节点列表');
@@ -259,6 +265,7 @@ try {
     ...restApiClient,
     listNodes: () => { bCalls.push(['list']); return new Promise(resolve => { finishBList = resolve; }); },
     listCredentials: () => { bCalls.push(['credentials']); return new Promise(resolve => { bCredentialReads.push(resolve); }); },
+    getNodeDetail: async id => ({ ok: true, value: { node: { ...bNode, id }, observation: null, read_at: timestamp } }),
     updateNode: async (id, patch) => {
       bCalls.push(['save', id, patch]);
       return { ok: true, value: { ID: bNode.id, Alias: patch.alias, Host: bNode.host, SSHPort: bNode.sshPort, CredentialID: bCredential.id, CreatedAt: timestamp, UpdatedAt: timestamp } };
@@ -515,44 +522,49 @@ try {
   const a = linkedClient('A');
   const b = linkedClient('B');
   const other = { ...bNode, id: second.id, alias: 'other saved node' };
-  const readTargets = () => reads.map(({ source, id }) => [source, id]);
+  const readTargets = (source, id) => reads.filter(read => read.source === source && read.id === id);
   const resolveList = value => act(async () => lists.shift()(value));
   const listed = (...nodes) => resolveList({ ok: true, value: nodes });
-  const resolveDetail = (index, node, marker) => act(async () => reads[index].resolve({
-    ok: true, value: { node, observation: null, read_at: marker },
-  }));
+  const resolveDetails = (source, node, marker) => act(async () => {
+    for (const read of readTargets(source, node.id).filter(read => !read.settled)) {
+      read.settled = true;
+      read.resolve({ ok: true, value: { node, observation: null, read_at: marker } });
+    }
+  });
   const linkedPage = client => React.createElement(ApiProvider, { client }, React.createElement(RouterProvider, { router }));
   const detailsPanels = () => renderer.root.findAllByProps({ 'aria-label': '节点已保存详情' });
   const statusText = () => renderer.root.findAllByProps({ role: 'status' }).map(status => status.children.join('')).join(' ');
   await act(async () => { renderer = create(linkedPage(a)); });
   assert.match(markup(), /正在读取节点/);
-  assert.deepEqual(readTargets(), []);
+  assert.equal(reads.length, 0);
   await resolveList({ ok: false, error: { phase: 'fetch', cause: 'backend_error', message: 'list fixture failed' } });
   assert.match(markup(), /节点列表读取失败/);
-  assert.deepEqual(readTargets(), []);
+  assert.equal(reads.length, 0);
   await click('刷新节点列表');
   await listed(other);
   assert.match(statusText(), /节点 node\/one 不可选/);
   assert.equal(renderer.root.findAllByProps({ id: 'node-quota' }).length, 1);
   assert.equal(detailsPanels().length, 0);
-  assert.deepEqual(readTargets(), []);
+  assert.equal(readTargets('A', first.id).length, 0);
+  assert.equal(readTargets('A', other.id).length, 1);
 
   await click('刷新节点列表');
   await listed(other, bNode);
-  assert.deepEqual(readTargets(), [['A', first.id]]);
+  assert.equal(readTargets('A', first.id).length, 2); // row and linked panel have independent reads
   await act(async () => renderer.update(linkedPage(b)));
   assert.match(markup(), /正在读取节点/);
   assert.equal(detailsPanels().length, 0);
-  await resolveDetail(0, bNode, 'late A detail');
+  await resolveDetails('A', bNode, 'late A detail');
   assert.doesNotMatch(markup(), /late A detail/);
-  assert.deepEqual(readTargets(), [['A', first.id]]);
+  assert.equal(readTargets('B', first.id).length, 0);
   await listed(other, bNode);
-  assert.deepEqual(readTargets(), [['A', first.id], ['B', first.id]]);
+  assert.equal(readTargets('B', first.id).length, 2);
+  assert.equal(readTargets('B', other.id).length, 1);
   await click(`详情 · ${other.id}`);
   assert.equal(router.state.location.search, '?quota=node%2Ftwo');
-  assert.deepEqual(readTargets(), [['A', first.id], ['B', first.id], ['B', other.id]]);
-  await resolveDetail(1, bNode, 'late linked detail');
-  await resolveDetail(2, other, 'manual other detail');
+  assert.equal(readTargets('B', other.id).length, 2);
+  await resolveDetails('B', bNode, 'late linked detail');
+  await resolveDetails('B', other, 'manual other detail');
   assert.doesNotMatch(markup(), /late linked detail/);
   assert.match(markup(), /manual other detail/);
 
@@ -562,27 +574,91 @@ try {
   await act(async () => router.navigate('/nodes'));
   assert.equal(detailsPanels().length, 0);
   await act(async () => router.navigate('/nodes?detail=node%2Fone'));
-  assert.deepEqual(readTargets().at(-1), ['B', first.id]);
+  assert.equal(readTargets('B', first.id).length, 3);
   await click('关闭详情');
   assert.equal(router.state.location.search, '');
-  await resolveDetail(3, bNode, 'late closed detail');
+  await resolveDetails('B', bNode, 'late closed detail');
   assert.equal(detailsPanels().length, 0);
   await click('刷新节点列表');
   await listed(other, bNode);
-  assert.equal(readTargets().length, 4);
+  assert.equal(readTargets('B', first.id).length, 4); // row reread only
   assert.equal(detailsPanels().length, 0);
 
   await act(async () => router.navigate('/nodes?detail=node%2Fone'));
-  assert.deepEqual(readTargets().at(-1), ['B', first.id]);
+  assert.equal(readTargets('B', first.id).length, 5);
   await click('刷新节点列表');
   assert.equal(detailsPanels().length, 0);
-  await resolveDetail(4, bNode, 'late removed detail');
+  await resolveDetails('B', bNode, 'late removed detail');
   await listed(other);
   assert.match(statusText(), /节点 node\/one 不可选/);
   assert.equal(detailsPanels().length, 0);
-  assert.equal(readTargets().length, 5);
+  assert.equal(readTargets('B', first.id).length, 5);
   router.dispose();
   console.log('NodesPage component: current saved list gates linked detail, changing source/target and closing isolate reads PASS');
+
+  await act(async () => renderer.unmount());
+  const trafficNodes = [first, second, ...['missing', 'failed', 'error', 'wrong'].map(suffix => ({ ...first, id: `node/${suffix}` }))];
+  const trafficReadAt = '2026-11-24T03:43:00Z';
+  const countTime = '2026-11-24T03:39:10.123456789Z';
+  const section = value => ({ value, error: null, duration_ns: '1000' });
+  function trafficObservation(node, counts, receivedAt = '2026-11-24T03:42:47.251Z') {
+    return { node_id: node.id, schema_version: 'snapshot.xui/v1', received_at: receivedAt, request_id: 'fixture-observation',
+      system: section({}), xray: section({}), running_config: section(null), certificates: section([]), runtime_confirmation: null,
+      traffic: section({ node_id: node.id, source: 'persisted_node_counters', node: counts, clients: [], inbounds: [], outbounds: [] }) };
+  }
+  const counts = { inbound_total: '9007199254740993123', outbound_total: '37', cycle_usage: '18', updated_at: countTime };
+  const oldReceivedAt = '2026-11-24T03:40:00.001Z';
+  const fixtureDetails = {
+    [first.id]: trafficObservation(first, counts, oldReceivedAt),
+    [second.id]: trafficObservation(second, { ...counts, inbound_total: '0', outbound_total: '0', cycle_usage: '0' }),
+    'node/missing': trafficObservation(trafficNodes[2], null),
+    'node/failed': { ...trafficObservation(trafficNodes[3], counts),
+      traffic: { ...trafficObservation(trafficNodes[3], counts).traffic, error: 'traffic.read_failed' } },
+    'node/wrong': trafficObservation(trafficNodes[5], counts),
+  };
+  fixtureDetails['node/wrong'].traffic.value.node_id = second.id;
+  let holdFirst = false, finishPreviousTraffic;
+  const trafficCalls = [];
+  globalThis.fetch = async (path, options) => {
+    trafficCalls.push([path, options]);
+    if (path === '/api/v1/nodes') return response(trafficNodes);
+    if (path === '/api/v1/dashboard/nodes' || path === '/api/v1/credentials') return response([]);
+    const target = trafficNodes.find(node => path === '/api/v1/nodes/' + encodeURIComponent(node.id));
+    assert.ok(target, path);
+    assert.deepEqual(options, { method: 'GET', cache: 'no-store' });
+    if (target.id === 'node/error') return new Response(JSON.stringify({ ok: false, request_id: 'detail-503',
+      error: { code: 'UNAVAILABLE', message: 'saved record unavailable' } }), { status: 503 });
+    if (target.id === first.id && holdFirst) return new Promise(resolve => { finishPreviousTraffic = resolve; });
+    return response({ node: target, observation: fixtureDetails[target.id], read_at: trafficReadAt });
+  };
+  await act(async () => { renderer = create(page(restApiClient)); });
+  const textContent = entry => typeof entry === 'string' ? entry : entry.children.map(textContent).join(' ');
+  const renderedTraffic = id => textContent(nodeRow(id).findByProps({ 'aria-label': '代理业务用量' })).replace(/\s+/g, ' ');
+  assert.match(renderedTraffic(first.id), /9007199254740993123 B.*37 B.*18 B/);
+  assert.match(renderedTraffic(first.id), /计数更新（UTC）.*123456789Z.*历史观察（超过 90 秒）.*中心接收（UTC）.*03:40:00\.001Z/);
+  assert.deepEqual(nodeRow(second.id).findByProps({ 'aria-label': '代理业务用量' }).findAllByType('dd').slice(0, 3)
+    .map(entry => entry.children.join('')), ['0 B', '0 B', '0 B']);
+  assert.doesNotMatch(renderedTraffic(second.id), /历史观察|9007199254740993123/);
+  assert.match(renderedTraffic('node/missing'), /已保存观察缺少节点计数/);
+  assert.match(renderedTraffic('node/failed'), /流量段采集失败.*traffic.read_failed/);
+  assert.doesNotMatch(renderedTraffic('node/failed'), /9007199254740993123/);
+  assert.match(renderedTraffic('node/error'), /用量读取失败.*UNAVAILABLE.*detail-503/);
+  assert.match(renderedTraffic('node/wrong'), /节点计数来源不匹配/);
+  assert.doesNotMatch(renderedTraffic('node/wrong'), /9007199254740993123/);
+  assert.equal(trafficCalls.filter(([path]) => path.startsWith('/api/v1/nodes/')).length, trafficNodes.length);
+
+  holdFirst = true;
+  await click('刷新节点列表');
+  assert.match(renderedTraffic(first.id), /正在读取用量/);
+  holdFirst = false;
+  fixtureDetails[first.id] = trafficObservation(first, { ...counts, cycle_usage: '42' });
+  await click('刷新节点列表');
+  await act(async () => finishPreviousTraffic(response({ node: first, read_at: trafficReadAt,
+    observation: trafficObservation(first, { ...counts, cycle_usage: '99' }) })));
+  assert.match(renderedTraffic(first.id), /42 B/);
+  assert.doesNotMatch(renderedTraffic(first.id), /99 B/);
+  assert.equal(trafficCalls.every(([, options]) => options.method === 'GET'), true);
+  console.log('Node list traffic: exact current/old/zero values and separate errors, mismatched and late responses PASS');
 } finally {
   if (renderer) await act(async () => renderer.unmount());
   globalThis.fetch = originalFetch;

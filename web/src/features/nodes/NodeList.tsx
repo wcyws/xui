@@ -1,13 +1,17 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Toolbar, status dot, grouped actions and responsive rows adapted from
 // MHSanaei/3x-ui frontend/src/pages/nodes/NodeList.{tsx,css} (2730e4d).
+// Traffic and action placement follow Komari (11332f51e4ca) and
+// Remnawave (20fabab0d788), using XUI's saved observation and routes.
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import type { ApiError, NodeSummary } from '../../api';
+import { useApiClient, type ApiError, type NodeSummary, type Result, type SavedNodeDetail } from '../../api';
 import type { NodeHealthCard } from '../../api/types';
 import { EmptyState, ErrorBlock, Spinner } from '../../components';
 import { stateLabel } from '../../components/taskLabels';
 
 type Management = NodeHealthCard['management'];
+const trafficAgeHintMs = 90_000;
 
 function ManagementStatus({ management, loading, failed }: {
   management?: Management;
@@ -28,12 +32,62 @@ function ManagementStatus({ management, loading, failed }: {
   </>;
 }
 
+function NodeTrafficCell({ id, readable, refreshKey }: { id: string; readable: boolean; refreshKey: number }) {
+  const client = useApiClient();
+  const [read, setRead] = useState<{ client: typeof client; refreshKey: number; result: Result<SavedNodeDetail> } | null>(null);
+  useEffect(() => {
+    setRead(null);
+    if (!readable) return;
+    let active = true;
+    void client.getNodeDetail(id).then(result => {
+      if (active) setRead({ client, refreshKey, result });
+    });
+    return () => { active = false; };
+  }, [client, id, readable, refreshKey]);
+
+  if (!readable) return <span className="muted">等待节点列表确认</span>;
+  if (read?.client !== client || read.refreshKey !== refreshKey) return <span className="muted">正在读取用量…</span>;
+  if (!read.result.ok) {
+    const error = read.result.error;
+    return <details className="node-list__metadata">
+      <summary>用量读取失败</summary>
+      <ErrorBlock title="节点详情读取失败" error={error} />
+      <span className="node-list__secondary">{[error.code, error.requestId].filter(Boolean).join(' · ')}</span>
+    </details>;
+  }
+
+  const { node, observation, read_at } = read.result.value;
+  if (node.id !== id || (observation && observation.node_id !== id)) return <span>节点观察来源不匹配</span>;
+  if (!observation) return <span className="muted">尚无已保存观察</span>;
+
+  const { traffic, received_at, schema_version } = observation;
+  const delayed = Date.parse(read_at) - Date.parse(received_at) > trafficAgeHintMs;
+  const counts = traffic.value.node;
+  return <>
+    {traffic.error !== null ? <span>流量段采集失败 · {traffic.error}</span>
+      : traffic.value.node_id !== id || traffic.value.source !== 'persisted_node_counters' ? <span>节点计数来源不匹配</span>
+        : !counts ? <span className="muted">已保存观察缺少节点计数</span>
+          : <dl className="node-traffic">
+            <div><dt>累计入流量</dt><dd>{counts.inbound_total} B</dd></div>
+            <div><dt>累计出流量</dt><dd>{counts.outbound_total} B</dd></div>
+            <div><dt>本周期用量</dt><dd>{counts.cycle_usage} B</dd></div>
+            <div><dt>计数更新（UTC）</dt><dd><time dateTime={counts.updated_at}>{counts.updated_at}</time></dd></div>
+          </dl>}
+    <span className="node-list__secondary">
+      <span title={`${schema_version} · ${observation.node_id}`}>{delayed ? '历史观察（超过 90 秒）' : '已保存观察'}</span>
+      <br />中心接收（UTC） <time dateTime={received_at}>{received_at}</time>
+    </span>
+  </>;
+}
+
 export function NodeList({
-  nodes, nodesReady, loading, error, management, managementLoading, managementError, deletingNodes, busyNodes,
+  nodes, nodesReady, confirmedNodes, refreshKey, loading, error, management, managementLoading, managementError, deletingNodes, busyNodes,
   managementBlocked, onAdd, onCredentials, onRefresh, onManage, onDetails, onQuota, onDelete,
 }: {
   nodes: NodeSummary[];
   nodesReady: boolean;
+  confirmedNodes: NodeSummary[];
+  refreshKey: number;
   loading: boolean;
   error: ApiError | null;
   management: Map<string, Management>;
@@ -50,6 +104,7 @@ export function NodeList({
   onQuota: (id: string) => void;
   onDelete: (node: NodeSummary) => void;
 }) {
+  const confirmedIds = new Set(confirmedNodes.map(node => node.id));
   return <section className="panel node-list" aria-labelledby="saved-nodes">
     <div className="node-list__toolbar">
       <h2 id="saved-nodes">节点列表</h2>
@@ -66,15 +121,16 @@ export function NodeList({
       <EmptyState>还没有节点。添加节点时可选择已有 SSH 凭据，也可新建凭据。</EmptyState>
     ) : null}
     {nodes.length > 0 ? <>
-      <p className="node-list__source muted">管理状态与时间来自中心保存的节点观察。</p>
+      <p className="node-list__source muted">管理状态和代理用量来自中心保存的节点观察，各自显示原时间。</p>
       <table className="node-table node-directory">
-        <thead><tr><th>节点</th><th>SSH 管理地址</th><th>管理状态</th><th>操作</th></tr></thead>
+        <thead><tr><th scope="col">节点</th><th scope="col">管理状态</th><th scope="col">代理业务用量</th><th scope="col">操作</th></tr></thead>
         <tbody>
           {nodes.map(node => {
             const blocked = !nodesReady || deletingNodes.includes(node.id);
             return <tr key={node.id}>
               <td>
                 <strong>{node.alias}</strong><span className="node-list__secondary mono">{node.id}</span>
+                <span className="node-list__secondary mono">SSH {node.host}:{node.sshPort}</span>
                 <details className="node-list__metadata"><summary>保存信息</summary>
                   <dl>
                     <dt>凭据 ID</dt><dd>{node.credentialId}</dd>
@@ -83,8 +139,8 @@ export function NodeList({
                   </dl>
                 </details>
               </td>
-              <td className="mono">{node.host}:{node.sshPort}</td>
-              <td><ManagementStatus management={management.get(node.id)} loading={managementLoading} failed={!!managementError} /></td>
+              <td className="node-list__management"><ManagementStatus management={management.get(node.id)} loading={managementLoading} failed={!!managementError} /></td>
+              <td aria-label="代理业务用量"><NodeTrafficCell id={node.id} readable={confirmedIds.has(node.id)} refreshKey={refreshKey} /></td>
               <td>
                 <div className="node-list__actions">
                   <button type="button" disabled={blocked || managementBlocked} onClick={() => onManage(node.id)}>管理节点</button>
@@ -92,6 +148,7 @@ export function NodeList({
                   <details className="node-list__more">
                     <summary>更多操作</summary>
                     <div className="node-list__more-actions">
+                      {!blocked && <Link className="link-button" to={`/deployments?node_id=${encodeURIComponent(node.id)}`}>部署应用</Link>}
                       <button type="button" disabled={!nodesReady} onClick={() => onDetails(node.id)}>详情 · {node.id}</button>
                       <button type="button" disabled={blocked} onClick={() => onQuota(node.id)}>设置节点额度 · {node.id}</button>
                       <button type="button" className="danger" disabled={blocked || busyNodes.includes(node.id)} onClick={() => onDelete(node)}>删除节点 · {node.id}</button>

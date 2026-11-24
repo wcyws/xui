@@ -79,6 +79,7 @@ function DraftWorkspace({ nodeId }: { nodeId: string | undefined }) {
     <section className="panel draft-workspace" aria-label="节点配置草稿">
       <h2>节点配置草稿</h2>
       <p className="muted">编辑并保存中心配置。预览或保存后，仍需在部署页手动下发到节点。</p>
+      <p className="muted">当前运行支持 Xray。sing-box 运行尚不可用。</p>
       {nodes.loading ? <Spinner label="正在读取已保存的节点…" /> : null}
       {nodes.error ? <ErrorBlock error={nodes.error} title="已保存节点读取失败" /> : null}
       <label className="draft-node-selector">
@@ -269,7 +270,7 @@ function DraftEditor({ nodeId, onBusy, coreBusy, onCorePending }: { nodeId: stri
         <button type="button" disabled={editorDisabled || !view} onClick={validate}>校验已保存草稿</button>
         <button type="button" disabled={editorDisabled || !view} onClick={compile}>编译已保存草稿</button>
         <button type="button" disabled={editorDisabled || !view} onClick={compare}>与最近确认应用的版本比较</button>
-        <Link className="link-button" to="/deployments">前往部署应用</Link>
+        <Link className="link-button" to={`/deployments?node_id=${encodeURIComponent(nodeId)}`}>前往部署应用</Link>
       </div>
       {view ? <DraftImport nodeId={nodeId} disabled={editorDisabled} hasLocalEdits={changed.length > 0} onConfirm={(file, format) => { void importDraft(file, format); }} /> : null}
       {view ? <RelayPanel client={client} view={view} disabled={!!pending || warpBusy || presetBusy || changed.length > 0} onBusy={relayPending} onSaved={acceptView} /> : null}
@@ -287,6 +288,8 @@ function DraftEditor({ nodeId, onBusy, coreBusy, onCorePending }: { nodeId: stri
         <p className="muted">重新读取会替换本地修改。保存只替换已修改的分组。校验和编译独立读取中心已保存草稿，不会保存本地修改。</p>
         <dl className="kv">
           <dt>节点 ID</dt><dd className="mono">{view.draft.node_id}</dd>
+          <dt>已保存内核</dt><dd>{view.draft.document.core.core_type || '未设置'}</dd>
+          <dt>已保存目标版本</dt><dd>{view.draft.document.core.target_version || '未设置'}</dd>
           <dt>草稿版本</dt><dd>{String(view.draft.draft_version)}</dd>
           <dt>创建时间</dt><dd>{view.draft.created_at}</dd>
           <dt>更新时间</dt><dd>{view.draft.updated_at}</dd>
@@ -307,7 +310,7 @@ function DraftEditor({ nodeId, onBusy, coreBusy, onCorePending }: { nodeId: stri
           onSubmit={(text) => editGroup('inbounds', text)} />
         <InboundDeleteEditor key={`inbound-delete-${formsEditKey}`} nodeId={nodeId} inboundsText={texts.inbounds}
           nodeClients={view.node_clients} disabled={editorDisabled} onSubmit={(text) => editGroup('inbounds', text)} />
-        <Link className="link-button" to="/clients">前往客户端页关联已保存的入站</Link> · <Link to="/deployments">前往部署应用</Link>
+        <Link className="link-button" to="/clients">前往客户端页关联已保存的入站</Link> · <Link to={`/deployments?node_id=${encodeURIComponent(nodeId)}`}>前往部署应用</Link>
         <InboundBasicEditor key={`basic-${formsEditKey}`} client={client} inboundsText={texts.inbounds} outboundsText={texts.outbounds} disabled={editorDisabled}
           onSubmit={(value) => editGroup('inbounds', value)} />
         <InboundRawEditor key={`inbound-raw-${formsEditKey}`} inboundsText={texts.inbounds} disabled={editorDisabled}

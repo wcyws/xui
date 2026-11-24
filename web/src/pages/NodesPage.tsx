@@ -139,7 +139,8 @@ export function NodesPage() {
         onCredentialsChanged={() => setCredentialRefreshKey(v => v + 1)}
         onUpdated={updated} onCreated={() => setRefreshKey(old => old + 1)}
         renderList={actions => <>
-          <NodeList {...actions} nodes={nodes} nodesReady={nodesReady} loading={loading} error={error}
+          <NodeList {...actions} nodes={nodes} nodesReady={nodesReady} confirmedNodes={nodesReady ? data.nodes : []}
+            refreshKey={refreshKey} loading={loading} error={error}
             management={management} managementLoading={!managementResult && !managementError} managementError={managementError}
             deletingNodes={deletingNodes} busyNodes={busyNodes}
             onRefresh={() => setRefreshKey(old => old + 1)}

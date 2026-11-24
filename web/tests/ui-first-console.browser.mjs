@@ -149,6 +149,8 @@ try {
   const nodeResponse = observe(page, 'POST', nodesPath);
   const listResponse = observe(page, 'GET', nodesPath);
   const managementResponse = observe(page, 'GET', cardsPath);
+  const detailResponse = page.waitForResponse(response => response.request().method() === 'GET' &&
+    /^\/api\/v1\/nodes\/[^/]+$/.test(new URL(response.url()).pathname));
   await button('创建节点').click();
   const node = await responseData(nodeResponse, 'node-create.json');
   assert.deepEqual((await nodeResponse).request().postDataJSON(),
@@ -160,9 +162,13 @@ try {
   assert.equal(cards.length, 1);
   assert.equal(cards[0].node_id, node.ID);
   assert.deepEqual(cards[0].management, { state: 'unavailable', observed_at: null });
+  const detail = await responseData(detailResponse, 'node-detail-readback.json');
+  assert.equal(detail.node.id, node.ID);
+  assert.equal(detail.observation, null);
   await dialog.waitFor({ state: 'hidden' });
   const row = page.getByRole('row').filter({ hasText: node.ID });
   await row.getByText('不可用', { exact: true }).waitFor();
+  await row.getByText('尚无已保存观察', { exact: true }).waitFor();
   assert.match(await row.innerText(), /无观测时间/);
   assert.equal(await page.getByLabel('选择管理节点').inputValue(), node.ID);
   await page.getByRole('heading', { name: `管理目标：${input.nodeAlias}` }).waitFor();
@@ -172,6 +178,7 @@ try {
   await narrow.reload();
   const mobileRow = narrow.getByRole('row').filter({ hasText: node.ID });
   await mobileRow.getByText('不可用', { exact: true }).waitFor();
+  await mobileRow.getByText('尚无已保存观察', { exact: true }).waitFor();
   assert.equal(await mobileRow.evaluate(element => getComputedStyle(element).flexDirection), 'column');
   await noHorizontalScroll(narrow);
   await mobileRow.getByText('更多操作', { exact: true }).click();
@@ -277,10 +284,15 @@ try {
     { method: 'POST', path: credentialsPath }, { method: 'POST', path: nodesPath },
     { method: 'PATCH', path: draftPath }, { method: 'POST', path: draftPath + '/compile' },
   ]);
+  await narrow.getByRole('link', { name: '前往部署应用', exact: true }).click();
+  await narrow.waitForURL(base + '/deployments?node_id=' + encodeURIComponent(node.ID));
+  await narrow.waitForFunction(id => document.getElementById('deployment-node')?.value === id, node.ID);
+  await screenshot('mobile-deploy-handoff', narrow);
+  assert.equal(writes().length, 4);
   assert.deepEqual(pageErrors, []);
   await write('result.json', { nodeId: node.ID, credentialId: credential.id, draftVersion: saved.draft_version,
     api: { listen: api.listen, port: api.port }, inbound: { tag: business.tag, listen: business.listen, port: business.port },
-    management: cards[0].management, requestWrites: writes() });
+    management: cards[0].management, observation: detail.observation, deploymentUrl: narrow.url(), requestWrites: writes() });
   console.log(JSON.stringify({ passed: true, nodeId: node.ID, draftVersion: saved.draft_version, out }));
 } finally {
   await write('requests.json', requests);

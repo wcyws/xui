@@ -98,6 +98,19 @@ try {
     await click('刷新');
   };
 
+  await mount(restApiClient, `/deployments?node_id=${encodeURIComponent(nodeId)}`);
+  assert.equal(select().props.value, nodeId);
+  assert.equal(button('下发已保存配置').props.disabled, false);
+  assert.equal(calls.some(([, options]) => options.method === 'POST'), false);
+  await act(async () => renderer.unmount());
+  await mount(restApiClient, '/deployments?node_id=missing');
+  assert.equal(select().props.value, '');
+  assert.equal(button('下发已保存配置').props.disabled, true);
+  assert.match(markup(), /不在当前已保存列表/);
+  assert.equal(calls.some(([, options]) => options.method === 'POST'), false);
+  await act(async () => renderer.unmount());
+  calls.length = 0;
+
   await mount(restApiClient);
   assert.match(markup(), /部署记录读取失败/);
   assert.equal(link('任务记录').props.href, '/tasks');
