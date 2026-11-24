@@ -22,7 +22,7 @@ const core = { core_type: 'xray', target_version: input.targetVersion, api_addre
 const emptyCore = { core_type: '', target_version: '', api_address: '' };
 const pages = [
   ['/', '运行总览'], ['/tasks', '任务记录'], ['/statistics', '用量统计'], ['/nodes', '节点工作区'],
-  ['/xray', 'Xray 配置'], ['/deployments', '部署应用'], ['/clients', '客户端'],
+  ['/xray', '内核配置'], ['/deployments', '部署应用'], ['/clients', '客户端'],
   ['/templates', '配置模板'], ['/export', '导出'], ['/certificates', '证书管理'], ['/system', '系统维护'],
 ];
 const requests = [];
@@ -108,12 +108,12 @@ try {
   await button('关闭菜单', narrow).press('Enter');
   await drawer.waitFor({ state: 'hidden' });
   await toggle.press('Enter');
-  await drawer.getByRole('link', { name: 'Xray 配置', exact: true }).press('Enter');
+  await drawer.getByRole('link', { name: '内核配置', exact: true }).press('Enter');
   await narrow.waitForURL(base + '/xray');
   await drawer.waitFor({ state: 'hidden' });
   assert.equal(await narrow.locator('main').evaluate(element => element === document.activeElement), true);
   await toggle.press('Enter');
-  assert.equal(await activeLink(narrow).textContent(), 'Xray 配置');
+  assert.equal(await activeLink(narrow).textContent(), '内核配置');
   await drawer.getByRole('link', { name: '节点工作区', exact: true }).press('Enter');
   await narrow.waitForURL(base + '/nodes');
   assert.deepEqual(writes(), []);
@@ -202,7 +202,7 @@ try {
 
   const draftPath = `${nodesPath}/${encodeURIComponent(node.ID)}/draft`;
   const firstRead = observe(page, 'GET', draftPath);
-  await row.getByRole('link', { name: 'Xray 配置', exact: true }).click();
+  await row.getByRole('link', { name: '内核配置', exact: true }).click();
   const { draft: before } = await responseData(firstRead, 'draft-before.json');
   assert.equal(before.node_id, node.ID);
   assert.equal(before.draft_version, 1);
@@ -255,7 +255,7 @@ try {
   await page.getByText('草稿已保存到中心。应用到节点前，请手动下发。', { exact: true }).waitFor();
 
   const reopened = observe(narrow, 'GET', draftPath);
-  await mobileRow.getByRole('link', { name: 'Xray 配置', exact: true }).click();
+  await mobileRow.getByRole('link', { name: '内核配置', exact: true }).click();
   const reopenedData = await responseData(reopened, 'draft-reopened.json');
   assert.deepEqual(reopenedData.draft, saved);
   assert.deepEqual(reopenedData.node_clients ?? [], []);

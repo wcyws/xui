@@ -7,6 +7,8 @@ import (
 	"encoding/json"
 	"errors"
 	"time"
+
+	"github.com/wcyws/xui/internal/node/singbox"
 )
 
 type ManagementHealthWriter interface {
@@ -33,10 +35,14 @@ func validateManagementWire(raw json.RawMessage) error {
 	if err := json.Unmarshal(raw, &wire); err != nil {
 		return err
 	}
-	if wire.Value.Health.DBHealthy == nil || wire.Value.Health.CoreHealthy == nil || wire.Value.Health.CoreType != "xray" {
+	if wire.Value.Health.DBHealthy == nil || wire.Value.Health.CoreHealthy == nil || !supportedManagementCore(wire.Value.Health.CoreType) {
 		return errors.New("incomplete management health")
 	}
 	return nil
+}
+
+func supportedManagementCore(coreType string) bool {
+	return coreType == "xray" || coreType == singbox.Type
 }
 
 func (p *NodeSnapshotPoller) saveManagement(ctx context.Context, nodeID string, observation NodeObservation) error {
@@ -44,7 +50,7 @@ func (p *NodeSnapshotPoller) saveManagement(ctx context.Context, nodeID string, 
 		return nil
 	}
 	section := observation.ManagementHealth
-	if section == nil || section.Error != nil || section.Value.NodeID != nodeID || section.Value.ObservedAt.IsZero() || section.Value.ObservedAt.After(time.Now()) || !section.Value.Health.DBHealthy || section.Value.Health.CoreType != "xray" {
+	if section == nil || section.Error != nil || section.Value.NodeID != nodeID || section.Value.ObservedAt.IsZero() || section.Value.ObservedAt.After(time.Now()) || !section.Value.Health.DBHealthy || !supportedManagementCore(section.Value.Health.CoreType) {
 		return p.management.InvalidateManagementHealth(ctx, nodeID)
 	}
 	state := NodeSnapshotStateNotReady

@@ -76,7 +76,7 @@ function SavedConfigPush() {
         <strong>首次下发准备</strong>
         <ol>
           <li>在<a href={selectedNode ? `/nodes?quota=${encodeURIComponent(selectedNode.id)}#node-quota` : '/nodes#saved-nodes'}>节点工作区设置额度与计量方式</a>。</li>
-          <li>在<a href={selectedNode ? `/nodes/${encodeURIComponent(selectedNode.id)}/xray` : '/xray'}>Xray 配置</a>中填写内核类型、目标版本及与初始化一致的 API 地址，添加至少一个业务入站，并保存完整草稿。</li>
+          <li>在<a href={selectedNode ? `/nodes/${encodeURIComponent(selectedNode.id)}/xray` : '/xray'}>内核配置</a>中填写与初始化一致的内核版本和 API 地址，添加业务入站后保存草稿。当前可下发 Xray；sing-box 支持保存和官方校验。</li>
           <li>如需授权客户端，请在<a href="/clients">客户端</a>创建或选择身份，保存该身份与此节点业务入站的绑定。在同一客户端的“客户端额度 B 流量策略”中填写额度、选择启用或停用，保存后回到本页下发。</li>
         </ol>
       </div>

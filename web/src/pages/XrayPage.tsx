@@ -70,7 +70,7 @@ const draftTexts = (draft: NodeDraft): DraftTexts => ({
   core: jsonText(draft.document.core), raw_patch: jsonText(draft.document.raw_patch),
 });
 
-function DraftWorkspace({ nodeId }: { nodeId: string | undefined }) {
+function DraftWorkspace({ nodeId, onCoreRead }: { nodeId: string | undefined; onCoreRead: (type: string) => void }) {
   const nodes = useSystemNodes();
   const client = useApiClient();
   const navigate = useNavigate();
@@ -93,21 +93,21 @@ function DraftWorkspace({ nodeId }: { nodeId: string | undefined }) {
       </label>
       {nodes.data?.length === 0 ? <EmptyState>暂无已保存的节点。</EmptyState> : null}
       {nodeId && nodes.data && !selected ? <EmptyState>在已保存节点列表中找不到所选节点。</EmptyState> : null}
-      {selected ? <ApiDraftEditor client={client} nodeId={selected.id} onBusy={setBusy} /> : null}
+      {selected ? <ApiDraftEditor client={client} nodeId={selected.id} onBusy={setBusy} onCoreRead={onCoreRead} /> : null}
     </section>
   );
 }
 
-function ApiDraftEditor({ client, nodeId, onBusy }: { client: ReturnType<typeof useApiClient>; nodeId: string; onBusy: (busy: boolean) => void }) {
+function ApiDraftEditor({ client, nodeId, onBusy, onCoreRead }: { client: ReturnType<typeof useApiClient>; nodeId: string; onBusy: (busy: boolean) => void; onCoreRead: (type: string) => void }) {
   const target = useRef({ client, nodeId, key: 0 });
   const [coreBusy, setCoreBusy] = useState(false);
   if (target.current.client !== client || target.current.nodeId !== nodeId) {
     target.current = { client, nodeId, key: target.current.key + 1 };
   }
-  return <DraftEditor key={target.current.key} nodeId={nodeId} onBusy={onBusy} coreBusy={coreBusy} onCorePending={setCoreBusy} />;
+  return <DraftEditor key={target.current.key} nodeId={nodeId} onBusy={onBusy} coreBusy={coreBusy} onCorePending={setCoreBusy} onCoreRead={onCoreRead} />;
 }
 
-function DraftEditor({ nodeId, onBusy, coreBusy, onCorePending }: { nodeId: string; onBusy: (busy: boolean) => void; coreBusy: boolean; onCorePending: (busy: boolean) => void }) {
+function DraftEditor({ nodeId, onBusy, coreBusy, onCorePending, onCoreRead }: { nodeId: string; onBusy: (busy: boolean) => void; coreBusy: boolean; onCorePending: (busy: boolean) => void; onCoreRead: (type: string) => void }) {
   const client = useApiClient();
   const [view, setView] = useState<DraftView | null>(null);
   const [texts, setTexts] = useState<DraftTexts | null>(null);
@@ -135,6 +135,7 @@ function DraftEditor({ nodeId, onBusy, coreBusy, onCorePending }: { nodeId: stri
     setView(next);
     setTexts(draftTexts(next.draft));
     setSaved(false);
+    onCoreRead(next.draft.document.core.core_type);
   }
   useEffect(() => {
     let active = true;
@@ -415,8 +416,11 @@ function findRunningTaskForNode(tasks: ReturnType<typeof useTasks>['data'], node
 
 export function XrayPage() {
   const { nodeId } = useParams<{ nodeId: string }>();
+  const [savedCore, setSavedCore] = useState<{ nodeId: string | undefined; type: string } | null>(null);
+  const onCoreRead = useCallback((type: string) => setSavedCore({ nodeId, type }), [nodeId]);
+  const singBox = savedCore?.nodeId === nodeId && savedCore?.type === 'sing-box';
   const node = useNode(nodeId);
-  const xray = useXrayConfig(nodeId);
+  const xray = useXrayConfig(singBox ? undefined : nodeId);
   const tasks = useTasks();
   const runningTaskId = findRunningTaskForNode(tasks.data, nodeId ?? '')?.id;
   const watched = useWatchTask(runningTaskId);
@@ -433,7 +437,7 @@ export function XrayPage() {
         }
       />
 
-      <DraftWorkspace nodeId={nodeId} />
+      <DraftWorkspace nodeId={nodeId} onCoreRead={onCoreRead} />
 
       {!nodeId ? (
         <EmptyState>尚未选择节点。</EmptyState>
@@ -454,8 +458,7 @@ export function XrayPage() {
             <dd>{node.data.region}</dd>
             <dt>地址</dt>
             <dd className="mono">{node.data.address}</dd>
-            <dt>Xray 配置</dt>
-            <dd>{node.data.xrayVersion ?? '—'}</dd>
+            {!singBox ? <><dt>Xray 配置</dt><dd>{node.data.xrayVersion ?? '—'}</dd></> : null}
             <dt>最近在线时间</dt>
             <dd>{node.data.lastSeenAt ?? '—'}</dd>
             {node.data.notes ? (
@@ -468,9 +471,9 @@ export function XrayPage() {
         </section>
       ) : null}
 
-      {xray.loading ? <Spinner label="正在读取 Xray 配置…" /> : null}
-      {xray.error ? <ErrorBlock error={xray.error} title="Xray 配置读取失败" /> : null}
-      {xray.data ? (
+      {!singBox && xray.loading ? <Spinner label="正在读取 Xray 配置…" /> : null}
+      {!singBox && xray.error ? <ErrorBlock error={xray.error} title="Xray 配置读取失败" /> : null}
+      {!singBox && xray.data ? (
         <section className="panel">
           <div className="panel__head">
             <h2>配置快照</h2>

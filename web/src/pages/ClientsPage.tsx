@@ -305,14 +305,14 @@ function BindingEditor({ client, nodeId, node, onAddToZIP, onInvalidate }: { cli
   return <div className="draft-editor">
     <div className="draft-actions">
       <button type="button" disabled={!!pending || unassigning || exporting} onClick={reload}>重新读取已保存的绑定</button>
-      <Link className="link-button" to={`/nodes/${encodeURIComponent(nodeId)}/xray`}>打开 Xray 工作区编译已保存的配置</Link>
+      <Link className="link-button" to={`/nodes/${encodeURIComponent(nodeId)}/xray`}>打开内核配置并编译已保存的草稿</Link>
     </div>
     {pending ? <Spinner label={`${pending}…`} /> : null}
     <OperationError error={error} />
     {error ? <p>尚未确认保存。编辑内容已保留，请先重新读取绑定，核对中心状态后再决定是否保存。</p> : null}
     {view ? <>
       <p role="status">{saved ? '绑定已保存到中心，尚未下发。' : '已读取中心状态，尚未核对节点应用情况。'}</p>
-      <p className="muted">编译独立读取已保存状态。请在 Xray 工作区重新编译以查看此绑定。</p>
+      <p className="muted">编译独立读取已保存状态。请在节点内核配置中重新编译以查看此绑定。</p>
       <form aria-label="保存绑定" onSubmit={save}>
         <fieldset disabled={!!pending || unassigning || exporting} className="client-binding-fields">
           <legend>已保存草稿中的入站</legend>

@@ -8,7 +8,7 @@ import { ApiProvider } from './api';
 
 const groups = [
   { name: '运行监控', links: [['/', '运行总览'], ['/tasks', '任务记录'], ['/statistics', '用量统计']] },
-  { name: '节点管理', links: [['/nodes', '节点工作区'], ['/xray', 'Xray 配置'], ['/deployments', '部署应用']] },
+  { name: '节点管理', links: [['/nodes', '节点工作区'], ['/xray', '内核配置'], ['/deployments', '部署应用']] },
   { name: '配置管理', links: [['/clients', '客户端'], ['/templates', '配置模板'], ['/export', '导出']] },
   { name: '系统运维', links: [['/certificates', '证书管理'], ['/system', '系统维护']] },
 ];
