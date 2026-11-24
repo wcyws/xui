@@ -77,6 +77,7 @@ try {
 
   await click('详情 · ' + target.id);
   assertBoth('244', '11387', firstAt, firstReceived);
+  assert.match(content(detail()), /采样时运行版本：sing-box 1\.14\.4/);
   assert.match(content(row(target.alias)), /持久流量段采集失败/);
   assert.doesNotMatch(content(row(xray.alias)), /内核实例/);
 
@@ -105,6 +106,7 @@ try {
       assert.ok(content(view).includes(label));
       assert.doesNotMatch(content(view), /内核实例上传|内核实例下载/);
     }
+    assert.match(content(detail()), /采样时运行版本：未取得/);
   }
   const valid = instance('244', '11387', firstAt);
   for (const invalid of [{ node_id: xray.id }, { observed_at: '2030-02-30T03:04:05Z' }, { upload_bytes: 9007199254740993 },

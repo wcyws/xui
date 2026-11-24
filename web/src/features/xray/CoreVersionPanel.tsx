@@ -6,6 +6,7 @@ import type { ApiClient } from '../../api/ApiClient';
 import type { ApiError } from '../../api/errors';
 import type { CoreVersions, OfficialCoreVersions, SavedNodeDetail, TaskRecord } from '../../api/types';
 import { ErrorBlock, Spinner } from '../../components';
+import { OfficialCoreVersionList } from '../../components/OfficialCoreVersionList';
 import { normalizeCoreVersion, submitCoreVersion } from './coreVersionFields';
 
 export function CoreVersionPanel({ client, nodeId, coreText, savedTarget, disabled, onSubmit, onPending }: {
@@ -83,9 +84,7 @@ export function CoreVersionPanel({ client, nodeId, coreText, savedTarget, disabl
   {fieldError ? <p role="alert">{fieldError}</p> : null}
   {error ? <ErrorBlock error={error} title="内核版本操作失败" /> : null}
   {selected === '26.9.9' ? <p>26.9.9 使用官方 REALITY 默认设置，取消早期隐含的最低客户端版本 26.3.27。显式 minClientVer 仍然有效。</p> : null}
-  {official ? <div><p>官方版本观测页 · {official.repository} · 读取时间 {official.read_at}</p>
-   <ul>{official.versions.map(v => <li key={v.tag}>{v.tag} · {v.prerelease ? '预发布版' : '正式版'} · {v.supported ? '支持的目标' : '不支持的目标'} · {v.published_at}</li>)}</ul>
-  </div> : null}
+  {official ? <OfficialCoreVersionList observation={official} /> : null}
   {task ? <div><p>安装任务 {task.id}: {stateLabel(task.status)} · {stateLabel(task.phase)}</p>
    <Link to={`/tasks?task_id=${encodeURIComponent(task.id)}`}>打开原安装任务</Link>
    <button type="button" onClick={readTask}>读取安装任务</button>

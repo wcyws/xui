@@ -79,6 +79,7 @@ export function NodeDetails({ node, selectable, onClose }: { node: NodeSummary; 
   const shown = state.generation === generation ? state : undefined;
   const detail = shown?.detail;
   const observation = detail?.observation;
+  const singBoxSample = observation?.sing_box_instance_traffic;
   return <section id="node-details" tabIndex={-1} aria-label="节点已保存详情">
     <h3>详情 · {node.id}</h3>
     <p>历史观察仅表示采集当时的事实，不保证当前在线、就绪、已应用或限制已执行。重读只读取中心已保存记录。</p>
@@ -89,9 +90,10 @@ export function NodeDetails({ node, selectable, onClose }: { node: NodeSummary; 
     {detail ? <>
       <p>本次中心读取完成时间：{detail.read_at}</p>
       {observation ? <p>中心最近收到时间：{observation.received_at}</p> : null}
-      {observation && observation.sing_box_instance_traffic !== undefined ? <>
+      {observation && singBoxSample !== undefined ? <>
         {isHistoricalObservation(observation.received_at, detail.read_at) ? <p>历史观察（超过 90 秒）</p> : null}
-        <SingBoxInstanceTraffic section={observation.sing_box_instance_traffic} />
+        <p>采样时运行版本：{singBoxSample?.error === null && singBoxSample.value ? `sing-box ${singBoxSample.value.core_version}` : '未取得'}</p>
+        <SingBoxInstanceTraffic section={singBoxSample} />
       </> : null}
       <RuntimeConfirmation observation={detail.observation} />
       <h4>中心节点记录</h4><Fields value={detail.node} />

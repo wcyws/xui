@@ -35,10 +35,23 @@ try {
     '26.7.28': { node_release: '', available: true },
     '26.11.9': { node_release: 'v0.1.7-pm07.2', available: false },
   } };
+  const singBoxVersions = {
+    versions: [{ version: '1.14.4', tag: 'v1.14.4', source_commit: 'candidate', prerelease: false, release_id: 421998786 }],
+    read_at: timestamp, bootstrap: { '1.14.4': { node_release: 'v0.1.7-pm07.5', available: true } },
+  };
+  let finishXrayOfficial;
   const response = (data, status = 200) => new Response(JSON.stringify({ ok: true, request_id: 'success', data }), { status });
   globalThis.fetch = async (path, options) => {
     calls.push([path, options]);
     if (path === '/api/v1/core/versions?core=xray&bootstrap=true') return response(bootstrapVersions);
+    if (path === '/api/v1/core/versions?core=sing-box&bootstrap=true') return response(singBoxVersions);
+    if (path === '/api/v1/core/versions/official?core=xray') return new Promise(resolve => { finishXrayOfficial = resolve; });
+    if (path === '/api/v1/core/versions/official?core=sing-box') return response({ repository: 'SagerNet/sing-box', read_at: timestamp,
+      versions: [
+        { tag: 'v1.14.4', prerelease: false, published_at: timestamp, supported: true },
+        { tag: 'v1.15.0-alpha.13', prerelease: true, published_at: timestamp, supported: false },
+      ],
+    });
     if (path === '/api/v1/dashboard/nodes') {
       assert.equal(options.method, 'GET');
       if (failManagement) return new Response(JSON.stringify({ ok: false, request_id: 'management-read-failed',
@@ -239,6 +252,20 @@ try {
   assert.equal(button('开始初始化').props.disabled, true);
   assert.match(markup(), /task\/exact|原目标/);
   assert.equal(calls.filter(([p]) => p.endsWith('/bootstrap')).length, 1);
+  const beforeVersionRead = calls.length;
+  await change('内核类型', 'xray');
+  await click('刷新官方版本');
+  await change('内核类型', 'sing-box');
+  await click('刷新官方版本');
+  await act(async () => finishXrayOfficial(response({ repository: 'XTLS/Xray-core', read_at: timestamp, versions: [] })));
+  assert.match(markup(), /SagerNet\/sing-box/);
+  assert.match(markup(), /v1\.15\.0-alpha\.13.*预发布版.*不支持的目标/);
+  assert.doesNotMatch(markup(), /XTLS\/Xray-core/);
+  assert.equal(control('内核版本').props.value, '1.14.4');
+  assert.deepEqual(calls.slice(beforeVersionRead).map(([path, options]) => [path, options.method]), [
+    ['/api/v1/core/versions?core=xray&bootstrap=true', 'GET'], ['/api/v1/core/versions/official?core=xray', 'GET'],
+    ['/api/v1/core/versions?core=sing-box&bootstrap=true', 'GET'], ['/api/v1/core/versions/official?core=sing-box', 'GET'],
+  ]);
   // Actual page Refresh invalidates the editor while a server Save is in flight.
   delayedSave = true; await change('选择管理节点', first.id); await click('编辑此节点');
   await change('编辑节点名称', 'late save');

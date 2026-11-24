@@ -3,8 +3,9 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { useApiClient, sshTrustChallenge } from '../../api';
 import type { ApiError, CredentialView, CreatedNode, CreateCredentialInput, NodeSummary, Result, SSHTestResult, SSHTrustRequired, TaskRecord } from '../../api';
-import type { CoreVersions, VersionedCore } from '../../api/types';
+import type { CoreVersions, OfficialCoreVersions, VersionedCore } from '../../api/types';
 import { ErrorBlock } from '../../components';
+import { OfficialCoreVersionList } from '../../components/OfficialCoreVersionList';
 import { CredentialDelete } from './CredentialDelete';
 import { CredentialEdit } from './CredentialEdit';
 import { NodeEdit } from './NodeEdit';
@@ -374,7 +375,32 @@ function PersistedNodeManagement({ node, authRevision, refreshKey, editing, onNo
       {core === 'sing-box' ? <p>支持管理初始化与配置校验。业务下发暂不可用，仍需可恢复的节点与用户计量、节点实际施限和运行确认。</p> : null}
       <button disabled={!canBootstrap} onClick={bootstrap}>开始初始化</button>
     </fieldset>
+    {core ? <CoreVersionReadback key={core} core={core} catalog={catalogRead?.ok ? catalogRead.value : null} /> : null}
 
+  </section>;
+}
+
+function CoreVersionReadback({ core, catalog }: { core: VersionedCore; catalog: CoreVersions | null }) {
+  const client = useApiClient();
+  const [read, setRead] = useState(0);
+  const [response, setResponse] = useState<{ client: typeof client; read: number; result: Result<OfficialCoreVersions> } | null>(null);
+  useEffect(() => {
+    if (read === 0) return;
+    let current = true;
+    void client.getOfficialCoreVersions(core).then(result => {
+      if (current) setResponse({ client, read, result });
+    });
+    return () => { current = false; };
+  }, [client, core, read]);
+  const result = response?.client === client && response.read === read ? response.result : null;
+  const pending = read > 0 && !result;
+
+  return <section aria-label="内核版本核对">
+    {catalog ? <p>项目已验证版本：{catalog.versions.map(version => version.tag).join('、')} · 清单读取时间 <time>{catalog.read_at}</time></p> : null}
+    <button type="button" disabled={pending} onClick={() => setRead(read + 1)}>刷新官方版本</button>
+    {pending ? <p role="status">正在读取官方版本…</p> : null}
+    {result?.ok ? <OfficialCoreVersionList observation={result.value} /> : null}
+    {result?.ok === false ? <ErrorBlock error={result.error} title="官方版本读取失败" /> : null}
   </section>;
 }
 
