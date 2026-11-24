@@ -13,6 +13,34 @@ import { OnlineIdentityOverview } from '../features/dashboard/OnlineIdentityOver
 import { ErrorBlock, PageHeader, Pill, Spinner } from '../components';
 import { useDashboardSummary } from '../hooks/useApiData';
 
+const probeStateLabels: Record<string, string> = { success: '成功', blocked: '已阻止', unsupported: '暂不支持' };
+
+const probeReasonLabels: Record<string, string> = {
+  source_timeout: '读取节点运行状态超时',
+  source_cancelled: '已取消读取节点运行状态',
+  source_unavailable: '检查来源不可用',
+  runtime_unknown: '节点运行状态尚未确认',
+  official_client_unavailable: '官方检查客户端不可用',
+  local_listener_unavailable: '本地监听不可用',
+  client_config_unavailable: '检查客户端配置不可用',
+  client_start_failed: '客户端启动失败',
+  client_start_timeout: '等待客户端就绪超时',
+  check_cancelled: '检查已取消',
+  local_proxy_unavailable: '本地代理不可用',
+  http_204: '收到 HTTP 204 响应',
+  proxy_https_request_failed: '代理 HTTPS 请求失败',
+  center_client_quota_exhausted: '中心客户端额度 B 已用尽',
+  runtime_client_ineligible: '节点端客户端额度 B 不可用',
+  runtime_client_blocked: '节点端客户端访问受限',
+  no_applied_revision: '尚无已应用的修订版本',
+};
+
+function probeReasonLabel(reason: string) {
+  if (Object.hasOwn(probeReasonLabels, reason)) return probeReasonLabels[reason];
+  const status = /^target_http_([1-9][0-9]{2})$/.exec(reason)?.[1];
+  return status ? `目标返回 HTTP ${status}` : undefined;
+}
+
 export function DashboardPage() {
   const [refreshKey, refresh] = useState(0);
   useEffect(() => { const timer = setInterval(() => refresh(v => v + 1), 30000); return () => clearInterval(timer); }, []);
@@ -133,11 +161,14 @@ function HealthCard({ card, refreshKey, onRefresh, onDetailRead }: { card: NodeH
     {card.candidates.map(candidate => {
       const record = card.selections.find(s => s.selection.inbound_id === candidate.inbound_id);
       const result = record?.result;
+      const reason = result?.reason ? probeReasonLabel(result.reason) : undefined;
+      const state = result?.state;
+      const stateText = state && Object.hasOwn(probeStateLabels, state) ? probeStateLabels[state] : stateLabel(state || '尚未检查');
       return <div key={candidate.inbound_id}>
         <h4>{candidate.label} ({candidate.inbound_id})</h4>
         {!record ? <p>未选择，尚未检查</p> : <>
           <p>用户 {record.selection.client_id} · {record.selection.advertised.host}:{record.selection.advertised.port}</p>
-          <p>代理： <strong>{result?.state ? stateLabel(result.state) : '尚未检查'}</strong> · {result?.reason ?? '等待读取样本'}</p>
+          <p>代理： <strong>{stateText}</strong> · {result?.reason == null ? '等待读取样本' : <>{reason && `${reason} · `}<code>{result.reason}</code></>}</p>
           <p>观测时间 {result?.observed_at ?? '—'} · 来源修订版本 {result?.revision_id || '不可用'} · 下次自动检查 {record.next_due}</p>
         </>}
       </div>;
