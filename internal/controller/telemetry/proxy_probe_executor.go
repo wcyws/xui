@@ -2,15 +2,21 @@ package telemetry
 
 import (
 	"context"
+	"crypto/sha256"
+	"encoding/hex"
 	"fmt"
-	"golang.org/x/net/proxy"
+	"io"
 	"net"
 	"net/http"
 	"os"
 	"os/exec"
+	"runtime"
 	"strconv"
 	"strings"
 	"time"
+
+	"github.com/wcyws/xui/internal/contracts/coreversions"
+	"golang.org/x/net/proxy"
 )
 
 const ProxyProbeTarget = "https://www.google.com/generate_204"
@@ -22,8 +28,12 @@ func ExecuteProxyProbe(ctx context.Context, source ProbeSource, selection ProbeS
 	ctx, cancel := context.WithTimeout(ctx, 30*time.Second)
 	defer cancel()
 	unavailable := func(reason string) ProbeInput { return ProbeInput{State: "unavailable", Reason: reason} }
+	release, asset, ok := coreversions.ControllerAsset(coreversions.Xray, coreversions.ProxyClient, runtime.GOARCH)
+	if !ok || !matchesProxyProbeDigest(asset.BinarySHA256) {
+		return unavailable("official_client_unavailable")
+	}
 	version, err := exec.CommandContext(ctx, ProxyProbeBinary, "version").Output()
-	if err != nil || !strings.HasPrefix(string(version), "Xray 26.7.28 ") {
+	if err != nil || !strings.HasPrefix(string(version), "Xray "+release.Version+" ") {
 		return unavailable("official_client_unavailable")
 	}
 	listener, err := net.Listen("tcp4", "127.0.0.1:0")
@@ -113,4 +123,16 @@ func ExecuteProxyProbe(ctx context.Context, source ProbeSource, selection ProbeS
 		input.Reason = fmt.Sprintf("target_http_%d", response.StatusCode)
 	}
 	return input
+}
+
+// Verify the packaged digest before executing the official client.
+func matchesProxyProbeDigest(want string) bool {
+	file, err := os.Open(ProxyProbeBinary)
+	if err != nil {
+		return false
+	}
+	defer file.Close()
+	digest := sha256.New()
+	_, err = io.Copy(digest, file)
+	return err == nil && hex.EncodeToString(digest.Sum(nil)) == want
 }

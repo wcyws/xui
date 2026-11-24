@@ -6,7 +6,12 @@ import (
 	"encoding/json"
 )
 
-const Xray = "xray"
+const (
+	Xray          = "xray"
+	SingBox       = "sing-box"
+	ProxyClient   = "proxy_client"
+	ConfigChecker = "config_checker"
+)
 
 type Release struct {
 	Version      string `json:"version"`
@@ -29,8 +34,9 @@ type release struct {
 }
 
 type core struct {
-	Repository string    `json:"repository"`
-	Releases   []release `json:"releases"`
+	Repository string            `json:"repository"`
+	Controller map[string]string `json:"controller"`
+	Releases   []release         `json:"releases"`
 }
 
 //go:embed versions.json
@@ -66,6 +72,13 @@ func LookupAsset(coreType, version, arch string) (Asset, bool) {
 	entry, _ := lookup(coreType, version)
 	asset, ok := entry.Assets[arch]
 	return asset, ok
+}
+
+// ControllerAsset resolves the release pinned to a single Controller purpose.
+func ControllerAsset(coreType, purpose, arch string) (Release, Asset, bool) {
+	entry, _ := lookup(coreType, catalog[coreType].Controller[purpose])
+	asset, ok := entry.Assets[arch]
+	return entry.Release, asset, ok
 }
 
 func HasBinaryDigest(coreType, version, digest string) bool {
