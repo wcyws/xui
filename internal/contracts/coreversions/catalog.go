@@ -68,6 +68,16 @@ func LookupAsset(coreType, version, arch string) (Asset, bool) {
 	return asset, ok
 }
 
+func HasBinaryDigest(coreType, version, digest string) bool {
+	entry, _ := lookup(coreType, version)
+	for _, asset := range entry.Assets {
+		if asset.BinarySHA256 == digest {
+			return true
+		}
+	}
+	return false
+}
+
 func lookup(coreType, version string) (release, bool) {
 	for _, entry := range catalog[coreType].Releases {
 		if entry.Version == version {
