@@ -486,6 +486,31 @@ W 先实读唯一启动链、PRODUCT、适用 ARCHITECTURE/CONFIG_FIELDS、同�
 
 **固定可取与边界。** [controller-2273-dual-core.18](https://github.com/wcyws/xui/releases/tag/controller-2273-dual-core.18) 正式 published non-draft prerelease 458740825，tag/ref 精确产品。产品 e735f926be193d033a322e9ef4fb434338be31ec，安装资产 793471000 / 80,543,681 B / SHA256 dda1b47493519e6791174690f7f1eeb9acae905c3146798853fabc9629602365，6 发行资产官方 HTTPS 全部实际字节读回相同。 原 Alpine3.24.4、两固定官方程序、Node .7 和四不变层，正文固定资产/SHA 的一条 Docker 命令及浏览器入口。原 .17 与 latest、原试用及保全不变。本片唯一 W 生命周期及原结果入口见 [#2298](https://github.com/wcyws/xui/issues/2298)，完整用户目标仍需原 #2271 后继，不提前 merge main 或标等待用户测试。
 
+## 普通 Hysteria2 资格匹配与 Node 正常候选官校 #2299
+
+[直属 5580 本任区间](https://github.com/wcyws/xui/issues/2271#issuecomment-7177211454) · [#1403 主管有限续任](https://github.com/wcyws/xui/issues/1403#issuecomment-7177216247) · [唯一子任务 #2299](https://github.com/wcyws/xui/issues/2299) · [原 draft #2273](https://github.com/wcyws/xui/pull/2273)。稳定 PM07-sing-box-2271 直属 SUPERVISOR，原树 /work/xui/.worktrees/pm07-sing-box-2271，唯一 codex/pm07-sing-box-2271。固定 .18 产品 e735f926、派前 current 8f5d51c5。唯一正式 W07-singbox-hy2-node-2299，assigned /work/xui/.worktrees/worker-pm07-singbox-hy2-node-2299，detached 于本节冻结提交，Sol6.2/max（已核清的窄接口/固定输入）、never/full，root 自有 HOME/CODEX_HOME/auth。16 个原 accepted W 不变。
+
+**本结果与真实缺口。** PRODUCT 的保存/应用、两层 A/B、Core 扩展及原 C23-F09/N06-F01/F02/F03/F04/N07-F04/N08-F06 合同、原 5326 Node 正常入口、.18 普通 HY2 合同均保持。PM 新独立真实迁移 SQLite 的 Client/Binding/Save→CompileFrozen→CreateRevision/GetRevision→同库 GetNodeQuota/实际 B 资格（两来源贡献达到阈值）产生 .18 原生 hysteria2、两 enabled Binding 的稳定名与原密码（另外禁用 Binding 不投影）；B 拒绝者仍为同次编译成员。原 BuildMatchedPolicyBundle 实际 nil：“inbound_memberships[0].protocol is invalid”。现 Node 首次候选过滤仅支持原 VLESS 五字段/name/uuid；原 5326 只证 VLESS 明文，不是本 HY2。相同已发布编译和同一 revision 经现生产 builder/Bundle/Node 正常入口补一个可验收结果，不另造中心旁路或第二策略。
+
+**冻结合同。**
+
+1. C23-F09 的 Protocol 仍是 final compiled native protocol；Xray 原 hysteria、sing-box 实际 hysteria2 不互作 alias。利用已有 CompiledNode.CoreType / Bundle v2 manifest.CoreType（真实 Node target、Core/version 先核），只在明确 sing-box 来源的匹配策略构造、接收候选解码中合法表达 native hysteria2。严格原 4/7/9 字段及 old generic/Xray typed Validate/ValidateFull、JSON encode/decode 的既有合法/非法输入保持；未限定/Xray 的 hysteria2 仍拒绝，Xray hysteria 保原义。不增 wire/schema 字段或别名，不反推 native JSON、修改编译、变更历史/migration、持久 policy 或 Xray/Relay 消费者。临时明确语境须由原真实 Core 来源建立，原 BuildTrafficPolicy 与严格 decoder 复用；不得全局扩 enum。有效文档沿现真实 EligibilityStore.ResolveEligibility 与 EvaluateAllPolicies/EvaluateNodePolicy 保原语义：raw A/mode、B 是种子，已收到的独立 A/B 覆盖对应种子；准确 Node CycleUsage + 同一 now，A 到额父拒绝、B/expiry 原判定；结构/maps/成员及认证来自同一编译，不从最新草稿重编或手造 policy。纯评估无运行写。
+2. 只补 .18 普通单 HY2/TLS 与原 ordinary direct（原 5326 candidate 无额外 DNS/路由 arm）有效候选；复用原 root/route/management/target/Plan guard 及原 name→member 一一对应算法。保持 native hysteria2、tag/listen/listen_port、udp_timeout=60s、原 tls.enabled/certificate_path/key_path 与实际 native user name/password；password 原值大小写敏感，非空、不可重复或错配，不从 UUID/Email 推认证。只保允许成员的原对象，不从策略重造 secret；A 拒绝沿原移除业务 inbound，保管理/出站，其它拒绝不变。原 VLESS 明文过滤及旧无损/拒绝输入保持，不另补 VLESS TLS/WS/gRPC、DNS、其它高级或多入站。目标实际官方 checker 消费该候选与 Node 既有证书/私钥，不回传私钥、另造公共信任或绕过官方校验。
+3. 真实现 xnode deploy apply --json --bundle → UDS → RunAgent/serveSingBoxManagement → ApplyService 独占 receive/target → candidate；同次持久 revision/匹配 Bundle 原 wire（不手编 policy/Bundle、无新 HTTP/Push 绕路）。官方 1.14.4 检查实际通过/拒绝和候选 digest、目标实际管理进程及前后同 boot/config 不变。即使候选通过，原 5415 持久 A/B 未有真实来源，仍 accounting unavailable、整体非零 failed/unknown、apply-config skipped、空 runningRevisionId、无 Complete/实际施限/记录。原上传和 Core 配置、策略/计数/raw、账本、原运行修订及中心正式 Push503 保持。不改变 Node .7、官方发行和既有实际运行/试用。
+
+**精确 tracked 写入范围。**
+
+- internal/contracts/trafficpolicy/trafficpolicy.go、trafficpolicy_test.go 或新 singbox_scope_test.go
+- internal/controller/traffic/matched_policy.go、matched_policy_test.go
+- internal/controller/deployment/collection_bundle.go（仅必要原显式 Core scope 传递）、新 singbox_hy2_candidate_integration_test.go
+- internal/node/deploy/singbox_candidate.go、singbox_effective_config.go、新 singbox_effective_config_test.go
+
+完整适用路径在上，其他生产/测试文件先报真实必要缺项；不得改编译、quota 判定/持久仓库、Bundle header、Push、CLI/Agent注册、官件或版本目录、HTTP/Web、catalog/current。不得删除业务代码（含原 fallback）。Worker 只写本人 assigned 树和 .local；只读明确 PM 保管文件：原官方 .local/first-proof/upstream/sing-box (1264361b...，Linux amd64 native)，.local/hy2-5572/upstream/hysteria-linux-amd64 (907ba8c9...，固定客户端)、.local/toolchain/go 及 .local/pm-validation/gomod（已备工具链/模块）；新 PM .local/hy2-node-5580/tools/root 下解包官方 proot/libtalloc 仅执行文件/库及 namespace-probe/observe.go、observe-probe.py 源可复用（构造本人新根、DB/证书及运行）。上述绝对 PM 根为 /work/xui/.worktrees/pm07-sing-box-2271；禁止读取 PM 封存 oracle、数据库、证书私钥、旧现场或其他 Role 私有内容，不查 capi。使用官方逐请求严格 TLS、所有 Git/wrapper 单次 gc.auto=0 maintenance.auto=false、fetch --no-auto-maintenance。无新 VM/NAS/现场 writer/宿主安装与 daemon。PM 已实测 local private chroot + PRoot 真实 /proc、真实 native management PID/exe/hash/boot、固定 API 的生产 Observe 成功；mount bind 不可用原件保留，不以 simulated /proc 代替。控制 systemctl 仅按本 fixture 实 PID 报告，明说非现场 systemd。
+
+**最小可复查证明。** Worker 在自己预封不同的合成输入、生产保存/同库读、真实 CompileFrozen/CreateRevision(读回) 与真实 A/B reader 经原 BuildMatchedPolicyBundle/原 wire（两稳定 enabled 成员，允许/拒绝均在原 compiled；禁用绑定不入），先 RED 后 GREEN。证明 scoped 新文档与旧 generic/Xray 原四/七/九严格输入回归；原正常 Node CLI/Agent/真实迁移 DB 及原具体 A/B/expiry/CounterRepo 的一个允许+一个拒绝和 Node A 阈值父拒绝（可同原 Bundle 和原独立已收资格覆盖）分别官方 check，候选 SHA 与独立基于 source 及预封资格的 oracle 相符。使用固定未改 official 1.14.4 在另一个独立自有本地窗口消费与 Node 返回 digest 对应的有效配置及该目标真实合成 cert/key，固定客户端仅向自有本地 marker 验真实允许/拒绝，不进行实际业务 Apply 或外部访问；Node A 拒绝证明无业务 listener。清楚区分 seed/实际已收资格和合成账本。保同次 native/Bundle、原状态、官校、非成功 CLI 和退出证据，不泄露公共输出中的认证/私钥；现真实管理进程前后相同。原 Push503 从正常入口定向复查、原 Xray/旧 VLESS 相关回归，不重跑全部16已验子片。交可复跑脚本/原结果/commit与边界，首次真实接缝 checkpoint，完成合同后 delivered 并自然退出。
+
+**本任区间。** W 只到一个上述真实候选结果、最小证明和 exact 提交；发现无法在现 Core discriminant 下无损表达、需改变历史/实际 A/B/Push/证书或运行 revision、现场或明显增加证明/返修、上下文承压，先沿直属 PM 复议。PM 独立自己的已封存 RED/不同输入，同一真实 producer→原 Node 正常入口/实际固定官方判别、原资源与实际结果；然后核适用固定产物、必要 current/catalog、子 Issue/Worker 业务/归档/资源收口。完整 #2271 用户目标及 5415/Push503、真实施限/应用修订、同修订中心代理仍保持，未完成整套中文中心不提前 merge main/PM delivered/等待用户测试。无新获准债，发布及本任到界按 DELIVERY 单独反思。
+
 ## 两内核覆盖与后继
 
 | 能力 | 现有 Xray | sing-box 1.14.4 |
