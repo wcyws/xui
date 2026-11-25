@@ -146,7 +146,7 @@ docker load --input "$XUI_ARCHIVE"
 docker image inspect --format '{{.Id}} {{.Os}}/{{.Architecture}}' "$XUI_IMAGE"
 ```
 
-核上表 save SHA256 和加载的 image ID 后启动。上面普通Docker命令用于已获授权的部署环境。NAS `10.1.2.3` 官方Docker现仅获准中心UI/Controller部署测试，项目文件限test内自建对象；禁止privileged或等价扩权、改daemon/系统设置/用户已有对象，按实际需要最小权限。本项目在授权 test 目录内自建的环境可按最小权限保留，无须用完回收；完整边界以[USER_REQUIREMENTS](../../user/USER_REQUIREMENTS.md#测试资源与宿主边界)为准，旧默认daemon禁用规则不再并行适用。
+核对上表的归档 SHA256 和加载后的镜像 ID，再在获准的部署环境启动。项目 NAS 上的部署、对象保留与清理统一按[测试资源与宿主边界](../../user/USER_REQUIREMENTS.md#测试资源与宿主边界)执行；实际宿主和 gateway 地址见[资源状态](../../core/STATUS.md#测试资源与保管)。
 
 ## 外置运行输入和 HTTP
 
@@ -247,8 +247,8 @@ XUI_CONTROLLER_HTTP_PORT=18032 \
 
 实际 LAN UI 是 `http://10.1.2.3:18032/nodes`，HTTPS 是 `https://10.1.2.3:18432/nodes`；目标 `10.1.2.22/root:22` 是外部 Node，原密码只取受限 profile。正常网页创建独立凭据/Node、fresh SSH 四项 true、System 读取真实 available kernels；两次用户显式固定 apt 各返回原202/queued Task，最终均 succeeded/completed/exit0/raw0、各11条日志，SQL=HTTP=SSE=DOM。整目录DB和原key不变，新container/newbrowser回读零POST、原Task/log全字段不变，随后显式新SSH/System/apt成功。错误有效key导致真实500解密失败，恢复原key新容器继续控制；缺/非法key和TLS缺/错pair均在DB/监听前拒绝。所有Controller正常SIGTERM exit0。
 
-历史#2032使用test内独立Docker29.8.2/RootlessKit2.3.5及host-network/AppArmor-unconfined测试runtime，准确命令、当时权限/证明限制保留在[原Task](workers/controller-docker-deployment.md)和[固定历史说明](https://github.com/wcyws/xui/blob/0e390dc9e2ea5d529d919fdbfead40383f452f22/docs/pm/PM00/CONTROLLER_DEPLOYMENT.md)。这些旧配置不作当前NAS可重放步骤；当前现场权限统一取[USER_REQUIREMENTS](../../user/USER_REQUIREMENTS.md#测试资源与宿主边界)。NAS仅中心UI/Controller部署测试，Node/systemd/Agent/Core及整机高权限测试优先最大授权测试VM，实际清单取[STATUS](../../core/STATUS.md#测试资源与保管)；NAS不能借旧runtime放大权限或改变其他服务/目录/网络/存储。
+历史#2032使用test内独立Docker29.8.2/RootlessKit2.3.5及host-network/AppArmor-unconfined测试runtime，准确命令、当时权限/证明限制保留在[原Task](workers/controller-docker-deployment.md)和[固定历史说明](https://github.com/wcyws/xui/blob/0e390dc9e2ea5d529d919fdbfead40383f452f22/docs/pm/PM00/CONTROLLER_DEPLOYMENT.md)。这些旧配置不作当前NAS可重放步骤；当前现场权限统一取[USER_REQUIREMENTS](../../user/USER_REQUIREMENTS.md#测试资源与宿主边界)。
 
-当前Dockerfile的ENTRYPOINT直接运行xpanel-controller，不需systemd、privileged、宿主Docker socket或宿主系统管理权；Dockerfile未声明USER，默认容器root，现有证明不冒非root/最小权限实跑。未来部署按实际必要权限配置，不因此修改产品Dockerfile或另造验证专项。必要本地DB/key/原输入/证据保留，NAS test 内自建环境按现行授权保留；未知旧对象不删。
+当前Dockerfile的ENTRYPOINT直接运行xpanel-controller，不需systemd、privileged、宿主Docker socket或宿主系统管理权；Dockerfile未声明USER，默认容器root，现有证明不冒非root/最小权限实跑。未来部署按实际必要权限配置，不因此修改产品Dockerfile或另造验证专项。保留复现所需的本地 DB、密钥、原始输入及证据。
 
 原Network证据只证明上述LAN，普通-p映射和公网未实测；测试SAN证书显式信任已验证，不证明生产证书或public客户端信任。公网部署仍须真实可达地址/路由/入站端口、外部SSH出站及正确证书。多架构、公开registry、完整Core/其它业务和旧reboot矩阵不属于原交付；本次只纠正现场权限与历史步骤路由，不扩大部署能力。
