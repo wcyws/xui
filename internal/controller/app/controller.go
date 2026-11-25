@@ -347,6 +347,7 @@ func BuildController(deps Dependencies) (*Controller, error) {
 		TaskLogReader:              taskRepository,
 		TaskListReader:             controllerdashboard.NewRecentTaskReader(taskLister),
 		KernelListReader:           kernelList,
+		CoreServiceLogReader:       domainsystemops.NewCoreServiceLogReader(connectionManager),
 		DashboardSummaryReader:     deps.DashboardSummaryReader,
 		SPA:                        deps.SPA,
 	}

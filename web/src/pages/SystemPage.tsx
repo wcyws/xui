@@ -12,6 +12,7 @@ import { KernelDefaultPanel, type KernelDefaultControl } from '../features/syste
 import { SystemUpgradePanel, type SystemUpgradeControl } from '../features/system/SystemUpgradePanel';
 import type { SystemUpgradeMode } from '../api/types';
 import { CustomCommandPanel, type CustomCommandControl } from '../features/system/CustomCommandPanel';
+import { CoreServiceLogsPanel } from '../features/system/CoreServiceLogsPanel';
 import { CommandPresetsPanel } from '../features/system/CommandPresetsPanel';
 import { NodeRebootPanel, type NodeRebootControl } from '../features/system/NodeRebootPanel';
 import { NetworkTuningPanel, type NetworkTuningControl } from '../features/system/NetworkTuningPanel';
@@ -26,6 +27,7 @@ import type { ReactNode } from 'react';
 export interface SystemPageViewProps {
   controllerRecovery?: ReactNode;
   nodeRecovery?: ReactNode;
+  coreServiceLogs?: ReactNode;
   nodes: AsyncState<NodeSummary[]>;
   kernels: AsyncState<KernelPackage[] | null>;
   selectedNodeId: string;
@@ -46,6 +48,7 @@ export interface SystemPageViewProps {
 export function SystemPageView({
   controllerRecovery,
   nodeRecovery,
+  coreServiceLogs,
   nodes,
   kernels,
   selectedNodeId,
@@ -68,7 +71,7 @@ export function SystemPageView({
     <div className="page">
       <PageHeader
         title="系统维护"
-        subtitle="备份与恢复中心、维护 Debian 内核与软件包，以及管理节点重启、命令、网络和组件清理。"
+        subtitle="备份与恢复中心、维护 Debian 内核与软件包，以及查看节点代理内核服务日志、管理重启、命令、网络和组件清理。"
         actions={
           selectedNode && !nodes.loading && !nodes.error ? (
             <button className="link-button" type="button" onClick={onRefresh}>
@@ -108,6 +111,7 @@ export function SystemPageView({
         </section>
       ) : null}
 
+      {selectedNode && !nodes.loading && !nodes.error ? coreServiceLogs : null}
       {selectedNode && !nodes.loading && !nodes.error ? nodeRecovery : null}
       {nodeDD ? <NodeDDPanel node={selectedNode && !nodes.loading && !nodes.error ? selectedNode : undefined} control={nodeDD} /> : null}
 
@@ -531,6 +535,7 @@ export function SystemPage() {
     <SystemPageView
       controllerRecovery={<ControllerRecoveryPanel pending={aptState.pending} beginRequest={beginRecoveryRequest} />}
       nodeRecovery={selectedNode ? <NodeRecoveryPanel key={JSON.stringify([selectedNode.id, selectedNode.host, selectedNode.sshPort, selectedNode.credentialId, selectedNode.updatedAt])} node={selectedNode} pending={aptState.pending} beginRequest={beginRecoveryRequest} /> : null}
+      coreServiceLogs={selectedNode ? <CoreServiceLogsPanel key={JSON.stringify([selectedNode.id, selectedNode.host, selectedNode.sshPort, selectedNode.credentialId, selectedNode.updatedAt])} node={selectedNode} client={client} /> : null}
       nodeDD={{ ...ddFields, pending: aptState.pending, reading: ddReading, review: selectedDD?.review ?? null, task: ddTask, error: ddError?.source === client && ddError.generation === current.current.generation ? ddError.error : null,
         onOS: osVersion => changeDD({ osVersion }), onDisk: disk => changeDD({ disk }), onRelease: release => changeDD({ release }), onCore: coreVersion => changeDD({ coreVersion }), onAPI: apiAddress => changeDD({ apiAddress }), onTaskID: taskId => changeDD({ taskId }, true), onWithoutBackup: withoutBackup => changeDD({ withoutBackup }),
         onRead: readDD, onReview: () => reviewDD(false), onReviewResume: () => reviewDD(true), onCancel: () => { if (!pending.current) invalidateDD(); }, onConfirm: confirmDD }}

@@ -2,7 +2,7 @@ import type { DraftExportAttachment, DraftExportFormat, DraftImportFormat } from
 import type { CommandPreset, CommandPresetInput, CommandPresetDelete } from './types';
 import type { CFXHTTPPreset, CFXHTTPPresetInput, HostnameBindingInput } from '../features/certificates/types';
 import type { DNSRecords, DNSUpsertInput } from './types';
-import type { CoreVersions, OfficialCoreVersions } from './types';
+import type { CoreServiceLogs, CoreVersions, OfficialCoreVersions, VersionedCore } from './types';
 import type { WARPImportInput, WARPParameters } from './types';
 import type { RelayView, RelayCreate, RelayConnection, RelayMutation } from './types';
 import type { CloudflareProvider, CreateCloudflareProvider, CertificateHostname, CreateCertificateHostname, CertificateProfile, CreateCertificateProfile, CertificateStatus } from './types';
@@ -148,6 +148,10 @@ class UnavailableApiClient implements ApiClient {
   }
 
   getKernelDefault(_nodeId: string): Promise<Result<KernelDefaultState>> {
+    return unavailable();
+  }
+
+  getCoreServiceLogs(_nodeId: string, _core: VersionedCore): Promise<Result<CoreServiceLogs>> {
     return unavailable();
   }
 

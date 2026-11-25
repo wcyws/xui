@@ -111,6 +111,12 @@ XUI Node .4 执行一次 systemd 启动，先有界读取轻量 Probe，再用�
 
 打开「节点工作区」，在「节点接入」选择管理节点及「内核类型」，点击「刷新官方版本」。该区同时列出官方仓库、发行时间、正式／预发布标记、目录支持标记和本次读取时间。对照「项目已验证版本」与「初始化管理环境」的内核和组件配对。当前 sing-box 初始化配对为 1.14.4／`v0.1.7-pm07.5`，Xray 新版为 26.11.9／`v0.1.7-pm07.3`。旧 Xray 目标沿其原用途显示。从同一 sing-box 节点行打开「更多操作 → 详情」，核「采样时运行版本」「节点采样（UTC）」以及中心接收时间。超过现有时效的记录按历史观察读。需要回看初始化时，在「任务记录」打开原任务，按任务时间与回执核对。 [版本清单](../../../../internal/contracts/coreversions/versions.json) · [本段决定](https://github.com/wcyws/xui/issues/2271#issuecomment-7142585536)
 
+### 从中心读代理内核服务日志
+
+在「系统维护」选择已保存管理节点，在「代理内核服务日志」选择实际所需的内核并点击「读取服务日志」。`GET /api/v1/nodes/{id}/system/core-logs?core=sing-box` 同样支持 `core=xray`；选择分别映射唯一固定的 `sing-box.service`、`xray.service`。Controller 的 `CoreServiceLogReader` 直接消费原 `systemops.CommandRunner` 和共享认证 SSH，以 `journalctl -u <固定单元> -n 50 --no-pager --utc -o short-iso-precise` 读取所选节点；响应为 `node_id/core/unit/read_at/content`，节点原生日志时间和中心读取 UTC 分别展示。保留远端真实退出与无日志结果，读取失败不显示上次结果为本次。无需升级 Node 组件，不创建命令 Task、不会重启、保存或应用配置，不改变正式 Push、A/B 或运行修订；普通任务日志继续用原 Task 路径。P0 Node 本机 `ReadRecentLogs` 不改。[5402 区间](https://github.com/wcyws/xui/issues/2271#issuecomment-7150242964)
+
+复用原 XUI 认证 SSH、系统维护节点选择及固定单元的原生 journal 读取。已登记 3x-ui `2730e4d0` 的 [GetLogs](https://github.com/MHSanaei/3x-ui/blob/2730e4d0/internal/web/service/server.go) 和 [LogModal](https://github.com/MHSanaei/3x-ui/blob/2730e4d0/frontend/src/pages/index/LogModal.tsx) 采用固定服务、有限行数和手动刷新；上游 `05e8f172` 的同函数已核，沿 XUI 现请求 context 与 SSH cancellation，不引入本机 `x-ui` 面板日志、过滤和自动刷新。sing-box 固定单元取 [官方 1.14.4 配置](https://github.com/SagerNet/sing-box/blob/c005f35300ce76427dc285481ec5695f5b179cd2/release/config/sing-box.service) 和 XUI `internal/node/singbox/assets.go`，不是 Task stdout。固定 .3 独立浏览器只能查通用命令及 Task；本段只接该远端日志读路径。
+
 ## 两内核覆盖与后继
 
 | 能力 | 现有 Xray | sing-box 1.14.4 |

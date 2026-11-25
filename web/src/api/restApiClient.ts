@@ -2,7 +2,7 @@ import type { DraftExportAttachment, DraftExportFormat, DraftImportFormat } from
 import type { CommandPreset, CommandPresetInput, CommandPresetDelete } from './types';
 import type { CFXHTTPPreset, CFXHTTPPresetInput, HostnameBindingInput } from '../features/certificates/types';
 import type { DNSRecords, DNSUpsertInput } from './types';
-import type { CoreVersions, OfficialCoreVersions, VersionedCore } from './types';
+import type { CoreServiceLogs, CoreVersions, OfficialCoreVersions, VersionedCore } from './types';
 import type { WARPImportInput, WARPParameters } from './types';
 import type { RelayView, RelayCreate, RelayConnection, RelayMutation } from './types';
 import type { CloudflareProvider, CreateCloudflareProvider, CertificateHostname, CreateCertificateHostname, CertificateProfile, CreateCertificateProfile, CertificateStatus } from './types';
@@ -1043,6 +1043,12 @@ class RestApiClient implements ApiClient {
   getKernelDefault(nodeId: string): Promise<Result<KernelDefaultState>> {
     return onboardingRequest(`${NODES_PATH}/${encodeURIComponent(nodeId)}/system/kernel/default`, 'GET',
       (v): v is KernelDefaultState => isKernelDefaultState(v) && v.node_id === nodeId);
+  }
+
+  getCoreServiceLogs(nodeId: string, core: VersionedCore): Promise<Result<CoreServiceLogs>> {
+    return onboardingRequest(`${NODES_PATH}/${encodeURIComponent(nodeId)}/system/core-logs?core=${encodeURIComponent(core)}`, 'GET',
+      (v): v is CoreServiceLogs => isObject(v) && v.node_id === nodeId && v.core === core && v.unit === `${core}.service` &&
+        isTimestamp(v.read_at) && v.read_at.endsWith('Z') && typeof v.content === 'string');
   }
 
   setDefaultKernel(nodeId: string, selection: KernelDefaultSelection): Promise<Result<TaskRecord>> {

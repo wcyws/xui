@@ -2,7 +2,7 @@ import type { DraftExportAttachment, DraftExportFormat, DraftImportFormat } from
 import type { CommandPreset, CommandPresetInput, CommandPresetDelete } from './types';
 import type { DNSRecords, DNSUpsertInput } from './types';
 import type { CFXHTTPPreset, CFXHTTPPresetInput, HostnameBindingInput } from '../features/certificates/types';
-import type { CoreVersions, OfficialCoreVersions } from './types';
+import type { CoreServiceLogs, CoreVersions, OfficialCoreVersions, VersionedCore } from './types';
 import type { WARPImportInput } from './types';
 import type { RelayView, RelayCreate, RelayConnection, RelayMutation } from './types';
 import type { CloudflareProvider, CreateCloudflareProvider, CertificateHostname, CreateCertificateHostname, CertificateProfile, CreateCertificateProfile, CertificateStatus } from './types';
@@ -273,6 +273,10 @@ class MockApiClient implements ApiClient {
 
   getKernelDefault(nodeId: string): Promise<Result<KernelDefaultState>> {
     return unavailableApiClient.getKernelDefault(nodeId);
+  }
+
+  getCoreServiceLogs(nodeId: string, core: VersionedCore): Promise<Result<CoreServiceLogs>> {
+    return unavailableApiClient.getCoreServiceLogs(nodeId, core);
   }
 
   setDefaultKernel(nodeId: string, selection: KernelDefaultSelection): Promise<Result<TaskRecord>> {

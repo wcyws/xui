@@ -1258,6 +1258,13 @@ export interface RelayMutation {
 
 export interface CoreVersion { version: string; tag: string; source_commit: string; prerelease: boolean; release_id: number }
 export type VersionedCore = 'xray' | 'sing-box';
+export interface CoreServiceLogs {
+  node_id: string;
+  core: VersionedCore;
+  unit: 'xray.service' | 'sing-box.service';
+  read_at: string;
+  content: string;
+}
 export interface CoreVersions {
   versions: CoreVersion[];
   read_at: string;
