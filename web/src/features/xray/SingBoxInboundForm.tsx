@@ -4,15 +4,47 @@ import { Link } from 'react-router-dom';
 import { appendInbound } from './inboundCreateFields';
 import { appendOutbound } from './outboundCreateFields';
 import { readProxyOutbounds } from './outboundProxyFields';
-import { readXHTTPInbounds } from './xhttpFields';
+import { certificateFields, tlsFields } from './tlsFields';
+import { readXHTTPInbounds, type FieldDefinition } from './xhttpFields';
 
 type TransportChoice = 'raw' | 'ws' | 'grpc';
 type OrdinaryTransport = { kind: 'raw' } | { kind: 'ws'; path: string } | { kind: 'grpc'; serviceName: string };
+type OrdinarySecurity = { kind: 'none' } | { kind: 'tls'; certificatePath: string; keyPath: string };
 const isObject = (value: unknown): value is Record<string, unknown> =>
   value !== null && typeof value === 'object' && !Array.isArray(value) && !isLosslessNumber(value);
 const neutralNumber = (value: unknown) => value == null || value === 0 || (isLosslessNumber(value) && String(value) === '0');
 // Keep the path literal in both the HTTP request target and the decoded URL.Path.
 const validWSPath = (value: string) => value.startsWith('/') && !/[^A-Za-z0-9\/._~!$&'()*+,;=:@\[\]-]/.test(value);
+const absoluteNodePath = (value: string) => value.startsWith('/');
+
+function neutralTLSField(value: unknown, field: FieldDefinition | undefined): boolean {
+  switch (field?.kind) {
+    case 'string': return value == null || value === '';
+    case 'boolean': return value == null || value === false;
+    case 'strings': return value == null || (Array.isArray(value) && value.length === 0);
+    case 'uint64': return neutralNumber(value);
+    default: return false;
+  }
+}
+
+function ordinarySecurity(inbound: ReturnType<typeof readXHTTPInbounds>[number] | undefined): OrdinarySecurity | null {
+  if (!inbound) return { kind: 'none' };
+  const config = inbound.security;
+  if (!isObject(config) || (config.Kind !== 'none' && config.Kind !== 'tls') || config.Reality != null ||
+      Object.keys(config).some(key => !['Kind', 'TLS', 'Reality'].includes(key))) return null;
+  if (config.Kind === 'none') return config.TLS == null ? { kind: 'none' } : null;
+  const tls = config.TLS;
+  if (!isObject(tls) || !Array.isArray(tls.Certificates) || tls.Certificates.length !== 1 ||
+      Object.entries(tls).some(([key, value]) => key === 'ServerName' ? value != null && typeof value !== 'string' :
+        key !== 'Certificates' && !neutralTLSField(value, tlsFields.find(field => field.name === key)))) return null;
+  const cert = tls.Certificates[0];
+  if (!isObject(cert) || typeof cert.certificateFile !== 'string' || !absoluteNodePath(cert.certificateFile) ||
+      typeof cert.keyFile !== 'string' || !absoluteNodePath(cert.keyFile) ||
+      (cert.usage != null && cert.usage !== '' && cert.usage !== 'encipherment') ||
+      Object.entries(cert).some(([key, value]) => !['certificateFile', 'keyFile', 'usage'].includes(key) &&
+        !neutralTLSField(value, certificateFields.find(field => field.name === key)))) return null;
+  return { kind: 'tls', certificatePath: cert.certificateFile, keyPath: cert.keyFile };
+}
 
 function ordinaryTransport(inbound: ReturnType<typeof readXHTTPInbounds>[number] | undefined): OrdinaryTransport | null {
   if (!inbound) return { kind: 'raw' };
@@ -59,12 +91,13 @@ export function SingBoxInboundForm({ inboundsText, outboundsText, disabled, onCh
     const inbound = inbounds[0];
     const outbound = outbounds[0];
     const initialTransport = ordinaryTransport(inbound);
+    const initialSecurity = ordinarySecurity(inbound);
     if (inbounds.length > 1 || outbounds.length > 1 || (inbound && inbound.protocol !== 'vless') ||
         (outbound && outbound.protocol !== 'freedom') || initialTransport === null) {
       return <p role="status">此草稿超出普通 VLESS RAW / WebSocket / gRPC 表单的编辑范围。原配置仍可在高级 JSON 编辑中查看。</p>;
     }
-    return <InboundFields key={`${inboundsText}\n${outboundsText}`} inbound={inbound} outbound={outbound} initialTransport={initialTransport} disabled={disabled}
-      onSubmit={(tag, listen, port, outboundTag, kind, path, serviceName) => {
+    return <InboundFields key={`${inboundsText}\n${outboundsText}`} inbound={inbound} outbound={outbound} initialTransport={initialTransport} initialSecurity={initialSecurity} disabled={disabled}
+      onSubmit={(tag, listen, port, outboundTag, kind, path, serviceName, choice) => {
         const nextOutbounds = outbound ? [{ ...outbound, tag: outboundTag }] : readProxyOutbounds(appendOutbound('[]', 'freedom', outboundTag));
         const nextIn = inbound ?? readXHTTPInbounds(appendInbound('[]', { protocol: 'vless', tag, port, transport: kind, security: 'none', decryption: 'none', flow: '' }))[0];
         const baseTransport = nextIn.transport.Kind === kind ? nextIn.transport :
@@ -72,7 +105,18 @@ export function SingBoxInboundForm({ inboundsText, outboundsText, disabled, onCh
         const transport = kind === 'raw' ? baseTransport : kind === 'ws'
           ? { ...baseTransport, WS: { ...baseTransport.WS as Record<string, unknown>, Path: path } }
           : { ...baseTransport, GRPC: { ...baseTransport.GRPC as Record<string, unknown>, ServiceName: serviceName } };
+        // Preserve existing TLS metadata/neutral fields on ordinary path edits.
+        // An unsupported saved security arm is never rewritten by this form.
+        let security = nextIn.security;
+        if (choice?.kind === 'none' && initialSecurity?.kind === 'tls') security = { Kind: 'none' };
+        if (choice?.kind === 'tls') {
+          const config = initialSecurity?.kind === 'tls' ? nextIn.security as Record<string, unknown> : { Kind: 'tls', TLS: {} };
+          const tls = config.TLS as Record<string, unknown>;
+          const cert = initialSecurity?.kind === 'tls' ? (tls.Certificates as Record<string, unknown>[])[0] : {};
+          security = { ...config, TLS: { ...tls, Certificates: [{ ...cert, certificateFile: choice.certificatePath, keyFile: choice.keyPath }] } };
+        }
         const nextInbound = { ...nextIn, tag, listen, port, transport,
+          ...(choice ? { security } : {}),
           ...(!inbound || !outbound ? { default_outbound_id: nextOutbounds[0].id } : {}) };
         onChange(stringify([nextInbound], null, 2)!, stringify(nextOutbounds, null, 2)!);
       }} />;
@@ -81,12 +125,13 @@ export function SingBoxInboundForm({ inboundsText, outboundsText, disabled, onCh
   }
 }
 
-function InboundFields({ inbound, outbound, initialTransport, disabled, onSubmit }: {
+function InboundFields({ inbound, outbound, initialTransport, initialSecurity, disabled, onSubmit }: {
   inbound: ReturnType<typeof readXHTTPInbounds>[number] | undefined;
   outbound: ReturnType<typeof readProxyOutbounds>[number] | undefined;
   initialTransport: OrdinaryTransport;
+  initialSecurity: OrdinarySecurity | null;
   disabled: boolean;
-  onSubmit: (tag: string, listen: string, port: number, outboundTag: string, kind: TransportChoice, path: string, serviceName: string) => void;
+  onSubmit: (tag: string, listen: string, port: number, outboundTag: string, kind: TransportChoice, path: string, serviceName: string, security: OrdinarySecurity | null) => void;
 }) {
   const [tag, setTag] = useState(inbound?.tag ?? '');
   const [listen, setListen] = useState(typeof inbound?.listen === 'string' ? inbound.listen : '');
@@ -95,8 +140,12 @@ function InboundFields({ inbound, outbound, initialTransport, disabled, onSubmit
   const [kind, setKind] = useState<TransportChoice>(initialTransport.kind);
   const [path, setPath] = useState(initialTransport.kind === 'ws' ? initialTransport.path : '/');
   const [serviceName, setServiceName] = useState(initialTransport.kind === 'grpc' ? initialTransport.serviceName : '');
+  const [securityKind, setSecurityKind] = useState<OrdinarySecurity['kind']>(initialSecurity?.kind ?? 'none');
+  const [certificatePath, setCertificatePath] = useState(initialSecurity?.kind === 'tls' ? initialSecurity.certificatePath : '');
+  const [keyPath, setKeyPath] = useState(initialSecurity?.kind === 'tls' ? initialSecurity.keyPath : '');
   const validPort = /^\d+$/.test(port) && Number(port) > 0 && Number(port) <= 65535;
   const validPath = kind !== 'ws' || validWSPath(path);
+  const validSecurity = securityKind !== 'tls' || (kind === 'raw' && absoluteNodePath(certificatePath) && absoluteNodePath(keyPath));
   return <fieldset className="inbound-xhttp-form" disabled={disabled}>
     <legend>sing-box 普通 VLESS</legend>
     <label>入站标签<input value={tag} onChange={event => setTag(event.target.value)} /></label>
@@ -105,11 +154,23 @@ function InboundFields({ inbound, outbound, initialTransport, disabled, onSubmit
     <label>传输方式<select value={kind} onChange={event => setKind(event.target.value as TransportChoice)}><option value="raw">RAW（TCP）</option><option value="ws">WebSocket</option><option value="grpc">gRPC</option></select></label>
     {kind === 'ws' ? <label>WebSocket 路径<input value={path} onChange={event => setPath(event.target.value)} /></label> : null}
     {kind === 'grpc' ? <label>gRPC 服务名<input value={serviceName} onChange={event => setServiceName(event.target.value)} /></label> : null}
+    {initialSecurity === null ? <p role="status">已保存的安全配置超出普通 TLS 编辑范围。原值保留，请在高级 JSON 编辑中修改。</p> : <>
+      <label>安全方式<select value={securityKind} onChange={event => setSecurityKind(event.target.value as OrdinarySecurity['kind'])}>
+        <option value="none">None（无 TLS）</option><option value="tls" disabled={kind !== 'raw'}>TLS</option>
+      </select></label>
+      {securityKind === 'tls' ? <>
+        <label>证书文件路径<input value={certificatePath} onChange={event => setCertificatePath(event.target.value)} /></label>
+        <label>私钥文件路径<input value={keyPath} onChange={event => setKeyPath(event.target.value)} /></label>
+        <p className="muted">填写目标节点现有的绝对文件路径，仅保存引用，不上传证书或私钥。节点侧官方校验暂不可用。</p>
+        {kind !== 'raw' ? <p role="alert">普通 TLS 仅支持 RAW（TCP）；请恢复 RAW 或明确选择 None。</p> : !validSecurity ? <p role="alert">证书与私钥均须填写绝对路径。</p> : null}
+      </> : null}
+    </>}
     <label>直接出站标签<input value={outboundTag} onChange={event => setOutboundTag(event.target.value)} /></label>
     {port && !validPort ? <p role="alert">监听端口须为 1 至 65535 的整数。</p> : null}
     {!validPath ? <p role="alert">WebSocket 须填写以 / 开头的普通路径，不含查询、片段或需编码的字符。</p> : null}
-    <button type="button" disabled={!tag.trim() || !listen.trim() || !validPort || !outboundTag.trim() || !validPath}
-      onClick={() => onSubmit(tag.trim(), listen.trim(), Number(port), outboundTag.trim(), kind, path, serviceName)}>更新本地草稿</button>
+    <button type="button" disabled={!tag.trim() || !listen.trim() || !validPort || !outboundTag.trim() || !validPath || !validSecurity}
+      onClick={() => onSubmit(tag.trim(), listen.trim(), Number(port), outboundTag.trim(), kind, path, serviceName,
+        initialSecurity === null ? null : securityKind === 'tls' ? { kind: 'tls', certificatePath, keyPath } : { kind: 'none' })}>更新本地草稿</button>
     <p className="muted">保存后，在<Link to="/clients">客户端</Link>为此节点的入站关联已有身份，再校验已保存草稿。</p>
   </fieldset>;
 }

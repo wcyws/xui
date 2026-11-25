@@ -14,6 +14,7 @@ const vite = await createServer({
 });
 const proofDir = process.env.XUI_WS_PROOF_DIR;
 const grpcProofDir = process.env.XUI_GRPC_PROOF_DIR;
+const tlsProofDir = process.env.XUI_TLS_PROOF_DIR;
 const path = '/ws-w07/edge+A;v=2';
 const serviceName = '  w07-grpc.leaf  ';
 let renderer;
@@ -139,6 +140,7 @@ try {
   const otherFields = { inbounds: [{ ...reopenedGrpc.inbounds[0], default_outbound_id: 'kept-reference',
     security: { Kind: 'tls', TLS: { ServerName: 'kept.example.test' } } }], outbounds: reopenedGrpc.outbounds };
   await open(otherFields);
+  assert.match(JSON.stringify(renderer.toJSON()), /安全配置超出.*编辑范围/);
   await change('传输方式', 'ws', 'select');
   await click();
   assert.deepEqual(submissions.at(-1), { inbounds: [{ ...otherFields.inbounds[0], transport: { Kind: 'ws', WS: { Path: '/' } } }], outbounds: otherFields.outbounds });
@@ -169,6 +171,110 @@ try {
   }
   assert.equal(submissions.length, beforeUnsupported);
   console.log('sing-box VLESS form: exact gRPC service name (including empty), pending WS/gRPC choices, saved-form reload, explicit matching arm switch, unsupported fields/arms preserved: PASS');
+
+  // Separate ordinary RAW/TLS inputs; submit through the real form and keep
+  // the original typed carrier and explicit local-update boundary.
+  const pairDir = tlsProofDir ?? '/srv/synthetic-w07-tls';
+  const manualCert = join(pairDir, 'manual-aster.crt');
+  const manualKey = join(pairDir, 'manual-aster.key');
+  const boundCert = join(pairDir, 'bound-orchid.crt');
+  const boundKey = join(pairDir, 'bound-orchid.key');
+  const publicName = 'orchid-2289.example.test';
+  await open({ inbounds: [], outbounds: [] });
+  await change('入站标签', 'orchid-raw-2289');
+  await change('监听 IP', '127.0.0.1');
+  await change('监听端口', '31891');
+  await change('直接出站标签', 'orchid-direct-2289');
+  assert.equal(control('安全方式', 'select').props.value, 'none');
+  await click();
+  const rawTLSFixture = submissions.at(-1);
+  assert.deepEqual(rawTLSFixture.inbounds[0].security, { Kind: 'none' });
+  await open(rawTLSFixture);
+  const beforeTLS = submissions.length;
+  await change('安全方式', 'tls', 'select');
+  assert.equal(control('证书文件路径').props.value, '');
+  assert.equal(control('私钥文件路径').props.value, '');
+  await change('证书文件路径', 'relative.crt');
+  await change('私钥文件路径', manualKey);
+  assert.equal(submit().props.disabled, true);
+  await change('证书文件路径', manualCert);
+  for (const kind of ['ws', 'grpc']) {
+    await change('传输方式', kind, 'select');
+    assert.equal(control('安全方式', 'select').props.value, 'tls');
+    assert.equal(submit().props.disabled, true);
+    assert.match(JSON.stringify(renderer.toJSON()), /TLS.*仅支持 RAW/);
+  }
+  await change('传输方式', 'raw', 'select');
+  assert.equal(control('证书文件路径').props.value, manualCert);
+  assert.equal(control('私钥文件路径').props.value, manualKey);
+  assert.equal(submissions.length, beforeTLS);
+  await click();
+  const tls = submissions.at(-1);
+  assert.deepEqual(tls, { ...rawTLSFixture, inbounds: [{ ...rawTLSFixture.inbounds[0], security: {
+    Kind: 'tls', TLS: { Certificates: [{ certificateFile: manualCert, keyFile: manualKey }] },
+  } }] });
+  if (tlsProofDir) {
+    writeFileSync(join(tlsProofDir, 'form-raw-patch.json'), JSON.stringify(rawTLSFixture), { mode: 0o600 });
+    writeFileSync(join(tlsProofDir, 'form-tls-patch.json'), JSON.stringify(tls), { mode: 0o600 });
+  }
+  await open({ inbounds: [], outbounds: [] });
+  await change('入站标签', 'orchid-raw-2289');
+  await change('监听 IP', '127.0.0.1');
+  await change('监听端口', '31891');
+  await change('直接出站标签', 'orchid-direct-2289');
+  await change('安全方式', 'tls', 'select');
+  await change('证书文件路径', manualCert);
+  await change('私钥文件路径', manualKey);
+  await click();
+  assert.deepEqual(submissions.at(-1), tls, 'direct new ordinary TLS and explicit edit use the same typed carrier');
+
+  // Reopen the actual same-database GET from the Go proof if supplied.
+  const bound = process.env.XUI_TLS_REOPEN_FROM
+    ? JSON.parse(readFileSync(process.env.XUI_TLS_REOPEN_FROM, 'utf8')).draft.document
+    : { ...tls, inbounds: [{ ...tls.inbounds[0], advertised_address: publicName, security: { Kind: 'tls', Reality: null, TLS: {
+      ServerName: publicName, ALPN: null, MinVersion: '', MaxVersion: '', CipherSuites: '', AllowInsecure: false, Fingerprint: '', RejectUnknownSNI: false,
+      DisableSystemRoot: false, EnableSessionResumption: false, CurvePreferences: [], PinnedPeerCertSHA256: '', VerifyPeerCertByName: '', ECHServerKeys: '', ECHConfigList: '',
+      Certificates: [{ certificateFile: boundCert, keyFile: boundKey, usage: 'encipherment', ocspStapling: 0, oneTimeLoading: false, buildChain: false }],
+    } } }] };
+  await open(bound);
+  assert.equal(control('传输方式', 'select').props.value, 'raw');
+  assert.equal(control('安全方式', 'select').props.value, 'tls');
+  assert.equal(control('证书文件路径').props.value, boundCert);
+  assert.equal(control('私钥文件路径').props.value, boundKey);
+  await change('证书文件路径', boundCert + '.next');
+  await click();
+  assert.deepEqual(submissions.at(-1), { inbounds: [{ ...bound.inbounds[0], security: { ...bound.inbounds[0].security, TLS: {
+    ...bound.inbounds[0].security.TLS, Certificates: [{ ...bound.inbounds[0].security.TLS.Certificates[0], certificateFile: boundCert + '.next' }],
+  } } }], outbounds: bound.outbounds });
+  assert.equal(submissions.at(-1).inbounds[0].advertised_address, publicName);
+  assert.equal(submissions.at(-1).inbounds[0].security.TLS.ServerName, publicName);
+
+  await open(bound);
+  await change('传输方式', 'ws', 'select');
+  assert.equal(submit().props.disabled, true);
+  await change('安全方式', 'none', 'select');
+  await click();
+  assert.deepEqual(submissions.at(-1).inbounds[0].security, { Kind: 'none' });
+  assert.deepEqual(submissions.at(-1).inbounds[0].transport, { Kind: 'ws', WS: { Path: '/' } });
+
+  const ordinaryTLS = bound.inbounds[0].security;
+  for (const security of [
+    { ...ordinaryTLS, Reality: {} },
+    { ...ordinaryTLS, TLS: { ...ordinaryTLS.TLS, ALPN: ['h2'] } },
+    { ...ordinaryTLS, TLS: { ...ordinaryTLS.TLS, FutureTLS: '' } },
+    { ...ordinaryTLS, TLS: { ...ordinaryTLS.TLS, Certificates: [...ordinaryTLS.TLS.Certificates, ordinaryTLS.TLS.Certificates[0]] } },
+    { ...ordinaryTLS, TLS: { ...ordinaryTLS.TLS, Certificates: [{ ...ordinaryTLS.TLS.Certificates[0], usage: 'verify' }] } },
+    { ...ordinaryTLS, TLS: { ...ordinaryTLS.TLS, Certificates: [{ ...ordinaryTLS.TLS.Certificates[0], oneTimeLoading: true }] } },
+  ]) {
+    const unsupported = { inbounds: [{ ...bound.inbounds[0], security }], outbounds: bound.outbounds };
+    await open(unsupported);
+    assert.match(JSON.stringify(renderer.toJSON()), /安全配置超出.*编辑范围/);
+    assert.equal(control('安全方式', 'select'), undefined);
+    await change('入站标签', 'explicit-tag-change');
+    await click();
+    assert.deepEqual(submissions.at(-1).inbounds[0], { ...unsupported.inbounds[0], tag: 'explicit-tag-change' });
+  }
+  console.log('sing-box RAW TLS form: explicit None/TLS, exact absolute pair, no automatic downgrade, same-node metadata and unsupported safety fields preserved: PASS');
 } finally {
   if (renderer) await act(async () => renderer.unmount());
   await vite.close();

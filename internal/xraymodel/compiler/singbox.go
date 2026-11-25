@@ -8,6 +8,7 @@ import (
 
 	derr "github.com/wcyws/xui/internal/contracts/errors"
 	"github.com/wcyws/xui/internal/xraymodel"
+	"github.com/wcyws/xui/internal/xraymodel/security"
 	"github.com/wcyws/xui/internal/xraymodel/transport"
 )
 
@@ -17,7 +18,7 @@ const (
 	singBoxOperation     = "compiler.CompileSingBox"
 )
 
-// CompileSingBox renders the supported ordinary VLESS RAW/WebSocket/gRPC and direct arms of
+// CompileSingBox renders the supported ordinary VLESS RAW (None or TLS), WebSocket/gRPC and direct arms of
 // a BuildNodeIR result. The Draft caller checks the saved arms before building
 // the IR, including settings that the shared model could otherwise discard.
 func CompileSingBox(node xraymodel.NodeIR, identities []ClientStatIdentity, apiAddress string) (CompiledNode, error) {
@@ -84,6 +85,10 @@ func CompileSingBox(node xraymodel.NodeIR, identities []ClientStatIdentity, apiA
 		nativeInbound["transport"] = map[string]any{"type": "ws", "path": in.Transport.WS.Path}
 	case transport.KindGRPC:
 		nativeInbound["transport"] = map[string]any{"type": "grpc", "service_name": in.Transport.GRPC.ServiceName}
+	}
+	if in.Security.Kind == security.KindTLS {
+		cert := in.Security.TLS.Certificates[0] // The Draft guard requires one fixed RAW TLS pair.
+		nativeInbound["tls"] = map[string]any{"enabled": true, "certificate_path": cert.CertificateFile, "key_path": cert.KeyFile}
 	}
 	config := map[string]any{
 		"inbounds":  []any{nativeInbound},

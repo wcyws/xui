@@ -10,6 +10,7 @@ import (
 	"github.com/wcyws/xui/internal/xraymodel"
 	"github.com/wcyws/xui/internal/xraymodel/compiler"
 	"github.com/wcyws/xui/internal/xraymodel/ir"
+	"github.com/wcyws/xui/internal/xraymodel/security"
 )
 
 const validationOperation = "drafts.ValidationService.ValidateDraft"
@@ -77,6 +78,10 @@ func (s previewSnapshot) validateSingBox(ctx context.Context, nodeID string) (ir
 	compiled, err := s.compileSingBox(nodeID)
 	if err != nil {
 		return validationFailureReport(err), err
+	}
+	if s.draft.Document.Inbounds[0].Security.Kind == security.KindTLS {
+		return ir.ValidationReport{}, derrors.Unavailable("TLS 证书与私钥路径指向目标节点文件，本次未能在节点侧执行 sing-box 1.14.4 官方校验。", validationOperation,
+			"phase", "node_checker", "node_id", nodeID)
 	}
 	if err := checkSingBox(ctx, singBoxCheckerPath, compiled.JSON); err != nil {
 		slog.DebugContext(ctx, "DRAFT_SINGBOX_CHECK", "node_id", nodeID, "cause", err)

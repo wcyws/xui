@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"net"
 	"net/url"
+	"path"
 	"reflect"
 	"strings"
 
@@ -126,9 +127,13 @@ func checkSingBoxInbound(in InboundConfig, outboundID string) error {
 		return unsupported("transport.GRPC.UserAgent")
 	case tr.Hysteria != nil:
 		return unsupported("transport.Hysteria")
-	case in.Security.Kind != security.KindNone:
+	case in.Security.Kind != security.KindNone && in.Security.Kind != security.KindTLS:
 		return unsupported("security.Kind")
-	case in.Security.TLS != nil:
+	case in.Security.Kind == security.KindTLS && tr.Kind != transport.KindRaw:
+		return unsupported("security.Kind")
+	case in.Security.Kind == security.KindTLS && in.Security.TLS == nil:
+		return unsupported("security.TLS")
+	case in.Security.Kind != security.KindTLS && in.Security.TLS != nil:
 		return unsupported("security.TLS")
 	case in.Security.Reality != nil:
 		return unsupported("security.Reality")
@@ -139,7 +144,66 @@ func checkSingBoxInbound(in InboundConfig, outboundID string) error {
 	case in.XMUX != (advanced.XMUXConfig{}):
 		return unsupported("xmux")
 	}
+	if in.Security.Kind == security.KindTLS {
+		if field := unsupportedSingBoxTLSField(in.Security.TLS); field != "" {
+			return unsupported("security.TLS." + field)
+		}
+	}
 	return nil
+}
+
+// ServerName is persisted client metadata (including hostname binding), not
+// a server-side sing-box TLS option. All other advanced settings must be neutral.
+// Check path references only; certificate files belong to the target Node.
+func unsupportedSingBoxTLSField(tls *security.TLSSettings) string {
+	switch {
+	case len(tls.ALPN) != 0:
+		return "ALPN"
+	case tls.MinVersion != "":
+		return "MinVersion"
+	case tls.MaxVersion != "":
+		return "MaxVersion"
+	case tls.CipherSuites != "":
+		return "CipherSuites"
+	case tls.AllowInsecure:
+		return "AllowInsecure"
+	case tls.Fingerprint != "":
+		return "Fingerprint"
+	case tls.RejectUnknownSNI:
+		return "RejectUnknownSNI"
+	case tls.DisableSystemRoot:
+		return "DisableSystemRoot"
+	case tls.EnableSessionResumption:
+		return "EnableSessionResumption"
+	case len(tls.CurvePreferences) != 0:
+		return "CurvePreferences"
+	case tls.PinnedPeerCertSHA256 != "":
+		return "PinnedPeerCertSHA256"
+	case tls.VerifyPeerCertByName != "":
+		return "VerifyPeerCertByName"
+	case tls.ECHServerKeys != "":
+		return "ECHServerKeys"
+	case tls.ECHConfigList != "":
+		return "ECHConfigList"
+	case len(tls.Certificates) != 1:
+		return "Certificates"
+	}
+	cert := tls.Certificates[0]
+	switch {
+	case !path.IsAbs(cert.CertificateFile):
+		return "Certificates[0].certificateFile"
+	case !path.IsAbs(cert.KeyFile):
+		return "Certificates[0].keyFile"
+	case cert.Usage != "" && cert.Usage != "encipherment":
+		return "Certificates[0].usage"
+	case cert.OCSPStapling != 0:
+		return "Certificates[0].ocspStapling"
+	case cert.OneTimeLoading:
+		return "Certificates[0].oneTimeLoading"
+	case cert.BuildChain:
+		return "Certificates[0].buildChain"
+	}
+	return ""
 }
 
 // The pinned server compares URL.Path and the literal HTTP request target.

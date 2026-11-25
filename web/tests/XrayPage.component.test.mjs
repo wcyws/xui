@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import React from 'react';
 import { MemoryRouter, Routes, Route, useNavigate } from 'react-router-dom';
@@ -18,7 +19,87 @@ try {
   const { XrayPage } = await vite.ssrLoadModule('/src/pages/XrayPage.tsx');
   const { ApiProvider } = await vite.ssrLoadModule('/src/api/context.tsx');
   const { restApiClient } = await vite.ssrLoadModule('/src/api/restApiClient.ts');
-  if (process.env.XUI_DRAFT_EXPORT_ONLY === '1') {
+  if (process.env.XUI_SINGBOX_TLS_ONLY === '1') {
+    // Only HTTP transport is simulated here; when supplied, the readback and
+    // 503 error are the actual production router/SQLite proof artifacts.
+    const timestamp = '2026-11-25T08:12:34Z';
+    const view = process.env.XUI_TLS_REOPEN_FROM ? parse(readFileSync(process.env.XUI_TLS_REOPEN_FROM, 'utf8')) : {
+      draft: { node_id: 'tls-page-node', draft_version: 7, created_at: timestamp, updated_at: timestamp, last_applied_revision: '',
+        document: { schema_version: 'xui-draft/v1', core: { core_type: 'sing-box', target_version: '1.14.4', api_address: '127.0.0.1:23110' },
+          inbounds: [{ id: 'ib-orchid', tag: 'orchid-page', protocol: 'vless', port: 23109, listen: '127.0.0.1', default_outbound_id: 'ob-orchid',
+            protocol_config: { decryption: 'none' }, advertised_address: 'orchid-page.example.test', transport: { Kind: 'raw', Raw: {} },
+            security: { Kind: 'tls', TLS: { ServerName: 'orchid-page.example.test', Certificates: [{ certificateFile: '/srv/node-orchid/page.crt', keyFile: '/srv/node-orchid/page.key', usage: 'encipherment' }] } } }],
+          outbounds: [{ id: 'ob-orchid', tag: 'orchid-direct', protocol: 'freedom' }], raw_patch: { present: false, value: null } } }, node_clients: [],
+    };
+    let stored = view.draft;
+    const nodeId = stored.node_id;
+    const path = `/api/v1/nodes/${encodeURIComponent(nodeId)}/draft`;
+    const validationError = process.env.XUI_TLS_VALIDATE_ERROR_FROM ? parse(readFileSync(process.env.XUI_TLS_VALIDATE_ERROR_FROM, 'utf8')) : {
+      code: 'UNAVAILABLE', message: 'TLS 证书与私钥路径指向目标节点文件，本次未能在节点侧执行 sing-box 1.14.4 官方校验。',
+    };
+    const calls = [];
+    const response = (data, status = 200) => new Response(stringify(data), { status });
+    const envelope = data => ({ ok: true, request_id: 'tls-page-proof', data });
+    globalThis.fetch = async (url, options) => {
+      calls.push([url, options]);
+      if (url === '/api/v1/nodes') return response(envelope([{ id: nodeId, alias: 'Orchid', host: 'example.test', ssh_port: 22,
+        credential_id: 'fixture', created_at: timestamp, updated_at: timestamp }]));
+      if (url === '/api/v1/core/versions?core=sing-box') return response(envelope({ versions: [], read_at: timestamp }));
+      if (url === path && options.method === 'GET') return response(envelope({ draft: stored, node_clients: view.node_clients }));
+      if (url === path && options.method === 'PATCH') {
+        stored = { ...stored, draft_version: Number(stored.draft_version) + 1, document: { ...stored.document, ...parse(options.body) } };
+        return response(envelope(stored));
+      }
+      assert.equal(url, `${path}/validate`);
+      assert.equal(options.method, 'POST');
+      assert.equal(options.body, '{}');
+      return response({ ok: false, request_id: 'tls-node-check-unavailable', error: validationError }, 503);
+    };
+    const mount = async () => act(async () => {
+      renderer = create(React.createElement(ApiProvider, { client: restApiClient },
+        React.createElement(MemoryRouter, { initialEntries: [`/nodes/${encodeURIComponent(nodeId)}/xray`], future: { v7_startTransition: true, v7_relativeSplatPath: true } },
+          React.createElement(Routes, null, React.createElement(Route, { path: '/nodes/:nodeId/xray', element: React.createElement(XrayPage) })))));
+    });
+    const control = (label, type = 'input') => renderer.root.findAllByType('label').find(row => row.children[0] === label)?.findByType(type);
+    const button = label => renderer.root.findAllByType('button').find(row => row.children.includes(label));
+    const click = async label => {
+      assert.equal(button(label).props.disabled ?? false, false, label);
+      await act(async () => { await button(label).props.onClick(); });
+    };
+    await mount();
+    const original = stored.document.inbounds[0];
+    const originalCert = original.security.TLS.Certificates[0];
+    assert.equal(control('安全方式', 'select').props.value, 'tls');
+    assert.equal(control('证书文件路径').props.value, originalCert.certificateFile);
+    assert.equal(control('私钥文件路径').props.value, originalCert.keyFile);
+    const count = calls.length;
+    const nextCert = originalCert.certificateFile + '.edited';
+    await act(async () => control('证书文件路径').props.onChange({ target: { value: nextCert } }));
+    assert.equal(calls.length, count);
+    await click('更新本地草稿');
+    assert.equal(calls.length, count);
+    assert.equal(stored.document.inbounds[0].security.TLS.Certificates[0].certificateFile, originalCert.certificateFile);
+    await click('保存草稿');
+    assert.equal(calls.at(-1)[0], path);
+    assert.equal(calls.at(-1)[1].method, 'PATCH');
+    const expected = [{ ...original, security: { ...original.security, TLS: { ...original.security.TLS, Certificates: [{ ...originalCert, certificateFile: nextCert }] } } }];
+    assert.deepEqual(Object.keys(parse(calls.at(-1)[1].body)), ['inbounds']);
+    assert.equal(stringify(stored.document.inbounds), stringify(expected));
+    await act(async () => renderer.unmount());
+    await mount();
+    assert.equal(control('安全方式', 'select').props.value, 'tls');
+    assert.equal(control('证书文件路径').props.value, nextCert);
+    assert.equal(control('私钥文件路径').props.value, originalCert.keyFile);
+    const saved = stringify(stored);
+    await click('校验已保存草稿');
+    const markup = JSON.stringify(renderer.toJSON());
+    assert.match(markup, /草稿操作失败/);
+    assert.ok(markup.includes(validationError.message));
+    assert.doesNotMatch(markup, /官方校验通过|模型校验通过/);
+    assert.equal(button('编译已保存草稿').props.disabled, false);
+    assert.equal(stringify(stored), saved);
+    console.log('sing-box RAW TLS page: local update → normal REST Save → reopen → exact 503 error, no official-success report (HTTP transport simulated): PASS');
+  } else if (process.env.XUI_DRAFT_EXPORT_ONLY === '1') {
     const { runDraftExportPageTest } = await import('./DraftExport.component.test.mjs');
     await runDraftExportPageTest(vite);
   } else if (process.env.XUI_CFXHTTP_ONLY === '1') {
