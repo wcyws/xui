@@ -8,10 +8,15 @@ import (
 
 func TestSingBoxUnsupportedNativeTransportNoArtifact(t *testing.T) {
 	for _, tc := range []struct {
-		transport map[string]any
+		transport any
 		path      string
 	}{
-		{map[string]any{"type": "grpc", "service_name": "outside-scope"}, "compiled.inbounds[0].transport.type"},
+		{nil, "compiled.inbounds[0].transport"},
+		{map[string]any{"type": "httpupgrade", "path": "/outside-scope"}, "compiled.inbounds[0].transport.type"},
+		{map[string]any{"type": "grpc"}, "compiled.inbounds[0].transport.service_name"},
+		{map[string]any{"type": "grpc", "service_name": nil}, "compiled.inbounds[0].transport.service_name"},
+		{map[string]any{"type": "grpc", "service_name": 42}, "compiled.inbounds[0].transport.service_name"},
+		{map[string]any{"type": "grpc", "service_name": "ordinary", "authority": ""}, "compiled.inbounds[0].transport.authority"},
 		{map[string]any{"type": "ws", "path": "/plain", "max_early_data": 2048}, "compiled.inbounds[0].transport.max_early_data"},
 	} {
 		e := PreparedEndpoint{

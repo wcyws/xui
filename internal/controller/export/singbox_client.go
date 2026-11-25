@@ -87,6 +87,25 @@ func singBoxTransportQuery(e PreparedEndpoint, query url.Values) *Reason {
 	if tr == nil {
 		return unsupported(field)
 	}
+	if text(tr["type"]) == "grpc" {
+		for key := range tr {
+			if key != "type" && key != "service_name" {
+				return unsupported(field + "." + key)
+			}
+		}
+		serviceName, ok := tr["service_name"].(string)
+		// Xray treats a leading slash as a custom service/stream path,
+		// unlike sing-box's literal service name followed by /Tun.
+		if !ok || strings.HasPrefix(serviceName, "/") {
+			return unsupported(field + ".service_name")
+		}
+		if reason := transportString(query, "serviceName", serviceName, field+".service_name"); reason != nil {
+			return reason
+		}
+		query.Set("type", "grpc")
+		query.Set("mode", "gun")
+		return nil
+	}
 	if text(tr["type"]) != "ws" {
 		return unsupported(field + ".type")
 	}
