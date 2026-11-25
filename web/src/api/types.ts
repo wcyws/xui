@@ -1262,6 +1262,22 @@ export interface RelayMutation {
 
 export interface CoreVersion { version: string; tag: string; source_commit: string; prerelease: boolean; release_id: number }
 export type VersionedCore = 'xray' | 'sing-box';
+export interface InstalledCoreFile {
+  path: string;
+  source: 'versioned' | 'loaded_xray';
+  expected_version: string | null;
+  actual_version: string | null;
+  state: 'verified' | 'missing' | 'unconfirmed';
+  sha256: string | null;
+}
+export interface InstalledCoreFiles {
+  node_id: string;
+  core: VersionedCore;
+  architecture: 'amd64' | 'arm64';
+  read_at: string;
+  files: InstalledCoreFile[];
+  legacy_xray_path: { state: 'resolved'; path: string } | { state: 'unconfirmed'; path: null } | null;
+}
 export interface CoreServiceLogs {
   node_id: string;
   core: VersionedCore;

@@ -62,7 +62,9 @@ try {
  await select('1.14.4'); await click('核对内核安装'); await click('取消安装'); assert.equal(singboxRequests.length,0);
  await click('核对内核安装'); await click('确认安装');
  assert.deepEqual(singboxRequests,[{node:'existing-node',version:'1.14.4',core:'sing-box'}]);
- await click('读取安装任务'); assert.match(markup(),/同版复用/); assert.match(markup(),/singbox-task/);
+ await click('读取安装任务'); assert.match(markup(),/同版复用/);
+ assert.ok(renderer.root.findAllByType('p').some(p=>p.children.filter(x=>typeof x==='string').join('').includes('历史安装任务 singbox-task')));
+ assert.match(markup(),/不代表现存文件/);
  await click('读取节点已保存的观测'); assert.match(markup(),/Xray 26\.7\.28/);
  console.log('CoreVersionPanel cancellation, lossless local Submit, selection/API/Node ABA and settled POST: PASS');
  await act(async()=>renderer.unmount()); renderer=null;
@@ -157,4 +159,85 @@ try {
  await click('读取节点已保存的观测');
  assert.match(content(runtimeView()),/来源：独立受管运行观察/);
  console.log(`CoreVersionPanel normal REST: runtime version/source/time, independent conflict and old instance, errors and latest-read/selection ownership PASS${proofDir?' (actual captured GET bodies replayed)':''}`);
+ await act(async()=>renderer.unmount()); renderer=null;
+
+ // Normal installed-file read via the real REST client. Replay the actual
+ // production HTTP bodies from the two independently prepared SSH targets.
+ const installedProof=process.env.XUI_INSTALLED_CORE_EVIDENCE;
+ const savedIds=installedProof?JSON.parse(readFileSync(join(installedProof,'selected.json'),'utf8')):{node_a:'installed-a',node_b:'installed-b'};
+ const nodeA=savedIds.node_a,nodeB=savedIds.node_b;
+ const installedRow=(selected,version,state,actual=null,sha256=null)=>({path:`/opt/xui/cores/${selected}/${version}/${selected}`,source:'versioned',expected_version:version,actual_version:actual,state,sha256});
+ const olderHash='c4ae6798c38e0e5343b192406746333cd0ba7ff3eb984f8c4b9939dcb68c3f8a';
+ const newestHash='e87bce586acdb9136aa5b1f1d9c8db9f1ea1d145b6d86368c7f6f662f9f6a66d';
+ const installedBody=(name,node,selected,files,legacy_xray_path)=>installedProof?readFileSync(join(installedProof,name+'.get.json'),'utf8'):
+  envelope({node_id:node,core:selected,architecture:'amd64',read_at:read,files,legacy_xray_path});
+ const ax=installedBody('node-a-xray',nodeA,'xray',[
+  installedRow('xray','26.7.28','missing'),installedRow('xray','26.9.9','verified','26.9.9',olderHash),installedRow('xray','26.11.9','verified','26.11.9',newestHash),
+  {path:'/opt/xui/legacy core/xray',source:'loaded_xray',expected_version:null,actual_version:'26.9.9',state:'verified',sha256:olderHash},
+ ],{state:'resolved',path:'/opt/xui/legacy core/xray'});
+ const as=installedBody('node-a-singbox',nodeA,'sing-box',[installedRow('sing-box','1.14.4','verified','1.14.4','1264361b5f8868c8768f7555d3e77e20118bf503c41ac08bb290a0d99056aa3a')],null);
+ const bx=installedBody('node-b-xray',nodeB,'xray',[installedRow('xray','26.7.28','missing'),installedRow('xray','26.9.9','unconfirmed'),installedRow('xray','26.11.9','unconfirmed')],{state:'unconfirmed',path:null});
+ const bs=installedBody('node-b-singbox',nodeB,'sing-box',[installedRow('sing-box','1.14.4','missing')],null);
+ const installedURL=(id,selected)=>`/api/v1/nodes/${encodeURIComponent(id)}/core/installed?core=${selected}`;
+ const bodies=new Map([[installedURL(nodeA,'xray'),ax],[installedURL(nodeA,'sing-box'),as],[installedURL(nodeB,'xray'),bx],[installedURL(nodeB,'sing-box'),bs]]);
+ const installedCalls=[];let installedHold=false,overrideInstalled=null;
+ const installedDelayed=[];
+ globalThis.fetch=async(path,options)=>{
+  assert.equal(options.method,'GET');
+  if(path.startsWith('/api/v1/core/versions?core=')){
+   const list=path.endsWith('sing-box')?singboxVersions.versions:versions.value.versions;
+   return new Response(envelope({read_at:read,versions:list.map((v,i)=>({...v,source_commit:'fixed',release_id:i+1}))}));
+  }
+  assert.ok(bodies.has(path),path);assert.equal(options.cache,'no-store');installedCalls.push(path);
+  if(installedHold)return new Promise(resolve=>installedDelayed.push({path,resolve}));
+  if(overrideInstalled)return new Response(overrideInstalled.body,{status:overrideInstalled.status});
+  return new Response(bodies.get(path));
+ };
+ props={...props,client:restApiClient,nodeId:nodeA,core:'xray',coreText:core,savedTarget:'26.7.28',savedCore:'xray'};
+ const submittedBefore=submits.length,busyBefore=busy.length;
+ await act(async()=>{renderer=create(tree())});
+ const installedButton='读取所选节点已安装文件';
+ const installedView=()=>renderer.root.findAllByProps({'aria-label':'所选节点已安装文件'})[0];
+ const installedText=()=>installedView()?content(installedView()):'';
+ const switchSelection=async change=>act(async()=>{props={...props,...change};renderer.update(tree())});
+ assert.equal(installedView(),undefined);assert.equal(installedCalls.length,0);
+ await click(installedButton);
+ const rows=installedView().findAllByType('li').map(content);
+ assert.equal(rows.length,4);assert.match(rows[0],/缺失/);assert.doesNotMatch(rows[0],/已核验官方文件/);
+ assert.match(rows[1],/已核验官方文件：Xray 26\.9\.9/);assert.match(rows[2],/已核验官方文件：Xray 26\.11\.9/);
+ assert.match(rows[3],/\/opt\/xui\/legacy core\/xray/);assert.match(rows[3],/已核验官方文件：Xray 26\.9\.9/);
+ assert.ok(installedText().includes(nodeA)&&installedText().includes('amd64')&&installedText().includes(JSON.parse(ax).data.read_at));
+ assert.match(installedText(),/不是整机所有文件/);assert.match(installedText(),/不是.*运行/);
+ await switchSelection({core:'sing-box'});assert.equal(installedView(),undefined);
+ await click(installedButton);assert.match(installedText(),/已核验官方文件：sing-box 1\.14\.4/);assert.doesNotMatch(installedText(),/旧加载路径/);
+ await switchSelection({nodeId:nodeB});assert.equal(installedView(),undefined);
+ await click(installedButton);assert.match(installedText(),/缺失/);assert.doesNotMatch(installedText(),/已核验官方文件/);
+ await switchSelection({core:'xray'});await click(installedButton);
+ assert.match(installedText(),/旧加载路径未确认/);assert.match(installedText(),/未确认/);assert.doesNotMatch(installedText(),/已核验官方文件/);
+ await act(async()=>renderer.unmount());renderer=null;
+ await act(async()=>{renderer=create(tree())});assert.equal(installedView(),undefined);
+ await click(installedButton);assert.ok(installedText().includes(nodeB));
+ await switchSelection({nodeId:nodeA});await click(installedButton);
+ const unavailableBody=installedProof?readFileSync(join(installedProof,'disconnected.get.json'),'utf8'):JSON.stringify({ok:false,request_id:'installed-unavailable',error:{code:'UNAVAILABLE',message:'本次未能核验所选节点已安装文件。'}});
+ installedHold=true;
+ await click(installedButton);assert.equal(installedView(),undefined);
+ await click(installedButton);
+ const [staleInstalled,newInstalled]=installedDelayed.splice(0);
+ await act(async()=>newInstalled.resolve(new Response(unavailableBody,{status:503})));
+ await act(async()=>staleInstalled.resolve(new Response(ax)));
+ assert.equal(installedView(),undefined);assert.match(content(renderer.root),/所选节点已安装文件不可用/);
+ // Node/core/client ABA all clear ownership, even if a prior result returns.
+ for(const change of [{nodeId:nodeB},{core:'sing-box'},{client:Object.create(restApiClient)}]){
+  await click(installedButton);const stale=installedDelayed.shift();const original=props;
+  await switchSelection(change);await switchSelection(original);
+  await act(async()=>stale.resolve(new Response(ax)));
+  assert.equal(installedView(),undefined);
+ }
+ installedHold=false;
+ await switchSelection({nodeId:nodeB});
+ overrideInstalled={body:ax,status:200};await click(installedButton);
+ assert.equal(installedView(),undefined);assert.match(content(renderer.root),/所选节点已安装文件不可用/);
+ overrideInstalled=null;await click(installedButton);assert.ok(installedText().includes(nodeB));
+ assert.equal(submits.length,submittedBefore);assert.equal(busy.length,busyBefore);
+ console.log(`CoreVersionPanel normal REST: selected installed files, read-only separate state, reopen/switch/ABA/errors PASS${installedProof?' (actual captured GET bodies replayed)':''}`);
 }finally{if(renderer)await act(async()=>renderer.unmount());globalThis.fetch=originalFetch;delete globalThis.IS_REACT_ACT_ENVIRONMENT;await vite.close()}

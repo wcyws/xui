@@ -3,8 +3,8 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { stringify } from 'lossless-json';
 import type { ApiClient } from '../../api/ApiClient';
-import type { ApiError } from '../../api/errors';
-import type { CoreVersions, OfficialCoreVersions, SavedNodeDetail, TaskRecord, VersionedCore } from '../../api/types';
+import type { ApiError, Result } from '../../api/errors';
+import type { CoreVersions, InstalledCoreFiles, OfficialCoreVersions, SavedNodeDetail, TaskRecord, VersionedCore } from '../../api/types';
 import { ErrorBlock, Spinner } from '../../components';
 import { OfficialCoreVersionList } from '../../components/OfficialCoreVersionList';
 import { normalizeCoreVersion, submitCoreVersion } from './coreVersionFields';
@@ -25,12 +25,15 @@ export function CoreVersionPanel({ client, nodeId, core = 'xray', coreText, save
  const [savedDetail, setDetail] = useState<{ owner: typeof detailOwner.current; value: SavedNodeDetail } | null>(null);
  const detail = savedDetail?.owner === detailOwner.current ? savedDetail.value : null;
  const detailSerial = useRef(0);
+ const [installedRead, setInstalledRead] = useState<{ owner: typeof detailOwner.current; result: Result<InstalledCoreFiles> | null } | null>(null);
+ const installed = installedRead?.owner === detailOwner.current ? installedRead.result : undefined;
+ const installedSerial = useRef(0);
  const [error, setError] = useState<ApiError | null>(null);
  const [fieldError, setFieldError] = useState('');
  const generation = useRef(0), active = useRef(false);
  const label = core === 'xray' ? 'Xray' : 'sing-box';
  useEffect(() => { active.current = true; ++generation.current; let current = true;
-  setReview(null); setVersions(null); setOfficial(null); setTask(null); setDetail(null);
+  setReview(null); setVersions(null); setOfficial(null); setTask(null); setDetail(null); setInstalledRead(null);
   client.getCoreVersions(core).then(r => { if (!current) return; if (r.ok) setVersions(r.value); else setError(r.error); });
   return () => { current = false; active.current = false; ++generation.current; };
  }, [client, nodeId, core]);
@@ -63,6 +66,13 @@ export function CoreVersionPanel({ client, nodeId, core = 'xray', coreText, save
   const r = await client.getNodeDetail(nodeId);
   if (!active.current || token !== generation.current || serial !== detailSerial.current || owner !== detailOwner.current) return;
   if (r.ok) setDetail({ owner, value: r.value }); else setError(r.error);
+ }
+ async function readInstalled() {
+  const serial = ++installedSerial.current, owner = detailOwner.current;
+  setInstalledRead({ owner, result: null });
+  const r = await client.getInstalledCoreFiles(nodeId, core);
+  if (!active.current || owner !== detailOwner.current || serial !== installedSerial.current) return;
+  setInstalledRead({ owner, result: r });
  }
  const releases = versions?.versions ?? [];
  const selected = normalizeCoreVersion(version, releases);
@@ -98,13 +108,28 @@ export function CoreVersionPanel({ client, nodeId, core = 'xray', coreText, save
   {error ? <ErrorBlock error={error} title="内核版本操作失败" /> : null}
   {selected === '26.9.9' ? <p>26.9.9 使用官方 REALITY 默认设置，取消早期隐含的最低客户端版本 26.3.27。显式 minClientVer 仍然有效。</p> : null}
   {official ? <OfficialCoreVersionList observation={official} /> : null}
-  {task ? <div><p>安装任务 {task.id}: {stateLabel(task.status)} · {stateLabel(task.phase)}</p>
+  {task ? <div><p>历史安装任务 {task.id}: {stateLabel(task.status)} · {stateLabel(task.phase)}（任务记录，不代表现存文件）</p>
    {task.status === 'succeeded' && receipt?.core_type === core && typeof receipt.actual_version === 'string' &&
     ((receipt.outcome === 'installed' && receipt.installed === true) || (receipt.outcome === 'reused' && receipt.installed === false)) ?
     <p>二进制：{receipt.installed ? '新安装' : '可信同版复用'} · {label} {receipt.actual_version}，不代表运行版本已变更。</p> : null}
    <Link to={`/tasks?task_id=${encodeURIComponent(task.id)}`}>打开原安装任务</Link>
    <button type="button" onClick={readTask}>读取安装任务</button>
    <pre>{stringify(task.payload, null, 2)}</pre>
+  </div> : null}
+  <button type="button" disabled={pending} onClick={readInstalled}>读取所选节点已安装文件</button>
+  {installed === null ? <Spinner label="正在核验所选节点已安装文件…" /> : null}
+  {installed && !installed.ok ? <ErrorBlock error={installed.error} title="所选节点已安装文件不可用" /> : null}
+  {installed?.ok ? <div aria-label="所选节点已安装文件">
+   <p>节点 {installed.value.node_id} · {label} · 节点架构 {installed.value.architecture} · 中心读取完成（UTC）：<time>{installed.value.read_at}</time></p>
+   <p>核对范围：固定受管版本文件{core === 'xray' ? '及 xray.service 中明确加载绑定的文件' : ''}。不是整机所有文件，也不是当前运行、应用或就绪的证明。</p>
+   {installed.value.legacy_xray_path?.state === 'resolved' ? <p>旧加载路径：<code style={{ overflowWrap: 'anywhere' }}>{installed.value.legacy_xray_path.path}</code>（仅文件候选来源）</p> : null}
+   {installed.value.legacy_xray_path?.state === 'unconfirmed' ? <p>旧加载路径未确认；不能据此判断没有旧文件。</p> : null}
+   <ul>{installed.value.files.map(file => <li key={file.path}>
+    <p>{file.source === 'versioned' ? '版本目录文件' : '加载绑定文件'} · <code style={{ overflowWrap: 'anywhere' }}>{file.path}</code></p>
+    {file.expected_version !== null ? <p>目录预期版本：{file.expected_version}</p> : null}
+    {file.state === 'verified' ? <p>已核验官方文件：{label} {file.actual_version} · SHA-256 <code style={{ overflowWrap: 'anywhere' }}>{file.sha256}</code></p> :
+     <p>{file.state === 'missing' ? '缺失（文件或目标不存在）' : '未确认（未能核验此文件）'}</p>}
+   </li>)}</ul>
   </div> : null}
   <button type="button" disabled={pending} onClick={readDetail}>读取节点已保存的观测</button>
   {detail ? <div><p>最近已保存观测 · 中心接收（UTC）：{observed?.received_at ?? '未知'} · 本次读取（UTC）：{detail.read_at}</p>

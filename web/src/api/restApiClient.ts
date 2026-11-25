@@ -2,7 +2,7 @@ import type { DraftExportAttachment, DraftExportFormat, DraftImportFormat } from
 import type { CommandPreset, CommandPresetInput, CommandPresetDelete } from './types';
 import type { CFXHTTPPreset, CFXHTTPPresetInput, HostnameBindingInput } from '../features/certificates/types';
 import type { DNSRecords, DNSUpsertInput } from './types';
-import type { CoreServiceLogs, CoreVersions, OfficialCoreVersions, VersionedCore } from './types';
+import type { CoreServiceLogs, CoreVersions, InstalledCoreFiles, OfficialCoreVersions, VersionedCore } from './types';
 import type { WARPImportInput, WARPParameters } from './types';
 import type { RelayView, RelayCreate, RelayConnection, RelayMutation } from './types';
 import type { CloudflareProvider, CreateCloudflareProvider, CertificateHostname, CreateCertificateHostname, CertificateProfile, CreateCertificateProfile, CertificateStatus } from './types';
@@ -75,6 +75,32 @@ function isNonNegativeInt64String(value: unknown): value is string {
 
 function isBareCoreVersion(value: unknown): value is string {
   return typeof value === 'string' && /^[0-9]+\.[0-9]+\.[0-9]+$/.test(value);
+}
+
+function isInstalledCoreFiles(value: unknown, nodeId: string, core: VersionedCore): value is InstalledCoreFiles {
+  if (!isObject(value) || value.node_id !== nodeId || value.core !== core ||
+      (value.architecture !== 'amd64' && value.architecture !== 'arm64') ||
+      !isTimestamp(value.read_at) || !value.read_at.endsWith('Z') || !Array.isArray(value.files) || !value.files.length) return false;
+  const files = value.files;
+  if (!files.every(file => {
+    if (!isObject(file) || typeof file.path !== 'string' || !file.path.startsWith('/') || file.path.includes('\0')) return false;
+    if (file.source === 'versioned') {
+      if (!isBareCoreVersion(file.expected_version) || file.path !== `/opt/xui/cores/${core}/${file.expected_version}/${core}`) return false;
+    } else if (file.source !== 'loaded_xray' || core !== 'xray' || file.expected_version !== null) return false;
+    if (file.state === 'verified') {
+      return isBareCoreVersion(file.actual_version) && typeof file.sha256 === 'string' && /^[0-9a-f]{64}$/.test(file.sha256) &&
+        (file.source === 'loaded_xray' || file.actual_version === file.expected_version);
+    }
+    return (file.state === 'missing' || file.state === 'unconfirmed') && file.actual_version === null && file.sha256 === null;
+  })) return false;
+  if (new Set(files.map(file => file.path)).size !== files.length || !files.some(file => file.source === 'versioned')) return false;
+  const loaded = files.filter(file => file.source === 'loaded_xray');
+  const legacy = value.legacy_xray_path;
+  if (core === 'sing-box') return legacy === null;
+  if (!isObject(legacy)) return false;
+  if (legacy.state === 'unconfirmed') return legacy.path === null && loaded.length === 0;
+  return legacy.state === 'resolved' && files.some(file => file.path === legacy.path) &&
+    (loaded.length === 0 || loaded.length === 1 && loaded[0].path === legacy.path);
 }
 
 function isWARPParameters(value: unknown): value is WARPParameters {
@@ -933,6 +959,22 @@ class RestApiClient implements ApiClient {
       isObject(v) && v.repository === repository && isTimestamp(v.read_at) && Array.isArray(v.versions) &&
       v.versions.every(r => isObject(r) && isNonEmptyString(r.tag) && typeof r.prerelease === 'boolean' &&
         isTimestamp(r.published_at) && typeof r.supported === 'boolean'));
+  }
+  async getInstalledCoreFiles(nodeId: string, core: VersionedCore): Promise<Result<InstalledCoreFiles>> {
+    let response: Response;
+    try {
+      response = await fetch(`${NODES_PATH}/${encodeURIComponent(nodeId)}/core/installed?core=${encodeURIComponent(core)}`, { method: 'GET', cache: 'no-store' });
+    } catch {
+      return err('network', 'unreachable', '所选节点已安装文件请求不可达。');
+    }
+    let body: unknown;
+    try { body = await response.json(); }
+    catch { return err('fetch', 'invalid_response', '所选节点已安装文件响应无效。'); }
+    const failure = parseBackendError(body);
+    if (failure) return { ok: false, error: failure };
+    if (response.status !== 200 || !isObject(body) || body.ok !== true || !isNonEmptyString(body.request_id) ||
+        !isInstalledCoreFiles(body.data, nodeId, core)) return err('fetch', 'invalid_response', '所选节点已安装文件响应无效。');
+    return ok(body.data);
   }
   installCore(nodeId: string, version: string, core?: VersionedCore): Promise<Result<TaskRecord>> {
     const query = core === 'sing-box' ? '?core=sing-box' : '';
