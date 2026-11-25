@@ -152,6 +152,14 @@ XUI Node .4 执行一次 systemd 启动，先有界读取轻量 Probe，再用�
 
 公开 HTTP 正例 RED→GREEN（新装、复用、错内核 receipt）、真实 sing-box Agent UDS RED→GREEN、原 Xray PlanID/Task、Bootstrap 现 .7 与历史 retry、组件/REST 定向/TS 及生产嵌入构建通过。宽 REST 的 GET draft signal 断言和 XrayPage 的 invalid core 表单断言在原 `bda7f8fa` 基线独立复现相同失败，未扩展本任务修复。现有旧 Node CLI/Agent 并不随 Core 安装自动升级；.7 新配对支持本入口，旧用户现场的组件更新须沿原独立合同处理。无 Core 新增支持版本、无正式运行升级或业务 Apply 证明。
 
+## 普通 VLESS WebSocket 路径 #2281
+
+按 [5420 原指派](https://github.com/wcyws/xui/issues/2271#issuecomment-7153355201)，PM 在原 #2273 接续此独立中心配置结果；新 [Worker #2281](https://github.com/wcyws/xui/issues/2281) 为 PM07 唯一未收口实现，原三个 accepted Worker 不复活。用户选择普通 VLESS RAW（TCP）或 WebSocket，在相同中文编辑页保存、重开、校验和编译，继续复用原 GlobalClient、Binding、稳定 name/UUID、Freedom→direct 及现有管理地址。WebSocket 仅 `transport.Kind=ws` 与 `WS.Path`：显式普通以 / 开头路径，初次选择 /，保 path 原值；query/fragment、early-data/百分号编码解释等非此路径合同。其他 WS 字段仅 typed 零值，禁止扩大 Host、Headers、PROXY、heartbeat、TLS、flow、encryption、advanced 或其他 arm。原 RAW 空 arm 行为保持。超范围可见而不暗中丢弃。保存独立、原业务 Push 503、A/B 和来源不变。
+
+同一 saved Draft → 原 freeze/buildInput/BuildNodeIR → `CompileSingBox`，WS 只在 native inbound 增 `transport:{"type":"ws","path":"<原值>"}`，原 official checker 消费同一 bytes；raw 原生不新增 transport。Clients 的原 saved_draft 静态导出从实际同 Frozen 成员/native 读 transport，RAW 原 `type=tcp`；WS URI 及 Base64 带 `type=ws&path=...`，原 Xray native JSON 投影带 `streamSettings.network=ws/wsSettings.path` 和同一成员 UUID；不能表示则 precise unsupported/null artifact，不落 RAW，也不越过 applied/资格判断。非本段共享合同/Node 现场不变。固定候选和独立中文 Save→重开→Validate→Compile→下载实证归 PM；本段不代表业务 Apply/运行/真实代理通过。
+
+参考：官方 [WebSocket](https://github.com/SagerNet/sing-box/blob/c005f35300ce76427dc285481ec5695f5b179cd2/docs/configuration/shared/v2ray-transport.md#websocket)、[server](https://github.com/SagerNet/sing-box/blob/c005f35300ce76427dc285481ec5695f5b179cd2/transport/v2raywebsocket/server.go) 核 path 精确 URL.Path；S-UI frontend [Transport.vue](https://github.com/alireza0/s-ui-frontend/blob/461ec847b354d9c98ba80f2c74adc83eee3abade/src/components/Transport.vue)、[WebSocket.vue](https://github.com/alireza0/s-ui-frontend/blob/461ec847b354d9c98ba80f2c74adc83eee3abade/src/components/transports/WebSocket.vue) 当前固定源码按 transport type 组织普通字段并用 / 初值，舍弃其本段不开放的 headers/early-data。实际复用 XUI typed WS、`appendInbound`、现有表单、`BuildNodeIR`、原校验和 C24 URI→native JSON，不新增格式/模型。Worker 最小真实证据要求与精确允许路径在 [#2281](https://github.com/wcyws/xui/issues/2281) 与 #2271 同次冻结；PM 单写本合同/current、原产品分支和发布材料。资源按 11/25 约束，中心普通开发/配置 check 不需两授权 VM；无新 devbox VM 或配套。
+
 ## 两内核覆盖与后继
 
 | 能力 | 现有 Xray | sing-box 1.14.4 |
