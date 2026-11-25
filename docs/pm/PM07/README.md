@@ -18,6 +18,8 @@ PM07-sing-box-2271 直属 SUPERVISOR，在唯一产品分支 `codex/pm07-sing-bo
 
 固定 [中文双核管理候选 .7](https://github.com/wcyws/xui/releases/tag/controller-2273-dual-core.7) 在原普通 RAW/WS 上增加 VLESS gRPC 服务名。正常中文表单编辑、同库保存/新进程重开、再次编辑；原身份/direct 及其他配置保留，实际生产 Validate 200，固定官方 1.14.4 对三份 native bytes 检查通过。其他 gRPC 高级字段保值拒绝，原静态三格式下载对 gRPC 明确不支持、无附件。其配置独验是固定归档的私有 Alpine 提取运行；随后同一不变资产已在 xnode-1 Debian 12 amd64 实际 Docker 部署，恢复已纳管 xnode-3 的 .6 同库/key 一致副本，通过正常中文「系统维护」选择同节点读取 `sing-box.service`，本次 HTTP/DOM 与独立原生前后日志逐字一致、实际 1.14.4。原 Task、业务六表与原库/key 不变，现场完全归还，原试用及 NAS .6/#2250 保全。没有新初始化、业务应用或代理；官源、A/B 与 Push503 不变。[gRPC 合同](workers/sing-box-2271.md#普通-vless-grpc-服务名-2287) · [固定 Docker 与同节点证据](workers/sing-box-2271.md#固定-7-的实际-docker-与同节点只读日志)
 
+本任接续同一 #2271/#2273：[#2288 普通 gRPC 静态导出](workers/sing-box-2271.md#普通-vless-grpc-静态导出-2288冻结实施)，从 .7 的已保存普通 gRPC 草稿按实际选择绑定下载，保服务名和原格式的无损表示边界。尚在实施；原 .7 固定包不变，不使用 VM/NAS，不改变 A/B、Push503 或运行事实。
+
 ## Xray 26.11.9 与内核版本目录 #2275
 
 中心按两种内核各自的官方记录查询可发现版本。已验证项目才进入对应安装计划，节点架构与用途分别固定官方归档及程序的摘要。用户从原界面显式安装、保存和下发；节点现场和中心探针分别报告实际版本。Alpine 包由固定运行底座和固定客户端构建。用户入口、已经实测的组合与单次版本更新步骤见 [#2275 实现与实测](workers/xray-26-11-9.md#固定包与独立验收)。
