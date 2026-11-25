@@ -8,6 +8,8 @@ PM07-sing-box-2271 直属 SUPERVISOR，在唯一产品分支 `codex/pm07-sing-bo
 
 直属 [5507](https://github.com/wcyws/xui/issues/2271#issuecomment-7166217465) 的 [#2292](workers/sing-box-2271.md#从已保存观察读取独立运行版本-2292) 已在固定 [controller-2273-dual-core.12](https://github.com/wcyws/xui/releases/tag/controller-2273-dual-core.12)（产品源327fd085）交付：原真实 Node 历史 raw 及明确合成失败/缺段同库回放、两正常中文入口按独立受管运行来源读取采样版本，未记录节点时刻如实说明，原实例失败/旧可信实例及历史保持。六发行资产实际下载逐字核同，原 .11 不动。[独立验证](https://github.com/wcyws/xui/releases/download/controller-2273-dual-core.12/runtime-version-verification.json) · 业务应用、A/B 和完整用户目标未完成。
 
+直属 [5523](https://github.com/wcyws/xui/issues/2271#issuecomment-7168449840) 已沿原 PM 实际换绑并独立归档旧任，十个旧 W accepted 保全。当前冻结唯一 [#2293 所选节点安装文件只读核验](workers/sing-box-2271.md#所选节点当前受管官方-core-文件只读核验-2293)，沿固定 .12 的原版本面板及 C02-F01 附属只读入口接现有认证 SSH：派前三原官件与缺失/不可确认真实来源已经核定，只用隔离本地目标，不新开 Node/VM/NAS。待唯一 W、PM 独验、可取候选与原链收口；不把历史任务/运行采样/草稿目标称为现存文件。
+
 版本核对在「节点工作区」按所选内核刷新官方发行，查看项目已验证版本及当前可选的初始化配对。sing-box 详情和内核版本面板从同次已存观察显示采样时运行版本、实际来源；可信实例保节点采样 UTC，独立运行段未记录时明确未知，不借中心接收或健康时钟。 [页面操作及来源](workers/sing-box-2271.md#从中心核对内核版本)
 
 .4 可从「系统维护 → 选择节点 → 代理内核服务日志」选择 `sing-box` 并读取同一独立节点 `sing-box.service` 的 journal 原文及 UTC，独立原生、HTTP 和页面已核一致；不创建任务或改变内核运行状态。普通任务日志仍沿原入口。 [日志操作及证明](workers/sing-box-2271.md#从中心读代理内核服务日志)
