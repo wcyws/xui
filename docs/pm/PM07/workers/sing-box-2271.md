@@ -123,7 +123,7 @@ XUI Node .4 执行一次 systemd 启动，先有界读取轻量 Probe，再用�
 
 ### 从中心核对内核版本
 
-打开「节点工作区」，在「节点接入」选择管理节点及「内核类型」，点击「刷新官方版本」。该区同时列出官方仓库、发行时间、正式／预发布标记、目录支持标记和本次读取时间。对照「项目已验证版本」与「初始化管理环境」的内核和组件配对。当前 sing-box 初始化配对为 1.14.4／`v0.1.7-pm07.5`，Xray 新版为 26.11.9／`v0.1.7-pm07.3`。旧 Xray 目标沿其原用途显示。从同一 sing-box 节点行打开「更多操作 → 详情」，核「采样时运行版本」「节点采样（UTC）」以及中心接收时间。超过现有时效的记录按历史观察读。需要回看初始化时，在「任务记录」打开原任务，按任务时间与回执核对。 [版本清单](../../../../internal/contracts/coreversions/versions.json) · [本段决定](https://github.com/wcyws/xui/issues/2271#issuecomment-7142585536)
+打开「节点工作区」，在「节点接入」选择管理节点及「内核类型」，点击「刷新官方版本」。该区同时列出官方仓库、发行时间、正式／预发布标记、目录支持标记和本次读取时间。对照「项目已验证版本」与「初始化管理环境」的内核和组件配对。当前 sing-box 初始化配对为 1.14.4／`v0.1.7-pm07.7`，Xray 新版为 26.11.9／`v0.1.7-pm07.3`。旧 Xray 目标沿其原用途显示。从同一 sing-box 节点行打开「更多操作 → 详情」，核「采样时运行版本」「节点采样（UTC）」以及中心接收时间。超过现有时效的记录按历史观察读。需要回看初始化时，在「任务记录」打开原任务，按任务时间与回执核对。 [版本清单](../../../../internal/contracts/coreversions/versions.json) · [本段决定](https://github.com/wcyws/xui/issues/2271#issuecomment-7142585536)
 
 ### 从中心读代理内核服务日志
 
@@ -186,7 +186,17 @@ Worker 原固定提交 eb74c142 的真实生产 router/SQLite、React form 输�
 
 PM 从同最终镜像的私有 Alpine 3.24.4 嵌入中文 UI，以不同合成节点和两名身份建立 RAW v2，改为 gRPC v3 `PM5450.Pine-service_7`；新 Controller PID 781685→782148、同 DB/key、新 browser 正常重开，编辑保存 `PM5450.Cedar-service_8` 为 v4，再重开同名。保存仅所选传输/服务名变化，其他 Document/同两个绑定及 direct、未应用事实保持。实际三次生产 Validate HTTP200、valid=true，实际 REST native RAW（419B）、gRPC v3（486B）、v4（487B）逐份固定 1.14.4 check exit0；v4 SHA256 `5f5c66cd086e50a38cdceae2072ef5cbba37f34a6cadeaa61a4e2a77b5c859d9`。原截图在编译清掉校验区后超时（已成功编辑/Validate/Compile），随后新浏览器仅同 v4 pure Validate 补截图，无新 Save 或 Push。退出库 v4、两绑定、零任务/修订；同库/密钥保全。实际 [发行脱敏材料](https://github.com/wcyws/xui/releases/tag/controller-2273-dual-core.7)。
 
-固定安装物仍用原 .6 的四个不变 runtime layers、原 installer/官方程序及许可，只替换新生产 Controller 层。实际发布 release 457883668；安装资产 790878406（80,490,547 B，SHA256 `fdd682e0adca6f751764a8d2eb39c69abea24d0164dd661943d1dd1e4fa09fbc`），tag exact source；发行后重新下载全部六资产与亲验原件逐字相等，公开安装命令和截图见固定发行。候选实际独验使用这一最终 archive 提取的私有 Alpine rootfs、默认镜像用户，不冒新 Docker load/run、真实节点运行、施限或代理。原 .6 的 VM22 真 Docker 与 xnode-3 独立管理证据分列，已纳管 xnode-3 归主管、本段纯合成不触现场。正式业务链仍未闭合。
+固定安装物仍用原 .6 的四个不变 runtime layers、原 installer/官方程序及许可，只替换新生产 Controller 层。实际发布 release 457883668；安装资产 790878406（80,490,547 B，SHA256 `fdd682e0adca6f751764a8d2eb39c69abea24d0164dd661943d1dd1e4fa09fbc`），tag exact source；发行后重新下载全部六资产与亲验原件逐字相等，固定安装命令和截图见发行。上述配置独验使用这一最终 archive 提取的私有 Alpine rootfs、默认镜像用户，纯合成，不是 Docker load/run 或真实节点应用/施限/代理。随后同一固定 .7 已在真实 Docker 部署并只读已纳管独立节点，证据见[下一节](#固定-7-的实际-docker-与同节点只读日志)；原 .6 VM22 真 Docker、xnode-3 独立冷初始化分别按原版本保留。正式业务链仍未闭合。
+
+## 固定 .7 的实际 Docker 与同节点只读日志
+
+用户从 [固定 .7](https://github.com/wcyws/xui/releases/tag/controller-2273-dual-core.7) 取得原安装资产，Linux amd64 Docker 宿主可用发行页一条命令；需要 Docker 权限、私有仓库 Contents 读取令牌、curl/tar/gzip/sha256sum/openssl/flock、可写安装目录和空闲 18032。默认只发布宿主回环；远程可用 `ssh -N -L 18032:127.0.0.1:18032 用户@Docker宿主`，浏览器 `http://127.0.0.1:18032/nodes`。空库按正常界面接入/按需初始化；已有中心依[原正常停止和替换](../../PM00/CONTROLLER_DEPLOYMENT.md#正常控制停止和替换)保全关闭时一致 data 和其配套 key，以独立 XUI_HOME 启动，不覆盖其他同名容器。已管理节点在「系统维护 → 选择节点 → 代理内核服务日志 → sing-box → 读取服务日志」读原日志。
+
+5467 在 xnode-1（10.1.2.5，Debian 12 amd64）的真 Docker Engine 20.10.24+dfsg1/overlay2 用未变原资产 790878406、原 installer 和隔离 XUI_HOME 实际 load/run。镜像 ID `sha256:427819f066cf4b1905f4d849430df62c7f9a02aaa3ca81f26bd8115dbbabc4c9`、Alpine 3.24.4；非特权、默认 bridge，唯一发布 127.0.0.1:18032→80，data/rw、原 key/ro，宿主与原严格 SSH 本地转发各 HTTP200。沿已关闭的 .6 原配对库/key 一致副本重开已纳管 xnode-3，不生成新 key、不重放初始化。原来宾 APT 下载慢的失败保留；按现用签名索引精确核八包的 SHA256 后正常安装（无升级/移除），未改源。
+
+实际新 Chromium 中文页面选同 Node `bff961930a0c4004a7124577796aa94f`，恰一次正常日志 GET HTTP200、request `d0381c5f3d36fd4cded61057fa5afd62`，来源 `sing-box.service`，中心 read_at `2026-11-25T09:55:55.623497818Z` 晚于本容器启动。同窗口独立 xnode-3 strict SSH 前后固定 journalctl、HTTP 原文、DOM 逐字相等：749 B、6 文本行、SHA256 `2e20b5c79fa63697caf97da3d9f771a2036efa28e696b056eaa44cfeee8fc8c9`；这是对原历史条目的本次实际读请求，不冒新生成日志。独立原运行进程实际版本 1.14.4。原唯一 bootstrap Task `507287e9d5852ae19bbe5f1f3cdd99f3` 前后 succeeded/completed；浏览器零业务写，退出 SQLite 节点/凭据/任务/任务日志/草稿/修订 1/1/1/2/0/0 六表完整行摘要与原库相同，观察/快照计数仍1/0，原库和 key 未变，Dashboard 不据此称 ready。
+
+容器正常 exit0、零重启，精确清理本窗 Docker/派生目录与八个新增包、apt 缓存、转发；原 nft ruleset 与窗前逐字一致，转发状态 0/0 和原 SSH/Agent/Xray、配置、恢复件、试用端口的 xnode-1 原基线逐字相同，xnode-3 Core/Agent/SSH 同代服务与原配置保持，两 strict SSH 复核通过。原 System 18252 窗前后均无监听；NAS .6、Clients、xnode-2/#2250 未接触，用户原保管继续。本轮两现场单写已归还主管，不保留新在线地址。新的真 Docker、中文管理读回和 .7 纯配置、.6 冷初始化各自证据清晰；本次无新初始化、正式 Push、施限、运行修订或代理。 [原窗口](https://github.com/wcyws/xui/issues/2271#issuecomment-7158568089) · [正式现场、可复现入口与保全](https://github.com/wcyws/xui/issues/2271#issuecomment-7159133420)
 
 ## 两内核覆盖与后继
 
@@ -194,7 +204,7 @@ PM 从同最终镜像的私有 Alpine 3.24.4 嵌入中文 UI，以不同合成�
 |---|---|---|
 | 版本/安装 | 已发固定 26.7.28。#2277 的普通 Debian 12 amd64 节点从 26.7.28 显式安装/应用到 26.11.9 已独验。26.9.9 现有安装链与有限兼容实测保持。公开 .3 的 26.11.9 冷初始化与 Alpine 固定包已验。 | amd64/arm64 archive 和 binary 摘要已核；原 .4、.5 管理初始化证据保持。现 .7 管理初始化及固定中心 .5 同版可信复用已独验；固定 .6 提取中心从空中文库在独立 xnode-3 再次完成 .7／1.14.4 真实纳管，前一候选的新装官方文件、运行不变按原版保留。旧组件不暗中升级；arm64 现场、新版本运行升级仍待。 |
 | 配置/校验 | 已有中心原生 Xray Draft、两 P0 入站和编译/应用，#2269 实测 VLESS RAW。 | 原中文普通 VLESS RAW（TCP）与 direct 保存、绑定、校验、编译和重开实测保持；.6 普通 WebSocket path、.7 普通 gRPC 服务名，均独验中文页面保存、重开、原生编译与固定官方 1.14.4 校验。其他传输、原生路由、DNS、TLS 待接。 |
-| 服务/日志/修订 | 已有 Xray systemd、本机日志 reader 及真实节点确认。.4 的 `xray.service` 中心只读入口定向 HTTP 通过，未重做 Xray 现场。 | systemd、Agent、初始化 Task 与实际 PID/配置已核。.4 正常中文系统维护已独验所选远端 `sing-box.service` 原生日志及 UTC。Node Apply 独占入口已验同策略过滤候选的原生 checker 和当前管理代际。业务运行修订、正式施限与恢复仍待。 |
+| 服务/日志/修订 | 已有 Xray systemd、本机日志 reader 及真实节点确认。.4 的 `xray.service` 中心只读入口定向 HTTP 通过；.6 VM22 真 Docker 中文日志沿原证据。 | systemd、Agent、初始化 Task 与实际 PID/配置已核。.4 正常中文系统维护已独验所选远端 `sing-box.service` 原生日志及 UTC；同固定 .7 真 Docker 已复用 .6 已纳管 xnode-3 库/key，新中文浏览器正常只读、原生/HTTP/DOM 对照和原服务保全闭合。Node Apply 独占入口已验同策略过滤候选的原生 checker 和当前管理代际。业务运行修订、正式施限与恢复仍待。 |
 | 节点流量 | 已有该 Node A 读取、持久化和展示，#2269 检查实际字节。 | .5 的节点列表和详情已验官方实例上传、下载和节点采样 UTC。5415 六份官方程序与接口的核查确认未取得现行两独立 lane 的可恢复来源，持久 A 周期及生产采集未接。 |
 | 用户身份与额度 | 全局身份/B、Node A、Binding 和 Xray 状态路径已有原合同。 | 中心 Binding、官方认证和连接用户归属已验。原账本能按稳定身份消费完整捕获的样本，连接淘汰后不能恢复遗漏用户量；官方可用源不满足 B。独立有效配置已证限制实际生效，生产 A/B/expiry 执行仍未接。 |
 | 导出与诊断 | #2269 已发。#2277 独立普通 VLESS 的同修订中心真实 HTTPS 204 已核，实际探针 Xray 26.11.9，Alpine 固定包已发布。 | 原普通 VLESS RAW 两成员的下载及独立旧现场 HTTP 200 保持。.6 的 WS saved_draft 同一所选成员三种浏览器实际下载、path、官方 Xray 26.11.9 客户端配置 check 通过；未运行 WS 代理。普通 gRPC .7 已可编译校验，原三格式下载仍明确 unsupported、无附件。无 applied 修订时，原客户端页与中心探针给出实况，正式同修订代理仍待。 |

@@ -26,7 +26,7 @@ HY2有序UDP mask已接通同次Clients native/ZIP，#2228 Lichen/独立Garnet�
 |---|---|
 | `xnode-1` · `10.1.2.5`（原 VM22） | System 试用入口见下节。分配时核实际占用及保管。 |
 | `xnode-2` · `10.1.2.6`（原 VM23） | 核 [#2250 当前保管](https://github.com/wcyws/xui/issues/2250)与 role-mailbox 后再分配。[#2232 原归还证据](../pm/PM15/workers/hy2-mkcp-legacy-native.md#本次实际结果独立审查与归还-checkpoint) · [#2230 原保管](../pm/PM15/workers/vless-tcp-mask-chain-native.md#vm23-恢复与保管交回) |
-| `xnode-3` · `10.1.2.7` | Debian 12；已实测重启后固定地址、SSH 密码与密钥登录，以及 NAS 串口控制台登录。访问资料由主管在项目受限资源目录保管。 |
+| `xnode-3` · `10.1.2.7` | Debian 12；已实测重启后固定地址、SSH 密码与密钥登录及 NAS 串口控制台。固定 .6 独立中心完成官方 sing-box 1.14.4／Node .7 管理初始化；固定 .7 在 xnode-1 真 Docker 复用原关闭库/key 的一致副本，正常中文同 Node 远端日志与独立原生匹配。现场单写已归还主管，同代 Core/Agent/SSH 保留。管理访问资料由主管在项目受限目录保管，原配对库/key 仅本岗 PM 受限原地保管。[管理初始化](../pm/PM07/workers/sing-box-2271.md#xnode-3-独立管理冷初始化) · [实际 Docker 与归还](https://github.com/wcyws/xui/issues/2271#issuecomment-7159133420) |
 | NAS `10.1.2.2` | gateway 容器为 `10.1.2.3`。原测试环境回收证据在 `/work/xui/.local/supervisor-header-custom-native-20261105/nas-cleanup-independent-final.json`。 |
 | `devbox` 的 XUI 测试来宾 | 原负责人完成在途工作后关闭来宾并清理额外安装项。实际占用和收尾结果由 Supervisor 在 [#1403](https://github.com/wcyws/xui/issues/1403)核对。 |
 
@@ -36,7 +36,7 @@ HY2有序UDP mask已接通同次Clients native/ZIP，#2228 Lichen/独立Garnet�
 
 当前面向用户的交付为 PM00 集成的固定版本一键 Docker 安装与全站简体中文界面。验收从干净安装开始，经过用户在 UI 添加凭据和独立节点、SSH 验证及按需初始化，到配置保存、应用及真实回读。原 #2250 与下列试用继续由原链保管。[部署与节点交付 #2256](https://github.com/wcyws/xui/issues/2256)
 
-双核管理候选 [controller-2273-dual-core.6](https://github.com/wcyws/xui/releases/tag/controller-2273-dual-core.6) 已独验普通 sing-box VLESS RAW／WebSocket path 的保存重开、官方校验及所选未应用草稿的三种客户端下载。该固定包已在获准 NAS 现有 Linux amd64 Docker 29.6.2 实际 load/run（Alpine 3.24.4），宿主回环 /nodes HTTP 200，节点、管理卡、凭据和任务列表均为空。发行说明的远程 SSH 本地转发被宿主明确拒绝，本次 Docker 中文浏览器未取得；原同包 Alpine rootfs 的中文页面实测独立保留。正式 sing-box Push 仍 503；官方可恢复分组计量来源未具备，持久 A/B、真实施限、业务应用修订与中心代理仍待。PM07 沿 [#2271/#2273](https://github.com/wcyws/xui/issues/2271) 接续，原 Xray 正式 [Alpine 固定包](https://github.com/wcyws/xui/releases/tag/controller-2277-alpine.2) 及两试用保持各自已验范围。[候选与实际部署证明](../pm/PM07/workers/sing-box-2271.md#普通-vless-websocket-路径-2281)
+当前双核管理候选 [controller-2273-dual-core.7](https://github.com/wcyws/xui/releases/tag/controller-2273-dual-core.7) 已独验普通 sing-box VLESS RAW／WebSocket path／gRPC 服务名的中文保存重开、官方 1.14.4 校验；原 RAW/WS 三种未应用草稿客户端下载沿 .6，gRPC 三格式仍明确不支持。原固定 .6 已在 NAS 官方 Docker 29.6.2 实际 load/run 和回环 HTTP200（该 NAS 场 SSH 转发拒绝、无该场浏览器）；同 .6 的独立提取中心完成 xnode-3 管理冷初始化，原 VM22 真 Docker 的 Xray 日志证据分别保留。不变 .7 固定包继而在 xnode-1 Debian12 amd64 Docker 20.10.24 真实运行，通过原允许的 SSH 本地转发进入中文中心，以 .6 已纳管 xnode-3 的一致库/key 副本选择该 Node，实际读取 `sing-box.service`；同次 GET/DOM 与独立原生日志逐字一致，独立实际 1.14.4，原 Task/业务行/原配对库保全，两现场单写已归还、测试容器与转发已清。此窗前后 System 18252 均未监听，不冒恢复原试用；原 NAS .6、Clients、xnode-2/#2250 继续原保管。正式 sing-box Push 仍 503；官方可恢复分组计量来源未具备，持久 A/B、真实施限、业务应用修订与中心代理仍待。PM07 沿 [#2271/#2273](https://github.com/wcyws/xui/issues/2271) 接续，原 Xray [Alpine 固定包](https://github.com/wcyws/xui/releases/tag/controller-2277-alpine.2) 保持自身实测范围。 [固定候选与实际 Docker/远端读回](../pm/PM07/workers/sing-box-2271.md#固定-7-的实际-docker-与同节点只读日志)
 
 用户内网试用由稳定主管及同岗继任维护。[System 节点体验](http://10.1.2.5:18252/system) 已升级至 `40311863`，可在 Journal Demo 读取服务日志（模板 v1），或向确认页所示的 HTTPS 地址发送一次 GET（模板 v2），并从自己的 Tasks 查看真实结果。升级前的 Task 可按原链接回看。[Clients](http://10.1.2.4:18250/clients) 沿用 `756754bc` 和原试用库，可选择 `xui-trial` 改名、保存并刷新回读。原 PM 继续维护试用来宾，VM23 原机保管归原链。[#1403 体验步骤与实测 Task](https://github.com/wcyws/xui/issues/1403#issuecomment-7077075201) · [#2250](https://github.com/wcyws/xui/issues/2250)
 

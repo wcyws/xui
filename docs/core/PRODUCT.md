@@ -126,7 +126,7 @@ Xray 和 sing-box 各自发布、各自升级。中心按所选内核展示上�
 - 服务 start/stop/reload/status 与 health probe；
 - 需要时再由流量统计、用户变更等专用 capability 接口扩展，因为两个 Core 的 API 语义并不相同。
 
-按实际提供的能力使用窄适配。#2271 候选已接通新节点 sing-box 1.14.4 管理初始化；中心普通 VLESS 入站支持 RAW（TCP）或 path-only WebSocket，保原身份、绑定及 direct。WebSocket 仅支持以 / 开头且无需二次解释的 literal 路径，不开放其他高级 WS 参数或 TLS。草稿保存、重开、编译、官方校验以及同一未应用草稿所选身份的三种客户端文件下载已独验，保存和下载不代表应用。业务配置应用、节点实际修订、持久流量、限制执行和中心代理验证分别由实际 provider 接入；尚缺部分明确显示不可用。产品验收要求每种内核分别从中心浏览器生成和校验配置、应用到独立节点，并核对实际运行修订及代理请求。[当前证明和覆盖](../pm/PM07/workers/sing-box-2271.md) · [普通 WebSocket 范围](../pm/PM07/workers/sing-box-2271.md#普通-vless-websocket-路径-2281)
+按实际提供的能力使用窄适配。#2271 候选已接通新节点 sing-box 1.14.4 管理初始化；中心普通 VLESS 入站支持 RAW（TCP）、path-only WebSocket 或 gRPC 服务名，保原身份、绑定及 direct。WebSocket 仅支持以 / 开头且无需二次解释的 literal 路径；gRPC 仅支持匹配 arm 的 serviceName 字符串（空串原值保留、不生成默认名）。不开放其他高级 WS/gRPC 参数或 TLS；不支持的非中性字段与不匹配 arm 保值并返回明确错误。固定 .6 的普通 RAW/WS 保存、重开、编译、官方校验以及同一未应用草稿所选身份的三种客户端下载已独验；固定 .7 新增 gRPC 中文保存、同库重开及官方校验，gRPC 三格式下载仍明确 unsupported、无附件，不降 RAW。独立 .6 中心已完成 xnode-3 管理冷初始化；不变 .7 固定包已实际在独立 Docker 中心经同库/key 正常中文读取该节点 `sing-box.service` 的原生日志及 UTC，未重放初始化或创建任务。保存、校验、下载和管理日志读回都不代表应用成功。业务配置应用、节点实际修订、持久流量、限制执行和中心代理验证分别由实际 provider 接入；尚缺部分明确显示不可用。产品验收要求每种内核分别从中心浏览器生成和校验配置、应用到独立节点，并核对实际运行修订及代理请求。[当前证明和覆盖](../pm/PM07/workers/sing-box-2271.md) · [普通 WebSocket](../pm/PM07/workers/sing-box-2271.md#普通-vless-websocket-路径-2281) · [普通 gRPC](../pm/PM07/workers/sing-box-2271.md#普通-vless-grpc-服务名-2287) · [实际 Docker 与同节点日志](../pm/PM07/workers/sing-box-2271.md#固定-7-的实际-docker-与同节点只读日志)
 
 Bundle 的共享边界使用 Core 类型判别和通用 Core 配置组件，不以 `XrayJSON` 作为跨模块 API；现有 Xray
 compiler/runtime Function 仍是 P0 adapter 的实现，不因此改名或扩大为完整多 Core 能力。

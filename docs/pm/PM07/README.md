@@ -4,7 +4,7 @@
 
 PM07-sing-box-2271 直属 SUPERVISOR，在唯一产品分支 `codex/pm07-sing-box-2271` 集成。用户从固定安装包进入中文中心，为独立节点接入、初始化，保存并显式应用普通 sing-box 入站，回读同一节点的运行版本和修订，并亲自发起代理验证。[正式任务](https://github.com/wcyws/xui/issues/2271#issuecomment-7122125665) · [本期合同及覆盖](workers/sing-box-2271.md) · [领域跟踪 #7](https://github.com/wcyws/xui/issues/7)
 
-当前 Alpine 固定管理候选提供 Xray 26.11.9／.3 和 sing-box 1.14.4／.7。sing-box 空 Debian 12 amd64 节点从中文中心完成管理初始化，节点列表和详情读取同一官方实例的上传、下载及节点采样 UTC。普通 VLESS TCP 保存、官方校验、身份下载和实际 Push 503 沿已验证结果。5415 核六份同版 Linux 官方程序、构建及成熟参考：未找到按入站、出站、稳定用户分别累计且断采后可恢复的正式来源，实例汇总不能代替 A/B，权限/计量合同不变。直属据来源或用户取舍决定后继；持久 A/B、真实施限、业务 Apply、同修订读回与中心代理仍由原能力接续。 [固定管理候选](https://github.com/wcyws/xui/releases/tag/controller-2273-dual-core.5) · [计量依赖](workers/sing-box-2271.md#固定官方发行的计量依赖-5415) · [独立验收与覆盖](workers/sing-box-2271.md)
+当前 Alpine 固定管理候选提供 Xray 26.11.9／.3 和 sing-box 1.14.4／.7。sing-box 空 Debian 12 amd64 节点从中文中心完成管理初始化，节点列表和详情读取同一官方实例的上传、下载及节点采样 UTC。普通 VLESS TCP 保存、官方校验、身份下载和实际 Push 503 沿已验证结果。5415 核六份同版 Linux 官方程序、构建及成熟参考：未找到按入站、出站、稳定用户分别累计且断采后可恢复的正式来源，实例汇总不能代替 A/B，权限/计量合同不变。直属据来源或用户取舍决定后继；持久 A/B、真实施限、业务 Apply、同修订读回与中心代理仍由原能力接续。 [固定管理候选](https://github.com/wcyws/xui/releases/tag/controller-2273-dual-core.7) · [计量依赖](workers/sing-box-2271.md#固定官方发行的计量依赖-5415) · [独立验收与覆盖](workers/sing-box-2271.md)
 
 版本核对在「节点工作区」按所选内核刷新官方发行，查看项目已验证版本及当前可选的初始化配对。sing-box 详情显示该节点采样时的运行版本和节点采样 UTC。 [页面操作及来源](workers/sing-box-2271.md#从中心核对内核版本)
 
@@ -12,11 +12,11 @@ PM07-sing-box-2271 直属 SUPERVISOR，在唯一产品分支 `codex/pm07-sing-bo
 
 固定中心 .5 从「内核配置 → 选节点与 sing-box → 内核版本」显式确认目录内 1.14.4 安装并重读原 Task。前一候选已实质新装官方文件、旧 Xray 运行原样；本固定 c71dec65/.7 候选实际在 sing-box 管理节点取得可信同版复用，文件及运行进程原样。安装、保存与实际应用分别独立，旧 Node 组件不会被暗中升级。[安装收据及独立对照](workers/sing-box-2271.md#从中心显式安装官方内核版本)
 
-在固定 [中文双核管理候选 .6](https://github.com/wcyws/xui/releases/tag/controller-2273-dual-core.6) 的原内核配置页，普通 VLESS 可选择 RAW（TCP）或 WebSocket，填写路径并正常保存、重开，保原身份绑定与 direct。PM 已从同固定包提取的私有 Alpine 根目录实际运行、以不同输入正常中文页面独验、官方 1.14.4 校验与同原生 path，原 Clients 已保存草稿的 raw/Base64/Xray JSON 三种浏览器下载均逐字对应响应和同一选择身份。同一 .6 固定包已在获准 NAS 现有 Linux amd64 Docker 29.6.2 按原安装器实际 load/run，镜像与发行相等，宿主回环 /nodes HTTP 200、四列表为空。SSH 本地转发被明确拒绝，新 Docker 的中文浏览器尚未取得；新节点/实际应用与代理未验。.5 的安装等现场仍各按原证据。 [本段合同与证明](workers/sing-box-2271.md#普通-vless-websocket-路径-2281)
+在固定 [中文双核管理候选 .6](https://github.com/wcyws/xui/releases/tag/controller-2273-dual-core.6) 的原内核配置页，普通 VLESS 可选择 RAW（TCP）或 WebSocket，填写路径并正常保存、重开，保原身份绑定与 direct。PM 已从同固定包提取的私有 Alpine 根目录实际运行、以不同输入正常中文页面独验、官方 1.14.4 校验与同原生 path，原 Clients 已保存草稿的 raw/Base64/Xray JSON 三种浏览器下载均逐字对应响应和同一选择身份。同一 .6 固定包在获准 NAS 的现有 Linux amd64 Docker 29.6.2 按原安装器实际 load/run，宿主回环 /nodes HTTP 200、四列表为空；该 NAS 场 SSH 本地转发被明确拒绝，未取得其浏览器。随后 VM22 同固定 .6 的真实 Docker 中文浏览器已读取原在役 Xray 日志，[该现场证据](https://github.com/wcyws/xui/issues/2271#issuecomment-7156370884) 独立保留。新节点/实际应用与代理依各自现场版本和剩余合同推进。[本段合同与证明](workers/sing-box-2271.md#普通-vless-websocket-路径-2281)
 
 固定 .6 现又在新授权独立 Debian 12 amd64 节点 xnode-3 中完成正常中文空库凭据/节点、SSH、显式初始化官方 sing-box 1.14.4 与 .7 节点组件，原任务和独立来宾 Node/实际进程、版本、配置及健康一致。此场中心使用同固定包的私有 Alpine 提取运行；原 Docker 部署证明分别保留。管理配置无业务入站，持久 A/B、实际 Push/运行修订/中心代理仍待；Dashboard 的实际时钟/新鲜度反证及受限库保全见 [独立管理冷初始化](workers/sing-box-2271.md#xnode-3-独立管理冷初始化)。
 
-固定 [中文双核管理候选 .7](https://github.com/wcyws/xui/releases/tag/controller-2273-dual-core.7) 在原普通 RAW/WS 上增加 VLESS gRPC 服务名。正常中文表单编辑、同库保存/新进程重开、再次编辑；原身份/direct 及其他配置保留。PM 独立实际生产 Validate 200 与固定官方 1.14.4 对三份 native bytes 检查通过。其他 gRPC 高级字段保值拒绝，原静态下载对 gRPC 仍明确不支持无附件。固定包按原 Alpine 四不变层验证归档、私有提取运行；未新增 Docker/节点应用或代理现场。 [合同与实证](workers/sing-box-2271.md#普通-vless-grpc-服务名-2287)
+固定 [中文双核管理候选 .7](https://github.com/wcyws/xui/releases/tag/controller-2273-dual-core.7) 在原普通 RAW/WS 上增加 VLESS gRPC 服务名。正常中文表单编辑、同库保存/新进程重开、再次编辑；原身份/direct 及其他配置保留，实际生产 Validate 200，固定官方 1.14.4 对三份 native bytes 检查通过。其他 gRPC 高级字段保值拒绝，原静态三格式下载对 gRPC 明确不支持、无附件。其配置独验是固定归档的私有 Alpine 提取运行；随后同一不变资产已在 xnode-1 Debian 12 amd64 实际 Docker 部署，恢复已纳管 xnode-3 的 .6 同库/key 一致副本，通过正常中文「系统维护」选择同节点读取 `sing-box.service`，本次 HTTP/DOM 与独立原生前后日志逐字一致、实际 1.14.4。原 Task、业务六表与原库/key 不变，现场完全归还，原试用及 NAS .6/#2250 保全。没有新初始化、业务应用或代理；官源、A/B 与 Push503 不变。[gRPC 合同](workers/sing-box-2271.md#普通-vless-grpc-服务名-2287) · [固定 Docker 与同节点证据](workers/sing-box-2271.md#固定-7-的实际-docker-与同节点只读日志)
 
 ## Xray 26.11.9 与内核版本目录 #2275
 
