@@ -146,6 +146,8 @@ func BuildController(deps Dependencies) (*Controller, error) {
 	patchService := domaindrafts.NewPatchService(draftRepository)
 	relayService := domainrelay.NewService(transactor, storerelay.NewRepository(deps.DB, transactor), draftRepository, clientRepository)
 	previewService := domaindrafts.NewPreviewService(transactor, draftRepository, clientRepository, relayService)
+	validationService := domaindrafts.NewValidationService(transactor, draftRepository, clientRepository, relayService)
+	validationService.ConfigureSingBoxNodeCheck(connectionManager)
 	registry := domaintasks.NewHandlerRegistry()
 	taskRunner := domaintasks.NewTaskRunner(taskRepository, registry)
 	dispatcher := domaintasks.NewDispatcher(taskRunner)
@@ -327,7 +329,7 @@ func BuildController(deps Dependencies) (*Controller, error) {
 		DraftPatcher:               patchService,
 		RevisionLister:             domaindrafts.NewRevisionListService(draftRepository),
 		DraftResetter:              domaindrafts.NewResetService(draftRepository, patchService),
-		DraftValidator:             domaindrafts.NewValidationService(transactor, draftRepository, clientRepository, relayService),
+		DraftValidator:             validationService,
 		DraftCompiler:              previewService,
 		DraftDiffer:                domaindrafts.NewDiffService(previewService, draftRepository),
 		NodePusher:                 pushService,

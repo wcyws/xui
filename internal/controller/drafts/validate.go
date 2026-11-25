@@ -18,10 +18,11 @@ const validationOperation = "drafts.ValidationService.ValidateDraft"
 // ValidationService reads one persisted Draft and its PM04 identity inputs,
 // then validates the projected node IR or checks the rendered sing-box config.
 type ValidationService struct {
-	tx      TxRunner
-	drafts  DraftReader
-	clients ClientReader
-	relays  RelayReader
+	tx          TxRunner
+	drafts      DraftReader
+	clients     ClientReader
+	relays      RelayReader
+	nodeChecker singBoxNodeRunner
 }
 
 // NewValidationService binds the caller-owned transaction and read providers.
@@ -31,6 +32,13 @@ func NewValidationService(tx TxRunner, drafts DraftReader, clients ClientReader,
 		s.relays = relays[0]
 	}
 	return s
+}
+
+// ConfigureSingBoxNodeCheck binds the shared authenticated SSH runner for
+// validation of saved TLS references. Existing model/local-check callers do
+// not need a node runner.
+func (s *ValidationService) ConfigureSingBoxNodeCheck(runner singBoxNodeRunner) {
+	s.nodeChecker = runner
 }
 
 // ValidateDraft freezes the persisted Draft and PM04 inputs in one transaction,
@@ -55,7 +63,7 @@ func (s *ValidationService) ValidateDraft(ctx context.Context, nodeID string) (i
 	}
 	switch snapshot.draft.Document.Core.CoreType {
 	case compiler.SingBoxCoreType:
-		return snapshot.validateSingBox(ctx, nodeID)
+		return snapshot.validateSingBox(ctx, nodeID, s.nodeChecker)
 	case "", "xray":
 		// The existing Xray and unconfigured Drafts use the model-only check.
 	default:
@@ -74,17 +82,20 @@ func (s *ValidationService) ValidateDraft(ctx context.Context, nodeID string) (i
 	return node.Validation, nil
 }
 
-func (s previewSnapshot) validateSingBox(ctx context.Context, nodeID string) (ir.ValidationReport, error) {
+func (s previewSnapshot) validateSingBox(ctx context.Context, nodeID string, runner singBoxNodeRunner) (ir.ValidationReport, error) {
 	compiled, err := s.compileSingBox(nodeID)
 	if err != nil {
 		return validationFailureReport(err), err
 	}
 	if s.draft.Document.Inbounds[0].Security.Kind == security.KindTLS {
-		return ir.ValidationReport{}, derrors.Unavailable("TLS 证书与私钥路径指向目标节点文件，本次未能在节点侧执行 sing-box 1.14.4 官方校验。", validationOperation,
-			"phase", "node_checker", "node_id", nodeID)
+		err = checkSingBoxNode(ctx, runner, nodeID, compiled.JSON)
+	} else {
+		err = checkSingBox(ctx, singBoxCheckerPath, compiled.JSON)
+		if err != nil {
+			slog.DebugContext(ctx, "DRAFT_SINGBOX_CHECK", "node_id", nodeID, "cause", err)
+		}
 	}
-	if err := checkSingBox(ctx, singBoxCheckerPath, compiled.JSON); err != nil {
-		slog.DebugContext(ctx, "DRAFT_SINGBOX_CHECK", "node_id", nodeID, "cause", err)
+	if err != nil {
 		if errors.Is(err, derrors.ErrUnavailable) {
 			return ir.ValidationReport{}, err
 		}
