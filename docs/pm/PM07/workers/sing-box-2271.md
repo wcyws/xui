@@ -8,7 +8,7 @@ PM07-sing-box-2271 直属 SUPERVISOR，父项 #1403，领域 tracking #7。PM �
 
 ## 冻结的普通配置
 
-以下为原 #2272 首个 RAW 普通输入基线；当前 .6 的单项 WebSocket path 扩展见 [#2281](#普通-vless-websocket-路径-2281)，其余边界不变。
+以下为原 #2272 首个 RAW 普通输入基线；当前普通 WebSocket path 扩展见 [#2281](#普通-vless-websocket-路径-2281)，gRPC 服务名扩展见 [#2287](#普通-vless-grpc-服务名-2287)，其余边界不变。
 
 选固定官方 Linux sing-box `1.14.4`，源 `c005f35300ce76427dc285481ec5695f5b179cd2`。选一个普通 VLESS TCP 入站，显式带监听 IP、端口和 tag，传输使用现有空参数 RAW，关闭 TLS、flow 和 VLESS Encryption。一个普通 `freedom` typed 出站引用映射为同 tag 的 sing-box `direct`，`route.final` 指向该 tag。身份继续用原 PM04 GlobalClient 的 VLESS UUID 与对该入站的 enabled Binding。`users[].name` 使用同次冻结的现有稳定 stat identity，仅作 native name 与同一成员映射；不作为计量或额度已经接通的证据。至少有一名有效绑定用户。`core.api_address` 保持显式 loopback `host:port`，本片映射到原生 `experimental.clash_api.external_controller`，不新增中心直连或公网管理 API。其他高级 arm、非空 raw patch、Relay、Core/version 不在本普通输入范围，应返回可见的字段错误，不静默丢弃输入。只在新建独立节点上验证；既有已装 Xray 节点的核心替换、多服务并存和切换均待另核。
 
@@ -178,16 +178,26 @@ Worker 原固定提交 eb74c142 的真实生产 router/SQLite、React form 输�
 
 在新授权测试节点 `xnode-3`（Debian 12 amd64）上，固定 [中文双核候选 .6](https://github.com/wcyws/xui/releases/tag/controller-2273-dual-core.6) 的五个原镜像层在私有 Alpine 3.24.4 根目录正常运行嵌入 SPA；这是独立中心和真实远端节点，不是新增 Docker 部署现场。依原产品页面从空库添加凭据及节点，显式 SSH 四项成功，选择官方 sing-box 1.14.4／`v0.1.7-pm07.7`，正常一次初始化。任务 `507287e9d5852ae19bbe5f1f3cdd99f3` 实际 `succeeded/completed`，管理安装完成（非业务应用），浏览器、独立 GET 和退出库同号同值。新 Node `bff961930a0c4004a7124577796aa94f`；独立严格 SSH 和新 CLI health/snapshot 核同一 Node/实际 Core boot `580:244614`、Core PID580、Agent PID608、各零重启、官方程序及两配置摘要与实际 receipt 一致；管理配置无业务入站，运行修订仍空。节点详情读实版 1.14.4、实例上传/下载 0/0，持续 A/B 来源仍不可用。Dashboard 管理卡此轮为 unavailable：原健康无错，但同次来宾采样 UTC 领先中心接收约42.221ms，原 future-time guard 不保存 ready；不从 Task 成功推断独立仪表盘状态。中心正常停止并保全同库与密钥（受限），来宾已验管理服务继续，strict SSH 及原 boot/PID 保持，PM 归还现场窗口。此前 VM22 Docker 浏览器日志与 NAS 回环分别按原证据复用。 [本场独立证明与保全](https://github.com/wcyws/xui/issues/2271#issuecomment-7157940246) · [原草稿 PR](https://github.com/wcyws/xui/pull/2273#issuecomment-7157953420)
 
+## 普通 VLESS gRPC 服务名 #2287
+
+固定中文管理候选 [controller-2273-dual-core.7](https://github.com/wcyws/xui/releases/tag/controller-2273-dual-core.7)，源 `b12af2e5200a18e277c9e7b18614db671f9a8c81`，原唯一 [#2273](https://github.com/wcyws/xui/pull/2273) 集成 [#2287](https://github.com/wcyws/xui/issues/2287) 固定实现 `2cc1b634`。保固定官方 sing-box 1.14.4、普通无 TLS/flow/encryption VLESS、一 Freedom→direct、原身份/绑定和管理地址。内核配置的普通 VLESS 传输可显式选 gRPC，填写「gRPC 服务名」，更新本地草稿、保存并重开。仅匹配 `Kind=grpc / GRPC.ServiceName`，原字符串（含空串）无 trim 或默认名；其余七个 gRPC 字段须中性零值，非中性/不匹配 arm 返回原字段错误并保保存输入。原普通 RAW/WS、其他配置和值、未提交切换的输入均保留；明确选择另一普通传输并更新才切单 matching arm，不借切换丢高级值。原 `checkSingBoxInbound` 核 matching arm 后沿同次 `BuildNodeIR` 与 `CompileSingBox` 只在 native gRPC inbound 增 `transport:{"type":"grpc","service_name":...}`。沿生产 Validate 的固定官方 checker，不变更共享 typed carrier、route、schema 或 Node。原三种客户端下载对 native gRPC 明示 unsupported/no artifact，不降 RAW；Node 正式 Push503、A/B、官方来源及应用边界不变。
+
+固定官方 [1.14.4 V2RayGRPCOptions](https://github.com/SagerNet/sing-box/blob/c005f35300ce76427dc285481ec5695f5b179cd2/option/v2ray_transport.go) 及 [lite server](https://github.com/SagerNet/sing-box/blob/c005f35300ce76427dc285481ec5695f5b179cd2/transport/v2raygrpclite/server.go)、[client](https://github.com/SagerNet/sing-box/blob/c005f35300ce76427dc285481ec5695f5b179cd2/transport/v2raygrpclite/client.go) 原 service name 消费；上游 6c65b2e6 的相关字段一致。注册 [S-UI gRPC.vue](https://github.com/alireza0/s-ui-frontend/blob/461ec847b354d9c98ba80f2c74adc83eee3abade/src/components/transports/gRPC.vue) 按种类直接绑定 service_name；复用 XUI typed GRPC、已验表单、保存/冻结/渲染/checker，不移植异构高级控制或扩导出。Worker 固定提交实际 React→生产 router/SQLite 同库保存重读、RAW/WS/非空与空字符串 native bytes 官方 check、七字段及不匹配 arm 保值拒绝、gRPC 三格式无附件、Push503/Xray 定向证据通过；其 checkout 固定生产 checker 路径缺失的 503 正例保留，PM 以最终镜像实际生产 Validate 补证。较广 XrayPage focused TypeError 冻结基线亦复现，未扩修。
+
+PM 从同最终镜像的私有 Alpine 3.24.4 嵌入中文 UI，以不同合成节点和两名身份建立 RAW v2，改为 gRPC v3 `PM5450.Pine-service_7`；新 Controller PID 781685→782148、同 DB/key、新 browser 正常重开，编辑保存 `PM5450.Cedar-service_8` 为 v4，再重开同名。保存仅所选传输/服务名变化，其他 Document/同两个绑定及 direct、未应用事实保持。实际三次生产 Validate HTTP200、valid=true，实际 REST native RAW（419B）、gRPC v3（486B）、v4（487B）逐份固定 1.14.4 check exit0；v4 SHA256 `5f5c66cd086e50a38cdceae2072ef5cbba37f34a6cadeaa61a4e2a77b5c859d9`。原截图在编译清掉校验区后超时（已成功编辑/Validate/Compile），随后新浏览器仅同 v4 pure Validate 补截图，无新 Save 或 Push。退出库 v4、两绑定、零任务/修订；同库/密钥保全。实际 [发行脱敏材料](https://github.com/wcyws/xui/releases/tag/controller-2273-dual-core.7)。
+
+固定安装物仍用原 .6 的四个不变 runtime layers、原 installer/官方程序及许可，只替换新生产 Controller 层。实际发布 release 457883668；安装资产 790878406（80,490,547 B，SHA256 `fdd682e0adca6f751764a8d2eb39c69abea24d0164dd661943d1dd1e4fa09fbc`），tag exact source；发行后重新下载全部六资产与亲验原件逐字相等，公开安装命令和截图见固定发行。候选实际独验使用这一最终 archive 提取的私有 Alpine rootfs、默认镜像用户，不冒新 Docker load/run、真实节点运行、施限或代理。原 .6 的 VM22 真 Docker 与 xnode-3 独立管理证据分列，已纳管 xnode-3 归主管、本段纯合成不触现场。正式业务链仍未闭合。
+
 ## 两内核覆盖与后继
 
 | 能力 | 现有 Xray | sing-box 1.14.4 |
 |---|---|---|
 | 版本/安装 | 已发固定 26.7.28。#2277 的普通 Debian 12 amd64 节点从 26.7.28 显式安装/应用到 26.11.9 已独验。26.9.9 现有安装链与有限兼容实测保持。公开 .3 的 26.11.9 冷初始化与 Alpine 固定包已验。 | amd64/arm64 archive 和 binary 摘要已核；原 .4、.5 管理初始化证据保持。现 .7 管理初始化及固定中心 .5 同版可信复用已独验；固定 .6 提取中心从空中文库在独立 xnode-3 再次完成 .7／1.14.4 真实纳管，前一候选的新装官方文件、运行不变按原版保留。旧组件不暗中升级；arm64 现场、新版本运行升级仍待。 |
-| 配置/校验 | 已有中心原生 Xray Draft、两 P0 入站和编译/应用，#2269 实测 VLESS RAW。 | 原中文普通 VLESS RAW（TCP）与 direct 保存、绑定、校验、编译和重开实测保持；.6 新增普通 WebSocket path，同一中心实际页面保存、重开、原生编译和官方 1.14.4 校验独验。其他传输、原生路由、DNS、TLS 待接。 |
+| 配置/校验 | 已有中心原生 Xray Draft、两 P0 入站和编译/应用，#2269 实测 VLESS RAW。 | 原中文普通 VLESS RAW（TCP）与 direct 保存、绑定、校验、编译和重开实测保持；.6 普通 WebSocket path、.7 普通 gRPC 服务名，均独验中文页面保存、重开、原生编译与固定官方 1.14.4 校验。其他传输、原生路由、DNS、TLS 待接。 |
 | 服务/日志/修订 | 已有 Xray systemd、本机日志 reader 及真实节点确认。.4 的 `xray.service` 中心只读入口定向 HTTP 通过，未重做 Xray 现场。 | systemd、Agent、初始化 Task 与实际 PID/配置已核。.4 正常中文系统维护已独验所选远端 `sing-box.service` 原生日志及 UTC。Node Apply 独占入口已验同策略过滤候选的原生 checker 和当前管理代际。业务运行修订、正式施限与恢复仍待。 |
 | 节点流量 | 已有该 Node A 读取、持久化和展示，#2269 检查实际字节。 | .5 的节点列表和详情已验官方实例上传、下载和节点采样 UTC。5415 六份官方程序与接口的核查确认未取得现行两独立 lane 的可恢复来源，持久 A 周期及生产采集未接。 |
 | 用户身份与额度 | 全局身份/B、Node A、Binding 和 Xray 状态路径已有原合同。 | 中心 Binding、官方认证和连接用户归属已验。原账本能按稳定身份消费完整捕获的样本，连接淘汰后不能恢复遗漏用户量；官方可用源不满足 B。独立有效配置已证限制实际生效，生产 A/B/expiry 执行仍未接。 |
-| 导出与诊断 | #2269 已发。#2277 独立普通 VLESS 的同修订中心真实 HTTPS 204 已核，实际探针 Xray 26.11.9，Alpine 固定包已发布。 | 原普通 VLESS RAW 两成员的下载及独立旧现场 HTTP 200 保持。.6 的 WS saved_draft 同一所选成员三种浏览器实际下载、path、官方 Xray 26.11.9 客户端配置 check 通过；未运行 WS 代理。无 applied 修订时，原客户端页与中心探针给出实况，正式同修订代理仍待。 |
+| 导出与诊断 | #2269 已发。#2277 独立普通 VLESS 的同修订中心真实 HTTPS 204 已核，实际探针 Xray 26.11.9，Alpine 固定包已发布。 | 原普通 VLESS RAW 两成员的下载及独立旧现场 HTTP 200 保持。.6 的 WS saved_draft 同一所选成员三种浏览器实际下载、path、官方 Xray 26.11.9 客户端配置 check 通过；未运行 WS 代理。普通 gRPC .7 已可编译校验，原三格式下载仍明确 unsupported、无附件。无 applied 修订时，原客户端页与中心探针给出实况，正式同修订代理仍待。 |
 
 正式业务闭环仍依赖 Node 独占 owner 下可恢复的入站与出站 A、按稳定身份的 B 和同修订实际施限确认。[5415 核查](#固定官方发行的计量依赖-5415)已确定当前官方未修改发行的具体缺口及可选来源/业务取舍；保持当前口径和来源时不得开放正式 Push。由直属决定后继来源与独立可推进管理动作、所需工作区间；如改变官方来源或 A/B 行为须先取得裁决。之后按实际来源验证正常显式 Push、运行修订、中心固定请求及用户可取得的固定包。Xray 26.11.9 的安装、显式应用、中心探针和打包证据沿 #2275/#2277。 [应用合同](../../../core/PRODUCT.md#中心保存与节点应用) · [Xray 候选](https://github.com/wcyws/xui/pull/2277)
 

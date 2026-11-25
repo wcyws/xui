@@ -16,6 +16,8 @@ PM07-sing-box-2271 直属 SUPERVISOR，在唯一产品分支 `codex/pm07-sing-bo
 
 固定 .6 现又在新授权独立 Debian 12 amd64 节点 xnode-3 中完成正常中文空库凭据/节点、SSH、显式初始化官方 sing-box 1.14.4 与 .7 节点组件，原任务和独立来宾 Node/实际进程、版本、配置及健康一致。此场中心使用同固定包的私有 Alpine 提取运行；原 Docker 部署证明分别保留。管理配置无业务入站，持久 A/B、实际 Push/运行修订/中心代理仍待；Dashboard 的实际时钟/新鲜度反证及受限库保全见 [独立管理冷初始化](workers/sing-box-2271.md#xnode-3-独立管理冷初始化)。
 
+固定 [中文双核管理候选 .7](https://github.com/wcyws/xui/releases/tag/controller-2273-dual-core.7) 在原普通 RAW/WS 上增加 VLESS gRPC 服务名。正常中文表单编辑、同库保存/新进程重开、再次编辑；原身份/direct 及其他配置保留。PM 独立实际生产 Validate 200 与固定官方 1.14.4 对三份 native bytes 检查通过。其他 gRPC 高级字段保值拒绝，原静态下载对 gRPC 仍明确不支持无附件。固定包按原 Alpine 四不变层验证归档、私有提取运行；未新增 Docker/节点应用或代理现场。 [合同与实证](workers/sing-box-2271.md#普通-vless-grpc-服务名-2287)
+
 ## Xray 26.11.9 与内核版本目录 #2275
 
 中心按两种内核各自的官方记录查询可发现版本。已验证项目才进入对应安装计划，节点架构与用途分别固定官方归档及程序的摘要。用户从原界面显式安装、保存和下发；节点现场和中心探针分别报告实际版本。Alpine 包由固定运行底座和固定客户端构建。用户入口、已经实测的组合与单次版本更新步骤见 [#2275 实现与实测](workers/xray-26-11-9.md#固定包与独立验收)。
