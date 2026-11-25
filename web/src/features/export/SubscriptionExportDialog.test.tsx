@@ -94,14 +94,38 @@ export async function testStaticExportDialog(assert: { equal: (actual: unknown, 
     identity: { changed_since_source: false, read_at: '2026-10-28T00:00:00Z' }, binding: { present: true, enabled: true, selected: true, read_at: '2026-10-28T00:00:00Z' },
     center_b: { eligible: true, reason: '', expires_at: null, read_at: '2026-10-28T00:00:00Z' }, center_a: null,
     runtime: { state: 'unknown', revision_id: null, core_type: null, core_version: null, observed_at: null, read_at: '2026-10-28T00:00:00Z', node_a: null, client_b: null, decision: null },
-    status: 'exportable', uri: null, reasons: [{ code: 'standard_uri_unavailable', message: 'GECKO requires native JSON' }] }], artifact: { filename: 'xui-xray-client.json', media_type: 'application/json', content: '{"literal":9007199254740993}\n' } };
+    status: 'exportable', uri: null, reasons: [
+      { code: 'node_policy_missing', message: 'Center Node A policy is unknown' },
+      { code: 'standard_uri_unavailable', path: 'compiled.inbounds[0].streamSettings.finalmask.udp', message: 'GECKO requires native JSON' },
+    ] }], artifact: { filename: 'xui-xray-client.json', media_type: 'application/json', content: '{"literal":9007199254740993}\n' } };
+  const originalNative = JSON.stringify(native);
+  const expectReason = (code: string, text: string) => assert.equal(tree.root.findAllByType('p').map((v: any) => v.children.join('')).find((message: string) => message.startsWith(code)), text);
   await act(() => { resolve!({ ok: true, value: native }); });
+  expectReason('node_policy_missing', 'node_policy_missing: 中心节点额度 A 策略未知');
+  expectReason('standard_uri_unavailable', 'standard_uri_unavailable · compiled.inbounds[0].streamSettings.finalmask.udp: GECKO requires native JSON');
+  assert.equal(tree.root.findByType('h4').children.join(''), 'GECKO · 可导出');
   assert.equal(tree.root.find((v: any) => v.type === 'pre' && v.props['aria-label'] === 'Xray 客户端 JSON 预览').children.join(''), native.artifact!.content);
   URL.createObjectURL = value => { blob = value as Blob; return 'blob:native'; }; URL.revokeObjectURL = () => {};
   Object.defineProperty(globalThis, 'document', { configurable: true, value: { createElement: () => ({ click: () => {} }) } });
   const beforeNativeDownload = calls.length;
   await click('下载 xui-xray-client.json'); assert.equal(await blob!.text(), native.artifact!.content); assert.equal(blob!.type, 'application/json'); assert.equal(calls.length, beforeNativeDownload);
   URL.createObjectURL = oldURL; URL.revokeObjectURL = oldRevoke; Object.defineProperty(globalThis, 'document', { configurable: true, value: oldDoc });
+  assert.equal(JSON.stringify(native), originalNative);
+  for (const example of [
+    { status: 'blocked', statusLabel: '已阻止', reason: { code: 'server_name_required', message: 'Explicit TLS server name is required' }, text: 'server_name_required: 需要填写明确 TLS / REALITY 服务器名称（SNI）' },
+    { status: 'unsupported', statusLabel: '暂不支持', reason: { code: 'unsupported_parameter', path: 'compiled.inbounds[0].tls', message: 'This source parameter cannot be represented by the selected static client format' }, text: 'unsupported_parameter · compiled.inbounds[0].tls: 所选静态格式无法完整表示该配置参数' },
+    { status: 'blocked', statusLabel: '已阻止', reason: { code: 'no_applied_revision', message: 'Selected configuration source is unavailable' }, text: 'no_applied_revision: 此节点尚无已应用版本' },
+  ] as const) {
+    await click('预览静态链接');
+    const rejected: StaticExportResult = { rows: [{ ...native.rows[0], status: example.status, uri: null, reasons: [example.reason] }], artifact: null };
+    const original = JSON.stringify(rejected);
+    await act(() => { resolve!({ ok: true, value: rejected }); });
+    expectReason(example.reason.code, example.text);
+    assert.equal(tree.root.findByType('h4').children.join(''), `GECKO · ${example.statusLabel}`);
+    assert.equal(button('下载 xui-xray-client.json').props.disabled, true);
+    assert.equal(tree.root.findAll((v: any) => v.props['aria-label'] === 'Xray 客户端 JSON 预览' || v.props['aria-label'] === 'URI 预览 hy2').length, 0);
+    assert.equal(JSON.stringify(rejected), original);
+  }
   await click('预览静态链接'); const latePort = resolve!;
   await change('本地 SOCKS 端口', '23584'); await act(() => { latePort({ ok: true, value: native }); });
   assert.equal(button('下载 xui-xray-client.json').props.disabled, true);

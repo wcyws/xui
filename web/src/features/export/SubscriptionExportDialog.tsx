@@ -8,6 +8,16 @@ import { ErrorBlock, Spinner } from '../../components';
 
 const connectionLabels = { host: '对外主机地址', port: '对外端口', sni: 'TLS 服务器名称', pin: '叶证书 SHA256 指纹（可选）', sid: 'REALITY 短 ID' };
 
+function previewReasonMessage(code: string, message: string): string {
+  switch (code) {
+    case 'node_policy_missing': return '中心节点额度 A 策略未知';
+    case 'server_name_required': return '需要填写明确 TLS / REALITY 服务器名称（SNI）';
+    case 'unsupported_parameter': return '所选静态格式无法完整表示该配置参数';
+    case 'no_applied_revision': return '此节点尚无已应用版本';
+    default: return message;
+  }
+}
+
 type Connection = { id: string; selected: boolean; endpointSource: 'manual' | 'hostname_binding'; host: string; port: string; sni: string; pin: string; sid: string; explicitSid: boolean };
 export function SubscriptionExportDialog({ clientId, nodeId, binding, inbounds, identityVersion, disabled = false, onAddToZIP, onInvalidate }: {
   clientId: string; nodeId: string; binding: NodeClientBinding; inbounds: DraftInbound[]; identityVersion: string; disabled?: boolean;
@@ -93,7 +103,7 @@ export function SubscriptionExportDialog({ clientId, nodeId, binding, inbounds, 
       {result?.rows.map(row => <article key={row.inbound_id}>
         <ExportRowSummary row={row} />
         <details><summary>来源与观测记录</summary><pre className="draft-json">{stringify({ source: row.source, endpoint: row.endpoint, identity: row.identity, binding: row.binding, center_b: row.center_b, center_a: row.center_a, runtime: row.runtime }, null, 2)}</pre></details>
-        {row.reasons.map((reason, i) => <p key={i}>{reason.code}{reason.path ? ` · ${reason.path}` : ''}: {reason.message}</p>)}
+        {row.reasons.map((reason, i) => <p key={i}>{reason.code}{reason.path ? ` · ${reason.path}` : ''}: {previewReasonMessage(reason.code, reason.message)}</p>)}
         {row.uri ? <pre aria-label={`URI 预览 ${row.inbound_id}`}>{row.uri}</pre> : null}
       </article>)}
     </section> : null}
