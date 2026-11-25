@@ -4,7 +4,7 @@
 
 PM07-sing-box-2271 直属 SUPERVISOR，在唯一产品分支 `codex/pm07-sing-box-2271` 集成。用户从固定安装包进入中文中心，为独立节点接入、初始化，保存并显式应用普通 sing-box 入站，回读同一节点的运行版本和修订，并亲自发起代理验证。[正式任务](https://github.com/wcyws/xui/issues/2271#issuecomment-7122125665) · [本期合同及覆盖](workers/sing-box-2271.md) · [领域跟踪 #7](https://github.com/wcyws/xui/issues/7)
 
-当前 Alpine 固定管理候选提供 Xray 26.11.9／.3 和 sing-box 1.14.4／.7。sing-box 空 Debian 12 amd64 节点从中文中心完成管理初始化，节点列表和详情读取同一官方实例的上传、下载及节点采样 UTC。普通无 TLS VLESS RAW/WS/gRPC 保存、官方校验及可无损表示的所选身份静态下载已独验；.9 新增普通 RAW TLS 现有节点路径引用的保存、重开与原生编译，节点侧正式校验明确不可用；正式 Push 仍为 503。5415 核六份同版 Linux 官方程序、构建及成熟参考：未找到按入站、出站、稳定用户分别累计且断采后可恢复的正式来源，实例汇总不能代替 A/B，权限/计量合同不变。直属据来源或用户取舍决定后继；持久 A/B、真实施限、业务 Apply、同修订读回与中心代理仍由原能力接续。 [固定管理候选](https://github.com/wcyws/xui/releases/tag/controller-2273-dual-core.9) · [计量依赖](workers/sing-box-2271.md#固定官方发行的计量依赖-5415) · [独立验收与覆盖](workers/sing-box-2271.md)
+当前 Alpine 固定管理候选提供 Xray 26.11.9／.3 和 sing-box 1.14.4／.7。sing-box 空 Debian 12 amd64 节点从中文中心完成管理初始化，节点列表和详情读取同一官方实例的上传、下载及节点采样 UTC。普通无 TLS VLESS RAW/WS/gRPC 保存、官方校验及可无损表示的所选身份静态下载已独验；.9 新增普通 RAW TLS 现有节点路径引用的保存、重开与原生编译；.10 已接通所选可信 SSH 目标上固定官方程序对同次已保存草稿原生字节的独立只读校验，正常中文通过/官方拒绝/不可用已独验；正式 Push 仍为 503。5415 核六份同版 Linux 官方程序、构建及成熟参考：未找到按入站、出站、稳定用户分别累计且断采后可恢复的正式来源，实例汇总不能代替 A/B，权限/计量合同不变。直属据来源或用户取舍决定后继；持久 A/B、真实施限、业务 Apply、同修订读回与中心代理仍由原能力接续。 [固定管理候选](https://github.com/wcyws/xui/releases/tag/controller-2273-dual-core.10) · [计量依赖](workers/sing-box-2271.md#固定官方发行的计量依赖-5415) · [独立验收与覆盖](workers/sing-box-2271.md)
 
 版本核对在「节点工作区」按所选内核刷新官方发行，查看项目已验证版本及当前可选的初始化配对。sing-box 详情显示该节点采样时的运行版本和节点采样 UTC。 [页面操作及来源](workers/sing-box-2271.md#从中心核对内核版本)
 
@@ -21,6 +21,8 @@ PM07-sing-box-2271 直属 SUPERVISOR，在唯一产品分支 `codex/pm07-sing-bo
 固定 [中文双核管理候选 .8](https://github.com/wcyws/xui/releases/tag/controller-2273-dual-core.8) 接通 [#2288 普通 gRPC 静态导出](workers/sing-box-2271.md#普通-vless-grpc-静态导出-2288)：在正常中文「客户端 → 已保存草稿（未应用）」按同一绑定选定身份，九份实际原始链接、Base64 与 Xray JSON 下载和响应逐字核同，普通服务名、空串不替换；前导 / 与首尾空白原值保留、三格式明确无附件。固定 Xray 26.11.9 对三份 JSON 检查及合成回环读取成功；原 RAW/WS、资格、Push503、业务修订/Task=0 回归通过。.8 以该固定包私有 Alpine 根执行正常生产中心独验，未另做 Docker daemon 或远端业务应用；原 .7 真 Docker 现场与 Node .7/官方 Core 不变。
 
 固定 [中文双核管理候选 .9](https://github.com/wcyws/xui/releases/tag/controller-2273-dual-core.9) 接通 [#2289 普通 RAW TLS 节点证书引用](workers/sing-box-2271.md#普通-vless-raw-tls-节点证书引用-2289)：原中文普通 VLESS 明确选择 RAW/TLS，填写目标节点已有一对绝对证书/私钥路径，正常保存、同库新进程重开及同节点 hostname/Profile 原绑定、三次实际原生编译一致。中心只保存引用；本地官方 checker 会读本进程文件系统，不能替代目标节点，TLS Validate 明确 HTTP503 UNAVAILABLE，无通过提示；原无 TLS Validate200 保持。PM 以实际编译原 bytes 在独立合成 Node 根固定 1.14.4 check exit0、受信正确名 TLS1.3 握手通过、错名/不信任 CA 拒绝。TLS 三格式仍 unsupported、无附件，正式 Push503、零 revision/Task。该版仅固定归档私有 Alpine 提取运行，未另做 Docker daemon/VM/NAS 或代理应用；官源/A-B 不变。[独立证据](https://github.com/wcyws/xui/releases/download/controller-2273-dual-core.9/raw-tls-verification.json)。
+
+固定 [中文双核管理候选 .10](https://github.com/wcyws/xui/releases/tag/controller-2273-dual-core.10) 接通 [#2290 普通 RAW TLS 目标节点官方校验](workers/sing-box-2271.md#普通-raw-tls-已保存草稿目标节点官方校验-2290)：原 `ValidateDraft` 合法编译后通过同一已认证 SSH Run 将冻结 native bytes 给所选节点已装、核版本与 native digest 的固定官方 1.14.4，节点本地实际读配对，仅返回安全通过/拒绝/不可用，不回传私钥或诊断。PM 从此固定包私有 Alpine 根以不同输入正常中文空库凭据/两个独立本地真实 SSH 节点和同库重开，四份实际 Compile 与六次实际目标输入同479B/SHA256 `266cf827ce4ba9ae051d006594dbd4a0776856b3db6bb79eddab92281ecd9347`，A 实际通过、B 错配官方拒绝、A 未装503清旧成功/复原通过；原无TLS200、两信任记录/保存态保全、0业务revision/Task、Push503。原表单说明明确先保存再校验。不新增 Node release、VM/NAS/Docker daemon 或应用，不证明公网信任/arm64现场/代理；八固定资产实际下载逐字核同。[独立证据](https://github.com/wcyws/xui/releases/download/controller-2273-dual-core.10/target-tls-verification.json)。
 
 ## Xray 26.11.9 与内核版本目录 #2275
 
