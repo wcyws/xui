@@ -8,7 +8,7 @@ import type { CoreVersions, OfficialCoreVersions, SavedNodeDetail, TaskRecord, V
 import { ErrorBlock, Spinner } from '../../components';
 import { OfficialCoreVersionList } from '../../components/OfficialCoreVersionList';
 import { normalizeCoreVersion, submitCoreVersion } from './coreVersionFields';
-import { isHistoricalObservation } from '../nodes/SingBoxInstanceTraffic';
+import { hasSingBoxObservation, isHistoricalObservation, SingBoxInstanceTraffic, SingBoxRuntimeVersion } from '../nodes/SingBoxInstanceTraffic';
 
 export function CoreVersionPanel({ client, nodeId, core = 'xray', coreText, savedTarget, savedCore, disabled, onSubmit, onPending }: {
  client: ApiClient; nodeId: string; core?: VersionedCore; coreText: string; savedTarget: string; savedCore?: string; disabled: boolean;
@@ -20,7 +20,11 @@ export function CoreVersionPanel({ client, nodeId, core = 'xray', coreText, save
  const [review, setReview] = useState<{ version: string; generation: number } | null>(null);
  const [pending, setPending] = useState(false);
  const [task, setTask] = useState<TaskRecord | null>(null);
- const [detail, setDetail] = useState<SavedNodeDetail | null>(null);
+ const detailOwner = useRef({ client, nodeId, core });
+ if (detailOwner.current.client !== client || detailOwner.current.nodeId !== nodeId || detailOwner.current.core !== core) detailOwner.current = { client, nodeId, core };
+ const [savedDetail, setDetail] = useState<{ owner: typeof detailOwner.current; value: SavedNodeDetail } | null>(null);
+ const detail = savedDetail?.owner === detailOwner.current ? savedDetail.value : null;
+ const detailSerial = useRef(0);
  const [error, setError] = useState<ApiError | null>(null);
  const [fieldError, setFieldError] = useState('');
  const generation = useRef(0), active = useRef(false);
@@ -54,20 +58,19 @@ export function CoreVersionPanel({ client, nodeId, core = 'xray', coreText, save
   if (r.ok) setTask(r.value); else setError(r.error);
  }
  async function readDetail() {
-  const token = generation.current; const r = await client.getNodeDetail(nodeId);
-  if (!active.current || token !== generation.current) return;
-  if (r.ok) setDetail(r.value); else setError(r.error);
+  const token = generation.current, serial = ++detailSerial.current, owner = detailOwner.current;
+  setDetail(null); setError(null);
+  const r = await client.getNodeDetail(nodeId);
+  if (!active.current || token !== generation.current || serial !== detailSerial.current || owner !== detailOwner.current) return;
+  if (r.ok) setDetail({ owner, value: r.value }); else setError(r.error);
  }
  const releases = versions?.versions ?? [];
  const selected = normalizeCoreVersion(version, releases);
  const receipt = task?.payload && typeof task.payload === 'object' ? task.payload as Record<string, unknown> : null;
  const observed = detail?.observation;
  const xray = observed?.xray;
- const singBox = observed?.sing_box_instance_traffic;
- const observedVersions = [
-  xray?.error === null && xray.value.runtime && xray.value.runtime.pid > 0 && xray.value.version ? `Xray ${xray.value.version}` : null,
-  singBox?.error === null && singBox.value ? `sing-box ${singBox.value.core_version}（节点采样 ${singBox.value.observed_at}）` : null,
- ].filter(Boolean);
+ const observedXray = xray?.error === null && xray.value.runtime && xray.value.runtime.pid > 0 && xray.value.version ? `Xray ${xray.value.version}` : null;
+ const observedSingBox = hasSingBoxObservation(observed);
  function cancelReview() { ++generation.current; setReview(null); }
  return <section className="panel" aria-label={`${label} 版本`}>
   <h3>{label} 版本</h3>
@@ -104,9 +107,14 @@ export function CoreVersionPanel({ client, nodeId, core = 'xray', coreText, save
    <pre>{stringify(task.payload, null, 2)}</pre>
   </div> : null}
   <button type="button" disabled={pending} onClick={readDetail}>读取节点已保存的观测</button>
-  {detail ? <div><p>最近已保存观测 · 接收于 {observed?.received_at ?? '未知'} · 读取时间 {detail.read_at}</p>
+  {detail ? <div><p>最近已保存观测 · 中心接收（UTC）：{observed?.received_at ?? '未知'} · 本次读取（UTC）：{detail.read_at}</p>
    {observed && isHistoricalObservation(observed.received_at, detail.read_at) ? <p>历史观察（超过 90 秒）</p> : null}
-   <p>采样时运行版本：{observedVersions.length ? observedVersions.join('、') : '未取得'}</p>
+   {observedXray || !observedSingBox ? <p>采样时运行版本：{observedXray ?? '未取得'}</p> : null}
+   {observedSingBox ? <>
+    <p>已保存观察仅表示采集时事实，不保证当前在线、就绪、已应用或限制已执行。</p>
+    <SingBoxRuntimeVersion observation={observed} />
+    <SingBoxInstanceTraffic section={observed.sing_box_instance_traffic} />
+   </> : null}
    <pre>{stringify({ actual_xray: observed?.xray ?? null, sing_box_instance_traffic: observed?.sing_box_instance_traffic ?? null, running: observed?.running_config ?? null,
     confirmation: observed?.runtime_confirmation ?? null, traffic: observed?.traffic ?? null }, null, 2)}</pre>
   </div> : null}

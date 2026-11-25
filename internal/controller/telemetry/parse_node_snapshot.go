@@ -51,7 +51,7 @@ type NodeObservation struct {
 	RuntimeConfirmation *NodeObservationSection[metrics.RuntimeConfirmation]
 
 	SingBoxInstanceTraffic *NodeObservationSection[*singbox.InstanceTraffic]
-	hasSingBoxRuntime      bool
+	SingBoxRuntime         *NodeObservationSection[*singbox.Runtime]
 }
 
 // NodeSnapshotCommandError preserves the safe CommandError returned by a
@@ -246,7 +246,9 @@ func parseSnapshotData(raw json.RawMessage) (NodeObservation, string, error) {
 		}
 		observation.XrayOnline = &section
 	}
-	_, observation.hasSingBoxRuntime = fields["sing_box"]
+	if _, present := fields[singBoxRuntimeSection]; present {
+		observation.SingBoxRuntime = parseSingBoxRuntime(fields)
+	}
 	if _, present := fields[singBoxInstanceTrafficSection]; present {
 		observation.SingBoxInstanceTraffic = parseSingBoxInstanceTraffic(fields)
 	}
@@ -299,7 +301,7 @@ func decodeObservationSection[T any](fields map[string]json.RawMessage, name str
 	}
 
 	var section NodeObservationSection[T]
-	if !bytes.Equal(bytes.TrimSpace(valueRaw), []byte("null")) || name == "running_config" || name == "certificates" || name == singBoxInstanceTrafficSection {
+	if !bytes.Equal(bytes.TrimSpace(valueRaw), []byte("null")) || name == "running_config" || name == "certificates" || name == singBoxInstanceTrafficSection || name == singBoxRuntimeSection {
 		if err := json.Unmarshal(valueRaw, &section.Value); err != nil {
 			return NodeObservationSection[T]{}, fmt.Errorf("parse node snapshot section %s value: %w", name, err)
 		}

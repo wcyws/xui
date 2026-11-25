@@ -205,6 +205,13 @@ function isSavedSingBoxInstanceTrafficSection(section: unknown, id: string): boo
     isNonNegativeInt64String(value.upload_bytes) && isNonNegativeInt64String(value.download_bytes);
 }
 
+function isSavedSingBoxRuntimeSection(section: unknown, id: string): boolean {
+  if (!isObject(section) || Object.keys(section).length !== 3 || !isNonNegativeInt64String(section.duration_ns)) return false;
+  const value = section.value;
+  if (section.error !== null) return ['section_failed', 'identity_unavailable', 'generation_mismatch'].some(reason => section.error === reason) && value === null;
+  return isObject(value) && Object.keys(value).length === 3 && value.node_id === id && value.source === 'sing_box' && isBareCoreVersion(value.core_version);
+}
+
 // The Go response is an explicit allowlist. Require the observation envelope,
 // section availability and exact strings without converting counters to Number.
 function isSavedObservation(value: unknown, id: string): value is SavedObservation {
@@ -223,6 +230,7 @@ function isSavedObservation(value: unknown, id: string): value is SavedObservati
   }
   if (value.xray_online !== undefined && value.xray_online !== null && !isSavedXrayOnlineSection(value.xray_online, id)) return false;
   if (value.sing_box_instance_traffic !== undefined && value.sing_box_instance_traffic !== null && !isSavedSingBoxInstanceTrafficSection(value.sing_box_instance_traffic, id)) return false;
+  if (value.sing_box_runtime !== undefined && !isSavedSingBoxRuntimeSection(value.sing_box_runtime, id)) return false;
   const traffic = (value.traffic as JsonObject).value;
   if (!isObject(traffic)) return false;
   const exact = (v: unknown) => typeof v === 'string' && /^-?\d+$/.test(v);

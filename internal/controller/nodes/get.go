@@ -190,6 +190,12 @@ type ObservedSingBoxInstanceTraffic struct {
 	DownloadBytes string    `json:"download_bytes"`
 }
 
+type ObservedSingBoxRuntime struct {
+	NodeID      string `json:"node_id"`
+	Source      string `json:"source"`
+	CoreVersion string `json:"core_version"`
+}
+
 // SavedObservationView is an explicit allowlist, independent of internal raw
 // material, current readiness and currently applied configuration.
 type SavedObservationView struct {
@@ -209,6 +215,7 @@ type SavedObservationView struct {
 
 	// Explicit null marks an older sing-box observation. Other Cores omit the field.
 	SingBoxInstanceTraffic **ObservationSection[*ObservedSingBoxInstanceTraffic] `json:"sing_box_instance_traffic,omitempty"`
+	SingBoxRuntime         *ObservationSection[*ObservedSingBoxRuntime]          `json:"sing_box_runtime,omitempty"`
 }
 type DetailNode struct {
 	ID           string    `json:"id"`

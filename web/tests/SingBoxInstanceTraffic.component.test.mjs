@@ -1,4 +1,6 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import React from 'react';
 import { act, create } from 'react-test-renderer';
@@ -19,7 +21,10 @@ try {
   const { ApiProvider } = await vite.ssrLoadModule('/src/api/context.tsx');
   const { restApiClient } = await vite.ssrLoadModule('/src/api/restApiClient.ts');
   const firstAt = '2030-01-02T03:04:05Z';
-  const target = { id: 'sing-box/one', alias: 'sing-box 节点', host: 'singbox.example', ssh_port: 22,
+  const proofDir = process.env.XUI_RUNTIME_VERSION_EVIDENCE;
+  const captured = name => proofDir ? readFileSync(join(proofDir, name + '.get.json'), 'utf8') : null;
+  const firstCapture = captured('fir-instance-failed');
+  const target = firstCapture ? JSON.parse(firstCapture).data.node : { id: 'sing-box/one', alias: 'sing-box 节点', host: 'singbox.example', ssh_port: 22,
     credential_id: 'fixture', created_at: firstAt, updated_at: firstAt };
   const xray = { ...target, id: 'xray/two', alias: 'Xray 节点' };
   const section = (value, error = null) => ({ value, duration_ns: '1024', error });
@@ -37,6 +42,7 @@ try {
   let readAt = '2030-01-02T03:04:09Z';
   let latest = { ...observation(target.id, firstReceived),
     sing_box_instance_traffic: instance('244', '11387', firstAt) };
+  let replayBody = null;
   const response = data => new Response(JSON.stringify({ ok: true, request_id: 'fixture', data }));
   globalThis.fetch = async (path, options) => {
     assert.equal(options.method, 'GET');
@@ -45,6 +51,7 @@ try {
     const node = [target, xray].find(entry => path === '/api/v1/nodes/' + encodeURIComponent(entry.id));
     assert.ok(node, path);
     assert.equal(options.cache, 'no-store');
+    if (node === target && replayBody) return new Response(replayBody);
     return response({ node, observation: node === target ? latest : observation(xray.id, firstReceived), read_at: readAt });
   };
   const page = React.createElement(ApiProvider, { client: restApiClient },
@@ -108,6 +115,62 @@ try {
     }
     assert.match(content(detail()), /采样时运行版本：未取得/);
   }
+  const runtime = section({ node_id: target.id, source: 'sing_box', core_version: '1.14.4' });
+  const runtimeCase = (name, runtimeSection, instanceSection) => {
+    replayBody = captured(name);
+    const wire = replayBody ? JSON.parse(replayBody).data : {
+      observation: { ...observation(target.id, firstReceived), sing_box_runtime: runtimeSection, sing_box_instance_traffic: instanceSection },
+      read_at: '2030-01-02T03:06:09Z',
+    };
+    latest = wire.observation;
+    readAt = wire.read_at;
+  };
+  const runtimeView = () => detail().findByProps({ 'aria-label': 'sing-box 运行版本观察' });
+  for (const [name, sample, label] of [
+    ['fir-instance-failed', section(null, 'section_failed'), '内核实例流量采集失败'],
+    ['fir-instance-missing', null, '内核实例流量尚未采集'],
+  ]) {
+    runtimeCase(name, runtime, sample);
+    await update();
+    assert.match(content(detail()), /采样时运行版本：sing-box 1\.14\.4/);
+    assert.match(content(runtimeView()), /采样时运行版本：sing-box 1\.14\.4/);
+    assert.match(content(runtimeView()), /来源：独立受管运行观察/);
+    assert.match(content(runtimeView()), /未记录节点采样时刻/);
+    assert.equal(runtimeView().findAllByType('time').length, 0, 'no Node timestamp in runtime segment');
+    assert.ok(content(detail()).includes(latest.received_at) && content(detail()).includes(readAt));
+    assert.ok(content(detail()).includes(label));
+    assert.doesNotMatch(content(detail()), /内核实例上传|内核实例下载/);
+    assert.equal(content(detail()).includes('历史观察（超过 90 秒）'), Date.parse(readAt) - Date.parse(latest.received_at) > 90_000);
+  }
+  runtimeCase('fir-generation-conflict', section(null, 'generation_mismatch'), instance('9007199254741033', '61923', firstAt));
+  await update();
+  assert.match(content(runtimeView()), /采样时运行版本：未取得/);
+  assert.match(content(runtimeView()), /代际不一致/);
+  assert.match(content(runtimeView()), /实例流量观察：sing-box 1\.14\.4/);
+  assert.ok(content(runtimeView()).includes(latest.sing_box_instance_traffic.value.observed_at));
+  assertBoth(latest.sing_box_instance_traffic.value.upload_bytes, latest.sing_box_instance_traffic.value.download_bytes,
+    latest.sing_box_instance_traffic.value.observed_at, latest.received_at, Date.parse(readAt) - Date.parse(latest.received_at) > 90_000);
+  runtimeCase('fir-identity-missing', section(null, 'identity_unavailable'), instance('9007199254741033', '61923', firstAt));
+  await update();
+  assert.match(content(runtimeView()), /采样时运行版本：sing-box 1\.14\.4/);
+  assert.match(content(runtimeView()), /来源：实例流量观察/);
+  assert.match(content(runtimeView()), /节点归属不可确认/);
+  runtimeCase('fir-identity-wrong-target', section(null, 'identity_unavailable'), section(null, 'section_failed'));
+  await update();
+  assert.match(content(runtimeView()), /采样时运行版本：未取得/);
+  assert.match(content(runtimeView()), /节点归属不可确认/);
+  runtimeCase('fir-runtime-failure', section(null, 'section_failed'), section(null, 'section_failed'));
+  await update();
+  assert.match(content(runtimeView()), /采样时运行版本：未取得/);
+  assert.match(content(runtimeView()), /独立受管运行观察失败/);
+  replayBody = null;
+  latest = { ...observation(target.id, firstReceived), sing_box_runtime: runtime };
+  await update();
+  latest.sing_box_runtime = section({ ...runtime.value, node_id: xray.id });
+  await update();
+  assert.match(content(detail()), /详情读取失败/);
+  assert.doesNotMatch(content(detail()), /采样时运行版本：sing-box/);
+  delete latest.sing_box_runtime;
   const valid = instance('244', '11387', firstAt);
   for (const invalid of [{ node_id: xray.id }, { observed_at: '2030-02-30T03:04:05Z' }, { upload_bytes: 9007199254740993 },
     { upload_bytes: '-1' }, { download_bytes: '9223372036854775808' }, { download_bytes: undefined }]) {
@@ -119,7 +182,7 @@ try {
   assert.match(content(row(target.alias)), /用量读取失败/);
   assert.match(content(detail()), /详情读取失败/);
   assert.doesNotMatch(content(detail()), /内核实例上传|内核实例下载/);
-  console.log('NodesPage normal list and detail: exact sing-box totals and both clocks, old and failed samples, target rejection PASS');
+  console.log(`NodesPage normal list and detail: runtime source and time, generation and identity, exact instance totals, old/failed samples, target rejection PASS${proofDir ? ' (actual captured GET bodies replayed through REST)' : ''}`);
 } finally {
   if (renderer) await act(async () => renderer.unmount());
   globalThis.fetch = originalFetch;
