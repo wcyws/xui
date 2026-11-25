@@ -4,7 +4,7 @@
 
 PM07-sing-box-2271 直属 SUPERVISOR，在唯一产品分支 `codex/pm07-sing-box-2271` 集成。用户从固定安装包进入中文中心，为独立节点接入、初始化，保存并显式应用普通 sing-box 入站，回读同一节点的运行版本和修订，并亲自发起代理验证。[正式任务](https://github.com/wcyws/xui/issues/2271#issuecomment-7122125665) · [本期合同及覆盖](workers/sing-box-2271.md) · [领域跟踪 #7](https://github.com/wcyws/xui/issues/7)
 
-当前 Alpine 固定管理候选提供 Xray 26.11.9／.3 和 sing-box 1.14.4／.7。sing-box 空 Debian 12 amd64 节点从中文中心完成管理初始化，节点列表和详情读取同一官方实例的上传、下载及节点采样 UTC。普通 VLESS TCP 保存、官方校验、身份下载和实际 Push 503 沿已验证结果。持久 A/B、真实施限、业务 Apply、同修订读回与中心代理检查继续由本任务推进。 [固定管理候选](https://github.com/wcyws/xui/releases/tag/controller-2273-dual-core.5) · [独立验收与覆盖](workers/sing-box-2271.md)
+当前 Alpine 固定管理候选提供 Xray 26.11.9／.3 和 sing-box 1.14.4／.7。sing-box 空 Debian 12 amd64 节点从中文中心完成管理初始化，节点列表和详情读取同一官方实例的上传、下载及节点采样 UTC。普通 VLESS TCP 保存、官方校验、身份下载和实际 Push 503 沿已验证结果。5415 核六份同版 Linux 官方程序、构建及成熟参考：未找到按入站、出站、稳定用户分别累计且断采后可恢复的正式来源，实例汇总不能代替 A/B，权限/计量合同不变。直属据来源或用户取舍决定后继；持久 A/B、真实施限、业务 Apply、同修订读回与中心代理仍由原能力接续。 [固定管理候选](https://github.com/wcyws/xui/releases/tag/controller-2273-dual-core.5) · [计量依赖](workers/sing-box-2271.md#固定官方发行的计量依赖-5415) · [独立验收与覆盖](workers/sing-box-2271.md)
 
 版本核对在「节点工作区」按所选内核刷新官方发行，查看项目已验证版本及当前可选的初始化配对。sing-box 详情显示该节点采样时的运行版本和节点采样 UTC。 [页面操作及来源](workers/sing-box-2271.md#从中心核对内核版本)
 
