@@ -11,6 +11,8 @@
 
 ## 当前 Node 最近完整观察与正常详情 #2011
 
+#2292（原 PM07 集成）扩同份已存安全详情：可缺 `sing_box_runtime` 仅 node_id/source/core_version，原实例失败/缺段也可独立读可信采样版本；Node 身份/代际冲突和独立失败明确未知，节点运行段无时钟，不假当前/ready/applied。原读、写、时间与其它段保持，现行接口、固定候选与发布状态取 [本次 #2292](../PM07/workers/sing-box-2271.md#从已保存观察读取独立运行版本-2292)。
+
 由 integrating PM09-2011 交付，永久领域 ownership 不变。原30秒polling复用共享SSH/CLI/Agent/parser，把实际目标完整五段与可空确认的原stdout和中心received_at保存同库node_observations（3007）。先完成原F11及提交后F12，再独立保存；任一阶段失败保各自cause和已提交事实，traffic错误不抹掉其他成功段。正常Nodes明确选择/重读经bodyless GET只读Node与已存观察，精确64位十进制字符串、逐行旧时间、段error/unavailable与历史确认分开呈现；不SSH、不写、不据ok推ready或据旧runtime推当前执行。完整合同、独立输入/正常生产亲验和收口见 [Node 最近完整观察与正常详情 #2011](../PM09/workers/node-latest-details.md)。
 
 DeleteUnused原同tx保护含node_observations及[#2065](../PM09/workers/node-traffic-history.md)新增node_traffic_history任意行（含损坏raw），证书 #2127 再将 typed `hostnames` 与 `certificate_profiles` 任意行纳入同一事务，共十二来源；原#2009八来源、#2011与#2065证明保持各自版本，本题只补证书持久引用/FK证明，不级联清历史。详情缺Node404、无观察200/null、真实读取/解析错误500，不隐去失败。[最近在线身份 #2075](../PM09/workers/node-online-observation.md)从同份raw另投影独立可缺 `xray_online`：原Node/revision/Core/version/观察时间及精确去重ClientID列表，数量由列表得出；可消费成功段核目标、畸形仅该段不可用，安全原因不出IP/boot/file/credential。原观察/接收/读取时间分列，旧缺段/未启用/失败不填0；GET不SSH或写入。

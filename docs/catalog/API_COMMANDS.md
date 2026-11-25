@@ -444,6 +444,8 @@ TaskLog经前向3008独立持久化，不改旧Task九字段/迁移身份，不�
 
 #2279 的 `sing_box_instance_traffic` 沿同一 `value/duration_ns/error` 形态。成功 value 含 `node_id/source/core_version/observed_at/upload_bytes/download_bytes`，source 固定为 `sing-box.clash.connections`，字节及耗时为精确非负 64 位十进制字符串。保存和读取均校验成功段的 NodeID。节点采样时间与中心 `received_at` 分列。旧 sing-box 观察为 null，其它 Core 缺段，失败或畸形为 `value:null,error:"section_failed"`。列表和详情只读已保存的实例绝对值，中心接收超过 90 秒提示历史。 [实例流量](../pm/PM07/workers/sing-box-2271.md#实例上传下载-2279)
 
+#2292 同份已保存原 `sing_box` 段新增可缺安全 `sing_box_runtime`（无原段省略）：沿 value/duration_ns/error，成功 value 精确 node_id/source:"sing_box"/core_version；duration 为原非负 int64 十进制 string。原受管 native 官方摘要、PID/boot/config/回环地址在内部核，不外泄；同份已解析 management_health bound NodeID/配置 sing-box 匹配真实保存目标（包括原明确 probe_unavailable partial 身份），不借其健康/时间。原失败/畸形为 section_failed、身份未知为 identity_unavailable、明确同份可信运行与成功实例版本/boot不一致为 generation_mismatch，value:null；实例值、原 UTC、错误和原 target guard 独立保持。运行段没有节点 observed_at，不新增或借其它时钟。正常详情/版本面板只读同份 GET，明确来源、时刻未知与原90秒历史，不据安装/保存/旧修订确认当前运行或应用。 [#2292](../pm/PM07/workers/sing-box-2271.md#从已保存观察读取独立运行版本-2292)
+
 ### Node 接收观察范围 GET #2065
 
 冻结 v1.1，[唯一合同](../pm/PM09/workers/node-traffic-history.md#范围读dto与错误)。`GET /api/v1/nodes/{id}/traffic-history` 无body，必需RFC3339 from/to、UTC `[from,to)`，limit省略200/显式1..500、可选非空cursor。先验证参数及真实Node，再纯读同库历史；received_at/sample_id升序，以初页最大sample_id固定本次快照和真实keyset续读，next_cursor非空才有后页。空范围200/items=[]；非法范围/游标400、Node缺失404、缺依赖503、真实读取或持久完整内容错误500，common安全error/request_id与no-store保持。结果为node_id/from/to/read_at/items/next_cursor，样本为sample_id/received_at/source/state/node，精确整数与原row updated_at取唯一合同；无raw/内部任意错误。

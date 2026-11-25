@@ -194,6 +194,8 @@ Integrating `PM09-2056` 直属 SUPERVISOR，唯一 [#2056](https://github.com/wc
 
 ## 已交：Node 最近完整观察与正常详情 #2011
 
+#2292（原 PM07 集成）扩同份已存安全详情：可缺 `sing_box_runtime` 仅 node_id/source/core_version，原实例失败/缺段也可独立读可信采样版本；Node 身份/代际冲突和独立失败明确未知，节点运行段无时钟，不假当前/ready/applied。原读、写、时间与其它段保持，现行接口、固定候选与发布状态取 [本次 #2292](../PM07/workers/sing-box-2271.md#从已保存观察读取独立运行版本-2292)。
+
 Integrating `PM09-2011` 直属 SUPERVISOR，唯一 [#2011](https://github.com/wcyws/xui/issues/2011) / [tracking #805](https://github.com/wcyws/xui/issues/805)，唯一分支 `codex/pm09-node-latest-details`。完整结果、授权路径、生产阶段与安全投影、派工前独立 oracle 和必要亲验材料见 [唯一任务](workers/node-latest-details.md)。本次已接通原 30 秒 polling/共享 SSH/CLI/Agent/parser → 同库最近完整观察 → 只读 GET → 正常 Nodes 详情与同 DB/key 重开；原 readiness、F11/F12 及历史运行确认语义保持。Integrating PM16 的 [#2061 Dashboard资源](../PM16/workers/dashboard-node-resources.md)与 [#2063 最近计量/中心A](../PM16/workers/dashboard-node-traffic.md)复用同份安全GET的system/Xray及traffic四scope，按原30秒纯读显示原精确值/单位、逐行updated_at和received_at/read_at、独立未知/错误；A设置另从原中心纯GET读取，历史cycle不与当前quota相减。Node client行不冒中心B或人数，不改本域采集/投影、健康代理或永久ownership，旧值不证明现在执行。
 
 唯一正式 Worker 已交回固定产品和可复跑材料；PM本人审真实diff/provider/consumer，以派工前独立预期、新DB/key亲跑正常生产链、真实阶段失败及同DB-key重开，修正材料命名覆盖后独立核七份完整快照通过。产品与全部授权current/catalog同 [唯一PR #2014](https://github.com/wcyws/xui/pull/2014)；合同、输入/命令/证明限制见唯一任务，精确merge/Worker验收归档/Git资源终态取原Issue/消息箱。
