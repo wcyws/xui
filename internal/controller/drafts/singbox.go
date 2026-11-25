@@ -3,6 +3,7 @@ package drafts
 import (
 	"bytes"
 	"net"
+	"net/url"
 	"reflect"
 	"strings"
 
@@ -48,7 +49,7 @@ func (s previewSnapshot) checkSingBoxDraft() error {
 		return singBoxDraftField("raw_patch.value", "raw patch is unsupported for sing-box", "", "")
 	}
 	if len(doc.Inbounds) != 1 {
-		return singBoxDraftField("inbounds", "sing-box requires one VLESS TCP inbound", "", "")
+		return singBoxDraftField("inbounds", "sing-box requires one ordinary VLESS inbound", "", "")
 	}
 	if len(doc.Outbounds) != 1 {
 		return singBoxDraftField("outbounds", "sing-box requires one Freedom outbound", "", "")
@@ -63,6 +64,7 @@ func checkSingBoxInbound(in InboundConfig, outboundID string) error {
 	unsupported := func(field string) error {
 		return singBoxDraftField("inbounds[0]."+field, "inbound field is unsupported for sing-box", "inbound", in.ID)
 	}
+	tr := in.Transport
 	switch {
 	case in.Protocol != ir.ProtocolVLESS:
 		return unsupported("protocol")
@@ -78,21 +80,35 @@ func checkSingBoxInbound(in InboundConfig, outboundID string) error {
 		return unsupported("profile_refs")
 	case in.TrafficPolicyRef != "":
 		return unsupported("traffic_policy_ref")
-	case in.Transport.Kind != transport.KindRaw:
+	case tr.Kind != transport.KindRaw && tr.Kind != transport.KindWS:
 		return unsupported("transport.Kind")
-	case in.Transport.Raw == nil:
+	case tr.Kind == transport.KindRaw && tr.Raw == nil:
 		return singBoxDraftField("inbounds[0].transport.Raw", "empty RAW settings are required", "inbound", in.ID)
-	case in.Transport.Raw.AcceptProxyProtocol != nil:
+	case tr.Kind == transport.KindWS && tr.Raw != nil:
+		return unsupported("transport.Raw")
+	case tr.Raw != nil && tr.Raw.AcceptProxyProtocol != nil:
 		return unsupported("transport.Raw.AcceptProxyProtocol")
-	case in.Transport.Raw.Header != nil:
+	case tr.Raw != nil && tr.Raw.Header != nil:
 		return unsupported("transport.Raw.Header")
-	case in.Transport.XHTTP != nil:
+	case tr.XHTTP != nil:
 		return unsupported("transport.XHTTP")
-	case in.Transport.WS != nil:
+	case tr.Kind == transport.KindRaw && tr.WS != nil:
 		return unsupported("transport.WS")
-	case in.Transport.GRPC != nil:
+	case tr.Kind == transport.KindWS && tr.WS == nil:
+		return singBoxDraftField("inbounds[0].transport.WS", "WebSocket path settings are required", "inbound", in.ID)
+	case tr.WS != nil && !ordinarySingBoxWSPath(tr.WS.Path):
+		return singBoxDraftField("inbounds[0].transport.WS.Path", "an explicit literal slash path is required, without query, fragment or encoding", "inbound", in.ID)
+	case tr.WS != nil && tr.WS.Host != "":
+		return unsupported("transport.WS.Host")
+	case tr.WS != nil && len(tr.WS.Headers) != 0:
+		return unsupported("transport.WS.Headers")
+	case tr.WS != nil && tr.WS.AcceptProxyProtocol:
+		return unsupported("transport.WS.AcceptProxyProtocol")
+	case tr.WS != nil && tr.WS.HeartbeatPeriod != 0:
+		return unsupported("transport.WS.HeartbeatPeriod")
+	case tr.GRPC != nil:
 		return unsupported("transport.GRPC")
-	case in.Transport.Hysteria != nil:
+	case tr.Hysteria != nil:
 		return unsupported("transport.Hysteria")
 	case in.Security.Kind != security.KindNone:
 		return unsupported("security.Kind")
@@ -108,6 +124,13 @@ func checkSingBoxInbound(in InboundConfig, outboundID string) error {
 		return unsupported("xmux")
 	}
 	return nil
+}
+
+// The pinned server compares URL.Path and the literal HTTP request target.
+// A plain path must therefore survive URL parsing without a second interpretation.
+func ordinarySingBoxWSPath(path string) bool {
+	parsed, err := url.ParseRequestURI(path)
+	return err == nil && strings.HasPrefix(path, "/") && parsed.Path == path && parsed.RequestURI() == path
 }
 
 func checkSingBoxOutbound(out OutboundConfig) error {

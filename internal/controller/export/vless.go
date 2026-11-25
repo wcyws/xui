@@ -172,7 +172,10 @@ func uri(scheme, auth string, e PreparedEndpoint, q url.Values) string {
 // RenderVLESS uses the final selected member and effective transport parameters.
 func RenderVLESS(e PreparedEndpoint) (string, *Reason, error) {
 	if e.coreType == compiler.SingBoxCoreType {
-		query := url.Values{"encryption": {"none"}, "type": {"tcp"}}
+		query := url.Values{"encryption": {"none"}}
+		if reason := singBoxTransportQuery(e, query); reason != nil {
+			return "", reason, nil
+		}
 		reason, err := tlsQuery(e, nil, query)
 		if err != nil || reason != nil {
 			return "", reason, err

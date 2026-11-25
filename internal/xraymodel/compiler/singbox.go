@@ -8,6 +8,7 @@ import (
 
 	derr "github.com/wcyws/xui/internal/contracts/errors"
 	"github.com/wcyws/xui/internal/xraymodel"
+	"github.com/wcyws/xui/internal/xraymodel/transport"
 )
 
 const (
@@ -16,7 +17,7 @@ const (
 	singBoxOperation     = "compiler.CompileSingBox"
 )
 
-// CompileSingBox renders the supported ordinary VLESS TCP and direct arms of
+// CompileSingBox renders the supported ordinary VLESS RAW/WebSocket and direct arms of
 // a BuildNodeIR result. The Draft caller checks the saved arms before building
 // the IR, including settings that the shared model could otherwise discard.
 func CompileSingBox(node xraymodel.NodeIR, identities []ClientStatIdentity, apiAddress string) (CompiledNode, error) {
@@ -74,11 +75,15 @@ func CompileSingBox(node xraymodel.NodeIR, identities []ClientStatIdentity, apiA
 		trace["client"][client.ID] = []string{"/inbounds/0/users/" + strconv.Itoa(i)}
 	}
 
+	nativeInbound := map[string]any{
+		"type": "vless", "tag": in.Tag, "listen": in.Listen,
+		"listen_port": json.Number(strconv.Itoa(in.Port)), "users": users,
+	}
+	if in.Transport.Kind == transport.KindWS {
+		nativeInbound["transport"] = map[string]any{"type": "ws", "path": in.Transport.WS.Path}
+	}
 	config := map[string]any{
-		"inbounds": []any{map[string]any{
-			"type": "vless", "tag": in.Tag, "listen": in.Listen,
-			"listen_port": json.Number(strconv.Itoa(in.Port)), "users": users,
-		}},
+		"inbounds":  []any{nativeInbound},
 		"outbounds": []any{map[string]any{"type": "direct", "tag": out.Tag}},
 		"route":     map[string]any{"final": out.Tag},
 		"experimental": map[string]any{

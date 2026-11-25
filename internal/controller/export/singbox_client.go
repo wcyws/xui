@@ -2,6 +2,8 @@ package export
 
 import (
 	"net"
+	"net/url"
+	"strings"
 
 	"github.com/google/uuid"
 	"github.com/wcyws/xui/internal/controller/clients"
@@ -19,13 +21,17 @@ func resolveSingBoxMember(e *PreparedEndpoint, config map[string]any, tag, name 
 			markUnsupported(e, unsupported(e.Path+".type"))
 			return
 		}
-		if len(inbound) != 5 {
+		fieldCount := 5
+		if _, hasTransport := inbound["transport"]; hasTransport {
+			fieldCount++
+		}
+		if len(inbound) != fieldCount {
 			markUnsupported(e, unsupported(e.Path))
 			return
 		}
 		for field := range inbound {
 			switch field {
-			case "type", "tag", "listen", "listen_port", "users":
+			case "type", "tag", "listen", "listen_port", "users", "transport":
 			default:
 				markUnsupported(e, unsupported(e.Path))
 				return
@@ -66,6 +72,37 @@ func resolveSingBoxMember(e *PreparedEndpoint, config map[string]any, tag, name 
 		}
 	}
 	markSourceMemberMissing(e)
+}
+
+// Read the native transport of the same selected Frozen member. An absent
+// transport is the original RAW case; other native shapes must not fall back.
+func singBoxTransportQuery(e PreparedEndpoint, query url.Values) *Reason {
+	value, present := e.Final["transport"]
+	if !present {
+		query.Set("type", "tcp")
+		return nil
+	}
+	field := e.Path + ".transport"
+	tr := object(value)
+	if tr == nil {
+		return unsupported(field)
+	}
+	if text(tr["type"]) != "ws" {
+		return unsupported(field + ".type")
+	}
+	for key := range tr {
+		if key != "type" && key != "path" {
+			return unsupported(field + "." + key)
+		}
+	}
+	path, ok := tr["path"].(string)
+	parsed, err := url.ParseRequestURI(path)
+	if !ok || err != nil || !strings.HasPrefix(path, "/") || parsed.Path != path || parsed.RequestURI() != path {
+		return unsupported(field + ".path")
+	}
+	query.Set("type", "ws")
+	query.Set("path", path)
+	return nil
 }
 
 func markUnsupported(e *PreparedEndpoint, reason *Reason) {
