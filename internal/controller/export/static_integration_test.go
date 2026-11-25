@@ -1199,7 +1199,11 @@ func TestSingBoxRAWTLSFrozenNativeBoundaries(t *testing.T) {
 		{"relative certificate path", "unsupported", "unsupported_parameter", ".tls.certificate_path", func(in map[string]any) { in["tls"].(map[string]any)["certificate_path"] = "relative.pem" }},
 		{"missing key path", "unsupported", "unsupported_parameter", ".tls.key_path", func(in map[string]any) { in["tls"].(map[string]any)["key_path"] = "" }},
 		{"additional TLS member", "unsupported", "unsupported_parameter", ".tls", func(in map[string]any) { in["tls"].(map[string]any)["insecure"] = false }},
-		{"non-RAW TLS", "unsupported", "unsupported_parameter", ".tls", func(in map[string]any) { in["transport"] = map[string]any{"type": "ws", "path": "/ordinary"} }},
+		{"gRPC TLS", "unsupported", "unsupported_parameter", ".tls", func(in map[string]any) { in["transport"] = map[string]any{"type": "grpc", "service_name": "ordinary"} }},
+		{"nonliteral WS TLS path", "unsupported", "unsupported_parameter", ".transport.path", func(in map[string]any) { in["transport"] = map[string]any{"type": "ws", "path": "/ordinary?query=1"} }},
+		{"advanced WS TLS transport", "unsupported", "unsupported_parameter", ".transport.max_early_data", func(in map[string]any) {
+			in["transport"] = map[string]any{"type": "ws", "path": "/ordinary", "max_early_data": 2048}
+		}},
 		{"typed TLS but actual None", "blocked", "hostname_binding_not_tls", "", func(in map[string]any) { delete(in, "tls") }},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
@@ -1220,9 +1224,19 @@ func TestSingBoxRAWTLSFrozenNativeBoundaries(t *testing.T) {
 					wantPath = "compiled.inbounds[0]" + wantPath
 				}
 				if got.Artifact != nil || len(got.Rows) != 1 || got.Rows[0].URI != nil || got.Rows[0].Status != tc.status ||
-					got.Rows[0].Source.RevisionID == nil || *got.Rows[0].Source.RevisionID != revision || len(got.Rows[0].Reasons) != 2 || got.Rows[0].Reasons[0].Code != tc.code || got.Rows[0].Reasons[0].Path != wantPath ||
-					got.Rows[0].Runtime.State != "unknown" || got.Rows[0].Reasons[1].Code != "runtime_unknown" {
+					got.Rows[0].Source.RevisionID == nil || *got.Rows[0].Source.RevisionID != revision || len(got.Rows[0].Reasons) != 2 ||
+					got.Rows[0].Runtime.State != "unknown" {
 					t.Fatalf("%s: malformed/non-TLS source must not yield a file: %#v", format, got)
+				}
+				// WS parameters are rejected by the existing format renderer,
+				// after source/runtime observation. Native TLS guards retain
+				// the original source-level reason order.
+				reasons := got.Rows[0].Reasons
+				if strings.HasPrefix(tc.path, ".transport.") {
+					reasons = []ex.Reason{reasons[1], reasons[0]}
+				}
+				if reasons[0].Code != tc.code || reasons[0].Path != wantPath || reasons[1].Code != "runtime_unknown" {
+					t.Fatalf("%s: incorrect source/runtime or format reason: %#v", format, got)
 				}
 			}
 		})

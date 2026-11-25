@@ -77,6 +77,8 @@ try {
     await mount();
     const original = stored.document.inbounds[0];
     const originalCert = original.security.TLS.Certificates[0];
+    assert.equal(control('传输方式', 'select').props.value, original.transport.Kind);
+    if (original.transport.Kind === 'ws') assert.equal(control('WebSocket 路径').props.value, original.transport.WS.Path);
     assert.equal(control('安全方式', 'select').props.value, 'tls');
     assert.equal(control('证书文件路径').props.value, originalCert.certificateFile);
     assert.equal(control('私钥文件路径').props.value, originalCert.keyFile);
@@ -114,7 +116,7 @@ try {
     assert.equal(calls.length, afterSave);
     await click('校验已保存草稿');
     assert.match(markup(), /sing-box 1\.14\.4 官方校验通过/);
-    assert.match(markup(), /本次后端.*普通 RAW TLS.*所选节点.*无 TLS.*中心/);
+    assert.match(markup(), /本次后端.*普通 RAW.*WebSocket.*TLS.*所选节点.*无 TLS.*中心/);
     assert.doesNotMatch(markup(), /所选节点官方校验通过|草稿操作失败/);
     validationResponse = rejected;
     await click('校验已保存草稿');
@@ -133,7 +135,7 @@ try {
     assert.doesNotMatch(markup(), /草稿操作失败/);
     assert.equal(button('编译已保存草稿').props.disabled, false);
     assert.equal(stringify(stored), saved);
-    console.log(`sing-box RAW TLS page: Save/reopen, saved-only validation → pass/reject/unavailable/pass with stale results cleared (HTTP transport simulated${targetProof ? ', actual production response artifacts' : ''}): PASS`);
+    console.log(`sing-box ${original.transport.Kind} TLS page: Save/reopen, saved-only validation → pass/reject/unavailable/pass with stale results cleared (HTTP transport simulated${targetProof ? ', actual production response artifacts' : ''}): PASS`);
   } else if (process.env.XUI_DRAFT_EXPORT_ONLY === '1') {
     const { runDraftExportPageTest } = await import('./DraftExport.component.test.mjs');
     await runDraftExportPageTest(vite);

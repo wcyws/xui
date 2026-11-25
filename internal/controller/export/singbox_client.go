@@ -82,11 +82,12 @@ func resolveSingBoxMember(e *PreparedEndpoint, config map[string]any, tag, name 
 	markSourceMemberMissing(e)
 }
 
-// Only the ordinary RAW TLS pair emitted by CompileSingBox can be exported.
+// Only the ordinary RAW or WebSocket TLS pair emitted by CompileSingBox can
+// be exported; singBoxTransportQuery still checks the literal WS path and arm.
 // The certificate and key are Node file references, not client trust inputs.
 func singBoxTLSReason(inbound map[string]any, base string) *Reason {
 	tls := object(inbound["tls"])
-	if _, hasTransport := inbound["transport"]; hasTransport || len(tls) != 3 {
+	if tr, hasTransport := inbound["transport"]; (hasTransport && text(object(tr)["type"]) != "ws") || len(tls) != 3 {
 		return unsupported(base + ".tls")
 	}
 	if enabled, ok := tls["enabled"].(bool); !ok || !enabled {

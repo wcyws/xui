@@ -87,7 +87,7 @@ func CompileSingBox(node xraymodel.NodeIR, identities []ClientStatIdentity, apiA
 		nativeInbound["transport"] = map[string]any{"type": "grpc", "service_name": in.Transport.GRPC.ServiceName}
 	}
 	if in.Security.Kind == security.KindTLS {
-		cert := in.Security.TLS.Certificates[0] // The Draft guard requires one fixed RAW TLS pair.
+		cert := in.Security.TLS.Certificates[0] // The Draft guard requires one fixed TLS pair for RAW or WebSocket.
 		nativeInbound["tls"] = map[string]any{"enabled": true, "certificate_path": cert.CertificateFile, "key_path": cert.KeyFile}
 	}
 	direct := map[string]any{"type": "direct", "tag": out.Tag}

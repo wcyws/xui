@@ -175,7 +175,8 @@ function InboundFields({ inbound, outbound, initialTransport, initialSecurity, d
   const [keyPath, setKeyPath] = useState(initialSecurity?.kind === 'tls' ? initialSecurity.keyPath : '');
   const validPort = /^\d+$/.test(port) && Number(port) > 0 && Number(port) <= 65535;
   const validPath = kind !== 'ws' || validWSPath(path);
-  const validSecurity = securityKind !== 'tls' || (kind === 'raw' && absoluteNodePath(certificatePath) && absoluteNodePath(keyPath));
+  const supportsTLS = kind === 'raw' || kind === 'ws';
+  const validSecurity = securityKind !== 'tls' || (supportsTLS && absoluteNodePath(certificatePath) && absoluteNodePath(keyPath));
   return <fieldset className="inbound-xhttp-form" disabled={disabled}>
     <legend>sing-box 普通 VLESS</legend>
     <label>入站标签<input value={tag} onChange={event => setTag(event.target.value)} /></label>
@@ -186,13 +187,13 @@ function InboundFields({ inbound, outbound, initialTransport, initialSecurity, d
     {kind === 'grpc' ? <label>gRPC 服务名<input value={serviceName} onChange={event => setServiceName(event.target.value)} /></label> : null}
     {initialSecurity === null ? <p role="status">已保存的安全配置超出普通 TLS 编辑范围。原值保留，请在高级 JSON 编辑中修改。</p> : <>
       <label>安全方式<select value={securityKind} onChange={event => setSecurityKind(event.target.value as OrdinarySecurity['kind'])}>
-        <option value="none">None（无 TLS）</option><option value="tls" disabled={kind !== 'raw'}>TLS</option>
+        <option value="none">None（无 TLS）</option><option value="tls" disabled={!supportsTLS}>TLS</option>
       </select></label>
       {securityKind === 'tls' ? <>
         <label>证书文件路径<input value={certificatePath} onChange={event => setCertificatePath(event.target.value)} /></label>
         <label>私钥文件路径<input value={keyPath} onChange={event => setKeyPath(event.target.value)} /></label>
         <p className="muted">填写目标节点现有的绝对文件路径，仅保存引用，不上传证书或私钥。保存草稿后点击「校验已保存草稿」，查看本次所选节点官方校验的实际结果。</p>
-        {kind !== 'raw' ? <p role="alert">普通 TLS 仅支持 RAW（TCP）；请恢复 RAW 或明确选择 None。</p> : !validSecurity ? <p role="alert">证书与私钥均须填写绝对路径。</p> : null}
+        {!supportsTLS ? <p role="alert">普通 TLS 仅支持 RAW（TCP）和 WebSocket；请切换至其中一种传输方式或明确选择 None。</p> : !validSecurity ? <p role="alert">证书与私钥均须填写绝对路径。</p> : null}
       </> : null}
     </>}
     <label>直接出站标签<input value={outboundTag} onChange={event => setOutboundTag(event.target.value)} /></label>

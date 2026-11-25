@@ -130,7 +130,7 @@ func checkSingBoxInbound(in InboundConfig, outboundID string) error {
 		return unsupported("transport.Hysteria")
 	case in.Security.Kind != security.KindNone && in.Security.Kind != security.KindTLS:
 		return unsupported("security.Kind")
-	case in.Security.Kind == security.KindTLS && tr.Kind != transport.KindRaw:
+	case in.Security.Kind == security.KindTLS && tr.Kind != transport.KindRaw && tr.Kind != transport.KindWS:
 		return unsupported("security.Kind")
 	case in.Security.Kind == security.KindTLS && in.Security.TLS == nil:
 		return unsupported("security.TLS")

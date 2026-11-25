@@ -17,6 +17,7 @@ const grpcProofDir = process.env.XUI_GRPC_PROOF_DIR;
 const tlsProofDir = process.env.XUI_TLS_PROOF_DIR;
 const directProofDir = process.env.XUI_DIRECT_FORM_DIR;
 const sourceProofDir = process.env.XUI_SOURCE_BIND_FORM_DIR;
+const wsTLSProofDir = process.env.XUI_WS_TLS_PROOF_DIR;
 const path = '/ws-w07/edge+A;v=2';
 const serviceName = '  w07-grpc.leaf  ';
 let renderer;
@@ -38,6 +39,64 @@ try {
     props = { ...props, inboundsText: JSON.stringify(inbounds), outboundsText: JSON.stringify(outbounds) };
     await act(async () => renderer.update(tree()));
   };
+
+  // #2296: real ordinary form submits; the production router proof consumes
+  // these exact two patches, with an existing same-Node hostname binding.
+  const wsTLSPath = '/w2296/saffron+A;v=7';
+  const tlsOption = () => control('安全方式', 'select').findAllByType('option').find(option => option.props.value === 'tls');
+  await change('入站标签', 'saffron-2296');
+  await change('监听 IP', '127.0.0.1');
+  await change('监听端口', '45296');
+  await change('直接出站标签', 'saffron-direct');
+  await change('域名解析地址族', 'prefer_ipv4', 'select');
+  await change('出站源 IP（本节点）', '127.0.0.1');
+  assert.equal(control('安全方式', 'select').props.value, 'none');
+  await change('安全方式', 'tls', 'select');
+  await change('证书文件路径', '/srv/w07-2296/manual.crt');
+  await change('私钥文件路径', '/srv/w07-2296/manual.key');
+  await click();
+  const saffronRaw = submissions.at(-1);
+  const saffronBound = { ...saffronRaw, inbounds: [{ ...saffronRaw.inbounds[0],
+    advertised_address: 'saffron-2296.example.test', security: { Kind: 'tls', TLS: {
+      ServerName: 'saffron-2296.example.test', Certificates: [{ certificateFile: '/srv/w07-2296/leaf.crt', keyFile: '/srv/w07-2296/leaf.key' }],
+    } },
+  }] };
+  if (wsTLSProofDir) writeFileSync(join(wsTLSProofDir, 'form-raw-tls-patch.json'), JSON.stringify(saffronRaw), { mode: 0o600 });
+  await open(saffronBound);
+  await change('传输方式', 'ws', 'select');
+  assert.equal(control('WebSocket 路径').props.value, '/');
+  assert.equal(tlsOption().props.disabled, false, 'WebSocket must permit the saved ordinary TLS choice');
+  assert.equal(control('安全方式', 'select').props.value, 'tls');
+  assert.equal(control('证书文件路径').props.value, '/srv/w07-2296/leaf.crt');
+  await change('WebSocket 路径', '/bad?query=1');
+  assert.equal(submit().props.disabled, true);
+  await change('WebSocket 路径', wsTLSPath);
+  await click();
+  const saffronWS = submissions.at(-1);
+  assert.deepEqual(saffronWS, { ...saffronBound, inbounds: [{ ...saffronBound.inbounds[0], transport: { Kind: 'ws', WS: { Path: wsTLSPath } } }] });
+  if (wsTLSProofDir) writeFileSync(join(wsTLSProofDir, 'form-ws-tls-patch.json'), JSON.stringify(saffronWS), { mode: 0o600 });
+  await open(saffronWS);
+  assert.equal(control('WebSocket 路径').props.value, wsTLSPath);
+  assert.equal(control('安全方式', 'select').props.value, 'tls');
+  assert.equal(control('私钥文件路径').props.value, '/srv/w07-2296/leaf.key');
+  await change('传输方式', 'grpc', 'select');
+  assert.equal(tlsOption().props.disabled, true);
+  assert.equal(submit().props.disabled, true);
+  assert.equal(control('安全方式', 'select').props.value, 'tls');
+  assert.match(JSON.stringify(renderer.toJSON()), /TLS.*RAW.*WebSocket/);
+  await change('传输方式', 'raw', 'select');
+  await click();
+  assert.deepEqual(submissions.at(-1), saffronBound);
+  await open(submissions.at(-1));
+  await open(saffronWS);
+  await change('安全方式', 'none', 'select');
+  await click();
+  assert.deepEqual(submissions.at(-1).inbounds[0].security, { Kind: 'none' });
+  assert.deepEqual(submissions.at(-1).inbounds[0].transport, saffronWS.inbounds[0].transport);
+  console.log('sing-box #2296: ordinary RAW TLS -> WebSocket TLS -> RAW, literal path, metadata/direct and explicit security retained; gRPC TLS blocked: PASS');
+
+  if (process.env.XUI_SINGBOX_WS_TLS_ONLY !== '1') {
+  await open({ inbounds: [], outbounds: [] });
 
   await change('入站标签', 'w07-vless');
   await change('监听 IP', '127.0.0.1');
@@ -203,12 +262,13 @@ try {
   await change('私钥文件路径', manualKey);
   assert.equal(submit().props.disabled, true);
   await change('证书文件路径', manualCert);
-  for (const kind of ['ws', 'grpc']) {
-    await change('传输方式', kind, 'select');
-    assert.equal(control('安全方式', 'select').props.value, 'tls');
-    assert.equal(submit().props.disabled, true);
-    assert.match(JSON.stringify(renderer.toJSON()), /TLS.*仅支持 RAW/);
-  }
+  await change('传输方式', 'ws', 'select');
+  assert.equal(control('安全方式', 'select').props.value, 'tls');
+  assert.equal(submit().props.disabled, false);
+  await change('传输方式', 'grpc', 'select');
+  assert.equal(control('安全方式', 'select').props.value, 'tls');
+  assert.equal(submit().props.disabled, true);
+  assert.match(JSON.stringify(renderer.toJSON()), /TLS.*RAW.*WebSocket/);
   await change('传输方式', 'raw', 'select');
   assert.equal(control('证书文件路径').props.value, manualCert);
   assert.equal(control('私钥文件路径').props.value, manualKey);
@@ -256,7 +316,7 @@ try {
 
   await open(bound);
   await change('传输方式', 'ws', 'select');
-  assert.equal(submit().props.disabled, true);
+  assert.equal(submit().props.disabled, false);
   await change('安全方式', 'none', 'select');
   await click();
   assert.deepEqual(submissions.at(-1).inbounds[0].security, { Kind: 'none' });
@@ -463,6 +523,7 @@ try {
     assert.deepEqual(submissions.at(-1), { inbounds: saved.inbounds, outbounds: saved.outbounds }, 'actual HTTP GET reopened and submitted without other changes');
   }
   console.log('sing-box direct source IP: local explicit set/clear, exact string reopen, unsupported shapes preserved, DNS independent: PASS');
+  }
 } finally {
   if (renderer) await act(async () => renderer.unmount());
   await vite.close();

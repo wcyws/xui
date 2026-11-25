@@ -276,7 +276,7 @@ function DraftEditor({ nodeId, onBusy, coreBusy, onCorePending, onCoreRead }: { 
         <button type="button" disabled={editorDisabled || !view} onClick={compare}>与最近确认应用的版本比较</button>
         {singBox ? <span>sing-box 业务配置应用暂不可用。</span> : <Link className="link-button" to={`/deployments?node_id=${encodeURIComponent(nodeId)}`}>前往部署应用</Link>}
       </div>
-      {savedSingBox ? <p className="muted">sing-box 校验读取本次后端已保存草稿：若为普通 RAW TLS，则在所选节点运行固定官方 sing-box 1.14.4 校验；无 TLS 则仍由中心官方校验。结果仅对应本次保存态，不表示已应用。</p> : null}
+      {savedSingBox ? <p className="muted">sing-box 校验读取本次后端已保存草稿：普通 RAW（TCP）或 WebSocket 使用 TLS 时，在所选节点运行固定官方 sing-box 1.14.4 校验；无 TLS 则仍由中心官方校验。结果仅对应本次保存态，不表示已应用。</p> : null}
       {view ? <DraftImport nodeId={nodeId} disabled={editorDisabled} hasLocalEdits={changed.length > 0} onConfirm={(file, format) => { void importDraft(file, format); }} /> : null}
       {view && !singBox ? <RelayPanel client={client} view={view} disabled={!!pending || warpBusy || presetBusy || changed.length > 0} onBusy={relayPending} onSaved={acceptView} /> : null}
       {view ? <DraftRevisionsPanel nodeId={nodeId} disabled={editorDisabled} onRestore={restore} /> : null}
