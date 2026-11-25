@@ -1117,6 +1117,118 @@ func TestVLESSTransportRealFinalPatchProvider(t *testing.T) {
 	}
 }
 
+// A saved ordinary sing-box Draft cannot compile the malformed TLS shapes.
+// Exercise those shapes through the real immutable-source reader and public
+// exporter using explicitly synthetic stored revisions, not a successful Push.
+func TestSingBoxRAWTLSFrozenNativeBoundaries(t *testing.T) {
+	ctx := context.Background()
+	must := func(err error) {
+		t.Helper()
+		if err != nil {
+			t.Fatal(err)
+		}
+	}
+	db, err := app.OpenControllerDB(ctx, app.ControllerConfig{DatabasePath: filepath.Join(t.TempDir(), "controller.db"), DatabaseBusyTimeout: time.Second})
+	must(err)
+	defer db.Close()
+	_, err = app.RunControllerMigrations(ctx, db)
+	must(err)
+	tx := core.NewTransactor(db)
+	nr, cr, dr := sn.NewRepository(db, tx), sc.NewRepository(db, tx), sd.NewRepository(db, tx)
+	pr, ledger := st.NewRepository(db), st.NewContributionRepository(db)
+	_, err = cred.NewRepository(db, tx).Create(ctx, credentials.SSHCredential{ID: "tls-cred", Name: "fixture", Kind: credentials.CredentialKindPassword, Username: "fixture", EncryptedSecret: []byte("opaque")})
+	must(err)
+	_, err = nr.Create(ctx, nodes.Node{ID: "tls-node", Alias: "fixture", Host: "ssh-only.example.test", SSHPort: 22, CredentialID: "tls-cred"})
+	must(err)
+	const selectedUUID = "d8e0f81b-df86-4e98-a221-a60c94bd8f8d"
+	_, err = clients.NewClientCreator(cr).CreateClient(ctx, clients.GlobalClient{ID: "tls-member", Name: "fixture", Email: "member@example.test", VLESSUUID: selectedUUID, HY2Auth: "fixture-only", XrayUserStatIdentity: "tls-stat"})
+	must(err)
+	_, err = clients.NewClientAssigner(cr).AssignClientToNode(ctx, clients.NodeClientBinding{NodeID: "tls-node", ClientID: "tls-member", InboundIDs: []string{"tls-in"}, Enabled: true})
+	must(err)
+	_, err = pr.PutNodeQuota(ctx, traffic.NodeQuotaPolicy{NodeID: "tls-node", QuotaBytes: 100, Mode: trafficpolicy.NodeUsageModeSumInOut})
+	must(err)
+	_, err = pr.PutClientPolicy(ctx, traffic.GlobalClientPolicy{ClientID: "tls-member", QuotaBytes: 100, Enabled: true})
+	must(err)
+	ins := []drafts.InboundConfig{{ID: "tls-in", Tag: "tls-in", Protocol: ir.ProtocolVLESS, Listen: "127.0.0.1", Port: 24681,
+		AdvertisedAddress: "old-address.example.test", DefaultOutboundID: "direct", ProtocolConfig: json.RawMessage(`{"decryption":"none"}`),
+		Transport: transport.Config{Kind: transport.KindRaw, Raw: &transport.RawSettings{}}, Security: security.SecurityConfig{Kind: security.KindTLS,
+			TLS: &security.TLSSettings{ServerName: "old-name.example.test", Certificates: []security.TLSCertificate{{CertificateFile: "/fixture/server.pem", KeyFile: "/fixture/server.key"}}}}}}
+	outs := []drafts.OutboundConfig{{OutboundConfig: ir.OutboundConfig{ID: "direct", Tag: "direct", Protocol: ir.ProtocolFreedom}}}
+	meta := drafts.CoreMetadata{CoreType: "sing-box", TargetVersion: "1.14.4", APIAddress: "127.0.0.1:24682"}
+	patcher := drafts.NewPatchService(dr)
+	_, err = patcher.PatchDraft(ctx, "tls-node", drafts.Patch{Inbounds: &ins, Outbounds: &outs, Core: &meta})
+	must(err)
+	preview := drafts.NewPreviewService(tx, dr, cr)
+	frozen, err := preview.CompileFrozen(ctx, "tls-node")
+	must(err)
+	// A later saved Draft must not supply the selected historical source's
+	// address or SNI, even when its native server shape is also TLS.
+	ins[0].AdvertisedAddress = "later-address.example.test"
+	ins[0].Security.TLS.ServerName = "later-name.example.test"
+	_, err = patcher.PatchDraft(ctx, "tls-node", drafts.Patch{Inbounds: &ins})
+	must(err)
+	revisions := drafts.NewRevisionService(dr)
+	service := ex.NewService(cr, nr, traffic.NewClientNodeReader(cr, ledger), traffic.NewClientEligibilityService(pr, ledger), traffic.NewPolicyService(pr, nr, cr, nil, nil), drafts.NewAppliedExportSourceReader(tx, dr, dr), preview, nil)
+	socks := 24683
+	req := ex.ExportRequest{ClientID: "tls-member", Source: "applied", Format: "raw", LocalSOCKSPort: &socks, Selection: []ex.Selection{{NodeID: "tls-node", InboundID: "tls-in", EndpointSource: "hostname_binding", Advertised: ex.Advertised{Port: 34681}}}}
+	db.SetMaxOpenConns(1)
+	setFixture := func(value drafts.FrozenCompilation) string {
+		t.Helper()
+		_, err := db.Exec("PRAGMA query_only=OFF")
+		must(err)
+		rev, err := revisions.CreateRevision(ctx, value)
+		must(err)
+		must(dr.SetAppliedRevision(ctx, "tls-node", rev.RevisionID))
+		_, err = db.Exec("PRAGMA query_only=ON")
+		must(err)
+		return rev.RevisionID
+	}
+	firstRevision := setFixture(frozen)
+	got, err := service.ExportStaticSubscription(ctx, req)
+	must(err)
+	if got.Artifact == nil || got.Rows[0].Source.RevisionID == nil || *got.Rows[0].Source.RevisionID != firstRevision || got.Rows[0].Source.Unapplied ||
+		got.Rows[0].URI == nil || !strings.HasPrefix(*got.Rows[0].URI, "vless://"+selectedUUID+"@old-address.example.test:34681?") || !strings.Contains(*got.Rows[0].URI, "sni=old-name.example.test") || strings.Contains(got.Artifact.Content, "later-") {
+		t.Fatalf("selected historical fixture borrowed current saved values: %#v", got)
+	}
+	for _, tc := range []struct {
+		name, status, code, path string
+		edit                     func(map[string]any)
+	}{
+		{"null TLS", "unsupported", "unsupported_parameter", ".tls", func(in map[string]any) { in["tls"] = nil }},
+		{"disabled TLS", "unsupported", "unsupported_parameter", ".tls.enabled", func(in map[string]any) { in["tls"].(map[string]any)["enabled"] = false }},
+		{"relative certificate path", "unsupported", "unsupported_parameter", ".tls.certificate_path", func(in map[string]any) { in["tls"].(map[string]any)["certificate_path"] = "relative.pem" }},
+		{"missing key path", "unsupported", "unsupported_parameter", ".tls.key_path", func(in map[string]any) { in["tls"].(map[string]any)["key_path"] = "" }},
+		{"additional TLS member", "unsupported", "unsupported_parameter", ".tls", func(in map[string]any) { in["tls"].(map[string]any)["insecure"] = false }},
+		{"non-RAW TLS", "unsupported", "unsupported_parameter", ".tls", func(in map[string]any) { in["transport"] = map[string]any{"type": "ws", "path": "/ordinary"} }},
+		{"typed TLS but actual None", "blocked", "hostname_binding_not_tls", "", func(in map[string]any) { delete(in, "tls") }},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			value := frozen
+			var native map[string]any
+			must(json.Unmarshal(frozen.Compiled.JSON, &native))
+			tc.edit(native["inbounds"].([]any)[0].(map[string]any))
+			value.Compiled.Config = native
+			value.Compiled.JSON, err = json.Marshal(native)
+			must(err)
+			revision := setFixture(value)
+			for _, format := range []string{"raw", "base64", "xray_json"} {
+				req.Format = format
+				got, err := service.ExportStaticSubscription(ctx, req)
+				must(err)
+				wantPath := tc.path
+				if wantPath != "" {
+					wantPath = "compiled.inbounds[0]" + wantPath
+				}
+				if got.Artifact != nil || len(got.Rows) != 1 || got.Rows[0].URI != nil || got.Rows[0].Status != tc.status ||
+					got.Rows[0].Source.RevisionID == nil || *got.Rows[0].Source.RevisionID != revision || len(got.Rows[0].Reasons) != 2 || got.Rows[0].Reasons[0].Code != tc.code || got.Rows[0].Reasons[0].Path != wantPath ||
+					got.Rows[0].Runtime.State != "unknown" || got.Rows[0].Reasons[1].Code != "runtime_unknown" {
+					t.Fatalf("%s: malformed/non-TLS source must not yield a file: %#v", format, got)
+				}
+			}
+		})
+	}
+}
+
 func TestMkcpLegacySQLiteSourcesZIPQualificationsReadOnly(t *testing.T) {
 
 	ctx := context.Background()

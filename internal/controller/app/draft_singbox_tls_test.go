@@ -5,6 +5,7 @@ import (
 	"context"
 	"encoding/base64"
 	"encoding/json"
+	"fmt"
 	"net"
 	"net/http"
 	"net/http/httptest"
@@ -45,7 +46,13 @@ func TestBuildControllerSingBoxRAWTLSNodeReferences(t *testing.T) {
 	controller, err := BuildController(deps)
 	must(err)
 	router := httpapi.BuildRouter(controller.Services)
-	request := func(method, path string, body any, status int) json.RawMessage {
+	formProofDir := os.Getenv("XUI_TLS_PROOF_DIR")
+	exportProofDir := os.Getenv("XUI_RAW_TLS_EXPORT_PROOF_DIR")
+	proofDir := formProofDir
+	if exportProofDir != "" {
+		proofDir = exportProofDir
+	}
+	request := func(method, path string, body any, status int, evidence ...string) json.RawMessage {
 		t.Helper()
 		wire, err := json.Marshal(body)
 		must(err)
@@ -54,17 +61,25 @@ func TestBuildControllerSingBoxRAWTLSNodeReferences(t *testing.T) {
 		if w.Code != status {
 			t.Fatalf("%s %s: HTTP %d: %s", method, path, w.Code, w.Body.String())
 		}
+		if exportProofDir != "" && len(evidence) != 0 {
+			must(os.WriteFile(filepath.Join(exportProofDir, evidence[0]+"-request.json"), wire, 0600))
+			must(os.WriteFile(filepath.Join(exportProofDir, evidence[0]+"-response.json"), w.Body.Bytes(), 0600))
+			t.Logf("%s HTTP %d", evidence[0], w.Code)
+		}
 		var envelope struct {
-			OK   bool            `json:"ok"`
-			Data json.RawMessage `json:"data"`
+			OK    bool             `json:"ok"`
+			Data  json.RawMessage  `json:"data"`
+			Error *common.APIError `json:"error"`
 		}
 		must(json.Unmarshal(w.Body.Bytes(), &envelope))
 		if status == http.StatusOK && !envelope.OK {
 			t.Fatalf("%s %s: %s", method, path, w.Body.String())
 		}
+		if status == http.StatusBadRequest && (envelope.OK || envelope.Error == nil || envelope.Error.Code != common.APIInvalidArgument) {
+			t.Fatalf("%s %s: expected INVALID_ARGUMENT: %s", method, path, w.Body.String())
+		}
 		return envelope.Data
 	}
-	proofDir := os.Getenv("XUI_TLS_PROOF_DIR")
 	pairDir := proofDir
 	if pairDir == "" {
 		pairDir = t.TempDir()
@@ -73,6 +88,26 @@ func TestBuildControllerSingBoxRAWTLSNodeReferences(t *testing.T) {
 	manualKey := filepath.Join(pairDir, "manual-aster.key")
 	boundCert := filepath.Join(pairDir, "bound-orchid.crt")
 	boundKey := filepath.Join(pairDir, "bound-orchid.key")
+	listenPort, apiPort, socksPort := 31891, 31892, 31893
+	pin := "0123456789abcdef0123456789abcdef0123456789abcdef0123456789ABCDEF"
+	if exportProofDir != "" {
+		// The local fixed-client proof supplies the actual leaf DER digest and
+		// uses otherwise unused loopback ports. The export request supplies pin.
+		wire, err := os.ReadFile(filepath.Join(exportProofDir, "pin-sha256.txt"))
+		must(err)
+		pin = strings.TrimSuffix(string(wire), "\n")
+		var listeners []net.Listener
+		for _, port := range []*int{&listenPort, &apiPort, &socksPort} {
+			listener, err := net.Listen("tcp", "127.0.0.1:0")
+			must(err)
+			listeners = append(listeners, listener)
+			*port = listener.Addr().(*net.TCPAddr).Port
+		}
+		for _, listener := range listeners {
+			must(listener.Close())
+		}
+	}
+	apiAddress := fmt.Sprintf("127.0.0.1:%d", apiPort)
 	const (
 		inboundID    = "inbound-1"
 		inboundTag   = "orchid-raw-2289"
@@ -95,10 +130,10 @@ func TestBuildControllerSingBoxRAWTLSNodeReferences(t *testing.T) {
 	}
 	fixture := func(name string, fallback any) any {
 		t.Helper()
-		if proofDir == "" {
+		if formProofDir == "" {
 			return fallback
 		}
-		wire, err := os.ReadFile(filepath.Join(proofDir, name))
+		wire, err := os.ReadFile(filepath.Join(formProofDir, name))
 		must(err)
 		return json.RawMessage(wire)
 	}
@@ -123,8 +158,8 @@ func TestBuildControllerSingBoxRAWTLSNodeReferences(t *testing.T) {
 		must(json.Unmarshal(request(http.MethodPatch, draftURL, body, http.StatusOK), &saved))
 		return saved
 	}
-	patch(json.RawMessage(`{"core":{"core_type":"sing-box","target_version":"1.14.4","api_address":"127.0.0.1:31892"}}`))
-	rawPatch := json.RawMessage(`{"inbounds":[{"id":"inbound-1","tag":"orchid-raw-2289","protocol":"vless","port":31891,"protocol_config":{"decryption":"none"},"transport":{"Kind":"raw","Raw":{}},"security":{"Kind":"none"},"listen":"127.0.0.1","default_outbound_id":"outbound-1"}],"outbounds":[{"id":"outbound-1","tag":"orchid-direct-2289","protocol":"freedom","freedom":{}}]}`)
+	patch(json.RawMessage(fmt.Sprintf(`{"core":{"core_type":"sing-box","target_version":"1.14.4","api_address":%q}}`, apiAddress)))
+	rawPatch := json.RawMessage(fmt.Sprintf(`{"inbounds":[{"id":"inbound-1","tag":"orchid-raw-2289","protocol":"vless","port":%d,"protocol_config":{"decryption":"none"},"transport":{"Kind":"raw","Raw":{}},"security":{"Kind":"none"},"listen":"127.0.0.1","default_outbound_id":"outbound-1"}],"outbounds":[{"id":"outbound-1","tag":"orchid-direct-2289","protocol":"freedom","freedom":{}}]}`, listenPort))
 	raw := patch(fixture("form-raw-patch.json", rawPatch))
 	for _, member := range []clients.GlobalClient{
 		{ID: selectedID, Name: "Indigo", Email: "indigo@orchid.example.test", VLESSUUID: selectedUUID, HY2Auth: "fixture-indigo", XrayUserStatIdentity: selectedName},
@@ -154,12 +189,12 @@ func TestBuildControllerSingBoxRAWTLSNodeReferences(t *testing.T) {
 	t.Logf("production RAW None Validate: HTTP %d, valid=%t (original checker boundary)", status, rawReport.Valid)
 	wantNative := func(cert, key string) map[string]any {
 		return map[string]any{
-			"inbounds": []any{map[string]any{"type": "vless", "tag": inboundTag, "listen": "127.0.0.1", "listen_port": float64(31891),
+			"inbounds": []any{map[string]any{"type": "vless", "tag": inboundTag, "listen": "127.0.0.1", "listen_port": float64(listenPort),
 				"users": []any{map[string]any{"name": otherName, "uuid": otherUUID}, map[string]any{"name": selectedName, "uuid": selectedUUID}},
 				"tls":   map[string]any{"enabled": true, "certificate_path": cert, "key_path": key}}},
 			"outbounds":    []any{map[string]any{"type": "direct", "tag": outboundTag}},
 			"route":        map[string]any{"final": outboundTag},
-			"experimental": map[string]any{"clash_api": map[string]any{"external_controller": "127.0.0.1:31892"}},
+			"experimental": map[string]any{"clash_api": map[string]any{"external_controller": apiAddress}},
 		}
 	}
 	compile := func(saved drafts.Draft, cert, key, name string) {
@@ -193,6 +228,40 @@ func TestBuildControllerSingBoxRAWTLSNodeReferences(t *testing.T) {
 		t.Fatalf("TLS Save did not retain the exact typed reference: %#v", tls)
 	}
 	compile(tls, manualCert, manualKey, "manual-tls")
+
+	exportRequest := func(source, format string, selection domainexport.Selection) domainexport.ExportRequest {
+		return domainexport.ExportRequest{ClientID: selectedID, Source: source, Format: format, LocalSOCKSPort: &socksPort, Selection: []domainexport.Selection{selection}}
+	}
+	exportResult := func(name, source, format string, selection domainexport.Selection) domainexport.ExportResult {
+		t.Helper()
+		var got domainexport.ExportResult
+		data := request(http.MethodPost, "/api/v1/subscriptions/export", exportRequest(source, format, selection), http.StatusOK, name+"-"+format)
+		must(json.Unmarshal(data, &got))
+		// Neither the server's certificate files nor the other member's
+		// authentication or statistics identity belongs in this response.
+		for _, forbidden := range []string{manualCert, manualKey, boundCert, boundKey, otherUUID, otherName, selectedName, "fixture-indigo", "fixture-apricot", "synthetic-token-only", "local-fixture-not-a-secret"} {
+			if bytes.Contains(data, []byte(forbidden)) {
+				t.Fatalf("%s %s exposed non-client data", name, format)
+			}
+		}
+		return got
+	}
+	bindingSelection := domainexport.Selection{NodeID: node.ID, InboundID: inboundID, EndpointSource: "hostname_binding", Advertised: domainexport.Advertised{Port: 41891}}
+	expectNoArtifact := func(name, source, format string, selection domainexport.Selection, status, code, path string) domainexport.Row {
+		t.Helper()
+		got := exportResult(name, source, format, selection)
+		if got.Artifact != nil || len(got.Rows) != 1 || got.Rows[0].URI != nil || got.Rows[0].Status != status {
+			t.Fatalf("%s %s must not give an artifact: %#v", name, format, got)
+		}
+		for _, reason := range got.Rows[0].Reasons {
+			if reason.Code == code && reason.Path == path {
+				return got.Rows[0]
+			}
+		}
+		t.Fatalf("%s %s did not preserve %s at %s: %#v", name, format, code, path, got.Rows[0].Reasons)
+		return domainexport.Row{}
+	}
+	expectNoArtifact("binding-missing", "saved_draft", "raw", bindingSelection, "blocked", "hostname_binding_missing", "")
 
 	var provider certificates.ProviderView
 	must(json.Unmarshal(request("POST", "/api/v1/cloudflare/providers", map[string]string{"name": "orchid-fixture", "zone_id": "synthetic-zone", "token": "synthetic-token-only"}, 200), &provider))
@@ -235,42 +304,103 @@ func TestBuildControllerSingBoxRAWTLSNodeReferences(t *testing.T) {
 	t.Logf("production TLS Validate: %d %s (zero report)", status, apiErr.Message)
 	write("tls-validate-error.json", apiErr)
 
-	for _, format := range []string{"raw", "base64", "xray_json"} {
-		port := 31893
-		var got domainexport.ExportResult
-		must(json.Unmarshal(request("POST", "/api/v1/subscriptions/export", domainexport.ExportRequest{ClientID: selectedID, Source: "saved_draft", Format: format,
-			LocalSOCKSPort: &port, Selection: []domainexport.Selection{{NodeID: node.ID, InboundID: inboundID,
-				EndpointSource: "hostname_binding", Advertised: domainexport.Advertised{Port: 41891}}}}, 200), &got))
-		if got.Artifact == nil || len(got.Rows) != 1 {
-			t.Fatalf("TLS %s did not produce the selected ordinary TLS artifact: %#v", format, got)
+	// Exercise the same real providers on a query-only connection. Saving,
+	// compilation and explicit binding above are normal independent operations.
+	db.SetMaxOpenConns(1)
+	_, err = db.Exec("PRAGMA query_only=ON")
+	must(err)
+	assertTLSExport := func(name string, selection domainexport.Selection, wantHost, wantName string, formats ...string) {
+		t.Helper()
+		wantURI := "vless://" + selectedUUID + "@" + net.JoinHostPort(wantHost, fmt.Sprint(selection.Advertised.Port)) + "?encryption=none&fp=chrome"
+		wantTLS := map[string]any{"serverName": wantName, "fingerprint": "chrome"}
+		if selection.TLS.PinSHA256 != "" {
+			wantURI += "&pcs=" + selection.TLS.PinSHA256
+			wantTLS["pinnedPeerCertSha256"] = selection.TLS.PinSHA256
 		}
-		row := got.Rows[0]
-		wantURI := "vless://ec17f2d2-4ff8-4c56-9cdd-bb6aa7f99974@orchid-2289.example.test:41891?encryption=none&fp=chrome&security=tls&sni=orchid-2289.example.test&type=tcp#orchid-tls2289%20%2F%20inbound-1"
-		if row.Status != "exportable" || row.URI == nil || *row.URI != wantURI || row.Source == nil || row.Source.DraftVersion != bound.Version || !row.Source.Unapplied || row.Source.RevisionID != nil ||
-			!row.Binding.Present || !row.Binding.Enabled || !row.Binding.Selected || row.CenterB.Eligible == nil || !*row.CenterB.Eligible ||
-			row.InboundID != inboundID || row.Runtime.State != "unapplied" || len(row.Reasons) != 0 ||
-			row.Endpoint.AdvertisedHost != publicName || row.Endpoint.AdvertisedPort != 41891 || row.Endpoint.ListenPort == nil || *row.Endpoint.ListenPort != 31891 {
-			t.Fatalf("TLS %s did not preserve the selected bound source, endpoint and eligibility: %#v", format, row)
+		wantURI += "&security=tls&sni=" + wantName + "&type=tcp#orchid-tls2289%20%2F%20inbound-1"
+		for _, format := range formats {
+			got := exportResult(name, "saved_draft", format, selection)
+			if got.Artifact == nil || len(got.Rows) != 1 {
+				t.Fatalf("%s %s did not produce the selected ordinary TLS artifact: %#v", name, format, got)
+			}
+			row := got.Rows[0]
+			if row.Status != "exportable" || row.URI == nil || *row.URI != wantURI || row.Source == nil || row.Source.Kind != "saved_draft" || row.Source.DraftVersion != bound.Version || !row.Source.Unapplied || row.Source.RevisionID != nil ||
+				!row.Binding.Present || !row.Binding.Enabled || !row.Binding.Selected || row.CenterB.Eligible == nil || !*row.CenterB.Eligible || row.CenterA == nil || row.CenterA.QuotaBytes != nodePolicy.QuotaBytes ||
+				row.Identity.ChangedSinceSource == nil || *row.Identity.ChangedSinceSource || row.InboundID != inboundID || row.Runtime.State != "unapplied" || len(row.Reasons) != 0 ||
+				row.Endpoint.AdvertisedHost != wantHost || row.Endpoint.AdvertisedPort != selection.Advertised.Port || row.Endpoint.ListenPort == nil || *row.Endpoint.ListenPort != listenPort {
+				t.Fatalf("%s %s did not preserve the selected source, endpoint and eligibility: %#v", name, format, row)
+			}
+			switch format {
+			case "raw":
+				if got.Artifact.Filename != "xui-links.txt" || got.Artifact.MediaType != "text/plain; charset=utf-8" || got.Artifact.Content != wantURI+"\n" {
+					t.Fatalf("%s TLS raw artifact: %#v", name, got.Artifact)
+				}
+			case "base64":
+				if got.Artifact.Filename != "xui-subscription-base64.txt" || got.Artifact.MediaType != "text/plain; charset=utf-8" || got.Artifact.Content != base64.StdEncoding.EncodeToString([]byte(wantURI+"\n")) {
+					t.Fatalf("%s TLS Base64 artifact: %#v", name, got.Artifact)
+				}
+			case "xray_json":
+				var actual any
+				must(json.Unmarshal([]byte(got.Artifact.Content), &actual))
+				expected := map[string]any{
+					"inbounds":  []any{map[string]any{"tag": "socks", "listen": "127.0.0.1", "port": float64(socksPort), "protocol": "socks", "settings": map[string]any{"auth": "noauth", "udp": true}}},
+					"outbounds": []any{map[string]any{"tag": "proxy", "protocol": "vless", "settings": map[string]any{"address": wantHost, "port": float64(selection.Advertised.Port), "id": selectedUUID, "encryption": "none"}, "streamSettings": map[string]any{"network": "raw", "security": "tls", "tlsSettings": wantTLS}}},
+				}
+				if got.Artifact.Filename != "xui-xray-client.json" || got.Artifact.MediaType != "application/json" || !reflect.DeepEqual(actual, expected) || !strings.HasSuffix(got.Artifact.Content, "\n") || strings.HasSuffix(got.Artifact.Content, "\n\n") {
+					t.Fatalf("%s TLS native artifact: %#v", name, got.Artifact)
+				}
+			}
+			write(name+"-export-"+format+".json", got)
+			if exportProofDir != "" {
+				// Save the returned content byte-for-byte, not a reconstructed JSON.
+				must(os.WriteFile(filepath.Join(exportProofDir, name+"-"+got.Artifact.Filename), []byte(got.Artifact.Content), 0600))
+			}
 		}
-		switch format {
-		case "raw":
-			if got.Artifact.Filename != "xui-links.txt" || got.Artifact.MediaType != "text/plain; charset=utf-8" || got.Artifact.Content != wantURI+"\n" {
-				t.Fatalf("bound TLS raw artifact: %#v", got.Artifact)
-			}
-		case "base64":
-			if got.Artifact.Filename != "xui-subscription-base64.txt" || got.Artifact.MediaType != "text/plain; charset=utf-8" || got.Artifact.Content != base64.StdEncoding.EncodeToString([]byte(wantURI+"\n")) {
-				t.Fatalf("bound TLS Base64 artifact: %#v", got.Artifact)
-			}
-		case "xray_json":
-			var actual, expected any
-			must(json.Unmarshal([]byte(got.Artifact.Content), &actual))
-			must(json.Unmarshal([]byte(`{"inbounds":[{"tag":"socks","listen":"127.0.0.1","port":31893,"protocol":"socks","settings":{"auth":"noauth","udp":true}}],"outbounds":[{"tag":"proxy","protocol":"vless","settings":{"address":"orchid-2289.example.test","port":41891,"id":"ec17f2d2-4ff8-4c56-9cdd-bb6aa7f99974","encryption":"none"},"streamSettings":{"network":"raw","security":"tls","tlsSettings":{"serverName":"orchid-2289.example.test","fingerprint":"chrome"}}}]}`), &expected))
-			if got.Artifact.Filename != "xui-xray-client.json" || got.Artifact.MediaType != "application/json" || !reflect.DeepEqual(actual, expected) || !strings.HasSuffix(got.Artifact.Content, "\n") {
-				t.Fatalf("bound TLS native artifact: %#v", got.Artifact)
-			}
-		}
-		write("tls-export-"+format+".json", got)
 	}
+	formats := []string{"raw", "base64", "xray_json"}
+	assertTLSExport("tls", bindingSelection, publicName, publicName, formats...)
+	boundPin := bindingSelection
+	boundPin.TLS.PinSHA256 = pin
+	assertTLSExport("binding-pin", boundPin, publicName, publicName, "raw")
+	const manualName = "manual-2291.example.test"
+	manual := domainexport.Selection{NodeID: node.ID, InboundID: inboundID, EndpointSource: "manual", Advertised: domainexport.Advertised{Host: "127.0.0.1", Port: listenPort}, TLS: domainexport.TLSInput{ServerName: manualName, PinSHA256: pin}}
+	assertTLSExport("manual-pin", manual, "127.0.0.1", manualName, formats...)
+	noPin := manual
+	noPin.TLS.PinSHA256 = ""
+	assertTLSExport("manual-no-pin", noPin, "127.0.0.1", manualName, "xray_json")
+	wrongPin := manual
+	wrongPin.TLS.PinSHA256 = strings.Repeat("a", 64)
+	if wrongPin.TLS.PinSHA256 == pin {
+		t.Fatal("wrong-pin fixture must differ from the selected pin")
+	}
+	assertTLSExport("manual-wrong-pin", wrongPin, "127.0.0.1", manualName, "xray_json")
+	wrongName := manual
+	wrongName.TLS.ServerName = "different-name-2291.example.test"
+	assertTLSExport("manual-pin-name-mismatch", wrongName, "127.0.0.1", wrongName.TLS.ServerName, "xray_json")
+	for _, format := range formats {
+		missingName := manual
+		missingName.TLS.ServerName = ""
+		expectNoArtifact("missing-name", "saved_draft", format, missingName, "blocked", "server_name_required", "")
+		trimmedName := manual
+		trimmedName.TLS.ServerName = " " + manualName + "\t"
+		expectNoArtifact("nonliteral-name", "saved_draft", format, trimmedName, "unsupported", "unsupported_parameter", "selection.tls.server_name")
+		row := expectNoArtifact("no-applied", "applied", format, bindingSelection, "blocked", "no_applied_revision", "")
+		if row.Source != nil {
+			t.Fatalf("applied must not borrow the saved source: %#v", row)
+		}
+	}
+	invalidPin := manual
+	invalidPin.TLS.PinSHA256 = "not-a-digest"
+	request(http.MethodPost, "/api/v1/subscriptions/export", exportRequest("saved_draft", "raw", invalidPin), http.StatusBadRequest, "invalid-pin")
+	shortID := "12345678"
+	invalidSID := manual
+	invalidSID.TLS.RealityShortID = &shortID
+	request(http.MethodPost, "/api/v1/subscriptions/export", exportRequest("saved_draft", "xray_json", invalidSID), http.StatusBadRequest, "inapplicable-reality-sid")
+	mixed := bindingSelection
+	mixed.TLS.ServerName = manualName
+	request(http.MethodPost, "/api/v1/subscriptions/export", exportRequest("saved_draft", "raw", mixed), http.StatusBadRequest, "mixed-endpoint-source")
+	_, err = db.Exec("PRAGMA query_only=OFF")
+	must(err)
 	push := httptest.NewRecorder()
 	router.ServeHTTP(push, httptest.NewRequest(http.MethodPost, "/api/v1/nodes/"+node.ID+"/push", strings.NewReader(`{}`)))
 	if push.Code != http.StatusServiceUnavailable || !strings.Contains(push.Body.String(), "sing-box 业务下发暂不可用") {
@@ -363,6 +493,32 @@ func TestBuildControllerSingBoxRAWTLSNodeReferences(t *testing.T) {
 	if !reflect.DeepEqual(gotNode, nodePolicy) || !reflect.DeepEqual(gotClient, clientPolicy) {
 		t.Fatal("A/B policies changed")
 	}
+	// Explicit fixture edits check that a valid TLS shape cannot override
+	// current B or Binding. They are not effects of an export request.
+	disabledPolicy := clientPolicy
+	disabledPolicy.Enabled = false
+	_, err = policies.PutClientPolicy(ctx, disabledPolicy)
+	must(err)
+	_, err = db.Exec("PRAGMA query_only=ON")
+	must(err)
+	row := expectNoArtifact("current-b-disabled", "saved_draft", "xray_json", manual, "blocked", "center_client_disabled", "")
+	if row.CenterB.Eligible == nil || *row.CenterB.Eligible || !row.Binding.Enabled {
+		t.Fatalf("B qualification not preserved: %#v", row)
+	}
+	_, err = db.Exec("PRAGMA query_only=OFF")
+	must(err)
+	_, err = policies.PutClientPolicy(ctx, clientPolicy)
+	must(err)
+	request(http.MethodPost, "/api/v1/clients/"+selectedID+"/assign", map[string]any{"node_id": node.ID, "inbound_ids": []string{inboundID}, "enabled": false}, http.StatusOK)
+	_, err = db.Exec("PRAGMA query_only=ON")
+	must(err)
+	row = expectNoArtifact("current-binding-disabled", "saved_draft", "raw", manual, "blocked", "binding_disabled", "")
+	if !row.Binding.Present || row.Binding.Enabled || !row.Binding.Selected || row.CenterB.Eligible == nil || !*row.CenterB.Eligible {
+		t.Fatalf("current Binding not preserved: %#v", row)
+	}
+	_, err = db.Exec("PRAGMA query_only=OFF")
+	must(err)
+	request(http.MethodPost, "/api/v1/clients/"+selectedID+"/assign", map[string]any{"node_id": node.ID, "inbound_ids": []string{inboundID}, "enabled": true}, http.StatusOK)
 	for _, table := range []string{"node_revisions", "tasks"} {
 		var count int
 		must(db.QueryRow("SELECT count(*) FROM " + table).Scan(&count))
@@ -370,5 +526,5 @@ func TestBuildControllerSingBoxRAWTLSNodeReferences(t *testing.T) {
 			t.Fatalf("%s unexpectedly has %d rows", table, count)
 		}
 	}
-	t.Log("same-node hostname binding, same SQLite reopen, three selected TLS static formats, Push 503 and no revisions/Tasks")
+	t.Log("same-node hostname binding, same SQLite reopen, selected TLS three formats and explicit pin; query-only export, original restrictions, Push 503 and no revisions/Tasks")
 }
