@@ -51,7 +51,7 @@ func (s previewSnapshot) checkSingBoxDraft() error {
 		return singBoxDraftField("raw_patch.value", "raw patch is unsupported for sing-box", "", "")
 	}
 	if len(doc.Inbounds) != 1 {
-		return singBoxDraftField("inbounds", "sing-box requires one ordinary VLESS inbound", "", "")
+		return singBoxDraftField("inbounds", "sing-box requires one ordinary VLESS or Hysteria2 inbound", "", "")
 	}
 	if len(doc.Outbounds) != 1 {
 		return singBoxDraftField("outbounds", "sing-box requires one Freedom outbound", "", "")
@@ -67,8 +67,9 @@ func checkSingBoxInbound(in InboundConfig, outboundID string) error {
 		return singBoxDraftField("inbounds[0]."+field, "inbound field is unsupported for sing-box", "inbound", in.ID)
 	}
 	tr := in.Transport
+	hy2 := in.Protocol == ir.ProtocolHysteria2
 	switch {
-	case in.Protocol != ir.ProtocolVLESS:
+	case in.Protocol != ir.ProtocolVLESS && !hy2:
 		return unsupported("protocol")
 	case strings.TrimSpace(in.Tag) == "":
 		return singBoxDraftField("inbounds[0].tag", "inbound tag is required", "inbound", in.ID)
@@ -82,7 +83,9 @@ func checkSingBoxInbound(in InboundConfig, outboundID string) error {
 		return unsupported("profile_refs")
 	case in.TrafficPolicyRef != "":
 		return unsupported("traffic_policy_ref")
-	case tr.Kind != transport.KindRaw && tr.Kind != transport.KindWS && tr.Kind != transport.KindGRPC:
+	case hy2 && tr.Kind != transport.KindHysteria:
+		return unsupported("transport.Kind")
+	case !hy2 && tr.Kind != transport.KindRaw && tr.Kind != transport.KindWS && tr.Kind != transport.KindGRPC:
 		return unsupported("transport.Kind")
 	case tr.Kind == transport.KindRaw && tr.Raw == nil:
 		return singBoxDraftField("inbounds[0].transport.Raw", "empty RAW settings are required", "inbound", in.ID)
@@ -126,8 +129,20 @@ func checkSingBoxInbound(in InboundConfig, outboundID string) error {
 		return unsupported("transport.GRPC.InitialWindowsSize")
 	case tr.GRPC != nil && tr.GRPC.UserAgent != "":
 		return unsupported("transport.GRPC.UserAgent")
-	case tr.Hysteria != nil:
+	case !hy2 && tr.Hysteria != nil:
 		return unsupported("transport.Hysteria")
+	case hy2 && tr.Hysteria == nil:
+		return unsupported("transport.Hysteria")
+	case hy2 && tr.Hysteria.Version != 2:
+		return unsupported("transport.Hysteria.Version")
+	case hy2 && tr.Hysteria.Auth != "":
+		return unsupported("transport.Hysteria.Auth")
+	case hy2 && tr.Hysteria.UDPIdleTimeout != 0 && tr.Hysteria.UDPIdleTimeout != 60:
+		return unsupported("transport.Hysteria.UDPIdleTimeout")
+	case hy2 && tr.Hysteria.Masquerade != nil:
+		return unsupported("transport.Hysteria.Masquerade")
+	case hy2 && in.Security.Kind != security.KindTLS:
+		return unsupported("security.Kind")
 	case in.Security.Kind != security.KindNone && in.Security.Kind != security.KindTLS:
 		return unsupported("security.Kind")
 	case in.Security.Kind == security.KindTLS && in.Security.TLS == nil:

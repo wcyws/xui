@@ -77,10 +77,18 @@ try {
     await mount();
     const original = stored.document.inbounds[0];
     const originalCert = original.security.TLS.Certificates[0];
+    const hy2 = original.protocol === 'hysteria2';
+    assert.equal(control('入站协议', 'select').props.value, original.protocol);
+    assert.equal(control('入站协议', 'select').props.disabled, true);
     assert.equal(control('传输方式', 'select').props.value, original.transport.Kind);
     if (original.transport.Kind === 'ws') assert.equal(control('WebSocket 路径').props.value, original.transport.WS.Path);
     if (original.transport.Kind === 'grpc') assert.equal(control('gRPC 服务名').props.value, original.transport.GRPC.ServiceName);
     assert.equal(control('安全方式', 'select').props.value, 'tls');
+    if (hy2) {
+      assert.equal(control('传输方式', 'select').props.disabled, true);
+      assert.equal(control('安全方式', 'select').props.disabled, true);
+      assert.match(JSON.stringify(renderer.toJSON()), /Hysteria2.*QUIC.*UDP/);
+    }
     assert.equal(control('证书文件路径').props.value, originalCert.certificateFile);
     assert.equal(control('私钥文件路径').props.value, originalCert.keyFile);
     const count = calls.length;
@@ -112,12 +120,17 @@ try {
     if (targetProof) stored = view.draft;
     const saved = stringify(stored);
     const afterSave = calls.length;
-    await act(async () => control('安全方式', 'select').props.onChange({ target: { value: 'none' } }));
+    if (hy2) {
+      await act(async () => control('证书文件路径').props.onChange({ target: { value: nextCert + '.unsaved' } }));
+    } else {
+      await act(async () => control('安全方式', 'select').props.onChange({ target: { value: 'none' } }));
+    }
     await click('更新本地草稿');
     assert.equal(calls.length, afterSave);
     await click('校验已保存草稿');
     assert.match(markup(), /sing-box 1\.14\.4 官方校验通过/);
     assert.match(markup(), /本次后端.*普通 RAW.*WebSocket.*gRPC.*TLS.*所选节点.*无 TLS.*中心/);
+    assert.match(markup(), /普通 Hysteria2（必需 TLS）.*所选节点/);
     assert.doesNotMatch(markup(), /所选节点官方校验通过|草稿操作失败/);
     validationResponse = rejected;
     await click('校验已保存草稿');

@@ -1268,6 +1268,76 @@ func TestSingBoxRAWTLSFrozenNativeBoundaries(t *testing.T) {
 			}
 		})
 	}
+	// This is an intentionally persisted source fixture, not a real sing-box
+	// Apply. Reuse the same actual repository and source reader to ensure the
+	// new native protocol cannot export an incomplete or advanced shape.
+	t.Run("ordinary HY2 native source boundaries", func(t *testing.T) {
+		_, err := db.Exec("PRAGMA query_only=OFF")
+		must(err)
+		ins[0].Protocol = ir.ProtocolHysteria2
+		ins[0].ProtocolConfig = json.RawMessage(`{"version":2}`)
+		ins[0].Transport = transport.Config{Kind: transport.KindHysteria, Hysteria: &transport.HysteriaSettings{Version: 2}}
+		_, err = patcher.PatchDraft(ctx, "tls-node", drafts.Patch{Inbounds: &ins})
+		must(err)
+		hy2, err := preview.CompileFrozen(ctx, "tls-node")
+		must(err)
+		setFixture(hy2)
+		for _, format := range []string{"raw", "base64", "xray_json"} {
+			req.Format = format
+			got, err := service.ExportStaticSubscription(ctx, req)
+			must(err)
+			if got.Artifact == nil || got.Rows[0].Protocol != "hysteria2" || got.Rows[0].URI == nil {
+				t.Fatalf("%s: complete ordinary HY2 source was not exportable: %#v", format, got)
+			}
+			u, err := url.Parse(*got.Rows[0].URI)
+			must(err)
+			if u.Scheme != "hysteria2" || u.User.Username() != "fixture-only" || u.Query().Get("sni") != "later-name.example.test" {
+				t.Fatalf("%s: native source used the wrong member or TLS metadata", format)
+			}
+		}
+		for _, tc := range []struct {
+			field string
+			edit  func(map[string]any)
+		}{
+			{".tls", func(in map[string]any) { delete(in, "tls") }},
+			{".udp_timeout", func(in map[string]any) { in["udp_timeout"] = "300s" }},
+			{".transport", func(in map[string]any) { in["transport"] = nil }},
+			{".type", func(in map[string]any) { in["type"] = "vless" }},
+			{"", func(in map[string]any) { in["up_mbps"] = 10 }},
+			{".users", func(in map[string]any) {
+				user := in["users"].([]any)[0].(map[string]any)
+				delete(user, "password")
+				user["uuid"] = selectedUUID
+			}},
+			{".users", func(in map[string]any) {
+				in["users"] = append(in["users"].([]any), map[string]any{"name": "unselected", "password": "other", "uuid": selectedUUID})
+			}},
+		} {
+			value := hy2
+			var native map[string]any
+			must(json.Unmarshal(hy2.Compiled.JSON, &native))
+			tc.edit(native["inbounds"].([]any)[0].(map[string]any))
+			value.Compiled.Config = native
+			value.Compiled.JSON, err = json.Marshal(native)
+			must(err)
+			setFixture(value)
+			for _, format := range []string{"raw", "base64", "xray_json"} {
+				req.Format = format
+				got, err := service.ExportStaticSubscription(ctx, req)
+				must(err)
+				if got.Artifact != nil || got.Rows[0].URI != nil || got.Rows[0].Status != "unsupported" {
+					t.Fatalf("%s: incomplete/non-ordinary HY2 source %s gave a file: %#v", format, tc.field, got)
+				}
+				found := false
+				for _, reason := range got.Rows[0].Reasons {
+					found = found || reason.Code == "unsupported_parameter" && reason.Path == "compiled.inbounds[0]"+tc.field
+				}
+				if !found {
+					t.Fatalf("%s: missing precise HY2 source field %s: %#v", format, tc.field, got.Rows[0])
+				}
+			}
+		}
+	})
 }
 
 func TestMkcpLegacySQLiteSourcesZIPQualificationsReadOnly(t *testing.T) {

@@ -287,6 +287,11 @@ type targetCheckSSH struct {
 
 func startTargetCheckSSH(t *testing.T, root, command string) *targetCheckSSH {
 	t.Helper()
+	return startTargetCheckSSHWithPassword(t, root, command, targetCheckPassword)
+}
+
+func startTargetCheckSSHWithPassword(t *testing.T, root, command, password string) *targetCheckSSH {
+	t.Helper()
 	_, key, err := ed25519.GenerateKey(rand.Reader)
 	if err != nil {
 		t.Fatal(err)
@@ -295,8 +300,8 @@ func startTargetCheckSSH(t *testing.T, root, command string) *targetCheckSSH {
 	if err != nil {
 		t.Fatal(err)
 	}
-	cfg := &ssh.ServerConfig{PasswordCallback: func(meta ssh.ConnMetadata, password []byte) (*ssh.Permissions, error) {
-		if meta.User() == "root" && string(password) == targetCheckPassword {
+	cfg := &ssh.ServerConfig{PasswordCallback: func(meta ssh.ConnMetadata, supplied []byte) (*ssh.Permissions, error) {
+		if meta.User() == "root" && string(supplied) == password {
 			return nil, nil
 		}
 		return nil, errors.New("fixture authentication rejected")

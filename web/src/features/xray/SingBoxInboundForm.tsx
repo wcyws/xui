@@ -8,11 +8,14 @@ import { certificateFields, tlsFields } from './tlsFields';
 import { readXHTTPInbounds, type FieldDefinition } from './xhttpFields';
 
 type TransportChoice = 'raw' | 'ws' | 'grpc';
-type OrdinaryTransport = { kind: 'raw' } | { kind: 'ws'; path: string } | { kind: 'grpc'; serviceName: string };
+type ProtocolChoice = 'vless' | 'hysteria2';
+type OrdinaryTransport = { kind: 'raw' } | { kind: 'ws'; path: string } | { kind: 'grpc'; serviceName: string } | { kind: 'hysteria' };
 type OrdinarySecurity = { kind: 'none' } | { kind: 'tls'; certificatePath: string; keyPath: string };
 const isObject = (value: unknown): value is Record<string, unknown> =>
   value !== null && typeof value === 'object' && !Array.isArray(value) && !isLosslessNumber(value);
-const neutralNumber = (value: unknown) => value == null || value === 0 || (isLosslessNumber(value) && String(value) === '0');
+const numberEquals = (value: unknown, expected: number) => value === expected || (isLosslessNumber(value) && String(value) === String(expected));
+const neutralNumber = (value: unknown) => value == null || numberEquals(value, 0);
+const emptyList = (value: unknown) => value == null || (Array.isArray(value) && value.length === 0);
 // Keep the path literal in both the HTTP request target and the decoded URL.Path.
 const validWSPath = (value: string) => value.startsWith('/') && !/[^A-Za-z0-9\/._~!$&'()*+,;=:@\[\]-]/.test(value);
 const absoluteNodePath = (value: string) => value.startsWith('/');
@@ -64,12 +67,19 @@ function ordinarySecurity(inbound: ReturnType<typeof readXHTTPInbounds>[number] 
 function ordinaryTransport(inbound: ReturnType<typeof readXHTTPInbounds>[number] | undefined): OrdinaryTransport | null {
   if (!inbound) return { kind: 'raw' };
   const config = inbound.transport;
-  if (!isObject(config) || (config.Kind !== 'raw' && config.Kind !== 'ws' && config.Kind !== 'grpc')) return null;
-  const arm = config.Kind === 'raw' ? 'Raw' : config.Kind === 'ws' ? 'WS' : 'GRPC';
+  if (!isObject(config) || (config.Kind !== 'raw' && config.Kind !== 'ws' && config.Kind !== 'grpc' && config.Kind !== 'hysteria')) return null;
+  const arm = config.Kind === 'raw' ? 'Raw' : config.Kind === 'ws' ? 'WS' : config.Kind === 'grpc' ? 'GRPC' : 'Hysteria';
   if (Object.entries(config).some(([key, value]) =>
     key !== 'Kind' && key !== arm && (!['Raw', 'XHTTP', 'WS', 'GRPC', 'Hysteria'].includes(key) || value != null))) return null;
   const settings = config[arm];
   if (!isObject(settings)) return null;
+  if (config.Kind === 'hysteria') {
+    if (Object.keys(settings).some(key => !['Version', 'Auth', 'UDPIdleTimeout', 'Masquerade'].includes(key)) ||
+        !numberEquals(settings.Version, 2) || (settings.Auth != null && settings.Auth !== '') ||
+        (!neutralNumber(settings.UDPIdleTimeout) && !numberEquals(settings.UDPIdleTimeout, 60)) ||
+        settings.Masquerade != null) return null;
+    return { kind: 'hysteria' };
+  }
   if (config.Kind === 'raw') {
     return Object.entries(settings).every(([key, value]) =>
       (key === 'AcceptProxyProtocol' || key === 'Header') && value == null) ? { kind: 'raw' } : null;
@@ -94,6 +104,19 @@ function ordinaryTransport(inbound: ReturnType<typeof readXHTTPInbounds>[number]
   return { kind: 'ws', path: settings.Path };
 }
 
+function ordinaryHysteriaInbound(inbound: ReturnType<typeof readXHTTPInbounds>[number]): boolean {
+  const protocol = inbound.protocol_config;
+  const mask = inbound.final_mask;
+  const neutralFields = (value: unknown, nullOnly: string[] = []) => value == null || (isObject(value) &&
+    Object.entries(value).every(([key, field]) => nullOnly.includes(key) ? field == null :
+      field == null || field === false || field === '' || neutralNumber(field) || emptyList(field)));
+  return isObject(protocol) && Object.keys(protocol).length === 1 && numberEquals(protocol.version, 2) &&
+    emptyList(inbound.profile_refs) && (inbound.traffic_policy_ref == null || inbound.traffic_policy_ref === '') &&
+    (mask == null || (isObject(mask) && Object.entries(mask).every(([key, field]) =>
+      key === 'quicParams' ? field == null : (key === 'tcp' || key === 'udp') && emptyList(field)))) &&
+    neutralFields(inbound.sockopt, ['tcpFastOpen', 'happyEyeballs']) && neutralFields(inbound.xmux);
+}
+
 export function SingBoxInboundForm({ inboundsText, outboundsText, disabled, onChange }: {
   inboundsText: string;
   outboundsText: string;
@@ -107,12 +130,15 @@ export function SingBoxInboundForm({ inboundsText, outboundsText, disabled, onCh
     const outbound = outbounds[0];
     const initialTransport = ordinaryTransport(inbound);
     const initialSecurity = ordinarySecurity(inbound);
-    if (inbounds.length > 1 || outbounds.length > 1 || (inbound && inbound.protocol !== 'vless') ||
-        (outbound && outbound.protocol !== 'freedom') || initialTransport === null) {
-      return <p role="status">此草稿超出普通 VLESS RAW / WebSocket / gRPC 表单的编辑范围。原配置仍可在高级 JSON 编辑中查看。</p>;
+    const savedHY2 = inbound?.protocol === 'hysteria2';
+    if (inbounds.length > 1 || outbounds.length > 1 || (inbound && inbound.protocol !== 'vless' && !savedHY2) ||
+        (outbound && outbound.protocol !== 'freedom') || initialTransport === null ||
+        (savedHY2 ? initialTransport.kind !== 'hysteria' || initialSecurity?.kind !== 'tls' || !ordinaryHysteriaInbound(inbound)
+          : initialTransport.kind === 'hysteria')) {
+      return <p role="status">此草稿超出普通 VLESS RAW / WebSocket / gRPC 或 Hysteria2 / TLS 表单的编辑范围。原配置仍可在高级 JSON 编辑中查看。</p>;
     }
     return <InboundFields key={`${inboundsText}\n${outboundsText}`} inbound={inbound} outbound={outbound} initialTransport={initialTransport} initialSecurity={initialSecurity} disabled={disabled}
-      onSubmit={(tag, listen, port, outboundTag, kind, path, serviceName, choice, domainStrategy, sourceIP) => {
+      onSubmit={(tag, listen, port, outboundTag, protocol, kind, path, serviceName, choice, domainStrategy, sourceIP) => {
         const nextOutbounds = outbound ? [{ ...outbound, tag: outboundTag }] : readProxyOutbounds(appendOutbound('[]', 'freedom', outboundTag));
         if (sourceIP !== undefined) {
           if (sourceIP === '') delete nextOutbounds[0].send_through;
@@ -124,12 +150,17 @@ export function SingBoxInboundForm({ inboundsText, outboundsText, disabled, onCh
           else freedom.domain_strategy = domainStrategy;
           nextOutbounds[0].freedom = freedom;
         }
-        const nextIn = inbound ?? readXHTTPInbounds(appendInbound('[]', { protocol: 'vless', tag, port, transport: kind, security: 'none', decryption: 'none', flow: '' }))[0];
-        const baseTransport = nextIn.transport.Kind === kind ? nextIn.transport :
-          kind === 'raw' ? { Kind: 'raw', Raw: {} } : kind === 'ws' ? { Kind: 'ws', WS: {} } : { Kind: 'grpc', GRPC: {} };
-        const transport = kind === 'raw' ? baseTransport : kind === 'ws'
-          ? { ...baseTransport, WS: { ...baseTransport.WS as Record<string, unknown>, Path: path } }
-          : { ...baseTransport, GRPC: { ...baseTransport.GRPC as Record<string, unknown>, ServiceName: serviceName } };
+        const nextIn = inbound ?? readXHTTPInbounds(appendInbound('[]', protocol === 'hysteria2'
+          ? { protocol, tag, port }
+          : { protocol, tag, port, transport: kind, security: 'none', decryption: 'none', flow: '' }))[0];
+        let transport = nextIn.transport;
+        if (protocol === 'vless') {
+          const baseTransport = nextIn.transport.Kind === kind ? nextIn.transport :
+            kind === 'raw' ? { Kind: 'raw', Raw: {} } : kind === 'ws' ? { Kind: 'ws', WS: {} } : { Kind: 'grpc', GRPC: {} };
+          transport = kind === 'raw' ? baseTransport : kind === 'ws'
+            ? { ...baseTransport, WS: { ...baseTransport.WS as Record<string, unknown>, Path: path } }
+            : { ...baseTransport, GRPC: { ...baseTransport.GRPC as Record<string, unknown>, ServiceName: serviceName } };
+        }
         // Preserve existing TLS metadata/neutral fields on ordinary transport edits.
         // An unsupported saved security arm is never rewritten by this form.
         let security = nextIn.security;
@@ -156,7 +187,7 @@ function InboundFields({ inbound, outbound, initialTransport, initialSecurity, d
   initialTransport: OrdinaryTransport;
   initialSecurity: OrdinarySecurity | null;
   disabled: boolean;
-  onSubmit: (tag: string, listen: string, port: number, outboundTag: string, kind: TransportChoice, path: string, serviceName: string, security: OrdinarySecurity | null, domainStrategy: string | undefined, sourceIP: string | undefined) => void;
+  onSubmit: (tag: string, listen: string, port: number, outboundTag: string, protocol: ProtocolChoice, kind: TransportChoice, path: string, serviceName: string, security: OrdinarySecurity | null, domainStrategy: string | undefined, sourceIP: string | undefined) => void;
 }) {
   const [tag, setTag] = useState(inbound?.tag ?? '');
   const [listen, setListen] = useState(typeof inbound?.listen === 'string' ? inbound.listen : '');
@@ -167,26 +198,37 @@ function InboundFields({ inbound, outbound, initialTransport, initialSecurity, d
   const [sourceIP, setSourceIP] = useState<string>();
   const initialDomainStrategy = editableDomainStrategy(outbound);
   const [domainStrategy, setDomainStrategy] = useState(initialDomainStrategy ?? '');
-  const [kind, setKind] = useState<TransportChoice>(initialTransport.kind);
+  const [newProtocol, setNewProtocol] = useState<ProtocolChoice>('vless');
+  const protocol: ProtocolChoice = inbound ? (inbound.protocol === 'hysteria2' ? 'hysteria2' : 'vless') : newProtocol;
+  const hy2 = protocol === 'hysteria2';
+  const [kind, setKind] = useState<TransportChoice>(initialTransport.kind === 'hysteria' ? 'raw' : initialTransport.kind);
   const [path, setPath] = useState(initialTransport.kind === 'ws' ? initialTransport.path : '/');
   const [serviceName, setServiceName] = useState(initialTransport.kind === 'grpc' ? initialTransport.serviceName : '');
   const [securityKind, setSecurityKind] = useState<OrdinarySecurity['kind']>(initialSecurity?.kind ?? 'none');
   const [certificatePath, setCertificatePath] = useState(initialSecurity?.kind === 'tls' ? initialSecurity.certificatePath : '');
   const [keyPath, setKeyPath] = useState(initialSecurity?.kind === 'tls' ? initialSecurity.keyPath : '');
   const validPort = /^\d+$/.test(port) && Number(port) > 0 && Number(port) <= 65535;
-  const validPath = kind !== 'ws' || validWSPath(path);
+  const validPath = hy2 || kind !== 'ws' || validWSPath(path);
   const validSecurity = securityKind !== 'tls' || (absoluteNodePath(certificatePath) && absoluteNodePath(keyPath));
   return <fieldset className="inbound-xhttp-form" disabled={disabled}>
-    <legend>sing-box 普通 VLESS</legend>
+    <legend>sing-box 普通 {hy2 ? 'Hysteria2' : 'VLESS'}</legend>
+    <label>入站协议<select value={protocol} disabled={!!inbound} onChange={event => {
+      if (inbound) return;
+      const next = event.target.value as ProtocolChoice;
+      setNewProtocol(next);
+      if (next === 'hysteria2') setSecurityKind('tls');
+    }}><option value="vless">VLESS</option><option value="hysteria2">Hysteria2</option></select></label>
     <label>入站标签<input value={tag} onChange={event => setTag(event.target.value)} /></label>
     <label>监听 IP<input value={listen} onChange={event => setListen(event.target.value)} /></label>
     <label>监听端口<input inputMode="numeric" value={port} onChange={event => setPort(event.target.value)} /></label>
-    <label>传输方式<select value={kind} onChange={event => setKind(event.target.value as TransportChoice)}><option value="raw">RAW（TCP）</option><option value="ws">WebSocket</option><option value="grpc">gRPC</option></select></label>
-    {kind === 'ws' ? <label>WebSocket 路径<input value={path} onChange={event => setPath(event.target.value)} /></label> : null}
-    {kind === 'grpc' ? <label>gRPC 服务名<input value={serviceName} onChange={event => setServiceName(event.target.value)} /></label> : null}
+    {hy2 ? <><label>传输方式<select value="hysteria" disabled><option value="hysteria">Hysteria2 / QUIC（UDP）</option></select></label>
+      <p className="muted">Hysteria2 使用 QUIC（UDP），必须使用 TLS。</p></> :
+      <><label>传输方式<select value={kind} onChange={event => setKind(event.target.value as TransportChoice)}><option value="raw">RAW（TCP）</option><option value="ws">WebSocket</option><option value="grpc">gRPC</option></select></label>
+        {kind === 'ws' ? <label>WebSocket 路径<input value={path} onChange={event => setPath(event.target.value)} /></label> : null}
+        {kind === 'grpc' ? <label>gRPC 服务名<input value={serviceName} onChange={event => setServiceName(event.target.value)} /></label> : null}</>}
     {initialSecurity === null ? <p role="status">已保存的安全配置超出普通 TLS 编辑范围。原值保留，请在高级 JSON 编辑中修改。</p> : <>
-      <label>安全方式<select value={securityKind} onChange={event => setSecurityKind(event.target.value as OrdinarySecurity['kind'])}>
-        <option value="none">None（无 TLS）</option><option value="tls">TLS</option>
+      <label>安全方式<select value={securityKind} disabled={hy2} onChange={event => { if (!hy2) setSecurityKind(event.target.value as OrdinarySecurity['kind']); }}>
+        {!hy2 ? <option value="none">None（无 TLS）</option> : null}<option value="tls">TLS</option>
       </select></label>
       {securityKind === 'tls' ? <>
         <label>证书文件路径<input value={certificatePath} onChange={event => setCertificatePath(event.target.value)} /></label>
@@ -211,7 +253,7 @@ function InboundFields({ inbound, outbound, initialTransport, initialSecurity, d
     {port && !validPort ? <p role="alert">监听端口须为 1 至 65535 的整数。</p> : null}
     {!validPath ? <p role="alert">WebSocket 须填写以 / 开头的普通路径，不含查询、片段或需编码的字符。</p> : null}
     <button type="button" disabled={!tag.trim() || !listen.trim() || !validPort || !outboundTag.trim() || !validPath || !validSecurity}
-      onClick={() => onSubmit(tag.trim(), listen.trim(), Number(port), outboundTag.trim(), kind, path, serviceName,
+      onClick={() => onSubmit(tag.trim(), listen.trim(), Number(port), outboundTag.trim(), protocol, kind, path, serviceName,
         initialSecurity === null ? null : securityKind === 'tls' ? { kind: 'tls', certificatePath, keyPath } : { kind: 'none' },
         initialDomainStrategy === null || domainStrategy === initialDomainStrategy ? undefined : domainStrategy, sourceIP)}>更新本地草稿</button>
     <p className="muted">保存后，在<Link to="/clients">客户端</Link>为此节点的入站关联已有身份，再校验已保存草稿。</p>

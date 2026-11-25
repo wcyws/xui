@@ -19,6 +19,7 @@ const directProofDir = process.env.XUI_DIRECT_FORM_DIR;
 const sourceProofDir = process.env.XUI_SOURCE_BIND_FORM_DIR;
 const wsTLSProofDir = process.env.XUI_WS_TLS_PROOF_DIR;
 const grpcTLSProofDir = process.env.XUI_GRPC_TLS_PROOF_DIR;
+const hy2ProofDir = process.env.XUI_HY2_PROOF_DIR;
 const path = '/ws-w07/edge+A;v=2';
 const serviceName = '  w07-grpc.leaf  ';
 let renderer;
@@ -41,6 +42,75 @@ try {
     await act(async () => renderer.update(tree()));
   };
   const tlsOption = () => control('安全方式', 'select').findAllByType('option').find(option => option.props.value === 'tls');
+
+  // #2298: the empty ordinary form chooses the protocol explicitly.
+  assert.equal(control('入站协议', 'select').props.value, 'vless');
+  await change('入站协议', 'hysteria2', 'select');
+  assert.equal(control('传输方式', 'select').props.value, 'hysteria');
+  assert.equal(control('传输方式', 'select').props.disabled, true);
+  assert.equal(control('安全方式', 'select').props.value, 'tls');
+  assert.equal(control('安全方式', 'select').props.disabled, true);
+  assert.match(JSON.stringify(renderer.toJSON()), /Hysteria2.*QUIC.*UDP/);
+  await change('入站标签', 'cedar-quic');
+  await change('监听 IP', '127.0.0.1');
+  await change('监听端口', '47491');
+  await change('直接出站标签', 'cedar-direct');
+  assert.equal(control('证书文件路径').props.value, '');
+  assert.equal(control('私钥文件路径').props.value, '');
+  assert.equal(submit().props.disabled, true);
+  const beforeHY2 = submissions.length;
+  await change('证书文件路径', '/srv/w07-2298-cedar/leaf.crt');
+  await change('私钥文件路径', '/srv/w07-2298-cedar/leaf.key');
+  assert.equal(submissions.length, beforeHY2, 'inputs remain local until explicit update');
+  await click();
+  const cedar = submissions.at(-1);
+  assert.deepEqual(cedar.inbounds[0], {
+    id: 'inbound-1', tag: 'cedar-quic', protocol: 'hysteria2', port: 47491, listen: '127.0.0.1',
+    default_outbound_id: 'outbound-1', protocol_config: { version: 2 },
+    transport: { Kind: 'hysteria', Hysteria: { Version: 2 } },
+    security: { Kind: 'tls', TLS: { Certificates: [{ certificateFile: '/srv/w07-2298-cedar/leaf.crt', keyFile: '/srv/w07-2298-cedar/leaf.key' }] } },
+  });
+  assert.equal(cedar.outbounds[0].protocol, 'freedom');
+  if (hy2ProofDir) writeFileSync(join(hy2ProofDir, 'form-hy2-patch.json'), JSON.stringify(cedar), { mode: 0o600 });
+  const cedarBound = { ...cedar, inbounds: [{ ...cedar.inbounds[0],
+    advertised_address: 'cedar-2298.example.test',
+    transport: { Kind: 'hysteria', Hysteria: { Version: 2, UDPIdleTimeout: 60 } },
+    security: { Kind: 'tls', TLS: { ServerName: 'cedar-2298.example.test', Certificates: [{ ...cedar.inbounds[0].security.TLS.Certificates[0], usage: 'encipherment' }] } },
+  }] };
+  await open(cedarBound);
+  assert.equal(control('入站协议', 'select').props.disabled, true);
+  assert.equal(control('入站协议', 'select').props.value, 'hysteria2');
+  assert.equal(control('私钥文件路径').props.value, '/srv/w07-2298-cedar/leaf.key');
+  await change('入站标签', 'cedar-edited');
+  await click();
+  assert.deepEqual(submissions.at(-1), { ...cedarBound, inbounds: [{ ...cedarBound.inbounds[0], tag: 'cedar-edited' }] });
+  const hy2 = cedarBound.inbounds[0];
+  for (const bad of [
+    { ...hy2, protocol_config: { version: 1 } },
+    { ...hy2, transport: { Kind: 'hysteria', Hysteria: { Version: 2, UDPIdleTimeout: 42 } } },
+    { ...hy2, transport: { Kind: 'hysteria', Hysteria: { Version: 2, Auth: 'different-source' } } },
+    { ...hy2, transport: { Kind: 'hysteria', Hysteria: { Version: 2 }, Raw: {} } },
+    { ...hy2, security: { Kind: 'none' } },
+    { ...hy2, security: { Kind: 'tls', TLS: { ...hy2.security.TLS, ALPN: ['h3'] } } },
+    { ...hy2, final_mask: { tcp: [], udp: [], quicParams: {} } },
+  ]) {
+    const previous = submissions.length;
+    await open({ ...cedarBound, inbounds: [bad] });
+    assert.equal(submit(), undefined, 'unsupported HY2 must not become an ordinary edit');
+    assert.match(JSON.stringify(renderer.toJSON()), /超出.*编辑范围/);
+    assert.equal(submissions.length, previous);
+  }
+  if (process.env.XUI_HY2_REOPEN_FROM) {
+    const saved = JSON.parse(readFileSync(process.env.XUI_HY2_REOPEN_FROM, 'utf8')).draft.document;
+    await open(saved);
+    assert.equal(control('入站协议', 'select').props.value, 'hysteria2');
+    assert.equal(control('证书文件路径').props.value, '/srv/w07-2298-cedar/leaf.crt');
+    await click();
+    assert.deepEqual(submissions.at(-1), { inbounds: saved.inbounds, outbounds: saved.outbounds });
+  }
+  await open({ inbounds: [], outbounds: [] });
+  assert.equal(control('入站协议', 'select').props.value, 'vless');
+  console.log('sing-box HY2 ordinary form: VLESS default, explicit HY2/UDP/TLS, local update, no conversion, saved metadata and unsupported values preserved: PASS');
 
   // #2297: independent ordinary gRPC/TLS input. The router/official target
   // proof consumes the form's actual submissions, not a reconstructed patch.

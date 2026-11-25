@@ -8,6 +8,7 @@ import (
 
 	derr "github.com/wcyws/xui/internal/contracts/errors"
 	"github.com/wcyws/xui/internal/xraymodel"
+	"github.com/wcyws/xui/internal/xraymodel/ir"
 	"github.com/wcyws/xui/internal/xraymodel/security"
 	"github.com/wcyws/xui/internal/xraymodel/transport"
 )
@@ -19,7 +20,7 @@ const (
 )
 
 // CompileSingBox renders the ordinary VLESS RAW, WebSocket or gRPC
-// (each with None or TLS) and direct arms of a BuildNodeIR result.
+// (each with None or TLS), Hysteria2/TLS and direct arms of a BuildNodeIR result.
 // The Draft caller checks the saved arms before building
 // the IR, including settings that the shared model could otherwise discard.
 func CompileSingBox(node xraymodel.NodeIR, identities []ClientStatIdentity, apiAddress string) (CompiledNode, error) {
@@ -27,10 +28,18 @@ func CompileSingBox(node xraymodel.NodeIR, identities []ClientStatIdentity, apiA
 		return CompiledNode{}, derr.Invalid("sing-box requires one inbound and one outbound", singBoxOperation)
 	}
 	in, out := node.Inbounds[0], node.Outbounds[0]
+	hy2 := in.Protocol == ir.ProtocolHysteria2
+	nativeType := "vless"
+	if hy2 {
+		nativeType = "hysteria2"
+	}
 	if in.Decryption != "" && in.Decryption != "none" {
 		return CompiledNode{}, singBoxInboundField(in.ID, "protocol_config.decryption", "VLESS encryption is unsupported for sing-box")
 	}
 	if len(in.Clients) == 0 {
+		if hy2 {
+			return CompiledNode{}, singBoxInboundField(in.ID, "clients", "sing-box requires an enabled Hysteria2 binding")
+		}
 		return CompiledNode{}, singBoxInboundField(in.ID, "clients", "sing-box requires an enabled VLESS binding")
 	}
 	host, port, err := parseLocalAPIAddress(apiAddress)
@@ -63,14 +72,19 @@ func CompileSingBox(node xraymodel.NodeIR, identities []ClientStatIdentity, apiA
 		if name == "" {
 			return CompiledNode{}, singBoxInboundField(in.ID, "clients", "client statistics identity is missing")
 		}
-		// sing-box authenticates by the parsed UUID, so two spellings of the
-		// same UUID must not select different stable Client IDs.
-		uuid := strings.ToLower(client.UUID)
-		if _, exists := uuidSet[uuid]; exists {
-			return CompiledNode{}, singBoxInboundField(in.ID, "clients", "VLESS UUID is shared by multiple bindings")
+		if hy2 {
+			// BuildNodeIR projects the original, separately managed HY2Auth.
+			users = append(users, map[string]any{"name": name, "password": client.Hysteria2Auth})
+		} else {
+			// sing-box authenticates by the parsed UUID, so two spellings of the
+			// same UUID must not select different stable Client IDs.
+			uuid := strings.ToLower(client.UUID)
+			if _, exists := uuidSet[uuid]; exists {
+				return CompiledNode{}, singBoxInboundField(in.ID, "clients", "VLESS UUID is shared by multiple bindings")
+			}
+			uuidSet[uuid] = struct{}{}
+			users = append(users, map[string]any{"name": name, "uuid": client.UUID})
 		}
-		uuidSet[uuid] = struct{}{}
-		users = append(users, map[string]any{"name": name, "uuid": client.UUID})
 		clientIDs = append(clientIDs, client.ID)
 		// CoreEmail is the existing preview field for the emitted user name.
 		clientIdentities = append(clientIdentities, ClientIdentity{ClientID: client.ID, CoreEmail: name})
@@ -78,7 +92,7 @@ func CompileSingBox(node xraymodel.NodeIR, identities []ClientStatIdentity, apiA
 	}
 
 	nativeInbound := map[string]any{
-		"type": "vless", "tag": in.Tag, "listen": in.Listen,
+		"type": nativeType, "tag": in.Tag, "listen": in.Listen,
 		"listen_port": json.Number(strconv.Itoa(in.Port)), "users": users,
 	}
 	switch in.Transport.Kind {
@@ -86,6 +100,12 @@ func CompileSingBox(node xraymodel.NodeIR, identities []ClientStatIdentity, apiA
 		nativeInbound["transport"] = map[string]any{"type": "ws", "path": in.Transport.WS.Path}
 	case transport.KindGRPC:
 		nativeInbound["transport"] = map[string]any{"type": "grpc", "service_name": in.Transport.GRPC.ServiceName}
+	}
+	if hy2 {
+		// The shared Hysteria zero/default timeout is 60 seconds, whereas
+		// the pinned sing-box default is 5 minutes. The Draft guard accepts
+		// only the ordinary 0/60 values.
+		nativeInbound["udp_timeout"] = "60s"
 	}
 	if in.Security.Kind == security.KindTLS {
 		cert := in.Security.TLS.Certificates[0] // The Draft guard requires one fixed TLS pair.
@@ -128,7 +148,7 @@ func CompileSingBox(node xraymodel.NodeIR, identities []ClientStatIdentity, apiA
 		Config:             config,
 		JSON:               jsonBytes,
 		ClientIdentities:   clientIdentities,
-		InboundBindings:    []InboundBinding{{InboundID: in.ID, Tag: in.Tag, Protocol: "vless", ClientIDs: clientIDs}},
+		InboundBindings:    []InboundBinding{{InboundID: in.ID, Tag: in.Tag, Protocol: nativeType, ClientIDs: clientIDs}},
 		OutboundIdentities: []OutboundIdentity{{OutboundID: out.ID, Tag: out.Tag, Protocol: "direct"}},
 		Warnings:           cloneWarnings(node.Warnings),
 		Validation:         cloneValidationReport(node.Validation),

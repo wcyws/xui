@@ -2,7 +2,7 @@ import React from 'react';
 import { ApiProvider } from '../../api';
 import { unavailableApiClient } from '../../api/unavailableApiClient';
 import { SubscriptionExportDialog } from './SubscriptionExportDialog';
-import type { StaticExportRequest, StaticExportResult, NodeClientBinding } from '../../api/types';
+import type { StaticExportRequest, StaticExportResult, NodeClientBinding, DraftInbound } from '../../api/types';
 import type { ApiClient } from '../../api/ApiClient';
 
 // The tracked proof runner executes this using existing Vite SSR/renderer.
@@ -22,7 +22,13 @@ export async function testStaticExportDialog(assert: { equal: (actual: unknown, 
   const change = async (name: string, value: string) => { await act(() => { input(name).props.onChange({ target: { value } }); }); };
   const ready = async () => { await click('导出静态链接'); await change('对外主机地址 · missing-from-draft', 'explicit.test'); await change('对外端口 · missing-from-draft', '443'); };
   const result: StaticExportResult = { rows: [], artifact: { filename: 'xui-links.txt', media_type: 'text/plain; charset=utf-8', content: 'literal-link\n' } };
-  await ready(); await click('预览静态链接');
+  await ready();
+  const uriTrust = () => {
+    const markup = JSON.stringify(tree.toJSON());
+    assert.equal(/官方 Hysteria URI.*CA 和服务器名称.*还必须匹配该指纹/.test(markup), true);
+    assert.equal(/私有 CA.*客户端另行明确配置/.test(markup), true);
+  };
+  uriTrust(); await click('预览静态链接');
   assert.equal(calls[0].source, 'applied'); assert.equal(calls[0].selection[0].inbound_id, 'missing-from-draft');
   await act(() => { resolve!({ ok: true, value: result }); });
   assert.equal(button('下载 xui-links.txt').props.disabled, false);
@@ -36,6 +42,7 @@ export async function testStaticExportDialog(assert: { equal: (actual: unknown, 
   const format = async (value: 'raw' | 'base64') => { await act(() => { tree.root.find((v: any) => v.type === 'select' && v.props['aria-label'] === '导出格式').props.onChange({ target: { value } }); }); };
   await click('预览静态链接'); const lateRaw = resolve!;
   await format('base64');
+  uriTrust();
   await act(() => { lateRaw({ ok: true, value: result }); });
   assert.equal(button('下载 xui-subscription-base64.txt').props.disabled, true);
   await click('预览静态链接'); assert.equal(calls.at(-1)!.format, 'base64');
@@ -81,6 +88,7 @@ export async function testStaticExportDialog(assert: { equal: (actual: unknown, 
   URL.createObjectURL = oldURL; URL.revokeObjectURL = oldRevoke; Object.defineProperty(globalThis, 'document', { configurable: true, value: oldDoc });
   // Native requires an explicit single persisted selection and local port.
   await act(() => { tree.root.find((v: any) => v.type === 'select' && v.props['aria-label'] === '导出格式').props.onChange({ target: { value: 'xray_json' } }); });
+  assert.equal(/Xray 匹配该指纹即可独立验证.*未指定指纹时按 CA 和服务器名称验证/.test(JSON.stringify(tree.toJSON())), true);
   assert.equal(input('本地 SOCKS 端口').props.value, '');
   assert.equal(button('预览静态链接').props.disabled, true);
   await change('本地 SOCKS 端口', '23484');
@@ -133,6 +141,63 @@ export async function testStaticExportDialog(assert: { equal: (actual: unknown, 
   await format('raw'); await act(() => { lateNative({ ok: true, value: native }); });
   assert.equal(button('下载 xui-links.txt').props.disabled, true);
   await act(() => { tree.unmount(); });
+}
+
+// The #2298 opt-in proof supplies actual production router responses and their
+// matching requests. Only the HTTP transport is simulated here; the normal
+// dialog must download those exact bytes without rebuilding them or re-POSTing.
+export async function testSingBoxHY2Downloads(
+  assert: { equal: (actual: unknown, expected: unknown) => void; deepEqual: (actual: unknown, expected: unknown) => void },
+  renderer: { create: (element: React.ReactElement) => any; act: (fn: () => unknown) => Promise<void> },
+  binding: NodeClientBinding, inbounds: DraftInbound[],
+  proofs: { request: StaticExportRequest; result: StaticExportResult }[],
+) {
+  const { create, act } = renderer;
+  const calls: StaticExportRequest[] = [];
+  const first = proofs[0].request;
+  const selected = first.selection[0];
+  const api: ApiClient = { ...unavailableApiClient, exportStaticSubscription: async input => {
+    calls.push(input);
+    const proof = proofs.find(p => p.request.format === input.format)!;
+    assert.deepEqual(input, proof.request);
+    return { ok: true, value: proof.result };
+  } };
+  let tree: any;
+  await act(() => { tree = create(<ApiProvider client={api}><SubscriptionExportDialog clientId={first.client_id}
+    nodeId={selected.node_id} binding={binding} inbounds={inbounds} identityVersion="original" /></ApiProvider>); });
+  const button = (name: string) => tree.root.findAllByType('button').find((v: any) => v.children.join('') === name);
+  const control = (type: string, name: string) => tree.root.find((v: any) => v.type === type && v.props['aria-label'] === name);
+  const click = async (name: string) => { assert.equal(button(name).props.disabled ?? false, false); await act(() => button(name).props.onClick()); };
+  const change = async (type: string, name: string, value: string) => { await act(() => control(type, name).props.onChange({ target: { value } })); };
+  let blob: Blob | undefined;
+  const oldURL = URL.createObjectURL, oldRevoke = URL.revokeObjectURL, oldDoc = globalThis.document;
+  try {
+    URL.createObjectURL = value => { blob = value as Blob; return 'blob:hy2'; };
+    URL.revokeObjectURL = () => {};
+    Object.defineProperty(globalThis, 'document', { configurable: true, value: { createElement: () => ({ click: () => {} }) } });
+    await click('导出静态链接');
+    await change('select', '导出来源', 'saved_draft');
+    await change('input', '对外主机地址 · ' + selected.inbound_id, selected.advertised.host);
+    await change('input', '对外端口 · ' + selected.inbound_id, String(selected.advertised.port));
+    await change('input', 'TLS 服务器名称 · ' + selected.inbound_id, selected.tls.server_name);
+    await change('input', '叶证书 SHA256 指纹（可选） · ' + selected.inbound_id, selected.tls.pin_sha256!);
+    for (const proof of proofs) {
+      await change('select', '导出格式', proof.request.format);
+      if (proof.request.format === 'xray_json') await change('input', '本地 SOCKS 端口', String(proof.request.local_socks_port));
+      const before = calls.length;
+      await click('预览静态链接');
+      assert.equal(calls.length, before + 1);
+      const artifact = proof.result.artifact!;
+      await click('下载 ' + artifact.filename);
+      assert.equal(await blob!.text(), artifact.content);
+      assert.equal(blob!.type, artifact.media_type);
+      assert.equal(calls.length, before + 1);
+    }
+  } finally {
+    URL.createObjectURL = oldURL; URL.revokeObjectURL = oldRevoke;
+    Object.defineProperty(globalThis, 'document', { configurable: true, value: oldDoc });
+    await act(() => tree.unmount());
+  }
 }
 
 export async function testAddToZIPInput(assert: { equal: (actual: unknown, expected: unknown) => void }, renderer: { create: (element: React.ReactElement) => any; act: (fn: () => unknown) => Promise<void> }) {

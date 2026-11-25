@@ -18,19 +18,39 @@ func resolveSingBoxMember(e *PreparedEndpoint, config map[string]any, tag, name 
 			continue
 		}
 		e.Path = "compiled.inbounds[0]"
-		if len(inbounds) != 1 || text(inbound["type"]) != "vless" || e.Row.Protocol != "vless" {
+		nativeType := text(inbound["type"])
+		hy2 := nativeType == "hysteria2"
+		if len(inbounds) != 1 || nativeType != e.Row.Protocol || (nativeType != "vless" && !hy2) {
 			markUnsupported(e, unsupported(e.Path+".type"))
 			return
 		}
 		fieldCount := 5
-		if _, hasTransport := inbound["transport"]; hasTransport {
-			fieldCount++
-		}
-		if _, hasTLS := inbound["tls"]; hasTLS {
-			fieldCount++
+		if hy2 {
+			// Only the ordinary native HY2 shape from the same Compiler
+			// result can be represented by the existing client formats.
+			fieldCount += 2 // required UDP timeout and TLS
+			if _, hasTransport := inbound["transport"]; hasTransport {
+				markUnsupported(e, unsupported(e.Path+".transport"))
+				return
+			}
+			if text(inbound["udp_timeout"]) != "60s" {
+				markUnsupported(e, unsupported(e.Path+".udp_timeout"))
+				return
+			}
 			if reason := singBoxTLSReason(inbound, e.Path); reason != nil {
 				markUnsupported(e, reason)
 				return
+			}
+		} else {
+			if _, hasTransport := inbound["transport"]; hasTransport {
+				fieldCount++
+			}
+			if _, hasTLS := inbound["tls"]; hasTLS {
+				fieldCount++
+				if reason := singBoxTLSReason(inbound, e.Path); reason != nil {
+					markUnsupported(e, reason)
+					return
+				}
 			}
 		}
 		if len(inbound) != fieldCount {
@@ -38,6 +58,9 @@ func resolveSingBoxMember(e *PreparedEndpoint, config map[string]any, tag, name 
 			return
 		}
 		for field := range inbound {
+			if hy2 && field == "udp_timeout" {
+				continue
+			}
 			switch field {
 			case "type", "tag", "listen", "listen_port", "users", "transport", "tls":
 			default:
@@ -61,13 +84,27 @@ func resolveSingBoxMember(e *PreparedEndpoint, config map[string]any, tag, name 
 			markUnsupported(e, unsupported(e.Path+".listen"))
 			return
 		}
+		authField, currentAuth := "uuid", current.VLESSUUID
+		if hy2 {
+			authField, currentAuth = "password", current.HY2Auth
+		}
 		var selected map[string]any
 		for _, value := range array(inbound["users"]) {
 			member := object(value)
+			if hy2 && (len(member) != 2 || text(member["name"]) == "" || text(member["password"]) == "") {
+				markUnsupported(e, unsupported(e.Path+".users"))
+				return
+			}
 			if text(member["name"]) != name {
 				continue
 			}
-			if _, err := uuid.Parse(text(member["uuid"])); selected != nil || err != nil || len(member) != 2 {
+			auth := text(member[authField])
+			validAuth := auth != ""
+			if !hy2 {
+				_, err := uuid.Parse(auth)
+				validAuth = err == nil
+			}
+			if selected != nil || !validAuth || len(member) != 2 {
 				markUnsupported(e, unsupported(e.Path+".users"))
 				return
 			}
@@ -75,14 +112,14 @@ func resolveSingBoxMember(e *PreparedEndpoint, config map[string]any, tag, name 
 		}
 		if selected != nil {
 			e.Final, e.Member = inbound, selected
-			observeIdentityChange(e, text(selected["uuid"]) != current.VLESSUUID || name != current.XrayUserStatIdentity)
+			observeIdentityChange(e, text(selected[authField]) != currentAuth || name != current.XrayUserStatIdentity)
 			return
 		}
 	}
 	markSourceMemberMissing(e)
 }
 
-// Only the ordinary RAW, WebSocket or gRPC TLS pair emitted by CompileSingBox
+// Only the ordinary RAW, WebSocket, gRPC or Hysteria2 TLS pair emitted by CompileSingBox
 // can be exported; singBoxTransportQuery still checks the transport's arm and value.
 // The certificate and key are Node file references, not client trust inputs.
 func singBoxTLSReason(inbound map[string]any, base string) *Reason {
