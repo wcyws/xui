@@ -14,6 +14,8 @@ PM07-sing-box-2271 直属 SUPERVISOR，在唯一产品分支 `codex/pm07-sing-bo
 
 在固定 [中文双核管理候选 .6](https://github.com/wcyws/xui/releases/tag/controller-2273-dual-core.6) 的原内核配置页，普通 VLESS 可选择 RAW（TCP）或 WebSocket，填写路径并正常保存、重开，保原身份绑定与 direct。PM 已从同固定包提取的私有 Alpine 根目录实际运行、以不同输入正常中文页面独验、官方 1.14.4 校验与同原生 path，原 Clients 已保存草稿的 raw/Base64/Xray JSON 三种浏览器下载均逐字对应响应和同一选择身份。同一 .6 固定包已在获准 NAS 现有 Linux amd64 Docker 29.6.2 按原安装器实际 load/run，镜像与发行相等，宿主回环 /nodes HTTP 200、四列表为空。SSH 本地转发被明确拒绝，新 Docker 的中文浏览器尚未取得；新节点/实际应用与代理未验。.5 的安装等现场仍各按原证据。 [本段合同与证明](workers/sing-box-2271.md#普通-vless-websocket-路径-2281)
 
+固定 .6 现又在新授权独立 Debian 12 amd64 节点 xnode-3 中完成正常中文空库凭据/节点、SSH、显式初始化官方 sing-box 1.14.4 与 .7 节点组件，原任务和独立来宾 Node/实际进程、版本、配置及健康一致。此场中心使用同固定包的私有 Alpine 提取运行；原 Docker 部署证明分别保留。管理配置无业务入站，持久 A/B、实际 Push/运行修订/中心代理仍待；Dashboard 的实际时钟/新鲜度反证及受限库保全见 [独立管理冷初始化](workers/sing-box-2271.md#xnode-3-独立管理冷初始化)。
+
 ## Xray 26.11.9 与内核版本目录 #2275
 
 中心按两种内核各自的官方记录查询可发现版本。已验证项目才进入对应安装计划，节点架构与用途分别固定官方归档及程序的摘要。用户从原界面显式安装、保存和下发；节点现场和中心探针分别报告实际版本。Alpine 包由固定运行底座和固定客户端构建。用户入口、已经实测的组合与单次版本更新步骤见 [#2275 实现与实测](workers/xray-26-11-9.md#固定包与独立验收)。

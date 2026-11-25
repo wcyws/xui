@@ -174,11 +174,15 @@ Worker 原固定提交 eb74c142 的真实生产 router/SQLite、React form 输�
 
 本段未进行新节点／SSH 初始化、systemd/Core 服务、正式业务应用或代理。原正式 Push 503、A/B、官方来源与 Node .7 组件不变，用户长期目标未完成。
 
+## xnode-3 独立管理冷初始化
+
+在新授权测试节点 `xnode-3`（Debian 12 amd64）上，固定 [中文双核候选 .6](https://github.com/wcyws/xui/releases/tag/controller-2273-dual-core.6) 的五个原镜像层在私有 Alpine 3.24.4 根目录正常运行嵌入 SPA；这是独立中心和真实远端节点，不是新增 Docker 部署现场。依原产品页面从空库添加凭据及节点，显式 SSH 四项成功，选择官方 sing-box 1.14.4／`v0.1.7-pm07.7`，正常一次初始化。任务 `507287e9d5852ae19bbe5f1f3cdd99f3` 实际 `succeeded/completed`，管理安装完成（非业务应用），浏览器、独立 GET 和退出库同号同值。新 Node `bff961930a0c4004a7124577796aa94f`；独立严格 SSH 和新 CLI health/snapshot 核同一 Node/实际 Core boot `580:244614`、Core PID580、Agent PID608、各零重启、官方程序及两配置摘要与实际 receipt 一致；管理配置无业务入站，运行修订仍空。节点详情读实版 1.14.4、实例上传/下载 0/0，持续 A/B 来源仍不可用。Dashboard 管理卡此轮为 unavailable：原健康无错，但同次来宾采样 UTC 领先中心接收约42.221ms，原 future-time guard 不保存 ready；不从 Task 成功推断独立仪表盘状态。中心正常停止并保全同库与密钥（受限），来宾已验管理服务继续，strict SSH 及原 boot/PID 保持，PM 归还现场窗口。此前 VM22 Docker 浏览器日志与 NAS 回环分别按原证据复用。 [本场独立证明与保全](https://github.com/wcyws/xui/issues/2271#issuecomment-7157940246) · [原草稿 PR](https://github.com/wcyws/xui/pull/2273#issuecomment-7157953420)
+
 ## 两内核覆盖与后继
 
 | 能力 | 现有 Xray | sing-box 1.14.4 |
 |---|---|---|
-| 版本/安装 | 已发固定 26.7.28。#2277 的普通 Debian 12 amd64 节点从 26.7.28 显式安装/应用到 26.11.9 已独验。26.9.9 现有安装链与有限兼容实测保持。公开 .3 的 26.11.9 冷初始化与 Alpine 固定包已验。 | amd64/arm64 archive 和 binary 摘要已核；原 .4、.5 管理初始化证据保持。现 .7 管理初始化及固定中心 .5 同版可信复用已独验，前一候选的新装官方文件、运行不变按原版保留。旧组件不暗中升级；arm64 现场、新版本运行升级仍待。 |
+| 版本/安装 | 已发固定 26.7.28。#2277 的普通 Debian 12 amd64 节点从 26.7.28 显式安装/应用到 26.11.9 已独验。26.9.9 现有安装链与有限兼容实测保持。公开 .3 的 26.11.9 冷初始化与 Alpine 固定包已验。 | amd64/arm64 archive 和 binary 摘要已核；原 .4、.5 管理初始化证据保持。现 .7 管理初始化及固定中心 .5 同版可信复用已独验；固定 .6 提取中心从空中文库在独立 xnode-3 再次完成 .7／1.14.4 真实纳管，前一候选的新装官方文件、运行不变按原版保留。旧组件不暗中升级；arm64 现场、新版本运行升级仍待。 |
 | 配置/校验 | 已有中心原生 Xray Draft、两 P0 入站和编译/应用，#2269 实测 VLESS RAW。 | 原中文普通 VLESS RAW（TCP）与 direct 保存、绑定、校验、编译和重开实测保持；.6 新增普通 WebSocket path，同一中心实际页面保存、重开、原生编译和官方 1.14.4 校验独验。其他传输、原生路由、DNS、TLS 待接。 |
 | 服务/日志/修订 | 已有 Xray systemd、本机日志 reader 及真实节点确认。.4 的 `xray.service` 中心只读入口定向 HTTP 通过，未重做 Xray 现场。 | systemd、Agent、初始化 Task 与实际 PID/配置已核。.4 正常中文系统维护已独验所选远端 `sing-box.service` 原生日志及 UTC。Node Apply 独占入口已验同策略过滤候选的原生 checker 和当前管理代际。业务运行修订、正式施限与恢复仍待。 |
 | 节点流量 | 已有该 Node A 读取、持久化和展示，#2269 检查实际字节。 | .5 的节点列表和详情已验官方实例上传、下载和节点采样 UTC。5415 六份官方程序与接口的核查确认未取得现行两独立 lane 的可恢复来源，持久 A 周期及生产采集未接。 |
