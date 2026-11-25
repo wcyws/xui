@@ -3,6 +3,7 @@ package app
 import (
 	"bytes"
 	"context"
+	"encoding/base64"
 	"encoding/json"
 	"net"
 	"net/http"
@@ -240,14 +241,33 @@ func TestBuildControllerSingBoxRAWTLSNodeReferences(t *testing.T) {
 		must(json.Unmarshal(request("POST", "/api/v1/subscriptions/export", domainexport.ExportRequest{ClientID: selectedID, Source: "saved_draft", Format: format,
 			LocalSOCKSPort: &port, Selection: []domainexport.Selection{{NodeID: node.ID, InboundID: inboundID,
 				EndpointSource: "hostname_binding", Advertised: domainexport.Advertised{Port: 41891}}}}, 200), &got))
-		if got.Artifact != nil || len(got.Rows) != 1 {
-			t.Fatalf("TLS %s produced an artifact or wrong member: %#v", format, got)
+		if got.Artifact == nil || len(got.Rows) != 1 {
+			t.Fatalf("TLS %s did not produce the selected ordinary TLS artifact: %#v", format, got)
 		}
 		row := got.Rows[0]
-		if row.Status != "unsupported" || row.URI != nil || row.Source == nil || row.Source.DraftVersion != bound.Version || !row.Source.Unapplied ||
+		wantURI := "vless://ec17f2d2-4ff8-4c56-9cdd-bb6aa7f99974@orchid-2289.example.test:41891?encryption=none&fp=chrome&security=tls&sni=orchid-2289.example.test&type=tcp#orchid-tls2289%20%2F%20inbound-1"
+		if row.Status != "exportable" || row.URI == nil || *row.URI != wantURI || row.Source == nil || row.Source.DraftVersion != bound.Version || !row.Source.Unapplied || row.Source.RevisionID != nil ||
 			!row.Binding.Present || !row.Binding.Enabled || !row.Binding.Selected || row.CenterB.Eligible == nil || !*row.CenterB.Eligible ||
-			row.InboundID != inboundID || row.Runtime.State != "unapplied" || len(row.Reasons) != 1 || row.Reasons[0].Code != "unsupported_parameter" || row.Reasons[0].Path != "compiled.inbounds[0]" {
-			t.Fatalf("TLS %s did not preserve the selected bound source/eligibility and unsupported: %#v", format, row)
+			row.InboundID != inboundID || row.Runtime.State != "unapplied" || len(row.Reasons) != 0 ||
+			row.Endpoint.AdvertisedHost != publicName || row.Endpoint.AdvertisedPort != 41891 || row.Endpoint.ListenPort == nil || *row.Endpoint.ListenPort != 31891 {
+			t.Fatalf("TLS %s did not preserve the selected bound source, endpoint and eligibility: %#v", format, row)
+		}
+		switch format {
+		case "raw":
+			if got.Artifact.Filename != "xui-links.txt" || got.Artifact.MediaType != "text/plain; charset=utf-8" || got.Artifact.Content != wantURI+"\n" {
+				t.Fatalf("bound TLS raw artifact: %#v", got.Artifact)
+			}
+		case "base64":
+			if got.Artifact.Filename != "xui-subscription-base64.txt" || got.Artifact.MediaType != "text/plain; charset=utf-8" || got.Artifact.Content != base64.StdEncoding.EncodeToString([]byte(wantURI+"\n")) {
+				t.Fatalf("bound TLS Base64 artifact: %#v", got.Artifact)
+			}
+		case "xray_json":
+			var actual, expected any
+			must(json.Unmarshal([]byte(got.Artifact.Content), &actual))
+			must(json.Unmarshal([]byte(`{"inbounds":[{"tag":"socks","listen":"127.0.0.1","port":31893,"protocol":"socks","settings":{"auth":"noauth","udp":true}}],"outbounds":[{"tag":"proxy","protocol":"vless","settings":{"address":"orchid-2289.example.test","port":41891,"id":"ec17f2d2-4ff8-4c56-9cdd-bb6aa7f99974","encryption":"none"},"streamSettings":{"network":"raw","security":"tls","tlsSettings":{"serverName":"orchid-2289.example.test","fingerprint":"chrome"}}}]}`), &expected))
+			if got.Artifact.Filename != "xui-xray-client.json" || got.Artifact.MediaType != "application/json" || !reflect.DeepEqual(actual, expected) || !strings.HasSuffix(got.Artifact.Content, "\n") {
+				t.Fatalf("bound TLS native artifact: %#v", got.Artifact)
+			}
 		}
 		write("tls-export-"+format+".json", got)
 	}
@@ -350,5 +370,5 @@ func TestBuildControllerSingBoxRAWTLSNodeReferences(t *testing.T) {
 			t.Fatalf("%s unexpectedly has %d rows", table, count)
 		}
 	}
-	t.Log("same-node hostname binding, same SQLite reopen, three unsupported static formats, Push 503 and no revisions/Tasks")
+	t.Log("same-node hostname binding, same SQLite reopen, three selected TLS static formats, Push 503 and no revisions/Tasks")
 }

@@ -252,12 +252,17 @@ func resolveHostnameBinding(e *PreparedEndpoint, frozen drafts.FrozenCompilation
 	if e.Selection.EndpointSource != "hostname_binding" || e.Final == nil {
 		return
 	}
+	finalTLS := text(object(e.Final["streamSettings"])["security"]) == "tls"
+	if e.coreType == compiler.SingBoxCoreType {
+		// The native member resolver only retains Final for a supported TLS shape.
+		_, finalTLS = e.Final["tls"]
+	}
 	reason := "hostname_binding_missing"
 	for _, in := range frozen.Draft.Document.Inbounds {
 		if in.ID != e.Selection.InboundID {
 			continue
 		}
-		if in.Security.Kind != "tls" || in.Security.TLS == nil || text(object(e.Final["streamSettings"])["security"]) != "tls" {
+		if in.Security.Kind != "tls" || in.Security.TLS == nil || !finalTLS {
 			reason = "hostname_binding_not_tls"
 		} else if validHost(in.AdvertisedAddress) && validHost(in.Security.TLS.ServerName) {
 			e.Selection.Advertised.Host = in.AdvertisedAddress

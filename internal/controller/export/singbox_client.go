@@ -3,6 +3,7 @@ package export
 import (
 	"net"
 	"net/url"
+	"path"
 	"strings"
 
 	"github.com/google/uuid"
@@ -25,13 +26,20 @@ func resolveSingBoxMember(e *PreparedEndpoint, config map[string]any, tag, name 
 		if _, hasTransport := inbound["transport"]; hasTransport {
 			fieldCount++
 		}
+		if _, hasTLS := inbound["tls"]; hasTLS {
+			fieldCount++
+			if reason := singBoxTLSReason(inbound, e.Path); reason != nil {
+				markUnsupported(e, reason)
+				return
+			}
+		}
 		if len(inbound) != fieldCount {
 			markUnsupported(e, unsupported(e.Path))
 			return
 		}
 		for field := range inbound {
 			switch field {
-			case "type", "tag", "listen", "listen_port", "users", "transport":
+			case "type", "tag", "listen", "listen_port", "users", "transport", "tls":
 			default:
 				markUnsupported(e, unsupported(e.Path))
 				return
@@ -72,6 +80,24 @@ func resolveSingBoxMember(e *PreparedEndpoint, config map[string]any, tag, name 
 		}
 	}
 	markSourceMemberMissing(e)
+}
+
+// Only the ordinary RAW TLS pair emitted by CompileSingBox can be exported.
+// The certificate and key are Node file references, not client trust inputs.
+func singBoxTLSReason(inbound map[string]any, base string) *Reason {
+	tls := object(inbound["tls"])
+	if _, hasTransport := inbound["transport"]; hasTransport || len(tls) != 3 {
+		return unsupported(base + ".tls")
+	}
+	if enabled, ok := tls["enabled"].(bool); !ok || !enabled {
+		return unsupported(base + ".tls.enabled")
+	}
+	for _, field := range []string{"certificate_path", "key_path"} {
+		if !path.IsAbs(text(tls[field])) {
+			return unsupported(base + ".tls." + field)
+		}
+	}
+	return nil
 }
 
 // Read the native transport of the same selected Frozen member. An absent
