@@ -121,17 +121,30 @@ XUI Node .4 执行一次 systemd 启动，先有界读取轻量 Probe，再用�
 
 ## 从中心显式安装官方内核版本
 
-按 [5406 直属决定](https://github.com/wcyws/xui/issues/2271#issuecomment-7151611687)，在中文「内核配置」选定当前节点与 sing-box，展开「内核版本」，从项目支持的目标选择 1.14.4，核对后显式确认安装。取消不提交任务；接受后可从「打开原安装任务」或任务记录重读同一 ID。Task 中 `outcome=installed/installed=true` 表示新发布官方文件，`reused/false` 为可信同版复用；两者均不代表运行版本改变。节点最近保存观察显示采样时的实际内核版本，非安装收据推导的运行状态。局部目标选择、草稿保存和业务应用仍分别独立，正式 sing-box Push 保持原 503。新装和现存同值文件的实际独立证据随本段固定候选收口。原 .6 在 Xray 管理节点新装成功；独立 sing-box 管理节点缺同一 UDS handler，原 Task 实际失败且不重放。仅在 sing-box 的独立 Agent 注册表接入现有安装处理器，固定 .7 组件用于该路径。
+按 [5406 直属决定](https://github.com/wcyws/xui/issues/2271#issuecomment-7151611687)，在中文「内核配置」选定当前节点与 sing-box，展开「内核版本」，从项目支持的目标选择 1.14.4，核对后显式确认安装。取消不提交任务；接受后可从「打开原安装任务」或任务记录重读同一 ID。Task 中 `outcome=installed/installed=true` 表示新发布官方文件，`reused/false` 为可信同版复用；两者均不代表运行版本改变。节点最近保存观察显示采样时的实际内核版本，非安装收据推导的运行状态。局部目标选择、草稿保存和业务应用仍分别独立，正式 sing-box Push 保持原 503。本段固定候选及原 Task 的独立对照如下；新装与同版复用是分别观察的两种结果。
 
 沿 [#2165](normal-core-update.md#http-task-node-安装) 与 #2275，只将现有 `POST /api/v1/nodes/{id}/core/install` 的 core selector 与版本绑定：原严格 `{version}` body 不变，缺 selector 为 Xray，`?core=sing-box` 对应 1.14.4 裸值或 v-tag。`internal/contracts/coreversions/install_plan.go` 复用唯一清单，sing-box private plan 显式 `core_type` 进入 PlanID，Xray 原字节及 ID 保持；过滤中心专用 musl，Node 仍只按其 native amd64/arm64 下载。复用 C18-F03/F04、原 `node.core.install` Task/Feedback、认证 SSH、`xnode core install --json`、UDS、`slots.InstallCore` 的 `installSingBox` → `publishCore`；固定 archive digest 后验 candidate binary digest 及官方实际 `version`。路径为 `/opt/xui/cores/sing-box/1.14.4/sing-box`，同值复用、异值拒绝，不 Stop/Bind/改配置/修订/流量限制，不引入第二安装状态源。Node CLI/Agent 的新配对为 `v0.1.7-pm07.7`；原 .5/.6 可按各自既有 retry 计划保留、正常已在用服务不暗中替换。原失败及 unknown 规则不变。
 
 固定 [官方 tag](https://github.com/SagerNet/sing-box/releases/tag/v1.14.4) 的实际 release 421998786、commit `c005f35300ce76427dc285481ec5695f5b179cd2` 和两个 native archive 摘要已与唯一清单核对；[官方 version 命令](https://github.com/SagerNet/sing-box/blob/c005f35300ce76427dc285481ec5695f5b179cd2/cmd/sing-box/cmd_version.go) 第一行与现 `singbox.VerifyVersion` 直接匹配。面板复用原 `CoreVersionPanel`、官方版本选择、原 Task 链接及 .3 已有版号观察，不派生“当前运行”或修改上游。
 
+### 固定候选与实际安装收据
+
+[controller-2273-dual-core.5](https://github.com/wcyws/xui/releases/tag/controller-2273-dual-core.5)，Alpine 3.24.4 / Linux amd64，固定产品源 `c71dec65709e8374673db64ee56186e75e7e12c4`，release 457623806、安装资产 789981400（71,859,515 B）、SHA256 `8ff7e583fa7a4bc7d41cebe7df33df028be6106a067dba5d9e249f5e6dce4480`，实际加载镜像 `sha256:0e327668e33f99bdde8a139352da1f7f6e36b5bd81f8c6c9de9f5ffe30f25be8`。发布后重新下载的安装包、源码及 SHA256SUMS 均与亲验同字节。Node [v0.1.7-pm07.7](https://github.com/wcyws/xui-releases/releases/tag/v0.1.7-pm07.7) 源同版，公开 metadata `beceffcb5ef9c1bfdb498abf738de8a25eedda73`，两架构四程序及清单、manifest 已核；运行现场为 Debian 12 amd64。
+
+| 正常显式安装动作 | 同一 Task 及独立真实结果 |
+|---|---|
+| 新装，前一未发布 `e50a0007` / Node .6 | 独立已接入 Node `ada264724f336f80bc6defa3fad56e93`，为取得此前无目标文件的管理节点，通过现有公共 Bootstrap 入口准备单 Xray 26.7.28/.6；原准备 Task `6c15150bf42448301fcf5aa1af8b05ea` succeeded。浏览器安装 `040bf101a8638766fd53b649410d43dc` succeeded/complete，`installed=true`。实际新写入官方程序 81,416,421 B（路径如下）；Xray PID 557、Agent PID 591、实际配置、运行摘要及重启数不变，sing-box 服务未运行。中心随后 `2026-11-25T03:41:08.427981539Z` 观察 Xray 26.7.28，PID 同为 557。 |
+| 可信同版复用，本固定 `c71dec65` / Node .7 | 另一个独立 Node `edd6e3f94a9b8904b687fc23c4ea28dc` 从正常中文中心完成 .7 及官方 1.14.4 初始化（原 Task `d41ebfc08e0859636eb73bb68bc3d694` succeeded/completed）。再从原内核版本面板显式安装，Task `fbf14a260a0889d54f7c710eb67bfaab` succeeded/complete，`outcome=reused/installed=false`。已有官方文件 inode、大小、mtime、SHA 均与安装前相同；sing-box PID 555、Agent PID 599、配置与重启数原样；节点采样 `2026-11-25T04:04:55.762161056Z`、中心接收 `2026-11-25T04:04:56.219333181Z` 的实际运行版为 1.14.4。 |
+
+两场均确认前 Cancel 零 POST、正常浏览器仅一次该节点安装 POST，原 Task 展开 / 跳转实际重读，已保存 Draft 与应用状态未改。实际文件 `/opt/xui/cores/sing-box/1.14.4/sing-box` SHA256 `1264361b5f8868c8768f7555d3e77e20118bf503c41ac08bb290a0d99056aa3a`，官方版本/源码提交由程序 `version` 输出独立核对。前一 .6 sing-box 管理节点 Task `c6c8233535efc05330ecfe8eb271439b` 明确 failed/install/core_receipt_invalid、SSH exit1；独立无安装计划 UDS 诊断返回 `node.ipc_command_not_found`，原进程/文件未变。`RunAgent` 的 sing-box 独立注册表此前未接入现有 `core.install` 处理器；最终只补此注册、固定 .7 配对及对应测试/文档，原新装的中心/CLI/Xray Agent 安装主链未变，前一新装证据按原源码复用，不冒报本固定包重新执行新装。原失败和旧版本资产保留，不重放、不覆盖运行中二进制。
+
+公开 HTTP 正例 RED→GREEN（新装、复用、错内核 receipt）、真实 sing-box Agent UDS RED→GREEN、原 Xray PlanID/Task、Bootstrap 现 .7 与历史 retry、组件/REST 定向/TS 及生产嵌入构建通过。宽 REST 的 GET draft signal 断言和 XrayPage 的 invalid core 表单断言在原 `bda7f8fa` 基线独立复现相同失败，未扩展本任务修复。现有旧 Node CLI/Agent 并不随 Core 安装自动升级；.7 新配对支持本入口，旧用户现场的组件更新须沿原独立合同处理。无 Core 新增支持版本、无正式运行升级或业务 Apply 证明。
+
 ## 两内核覆盖与后继
 
 | 能力 | 现有 Xray | sing-box 1.14.4 |
 |---|---|---|
-| 版本/安装 | 已发固定 26.7.28。#2277 的普通 Debian 12 amd64 节点从 26.7.28 显式安装/应用到 26.11.9 已独验。26.9.9 现有安装链与有限兼容实测保持。公开 .3 的 26.11.9 冷初始化与 Alpine 固定包已验。 | amd64/arm64 archive 和 binary 摘要已核。.4、.5 分别从各自固定 Alpine 候选在 amd64 空节点完成管理安装和实际版本确认。arm64 现场与升级待验。 |
+| 版本/安装 | 已发固定 26.7.28。#2277 的普通 Debian 12 amd64 节点从 26.7.28 显式安装/应用到 26.11.9 已独验。26.9.9 现有安装链与有限兼容实测保持。公开 .3 的 26.11.9 冷初始化与 Alpine 固定包已验。 | amd64/arm64 archive 和 binary 摘要已核；原 .4、.5 管理初始化证据保持。现 .7 管理初始化及固定中心 .5 同版可信复用已独验，前一候选的新装官方文件、运行不变按原版保留。旧组件不暗中升级；arm64 现场、新版本运行升级仍待。 |
 | 配置/校验 | 已有中心原生 Xray Draft、两 P0 入站和编译/应用，#2269 实测 VLESS RAW。 | 中文普通 VLESS TCP 与 direct 保存、绑定、官方校验、编译和重开已实测；更多原生路由、DNS、传输、TLS 待接。 |
 | 服务/日志/修订 | 已有 Xray systemd、本机日志 reader 及真实节点确认。.4 的 `xray.service` 中心只读入口定向 HTTP 通过，未重做 Xray 现场。 | systemd、Agent、初始化 Task 与实际 PID/配置已核。.4 正常中文系统维护已独验所选远端 `sing-box.service` 原生日志及 UTC。Node Apply 独占入口已验同策略过滤候选的原生 checker 和当前管理代际。业务运行修订、正式施限与恢复仍待。 |
 | 节点流量 | 已有该 Node A 读取、持久化和展示，#2269 检查实际字节。 | .5 的节点列表和详情已验官方实例上传、下载和节点采样 UTC。按现行两条 lane 的持久 A 来源、周期和生产采集待接。 |

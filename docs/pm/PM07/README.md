@@ -4,11 +4,13 @@
 
 PM07-sing-box-2271 直属 SUPERVISOR，在唯一产品分支 `codex/pm07-sing-box-2271` 集成。用户从固定安装包进入中文中心，为独立节点接入、初始化，保存并显式应用普通 sing-box 入站，回读同一节点的运行版本和修订，并亲自发起代理验证。[正式任务](https://github.com/wcyws/xui/issues/2271#issuecomment-7122125665) · [本期合同及覆盖](workers/sing-box-2271.md) · [领域跟踪 #7](https://github.com/wcyws/xui/issues/7)
 
-同一 Alpine 固定候选提供 Xray 26.11.9／.3 和 sing-box 1.14.4／.5。sing-box 空 Debian 12 amd64 节点从中文中心完成管理初始化，节点列表和详情读取同一官方实例的上传、下载及节点采样 UTC。普通 VLESS TCP 保存、官方校验、身份下载和实际 Push 503 沿已验证结果。持久 A/B、真实施限、业务 Apply、同修订读回与中心代理检查继续由本任务推进。 [固定管理候选](https://github.com/wcyws/xui/releases/tag/controller-2273-dual-core.4) · [独立验收与覆盖](workers/sing-box-2271.md)
+当前 Alpine 固定管理候选提供 Xray 26.11.9／.3 和 sing-box 1.14.4／.7。sing-box 空 Debian 12 amd64 节点从中文中心完成管理初始化，节点列表和详情读取同一官方实例的上传、下载及节点采样 UTC。普通 VLESS TCP 保存、官方校验、身份下载和实际 Push 503 沿已验证结果。持久 A/B、真实施限、业务 Apply、同修订读回与中心代理检查继续由本任务推进。 [固定管理候选](https://github.com/wcyws/xui/releases/tag/controller-2273-dual-core.5) · [独立验收与覆盖](workers/sing-box-2271.md)
 
 版本核对在「节点工作区」按所选内核刷新官方发行，查看项目已验证版本及当前可选的初始化配对。sing-box 详情显示该节点采样时的运行版本和节点采样 UTC。 [页面操作及来源](workers/sing-box-2271.md#从中心核对内核版本)
 
 .4 可从「系统维护 → 选择节点 → 代理内核服务日志」选择 `sing-box` 并读取同一独立节点 `sing-box.service` 的 journal 原文及 UTC，独立原生、HTTP 和页面已核一致；不创建任务或改变内核运行状态。普通任务日志仍沿原入口。 [日志操作及证明](workers/sing-box-2271.md#从中心读代理内核服务日志)
+
+固定中心 .5 从「内核配置 → 选节点与 sing-box → 内核版本」显式确认目录内 1.14.4 安装并重读原 Task。前一候选已实质新装官方文件、旧 Xray 运行原样；本固定 c71dec65/.7 候选实际在 sing-box 管理节点取得可信同版复用，文件及运行进程原样。安装、保存与实际应用分别独立，旧 Node 组件不会被暗中升级。[安装收据及独立对照](workers/sing-box-2271.md#从中心显式安装官方内核版本)
 
 ## Xray 26.11.9 与内核版本目录 #2275
 
