@@ -2,7 +2,7 @@ import type { DraftExportAttachment, DraftExportFormat, DraftImportFormat } from
 import type { CommandPreset, CommandPresetInput, CommandPresetDelete } from './types';
 import type { CFXHTTPPreset, CFXHTTPPresetInput, HostnameBindingInput } from '../features/certificates/types';
 import type { DNSRecords, DNSUpsertInput } from './types';
-import type { CoreServiceLogs, CoreVersions, OfficialCoreVersions, VersionedCore } from './types';
+import type { CoreServiceLogs, CoreVersions, InstalledCoreFiles, OfficialCoreVersions, VersionedCore } from './types';
 import type { WARPImportInput, WARPParameters } from './types';
 import type { RelayView, RelayCreate, RelayConnection, RelayMutation } from './types';
 import type { CloudflareProvider, CreateCloudflareProvider, CertificateHostname, CreateCertificateHostname, CertificateProfile, CreateCertificateProfile, CertificateStatus } from './types';
@@ -108,6 +108,7 @@ class UnavailableApiClient implements ApiClient {
   confirmHostKey(_nodeId: string, _input: ConfirmHostKeyInput): Promise<Result<HostKeyConfirmation>> { return unavailable(); }
   getCoreVersions(): Promise<Result<CoreVersions>> { return unavailable(); }
   getOfficialCoreVersions(): Promise<Result<OfficialCoreVersions>> { return unavailable(); }
+  getInstalledCoreFiles(_nodeId: string, _core: VersionedCore): Promise<Result<InstalledCoreFiles>> { return unavailable(); }
   installCore(_nodeId: string, _version: string, _core?: VersionedCore): Promise<Result<TaskRecord>> { return unavailable(); }
   bootstrapNode(_nodeId: string, _input: BootstrapInput): Promise<Result<TaskRecord>> { return unavailable(); }
   ddNode(_nodeId: string, _input: NodeDDInput): Promise<Result<TaskRecord>> { return unavailable(); }
