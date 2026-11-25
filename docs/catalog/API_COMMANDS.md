@@ -31,8 +31,8 @@
 | GET | `/api/v1/nodes/{id}/draft/export` | C02-F01 附属 NewDraftExportHandler；可选 format=json/yaml，成功原附件 bytes，失败 C02-F03 envelope | C27-F05：同库 WithTx→C01-F21.GetTx 完整已保存 typed Draft→原JSON或薄YAML | integrating PM14 #2243；[精确合同](../pm/PM14/workers/draft-yaml-export.md) |
 | POST | `/api/v1/nodes/{id}/draft/import` | C02-F01 原 NewDraftImportHandler；exact path/no query（含ForceQuery），原File bytes/default JSON common.DecodeJSON；仅parsed application/yaml（成熟MIME参数）读单doc Node→原typed Draft，同原一次1MiB/EOF、转换后不二次限额。其它Content-Type保原JSON/API_BAD_JSON，不猜或重试格式；YAML读取拒绝安全400 INVALID_ARGUMENT/cause-before-provider | C27-F06原同库WithTx/GetTx→目标当前Version+1→C10-F03/SaveTx完整Document替换/读回；源metadata不选目标/覆盖身份或applied，missing不初始化，不merge/补默认/Compile-Push/改Binding-history；原common200完整六字段/no-store/request_id | integrating PM14 #2239/#2246；[原JSON合同](../pm/PM14/workers/draft-json-import.md)/[YAML完整合同与独立正常证明](../pm/PM14/workers/draft-yaml-import.md)，105 routes不变 |
 | PATCH | `/api/v1/nodes/{id}/draft` | C02-F18 | C10-F02 | PM17 |
-| POST | `/api/v1/nodes/{id}/draft/validate` | C02-F19 | C10-F05 | PM17 |
-| POST | `/api/v1/nodes/{id}/draft/compile` | C02-F20 | C10-F06 | PM17 |
+| POST | `/api/v1/nodes/{id}/draft/validate` | C02-F19 | C10-F05 | PM17；[#2294 普通 sing-box direct 合同](../pm/PM07/workers/sing-box-2271.md#普通-direct-域名解析地址族-2294) |
+| POST | `/api/v1/nodes/{id}/draft/compile` | C02-F20 | C10-F06 | PM17；[#2294 普通 sing-box direct 合同](../pm/PM07/workers/sing-box-2271.md#普通-direct-域名解析地址族-2294) |
 | GET | `/api/v1/nodes/{id}/draft/diff` | C02-F21：bodyless/common envelope | C10-F07：同次保存输入对原immutable中心applied；业务和final JSON结构化Diff | PM17；[精确合同](../pm/PM17/workers/draft-applied-diff.md) |
 | POST | `/api/v1/nodes/{id}/push` | C02-F22 | C19-F04 | PM07；#1789 已接生产HTTP/Task/SSH及applied |
 | GET | `/api/v1/nodes/{id}/revisions` | C02-F23：bodyless/common envelope，安全四字段 RevisionSummary[] | C10-F11：原 typed 历史纯读 | PM17；真实注册及[完整合同](../pm/PM17/workers/revision-restore.md#列表) |
