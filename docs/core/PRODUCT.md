@@ -20,7 +20,7 @@ XUI/XPanel 是通过 SSH/SFTP 管理通常不超过 5 台 Debian 12/13 代理节
 ## Controller 运行与交付裁决
 
 - 最终中心服务支持 Docker 容器部署。中心 UI 的最终运行镜像使用 Docker 官方 `alpine:latest`，发布时解析该标签并固定本次镜像摘要。交付可运行的固定包及启动方式，用户通过部署环境的内网或公网地址访问中心 UI 并控制节点。中心也可直接安装在 Linux 物理机或虚拟机上。[中心镜像的用户原话](../archive/2026-11-21_USER_RESUME_AUTONOMY.md#11-月-24-日的中心镜像与用户测试)
-- 中心容器直接运行Controller/API/嵌入式SPA，通过SSH管理外部节点，不依赖容器内systemd、privileged或宿主系统管理权。节点服务与整机测试放在授权VM；NAS只用于中心UI部署测试。测试资源的最小权限与宿主保护是交付边界，统一遵守[用户资源授权](../user/USER_REQUIREMENTS.md#测试资源与宿主边界)，不以部署便利扩大权限。
+- 中心容器直接运行 Controller、API 和内嵌 SPA，通过 SSH 管理外部节点，无需容器内 systemd、特权模式或宿主管理权。XUI 的节点与整机测试环境、中心部署测试及宿主操作统一遵守[用户资源授权](../user/USER_REQUIREMENTS.md#测试资源与宿主边界)。
 - “中心控制台保持本地”只描述当前开发测试安排，不限制最终部署位置或网络访问范围。中心容器承载原 Controller/API/嵌入式 SPA；节点服务仍在被管理的外部节点运行。用户[部署澄清原文](../archive/2026-10-12_USER_NODE_TEST_VM.md)是本条来源。
 - [#2032实际交付](../pm/PM00/workers/controller-docker-deployment.md)提供可保存/加载/运行的 `linux/amd64` 单Controller镜像，原生产嵌入SPA/API/共享SSH消费外置整目录SQLite、原严格key与显式TLS。PM独立正常LAN UI真实控制外部Node、同DB/key替换容器回读/继续控制且旧Task不重放、失败输入/恢复原key及同binary直接Linux已亲验；[部署说明](../pm/PM00/CONTROLLER_DEPLOYMENT.md)给出准确版本和命令。LAN实测不扩为普通-p/public客户端或生产证书信任；公网依部署者真实地址/路由/端口和显式证书，测试资源的当前操作授权取[USER_REQUIREMENTS](../user/USER_REQUIREMENTS.md#测试资源与宿主边界)，不是最终部署位置限制。
 - HTTP 与 HTTPS 独立启用：允许只启用一个或同时启用，但至少启用一个；默认 HTTP `80` 开、HTTPS
