@@ -9,6 +9,8 @@ import (
 	"os"
 	"path/filepath"
 	"syscall"
+
+	catalog "github.com/wcyws/xui/internal/contracts/coreversions"
 )
 
 // BootstrapOwnership is an installation input/ownership record, never a
@@ -28,8 +30,8 @@ type BootstrapOwnership struct {
 
 // BootstrapPaths enumerates the exact files whose absence authorizes a first
 // installation. Directories and historical state are never recursively removed.
-func BootstrapPaths() []string {
-	return []string{
+func BootstrapPaths(selectedXrayVersion ...string) []string {
+	paths := []string{
 		"/usr/local/bin/xnode", "/usr/local/bin/xnode-agent",
 		"/etc/xui/agent/config.json", "/etc/xui/core/config.json",
 		"/var/lib/xui/state.db", "/var/lib/xui/state.db-wal", "/var/lib/xui/state.db-shm", "/var/lib/xui/state.db-journal",
@@ -43,9 +45,18 @@ func BootstrapPaths() []string {
 		"/lib/systemd/system/xnode-agent.service", "/lib/systemd/system/xray.service",
 		"/lib/systemd/system/xnode-agent.service.d", "/lib/systemd/system/xray.service.d",
 	}
+	if len(selectedXrayVersion) > 0 {
+		version := selectedXrayVersion[0]
+		// The base path covers 26.7.28. The legacy DD CLI separately
+		// checks ownership of 26.9.9 under the same lock.
+		if tag, _ := catalog.BootstrapNodeRelease(catalog.Xray, version); tag != "" {
+			paths = append(paths, filepath.Join("/opt/xui/cores/xray", version, "xray"))
+		}
+	}
+	return paths
 }
 
-func BeginBootstrap(root, taskID, retryOf, nodeID, planID string) (*BootstrapOwnership, error) {
+func BeginBootstrap(root, taskID, retryOf, nodeID, planID string, selectedXrayVersion ...string) (*BootstrapOwnership, error) {
 	if taskID == "" || nodeID == "" || planID == "" {
 		return nil, errors.New("missing installation identity")
 	}
@@ -57,7 +68,8 @@ func BeginBootstrap(root, taskID, retryOf, nodeID, planID string) (*BootstrapOwn
 		lock.Close()
 		return nil, errors.New("bootstrap_in_progress")
 	}
-	out := &BootstrapOwnership{TaskID: taskID, NodeID: nodeID, PlanID: planID, Paths: BootstrapPaths(), Files: map[string]string{}, root: root, lock: lock}
+	paths := BootstrapPaths(selectedXrayVersion...)
+	out := &BootstrapOwnership{TaskID: taskID, NodeID: nodeID, PlanID: planID, Paths: paths, Files: map[string]string{}, root: root, lock: lock}
 	fail := func(err error) (*BootstrapOwnership, error) { out.Close(); return nil, err }
 	marker := filepath.Join(root, "/var/lib/xui/bootstrap-input.json")
 	data, err := os.ReadFile(marker)
@@ -74,7 +86,7 @@ func BeginBootstrap(root, taskID, retryOf, nodeID, planID string) (*BootstrapOwn
 		if out.Started {
 			return fail(errors.New("bootstrap_outcome_unknown: service start was attempted"))
 		}
-		for _, path := range BootstrapPaths() {
+		for _, path := range paths {
 			full := filepath.Join(root, path)
 			info, err := os.Lstat(full)
 			if os.IsNotExist(err) {

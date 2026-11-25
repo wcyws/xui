@@ -24,11 +24,10 @@ HY2有序UDP mask已接通同次Clients native/ZIP，#2228 Lichen/独立Garnet�
 
 | 资源 | 当前事实与接续入口 |
 |---|---|
-| VM `10.1.2.22` | 既有最大权限测试VM；#2226只读发现既有Agent/Core服务活动及canonical/UDS，不符合cold材料，未停/删/重装。旧服务具体用途不据此推断，后续使用须fresh核owner/状态；本题改用VM23顺序验证。 |
-| VM `10.1.2.23` | `sup4114-pm2232-vm23-real-normal-02`交唯一PM15-2232单写，仅新根 `/opt/xui-pm15-2232-normal-01`。source94c的一次真实normal和PM独审完成；本场Core/Agent/marker/四consumer共八独立PID及三本机Controller退出，端口释放。本人14:07:27Z原认证fresh核九组21canonical对象完整hash/mode/owner/mtime/inode、原SSH/auth及两unit enabled/inactive/MainPID0全部归回；后续只读核首次Push重启前后所有PID-starttime均消失。本场state/安装对象和原失败保留，旧#2230及更早根不展开/重跑，VM22/NAS不在本场授权。SUP已于2026-11-08T14:57:23Z用原认证/严格pin再次亲核并实际接回，writer=null、稳定SUP保管，本题不再现场写入；PM负责最终产品review/合并/W验收，SUP核PM交付及接受PM，产品/Role实际生命周期取原Issue/消息箱。[#2232 实际结果与归还](../pm/PM15/workers/hy2-mkcp-legacy-native.md#本次实际结果独立审查与归还-checkpoint) · [#2230 原保管](../pm/PM15/workers/vless-tcp-mask-chain-native.md#vm23-恢复与保管交回) |
-| NAS `10.1.2.3` | 本轮4个自建Node测试容器、2专用镜像和 `test/xui-pm15-2222`、`test/pm04-binding-patch-2218` 已回收，必要证据移存本地；用户4个容器关键状态保持。旧运行曾使用privileged不改写为最小权限证明，不复建；其他旧资料目录未据名称删除。原件 `/work/xui/.local/supervisor-header-custom-native-20261105/nas-cleanup-independent-final.json`。 |
-
-VM23 相关的产品合并、Role 验收和资源交回分别取对应 Issue 与 role-mailbox。[#2230](https://github.com/wcyws/xui/issues/2230) · [#2228](https://github.com/wcyws/xui/issues/2228)
+| VM `10.1.2.5`（原 VM22） | System 试用入口见下节。分配时核实际占用及保管。 |
+| VM `10.1.2.6`（原 VM23） | 核 [#2250 当前保管](https://github.com/wcyws/xui/issues/2250)与 role-mailbox 后再分配。[#2232 原归还证据](../pm/PM15/workers/hy2-mkcp-legacy-native.md#本次实际结果独立审查与归还-checkpoint) · [#2230 原保管](../pm/PM15/workers/vless-tcp-mask-chain-native.md#vm23-恢复与保管交回) |
+| NAS `10.1.2.2` | gateway 容器为 `10.1.2.3`。原测试环境回收证据在 `/work/xui/.local/supervisor-header-custom-native-20261105/nas-cleanup-independent-final.json`。 |
+| `devbox` 的 XUI 测试来宾 | 原负责人完成在途工作后关闭来宾并清理额外安装项。实际占用和收尾结果由 Supervisor 在 [#1403](https://github.com/wcyws/xui/issues/1403)核对。 |
 
 ## 当前协调与工作方式
 

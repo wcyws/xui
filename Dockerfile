@@ -8,13 +8,13 @@ WORKDIR /src
 COPY . .
 ENV CGO_ENABLED=0 GOOS=linux GOARCH=amd64
 RUN bash web/build-production.sh
-RUN apt-get update && apt-get install -y --no-install-recommends curl unzip && bash tools/release/controller/build-artifacts.sh /client --client-only
+RUN apt-get update && apt-get install -y --no-install-recommends curl jq unzip && bash tools/release/controller/build-artifacts.sh /client --client-only
 
-FROM debian:bookworm-slim@sha256:7c7b2c966bc9ee8cedfeef67e0e279108992c77681fa595db4a9d65c06ccc587
-COPY --from=build /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/ca-certificates.crt
+# Docker Official alpine:latest resolved to 3.24.4 for this release.
+FROM alpine:latest@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
 COPY --from=build /src/web/xpanel-controller /usr/local/bin/xpanel-controller
-COPY --from=build /client/usr/local/lib/xui/xray /usr/local/lib/xui/xray
-COPY --from=build /src/web/src/LICENSE.3x-ui /src/tools/release/controller/LICENSE.Xray-core /src/tools/release/controller/THIRD_PARTY.md /usr/share/doc/xui-controller/
+COPY --from=build /client/usr/local/lib/xui/ /usr/local/lib/xui/
+COPY --from=build /src/web/src/LICENSE.3x-ui /src/tools/release/controller/LICENSE.Xray-core /src/tools/release/controller/LICENSE.sing-box /src/tools/release/controller/THIRD_PARTY.md /src/internal/contracts/coreversions/versions.json /usr/share/doc/xui-controller/
 WORKDIR /var/lib/xui
 EXPOSE 80 443
 ENTRYPOINT ["/usr/local/bin/xpanel-controller"]

@@ -7,6 +7,7 @@ import (
 
 	"github.com/wcyws/xui/internal/contracts/bundle"
 	"github.com/wcyws/xui/internal/contracts/command"
+	catalog "github.com/wcyws/xui/internal/contracts/coreversions"
 )
 
 // These carriers decode the existing Node public wire, including its exported
@@ -146,12 +147,5 @@ func successfulReceipt(plan DeploymentPlan, receipt ApplyReceipt) bool {
 }
 
 func trustedReceiptDigest(version, hash string) bool {
-	switch version {
-	case "26.7.28":
-		return hash == "64d46afb80adea1bf97a0d467e83f4a9ac1ebd0995891e84bca3f1a1d1affb1d" || hash == "4b8af237444801bf17b3dc10a1c5c24581fbe3d433eba3d78c6c3a0da1df56fc"
-	case "26.9.9":
-		return hash == "c4ae6798c38e0e5343b192406746333cd0ba7ff3eb984f8c4b9939dcb68c3f8a" || hash == "c1defe42b6db958a97c5e049a02a00a4baaedaca7b51c1c229f0830e288acef5"
-	default:
-		return false
-	}
+	return catalog.HasBinaryDigest(catalog.Xray, version, hash)
 }
