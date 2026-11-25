@@ -17,7 +17,7 @@ const (
 	singBoxOperation     = "compiler.CompileSingBox"
 )
 
-// CompileSingBox renders the supported ordinary VLESS RAW/WebSocket and direct arms of
+// CompileSingBox renders the supported ordinary VLESS RAW/WebSocket/gRPC and direct arms of
 // a BuildNodeIR result. The Draft caller checks the saved arms before building
 // the IR, including settings that the shared model could otherwise discard.
 func CompileSingBox(node xraymodel.NodeIR, identities []ClientStatIdentity, apiAddress string) (CompiledNode, error) {
@@ -79,8 +79,11 @@ func CompileSingBox(node xraymodel.NodeIR, identities []ClientStatIdentity, apiA
 		"type": "vless", "tag": in.Tag, "listen": in.Listen,
 		"listen_port": json.Number(strconv.Itoa(in.Port)), "users": users,
 	}
-	if in.Transport.Kind == transport.KindWS {
+	switch in.Transport.Kind {
+	case transport.KindWS:
 		nativeInbound["transport"] = map[string]any{"type": "ws", "path": in.Transport.WS.Path}
+	case transport.KindGRPC:
+		nativeInbound["transport"] = map[string]any{"type": "grpc", "service_name": in.Transport.GRPC.ServiceName}
 	}
 	config := map[string]any{
 		"inbounds":  []any{nativeInbound},

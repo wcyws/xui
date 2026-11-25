@@ -80,11 +80,11 @@ func checkSingBoxInbound(in InboundConfig, outboundID string) error {
 		return unsupported("profile_refs")
 	case in.TrafficPolicyRef != "":
 		return unsupported("traffic_policy_ref")
-	case tr.Kind != transport.KindRaw && tr.Kind != transport.KindWS:
+	case tr.Kind != transport.KindRaw && tr.Kind != transport.KindWS && tr.Kind != transport.KindGRPC:
 		return unsupported("transport.Kind")
 	case tr.Kind == transport.KindRaw && tr.Raw == nil:
 		return singBoxDraftField("inbounds[0].transport.Raw", "empty RAW settings are required", "inbound", in.ID)
-	case tr.Kind == transport.KindWS && tr.Raw != nil:
+	case tr.Kind != transport.KindRaw && tr.Raw != nil:
 		return unsupported("transport.Raw")
 	case tr.Raw != nil && tr.Raw.AcceptProxyProtocol != nil:
 		return unsupported("transport.Raw.AcceptProxyProtocol")
@@ -92,7 +92,7 @@ func checkSingBoxInbound(in InboundConfig, outboundID string) error {
 		return unsupported("transport.Raw.Header")
 	case tr.XHTTP != nil:
 		return unsupported("transport.XHTTP")
-	case tr.Kind == transport.KindRaw && tr.WS != nil:
+	case tr.Kind != transport.KindWS && tr.WS != nil:
 		return unsupported("transport.WS")
 	case tr.Kind == transport.KindWS && tr.WS == nil:
 		return singBoxDraftField("inbounds[0].transport.WS", "WebSocket path settings are required", "inbound", in.ID)
@@ -106,8 +106,24 @@ func checkSingBoxInbound(in InboundConfig, outboundID string) error {
 		return unsupported("transport.WS.AcceptProxyProtocol")
 	case tr.WS != nil && tr.WS.HeartbeatPeriod != 0:
 		return unsupported("transport.WS.HeartbeatPeriod")
-	case tr.GRPC != nil:
+	case tr.Kind != transport.KindGRPC && tr.GRPC != nil:
 		return unsupported("transport.GRPC")
+	case tr.Kind == transport.KindGRPC && tr.GRPC == nil:
+		return singBoxDraftField("inbounds[0].transport.GRPC", "gRPC service name settings are required", "inbound", in.ID)
+	case tr.GRPC != nil && tr.GRPC.Authority != "":
+		return unsupported("transport.GRPC.Authority")
+	case tr.GRPC != nil && tr.GRPC.MultiMode:
+		return unsupported("transport.GRPC.MultiMode")
+	case tr.GRPC != nil && tr.GRPC.IdleTimeout != 0:
+		return unsupported("transport.GRPC.IdleTimeout")
+	case tr.GRPC != nil && tr.GRPC.HealthCheckTimeout != 0:
+		return unsupported("transport.GRPC.HealthCheckTimeout")
+	case tr.GRPC != nil && tr.GRPC.PermitWithoutStream:
+		return unsupported("transport.GRPC.PermitWithoutStream")
+	case tr.GRPC != nil && tr.GRPC.InitialWindowsSize != 0:
+		return unsupported("transport.GRPC.InitialWindowsSize")
+	case tr.GRPC != nil && tr.GRPC.UserAgent != "":
+		return unsupported("transport.GRPC.UserAgent")
 	case tr.Hysteria != nil:
 		return unsupported("transport.Hysteria")
 	case in.Security.Kind != security.KindNone:
