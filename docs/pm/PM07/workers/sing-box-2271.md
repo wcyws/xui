@@ -395,6 +395,48 @@ PM 实际私有 netns 中给合成节点配两族地址，官方 .14 未绑及�
 
 **发布与子链。** [controller-2273-dual-core.16](https://github.com/wcyws/xui/releases/tag/controller-2273-dual-core.16) 已实际 published prerelease/non-draft，release 458629869 与 tag 精确产品 commit；产品 d432e9cfbc2dfd2f5359f02678b359ca86dd40af，安装资产 793081759 / 80,537,319 B / SHA256 bb6f255f66823202f70dca77ad6760bc48fc08451195a1126e4e05131521b2bd，6 发行资产实际官方 HTTPS 字节读回相同。 发行正文一条固定资产/SHA 安装命令，保原 .15 和 latest。唯一 W 业务 accepted，归档独立 complete，原13已验 W 未唤醒。#2271 open/#2273 draft 保持；原 .15 direct 源IP、.14 DNS、Xray/身份/Binding、正式 Push503、可恢复节点 A/稳定用户 B、实际施限、真实应用修订与同修订中心代理保持；无新 VM/NAS/现场或 Node 组件。 不是完整用户结果。
 
+## 普通 VLESS gRPC 与 TLS #2297
+
+[唯一 Worker 任务 #2297](https://github.com/wcyws/xui/issues/2297)；冻结于原 PM 产品分支，仍由原 #2273 集成。
+
+[原 #2271](https://github.com/wcyws/xui/issues/2271) · [直属本任指派](https://github.com/wcyws/xui/issues/2271#issuecomment-7174430434) · [唯一 draft #2273](https://github.com/wcyws/xui/pull/2273) · 固定 [.16](https://github.com/wcyws/xui/releases/tag/controller-2273-dual-core.16) 产品 d432e9cfbc2dfd2f5359f02678b359ca86dd40af、当前文档头 d36ce10d087e4d93950639c8c19fbca77aeb9ad7。PM07-sing-box-2271 独占原集成、直属 SUPERVISOR；永久 Function/边 owner 不变。用户完整目标仍为固定官方 Alpine 中文空库中心、凭据/独立节点/SSH/按需初始化、两核保存与实际应用、运行版本/修订和流量/限制、同来源中心真实代理。此片一个既有普通配置结果，不把未应用的静态下载或独立合成请求称业务应用。
+
+**真缺口与技术依据。** 已从 .16 官方完整下载保留件复核安装 SHA bb6f255f66823202f70dca77ad6760bc48fc08451195a1126e4e05131521b2bd（资产 793081759），复用独立提取的真实 Alpine 嵌入 UI、两个独立合成认证 SSH 目标、两个独立身份、三个同 Node 绑定、全新配套 DB/key。正常 gRPC 无 TLS、RAW TLS Save/Compile/Validate 均实际成功；切 gRPC 保 TLS 的真实 DOM TLS option/update disabled；高级 literal gRPC+TLS PATCH/GET 保存原值，Compile400 精确 inbounds[0].security.Kind；已按原合同恢复 RAW TLS。原代码独立的 transport 与 TLS renderer、保存、目标 checker、URI transportQuery/tlsQuery 和 xrayClientParameters 已具两层能力，实际堵点仅 ordinary form、checkSingBoxInbound、singBoxTLSReason 三处组合 guard 与描述。
+
+实取官方 latest sing-box v1.14.4 c005f35300ce76427dc285481ec5695f5b179cd2、Xray v26.11.9 676eaf66f8f05d4d558ee7a74b4736623d3feeb9，均为既有固定版。两实际 sing-box native/Alpine 程序摘要等于既有清单、version/build metadata 均无 with_grpc，复用 [grpc_lite](https://github.com/SagerNet/sing-box/blob/c005f35300ce76427dc285481ec5695f5b179cd2/transport/v2ray/grpc_lite.go) → [server](https://github.com/SagerNet/sing-box/blob/c005f35300ce76427dc285481ec5695f5b179cd2/transport/v2raygrpclite/server.go) 的自动 h2 TLS listener 与 decoded URL.Path 精确普通服务名 /Tun。固定 Xray [config](https://github.com/XTLS/Xray-core/blob/676eaf66f8f05d4d558ee7a74b4736623d3feeb9/transport/internet/grpc/config.go) 对非前导 / 使用 PathEscape+Tun、前导 / 为自定义方法；[dial](https://github.com/XTLS/Xray-core/blob/676eaf66f8f05d4d558ee7a74b4736623d3feeb9/transport/internet/grpc/dial.go) 消费原 TLS verifier，SNI 与 authority 依原客户端规则。S-UI frontend 461ec847b354d9c98ba80f2c74adc83eee3abade（实取 current）Inbound.vue 分开原 Transport 与 InTls，gRPC.vue 绑 service_name；v2rayN 7.25.6/1883178b5f1e222b6c6db2782e7a3d989b7cc18f（实取 latest）BaseFmt/V2rayOutboundService 消费既有 mode/serviceName 与 security/sni/pcs；使用 XUI 原源码而非移植其额外字段、默认、证书管理或 GUI。固定两个实际官件与另封独立合成输入（非产品）做普通非空、空服务名各6个实际请求，均 TLS1.3 + h2、CA/name handshake 验证，正确显式叶 pin/另配私有 CA 正确名称各成功2，其余错误 pin、错误服务名、缺私有 CA、错名称各拒绝，合计4成功8拒绝。无需改变原信任、来源或服务名。原件 .local/grpc-tls-5564/{upstream,pm-independent}/。PM 私有 oracle 不供 Worker，公开源及原官件可以复用。
+
+### 冻结行为
+
+- 原普通 VLESS（固定 sing-box 1.14.4、一个入站、无 flow/encryption、原 Freedom→direct、现管理地址、身份/资格）允许 RAW、path-only WS 与 service-name-only gRPC 均明确 None 或 TLS。gRPC 服务名原字符串保留（含空串、既有保存允许的前导 / 与空白），不 trim、默认或改方法。普通 TLS 仍一对已存在目标 Node 的绝对 certificate/key 路径，原 neutral TLS/GRPC guards 与所有高级、不匹配 arm、原 IP/DNS/身份规则不动。普通中文表单切传输不自动去 TLS、补名称、填信任；更新本地不改后端，显式 Save 后重开精确同值。原 C21 同 Node hostname binding 的 advertised_address 与 TLS.ServerName 仅客户端元数据，原其他字段保持，不修改共享 carrier/schema/route/identity。
+- C10-F06/C17-F01 的同次 Frozen/BuildNodeIR 继续原 transport={"type":"grpc","service_name":原值} 与 tls={"enabled":true,"certificate_path":原路径,"key_path":原路径} 独立渲染，不新增服务端 server_name、alpn、证书文件读写或其他字段；官方 lite 自己协商 h2。C10-F05/C02-F19 按本次已存 Security.Kind=TLS 原 SSH 目标 checker，真实所选节点已装固定官方 1.14.4、native SHA/版与同次原 native stdin；正确配对通过、错配官方拒绝、不可执行保原503，中心不是替代文件系统。无 TLS 原本地 checker，原真实中文文案包含 gRPC TLS 目标侧校验，保存/校验不表示应用。
+- C24-F01/F02/F04/F05/F06/F09、C02-F55、C29-F15 使用同次已保存 Frozen 所选现有 enabled Binding/native 认证成员和原 current资格/端点，沿原普通服务名表达性与 TLS pair 合并。URI type=grpc&mode=gun、非空同值 serviceName（空按旧字段省略）、security=tls/encryption=none、原 manual 或显式 hostname_binding、明确公开 port/SNI/可选显式叶 pcs；Base64 解码逐字 raw 含LF；Xray JSON 从同一 URI 原投影得到 network=grpc/grpcSettings.multiMode=false/非空同值 serviceName 与 tlsSettings 同源。前导 /、首尾空白（及旧不合 native transport/TLS）仍精确 transport.service_name 的 unsupported_parameter 或原字段拒绝、无 URI/附件，不改草稿，不新建 native-only 输出，不降明文。原显式叶 pin 是已有独立信任；无 pin 固定 Xray bundle CA+服务器名验证，私有 CA 由客户端另明确配置。无自动 pin/CA/useSystemCA/allowInsecure，不输出服务端文件/私钥；不承诺所有客户端兼容 pcs，不从当前 saved 填 applied。原 no_applied_revision、A/B资格与静态下载独立。
+- 仍保 #2296/.16 WS TLS、#2291/.11 RAW TLS、#2288/.8 gRPC无TLS、所有原 Xray 与 direct DNS/source IP，原正式 Push503、可恢复节点 A/稳定用户 B/实际施限、正式运行修订及同修订中心代理，保原试用/#2250/#2251/undefined/ 与现场保管。无新 VM/NAS 窗、现场写者、Node发行、来源或范围改变，不查 capi，不唤醒14个已验W。无新的获准债。
+
+### 精确路径及责任
+
+关联 C10-F05/F06、C17-F01、C02-F19/F20、C24-F01/F02/F04/F05/F06/F09、C02-F55、C29-F04/F15、原 C21-F10 直接消费（永久 ownership/535 Function/edges 不变）。唯一 Worker tracked allowlist：
+
+- internal/controller/drafts/singbox.go
+- internal/xraymodel/compiler/singbox.go（双字段已实现，只需准确注释）
+- internal/controller/export/singbox_client.go
+- web/src/features/xray/SingBoxInboundForm.tsx
+- web/src/pages/XrayPage.tsx（仅目标校验真实适用范围文案）
+- internal/controller/app/draft_singbox_ws_tls_test.go（仅原旧负控与直接回归）
+- 可新增 internal/controller/app/draft_singbox_grpc_tls_test.go（如复用旧测试不必新建）
+- internal/controller/app/draft_singbox_target_check_test.go（仅本行为所需目标验证）
+- internal/controller/export/static_integration_test.go（仅原 gRPC TLS 负控改真实合法与原合适负边界）
+- internal/controller/export/singbox_client_test.go
+- web/tests/SingBoxInboundForm.component.test.mjs
+- web/tests/XrayPage.component.test.mjs
+
+原通用 vless.go / xray_client.go、target checker、C21、数据层、UI导航均复用，不修改；新增路径只有 PM 实查直接依赖后原 Issue/task 精确授权。Worker 自己 assigned .local 私有证据可写。PM 只读最新定向 Reference 和可复用原官方资产，Worker 可只读取明确共享官方文件、原公开产品源码与保全的可执行证明脚本，禁止读 PM 私有 oracle 或其他在途岗位树、旧会话。无新增业务删除。PM 独占领域 task/README、PRODUCT/STATUS 与直接受影响 API/catalog 及镜像（仅原行列）、唯一 PR 和正式 release、子链收口。
+
+### 最小证明和接续
+
+Worker 先真实 RED→GREEN 原 ordinary form、生产 router+SQLite Save/GET/CompileFrozen/Validate、所选目标真实 SSH 官方校验以及同一次所选成员三格式。非空及空服务名和原首尾空白/前导 / 的明确不可导出，原 pin/SNI/资格、旧 RAW/WS TLS、gRPC 明文、Xray、Push503/零业务 Task/revision 定向回归；不重跑无关历史矩阵。用不同独立输入/different fixture，提供可运行最小材料使固定未修改 native sing-box/Xray 实际消费生产 compile bytes 和下载原 JSON，在隔离 loopback 以正确 pin/名称取得预封真实 HTTP payload，错误 pin、错误 service、缺信任或明确错名称不命中；保原 CA 语义，不将合成/手写配置冒产品。证明脚本、命令、真实产物、失败与恢复保全。首次真实集成 checkpoint，完整清洁 detached commit+证据后 delivered，自然完成；实际来源、信任、服务名或授权差异沿 PM，不擅改合同。
+
+PM 独立已封存 .16 真 RED、两合成 Node/独立证书配对和身份/库，按 final product exact source 实构建固定新包，正常中文 Save/同 DB/key 新进程重开，选定目标正反 check、同源三格式真实 browser download 与固定加密访问，原 Push503/身份、业务零 revision/Task。产品固定可取候选、正式资产及 readback、原 GitHub/current/catalog、唯一 W 验收、归档与必要资源收口。仅证明隔离可用管理片，不是用户完整流程。到界按 DELIVERY 原链接续。官件实际选择与 h2/信任已提前复核：固定两端行为同原合同、已成型同一 PM 私有 oracle、该结果的实现与随后实际产品验证强耦合，继续本段而不扩段；如出现来源/信任/授权变化或上下文承压则立即反思，最迟交可取结果后重新决定。
+
 ## 两内核覆盖与后继
 
 | 能力 | 现有 Xray | sing-box 1.14.4 |
