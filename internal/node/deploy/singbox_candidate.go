@@ -3,7 +3,6 @@ package deploy
 import (
 	"context"
 	"crypto/sha256"
-	"encoding/json"
 	"errors"
 	"fmt"
 	"os"
@@ -26,11 +25,11 @@ func (s *ApplyService) checkSingBoxCandidate(ctx context.Context, received bundl
 	if manifest.CoreType != singbox.Type || manifest.CoreVersion != singbox.Version || strings.TrimSpace(manifest.RevisionID) == "" {
 		return nil, "input", ErrBundleCoreUnsupported
 	}
-	var policy trafficpolicy.TrafficPolicyDocument
-	if err := json.Unmarshal(received.TrafficPolicy(), &policy); err != nil {
+	policy, err := trafficpolicy.DecodeSingBoxMatchedPolicy(received.TrafficPolicy())
+	if err != nil {
 		return nil, "policy", err
 	}
-	policy, err := input.Eligibility.ResolveEligibility(ctx, policy)
+	policy, err = input.Eligibility.ResolveEligibility(ctx, policy)
 	if err != nil {
 		return nil, "policy", err
 	}

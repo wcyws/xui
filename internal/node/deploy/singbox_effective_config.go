@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"errors"
 	"net"
+	"path"
 	"strconv"
 	"strings"
 
@@ -11,8 +12,8 @@ import (
 	"github.com/wcyws/xui/internal/node/quota"
 )
 
-// prepareSingBoxEffectiveConfig applies a matched plan to the complete ordinary VLESS
-// configuration. User credentials come only from the original Core bytes.
+// prepareSingBoxEffectiveConfig applies a matched plan to the ordinary VLESS
+// or Hysteria2 configuration. User credentials come only from the original Core bytes.
 func prepareSingBoxEffectiveConfig(original []byte, apiAddress string, policy trafficpolicy.TrafficPolicyDocument, plan quota.EnforcementPlan) ([]byte, error) {
 	var root map[string]json.RawMessage
 	var source struct {
@@ -42,7 +43,7 @@ func prepareSingBoxEffectiveConfig(original []byte, apiAddress string, policy tr
 		}
 	}
 	if err := json.Unmarshal(original, &source); err != nil || len(source.Inbounds) != 1 || len(source.Outbounds) != 1 || len(plan.Inbounds) != 1 {
-		return nil, errors.New("sing-box config and policy must describe one VLESS inbound and one direct outbound")
+		return nil, errors.New("sing-box config and policy must describe one ordinary inbound and one direct outbound")
 	}
 	outbound := source.Outbounds[0]
 	if len(policy.OutboundIdentities) != 1 || outbound.Type != "direct" || outbound.Tag == "" ||
@@ -55,46 +56,82 @@ func prepareSingBoxEffectiveConfig(original []byte, apiAddress string, policy tr
 	}
 	inbound := source.Inbounds[0]
 	planned := plan.Inbounds[0]
+	var kind, tag string
+	if json.Unmarshal(inbound["type"], &kind) != nil || json.Unmarshal(inbound["tag"], &tag) != nil ||
+		(kind != "vless" && kind != "hysteria2") || planned.Protocol != kind || tag == "" || tag != planned.XrayTag || (!plan.Node.Allowed && planned.Decision.Allowed) {
+		return nil, errors.New("sing-box inbound does not match the evaluated policy")
+	}
+	hy2 := kind == "hysteria2"
+	protocol := "VLESS"
+	if hy2 {
+		protocol = "Hysteria2"
+	}
 	for key := range inbound {
 		switch key {
 		case "type", "tag", "listen", "listen_port", "users":
-		default:
-			return nil, errors.New("sing-box config contains an unsupported VLESS setting")
+			continue
+		case "udp_timeout", "tls":
+			if hy2 {
+				continue
+			}
 		}
+		return nil, errors.New("sing-box config contains an unsupported " + protocol + " setting")
 	}
-	var kind, tag string
-	if json.Unmarshal(inbound["type"], &kind) != nil || json.Unmarshal(inbound["tag"], &tag) != nil ||
-		kind != "vless" || planned.Protocol != kind || tag == "" || tag != planned.XrayTag || (!plan.Node.Allowed && planned.Decision.Allowed) {
-		return nil, errors.New("sing-box VLESS inbound does not match the evaluated policy")
+	if hy2 {
+		// Match the ordinary compiler's TLS pair and explicit 60s timeout.
+		// Keep the original file references for the target's official check.
+		var timeout, certificatePath, keyPath string
+		var tls map[string]json.RawMessage
+		var enabled bool
+		if len(inbound) != 7 || json.Unmarshal(inbound["udp_timeout"], &timeout) != nil || timeout != "60s" ||
+			json.Unmarshal(inbound["tls"], &tls) != nil || len(tls) != 3 ||
+			json.Unmarshal(tls["enabled"], &enabled) != nil || !enabled ||
+			json.Unmarshal(tls["certificate_path"], &certificatePath) != nil || !path.IsAbs(certificatePath) ||
+			json.Unmarshal(tls["key_path"], &keyPath) != nil || !path.IsAbs(keyPath) {
+			return nil, errors.New("sing-box Hysteria2 requires the ordinary TLS pair and UDP timeout")
+		}
 	}
 	var members []json.RawMessage
 	if json.Unmarshal(inbound["users"], &members) != nil || len(members) == 0 || len(members) != len(planned.Members) {
-		return nil, errors.New("sing-box VLESS users do not match the evaluated policy")
+		return nil, errors.New("sing-box " + protocol + " users do not match the evaluated policy")
 	}
 	byName := make(map[string]quota.MemberPlan, len(planned.Members))
 	for _, member := range planned.Members {
 		if member.ClientID == "" || member.ServiceID != "" || member.XrayUserStatIdentity == "" ||
 			byName[member.XrayUserStatIdentity].ClientID != "" || (member.Decision.Allowed && !planned.Decision.Allowed) {
-			return nil, errors.New("sing-box VLESS policy has an invalid member")
+			return nil, errors.New("sing-box " + protocol + " policy has an invalid member")
 		}
 		byName[member.XrayUserStatIdentity] = member
 	}
 	allowed := make([]json.RawMessage, 0, len(members))
-	uuids := make(map[string]bool, len(members))
+	credentials := make(map[string]bool, len(members))
 	for _, raw := range members {
-		var user struct {
-			Name string `json:"name"`
-			UUID string `json:"uuid"`
+		var name, credential string
+		if hy2 {
+			var user map[string]json.RawMessage
+			if json.Unmarshal(raw, &user) != nil || len(user) != 2 ||
+				json.Unmarshal(user["name"], &name) != nil || json.Unmarshal(user["password"], &credential) != nil {
+				return nil, errors.New("sing-box Hysteria2 requires a native name and password")
+			}
+		} else {
+			var user struct {
+				Name string `json:"name"`
+				UUID string `json:"uuid"`
+			}
+			if json.Unmarshal(raw, &user) != nil {
+				return nil, errors.New("sing-box VLESS has an invalid or duplicate user credential")
+			}
+			name, credential = user.Name, strings.ToLower(user.UUID)
 		}
-		if json.Unmarshal(raw, &user) != nil || user.UUID == "" || uuids[strings.ToLower(user.UUID)] {
-			return nil, errors.New("sing-box VLESS has an invalid or duplicate user credential")
+		if credential == "" || credentials[credential] {
+			return nil, errors.New("sing-box " + protocol + " has an invalid or duplicate user credential")
 		}
-		member, exists := byName[user.Name]
+		member, exists := byName[name]
 		if !exists {
-			return nil, errors.New("sing-box VLESS user is not paired with a policy member")
+			return nil, errors.New("sing-box " + protocol + " user is not paired with a policy member")
 		}
-		delete(byName, user.Name)
-		uuids[strings.ToLower(user.UUID)] = true
+		delete(byName, name)
+		credentials[credential] = true
 		if member.Decision.Allowed {
 			allowed = append(allowed, raw)
 		}
