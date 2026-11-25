@@ -24,8 +24,9 @@ HY2有序UDP mask已接通同次Clients native/ZIP，#2228 Lichen/独立Garnet�
 
 | 资源 | 当前事实与接续入口 |
 |---|---|
-| VM `10.1.2.5`（原 VM22） | System 试用入口见下节。分配时核实际占用及保管。 |
-| VM `10.1.2.6`（原 VM23） | 核 [#2250 当前保管](https://github.com/wcyws/xui/issues/2250)与 role-mailbox 后再分配。[#2232 原归还证据](../pm/PM15/workers/hy2-mkcp-legacy-native.md#本次实际结果独立审查与归还-checkpoint) · [#2230 原保管](../pm/PM15/workers/vless-tcp-mask-chain-native.md#vm23-恢复与保管交回) |
+| `xnode-1` · `10.1.2.5`（原 VM22） | System 试用入口见下节。分配时核实际占用及保管。 |
+| `xnode-2` · `10.1.2.6`（原 VM23） | 核 [#2250 当前保管](https://github.com/wcyws/xui/issues/2250)与 role-mailbox 后再分配。[#2232 原归还证据](../pm/PM15/workers/hy2-mkcp-legacy-native.md#本次实际结果独立审查与归还-checkpoint) · [#2230 原保管](../pm/PM15/workers/vless-tcp-mask-chain-native.md#vm23-恢复与保管交回) |
+| `xnode-3` · `10.1.2.7` | Debian 12；已实测重启后固定地址、SSH 密码与密钥登录，以及 NAS 串口控制台登录。访问资料由主管在项目受限资源目录保管。 |
 | NAS `10.1.2.2` | gateway 容器为 `10.1.2.3`。原测试环境回收证据在 `/work/xui/.local/supervisor-header-custom-native-20261105/nas-cleanup-independent-final.json`。 |
 | `devbox` 的 XUI 测试来宾 | 原负责人完成在途工作后关闭来宾并清理额外安装项。实际占用和收尾结果由 Supervisor 在 [#1403](https://github.com/wcyws/xui/issues/1403)核对。 |
 
@@ -164,7 +165,7 @@ HY2有序UDP mask已接通同次Clients native/ZIP，#2228 Lichen/独立Garnet�
 
 资源保全与任务是否结束分开处理；恢复角色不授权回收或改变这些资源：
 
-- 两台远端的必要破坏操作取[当前用户授权](../user/USER_REQUIREMENTS.md#文档与事实边界)；现场单写者由负责PM管理，旧执行结果及本地旧树refs/原件继续保全，不以新授权清理本地资源。
+- 测试 VM 的破坏性操作及 NAS 管理区权限取[测试资源与宿主边界](../user/USER_REQUIREMENTS.md#测试资源与宿主边界)；现场单写者由负责PM管理，旧执行结果及本地旧树refs/原件继续保全，不以新授权清理本地资源。
 
 - [#1498](https://github.com/wcyws/xui/issues/1498)资源待项仍 OPEN。既有证据记录：旧 PM managed artifact 已归档，但 clean detached `bbb43709` 目录/Git 登记仍在；hysteria-consumer 的 attachment `01a0e685-60d9-7681-a30c-a5a8baf8b206` 已由 native 工具归档，`8b90087e` 目录/Git 登记及 local 分支当时仍在、远端已删。后续 chat 未取得旧 artifact identity，未完成物理回收；不能把归档等同目录消失，也不 shell 强删或复用归档树。实际残留使用前核验，不阻塞产品。
 - c002 曾缺失，已从完整校验归档恢复；保留其锁、原 HEAD/ref、完整归档及旧 bundle 校验材料，不改写为目录始终存在。PM17 六个 preservation refs、旧 stack/#222/#223、role-probe、共享 `.local/`、历史 native 树、指定保留 PM 树与明确 heads 继续保全。精确资源见[既有保全证据](https://github.com/wcyws/xui/issues/1253#issuecomment-5653647172)和[最近终包](https://github.com/wcyws/xui/issues/1769#issuecomment-5950342086)。
