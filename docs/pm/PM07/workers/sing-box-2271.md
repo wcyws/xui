@@ -166,7 +166,13 @@ PM 独立在空私有中心库用正常中文页面创建合成节点元数据�
 
 Worker 原固定提交 eb74c142 的真实生产 router/SQLite、React form 输入、RAW→WS 保存读回、RAW 和 WS 同份原编译 bytes 官方 check、原三格式、Xray 定向回归和不支持输入保留/无附件均核。原较广 XrayPage 默认与 COMBINATION_ONLY 两项旧基线失败均在本次冻结前真实重现，未扩展修复或报告完整矩阵全通过。Worker 环境原生产固定校验器路径缺失 503；PM 本候选的实际生产 checker 前后已成功。首次 PM 本地额外降 UID 的 503 是 .5 原 checker mode0700 与默认 root 镜像的差异；以原镜像用户重开同数据及密钥，无额外保存，原反证保留。
 
-.6 的 Docker 安装包源自同固定 .5 的四个无变化官方 Alpine runtime layers（基础、官方 Xray/sing-box 程序及文档、workdir）；标准 go-containerregistry 仅替换重新生产构建的 Controller 层，最终实际 archive 完整 readback 校验成功。独验使用同一最终 archive 提取的私有 Alpine rootfs，按原默认镜像用户在本地运行，测试进程已停止。此次没有独立 Docker daemon 实际 load/run 新 .6，没有新 Node/SSH 初始化、systemd/Core 服务或业务代理现场，固定包提供原安装器供相应环境试用，不能把 .5 的 Docker/节点实测冒报到本段。原正式 Push 503、A/B、官方来源与 Node .7 组件不变，用户长期目标未完成。
+.6 的 Docker 安装包源自同固定 .5 的四个无变化官方 Alpine runtime layers（基础、官方 Xray/sing-box 程序及文档、workdir）；标准 go-containerregistry 仅替换重新生产构建的 Controller 层，最终实际 archive 完整 readback 校验成功。上述 WS 与客户端下载独验使用同一最终 archive 提取的私有 Alpine rootfs，按原默认镜像用户在本地运行，测试进程已停止。此证据不替代 Docker 浏览器实测，也不重做 WS 与下载。
+
+**固定 .6 Docker 部署（5429）**：复用已发布并核验的资产 790245915（80,482,513 B，SHA256 `0acb67900806944f622fe196f327d864fd8364100f65af44854a79fc1b3a4216`），从本人环境转入获准 NAS 的 XUI 自有 test 目录，传输后准确校验，使用原包未修改的 `install.sh`（安装命令本次只执行本地已取得的包，未在 NAS 复制 GitHub 登录）。宿主 Linux amd64 Docker 29.6.2，安装前同名容器、镜像 tag／ID、端口 18032 和目标目录均空缺。2026-11-25 06:05:07–06:05:10 UTC 实际 docker load、run、安装器 exit 0；镜像 `xui-controller:pm07-ws-eb74c142`／`sha256:1b9152bdc6df7193daa0ceb22b926e2362849b2de2e694bf0694225e2370f11c`，容器 `d4cce922bdb27825a5e9ce9bff29dfd0d4daf00a88485d76012633794ae935eb` running、restart=0、Alpine 3.24.4、默认 bridge、非 privileged。入口为宿主 `http://127.0.0.1:18032/nodes`，实际 HTML 200、lang=zh-CN；同一容器节点、节点管理卡、SSH 凭据及任务四个列表 HTTP 200/ok=true/data=[]。
+
+发行说明的 SSH 本地转发实际返回 `administratively prohibited`，客户端 HTTP 000/连接重置，NAS 未有可用本机浏览器；因此这个 Docker 环境尚未打开真实浏览器节点页，不能用宿主 HTTP／旧 rootfs UI 代替。保留本次自有运行容器与专属目录 `/volume2/docker/test/xui-pm07-5429`（数据及只读挂载的独立新密钥），远端临时传包目录及本地转发均已释放；不调整 NAS SSH、网络或宿主权限，不扩大绑定，不用两台受保管 VM、gateway 或两试用。可在获准的有浏览器入口的现有 Docker 环境取同一安装包继续验证，不需重建包。实际操作与反证取 assigned `.local/docker-5429/deployment-evidence.md`。[原 5429 指派](https://github.com/wcyws/xui/issues/2271#issuecomment-7154290359)
+
+本段未进行新节点／SSH 初始化、systemd/Core 服务、正式业务应用或代理。原正式 Push 503、A/B、官方来源与 Node .7 组件不变，用户长期目标未完成。
 
 ## 两内核覆盖与后继
 

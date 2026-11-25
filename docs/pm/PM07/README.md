@@ -12,7 +12,7 @@ PM07-sing-box-2271 直属 SUPERVISOR，在唯一产品分支 `codex/pm07-sing-bo
 
 固定中心 .5 从「内核配置 → 选节点与 sing-box → 内核版本」显式确认目录内 1.14.4 安装并重读原 Task。前一候选已实质新装官方文件、旧 Xray 运行原样；本固定 c71dec65/.7 候选实际在 sing-box 管理节点取得可信同版复用，文件及运行进程原样。安装、保存与实际应用分别独立，旧 Node 组件不会被暗中升级。[安装收据及独立对照](workers/sing-box-2271.md#从中心显式安装官方内核版本)
 
-在固定 [中文双核管理候选 .6](https://github.com/wcyws/xui/releases/tag/controller-2273-dual-core.6) 的原内核配置页，普通 VLESS 可选择 RAW（TCP）或 WebSocket，填写路径并正常保存、重开，保原身份绑定与 direct。PM 已从同固定包提取的私有 Alpine 根目录实际运行、以不同输入正常中文页面独验、官方 1.14.4 校验与同原生 path，原 Clients 已保存草稿的 raw/Base64/Xray JSON 三种浏览器下载均逐字对应响应和同一选择身份。新 .6 的 Docker daemon load/run、新节点/实际应用与代理未验；.5 的安装等现场仍各按原证据。 [本段合同与证明](workers/sing-box-2271.md#普通-vless-websocket-路径-2281)
+在固定 [中文双核管理候选 .6](https://github.com/wcyws/xui/releases/tag/controller-2273-dual-core.6) 的原内核配置页，普通 VLESS 可选择 RAW（TCP）或 WebSocket，填写路径并正常保存、重开，保原身份绑定与 direct。PM 已从同固定包提取的私有 Alpine 根目录实际运行、以不同输入正常中文页面独验、官方 1.14.4 校验与同原生 path，原 Clients 已保存草稿的 raw/Base64/Xray JSON 三种浏览器下载均逐字对应响应和同一选择身份。同一 .6 固定包已在获准 NAS 现有 Linux amd64 Docker 29.6.2 按原安装器实际 load/run，镜像与发行相等，宿主回环 /nodes HTTP 200、四列表为空。SSH 本地转发被明确拒绝，新 Docker 的中文浏览器尚未取得；新节点/实际应用与代理未验。.5 的安装等现场仍各按原证据。 [本段合同与证明](workers/sing-box-2271.md#普通-vless-websocket-路径-2281)
 
 ## Xray 26.11.9 与内核版本目录 #2275
 

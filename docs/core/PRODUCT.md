@@ -126,7 +126,7 @@ Xray 和 sing-box 各自发布、各自升级。中心按所选内核展示上�
 - 服务 start/stop/reload/status 与 health probe；
 - 需要时再由流量统计、用户变更等专用 capability 接口扩展，因为两个 Core 的 API 语义并不相同。
 
-按实际提供的能力使用窄适配。#2271 候选在新节点接通 sing-box 1.14.4 管理初始化和普通 VLESS TCP 草稿保存、编译及官方校验。业务配置应用、节点实际修订、持久流量、限制执行和中心代理验证分别由实际 provider 接入；尚缺部分明确显示不可用。产品验收要求每种内核分别从中心浏览器生成和校验配置、应用到独立节点，并核对实际运行修订及代理请求。[当前证明和覆盖](../pm/PM07/workers/sing-box-2271.md)
+按实际提供的能力使用窄适配。#2271 候选已接通新节点 sing-box 1.14.4 管理初始化；中心普通 VLESS 入站支持 RAW（TCP）或 path-only WebSocket，保原身份、绑定及 direct。WebSocket 仅支持以 / 开头且无需二次解释的 literal 路径，不开放其他高级 WS 参数或 TLS。草稿保存、重开、编译、官方校验以及同一未应用草稿所选身份的三种客户端文件下载已独验，保存和下载不代表应用。业务配置应用、节点实际修订、持久流量、限制执行和中心代理验证分别由实际 provider 接入；尚缺部分明确显示不可用。产品验收要求每种内核分别从中心浏览器生成和校验配置、应用到独立节点，并核对实际运行修订及代理请求。[当前证明和覆盖](../pm/PM07/workers/sing-box-2271.md) · [普通 WebSocket 范围](../pm/PM07/workers/sing-box-2271.md#普通-vless-websocket-路径-2281)
 
 Bundle 的共享边界使用 Core 类型判别和通用 Core 配置组件，不以 `XrayJSON` 作为跨模块 API；现有 Xray
 compiler/runtime Function 仍是 P0 adapter 的实现，不因此改名或扩大为完整多 Core 能力。
