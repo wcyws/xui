@@ -123,6 +123,7 @@
 | GET | `/api/v1/nodes/{id}/restore/{taskID}/state` | C02-F01 recovery adapter | C27-F04附属原结果读取 | bodyless/no query → 按原Task/Node/包hash核对的Node安全收据；只读，不重放prepare/import，不改旧Task历史 |
 | GET | `/api/v1/core/versions` | C02-F01领域adapter，bodyless | C18-F01 | PM07；按内核返回固定版本、读时和可选 Bootstrap 配对。见 [#2275](#固定内核目录与安装-2275) |
 | GET | `/api/v1/core/versions/official` | C02-F01领域adapter，bodyless | C18-F02 | PM07；按内核查询官方默认一页，含预发行及本项目验证状态。见 [#2275](#固定内核目录与安装-2275) |
+| GET | `/api/v1/nodes/{id}/core/installed?core=…` | C02-F01 附属只读，恰一个 `xray` 或 `sing-box` selector | `coreversions.Service.Installed` → C05-F04 现认证 SSH/固定 native catalog | PM07 #2293；no-store，所选节点实际架构、读时、受管文件、旧加载Xray路径，verified/missing/unconfirmed；不混历史Task/运行/草稿。见 [固定文件合同](../pm/PM07/workers/sing-box-2271.md#所选节点当前受管官方-core-文件只读核验-2293) |
 | DELETE | `/api/v1/nodes/{id}/core/versions/{version}` | C02-F01领域adapter | C18-F08 | PM07；version → Task |
 
 ### 固定内核目录与安装 #2275
