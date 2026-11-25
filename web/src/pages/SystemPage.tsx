@@ -535,7 +535,7 @@ export function SystemPage() {
     <SystemPageView
       controllerRecovery={<ControllerRecoveryPanel pending={aptState.pending} beginRequest={beginRecoveryRequest} />}
       nodeRecovery={selectedNode ? <NodeRecoveryPanel key={JSON.stringify([selectedNode.id, selectedNode.host, selectedNode.sshPort, selectedNode.credentialId, selectedNode.updatedAt])} node={selectedNode} pending={aptState.pending} beginRequest={beginRecoveryRequest} /> : null}
-      coreServiceLogs={selectedNode ? <CoreServiceLogsPanel key={JSON.stringify([selectedNode.id, selectedNode.host, selectedNode.sshPort, selectedNode.credentialId, selectedNode.updatedAt])} node={selectedNode} client={client} /> : null}
+      coreServiceLogs={selectedNode ? <CoreServiceLogsPanel key={JSON.stringify(['core-service-logs', selectedNode.id, selectedNode.host, selectedNode.sshPort, selectedNode.credentialId, selectedNode.updatedAt])} node={selectedNode} client={client} /> : null}
       nodeDD={{ ...ddFields, pending: aptState.pending, reading: ddReading, review: selectedDD?.review ?? null, task: ddTask, error: ddError?.source === client && ddError.generation === current.current.generation ? ddError.error : null,
         onOS: osVersion => changeDD({ osVersion }), onDisk: disk => changeDD({ disk }), onRelease: release => changeDD({ release }), onCore: coreVersion => changeDD({ coreVersion }), onAPI: apiAddress => changeDD({ apiAddress }), onTaskID: taskId => changeDD({ taskId }, true), onWithoutBackup: withoutBackup => changeDD({ withoutBackup }),
         onRead: readDD, onReview: () => reviewDD(false), onReviewResume: () => reviewDD(true), onCancel: () => { if (!pending.current) invalidateDD(); }, onConfirm: confirmDD }}
