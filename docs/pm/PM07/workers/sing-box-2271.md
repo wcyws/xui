@@ -443,6 +443,45 @@ PM 独立已封存 .16 真 RED、两合成 Node/独立证书配对和身份/库�
 
 **正式可取及子链。** [controller-2273-dual-core.17](https://github.com/wcyws/xui/releases/tag/controller-2273-dual-core.17) published non-draft prerelease release 458685286，tag 精确产品；产品 aac4bdff1c3bbe82bdb0b513c10a3a0af82622c4，安装资产 793265114 / 80,533,184 B / SHA256 170e2faa852080dd240f17f116e01d301ccf93255f49cab05af19f6c262f749a，6 个发行资产实际官方 HTTPS 字节读回相同。 发行正文一条固定安装命令、入口和实测边界，原 .16 与 latest 保留。唯一 W accepted、归档独立 complete；原14已验 W 未唤醒。原 #2271 OPEN/#2273 draft 保持；原 .16 WS+TLS、.15 direct 源IP、.14 DNS、Xray/身份/Binding、正式 Push503、可恢复节点 A/稳定用户 B、实际施限、真实应用修订与同修订中心代理保持；无新 VM/NAS/现场或 Node 组件。 不是完整用户交付。
 
+## 普通 Hysteria2 与 TLS #2298
+
+[直属 5572 本任指派](https://github.com/wcyws/xui/issues/2271#issuecomment-7175767455) · [唯一 Worker Issue #2298](https://github.com/wcyws/xui/issues/2298) · [原 draft #2273](https://github.com/wcyws/xui/pull/2273)。稳定 PM07-sing-box-2271 直属 SUPERVISOR，原 assigned /work/xui/.worktrees/pm07-sing-box-2271、唯一 codex/pm07-sing-box-2271。固定 .17 产品 aac4bdff、current 97f3a1d5。唯一正式 W07-singbox-hy2-2298，直属本 PM，assigned /work/xui/.worktrees/worker-pm07-singbox-hy2-2298，detached 于本节冻结提交，不建第二产品分支/PR。初始 Sol6.2/max（已明确技术接缝、有界普通实现）、never/full，自有 root HOME/CODEX_HOME/auth。PM 与 W 各自单写，15 已验 W 保持。
+
+**用户结果与边界。** 按 PRODUCT P0/身份/保存应用/两层流量及 Core 扩展、USER_REQUIREMENTS 的完整界面与资源边界，普通单 Hysteria2/TLS 与单 Freedom/direct 接通正常简中入站编辑、明确本地更新/Save/同库新进程重开、原已关联启用身份、所选节点官校、同已保存成员三格式原下载、固定官方真实代理访问。仍只 ordinary，不替代完整中文中心从空库安装、添加凭据/远程节点、初始化、两核显式应用、真实流量/运行修订、实际施限和同修订中心代理。原固定官方 Core/Node/Alpine、可恢复 A/稳定 B 的 5415 缺口、正式 Push503、无 applied 修订、原 Xray/前段 .17 VLESS 管理、原试用/#2250/#2251/undefined 和受限资料保持，不新增任何 VM/NAS/现场写者、Docker daemon/新容器或 Core 修改，不查 capi。独立合成 loopback netns/chroot 仅为本地证明，不是已受管业务应用或公共证书信任。无新获准债。
+
+**派前真实来源与必要复用。** 固定 .17 的生产嵌入 UI 以独立新 PM DB/key 及两真实认证 SSH 目标实际创建、保存/重开：普通 form 仅有 raw/ws/grpc；合法 literal HY2 Save/GET200，normal form 提示不支持，Compile400 inbounds[0].protocol。原 preview.projectInbound 只选 Enabled 且包含所选 inbound 的 Binding，projectClientIdentity 直接取 HY2Auth；BuildHysteria2InboundIR 精确 version=2/原 auth，Client repo 三独立身份分别 UNIQUE，统计名沿 XrayUserStatIdentity 既有不透明值。正式最新与固定 1.14.4/c005f353、26.11.9/676eaf66 相同，1.14.4 protocol/hysteria2/inbound.go 要求 TLS、UpdateUsers(name/password)、原 UDPTimeout 缺省 5min；XUI 原 Hysteria UDPIdleTimeout 零值60、普通默认60 (transport/hysteria.go/transport.go)，故必须显式投影60s。Reference S-UI 461ec847 当前 same blobs Inbound.vue/Hysteria2.vue 按类型与 OnlyTLS。直接复用 appendInbound、现普通 TLS 路径控件、共享 IR、原身份/Binding、同次 Frozen、target checker、原静态导出 source/eligibility/TLS/URI→Xray encoder。原 PM15 static-links 合同及固定官方 Hysteria app/v2.13.0 ca8fbd87 (latest app/v2.14.0 同 client.go blob) 证实 URI 真实 auth 解码与 CA/SNI 及叶 pin 叠加；Xray JSON 原独立叶 pin 语义。派前实际 native UDP 及两固定客户端11次合成请求3成功8预期拒绝、同一稳定用户名/失败零命中，非产品保存/下载证据。PM 原证据 .local/hy2-5572/technical-seam.md、upstream/、pm-independent/seam/、baseline/。不读 PM 封存 oracle 或其他角色树，不重新推定证书信任。
+
+### 冻结行为
+
+- 仅普通单入站/单 direct，原 target 1.14.4、explicit listen IP/port/tag、真实默认出站、原 API address、profiles/relays/raw patch 等现有 guards 保持。空草稿可在正常中文普通表单选择 VLESS（保原默认）或 Hysteria2，后者明确 Hysteria2/QUIC UDP 与必需 TLS，采用原 appendInbound typed protocol=hysteria2/protocol_config={version:2}/transport.Kind=hysteria/Hysteria.Version=2，原单证书绝对路径/key 引用（usage 空或 encipherment）、普通 direct。已有同形 HY2 可正常编辑/重开；不把已有 VLESS/HY2 自动转换、清除旧字段/Binding 或自动填认证/证书，原 local update 不写后端、显式 Save、保同 ID/其他值。既有高级或不匹配形态保原保存、明确不支持，不能静默降 TLS 或把其改成普通。HY2 无额外 transport Auth、Masquerade、Raw/WS/gRPC/XHTTP/nonmatching arm、obfs/final_mask、advanced TLS；UDPIdleTimeout 仅原缺省0或60为本题普通，其他原值仍拒绝并保值（不新增 timeout UI）。Security.Kind 必为 TLS，普通原 ServerName/advertised_address 仅客户端元数据及 C21 原同 Node 绑定，不能作隐式信任/服务端新配置。
+- C10-F06/C17-F01 沿实际原选 Enabled Binding、同一 HY2Auth/opaque stable stat name，输出 native type=hysteria2、tag/listen/listen_port、users:[{name:原 stable stat,password:原 HY2Auth}]、udp_timeout:"60s"、tls:{enabled:true,certificate_path:原路径,key_path:原路径}，无外层 transport、显式 SNI/ALPN、VLESS UUID、私钥复制或新配置源。原 trace/ClientIdentities/CoreEmail=实际 name，InboundBinding.Protocol=实际 native hysteria2（旧 Xray hysteria 保原）。不改原 A/B/Node policy/runtime enum，正式 Push guard 保原503。原 C10-F05/C02-F19 复用已存 TLS 的所选目标 SSH fixed 1.14.4 同 bytes checker；正确 pair 通过、另一目标错配真实拒绝、未能执行原503，无中心同名文件替代。VLESS 原无TLS中心 checker+三传输 TLS、direct DNS/source IP 字节不变。
+- C24-F01/F03/F04/F05/F06/F09、C02-F55、C29-F15 的同次 saved_draft 选定实际 native/member（name 匹配同源 ClientID/CoreEmail、password 是源认证，Row.Protocol 为实际 hysteria2；旧 Xray hysteria 保原）。只认上述普通完整 native 形态（必需 TLS/60s，无额外字段/传输），其他原值明确拒绝无附件；原当前 Binding/B/A、source/runtime/no_applied_revision/同源 manual 或显式 hostname_binding、advertised port/SNI/可选单leaf pin 按原。原官方 HY2 URI scheme hysteria2、完整 HY2Auth 逐值 URL encoding、h3/insecure=0、显式 SNI 及可选 pinSHA256，Base64 解码精确原 raw；原 Xray JSON 经同次 URI 得 protocol=hysteria/settings version2、network=hysteria/hysteriaSettings.version2/auth 原值、security=tls、serverName/h3/可选 pinnedPeerCertSha256。固定 Hysteria URI app v2.13.0 仍 CA/SNI 验证且若明确 pin 同时校验；Xray26.11.9 明确 pin 独立、无 pin 原 CA/name，额外私有 CA 仅客户端另明确配置。正常中文说明两格式差异，不自动 pin/CA/useSystemCA/allowInsecure，不输出 node TLS 路径、私钥或无关成员。无新格式、DTO、应用自动化、公共信任或跨协议转换。
+- 已认证的源成员与原资格一致才交本格式附件，explicit missing/advanced/incompatible 输入沿原字段拒绝、无 URI/附件；原 VLESS 和 Xray static/native 分支保持，不减既有 guards。
+
+### 精确路径与证明
+
+关联 C10-F05/F06、C17-F01、C02-F19/F20、C24-F01/F03/F04/F05/F06/F09、C02-F55、C29-F04/F15、原 C21-F10 直接消费，永久 ownership/Functions/edges 不变。唯一 W tracked allowlist：
+
+- internal/controller/drafts/singbox.go
+- internal/xraymodel/compiler/singbox.go
+- internal/controller/export/singbox_client.go
+- internal/controller/export/hysteria2.go
+- internal/controller/export/static.go
+- web/src/features/xray/SingBoxInboundForm.tsx
+- web/src/pages/XrayPage.tsx （仅适用官校真实文案）
+- web/src/features/export/SubscriptionExportDialog.tsx （仅每格式证书信任的准确中文说明）
+- internal/controller/app/draft_singbox_hy2_test.go（新增）
+- internal/controller/app/draft_singbox_target_check_test.go（仅本结果直接目标验证材料）
+- internal/controller/export/singbox_client_test.go
+- internal/controller/export/static_integration_test.go（仅本结果与必要不退化的原断言）
+- web/tests/SingBoxInboundForm.component.test.mjs
+- web/tests/XrayPage.component.test.mjs
+- web/src/features/export/SubscriptionExportDialog.test.tsx
+
+其他直接路径先给 PM 实查具体缺项，不能改原 target-check/provider、同源 endpoint、vless.go/xray_client.go、IR/共享模型、Client/Binding 数据层、Push、Node、版本清单、HTTP DTO、catalog/current，禁止删除业务。Worker assigned .local 可保存新独立证据。只读明确本 PM 保管的官方文件：.local/first-proof/upstream/sing-box (1264361b...)、.local/grpc-tls-5564/pm-independent/base-root/usr/local/lib/xui/xray (e87bce58...)、.local/hy2-5572/upstream/hysteria-linux-amd64 (907ba8c9...)，均在 PM assigned 树，只用文件本身/各自原官网版本及 SHA，其他 PM 私有 oracle/DB/key/受限材料禁止读取。可复用 PM 已保管的前一独立证明**脚本源码** .local/grpc-tls-5564/worker-evidence/{run.sh,prepare.py,consumer.py}，使用自己的合成输入及私有 DB/key、证书/target；不取原私钥或旧结果。
+
+W 先实读唯一启动链、PRODUCT、适用 ARCHITECTURE/CONFIG_FIELDS、同源 PM15 static-links/xray-client-json、PM17 Frozen/target 与函数合同、该节及固定原源码，真实 RED→GREEN 后首集成 checkpoint。交真实 BuildController/Router/SQLite Save/重开/Compile/selected Node checker、两不同 HY2 身份/Binding（非选择/禁用不进入错误成员）、原证书配对/错配、普通 unsupported 值/原 VLESS/旧 Xray定向回归；正常 actual React 表单的更新本地→Save、载体保值、无自动转协议；三原 artifact 的同源 raw/Base64/Xray JSON、明确 original auth 与 stable stat、资格/no applied、当前 Push503 和零 revision/Task。固定 official sing-box native 在独立自有 loopback 运行本次**真实 Compile bytes**及正确 Node 文件，固定 Xray 原下载 JSON、官方 Hysteria URI 原下载 raw（Base64 解码精确同一原件，不另构造 auth）实际请求自有 literal marker；明确独立客户端 CA（仅 public CA 文件）/正确 pin、错误 auth/明确不信任的最小判别，实际 UDP listener 与 server name/hits；不重测全部旧矩阵。交可重跑脚本/命令、结果边界、精确 commit，delivered 后自然 final。PM 自持上述不同封存 .17 baseline/独立输入，在同 source 的新固定 Alpine 包中正常中文合法 Save/同库 key 新进程重开、真实所选两目标官校及同次文件实际下载，对两固定消费者亲验；对齐原 current/catalog、正式可取固定候选、子 Issue/Worker 终态/accepted/archive/资源收口。仅本片交完才到界复核，完整 PM 不提前 delivered/accept/等待用户测试。
+
 ## 两内核覆盖与后继
 
 | 能力 | 现有 Xray | sing-box 1.14.4 |
