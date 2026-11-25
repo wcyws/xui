@@ -16,6 +16,7 @@ const proofDir = process.env.XUI_WS_PROOF_DIR;
 const grpcProofDir = process.env.XUI_GRPC_PROOF_DIR;
 const tlsProofDir = process.env.XUI_TLS_PROOF_DIR;
 const directProofDir = process.env.XUI_DIRECT_FORM_DIR;
+const sourceProofDir = process.env.XUI_SOURCE_BIND_FORM_DIR;
 const path = '/ws-w07/edge+A;v=2';
 const serviceName = '  w07-grpc.leaf  ';
 let renderer;
@@ -359,6 +360,109 @@ try {
     assert.deepEqual(submissions.at(-1), { inbounds: saved.inbounds, outbounds: saved.outbounds }, 'HTTP GET reopened and resubmitted without modifying other fields');
   }
   console.log('sing-box direct DNS: exact four choices, default unset, explicit local submit/clear, unsupported/other saved fields preserved: PASS');
+
+  // One source IP uses the same ordinary form and local submission as the
+  // existing direct DNS setting. Retain actual form output for the HTTP proof.
+  const saveSourceFixture = (name, submitted) => {
+    if (sourceProofDir) writeFileSync(join(sourceProofDir, `form-${name}-patch.json`), JSON.stringify(submitted), { mode: 0o600 });
+  };
+  const sourceLabel = '出站源 IP（本节点）';
+  const sourceIP = () => control(sourceLabel);
+  await open({ inbounds: [], outbounds: [] });
+  await change('入站标签', 'w2295-src-in');
+  await change('监听 IP', '127.0.0.1');
+  await change('监听端口', '39495');
+  await change('直接出站标签', 'w2295-src-direct');
+  assert.ok(sourceIP(), 'ordinary direct source IP input is missing');
+  assert.equal(sourceIP().props.value, '');
+  const sourceHelp = JSON.stringify(renderer.toJSON());
+  assert.match(sourceHelp, /所选节点.*本地 IP/);
+  assert.match(sourceHelp, /不是中心/);
+  assert.match(sourceHelp, /留空.*系统/);
+  assert.match(sourceHelp, /同.*地址族.*另一族.*系统/);
+  assert.match(sourceHelp, /域名解析.*独立/);
+  assert.match(sourceHelp, /保存或.*校验.*不.*地址归属.*实际连接.*NAT/);
+  await click();
+  const unsetSource = submissions.at(-1);
+  assert.ok(!Object.hasOwn(unsetSource.outbounds[0], 'send_through'));
+  saveSourceFixture('unset', unsetSource);
+  await open(unsetSource);
+  for (const [name, source] of [['bound-v4', '192.0.2.53'], ['bound-v6', '2001:0DB8:2295:7:0:0:0:53'], ['missing-v4', '192.0.2.207']]) {
+    const beforeInput = submissions.length;
+    await change(sourceLabel, source);
+    assert.equal(submissions.length, beforeInput, 'source input stays local until explicit update');
+    await click();
+    const selected = submissions.at(-1);
+    assert.deepEqual(selected, { ...unsetSource, outbounds: [{ ...unsetSource.outbounds[0], send_through: source }] });
+    saveSourceFixture(name, selected);
+    await open(selected);
+    assert.equal(sourceIP().props.value, source, 'reopen keeps the exact source text');
+    await click();
+    assert.deepEqual(submissions.at(-1), selected, 'untouched source and other fields are preserved');
+  }
+  const missingSource = submissions.at(-1);
+  for (const [name, strategy] of [['missing-v4-only', 'ipv4_only'], ['missing-v4-prefer', 'prefer_ipv4']]) {
+    await change('域名解析地址族', strategy, 'select');
+    await click();
+    const selected = submissions.at(-1);
+    assert.deepEqual(selected, { ...missingSource, outbounds: [{ ...missingSource.outbounds[0], freedom: { domain_strategy: strategy } }] });
+    saveSourceFixture(name, selected);
+    await open(selected);
+    assert.equal(sourceIP().props.value, '192.0.2.207');
+    assert.equal(selectFamily().props.value, strategy);
+  }
+  await change(sourceLabel, '');
+  await change('域名解析地址族', '', 'select');
+  await click();
+  assert.deepEqual(submissions.at(-1), unsetSource, 'explicit clear deletes only the source and selected resolver keys');
+  saveSourceFixture('cleared', submissions.at(-1));
+
+  const advancedSource = {
+    inbounds: [{ ...unsetSource.inbounds[0], advertised_address: 'source-kept.example.test' }],
+    outbounds: [{ ...unsetSource.outbounds[0], freedom: { redirect: 'keep:39498', domain_strategy: 'prefer_ipv6' }, send_through: '192.0.2.53 ' }],
+  };
+  await open(advancedSource);
+  assert.equal(sourceIP().props.value, '192.0.2.53 ', 'unsupported string is visible without trimming');
+  await click();
+  assert.deepEqual(submissions.at(-1), advancedSource);
+  await change(sourceLabel, '2001:db8:2295:7::99');
+  await click();
+  assert.deepEqual(submissions.at(-1), { ...advancedSource, outbounds: [{ ...advancedSource.outbounds[0], send_through: '2001:db8:2295:7::99' }] });
+  await open(submissions.at(-1));
+  await change(sourceLabel, '');
+  await click();
+  const { send_through: ignored, ...withoutSource } = advancedSource.outbounds[0];
+  assert.deepEqual(submissions.at(-1), { ...advancedSource, outbounds: [withoutSource] });
+
+  const emptyKey = { ...unsetSource, outbounds: [{ ...unsetSource.outbounds[0], send_through: '' }] };
+  await open(emptyKey);
+  await click();
+  assert.deepEqual(submissions.at(-1), emptyKey, 'untouched explicit empty string is not rewritten');
+  await change(sourceLabel, '192.0.2.53');
+  await change(sourceLabel, '');
+  await click();
+  assert.deepEqual(submissions.at(-1), unsetSource, 'a source explicitly edited back to empty removes the key');
+
+  for (const shape of [null, { ip: '192.0.2.53' }, ['192.0.2.53'], 17, false]) {
+    const advanced = { ...unsetSource, outbounds: [{ ...unsetSource.outbounds[0], send_through: shape }] };
+    await open(advanced);
+    assert.equal(sourceIP(), undefined);
+    assert.match(JSON.stringify(renderer.toJSON()), /源 IP.*原值保留.*高级 JSON/);
+    await change('直接出站标签', 'w2295-local-tag');
+    await click();
+    assert.deepEqual(submissions.at(-1), { ...advanced, outbounds: [{ ...advanced.outbounds[0], tag: 'w2295-local-tag' }] });
+  }
+  await open(unsetSource);
+  assert.equal(sourceIP().props.value, '', 'new/reopened draft does not inherit source state');
+  for (const [file, expected] of [[process.env.XUI_SOURCE_BIND_REOPEN_FROM, '2001:0DB8:2295:7:0:0:0:53'], [process.env.XUI_SOURCE_BIND_UNKNOWN_REOPEN_FROM, '192.0.2.53 ']]) {
+    if (!file) continue;
+    const saved = JSON.parse(readFileSync(file, 'utf8')).data.draft.document;
+    await open(saved);
+    assert.equal(sourceIP().props.value, expected);
+    await click();
+    assert.deepEqual(submissions.at(-1), { inbounds: saved.inbounds, outbounds: saved.outbounds }, 'actual HTTP GET reopened and submitted without other changes');
+  }
+  console.log('sing-box direct source IP: local explicit set/clear, exact string reopen, unsupported shapes preserved, DNS independent: PASS');
 } finally {
   if (renderer) await act(async () => renderer.unmount());
   await vite.close();

@@ -91,6 +91,15 @@ func CompileSingBox(node xraymodel.NodeIR, identities []ClientStatIdentity, apiA
 		nativeInbound["tls"] = map[string]any{"enabled": true, "certificate_path": cert.CertificateFile, "key_path": cert.KeyFile}
 	}
 	direct := map[string]any{"type": "direct", "tag": out.Tag}
+	if source := out.SendThrough; source != "" {
+		// The Draft guard requires a concrete, unzoned, non-mapped IP.
+		// Keep its original spelling and leave the other family unset.
+		if net.ParseIP(source).To4() != nil {
+			direct["inet4_bind_address"] = source
+		} else {
+			direct["inet6_bind_address"] = source
+		}
+	}
 	config := map[string]any{
 		"inbounds":  []any{nativeInbound},
 		"outbounds": []any{direct},

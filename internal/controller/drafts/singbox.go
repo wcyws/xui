@@ -3,6 +3,7 @@ package drafts
 import (
 	"bytes"
 	"net"
+	"net/netip"
 	"net/url"
 	"path"
 	"reflect"
@@ -224,7 +225,7 @@ func checkSingBoxOutbound(out OutboundConfig) error {
 		return unsupported("protocol")
 	case strings.TrimSpace(out.Tag) == "":
 		return singBoxDraftField("outbounds[0].tag", "outbound tag is required", "outbound", out.ID)
-	case out.SendThrough != "":
+	case !ordinarySingBoxSourceIP(out.SendThrough):
 		return unsupported("send_through")
 	case out.DependencyOutboundID != "":
 		return unsupported("dependency_outbound_id")
@@ -264,6 +265,16 @@ func checkSingBoxOutbound(out OutboundConfig) error {
 		return unsupported("blackhole")
 	}
 	return nil
+}
+
+// Only a concrete address can be losslessly mapped to one of the native
+// family-specific bind fields. The saved typed string itself is unchanged.
+func ordinarySingBoxSourceIP(source string) bool {
+	if source == "" {
+		return true
+	}
+	addr, err := netip.ParseAddr(source)
+	return err == nil && addr.Zone() == "" && !addr.IsUnspecified() && !addr.Is4In6()
 }
 
 // The shared typed string is interpreted by the selected Core. Xray's

@@ -112,8 +112,12 @@ export function SingBoxInboundForm({ inboundsText, outboundsText, disabled, onCh
       return <p role="status">此草稿超出普通 VLESS RAW / WebSocket / gRPC 表单的编辑范围。原配置仍可在高级 JSON 编辑中查看。</p>;
     }
     return <InboundFields key={`${inboundsText}\n${outboundsText}`} inbound={inbound} outbound={outbound} initialTransport={initialTransport} initialSecurity={initialSecurity} disabled={disabled}
-      onSubmit={(tag, listen, port, outboundTag, kind, path, serviceName, choice, domainStrategy) => {
+      onSubmit={(tag, listen, port, outboundTag, kind, path, serviceName, choice, domainStrategy, sourceIP) => {
         const nextOutbounds = outbound ? [{ ...outbound, tag: outboundTag }] : readProxyOutbounds(appendOutbound('[]', 'freedom', outboundTag));
+        if (sourceIP !== undefined) {
+          if (sourceIP === '') delete nextOutbounds[0].send_through;
+          else nextOutbounds[0].send_through = sourceIP;
+        }
         if (domainStrategy !== undefined) {
           const freedom = { ...nextOutbounds[0].freedom as Record<string, unknown> };
           if (domainStrategy === '') delete freedom.domain_strategy;
@@ -152,12 +156,15 @@ function InboundFields({ inbound, outbound, initialTransport, initialSecurity, d
   initialTransport: OrdinaryTransport;
   initialSecurity: OrdinarySecurity | null;
   disabled: boolean;
-  onSubmit: (tag: string, listen: string, port: number, outboundTag: string, kind: TransportChoice, path: string, serviceName: string, security: OrdinarySecurity | null, domainStrategy: string | undefined) => void;
+  onSubmit: (tag: string, listen: string, port: number, outboundTag: string, kind: TransportChoice, path: string, serviceName: string, security: OrdinarySecurity | null, domainStrategy: string | undefined, sourceIP: string | undefined) => void;
 }) {
   const [tag, setTag] = useState(inbound?.tag ?? '');
   const [listen, setListen] = useState(typeof inbound?.listen === 'string' ? inbound.listen : '');
   const [port, setPort] = useState(inbound?.port == null ? '' : String(inbound.port));
   const [outboundTag, setOutboundTag] = useState(outbound?.tag ?? 'direct');
+  const savedSourceIP = outbound?.send_through;
+  const initialSourceIP = savedSourceIP === undefined ? '' : typeof savedSourceIP === 'string' ? savedSourceIP : null;
+  const [sourceIP, setSourceIP] = useState<string>();
   const initialDomainStrategy = editableDomainStrategy(outbound);
   const [domainStrategy, setDomainStrategy] = useState(initialDomainStrategy ?? '');
   const [kind, setKind] = useState<TransportChoice>(initialTransport.kind);
@@ -189,6 +196,10 @@ function InboundFields({ inbound, outbound, initialTransport, initialSecurity, d
       </> : null}
     </>}
     <label>直接出站标签<input value={outboundTag} onChange={event => setOutboundTag(event.target.value)} /></label>
+    {initialSourceIP === null ? <p role="status">已保存的直接出站源 IP 配置超出普通表单的编辑范围。原值保留，请在高级 JSON 编辑中修改。</p> : <>
+      <label>出站源 IP（本节点）<input value={sourceIP ?? initialSourceIP} onChange={event => setSourceIP(event.target.value)} /></label>
+      <p className="muted">请填写所选节点实际已有的具体本地 IP，不是中心的地址。留空保持原系统选址。只绑定相同地址族的目标，另一族仍由系统选址；域名解析策略独立。保存或官方校验不能证明地址归属、实际连接或 NAT 后的公网 IP。</p>
+    </>}
     {initialDomainStrategy === null ? <p role="status">已保存的直接出站域名解析配置超出普通表单的编辑范围。原值保留，请在高级 JSON 编辑中修改。</p> : <>
       <label>域名解析地址族<select value={domainStrategy} onChange={event => setDomainStrategy(event.target.value)}>
         {directDomainStrategies.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
@@ -202,7 +213,7 @@ function InboundFields({ inbound, outbound, initialTransport, initialSecurity, d
     <button type="button" disabled={!tag.trim() || !listen.trim() || !validPort || !outboundTag.trim() || !validPath || !validSecurity}
       onClick={() => onSubmit(tag.trim(), listen.trim(), Number(port), outboundTag.trim(), kind, path, serviceName,
         initialSecurity === null ? null : securityKind === 'tls' ? { kind: 'tls', certificatePath, keyPath } : { kind: 'none' },
-        initialDomainStrategy === null || domainStrategy === initialDomainStrategy ? undefined : domainStrategy)}>更新本地草稿</button>
+        initialDomainStrategy === null || domainStrategy === initialDomainStrategy ? undefined : domainStrategy, sourceIP)}>更新本地草稿</button>
     <p className="muted">保存后，在<Link to="/clients">客户端</Link>为此节点的入站关联已有身份，再校验已保存草稿。</p>
   </fieldset>;
 }

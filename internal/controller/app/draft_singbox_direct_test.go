@@ -5,6 +5,7 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"io"
 	"net"
 	"net/http"
 	"net/http/httptest"
@@ -246,4 +247,252 @@ func TestBuildControllerSingBoxDirectDomainStrategy(t *testing.T) {
 		}
 	}
 	t.Log("unset/clear/empty native unchanged, Xray UseIPv4 unchanged, Push503, no revision/Task")
+}
+
+// Exercise the normal saved typed Draft through actual HTTP and SQLite. The
+// optional proof files retain the HTTP native JSON token for a local official
+// sing-box connection, not a reconstructed version of the server config.
+func TestBuildControllerSingBoxDirectSourceIP(t *testing.T) {
+	ctx := context.Background()
+	deps, db, _, _, _ := buildControllerTestDependencies(t)
+	controller, err := BuildController(deps)
+	must := func(err error) {
+		t.Helper()
+		if err != nil {
+			t.Fatal(err)
+		}
+	}
+	must(err)
+	server := httptest.NewServer(httpapi.BuildRouter(controller.Services))
+	defer server.Close()
+	credential, err := controller.Services.CredentialCreator.CreateCredential(ctx, credentials.CreateCredentialInput{
+		Name: "w2295-source-proof", Type: credentials.CredentialKindPassword, Username: "source-proof", Secret: []byte("synthetic-2295"),
+	})
+	must(err)
+	node, err := controller.Services.NodeCreator.CreateNode(ctx, nodes.CreateNodeInput{
+		Alias: "w2295-source-proof", Host: "127.0.0.1", Port: 39497, Credential: credential.ID,
+	})
+	must(err)
+	const (
+		apiAddress = "127.0.0.1:39496"
+		rawPatch   = `{"inbounds":[{"id":"inbound-1","tag":"w2295-src-in","protocol":"vless","port":39495,"protocol_config":{"decryption":"none"},"transport":{"Kind":"raw","Raw":{}},"security":{"Kind":"none"},"listen":"127.0.0.1","default_outbound_id":"outbound-1"}],"outbounds":[{"id":"outbound-1","tag":"w2295-src-direct","protocol":"freedom","freedom":{}}]}`
+		source4    = "192.0.2.53"
+		source6    = "2001:0DB8:2295:7:0:0:0:53"
+		missing4   = "192.0.2.207"
+		field      = "outbounds[0].send_through"
+	)
+	proofDir, formDir := os.Getenv("XUI_SOURCE_BIND_PROOF_DIR"), os.Getenv("XUI_SOURCE_BIND_FORM_DIR")
+	write := func(name string, body []byte) {
+		t.Helper()
+		if proofDir != "" {
+			must(os.WriteFile(filepath.Join(proofDir, name), body, 0600))
+		}
+	}
+	type envelope struct {
+		OK    bool             `json:"ok"`
+		Data  json.RawMessage  `json:"data"`
+		Error *common.APIError `json:"error"`
+	}
+	request := func(name, method, path string, body []byte) (int, envelope) {
+		t.Helper()
+		req, err := http.NewRequest(method, server.URL+"/api/v1/nodes/"+node.ID+path, bytes.NewReader(body))
+		must(err)
+		req.Header.Set("Content-Type", "application/json")
+		response, err := server.Client().Do(req)
+		must(err)
+		defer response.Body.Close()
+		data, err := io.ReadAll(response.Body)
+		must(err)
+		write(name+"-response.json", data)
+		var got envelope
+		must(json.Unmarshal(data, &got))
+		return response.StatusCode, got
+	}
+	patch := func(name string, body []byte) drafts.Draft {
+		t.Helper()
+		write(name+"-patch.json", body)
+		status, got := request(name+"-save", http.MethodPatch, "/draft", body)
+		if status != http.StatusOK || !got.OK {
+			t.Fatalf("%s PATCH %d: %#v", name, status, got.Error)
+		}
+		var saved drafts.Draft
+		must(json.Unmarshal(got.Data, &saved))
+		return saved
+	}
+	sourcePatch := func(name, source, strategy string, explicit, fromForm bool) []byte {
+		t.Helper()
+		if formDir != "" && fromForm {
+			data, err := os.ReadFile(filepath.Join(formDir, "form-"+name+"-patch.json"))
+			must(err)
+			return data
+		}
+		var doc map[string]any
+		must(json.Unmarshal([]byte(rawPatch), &doc))
+		out := doc["outbounds"].([]any)[0].(map[string]any)
+		if explicit {
+			out["send_through"] = source
+		}
+		if strategy != "" {
+			out["freedom"] = map[string]any{"domain_strategy": strategy}
+		}
+		body, err := json.Marshal(doc)
+		must(err)
+		return body
+	}
+	patch("core", []byte(`{"core":{"core_type":"sing-box","target_version":"1.14.4","api_address":"`+apiAddress+`"}}`))
+	savedBase := patch("unset", sourcePatch("unset", "", "", false, true))
+	for _, member := range []clients.GlobalClient{
+		{ID: "w2295-src-a", Name: "source A", Email: "source-a@example.test", VLESSUUID: "3bee8a8e-9cfc-437b-a7d1-9bda00002295", HY2Auth: "synthetic-2295-a", XrayUserStatIdentity: "w2295-src-stat-a"},
+		{ID: "w2295-src-b", Name: "source B", Email: "source-b@example.test", VLESSUUID: "752ced2f-e564-4d4a-bbc1-0229500000b2", HY2Auth: "synthetic-2295-b", XrayUserStatIdentity: "w2295-src-stat-b"},
+	} {
+		_, err := controller.Services.ClientCreator.CreateClient(ctx, member)
+		must(err)
+		_, err = controller.Services.ClientAssigner.AssignClientToNode(ctx, clients.NodeClientBinding{
+			NodeID: node.ID, ClientID: member.ID, InboundIDs: []string{"inbound-1"}, Enabled: true,
+		})
+		must(err)
+	}
+	read := func(name string, saved drafts.Draft) drafts.DraftView {
+		t.Helper()
+		status, got := request(name+"-get", http.MethodGet, "/draft", nil)
+		var view drafts.DraftView
+		must(json.Unmarshal(got.Data, &view))
+		if status != http.StatusOK || !got.OK || !reflect.DeepEqual(view.Draft, saved) || view.Draft.LastAppliedRevision != "" {
+			t.Fatalf("%s Save/GET: %d %#v %#v", name, status, got.Error, view.Draft)
+		}
+		return view
+	}
+	base := read("unset", savedBase)
+	if len(base.NodeClients) != 2 {
+		t.Fatal("original bindings missing")
+	}
+	checkRead := func(name, source, strategy string, saved drafts.Draft) {
+		t.Helper()
+		view := read(name, saved)
+		want := base.Draft.Document
+		want.Outbounds = append([]drafts.OutboundConfig(nil), want.Outbounds...)
+		want.Outbounds[0].SendThrough = source
+		want.Outbounds[0].Freedom.DomainStrategy = strategy
+		if !reflect.DeepEqual(view.Draft.Document, want) || !reflect.DeepEqual(view.NodeClients, base.NodeClients) {
+			t.Fatalf("%s expected only source/DNS settings to change, got %#v", name, view.Draft.Document)
+		}
+	}
+	compile := func(name, core string) draftapi.CompileDraftResponse {
+		t.Helper()
+		status, result := request(name+"-compile", http.MethodPost, "/draft/compile", []byte(`{}`))
+		var got draftapi.CompileDraftResponse
+		if status != http.StatusOK || !result.OK {
+			t.Fatalf("%s Compile: HTTP%d %#v", name, status, result.Error)
+		}
+		must(json.Unmarshal(result.Data, &got))
+		if got.CoreType != core || !got.Validation.Valid || (core == "sing-box" && got.TargetVersion != "1.14.4") {
+			t.Fatalf("%s Compile unexpected artifact: %#v", name, got)
+		}
+		write(name+"-compiled.json", got.JSON) // RawMessage from the actual HTTP response.
+		return got
+	}
+	validate := func(name, wantField string) {
+		t.Helper()
+		status, got := request(name+"-validate", http.MethodPost, "/draft/validate", []byte(`{}`))
+		if wantField == "" && os.Getenv("XUI_SOURCE_BIND_REQUIRE_CHECKER") == "" && status == http.StatusServiceUnavailable && got.Error != nil && got.Error.Code == common.APIUnavailable && strings.Contains(got.Error.Message, "official sing-box 1.14.4 checker is unavailable") {
+			return // Normal development checkout may lack the fixed official checker.
+		}
+		var report struct {
+			Valid    bool                    `json:"valid"`
+			Findings []struct{ Path string } `json:"findings"`
+		}
+		if status == http.StatusOK && got.OK {
+			must(json.Unmarshal(got.Data, &report))
+			if (wantField == "" && report.Valid) || (wantField != "" && !report.Valid && len(report.Findings) == 1 && report.Findings[0].Path == wantField) {
+				return
+			}
+		}
+		t.Fatalf("%s Validate: HTTP%d %#v %#v", name, status, got.Error, report)
+	}
+	unset := compile("unset", "sing-box")
+	const oldNative = `{"experimental":{"clash_api":{"external_controller":"127.0.0.1:39496"}},"inbounds":[{"listen":"127.0.0.1","listen_port":39495,"tag":"w2295-src-in","type":"vless","users":[{"name":"w2295-src-stat-a","uuid":"3bee8a8e-9cfc-437b-a7d1-9bda00002295"},{"name":"w2295-src-stat-b","uuid":"752ced2f-e564-4d4a-bbc1-0229500000b2"}]}],"outbounds":[{"tag":"w2295-src-direct","type":"direct"}],"route":{"final":"w2295-src-direct"}}`
+	if string(unset.JSON) != oldNative {
+		t.Fatalf("unset native changed: %s", unset.JSON)
+	}
+	validate("unset", "")
+	for _, test := range []struct {
+		name, source, strategy, nativeField string
+		fromForm, explicit                  bool
+	}{
+		{"bound-v4", source4, "", "inet4_bind_address", true, true},
+		{"bound-v6", source6, "", "inet6_bind_address", true, true},
+		{"missing-v4", missing4, "", "inet4_bind_address", true, true},
+		{"missing-v4-only", missing4, "ipv4_only", "inet4_bind_address", true, true},
+		{"missing-v4-prefer", missing4, "prefer_ipv4", "inet4_bind_address", true, true},
+		{"cleared", "", "", "", true, false},
+		{"explicit-empty", "", "", "", false, true},
+	} {
+		saved := patch(test.name, sourcePatch(test.name, test.source, test.strategy, test.explicit, test.fromForm))
+		checkRead(test.name, test.source, test.strategy, saved)
+		got := compile(test.name, "sing-box")
+		var want, native map[string]any
+		must(json.Unmarshal([]byte(oldNative), &want))
+		must(json.Unmarshal(got.JSON, &native))
+		direct := want["outbounds"].([]any)[0].(map[string]any)
+		if test.nativeField != "" {
+			direct[test.nativeField] = test.source
+		}
+		if test.strategy != "" {
+			want["dns"] = map[string]any{"servers": []any{map[string]any{"type": "local", "tag": "local"}}}
+			direct["domain_resolver"] = map[string]any{"server": "local", "strategy": test.strategy}
+		}
+		if !reflect.DeepEqual(native, want) || !reflect.DeepEqual(got.Config, want) ||
+			!reflect.DeepEqual(got.ClientIdentities, unset.ClientIdentities) || !reflect.DeepEqual(got.InboundBindings, unset.InboundBindings) ||
+			!reflect.DeepEqual(got.OutboundIdentities, unset.OutboundIdentities) || !reflect.DeepEqual(got.Trace, unset.Trace) {
+			t.Fatalf("%s native source/DNS or original identities changed: %s", test.name, got.JSON)
+		}
+		if test.source == "" && !bytes.Equal(got.JSON, unset.JSON) {
+			t.Fatalf("%s changed original native bytes: %s", test.name, got.JSON)
+		}
+		validate(test.name, "")
+		if test.name == "bound-v4" {
+			status, push := request("push", http.MethodPost, "/push", []byte(`{}`))
+			if status != http.StatusServiceUnavailable || push.Error == nil || !strings.Contains(push.Error.Message, "sing-box 业务下发暂不可用") {
+				t.Fatalf("sing-box Push changed: HTTP%d %#v", status, push.Error)
+			}
+		}
+		checkRead(test.name+"-after", test.source, test.strategy, saved)
+		t.Logf("%s Save/GET/Compile/Validate: source %q, strategy %q, bindings unchanged", test.name, test.source, test.strategy)
+	}
+	for _, bad := range []struct{ name, source, strategy, wantField string }{
+		{"network", "192.0.2.0/24", "", field}, {"interface", "eth-fixture0", "", field},
+		{"domain", "source.example.test", "", field}, {"whitespace", "  ", "", field}, {"untrimmed", source4 + " ", "", field},
+		{"wildcard-v4", "0.0.0.0", "", field}, {"wildcard-v6", "::", "", field},
+		{"mapped-v6", "::ffff:192.0.2.53", "", field}, {"zone", "fe80::53%lo", "", field}, {"not-ip", "192.0.2.53:443", "", field},
+		{"old-dns", source4, "UseIPv4", "outbounds[0].freedom.domain_strategy"},
+	} {
+		saved := patch(bad.name, sourcePatch(bad.name, bad.source, bad.strategy, true, false))
+		checkRead(bad.name, bad.source, bad.strategy, saved)
+		status, got := request(bad.name+"-compile", http.MethodPost, "/draft/compile", []byte(`{}`))
+		if status != http.StatusBadRequest || got.Error == nil || got.Error.Code != common.APIInvalidArgument || !strings.Contains(got.Error.Message, bad.wantField) {
+			t.Fatalf("%s Compile: HTTP%d %#v, want %s", bad.name, status, got.Error, bad.wantField)
+		}
+		validate(bad.name, bad.wantField)
+		checkRead(bad.name+"-after", bad.source, bad.strategy, saved)
+		t.Logf("%s Save/GET preserved, Compile/Validate rejected %s", bad.name, bad.wantField)
+	}
+	patch("xray-core", []byte(`{"core":{"core_type":"xray","target_version":"26.7.28","api_address":"`+apiAddress+`"}}`))
+	const xraySource = "192.0.2.0/24" // Sing-box rejects this shape; Xray still consumes its existing string.
+	xray := patch("xray", sourcePatch("xray", xraySource, "UseIPv4", true, false))
+	if out := read("xray", xray).Draft.Document.Outbounds[0]; out.SendThrough != xraySource || out.Freedom.DomainStrategy != "UseIPv4" {
+		t.Fatal("Xray source/DNS string did not survive Save/GET")
+	}
+	got := compile("xray", "xray")
+	out := got.Config["outbounds"].([]any)[0].(map[string]any)
+	if out["protocol"] != "freedom" || out["sendThrough"] != xraySource || out["settings"].(map[string]any)["domainStrategy"] != "UseIPv4" {
+		t.Fatalf("Xray native freedom changed: %s", got.JSON)
+	}
+	for _, table := range []string{"node_revisions", "tasks"} {
+		var count int
+		must(db.QueryRow("SELECT COUNT(*) FROM " + table).Scan(&count))
+		if count != 0 {
+			t.Fatalf("%s unexpectedly created %d rows", table, count)
+		}
+	}
+	t.Log("exact unset/cleared bytes, Xray source and DNS unchanged, Push503, no revision/Task")
 }
