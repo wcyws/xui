@@ -90,13 +90,21 @@ func CompileSingBox(node xraymodel.NodeIR, identities []ClientStatIdentity, apiA
 		cert := in.Security.TLS.Certificates[0] // The Draft guard requires one fixed RAW TLS pair.
 		nativeInbound["tls"] = map[string]any{"enabled": true, "certificate_path": cert.CertificateFile, "key_path": cert.KeyFile}
 	}
+	direct := map[string]any{"type": "direct", "tag": out.Tag}
 	config := map[string]any{
 		"inbounds":  []any{nativeInbound},
-		"outbounds": []any{map[string]any{"type": "direct", "tag": out.Tag}},
+		"outbounds": []any{direct},
 		"route":     map[string]any{"final": out.Tag},
 		"experimental": map[string]any{
 			"clash_api": map[string]any{"external_controller": address},
 		},
+	}
+	if strategy := out.Freedom.DomainStrategy; strategy != "" {
+		// The explicit resolver must reference a registered DNS server. Use
+		// the same local transport as the Core's implicit default, not a new
+		// DNS service; leave the unset configuration byte-for-byte unchanged.
+		config["dns"] = map[string]any{"servers": []any{map[string]any{"type": "local", "tag": "local"}}}
+		direct["domain_resolver"] = map[string]any{"server": "local", "strategy": strategy}
 	}
 	jsonBytes, err := RenderCanonicalJSON(config)
 	if err != nil {

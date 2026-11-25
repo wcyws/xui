@@ -16,6 +16,21 @@ const neutralNumber = (value: unknown) => value == null || value === 0 || (isLos
 // Keep the path literal in both the HTTP request target and the decoded URL.Path.
 const validWSPath = (value: string) => value.startsWith('/') && !/[^A-Za-z0-9\/._~!$&'()*+,;=:@\[\]-]/.test(value);
 const absoluteNodePath = (value: string) => value.startsWith('/');
+const directDomainStrategies = [
+  ['', '默认（节点系统解析，原行为）'],
+  ['ipv4_only', '仅 IPv4（查询 A）'],
+  ['ipv6_only', '仅 IPv6（查询 AAAA）'],
+  ['prefer_ipv4', '优先 IPv4（查询两族）'],
+  ['prefer_ipv6', '优先 IPv6（查询两族）'],
+] as const;
+
+function editableDomainStrategy(outbound: ReturnType<typeof readProxyOutbounds>[number] | undefined): string | null {
+  if (!outbound) return '';
+  if (!isObject(outbound.freedom)) return null;
+  const strategy = outbound.freedom.domain_strategy;
+  if (strategy === undefined) return '';
+  return typeof strategy === 'string' ? strategy : null;
+}
 
 function neutralTLSField(value: unknown, field: FieldDefinition | undefined): boolean {
   switch (field?.kind) {
@@ -97,8 +112,14 @@ export function SingBoxInboundForm({ inboundsText, outboundsText, disabled, onCh
       return <p role="status">此草稿超出普通 VLESS RAW / WebSocket / gRPC 表单的编辑范围。原配置仍可在高级 JSON 编辑中查看。</p>;
     }
     return <InboundFields key={`${inboundsText}\n${outboundsText}`} inbound={inbound} outbound={outbound} initialTransport={initialTransport} initialSecurity={initialSecurity} disabled={disabled}
-      onSubmit={(tag, listen, port, outboundTag, kind, path, serviceName, choice) => {
+      onSubmit={(tag, listen, port, outboundTag, kind, path, serviceName, choice, domainStrategy) => {
         const nextOutbounds = outbound ? [{ ...outbound, tag: outboundTag }] : readProxyOutbounds(appendOutbound('[]', 'freedom', outboundTag));
+        if (domainStrategy !== undefined) {
+          const freedom = { ...nextOutbounds[0].freedom as Record<string, unknown> };
+          if (domainStrategy === '') delete freedom.domain_strategy;
+          else freedom.domain_strategy = domainStrategy;
+          nextOutbounds[0].freedom = freedom;
+        }
         const nextIn = inbound ?? readXHTTPInbounds(appendInbound('[]', { protocol: 'vless', tag, port, transport: kind, security: 'none', decryption: 'none', flow: '' }))[0];
         const baseTransport = nextIn.transport.Kind === kind ? nextIn.transport :
           kind === 'raw' ? { Kind: 'raw', Raw: {} } : kind === 'ws' ? { Kind: 'ws', WS: {} } : { Kind: 'grpc', GRPC: {} };
@@ -131,12 +152,14 @@ function InboundFields({ inbound, outbound, initialTransport, initialSecurity, d
   initialTransport: OrdinaryTransport;
   initialSecurity: OrdinarySecurity | null;
   disabled: boolean;
-  onSubmit: (tag: string, listen: string, port: number, outboundTag: string, kind: TransportChoice, path: string, serviceName: string, security: OrdinarySecurity | null) => void;
+  onSubmit: (tag: string, listen: string, port: number, outboundTag: string, kind: TransportChoice, path: string, serviceName: string, security: OrdinarySecurity | null, domainStrategy: string | undefined) => void;
 }) {
   const [tag, setTag] = useState(inbound?.tag ?? '');
   const [listen, setListen] = useState(typeof inbound?.listen === 'string' ? inbound.listen : '');
   const [port, setPort] = useState(inbound?.port == null ? '' : String(inbound.port));
   const [outboundTag, setOutboundTag] = useState(outbound?.tag ?? 'direct');
+  const initialDomainStrategy = editableDomainStrategy(outbound);
+  const [domainStrategy, setDomainStrategy] = useState(initialDomainStrategy ?? '');
   const [kind, setKind] = useState<TransportChoice>(initialTransport.kind);
   const [path, setPath] = useState(initialTransport.kind === 'ws' ? initialTransport.path : '/');
   const [serviceName, setServiceName] = useState(initialTransport.kind === 'grpc' ? initialTransport.serviceName : '');
@@ -166,11 +189,20 @@ function InboundFields({ inbound, outbound, initialTransport, initialSecurity, d
       </> : null}
     </>}
     <label>直接出站标签<input value={outboundTag} onChange={event => setOutboundTag(event.target.value)} /></label>
+    {initialDomainStrategy === null ? <p role="status">已保存的直接出站域名解析配置超出普通表单的编辑范围。原值保留，请在高级 JSON 编辑中修改。</p> : <>
+      <label>域名解析地址族<select value={domainStrategy} onChange={event => setDomainStrategy(event.target.value)}>
+        {directDomainStrategies.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+        {!directDomainStrategies.some(([value]) => value === initialDomainStrategy) ?
+          <option value={initialDomainStrategy} disabled>不支持（原值：{JSON.stringify(initialDomainStrategy)}）</option> : null}
+      </select></label>
+      <p className="muted">使用节点原有系统 DNS。仅 IPv4/IPv6 在所选族无记录、查询失败或拨号失败时不改走另一族；优先 IPv4/IPv6 查询两族，可使用另一可用地址族。直接填写的 IP 地址不强制换族。校验配置不代表已应用或节点 DNS 可达。</p>
+    </>}
     {port && !validPort ? <p role="alert">监听端口须为 1 至 65535 的整数。</p> : null}
     {!validPath ? <p role="alert">WebSocket 须填写以 / 开头的普通路径，不含查询、片段或需编码的字符。</p> : null}
     <button type="button" disabled={!tag.trim() || !listen.trim() || !validPort || !outboundTag.trim() || !validPath || !validSecurity}
       onClick={() => onSubmit(tag.trim(), listen.trim(), Number(port), outboundTag.trim(), kind, path, serviceName,
-        initialSecurity === null ? null : securityKind === 'tls' ? { kind: 'tls', certificatePath, keyPath } : { kind: 'none' })}>更新本地草稿</button>
+        initialSecurity === null ? null : securityKind === 'tls' ? { kind: 'tls', certificatePath, keyPath } : { kind: 'none' },
+        initialDomainStrategy === null || domainStrategy === initialDomainStrategy ? undefined : domainStrategy)}>更新本地草稿</button>
     <p className="muted">保存后，在<Link to="/clients">客户端</Link>为此节点的入站关联已有身份，再校验已保存草稿。</p>
   </fieldset>;
 }

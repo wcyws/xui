@@ -236,7 +236,7 @@ func checkSingBoxOutbound(out OutboundConfig) error {
 		return unsupported("xmux")
 	case out.Mux != (advanced.MuxConfig{}):
 		return unsupported("mux")
-	case freedom.DomainStrategy != "":
+	case !ordinarySingBoxDomainStrategy(freedom.DomainStrategy):
 		return unsupported("freedom.domain_strategy")
 	case freedom.Redirect != "":
 		return unsupported("freedom.redirect")
@@ -264,6 +264,17 @@ func checkSingBoxOutbound(out OutboundConfig) error {
 		return unsupported("blackhole")
 	}
 	return nil
+}
+
+// The shared typed string is interpreted by the selected Core. Xray's
+// DomainStrategy spellings are not aliases for the pinned sing-box options.
+func ordinarySingBoxDomainStrategy(strategy string) bool {
+	switch strategy {
+	case "", "ipv4_only", "ipv6_only", "prefer_ipv4", "prefer_ipv6":
+		return true
+	default:
+		return false
+	}
 }
 
 func emptySingBoxSockopt(settings advanced.SockoptConfig) bool {

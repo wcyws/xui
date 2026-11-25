@@ -15,6 +15,7 @@ const vite = await createServer({
 const proofDir = process.env.XUI_WS_PROOF_DIR;
 const grpcProofDir = process.env.XUI_GRPC_PROOF_DIR;
 const tlsProofDir = process.env.XUI_TLS_PROOF_DIR;
+const directProofDir = process.env.XUI_DIRECT_FORM_DIR;
 const path = '/ws-w07/edge+A;v=2';
 const serviceName = '  w07-grpc.leaf  ';
 let renderer;
@@ -43,11 +44,14 @@ try {
   await change('直接出站标签', 'w07-direct');
   assert.equal(control('传输方式', 'select').props.value, 'raw');
   assert.equal(control('WebSocket 路径'), undefined);
+  assert.ok(control('域名解析地址族', 'select'), 'ordinary direct DNS family selector is missing');
+  assert.equal(control('域名解析地址族', 'select').props.value, '');
   await click();
   const raw = submissions.at(-1);
   assert.equal(raw.inbounds[0].id, 'inbound-1');
   assert.deepEqual(raw.inbounds[0].transport, { Kind: 'raw', Raw: {} });
   assert.equal(raw.inbounds[0].default_outbound_id, raw.outbounds[0].id);
+  assert.deepEqual(raw.outbounds[0].freedom, {});
 
   await open(raw);
   await change('传输方式', 'ws', 'select');
@@ -275,6 +279,86 @@ try {
     assert.deepEqual(submissions.at(-1).inbounds[0], { ...unsupported.inbounds[0], tag: 'explicit-tag-change' });
   }
   console.log('sing-box RAW TLS form: explicit None/TLS, exact absolute pair, no automatic downgrade, same-node metadata and unsupported safety fields preserved: PASS');
+
+  // Use the same real local-submit seam for the direct DNS choices. These
+  // submissions are also inputs to the production HTTP/SQLite proof.
+  const saveDirectFixture = (name, submitted) => {
+    if (directProofDir) writeFileSync(join(directProofDir, `form-${name}-patch.json`), JSON.stringify(submitted), { mode: 0o600 });
+  };
+  await open({ inbounds: [], outbounds: [] });
+  await change('入站标签', 'w2294-in');
+  await change('监听 IP', '127.0.0.1');
+  await change('监听端口', '38441');
+  await change('直接出站标签', 'w2294-direct');
+  const selectFamily = () => control('域名解析地址族', 'select');
+  assert.deepEqual(selectFamily().findAllByType('option').map(option => [option.props.value, option.children.join('')]), [
+    ['', '默认（节点系统解析，原行为）'], ['ipv4_only', '仅 IPv4（查询 A）'], ['ipv6_only', '仅 IPv6（查询 AAAA）'],
+    ['prefer_ipv4', '优先 IPv4（查询两族）'], ['prefer_ipv6', '优先 IPv6（查询两族）'],
+  ]);
+  const help = JSON.stringify(renderer.toJSON());
+  assert.match(help, /节点.*系统 DNS/);
+  assert.match(help, /仅.*另一族/);
+  assert.match(help, /优先.*另一.*族/);
+  assert.match(help, /IP.*不.*换族/);
+  assert.match(help, /校验.*不代表.*应用/);
+  await click();
+  const unsetDirect = submissions.at(-1);
+  assert.deepEqual(unsetDirect.outbounds[0].freedom, {});
+  saveDirectFixture('unset', unsetDirect);
+  await open(unsetDirect);
+  for (const strategy of ['ipv4_only', 'ipv6_only', 'prefer_ipv4', 'prefer_ipv6']) {
+    const beforeChoice = submissions.length;
+    await change('域名解析地址族', strategy, 'select');
+    assert.equal(submissions.length, beforeChoice, 'select is local until explicit update');
+    await click();
+    const selected = submissions.at(-1);
+    assert.deepEqual(selected, { ...unsetDirect, outbounds: [{ ...unsetDirect.outbounds[0], freedom: { domain_strategy: strategy } }] });
+    saveDirectFixture(strategy, selected);
+    await open(selected);
+    assert.equal(selectFamily().props.value, strategy, 'reopen keeps exact selected strategy');
+  }
+  // Clear just the strategy, not the direct outbound or its default reference.
+  await change('域名解析地址族', '', 'select');
+  await click();
+  assert.deepEqual(submissions.at(-1), unsetDirect);
+  saveDirectFixture('cleared', submissions.at(-1));
+
+  const unsupportedDirect = {
+    inbounds: [{ ...unsetDirect.inbounds[0], advertised_address: 'kept.example.test' }],
+    outbounds: [{ ...unsetDirect.outbounds[0], freedom: { redirect: 'kept:1796', domain_strategy: 'UseIPv4' }, send_through: '127.0.0.10' }],
+  };
+  await open(unsupportedDirect);
+  assert.equal(selectFamily().props.value, 'UseIPv4');
+  const unsupportedOption = selectFamily().findAllByType('option').find(option => option.props.value === 'UseIPv4');
+  assert.ok(unsupportedOption?.props.disabled);
+  assert.match(unsupportedOption.children.join(''), /不支持.*UseIPv4/);
+  await click();
+  assert.deepEqual(submissions.at(-1), unsupportedDirect, 'untouched unsupported value is preserved');
+  await change('域名解析地址族', 'prefer_ipv6', 'select');
+  await click();
+  assert.deepEqual(submissions.at(-1), { ...unsupportedDirect, outbounds: [{ ...unsupportedDirect.outbounds[0],
+    freedom: { redirect: 'kept:1796', domain_strategy: 'prefer_ipv6' } }] });
+  await open(submissions.at(-1));
+  await change('域名解析地址族', '', 'select');
+  await click();
+  assert.deepEqual(submissions.at(-1), { ...unsupportedDirect, outbounds: [{ ...unsupportedDirect.outbounds[0], freedom: { redirect: 'kept:1796' } }] });
+
+  const advancedShape = { ...unsetDirect, outbounds: [{ ...unsetDirect.outbounds[0], freedom: null }] };
+  await open(advancedShape);
+  assert.equal(selectFamily(), undefined);
+  assert.match(JSON.stringify(renderer.toJSON()), /直接出站.*原值保留/);
+  await click();
+  assert.deepEqual(submissions.at(-1), advancedShape);
+
+  for (const [file, expected] of [[process.env.XUI_DIRECT_REOPEN_FROM, 'prefer_ipv6'], [process.env.XUI_DIRECT_UNKNOWN_REOPEN_FROM, 'UseIPv4']]) {
+    if (!file) continue;
+    const saved = JSON.parse(readFileSync(file, 'utf8')).draft.document;
+    await open(saved);
+    assert.equal(selectFamily().props.value, expected);
+    await click();
+    assert.deepEqual(submissions.at(-1), { inbounds: saved.inbounds, outbounds: saved.outbounds }, 'HTTP GET reopened and resubmitted without modifying other fields');
+  }
+  console.log('sing-box direct DNS: exact four choices, default unset, explicit local submit/clear, unsupported/other saved fields preserved: PASS');
 } finally {
   if (renderer) await act(async () => renderer.unmount());
   await vite.close();
