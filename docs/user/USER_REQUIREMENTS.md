@@ -27,7 +27,7 @@
 
 ### 测试资源与宿主边界
 
-本节是高优先级用户授权，所有 XUI Role 及继任必须遵守。Supervisor 按本节安排在途和后续任务，较早的任务、派工或临时授权不得扩大此处权限。资源实际状态及保管见 [STATUS](../core/STATUS.md#测试资源与保管)。[用户原话](../archive/2026-11-25_USER_NAS_VM_RESOURCE_SCOPE.md)
+本节是所有 XUI Role 在任何时候都必须遵守的高优先级边界，适用于 Supervisor、Reviewer、PM、Worker、获准的辅助角色及各自继任。派工、执行、暂停后恢复、换任和清理都沿用本节。Supervisor 按本节调度，直接管理者在派工和交接时向受影响的执行者传达现行版本。派工、旧交接包以及工具或账号具备的权限都不能扩大用户授权。资源实际状态及保管见 [STATUS](../core/STATUS.md#测试资源与保管)。[用户原话](../archive/2026-11-25_USER_NAS_VM_RESOURCE_SCOPE.md)
 
 - **NAS 宿主。** 宿主 `10.1.2.2` 上的直接文件写入仅限 `/volume2/docker/test/` 下由 XUI 创建的对象。禁止直接修改其他目录、文件、数据、网络、权限或系统设置，禁止在宿主安装软件、重启用户服务、改 Docker daemon、直接编辑 Docker 数据目录或全局 prune。sudo 和 Docker 管理能力不扩大授权。经 NAS 宿主管理官方 Docker，仅限获准的中心 UI 部署测试，且使用最小权限。禁止 `--privileged`、等价扩权及借宿主根或 Docker socket 改动宿主。收尾时一并核对 `/volume2/docker/test/` 下的 XUI 文件、目录，以及 XUI 自建的 Docker 容器、镜像和 Compose 项目。核实归属、在用引用、后续用途和恢复依赖；确认以后不用的对象按准确路径或 Docker/UGOS 正常入口逐项清理。在用、有明确后续用途、交付或恢复所需，以及指定保全的对象保留并注明依据；归属或依赖未查清的先保留。用户及其他项目的对象、共享卷和网络保持原边界。gateway 容器 `10.1.2.3` 的调查授权仅限只读。[NAS 原授权与测试环境保留](../archive/2026-11-06_USER_NAS_RETENTION_CORRECTION.md) · [gateway 调查授权](../archive/2026-11-21_USER_RESUME_AUTONOMY.md#11-月-24-日的界面与试用方式)
 - **容器内的正常开发。** 获准的容器内操作对已授权挂载或 Docker 存储产生的间接变化，不算直接修改 NAS。容器内其他项目的正常开发照常进行。不得借容器绕过宿主的直接操作限制。

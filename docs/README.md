@@ -5,7 +5,7 @@
 
 ## 唯一启动链
 
-1. 完整读本文件、[当前用户要求](user/USER_REQUIREMENTS.md)，再按[Role 规则读取范围](core/DELIVERY.md#读取范围)读通用规则；表内触发已成立时，启动当次补齐对应完整章节。
+1. 完整读本文件、[当前用户要求](user/USER_REQUIREMENTS.md)，其中[测试资源与宿主边界](user/USER_REQUIREMENTS.md#测试资源与宿主边界)对所有岗位持续有效。再按[Role 规则读取范围](core/DELIVERY.md#读取范围)读通用规则；表内触发已成立时，启动当次补齐对应完整章节。
 2. 进入自己的 route，读取它点名的 current 内容；只读表内指定章节时，用标题定位到下一同级标题，不把链接所在文件全部展开。
 3. 核实际用户及自有 HOME/CODEX_HOME/认证、model/effort/权限、assigned cwd/branch/HEAD、允许路径；fetch 并核相关 GitHub 与 Role 最新 turn，确认任务未重复、依赖真实存在；按[本任工作区间](core/DELIVERY.md#本任工作区间)确认范围、结束条件及提前反思信号，再执行。
 
