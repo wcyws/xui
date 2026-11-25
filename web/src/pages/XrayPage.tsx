@@ -276,6 +276,7 @@ function DraftEditor({ nodeId, onBusy, coreBusy, onCorePending, onCoreRead }: { 
         <button type="button" disabled={editorDisabled || !view} onClick={compare}>与最近确认应用的版本比较</button>
         {singBox ? <span>sing-box 业务配置应用暂不可用。</span> : <Link className="link-button" to={`/deployments?node_id=${encodeURIComponent(nodeId)}`}>前往部署应用</Link>}
       </div>
+      {savedSingBox ? <p className="muted">sing-box 校验读取本次后端已保存草稿：若为普通 RAW TLS，则在所选节点运行固定官方 sing-box 1.14.4 校验；无 TLS 则仍由中心官方校验。结果仅对应本次保存态，不表示已应用。</p> : null}
       {view ? <DraftImport nodeId={nodeId} disabled={editorDisabled} hasLocalEdits={changed.length > 0} onConfirm={(file, format) => { void importDraft(file, format); }} /> : null}
       {view && !singBox ? <RelayPanel client={client} view={view} disabled={!!pending || warpBusy || presetBusy || changed.length > 0} onBusy={relayPending} onSaved={acceptView} /> : null}
       {view ? <DraftRevisionsPanel nodeId={nodeId} disabled={editorDisabled} onRestore={restore} /> : null}
@@ -394,9 +395,11 @@ function DraftEditor({ nodeId, onBusy, coreBusy, onCorePending, onCoreRead }: { 
       </> : null}
       {validation ? <section aria-label="已保存草稿校验">
         <h3>已保存草稿校验</h3>
-        <Pill tone={validation.valid ? 'good' : 'bad'}>{savedSingBox
-          ? (validation.valid ? 'sing-box 1.14.4 官方校验通过' : 'sing-box 草稿校验失败')
-          : (validation.valid ? '模型校验通过' : '模型校验失败')}</Pill>
+        <Pill tone={validation.valid ? 'good' : 'bad'}>{!validation.valid && validation.findings?.some((finding) => finding.code === 'singbox.config_rejected')
+          ? 'sing-box 官方校验拒绝'
+          : savedSingBox
+            ? (validation.valid ? 'sing-box 1.14.4 官方校验通过' : 'sing-box 草稿校验失败')
+            : (validation.valid ? '模型校验通过' : '模型校验失败')}</Pill>
         <p className="muted">本次校验读取后端已保存状态。编译与节点应用需另行确认。</p>
         <pre className="draft-json">{jsonText(validation)}</pre>
       </section> : null}

@@ -21,9 +21,11 @@ try {
   const { restApiClient } = await vite.ssrLoadModule('/src/api/restApiClient.ts');
   if (process.env.XUI_SINGBOX_TLS_ONLY === '1') {
     // Only HTTP transport is simulated here; when supplied, the readback and
-    // 503 error are the actual production router/SQLite proof artifacts.
+    // three validation outcomes are actual router/SQLite/SSH proof artifacts.
     const timestamp = '2026-11-25T08:12:34Z';
-    const view = process.env.XUI_TLS_REOPEN_FROM ? parse(readFileSync(process.env.XUI_TLS_REOPEN_FROM, 'utf8')) : {
+    const targetProof = process.env.XUI_TLS_TARGET_PROOF_DIR;
+    const proof = name => parse(readFileSync(`${targetProof}/${name}`, 'utf8'));
+    const view = targetProof ? proof('draft-view.json') : process.env.XUI_TLS_REOPEN_FROM ? parse(readFileSync(process.env.XUI_TLS_REOPEN_FROM, 'utf8')) : {
       draft: { node_id: 'tls-page-node', draft_version: 7, created_at: timestamp, updated_at: timestamp, last_applied_revision: '',
         document: { schema_version: 'xui-draft/v1', core: { core_type: 'sing-box', target_version: '1.14.4', api_address: '127.0.0.1:23110' },
           inbounds: [{ id: 'ib-orchid', tag: 'orchid-page', protocol: 'vless', port: 23109, listen: '127.0.0.1', default_outbound_id: 'ob-orchid',
@@ -35,11 +37,17 @@ try {
     const nodeId = stored.node_id;
     const path = `/api/v1/nodes/${encodeURIComponent(nodeId)}/draft`;
     const validationError = process.env.XUI_TLS_VALIDATE_ERROR_FROM ? parse(readFileSync(process.env.XUI_TLS_VALIDATE_ERROR_FROM, 'utf8')) : {
-      code: 'UNAVAILABLE', message: 'TLS 证书与私钥路径指向目标节点文件，本次未能在节点侧执行 sing-box 1.14.4 官方校验。',
+      code: 'UNAVAILABLE', message: 'TLS 证书与私钥路径指向目标节点文件，本次未能在所选节点执行 sing-box 1.14.4 官方校验。',
     };
     const calls = [];
     const response = (data, status = 200) => new Response(stringify(data), { status });
     const envelope = data => ({ ok: true, request_id: 'tls-page-proof', data });
+    const passed = targetProof ? proof('paired-response.json') : envelope({ valid: true, findings: [] });
+    const rejected = targetProof ? proof('wrong-key-response.json') : envelope({ valid: false, findings: [{
+      severity: 'error', code: 'singbox.config_rejected', path: 'config', message: '所选节点的 sing-box 1.14.4 官方校验拒绝本次编译配置。',
+    }] });
+    const unavailable = targetProof ? proof('missing-binary-response.json') : { ok: false, request_id: 'tls-node-check-unavailable', error: validationError };
+    let validationResponse = passed;
     globalThis.fetch = async (url, options) => {
       calls.push([url, options]);
       if (url === '/api/v1/nodes') return response(envelope([{ id: nodeId, alias: 'Orchid', host: 'example.test', ssh_port: 22,
@@ -53,7 +61,7 @@ try {
       assert.equal(url, `${path}/validate`);
       assert.equal(options.method, 'POST');
       assert.equal(options.body, '{}');
-      return response({ ok: false, request_id: 'tls-node-check-unavailable', error: validationError }, 503);
+      return response(validationResponse, validationResponse.ok ? 200 : 503);
     };
     const mount = async () => act(async () => {
       renderer = create(React.createElement(ApiProvider, { client: restApiClient },
@@ -90,15 +98,42 @@ try {
     assert.equal(control('安全方式', 'select').props.value, 'tls');
     assert.equal(control('证书文件路径').props.value, nextCert);
     assert.equal(control('私钥文件路径').props.value, originalCert.keyFile);
+    const markup = () => JSON.stringify(renderer.toJSON());
+    assert.match(markup(), /仅保存引用，不上传证书或私钥/);
+    assert.match(markup(), /保存草稿后.*校验已保存草稿.*所选节点/);
+    assert.doesNotMatch(markup(), /节点侧官方校验暂不可用/);
+
+    // Replay the exact production saved state and actual responses, even if
+    // the page's previous readback has become stale. A local form edit must
+    // not be sent as the validation input or decide the execution location.
+    if (targetProof) stored = view.draft;
     const saved = stringify(stored);
+    const afterSave = calls.length;
+    await act(async () => control('安全方式', 'select').props.onChange({ target: { value: 'none' } }));
+    await click('更新本地草稿');
+    assert.equal(calls.length, afterSave);
     await click('校验已保存草稿');
-    const markup = JSON.stringify(renderer.toJSON());
-    assert.match(markup, /草稿操作失败/);
-    assert.ok(markup.includes(validationError.message));
-    assert.doesNotMatch(markup, /官方校验通过|模型校验通过/);
+    assert.match(markup(), /sing-box 1\.14\.4 官方校验通过/);
+    assert.match(markup(), /本次后端.*普通 RAW TLS.*所选节点.*无 TLS.*中心/);
+    assert.doesNotMatch(markup(), /所选节点官方校验通过|草稿操作失败/);
+    validationResponse = rejected;
+    await click('校验已保存草稿');
+    assert.match(markup(), /sing-box 官方校验拒绝/);
+    assert.ok(markup().includes(rejected.data.findings[0].message));
+    assert.doesNotMatch(markup(), /官方校验通过|草稿操作失败/);
+    validationResponse = unavailable;
+    await click('校验已保存草稿');
+    assert.match(markup(), /草稿操作失败/);
+    assert.ok(markup().includes(unavailable.error.message));
+    assert.doesNotMatch(markup(), /官方校验通过|模型校验通过|sing-box 官方校验拒绝/);
+    assert.equal(renderer.root.findAll(entry => entry.props['aria-label'] === '已保存草稿校验').length, 0);
+    validationResponse = passed;
+    await click('校验已保存草稿');
+    assert.match(markup(), /sing-box 1\.14\.4 官方校验通过/);
+    assert.doesNotMatch(markup(), /草稿操作失败/);
     assert.equal(button('编译已保存草稿').props.disabled, false);
     assert.equal(stringify(stored), saved);
-    console.log('sing-box RAW TLS page: local update → normal REST Save → reopen → exact 503 error, no official-success report (HTTP transport simulated): PASS');
+    console.log(`sing-box RAW TLS page: Save/reopen, saved-only validation → pass/reject/unavailable/pass with stale results cleared (HTTP transport simulated${targetProof ? ', actual production response artifacts' : ''}): PASS`);
   } else if (process.env.XUI_DRAFT_EXPORT_ONLY === '1') {
     const { runDraftExportPageTest } = await import('./DraftExport.component.test.mjs');
     await runDraftExportPageTest(vite);

@@ -161,7 +161,7 @@ function InboundFields({ inbound, outbound, initialTransport, initialSecurity, d
       {securityKind === 'tls' ? <>
         <label>证书文件路径<input value={certificatePath} onChange={event => setCertificatePath(event.target.value)} /></label>
         <label>私钥文件路径<input value={keyPath} onChange={event => setKeyPath(event.target.value)} /></label>
-        <p className="muted">填写目标节点现有的绝对文件路径，仅保存引用，不上传证书或私钥。节点侧官方校验暂不可用。</p>
+        <p className="muted">填写目标节点现有的绝对文件路径，仅保存引用，不上传证书或私钥。保存草稿后点击「校验已保存草稿」，查看本次所选节点官方校验的实际结果。</p>
         {kind !== 'raw' ? <p role="alert">普通 TLS 仅支持 RAW（TCP）；请恢复 RAW 或明确选择 None。</p> : !validSecurity ? <p role="alert">证书与私钥均须填写绝对路径。</p> : null}
       </> : null}
     </>}
