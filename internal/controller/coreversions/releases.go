@@ -66,12 +66,15 @@ func listVersions(coreType string) Versions {
 	return Versions{Versions: versions, ReadAt: time.Now().UTC()}
 }
 
-func NormalizeVersion(v string) (string, error) {
+func NormalizeVersion(coreType, v string) (string, error) {
 	version := strings.TrimPrefix(v, "v")
-	if _, ok := catalog.Lookup(catalog.Xray, version); ok {
+	if _, ok := catalog.Lookup(coreType, version); ok {
 		return version, nil
 	}
-	return "", derrors.New(derrors.CodeInvalid, "unsupported exact Xray target version")
+	if coreType == catalog.Xray {
+		return "", derrors.New(derrors.CodeInvalid, "unsupported exact Xray target version")
+	}
+	return "", derrors.New(derrors.CodeInvalid, "unsupported exact Core target version")
 }
 
 func GetOfficialVersions(ctx context.Context, client *http.Client) (OfficialVersions, error) {

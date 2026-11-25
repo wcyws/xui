@@ -285,9 +285,9 @@ function DraftEditor({ nodeId, onBusy, coreBusy, onCorePending, onCoreRead }: { 
         <pre className="draft-json">{jsonText({ code: error.code, request_id: error.requestId, details: error.details })}</pre>
       </> : null}
       {view && texts ? <>
-        {!singBox ? <details className="editor-group"><summary>内核版本</summary>
-        <CoreVersionPanel client={client} nodeId={nodeId} coreText={texts.core} savedTarget={view.draft.document.core.target_version} disabled={!!pending || relayBusy || warpBusy || coreBusy || presetBusy} onPending={onCorePending} onSubmit={(text) => editGroup('core', text)} />
-        </details> : null}
+        <details className="editor-group"><summary>内核版本</summary>
+        <CoreVersionPanel key={singBox ? 'sing-box' : 'xray'} core={singBox ? 'sing-box' : 'xray'} client={client} nodeId={nodeId} coreText={texts.core} savedCore={view.draft.document.core.core_type} savedTarget={view.draft.document.core.target_version} disabled={!!pending || relayBusy || warpBusy || coreBusy || presetBusy} onPending={onCorePending} onSubmit={(text) => editGroup('core', text)} />
+        </details>
         <p role="status">{changed.length ? '本地修改尚未保存。' : saved ? (savedSingBox ? '草稿已保存到中心。' : '草稿已保存到中心。应用到节点前，请手动下发。') : '已读取中心草稿，尚未确认节点已应用。'}</p>
         <p className="muted">重新读取会替换本地修改。保存只替换已修改的分组。校验和编译独立读取中心已保存草稿，不会保存本地修改。</p>
         <dl className="kv">

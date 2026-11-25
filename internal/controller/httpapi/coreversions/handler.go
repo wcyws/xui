@@ -17,7 +17,7 @@ type Provider interface {
 	Versions(context.Context, string) (domain.Versions, error)
 	VersionsForBootstrap(context.Context, string) (domain.Versions, error)
 	Official(context.Context, string) (domain.OfficialVersions, error)
-	Install(context.Context, string, string) (contracttask.Task, error)
+	Install(context.Context, string, string, string) (contracttask.Task, error)
 }
 
 func NewHandler(p Provider, action string) http.Handler {
@@ -61,12 +61,17 @@ func NewHandler(p Provider, action string) http.Handler {
 				common.WriteAPIResultContext(w, r.Context(), result.Err[contracttask.Task](err))
 				return
 			}
-			v, err := domain.ParseVersion(raw)
+			coreType, err := readCoreType(r)
 			if err != nil {
 				common.WriteAPIResultContext(w, r.Context(), result.Err[contracttask.Task](err))
 				return
 			}
-			t, err := p.Install(r.Context(), r.PathValue("id"), v)
+			v, err := domain.ParseVersion(raw, coreType)
+			if err != nil {
+				common.WriteAPIResultContext(w, r.Context(), result.Err[contracttask.Task](err))
+				return
+			}
+			t, err := p.Install(r.Context(), r.PathValue("id"), coreType, v)
 			if err != nil {
 				common.WriteAPIResultContext(w, r.Context(), result.Err[contracttask.Task](err))
 				return

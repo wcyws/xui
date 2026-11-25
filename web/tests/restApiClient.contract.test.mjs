@@ -98,6 +98,11 @@ try {
     globalThis.fetch = async (...args) => { calls.push(args); return new Response(JSON.stringify({ ok: true, request_id: 'core-install', data: task }), { status: 202 }); };
     assert.deepEqual(await restApiClient.installCore(task.node_id, '26.9.9'), { ok: true, value: task });
     assert.equal(calls.at(-1)[0], '/api/v1/nodes/worker%2Ffir/core/install');assert.deepEqual(JSON.parse(calls.at(-1)[1].body), { version: '26.9.9' });
+    const singBoxTask = { ...task, payload: { core_type: 'sing-box', version: '1.14.4' } };
+    globalThis.fetch = async (...args) => { calls.push(args); return new Response(JSON.stringify({ ok: true, request_id: 'sing-box-install', data: singBoxTask }), { status: 202 }); };
+    assert.deepEqual(await restApiClient.installCore(task.node_id, '1.14.4', 'sing-box'), { ok: true, value: singBoxTask });
+    assert.equal(calls.at(-1)[0], '/api/v1/nodes/worker%2Ffir/core/install?core=sing-box');
+    assert.deepEqual(JSON.parse(calls.at(-1)[1].body), { version: '1.14.4' });
     globalThis.fetch = async () => new Response(JSON.stringify({ ok: true, request_id: 'bad-core', data: { ...task, node_id: 'other' } }), { status: 202 });
     assert.equal((await restApiClient.installCore(task.node_id, '26.9.9')).ok, false);
 

@@ -926,8 +926,9 @@ class RestApiClient implements ApiClient {
       v.versions.every(r => isObject(r) && isNonEmptyString(r.tag) && typeof r.prerelease === 'boolean' &&
         isTimestamp(r.published_at) && typeof r.supported === 'boolean'));
   }
-  installCore(nodeId: string, version: string): Promise<Result<TaskRecord>> {
-    return onboardingRequest(`${NODES_PATH}/${encodeURIComponent(nodeId)}/core/install`, 'POST', (v): v is TaskRecord => { const t = parseTaskRecord(v); return t !== null && t.node_id === nodeId && t.kind === 'node.core.install' && t.status === 'queued'; }, { version }, 202);
+  installCore(nodeId: string, version: string, core?: VersionedCore): Promise<Result<TaskRecord>> {
+    const query = core === 'sing-box' ? '?core=sing-box' : '';
+    return onboardingRequest(`${NODES_PATH}/${encodeURIComponent(nodeId)}/core/install${query}`, 'POST', (v): v is TaskRecord => { const t = parseTaskRecord(v); return t !== null && t.node_id === nodeId && t.kind === 'node.core.install' && t.status === 'queued'; }, { version }, 202);
   }
   bootstrapNode(nodeId: string, input: BootstrapInput): Promise<Result<TaskRecord>> {
     return onboardingRequest(`${NODES_PATH}/${encodeURIComponent(nodeId)}/bootstrap`, 'POST', (v): v is TaskRecord => { const task = parseTaskRecord(v); return task !== null && task.node_id === nodeId && task.status === 'queued'; }, input, 202);

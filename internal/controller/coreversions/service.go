@@ -85,8 +85,8 @@ func (s *Service) Official(ctx context.Context, coreType string) (OfficialVersio
 	}
 	return readOfficialVersions(ctx, s.client, coreType)
 }
-func (s *Service) Install(ctx context.Context, node, version string) (contracttask.Task, error) {
-	p, err := BuildPlan(node, version)
+func (s *Service) Install(ctx context.Context, node, coreType, version string) (contracttask.Task, error) {
+	p, err := BuildPlan(node, coreType, version)
 	if err != nil {
 		return contracttask.Task{}, err
 	}
@@ -201,7 +201,7 @@ func (s *Service) HandleTask(ctx context.Context, t contracttask.Task) error {
 	return errors.Join(feedbackErr, persistErr)
 }
 func validReceipt(p Plan, r Result) bool {
-	if r.NodeID != p.NodeID || r.CoreType != "xray" || r.Version != p.Version || r.ReleaseID != p.ReleaseID || r.SourceCommit != p.SourceCommit || r.PlanID != p.PlanID {
+	if r.NodeID != p.NodeID || r.CoreType != p.TargetCore() || r.Version != p.Version || r.ReleaseID != p.ReleaseID || r.SourceCommit != p.SourceCommit || r.PlanID != p.PlanID {
 		return false
 	}
 	switch r.Phase {
@@ -230,7 +230,7 @@ func validReceipt(p Plan, r Result) bool {
 			return false
 		}
 		a := p.Assets[*r.Architecture]
-		return *r.ArchiveSHA256 == a.ArchiveSHA256 && *r.BinarySHA256 == a.BinarySHA256 && *r.ActualVersion == p.Version && *r.BinaryPath == filepath.Join("/opt/xui/cores/xray", p.Version, "xray") && (*r.Installed == (r.Outcome == "installed"))
+		return *r.ArchiveSHA256 == a.ArchiveSHA256 && *r.BinarySHA256 == a.BinarySHA256 && *r.ActualVersion == p.Version && *r.BinaryPath == filepath.Join("/opt/xui/cores", p.TargetCore(), p.Version, p.TargetCore()) && (*r.Installed == (r.Outcome == "installed"))
 	default:
 		return false
 	}

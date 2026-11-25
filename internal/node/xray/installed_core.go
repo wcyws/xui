@@ -65,21 +65,4 @@ func BuildCoreInstallPlan(node, version string) (CoreInstallPlan, error) {
 	return catalog.BuildXrayInstallPlan(node, version)
 }
 
-type CoreInstallReceipt struct {
-	NodeID        string  `json:"node_id"`
-	CoreType      string  `json:"core_type"`
-	Version       string  `json:"version"`
-	ReleaseID     int64   `json:"release_id"`
-	SourceCommit  string  `json:"source_commit"`
-	PlanID        string  `json:"plan_id"`
-	Phase         string  `json:"phase"`
-	Outcome       string  `json:"outcome"`
-	Architecture  *string `json:"architecture"`
-	ArchiveSHA256 *string `json:"archive_sha256"`
-	BinaryPath    *string `json:"binary_path"`
-	BinarySHA256  *string `json:"binary_sha256"`
-	ActualVersion *string `json:"actual_version"`
-	Installed     *bool   `json:"installed"`
-	SSHExitCode   *int    `json:"ssh_exit_code"`
-	ErrorCode     *string `json:"error_code"`
-}
+type CoreInstallReceipt = catalog.InstallReceipt

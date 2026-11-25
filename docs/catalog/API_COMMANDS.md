@@ -48,7 +48,7 @@
 | PATCH | `/api/v1/nodes/{node}/clients/{client}` | C02-F31 | C09-F05 | PM04 |
 | POST | `/api/v1/clients/{id}/traffic/reset` | C02-F32：bodyless，path唯一目标/common envelope | C23-F08：HTTP202真实queued九字段Task（client.traffic.reset）；提交后原F12，原Task GET手动读本次安全结果 | PM10；[完整reset/Task合同](../pm/PM10/workers/client-b-reset.md) |
 | GET | `/api/v1/nodes/{id}/runtime` | C02-F33 | C18-F07 | PM07 |
-| POST | `/api/v1/nodes/{id}/core/install` | C02-F34，strict `{version}` | C18-F04，受理前fixed plan/真实Node/依赖，原202 queued Task | PM07；[#2165 正常版本合同](#正常-core-版本更新-2165)，与Save/Push分开 |
+| POST | `/api/v1/nodes/{id}/core/install` | C02-F34，`core=xray\|sing-box`（省略为 Xray），strict `{version}` | C18-F04，受理前fixed plan/真实Node/依赖，原202 queued Task | PM07；[#2165 正常版本合同](#正常-core-版本更新-2165)，与Save/Push分开 |
 | GET | `/api/v1/nodes/{id}/traffic` | C02-F37：bodyless/path唯一目标 | C23-F04：按需SSH持久四scope与read_at；不采集/入账 | PM10；[完整合同](../pm/PM10/workers/node-a-traffic.md) |
 | POST | `/api/v1/nodes/{id}/traffic/reset` | C02-F38：bodyless/path唯一目标 | C23-F06：HTTP202原queued九字段Task；手动读取本次commit与执行结果 | PM10；[完整合同](../pm/PM10/workers/node-a-traffic.md) |
 | GET | `/api/v1/clients/{id}/traffic` | C02-F40：bodyless/common envelope | C23-F05：同库身份检查→原Ledger；Usage空/零与全部水位 | PM10 |
@@ -127,9 +127,9 @@
 
 ### 固定内核目录与安装 #2275
 
-版本与官方列表的 `core=xray|sing-box` 分别读各核记录，省略时为 Xray。固定列表为 `{versions:[{version,tag,source_commit,prerelease,release_id}],read_at}`。使用 `bootstrap=true` 可读取所选内核每一适用目标的 `node_release` 和实际 `available`。新建 Xray 26.11.9 固定 `v0.1.7-pm07.3`，原 .2 的明确失败重试须匹配原 Node、Task 与 Plan。新建 sing-box 1.14.4 管理初始化固定 `v0.1.7-pm07.5`，历史 .1 和 .4 仅供各自原明确失败计划的重试。官方列表返回 `{repository,versions,read_at}`，`supported` 对照该核固定记录。业务下发状态见 [#2271](../pm/PM07/workers/sing-box-2271.md)。
+版本与官方列表的 `core=xray|sing-box` 分别读各核记录，省略时为 Xray。固定列表为 `{versions:[{version,tag,source_commit,prerelease,release_id}],read_at}`。使用 `bootstrap=true` 可读取所选内核每一适用目标的 `node_release` 和实际 `available`。新建 Xray 26.11.9 固定 `v0.1.7-pm07.3`，原 .2 的明确失败重试须匹配原 Node、Task 与 Plan。新建 sing-box 1.14.4 管理初始化固定 `v0.1.7-pm07.6`，历史 .1、.4、.5 仅供各自原明确失败计划的重试。官方列表返回 `{repository,versions,read_at}`，`supported` 对照该核固定记录。业务下发状态见 [#2271](../pm/PM07/workers/sing-box-2271.md)。
 
-原 `POST /api/v1/nodes/{id}/core/install` 使用 `{version}`，裸值与前缀 `v` 均规范到已登记 Xray 版本。Task 样式、实际摘要/版本检查、明确失败和恢复继续按下节原合同。从受管节点升级及从空节点初始化的独立证据取 [#2275](../pm/PM07/workers/xray-26-11-9.md#固定包与独立验收)。
+原 `POST /api/v1/nodes/{id}/core/install` 仍严格使用 `{version}`。不带 selector（或显式 `?core=xray`）保原 Xray 安装；`?core=sing-box` 只接受清单内的 `1.14.4` 或 `v1.14.4`。所选内核与版本必须匹配；不接受任意 URL、架构、摘要或额外 body 字段。private plan 中 sing-box 显式 `core_type:"sing-box"` 及 amd64/arm64 native 官方归档；原 Xray plan 字节/ID 不变。原 Task、实际摘要/版本检查、错误与恢复继续按下节原合同。sing-box 安装只发布或复用 `/opt/xui/cores/sing-box/1.14.4/sing-box`，不切换运行；需要支持本命令的 .6 CLI/Agent，不暗中升级 .5。在 [#2271 显式安装](../pm/PM07/workers/sing-box-2271.md#从中心显式安装官方内核版本) 读取同一原 Task 和实际观察。从受管节点升级 Xray 及从空节点初始化的历史证据取 [#2275](../pm/PM07/workers/xray-26-11-9.md#固定包与独立验收)。
 
 ### 正常 Core 版本更新 #2165
 
@@ -654,7 +654,7 @@ index<len仅可选Usage空/encipherment的服务端条目，两路径替换保�
 | `state.import` | N02-F21 | N12-F04准备交回 | restore_id/package_path → 当前一致staging并冻结；handler不停止/等待自己的Agent，最终N12-F05离线安装由外层CLI执行 |
 | `events.list` | N02-F22 | N12-F02 | Read events |
 | `events.ack` | N02-F23 | N12-F03 | Ack events |
-| `core.install` | N02-F03薄领域adapter | N07-F02 | 本题CLI从private frozen stdin准备两fixed native archive/摘要；原信封返回可信version/path/hash及installed，失败原cause/data保留；下载在连续owner外，零Apply/Stop |
+| `core.install` | N02-F03薄领域adapter | N07-F02 | CLI 从原 private frozen stdin 准备所选内核的两架构固定 native archive/摘要；Agent 核同 Node/内核/计划/原生架构，原信封返回可信version/path/hash及installed，失败原cause/data保留；下载在连续owner外，零Apply/Stop |
 | `core.version-delete` | N02-F03领域adapter | N07-F07 | version → result |
 | `traffic.policy.apply` | N02-F03领域adapter | N08-F04 | 独立A额度/mode及明确reset_policy五字段请求（严格旧四字段仍读且保计划）→ 原八字段安全保存/适用/执行结果；B沿独立eligibility命令 |
 | `traffic.eligibility.apply` | N02-F03领域adapter | N01-F03连续owner→N08-F04/F01/F05 | 精确六字段 → 独立资格保存/当前source适用性/本次执行事实，详见下方#1809合同 |

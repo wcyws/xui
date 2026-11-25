@@ -115,7 +115,7 @@ func TestCoreInstallUsesOriginalTaskSQLiteAndFrozenPrivateInput(t *testing.T) {
 			}
 			disp.Start(ctx)
 			defer disp.Shutdown()
-			task, err := s.Install(ctx, "worker-fir-node", "v26.9.9")
+			task, err := s.Install(ctx, "worker-fir-node", "xray", "v26.9.9")
 			if err != nil || task.Kind != TaskKind || task.Status != contracttask.StatusQueued {
 				t.Fatal(task, err)
 			}
@@ -210,11 +210,11 @@ func (r *releasesTransport) RoundTrip(req *http.Request) (*http.Response, error)
 }
 func TestExactTargetsAndOfficialObservationHaveNoFallback(t *testing.T) {
 	for _, raw := range []string{`{"version":"26.10.17"}`, `{"version":" 26.9.9"}`, `{"version":"26.9.9","arch":"amd64"}`, `{"version":9}`, `null`} {
-		if _, err := ParseVersion([]byte(raw)); err == nil {
+		if _, err := ParseVersion([]byte(raw), "xray"); err == nil {
 			t.Fatal(raw)
 		}
 	}
-	if v, err := ParseVersion([]byte(`{"version":"v26.9.9"}`)); err != nil || v != "26.9.9" {
+	if v, err := ParseVersion([]byte(`{"version":"v26.9.9"}`), "xray"); err != nil || v != "26.9.9" {
 		t.Fatal(v, err)
 	}
 	targets := GetVersions().Versions
@@ -240,7 +240,7 @@ func TestLegacyCoreInstallPlanIDs(t *testing.T) {
 		"26.7.28": "bd89e80035c2540f2ee153cf37b71cfe8e924752a39032ed9c27febbcd42ba9f",
 		"v26.9.9": "1942eb2dad76e9134d1dfd61df1b94d6b8cb504fb70099f3cc027b9fbc1f4379",
 	} {
-		plan, err := BuildPlan("w2275-legacy-fixture", version)
+		plan, err := BuildPlan("w2275-legacy-fixture", "xray", version)
 		if err != nil || plan.PlanID != want {
 			t.Fatalf("legacy %s plan = %+v, %v", version, plan, err)
 		}
@@ -267,7 +267,7 @@ func TestOfficialSingBoxKeepsPrereleaseWithoutOfferingInstallation(t *testing.T)
 		official.Versions[0].Supported || !official.Versions[1].Supported {
 		t.Fatal(official, err)
 	}
-	if _, err := BuildPlan("xray-node", "1.14.4"); err == nil {
+	if _, err := BuildPlan("xray-node", "xray", "1.14.4"); err == nil {
 		t.Fatal("sing-box release was accepted by the Xray install endpoint")
 	}
 }

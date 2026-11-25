@@ -108,7 +108,7 @@ class UnavailableApiClient implements ApiClient {
   confirmHostKey(_nodeId: string, _input: ConfirmHostKeyInput): Promise<Result<HostKeyConfirmation>> { return unavailable(); }
   getCoreVersions(): Promise<Result<CoreVersions>> { return unavailable(); }
   getOfficialCoreVersions(): Promise<Result<OfficialCoreVersions>> { return unavailable(); }
-  installCore(_nodeId: string, _version: string): Promise<Result<TaskRecord>> { return unavailable(); }
+  installCore(_nodeId: string, _version: string, _core?: VersionedCore): Promise<Result<TaskRecord>> { return unavailable(); }
   bootstrapNode(_nodeId: string, _input: BootstrapInput): Promise<Result<TaskRecord>> { return unavailable(); }
   ddNode(_nodeId: string, _input: NodeDDInput): Promise<Result<TaskRecord>> { return unavailable(); }
   resumeNodeDD(_taskId: string, _input: NodeDDResumeInput): Promise<Result<TaskRecord>> { return unavailable(); }

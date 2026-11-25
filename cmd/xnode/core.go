@@ -8,8 +8,8 @@ import (
 	"errors"
 	"flag"
 	"fmt"
+	catalog "github.com/wcyws/xui/internal/contracts/coreversions"
 	"github.com/wcyws/xui/internal/node/agent"
-	"github.com/wcyws/xui/internal/node/xray"
 	"io"
 	"os"
 	"os/exec"
@@ -33,7 +33,7 @@ func cmdCore(args []string) error {
 	if !*asJSON || fs.NArg() != 0 {
 		return errors.New("core install requires only --json")
 	}
-	var p xray.CoreInstallPlan
+	var p catalog.InstallPlan
 	dec := json.NewDecoder(os.Stdin)
 	dec.DisallowUnknownFields()
 	if err := dec.Decode(&p); err != nil {
@@ -42,11 +42,12 @@ func cmdCore(args []string) error {
 	if err := dec.Decode(new(any)); err != io.EOF {
 		return errors.New("one frozen plan required")
 	}
-	expected, err := xray.BuildCoreInstallPlan(p.NodeID, p.Version)
+	coreType := p.TargetCore()
+	expected, err := catalog.BuildInstallPlan(p.NodeID, coreType, p.Version)
 	if err != nil || !reflect.DeepEqual(expected, p) {
 		return errors.New("frozen plan mismatch")
 	}
-	r := xray.CoreInstallReceipt{NodeID: p.NodeID, CoreType: "xray", Version: p.Version, ReleaseID: p.ReleaseID, SourceCommit: p.SourceCommit, PlanID: p.PlanID, Phase: "probe", Outcome: "failed"}
+	r := catalog.InstallReceipt{NodeID: p.NodeID, CoreType: coreType, Version: p.Version, ReleaseID: p.ReleaseID, SourceCommit: p.SourceCommit, PlanID: p.PlanID, Phase: "probe", Outcome: "failed"}
 	fail := func(code string, cause error) error {
 		r.ErrorCode = &code
 		return errors.Join(cause, json.NewEncoder(stdout).Encode(r))
@@ -92,7 +93,7 @@ func cmdCore(args []string) error {
 	}
 	defer os.RemoveAll(stage)
 	asset := p.Assets[arch]
-	archive := stage + "/core.zip"
+	archive := filepath.Join(stage, "core.archive")
 	r.Phase = "download"
 	if err := exec.CommandContext(context.Background(), "curl", "--fail", "--silent", "--show-error", "--location", "--proto", "=https", "--proto-redir", "=https", asset.URL, "-o", archive).Run(); err != nil {
 		return fail("core_download_failed", err)
@@ -114,9 +115,9 @@ func cmdCore(args []string) error {
 		return fail("core_archive_digest_mismatch", errors.New("downloaded archive digest mismatch"))
 	}
 	payload, _ := json.Marshal(struct {
-		Plan         xray.CoreInstallPlan `json:"plan"`
-		Archive      string               `json:"archive"`
-		Architecture string               `json:"architecture"`
+		Plan         catalog.InstallPlan `json:"plan"`
+		Archive      string              `json:"archive"`
+		Architecture string              `json:"architecture"`
 	}{p, archive, arch})
 	r.Phase = "install"
 	response, envelope, err := forwardCommand(cfg.IPCSocketPath, "core.install", payload)
@@ -125,7 +126,7 @@ func cmdCore(args []string) error {
 		return fail("core_receipt_invalid", err)
 	}
 	var data struct {
-		Data *xray.CoreInstallReceipt `json:"data"`
+		Data *catalog.InstallReceipt `json:"data"`
 	}
 	if err := json.Unmarshal(response, &data); err != nil || data.Data == nil {
 		return fail("core_receipt_invalid", errors.New("Agent receipt missing"))

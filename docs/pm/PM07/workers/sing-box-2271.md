@@ -119,6 +119,14 @@ XUI Node .4 执行一次 systemd 启动，先有界读取轻量 Probe，再用�
 
 固定 Alpine 候选 `controller-2273-dual-core.4` 源 `3d7249084df05dc01fd1d80aa7d55533ab52a25a`，已发布安装资产 789810917（93,613,296 B），SHA256 `c85b4a4703f6bfdc307222b53093ee1c663048e71d756d9101a5d1f8a895d088`，镜像 `sha256:2abd7a3da13da700cced5bf44ae46e2ce251fffc82abe0340e60d2fb4a267acd`。从该包实际载入隔离中心库副本，选择独立 Debian 12 amd64 节点 `10c8834ce78294ac8cbf326855d0541e`，页面唯一日志面板返回 HTTP 200、`sing-box.service` 的 13 条（1766 B）。日志起止 UTC 为 `2026-11-24T19:38:37.093748+0000` 至 `2026-11-24T19:39:44.170647+0000`，中心读时刻 `2026-11-25T02:56:39.913435391Z`；节点独立前后查询、REST 原文及 DOM 逐字相等（SHA256 `94be6e49d5f473ea79482d4d30f84a1abe9f577b6f377430b72505e4b0e38620`）。旧初始化 Task `c996d48366e499d719af59a7dd939380` 仍为唯一任务，浏览器业务写为 0，官方 1.14.4 Core（PID 669）与 Agent（PID 705）均 active、零重启。新 Xray 单元选择经定向 HTTP 测试；本段不重新验收远端 Xray 现场。 [固定安装包与一条部署命令](https://github.com/wcyws/xui/releases/tag/controller-2273-dual-core.4)
 
+## 从中心显式安装官方内核版本
+
+按 [5406 直属决定](https://github.com/wcyws/xui/issues/2271#issuecomment-7151611687)，在中文「内核配置」选定当前节点与 sing-box，展开「内核版本」，从项目支持的目标选择 1.14.4，核对后显式确认安装。取消不提交任务；接受后可从「打开原安装任务」或任务记录重读同一 ID。Task 中 `outcome=installed/installed=true` 表示新发布官方文件，`reused/false` 为可信同版复用；两者均不代表运行版本改变。节点最近保存观察显示采样时的实际内核版本，非安装收据推导的运行状态。局部目标选择、草稿保存和业务应用仍分别独立，正式 sing-box Push 保持原 503。新装和现存同值文件的实际独立证据随本段固定候选收口。
+
+沿 [#2165](normal-core-update.md#http-task-node-安装) 与 #2275，只将现有 `POST /api/v1/nodes/{id}/core/install` 的 core selector 与版本绑定：原严格 `{version}` body 不变，缺 selector 为 Xray，`?core=sing-box` 对应 1.14.4 裸值或 v-tag。`internal/contracts/coreversions/install_plan.go` 复用唯一清单，sing-box private plan 显式 `core_type` 进入 PlanID，Xray 原字节及 ID 保持；过滤中心专用 musl，Node 仍只按其 native amd64/arm64 下载。复用 C18-F03/F04、原 `node.core.install` Task/Feedback、认证 SSH、`xnode core install --json`、UDS、`slots.InstallCore` 的 `installSingBox` → `publishCore`；固定 archive digest 后验 candidate binary digest 及官方实际 `version`。路径为 `/opt/xui/cores/sing-box/1.14.4/sing-box`，同值复用、异值拒绝，不 Stop/Bind/改配置/修订/流量限制，不引入第二安装状态源。Node CLI/Agent 的新配对为 `v0.1.7-pm07.6`；原 .5 可按既有 retry 计划保留、正常已在用服务不暗中替换。原失败及 unknown 规则不变。
+
+固定 [官方 tag](https://github.com/SagerNet/sing-box/releases/tag/v1.14.4) 的实际 release 421998786、commit `c005f35300ce76427dc285481ec5695f5b179cd2` 和两个 native archive 摘要已与唯一清单核对；[官方 version 命令](https://github.com/SagerNet/sing-box/blob/c005f35300ce76427dc285481ec5695f5b179cd2/cmd/sing-box/cmd_version.go) 第一行与现 `singbox.VerifyVersion` 直接匹配。面板复用原 `CoreVersionPanel`、官方版本选择、原 Task 链接及 .3 已有版号观察，不派生“当前运行”或修改上游。
+
 ## 两内核覆盖与后继
 
 | 能力 | 现有 Xray | sing-box 1.14.4 |

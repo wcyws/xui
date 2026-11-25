@@ -79,7 +79,7 @@ export interface ApiClient {
   buildCFXHTTPPreset(nodeId: string, input: CFXHTTPPresetInput, signal?: AbortSignal): Promise<Result<CFXHTTPPreset>>;
   getCoreVersions(core?: VersionedCore, purpose?: 'bootstrap'): Promise<Result<CoreVersions>>;
   getOfficialCoreVersions(core?: VersionedCore): Promise<Result<OfficialCoreVersions>>;
-  installCore(nodeId: string, version: string): Promise<Result<TaskRecord>>;
+  installCore(nodeId: string, version: string, core?: VersionedCore): Promise<Result<TaskRecord>>;
   listRelays(): Promise<Result<RelayView[]>>;
   createRelay(input: RelayCreate): Promise<Result<RelayMutation>>;
   updateRelay(id: string, patch: Partial<RelayConnection>): Promise<Result<RelayMutation>>;
