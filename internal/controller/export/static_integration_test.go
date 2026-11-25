@@ -1161,8 +1161,15 @@ func TestSingBoxRAWTLSFrozenNativeBoundaries(t *testing.T) {
 	preview := drafts.NewPreviewService(tx, dr, cr)
 	frozen, err := preview.CompileFrozen(ctx, "tls-node")
 	must(err)
+	const grpcName = "ordinary/leaf +%2F"
+	ins[0].Transport = transport.Config{Kind: transport.KindGRPC, GRPC: &transport.GRPCSettings{ServiceName: grpcName}}
+	_, err = patcher.PatchDraft(ctx, "tls-node", drafts.Patch{Inbounds: &ins})
+	must(err)
+	grpcFrozen, err := preview.CompileFrozen(ctx, "tls-node")
+	must(err)
 	// A later saved Draft must not supply the selected historical source's
 	// address or SNI, even when its native server shape is also TLS.
+	ins[0].Transport = transport.Config{Kind: transport.KindRaw, Raw: &transport.RawSettings{}}
 	ins[0].AdvertisedAddress = "later-address.example.test"
 	ins[0].Security.TLS.ServerName = "later-name.example.test"
 	_, err = patcher.PatchDraft(ctx, "tls-node", drafts.Patch{Inbounds: &ins})
@@ -1190,6 +1197,23 @@ func TestSingBoxRAWTLSFrozenNativeBoundaries(t *testing.T) {
 		got.Rows[0].URI == nil || !strings.HasPrefix(*got.Rows[0].URI, "vless://"+selectedUUID+"@old-address.example.test:34681?") || !strings.Contains(*got.Rows[0].URI, "sni=old-name.example.test") || strings.Contains(got.Artifact.Content, "later-") {
 		t.Fatalf("selected historical fixture borrowed current saved values: %#v", got)
 	}
+	grpcRevision := setFixture(grpcFrozen)
+	for _, format := range []string{"raw", "base64", "xray_json"} {
+		req.Format = format
+		got, err := service.ExportStaticSubscription(ctx, req)
+		must(err)
+		if got.Artifact == nil || len(got.Rows) != 1 || got.Rows[0].Status != "exportable" || got.Rows[0].URI == nil ||
+			got.Rows[0].Source.RevisionID == nil || *got.Rows[0].Source.RevisionID != grpcRevision || got.Rows[0].Source.Unapplied || strings.Contains(got.Artifact.Content, "later-") {
+			t.Fatalf("%s: ordinary gRPC/TLS fixture must retain its actual selected Frozen source: %#v", format, got)
+		}
+		u, err := url.Parse(*got.Rows[0].URI)
+		must(err)
+		if u.User.Username() != selectedUUID || u.Host != "old-address.example.test:34681" || !reflect.DeepEqual(u.Query(), url.Values{
+			"type": {"grpc"}, "mode": {"gun"}, "serviceName": {grpcName}, "security": {"tls"}, "encryption": {"none"}, "sni": {"old-name.example.test"}, "fp": {"chrome"},
+		}) {
+			t.Fatalf("%s: wrong historical gRPC/TLS URI: %s", format, *got.Rows[0].URI)
+		}
+	}
 	for _, tc := range []struct {
 		name, status, code, path string
 		edit                     func(map[string]any)
@@ -1199,7 +1223,10 @@ func TestSingBoxRAWTLSFrozenNativeBoundaries(t *testing.T) {
 		{"relative certificate path", "unsupported", "unsupported_parameter", ".tls.certificate_path", func(in map[string]any) { in["tls"].(map[string]any)["certificate_path"] = "relative.pem" }},
 		{"missing key path", "unsupported", "unsupported_parameter", ".tls.key_path", func(in map[string]any) { in["tls"].(map[string]any)["key_path"] = "" }},
 		{"additional TLS member", "unsupported", "unsupported_parameter", ".tls", func(in map[string]any) { in["tls"].(map[string]any)["insecure"] = false }},
-		{"gRPC TLS", "unsupported", "unsupported_parameter", ".tls", func(in map[string]any) { in["transport"] = map[string]any{"type": "grpc", "service_name": "ordinary"} }},
+		{"unsupported transport TLS", "unsupported", "unsupported_parameter", ".tls", func(in map[string]any) { in["transport"] = map[string]any{"type": "httpupgrade", "path": "/ordinary"} }},
+		{"advanced gRPC TLS transport", "unsupported", "unsupported_parameter", ".transport.authority", func(in map[string]any) {
+			in["transport"] = map[string]any{"type": "grpc", "service_name": "ordinary", "authority": "outside-scope.example.test"}
+		}},
 		{"nonliteral WS TLS path", "unsupported", "unsupported_parameter", ".transport.path", func(in map[string]any) { in["transport"] = map[string]any{"type": "ws", "path": "/ordinary?query=1"} }},
 		{"advanced WS TLS transport", "unsupported", "unsupported_parameter", ".transport.max_early_data", func(in map[string]any) {
 			in["transport"] = map[string]any{"type": "ws", "path": "/ordinary", "max_early_data": 2048}
@@ -1228,7 +1255,7 @@ func TestSingBoxRAWTLSFrozenNativeBoundaries(t *testing.T) {
 					got.Rows[0].Runtime.State != "unknown" {
 					t.Fatalf("%s: malformed/non-TLS source must not yield a file: %#v", format, got)
 				}
-				// WS parameters are rejected by the existing format renderer,
+				// Transport parameters are rejected by the existing format renderer,
 				// after source/runtime observation. Native TLS guards retain
 				// the original source-level reason order.
 				reasons := got.Rows[0].Reasons

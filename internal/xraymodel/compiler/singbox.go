@@ -18,8 +18,9 @@ const (
 	singBoxOperation     = "compiler.CompileSingBox"
 )
 
-// CompileSingBox renders the supported ordinary VLESS RAW (None or TLS), WebSocket/gRPC and direct arms of
-// a BuildNodeIR result. The Draft caller checks the saved arms before building
+// CompileSingBox renders the ordinary VLESS RAW, WebSocket or gRPC
+// (each with None or TLS) and direct arms of a BuildNodeIR result.
+// The Draft caller checks the saved arms before building
 // the IR, including settings that the shared model could otherwise discard.
 func CompileSingBox(node xraymodel.NodeIR, identities []ClientStatIdentity, apiAddress string) (CompiledNode, error) {
 	if len(node.Inbounds) != 1 || len(node.Outbounds) != 1 {
@@ -87,7 +88,7 @@ func CompileSingBox(node xraymodel.NodeIR, identities []ClientStatIdentity, apiA
 		nativeInbound["transport"] = map[string]any{"type": "grpc", "service_name": in.Transport.GRPC.ServiceName}
 	}
 	if in.Security.Kind == security.KindTLS {
-		cert := in.Security.TLS.Certificates[0] // The Draft guard requires one fixed TLS pair for RAW or WebSocket.
+		cert := in.Security.TLS.Certificates[0] // The Draft guard requires one fixed TLS pair.
 		nativeInbound["tls"] = map[string]any{"enabled": true, "certificate_path": cert.CertificateFile, "key_path": cert.KeyFile}
 	}
 	direct := map[string]any{"type": "direct", "tag": out.Tag}

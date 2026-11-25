@@ -421,8 +421,8 @@ func TestBuildControllerSingBoxRAWTLSNodeReferences(t *testing.T) {
 		{"transport.WS.Host", func(in *drafts.InboundConfig) {
 			in.Transport = transport.Config{Kind: transport.KindWS, WS: &transport.WSSettings{Path: "/orchid", Host: "unsupported.example.test"}}
 		}},
-		{"security.Kind", func(in *drafts.InboundConfig) {
-			in.Transport = transport.Config{Kind: transport.KindGRPC, GRPC: &transport.GRPCSettings{ServiceName: "orchid"}}
+		{"transport.GRPC.Authority", func(in *drafts.InboundConfig) {
+			in.Transport = transport.Config{Kind: transport.KindGRPC, GRPC: &transport.GRPCSettings{ServiceName: "orchid", Authority: "unsupported.example.test"}}
 		}},
 		{"security.Kind", func(in *drafts.InboundConfig) { in.Security.Kind = security.KindReality }},
 		{"security.TLS", func(in *drafts.InboundConfig) { in.Security.Kind = security.KindNone }},

@@ -238,13 +238,13 @@ func TestBuildControllerSingBoxWSTLS(t *testing.T) {
 		t.Logf("%s SSH stdin SHA256=%x bytes=%d exit=%d marker=%q stderr=%d", name, o.SHA256, o.Length, o.Exit, o.Stdout, o.StderrBytes)
 	}
 	checkTarget("raw-paired", rawCompiled, 200, true, "xui-sing-box-check:passed\n", 0)
-	// Still reject an incompatible gRPC TLS or invalid ordinary WS path at the
+	// Still reject non-ordinary gRPC settings or an invalid WS path at the
 	// authored field before SSH, and keep the exact saved input for correction.
 	for _, bad := range []struct {
 		field string
 		tr    transport.Config
 	}{
-		{"security.Kind", transport.Config{Kind: transport.KindGRPC, GRPC: &transport.GRPCSettings{ServiceName: "saffron"}}},
+		{"transport.GRPC.MultiMode", transport.Config{Kind: transport.KindGRPC, GRPC: &transport.GRPCSettings{ServiceName: "saffron", MultiMode: true}}},
 		{"transport.WS.Path", transport.Config{Kind: transport.KindWS, WS: &transport.WSSettings{Path: "/saffron?query=1"}}},
 	} {
 		in := bound.Document.Inbounds[0]
