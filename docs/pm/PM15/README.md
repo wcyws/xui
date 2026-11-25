@@ -116,7 +116,7 @@ PM09执行时经app adapter调用原C24-F09，固定applied/xray_json、单selec
 
 ## 当前领域合同（2026-09-12）
 
-- [#2204 已有 TLS 域名绑定消费](../PM12/workers/hostname-binding.md)在原 Selection 增加明确 `endpoint_source=hostname_binding`：公开地址/SNI只来自同一次所选 saved Frozen 或 immutable applied Frozen.Draft，认证与限制仍原 final/member；省略/manual继续手填，公开端口始终明确。缺旧绑定不借当前保存值，原 raw/Base64/native/ZIP/Blob 与高级 unsupported 边界保持，integrating PM12 负责完整结果。
+- [#2204 已有 TLS 域名绑定消费](../PM12/workers/hostname-binding.md)在原 Selection 增加明确 `endpoint_source=hostname_binding`：公开地址/SNI只来自同一次所选 saved Frozen 或 immutable applied Frozen.Draft，认证与限制仍原 final/member；省略/manual继续手填，公开端口始终明确。缺旧绑定不借当前保存值，原 raw/Base64/native/ZIP/Blob 与高级 unsupported 边界保持，integrating PM12 负责完整结果。 [#2291 普通 sing-box RAW TLS](../PM07/workers/sing-box-2271.md#普通-raw-tls-所选身份静态客户端下载-2291) 在原同一 PreparedEndpoint 识别该合法 native TLS 形态，沿相同 hostname/手填及信任输入/原文件消费，永久 owner 与原资格/来源不变。
 - 模板/复制写入中心持久配置，不自动覆盖运行节点；生效须由PM07显式Push。
 - 静态导出明确其中心配置/实际生效来源，不能把尚未Push或应用失败的配置当作已运行；复用PM04全局Client身份，用户B不按节点重新分配额度。
 - 导出/模板不拥有账本、节点部署或限额执行，仍保持静态/LAN范围。
