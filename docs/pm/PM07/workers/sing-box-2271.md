@@ -117,18 +117,20 @@ XUI Node .4 执行一次 systemd 启动，先有界读取轻量 Probe，再用�
 
 复用原 XUI 认证 SSH、系统维护节点选择及固定单元的原生 journal 读取。已登记 3x-ui `2730e4d0` 的 [GetLogs](https://github.com/MHSanaei/3x-ui/blob/2730e4d0/internal/web/service/server.go) 和 [LogModal](https://github.com/MHSanaei/3x-ui/blob/2730e4d0/frontend/src/pages/index/LogModal.tsx) 采用固定服务、有限行数和手动刷新；上游 `05e8f172` 的同函数已核，沿 XUI 现请求 context 与 SSH cancellation，不引入本机 `x-ui` 面板日志、过滤和自动刷新。sing-box 固定单元取 [官方 1.14.4 配置](https://github.com/SagerNet/sing-box/blob/c005f35300ce76427dc285481ec5695f5b179cd2/release/config/sing-box.service) 和 XUI `internal/node/singbox/assets.go`，不是 Task stdout。固定 .3 独立浏览器只能查通用命令及 Task；本段只接该远端日志读路径。
 
+固定 Alpine 候选 `controller-2273-dual-core.4` 源 `3d7249084df05dc01fd1d80aa7d55533ab52a25a`，已发布安装资产 789810917（93,613,296 B），SHA256 `c85b4a4703f6bfdc307222b53093ee1c663048e71d756d9101a5d1f8a895d088`，镜像 `sha256:2abd7a3da13da700cced5bf44ae46e2ce251fffc82abe0340e60d2fb4a267acd`。从该包实际载入隔离中心库副本，选择独立 Debian 12 amd64 节点 `10c8834ce78294ac8cbf326855d0541e`，页面唯一日志面板返回 HTTP 200、`sing-box.service` 的 13 条（1766 B）。日志起止 UTC 为 `2026-11-24T19:38:37.093748+0000` 至 `2026-11-24T19:39:44.170647+0000`，中心读时刻 `2026-11-25T02:56:39.913435391Z`；节点独立前后查询、REST 原文及 DOM 逐字相等（SHA256 `94be6e49d5f473ea79482d4d30f84a1abe9f577b6f377430b72505e4b0e38620`）。旧初始化 Task `c996d48366e499d719af59a7dd939380` 仍为唯一任务，浏览器业务写为 0，官方 1.14.4 Core（PID 669）与 Agent（PID 705）均 active、零重启。新 Xray 单元选择经定向 HTTP 测试；本段不重新验收远端 Xray 现场。 [固定安装包与一条部署命令](https://github.com/wcyws/xui/releases/tag/controller-2273-dual-core.4)
+
 ## 两内核覆盖与后继
 
 | 能力 | 现有 Xray | sing-box 1.14.4 |
 |---|---|---|
 | 版本/安装 | 已发固定 26.7.28。#2277 的普通 Debian 12 amd64 节点从 26.7.28 显式安装/应用到 26.11.9 已独验。26.9.9 现有安装链与有限兼容实测保持。公开 .3 的 26.11.9 冷初始化与 Alpine 固定包已验。 | amd64/arm64 archive 和 binary 摘要已核。.4、.5 分别从各自固定 Alpine 候选在 amd64 空节点完成管理安装和实际版本确认。arm64 现场与升级待验。 |
 | 配置/校验 | 已有中心原生 Xray Draft、两 P0 入站和编译/应用，#2269 实测 VLESS RAW。 | 中文普通 VLESS TCP 与 direct 保存、绑定、官方校验、编译和重开已实测；更多原生路由、DNS、传输、TLS 待接。 |
-| 服务/日志/修订 | 已有 Xray systemd、日志及真实节点确认。 | systemd、Agent、初始化 Task 与实际 PID/配置已核。Node Apply 独占入口已验同策略过滤候选的原生 checker 和当前管理代际。业务运行修订、正式施限、恢复和通用日志页面待接。 |
+| 服务/日志/修订 | 已有 Xray systemd、本机日志 reader 及真实节点确认。.4 的 `xray.service` 中心只读入口定向 HTTP 通过，未重做 Xray 现场。 | systemd、Agent、初始化 Task 与实际 PID/配置已核。.4 正常中文系统维护已独验所选远端 `sing-box.service` 原生日志及 UTC。Node Apply 独占入口已验同策略过滤候选的原生 checker 和当前管理代际。业务运行修订、正式施限与恢复仍待。 |
 | 节点流量 | 已有该 Node A 读取、持久化和展示，#2269 检查实际字节。 | .5 的节点列表和详情已验官方实例上传、下载和节点采样 UTC。按现行两条 lane 的持久 A 来源、周期和生产采集待接。 |
 | 用户身份与额度 | 全局身份/B、Node A、Binding 和 Xray 状态路径已有原合同。 | 中心 Binding、官方认证和连接用户归属已验。原账本能按稳定身份消费已取得的样本。持续 B 来源缺可恢复明细，生产 A/B/expiry 执行待接。独立有效配置已证限制实际生效。 |
 | 导出与诊断 | #2269 已发。#2277 独立普通 VLESS 的同修订中心真实 HTTPS 204 已核，实际探针 Xray 26.11.9，Alpine 固定包已发布。 | 中文中心两名普通 VLESS 成员的草稿文件下载及实际独立 HTTP 200 已核。无 applied 修订时，客户端页与中心探针均给出实况。固定管理候选可下载，正向同修订中心代理仍待接。 |
 
-下一接点是 Node 独占 owner 下可恢复的入站与出站 A、按稳定身份的 B 和同修订的实际施限确认。若需改变业务口径或官方发行基础，先以原任务交直属主管。之后验证正常显式 Push、实际运行与中心固定请求，并交用户可取得的固定包。Xray 26.11.9 的安装、显式应用、中心探针和打包证据沿 #2275/#2277。 [应用合同](../../../core/PRODUCT.md#中心保存与节点应用) · [Xray 候选](https://github.com/wcyws/xui/pull/2277)
+正式业务闭环的下一依赖仍是 Node 独占 owner 下可恢复的入站与出站 A、按稳定身份的 B 和同修订的实际施限确认。是否先接其他独立管理动作以及如何推进上述依赖由直属按原目标确定区间；若需改变业务口径或官方发行基础，先以原任务交直属主管。之后验证正常显式 Push、实际运行与中心固定请求，并交用户可取得的固定包。Xray 26.11.9 的安装、显式应用、中心探针和打包证据沿 #2275/#2277。 [应用合同](../../../core/PRODUCT.md#中心保存与节点应用) · [Xray 候选](https://github.com/wcyws/xui/pull/2277)
 
 ## 实例上传下载 #2279
 
