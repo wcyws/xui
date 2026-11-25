@@ -4,7 +4,7 @@
 
 PM07-sing-box-2271 直属 SUPERVISOR，在唯一产品分支 `codex/pm07-sing-box-2271` 集成。用户从固定安装包进入中文中心，为独立节点接入、初始化，保存并显式应用普通 sing-box 入站，回读同一节点的运行版本和修订，并亲自发起代理验证。[正式任务](https://github.com/wcyws/xui/issues/2271#issuecomment-7122125665) · [本期合同及覆盖](workers/sing-box-2271.md) · [领域跟踪 #7](https://github.com/wcyws/xui/issues/7)
 
-当前 Alpine 固定管理候选提供 Xray 26.11.9／.3 和 sing-box 1.14.4／.7。sing-box 空 Debian 12 amd64 节点从中文中心完成管理初始化，节点列表和详情读取同一官方实例的上传、下载及节点采样 UTC。普通 VLESS TCP 保存、官方校验、身份下载和实际 Push 503 沿已验证结果。5415 核六份同版 Linux 官方程序、构建及成熟参考：未找到按入站、出站、稳定用户分别累计且断采后可恢复的正式来源，实例汇总不能代替 A/B，权限/计量合同不变。直属据来源或用户取舍决定后继；持久 A/B、真实施限、业务 Apply、同修订读回与中心代理仍由原能力接续。 [固定管理候选](https://github.com/wcyws/xui/releases/tag/controller-2273-dual-core.7) · [计量依赖](workers/sing-box-2271.md#固定官方发行的计量依赖-5415) · [独立验收与覆盖](workers/sing-box-2271.md)
+当前 Alpine 固定管理候选提供 Xray 26.11.9／.3 和 sing-box 1.14.4／.7。sing-box 空 Debian 12 amd64 节点从中文中心完成管理初始化，节点列表和详情读取同一官方实例的上传、下载及节点采样 UTC。普通 VLESS RAW/WS/gRPC 保存、官方校验及可无损表示的所选身份静态下载已独验；正式 Push 仍为 503。5415 核六份同版 Linux 官方程序、构建及成熟参考：未找到按入站、出站、稳定用户分别累计且断采后可恢复的正式来源，实例汇总不能代替 A/B，权限/计量合同不变。直属据来源或用户取舍决定后继；持久 A/B、真实施限、业务 Apply、同修订读回与中心代理仍由原能力接续。 [固定管理候选](https://github.com/wcyws/xui/releases/tag/controller-2273-dual-core.8) · [计量依赖](workers/sing-box-2271.md#固定官方发行的计量依赖-5415) · [独立验收与覆盖](workers/sing-box-2271.md)
 
 版本核对在「节点工作区」按所选内核刷新官方发行，查看项目已验证版本及当前可选的初始化配对。sing-box 详情显示该节点采样时的运行版本和节点采样 UTC。 [页面操作及来源](workers/sing-box-2271.md#从中心核对内核版本)
 
@@ -18,7 +18,7 @@ PM07-sing-box-2271 直属 SUPERVISOR，在唯一产品分支 `codex/pm07-sing-bo
 
 固定 [中文双核管理候选 .7](https://github.com/wcyws/xui/releases/tag/controller-2273-dual-core.7) 在原普通 RAW/WS 上增加 VLESS gRPC 服务名。正常中文表单编辑、同库保存/新进程重开、再次编辑；原身份/direct 及其他配置保留，实际生产 Validate 200，固定官方 1.14.4 对三份 native bytes 检查通过。其他 gRPC 高级字段保值拒绝，原静态三格式下载对 gRPC 明确不支持、无附件。其配置独验是固定归档的私有 Alpine 提取运行；随后同一不变资产已在 xnode-1 Debian 12 amd64 实际 Docker 部署，恢复已纳管 xnode-3 的 .6 同库/key 一致副本，通过正常中文「系统维护」选择同节点读取 `sing-box.service`，本次 HTTP/DOM 与独立原生前后日志逐字一致、实际 1.14.4。原 Task、业务六表与原库/key 不变，现场完全归还，原试用及 NAS .6/#2250 保全。没有新初始化、业务应用或代理；官源、A/B 与 Push503 不变。[gRPC 合同](workers/sing-box-2271.md#普通-vless-grpc-服务名-2287) · [固定 Docker 与同节点证据](workers/sing-box-2271.md#固定-7-的实际-docker-与同节点只读日志)
 
-本任接续同一 #2271/#2273：[#2288 普通 gRPC 静态导出](workers/sing-box-2271.md#普通-vless-grpc-静态导出-2288冻结实施)，从 .7 的已保存普通 gRPC 草稿按实际选择绑定下载，保服务名和原格式的无损表示边界。尚在实施；原 .7 固定包不变，不使用 VM/NAS，不改变 A/B、Push503 或运行事实。
+固定 [中文双核管理候选 .8](https://github.com/wcyws/xui/releases/tag/controller-2273-dual-core.8) 接通 [#2288 普通 gRPC 静态导出](workers/sing-box-2271.md#普通-vless-grpc-静态导出-2288)：在正常中文「客户端 → 已保存草稿（未应用）」按同一绑定选定身份，九份实际原始链接、Base64 与 Xray JSON 下载和响应逐字核同，普通服务名、空串不替换；前导 / 与首尾空白原值保留、三格式明确无附件。固定 Xray 26.11.9 对三份 JSON 检查及合成回环读取成功；原 RAW/WS、资格、Push503、业务修订/Task=0 回归通过。.8 以该固定包私有 Alpine 根执行正常生产中心独验，未另做 Docker daemon 或远端业务应用；原 .7 真 Docker 现场与 Node .7/官方 Core 不变。
 
 ## Xray 26.11.9 与内核版本目录 #2275
 
