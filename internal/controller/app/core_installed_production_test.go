@@ -210,13 +210,13 @@ func TestBuildControllerInstalledCoreFiles(t *testing.T) {
 		t.Logf("%s: %s", name, v.Data)
 	}
 	read("node-a-xray", idA, "xray", append(append([]map[string]any{}, aRows...), legacy), map[string]any{"state": "resolved", "path": "/opt/xui/legacy core/xray"})
-	read("node-a-singbox", idA, "sing-box", []map[string]any{canonical("sing-box", "1.14.4", "verified", "1.14.4", singSHA)}, nil)
+	read("node-a-singbox", idA, "sing-box", []map[string]any{canonical("sing-box", "1.14.3", "missing", nil, nil), canonical("sing-box", "1.14.4", "verified", "1.14.4", singSHA)}, nil)
 	read("node-b-xray", idB, "xray", []map[string]any{
 		canonical("xray", "26.7.28", "missing", nil, nil),
 		canonical("xray", "26.9.9", "unconfirmed", nil, nil),
 		canonical("xray", "26.11.9", "unconfirmed", nil, nil),
 	}, map[string]any{"state": "unconfirmed", "path": nil})
-	read("node-b-singbox", idB, "sing-box", []map[string]any{canonical("sing-box", "1.14.4", "missing", nil, nil)}, nil)
+	read("node-b-singbox", idB, "sing-box", []map[string]any{canonical("sing-box", "1.14.3", "missing", nil, nil), canonical("sing-box", "1.14.4", "missing", nil, nil)}, nil)
 
 	// Synthetic loaded unit changes only; a canonical binding must not add
 	// a duplicate file row. The actual official files remain unchanged.

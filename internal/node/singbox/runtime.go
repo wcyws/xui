@@ -45,13 +45,13 @@ func CheckConfigProcess(ctx context.Context, binary, config string) (started boo
 	return true, cmd.ProcessState.ExitCode(), err
 }
 
-func VerifyVersion(ctx context.Context, binary string) error {
+func VerifyVersion(ctx context.Context, binary, version string) error {
 	output, err := exec.CommandContext(ctx, binary, "version").Output()
 	if err != nil {
 		return err
 	}
 	line, _, _ := strings.Cut(string(output), "\n")
-	if line != "sing-box version "+Version {
+	if line != "sing-box version "+version {
 		return errors.New("unexpected official sing-box executable version")
 	}
 	return nil

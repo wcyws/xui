@@ -8,18 +8,20 @@ import (
 	"fmt"
 	"io"
 	"os"
+	"path"
 	"path/filepath"
 	"runtime"
 	"strings"
 
+	catalog "github.com/wcyws/xui/internal/contracts/coreversions"
 	"github.com/wcyws/xui/internal/node/install"
 	"github.com/wcyws/xui/internal/node/singbox"
 )
 
 func installSingBox(ctx context.Context, input CoreInstallInput) (CoreInstallResult, error) {
 	var out CoreInstallResult
-	asset, ok := singbox.OfficialAsset(runtime.GOARCH)
-	if !ok || input.Version != singbox.Version || input.ArchiveSHA256 != asset.ArchiveSHA256 {
+	asset, ok := catalog.LookupAsset(catalog.SingBox, input.Version, runtime.GOARCH)
+	if !ok || input.ArchiveSHA256 != asset.ArchiveSHA256 {
 		return out, errors.New("unsupported sing-box version, architecture or archive digest")
 	}
 	hash, err := install.FileSHA256(input.Archive)
@@ -41,7 +43,7 @@ func installSingBox(ctx context.Context, input CoreInstallInput) (CoreInstallRes
 	}
 	defer compressed.Close()
 	archive := tar.NewReader(compressed)
-	entry := strings.TrimSuffix(asset.Name, ".tar.gz") + "/" + singbox.Type
+	entry := strings.TrimSuffix(path.Base(asset.URL), ".tar.gz") + "/" + singbox.Type
 	for {
 		header, err := archive.Next()
 		if errors.Is(err, io.EOF) {
@@ -51,13 +53,13 @@ func installSingBox(ctx context.Context, input CoreInstallInput) (CoreInstallRes
 			return out, fmt.Errorf("%w: %w", ErrCoreArchiveInvalid, err)
 		}
 		if header.Name == entry && header.Typeflag == tar.TypeReg {
-			return publishCore(filepath.Dir(singbox.BinaryPath(input.Root)), singbox.Type, out, asset.BinarySHA256,
+			return publishCore(filepath.Join(input.Root, "/opt/xui/cores/sing-box", input.Version), singbox.Type, out, asset.BinarySHA256,
 				func() (io.ReadCloser, error) { return io.NopCloser(archive), nil },
 				func(candidate string) (string, error) {
-					if err := singbox.VerifyVersion(ctx, candidate); err != nil {
+					if err := singbox.VerifyVersion(ctx, candidate, input.Version); err != nil {
 						return "", errors.Join(ErrCoreVersionMismatch, err)
 					}
-					return singbox.Version, nil
+					return input.Version, nil
 				})
 		}
 	}

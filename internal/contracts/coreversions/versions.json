@@ -66,6 +66,24 @@
     "controller": { "config_checker": { "version": "1.14.4", "asset_suffix": "-musl" } },
     "releases": [
       {
+        "version": "1.14.3",
+        "source_commit": "7054cac5124465ffdb145870d7c01885566711b1",
+        "prerelease": false,
+        "release_id": 407496210,
+        "assets": {
+          "amd64": {
+            "url": "https://github.com/SagerNet/sing-box/releases/download/v1.14.3/sing-box-1.14.3-linux-amd64.tar.gz",
+            "archive_sha256": "e2bdf179c15a3652955dc44867e33ca0965c9c9b91b34267dcc5a5d639a5feee",
+            "binary_sha256": "768d31fa7f68debc067bb4626539498a1e8751d36a7b99e1a54bee6a23815f93"
+          },
+          "arm64": {
+            "url": "https://github.com/SagerNet/sing-box/releases/download/v1.14.3/sing-box-1.14.3-linux-arm64.tar.gz",
+            "archive_sha256": "29dae24d76bea3bc62d07dd3e60cfc12003de7debbd6b768df9be9c68360174e",
+            "binary_sha256": "299f9f6080d9c43504714ddddae6aa9b853d430ccfc816c456a73613b5455689"
+          }
+        }
+      },
+      {
         "version": "1.14.4",
         "source_commit": "c005f35300ce76427dc285481ec5695f5b179cd2",
         "prerelease": false,
