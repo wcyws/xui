@@ -575,12 +575,41 @@ Worker 用**自己的独立合成保存、身份、A/B、源/目标地址**，�
 
 **固定可取。** [controller-2273-dual-core.19](https://github.com/wcyws/xui/releases/tag/controller-2273-dual-core.19) non-draft prerelease 458937691，tag/ref 精确 `c0d66f55b767c7845df1ca9b55d52afde3a9e296`，安装 `794244179` / 78,762,251 B / SHA256 `3bc4585e7027ddbbd230597cf106961f78e0363a536e6074c80f1917bdefc746`，镜像 `sha256:8150fec5b9559c9c9e7e12b2524a3b4177a6b7a538350d97812437fbf81e11ec`。六发行资产实际官方下载逐字相同；原 .18、正式 latest、原试用及 Node .7/.8/.9/.10 保全。正文固定资产/摘要一条新独立安装命令、浏览器入口和正常操作范围；非本次实际 Docker 宿主运行。PM 已将唯一 W accepted（5610）且自然 completed/归档真实读回、必要证据保全、clean detached 回收；原19 W不唤醒。实际精确生命周期与本任接续取 [#2302](https://github.com/wcyws/xui/issues/2302) 与直属原消息箱。本片不改变 PRODUCT 产品含义、候选/身份、后端校验/历史/频率、正式 sing-box Push503、5415 可恢复 A/B、实际施限、运行修订及同修订中心代理；不提前 merge #2273 或等待用户测试。
 
+<a id="saved-yaml-roundtrip-5622"></a>
+
+## 固定 .19 已保存 YAML 的普通 sing-box 恢复（5622）
+
+本片按 [直属 5622 准确区间](https://github.com/wcyws/xui/issues/2271#issuecomment-7183296307) 独验已有功能，未改产品或发行。使用 [controller-2273-dual-core.19 固定发行及安装命令](https://github.com/wcyws/xui/releases/tag/controller-2273-dual-core.19)，产品源 `c0d66f55b767c7845df1ca9b55d52afde3a9e296`，安装资产 794244179。原 Linux amd64 Docker 安装条件、私有仓库 Contents 只读权限及默认浏览器入口 `http://127.0.0.1:18032/nodes` 见发行页。
+
+### 用户操作
+
+1. 在中文「节点工作区」选择要操作的普通节点，进入「内核配置」。选择 sing-box（固定 1.14.4），在「sing-box 普通 VLESS」中填写入站及直接出站，点击「更新本地草稿」「保存草稿」。若尚未关联身份，在「客户端 → 节点绑定」选择该已保存节点及入站，保存一个启用的原有身份绑定。
+2. 在同一节点的内核配置页点击「下载已保存的 YAML 草稿」，保存 `xui-node-draft.yaml`。附件是中心已保存的完整 Draft，**不包括尚未保存的页面编辑**。例如修改「监听端口」，再点击「更新本地草稿」「保存草稿」，可以先编译确认当前新值。
+3. 要找回下载时的配置，仍选择原节点。在「草稿导入格式」选择 YAML，在「草稿 YAML 文件」选择刚下载的原文件。核对确认框的文件名与目标节点，明确点击「导入并保存草稿」。这会替换中心该节点的完整 Document 和本地四组编辑内容，目标当前草稿版本加一；不是把文件里的旧版本号、节点身份或已应用修订复制回来。独立的 Client 和 Binding 保持原状。
+4. 点击「重新读取已保存草稿」或重新打开该节点，核所需值、已保存内核和当前草稿版本；点击「编译已保存草稿」，在「最终 JSON 预览」及「完整编译结果、映射、警告、校验与跟踪」查看所选入站、`listen_port` 和原绑定成员。保存、文件导入及编译不等于已下发或应用；YAML 是草稿而非节点完整备份，不恢复独立的身份、流量/额度或运行历史。
+
+### 实际正向证据与边界
+
+PM 复用原 .19 保存包的同一 Controller 可执行成员（51,511,153 B，SHA256 `b8b5b20aa733c8722c91d06f1d1e40ddea79ddc3c9d1270cfa82a2ebbfb3b5c2`），正常直接 Linux loopback、新 SQLite/key、合成普通 VLESS RAW/None 与 direct，实际中文 Chromium。只建立一个 Node/凭据/Client/启用 Binding，实际正常表单和同库读回如下：
+
+| 同一节点状态 | 保存版本 | 监听端口 | 实际编译与成员 |
+|---|---:|---:|---|
+| 已保存、下载前 | 2 | 46151 | HTTP200，native 原入站和原绑定成员 |
+| 编辑并保存 | 3 | 55927 | HTTP200，native 相应端口变化，原成员不变 |
+| 原文件明确恢复后新进程、新浏览器重开 | 4 | 46151 | HTTP200，完整 native JSON 值与第一次相同，原入站/成员/统计名/UUID 一致 |
+
+浏览器实际附件 `xui-node-draft.yaml` 3,926 B，SHA256 `8da56b9f200e52f000f7381f105d5734cfea5d4df73f63da9bef677d029cb600`；同一未改版本独立 HTTP GET 原字节逐字相同，完整六个 Draft 顶层字段。选择原文件时无提交，确认明确目标后实际仅一次 POST import。该次 CDP 响应正文被 inspector cache 淘汰，未直接捕获该 POST 的确切响应状态/正文及上传 body 摘要；不重放、不补造 200。停止后的本次新库直接只读确认版本 4，原完整 Document 规范化摘要、实际 GET/SQLite 文档、目标创建时间和空 applied 标识相同，Client/Binding 全行摘要不变。新进程与新浏览器再次显示版本 4/原端口；最终 Compile HTTP200，实际响应和两处 UI 预览一致，完整 native JSON 规范化摘要等于下载前（`c9cc79f79c5cb0e4c1bf2606c204f76d9adb2fdbb118c8ab7873740bfef90757`），同次映射为原入站和已启用 Client。编译读取保存态，未创建 revision。全过程只有两次 PATCH、一次实际导入和三次编译；最终库一 Node/凭据/Client/Binding/Draft，零 Task/revision/监测选择。
+
+本次 Playwright 初始共享内存路径 EACCES，改用既有 /dev/shm 的独立浏览器控件实测通过；第一次实际节点创建后仅探针下拉控件定位失败，随后保持同一测试库、节点和输入恢复。原浏览器附件观测器字节比较差异以同版本独立 HTTP 原字节核清，之后导入响应观测限制如上。四次 Controller 均 SIGTERM exit0、原 PID 不在、原端口拒绝连接；本次临时可执行副本、合成 DB/key、缓存和空目录按归属清理，保留全部分层收据及唯一原附件（仅受限 .local，不进仓库或公开记录）。主证据为原 PM 树 `.local/saved-draft-5622/roundtrip-receipt.json`、`post-import-persisted-readback.json`、`cleanup-receipt.json`，各次失败收据原样保留。
+
+直接复用既有 [#2246](https://github.com/wcyws/xui/issues/2246) 的完整 YAML 导入事务、正常 DraftExport/DraftImport、已保存编译和独立身份/Binding；本次补的是固定 .19 sing-box 的真实正向用户操作，不改既有合同。未运行目标节点、实际 SSH、官方 Core check、正式 Push、施限、业务运行修订或代理请求，不是新的 Docker 宿主验证。5415 可恢复 A/B、真实施限、正式 sing-box Push503 及同运行修订中心代理仍按原合同待交；#2271 整体未完成，#2273 仍 draft。
+
 ## 两内核覆盖与后继
 
 | 能力 | 现有 Xray | sing-box 1.14.4 |
 |---|---|---|
 | 版本/安装 | 已发固定 26.7.28。#2277 的普通 Debian 12 amd64 节点从 26.7.28 显式安装/应用到 26.11.9 已独验。26.9.9 现有安装链与有限兼容实测保持。公开 .3 的 26.11.9 冷初始化与 Alpine 固定包已验。固定 .13 所选节点受管多版本/旧路径真实官件读取已独验本地合成目标，非运行升级。 | amd64/arm64 archive 和 binary 摘要已核；原 .4、.5 管理初始化证据保持。现 .7 管理初始化及固定中心 .5 同版可信复用已独验；固定 .6 提取中心从空中文库在独立 xnode-3 再次完成 .7／1.14.4 真实纳管，前一候选的新装官方文件、运行不变按原版保留。旧组件不暗中升级；#2292 固定 .12 已独验同节点独立运行/流量失败两入口，历史/运行节点时间未知与旧可信实例独立表达。固定 .13 同正常版本面板独验所选节点native官方现存文件、缺/未确认与重开/切选，历史Task/独立运行/草稿保持。arm64 现场、新版本运行升级仍待。 |
-| 配置/校验 | 已有中心原生 Xray Draft、两 P0 入站和编译/应用，#2269 实测 VLESS RAW。 | 原中文普通 VLESS RAW（TCP）与 direct 保存、绑定、校验、编译和重开实测保持；.6 普通 WebSocket path、.7 普通 gRPC 服务名，均独验中文页面保存、重开、原生编译与固定官方 1.14.4 校验。固定 .9 的普通 RAW TLS 一对目标节点绝对路径引用可保存、绑定、同库重开和 native 编译；当版 TLS 目标侧 Validate 明确不可用/503，独立合成 Node 根实际原生字节官方 check 与 TLS 信任握手已验；固定 .10 沿所选目标可信 SSH 对同次 native 原字节以已装固定官方程序检查，正常中文通过/官方拒绝/无法执行及同库重开独验，两本地独立真实目标实际结果与原字节一致，保存不应用。固定 .14 的普通 direct 域名解析地址族（同一节点 local resolver、四 native 值，默认不变）正常保存、重开、官方校验及隔离实际 native 请求已独验。 固定 .15 普通 direct 单族显式节点源 IP 绑定、中文同库保存重开/原不绑定行为/官方校验及实际无 NAT 隔离回源已独验，未绑定族由系统选址，实际 Node 归属/现场应用仍不冒证。固定 .16 普通 WS+TLS 同一 path/Node证书引用正常中文保存重开及原所选节点官方校验已独验；gRPC TLS/其他高级 TLS、原生路由、复杂 DNS 管理待接。 固定 .17 普通 VLESS service-name-only gRPC 与原 TLS 经正常中文保存/同库重开、所选目标官校及固定 TLS/h2 请求独验；保空服务名、原 Node 路径、其他字段。[独立验证JSON](https://github.com/wcyws/xui/releases/download/controller-2273-dual-core.17/grpc-tls-verification.json)。 .18 普通 Hysteria2/TLS 与 direct 正常中文选择、已有草稿编辑、同库重开和所选目标官校已独验；原默认60秒、HY2Auth/稳定名及 Node 证书引用保留。[独立验证JSON](https://github.com/wcyws/xui/releases/download/controller-2273-dual-core.18/hy2-verification.json)。 |
+| 配置/校验 | 已有中心原生 Xray Draft、两 P0 入站和编译/应用，#2269 实测 VLESS RAW。 | 原中文普通 VLESS RAW（TCP）与 direct 保存、绑定、校验、编译和重开实测保持；.6 普通 WebSocket path、.7 普通 gRPC 服务名，均独验中文页面保存、重开、原生编译与固定官方 1.14.4 校验。固定 .9 的普通 RAW TLS 一对目标节点绝对路径引用可保存、绑定、同库重开和 native 编译；当版 TLS 目标侧 Validate 明确不可用/503，独立合成 Node 根实际原生字节官方 check 与 TLS 信任握手已验；固定 .10 沿所选目标可信 SSH 对同次 native 原字节以已装固定官方程序检查，正常中文通过/官方拒绝/无法执行及同库重开独验，两本地独立真实目标实际结果与原字节一致，保存不应用。固定 .14 的普通 direct 域名解析地址族（同一节点 local resolver、四 native 值，默认不变）正常保存、重开、官方校验及隔离实际 native 请求已独验。 固定 .15 普通 direct 单族显式节点源 IP 绑定、中文同库保存重开/原不绑定行为/官方校验及实际无 NAT 隔离回源已独验，未绑定族由系统选址，实际 Node 归属/现场应用仍不冒证。固定 .16 普通 WS+TLS 同一 path/Node证书引用正常中文保存重开及原所选节点官方校验已独验；gRPC TLS/其他高级 TLS、原生路由、复杂 DNS 管理待接。 固定 .17 普通 VLESS service-name-only gRPC 与原 TLS 经正常中文保存/同库重开、所选目标官校及固定 TLS/h2 请求独验；保空服务名、原 Node 路径、其他字段。[独立验证JSON](https://github.com/wcyws/xui/releases/download/controller-2273-dual-core.17/grpc-tls-verification.json)。 .18 普通 Hysteria2/TLS 与 direct 正常中文选择、已有草稿编辑、同库重开和所选目标官校已独验；原默认60秒、HY2Auth/稳定名及 Node 证书引用保留。[独立验证JSON](https://github.com/wcyws/xui/releases/download/controller-2273-dual-core.18/hy2-verification.json)。 固定 .19 同一普通 VLESS 节点已独验完整已存 YAML 下载、编辑 Save、原文件明确恢复、新进程/浏览器重开及原 Binding Native Compile；[操作与边界](#saved-yaml-roundtrip-5622)。 |
 | 服务/日志/修订 | 已有 Xray systemd、本机日志 reader 及真实节点确认。.4 的 `xray.service` 中心只读入口定向 HTTP 通过；.6 VM22 真 Docker 中文日志沿原证据。 | systemd、Agent、初始化 Task 与实际 PID/配置已核。.4 正常中文系统维护已独验所选远端 `sing-box.service` 原生日志及 UTC；同固定 .7 真 Docker 已复用 .6 已纳管 xnode-3 库/key，新中文浏览器正常只读、原生/HTTP/DOM 对照和原服务保全闭合。Node Apply 独占入口原 VLESS 明文候选官校保持；[Node v0.1.7-pm07.8](https://github.com/wcyws/xui-releases/releases/tag/v0.1.7-pm07.8) 同一次匹配普通 HY2/TLS 资格过滤、官校、独立实际允许/拒绝和当前管理代际已独验，仍在 accounting 停止。[Node .9](https://github.com/wcyws/xui-releases/releases/tag/v0.1.7-pm07.9) 同普通 VLESS RAW/WS/gRPC None/TLS七形态与A父拒绝，真实 Node 候选、固定客户端允许拒绝、目标key拒绝已独验，正式仍止于accounting。[Node v0.1.7-pm07.10](https://github.com/wcyws/xui-releases/releases/tag/v0.1.7-pm07.10) 同次普通direct原四策略/可选单族源地址候选与真实隔离回源已独验，默认及仅绑定原候选摘要不变；仍止于accounting。业务运行修订、正式施限与恢复仍待。 |
 | 节点流量 | 已有该 Node A 读取、持久化和展示，#2269 检查实际字节。 | .5 的节点列表和详情已验官方实例上传、下载和节点采样 UTC。5415 六份官方程序与接口的核查确认未取得现行两独立 lane 的可恢复来源，持久 A 周期及生产采集未接。 |
 | 用户身份与额度 | 全局身份/B、Node A、Binding 和 Xray 状态路径已有原合同。 | 中心 Binding、官方认证和连接用户归属已验。原账本能按稳定身份消费完整捕获的样本，连接淘汰后不能恢复遗漏用户量；官方可用源不满足 B。独立有效候选已证相同身份按资格允许/拒绝；非生产 A/B/expiry 实际施限。 .18 同源实际 enabled HY2 身份/Binding，native name/password、同稳定用户的 UDP/QUIC 认证和实际代理访问已独验；不改变真实 B 可恢复来源或正式施限。 [#2300](https://github.com/wcyws/xui/issues/2300) .9 VLESS 同 stable name/UUID 与最近资格，实际原固定客户端候选隔离允许/拒绝及 A 父拒绝实证，不是正式运行。 |
