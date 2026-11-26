@@ -41,7 +41,7 @@ func parseSingBoxRuntime(fields map[string]json.RawMessage) *NodeObservationSect
 }
 
 func validSingBoxRuntime(value *singbox.Runtime) bool {
-	if value == nil || value.PID <= 0 {
+	if value == nil || value.PID <= 0 || value.Version != singbox.Version {
 		return false
 	}
 	pid, ticks, ok := strings.Cut(value.BootID, ":")

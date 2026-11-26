@@ -182,6 +182,8 @@ func TestSingBoxInstanceTrafficSavedDetail(t *testing.T) {
 	assertSample(sample.ObservedAt, "9007199254740993", "9223372036854775807")
 
 	received = firstAt.Add(2 * time.Minute)
+	installOnlySample := *sample
+	installOnlySample.CoreVersion = "1.14.3"
 	for _, test := range []struct {
 		raw     []byte
 		present bool
@@ -190,6 +192,7 @@ func TestSingBoxInstanceTrafficSavedDetail(t *testing.T) {
 		{build(false, nil, nil), false, ""},
 		{build(true, nil, nil), true, "null"},
 		{build(true, sample, errors.New("synthetic-private-cause")), true, "section_failed"},
+		{build(true, &installOnlySample, nil), true, "section_failed"},
 		{bytes.Replace(build(true, sample, nil), []byte(",\"download_bytes\":9223372036854775807"), nil, 1), true, "section_failed"},
 		{bytes.Replace(build(true, sample, nil), []byte("2030-01-02T03:05:35.123456789Z"), []byte("2030-02-30T03:05:35Z"), 1), true, "section_failed"},
 	} {

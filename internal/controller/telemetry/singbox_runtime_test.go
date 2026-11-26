@@ -270,6 +270,10 @@ func TestSingBoxRuntimeSavedBoundaries(t *testing.T) {
 		{name: "fir-runtime-pid", runtimeState: "section_failed", instanceState: "failed", configure: func(f *singBoxRuntimeFixture) { f.runtime.PID = 0 }},
 		{name: "fir-runtime-boot", runtimeState: "section_failed", instanceState: "failed", configure: func(f *singBoxRuntimeFixture) { f.runtime.BootID = "8142:864220" }},
 		{name: "fir-runtime-version", runtimeState: "section_failed", instanceState: "failed", configure: func(f *singBoxRuntimeFixture) { f.runtime.Version = "99.1.5" }},
+		{name: "fir-install-only-1143-runtime", runtimeState: "section_failed", instanceState: "success", configure: func(f *singBoxRuntimeFixture) {
+			f.runtime.Version = "1.14.3"
+			f.runtime.BinarySHA256 = "768d31fa7f68debc067bb4626539498a1e8751d36a7b99e1a54bee6a23815f93"
+		}},
 		{name: "fir-runtime-digest", runtimeState: "section_failed", instanceState: "failed", configure: func(f *singBoxRuntimeFixture) {
 			f.runtime.BinarySHA256 = "fe23d7000aaaa91f40b63641a65a1a84d96b5f179c65b63f34893e238884cd5c" // Controller musl, not a native Node asset.
 		}},
