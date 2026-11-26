@@ -384,7 +384,7 @@ Zcode: none（派遣前与本 Function 收口 fresh 查询公开 `zcode-ready`/`
 
 正式 Worker `WORKER-PM10-1494` 在独立持久 thread `01a0e257-a11d-7282-a3e2-76bf7a2d65cb` 从已读合同 `1889dce9` 启动，两次交付 turn 自然 completed/error=null；PM 在干净固定 head 独立审阅九个变更路径，Go 1.25 五包定向 64 test/subtest PASS、0 FAIL/SKIP，返修恰好到期后同链 11 PASS、0 FAIL/SKIP，gofmt/diff check 通过。[验收评论](https://github.com/wcyws/xui/pull/1497#issuecomment-5854995440)已读回，delivery 120 已 accepted。真实 Controller/Node 生产迁移 SQLite、一遍 CompileFrozen/CreateRevision、A/B/跨节点贡献、Bundle wire/Node 单例重开、旧四字段显式 Apply/store/采集兼容及失败不破坏旧策略/counters 均有定向证据。
 
-[#2299](../PM07/workers/sing-box-2271.md#普通-hysteria2-资格匹配与-node-正常候选官校-2299) 保 C23-F09 实际 compiled native Protocol：明确 CompiledNode.CoreType=sing-box 与已核 Node Bundle manifest 的匹配候选临时语境可携 hysteria2；既有 Xray hysteria、未限定/历史严格四七九字段和值域保持，scope 不入 wire/schema/持久 policy。原 EligibilityStore 与 F01/F02/F03/F04 直接按准确 CycleUsage 和最近独立 A/B、expiry 评估；仅 [Node v0.1.7-pm07.8](https://github.com/wcyws/xui-releases/releases/tag/v0.1.7-pm07.8) 候选过滤/官校，计量来源、持久策略、实际施限与 Push503 不变。
+[#2299](../PM07/workers/sing-box-2271.md#普通-hysteria2-资格匹配与-node-正常候选官校-2299) 保 C23-F09 实际 compiled native Protocol：明确 CompiledNode.CoreType=sing-box 与已核 Node Bundle manifest 的匹配候选临时语境可携 hysteria2；既有 Xray hysteria、未限定/历史严格四七九字段和值域保持，scope 不入 wire/schema/持久 policy。原 EligibilityStore 与 F01/F02/F03/F04 直接按准确 CycleUsage 和最近独立 A/B、expiry 评估；对应 [Node v0.1.7-pm07.8](https://github.com/wcyws/xui-releases/releases/tag/v0.1.7-pm07.8) 候选过滤/官校，计量来源、持久策略、实际施限与 Push503 不变。 [#2300](https://github.com/wcyws/xui/issues/2300) 的 [Node .9](https://github.com/wcyws/xui-releases/releases/tag/v0.1.7-pm07.9) 仅复用原 C23-F09 VLESS 的同次编译成员/真实 A/B、F01和原匹配七字段 Bundle，将已保存普通 transport/TLS 无损送 Node 候选校验；不改 policy/计量来源、实际施限或 Push503。
 
 ## 当前能力与剩余目标
 
