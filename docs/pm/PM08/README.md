@@ -124,6 +124,8 @@
 
 `xnode deploy apply --json --bundle /absolute/path/bundle.json` 从唯一 canonical Agent config 读取 socket，发送 `command.xui/v1` 的 `deploy.apply` 和 `payload:{"bundle_path":"/absolute/path/bundle.json"}`。`RunAgent` 在原已迁移 DB 上共用 Meta target、Running/PolicyStore/CurrentPolicy/Reports/Counter、cfg.Core.APIAddress 和 production runtime；唯一连续owner串行接受Apply和traffic周期，原ApplyService保留单请求锁及私有0400 received复制，全部读取/应用/保留来源使用同次字节，结束只清自己的临时文件。原上传与confirmed来源保留。Agent退出先取消/排空owner及在途handlers，之后才关DB。
 
+上述完整运行及连续 owner 对应已交 Xray。sing-box 固定1.14.4 独立管理入口复用同一 CLI/UDS、ApplyService receive/target 与独占窗口，不冒称连续计量/限制。[Node v0.1.7-pm07.8](https://github.com/wcyws/xui-releases/releases/tag/v0.1.7-pm07.8)：原 VLESS 明文保持；普通 HY2/TLS 仅在已核 sing-box manifest 的严格 matched decoder 语境保 native hysteria2，原 F01 与稳定成员过滤/证书引用。目标官方 check0 后仍 accounting、apply skipped、失败 unknown/空运行修订、零持久策略/账本/施限修改；官方拒绝在 check 停。[#2299](../PM07/workers/sing-box-2271.md#普通-hysteria2-资格匹配与-node-正常候选官校-2299)。
+
 [证书 #2127](../PM12/workers/node-certificate-autonomy.md)的已生成候选提交也进入同一 owner。未被运行 Core 消费的首次文件安装保持 unloaded；活跃文件先 Stop/零 PID，再 F05 安装与当前 source/限制下的 RestoreConfirmedConfig 重建。本次安装失败先按 F05 的本次材料恢复文件/原 mode，再走原有界当前限制恢复；恢复成功仍保原失败，恢复失败保持 blocked。原 Restore/Apply、F05/F07 和旧证书 restart leaf 产品合同不变，没有新 Core 锁、策略回退或计数清零；完整外部证明取该任务。
 
 [Node完整恢复 #2139](../PM14/workers/node-recovery.md)由进程外CLI在旧holder真实退出后换入完整状态。当前A/周期与中央资格先写候选并经F01预过滤，才允许新RunAgent沿本页原Restore/Install/F05真实重建；新PID/boot/当次施限与安装事实分列。旧Previous/confirmable/online窗口不恢复，不把Node恢复补认为旧Push成功，原有界恢复/blocked语义保持。
