@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"errors"
 	"net"
+	"net/url"
 	"path"
 	"strconv"
 	"strings"
@@ -66,12 +67,20 @@ func prepareSingBoxEffectiveConfig(original []byte, apiAddress string, policy tr
 	if hy2 {
 		protocol = "Hysteria2"
 	}
-	for key := range inbound {
+	for key, value := range inbound {
 		switch key {
 		case "type", "tag", "listen", "listen_port", "users":
 			continue
-		case "udp_timeout", "tls":
+		case "udp_timeout":
 			if hy2 {
+				continue
+			}
+		case "tls":
+			if hy2 || ordinarySingBoxTLSPair(value) {
+				continue
+			}
+		case "transport":
+			if !hy2 && ordinarySingBoxVLESSTransport(value) {
 				continue
 			}
 		}
@@ -80,14 +89,9 @@ func prepareSingBoxEffectiveConfig(original []byte, apiAddress string, policy tr
 	if hy2 {
 		// Match the ordinary compiler's TLS pair and explicit 60s timeout.
 		// Keep the original file references for the target's official check.
-		var timeout, certificatePath, keyPath string
-		var tls map[string]json.RawMessage
-		var enabled bool
+		var timeout string
 		if len(inbound) != 7 || json.Unmarshal(inbound["udp_timeout"], &timeout) != nil || timeout != "60s" ||
-			json.Unmarshal(inbound["tls"], &tls) != nil || len(tls) != 3 ||
-			json.Unmarshal(tls["enabled"], &enabled) != nil || !enabled ||
-			json.Unmarshal(tls["certificate_path"], &certificatePath) != nil || !path.IsAbs(certificatePath) ||
-			json.Unmarshal(tls["key_path"], &keyPath) != nil || !path.IsAbs(keyPath) {
+			!ordinarySingBoxTLSPair(inbound["tls"]) {
 			return nil, errors.New("sing-box Hysteria2 requires the ordinary TLS pair and UDP timeout")
 		}
 	}
@@ -150,6 +154,42 @@ func prepareSingBoxEffectiveConfig(original []byte, apiAddress string, policy tr
 		}
 	}
 	return json.Marshal(root)
+}
+
+// Retain the compiler's two-key native transport without interpreting it as a
+// client export or rewriting its path or service name.
+func ordinarySingBoxVLESSTransport(raw json.RawMessage) bool {
+	var transport map[string]json.RawMessage
+	var kind string
+	if json.Unmarshal(raw, &transport) != nil || len(transport) != 2 || json.Unmarshal(transport["type"], &kind) != nil {
+		return false
+	}
+	switch kind {
+	case "ws":
+		var literal string
+		if json.Unmarshal(transport["path"], &literal) != nil {
+			return false
+		}
+		// Same literal path guard as the ordinary Draft; no query, encoding
+		// or second interpretation by the server.
+		parsed, err := url.ParseRequestURI(literal)
+		return err == nil && strings.HasPrefix(literal, "/") && parsed.Path == literal && parsed.RequestURI() == literal
+	case "grpc":
+		var serviceName *string
+		return json.Unmarshal(transport["service_name"], &serviceName) == nil && serviceName != nil
+	default:
+		return false
+	}
+}
+
+func ordinarySingBoxTLSPair(raw json.RawMessage) bool {
+	var tls map[string]json.RawMessage
+	var enabled bool
+	var certificatePath, keyPath string
+	return json.Unmarshal(raw, &tls) == nil && len(tls) == 3 &&
+		json.Unmarshal(tls["enabled"], &enabled) == nil && enabled &&
+		json.Unmarshal(tls["certificate_path"], &certificatePath) == nil && path.IsAbs(certificatePath) &&
+		json.Unmarshal(tls["key_path"], &keyPath) == nil && path.IsAbs(keyPath)
 }
 
 func sameManagementAddress(canonical, candidate string) bool {
