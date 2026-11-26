@@ -82,6 +82,9 @@ try {
       assert.equal(options.cache, 'no-store');
       return response({ node: detailNode, observation: null, read_at: timestamp });
     }
+    if (options.method === 'GET' && nodes.some(node => path === '/api/v1/nodes/' + encodeURIComponent(node.id) + '/traffic-policy')) {
+      return new Response(JSON.stringify({ ok: false, request_id: 'policy-missing', error: { code: 'NOT_FOUND', message: 'policy not found' } }), { status: 404 });
+    }
     if (options.method === 'PATCH') {
       if (delayedSave) return new Promise(resolve => { finishSave = resolve; });
       const patch = JSON.parse(options.body);
@@ -111,7 +114,7 @@ try {
   const change = async (label, value) => { await act(async () => { control(label).props.onChange({ target: { value } }); }); };
   const click = async (label) => { assert.notEqual(button(label).props.disabled, true); await act(async () => { await button(label).props.onClick(); }); };
   await act(async () => { renderer = create(page(restApiClient)); });
-  assert.equal(calls.length, 5); // persisted list, management status, one detail and two safe credential consumers
+  assert.equal(calls.length, 6); // persisted list, management status, one detail, one policy and two safe credential consumers
   const nodeRow = id => renderer.root.findAllByType('tr').find(row =>
     row.findAllByType('span').some(span => span.children.join('') === id));
   assert.match(JSON.stringify(nodeRow(second.id).findByType('time').props), /2026-10-03T01:02:03Z/);
@@ -656,11 +659,23 @@ try {
   };
   fixtureDetails['node/wrong'].traffic.value.node_id = second.id;
   let holdFirst = false, finishPreviousTraffic;
+  let finishPreviousQuota;
+  const quotaValues = { [first.id]: '9223372036854775789', [second.id]: '0', 'node/error': '314159' };
+  const quotaResponse = (id, bytes) => new Response(`{"ok":true,"request_id":"quota-read","data":{"node_id":${JSON.stringify(id)},"quota_bytes":${bytes},"node_usage_mode":"sum_in_out"}}`);
   const trafficCalls = [];
   globalThis.fetch = async (path, options) => {
     trafficCalls.push([path, options]);
     if (path === '/api/v1/nodes') return response(trafficNodes);
     if (path === '/api/v1/dashboard/nodes' || path === '/api/v1/credentials') return response([]);
+    const quotaNode = trafficNodes.find(node => path === '/api/v1/nodes/' + encodeURIComponent(node.id) + '/traffic-policy');
+    if (quotaNode) {
+      assert.equal(options.method, 'GET');
+      if (quotaNode.id === 'node/missing') return new Response(JSON.stringify({ ok: false, request_id: 'quota-missing', error: { code: 'NOT_FOUND', message: 'policy not found' } }), { status: 404 });
+      if (quotaNode.id === 'node/failed') return new Response(JSON.stringify({ ok: false, request_id: 'quota-failed', error: { code: 'UNAVAILABLE', message: 'policy read failed' } }), { status: 503 });
+      if (quotaNode.id === 'node/wrong') return quotaResponse(second.id, '987654321');
+      if (quotaNode.id === first.id && holdFirst) return new Promise(resolve => { finishPreviousQuota = resolve; });
+      return quotaResponse(quotaNode.id, quotaValues[quotaNode.id]);
+    }
     const target = trafficNodes.find(node => path === '/api/v1/nodes/' + encodeURIComponent(node.id));
     assert.ok(target, path);
     assert.deepEqual(options, { method: 'GET', cache: 'no-store' });
@@ -683,20 +698,33 @@ try {
   assert.match(renderedTraffic('node/error'), /用量读取失败.*UNAVAILABLE.*detail-503/);
   assert.match(renderedTraffic('node/wrong'), /节点计数来源不匹配/);
   assert.doesNotMatch(renderedTraffic('node/wrong'), /9007199254740993123/);
-  assert.equal(trafficCalls.filter(([path]) => path.startsWith('/api/v1/nodes/')).length, trafficNodes.length);
+  const renderedQuota = id => textContent(nodeRow(id).findByProps({ 'aria-label': '中心额度 A' })).replace(/\s+/g, ' ');
+  assert.match(renderedQuota(first.id), /中心额度 A.*9223372036854775789 B/);
+  assert.match(renderedQuota(second.id), /中心额度 A.*0 B/);
+  assert.match(renderedQuota('node/missing'), /未取得.*未配置/);
+  assert.match(renderedQuota('node/failed'), /未取得.*读取失败/);
+  assert.match(renderedQuota('node/error'), /314159 B/);
+  assert.match(renderedQuota('node/wrong'), /未取得.*来源不匹配/);
+  assert.doesNotMatch(renderedQuota('node/wrong'), /987654321/);
+  assert.equal(trafficCalls.filter(([path]) => path.startsWith('/api/v1/nodes/') && !path.endsWith('/traffic-policy')).length, trafficNodes.length);
 
   holdFirst = true;
   await click('刷新节点列表');
   assert.match(renderedTraffic(first.id), /正在读取用量/);
+  assert.match(renderedQuota(first.id), /正在读取/);
   holdFirst = false;
   fixtureDetails[first.id] = trafficObservation(first, { ...counts, cycle_usage: '42' });
+  quotaValues[first.id] = '9007199254740995';
   await click('刷新节点列表');
   await act(async () => finishPreviousTraffic(response({ node: first, read_at: trafficReadAt,
     observation: trafficObservation(first, { ...counts, cycle_usage: '99' }) })));
+  await act(async () => finishPreviousQuota(quotaResponse(first.id, '999')));
   assert.match(renderedTraffic(first.id), /42 B/);
   assert.doesNotMatch(renderedTraffic(first.id), /99 B/);
+  assert.match(renderedQuota(first.id), /9007199254740995 B/);
+  assert.doesNotMatch(renderedQuota(first.id), /999 B|9223372036854775789/);
   assert.equal(trafficCalls.every(([, options]) => options.method === 'GET'), true);
-  console.log('Node list traffic: exact current/old/zero values and separate errors, mismatched and late responses PASS');
+  console.log('Node list traffic and center quota: exact current/old/zero values and separate errors, mismatched and late responses PASS');
 } finally {
   if (renderer) await act(async () => renderer.unmount());
   globalThis.fetch = originalFetch;

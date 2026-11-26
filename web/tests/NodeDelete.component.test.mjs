@@ -221,7 +221,7 @@ try {
     const originalConsumer = api[scenario.method];
     api[scenario.method] = async (...args) => { consumerCalls++; return originalConsumer(...args); };
     await act(async () => { renderer = create(React.createElement(MemoryRouter, null, React.createElement(ApiProvider, { client: api }, React.createElement(NodesPage)))); });
-    await scenario.prepare(); const before = consumerCalls;
+    await scenario.prepare(); let before = consumerCalls;
     await act(async () => exactButton('删除节点 · ' + target.id).props.onClick());
     await act(async () => { void button('确认删除此节点').props.onClick(); });
     const tryBlocked = async () => {
@@ -230,7 +230,13 @@ try {
       assert.equal(consumerCalls, before, scenario.name + ' does not reach API while delete is in flight');
     };
     await tryBlocked(); await click('取消节点删除'); await tryBlocked();
-    await click('刷新节点列表'); await tryBlocked();
+    await click('刷新节点列表');
+    if (scenario.method === 'getNodeQuota') {
+      // A list refresh reads each confirmed row independently of the blocked editor/clone action.
+      assert.equal(consumerCalls, before + 2);
+      before = consumerCalls;
+    }
+    await tryBlocked();
     assert.equal(deletionCalls, 1, 'cancel/refresh does not replay DELETE');
     await act(async () => pendingDelete(failure));
     if (typeof scenario.start !== 'function') assert.equal(button(scenario.start).props.disabled, false, scenario.name + ' restored after definite failure settles');
