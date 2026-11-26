@@ -47,21 +47,35 @@ try {
  // Pending ends only at the original POST settle, even after unmount.
  await select('26.9.9');await click('核对内核安装');await click('确认安装');const finalPost=resolvePost;assert.equal(busy.at(-1),true);
  await act(async()=>renderer.unmount());renderer=null;assert.equal(busy.at(-1),true);await act(async()=>finalPost({ok:true,value:{id:'closed-task'}}));assert.equal(busy.at(-1),false);
- const singboxVersions={versions:[{version:'1.14.4',tag:'v1.14.4',prerelease:false}],read_at:'2026-11-25T03:08:00Z'};
+ const singboxVersions={versions:[{version:'1.14.3',tag:'v1.14.3',prerelease:false},{version:'1.14.4',tag:'v1.14.4',prerelease:false}],read_at:'2026-11-25T03:08:00Z'};
  const installTask={id:'singbox-task',node_id:'existing-node',kind:'node.core.install',status:'queued',phase:'probe',payload:{}};
  const singboxRequests=[];
  const runtimeObservation={received_at:'2026-11-25T03:09:00Z',xray:{error:null,value:{runtime:{pid:91},version:'26.7.28'}},running_config:{value:null}};
  const singboxClient={
    getCoreVersions:async selected=>({ok:true,value:selected==='sing-box'?singboxVersions:versions.value}),
-   installCore:async(node,version,selected)=>{singboxRequests.push({node,version,core:selected});return {ok:true,value:installTask}},
-   getTaskRecord:async id=>({ok:true,value:{...installTask,id,status:'succeeded',phase:'complete',payload:{core_type:'sing-box',actual_version:'1.14.4',outcome:'reused',installed:false,binary_path:'/opt/xui/cores/sing-box/1.14.4/sing-box'}}}),
+   installCore:async(node,version,selected)=>{singboxRequests.push({node,version,core:selected});return {ok:true,value:version==='1.14.3'?{...installTask,id:'singbox-1143-task'}:installTask}},
+   getTaskRecord:async id=>{const installed=id==='singbox-1143-task',version=installed?'1.14.3':'1.14.4';return {ok:true,value:{...installTask,id,status:'succeeded',phase:'complete',payload:{core_type:'sing-box',actual_version:version,outcome:installed?'installed':'reused',installed,binary_path:`/opt/xui/cores/sing-box/${version}/sing-box`}}}},
    getNodeDetail:async()=>({ok:true,value:{observation:runtimeObservation,read_at:'2026-11-25T03:09:02Z'}}),
  };
  props={...props,client:singboxClient,nodeId:'existing-node',core:'sing-box',coreText:'{"core_type":"sing-box","target_version":"1.14.4","api_address":"127.0.0.1:9090"}',savedTarget:'26.7.28',savedCore:'xray'};
  await act(async()=>{renderer=create(tree())});
- await select('1.14.4'); await click('核对内核安装'); await click('取消安装'); assert.equal(singboxRequests.length,0);
+ const beforeSingboxSubmits=submits.length;
+ await select('v1.14.3');
+ assert.equal(button('将目标版本加入本地草稿').props.disabled,true);
+ assert.throws(()=>submitCoreVersion(props.coreText,'1.14.3',singboxVersions.versions,'sing-box'));
+ assert.throws(()=>submitCoreVersion(props.coreText,'v1.14.3',singboxVersions.versions,'sing-box'));
+ await click('核对内核安装'); await click('取消安装'); assert.equal(singboxRequests.length,0);
  await click('核对内核安装'); await click('确认安装');
- assert.deepEqual(singboxRequests,[{node:'existing-node',version:'1.14.4',core:'sing-box'}]);
+ assert.deepEqual(singboxRequests,[{node:'existing-node',version:'1.14.3',core:'sing-box'}]);
+ assert.equal(renderer.root.findAllByType('a').find(n=>n.children.includes('打开原安装任务'))?.props.href,'/tasks?task_id=singbox-1143-task');
+ await click('读取安装任务'); assert.match(markup(),/新安装/);
+ assert.equal(submits.length,beforeSingboxSubmits);
+ await select('1.14.4'); await click('将目标版本加入本地草稿');
+ assert.equal(submits.length,beforeSingboxSubmits+1);
+ assert.equal(JSON.parse(submits.at(-1)).target_version,'1.14.4');
+ await click('核对内核安装'); await click('取消安装'); assert.equal(singboxRequests.length,1);
+ await click('核对内核安装'); await click('确认安装');
+ assert.deepEqual(singboxRequests,[{node:'existing-node',version:'1.14.3',core:'sing-box'},{node:'existing-node',version:'1.14.4',core:'sing-box'}]);
  await click('读取安装任务'); assert.match(markup(),/同版复用/);
  assert.ok(renderer.root.findAllByType('p').some(p=>p.children.filter(x=>typeof x==='string').join('').includes('历史安装任务 singbox-task')));
  assert.match(markup(),/不代表现存文件/);

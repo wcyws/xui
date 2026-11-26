@@ -7,7 +7,7 @@ import type { ApiError, Result } from '../../api/errors';
 import type { CoreVersions, InstalledCoreFiles, OfficialCoreVersions, SavedNodeDetail, TaskRecord, VersionedCore } from '../../api/types';
 import { ErrorBlock, Spinner } from '../../components';
 import { OfficialCoreVersionList } from '../../components/OfficialCoreVersionList';
-import { normalizeCoreVersion, submitCoreVersion } from './coreVersionFields';
+import { normalizeCoreVersion, normalizeDraftCoreVersion, submitCoreVersion } from './coreVersionFields';
 import { hasSingBoxObservation, isHistoricalObservation, SingBoxInstanceTraffic, SingBoxRuntimeVersion } from '../nodes/SingBoxInstanceTraffic';
 
 export function CoreVersionPanel({ client, nodeId, core = 'xray', coreText, savedTarget, savedCore, disabled, onSubmit, onPending }: {
@@ -76,6 +76,7 @@ export function CoreVersionPanel({ client, nodeId, core = 'xray', coreText, save
  }
  const releases = versions?.versions ?? [];
  const selected = normalizeCoreVersion(version, releases);
+ const draftTarget = normalizeDraftCoreVersion(version, releases, core);
  const receipt = task?.payload && typeof task.payload === 'object' ? task.payload as Record<string, unknown> : null;
  const observed = detail?.observation;
  const xray = observed?.xray;
@@ -86,7 +87,7 @@ export function CoreVersionPanel({ client, nodeId, core = 'xray', coreText, save
   <h3>{label} 版本</h3>
   <p>{core === 'sing-box' ? '安装只准备所选二进制文件。保存草稿与应用分别独立；sing-box 业务应用暂不可用。' : '安装所选二进制文件，再将目标版本加入本地草稿。保存后需手动下发。'}</p>
   <p>已保存目标： <strong>{savedTarget ? [savedCore, savedTarget].filter(Boolean).join(' ') : '尚未配置'}</strong>。安装不会变更当前运行的进程和配置。</p>
-  {versions ? <p>支持的目标版本： {releases.map(v => `${v.tag}${v.prerelease ? '（预发布版）' : ''}`).join('、')} · 读取时间 {versions.read_at}</p> : null}
+  {versions ? <p>{core === 'sing-box' ? '支持的安装版本' : '支持的目标版本'}： {releases.map(v => `${v.tag}${v.prerelease ? '（预发布版）' : ''}`).join('、')} · 读取时间 {versions.read_at}</p> : null}
   <label>目标版本 <input aria-label="目标版本" value={version} disabled={disabled} onChange={e => {
    ++generation.current; setReview(null); setVersion(e.target.value); setFieldError('');
   }} list="core-supported-versions" /></label>
@@ -94,9 +95,10 @@ export function CoreVersionPanel({ client, nodeId, core = 'xray', coreText, save
   <button type="button" disabled={disabled || pending || !selected} onClick={() => {
    if (selected) setReview({ version: selected, generation: generation.current });
   }}>核对内核安装</button>
-  <button type="button" disabled={disabled || pending || !selected} onClick={() => {
+  <button type="button" disabled={disabled || pending || !draftTarget} onClick={() => {
    try { onSubmit(submitCoreVersion(coreText, version, releases, core)); setFieldError(''); } catch (e) { setFieldError(e instanceof Error ? e.message : String(e)); }
   }}>将目标版本加入本地草稿</button>
+  {selected && !draftTarget ? <p>此版本仅可安装及核验文件，不能作为草稿目标或运行版本。</p> : null}
   <button type="button" disabled={disabled || pending} onClick={refreshOfficial}>刷新官方版本</button>
   {review ? <div role="dialog" aria-label="确认安装内核">
    <p>安装 {label} {review.version} 目标 {nodeId}？保存和下发需另行操作。</p>
