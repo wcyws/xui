@@ -532,6 +532,27 @@ W 先实读唯一启动链、PRODUCT、适用 ARCHITECTURE/CONFIG_FIELDS、同�
 
 **固定可取、收口。** [Node v0.1.7-pm07.9](https://github.com/wcyws/xui-releases/releases/tag/v0.1.7-pm07.9) published non-draft prerelease 458828426、公开 manifest/ref 0eeabc05aead46477e67531d511cf5cfee85302b、source exact 60f655f5956aa91d69024bc2bc6ab106e4fdb426。四程序/两清单全6件官方 HTTPS 实取逐字同，amd64 CLI 793820065 / 24975634 B / SHA256 ef82578d6b1a869c2c4d5188f4a16c38b3f84e83617dbb26fcd0d4502765a7e9、Agent 793819543 / 25836066 B / SHA256 84b2250858a76744b7289d8ca3e76404539b17fec426226cf1f8e3b12f8d62ff；arm64仅构建。原 .8/.7、Node official latest、中心 .18及正式latest/原试用保持，未增中心发行。唯一W 5592 accepted、原自然完成/error=null、全队列0、原ID独立 archive complete；原17W逐值不变，18/18 accepted，原1397非缓存项逐项核同保全，清本人可重建缓存及 clean detached 树正常移除。实际 PM raw/原件链接与精确 GitHub/current/归档/资源见原 Issue 与 .local/vless-node-5586/acceptance-2300.md、vless-node-verification.json、worker-evidence、node9-publication。原完整用户目标保持未完，不提前合 main/标等待用户测试；5415 可恢复A/B官源、真实施限、正式业务应用/运行修订/同修订中心代理仍待。无新 VM/NAS/现场写者，不动原保全。
 
+## 普通 direct 解析族与单族源 IP 同修订候选 #2301
+
+[唯一 Worker #2301](https://github.com/wcyws/xui/issues/2301) · 直属 PM07-sing-box-2271 / 原 [#2271](https://github.com/wcyws/xui/issues/2271#issuecomment-7179798131) / 唯一 draft [#2273](https://github.com/wcyws/xui/pull/2273)，原基线 ea12bc6d780edec15b71875cef908a6dca6db864；直接 Function N07-F04、N08-F06，永久 owner PM08 不变。仅使中心已经交付的普通单 direct 域名解析地址族（#2294/.14）及可选单族源 IP（#2295/.15）在同一次真实资格匹配的 Node 有效候选中无损成立。不是正式业务应用、通用 DNS 管理或新入站能力。
+
+**派前真实结论。** PM 以独立新合成生产 migrated Controller SQLite，经原 ReplaceDraft、持久读回、CompileFrozen、Create/GetRevision、真实中央B两贡献（83）及 BuildMatchedPolicyBundle 产生 11 份同次 native/Bundle；固定官方 1.14.4 原 native 全 11 check0。固定 Node .9 两 amd64 官件（保全的正式下载与 fresh 官方摘要核同）经真实 CLI/Agent/receive/target/既有最新 A/B/expiry/F01：默认、仅 IPv4、仅 IPv6 的候选 3 check0、同候选摘要相符；实际独立合成回源 6 成功、1 预期资格拒绝，真实 OS 默认、绑定族和另一族分别及接收端/进程 socket 相符。其余四显式策略及四组合共 8 次均在 prepare 拒绝根 dns，未到官校。原 DB 六表、管理代不变，官校成功止于 accounting。证据 .local/direct-candidate-5594/producer/、fixture/baseline/summary.json、fixture/connections-baseline/summary.json、continuation-review.md。最新官方 v1.14.4/c005f353 与原 .14/.15 相关七源 blob 完全同，既有官方行为无语义差异。
+
+### 冻结合同
+
+- 沿唯一真实中心已保存普通单入站（任选已验普通 RAW/None，不重验 #2299/#2300）及单 Freedom/direct、原 BuildMatchedPolicyBundle、严格 wire、真实所选目标/manifest/Eligibility.ResolveEligibility 与原 N06-F01 计划、原 Node CLI/Agent 独占入口。原稳定 name/UUID 或 HY2 auth 的匹配及原原件过滤不改；A 父拒绝原移除业务入站。既有 Xray/旧高级拒绝、策略/计量/应用/恢复边界保持。
+- 默认未设置解析策略时，原无 DNS native、已有仅单族绑定的 raw outbounds、原 Node .9 候选/选址应保持；不新增 DNS、地址发现、接口或默认行为。显式解析时，只接受当前 compiler 产生的根 dns:{"servers":[{"type":"local","tag":"local"}]}，与同一 ordinary direct 的 domain_resolver:{"server":"local","strategy":<ipv4_only|ipv6_only|prefer_ipv4|prefer_ipv6>} 对应；原 raw DNS/出站语义保留，不另建 resolver、改 tag、替换默认、翻译原值。新增接受限此唯一普通 local 对象及原 direct 字段（type/tag、上述 resolver、可选一个 compiler 已接受的同族具体无 zone IP bind）；其他 DNS 服务器、额外字段/引用/策略、该新增组合中的片外高级字段仍按 prepare 拒绝。不借本题收紧无 dns 时已成立的原行为。官方 checker 仍负责实际 native；校验不证明地址归属或可达。
+- 复用既有 ordinary 有效配置 guard/root/raw outbounds 序列化及现官校，不造第二条 Node provider，不改 compiler、draft、export、policy/wire/quota、Push、CLI/Agent 或普通默认。原 .14 only/prefer 与 literal、.15 同族 bind/另一族系统选址、不可用地址、NAT及客户端原真实信任边界保持，详见原完整 #2294/#2295 合同。
+- 真实 check0 后仍 accounting unavailable、apply-config skipped、CLI nonzero、failed/unknown、空 running revision、Complete=false；不得替换管理配置/进程、策略/计数/实际施限或绕过正式 Push503。实际成员回源在同摘要的隔离本地候选证明，非生产应用/公共信任/现场。
+
+### 唯一 Worker、最小验证和范围
+
+仅允许 tracked 写入 internal/node/deploy/singbox_effective_config.go、internal/node/deploy/singbox_effective_config_test.go；若需真实 producer 行为证明可新建 internal/controller/deployment/singbox_direct_candidate_integration_test.go；其他路径先具体报 PM。本人 assigned detached tree 的 .local/ 可保存证明。普通技术从现有 XUI provider/consumer 与官方固定已有源码复用；无新 VM/NAS/现场写者、不查 capi，保 .18/.7/.8/.9、旧18W/试用/#2250/#2251/undefined/受限原件。
+
+Worker 用**自己的独立合成保存、身份、A/B、源/目标地址**，可直接复用既有生产入口和合成证明方式（不能借 PM 的输入或手造替代 Bundle）。真实默认/绑定已有 .9 行为与显式 local 根的正常入口 RED→GREEN；四精确策略及有/无单族 bind 的同次 candidate check、摘要（从实际 native 与独立资格 oracle 确定期望）、代表性 only/优先和另一族/本族出站的实际固定客户端请求、真实接收源/系统选址及至少允许/拒绝成员；新增 DNS 非普通形态明确仍拒绝；A 父拒绝及原正式 Push503/无运行更换的最小定向回归。原未覆盖信任和计量不能冒证。提交准确 commit、可运行脚本/输入/原始结果、适用边界；PM 以派前不同 11 真实 Bundle 及同候选摘要亲验目标与实际来源，再决定并负责固定 Node 产物、原 PR/current/catalog 及生命周期，Worker 不发布或改单写分支。
+
+正式 Worker W07-singbox-direct-node-2301，assigned /work/xui/.worktrees/w07-singbox-direct-node-2301 detached 本合同冻结提交（exact 见 #2301），直属 PM07-sing-box-2271。本任只完成上述一项。默认 Sol6.2/max never/full（已核清的有界普通消费）。到该结果与材料、checkpoint/delivered 后自然结束；遇真实解析/默认/地址归属/来源/资格差异、扩大路径/现场或上下文承压，先沿 PM 报首处与仍可做项，按 DELIVERY 安全交回。本任不扩另一能力。无获准未完成债；原 5415 官源可恢复 A/稳定 B、正式 Push503、实际施限/运行修订/同中心同修订代理是原能力未完边界，不改变或报已交。
+
 ## 两内核覆盖与后继
 
 | 能力 | 现有 Xray | sing-box 1.14.4 |
