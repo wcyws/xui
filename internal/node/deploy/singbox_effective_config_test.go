@@ -120,3 +120,101 @@ func TestSingBoxOrdinaryEffectiveCandidate(t *testing.T) {
 		})
 	}
 }
+
+// The new shape is a local transport paired with the same direct outbound.
+// Existing no-DNS inputs are deliberately outside this additional guard.
+func TestSingBoxDirectResolverEffectiveCandidate(t *testing.T) {
+	const api = "127.0.0.1:43862"
+	const inbound = `"inbounds":[{"type":"vless","tag":"amber-in","listen":"127.0.0.1","listen_port":43861,"users":[{"name":"cedar","uuid":"b47fce29-8565-4f37-87ac-84d754932301"},{"name":"mica","uuid":"13fe86aa-9594-4bf0-9dec-87bb93842301"}]}],`
+	const denied = `{"name":"cedar","uuid":"b47fce29-8565-4f37-87ac-84d754932301"},`
+	const dns = `"dns":{"servers":[{"type":"local","tag":"local"}]},`
+	const direct = `"outbounds":[{"type":"direct","tag":"amber-out"`
+	const routeManagement = `}],"route":{"final":"amber-out"},"experimental":{"clash_api":{"external_controller":"127.0.0.1:43862"}}}`
+	const resolver = `,"domain_resolver":{"server":"local","strategy":"ipv4_only"}`
+	const bind4 = `,"inet4_bind_address":"192.0.2.44"`
+	const bind6 = `,"inet6_bind_address":"2001:0db8:2301::44"`
+	withDNS := func(dns, outboundFields string) string {
+		return "{" + dns + inbound + direct + outboundFields + routeManagement
+	}
+	policy := trafficpolicy.TrafficPolicyDocument{OutboundIdentities: []trafficpolicy.TaggedTrafficIdentity{{ObjectID: "out-id", XrayTag: "amber-out"}}}
+	plan := quota.EnforcementPlan{NodeID: "w2301", Node: quota.Decision{Allowed: true}, Inbounds: []quota.InboundPlan{{
+		InboundID: "in-id", XrayTag: "amber-in", Protocol: "vless", Decision: quota.Decision{Allowed: true},
+		Members: []quota.MemberPlan{
+			{ClientID: "cedar", XrayUserStatIdentity: "cedar", Decision: quota.Decision{Reason: "expired"}},
+			{ClientID: "mica", XrayUserStatIdentity: "mica", Decision: quota.Decision{Allowed: true}},
+		},
+	}}}
+	check := func(t *testing.T, source string, p quota.EnforcementPlan, expected string) {
+		t.Helper()
+		actual, err := prepareSingBoxEffectiveConfig([]byte(source), api, policy, p)
+		if err != nil {
+			t.Fatal(err)
+		}
+		var got, want any
+		if err := json.Unmarshal(actual, &got); err != nil {
+			t.Fatal(err)
+		}
+		if err := json.Unmarshal([]byte(expected), &want); err != nil {
+			t.Fatal(err)
+		}
+		if !reflect.DeepEqual(got, want) {
+			t.Fatal("candidate changed the original DNS, direct, route, management or allowed member")
+		}
+	}
+	for _, strategy := range []string{"ipv4_only", "ipv6_only", "prefer_ipv4", "prefer_ipv6"} {
+		for _, binding := range []string{"", bind4, bind6} {
+			source := withDNS(dns, strings.Replace(resolver, "ipv4_only", strategy, 1)+binding)
+			t.Run(strategy+binding, func(t *testing.T) {
+				check(t, source, plan, strings.Replace(source, denied, "", 1))
+			})
+		}
+	}
+	for _, binding := range []string{"", bind4, bind6, bind4 + bind6} {
+		// The old guard does not reinterpret existing no-DNS outbound fields.
+		source := withDNS("", binding)
+		t.Run("old-no-dns"+binding, func(t *testing.T) {
+			check(t, source, plan, strings.Replace(source, denied, "", 1))
+		})
+	}
+	t.Run("parent refusal preserves DNS and direct", func(t *testing.T) {
+		source := withDNS(dns, resolver+bind4)
+		parent := quota.EnforcementPlan{NodeID: plan.NodeID, Node: quota.Decision{Reason: "node_quota"}, Inbounds: []quota.InboundPlan{{
+			InboundID: "in-id", XrayTag: "amber-in", Protocol: "vless", Decision: quota.Decision{Reason: "parent_disabled"},
+			Members: []quota.MemberPlan{{ClientID: "cedar", XrayUserStatIdentity: "cedar"}, {ClientID: "mica", XrayUserStatIdentity: "mica"}},
+		}}}
+		check(t, source, parent, strings.Replace(source, inbound, "", 1))
+	})
+	for _, tc := range []struct{ name, source string }{
+		{"null DNS", withDNS(`"dns":null,`, resolver)},
+		{"missing or empty servers", withDNS(`"dns":{"servers":[]},`, resolver)},
+		{"two servers", withDNS(`"dns":{"servers":[{"type":"local","tag":"local"},{"type":"local","tag":"other"}]},`, resolver)},
+		{"remote DNS", withDNS(`"dns":{"servers":[{"type":"udp","tag":"local","server":"192.0.2.1"}]},`, resolver)},
+		{"changed local tag", withDNS(strings.Replace(dns, `"tag":"local"`, `"tag":"other"`, 1), resolver)},
+		{"local server extra option", withDNS(strings.Replace(dns, `"tag":"local"`, `"tag":"local","prefer_go":true`, 1), resolver)},
+		{"root DNS extra strategy", withDNS(strings.Replace(dns, `"servers":`, `"strategy":"ipv4_only","servers":`, 1), resolver)},
+		{"unreferenced local server", withDNS(dns, "")},
+		{"resolver string alias", withDNS(dns, `,"domain_resolver":"local"`)},
+		{"wrong resolver reference", withDNS(dns, strings.Replace(resolver, `"local"`, `"other"`, 1))},
+		{"unsupported strategy", withDNS(dns, strings.Replace(resolver, `"ipv4_only"`, `"UseIPv4"`, 1))},
+		{"extra resolver field", withDNS(dns, strings.Replace(resolver, `"strategy":`, `"disable_cache":true,"strategy":`, 1))},
+		{"deprecated direct option", withDNS(dns, resolver+`,"domain_strategy":"ipv4_only"`)},
+		{"advanced direct option", withDNS(dns, resolver+`,"bind_interface":"lo"`)},
+		{"non-native outbound field", strings.Replace(withDNS(dns, resolver), `"type":"direct"`, `"Type":"direct"`, 1)},
+		{"both bind families", withDNS(dns, resolver+bind4+bind6)},
+		{"wrong bind family", withDNS(dns, resolver+`,"inet4_bind_address":"2001:db8::44"`)},
+		{"mapped bind", withDNS(dns, resolver+`,"inet6_bind_address":"::ffff:192.0.2.44"`)},
+		{"unspecified bind", withDNS(dns, resolver+`,"inet4_bind_address":"0.0.0.0"`)},
+		{"zoned bind", withDNS(dns, resolver+`,"inet6_bind_address":"fe80::1%lo"`)},
+		{"not a concrete IP", withDNS(dns, resolver+`,"inet4_bind_address":"192.0.2.44/32"`)},
+		{"extra route resolver", strings.Replace(withDNS(dns, resolver), `"final":"amber-out"`, `"final":"amber-out","default_domain_resolver":"local"`, 1)},
+		{"non-native route field", strings.Replace(withDNS(dns, resolver), `"final":"amber-out"`, `"Final":"amber-out"`, 1)},
+		{"extra management setting", strings.Replace(withDNS(dns, resolver), `"external_controller":`, `"external_ui":"ui","external_controller":`, 1)},
+		{"non-native management field", strings.Replace(withDNS(dns, resolver), `"external_controller":`, `"External_Controller":`, 1)},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			if data, err := prepareSingBoxEffectiveConfig([]byte(tc.source), api, policy, plan); err == nil || data != nil {
+				t.Fatal("candidate accepted a field outside the ordinary local DNS/direct shape")
+			}
+		})
+	}
+}

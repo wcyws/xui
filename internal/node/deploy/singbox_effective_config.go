@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"errors"
 	"net"
+	"net/netip"
 	"net/url"
 	"path"
 	"strconv"
@@ -38,7 +39,7 @@ func prepareSingBoxEffectiveConfig(original []byte, apiAddress string, policy tr
 	}
 	for key := range root {
 		switch key {
-		case "inbounds", "outbounds", "route", "experimental":
+		case "inbounds", "outbounds", "route", "experimental", "dns":
 		default:
 			return nil, errors.New("sing-box config contains an unsupported section")
 		}
@@ -51,6 +52,9 @@ func prepareSingBoxEffectiveConfig(original []byte, apiAddress string, policy tr
 		outbound.Tag != policy.OutboundIdentities[0].XrayTag || source.Route.Final != outbound.Tag || len(source.Route.Rules) != 0 ||
 		!sameManagementAddress(apiAddress, source.Experimental.Clash.Address) {
 		return nil, errors.New("sing-box route, outbound or management binding does not match the deployment")
+	}
+	if _, explicitDNS := root["dns"]; explicitDNS && !ordinarySingBoxDirectDNS(root) {
+		return nil, errors.New("sing-box config contains an unsupported DNS or direct outbound setting")
 	}
 	if len(policy.ServiceIdentities) != 0 || len(policy.RelayOutbounds) != 0 {
 		return nil, errors.New("sing-box VLESS does not accept Relay identities")
@@ -154,6 +158,68 @@ func prepareSingBoxEffectiveConfig(original []byte, apiAddress string, policy tr
 		}
 	}
 	return json.Marshal(root)
+}
+
+// Match only the compiler's explicit local transport and the same direct
+// resolver. Keep their raw JSON, including any single-family source address;
+// address ownership and actual dialing remain the target Core's concern.
+// The previously accepted no-DNS path does not use this narrower guard.
+func ordinarySingBoxDirectDNS(root map[string]json.RawMessage) bool {
+	var dns map[string][]map[string]string
+	if json.Unmarshal(root["dns"], &dns) != nil || len(dns) != 1 || len(dns["servers"]) != 1 {
+		return false
+	}
+	server := dns["servers"][0]
+	if len(server) != 2 || server["type"] != "local" || server["tag"] != "local" {
+		return false
+	}
+	// No route-wide resolver, interface selection or other advanced settings
+	// are part of the newly supported combination.
+	var route map[string]string
+	var experimental map[string]map[string]string
+	if json.Unmarshal(root["route"], &route) != nil || len(route) != 1 || route["final"] == "" ||
+		json.Unmarshal(root["experimental"], &experimental) != nil || len(experimental) != 1 {
+		return false
+	}
+	clash := experimental["clash_api"]
+	if len(clash) != 1 || clash["external_controller"] == "" {
+		return false
+	}
+	var outbounds []map[string]json.RawMessage
+	if json.Unmarshal(root["outbounds"], &outbounds) != nil || len(outbounds) != 1 {
+		return false
+	}
+	outbound := outbounds[0] // type and tag have already been matched to the policy.
+	if outbound["type"] == nil || outbound["tag"] == nil {
+		return false
+	}
+	var resolver map[string]string
+	if json.Unmarshal(outbound["domain_resolver"], &resolver) != nil || len(resolver) != 2 || resolver["server"] != "local" {
+		return false
+	}
+	switch resolver["strategy"] {
+	case "ipv4_only", "ipv6_only", "prefer_ipv4", "prefer_ipv6":
+	default:
+		return false
+	}
+	if len(outbound) == 3 { // type, tag, and domain_resolver
+		return true
+	}
+	if len(outbound) != 4 { // at most one additional family-specific bind
+		return false
+	}
+	raw, ipv4 := outbound["inet4_bind_address"]
+	if !ipv4 {
+		raw = outbound["inet6_bind_address"]
+	}
+	var literal string
+	if json.Unmarshal(raw, &literal) != nil {
+		return false
+	}
+	// Same concrete, unzoned, non-mapped address contract as the Draft;
+	// additionally require the native key to agree with the address family.
+	addr, err := netip.ParseAddr(literal)
+	return err == nil && addr.Zone() == "" && !addr.IsUnspecified() && !addr.Is4In6() && addr.Is4() == ipv4
 }
 
 // Retain the compiler's two-key native transport without interpreting it as a
