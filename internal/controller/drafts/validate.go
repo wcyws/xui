@@ -88,9 +88,9 @@ func (s previewSnapshot) validateSingBox(ctx context.Context, nodeID string, run
 		return validationFailureReport(err), err
 	}
 	if s.draft.Document.Inbounds[0].Security.Kind == security.KindTLS {
-		err = checkSingBoxNode(ctx, runner, nodeID, compiled.JSON)
+		err = checkSingBoxNode(ctx, runner, nodeID, compiled.TargetVersion, compiled.JSON)
 	} else {
-		err = checkSingBox(ctx, singBoxCheckerPath, compiled.JSON)
+		err = checkSingBox(ctx, compiled.TargetVersion, compiled.JSON)
 		if err != nil {
 			slog.DebugContext(ctx, "DRAFT_SINGBOX_CHECK", "node_id", nodeID, "cause", err)
 		}

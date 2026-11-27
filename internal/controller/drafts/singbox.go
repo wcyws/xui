@@ -9,6 +9,7 @@ import (
 	"reflect"
 	"strings"
 
+	catalog "github.com/wcyws/xui/internal/contracts/coreversions"
 	derrors "github.com/wcyws/xui/internal/contracts/errors"
 	"github.com/wcyws/xui/internal/xraymodel"
 	"github.com/wcyws/xui/internal/xraymodel/advanced"
@@ -24,6 +25,10 @@ func unsupportedDraftCore() error {
 }
 
 func (s previewSnapshot) compileSingBox(nodeID string) (compiler.CompiledNode, error) {
+	version, ok := catalog.SingBoxDraftVersion(s.draft.Document.Core.TargetVersion)
+	if !ok {
+		return compiler.CompiledNode{}, singBoxDraftField("core.target_version", "target version is unsupported for sing-box drafts", "", "")
+	}
 	if err := s.checkSingBoxDraft(); err != nil {
 		return compiler.CompiledNode{}, err
 	}
@@ -35,15 +40,11 @@ func (s previewSnapshot) compileSingBox(nodeID string) (compiler.CompiledNode, e
 	if err != nil {
 		return compiler.CompiledNode{}, err
 	}
-	return compiler.CompileSingBox(node, identities, s.draft.Document.Core.APIAddress)
+	return compiler.CompileSingBox(node, identities, version, s.draft.Document.Core.APIAddress)
 }
 
 func (s previewSnapshot) checkSingBoxDraft() error {
 	doc := s.draft.Document
-	version := doc.Core.TargetVersion
-	if version != compiler.SingBoxTargetVersion && version != "v"+compiler.SingBoxTargetVersion {
-		return singBoxDraftField("core.target_version", "target must be sing-box "+compiler.SingBoxTargetVersion, "", "")
-	}
 	if len(s.relays) != 0 {
 		return singBoxDraftField("relays", "Relay is unsupported for sing-box", "node", s.draft.NodeID)
 	}

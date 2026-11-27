@@ -8,7 +8,6 @@ import (
 	catalog "github.com/wcyws/xui/internal/contracts/coreversions"
 	derrors "github.com/wcyws/xui/internal/contracts/errors"
 	"github.com/wcyws/xui/internal/controller/sshtransport"
-	"github.com/wcyws/xui/internal/xraymodel/compiler"
 )
 
 type singBoxNodeRunner interface {
@@ -41,42 +40,41 @@ case "$?" in
 esac
 '`
 
-func checkSingBoxNode(ctx context.Context, runner singBoxNodeRunner, nodeID string, config []byte) error {
+func checkSingBoxNode(ctx context.Context, runner singBoxNodeRunner, nodeID, version string, config []byte) error {
 	if runner == nil {
-		return singBoxNodeCheckerUnavailable(nodeID, nil)
+		return singBoxNodeCheckerUnavailable(nodeID, version, nil)
 	}
-	version := compiler.SingBoxTargetVersion
 	amd64, amd64OK := catalog.LookupAsset(catalog.SingBox, version, "amd64")
 	arm64, arm64OK := catalog.LookupAsset(catalog.SingBox, version, "arm64")
 	if !amd64OK || !arm64OK {
-		return singBoxNodeCheckerUnavailable(nodeID, nil)
+		return singBoxNodeCheckerUnavailable(nodeID, version, nil)
 	}
 	command := fmt.Sprintf(singBoxNodeCheckCommand, version, amd64.BinarySHA256, arm64.BinarySHA256)
 	ctx, cancel := context.WithTimeout(ctx, 10*time.Second)
 	defer cancel()
 	result, err := runner.Run(ctx, nodeID, command, config)
 	if err != nil {
-		return singBoxNodeCheckerUnavailable(nodeID, singBoxNodeCheckCause{err})
+		return singBoxNodeCheckerUnavailable(nodeID, version, singBoxNodeCheckCause{err})
 	}
 	if ctx.Err() != nil {
-		return singBoxNodeCheckerUnavailable(nodeID, ctx.Err())
+		return singBoxNodeCheckerUnavailable(nodeID, version, ctx.Err())
 	}
 	if result.ExitCode != 0 || len(result.Stderr) != 0 {
-		return singBoxNodeCheckerUnavailable(nodeID, nil)
+		return singBoxNodeCheckerUnavailable(nodeID, version, nil)
 	}
 	switch string(result.Stdout) {
 	case "xui-sing-box-check:passed\n":
 		return nil
 	case "xui-sing-box-check:rejected\n":
-		return derrors.Invalid("所选节点的 sing-box 1.14.4 官方校验拒绝本次编译配置。", validationOperation,
+		return derrors.Invalid("所选节点的 sing-box "+version+" 官方校验拒绝本次编译配置。", validationOperation,
 			"path", "config", "validation_code", "singbox.config_rejected", "exit_code", "1")
 	default:
-		return singBoxNodeCheckerUnavailable(nodeID, nil)
+		return singBoxNodeCheckerUnavailable(nodeID, version, nil)
 	}
 }
 
-func singBoxNodeCheckerUnavailable(nodeID string, cause error) error {
-	return derrors.Unavailable("TLS 证书与私钥路径指向目标节点文件，本次未能在所选节点执行 sing-box 1.14.4 官方校验。", validationOperation,
+func singBoxNodeCheckerUnavailable(nodeID, version string, cause error) error {
+	return derrors.Unavailable("TLS 证书与私钥路径指向目标节点文件，本次未能在所选节点执行 sing-box "+version+" 官方校验。", validationOperation,
 		"phase", "node_checker", "node_id", nodeID).WithWrap(cause)
 }
 

@@ -5,6 +5,7 @@ import (
 	_ "embed"
 	"encoding/json"
 	"slices"
+	"strings"
 )
 
 const (
@@ -47,8 +48,9 @@ type core struct {
 }
 
 type controllerSelection struct {
-	Version     string `json:"version"`
-	AssetSuffix string `json:"asset_suffix,omitempty"`
+	Version            string   `json:"version"`
+	AdditionalVersions []string `json:"additional_versions,omitempty"`
+	AssetSuffix        string   `json:"asset_suffix,omitempty"`
 }
 
 //go:embed versions.json
@@ -109,6 +111,29 @@ func LookupAsset(coreType, version, arch string) (Asset, bool) {
 func ControllerAsset(coreType, purpose, arch string) (Release, Asset, bool) {
 	selection := catalog[coreType].Controller[purpose]
 	entry, _ := lookup(coreType, selection.Version)
+	asset, ok := entry.Assets[arch+selection.AssetSuffix]
+	return entry.Release, asset, ok
+}
+
+// SingBoxDraftVersion accepts exact bare versions and their official v-tags
+// for the sing-box releases qualified for Draft validation.
+func SingBoxDraftVersion(value string) (string, bool) {
+	version := strings.TrimPrefix(value, "v")
+	selection := catalog[SingBox].Controller[ConfigChecker]
+	if version != "" && (version == selection.Version || slices.Contains(selection.AdditionalVersions, version)) {
+		return version, true
+	}
+	return "", false
+}
+
+// SingBoxCheckerAsset resolves the center checker for a qualified Draft target.
+func SingBoxCheckerAsset(target, arch string) (Release, Asset, bool) {
+	version, ok := SingBoxDraftVersion(target)
+	if !ok {
+		return Release{}, Asset{}, false
+	}
+	selection := catalog[SingBox].Controller[ConfigChecker]
+	entry, _ := lookup(SingBox, version)
 	asset, ok := entry.Assets[arch+selection.AssetSuffix]
 	return entry.Release, asset, ok
 }

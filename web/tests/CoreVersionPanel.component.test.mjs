@@ -47,7 +47,7 @@ try {
  // Pending ends only at the original POST settle, even after unmount.
  await select('26.9.9');await click('核对内核安装');await click('确认安装');const finalPost=resolvePost;assert.equal(busy.at(-1),true);
  await act(async()=>renderer.unmount());renderer=null;assert.equal(busy.at(-1),true);await act(async()=>finalPost({ok:true,value:{id:'closed-task'}}));assert.equal(busy.at(-1),false);
- const singboxVersions={versions:[{version:'1.14.3',tag:'v1.14.3',prerelease:false},{version:'1.14.4',tag:'v1.14.4',prerelease:false}],read_at:'2026-11-25T03:08:00Z'};
+ const singboxVersions={versions:[{version:'1.14.3',tag:'v1.14.3',prerelease:false},{version:'1.14.4',tag:'v1.14.4',prerelease:false},{version:'1.14.5',tag:'v1.14.5',prerelease:false}],read_at:'2026-11-25T03:08:00Z'};
  const installTask={id:'singbox-task',node_id:'existing-node',kind:'node.core.install',status:'queued',phase:'probe',payload:{}};
  const singboxRequests=[];
  const runtimeObservation={received_at:'2026-11-25T03:09:00Z',xray:{error:null,value:{runtime:{pid:91},version:'26.7.28'}},running_config:{value:null}};
@@ -77,6 +77,10 @@ try {
  await click('核对内核安装'); await click('确认安装');
  assert.deepEqual(singboxRequests,[{node:'existing-node',version:'1.14.3',core:'sing-box'},{node:'existing-node',version:'1.14.4',core:'sing-box'}]);
  await click('读取安装任务'); assert.match(markup(),/同版复用/);
+ await select('v1.14.5'); await click('将目标版本加入本地草稿');
+ assert.equal(submits.length,beforeSingboxSubmits+2);
+ assert.deepEqual(JSON.parse(submits.at(-1)),{core_type:'sing-box',target_version:'1.14.5',api_address:'127.0.0.1:9090'});
+ assert.equal(singboxRequests.length,2);
  assert.ok(renderer.root.findAllByType('p').some(p=>p.children.filter(x=>typeof x==='string').join('').includes('历史安装任务 singbox-task')));
  assert.match(markup(),/不代表现存文件/);
  await click('读取节点已保存的观测'); assert.match(markup(),/Xray 26\.7\.28/);

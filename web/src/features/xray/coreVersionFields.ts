@@ -1,14 +1,17 @@
 import { parse, stringify } from 'lossless-json';
 import type { CoreVersion, VersionedCore } from '../../api/types';
+import catalog from '../../../../internal/contracts/coreversions/versions.json';
+
+const singBoxChecker = catalog['sing-box'].controller.config_checker;
+export const defaultSingBoxDraftVersion = singBoxChecker.version;
+const singBoxDraftVersions = [defaultSingBoxDraftVersion, ...singBoxChecker.additional_versions];
 
 export function normalizeCoreVersion(value: string, releases: readonly CoreVersion[]): string | null {
   return releases.find(r => r.version === value || r.tag === value)?.version ?? null;
 }
 export function normalizeDraftCoreVersion(value: string, releases: readonly CoreVersion[], coreType: VersionedCore): string | null {
   const target = normalizeCoreVersion(value, releases);
-  // Other official sing-box files may be installable; the existing draft
-  // compiler and management runtime still target 1.14.4.
-  return coreType === 'sing-box' && target !== '1.14.4' ? null : target;
+  return coreType === 'sing-box' && (target === null || !singBoxDraftVersions.includes(target)) ? null : target;
 }
 export function submitCoreVersion(coreText: string, version: string, releases: readonly CoreVersion[], coreType: VersionedCore = 'xray'): string {
   const label = coreType === 'xray' ? 'Xray' : 'sing-box';

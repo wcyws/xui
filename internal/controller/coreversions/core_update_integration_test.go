@@ -311,6 +311,18 @@ func TestSingBoxInstallPlanKeepsExistingPurposes(t *testing.T) {
 		if release, _, ok := catalog.ControllerAsset(catalog.Xray, catalog.ProxyClient, arch); !ok || release.Version != "26.11.9" {
 			t.Fatalf("original Xray proxy client changed: %+v", release)
 		}
+		for _, version := range []string{"1.14.4", "1.14.5"} {
+			release, checker, ok := catalog.SingBoxCheckerAsset("v"+version, arch)
+			native, nativeOK := catalog.LookupAsset(catalog.SingBox, version, arch)
+			if !ok || !nativeOK || release.Version != version || !strings.HasSuffix(checker.URL, "-musl.tar.gz") || checker.BinarySHA256 == native.BinarySHA256 {
+				t.Fatalf("sing-box %s %s checker: %+v %+v", version, arch, release, checker)
+			}
+		}
+	}
+	for _, target := range []string{"1.14.3", "v1.14.3", "1.14.6", " 1.14.5", "vv1.14.5"} {
+		if _, ok := catalog.SingBoxDraftVersion(target); ok {
+			t.Fatalf("unexpected sing-box draft target %q", target)
+		}
 	}
 }
 

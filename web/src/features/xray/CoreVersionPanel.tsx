@@ -85,7 +85,7 @@ export function CoreVersionPanel({ client, nodeId, core = 'xray', coreText, save
  function cancelReview() { ++generation.current; setReview(null); }
  return <section className="panel" aria-label={`${label} 版本`}>
   <h3>{label} 版本</h3>
-  <p>{core === 'sing-box' ? '安装只准备所选二进制文件。保存草稿与应用分别独立；sing-box 业务应用暂不可用。' : '安装所选二进制文件，再将目标版本加入本地草稿。保存后需手动下发。'}</p>
+  <p>{core === 'sing-box' ? '安装只准备所选二进制文件。将目标版本加入本地草稿后，请点击「保存草稿」。' : '安装所选二进制文件，再将目标版本加入本地草稿。保存后需手动下发。'}</p>
   <p>已保存目标： <strong>{savedTarget ? [savedCore, savedTarget].filter(Boolean).join(' ') : '尚未配置'}</strong>。安装不会变更当前运行的进程和配置。</p>
   {versions ? <p>{core === 'sing-box' ? '支持的安装版本' : '支持的目标版本'}： {releases.map(v => `${v.tag}${v.prerelease ? '（预发布版）' : ''}`).join('、')} · 读取时间 {versions.read_at}</p> : null}
   <label>目标版本 <input aria-label="目标版本" value={version} disabled={disabled} onChange={e => {

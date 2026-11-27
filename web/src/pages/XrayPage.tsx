@@ -276,7 +276,7 @@ function DraftEditor({ nodeId, onBusy, coreBusy, onCorePending, onCoreRead }: { 
         <button type="button" disabled={editorDisabled || !view} onClick={compare}>与最近确认应用的版本比较</button>
         {singBox ? <span>sing-box 业务配置应用暂不可用。</span> : <Link className="link-button" to={`/deployments?node_id=${encodeURIComponent(nodeId)}`}>前往部署应用</Link>}
       </div>
-      {savedSingBox ? <p className="muted">sing-box 校验读取本次后端已保存草稿：普通 RAW（TCP）、WebSocket 或 gRPC 使用 TLS 时，以及普通 Hysteria2（必需 TLS），在所选节点运行固定官方 sing-box 1.14.4 校验；无 TLS 的普通 VLESS 则仍由中心官方校验。结果仅对应本次保存态，不表示已应用。</p> : null}
+      {savedSingBox ? <p className="muted">校验按后端本次读取的已保存目标版本执行。使用 TLS 的 sing-box 草稿由所选节点上的同版官方程序校验，无 TLS 的 sing-box 草稿由中心的同版官方程序校验。</p> : null}
       {view ? <DraftImport nodeId={nodeId} disabled={editorDisabled} hasLocalEdits={changed.length > 0} onConfirm={(file, format) => { void importDraft(file, format); }} /> : null}
       {view && !singBox ? <RelayPanel client={client} view={view} disabled={!!pending || warpBusy || presetBusy || changed.length > 0} onBusy={relayPending} onSaved={acceptView} /> : null}
       {view ? <DraftRevisionsPanel nodeId={nodeId} disabled={editorDisabled} onRestore={restore} /> : null}
@@ -397,14 +397,13 @@ function DraftEditor({ nodeId, onBusy, coreBusy, onCorePending, onCoreRead }: { 
         <h3>已保存草稿校验</h3>
         <Pill tone={validation.valid ? 'good' : 'bad'}>{!validation.valid && validation.findings?.some((finding) => finding.code === 'singbox.config_rejected')
           ? 'sing-box 官方校验拒绝'
-          : savedSingBox
-            ? (validation.valid ? 'sing-box 1.14.4 官方校验通过' : 'sing-box 草稿校验失败')
-            : (validation.valid ? '模型校验通过' : '模型校验失败')}</Pill>
+          : (validation.valid ? '草稿校验通过' : '草稿校验失败')}</Pill>
         <p className="muted">本次校验读取后端已保存状态。编译与节点应用需另行确认。</p>
         <pre className="draft-json">{jsonText(validation)}</pre>
       </section> : null}
       {preview ? <section aria-label="已编译草稿预览">
         <h3>最终 JSON 预览</h3>
+        {preview.core_type === 'sing-box' ? <p>本次编译目标 <strong>sing-box {preview.target_version}</strong></p> : null}
         <p className="muted">本次编译读取后端保存值，未提供来源草稿版本。本地修改未参与，也未创建修订或应用到节点。</p>
         <pre className="draft-json" aria-label="最终编译 JSON">{jsonText(preview.json)}</pre>
         <details><summary>完整编译结果、映射、警告、校验与跟踪</summary><pre className="draft-json">{jsonText(preview)}</pre></details>

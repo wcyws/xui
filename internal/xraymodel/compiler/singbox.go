@@ -14,16 +14,17 @@ import (
 )
 
 const (
-	SingBoxCoreType      = "sing-box"
+	SingBoxCoreType = "sing-box"
+	// SingBoxTargetVersion is the original default and management version.
 	SingBoxTargetVersion = "1.14.4"
 	singBoxOperation     = "compiler.CompileSingBox"
 )
 
 // CompileSingBox renders the ordinary VLESS RAW, WebSocket or gRPC
 // (each with None or TLS), Hysteria2/TLS and direct arms of a BuildNodeIR result.
-// The Draft caller checks the saved arms before building
-// the IR, including settings that the shared model could otherwise discard.
-func CompileSingBox(node xraymodel.NodeIR, identities []ClientStatIdentity, apiAddress string) (CompiledNode, error) {
+// The Draft caller qualifies the target version and checks the saved arms
+// before building the IR, including settings the shared model could discard.
+func CompileSingBox(node xraymodel.NodeIR, identities []ClientStatIdentity, targetVersion, apiAddress string) (CompiledNode, error) {
 	if len(node.Inbounds) != 1 || len(node.Outbounds) != 1 {
 		return CompiledNode{}, derr.Invalid("sing-box requires one inbound and one outbound", singBoxOperation)
 	}
@@ -143,7 +144,7 @@ func CompileSingBox(node xraymodel.NodeIR, identities []ClientStatIdentity, apiA
 	return CompiledNode{
 		NodeID:             nodeID,
 		CoreType:           SingBoxCoreType,
-		TargetVersion:      SingBoxTargetVersion,
+		TargetVersion:      targetVersion,
 		APIAddress:         address,
 		Config:             config,
 		JSON:               jsonBytes,

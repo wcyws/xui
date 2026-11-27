@@ -25,3 +25,9 @@
 Worker tracked 路径限 `web/src/features/xray/{CoreSettingsForm.tsx,CoreVersionPanel.tsx,coreVersionFields.ts}`、`web/src/pages/XrayPage.tsx`、`web/tests/{XrayPage,CoreVersionPanel}.component.test.mjs`；`internal/controller/drafts/` 直接 sing-box/validate/frozen 路径及定向测试；`internal/xraymodel/compiler/singbox*.go`；`internal/contracts/coreversions/`；`internal/controller/app/` 对应装配或定向测试；`internal/controller/coreversions/core_update_integration_test.go`；`tools/release/controller/{build-artifacts.sh,THIRD_PARTY.md}`、必要时 `Dockerfile`；本合同实际实现简记。若发现其他直接消费者有硬编码需要改，先送原调用、必要性和拟路径给 PM。只在 assigned cwd 写 tracked 路径和自己的 `.local/` 材料；PM 的现场、发布、工具链缓存及独验私料不作为 Worker 资源。Worker 保有实现工作树单写，PM 保有唯一产品分支/发布/现场单写。使用现有正常 provider 和本地独立运行条件。测试使用非现场另备输入，原有覆盖沿直接变动选最小回归。
 
 本任为一个可验收实现。首次生产真实链取得 Save、同已存 Compile 和所选官件校验证据后向 PM 发 checkpoint，结束条件为完整本片实现、可执行验证材料交 PM 并自然结束；发现版本或 native 配置兼容冲突、真实搭建前提、允许路径或上下文变化时先发精确反证。最小材料给原命令、配置来源、后台/浏览器操作入口、实际 HTTP/SQLite 同存储目标和编译结果、调用路径及 checker 退码；至少实际核过 `.5` 与 `.4` 两版本、无 TLS 中心与 TLS 原目标侧、一次不可用或拒绝及原 Xray 定向。覆盖实证以直接需要为准。PM 独立在可取得固定 `.24` 与 `.13` 已管节点上使用不同输入，亲自从简中真实页面明确 Save、关闭重开、Compile/Validate 与目标和实际运行读回，核 Docker 固定命令、官件和两端归还。依据 [用户要求](../../../user/USER_REQUIREMENTS.md#当前接管与文档维护) · [产品](../../../core/PRODUCT.md#中心保存与节点应用) · [消息箱操作](../../../core/CODEX_ROLE_WORKFLOW.md#回执与报告)。
+
+## Worker 实现简记
+
+原 `CoreVersionPanel` 精确匹配和局部提交仍经 `XrayPage` 的原 Save 持久化。Web 与 Draft 编译从同一 `coreversions/versions.json` 取得 `.4`／`.5` 资格。`compileSingBox` 对同库冻结的目标规范化裸值或 v-tag，并由原 `CompileSingBox` 将其写到 `CompiledNode.target_version`。对应两版继续使用同一普通 native 结构。校验消费该次已编译目标和字节：无 TLS 用固定中心 musl，有 TLS 用原认证 SSH 及目标架构 native。两端按版本核程序摘要和自报版本。校验响应沿原报告合同，页面显示本次通过或失败，以及独立返回的编译目标。中心沿原打包入口保留 `.4` 的文件路径并加入 `.5`，Node `.13` 仍消费原安装计划及 native 目录。
+
+Worker 可执行材料位于本 assigned cwd 下的 `.local/target-2304/proof/run.sh`，先读相邻 `README.md`。本地独立证明使用生产嵌入中心、真实认证 SSH 和公开 `.13` Agent/CLI，实际管理进程为官版 `.4`，历史修订是明示的合成前置。Worker 真实首结果见直属 checkpoint 5705。固定 `.24` 集成、发行及独立现场由 PM 接续。

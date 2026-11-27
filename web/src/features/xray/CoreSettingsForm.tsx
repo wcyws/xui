@@ -1,5 +1,6 @@
 import { isLosslessNumber, parse, stringify } from 'lossless-json';
 import type { DraftCore } from '../../api';
+import { defaultSingBoxDraftVersion } from './coreVersionFields';
 
 export function readCore(text: string): (Partial<DraftCore> & Record<string, unknown>) | null {
   try {
@@ -39,7 +40,7 @@ export function CoreSettingsForm({ coreText, disabled, onChange }: {
         <select aria-label="内核类型" value={core_type} onChange={event => {
           const nextType = event.target.value;
           if (nextType === 'sing-box') {
-            onChange(stringify({ ...core, core_type: nextType, target_version: '1.14.4', api_address }, null, 2)!);
+            onChange(stringify({ ...core, core_type: nextType, target_version: defaultSingBoxDraftVersion, api_address }, null, 2)!);
           } else {
             onChange(stringify({ ...core, core_type: nextType, target_version: core_type === 'sing-box' ? '' : target_version, api_address }, null, 2)!);
           }
