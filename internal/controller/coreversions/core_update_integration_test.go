@@ -290,8 +290,8 @@ func TestSingBoxInstallPlanKeepsExistingPurposes(t *testing.T) {
 	if _, ok := catalog.BootstrapNodeRelease(catalog.SingBox, "1.14.3"); ok {
 		t.Fatal("install-only version became eligible for management bootstrap")
 	}
-	if tag, ok := catalog.BootstrapNodeRelease(catalog.SingBox, "1.14.4"); !ok || tag != "v0.1.7-pm07.7" {
-		t.Fatalf("original management bootstrap changed: %s, %t", tag, ok)
+	if tag, ok := catalog.BootstrapNodeRelease(catalog.SingBox, "1.14.4"); !ok || tag != "v0.1.7-pm07.12" {
+		t.Fatalf("unexpected sing-box management bootstrap pairing: %s, %t", tag, ok)
 	}
 	for _, arch := range []string{"amd64", "arm64"} {
 		if release, asset, ok := catalog.ControllerAsset(catalog.SingBox, catalog.ConfigChecker, arch); !ok || release.Version != "1.14.4" || !strings.HasSuffix(asset.URL, "-musl.tar.gz") {
