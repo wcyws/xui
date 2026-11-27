@@ -24,3 +24,17 @@
 Worker 用独立本地输入、自有回环端口/临时目录、两个真实核验 native 程序和实际 Agent/CLI 一次完整窗口，给可运行命令、期望/实际、必要原始输出和 exact commit。采用可用的本地服务观察条件；若本地 systemd 观测受到隔离，标明代替的最小边界，保当次实际 /proc、官件和 loopback。覆盖 .4、.5、恢复 .4 三个代际及中心正常生产 parser/SQLite/detail 消费、旧 .4 和一项决定性的版本或代际反证。配置真校验、实际成功读取零与错误各照实保留。优先直接用已有测试/运行材料；无需要时不重跑历史。首次取得真实调用集成或原件首差报 PM。PM 以自己的不同 Node 标识、原独立管理配置和预封预期，在 xnode-3 真 systemd / xnode-1 真 Docker、同中心中文详情上独立亲验，另验进程、配置与节点采样、账本/修订读回，按原现场保全归还。
 
 本任到 exact detached 实现和可运行证明、限定差异与原件交直属 PM。版本资格、恢复流程、共用观察/写入 owner 或上下文可信度变化即提前复核。全文读 PRODUCT「中心保存与节点应用」「两层流量与限制」「Core 扩展边界」「Agent 配置合同」、ARCHITECTURE 的连续 owner、PM08 当前领域合同、PM09 C22-F02/F03、原 #2165「同次 Apply、旧 pair、限制与确认」、PM07 #2279/#2292 的原产品联系和 canonical 启动链。
+
+## 独立现场与接续
+
+中心采用实际 Docker 上的官方 Alpine 3.24.4，Node 为 Debian 12 amd64。两端 exact 产品源 `e216c6900dff0811e7bc243f65391e2d4d2f95e7`。PM 以不同输入从空库的中文中心纳管同一节点，现场通过原 binder、systemd 和可信已装程序，逐次绑定 1.14.4、1.14.5、恢复 1.14.4。三代配置字节相同，只有回环管理监听。每代的命令行、loaded executable、PID/startticks、实际 API 与原 Agent/CLI 回执和正常 SSH/poll 后的 SQLite 原样本相符。管理员在「节点 → 更多操作 → 详情」看到三次实际运行版本、对应节点 UTC 和实例 0/0 B。旧 .24／Node .13 在同一真实 .5 进程上正常显示未取得，首差原件保留。
+
+| 实际运行 | systemd 主进程代际 | 页面对应节点 UTC |
+| --- | --- | --- |
+| 1.14.4 | `44153:20248226` | 2026-11-27T16:48:45.811142776Z |
+| 1.14.5 | `44584:20331310` | 2026-11-27T16:49:15.803234692Z |
+| 恢复 1.14.4 | `44685:20335297` | 2026-11-27T16:49:45.810756726Z |
+
+切换由 PM 在隔离现场通过现有 `UnitInstaller.BindSingBoxService` 与 `systemctl start` 触发，目标和恢复各先以官件校验和停至零旧 PID。中心与节点 DB/配对经前后实读，六节点表逐值一致，中心十二业务表继续为空，业务运行修订为空。试验恢复完成后原试用的 CLI/Agent、配置、节点 DB 和信任按原件归还，xnode-1 System、原防火墙和 socket 保全。固定包为后继提供可信观察组件和版本读回，Node 引导配对照现有版本。 [中心 .25 安装命令](https://github.com/wcyws/xui/releases/tag/controller-2273-dual-core.25) · [Node .15](https://github.com/wcyws/xui-releases/releases/tag/v0.1.7-pm07.15) · [原任务 #2271](https://github.com/wcyws/xui/issues/2271)
+
+正式用户仍从同一中文中心显式「部署应用」。原中心在持久修订前 503，节点现能通过已选官件检查候选，真实 Apply 仍需可恢复入/出 A、稳定用户 B 及实际施限。PM08 继续正式源与应用/失败恢复，PM10 持计量/限制，PM09 读真实同次 applied 并提供代理，PM07 沿唯一 draft 做正式集成。 [既有部署候选](sing-box-node-candidate-2305.md#独立实机与固定发行) · [计量来源](sing-box-2271.md#固定官方发行的计量依赖-5415)
