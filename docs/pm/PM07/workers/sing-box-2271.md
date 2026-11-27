@@ -135,7 +135,7 @@ XUI Node .4 执行一次 systemd 启动，先有界读取轻量 Probe，再用�
 
 ## 从中心显式安装官方内核版本
 
-按 [5406 直属决定](https://github.com/wcyws/xui/issues/2271#issuecomment-7151611687)，在中文「内核配置」选定当前节点与 sing-box，展开「内核版本」，从项目支持的目标选择 1.14.4，核对后显式确认安装。取消不提交任务；接受后可从「打开原安装任务」或任务记录重读同一 ID。Task 中 `outcome=installed/installed=true` 表示新发布官方文件，`reused/false` 为可信同版复用；两者均不代表运行版本改变。节点最近保存观察显示采样时的实际内核版本，非安装收据推导的运行状态。局部目标选择、草稿保存和业务应用仍分别独立，正式 sing-box Push 保持原 503。以下为原固定候选及原 Task 独立对照；[当前未发布 #2303 候选同节点双版本独验](#dual-singbox-install-5640) 已在原 draft 增加 1.14.3 的仅安装/文件读取，已发布的固定包、原配对和 .4 运行资格不随本次集成暗中更新。新装与同版复用是分别观察的两种结果。
+按 [5406 直属决定](https://github.com/wcyws/xui/issues/2271#issuecomment-7151611687)，在中文「内核配置」选定当前节点与 sing-box，展开「内核版本」，从项目支持的目标选择 1.14.4，核对后显式确认安装。取消不提交任务；接受后可从「打开原安装任务」或任务记录重读同一 ID。Task 中 `outcome=installed/installed=true` 表示新发布官方文件，`reused/false` 为可信同版复用；两者均不代表运行版本改变。节点最近保存观察显示采样时的实际内核版本，非安装收据推导的运行状态。局部目标选择、草稿保存和业务应用仍分别独立，正式 sing-box Push 保持原 503。以下为原固定候选及原 Task 独立对照；[#2303 同节点双版本独验](#dual-singbox-install-5640) 已在原 draft 增加 1.14.3 的仅安装/文件读取，固定 .20 中心包含此入口。实测双版本安装使用同源 CLI/Agent，已发布的 Node .7 仍是 1.14.4 的初始化配对，其安装处理仅接受 1.14.4。新装与同版复用是分别观察的两种结果。
 
 沿 [#2165](normal-core-update.md#http-task-node-安装) 与 #2275，只将现有 `POST /api/v1/nodes/{id}/core/install` 的 core selector 与版本绑定：原严格 `{version}` body 不变，缺 selector 为 Xray，`?core=sing-box` 对应 1.14.4 裸值或 v-tag。`internal/contracts/coreversions/install_plan.go` 复用唯一清单，sing-box private plan 显式 `core_type` 进入 PlanID，Xray 原字节及 ID 保持；过滤中心专用 musl，Node 仍只按其 native amd64/arm64 下载。复用 C18-F03/F04、原 `node.core.install` Task/Feedback、认证 SSH、`xnode core install --json`、UDS、`slots.InstallCore` 的 `installSingBox` → `publishCore`；固定 archive digest 后验 candidate binary digest 及官方实际 `version`。路径为 `/opt/xui/cores/sing-box/1.14.4/sing-box`，同值复用、异值拒绝，不 Stop/Bind/改配置/修订/流量限制，不引入第二安装状态源。Node CLI/Agent 的新配对为 `v0.1.7-pm07.7`；原 .5/.6 可按各自既有 retry 计划保留、正常已在用服务不暗中替换。原失败及 unknown 规则不变。
 
@@ -674,7 +674,9 @@ PM 复用原 .19 保存包的同一 Controller 可执行成员（51,511,153 B，
 
 管理员在该行打开「更多操作 → 设置节点额度」，点击「保存并同步策略」。中心确认保存后，同屏只重读本次保存节点的中心 A 值，即使远端同步失败也重读。`NodeQuotaEditor` 的同节点保存回执沿 `NodesPage` 触发该 `NodeQuotaCell` 原读链 `useAsync` → lossless `ApiClient.getNodeQuota(id)` → `GET /api/v1/nodes/{id}/traffic-policy` → `PolicyService.GetNodePolicy` → `Repository.GetNodeQuota`。中心保存失败保留原错误。404 显示未配置，读取失败或返回其他 Node 显示未取得，迟返由原读取生命周期隔离。用量沿 `getNodeDetail(id)` 独立显示。编辑器沿原回执展示中心保存、节点接收及实际执行三个事实。中心额度不参与历史周期余额、百分比或资格推算。
 
-5661 的本地候选已验精确 `9223372036854775789 B`、`0 B`、404 及同库重开。此后 5672 在固定 5667 包保存 `9007199254741789 B`，原同屏行仍为 `9007199254741007 B`。从 5672 保存后的同一停机状态取得独立的固定包显式刷新读回，目标策略 GET 和行均为 `9007199254741789 B`，本次刷新零写。修正后的本地嵌入 SPA 候选一次正常保存 `9223372036854775693 B`，同节点成功 PATCH、自动 GET、同屏 DOM 和停机库精确一致。隔离离线目标的远端回执为未知，合成历史用量、观察时间和原策略模式保持。固定公开版本和实际节点施限另待原链验证。[原同屏差异](https://github.com/wcyws/xui/issues/2271#issuecomment-7189024154) · [#2271 验收记录](https://github.com/wcyws/xui/issues/2271)
+5661 的本地候选已验精确 `9223372036854775789 B`、`0 B`、404 及同库重开。此后 5672 在固定 5667 包保存 `9007199254741789 B`，原同屏行仍为 `9007199254741007 B`。从 5672 保存后的同一停机状态取得独立的固定包显式刷新读回，目标策略 GET 和行均为 `9007199254741789 B`，本次刷新零写。修正后的本地嵌入 SPA 候选一次正常保存 `9223372036854775693 B`，同节点成功 PATCH、自动 GET、同屏 DOM 和停机库精确一致。隔离离线目标的远端回执为未知，合成历史用量、观察时间和原策略模式保持。实际节点施限仍待验证。[原同屏差异](https://github.com/wcyws/xui/issues/2271#issuecomment-7189024154) · [同屏自动读回](https://github.com/wcyws/xui/issues/2271#issuecomment-7217116526)
+
+[固定 .20](https://github.com/wcyws/xui/releases/tag/controller-2273-dual-core.20) 含 `823abdb6` 额度修正，包内中心与上述实测进程 SHA256 相同。在 Debian 12 amd64 来宾使用原 GitHub 资产和原安装器，经 Docker 29.6.2（`overlay2`）全新安装并打开 `/nodes`。Chromium 实际显示中文「节点工作区」，由正常链接进入「任务记录」再返回，节点、凭据和任务列表为空，12 次 GET、无写或页面错误。Docker 中未重做额度保存或节点初始化。同版 Docker 默认 containerd 镜像存储的实测在原安装器核对镜像 ID 时被拒绝，发行页列明适用环境。原 xnode-1 系统服务、网络和测试端口经清理读回。[单命令与宿主条件](https://github.com/wcyws/xui/releases/tag/controller-2273-dual-core.20) · [实测 JSON](https://github.com/wcyws/xui/releases/download/controller-2273-dual-core.20/docker-nodes-verification.json)
 
 ## 两内核覆盖与后继
 
