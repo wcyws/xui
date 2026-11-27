@@ -678,6 +678,17 @@ PM 复用原 .19 保存包的同一 Controller 可执行成员（51,511,153 B，
 
 [固定 .20](https://github.com/wcyws/xui/releases/tag/controller-2273-dual-core.20) 含 `823abdb6` 额度修正，包内中心与上述实测进程 SHA256 相同。在 Debian 12 amd64 来宾使用原 GitHub 资产和原安装器，经 Docker 29.6.2（`overlay2`）全新安装并打开 `/nodes`。Chromium 实际显示中文「节点工作区」，由正常链接进入「任务记录」再返回，节点、凭据和任务列表为空，12 次 GET、无写或页面错误。Docker 中未重做额度保存或节点初始化。同版 Docker 默认 containerd 镜像存储的实测在原安装器核对镜像 ID 时被拒绝，发行页列明适用环境。原 xnode-1 系统服务、网络和测试端口经清理读回。[单命令与宿主条件](https://github.com/wcyws/xui/releases/tag/controller-2273-dual-core.20) · [实测 JSON](https://github.com/wcyws/xui/releases/download/controller-2273-dual-core.20/docker-nodes-verification.json)
 
+
+## 固定 .21 的 Docker 镜像存储兼容
+
+用户在具有 Docker 权限的 Linux amd64 宿主粘贴发行页的固定安装命令。取件需要私有仓库 Contents 只读令牌，打开 `http://127.0.0.1:18032/nodes`。远程宿主可以通过发行页的 SSH 本地转发访问默认回环。用同一安装目录重跑可启动原容器，保管原 `data/` 与 `secrets/controller-key.b64`。 [固定安装命令](https://github.com/wcyws/xui/releases/tag/controller-2273-dual-core.21)
+
+原 .20 实际在干净默认存储加载后，安装器把 `docker image inspect` 的 manifest 摘要与固定 config 摘要相比较，在创建容器前拒绝。固定 .21 在原 `tools/release/controller/package.sh` 直接使用 Docker `save --platform linux/amd64` 的单平台导出，核归档中实际 manifest 和 config 原字节摘要并交给原安装器。Docker 29.6.2 中，经典 `overlay2` 的原生 `.Image` 与镜像 `.Id` 是 config 摘要 `sha256:0a167dfed98ee41896ae18c5c8017d6ed38481ffb8d52bd2e9732c24983e895d`。默认 containerd 的这两个字段是 `sha256:00037e82692981deb95b15ab4b39b1d7b16f13375be2a0def54fe875e1c3c323`。固定 Moby 源码的经典 inspect 使用 `img.ID()`，containerd inspect 使用 `target.Digest`，容器 inspect 读回创建时记录的 `ImageID`。安装器核当前 tag 的原生 ID，按已核 ID 运行，现存容器按自身 ID 及安装目录核对和启动。镜像完整配置、五层、原中心及官方内核字节保留。 [Docker 29.6.2 Moby 源码](https://github.com/moby/moby/tree/3d80467678f6e36325fa9ae3dd486fe91e5652e3) · [原 .20 实测](https://github.com/wcyws/xui/issues/2271#issuecomment-7217574772)
+
+PM 在 xnode-1 的两个独立真实 Docker 29.6.2 存储，从空环境使用同一 HTTPS 资产与命令。两边 Chromium 打开简中 `/nodes`，经正常菜单进入 `/tasks` 再返回。各一次真实保存合成凭据，停机后通过原命令重跑、随后 Docker 重启，容器 ID、密钥和凭据完整读回。错配同名镜像、异目录同名容器和同目录不同镜像，原对象及 SQLite 文件/密钥逐项相等。暂缺原密钥时要求恢复。两组测试退出后，来宾 Docker 原 socket、SSH、防火墙、Xray/Agent 服务和监听读回。 [双存储实测 JSON](https://github.com/wcyws/xui/releases/download/controller-2273-dual-core.21/docker-store-verification.json)
+
+固定发行 `controller-2273-dual-core.21` 为 prerelease，安装器源 `30ddb71691c6d576ff5ebe88b7b1c2756c3b7df1`，安装资产 `800364952`、78,742,962 B、SHA256 `4561123a0de38368ebf5549cb38dce259dfac9195ce87792b3d7341cea9adac0`。中心沿 .20 的 `823abdb6` 构建实物与 Alpine 3.24.4，sing-box 1.14.4 校验器、Xray 26.11.9 中心客户端及已验 Node 配对各按原版。此次宿主作证覆盖安装、重启、保全及简中页面。新节点引导、A/B 计量和施限、真实业务应用与同修订代理仍沿原业务链。 [安装物与对应源](https://github.com/wcyws/xui/releases/tag/controller-2273-dual-core.21) · [原双核任务](https://github.com/wcyws/xui/issues/2271)
+
 ## 两内核覆盖与后继
 
 | 能力 | 现有 Xray | sing-box 1.14.4 |
