@@ -5,7 +5,12 @@ import type { NodeUsageMode } from '../../api/types';
 import { ErrorBlock } from '../../components';
 import { PolicyResults } from './PolicyResults';
 
-export function NodeQuotaEditor({ nodeId, blocked = false, onPendingChange }: { nodeId: string; blocked?: boolean; onPendingChange?: (id: string, pending: boolean) => void }) {
+export function NodeQuotaEditor({ nodeId, blocked = false, onPendingChange, onSaved }: {
+  nodeId: string;
+  blocked?: boolean;
+  onPendingChange?: (id: string, pending: boolean) => void;
+  onSaved?: (id: string) => void;
+}) {
   const api = useApiClient();
   const [quota, setQuota] = useState('');
   const [mode, setMode] = useState<NodeUsageMode | ''>('');
@@ -47,6 +52,7 @@ export function NodeQuotaEditor({ nodeId, blocked = false, onPendingChange }: { 
     inFlight.current.push({ api, nodeId, token }); onPendingChange?.(nodeId, true);
     const result = await api.patchNodeQuota(nodeId, { quota_bytes: new LosslessNumber(BigInt(quota).toString()), node_usage_mode: mode, ...(resetDirty ? { reset_policy: resetEnabled ? (resetKind === 'fixed' ? { kind: resetKind, first_reset_at: firstReset, interval_seconds: new LosslessNumber(BigInt(interval).toString()) } : { kind: resetKind, first_reset_at: firstReset }) : null } : {}) });
     inFlight.current = inFlight.current.filter(r => r.token !== token); onPendingChange?.(nodeId, false);
+    if (result.ok && result.value.policy.node_id === nodeId) onSaved?.(nodeId);
     if (token !== request.current) return;
     if (result.ok) { setReceipt(result.value); setQuota(String(result.value.policy.quota_bytes)); setMode(result.value.policy.node_usage_mode); loadReset(result.value.policy); }
     else { setError(result.error); setMessage('本次保存或执行未确认；重新读取仅核中心事实，不自动重发。'); }

@@ -662,6 +662,9 @@ try {
   let finishPreviousQuota;
   const quotaValues = { [first.id]: '9223372036854775789', [second.id]: '0', 'node/error': '314159' };
   const quotaResponse = (id, bytes) => new Response(`{"ok":true,"request_id":"quota-read","data":{"node_id":${JSON.stringify(id)},"quota_bytes":${bytes},"node_usage_mode":"sum_in_out"}}`);
+  const savedQuota = '9223372036854775697';
+  const firstPolicyPath = '/api/v1/nodes/' + encodeURIComponent(first.id) + '/traffic-policy';
+  let rejectQuotaSave = true;
   const trafficCalls = [];
   globalThis.fetch = async (path, options) => {
     trafficCalls.push([path, options]);
@@ -669,6 +672,13 @@ try {
     if (path === '/api/v1/dashboard/nodes' || path === '/api/v1/credentials') return response([]);
     const quotaNode = trafficNodes.find(node => path === '/api/v1/nodes/' + encodeURIComponent(node.id) + '/traffic-policy');
     if (quotaNode) {
+      if (path === firstPolicyPath && options.method === 'PATCH') {
+        assert.equal(options.body, `{"quota_bytes":${savedQuota},"node_usage_mode":"sum_in_out"}`);
+        if (rejectQuotaSave) return new Response(JSON.stringify({ ok: false, request_id: 'quota-rejected',
+          error: { code: 'INVALID_ARGUMENT', message: 'quota save rejected' } }), { status: 400 });
+        quotaValues[first.id] = savedQuota;
+        return new Response(`{"ok":true,"request_id":"quota-saved","data":{"saved":true,"policy":{"node_id":${JSON.stringify(first.id)},"quota_bytes":${savedQuota},"node_usage_mode":"sum_in_out"},"sync":{"node_id":${JSON.stringify(first.id)},"policy_id":"policy-id","received":null,"transport_error":"policy.transport_failed"},"sync_error":{"code":"traffic.policy_sync_failed","message":"sync failed"}}}`);
+      }
       assert.equal(options.method, 'GET');
       if (quotaNode.id === 'node/missing') return new Response(JSON.stringify({ ok: false, request_id: 'quota-missing', error: { code: 'NOT_FOUND', message: 'policy not found' } }), { status: 404 });
       if (quotaNode.id === 'node/failed') return new Response(JSON.stringify({ ok: false, request_id: 'quota-failed', error: { code: 'UNAVAILABLE', message: 'policy read failed' } }), { status: 503 });
@@ -725,6 +735,29 @@ try {
   assert.doesNotMatch(renderedQuota(first.id), /999 B|9223372036854775789/);
   assert.equal(trafficCalls.every(([, options]) => options.method === 'GET'), true);
   console.log('Node list traffic and center quota: exact current/old/zero values and separate errors, mismatched and late responses PASS');
+
+  await click('设置节点额度 · ' + first.id);
+  await change('节点额度 A（字节）', savedQuota);
+  const quotaForm = () => control('保存节点额度 A');
+  const submitQuota = () => act(async () => quotaForm().props.onSubmit({ preventDefault() {} }));
+  const beforeRejectedSave = trafficCalls.length;
+  await submitQuota();
+  assert.deepEqual(trafficCalls.slice(beforeRejectedSave).map(([path, options]) => [path, options.method]), [[firstPolicyPath, 'PATCH']]);
+  assert.match(renderedQuota(first.id), /9007199254740995 B/);
+  assert.match(markup(), /策略操作失败/);
+
+  rejectQuotaSave = false;
+  const beforeConfirmedSave = trafficCalls.length;
+  await submitQuota();
+  assert.match(renderedQuota(first.id), /9223372036854775697 B/);
+  assert.match(renderedQuota(second.id), /0 B/);
+  assert.match(renderedTraffic(first.id), /42 B/);
+  assert.match(markup(), /中心已保存/);
+  assert.match(markup(), /远端回执未知，不能确认节点保存或执行/);
+  assert.deepEqual(trafficCalls.slice(beforeConfirmedSave).map(([path, options]) => [path, options.method]), [
+    [firstPolicyPath, 'PATCH'], [firstPolicyPath, 'GET'],
+  ]);
+  console.log('A center-confirmed quota save refreshes only its node row, even when remote sync fails');
 } finally {
   if (renderer) await act(async () => renderer.unmount());
   globalThis.fetch = originalFetch;

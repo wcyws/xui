@@ -76,14 +76,18 @@ function NodeTrafficCell({ id, readable, refreshKey }: { id: string; readable: b
   </>;
 }
 
-function NodeQuotaCell({ id, readable, refreshKey }: { id: string; readable: boolean; refreshKey: number }) {
+function NodeQuotaCell({ id, readable, refreshKey, quotaRevision }: {
+  id: string; readable: boolean; refreshKey: number; quotaRevision: number;
+}) {
   const client = useApiClient();
   const query = useAsync(client, async source => {
     const result: Result<NodeQuotaPolicy> | null = readable ? await source.getNodeQuota(id) : null;
-    return { ok: true, value: { source, id, refreshKey, result } };
-  }, [client, id, readable, refreshKey]);
+    return { ok: true, value: { source, id, refreshKey, quotaRevision, result } };
+  }, [client, id, readable, refreshKey, quotaRevision]);
 
-  const read = query.data?.source === client && query.data.id === id && query.data.refreshKey === refreshKey ? query.data.result : null;
+  const current = query.data;
+  const read = current?.source === client && current.id === id && current.refreshKey === refreshKey && current.quotaRevision === quotaRevision
+    ? current.result : null;
   const error = query.error ?? (read?.ok === false ? read.error : null);
   const value = !readable ? '等待节点列表确认'
     : error ? error.code === 'NOT_FOUND' ? '未取得（未配置）' : '未取得（读取失败）'
@@ -96,13 +100,14 @@ function NodeQuotaCell({ id, readable, refreshKey }: { id: string; readable: boo
 }
 
 export function NodeList({
-  nodes, nodesReady, confirmedNodes, refreshKey, loading, error, management, managementLoading, managementError, deletingNodes, busyNodes,
+  nodes, nodesReady, confirmedNodes, refreshKey, quotaRevisions, loading, error, management, managementLoading, managementError, deletingNodes, busyNodes,
   managementBlocked, onAdd, onCredentials, onRefresh, onManage, onDetails, onQuota, onDelete,
 }: {
   nodes: NodeSummary[];
   nodesReady: boolean;
   confirmedNodes: NodeSummary[];
   refreshKey: number;
+  quotaRevisions: ReadonlyMap<string, number>;
   loading: boolean;
   error: ApiError | null;
   management: Map<string, Management>;
@@ -157,7 +162,7 @@ export function NodeList({
               <td className="node-list__management"><ManagementStatus management={management.get(node.id)} loading={managementLoading} failed={!!managementError} /></td>
               <td aria-label="代理业务用量">
                 <NodeTrafficCell id={node.id} readable={confirmedIds.has(node.id)} refreshKey={refreshKey} />
-                <NodeQuotaCell id={node.id} readable={confirmedIds.has(node.id)} refreshKey={refreshKey} />
+                <NodeQuotaCell id={node.id} readable={confirmedIds.has(node.id)} refreshKey={refreshKey} quotaRevision={quotaRevisions.get(node.id) ?? 0} />
               </td>
               <td>
                 <div className="node-list__actions">
