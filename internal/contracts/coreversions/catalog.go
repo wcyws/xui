@@ -32,8 +32,9 @@ type Asset struct {
 
 type release struct {
 	Release
-	Bootstrap *bootstrapSelection `json:"bootstrap,omitempty"`
-	Assets    map[string]Asset    `json:"assets"`
+	Bootstrap      *bootstrapSelection `json:"bootstrap,omitempty"`
+	ManagedRuntime bool                `json:"managed_runtime,omitempty"`
+	Assets         map[string]Asset    `json:"assets"`
 }
 
 type bootstrapSelection struct {
@@ -105,6 +106,12 @@ func LookupAsset(coreType, version, arch string) (Asset, bool) {
 	entry, _ := lookup(coreType, version)
 	asset, ok := entry.Assets[arch]
 	return asset, ok
+}
+
+// IsSingBoxManagedVersion accepts bare releases qualified for Node runtime observation.
+func IsSingBoxManagedVersion(version string) bool {
+	entry, _ := lookup(SingBox, version)
+	return entry.ManagedRuntime
 }
 
 // ControllerAsset resolves the release pinned to a single Controller purpose.

@@ -56,11 +56,7 @@ func collectInstanceTraffic(ctx context.Context, nodeID string, runtime Runtime,
 		return nil, errors.New("invalid sing-box connections totals")
 	}
 	observedAt := now().UTC()
-	pid, err := activePID(ctx)
-	if err != nil {
-		return nil, err
-	}
-	bootID, err := processBootID(pid)
+	_, bootID, err := activeProcess(ctx)
 	if err != nil {
 		return nil, err
 	}

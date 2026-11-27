@@ -276,7 +276,11 @@ func runManagedBootstrap(ctx context.Context, in managedInput) (out managedRecei
 			// Full observation reads the installed executable and verifies the live API.
 			verifyCtx, cancel := context.WithTimeout(ctx, 20*time.Second)
 			defer cancel()
-			return singbox.Observe(verifyCtx, in.Core.APIAddress)
+			observed, err := singbox.Observe(verifyCtx, in.Core.APIAddress)
+			if err == nil && observed.Version != in.Core.Version {
+				return singbox.Runtime{}, errors.New("sing-box runtime does not match the bootstrap Core version")
+			}
+			return observed, err
 		}
 		startCore = func(ctx context.Context, c xray.ConfiguredCore) (xray.RuntimeStatus, error) {
 			installer := install.NewUnitInstaller()

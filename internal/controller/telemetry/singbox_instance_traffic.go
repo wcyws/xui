@@ -7,6 +7,7 @@ import (
 	"strings"
 	"time"
 
+	catalog "github.com/wcyws/xui/internal/contracts/coreversions"
 	"github.com/wcyws/xui/internal/node/singbox"
 )
 
@@ -43,7 +44,7 @@ func parseSingBoxInstanceTraffic(fields map[string]json.RawMessage) *NodeObserva
 		return result
 	}
 	at, err := time.Parse(time.RFC3339Nano, v.ObservedAt)
-	if v.CoreVersion != singbox.Version || err != nil || at.IsZero() || v.ObservedAt != at.UTC().Format(time.RFC3339Nano) {
+	if !catalog.IsSingBoxManagedVersion(v.CoreVersion) || err != nil || at.IsZero() || v.ObservedAt != at.UTC().Format(time.RFC3339Nano) {
 		result.Error = &invalid
 		return result
 	}

@@ -251,6 +251,22 @@ func TestSingBoxRuntimeSavedBoundaries(t *testing.T) {
 			f.healthErr = errors.New("synthetic-independent-probe-error")
 		}},
 		{name: "fir-matching-zero", runtimeState: "success", instanceState: "success", healthReady: true, configure: func(f *singBoxRuntimeFixture) { f.health.Health.CoreHealthy = true }},
+		{name: "managed-1145-matching", runtimeState: "success", instanceState: "success", configure: func(f *singBoxRuntimeFixture) {
+			f.runtime.Version = "1.14.5"
+			f.runtime.BinarySHA256 = "c90cb751197910feabc43026491e451b8ed1800ef7d493d1e31cd32a0b6a4383"
+			f.instance.CoreVersion = "1.14.5"
+		}},
+		{name: "managed-1145-instance-failed", runtimeState: "success", instanceState: "failed", configure: func(f *singBoxRuntimeFixture) {
+			f.runtime.Version = "1.14.5"
+			f.runtime.BinarySHA256 = "488fd6d94750ee902cb654cf6dd49b10b5d51f9e39c16dc4882bc55ea371fe20"
+		}},
+		{name: "managed-1145-version-conflict", runtimeState: "generation_mismatch", instanceState: "success", configure: func(f *singBoxRuntimeFixture) {
+			f.runtime.Version = "1.14.5"
+			f.runtime.BinarySHA256 = "c90cb751197910feabc43026491e451b8ed1800ef7d493d1e31cd32a0b6a4383"
+		}},
+		{name: "managed-1145-wrong-native-digest", runtimeState: "section_failed", instanceState: "success", configure: func(f *singBoxRuntimeFixture) {
+			f.runtime.Version = "1.14.5"
+		}},
 		{name: "fir-legacy-instance-only", runtimeState: "omitted", instanceState: "success", edit: func(data map[string]any) { delete(data, "sing_box") }},
 		{name: "fir-legacy-runtime-invalid", runtimeState: "section_failed", instanceState: "success", configure: func(f *singBoxRuntimeFixture) { f.runtime.BootID = "legacy-opaque-boot" }},
 		{name: "fir-identity-missing", runtimeState: "identity_unavailable", instanceState: "success", healthUnavailable: true, configure: func(f *singBoxRuntimeFixture) { f.health = nil }},
@@ -365,7 +381,7 @@ func TestSingBoxRuntimeSavedBoundaries(t *testing.T) {
 					t.Fatalf("duration changed: %s", projected.DurationNS)
 				}
 				if tc.runtimeState == "success" {
-					if projected.Error != nil || len(projected.Value) != 3 || projected.Value["node_id"] != nodeID || projected.Value["source"] != "sing_box" || projected.Value["core_version"] != "1.14.4" {
+					if projected.Error != nil || len(projected.Value) != 3 || projected.Value["node_id"] != nodeID || projected.Value["source"] != "sing_box" || projected.Value["core_version"] != fixture.runtime.Version {
 						t.Fatalf("incorrect runtime value: %s", obs["sing_box_runtime"])
 					}
 				} else if projected.Value != nil || projected.Error == nil || *projected.Error != tc.runtimeState {
@@ -386,7 +402,7 @@ func TestSingBoxRuntimeSavedBoundaries(t *testing.T) {
 					t.Fatal("original instance failure changed")
 				}
 			case "success":
-				want := nodes.ObservedSingBoxInstanceTraffic{NodeID: nodeID, Source: singbox.InstanceTrafficSource, CoreVersion: "1.14.4", ObservedAt: sampledAt,
+				want := nodes.ObservedSingBoxInstanceTraffic{NodeID: nodeID, Source: singbox.InstanceTrafficSource, CoreVersion: fixture.instance.CoreVersion, ObservedAt: sampledAt,
 					UploadBytes: strconv.FormatInt(fixture.instance.UploadBytes, 10), DownloadBytes: strconv.FormatInt(fixture.instance.DownloadBytes, 10)}
 				if instance == nil || instance.Error != nil || instance.Value == nil || *instance.Value != want {
 					t.Fatalf("independent instance value changed: %s", obs["sing_box_instance_traffic"])

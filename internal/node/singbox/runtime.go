@@ -12,6 +12,7 @@ import (
 	"net/http"
 	"os"
 	"os/exec"
+	"path/filepath"
 	"runtime"
 	"strconv"
 	"strings"
@@ -88,13 +89,11 @@ func ReadInstalledCore(ctx context.Context, version string) (binary, verifiedSHA
 }
 
 func Probe(ctx context.Context, address string) error {
-	if _, err := activePID(ctx); err != nil {
-		return err
-	}
-	return apiHealth(ctx, address)
+	_, err := observe(ctx, address, false)
+	return err
 }
 
-func apiHealth(ctx context.Context, address string) error {
+func apiHealth(ctx context.Context, address, version string) error {
 	ctx, cancel := context.WithTimeout(ctx, managementReadTimeout)
 	defer cancel()
 	response, err := getManagement(ctx, address, "/version")
@@ -103,7 +102,7 @@ func apiHealth(ctx context.Context, address string) error {
 	}
 	defer response.Body.Close()
 	var value struct{ Version string }
-	if response.StatusCode != http.StatusOK || json.NewDecoder(io.LimitReader(response.Body, 4096)).Decode(&value) != nil || value.Version != "sing-box "+Version {
+	if response.StatusCode != http.StatusOK || json.NewDecoder(io.LimitReader(response.Body, 4096)).Decode(&value) != nil || value.Version != "sing-box "+version {
 		return errors.New("unexpected sing-box management version")
 	}
 	return nil
@@ -123,15 +122,24 @@ func getManagement(ctx context.Context, address, path string) (*http.Response, e
 // Observe verifies the configured unit, native version, and process identity.
 // The config hash is the current file at that verified process's sole path.
 func Observe(ctx context.Context, address string) (Runtime, error) {
-	pid, err := activePID(ctx)
+	return observe(ctx, address, true)
+}
+
+func observe(ctx context.Context, address string, includeConfigHash bool) (Runtime, error) {
+	pid, bootID, err := activeProcess(ctx)
 	if err != nil {
 		return Runtime{}, err
 	}
 	process := fmt.Sprintf("/proc/%d/", pid)
-	binary := BinaryPath("")
 	args, err := os.ReadFile(process + "cmdline")
-	if err != nil || !bytes.Equal(args, []byte(binary+"\x00run\x00-c\x00"+ConfigPath+"\x00")) {
+	arg0, rest, ok := bytes.Cut(args, []byte{0})
+	binary := string(arg0)
+	version := filepath.Base(filepath.Dir(binary))
+	if err != nil || !ok || binary != installedBinaryPath("", version) || !bytes.Equal(rest, []byte("run\x00-c\x00"+ConfigPath+"\x00")) {
 		return Runtime{}, errors.New("sing-box process arguments do not match the managed service")
+	}
+	if !catalog.IsSingBoxManagedVersion(version) {
+		return Runtime{}, errors.New("unsupported sing-box managed runtime version")
 	}
 	exe, err := os.Stat(process + "exe")
 	if err != nil {
@@ -141,7 +149,7 @@ func Observe(ctx context.Context, address string) (Runtime, error) {
 	if err != nil || !os.SameFile(exe, installed) {
 		return Runtime{}, errors.New("sing-box process does not use the installed executable")
 	}
-	asset, ok := OfficialAsset(runtime.GOARCH)
+	asset, ok := catalog.LookupAsset(catalog.SingBox, version, runtime.GOARCH)
 	if !ok {
 		return Runtime{}, errors.New("unsupported sing-box architecture")
 	}
@@ -149,21 +157,29 @@ func Observe(ctx context.Context, address string) (Runtime, error) {
 	if err != nil || binaryHash != asset.BinarySHA256 {
 		return Runtime{}, errors.New("sing-box process executable digest mismatch")
 	}
-	if err := apiHealth(ctx, address); err != nil {
+	if err := apiHealth(ctx, address, version); err != nil {
 		return Runtime{}, err
 	}
-	configHash, err := fileHash(ConfigPath)
-	if err != nil {
-		return Runtime{}, err
+	var configHash string
+	if includeConfigHash {
+		configHash, err = fileHash(ConfigPath)
+		if err != nil {
+			return Runtime{}, err
+		}
 	}
-	bootID, err := processBootID(pid)
-	if err != nil {
-		return Runtime{}, err
-	}
-	if current, err := activePID(ctx); err != nil || current != pid {
+	if _, currentBootID, err := activeProcess(ctx); err != nil || currentBootID != bootID {
 		return Runtime{}, errors.New("sing-box process changed during observation")
 	}
-	return Runtime{PID: pid, Version: Version, BootID: bootID, BinarySHA256: binaryHash, ConfigSHA256: configHash, APIAddress: address}, nil
+	return Runtime{PID: pid, Version: version, BootID: bootID, BinarySHA256: binaryHash, ConfigSHA256: configHash, APIAddress: address}, nil
+}
+
+func activeProcess(ctx context.Context) (pid int, bootID string, err error) {
+	pid, err = activePID(ctx)
+	if err != nil {
+		return 0, "", err
+	}
+	bootID, err = processBootID(pid)
+	return pid, bootID, err
 }
 
 func processBootID(pid int) (string, error) {
