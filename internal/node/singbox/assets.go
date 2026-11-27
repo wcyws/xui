@@ -28,5 +28,9 @@ func OfficialAsset(arch string) (Asset, bool) {
 }
 
 func BinaryPath(root string) string {
-	return filepath.Join(root, "/opt/xui/cores/sing-box", Version, Type)
+	return installedBinaryPath(root, Version)
+}
+
+func installedBinaryPath(root, version string) string {
+	return filepath.Join(root, "/opt/xui/cores/sing-box", version, Type)
 }

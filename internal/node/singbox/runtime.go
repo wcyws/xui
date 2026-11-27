@@ -16,6 +16,8 @@ import (
 	"strconv"
 	"strings"
 	"time"
+
+	catalog "github.com/wcyws/xui/internal/contracts/coreversions"
 )
 
 // Runtime reports the native management service and the exact process that
@@ -55,6 +57,34 @@ func VerifyVersion(ctx context.Context, binary, version string) error {
 		return errors.New("unexpected official sing-box executable version")
 	}
 	return nil
+}
+
+var (
+	ErrInstalledCoreMissing        = errors.New("installed sing-box executable is missing")
+	ErrInstalledCoreDigestMismatch = errors.New("installed sing-box executable digest mismatch")
+)
+
+// ReadInstalledCore verifies the official native digest before executing version.
+func ReadInstalledCore(ctx context.Context, version string) (binary, verifiedSHA256 string, err error) {
+	asset, ok := catalog.LookupAsset(catalog.SingBox, version, runtime.GOARCH)
+	if !ok {
+		return "", "", errors.New("unsupported installed sing-box target")
+	}
+	binary = installedBinaryPath("", version)
+	digest, err := fileHash(binary)
+	if err != nil {
+		if errors.Is(err, os.ErrNotExist) {
+			err = fmt.Errorf("%w: %w", ErrInstalledCoreMissing, err)
+		}
+		return binary, "", err
+	}
+	if digest != asset.BinarySHA256 {
+		return binary, "", ErrInstalledCoreDigestMismatch
+	}
+	if err := VerifyVersion(ctx, binary, version); err != nil {
+		return binary, "", err
+	}
+	return binary, digest, nil
 }
 
 func Probe(ctx context.Context, address string) error {

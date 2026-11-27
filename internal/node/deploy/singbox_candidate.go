@@ -11,6 +11,7 @@ import (
 	"strings"
 
 	"github.com/wcyws/xui/internal/contracts/bundle"
+	"github.com/wcyws/xui/internal/contracts/coreversions"
 	derrors "github.com/wcyws/xui/internal/contracts/errors"
 	"github.com/wcyws/xui/internal/contracts/trafficpolicy"
 	"github.com/wcyws/xui/internal/node/quota"
@@ -22,7 +23,8 @@ import (
 // file can feed the normal stop, install and reconcile stages of this operation.
 func (s *ApplyService) checkSingBoxCandidate(ctx context.Context, received bundle.Bundle, input MatchedBundleInstallInput) ([]bundle.StageResult, string, error) {
 	manifest := received.Manifest()
-	if manifest.CoreType != singbox.Type || manifest.CoreVersion != singbox.Version || strings.TrimSpace(manifest.RevisionID) == "" {
+	targetVersion, ok := coreversions.SingBoxDraftVersion(manifest.CoreVersion)
+	if manifest.CoreType != singbox.Type || !ok || targetVersion != manifest.CoreVersion || strings.TrimSpace(manifest.RevisionID) == "" {
 		return nil, "input", ErrBundleCoreUnsupported
 	}
 	policy, err := trafficpolicy.DecodeSingBoxMatchedPolicy(received.TrafficPolicy())
@@ -49,6 +51,27 @@ func (s *ApplyService) checkSingBoxCandidate(ctx context.Context, received bundl
 	if err != nil {
 		return stages, "binding", err
 	}
+	check := bundle.StageResult{Name: bundle.StageCheckConfig, Status: bundle.StatusSkipped, Detail: map[string]string{
+		"revision_id": manifest.RevisionID, "started": "false",
+		"candidate_config_sha256": fmt.Sprintf("%x", sha256.Sum256(effective)),
+	}}
+	binary, digest, err := singbox.ReadInstalledCore(ctx, targetVersion)
+	if binary != "" {
+		check.Detail["binary_path"] = binary
+	}
+	if err != nil {
+		check.Detail["requested_core_version"] = targetVersion
+		switch {
+		case errors.Is(err, singbox.ErrInstalledCoreMissing):
+			check.Detail["reason"] = "sing_box.target_core_missing"
+		case errors.Is(err, singbox.ErrInstalledCoreDigestMismatch):
+			check.Detail["reason"] = "sing_box.target_core_digest_mismatch"
+		default:
+			check.Detail["reason"] = "sing_box.target_core_unverified"
+		}
+		return append(stages, check), "core", err
+	}
+
 	candidate, err := os.CreateTemp(filepath.Dir(singbox.ConfigPath), ".xui-effective-*.json")
 	if err != nil {
 		return stages, "write", err
@@ -58,13 +81,11 @@ func (s *ApplyService) checkSingBoxCandidate(ctx context.Context, received bundl
 	if err := errors.Join(writeErr, candidate.Close()); err != nil {
 		return stages, "write", err
 	}
-	binary := singbox.BinaryPath("")
 	started, exitCode, err := singbox.CheckConfigProcess(ctx, binary, candidate.Name())
-	check := bundle.StageResult{Name: bundle.StageCheckConfig, Status: bundle.StatusSucceeded, Detail: map[string]string{
-		"revision_id": manifest.RevisionID, "started": strconv.FormatBool(started),
-		"core_version": before.Version, "binary_path": binary, "binary_sha256": before.BinarySHA256,
-		"candidate_config_sha256": fmt.Sprintf("%x", sha256.Sum256(effective)),
-	}}
+	check.Status = bundle.StatusSucceeded
+	check.Detail["started"] = strconv.FormatBool(started)
+	check.Detail["core_version"] = targetVersion
+	check.Detail["binary_sha256"] = digest
 	if started {
 		check.Detail["exit_code"] = strconv.Itoa(exitCode)
 	}
@@ -83,7 +104,7 @@ func (s *ApplyService) checkSingBoxCandidate(ctx context.Context, received bundl
 	}
 	stages = append(stages, bundle.StageResult{Name: bundle.StageApplyConfig, Status: bundle.StatusSkipped,
 		Detail: map[string]string{"revision_id": manifest.RevisionID, "config_replaced": "false",
-			"active_core_boot_id": after.BootID, "active_config_sha256": after.ConfigSHA256,
+			"active_core_version": after.Version, "active_core_boot_id": after.BootID, "active_config_sha256": after.ConfigSHA256,
 			"reason": "sing_box.persistent_traffic_unavailable"}})
 	return stages, "accounting", derrors.Unavailable("sing-box persistent traffic provider is unavailable", "deploy.ApplyService.Apply")
 }
