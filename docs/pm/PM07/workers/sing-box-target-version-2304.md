@@ -31,3 +31,11 @@ Worker tracked 路径限 `web/src/features/xray/{CoreSettingsForm.tsx,CoreVersio
 原 `CoreVersionPanel` 精确匹配和局部提交仍经 `XrayPage` 的原 Save 持久化。Web 与 Draft 编译从同一 `coreversions/versions.json` 取得 `.4`／`.5` 资格。`compileSingBox` 对同库冻结的目标规范化裸值或 v-tag，并由原 `CompileSingBox` 将其写到 `CompiledNode.target_version`。对应两版继续使用同一普通 native 结构。校验消费该次已编译目标和字节：无 TLS 用固定中心 musl，有 TLS 用原认证 SSH 及目标架构 native。两端按版本核程序摘要和自报版本。校验响应沿原报告合同，页面显示本次通过或失败，以及独立返回的编译目标。中心沿原打包入口保留 `.4` 的文件路径并加入 `.5`，Node `.13` 仍消费原安装计划及 native 目录。
 
 Worker 可执行材料位于本 assigned cwd 下的 `.local/target-2304/proof/run.sh`，先读相邻 `README.md`。本地独立证明使用生产嵌入中心、真实认证 SSH 和公开 `.13` Agent/CLI，实际管理进程为官版 `.4`，历史修订是明示的合成前置。Worker 真实首结果见直属 checkpoint 5705。固定 `.24` 集成、发行及独立现场由 PM 接续。
+
+## PM 独立验收与固定发行
+
+产品 `700a317934452840cfd3078ae25b20c142b8e4d2` 原样集成 draft #2273。三件 `.24` 资产由官方 HTTPS 完整取回并与本地发布原件逐字相同。发行命令实装于 xnode-1 的 Docker 29.6.2 默认 containerd 存储，继续同一数据库和密钥。与发布的 Node .13 来源分列，不重发 Node 或改变任一仓正式 latest。 [固定 .24](https://github.com/wcyws/xui/releases/tag/controller-2273-dual-core.24) · [公开 Node .13](https://github.com/wcyws/xui-releases/releases/tag/v0.1.7-pm07.13)
+
+PM 的独立 Rowan RAW VLESS/Direct 在同一个节点经中文工作区和持久库验证。原 .4 草稿为版本 2。把 .5 加入本地草稿时独立 GET 仍为 .4，明确保存后版本 3，新浏览器读回 .5。非 TLS .4 与 .5 均成功编译，普通 native 和所选既有身份逐值符合预定输入。随后用原表单明确保存节点的证书与私钥路径，版本 4 在新浏览器重开，TLS 原生引用与预期相同。中心 .4/.5 和选定 Node .5 三次真实 Validate 200，由真实执行文件观察独立归属。旧 .3 仍可安装但本地目标提交禁用。保留所选节点已安装文件，页面的新保存观察与独立 SSH 都读到实际 1.14.4、同运行代际和空业务修订。停库 `integrity_check` 均通过，原密钥、节点、信任、身份／绑定、两个 Task 及六条日志逐值一致。xnode-3 原 .7/.4 试用已复位，xnode-1 原服务、隔离 daemon、防火墙、转发及 SSH 逐项归还。
+
+Worker 的独立真实目标验证另证 .4 TLS 可用、错配私钥退出 1、缺对应程序返回 503，两版及应用不可用边界。整页组件有一项原 Xray Basic 断言在冻结前和候选均失败，相关 Go、版本面板、TLS 页面及实际嵌入生产构建通过。PM 更正了首个构建的 VCS 标记，保留失败收据，随后以原干净提交构建并发行。PM 独立浏览器的 TLS 标签定位首次失败时，.5 已存步骤已成功；从同一实际保存态继续，未重复选择保存动作。全部真实步骤和原始收据留 PM 本次受限目录。PM07 后继沿 #2271 和稳定 Supervisor 的有限安排。
