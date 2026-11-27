@@ -4,6 +4,8 @@
 
 PM07-sing-box-2271 直属 SUPERVISOR，在唯一产品分支 `codex/pm07-sing-box-2271` 集成。用户从固定安装包进入中文中心，为独立节点接入、初始化，保存并显式应用普通 sing-box 入站，回读同一节点的运行版本和修订，并亲自发起代理验证。[正式任务](https://github.com/wcyws/xui/issues/2271#issuecomment-7122125665) · [本期合同及覆盖](workers/sing-box-2271.md) · [领域跟踪 #7](https://github.com/wcyws/xui/issues/7)
 
+[Node v0.1.7-pm07.14](https://github.com/wcyws/xui-releases/releases/tag/v0.1.7-pm07.14) 已独立验收 [#2305 部署候选](workers/sing-box-node-candidate-2305.md#独立实机与固定发行)。在实际运行 1.14.4 的 Debian 12 amd64 节点，同一次已保存和编译的 1.14.5 经原持久 Revision 与匹配策略 Bundle 到原 CLI/Agent，用可信已装 1.14.5 官件核实际资格筛选的候选，退出 0 并回报目标、官件和配置摘要。原 1.14.4 对照也走各自官件。缺目标程序及目标 TLS 文件分别在实际阶段拒绝。随后当前计量不可用，实际运行仍为同代 1.14.4、业务运行修订为空，现场已归还。正常显式 Push、可恢复 A/B、实际施限、运行修订和同修订代理仍沿原任务。 [实机证据](https://github.com/wcyws/xui/issues/2271#issuecomment-7222771350)
+
 固定 [中心 .24](https://github.com/wcyws/xui/releases/tag/controller-2273-dual-core.24) 完成 [#2304 同节点 sing-box 目标保存与官校](workers/sing-box-2271.md#固定-24-的同节点-sing-box-目标保存与官校-2304)。在「内核配置 → 内核版本」选择 1.14.5，将目标加入本地草稿后显式保存。重新打开同一节点，按已保存目标编译与校验。1.14.4 草稿继续可保存、编译和校验。无 TLS 由中心同版官方程序校验，有 TLS 由所选节点同版官方程序校验证书及私钥引用。PM 在 Debian 12 amd64 的实际 Docker .24／公开 Node .13 独验两条路径，页面与独立 SSH 均读到同一代 1.14.4 仍在运行，业务修订为空，两端归还。正式业务 Push、实际运行升级及同修订代理继续沿 [#2271](https://github.com/wcyws/xui/issues/2271)。
 
 固定 [中心 .23](https://github.com/wcyws/xui/releases/tag/controller-2273-dual-core.23) 与[公开 Node .13](https://github.com/wcyws/xui-releases/releases/tag/v0.1.7-pm07.13) 的空库纳管、显式安装 1.14.5、文件核验及同代 1.14.4 运行实证按原版保留。此前 .22／.12 的官方 1.14.3 和 .21／.7 的初始化、日志和双存储证据仍取对应版本。 [实测与操作](workers/sing-box-2271.md#固定-23-与公开-node-13-的官方-sing-box-1145-安装)

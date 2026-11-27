@@ -25,3 +25,9 @@ N08-F06 · 原任务 #2271，唯一 draft #2273。直属 PM07-sing-box-2271 是�
 ## 生命周期与证据
 
 一个 Worker 以 exact detached 提交回给 PM，附 scope/基线、实际命令和窄证据；首次真实 CLI/Agent 集成或更早阻断报原 PM。Worker 不持发布、共同产品分支或现场写入权。实际可用新 Node 版本和是否需要发非 latest v0.1.7-pm07.14 由 PM 亲验后按 5710 决定。真实运行或测试来源/资格发生变化、共享契约、资料权限、差异明显增长或上下文承压即复核本任区间。
+
+## 独立实机与固定发行
+
+[#2305 实机亲验](https://github.com/wcyws/xui/issues/2271#issuecomment-7222771350) 已用真实 xnode-3 Debian 12 amd64/systemd 与 PM 预封独立 Hellebore 验证。原 Node .13 对已装的可信 1.14.5 返回 input／无 stages；产品 `3cfb1899617000b5f74396935add5a9816e0bc44` 的两版各调用对应官件，check0。生产持久 Revision/Matched Bundle 的三个原成员按最新 Node A/B、到期筛选，只留一个，真正候选摘要匹配。1.14.5 文件缺失停 core，无 check 退出码；目标文件错误导致原官件 check1。原 1.14.4 代际、有效配置、原生运行修订空值和 SQLite 六表同值。候选通过后真实阶段 accounting、apply skipped。现场恢复原 Agent/文件/库/试用及严格 SSH，同一代 Core 未重启。固定 .24 浏览器证据独立沿前段。
+
+固定 [Node v0.1.7-pm07.14](https://github.com/wcyws/xui-releases/releases/tag/v0.1.7-pm07.14) 为非 latest 候选，发行 460808092、公开 tag/metadata `74d33358291d7f86672e7ebfcc0c17f3be2d4400`。六件官方 HTTPS 字节与本次构建一致。amd64 真实系统验收，arm64 构建和资产核验。唯一 Worker 已 accepted、自然 completed、原队列读空、归档完成。原唯一 [draft #2273](https://github.com/wcyws/xui/pull/2273) 接原提交。正式 Push 503、实际运行与恢复、可恢复 A/B 和施限、同修订观察/代理由原 #2271 后继。
