@@ -255,18 +255,20 @@ func TestOfficialSingBoxKeepsPrereleaseWithoutOfferingInstallation(t *testing.T)
 		}
 		return &http.Response{StatusCode: 200, Body: io.NopCloser(strings.NewReader(`[
 			{"tag_name":"v1.15.0-alpha.13","prerelease":true,"published_at":"2026-11-24T00:00:00Z"},
+			{"tag_name":"v1.14.5","prerelease":false,"published_at":"2026-11-26T00:00:00Z"},
 			{"tag_name":"v1.14.4","prerelease":false,"published_at":"2026-10-24T00:00:00Z"},
 			{"tag_name":"v1.14.3","prerelease":false,"published_at":"2026-10-10T00:00:00Z"}
 		]`))}, nil
 	})}
 	service := &Service{client: client}
 	versions, err := service.Versions(context.Background(), "sing-box")
-	if err != nil || len(versions.Versions) != 2 || versions.Versions[0] != (Version{"1.14.3", "v1.14.3", "7054cac5124465ffdb145870d7c01885566711b1", false, 407496210}) || versions.Versions[1].Version != "1.14.4" {
+	if err != nil || len(versions.Versions) != 3 || versions.Versions[0] != (Version{"1.14.3", "v1.14.3", "7054cac5124465ffdb145870d7c01885566711b1", false, 407496210}) ||
+		versions.Versions[1].Version != "1.14.4" || versions.Versions[2] != (Version{"1.14.5", "v1.14.5", "a6844a780ba173e189a018d0ac62df67cd50b8e9", false, 459694537}) {
 		t.Fatal(versions, err)
 	}
 	official, err := service.Official(context.Background(), "sing-box")
-	if err != nil || len(official.Versions) != 3 || !official.Versions[0].Prerelease ||
-		official.Versions[0].Supported || !official.Versions[1].Supported || !official.Versions[2].Supported {
+	if err != nil || len(official.Versions) != 4 || !official.Versions[0].Prerelease ||
+		official.Versions[0].Supported || !official.Versions[1].Supported || !official.Versions[2].Supported || !official.Versions[3].Supported {
 		t.Fatal(official, err)
 	}
 	if _, err := BuildPlan("xray-node", "xray", "1.14.4"); err == nil {
@@ -287,10 +289,19 @@ func TestSingBoxInstallPlanKeepsExistingPurposes(t *testing.T) {
 			}
 		}
 	}
-	if _, ok := catalog.BootstrapNodeRelease(catalog.SingBox, "1.14.3"); ok {
-		t.Fatal("install-only version became eligible for management bootstrap")
+	plan, err := BuildPlan(node, catalog.SingBox, "1.14.5")
+	if err != nil || plan.ReleaseID != 459694537 || plan.SourceCommit != "a6844a780ba173e189a018d0ac62df67cd50b8e9" ||
+		plan.TargetCore() != catalog.SingBox || plan.Version != "1.14.5" || len(plan.Assets) != 2 ||
+		plan.Assets["amd64"].BinarySHA256 != "c90cb751197910feabc43026491e451b8ed1800ef7d493d1e31cd32a0b6a4383" ||
+		plan.Assets["arm64"].BinarySHA256 != "488fd6d94750ee902cb654cf6dd49b10b5d51f9e39c16dc4882bc55ea371fe20" {
+		t.Fatalf("sing-box 1.14.5 install plan: %+v, %v", plan, err)
 	}
-	if tag, ok := catalog.BootstrapNodeRelease(catalog.SingBox, "1.14.4"); !ok || tag != "v0.1.7-pm07.12" {
+	for _, version := range []string{"1.14.3", "1.14.5"} {
+		if _, ok := catalog.BootstrapNodeRelease(catalog.SingBox, version); ok {
+			t.Fatalf("install-only version %s became eligible for management bootstrap", version)
+		}
+	}
+	if tag, ok := catalog.BootstrapNodeRelease(catalog.SingBox, "1.14.4"); !ok || tag != "v0.1.7-pm07.13" {
 		t.Fatalf("unexpected sing-box management bootstrap pairing: %s, %t", tag, ok)
 	}
 	for _, arch := range []string{"amd64", "arm64"} {
