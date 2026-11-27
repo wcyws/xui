@@ -670,11 +670,11 @@ PM 复用原 .19 保存包的同一 Controller 可执行成员（51,511,153 B，
 
 ## 中文节点列表直接读取中心 A 额度（5661）
 
-[原岗区间 7187216966](https://github.com/wcyws/xui/issues/2271#issuecomment-7187216966)：管理员打开正常中文「节点工作区」，同一已确认节点行直接显示中心保存的 A 额度，使用精确十进制字节（含真实 0 B）、未配置或读取未取得状态。该数值无节点观察时间，不表示 Node 收到、实际执行或当前允许；不从历史 cycle 与当前中心设置推出余额或比例。原累计收发、本期用量、sing-box 实例统计、原计数和中心接收时间、历史/未采集/失败及管理状态保持各自来源。刷新列表或重开按当前确认的 Node ID 重新读。
+[原岗区间 7187216966](https://github.com/wcyws/xui/issues/2271#issuecomment-7187216966)：管理员打开中文「节点工作区」，同一已确认节点行直接显示中心保存的 A 额度、未配置或读取未取得状态。额度以精确十进制字节显示，含真实 0 B。累计收发、本期用量、sing-box 实例统计、计数和中心接收时间、历史/未采集/失败及管理状态各取原观察来源。刷新列表或重开按当前确认的 Node ID 重新读。
 
-直接复用 `NodesPage` → `NodeList` 的已确认节点和刷新边界、`useAsync`，现有 `ApiClient.getNodeQuota(id)` / `restApiClient` lossless GET `/api/v1/nodes/{id}/traffic-policy` → `PolicyService.GetNodePolicy` → 持久 `Repository.GetNodeQuota`，显示沿 `NodeTrafficQuota` 和 `NodeQuotaEditor` 的 `String(quota_bytes)`。额度与 `getNodeDetail(id)` 的独立观察分列，无观察或观察读取失败不遮蔽真实额度；404 不创建默认、失败或返回其他 Node 不冒充当前值，迟返不覆盖新读取。无新 API/DTO/数据库/SSH/策略写入或运行合同，原编辑器和施限路径不变。PM07 按创建者授权只改 `web/src/features/nodes/NodeList.tsx` 及直接受影响的正常页面测试，永久领域 owner 不变。
+管理员在该行打开「更多操作 → 设置节点额度」，点击「保存并同步策略」。中心确认保存后，同屏只重读本次保存节点的中心 A 值，即使远端同步失败也重读。`NodeQuotaEditor` 的同节点保存回执沿 `NodesPage` 触发该 `NodeQuotaCell` 原读链 `useAsync` → lossless `ApiClient.getNodeQuota(id)` → `GET /api/v1/nodes/{id}/traffic-policy` → `PolicyService.GetNodePolicy` → `Repository.GetNodeQuota`。中心保存失败保留原错误。404 显示未配置，读取失败或返回其他 Node 显示未取得，迟返由原读取生命周期隔离。用量沿 `getNodeDetail(id)` 独立显示。编辑器沿原回执展示中心保存、节点接收及实际执行三个事实。中心额度不参与历史周期余额、百分比或资格推算。
 
-原 `ea7cd77d` 已确认中心二进制的真实本地浏览器有历史用量而无行额度；同一私有 DB/key 新候选嵌入 SPA，三个合成节点实际正常中心策略 GET 分别为 `9223372036854775789`、`0`、404（未配置），页面逐值同；正常刷新仍同。通过原正常 PATCH 明确改变第一个节点中心值为 `9007199254741007`，新中心 PID 和新 Chromium 重开同库准确读回，两个已保存合成历史观察的计数、接收时间和原 raw SHA 不变，无任务、修订、草稿或绑定。三次显式中心保存均真实 `saved=true`，隔离离线目标无 Node 接收/执行；页面三场业务 GET、零写、无 page errors。原 `NodesPage` 公开接缝 RED（无额度控件）→GREEN（精确值/0/404/错误/错节点/迟返），`SingBoxInstanceTraffic`/`NodeDelete` 与生产 TypeScript/嵌入构建通过。独立原件在原树 `.local/node-list-quota-5661/`，正式原岗结果及 exact draft head 见 [#2271](https://github.com/wcyws/xui/issues/2271)。此为本地读侧，合成历史非实采、未发行或改引导，正式官件、可恢复 A/B、实际施限、建修订前 Push503 及整套用户交付边界不变。
+5661 的本地候选已验精确 `9223372036854775789 B`、`0 B`、404 及同库重开。此后 5672 在固定 5667 包保存 `9007199254741789 B`，原同屏行仍为 `9007199254741007 B`。从 5672 保存后的同一停机状态取得独立的固定包显式刷新读回，目标策略 GET 和行均为 `9007199254741789 B`，本次刷新零写。修正后的本地嵌入 SPA 候选一次正常保存 `9223372036854775693 B`，同节点成功 PATCH、自动 GET、同屏 DOM 和停机库精确一致。隔离离线目标的远端回执为未知，合成历史用量、观察时间和原策略模式保持。固定公开版本和实际节点施限另待原链验证。[原同屏差异](https://github.com/wcyws/xui/issues/2271#issuecomment-7189024154) · [#2271 验收记录](https://github.com/wcyws/xui/issues/2271)
 
 ## 两内核覆盖与后继
 

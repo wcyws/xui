@@ -4,7 +4,7 @@
 
 PM07-sing-box-2271 直属 SUPERVISOR，在唯一产品分支 `codex/pm07-sing-box-2271` 集成。用户从固定安装包进入中文中心，为独立节点接入、初始化，保存并显式应用普通 sing-box 入站，回读同一节点的运行版本和修订，并亲自发起代理验证。[正式任务](https://github.com/wcyws/xui/issues/2271#issuecomment-7122125665) · [本期合同及覆盖](workers/sing-box-2271.md) · [领域跟踪 #7](https://github.com/wcyws/xui/issues/7)
 
-[5661 节点列表中心额度](workers/sing-box-2271.md#中文节点列表直接读取中心-a-额度-5661) 已在原集成树实际中文浏览器独验：每个确认的节点行复用同节点中心 A GET，直接分列精确字节、真实 0 或未取得，原已保存计数和观察时间保持。新中心/浏览器同库重开与真实策略变更对应。仅中心读侧，本地嵌入 SPA 候选，未发行、不证明 Node 已收到或实际施限。[创建者区间](https://github.com/wcyws/xui/issues/2271#issuecomment-7187216966)
+[节点列表中心额度](workers/sing-box-2271.md#中文节点列表直接读取中心-a-额度-5661) 从同节点中心策略读取精确字节、真实 0 或未取得。管理员在节点工作区保存额度后，同一行自动重读该节点的中心额度。列表仍单独显示已保存的用量与观察时间，编辑器分别显示中心保存、节点接收和施限结果。固定 5667 包已独验显式刷新，保存后的自动重读已用本地嵌入 SPA 候选独验，待固定包交付。[原保存和同屏差异](https://github.com/wcyws/xui/issues/2271#issuecomment-7189024154)
 
 固定 [controller-2273-dual-core.19](https://github.com/wcyws/xui/releases/tag/controller-2273-dual-core.19) 的 [#2302](workers/sing-box-2271.md#已存监测入口离开草稿后的显式停止-2302) 已独验：原设置代理检查对已离开当前草稿的持久选择提供明确勾选项，管理员显式取消后经原 Save 完整 PUT，保其余选择和原观察。固定 .18 新库正常两选择、删除一入站后原窗口无取消/Save400 是实际反证；新固定包另一新库两独立身份与 Binding，未取消原400、取消编辑零PUT、停止一项 PUT200 且另一整 record/version/next_due/attempt/result 同值，同库新进程重开相同，最后一项显式[]/200/再重开为空，零修订和任务。产品 `c0d66f55b767c7845df1ca9b55d52afde3a9e296`，安装资产 794244179 / 78,762,251 B / SHA256 `3bc4585e7027ddbbd230597cf106961f78e0363a536e6074c80f1917bdefc746`，6 资产官源实际下载逐字相同。仅共享监测管理界面，原后端校验、选择频率/历史、官方 Core/Node、.18/现有试用与正式 latest 保持；合成离线 Node 原结果 unavailable，不是现场/正式应用/真实代理。 [独立验证JSON](https://github.com/wcyws/xui/releases/download/controller-2273-dual-core.19/probe-selection-verification.json)。
 
