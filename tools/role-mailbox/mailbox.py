@@ -287,6 +287,11 @@ class Store:
                 raise ValueError("Task already accepted; no successor for a completed goal")
             if events.local_gate(self, role):
                 raise ValueError("Role chain is paused or closed; no automatic successor")
+            kind, parent = record["kind"], record["parent"]
+            if kind == "Supervisor":
+                self.actor(role)
+            else:
+                self.child(parent, role)
             if record['handoff']:
                 pending = json.loads(record['handoff'])
                 if pending['thread_id']:
@@ -294,12 +299,13 @@ class Store:
                 if pending['result_path']:
                     raise ValueError('Original successor request already recorded; inspect its original result')
                 if pending.get('mode') == 'manual':
-                    raise ValueError('Original handoff is manual; use the user-created successor')
-            kind, parent = record["kind"], record["parent"]
-            if kind == "Supervisor":
-                self.actor(role)
-            else:
-                self.child(parent, role)
+                    # The user can hand the manager to a new account and leave child creation to it.
+                    old_service = self.runtime_for(record['thread_id'])
+                    decision = request.get('account_migration_decision')
+                    if not (parent and decision and decision == pending.get('request_message_id')
+                            and old_service and old_service != rpc.socket_path
+                            and self.runtime_for(self.role(parent)['thread_id']) == rpc.socket_path):
+                        raise ValueError('Original handoff is manual; use the user-created successor')
             goal, contract = record["goal"], record["contract_ref"]
         else:
             kind, parent = request["kind"], request.get("parent")

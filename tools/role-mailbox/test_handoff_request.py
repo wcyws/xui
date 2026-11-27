@@ -136,6 +136,34 @@ class HandoffRequestTests(unittest.TestCase):
         self.assertEqual(self.s.role('W')['parent'], 'P')
         self.assertTrue(self.n.threads['P']['archived'])
 
+    def test_migrated_manager_creates_child_for_the_named_manual_decision(self):
+        first = self.request('P', mode='manual')
+        self.n.add_thread('S2')
+        self.s.remember_runtime('S2', 'new-account')
+        with self.s.db:
+            self.s.db.execute("UPDATE roles SET thread_id='S2' WHERE id='S'")
+        server = test_mailbox.CreationServer(self.db, self.db.parent/'rollout.jsonl')
+        server.expected_role, server.expected_binding = 'P', 'P'
+        request = test_mailbox.MailboxTests.create_request(self)
+        request['role'] = 'P'
+        result = self.db.parent/'successor.json'
+        with patch.dict(os.environ, CODEX_THREAD_ID='S2'):
+            request['account_migration_decision'] = first['message_id']
+            with self.assertRaisesRegex(ValueError, 'manual'):
+                self.s.create(request, result, server, successor=True)
+            server.socket_path = 'new-account'
+            request['account_migration_decision'] += 1
+            with self.assertRaisesRegex(ValueError, 'manual'):
+                self.s.create(request, result, server, successor=True)
+            request['account_migration_decision'] = first['message_id']
+            self.s.create(request, result, server, successor=True)
+            with self.assertRaisesRegex(ValueError, 'already recorded'):
+                self.s.create(request, result, server, successor=True)
+        self.assertEqual(server.calls, ['thread/start', 'turn/start'])
+        intent = json.loads(self.s.role('P')['handoff'])
+        self.assertEqual((intent['request_message_id'], intent['mode'], intent['thread_id']),
+                         (first['message_id'], 'manual', 'new-thread'))
+
     def test_healthy_work_and_local_errors_do_not_request_handoff(self):
         self.cli('report', '--role', 'S', '--kind', 'status', '--phase', 'long-validation',
                  '--summary', 'Long work and repaired command; all constraints understood')

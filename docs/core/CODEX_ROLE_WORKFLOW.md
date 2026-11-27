@@ -383,6 +383,8 @@ PM/Reviewer继任由Supervisor创建，Worker由PM创建，无parent的Superviso
 
 新建使用新 Linux 用户自有 HOME/CODEX_HOME、配置、认证和额度，不复制旧认证；共享资源须可访问。旧 thread 缺映射时，由获授权维护者在其所属用户环境执行 bind-runtime，无需旧模型运行。各继任定向读对应前任必要资料，Supervisor 不越级读 Worker 实现或创建 Worker。
 
+用户手动移交主管后要求沿原链自动推进时，已在新账号换绑的直属管理者负责创建下级继任。若旧账号的下级已登记 manual，先核没有已创建的继任或在途结果，再在原 `create --successor` 请求顶层填写 `account_migration_decision`（原决定的整数 ID）。工具核对原决定、直属绑定与新旧服务，沿同一决定保存创建结果。用户明确指定亲自创建某个下级时沿手动 takeover 办理。
+
 迁移不重建 Git 任务、重做已交成果或唤醒 accepted Role；原指令接收 thread/ack 和暂停保持。整链完成、指定旧账号收尾退出条件按 DELIVERY 判断，留旧账号者仍通过已登记服务通信，未整体迁完如实报告。
 
 ### Supervisor同账号自动接续
