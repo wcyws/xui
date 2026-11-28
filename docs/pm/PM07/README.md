@@ -4,7 +4,7 @@
 
 PM07-sing-box-2271 直属 SUPERVISOR，在唯一产品分支 `codex/pm07-sing-box-2271` 集成。用户从固定安装包进入中文中心，为独立节点接入、初始化，保存并显式应用普通 sing-box 入站，回读同一节点的运行版本和修订，并亲自发起代理验证。[正式任务](https://github.com/wcyws/xui/issues/2271#issuecomment-7122125665) · [本期合同及覆盖](workers/sing-box-2271.md) · [领域跟踪 #7](https://github.com/wcyws/xui/issues/7)
 
-在役用户从保同目录 data/key 的简中中心进入「内核配置 → 内核版本」，选择与节点实际前态对应的固定管理配对，显式更新该 Node 的可信 CLI 和 Agent。随后选择 1.14.6，从独立安装 Task 核官方文件并回读当前仍在运行的 Core。原 [#2308](workers/sing-box-managed-install-5734.md) 支持 `.16/1.14.5` 到专用 `.17`，完整现场仍缺同配对 Node 侧实址或恢复件，其 `.26` 原闭库/key 留存。现 [#2309](workers/sing-box-existing-node-5752.md) 增加另一套 `.7/1.14.4` 到专用 `.18`，各自按真实运行和资产校验。
+在役用户从保同目录 data/key 的简中中心进入「内核配置 → 内核版本」，选择与节点实际前态对应的固定管理配对，显式更新该 Node 的可信 CLI 和 Agent。随后选择 1.14.6，从独立安装 Task 核官方文件并回读当前仍在运行的 Core。原 [#2308](workers/sing-box-managed-install-5734.md) 支持 `.16/1.14.5` 到专用 `.17`，完整现场仍缺同配对 Node 侧实址或恢复件，其 `.26` 原闭库/key 留存。固定 [中心 .28](https://github.com/wcyws/xui/releases/tag/controller-2273-dual-core.28) 与 [管理专用 .18](https://github.com/wcyws/xui-releases/releases/tag/management-v0.1.7-pm07.18) 已在另一套 `.7/1.14.4` 的真实既有节点验证两次用户操作。新 Agent 确实加载，官版 1.14.6 文件已核，同一 1.14.4 进程持续运行且中心新读数相符。两处现场已归还。 [#2309](workers/sing-box-existing-node-5752.md#固定发行与实机结果)
 
 固定 [中心 .26](https://github.com/wcyws/xui/releases/tag/controller-2273-dual-core.26) 与 [公开 Node .16](https://github.com/wcyws/xui-releases/releases/tag/v0.1.7-pm07.16) 已从空库正常简中中心独立亲验 Debian 12 amd64 冷节点。沿添加凭据、节点和 SSH 测试，显式选择官方 1.14.5 与匹配组件，经初始化 Task 完成系统安装并在同一节点详情读回实际版本、同代实例 0 B / 0 B 和节点采样时间。两机已归还。1.14.4／Node .13 及历史明确失败原计划重试继续支持。 [#2307 固定资产与实机](workers/sing-box-cold-bootstrap-2307.md#pm-独立验收与接续)
 

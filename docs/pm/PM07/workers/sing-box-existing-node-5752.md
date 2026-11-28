@@ -24,3 +24,9 @@
 交货为一份可集成的 commit 及可复核的生产链材料。从正常中文选择与 body 到真实路由、同库持久 Task 冻结、严格 SSH 与候选 CLI 的实际配对拒绝，呈现源/Core 不匹配时写前拒绝。至少最小定向证明覆盖 `.7/.4` 的冻结新选项、`.16/.5` 正常和具体非法输入、以及 `1.14.6` 用原路径产生的可观察结果。现有定向用例可直接复用。真实候选与替身各依自身结果，PM 实机另用不同配对。给 PM 独验所需的正常 UI 操作、最小命令、预期字段和失败解读。Git auto gc/maintenance 停用，fetch 用 `--no-auto-maintenance`，所有官方请求正常 TLS。参考 Xray-install `9d3ad49a` 的 `download_xray`、3x-ui `dad258e4` 的 `update.sh` 固定件下载和准备顺序，复用本项目实际 resolver、安装和进程代码，沿原强制 SHA 算法。
 
 Worker 首次核验后报状态，首个真实生产接线证据报 checkpoint，独立可复核 commit、局限和材料交付后 delivered 并自然 final。PM 用不同真实配对、固定发行、中文操作和原 Task 读回独验，核原 Core 同代、两新组件现役、实物、中心、文档和成套归还。Worker 发现越界需求或实证首差沿 PM 处理，按 DELIVERY 到界接续。原 #2307、#2308 的证据按版本复用。
+
+## 固定发行与实机结果
+
+[中心 .28](https://github.com/wcyws/xui/releases/tag/controller-2273-dual-core.28) 及 [管理专用 .18](https://github.com/wcyws/xui-releases/releases/tag/management-v0.1.7-pm07.18) 均取源码 `5e505bc68809416f8d63204a0bce38b0ea1ba022` 的固定预发行。Linux amd64 Docker 主机可按发行页一条命令安装。PM 在 Debian 12 amd64、Docker 29.6.2 与官方 Alpine 3.24.4 从实际固定包正常 load 并打开简中节点页。随后用同一生产二进制的 Linux 入口和原闭库/key 的一致副本，从同已纳管节点确认管理更新 `0646b51c4fb3f5a4a870f09b6da07f92`。真实 .18 CLI/Agent 已安装并核新的 systemd Agent 加载。随后明确安装 Task `f8d54e6aa51fad0af5ec9339e69a6055`，成功安装官版 1.14.6。中文中心同节点读到已核验的 .4/.6 文件与新鲜的 1.14.4 运行，独立 SSH 核原 1.14.4 PID、代际、二进制和配置完全相同。原初始化 Task、Node、信任和旧闭库/key 保全。新旧 Node 前态与返回配对各有成套受限材料，两处现场已归还。arm64 已构建并核官件。
+
+原 `.16/1.14.5 → .17` 继续用 [#2308 的既有证据](sing-box-managed-install-5734.md) 和自己的待恢复配对。当前运行没有 applied 业务修订。正式应用、可恢复 A/B、实际施限及同修订中心代理沿 [#2271](https://github.com/wcyws/xui/issues/2271)。
