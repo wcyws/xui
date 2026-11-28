@@ -123,19 +123,19 @@
 | GET | `/api/v1/nodes/{id}/restore/{taskID}/state` | C02-F01 recovery adapter | C27-F04附属原结果读取 | bodyless/no query → 按原Task/Node/包hash核对的Node安全收据；只读，不重放prepare/import，不改旧Task历史 |
 | GET | `/api/v1/core/versions` | C02-F01领域adapter，bodyless | C18-F01 | PM07；按内核返回固定版本、读时和可选 Bootstrap 配对。见 [#2275](#固定内核目录与安装-2275) |
 | GET | `/api/v1/core/versions/official` | C02-F01领域adapter，bodyless | C18-F02 | PM07；按内核查询官方默认一页，含预发行及本项目验证状态。见 [#2275](#固定内核目录与安装-2275) |
-| POST | `/api/v1/nodes/{id}/management/update` | C02-F01 附属更新，无查询参数，严格 `{node_release}` | N00-F06 沿原 SSH、可信发布及单 Dispatcher 创建 `node.management.update` Task | [#2308 计划及回执](../pm/PM07/workers/sing-box-managed-install-5734.md) |
+| POST | `/api/v1/nodes/{id}/management/update` | C02-F01 附属更新，无查询参数，严格 `{node_release}` | N00-F06 沿原 SSH、可信发布及单 Dispatcher 创建 `node.management.update` Task | [管理更新计划及回执](#已纳管节点管理组件更新) |
 | GET | `/api/v1/nodes/{id}/core/installed?core=…` | C02-F01 附属只读，恰一个 `xray` 或 `sing-box` selector | `coreversions.Service.Installed` → C05-F04 现认证 SSH/固定 native catalog | PM07 #2293；no-store，所选节点实际架构、读时、受管文件、旧加载Xray路径，verified/missing/unconfirmed；不混历史Task/运行/草稿。见 [固定文件合同](../pm/PM07/workers/sing-box-2271.md#所选节点当前受管官方-core-文件只读核验-2293) |
 | DELETE | `/api/v1/nodes/{id}/core/versions/{version}` | C02-F01领域adapter | C18-F08 | PM07；version → Task |
 
 ### 固定内核目录与安装 #2275
 
-版本与官方列表的 `core=xray|sing-box` 分别读各核记录，省略时为 Xray。固定列表为 `{versions:[{version,tag,source_commit,prerelease,release_id}],read_at}`。 sing-box 的正常安装读取还提供 `management_update:{node_release,source_node_release}`，显示可明确选择的固定组件配对。使用 `bootstrap=true` 可读取所选内核每一适用目标的 `node_release` 和实际 `available`。当固定配对的可信发布无法取得或核验时，该项为 `available:false`。新建 Xray 26.11.9 固定 `v0.1.7-pm07.3`，原 .2 的明确失败重试须匹配原 Node、Task 与 Plan。新建 sing-box 管理初始化时，1.14.4 配 `v0.1.7-pm07.13`，1.14.5 配 `v0.1.7-pm07.16`。1.14.4 的历史 .1、.4、.5、.6、.7、.12 仅供各自原明确失败的同 Node、同冻结 Plan 重试。官方列表返回 `{repository,versions,read_at}`，`supported` 对照该核固定记录。业务下发状态见 [#2271](../pm/PM07/workers/sing-box-2271.md)。
+版本与官方列表的 `core=xray|sing-box` 分别读各核记录，省略时为 Xray。固定列表为 `{versions:[{version,tag,source_commit,prerelease,release_id}],read_at}`。 sing-box 的正常安装读取提供 `management_updates:[{node_release,source_node_release,core_version}]`，列出用户可明确选择的固定管理配对。旧 `management_update:{node_release,source_node_release}` 继续返回原 `.16 → .17`。使用 `bootstrap=true` 可读取所选内核每一适用目标的 `node_release` 和实际 `available`。当固定配对的可信发布无法取得或核验时，该项为 `available:false`。新建 Xray 26.11.9 固定 `v0.1.7-pm07.3`，原 .2 的明确失败重试须匹配原 Node、Task 与 Plan。新建 sing-box 管理初始化时，1.14.4 配 `v0.1.7-pm07.13`，1.14.5 配 `v0.1.7-pm07.16`。1.14.4 的历史 .1、.4、.5、.6、.7、.12 仅供各自原明确失败的同 Node、同冻结 Plan 重试。官方列表返回 `{repository,versions,read_at}`，`supported` 对照该核固定记录。业务下发状态见 [#2271](../pm/PM07/workers/sing-box-2271.md)。
 
 原 `POST /api/v1/nodes/{id}/core/install` 仍严格使用 `{version}`。不带 selector（或显式 `?core=xray`）保原 Xray 安装；`?core=sing-box` 接受固定安装清单中的 `1.14.3`、`1.14.4`、`1.14.5`、`1.14.6` 或相应 `v` 前缀。1.14.3 与 1.14.6 可显式安装和核验文件，冷初始化可选 1.14.4 或 1.14.5，须按上段配对。所选内核与版本必须匹配；不接受任意 URL、架构、摘要或额外 body 字段。private plan 中 sing-box 显式 `core_type:"sing-box"` 及 amd64/arm64 native 官方归档；原 Xray plan 字节/ID 不变。原 Task、实际摘要/版本检查、错误与恢复继续按下节原合同。sing-box 安装只发布或复用 `/opt/xui/cores/sing-box/<version>/sing-box`，由所选节点上支持目标安装的现有 CLI/Agent 执行，不切换运行或升级节点组件。在 [#2271 显式安装](../pm/PM07/workers/sing-box-2271.md#从中心显式安装官方内核版本) 读取同一原 Task 和实际观察。从受管节点升级 Xray 及从空节点初始化的历史证据取 [#2275](../pm/PM07/workers/xray-26-11-9.md#固定包与独立验收)。
 
-### 已纳管节点管理组件更新 #2308
+### 已纳管节点管理组件更新
 
-`POST /api/v1/nodes/{id}/management/update` 接受唯一固定 `{node_release:"management-v0.1.7-pm07.17"}`，先核已有 Node、已确认 SSH 配对和源/目标可信发布。受理 HTTP 202 返回原 Task，kind 为 `node.management.update`。当前适用于已运行官件 1.14.5 且使用可信管理组件 `v0.1.7-pm07.16` 的节点。处理器只向与受理时相同的 SSH 配对发起节点命令。节点按架构自行下载及验证两组件，更新实际 CLI 和加载的 Agent，回读同身份及有效 Core 的健康和代际。Task 保留冻结来源、阶段、实际结果及安全回执；结果未知应按原 ID 读取并核现场。管理用途标签在普通 Bootstrap/DD 受理时不可用。 [现行合同](../pm/PM07/workers/sing-box-managed-install-5734.md)
+`POST /api/v1/nodes/{id}/management/update` 只接受 `{node_release}`。固定候选 `.17` 匹配 `v0.1.7-pm07.16` 与官件 1.14.5，固定候选 `.18` 匹配 `v0.1.7-pm07.7` 与官件 1.14.4。受理前验证已有 Node、已确认的 SSH 配对和源/目标可信发布，HTTP 202 返回 `node.management.update`。任务只向原受理时的配对发命令。节点按架构下载并逐件校验，在实际源程序、同身份及正在运行的官方 Core 通过核验后更新 CLI 和实际加载的 Agent，回读健康和 Core 代际。Task 保留冻结来源、阶段、实际结果及安全回执，结果未知沿原 ID 读回并核现场。管理专用标签独立于普通 Bootstrap/DD。 [原 .16 配对](../pm/PM07/workers/sing-box-managed-install-5734.md) · [现有 .7 配对](../pm/PM07/workers/sing-box-existing-node-5752.md)
 
 ### 正常 Core 版本更新 #2165
 

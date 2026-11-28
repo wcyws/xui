@@ -130,7 +130,7 @@ canonical writer必须在Agent首次启动前完成；Core健康必须在本次C
 
 [#2184原DD明确继续](../../PM14/workers/dd-reinstall.md#原安装core确认与未执行管理尾段合同)另有同原owner的既有Core新鲜确认与未执行尾段组合；不调用本节首装/retry体、不清Started、不重启Core，普通Bootstrap unknown拒重放保持。精确范围与caller由PM14同PR集成，永久PM03不变。
 
-已由官方 1.14.5 和 .16 组件纳管的节点，沿 [#2308 独立管理更新](../../PM07/workers/sing-box-managed-install-5734.md) 显式更新同 Node 的 CLI 和 Agent。解析复用本仓固定 tag、metadata commit、manifest 与双架构资产核验，管理用途标签仅本结果受理。固定旧 .26 和新中心普通 Bootstrap/DD 在受理时均不可使用该标签。已有 .4/.13 与 .5/.16 的冷安装、原明确失败重试和归属流程继续沿本节。
+已纳管 sing-box 可用与实际前态匹配的固定管理配对，显式更新同 Node 的 CLI 和 Agent。官版 1.14.5 和 `.16` 使用管理专用 `.17`，官版 1.14.4 和 `.7` 使用管理专用 `.18`。两者复用公仓固定 tag、metadata commit、manifest、两架构资产和原已确认 SSH 信任。固定旧 .26 与新中心的普通 Bootstrap/DD 均拒绝专用标签。已有 .4/.13、.5/.16 冷安装、明确失败重试和原归属继续沿本节。 [#2308](../../PM07/workers/sing-box-managed-install-5734.md) · [#2309](../../PM07/workers/sing-box-existing-node-5752.md)
 
 ## 5. 管理成功的证据与健康公共合同
 
