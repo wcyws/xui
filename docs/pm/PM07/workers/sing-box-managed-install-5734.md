@@ -6,7 +6,7 @@
 
 管理员按原 PM00 部署路径替换固定中心，保原目录 data/key、节点、信任、凭据及已有 Task；在简中「内核配置 → 内核版本」对同一已由 .26/公开 .16 管理并实际运行官方 1.14.5 的 Node 明确核对更新所需 CLI 与 Agent 的固定候选，然后确认一次。面板显示原接受的更新 Task、真实阶段/失败/结果未知，链接可打开原 Tasks；取消没有网络写操作，节点或上下文改变不提交旧目标，提交后按原 Task 读回。安装本身继续由独立的原「确认安装」及其原 Task 完成，操作中保持原 1.14.5 的有效进程、绑定和配置，草稿与业务 applied 各从原来源读取。
 
-管理更新仅公开 `POST /api/v1/nodes/{id}/management/update`，无额外 selector，严格 `{node_release:"management-v0.1.7-pm07.17"}`，节点路径取原 ID。用户确认前的 sing-box 支持版本读侧可用 `management_update` 字段公开固定候选标签；没有该字段的旧中心兼容。发布 tag 带现有普通解析器不接受的 `management-` 前缀。固定 .26 与现版的普通 Bootstrap 和 DD 在建 Task、更改目标前即拒绝该用途。现版仅原管理更新路径以精确 tag 执行与标准公开发布同样的来源校验；候选自身在 bootstrap 分支的任何写入前也按所运行程序的精确版本拒绝此用途。HTTP 202 返回同节点原持久 `node.management.update`，使用单一原 Dispatcher 和可读结果，HTTP 调用不等待现场。选错标签、额外 JSON 字段、缺节点或缺可信发布不得新建 Task。目标 .17 限本管理更新，.16 以及 .4/.13、历史 retry 原行为保持。没有 latest、任意 URL/摘要、传用户命令、冷热初始化复用、后台更新或失败自动重试。正常 Core 安装仍是原 `POST /api/v1/nodes/{id}/core/install?core=sing-box` `{"version":"1.14.6"}` 和 `node.core.install`。1.14.6 只有两 native 官件的显式安装和已装文件核验资格；不进入草稿、官校、运行/引导选项。原 Xray 和 DD 手续不变。
+管理更新仅公开 `POST /api/v1/nodes/{id}/management/update`，无额外 selector，严格 `{"node_release":"management-v0.1.7-pm07.17"}`，节点路径取原 ID。用户确认前的 sing-box 支持版本读侧可用 `management_update` 字段公开固定候选标签；没有该字段的旧中心兼容。发布 tag 带现有普通解析器不接受的 `management-` 前缀。固定 .26 与现版的普通 Bootstrap 和 DD 在建 Task、更改目标前即拒绝该用途。现版仅原管理更新路径以精确 tag 执行与标准公开发布同样的来源校验；候选自身在 bootstrap 分支的任何写入前也按所运行程序的精确版本拒绝此用途。HTTP 202 返回同节点原持久 `node.management.update`，使用单一原 Dispatcher 和可读结果，HTTP 调用不等待现场。选错标签、额外 JSON 字段、缺节点或缺可信发布不得新建 Task。目标 .17 限本管理更新，.16 以及 .4/.13、历史 retry 原行为保持。没有 latest、任意 URL/摘要、传用户命令、冷热初始化复用、后台更新或失败自动重试。正常 Core 安装仍是原 `POST /api/v1/nodes/{id}/core/install?core=sing-box` `{"version":"1.14.6"}` 和 `node.core.install`。1.14.6 只有两 native 官件的显式安装和已装文件核验资格；不进入草稿、官校、运行/引导选项。原 Xray 和 DD 手续不变。
 
 ## 可信执行与回读
 
@@ -30,3 +30,9 @@ Worker `W07-singbox-managed-install-2308` 在 `/work/xui/.worktrees/w07-singbox-
 通过正常 Controller HTTP/实际路由、同库 Task/冻结结果和被调用的固定命令，观察当前目标、取消零 POST、一次明确提交、错误前提零节点替换，以及成对源/目标摘要和 Agent 实际加载成立的路径。提供不写现有 VM 的测试/验证材料，明示生产 provider、测试替身或现场各自范围。节点更新的后果须可观察，包含旧组件/旧运行对照、同 Node、真实 Task 终态、两边成功或已知/未知差异；旧 plans `.4/.13`（明确失败历史 retry）与 `.5/.16` 相容，已有 Xray plans 不变。1.14.6 原正常安装的独立场地证据由 PM 用不同预封预期实际亲验，核旧 .5 实际 PID/boot+配置、两新管理组件运行路径、原能找到的旧 Task/配置/信任、原 Core 安装一次及原持久 Task/日志、官件/真实同代 observation/中文 UI 和归还。可运行材料须提供明确命令/输入及只读原件；脱离实际目标的单测合格不记实机完成。
 
 复用 `bootstrap.GitHubResolver/CommandRunner`、原下载脚本架构/固定 URL/SHA 片段、安装 package 的 stage/rename、`singbox.Observe`、`verifyAgentExecutable` 与 Core Install provider。外部对照读 [XTLS/Xray-install `download_xray`/`install_file`](https://github.com/XTLS/Xray-install/blob/9d3ad49a3294d4c1d042f1fb6a16360b4d1befd1/install-release.sh#L498) 和 [3x-ui `update.sh`](https://github.com/MHSanaei/3x-ui/blob/dad258e487c1bd288ce0c96e95cd809da4f77d96/update.sh#L553)。已核正式版本/先验摘要、候选准备和重启边；未采用外部安装、旧文件删除或缺摘要降级，因为 XUI 现有发布与运行身份已有完整 provider。全程 Git 与 wrapper 禁 `gc.auto`、`maintenance.auto` 并加 `fetch --no-auto-maintenance`；官方请求含跳转用正常 TLS。Worker 通过 role-mailbox 给 PM 报首次真实集成及最终对应 commit、scope、命令/产物和可复核局限，交付后自然结束。PM 管理独验、集成、发版与现场；无法按本段收口依 DELIVERY 先登记接续。完整 #2271 维持 open/draft。
+
+## 产品与验证状态
+
+实测固定 .26 的正常目录和浏览器不提供 1.14.6，安装 POST 400，管理更新 404。定向从隔离的原闭库验证普通 Bootstrap 和 DD 均在受理前拒绝专用 `management-` 标签。固定 .16 的两个实际程序分别拒绝 1.14.6 冻结计划，.5 对照通过其 Agent 计划校验。
+
+原 Worker 提交 `eeeac2087a1952cb51334b92bfd83d2f8c37b37e` 已集成。隔离 amd64 上用候选 CLI/Agent，经生产中心、真实认证 SSH、原 Task 和 UDS 正常下载及安装 1.14.6，文件读取核对两版摘要，实际 1.14.5 PID、启动代际与配置保原。管理更新的正向接线证据使用测试回执；真实旧 .16/.5 的候选更新在 PRoot 内读取 `/proc/<PID>/exe` 前置失败，两文件未被替换。正式 systemd 下同一已管 Node 的管理更新、随后安装和实际运行中心观察，仍待找到同配对的在役目标或可恢复 Node 侧原件。保留原 .26 闭库和 key。 [#2308 原任务](https://github.com/wcyws/xui/issues/2308)

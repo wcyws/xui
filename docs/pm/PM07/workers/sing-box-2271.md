@@ -135,6 +135,8 @@ XUI Node .4 执行一次 systemd 启动，先有界读取轻量 Probe，再用�
 
 ## 从中心显式安装官方内核版本
 
+已由 .26/.16 管理且实际运行官方 1.14.5 的节点，先按 PM00 的原目录替换中心，保 data/key，再从同一节点「内核版本」明确更新可信 CLI 与运行中的 Agent，查原管理更新 Task。确认管理更新成功后选择官方 1.14.6、确认原安装 Task，分别查已装官件与仍在运行的 1.14.5。1.14.6 的两 native 官件仅开放显式安装和文件核验。 [#2308 用户操作与证据范围](sing-box-managed-install-5734.md)
+
 按 [5406 直属决定](https://github.com/wcyws/xui/issues/2271#issuecomment-7151611687)，在中文「内核配置」选定当前节点与 sing-box，展开「内核版本」，从项目支持的目标选择 1.14.4，核对后显式确认安装。取消不提交任务；接受后可从「打开原安装任务」或任务记录重读同一 ID。Task 中 `outcome=installed/installed=true` 表示新发布官方文件，`reused/false` 为可信同版复用；两者均不代表运行版本改变。节点最近保存观察显示采样时的实际内核版本，非安装收据推导的运行状态。局部目标选择、草稿保存和业务应用仍分别独立，正式 sing-box Push 保持原 503。以下为原固定候选及原 Task 独立对照；[#2303 同节点双版本独验](#dual-singbox-install-5640) 已在原 draft 增加 1.14.3 的仅安装/文件读取，固定 .20 中心包含此入口。实测双版本安装使用同源 CLI/Agent，已发布的 Node .7 仍是 1.14.4 的初始化配对，其安装处理仅接受 1.14.4。新装与同版复用是分别观察的两种结果。
 
 沿 [#2165](normal-core-update.md#http-task-node-安装) 与 #2275，只将现有 `POST /api/v1/nodes/{id}/core/install` 的 core selector 与版本绑定：原严格 `{version}` body 不变，缺 selector 为 Xray，`?core=sing-box` 对应 1.14.4 裸值或 v-tag。`internal/contracts/coreversions/install_plan.go` 复用唯一清单，sing-box private plan 显式 `core_type` 进入 PlanID，Xray 原字节及 ID 保持；过滤中心专用 musl，Node 仍只按其 native amd64/arm64 下载。复用 C18-F03/F04、原 `node.core.install` Task/Feedback、认证 SSH、`xnode core install --json`、UDS、`slots.InstallCore` 的 `installSingBox` → `publishCore`；固定 archive digest 后验 candidate binary digest 及官方实际 `version`。路径为 `/opt/xui/cores/sing-box/1.14.4/sing-box`，同值复用、异值拒绝，不 Stop/Bind/改配置/修订/流量限制，不引入第二安装状态源。Node CLI/Agent 的新配对为 `v0.1.7-pm07.7`；原 .5/.6 可按各自既有 retry 计划保留、正常已在用服务不暗中替换。原失败及 unknown 规则不变。
