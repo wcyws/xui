@@ -320,8 +320,8 @@ func TestSingBoxInstallPlanKeepsExistingPurposes(t *testing.T) {
 		plan.Assets["arm64"].BinarySHA256 != "81d8832df1ff9b1bcc6a20edbd7e61507293537d950a03dc7b8e1bd50c18af22" {
 		t.Fatalf("sing-box 1.14.6 install plan: %+v, %v", plan, err)
 	}
-	if tag, ok := catalog.BootstrapNodeRelease(catalog.SingBox, "1.14.6"); !ok || tag != "bootstrap-v0.1.7-pm07.20" || !catalog.IsSingBoxManagedVersion("1.14.6") ||
-		catalog.IsSingBoxDeploymentCandidateVersion("1.14.6") {
+	if tag, ok := catalog.BootstrapNodeRelease(catalog.SingBox, "1.14.6"); !ok || tag != "bootstrap-v0.1.7-pm07.24" || !catalog.IsSingBoxManagedVersion("1.14.6") ||
+		!catalog.IsSingBoxDeploymentCandidateVersion("1.14.6") {
 		t.Fatal("unexpected 1.14.6 management observation, bootstrap or deployment candidate qualification")
 	}
 	for version, want := range map[string]string{"1.14.4": "v0.1.7-pm07.13", "1.14.5": "v0.1.7-pm07.16"} {

@@ -188,7 +188,7 @@ func AllowsBootstrapNodeRelease(coreType, version, nodeRelease string, retry boo
 // require their explicit sing-box pair.
 func AllowsUnpairedBootstrapNodeRelease(nodeRelease string) bool {
 	for _, version := range []string{"1.14.5", "1.14.6"} {
-		if tag, ok := BootstrapNodeRelease(SingBox, version); ok && nodeRelease == tag {
+		if AllowsBootstrapNodeRelease(SingBox, version, nodeRelease, true) {
 			return false
 		}
 	}

@@ -84,8 +84,18 @@ func (r *EnforcementRepo) Upsert(state EnforcementState) error {
 	if r.db == nil {
 		return upsertFailure(state.Scope, "dependencies", errors.New("database must not be nil"))
 	}
+	return upsertEnforcement(r.db, state)
+}
 
-	if _, err := r.db.Exec(upsertSQL, state.Scope.Type, state.Scope.ID, state.Allowed, state.Reason); err != nil {
+// UpsertTx joins the caller's successful same-Node deployment commit.
+func (r *EnforcementRepo) UpsertTx(tx *sql.Tx, state EnforcementState) error {
+	return upsertEnforcement(tx, state)
+}
+
+func upsertEnforcement(db interface {
+	Exec(string, ...any) (sql.Result, error)
+}, state EnforcementState) error {
+	if _, err := db.Exec(upsertSQL, state.Scope.Type, state.Scope.ID, state.Allowed, state.Reason); err != nil {
 		return upsertFailure(state.Scope, "write", err)
 	}
 	slog.Debug(EventEnforcementRepoUpsert, "op", operationUpsert, "scope_type", state.Scope.Type, "scope_id", state.Scope.ID)

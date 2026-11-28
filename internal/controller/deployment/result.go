@@ -109,7 +109,7 @@ func successfulReceipt(plan DeploymentPlan, receipt ApplyReceipt) bool {
 		}
 		switch stage.Name {
 		case bundle.StageCheckConfig:
-			if stage.Detail["core_version"] != m.CoreVersion || stage.Detail["binary_path"] != e.Core.Binary || !trustedReceiptDigest(m.CoreVersion, stage.Detail["binary_sha256"]) {
+			if stage.Detail["core_version"] != m.CoreVersion || stage.Detail["binary_path"] != e.Core.Binary || !catalog.HasBinaryDigest(m.CoreType, m.CoreVersion, stage.Detail["binary_sha256"]) {
 				return false
 			}
 			binaryHash = stage.Detail["binary_sha256"]
@@ -144,8 +144,4 @@ func successfulReceipt(plan DeploymentPlan, receipt ApplyReceipt) bool {
 		}
 	}
 	return true
-}
-
-func trustedReceiptDigest(version, hash string) bool {
-	return catalog.HasBinaryDigest(catalog.Xray, version, hash)
 }

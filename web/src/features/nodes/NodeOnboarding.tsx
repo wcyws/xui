@@ -291,9 +291,11 @@ function PersistedNodeManagement({ node, authRevision, refreshKey, editing, onNo
     ? catalogRead.value.bootstrap
     : core === 'xray' ? { '26.7.28': { node_release: '', available: true } } : {}).map(([version, entry]) => ({ version, ...entry }));
   const nodeReleases = new Map(bootstrapVersions.filter(item => item.node_release).map(item => [item.node_release, item.available]));
-  const singBoxPair = core === 'sing-box' && bootstrapVersions.length === 1 ? bootstrapVersions[0] : undefined;
-  const release = releaseChoice ?? singBoxPair?.node_release ?? '';
-  const version = versionChoice ?? singBoxPair?.version ?? '';
+  const preferred = catalogRead?.ok ? catalogRead.value.versions.findLast(item =>
+    !item.prerelease && bootstrapVersions.some(pair => pair.version === item.version && pair.available)) : undefined;
+  const recommendedPair = bootstrapVersions.find(pair => pair.version === preferred?.version);
+  const release = releaseChoice ?? recommendedPair?.node_release ?? '';
+  const version = versionChoice ?? recommendedPair?.version ?? '';
   const selectedVersion = bootstrapVersions.find(item => item.version === version);
   const canBootstrap = !busy && !editing && !!test?.command && test.auth && !!core && !!release && !!api &&
     nodeReleases.get(release) !== false && !!selectedVersion?.available &&
@@ -356,11 +358,9 @@ function PersistedNodeManagement({ node, authRevision, refreshKey, editing, onNo
       <label>内核类型 <select aria-label="内核类型" value={core} onChange={(e) => {
         const type = e.target.value as typeof core;
         setCore(type);
-        if (type === 'sing-box' || core === 'sing-box') {
-          const choice = type === 'sing-box' ? null : '';
-          setRelease(choice);
-          setVersion(choice);
-        }
+        if (type === 'sing-box' || core === 'sing-box') setRelease(type ? null : '');
+        setVersion(type ? null : '');
+        if (!releaseChoice && type === 'xray') setRelease(null);
         onEdit();
       }}><option value="">请选择内核</option><option value="xray">xray</option><option value="sing-box">sing-box</option></select></label>
       <label>内核版本 <select aria-label="内核版本" value={version} onChange={(e) => {

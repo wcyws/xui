@@ -46,6 +46,26 @@ func (s *SingBoxApplyService) ApplyEligibility(ctx context.Context, request traf
 		result.FailurePhase = "save"
 		return result, err
 	}
+	if s.singBoxRuntime != nil {
+		d := s.singBoxRuntime
+		if d.current != nil {
+			for _, entry := range d.current.policy.ClientEligibilities {
+				if entry.ClientID == request.ClientID {
+					result.Applicability, result.CoreType = "applicable", "sing-box"
+					var receipt quota.ApplyReport
+					receipt, err = d.reconcile(ctx)
+					result.Execution, result.FailurePhase = "error", "reconcile"
+					if err == nil {
+						result.Execution, result.FailurePhase = "complete", ""
+						result.Enforcement = &receipt
+					}
+					return result, err
+				}
+			}
+			result.Applicability, result.Execution, result.CoreType = "not_applicable", "not_applicable", "sing-box"
+			return result, nil
+		}
+	}
 	result.Execution = "unavailable"
 	result.FailurePhase = "accounting"
 	return result, derrors.Unavailable("sing-box persistent traffic provider is unavailable", "deploy.SingBoxApplyService.ApplyEligibility")

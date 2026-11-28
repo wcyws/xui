@@ -952,7 +952,7 @@ class RestApiClient implements ApiClient {
         Object.entries(v.bootstrap).every(([version, entry]) => known.has(version) && isObject(entry) &&
           typeof entry.available === 'boolean' && typeof entry.node_release === 'string' &&
           (entry.node_release === '' || /^v[0-9]+\.[0-9]+\.[0-9]+(?:[-.][A-Za-z0-9.-]+)?$/.test(entry.node_release) ||
-            (core === 'sing-box' && version === '1.14.6' && entry.node_release === 'bootstrap-v0.1.7-pm07.20')))));
+            (core === 'sing-box' && version === '1.14.6' && /^bootstrap-v0\.1\.7-pm07\.[0-9]+$/.test(entry.node_release))))));
     });
   }
   getOfficialCoreVersions(core?: VersionedCore): Promise<Result<OfficialCoreVersions>> {

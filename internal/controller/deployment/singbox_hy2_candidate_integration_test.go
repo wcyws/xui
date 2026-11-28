@@ -53,6 +53,7 @@ func TestSingBoxHY2MatchedBundleFromPersistedRevision(t *testing.T) {
 		deniedName  = "stat-w2299-willow"
 		allowedAuth = "Birch-2299-Ab"
 		deniedAuth  = "birch-2299-ab"
+		coreVersion = "1.14.6"
 		certPath    = "/srv/w2299/leaf.crt"
 		keyPath     = "/srv/w2299/leaf.key"
 	)
@@ -135,7 +136,7 @@ func TestSingBoxHY2MatchedBundleFromPersistedRevision(t *testing.T) {
 		ID: outID, Tag: "birch-direct", Protocol: ir.ProtocolFreedom,
 	}}}
 	apiAddress := fmt.Sprintf("127.0.0.1:%d", ports.Management)
-	coreMeta := controllerdrafts.CoreMetadata{CoreType: compiler.SingBoxCoreType, TargetVersion: compiler.SingBoxTargetVersion, APIAddress: apiAddress}
+	coreMeta := controllerdrafts.CoreMetadata{CoreType: compiler.SingBoxCoreType, TargetVersion: coreVersion, APIAddress: apiAddress}
 	saved, err := controllerdrafts.NewPatchService(drafts).PatchDraft(ctx, nodeID, controllerdrafts.Patch{
 		Inbounds: &inbounds, Outbounds: &outbounds, Core: &coreMeta,
 	})
@@ -232,7 +233,7 @@ func TestSingBoxHY2MatchedBundleFromPersistedRevision(t *testing.T) {
 	must(json.Unmarshal(wire, &received))
 	manifest := received.Manifest()
 	if manifest.NodeID != nodeID || manifest.RevisionID != revision.RevisionID || manifest.CoreType != compiler.SingBoxCoreType ||
-		manifest.CoreVersion != compiler.SingBoxTargetVersion || !jsonBytesEqual(t, received.CoreConfig(), compiled.JSON) {
+		manifest.CoreVersion != coreVersion || !jsonBytesEqual(t, received.CoreConfig(), compiled.JSON) {
 		t.Fatal("matched wire is not the same persisted revision and native Core config")
 	}
 	var fields map[string]json.RawMessage

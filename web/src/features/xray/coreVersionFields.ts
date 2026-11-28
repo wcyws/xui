@@ -3,8 +3,10 @@ import type { CoreVersion, VersionedCore } from '../../api/types';
 import catalog from '../../../../internal/contracts/coreversions/versions.json';
 
 const singBoxChecker = catalog['sing-box'].controller.config_checker;
-export const defaultSingBoxDraftVersion = singBoxChecker.version;
-const singBoxDraftVersions = [defaultSingBoxDraftVersion, ...singBoxChecker.additional_versions];
+const singBoxDraftVersions = [singBoxChecker.version, ...singBoxChecker.additional_versions];
+export const defaultSingBoxDraftVersion = catalog['sing-box'].releases.findLast(
+  release => !release.prerelease && singBoxDraftVersions.includes(release.version),
+)?.version ?? singBoxChecker.version;
 
 export function normalizeCoreVersion(value: string, releases: readonly CoreVersion[]): string | null {
   return releases.find(r => r.version === value || r.tag === value)?.version ?? null;

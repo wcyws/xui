@@ -193,7 +193,7 @@ func parseNodeResetReceipt(raw []byte, nodeID string) (*contract.NodeResetRespon
 		return fail()
 	}
 	validReport := func(r *trafficpolicy.EligibilityEnforcement) bool {
-		return r == nil || r.NodeID == nodeID && r.RevisionID != "" && r.CoreType == "xray" && (!r.Complete || r.CoreBootID != "")
+		return r == nil || r.NodeID == nodeID && r.RevisionID != "" && supportsTrafficExecution(r.CoreType) && (!r.Complete || r.CoreBootID != "")
 	}
 	if !validReport(data.Enforcement) {
 		return fail()

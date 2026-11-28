@@ -151,7 +151,8 @@
         "prerelease": false,
         "release_id": 460843657,
         "managed_runtime": true,
-        "bootstrap": { "node_release": "bootstrap-v0.1.7-pm07.20" },
+        "deployment_candidate": true,
+        "bootstrap": { "node_release": "bootstrap-v0.1.7-pm07.24", "retry_node_releases": ["bootstrap-v0.1.7-pm07.20"] },
         "assets": {
           "amd64": {
             "url": "https://github.com/SagerNet/sing-box/releases/download/v1.14.6/sing-box-1.14.6-linux-amd64.tar.gz",

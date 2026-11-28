@@ -10,6 +10,8 @@ import (
 	"time"
 
 	"github.com/wcyws/xui/internal/contracts/bundle"
+	"github.com/wcyws/xui/internal/contracts/command"
+	"github.com/wcyws/xui/internal/contracts/coreversions"
 	derrors "github.com/wcyws/xui/internal/contracts/errors"
 	contracttask "github.com/wcyws/xui/internal/contracts/task"
 	"github.com/wcyws/xui/internal/controller/drafts"
@@ -167,7 +169,7 @@ func (s *Service) PrepareDeployment(ctx context.Context, nodeID string) (Deploym
 // the same revision, A/B and Bundle providers as ordinary single-Node Push.
 func (s *Service) PrepareFrozenDeployment(ctx context.Context, frozen drafts.FrozenCompilation) (DeploymentPlan, error) {
 	nodeID := frozen.Draft.NodeID
-	if frozen.Compiled.CoreType == compiler.SingBoxCoreType {
+	if frozen.Compiled.CoreType == compiler.SingBoxCoreType && !s.singBoxDeploymentReady(ctx, nodeID, frozen.Compiled.TargetVersion) {
 		return DeploymentPlan{}, derrors.Unavailable("sing-box 业务下发暂不可用：仍需可恢复的节点与用户计量、节点实际施限和运行确认。", "deployment.Service.PrepareFrozenDeployment", "node_id", nodeID).WithWrap(ErrSingBoxPushPrerequisites)
 	}
 	revision, err := s.revisions.CreateRevision(ctx, frozen)
@@ -187,6 +189,25 @@ func (s *Service) PrepareFrozenDeployment(ctx context.Context, frozen drafts.Fro
 		return DeploymentPlan{}, err
 	}
 	return DeploymentPlan{Manifest: built.Manifest(), APIAddress: frozen.Compiled.APIAddress, wire: wire}, nil
+}
+
+// Check the actual configured Node before creating a revision or a Task;
+// supporting Draft validation alone does not qualify a deployment.
+func (s *Service) singBoxDeploymentReady(ctx context.Context, nodeID, version string) bool {
+	if !coreversions.IsSingBoxDeploymentCandidateVersion(version) || s.transport == nil {
+		return false
+	}
+	result, err := s.transport.Run(ctx, nodeID, "xnode agent health --json", nil)
+	if err != nil || result.ExitCode != 0 {
+		return false
+	}
+	var response struct {
+		Type string              `json:"type"`
+		OK   bool                `json:"ok"`
+		Data command.AgentHealth `json:"data"`
+	}
+	return json.Unmarshal(result.Stdout, &response) == nil && response.Type == command.ResponseType && response.OK &&
+		response.Data.CoreType == compiler.SingBoxCoreType && response.Data.DBHealthy && response.Data.CoreHealthy && response.Data.PersistentTraffic
 }
 
 func (s *Service) PushNodeConfig(ctx context.Context, nodeID string) (contracttask.Task, error) {

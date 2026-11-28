@@ -28,8 +28,7 @@ func validBootstrapReleaseTag(tag string) bool {
 		return true
 	}
 	// The distinct tag is outside the legacy Xray/DD release grammar, including on older centers.
-	pairedTag, ok := catalog.BootstrapNodeRelease(catalog.SingBox, "1.14.6")
-	return ok && tag == pairedTag
+	return catalog.AllowsBootstrapNodeRelease(catalog.SingBox, "1.14.6", tag, true)
 }
 
 var digestPattern = regexp.MustCompile(`^[0-9a-f]{64}$`)

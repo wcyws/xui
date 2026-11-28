@@ -326,12 +326,22 @@ func TestPublicBootstrapUsesExactReleaseForSingBox1145(t *testing.T) {
 }
 
 func TestPublicBootstrapUsesExactReleaseForSingBox1146(t *testing.T) {
-	const tag = "bootstrap-v0.1.7-pm07.20"
+	const tag = "bootstrap-v0.1.7-pm07.24"
+	const historicalTag = "bootstrap-v0.1.7-pm07.20"
 	ctx := context.Background()
 	options := Options{NodeRelease: tag, Core: CoreOptions{Type: "sing-box", Version: "1.14.6", APIAddress: "127.0.0.1:27481"}}
 	plan, err := BuildBootstrapPlan(ctx, "cold-node", options, downloadRelease{})
 	if err != nil {
 		t.Fatal(err)
+	}
+	retry := options
+	retry.NodeRelease = historicalTag
+	if _, err := BuildBootstrapPlan(ctx, "cold-node", retry, downloadRelease{}); err == nil {
+		t.Fatal("historical component used for a fresh bootstrap")
+	}
+	retry.RetryOf = "original-task"
+	if _, err := BuildBootstrapPlan(ctx, "cold-node", retry, downloadRelease{}); err != nil {
+		t.Fatalf("historical bootstrap retry is no longer accepted: %v", err)
 	}
 	for arch, hash := range map[string]string{
 		"amd64": "273e16c1c7881bee94d71e2e38f5bbb5e14971995fd8dd4e145394bf6d23311b",
@@ -375,7 +385,7 @@ func TestPublicBootstrapUsesExactReleaseForSingBox1146(t *testing.T) {
 	if releaseTagPattern.MatchString(tag) {
 		t.Fatal("the new component matches the release grammar used by old centers")
 	}
-	for _, reserved := range []string{"v0.1.7-pm07.16", tag} {
+	for _, reserved := range []string{"v0.1.7-pm07.16", tag, historicalTag} {
 		options.NodeRelease = reserved
 		if _, err := BuildReinstallPlan(ctx, "cold-node", options, downloadRelease{}); err == nil {
 			t.Fatalf("DD used the reserved sing-box component %s", reserved)

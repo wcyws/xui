@@ -39,9 +39,11 @@ try {
     versions: [
       { version: '1.14.4', tag: 'v1.14.4', source_commit: 'previous', prerelease: false, release_id: 421998786 },
       { version: '1.14.5', tag: 'v1.14.5', source_commit: 'candidate', prerelease: false, release_id: 459694537 },
+      { version: '1.14.6', tag: 'v1.14.6', source_commit: 'stable', prerelease: false, release_id: 460843657 },
     ], read_at: timestamp, bootstrap: {
       '1.14.4': { node_release: 'v0.1.7-pm07.13', available: true },
       '1.14.5': { node_release: 'v0.1.7-pm07.16', available: false },
+      '1.14.6': { node_release: 'bootstrap-v0.1.7-pm07.24', available: true },
     },
   };
   let finishXrayOfficial;
@@ -269,8 +271,8 @@ try {
   assert.match(markup(), /SagerNet\/sing-box/);
   assert.match(markup(), /v1\.15\.0-alpha\.13.*预发布版.*不支持的目标/);
   assert.doesNotMatch(markup(), /XTLS\/Xray-core/);
-  assert.equal(control('内核版本').props.value, '');
-  assert.equal(control('节点组件版本').props.value, '');
+  assert.equal(control('内核版本').props.value, '1.14.6');
+  assert.equal(control('节点组件版本').props.value, 'bootstrap-v0.1.7-pm07.24');
   assert.equal(control('内核版本').findByProps({ value: '1.14.5' }).props.disabled, true);
   assert.equal(control('节点组件版本').findByProps({ value: 'v0.1.7-pm07.16' }).props.disabled, true);
   assert.deepEqual(calls.slice(beforeVersionRead).map(([path, options]) => [path, options.method]), [

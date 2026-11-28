@@ -22,6 +22,7 @@ type ApplyService struct {
 	input          MatchedBundleFailureOutcomeInput
 	runtime        *xray.RuntimeStatusProvider
 	singBoxAddress string
+	singBoxRuntime *singBoxDeployment
 }
 
 func NewApplyService(input MatchedBundleFailureOutcomeInput, runtime *xray.RuntimeStatusProvider) *ApplyService {
@@ -83,6 +84,9 @@ func (s *ApplyService) Apply(ctx context.Context, bundlePath string) (MatchedBun
 		return fail("target", err)
 	}
 	if s.singBoxAddress != "" {
+		if s.singBoxRuntime != nil {
+			return s.singBoxRuntime.apply(ctx, decoded, received)
+		}
 		var phase string
 		install.Now = time.Now()
 		stages, phase, err = s.checkSingBoxCandidate(ctx, decoded, *install)

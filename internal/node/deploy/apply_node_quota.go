@@ -50,6 +50,16 @@ func (s *SingBoxApplyService) ApplyNodeQuota(ctx context.Context, request traffi
 		result.FailurePhase = "save"
 		return result, err
 	}
+	if s.singBoxRuntime != nil && s.singBoxRuntime.current != nil {
+		result.Applicability, result.CoreType = "applicable", "sing-box"
+		receipt, err := s.singBoxRuntime.reconcile(ctx)
+		result.Execution, result.FailurePhase = "error", "reconcile"
+		if err == nil {
+			result.Execution, result.FailurePhase = "complete", ""
+			result.Enforcement = &receipt
+		}
+		return result, err
+	}
 	result.Execution = "unavailable"
 	result.FailurePhase = "accounting"
 	return result, derrors.Unavailable("sing-box persistent traffic provider is unavailable", "deploy.SingBoxApplyService.ApplyNodeQuota")
