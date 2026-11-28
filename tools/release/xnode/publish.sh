@@ -7,7 +7,7 @@ if [[ $# -ne 2 || ! $2 =~ ^[0-9a-f]{40}$ ]]; then
 fi
 tag=$1
 expected_commit=$2
-if [[ $tag == management-v0.1.7-pm07.17 || $tag == management-v0.1.7-pm07.18 || $tag == management-v0.1.7-pm07.19 || $tag == management-v0.1.7-pm07.21 ]]; then
+if [[ $tag == management-v0.1.7-pm07.17 || $tag == management-v0.1.7-pm07.18 || $tag == management-v0.1.7-pm07.19 || $tag == management-v0.1.7-pm07.21 || $tag == management-v0.1.7-pm07.22 ]]; then
   candidate_use='Candidate for explicit managed Node component updates.'
 elif [[ $tag == bootstrap-v0.1.7-pm07.20 || $tag =~ ^v[0-9]+\.[0-9]+\.[0-9]+([.-][A-Za-z0-9.-]+)?$ ]]; then
   candidate_use='Candidate pending Bootstrap acceptance.'

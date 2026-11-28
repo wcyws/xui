@@ -44,6 +44,7 @@ try {
     eligibility_comparison: 'same', targets_comparison: 'same', read_at: timestamp,
   };
   let bSync = clientSync([]);
+  let automaticRead;
   const acceptedTask = { id: 'accepted-task', node_id: 'two', kind: 'node.push', status: 'queued', phase: '', progress: 0, payload: {}, created_at: timestamp, updated_at: timestamp };
   const calls = [];
   let delay = false, finish;
@@ -52,6 +53,11 @@ try {
     if (path === '/api/v1/nodes') return response(nodes);
     if (path === '/api/v1/clients/client') return response(identity);
     if (path === '/api/v1/clients/client/traffic/sync') return response(history);
+    if (options.method === 'GET' && path === '/api/v1/clients/client/traffic-policy' && automaticRead) {
+      const current = automaticRead;
+      automaticRead = undefined;
+      return current;
+    }
     if (options.method === 'GET' && path.endsWith('/traffic-policy')) return absent();
     if (options.method === 'PATCH' && path === '/api/v1/nodes/one/traffic-policy') {
       assert.equal(options.body, expectedAPatch);
@@ -63,7 +69,9 @@ try {
     if (options.method === 'PATCH' && path === '/api/v1/clients/client/traffic-policy') {
       const input = JSON.parse(options.body);
       assert.deepEqual(input, { quota_bytes: 0, enabled: false, expires_at: expiresAt });
-      return response({ saved: true, policy: { client_id: 'client', reset_policy: null, ...input }, sync: bSync, ...(bSync.failure_phase ? { sync_error: syncError } : {}) });
+      const policy = { client_id: 'client', reset_policy: null, ...input };
+      automaticRead = response(policy);
+      return response({ saved: true, policy, sync: bSync, ...(bSync.failure_phase ? { sync_error: syncError } : {}) });
     }
     if (options.method === 'POST' && path === '/api/v1/nodes/two/push') return response(acceptedTask, 202);
     if (options.method === 'GET' && path === '/api/v1/tasks/accepted-task') return response({ ...acceptedTask, status: 'succeeded', phase: 'applied', progress: 100 });
@@ -134,7 +142,12 @@ try {
     await change('客户端额度 B 到期时间', expiresAt);
   };
   await fillB();
+  const beforeBSave = calls.length;
   await submit('保存客户端额度 B');
+  assert.deepEqual(calls.slice(beforeBSave).map(([path, options]) => [options.method, path]), [
+    ['PATCH', '/api/v1/clients/client/traffic-policy'], ['GET', '/api/v1/clients/client/traffic-policy'],
+  ]);
+  assert.match(text(), /中心策略已重新读取。下方同步结果对应本次保存。/);
   assert.match(content(result()), /中心已保存，暂无绑定节点，未执行/);
   await act(async () => button('重新读取中心 B').props.onClick());
   assert.equal(renderer.root.findAllByProps({ 'aria-label': '策略同步结果' }).length, 0);

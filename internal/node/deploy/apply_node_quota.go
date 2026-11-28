@@ -31,14 +31,19 @@ func ApplyNodeQuota(ctx context.Context, r trafficpolicy.NodeQuotaRequest, s Nod
 
 type SingBoxApplyService struct {
 	*ApplyService
-	nodeQuota NodeQuotaSaver
+	policyStore singBoxPolicyStore
+}
+
+type singBoxPolicyStore interface {
+	NodeQuotaSaver
+	EligibilitySaver
 }
 
 func (s *SingBoxApplyService) ApplyNodeQuota(ctx context.Context, request trafficpolicy.NodeQuotaRequest) (NodeQuotaApplyResult, error) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 
-	saved, err := ApplyNodeQuota(ctx, request, s.nodeQuota)
+	saved, err := ApplyNodeQuota(ctx, request, s.policyStore)
 	result := NodeQuotaApplyResult{Request: request, Saved: saved, Applicability: "unknown"}
 	if err != nil {
 		result.Execution = "error"

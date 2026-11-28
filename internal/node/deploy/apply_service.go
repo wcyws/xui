@@ -31,10 +31,10 @@ func NewApplyService(input MatchedBundleFailureOutcomeInput, runtime *xray.Runti
 // NewSingBoxApplyService uses the same receive and exclusive Apply window as
 // Xray. The sing-box path can check the effective candidate against the live
 // binding before the persistent accounting provider is available.
-func NewSingBoxApplyService(input MatchedBundleFailureOutcomeInput, apiAddress string, nodeQuota NodeQuotaSaver) *SingBoxApplyService {
+func NewSingBoxApplyService(input MatchedBundleFailureOutcomeInput, apiAddress string, policyStore singBoxPolicyStore) *SingBoxApplyService {
 	return &SingBoxApplyService{
 		ApplyService: &ApplyService{input: input, singBoxAddress: apiAddress},
-		nodeQuota:    nodeQuota,
+		policyStore:  policyStore,
 	}
 }
 

@@ -15,6 +15,12 @@ export function ClientPolicyEditor({ clientId }: { clientId: string }) {
   const [interval, setInterval] = useState('');
   const [resetDirty, setResetDirty] = useState(false);
   function loadReset(p: ClientTrafficSave['policy']) { const r=p.reset_policy; setResetEnabled(!!r); setFirstReset(r?.first_reset_at ?? ''); setResetKind(r?.kind ?? 'fixed'); setInterval(r?.kind === 'fixed' ? String(r.interval_seconds) : ''); setResetDirty(false); }
+  function loadPolicy(policy: ClientTrafficSave['policy']) {
+    setQuota(String(policy.quota_bytes));
+    setEnabled(String(policy.enabled));
+    setExpiry(policy.expires_at ?? '');
+    loadReset(policy);
+  }
   const [ready, setReady] = useState(false);
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<ApiError | null>(null);
@@ -26,7 +32,7 @@ export function ClientPolicyEditor({ clientId }: { clientId: string }) {
     const token = begin(); setReady(false);
     const result = await api.getClientTrafficPolicy(clientId);
     if (token !== request.current) return;
-    if (result.ok) { setQuota(String(result.value.quota_bytes)); setEnabled(String(result.value.enabled)); setExpiry(result.value.expires_at ?? ''); loadReset(result.value); setReady(true); setMessage('中心策略已读取；远端执行状态未查询。'); }
+    if (result.ok) { loadPolicy(result.value); setReady(true); setMessage('中心策略已读取；远端执行状态未查询。'); }
     else if (result.error.code === 'NOT_FOUND') { setQuota(''); setEnabled(''); setExpiry(''); setResetEnabled(false); setResetKind('fixed'); setFirstReset(''); setInterval(''); setResetDirty(false); setReady(true); setMessage('此已有客户端尚未配置策略，请显式初建。'); }
     else setError(result.error);
     setPending(false);
@@ -40,8 +46,22 @@ export function ClientPolicyEditor({ clientId }: { clientId: string }) {
     const token = begin();
     const result = await api.patchClientTrafficPolicy(clientId, { quota_bytes: new LosslessNumber(BigInt(quota).toString()), enabled: enabled === 'true', expires_at: expiry === '' ? null : expiry, ...(resetDirty ? {reset_policy: resetEnabled ? (resetKind === 'fixed' ? { kind: resetKind, first_reset_at: firstReset, interval_seconds: new LosslessNumber(BigInt(interval).toString()) } : { kind: resetKind, first_reset_at: firstReset }) : null} : {}) });
     if (token !== request.current) return;
-    if (result.ok) { setReceipt(result.value); setQuota(String(result.value.policy.quota_bytes)); setEnabled(String(result.value.policy.enabled)); setExpiry(result.value.policy.expires_at ?? ''); loadReset(result.value.policy); }
-    else { setError(result.error); setMessage('本次保存或执行未确认；重新读取仅核中心事实，不自动重发。'); }
+    if (result.ok) {
+      setReceipt(result.value);
+      loadPolicy(result.value.policy);
+      const readback = await api.getClientTrafficPolicy(clientId);
+      if (token !== request.current) return;
+      if (readback.ok) {
+        loadPolicy(readback.value);
+        setMessage('中心策略已重新读取。下方同步结果对应本次保存。');
+      } else {
+        setError(readback.error);
+        setMessage('中心已保存，自动读取中心策略失败。');
+      }
+    } else {
+      setError(result.error);
+      setMessage('本次保存或执行未确认；重新读取仅核中心事实，不自动重发。');
+    }
     setPending(false);
   }
   return <section id="client-policy" className="panel" aria-label="客户端额度 B 策略">

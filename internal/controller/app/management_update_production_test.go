@@ -312,6 +312,7 @@ func testManagementUpdateHTTPProduction(t *testing.T, pair managementProofPair) 
 			{"management-v0.1.7-pm07.18", "v0.1.7-pm07.7", "1.14.4"},
 			{"management-v0.1.7-pm07.19", "management-v0.1.7-pm07.18", "1.14.4"},
 			{"management-v0.1.7-pm07.21", "bootstrap-v0.1.7-pm07.20", "1.14.6"},
+			{"management-v0.1.7-pm07.22", "management-v0.1.7-pm07.21", "1.14.6"},
 		}) {
 		t.Fatalf("unexpected fixed management choices: %+v", versions)
 	}

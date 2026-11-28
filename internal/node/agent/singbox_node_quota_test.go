@@ -66,10 +66,9 @@ func TestSingBoxAgentPersistsNodeQuotaWithoutClaimingEnforcement(t *testing.T) {
 	request := trafficpolicy.NodeQuotaRequest{ReceivedNodeQuota: trafficpolicy.ReceivedNodeQuota{
 		PolicyID: policyID, NodeQuotaBytes: quota, NodeUsageMode: mode, ResetPolicyPresent: true,
 	}}
-	send := func(target string) trafficpolicy.NodeQuotaResponse {
+	send := func(name string, payload any) command.CommandResponse {
 		t.Helper()
-		request.NodeID = target
-		payload, err := json.Marshal(request)
+		body, err := json.Marshal(payload)
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -82,7 +81,7 @@ func TestSingBoxAgentPersistsNodeQuotaWithoutClaimingEnforcement(t *testing.T) {
 			t.Fatal(err)
 		}
 		if err := json.NewEncoder(conn).Encode(command.CommandRequest{SchemaVersion: command.SchemaVersionV1,
-			RequestID: "managed-quota", Command: trafficpolicy.NodeQuotaCommand, Payload: payload}); err != nil {
+			RequestID: "managed-policy", Command: name, Payload: body}); err != nil {
 			t.Fatal(err)
 		}
 		raw, err := bufio.NewReader(conn).ReadBytes('\n')
@@ -90,22 +89,30 @@ func TestSingBoxAgentPersistsNodeQuotaWithoutClaimingEnforcement(t *testing.T) {
 			t.Fatal(err)
 		}
 		var envelope command.CommandResponse
+		if err := json.Unmarshal(raw, &envelope); err != nil || envelope.RequestID != "managed-policy" {
+			t.Fatalf("unexpected command response: %s", bytes.TrimSpace(raw))
+		}
+		return envelope
+	}
+	sendQuota := func(target string) trafficpolicy.NodeQuotaResponse {
+		t.Helper()
+		request.NodeID = target
+		envelope := send(trafficpolicy.NodeQuotaCommand, request)
 		var receipt trafficpolicy.NodeQuotaResponse
-		if json.Unmarshal(raw, &envelope) != nil || envelope.OK || envelope.RequestID != "managed-quota" ||
-			envelope.Error == nil || envelope.Error.Code != "node.policy_apply_failed" ||
+		if envelope.OK || envelope.Error == nil || envelope.Error.Code != "node.policy_apply_failed" ||
 			json.Unmarshal(envelope.Data, &receipt) != nil || receipt.NodeID != target || receipt.PolicyID != policyID ||
 			receipt.Applicability != "unknown" || receipt.Enforcement != nil || receipt.Recovery != nil {
-			t.Fatalf("unexpected quota response: %s", bytes.TrimSpace(raw))
+			t.Fatalf("unexpected quota envelope: %+v, receipt: %+v", envelope, receipt)
 		}
 		return receipt
 	}
-	if got := send("another-node"); got.Saved || got.Execution != "error" || got.FailurePhase != "save" {
+	if got := sendQuota("another-node"); got.Saved || got.Execution != "error" || got.FailurePhase != "save" {
 		t.Fatalf("wrong-target receipt: %+v", got)
 	}
 	if _, err := meta.GetMeta("traffic.node_quota"); !errors.Is(err, derrors.ErrNotFound) {
 		t.Fatalf("wrong-target request modified state: %v", err)
 	}
-	if got := send(nodeID); !got.Saved || got.Execution != "unavailable" || got.FailurePhase != "accounting" {
+	if got := sendQuota(nodeID); !got.Saved || got.Execution != "unavailable" || got.FailurePhase != "accounting" {
 		t.Fatalf("received quota without persistent accounting: %+v", got)
 	}
 	raw, err := meta.GetMeta("traffic.node_quota")
@@ -116,4 +123,45 @@ func TestSingBoxAgentPersistsNodeQuotaWithoutClaimingEnforcement(t *testing.T) {
 	if err != nil || persisted != request.ReceivedNodeQuota {
 		t.Fatalf("persisted quota = %+v, err = %v", persisted, err)
 	}
+
+	t.Run("client eligibility", func(t *testing.T) {
+		expiry := time.Date(2030, 1, 23, 2, 17, 19, 123456789, time.UTC)
+		eligible := trafficpolicy.ClientEligibility{ClientID: "stable-client", Eligible: true, ExpiresAt: &expiry}
+		received := trafficpolicy.ReceivedEligibility{
+			ClientID: eligible.ClientID, PolicyID: trafficpolicy.EligibilityContentID(eligible),
+			Eligible: eligible.Eligible, ExpiresAt: eligible.ExpiresAt,
+		}
+		const key = "traffic.eligibility.737461626c652d636c69656e74"
+		sendEligibility := func(target string) trafficpolicy.EligibilityResponse {
+			t.Helper()
+			request := trafficpolicy.EligibilityRequest{NodeID: target, ReceivedEligibility: received}
+			envelope := send(trafficpolicy.EligibilityCommand, request)
+			var receipt trafficpolicy.EligibilityResponse
+			if envelope.OK || envelope.Error == nil || envelope.Error.Code != "node.eligibility_apply_failed" ||
+				json.Unmarshal(envelope.Data, &receipt) != nil || receipt.NodeID != target ||
+				receipt.ClientID != received.ClientID || receipt.PolicyID != received.PolicyID ||
+				receipt.Applicability != "unknown" || receipt.Enforcement != nil || receipt.Recovery != nil {
+				t.Fatalf("unexpected eligibility envelope: %+v, receipt: %+v", envelope, receipt)
+			}
+			return receipt
+		}
+		if got := sendEligibility("another-node"); got.Saved || got.Execution != "error" || got.FailurePhase != "save" {
+			t.Fatalf("wrong-target eligibility receipt: %+v", got)
+		}
+		if _, err := meta.GetMeta(key); !errors.Is(err, derrors.ErrNotFound) {
+			t.Fatalf("wrong-target eligibility modified state: %v", err)
+		}
+		if got := sendEligibility(nodeID); !got.Saved || got.Execution != "unavailable" || got.FailurePhase != "accounting" {
+			t.Fatalf("eligibility without persistent accounting: %+v", got)
+		}
+		raw, err := meta.GetMeta(key)
+		if err != nil {
+			t.Fatal(err)
+		}
+		persisted, err := trafficpolicy.DecodeReceivedEligibility([]byte(raw))
+		if err != nil || persisted.ClientID != received.ClientID || persisted.PolicyID != received.PolicyID ||
+			!persisted.Eligible || persisted.Reason != "" || persisted.ExpiresAt == nil || !persisted.ExpiresAt.Equal(expiry) {
+			t.Fatalf("persisted eligibility = %+v, err = %v", persisted, err)
+		}
+	})
 }

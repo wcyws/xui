@@ -64,11 +64,12 @@ func serveSingBoxManagement(ctx context.Context, cfg AgentConfig, db *sql.DB, st
 		}},
 	}, cfg.Core.APIAddress, eligibility)
 	handlers := map[string]command.Handler{
-		"agent.health":                  common.NewAgentHealthHandler(health.AgentHealth),
-		telemetry.CommandSnapshot:       telemetry.NewSnapshotHandler(snapshot),
-		deployment.CommandDeployApply:   deployment.NewApplyHandler(apply),
-		deployment.CommandCoreInstall:   deployment.NewCoreInstallHandler(nodeID),
-		policycontract.NodeQuotaCommand: ipctraffic.NewNodeQuotaHandler(apply),
+		"agent.health":                    common.NewAgentHealthHandler(health.AgentHealth),
+		telemetry.CommandSnapshot:         telemetry.NewSnapshotHandler(snapshot),
+		deployment.CommandDeployApply:     deployment.NewApplyHandler(apply),
+		deployment.CommandCoreInstall:     deployment.NewCoreInstallHandler(nodeID),
+		policycontract.NodeQuotaCommand:   ipctraffic.NewNodeQuotaHandler(apply),
+		policycontract.EligibilityCommand: ipctraffic.NewEligibilityHandler(apply),
 	}
 	for name, handler := range handlers {
 		if err := registry.RegisterCommand(name, handler); err != nil {

@@ -2,6 +2,8 @@ package deploy
 
 import (
 	"context"
+
+	derrors "github.com/wcyws/xui/internal/contracts/errors"
 	"github.com/wcyws/xui/internal/contracts/trafficpolicy"
 	"github.com/wcyws/xui/internal/node/quota"
 )
@@ -31,4 +33,20 @@ func ApplyClientEligibility(ctx context.Context, request trafficpolicy.Eligibili
 		return EligibilitySaveResult{}, err
 	}
 	return EligibilitySaveResult{Saved: true}, nil
+}
+
+func (s *SingBoxApplyService) ApplyEligibility(ctx context.Context, request trafficpolicy.EligibilityRequest) (EligibilityApplyResult, error) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+
+	saved, err := ApplyClientEligibility(ctx, request, s.policyStore)
+	result := EligibilityApplyResult{Request: request, Saved: saved.Saved, Applicability: "unknown"}
+	if err != nil {
+		result.Execution = "error"
+		result.FailurePhase = "save"
+		return result, err
+	}
+	result.Execution = "unavailable"
+	result.FailurePhase = "accounting"
+	return result, derrors.Unavailable("sing-box persistent traffic provider is unavailable", "deploy.SingBoxApplyService.ApplyEligibility")
 }
