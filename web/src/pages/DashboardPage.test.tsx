@@ -7,6 +7,72 @@ import { unavailableApiClient } from '../api/unavailableApiClient';
 import { restApiClient } from '../api/restApiClient';
 import { DashboardPage } from './DashboardPage';
 
+async function checkSavedSelectionTask(renderer, tick, click, button) {
+  const nodeId = 'race-node';
+  const selection = { node_id: nodeId, inbound_id: 'entry-race', client_id: 'client-race',
+    advertised: { host: 'old.example', port: 5443 }, tls: { server_name: '' } };
+  const saved = { ...selection, advertised: { host: 'saved.example', port: 5443 } };
+  const record = (selection, version) => ({ selection, version, result: null, attempt_at: null,
+    next_due: '2026-11-28T12:50:00Z' });
+  const card = { node_id: nodeId, alias: 'Race node', management: { state: 'ready', observed_at: null },
+    candidates: [{ inbound_id: 'entry-race', label: 'Race ingress', client_ids: ['client-race'] }] };
+  const taskId = '5c41d7e1fdcd409d905870c460883d08';
+  const task = { id: taskId, kind: 'node.probe', node_id: nodeId, status: 'queued', phase: 'queued',
+    progress: 0, payload: {}, created_at: '2026-11-28T12:40:00Z', updated_at: '2026-11-28T12:40:00Z' };
+  const response = (data, status = 200) => new Response(JSON.stringify({ ok: true, data, request_id: 'race' }), { status });
+  const directory = '/api/v1/dashboard/nodes';
+  const selections = `/api/v1/nodes/${nodeId}/probe-selections`;
+  const probe = `/api/v1/nodes/${nodeId}/probe`;
+  const href = `/tasks?task_id=${taskId}`;
+  const savedRecords = [record(saved, 'v2')];
+  const writes = [];
+  let records = [record(selection, 'v1')];
+  let deferRead = false, resolveRead, resolvePost;
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = async (url, init) => {
+    if (init.method !== 'GET') writes.push([init.method, url, init.body]);
+    if (url === directory) {
+      if (deferRead) return new Promise(resolve => { resolveRead = resolve; });
+      return response([{ ...card, selections: records }]);
+    }
+    if (url === selections && init.method === 'PUT') return response(savedRecords);
+    if (url === probe && init.method === 'POST') return new Promise(resolve => { resolvePost = resolve; });
+    return new Response('{}', { status: 503 });
+  };
+  try {
+    await act(async () => renderer.update(<ApiProvider client={restApiClient}><DashboardPage /></ApiProvider>));
+    await act(async () => tick());
+    await click('设置代理检查');
+    const host = renderer.root.findByProps({ value: 'old.example' });
+    await act(async () => host.props.onChange({ target: { value: 'saved.example' } }));
+    deferRead = true;
+    await click('保存监测设置');
+    assert.ok(resolveRead, 'the directory read triggered by Save is waiting');
+    await click('立即检查所选连接');
+    assert.deepEqual(writes, [['PUT', selections, JSON.stringify({ selections: [saved] })], ['POST', probe, undefined]]);
+    assert.equal(button('立即检查所选连接').props.disabled, true);
+    records = savedRecords;
+    deferRead = false;
+    await act(async () => resolveRead(response([{ ...card, selections: records }])));
+    await act(async () => resolvePost(response(task, 202)));
+    assert.equal(renderer.root.findAllByProps({ href }).length, 1, 'the same saved version keeps the original POST Task');
+    await act(async () => tick());
+    assert.equal(renderer.root.findAllByProps({ href }).length, 1, 'periodic reads of that version keep the displayed link');
+
+    records = [record({ ...selection, advertised: { host: 'later.example', port: 5443 } }, 'v3')];
+    await act(async () => tick());
+    assert.equal(renderer.root.findAllByProps({ href }).length, 0, 'a later selection change clears the old link');
+    await click('立即检查所选连接');
+    records = [];
+    await act(async () => tick());
+    const staleId = '8327a3a451d54d9fb85cca0bb043d94d';
+    await act(async () => resolvePost(response({ ...task, id: staleId }, 202)));
+    assert.equal(renderer.root.findAllByProps({ href: `/tasks?task_id=${staleId}` }).length, 0,
+      'a late acceptance for a superseded selection stays isolated');
+    console.log('Dashboard save/probe race PASS: new saved version, exact 202 Task link, same-version reads and later selection isolation');
+  } finally { globalThis.fetch = originalFetch; }
+}
+
 export async function runDashboardProbeTests() {
  const ok=value=>({ok:true,value});
  const card={node_id:'node',alias:'Two ingresses',management:{state:'ready',observed_at:'2026-10-16T00:00:00Z'},candidates:[{inbound_id:'one',label:'First',client_ids:['existing']},{inbound_id:'two',label:'Second',client_ids:['existing']}],selections:[]};
@@ -69,13 +135,11 @@ export async function runDashboardProbeTests() {
     result = { ...selection, selection_version: record.version, attempt_at: attempt, observed_at: observed,
       revision_id: reason === 'no_applied_revision' ? '' : 'stored-applied-revision', vantage: 'controller', state, reason };
     await act(async () => timers[0].fn());
-    const row = renderer.root.findAllByType('p').find(p => p.children.some(child => typeof child === 'string' && child.includes('代理：')));
-    assert.ok(row, reason);
-    assert.equal(row.findByType('strong').children.join(''), label, reason);
-    const rowText = row.children.filter(child => typeof child === 'string').join('');
-    if (explanation) assert.ok(rowText.includes(explanation), reason);
-    else assert.equal(rowText, '代理：  · ', reason);
-    assert.equal(row.findByType('code').children.join(''), reason);
+    const entry = renderer.root.findByProps({ 'aria-label': '入口 one' });
+    assert.equal(entry.findAllByType('span').find(span => span.props.className?.startsWith('pill ')).children.join(''), label, reason);
+    const rawReason = entry.findByType('code');
+    assert.equal(rawReason.parent.children.filter(child => typeof child === 'string').join(''), explanation ? `${explanation} · ` : '', reason);
+    assert.equal(rawReason.children.join(''), reason);
     assert.ok(text().includes(observed) && text().includes(due), reason);
     if (result.revision_id) assert.ok(text().includes(result.revision_id), reason);
     assert.doesNotMatch(text(), /等待读取样本/);
@@ -172,5 +236,6 @@ export async function runDashboardProbeTests() {
     assert.doesNotMatch(text(), /entry-b-deleted/);
     console.log('Dashboard stale probe selection PASS: explicit deselection, cancel/refresh GET-only, exact retained order and values, original PUT rejection, empty replacement');
   } finally { globalThis.fetch = originalFetch; }
+  await checkSavedSelectionTask(renderer, timers[0].fn, click, button);
  } finally {if(renderer)await act(async()=>renderer.unmount());globalThis.setInterval=original;}
 }
