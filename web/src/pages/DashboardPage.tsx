@@ -1,7 +1,7 @@
 import { stateLabel } from '../components/taskLabels';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useApiClient } from '../api';
-import type { NodeHealthCard, TaskRecord } from '../api/types';
+import type { NodeHealthCard, ProbeRecord, TaskRecord } from '../api/types';
 import { ProbeSelections } from '../components/ProbeSelections';
 import { NodeResources, type DetailReadReporter, type NodeDetailRead } from '../features/dashboard/NodeResources';
 import { OnlineIdentityOverview } from '../features/dashboard/OnlineIdentityOverview';
@@ -41,9 +41,14 @@ function probeReasonLabel(reason: string) {
   return status ? `目标返回 HTTP ${status}` : undefined;
 }
 
+function probeSelectionVersion(records: ProbeRecord[]) {
+  return records.map(record => record.version).join(',');
+}
+
 export function DashboardPage() {
   const [refreshKey, refresh] = useState(0);
-  useEffect(() => { const timer = setInterval(() => refresh(v => v + 1), 30000); return () => clearInterval(timer); }, []);
+  const onRefresh = useCallback(() => refresh(v => v + 1), []);
+  useEffect(() => { const timer = setInterval(onRefresh, 30000); return () => clearInterval(timer); }, [onRefresh]);
   const summary = useDashboardSummary(refreshKey);
 
   return (
@@ -80,7 +85,7 @@ export function DashboardPage() {
           </dl>
         </section>
       ) : null}
-      <HealthCards refreshKey={refreshKey} onRefresh={() => refresh(v => v + 1)} />
+      <HealthCards refreshKey={refreshKey} onRefresh={onRefresh} />
     </div>
   );
 }
@@ -93,6 +98,11 @@ function HealthCards({ refreshKey, onRefresh }: { refreshKey: number; onRefresh:
   const [state, setState] = useState<{ generation: number; refreshKey: number; cards: NodeHealthCard[]; error: string } | null>(null);
   const currentRead = useRef({ generation, refreshKey });
   currentRead.current = { generation, refreshKey };
+  const directoryRead = useRef(0);
+  const refreshCards = useCallback(() => {
+    directoryRead.current++;
+    onRefresh();
+  }, [onRefresh]);
   const [details, setDetails] = useState<{ generation: number; refreshKey: number; reads: Record<string, NodeDetailRead> } | null>(null);
   const onDetailRead = useCallback<DetailReadReporter>((nodeId, read) => {
     if (currentRead.current.generation !== generation || currentRead.current.refreshKey !== refreshKey) return;
@@ -103,8 +113,9 @@ function HealthCards({ refreshKey, onRefresh }: { refreshKey: number; onRefresh:
   }, [generation, refreshKey]);
   useEffect(() => {
     let active = true;
+    const read = ++directoryRead.current;
     void client.getNodeHealthCards().then(result => {
-      if (!active || source.current.generation !== generation) return;
+      if (!active || directoryRead.current !== read || source.current.generation !== generation) return;
       const cards = result.ok ? result.value : [];
       setDetails(previous => previous?.generation === generation && previous.refreshKey === refreshKey
         ? { ...previous, reads: Object.fromEntries(Object.entries(previous.reads).filter(([id]) => cards.some(card => card.node_id === id))) } : previous);
@@ -115,37 +126,101 @@ function HealthCards({ refreshKey, onRefresh }: { refreshKey: number; onRefresh:
   const shown = state?.generation === generation ? state : null;
   const directory = shown?.refreshKey === refreshKey ? shown : null;
   const reads = details?.generation === generation && details.refreshKey === refreshKey ? details.reads : {};
-  if (!shown) return <><OnlineIdentityOverview cards={null} reads={reads} /><p>正在读取节点健康状态…</p></>;
-  return <section aria-label="节点健康">
-    <h2>节点健康与代理检查</h2>
-    <p>中心通过所选入口和客户端访问 https://www.google.com/generate_204。检查失败时，请结合节点状态和网络情况排查。</p>
+  return <section className="dashboard-health" aria-label="节点健康">
+    <div>
+      <h2>节点健康与代理检查</h2>
+      <p className="node-list__source muted">中心通过所选入口和客户端访问 https://www.google.com/generate_204。检查失败时，请结合节点状态和网络情况排查。</p>
+    </div>
+    {!shown && <p>正在读取节点健康状态…</p>}
+    {shown?.error && <p role="alert">{shown.error}</p>}
+    {shown?.cards.map(card => <HealthCard key={card.node_id} card={card} refreshKey={refreshKey}
+      currentDirectory={directory !== null} onRefresh={refreshCards} onDetailRead={onDetailRead} />)}
     <OnlineIdentityOverview cards={directory && !directory.error ? directory.cards : null} directoryError={directory?.error} reads={reads} />
-    {shown.error && <p role="alert">{shown.error}</p>}
-    {shown.cards.map(card => <HealthCard key={card.node_id} card={card} refreshKey={refreshKey} onRefresh={onRefresh} onDetailRead={onDetailRead} />)}
   </section>;
 }
-function HealthCard({ card, refreshKey, onRefresh, onDetailRead }: { card: NodeHealthCard; refreshKey: number; onRefresh: () => void; onDetailRead: DetailReadReporter }) {
+
+function ProbeEntry({ inboundId, label, record }: { inboundId: string; label?: string; record?: ProbeRecord }) {
+  const result = record?.result;
+  const state = result?.state;
+  const stateText = state && Object.hasOwn(probeStateLabels, state) ? probeStateLabels[state]
+    : stateLabel(state ?? (record ? '尚未检查' : '未选择，尚未检查'));
+  const tone = state === 'success' ? 'good' : state === 'failed' ? 'bad'
+    : state === 'stale' || state === 'blocked' ? 'warn' : 'neutral';
+  const reason = result?.reason ? probeReasonLabel(result.reason) : undefined;
+
+  return <li className="probe-card__entry" aria-label={`入口 ${inboundId}`}>
+    <div className="node-list__toolbar">
+      <div>
+        <strong>{label || inboundId}</strong>
+        {label === undefined ? <span className="node-list__secondary">已保存的入口不在当前草稿中</span>
+          : <span className="node-list__secondary mono">{inboundId}</span>}
+        {record && <span className="node-list__secondary">所选客户端 <span className="mono">{record.selection.client_id}</span></span>}
+      </div>
+      <div>
+        <Pill tone={tone}>{stateText}</Pill>
+        {record && <span className="node-list__secondary">观测时间 {result?.observed_at
+          ? <time dateTime={result.observed_at}>{result.observed_at}</time> : '—'}</span>}
+      </div>
+    </div>
+    {record && <details className="node-list__metadata">
+      <summary>检查证据</summary>
+      <dl className="kv">
+        <dt>对外地址</dt><dd className="mono">{record.selection.advertised.host}:{record.selection.advertised.port}</dd>
+        <dt>检查原因</dt><dd>{result?.reason == null ? '等待读取样本' : <>{reason && `${reason} · `}<code>{result.reason}</code></>}</dd>
+        <dt>来源修订版本</dt><dd className="mono">{result?.revision_id || '不可用'}</dd>
+        <dt>下次自动检查</dt><dd><time dateTime={record.next_due}>{record.next_due}</time></dd>
+      </dl>
+    </details>}
+  </li>;
+}
+
+function HealthCard({ card, refreshKey, currentDirectory, onRefresh, onDetailRead }: {
+  card: NodeHealthCard;
+  refreshKey: number;
+  currentDirectory: boolean;
+  onRefresh: () => void;
+  onDetailRead: DetailReadReporter;
+}) {
   const client = useApiClient();
   const [pending, setPending] = useState(false);
   const [task, setTask] = useState<TaskRecord | null>(null);
   const [error, setError] = useState('');
   const token = useRef(0);
-  useEffect(() => () => { token.current++; }, [client, card.node_id]);
-  const selectionVersion = card.selections.map(s => s.version).join(',');
-  useEffect(() => { token.current++; setTask(null); setError(''); setPending(false); }, [selectionVersion]);
+  const selectionVersion = useRef(probeSelectionVersion(card.selections));
+  useLayoutEffect(() => () => { token.current++; }, [client, card.node_id]);
+  const clearProbe = useCallback(() => {
+    token.current++;
+    setTask(null);
+    setError('');
+    setPending(false);
+  }, []);
+  useLayoutEffect(() => {
+    if (!currentDirectory) return;
+    const version = probeSelectionVersion(card.selections);
+    if (version === selectionVersion.current) return;
+    selectionVersion.current = version;
+    clearProbe();
+  }, [card.selections, clearProbe, currentDirectory]);
+  function selectionsSaved(records: ProbeRecord[]) {
+    // The PUT already supplies the version that the next manual check uses.
+    selectionVersion.current = probeSelectionVersion(records);
+    clearProbe();
+    onRefresh();
+  }
   useEffect(() => {
     if (!task || (task.status !== 'queued' && task.status !== 'running')) return;
     let active = true;
+    const current = token.current;
     const timer = setTimeout(() => {
       void client.getTaskRecord(task.id).then(result => {
-        if (!active) return;
+        if (!active || current !== token.current) return;
         if (!result.ok) { setError(result.error.message); return; }
         setTask(result.value);
         if (result.value.status !== 'queued' && result.value.status !== 'running') onRefresh();
       });
     }, 1000);
     return () => { active = false; clearTimeout(timer); };
-  }, [client, task, onRefresh]);
+  }, [client, task, onRefresh, refreshKey]);
   async function probe() {
     const current = ++token.current; setPending(true); setError('');
     const result = await client.probeNode(card.node_id);
@@ -153,30 +228,37 @@ function HealthCard({ card, refreshKey, onRefresh, onDetailRead }: { card: NodeH
     setPending(false);
     if (result.ok) setTask(result.value); else setError(result.error.message);
   }
-  return <article className="panel" aria-label={`节点 ${card.alias}`}>
-    <h3>{card.alias} <small>{card.node_id}</small></h3>
-    <p>管理状态： <strong>{stateLabel(card.management.state)}</strong> · 观测时间 {card.management.observed_at ?? '不可用'}</p>
-    <NodeResources nodeId={card.node_id} refreshKey={refreshKey} onDetailRead={onDetailRead} />
-    {card.candidates.length === 0 && <p>尚未配置已保存的入口。</p>}
-    {card.candidates.map(candidate => {
-      const record = card.selections.find(s => s.selection.inbound_id === candidate.inbound_id);
-      const result = record?.result;
-      const reason = result?.reason ? probeReasonLabel(result.reason) : undefined;
-      const state = result?.state;
-      const stateText = state && Object.hasOwn(probeStateLabels, state) ? probeStateLabels[state] : stateLabel(state || '尚未检查');
-      return <div key={candidate.inbound_id}>
-        <h4>{candidate.label} ({candidate.inbound_id})</h4>
-        {!record ? <p>未选择，尚未检查</p> : <>
-          <p>用户 {record.selection.client_id} · {record.selection.advertised.host}:{record.selection.advertised.port}</p>
-          <p>代理： <strong>{stateText}</strong> · {result?.reason == null ? '等待读取样本' : <>{reason && `${reason} · `}<code>{result.reason}</code></>}</p>
-          <p>观测时间 {result?.observed_at ?? '—'} · 来源修订版本 {result?.revision_id || '不可用'} · 下次自动检查 {record.next_due}</p>
-        </>}
-      </div>;
-    })}
-    {card.selections.filter(s => !card.candidates.some(c => c.inbound_id === s.selection.inbound_id)).map(s => <p key={s.version}>已保存的入口 {s.selection.inbound_id} 已不在当前草稿中： {s.result?.state ?? '尚未检查'}</p>)}
-    <ProbeSelections card={card} onSaved={() => { token.current++; setTask(null); onRefresh(); }} />
-    <button type="button" disabled={pending || task?.status === 'queued' || task?.status === 'running'} onClick={() => void probe()}>立即检查所选连接</button>
-    {task && <p>任务 <a href={`/tasks?task_id=${encodeURIComponent(task.id)}`}>{task.id}</a>: {stateLabel(task.status)} / {stateLabel(task.phase)}</p>}
+  const removed = card.selections.filter(record => !card.candidates.some(c => c.inbound_id === record.selection.inbound_id));
+  return <article className="panel probe-card" aria-label={`节点 ${card.alias}`}>
+    <header className="node-list__toolbar">
+      <div><h3>{card.alias}</h3><span className="node-list__secondary mono">{card.node_id}</span></div>
+      <div>
+        <span className="node-list__status"><span aria-hidden="true" className="node-list__dot" data-state={card.management.state} />管理状态： {stateLabel(card.management.state)}</span>
+        <span className="node-list__secondary">管理观测时间 {card.management.observed_at
+          ? <time dateTime={card.management.observed_at}>{card.management.observed_at}</time> : '不可用'}</span>
+      </div>
+    </header>
+    <div className="node-list__actions">
+      <button type="button" className="button-primary" disabled={pending || task?.status === 'queued' || task?.status === 'running'} onClick={() => void probe()}>立即检查所选连接</button>
+      <ProbeSelections card={card} onSaved={selectionsSaved} />
+    </div>
+    {task && <p>
+      本次任务 <a href={`/tasks?task_id=${encodeURIComponent(task.id)}`}>{task.id}</a> · {stateLabel(task.status)}
+      {task.phase && <> / {task.phase === 'checks_not_successful' ? '检查未成功' : stateLabel(task.phase)}</>}
+    </p>}
     {error && <p role="alert">{error}</p>}
+    <section aria-label="各入口最近代理检查">
+      <h4>各入口最近代理检查</h4>
+      {card.candidates.length === 0 && <p className="muted">尚未配置已保存的入口。</p>}
+      <ul className="probe-card__entries">
+        {card.candidates.map(candidate => <ProbeEntry key={candidate.inbound_id} inboundId={candidate.inbound_id} label={candidate.label}
+          record={card.selections.find(record => record.selection.inbound_id === candidate.inbound_id)} />)}
+        {removed.map(record => <ProbeEntry key={record.selection.inbound_id} inboundId={record.selection.inbound_id} record={record} />)}
+      </ul>
+    </section>
+    <details className="probe-card__resources">
+      <summary>资源、用量与额度</summary>
+      <NodeResources nodeId={card.node_id} refreshKey={refreshKey} onDetailRead={onDetailRead} />
+    </details>
   </article>;
 }
