@@ -45,14 +45,14 @@ func runManagementUpdate(ctx context.Context, in install.ManagementUpdateInput) 
 			out.ErrorCode = "management_update." + out.Phase + "_failed"
 		}
 	}()
-	source, _ := catalog.BootstrapNodeRelease(catalog.SingBox, catalog.ManagementUpdateCoreVersion)
-	if os.Geteuid() != 0 || xnodeVersion != catalog.ManagementUpdateNodeRelease || in.NodeRelease != xnodeVersion || in.SourceRelease != source ||
+	pair, ok := catalog.LookupManagementUpdate(xnodeVersion)
+	if os.Geteuid() != 0 || !ok || in.NodeRelease != xnodeVersion || in.SourceRelease != pair.SourceNodeRelease ||
 		in.NodeID == "" || in.OperationID == "" || in.PlanID == "" {
 		return out, errors.New("invalid management update input or execution identity")
 	}
 	layout := install.Layout{}
-	oldCLI := install.ManagementBinary{Path: layout.XnodeBinaryPath(), SHA256: in.SourceCLISHA256, Version: source}
-	oldAgent := install.ManagementBinary{Path: layout.AgentBinaryPath(), SHA256: in.SourceAgentSHA256, Version: source}
+	oldCLI := install.ManagementBinary{Path: layout.XnodeBinaryPath(), SHA256: in.SourceCLISHA256, Version: pair.SourceNodeRelease}
+	oldAgent := install.ManagementBinary{Path: layout.AgentBinaryPath(), SHA256: in.SourceAgentSHA256, Version: pair.SourceNodeRelease}
 	newCLI := install.ManagementBinary{Path: oldCLI.Path, SHA256: in.CLISHA256, Version: xnodeVersion}
 	newAgent := install.ManagementBinary{Path: oldAgent.Path, SHA256: in.AgentSHA256, Version: xnodeVersion}
 	self, err := os.Executable()
@@ -95,7 +95,7 @@ func runManagementUpdate(ctx context.Context, in install.ManagementUpdateInput) 
 	if err != nil || cfg.Core.Type != singbox.Type {
 		return out, errors.Join(errors.New("managed sing-box Agent configuration required"), err)
 	}
-	if err := readLoadedManagement(preflightCtx, before, cfg, in.NodeID, cfgHash, oldAgent, newAgent); err != nil {
+	if err := readLoadedManagement(preflightCtx, before, cfg, in.NodeID, cfgHash, pair.CoreVersion, oldAgent, newAgent); err != nil {
 		return out, err
 	}
 	if before.Loaded.ManagementBinary != oldAgent || !before.Loaded.MatchesInstalled {
@@ -133,11 +133,11 @@ func runManagementUpdate(ctx context.Context, in install.ManagementUpdateInput) 
 		out.Outcome = "unknown"
 		readCtx, cancelRead := context.WithTimeout(ctx, 5*time.Second)
 		defer cancelRead()
-		return out, errors.Join(restartErr, readLoadedManagement(readCtx, after, cfg, in.NodeID, cfgHash, oldAgent, newAgent))
+		return out, errors.Join(restartErr, readLoadedManagement(readCtx, after, cfg, in.NodeID, cfgHash, pair.CoreVersion, oldAgent, newAgent))
 	}
 	out.Phase = "management-agent-health"
 	readyCtx, cancelReady := context.WithTimeout(ctx, 5*time.Second)
-	if err := waitForManagementAgent(readyCtx, after, cfg, in.NodeID, cfgHash, oldAgent, newAgent); err != nil {
+	if err := waitForManagementAgent(readyCtx, after, cfg, in.NodeID, cfgHash, pair.CoreVersion, oldAgent, newAgent); err != nil {
 		cancelReady()
 		out.Outcome = "unknown"
 		return out, err
@@ -161,7 +161,7 @@ func runManagementUpdate(ctx context.Context, in install.ManagementUpdateInput) 
 		return out, err
 	}
 	out.After = observed
-	if err := readLoadedManagement(verifyCtx, observed, cfg, in.NodeID, cfgHash, oldAgent, newAgent); err != nil {
+	if err := readLoadedManagement(verifyCtx, observed, cfg, in.NodeID, cfgHash, pair.CoreVersion, oldAgent, newAgent); err != nil {
 		return out, err
 	}
 	if observed.Loaded.ManagementBinary != newAgent || !observed.Loaded.MatchesInstalled || observed.Loaded.PID == before.Loaded.PID || *observed.Core != *before.Core {
@@ -208,12 +208,12 @@ func readManagementFiles(ctx context.Context, state *install.ManagementState, cl
 	return nil
 }
 
-func waitForManagementAgent(ctx context.Context, state *install.ManagementState, cfg agent.AgentConfig, nodeID, cfgHash string, oldAgent, newAgent install.ManagementBinary) error {
+func waitForManagementAgent(ctx context.Context, state *install.ManagementState, cfg agent.AgentConfig, nodeID, cfgHash, coreVersion string, oldAgent, newAgent install.ManagementBinary) error {
 	ticker := time.NewTicker(100 * time.Millisecond)
 	defer ticker.Stop()
 	for {
 		attempt := install.ManagementState{CLI: state.CLI, Agent: state.Agent}
-		err := readLoadedManagement(ctx, &attempt, cfg, nodeID, cfgHash, oldAgent, newAgent)
+		err := readLoadedManagement(ctx, &attempt, cfg, nodeID, cfgHash, coreVersion, oldAgent, newAgent)
 		if attempt.Loaded != nil {
 			*state = attempt
 		}
@@ -228,7 +228,7 @@ func waitForManagementAgent(ctx context.Context, state *install.ManagementState,
 	}
 }
 
-func readLoadedManagement(ctx context.Context, state *install.ManagementState, cfg agent.AgentConfig, nodeID, cfgHash string, oldAgent, newAgent install.ManagementBinary) error {
+func readLoadedManagement(ctx context.Context, state *install.ManagementState, cfg agent.AgentConfig, nodeID, cfgHash, coreVersion string, oldAgent, newAgent install.ManagementBinary) error {
 	pid, info, err := readAgentExecutable(ctx)
 	if err != nil {
 		return err
@@ -256,7 +256,7 @@ func readLoadedManagement(ctx context.Context, state *install.ManagementState, c
 		return err
 	}
 	state.Core = &observed
-	if observed.Version != catalog.ManagementUpdateCoreVersion {
+	if observed.Version != coreVersion {
 		return errors.New("required management Core version is not running")
 	}
 	hash, err := install.FileSHA256(agent.AgentConfigPath)

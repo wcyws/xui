@@ -1290,6 +1290,7 @@ export interface CoreVersions {
   read_at: string;
   bootstrap?: Record<string, { node_release: string; available: boolean }>;
   management_update?: { node_release: string; source_node_release: string };
+  management_updates?: { node_release: string; source_node_release: string; core_version: string }[];
 }
 export interface OfficialCoreVersions { repository: 'XTLS/Xray-core' | 'SagerNet/sing-box'; versions: { tag: string; prerelease: boolean; published_at: string; supported: boolean }[]; read_at: string }
 

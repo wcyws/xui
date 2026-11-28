@@ -19,6 +19,7 @@ import (
 	"io"
 	_ "modernc.org/sqlite"
 	"net/http"
+	"reflect"
 	"strings"
 	"testing"
 	"time"
@@ -266,8 +267,15 @@ func TestOfficialSingBoxKeepsPrereleaseWithoutOfferingInstallation(t *testing.T)
 	if err != nil || len(versions.Versions) != 4 || versions.Versions[0] != (Version{"1.14.3", "v1.14.3", "7054cac5124465ffdb145870d7c01885566711b1", false, 407496210}) ||
 		versions.Versions[1].Version != "1.14.4" || versions.Versions[2] != (Version{"1.14.5", "v1.14.5", "a6844a780ba173e189a018d0ac62df67cd50b8e9", false, 459694537}) ||
 		versions.Versions[3] != (Version{"1.14.6", "v1.14.6", "a713aee3058f97f3facc98e85244a3e73c82dca1", false, 460843657}) ||
-		versions.ManagementUpdate == nil || versions.ManagementUpdate.NodeRelease != catalog.ManagementUpdateNodeRelease || versions.ManagementUpdate.SourceNodeRelease != "v0.1.7-pm07.16" {
+		versions.ManagementUpdate == nil || *versions.ManagementUpdate != (ManagementUpdateVersion{NodeRelease: "management-v0.1.7-pm07.17", SourceNodeRelease: "v0.1.7-pm07.16"}) {
 		t.Fatal(versions, err)
+	}
+	wantUpdates := []ManagementUpdateVersion{
+		{NodeRelease: "management-v0.1.7-pm07.17", SourceNodeRelease: "v0.1.7-pm07.16", CoreVersion: "1.14.5"},
+		{NodeRelease: "management-v0.1.7-pm07.18", SourceNodeRelease: "v0.1.7-pm07.7", CoreVersion: "1.14.4"},
+	}
+	if !reflect.DeepEqual(versions.ManagementUpdates, wantUpdates) || len(GetVersions().ManagementUpdates) != 0 {
+		t.Fatalf("unexpected management choices: %+v", versions.ManagementUpdates)
 	}
 	official, err := service.Official(context.Background(), "sing-box")
 	if err != nil || len(official.Versions) != 5 || !official.Versions[0].Prerelease ||

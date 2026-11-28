@@ -9,16 +9,39 @@ import (
 	"strings"
 	"testing"
 
-	catalog "github.com/wcyws/xui/internal/contracts/coreversions"
+	"github.com/wcyws/xui/internal/node/install"
 )
 
 func TestManagementOnlyCLIRejectsBootstrapWithAnOrdinaryInputTag(t *testing.T) {
 	prior := xnodeVersion
-	xnodeVersion = catalog.ManagementUpdateNodeRelease
 	t.Cleanup(func() { xnodeVersion = prior })
-	r, err := runManagedBootstrap(t.Context(), managedInput{NodeRelease: "v0.1.7-pm07.16"})
-	if err == nil || !strings.Contains(err.Error(), "reserved for managed Node updates") || r.Phase != "verify-assets" || len(r.CompletedActions) != 0 {
-		t.Fatalf("management-only candidate reached bootstrap: %+v %v", r, err)
+	for _, tag := range []string{"management-v0.1.7-pm07.17", "management-v0.1.7-pm07.18"} {
+		xnodeVersion = tag
+		r, err := runManagedBootstrap(t.Context(), managedInput{NodeRelease: "v0.1.7-pm07.16"})
+		if err == nil || !strings.Contains(err.Error(), "reserved for managed Node updates") || r.Phase != "verify-assets" || len(r.CompletedActions) != 0 {
+			t.Fatalf("management-only candidate %s reached bootstrap: %+v %v", tag, r, err)
+		}
+	}
+}
+
+func TestManagementCandidateRejectsAnotherPairBeforeMutation(t *testing.T) {
+	prior := xnodeVersion
+	t.Cleanup(func() { xnodeVersion = prior })
+	for _, pair := range []struct{ build, target, source string }{
+		{"management-v0.1.7-pm07.18", "management-v0.1.7-pm07.18", "v0.1.7-pm07.16"},
+		{"management-v0.1.7-pm07.18", "management-v0.1.7-pm07.17", "v0.1.7-pm07.7"},
+		{"management-v0.1.7-pm07.17", "management-v0.1.7-pm07.17", "v0.1.7-pm07.7"},
+		{"v0.1.7-pm07.16", "v0.1.7-pm07.16", "v0.1.7-pm07.16"},
+	} {
+		xnodeVersion = pair.build
+		input := install.ManagementUpdateInput{ManagementUpdateIdentity: install.ManagementUpdateIdentity{
+			NodeID: "node", OperationID: "operation", PlanID: "plan", SourceRelease: pair.source, NodeRelease: pair.target,
+		}}
+		r, err := runManagementUpdate(t.Context(), input)
+		if err == nil || !strings.Contains(err.Error(), "invalid management update input") || r.Phase != "verify-assets" || r.Outcome != "failed" ||
+			r.Before != nil || r.AgentReplaced || r.RestartRequested || r.CLIReplaced {
+			t.Fatalf("incompatible candidate pair reached preflight: %+v %v", r, err)
+		}
 	}
 }
 

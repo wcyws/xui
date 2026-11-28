@@ -10,6 +10,8 @@ import { OfficialCoreVersionList } from '../../components/OfficialCoreVersionLis
 import { normalizeCoreVersion, normalizeDraftCoreVersion, submitCoreVersion } from './coreVersionFields';
 import { hasSingBoxObservation, isHistoricalObservation, SingBoxInstanceTraffic, SingBoxRuntimeVersion } from '../nodes/SingBoxInstanceTraffic';
 
+type ManagementUpdateCandidate = NonNullable<CoreVersions['management_update']> & { core_version?: string };
+
 export function CoreVersionPanel({ client, nodeId, core = 'xray', coreText, savedTarget, savedCore, disabled, onSubmit, onPending }: {
  client: ApiClient; nodeId: string; core?: VersionedCore; coreText: string; savedTarget: string; savedCore?: string; disabled: boolean;
  onSubmit: (text: string) => void; onPending: (busy: boolean) => void;
@@ -76,6 +78,7 @@ export function CoreVersionPanel({ client, nodeId, core = 'xray', coreText, save
   setInstalledRead({ owner, result: r });
  }
  const releases = versions?.versions ?? [];
+ const managementCandidates = versions?.management_updates ?? (versions?.management_update ? [versions.management_update] : []);
  const selected = normalizeCoreVersion(version, releases);
  const draftTarget = normalizeDraftCoreVersion(version, releases, core);
  const receipt = task?.payload && typeof task.payload === 'object' ? task.payload as Record<string, unknown> : null;
@@ -119,8 +122,8 @@ export function CoreVersionPanel({ client, nodeId, core = 'xray', coreText, save
    <button type="button" onClick={readTask}>读取安装任务</button>
    <pre>{stringify(task.payload, null, 2)}</pre>
   </div> : null}
-  {core === 'sing-box' && versions?.management_update ? <ManagementUpdatePanel
-   client={client} nodeId={nodeId} candidate={versions.management_update} owner={detailOwner.current}
+  {core === 'sing-box' && managementCandidates.length > 0 ? <ManagementUpdatePanel
+   client={client} nodeId={nodeId} candidates={managementCandidates} owner={detailOwner.current}
    disabled={disabled || pending} onPending={busy => { setManagementPending(busy); onPending(busy); }} /> : null}
   <button type="button" disabled={pending} onClick={readInstalled}>读取所选节点已安装文件</button>
   {installed === null ? <Spinner label="正在核验所选节点已安装文件…" /> : null}
@@ -152,33 +155,40 @@ export function CoreVersionPanel({ client, nodeId, core = 'xray', coreText, save
  </section>;
 }
 
-function ManagementUpdatePanel({ client, nodeId, candidate, owner, disabled, onPending }: {
- client: ApiClient; nodeId: string; candidate: NonNullable<CoreVersions['management_update']>;
+function ManagementUpdatePanel({ client, nodeId, candidates, owner, disabled, onPending }: {
+ client: ApiClient; nodeId: string; candidates: ManagementUpdateCandidate[];
  owner: object; disabled: boolean; onPending: (busy: boolean) => void;
 }) {
+ const [choice, setChoice] = useState<{ owner: object; tag: string } | null>(null);
+ const candidate = candidates.length === 1 ? candidates[0] : candidates.find(option => choice?.owner === owner && option.node_release === choice.tag);
  const context = useRef({ owner, candidate });
  if (context.current.owner !== owner || context.current.candidate !== candidate) context.current = { owner, candidate };
  const [review, setReview] = useState<typeof context.current | null>(null);
- const [result, setResult] = useState<{ context: typeof context.current; value: Result<TaskRecord> } | null>(null);
- const [readError, setReadError] = useState<{ context: typeof context.current; id: string; value: ApiError } | null>(null);
+ const [result, setResult] = useState<{ owner: object; value: Result<TaskRecord> } | null>(null);
+ const [readError, setReadError] = useState<{ owner: object; id: string; value: ApiError } | null>(null);
  const [pending, setPending] = useState(false);
  const submitting = useRef(false), active = useRef(false);
  useEffect(() => {
   active.current = true;
   return () => { active.current = false; };
  }, []);
- const current = result?.context === context.current ? result.value : null;
+ const current = result?.owner === owner ? result.value : null;
  const task = current?.ok ? current.value : null;
  const receipt = task?.payload && typeof task.payload === 'object' ? task.payload as Record<string, unknown> : null;
 
+ function closeReview() {
+  context.current = { owner, candidate };
+  setReview(null);
+ }
+
  async function confirm() {
-  if (!active.current || !review || review !== context.current || disabled || submitting.current) return;
-  const submitted = review;
+  if (!active.current || !review?.candidate || review !== context.current || disabled || submitting.current) return;
+  const { owner: submittedOwner, candidate: submittedCandidate } = review;
   submitting.current = true;
-  setReview(null); setPending(true); setResult(null); setReadError(null); onPending(true);
+  closeReview(); setPending(true); setResult(null); setReadError(null); onPending(true);
   try {
-   const value = await client.updateNodeManagement(nodeId, submitted.candidate.node_release);
-   if (active.current && submitted === context.current) setResult({ context: submitted, value });
+   const value = await client.updateNodeManagement(nodeId, submittedCandidate.node_release);
+   if (active.current && submittedOwner === context.current.owner) setResult({ owner: submittedOwner, value });
   } finally {
    submitting.current = false;
    if (active.current) setPending(false);
@@ -188,24 +198,33 @@ function ManagementUpdatePanel({ client, nodeId, candidate, owner, disabled, onP
 
  async function readTask() {
   if (!task) return;
-  const submitted = context.current, id = task.id;
+  const id = task.id;
   setReadError(null);
   const value = await client.getTaskRecord(id);
-  if (!active.current || submitted !== context.current) return;
+  if (!active.current || owner !== context.current.owner) return;
   if (!value.ok) {
-   setReadError({ context: submitted, id, value: value.error });
+   setReadError({ owner, id, value: value.error });
    return;
   }
   if (value.value.id !== id || value.value.node_id !== nodeId || value.value.kind !== 'node.management.update') return;
-  setResult(previous => previous?.value.ok && previous.value.value.id === id ? { context: submitted, value } : previous);
+  setResult(previous => previous?.owner === owner && previous.value.ok && previous.value.value.id === id ? { owner, value } : previous);
  }
 
  return <section aria-label="节点管理组件更新">
-  <button type="button" disabled={disabled || pending} onClick={() => setReview(context.current)}>核对节点管理更新</button>
-  {review === context.current ? <div role="dialog" aria-label="确认节点管理组件更新">
+  {candidates.length > 1 ? <label>管理组件配对 <select value={candidate?.node_release ?? ''} disabled={disabled || pending} onChange={e => {
+   closeReview(); setChoice({ owner, tag: e.target.value });
+  }}>
+   <option value="">请选择</option>
+   {candidates.map(option => <option key={option.node_release} value={option.node_release}>
+    {`sing-box ${option.core_version} · ${option.source_node_release} → ${option.node_release}`}
+   </option>)}
+  </select></label> : null}
+  <button type="button" disabled={disabled || pending || !candidate} onClick={() => setReview(context.current)}>核对节点管理更新</button>
+  {candidate && review === context.current ? <div role="dialog" aria-label="确认节点管理组件更新">
    <p>节点 {nodeId}：CLI 与 Agent 从 {candidate.source_node_release} 更新到 {candidate.node_release}。更新会重启 Agent，保留正在运行的 sing-box。</p>
+   {candidate.core_version ? <p>所需运行版本：sing-box {candidate.core_version}。执行前会核验实际运行版本和管理组件。</p> : null}
    <button type="button" disabled={disabled || pending} onClick={confirm}>确认更新管理组件</button>
-   <button type="button" onClick={() => setReview(null)}>取消管理更新</button>
+   <button type="button" onClick={closeReview}>取消管理更新</button>
   </div> : null}
   {pending ? <Spinner label="正在提交节点管理更新任务…" /> : null}
   {current && !current.ok ? <ErrorBlock error={current.error} title="节点管理更新请求失败" /> : null}
@@ -214,7 +233,7 @@ function ManagementUpdatePanel({ client, nodeId, candidate, owner, disabled, onP
     {receipt?.outcome === 'partial' ? ' · 部分执行' : null}</p>
    <Link to={`/tasks?task_id=${encodeURIComponent(task.id)}`}>打开原管理更新任务</Link>
    <button type="button" onClick={readTask}>读取管理更新任务</button>
-   {readError?.context === context.current && readError.id === task.id ? <ErrorBlock error={readError.value} title="管理更新任务读取失败" /> : null}
+   {readError?.owner === owner && readError.id === task.id ? <ErrorBlock error={readError.value} title="管理更新任务读取失败" /> : null}
    <pre>{stringify(task.payload, null, 2)}</pre>
   </div> : null}
  </section>;

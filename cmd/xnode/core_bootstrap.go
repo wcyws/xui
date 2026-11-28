@@ -102,7 +102,7 @@ func runManagedBootstrap(ctx context.Context, in managedInput) (out managedRecei
 			}
 		}
 	}()
-	if xnodeVersion == catalog.ManagementUpdateNodeRelease {
+	if _, ok := catalog.LookupManagementUpdate(xnodeVersion); ok {
 		return out, errors.New("this CLI release is reserved for managed Node updates")
 	}
 	if os.Geteuid() != 0 {

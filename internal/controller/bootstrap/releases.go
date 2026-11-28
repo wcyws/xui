@@ -83,8 +83,11 @@ func (r *GitHubResolver) Resolve(ctx context.Context, tag string) (Release, erro
 	return r.resolve(ctx, tag)
 }
 
-func (r *GitHubResolver) ResolveManagementUpdate(ctx context.Context) (Release, error) {
-	return r.resolve(ctx, catalog.ManagementUpdateNodeRelease)
+func (r *GitHubResolver) ResolveManagementUpdate(ctx context.Context, tag string) (Release, error) {
+	if _, ok := catalog.LookupManagementUpdate(tag); !ok {
+		return Release{}, errors.New("invalid exact management update tag")
+	}
+	return r.resolve(ctx, tag)
 }
 
 func (r *GitHubResolver) resolve(ctx context.Context, tag string) (Release, error) {

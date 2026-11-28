@@ -14,9 +14,49 @@ const (
 	ProxyClient   = "proxy_client"
 	ConfigChecker = "config_checker"
 
-	ManagementUpdateNodeRelease = "management-v0.1.7-pm07.17"
-	ManagementUpdateCoreVersion = "1.14.5"
+	LegacyManagementUpdateNodeRelease = "management-v0.1.7-pm07.17"
 )
+
+type ManagementUpdatePair struct {
+	NodeRelease          string
+	SourceNodeRelease    string
+	SourceCommit         string
+	SourceReleaseID      int64
+	SourceMetadataCommit string
+	CoreVersion          string
+}
+
+// Management updates start from installed components. Bootstrap eligibility
+// and historical Bootstrap retry pairs are independent of this list.
+var managementUpdatePairs = [...]ManagementUpdatePair{
+	{
+		NodeRelease:       LegacyManagementUpdateNodeRelease,
+		SourceNodeRelease: "v0.1.7-pm07.16",
+		SourceCommit:      "ce104e1782d2ab81ccac18d5369db28c8efb179f",
+		CoreVersion:       "1.14.5",
+	},
+	{
+		NodeRelease:          "management-v0.1.7-pm07.18",
+		SourceNodeRelease:    "v0.1.7-pm07.7",
+		SourceCommit:         "c71dec65709e8374673db64ee56186e75e7e12c4",
+		SourceReleaseID:      457629666,
+		SourceMetadataCommit: "beceffcb5ef9c1bfdb498abf738de8a25eedda73",
+		CoreVersion:          "1.14.4",
+	},
+}
+
+func ManagementUpdatePairs() []ManagementUpdatePair {
+	return slices.Clone(managementUpdatePairs[:])
+}
+
+func LookupManagementUpdate(tag string) (ManagementUpdatePair, bool) {
+	for _, pair := range managementUpdatePairs {
+		if pair.NodeRelease == tag {
+			return pair, true
+		}
+	}
+	return ManagementUpdatePair{}, false
+}
 
 type Release struct {
 	Version      string `json:"version"`

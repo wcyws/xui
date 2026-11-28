@@ -129,10 +129,46 @@ try {
  await act(async()=>renderer.unmount()); renderer=null;
  console.log('Management update uses current Node, Cancel sends zero commands, one confirm binds the exact Task, and 1.14.6 uses the original install: PASS');
 
+ const {restApiClient}=await vite.ssrLoadModule('/src/api/restApiClient.ts');
+ const existingTarget='management-v0.1.7-pm07.18';
+ const choiceFixture={read_at:'2026-11-28T03:00:00Z',versions:[
+  {version:'1.14.6',tag:'v1.14.6',source_commit:'a713aee3058f97f3facc98e85244a3e73c82dca1',prerelease:false,release_id:460843657},
+ ],management_update:{node_release:managementRelease,source_node_release:'v0.1.7-pm07.16'},management_updates:[
+  {node_release:managementRelease,source_node_release:'v0.1.7-pm07.16',core_version:'1.14.5'},
+  {node_release:existingTarget,source_node_release:'v0.1.7-pm07.7',core_version:'1.14.4'},
+ ]};
+ const postBodies=[];
+ globalThis.fetch=async (path,options)=>{
+  const ok=data=>JSON.stringify({ok:true,request_id:'management-choice',data});
+  if(path==='/api/v1/core/versions?core=sing-box') return new Response(ok(choiceFixture));
+  assert.equal(options.method,'POST');
+  postBodies.push([path,options.body]);
+  return new Response(ok({...managementTask,progress:0,created_at:choiceFixture.read_at,updated_at:choiceFixture.read_at}),{status:202});
+ };
+ props={...props,client:restApiClient,nodeId:'existing-node'};
+ await act(async()=>{renderer=create(tree())});
+ const managementSelect=()=>renderer.root.findByProps({'aria-label':'节点管理组件更新'}).findByType('select');
+ const chooseManagement=async tag=>{await act(async()=>managementSelect().props.onChange({target:{value:tag}}))};
+ assert.deepEqual(managementSelect().findAllByType('option').map(option=>option.props.value),['',managementRelease,existingTarget]);
+ assert.equal(button('核对节点管理更新').props.disabled,true);
+ await chooseManagement(existingTarget); await click('核对节点管理更新');
+ assert.match(markup(),/existing-node.*CLI 与 Agent.*v0\.1\.7-pm07\.7.*management-v0\.1\.7-pm07\.18/);
+ const confirmation=renderer.root.findByProps({'aria-label':'确认节点管理组件更新'});
+ assert.ok(confirmation.findAllByType('p').some(p=>p.children.join('').includes('所需运行版本：sing-box 1.14.4')));
+ await click('取消管理更新'); assert.deepEqual(postBodies,[]);
+ await click('核对节点管理更新'); const discarded=button('确认更新管理组件').props.onClick;
+ await chooseManagement(managementRelease); await chooseManagement(existingTarget);
+ await click('核对节点管理更新');
+ await act(async()=>discarded()); assert.deepEqual(postBodies,[]);
+ await click('确认更新管理组件');
+ assert.deepEqual(postBodies,[['/api/v1/nodes/existing-node/management/update',JSON.stringify({node_release:existingTarget})]]);
+ assert.equal(renderer.root.findAllByType('a').find(n=>n.children.includes('打开原管理更新任务'))?.props.href,'/tasks?task_id=same%2Fmanagement-task');
+ await act(async()=>renderer.unmount()); renderer=null;
+ console.log('Explicit .7 / 1.14.4 selection, cancel, stale confirmation and exact .18 REST POST: PASS');
+
  // Replay the actual Controller GET bodies when the Worker proof directory
  // is supplied. The ordinary component test uses explicit equivalent wire
  // fixtures. All requests on this path use the real REST client.
- const {restApiClient}=await vite.ssrLoadModule('/src/api/restApiClient.ts');
  const proofDir=process.env.XUI_RUNTIME_VERSION_EVIDENCE;
  const captured=name=>proofDir?readFileSync(join(proofDir,name+'.get.json'),'utf8'):null;
  const firstCapture=captured('fir-instance-failed');

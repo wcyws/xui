@@ -19,15 +19,13 @@ import (
 
 const ManagementUpdateTaskKind = "node.management.update"
 
-const managementSourceCommit = "ce104e1782d2ab81ccac18d5369db28c8efb179f"
-
 type ConfirmedCommandRunner interface {
 	RunConfirmed(context.Context, string, nodes.SSHTrustSnapshot, string, []byte) (sshtransport.CommandResult, error)
 }
 
 type managementUpdateDependencies struct {
 	trust         nodes.SSHTrustReader
-	resolveTarget func(context.Context) (Release, error)
+	resolveTarget func(context.Context, string) (Release, error)
 	runner        ConfirmedCommandRunner
 }
 
@@ -51,21 +49,25 @@ type managementUpdateResult struct {
 	Receipt     *install.ManagementUpdateReceipt `json:"receipt,omitempty"`
 }
 
-func (s *Service) ConfigureManagementUpdate(trust nodes.SSHTrustReader, resolveTarget func(context.Context) (Release, error), runner ConfirmedCommandRunner) {
+func (s *Service) ConfigureManagementUpdate(trust nodes.SSHTrustReader, resolveTarget func(context.Context, string) (Release, error), runner ConfirmedCommandRunner) {
 	s.managementUpdate = managementUpdateDependencies{trust: trust, resolveTarget: resolveTarget, runner: runner}
 }
 
 func ParseManagementUpdate(raw []byte) (string, error) {
 	fields, err := optionObject(raw)
 	var tag string
-	if err != nil || len(fields) != 1 || json.Unmarshal(fields["node_release"], &tag) != nil || tag != catalog.ManagementUpdateNodeRelease {
+	if err != nil || len(fields) != 1 || json.Unmarshal(fields["node_release"], &tag) != nil {
+		return "", derrors.New(derrors.CodeInvalid, "select the exact management update release")
+	}
+	if _, ok := catalog.LookupManagementUpdate(tag); !ok {
 		return "", derrors.New(derrors.CodeInvalid, "select the exact management update release")
 	}
 	return tag, nil
 }
 
 func (s *Service) UpdateManagement(ctx context.Context, nodeID, tag string) (contracttask.Task, error) {
-	if tag != catalog.ManagementUpdateNodeRelease {
+	pair, ok := catalog.LookupManagementUpdate(tag)
+	if !ok {
 		return contracttask.Task{}, derrors.New(derrors.CodeInvalid, "select the exact management update release")
 	}
 	deps := s.managementUpdate
@@ -83,12 +85,12 @@ func (s *Service) UpdateManagement(ctx context.Context, nodeID, tag string) (con
 	if !trust.Confirmed || trust.TrustEndpoint != trust.Endpoint || trust.Endpoint != nodes.NodeEndpoint(node) || trust.CredentialID != node.CredentialID {
 		return contracttask.Task{}, derrors.New(derrors.CodeConflict, "confirm and test the saved Node SSH key before updating management")
 	}
-	sourceTag, _ := catalog.BootstrapNodeRelease(catalog.SingBox, catalog.ManagementUpdateCoreVersion)
-	source, err := s.resolver.Resolve(ctx, sourceTag)
-	if err != nil || source.Tag != sourceTag || source.Commit != managementSourceCommit {
+	source, err := s.resolver.Resolve(ctx, pair.SourceNodeRelease)
+	if err != nil || source.Tag != pair.SourceNodeRelease || source.Commit != pair.SourceCommit ||
+		pair.SourceReleaseID != 0 && (source.ID != pair.SourceReleaseID || source.MetadataCommit != pair.SourceMetadataCommit) {
 		return contracttask.Task{}, derrors.New(derrors.CodeUnavailable, "trusted source Node release unavailable").WithWrap(err)
 	}
-	target, err := deps.resolveTarget(ctx)
+	target, err := deps.resolveTarget(ctx, tag)
 	if err != nil || target.Tag != tag {
 		return contracttask.Task{}, derrors.New(derrors.CodeUnavailable, "trusted management update release unavailable").WithWrap(err)
 	}
@@ -216,15 +218,20 @@ func verifyManagementUpdate(p managementUpdatePlan, r install.ManagementUpdateRe
 		(r.Arch != "amd64" && r.Arch != "arm64") {
 		return false
 	}
-	core, ok := catalog.LookupAsset(catalog.SingBox, catalog.ManagementUpdateCoreVersion, r.Arch)
-	if !ok || !verifyManagementState(p.NodeID, p.Source, r.Arch, core.BinarySHA256, r.Before) || !verifyManagementState(p.NodeID, p.Target, r.Arch, core.BinarySHA256, r.After) {
+	pair, ok := catalog.LookupManagementUpdate(p.Target.Tag)
+	if !ok {
+		return false
+	}
+	core, ok := catalog.LookupAsset(catalog.SingBox, pair.CoreVersion, r.Arch)
+	if !ok || !verifyManagementState(p.NodeID, p.Source, r.Arch, pair.CoreVersion, core.BinarySHA256, r.Before) ||
+		!verifyManagementState(p.NodeID, p.Target, r.Arch, pair.CoreVersion, core.BinarySHA256, r.After) {
 		return false
 	}
 	return *r.Before.Core == *r.After.Core && r.Before.SnapshotID != r.After.SnapshotID && r.Before.AgentConfigSHA256 == r.After.AgentConfigSHA256 &&
 		r.Before.Loaded.PID != r.After.Loaded.PID && (r.Before.Loaded.Inode != r.After.Loaded.Inode || r.Before.Loaded.Device != r.After.Loaded.Device)
 }
 
-func verifyManagementState(nodeID string, release Release, arch, coreHash string, state *install.ManagementState) bool {
+func verifyManagementState(nodeID string, release Release, arch, coreVersion, coreHash string, state *install.ManagementState) bool {
 	if state == nil || state.CLI == nil || state.Agent == nil || state.Loaded == nil || state.Core == nil || state.SnapshotID == "" || !install.HealthyManagementNode(state.Health, nodeID) {
 		return false
 	}
@@ -233,7 +240,7 @@ func verifyManagementState(nodeID string, release Release, arch, coreHash string
 	agent := install.ManagementBinary{Path: layout.AgentBinaryPath(), Version: release.Tag, SHA256: release.Agent[arch].SHA256}
 	return *state.CLI == cli && *state.Agent == agent && state.Loaded.ManagementBinary == agent && state.Loaded.MatchesInstalled && state.Loaded.PID > 0 && state.Loaded.Inode > 0 && digestPattern.MatchString(state.AgentConfigSHA256) &&
 		state.Core.PID > 0 && strings.HasPrefix(state.Core.BootID, strconv.Itoa(state.Core.PID)+":") &&
-		state.Core.Version == catalog.ManagementUpdateCoreVersion && state.Core.BinarySHA256 == coreHash && digestPattern.MatchString(state.Core.ConfigSHA256) && state.Core.APIAddress != ""
+		state.Core.Version == coreVersion && state.Core.BinarySHA256 == coreHash && digestPattern.MatchString(state.Core.ConfigSHA256) && state.Core.APIAddress != ""
 }
 
 func (s *Service) persistManagementUpdate(ctx context.Context, id string, r managementUpdateResult, progress int) error {

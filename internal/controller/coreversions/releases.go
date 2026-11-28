@@ -27,14 +27,16 @@ type Version struct {
 	ReleaseID    int64  `json:"release_id"`
 }
 type Versions struct {
-	Versions         []Version                   `json:"versions"`
-	ReadAt           time.Time                   `json:"read_at"`
-	Bootstrap        map[string]BootstrapVersion `json:"bootstrap,omitempty"`
-	ManagementUpdate *ManagementUpdateVersion    `json:"management_update,omitempty"`
+	Versions          []Version                   `json:"versions"`
+	ReadAt            time.Time                   `json:"read_at"`
+	Bootstrap         map[string]BootstrapVersion `json:"bootstrap,omitempty"`
+	ManagementUpdate  *ManagementUpdateVersion    `json:"management_update,omitempty"`
+	ManagementUpdates []ManagementUpdateVersion   `json:"management_updates,omitempty"`
 }
 type ManagementUpdateVersion struct {
 	NodeRelease       string `json:"node_release"`
 	SourceNodeRelease string `json:"source_node_release"`
+	CoreVersion       string `json:"core_version,omitempty"`
 }
 type BootstrapVersion struct {
 	NodeRelease string `json:"node_release"`
@@ -70,8 +72,15 @@ func listVersions(coreType string) Versions {
 	}
 	result := Versions{Versions: versions, ReadAt: time.Now().UTC()}
 	if coreType == catalog.SingBox {
-		source, _ := catalog.BootstrapNodeRelease(coreType, catalog.ManagementUpdateCoreVersion)
-		result.ManagementUpdate = &ManagementUpdateVersion{NodeRelease: catalog.ManagementUpdateNodeRelease, SourceNodeRelease: source}
+		for _, pair := range catalog.ManagementUpdatePairs() {
+			option := ManagementUpdateVersion{NodeRelease: pair.NodeRelease, SourceNodeRelease: pair.SourceNodeRelease}
+			if pair.NodeRelease == catalog.LegacyManagementUpdateNodeRelease {
+				legacy := option
+				result.ManagementUpdate = &legacy
+			}
+			option.CoreVersion = pair.CoreVersion
+			result.ManagementUpdates = append(result.ManagementUpdates, option)
+		}
 	}
 	return result
 }

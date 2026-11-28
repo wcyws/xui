@@ -27,6 +27,7 @@ import (
 	"github.com/wcyws/xui/internal/contracts/command"
 	catalog "github.com/wcyws/xui/internal/contracts/coreversions"
 	contracttask "github.com/wcyws/xui/internal/contracts/task"
+	"github.com/wcyws/xui/internal/controller/app/spa"
 	"github.com/wcyws/xui/internal/controller/bootstrap"
 	storecore "github.com/wcyws/xui/internal/controller/store/core"
 	storetasks "github.com/wcyws/xui/internal/controller/store/tasks"
@@ -39,16 +40,41 @@ const proofSourceTag = "v0.1.7-pm07.16"
 const proofSourceCommit = "ce104e1782d2ab81ccac18d5369db28c8efb179f"
 const proofReleaseRepo = "wcyws/xui-releases"
 
+type managementProofPair struct {
+	sourceTag, sourceCommit, sourceMetadata string
+	sourceID                                int64
+	targetTag, coreVersion, coreSHA256      string
+}
+
+func TestManagementUpdateHTTPProduction(t *testing.T) {
+	testManagementUpdateHTTPProduction(t, managementProofPair{
+		sourceTag: proofSourceTag, sourceCommit: proofSourceCommit, sourceID: 461221102,
+		targetTag: "management-v0.1.7-pm07.17", coreVersion: "1.14.5",
+		coreSHA256: "c90cb751197910feabc43026491e451b8ed1800ef7d493d1e31cd32a0b6a4383",
+	})
+}
+
+func TestManagementUpdateExistingSingBoxHTTPProduction(t *testing.T) {
+	testManagementUpdateHTTPProduction(t, managementProofPair{
+		sourceTag: "v0.1.7-pm07.7", sourceCommit: "c71dec65709e8374673db64ee56186e75e7e12c4",
+		sourceMetadata: "beceffcb5ef9c1bfdb498abf738de8a25eedda73", sourceID: 457629666,
+		targetTag: "management-v0.1.7-pm07.18", coreVersion: "1.14.4",
+		coreSHA256: "1264361b5f8868c8768f7555d3e77e20118bf503c41ac08bb290a0d99056aa3a",
+	})
+}
+
 // Build and start the production Controller against real SQLite and authenticated
 // loopback SSH. GitHub release responses are explicitly supplied by the test.
 // The default remote receipt is synthetic. The optional isolated runner executes
 // the exact command and stdin instead, through a separate private Node root.
-func TestManagementUpdateHTTPProduction(t *testing.T) {
+func testManagementUpdateHTTPProduction(t *testing.T, pair managementProofPair) {
+	t.Helper()
 	ctx, cancel := context.WithCancel(t.Context())
 	defer cancel()
 	proofDir := os.Getenv("XUI_MANAGEMENT_PROOF_DIR")
 	runner := os.Getenv("XUI_MANAGEMENT_NODE_RUNNER")
 	installOnly := os.Getenv("XUI_MANAGEMENT_INSTALL_ONLY") == "1"
+	browser := os.Getenv("XUI_MANAGEMENT_BROWSER_RUNNER")
 	must := func(err error) {
 		t.Helper()
 		if err != nil {
@@ -61,22 +87,17 @@ func TestManagementUpdateHTTPProduction(t *testing.T) {
 			must(os.WriteFile(filepath.Join(proofDir, name), raw, 0600))
 		}
 	}
-	oldRelease := makeManagementProofRelease(proofSourceTag, proofSourceCommit, 461221102, nil)
-	newRelease := makeManagementProofRelease(catalog.ManagementUpdateNodeRelease, strings.Repeat("a", 40), 44017, nil)
+	oldRelease := makeManagementProofRelease(pair.sourceTag, pair.sourceCommit, pair.sourceID, nil)
+	newRelease := makeManagementProofRelease(pair.targetTag, strings.Repeat("a", 40), 44017, nil)
 	if runner != "" {
-		for _, release := range []*managementProofRelease{&oldRelease, &newRelease} {
-			prefix := filepath.Join(proofDir, "assets", release.tag)
-			digests := map[string]string{}
-			for _, asset := range []string{"xnode", "xnode-agent"} {
-				file := fmt.Sprintf("%s-%s-linux-amd64", asset, release.tag)
-				hash, err := install.FileSHA256(filepath.Join(prefix, file))
-				must(err)
-				digests[file] = hash
-			}
-			*release = makeManagementProofRelease(release.tag, release.source, release.id, digests)
-		}
+		oldRelease = makeManagementProofRelease(oldRelease.tag, oldRelease.source, oldRelease.id, managementProofDigests(t, proofDir, oldRelease.tag))
+		newRelease = makeManagementProofRelease(newRelease.tag, newRelease.source, newRelease.id, managementProofDigests(t, proofDir, newRelease.tag))
+	}
+	if pair.sourceMetadata != "" {
+		oldRelease.metadata = pair.sourceMetadata
 	}
 	var releaseAvailable atomic.Bool
+	var wrongSourceID atomic.Bool
 	var releaseReads atomic.Int32
 	releaseTransport := managementProofTransport(func(r *http.Request) (*http.Response, error) {
 		if r.URL.Path == "/repos/"+proofReleaseRepo+"/releases/tags/"+newRelease.tag && !releaseAvailable.Load() {
@@ -84,7 +105,11 @@ func TestManagementUpdateHTTPProduction(t *testing.T) {
 		}
 		if r.URL.Host == "api.github.com" || r.URL.Host == "github.com" {
 			releaseReads.Add(1)
-			for _, release := range []managementProofRelease{oldRelease, newRelease} {
+			source := oldRelease
+			if wrongSourceID.Load() {
+				source.id++
+			}
+			for _, release := range []managementProofRelease{source, newRelease} {
 				if body, ok := release.response(r.URL.String()); ok {
 					return proofHTTPResponse(200, body), nil
 				}
@@ -117,12 +142,23 @@ func TestManagementUpdateHTTPProduction(t *testing.T) {
 		frozen := bytes.SplitN(stdin, []byte("<<'XUI_FROZEN_INPUT'\n"), 2)
 		var input install.ManagementUpdateInput
 		if len(frozen) != 2 || json.Unmarshal(bytes.SplitN(frozen[1], []byte("\n"), 2)[0], &input) != nil ||
-			input.NodeID != nodeID || input.SourceRelease != proofSourceTag || input.NodeRelease != newRelease.tag ||
+			input.NodeID != nodeID || input.SourceRelease != pair.sourceTag || input.NodeRelease != newRelease.tag ||
 			input.SourceAgentSHA256 != oldRelease.digest("xnode-agent", "amd64") || input.SourceCLISHA256 != oldRelease.digest("xnode", "amd64") ||
 			input.AgentSHA256 != newRelease.digest("xnode-agent", "amd64") || input.CLISHA256 != newRelease.digest("xnode", "amd64") ||
 			!bytes.Contains(stdin, []byte(`--proto '=https' --proto-redir '=https'`)) || !bytes.Contains(stdin, []byte(`update-managed --json`)) {
 			t.Error("SSH did not receive the exact paired frozen update")
 			return "", nil, 1
+		}
+		if number == 1 {
+			parts := strings.Split(string(stdin), "<<'XUI_FROZEN_INPUT'\n")
+			var arm64 install.ManagementUpdateInput
+			if len(parts) != 3 || json.Unmarshal([]byte(strings.SplitN(parts[2], "\n", 2)[0]), &arm64) != nil ||
+				arm64.ManagementUpdateIdentity != input.ManagementUpdateIdentity ||
+				arm64.SourceCLISHA256 != oldRelease.digest("xnode", "arm64") || arm64.SourceAgentSHA256 != oldRelease.digest("xnode-agent", "arm64") ||
+				arm64.CLISHA256 != newRelease.digest("xnode", "arm64") || arm64.AgentSHA256 != newRelease.digest("xnode-agent", "arm64") {
+				t.Error("arm64 download did not receive the same frozen management identity and native digests")
+				return "", nil, 1
+			}
 		}
 		if runner != "" && !installOnly && number <= 2 {
 			stdout, stderr, status := runManagementProofCommand(ctx, runner, cmd, stdin)
@@ -133,7 +169,7 @@ func TestManagementUpdateHTTPProduction(t *testing.T) {
 		if number == 3 {
 			return "", nil, -1
 		}
-		r := makeManagementProofReceipt(input, oldRelease, newRelease)
+		r := makeManagementProofReceipt(input, oldRelease, newRelease, pair.coreVersion, pair.coreSHA256)
 		if number == 2 {
 			r.Outcome, r.Phase, r.ErrorCode = "failed", "management-preflight", "management_update.management-preflight_failed"
 			r.AgentReplaced, r.RestartRequested, r.CLIReplaced, r.After = false, false, false, nil
@@ -143,6 +179,9 @@ func TestManagementUpdateHTTPProduction(t *testing.T) {
 			r.After.CLI = r.Before.CLI
 		} else if number == 5 {
 			r.After.Loaded.SHA256 = r.Before.Loaded.SHA256
+		} else if number == 6 {
+			r.Before.Core.Version = "1.14.5"
+			r.Before.Core.BinarySHA256 = "c90cb751197910feabc43026491e451b8ed1800ef7d493d1e31cd32a0b6a4383"
 		}
 		status := 0
 		if r.Outcome != "updated" {
@@ -165,7 +204,12 @@ func TestManagementUpdateHTTPProduction(t *testing.T) {
 	codec, err := LoadControllerSecretCodec(config)
 	must(err)
 	server := managementProofServer{ready: make(chan *httptest.Server, 1)}
-	controller, err := BuildController(Dependencies{DB: db, SecretCodec: codec, SPA: http.NotFoundHandler(), HTTPServer: server})
+	spaHandler := http.NotFoundHandler()
+	if browser != "" {
+		spaHandler, err = spa.NewHandler()
+		must(err)
+	}
+	controller, err := BuildController(Dependencies{DB: db, SecretCodec: codec, SPA: spaHandler, HTTPServer: server})
 	must(err)
 	originalTransport := http.DefaultTransport
 	http.DefaultTransport = releaseTransport
@@ -243,14 +287,22 @@ func TestManagementUpdateHTTPProduction(t *testing.T) {
 	priorPath := "/api/v1/tasks/" + prior.ID
 	priorBefore := request("prior-task-before", "GET", priorPath, "", 200)
 
+	type choice struct {
+		NodeRelease       string `json:"node_release"`
+		SourceNodeRelease string `json:"source_node_release"`
+		CoreVersion       string `json:"core_version,omitempty"`
+	}
 	var versions struct {
-		ManagementUpdate struct {
-			NodeRelease string `json:"node_release"`
-		} `json:"management_update"`
+		ManagementUpdate  choice   `json:"management_update"`
+		ManagementUpdates []choice `json:"management_updates"`
 	}
 	must(json.Unmarshal(request("versions", "GET", "/api/v1/core/versions?core=sing-box", "", 200), &versions))
-	if versions.ManagementUpdate.NodeRelease != newRelease.tag {
-		t.Fatal("read side did not advertise exact candidate")
+	if versions.ManagementUpdate != (choice{"management-v0.1.7-pm07.17", "v0.1.7-pm07.16", ""}) ||
+		!reflect.DeepEqual(versions.ManagementUpdates, []choice{
+			{"management-v0.1.7-pm07.17", "v0.1.7-pm07.16", "1.14.5"},
+			{"management-v0.1.7-pm07.18", "v0.1.7-pm07.7", "1.14.4"},
+		}) {
+		t.Fatalf("unexpected fixed management choices: %+v", versions)
 	}
 	request("unconfirmed", "POST", updatePath, body, 409)
 	if len(fixture.observed()) != 0 || releaseReads.Load() != 0 {
@@ -260,6 +312,7 @@ func TestManagementUpdateHTTPProduction(t *testing.T) {
 	trustBefore, err := controller.nodeRepository.ReadSSHTrust(ctx, nodeID)
 	must(err)
 	request("wrong-tag", "POST", updatePath, `{"node_release":"v0.1.7-pm07.17"}`, 400)
+	request("unknown-management-tag", "POST", updatePath, `{"node_release":"management-v0.1.7-pm07.19"}`, 400)
 	request("extra-field", "POST", updatePath, `{"node_release":"`+newRelease.tag+`","force":true}`, 400)
 	request("duplicate-field", "POST", updatePath, `{"node_release":"`+newRelease.tag+`","node_release":"`+newRelease.tag+`"}`, 400)
 	request("selector", "POST", updatePath+"?core=sing-box", body, 400)
@@ -276,6 +329,12 @@ func TestManagementUpdateHTTPProduction(t *testing.T) {
 		t.Fatal("invalid input reached release resolution")
 	}
 	request("unavailable-release", "POST", updatePath, body, 503)
+	if pair.sourceMetadata != "" {
+		releaseAvailable.Store(true)
+		wrongSourceID.Store(true)
+		request("wrong-source-release", "POST", updatePath, body, 503)
+		wrongSourceID.Store(false)
+	}
 	all, err := repo.List(ctx, contracttask.TaskFilter{NodeID: nodeID})
 	must(err)
 	if commands.Load() != 0 || len(all) != 1 || all[0].ID != prior.ID {
@@ -290,6 +349,28 @@ func TestManagementUpdateHTTPProduction(t *testing.T) {
 		}
 	}
 	releaseAvailable.Store(true)
+	var browserAcceptance json.RawMessage
+	if browser != "" {
+		request("", "PATCH", nodePath+"/draft", `{"core":{"core_type":"sing-box","target_version":"`+pair.coreVersion+`","api_address":"127.0.0.1:15900"}}`, 200)
+		var stderr bytes.Buffer
+		proc := exec.CommandContext(ctx, browser, httpServer.URL, nodeID, newRelease.tag)
+		proc.Stderr = &stderr
+		raw, err := proc.Output()
+		record("browser-acceptance.json", raw)
+		record("browser.stderr", stderr.Bytes())
+		if err != nil {
+			t.Fatalf("browser management update: %v, %s", err, &stderr)
+		}
+		var envelope struct {
+			OK   bool            `json:"ok"`
+			Data json.RawMessage `json:"data"`
+		}
+		must(json.Unmarshal(raw, &envelope))
+		if !envelope.OK || len(envelope.Data) == 0 {
+			t.Fatalf("browser did not receive HTTP acceptance: %s", raw)
+		}
+		browserAcceptance = envelope.Data
+	}
 	waitForTask := func(name, id, status, phase string) json.RawMessage {
 		t.Helper()
 		getPath := "/api/v1/tasks/" + id
@@ -312,7 +393,11 @@ func TestManagementUpdateHTTPProduction(t *testing.T) {
 	}
 	update := func(name, status, phase, outcome string) string {
 		t.Helper()
-		accepted := request(name+"-accepted", "POST", updatePath, body, 202)
+		accepted := browserAcceptance
+		if accepted == nil {
+			accepted = request(name+"-accepted", "POST", updatePath, body, 202)
+		}
+		browserAcceptance = nil
 		var task contracttask.Task
 		must(json.Unmarshal(accepted, &task))
 		if task.Kind != bootstrap.ManagementUpdateTaskKind || task.NodeID == nil || *task.NodeID != nodeID || task.Status != contracttask.StatusQueued {
@@ -321,12 +406,23 @@ func TestManagementUpdateHTTPProduction(t *testing.T) {
 		terminal := waitForTask(name+"-final", task.ID, status, phase)
 		var result struct {
 			Payload struct {
+				PlanID  string                           `json:"plan_id"`
+				Source  bootstrap.Release                `json:"source"`
+				Target  bootstrap.Release                `json:"target"`
 				Outcome string                           `json:"outcome"`
 				Receipt *install.ManagementUpdateReceipt `json:"receipt"`
 			} `json:"payload"`
 		}
+		must(json.Unmarshal(accepted, &result))
+		frozen := result.Payload
 		must(json.Unmarshal(terminal, &result))
-		if result.Payload.Outcome != outcome || outcome == "updated" && (result.Payload.Receipt == nil || result.Payload.Receipt.OperationID != task.ID) {
+		p := result.Payload
+		if p.PlanID == "" || p.Source.Tag != pair.sourceTag || p.Source.Commit != pair.sourceCommit || p.Source.ID != pair.sourceID ||
+			p.Source.MetadataCommit != oldRelease.metadata || p.Target.Tag != pair.targetTag ||
+			p.PlanID != frozen.PlanID || !reflect.DeepEqual(p.Source, frozen.Source) || !reflect.DeepEqual(p.Target, frozen.Target) ||
+			p.Outcome != outcome || outcome == "updated" && (p.Receipt == nil || p.Receipt.OperationID != task.ID || p.Receipt.PlanID != p.PlanID ||
+			p.Receipt.Before == nil || p.Receipt.After == nil || p.Receipt.Before.Core == nil || p.Receipt.After.Core == nil ||
+			p.Receipt.Before.Core.Version != pair.coreVersion || p.Receipt.Before.Core.BinarySHA256 != pair.coreSHA256 || *p.Receipt.Before.Core != *p.Receipt.After.Core) {
 			t.Fatalf("wrong persisted outcome: %s", terminal)
 		}
 		return task.ID
@@ -364,7 +460,7 @@ func TestManagementUpdateHTTPProduction(t *testing.T) {
 				verified[file.Path] = *file.SHA256
 			}
 		}
-		if files.NodeID != nodeID || len(verified) != 2 || verified[singbox.BinaryPath("", "1.14.5")] != "c90cb751197910feabc43026491e451b8ed1800ef7d493d1e31cd32a0b6a4383" ||
+		if files.NodeID != nodeID || len(verified) != 2 || verified[singbox.BinaryPath("", pair.coreVersion)] != pair.coreSHA256 ||
 			verified[singbox.BinaryPath("", "1.14.6")] != "b25ff28e2c9e90e1d2f201736d156200f2d5cd22ce98578e40bdbb6c2cfc31d2" {
 			t.Fatalf("unexpected independent installed-file observation: %s", known)
 		}
@@ -384,6 +480,11 @@ func TestManagementUpdateHTTPProduction(t *testing.T) {
 	update("lost-receipt", "failed", "unknown", "unknown")
 	update("known-partial", "failed", "management-cli-publish", "partial")
 	update("wrong-loaded-digest", "failed", "unknown", "unknown")
+	wantCommands := int32(5)
+	if pair.coreVersion == "1.14.4" {
+		update("wrong-core-receipt", "failed", "unknown", "unknown")
+		wantCommands++
+	}
 	if current := request("prior-task", "GET", priorPath, "", 200); !bytes.Equal(priorBefore, current) {
 		t.Fatal("original bootstrap Task changed")
 	}
@@ -393,7 +494,7 @@ func TestManagementUpdateHTTPProduction(t *testing.T) {
 		t.Fatal("original confirmed SSH trust changed")
 	}
 	logs("prior-logs", prior.ID)
-	if commands.Load() != 5 {
+	if commands.Load() != wantCommands {
 		t.Fatalf("unexpected management execution count: %d", commands.Load())
 	}
 	for _, observed := range fixture.observed() {
@@ -412,7 +513,7 @@ func TestManagementUpdateHTTPProduction(t *testing.T) {
 	recovered, err := repo.Get(t.Context(), interrupted.ID)
 	must(err)
 	if recovered.Status != contracttask.StatusFailed || recovered.Phase != "unknown" || recovered.Progress != 17 ||
-		!bytes.Contains(recovered.Payload, []byte(`"error_code":"management_update.process_interrupted"`)) || commands.Load() != 5 {
+		!bytes.Contains(recovered.Payload, []byte(`"error_code":"management_update.process_interrupted"`)) || commands.Load() != wantCommands {
 		t.Fatalf("interrupted Task was not classified at startup, or command replayed: %+v", recovered)
 	}
 	raw, err := json.Marshal(recovered)
@@ -484,6 +585,25 @@ func (r *managementProofRelease) addAsset(name, digest string, size int) {
 		"browser_download_url": "https://github.com/" + proofReleaseRepo + "/releases/download/" + r.tag + "/" + name})
 }
 
+func managementProofDigests(t *testing.T, proofDir, tag string) map[string]string {
+	t.Helper()
+	digests := map[string]string{}
+	for _, arch := range []string{"amd64", "arm64"} {
+		for _, binary := range []string{"xnode", "xnode-agent"} {
+			name := fmt.Sprintf("%s-%s-linux-%s", binary, tag, arch)
+			hash, err := install.FileSHA256(filepath.Join(proofDir, "assets", tag, name))
+			if arch == "arm64" && os.IsNotExist(err) {
+				continue // The original optional runner only stages amd64.
+			}
+			if err != nil {
+				t.Fatal(err)
+			}
+			digests[name] = hash
+		}
+	}
+	return digests
+}
+
 func (r managementProofRelease) digest(binary, arch string) string {
 	for _, asset := range r.assets {
 		if asset["name"] == binary+"-"+r.tag+"-linux-"+arch {
@@ -512,10 +632,9 @@ func (r managementProofRelease) response(url string) ([]byte, bool) {
 	return raw, true
 }
 
-func makeManagementProofReceipt(in install.ManagementUpdateInput, old, target managementProofRelease) install.ManagementUpdateReceipt {
+func makeManagementProofReceipt(in install.ManagementUpdateInput, old, target managementProofRelease, coreVersion, coreHash string) install.ManagementUpdateReceipt {
 	const arch = "amd64"
-	asset, _ := catalog.LookupAsset(catalog.SingBox, "1.14.5", arch)
-	core := &singbox.Runtime{PID: 707, Version: "1.14.5", BootID: "707:527", BinarySHA256: asset.BinarySHA256, ConfigSHA256: strings.Repeat("c", 64), APIAddress: "127.0.0.1:15900"}
+	core := &singbox.Runtime{PID: 707, Version: coreVersion, BootID: "707:527", BinarySHA256: coreHash, ConfigSHA256: strings.Repeat("c", 64), APIAddress: "127.0.0.1:15900"}
 	now := time.Now().UTC()
 	state := func(release managementProofRelease, pid int, inode uint64) *install.ManagementState {
 		cli := install.ManagementBinary{Path: path.Join("/usr/local/bin", "xnode"), Version: release.tag, SHA256: release.digest("xnode", arch)}
