@@ -32,7 +32,9 @@ HY2有序UDP mask已接通同次Clients native/ZIP，#2228 Lichen/独立Garnet�
 
 ## 当前协调与工作方式
 
-11 月 28 日北京时间 23:11 恢复原 #1403 和 PM07/#2271，连续推进至 11 月 29 日 11:11。次日测试交付以可获取安装包、实际安装并验证的双稳定版为准。已核上游 Xray v26.11.9、sing-box v1.14.6，原 #2273 集成 sing-box 稳定版的正式下发、运行及业务代理。现有 Alpine `.37` 是已交付的公共简中面板版本。在 Linux amd64 Docker 宿主执行发行页的一条安装命令，打开 `http://127.0.0.1:18032/nodes`。管理员可从空库接入远端、测试 SSH、按需初始化，在同行看用量，保存配置并显式下发，从节点运行修订核对结果。原固定版已独立验证 11 个中文入口的桌面和手机布局及 Xray 中心代理 HTTP 204。新版运行总览卡将检查动作放到卡顶，保存后立即检查可打开同次任务及日志。实际 .37 成品在 1440px 和 390px 打开过该卡；PM16 的独立任务如实显示客户端不可用。DD 重装与恢复、Cloudflare 记录与代理开关、测试 CA 签发与离线续期沿用各自独验。PM07 在原 #2271 保管 sing-box 正式计量差异。成品验收后在原 #1403 更新正式测试件及部署说明。[夜间用户原话](../archive/2026-11-21_USER_RESUME_AUTONOMY.md#11-月-28-日夜间的双稳定版成品) · [安装命令](https://github.com/wcyws/xui/releases/tag/controller-2273-dual-core.37) · [管理员指南与分项实测](https://github.com/wcyws/xui/issues/1403#issuecomment-7078528122) · [探针卡截图与任务](https://github.com/wcyws/xui/issues/2312) · [停止条件原话](../archive/2026-11-21_USER_RESUME_AUTONOMY.md#11-月-24-日的中心镜像与用户测试)
+11 月 29 日已交付双稳定版 Alpine 中心 `.38`，原 #1403 等待用户测试。在 Linux amd64 Docker 宿主运行发行页的一条安装命令，打开 `http://127.0.0.1:18032/nodes`。原 PM07 已用同一固定资产从空库走过中文节点接入、SSH 测试、标准初始化、配置保存和显式下发。官方 Xray 26.11.9 与 sing-box 1.14.6 均实际运行，经各自修订的中心代理检查均返回 HTTP 204。sing-box 管理健康样本领先中心接收 4.207–4.721 毫秒，综合探测任务保留失败。两套独立节点身份在同一授权来宾分时实测，跨节点用户流量和中心累计相符；原两处试用和测试现场已归还。[安装命令](https://github.com/wcyws/xui/releases/tag/controller-2273-dual-core.38) · [管理员指南](https://github.com/wcyws/xui/issues/1403#issuecomment-7078528122) · [实机证据与版本范围](https://github.com/wcyws/xui/issues/2271#issuecomment-7242938860) · [用户测试停止点](../archive/2026-11-21_USER_RESUME_AUTONOMY.md#11-月-24-日的中心镜像与用户测试)
+
+公共简中面板沿用已验收的 11 个中文入口、桌面和手机布局及运行总览探针卡。DD 重装与恢复、Cloudflare 记录与代理开关、测试 CA 签发与离线续期的分版实测见原管理员指南。[公共界面和截图](https://github.com/wcyws/xui/issues/2312) · [分版实测](https://github.com/wcyws/xui/issues/1403#issuecomment-7078528122)
 
 当前面向用户的交付为 PM00 集成的固定版本一键 Docker 安装与全站简体中文界面。验收从干净安装开始，经过用户在 UI 添加凭据和独立节点、SSH 验证及按需初始化，到配置保存、应用及真实回读。原 #2250 与下列试用继续由原链保管。[部署与节点交付 #2256](https://github.com/wcyws/xui/issues/2256)
 
