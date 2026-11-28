@@ -1,15 +1,15 @@
-import { useEffect, useRef, useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { useApiClient } from '../api';
-import type { NodeHealthCard, ProbeSelection } from '../api/types';
+import type { NodeHealthCard, ProbeRecord, ProbeSelection } from '../api/types';
 
-export function ProbeSelections({ card, onSaved }: { card: NodeHealthCard; onSaved: () => void }) {
+export function ProbeSelections({ card, onSaved }: { card: NodeHealthCard; onSaved: (records: ProbeRecord[]) => void }) {
   const client = useApiClient();
   const [editing, setEditing] = useState(false);
   const [selections, setSelections] = useState<ProbeSelection[]>([]);
   const [pending, setPending] = useState(false);
   const [error, setError] = useState('');
   const generation = useRef(0);
-  useEffect(() => () => { generation.current++; }, [client, card.node_id]);
+  useLayoutEffect(() => () => { generation.current++; }, [client, card.node_id]);
   function update(inbound: string, patch: Partial<ProbeSelection>) {
     generation.current++;
     setSelections(old => old.map(s => s.inbound_id === inbound ? { ...s, ...patch } : s));
@@ -21,7 +21,7 @@ export function ProbeSelections({ card, onSaved }: { card: NodeHealthCard; onSav
     if (token !== generation.current) return;
     setPending(false);
     if (!result.ok) { setError(result.error.message); return; }
-    setEditing(false); onSaved();
+    setEditing(false); onSaved(result.value);
   }
   if (!editing) return <button type="button" onClick={() => { generation.current++; setSelections(card.selections.map(r => structuredClone(r.selection))); setEditing(true); }}>设置代理检查</button>;
   return <fieldset disabled={pending} className="probe-selections">
@@ -42,6 +42,9 @@ export function ProbeSelections({ card, onSaved }: { card: NodeHealthCard; onSav
         </div>}
       </div>;
     })}
+    {selections.filter(s => !card.candidates.some(c => c.inbound_id === s.inbound_id)).map(s => <div key={s.inbound_id} className="panel">
+      <label><input type="checkbox" checked onChange={() => { generation.current++; setSelections(old => old.filter(value => value.inbound_id !== s.inbound_id)); }} />已保存的入口 {s.inbound_id} 已不在当前草稿中，可取消勾选，保存后停止监测。</label>
+    </div>)}
     {error && <p role="alert">{error}</p>}
     <button type="button" disabled={selections.some(s => !s.client_id || !s.advertised.host || s.advertised.port < 1 || s.advertised.port > 65535)} onClick={() => void save()}>保存监测设置</button>
     <button type="button" onClick={() => { generation.current++; setEditing(false); }}>取消</button>
