@@ -21,6 +21,8 @@
 
 独立A与既有B均先同库保存，再由真实Agent同owner用当前source/effective执行F01/F05，Node保存不表示执行完成。`ResolveEligibility`先校验完整raw，再覆盖最近成功收到的A/mode及B；安装前即投影，原Bundle字节保留。独立key缺失才用合法种子，损坏/读取错误不回退；内容ID只关联不排序。mode改变只影响后续增量，历史cycle/lifetime/raw不清。[#2048](../PM10/workers/node-a-auto-cycle.md)显式fixed计划只从独立A进入同库，旧严格4/7字段Bundle不携带或改动计划，Apply/重建保最近关联进度；到期提交后仍由原owner按当前A/最近B/expiry执行，不解除blocked或重建未知可信窗口。永久owner仍PM08，合同与证明见[唯一任务](../PM10/workers/explicit-policy-entry.md)。
 
+已管 sing-box 使用同一独立 A 保存入口，与部署候选共用 ApplyService 的独占锁。管理 .21 在已存 A 后返回计量阶段 unavailable，业务配置、运行修订和施限分别按实际链路核验。 [同节点实机](../PM07/workers/sing-box-2271.md#已管-1146-节点的线上额度接收)
+
 ## 任务目标
 
 实现节点Core进程、单运行配置状态、Bundle检查/应用与deployment IPC。

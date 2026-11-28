@@ -32,7 +32,7 @@ RunAgent把同库原HealthService绑定为可缺 `management_health` collector�
 
 ## 显式策略入口 #1811
 
-生产`traffic.policy.apply`薄adapter与deploy/eligibility/ticker进入同一连续owner，接受后排空再关同库DB。独立A写`traffic.node_quota`，没有完整source也可保存但执行unavailable；后续原Push可建立运行窗口。公共InitNode仅在可证明新建的私有状态完成migration/meta及准确Node零counter、关闭WAL后无覆盖发布。已有DB沿旧成功语义，历史counter任何字段不变、缺行不补0；空boot表示未采样。配置writer/完整Bootstrap未扩。永久owner仍PM01，合同与证明见[唯一任务](../PM10/workers/explicit-policy-entry.md)。
+Xray 的生产 `traffic.policy.apply` 与 deploy、eligibility、ticker 进入同一连续 owner，接受后排空再关同库 DB。没有完整业务来源也可保存独立 A，执行为 unavailable，后续原 Push 可建立运行窗口。已管 sing-box 的管理 .21 在原 registry 注册同一命令，与 deploy.apply 共用现有独占锁和同库，使用相同目标校验与持久入口。回执分别给出已收 A 和计量不可用；业务内核及周期执行待相应真实来源。公共 InitNode 只在可证明新建的私有状态完成迁移、Meta 及准确 Node 零计数，关闭 WAL 后无覆盖发布。已有库沿原成功语义，保留历史计数及缺行，空 boot 表示未采样。 [独立 A 合同](../PM10/workers/explicit-policy-entry.md) · [sing-box 实机](../PM07/workers/sing-box-2271.md#已管-1146-节点的线上额度接收)
 
 ## 任务目标
 

@@ -135,7 +135,7 @@
 
 ### 已纳管节点管理组件更新
 
-`POST /api/v1/nodes/{id}/management/update` 只接受 `{node_release}`。固定候选 `.17` 匹配 `v0.1.7-pm07.16` 与官件 1.14.5，固定候选 `.18` 匹配 `v0.1.7-pm07.7` 与官件 1.14.4。`.19` 从 `management-v0.1.7-pm07.18` 与实际运行的 1.14.4 更新，通过管理发行解析核源 `.18` 的固定发行 ID、源码、tag metadata 与资产。受理前验证已有 Node、已确认的 SSH 配对和源/目标可信发布，HTTP 202 返回 `node.management.update`。任务只向原受理时的配对发命令。节点按架构下载并逐件校验，在实际源程序、同身份及正在运行的官方 Core 通过核验后更新 CLI 和实际加载的 Agent，回读健康与同一 Core 代际。Task 保留冻结来源、阶段、实际结果及安全回执，结果未知沿原 ID 读回并核现场。管理专用标签独立于普通 Bootstrap/DD。 [原 .16 配对](../pm/PM07/workers/sing-box-managed-install-5734.md) · [现有 .7 配对](../pm/PM07/workers/sing-box-existing-node-5752.md) · [接续 .18 的管理观察](../pm/PM07/workers/sing-box-2271.md#同节点的-sing-box-1146-管理观察与组件更新)
+`POST /api/v1/nodes/{id}/management/update` 只接受 `{node_release}`。固定候选 `.17` 匹配 `v0.1.7-pm07.16` 与官件 1.14.5，固定候选 `.18` 匹配 `v0.1.7-pm07.7` 与官件 1.14.4。`.19` 从 `management-v0.1.7-pm07.18` 与实际运行的 1.14.4 更新，通过管理发行解析核源 `.18` 的固定发行 ID、源码、tag metadata 与资产。`.21` 从已管 `bootstrap-v0.1.7-pm07.20` 及在役官方 1.14.6 更新，复用引导发行的精确可信来源及管理更新验证。受理前验证已有 Node、已确认的 SSH 配对和源/目标可信发布，HTTP 202 返回 `node.management.update`。任务只向原受理时的配对发命令。节点按架构下载并逐件校验，在实际源程序、同身份及正在运行的官方 Core 通过核验后更新 CLI 和实际加载的 Agent，回读健康与同一 Core 代际。Task 保留冻结来源、阶段、实际结果及安全回执，结果未知沿原 ID 读回并核现场。管理专用标签独立于普通 Bootstrap/DD。 [原 .16 配对](../pm/PM07/workers/sing-box-managed-install-5734.md) · [现有 .7 配对](../pm/PM07/workers/sing-box-existing-node-5752.md) · [接续 .18 的管理观察](../pm/PM07/workers/sing-box-2271.md#同节点的-sing-box-1146-管理观察与组件更新) · [接续 .20 的节点额度接收](../pm/PM07/workers/sing-box-2271.md#已管-1146-节点的线上额度接收)
 
 ### 正常 Core 版本更新 #2165
 
@@ -690,7 +690,7 @@ safe data仍精确 `node_id/policy_id/saved/applicability/execution/enforcement/
 
 #2160原snapshot的可缺 `node_a_cycle` 九字段不变，reset_policy按同一四kind解码；Controller详情二次安全投影fixed interval为精确十进制string，日历仅kind/first_reset_at两键，绝不输出interval_seconds:0。缺/null/畸形独立段沿原安全unknown/error，不从中心plan补历史或以complete确认当前执行；外层snapshot/traffic.policy.apply route、command、legacy request/received与原其他段保持。
 
-`traffic.policy.apply` / `traffic.eligibility.apply` 的领域adapter顺序为 N08-F04 持久化最新策略 → N06-F01 评估 → N06-F05 实际执行。普通配置Apply在检查成功后才提交本次匹配策略；不能借该独立策略入口提前提交尚未通过检查的Bundle。节点返回真实执行结果，失败不冒充已限制。
+Xray 的 `traffic.policy.apply` 与 `traffic.eligibility.apply` 经 N08-F04 持久化最新策略，再由 N06-F01 评估和 N06-F05 实际执行。已管 sing-box 的管理 .21 接通相同 `traffic.policy.apply`、目标校验和 N08-F04 保存，与部署候选共用现有独占锁。已收 A 回执为 `saved:true/applicability:unknown/execution:unavailable/failure_phase:accounting`，enforcement 与 recovery 为 null，原 CLI 非零并保留与该内容 ID 匹配的失败 data。计划与周期关联按原入口保存，当前官件无可恢复计量，未进行周期提交或施限。普通配置 Apply 在检查成功后才提交本次匹配策略。 [sing-box 接收、实际限制与版本](../pm/PM07/workers/sing-box-2271.md#已管-1146-节点的线上额度接收)
 
 中心C23-F12 → C05-F04 Run（固定命令与JSON stdin）→ traffic.eligibility.apply；证书 Issue 的原Task handler内策略分支C21-F06 → C05-F04 Run → cert.policy.apply，收到后同handler再执行cert.issue；Renew仅携profile_id/force:true执行cert.renew。没有证书SFTP上传或独立policy REST/Task。系统模板C25-F10在中心解析已选模板后复用system.command，不增加通用执行框架。
 

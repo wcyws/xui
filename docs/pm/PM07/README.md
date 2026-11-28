@@ -4,6 +4,8 @@
 
 PM07-sing-box-2271 直属 SUPERVISOR，在唯一产品分支 `codex/pm07-sing-box-2271` 集成。用户从固定安装包进入中文中心，为独立节点接入、初始化，保存并显式应用普通 sing-box 入站，回读同一节点的运行版本和修订，并亲自发起代理验证。[正式任务](https://github.com/wcyws/xui/issues/2271#issuecomment-7122125665) · [本期合同及覆盖](workers/sing-box-2271.md) · [领域跟踪 #7](https://github.com/wcyws/xui/issues/7)
 
+固定 [中心 .32](https://github.com/wcyws/xui/releases/tag/controller-2273-dual-core.32) 已在既有 .20／官方 sing-box 1.14.6 节点从简中中心显式更新至 [管理 .21](https://github.com/wcyws/xui-releases/releases/tag/management-v0.1.7-pm07.21)。在同一节点行保存额度 A 和计量方式后，中心精确读回，Node 持久保存同次策略并返回计量阶段执行不可用。正式可恢复计量、施限与同修订应用仍待证明。 [用户步骤及实机结果](workers/sing-box-2271.md#已管-1146-节点的线上额度接收)
+
 固定 [中心 .31](https://github.com/wcyws/xui/releases/tag/controller-2273-dual-core.31) 与 [公开引导组件 .20](https://github.com/wcyws/xui-releases/releases/tag/bootstrap-v0.1.7-pm07.20) 已在 Debian 12 amd64 冷节点从空库简中中心实测。管理员创建凭据和节点、测试 SSH，显式选择官方 1.14.6 与匹配组件后开始初始化，从原任务及「任务记录」读回成功，打开同一节点详情读到实际版本、实例 0 / 0 B 和节点时间。旧 1.14.4/.13、1.14.5/.16、管理组件更新和历史冻结重试依原资格。两现场已归还；正式部署候选和业务应用取原合同。 [固定包步骤与现场](workers/sing-box-2271.md#固定-31-的-sing-box-1146-冷初始化)
 
 固定 [中心 .30](https://github.com/wcyws/xui/releases/tag/controller-2273-dual-core.30) 与 [管理组件 .19](https://github.com/wcyws/xui-releases/releases/tag/management-v0.1.7-pm07.19) 已在同一 Debian 12 amd64 受管节点实测。管理员在简中「内核配置 → 内核版本」选择 `.18 → .19`，确认后从原任务读到实际组件升级成功，原 1.14.4 Core 同代运行。同一节点实际启动官方 1.14.6 后，正常「节点 → 详情」读到版本、实例 0 / 0 B 和节点 UTC；恢复原 .18 与新代 1.14.4 后再次读回。启动及恢复由现场原 binder/systemd 触发，业务应用修订为空。仍须完成正式应用、实际施限和同修订代理。[固定包操作与实证](workers/sing-box-2271.md#同节点的-sing-box-1146-管理观察与组件更新)

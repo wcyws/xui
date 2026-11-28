@@ -755,6 +755,14 @@ PM 用固定 .29 发布包提取的生产程序和官件，在原配对的中心
 
 中心和 Node 发行的精确产品源 `ca4e5fc40c7703805c24603a623bdac514e82f0c`；公开 tag 对应 metadata `b038188e56f89d871e8b54c51644329ce252fdea`。安装资产 `803280844`、139,297,930 B、SHA256 `c225c6ab66fa770ebecb9f4ff3972e4d19c0e9db1899fe32aab26f5df610e478`。两仓 3+6 资产均以官方 HTTPS 完整读回。arm64 已核官方 native、构建及发行件。正式应用、实际施限和同修订中心代理仍沿 [#2271](https://github.com/wcyws/xui/issues/2271)。
 
+## 已管 1.14.6 节点的线上额度接收
+
+升级中心时，保留同一安装目录的 `data/` 和配对密钥，停旧容器并确认退出，按固定 .32 页的一条 Docker 命令安装。从已纳管、使用引导 .20 且实际运行官方 1.14.6 的同一节点进入「内核配置 → 内核版本 → 管理组件配对」，选 `bootstrap-v0.1.7-pm07.20 → management-v0.1.7-pm07.21`，核对并确认，打开原管理更新任务。到「节点 → 同一行更多操作 → 设置节点额度」，填写自己的整数字节和计量方式，点击一次「保存并同步策略」。同一行可看中心读回，编辑框显示同一 Node 是否保存及执行阶段。 [固定 .32 部署及入口](https://github.com/wcyws/xui/releases/tag/controller-2273-dual-core.32) · [公开管理 .21](https://github.com/wcyws/xui-releases/releases/tag/management-v0.1.7-pm07.21)
+
+Debian 12 amd64 上恢复原 .31/.20 已管配对及同一初始化 Task `334f99880d7e09946786e6b5fdf823fe`。首次从简中页面显式保存 `9007199254741773 B`、「仅计出站流量」，PATCH、自动 GET 和中心库同值，Node 六表未变；原 Agent 对该命令返回未注册。升级固定 .32 后，显式管理更新 Task `efb63db4174d1d34a22518d0c5d56274` 显示 `succeeded/completed/updated`，加载 .21 Agent，Core 保同一代及配置。管理员再显式保存同一输入，PATCH 与自动 GET 各 200，同一 Node/内容 ID 的回执为 `saved:true`、`execution:unavailable`、`failure_phase:accounting`。独立读回和关闭后的双库再次核到相同额度及模式，Node 只变已收额度与原周期关联两个 metadata 项；无业务入站、运行修订或实际施限记录。两机已归还。arm64 完成构建和发行资产核验。 [事件和固定版本](https://github.com/wcyws/xui/issues/2271)
+
+管理 .21 沿同一 sing-box `ApplyService` 独占锁串行处理独立 A，复用已经受信的目标校验、原八字段命令回执和 `EligibilityStore.SaveNodeQuota`。当前官件的计量缺口使执行仍停在 accounting，中心在原回执中保留这一失败。有匹配已收策略也不产生运行修订、周期执行或实限。冷引导继续用原 .20 配对，旧固定中心和已装组件用途保持原资格。 [API 与命令合同](../../../catalog/API_COMMANDS.md#已纳管节点管理组件更新) · [既有计量来源证据](#固定官方发行的计量依赖-5415)
+
 ## 两内核覆盖与后继
 
 | 能力 | 现有 Xray | sing-box |
