@@ -135,7 +135,7 @@
 
 ### 已纳管节点管理组件更新
 
-`POST /api/v1/nodes/{id}/management/update` 只接受 `{node_release}`。固定候选 `.17` 匹配 `v0.1.7-pm07.16` 与官件 1.14.5，固定候选 `.18` 匹配 `v0.1.7-pm07.7` 与官件 1.14.4。`.19` 从 `management-v0.1.7-pm07.18` 与实际运行的 1.14.4 更新，通过管理发行解析核源 `.18` 的固定发行 ID、源码、tag metadata 与资产。`.21` 从已管 `bootstrap-v0.1.7-pm07.20` 及在役官方 1.14.6 更新，复用引导发行的精确可信来源及管理更新验证。受理前验证已有 Node、已确认的 SSH 配对和源/目标可信发布，HTTP 202 返回 `node.management.update`。任务只向原受理时的配对发命令。节点按架构下载并逐件校验，在实际源程序、同身份及正在运行的官方 Core 通过核验后更新 CLI 和实际加载的 Agent，回读健康与同一 Core 代际。Task 保留冻结来源、阶段、实际结果及安全回执，结果未知沿原 ID 读回并核现场。管理专用标签独立于普通 Bootstrap/DD。 [原 .16 配对](../pm/PM07/workers/sing-box-managed-install-5734.md) · [现有 .7 配对](../pm/PM07/workers/sing-box-existing-node-5752.md) · [接续 .18 的管理观察](../pm/PM07/workers/sing-box-2271.md#同节点的-sing-box-1146-管理观察与组件更新) · [接续 .20 的节点额度接收](../pm/PM07/workers/sing-box-2271.md#已管-1146-节点的线上额度接收)
+`POST /api/v1/nodes/{id}/management/update` 只接受 `{node_release}`。固定候选 `.17` 匹配 `v0.1.7-pm07.16` 与官件 1.14.5，固定候选 `.18` 匹配 `v0.1.7-pm07.7` 与官件 1.14.4。`.19` 从 `management-v0.1.7-pm07.18` 与实际运行的 1.14.4 更新，通过管理发行解析核源 `.18` 的固定发行 ID、源码、tag metadata 与资产。`.21` 从已管 `bootstrap-v0.1.7-pm07.20` 及在役官方 1.14.6 更新，复用引导发行的精确可信来源及管理更新验证。.22 从实际运行官方 1.14.6 的管理 .21 更新，核对 .21 的固定发行 ID、源码、tag metadata 与两组件摘要。受理前验证已有 Node、已确认的 SSH 配对和源/目标可信发布，HTTP 202 返回 `node.management.update`。任务只向原受理时的配对发命令。节点按架构下载并逐件校验，在实际源程序、同身份及正在运行的官方 Core 通过核验后更新 CLI 和实际加载的 Agent，回读健康与同一 Core 代际。Task 保留冻结来源、阶段、实际结果及安全回执，结果未知沿原 ID 读回并核现场。管理专用标签独立于普通 Bootstrap/DD。 [原 .16 配对](../pm/PM07/workers/sing-box-managed-install-5734.md) · [现有 .7 配对](../pm/PM07/workers/sing-box-existing-node-5752.md) · [接续 .18 的管理观察](../pm/PM07/workers/sing-box-2271.md#同节点的-sing-box-1146-管理观察与组件更新) · [节点额度 A](../pm/PM07/workers/sing-box-2271.md#已管-1146-节点的线上额度接收) · [已绑定客户端额度 B](../pm/PM07/workers/sing-box-2271.md#已绑定客户端的全局额度-b)
 
 ### 正常 Core 版本更新 #2165
 
@@ -690,7 +690,7 @@ safe data仍精确 `node_id/policy_id/saved/applicability/execution/enforcement/
 
 #2160原snapshot的可缺 `node_a_cycle` 九字段不变，reset_policy按同一四kind解码；Controller详情二次安全投影fixed interval为精确十进制string，日历仅kind/first_reset_at两键，绝不输出interval_seconds:0。缺/null/畸形独立段沿原安全unknown/error，不从中心plan补历史或以complete确认当前执行；外层snapshot/traffic.policy.apply route、command、legacy request/received与原其他段保持。
 
-Xray 的 `traffic.policy.apply` 与 `traffic.eligibility.apply` 经 N08-F04 持久化最新策略，再由 N06-F01 评估和 N06-F05 实际执行。已管 sing-box 的管理 .21 接通相同 `traffic.policy.apply`、目标校验和 N08-F04 保存，与部署候选共用现有独占锁。已收 A 回执为 `saved:true/applicability:unknown/execution:unavailable/failure_phase:accounting`，enforcement 与 recovery 为 null，原 CLI 非零并保留与该内容 ID 匹配的失败 data。计划与周期关联按原入口保存，当前官件无可恢复计量，未进行周期提交或施限。普通配置 Apply 在检查成功后才提交本次匹配策略。 [sing-box 接收、实际限制与版本](../pm/PM07/workers/sing-box-2271.md#已管-1146-节点的线上额度接收)
+Xray 的 `traffic.policy.apply` 与 `traffic.eligibility.apply` 经 N08-F04 持久化最新策略，再由 N06-F01 评估和 N06-F05 实际执行。已管 sing-box 的管理 .21 接通相同 `traffic.policy.apply`、目标校验和 N08-F04 保存，与部署候选共用现有独占锁。已收 A 回执为 `saved:true/applicability:unknown/execution:unavailable/failure_phase:accounting`，enforcement 与 recovery 为 null，原 CLI 非零并保留与该内容 ID 匹配的失败 data。管理 .22 也接通同一 `traffic.eligibility.apply`，与 A 和部署候选经同一锁及存储核源。A 的计划与周期关联依现入口，B 仅保存同一稳定身份的资格。当前官件缺可恢复计量，执行报告 `accounting/unavailable`。普通配置 Apply 在检查成功后才提交本次匹配策略。 [sing-box 接收、实际限制与版本](../pm/PM07/workers/sing-box-2271.md#已管-1146-节点的线上额度接收)
 
 中心C23-F12 → C05-F04 Run（固定命令与JSON stdin）→ traffic.eligibility.apply；证书 Issue 的原Task handler内策略分支C21-F06 → C05-F04 Run → cert.policy.apply，收到后同handler再执行cert.issue；Renew仅携profile_id/force:true执行cert.renew。没有证书SFTP上传或独立policy REST/Task。系统模板C25-F10在中心解析已选模板后复用system.command，不增加通用执行框架。
 
@@ -714,7 +714,7 @@ sing-box 1.14.4 候选由同一 CLI、Agent 及 ApplyService 独占段核目标�
 
 ### traffic.eligibility.apply 合同（#1809）
 
-本次实现与验收状态见 [唯一任务](../pm/PM10/workers/client-eligibility-sync.md#执行与交付证据)。C23-F12通过现C05-F04 `Run(ctx,nodeID,"xnode traffic eligibility apply --json",stdin)` 发送单个JSON对象；CLI只从canonical Agent config取socket，沿既有forwardCommand核command.xui/v1、request_id和完整NDJSON。命令无动态参数拼接，不使用无stdin的RunStream。
+Xray 的实现与验收见 [#1809](../pm/PM10/workers/client-eligibility-sync.md#执行与交付证据)，已管 sing-box 的独立资格持久实证见 [#2271](../pm/PM07/workers/sing-box-2271.md#已绑定客户端的全局额度-b)。C23-F12通过现C05-F04 `Run(ctx,nodeID,"xnode traffic eligibility apply --json",stdin)` 发送单个JSON对象；CLI只从canonical Agent config取socket，沿既有forwardCommand核command.xui/v1、request_id和完整NDJSON。命令无动态参数拼接，不使用无stdin的RunStream。
 
 ```json
 {"node_id":"node-1","client_id":"client-1","policy_id":"<sha256>","eligible":false,"reason":"quota_exhausted","expires_at":null}
@@ -728,7 +728,7 @@ response data精确为 `node_id/client_id/policy_id/saved/applicability/executio
 |---|---|
 | saved=true，not_applicable/not_applicable，enforcement=null，ok=true | 同源真实当前成员无该Client；只保存供后续配置使用，不声称限制完成 |
 | saved=false，execution=error，failure_phase=save | 保存失败，原资格保持，无F05 |
-| saved=true，unknown/unavailable，ok=false | 缺完整source/策略/binding/API/有效窗口或owner已blocked，保存不等于执行 |
+| saved=true，unknown/unavailable，ok=false | 缺完整 source、策略、binding、API、有效窗口或 owner 已 blocked；已管 sing-box 缺可恢复计量时失败阶段为 accounting。 |
 | saved=true，applicable/complete，ok=true | 同源F05本次无错且Complete；实际revision/Core/boot关联，B允许仍受当前A与到期约束 |
 | saved=true，applicable/partial或error，ok=false | 保本次已发生动作及安全error；实际恢复才附recovery，恢复成功不升级原失败 |
 | 运输/协议/关联失败 | 中心saved未知，received data可空，不推断节点未保存 |
