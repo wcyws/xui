@@ -257,7 +257,7 @@ function DraftEditor({ nodeId, onBusy, coreBusy, onCorePending, onCoreRead }: { 
   return (
     <div className="draft-editor">
       {texts ? <CoreSettingsForm coreText={texts.core} disabled={editorDisabled} onChange={(text) => editGroup('core', text)} /> : null}
-      {view && !singBox ? <details className="setup-note">
+      {view ? <details className="setup-note">
         <summary>首次部署前</summary>
         <ol>
           <li><Link to={`/nodes?quota=${encodeURIComponent(nodeId)}#node-quota`}>设置此节点的额度与计量方式</Link>。</li>
@@ -272,7 +272,7 @@ function DraftEditor({ nodeId, onBusy, coreBusy, onCorePending, onCoreRead }: { 
         <button type="button" disabled={editorDisabled || !view} onClick={validate}>校验已保存草稿</button>
         <button type="button" disabled={editorDisabled || !view} onClick={compile}>编译已保存草稿</button>
         <button type="button" disabled={editorDisabled || !view} onClick={compare}>与最近确认应用的版本比较</button>
-        {singBox ? <span>sing-box 业务配置应用暂不可用。</span> : <Link className="link-button" to={`/deployments?node_id=${encodeURIComponent(nodeId)}`}>前往部署应用</Link>}
+        <Link className="link-button" to={`/deployments?node_id=${encodeURIComponent(nodeId)}`}>前往部署应用</Link>
       </div>
       {savedSingBox ? <p className="muted">校验按后端本次读取的已保存目标版本执行。使用 TLS 的 sing-box 草稿由所选节点上的同版官方程序校验，无 TLS 的 sing-box 草稿由中心的同版官方程序校验。</p> : null}
       {view ? <DraftImport nodeId={nodeId} disabled={editorDisabled} hasLocalEdits={changed.length > 0} onConfirm={(file, format) => { void importDraft(file, format); }} /> : null}
@@ -287,7 +287,7 @@ function DraftEditor({ nodeId, onBusy, coreBusy, onCorePending, onCoreRead }: { 
         <details className="editor-group"><summary>内核版本</summary>
         <CoreVersionPanel key={singBox ? 'sing-box' : 'xray'} core={singBox ? 'sing-box' : 'xray'} client={client} nodeId={nodeId} coreText={texts.core} savedCore={view.draft.document.core.core_type} savedTarget={view.draft.document.core.target_version} disabled={!!pending || relayBusy || warpBusy || coreBusy || presetBusy} onPending={onCorePending} onSubmit={(text) => editGroup('core', text)} />
         </details>
-        <p role="status">{changed.length ? '本地修改尚未保存。' : saved ? (savedSingBox ? '草稿已保存到中心。' : '草稿已保存到中心。应用到节点前，请手动下发。') : '已读取中心草稿，尚未确认节点已应用。'}</p>
+        <p role="status">{changed.length ? '本地修改尚未保存。' : saved ? '草稿已保存到中心。应用到节点前，请手动下发。' : '已读取中心草稿，尚未确认节点已应用。'}</p>
         <p className="muted">重新读取会替换本地修改。保存只替换已修改的分组。校验和编译独立读取中心已保存草稿，不会保存本地修改。</p>
         <dl className="kv">
           <dt>节点 ID</dt><dd className="mono">{view.draft.node_id}</dd>

@@ -78,13 +78,13 @@ function SavedConfigPush() {
       <div className="panel__head"><h2>下发已保存配置</h2></div>
       <p>将中心已保存的配置应用到所选节点，替换该节点的本地配置。</p>
       <div className="setup-note">
-        <strong>Xray 首次下发准备</strong>
+        <strong>首次下发准备</strong>
         <ol>
           <li>在<a href={selectedNode ? `/nodes?quota=${encodeURIComponent(selectedNode.id)}#node-quota` : '/nodes#saved-nodes'}>节点工作区设置额度与计量方式</a>。</li>
           <li>在<a href={selectedNode ? `/nodes/${encodeURIComponent(selectedNode.id)}/xray` : '/xray'}>内核配置</a>中填写与初始化一致的内核版本和 API 地址，添加业务入站后保存草稿。</li>
           <li>如需授权客户端，请在<a href="/clients">客户端</a>创建或选择身份，保存该身份与此节点业务入站的绑定。在同一客户端的“客户端额度 B 流量策略”中填写额度、选择启用或停用，保存后回到本页下发。</li>
         </ol>
-        <p>sing-box 支持保存、编译及官方校验。业务下发需等待可恢复流量计量、节点实际施限及运行确认。</p>
+        <p>sing-box 节点需使用支持持久计量的管理组件。下发后在同一任务确认实际运行版本、配置修订和额度执行。</p>
       </div>
       {nodes.loading ? <Spinner label="正在读取节点…" /> : null}
       {nodes.error ? <RequestError error={nodes.error} title="节点列表读取失败" /> : null}

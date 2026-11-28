@@ -378,7 +378,6 @@ function PersistedNodeManagement({ node, authRevision, refreshKey, editing, onNo
       </select></label>
       {catalogRead && !catalogRead.ok ? <p role="status">无法核对新版初始化组件。</p> : null}
       <label>内核 API 地址 <input aria-label="内核 API 地址" value={api} onChange={(e) => { setAPI(e.target.value); onEdit(); }} /></label>
-      {core === 'sing-box' ? <p>支持管理初始化与配置校验。业务下发暂不可用，仍需可恢复的节点与用户计量、节点实际施限和运行确认。</p> : null}
       <button disabled={!canBootstrap} onClick={bootstrap}>开始初始化</button>
     </fieldset>
     {core ? <CoreVersionReadback key={core} core={core} catalog={catalogRead?.ok ? catalogRead.value : null} /> : null}

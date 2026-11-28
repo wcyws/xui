@@ -60,11 +60,16 @@ func (f *singBoxForwarding) start(config singBoxAccountingConfig, policy traffic
 	if f.listenerErr != nil {
 		return f.listenerErr
 	}
+	f.activate(config, policy, cycle)
+	return nil
+}
+
+// activate publishes this generation while the forwarding lock is held.
+func (f *singBoxForwarding) activate(config singBoxAccountingConfig, policy trafficpolicy.TrafficPolicyDocument, cycle int64) {
 	f.generation, f.cancel = context.WithCancel(f.ctx)
 	f.config = config
 	f.setPolicy(policy, cycle)
 	f.accepting, f.failed = true, nil
-	return nil
 }
 
 func (f *singBoxForwarding) closeDenied() {

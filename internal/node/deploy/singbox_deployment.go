@@ -107,6 +107,8 @@ func (d *singBoxDeployment) apply(ctx context.Context, received bundle.Bundle, p
 		if old == nil || oldState.RunningRevisionID != old.state.RunningRevisionID || before != old.runtime {
 			return fail("binding", errors.New("prior running revision is not confirmed"))
 		}
+		result.Apply.RunningRevisionID, result.Outcome.RunningRevisionID = oldState.RunningRevisionID, oldState.RunningRevisionID
+		result.Apply.RuntimeState, result.Outcome.RuntimeState = bundle.RuntimeStateUnchanged, bundle.RuntimeStateUnchanged
 	}
 	binary, digest, err := singbox.ReadInstalledCore(ctx, m.CoreVersion)
 	if err != nil {
@@ -126,8 +128,7 @@ func (d *singBoxDeployment) apply(ctx context.Context, received bundle.Bundle, p
 		return fail("binding", errors.Join(err, errors.New("sing-box active binding changed during candidate check")))
 	}
 
-	// Park the data plane, then use the latest committed A counter and current
-	// local time to render the exact file that will be applied.
+	// Park the data plane before evaluating the latest A counter and local time.
 	d.forwarding.stop()
 	resume := func() {
 		if old == nil {
@@ -160,6 +161,8 @@ func (d *singBoxDeployment) apply(ctx context.Context, received bundle.Bundle, p
 	current := xray.ConfiguredCore{Binary: binary, ConfigPath: singbox.ConfigPath}
 
 	recoverFrom := func(phase string, err error) (MatchedBundleApplyResult, error) {
+		result.Apply.RuntimeState, result.Outcome.RuntimeState = bundle.RuntimeStateUnknown, bundle.RuntimeStateUnknown
+		result.Apply.RunningRevisionID, result.Outcome.RunningRevisionID = "", ""
 		d.forwarding.stop()
 		recoveryCtx, cancel := context.WithTimeout(context.WithoutCancel(ctx), 20*time.Second)
 		defer cancel()
@@ -168,7 +171,10 @@ func (d *singBoxDeployment) apply(ctx context.Context, received bundle.Bundle, p
 		if restoreErr == nil && old != nil {
 			counter, readErr := d.nodeCounter()
 			if readErr == nil {
-				readErr = d.forwarding.start(old.config, old.policy, counter.CycleUsage)
+				old.plan, readErr = quota.EvaluateAllPolicies(recoveryCtx, d.nodeID, matchedBundlePolicyReader{policy: old.policy}, d.counter, time.Now())
+				if readErr == nil {
+					readErr = d.forwarding.start(old.config, old.policy, counter.CycleUsage)
+				}
 			}
 			restoreErr = readErr
 			if restoreErr == nil {
@@ -205,22 +211,27 @@ func (d *singBoxDeployment) apply(ctx context.Context, received bundle.Bundle, p
 		return recoverFrom("source", err)
 	}
 	report := d.report(m.RevisionID, bound, plan, true)
-	if err := core.WithStateTx(d.db, func(tx *sql.Tx) error {
-		if err := d.policies.ReplaceCurrentTrafficPolicyTx(ctx, tx, policy); err != nil {
-			return err
-		}
-		for _, row := range report.Recorded {
-			if err := d.reports.UpsertTx(tx, row); err != nil {
+	f := d.forwarding
+	f.mu.Lock()
+	if err = f.listenerErr; err == nil {
+		err = core.WithStateTx(d.db, func(tx *sql.Tx) error {
+			if err := d.policies.ReplaceCurrentTrafficPolicyTx(ctx, tx, policy); err != nil {
 				return err
 			}
+			for _, row := range report.Recorded {
+				if err := d.reports.UpsertTx(tx, row); err != nil {
+					return err
+				}
+			}
+			return d.running.UpsertTx(tx, state)
+		})
+		if err == nil {
+			f.activate(config, policy, count.CycleUsage)
 		}
-		return d.running.UpsertTx(tx, state)
-	}); err != nil {
-		return recoverFrom("record", err)
 	}
-	if err := d.forwarding.start(config, policy, count.CycleUsage); err != nil {
-		d.forwarding.stop()
-		return fail("accounting", err)
+	f.mu.Unlock()
+	if err != nil {
+		return recoverFrom("record", err)
 	}
 	d.current = &singBoxApplied{state: state, config: config, runtime: bound, policy: policy, plan: plan}
 	stage(bundle.StageReconcileLimits, bundle.StatusSucceeded, map[string]string{"complete": "true", "core_boot_id": bound.BootID})

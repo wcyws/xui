@@ -11,7 +11,8 @@ if [[ $tag == management-v0.1.7-pm07.17 || $tag == management-v0.1.7-pm07.18 || 
       $tag == management-v0.1.7-pm07.21 || $tag == management-v0.1.7-pm07.22 ||
       $tag == management-v0.1.7-pm07.23 ]]; then
   candidate_use='Candidate for explicit managed Node component updates.'
-elif [[ $tag == bootstrap-v0.1.7-pm07.20 || $tag =~ ^v[0-9]+\.[0-9]+\.[0-9]+([.-][A-Za-z0-9.-]+)?$ ]]; then
+elif [[ $tag == bootstrap-v0.1.7-pm07.20 || $tag == bootstrap-v0.1.7-pm07.24 ||
+        $tag =~ ^v[0-9]+\.[0-9]+\.[0-9]+([.-][A-Za-z0-9.-]+)?$ ]]; then
   candidate_use='Candidate pending Bootstrap acceptance.'
 else
   printf 'invalid exact release tag: %s\n' "$tag" >&2
