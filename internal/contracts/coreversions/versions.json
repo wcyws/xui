@@ -89,6 +89,7 @@
         "prerelease": false,
         "release_id": 421998786,
         "managed_runtime": true,
+        "deployment_candidate": true,
         "bootstrap": { "node_release": "v0.1.7-pm07.13", "retry_node_releases": ["v0.1.7-pm07.1", "v0.1.7-pm07.4", "v0.1.7-pm07.5", "v0.1.7-pm07.6", "v0.1.7-pm07.7", "v0.1.7-pm07.12"] },
         "assets": {
           "amd64": {
@@ -119,6 +120,7 @@
         "prerelease": false,
         "release_id": 459694537,
         "managed_runtime": true,
+        "deployment_candidate": true,
         "bootstrap": { "node_release": "v0.1.7-pm07.16" },
         "assets": {
           "amd64": {
@@ -148,6 +150,7 @@
         "source_commit": "a713aee3058f97f3facc98e85244a3e73c82dca1",
         "prerelease": false,
         "release_id": 460843657,
+        "managed_runtime": true,
         "assets": {
           "amd64": {
             "url": "https://github.com/SagerNet/sing-box/releases/download/v1.14.6/sing-box-1.14.6-linux-amd64.tar.gz",

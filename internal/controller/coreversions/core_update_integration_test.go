@@ -273,6 +273,7 @@ func TestOfficialSingBoxKeepsPrereleaseWithoutOfferingInstallation(t *testing.T)
 	wantUpdates := []ManagementUpdateVersion{
 		{NodeRelease: "management-v0.1.7-pm07.17", SourceNodeRelease: "v0.1.7-pm07.16", CoreVersion: "1.14.5"},
 		{NodeRelease: "management-v0.1.7-pm07.18", SourceNodeRelease: "v0.1.7-pm07.7", CoreVersion: "1.14.4"},
+		{NodeRelease: "management-v0.1.7-pm07.19", SourceNodeRelease: "management-v0.1.7-pm07.18", CoreVersion: "1.14.4"},
 	}
 	if !reflect.DeepEqual(versions.ManagementUpdates, wantUpdates) || len(GetVersions().ManagementUpdates) != 0 {
 		t.Fatalf("unexpected management choices: %+v", versions.ManagementUpdates)
@@ -316,12 +317,16 @@ func TestSingBoxInstallPlanKeepsExistingPurposes(t *testing.T) {
 		plan.Assets["arm64"].BinarySHA256 != "81d8832df1ff9b1bcc6a20edbd7e61507293537d950a03dc7b8e1bd50c18af22" {
 		t.Fatalf("sing-box 1.14.6 install plan: %+v, %v", plan, err)
 	}
-	if _, ok := catalog.BootstrapNodeRelease(catalog.SingBox, "1.14.6"); ok || catalog.IsSingBoxManagedVersion("1.14.6") {
-		t.Fatal("1.14.6 acquired a bootstrap or runtime purpose")
+	if _, ok := catalog.BootstrapNodeRelease(catalog.SingBox, "1.14.6"); ok || !catalog.IsSingBoxManagedVersion("1.14.6") ||
+		catalog.IsSingBoxDeploymentCandidateVersion("1.14.6") {
+		t.Fatal("unexpected 1.14.6 management observation, bootstrap or deployment candidate qualification")
 	}
 	for version, want := range map[string]string{"1.14.4": "v0.1.7-pm07.13", "1.14.5": "v0.1.7-pm07.16"} {
 		if tag, ok := catalog.BootstrapNodeRelease(catalog.SingBox, version); !ok || tag != want {
 			t.Fatalf("unexpected sing-box %s management bootstrap pairing: %s, %t", version, tag, ok)
+		}
+		if !catalog.IsSingBoxManagedVersion(version) || !catalog.IsSingBoxDeploymentCandidateVersion(version) {
+			t.Fatalf("sing-box %s lost its runtime or deployment candidate qualification", version)
 		}
 	}
 	for _, arch := range []string{"amd64", "arm64"} {

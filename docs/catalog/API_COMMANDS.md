@@ -135,7 +135,7 @@
 
 ### 已纳管节点管理组件更新
 
-`POST /api/v1/nodes/{id}/management/update` 只接受 `{node_release}`。固定候选 `.17` 匹配 `v0.1.7-pm07.16` 与官件 1.14.5，固定候选 `.18` 匹配 `v0.1.7-pm07.7` 与官件 1.14.4。受理前验证已有 Node、已确认的 SSH 配对和源/目标可信发布，HTTP 202 返回 `node.management.update`。任务只向原受理时的配对发命令。节点按架构下载并逐件校验，在实际源程序、同身份及正在运行的官方 Core 通过核验后更新 CLI 和实际加载的 Agent，回读健康和 Core 代际。Task 保留冻结来源、阶段、实际结果及安全回执，结果未知沿原 ID 读回并核现场。管理专用标签独立于普通 Bootstrap/DD。 [原 .16 配对](../pm/PM07/workers/sing-box-managed-install-5734.md) · [现有 .7 配对](../pm/PM07/workers/sing-box-existing-node-5752.md)
+`POST /api/v1/nodes/{id}/management/update` 只接受 `{node_release}`。固定候选 `.17` 匹配 `v0.1.7-pm07.16` 与官件 1.14.5，固定候选 `.18` 匹配 `v0.1.7-pm07.7` 与官件 1.14.4。`.19` 从 `management-v0.1.7-pm07.18` 与实际运行的 1.14.4 更新，通过管理发行解析核源 `.18` 的固定发行 ID、源码、tag metadata 与资产。受理前验证已有 Node、已确认的 SSH 配对和源/目标可信发布，HTTP 202 返回 `node.management.update`。任务只向原受理时的配对发命令。节点按架构下载并逐件校验，在实际源程序、同身份及正在运行的官方 Core 通过核验后更新 CLI 和实际加载的 Agent，回读健康与同一 Core 代际。Task 保留冻结来源、阶段、实际结果及安全回执，结果未知沿原 ID 读回并核现场。管理专用标签独立于普通 Bootstrap/DD。 [原 .16 配对](../pm/PM07/workers/sing-box-managed-install-5734.md) · [现有 .7 配对](../pm/PM07/workers/sing-box-existing-node-5752.md) · [接续 .18 的管理观察](../pm/PM07/workers/sing-box-2271.md#同节点的-sing-box-1146-管理观察与组件更新)
 
 ### 正常 Core 版本更新 #2165
 

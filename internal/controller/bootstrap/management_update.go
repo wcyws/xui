@@ -24,9 +24,9 @@ type ConfirmedCommandRunner interface {
 }
 
 type managementUpdateDependencies struct {
-	trust         nodes.SSHTrustReader
-	resolveTarget func(context.Context, string) (Release, error)
-	runner        ConfirmedCommandRunner
+	trust                    nodes.SSHTrustReader
+	resolveManagementRelease func(context.Context, string) (Release, error)
+	runner                   ConfirmedCommandRunner
 }
 
 type managementUpdatePlan struct {
@@ -49,8 +49,8 @@ type managementUpdateResult struct {
 	Receipt     *install.ManagementUpdateReceipt `json:"receipt,omitempty"`
 }
 
-func (s *Service) ConfigureManagementUpdate(trust nodes.SSHTrustReader, resolveTarget func(context.Context, string) (Release, error), runner ConfirmedCommandRunner) {
-	s.managementUpdate = managementUpdateDependencies{trust: trust, resolveTarget: resolveTarget, runner: runner}
+func (s *Service) ConfigureManagementUpdate(trust nodes.SSHTrustReader, resolveManagementRelease func(context.Context, string) (Release, error), runner ConfirmedCommandRunner) {
+	s.managementUpdate = managementUpdateDependencies{trust: trust, resolveManagementRelease: resolveManagementRelease, runner: runner}
 }
 
 func ParseManagementUpdate(raw []byte) (string, error) {
@@ -71,7 +71,7 @@ func (s *Service) UpdateManagement(ctx context.Context, nodeID, tag string) (con
 		return contracttask.Task{}, derrors.New(derrors.CodeInvalid, "select the exact management update release")
 	}
 	deps := s.managementUpdate
-	if deps.trust == nil || deps.resolveTarget == nil || deps.runner == nil {
+	if deps.trust == nil || deps.resolveManagementRelease == nil || deps.runner == nil {
 		return contracttask.Task{}, derrors.New(derrors.CodeUnavailable, "management update is unavailable")
 	}
 	node, err := s.nodes.Get(ctx, nodeID)
@@ -85,12 +85,16 @@ func (s *Service) UpdateManagement(ctx context.Context, nodeID, tag string) (con
 	if !trust.Confirmed || trust.TrustEndpoint != trust.Endpoint || trust.Endpoint != nodes.NodeEndpoint(node) || trust.CredentialID != node.CredentialID {
 		return contracttask.Task{}, derrors.New(derrors.CodeConflict, "confirm and test the saved Node SSH key before updating management")
 	}
-	source, err := s.resolver.Resolve(ctx, pair.SourceNodeRelease)
+	resolveSource := s.resolver.Resolve
+	if _, ok := catalog.LookupManagementUpdate(pair.SourceNodeRelease); ok {
+		resolveSource = deps.resolveManagementRelease
+	}
+	source, err := resolveSource(ctx, pair.SourceNodeRelease)
 	if err != nil || source.Tag != pair.SourceNodeRelease || source.Commit != pair.SourceCommit ||
 		pair.SourceReleaseID != 0 && (source.ID != pair.SourceReleaseID || source.MetadataCommit != pair.SourceMetadataCommit) {
 		return contracttask.Task{}, derrors.New(derrors.CodeUnavailable, "trusted source Node release unavailable").WithWrap(err)
 	}
-	target, err := deps.resolveTarget(ctx, tag)
+	target, err := deps.resolveManagementRelease(ctx, tag)
 	if err != nil || target.Tag != tag {
 		return contracttask.Task{}, derrors.New(derrors.CodeUnavailable, "trusted management update release unavailable").WithWrap(err)
 	}

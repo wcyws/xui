@@ -256,6 +256,11 @@ func TestSingBoxRuntimeSavedBoundaries(t *testing.T) {
 			f.runtime.BinarySHA256 = "c90cb751197910feabc43026491e451b8ed1800ef7d493d1e31cd32a0b6a4383"
 			f.instance.CoreVersion = "1.14.5"
 		}},
+		{name: "managed-1146-matching", runtimeState: "success", instanceState: "success", configure: func(f *singBoxRuntimeFixture) {
+			f.runtime.Version = "1.14.6"
+			f.runtime.BinarySHA256 = "b25ff28e2c9e90e1d2f201736d156200f2d5cd22ce98578e40bdbb6c2cfc31d2"
+			f.instance.CoreVersion = "1.14.6"
+		}},
 		{name: "managed-1145-instance-failed", runtimeState: "success", instanceState: "failed", configure: func(f *singBoxRuntimeFixture) {
 			f.runtime.Version = "1.14.5"
 			f.runtime.BinarySHA256 = "488fd6d94750ee902cb654cf6dd49b10b5d51f9e39c16dc4882bc55ea371fe20"

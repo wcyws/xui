@@ -43,6 +43,14 @@ var managementUpdatePairs = [...]ManagementUpdatePair{
 		SourceMetadataCommit: "beceffcb5ef9c1bfdb498abf738de8a25eedda73",
 		CoreVersion:          "1.14.4",
 	},
+	{
+		NodeRelease:          "management-v0.1.7-pm07.19",
+		SourceNodeRelease:    "management-v0.1.7-pm07.18",
+		SourceCommit:         "5e505bc68809416f8d63204a0bce38b0ea1ba022",
+		SourceReleaseID:      461271357,
+		SourceMetadataCommit: "c5ae31e7a103e1053c00887bf9e7211e7732bdfa",
+		CoreVersion:          "1.14.4",
+	},
 }
 
 func ManagementUpdatePairs() []ManagementUpdatePair {
@@ -75,9 +83,10 @@ type Asset struct {
 
 type release struct {
 	Release
-	Bootstrap      *bootstrapSelection `json:"bootstrap,omitempty"`
-	ManagedRuntime bool                `json:"managed_runtime,omitempty"`
-	Assets         map[string]Asset    `json:"assets"`
+	Bootstrap           *bootstrapSelection `json:"bootstrap,omitempty"`
+	ManagedRuntime      bool                `json:"managed_runtime,omitempty"`
+	DeploymentCandidate bool                `json:"deployment_candidate,omitempty"`
+	Assets              map[string]Asset    `json:"assets"`
 }
 
 type bootstrapSelection struct {
@@ -167,6 +176,12 @@ func LookupAsset(coreType, version, arch string) (Asset, bool) {
 func IsSingBoxManagedVersion(version string) bool {
 	entry, _ := lookup(SingBox, version)
 	return entry.ManagedRuntime
+}
+
+// IsSingBoxDeploymentCandidateVersion accepts bare releases qualified to check a Node deployment candidate.
+func IsSingBoxDeploymentCandidateVersion(version string) bool {
+	entry, _ := lookup(SingBox, version)
+	return entry.DeploymentCandidate
 }
 
 // ControllerAsset resolves the release pinned to a single Controller purpose.
