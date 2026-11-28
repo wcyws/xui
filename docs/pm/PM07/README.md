@@ -4,6 +4,8 @@
 
 PM07-sing-box-2271 直属 SUPERVISOR，在唯一产品分支 `codex/pm07-sing-box-2271` 集成。用户从固定安装包进入中文中心，为独立节点接入、初始化，保存并显式应用普通 sing-box 入站，回读同一节点的运行版本和修订，并亲自发起代理验证。[正式任务](https://github.com/wcyws/xui/issues/2271#issuecomment-7122125665) · [本期合同及覆盖](workers/sing-box-2271.md) · [领域跟踪 #7](https://github.com/wcyws/xui/issues/7)
 
+本任承决定 5734，已从同一原任务冻结 [已纳管节点管理更新与 1.14.6 安装 #2308](workers/sing-box-managed-install-5734.md)。用户从保同目录 data/key 的简中中心显式更新同 Node 的可信 CLI 和正在运行的 Agent，再使用原安装任务安装 1.14.6，并核实际仍运行原 1.14.5。现场当前仅确认中心闭库/key 和已归还的旧 .7／1.14.4 试用，待核可恢复 .16／.5 配对。
+
 固定 [中心 .26](https://github.com/wcyws/xui/releases/tag/controller-2273-dual-core.26) 与 [公开 Node .16](https://github.com/wcyws/xui-releases/releases/tag/v0.1.7-pm07.16) 已从空库正常简中中心独立亲验 Debian 12 amd64 冷节点。沿添加凭据、节点和 SSH 测试，显式选择官方 1.14.5 与匹配组件，经初始化 Task 完成系统安装并在同一节点详情读回实际版本、同代实例 0 B / 0 B 和节点采样时间。两机已归还。1.14.4／Node .13 及历史明确失败原计划重试继续支持。 [#2307 固定资产与实机](workers/sing-box-cold-bootstrap-2307.md#pm-独立验收与接续)
 
 固定 [中心 .25](https://github.com/wcyws/xui/releases/tag/controller-2273-dual-core.25) 与 [Node .15](https://github.com/wcyws/xui-releases/releases/tag/v0.1.7-pm07.15) 已在同一 Debian 12 amd64 节点亲验官方 1.14.4 → 1.14.5 → 1.14.4 管理运行。沿原服务绑定、systemd、Agent、中心 SSH 轮询及 SQLite，「节点 → 详情」显示三次实际版本、同代实例收发和节点采样 UTC。现场仅回环管理、无业务入站，由现场触发现有绑定/重启，恢复原试用并归还两节点。正式 Push、可恢复 A/B、实际施限、业务修订及同修订代理沿 [#2271](https://github.com/wcyws/xui/issues/2271) 接续。 [#2306 合同和实证](workers/sing-box-managed-runtime-2306.md#独立现场与接续)
