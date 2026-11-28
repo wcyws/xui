@@ -63,7 +63,7 @@
   },
   "sing-box": {
     "repository": "SagerNet/sing-box",
-    "controller": { "config_checker": { "version": "1.14.4", "additional_versions": ["1.14.5"], "asset_suffix": "-musl" } },
+    "controller": { "config_checker": { "version": "1.14.4", "additional_versions": ["1.14.5", "1.14.6"], "asset_suffix": "-musl" } },
     "releases": [
       {
         "version": "1.14.3",
@@ -158,6 +158,16 @@
             "url": "https://github.com/SagerNet/sing-box/releases/download/v1.14.6/sing-box-1.14.6-linux-arm64.tar.gz",
             "archive_sha256": "7c38264607307de3d2d715f231833b329d84720da4cfd820400ff7ec7ca0d5ea",
             "binary_sha256": "81d8832df1ff9b1bcc6a20edbd7e61507293537d950a03dc7b8e1bd50c18af22"
+          },
+          "amd64-musl": {
+            "url": "https://github.com/SagerNet/sing-box/releases/download/v1.14.6/sing-box-1.14.6-linux-amd64-musl.tar.gz",
+            "archive_sha256": "002ddb6a750f9de0b4d3b6bfc57e4df1e94a14462754e9f3475ed3d2df95f0ab",
+            "binary_sha256": "6687272719430e300678f891100c838780a9e29e7a3186bdbb61f84247e2ef54"
+          },
+          "arm64-musl": {
+            "url": "https://github.com/SagerNet/sing-box/releases/download/v1.14.6/sing-box-1.14.6-linux-arm64-musl.tar.gz",
+            "archive_sha256": "60c04cc75eabc33a5fa4ca48ec2a73b6276be7e2d295615cc16f516efaec0f8a",
+            "binary_sha256": "1c23e9f6d16bf36a75083d489c89b0a5aa300004cb68b74bcabd6f02874828e0"
           }
         }
       }

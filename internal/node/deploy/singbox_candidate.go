@@ -24,7 +24,9 @@ import (
 func (s *ApplyService) checkSingBoxCandidate(ctx context.Context, received bundle.Bundle, input MatchedBundleInstallInput) ([]bundle.StageResult, string, error) {
 	manifest := received.Manifest()
 	targetVersion, ok := coreversions.SingBoxDraftVersion(manifest.CoreVersion)
-	if manifest.CoreType != singbox.Type || !ok || targetVersion != manifest.CoreVersion || strings.TrimSpace(manifest.RevisionID) == "" {
+	// Draft validation can qualify a version before Node deployment does.
+	if manifest.CoreType != singbox.Type || !ok || targetVersion != manifest.CoreVersion ||
+		!coreversions.IsSingBoxManagedVersion(targetVersion) || strings.TrimSpace(manifest.RevisionID) == "" {
 		return nil, "input", ErrBundleCoreUnsupported
 	}
 	policy, err := trafficpolicy.DecodeSingBoxMatchedPolicy(received.TrafficPolicy())

@@ -123,7 +123,9 @@ try {
  await act(async()=>{props={...props,nodeId:'existing-node'};renderer.update(tree())});
  await act(async()=>lateManagement({ok:true,value:{...managementTask,id:'late-management'}}));
  assert.doesNotMatch(markup(),/late-management/);
- await select('v1.14.6'); assert.equal(button('将目标版本加入本地草稿').props.disabled,true);
+ await select('v1.14.6'); await click('将目标版本加入本地草稿');
+ assert.deepEqual(JSON.parse(submits.at(-1)),{core_type:'sing-box',target_version:'1.14.6',api_address:'127.0.0.1:9090'});
+ assert.equal(singboxRequests.length,2);
  await click('核对内核安装'); await click('确认安装');
  assert.deepEqual(singboxRequests.at(-1),{node:'existing-node',version:'1.14.6',core:'sing-box'});
  await act(async()=>renderer.unmount()); renderer=null;

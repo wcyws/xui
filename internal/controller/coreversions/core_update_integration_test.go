@@ -317,7 +317,7 @@ func TestSingBoxInstallPlanKeepsExistingPurposes(t *testing.T) {
 		t.Fatalf("sing-box 1.14.6 install plan: %+v, %v", plan, err)
 	}
 	if _, ok := catalog.BootstrapNodeRelease(catalog.SingBox, "1.14.6"); ok || catalog.IsSingBoxManagedVersion("1.14.6") {
-		t.Fatal("install-only version acquired a bootstrap or runtime purpose")
+		t.Fatal("1.14.6 acquired a bootstrap or runtime purpose")
 	}
 	for version, want := range map[string]string{"1.14.4": "v0.1.7-pm07.13", "1.14.5": "v0.1.7-pm07.16"} {
 		if tag, ok := catalog.BootstrapNodeRelease(catalog.SingBox, version); !ok || tag != want {
@@ -331,7 +331,7 @@ func TestSingBoxInstallPlanKeepsExistingPurposes(t *testing.T) {
 		if release, _, ok := catalog.ControllerAsset(catalog.Xray, catalog.ProxyClient, arch); !ok || release.Version != "26.11.9" {
 			t.Fatalf("original Xray proxy client changed: %+v", release)
 		}
-		for _, version := range []string{"1.14.4", "1.14.5"} {
+		for _, version := range []string{"1.14.4", "1.14.5", "1.14.6"} {
 			release, checker, ok := catalog.SingBoxCheckerAsset("v"+version, arch)
 			native, nativeOK := catalog.LookupAsset(catalog.SingBox, version, arch)
 			if !ok || !nativeOK || release.Version != version || !strings.HasSuffix(checker.URL, "-musl.tar.gz") || checker.BinarySHA256 == native.BinarySHA256 {
@@ -339,7 +339,7 @@ func TestSingBoxInstallPlanKeepsExistingPurposes(t *testing.T) {
 			}
 		}
 	}
-	for _, target := range []string{"1.14.3", "v1.14.3", "1.14.6", " 1.14.5", "vv1.14.5"} {
+	for _, target := range []string{"1.14.3", "v1.14.3", "1.14.7", " 1.14.5", "vv1.14.5"} {
 		if _, ok := catalog.SingBoxDraftVersion(target); ok {
 			t.Fatalf("unexpected sing-box draft target %q", target)
 		}
