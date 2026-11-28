@@ -42,6 +42,9 @@ export function ProbeSelections({ card, onSaved }: { card: NodeHealthCard; onSav
         </div>}
       </div>;
     })}
+    {selections.filter(s => !card.candidates.some(c => c.inbound_id === s.inbound_id)).map(s => <div key={s.inbound_id} className="panel">
+      <label><input type="checkbox" checked onChange={() => { generation.current++; setSelections(old => old.filter(value => value.inbound_id !== s.inbound_id)); }} />已保存的入口 {s.inbound_id} 已不在当前草稿中，可取消勾选，保存后停止监测。</label>
+    </div>)}
     {error && <p role="alert">{error}</p>}
     <button type="button" disabled={selections.some(s => !s.client_id || !s.advertised.host || s.advertised.port < 1 || s.advertised.port > 65535)} onClick={() => void save()}>保存监测设置</button>
     <button type="button" onClick={() => { generation.current++; setEditing(false); }}>取消</button>

@@ -4,6 +4,7 @@ import React from 'react';
 import { act, create } from 'react-test-renderer';
 import { ApiProvider } from '../api/context';
 import { unavailableApiClient } from '../api/unavailableApiClient';
+import { restApiClient } from '../api/restApiClient';
 import { DashboardPage } from './DashboardPage';
 
 export async function runDashboardProbeTests() {
@@ -82,5 +83,94 @@ export async function runDashboardProbeTests() {
   assert.equal(posts, 1);
   assert.equal(puts, 0);
   console.log('Dashboard probe behavior PASS: diagnostic labels and original codes, independent cards, 30s GET only, explicit selection/cancel, late source isolation');
+
+  // #2302: exercise the Dashboard through the original REST client, with only
+  // the HTTP response boundary supplied by fresh, independent fixtures.
+  const originalFetch = globalThis.fetch;
+  try {
+    const nodeId = 'probe-2302';
+    const first = { node_id: nodeId, inbound_id: 'entry-a', client_id: 'client-a',
+      advertised: { host: 'a.example', port: 5443 }, tls: { server_name: 'a.example', reality_short_id: '', pin_sha256: 'a'.repeat(64) } };
+    const stale = { node_id: nodeId, inbound_id: 'entry-b-deleted', client_id: 'client-b',
+      advertised: { host: 'b.example', port: 2443 }, tls: { server_name: 'b.example' } };
+    const last = { node_id: nodeId, inbound_id: 'entry-c', client_id: 'client-c',
+      advertised: { host: 'c.example', port: 8443 }, tls: { server_name: 'c.example', reality_short_id: 'a1b2' } };
+    const records = [first, stale, last].map((selection, i) => ({ ...record, selection, version: `probe-2302-${i}` }));
+    let savedCard = { ...card, node_id: nodeId, selections: records, candidates: [
+      { inbound_id: last.inbound_id, label: 'Last', client_ids: [last.client_id] },
+      { inbound_id: first.inbound_id, label: 'First', client_ids: [first.client_id] },
+    ] };
+    const writes = [];
+    const path = `/api/v1/nodes/${nodeId}/probe-selections`;
+    let acceptedRecords = null, cardReads = 0;
+    const response = (status, body) => new Response(JSON.stringify({ request_id: 'probe-2302-response', ...body }), { status });
+    globalThis.fetch = async (url, init) => {
+      if (init.method !== 'GET') writes.push({ url, method: init.method, body: init.body && JSON.parse(init.body) });
+      if (url === '/api/v1/dashboard/nodes' && init.method === 'GET') {
+        cardReads++;
+        return response(200, { ok: true, data: [savedCard] });
+      }
+      if (url === path && init.method === 'PUT') {
+        if (acceptedRecords === null) return response(400, { ok: false, error: { code: 'INVALID_ARGUMENT', message: 'select an existing inbound and bound client' } });
+        savedCard = { ...savedCard, selections: acceptedRecords };
+        return response(200, { ok: true, data: savedCard.selections });
+      }
+      return response(503, { ok: false, error: { code: 'UNAVAILABLE', message: 'observation unavailable' } });
+    };
+    const put = selections => ({ url: path, method: 'PUT', body: { selections } });
+    const labelText = label => label.children.filter(child => typeof child === 'string').join('');
+    const staleCheckbox = () => {
+      const label = renderer.root.findAllByType('label').find(item => labelText(item).includes(stale.inbound_id));
+      assert.ok(label, '已保存但离开当前草稿的入口必须有显式取消控件');
+      assert.match(labelText(label), /已保存.*不在当前草稿.*取消勾选.*保存后停止监测/);
+      const checkbox = label.findByProps({ type: 'checkbox' });
+      assert.equal(checkbox.props.checked, true);
+      return checkbox;
+    };
+    const uncheckStale = async () => act(async () => staleCheckbox().props.onChange({ target: { checked: false } }));
+    const save = async () => {
+      assert.equal(button('保存监测设置').props.disabled, false);
+      await click('保存监测设置');
+    };
+    await act(async () => renderer.update(<ApiProvider client={restApiClient}><DashboardPage /></ApiProvider>));
+    assert.match(text(), /entry-b-deleted/);
+    await click('设置代理检查');
+    staleCheckbox();
+    const beforeRefresh = cardReads;
+    await act(async () => timers[0].fn());
+    assert.equal(cardReads, beforeRefresh + 1);
+    await uncheckStale();
+    await click('取消');
+    assert.deepEqual(writes, []);
+    await click('设置代理检查');
+    staleCheckbox();
+    // Untouched stale selection is not silently dropped; the original Save
+    // still sends every stored value and surfaces the HTTP rejection.
+    await save();
+    assert.deepEqual(writes, [put([first, stale, last])]);
+    assert.match(text(), /select an existing inbound and bound client/);
+    await uncheckStale();
+    assert.equal(writes.length, 1);
+    acceptedRecords = [records[0], records[2]];
+    const beforeSave = cardReads;
+    await save();
+    assert.deepEqual(writes, [put([first, stale, last]), put([first, last])]);
+    assert.ok(cardReads > beforeSave);
+    assert.ok(button('设置代理检查'));
+    assert.doesNotMatch(text(), /entry-b-deleted/);
+
+    // A separate GET fixture has only the stale saved selection left.
+    savedCard = { ...savedCard, candidates: [], selections: [records[1]] };
+    await act(async () => timers[0].fn());
+    await click('设置代理检查');
+    await uncheckStale();
+    assert.equal(writes.length, 2);
+    acceptedRecords = [];
+    await save();
+    assert.deepEqual(writes, [put([first, stale, last]), put([first, last]), put([])]);
+    assert.ok(button('设置代理检查'));
+    assert.doesNotMatch(text(), /entry-b-deleted/);
+    console.log('Dashboard stale probe selection PASS: explicit deselection, cancel/refresh GET-only, exact retained order and values, original PUT rejection, empty replacement');
+  } finally { globalThis.fetch = originalFetch; }
  } finally {if(renderer)await act(async()=>renderer.unmount());globalThis.setInterval=original;}
 }
