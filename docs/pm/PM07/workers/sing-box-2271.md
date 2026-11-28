@@ -773,6 +773,20 @@ Debian 12 amd64 上恢复原 .31/.20 已管配对及同一初始化 Task `334f99
 
 管理 .22 在原 registry 接入 `NewEligibilityHandler`，复用 `ApplyClientEligibility`、`EligibilityStore.SaveEligibility` 的目标校验和现 `ApplyService` 独占锁。中心复用原 B GET，在保存后执行一次只读重读并保留同次节点回执。发行产品 `0b409d44c8f417bdddecdc9b6eab58870bd1d784`，中心安装资产 `803397277` / `183252999` 字节 / SHA-256 `243f3671019fcb42bff3ae3c4c887d5a1700125b16681a025eb67b384c2428ca`，公开 .22 manifest 对应 `d87a362baacd26b05d2c933d2fb06bbf748bc9fb`。两发行 3+6 件从官方 TLS 实取核同，amd64 实机，arm64 为构建与发行验证。两现场已归还，原 .18/1.14.4、两试用和原配对保全。[命令合同](../../../catalog/API_COMMANDS.md#trafficeligibilityapply-合同1809) · [原任务](https://github.com/wcyws/xui/issues/2271)
 
+## 同一已存绑定的下发结果
+
+在 Linux amd64 Docker 宿主按固定 .34 发行页升级中心，使用原安装目录，保留 `data/` 和 `secrets/controller-key.b64`。先停止原容器并核实退出，移除后复制发行页的一条安装命令。浏览器打开 `http://127.0.0.1:18032/nodes`。[固定 .34 安装命令、宿主及校验](https://github.com/wcyws/xui/releases/tag/controller-2273-dual-core.34)
+
+1. 进入同一已管节点的「内核配置」，核对已保存目标、入站及草稿版本。在「客户端 → 设置节点绑定」复核同一节点和已存入站的启用绑定。
+2. 回到该节点的「内核配置」，分别点击「编译已保存草稿」和「校验已保存草稿」。普通无 TLS 草稿由中心的同版官方程序检查。使用受支持的 TLS 节点文件引用时，由所选节点上的同版官方程序检查。
+3. 在「部署应用」选同一节点，显式点击「下发已保存配置」。遇到 sing-box 部署前置拒绝时，页面显示原因、请求 ID 和本次未创建下发任务。点击「返回该节点校验已保存草稿」，可以回到原草稿再次校验。
+
+2026-11-28 06:00 UTC，固定 .33/.22 的同一已存 v2 草稿和 `inbound-1` 启用绑定经正常简中编译和官校均为 HTTP 200。编译结果的一名普通入站成员与原稳定身份和启用绑定匹配。一次 Push 以请求 `46edea953e372e70b8d905cda9663205` 返回 503。中心在创建修订和下发任务前拒绝，页面的首次下发准备当时仍指向下发，且拒绝后没有返回已存草稿的操作。
+
+固定 .34 在同一 Docker 29.6.2／官方 Alpine 3.24.4 与 .22 配对复用原中心库和密钥。06:07 UTC 的一次 Push `c140b62d7750c181afeab0d2114e1286` 保留 503、原因及请求 ID。页面明确报告本次未创建任务，从链接重开同一草稿并再次官校，HTTP 200、`valid=true`。两版各一次 Push。中心草稿、身份、绑定、额度、任务和修订等表逐行相同；节点原资格及六表、实际 1.14.6 进程代际和配置匹配。未出现业务监听、运行修订或实际施限。其他 503 和断连反馈在既有组件路径分别核对。
+
+本次沿现有 `CompileFrozen`、`PrepareFrozenDeployment`、API 错误和草稿校验页直接复用。1Panel `e7ef3574` 的节点选择与原配置读取提供操作参考，其 Nginx 编辑器直接提交并应用节点配置的流程与 XUI 中心保存分离的产品行为不同。#2305 的 1.14.4/1.14.5 Node 候选独立官校及计量停止有原实证；本次 1.14.6 正常下发在中心拒绝，未进入 Node 部署候选。正式计量、施限、运行确认和同修订中心代理仍待各自证据。[1Panel 选节点及请求](https://github.com/1Panel-dev/1Panel/blob/e7ef35740ccd5ea026e091ee15168a2ba35ab923/frontend/src/api/index.ts#L21-L45) · [#2305 独立官校](sing-box-node-candidate-2305.md#独立实机与固定发行)
+
 ## 两内核覆盖与后继
 
 | 能力 | 现有 Xray | sing-box |

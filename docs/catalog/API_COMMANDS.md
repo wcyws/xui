@@ -386,7 +386,7 @@ PM16 C29-F04网页显式POST{}预览中心已保存配置的完整后端产物�
 
 `POST /api/v1/nodes/{id}/push` 的body必须是空对象 `{}`，null、额外字段或错误类型拒绝；不接受配置正文、Core覆盖或Slot选项。只消费该Node中心已保存的Draft/身份，一次冻结/编译并保存revision、生成匹配七字段策略后才接受Task。缺配置/Profile/A/B等保持provider真实错误，不生成默认输入。
 
-sing-box 编译通过后，本候选在创建 revision、读取 Node A/B 或接受 Task 前返回 503。[#2271 实际入口](../pm/PM07/workers/sing-box-2271.md#两内核覆盖与后继)
+sing-box 编译通过后，中心在创建 revision、读取 Node A/B 或接受 Task 前返回 503 `UNAVAILABLE`。这一拒绝携带 `error.details.reason="sing_box_push_prerequisites"`。部署页用该原因说明本次未创建下发任务，保留原请求 ID，并链接到该节点的已保存草稿供再次校验。其他错误沿原映射。[#2271 实际入口](../pm/PM07/workers/sing-box-2271.md#同一已存绑定的下发结果)
 
 成功接受返回 **202** common envelope，`data`为已持久的queued Task，`data.id`定位任务、`kind="node.push"`。公共Task九字段仍为 `id/kind/node_id/payload/status/phase/progress/created_at/updated_at`；既有 `GET /api/v1/tasks/{id}` 和必填正整数limit的Task列表读取真实结果，存储success只在HTTP投影为succeeded。浏览器请求结束不取消已接受任务；生产退出收完任务后再关SSH/DB，进程遗留任务标记unknown且不重放。
 

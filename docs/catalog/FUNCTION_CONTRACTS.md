@@ -1531,7 +1531,7 @@
 | Caller / actor | C02-F01;C29-F10 |
 | Calls | C19-F04;C02-F02;C02-F03 |
 | State / side effect | NewPushHandler消费NodePusher.PushNodeConfig一次；不解析Draft/身份/策略，不自行执行Node。浏览器请求结束不取消已接受任务；不扩公共Task字段。 sing-box 在建 revision、读 Node A/B 和接受 Task 前返回 503。 |
-| Result / debug | 复用common安全错误映射；接受仅表示queued，实际结果由既有Task GET/List读取，不生成日志或假成功。 |
+| Result / debug | 复用common安全错误和请求 ID。正式 sing-box 前置拒绝附 error.details.reason=sing_box_push_prerequisites，其他错误保留既有响应。接受仅表示 queued，实际结果由既有 Task GET/List 读取。 |
 | Minimal verification | #1789 TestCenterPushProductionChain：真实BuildController/StartController HTTP接受、override拒绝、Task GET/List九字段、保存与applied分离；见PM07 task/PR #1790。 |
 
 
@@ -4962,7 +4962,7 @@
 | Caller / actor | C19-F04;C20-F13 |
 | Calls | C10-F06;C10-F08;C23-F01;C23-F09;C17-F09 |
 | State / side effect | 冻结读取只发生一次，revision整体只持久一次；匹配Bundle在排队前固定，执行时不重读Draft/身份/策略或重编译。builder仍薄组装，不建第二策略真相，不推进applied。 复用原CompileFrozen/immutable revision/full policy/Bundle计划；保存来源与实际执行分开，无新生成器。 #2299 普通 sing-box HY2 的独立同次已持久revision可经现 matched builder/Bundle到 Node 候选，PrepareFrozenDeployment 正式入口仍在创建revision/Task前 unavailable/503；不新增中心旁路或实际应用。 |
-| Result / debug | 原provider cause/阶段保留；缺配置/Profile/A/B或组装失败不上传/执行，不回显完整配置/身份。 |
+| Result / debug | 原 provider cause 和阶段保留。已编译 sing-box 在创建修订前返回 unavailable，并标识部署前置缺项。缺配置/Profile/A/B 或组装失败不上传或执行，不回显完整配置或身份。 |
 | Minimal verification | #1789真实同库HTTP保存→一次freeze/revision/七字段Bundle→实际生产Push；后续Draft/策略编辑不改变本次输入。#1474/#1494固定builder证据及四字段兼容继续保留。 |
 
 
@@ -6687,7 +6687,7 @@
 | Caller / actor | React router/user interaction |
 | Calls | C02-F08;C02-F22;C02-F56 |
 | State / side effect | 只维护UI/query状态；202/queued仅接受，只有按ID GET后端succeeded且phase applied显示应用完成，failed/unknown保持未知，其他失败保原状态/阶段。kind/payload opaque、progress原整数，不造logs/phases。每次显式Push/Refresh一次请求，无轮询/自动重试/重放；POST运输或回包错误不宣称Node确定失败。原rich history/mock保留且不遮挡独立Push区域。 |
-| Result / debug | 复用结构化ApiError展示真实Node/Push/Task请求错误及后端诊断，不新增日志载体或将opaque payload解释为日志。 |
+| Result / debug | 显示真实 Node/Push/Task 请求错误及后端诊断。仅当前所选节点的 sing_box_push_prerequisites 拒绝说明本次未创建任务，并提供返回该节点已保存草稿的校验入口。运输错误仍显示结果未知。 |
 | Minimal verification | #1793：Web typecheck/build与受影响REST/组件行为证明{}、202/准确ID、手动GET、成功/unknown/错误显示和无自动Push；PM固定head生产嵌入SPA浏览器→真实Controller/SSH/SFTP/CLI/UDS/Agent/官方Core终态，明确预备输入和system-manager隔离边界。 |
 
 
