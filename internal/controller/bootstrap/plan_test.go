@@ -306,3 +306,59 @@ func TestPublicBootstrapUsesExactReleaseForSingBox1145(t *testing.T) {
 		t.Fatal("DD used the reserved sing-box 1.14.5 component")
 	}
 }
+
+func TestPublicBootstrapUsesExactReleaseForSingBox1146(t *testing.T) {
+	const tag = "bootstrap-v0.1.7-pm07.20"
+	ctx := context.Background()
+	options := Options{NodeRelease: tag, Core: CoreOptions{Type: "sing-box", Version: "1.14.6", APIAddress: "127.0.0.1:27481"}}
+	plan, err := BuildBootstrapPlan(ctx, "cold-node", options, downloadRelease{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	for arch, hash := range map[string]string{
+		"amd64": "273e16c1c7881bee94d71e2e38f5bbb5e14971995fd8dd4e145394bf6d23311b",
+		"arm64": "7c38264607307de3d2d715f231833b329d84720da4cfd820400ff7ec7ca0d5ea",
+	} {
+		asset := plan.CoreAssets[arch]
+		name := "sing-box-1.14.6-linux-" + arch + ".tar.gz"
+		if asset.Name != name || asset.SHA256 != hash || asset.URL != "https://github.com/SagerNet/sing-box/releases/download/v1.14.6/"+name {
+			t.Fatalf("wrong native archive for %s: %#v", arch, asset)
+		}
+	}
+	script, err := downloadScript(plan, "cold-task")
+	if err != nil {
+		t.Fatal(err)
+	}
+	preflight := strings.SplitN(script, "phase=download", 2)[0]
+	for _, version := range []string{"1.14.4", "1.14.5", "1.14.6"} {
+		if !strings.Contains(preflight, "/opt/xui/cores/sing-box/"+version+"/sing-box") {
+			t.Fatalf("unprotected %s installation", version)
+		}
+	}
+	for _, input := range []struct{ core, version, tag string }{
+		{"sing-box", "1.14.6", "v0.1.7-pm07.13"},
+		{"sing-box", "1.14.6", "v0.1.7-pm07.16"},
+		{"sing-box", "1.14.6", "management-v0.1.7-pm07.19"},
+		{"sing-box", "1.14.4", tag},
+		{"sing-box", "1.14.5", tag},
+		{"sing-box", "1.14.3", tag},
+		{"sing-box", "v1.14.6", tag},
+		{"xray", "26.7.28", tag},
+		{"xray", "26.11.9", tag},
+	} {
+		wrong := Options{NodeRelease: input.tag, RetryOf: "failed-task", Core: CoreOptions{Type: input.core, Version: input.version, APIAddress: options.Core.APIAddress}}
+		if _, err := BuildBootstrapPlan(ctx, "cold-node", wrong, downloadRelease{}); err == nil {
+			t.Fatalf("admitted incompatible pair: %#v", wrong)
+		}
+	}
+	options.Core = CoreOptions{Type: "xray", Version: "26.9.9", APIAddress: options.Core.APIAddress}
+	if releaseTagPattern.MatchString(tag) {
+		t.Fatal("the new component matches the release grammar used by old centers")
+	}
+	for _, reserved := range []string{"v0.1.7-pm07.16", tag} {
+		options.NodeRelease = reserved
+		if _, err := BuildReinstallPlan(ctx, "cold-node", options, downloadRelease{}); err == nil {
+			t.Fatalf("DD used the reserved sing-box component %s", reserved)
+		}
+	}
+}

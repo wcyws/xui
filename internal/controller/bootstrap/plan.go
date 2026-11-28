@@ -40,7 +40,7 @@ type Plan struct {
 }
 
 func BuildBootstrapPlan(ctx context.Context, nodeID string, options Options, resolver ReleaseResolver) (Plan, error) {
-	if !releaseTagPattern.MatchString(options.NodeRelease) ||
+	if !validBootstrapReleaseTag(options.NodeRelease) ||
 		!catalog.AllowsBootstrapNodeRelease(options.Core.Type, options.Core.Version, options.NodeRelease, options.RetryOf != "") {
 		return Plan{}, derrors.New(derrors.CodeInvalid, "unsupported Core/version or invalid exact Node release")
 	}

@@ -160,10 +160,15 @@ func AllowsBootstrapNodeRelease(coreType, version, nodeRelease string, retry boo
 }
 
 // AllowsUnpairedBootstrapNodeRelease preserves legacy Xray and DD admission
-// for exact trusted tags. The Node build paired with sing-box 1.14.5 is reserved.
+// for exact trusted tags. The components reserved for 1.14.5 and 1.14.6
+// require their explicit sing-box pair.
 func AllowsUnpairedBootstrapNodeRelease(nodeRelease string) bool {
-	tag, _ := BootstrapNodeRelease(SingBox, "1.14.5")
-	return nodeRelease != tag
+	for _, version := range []string{"1.14.5", "1.14.6"} {
+		if tag, ok := BootstrapNodeRelease(SingBox, version); ok && nodeRelease == tag {
+			return false
+		}
+	}
+	return true
 }
 
 func LookupAsset(coreType, version, arch string) (Asset, bool) {

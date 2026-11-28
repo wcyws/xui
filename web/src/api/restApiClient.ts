@@ -951,7 +951,8 @@ class RestApiClient implements ApiClient {
       return known.size === versions.length && (v.bootstrap === undefined || (isObject(v.bootstrap) &&
         Object.entries(v.bootstrap).every(([version, entry]) => known.has(version) && isObject(entry) &&
           typeof entry.available === 'boolean' && typeof entry.node_release === 'string' &&
-          (entry.node_release === '' || /^v[0-9]+\.[0-9]+\.[0-9]+(?:[-.][A-Za-z0-9.-]+)?$/.test(entry.node_release)))));
+          (entry.node_release === '' || /^v[0-9]+\.[0-9]+\.[0-9]+(?:[-.][A-Za-z0-9.-]+)?$/.test(entry.node_release) ||
+            (core === 'sing-box' && version === '1.14.6' && entry.node_release === 'bootstrap-v0.1.7-pm07.20')))));
     });
   }
   getOfficialCoreVersions(core?: VersionedCore): Promise<Result<OfficialCoreVersions>> {
