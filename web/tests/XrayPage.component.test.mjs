@@ -110,6 +110,7 @@ try {
     assert.equal(control('证书文件路径').props.value, nextCert);
     assert.equal(control('私钥文件路径').props.value, originalCert.keyFile);
     const markup = () => JSON.stringify(renderer.toJSON());
+    assert.doesNotMatch(markup(), /节点读取失败|Xray 配置读取失败/);
     assert.match(markup(), /仅保存引用，不上传证书或私钥/);
     assert.match(markup(), /保存草稿后.*校验已保存草稿.*所选节点/);
     assert.doesNotMatch(markup(), /节点侧官方校验暂不可用/);
@@ -291,6 +292,7 @@ try {
   assert.deepEqual(calls, [['/api/v1/nodes', { method: 'GET' }]]);
   await act(async () => { renderer.root.findAllByType('select').find((entry) => entry.props['aria-label'] === '已保存节点').props.onChange({ target: { value: nodeId } }); });
   assert.deepEqual(calls[1], [path, { method: 'GET', signal: undefined }]);
+  assert.doesNotMatch(markup(), /节点读取失败|Xray 配置读取失败/);
   assert.match(markup(), /old-applied-id/);
   assert.match(markup(), /stable-stat/);
   assert.match(area('raw_patch').props.value, /9007199254740993123/);
@@ -325,6 +327,21 @@ try {
     assert.deepEqual(stored.document.core, expectedCore);
     await click('重新读取已保存草稿');
     assert.equal(coreVersion().props.value, '26.9.9');
+    failRead = true;
+    await click('重新读取已保存草稿');
+    assert.match(markup(), /草稿操作失败.*req-failure/);
+    failRead = false;
+    await click('重新读取已保存草稿');
+    assert.doesNotMatch(markup(), /草稿操作失败/);
+    const snapshotClient = Object.assign(Object.create(restApiClient), {
+      getNode: async id => ({ ok: true, value: { ...nodes[0], id, name: '节点快照 Alpha', address: 'example.test', region: '', online: true, health: 'healthy', inboundCount: 0 } }),
+      getXrayConfig: async () => ({ ok: false, error: { phase: 'network', cause: 'unreachable', message: '快照来源读取失败' } }),
+    });
+    await act(async () => swapClient(snapshotClient));
+    assert.match(markup(), /节点快照 Alpha/);
+    assert.match(markup(), /Xray 配置读取失败.*快照来源读取失败/);
+    await act(async () => swapClient(restApiClient));
+    assert.doesNotMatch(markup(), /节点快照 Alpha|Xray 配置读取失败/);
     await act(async () => renderer.unmount());
     stored.document.core = { core_type: '', target_version: '', api_address: '' };
     await mount(`/nodes/${encodeURIComponent(nodeId)}/xray`);
@@ -2346,7 +2363,7 @@ try {
   await mount(`/nodes/${encodeURIComponent(nodeId)}/xray`);
   assert.match(area('core').props.value, /edited-version/);
   assert.match(area('raw_patch').props.value, /9007199254740993123/);
-  assert.match(markup(), /Xray 配置读取失败/);
+  assert.doesNotMatch(markup(), /节点读取失败|Xray 配置读取失败/);
   await act(async () => renderer.unmount());
 
   stored.document.outbounds = parse(submittedProxy);

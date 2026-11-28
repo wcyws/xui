@@ -1,8 +1,6 @@
 /**
- * Persisted Draft workspace plus the existing read-only snapshot/live-task UI.
- * The snapshot reads a node id from the route, loads node detail + the
- * Xray config snapshot from the ApiClient boundary, and renders inbounds /
- * outbounds read-only. The UI never assembles Xray JSON.
+ * The selected node's persisted Draft workspace. Explicit clients that supply
+ * the rich snapshot APIs can also display the read-only node and Xray panels.
  *
  * If the node has a running task, it is observed live via `useWatchTask` so the
  * phase/log presentation components demonstrate streaming behavior.
@@ -10,7 +8,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { parse, stringify } from 'lossless-json';
-import { useApiClient, type ApiError, type DraftImportFormat, type DraftView, type NodeDraft, type DraftPatch, type DraftValidation, type DraftCompilation, type DraftDiff } from '../api';
+import { restApiClient, useApiClient, type ApiError, type DraftImportFormat, type DraftView, type NodeDraft, type DraftPatch, type DraftValidation, type DraftCompilation, type DraftDiff } from '../api';
 import { RelayPanel } from '../features/relay/RelayPanel';
 import { DraftImport } from '../features/xray/DraftImport';
 import { DraftExport } from '../features/xray/DraftExport';
@@ -419,11 +417,15 @@ function findRunningTaskForNode(tasks: ReturnType<typeof useTasks>['data'], node
 
 export function XrayPage() {
   const { nodeId } = useParams<{ nodeId: string }>();
+  const client = useApiClient();
   const [savedCore, setSavedCore] = useState<{ nodeId: string | undefined; type: string } | null>(null);
   const onCoreRead = useCallback((type: string) => setSavedCore({ nodeId, type }), [nodeId]);
   const singBox = savedCore?.nodeId === nodeId && savedCore?.type === 'sing-box';
-  const node = useNode(nodeId);
-  const xray = useXrayConfig(singBox ? undefined : nodeId);
+  // The REST implementations of these two rich APIs have no provider.
+  const readNodeSnapshot = client.getNode !== restApiClient.getNode;
+  const readXraySnapshot = !singBox && client.getXrayConfig !== restApiClient.getXrayConfig;
+  const node = useNode(readNodeSnapshot ? nodeId : undefined);
+  const xray = useXrayConfig(readXraySnapshot ? nodeId : undefined);
   const tasks = useTasks();
   const runningTaskId = findRunningTaskForNode(tasks.data, nodeId ?? '')?.id;
   const watched = useWatchTask(runningTaskId);
@@ -432,7 +434,7 @@ export function XrayPage() {
     <div className="page">
       <PageHeader
         title="节点内核配置"
-        subtitle={nodeId ? `节点配置快照 · ${nodeId}` : '选择节点'}
+        subtitle={nodeId ? `节点 ID · ${nodeId}` : '选择节点'}
         actions={
           <Link className="link-button" to="/nodes">
             ← 返回节点
@@ -446,9 +448,9 @@ export function XrayPage() {
         <EmptyState>尚未选择节点。</EmptyState>
       ) : null}
 
-      {node.loading ? <Spinner label="正在读取节点…" /> : null}
-      {node.error ? <ErrorBlock error={node.error} title="节点读取失败" /> : null}
-      {node.data ? (
+      {readNodeSnapshot && node.loading ? <Spinner label="正在读取节点…" /> : null}
+      {readNodeSnapshot && node.error ? <ErrorBlock error={node.error} title="节点读取失败" /> : null}
+      {readNodeSnapshot && node.data ? (
         <section className="panel">
           <div className="panel__head">
             <h2>{node.data.name}</h2>
@@ -474,9 +476,9 @@ export function XrayPage() {
         </section>
       ) : null}
 
-      {!singBox && xray.loading ? <Spinner label="正在读取 Xray 配置…" /> : null}
-      {!singBox && xray.error ? <ErrorBlock error={xray.error} title="Xray 配置读取失败" /> : null}
-      {!singBox && xray.data ? (
+      {readXraySnapshot && xray.loading ? <Spinner label="正在读取 Xray 配置…" /> : null}
+      {readXraySnapshot && xray.error ? <ErrorBlock error={xray.error} title="Xray 配置读取失败" /> : null}
+      {readXraySnapshot && xray.data ? (
         <section className="panel">
           <div className="panel__head">
             <h2>配置快照</h2>
