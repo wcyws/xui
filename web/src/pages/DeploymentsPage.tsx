@@ -35,21 +35,26 @@ function SavedConfigPush() {
   const [task, setTask] = useState<TaskRecord | null>(null);
   const [hasRefreshed, setHasRefreshed] = useState(false);
   const [busy, setBusy] = useState<'push' | 'refresh' | null>(null);
-  const [pushError, setPushError] = useState<ApiError | null>(null);
+  const [pushFailure, setPushFailure] = useState<{ nodeId: string; error: ApiError } | null>(null);
   const [refreshError, setRefreshError] = useState<ApiError | null>(null);
   const selectedNode = nodes.data?.find((node) => node.id === selectedNodeId);
+  const pushError = pushFailure && pushFailure.nodeId === selectedNode?.id ? pushFailure.error : null;
+  const pushDetails = pushError?.details;
+  const prerequisitesUnavailable = pushError?.cause === 'backend_error' && pushError.code === 'UNAVAILABLE' &&
+    typeof pushDetails === 'object' && pushDetails !== null && 'reason' in pushDetails &&
+    pushDetails.reason === 'sing_box_push_prerequisites';
 
   async function push() {
     if (!selectedNode || busy) return;
     setBusy('push');
-    setPushError(null);
+    setPushFailure(null);
     const result = await client.pushNodeConfig(selectedNode.id);
     if (result.ok) {
       setTask(result.value);
       setHasRefreshed(false);
       setRefreshError(null);
     } else {
-      setPushError(result.error);
+      setPushFailure({ nodeId: selectedNode.id, error: result.error });
     }
     setBusy(null);
   }
@@ -73,12 +78,13 @@ function SavedConfigPush() {
       <div className="panel__head"><h2>下发已保存配置</h2></div>
       <p>将中心已保存的配置应用到所选节点，替换该节点的本地配置。</p>
       <div className="setup-note">
-        <strong>首次下发准备</strong>
+        <strong>Xray 首次下发准备</strong>
         <ol>
           <li>在<a href={selectedNode ? `/nodes?quota=${encodeURIComponent(selectedNode.id)}#node-quota` : '/nodes#saved-nodes'}>节点工作区设置额度与计量方式</a>。</li>
-          <li>在<a href={selectedNode ? `/nodes/${encodeURIComponent(selectedNode.id)}/xray` : '/xray'}>内核配置</a>中填写与初始化一致的内核版本和 API 地址，添加业务入站后保存草稿。当前可下发 Xray；sing-box 支持保存和官方校验。</li>
+          <li>在<a href={selectedNode ? `/nodes/${encodeURIComponent(selectedNode.id)}/xray` : '/xray'}>内核配置</a>中填写与初始化一致的内核版本和 API 地址，添加业务入站后保存草稿。</li>
           <li>如需授权客户端，请在<a href="/clients">客户端</a>创建或选择身份，保存该身份与此节点业务入站的绑定。在同一客户端的“客户端额度 B 流量策略”中填写额度、选择启用或停用，保存后回到本页下发。</li>
         </ol>
+        <p>sing-box 支持保存、编译及官方校验。业务下发需等待可恢复流量计量、节点实际施限及运行确认。</p>
       </div>
       {nodes.loading ? <Spinner label="正在读取节点…" /> : null}
       {nodes.error ? <RequestError error={nodes.error} title="节点列表读取失败" /> : null}
@@ -105,10 +111,15 @@ function SavedConfigPush() {
       ) : null}
       {busy === 'push' ? <Spinner label="正在提交下发请求…" /> : null}
       {pushError ? (
-        <RequestError
-          error={pushError}
-          title={pushError.cause === 'backend_error' ? '下发请求被拒绝' : '应用结果未知'}
-        />
+        <>
+          <RequestError
+            error={pushError}
+            title={pushError.cause === 'backend_error' ? '下发请求被拒绝' : '应用结果未知'}
+          />
+          {prerequisitesUnavailable && selectedNode ? (
+            <p>中心没有为这次请求创建下发任务。<Link to={`/nodes/${encodeURIComponent(selectedNode.id)}/xray`}>返回该节点校验已保存草稿</Link>。</p>
+          ) : null}
+        </>
       ) : null}
       {task ? (
         <section aria-label={`配置下发任务 ${task.id}`}>

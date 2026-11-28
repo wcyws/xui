@@ -25,6 +25,9 @@ import (
 const PushTaskKind = "node.push"
 const RelayPushTaskKind = "relay.deploy"
 
+// ErrSingBoxPushPrerequisites identifies rejection before creating a revision or task.
+var ErrSingBoxPushPrerequisites = errors.New("sing-box deployment prerequisites are unavailable")
+
 type FrozenCompiler interface {
 	CompileFrozen(context.Context, string) (drafts.FrozenCompilation, error)
 }
@@ -165,7 +168,7 @@ func (s *Service) PrepareDeployment(ctx context.Context, nodeID string) (Deploym
 func (s *Service) PrepareFrozenDeployment(ctx context.Context, frozen drafts.FrozenCompilation) (DeploymentPlan, error) {
 	nodeID := frozen.Draft.NodeID
 	if frozen.Compiled.CoreType == compiler.SingBoxCoreType {
-		return DeploymentPlan{}, derrors.Unavailable("sing-box 业务下发暂不可用：仍需可恢复的节点与用户计量、节点实际施限和运行确认。", "deployment.Service.PrepareFrozenDeployment", "node_id", nodeID)
+		return DeploymentPlan{}, derrors.Unavailable("sing-box 业务下发暂不可用：仍需可恢复的节点与用户计量、节点实际施限和运行确认。", "deployment.Service.PrepareFrozenDeployment", "node_id", nodeID).WithWrap(ErrSingBoxPushPrerequisites)
 	}
 	revision, err := s.revisions.CreateRevision(ctx, frozen)
 	if err != nil {

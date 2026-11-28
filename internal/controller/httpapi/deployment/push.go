@@ -3,11 +3,13 @@ package deployment
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"net/http"
 
 	derrors "github.com/wcyws/xui/internal/contracts/errors"
 	"github.com/wcyws/xui/internal/contracts/result"
 	contracttask "github.com/wcyws/xui/internal/contracts/task"
+	domaindeployment "github.com/wcyws/xui/internal/controller/deployment"
 	"github.com/wcyws/xui/internal/controller/httpapi/common"
 )
 
@@ -34,6 +36,9 @@ func (h *PushHandler) HandlePushNode(w http.ResponseWriter, r *http.Request) err
 	}
 	task, err := h.push.PushNodeConfig(r.Context(), r.PathValue("id"))
 	if err != nil {
+		if errors.Is(err, domaindeployment.ErrSingBoxPushPrerequisites) {
+			return common.WriteAPIErrorWithDetails(w, r.Context(), err, map[string]string{"reason": "sing_box_push_prerequisites"})
+		}
 		return common.WriteAPIResultContext(w, r.Context(), result.Err[contracttask.Task](err))
 	}
 	return common.WriteAPIResultContext(acceptedWriter{w}, r.Context(), result.Ok(task))
