@@ -111,7 +111,7 @@
 
 ### Core 与候选配置 provider
 
-受管 sing-box 管理观察从原 systemd active/MainPID 及同一 `/proc` 进程代际，核 canonical installed 路径、完整唯一配置 argv、同 inode 已加载程序、本机架构官件摘要和回环 API 版本。版本清单只给 1.14.4／1.14.5 管理观察资格，1.14.3 仍用于安装。原健康 probe 复用一致性核验，独立观察取原配置 SHA。#2306 用既有 binder 和真 systemd 运行、切换和复原同一无业务管理配置。正式应用及失败恢复仍按下方旧可信 binary/config/source、当前 A/最近 B/到期和真实施限合同。 [#2306 独立现场](../PM07/workers/sing-box-managed-runtime-2306.md#独立现场与接续)
+受管 sing-box 管理观察从原 systemd active/MainPID 及同一 `/proc` 进程代际，核 canonical installed 路径、完整唯一配置 argv、同 inode 已加载程序、本机架构官件摘要和回环 API 版本。版本清单提供 1.14.4、1.14.5 和 1.14.6 的管理观察资格，1.14.3 仍用于安装。部署候选资格为 1.14.4 和 1.14.5。原健康 probe 复用一致性核验，独立观察取原配置 SHA。#2306 用既有 binder 和真 systemd 运行、切换和复原同一无业务管理配置。固定 .31 用正常冷初始化 Task 启动官方 1.14.6 并读回同代。正式应用及失败恢复仍按下方旧可信 binary/config/source、当前 A/最近 B/到期和真实施限合同。 [#2306 独立现场](../PM07/workers/sing-box-managed-runtime-2306.md#独立现场与接续) · [固定 .31 同代观察](../PM07/workers/sing-box-2271.md#固定-31-的-sing-box-1146-冷初始化)
 
 | 能力 | 当前输入、结果与限制 | 技术合同/证据 |
 |---|---|---|

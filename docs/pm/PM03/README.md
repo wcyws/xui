@@ -115,7 +115,7 @@ PM已在隔离Debian12 amd64真实systemd验证公共[v0.1.2正式发行](https:
 
 [#2184 DD](../PM14/workers/dd-reinstall.md)已接私有两固定Core版本plan与原Task内联ExecutePlan；原安装Core在精确unknown时，经原锁内fresh归属/代际/配置确认后只完成未执行的Agent管理尾段，不重放Core启动、不改旧unknown。纯renderer与自有两unit0644边界见[本合同](workers/bootstrap-managed-node.md#2-初始输入与唯一来源采用现-compiler-的空业务-typed-输入)，该版公共 Bootstrap 的 Xray 入口限 26.7.28；当前固定可用配对见下。DD采用同[v0.1.6正式发行六资产](https://github.com/wcyws/xui-releases/releases/tag/v0.1.6)，Hccb31c88/Rf155ad28；正常最终系统、匹配管理和Restore首次B0已有PM独立证明，完整证据与发行/合并/生命周期记录只取DD任务，不由managed单项推完整交付。
 
-正常 sing-box Bootstrap 显式提供 1.14.4／Node v0.1.7-pm07.13 和 1.14.5／Node v0.1.7-pm07.16。两版复用同一可信固定发行、原 Task、节点自下载和 systemd 管理安装；.4 历史明确失败重试沿原冻结输入。 [#2307 实机与固定发行](../PM07/workers/sing-box-cold-bootstrap-2307.md)
+正常 sing-box Bootstrap 显式提供 1.14.4／Node v0.1.7-pm07.13、1.14.5／Node v0.1.7-pm07.16 和 1.14.6／Node bootstrap-v0.1.7-pm07.20。三个配对复用同一可信固定发行、原 Task、节点自下载和 systemd 管理安装；.4 历史明确失败重试沿原冻结输入。 [#2307 实机与固定发行](../PM07/workers/sing-box-cold-bootstrap-2307.md) · [1.14.6 固定包实测](../PM07/workers/sing-box-2271.md#固定-31-的-sing-box-1146-冷初始化)
 
 ## 当前状态
 

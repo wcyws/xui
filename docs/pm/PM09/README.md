@@ -194,7 +194,7 @@ Integrating `PM09-2056` 直属 SUPERVISOR，唯一 [#2056](https://github.com/wc
 
 ## 已交：Node 最近完整观察与正常详情 #2011
 
-原同份已存安全详情的可缺 `sing_box_runtime` 投影仅有 node_id、source、core_version。#2292 的独立运行观察保留原实例失败或缺段后的可信版本，Node 身份或代际冲突明确未知。#2306 的原 runtime 与实例段接受清单中裸版本 1.14.4、1.14.5，独立运行另核该版 native 摘要；实例仍保绑定 Node、原次来源、绝对字节与节点 UTC。独立段无节点时钟，中心接收时间按原来源读回。字段及历史兼容不变，由用户在正常 Node 详情读取。 [原 #2292](../PM07/workers/sing-box-2271.md#从已保存观察读取独立运行版本-2292) · [#2306](../PM07/workers/sing-box-managed-runtime-2306.md#独立现场与接续)
+原同份已存安全详情的可缺 `sing_box_runtime` 投影仅有 node_id、source、core_version。#2292 的独立运行观察保留原实例失败或缺段后的可信版本，Node 身份或代际冲突明确未知。原 runtime 与实例段接受清单中裸版本 1.14.4、1.14.5、1.14.6，独立运行另核该版 native 摘要；实例仍保绑定 Node、原次来源、绝对字节与节点 UTC。独立段无节点时钟，中心接收时间按原来源读回。字段及历史兼容不变，由用户在正常 Node 详情读取。 [原 #2292](../PM07/workers/sing-box-2271.md#从已保存观察读取独立运行版本-2292) · [#2306](../PM07/workers/sing-box-managed-runtime-2306.md#独立现场与接续) · [固定 .31 同节点 1.14.6](../PM07/workers/sing-box-2271.md#固定-31-的-sing-box-1146-冷初始化)
 
 Integrating `PM09-2011` 直属 SUPERVISOR，唯一 [#2011](https://github.com/wcyws/xui/issues/2011) / [tracking #805](https://github.com/wcyws/xui/issues/805)，唯一分支 `codex/pm09-node-latest-details`。完整结果、授权路径、生产阶段与安全投影、派工前独立 oracle 和必要亲验材料见 [唯一任务](workers/node-latest-details.md)。本次已接通原 30 秒 polling/共享 SSH/CLI/Agent/parser → 同库最近完整观察 → 只读 GET → 正常 Nodes 详情与同 DB/key 重开；原 readiness、F11/F12 及历史运行确认语义保持。Integrating PM16 的 [#2061 Dashboard资源](../PM16/workers/dashboard-node-resources.md)与 [#2063 最近计量/中心A](../PM16/workers/dashboard-node-traffic.md)复用同份安全GET的system/Xray及traffic四scope，按原30秒纯读显示原精确值/单位、逐行updated_at和received_at/read_at、独立未知/错误；A设置另从原中心纯GET读取，历史cycle不与当前quota相减。Node client行不冒中心B或人数，不改本域采集/投影、健康代理或永久ownership，旧值不证明现在执行。
 
