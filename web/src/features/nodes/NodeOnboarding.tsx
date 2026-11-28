@@ -363,10 +363,16 @@ function PersistedNodeManagement({ node, authRevision, refreshKey, editing, onNo
         }
         onEdit();
       }}><option value="">请选择内核</option><option value="xray">xray</option><option value="sing-box">sing-box</option></select></label>
-      <label>内核版本 <select aria-label="内核版本" value={version} onChange={(e) => { setVersion(e.target.value); onEdit(); }}>
+      <label>内核版本 <select aria-label="内核版本" value={version} onChange={(e) => {
+        const nextVersion = e.target.value;
+        const nextPair = bootstrapVersions.find(item => item.version === nextVersion);
+        setVersion(nextVersion);
+        if (core === 'sing-box' && nextPair?.node_release && nextPair.node_release !== release) setRelease('');
+        onEdit();
+      }}>
         <option value="">请选择精确版本</option>
         {bootstrapVersions.map(item => <option key={item.version} value={item.version}
-          disabled={!item.available || (!!item.node_release && item.node_release !== release)}>
+          disabled={!item.available || (core !== 'sing-box' && !!item.node_release && item.node_release !== release)}>
           {item.version}{item.node_release ? `（需 ${item.node_release}${item.available ? '' : '，组件暂不可用'}）` : ''}
         </option>)}
       </select></label>

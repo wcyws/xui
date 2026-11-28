@@ -50,7 +50,8 @@ func BuildBootstrapPlan(ctx context.Context, nodeID string, options Options, res
 // BuildReinstallPlan is the DD domain's internal management plan. Public
 // Bootstrap uses the catalog eligibility and its original retry contract.
 func BuildReinstallPlan(ctx context.Context, nodeID string, options Options, resolver ReleaseResolver) (Plan, error) {
-	if options.RetryOf != "" || options.Core.Type != "xray" || (options.Core.Version != "26.7.28" && options.Core.Version != "26.9.9") || !releaseTagPattern.MatchString(options.NodeRelease) {
+	if options.RetryOf != "" || options.Core.Type != "xray" || (options.Core.Version != "26.7.28" && options.Core.Version != "26.9.9") ||
+		!releaseTagPattern.MatchString(options.NodeRelease) || !catalog.AllowsUnpairedBootstrapNodeRelease(options.NodeRelease) {
 		return Plan{}, derrors.New(derrors.CodeInvalid, "unsupported DD management input")
 	}
 	return buildManagementPlan(ctx, nodeID, options, resolver)
@@ -75,7 +76,10 @@ func buildManagementPlan(ctx context.Context, nodeID string, options Options, re
 	plan := Plan{NodeID: nodeID, Options: options, Release: release, CoreConfig: config, AgentConfig: agentConfig, CoreAssets: map[string]Asset{}}
 	if options.Core.Type == singbox.Type {
 		for _, arch := range []string{"amd64", "arm64"} {
-			asset, _ := singbox.OfficialAsset(arch)
+			asset, ok := singbox.OfficialAsset(options.Core.Version, arch)
+			if !ok {
+				return Plan{}, errors.New("official sing-box bootstrap archive unavailable for " + arch)
+			}
 			plan.CoreAssets[arch] = Asset{Name: asset.Name, URL: asset.URL, SHA256: asset.ArchiveSHA256}
 		}
 	} else {

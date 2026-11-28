@@ -107,7 +107,7 @@ func verifyBootstrap(plan Plan, r Receipt, required []string) error {
 	if plan.Options.Core.Type == singbox.Type {
 		s := snapshot.SingBox.Value
 		h := snapshot.ManagementHealth.Value
-		asset, exists := singbox.OfficialAsset(r.Arch)
+		asset, exists := singbox.OfficialAsset(plan.Options.Core.Version, r.Arch)
 		if !exists || snapshot.Running.Error != nil || snapshot.SingBox.Error != nil || s.PID <= 0 || s.Version != r.CoreVersion ||
 			s.BootID != r.CoreBootID || !strings.HasPrefix(s.BootID, strconv.Itoa(s.PID)+":") ||
 			s.BinarySHA256 != asset.BinarySHA256 || s.ConfigSHA256 != r.CoreConfigSHA256 || s.APIAddress != plan.Options.Core.APIAddress ||

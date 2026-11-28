@@ -71,7 +71,7 @@ func ReadInstalledCore(ctx context.Context, version string) (binary, verifiedSHA
 	if !ok {
 		return "", "", errors.New("unsupported installed sing-box target")
 	}
-	binary = installedBinaryPath("", version)
+	binary = BinaryPath("", version)
 	digest, err := fileHash(binary)
 	if err != nil {
 		if errors.Is(err, os.ErrNotExist) {
@@ -135,7 +135,7 @@ func observe(ctx context.Context, address string, includeConfigHash bool) (Runti
 	arg0, rest, ok := bytes.Cut(args, []byte{0})
 	binary := string(arg0)
 	version := filepath.Base(filepath.Dir(binary))
-	if err != nil || !ok || binary != installedBinaryPath("", version) || !bytes.Equal(rest, []byte("run\x00-c\x00"+ConfigPath+"\x00")) {
+	if err != nil || !ok || binary != BinaryPath("", version) || !bytes.Equal(rest, []byte("run\x00-c\x00"+ConfigPath+"\x00")) {
 		return Runtime{}, errors.New("sing-box process arguments do not match the managed service")
 	}
 	if !catalog.IsSingBoxManagedVersion(version) {

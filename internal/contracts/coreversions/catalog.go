@@ -84,7 +84,7 @@ func Lookup(coreType, version string) (Release, bool) {
 }
 
 // BootstrapNodeRelease returns the exact Node tag required by an eligible
-// Core release. An empty tag preserves compatibility with any trusted tag.
+// Core release. An empty tag uses the legacy unpaired Node release rule.
 func BootstrapNodeRelease(coreType, version string) (string, bool) {
 	entry, _ := lookup(coreType, version)
 	if entry.Bootstrap == nil {
@@ -98,8 +98,20 @@ func BootstrapNodeRelease(coreType, version string) (string, bool) {
 func AllowsBootstrapNodeRelease(coreType, version, nodeRelease string, retry bool) bool {
 	entry, _ := lookup(coreType, version)
 	sel := entry.Bootstrap
-	return sel != nil && (sel.NodeRelease == "" || sel.NodeRelease == nodeRelease ||
-		retry && slices.Contains(sel.RetryNodeReleases, nodeRelease))
+	if sel == nil {
+		return false
+	}
+	if sel.NodeRelease == "" {
+		return AllowsUnpairedBootstrapNodeRelease(nodeRelease)
+	}
+	return sel.NodeRelease == nodeRelease || retry && slices.Contains(sel.RetryNodeReleases, nodeRelease)
+}
+
+// AllowsUnpairedBootstrapNodeRelease preserves legacy Xray and DD admission
+// for exact trusted tags. The Node build paired with sing-box 1.14.5 is reserved.
+func AllowsUnpairedBootstrapNodeRelease(nodeRelease string) bool {
+	tag, _ := BootstrapNodeRelease(SingBox, "1.14.5")
+	return nodeRelease != tag
 }
 
 func LookupAsset(coreType, version, arch string) (Asset, bool) {

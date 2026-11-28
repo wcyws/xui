@@ -36,8 +36,13 @@ try {
     '26.11.9': { node_release: 'v0.1.7-pm07.2', available: false },
   } };
   const singBoxVersions = {
-    versions: [{ version: '1.14.4', tag: 'v1.14.4', source_commit: 'candidate', prerelease: false, release_id: 421998786 }],
-    read_at: timestamp, bootstrap: { '1.14.4': { node_release: 'v0.1.7-pm07.5', available: true } },
+    versions: [
+      { version: '1.14.4', tag: 'v1.14.4', source_commit: 'previous', prerelease: false, release_id: 421998786 },
+      { version: '1.14.5', tag: 'v1.14.5', source_commit: 'candidate', prerelease: false, release_id: 459694537 },
+    ], read_at: timestamp, bootstrap: {
+      '1.14.4': { node_release: 'v0.1.7-pm07.13', available: true },
+      '1.14.5': { node_release: 'v0.1.7-pm07.16', available: false },
+    },
   };
   let finishXrayOfficial;
   const response = (data, status = 200) => new Response(JSON.stringify({ ok: true, request_id: 'success', data }), { status });
@@ -264,11 +269,31 @@ try {
   assert.match(markup(), /SagerNet\/sing-box/);
   assert.match(markup(), /v1\.15\.0-alpha\.13.*预发布版.*不支持的目标/);
   assert.doesNotMatch(markup(), /XTLS\/Xray-core/);
-  assert.equal(control('内核版本').props.value, '1.14.4');
+  assert.equal(control('内核版本').props.value, '');
+  assert.equal(control('节点组件版本').props.value, '');
+  assert.equal(control('内核版本').findByProps({ value: '1.14.5' }).props.disabled, true);
+  assert.equal(control('节点组件版本').findByProps({ value: 'v0.1.7-pm07.16' }).props.disabled, true);
   assert.deepEqual(calls.slice(beforeVersionRead).map(([path, options]) => [path, options.method]), [
     ['/api/v1/core/versions?core=xray&bootstrap=true', 'GET'], ['/api/v1/core/versions/official?core=xray', 'GET'],
     ['/api/v1/core/versions?core=sing-box&bootstrap=true', 'GET'], ['/api/v1/core/versions/official?core=sing-box', 'GET'],
   ]);
+  singBoxVersions.bootstrap['1.14.5'].available = true;
+  delayed = false;
+  conflict = false;
+  await change('选择管理节点', first.id);
+  await click('测试 SSH 连接');
+  await change('内核类型', 'sing-box');
+  await change('内核 API 地址', '127.0.0.1:27499');
+  assert.equal(control('内核版本').findByProps({ value: '1.14.5' }).props.disabled, false);
+  await change('内核版本', '1.14.5');
+  assert.equal(button('开始初始化').props.disabled, true);
+  await change('节点组件版本', 'v0.1.7-pm07.13');
+  assert.equal(control('内核版本').props.value, '');
+  assert.equal(button('开始初始化').props.disabled, true);
+  await change('节点组件版本', 'v0.1.7-pm07.16');
+  await change('内核版本', '1.14.5');
+  assert.equal(button('开始初始化').props.disabled, false);
+  conflict = true;
   // Actual page Refresh invalidates the editor while a server Save is in flight.
   delayedSave = true; await change('选择管理节点', first.id); await click('编辑此节点');
   await change('编辑节点名称', 'late save');

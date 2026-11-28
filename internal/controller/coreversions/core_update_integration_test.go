@@ -296,13 +296,13 @@ func TestSingBoxInstallPlanKeepsExistingPurposes(t *testing.T) {
 		plan.Assets["arm64"].BinarySHA256 != "488fd6d94750ee902cb654cf6dd49b10b5d51f9e39c16dc4882bc55ea371fe20" {
 		t.Fatalf("sing-box 1.14.5 install plan: %+v, %v", plan, err)
 	}
-	for _, version := range []string{"1.14.3", "1.14.5"} {
-		if _, ok := catalog.BootstrapNodeRelease(catalog.SingBox, version); ok {
-			t.Fatalf("install-only version %s became eligible for management bootstrap", version)
-		}
+	if _, ok := catalog.BootstrapNodeRelease(catalog.SingBox, "1.14.3"); ok {
+		t.Fatal("install-only version 1.14.3 became eligible for management bootstrap")
 	}
-	if tag, ok := catalog.BootstrapNodeRelease(catalog.SingBox, "1.14.4"); !ok || tag != "v0.1.7-pm07.13" {
-		t.Fatalf("unexpected sing-box management bootstrap pairing: %s, %t", tag, ok)
+	for version, want := range map[string]string{"1.14.4": "v0.1.7-pm07.13", "1.14.5": "v0.1.7-pm07.16"} {
+		if tag, ok := catalog.BootstrapNodeRelease(catalog.SingBox, version); !ok || tag != want {
+			t.Fatalf("unexpected sing-box %s management bootstrap pairing: %s, %t", version, tag, ok)
+		}
 	}
 	for _, arch := range []string{"amd64", "arm64"} {
 		if release, asset, ok := catalog.ControllerAsset(catalog.SingBox, catalog.ConfigChecker, arch); !ok || release.Version != "1.14.4" || !strings.HasSuffix(asset.URL, "-musl.tar.gz") {

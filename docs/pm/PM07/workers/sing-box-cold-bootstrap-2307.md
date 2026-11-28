@@ -17,4 +17,6 @@ Worker W07-singbox-cold-bootstrap-2307，直属 PM07-sing-box-2271。Assigned cw
 
 使用独立本地 Node/SSH、自有配置和端口交可运行证明。最小证据为原计划/执行链的 .5 显式输入和实际管理回执、匹配与拒绝、.5 路径保护和原明确失败/冻结重试。给定向 Go/页面验证命令、实际结果及 exact detached commit。若独立实验实需替代发行响应或服务观测，指出替代点，并保存实际官件及原始结果。PM 另以预封不同输入亲验正式公开 Node 组件、真实空库简中中心、原 Task 和两机。凭据、私料和现场归各自 owner。用户最终在役升级、持久 A/B、实际施限和同修订代理沿原 #2271。
 
+Worker 的可执行材料、首次差异、真实回执与复跑前提均在 assigned worktree 的 `.local/2307/README.md`。该入口随 detached 提交交直属 PM 保全。
+
 本任终点是本结果的代码、最小可执行证明和证据交唯一 PM，或保全首差并交回具体接续。精确版本/冻结重试、来源或授权、单写占用或归还、跨 owner 接线与上下文负担均提前复核。默认 `gpt-6.2-sol/max`，依据为可直接调用 PM03 生产入口和 #2306 运行/观察及可独立验证，权限 never/full。所有 Git 及 wrapper 禁 gc.auto、maintenance.auto，fetch --no-auto-maintenance，官方逐请求 TLS。

@@ -105,10 +105,13 @@ func runManagedBootstrap(ctx context.Context, in managedInput) (out managedRecei
 		return out, errors.New("bootstrap requires root")
 	}
 	isSingBox := in.Core.Type == singbox.Type
-	tag, public := catalog.BootstrapNodeRelease(in.Core.Type, in.Core.Version)
+	tag, _ := catalog.BootstrapNodeRelease(in.Core.Type, in.Core.Version)
+	eligible := catalog.AllowsBootstrapNodeRelease(in.Core.Type, in.Core.Version, in.NodeRelease, in.RetryOf != "")
 	legacyReinstall := in.Core.Type == catalog.Xray && in.Core.Version == "26.9.9"
-	if (!public && !legacyReinstall) || (tag != "" && tag != in.NodeRelease) ||
-		in.NodeID == "" || in.NodeRelease == "" || !json.Valid(in.CoreConfig) {
+	if legacyReinstall {
+		eligible = catalog.AllowsUnpairedBootstrapNodeRelease(in.NodeRelease)
+	}
+	if !eligible || in.NodeID == "" || in.NodeRelease == "" || !json.Valid(in.CoreConfig) {
 		return out, errors.New("invalid explicit bootstrap input")
 	}
 	if isSingBox {

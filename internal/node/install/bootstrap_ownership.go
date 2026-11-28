@@ -60,7 +60,13 @@ func BootstrapCorePaths(coreType, version string) []string {
 	if coreType != singbox.Type {
 		return nil
 	}
-	paths := []string{singbox.BinaryPath(""), "/opt/xui/cores/xray/26.9.9/xray", "/usr/bin/sing-box", "/usr/local/bin/sing-box"}
+	var paths []string
+	for _, release := range catalog.Releases(singbox.Type) {
+		if _, ok := catalog.BootstrapNodeRelease(singbox.Type, release.Version); ok {
+			paths = append(paths, singbox.BinaryPath("", release.Version))
+		}
+	}
+	paths = append(paths, "/opt/xui/cores/xray/26.9.9/xray", "/usr/bin/sing-box", "/usr/local/bin/sing-box")
 	for _, dir := range []string{"/etc/systemd/system", "/run/systemd/system", "/usr/lib/systemd/system", "/lib/systemd/system"} {
 		paths = append(paths, filepath.Join(dir, singbox.Unit), filepath.Join(dir, singbox.Unit+".d"))
 	}
