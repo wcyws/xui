@@ -32,7 +32,7 @@ HY2有序UDP mask已接通同次Clients native/ZIP，#2228 Lichen/独立Garnet�
 
 ## 当前协调与工作方式
 
-本轮 #1403 优先交付公共简中管理界面。当前固定 Alpine .36 可安装，管理员可从节点工作区接入远端、查看各台用量并进入该节点配置和部署。原公共导航、双尺寸节点工作区和中心真实代理检查已有独立验收。当前由 PM16 接续运行总览的探针节点卡片，修正保存设置后立即检查时丢失本次任务链接的问题。PM07 在原 #2271 单独处理 sing-box 已知正式计量差异。整套公共中文 UI 独立验收完成后，向用户交付固定包、部署命令、浏览器入口和实测范围，在 #1403 与岗位状态标记 **等待用户测试**。[优先级原话](../archive/2026-11-21_USER_RESUME_AUTONOMY.md#11-月-28-日的公共界面与内核优先级) · [管理员入口](https://github.com/wcyws/xui/issues/1403#issuecomment-7078528122) · [PM16 当前交付](https://github.com/wcyws/xui/issues/2312)
+本轮 #1403 公共简中管理界面交付固定 Alpine `.37`，**等待用户测试**。在 Linux amd64 Docker 宿主执行发行页的一条安装命令，打开 `http://127.0.0.1:18032/nodes`。管理员可从空库接入远端、测试 SSH、按需初始化，在同行看用量，保存配置并显式下发，从节点运行修订核对结果。原固定版已独立验证 11 个中文入口的桌面和手机布局及 Xray 中心代理 HTTP 204。新版运行总览卡将检查动作放到卡顶，保存后立即检查可打开同次任务及日志。实际 .37 成品在 1440px 和 390px 打开过该卡；PM16 的独立任务如实显示客户端不可用。DD 重装与恢复、Cloudflare 记录与代理开关、测试 CA 签发与离线续期沿用各自独验。PM07 在原 #2271 保管 sing-box 正式计量差异。按用户要求停在试用交付，等反馈或明确继续。[安装命令](https://github.com/wcyws/xui/releases/tag/controller-2273-dual-core.37) · [管理员指南与分项实测](https://github.com/wcyws/xui/issues/1403#issuecomment-7078528122) · [探针卡截图与任务](https://github.com/wcyws/xui/issues/2312) · [停止条件原话](../archive/2026-11-21_USER_RESUME_AUTONOMY.md#11-月-24-日的中心镜像与用户测试)
 
 当前面向用户的交付为 PM00 集成的固定版本一键 Docker 安装与全站简体中文界面。验收从干净安装开始，经过用户在 UI 添加凭据和独立节点、SSH 验证及按需初始化，到配置保存、应用及真实回读。原 #2250 与下列试用继续由原链保管。[部署与节点交付 #2256](https://github.com/wcyws/xui/issues/2256)
 
