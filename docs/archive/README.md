@@ -19,7 +19,7 @@
 
 - [2026-11-25 NAS 宿主、开发容器与测试 VM 授权](2026-11-25_USER_NAS_VM_RESOURCE_SCOPE.md)保留宿主直接修改与容器间接变化、三台 xnode 的启停、快照和来宾操作与 NAS 目录、镜像及存储权限的分界，以及闲置 XUI 资源清理和防止误删的原话。现行规则取 [USER_REQUIREMENTS](../user/USER_REQUIREMENTS.md#测试资源与宿主边界)。
 
-- [2026-11-21 至 24 日恢复后自动推进与中心 UI 体验交付](2026-11-21_USER_RESUME_AUTONOMY.md)记录临时暂停的效力、测试资源授权、当晚起十二小时无人值守，以及自行部署后在中心 UI 实际测试、远程节点流量、按用途选择界面参考、Xray 与 sing-box 的管理和持续升级、NAS 只读调查的原话。
+- [2026-11-21 至 28 日恢复后自动推进、中心 UI 体验与交付优先级](2026-11-21_USER_RESUME_AUTONOMY.md)记录临时暂停的效力、测试资源授权、当晚起十二小时无人值守，以及自行部署后在中心 UI 实际测试、远程节点流量、按用途选择界面参考、优先交付公共 UI 与工具、Xray 与 sing-box 分别切换升级、NAS 只读调查的原话。
 
 - [2026-11-18 Role 模型统一到 6.2](2026-11-18_USER_ROLE_MODELS_6_2.md)：最终重定 PM、Reviewer、Worker、辅助角色默认 Sol/max，可选 Astra/medium、high；Supervisor 默认 Astra/medium，可选 high，均为 6.2。后续对话用新策略、当前对话不变；当前矩阵与生效边界取 [DELIVERY](../core/DELIVERY.md#role-模型与-session-生命周期)。
 
