@@ -1,12 +1,20 @@
 #!/usr/bin/env bash
 # Integrating PM only: publish a new immutable candidate, never replace assets.
 set -euo pipefail
-if [[ $# -ne 2 || ! $1 =~ ^v[0-9]+\.[0-9]+\.[0-9]+([.-][A-Za-z0-9.-]+)?$ || ! $2 =~ ^[0-9a-f]{40}$ ]]; then
+if [[ $# -ne 2 || ! $2 =~ ^[0-9a-f]{40}$ ]]; then
  printf 'usage: %s <new-tag> <exact-source-commit>\n' "${0##*/}" >&2
  exit 2
 fi
 tag=$1
 expected_commit=$2
+if [[ $tag == management-v0.1.7-pm07.17 ]]; then
+  candidate_use='Candidate for explicit managed Node component updates.'
+elif [[ $tag =~ ^v[0-9]+\.[0-9]+\.[0-9]+([.-][A-Za-z0-9.-]+)?$ ]]; then
+  candidate_use='Candidate pending Bootstrap acceptance.'
+else
+  printf 'invalid exact release tag: %s\n' "$tag" >&2
+  exit 2
+fi
 script_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 repo_root=$(CDPATH= cd -- "$script_dir/../../.." && pwd)
 cd "$repo_root"
@@ -31,7 +39,7 @@ metadata_commit=$(gh api --method PUT "repos/wcyws/xui-releases/contents/release
 [[ $metadata_commit =~ ^[0-9a-f]{40}$ ]] || { printf 'invalid public metadata commit\n' >&2; exit 1; }
 gh api --method POST repos/wcyws/xui-releases/git/refs -f "ref=refs/tags/$tag" -f "sha=$metadata_commit" >/dev/null
 gh release create "$tag" --repo wcyws/xui-releases --verify-tag --draft --prerelease --latest=false \
- --title "$tag" --notes "XUI Node artifacts built from $expected_commit. Candidate pending Bootstrap acceptance." "$out_dir/"*
+ --title "$tag" --notes "XUI Node artifacts built from $expected_commit. $candidate_use" "$out_dir/"*
 # The by-tag endpoint only resolves published releases. Authenticated release
 # listing includes drafts for a publisher; require one exact tag, then read ID.
 release_id=$(gh api 'repos/wcyws/xui-releases/releases?per_page=100' --paginate --jq ".[] | select(.tag_name == \"$tag\") | .id")
