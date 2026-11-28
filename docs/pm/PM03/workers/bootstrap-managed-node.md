@@ -55,7 +55,7 @@ PM03 README当前合同；PM00 README当前领域合同/Task；PM01 README当前
 
 C07-F01的私有冻结 plan：NodeID；精确Node release tag/解析commit/release ID及两架构xnode/Agent asset ID、URL、SHA256；Core type/version、两架构官方asset/digest；显式API；同次Compiled.JSON及其SHA256；由同次Core/API生成的canonical Agent JSON；生产固定路径。冻结后本Task不重选版本/重编译，也不在执行中重新读取可变release元数据改变目标。
 
-[#2184 DD私有消费](../../PM14/workers/dd-reinstall.md)使用 `BuildReinstallPlan` 接受现已支持的26.7.28/26.9.9及精确公开Node发行，不接受public `retry_of`。原公共 `ParseOptions` / `BuildBootstrapPlan` 请求仍严格26.7.28。DD先用完整原包核CLI/Agent/Core、canonical AgentConfig及固定依赖，纯 `install.RenderXrayUnit` 复用原模板/转义/绝对路径校验比较unit，预检不调用Bind写盘或systemd。`ExecutePlan` 在caller新鲜准入后内联执行同一下载/安装/验证体，由原DD Task保存事实，不创建等待单Dispatcher的子Task；持久payload不构成执行许可。本次 `bootstrap-managed` 仅对已拥有且实际生成的Agent/Xray两unit保证原0644合同；不改共享installer/global umask、旧init/fallback、已有安装或恢复 `ValidateTarget`。
+[#2184 DD私有消费](../../PM14/workers/dd-reinstall.md)使用 `BuildReinstallPlan` 接受现已支持的26.7.28/26.9.9及精确公开Node发行，不接受public `retry_of`。该版公共 `BuildBootstrapPlan` 的 Xray 输入限 26.7.28；当前资格见固定版本目录。DD先用完整原包核CLI/Agent/Core、canonical AgentConfig及固定依赖，纯 `install.RenderXrayUnit` 复用原模板/转义/绝对路径校验比较unit，预检不调用Bind写盘或systemd。`ExecutePlan` 在caller新鲜准入后内联执行同一下载/安装/验证体，由原DD Task保存事实，不创建等待单Dispatcher的子Task；持久payload不构成执行许可。本次 `bootstrap-managed` 仅对已拥有且实际生成的Agent/Xray两unit保证原0644合同；不改共享installer/global umask、旧init/fallback、已有安装或恢复 `ValidateTarget`。
 
 最短生成链由PM03持有caller，PM05/06现provider不改算法：
 
@@ -74,6 +74,10 @@ path NodeID + 显式 Core/version/API
 原 `CompileLocalAPI`/Compiler是Xray语义唯一provider，PM03只构造typed输入和传递产物。PM01拥有canonical writer，PM08拥有配置检查/安装/服务启动。Node接收Core-neutral的type/version/config bytes及显式API；只有Xray adapter解释其语义。Agent writer仅写原五字段schema，traffic_interval=现reader的5s、DB/socket=现canonical路径；不新加reader来源/端口默认。writer不要让install导入整个agent包：当前agent→xray→install会成环；用小型typed序列化和必需字段验证，并以原reader互操作测试验证schema，不复制一个runtime。
 
 首次只建立管理基础，不调用deploy.apply/F01/F05，不保存TrafficPolicy/RunningConfig/confirmed Bundle，不写中心applied。不造空策略以开启自治；缺完整source时1805 owner继续unavailable，snapshot/健康/独立策略保存及后续显式Push可用。后续业务仍用现网页Draft/Client/Binding/A/B和显式Push；用户Draft已有另一API时由显式配置纠正，不自动覆盖任一方，不把Bootstrap请求变成Draft修改入口。
+
+### sing-box 普通初始化配对
+
+原节点页列出 1.14.4／Node v0.1.7-pm07.13、1.14.5／Node v0.1.7-pm07.16 及各自可信发行可用性。管理员显式选择配对和回环 API 后提交原初始化 Task。计划采用共享版本目录的本机架构官方归档，xnode 核精确发布、资产摘要与所选版本实际安装路径。现有 .4 路径继续受保护，并核 .5 路径；完成状态需同一受管进程、配置、fresh health/snapshot 和目标 Node 的回执。旧 .4 仅从原 Task 的明确失败、原组件、冻结 Plan ID 和相同归属进入重试。1.14.3 继续用于显式安装及文件核验。 [#2307](../../PM07/workers/sing-box-cold-bootstrap-2307.md)
 
 ## 3. 可信资产与正式发行次序
 

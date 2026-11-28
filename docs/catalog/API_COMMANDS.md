@@ -128,9 +128,9 @@
 
 ### 固定内核目录与安装 #2275
 
-版本与官方列表的 `core=xray|sing-box` 分别读各核记录，省略时为 Xray。固定列表为 `{versions:[{version,tag,source_commit,prerelease,release_id}],read_at}`。使用 `bootstrap=true` 可读取所选内核每一适用目标的 `node_release` 和实际 `available`。新建 Xray 26.11.9 固定 `v0.1.7-pm07.3`，原 .2 的明确失败重试须匹配原 Node、Task 与 Plan。新建 sing-box 1.14.4 管理初始化固定 `v0.1.7-pm07.7`，历史 .1、.4、.5、.6 仅供各自原明确失败计划的重试。官方列表返回 `{repository,versions,read_at}`，`supported` 对照该核固定记录。业务下发状态见 [#2271](../pm/PM07/workers/sing-box-2271.md)。
+版本与官方列表的 `core=xray|sing-box` 分别读各核记录，省略时为 Xray。固定列表为 `{versions:[{version,tag,source_commit,prerelease,release_id}],read_at}`。使用 `bootstrap=true` 可读取所选内核每一适用目标的 `node_release` 和实际 `available`。当固定配对的可信发布无法取得或核验时，该项为 `available:false`。新建 Xray 26.11.9 固定 `v0.1.7-pm07.3`，原 .2 的明确失败重试须匹配原 Node、Task 与 Plan。新建 sing-box 管理初始化时，1.14.4 配 `v0.1.7-pm07.13`，1.14.5 配 `v0.1.7-pm07.16`。1.14.4 的历史 .1、.4、.5、.6、.7、.12 仅供各自原明确失败的同 Node、同冻结 Plan 重试。官方列表返回 `{repository,versions,read_at}`，`supported` 对照该核固定记录。业务下发状态见 [#2271](../pm/PM07/workers/sing-box-2271.md)。
 
-原 `POST /api/v1/nodes/{id}/core/install` 仍严格使用 `{version}`。不带 selector（或显式 `?core=xray`）保原 Xray 安装；`?core=sing-box` 只接受清单内的 `1.14.4` 或 `v1.14.4`。所选内核与版本必须匹配；不接受任意 URL、架构、摘要或额外 body 字段。private plan 中 sing-box 显式 `core_type:"sing-box"` 及 amd64/arm64 native 官方归档；原 Xray plan 字节/ID 不变。原 Task、实际摘要/版本检查、错误与恢复继续按下节原合同。sing-box 安装只发布或复用 `/opt/xui/cores/sing-box/1.14.4/sing-box`，不切换运行；需要支持两种 Agent 注册路径的 .7 CLI/Agent，不暗中升级旧组件。在 [#2271 显式安装](../pm/PM07/workers/sing-box-2271.md#从中心显式安装官方内核版本) 读取同一原 Task 和实际观察。从受管节点升级 Xray 及从空节点初始化的历史证据取 [#2275](../pm/PM07/workers/xray-26-11-9.md#固定包与独立验收)。
+原 `POST /api/v1/nodes/{id}/core/install` 仍严格使用 `{version}`。不带 selector（或显式 `?core=xray`）保原 Xray 安装；`?core=sing-box` 接受固定安装清单中的 `1.14.3`、`1.14.4`、`1.14.5` 或相应 `v` 前缀。1.14.3 可显式安装和核验文件，冷初始化可选 1.14.4 或 1.14.5，须按上段配对。所选内核与版本必须匹配；不接受任意 URL、架构、摘要或额外 body 字段。private plan 中 sing-box 显式 `core_type:"sing-box"` 及 amd64/arm64 native 官方归档；原 Xray plan 字节/ID 不变。原 Task、实际摘要/版本检查、错误与恢复继续按下节原合同。sing-box 安装只发布或复用 `/opt/xui/cores/sing-box/<version>/sing-box`，由所选节点上支持目标安装的现有 CLI/Agent 执行，不切换运行或升级节点组件。在 [#2271 显式安装](../pm/PM07/workers/sing-box-2271.md#从中心显式安装官方内核版本) 读取同一原 Task 和实际观察。从受管节点升级 Xray 及从空节点初始化的历史证据取 [#2275](../pm/PM07/workers/xray-26-11-9.md#固定包与独立验收)。
 
 ### 正常 Core 版本更新 #2165
 

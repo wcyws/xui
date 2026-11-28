@@ -20,3 +20,13 @@ Worker W07-singbox-cold-bootstrap-2307，直属 PM07-sing-box-2271。Assigned cw
 Worker 的可执行材料、首次差异、真实回执与复跑前提均在 assigned worktree 的 `.local/2307/README.md`。该入口随 detached 提交交直属 PM 保全。
 
 本任终点是本结果的代码、最小可执行证明和证据交唯一 PM，或保全首差并交回具体接续。精确版本/冻结重试、来源或授权、单写占用或归还、跨 owner 接线与上下文负担均提前复核。默认 `gpt-6.2-sol/max`，依据为可直接调用 PM03 生产入口和 #2306 运行/观察及可独立验证，权限 never/full。所有 Git 及 wrapper 禁 gc.auto、maintenance.auto，fetch --no-auto-maintenance，官方逐请求 TLS。
+
+## PM 独立验收与接续
+
+[中心 .26](https://github.com/wcyws/xui/releases/tag/controller-2273-dual-core.26) 从发行资产原装至隔离 Docker 29.6.2 和官方 Alpine 3.24.4，使用空库简体中文页面建立凭据、Node 并独立验证 SSH。操作者显式选择 sing-box 1.14.5 及[公开 Node .16](https://github.com/wcyws/xui-releases/releases/tag/v0.1.7-pm07.16)，原 POST 202 只提交一次。Debian 12 amd64 同一 Node `7ab8afce6b1bdd69af57ceaa6cc5d5e0` 的原 Task `b3a288d52483a520736573f81616562b` 成功，15 步。SQLite 原状态 `success` 与公共 `succeeded` 按原映射对应，阶段 `completed`、结果 `managed`。
+
+实际 `sing-box.service` 加载官件 1.14.5，进程代际 `45625:23553552`。独立系统观察查同一可执行 inode、官方 native SHA256、唯一回环配置与实际 API。正常中心沿原 SSH/poll 和同 Node SQLite/raw 记录从详情读回 1.14.5、实例 0 B / 0 B、节点采样 UTC `2026-11-28T01:46:15.064668879Z`。首次管理状态下业务修订为空，持久计量不可用。两机已归还，原试用的官方 1.14.4、组件、库及信任按归还收据保全。
+
+新发行源码 `ce104e1782d2ab81ccac18d5369db28c8efb179f`，公共 Node metadata `0537154e7ef17abc85b868cb2c7c5903f0f4edb4`。两仓 3+6 件 TLS 下载逐字相符。中心安装资产 `802784145`，105,822,354 B，SHA256 `1733af26910692a14d0cec410ff606ba537532dc417e1ca504b4000915eddb23`。发行页有固定命令及浏览器入口。arm64 为选包及构建取证。原 .4/.13 实际初始化、旧 .4/.12 的明确失败同 Plan/root 重试由 Worker 独立执行，PM 对官方旧 .4/.7 冻结计划作逐字验证，保留原旧 Task。
+
+在役业务应用及失败恢复沿 PM08，真实 A/B 和实际施限沿 PM10，同修订中心观察及代理沿 PM09，PM07 延续原 draft 做正式集成。 [原 #2271](https://github.com/wcyws/xui/issues/2271)

@@ -1410,7 +1410,7 @@
 | Owner | PM03 / SSH Transport & Node Bootstrap |
 | Kind / points | transport / 3 |
 | Responsibility | 接受已存在Node的显式管理安装，调用Bootstrap service冻结计划并入共享Dispatcher。 |
-| Input | path NodeID；精确对象 {node_release,core:{type,version,api_address},retry_of?}，必填非null字符串，拒重复/未知/尾随值。Xray 26.7.28 取可信组件，26.11.9 取 .3，历史 .2 仅供同计划重试。sing-box 1.14.4 取 .4，历史 .1 仅供同计划明确失败重试。API 均为显式 loopback。 |
+| Input | path NodeID；精确对象 {node_release,core:{type,version,api_address},retry_of?}，必填非null字符串，拒重复/未知/尾随值。Xray 26.7.28 取可信组件，26.11.9 取 .3，历史 .2 仅供同计划重试。sing-box 新建 1.14.4 配 v0.1.7-pm07.13、1.14.5 配 v0.1.7-pm07.16。1.14.4 的历史 .1、.4、.5、.6、.7、.12 仅供原明确失败的同计划重试。API 均为显式 loopback。 |
 | Output | 202 common envelope + 完整queued九字段Task；400/404/409/依赖不可用沿common。 |
 | Caller / actor | C02-F01;C29-F02 |
 | Calls | C07-F09;C02-F02;C02-F03 |
@@ -3044,7 +3044,7 @@
 | Owner | PM03 / SSH Transport & Node Bootstrap |
 | Kind / points | pure_or_adapter / 2 |
 | Responsibility | 固定PUBLIC wcyws/xui-releases公开发行解析后，按 Core 生成唯一管理配置。Xray 走空 typed BuildNodeIR→CompileNode，sing-box 使用原生无入站配置及显式 loopback Clash API；不读取/保存业务Draft。 |
-| Input | NodeID；精确 Node 发行 tag；Xray 26.7.28 取可信组件，26.11.9 取 .3，历史 .2 仅供同计划重试。sing-box 1.14.4 取 .4，历史 .1 仅供同计划明确失败重试。各用显式 loopback API，可选 retry_of。 |
+| Input | NodeID、显式 Core 版本和 loopback API、精确 Node 发行 tag。Xray 26.7.28 取可信组件，26.11.9 配 v0.1.7-pm07.3，历史 .2 仅供同计划明确失败重试。sing-box 1.14.4 配 v0.1.7-pm07.13，1.14.5 配 v0.1.7-pm07.16。1.14.4 历史 .1、.4、.5、.6、.7、.12 仅供同计划明确失败重试。可选 retry_of。 |
 | Output | private Plan：manifest声明私有源码H、公共tag解析metadata R、release ID、API资产ID/size/URL/digest、两架构Core冻结资产、Compiled.JSON及同源Agent config、planID。 |
 | Caller / actor | C07-F09 |
 | Calls | C11-F04;C17-F01 |
@@ -3148,7 +3148,7 @@
 | Owner | PM03 / SSH Transport & Node Bootstrap |
 | Kind / points | service / 3 |
 | Responsibility | 内部bootstrap-managed消费完整private输入，按 Core 安装固定官方二进制，再校验并以唯一配置启动对应的受控 systemd unit。 |
-| Input | 冻结Core archive+SHA、Plan.CoreConfig 字节、唯一配置路径及同源API。 |
+| Input | 冻结的本架构所选版本 Core archive 和 SHA、Plan.CoreConfig 字节、唯一配置路径及同源 API。sing-box 按显式版本核匹配 Node 组件和官方程序摘要。 |
 | Output | 实际config-check/config-write/start收据及安全partial/unknown。 |
 | Caller / actor | C07-F09 |
 | Calls | C05-F05;C05-F04;N07-F02;N04-F01;N04-F02 |
@@ -3165,7 +3165,7 @@
 |---|---|
 | Owner | PM03 / SSH Transport & Node Bootstrap |
 | Kind / points | service / 3 |
-| Responsibility | 核本次Core启动链、Agent installed executable/canonical config、fresh health/snapshot IDs、NodeID、API/version/boot 及配置摘要。Xray 核零 counter，sing-box 核同次 systemd 进程和固定 binary 摘要。 |
+| Responsibility | 核本次 Core 启动链、Agent installed executable/canonical config、fresh health/snapshot IDs、NodeID、API/version/boot 及配置摘要。Xray 核零 counter，sing-box 核同次 systemd 进程和冻结版本、实际架构的官方 binary 摘要。 |
 | Input | 本次冻结Plan及完整安装执行receipt。 |
 | Output | error；仅全部事实匹配才允许outcome=managed。 |
 | Caller / actor | C07-F09 |
