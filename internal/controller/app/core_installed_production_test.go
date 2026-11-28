@@ -319,9 +319,14 @@ type installedFixtureSSH struct {
 	conns    map[net.Conn]bool
 	execs    []targetCheckObservation
 	badArch  bool
+	execute  func(context.Context, string, []byte) (string, []byte, int)
 }
 
 func startInstalledFixtureSSH(t *testing.T, root string) *installedFixtureSSH {
+	return startCoreFixtureSSH(t, root, nil)
+}
+
+func startCoreFixtureSSH(t *testing.T, root string, execute func(context.Context, string, []byte) (string, []byte, int)) *installedFixtureSSH {
 	t.Helper()
 	_, key, err := ed25519.GenerateKey(rand.Reader)
 	if err != nil {
@@ -342,7 +347,7 @@ func startInstalledFixtureSSH(t *testing.T, root string) *installedFixtureSSH {
 	if err != nil {
 		t.Fatal(err)
 	}
-	s := &installedFixtureSSH{root: root, listener: listener, conns: map[net.Conn]bool{}}
+	s := &installedFixtureSSH{root: root, listener: listener, conns: map[net.Conn]bool{}, execute: execute}
 	t.Cleanup(s.close)
 	go func() {
 		for {
@@ -401,7 +406,7 @@ func (s *installedFixtureSSH) session(ch ssh.Channel, requests <-chan *ssh.Reque
 			continue
 		}
 		cmd := payload.Command
-		if cmd != "true" && cmd != "uname" && cmd != "uname -m" && cmd != "cat /etc/os-release" &&
+		if s.execute == nil && cmd != "true" && cmd != "uname" && cmd != "uname -m" && cmd != "cat /etc/os-release" &&
 			!strings.HasPrefix(cmd, "busctl --system --json=short ") && !strings.HasPrefix(cmd, "sh -c '") {
 			_ = req.Reply(false, nil)
 			return
@@ -409,6 +414,13 @@ func (s *installedFixtureSSH) session(ch ssh.Channel, requests <-chan *ssh.Reque
 		_ = req.Reply(true, nil)
 		stdin, err := io.ReadAll(ch)
 		if err != nil {
+			return
+		}
+		if s.execute != nil {
+			ctx, cancel := context.WithTimeout(context.Background(), 2*time.Minute)
+			stdout, stderr, status := s.execute(ctx, cmd, stdin)
+			cancel()
+			s.recordAndReply(ch, cmd, stdin, stdout, stderr, status)
 			return
 		}
 		ctx, cancel := context.WithTimeout(context.Background(), 20*time.Second)
@@ -432,13 +444,22 @@ func (s *installedFixtureSSH) session(ch ssh.Channel, requests <-chan *ssh.Reque
 		if cmd == "uname -m" && s.badArch {
 			stdout.WriteString("synthetic-untrusted-architecture\n")
 		}
-		s.execs = append(s.execs, targetCheckObservation{cmd, sha256.Sum256(stdin), len(stdin), stdout.String(), stderr.Len(), status})
 		s.mu.Unlock()
-		_, _ = ch.Write(stdout.Bytes())
-		_, _ = ch.Stderr().Write(stderr.Bytes())
-		var raw [4]byte
-		binary.BigEndian.PutUint32(raw[:], uint32(status))
-		_, _ = ch.SendRequest("exit-status", false, raw[:])
+		s.recordAndReply(ch, cmd, stdin, stdout.String(), stderr.Bytes(), status)
 		return
 	}
+}
+
+func (s *installedFixtureSSH) recordAndReply(ch ssh.Channel, command string, stdin []byte, stdout string, stderr []byte, status int) {
+	s.mu.Lock()
+	s.execs = append(s.execs, targetCheckObservation{command, sha256.Sum256(stdin), len(stdin), stdout, len(stderr), status})
+	s.mu.Unlock()
+	if status < 0 {
+		return // Test the original session losing its exit status.
+	}
+	_, _ = io.WriteString(ch, stdout)
+	_, _ = ch.Stderr().Write(stderr)
+	var raw [4]byte
+	binary.BigEndian.PutUint32(raw[:], uint32(status))
+	_, _ = ch.SendRequest("exit-status", false, raw[:])
 }

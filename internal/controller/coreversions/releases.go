@@ -27,9 +27,14 @@ type Version struct {
 	ReleaseID    int64  `json:"release_id"`
 }
 type Versions struct {
-	Versions  []Version                   `json:"versions"`
-	ReadAt    time.Time                   `json:"read_at"`
-	Bootstrap map[string]BootstrapVersion `json:"bootstrap,omitempty"`
+	Versions         []Version                   `json:"versions"`
+	ReadAt           time.Time                   `json:"read_at"`
+	Bootstrap        map[string]BootstrapVersion `json:"bootstrap,omitempty"`
+	ManagementUpdate *ManagementUpdateVersion    `json:"management_update,omitempty"`
+}
+type ManagementUpdateVersion struct {
+	NodeRelease       string `json:"node_release"`
+	SourceNodeRelease string `json:"source_node_release"`
 }
 type BootstrapVersion struct {
 	NodeRelease string `json:"node_release"`
@@ -63,7 +68,12 @@ func listVersions(coreType string) Versions {
 			ReleaseID:    r.ReleaseID,
 		})
 	}
-	return Versions{Versions: versions, ReadAt: time.Now().UTC()}
+	result := Versions{Versions: versions, ReadAt: time.Now().UTC()}
+	if coreType == catalog.SingBox {
+		source, _ := catalog.BootstrapNodeRelease(coreType, catalog.ManagementUpdateCoreVersion)
+		result.ManagementUpdate = &ManagementUpdateVersion{NodeRelease: catalog.ManagementUpdateNodeRelease, SourceNodeRelease: source}
+	}
+	return result
 }
 
 func NormalizeVersion(coreType, v string) (string, error) {

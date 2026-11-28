@@ -15,6 +15,8 @@ import (
 	"regexp"
 	"strings"
 	"time"
+
+	catalog "github.com/wcyws/xui/internal/contracts/coreversions"
 )
 
 const productRepository = "wcyws/xui-releases"
@@ -75,10 +77,18 @@ type releaseManifest struct {
 // Resolve accepts only the fixed product repository's explicit, public tag.
 // API digests and a manifest bound to the resolved Git tag are all mandatory.
 func (r *GitHubResolver) Resolve(ctx context.Context, tag string) (Release, error) {
-	var out Release
 	if !releaseTagPattern.MatchString(tag) {
-		return out, errors.New("invalid exact release tag")
+		return Release{}, errors.New("invalid exact release tag")
 	}
+	return r.resolve(ctx, tag)
+}
+
+func (r *GitHubResolver) ResolveManagementUpdate(ctx context.Context) (Release, error) {
+	return r.resolve(ctx, catalog.ManagementUpdateNodeRelease)
+}
+
+func (r *GitHubResolver) resolve(ctx context.Context, tag string) (Release, error) {
+	var out Release
 	base := "https://api.github.com/repos/" + productRepository
 	var release struct {
 		ID     int64          `json:"id"`

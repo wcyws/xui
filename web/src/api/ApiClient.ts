@@ -81,6 +81,7 @@ export interface ApiClient {
   getOfficialCoreVersions(core?: VersionedCore): Promise<Result<OfficialCoreVersions>>;
   getInstalledCoreFiles(nodeId: string, core: VersionedCore): Promise<Result<InstalledCoreFiles>>;
   installCore(nodeId: string, version: string, core?: VersionedCore): Promise<Result<TaskRecord>>;
+  updateNodeManagement(nodeId: string, nodeRelease: string): Promise<Result<TaskRecord>>;
   listRelays(): Promise<Result<RelayView[]>>;
   createRelay(input: RelayCreate): Promise<Result<RelayMutation>>;
   updateRelay(id: string, patch: Partial<RelayConnection>): Promise<Result<RelayMutation>>;

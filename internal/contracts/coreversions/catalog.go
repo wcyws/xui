@@ -13,6 +13,9 @@ const (
 	SingBox       = "sing-box"
 	ProxyClient   = "proxy_client"
 	ConfigChecker = "config_checker"
+
+	ManagementUpdateNodeRelease = "management-v0.1.7-pm07.17"
+	ManagementUpdateCoreVersion = "1.14.5"
 )
 
 type Release struct {

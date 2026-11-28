@@ -35,6 +35,40 @@ const (
 	runRejectCommand  = "run-reject --start-secret-argument"
 )
 
+func TestRunConfirmedDoesNotUseAnUnconfirmedOrChangedIdentity(t *testing.T) {
+	server := startRunSSHServer(t)
+	db, node, manager := newRunManager(t, server, "node-management-update")
+	ctx := t.Context()
+	readTrust := func() controllernodes.SSHTrustSnapshot {
+		t.Helper()
+		trust, err := manager.hostKeyProvider.ReadSSHTrust(ctx, node.ID)
+		if err != nil {
+			t.Fatal(err)
+		}
+		return trust
+	}
+	if _, err := manager.RunConfirmed(ctx, node.ID, readTrust(), runSuccessCommand, nil); err == nil || server.handshakes.Load() != 0 {
+		t.Fatalf("unconfirmed trust opened a connection: %v", err)
+	}
+	if _, err := manager.GetConnection(ctx, node.ID); err != nil {
+		t.Fatal(err)
+	}
+	bound := readTrust()
+	res, err := manager.RunConfirmed(ctx, node.ID, bound, runSuccessCommand, []byte("approved"))
+	if err != nil || string(res.Stdout) != "stdout:approved" {
+		t.Fatalf("confirmed command: %+v, %v", res, err)
+	}
+	if _, err := db.Exec(`UPDATE node_ssh_host_keys SET trust_version = trust_version + 1 WHERE node_id = ?`, node.ID); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := manager.RunConfirmed(ctx, node.ID, bound, runSuccessCommand, nil); err == nil {
+		t.Fatal("stale approved trust was accepted")
+	}
+	if got := server.commandsSnapshot(); len(got) != 1 || got[0] != runSuccessCommand {
+		t.Fatalf("unexpected command after trust change: %#v", got)
+	}
+}
+
 func TestConnectionManagerRunUsesPersistedProvidersAndReusesPoolAfterCancellation(t *testing.T) {
 	server := startRunSSHServer(t)
 	db, node, manager := newRunManager(t, server, "node-run-real")

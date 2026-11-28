@@ -177,8 +177,12 @@ func BuildController(deps Dependencies) (*Controller, error) {
 	}
 	nodeReleaseResolver := domainbootstrap.NewGitHubResolver()
 	bootstrapService := domainbootstrap.NewService(nodeRepository, nodeReleaseResolver, connectionManager, domaintasks.NewTaskCreator(taskRepository), taskRepository, dispatcher)
+	bootstrapService.ConfigureManagementUpdate(hostKeyProvider, nodeReleaseResolver.ResolveManagementUpdate, connectionManager)
 	if err := registry.RegisterHandler(domainbootstrap.TaskKind, bootstrapService.HandleTask); err != nil {
 		return nil, buildControllerError("bootstrap_handler", err)
+	}
+	if err := registry.RegisterHandler(domainbootstrap.ManagementUpdateTaskKind, bootstrapService.HandleManagementUpdate); err != nil {
+		return nil, buildControllerError("management_update_handler", err)
 	}
 	coreVersions := domaincoreversions.NewService(nodeRepository, connectionManager, domaintasks.NewTaskCreator(taskRepository), taskRepository, dispatcher, authResolver)
 	if err := registry.RegisterHandler(domaincoreversions.TaskKind, coreVersions.HandleTask); err != nil {
@@ -305,6 +309,7 @@ func BuildController(deps Dependencies) (*Controller, error) {
 		NodeTrafficResetter:        nodeReset,
 		CoreVersions:               coreVersions,
 		NodeBootstrapper:           bootstrapService,
+		NodeManagementUpdater:      bootstrapService,
 		TrafficPolicy:              policyService,
 		ClientTrafficReader:        domaintraffic.NewClientTrafficReader(clientRepository, ledger),
 		ClientTrafficHistoryReader: controllerdashboard.NewClientTrafficHistoryReader(ledger),

@@ -77,11 +77,7 @@ func (u Upgrader) Upgrade(srcPath string) (*UpgradeResult, error) {
 
 	// Stage the new binary in a temp file beside the target.
 	tmp := target + ".upgrade-new"
-	if err := fs.Copy(srcPath, tmp, mode0755); err != nil {
-		cause := errBinaryCopyFailed(op, srcPath, tmp, err)
-		return nil, errUpgradeFailed(op, oldVersion, "", withStagingCleanup(cause, fs, tmp))
-	}
-	if err := fs.Chmod(tmp, mode0755); err != nil {
+	if err := stageUpgradeFile(fs, op, srcPath, tmp); err != nil {
 		return nil, errUpgradeFailed(op, oldVersion, "", withStagingCleanup(err, fs, tmp))
 	}
 
@@ -111,4 +107,11 @@ func (u Upgrader) Upgrade(srcPath string) (*UpgradeResult, error) {
 		Replaced:   replaced,
 		UpgradedAt: clock.Now(),
 	}, nil
+}
+
+func stageUpgradeFile(fs Filesystem, op, source, staged string) error {
+	if err := fs.Copy(source, staged, mode0755); err != nil {
+		return errBinaryCopyFailed(op, source, staged, err)
+	}
+	return fs.Chmod(staged, mode0755)
 }
