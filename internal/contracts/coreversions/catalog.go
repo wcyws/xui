@@ -51,6 +51,14 @@ var managementUpdatePairs = [...]ManagementUpdatePair{
 		SourceMetadataCommit: "c5ae31e7a103e1053c00887bf9e7211e7732bdfa",
 		CoreVersion:          "1.14.4",
 	},
+	{
+		NodeRelease:          "management-v0.1.7-pm07.21",
+		SourceNodeRelease:    "bootstrap-v0.1.7-pm07.20",
+		SourceCommit:         "ca4e5fc40c7703805c24603a623bdac514e82f0c",
+		SourceReleaseID:      461308046,
+		SourceMetadataCommit: "b038188e56f89d871e8b54c51644329ce252fdea",
+		CoreVersion:          "1.14.6",
+	},
 }
 
 func ManagementUpdatePairs() []ManagementUpdatePair {

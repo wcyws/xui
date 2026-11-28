@@ -10,11 +10,13 @@ import (
 
 	"github.com/wcyws/xui/internal/contracts/command"
 	trafficcontract "github.com/wcyws/xui/internal/contracts/traffic"
+	policycontract "github.com/wcyws/xui/internal/contracts/trafficpolicy"
 	"github.com/wcyws/xui/internal/node/cert"
 	"github.com/wcyws/xui/internal/node/deploy"
 	"github.com/wcyws/xui/internal/node/ipc/common"
 	"github.com/wcyws/xui/internal/node/ipc/deployment"
 	"github.com/wcyws/xui/internal/node/ipc/telemetry"
+	ipctraffic "github.com/wcyws/xui/internal/node/ipc/traffic"
 	"github.com/wcyws/xui/internal/node/metrics"
 	"github.com/wcyws/xui/internal/node/singbox"
 	"github.com/wcyws/xui/internal/node/slots"
@@ -49,22 +51,24 @@ func serveSingBoxManagement(ctx context.Context, cfg AgentConfig, db *sql.DB, st
 		Certificates:     certificates.CollectCertificateSnapshot,
 	})
 	registry := common.NewCommandRegistry()
+	eligibility := trafficpolicy.NewEligibilityStore(meta, trafficpolicy.NewRepository(db))
 	apply := deploy.NewSingBoxApplyService(deploy.MatchedBundleFailureOutcomeInput{
 		RunningRecord: deploy.MatchedBundleRunningRecordInput{SourceRetention: deploy.MatchedBundleSourceRetentionInput{
 			StateDBPath: cfg.StateDBPath,
 			PolicyCommit: deploy.MatchedBundlePolicyCommitInput{Enforcement: deploy.MatchedBundleEnforcementInput{
 				Install: deploy.MatchedBundleInstallInput{
 					Target: deploy.NewBundleTargetValidator(meta), Counter: counters.NewCounterRepo(db),
-					Eligibility: trafficpolicy.NewEligibilityStore(meta, trafficpolicy.NewRepository(db)),
+					Eligibility: eligibility,
 				},
 			}},
 		}},
-	}, cfg.Core.APIAddress)
+	}, cfg.Core.APIAddress, eligibility)
 	handlers := map[string]command.Handler{
-		"agent.health":                common.NewAgentHealthHandler(health.AgentHealth),
-		telemetry.CommandSnapshot:     telemetry.NewSnapshotHandler(snapshot),
-		deployment.CommandDeployApply: deployment.NewApplyHandler(apply),
-		deployment.CommandCoreInstall: deployment.NewCoreInstallHandler(nodeID),
+		"agent.health":                  common.NewAgentHealthHandler(health.AgentHealth),
+		telemetry.CommandSnapshot:       telemetry.NewSnapshotHandler(snapshot),
+		deployment.CommandDeployApply:   deployment.NewApplyHandler(apply),
+		deployment.CommandCoreInstall:   deployment.NewCoreInstallHandler(nodeID),
+		policycontract.NodeQuotaCommand: ipctraffic.NewNodeQuotaHandler(apply),
 	}
 	for name, handler := range handlers {
 		if err := registry.RegisterCommand(name, handler); err != nil {

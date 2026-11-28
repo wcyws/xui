@@ -339,6 +339,7 @@ func TestPublicBootstrapUsesExactReleaseForSingBox1146(t *testing.T) {
 		{"sing-box", "1.14.6", "v0.1.7-pm07.13"},
 		{"sing-box", "1.14.6", "v0.1.7-pm07.16"},
 		{"sing-box", "1.14.6", "management-v0.1.7-pm07.19"},
+		{"sing-box", "1.14.6", "management-v0.1.7-pm07.21"},
 		{"sing-box", "1.14.4", tag},
 		{"sing-box", "1.14.5", tag},
 		{"sing-box", "1.14.3", tag},

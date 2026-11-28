@@ -2,6 +2,8 @@ package deploy
 
 import (
 	"context"
+
+	derrors "github.com/wcyws/xui/internal/contracts/errors"
 	"github.com/wcyws/xui/internal/contracts/trafficpolicy"
 	"github.com/wcyws/xui/internal/node/quota"
 )
@@ -25,4 +27,25 @@ func ApplyNodeQuota(ctx context.Context, r trafficpolicy.NodeQuotaRequest, s Nod
 		return false, err
 	}
 	return true, nil
+}
+
+type SingBoxApplyService struct {
+	*ApplyService
+	nodeQuota NodeQuotaSaver
+}
+
+func (s *SingBoxApplyService) ApplyNodeQuota(ctx context.Context, request trafficpolicy.NodeQuotaRequest) (NodeQuotaApplyResult, error) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+
+	saved, err := ApplyNodeQuota(ctx, request, s.nodeQuota)
+	result := NodeQuotaApplyResult{Request: request, Saved: saved, Applicability: "unknown"}
+	if err != nil {
+		result.Execution = "error"
+		result.FailurePhase = "save"
+		return result, err
+	}
+	result.Execution = "unavailable"
+	result.FailurePhase = "accounting"
+	return result, derrors.Unavailable("sing-box persistent traffic provider is unavailable", "deploy.SingBoxApplyService.ApplyNodeQuota")
 }
