@@ -72,6 +72,15 @@ func TestManagementUpdateFromManagementReleaseHTTPProduction(t *testing.T) {
 	})
 }
 
+func TestManagementUpdateFromManagement18To23HTTPProduction(t *testing.T) {
+	testManagementUpdateHTTPProduction(t, managementProofPair{
+		sourceTag: "management-v0.1.7-pm07.18", sourceCommit: "5e505bc68809416f8d63204a0bce38b0ea1ba022",
+		sourceMetadata: "c5ae31e7a103e1053c00887bf9e7211e7732bdfa", sourceID: 461271357,
+		targetTag: "management-v0.1.7-pm07.23", coreVersion: "1.14.4",
+		coreSHA256: "1264361b5f8868c8768f7555d3e77e20118bf503c41ac08bb290a0d99056aa3a",
+	})
+}
+
 // Build and start the production Controller against real SQLite and authenticated
 // loopback SSH. GitHub release responses are explicitly supplied by the test.
 // The default remote receipt is synthetic. The optional isolated runner executes
@@ -313,6 +322,7 @@ func testManagementUpdateHTTPProduction(t *testing.T, pair managementProofPair) 
 			{"management-v0.1.7-pm07.19", "management-v0.1.7-pm07.18", "1.14.4"},
 			{"management-v0.1.7-pm07.21", "bootstrap-v0.1.7-pm07.20", "1.14.6"},
 			{"management-v0.1.7-pm07.22", "management-v0.1.7-pm07.21", "1.14.6"},
+			{"management-v0.1.7-pm07.23", "management-v0.1.7-pm07.18", "1.14.4"},
 		}) {
 		t.Fatalf("unexpected fixed management choices: %+v", versions)
 	}

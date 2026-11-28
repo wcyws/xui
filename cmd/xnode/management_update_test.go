@@ -15,7 +15,7 @@ import (
 func TestManagementOnlyCLIRejectsBootstrapWithAnOrdinaryInputTag(t *testing.T) {
 	prior := xnodeVersion
 	t.Cleanup(func() { xnodeVersion = prior })
-	for _, tag := range []string{"management-v0.1.7-pm07.17", "management-v0.1.7-pm07.18"} {
+	for _, tag := range []string{"management-v0.1.7-pm07.17", "management-v0.1.7-pm07.18", "management-v0.1.7-pm07.23"} {
 		xnodeVersion = tag
 		r, err := runManagedBootstrap(t.Context(), managedInput{NodeRelease: "v0.1.7-pm07.16"})
 		if err == nil || !strings.Contains(err.Error(), "reserved for managed Node updates") || r.Phase != "verify-assets" || len(r.CompletedActions) != 0 {
@@ -32,6 +32,8 @@ func TestManagementCandidateRejectsAnotherPairBeforeMutation(t *testing.T) {
 		{"management-v0.1.7-pm07.18", "management-v0.1.7-pm07.17", "v0.1.7-pm07.7"},
 		{"management-v0.1.7-pm07.17", "management-v0.1.7-pm07.17", "v0.1.7-pm07.7"},
 		{"v0.1.7-pm07.16", "v0.1.7-pm07.16", "v0.1.7-pm07.16"},
+		{"management-v0.1.7-pm07.23", "management-v0.1.7-pm07.23", "management-v0.1.7-pm07.21"},
+		{"management-v0.1.7-pm07.23", "management-v0.1.7-pm07.19", "management-v0.1.7-pm07.18"},
 	} {
 		xnodeVersion = pair.build
 		input := install.ManagementUpdateInput{ManagementUpdateIdentity: install.ManagementUpdateIdentity{

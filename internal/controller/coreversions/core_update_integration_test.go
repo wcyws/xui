@@ -276,6 +276,7 @@ func TestOfficialSingBoxKeepsPrereleaseWithoutOfferingInstallation(t *testing.T)
 		{NodeRelease: "management-v0.1.7-pm07.19", SourceNodeRelease: "management-v0.1.7-pm07.18", CoreVersion: "1.14.4"},
 		{NodeRelease: "management-v0.1.7-pm07.21", SourceNodeRelease: "bootstrap-v0.1.7-pm07.20", CoreVersion: "1.14.6"},
 		{NodeRelease: "management-v0.1.7-pm07.22", SourceNodeRelease: "management-v0.1.7-pm07.21", CoreVersion: "1.14.6"},
+		{NodeRelease: "management-v0.1.7-pm07.23", SourceNodeRelease: "management-v0.1.7-pm07.18", CoreVersion: "1.14.4"},
 	}
 	if !reflect.DeepEqual(versions.ManagementUpdates, wantUpdates) || len(GetVersions().ManagementUpdates) != 0 {
 		t.Fatalf("unexpected management choices: %+v", versions.ManagementUpdates)

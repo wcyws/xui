@@ -155,6 +155,24 @@ func TestDDManagementPlanPreservesPublicVersionBoundary(t *testing.T) {
 	}
 }
 
+func TestManagement23CannotBootstrapOrReinstall(t *testing.T) {
+	options := Options{
+		NodeRelease: "management-v0.1.7-pm07.23",
+		Core:        CoreOptions{Type: "sing-box", Version: "1.14.4", APIAddress: "127.0.0.1:19813"},
+	}
+	for _, retryOf := range []string{"", "old-bootstrap-task"} {
+		options.RetryOf = retryOf
+		if _, err := BuildBootstrapPlan(t.Context(), "cold-node", options, downloadRelease{}); err == nil {
+			t.Fatalf("accepted management-only release for Bootstrap with retry_of %q", retryOf)
+		}
+	}
+	options.RetryOf = ""
+	options.Core.Type, options.Core.Version = "xray", "26.9.9"
+	if _, err := BuildReinstallPlan(t.Context(), "dd-node", options, downloadRelease{}); err == nil {
+		t.Fatal("DD accepted a management-only release")
+	}
+}
+
 func TestPublicBootstrapUsesExactReleaseForXray26119(t *testing.T) {
 	const tag = "v0.1.7-pm07.3"
 	ctx := context.Background()
