@@ -14,6 +14,7 @@ import (
 	"path/filepath"
 	"runtime"
 	"slices"
+	"strconv"
 	"strings"
 	"time"
 
@@ -101,6 +102,9 @@ func runManagedBootstrap(ctx context.Context, in managedInput) (out managedRecei
 			}
 		}
 	}()
+	if xnodeVersion == catalog.ManagementUpdateNodeRelease {
+		return out, errors.New("this CLI release is reserved for managed Node updates")
+	}
 	if os.Geteuid() != 0 {
 		return out, errors.New("bootstrap requires root")
 	}
@@ -547,31 +551,40 @@ func verifyInitialState(nodeID string) error {
 	return nil
 }
 func verifyAgentExecutable(ctx context.Context) error {
-	raw, err := exec.CommandContext(ctx, "systemctl", "show", "xnode-agent.service", "--property=MainPID", "--value").Output()
+	_, actual, err := readAgentExecutable(ctx)
 	if err != nil {
 		return err
 	}
-	pid := strings.TrimSpace(string(raw))
-	if pid == "" || pid == "0" {
-		return errors.New("Agent not running")
-	}
-	actual, err := os.Stat("/proc/" + pid + "/exe")
-	if err != nil {
-		return err
-	}
-	installed, err := os.Stat("/usr/local/bin/xnode-agent")
+	installed, err := os.Stat(install.Layout{}.AgentBinaryPath())
 	if err != nil {
 		return err
 	}
 	if !os.SameFile(actual, installed) {
 		return errors.New("Agent executable mismatch")
 	}
-	argv, err := os.ReadFile("/proc/" + pid + "/cmdline")
-	if err != nil {
-		return err
-	}
-	if !bytes.Equal(argv, []byte("/usr/local/bin/xnode-agent\x00")) {
-		return errors.New("Agent arguments mismatch")
-	}
 	return nil
+}
+
+func readAgentExecutable(ctx context.Context) (int, os.FileInfo, error) {
+	raw, err := exec.CommandContext(ctx, "systemctl", "show", "xnode-agent.service", "--property=MainPID", "--value").Output()
+	if err != nil {
+		return 0, nil, err
+	}
+	pid, err := strconv.Atoi(strings.TrimSpace(string(raw)))
+	if err != nil || pid <= 0 {
+		return 0, nil, errors.New("Agent not running")
+	}
+	process := fmt.Sprintf("/proc/%d/", pid)
+	actual, err := os.Stat(process + "exe")
+	if err != nil {
+		return 0, nil, err
+	}
+	argv, err := os.ReadFile(process + "cmdline")
+	if err != nil {
+		return 0, nil, err
+	}
+	if !bytes.Equal(argv, []byte((install.Layout{}).AgentBinaryPath()+"\x00")) {
+		return 0, nil, errors.New("Agent arguments mismatch")
+	}
+	return pid, actual, nil
 }

@@ -255,6 +255,7 @@ func TestOfficialSingBoxKeepsPrereleaseWithoutOfferingInstallation(t *testing.T)
 		}
 		return &http.Response{StatusCode: 200, Body: io.NopCloser(strings.NewReader(`[
 			{"tag_name":"v1.15.0-alpha.13","prerelease":true,"published_at":"2026-11-24T00:00:00Z"},
+			{"tag_name":"v1.14.6","prerelease":false,"published_at":"2026-11-27T00:00:00Z"},
 			{"tag_name":"v1.14.5","prerelease":false,"published_at":"2026-11-26T00:00:00Z"},
 			{"tag_name":"v1.14.4","prerelease":false,"published_at":"2026-10-24T00:00:00Z"},
 			{"tag_name":"v1.14.3","prerelease":false,"published_at":"2026-10-10T00:00:00Z"}
@@ -262,13 +263,15 @@ func TestOfficialSingBoxKeepsPrereleaseWithoutOfferingInstallation(t *testing.T)
 	})}
 	service := &Service{client: client}
 	versions, err := service.Versions(context.Background(), "sing-box")
-	if err != nil || len(versions.Versions) != 3 || versions.Versions[0] != (Version{"1.14.3", "v1.14.3", "7054cac5124465ffdb145870d7c01885566711b1", false, 407496210}) ||
-		versions.Versions[1].Version != "1.14.4" || versions.Versions[2] != (Version{"1.14.5", "v1.14.5", "a6844a780ba173e189a018d0ac62df67cd50b8e9", false, 459694537}) {
+	if err != nil || len(versions.Versions) != 4 || versions.Versions[0] != (Version{"1.14.3", "v1.14.3", "7054cac5124465ffdb145870d7c01885566711b1", false, 407496210}) ||
+		versions.Versions[1].Version != "1.14.4" || versions.Versions[2] != (Version{"1.14.5", "v1.14.5", "a6844a780ba173e189a018d0ac62df67cd50b8e9", false, 459694537}) ||
+		versions.Versions[3] != (Version{"1.14.6", "v1.14.6", "a713aee3058f97f3facc98e85244a3e73c82dca1", false, 460843657}) ||
+		versions.ManagementUpdate == nil || versions.ManagementUpdate.NodeRelease != catalog.ManagementUpdateNodeRelease || versions.ManagementUpdate.SourceNodeRelease != "v0.1.7-pm07.16" {
 		t.Fatal(versions, err)
 	}
 	official, err := service.Official(context.Background(), "sing-box")
-	if err != nil || len(official.Versions) != 4 || !official.Versions[0].Prerelease ||
-		official.Versions[0].Supported || !official.Versions[1].Supported || !official.Versions[2].Supported || !official.Versions[3].Supported {
+	if err != nil || len(official.Versions) != 5 || !official.Versions[0].Prerelease ||
+		official.Versions[0].Supported || !official.Versions[1].Supported || !official.Versions[2].Supported || !official.Versions[3].Supported || !official.Versions[4].Supported {
 		t.Fatal(official, err)
 	}
 	if _, err := BuildPlan("xray-node", "xray", "1.14.4"); err == nil {
@@ -298,6 +301,15 @@ func TestSingBoxInstallPlanKeepsExistingPurposes(t *testing.T) {
 	}
 	if _, ok := catalog.BootstrapNodeRelease(catalog.SingBox, "1.14.3"); ok {
 		t.Fatal("install-only version 1.14.3 became eligible for management bootstrap")
+	}
+	plan, err = BuildPlan(node, catalog.SingBox, "1.14.6")
+	if err != nil || plan.ReleaseID != 460843657 || plan.SourceCommit != "a713aee3058f97f3facc98e85244a3e73c82dca1" || len(plan.Assets) != 2 ||
+		plan.Assets["amd64"].BinarySHA256 != "b25ff28e2c9e90e1d2f201736d156200f2d5cd22ce98578e40bdbb6c2cfc31d2" ||
+		plan.Assets["arm64"].BinarySHA256 != "81d8832df1ff9b1bcc6a20edbd7e61507293537d950a03dc7b8e1bd50c18af22" {
+		t.Fatalf("sing-box 1.14.6 install plan: %+v, %v", plan, err)
+	}
+	if _, ok := catalog.BootstrapNodeRelease(catalog.SingBox, "1.14.6"); ok || catalog.IsSingBoxManagedVersion("1.14.6") {
+		t.Fatal("install-only version acquired a bootstrap or runtime purpose")
 	}
 	for version, want := range map[string]string{"1.14.4": "v0.1.7-pm07.13", "1.14.5": "v0.1.7-pm07.16"} {
 		if tag, ok := catalog.BootstrapNodeRelease(catalog.SingBox, version); !ok || tag != want {

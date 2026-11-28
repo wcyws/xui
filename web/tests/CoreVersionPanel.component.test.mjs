@@ -87,6 +87,48 @@ try {
  console.log('CoreVersionPanel cancellation, lossless local Submit, selection/API/Node ABA and settled POST: PASS');
  await act(async()=>renderer.unmount()); renderer=null;
 
+ const managementRelease='management-v0.1.7-pm07.17';
+ const managementTask={id:'same/management-task',node_id:'existing-node',kind:'node.management.update',status:'queued',phase:'queued',payload:{}};
+ const managementRequests=[], managementReads=[];
+ let settleManagement;
+ const managementClient={...singboxClient,
+  getCoreVersions:async()=>({ok:true,value:{...singboxVersions,
+    versions:[...singboxVersions.versions,{version:'1.14.6',tag:'v1.14.6',prerelease:false}],
+    management_update:{node_release:managementRelease,source_node_release:'v0.1.7-pm07.16'}}}),
+  updateNodeManagement:(node,tag)=>{managementRequests.push({node,tag});return new Promise(resolve=>{settleManagement=resolve})},
+  getTaskRecord:async id=>{managementReads.push(id);return {ok:true,value:{...managementTask,status:'failed',phase:'unknown',payload:{outcome:'unknown'}}}},
+ };
+ props={...props,client:singboxClient,nodeId:'existing-node'};
+ await act(async()=>{renderer=create(tree())});
+ assert.equal(button('核对节点管理更新'),undefined);
+ await act(async()=>{props={...props,client:managementClient};renderer.update(tree())});
+ await click('核对节点管理更新');
+ assert.match(markup(),/existing-node.*CLI 与 Agent.*v0\.1\.7-pm07\.16.*management-v0\.1\.7-pm07\.17/);
+ await click('取消管理更新'); assert.equal(managementRequests.length,0);
+ await click('核对节点管理更新');
+ const oldConfirm=button('确认更新管理组件').props.onClick;
+ await act(async()=>{props={...props,nodeId:'another-node'};renderer.update(tree())});
+ await act(async()=>{oldConfirm()}); assert.equal(managementRequests.length,0);
+ await act(async()=>{props={...props,nodeId:'existing-node'};renderer.update(tree())});
+ await click('核对节点管理更新');
+ const confirm=button('确认更新管理组件').props.onClick;
+ await act(async()=>{confirm();confirm()});
+ assert.deepEqual(managementRequests,[{node:'existing-node',tag:managementRelease}]);
+ await act(async()=>settleManagement({ok:true,value:managementTask}));
+ assert.equal(renderer.root.findAllByType('a').find(n=>n.children.includes('打开原管理更新任务'))?.props.href,'/tasks?task_id=same%2Fmanagement-task');
+ await click('读取管理更新任务');
+ assert.deepEqual(managementReads,['same/management-task']); assert.match(markup(),/结果未知/);
+ await click('核对节点管理更新');await click('确认更新管理组件');const lateManagement=settleManagement;
+ await act(async()=>{props={...props,nodeId:'another-node'};renderer.update(tree())});
+ await act(async()=>{props={...props,nodeId:'existing-node'};renderer.update(tree())});
+ await act(async()=>lateManagement({ok:true,value:{...managementTask,id:'late-management'}}));
+ assert.doesNotMatch(markup(),/late-management/);
+ await select('v1.14.6'); assert.equal(button('将目标版本加入本地草稿').props.disabled,true);
+ await click('核对内核安装'); await click('确认安装');
+ assert.deepEqual(singboxRequests.at(-1),{node:'existing-node',version:'1.14.6',core:'sing-box'});
+ await act(async()=>renderer.unmount()); renderer=null;
+ console.log('Management update uses current Node, Cancel sends zero commands, one confirm binds the exact Task, and 1.14.6 uses the original install: PASS');
+
  // Replay the actual Controller GET bodies when the Worker proof directory
  // is supplied. The ordinary component test uses explicit equivalent wire
  // fixtures. All requests on this path use the real REST client.

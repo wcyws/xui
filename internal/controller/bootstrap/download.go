@@ -9,6 +9,8 @@ import (
 	"github.com/wcyws/xui/internal/node/singbox"
 )
 
+const nativeDownloadArchitecture = `case "$(uname -m)" in x86_64|amd64) arch=amd64;; aarch64|arm64) arch=arm64;; *) fail unsupported_arch;; esac` + "\n"
+
 // downloadScript is frozen before execution. Only the Node chooses its native
 // architecture; every URL and digest comes from the trusted release plan.
 func downloadScript(plan Plan, taskID string) (string, error) {
@@ -20,8 +22,7 @@ func downloadScript(plan Plan, taskID string) (string, error) {
 . /etc/os-release
 [ "$ID" = debian ] || fail unsupported_os
 case "$VERSION_ID" in 12|13) ;; *) fail unsupported_os;; esac
-case "$(uname -m)" in x86_64|amd64) arch=amd64;; aarch64|arm64) arch=arm64;; *) fail unsupported_arch;; esac
-[ -d /run/systemd/system ] || fail systemd_unavailable
+` + nativeDownloadArchitecture + `[ -d /run/systemd/system ] || fail systemd_unavailable
 `)
 	units := "xray.service xnode-agent.service"
 	if plan.Options.Core.Type == singbox.Type {
@@ -59,8 +60,7 @@ case "$arch" in
 			asset Asset
 			file  string
 		}{{cli, "xnode"}, {agent, "xnode-agent"}, {core, archive}} {
-			fmt.Fprintf(&b, "curl --http1.1 --fail --silent --show-error --location --proto '=https' --proto-redir '=https' %s -o \"$stage/%s\" || fail download_failed\n", shellSingleQuote(item.asset.URL), item.file)
-			fmt.Fprintf(&b, "phase=verify-assets\nprintf '%%s  %%s\\n' %s \"$stage/%s\" | sha256sum -c - >/dev/null || fail asset_digest_mismatch\nphase=download\n", shellSingleQuote(item.asset.SHA256), item.file)
+			writeAssetDownload(&b, item.asset, item.file)
 		}
 		input := map[string]any{"node_id": plan.NodeID, "node_release": plan.Options.NodeRelease, "core": plan.Options.Core, "agent_binary": stage + "/xnode-agent", "agent_sha256": agent.SHA256, "cli_sha256": cli.SHA256, "core_archive": stage + "/" + archive, "core_archive_sha256": core.SHA256, "core_config": plan.CoreConfig, "task_id": taskID, "retry_of": plan.RetryRoot, "plan_id": plan.ID}
 		data, err := json.Marshal(input)
@@ -71,4 +71,9 @@ case "$arch" in
 	}
 	b.WriteString("esac\nphase=install\nchmod 0755 \"$stage/xnode\" \"$stage/xnode-agent\" || fail executable_mode_failed\n\"$stage/xnode\" bootstrap-managed --json < \"$stage/input.json\"\n")
 	return b.String(), nil
+}
+
+func writeAssetDownload(b *strings.Builder, asset Asset, file string) {
+	fmt.Fprintf(b, "curl --http1.1 --fail --silent --show-error --location --proto '=https' --proto-redir '=https' %s -o \"$stage/%s\" || fail download_failed\n", shellSingleQuote(asset.URL), file)
+	fmt.Fprintf(b, "phase=verify-assets\nprintf '%%s  %%s\\n' %s \"$stage/%s\" | sha256sum -c - >/dev/null || fail asset_digest_mismatch\nphase=download\n", shellSingleQuote(asset.SHA256), file)
 }

@@ -79,6 +79,7 @@ type Services struct {
 	NodeTrafficReader          traffichttp.NodeTrafficReader
 	NodeTrafficResetter        traffichttp.NodeTrafficResetter
 	NodeBootstrapper           bootstraphttp.NodeBootstrapper
+	NodeManagementUpdater      bootstraphttp.NodeManagementUpdater
 	TrafficPolicy              traffichttp.PolicyService
 	ClientTrafficReader        traffichttp.ClientTrafficReader
 	ClientObservationReader    traffichttp.ClientObservationReader
@@ -195,6 +196,7 @@ func BuildRouter(services Services) http.Handler {
 	api.Handle("GET /api/v1/nodes/{id}/core/installed", coreversionshttp.NewHandler(services.CoreVersions, "installed"))
 	api.Handle("POST /api/v1/nodes/{id}/core/install", coreversionshttp.NewHandler(services.CoreVersions, "install"))
 	api.Handle("POST /api/v1/nodes/{id}/bootstrap", bootstraphttp.NewHandler(services.NodeBootstrapper))
+	api.Handle("POST /api/v1/nodes/{id}/management/update", bootstraphttp.NewManagementUpdateHandler(services.NodeManagementUpdater))
 	api.Handle("GET /api/v1/nodes/{id}/traffic-policy", traffichttp.NewPolicyHandler(services.TrafficPolicy, true))
 	api.Handle("PATCH /api/v1/nodes/{id}/traffic-policy", traffichttp.NewPolicyHandler(services.TrafficPolicy, true))
 	api.Handle("GET /api/v1/clients/{id}/traffic-policy", traffichttp.NewPolicyHandler(services.TrafficPolicy, false))

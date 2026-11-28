@@ -945,6 +945,8 @@ class RestApiClient implements ApiClient {
       if (!versions.every(r => isObject(r) && isBareCoreVersion(r.version) &&
         r.tag === `v${r.version}` && isNonEmptyString(r.source_commit) && typeof r.prerelease === 'boolean' &&
         typeof r.release_id === 'number' && Number.isSafeInteger(r.release_id) && r.release_id > 0)) return false;
+      if (v.management_update !== undefined && (core !== 'sing-box' || !isObject(v.management_update) ||
+        !isNonEmptyString(v.management_update.node_release) || !isNonEmptyString(v.management_update.source_node_release))) return false;
       const known = new Set(versions.map(r => r.version));
       return known.size === versions.length && (v.bootstrap === undefined || (isObject(v.bootstrap) &&
         Object.entries(v.bootstrap).every(([version, entry]) => known.has(version) && isObject(entry) &&
@@ -979,6 +981,12 @@ class RestApiClient implements ApiClient {
   installCore(nodeId: string, version: string, core?: VersionedCore): Promise<Result<TaskRecord>> {
     const query = core === 'sing-box' ? '?core=sing-box' : '';
     return onboardingRequest(`${NODES_PATH}/${encodeURIComponent(nodeId)}/core/install${query}`, 'POST', (v): v is TaskRecord => { const t = parseTaskRecord(v); return t !== null && t.node_id === nodeId && t.kind === 'node.core.install' && t.status === 'queued'; }, { version }, 202);
+  }
+  updateNodeManagement(nodeId: string, nodeRelease: string): Promise<Result<TaskRecord>> {
+    return onboardingRequest(`${NODES_PATH}/${encodeURIComponent(nodeId)}/management/update`, 'POST', (v): v is TaskRecord => {
+      const task = parseTaskRecord(v);
+      return task !== null && task.node_id === nodeId && task.kind === 'node.management.update' && task.status === 'queued';
+    }, { node_release: nodeRelease }, 202);
   }
   bootstrapNode(nodeId: string, input: BootstrapInput): Promise<Result<TaskRecord>> {
     return onboardingRequest(`${NODES_PATH}/${encodeURIComponent(nodeId)}/bootstrap`, 'POST', (v): v is TaskRecord => { const task = parseTaskRecord(v); return task !== null && task.node_id === nodeId && task.status === 'queued'; }, input, 202);

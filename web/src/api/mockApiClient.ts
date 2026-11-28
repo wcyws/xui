@@ -231,6 +231,7 @@ class MockApiClient implements ApiClient {
   getOfficialCoreVersions(): Promise<Result<OfficialCoreVersions>> { return unavailableApiClient.getOfficialCoreVersions(); }
   getInstalledCoreFiles(nodeId: string, core: VersionedCore): Promise<Result<InstalledCoreFiles>> { return unavailableApiClient.getInstalledCoreFiles(nodeId, core); }
   installCore(nodeId: string, version: string, core?: VersionedCore): Promise<Result<TaskRecord>> { return unavailableApiClient.installCore(nodeId, version, core); }
+  updateNodeManagement(nodeId: string, nodeRelease: string): Promise<Result<TaskRecord>> { return unavailableApiClient.updateNodeManagement(nodeId, nodeRelease); }
   bootstrapNode(nodeId: string, input: BootstrapInput): Promise<Result<TaskRecord>> { return unavailableApiClient.bootstrapNode(nodeId, input); }
 
   async getNodeQuota(_id: string): Promise<Result<NodeQuotaPolicy>> { return err('network', 'unreachable', 'Traffic policy provider unavailable'); }

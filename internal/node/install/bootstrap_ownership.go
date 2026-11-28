@@ -77,13 +77,9 @@ func BeginBootstrap(root, taskID, retryOf, nodeID, planID string, additionalPath
 	if taskID == "" || nodeID == "" || planID == "" {
 		return nil, errors.New("missing installation identity")
 	}
-	lock, err := os.OpenFile(filepath.Join(root, "/run/xui-bootstrap.lock"), os.O_CREATE|os.O_RDWR, 0600)
+	lock, err := LockNodeInstallation(root)
 	if err != nil {
 		return nil, err
-	}
-	if err := syscall.Flock(int(lock.Fd()), syscall.LOCK_EX|syscall.LOCK_NB); err != nil {
-		lock.Close()
-		return nil, errors.New("bootstrap_in_progress")
 	}
 	paths := append(BootstrapPaths(), additionalPaths...)
 	out := &BootstrapOwnership{TaskID: taskID, NodeID: nodeID, PlanID: planID, Paths: paths, Files: map[string]string{}, root: root, lock: lock}
@@ -161,6 +157,19 @@ func BeginBootstrap(root, taskID, retryOf, nodeID, planID string, additionalPath
 		return fail(err)
 	}
 	return out, nil
+}
+
+// LockNodeInstallation holds the existing installation lock until closed.
+func LockNodeInstallation(root string) (*os.File, error) {
+	lock, err := os.OpenFile(filepath.Join(root, "/run/xui-bootstrap.lock"), os.O_CREATE|os.O_RDWR, 0600)
+	if err != nil {
+		return nil, err
+	}
+	if err := syscall.Flock(int(lock.Fd()), syscall.LOCK_EX|syscall.LOCK_NB); err != nil {
+		lock.Close()
+		return nil, errors.New("bootstrap_in_progress")
+	}
+	return lock, nil
 }
 
 func (o *BootstrapOwnership) Close() {
