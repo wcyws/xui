@@ -32,3 +32,22 @@ Worker 本任结束条件是本卡实现、最小验证入口与确切提交可�
 ## PM 本任验收与接续点
 
 范围为 #2312 公共简中卡片和同一次真实检查 Task 可达，管理唯一 Worker、集成、独验及交付。结束条件为管理员能定位节点、操作和最近结果，保存后立即点开本次接受的原 Task，交可获取的固定修正、截图/步骤、唯一 PR 和子链收口。若 .36 同系安装包需要原发行 owner，先交可合入改动和精确依赖，主管协调该动作。提前核对已修、同文件冲突、PM07 候选/受限现场、关键用户行为或业务删除、后端扩大和上下文压力。用户最终目标仍是可以部署、试用整套公共中文工作流；本任负责上述卡片切片。到界由主管按 DELIVERY 承接发行或余下公共工作，本 PM 交清后不跨另一能力。
+
+### 管理员操作
+
+在「运行总览」按名称和完整 ID 找到节点，点击「设置代理检查」。勾选要监测的入口，选择已有客户端，填写该连接的对外主机、端口和适用的 TLS／REALITY 值。先点「保存监测设置」，再点同卡的「立即检查所选连接」。卡片「本次任务」链接打开「任务记录」中的同一 Task 及日志。卡片「各入口最近代理检查」显示最新保存观察，「检查证据」展开原地址、原因码、来源修订和下次自动检查时间。「资源、用量与额度」展开原中心记录。
+
+[桌面上的本次任务](probe-card-2312/desktop-task.png) · [390px 窄屏卡片](probe-card-2312/mobile.png) · [窄屏检查证据](probe-card-2312/mobile-evidence.png) · [原任务详情和日志](probe-card-2312/task.png)
+
+### 独立验收与证据
+
+- 最终产品提交 `f027fbfd645be0eacabfec226f154605b97998bc`。父 `374c9c88b010d056631f5562d87ac623f79fc9a7` 原样复用 PM07 #2302 的取消勾选与 REST 证明，两文件与 `c0d66f55b767c7845df1ca9b55d52afde3a9e296` 的 blob 相同。最终浏览器入口、源码与材料均在原唯一分支。 [产品提交](https://github.com/wcyws/xui/commit/f027fbfd645be0eacabfec226f154605b97998bc)
+- 原定向测试令新选择版本 GET 早于 POST 202，旧版在精确任务链接断言得到 0，新版保留一个与接受回包一致的链接，后续主动保存、版本及来源变化仍隔离旧响应。最终 PM 构建和定向组件检查通过。Worker 最终嵌入 SPA 也一次走通 PUT 200 → bodyless POST 202 → 原 Task `ebc9eb6c9de6f565a395406d1721a1ba` → 两条持久日志。桌面 Task 截图取 Worker 最终提交。额外的旧 TasksPage 组件用例在冻结基线也有同一失败，任务路由及日志通过正常产品入口核验。
+- PM 在独立中心库通过正常接口准备白榆节点、一个真实持久入口与绑定，以及另一台空节点。生产嵌入 SPA 一次保存后立即检查，记录内仅一 PUT 与一 bodyless POST。原 202 接受 Task `e10ab02481ad371cd00f6c56b0a9fa70`，原链接、详情九字段、持久 SQLite 与 SSE 一致，终态 `failed/checks_not_successful`，两条 runner 日志与页面一致。所选记录版本 `eb463a04-a753-4c0f-bd39-f38e70a4b257`，最近观察 `2026-11-28T12:55:47.725810907Z` 位于该 Task 的接受与终态时间之间，另一节点选择为空。
+- PM 原封输入预期 `no_applied_revision`。实际隔离测试根缺 `/dev/null`，Go 启动已校验的 Xray 执行版本读取时失败，结果为 `unavailable/official_client_unavailable`。已用同根的独立子进程证明差异并保存错误，保留原期望和原件。最终提交只完善空 phase 显示及浏览器断言，已构建并在同一 DB/key 对原结果做只读复核，库仅原 Task，未再次发起检查。1440px 与 390px 图验证操作距卡顶约 82px／128px，默认折叠卡高约 330px／417px。两宽度均能展开原数据且页面无横向溢出。原外部代理 204 取 .36 之前的 [#2269 实测](ui-first-console.md#固定发行与独立验收)。本次独验覆盖真实 Task、原观察和读面，代理请求成功仍取原实测。
+
+PM 独验原件位于 assigned `.local/probe-card-2312/acceptance/pm-normal/`，封存输入、实际不符、最终只读截图和停机日志保留于同级验收目录。定向复跑使用 `node web/tests/DashboardNodeResources.component.test.mjs`。准备好独立中心里已有入口和绑定后，可用 `node web/tests/probe-card.browser.mjs http://127.0.0.1:PORT OUT INPUT_JSON PLAYWRIGHT_MODULE`。脚本头部列出输入和可选 Chromium 路径。
+
+### 固定 .36 同系发行接续
+
+管理员现有 [.36](https://github.com/wcyws/xui/releases/tag/controller-2273-dual-core.36) 资产 `804139585`，SHA256 `1d70c7f87a9df16a9e54e90c02d56e1a2e96f07d2891d4f94470c34df8d5fda1`。两版原四路径完全一致后，按同一补丁底座试合 .36 及已读的 PM07 候选 `335aef9de86f1944b35227084e6fee2641fb6f32`，只得到五个授权路径的 diff。发行方在现役候选只取 [`f027fbfd` 补丁](https://github.com/wcyws/xui/commit/f027fbfd645be0eacabfec226f154605b97998bc.patch)。候选已含 #2302。底座安装器、双内核能力和正常 Docker 方式沿原 .36，使用该线的 `Dockerfile`、`tools/release/controller/package.sh` 与原安装器；保留原 `XUI_HOME/data` 和密钥，入口 `http://127.0.0.1:18032/`。「运行总览」入口和本次检查路径按上方验收。新固定资产及 SHA256 由主管对接 PM07 产生并读回，原任务 #2312 跟踪该交付。
