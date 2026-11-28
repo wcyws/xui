@@ -6904,7 +6904,7 @@
 | Owner | PM01 / Node Platform Foundation |
 | Kind / points | service / 3 |
 | Responsibility | 替换 xnode/agent 并重启 agent。 |
-| Input | 已纳管 sing-box 的显式管理更新按固定源与实际 Core 配对：.16/1.14.5 → .17、.7/1.14.4 → .18、.18/1.14.4 → .19、引导 .20/1.14.6 → 管理 .21、管理 .21/1.14.6 → .22。核可信发行、目标两架构包、同 Node 归属与实际加载 Agent。 |
+| Input | 已纳管 sing-box 的显式管理更新按固定源与实际 Core 配对：.16/1.14.5 → .17、.7/1.14.4 → .18、.18/1.14.4 → .19、引导 .20/1.14.6 → 管理 .21、管理 .21/1.14.6 → .22、管理 .18/1.14.4 → .23。相同 .18 前态按用途选 .19 或 .23；.23 取得额度 A 策略和客户端资格接收。核可信发行、目标两架构包、同 Node 归属与实际加载 Agent。 |
 | Output | UpgradeResult 管理更新回执含实际两组件版本、SHA、加载进程及同 Node 核验结果。 |
 | Caller / actor | xnode bootstrap CLI |
 | Calls | — |
