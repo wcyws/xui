@@ -4,6 +4,8 @@
 
 PM07-sing-box-2271 直属 SUPERVISOR，在唯一产品分支 `codex/pm07-sing-box-2271` 集成。用户从固定安装包进入中文中心，为独立节点接入、初始化，保存并显式应用普通 sing-box 入站，回读同一节点的运行版本和修订，并亲自发起代理验证。[正式任务](https://github.com/wcyws/xui/issues/2271#issuecomment-7122125665) · [本期合同及覆盖](workers/sing-box-2271.md) · [领域跟踪 #7](https://github.com/wcyws/xui/issues/7)
 
+固定 [中心 .36](https://github.com/wcyws/xui/releases/tag/controller-2273-dual-core.36) 已从空库独验正常简中节点行 → 同 ID 详情 → 同行内核配置。两条登记分别保存 Xray 26.7.28、sing-box 1.14.5 草稿，A→B→A 均重读正确 ID 和目标。生产配置页略过未接 provider 的两个旧可选快照读取。实际草稿、已存观察及其错误沿原来源，两条验收登记均无节点采集。 [逐节点操作和各版实测](https://github.com/wcyws/xui/issues/2271#issuecomment-7237862973) · [选择与观察合同](workers/sing-box-2271.md#同一节点行进入内核配置)
+
 固定 [中心 .35](https://github.com/wcyws/xui/releases/tag/controller-2273-dual-core.35) 已在原 #2309 的在役 Debian 12 amd64 节点独验 `.18/1.14.4 → .23`。原 Node、DB、配置和官版 1.14.4 保持，Agent 实际更新到 .23。在同节点从简中中心保存额度 A 和已绑定客户端的 B 后，节点分别持久保存 A 策略及客户端资格，执行均止于计量。相同源前态可按用途择一：取得上述两项接收能力选 .23，.19 保有原 1.14.6 运行观察用途。 [管理员步骤及证明](workers/sing-box-2271.md#已纳管-1144-节点直接更新管理组件-2311)
 
 固定 [中心 .33](https://github.com/wcyws/xui/releases/tag/controller-2273-dual-core.33) 已从 .21 正常更新至 [管理 .22](https://github.com/wcyws/xui-releases/releases/tag/management-v0.1.7-pm07.22)，并在同一官版 1.14.6 节点亲验已保存入站、全局身份、启用 Binding 和显式额度 B。中心自动重读精确值，同一节点持久保存 F12 资格，执行停在计量阶段。运行 Core 保持同一代，业务修订尚未产生。[用户步骤及实机结果](workers/sing-box-2271.md#已绑定客户端的全局额度-b)
