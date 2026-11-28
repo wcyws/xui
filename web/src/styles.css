@@ -594,7 +594,7 @@ a:hover {
 .task-log-meta { display: flex; gap: 0.75rem; flex-wrap: wrap; font-size: 0.85rem; }
 .task-logs pre { white-space: pre-wrap; overflow-wrap: anywhere; margin: 0.4rem 0; }
 
-.probe-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 12px 0; }
+.probe-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 12px; margin: 12px 0; }
 .probe-fields label { display: grid; gap: 4px; }
 .probe-selections { margin: 12px 0; }
 
@@ -743,6 +743,17 @@ pre { max-width: 100%; overflow: auto; }
 .node-list__more-actions { margin-top: 4px; }
 .node-list__more-actions button { max-width: 100%; overflow-wrap: anywhere; }
 .node-list__more-actions .danger { color: var(--bad); }
+
+.dashboard-health { display: grid; gap: 12px; }
+.probe-card > header { align-items: flex-start; }
+.probe-card > p, .probe-card > header h3, .probe-card > section > :is(h4, p) { margin: 0; }
+.probe-card .probe-selections { flex-basis: 100%; margin: 0; }
+.probe-card .probe-selections > .panel { margin-block: 8px; }
+.probe-card__entries { list-style: none; padding: 0; margin: 6px 0 0; }
+.probe-card__entry { border-top: 1px solid var(--border); padding-block: 8px; }
+.probe-card__entry .node-list__toolbar { gap: 6px 12px; }
+.probe-card__resources { border-top: 1px solid var(--border); padding-top: 10px; }
+.probe-card summary { color: var(--accent); }
 
 .node-form-modal { width: min(640px, calc(100% - 24px)); max-height: calc(100dvh - 24px); padding: 0; border: 1px solid var(--border); border-radius: 12px; color: var(--text); }
 .node-form-modal__body { padding: clamp(14px, 3vw, 24px); }
