@@ -12,6 +12,7 @@ import (
 	"net/netip"
 	"os/exec"
 	"reflect"
+	"strings"
 	"testing"
 	"time"
 
@@ -33,7 +34,8 @@ func TestLegacyDownloadFailureCredentialBinding(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	t.Cleanup(func() { _ = closeControllerConnectionManager(c) })
+	c.dispatcher.Start(ctx)
+	t.Cleanup(func() { c.dispatcher.Shutdown(); _ = closeControllerConnectionManager(c) })
 	admit := onboardingAdmission{db: db, codec: deps.SecretCodec}
 	b, _, keyB, err := admit.Admit(ctx, netip.MustParseAddr("192.0.2.20"))
 	if err != nil {
@@ -154,6 +156,15 @@ func TestLegacyDownloadFailureCredentialBinding(t *testing.T) {
 		t.Fatal("unexpected trust after credential swap", err)
 	}
 	verify(b.CredentialID, keyB)
+	policy := call("GET", a.ID+"/onboarding/password-policy", nil, 200)
+	if !strings.Contains(string(policy), "缺少首次接入时的凭据 ID 或 SSH 公钥指纹") {
+		t.Fatal("legacy key gap missing from management state")
+	}
+	beforeReject := credentialProofSnapshot(t, db)
+	response := call("POST", a.ID+"/onboarding/download-recovery", map[string]any{"after_task_id": task.ID, "password": installedFixturePassword}, 409)
+	if !strings.Contains(string(response), "缺少首次接入") || !reflect.DeepEqual(beforeReject, credentialProofSnapshot(t, db)) {
+		t.Fatal("legacy operation was admitted or reason lost")
+	}
 	preserved, err := tasks.Get(ctx, task.ID)
 	if err != nil || !reflect.DeepEqual(original, preserved) {
 		t.Fatal("original Task changed", err)

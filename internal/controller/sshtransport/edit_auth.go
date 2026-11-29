@@ -17,6 +17,7 @@ import (
 type EditAuthTester struct {
 	Manager     *ConnectionManager
 	Credentials credentials.CredentialGetter
+	OnReview    func(nodeID string, trust nodes.SSHTrustSnapshot, updatedAt time.Time, checks []nodes.EditAuthCheck)
 }
 
 func (t EditAuthTester) TestEditAuth(ctx context.Context, id string, input nodes.EditAuthInput) ([]nodes.EditAuthCheck, error) {
@@ -33,6 +34,12 @@ func (t EditAuthTester) TestEditAuth(ctx context.Context, id string, input nodes
 	trust, err := m.hostKeyProvider.ReadSSHTrust(ctx, id)
 	if err != nil {
 		return nil, err
+	}
+	if input.TrustVersion != "" && t.OnReview != nil {
+		t.OnReview(id, trust, input.CredentialUpdatedAt, nil)
+	}
+	if input.TrustVersion != "" && trust.Version != input.TrustVersion {
+		return nil, changed
 	}
 	if trust.Endpoint != nodes.NodeEndpoint(node) || trust.CredentialID != node.CredentialID {
 		return nil, changed
@@ -103,7 +110,13 @@ func (t EditAuthTester) TestEditAuth(ctx context.Context, id string, input nodes
 			return checks, err
 		}
 	}
-	return checks, checkIdentity()
+	if err := checkIdentity(); err != nil {
+		return checks, err
+	}
+	if input.TrustVersion != "" && t.OnReview != nil {
+		t.OnReview(id, trust, input.CredentialUpdatedAt, checks)
+	}
+	return checks, nil
 }
 
 func checkEditMethod(ctx context.Context, id string, endpoint Endpoint, auth credentials.AuthMaterial, method string, verify HostKeyVerifier, checkIdentity func() error) (string, error) {

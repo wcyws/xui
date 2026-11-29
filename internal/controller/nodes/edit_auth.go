@@ -5,6 +5,7 @@ import "time"
 // The displayed connection fields are preconditions. The dial target and login
 // user always come from the persisted Node and Credential.
 type EditAuthInput struct {
+	TrustVersion        string    `json:"trust_version,omitempty"`
 	Host                string    `json:"host"`
 	Port                int       `json:"ssh_port"`
 	CredentialID        string    `json:"credential_id"`

@@ -34,3 +34,26 @@ go test -mod=readonly -count=1 -run '^TestLegacyDownloadFailureCredentialBinding
 ```
 
 本任在 6019 交回具体身份冲突。PM 通过 `pm6016-identity-repro` 将余段限定为上述已启动的反例及固定证据，6024 是隔离入口观察的 checkpoint。本次只接续到这份输入和观测可复验，两把钥的独立来源及旧 Task 的原值都由同一测试持有。下一接续点由 PM00-2318 沿 #2318 落实旧任务原钥的可验证依据，再经原 Worker 定界。原管理页显式恢复、下载安装、两库回访与现场独验仍待后续。
+
+## 定界后的正常开发入口与固定证明
+
+本任从 `148cc10c` 续接，合同来源 `fc0565ba`、`482a8c05` 分别集成为 `33299b44`、`943c664a`。6031 核了首接事务和原 Task 阶段更新，6039 核了有绑定时的首次浏览器继续及新浏览器回访。旧反例的历史来源和结果保留在上节。
+
+在简中「节点」选择原节点并进入管理。缺原凭据 ID 或原公钥指纹的下载失败会显示缺项，可以继续编辑和复核认证。有完整绑定时，保存目标，遇候选先独立核对并确认，再填本次密码，点「复核 SSH 认证」。页面显示已存钥与密码各自的结果。在「组件下载失败后的继续操作」核对目标、信任版本和影响，再次输入当前 root 密码，点「继续下载并安装管理组件」。原 Task 和独立新 Task 均可回看，重开页面显示原操作。已有管理安装并在首次收紧时还原密码的节点继续使用原「继续关闭 SSH 密码登录」入口。
+
+首接事务从当次生成的 SSH 公钥计算 SHA256，并保存同事务生成的 Credential ID。安全字段 `original_key` 从队列到失败、完成或中断保留。`ssh_identity` 仍由已成功的密钥握手产生。恢复使用同一 SQLite、TaskCreator、Dispatcher、ResolveAuth 和现有 EditAuthTester。针对管理页显示的信任版本，复核完成后仅在进程内关联同 Node 的可信快照、凭据版本；一次性状态不含口令。恢复 POST 重新读原结果和当前凭据，匹配原 ID、实际公钥、保存端点及复核的信任版本，同一前项的并发请求返回同一新操作。实际执行前还核端点唯一归属，SSH 在认证与后续命令前复核当前目标和凭据。单一新操作使用原首接的空 Debian 检查、相同 Plan ID 的 BuildBootstrapPlan、ExecutePlan、自下载与已安装保护、公钥安装、独立新连接、密码收紧及还原流程。安装归属取新 Task ID，RetryRoot 为空。参考与直接复用来源见上文「复用、范围与交回」。
+
+在此树运行以下命令；最后一条用本机已安装的 Playwright 模块及配套 Chromium，路径替换为实际值。
+
+```sh
+export GIT_CONFIG_COUNT=2 GIT_CONFIG_KEY_0=gc.auto GIT_CONFIG_VALUE_0=0 GIT_CONFIG_KEY_1=maintenance.auto GIT_CONFIG_VALUE_1=false
+go test -mod=readonly -count=1 ./internal/controller/{bootstrap,sshtransport,httpapi/bootstrap,httpapi,nodes}
+npm --prefix web ci
+npm --prefix web run build
+node web/tests/NodesPage.component.test.mjs
+XUI_RECOVERY_PLAYWRIGHT=/absolute/path/to/playwright/index.mjs XUI_EDIT_AUTH_PLAYWRIGHT=/absolute/path/to/playwright/index.mjs go test -mod=readonly -count=1 ./internal/controller/app -run '^(TestOnboardingDownloadRecovery|TestLegacyDownloadFailureCredentialBinding|TestOnboardHTTPAdmissionAndOriginalTask|TestPasswordPolicyOriginalReceiptAndConcurrentAdmission|TestEditAuthExistingNode)$'
+```
+
+[隔离集成](../../../../internal/controller/app/download_recovery_test.go)使用首接事务生成的专用钥和独立构造的失败历史。正常 Controller 路由、临时 SQLite、回环 SSH 握手、只读命令及安装到临时目录的原公钥均实际运行。[浏览器证明](../../../../web/tests/node-download-recovery.browser.mjs)覆盖旧失败说明、有绑定时分别认证并显式继续、逐项回执及新浏览器用已存钥测试。Go 侧还核了现公钥与原指纹不符、过时凭据或信任、端点多归属、未知及已有安装事实、重复准入、原 Task 与 Credential 整行保全、重开读回及中断定相。该夹具使用合成发行数据、空机观察和安装/健康回执，模拟 sshd 策略变化；正式资产的节点自下载、真实 systemd、两库的原配对和现场回访由 PM 按 #2318 独验。
+
+本任到上述固定代码及证明交直属 PM。下一接续点为 PM00-2318 对固定提交运行独立输入、核第一库缺历史绑定时的实际拒绝和各自管理回访，负责现场与合并。

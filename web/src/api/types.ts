@@ -82,7 +82,15 @@ export interface TaskRecord {
   updated_at: string;
 }
 
+export interface RecoveryTarget {
+  host: string;
+  ssh_port: number;
+  credential_id: string;
+  credential_updated_at: string;
+  trust_version: string;
+}
 export interface PasswordPolicyState {
+  download?: { target?: RecoveryTarget; reason?: string; latest?: TaskRecord };
   original: TaskRecord | null;
   latest: TaskRecord | null;
   can_continue: boolean;
@@ -805,7 +813,7 @@ export interface CloneNodeResult {
   node_policy: NodeQuotaPolicy | null;
 }
 export interface SSHTestResult { dns: boolean; connect: boolean; auth: boolean; command: boolean; uname: string; os_release: string }
-export interface EditAuthInput { host: string; ssh_port: number; credential_id: string; credential_updated_at: string; password?: string }
+export interface EditAuthInput { trust_version?: string; host: string; ssh_port: number; credential_id: string; credential_updated_at: string; password?: string }
 export interface EditAuthCheck {
   source: 'saved' | 'provided';
   method: 'publickey' | 'password';
