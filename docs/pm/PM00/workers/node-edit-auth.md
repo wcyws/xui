@@ -31,11 +31,12 @@ Linux 开发复现需 Go 1.25、Node/npm；页面证明另需已安装 Chromium 
 ```sh
 export GIT_CONFIG_COUNT=2 GIT_CONFIG_KEY_0=gc.auto GIT_CONFIG_VALUE_0=0 GIT_CONFIG_KEY_1=maintenance.auto GIT_CONFIG_VALUE_1=false
 npm --prefix web ci
+node web/tests/NodesPage.component.test.mjs
 npm --prefix web run build
 XUI_EDIT_AUTH_PLAYWRIGHT=/absolute/path/to/playwright/index.mjs go test -count=1 -v ./internal/controller/app -run '^TestEditAuthExistingNode$'
 ```
 
-[隔离集成测试](../../../../internal/controller/app/edit_auth_test.go) 创建临时 SQLite 和新生成的用户钥、主机钥，本地 SSH 对端以非 root 登录用户核认证，并实际执行只读命令。[浏览器操作](../../../../web/tests/node-edit-auth.browser.mjs) 打开构建的正常页面，保存端点、核独立测试主机指纹、确认后重新复核。已观察已存钥与本次密码分别成功、分别被拒时另一项成功、只验存钥、仅公钥对端未提供密码及断开监听后连接失败。旧目标或旧凭据时间戳在认证前受阻；确认期间对端认证计数保持，复核前后库内全表和 schema 一致。原编辑组件与 HTTP router/nodes、sshtransport 回归通过。开发证明使用本岗合成目标；PM 按下节保管现场并独验。本任到固定提交交直属 PM 为止，下一接续点是 PM00-2318 用原第二库从正常页核对既有身份与实际密码策略。
+[隔离集成测试](../../../../internal/controller/app/edit_auth_test.go) 创建临时 SQLite 和新生成的用户钥、主机钥，本地 SSH 对端以非 root 登录用户核认证，并实际执行只读命令。[浏览器操作](../../../../web/tests/node-edit-auth.browser.mjs) 打开构建的正常页面，保存端点、核独立测试主机指纹、确认后重新复核。已观察已存钥与本次密码分别成功、分别被拒时另一项成功、只验存钥、仅公钥对端未提供密码及断开监听后连接失败。旧目标或旧凭据时间戳在认证前受阻；确认期间对端认证计数保持，复核前后库内全表和 schema 一致。PM 在首次交付 `87fbfa8c` 发现凭据重命名会清空管理区准备输入。退修中将编辑复核的口令、结果与错误单独失效，原管理区仍按实际认证变化处理。完整 NodesPage 组件回归通过，并验证普通 SSH 候选在重命名后仍可见、列表重读后迟到的复核结果被丢弃。NodeEdit、构建及上述 Chromium 与新认证集成已复跑通过。开发证明使用本岗合成目标；PM 按下节保管现场并独验。本任到固定提交交直属 PM 为止，下一接续点是 PM00-2318 用原第二库从正常页核对既有身份与实际密码策略。
 
 ## PM 现场条件与后继
 

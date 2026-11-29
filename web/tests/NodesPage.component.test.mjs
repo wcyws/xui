@@ -23,7 +23,7 @@ try {
   const trusted = { endpoint: null, algorithm: 'ssh-ed25519', fingerprint: 'SHA256:old', version: '9007199254740993', confirmed: false };
   const observed = { endpoint: 'saved.example:2222', algorithm: 'ssh-ed25519', fingerprint: 'SHA256:new' };
   const details = { type: 'ssh_trust_confirmation_required', node_id: first.id, trusted, observed };
-  let conflict = true, failCredential = true, finishTest;
+  let conflict = true, failCredential = true, finishTest, finishVerification;
   let delayed = false, failTask = false, finishSave, delayedSave = false, finishList, delayedList = false;
   let failManagement = false;
   let task = { id: 'task/exact', kind: 'node.bootstrap', node_id: first.id, status: 'queued', phase: 'queued', progress: 0, payload: { opaque: true }, created_at: timestamp, updated_at: timestamp };
@@ -99,6 +99,7 @@ try {
       const n = nodes.find(n => n.id === first.id);
       return response({ ID: n.id, Alias: n.alias, Host: n.host, SSHPort: n.ssh_port, CredentialID: n.credential_id, CreatedAt: timestamp, UpdatedAt: timestamp });
     }
+    if (path.endsWith('/verify-auth')) return new Promise(resolve => { finishVerification = resolve; });
     if (path.endsWith('/test-ssh')) {
       if (delayed) return new Promise((resolve) => { finishTest = () => resolve(response({ dns: true, connect: true, auth: true, command: true, uname: 'late Linux', os_release: 'debian' })); });
       if (conflict) return new Response(JSON.stringify({ ok: false, request_id: 'trust-request', error: { code: 'CONFLICT', message: 'confirm trust', details } }), { status: 409 });
@@ -207,7 +208,14 @@ try {
   credentialFailure=null; credentialListFailure=true; await click('保存凭据修改');
   assert.match(markup(),/凭据已持久保存/); assert.match(markup(),/凭据列表重读失败/);assert.equal(button('创建节点').props.disabled,true);const rejectedCreate=calls.length;await act(async()=>button('创建节点').props.onClick());assert.equal(calls.length,rejectedCreate); assert.equal(control('SSH 凭据').props.value,credential.id); assert.match(markup(),/已保存凭据/); assert.equal(button('编辑此凭据').props.disabled,true);
   credentialListFailure=false; await click('重读凭据列表'); await click('编辑此凭据'); assert.equal(control('替换 SSH secret').props.value,''); await click('取消凭据编辑');
+  // A credential reread invalidates even a late verification of the same displayed version.
+  await act(async () => { button('复核 SSH 认证').props.onClick(); });
+  await click('重读凭据列表');
+  await act(async () => finishVerification(response([{ source: 'saved', method: 'publickey', status: 'verified' }])));
+  assert.equal(renderer.root.findAllByProps({ 'aria-label': '认证复核结果' }).length, 0);
   conflict=true; await click('测试 SSH 连接'); assert.match(markup(),/SHA256:new/);
+  await click('编辑此凭据'); await change('编辑凭据名称', 'candidate preserved'); await click('保存凭据修改');
+  assert.match(markup(), /SHA256:new/);
   await click('编辑此凭据'); await change('替换 SSH secret','new'); await click('保存凭据修改'); assert.doesNotMatch(markup(),/SHA256:new/);
   conflict=false; delayed=true; await act(async()=>{button('测试 SSH 连接').props.onClick();}); assert.equal(button('编辑此凭据').props.disabled,true);
   await act(async()=>finishTest()); delayed=false;

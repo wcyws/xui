@@ -1,5 +1,5 @@
 import { stateLabel, taskFieldLabels } from '../../components/taskLabels';
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { useApiClient, isEditAuthChecks, sshTrustChallenge } from '../../api';
 import type { ApiError, EditAuthCheck, CredentialView, CreatedNode, CreateCredentialInput, NodeSummary, Result, SSHTestResult, SSHTrustRequired, TaskRecord } from '../../api';
@@ -281,12 +281,12 @@ function PersistedNodeManagement({ node, credentialVersion, authRevision, refres
     request.current++; setBusy(false); onBusyChange(false); setTest(null); setChallenge(null); setError(null); setMessage('');
     setRelease(''); setCore(''); setVersion(''); setAPI('');
     return () => { request.current++; };
-  }, [client, authRevision, credentialVersion]);
+  }, [client, authRevision]);
   useEffect(() => { request.current++; setBusy(false); onBusyChange(false); }, [refreshKey]);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<ApiError | null>(null);
   const [test, setTest] = useState<SSHTestResult | null>(null);
-  const [challenge, setChallenge] = useState<SSHTrustRequired | null>(null);
+  const [sshChallenge, setChallenge] = useState<SSHTrustRequired | null>(null);
   const [message, setMessage] = useState('');
   const [releaseChoice, setRelease] = useState<string | null>('');
   const [core, setCore] = useState<'' | VersionedCore>('');
@@ -320,14 +320,19 @@ function PersistedNodeManagement({ node, credentialVersion, authRevision, refres
     (!selectedVersion.node_release || selectedVersion.node_release === release);
   const [password, setPassword] = useState('');
   const [checks, setChecks] = useState<EditAuthCheck[]>([]);
-  useEffect(() => {
-    setPassword(''); setChecks([]); setChallenge(null);
+  const [verifyError, setVerifyError] = useState<ApiError | null>(null);
+  const challenge = sshChallenge ?? (verifyError && sshTrustChallenge(verifyError, node.id));
+  const verifyRevision = useRef(0);
+  useLayoutEffect(() => {
+    verifyRevision.current++;
+    setPassword(''); setChecks([]); setVerifyError(null);
   }, [client, credentialVersion, authRevision, refreshKey]);
   const testSSH = async (verifyAuth = false) => {
     if (busy || editing || (verifyAuth && !credentialVersion)) return;
     const token = ++request.current;
     setBusy(true); onBusyChange(true); onNodePendingChange(node.id, true); setTest(null); setChallenge(null); setError(null); setMessage('');
-    setChecks([]); setPassword('');
+    const revision = verifyRevision.current;
+    setChecks([]); setPassword(''); setVerifyError(null);
     const result = verifyAuth && credentialVersion
       ? await client.verifyNodeAuth(node.id, { host: node.host, ssh_port: node.sshPort, credential_id: node.credentialId,
           credential_updated_at: credentialVersion, ...(password ? { password } : {}) })
@@ -335,13 +340,16 @@ function PersistedNodeManagement({ node, credentialVersion, authRevision, refres
     onNodePendingChange(node.id, false);
     if (token !== request.current) return;
     setBusy(false); onBusyChange(false);
+    if (verifyAuth && revision !== verifyRevision.current) return;
     if (result.ok) {
       if (Array.isArray(result.value)) setChecks(result.value);
       else { setTest(result.value); setMessage('SSH 测试完成。'); }
-    } else {
-      setError(result.error); setChallenge(sshTrustChallenge(result.error, node.id));
+    } else if (verifyAuth) {
+      setVerifyError(result.error);
       const prior = (result.error.details as { checks?: unknown } | undefined)?.checks;
       if (isEditAuthChecks(prior)) setChecks(prior);
+    } else {
+      setError(result.error); setChallenge(sshTrustChallenge(result.error, node.id));
     }
   };
   const confirm = async () => {
@@ -351,7 +359,7 @@ function PersistedNodeManagement({ node, credentialVersion, authRevision, refres
     const result = await client.confirmHostKey(node.id, { expected_version: challenge.trusted.version, ...challenge.observed });
     onNodePendingChange(node.id, false);
     if (token !== request.current) return;
-    setBusy(false); onBusyChange(false); setChallenge(null); setTest(null);
+    setBusy(false); onBusyChange(false); setChallenge(null); setVerifyError(null); setTest(null);
     if (result.ok) setMessage('信任已保存，请再次测试 SSH');
     else { setError(result.error); setMessage('请再次显式测试 SSH，取得当前候选。'); }
   };
@@ -381,11 +389,12 @@ function PersistedNodeManagement({ node, credentialVersion, authRevision, refres
         onChange={e => { setPassword(e.target.value); setChecks([]); }} /></label>
       <button onClick={() => testSSH(true)}>复核 SSH 认证</button>
     </fieldset>
+    {verifyError && <ErrorBlock error={verifyError} title="认证复核失败" />}
     {checks.length > 0 && <ul aria-label="认证复核结果">{checks.map(c => <li key={c.source}>
       {c.source === 'provided' ? '本次密码' : c.method === 'publickey' ? '已存私钥' : '已存密码'}：{editAuthStatus[c.status]}
     </li>)}</ul>}
     {test ? <pre>{JSON.stringify(test, null, 2)}</pre> : null}
-    {challenge ? <SSHTrustConfirmation challenge={challenge} busy={busy || editing} onConfirm={confirm} onCancel={() => { setChallenge(null); setMessage('已取消确认，信任未更改。'); }} /> : null}
+    {challenge ? <SSHTrustConfirmation challenge={challenge} busy={busy || editing} onConfirm={confirm} onCancel={() => { setChallenge(null); setVerifyError(null); setMessage('已取消确认，信任未更改。'); }} /> : null}
     <fieldset disabled={busy || editing}>
       <legend>初始化管理环境</legend>
       <p>请选择与内核版本匹配的节点组件。初始化只安装管理组件，业务配置需另行保存与下发。系统会拒绝覆盖无法识别的已有安装。</p>
