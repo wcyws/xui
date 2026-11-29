@@ -11,7 +11,7 @@ import type { NodeScopeHistory, NodeScopeHistoryQuery } from './types';
 import type { NodeResourceHistory, NodeResourceHistoryQuery } from './types';
 import type { NodeTrafficHistory, NodeTrafficHistoryQuery } from './types';
 import type { NodeHealthCard, ProbeRecord, ProbeSelection } from './types';
-import type { NetworkTuningPreset, SystemUpgradeMode } from './types';
+import type { NetworkTuningPreset, RouteTuningInput, RouteTuningPlan, SystemUpgradeMode } from './types';
 import type { CleanupSelection, CleanupRequest, CleanupPlan } from './types';
 import type { ClientObservation, ClientCycle, ClientSync } from './types';
 import type { SavedNodeDetail } from './types';
@@ -163,6 +163,10 @@ class UnavailableApiClient implements ApiClient {
   }
 
   setDefaultKernel(_nodeId: string, _selection: KernelDefaultSelection): Promise<Result<TaskRecord>> {
+    return unavailable();
+  }
+
+  previewRouteTuning(_input: RouteTuningInput, _signal?: AbortSignal): Promise<Result<RouteTuningPlan>> {
     return unavailable();
   }
 

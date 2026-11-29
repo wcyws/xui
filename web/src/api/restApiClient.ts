@@ -11,7 +11,8 @@ import type { NodeScopeHistory, NodeScopeHistoryQuery } from './types';
 import type { NodeResourceHistory, NodeResourceHistoryQuery } from './types';
 import type { NodeTrafficHistory, NodeTrafficHistoryQuery } from './types';
 import type { NodeHealthCard, ProbeRecord, ProbeSelection } from './types';
-import type { NetworkTuningPreset, SystemUpgradeMode } from './types';
+import { routeTuningKeys } from './types';
+import type { NetworkTuningPreset, RouteTuningInput, RouteTuningPlan, SystemUpgradeMode } from './types';
 import type { CleanupSelection, CleanupRequest, CleanupPlan } from './types';
 import type { ClientObservation, ClientCycle, ClientSync } from './types';
 import type { SavedNodeDetail, SavedObservation } from './types';
@@ -208,6 +209,32 @@ function parseNodeSummary(value: unknown): NodeSummary | null {
     createdAt: value.created_at,
     updatedAt: value.updated_at,
   };
+}
+
+function isRouteTuningSettings(v: unknown): boolean {
+  return isObject(v) && Object.keys(v).length === routeTuningKeys.length && routeTuningKeys.every(key => isNonEmptyString(v[key]));
+}
+
+function isRouteTuningPlan(v: unknown, input: RouteTuningInput): boolean {
+  const directions = input.mode === 'direct' ? ['client_to_server'] :
+    input.mode === 'proxy' ? ['client_to_relay', 'relay_to_server'] : ['client_to_relay', 'relay_to_server', 'end_to_end'];
+  if (!isObject(v) || !isNonEmptyString(v.preview_id) || v.mode !== input.mode || !isNonEmptyString(v.persistence_path) ||
+      !(v.window_max_mbps === null || typeof v.window_max_mbps === 'number' && Number.isFinite(v.window_max_mbps)) ||
+      !Array.isArray(v.links) || v.links.length !== directions.length || !Array.isArray(v.targets)) return false;
+  const buffer = (b: unknown) => isObject(b) && directions.includes(String(b.link)) && Number.isSafeInteger(b.bdp_bytes) &&
+    Number.isSafeInteger(b.max_bytes) && ['bdp', 'memory', 'maximum', 'minimum'].includes(String(b.limit));
+  const ids = input.relay ? [input.relay.node_id, input.server.node_id] : [input.server.node_id];
+  return v.links.every((link, index) => isObject(link) && link.direction === directions[index] &&
+    [link.mbps, link.rtt_ms, link.loss_percent].every(x => typeof x === 'number' && Number.isFinite(x)) &&
+    Number.isSafeInteger(link.bdp_bytes) && Array.isArray(link.bandwidth_limits) && link.bandwidth_limits.length > 0 &&
+    link.bandwidth_limits.every(limit => ['client', 'relay', 'server'].includes(limit))) &&
+    v.targets.length === ids.length && v.targets.every((target, index) => {
+      const relay = index === 0 && ids.length === 2;
+      return isObject(target) && target.node_id === ids[index] && target.role === (relay ? 'relay' : 'server') &&
+        isNonEmptyString(target.alias) && isNonEmptyString(target.address) && (relay && input.mode === 'dnat'
+          ? target.settings === null && target.send === null && target.receive === null
+          : isRouteTuningSettings(target.settings) && buffer(target.send) && buffer(target.receive));
+    });
 }
 
 function isSavedXrayOnlineSection(c: unknown, id: string): boolean {
@@ -1164,6 +1191,11 @@ class RestApiClient implements ApiClient {
       const task = parseTaskRecord(v);
       return isObject(v) && Object.keys(v).length === 9 && task !== null && task.kind === 'node.network.tuning' && task.node_id === nodeId && task.status === 'queued' && task.phase === '' && task.progress === 0;
     }, { preset }, 202);
+  }
+
+  previewRouteTuning(input: RouteTuningInput, signal?: AbortSignal): Promise<Result<RouteTuningPlan>> {
+    return onboardingRequest('/api/v1/system/route-tuning/preview', 'POST',
+      (v): v is RouteTuningPlan => isRouteTuningPlan(v, input), input, 200, signal, 'TCP 线路预览');
   }
 
   prepareProviderCleanup(nodeId: string, selection: CleanupSelection, signal?: AbortSignal): Promise<Result<CleanupPlan>> {

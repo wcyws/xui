@@ -1,0 +1,79 @@
+{
+  "input": {
+    "mode": "proxy",
+    "client_mbps": 200,
+    "client_window": {
+      "kind": "exact",
+      "bytes": 9000000
+    },
+    "first_hop": {
+      "rtt_ms": 60,
+      "loss_percent": 0.5
+    },
+    "second_hop": {
+      "rtt_ms": 180,
+      "loss_percent": 1.25
+    },
+    "relay": {
+      "node_id": "REPLACE_WITH_RELAY_NODE_ID",
+      "port_mbps": 400,
+      "memory_mib": 512,
+      "congestion": "cubic"
+    },
+    "server": {
+      "node_id": "REPLACE_WITH_SERVER_NODE_ID",
+      "port_mbps": 800,
+      "memory_mib": 2048,
+      "congestion": "bbr"
+    }
+  },
+  "expected": {
+    "settings_by_node": {
+      "REPLACE_WITH_RELAY_NODE_ID": {
+        "net.core.default_qdisc": "fq",
+        "net.ipv4.tcp_congestion_control": "cubic",
+        "net.ipv4.tcp_wmem": "4096 16384 5097152",
+        "net.ipv4.tcp_rmem": "4096 131072 16777216",
+        "net.core.wmem_max": "5097152",
+        "net.core.rmem_max": "16777216",
+        "net.ipv4.tcp_notsent_lowat": "131072",
+        "net.ipv4.tcp_mtu_probing": "1",
+        "net.ipv4.tcp_slow_start_after_idle": "0"
+      },
+      "REPLACE_WITH_SERVER_NODE_ID": {
+        "net.core.default_qdisc": "fq",
+        "net.ipv4.tcp_congestion_control": "bbr",
+        "net.ipv4.tcp_wmem": "4096 16384 20097152",
+        "net.ipv4.tcp_rmem": "4096 131072 20097152",
+        "net.core.wmem_max": "20097152",
+        "net.core.rmem_max": "20097152",
+        "net.ipv4.tcp_notsent_lowat": "131072",
+        "net.ipv4.tcp_mtu_probing": "1",
+        "net.ipv4.tcp_slow_start_after_idle": "0"
+      }
+    },
+    "links": [
+      {
+        "direction": "client_to_relay",
+        "mbps": 200,
+        "bandwidth_limits": [
+          "client"
+        ],
+        "rtt_ms": 60,
+        "loss_percent": 0.5,
+        "bdp_bytes": 1500000
+      },
+      {
+        "direction": "relay_to_server",
+        "mbps": 400,
+        "bandwidth_limits": [
+          "relay"
+        ],
+        "rtt_ms": 180,
+        "loss_percent": 1.25,
+        "bdp_bytes": 9000000
+      }
+    ],
+    "window_max_mbps": 1200
+  }
+}

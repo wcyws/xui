@@ -15,6 +15,7 @@ import { CustomCommandPanel, type CustomCommandControl } from '../features/syste
 import { CoreServiceLogsPanel } from '../features/system/CoreServiceLogsPanel';
 import { CommandPresetsPanel } from '../features/system/CommandPresetsPanel';
 import { NodeRebootPanel, type NodeRebootControl } from '../features/system/NodeRebootPanel';
+import { RouteTuningPanel } from '../features/system/RouteTuningPanel';
 import { NetworkTuningPanel, type NetworkTuningControl } from '../features/system/NetworkTuningPanel';
 import type { NetworkTuningPreset, CleanupSelection, CleanupPlan } from '../api/types';
 import { ProviderCleanupPanel, type ProviderCleanupControl } from '../features/system/ProviderCleanupPanel';
@@ -41,6 +42,7 @@ export interface SystemPageViewProps {
   customCommand?: CustomCommandControl;
   commandPresets?: ReactNode;
   networkTuning?: NetworkTuningControl;
+  routeTuning?: ReactNode;
   providerCleanup?: ProviderCleanupControl;
   nodeDD?: NodeDDControl;
 }
@@ -62,6 +64,7 @@ export function SystemPageView({
   customCommand,
   commandPresets,
   networkTuning,
+  routeTuning,
   providerCleanup,
   nodeDD,
 }: SystemPageViewProps) {
@@ -130,6 +133,7 @@ export function SystemPageView({
       {commandPresets}
       {customCommand ? <CustomCommandPanel node={!nodes.loading && !nodes.error ? selectedNode : undefined} control={customCommand} /> : null}
       {networkTuning ? <NetworkTuningPanel node={!nodes.loading && !nodes.error ? selectedNode : undefined} control={networkTuning} /> : null}
+      {routeTuning}
       {upgrade ? <SystemUpgradePanel node={!nodes.loading && !nodes.error ? selectedNode : undefined} control={upgrade} /> : null}
       {kernelDefault ? <KernelDefaultPanel node={!nodes.loading && !nodes.error ? selectedNode : undefined} state={kernelDefault.state} control={kernelDefault.control} /> : null}
       {reboot ? <NodeRebootPanel node={!nodes.loading && !nodes.error ? selectedNode : undefined} control={reboot} /> : null}
@@ -550,6 +554,7 @@ export function SystemPage() {
         onPrepare: prepareCleanup,
         onReview: () => { if (!pending.current && selectedCleanup?.plan.status === 'ready') { invalidateCommand(); invalidateTuning(); setKernelSelection(null); setDefaultSelection(null); setRebootSelection(null); setUpgradeSelection(null); setCleanupRead({ ...selectedCleanup, confirming: true }); } },
         onCancel: invalidateCleanup, onConfirm: confirmCleanup }}
+      routeTuning={!nodes.loading && !nodes.error && nodes.data?.length ? <RouteTuningPanel client={client} nodes={nodes.data} revision={current.current.generation} pending={aptState.pending} /> : null}
       networkTuning={{ preset, pending: aptState.pending, confirming: selectedTuning !== null, error: tuningState.source === client ? tuningState.error : null, task: tuningState.source === client ? tuningState.task : null,
         onPreset: value => { if (!pending.current) { invalidateTuning(); invalidateCommand(); invalidateCleanup(); invalidateDD(); setTuningInput({ generation: current.current.generation, preset: value }); } },
         onReview: () => { if (!pending.current && selectedNode && nodes.data && preset === 'bbr-fq-tfo') { invalidateCommand(); invalidateCleanup(); invalidateDD(); setKernelSelection(null); setDefaultSelection(null); setRebootSelection(null); setUpgradeSelection(null); setTuningSelection({ generation: current.current.generation, source: client, node: selectedNode, list: nodes.data, preset }); } },

@@ -300,6 +300,7 @@ func BuildController(deps Dependencies) (*Controller, error) {
 		NodeProber:                 probeService,
 		ProviderCleaner:            providerCleanup,
 		NetworkTuner:               networkTuning,
+		RouteTuner:                 networkTuning,
 		CustomCommandRunner:        customCommand,
 		CommandPresets:             domainsystemops.NewCommandPresetService(storesystemops.NewCommandPresetRepository(deps.DB, transactor)),
 		SystemUpgrader:             systemUpgrade,
