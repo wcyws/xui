@@ -50,7 +50,7 @@ import {
   mockXrayConfigs,
 } from './mockData';
 import type {
-  CredentialView, CredentialDeleteReport, NodeDeleteReport, CredentialUpdatePatch, CreateCredentialInput, CreateNodeInput, NodeUpdatePatch, CreatedNode, SSHTestResult, ConfirmHostKeyInput, HostKeyConfirmation, BootstrapInput,
+  CredentialView, CredentialDeleteReport, NodeDeleteReport, CredentialUpdatePatch, CreateCredentialInput, CreateNodeInput, NodeUpdatePatch, CreatedNode, EditAuthInput, EditAuthCheck, SSHTestResult, ConfirmHostKeyInput, HostKeyConfirmation, BootstrapInput,
   NodeQuotaPolicy, ClientTrafficPolicy, NodeQuotaPatch, ClientTrafficPatch, NodeQuotaSave, ClientTrafficSave,
   CreateClientInput, GlobalClient, ClientPatch, ClientUpdate, ClientDeleteReport, AssignClientInput, NodeClientBinding, NodeClientBindingPatch,
   CopyOutboundInput, CopyOutboundResult, CopyInboundInput, CopyInboundResult, RevisionSummary, DraftView, DraftPatch, NodeDraft, DraftValidation, DraftCompilation, DraftDiff,
@@ -228,6 +228,7 @@ class MockApiClient implements ApiClient {
   continuePasswordPolicy(nodeId: string, after: string): Promise<Result<TaskRecord>> { return unavailableApiClient.continuePasswordPolicy(nodeId, after); }
   onboardNode(ip: string, password: string): Promise<Result<TaskRecord>> { return unavailableApiClient.onboardNode(ip, password); }
   createNode(input: CreateNodeInput): Promise<Result<CreatedNode>> { return unavailableApiClient.createNode(input); }
+  verifyNodeAuth(nodeId: string, input: EditAuthInput): Promise<Result<EditAuthCheck[]>> { return unavailableApiClient.verifyNodeAuth(nodeId, input); }
   testNodeSSH(nodeId: string): Promise<Result<SSHTestResult>> { return unavailableApiClient.testNodeSSH(nodeId); }
   confirmHostKey(nodeId: string, input: ConfirmHostKeyInput): Promise<Result<HostKeyConfirmation>> { return unavailableApiClient.confirmHostKey(nodeId, input); }
   getCoreVersions(): Promise<Result<CoreVersions>> { return unavailableApiClient.getCoreVersions(); }

@@ -313,6 +313,7 @@ func installedFixtureFiles(t *testing.T, roots ...string) map[string]string {
 // execute the actual read commands inside the private root, now unprivileged.
 // There are no host mounts, installation tools or real services.
 type installedFixtureSSH struct {
+	hostKey  ssh.PublicKey
 	root     string
 	listener net.Listener
 	mu       sync.Mutex
@@ -326,7 +327,7 @@ func startInstalledFixtureSSH(t *testing.T, root string) *installedFixtureSSH {
 	return startCoreFixtureSSH(t, root, nil)
 }
 
-func startCoreFixtureSSH(t *testing.T, root string, execute func(context.Context, string, []byte) (string, []byte, int)) *installedFixtureSSH {
+func startCoreFixtureSSH(t *testing.T, root string, execute func(context.Context, string, []byte) (string, []byte, int), configure ...func(*ssh.ServerConfig)) *installedFixtureSSH {
 	t.Helper()
 	_, key, err := ed25519.GenerateKey(rand.Reader)
 	if err != nil {
@@ -342,12 +343,15 @@ func startCoreFixtureSSH(t *testing.T, root string, execute func(context.Context
 		}
 		return nil, errors.New("fixture authentication rejected")
 	}}
+	for _, apply := range configure {
+		apply(config)
+	}
 	config.AddHostKey(signer)
 	listener, err := net.Listen("tcp", "127.0.0.1:0")
 	if err != nil {
 		t.Fatal(err)
 	}
-	s := &installedFixtureSSH{root: root, listener: listener, conns: map[net.Conn]bool{}, execute: execute}
+	s := &installedFixtureSSH{hostKey: signer.PublicKey(), root: root, listener: listener, conns: map[net.Conn]bool{}, execute: execute}
 	t.Cleanup(s.close)
 	go func() {
 		for {

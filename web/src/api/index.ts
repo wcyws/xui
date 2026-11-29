@@ -21,7 +21,7 @@ export { err, ok } from './errors';
 export type {
   RealityKeyPair,
   RealityShortID,
-  CredentialView, CredentialDeleteReport, CredentialUpdatePatch, CreateCredentialInput, CreateNodeInput, NodeUpdatePatch, CreatedNode, SSHTestResult, SSHTrust, SSHTrustRequired, ConfirmHostKeyInput, HostKeyConfirmation, BootstrapInput,
+  CredentialView, CredentialDeleteReport, CredentialUpdatePatch, CreateCredentialInput, CreateNodeInput, NodeUpdatePatch, CreatedNode, EditAuthInput, EditAuthCheck, SSHTestResult, SSHTrust, SSHTrustRequired, ConfirmHostKeyInput, HostKeyConfirmation, BootstrapInput,
   NodeTraffic, DirectionalTraffic, NodeResetReceipt, NodeResetResult, ClientResetResult, NodeQuotaPolicy, ClientTraffic, ClientTrafficPolicy, NodeQuotaPatch, ClientTrafficPatch, NodeQuotaSave, ClientTrafficSave, ClientCycle, ClientSync,
   CreateClientInput, GlobalClient, ClientPatch, ClientUpdate, AssignClientInput, NodeClientBinding, NodeClientBindingPatch,
   CopyOutboundInput, CopyOutboundResult, CopyInboundInput, CopyInboundResult, RevisionSummary, DraftView, DraftPatch, NodeDraft, DraftValidation, DraftCompilation, DraftDocument, DraftCore, DraftRawPatch, DraftInbound, DraftOutbound,
@@ -46,7 +46,7 @@ export type {
 } from './types';
 export { unavailableApiClient } from './unavailableApiClient';
 export { mockApiClient } from './mockApiClient';
-export { restApiClient, sshTrustChallenge, clientResetResult, nodeResetResult } from './restApiClient';
+export { restApiClient, isEditAuthChecks, sshTrustChallenge, clientResetResult, nodeResetResult } from './restApiClient';
 export { ApiProvider, useApiClient } from './context';
 
 export type { SavedNodeDetail, SavedObservation, SavedSection, SavedTraffic } from './types';

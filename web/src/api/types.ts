@@ -805,6 +805,12 @@ export interface CloneNodeResult {
   node_policy: NodeQuotaPolicy | null;
 }
 export interface SSHTestResult { dns: boolean; connect: boolean; auth: boolean; command: boolean; uname: string; os_release: string }
+export interface EditAuthInput { host: string; ssh_port: number; credential_id: string; credential_updated_at: string; password?: string }
+export interface EditAuthCheck {
+  source: 'saved' | 'provided';
+  method: 'publickey' | 'password';
+  status: 'verified' | 'unreachable' | 'not_offered' | 'rejected' | 'additional_auth_required' | 'handshake_failed' | 'not_required' | 'command_failed';
+}
 export interface HostKeyCandidate { endpoint: string; algorithm: string; fingerprint: string }
 export interface SSHTrust { endpoint: string | null; algorithm: string; fingerprint: string; version: string; confirmed: boolean }
 export interface SSHTrustRequired { type: 'ssh_trust_confirmation_required'; node_id: string; trusted: SSHTrust; observed: HostKeyCandidate }
