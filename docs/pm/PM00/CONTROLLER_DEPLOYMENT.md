@@ -2,12 +2,14 @@
 
 ## 从源码构建 macvlan 中心
 
-使用支持 Linux/amd64 容器的 Docker Engine 和 Compose；复用已有 macvlan 时，Compose 须支持 `!override`（2.24.4 起，本次实测 5.1.3）。构建宿主可访问 Docker Hub、Go/npm、Debian 与 Alpine 软件源及 GitHub 官方核心资产。选择局域网内已分配给中心的独立地址，并确认交换网络允许该接口出现容器 MAC。下面的固定源码包含现有 Compose、节点接入、密码策略恢复及同节点编辑认证。各阶段的实测版本见下方任务回执。
+使用支持 Linux/amd64 容器的 Docker Engine 和 Compose；复用已有 macvlan 时，Compose 须支持 `!override`（2.24.4 起，本次实测 5.1.3）。构建宿主可访问 Docker Hub、Go/npm、Debian 与 Alpine 软件源及 GitHub 官方核心资产。选择局域网内已分配给中心的独立地址，并确认交换网络允许该接口出现容器 MAC。在有仓库读取权限的电脑上运行以下命令，从固定提交导出项目。`git archive` 同时将该提交的完整修订号写入 Controller 源文件，供 System 备份和预检显示。将解出的 `xui-center` 目录用于 Compose 构建。
 
 ```sh
-git clone https://github.com/wcyws/xui.git xui-center
+git clone --no-checkout https://github.com/wcyws/xui.git xui-source
+git -C xui-source archive --format=tar.gz --prefix=xui-center/ \
+  -o "$PWD/xui-center.tar.gz" 3ca844e6c31d7604a22d566da2682353f3b1c3e8
+tar -xzf xui-center.tar.gz
 cd xui-center
-git checkout --detach 4829475c4b8870404e917a9e90a20a9e06c0b484
 cp .env.example .env
 ```
 

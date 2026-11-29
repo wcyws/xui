@@ -12,6 +12,8 @@ PM00 直属 SUPERVISOR，是从双核源码到管理员实际操作的集成人�
 
 [同节点编辑认证 #2324](workers/node-edit-auth.md) 在固定源码 `4829475c` 已经独验。管理员可保存原节点的新地址与端口，从「管理节点」核对主机指纹并明确确认，再分别验证已存认证及本次密码。PM 在第二份原配对中实际改至同一 Debian 的新 IP 和端口，专用钥登录并成功执行 `true`，页面显示远端未提供密码认证。新浏览器从新端点免输入取得 Debian 12。改回原端点后再次明确信任、免输入回访，两份原配对及原任务均保全，借址已归还。第一份下载失败的显式安装恢复、UI 备份、手动工具和固定双核成品仍归 #2318。[本次现场回执](https://github.com/wcyws/xui/issues/2324#issuecomment-7250595532)
 
+按[部署说明](CONTROLLER_DEPLOYMENT.md#从源码构建-macvlan-中心)导出固定源码项目后，默认 Compose build 会把该提交的完整修订号带入 Controller。PM 从 GitHub 取得 `3ca844e6`，在 NAS 上用项目原 Dockerfile 构建；独立浏览器从该镜像的 System 下载 11,169 B，选回同一文件，包内来源和预检显示均与固定提交相同，数据库摘要匹配、两行密文通过。此次只下载和预检。前一版本明确恢复的原 Task `c001176e` 安装了数据库，补账为 partial，两节点贡献 unknown。[原恢复结果](https://github.com/wcyws/xui/issues/2318#issuecomment-7250856952)
+
 ### 管理员流程的现有实现与接线点
 
 - **安装与回访。** 3x-ui `2730e4d0` 的根 Compose 把源码 build 与宿主持久目录放在同一项目；核到上游 `428dfe77` 时该文件逐字相同。XUI 复用自己的 Dockerfile、双核资产和生产 SPA；项目 data 同时持久数据库与解密文件。没有现成 macvlan 的宿主从父接口和 IPAM 建网络。已有网络的现场用同项目的 `compose.external.yaml` 选择原网络。原安装器的空目录保护和原 SecretCodec 跨容器继续使用。[首段实现](https://github.com/wcyws/xui/issues/2320) · [3x-ui Compose](https://github.com/MHSanaei/3x-ui/blob/2730e4d071ae7d05225d44930463fccfa89b630e/docker-compose.yml)
