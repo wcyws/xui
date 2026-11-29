@@ -57,3 +57,9 @@ XUI_RECOVERY_PLAYWRIGHT=/absolute/path/to/playwright/index.mjs XUI_EDIT_AUTH_PLA
 [隔离集成](../../../../internal/controller/app/download_recovery_test.go)使用首接事务生成的专用钥和独立构造的失败历史。正常 Controller 路由、临时 SQLite、回环 SSH 握手、只读命令及安装到临时目录的原公钥均实际运行。[浏览器证明](../../../../web/tests/node-download-recovery.browser.mjs)覆盖旧失败说明、有绑定时分别认证并显式继续、逐项回执及新浏览器用已存钥测试。Go 侧还核了现公钥与原指纹不符、过时凭据或信任、端点多归属、未知及已有安装事实、重复准入、原 Task 与 Credential 整行保全、重开读回及中断定相。该夹具使用合成发行数据、空机观察和安装/健康回执，模拟 sshd 策略变化；正式资产的节点自下载、真实 systemd、两库的原配对和现场回访由 PM 按 #2318 独验。
 
 本任到上述固定代码及证明交直属 PM。下一接续点为 PM00-2318 对固定提交运行独立输入、核第一库缺历史绑定时的实际拒绝和各自管理回访，负责现场与合并。
+
+## 固定集成与 PM 独验
+
+固定实现为 `b0860eee`。PM 用同一首库两项独立输入分别验证缺历史绑定的真实拒绝和有原绑定的真实下载失败。旧操作 `ea229c4a` 通过管理页进入原详情，服务端返回 409，全程无 SSH 和新 Task。新 Node 的 `112d2f7d` 经单独复核后由管理员明确发起 `068f7628`，沿原 Plan 自下载校验、安装后新连接核钥，原密码另连仅获 publickey，新浏览器免输回访。两库配对、旧 Task 和第二库 restored 后的原操作保全。实机用测试镜像和临时映射。[缺绑定的独验](https://github.com/wcyws/xui/issues/2326#issuecomment-7251114235) · [有绑定的独验](https://github.com/wcyws/xui/issues/2326#issuecomment-7251235813)
+
+集成提交 `0bd6ee2f` 的两父为 PM `3fbc7cce` 与 W `b0860eee`。原合同及其单一可选 DTO 原文保留，接入产品代码和测试与 W 逐文件相同。PM 的可执行差异在 Git 归档对 Controller 来源号的替换和 System 包服务的原版本入口。PM 从此提交的 git archive 运行 web/build-production.sh，核了完整来源号，独立复跑本页五项 app 组合、两个 Chromium 入口、NodesPage 和直接 Go 包。真实 Debian 与两库结果沿上方固定实机回执；后续整套固定发行仍归 [#2318](https://github.com/wcyws/xui/issues/2318)。

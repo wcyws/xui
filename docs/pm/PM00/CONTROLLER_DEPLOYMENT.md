@@ -2,12 +2,12 @@
 
 ## 从源码构建 macvlan 中心
 
-使用支持 Linux/amd64 容器的 Docker Engine 和 Compose；复用已有 macvlan 时，Compose 须支持 `!override`（2.24.4 起，本次实测 5.1.3）。构建宿主可访问 Docker Hub、Go/npm、Debian 与 Alpine 软件源及 GitHub 官方核心资产。选择局域网内已分配给中心的独立地址，并确认交换网络允许该接口出现容器 MAC。在有仓库读取权限的电脑上运行以下命令，从固定提交导出项目。`git archive` 同时将该提交的完整修订号写入 Controller 源文件，供 System 备份和预检显示。将解出的 `xui-center` 目录用于 Compose 构建。
+使用支持 Linux/amd64 容器的 Docker Engine 和 Compose；复用已有 macvlan 时，Compose 须支持 `!override`（2.24.4 起，本次实测 5.1.3）。构建宿主可访问 Docker Hub、Go/npm、Debian 与 Alpine 软件源及 GitHub 官方核心资产。选择局域网内已分配给中心的独立地址，并确认交换网络允许该接口出现容器 MAC。在有仓库读取权限的电脑上运行以下命令，导出包含同节点下载恢复的固定集成提交。`git archive` 同时将该提交的完整修订号写入 Controller 源文件，供 System 备份和预检显示。将解出的 `xui-center` 目录用于 Compose 构建。
 
 ```sh
 git clone --no-checkout https://github.com/wcyws/xui.git xui-source
 git -C xui-source archive --format=tar.gz --prefix=xui-center/ \
-  -o "$PWD/xui-center.tar.gz" 3ca844e6c31d7604a22d566da2682353f3b1c3e8
+  -o "$PWD/xui-center.tar.gz" 0bd6ee2fb5d861faaa7c2e710330360f208b350e
 tar -xzf xui-center.tar.gz
 cd xui-center
 cp .env.example .env
@@ -24,7 +24,9 @@ docker compose -f compose.yaml -f compose.external.yaml up -d
 
 在「节点工作区」选择「接入 Debian 节点」，输入空 Debian 12/13 节点的 IP 与当前 root 密码。确认目标、安装版本和密码策略后点「配置密钥并接入」。中心记录同一节点的专用密钥，并用独立 SSH 会话验证。重开浏览器或以原配对 data 重建中心后，从节点列表选择「管理节点」即可继续使用已存钥。
 
-如果原接入显示管理环境已安装、管理密钥已验证，但密码策略已恢复，在原节点的「管理节点」中查看旧 Task，点「继续关闭 SSH 密码登录」。页面记录本次结果与原任务；重新打开页面、测试 SSH 或保存字段都不会自动更改口令策略。安装下载失败且公钥尚未安装时，原任务留存；显式继续安装的入口仍由 #2318 接续。[Compose 与重建实测](workers/macvlan-compose.md#pm-的独立验收) · [接入与继续操作实测](https://github.com/wcyws/xui/issues/2322#issuecomment-7250362106)
+如果原接入显示管理环境已安装、管理密钥已验证，但密码策略已恢复，在原节点的「管理节点」中查看旧 Task，点「继续关闭 SSH 密码登录」。页面记录本次结果与原任务；重新打开页面、测试 SSH 或保存字段都不会自动更改口令策略。[Compose 与重建实测](workers/macvlan-compose.md#pm-的独立验收) · [接入与继续操作实测](https://github.com/wcyws/xui/issues/2322#issuecomment-7250362106)
+
+若原任务显示组件下载失败、尚未安装公钥，在同一节点的「管理节点」打开原任务。旧记录缺首次接入的凭据 ID 或 SSH 公钥指纹时，页面说明缺项，仍可编辑和复核当前认证。原绑定完整时，先核目标和 SSH 信任版本，按下段步骤「复核 SSH 认证」。核对已存钥和本次密码的各自结果后，在「组件下载失败后的继续操作」重新输入当前 root 密码，点「继续下载并安装管理组件」。中心记录关联原任务的新操作；节点自行下载并校验资产，安装原专用公钥，以新连接确认密钥及密码策略。重新打开该节点可查看两次操作。[旧记录的实际结果](https://github.com/wcyws/xui/issues/2326#issuecomment-7251114235) · [有原绑定的实际结果](https://github.com/wcyws/xui/issues/2326#issuecomment-7251235813)
 
 远端 IP 或 SSH 端口变化时，在原节点的「管理节点」点「编辑此节点」，填新地址和端口并「保存节点修改」。要重新检查登录，在同页「复核已保存节点的认证」按需填写本次登录密码，点「复核 SSH 认证」。地址和端口未变、只有本次密码需要检查时，可直接打开复核。若显示主机身份变化，从管理员自己的独立渠道核对新端点、算法和指纹，再点「确认此主机密钥」。确认后重新填写本次密码并再次点「复核 SSH 认证」。页面分别给出已存认证和本次密码的实际结果。对端已关闭密码时会显示「对端未提供此认证方式」。重开页面可继续用原节点和原专用钥。「保存节点修改」只改中心资料，「复核 SSH 认证」只执行只读检查。[同节点编辑与免输入回访](https://github.com/wcyws/xui/issues/2324#issuecomment-7250595532)
 
