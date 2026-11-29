@@ -7,9 +7,17 @@ import (
 	"crypto/rand"
 	"encoding/json"
 	"encoding/pem"
+	"errors"
+	"net"
 	"net/http"
 	"net/http/httptest"
+	"net/netip"
+	"os"
+	"os/exec"
+	"path/filepath"
+	"reflect"
 	"strings"
+	"sync/atomic"
 	"testing"
 	"time"
 
@@ -17,9 +25,209 @@ import (
 	"github.com/wcyws/xui/internal/controller/bootstrap"
 	"github.com/wcyws/xui/internal/controller/credentials"
 	"github.com/wcyws/xui/internal/controller/httpapi"
+	"github.com/wcyws/xui/internal/controller/nodes"
 	storecredentials "github.com/wcyws/xui/internal/controller/store/credentials"
 	"golang.org/x/crypto/ssh"
 )
+
+// Keep the production admission and SSH authentication. The local test peer
+// uses an ephemeral port because the public request only takes an IP.
+type onboardSystemBusAdmission struct {
+	bootstrap.OnboardingAdmission
+	port   int
+	update func(context.Context, string, nodes.UpdateNodePatch) (nodes.Node, error)
+}
+
+func (a onboardSystemBusAdmission) Admit(ctx context.Context, ip netip.Addr) (nodes.Node, contracttask.Task, []byte, error) {
+	node, task, key, err := a.OnboardingAdmission.Admit(ctx, ip)
+	if err == nil {
+		node, err = a.update(ctx, node.ID, nodes.UpdateNodePatch{SSHPort: &a.port})
+	}
+	return node, task, key, err
+}
+
+func TestOnboardSystemBusBeforeRelease(t *testing.T) {
+	for _, tc := range []struct {
+		name      string
+		preflight int
+		commands  []string
+		phase     string
+		detail    string
+	}{
+		{"port-in-use", 42, nil, "environment_check", "端口 10085 已占用"},
+		{"ready", 0, []string{"busctl"}, "management", "无法取得已冻结的管理组件或安装计划"},
+		{"missing", 0, []string{"busctl", "dpkg-query", "apt-get update", "apt-get install", "systemctl start", "busctl"}, "management", "无法取得已冻结的管理组件或安装计划"},
+		{"installed", 0, []string{"busctl", "dpkg-query", "systemctl start", "busctl"}, "management", "无法取得已冻结的管理组件或安装计划"},
+		{"apt-update-fails", 0, []string{"busctl", "dpkg-query", "apt-get update"}, "environment_check", "更新 Debian 软件包索引失败"},
+		{"apt-install-fails", 0, []string{"busctl", "dpkg-query", "apt-get update", "apt-get install"}, "environment_check", "安装 Debian dbus 软件包失败"},
+		{"start-fails", 0, []string{"busctl", "dpkg-query", "systemctl start"}, "environment_check", "启动 Debian 系统总线服务失败"},
+		{"unit-unavailable", 0, []string{"busctl", "dpkg-query", "systemctl start", "busctl"}, "environment_check", "无法通过系统总线读取已加载"},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			dir := t.TempDir()
+			for _, name := range []string{"busctl", "dpkg-query", "apt-get", "systemctl"} {
+				if err := os.WriteFile(filepath.Join(dir, name), []byte(onboardSystemBusCommands), 0700); err != nil {
+					t.Fatal(err)
+				}
+			}
+			var preflights, busRuns atomic.Int32
+			peer := startCoreFixtureSSH(t, "", func(ctx context.Context, command string, script []byte) (string, []byte, int) {
+				switch {
+				case command == "/bin/sh -s" && bytes.Contains(script, []byte("listeners=$(awk")):
+					preflights.Add(1)
+					return "", nil, tc.preflight
+				case command == "/bin/sh -s" && bytes.Contains(script, []byte("org.freedesktop.systemd1.Manager GetUnit")):
+					if preflights.Load() != 1 || tc.preflight != 0 {
+						t.Error("system bus preparation ran without successful preflight")
+					}
+					busRuns.Add(1)
+					sh := exec.CommandContext(ctx, "/bin/sh", "-s")
+					sh.Env = append(os.Environ(), "PATH="+dir, "XUI_BUS_TEST_ROOT="+dir, "XUI_BUS_TEST_CASE="+tc.name)
+					sh.Stdin = bytes.NewReader(script)
+					var stderr bytes.Buffer
+					sh.Stderr = &stderr
+					output, err := sh.Output()
+					if err == nil {
+						return string(output), stderr.Bytes(), 0
+					}
+					var exit *exec.ExitError
+					if !errors.As(err, &exit) {
+						t.Error(err)
+						return "", stderr.Bytes(), 127
+					}
+					return string(output), stderr.Bytes(), exit.ExitCode()
+				default:
+					t.Errorf("unexpected SSH command %q", command)
+					return "", nil, 127
+				}
+			})
+			deps, db, _, _, _ := buildControllerTestDependencies(t)
+			c, err := BuildController(deps)
+			if err != nil {
+				t.Fatal(err)
+			}
+			repo := storecredentials.NewRepository(db, nil)
+			c.bootstrap.ConfigureOnboarding(onboardSystemBusAdmission{
+				OnboardingAdmission: onboardingAdmission{db, deps.SecretCodec},
+				port:                peer.listener.Addr().(*net.TCPAddr).Port, update: c.Services.NodeUpdater.UpdateNode,
+			}, c.connectionManager, credentials.NewCredentialReader(repo), credentials.NewAuthResolver(repo, deps.SecretCodec))
+			originalTransport := http.DefaultTransport
+			var releaseReads atomic.Int32
+			http.DefaultTransport = managementProofTransport(func(r *http.Request) (*http.Response, error) {
+				releaseReads.Add(1)
+				if busRuns.Load() != 1 {
+					t.Error("release lookup preceded system bus preparation")
+				}
+				if r.URL.String() != "https://api.github.com/repos/wcyws/xui-releases/releases/tags/v0.1.7-pm07.3" {
+					t.Errorf("unexpected release lookup %s", r.URL)
+				}
+				return proofHTTPResponse(http.StatusForbidden, []byte("{}")), nil
+			})
+			defer func() { http.DefaultTransport = originalTransport }()
+			c.dispatcher.Start(t.Context())
+			defer func() { c.dispatcher.Shutdown(); _ = closeControllerConnectionManager(c) }()
+			router := httpapi.BuildRouter(c.Services)
+			post := httptest.NewRecorder()
+			router.ServeHTTP(post, httptest.NewRequest("POST", "/api/v1/nodes/onboard", strings.NewReader(`{"ip":"127.0.0.1","password":"`+installedFixturePassword+`"}`)))
+			var accepted struct{ Data contracttask.Task }
+			if post.Code != http.StatusAccepted || json.Unmarshal(post.Body.Bytes(), &accepted) != nil || accepted.Data.ID == "" {
+				t.Fatalf("normal ASYNC onboarding HTTP status %d", post.Code)
+			}
+			ctx, cancel := context.WithTimeout(t.Context(), 3*time.Second)
+			defer cancel()
+			for {
+				task, err := c.Services.TaskReader.GetTask(ctx, accepted.Data.ID)
+				if err != nil {
+					t.Fatal(err)
+				}
+				if task.Status == contracttask.StatusFailed {
+					read := httptest.NewRecorder()
+					router.ServeHTTP(read, httptest.NewRequest("GET", "/api/v1/tasks/"+accepted.Data.ID, nil))
+					var record struct {
+						Data contracttask.Task
+					}
+					if read.Code != http.StatusOK || json.Unmarshal(read.Body.Bytes(), &record) != nil ||
+						record.Data.ID != accepted.Data.ID || record.Data.Status != contracttask.StatusFailed ||
+						bytes.Contains(read.Body.Bytes(), []byte(installedFixturePassword)) {
+						t.Fatalf("invalid public Task readback (HTTP %d)", read.Code)
+					}
+					var result bootstrap.OnboardingResult
+					if err := json.Unmarshal(record.Data.Payload, &result); err != nil {
+						t.Fatal(err)
+					}
+					if record.Data.Kind != bootstrap.OnboardingKind || record.Data.Phase != tc.phase || result.Phase != tc.phase ||
+						result.InitialLogin != "verified" || result.Management != "failed" || result.Password != "unchanged" ||
+						result.Bootstrap != nil || !strings.Contains(result.Detail, tc.detail) {
+						t.Errorf("onboarding stopped in %s with %q", record.Data.Phase, result.Detail)
+					}
+					t.Logf("HTTP %d -> Task %s, phase=%s, detail=%s", post.Code, record.Data.ID, record.Data.Phase, result.Detail)
+					break
+				}
+				select {
+				case <-ctx.Done():
+					t.Fatal("onboarding did not persist its Task failure")
+				case <-time.After(10 * time.Millisecond):
+				}
+			}
+			trace, err := os.ReadFile(filepath.Join(dir, "trace"))
+			if err != nil && !errors.Is(err, os.ErrNotExist) {
+				t.Fatal(err)
+			}
+			var commands []string
+			if len(trace) != 0 {
+				commands = strings.Split(strings.TrimSpace(string(trace)), "\n")
+			}
+			if !reflect.DeepEqual(commands, tc.commands) {
+				t.Errorf("system bus commands = %q, want %q", commands, tc.commands)
+			}
+			wantRelease := int32(0)
+			if tc.phase == "management" {
+				wantRelease = 1
+			}
+			if releaseReads.Load() != wantRelease || preflights.Load() != 1 {
+				t.Errorf("release reads = %d, preflights = %d", releaseReads.Load(), preflights.Load())
+			}
+		})
+	}
+}
+
+const onboardSystemBusCommands = `#!/bin/sh
+set -eu
+tool=${0##*/}
+case "$tool" in
+busctl)
+    printf '%s\n' busctl >> "$XUI_BUS_TEST_ROOT/trace"
+    [ "$*" = '--system --timeout=5s call org.freedesktop.systemd1 /org/freedesktop/systemd1 org.freedesktop.systemd1.Manager GetUnit s sysinit.target' ] || exit 2
+    if [ "$XUI_BUS_TEST_CASE" = ready ] || [ -f "$XUI_BUS_TEST_ROOT/started" ]; then
+        printf '%s\n' 'o "/org/freedesktop/systemd1/unit/sysinit_2etarget"'
+    else
+        exit 1
+    fi
+    ;;
+dpkg-query)
+    printf '%s\n' dpkg-query >> "$XUI_BUS_TEST_ROOT/trace"
+    case "$XUI_BUS_TEST_CASE" in installed|start-fails|unit-unavailable) printf 'installed';; *) exit 1;; esac
+    ;;
+apt-get)
+    printf 'apt-get %s\n' "$1" >> "$XUI_BUS_TEST_ROOT/trace"
+    case "$1" in
+    update) [ "$#" = 1 ] && [ "$XUI_BUS_TEST_CASE" != apt-update-fails ];;
+    install)
+        [ "$*" = 'install -y --no-install-recommends dbus' ] && [ "$DEBIAN_FRONTEND" = noninteractive ]
+        [ "$XUI_BUS_TEST_CASE" != apt-install-fails ]
+        ;;
+    *) exit 2;;
+    esac
+    ;;
+systemctl)
+    printf 'systemctl %s\n' "$1" >> "$XUI_BUS_TEST_ROOT/trace"
+    [ "$*" = 'start dbus.service' ]
+    [ "$XUI_BUS_TEST_CASE" != start-fails ]
+    if [ "$XUI_BUS_TEST_CASE" != unit-unavailable ]; then : > "$XUI_BUS_TEST_ROOT/started"; fi
+    ;;
+*) exit 2;;
+esac
+`
 
 // The IPv6 documentation endpoint is deliberately unreachable. This
 // exercises the production admission, failure projection and return path
