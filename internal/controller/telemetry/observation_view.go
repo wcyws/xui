@@ -28,6 +28,7 @@ func NewSavedObservationViewReader(reader SavedObservationReader) func(context.C
 			return nil, err
 		}
 		v := projectObservation(o)
+		v.SingBoxRuntime = projectSingBoxRuntime(id, o)
 		if a := v.CertificateAutonomy; a != nil && a.Value != nil && a.Value.NodeID != id {
 			code := "certificate_autonomy.target_mismatch"
 			a.Value = nil
@@ -185,6 +186,21 @@ func projectObservation(o NodeObservation) nodes.SavedObservationView {
 			section.Error = &code
 		}
 		result.XrayOnline = &section
+	}
+	if c := o.SingBoxInstanceTraffic; c != nil || o.SingBoxRuntime != nil {
+		var section *nodes.ObservationSection[*nodes.ObservedSingBoxInstanceTraffic]
+		if c != nil {
+			var value *nodes.ObservedSingBoxInstanceTraffic
+			if v := c.Value; v != nil && c.Error == nil {
+				value = &nodes.ObservedSingBoxInstanceTraffic{
+					NodeID: v.NodeID, Source: v.Source, CoreVersion: v.CoreVersion, ObservedAt: v.ObservedAt,
+					UploadBytes: signed(v.UploadBytes), DownloadBytes: signed(v.DownloadBytes),
+				}
+			}
+			projected := safeSection(value, c.DurationNS, c.Error)
+			section = &projected
+		}
+		result.SingBoxInstanceTraffic = &section
 	}
 	if a := o.CertificateAutonomy; a != nil {
 		var value *cert.AutonomyObservation

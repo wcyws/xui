@@ -3,22 +3,26 @@ package drafts
 import (
 	"context"
 	"errors"
+	"log/slog"
 	"strings"
 
 	derrors "github.com/wcyws/xui/internal/contracts/errors"
 	"github.com/wcyws/xui/internal/xraymodel"
+	"github.com/wcyws/xui/internal/xraymodel/compiler"
 	"github.com/wcyws/xui/internal/xraymodel/ir"
+	"github.com/wcyws/xui/internal/xraymodel/security"
 )
 
 const validationOperation = "drafts.ValidationService.ValidateDraft"
 
 // ValidationService reads one persisted Draft and its PM04 identity inputs,
-// then validates the projected node IR without compiling or saving anything.
+// then validates the projected node IR or checks the rendered sing-box config.
 type ValidationService struct {
-	tx      TxRunner
-	drafts  DraftReader
-	clients ClientReader
-	relays  RelayReader
+	tx          TxRunner
+	drafts      DraftReader
+	clients     ClientReader
+	relays      RelayReader
+	nodeChecker singBoxNodeRunner
 }
 
 // NewValidationService binds the caller-owned transaction and read providers.
@@ -30,9 +34,15 @@ func NewValidationService(tx TxRunner, drafts DraftReader, clients ClientReader,
 	return s
 }
 
+// ConfigureSingBoxNodeCheck binds the shared authenticated SSH runner for
+// validation of saved TLS references. Existing model/local-check callers do
+// not need a node runner.
+func (s *ValidationService) ConfigureSingBoxNodeCheck(runner singBoxNodeRunner) {
+	s.nodeChecker = runner
+}
+
 // ValidateDraft freezes the persisted Draft and PM04 inputs in one transaction,
-// projects the protocol identities, and runs the real BuildNodeIR operation.
-// It never compiles, saves, or advances the Draft.
+// checks the selected Core, and leaves the stored Draft and applied state alone.
 func (s *ValidationService) ValidateDraft(ctx context.Context, nodeID string) (ir.ValidationReport, error) {
 	if ctx == nil {
 		return ir.ValidationReport{}, validationError("context", nodeID, nil)
@@ -51,6 +61,15 @@ func (s *ValidationService) ValidateDraft(ctx context.Context, nodeID string) (i
 	if err != nil {
 		return ir.ValidationReport{}, err
 	}
+	switch snapshot.draft.Document.Core.CoreType {
+	case compiler.SingBoxCoreType:
+		return snapshot.validateSingBox(ctx, nodeID, s.nodeChecker)
+	case "", "xray":
+		// The existing Xray and unconfigured Drafts use the model-only check.
+	default:
+		err := unsupportedDraftCore()
+		return validationFailureReport(err), err
+	}
 
 	input, _, err := snapshot.buildInput(nodeID)
 	if err != nil {
@@ -61,6 +80,28 @@ func (s *ValidationService) ValidateDraft(ctx context.Context, nodeID string) (i
 		return validationFailureReport(err), err
 	}
 	return node.Validation, nil
+}
+
+func (s previewSnapshot) validateSingBox(ctx context.Context, nodeID string, runner singBoxNodeRunner) (ir.ValidationReport, error) {
+	compiled, err := s.compileSingBox(nodeID)
+	if err != nil {
+		return validationFailureReport(err), err
+	}
+	if s.draft.Document.Inbounds[0].Security.Kind == security.KindTLS {
+		err = checkSingBoxNode(ctx, runner, nodeID, compiled.TargetVersion, compiled.JSON)
+	} else {
+		err = checkSingBox(ctx, compiled.TargetVersion, compiled.JSON)
+		if err != nil {
+			slog.DebugContext(ctx, "DRAFT_SINGBOX_CHECK", "node_id", nodeID, "cause", err)
+		}
+	}
+	if err != nil {
+		if errors.Is(err, derrors.ErrUnavailable) {
+			return ir.ValidationReport{}, err
+		}
+		return validationFailureReport(err), err
+	}
+	return compiled.Validation, nil
 }
 
 func validationFailureReport(err error) ir.ValidationReport {

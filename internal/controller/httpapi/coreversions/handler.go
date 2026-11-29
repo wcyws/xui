@@ -17,16 +17,33 @@ type Provider interface {
 	Versions(context.Context, string) (domain.Versions, error)
 	VersionsForBootstrap(context.Context, string) (domain.Versions, error)
 	Official(context.Context, string) (domain.OfficialVersions, error)
-	Install(context.Context, string, string) (contracttask.Task, error)
+	Installed(context.Context, string, string) (domain.InstalledFiles, error)
+	Install(context.Context, string, string, string) (contracttask.Task, error)
 }
 
 func NewHandler(p Provider, action string) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if action == "installed" {
+			w.Header().Set("Cache-Control", "no-store")
+		}
 		if p == nil {
 			common.WriteAPIResultContext(w, r.Context(), result.Err[any](derrors.New(derrors.CodeUnavailable, "Core versions unavailable")))
 			return
 		}
 		switch action {
+		case "installed":
+			query, err := url.ParseQuery(r.URL.RawQuery)
+			cores := query["core"]
+			if err != nil || len(query) != 1 || len(cores) != 1 || (cores[0] != catalog.Xray && cores[0] != catalog.SingBox) {
+				common.WriteAPIResultContext(w, r.Context(), result.Err[domain.InstalledFiles](derrors.New(derrors.CodeInvalid, "select exactly one Core type")))
+				return
+			}
+			v, err := p.Installed(r.Context(), r.PathValue("id"), cores[0])
+			if err != nil {
+				common.WriteAPIResultContext(w, r.Context(), result.Err[domain.InstalledFiles](err))
+				return
+			}
+			common.WriteAPIResultContext(w, r.Context(), result.Ok(v))
 		case "versions":
 			coreType, err := readCoreType(r)
 			if err != nil {
@@ -61,12 +78,17 @@ func NewHandler(p Provider, action string) http.Handler {
 				common.WriteAPIResultContext(w, r.Context(), result.Err[contracttask.Task](err))
 				return
 			}
-			v, err := domain.ParseVersion(raw)
+			coreType, err := readCoreType(r)
 			if err != nil {
 				common.WriteAPIResultContext(w, r.Context(), result.Err[contracttask.Task](err))
 				return
 			}
-			t, err := p.Install(r.Context(), r.PathValue("id"), v)
+			v, err := domain.ParseVersion(raw, coreType)
+			if err != nil {
+				common.WriteAPIResultContext(w, r.Context(), result.Err[contracttask.Task](err))
+				return
+			}
+			t, err := p.Install(r.Context(), r.PathValue("id"), coreType, v)
 			if err != nil {
 				common.WriteAPIResultContext(w, r.Context(), result.Err[contracttask.Task](err))
 				return

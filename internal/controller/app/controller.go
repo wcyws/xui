@@ -146,6 +146,8 @@ func BuildController(deps Dependencies) (*Controller, error) {
 	patchService := domaindrafts.NewPatchService(draftRepository)
 	relayService := domainrelay.NewService(transactor, storerelay.NewRepository(deps.DB, transactor), draftRepository, clientRepository)
 	previewService := domaindrafts.NewPreviewService(transactor, draftRepository, clientRepository, relayService)
+	validationService := domaindrafts.NewValidationService(transactor, draftRepository, clientRepository, relayService)
+	validationService.ConfigureSingBoxNodeCheck(connectionManager)
 	registry := domaintasks.NewHandlerRegistry()
 	taskRunner := domaintasks.NewTaskRunner(taskRepository, registry)
 	dispatcher := domaintasks.NewDispatcher(taskRunner)
@@ -175,8 +177,12 @@ func BuildController(deps Dependencies) (*Controller, error) {
 	}
 	nodeReleaseResolver := domainbootstrap.NewGitHubResolver()
 	bootstrapService := domainbootstrap.NewService(nodeRepository, nodeReleaseResolver, connectionManager, domaintasks.NewTaskCreator(taskRepository), taskRepository, dispatcher)
+	bootstrapService.ConfigureManagementUpdate(hostKeyProvider, nodeReleaseResolver.ResolveManagementUpdate, connectionManager)
 	if err := registry.RegisterHandler(domainbootstrap.TaskKind, bootstrapService.HandleTask); err != nil {
 		return nil, buildControllerError("bootstrap_handler", err)
+	}
+	if err := registry.RegisterHandler(domainbootstrap.ManagementUpdateTaskKind, bootstrapService.HandleManagementUpdate); err != nil {
+		return nil, buildControllerError("management_update_handler", err)
 	}
 	coreVersions := domaincoreversions.NewService(nodeRepository, connectionManager, domaintasks.NewTaskCreator(taskRepository), taskRepository, dispatcher, authResolver)
 	if err := registry.RegisterHandler(domaincoreversions.TaskKind, coreVersions.HandleTask); err != nil {
@@ -303,6 +309,7 @@ func BuildController(deps Dependencies) (*Controller, error) {
 		NodeTrafficResetter:        nodeReset,
 		CoreVersions:               coreVersions,
 		NodeBootstrapper:           bootstrapService,
+		NodeManagementUpdater:      bootstrapService,
 		TrafficPolicy:              policyService,
 		ClientTrafficReader:        domaintraffic.NewClientTrafficReader(clientRepository, ledger),
 		ClientTrafficHistoryReader: controllerdashboard.NewClientTrafficHistoryReader(ledger),
@@ -327,7 +334,7 @@ func BuildController(deps Dependencies) (*Controller, error) {
 		DraftPatcher:               patchService,
 		RevisionLister:             domaindrafts.NewRevisionListService(draftRepository),
 		DraftResetter:              domaindrafts.NewResetService(draftRepository, patchService),
-		DraftValidator:             domaindrafts.NewValidationService(transactor, draftRepository, clientRepository, relayService),
+		DraftValidator:             validationService,
 		DraftCompiler:              previewService,
 		DraftDiffer:                domaindrafts.NewDiffService(previewService, draftRepository),
 		NodePusher:                 pushService,
@@ -347,6 +354,7 @@ func BuildController(deps Dependencies) (*Controller, error) {
 		TaskLogReader:              taskRepository,
 		TaskListReader:             controllerdashboard.NewRecentTaskReader(taskLister),
 		KernelListReader:           kernelList,
+		CoreServiceLogReader:       domainsystemops.NewCoreServiceLogReader(connectionManager),
 		DashboardSummaryReader:     deps.DashboardSummaryReader,
 		SPA:                        deps.SPA,
 	}

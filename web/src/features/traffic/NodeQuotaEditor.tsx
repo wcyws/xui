@@ -5,7 +5,12 @@ import type { NodeUsageMode } from '../../api/types';
 import { ErrorBlock } from '../../components';
 import { PolicyResults } from './PolicyResults';
 
-export function NodeQuotaEditor({ nodeId, blocked = false, onPendingChange }: { nodeId: string; blocked?: boolean; onPendingChange?: (id: string, pending: boolean) => void }) {
+export function NodeQuotaEditor({ nodeId, blocked = false, onPendingChange, onSaved }: {
+  nodeId: string;
+  blocked?: boolean;
+  onPendingChange?: (id: string, pending: boolean) => void;
+  onSaved?: (id: string) => void;
+}) {
   const api = useApiClient();
   const [quota, setQuota] = useState('');
   const [mode, setMode] = useState<NodeUsageMode | ''>('');
@@ -47,6 +52,7 @@ export function NodeQuotaEditor({ nodeId, blocked = false, onPendingChange }: { 
     inFlight.current.push({ api, nodeId, token }); onPendingChange?.(nodeId, true);
     const result = await api.patchNodeQuota(nodeId, { quota_bytes: new LosslessNumber(BigInt(quota).toString()), node_usage_mode: mode, ...(resetDirty ? { reset_policy: resetEnabled ? (resetKind === 'fixed' ? { kind: resetKind, first_reset_at: firstReset, interval_seconds: new LosslessNumber(BigInt(interval).toString()) } : { kind: resetKind, first_reset_at: firstReset }) : null } : {}) });
     inFlight.current = inFlight.current.filter(r => r.token !== token); onPendingChange?.(nodeId, false);
+    if (result.ok && result.value.policy.node_id === nodeId) onSaved?.(nodeId);
     if (token !== request.current) return;
     if (result.ok) { setReceipt(result.value); setQuota(String(result.value.policy.quota_bytes)); setMode(result.value.policy.node_usage_mode); loadReset(result.value.policy); }
     else { setError(result.error); setMessage('本次保存或执行未确认；重新读取仅核中心事实，不自动重发。'); }
@@ -64,7 +70,7 @@ export function NodeQuotaEditor({ nodeId, blocked = false, onPendingChange }: { 
       </select></label>
       <label><input type="checkbox" aria-label="启用自动周期" checked={resetEnabled} disabled={pending} onChange={e => { edit(); setResetDirty(true); setResetEnabled(e.target.checked); }} />启用自动周期</label>
       {resetEnabled ? <><label>周期类型<select aria-label="自动周期类型" value={resetKind} disabled={pending} onChange={e => { edit(); setResetDirty(true); setResetKind(e.target.value as typeof resetKind); }}><option value="fixed">fixed · 固定秒数</option><option value="daily">daily · 每 UTC 日</option><option value="weekly">weekly · 每七日</option><option value="monthly">monthly · 每月</option></select></label><label>首次重置（UTC）<input aria-label="首次重置 UTC" placeholder="YYYY-MM-DDTHH:mm:ssZ" value={firstReset} disabled={pending} onChange={e => { edit(); setResetDirty(true); setFirstReset(e.target.value); }} /></label>{resetKind === 'fixed' ? <label>固定间隔（秒）<input aria-label="固定间隔秒" inputMode="numeric" value={interval} disabled={pending} onChange={e => { edit(); setResetDirty(true); setInterval(e.target.value); }} /></label> : <p>按首 UTC 的完整时刻延续；daily 每日，weekly 保首日星期，monthly 保首日月日，短月取月底、长月恢复原日。相位：{firstReset || '请明确输入首 UTC'}。</p>}</> : <p>自动周期关闭；已提交的最近计划进度保留，恢复相同计划继续原边界。</p>}
-      <p>保存计划不清零；新计划的首次 UTC 必须在未来。节点收到后在本地执行，中心离线仍生效。</p>
+      <p>保存计划不清零，新计划的首次 UTC 必须在未来。支持自动周期的节点可在中心离线时执行。</p>
       <p>额度 0 表示耗尽。修改模式仅影响后续增量，保留历史及当前周期计数。</p>
       <button type="submit" disabled={blocked || pending || busy || !valid || !mode || !resetValid}>保存并同步策略</button>
     </form> : null}

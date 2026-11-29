@@ -8,6 +8,16 @@ import { ErrorBlock, Spinner } from '../../components';
 
 const connectionLabels = { host: '对外主机地址', port: '对外端口', sni: 'TLS 服务器名称', pin: '叶证书 SHA256 指纹（可选）', sid: 'REALITY 短 ID' };
 
+function previewReasonMessage(code: string, message: string): string {
+  switch (code) {
+    case 'node_policy_missing': return '中心节点额度 A 策略未知';
+    case 'server_name_required': return '需要填写明确 TLS / REALITY 服务器名称（SNI）';
+    case 'unsupported_parameter': return '所选静态格式无法完整表示该配置参数';
+    case 'no_applied_revision': return '此节点尚无已应用版本';
+    default: return message;
+  }
+}
+
 type Connection = { id: string; selected: boolean; endpointSource: 'manual' | 'hostname_binding'; host: string; port: string; sni: string; pin: string; sid: string; explicitSid: boolean };
 export function SubscriptionExportDialog({ clientId, nodeId, binding, inbounds, identityVersion, disabled = false, onAddToZIP, onInvalidate }: {
   clientId: string; nodeId: string; binding: NodeClientBinding; inbounds: DraftInbound[]; identityVersion: string; disabled?: boolean;
@@ -67,9 +77,9 @@ export function SubscriptionExportDialog({ clientId, nodeId, binding, inbounds, 
       </select></label>
       {format === 'xray_json' ? <>
         <label>本地 SOCKS 端口 <input aria-label="本地 SOCKS 端口" value={localSOCKSPort} onChange={e => { invalidate(); setLocalSOCKSPort(e.target.value); }} /></label>
-        <p>GECKO、Sudoku 和 header-custom 连接没有标准分享 URI。请选择单个连接并使用此 JSON。Xray 将在 127.0.0.1 提供免认证 SOCKS 服务并启用 UDP。指定叶证书指纹时，Xray 按该指纹验证；未指定时按 CA 和服务器名称验证。官方 Hysteria URI 客户端还会验证 CA 和服务器名称。</p>
-      </> : null}
-      <p>Base64 编码整个链接文件。如需额外的证书信任，请在客户端配置。</p>
+        <p>GECKO、Sudoku 和 header-custom 连接没有标准分享 URI。请选择单个连接并使用此 JSON。Xray 将在 127.0.0.1 提供免认证 SOCKS 服务并启用 UDP。指定叶证书指纹时，Xray 匹配该指纹即可独立验证，不再要求 CA 和服务器名称均验证通过；未指定指纹时按 CA 和服务器名称验证。</p>
+      </> : <p>官方 Hysteria URI 客户端仍按 CA 和服务器名称（SNI）验证；指定叶证书指纹时还必须匹配该指纹。其他 URI 的指纹验证取决于实际客户端支持。</p>}
+      <p>Base64 编码整个链接文件。如需额外的私有 CA 证书信任，请在客户端另行明确配置；下载不会自动添加信任或证书指纹。</p>
       {connections.map((c, i) => <fieldset key={c.id}>
         <legend>{inbounds.find(v => v.id === c.id)?.tag ?? c.id} ({c.id})</legend>
         <label><input type="checkbox" aria-label={`导出入站 ${c.id}`} checked={c.selected} onChange={e => change(i, { selected: e.target.checked })} />包含此入站</label>
@@ -93,7 +103,7 @@ export function SubscriptionExportDialog({ clientId, nodeId, binding, inbounds, 
       {result?.rows.map(row => <article key={row.inbound_id}>
         <ExportRowSummary row={row} />
         <details><summary>来源与观测记录</summary><pre className="draft-json">{stringify({ source: row.source, endpoint: row.endpoint, identity: row.identity, binding: row.binding, center_b: row.center_b, center_a: row.center_a, runtime: row.runtime }, null, 2)}</pre></details>
-        {row.reasons.map((reason, i) => <p key={i}>{reason.code}{reason.path ? ` · ${reason.path}` : ''}: {reason.message}</p>)}
+        {row.reasons.map((reason, i) => <p key={i}>{reason.code}{reason.path ? ` · ${reason.path}` : ''}: {previewReasonMessage(reason.code, reason.message)}</p>)}
         {row.uri ? <pre aria-label={`URI 预览 ${row.inbound_id}`}>{row.uri}</pre> : null}
       </article>)}
     </section> : null}

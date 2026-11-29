@@ -51,11 +51,13 @@ try {
   let taskResponse = envelope(queuedTask);
   let taskHttpStatus = 200;
   let failPush = false;
+  let rejectedPush;
   globalThis.fetch = async (path, options) => {
     calls.push([path, options]);
     if (path === '/api/v1/nodes') return response(envelope(nodes));
     if (options.method === 'POST') {
       if (failPush) throw new TypeError('lost response');
+      if (rejectedPush) return response(rejectedPush, 503);
       return new Promise((resolve) => { finishPush = () => resolve(response(envelope(acceptedTask), 202)); });
     }
     if (path === '/api/v1/tasks?limit=20') return response(envelope(recentTasks));
@@ -174,6 +176,7 @@ try {
   await click('下发已保存配置');
   assert.match(markup(), /应用结果未知/);
   assert.match(markup(), /Push response is unreachable/);
+  assert.doesNotMatch(markup(), /中心没有为这次请求创建下发任务/);
   assert.equal(calls.filter(([, options]) => options.method === 'POST').length, 2);
   assert.equal(calls.filter(([, options]) => options.method === 'GET').length, 7);
   assert.ok(calls.slice(2, -1).every(([path, options]) =>
@@ -217,6 +220,27 @@ try {
   for (const readPath of ['/api/v1/tasks?limit=20', latestReadPath, latestEventsPath]) {
     assert.equal(navigationCalls.filter(([path]) => path === readPath).length, 3);
   }
+  await act(async () => { renderer.unmount(); });
+
+  const returnLabel = '返回该节点校验已保存草稿';
+  rejectedPush = { ok: false, request_id: 'original-503', error: { code: 'UNAVAILABLE', message: '下发暂不可用' } };
+  await mount(restApiClient, `/deployments?node_id=${encodeURIComponent(nodeId)}`);
+  await click('下发已保存配置');
+  assert.match(markup(), /下发请求被拒绝.*original-503/);
+  assert.doesNotMatch(markup(), /中心没有为这次请求创建下发任务/);
+  assert.equal(link(returnLabel), undefined);
+
+  rejectedPush = { ...rejectedPush, request_id: 'prerequisites-503', error: {
+    ...rejectedPush.error, details: { reason: 'sing_box_push_prerequisites' },
+  } };
+  const prerequisiteStart = calls.length;
+  await click('下发已保存配置');
+  assert.match(markup(), /prerequisites-503.*中心没有为这次请求创建下发任务/);
+  assert.equal(link(returnLabel).props.href, `/nodes/${encodeURIComponent(nodeId)}/xray`);
+  await act(async () => { select().props.onChange({ target: { value: 'node-beta' } }); });
+  assert.equal(link(returnLabel), undefined);
+  assert.doesNotMatch(markup(), /中心没有为这次请求创建下发任务/);
+  assert.equal(calls.slice(prerequisiteStart).filter(([, options]) => options.method === 'POST').length, 1);
   await act(async () => { renderer.unmount(); });
 
   // The original rich history and mock logs remain available on explicit injection.

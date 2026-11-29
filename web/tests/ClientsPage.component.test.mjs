@@ -174,7 +174,7 @@ try {
   await submit('保存绑定');
   assert.match(markup(), /绑定已保存到中心，尚未下发/);
   assert.match(markup(), /02:03:04/);
-  assert.equal(renderer.root.findAllByType('a').find(link => link.children.includes('打开 Xray 工作区编译已保存的配置')).props.href, `/nodes/${encodeURIComponent(nodes[0].id)}/xray`);
+  assert.equal(renderer.root.findAllByType('a').find(link => link.children.includes('打开内核配置并编译已保存的草稿')).props.href, `/nodes/${encodeURIComponent(nodes[0].id)}/xray`);
   await edit('已保存节点', nodes[1].id);
   assert.equal(control('绑定启用状态').props.value, '');
   assert.equal(control('入站 hy2').props.checked, false);

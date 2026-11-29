@@ -41,13 +41,14 @@ type Result struct {
 	Confirmation   *CoreConfirmation `json:"confirmation,omitempty"`
 }
 type Service struct {
-	nodes      NodeReader
-	resolver   ReleaseResolver
-	transport  CommandRunner
-	creator    *tasks.TaskCreator
-	store      TaskStore
-	dispatcher *tasks.Dispatcher
-	pending    sync.Map
+	nodes            NodeReader
+	resolver         ReleaseResolver
+	transport        CommandRunner
+	creator          *tasks.TaskCreator
+	store            TaskStore
+	dispatcher       *tasks.Dispatcher
+	pending          sync.Map
+	managementUpdate managementUpdateDependencies
 }
 
 func NewService(nodes NodeReader, resolver ReleaseResolver, transport CommandRunner, creator *tasks.TaskCreator, store TaskStore, dispatcher *tasks.Dispatcher) *Service {
@@ -147,13 +148,17 @@ func (s *Service) persist(ctx context.Context, id string, result Result, progres
 	if err != nil {
 		return err
 	}
-	ctx, cancel := context.WithTimeout(context.WithoutCancel(ctx), 5*time.Second)
-	defer cancel()
-	return s.store.UpdatePayload(ctx, id, raw, result.Phase, progress)
+	return s.persistPayload(ctx, id, raw, result.Phase, progress)
 }
 
-// RecoverInterrupted only classifies this kind; the composition starts the
-// single Dispatcher once after both domains finish recovery.
+func (s *Service) persistPayload(ctx context.Context, id string, raw json.RawMessage, phase string, progress int) error {
+	ctx, cancel := context.WithTimeout(context.WithoutCancel(ctx), 5*time.Second)
+	defer cancel()
+	return s.store.UpdatePayload(ctx, id, raw, phase, progress)
+}
+
+// RecoverInterrupted classifies both management Task kinds before the shared
+// Dispatcher starts. Only an admission in this process can execute a Task.
 func (s *Service) RecoverInterrupted(ctx context.Context) error {
 	previous, err := s.store.List(ctx, contracttask.TaskFilter{Kind: TaskKind})
 	if err != nil {
@@ -175,5 +180,5 @@ func (s *Service) RecoverInterrupted(ctx context.Context) error {
 			return err
 		}
 	}
-	return nil
+	return s.recoverManagementUpdates(ctx)
 }

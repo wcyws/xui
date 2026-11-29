@@ -208,6 +208,8 @@ PM已用派工前独立输入、新DB/key亲跑正常executable/embedded SPA、�
 
 ## 当前 Node 最近完整观察与正常详情 #2011
 
+[#2292](../PM07/workers/sing-box-2271.md#从已保存观察读取独立运行版本-2292) 两正常中文详情/内核版本面板共用同次 `getNodeDetail` 的可信独立运行与原实例版本，分实际来源和各时间，实例失败/旧段不遮可信运行、身份/代际冲突不冒共同版本；原选择/重读迟到隔离及安装/Save/Push 保持。固定候选与远端发布实况取原任务。
+
 由 integrating PM09-2011 交付，永久领域 ownership 不变。原30秒polling复用共享SSH/CLI/Agent/parser，把实际目标完整五段与可空确认的原stdout和中心received_at保存同库node_observations（3007）。先完成原F11及提交后F12，再独立保存；任一阶段失败保各自cause和已提交事实，traffic错误不抹掉其他成功段。正常Nodes明确选择/重读经bodyless GET只读Node与已存观察，精确64位十进制字符串、逐行旧时间、段error/unavailable与历史确认分开呈现；不SSH、不写、不据ok推ready或据旧runtime推当前执行。完整合同、独立输入/正常生产亲验和收口见 [Node 最近完整观察与正常详情 #2011](../PM09/workers/node-latest-details.md)。
 
 getNodeDetail/SavedNodeDetail与原rich getNode分开；后者仍不可用。新详情关闭/重读/目标与API来源ABA/卸载隔离迟到响应，保管理输入、幸存Clone、A及原Task-Node关联。
@@ -467,7 +469,7 @@ PM独立嵌入SPA/真实Controller/SQLite验证成功、缺策略提交后 sync_
 
 ## 显式策略入口 #1811
 
-真实Nodes页选择已有Node编辑A额度/mode，Clients页精确读取已有身份后编辑B额度、显式enabled及纳秒到期。REST四接口保持lossless int64与absent/null；展示中心保存、逐Node保存/适用/执行与partial/unknown，editor 的 GET 重读清除该编辑器局部上次执行回执；独立 `ClientSyncPanel` 经 [#2168](../PM10/workers/client-sync-readback.md) 的附属纯 GET 读取最近成功登记的普通 B 尝试，二者生命周期分开。新区域保原资格/目标/逐 Node 安全结果及历史时间，和本次中心资格/当前完整候选集合比较；首次与显式刷新各一次，loading/无记录/结果未知/已记录失败/真实读错分列。刷新或失败保身份/Binding/B未保存输入，Client/API 含 ABA 与卸载拒迟到，直接复用 NodeResult；没有 timer/cache/retry/同步按钮。same/complete 是历史内容，不确认当前在线/配置或全局执行。无Binding显示未执行，首次无source保存后仍走原显式Push。完整统计仍按相应来源合同；Node A读取/manual见#1831、fixed见#2048，显式Client B reset见#1829，B fixed 与纯读有限结果由 [#2050](../PM10/workers/client-b-auto-cycle.md#pm独立验收与产品收口)接通，fixed/daily/weekly/monthly 四 kind 已由 [#2160](../PM10/workers/calendar-auto-cycle.md#完整行为合同) 交付，当前全局执行保证仍后继；永久owner仍PM16，合同与生产嵌入SPA证明见[唯一任务](../PM10/workers/explicit-policy-entry.md)。
+真实Nodes页选择已有Node编辑A额度/mode，Clients页精确读取已有身份后编辑B额度、显式enabled及纳秒到期。REST四接口保持lossless int64与absent/null；展示中心保存、逐Node保存/适用/执行与partial/unknown，B 表单成功保存后以同一身份自动 GET 一次并保留同次资格回执，显式重读清除该表单局部旧回执。独立 `ClientSyncPanel` 经 [#2168](../PM10/workers/client-sync-readback.md) 的附属纯 GET 读取最近成功登记的普通 B 尝试，二者生命周期分开。新区域保原资格/目标/逐 Node 安全结果及历史时间，和本次中心资格/当前完整候选集合比较；首次与显式刷新各一次，loading/无记录/结果未知/已记录失败/真实读错分列。刷新或失败保身份/Binding/B未保存输入，Client/API 含 ABA 与卸载拒迟到，直接复用 NodeResult；没有 timer/cache/retry/同步按钮。same/complete 是历史内容，不确认当前在线/配置或全局执行。无Binding显示未执行，首次无source保存后仍走原显式Push。完整统计仍按相应来源合同；Node A读取/manual见#1831、fixed见#2048，显式Client B reset见#1829，B fixed 与纯读有限结果由 [#2050](../PM10/workers/client-b-auto-cycle.md#pm独立验收与产品收口)接通，fixed/daily/weekly/monthly 四 kind 已由 [#2160](../PM10/workers/calendar-auto-cycle.md#完整行为合同) 交付，当前全局执行保证仍后继；永久owner仍PM16，合同与生产嵌入SPA证明见[唯一任务](../PM10/workers/explicit-policy-entry.md)。
 
 ClientPolicyEditor 给实际已读 identity.id 显式周期开关、fixed/daily/weekly/monthly 选择和首 UTC 纳秒输入，仅 fixed 另需正 int64 秒，不预填产品计划。plan 未编辑 PATCH absent、明确关闭 null，相同当前/最近恢复保进度，保存不清 B。独立 ClientCyclePanel 首次/手动 Refresh 调 getClientCycle bodyless GET，显示 current/recent plan、next/last/actual commit、Usage presence、最近自动周期的 safe F12/unknown 与有限失败；旧计划结果明示历史，receipt 不确认当前执行。API/Client ABA/卸载隔离迟到响应，失败和刷新保未保存 B/身份/Binding，原 manual Task、traffic 和 observation 保持；无前端 timer/retry/autosync，不为 renderer 伪造 SavedPolicy。固定实现通过 PM 定向 Go/REST/组件/类型检查；派工前 Heron173 不同输入、新 DB/key 的正常 VM/Core、真实回滚/收据未知/遗漏边界/纯 GET 失败恢复与同 key 新正常进程/browser 已由 PM 独立亲验，原件与限制取 #2050。
 

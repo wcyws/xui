@@ -1,10 +1,19 @@
 package bootstrap
 
 import (
+	"github.com/wcyws/xui/internal/node/singbox"
 	"github.com/wcyws/xui/internal/xraymodel"
 	"github.com/wcyws/xui/internal/xraymodel/compiler"
 	"github.com/wcyws/xui/internal/xraymodel/ir"
 )
+
+func initialManagementConfig(nodeID string, options CoreOptions) ([]byte, error) {
+	if options.Type == singbox.Type {
+		return singbox.ManagementConfig(options.APIAddress)
+	}
+	compiled, err := compileInitialCore(nodeID, options.Type, options.Version, options.APIAddress)
+	return compiled.JSON, err
+}
 
 // compileInitialCore uses the sole typed compiler to create a management-only
 // configuration. It does not create a persisted Draft, policy or revision.

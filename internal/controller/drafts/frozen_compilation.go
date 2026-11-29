@@ -42,29 +42,15 @@ func (s *PreviewService) CompileFrozen(ctx context.Context, nodeID string) (Froz
 	if err != nil {
 		return FrozenCompilation{}, err
 	}
-
-	input, identities, err := snapshot.buildInput(nodeID)
-	if err != nil {
-		return FrozenCompilation{}, err
+	var compiled compiler.CompiledNode
+	switch snapshot.draft.Document.Core.CoreType {
+	case compiler.SingBoxCoreType:
+		compiled, err = snapshot.compileSingBox(nodeID)
+	case "", "xray":
+		compiled, err = snapshot.compileXray(nodeID)
+	default:
+		return FrozenCompilation{}, unsupportedDraftCore()
 	}
-	rawPatch, err := decodeRawPatch(snapshot.draft.Document.RawPatch)
-	if err != nil {
-		return FrozenCompilation{}, previewError(CodePreviewInvalid, "raw patch is invalid", "projection", nodeID, "document.raw_patch.value", err)
-	}
-
-	node, err := xraymodel.BuildNodeIR(input)
-	if err != nil {
-		return FrozenCompilation{}, err
-	}
-	compiled, err := compiler.CompileNode(compiler.CompileInput{
-		Node:                 node,
-		ClientStatIdentities: identities,
-		CoreType:             snapshot.draft.Document.Core.CoreType,
-		TargetVersion:        snapshot.draft.Document.Core.TargetVersion,
-		APIAddress:           snapshot.draft.Document.Core.APIAddress,
-		RawPatchPresent:      snapshot.draft.Document.RawPatch.Present,
-		RawPatch:             rawPatch,
-	})
 	if err != nil {
 		return FrozenCompilation{}, err
 	}
@@ -76,4 +62,29 @@ func (s *PreviewService) CompileFrozen(ctx context.Context, nodeID string) (Froz
 		Clients:  snapshot.clients,
 		Compiled: compiled,
 	}, nil
+}
+
+func (snapshot previewSnapshot) compileXray(nodeID string) (compiler.CompiledNode, error) {
+	input, identities, err := snapshot.buildInput(nodeID)
+	if err != nil {
+		return compiler.CompiledNode{}, err
+	}
+	rawPatch, err := decodeRawPatch(snapshot.draft.Document.RawPatch)
+	if err != nil {
+		return compiler.CompiledNode{}, previewError(CodePreviewInvalid, "raw patch is invalid", "projection", nodeID, "document.raw_patch.value", err)
+	}
+
+	node, err := xraymodel.BuildNodeIR(input)
+	if err != nil {
+		return compiler.CompiledNode{}, err
+	}
+	return compiler.CompileNode(compiler.CompileInput{
+		Node:                 node,
+		ClientStatIdentities: identities,
+		CoreType:             snapshot.draft.Document.Core.CoreType,
+		TargetVersion:        snapshot.draft.Document.Core.TargetVersion,
+		APIAddress:           snapshot.draft.Document.Core.APIAddress,
+		RawPatchPresent:      snapshot.draft.Document.RawPatch.Present,
+		RawPatch:             rawPatch,
+	})
 }

@@ -803,7 +803,7 @@ export interface SSHTrust { endpoint: string | null; algorithm: string; fingerpr
 export interface SSHTrustRequired { type: 'ssh_trust_confirmation_required'; node_id: string; trusted: SSHTrust; observed: HostKeyCandidate }
 export interface ConfirmHostKeyInput extends HostKeyCandidate { expected_version: string }
 export interface HostKeyConfirmation { node_id: string; trusted: SSHTrust }
-export interface BootstrapInput { node_release: string; core: { type: 'xray'; version: string; api_address: string }; retry_of?: string }
+export interface BootstrapInput { node_release: string; core: { type: 'xray' | 'sing-box'; version: string; api_address: string }; retry_of?: string }
 
 export interface NodeDDInput {
   os_version: '12' | '13';
@@ -1011,7 +1011,16 @@ export interface SavedXrayOnline {
  node_id: string; source: 'xray.stats.GetAllOnlineUsers'; revision_id: string;
  core_type: 'xray'; core_version: string; observed_at: string; client_ids: string[];
 }
+export interface SavedSingBoxInstanceTraffic {
+ node_id: string; source: 'sing-box.clash.connections'; core_version: string; observed_at: string;
+ upload_bytes: string; download_bytes: string;
+}
+export interface SavedSingBoxRuntime {
+ node_id: string; source: 'sing_box'; core_version: string;
+}
 export interface SavedObservation {
+ sing_box_instance_traffic?: SavedSection<SavedSingBoxInstanceTraffic | null> | null;
+ sing_box_runtime?: SavedSection<SavedSingBoxRuntime | null>;
  xray_online?: SavedSection<SavedXrayOnline | null> | null;
  node_id: string; received_at: string; schema_version: string; request_id: string;
  system: SavedSection<SavedSystem>; xray: SavedSection<SavedXray>;
@@ -1253,10 +1262,35 @@ export interface RelayMutation {
 
 export interface CoreVersion { version: string; tag: string; source_commit: string; prerelease: boolean; release_id: number }
 export type VersionedCore = 'xray' | 'sing-box';
+export interface InstalledCoreFile {
+  path: string;
+  source: 'versioned' | 'loaded_xray';
+  expected_version: string | null;
+  actual_version: string | null;
+  state: 'verified' | 'missing' | 'unconfirmed';
+  sha256: string | null;
+}
+export interface InstalledCoreFiles {
+  node_id: string;
+  core: VersionedCore;
+  architecture: 'amd64' | 'arm64';
+  read_at: string;
+  files: InstalledCoreFile[];
+  legacy_xray_path: { state: 'resolved'; path: string } | { state: 'unconfirmed'; path: null } | null;
+}
+export interface CoreServiceLogs {
+  node_id: string;
+  core: VersionedCore;
+  unit: 'xray.service' | 'sing-box.service';
+  read_at: string;
+  content: string;
+}
 export interface CoreVersions {
   versions: CoreVersion[];
   read_at: string;
   bootstrap?: Record<string, { node_release: string; available: boolean }>;
+  management_update?: { node_release: string; source_node_release: string };
+  management_updates?: { node_release: string; source_node_release: string; core_version: string }[];
 }
 export interface OfficialCoreVersions { repository: 'XTLS/Xray-core' | 'SagerNet/sing-box'; versions: { tag: string; prerelease: boolean; published_at: string; supported: boolean }[]; read_at: string }
 

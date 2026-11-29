@@ -56,6 +56,11 @@ export function NodesPage() {
   const [params, setParams] = useSearchParams();
   const requestedQuotaId = params.get('quota');
   const [selected, setSelected] = useState(requestedQuotaId ?? '');
+  const [quotaRevisions, setQuotaRevisions] = useState(() => new Map<string, number>());
+  const quotaSaved = (id: string) => {
+    if (!active.current || currentSource.current.generation !== generation) return;
+    setQuotaRevisions(old => new Map(old).set(id, (old.get(id) ?? 0) + 1));
+  };
   useEffect(() => {
     setSelected(requestedQuotaId ?? '');
   }, [requestedQuotaId]);
@@ -140,7 +145,7 @@ export function NodesPage() {
         onUpdated={updated} onCreated={() => setRefreshKey(old => old + 1)}
         renderList={actions => <>
           <NodeList {...actions} nodes={nodes} nodesReady={nodesReady} confirmedNodes={nodesReady ? data.nodes : []}
-            refreshKey={refreshKey} loading={loading} error={error}
+            refreshKey={refreshKey} quotaRevisions={quotaRevisions} loading={loading} error={error}
             management={management} managementLoading={!managementResult && !managementError} managementError={managementError}
             deletingNodes={deletingNodes} busyNodes={busyNodes}
             onRefresh={() => setRefreshKey(old => old + 1)}
@@ -163,7 +168,7 @@ export function NodesPage() {
           deletingCredentials={deleting} savingCredentials={saving} onSavePendingChange={(id, pending) => pendingCredential(id, pending, 'save')}
           nodes={nodes} onCreated={() => setRefreshKey(old => old + 1)} />
       </details>
-      {selected && nodes.some((n) => n.id === selected) ? <NodeQuotaEditor key={selected} nodeId={selected} blocked={!nodesReady || deletingNodes.includes(selected)} onPendingChange={(id, pending) => pendingNode(id, pending, 'quota')} /> : null}
+      {selected && nodes.some((n) => n.id === selected) ? <NodeQuotaEditor key={selected} nodeId={selected} blocked={!nodesReady || deletingNodes.includes(selected)} onPendingChange={(id, pending) => pendingNode(id, pending, 'quota')} onSaved={quotaSaved} /> : null}
       {selected && nodes.some((n) => n.id === selected) ? <NodeTrafficPanel key={JSON.stringify(['traffic', selected])} nodeId={selected} blocked={!nodesReady || deletingNodes.includes(selected)} onPendingChange={(id, pending) => pendingNode(id, pending, 'traffic')} /> : null}
       <NodeResetPanel nodeId={selected} blocked={!selected || !nodes.some(n => n.id === selected) || !nodesReady || deletingNodes.includes(selected)} onPendingChange={(id, pending) => pendingNode(id, pending, 'reset')} />
     </div>

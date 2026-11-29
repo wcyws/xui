@@ -36,7 +36,7 @@ const (
 	// EventRouterBuilt identifies the single construction-time router log.
 	EventRouterBuilt = "HTTP_ROUTER_BUILT"
 
-	routerRouteCount = 105
+	routerRouteCount = 107
 )
 
 // Services is the caller-owned dependency bundle for BuildRouter. It contains
@@ -79,6 +79,7 @@ type Services struct {
 	NodeTrafficReader          traffichttp.NodeTrafficReader
 	NodeTrafficResetter        traffichttp.NodeTrafficResetter
 	NodeBootstrapper           bootstraphttp.NodeBootstrapper
+	NodeManagementUpdater      bootstraphttp.NodeManagementUpdater
 	TrafficPolicy              traffichttp.PolicyService
 	ClientTrafficReader        traffichttp.ClientTrafficReader
 	ClientObservationReader    traffichttp.ClientObservationReader
@@ -116,6 +117,7 @@ type Services struct {
 	TaskLogReader              taskhttp.TaskLogReader
 	TaskListReader             taskhttp.TaskListReader
 	KernelListReader           systemopshttp.KernelListReader
+	CoreServiceLogReader       systemopshttp.CoreServiceLogReader
 	KernelInstaller            systemopshttp.KernelInstaller
 	KernelDefaultReader        systemopshttp.KernelDefaultReader
 	KernelDefaultSetter        systemopshttp.KernelDefaultSetter
@@ -191,8 +193,10 @@ func BuildRouter(services Services) http.Handler {
 	api.Handle("POST /api/v1/nodes/{id}/traffic/reset", traffichttp.NewNodeResetHandler(services.NodeTrafficResetter))
 	api.Handle("GET /api/v1/core/versions", coreversionshttp.NewHandler(services.CoreVersions, "versions"))
 	api.Handle("GET /api/v1/core/versions/official", coreversionshttp.NewHandler(services.CoreVersions, "official"))
+	api.Handle("GET /api/v1/nodes/{id}/core/installed", coreversionshttp.NewHandler(services.CoreVersions, "installed"))
 	api.Handle("POST /api/v1/nodes/{id}/core/install", coreversionshttp.NewHandler(services.CoreVersions, "install"))
 	api.Handle("POST /api/v1/nodes/{id}/bootstrap", bootstraphttp.NewHandler(services.NodeBootstrapper))
+	api.Handle("POST /api/v1/nodes/{id}/management/update", bootstraphttp.NewManagementUpdateHandler(services.NodeManagementUpdater))
 	api.Handle("GET /api/v1/nodes/{id}/traffic-policy", traffichttp.NewPolicyHandler(services.TrafficPolicy, true))
 	api.Handle("PATCH /api/v1/nodes/{id}/traffic-policy", traffichttp.NewPolicyHandler(services.TrafficPolicy, true))
 	api.Handle("GET /api/v1/clients/{id}/traffic-policy", traffichttp.NewPolicyHandler(services.TrafficPolicy, false))
@@ -234,6 +238,7 @@ func BuildRouter(services Services) http.Handler {
 	api.Handle("GET /api/v1/tasks", taskhttp.NewListHandler(services.TaskListReader))
 	api.Handle("GET /api/v1/tasks/{id}", taskhttp.NewHandler(services.TaskReader))
 	api.Handle("GET /api/v1/nodes/{id}/system/kernels", systemopshttp.NewHandler(services.KernelListReader))
+	api.Handle("GET /api/v1/nodes/{id}/system/core-logs", systemopshttp.CoreServiceLogsHandler(services.CoreServiceLogReader))
 	api.Handle("GET /api/v1/dashboard/nodes", dashboardhttp.NodeCardsHandler(services.NodeCards))
 	api.Handle("GET /api/v1/nodes/{id}/probe-selections", nodehttp.ProbeSelectionsHandler(services.NodeCards))
 	api.Handle("PUT /api/v1/nodes/{id}/probe-selections", nodehttp.ProbeSelectionsHandler(services.NodeCards))

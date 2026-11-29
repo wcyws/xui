@@ -21,6 +21,8 @@
 
 独立A与既有B均先同库保存，再由真实Agent同owner用当前source/effective执行F01/F05，Node保存不表示执行完成。`ResolveEligibility`先校验完整raw，再覆盖最近成功收到的A/mode及B；安装前即投影，原Bundle字节保留。独立key缺失才用合法种子，损坏/读取错误不回退；内容ID只关联不排序。mode改变只影响后续增量，历史cycle/lifetime/raw不清。[#2048](../PM10/workers/node-a-auto-cycle.md)显式fixed计划只从独立A进入同库，旧严格4/7字段Bundle不携带或改动计划，Apply/重建保最近关联进度；到期提交后仍由原owner按当前A/最近B/expiry执行，不解除blocked或重建未知可信窗口。永久owner仍PM08，合同与证明见[唯一任务](../PM10/workers/explicit-policy-entry.md)。
 
+已管 sing-box 的管理 .21 接通独立 A，管理 .22 同时接通独立 Client B 资格。两种接收与部署候选共用 ApplyService 的独占锁和既有同库存储。持久后返回 `accounting/unavailable`，节点实际运行修订、业务成员和施限各按本次证据核验。[节点 A 实机](../PM07/workers/sing-box-2271.md#已管-1146-节点的线上额度接收) · [客户端 B 实机](../PM07/workers/sing-box-2271.md#已绑定客户端的全局额度-b)
+
 ## 任务目标
 
 实现节点Core进程、单运行配置状态、Bundle检查/应用与deployment IPC。
@@ -111,6 +113,8 @@
 
 ### Core 与候选配置 provider
 
+受管 sing-box 管理观察从原 systemd active/MainPID 及同一 `/proc` 进程代际，核 canonical installed 路径、完整唯一配置 argv、同 inode 已加载程序、本机架构官件摘要和回环 API 版本。版本清单提供 1.14.4、1.14.5 和 1.14.6 的管理观察资格，1.14.3 仍用于安装。部署候选资格为 1.14.4 和 1.14.5。原健康 probe 复用一致性核验，独立观察取原配置 SHA。#2306 用既有 binder 和真 systemd 运行、切换和复原同一无业务管理配置。固定 .31 用正常冷初始化 Task 启动官方 1.14.6 并读回同代。正式应用及失败恢复仍按下方旧可信 binary/config/source、当前 A/最近 B/到期和真实施限合同。 [#2306 独立现场](../PM07/workers/sing-box-managed-runtime-2306.md#独立现场与接续) · [固定 .31 同代观察](../PM07/workers/sing-box-2271.md#固定-31-的-sing-box-1146-冷初始化)
+
 | 能力 | 当前输入、结果与限制 | 技术合同/证据 |
 |---|---|---|
 | 启动/停止/重启/状态 | `StartConfiguredCore(ctx, ConfiguredCore{Binary, ConfigPath})`消费PM01 N00-F03 binding，确认停止或首次未安装后启动固定`xray.service`；[#2184](../PM14/workers/dd-reinstall.md)在原启动后直接复用固定Xray-install一次1s/is-active确认，随后保原身份检查；复用N04-F05核实际executable、唯一配置argv/confdir。inactive/不匹配保真实快照和cause，不自动恢复。Stop/Restart/状态各保其真实结果 | [Start](workers/n04-f02-start-configured-core-1185.md)、[Stop](workers/n04-f03-stop-active.md)、[Restart](workers/n04-f04-restart-active.md)、[Status](workers/n04-f05-get-runtime-status.md) |
@@ -123,6 +127,8 @@
 ### 生产入口与 PM07 消费
 
 `xnode deploy apply --json --bundle /absolute/path/bundle.json` 从唯一 canonical Agent config 读取 socket，发送 `command.xui/v1` 的 `deploy.apply` 和 `payload:{"bundle_path":"/absolute/path/bundle.json"}`。`RunAgent` 在原已迁移 DB 上共用 Meta target、Running/PolicyStore/CurrentPolicy/Reports/Counter、cfg.Core.APIAddress 和 production runtime；唯一连续owner串行接受Apply和traffic周期，原ApplyService保留单请求锁及私有0400 received复制，全部读取/应用/保留来源使用同次字节，结束只清自己的临时文件。原上传与confirmed来源保留。Agent退出先取消/排空owner及在途handlers，之后才关DB。
+
+上述完整运行及连续 owner 对应已交 Xray。sing-box 固定1.14.4 独立管理入口复用同一 CLI/UDS、ApplyService receive/target 与独占窗口，不冒称连续计量/限制。[Node v0.1.7-pm07.8](https://github.com/wcyws/xui-releases/releases/tag/v0.1.7-pm07.8) [#2299](../PM07/workers/sing-box-2271.md#普通-hysteria2-资格匹配与-node-正常候选官校-2299) 在明确 sing-box manifest 限定严格 matched decoder 语境保普通 HY2/TLS native hysteria2；[Node v0.1.7-pm07.9](https://github.com/wcyws/xui-releases/releases/tag/v0.1.7-pm07.9) [#2300](https://github.com/wcyws/xui/issues/2300) 又按原 N07-F04/N08-F06 有效配置准备接普通 VLESS RAW、literal WS path、gRPC string service_name（含空）各 None/TLS，严格原普通两字段 transport/三字段 TLS pair、不放宽旧高级或改变已有 HY2。原 F01、原 stable name/UUID 或 HY2 password 一一对应，仅保允许原对象、A 父拒绝移除业务入站；保原 TLS 引用、客户端信任边界。[Node v0.1.7-pm07.10](https://github.com/wcyws/xui-releases/releases/tag/v0.1.7-pm07.10) [#2301](https://github.com/wcyws/xui/issues/2301) 增同次普通 direct 的既有解析族/可选单族源 IP：只在显式 dns 时接受 .14 原唯一 local DNS server 与同一个 direct.domain_resolver 的 server=local / 四个精确策略，及 .15 原可选一个正确族具体无 zone、非 mapped/unspecified bind；保该原生值、原仅 route.final 与管理地址，片外 DNS/额外字段仍拒绝；原无 DNS /单独绑定 raw outbounds 不被收紧。 目标固定官校 check0 后 accounting、apply skipped、失败 unknown/空运行修订、无 Complete/持久策略/账本/实际施限修改；官校拒绝在 check，原正式 Push503。
 
 [证书 #2127](../PM12/workers/node-certificate-autonomy.md)的已生成候选提交也进入同一 owner。未被运行 Core 消费的首次文件安装保持 unloaded；活跃文件先 Stop/零 PID，再 F05 安装与当前 source/限制下的 RestoreConfirmedConfig 重建。本次安装失败先按 F05 的本次材料恢复文件/原 mode，再走原有界当前限制恢复；恢复成功仍保原失败，恢复失败保持 blocked。原 Restore/Apply、F05/F07 和旧证书 restart leaf 产品合同不变，没有新 Core 锁、策略回退或计数清零；完整外部证明取该任务。
 

@@ -6,6 +6,8 @@ import (
 	"net"
 	"path/filepath"
 	"strconv"
+
+	"github.com/wcyws/xui/internal/node/singbox"
 )
 
 // AgentConfigInput is the explicit installation input, not a runtime fallback.
@@ -19,7 +21,7 @@ type AgentConfigInput struct {
 
 // MarshalAgentConfig produces the existing canonical reader schema.
 func MarshalAgentConfig(input AgentConfigInput) ([]byte, error) {
-	if input.CoreType != "xray" {
+	if input.CoreType != "xray" && input.CoreType != singbox.Type {
 		return nil, errors.New("unsupported Core type")
 	}
 	host, port, err := net.SplitHostPort(input.APIAddress)

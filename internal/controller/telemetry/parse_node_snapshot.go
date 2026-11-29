@@ -13,6 +13,7 @@ import (
 	"github.com/wcyws/xui/internal/contracts/trafficpolicy"
 	"github.com/wcyws/xui/internal/node/cert"
 	"github.com/wcyws/xui/internal/node/metrics"
+	"github.com/wcyws/xui/internal/node/singbox"
 	stateslots "github.com/wcyws/xui/internal/node/state/slots"
 )
 
@@ -48,6 +49,9 @@ type NodeObservation struct {
 	Certificates        NodeObservationSection[[]cert.CertificateSnapshot]
 	NodeACycle          *NodeObservationSection[trafficpolicy.NodeACycleObservation]
 	RuntimeConfirmation *NodeObservationSection[metrics.RuntimeConfirmation]
+
+	SingBoxInstanceTraffic *NodeObservationSection[*singbox.InstanceTraffic]
+	SingBoxRuntime         *NodeObservationSection[*singbox.Runtime]
 }
 
 // NodeSnapshotCommandError preserves the safe CommandError returned by a
@@ -242,6 +246,12 @@ func parseSnapshotData(raw json.RawMessage) (NodeObservation, string, error) {
 		}
 		observation.XrayOnline = &section
 	}
+	if _, present := fields[singBoxRuntimeSection]; present {
+		observation.SingBoxRuntime = parseSingBoxRuntime(fields)
+	}
+	if _, present := fields[singBoxInstanceTrafficSection]; present {
+		observation.SingBoxInstanceTraffic = parseSingBoxInstanceTraffic(fields)
+	}
 	if _, present := fields["certificate_autonomy"]; present {
 		section, sectionErr := decodeObservationSection[cert.AutonomyObservation](fields, "certificate_autonomy")
 		if sectionErr == nil && section.Error == nil {
@@ -291,7 +301,7 @@ func decodeObservationSection[T any](fields map[string]json.RawMessage, name str
 	}
 
 	var section NodeObservationSection[T]
-	if !bytes.Equal(bytes.TrimSpace(valueRaw), []byte("null")) || name == "running_config" || name == "certificates" {
+	if !bytes.Equal(bytes.TrimSpace(valueRaw), []byte("null")) || name == "running_config" || name == "certificates" || name == singBoxInstanceTrafficSection || name == singBoxRuntimeSection {
 		if err := json.Unmarshal(valueRaw, &section.Value); err != nil {
 			return NodeObservationSection[T]{}, fmt.Errorf("parse node snapshot section %s value: %w", name, err)
 		}

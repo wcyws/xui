@@ -14,6 +14,7 @@ import (
 	"time"
 
 	derrors "github.com/wcyws/xui/internal/contracts/errors"
+	"github.com/wcyws/xui/internal/node/singbox"
 )
 
 const (
@@ -33,7 +34,7 @@ const (
 	defaultAgentStateDBPath     = "/var/lib/xui/state.db"
 	defaultAgentIPCSocketPath   = "/run/xui/agent.sock"
 
-	// CoreTypeXray is the only Core type implemented by P0.
+	// CoreTypeXray identifies the original Xray runtime.
 	CoreTypeXray = "xray"
 )
 
@@ -143,7 +144,7 @@ func parseAgentConfig(path string, data []byte) (AgentConfig, error) {
 	if err != nil {
 		return AgentConfig{}, agentConfigFailure(path, "validation", "core.type", err)
 	}
-	if coreType != CoreTypeXray {
+	if coreType != CoreTypeXray && coreType != singbox.Type {
 		return AgentConfig{}, agentConfigFailure(path, "validation", "core.type", errors.New("unsupported Core type"))
 	}
 

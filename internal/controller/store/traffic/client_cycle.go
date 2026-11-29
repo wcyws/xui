@@ -7,10 +7,12 @@ import (
 	"encoding/hex"
 	"encoding/json"
 	"errors"
+	"time"
+
+	"github.com/wcyws/xui/internal/contracts/coreversions"
 	derrors "github.com/wcyws/xui/internal/contracts/errors"
 	policy "github.com/wcyws/xui/internal/contracts/trafficpolicy"
 	domain "github.com/wcyws/xui/internal/controller/traffic"
-	"time"
 )
 
 func (r *Repository) ListClientCycleCandidates(ctx context.Context) ([]string, error) {
@@ -348,7 +350,7 @@ func checkCycleEnforcement(e *policy.EligibilityEnforcement, node, id string) er
 	if e == nil {
 		return nil
 	}
-	if e.NodeID != node || e.RevisionID == "" || e.CoreType != "xray" || e.Actions == nil || e.Recorded == nil {
+	if e.NodeID != node || e.RevisionID == "" || e.CoreType != coreversions.Xray && e.CoreType != coreversions.SingBox || e.Actions == nil || e.Recorded == nil {
 		return errors.New("synchronization enforcement association mismatch")
 	}
 	for _, a := range e.Actions {

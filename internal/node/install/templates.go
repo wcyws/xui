@@ -4,6 +4,8 @@ import (
 	"fmt"
 	"path/filepath"
 	"strings"
+
+	"github.com/wcyws/xui/internal/node/singbox"
 )
 
 // This file defines the XUI-owned agent systemd unit template used by
@@ -29,6 +31,7 @@ type UnitTemplate struct {
 type AgentUnitSpec struct {
 	// WantsCore orders initial management startup without coupling failures.
 	WantsCore bool
+	CoreType  string
 	// User is the service user. Defaults to "xui" when empty. This slice does
 	// not create the system user; that is a later concern.
 	User string
@@ -59,7 +62,11 @@ func RenderAgentUnit(spec AgentUnitSpec) UnitTemplate {
 	}
 	coreOrder := ""
 	if spec.WantsCore {
-		coreOrder = "After=xray.service\nWants=xray.service\n"
+		unit := xrayServiceUnit
+		if spec.CoreType == singbox.Type {
+			unit = singbox.Unit
+		}
+		coreOrder = "After=" + unit + "\nWants=" + unit + "\n"
 	}
 	content := strings.NewReplacer(
 		"{{CoreOrder}}", coreOrder,

@@ -1,5 +1,20 @@
 # PM00 — Controller Platform, Store Core & Task Runtime
 
+## 当前任务 · 固定 Compose 中文中心 #2318
+
+PM00 直属 SUPERVISOR，是从双核源码到管理员实际操作的集成人。管理员从固定项目 build，设 LAN 地址和时区，在另一台 LAN 设备打开容器 IP 的 80 端口。在页面首次输入节点 IP 和密码，中心验证新的管理密钥；以后通过同一节点回访，编辑地址、端口或密码，并从中文 UI 手动运行 DD、按线路预览和应用 TCP、导出备份及预检恢复。双核心的配置、实际下发、代理与来源修订均随整套中心验收。[主任务](https://github.com/wcyws/xui/issues/2318) · [用户原话](../../archive/2026-11-21_USER_RESUME_AUTONOMY.md#11-月-29-日上午的部署接入与持久化)
+
+首段由唯一正式 Worker 单写固定 Compose 和持久化启动，PM 负责现场及独立验收。空项目 build、独立 LAN 浏览器、新容器复用配对 data 回读并继续操作，或需主管协调的具体现场差异为本任边界。遇管理身份、地址分配、在役资源保全、两源合成或交付范围出现实差即复核；首项真实产品证据报主管。原 .38 来源 `4729d6ae`，main 合同 `f109ee11`，本树取得合同 `35dec0be`。发布前须核 main 独有的 Dashboard/探针界面和 .38 双核均进同一成品。[首段任务与独立验收](workers/macvlan-compose.md)
+
+首段实现和完整用户链使用同一 [草稿 PR #2321](https://github.com/wcyws/xui/pull/2321)。两源历史已在 `bbb397e3` 合成。main 的 Dashboard、探针选择、样式及两份测试与 .38 的五份实际文件完全相同；合成时保留了 main 的探针卡交付说明及 .38 的双核运行/计量说明。正式 Worker 启动收据由 PM 保存在项目受限运行目录 `pm00-macvlan-2318/worker-result.json`，已核非空 turn、Sol/max、完全访问及独立列表可见。
+
+### 管理员流程的现有实现与接线点
+
+- **安装与回访。** 3x-ui `2730e4d0` 的根 Compose 把源码 build 与宿主持久目录放在同一项目；核到上游 `428dfe77` 时该文件逐字相同。XUI 复用自己的 Dockerfile、双核资产和生产 SPA；项目 data 同时持久数据库与解密文件。没有现成 macvlan 的宿主从父接口和 IPAM 建网络。已有网络的现场用同项目的 `compose.external.yaml` 选择原网络。原安装器的空目录保护和原 SecretCodec 跨容器继续使用。[首段实现](https://github.com/wcyws/xui/issues/2320) · [3x-ui Compose](https://github.com/MHSanaei/3x-ui/blob/2730e4d071ae7d05225d44930463fccfa89b630e/docker-compose.yml)
+- **接入与编辑。** XUI 的节点弹窗已适配 3x-ui，当前 NodeOnboarding 仍分别创建 Credential、Node，再测试 SSH 和初始化。现有 NodeSSHTester 先关闭旧连接，再在真实对端执行三条只读命令；HostKey 确认已有端点与版本条件，Node 更新仅在管理端点或凭据变化时清连接。1Panel 固定版 `e7ef3574` 的终端主机编辑和连接测试分开，读取记住的认证；上游 `f179365b` 的 `ConfigurePasswordless` 已有已存钥优先、初始认证安装公钥、独立钥匙连接复验顺序。XUI 后段沿同一 Node 身份、已有 SecretCodec 与主机信任实现，页内只收 IP/密码。1Panel 的宿主 HOME 密钥、系统 ssh-copy-id 与独立客户端信任不是中心的持久权威。远端关闭密码前需核实际新会话与恢复途径。[主机表单](https://github.com/1Panel-dev/1Panel/blob/e7ef35740ccd5ea026e091ee15168a2ba35ab923/frontend/src/views/terminal/host/operate/index.vue) · [免密设置实现](https://github.com/1Panel-dev/1Panel/blob/f179365b812f7c9de96bbf4c3ee5a1cffdf5afea/agent/utils/ssh/passwordless.go)
+- **备份与恢复。** 3x-ui 的 BackupSQLite 从在线库生成一致备份；1Panel 的快照恢复页选择备份、目标和确认，后端核版本、节点类型并按任务回看。XUI 已有 System 下 ControllerRecoveryPanel 的下载、选文件、预检、明确恢复和原 Task 回读，直接接 PackageService/RecoveryService。中心 DB 恢复到所选时刻，当前目标提供原解密钥与 TLS/config；普通凭据不经单项明文导出。后段在实际浏览器验证并向管理员指明 Compose 的原钥路径。[中心备份与恢复](CONTROLLER_DEPLOYMENT.md#正常页面备份与恢复) · [1Panel 恢复](https://github.com/1Panel-dev/1Panel/blob/e7ef35740ccd5ea026e091ee15168a2ba35ab923/agent/app/service/snapshot_recover.go)
+- **手动高级工具。** PM 用浏览器实际选择 Omnitt V6 直连与中转并生成配置。直连输入电脑带宽/接收窗、线路 RTT/丢包、服务器带宽/内存/拥塞控制；中转需两跳与两端实际参数。预览明确估算与瓶颈，生成九项 sysctl、应用条件、变更前原值及回滚。旧 XUI network.tuning 只有固定 bbr/fq/tfo 三键。后段按真实线路做参数生成与预览，复用 XUI 手动确认、SSH/Task、运行与持久回读；DD 仍走现有独立选择与确认。参考网页的命令没有在节点执行。[Omnitt](https://omnitt.com/) · [原调优合同](../PM13/workers/network-tuning.md)
+
 ## 用户一键安装与简体中文中心 #2256
 
 固定发行 `controller-2256-zh.1` 支持从空 Docker 宿主安装中文中心，在页面上添加自己的节点、初始化、保存草稿并下发。已按原 Task 校验独立 Node 的实际运行值。部署要求、可复制命令、正常操作步骤、截图和原始修订均见[用户部署说明](CONTROLLER_DEPLOYMENT.md#一键部署简体中文管理中心-2256)。[发布页](https://github.com/wcyws/xui/releases/tag/controller-2256-zh.1) · [任务 #2256](https://github.com/wcyws/xui/issues/2256)

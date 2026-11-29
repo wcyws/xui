@@ -1,8 +1,6 @@
 /**
- * Persisted Draft workspace plus the existing read-only snapshot/live-task UI.
- * The snapshot reads a node id from the route, loads node detail + the
- * Xray config snapshot from the ApiClient boundary, and renders inbounds /
- * outbounds read-only. The UI never assembles Xray JSON.
+ * The selected node's persisted Draft workspace. Explicit clients that supply
+ * the rich snapshot APIs can also display the read-only node and Xray panels.
  *
  * If the node has a running task, it is observed live via `useWatchTask` so the
  * phase/log presentation components demonstrate streaming behavior.
@@ -10,11 +8,12 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { parse, stringify } from 'lossless-json';
-import { useApiClient, type ApiError, type DraftImportFormat, type DraftView, type NodeDraft, type DraftPatch, type DraftValidation, type DraftCompilation, type DraftDiff } from '../api';
+import { restApiClient, useApiClient, type ApiError, type DraftImportFormat, type DraftView, type NodeDraft, type DraftPatch, type DraftValidation, type DraftCompilation, type DraftDiff } from '../api';
 import { RelayPanel } from '../features/relay/RelayPanel';
 import { DraftImport } from '../features/xray/DraftImport';
 import { DraftExport } from '../features/xray/DraftExport';
-import { CoreSettingsForm } from '../features/xray/CoreSettingsForm';
+import { CoreSettingsForm, readCore } from '../features/xray/CoreSettingsForm';
+import { SingBoxInboundForm } from '../features/xray/SingBoxInboundForm';
 import { CoreVersionPanel } from '../features/xray/CoreVersionPanel';
 import { DraftRevisionsPanel } from '../features/xray/DraftRevisionsPanel';
 import { InboundRawEditor } from '../features/xray/InboundRawEditor';
@@ -69,7 +68,7 @@ const draftTexts = (draft: NodeDraft): DraftTexts => ({
   core: jsonText(draft.document.core), raw_patch: jsonText(draft.document.raw_patch),
 });
 
-function DraftWorkspace({ nodeId }: { nodeId: string | undefined }) {
+function DraftWorkspace({ nodeId, onCoreRead }: { nodeId: string | undefined; onCoreRead: (type: string) => void }) {
   const nodes = useSystemNodes();
   const client = useApiClient();
   const navigate = useNavigate();
@@ -79,7 +78,6 @@ function DraftWorkspace({ nodeId }: { nodeId: string | undefined }) {
     <section className="panel draft-workspace" aria-label="节点配置草稿">
       <h2>节点配置草稿</h2>
       <p className="muted">编辑并保存中心配置。预览或保存后，仍需在部署页手动下发到节点。</p>
-      <p className="muted">当前运行支持 Xray。sing-box 运行尚不可用。</p>
       {nodes.loading ? <Spinner label="正在读取已保存的节点…" /> : null}
       {nodes.error ? <ErrorBlock error={nodes.error} title="已保存节点读取失败" /> : null}
       <label className="draft-node-selector">
@@ -93,21 +91,21 @@ function DraftWorkspace({ nodeId }: { nodeId: string | undefined }) {
       </label>
       {nodes.data?.length === 0 ? <EmptyState>暂无已保存的节点。</EmptyState> : null}
       {nodeId && nodes.data && !selected ? <EmptyState>在已保存节点列表中找不到所选节点。</EmptyState> : null}
-      {selected ? <ApiDraftEditor client={client} nodeId={selected.id} onBusy={setBusy} /> : null}
+      {selected ? <ApiDraftEditor client={client} nodeId={selected.id} onBusy={setBusy} onCoreRead={onCoreRead} /> : null}
     </section>
   );
 }
 
-function ApiDraftEditor({ client, nodeId, onBusy }: { client: ReturnType<typeof useApiClient>; nodeId: string; onBusy: (busy: boolean) => void }) {
+function ApiDraftEditor({ client, nodeId, onBusy, onCoreRead }: { client: ReturnType<typeof useApiClient>; nodeId: string; onBusy: (busy: boolean) => void; onCoreRead: (type: string) => void }) {
   const target = useRef({ client, nodeId, key: 0 });
   const [coreBusy, setCoreBusy] = useState(false);
   if (target.current.client !== client || target.current.nodeId !== nodeId) {
     target.current = { client, nodeId, key: target.current.key + 1 };
   }
-  return <DraftEditor key={target.current.key} nodeId={nodeId} onBusy={onBusy} coreBusy={coreBusy} onCorePending={setCoreBusy} />;
+  return <DraftEditor key={target.current.key} nodeId={nodeId} onBusy={onBusy} coreBusy={coreBusy} onCorePending={setCoreBusy} onCoreRead={onCoreRead} />;
 }
 
-function DraftEditor({ nodeId, onBusy, coreBusy, onCorePending }: { nodeId: string; onBusy: (busy: boolean) => void; coreBusy: boolean; onCorePending: (busy: boolean) => void }) {
+function DraftEditor({ nodeId, onBusy, coreBusy, onCorePending, onCoreRead }: { nodeId: string; onBusy: (busy: boolean) => void; coreBusy: boolean; onCorePending: (busy: boolean) => void; onCoreRead: (type: string) => void }) {
   const client = useApiClient();
   const [view, setView] = useState<DraftView | null>(null);
   const [texts, setTexts] = useState<DraftTexts | null>(null);
@@ -127,12 +125,16 @@ function DraftEditor({ nodeId, onBusy, coreBusy, onCorePending }: { nodeId: stri
   const [presetBusy, setPresetBusy] = useState(false);
   const presetPending = useCallback((busy: boolean) => setPresetBusy(busy), []);
   const editorDisabled = !!pending || relayBusy || warpBusy || coreBusy || presetBusy;
+  const savedSingBox = view?.draft.document.core.core_type === 'sing-box';
+  const localCore = texts ? readCore(texts.core) : null;
+  const singBox = localCore ? localCore.core_type === 'sing-box' : savedSingBox;
   useEffect(() => { onBusy(editorDisabled); }, [editorDisabled, onBusy]);
 
   function acceptView(next: DraftView) {
     setView(next);
     setTexts(draftTexts(next.draft));
     setSaved(false);
+    onCoreRead(next.draft.document.core.core_type);
   }
   useEffect(() => {
     let active = true;
@@ -272,8 +274,9 @@ function DraftEditor({ nodeId, onBusy, coreBusy, onCorePending }: { nodeId: stri
         <button type="button" disabled={editorDisabled || !view} onClick={compare}>与最近确认应用的版本比较</button>
         <Link className="link-button" to={`/deployments?node_id=${encodeURIComponent(nodeId)}`}>前往部署应用</Link>
       </div>
+      {savedSingBox ? <p className="muted">校验按后端本次读取的已保存目标版本执行。使用 TLS 的 sing-box 草稿由所选节点上的同版官方程序校验，无 TLS 的 sing-box 草稿由中心的同版官方程序校验。</p> : null}
       {view ? <DraftImport nodeId={nodeId} disabled={editorDisabled} hasLocalEdits={changed.length > 0} onConfirm={(file, format) => { void importDraft(file, format); }} /> : null}
-      {view ? <RelayPanel client={client} view={view} disabled={!!pending || warpBusy || presetBusy || changed.length > 0} onBusy={relayPending} onSaved={acceptView} /> : null}
+      {view && !singBox ? <RelayPanel client={client} view={view} disabled={!!pending || warpBusy || presetBusy || changed.length > 0} onBusy={relayPending} onSaved={acceptView} /> : null}
       {view ? <DraftRevisionsPanel nodeId={nodeId} disabled={editorDisabled} onRestore={restore} /> : null}
       {pending ? <Spinner label={`${pending}…`} /> : null}
       {error ? <>
@@ -282,7 +285,7 @@ function DraftEditor({ nodeId, onBusy, coreBusy, onCorePending }: { nodeId: stri
       </> : null}
       {view && texts ? <>
         <details className="editor-group"><summary>内核版本</summary>
-        <CoreVersionPanel client={client} nodeId={nodeId} coreText={texts.core} savedTarget={view.draft.document.core.target_version} disabled={!!pending || relayBusy || warpBusy || coreBusy || presetBusy} onPending={onCorePending} onSubmit={(text) => editGroup('core', text)} />
+        <CoreVersionPanel key={singBox ? 'sing-box' : 'xray'} core={singBox ? 'sing-box' : 'xray'} client={client} nodeId={nodeId} coreText={texts.core} savedCore={view.draft.document.core.core_type} savedTarget={view.draft.document.core.target_version} disabled={!!pending || relayBusy || warpBusy || coreBusy || presetBusy} onPending={onCorePending} onSubmit={(text) => editGroup('core', text)} />
         </details>
         <p role="status">{changed.length ? '本地修改尚未保存。' : saved ? '草稿已保存到中心。应用到节点前，请手动下发。' : '已读取中心草稿，尚未确认节点已应用。'}</p>
         <p className="muted">重新读取会替换本地修改。保存只替换已修改的分组。校验和编译独立读取中心已保存草稿，不会保存本地修改。</p>
@@ -296,6 +299,8 @@ function DraftEditor({ nodeId, onBusy, coreBusy, onCorePending }: { nodeId: stri
           <dt>最近应用的修订</dt><dd className="mono">{view.draft.last_applied_revision || '尚未确认'}</dd>
         </dl>
         <p className="muted">最近应用的修订标识仅记录上次应用，当前草稿的应用情况需单独核对。</p>
+        {singBox ? <SingBoxInboundForm inboundsText={texts.inbounds} outboundsText={texts.outbounds} disabled={editorDisabled}
+          onChange={(inbounds, outbounds) => { editGroup('inbounds', inbounds); editGroup('outbounds', outbounds); }} /> : <>
         <details className="editor-group"><summary>跨节点复制</summary>
         <CrossNodeInboundCopyEditor client={client} view={view} disabled={editorDisabled} />
         <CrossNodeOutboundCopyEditor client={client} view={view} disabled={editorDisabled} />
@@ -372,6 +377,7 @@ function DraftEditor({ nodeId, onBusy, coreBusy, onCorePending }: { nodeId: stri
         <OutboundWireGuardEditor key={`wireguard-${formsEditKey}`} outboundsText={texts.outbounds} disabled={editorDisabled}
           onSubmit={(value) => editGroup('outbounds', value)} />
         </details>
+        </>}
         <details className="editor-group"><summary>高级 JSON 编辑</summary>
         <div className="draft-groups">
           {draftGroups.map((group) => <label className="draft-group" key={group}>
@@ -387,12 +393,15 @@ function DraftEditor({ nodeId, onBusy, coreBusy, onCorePending }: { nodeId: stri
       </> : null}
       {validation ? <section aria-label="已保存草稿校验">
         <h3>已保存草稿校验</h3>
-        <Pill tone={validation.valid ? 'good' : 'bad'}>{validation.valid ? '模型校验通过' : '模型校验失败'}</Pill>
+        <Pill tone={validation.valid ? 'good' : 'bad'}>{!validation.valid && validation.findings?.some((finding) => finding.code === 'singbox.config_rejected')
+          ? 'sing-box 官方校验拒绝'
+          : (validation.valid ? '草稿校验通过' : '草稿校验失败')}</Pill>
         <p className="muted">本次校验读取后端已保存状态。编译与节点应用需另行确认。</p>
         <pre className="draft-json">{jsonText(validation)}</pre>
       </section> : null}
       {preview ? <section aria-label="已编译草稿预览">
         <h3>最终 JSON 预览</h3>
+        {preview.core_type === 'sing-box' ? <p>本次编译目标 <strong>sing-box {preview.target_version}</strong></p> : null}
         <p className="muted">本次编译读取后端保存值，未提供来源草稿版本。本地修改未参与，也未创建修订或应用到节点。</p>
         <pre className="draft-json" aria-label="最终编译 JSON">{jsonText(preview.json)}</pre>
         <details><summary>完整编译结果、映射、警告、校验与跟踪</summary><pre className="draft-json">{jsonText(preview)}</pre></details>
@@ -408,8 +417,15 @@ function findRunningTaskForNode(tasks: ReturnType<typeof useTasks>['data'], node
 
 export function XrayPage() {
   const { nodeId } = useParams<{ nodeId: string }>();
-  const node = useNode(nodeId);
-  const xray = useXrayConfig(nodeId);
+  const client = useApiClient();
+  const [savedCore, setSavedCore] = useState<{ nodeId: string | undefined; type: string } | null>(null);
+  const onCoreRead = useCallback((type: string) => setSavedCore({ nodeId, type }), [nodeId]);
+  const singBox = savedCore?.nodeId === nodeId && savedCore?.type === 'sing-box';
+  // The REST implementations of these two rich APIs have no provider.
+  const readNodeSnapshot = client.getNode !== restApiClient.getNode;
+  const readXraySnapshot = !singBox && client.getXrayConfig !== restApiClient.getXrayConfig;
+  const node = useNode(readNodeSnapshot ? nodeId : undefined);
+  const xray = useXrayConfig(readXraySnapshot ? nodeId : undefined);
   const tasks = useTasks();
   const runningTaskId = findRunningTaskForNode(tasks.data, nodeId ?? '')?.id;
   const watched = useWatchTask(runningTaskId);
@@ -417,8 +433,8 @@ export function XrayPage() {
   return (
     <div className="page">
       <PageHeader
-        title="Xray 配置"
-        subtitle={nodeId ? `节点配置快照 · ${nodeId}` : '选择节点'}
+        title="节点内核配置"
+        subtitle={nodeId ? `节点 ID · ${nodeId}` : '选择节点'}
         actions={
           <Link className="link-button" to="/nodes">
             ← 返回节点
@@ -426,15 +442,15 @@ export function XrayPage() {
         }
       />
 
-      <DraftWorkspace nodeId={nodeId} />
+      <DraftWorkspace nodeId={nodeId} onCoreRead={onCoreRead} />
 
       {!nodeId ? (
         <EmptyState>尚未选择节点。</EmptyState>
       ) : null}
 
-      {node.loading ? <Spinner label="正在读取节点…" /> : null}
-      {node.error ? <ErrorBlock error={node.error} title="节点读取失败" /> : null}
-      {node.data ? (
+      {readNodeSnapshot && node.loading ? <Spinner label="正在读取节点…" /> : null}
+      {readNodeSnapshot && node.error ? <ErrorBlock error={node.error} title="节点读取失败" /> : null}
+      {readNodeSnapshot && node.data ? (
         <section className="panel">
           <div className="panel__head">
             <h2>{node.data.name}</h2>
@@ -447,8 +463,7 @@ export function XrayPage() {
             <dd>{node.data.region}</dd>
             <dt>地址</dt>
             <dd className="mono">{node.data.address}</dd>
-            <dt>Xray 配置</dt>
-            <dd>{node.data.xrayVersion ?? '—'}</dd>
+            {!singBox ? <><dt>Xray 配置</dt><dd>{node.data.xrayVersion ?? '—'}</dd></> : null}
             <dt>最近在线时间</dt>
             <dd>{node.data.lastSeenAt ?? '—'}</dd>
             {node.data.notes ? (
@@ -461,9 +476,9 @@ export function XrayPage() {
         </section>
       ) : null}
 
-      {xray.loading ? <Spinner label="正在读取 Xray 配置…" /> : null}
-      {xray.error ? <ErrorBlock error={xray.error} title="Xray 配置读取失败" /> : null}
-      {xray.data ? (
+      {readXraySnapshot && xray.loading ? <Spinner label="正在读取 Xray 配置…" /> : null}
+      {readXraySnapshot && xray.error ? <ErrorBlock error={xray.error} title="Xray 配置读取失败" /> : null}
+      {readXraySnapshot && xray.data ? (
         <section className="panel">
           <div className="panel__head">
             <h2>配置快照</h2>

@@ -12,6 +12,7 @@ import (
 	"github.com/wcyws/xui/internal/controller/nodes"
 	"github.com/wcyws/xui/internal/controller/telemetry"
 	"github.com/wcyws/xui/internal/controller/traffic"
+	"github.com/wcyws/xui/internal/xraymodel/compiler"
 	"net"
 	"strings"
 	"time"
@@ -213,6 +214,7 @@ func (s *Service) buildClientEndpoints(ctx context.Context, r ExportRequest, rea
 			endpoint.Row.Status = "blocked"
 			endpoint.Row.Reasons = append(endpoint.Row.Reasons, Reason{Code: sourceReason, Message: "Selected configuration source is unavailable"})
 		} else {
+			endpoint.coreType = frozen.Compiled.CoreType
 			resolveMember(&endpoint, config, frozen, r.ClientID, client)
 			resolveHostnameBinding(&endpoint, frozen)
 			projectRuntime(&endpoint.Row, obs, frozen, r.ClientID)
@@ -250,12 +252,17 @@ func resolveHostnameBinding(e *PreparedEndpoint, frozen drafts.FrozenCompilation
 	if e.Selection.EndpointSource != "hostname_binding" || e.Final == nil {
 		return
 	}
+	finalTLS := text(object(e.Final["streamSettings"])["security"]) == "tls"
+	if e.coreType == compiler.SingBoxCoreType {
+		// The native member resolver only retains Final for a supported TLS shape.
+		_, finalTLS = e.Final["tls"]
+	}
 	reason := "hostname_binding_missing"
 	for _, in := range frozen.Draft.Document.Inbounds {
 		if in.ID != e.Selection.InboundID {
 			continue
 		}
-		if in.Security.Kind != "tls" || in.Security.TLS == nil || text(object(e.Final["streamSettings"])["security"]) != "tls" {
+		if in.Security.Kind != "tls" || in.Security.TLS == nil || !finalTLS {
 			reason = "hostname_binding_not_tls"
 		} else if validHost(in.AdvertisedAddress) && validHost(in.Security.TLS.ServerName) {
 			e.Selection.Advertised.Host = in.AdvertisedAddress
@@ -289,7 +296,7 @@ func projectPolicyDifferences(row *Row) {
 }
 func resolveMember(e *PreparedEndpoint, config map[string]any, frozen drafts.FrozenCompilation, clientID string, current clients.GlobalClient) {
 	tag := ""
-	email := ""
+	name := ""
 	for _, binding := range frozen.Compiled.InboundBindings {
 		if binding.InboundID == e.Selection.InboundID && contains(binding.ClientIDs, clientID) {
 			tag = binding.Tag
@@ -299,13 +306,17 @@ func resolveMember(e *PreparedEndpoint, config map[string]any, frozen drafts.Fro
 	}
 	for _, identity := range frozen.Compiled.ClientIdentities {
 		if identity.ClientID == clientID {
-			email = identity.CoreEmail
+			name = identity.CoreEmail
 			break
 		}
 	}
+	if frozen.Compiled.CoreType == compiler.SingBoxCoreType {
+		resolveSingBoxMember(e, config, tag, name, current)
+		return
+	}
 	for i, value := range array(config["inbounds"]) {
 		in := object(value)
-		if text(in["tag"]) != tag || tag == "" || email == "" {
+		if text(in["tag"]) != tag || tag == "" || name == "" {
 			continue
 		}
 		e.Path = fmt.Sprintf("compiled.inbounds[%d]", i)
@@ -323,7 +334,7 @@ func resolveMember(e *PreparedEndpoint, config map[string]any, frozen drafts.Fro
 		}
 		for _, m := range array(members) {
 			member := object(m)
-			if text(member["email"]) != email {
+			if text(member["email"]) != name {
 				continue
 			}
 			e.Member = member
@@ -333,13 +344,21 @@ func resolveMember(e *PreparedEndpoint, config map[string]any, frozen drafts.Fro
 				auth = current.HY2Auth
 				field = "auth"
 			}
-			e.Row.Identity.ChangedSinceSource = ptr(text(member[field]) != auth || email != current.XrayUserStatIdentity)
-			if *e.Row.Identity.ChangedSinceSource {
-				e.Row.Reasons = append(e.Row.Reasons, Reason{Code: "identity_changed_since_source", Message: "Current identity differs; source authentication is retained until explicit Push"})
-			}
+			observeIdentityChange(e, text(member[field]) != auth || name != current.XrayUserStatIdentity)
 			return
 		}
 	}
+	markSourceMemberMissing(e)
+}
+
+func observeIdentityChange(e *PreparedEndpoint, changed bool) {
+	e.Row.Identity.ChangedSinceSource = ptr(changed)
+	if changed {
+		e.Row.Reasons = append(e.Row.Reasons, Reason{Code: "identity_changed_since_source", Message: "Current identity differs; source authentication is retained until explicit Push"})
+	}
+}
+
+func markSourceMemberMissing(e *PreparedEndpoint) {
 	e.Row.Status = "blocked"
 	e.Row.Reasons = append(e.Row.Reasons, Reason{Code: "source_member_missing", Message: "Client is not a selected member of this source"})
 }

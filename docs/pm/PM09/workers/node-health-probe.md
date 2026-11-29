@@ -48,7 +48,7 @@ Integrating PM09-2056 直属 SUPERVISOR；唯一正式 Worker `WORKER-PM09-2056`
 
 ### HTTP/UI/Task与装配
 
-新增 `GET /api/v1/dashboard/nodes` 返回所有持久 Node 卡片，含独立 management 状态/时间和各入口选择/最近检查/范围。`GET /api/v1/nodes/{id}/probe-selections` 纯读；`PUT /api/v1/nodes/{id}/probe-selections` 显式完整替换本 Node 的选择列表（空列表关闭监测），沿原 common envelope/error；拒绝重复入口和错 Node，不扩 Node PATCH。安全 DTO 不含认证。选择候选复用原真实 Node/Client/Binding/Draft 只读接口；不得自动选择第一个身份。
+新增 `GET /api/v1/dashboard/nodes` 返回所有持久 Node 卡片，含独立 management 状态/时间和各入口选择/最近检查/范围。`GET /api/v1/nodes/{id}/probe-selections` 纯读；`PUT /api/v1/nodes/{id}/probe-selections` 显式完整替换本 Node 的选择列表（空列表关闭监测），沿原 common envelope/error；拒绝重复入口和错 Node，不扩 Node PATCH。安全 DTO 不含认证。选择候选复用原真实 Node/Client/Binding/Draft 只读接口；不得自动选择第一个身份。 已存选择的入口若已离开当前草稿，仍在原设置窗显示为已勾选；用户明确取消该项并经原 Save 完整 PUT 才停止监测，保其他选择原值；最后一项可显式保存 []，取消编辑/刷新不写，不自动丢弃。见 [#2302](../../PM07/workers/sing-box-2271.md#已存监测入口离开草稿后的显式停止-2302)。
 
 原 `POST /api/v1/nodes/{id}/probe` bodyless → C03-F07/C22-F08 同一个 `node.probe` Task admission → 同一管理 poller和本 Node 已选入口执行逻辑→同库结果。原 Task九字段/runner/单Dispatcher保持，不从旧未完 Task payload 恢复重放；按现有 interrupted 分类保真实结果。Task完成仅代表该次检查执行完毕，结果中的失败/未知仍独立显示；业务检查失败不得伪 success。HTTP 202只接受。
 

@@ -21,6 +21,7 @@ import (
 	"github.com/wcyws/xui/internal/node/ipc/telemetry"
 	ipctraffic "github.com/wcyws/xui/internal/node/ipc/traffic"
 	"github.com/wcyws/xui/internal/node/metrics"
+	"github.com/wcyws/xui/internal/node/singbox"
 	nodeslots "github.com/wcyws/xui/internal/node/slots"
 	"github.com/wcyws/xui/internal/node/state/core"
 	"github.com/wcyws/xui/internal/node/state/counters"
@@ -53,6 +54,9 @@ func RunAgent(ctx context.Context, cfg AgentConfig) error {
 	}
 	if strings.TrimSpace(nodeID) == "" {
 		return errors.New("Node identity metadata is blank")
+	}
+	if cfg.Core.Type == singbox.Type {
+		return serveSingBoxManagement(ctx, cfg, db, startedAt, meta, nodeID)
 	}
 
 	runningRepo := stateslots.NewRunningConfigRepo(db)

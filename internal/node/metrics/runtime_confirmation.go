@@ -79,7 +79,7 @@ func ParseRuntimeConfirmation(raw []byte) (RuntimeConfirmation, error) {
 		}
 		return RuntimeConfirmation{}, bad
 	}
-	if value.RevisionID == "" || value.CoreType != "xray" || value.CoreVersion == "" || value.CoreBootID == "" || value.Reason != "" || value.Limits == nil {
+	if value.RevisionID == "" || (value.CoreType != "xray" && value.CoreType != "sing-box") || value.CoreVersion == "" || value.CoreBootID == "" || value.Reason != "" || value.Limits == nil {
 		return RuntimeConfirmation{}, bad
 	}
 	limits, ok := confirmationFields(fields["limits"], "node_usage_mode", "node_quota_bytes", "node_cycle_usage", "client_eligibilities", "decisions")

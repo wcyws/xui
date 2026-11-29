@@ -40,6 +40,23 @@ func TestClientSyncStoredShapeAssociationReopen(t *testing.T) {
 	if err != nil || !reflect.DeepEqual(got, &a) {
 		t.Fatal(got, err)
 	}
+	for _, coreType := range []string{"xray", "sing-box"} {
+		t.Run(coreType, func(t *testing.T) {
+			receipt := a.Sync.Nodes[0].Received
+			receipt.Applicability, receipt.Execution = "applicable", "complete"
+			receipt.Enforcement = &p.EligibilityEnforcement{
+				NodeID: "old-target", RevisionID: "running", CoreType: coreType, CoreBootID: "boot",
+				Complete: true, Actions: []p.EligibilityAction{}, Recorded: []p.EligibilityRecord{},
+			}
+			if err := r.FinishClientSync(ctx, "exact", a); err != nil {
+				t.Fatal(err)
+			}
+			got, err := r.GetClientSyncAttempt(ctx, "exact")
+			if err != nil || !reflect.DeepEqual(got, &a) {
+				t.Fatal(got, err)
+			}
+		})
+	}
 	raw, _ := json.Marshal(a)
 	cases := map[string]func(map[string]any){
 		"missing field":                          func(v map[string]any) { delete(v, "target_node_ids") },

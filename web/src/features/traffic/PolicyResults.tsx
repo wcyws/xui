@@ -15,6 +15,7 @@ const saveFailurePhaseLabels: Record<string, string> = {
   save: '保存到节点',
   source: '核对业务配置来源',
   unavailable: '准备执行流量限制',
+  accounting: '获取可恢复流量计量',
   collection: '采集流量',
   pairing: '核对当前运行状态',
   evaluate: '计算流量限制',
@@ -30,6 +31,9 @@ function PolicySaveGuidance({ result }: { result: PolicyNodeResult }) {
   const receipt = result.received;
   if (!receipt) {
     return result.transport_error ? <p>请到<Link to="/nodes">节点工作区</Link>，在“选择管理节点”中选该节点，再点击“测试 SSH 连接”。若测试通过，请检查该节点的管理组件。</p> : null;
+  }
+  if (receipt.saved && receipt.failure_phase === 'accounting' && receipt.execution === 'unavailable') {
+    return <p>当前 sing-box 缺少可恢复流量计量，无法执行本次额度限制。</p>;
   }
   if (receipt.saved && receipt.failure_phase === 'source' && receipt.execution === 'unavailable') {
     return <>

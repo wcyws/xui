@@ -35,10 +35,30 @@ try {
     '26.7.28': { node_release: '', available: true },
     '26.11.9': { node_release: 'v0.1.7-pm07.2', available: false },
   } };
+  const singBoxVersions = {
+    versions: [
+      { version: '1.14.4', tag: 'v1.14.4', source_commit: 'previous', prerelease: false, release_id: 421998786 },
+      { version: '1.14.5', tag: 'v1.14.5', source_commit: 'candidate', prerelease: false, release_id: 459694537 },
+      { version: '1.14.6', tag: 'v1.14.6', source_commit: 'stable', prerelease: false, release_id: 460843657 },
+    ], read_at: timestamp, bootstrap: {
+      '1.14.4': { node_release: 'v0.1.7-pm07.13', available: true },
+      '1.14.5': { node_release: 'v0.1.7-pm07.16', available: false },
+      '1.14.6': { node_release: 'bootstrap-v0.1.7-pm07.24', available: true },
+    },
+  };
+  let finishXrayOfficial;
   const response = (data, status = 200) => new Response(JSON.stringify({ ok: true, request_id: 'success', data }), { status });
   globalThis.fetch = async (path, options) => {
     calls.push([path, options]);
     if (path === '/api/v1/core/versions?core=xray&bootstrap=true') return response(bootstrapVersions);
+    if (path === '/api/v1/core/versions?core=sing-box&bootstrap=true') return response(singBoxVersions);
+    if (path === '/api/v1/core/versions/official?core=xray') return new Promise(resolve => { finishXrayOfficial = resolve; });
+    if (path === '/api/v1/core/versions/official?core=sing-box') return response({ repository: 'SagerNet/sing-box', read_at: timestamp,
+      versions: [
+        { tag: 'v1.14.4', prerelease: false, published_at: timestamp, supported: true },
+        { tag: 'v1.15.0-alpha.13', prerelease: true, published_at: timestamp, supported: false },
+      ],
+    });
     if (path === '/api/v1/dashboard/nodes') {
       assert.equal(options.method, 'GET');
       if (failManagement) return new Response(JSON.stringify({ ok: false, request_id: 'management-read-failed',
@@ -69,6 +89,9 @@ try {
       assert.equal(options.cache, 'no-store');
       return response({ node: detailNode, observation: null, read_at: timestamp });
     }
+    if (options.method === 'GET' && nodes.some(node => path === '/api/v1/nodes/' + encodeURIComponent(node.id) + '/traffic-policy')) {
+      return new Response(JSON.stringify({ ok: false, request_id: 'policy-missing', error: { code: 'NOT_FOUND', message: 'policy not found' } }), { status: 404 });
+    }
     if (options.method === 'PATCH') {
       if (delayedSave) return new Promise(resolve => { finishSave = resolve; });
       const patch = JSON.parse(options.body);
@@ -98,7 +121,7 @@ try {
   const change = async (label, value) => { await act(async () => { control(label).props.onChange({ target: { value } }); }); };
   const click = async (label) => { assert.notEqual(button(label).props.disabled, true); await act(async () => { await button(label).props.onClick(); }); };
   await act(async () => { renderer = create(page(restApiClient)); });
-  assert.equal(calls.length, 5); // persisted list, management status, one detail and two safe credential consumers
+  assert.equal(calls.length, 6); // persisted list, management status, one detail, one policy and two safe credential consumers
   const nodeRow = id => renderer.root.findAllByType('tr').find(row =>
     row.findAllByType('span').some(span => span.children.join('') === id));
   assert.match(JSON.stringify(nodeRow(second.id).findByType('time').props), /2026-10-03T01:02:03Z/);
@@ -239,6 +262,40 @@ try {
   assert.equal(button('开始初始化').props.disabled, true);
   assert.match(markup(), /task\/exact|原目标/);
   assert.equal(calls.filter(([p]) => p.endsWith('/bootstrap')).length, 1);
+  const beforeVersionRead = calls.length;
+  await change('内核类型', 'xray');
+  await click('刷新官方版本');
+  await change('内核类型', 'sing-box');
+  await click('刷新官方版本');
+  await act(async () => finishXrayOfficial(response({ repository: 'XTLS/Xray-core', read_at: timestamp, versions: [] })));
+  assert.match(markup(), /SagerNet\/sing-box/);
+  assert.match(markup(), /v1\.15\.0-alpha\.13.*预发布版.*不支持的目标/);
+  assert.doesNotMatch(markup(), /XTLS\/Xray-core/);
+  assert.equal(control('内核版本').props.value, '1.14.6');
+  assert.equal(control('节点组件版本').props.value, 'bootstrap-v0.1.7-pm07.24');
+  assert.equal(control('内核版本').findByProps({ value: '1.14.5' }).props.disabled, true);
+  assert.equal(control('节点组件版本').findByProps({ value: 'v0.1.7-pm07.16' }).props.disabled, true);
+  assert.deepEqual(calls.slice(beforeVersionRead).map(([path, options]) => [path, options.method]), [
+    ['/api/v1/core/versions?core=xray&bootstrap=true', 'GET'], ['/api/v1/core/versions/official?core=xray', 'GET'],
+    ['/api/v1/core/versions?core=sing-box&bootstrap=true', 'GET'], ['/api/v1/core/versions/official?core=sing-box', 'GET'],
+  ]);
+  singBoxVersions.bootstrap['1.14.5'].available = true;
+  delayed = false;
+  conflict = false;
+  await change('选择管理节点', first.id);
+  await click('测试 SSH 连接');
+  await change('内核类型', 'sing-box');
+  await change('内核 API 地址', '127.0.0.1:27499');
+  assert.equal(control('内核版本').findByProps({ value: '1.14.5' }).props.disabled, false);
+  await change('内核版本', '1.14.5');
+  assert.equal(button('开始初始化').props.disabled, true);
+  await change('节点组件版本', 'v0.1.7-pm07.13');
+  assert.equal(control('内核版本').props.value, '');
+  assert.equal(button('开始初始化').props.disabled, true);
+  await change('节点组件版本', 'v0.1.7-pm07.16');
+  await change('内核版本', '1.14.5');
+  assert.equal(button('开始初始化').props.disabled, false);
+  conflict = true;
   // Actual page Refresh invalidates the editor while a server Save is in flight.
   delayedSave = true; await change('选择管理节点', first.id); await click('编辑此节点');
   await change('编辑节点名称', 'late save');
@@ -629,11 +686,33 @@ try {
   };
   fixtureDetails['node/wrong'].traffic.value.node_id = second.id;
   let holdFirst = false, finishPreviousTraffic;
+  let finishPreviousQuota;
+  const quotaValues = { [first.id]: '9223372036854775789', [second.id]: '0', 'node/error': '314159' };
+  const quotaResponse = (id, bytes) => new Response(`{"ok":true,"request_id":"quota-read","data":{"node_id":${JSON.stringify(id)},"quota_bytes":${bytes},"node_usage_mode":"sum_in_out"}}`);
+  const savedQuota = '9223372036854775697';
+  const firstPolicyPath = '/api/v1/nodes/' + encodeURIComponent(first.id) + '/traffic-policy';
+  let rejectQuotaSave = true;
   const trafficCalls = [];
   globalThis.fetch = async (path, options) => {
     trafficCalls.push([path, options]);
     if (path === '/api/v1/nodes') return response(trafficNodes);
     if (path === '/api/v1/dashboard/nodes' || path === '/api/v1/credentials') return response([]);
+    const quotaNode = trafficNodes.find(node => path === '/api/v1/nodes/' + encodeURIComponent(node.id) + '/traffic-policy');
+    if (quotaNode) {
+      if (path === firstPolicyPath && options.method === 'PATCH') {
+        assert.equal(options.body, `{"quota_bytes":${savedQuota},"node_usage_mode":"sum_in_out"}`);
+        if (rejectQuotaSave) return new Response(JSON.stringify({ ok: false, request_id: 'quota-rejected',
+          error: { code: 'INVALID_ARGUMENT', message: 'quota save rejected' } }), { status: 400 });
+        quotaValues[first.id] = savedQuota;
+        return new Response(`{"ok":true,"request_id":"quota-saved","data":{"saved":true,"policy":{"node_id":${JSON.stringify(first.id)},"quota_bytes":${savedQuota},"node_usage_mode":"sum_in_out"},"sync":{"node_id":${JSON.stringify(first.id)},"policy_id":"policy-id","received":null,"transport_error":"policy.transport_failed"},"sync_error":{"code":"traffic.policy_sync_failed","message":"sync failed"}}}`);
+      }
+      assert.equal(options.method, 'GET');
+      if (quotaNode.id === 'node/missing') return new Response(JSON.stringify({ ok: false, request_id: 'quota-missing', error: { code: 'NOT_FOUND', message: 'policy not found' } }), { status: 404 });
+      if (quotaNode.id === 'node/failed') return new Response(JSON.stringify({ ok: false, request_id: 'quota-failed', error: { code: 'UNAVAILABLE', message: 'policy read failed' } }), { status: 503 });
+      if (quotaNode.id === 'node/wrong') return quotaResponse(second.id, '987654321');
+      if (quotaNode.id === first.id && holdFirst) return new Promise(resolve => { finishPreviousQuota = resolve; });
+      return quotaResponse(quotaNode.id, quotaValues[quotaNode.id]);
+    }
     const target = trafficNodes.find(node => path === '/api/v1/nodes/' + encodeURIComponent(node.id));
     assert.ok(target, path);
     assert.deepEqual(options, { method: 'GET', cache: 'no-store' });
@@ -656,20 +735,56 @@ try {
   assert.match(renderedTraffic('node/error'), /用量读取失败.*UNAVAILABLE.*detail-503/);
   assert.match(renderedTraffic('node/wrong'), /节点计数来源不匹配/);
   assert.doesNotMatch(renderedTraffic('node/wrong'), /9007199254740993123/);
-  assert.equal(trafficCalls.filter(([path]) => path.startsWith('/api/v1/nodes/')).length, trafficNodes.length);
+  const renderedQuota = id => textContent(nodeRow(id).findByProps({ 'aria-label': '中心额度 A' })).replace(/\s+/g, ' ');
+  assert.match(renderedQuota(first.id), /中心额度 A.*9223372036854775789 B/);
+  assert.match(renderedQuota(second.id), /中心额度 A.*0 B/);
+  assert.match(renderedQuota('node/missing'), /未取得.*未配置/);
+  assert.match(renderedQuota('node/failed'), /未取得.*读取失败/);
+  assert.match(renderedQuota('node/error'), /314159 B/);
+  assert.match(renderedQuota('node/wrong'), /未取得.*来源不匹配/);
+  assert.doesNotMatch(renderedQuota('node/wrong'), /987654321/);
+  assert.equal(trafficCalls.filter(([path]) => path.startsWith('/api/v1/nodes/') && !path.endsWith('/traffic-policy')).length, trafficNodes.length);
 
   holdFirst = true;
   await click('刷新节点列表');
   assert.match(renderedTraffic(first.id), /正在读取用量/);
+  assert.match(renderedQuota(first.id), /正在读取/);
   holdFirst = false;
   fixtureDetails[first.id] = trafficObservation(first, { ...counts, cycle_usage: '42' });
+  quotaValues[first.id] = '9007199254740995';
   await click('刷新节点列表');
   await act(async () => finishPreviousTraffic(response({ node: first, read_at: trafficReadAt,
     observation: trafficObservation(first, { ...counts, cycle_usage: '99' }) })));
+  await act(async () => finishPreviousQuota(quotaResponse(first.id, '999')));
   assert.match(renderedTraffic(first.id), /42 B/);
   assert.doesNotMatch(renderedTraffic(first.id), /99 B/);
+  assert.match(renderedQuota(first.id), /9007199254740995 B/);
+  assert.doesNotMatch(renderedQuota(first.id), /999 B|9223372036854775789/);
   assert.equal(trafficCalls.every(([, options]) => options.method === 'GET'), true);
-  console.log('Node list traffic: exact current/old/zero values and separate errors, mismatched and late responses PASS');
+  console.log('Node list traffic and center quota: exact current/old/zero values and separate errors, mismatched and late responses PASS');
+
+  await click('设置节点额度 · ' + first.id);
+  await change('节点额度 A（字节）', savedQuota);
+  const quotaForm = () => control('保存节点额度 A');
+  const submitQuota = () => act(async () => quotaForm().props.onSubmit({ preventDefault() {} }));
+  const beforeRejectedSave = trafficCalls.length;
+  await submitQuota();
+  assert.deepEqual(trafficCalls.slice(beforeRejectedSave).map(([path, options]) => [path, options.method]), [[firstPolicyPath, 'PATCH']]);
+  assert.match(renderedQuota(first.id), /9007199254740995 B/);
+  assert.match(markup(), /策略操作失败/);
+
+  rejectQuotaSave = false;
+  const beforeConfirmedSave = trafficCalls.length;
+  await submitQuota();
+  assert.match(renderedQuota(first.id), /9223372036854775697 B/);
+  assert.match(renderedQuota(second.id), /0 B/);
+  assert.match(renderedTraffic(first.id), /42 B/);
+  assert.match(markup(), /中心已保存/);
+  assert.match(markup(), /远端回执未知，不能确认节点保存或执行/);
+  assert.deepEqual(trafficCalls.slice(beforeConfirmedSave).map(([path, options]) => [path, options.method]), [
+    [firstPolicyPath, 'PATCH'], [firstPolicyPath, 'GET'],
+  ]);
+  console.log('A center-confirmed quota save refreshes only its node row, even when remote sync fails');
 } finally {
   if (renderer) await act(async () => renderer.unmount());
   globalThis.fetch = originalFetch;

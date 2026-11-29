@@ -27,9 +27,16 @@ type Version struct {
 	ReleaseID    int64  `json:"release_id"`
 }
 type Versions struct {
-	Versions  []Version                   `json:"versions"`
-	ReadAt    time.Time                   `json:"read_at"`
-	Bootstrap map[string]BootstrapVersion `json:"bootstrap,omitempty"`
+	Versions          []Version                   `json:"versions"`
+	ReadAt            time.Time                   `json:"read_at"`
+	Bootstrap         map[string]BootstrapVersion `json:"bootstrap,omitempty"`
+	ManagementUpdate  *ManagementUpdateVersion    `json:"management_update,omitempty"`
+	ManagementUpdates []ManagementUpdateVersion   `json:"management_updates,omitempty"`
+}
+type ManagementUpdateVersion struct {
+	NodeRelease       string `json:"node_release"`
+	SourceNodeRelease string `json:"source_node_release"`
+	CoreVersion       string `json:"core_version,omitempty"`
 }
 type BootstrapVersion struct {
 	NodeRelease string `json:"node_release"`
@@ -63,15 +70,30 @@ func listVersions(coreType string) Versions {
 			ReleaseID:    r.ReleaseID,
 		})
 	}
-	return Versions{Versions: versions, ReadAt: time.Now().UTC()}
+	result := Versions{Versions: versions, ReadAt: time.Now().UTC()}
+	if coreType == catalog.SingBox {
+		for _, pair := range catalog.ManagementUpdatePairs() {
+			option := ManagementUpdateVersion{NodeRelease: pair.NodeRelease, SourceNodeRelease: pair.SourceNodeRelease}
+			if pair.NodeRelease == catalog.LegacyManagementUpdateNodeRelease {
+				legacy := option
+				result.ManagementUpdate = &legacy
+			}
+			option.CoreVersion = pair.CoreVersion
+			result.ManagementUpdates = append(result.ManagementUpdates, option)
+		}
+	}
+	return result
 }
 
-func NormalizeVersion(v string) (string, error) {
+func NormalizeVersion(coreType, v string) (string, error) {
 	version := strings.TrimPrefix(v, "v")
-	if _, ok := catalog.Lookup(catalog.Xray, version); ok {
+	if _, ok := catalog.Lookup(coreType, version); ok {
 		return version, nil
 	}
-	return "", derrors.New(derrors.CodeInvalid, "unsupported exact Xray target version")
+	if coreType == catalog.Xray {
+		return "", derrors.New(derrors.CodeInvalid, "unsupported exact Xray target version")
+	}
+	return "", derrors.New(derrors.CodeInvalid, "unsupported exact Core target version")
 }
 
 func GetOfficialVersions(ctx context.Context, client *http.Client) (OfficialVersions, error) {

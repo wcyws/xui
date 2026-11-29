@@ -1,7 +1,8 @@
 import { isLosslessNumber, parse, stringify } from 'lossless-json';
 import type { DraftCore } from '../../api';
+import { defaultSingBoxDraftVersion } from './coreVersionFields';
 
-function readCore(text: string): (Partial<DraftCore> & Record<string, unknown>) | null {
+export function readCore(text: string): (Partial<DraftCore> & Record<string, unknown>) | null {
   try {
     const value = parse(text);
     if (!value || typeof value !== 'object' || Array.isArray(value) || isLosslessNumber(value)) return null;
@@ -36,14 +37,22 @@ export function CoreSettingsForm({ coreText, disabled, onChange }: {
     <legend>内核配置</legend>
     <div className="core-settings__fields">
       <label>内核类型
-        <select value={core_type} onChange={event => update('core_type', event.target.value)}>
+        <select aria-label="内核类型" value={core_type} onChange={event => {
+          const nextType = event.target.value;
+          if (nextType === 'sing-box') {
+            onChange(stringify({ ...core, core_type: nextType, target_version: defaultSingBoxDraftVersion, api_address }, null, 2)!);
+          } else {
+            onChange(stringify({ ...core, core_type: nextType, target_version: core_type === 'sing-box' ? '' : target_version, api_address }, null, 2)!);
+          }
+        }}>
           <option value="">请选择内核</option>
           <option value="xray">Xray</option>
-          {core_type && core_type !== 'xray' && <option value={core_type}>{core_type}</option>}
+          <option value="sing-box">sing-box</option>
+          {core_type && core_type !== 'xray' && core_type !== 'sing-box' && <option value={core_type}>{core_type}</option>}
         </select>
       </label>
-      <label>Xray 目标版本
-        <input aria-label="Xray 目标版本" value={target_version} onChange={event => update('target_version', event.target.value)} spellCheck={false} />
+      <label>{core_type === 'sing-box' ? 'sing-box 目标版本' : 'Xray 目标版本'}
+        <input aria-label={core_type === 'sing-box' ? 'sing-box 目标版本' : 'Xray 目标版本'} value={target_version} readOnly={core_type === 'sing-box'} onChange={event => update('target_version', event.target.value)} spellCheck={false} />
       </label>
       <label>内核 API 地址
         <input value={api_address} onChange={event => update('api_address', event.target.value)} spellCheck={false} />

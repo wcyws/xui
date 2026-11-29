@@ -59,7 +59,7 @@ func ExportRawLinks(endpoints []PreparedEndpoint) (ExportResult, error) {
 			switch e.Row.Protocol {
 			case "vless":
 				link, reason, err = RenderVLESS(e)
-			case "hysteria":
+			case "hysteria", "hysteria2":
 				link, reason, err = RenderHysteria2(e)
 			default:
 				reason = unsupported(e.Path + ".protocol")

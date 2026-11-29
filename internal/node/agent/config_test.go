@@ -105,7 +105,7 @@ func TestLoadAgentConfigRejectsInvalidFilesWithStableContext(t *testing.T) {
 		{name: "non-positive duration", contents: `{"traffic_interval":"0s",` + validCore + `}`, wantField: "traffic_interval"},
 		{name: "empty state path", contents: `{"state_db_path":"",` + validCore + `}`, wantField: "state_db_path"},
 		{name: "empty IPC path", contents: `{"ipc_socket_path":" ",` + validCore + `}`, wantField: "ipc_socket_path"},
-		{name: "unsupported core", contents: `{"core":{"type":"sing-box","api_address":"127.0.0.1:10085"}}`, wantField: "core.type"},
+		{name: "unsupported core", contents: `{"core":{"type":"unsupported","api_address":"127.0.0.1:10085"}}`, wantField: "core.type"},
 		{name: "non-loopback API", contents: `{"core":{"type":"xray","api_address":"0.0.0.0:10085"}}`, wantField: "core.api_address"},
 		{name: "missing API port", contents: `{"core":{"type":"xray","api_address":"127.0.0.1"}}`, wantField: "core.api_address"},
 		{name: "invalid API port", contents: `{"core":{"type":"xray","api_address":"127.0.0.1:0"}}`, wantField: "core.api_address"},

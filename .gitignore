@@ -1,3 +1,7 @@
 /reference_projects/*
 !/reference_projects/.gitkeep
 .serena/
+
+# Source Compose project settings and paired Controller state.
+/.env
+/data/

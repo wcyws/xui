@@ -2,7 +2,7 @@ import type { DraftExportAttachment, DraftExportFormat, DraftImportFormat } from
 import type { CommandPreset, CommandPresetInput, CommandPresetDelete } from './types';
 import type { CFXHTTPPreset, CFXHTTPPresetInput, HostnameBindingInput } from '../features/certificates/types';
 import type { DNSRecords, DNSUpsertInput } from './types';
-import type { CoreVersions, OfficialCoreVersions, VersionedCore } from './types';
+import type { CoreServiceLogs, CoreVersions, InstalledCoreFiles, OfficialCoreVersions, VersionedCore } from './types';
 import type { WARPImportInput, WARPParameters } from './types';
 import type { RelayView, RelayCreate, RelayConnection, RelayMutation } from './types';
 import type { CloudflareProvider, CreateCloudflareProvider, CertificateHostname, CreateCertificateHostname, CertificateProfile, CreateCertificateProfile, CertificateStatus } from './types';
@@ -79,7 +79,9 @@ export interface ApiClient {
   buildCFXHTTPPreset(nodeId: string, input: CFXHTTPPresetInput, signal?: AbortSignal): Promise<Result<CFXHTTPPreset>>;
   getCoreVersions(core?: VersionedCore, purpose?: 'bootstrap'): Promise<Result<CoreVersions>>;
   getOfficialCoreVersions(core?: VersionedCore): Promise<Result<OfficialCoreVersions>>;
-  installCore(nodeId: string, version: string): Promise<Result<TaskRecord>>;
+  getInstalledCoreFiles(nodeId: string, core: VersionedCore): Promise<Result<InstalledCoreFiles>>;
+  installCore(nodeId: string, version: string, core?: VersionedCore): Promise<Result<TaskRecord>>;
+  updateNodeManagement(nodeId: string, nodeRelease: string): Promise<Result<TaskRecord>>;
   listRelays(): Promise<Result<RelayView[]>>;
   createRelay(input: RelayCreate): Promise<Result<RelayMutation>>;
   updateRelay(id: string, patch: Partial<RelayConnection>): Promise<Result<RelayMutation>>;
@@ -161,6 +163,7 @@ export interface ApiClient {
   getNodeDetail(id: string): Promise<Result<SavedNodeDetail>>;
   listNodes(): Promise<Result<NodeSummary[]>>;
   listAvailableKernels(nodeId: string): Promise<Result<KernelPackage[]>>;
+  getCoreServiceLogs(nodeId: string, core: VersionedCore): Promise<Result<CoreServiceLogs>>;
   installKernel(nodeId: string, selection: KernelPackage): Promise<Result<TaskRecord>>;
   getKernelDefault(nodeId: string): Promise<Result<KernelDefaultState>>;
   setDefaultKernel(nodeId: string, selection: KernelDefaultSelection): Promise<Result<TaskRecord>>;

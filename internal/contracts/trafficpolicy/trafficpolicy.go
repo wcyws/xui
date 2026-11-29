@@ -34,6 +34,17 @@ type TrafficPolicyDocument struct {
 	NodeQuotaBytes      *int64                   `json:"node_quota_bytes,omitempty"`
 	ClientEligibilities []ClientEligibility      `json:"client_eligibilities,omitempty"`
 	InboundMemberships  []InboundMembership      `json:"inbound_memberships,omitempty"`
+
+	// Matching scope is carried only in memory from the explicit sing-box
+	// Core discriminator. It is not a field of the policy wire or storage.
+	singBoxMatched bool
+}
+
+// WithSingBoxMatchedScope is for the matched-policy producer with a confirmed
+// sing-box compiled Core. Copies retain the scope through pure evaluation.
+func (d TrafficPolicyDocument) WithSingBoxMatchedScope() TrafficPolicyDocument {
+	d.singBoxMatched = true
+	return d
 }
 
 // ClientEligibility is one center B decision for a compiled client identity.
@@ -142,7 +153,8 @@ func (d TrafficPolicyDocument) validateMatched() error {
 		if membership.InboundID != d.InboundIdentities[i].ObjectID {
 			return fmt.Errorf("inbound_memberships[%d].inbound_id does not match inbound_identities", i)
 		}
-		if membership.Protocol != "vless" && membership.Protocol != "hysteria" {
+		if membership.Protocol != "vless" && membership.Protocol != "hysteria" &&
+			!(d.singBoxMatched && membership.Protocol == "hysteria2") {
 			return fmt.Errorf("inbound_memberships[%d].protocol is invalid", i)
 		}
 		if membership.ClientIDs == nil {
@@ -287,7 +299,7 @@ func (m NodeUsageMode) Valid() bool {
 	}
 }
 
-// MarshalJSON emits exactly four or seven required fields, including empty
+// MarshalJSON emits exactly four, seven or nine required fields, including empty
 // arrays, and rejects invalid typed documents.
 func (d TrafficPolicyDocument) MarshalJSON() ([]byte, error) {
 	if err := d.Validate(); err != nil {
@@ -344,9 +356,22 @@ func (d TrafficPolicyDocument) MarshalJSON() ([]byte, error) {
 	})
 }
 
-// UnmarshalJSON strictly decodes exactly four or seven fields without
+// UnmarshalJSON strictly decodes the original four-, seven- or nine-field wire without
 // accepting partial matched policies or trailing JSON values.
 func (d *TrafficPolicyDocument) UnmarshalJSON(data []byte) error {
+	return d.decodeJSON(data, false)
+}
+
+// DecodeSingBoxMatchedPolicy uses the same strict wire decoder after the
+// receiving Node has established the sing-box Bundle target. Normal JSON
+// decoding remains unscoped, including when reusing a previous value.
+func DecodeSingBoxMatchedPolicy(data []byte) (TrafficPolicyDocument, error) {
+	var d TrafficPolicyDocument
+	err := d.decodeJSON(data, true)
+	return d, err
+}
+
+func (d *TrafficPolicyDocument) decodeJSON(data []byte, singBoxMatched bool) error {
 	if d == nil {
 		return errors.New("traffic policy document must not be nil")
 	}
@@ -393,6 +418,7 @@ func (d *TrafficPolicyDocument) UnmarshalJSON(data []byte) error {
 		ClientIdentities:   clients,
 		InboundIdentities:  inbounds,
 		OutboundIdentities: outbounds,
+		singBoxMatched:     singBoxMatched,
 	}
 	if full {
 		var quota *int64

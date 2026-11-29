@@ -15,11 +15,22 @@ import (
 	"regexp"
 	"strings"
 	"time"
+
+	catalog "github.com/wcyws/xui/internal/contracts/coreversions"
 )
 
 const productRepository = "wcyws/xui-releases"
 
 var releaseTagPattern = regexp.MustCompile(`^v[0-9]+\.[0-9]+\.[0-9]+(?:[-.][A-Za-z0-9.-]+)?$`)
+
+func validBootstrapReleaseTag(tag string) bool {
+	if releaseTagPattern.MatchString(tag) {
+		return true
+	}
+	// The distinct tag is outside the legacy Xray/DD release grammar, including on older centers.
+	return catalog.AllowsBootstrapNodeRelease(catalog.SingBox, "1.14.6", tag, true)
+}
+
 var digestPattern = regexp.MustCompile(`^[0-9a-f]{64}$`)
 var commitPattern = regexp.MustCompile(`^[0-9a-f]{40}$`)
 
@@ -75,10 +86,21 @@ type releaseManifest struct {
 // Resolve accepts only the fixed product repository's explicit, public tag.
 // API digests and a manifest bound to the resolved Git tag are all mandatory.
 func (r *GitHubResolver) Resolve(ctx context.Context, tag string) (Release, error) {
-	var out Release
-	if !releaseTagPattern.MatchString(tag) {
-		return out, errors.New("invalid exact release tag")
+	if !validBootstrapReleaseTag(tag) {
+		return Release{}, errors.New("invalid exact release tag")
 	}
+	return r.resolve(ctx, tag)
+}
+
+func (r *GitHubResolver) ResolveManagementUpdate(ctx context.Context, tag string) (Release, error) {
+	if _, ok := catalog.LookupManagementUpdate(tag); !ok {
+		return Release{}, errors.New("invalid exact management update tag")
+	}
+	return r.resolve(ctx, tag)
+}
+
+func (r *GitHubResolver) resolve(ctx context.Context, tag string) (Release, error) {
+	var out Release
 	base := "https://api.github.com/repos/" + productRepository
 	var release struct {
 		ID     int64          `json:"id"`

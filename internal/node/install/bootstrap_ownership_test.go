@@ -84,3 +84,35 @@ func TestBootstrapRetryBeforeMarkerKeepsOriginalAssociation(t *testing.T) {
 		t.Fatalf("lost retry root: %s", owner.TaskID)
 	}
 }
+
+func TestSingBoxBootstrapRejectsUnownedInstallationsUnderLock(t *testing.T) {
+	for _, version := range []string{"1.14.4", "1.14.5"} {
+		t.Run(version, func(t *testing.T) {
+			root := t.TempDir()
+			binary := "/opt/xui/cores/sing-box/" + version + "/sing-box"
+			full := filepath.Join(root, binary)
+			for _, dir := range []string{filepath.Join(root, "run"), filepath.Dir(full)} {
+				if err := os.MkdirAll(dir, 0755); err != nil {
+					t.Fatal(err)
+				}
+			}
+			paths := install.BootstrapCorePaths("sing-box", "1.14.5")
+			owner, err := install.BeginBootstrap(root, "original", "", "juniper", "plan", paths...)
+			if err != nil {
+				t.Fatal(err)
+			}
+			owner.Close()
+			if err := os.WriteFile(full, []byte("unowned"), 0755); err != nil {
+				t.Fatal(err)
+			}
+			owner, err = install.BeginBootstrap(root, "retry", "original", "juniper", "plan", paths...)
+			if err == nil {
+				owner.Close()
+				t.Fatal("retry accepted an unowned executable")
+			}
+			if !strings.Contains(err.Error(), "existing_installation_conflict: "+binary) {
+				t.Fatal(err)
+			}
+		})
+	}
+}

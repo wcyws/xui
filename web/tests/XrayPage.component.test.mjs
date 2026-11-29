@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import React from 'react';
 import { MemoryRouter, Routes, Route, useNavigate } from 'react-router-dom';
@@ -18,7 +19,139 @@ try {
   const { XrayPage } = await vite.ssrLoadModule('/src/pages/XrayPage.tsx');
   const { ApiProvider } = await vite.ssrLoadModule('/src/api/context.tsx');
   const { restApiClient } = await vite.ssrLoadModule('/src/api/restApiClient.ts');
-  if (process.env.XUI_DRAFT_EXPORT_ONLY === '1') {
+  if (process.env.XUI_SINGBOX_TLS_ONLY === '1') {
+    // Only HTTP transport is simulated here; when supplied, the readback and
+    // three validation outcomes are actual router/SQLite/SSH proof artifacts.
+    const timestamp = '2026-11-25T08:12:34Z';
+    const targetProof = process.env.XUI_TLS_TARGET_PROOF_DIR;
+    const proof = name => parse(readFileSync(`${targetProof}/${name}`, 'utf8'));
+    const view = targetProof ? proof('draft-view.json') : process.env.XUI_TLS_REOPEN_FROM ? parse(readFileSync(process.env.XUI_TLS_REOPEN_FROM, 'utf8')) : {
+      draft: { node_id: 'tls-page-node', draft_version: 7, created_at: timestamp, updated_at: timestamp, last_applied_revision: '',
+        document: { schema_version: 'xui-draft/v1', core: { core_type: 'sing-box', target_version: '1.14.4', api_address: '127.0.0.1:23110' },
+          inbounds: [{ id: 'ib-orchid', tag: 'orchid-page', protocol: 'vless', port: 23109, listen: '127.0.0.1', default_outbound_id: 'ob-orchid',
+            protocol_config: { decryption: 'none' }, advertised_address: 'orchid-page.example.test', transport: { Kind: 'raw', Raw: {} },
+            security: { Kind: 'tls', TLS: { ServerName: 'orchid-page.example.test', Certificates: [{ certificateFile: '/srv/node-orchid/page.crt', keyFile: '/srv/node-orchid/page.key', usage: 'encipherment' }] } } }],
+          outbounds: [{ id: 'ob-orchid', tag: 'orchid-direct', protocol: 'freedom' }], raw_patch: { present: false, value: null } } }, node_clients: [],
+    };
+    let stored = view.draft;
+    const nodeId = stored.node_id;
+    const path = `/api/v1/nodes/${encodeURIComponent(nodeId)}/draft`;
+    const validationError = process.env.XUI_TLS_VALIDATE_ERROR_FROM ? parse(readFileSync(process.env.XUI_TLS_VALIDATE_ERROR_FROM, 'utf8')) : {
+      code: 'UNAVAILABLE', message: 'TLS 证书与私钥路径指向目标节点文件，本次未能在所选节点执行 sing-box 1.14.4 官方校验。',
+    };
+    const calls = [];
+    const response = (data, status = 200) => new Response(stringify(data), { status });
+    const envelope = data => ({ ok: true, request_id: 'tls-page-proof', data });
+    const passed = targetProof ? proof('paired-response.json') : envelope({ valid: true, findings: [] });
+    const rejected = targetProof ? proof('wrong-key-response.json') : envelope({ valid: false, findings: [{
+      severity: 'error', code: 'singbox.config_rejected', path: 'config', message: '所选节点的 sing-box 1.14.4 官方校验拒绝本次编译配置。',
+    }] });
+    const unavailable = targetProof ? proof('missing-binary-response.json') : { ok: false, request_id: 'tls-node-check-unavailable', error: validationError };
+    let validationResponse = passed;
+    globalThis.fetch = async (url, options) => {
+      calls.push([url, options]);
+      if (url === '/api/v1/nodes') return response(envelope([{ id: nodeId, alias: 'Orchid', host: 'example.test', ssh_port: 22,
+        credential_id: 'fixture', created_at: timestamp, updated_at: timestamp }]));
+      if (url === '/api/v1/core/versions?core=sing-box') return response(envelope({ versions: [], read_at: timestamp }));
+      if (url === path && options.method === 'GET') return response(envelope({ draft: stored, node_clients: view.node_clients }));
+      if (url === path && options.method === 'PATCH') {
+        stored = { ...stored, draft_version: Number(stored.draft_version) + 1, document: { ...stored.document, ...parse(options.body) } };
+        return response(envelope(stored));
+      }
+      assert.equal(url, `${path}/validate`);
+      assert.equal(options.method, 'POST');
+      assert.equal(options.body, '{}');
+      return response(validationResponse, validationResponse.ok ? 200 : 503);
+    };
+    const mount = async () => act(async () => {
+      renderer = create(React.createElement(ApiProvider, { client: restApiClient },
+        React.createElement(MemoryRouter, { initialEntries: [`/nodes/${encodeURIComponent(nodeId)}/xray`], future: { v7_startTransition: true, v7_relativeSplatPath: true } },
+          React.createElement(Routes, null, React.createElement(Route, { path: '/nodes/:nodeId/xray', element: React.createElement(XrayPage) })))));
+    });
+    const control = (label, type = 'input') => renderer.root.findAllByType('label').find(row => row.children[0] === label)?.findByType(type);
+    const button = label => renderer.root.findAllByType('button').find(row => row.children.includes(label));
+    const click = async label => {
+      assert.equal(button(label).props.disabled ?? false, false, label);
+      await act(async () => { await button(label).props.onClick(); });
+    };
+    await mount();
+    const original = stored.document.inbounds[0];
+    const originalCert = original.security.TLS.Certificates[0];
+    const hy2 = original.protocol === 'hysteria2';
+    assert.equal(control('入站协议', 'select').props.value, original.protocol);
+    assert.equal(control('入站协议', 'select').props.disabled, true);
+    assert.equal(control('传输方式', 'select').props.value, original.transport.Kind);
+    if (original.transport.Kind === 'ws') assert.equal(control('WebSocket 路径').props.value, original.transport.WS.Path);
+    if (original.transport.Kind === 'grpc') assert.equal(control('gRPC 服务名').props.value, original.transport.GRPC.ServiceName);
+    assert.equal(control('安全方式', 'select').props.value, 'tls');
+    if (hy2) {
+      assert.equal(control('传输方式', 'select').props.disabled, true);
+      assert.equal(control('安全方式', 'select').props.disabled, true);
+      assert.match(JSON.stringify(renderer.toJSON()), /Hysteria2.*QUIC.*UDP/);
+    }
+    assert.equal(control('证书文件路径').props.value, originalCert.certificateFile);
+    assert.equal(control('私钥文件路径').props.value, originalCert.keyFile);
+    const count = calls.length;
+    const nextCert = originalCert.certificateFile + '.edited';
+    await act(async () => control('证书文件路径').props.onChange({ target: { value: nextCert } }));
+    assert.equal(calls.length, count);
+    await click('更新本地草稿');
+    assert.equal(calls.length, count);
+    assert.equal(stored.document.inbounds[0].security.TLS.Certificates[0].certificateFile, originalCert.certificateFile);
+    await click('保存草稿');
+    assert.equal(calls.at(-1)[0], path);
+    assert.equal(calls.at(-1)[1].method, 'PATCH');
+    const expected = [{ ...original, security: { ...original.security, TLS: { ...original.security.TLS, Certificates: [{ ...originalCert, certificateFile: nextCert }] } } }];
+    assert.deepEqual(Object.keys(parse(calls.at(-1)[1].body)), ['inbounds']);
+    assert.equal(stringify(stored.document.inbounds), stringify(expected));
+    await act(async () => renderer.unmount());
+    await mount();
+    assert.equal(control('安全方式', 'select').props.value, 'tls');
+    assert.equal(control('证书文件路径').props.value, nextCert);
+    assert.equal(control('私钥文件路径').props.value, originalCert.keyFile);
+    const markup = () => JSON.stringify(renderer.toJSON());
+    assert.doesNotMatch(markup(), /节点读取失败|Xray 配置读取失败/);
+    assert.match(markup(), /仅保存引用，不上传证书或私钥/);
+    assert.match(markup(), /保存草稿后.*校验已保存草稿.*所选节点/);
+    assert.doesNotMatch(markup(), /节点侧官方校验暂不可用/);
+
+    // Replay the exact production saved state and actual responses, even if
+    // the page's previous readback has become stale. A local form edit must
+    // not be sent as the validation input or decide the execution location.
+    if (targetProof) stored = view.draft;
+    const saved = stringify(stored);
+    const afterSave = calls.length;
+    if (hy2) {
+      await act(async () => control('证书文件路径').props.onChange({ target: { value: nextCert + '.unsaved' } }));
+    } else {
+      await act(async () => control('安全方式', 'select').props.onChange({ target: { value: 'none' } }));
+    }
+    await click('更新本地草稿');
+    assert.equal(calls.length, afterSave);
+    await click('校验已保存草稿');
+    assert.match(markup(), /草稿校验通过/);
+    assert.match(markup(), /后端本次读取的已保存目标版本.*TLS.*所选节点.*无 TLS.*中心/);
+    assert.doesNotMatch(markup(), /sing-box 1\.14\.[45] 官方校验通过/);
+    assert.doesNotMatch(markup(), /所选节点官方校验通过|草稿操作失败/);
+    validationResponse = rejected;
+    await click('校验已保存草稿');
+    assert.match(markup(), /sing-box 官方校验拒绝/);
+    assert.ok(markup().includes(rejected.data.findings[0].message));
+    assert.doesNotMatch(markup(), /草稿校验通过|草稿操作失败/);
+    validationResponse = unavailable;
+    await click('校验已保存草稿');
+    assert.match(markup(), /草稿操作失败/);
+    assert.ok(markup().includes(unavailable.error.message));
+    assert.doesNotMatch(markup(), /草稿校验通过|模型校验通过|sing-box 官方校验拒绝/);
+    assert.equal(renderer.root.findAll(entry => entry.props['aria-label'] === '已保存草稿校验').length, 0);
+    validationResponse = passed;
+    await click('校验已保存草稿');
+    assert.match(markup(), /草稿校验通过/);
+    assert.doesNotMatch(markup(), /草稿操作失败/);
+    assert.equal(button('编译已保存草稿').props.disabled, false);
+    assert.equal(stringify(stored), saved);
+    console.log(`sing-box ${original.transport.Kind} TLS page: Save/reopen, saved-only validation → pass/reject/unavailable/pass with stale results cleared (HTTP transport simulated${targetProof ? ', actual production response artifacts' : ''}): PASS`);
+  } else if (process.env.XUI_DRAFT_EXPORT_ONLY === '1') {
     const { runDraftExportPageTest } = await import('./DraftExport.component.test.mjs');
     await runDraftExportPageTest(vite);
   } else if (process.env.XUI_CFXHTTP_ONLY === '1') {
@@ -159,6 +292,7 @@ try {
   assert.deepEqual(calls, [['/api/v1/nodes', { method: 'GET' }]]);
   await act(async () => { renderer.root.findAllByType('select').find((entry) => entry.props['aria-label'] === '已保存节点').props.onChange({ target: { value: nodeId } }); });
   assert.deepEqual(calls[1], [path, { method: 'GET', signal: undefined }]);
+  assert.doesNotMatch(markup(), /节点读取失败|Xray 配置读取失败/);
   assert.match(markup(), /old-applied-id/);
   assert.match(markup(), /stable-stat/);
   assert.match(area('raw_patch').props.value, /9007199254740993123/);
@@ -193,6 +327,21 @@ try {
     assert.deepEqual(stored.document.core, expectedCore);
     await click('重新读取已保存草稿');
     assert.equal(coreVersion().props.value, '26.9.9');
+    failRead = true;
+    await click('重新读取已保存草稿');
+    assert.match(markup(), /草稿操作失败.*req-failure/);
+    failRead = false;
+    await click('重新读取已保存草稿');
+    assert.doesNotMatch(markup(), /草稿操作失败/);
+    const snapshotClient = Object.assign(Object.create(restApiClient), {
+      getNode: async id => ({ ok: true, value: { ...nodes[0], id, name: '节点快照 Alpha', address: 'example.test', region: '', online: true, health: 'healthy', inboundCount: 0 } }),
+      getXrayConfig: async () => ({ ok: false, error: { phase: 'network', cause: 'unreachable', message: '快照来源读取失败' } }),
+    });
+    await act(async () => swapClient(snapshotClient));
+    assert.match(markup(), /节点快照 Alpha/);
+    assert.match(markup(), /Xray 配置读取失败.*快照来源读取失败/);
+    await act(async () => swapClient(restApiClient));
+    assert.doesNotMatch(markup(), /节点快照 Alpha|Xray 配置读取失败/);
     await act(async () => renderer.unmount());
     stored.document.core = { core_type: '', target_version: '', api_address: '' };
     await mount(`/nodes/${encodeURIComponent(nodeId)}/xray`);
@@ -2214,7 +2363,7 @@ try {
   await mount(`/nodes/${encodeURIComponent(nodeId)}/xray`);
   assert.match(area('core').props.value, /edited-version/);
   assert.match(area('raw_patch').props.value, /9007199254740993123/);
-  assert.match(markup(), /Xray 配置读取失败/);
+  assert.doesNotMatch(markup(), /节点读取失败|Xray 配置读取失败/);
   await act(async () => renderer.unmount());
 
   stored.document.outbounds = parse(submittedProxy);
