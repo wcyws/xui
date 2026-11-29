@@ -36,7 +36,7 @@ const (
 	// EventRouterBuilt identifies the single construction-time router log.
 	EventRouterBuilt = "HTTP_ROUTER_BUILT"
 
-	routerRouteCount = 111
+	routerRouteCount = 115
 )
 
 // Services is the caller-owned dependency bundle for BuildRouter. It contains
@@ -62,6 +62,7 @@ type Services struct {
 	NodeProber                 nodehttp.NodeProber
 	ProviderCleaner            systemopshttp.ProviderCleaner
 	NetworkTuner               systemopshttp.NetworkTuner
+	RouteTuner                 systemopshttp.RouteTuner
 	CustomCommandRunner        systemopshttp.CustomCommandRunner
 	CommandPresets             *domainsystemops.CommandPresetService
 	SystemUpgrader             systemopshttp.SystemUpgrader
@@ -155,6 +156,10 @@ func BuildRouter(services Services) http.Handler {
 	api.Handle("GET /api/v1/traffic/client-history", dashboardhttp.NewClientTrafficHistoryHandler(services.ClientTrafficHistoryReader))
 	api.Handle("GET /api/v1/nodes/{id}/system/services/remove", systemopshttp.NewProviderCleanupHandler(services.ProviderCleaner))
 	api.Handle("POST /api/v1/nodes/{id}/system/services/remove", systemopshttp.NewProviderCleanupHandler(services.ProviderCleaner))
+	api.Handle("POST /api/v1/system/route-tuning/preview", systemopshttp.NewRouteTuningPreviewHandler(services.RouteTuner))
+	api.Handle("POST /api/v1/nodes/{id}/system/route-tuning", systemopshttp.NewRouteTuningApplyHandler(services.RouteTuner))
+	api.Handle("GET /api/v1/nodes/{id}/system/route-tuning/{taskID}/restore", systemopshttp.NewRouteTuningRestorePreviewHandler(services.RouteTuner))
+	api.Handle("POST /api/v1/nodes/{id}/system/route-tuning/{taskID}/restore", systemopshttp.NewRouteTuningRestoreHandler(services.RouteTuner))
 	api.Handle("POST /api/v1/nodes/{id}/system/tuning", systemopshttp.NewNetworkTuningHandler(services.NetworkTuner))
 	api.Handle("POST /api/v1/nodes/{id}/commands", systemopshttp.NewCustomCommandHandler(services.CustomCommandRunner))
 	commandPresets := systemopshttp.NewCommandPresetsHandler(services.CommandPresets)

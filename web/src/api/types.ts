@@ -1067,6 +1067,94 @@ export type SystemUpgradeMode = 'upgrade' | 'dist-upgrade';
 
 export type NetworkTuningPreset = 'bbr-fq-tfo';
 
+export const routeTuningKeys = [
+  'net.core.default_qdisc', 'net.ipv4.tcp_congestion_control',
+  'net.ipv4.tcp_wmem', 'net.ipv4.tcp_rmem', 'net.core.wmem_max', 'net.core.rmem_max',
+  'net.ipv4.tcp_notsent_lowat', 'net.ipv4.tcp_mtu_probing', 'net.ipv4.tcp_slow_start_after_idle',
+] as const;
+export type RouteTuningSettings = Record<typeof routeTuningKeys[number], string>;
+export type RouteTuningMode = 'direct' | 'proxy' | 'dnat';
+export type RouteTuningWindow = { kind: 'small' | 'large' | 'unlimited' | 'unknown' } | { kind: 'exact'; bytes: number };
+export interface RouteTuningHop { rtt_ms: number; loss_percent: number }
+export interface RouteTuningNode { node_id: string; port_mbps: number; memory_mib: number; congestion: 'bbr' | 'cubic' }
+export interface RouteTuningInput {
+  mode: RouteTuningMode;
+  client_mbps: number;
+  client_window: RouteTuningWindow;
+  first_hop: RouteTuningHop;
+  server: RouteTuningNode;
+  second_hop?: RouteTuningHop;
+  relay?: RouteTuningNode;
+}
+
+export type RouteTuningDirection = 'client_to_server' | 'client_to_relay' | 'relay_to_server' | 'end_to_end';
+export type RouteTuningRateSource = 'client' | 'relay' | 'server';
+export interface RouteTuningLink extends RouteTuningHop {
+  direction: RouteTuningDirection;
+  mbps: number;
+  bandwidth_limits: RouteTuningRateSource[];
+  bdp_bytes: number;
+}
+export interface RouteTuningBuffer {
+  link: RouteTuningDirection;
+  bdp_bytes: number;
+  max_bytes: number;
+  limit: 'bdp' | 'memory' | 'maximum' | 'minimum';
+}
+export interface RouteTuningTarget {
+  node_id: string;
+  alias: string;
+  address: string;
+  role: 'relay' | 'server';
+  send: RouteTuningBuffer | null;
+  receive: RouteTuningBuffer | null;
+  settings: RouteTuningSettings | null;
+}
+export interface RouteTuningFile {
+  state: string;
+  content_base64: string | null;
+}
+export interface RouteTuningRestorePlan {
+  preview_id: string;
+  original_task_id: string;
+  node_id: string;
+  alias: string;
+  address: string;
+  original_address: string;
+  settings: RouteTuningSettings;
+  persistence_path: string;
+  original_file: RouteTuningFile;
+}
+export interface RouteTuningObservation {
+  observed_at: string;
+  kernel_release: string | null;
+  values: Record<typeof routeTuningKeys[number], string | null>;
+  complete: boolean;
+}
+export interface RouteTuningResult {
+  node_id: string;
+  alias: string;
+  address: string;
+  original_task_id?: string;
+  settings: RouteTuningSettings;
+  outcome: 'queued' | 'applied' | 'restored' | 'failed' | 'partial' | 'unknown';
+  exit_code: number | null;
+  before: RouteTuningObservation | null;
+  after: RouteTuningObservation | null;
+  persistence: { path: string; status: string; before: RouteTuningFile | null; after: RouteTuningFile | null };
+  error_code?: string;
+}
+export interface RouteTuningPlan {
+  preview_id: string;
+  mode: RouteTuningMode;
+  client_window: RouteTuningWindow;
+  window_max_mbps: number | null;
+  links: RouteTuningLink[];
+  targets: RouteTuningTarget[];
+  persistence_path: string;
+}
+
+
 export interface CleanupPackageID { name: string; architecture: string }
 export interface CleanupSelection { services: string[]; packages: CleanupPackageID[] }
 export interface CleanupRequest extends CleanupSelection { snapshot: string }
