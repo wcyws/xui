@@ -31,6 +31,14 @@ SystemPage → NetworkTuningPanel → ApiClient/REST → 原 systemops HTTP adap
 - PM 先于派工独立固定不同输入、三拓扑逐端的九值/条件；不以 W 结果反算。开发入口先证真实嵌入 System 与本地推导、确认取消零执行、旧预设；归还真实节点的阶段再由 PM 用独立浏览器和获准可恢复节点，独立取原九值和文件态、一次确认、按 ID 追实际运行及持久回读、另点恢复并比对原值/原文件。真实端点多于可用时分时实测，按实际覆盖报告。独立材料与目标身份、终态/缺项由 PM 保管。只读预览不证明写入，参考生成不证明 XUI 应用。应用、恢复及当期整套发布只有各自实证后才可报告。
 - PM 单写本合同、PM00 current、必要接口事实/指南、GitHub PR、与现场有关的独验和合并验收。W 交一项实现并保留原历史，无获准长期债。开发首次可运行的 System 预览及真实绑定给 PM checkpoint，继续同一任务；遇到参考/恢复前提或权限实质差异，报清确切输入、影响、owner 和仍可做的部分。
 
+## 固定实现的独验与界面返修
+
+`6ce9aff4` 的独立中心实测了直连服务器、程序中转机、程序落地机和 DNAT 落地机。两台实际节点分时承担四种角色。四次从 System 确认应用，四次另选同节点当次的原 Task 确认恢复。各端独立 SSH 回读九项，专用文件从缺失到 340 字节再恢复缺失；原三键文件全程缺失。同库同钥重开后，八个准确 ID 各有相同 payload 和 19 条日志，两台原 SSH、服务及两试用已还场。第二跳 ICMP 0/8，实际填入独立同方向 UDP 8/8 的 RTT 与样本丢包。DNAT 核验只作用于落地机上的线路参数。已有专用文件的逐字节恢复为本地开发检查。[直连](https://github.com/wcyws/xui/issues/2328#issuecomment-7252169557) · [两跳三端](https://github.com/wcyws/xui/issues/2328#issuecomment-7252294479)
+
+原 Worker 在本地真实 SSH 上遇到缺少 `net.core.default_qdisc`，保存八个可读值后终止，未尝试改运行值或文件。恢复负控另在开发库构造原应用记录，验证关联和不合格来源拒绝。早期 `06dac367` 的独立预览、方向及确认失效保留原范围。综合 REST 既有命令预设断言在合同基线同样失败。
+
+PM 以固定 `6ce9aff4` 的正常内嵌 System 选程序中转，并把同一已存节点选为两端。预览返回 400，页面只提示“无法生成线路预览”，展开原始错误才显示英文原因。另从成功现场原页面读到 System 的 `queued` 和 Tasks 类型 `node.network.route-tuning.apply`、`node.network.route-tuning.restore`，恢复阶段直接显示 `restored`。按公共简中合同，管理员应能从页面知道需要选择两个不同节点，并用中文识别本项的任务类别、状态、阶段和文件核验结果。保留原 ID、系统键、原始日志与 payload。沿原 W 返修，仅补授权 `web/src/components/taskLabels.ts` 的本项显示映射；其余直接页面、领域提示及验证路径沿上文。用正常内嵌页面证明同节点预览的中文反馈和零写，核应用/恢复标签及原任务读回，按实际差异复用上段现场证明。集成人在唯一 [PR #2329](https://github.com/wcyws/xui/pull/2329) 核最终固定修订、指南及产品合并。
+
 ## 工作区间与联系
 
 W 从 assigned [唯一入口](../../../README.md) 经 Worker route 读本文件、适用 current、上述生产合同和公开源码。W 本任到一项可运行的开发实现与材料交 PM 独验，或先出现无法用原授权解决的路径/恢复依据差异；路由或真实节点数、未知结果、重放、越权、上下文承压触发复核。依据见 [DELIVERY](../../../core/DELIVERY.md#role-的防漂移与交接)。使用 [WORKFLOW 回执与报告](../../../core/CODEX_ROLE_WORKFLOW.md#回执与报告)，消息箱在项目主根 `.local/role-mailbox/state.sqlite3`，稳定上级 PM00-2318。W 默认 Sol 6.2/max、never/full，无 helper。已定来源、计算范围和单节点执行入口，按现行默认档启动；由 PM 独验集成。精确启动、运行、接续与验收见原 Issue 和消息箱。
