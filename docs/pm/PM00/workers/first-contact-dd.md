@@ -1,6 +1,16 @@
-# 首次接入的 Xray 节点手动整盘重装
+# 首次接入的 Xray 节点环境与手动整盘重装
 
 [#2330](https://github.com/wcyws/xui/issues/2330) 由 W00-2330 实现，直接上级 PM00-2318 负责集成、独立实机验收、文档和还场。产品基线 feaf504d；唯一分支 codex/pm00-macvlan-2318，Worker 在 PM 分配的 `/work/xui/.worktrees/w00-first-contact-dd-2330` detached 提交。受影响的现有入口为 C02-F54、C26-F01/F06，C26-F09 继续消费同一管理计划。上层目标仍是从固定 Compose 项目 build，在独立 LAN 浏览器登录中心，首次用 IP/密码接入后持久回访，并手动管理同一 Node。[#2318](https://github.com/wcyws/xui/issues/2318) · [11 月 29 日两段原话](../../../archive/2026-11-21_USER_RESUME_AUTONOMY.md#11-月-29-日上午的部署接入与持久化)
+
+## 普通首次接入的 Debian 系统总线
+
+管理员在 Nodes 只输入 IP 和 root 密码。原首接配对的首次 Task 与另次完成安装均可追溯。该已安装节点的首次显式 Push 在 binding 失败，原 Task 没有底层 stderr。独立同根 GetUnit 因无系统总线失败；人工安装 Debian dbus 及其包依赖并启动总线后，另一 Push 六阶段成功。[原首接](https://github.com/wcyws/xui/issues/2326#issuecomment-7251235813) · [原下发](https://github.com/wcyws/xui/issues/2318#issuecomment-7255133905) · [人工准备后的下发](https://github.com/wcyws/xui/issues/2318#issuecomment-7255254507)
+
+由同一 W00-2330 在既有开发基线 d9abd110 补齐这个管理员操作。沿 ManagedOnboarding → POST nodes/onboard → HandleOnboarding 的已验证密码会话。先完成既有空 Debian 12/13、冲突和端口检查，再在 environment_check 通过目标的系统总线调用 systemd Manager.GetUnit 读取确实已加载的单元。已有可用总线直接使用，缺失时让 Debian 提供并启动系统总线，再以同样调用复核。通过后才继续原管理安装计划；准备失败以原 Task 返回可辨识的实际阶段，保留原登录恢复途径。这样发行下载的独立故障也能和准备结果分别验证。安装后实际消费者是已发行节点的 GetLoadedCore，它从系统总线查询 xray.service 并读取已加载的 typed ExecStart、核进程；安装前用已经加载的基础单元验证相同总线路径。正常 Save 只持久化，另一次显式 Push 才验证该消费者与运行修订。发行/SSH 信任、公共 Bootstrap/DD、已安装节点的 Apply 都沿原合同。
+
+直接复用 XUI 的初始 SSH 会话、原预检、Task 阶段与现有 download.go 中 Debian APT 非交互、最小依赖安装方式。Debian 安装 dbus 时由包管理器解析依赖。参考 Xray-install 的 install_software 检查依赖、缺少才交原包管理器并对失败退出；3x-ui 固定版与上游的 install_base 在 Debian 使用 APT。这里需要实查系统总线实际可用，普通 systemctl show 能走 systemd 私有连接，不能据此判定系统总线可用。两参考都不负责 XUI 的已加载单元/业务修订，其他安装包不纳入。[Xray-install](https://github.com/XTLS/Xray-install/blob/9d3ad49a3294d4c1d042f1fb6a16360b4d1befd1/install-release.sh#L420) · [3x-ui 固定版](https://github.com/MHSanaei/3x-ui/blob/2730e4d071ae7d05225d44930463fccfa89b630e/install.sh#L96) · [3x-ui 上游](https://github.com/MHSanaei/3x-ui/blob/c9a2e0c23714bc33f6f146b1225e01d886422263/install.sh#L164)
+
+本段 W 允许路径为 internal/controller/bootstrap/onboarding.go、同目录可直接执行并 embed 的 onboarding-system-bus.sh，以及直接相关的 internal/controller/app/onboarding_test.go 或 internal/controller/bootstrap/onboarding_system_bus_test.go。提供与生产调用相同的可运行准备材料及命令、正常 caller 接线/直接回归、候选提交和失败边界。独立开发数据只用 W 原目录；首个真实接线证据报 PM。控制端解析发行失败、目标 APT 失败和真实 unit 读取按实际分别记录，不用旧 Plan/人工预装/夹具代一次成功接入。本任 W 至此候选与材料返回，改变 trust、需要私料/现场、超路径或需要改发行即先报 PM。PM 自备新中心 DB/钥、空 Debian、隔离身份与事前预期，对真实 Nodes 请求、原 Task、准备前后和已加载 unit 独验；能达时再核正常 Save、显式 Push 及运行修订与还场。下方 DD 合同及 6113 原开发交付继续由 PM 独验。[整套集成](https://github.com/wcyws/xui/issues/2318)
 
 ## 管理员操作与生产合同
 
