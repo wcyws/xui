@@ -26,6 +26,12 @@
 
 接线由本树已适配的 3x-ui NodeFormModal、Node/Credential/Task creator 与同库事务、AES-GCM SecretCodec、SSHTransport 的 Dialer/VerifyHostKey、Bootstrap 的 ExecutePlan/VerifyBootstrap 及既有任务事件组成。每次接入生成独立 Ed25519 密钥，初始密码只用于该任务的原连接。采用 1Panel 安装公钥后用新 SSH 客户端复核的调用顺序；其默认 HOME 密钥与独立 ssh-copy-id 客户端无法携带 XUI 原 Node 信任版本，因此实际建连、身份保存和指纹核对直接复用 XUI。收紧密码前保有原 root 会话，节点上为本次新建的 sshd 配置安排定时回滚，语法与目标连接条件生效配置通过后 reload；从第二次新密钥握手读到服务端认证方法并执行确认后解除回滚。[1Panel 主机交互](https://github.com/1Panel-dev/1Panel/blob/e7ef35740ccd5ea026e091ee15168a2ba35ab923/frontend/src/views/terminal/host/operate/index.vue) · [1Panel 免密接入](https://github.com/1Panel-dev/1Panel/blob/f179365b812f7c9de96bbf4c3ee5a1cffdf5afea/agent/utils/ssh/passwordless.go) · [3x-ui 节点弹窗](https://github.com/MHSanaei/3x-ui/blob/2730e4d071ae7d05225d44930463fccfa89b630e/frontend/src/pages/nodes/NodeFormModal.tsx)
 
+## 在已有节点继续关闭 SSH 密码登录
+
+原节点已完成管理安装、已验证本节点密钥，首次接入的密码策略与恢复均明确为 restored 时，管理员可以从该节点正常管理页查看原结果并明确选择继续关闭密码登录。页面显示目标和影响。打开页面、测试 SSH、保存节点字段或再次提交首接都保持原语义。成功的空机首接仍自动完成全部步骤。
+
+操作沿同一 Node、原 Credential 和受信端点，由服务端核原 Task 及当前实际状态。重新取已存钥建立独立连接，核对恢复会话和策略现状，仅执行尚缺的密码收紧阶段。重载时等目标 SSH 监听实际恢复再独立建连验证；继续沿既有恢复定时器、确认和还原语义。原失败和配对保留，新操作用可回看的结果关联原 Task；并发点击不重复执行。主机或管理身份已变、旧结果未知时显示实情并保留原信任确认。复用现有任务、连接及结果展示。开发侧交原入口、可复核的成功和恢复证据，PM 另从观察到 restored 的原节点经此入口核新密钥、已知正确口令的真实拒绝及同节点回访。本任接点为这一结果；编辑 IP/端口/密码与下载失败的同节点恢复继续由同一 PM 沿 #2318 衔接。
+
 ## Worker 复验与 PM 接续
 
 本任恢复时核对 5975、5978、5979 与 detached 基线 `c54e16fe`。5979 将现场与终验交还同一直属 PM，原 Worker 继续单写。5978 的独立 SSH 会话、原工作树的生产 caller 和首次失败回执仍可在本树复核。本次续任到同一任务的信任冲突检查、两字段入口回读和固定源码交回。下一接续点是 PM00-2318 用其独立管理身份从原 Compose 页面在获授空 Debian 独验。
