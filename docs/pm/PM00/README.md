@@ -12,7 +12,7 @@ PM00 直属 SUPERVISOR，是从双核源码到管理员实际操作的集成人�
 
 首库 System 有三份独立记录。10,266 B 同文件预检后取消，包内来源与构建源码有差异。10,267 B 来源核准后明确恢复一次，`c001176e` 已装库，终态 failed/partial，两节点贡献 unknown。默认 Compose 从 `3ca844e6` 构建后下载 11,169 B 并选回同一文件预检，来源修订、库摘要及两行密文验证均吻合。[预检取消](https://github.com/wcyws/xui/issues/2318#issuecomment-7250737939) · [明确恢复](https://github.com/wcyws/xui/issues/2318#issuecomment-7250856952) · [默认 Compose 预检](https://github.com/wcyws/xui/issues/2318#issuecomment-7251043832)
 
-同节点恢复与 Compose 来源修订在 `0bd6ee2f` 集成。[部署说明](CONTROLLER_DEPLOYMENT.md#从源码构建-macvlan-中心)给出固定源码取得和管理页操作。手动 TCP 已在固定 `6ce9aff4` 的两台节点上逐端验证应用、按原 Task 恢复和还场；四端实证、开发缺键失败及当前简中反馈返修见[线路调优合同](workers/tcp-route-tuning.md#固定实现的独验与界面返修)。[唯一 PR](https://github.com/wcyws/xui/pull/2329)承接产品集成。手动 DD、UI 导入导出、公共简中 UI、双稳定核正常 Save 与显式 Push 后的实际运行修订及同修订代理，以及整套固定项目默认 Compose 与独立 LAN 浏览器验证，继续由本岗沿 [#2318](https://github.com/wcyws/xui/issues/2318) 独验。
+同节点恢复与 Compose 来源修订在 `0bd6ee2f` 集成。[部署说明](CONTROLLER_DEPLOYMENT.md#从源码构建-macvlan-中心)给出固定源码取得和管理页操作。手动 TCP 已在固定 `6ce9aff4` 的两台节点上逐端验证应用、按原 Task 恢复和还场；`5e3ff143` 的内嵌页面已核同节点中文纠正提示及零写、八个原任务的类别和阶段、payload 和日志。四端实证与开发缺键失败见[线路调优合同](workers/tcp-route-tuning.md#固定实现的独验与界面返修)。[唯一 PR](https://github.com/wcyws/xui/pull/2329)承接产品集成。手动 DD、UI 导入导出、公共简中 UI、双稳定核正常 Save 与显式 Push 后的实际运行修订及同修订代理，以及整套固定项目默认 Compose 与独立 LAN 浏览器验证，继续由本岗沿 [#2318](https://github.com/wcyws/xui/issues/2318) 独验。
 
 ### 管理员流程的现有实现与接线点
 

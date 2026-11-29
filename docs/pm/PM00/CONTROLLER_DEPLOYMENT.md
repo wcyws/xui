@@ -2,12 +2,15 @@
 
 ## 从源码构建 macvlan 中心
 
-使用支持 Linux/amd64 容器的 Docker Engine 和 Compose；复用已有 macvlan 时，Compose 须支持 `!override`（2.24.4 起，本次实测 5.1.3）。构建宿主可访问 Docker Hub、Go/npm、Debian 与 Alpine 软件源及 GitHub 官方核心资产。选择局域网内已分配给中心的独立地址，并确认交换网络允许该接口出现容器 MAC。在有仓库读取权限的电脑上运行以下命令，导出包含同节点下载恢复的固定集成提交。`git archive` 同时将该提交的完整修订号写入 Controller 源文件，供 System 备份和预检显示。将解出的 `xui-center` 目录用于 Compose 构建。
+使用支持 Linux/amd64 容器的 Docker Engine 和 Compose；复用已有 macvlan 时，Compose 须支持 `!override`（2.24.4 起，本次实测 5.1.3）。构建宿主可访问 Docker Hub、Go/npm、Debian 与 Alpine 软件源及 GitHub 官方核心资产。选择局域网内已分配给中心的独立地址，并确认交换网络允许该接口出现容器 MAC。在已配置 Git、GitHub CLI 且有仓库读取权限的电脑上运行以下命令。PR #2329 的合并记录给出包含同节点下载恢复与手动 TCP 的固定源码。`git archive` 同时将该提交的完整修订号写入 Controller 源文件，供 System 备份和预检显示。将解出的 `xui-center` 目录用于 Compose 构建。
 
 ```sh
-git clone --no-checkout https://github.com/wcyws/xui.git xui-source
+set -e
+source_revision=$(gh api --hostname github.com repos/wcyws/xui/pulls/2329 --jq 'select(.merged == true) | .merge_commit_sha')
+test -n "$source_revision"
+git -c http.followRedirects=false clone --no-checkout https://github.com/wcyws/xui.git xui-source
 git -C xui-source archive --format=tar.gz --prefix=xui-center/ \
-  -o "$PWD/xui-center.tar.gz" 0bd6ee2fb5d861faaa7c2e710330360f208b350e
+  -o "$PWD/xui-center.tar.gz" "$source_revision"
 tar -xzf xui-center.tar.gz
 cd xui-center
 cp .env.example .env
@@ -32,9 +35,9 @@ docker compose -f compose.yaml -f compose.external.yaml up -d
 
 ### 手动 TCP 线路调优
 
-线路面板已在开发修订 `6ce9aff49b0a78882d6d1b0aa8f4b7eea57be739` 独验。使用这版时，在上方 `git archive` 命令中填入该完整修订。打开「系统运维」下的「系统维护」，找到「TCP 线路调优」，选已接入且已确认 SSH 身份的节点。选直连时填电脑下行、接收窗、至服务器的实测往返时间与丢包、服务器端口带宽、内存及拥塞算法。选中转时再填两台不同节点和各跳实测数据。接收窗可以选未知。虚拟端口没有报告速率时，记录所用估值。
+打开「系统运维」下的「系统维护」，找到「TCP 线路调优」，选已接入且已确认 SSH 身份的节点。选直连时填电脑下行、接收窗、至服务器的实测往返时间与丢包、服务器端口带宽、内存及拥塞算法。选中转时再填两台不同节点和各跳实测数据。如果预览提示两端为同一节点，改选其中一端，再预览。接收窗可以选未知。虚拟端口没有报告速率时，记录所用估值。
 
-点「预览线路九项参数」，核对目标 ID、地址、收发方向、限制因素和九项参数。程序中转要分别确认中转机与落地机；内核 DNAT 只有落地机可应用。选「核对并应用此节点」，核实后点「确认应用此节点」。记录返回的任务 ID，在任务详情看实际运行前后值、命令退出情况和专用文件。旧 BBR/FQ/TFO 预设有自己的入口。
+点「预览线路九项参数」，核对目标 ID、地址、收发方向、限制因素和九项参数。程序中转要分别确认中转机与落地机；内核 DNAT 只有落地机可应用。选「核对并应用此节点」，核实后点「确认应用此节点」。记录返回的任务 ID。「排队中」表示中心已接受请求。点「读取线路任务结果」，展开「九项运行值与文件观察」核对运行前后值和文件核验结果；需要原始数据和日志时，点「查看线路任务」打开该 ID。旧 BBR/FQ/TFO 预设有自己的入口。
 
 要撤回该次更改，在「从原线路应用任务恢复」选同一节点，填刚才的应用任务 ID，点「核对原值与文件」，核对九项原值和文件原态后点「确认恢复此节点」。用新任务 ID 回看恢复结果及与原任务的关联。若页面报告部分完成、结果未知或有后续改动，先核原任务、节点现值和专用文件。[各拓扑实测与版本范围](workers/tcp-route-tuning.md#固定实现的独验与界面返修)
 

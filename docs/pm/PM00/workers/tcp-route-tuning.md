@@ -37,7 +37,7 @@ SystemPage → NetworkTuningPanel → ApiClient/REST → 原 systemops HTTP adap
 
 原 Worker 在本地真实 SSH 上遇到缺少 `net.core.default_qdisc`，保存八个可读值后终止，未尝试改运行值或文件。恢复负控另在开发库构造原应用记录，验证关联和不合格来源拒绝。早期 `06dac367` 的独立预览、方向及确认失效保留原范围。综合 REST 既有命令预设断言在合同基线同样失败。
 
-PM 以固定 `6ce9aff4` 的正常内嵌 System 选程序中转，并把同一已存节点选为两端。预览返回 400，页面只提示“无法生成线路预览”，展开原始错误才显示英文原因。另从成功现场原页面读到 System 的 `queued` 和 Tasks 类型 `node.network.route-tuning.apply`、`node.network.route-tuning.restore`，恢复阶段直接显示 `restored`。按公共简中合同，管理员应能从页面知道需要选择两个不同节点，并用中文识别本项的任务类别、状态、阶段和文件核验结果。保留原 ID、系统键、原始日志与 payload。沿原 W 返修，仅补授权 `web/src/components/taskLabels.ts` 的本项显示映射；其余直接页面、领域提示及验证路径沿上文。用正常内嵌页面证明同节点预览的中文反馈和零写，核应用/恢复标签及原任务读回，按实际差异复用上段现场证明。集成人在唯一 [PR #2329](https://github.com/wcyws/xui/pull/2329) 核最终固定修订、指南及产品合并。
+同节点误选和任务原码的[原始反馈](https://github.com/wcyws/xui/issues/2328#issuecomment-7254044071)在 `5e3ff143` 修正。变更限线路面板与 `web/src/components/taskLabels.ts` 的直接显示映射。保留原系统键、ID、payload 和日志。PM 独立构建生产内嵌页。程序中转选同一节点实际预览一次返回 400，默认说明应为一端改选另一个已存节点；前后任务、日志、SSH 信任行数和目标连接都为零。将上述两份现场库分别复制并使用原配对，在隔离网络从正常任务列表按八个 ID 打开，中文类别、状态和阶段、完整记录、各 19 条原日志及原应用关联均相符。System 的直连排队与文件中文另用两份现场原 202 作显示输入，再通过真实原 ID 读终态。四端现场执行沿用上文版本。[PM 正常页复核](https://github.com/wcyws/xui/issues/2328#issuecomment-7254178841) · [产品集成](https://github.com/wcyws/xui/pull/2329)
 
 ## 工作区间与联系
 
