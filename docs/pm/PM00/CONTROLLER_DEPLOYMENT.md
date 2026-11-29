@@ -2,12 +2,12 @@
 
 ## 从源码构建 macvlan 中心
 
-使用支持 Linux/amd64 容器的 Docker Engine 和 Compose；复用已有 macvlan 时，Compose 须支持 `!override`（2.24.4 起，本次实测 5.1.3）。构建宿主可访问 Docker Hub、Go/npm、Debian 与 Alpine 软件源及 GitHub 官方核心资产。选择局域网内已分配给中心的独立地址，并确认交换网络允许该接口出现容器 MAC。下面从已独验部署、首次接入及同节点密码策略恢复的源码启动。
+使用支持 Linux/amd64 容器的 Docker Engine 和 Compose；复用已有 macvlan 时，Compose 须支持 `!override`（2.24.4 起，本次实测 5.1.3）。构建宿主可访问 Docker Hub、Go/npm、Debian 与 Alpine 软件源及 GitHub 官方核心资产。选择局域网内已分配给中心的独立地址，并确认交换网络允许该接口出现容器 MAC。下面的固定源码包含现有 Compose、节点接入、密码策略恢复及同节点编辑认证。各阶段的实测版本见下方任务回执。
 
 ```sh
 git clone https://github.com/wcyws/xui.git xui-center
 cd xui-center
-git checkout --detach 0c8624cf88972edc35b4868d8ef610e01a4e952d
+git checkout --detach 4829475c4b8870404e917a9e90a20a9e06c0b484
 cp .env.example .env
 ```
 
@@ -22,7 +22,9 @@ docker compose -f compose.yaml -f compose.external.yaml up -d
 
 在「节点工作区」选择「接入 Debian 节点」，输入空 Debian 12/13 节点的 IP 与当前 root 密码。确认目标、安装版本和密码策略后点「配置密钥并接入」。中心记录同一节点的专用密钥，并用独立 SSH 会话验证。重开浏览器或以原配对 data 重建中心后，从节点列表选择「管理节点」即可继续使用已存钥。
 
-如果原接入显示管理环境已安装、管理密钥已验证，但密码策略已恢复，在原节点的「管理节点」中查看旧 Task，点「继续关闭 SSH 密码登录」。页面记录本次结果与原任务；重新打开页面、测试 SSH 或保存字段都不会自动更改口令策略。安装下载失败且公钥尚未安装的状态，其同节点恢复入口仍在 #2318 后续编辑认证范围内。[Compose 与重建实测](workers/macvlan-compose.md#pm-的独立验收) · [接入与继续操作实测](https://github.com/wcyws/xui/issues/2322#issuecomment-7250362106)
+如果原接入显示管理环境已安装、管理密钥已验证，但密码策略已恢复，在原节点的「管理节点」中查看旧 Task，点「继续关闭 SSH 密码登录」。页面记录本次结果与原任务；重新打开页面、测试 SSH 或保存字段都不会自动更改口令策略。安装下载失败且公钥尚未安装时，原任务留存；显式继续安装的入口仍由 #2318 接续。[Compose 与重建实测](workers/macvlan-compose.md#pm-的独立验收) · [接入与继续操作实测](https://github.com/wcyws/xui/issues/2322#issuecomment-7250362106)
+
+远端 IP 或 SSH 端口变化时，在原节点的「管理节点」点「编辑此节点」，填新地址和端口并「保存节点修改」。要重新检查登录，在同页「复核已保存节点的认证」按需填写本次登录密码，点「复核 SSH 认证」。地址和端口未变、只有本次密码需要检查时，可直接打开复核。若显示主机身份变化，从管理员自己的独立渠道核对新端点、算法和指纹，再点「确认此主机密钥」。确认后重新填写本次密码并再次点「复核 SSH 认证」。页面分别给出已存认证和本次密码的实际结果。对端已关闭密码时会显示「对端未提供此认证方式」。重开页面可继续用原节点和原专用钥。「保存节点修改」只改中心资料，「复核 SSH 认证」只执行只读检查。[同节点编辑与免输入回访](https://github.com/wcyws/xui/issues/2324#issuecomment-7250595532)
 
 ## 一键部署并在中文中心完成节点试用 #2269
 
