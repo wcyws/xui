@@ -238,6 +238,11 @@ func buildControllerGeneration(ctx context.Context, cfg app.ControllerConfig, co
 }
 
 func controllerSourceVersion() string {
+	// git archive expands this in the fixed source project, before Docker filters .git.
+	const archiveRevision = "$Format:%H$"
+	if len(archiveRevision) == 40 {
+		return archiveRevision
+	}
 	if info, ok := debug.ReadBuildInfo(); ok {
 		for _, setting := range info.Settings {
 			if setting.Key == "vcs.revision" {
