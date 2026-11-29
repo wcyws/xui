@@ -177,7 +177,11 @@ func BuildController(deps Dependencies) (*Controller, error) {
 	}
 	nodeReleaseResolver := domainbootstrap.NewGitHubResolver()
 	bootstrapService := domainbootstrap.NewService(nodeRepository, nodeReleaseResolver, connectionManager, domaintasks.NewTaskCreator(taskRepository), taskRepository, dispatcher)
-	bootstrapService.ConfigureOnboarding(onboardingAdmission{db: deps.DB, codec: deps.SecretCodec}, connectionManager)
+	credentialReader := domaincredentials.NewCredentialReader(repository)
+	bootstrapService.ConfigureOnboarding(onboardingAdmission{db: deps.DB, codec: deps.SecretCodec}, connectionManager, credentialReader)
+	if err := registry.RegisterHandler(domainbootstrap.PasswordPolicyKind, bootstrapService.HandlePasswordPolicy); err != nil {
+		return nil, buildControllerError("onboarding_password_policy", err)
+	}
 	if err := registry.RegisterHandler(domainbootstrap.OnboardingKind, bootstrapService.HandleOnboarding); err != nil {
 		return nil, buildControllerError("onboarding_handler", err)
 	}
@@ -330,7 +334,7 @@ func BuildController(deps Dependencies) (*Controller, error) {
 		ClientDeleter:              domainclients.NewClientDeleter(transactor, clientRepository),
 		ClientAssigner:             domainclients.NewClientAssigner(clientRepository),
 		ClientUnassigner:           domainclients.NewClientUnassigner(clientRepository),
-		CredentialReader:           domaincredentials.NewCredentialReader(repository),
+		CredentialReader:           credentialReader,
 		CredentialListReader:       domaincredentials.NewCredentialListReader(repository),
 		CredentialCreator:          domaincredentials.NewCredentialCreator(repository, deps.SecretCodec),
 		CredentialUpdater:          domaincredentials.NewCredentialUpdaterWithChanges(repository, deps.SecretCodec, credentialChanges),

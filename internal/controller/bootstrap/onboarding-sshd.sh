@@ -19,9 +19,36 @@ check() {
  /usr/sbin/sshd -t
 }
 
+# Use the master service's actual socket, not a connection through a relay.
+# /proc/net/tcp{,6} supplies LISTEN socket inodes; MainPID owns the listener.
+listener_inode() {
+ pid=$(systemctl show --property=MainPID --value ssh.service) || return 1
+ case "$pid" in ''|0|*[!0-9]*) return 1;; esac
+ set -- /proc/net/tcp
+ if [ -r /proc/net/tcp6 ]; then set -- "$@" /proc/net/tcp6; fi
+ sockets=$(awk -v port="$port_hex" '$4 == "0A" && $2 ~ (":" port "$") {print $10}' "$@") || return 1
+ for fd in /proc/"$pid"/fd/*; do
+  target=$(readlink "$fd") || continue
+  for inode in $sockets; do
+   if [ "$target" = "socket:[$inode]" ]; then printf '%s\n' "$inode"; fi
+  done
+ done
+}
+
 case "$action" in
 check)
  check
+ ;;
+policy-state)
+ check
+ [ ! -e "$stage" ] && [ ! -L "$stage" ] || exit 1
+ [ ! -e "$policy" ] && [ ! -L "$policy" ] || exit 1
+ set -- $SSH_CONNECTION
+ effective=$(/usr/sbin/sshd -T -C "user=root,addr=$1,host=$1,laddr=$3,lport=$4")
+ printf '%s\n' "$effective" | grep -Eq '^(passwordauthentication|kbdinteractiveauthentication) yes$'
+ systemctl is-active --quiet xnode-agent.service
+ systemctl is-active --quiet xray.service
+ cat /var/lib/xui/bootstrap-input.json
  ;;
 restrict)
  check
@@ -60,7 +87,22 @@ RESTORE
  effective=$(/usr/sbin/sshd -T -C "user=root,addr=$1,host=$1,laddr=$3,lport=$4")
  printf '%s\n' "$effective" | grep -qx 'passwordauthentication no'
  printf '%s\n' "$effective" | grep -qx 'kbdinteractiveauthentication no'
+ port_hex=$(printf '%04X' "$4")
+ old=$(listener_inode)
+ [ -n "$old" ]
  systemctl reload ssh.service
+ # A HUP can return before sshd closes its old socket and binds a new one.
+ # Never accept an old listener as proof. Keep the rollback timer armed.
+ remaining=50
+ while [ "$remaining" -gt 0 ]; do
+  current=$(listener_inode) || current=
+  for inode in $current; do
+   if ! printf '%s\n' "$old" | grep -qxF "$inode"; then exit 0; fi
+  done
+  remaining=$((remaining-1))
+  sleep 0.2
+ done
+ exit 44
  ;;
 confirm)
  check

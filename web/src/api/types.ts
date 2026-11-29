@@ -82,6 +82,13 @@ export interface TaskRecord {
   updated_at: string;
 }
 
+export interface PasswordPolicyState {
+  original: TaskRecord | null;
+  latest: TaskRecord | null;
+  can_continue: boolean;
+  reason?: string;
+}
+
 /** Production persistent log, with an exact decimal int64 cursor. */
 export interface TaskLogRecord {
   task_id: string;

@@ -47,7 +47,7 @@ import type {
   NodeDetail,
   NodeSummary,
   Task,
-  TaskRecord,
+  TaskRecord, PasswordPolicyState,
   XrayConfigSnapshot,
 } from './types';
 
@@ -929,6 +929,23 @@ class RestApiClient implements ApiClient {
   deleteNode(nodeId: string): Promise<Result<NodeDeleteReport>> {
     return onboardingRequest(`${NODES_PATH}/${encodeURIComponent(nodeId)}`, 'DELETE',
       (value): value is NodeDeleteReport => isObject(value) && Object.keys(value).length === 1 && value.id === nodeId);
+  }
+  getPasswordPolicy(nodeId: string): Promise<Result<PasswordPolicyState>> {
+    return onboardingRequest(`${NODES_PATH}/${encodeURIComponent(nodeId)}/onboarding/password-policy`, 'GET', (v): v is PasswordPolicyState => {
+      if (!isObject(v) || typeof v.can_continue !== 'boolean' || (v.reason !== undefined && typeof v.reason !== 'string')) return false;
+      const matches = (value: unknown, kind: string) => {
+        const task = parseTaskRecord(value);
+        return task !== null && task.node_id === nodeId && task.kind === kind;
+      };
+      return (v.original === null || matches(v.original, 'node.onboard')) &&
+        (v.latest === null || matches(v.latest, 'node.onboard.password-policy'));
+    });
+  }
+  continuePasswordPolicy(nodeId: string, afterTaskId: string): Promise<Result<TaskRecord>> {
+    return onboardingRequest(`${NODES_PATH}/${encodeURIComponent(nodeId)}/onboarding/password-policy`, 'POST', (v): v is TaskRecord => {
+      const task = parseTaskRecord(v);
+      return task !== null && task.node_id === nodeId && task.kind === 'node.onboard.password-policy' && isObject(task.payload) && task.payload.after_task === afterTaskId;
+    }, {after_task_id: afterTaskId}, 202);
   }
   onboardNode(ip: string, password: string): Promise<Result<TaskRecord>> {
     return onboardingRequest(`${NODES_PATH}/onboard`, 'POST', (value): value is TaskRecord => {

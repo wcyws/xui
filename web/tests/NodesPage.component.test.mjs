@@ -330,6 +330,7 @@ try {
   const bNode = { id: first.id, alias: 'owned by B', host: 'b.example', sshPort: 24, credentialId: bCredential.id, createdAt: timestamp, updatedAt: timestamp };
   const alternate = {
     ...restApiClient,
+    getPasswordPolicy: async () => ({ok:true, value:{original:null,latest:null,can_continue:false}}),
     getCoreVersions: async () => ({ ok: true, value: bootstrapVersions }),
     listNodes: () => { bCalls.push(['list']); return new Promise(resolve => { finishBList = resolve; }); },
     listCredentials: () => { bCalls.push(['credentials']); return new Promise(resolve => { bCredentialReads.push(resolve); }); },
@@ -580,6 +581,7 @@ try {
   const lists = [];
   const reads = [];
   const linkedClient = source => ({
+    getPasswordPolicy: async () => ({ok:true, value:{original:null,latest:null,can_continue:false}}),
     listNodes: () => new Promise(resolve => lists.push(resolve)),
     listCredentials: async () => ({ ok: true, value: [] }),
     getNodeHealthCards: async () => ({ ok: true, value: [] }),

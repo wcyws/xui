@@ -40,3 +40,15 @@
 - 执行 `npm --prefix web ci`、`npm --prefix web run build`、`node web/tests/NodesPage.component.test.mjs` 可复核前端和原分步入口。Worker 用生产嵌入页面两次启动中心、分别使用新浏览器配置。对开发用文档地址的一次提交在 SSH 连接阶段失败，管理环境待执行、密码策略保留；第二次启动读回原 Node `0a0b4b690bfe456f38120c3fc5089c76` 和 Task `9361d77eb822fd6183065f497ddba5b9`。本次浏览器逐项记录在 `.local/2322/browser/final-result.log`。
 - 隔离 OpenSSH 的实测记录在 `.local/2322/native-chroot-result.log`。原密码和密钥均成功；应用本次 drop-in 并重载后，另开连接密钥成功，密码被拒且服务端只提供公钥。运行本次恢复脚本后，旧密码与密钥均再次成功。开发环境 PID 1 是 supervisord，本项用独立 sshd 的 SIGHUP 执行重载。生产 Debian 的 systemd 计时器、管理组件下载安装与健康回执由 PM 现场独验。
 - PM 先核准目标为空 Debian、独立恢复入口可用。自 `/nodes` 一次提交后，保留页面给出的 Node ID、Task ID 和各阶段结果，核安装版本、回环管理地址及既有 Bootstrap 回执。从独立客户端检验旧密码被拒，以相同 data 重开中心和浏览器，再从同一节点「管理」的「测试 SSH 连接」核实原密钥可用。遇主机键变化时，使用原节点的指纹与版本确认流程。现场遇部分失败时按原任务记录已完成项、失败阶段和恢复状态。
+
+### 从还原结果继续操作与复验
+
+在 `/nodes` 打开原节点的「管理节点」。页面从中心按 Node ID 读原接入任务、最近一次继续操作及其结果。原结果为管理安装成功、独立密钥已验证、口令与恢复均为 `restored` 时，页面显示目标和「继续关闭 SSH 密码登录」。按一次即可。关闭页面后从同一节点重新打开，仍能查看原失败和关联的新任务。再次对同一份结果点击会读回同一个新任务。管理组件下载失败沿原任务保留。
+
+服务端在当前受信端点用已存钥开恢复会话，核有效 sshd 设置、当前管理服务和原 Bootstrap 的 Node/Task/Plan 标记，再开独立密钥会话执行收紧。收紧脚本记录 ssh.service 主进程在本次 `SSH_CONNECTION` 端口的监听 socket inode，重载后在原会话有界等待新的监听，随后中心独立建连、检查认证方式并执行远端确认。原会话和原定时回滚一直保留到确认。认证或指纹冲突走原失败与恢复结果。新首接回执保存端点、Credential ID、主机和登录公钥指纹；5984 的旧回执用原安装标记、当前确认的端点及实时密钥认证核对。旧回执未记历史指纹，无法从历史记录单独还原这两个指纹。改别名不改变配对。
+
+- 仓库测试可执行 `go test -mod=readonly -count=1 -run 'TestPasswordPolicyOriginalReceiptAndConcurrentAdmission' ./internal/controller/app`，覆盖真实 HTTP 接受、未知结果、信任待确认、改别名、并发重复及原任务保全。前端回归运行 `node web/tests/NodesPage.component.test.mjs`。
+- 该 Worker 树保留独立开发夹具 `.local/2322/continue/check.sh`，使用此树编译的生产 Controller 与 SPA。在本开发机从仓库根导出派工指定的五个 Git 环境变量后，执行 `sudo -n --preserve-env=GIT_CONFIG_COUNT,GIT_CONFIG_KEY_0,GIT_CONFIG_VALUE_0,GIT_CONFIG_KEY_1,GIT_CONFIG_VALUE_1 unshare -n -- bash .local/2322/continue/check.sh`。恢复对照另外导出 `FIXTURE_OUTCOME=restore`，将其加入同一命令的环境变量保留列表。夹具只在临时网络命名空间和 chroot 使用合成身份，退出清理数据库与密钥。真实浏览器经生产路由打开改名后的原节点，信任版本 7，原失败任务不变。中间 TCP 转接已接通而后端监听短暂消失，由夹具独立读到 EOF。成功操作后独立客户端用已知原密码被拒，原密钥可登录；远端确认命令注入失败后，恢复脚本移除本次 drop-in，已知密码和原钥均可登录。对应结果为 `.local/2322/continue/final-success.log` 与 `.local/2322/continue/final-restored.log`。
+- 真实 OpenSSH 执行认证与脚本，夹具适配 systemd 命令、服务就绪及计时器状态，并将该网络命名空间的实际监听表和 sshd 自身 socket FD 映射到隔离根。原安装标记与已管状态是合成前置数据。正式 Debian 的 systemd、安装状态及现场端点由 PM 独验。
+
+本次工作区间经 5989、5993 接回，冻结文档源 `56c30d2f` 已集成为 `a6a6e7ff`。5995 的中心 TCP 拒绝对照仅能区分直连失败；随后按原链给出的中间转接事实，使用目标侧监听进行验证。原 Task 绑定、已验证的恢复会话及管理页共用同一结果，Worker 续任至已知恢复节点的成功/恢复对照和固定源码交回。下一接续点为 PM00-2318 在原现场已知状态的管理页独验此操作，再按 #2318 安排后续事项。

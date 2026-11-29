@@ -6,6 +6,7 @@ import (
 	"crypto/ed25519"
 	"crypto/rand"
 	"encoding/json"
+	"encoding/pem"
 	"net/http"
 	"net/http/httptest"
 	"strings"
@@ -13,6 +14,7 @@ import (
 	"time"
 
 	contracttask "github.com/wcyws/xui/internal/contracts/task"
+	"github.com/wcyws/xui/internal/controller/bootstrap"
 	"github.com/wcyws/xui/internal/controller/credentials"
 	"github.com/wcyws/xui/internal/controller/httpapi"
 	storecredentials "github.com/wcyws/xui/internal/controller/store/credentials"
@@ -152,4 +154,113 @@ func TestOnboardHTTPAdmissionAndOriginalTask(t *testing.T) {
 		}
 	}
 
+}
+
+// A reopened node management page reads only local state. A legacy receipt
+// can be continued without any historical timestamp or initial trust version.
+func TestPasswordPolicyOriginalReceiptAndConcurrentAdmission(t *testing.T) {
+	deps, db, _, _, _ := buildControllerTestDependencies(t)
+	c, err := BuildController(deps)
+	if err != nil {
+		t.Fatal(err)
+	}
+	c.dispatcher.Start(t.Context())
+	t.Cleanup(func() { c.dispatcher.Shutdown(); _ = closeControllerConnectionManager(c) })
+	router := httpapi.BuildRouter(c.Services)
+	n := "aaaaaaaaaaaaaaaaaaaaaaaaaa005993"
+	original := "bbbbbbbbbbbbbbbbbbbbbbbbbb005993"
+	credentialID := "cccccccccccccccccccccccccc005993"
+	// A fresh synthetic endpoint deliberately has no peer. The native browser
+	// and OpenSSH fixture covers the subsequent successful remote operations.
+	pub, priv, err := ed25519.GenerateKey(rand.Reader)
+	if err != nil {
+		t.Fatal(err)
+	}
+	block, err := ssh.MarshalPrivateKey(priv, "")
+	if err != nil {
+		t.Fatal(err)
+	}
+	encrypted := deps.SecretCodec.Encode(pem.EncodeToMemory(block)).Value()
+	host, err := ssh.NewPublicKey(pub)
+	if err != nil {
+		t.Fatal(err)
+	}
+	ts := time.Now().UTC().Format(time.RFC3339Nano)
+	exec := func(query string, args ...any) {
+		t.Helper()
+		if _, err := db.Exec(query, args...); err != nil {
+			t.Fatal(err)
+		}
+	}
+	exec("INSERT INTO ssh_credentials(id,name,kind,username,encrypted_secret,created_at,updated_at) VALUES(?,?,?,?,?,?,?)", credentialID, "test", "private_key", "root", encrypted, ts, ts)
+	exec("INSERT INTO nodes(id,alias,host,ssh_port,credential_id,created_at,updated_at) VALUES(?,?,?,?,?,?,?)", n, "before", "2001:db8::5993", 22, credentialID, ts, ts)
+	exec("INSERT INTO node_ssh_host_keys(node_id,algorithm,public_key,fingerprint,first_seen_at,updated_at,endpoint,confirmed,trust_version) VALUES(?,?,?,?,?,?,?,?,?)", n, host.Type(), host.Marshal(), ssh.FingerprintSHA256(host), ts, ts, "[2001:db8::5993]:22", 1, 7)
+	path := "/api/v1/nodes/" + n + "/onboarding/password-policy"
+	request := func(method, url, body string) *httptest.ResponseRecorder {
+		w := httptest.NewRecorder()
+		router.ServeHTTP(w, httptest.NewRequest(method, url, strings.NewReader(body)))
+		return w
+	}
+	var r = bootstrap.OnboardingResult{Phase: "observe_password", InitialLogin: "verified", Key: "verified", Password: "restored", Management: "managed", Recovery: "unknown",
+		Bootstrap: &bootstrap.Result{NodeID: n, PlanID: "test-plan", Phase: "completed", Outcome: "managed", Receipt: &bootstrap.Receipt{NodeID: n, Outcome: "managed"}}}
+	payload, _ := json.Marshal(r)
+	exec("INSERT INTO tasks(id,kind,node_id,payload,status,phase,progress,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?)", original, bootstrap.OnboardingKind, n, string(payload), "failed", r.Phase, 90, ts, ts)
+	state := func() bootstrap.PasswordPolicyState {
+		t.Helper()
+		w := request("GET", path, "")
+		var env struct {
+			Data bootstrap.PasswordPolicyState `json:"data"`
+		}
+		if w.Code != 200 || json.Unmarshal(w.Body.Bytes(), &env) != nil {
+			t.Fatal("state read", w.Code)
+		}
+		return env.Data
+	}
+	body := `{"after_task_id":"` + original + `"}`
+	if state().CanContinue || request("POST", path, body).Code != 409 {
+		t.Fatal("unknown recovery admitted")
+	}
+	r.Recovery = "restored"
+	payload, _ = json.Marshal(r)
+	exec("UPDATE tasks SET payload=? WHERE id=?", string(payload), original)
+	if w := request("PATCH", "/api/v1/nodes/"+n, `{"alias":"改名后的原节点"}`); w.Code != 200 {
+		t.Fatal("alias edit", w.Code)
+	}
+	if !state().CanContinue || state().Latest != nil {
+		t.Fatal("alias edit invalidated identity or started work")
+	}
+	exec("UPDATE node_ssh_host_keys SET confirmed=0 WHERE node_id=?", n)
+	if state().CanContinue || request("POST", path, body).Code != 409 {
+		t.Fatal("unconfirmed peer admitted")
+	}
+	exec("UPDATE node_ssh_host_keys SET confirmed=1 WHERE node_id=?", n)
+	if request("POST", path, `{"after_task_id":"unrelated"}`).Code != 409 {
+		t.Fatal("wrong source task admitted")
+	}
+	accepted := make(chan *httptest.ResponseRecorder, 2)
+	for range 2 {
+		go func() { accepted <- request("POST", path, body) }()
+	}
+	var id string
+	for range 2 {
+		w := <-accepted
+		var env struct {
+			Data contracttask.Task `json:"data"`
+		}
+		if w.Code != 202 || json.Unmarshal(w.Body.Bytes(), &env) != nil || env.Data.ID == "" || env.Data.NodeID == nil || *env.Data.NodeID != n || env.Data.Kind != bootstrap.PasswordPolicyKind {
+			t.Fatal("invalid accepted task", w.Code)
+		}
+		if id != "" && env.Data.ID != id {
+			t.Fatal("duplicate operation")
+		}
+		id = env.Data.ID
+	}
+	final := state()
+	if final.Original == nil || final.Original.ID != original || final.Original.Status != contracttask.StatusFailed || !bytes.Equal(final.Original.Payload, payload) || final.Latest == nil || final.Latest.ID != id {
+		t.Fatal("original receipt or association lost")
+	}
+	var count int
+	if err := db.QueryRow("SELECT COUNT(*) FROM tasks WHERE node_id=?", n).Scan(&count); err != nil || count != 2 {
+		t.Fatal("wrong number of tasks", count, err)
+	}
 }

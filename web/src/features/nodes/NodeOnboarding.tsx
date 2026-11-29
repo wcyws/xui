@@ -9,7 +9,7 @@ import { OfficialCoreVersionList } from '../../components/OfficialCoreVersionLis
 import { CredentialDelete } from './CredentialDelete';
 import { CredentialEdit } from './CredentialEdit';
 import { NodeEdit } from './NodeEdit';
-import { ManagedOnboarding, ManagedReceipt } from './ManagedOnboarding';
+import { ManagedOnboarding, ManagedReceipt, SavedPasswordPolicy } from './ManagedOnboarding';
 import { NodeFormModal } from './NodeFormModal';
 import { SSHTrustConfirmation } from './SSHTrustConfirmation';
 
@@ -352,6 +352,7 @@ function PersistedNodeManagement({ node, authRevision, refreshKey, editing, onNo
     {busy ? <p role="status">请求处理中…</p> : null}
     {error ? <><ErrorBlock error={error} title="管理动作失败" /><p>{error.code} {error.requestId}</p></> : null}
     {message ? <p role="status">{message}</p> : null}
+    <SavedPasswordPolicy key={node.id} node={node} blocked={busy || editing} refreshKey={refreshKey} />
     <button disabled={busy || editing} onClick={testSSH}>测试 SSH 连接</button>
     {test ? <pre>{JSON.stringify(test, null, 2)}</pre> : null}
     {challenge ? <SSHTrustConfirmation challenge={challenge} busy={busy || editing} onConfirm={confirm} onCancel={() => { setChallenge(null); setMessage('已取消确认，信任未更改。'); }} /> : null}

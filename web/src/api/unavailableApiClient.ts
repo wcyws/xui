@@ -45,7 +45,7 @@ import type {
   NodeDetail,
   NodeSummary,
   Task,
-  TaskRecord,
+  TaskRecord, PasswordPolicyState,
   XrayConfigSnapshot,
 } from './types';
 
@@ -102,6 +102,8 @@ class UnavailableApiClient implements ApiClient {
   updateCredential(_id: string, _patch: CredentialUpdatePatch): Promise<Result<CredentialView>> { return unavailable(); }
   updateNode(_nodeId: string, _patch: NodeUpdatePatch): Promise<Result<CreatedNode>> { return unavailable(); }
   deleteNode(_nodeId: string): Promise<Result<NodeDeleteReport>> { return unavailable(); }
+  getPasswordPolicy(_nodeId: string): Promise<Result<PasswordPolicyState>> { return unavailable(); }
+  continuePasswordPolicy(_nodeId: string, _after: string): Promise<Result<TaskRecord>> { return unavailable(); }
   onboardNode(_ip: string, _password: string): Promise<Result<TaskRecord>> { return unavailable(); }
   createNode(_input: CreateNodeInput): Promise<Result<CreatedNode>> { return unavailable(); }
   cloneNode(_sourceId: string, _input: CloneNodeInput): Promise<Result<CloneNodeResult>> { return unavailable(); }

@@ -9,6 +9,7 @@ import (
 
 	derrors "github.com/wcyws/xui/internal/contracts/errors"
 	contracttask "github.com/wcyws/xui/internal/contracts/task"
+	"github.com/wcyws/xui/internal/controller/credentials"
 	"github.com/wcyws/xui/internal/controller/nodes"
 	"github.com/wcyws/xui/internal/controller/sshtransport"
 	"github.com/wcyws/xui/internal/controller/tasks"
@@ -42,16 +43,17 @@ type Result struct {
 	Confirmation   *CoreConfirmation `json:"confirmation,omitempty"`
 }
 type Service struct {
-	nodes               NodeReader
-	resolver            ReleaseResolver
-	transport           CommandRunner
-	creator             *tasks.TaskCreator
-	store               TaskStore
-	dispatcher          *tasks.Dispatcher
-	pending             sync.Map
-	managementUpdate    managementUpdateDependencies
-	onboardingAdmission OnboardingAdmission
-	onboardingSSH       *sshtransport.ConnectionManager
+	nodes                 NodeReader
+	resolver              ReleaseResolver
+	transport             CommandRunner
+	creator               *tasks.TaskCreator
+	store                 TaskStore
+	dispatcher            *tasks.Dispatcher
+	pending               sync.Map
+	managementUpdate      managementUpdateDependencies
+	onboardingCredentials *credentials.CredentialReader
+	onboardingAdmission   OnboardingAdmission
+	onboardingSSH         *sshtransport.ConnectionManager
 }
 
 func NewService(nodes NodeReader, resolver ReleaseResolver, transport CommandRunner, creator *tasks.TaskCreator, store TaskStore, dispatcher *tasks.Dispatcher) *Service {
@@ -186,5 +188,8 @@ func (s *Service) RecoverInterrupted(ctx context.Context) error {
 	if err := s.recoverManagementUpdates(ctx); err != nil {
 		return err
 	}
-	return s.recoverOnboarding(ctx)
+	if err := s.recoverOnboarding(ctx, OnboardingKind); err != nil {
+		return err
+	}
+	return s.recoverOnboarding(ctx, PasswordPolicyKind)
 }

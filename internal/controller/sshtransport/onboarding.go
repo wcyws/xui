@@ -17,10 +17,12 @@ import (
 // connection independently observes the post-reload authentication policy.
 type NodeSession struct {
 	*SSHConnection
-	nodeID          string
-	hostKeys        *nodes.HostKeyProvider
-	Trust           nodes.SSHTrustSnapshot
-	PasswordOffered bool
+	nodeID             string
+	hostKeys           *nodes.HostKeyProvider
+	Trust              nodes.SSHTrustSnapshot
+	PasswordOffered    bool
+	HostFingerprint    string
+	UserKeyFingerprint string
 }
 
 func (s *NodeSession) Run(ctx context.Context, nodeID, command string, stdin []byte) (CommandResult, error) {
@@ -45,6 +47,7 @@ func (m *ConnectionManager) OpenOnboardingSession(ctx context.Context, node node
 	var auth credentials.AuthMaterial
 	var err error
 	method := "password"
+	var userFingerprint string
 	if expected == nil {
 		auth = credentials.AuthMaterial{Username: "root", Password: password}
 	} else {
@@ -58,8 +61,14 @@ func (m *ConnectionManager) OpenOnboardingSession(ctx context.Context, node node
 		if auth.Username != "root" || len(auth.PrivateKey) == 0 {
 			return nil, errors.New("onboarding private key changed")
 		}
+		signer, err := ssh.ParsePrivateKey(auth.PrivateKey)
+		if err != nil {
+			return nil, err
+		}
+		userFingerprint = ssh.FingerprintSHA256(signer.PublicKey())
 	}
 	var verified nodes.SSHTrustSnapshot
+	var hostFingerprint string
 	dialer := NewDialer(func(endpoint string, _ net.Addr, algorithm string, key []byte) error {
 		if err := m.hostKeyProvider.VerifyHostKey(ctx, node.ID, endpoint, algorithm, key); err != nil {
 			return err
@@ -69,6 +78,11 @@ func (m *ConnectionManager) OpenOnboardingSession(ctx context.Context, node node
 		if err != nil {
 			return err
 		}
+		parsed, err := ssh.ParsePublicKey(key)
+		if err != nil {
+			return err
+		}
+		hostFingerprint = ssh.FingerprintSHA256(parsed)
 		if !verified.Confirmed || verified.Endpoint != nodes.NodeEndpoint(node) || verified.TrustEndpoint != verified.Endpoint ||
 			verified.Key != string(key) || verified.CredentialID != node.CredentialID || (expected != nil && verified != *expected) {
 			return derrors.New(derrors.CodeConflict, "onboarding target or trust changed")
@@ -90,6 +104,6 @@ func (m *ConnectionManager) OpenOnboardingSession(ctx context.Context, node node
 		_ = connection.Close()
 		return nil, errors.New("peer did not require the selected authentication method")
 	}
-	return &NodeSession{SSHConnection: connection, nodeID: node.ID, hostKeys: m.hostKeyProvider, Trust: verified,
+	return &NodeSession{SSHConnection: connection, HostFingerprint: hostFingerprint, UserKeyFingerprint: userFingerprint, nodeID: node.ID, hostKeys: m.hostKeyProvider, Trust: verified,
 		PasswordOffered: slices.Contains(offered, "password") || slices.Contains(offered, "keyboard-interactive")}, nil
 }

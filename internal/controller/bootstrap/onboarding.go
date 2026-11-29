@@ -11,11 +11,13 @@ import (
 
 	derrors "github.com/wcyws/xui/internal/contracts/errors"
 	contracttask "github.com/wcyws/xui/internal/contracts/task"
+	"github.com/wcyws/xui/internal/controller/credentials"
 	"github.com/wcyws/xui/internal/controller/nodes"
 	"github.com/wcyws/xui/internal/controller/sshtransport"
 )
 
 const OnboardingKind = "node.onboard"
+const PasswordPolicyKind = "node.onboard.password-policy"
 
 type OnboardingAdmission interface {
 	Admit(context.Context, netip.Addr) (nodes.Node, contracttask.Task, []byte, error)
@@ -31,6 +33,9 @@ type onboardingInput struct {
 }
 
 type OnboardingResult struct {
+	Identity     *onboardingIdentity     `json:"ssh_identity,omitempty"`
+	AfterTask    string                  `json:"after_task,omitempty"`
+	SourceTask   string                  `json:"source_task,omitempty"`
 	Phase        string                  `json:"phase"`
 	InitialLogin string                  `json:"initial_login"`
 	Key          string                  `json:"key"`
@@ -46,8 +51,8 @@ func NewOnboardingResult() OnboardingResult {
 	return OnboardingResult{Phase: "queued", InitialLogin: "pending", Key: "saved", Password: "unchanged", Management: "pending", Recovery: "pending"}
 }
 
-func (s *Service) ConfigureOnboarding(admission OnboardingAdmission, manager *sshtransport.ConnectionManager) {
-	s.onboardingAdmission, s.onboardingSSH = admission, manager
+func (s *Service) ConfigureOnboarding(admission OnboardingAdmission, manager *sshtransport.ConnectionManager, reader *credentials.CredentialReader) {
+	s.onboardingAdmission, s.onboardingSSH, s.onboardingCredentials = admission, manager, reader
 }
 
 func (s *Service) Onboard(ctx context.Context, host, password string) (contracttask.Task, error) {
@@ -84,33 +89,12 @@ func (s *Service) HandleOnboarding(ctx context.Context, task contracttask.Task) 
 	defer clear(input.password)
 	node := input.node
 	result := NewOnboardingResult()
-	save := func(phase string, progress int) error {
-		result.Phase = phase
-		task.Progress = progress
-		raw, err := json.Marshal(result)
-		if err != nil {
-			return err
-		}
-		return s.persistPayload(ctx, task.ID, raw, phase, progress)
-	}
-	fail := func(detail string, err error) error {
-		var challenge *nodes.SSHTrustRequired
-		if errors.As(err, &challenge) {
-			result.Trust = challenge
-			detail += " 请从原节点测试 SSH，核实新指纹后按原信任版本确认。"
-		}
-		result.Detail = detail
-		return errors.Join(err, save(result.Phase, task.Progress))
-	}
+	progress := onboardingProgress{service: s, ctx: ctx, taskID: task.ID, result: &result}
+	save, fail := progress.save, progress.fail
 	if err := save("password_login", 5); err != nil {
 		return err
 	}
-	open := func(password []byte, trust *nodes.SSHTrustSnapshot) (*sshtransport.NodeSession, error) {
-		dialCtx, cancel := context.WithTimeout(ctx, 15*time.Second)
-		defer cancel()
-		return s.onboardingSSH.OpenOnboardingSession(dialCtx, node, password, trust)
-	}
-	initial, err := open(input.password, nil)
+	initial, err := s.openOnboarding(ctx, node, input.password, nil)
 	clear(input.password)
 	if err != nil {
 		result.InitialLogin = "failed"
@@ -176,14 +160,55 @@ func (s *Service) HandleOnboarding(ctx context.Context, task contracttask.Task) 
 	if err := save("verify_key", 65); err != nil {
 		return err
 	}
-	keySession, err := open(nil, &initial.Trust)
+	keySession, err := s.openOnboarding(ctx, node, nil, &initial.Trust)
 	if err != nil {
 		result.Key = "verification_failed"
 		return fail("中心已保存密钥，新的密钥连接未通过。", err)
 	}
 	defer keySession.Close()
+	identity := sessionIdentity(node, keySession)
+	result.Identity = &identity
+	return s.applyPasswordPolicy(ctx, node, initial, keySession, &progress)
+}
+
+type onboardingProgress struct {
+	service  *Service
+	ctx      context.Context
+	taskID   string
+	result   *OnboardingResult
+	progress int
+}
+
+func (r *onboardingProgress) save(phase string, progress int) error {
+	r.result.Phase = phase
+	r.progress = progress
+	raw, err := json.Marshal(r.result)
+	if err != nil {
+		return err
+	}
+	return r.service.persistPayload(r.ctx, r.taskID, raw, phase, progress)
+}
+
+func (r *onboardingProgress) fail(detail string, err error) error {
+	var challenge *nodes.SSHTrustRequired
+	if errors.As(err, &challenge) {
+		r.result.Trust = challenge
+		detail += " 请从原节点测试 SSH，核实新指纹后按原信任版本确认。"
+	}
+	r.result.Detail = detail
+	return errors.Join(err, r.save(r.result.Phase, r.progress))
+}
+
+func (s *Service) openOnboarding(ctx context.Context, node nodes.Node, password []byte, trust *nodes.SSHTrustSnapshot) (*sshtransport.NodeSession, error) {
+	dialCtx, cancel := context.WithTimeout(ctx, 15*time.Second)
+	defer cancel()
+	return s.onboardingSSH.OpenOnboardingSession(dialCtx, node, password, trust)
+}
+
+func (s *Service) applyPasswordPolicy(ctx context.Context, node nodes.Node, initial, keySession *sshtransport.NodeSession, progress *onboardingProgress) error {
+	result, save, fail := progress.result, progress.save, progress.fail
 	run := func(runCtx context.Context, peer *sshtransport.NodeSession, action string) error {
-		_, err := peer.Run(runCtx, node.ID, "/bin/sh -s -- "+action+" "+task.ID, []byte(onboardingSSHD))
+		_, err := peer.Run(runCtx, node.ID, "/bin/sh -s -- "+action+" "+progress.taskID, []byte(onboardingSSHD))
 		return err
 	}
 	result.Key = "verified"
@@ -200,35 +225,38 @@ func (s *Service) HandleOnboarding(ctx context.Context, task contracttask.Task) 
 	if err := save("password_policy", 75); err != nil {
 		return err
 	}
-	restore := func(cause error) error {
+	restore := func(reason string, cause error) error {
 		restoreCtx, cancel := context.WithTimeout(context.WithoutCancel(ctx), 20*time.Second)
 		defer cancel()
 		err := run(restoreCtx, initial, "restore")
 		if err == nil {
 			result.Password = "restored"
 			result.Recovery = "restored"
-			return fail("收紧密码未完成，已恢复并重载原 SSH 策略。", cause)
+			return fail(reason+" 已恢复并重载原 SSH 策略。", cause)
 		}
 		result.Recovery = "unknown"
-		return fail("SSH 策略恢复结果未知，请核对原节点与回滚计时器。", errors.Join(cause, err))
+		return fail(reason+" SSH 策略恢复结果未知，请核对原节点与回滚计时器。", errors.Join(cause, err))
 	}
 	if err := run(ctx, keySession, "restrict"); err != nil {
-		return restore(err)
+		return restore("收紧密码策略未完成。", err)
 	}
 	result.Recovery = "armed"
 	if err := save("observe_password", 90); err != nil {
-		return restore(err)
+		return restore("未能保存复核阶段。", err)
 	}
-	fresh, err := open(nil, &initial.Trust)
+	fresh, err := s.openOnboarding(ctx, node, nil, &initial.Trust)
 	if err != nil {
-		return restore(err)
+		return restore("重载后的独立 SSH 密钥连接未建立。", err)
 	}
 	defer fresh.Close()
+	if result.Identity != nil && *result.Identity != sessionIdentity(node, fresh) {
+		return restore("重载后的管理身份已变化。", errors.New("post-reload SSH identity mismatch"))
+	}
 	if fresh.PasswordOffered {
-		return restore(errors.New("peer still offers password authentication"))
+		return restore("重载后的新会话仍提供口令认证。", errors.New("peer still offers password authentication"))
 	}
 	if err := run(ctx, fresh, "confirm"); err != nil {
-		return restore(err)
+		return restore("新密钥已登录，远端策略确认命令失败。", err)
 	}
 	result.Password = "disabled"
 	result.Recovery = "verified"
@@ -266,8 +294,8 @@ append_key() {
 }
 append_key `
 
-func (s *Service) recoverOnboarding(ctx context.Context) error {
-	history, err := s.store.List(ctx, contracttask.TaskFilter{Kind: OnboardingKind})
+func (s *Service) recoverOnboarding(ctx context.Context, kind string) error {
+	history, err := s.store.List(ctx, contracttask.TaskFilter{Kind: kind})
 	if err != nil {
 		return err
 	}
