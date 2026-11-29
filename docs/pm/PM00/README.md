@@ -8,6 +8,8 @@ PM00 直属 SUPERVISOR，是从双核源码到管理员实际操作的集成人�
 
 首段已合 [PR #2321](https://github.com/wcyws/xui/pull/2321)，PM 在两代 NAS 容器与两个独立 LAN 浏览器中验证同一数据、节点凭据与真实 SSH。W00-2320 已验收归档。本任继续[首次只填 IP 和密码及密钥回访 #2322](workers/managed-onboarding.md)，到实际两次独立登录和密码关闭，或先出现的恢复冲突为止。两源历史已在 `bbb397e3` 合成。main 的 Dashboard、探针选择、样式及两份测试与 .38 的五份实际文件完全相同；合成时保留了 main 的探针卡交付说明及 .38 的双核运行/计量说明。正式 Worker 启动收据由 PM 保存在项目受限运行目录 `pm00-macvlan-2318/worker-result.json`，已核非空 turn、Sol/max、完全访问及独立列表可见。
 
+11 月 29 日，原来宾在新的启动中自动恢复原静态地址，PM 从独立 LAN 用原固定 SSH 身份核回原 Node、管理组件 .18、sing-box 1.14.4 及核心和配置摘要。前两次启动失败和最终成功均保留。#2322 已另建全新 Debian 12 目标，分别验证其初始口令和独立 root 恢复入口。5975 已冻结仅空机的一键管理预设，5978 是 Worker 的开发握手证据，正式页面回访与禁用密码仍待独验。原来宾还场已闭合，新目标和 Worker 提交可独立交接；新目标网络接线及实际验证由同岗接续。受限原件与下一动作在本任务原运行目录的 managed-onboarding-continuity.md；本次证据不含真实口令。
+
 ### 管理员流程的现有实现与接线点
 
 - **安装与回访。** 3x-ui `2730e4d0` 的根 Compose 把源码 build 与宿主持久目录放在同一项目；核到上游 `428dfe77` 时该文件逐字相同。XUI 复用自己的 Dockerfile、双核资产和生产 SPA；项目 data 同时持久数据库与解密文件。没有现成 macvlan 的宿主从父接口和 IPAM 建网络。已有网络的现场用同项目的 `compose.external.yaml` 选择原网络。原安装器的空目录保护和原 SecretCodec 跨容器继续使用。[首段实现](https://github.com/wcyws/xui/issues/2320) · [3x-ui Compose](https://github.com/MHSanaei/3x-ui/blob/2730e4d071ae7d05225d44930463fccfa89b630e/docker-compose.yml)
