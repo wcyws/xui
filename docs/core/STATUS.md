@@ -32,11 +32,11 @@ HY2有序UDP mask已接通同次Clients native/ZIP，#2228 Lichen/独立Garnet�
 
 ## 当前协调与工作方式
 
-11 月 29 日已交付双稳定版 Alpine 中心 `.38`，原 #1403 等待用户测试。在 Linux amd64 Docker 宿主运行发行页的一条安装命令，打开 `http://127.0.0.1:18032/nodes`。原 PM07 已用同一固定资产从空库走过中文节点接入、SSH 测试、标准初始化、配置保存和显式下发。官方 Xray 26.11.9 与 sing-box 1.14.6 均实际运行，经各自修订的中心代理检查均返回 HTTP 204。sing-box 管理健康样本领先中心接收 4.207–4.721 毫秒，综合探测任务保留失败。两套独立节点身份在同一授权来宾分时实测，跨节点用户流量和中心累计相符；原两处试用和测试现场已归还。[安装命令](https://github.com/wcyws/xui/releases/tag/controller-2273-dual-core.38) · [管理员指南](https://github.com/wcyws/xui/issues/1403#issuecomment-7078528122) · [实机证据与版本范围](https://github.com/wcyws/xui/issues/2271#issuecomment-7242938860) · [用户测试停止点](../archive/2026-11-21_USER_RESUME_AUTONOMY.md#11-月-24-日的中心镜像与用户测试)
+11 月 29 日上午收到用户反馈，#1403 已恢复实施。PM00 负责从双稳定版源码 4729d6ae 集成可 build 的 macvlan 中心、NAS /data 持久与中文 UI 一次接入、回访编辑和手动工具。用独立 LAN 浏览器或真实接入的新会话记录首项证据，整套用户流程验证后再发布。现场 .5/.7 分时单写，.6 继续由暂停中的 #2250 保管。[11 月 29 日两段用户原话](../archive/2026-11-21_USER_RESUME_AUTONOMY.md#11-月-29-日上午的部署接入与持久化) · [实施与验收 #2318](https://github.com/wcyws/xui/issues/2318)
 
 公共简中面板沿用已验收的 11 个中文入口、桌面和手机布局及运行总览探针卡。DD 重装与恢复、Cloudflare 记录与代理开关、测试 CA 签发与离线续期的分版实测见原管理员指南。[公共界面和截图](https://github.com/wcyws/xui/issues/2312) · [分版实测](https://github.com/wcyws/xui/issues/1403#issuecomment-7078528122)
 
-当前面向用户的交付为 PM00 集成的固定版本一键 Docker 安装与全站简体中文界面。验收从干净安装开始，经过用户在 UI 添加凭据和独立节点、SSH 验证及按需初始化，到配置保存、应用及真实回读。原 #2250 与下列试用继续由原链保管。[部署与节点交付 #2256](https://github.com/wcyws/xui/issues/2256)
+上一正式发行 .38 使用宿主回环 18032 和原分步凭据界面。Xray 26.11.9 与 sing-box 1.14.6 均经实际修订取得代理 HTTP 204，sing-box 的综合探测任务保留失败。原两节点分时试验、流量实证和还场详见固定版本记录。[.38 发布](https://github.com/wcyws/xui/releases/tag/controller-2273-dual-core.38) · [原实证](https://github.com/wcyws/xui/issues/2271#issuecomment-7242938860) · [版本指南](https://github.com/wcyws/xui/issues/1403#issuecomment-7078528122)
 
 用户内网试用由稳定主管及同岗继任维护。System 在 xnode-1 的独立容器运行原 `40311863` 与试用库。Journal Demo 的 SSH、服务日志和 HTTPS 演示目标均在容器自己的回环网络内。管理员可在 System 预览并确认日志模板 v1 或 HTTPS 模板 v2，从 Tasks 查看输出和退出码。停启试用服务后，原任务和恢复后新增的任务均可回看。Clients 使用 `756754bc` 和原试用库，可选择 `xui-trial` 改名、保存并刷新回读。xnode-2 与 #2250 原机保管沿原职责链。[System](http://10.1.2.5:18252/system) · [Clients](http://10.1.2.4:18250/clients) · [体验步骤与实测 Task](https://github.com/wcyws/xui/issues/1403#issuecomment-7077075201) · [#2250](https://github.com/wcyws/xui/issues/2250)
 
