@@ -178,7 +178,10 @@ func BuildController(deps Dependencies) (*Controller, error) {
 	nodeReleaseResolver := domainbootstrap.NewGitHubResolver()
 	bootstrapService := domainbootstrap.NewService(nodeRepository, nodeReleaseResolver, connectionManager, domaintasks.NewTaskCreator(taskRepository), taskRepository, dispatcher)
 	credentialReader := domaincredentials.NewCredentialReader(repository)
-	bootstrapService.ConfigureOnboarding(onboardingAdmission{db: deps.DB, codec: deps.SecretCodec}, connectionManager, credentialReader)
+	bootstrapService.ConfigureOnboarding(onboardingAdmission{db: deps.DB, codec: deps.SecretCodec}, connectionManager, credentialReader, authResolver)
+	if err := registry.RegisterHandler(domainbootstrap.DownloadRecoveryKind, bootstrapService.HandleOnboarding); err != nil {
+		return nil, buildControllerError("onboarding_download_recovery", err)
+	}
 	if err := registry.RegisterHandler(domainbootstrap.PasswordPolicyKind, bootstrapService.HandlePasswordPolicy); err != nil {
 		return nil, buildControllerError("onboarding_password_policy", err)
 	}
@@ -359,7 +362,7 @@ func BuildController(deps Dependencies) (*Controller, error) {
 		NodeTrafficHistoryReader:   controllerdashboard.NewNodeTrafficHistoryReader(nodeRepository, probeRepo, telemetry.ProjectTrafficSample),
 		NodeHostKeyConfirmer:       domainnodes.NewHostKeyConfirmer(nodeRepository, connectionManager, connectionManager),
 		NodeSSHTester:              domainnodes.NewNodeSSHTester(nodeSSHRunAdapter{manager: connectionManager}, connectionManager),
-		EditAuthTester:             sshtransport.EditAuthTester{Manager: connectionManager, Credentials: repository},
+		EditAuthTester:             sshtransport.EditAuthTester{Manager: connectionManager, Credentials: repository, OnReview: bootstrapService.RecordAuthReview},
 		TaskReader:                 domaintasks.NewTaskReader(taskRepository),
 		TaskLogReader:              taskRepository,
 		TaskListReader:             controllerdashboard.NewRecentTaskReader(taskLister),

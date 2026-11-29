@@ -94,7 +94,8 @@ func TestOnboardHTTPAdmissionAndOriginalTask(t *testing.T) {
 	if auth.Username != "root" || len(auth.Password) != 0 {
 		t.Fatal("unexpected saved login")
 	}
-	if _, err = ssh.ParsePrivateKey(auth.PrivateKey); err != nil {
+	signer, err := ssh.ParsePrivateKey(auth.PrivateKey)
+	if err != nil {
 		t.Fatal("saved private key did not decode")
 	}
 	var encrypted []byte
@@ -109,6 +110,13 @@ func TestOnboardHTTPAdmissionAndOriginalTask(t *testing.T) {
 	status, again := post(router, body)
 	if status != 202 || again.ID != a.ID || again.Status != contracttask.StatusFailed {
 		t.Fatalf("original task after reopen = %d %s %s", status, again.ID, again.Status)
+	}
+	for _, record := range []contracttask.Task{a, b, again} {
+		var result bootstrap.OnboardingResult
+		if err := json.Unmarshal(record.Payload, &result); err != nil || result.OriginalKey == nil ||
+			result.OriginalKey.CredentialID != id || result.OriginalKey.Fingerprint != ssh.FingerprintSHA256(signer.PublicKey()) {
+			t.Fatal("admission key missing or changed across queue, failure or reopening")
+		}
 	}
 	var facts map[string]any
 	if err = json.Unmarshal(again.Payload, &facts); err != nil {

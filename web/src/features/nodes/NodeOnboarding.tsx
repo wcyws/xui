@@ -2,7 +2,7 @@ import { stateLabel, taskFieldLabels } from '../../components/taskLabels';
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { useApiClient, isEditAuthChecks, sshTrustChallenge } from '../../api';
-import type { ApiError, EditAuthCheck, CredentialView, CreatedNode, CreateCredentialInput, NodeSummary, Result, SSHTestResult, SSHTrustRequired, TaskRecord } from '../../api';
+import type { ApiError, EditAuthCheck, RecoveryTarget, CredentialView, CreatedNode, CreateCredentialInput, NodeSummary, Result, SSHTestResult, SSHTrustRequired, TaskRecord } from '../../api';
 import type { CoreVersions, OfficialCoreVersions, VersionedCore } from '../../api/types';
 import { ErrorBlock } from '../../components';
 import { OfficialCoreVersionList } from '../../components/OfficialCoreVersionList';
@@ -322,9 +322,13 @@ function PersistedNodeManagement({ node, credentialVersion, authRevision, refres
   const [checks, setChecks] = useState<EditAuthCheck[]>([]);
   const [verifyError, setVerifyError] = useState<ApiError | null>(null);
   const challenge = sshChallenge ?? (verifyError && sshTrustChallenge(verifyError, node.id));
+  const [recoveryTarget, setRecoveryTarget] = useState<RecoveryTarget>();
+  const [verifiedTarget, setVerifiedTarget] = useState<RecoveryTarget>();
+  const [trustRevision, setTrustRevision] = useState(0);
   const verifyRevision = useRef(0);
   useLayoutEffect(() => {
     verifyRevision.current++;
+    setVerifiedTarget(undefined);
     setPassword(''); setChecks([]); setVerifyError(null);
   }, [client, credentialVersion, authRevision, refreshKey]);
   const testSSH = async (verifyAuth = false) => {
@@ -332,17 +336,23 @@ function PersistedNodeManagement({ node, credentialVersion, authRevision, refres
     const token = ++request.current;
     setBusy(true); onBusyChange(true); onNodePendingChange(node.id, true); setTest(null); setChallenge(null); setError(null); setMessage('');
     const revision = verifyRevision.current;
-    setChecks([]); setPassword(''); setVerifyError(null);
+    setChecks([]); setPassword(''); setVerifyError(null); setVerifiedTarget(undefined);
     const result = verifyAuth && credentialVersion
       ? await client.verifyNodeAuth(node.id, { host: node.host, ssh_port: node.sshPort, credential_id: node.credentialId,
-          credential_updated_at: credentialVersion, ...(password ? { password } : {}) })
+          credential_updated_at: credentialVersion, ...(recoveryTarget ? { trust_version: recoveryTarget.trust_version } : {}), ...(password ? { password } : {}) })
       : await client.testNodeSSH(node.id);
     onNodePendingChange(node.id, false);
     if (token !== request.current) return;
     setBusy(false); onBusyChange(false);
     if (verifyAuth && revision !== verifyRevision.current) return;
     if (result.ok) {
-      if (Array.isArray(result.value)) setChecks(result.value);
+      if (Array.isArray(result.value)) {
+        setChecks(result.value);
+        if (recoveryTarget && recoveryTarget.host === node.host && recoveryTarget.ssh_port === node.sshPort &&
+          recoveryTarget.credential_id === node.credentialId && recoveryTarget.credential_updated_at === credentialVersion &&
+          result.value.some(c => c.source === 'saved' && c.method === 'publickey' && ['rejected', 'not_offered', 'verified'].includes(c.status)) &&
+          result.value.some(c => c.source === 'provided' && c.method === 'password' && c.status === 'verified')) setVerifiedTarget(recoveryTarget);
+      }
       else { setTest(result.value); setMessage('SSH 测试完成。'); }
     } else if (verifyAuth) {
       setVerifyError(result.error);
@@ -360,7 +370,7 @@ function PersistedNodeManagement({ node, credentialVersion, authRevision, refres
     onNodePendingChange(node.id, false);
     if (token !== request.current) return;
     setBusy(false); onBusyChange(false); setChallenge(null); setVerifyError(null); setTest(null);
-    if (result.ok) setMessage('信任已保存，请再次测试 SSH');
+    if (result.ok) { setVerifiedTarget(undefined); setTrustRevision(n => n + 1); setMessage('信任已保存，请再次测试 SSH'); }
     else { setError(result.error); setMessage('请再次显式测试 SSH，取得当前候选。'); }
   };
   const bootstrap = async () => {
@@ -381,12 +391,12 @@ function PersistedNodeManagement({ node, credentialVersion, authRevision, refres
     {busy ? <p role="status">请求处理中…</p> : null}
     {error ? <><ErrorBlock error={error} title="管理动作失败" /><p>{error.code} {error.requestId}</p></> : null}
     {message ? <p role="status">{message}</p> : null}
-    <SavedPasswordPolicy key={node.id} node={node} blocked={busy || editing} refreshKey={refreshKey} />
+    <SavedPasswordPolicy key={node.id} node={node} blocked={busy || editing} refreshKey={refreshKey} targetRevision={JSON.stringify([trustRevision, credentialVersion, authRevision])} onTarget={setRecoveryTarget} verified={verifiedTarget} />
     <button disabled={busy || editing} onClick={() => testSSH()}>测试 SSH 连接</button>
     <fieldset disabled={busy || editing || !credentialVersion}>
       <legend>复核已保存节点的认证</legend>
       <label>本次登录密码（可选） <input type="password" autoComplete="new-password" value={password}
-        onChange={e => { setPassword(e.target.value); setChecks([]); }} /></label>
+        onChange={e => { setPassword(e.target.value); setChecks([]); setVerifiedTarget(undefined); }} /></label>
       <button onClick={() => testSSH(true)}>复核 SSH 认证</button>
     </fieldset>
     {verifyError && <ErrorBlock error={verifyError} title="认证复核失败" />}

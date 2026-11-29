@@ -61,7 +61,7 @@ import type {
   NodeDetail,
   NodeSummary,
   Task,
-  TaskRecord, PasswordPolicyState,
+  TaskRecord, PasswordPolicyState, RecoveryTarget,
   TaskLogEntry,
   XrayConfigSnapshot,
 } from './types';
@@ -225,6 +225,7 @@ class MockApiClient implements ApiClient {
   updateNode(nodeId: string, patch: NodeUpdatePatch): Promise<Result<CreatedNode>> { return unavailableApiClient.updateNode(nodeId, patch); }
   deleteNode(nodeId: string): Promise<Result<NodeDeleteReport>> { return unavailableApiClient.deleteNode(nodeId); }
   getPasswordPolicy(nodeId: string): Promise<Result<PasswordPolicyState>> { return unavailableApiClient.getPasswordPolicy(nodeId); }
+  continueDownload(nodeId: string, after: string, target: RecoveryTarget, password: string): Promise<Result<TaskRecord>> { return unavailableApiClient.continueDownload(nodeId, after, target, password); }
   continuePasswordPolicy(nodeId: string, after: string): Promise<Result<TaskRecord>> { return unavailableApiClient.continuePasswordPolicy(nodeId, after); }
   onboardNode(ip: string, password: string): Promise<Result<TaskRecord>> { return unavailableApiClient.onboardNode(ip, password); }
   createNode(input: CreateNodeInput): Promise<Result<CreatedNode>> { return unavailableApiClient.createNode(input); }

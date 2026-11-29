@@ -198,6 +198,7 @@ func BuildRouter(services Services) http.Handler {
 	api.Handle("GET /api/v1/nodes/{id}/core/installed", coreversionshttp.NewHandler(services.CoreVersions, "installed"))
 	api.Handle("POST /api/v1/nodes/{id}/core/install", coreversionshttp.NewHandler(services.CoreVersions, "install"))
 	api.Handle("POST /api/v1/nodes/onboard", bootstraphttp.NewOnboardingHandler(services.NodeOnboarder))
+	api.Handle("POST /api/v1/nodes/{id}/onboarding/download-recovery", bootstraphttp.NewDownloadRecoveryHandler(services.NodeOnboarder))
 	policyHandler := bootstraphttp.NewPasswordPolicyHandler(services.NodeOnboarder)
 	api.Handle("GET /api/v1/nodes/{id}/onboarding/password-policy", policyHandler)
 	api.Handle("POST /api/v1/nodes/{id}/onboarding/password-policy", policyHandler)

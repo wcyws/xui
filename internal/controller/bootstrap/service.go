@@ -51,6 +51,7 @@ type Service struct {
 	dispatcher            *tasks.Dispatcher
 	pending               sync.Map
 	managementUpdate      managementUpdateDependencies
+	onboardingAuth        *credentials.AuthResolver
 	onboardingCredentials *credentials.CredentialReader
 	onboardingAdmission   OnboardingAdmission
 	onboardingSSH         *sshtransport.ConnectionManager
@@ -191,5 +192,8 @@ func (s *Service) RecoverInterrupted(ctx context.Context) error {
 	if err := s.recoverOnboarding(ctx, OnboardingKind); err != nil {
 		return err
 	}
-	return s.recoverOnboarding(ctx, PasswordPolicyKind)
+	if err := s.recoverOnboarding(ctx, PasswordPolicyKind); err != nil {
+		return err
+	}
+	return s.recoverOnboarding(ctx, DownloadRecoveryKind)
 }

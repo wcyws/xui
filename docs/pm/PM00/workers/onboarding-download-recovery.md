@@ -19,3 +19,41 @@
 Worker 可写 internal/controller/{bootstrap,sshtransport,httpapi/bootstrap,app} 本结果直接调用文件及其同包验证、必要的 httpapi/router.go，web/src/features/nodes、web/src/pages/NodesPage.tsx、web/src/api 的直接 DTO/入口、web/tests 对应验证和本文件。本次复核复用原 verify-auth，允许在 internal/controller/nodes/edit_auth.go 的 EditAuthInput 加入可选 trust_version。恢复管理页把显示端点的信任版本传给独立认证，服务端在发送认证前核对；此前合法的省略字段请求维持原行为。复用现成 nodes、credentials、store、task provider。其他必要路径说明真实调用交 PM 原位决定。PM 维护领域 current、独验、Issue/PR 和现场。Worker 不访问 PM 私料、NAS 或任何实际场地，只用隔离开发输入，不启动 helper。开发通过入口的样例不造实际现场原始数据。包括失败在内保留固定提交、最小命令、真实边界，交直属 PM 判断。
 
 6026 续任由 PM 在 #2326 落实 6023。原 W 延用已复现的换凭据反例，在原 detached 树做本节 1–5：无历史绑定的旧失败由 UI 和服务端准确说明/拒绝；有绑定的新接入在所有阶段保留身份，并在符合其余前置的下载失败后由管理员明确继续。用独立合成／开发输入验拒绝与正常分支、保留旧行并交固定开发结果；W 不访问两份现场。首个真实接线 checkpoint、固定结果，或新的产品/恢复冲突即按原链报告。PM 本任到可执行合同及首项独立备份/构建推进，或较早的新冲突，由主管决定下一有限区间。
+
+## 旧失败回执的身份反例与接续
+
+在合同提交 `d26df8c1` 上，首接事务生成本节点专用钥并关联 Node。下载失败发生在公钥安装和写入 `ssh_identity` 之前。节点编辑支持变更 `credential_id`，仅变更凭据时保留已确认的主机键及版本。信任快照读取当下的节点凭据。这三处可以沿 [首接事务](../../../../internal/controller/app/onboarding.go)、[接入阶段](../../../../internal/controller/bootstrap/onboarding.go) 和 [Node 更新](../../../../internal/controller/store/nodes/update.go) 核对。
+
+[定向反例](../../../../internal/controller/app/onboarding_legacy_identity_test.go) 使用临时 SQLite 和回环 SSH 服务。两次生产首接准入分别生成 A、B 两把专用钥，测试在服务外保留两份公钥供对照。A 的原 Task 使用独立构造的旧下载失败回执，外层有 Node ID 和 Plan ID，远端错误只含阶段、结果与错误码。通过生产路由保存端点、确认主机、复核，再用普通节点编辑交换两节点的凭据，各自仍只绑定一把钥。对端实际观察到 A 公钥、随后观察到 B 公钥。两次复核均为已存公钥被拒、本次密码通过并执行 `true`。同一 Node 的受信端点、主机公钥、confirmed 和版本保持相同，原 Task 全字段一致。开发证明使用合成失败回执，未执行组件下载或安装，也未读取现场输入。
+
+在本树、Linux 和项目 Go 工具链下执行：
+
+```sh
+export GIT_CONFIG_COUNT=2 GIT_CONFIG_KEY_0=gc.auto GIT_CONFIG_VALUE_0=0 GIT_CONFIG_KEY_1=maintenance.auto GIT_CONFIG_VALUE_1=false
+go test -mod=readonly -count=1 -run '^TestLegacyDownloadFailureCredentialBinding$' -v ./internal/controller/app
+```
+
+本任在 6019 交回具体身份冲突。PM 通过 `pm6016-identity-repro` 将余段限定为上述已启动的反例及固定证据，6024 是隔离入口观察的 checkpoint。本次只接续到这份输入和观测可复验，两把钥的独立来源及旧 Task 的原值都由同一测试持有。下一接续点由 PM00-2318 沿 #2318 落实旧任务原钥的可验证依据，再经原 Worker 定界。原管理页显式恢复、下载安装、两库回访与现场独验仍待后续。
+
+## 定界后的正常开发入口与固定证明
+
+本任从 `148cc10c` 续接，合同来源 `fc0565ba`、`482a8c05` 分别集成为 `33299b44`、`943c664a`。6031 核了首接事务和原 Task 阶段更新，6039 核了有绑定时的首次浏览器继续及新浏览器回访。旧反例的历史来源和结果保留在上节。
+
+在简中「节点」选择原节点并进入管理。缺原凭据 ID 或原公钥指纹的下载失败会显示缺项，可以继续编辑和复核认证。有完整绑定时，保存目标，遇候选先独立核对并确认，再填本次密码，点「复核 SSH 认证」。页面显示已存钥与密码各自的结果。在「组件下载失败后的继续操作」核对目标、信任版本和影响，再次输入当前 root 密码，点「继续下载并安装管理组件」。原 Task 和独立新 Task 均可回看，重开页面显示原操作。已有管理安装并在首次收紧时还原密码的节点继续使用原「继续关闭 SSH 密码登录」入口。
+
+首接事务从当次生成的 SSH 公钥计算 SHA256，并保存同事务生成的 Credential ID。安全字段 `original_key` 从队列到失败、完成或中断保留。`ssh_identity` 仍由已成功的密钥握手产生。恢复使用同一 SQLite、TaskCreator、Dispatcher、ResolveAuth 和现有 EditAuthTester。针对管理页显示的信任版本，复核完成后仅在进程内关联同 Node 的可信快照、凭据版本；一次性状态不含口令。恢复 POST 重新读原结果和当前凭据，匹配原 ID、实际公钥、保存端点及复核的信任版本，同一前项的并发请求返回同一新操作。实际执行前还核端点唯一归属，SSH 在认证与后续命令前复核当前目标和凭据。单一新操作使用原首接的空 Debian 检查、相同 Plan ID 的 BuildBootstrapPlan、ExecutePlan、自下载与已安装保护、公钥安装、独立新连接、密码收紧及还原流程。安装归属取新 Task ID，RetryRoot 为空。参考与直接复用来源见上文「复用、范围与交回」。
+
+在此树运行以下命令；最后一条用本机已安装的 Playwright 模块及配套 Chromium，路径替换为实际值。
+
+```sh
+export GIT_CONFIG_COUNT=2 GIT_CONFIG_KEY_0=gc.auto GIT_CONFIG_VALUE_0=0 GIT_CONFIG_KEY_1=maintenance.auto GIT_CONFIG_VALUE_1=false
+go test -mod=readonly -count=1 ./internal/controller/{bootstrap,sshtransport,httpapi/bootstrap,httpapi,nodes}
+npm --prefix web ci
+npm --prefix web run build
+node web/tests/NodesPage.component.test.mjs
+XUI_RECOVERY_PLAYWRIGHT=/absolute/path/to/playwright/index.mjs XUI_EDIT_AUTH_PLAYWRIGHT=/absolute/path/to/playwright/index.mjs go test -mod=readonly -count=1 ./internal/controller/app -run '^(TestOnboardingDownloadRecovery|TestLegacyDownloadFailureCredentialBinding|TestOnboardHTTPAdmissionAndOriginalTask|TestPasswordPolicyOriginalReceiptAndConcurrentAdmission|TestEditAuthExistingNode)$'
+```
+
+[隔离集成](../../../../internal/controller/app/download_recovery_test.go)使用首接事务生成的专用钥和独立构造的失败历史。正常 Controller 路由、临时 SQLite、回环 SSH 握手、只读命令及安装到临时目录的原公钥均实际运行。[浏览器证明](../../../../web/tests/node-download-recovery.browser.mjs)覆盖旧失败说明、有绑定时分别认证并显式继续、逐项回执及新浏览器用已存钥测试。Go 侧还核了现公钥与原指纹不符、过时凭据或信任、端点多归属、未知及已有安装事实、重复准入、原 Task 与 Credential 整行保全、重开读回及中断定相。该夹具使用合成发行数据、空机观察和安装/健康回执，模拟 sshd 策略变化；正式资产的节点自下载、真实 systemd、两库的原配对和现场回访由 PM 按 #2318 独验。
+
+本任到上述固定代码及证明交直属 PM。下一接续点为 PM00-2318 对固定提交运行独立输入、核第一库缺历史绑定时的实际拒绝和各自管理回访，负责现场与合并。

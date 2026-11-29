@@ -47,7 +47,7 @@ import type {
   NodeDetail,
   NodeSummary,
   Task,
-  TaskRecord, PasswordPolicyState,
+  TaskRecord, PasswordPolicyState, RecoveryTarget,
   XrayConfigSnapshot,
 } from './types';
 
@@ -937,9 +937,24 @@ class RestApiClient implements ApiClient {
         const task = parseTaskRecord(value);
         return task !== null && task.node_id === nodeId && task.kind === kind;
       };
+      if (v.download !== undefined) {
+        const d = v.download;
+        if (!isObject(d) || (d.reason !== undefined && typeof d.reason !== 'string') ||
+          (d.latest !== undefined && !matches(d.latest, 'node.onboard.download-recovery'))) return false;
+        const t = d.target;
+        if (t !== undefined && (!isObject(t) || !isNonEmptyString(t.host) || !Number.isInteger(t.ssh_port) ||
+          !isNonEmptyString(t.credential_id) || !isTimestamp(t.credential_updated_at) || !isNonEmptyString(t.trust_version))) return false;
+      }
       return (v.original === null || matches(v.original, 'node.onboard')) &&
         (v.latest === null || matches(v.latest, 'node.onboard.password-policy'));
     });
+  }
+  continueDownload(nodeId: string, after: string, target: RecoveryTarget, password: string): Promise<Result<TaskRecord>> {
+    return onboardingRequest(`${NODES_PATH}/${encodeURIComponent(nodeId)}/onboarding/download-recovery`, 'POST', (v): v is TaskRecord => {
+      const task = parseTaskRecord(v);
+      return task !== null && task.node_id === nodeId && task.kind === 'node.onboard.download-recovery' && isObject(task.payload) &&
+        task.payload.after_task === after && task.payload.source_task === after;
+    }, {after_task_id: after, target, password}, 202, undefined, '继续安装', 'error');
   }
   continuePasswordPolicy(nodeId: string, afterTaskId: string): Promise<Result<TaskRecord>> {
     return onboardingRequest(`${NODES_PATH}/${encodeURIComponent(nodeId)}/onboarding/password-policy`, 'POST', (v): v is TaskRecord => {

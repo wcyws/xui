@@ -11,6 +11,7 @@ import (
 	"fmt"
 	"net"
 	"net/netip"
+	"strconv"
 	"strings"
 
 	derrors "github.com/wcyws/xui/internal/contracts/errors"
@@ -39,7 +40,7 @@ type onboardingAdmission struct {
 
 func (a onboardingAdmission) Admit(ctx context.Context, ip netip.Addr) (node nodes.Node, task contracttask.Task, publicKey []byte, err error) {
 	err = storecore.NewTransactor(a.db).WithTx(ctx, func(tx *sql.Tx) error {
-		existing, err := onboardingTarget(ctx, tx, ip)
+		existing, err := onboardingTarget(ctx, tx, ip.String(), 22)
 		if err != nil {
 			return err
 		}
@@ -86,7 +87,9 @@ func (a onboardingAdmission) Admit(ctx context.Context, ip netip.Addr) (node nod
 		if err != nil {
 			return err
 		}
-		payload, err := json.Marshal(bootstrap.NewOnboardingResult())
+		result := bootstrap.NewOnboardingResult()
+		result.OriginalKey = &bootstrap.OnboardingKey{CredentialID: credential.ID, Fingerprint: ssh.FingerprintSHA256(parsed)}
+		payload, err := json.Marshal(result)
 		if err != nil {
 			return err
 		}
@@ -96,17 +99,35 @@ func (a onboardingAdmission) Admit(ctx context.Context, ip netip.Addr) (node nod
 	return
 }
 
+func (a onboardingAdmission) CheckRecoveryTarget(ctx context.Context, node nodes.Node) error {
+	id, err := onboardingTarget(ctx, a.db, node.Host, node.SSHPort)
+	if err != nil {
+		return err
+	}
+	if id != node.ID {
+		return derrors.New(derrors.CodeConflict, "目标端点与原节点不匹配。")
+	}
+	return nil
+}
+
 // Compare the original trust endpoint as well as the current Node endpoint.
 // A Node whose address was edited must keep ownership of its pending trust.
-func onboardingTarget(ctx context.Context, tx *sql.Tx, ip netip.Addr) (string, error) {
-	rows, err := tx.QueryContext(ctx, "SELECT n.id, n.host, n.ssh_port, COALESCE(t.endpoint, ''), COALESCE(t.trust_version, 0), COALESCE(t.confirmed, 0) FROM nodes n LEFT JOIN node_ssh_host_keys t ON t.node_id = n.id")
+func onboardingTarget(ctx context.Context, reader interface {
+	QueryContext(context.Context, string, ...any) (*sql.Rows, error)
+}, targetHost string, targetPort int) (string, error) {
+	rows, err := reader.QueryContext(ctx, "SELECT n.id, n.host, n.ssh_port, COALESCE(t.endpoint, ''), COALESCE(t.trust_version, 0), COALESCE(t.confirmed, 0) FROM nodes n LEFT JOIN node_ssh_host_keys t ON t.node_id = n.id")
 	if err != nil {
 		return "", err
 	}
 	defer rows.Close()
+	targetIP, ipErr := netip.ParseAddr(strings.Trim(targetHost, "[]"))
+	portText := strconv.Itoa(targetPort)
 	matches := func(host string) bool {
+		if ipErr != nil {
+			return strings.EqualFold(host, targetHost)
+		}
 		other, err := netip.ParseAddr(strings.Trim(host, "[]"))
-		return err == nil && other.Unmap() == ip
+		return err == nil && other.Unmap() == targetIP.Unmap()
 	}
 	var found string
 	for rows.Next() {
@@ -117,13 +138,13 @@ func onboardingTarget(ctx context.Context, tx *sql.Tx, ip netip.Addr) (string, e
 			return "", err
 		}
 		savedHost, savedPort, _ := net.SplitHostPort(trusted)
-		if !(port == 22 && matches(host)) && !(savedPort == "22" && matches(savedHost)) {
+		if !(port == targetPort && matches(host)) && !(savedPort == portText && matches(savedHost)) {
 			continue
 		}
 		if found != "" {
 			return "", derrors.New(derrors.CodeConflict, "目标地址匹配多个节点，请核对节点 "+found+" 和 "+id+" 的原身份。")
 		}
-		if port != 22 || !matches(host) || (version > 0 && (!confirmed || savedPort != "22" || !matches(savedHost))) {
+		if port != targetPort || !matches(host) || (version > 0 && (!confirmed || savedPort != portText || !matches(savedHost))) {
 			return "", derrors.New(derrors.CodeConflict, fmt.Sprintf("节点 %s 的原 SSH 信任版本 %d 需要核对，请从该节点测试 SSH 并确认指纹。", id, version))
 		}
 		found = id
