@@ -138,6 +138,9 @@ func (s *NetworkTuningService) routeTuningPlan(ctx context.Context, input RouteT
 		if err != nil {
 			return routePlan{}, err
 		}
+		if domainnodes.NodeEndpoint(relay) == domainnodes.NodeEndpoint(server) {
+			return routePlan{}, invalidRoute("中转机和落地机必须使用不同的 SSH 端点")
+		}
 		nodes[relay.ID] = relay
 		c, r, t := routeRate{"client", input.ClientMbps}, routeRate{"relay", input.Relay.PortMbps}, routeRate{"server", input.Server.PortMbps}
 		first = routeLink("client_to_relay", input.FirstHop, c, r)

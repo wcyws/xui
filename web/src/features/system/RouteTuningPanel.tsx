@@ -167,6 +167,7 @@ function RouteTask({ task, onRead, reading }: { task: TaskRecord; onRead: () => 
   };
   const reasons: Record<string, string> = {
     'route.before_unconfirmed': '无法确认节点前态',
+    'route.ssh_trust_changed': '节点 SSH 身份未确认或已变化，请到节点页面重新测试并确认。',
     'route.before_unavailable': '原运行值或专用文件前态不完整',
     'route.current_state_conflict': '现态与这次记录不符，请核对节点',
     'route.restore_history_changed': '较晚的调优或原记录变化阻止本次恢复',
@@ -186,6 +187,7 @@ function RouteTask({ task, onRead, reading }: { task: TaskRecord; onRead: () => 
     <p>任务 {task.id} · {task.status} · 设置命令退出 {result.exit_code ?? '未知或尚未执行'}</p>
     {result.original_task_id ? <p>关联原应用 <a href={`/tasks?task_id=${encodeURIComponent(result.original_task_id)}`}>{result.original_task_id}</a></p> : null}
     {result.error_code ? <p>{reasons[result.error_code] ?? result.error_code}</p> : null}
+    {result.error_code === 'route.ssh_trust_changed' ? <a href="/nodes">打开节点页面</a> : null}
     <a href={`/tasks?task_id=${encodeURIComponent(task.id)}`}>查看线路任务 {task.id}</a>{' '}
     <button type="button" disabled={reading} onClick={onRead}>读取线路任务结果</button>
     {result.outcome === 'queued' ? <p>以原任务的真实运行与持久回读为准。</p> : null}

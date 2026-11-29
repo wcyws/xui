@@ -74,6 +74,16 @@
         "bdp_bytes": 9000000
       }
     ],
-    "window_max_mbps": 1200
+    "window_max_mbps": 1200,
+    "endpoint_directions": {
+      "REPLACE_WITH_RELAY_NODE_ID": [
+        "发送给电脑 · BDP 依据测量段 电脑 → 中转机",
+        "从落地机接收 · BDP 依据测量段 中转机 → 落地机"
+      ],
+      "REPLACE_WITH_SERVER_NODE_ID": [
+        "发送给中转机 · BDP 依据测量段 中转机 → 落地机",
+        "从中转机接收 · BDP 依据测量段 中转机 → 落地机"
+      ]
+    }
   }
 }

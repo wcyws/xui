@@ -76,13 +76,12 @@ fi
 cat "$p"`
 
 type NetworkTuningService struct {
-	nodes          AptNodeReader
-	runner         AptStreamRunner
-	creator        *tasks.TaskCreator
-	store          AptTaskStore
-	dispatcher     *tasks.Dispatcher
-	admission      sync.Map
-	routeAdmission sync.Map
+	nodes      AptNodeReader
+	runner     AptStreamRunner
+	creator    *tasks.TaskCreator
+	store      AptTaskStore
+	dispatcher *tasks.Dispatcher
+	admission  sync.Map
 }
 
 func NewNetworkTuningService(nodes AptNodeReader, runner AptStreamRunner, creator *tasks.TaskCreator, store AptTaskStore, dispatcher *tasks.Dispatcher) *NetworkTuningService {

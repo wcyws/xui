@@ -266,7 +266,9 @@ async function runRestore() {
   assert.equal(writeRequests().length, 0);
   const previewed = await read();
   const restoredSettings = await dialog.locator('pre').first().textContent();
-  await save('restore-confirmation', { text: await dialog.innerText(), settings: restoredSettings });
+  const fileBase64 = previewed.body.data?.original_file?.state === 'owned' ? await dialog.locator('pre').nth(2).textContent() : null;
+  const reviewText = await dialog.innerText();
+  await save('restore-confirmation', { text: reviewText, settings: restoredSettings, file_base64: fileBase64 });
   await fs.writeFile(path.join(root, 'restore-system.html'), await page.content());
   const wire = await waitForWire('POST', endpoint,
     () => dialog.getByRole('button', { name: '确认恢复此节点', exact: true }).click(), 'restore-response');
@@ -278,6 +280,8 @@ async function runRestore() {
   assert.deepEqual(normalize(previewed.body.data.settings), normalize(expected.original_values));
   assert.deepEqual(normalize(Object.fromEntries(restoredSettings.split('\n').map(line => line.split(' = ')))), normalize(expected.original_values));
   assert.deepEqual(previewed.body.data.original_file, expected.original_file);
+  if (expected.original_file.state === 'absent') assert.ok(reviewText.includes('文件缺失'));
+  else assert.equal(fileBase64, expected.original_file.content_base64);
   assertAccepted(wire, nodeId, 'restore', originalId);
   assert.equal(writeRequests().length, 1);
   assert.deepEqual(JSON.parse(writeRequests()[0].body), { preview_id: previewed.body.data.preview_id });

@@ -260,18 +260,23 @@ func (s *NetworkTuningService) enqueueRoute(ctx context.Context, kind string, ex
 	return s.dispatcher.Enqueue(func() (contracttask.Task, error) {
 		t, err := s.creator.CreateTask(ctx, kind, &execution.result.NodeID, raw)
 		if err == nil {
-			s.routeAdmission.Store(t.ID, execution)
+			s.admission.Store(t.ID, execution)
 		}
 		return t, err
 	})
 }
 
 func (s *NetworkTuningService) HandleRouteTask(ctx context.Context, t contracttask.Task) error {
-	accepted, ok := s.routeAdmission.LoadAndDelete(t.ID)
+	accepted, ok := s.admission.LoadAndDelete(t.ID)
 	if !ok {
 		return errors.New("route tuning was not accepted by this process")
 	}
-	execution := accepted.(routeExecution)
+	execution, ok := accepted.(routeExecution)
+	if !ok || t.NodeID == nil || *t.NodeID != execution.result.NodeID ||
+		execution.original == nil && t.Kind != RouteTuningApplyKind ||
+		execution.original != nil && t.Kind != RouteTuningRestoreKind {
+		return errors.New("route tuning does not match the accepted task")
+	}
 	result := &execution.result
 	cause := s.executeRouteTuning(ctx, t, &execution)
 	if ctx.Err() != nil {

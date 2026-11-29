@@ -9,7 +9,9 @@ import (
 	"strconv"
 	"strings"
 
+	derrors "github.com/wcyws/xui/internal/contracts/errors"
 	contracttask "github.com/wcyws/xui/internal/contracts/task"
+	domainnodes "github.com/wcyws/xui/internal/controller/nodes"
 	"github.com/wcyws/xui/internal/controller/sshtransport"
 )
 
@@ -66,7 +68,11 @@ if [ "$expected_state" = owned ] && [ "$expected_content" = "$desired_content" ]
 tmp=$(mktemp -- "$p.XXXXXXXX") || exit $?
 trap 'rm -f -- "$tmp"' EXIT
 printf '%s' "$desired_content" | base64 -d > "$tmp" || exit $?
-chmod 0644 -- "$tmp" || exit $?
+if [ "$expected_state" = owned ]; then
+  chmod --reference="$p" -- "$tmp" || exit $?
+else
+  chmod 0644 -- "$tmp" || exit $?
+fi
 compare_file || { printf '%s\n' 'Managed file changed since the before observation.' >&2; exit 74; }
 if [ "$expected_state" = absent ]; then
   ln -T -- "$tmp" "$p"
@@ -115,7 +121,11 @@ func (s *NetworkTuningService) executeRouteTuning(ctx context.Context, t contrac
 	before, beforeExit, beforeErr := run("observe_before", routeObserveCommand()+routeReadFile+`exit "$rc"`, nil)
 	result.Before = routeObservation(before.Stdout, beforeExit)
 	result.Persistence.Before = routeObservedFile(before.Stdout)
+	var trustRequired *domainnodes.SSHTrustRequired
+	code, _ := derrors.CodeOf(beforeErr)
 	switch {
+	case errors.As(beforeErr, &trustRequired) || code == derrors.CodeConflict:
+		return fail("failed", "route.ssh_trust_changed", beforeErr)
 	case beforeExit == nil:
 		return fail("unknown", "route.before_unconfirmed", beforeErr)
 	case !routeExitOK(beforeExit) || result.Before == nil || !result.Before.Complete || !routeUsableFile(result.Persistence.Before):
@@ -171,7 +181,7 @@ func (s *NetworkTuningService) executeRouteTuning(ctx context.Context, t contrac
 	}
 
 	result.FileAttempted = true
-	result.Persistence.Status = "unconfirmed"
+	result.Persistence.Status = "unknown"
 	if err := errors.Join(feedbackErr, s.persistRoute(ctx, t.ID, result, "observe_after")); err != nil {
 		result.FileAttempted = false
 		result.Persistence.Status = "not_attempted"
@@ -236,7 +246,10 @@ case " $available " in
   *) printf 'congestion_unavailable\n'; printf 'Selected congestion control is unavailable: %[1]s\n' >&2; exit 73 ;;
 esac
 current=$(sysctl -n net.core.default_qdisc) || exit $?
-if [ "$current" != '%[2]s' ] && [ '%[2]s' != pfifo_fast ] && [ ! -d '/sys/module/sch_%[2]s' ] && ! modinfo -F filename 'sch_%[2]s' >/dev/null 2>&1; then
+case '%[2]s' in
+  "$current"|pfifo_fast|pfifo|bfifo|pfifo_head_drop|mq|noqueue) exit 0 ;;
+esac
+if [ ! -d '/sys/module/sch_%[2]s' ] && ! modinfo -F filename 'sch_%[2]s' >/dev/null 2>&1; then
   printf 'qdisc_unavailable\n'
   printf 'Support for the selected default qdisc could not be confirmed: %[2]s\n' >&2
   exit 73
@@ -253,7 +266,7 @@ func routeWriteRuntime(before, settings TuningValues) string {
 	return "export LC_ALL=C\n" + routeCompareFile + "current=$(sysctl " + routeKeyList + ") || exit $?\n" +
 		"if [ \"$current\" != '" + strings.Join(expected, "\n") + "' ]; then\n" +
 		"  printf '%s\\n' 'Runtime values changed since the before observation.' >&2; exit 74\nfi\n" +
-		"sysctl -w " + strings.Join(assign, " ")
+		"sysctl -w " + assign[0] + " && sysctl -w " + strings.Join(assign[1:], " ")
 }
 
 func routeObservation(stdout []byte, exit *int) *TuningObservation {

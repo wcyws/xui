@@ -1,11 +1,9 @@
 package systemops
 
 import (
-	"bytes"
 	"context"
 	"encoding/json"
 	"errors"
-	"fmt"
 	"net/http"
 	"reflect"
 
@@ -144,12 +142,11 @@ func readRouteInput(r *http.Request) (domain.RouteTuningInput, error) {
 
 func decodeRouteInput(raw json.RawMessage) (domain.RouteTuningInput, error) {
 	var input domain.RouteTuningInput
-	keys := []string{"mode", "client_mbps", "client_window", "first_hop", "server"}
-	var mode string
-	if fields, err := routeObject(raw); err == nil {
-		_ = json.Unmarshal(fields["mode"], &mode)
+	if err := json.Unmarshal(raw, &input); err != nil {
+		return input, derrors.New(derrors.CodeInvalid, "invalid route tuning input types")
 	}
-	if mode == "proxy" || mode == "dnat" {
+	keys := []string{"mode", "client_mbps", "client_window", "first_hop", "server"}
+	if input.Mode == "proxy" || input.Mode == "dnat" {
 		keys = append(keys, "second_hop", "relay")
 	}
 	fields, err := exactRouteObject(raw, keys...)
@@ -157,11 +154,8 @@ func decodeRouteInput(raw json.RawMessage) (domain.RouteTuningInput, error) {
 		return input, err
 	}
 	windowKeys := []string{"kind"}
-	if window, err := routeObject(fields["client_window"]); err == nil {
-		var kind string
-		if json.Unmarshal(window["kind"], &kind) == nil && kind == "exact" {
-			windowKeys = append(windowKeys, "bytes")
-		}
+	if input.Window.Kind == "exact" {
+		windowKeys = append(windowKeys, "bytes")
 	}
 	if _, err := exactRouteObject(fields["client_window"], windowKeys...); err != nil {
 		return input, err
@@ -180,50 +174,13 @@ func decodeRouteInput(raw json.RawMessage) (domain.RouteTuningInput, error) {
 			}
 		}
 	}
-	if err := json.Unmarshal(raw, &input); err != nil {
-		return input, derrors.New(derrors.CodeInvalid, "invalid route tuning input types")
-	}
 	return input, nil
 }
 
 func exactRouteObject(raw json.RawMessage, keys ...string) (map[string]json.RawMessage, error) {
-	values, err := routeObject(raw)
+	fields, err := cleanupObject(raw, keys...)
 	if err != nil {
-		return nil, err
-	}
-	if len(values) != len(keys) {
-		return nil, derrors.New(derrors.CodeInvalid, "route tuning input contains missing or unexpected fields")
-	}
-	for _, key := range keys {
-		if _, present := values[key]; !present {
-			return nil, derrors.New(derrors.CodeInvalid, fmt.Sprintf("route tuning input requires %s", key))
-		}
-	}
-	return values, nil
-}
-
-func routeObject(raw json.RawMessage) (map[string]json.RawMessage, error) {
-	invalid := derrors.New(derrors.CodeInvalid, "route tuning requires an object with unique, non-null fields")
-	d := json.NewDecoder(bytes.NewReader(raw))
-	token, err := d.Token()
-	if err != nil || token != json.Delim('{') {
-		return nil, invalid
-	}
-	fields := make(map[string]json.RawMessage)
-	for d.More() {
-		token, err := d.Token()
-		key, ok := token.(string)
-		if err != nil || !ok {
-			return nil, invalid
-		}
-		if _, exists := fields[key]; exists {
-			return nil, invalid
-		}
-		var value json.RawMessage
-		if err := d.Decode(&value); err != nil || bytes.Equal(value, []byte("null")) {
-			return nil, invalid
-		}
-		fields[key] = value
+		return nil, derrors.New(derrors.CodeInvalid, "route tuning requires the specified fields once, without nulls").WithWrap(err)
 	}
 	return fields, nil
 }
