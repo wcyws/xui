@@ -8,6 +8,7 @@ import type {
   RouteTuningResult, RouteTuningSettings, RouteTuningTarget, RouteTuningWindow,
 } from '../../api/types';
 import { ErrorBlock } from '../../components';
+import { stateLabel } from '../../components/taskLabels';
 
 const directionLabels = {
   client_to_server: '电脑 → 服务器',
@@ -17,6 +18,9 @@ const directionLabels = {
 };
 const bandwidthLabels = { client: '电脑下行', relay: '中转机端口', server: '服务器端口' };
 const bufferLabels = { bdp: '2 × BDP + 2 MiB', memory: '节点内存的 1/32', maximum: '256 MiB 上限', minimum: '4 MiB 下限' };
+const persistenceLabels: Record<string, string> = {
+  not_attempted: '尚未写入', verified: '文件已回读核验', failed: '文件写入或核验失败', unknown: '文件结果未知',
+};
 const windowLabels = {
   small: '较小，可能限制单流，实际窗口未知。',
   large: '较大，实际窗口和单流上限未知。',
@@ -184,7 +188,10 @@ function RouteTask({ task, onRead, reading }: { task: TaskRecord; onRead: () => 
   return <section aria-label="线路任务结果" data-route-task={task.id}>
     <h3>{outcomes[result.outcome] ?? '线路任务'}</h3>
     <p>节点 {result.alias} ({task.node_id}) · {result.address}</p>
-    <p>任务 {task.id} · {task.status} · 设置命令退出 {result.exit_code ?? '未知或尚未执行'}</p>
+    <p>任务 {task.id} · {stateLabel(task.kind)} · {stateLabel(task.status)}
+      {task.phase ? <> · 阶段 {stateLabel(task.phase)}</> : null}
+      {' · '}设置命令退出 {result.exit_code ?? '未知或尚未执行'}
+    </p>
     {result.original_task_id ? <p>关联原应用 <a href={`/tasks?task_id=${encodeURIComponent(result.original_task_id)}`}>{result.original_task_id}</a></p> : null}
     {result.error_code ? <p>{reasons[result.error_code] ?? result.error_code}</p> : null}
     {result.error_code === 'route.ssh_trust_changed' ? <a href="/nodes">打开节点页面</a> : null}
@@ -195,7 +202,7 @@ function RouteTask({ task, onRead, reading }: { task: TaskRecord; onRead: () => 
       <summary>九项运行值与文件观察</summary>
       <h4>运行前</h4><Values observation={result.before} />
       <h4>运行后</h4><Values observation={result.after} />
-      <p>{result.persistence.path} · {result.persistence.status}</p>
+      <p>{result.persistence.path} · {persistenceLabels[result.persistence.status] ?? result.persistence.status}</p>
       <h4>文件原态</h4><FileState file={result.persistence.before} />
       <h4>文件现态</h4><FileState file={result.persistence.after} />
     </details>
@@ -306,7 +313,7 @@ export function RouteTuningPanel({ client, nodes, pending, revision, confirmatio
       setState({ scope, reading: true });
       const result = await client.previewRouteTuning(input, controller.signal);
       if (controller.signal.aborted || scope !== activeScope.current) return;
-      setState(result.ok ? { scope, input, plan: result.value } : { scope, error: result.error });
+      setState(result.ok ? { scope, input, plan: result.value } : { scope, input, error: result.error });
     }}>
       <fieldset disabled={pending}>
         <legend>线路输入</legend>
@@ -334,7 +341,11 @@ export function RouteTuningPanel({ client, nodes, pending, revision, confirmatio
         <button type="submit" disabled={shown?.reading}>{shown?.reading ? '正在预览…' : '预览线路九项参数'}</button>
       </fieldset>
     </form>
-    {shown?.error ? <ErrorBlock error={shown.error} title="无法生成线路预览" /> : null}
+    {shown?.error ? <ErrorBlock error={shown.error} title={
+      shown.error.code === 'INVALID_ARGUMENT' && shown.input?.relay && shown.input.relay.node_id === shown.input.server.node_id
+        ? '中转机和落地机选中了同一节点，请为其中一端改选另一个已保存节点。'
+        : '无法生成线路预览'
+    } /> : null}
     {shown?.plan ? <RoutePreview plan={shown.plan} pending={pending} selected={reviewed?.node} submitted={submittedNodes}
       onReview={checkApply} onReject={() => setSelection(null)} onConfirm={() => void submit('apply')} onCancel={invalidate} /> : null}
     <form onChange={invalidateRestore} onSubmit={async event => {
