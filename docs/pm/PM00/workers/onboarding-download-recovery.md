@@ -1,0 +1,19 @@
+# 已保存节点在组件下载失败后从管理页明确继续
+
+[#2326](https://github.com/wcyws/xui/issues/2326) 承接 [#2318](https://github.com/wcyws/xui/issues/2318)。W00-2326 由 PM00-2318 创建，唯一产品分支 codex/pm00-macvlan-2318。基线 269be75d；Worker 在分配的 detached 开发树实现并交回固定提交，PM 独占两份现场和合并。Astra/high 用于审核已有失败与当前远端身份、持久凭据和恢复会话的交界。原完成任务沿其原证据保全。无获准实现债。
+
+## 管理员操作与完成条件
+
+1. 原 Node 首次真实密码登录后管理组件在下载阶段明确失败，初始结果为 management/failed、initial_login=verified、key=saved、password=unchanged，内层为同 Node、既有非空 Plan ID、failed/download/download_failed。旧版回执可以没有 ssh_identity，且内层远端下载错误回执的 node_id 为空，外层 Bootstrap 的 node_id 正确。原 Task 和 Credential 按原值保全。此结果与已经 managed、key=verified、password/restored 的继续收紧流程分别处理。未知、非此阶段或有安装事实不能用空机下载失败继续。
+2. 进入原节点的管理/编辑，保存端点，经既有主机候选、fresh 观察与版本 CAS 确认，单独复核已存认证及本次密码，看到实际逐项结果。用户可有意识地确认替换对端。原节点管理页向管理员显示原失败、当前目标、使用本节点现存专用钥和安装/密码策略的影响。管理员在核对当前认证后另行按明确的继续操作；确认主机、编辑、验证本身均不得安装或恢复。当前密码仅用于此次正确对端，可按需再次输入，不能保存或放入 Task/日志。
+3. 服务端取该库的真实 Node / 当前 Credential，使用原节点持久的专用钥，绝不重新生成、替换或借用其它节点凭据。绑定界面所核节点、凭据和可信端点；已换端点或凭据的过时请求必须在发送认证或执行变更前被阻止。旧结果并未普遍保存公钥指纹，应如实区分旧历史与本次可证明的身份。PM 现场独立核两份原配对、原凭据完整行和各自 SSH 公钥。遇到无法可靠绑定的具体反例立即报 PM，不能根据名称、时间相近推定身份，也不要把全部旧版兼容性改成只能重新首接。
+4. 新操作关联原失败 Task 和触发它的确切前项。保留原 Task，重开/重复点击不再次执行；处理中断按真实阶段保留未知并只读回原操作。新 SSH 实际认证，核受支持的空 Debian、可继续阶段与无其它管理身份。复用 BuildBootstrapPlan 和已有 ExecutePlan、固定官方版本/摘要、空机与已安装保护、原新公钥安装、新连接核钥和恢复后收紧/失败恢复。安装使用新操作 ID，保留原 Plan 及准确的远端结果；旧任务不重放，不新建第三套控制数据。结果区分实际下载/校验、安装、密钥和密码状态。正常新浏览器从节点管理用已存钥回访。
+5. Worker 提供可重复运行的隔离开发证明及实际页面操作材料，覆盖正确旧失败形状、独立新操作、已有管理状态或过时身份拒绝、重复准入与原收紧入口。最先能证明的真实集成先报 checkpoint。PM 用本岗独立输入和固定提交亲验正常页面、真实 Debian、自下载、新连接，以及两库各自的管理回访和归还。安全恢复与固定双核、UI 备份、手动 DD/TCP、发布的总体责任见 #2318。
+
+## 复用、范围与交回
+
+完整产品语义取 PRODUCT 的「Controller 运行与交付裁决」「Node 修改合同」「节点自下载与执行前校验」，架构取 ARCHITECTURE 中 /nodes、SSH trust、Bootstrap 与 Task 单 Dispatcher。直接合同为 [首次接入](managed-onboarding.md)、[编辑认证](node-edit-auth.md)、[Bootstrap 下载与管理](../../PM03/workers/bootstrap-managed-node.md) 的下载/安装/Task 章节。1Panel 的固定 ConfigurePasswordless（f179365b）使用初始认证安装公钥后重开连接；XUI 已实现专用钥、可信端点验证和留原连接恢复。直接复用本树 internal/controller/bootstrap/{onboarding,password_policy,download,service}.go、sshtransport/{onboarding,edit_auth}.go、C00 app/registry、C02 httpapi 与 Nodes 中文管理和 Task 观察器；具体差异及来源随本任务更新。保护空机必须用原执行前校验，不要借 RetryRoot 跳过现有安装保护。
+
+Worker 可写 internal/controller/{bootstrap,sshtransport,httpapi/bootstrap,app} 本结果直接调用文件及其同包验证、必要的 httpapi/router.go，web/src/features/nodes、web/src/pages/NodesPage.tsx、web/src/api 的直接 DTO/入口、web/tests 对应验证和本文件。复用现成 nodes、credentials、store、task provider。其他必要路径说明真实调用交 PM 原位决定。PM 维护领域 current、独验、Issue/PR 和现场。Worker 不访问 PM 私料、NAS 或任何实际场地，只用隔离开发输入，不启动 helper。开发通过入口的样例不造实际现场原始数据。包括失败在内保留固定提交、最小命令、真实边界，交直属 PM 判断。
+
+Worker 本任到本结果的开发证明和固定提交交 PM，或出现真实历史身份冲突、空目标不明、恢复合约冲突或上下文需要反复重建时交 PM 定界。PM 本任到 #2318 首份合同 checkpoint 后的首库替换对端显式恢复/独立回访结果或实质冲突，请直属主管重新定界。
