@@ -3,9 +3,10 @@
 // frontend/src/pages/nodes/NodeFormModal.{tsx,css} (2730e4d).
 import { useEffect, useRef, type ReactNode } from 'react';
 
-export function NodeFormModal({ open, title, submitting, children, save, onCancel }: {
+export function NodeFormModal({ open, title, submitting, children, save, onCancel, headingId = "node-form-title" }: {
   open: boolean;
   title: string;
+  headingId?: string;
   submitting: boolean;
   children: ReactNode;
   save?: ReactNode;
@@ -28,12 +29,12 @@ export function NodeFormModal({ open, title, submitting, children, save, onCance
     if (!submitting) onCancel();
   }
 
-  return <dialog ref={modal} className="node-form-modal" aria-labelledby="node-form-title" onCancel={event => {
+  return <dialog ref={modal} className="node-form-modal" aria-labelledby={headingId} onCancel={event => {
     event.preventDefault();
     close();
   }}>
     <div className="node-form-modal__body">
-      <h2 id="node-form-title" ref={heading} tabIndex={-1}>{title}</h2>
+      <h2 id={headingId} ref={heading} tabIndex={-1}>{title}</h2>
       {children}
     </div>
     <footer className="node-form-modal__actions">

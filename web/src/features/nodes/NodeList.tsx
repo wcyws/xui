@@ -101,7 +101,7 @@ function NodeQuotaCell({ id, readable, refreshKey, quotaRevision }: {
 
 export function NodeList({
   nodes, nodesReady, confirmedNodes, refreshKey, quotaRevisions, loading, error, management, managementLoading, managementError, deletingNodes, busyNodes,
-  managementBlocked, onAdd, onCredentials, onRefresh, onManage, onDetails, onQuota, onDelete,
+  managementBlocked, onOnboard, onAdd, onCredentials, onRefresh, onManage, onDetails, onQuota, onDelete,
 }: {
   nodes: NodeSummary[];
   nodesReady: boolean;
@@ -116,6 +116,7 @@ export function NodeList({
   deletingNodes: string[];
   busyNodes: string[];
   managementBlocked: boolean;
+  onOnboard: () => void;
   onAdd: () => void;
   onCredentials: () => void;
   onRefresh: () => void;
@@ -129,7 +130,8 @@ export function NodeList({
     <div className="node-list__toolbar">
       <h2 id="saved-nodes">节点列表</h2>
       <div className="node-list__actions">
-        <button type="button" className="button-primary" onClick={onAdd}>添加节点</button>
+        <button type="button" className="button-primary" onClick={onOnboard}>接入 Debian 节点</button>
+        <button type="button" onClick={onAdd}>添加节点</button>
         <button type="button" onClick={onCredentials}>管理 SSH 凭据</button>
         <button type="button" disabled={loading} onClick={onRefresh}>刷新节点列表</button>
       </div>
@@ -138,7 +140,7 @@ export function NodeList({
     {error ? <ErrorBlock error={error} title="节点列表读取失败" /> : null}
     {managementError ? <ErrorBlock error={managementError} title="管理状态读取失败" /> : null}
     {!loading && !error && nodes.length === 0 ? (
-      <EmptyState>还没有节点。添加节点时可选择已有 SSH 凭据，也可新建凭据。</EmptyState>
+      <EmptyState>还没有节点。首次接入 Debian 节点只需 IP 和 root 密码。</EmptyState>
     ) : null}
     {nodes.length > 0 ? <>
       <p className="node-list__source muted">管理状态和代理用量来自中心保存的节点观察，各自显示原时间。中心额度 A 来自中心当前保存的设置，0 为 0，不表示节点已执行。</p>

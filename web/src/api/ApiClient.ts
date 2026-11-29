@@ -51,7 +51,7 @@ import type {
   NodeDetail,
   NodeSummary,
   Task,
-  TaskRecord,
+  TaskRecord, PasswordPolicyState,
 	TaskLogRecord,
   TaskLogEntry,
   XrayConfigSnapshot,
@@ -153,6 +153,9 @@ export interface ApiClient {
   updateCredential(id: string, patch: CredentialUpdatePatch): Promise<Result<CredentialView>>;
   updateNode(nodeId: string, patch: NodeUpdatePatch): Promise<Result<CreatedNode>>;
   deleteNode(nodeId: string): Promise<Result<NodeDeleteReport>>;
+  getPasswordPolicy(nodeId: string): Promise<Result<PasswordPolicyState>>;
+  continuePasswordPolicy(nodeId: string, afterTaskId: string): Promise<Result<TaskRecord>>;
+  onboardNode(ip: string, password: string): Promise<Result<TaskRecord>>;
   createNode(input: CreateNodeInput): Promise<Result<CreatedNode>>;
   cloneNode(sourceId: string, input: CloneNodeInput): Promise<Result<CloneNodeResult>>;
   testNodeSSH(nodeId: string): Promise<Result<SSHTestResult>>;

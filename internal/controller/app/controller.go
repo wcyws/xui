@@ -177,6 +177,14 @@ func BuildController(deps Dependencies) (*Controller, error) {
 	}
 	nodeReleaseResolver := domainbootstrap.NewGitHubResolver()
 	bootstrapService := domainbootstrap.NewService(nodeRepository, nodeReleaseResolver, connectionManager, domaintasks.NewTaskCreator(taskRepository), taskRepository, dispatcher)
+	credentialReader := domaincredentials.NewCredentialReader(repository)
+	bootstrapService.ConfigureOnboarding(onboardingAdmission{db: deps.DB, codec: deps.SecretCodec}, connectionManager, credentialReader)
+	if err := registry.RegisterHandler(domainbootstrap.PasswordPolicyKind, bootstrapService.HandlePasswordPolicy); err != nil {
+		return nil, buildControllerError("onboarding_password_policy", err)
+	}
+	if err := registry.RegisterHandler(domainbootstrap.OnboardingKind, bootstrapService.HandleOnboarding); err != nil {
+		return nil, buildControllerError("onboarding_handler", err)
+	}
 	bootstrapService.ConfigureManagementUpdate(hostKeyProvider, nodeReleaseResolver.ResolveManagementUpdate, connectionManager)
 	if err := registry.RegisterHandler(domainbootstrap.TaskKind, bootstrapService.HandleTask); err != nil {
 		return nil, buildControllerError("bootstrap_handler", err)
@@ -308,6 +316,7 @@ func BuildController(deps Dependencies) (*Controller, error) {
 		NodeTrafficReader:          nodeTraffic,
 		NodeTrafficResetter:        nodeReset,
 		CoreVersions:               coreVersions,
+		NodeOnboarder:              bootstrapService,
 		NodeBootstrapper:           bootstrapService,
 		NodeManagementUpdater:      bootstrapService,
 		TrafficPolicy:              policyService,
@@ -325,7 +334,7 @@ func BuildController(deps Dependencies) (*Controller, error) {
 		ClientDeleter:              domainclients.NewClientDeleter(transactor, clientRepository),
 		ClientAssigner:             domainclients.NewClientAssigner(clientRepository),
 		ClientUnassigner:           domainclients.NewClientUnassigner(clientRepository),
-		CredentialReader:           domaincredentials.NewCredentialReader(repository),
+		CredentialReader:           credentialReader,
 		CredentialListReader:       domaincredentials.NewCredentialListReader(repository),
 		CredentialCreator:          domaincredentials.NewCredentialCreator(repository, deps.SecretCodec),
 		CredentialUpdater:          domaincredentials.NewCredentialUpdaterWithChanges(repository, deps.SecretCodec, credentialChanges),

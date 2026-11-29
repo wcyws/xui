@@ -9,6 +9,7 @@ import { OfficialCoreVersionList } from '../../components/OfficialCoreVersionLis
 import { CredentialDelete } from './CredentialDelete';
 import { CredentialEdit } from './CredentialEdit';
 import { NodeEdit } from './NodeEdit';
+import { ManagedOnboarding, ManagedReceipt, SavedPasswordPolicy } from './ManagedOnboarding';
 import { NodeFormModal } from './NodeFormModal';
 import { SSHTrustConfirmation } from './SSHTrustConfirmation';
 
@@ -20,7 +21,7 @@ export function NodeOnboarding({ nodes, onCreated, onUpdated, nodesReady = true,
   onSavePendingChange?: (id: string, pending: boolean) => void; onCredentialsChanged?: () => void;
   nodes: NodeSummary[]; onCreated: () => void; onUpdated?: (node: CreatedNode) => void; refreshKey?: number;
   renderList: (actions: {
-    onAdd: () => void; onCredentials: () => void; onManage: (id: string) => void; managementBlocked: boolean;
+    onOnboard: () => void; onAdd: () => void; onCredentials: () => void; onManage: (id: string) => void; managementBlocked: boolean;
   }) => ReactNode;
 }) {
   const client = useApiClient();
@@ -32,7 +33,8 @@ export function NodeOnboarding({ nodes, onCreated, onUpdated, nodesReady = true,
   const [host, setHost] = useState('');
   const [port, setPort] = useState('22');
   const [selected, setSelected] = useState('');
-  const [formMode, setFormMode] = useState<'add' | 'credentials' | null>(null);
+  const [formMode, setFormMode] = useState<'onboard' | 'add' | 'credentials' | null>(null);
+  const [onboardingTask, setOnboardingTask] = useState<TaskRecord | null>(null);
   const managementPanel = useRef<HTMLElement>(null);
   const addedNode = useRef('');
   const [editing, setEditing] = useState(false);
@@ -51,7 +53,7 @@ export function NodeOnboarding({ nodes, onCreated, onUpdated, nodesReady = true,
   const [managementBusy, setManagementBusy] = useState(false);
   useEffect(() => { setEditing(false); }, [client]);
   useEffect(() => {
-    setSelected(''); setManagementBusy(false); setInstalling(false);
+    setSelected(''); setOnboardingTask(null); setFormMode(null); setManagementBusy(false); setInstalling(false);
     addedNode.current = '';
   }, [client]);
   const [acceptedTask, setAcceptedTask] = useState<TaskRecord | null>(null);
@@ -127,7 +129,7 @@ export function NodeOnboarding({ nodes, onCreated, onUpdated, nodesReady = true,
     setManagementBusy(false);
     setSelected(id);
   }
-  function openForm(mode: 'add' | 'credentials') {
+  function openForm(mode: 'onboard' | 'add' | 'credentials') {
     setError(null);
     setMessage('');
     setFormMode(mode);
@@ -182,6 +184,7 @@ export function NodeOnboarding({ nodes, onCreated, onUpdated, nodesReady = true,
   const deleteBusy = !selectedCredential || deletingCredentials.includes(credential) || savingCredentials.includes(credential) || pendingCredentials.includes(credential) || !!editingCredential || busy || (node?.credentialId === credential && (managementBusy || installing));
   return <>
     {renderList({
+      onOnboard: () => openForm('onboard'),
       onAdd: () => openForm('add'),
       onCredentials: () => openForm('credentials'),
       onManage: (id) => {
@@ -191,7 +194,16 @@ export function NodeOnboarding({ nodes, onCreated, onUpdated, nodesReady = true,
       },
       managementBlocked: busy || installing,
     })}
-    <NodeFormModal open={formMode !== null} title={formMode === 'credentials' ? '管理 SSH 凭据' : '添加节点'}
+    {formMode === 'onboard' && <ManagedOnboarding onCancel={cancelForm} onAccepted={task => {
+      if (!active.current || currentSource.current !== client || sourceGeneration.current !== sourceToken || !task.node_id) return;
+      setOnboardingTask(task);
+      selectNode(task.node_id);
+      setFormMode(null);
+      onCreated();
+      readCredentials();
+    }} />}
+    {onboardingTask && <ManagedReceipt key={onboardingTask.id} accepted={onboardingTask} />}
+    <NodeFormModal open={formMode === 'add' || formMode === 'credentials'} title={formMode === 'credentials' ? '管理 SSH 凭据' : '添加节点'}
       submitting={formPending} onCancel={cancelForm} save={formMode !== 'credentials' ? (
         <button type="button" className="button-primary" disabled={busy || credentialBlocked || !alias || !host || !port}
           onClick={createNode}>创建节点</button>
@@ -340,6 +352,7 @@ function PersistedNodeManagement({ node, authRevision, refreshKey, editing, onNo
     {busy ? <p role="status">请求处理中…</p> : null}
     {error ? <><ErrorBlock error={error} title="管理动作失败" /><p>{error.code} {error.requestId}</p></> : null}
     {message ? <p role="status">{message}</p> : null}
+    <SavedPasswordPolicy key={node.id} node={node} blocked={busy || editing} refreshKey={refreshKey} />
     <button disabled={busy || editing} onClick={testSSH}>测试 SSH 连接</button>
     {test ? <pre>{JSON.stringify(test, null, 2)}</pre> : null}
     {challenge ? <SSHTrustConfirmation challenge={challenge} busy={busy || editing} onConfirm={confirm} onCancel={() => { setChallenge(null); setMessage('已取消确认，信任未更改。'); }} /> : null}

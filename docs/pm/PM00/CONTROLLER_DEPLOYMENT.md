@@ -2,12 +2,12 @@
 
 ## 从源码构建 macvlan 中心
 
-使用支持 Linux/amd64 容器的 Docker Engine 和 Compose；复用已有 macvlan 时，Compose 须支持 `!override`（2.24.4 起，本次实测 5.1.3）。构建宿主可访问 Docker Hub、Go/npm、Debian 与 Alpine 软件源及 GitHub 官方核心资产。选择局域网内已分配给中心的独立地址，并确认交换网络允许该接口出现容器 MAC。下面从已固定的首段源码启动。
+使用支持 Linux/amd64 容器的 Docker Engine 和 Compose；复用已有 macvlan 时，Compose 须支持 `!override`（2.24.4 起，本次实测 5.1.3）。构建宿主可访问 Docker Hub、Go/npm、Debian 与 Alpine 软件源及 GitHub 官方核心资产。选择局域网内已分配给中心的独立地址，并确认交换网络允许该接口出现容器 MAC。下面从已独验部署、首次接入及同节点密码策略恢复的源码启动。
 
 ```sh
 git clone https://github.com/wcyws/xui.git xui-center
 cd xui-center
-git checkout --detach 5a7edd07721c27ea9861582a7e18b8ad676e529b
+git checkout --detach 0c8624cf88972edc35b4868d8ef610e01a4e952d
 cp .env.example .env
 ```
 
@@ -20,7 +20,9 @@ docker compose -f compose.yaml -f compose.external.yaml up -d
 
 在另一台 LAN 设备打开 `http://<MACVLAN_IPV4>/nodes`。项目的 `./data` 挂到容器 `/data`。妥善保管整目录；停止/重建后沿用原目录。第一次空目录自动产生 `data/controller-key.b64`；已有数据库须同时保留它。普通中心备份从 System 下载，恢复时由目标部署提供与备份配对的原钥，再在页面选包、预检并确认。不要把 data、密钥或本地 .env 提交到仓库。[正常恢复步骤](#正常页面备份与恢复)
 
-PM 在 NAS 官方 Docker 上从源码构建，在独立 LAN 浏览器操作旧版分步节点页面，新容器上读回同一节点、同一已存配置并重新完成了真实 SSH 命令。试验使用分时地址，取证后已释放。首次仅填 IP 和密码的自动流程仍在主任务实施。[首段独立实测](workers/macvlan-compose.md#pm-的独立验收) · [完整交付 #2318](https://github.com/wcyws/xui/issues/2318)
+在「节点工作区」选择「接入 Debian 节点」，输入空 Debian 12/13 节点的 IP 与当前 root 密码。确认目标、安装版本和密码策略后点「配置密钥并接入」。中心记录同一节点的专用密钥，并用独立 SSH 会话验证。重开浏览器或以原配对 data 重建中心后，从节点列表选择「管理节点」即可继续使用已存钥。
+
+如果原接入显示管理环境已安装、管理密钥已验证，但密码策略已恢复，在原节点的「管理节点」中查看旧 Task，点「继续关闭 SSH 密码登录」。页面记录本次结果与原任务；重新打开页面、测试 SSH 或保存字段都不会自动更改口令策略。安装下载失败且公钥尚未安装的状态，其同节点恢复入口仍在 #2318 后续编辑认证范围内。[Compose 与重建实测](workers/macvlan-compose.md#pm-的独立验收) · [接入与继续操作实测](https://github.com/wcyws/xui/issues/2322#issuecomment-7250362106)
 
 ## 一键部署并在中文中心完成节点试用 #2269
 

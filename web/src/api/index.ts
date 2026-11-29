@@ -35,7 +35,7 @@ export type {
   NodeSummary,
   OutboundSummary,
   Task,
-  TaskRecord,
+  TaskRecord, PasswordPolicyState,
   TaskLogRecord,
   TaskKind,
   TaskLogEntry,

@@ -36,7 +36,7 @@ const (
 	// EventRouterBuilt identifies the single construction-time router log.
 	EventRouterBuilt = "HTTP_ROUTER_BUILT"
 
-	routerRouteCount = 107
+	routerRouteCount = 110
 )
 
 // Services is the caller-owned dependency bundle for BuildRouter. It contains
@@ -78,6 +78,7 @@ type Services struct {
 	NodeDetailReader           nodehttp.NodeDetailReader
 	NodeTrafficReader          traffichttp.NodeTrafficReader
 	NodeTrafficResetter        traffichttp.NodeTrafficResetter
+	NodeOnboarder              bootstraphttp.NodeOnboarder
 	NodeBootstrapper           bootstraphttp.NodeBootstrapper
 	NodeManagementUpdater      bootstraphttp.NodeManagementUpdater
 	TrafficPolicy              traffichttp.PolicyService
@@ -195,6 +196,10 @@ func BuildRouter(services Services) http.Handler {
 	api.Handle("GET /api/v1/core/versions/official", coreversionshttp.NewHandler(services.CoreVersions, "official"))
 	api.Handle("GET /api/v1/nodes/{id}/core/installed", coreversionshttp.NewHandler(services.CoreVersions, "installed"))
 	api.Handle("POST /api/v1/nodes/{id}/core/install", coreversionshttp.NewHandler(services.CoreVersions, "install"))
+	api.Handle("POST /api/v1/nodes/onboard", bootstraphttp.NewOnboardingHandler(services.NodeOnboarder))
+	policyHandler := bootstraphttp.NewPasswordPolicyHandler(services.NodeOnboarder)
+	api.Handle("GET /api/v1/nodes/{id}/onboarding/password-policy", policyHandler)
+	api.Handle("POST /api/v1/nodes/{id}/onboarding/password-policy", policyHandler)
 	api.Handle("POST /api/v1/nodes/{id}/bootstrap", bootstraphttp.NewHandler(services.NodeBootstrapper))
 	api.Handle("POST /api/v1/nodes/{id}/management/update", bootstraphttp.NewManagementUpdateHandler(services.NodeManagementUpdater))
 	api.Handle("GET /api/v1/nodes/{id}/traffic-policy", traffichttp.NewPolicyHandler(services.TrafficPolicy, true))
