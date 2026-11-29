@@ -1,6 +1,18 @@
 import type { ApiError, TaskRecord } from '../../api';
-import type { NodeDDInput, NodeDDResumeInput, NodeSummary } from '../../api/types';
+import type { NodeDDCoreVersion, NodeDDInput, NodeDDResumeInput, NodeSummary } from '../../api/types';
 import { ErrorBlock } from '../../components';
+import catalog from '../../../../internal/contracts/coreversions/versions.json';
+
+const ddCoreVersions: readonly NodeDDCoreVersion[] = ['26.7.28', '26.9.9', '26.11.9'];
+const firstContactRelease = catalog.xray.releases.find(release => release.version === '26.11.9')?.bootstrap?.node_release ?? '';
+
+export function nodeDDRelease(coreVersion: NodeDDCoreVersion | '', release: string): string {
+  return coreVersion === '26.11.9' ? firstContactRelease : release;
+}
+
+function isDDCoreVersion(value: unknown): value is NodeDDCoreVersion {
+  return ddCoreVersions.some(version => version === value);
+}
 
 type DDStep = { id: string; attempted: boolean; completed: boolean; outcome: string };
 type DDResult = {
@@ -18,7 +30,7 @@ export function readNodeDDResult(task: TaskRecord, nodeId: string): DDResult | n
   const p = task.payload;
   if (task.kind !== 'node.dd' || task.node_id !== nodeId || !object(p) || p.node_id !== nodeId || typeof p.root_task_id !== 'string' || !p.root_task_id || typeof p.installation_id !== 'string' || !p.installation_id || typeof p.outcome !== 'string' || typeof p.phase !== 'string' || typeof p.missing_interval !== 'string' || typeof p.continuation !== 'string' || typeof p.continue_without_backup !== 'boolean' || !object(p.attempts)) return null;
   const o = p.options;
-  if (!object(o) || o.confirm !== true || (o.os_version !== '12' && o.os_version !== '13') || typeof o.target_disk !== 'string' || !object(o.bootstrap) || typeof o.bootstrap.node_release !== 'string' || !object(o.bootstrap.core) || o.bootstrap.core.type !== 'xray' || (o.bootstrap.core.version !== '26.7.28' && o.bootstrap.core.version !== '26.9.9') || typeof o.bootstrap.core.api_address !== 'string') return null;
+  if (!object(o) || o.confirm !== true || (o.os_version !== '12' && o.os_version !== '13') || typeof o.target_disk !== 'string' || !object(o.bootstrap) || typeof o.bootstrap.node_release !== 'string' || !object(o.bootstrap.core) || o.bootstrap.core.type !== 'xray' || !isDDCoreVersion(o.bootstrap.core.version) || typeof o.bootstrap.core.api_address !== 'string') return null;
   for (const name of ['capture', 'freeze', 'prepare', 'reboot', 'bootstrap', 'restore']) {
     const step = p.attempts[name];
     if (!object(step) || typeof step.id !== 'string' || typeof step.attempted !== 'boolean' || typeof step.completed !== 'boolean' || typeof step.outcome !== 'string') return null;
@@ -38,11 +50,11 @@ export function nodeDDNeedsLossConfirmation(task: TaskRecord, nodeId: string): b
 
 export type NodeDDReview = { input: NodeDDInput; taskId?: string; resume?: NodeDDResumeInput };
 export interface NodeDDControl {
-  osVersion: '12' | '13' | ''; disk: string; release: string; coreVersion: '26.7.28' | '26.9.9' | ''; apiAddress: string;
+  osVersion: '12' | '13' | ''; disk: string; release: string; coreVersion: NodeDDCoreVersion | ''; apiAddress: string;
   taskId: string; withoutBackup: boolean; pending: boolean; reading: boolean;
   review: NodeDDReview | null; task: TaskRecord | null; error: ApiError | null;
   onOS: (value: '12' | '13' | '') => void; onDisk: (value: string) => void;
-  onRelease: (value: string) => void; onCore: (value: '26.7.28' | '26.9.9' | '') => void;
+  onRelease: (value: string) => void; onCore: (value: NodeDDCoreVersion | '') => void;
   onAPI: (value: string) => void; onTaskID: (value: string) => void; onWithoutBackup: (value: boolean) => void;
   onRead: () => void; onReview: () => void; onReviewResume: () => void; onCancel: () => void; onConfirm: () => void;
 }
@@ -57,8 +69,8 @@ export function NodeDDPanel({ node, control: c }: { node?: NodeSummary; control:
       <p>这会清空所选整盘并安装 Debian，之后在同一节点恢复管理和自治状态。请先核对整盘、发行版本和安装后 SSH 访问。重装期间服务中断。</p>
       <label htmlFor="dd-os">目标 Debian</label><select id="dd-os" disabled={c.pending} value={c.osVersion} onChange={e => c.onOS(e.target.value as '12' | '13' | '')}><option value="">请选择</option><option value="12">Debian 12</option><option value="13">Debian 13</option></select>
       <label htmlFor="dd-disk">整目标盘</label><input id="dd-disk" disabled={c.pending} value={c.disk} placeholder="/dev/vda" onChange={e => c.onDisk(e.target.value)} />
-      <label htmlFor="dd-release">精确节点发行 tag</label><input id="dd-release" disabled={c.pending} value={c.release} onChange={e => c.onRelease(e.target.value)} />
-      <label htmlFor="dd-core">Xray 版本</label><select id="dd-core" disabled={c.pending} value={c.coreVersion} onChange={e => c.onCore(e.target.value as '26.7.28' | '26.9.9' | '')}><option value="">请选择</option><option value="26.7.28">26.7.28</option><option value="26.9.9">26.9.9</option></select>
+      <label htmlFor="dd-core">Xray 版本</label><select id="dd-core" disabled={c.pending} value={c.coreVersion} onChange={e => c.onCore(e.target.value as NodeDDCoreVersion | '')}><option value="">请选择</option>{ddCoreVersions.map(version => <option key={version} value={version}>{version}</option>)}</select>
+      <label htmlFor="dd-release">精确节点发行 tag</label><input id="dd-release" disabled={c.pending} readOnly={c.coreVersion === '26.11.9'} value={c.release} onChange={e => c.onRelease(e.target.value)} />
       <label htmlFor="dd-api">本机内核 API 地址</label><input id="dd-api" disabled={c.pending} value={c.apiAddress} onChange={e => c.onAPI(e.target.value)} />
       <button type="button" disabled={c.pending || !c.osVersion || !c.disk || !c.release || !c.coreVersion || !c.apiAddress} onClick={c.onReview}>核对重装影响</button>
       <h3>回看原 DD 任务</h3>
@@ -79,7 +91,7 @@ export function NodeDDPanel({ node, control: c }: { node?: NodeSummary; control:
         <button type="button" disabled={c.pending || c.task.status !== 'failed' || (loss && !c.withoutBackup)} onClick={c.onReviewResume}>核对继续原 DD</button>
       </> : null}
       {c.review ? <div role="dialog" aria-label="确认 DD 重装">
-        <p>{node.id} · Debian {c.review.input.os_version} · 整盘 {c.review.input.target_disk} · {c.review.input.bootstrap.node_release} · Xray {c.review.input.bootstrap.core.version}</p>
+        <p>{node.id} · Debian {c.review.input.os_version} · 整盘 {c.review.input.target_disk} · {c.review.input.bootstrap.node_release} · Xray {c.review.input.bootstrap.core.version} · API {c.review.input.bootstrap.core.api_address}</p>
         {c.review.taskId ? <p>只继续原任务 {c.review.taskId}；保留已发生步骤和 unknown 历史，不重放脚本、初始化或 import。</p> : <p>确认后中心接受一个后台 DD 任务；关闭页面不取消它。</p>}
         <p>所选整盘上的 OS、数据和旧 SSH key 将被替换。完整包与精确管理计划须先相配，最终冻结后记录实际 cut/stop。备份前后未记录的变化无法重建；中心身份、绑定、B 和账本保持，丢失的新本地 A、计数和周期进度只能按包恢复。</p>
         {c.review.resume?.continue_without_backup ? <p>本次额外确认无包继续：不恢复任何节点本地自治状态，不宣称完整 DD 成功。</p> : null}

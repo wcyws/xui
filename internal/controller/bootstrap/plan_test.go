@@ -211,8 +211,16 @@ func TestPublicBootstrapUsesExactReleaseForXray26119(t *testing.T) {
 	if _, err := BuildBootstrapPlan(ctx, "cold-node", older, downloadRelease{}); err == nil {
 		t.Fatal("retired .2 tag was admitted for a new installation")
 	}
-	if _, err := BuildReinstallPlan(ctx, "cold-node", options, downloadRelease{}); err == nil {
-		t.Fatal("DD admitted the public-only Core version")
+	reinstall, err := BuildReinstallPlan(ctx, "cold-node", options, downloadRelease{})
+	if err != nil || reinstall.ID != plan.ID || reinstall.CoreAssets["arm64"] != plan.CoreAssets["arm64"] {
+		t.Fatalf("DD changed the fixed first-contact plan: %v", err)
+	}
+	if _, err := BuildReinstallPlan(ctx, "cold-node", older, downloadRelease{}); err == nil {
+		t.Fatal("DD admitted the retired .2 tag")
+	}
+	older.RetryOf = "persisted-old-task"
+	if _, err := BuildReinstallPlan(ctx, "cold-node", older, downloadRelease{}); err == nil {
+		t.Fatal("DD admitted the public Bootstrap retry pair")
 	}
 	for _, change := range []Options{
 		{NodeRelease: "v0.1.7-pm07.1", Core: options.Core},
