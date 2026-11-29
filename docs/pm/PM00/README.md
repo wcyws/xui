@@ -18,6 +18,8 @@ PM00 直属 SUPERVISOR，是从双核源码到管理员实际操作的集成人�
 
 固定中心的「客户端」页已从原 Push 对应的已应用修订 `e442b1bf` 下载 Xray JSON。另一独立 LAN 来宾运行官方 Xray 26.11.9，经实际入站向受控接收端上传 8,192 B、下载 12,288 B，两端正文一致。两来宾同属一台物理 NAS。原成员的节点累计、中心原账和贡献水位均从 9,875／12,403 增至 18,238／24,806 B。导出时运行观测为 `unknown`；中心固定目标仍按早一次探针的失败结果记录。[两来宾套接字、正文、计量及还场](https://github.com/wcyws/xui/issues/2318#issuecomment-7256826803)
 
+在相同程序的独立工作库，简中「内核配置」将原有效成员绑定的入站保存为 sing-box 1.14.6，v3 到 v4。同库同钥重开后，官方草稿校验通过，编译结果保有同一成员，最近应用仍为 Xray `e442b1bf`。可恢复来宾上虽已安装官方 1.14.6，其实际运行配对是管理 .18 与 1.14.4。现有中心登记与该来宾的活动 Node ID 不同。当前成品在稳定 sing-box 节点上的显式下发、运行及同修订中心检查仍待已安装的完整配对。[保存、重开、版本与实际身份](https://github.com/wcyws/xui/issues/2318#issuecomment-7257045371)
+
 ### 管理员流程的现有实现与接线点
 
 - **安装与回访。** 3x-ui `2730e4d0` 的根 Compose 把源码 build 与宿主持久目录放在同一项目；核到上游 `428dfe77` 时该文件逐字相同。XUI 复用自己的 Dockerfile、双核资产和生产 SPA；项目 data 同时持久数据库与解密文件。没有现成 macvlan 的宿主从父接口和 IPAM 建网络。已有网络的现场用同项目的 `compose.external.yaml` 选择原网络。原安装器的空目录保护和原 SecretCodec 跨容器继续使用。[首段实现](https://github.com/wcyws/xui/issues/2320) · [3x-ui Compose](https://github.com/MHSanaei/3x-ui/blob/2730e4d071ae7d05225d44930463fccfa89b630e/docker-compose.yml)
