@@ -58,4 +58,8 @@ docker compose -f compose.yaml -f compose.external.yaml ps
 
 ## PM 的独立验收
 
-由 PM 指定实际项目目录及无冲突的地址，亲自从固定源码构建，在独立 LAN 浏览器记录中文页面、实际访问地址和容器身份；用隔离的真实页面输入保存原配置、Node 与可解密的凭据，用新容器和全新浏览器回读并发起真实只读节点操作。记录项目绑定、容器更替、原身份与操作结果，凭据和恢复材料留受限处。首次证据即发 checkpoint。首次自动接入和认证收紧、编辑、正常备份恢复、手动高级工具、双核真实配置/代理及最终发行继续归 PM00-2318。
+独立构建使用 NAS 的 Docker 29.6.2、Compose 5.1.3 和已有 macvlan。运行源 `ba8f7159`；随后用完整源码 `5a7edd07` 再 build，镜像 ID 均为 `sha256:a929052e93b17c315ee240222a262246880618842a6986a1fb34c1721aec4694`。Alpine、生产 SPA 与中心程序、固定 Xray 26.11.9 和 sing-box 1.14.4/1.14.5/1.14.6 的构建均已完成。普通网络和已有网络的执行命令见[部署指南](../CONTROLLER_DEPLOYMENT.md#从源码构建-macvlan-中心)。
+
+另一个 LAN 客户端的 Chromium 直接连接容器 TCP 80，页面标题“节点工作区 · XUI 管理中心”。PM 在正常页面创建独立的受限 SSH 凭据与 Node，用三个远端只读命令取得 Debian 12 回包，并在 System 保存快捷命令。强制重建使容器从 `af5d134b` 换为 `23455951`，仍用同一宿主绑定，DB/原钥 inode 与原钥摘要相同。全新浏览器回读 Node `712035df93a09e1c49d2e1582dc7896b`、原 Credential ID、快捷命令 `EMD5IMSVI56XXC2JTUTRYPFJMQ` 的原值与时间。第二次未输入凭据，实际 SSH 再次返回 Linux、同一 Debian 12；两次请求分别为 `80c18bd69676ca4cf797f5576e9e65bc`、`9e90984df11a47e402f2a125249bd087`。PM 另跑 Dashboard 探针/资源与 sing-box 实例组件检查通过。两代外部浏览器观察、截图及容器绑定记录留在 PM 的本任务现场目录。
+
+分时容器已经移除，原地址归还来宾。两代实际配对验证用的是原分步 UI；首次接管、编辑与完整用户交付由 [#2318](https://github.com/wcyws/xui/issues/2318) 接续。原有 Dashboard Go fixture 的 503 见上方开发证据。
