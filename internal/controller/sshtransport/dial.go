@@ -53,8 +53,9 @@ type dialContextFunc func(context.Context, string, string) (net.Conn, error)
 // unexported so production callers use net.Dialer.DialContext while focused
 // package tests can deterministically inject DNS, connect, and handshake seams.
 type Dialer struct {
-	verifier    HostKeyVerifier
-	dialContext dialContextFunc
+	authCallback ssh.ClientAuthCallback
+	verifier     HostKeyVerifier
+	dialContext  dialContextFunc
 }
 
 // NewDialer constructs a Dialer with the mandatory host-key verifier.
@@ -129,8 +130,9 @@ func (d *Dialer) Dial(
 
 	var verifierErr error
 	config := &ssh.ClientConfig{
-		User: auth.Username,
-		Auth: []ssh.AuthMethod{authMethod},
+		AuthCallback: d.authCallback,
+		User:         auth.Username,
+		Auth:         []ssh.AuthMethod{authMethod},
 		HostKeyCallback: func(hostPort string, remote net.Addr, key ssh.PublicKey) error {
 			if key == nil {
 				verifierErr = stderrors.New("server host key is missing")

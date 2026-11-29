@@ -930,6 +930,12 @@ class RestApiClient implements ApiClient {
     return onboardingRequest(`${NODES_PATH}/${encodeURIComponent(nodeId)}`, 'DELETE',
       (value): value is NodeDeleteReport => isObject(value) && Object.keys(value).length === 1 && value.id === nodeId);
   }
+  onboardNode(ip: string, password: string): Promise<Result<TaskRecord>> {
+    return onboardingRequest(`${NODES_PATH}/onboard`, 'POST', (value): value is TaskRecord => {
+      const task = parseTaskRecord(value);
+      return task !== null && task.kind === 'node.onboard' && !!task.node_id;
+    }, { ip, password }, 202);
+  }
   createNode(input: CreateNodeInput): Promise<Result<CreatedNode>> { return onboardingRequest(NODES_PATH, 'POST', isCreatedNode, input); }
   testNodeSSH(nodeId: string): Promise<Result<SSHTestResult>> { return onboardingRequest(`${NODES_PATH}/${encodeURIComponent(nodeId)}/test-ssh`, 'POST', isSSHTestResult); }
   confirmHostKey(nodeId: string, input: ConfirmHostKeyInput): Promise<Result<HostKeyConfirmation>> {

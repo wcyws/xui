@@ -1,0 +1,95 @@
+package sshtransport
+
+import (
+	"context"
+	"errors"
+	"net"
+	"slices"
+
+	derrors "github.com/wcyws/xui/internal/contracts/errors"
+	"github.com/wcyws/xui/internal/controller/credentials"
+	"github.com/wcyws/xui/internal/controller/nodes"
+	"golang.org/x/crypto/ssh"
+)
+
+// NodeSession owns a fresh, non-pooled connection to the admitted identity.
+// Keeping the password session alive permits recovery while another, key-only
+// connection independently observes the post-reload authentication policy.
+type NodeSession struct {
+	*SSHConnection
+	nodeID          string
+	hostKeys        *nodes.HostKeyProvider
+	Trust           nodes.SSHTrustSnapshot
+	PasswordOffered bool
+}
+
+func (s *NodeSession) Run(ctx context.Context, nodeID, command string, stdin []byte) (CommandResult, error) {
+	if nodeID != s.nodeID {
+		return CommandResult{}, errors.New("SSH session target differs")
+	}
+	current, err := s.hostKeys.ReadSSHTrust(ctx, nodeID)
+	if err != nil {
+		return CommandResult{}, err
+	}
+	if current != s.Trust {
+		return CommandResult{}, derrors.New(derrors.CodeConflict, "saved node identity changed during onboarding")
+	}
+	return runCommand(ctx, s.SSHConnection, nodeID, command, stdin)
+}
+
+// OpenOnboardingSession authenticates only to the frozen Node endpoint. The
+// first connection uses the supplied initial password. Subsequent connections
+// read the per-Node private key from its original Credential and pin the
+// trust version observed in the password connection before authenticating.
+func (m *ConnectionManager) OpenOnboardingSession(ctx context.Context, node nodes.Node, password []byte, expected *nodes.SSHTrustSnapshot) (*NodeSession, error) {
+	var auth credentials.AuthMaterial
+	var err error
+	method := "password"
+	if expected == nil {
+		auth = credentials.AuthMaterial{Username: "root", Password: password}
+	} else {
+		method = "publickey"
+		auth, err = m.authResolver.ResolveAuth(ctx, credentials.CredentialRef{ID: node.CredentialID})
+		if err != nil {
+			return nil, err
+		}
+		defer clear(auth.PrivateKey)
+		defer clear(auth.Password)
+		if auth.Username != "root" || len(auth.PrivateKey) == 0 {
+			return nil, errors.New("onboarding private key changed")
+		}
+	}
+	var verified nodes.SSHTrustSnapshot
+	dialer := NewDialer(func(endpoint string, _ net.Addr, algorithm string, key []byte) error {
+		if err := m.hostKeyProvider.VerifyHostKey(ctx, node.ID, endpoint, algorithm, key); err != nil {
+			return err
+		}
+		var err error
+		verified, err = m.hostKeyProvider.ReadSSHTrust(ctx, node.ID)
+		if err != nil {
+			return err
+		}
+		if !verified.Confirmed || verified.Endpoint != nodes.NodeEndpoint(node) || verified.TrustEndpoint != verified.Endpoint ||
+			verified.Key != string(key) || verified.CredentialID != node.CredentialID || (expected != nil && verified != *expected) {
+			return derrors.New(derrors.CodeConflict, "onboarding target or trust changed")
+		}
+		return nil
+	})
+	var offered []string
+	var canAuthenticate bool
+	dialer.authCallback = func(info *ssh.ClientAuthContext) (ssh.AuthMethod, error) {
+		offered = info.AllowedMethods
+		canAuthenticate = slices.Contains(offered, method) && !slices.Contains(info.TriedMethods, method)
+		return nil, nil // the sole auth method configured by Dial
+	}
+	connection, err := dialer.Dial(ctx, Endpoint{Host: node.Host, Port: node.SSHPort, ConnectTimeout: m.connectTimeout}, auth)
+	if err != nil {
+		return nil, err
+	}
+	if !canAuthenticate {
+		_ = connection.Close()
+		return nil, errors.New("peer did not require the selected authentication method")
+	}
+	return &NodeSession{SSHConnection: connection, nodeID: node.ID, hostKeys: m.hostKeyProvider, Trust: verified,
+		PasswordOffered: slices.Contains(offered, "password") || slices.Contains(offered, "keyboard-interactive")}, nil
+}

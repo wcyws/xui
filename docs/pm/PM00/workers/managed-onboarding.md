@@ -15,3 +15,22 @@
 允许根在 internal/controller/{app,httpapi,nodes,credentials,sshtransport,bootstrap,store/nodes,store/credentials} 内本结果直接 caller/provider；web/src/features/nodes、web/src/pages/NodesPage.tsx、web/src/api 内直接 DTO/调用，必要的同页面 CSS、对应最小正常入口验证与本任务文件。若确认需新增直接存储迁移、其他产品接口或变更合同，列准确路径/用途给 PM 原位调整。不得扩到其它无关 UI 或工具。任务入口记录真正采用的源码、最小命令及结果。PM 使用独立输入、新测试管理身份、隔离正常 Debian 管理环境、可实际使用的另一路恢复以及已验 Compose，从正常页面首次接入与新浏览器回访，核同 Node、标准环境、新钥真实两次会话及口令登录结果。保留旧环境、带版本/身份的错误、真实字段和还场。无批准的未完成实现债。
 
 本任 Worker 限到该接入闭环的实现及可复验材料，或发现真实首接/信任/环境恢复冲突时反馈 PM。首个真实接入即 checkpoint，部署/认证区间扩张前反思，先不涉接点后的编辑、备份或 DD/TCP。PM 的本任按主管 5970 至首次可交清的真实两次登录且口令关闭、或较早的恢复/权限/身份冲突，届时沿直属链报续任依据并落实接续。
+
+## 空 Debian 首接预设与操作
+
+直属链决定 5975 固定新空 Debian 12/13 的管理预设。中心显式传 Xray 26.11.9、Node v0.1.7-pm07.3 和 `127.0.0.1:10085` 给 BuildBootstrapPlan。新预设只用于本页一次接入，通用 Agent 的地址仍由其配置提供。原入口保有单独选择 Xray、sing-box 和版本的能力。3x-ui 的模板同样显式配置了自己的回环管理地址与端口。XUI 使用本项目已验证的配对。[项目目录](../../../../internal/contracts/coreversions/versions.json) · [3x-ui 固定模板](https://github.com/MHSanaei/3x-ui/blob/2730e4d071ae7d05225d44930463fccfa89b630e/internal/web/service/config.json)
+
+1. 从中心「节点工作区」点「接入 Debian 节点」，填写 IP 和当前 root 密码。核对弹窗列出的端口、安装版本及关闭密码登录的影响，再点「配置密钥并接入」。
+2. 页面保存原节点和任务标识，自动读取原任务的密码登录、密钥、管理环境、恢复与密码策略结果。管理组件安装走已有 Bootstrap 的资产校验、旧状态保护和健康回执。遇已有节点时从节点列表管理原身份，主机键变化仍用该节点原有的测试、指纹确认和独立再测试。
+3. 成功后重开浏览器，或以原配对 data 重建中心，从节点列表进入同一 Node 的管理操作即可使用已保存的密钥。现场验收由 PM 从独立客户端另验旧密码认证被拒以及原可用恢复途径。部分结果或中断保留原任务；重提同一目标可读回该任务。
+
+接线由本树已适配的 3x-ui NodeFormModal、Node/Credential/Task creator 与同库事务、AES-GCM SecretCodec、SSHTransport 的 Dialer/VerifyHostKey、Bootstrap 的 ExecutePlan/VerifyBootstrap 及既有任务事件组成。每次接入生成独立 Ed25519 密钥，初始密码只用于该任务的原连接。采用 1Panel 安装公钥后用新 SSH 客户端复核的调用顺序；其默认 HOME 密钥与独立 ssh-copy-id 客户端无法携带 XUI 原 Node 信任版本，因此实际建连、身份保存和指纹核对直接复用 XUI。收紧密码前保有原 root 会话，节点上为本次新建的 sshd 配置安排定时回滚，语法与目标连接条件生效配置通过后 reload；从第二次新密钥握手读到服务端认证方法并执行确认后解除回滚。[1Panel 主机交互](https://github.com/1Panel-dev/1Panel/blob/e7ef35740ccd5ea026e091ee15168a2ba35ab923/frontend/src/views/terminal/host/operate/index.vue) · [1Panel 免密接入](https://github.com/1Panel-dev/1Panel/blob/f179365b812f7c9de96bbf4c3ee5a1cffdf5afea/agent/utils/ssh/passwordless.go) · [3x-ui 节点弹窗](https://github.com/MHSanaei/3x-ui/blob/2730e4d071ae7d05225d44930463fccfa89b630e/frontend/src/pages/nodes/NodeFormModal.tsx)
+
+## Worker 复验与 PM 接续
+
+本任恢复时核对 5975、5978、5979 与 detached 基线 `c54e16fe`。5979 将现场与终验交还同一直属 PM，原 Worker 继续单写。5978 的独立 SSH 会话、原工作树的生产 caller 和首次失败回执仍可在本树复核。本次续任到同一任务的信任冲突检查、两字段入口回读和固定源码交回。下一接续点是 PM00-2318 用其独立管理身份从原 Compose 页面在获授空 Debian 独验。
+
+- 在仓库根执行 `go test -mod=readonly -count=1 ./internal/controller/{sshtransport,bootstrap,httpapi/bootstrap,httpapi,app,nodes}`。HTTP 并发首接取得同一 Node、Credential、Task，重开后原加密密钥仍可解析；原端点改址且信任待确认时，新旧地址均收到带原节点与版本的 409。SSH 协议测试实得一次密码和两次独立密钥认证，变更主机键后，在提交密码之前返回原信任版本与观察指纹，原会话也停止执行后续命令。
+- 执行 `npm --prefix web ci`、`npm --prefix web run build`、`node web/tests/NodesPage.component.test.mjs` 可复核前端和原分步入口。Worker 用生产嵌入页面两次启动中心、分别使用新浏览器配置。对开发用文档地址的一次提交在 SSH 连接阶段失败，管理环境待执行、密码策略保留；第二次启动读回原 Node `0a0b4b690bfe456f38120c3fc5089c76` 和 Task `9361d77eb822fd6183065f497ddba5b9`。本次浏览器逐项记录在 `.local/2322/browser/final-result.log`。
+- 隔离 OpenSSH 的实测记录在 `.local/2322/native-chroot-result.log`。原密码和密钥均成功；应用本次 drop-in 并重载后，另开连接密钥成功，密码被拒且服务端只提供公钥。运行本次恢复脚本后，旧密码与密钥均再次成功。开发环境 PID 1 是 supervisord，本项用独立 sshd 的 SIGHUP 执行重载。生产 Debian 的 systemd 计时器、管理组件下载安装与健康回执由 PM 现场独验。
+- PM 先核准目标为空 Debian、独立恢复入口可用。自 `/nodes` 一次提交后，保留页面给出的 Node ID、Task ID 和各阶段结果，核安装版本、回环管理地址及既有 Bootstrap 回执。从独立客户端检验旧密码被拒，以相同 data 重开中心和浏览器，再从同一节点「管理」的「测试 SSH 连接」核实原密钥可用。遇主机键变化时，使用原节点的指纹与版本确认流程。现场遇部分失败时按原任务记录已完成项、失败阶段和恢复状态。

@@ -177,6 +177,10 @@ func BuildController(deps Dependencies) (*Controller, error) {
 	}
 	nodeReleaseResolver := domainbootstrap.NewGitHubResolver()
 	bootstrapService := domainbootstrap.NewService(nodeRepository, nodeReleaseResolver, connectionManager, domaintasks.NewTaskCreator(taskRepository), taskRepository, dispatcher)
+	bootstrapService.ConfigureOnboarding(onboardingAdmission{db: deps.DB, codec: deps.SecretCodec}, connectionManager)
+	if err := registry.RegisterHandler(domainbootstrap.OnboardingKind, bootstrapService.HandleOnboarding); err != nil {
+		return nil, buildControllerError("onboarding_handler", err)
+	}
 	bootstrapService.ConfigureManagementUpdate(hostKeyProvider, nodeReleaseResolver.ResolveManagementUpdate, connectionManager)
 	if err := registry.RegisterHandler(domainbootstrap.TaskKind, bootstrapService.HandleTask); err != nil {
 		return nil, buildControllerError("bootstrap_handler", err)
@@ -308,6 +312,7 @@ func BuildController(deps Dependencies) (*Controller, error) {
 		NodeTrafficReader:          nodeTraffic,
 		NodeTrafficResetter:        nodeReset,
 		CoreVersions:               coreVersions,
+		NodeOnboarder:              bootstrapService,
 		NodeBootstrapper:           bootstrapService,
 		NodeManagementUpdater:      bootstrapService,
 		TrafficPolicy:              policyService,
