@@ -13,6 +13,7 @@ internal/**/testdata
 internal/controller/app/spa/dist/**
 !internal/controller/app/spa/dist/.gitkeep
 !tools/release/controller/build-artifacts.sh
+!tools/release/controller/compose-start.sh
 !tools/release/controller/LICENSE.Xray-core
 !tools/release/controller/LICENSE.sing-box
 !tools/release/controller/THIRD_PARTY.md
