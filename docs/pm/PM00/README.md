@@ -10,6 +10,8 @@ PM00 直属 SUPERVISOR，是从双核源码到管理员实际操作的集成人�
 
 在第二份配对数据中，空 Debian 12 正常安装 Xray 26.11.9 及节点组件 v0.1.7-pm07.3。首次已存新钥登录和容器重建后的同节点免输入回访均通过。收紧密码时曾在目标 sshd 重新监听前收到连接拒绝，原 Task 在 `observe_password` 失败并恢复旧策略。修正后，管理员从同一节点的管理页明确继续，中心在目标重新监听后用新的 SSH 连接和原专用钥完成确认。独立客户端用修改前验证有效的密码登录，被同一对端拒绝且只得到公钥认证方式；全新浏览器再次以同一 Node 和 Credential 读到 Linux / Debian 12。新操作关联原失败 Task，两个结果均可回看。两库原配对保全，分时现场已归还。编辑认证、第一库恢复、UI 备份、手动 DD/Omnitt TCP、双核实测及固定成品继续归本岗。[任务及实测回执](https://github.com/wcyws/xui/issues/2322#issuecomment-7250362106)
 
+当前 [同节点编辑认证 #2324](workers/node-edit-auth.md) 由 W00-2324 在独立开发树实现，PM 保管两份原配对并从已有节点页面独验。管理员明确保存端点、核对主机指纹，随后用已存认证和本次密码验证同一节点。下载失败的恢复条件与实际 owner 见同一合同。
+
 ### 管理员流程的现有实现与接线点
 
 - **安装与回访。** 3x-ui `2730e4d0` 的根 Compose 把源码 build 与宿主持久目录放在同一项目；核到上游 `428dfe77` 时该文件逐字相同。XUI 复用自己的 Dockerfile、双核资产和生产 SPA；项目 data 同时持久数据库与解密文件。没有现成 macvlan 的宿主从父接口和 IPAM 建网络。已有网络的现场用同项目的 `compose.external.yaml` 选择原网络。原安装器的空目录保护和原 SecretCodec 跨容器继续使用。[首段实现](https://github.com/wcyws/xui/issues/2320) · [3x-ui Compose](https://github.com/MHSanaei/3x-ui/blob/2730e4d071ae7d05225d44930463fccfa89b630e/docker-compose.yml)
