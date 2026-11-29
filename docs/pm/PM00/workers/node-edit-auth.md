@@ -18,6 +18,25 @@
 
 Worker 允许 `web/src/features/nodes/`、`web/src/pages/NodesPage.tsx`、`web/src/api/`、`internal/controller/{nodes,sshtransport,httpapi/nodes,app}/`、`internal/controller/httpapi/router.go` 中该调用的实际文件、其直接测试、`web/tests/` 对应验证与本任务文档。需要复用的 store/credentials、store/nodes、bootstrap 及旧 Task 为现有 provider；额外必要路径给 PM 定位。PM 维护领域 README、跟踪、发布与现场。Worker 使用自己的隔离开发输入，选择最小可运行验证，明确新 SSH 各认证、真实只读命令、信任阻止认证和确认后显式复核。提供 PM 可亲跑的正常页面操作及对应入口。首次真实集成报 checkpoint，随后交回固定提交与证据。区间止于本结果交付或实际身份/合同冲突，扩段、明显复杂化或恢复材料不足时先报 PM。Git/wrapper/子进程一律继承派工指定两项禁自动维护配置，fetch 带 `--no-auto-maintenance`，认证仅限逐请求官方 TLS 原主机，禁重定向。
 
+## 正常入口与隔离开发证明
+
+在简中「节点」选择已有节点，点「编辑此节点」，修改地址或端口并点「保存节点修改」。页面显示已持久保存的 Node ID。随后在该节点的「复核已保存节点的认证」中按需填本次登录密码，点「复核 SSH 认证」。仅复核密码时从已保存节点直接进入此处。原「测试 SSH 连接」仍单独可用。
+
+复核消费原凭据列表的 ID 与更新时间。请求中显示的 Host、端口及凭据是服务端前置条件，实际拨号和用户名取持久数据。每项只配一个 SSH 方法，直接用原 ResolveAuth、Dialer、VerifyHostKey、ReadSSHTrust、runCommand；每次新连接执行 `true` 并取退出状态。浏览器每次按下复核即清除密码。若显示原 409 候选，先从独立通道核对端点、算法及指纹，再选择确认或取消。确认仅保存信任。要复核本次密码，需重新输入并明确点击复核。未有信任记录的节点保留原 SSH 测试入口。
+
+实查上述 1Panel 两个固定提交及上游 HEAD `f179365b`。两个版本的主机表单均显式区分保存和测试，上游测试另带免密选项。XUI 直接复用 NodeEdit 的 PATCH 与 PersistedNodeManagement 的按目标失效、SSHTrustConfirmation 和四字段确认，增加独立的 `POST /api/v1/nodes/{id}/verify-auth`。1Panel 的安装步骤和首接的 root 用户选择均不进该调用。x/crypto/ssh 使用 go.mod 原版 v0.54.0；仅当对端列出的方式和握手终态足以判断时才区分未提供与拒绝，其他握手失败单列。
+
+Linux 开发复现需 Go 1.25、Node/npm；页面证明另需已安装 Chromium 的 Playwright，将下列模块路径替换为本机绝对路径。从本树运行：
+
+```sh
+export GIT_CONFIG_COUNT=2 GIT_CONFIG_KEY_0=gc.auto GIT_CONFIG_VALUE_0=0 GIT_CONFIG_KEY_1=maintenance.auto GIT_CONFIG_VALUE_1=false
+npm --prefix web ci
+npm --prefix web run build
+XUI_EDIT_AUTH_PLAYWRIGHT=/absolute/path/to/playwright/index.mjs go test -count=1 -v ./internal/controller/app -run '^TestEditAuthExistingNode$'
+```
+
+[隔离集成测试](../../../../internal/controller/app/edit_auth_test.go) 创建临时 SQLite 和新生成的用户钥、主机钥，本地 SSH 对端以非 root 登录用户核认证，并实际执行只读命令。[浏览器操作](../../../../web/tests/node-edit-auth.browser.mjs) 打开构建的正常页面，保存端点、核独立测试主机指纹、确认后重新复核。已观察已存钥与本次密码分别成功、分别被拒时另一项成功、只验存钥、仅公钥对端未提供密码及断开监听后连接失败。旧目标或旧凭据时间戳在认证前受阻；确认期间对端认证计数保持，复核前后库内全表和 schema 一致。原编辑组件与 HTTP router/nodes、sshtransport 回归通过。开发证明使用本岗合成目标；PM 按下节保管现场并独验。本任到固定提交交直属 PM 为止，下一接续点是 PM00-2318 用原第二库从正常页核对既有身份与实际密码策略。
+
 ## PM 现场条件与后继
 
 PM 现场独立确认现有两份 `/data` 配对的原 Node、Credential、Task 及 trust。第一份的 `ea229c4a…` 为已过密码认证、管理组件下载失败、公钥尚未安装。第二份的 `835ed836…` 在收紧阶段恢复，后来明确操作 `953240e9…` 成功。两库各保留其真实原结果。第二库使用已管原 Debian，PM 用独立管理通道检查主机指纹、专用公钥及 Node/Task/Plan 后，在同一 sshd 的已知可恢复端点变更上，从正常页面编辑并显式验证。分别记录已存钥成功、该对端口令策略的实际结果与现用信任；还原试验端点同样走正常确认，并验证同节点免输入回访。

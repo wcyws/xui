@@ -1,8 +1,8 @@
 import { stateLabel, taskFieldLabels } from '../../components/taskLabels';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { useApiClient, sshTrustChallenge } from '../../api';
-import type { ApiError, CredentialView, CreatedNode, CreateCredentialInput, NodeSummary, Result, SSHTestResult, SSHTrustRequired, TaskRecord } from '../../api';
+import { useApiClient, isEditAuthChecks, sshTrustChallenge } from '../../api';
+import type { ApiError, EditAuthCheck, CredentialView, CreatedNode, CreateCredentialInput, NodeSummary, Result, SSHTestResult, SSHTrustRequired, TaskRecord } from '../../api';
 import type { CoreVersions, OfficialCoreVersions, VersionedCore } from '../../api/types';
 import { ErrorBlock } from '../../components';
 import { OfficialCoreVersionList } from '../../components/OfficialCoreVersionList';
@@ -262,20 +262,26 @@ export function NodeOnboarding({ nodes, onCreated, onUpdated, nodesReady = true,
       </nav>}
       {node ? <button disabled={!nodesReady || deletingNodes.includes(node.id) || editingNodes.includes(node.id) || managementNodes.includes(node.id) || busy || installing || managementBusy || pendingCredentials.includes(node.credentialId) || editing || !!editingCredential} onClick={() => { if (nodesReady && !deletingNodes.includes(node.id) && !editingNodes.includes(node.id) && !managementNodes.includes(node.id)) setEditing(true); }}>编辑此节点</button> : null}
       {node && editing ? <NodeEdit key={node.id} refreshKey={refreshKey} blocked={!nodesReady || deletingNodes.includes(node.id) || editingNodes.includes(node.id) || managementNodes.includes(node.id)} onNodePendingChange={(id, pending) => onNodePendingChange?.(id, pending, 'edit')} credentialRefreshKey={credentialRefreshKey} deletingCredentials={deletingCredentials} savingCredentials={savingCredentials} onSavePendingChange={onSavePendingChange} node={node} onCancel={() => setEditing(false)} onSaved={saved => { setEditing(false); setMessage(`节点已持久保存：${saved.ID}`); onUpdated?.(saved); }} /> : null}
-      {node ? <PersistedNodeManagement key={JSON.stringify([node.id, node.host, node.sshPort, node.credentialId])} node={node} refreshKey={refreshKey} authRevision={authRevision} editing={!nodesReady || deletingNodes.includes(node.id) || editingNodes.includes(node.id) || managementNodes.includes(node.id) || editing || editingCredential?.id === node.credentialId || pendingCredentials.includes(node.credentialId)} onNodePendingChange={(id, pending) => onNodePendingChange?.(id, pending, 'management')} onBusyChange={setManagementBusy} onEdit={() => setReceiptRevision((value) => value + 1)} onBootstrapStart={() => { setAcceptedTask(null); setInstalling(true); }} onBootstrapEnd={(task) => { if (active.current && currentSource.current === client && sourceGeneration.current === sourceToken) { setInstalling(false); if (task) setAcceptedTask(task); } }} /> : null}
+      {node ? <PersistedNodeManagement key={JSON.stringify([node.id, node.host, node.sshPort, node.credentialId])} node={node} credentialVersion={credentials.find(c => c.id === node.credentialId)?.updated_at} refreshKey={refreshKey} authRevision={authRevision} editing={!nodesReady || deletingNodes.includes(node.id) || editingNodes.includes(node.id) || managementNodes.includes(node.id) || editing || editingCredential?.id === node.credentialId || pendingCredentials.includes(node.credentialId)} onNodePendingChange={(id, pending) => onNodePendingChange?.(id, pending, 'management')} onBusyChange={setManagementBusy} onEdit={() => setReceiptRevision((value) => value + 1)} onBootstrapStart={() => { setAcceptedTask(null); setInstalling(true); }} onBootstrapEnd={(task) => { if (active.current && currentSource.current === client && sourceGeneration.current === sourceToken) { setInstalling(false); if (task) setAcceptedTask(task); } }} /> : null}
       {acceptedTask ? <BootstrapTaskReceipt key={`${selected}/${receiptRevision}/${acceptedTask.id}`} accepted={acceptedTask} /> : null}
     </section>
   </>;
 }
 
-function PersistedNodeManagement({ node, authRevision, refreshKey, editing, onNodePendingChange, onBusyChange, onEdit, onBootstrapStart, onBootstrapEnd }: { node: NodeSummary; authRevision: number; refreshKey: number; editing: boolean; onNodePendingChange: (id: string, pending: boolean) => void; onBusyChange: (busy: boolean) => void; onEdit: () => void; onBootstrapStart: () => void; onBootstrapEnd: (task: TaskRecord | null) => void }) {
+const editAuthStatus: Record<EditAuthCheck['status'], string> = {
+  verified: '登录成功，只读命令 true 已成功执行', unreachable: '无法连接对端', not_offered: '对端未提供此认证方式',
+  rejected: '此认证方式未获接受', additional_auth_required: '对端还要求其他认证', handshake_failed: 'SSH 握手未完成',
+  not_required: '对端未要求此认证方式，未验证', command_failed: '已登录，只读命令未成功完成',
+};
+
+function PersistedNodeManagement({ node, credentialVersion, authRevision, refreshKey, editing, onNodePendingChange, onBusyChange, onEdit, onBootstrapStart, onBootstrapEnd }: { node: NodeSummary; credentialVersion?: string; authRevision: number; refreshKey: number; editing: boolean; onNodePendingChange: (id: string, pending: boolean) => void; onBusyChange: (busy: boolean) => void; onEdit: () => void; onBootstrapStart: () => void; onBootstrapEnd: (task: TaskRecord | null) => void }) {
   const client = useApiClient();
   const request = useRef(0);
   useEffect(() => {
     request.current++; setBusy(false); onBusyChange(false); setTest(null); setChallenge(null); setError(null); setMessage('');
     setRelease(''); setCore(''); setVersion(''); setAPI('');
     return () => { request.current++; };
-  }, [client, authRevision]);
+  }, [client, authRevision, credentialVersion]);
   useEffect(() => { request.current++; setBusy(false); onBusyChange(false); }, [refreshKey]);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<ApiError | null>(null);
@@ -312,16 +318,31 @@ function PersistedNodeManagement({ node, authRevision, refreshKey, editing, onNo
   const canBootstrap = !busy && !editing && !!test?.command && test.auth && !!core && !!release && !!api &&
     nodeReleases.get(release) !== false && !!selectedVersion?.available &&
     (!selectedVersion.node_release || selectedVersion.node_release === release);
-  const testSSH = async () => {
-    if (busy || editing) return;
+  const [password, setPassword] = useState('');
+  const [checks, setChecks] = useState<EditAuthCheck[]>([]);
+  useEffect(() => {
+    setPassword(''); setChecks([]); setChallenge(null);
+  }, [client, credentialVersion, authRevision, refreshKey]);
+  const testSSH = async (verifyAuth = false) => {
+    if (busy || editing || (verifyAuth && !credentialVersion)) return;
     const token = ++request.current;
     setBusy(true); onBusyChange(true); onNodePendingChange(node.id, true); setTest(null); setChallenge(null); setError(null); setMessage('');
-    const result = await client.testNodeSSH(node.id);
+    setChecks([]); setPassword('');
+    const result = verifyAuth && credentialVersion
+      ? await client.verifyNodeAuth(node.id, { host: node.host, ssh_port: node.sshPort, credential_id: node.credentialId,
+          credential_updated_at: credentialVersion, ...(password ? { password } : {}) })
+      : await client.testNodeSSH(node.id);
     onNodePendingChange(node.id, false);
     if (token !== request.current) return;
     setBusy(false); onBusyChange(false);
-    if (result.ok) { setTest(result.value); setMessage('SSH 测试完成。'); }
-    else { setError(result.error); setChallenge(sshTrustChallenge(result.error, node.id)); }
+    if (result.ok) {
+      if (Array.isArray(result.value)) setChecks(result.value);
+      else { setTest(result.value); setMessage('SSH 测试完成。'); }
+    } else {
+      setError(result.error); setChallenge(sshTrustChallenge(result.error, node.id));
+      const prior = (result.error.details as { checks?: unknown } | undefined)?.checks;
+      if (isEditAuthChecks(prior)) setChecks(prior);
+    }
   };
   const confirm = async () => {
     const token = ++request.current;
@@ -353,7 +374,16 @@ function PersistedNodeManagement({ node, authRevision, refreshKey, editing, onNo
     {error ? <><ErrorBlock error={error} title="管理动作失败" /><p>{error.code} {error.requestId}</p></> : null}
     {message ? <p role="status">{message}</p> : null}
     <SavedPasswordPolicy key={node.id} node={node} blocked={busy || editing} refreshKey={refreshKey} />
-    <button disabled={busy || editing} onClick={testSSH}>测试 SSH 连接</button>
+    <button disabled={busy || editing} onClick={() => testSSH()}>测试 SSH 连接</button>
+    <fieldset disabled={busy || editing || !credentialVersion}>
+      <legend>复核已保存节点的认证</legend>
+      <label>本次登录密码（可选） <input type="password" autoComplete="new-password" value={password}
+        onChange={e => { setPassword(e.target.value); setChecks([]); }} /></label>
+      <button onClick={() => testSSH(true)}>复核 SSH 认证</button>
+    </fieldset>
+    {checks.length > 0 && <ul aria-label="认证复核结果">{checks.map(c => <li key={c.source}>
+      {c.source === 'provided' ? '本次密码' : c.method === 'publickey' ? '已存私钥' : '已存密码'}：{editAuthStatus[c.status]}
+    </li>)}</ul>}
     {test ? <pre>{JSON.stringify(test, null, 2)}</pre> : null}
     {challenge ? <SSHTrustConfirmation challenge={challenge} busy={busy || editing} onConfirm={confirm} onCancel={() => { setChallenge(null); setMessage('已取消确认，信任未更改。'); }} /> : null}
     <fieldset disabled={busy || editing}>

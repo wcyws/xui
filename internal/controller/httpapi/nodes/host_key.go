@@ -48,7 +48,7 @@ func NewConfirmHostKeyHandler(service HostKeyConfirmer) http.Handler {
 	})
 }
 
-func writeSSHTrustError(w http.ResponseWriter, ctx context.Context, err error) (bool, error) {
+func writeSSHTrustError(w http.ResponseWriter, ctx context.Context, err error, checks ...domainnodes.EditAuthCheck) (bool, error) {
 	var trust *domainnodes.SSHTrustRequired
 	if !errors.As(err, &trust) {
 		return false, nil
@@ -68,7 +68,8 @@ func writeSSHTrustError(w http.ResponseWriter, ctx context.Context, err error) (
 	}{Code: "CONFLICT", Message: trust.Error(), Details: struct {
 		Type string `json:"type"`
 		*domainnodes.SSHTrustRequired
-	}{Type: "ssh_trust_confirmation_required", SSHTrustRequired: trust}}})
+		Checks []domainnodes.EditAuthCheck `json:"checks,omitempty"`
+	}{Checks: checks, Type: "ssh_trust_confirmation_required", SSHTrustRequired: trust}}})
 	if marshalErr != nil {
 		return true, marshalErr
 	}

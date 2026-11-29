@@ -36,7 +36,7 @@ import { unavailableApiClient } from './unavailableApiClient';
 import type {
   RealityKeyPair,
   RealityShortID,
-  CredentialView, CredentialDeleteReport, NodeDeleteReport, CredentialUpdatePatch, CreateCredentialInput, CreateNodeInput, NodeUpdatePatch, CreatedNode, SSHTestResult, SSHTrust, SSHTrustRequired, ConfirmHostKeyInput, HostKeyConfirmation, BootstrapInput,
+  CredentialView, CredentialDeleteReport, NodeDeleteReport, CredentialUpdatePatch, CreateCredentialInput, CreateNodeInput, NodeUpdatePatch, CreatedNode, EditAuthInput, EditAuthCheck, SSHTestResult, SSHTrust, SSHTrustRequired, ConfirmHostKeyInput, HostKeyConfirmation, BootstrapInput,
   NodeTraffic, NodeResetResult, NodeResetReceipt, ClientResetResult, NodeQuotaPolicy, ClientTraffic, ClientTrafficPolicy, NodeQuotaPatch, ClientTrafficPatch, NodeQuotaSave, ClientTrafficSave,
   CreateClientInput, GlobalClient, ClientPatch, ClientUpdate, ClientDeleteReport, AssignClientInput, NodeClientBinding, NodeClientBindingPatch,
   CopyOutboundInput, CopyOutboundResult, CopyInboundInput, CopyInboundResult, RevisionSummary, DraftView, DraftPatch, NodeDraft, DraftValidation, DraftCompilation, DraftDiff, DraftChange, DraftBusinessChange,
@@ -954,6 +954,9 @@ class RestApiClient implements ApiClient {
     }, { ip, password }, 202);
   }
   createNode(input: CreateNodeInput): Promise<Result<CreatedNode>> { return onboardingRequest(NODES_PATH, 'POST', isCreatedNode, input); }
+  verifyNodeAuth(nodeId: string, input: EditAuthInput): Promise<Result<EditAuthCheck[]>> {
+    return onboardingRequest(`${NODES_PATH}/${encodeURIComponent(nodeId)}/verify-auth`, 'POST', isEditAuthChecks, input, 200, undefined, 'SSH 认证复核', 'error');
+  }
   testNodeSSH(nodeId: string): Promise<Result<SSHTestResult>> { return onboardingRequest(`${NODES_PATH}/${encodeURIComponent(nodeId)}/test-ssh`, 'POST', isSSHTestResult); }
   confirmHostKey(nodeId: string, input: ConfirmHostKeyInput): Promise<Result<HostKeyConfirmation>> {
     return onboardingRequest(`${NODES_PATH}/${encodeURIComponent(nodeId)}/ssh-host-key/confirm`, 'POST', (v): v is HostKeyConfirmation => isObject(v) && v.node_id === nodeId && isSSHTrust(v.trusted) && v.trusted.confirmed, input);
@@ -1580,6 +1583,11 @@ function isSSHTestResult(value: unknown): value is SSHTestResult {
   return isObject(value) && ['dns', 'connect', 'auth', 'command'].every((key) => typeof value[key] === 'boolean') &&
     typeof value.uname === 'string' && typeof value.os_release === 'string';
 }
+export function isEditAuthChecks(value: unknown): value is EditAuthCheck[] {
+  return Array.isArray(value) && value.every(item => isObject(item) &&
+    (item.source === 'saved' || item.source === 'provided') && (item.method === 'password' || item.method === 'publickey') &&
+    typeof item.status === 'string' && ['verified', 'unreachable', 'not_offered', 'rejected', 'additional_auth_required', 'handshake_failed', 'not_required', 'command_failed'].includes(item.status));
+}
 function isSSHTrust(value: unknown): value is SSHTrust {
   return isObject(value) && (value.endpoint === null || isNonEmptyString(value.endpoint)) &&
     isNonEmptyString(value.algorithm) && isNonEmptyString(value.fingerprint) &&
@@ -1632,9 +1640,9 @@ async function staticExportRequest<T>(input: StaticExportRequest | AllClientsExp
   return ok(body.data);
 }
 
-async function onboardingRequest<T>(path: string, method: 'GET' | 'POST' | 'PATCH' | 'PUT' | 'DELETE', accepts: (v: unknown) => v is T, input?: unknown, status = 200, signal?: AbortSignal, subject = 'Node management'): Promise<Result<T>> {
+async function onboardingRequest<T>(path: string, method: 'GET' | 'POST' | 'PATCH' | 'PUT' | 'DELETE', accepts: (v: unknown) => v is T, input?: unknown, status = 200, signal?: AbortSignal, subject = 'Node management', redirect?: RequestRedirect): Promise<Result<T>> {
   let response: Response;
-  try { response = await fetch(path, { method, ...(signal ? { signal } : {}), ...(input === undefined ? {} : { headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(input) }) }); }
+  try { response = await fetch(path, { method, redirect, ...(signal ? { signal } : {}), ...(input === undefined ? {} : { headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(input) }) }); }
   catch { return err('network', 'unreachable', `${subject} response is unreachable; operation result is unknown`); }
   let body: unknown;
   try { body = await response.json(); }

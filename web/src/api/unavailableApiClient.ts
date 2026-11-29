@@ -34,7 +34,7 @@ import { err, type Result } from './errors';
 import type {
   RealityKeyPair,
   RealityShortID,
-  CredentialView, CredentialDeleteReport, NodeDeleteReport, CredentialUpdatePatch, CreateCredentialInput, CreateNodeInput, NodeUpdatePatch, CreatedNode, SSHTestResult, ConfirmHostKeyInput, HostKeyConfirmation, BootstrapInput,
+  CredentialView, CredentialDeleteReport, NodeDeleteReport, CredentialUpdatePatch, CreateCredentialInput, CreateNodeInput, NodeUpdatePatch, CreatedNode, EditAuthInput, EditAuthCheck, SSHTestResult, ConfirmHostKeyInput, HostKeyConfirmation, BootstrapInput,
   NodeTraffic, NodeQuotaPolicy, ClientTraffic, ClientTrafficPolicy, NodeQuotaPatch, ClientTrafficPatch, NodeQuotaSave, ClientTrafficSave,
   CreateClientInput, GlobalClient, ClientPatch, ClientUpdate, ClientDeleteReport, AssignClientInput, NodeClientBinding, NodeClientBindingPatch,
   CopyOutboundInput, CopyOutboundResult, CopyInboundInput, CopyInboundResult, RevisionSummary, DraftView, DraftPatch, NodeDraft, DraftValidation, DraftCompilation, DraftDiff,
@@ -107,6 +107,7 @@ class UnavailableApiClient implements ApiClient {
   onboardNode(_ip: string, _password: string): Promise<Result<TaskRecord>> { return unavailable(); }
   createNode(_input: CreateNodeInput): Promise<Result<CreatedNode>> { return unavailable(); }
   cloneNode(_sourceId: string, _input: CloneNodeInput): Promise<Result<CloneNodeResult>> { return unavailable(); }
+  verifyNodeAuth(_nodeId: string, _input: EditAuthInput): Promise<Result<EditAuthCheck[]>> { return unavailable(); }
   testNodeSSH(_nodeId: string): Promise<Result<SSHTestResult>> { return unavailable(); }
   confirmHostKey(_nodeId: string, _input: ConfirmHostKeyInput): Promise<Result<HostKeyConfirmation>> { return unavailable(); }
   getCoreVersions(): Promise<Result<CoreVersions>> { return unavailable(); }

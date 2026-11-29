@@ -84,6 +84,6 @@ export function NodeEdit({ node, onSaved, onCancel, refreshKey = 0, blocked = fa
     </fieldset>
     {pending ? <p role="status">正在保存节点…</p> : null}
     <button onClick={() => { request.current++; credentialRequest.current++; onCancel(); }}>取消节点编辑</button>
-    <p>保存仅修改中心节点元数据。连接信息变化后，请显式重新测试 SSH。</p>
+    <p>保存仅修改中心节点元数据。保存后可在下方输入本次密码并选择「复核 SSH 认证」。</p>
   </section>;
 }

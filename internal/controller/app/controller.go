@@ -359,6 +359,7 @@ func BuildController(deps Dependencies) (*Controller, error) {
 		NodeTrafficHistoryReader:   controllerdashboard.NewNodeTrafficHistoryReader(nodeRepository, probeRepo, telemetry.ProjectTrafficSample),
 		NodeHostKeyConfirmer:       domainnodes.NewHostKeyConfirmer(nodeRepository, connectionManager, connectionManager),
 		NodeSSHTester:              domainnodes.NewNodeSSHTester(nodeSSHRunAdapter{manager: connectionManager}, connectionManager),
+		EditAuthTester:             sshtransport.EditAuthTester{Manager: connectionManager, Credentials: repository},
 		TaskReader:                 domaintasks.NewTaskReader(taskRepository),
 		TaskLogReader:              taskRepository,
 		TaskListReader:             controllerdashboard.NewRecentTaskReader(taskLister),
