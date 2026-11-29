@@ -4,7 +4,8 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 const [root, base, action, inputPath] = process.argv.slice(2);
-assert.ok(root && base && action === 'preview' && inputPath, 'Usage: route-browser.mjs NEW_EVIDENCE_DIR CONTROLLER_URL preview INPUT.json');
+assert.ok(root && base && ['preview', 'apply', 'restore'].includes(action) && inputPath,
+  'Usage: route-browser.mjs NEW_EVIDENCE_DIR CONTROLLER_URL preview|apply|restore INPUT.json');
 const { chromium } = await import(pathToFileURL(process.env.NETWORK_TUNING_PLAYWRIGHT).href);
 const input = JSON.parse(await fs.readFile(inputPath, 'utf8'));
 await fs.mkdir(root, { mode: 0o700 });
@@ -56,6 +57,7 @@ async function capturePreview(name) {
   const response = await responsePromise;
   const wire = { status: response.status(), headers: response.headers(), body: await response.json() };
   await save(`${name}-response`, wire);
+  if (wire.status !== 200) throw new Error(`Preview returned HTTP ${wire.status}`);
   await preview.waitFor();
   const display = await preview.evaluate(element => ({
     text: element.innerText,
@@ -63,6 +65,7 @@ async function capturePreview(name) {
       id: node.dataset.routeNode,
       text: node.innerText,
       settings: node.querySelector('pre')?.textContent ?? null,
+      directions: Array.from(node.querySelectorAll('p'), p => p.innerText).filter(text => text.includes('BDP 依据测量段')),
       apply_button: Array.from(node.querySelectorAll('button')).some(button => button.textContent === '核对并应用此节点'),
     })),
   }));
@@ -86,14 +89,108 @@ function assertPreview({ wire, display }) {
   const settings = text => text === null ? null : Object.fromEntries(text.split('\n').map(line => line.split(' = ')));
   assert.deepEqual(Object.fromEntries(display.targets.map(target => [target.id, settings(target.settings)])), input.expected.settings_by_node);
   for (const target of display.targets) {
-    if (target.settings === null) assert.equal(target.apply_button, false);
+    assert.equal(target.apply_button, target.settings !== null);
+    if (input.expected.endpoint_directions?.[target.id]) {
+      assert.equal(target.directions.length, 2);
+      for (let i = 0; i < 2; i++) assert.ok(target.directions[i].startsWith(input.expected.endpoint_directions[target.id][i]));
+    }
   }
   for (const text of ['tcpfit', '单流', '执行条件', 'FQ', 'SSH']) assert.ok(display.text.includes(text), text);
 }
 
-try {
-  await save('input', input);
-  await page.goto(new URL('/system', base).href);
+const taskURL = id => `/api/v1/tasks/${encodeURIComponent(id)}`;
+const routeURL = nodeId => `/api/v1/nodes/${encodeURIComponent(nodeId)}/system/route-tuning`;
+const restoreURL = (nodeId, id) => `${routeURL(nodeId)}/${encodeURIComponent(id)}/restore`;
+const writeRequests = () => requests.filter(request => request.method === 'POST' && new URL(request.url).pathname !== previewPath);
+
+async function waitForWire(method, pathname, perform, evidenceName) {
+  const expected = page.waitForResponse(response => response.request().method() === method &&
+    new URL(response.url()).pathname === pathname);
+  await perform();
+  const response = await expected;
+  const record = { status: response.status(), headers: response.headers(), body: await response.json() };
+  await save(evidenceName, record);
+  return record;
+}
+
+async function readWireTask(id) {
+  const response = await page.request.get(new URL(taskURL(id), base).href, { maxRedirects: 0 });
+  return { status: response.status(), body: await response.json() };
+}
+
+async function captureResult(wire) {
+  const id = wire.body?.data?.id;
+  if (wire.status !== 202 || typeof id !== 'string') throw new Error(`Submission returned HTTP ${wire.status}, Task ID ${id}`);
+  const shown = section.getByRole('region', { name: '线路任务结果', exact: true });
+  const link = shown.getByRole('link', { name: `查看线路任务 ${id}`, exact: true });
+  await link.waitFor();
+  await save('accepted-system-display', { text: await shown.innerText(), link: await link.getAttribute('href') });
+  await link.click();
+  const details = page.getByRole('region', { name: `任务事件 ${id}`, exact: true });
+  await details.locator('.task-payload').waitFor();
+  try {
+    await details.getByText('任务已结束，订阅已关闭。', { exact: true }).waitFor({ timeout: input.task_timeout_ms ?? 90000 });
+  } finally {
+    const observations = await details.evaluate(element => ({
+      text: element.innerText,
+      payload: element.querySelector('.task-payload')?.textContent ?? null,
+      logs: [...element.querySelectorAll('.task-logs li')].map(li => ({
+        sequence: li.dataset.sequence,
+        stream: li.querySelector('.task-log-meta span:nth-of-type(2)')?.textContent,
+        source: li.querySelector('.task-log-meta span:nth-of-type(3)')?.textContent,
+        message: li.querySelector('pre')?.textContent,
+      })),
+    }));
+    await save('tasks-display', { id, ...observations });
+    await fs.writeFile(path.join(root, 'tasks.html'), await page.content());
+    await save('task-response', await readWireTask(id));
+  }
+  return id;
+}
+
+function assertAccepted(wire, nodeId, kind, originalId) {
+  const t = wire.body.data;
+  assert.equal(wire.headers['cache-control'], 'no-store');
+  assert.equal(wire.body.ok, true);
+  assert.ok(wire.body.request_id);
+  assert.equal(Object.keys(t).length, 9);
+  assert.equal(t.node_id, nodeId);
+  assert.equal(t.kind, `node.network.route-tuning.${kind}`);
+  assert.equal(t.status, 'queued');
+  assert.equal(t.phase, '');
+  assert.equal(t.progress, 0);
+  assert.equal(t.payload.original_task_id, originalId);
+  assert.equal(t.payload.outcome, 'queued');
+}
+
+function normalize(values) {
+  return Object.fromEntries(Object.entries(values).map(([key, value]) => [key, value?.trim().split(/\s+/).join(' ') ?? null]));
+}
+
+async function assertOutcome(id, nodeId, expected) {
+  const response = JSON.parse(await fs.readFile(path.join(root, 'task-response.json'), 'utf8'));
+  const shown = JSON.parse(await fs.readFile(path.join(root, 'tasks-display.json'), 'utf8'));
+  const row = response.body.data;
+  assert.equal(response.status, 200);
+  assert.equal(row.id, id);
+  assert.equal(shown.id, id);
+  assert.equal(row.node_id, nodeId);
+  const result = row.payload;
+  assert.deepEqual(JSON.parse(shown.payload), result);
+  assert.equal(result.outcome, expected.outcome);
+  if ('status' in expected) assert.equal(row.status, expected.status);
+  const stage = result.stages.at(0);
+  assert.ok(stage && shown.logs.some(log => log.source === 'node.network.tuning' && log.message.includes(stage.name)));
+  if ('before_values' in expected) assert.deepEqual(result.before === null ? null : normalize(result.before.values),
+    expected.before_values === null ? null : normalize(expected.before_values));
+  if ('after_values' in expected) assert.deepEqual(result.after === null ? null : normalize(result.after.values),
+    expected.after_values === null ? null : normalize(expected.after_values));
+  if ('before_file' in expected) assert.deepEqual(result.persistence.before, expected.before_file);
+  if ('after_file' in expected) assert.deepEqual(result.persistence.after, expected.after_file);
+  assert.ok(requests.some(request => new URL(request.url).pathname === `${taskURL(id)}/events`));
+}
+
+async function runPreview() {
   const before = await listTasks();
   await save('tasks-before', before);
   await configure(input.input);
@@ -120,6 +217,80 @@ try {
     assert.equal(new URL(request.url).pathname, previewPath);
     assert.deepEqual(JSON.parse(request.body), input.input);
   }
+  assert.ok(requests.every(request => new URL(request.url).origin === new URL(base).origin));
+}
+
+async function runApply() {
+  const nodeId = input.target_node_id;
+  assert.ok(nodeId && input.expected.settings_by_node[nodeId], 'Apply requires one explicit target_node_id with expected settings');
+  await configure(input.input);
+  const observed = await capturePreview('apply-preview');
+  const target = preview.locator(`[data-route-node=${JSON.stringify(nodeId)}]`);
+  const review = target.getByRole('button', { name: '核对并应用此节点', exact: true });
+  const dialog = preview.getByRole('dialog', { name: '确认应用线路参数' });
+  await review.click();
+  await save('cancelled-confirmation', { text: await dialog.innerText() });
+  await dialog.getByRole('button', { name: '取消', exact: true }).click();
+  await dialog.waitFor({ state: 'hidden' });
+  assert.equal(writeRequests().length, 0);
+  await review.click();
+  await save('apply-confirmation', { text: await dialog.innerText() });
+  const wire = await waitForWire('POST', routeURL(nodeId),
+    () => dialog.getByRole('button', { name: '确认应用此节点', exact: true }).click(), 'apply-response');
+  const id = await captureResult(wire);
+  assertPreview(observed);
+  assertAccepted(wire, nodeId, 'apply');
+  assert.deepEqual(wire.body.data.payload.settings, input.expected.settings_by_node[nodeId]);
+  assert.equal(writeRequests().length, 1);
+  assert.deepEqual(JSON.parse(writeRequests()[0].body), { input: input.input, preview_id: observed.wire.body.data.preview_id });
+  await assertOutcome(id, nodeId, input.expected);
+}
+
+async function runRestore() {
+  const { target_node_id: nodeId, original_task_id: originalId, expected } = input;
+  assert.ok(nodeId && originalId, 'Restore requires target_node_id and original_task_id');
+  const prior = await readWireTask(originalId);
+  await save('original-before', prior);
+  await section.locator('#route-restore-node').selectOption(nodeId);
+  await section.locator('#route-original-task').fill(originalId);
+  const endpoint = restoreURL(nodeId, originalId);
+  const read = () => waitForWire('GET', endpoint,
+    () => section.getByRole('button', { name: '核对原值与文件', exact: true }).click(), 'restore-preview-response');
+  const dialog = section.getByRole('dialog', { name: '确认恢复线路参数' });
+  const first = await read();
+  if (first.status !== 200) throw new Error(`Restore preview returned HTTP ${first.status}`);
+  await dialog.waitFor();
+  await save('cancelled-confirmation', { text: await dialog.innerText() });
+  await dialog.getByRole('button', { name: '取消', exact: true }).click();
+  await dialog.waitFor({ state: 'hidden' });
+  assert.equal(writeRequests().length, 0);
+  const previewed = await read();
+  const restoredSettings = await dialog.locator('pre').first().textContent();
+  await save('restore-confirmation', { text: await dialog.innerText(), settings: restoredSettings });
+  await fs.writeFile(path.join(root, 'restore-system.html'), await page.content());
+  const wire = await waitForWire('POST', endpoint,
+    () => dialog.getByRole('button', { name: '确认恢复此节点', exact: true }).click(), 'restore-response');
+  const id = await captureResult(wire);
+  const originalAfter = await readWireTask(originalId);
+  await save('original-after', originalAfter);
+  assert.equal(previewed.body.data.node_id, nodeId);
+  assert.equal(previewed.body.data.original_task_id, originalId);
+  assert.deepEqual(normalize(previewed.body.data.settings), normalize(expected.original_values));
+  assert.deepEqual(normalize(Object.fromEntries(restoredSettings.split('\n').map(line => line.split(' = ')))), normalize(expected.original_values));
+  assert.deepEqual(previewed.body.data.original_file, expected.original_file);
+  assertAccepted(wire, nodeId, 'restore', originalId);
+  assert.equal(writeRequests().length, 1);
+  assert.deepEqual(JSON.parse(writeRequests()[0].body), { preview_id: previewed.body.data.preview_id });
+  assert.deepEqual(originalAfter.body.data, prior.body.data);
+  await assertOutcome(id, nodeId, expected);
+}
+
+try {
+  await save('input', input);
+  await page.goto(new URL('/system', base).href);
+  if (action === 'preview') await runPreview();
+  if (action === 'apply') await runApply();
+  if (action === 'restore') await runRestore();
   assert.ok(requests.every(request => new URL(request.url).origin === new URL(base).origin));
 } finally {
   await save('browser-requests', requests);

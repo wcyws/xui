@@ -11,7 +11,7 @@ import type { NodeScopeHistory, NodeScopeHistoryQuery } from './types';
 import type { NodeResourceHistory, NodeResourceHistoryQuery } from './types';
 import type { NodeTrafficHistory, NodeTrafficHistoryQuery } from './types';
 import type { NodeHealthCard, ProbeRecord, ProbeSelection } from './types';
-import type { NetworkTuningPreset, RouteTuningInput, RouteTuningPlan, SystemUpgradeMode } from './types';
+import type { NetworkTuningPreset, RouteTuningInput, RouteTuningPlan, RouteTuningRestorePlan, SystemUpgradeMode } from './types';
 import type { CleanupSelection, CleanupRequest, CleanupPlan } from './types';
 import type { ClientObservation, ClientCycle, ClientSync } from './types';
 import type { SavedNodeDetail } from './types';
@@ -167,6 +167,18 @@ class UnavailableApiClient implements ApiClient {
   }
 
   previewRouteTuning(_input: RouteTuningInput, _signal?: AbortSignal): Promise<Result<RouteTuningPlan>> {
+    return unavailable();
+  }
+
+  applyRouteTuning(_nodeId: string, _input: RouteTuningInput, _previewId: string): Promise<Result<TaskRecord>> {
+    return unavailable();
+  }
+
+  previewRouteRestore(_nodeId: string, _taskId: string, _signal?: AbortSignal): Promise<Result<RouteTuningRestorePlan>> {
+    return unavailable();
+  }
+
+  restoreRouteTuning(_nodeId: string, _taskId: string, _previewId: string): Promise<Result<TaskRecord>> {
     return unavailable();
   }
 

@@ -12,7 +12,7 @@ import type { NodeResourceHistory, NodeResourceHistoryQuery } from './types';
 import type { NodeTrafficHistory, NodeTrafficHistoryQuery } from './types';
 import type { NodeHealthCard, ProbeRecord, ProbeSelection } from './types';
 import { routeTuningKeys } from './types';
-import type { NetworkTuningPreset, RouteTuningInput, RouteTuningPlan, SystemUpgradeMode } from './types';
+import type { NetworkTuningPreset, RouteTuningInput, RouteTuningPlan, RouteTuningRestorePlan, SystemUpgradeMode } from './types';
 import type { CleanupSelection, CleanupRequest, CleanupPlan } from './types';
 import type { ClientObservation, ClientCycle, ClientSync } from './types';
 import type { SavedNodeDetail, SavedObservation } from './types';
@@ -211,6 +211,16 @@ function parseNodeSummary(value: unknown): NodeSummary | null {
   };
 }
 
+const routeTuningNodePath = (nodeId: string) => `${NODES_PATH}/${encodeURIComponent(nodeId)}/system/route-tuning`;
+const routeTuningRestorePath = (nodeId: string, taskId: string) => `${routeTuningNodePath(nodeId)}/${encodeURIComponent(taskId)}/restore`;
+
+function isRouteTuningAccepted(v: unknown, nodeId: string, action: 'apply' | 'restore', originalId?: string): boolean {
+  const task = parseTaskRecord(v);
+  return isObject(v) && Object.keys(v).length === 9 && task !== null && task.node_id === nodeId &&
+    task.kind === `node.network.route-tuning.${action}` && task.status === 'queued' && task.phase === '' && task.progress === 0 &&
+    isObject(task.payload) && task.payload.node_id === nodeId && task.payload.original_task_id === originalId && isRouteTuningSettings(task.payload.settings);
+}
+
 function isRouteTuningSettings(v: unknown): boolean {
   return isObject(v) && Object.keys(v).length === routeTuningKeys.length && routeTuningKeys.every(key => isNonEmptyString(v[key]));
 }
@@ -219,6 +229,8 @@ function isRouteTuningPlan(v: unknown, input: RouteTuningInput): boolean {
   const directions = input.mode === 'direct' ? ['client_to_server'] :
     input.mode === 'proxy' ? ['client_to_relay', 'relay_to_server'] : ['client_to_relay', 'relay_to_server', 'end_to_end'];
   if (!isObject(v) || !isNonEmptyString(v.preview_id) || v.mode !== input.mode || !isNonEmptyString(v.persistence_path) ||
+      !isObject(v.client_window) || v.client_window.kind !== input.client_window.kind ||
+      input.client_window.kind === 'exact' && v.client_window.bytes !== input.client_window.bytes ||
       !(v.window_max_mbps === null || typeof v.window_max_mbps === 'number' && Number.isFinite(v.window_max_mbps)) ||
       !Array.isArray(v.links) || v.links.length !== directions.length || !Array.isArray(v.targets)) return false;
   const buffer = (b: unknown) => isObject(b) && directions.includes(String(b.link)) && Number.isSafeInteger(b.bdp_bytes) &&
@@ -1196,6 +1208,26 @@ class RestApiClient implements ApiClient {
   previewRouteTuning(input: RouteTuningInput, signal?: AbortSignal): Promise<Result<RouteTuningPlan>> {
     return onboardingRequest('/api/v1/system/route-tuning/preview', 'POST',
       (v): v is RouteTuningPlan => isRouteTuningPlan(v, input), input, 200, signal, 'TCP 线路预览');
+  }
+
+  applyRouteTuning(nodeId: string, input: RouteTuningInput, previewId: string): Promise<Result<TaskRecord>> {
+    return onboardingRequest(routeTuningNodePath(nodeId), 'POST',
+      (v): v is TaskRecord => isRouteTuningAccepted(v, nodeId, 'apply'), { input, preview_id: previewId }, 202);
+  }
+
+  previewRouteRestore(nodeId: string, taskId: string, signal?: AbortSignal): Promise<Result<RouteTuningRestorePlan>> {
+    return onboardingRequest(routeTuningRestorePath(nodeId, taskId), 'GET',
+      (v): v is RouteTuningRestorePlan => isObject(v) && v.node_id === nodeId && v.original_task_id === taskId &&
+        [v.preview_id, v.alias, v.address, v.original_address, v.persistence_path].every(isNonEmptyString) &&
+        isRouteTuningSettings(v.settings) && isObject(v.original_file) &&
+        (v.original_file.state === 'absent' && v.original_file.content_base64 === null ||
+          v.original_file.state === 'owned' && isNonEmptyString(v.original_file.content_base64)),
+      undefined, 200, signal, 'TCP 恢复预览');
+  }
+
+  restoreRouteTuning(nodeId: string, taskId: string, previewId: string): Promise<Result<TaskRecord>> {
+    return onboardingRequest(routeTuningRestorePath(nodeId, taskId), 'POST',
+      (v): v is TaskRecord => isRouteTuningAccepted(v, nodeId, 'restore', taskId), { preview_id: previewId }, 202);
   }
 
   prepareProviderCleanup(nodeId: string, selection: CleanupSelection, signal?: AbortSignal): Promise<Result<CleanupPlan>> {

@@ -76,12 +76,13 @@ fi
 cat "$p"`
 
 type NetworkTuningService struct {
-	nodes      AptNodeReader
-	runner     AptStreamRunner
-	creator    *tasks.TaskCreator
-	store      AptTaskStore
-	dispatcher *tasks.Dispatcher
-	admission  sync.Map
+	nodes          AptNodeReader
+	runner         AptStreamRunner
+	creator        *tasks.TaskCreator
+	store          AptTaskStore
+	dispatcher     *tasks.Dispatcher
+	admission      sync.Map
+	routeAdmission sync.Map
 }
 
 func NewNetworkTuningService(nodes AptNodeReader, runner AptStreamRunner, creator *tasks.TaskCreator, store AptTaskStore, dispatcher *tasks.Dispatcher) *NetworkTuningService {
@@ -215,6 +216,12 @@ func (s *NetworkTuningService) executeTuning(ctx context.Context, id string, res
 }
 
 func (s *NetworkTuningService) runTuningStage(ctx context.Context, id, nodeID, name, command string) (sshtransport.CommandResult, *int, error, error) {
+	return s.runTuningStageWith(ctx, id, name, func(sink sshtransport.StreamSink) (sshtransport.CommandResult, error) {
+		return s.runner.RunStream(ctx, nodeID, command, sink)
+	})
+}
+
+func (s *NetworkTuningService) runTuningStageWith(ctx context.Context, id, name string, run func(sshtransport.StreamSink) (sshtransport.CommandResult, error)) (sshtransport.CommandResult, *int, error, error) {
 	feedback := tasks.NewFeedback(s.store)
 	logErr := feedback.SetPhase(ctx, id, name, 0)
 	_, err := feedback.AppendLog(ctx, id, contracttask.StreamSystem, contracttask.SourceNetworkTuning, "Starting tuning stage: "+name+".")
@@ -223,7 +230,7 @@ func (s *NetworkTuningService) runTuningStage(ctx context.Context, id, nodeID, n
 		_, err := feedback.AppendLog(ctx, id, stream, contracttask.SourceNetworkTuning, message)
 		return err
 	})
-	r, runErr := s.runner.RunStream(ctx, nodeID, command, func(stream sshtransport.Stream, data []byte) error {
+	r, runErr := run(func(stream sshtransport.Stream, data []byte) error {
 		_ = output.Write(stream, data)
 		return nil // Retain feedback failure without killing or replaying the command.
 	})

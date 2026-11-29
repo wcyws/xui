@@ -171,7 +171,8 @@ func (s *NetworkTuningService) routeTuningPlan(ctx context.Context, input RouteT
 	plan.ID, err = routeReviewID(struct {
 		Input RouteTuningInput
 		Nodes map[string]domainnodes.Node
-	}{input, nodes})
+		Plan  RouteTuningPlan
+	}{input, nodes, plan})
 	return routePlan{RouteTuningPlan: plan, nodes: nodes}, err
 }
 

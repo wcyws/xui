@@ -14,9 +14,7 @@ const networkTuningContent = networkTuningMarker + "\nnet.core.default_qdisc = f
 
 type TuningValues map[string]*string
 
-func tuningValues() TuningValues {
-	return TuningValues{"net.core.default_qdisc": nil, "net.ipv4.tcp_congestion_control": nil, "net.ipv4.tcp_fastopen": nil}
-}
+var networkTuningKeys = [...]string{"net.core.default_qdisc", "net.ipv4.tcp_congestion_control", "net.ipv4.tcp_fastopen"}
 
 func tuningSettings() TuningValues {
 	qdisc, congestion, fastopen := "fq", "bbr", "3"
@@ -62,10 +60,17 @@ func queuedTuning(nodeID string) TuningPayload {
 }
 
 func tuningObservation(raw []byte, exit *int) *TuningObservation {
+	return tuningObservationFor(raw, exit, networkTuningKeys[:])
+}
+
+func tuningObservationFor(raw []byte, exit *int, keys []string) *TuningObservation {
 	if !utf8.Valid(raw) {
 		return nil
 	}
-	observation := &TuningObservation{ObservedAt: time.Now().UTC(), Source: "sysctl", Values: tuningValues()}
+	observation := &TuningObservation{ObservedAt: time.Now().UTC(), Source: "sysctl", Values: make(TuningValues, len(keys))}
+	for _, key := range keys {
+		observation.Values[key] = nil
+	}
 	for _, line := range strings.Split(string(raw), "\n") {
 		if kernel, ok := strings.CutPrefix(line, "kernel_release="); ok && kernel != "" {
 			observation.KernelRelease = &kernel

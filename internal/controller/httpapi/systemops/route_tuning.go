@@ -11,12 +11,16 @@ import (
 
 	derrors "github.com/wcyws/xui/internal/contracts/errors"
 	"github.com/wcyws/xui/internal/contracts/result"
+	contracttask "github.com/wcyws/xui/internal/contracts/task"
 	"github.com/wcyws/xui/internal/controller/httpapi/common"
 	domain "github.com/wcyws/xui/internal/controller/systemops"
 )
 
 type RouteTuner interface {
 	PreviewRouteTuning(context.Context, domain.RouteTuningInput) (domain.RouteTuningPlan, error)
+	ApplyRouteTuning(context.Context, string, domain.RouteTuningApplyRequest) (contracttask.Task, error)
+	PreviewRouteRestore(context.Context, string, string) (domain.RouteTuningRestorePlan, error)
+	RestoreRouteTuning(context.Context, string, string, string) (contracttask.Task, error)
 }
 
 func NewRouteTuningPreviewHandler(service RouteTuner) http.Handler {
@@ -34,6 +38,89 @@ func NewRouteTuningPreviewHandler(service RouteTuner) http.Handler {
 		}
 		_ = writeRouteResult(w, r, domain.RouteTuningPlan{}, err)
 	})
+}
+
+func NewRouteTuningApplyHandler(service RouteTuner) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Cache-Control", "no-store")
+		var request domain.RouteTuningApplyRequest
+		fields, err := readRouteObject(r, "input", "preview_id")
+		if err == nil {
+			request.Input, err = decodeRouteInput(fields["input"])
+		}
+		if err == nil {
+			request.PreviewID, err = routePreviewID(fields["preview_id"])
+		}
+		var task contracttask.Task
+		if err == nil {
+			if routeTunerUnavailable(service) {
+				err = derrors.New(derrors.CodeUnavailable, "route tuning is unavailable")
+			} else {
+				task, err = service.ApplyRouteTuning(r.Context(), r.PathValue("id"), request)
+			}
+		}
+		writeRouteTask(w, r, task, err)
+	})
+}
+
+func NewRouteTuningRestorePreviewHandler(service RouteTuner) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Cache-Control", "no-store")
+		var plan domain.RouteTuningRestorePlan
+		var err error
+		switch {
+		case r.ContentLength != 0 || len(r.TransferEncoding) != 0 || r.URL.RawQuery != "" || r.URL.ForceQuery:
+			err = derrors.New(derrors.CodeInvalid, "restore preview requires no body or query")
+		case routeTunerUnavailable(service):
+			err = derrors.New(derrors.CodeUnavailable, "route tuning is unavailable")
+		default:
+			plan, err = service.PreviewRouteRestore(r.Context(), r.PathValue("id"), r.PathValue("taskID"))
+		}
+		_ = writeRouteResult(w, r, plan, err)
+	})
+}
+
+func NewRouteTuningRestoreHandler(service RouteTuner) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Cache-Control", "no-store")
+		var previewID string
+		fields, err := readRouteObject(r, "preview_id")
+		if err == nil {
+			previewID, err = routePreviewID(fields["preview_id"])
+		}
+		var task contracttask.Task
+		if err == nil {
+			if routeTunerUnavailable(service) {
+				err = derrors.New(derrors.CodeUnavailable, "route tuning is unavailable")
+			} else {
+				task, err = service.RestoreRouteTuning(r.Context(), r.PathValue("id"), r.PathValue("taskID"), previewID)
+			}
+		}
+		writeRouteTask(w, r, task, err)
+	})
+}
+
+func readRouteObject(r *http.Request, keys ...string) (map[string]json.RawMessage, error) {
+	var raw json.RawMessage
+	if err := common.DecodeJSON(r, &raw); err != nil {
+		return nil, err
+	}
+	return exactRouteObject(raw, keys...)
+}
+
+func routePreviewID(raw json.RawMessage) (string, error) {
+	var id string
+	if json.Unmarshal(raw, &id) != nil || len(id) != 64 {
+		return "", derrors.New(derrors.CodeInvalid, "requires the current preview_id")
+	}
+	return id, nil
+}
+
+func writeRouteTask(w http.ResponseWriter, r *http.Request, task contracttask.Task, err error) {
+	if err == nil {
+		w = aptAcceptedWriter{w}
+	}
+	_ = writeRouteResult(w, r, task, err)
 }
 
 func routeTunerUnavailable(service RouteTuner) bool {

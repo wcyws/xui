@@ -261,6 +261,11 @@ func BuildController(deps Dependencies) (*Controller, error) {
 	if err := registry.RegisterHandler(domainsystemops.NetworkTuningTaskKind, networkTuning.HandleTask); err != nil {
 		return nil, buildControllerError("network_tuning_handler", err)
 	}
+	for _, kind := range []string{domainsystemops.RouteTuningApplyKind, domainsystemops.RouteTuningRestoreKind} {
+		if err := registry.RegisterHandler(kind, networkTuning.HandleRouteTask); err != nil {
+			return nil, buildControllerError("route_tuning_handler", err)
+		}
+	}
 	customCommand := domainsystemops.NewCustomCommandService(nodeRepository, connectionManager, domaintasks.NewTaskCreator(taskRepository), taskRepository, dispatcher)
 	if err := registry.RegisterHandler(domainsystemops.CustomCommandTaskKind, customCommand.HandleTask); err != nil {
 		return nil, buildControllerError("custom_command_handler", err)

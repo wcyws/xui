@@ -1110,6 +1110,40 @@ export interface RouteTuningTarget {
   receive: RouteTuningBuffer | null;
   settings: RouteTuningSettings | null;
 }
+export interface RouteTuningFile {
+  state: string;
+  content_base64: string | null;
+}
+export interface RouteTuningRestorePlan {
+  preview_id: string;
+  original_task_id: string;
+  node_id: string;
+  alias: string;
+  address: string;
+  original_address: string;
+  settings: RouteTuningSettings;
+  persistence_path: string;
+  original_file: RouteTuningFile;
+}
+export interface RouteTuningObservation {
+  observed_at: string;
+  kernel_release: string | null;
+  values: Record<typeof routeTuningKeys[number], string | null>;
+  complete: boolean;
+}
+export interface RouteTuningResult {
+  node_id: string;
+  alias: string;
+  address: string;
+  original_task_id?: string;
+  settings: RouteTuningSettings;
+  outcome: 'queued' | 'applied' | 'restored' | 'failed' | 'partial' | 'unknown';
+  exit_code: number | null;
+  before: RouteTuningObservation | null;
+  after: RouteTuningObservation | null;
+  persistence: { path: string; status: string; before: RouteTuningFile | null; after: RouteTuningFile | null };
+  error_code?: string;
+}
 export interface RouteTuningPlan {
   preview_id: string;
   mode: RouteTuningMode;
