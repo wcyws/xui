@@ -15,6 +15,7 @@ import (
 
 // PasswordPolicyState is a local read. Only the explicit POST admits SSH work.
 type PasswordPolicyState struct {
+	Download    *DownloadRecoveryState `json:"download,omitempty"`
 	input       policyInput
 	Original    *contracttask.Task `json:"original"`
 	Latest      *contracttask.Task `json:"latest"`
@@ -81,6 +82,10 @@ func (s *Service) PasswordPolicy(ctx context.Context, nodeID string) (PasswordPo
 		return state, err
 	}
 	state.Original = &originals[0]
+	state.Download, _, err = s.downloadRecovery(ctx, nodeID, *state.Original)
+	if err != nil || state.Download != nil {
+		return state, err
+	}
 	prior, err := s.store.List(ctx, contracttask.TaskFilter{NodeID: nodeID, Kind: PasswordPolicyKind})
 	if err != nil {
 		return state, err

@@ -14,6 +14,7 @@ import (
 
 type NodeOnboarder interface {
 	PasswordPolicy(context.Context, string) (domain.PasswordPolicyState, error)
+	ContinueDownload(context.Context, string, domain.DownloadRecoveryRequest) (contracttask.Task, error)
 	ContinuePasswordPolicy(context.Context, string, string) (contracttask.Task, error)
 	Onboard(context.Context, string, string) (contracttask.Task, error)
 }
@@ -38,6 +39,27 @@ func NewOnboardingHandler(service NodeOnboarder) http.Handler {
 			return
 		}
 		common.WriteAPIResultContext(acceptedWriter{w}, r.Context(), result.Ok(t))
+	})
+}
+
+func NewDownloadRecoveryHandler(service NodeOnboarder) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		var input domain.DownloadRecoveryRequest
+		ctx := r.Context()
+		if err := common.DecodeJSON(r, &input); err != nil {
+			common.WriteAPIResultContext(w, ctx, result.Err[any](derrors.ErrInvalid))
+			return
+		}
+		if service == nil {
+			common.WriteAPIResultContext(w, ctx, result.Err[any](derrors.ErrUnavailable))
+			return
+		}
+		task, err := service.ContinueDownload(ctx, r.PathValue("id"), input)
+		if err != nil {
+			common.WriteAPIResultContext(w, ctx, result.Err[any](err))
+			return
+		}
+		common.WriteAPIResultContext(acceptedWriter{w}, ctx, result.Ok(task))
 	})
 }
 
