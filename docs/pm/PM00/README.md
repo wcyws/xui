@@ -6,7 +6,7 @@ PM00 直属 SUPERVISOR，是从双核源码到管理员实际操作的集成人�
 
 首段由唯一正式 Worker 单写固定 Compose 和持久化启动，PM 负责现场及独立验收。空项目 build、独立 LAN 浏览器、新容器复用配对 data 回读并继续操作，或需主管协调的具体现场差异为本任边界。遇管理身份、地址分配、在役资源保全、两源合成或交付范围出现实差即复核；首项真实产品证据报主管。原 .38 来源 `4729d6ae`，main 合同 `f109ee11`，本树取得合同 `35dec0be`。发布前须核 main 独有的 Dashboard/探针界面和 .38 双核均进同一成品。[首段任务与独立验收](workers/macvlan-compose.md)
 
-首段实现和完整用户链使用同一 [草稿 PR #2321](https://github.com/wcyws/xui/pull/2321)。两源历史已在 `bbb397e3` 合成。main 的 Dashboard、探针选择、样式及两份测试与 .38 的五份实际文件完全相同；合成时保留了 main 的探针卡交付说明及 .38 的双核运行/计量说明。正式 Worker 启动收据由 PM 保存在项目受限运行目录 `pm00-macvlan-2318/worker-result.json`，已核非空 turn、Sol/max、完全访问及独立列表可见。
+首段已合 [PR #2321](https://github.com/wcyws/xui/pull/2321)，PM 在两代 NAS 容器与两个独立 LAN 浏览器中验证同一数据、节点凭据与真实 SSH。W00-2320 已验收归档。本任继续[首次只填 IP 和密码及密钥回访 #2322](workers/managed-onboarding.md)，到实际两次独立登录和密码关闭，或先出现的恢复冲突为止。两源历史已在 `bbb397e3` 合成。main 的 Dashboard、探针选择、样式及两份测试与 .38 的五份实际文件完全相同；合成时保留了 main 的探针卡交付说明及 .38 的双核运行/计量说明。正式 Worker 启动收据由 PM 保存在项目受限运行目录 `pm00-macvlan-2318/worker-result.json`，已核非空 turn、Sol/max、完全访问及独立列表可见。
 
 ### 管理员流程的现有实现与接线点
 
