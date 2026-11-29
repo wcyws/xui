@@ -20,6 +20,8 @@ PM00 直属 SUPERVISOR，是从双核源码到管理员实际操作的集成人�
 
 在相同程序的独立工作库，简中「内核配置」将原有效成员绑定的入站保存为 sing-box 1.14.6，v3 到 v4。同库同钥重开后，官方草稿校验通过，编译结果保有同一成员，最近应用仍为 Xray `e442b1bf`。可恢复来宾上虽已安装官方 1.14.6，其实际运行配对是管理 .18 与 1.14.4。现有中心登记与该来宾的活动 Node ID 不同。当前成品在稳定 sing-box 节点上的显式下发、运行及同修订中心检查仍待已安装的完整配对。[保存、重开、版本与实际身份](https://github.com/wcyws/xui/issues/2318#issuecomment-7257045371)
 
+同一程序从空中心在独立 Debian 12.15 建立了新 Node `408aef8b` 和专用密码凭据，真实 SSH 登录、命令与主机指纹一致。「初始化管理环境」的 sing-box 1.14.6 / .24 目录项在零跳现场显示“组件暂不可用”，未产生 Task。新节点保存自己的 v2、普通 VLESS 入站与启用成员绑定；同库同钥重开后再次 SSH 成功，成员和绑定读回一致，最近应用为空。节点停止根及独立中心库留作同身份接续。[新节点初始化入口与实证](https://github.com/wcyws/xui/issues/2318#issuecomment-7257306178)
+
 ### 管理员流程的现有实现与接线点
 
 - **安装与回访。** 3x-ui `2730e4d0` 的根 Compose 把源码 build 与宿主持久目录放在同一项目；核到上游 `428dfe77` 时该文件逐字相同。XUI 复用自己的 Dockerfile、双核资产和生产 SPA；项目 data 同时持久数据库与解密文件。没有现成 macvlan 的宿主从父接口和 IPAM 建网络。已有网络的现场用同项目的 `compose.external.yaml` 选择原网络。原安装器的空目录保护和原 SecretCodec 跨容器继续使用。[首段实现](https://github.com/wcyws/xui/issues/2320) · [3x-ui Compose](https://github.com/MHSanaei/3x-ui/blob/2730e4d071ae7d05225d44930463fccfa89b630e/docker-compose.yml)
