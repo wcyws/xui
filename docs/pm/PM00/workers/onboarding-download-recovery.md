@@ -17,3 +17,18 @@
 Worker 可写 internal/controller/{bootstrap,sshtransport,httpapi/bootstrap,app} 本结果直接调用文件及其同包验证、必要的 httpapi/router.go，web/src/features/nodes、web/src/pages/NodesPage.tsx、web/src/api 的直接 DTO/入口、web/tests 对应验证和本文件。复用现成 nodes、credentials、store、task provider。其他必要路径说明真实调用交 PM 原位决定。PM 维护领域 current、独验、Issue/PR 和现场。Worker 不访问 PM 私料、NAS 或任何实际场地，只用隔离开发输入，不启动 helper。开发通过入口的样例不造实际现场原始数据。包括失败在内保留固定提交、最小命令、真实边界，交直属 PM 判断。
 
 Worker 本任到本结果的开发证明和固定提交交 PM，或出现真实历史身份冲突、空目标不明、恢复合约冲突或上下文需要反复重建时交 PM 定界。PM 本任到 #2318 首份合同 checkpoint 后的首库替换对端显式恢复/独立回访结果或实质冲突，请直属主管重新定界。
+
+## 旧失败回执的身份反例与接续
+
+在合同提交 `d26df8c1` 上，首接事务生成本节点专用钥并关联 Node。下载失败发生在公钥安装和写入 `ssh_identity` 之前。节点编辑支持变更 `credential_id`，仅变更凭据时保留已确认的主机键及版本。信任快照读取当下的节点凭据。这三处可以沿 [首接事务](../../../../internal/controller/app/onboarding.go)、[接入阶段](../../../../internal/controller/bootstrap/onboarding.go) 和 [Node 更新](../../../../internal/controller/store/nodes/update.go) 核对。
+
+[定向反例](../../../../internal/controller/app/onboarding_legacy_identity_test.go) 使用临时 SQLite 和回环 SSH 服务。两次生产首接准入分别生成 A、B 两把专用钥，测试在服务外保留两份公钥供对照。A 的原 Task 使用独立构造的旧下载失败回执，外层有 Node ID 和 Plan ID，远端错误只含阶段、结果与错误码。通过生产路由保存端点、确认主机、复核，再用普通节点编辑交换两节点的凭据，各自仍只绑定一把钥。对端实际观察到 A 公钥、随后观察到 B 公钥。两次复核均为已存公钥被拒、本次密码通过并执行 `true`。同一 Node 的受信端点、主机公钥、confirmed 和版本保持相同，原 Task 全字段一致。开发证明使用合成失败回执，未执行组件下载或安装，也未读取现场输入。
+
+在本树、Linux 和项目 Go 工具链下执行：
+
+```sh
+export GIT_CONFIG_COUNT=2 GIT_CONFIG_KEY_0=gc.auto GIT_CONFIG_VALUE_0=0 GIT_CONFIG_KEY_1=maintenance.auto GIT_CONFIG_VALUE_1=false
+go test -mod=readonly -count=1 -run '^TestLegacyDownloadFailureCredentialBinding$' -v ./internal/controller/app
+```
+
+本任在 6019 交回具体身份冲突。PM 通过 `pm6016-identity-repro` 将余段限定为上述已启动的反例及固定证据，6024 是隔离入口观察的 checkpoint。本次只接续到这份输入和观测可复验，两把钥的独立来源及旧 Task 的原值都由同一测试持有。下一接续点由 PM00-2318 沿 #2318 落实旧任务原钥的可验证依据，再经原 Worker 定界。原管理页显式恢复、下载安装、两库回访与现场独验仍待后续。
