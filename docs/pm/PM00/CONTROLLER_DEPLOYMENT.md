@@ -2,19 +2,24 @@
 
 ## 从源码构建 macvlan 中心
 
-使用支持 Linux/amd64 容器的 Docker Engine 和 Compose；复用已有 macvlan 时，Compose 须支持 `!override`（2.24.4 起，本次实测 5.1.3）。构建宿主可访问 Docker Hub、Go/npm、Debian 与 Alpine 软件源及 GitHub 官方核心资产。选择局域网内已分配给中心的独立地址，并确认交换网络允许该接口出现容器 MAC。在已配置 Git、GitHub CLI 且有仓库读取权限的电脑上运行以下命令。PR #2329 的合并记录给出包含同节点下载恢复与手动 TCP 的固定源码。`git archive` 同时将该提交的完整修订号写入 Controller 源文件，供 System 备份和预检显示。将解出的 `xui-center` 目录用于 Compose 构建。
+使用支持 Linux/amd64 容器的 Docker Engine 和 Compose。复用已有 macvlan 时需要 Compose 2.24.4 或更高版本。构建宿主需要能访问 Docker Hub、Go/npm、Debian、Alpine 软件源和 GitHub 的官方核心资产。为容器分配一个可用的局域网地址，并确认交换网络允许同一接口出现容器 MAC。
+
+已解出项目时，从 `xui-center` 目录复制 `.env.example` 到 `.env`，然后配置网络。首次从 Git 取得项目时，在有仓库读取权限且已配置 Git 的电脑执行以下命令。`3aefe541` 是本次公共管理页面实测的程序源码，含普通 Debian 首次接入准备及手动 DD 首接配对。较早的 #2329 合并版是 `feaf504d`。要随项目取得本页修正后的说明，按原实证给出的指南提交取出单个文档，保留程序中的原来源标识。[本版固定源码、包内指南和 LAN 实证](https://github.com/wcyws/xui/issues/2318#issuecomment-7256629118)
 
 ```sh
 set -e
-source_revision=$(gh api --hostname github.com repos/wcyws/xui/pulls/2329 --jq 'select(.merged == true) | .merge_commit_sha')
-test -n "$source_revision"
-git -c http.followRedirects=false clone --no-checkout https://github.com/wcyws/xui.git xui-source
+source_revision=3aefe5415104635cadbffb051d68912cebaf219a
+git init -q xui-source
+git -C xui-source -c http.followRedirects=false fetch --no-auto-maintenance --no-tags --depth=1 \
+  https://github.com/wcyws/xui.git "$source_revision"
 git -C xui-source archive --format=tar.gz --prefix=xui-center/ \
   -o "$PWD/xui-center.tar.gz" "$source_revision"
 tar -xzf xui-center.tar.gz
 cd xui-center
 cp .env.example .env
 ```
+
+在 NAS 官方 Docker 中，把解出的项目放进获准的项目目录，从该目录执行下列 Compose 命令。`3aefe541` 原源码包中的旧说明会让管理员重新取 #2329；已经展开的项目可直接配置、构建，无需重新取版。旧双稳定版 .38 安装包使用自己的宿主发布端口和安装步骤。[.38 安装及双核实测](https://github.com/wcyws/xui/issues/2271#issuecomment-7242938860)
 
 在 `.env` 填写实际的 `MACVLAN_PARENT`、`MACVLAN_SUBNET`、`MACVLAN_GATEWAY`、`MACVLAN_IPV4` 和 `TZ`。新网络执行 `docker compose build`、`docker compose up -d`。宿主已有同网段 macvlan 时，在同一文件补 `MACVLAN_NETWORK=已有网络名`，执行以下两条。
 
