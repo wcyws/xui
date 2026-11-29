@@ -1,5 +1,11 @@
 # PM00 — Controller Platform, Store Core & Task Runtime
 
+## 当前任务 · 固定 Compose 中文中心 #2318
+
+PM00 直属 SUPERVISOR，是从双核源码到管理员实际操作的集成人。管理员从固定项目 build，设 LAN 地址和时区，在另一台 LAN 设备打开容器 IP 的 80 端口。在页面首次输入节点 IP 和密码，中心验证新的管理密钥；以后通过同一节点回访，编辑地址、端口或密码，并从中文 UI 手动运行 DD、按线路预览和应用 TCP、导出备份及预检恢复。双核心的配置、实际下发、代理与来源修订均随整套中心验收。[主任务](https://github.com/wcyws/xui/issues/2318) · [用户原话](../../archive/2026-11-21_USER_RESUME_AUTONOMY.md#11-月-29-日上午的部署接入与持久化)
+
+首段由唯一正式 Worker 单写固定 Compose 和持久化启动，PM 负责现场及独立验收。空项目 build、独立 LAN 浏览器、新容器复用配对 data 回读并继续操作，或需主管协调的具体现场差异为本任边界。遇管理身份、地址分配、在役资源保全、两源合成或交付范围出现实差即复核；首项真实产品证据报主管。原 .38 来源 `4729d6ae`，main 合同 `f109ee11`，本树取得合同 `35dec0be`。发布前须核 main 独有的 Dashboard/探针界面和 .38 双核均进同一成品。[首段任务与独立验收](workers/macvlan-compose.md)
+
 ## 用户一键安装与简体中文中心 #2256
 
 固定发行 `controller-2256-zh.1` 支持从空 Docker 宿主安装中文中心，在页面上添加自己的节点、初始化、保存草稿并下发。已按原 Task 校验独立 Node 的实际运行值。部署要求、可复制命令、正常操作步骤、截图和原始修订均见[用户部署说明](CONTROLLER_DEPLOYMENT.md#一键部署简体中文管理中心-2256)。[发布页](https://github.com/wcyws/xui/releases/tag/controller-2256-zh.1) · [任务 #2256](https://github.com/wcyws/xui/issues/2256)
