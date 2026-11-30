@@ -43,7 +43,7 @@ function PushTaskResult({ task }: { task: TaskRecord }) {
   const target = nonemptyString(payload?.revision_id);
   const receipt = asRecord(payload?.receipt);
   const requestId = nonemptyString(receipt?.request_id);
-  const data = requestId ? asRecord(receipt?.data) : undefined;
+  const data = asRecord(receipt?.data);
   const failurePhase = nonemptyString(data?.failure_phase);
   const apply = asRecord(data?.apply);
   const matchesTask = task.node_id && apply?.nodeId === task.node_id &&
@@ -53,7 +53,7 @@ function PushTaskResult({ task }: { task: TaskRecord }) {
 
   return (
     <section aria-label="本次下发结果">
-      <h3>本次下发结果</h3>
+      <h3>本次下发结果与节点回执</h3>
       <dl className="kv task-details">
         <dt>下发目标修订</dt><dd>{target ?? '未取得'}</dd>
         <dt>节点回执请求 ID</dt><dd>{requestId ?? '未取得'}</dd>

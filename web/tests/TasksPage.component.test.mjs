@@ -194,6 +194,10 @@ try {
     apply: { ...apply, runningRevisionId: 'previous' }, failure_phase: 'apply',
     enforcement: { ...enforcement, RevisionID: 'previous', Recorded: [{ ...nodeRow, Allowed: false }] },
   }, target, false);
+  const partialReceipt = {
+    ...recovered, id: 'missing-request-id',
+    payload: { revision_id: target, receipt: { ok: false, data: recovered.payload.receipt.data } },
+  };
   const unproven = [
     ['wrong-revision', { ...enforcement, RevisionID: 'different' }],
     ['wrong-report-node', { ...enforcement, NodeID: otherNode.id }],
@@ -205,7 +209,7 @@ try {
     withReceipt('wrong-apply-node', { apply: { ...apply, nodeId: otherNode.id }, enforcement }),
     withReceipt('wrong-apply-target', { apply: { ...apply, revisionId: 'different' }, enforcement }),
   ];
-  const records = [unrelated, noNode, push, allowed, binding, recovered, ...unproven, ...wrongApply];
+  const records = [unrelated, noNode, push, allowed, binding, recovered, partialReceipt, ...unproven, ...wrongApply];
   const expectedLink = '/nodes?detail=node%2F%252F%3F%E7%94%B2%2B%23';
   const detailPath = '/api/v1/nodes/node%2F%252F%3F%E7%94%B2%2B%23';
   const observedAt = '2026-08-31T01:02:07.123456789Z';
@@ -283,6 +287,11 @@ try {
     assert.equal(fields()['下发目标修订'], target);
     assert.equal(fields()['当次实际运行修订'], 'previous');
     assert.equal(fields()['节点额度执行判断'], '限制（来自本次回执的节点级执行记录）');
+    await click(partialReceipt.id);
+    assert.deepEqual(fields(), {
+      '下发目标修订': target, '节点回执请求 ID': '未取得', '回执失败阶段': '应用中',
+      '当次实际运行修订': 'previous', '节点额度执行判断': '限制（来自本次回执的节点级执行记录）',
+    });
     for (const record of unproven) {
       await click(record.id);
       assert.equal(fields()['当次实际运行修订'], target, record.id);
