@@ -293,13 +293,15 @@ docker rm xui-controller
 
 [#2133 Controller 恢复](../PM14/workers/controller-recovery.md)沿本部署合同运行：构建含此实现的正常 executable/镜像，目标保持自己的持久 DB 目录、原 SecretCodec key、listen/config 和所需 TLS PEM。上方 #2032 是历史镜像身份，新增能力须从当前源码正常构建。直接 Linux 与 Docker 的部署输入、固定官方代理检查客户端和系统 CA 依赖保持。
 
-在 System 的独立 Controller 区下载原 `.tar.gz`，不需要先选择 Node。包恰含 `controller.db`、`config.json`、`manifest.json`；完整 SQLite 包括身份/Binding/密文、账本水位/历史/周期、Task/log 和 migration identities。安全 effective config 与构建版本/依赖是来源说明，整包仍含敏感数据；不包含 SecretCodec key 或 TLS PEM 内容。
-
-先选择原包并预检，服务端实际检查 integrity、当前支持 schema/migration identities 和全部 SSH/CF 密文解密，预检不改当前 DB 或创建 Task。核对包时间、来源与目标配置及恢复影响后明确确认；服务端重新验同一原文件，202 仅为接受，沿原 Task ID 手动回读或打开 Tasks。短时切换断连不自动重发，关闭页面不取消已接受恢复。
+1. 打开「系统维护 → 中心备份与恢复」，点「下载中心备份包」。记下附件的 SHA-256（`sha256sum <文件名>`），单独妥善保管配对的 `data/controller-key.b64`。附件包含 `controller.db`、`config.json`、`manifest.json`。完整 SQLite 含身份、绑定、凭据密文、账本、水位、历史、周期、Task/log 和 migration identities，按敏感文件保管。密钥和 TLS PEM 由目标部署另行提供。
+2. 若使用独立目标，先保全目标原数据、配钥及部署配置，使用与源兼容的程序。对一个**新建的空项目数据目录**，启动前将源中心的原钥放到目标项目 `./data/controller-key.b64`，目录权限 0700、配钥 0600，保证容器进程可读写自己的数据。目标沿用自己的监听和 TLS 配置。同库或同节点贡献身份只由一个中心活动写入；先停止源中心，再启动目标。
+3. 在目标同一页面点「选择原中心备份包」，选回刚才核过摘要的附件，点「预检备份包」。对照文件名、字节数、包时间、来源版本和**包内数据库** SHA-256，展开来源与目标部署配置。预检检查 SQLite 完整性、支持的 schema/migration identities 及全部 SSH/CF 密文，页面显示实际通过的行数。预检期间当前中心库和 Task 保持原状。
+4. 点「核对恢复影响」。所示时间点的中心身份、绑定、启停、额度及周期将生效，备份后的中心编辑和手动 B 清零会丢失，资格可能放宽或收紧。节点运行配置、本地 A/到期、累计计数及 ACME 状态保留。核对并接受这些影响后，点一次「确认恢复中心」，记下返回的完整 Task ID。切换期间连接可能中断，随后在 System 点「回读原恢复任务」或在 Tasks 打开同一 ID；关闭页面不取消已受理的恢复。
+5. 分别核对 `database_installed`、每个 Node 的补账结果和每个成员/节点的资格同步回执。在新浏览器会话回看原节点、客户端的启用绑定及该节点的配置草稿。一次实测的独立空中心恢复后原数据可见，原 Task 的节点补账仍为 `unknown`，成员资格在 `eligibility` 失败。该节点 SSH 可达，原本没有管理库。[固定成品的恢复实证](https://github.com/wcyws/xui/issues/2318#issuecomment-7266977210)
 
 恢复排空旧 HTTP/SSE、Task、poll/B/proxy 与 SSH，保切换前一致原副本，关旧 DB 后保旧 main/WAL/SHM并安装、按目标配置重开及重建全部依赖。新库安装/重开失败保原件并报告；原服务同样无法重开时退出非0，在目标 DB 相邻 `controller-recovery-*` 内留 `restore-result.json` 及 cause。新服务 listener 失败会将同一 Task 改为 failed/unknown；正常重新启动可回读原记录。`retained_copy` 给出相对目标 DB 目录的原副本位置。
 
-备份中的中心身份/Binding/enabled/额度/周期重新成为权威，后续中心编辑与手动 B 清零丢失，备份后禁用者可能重新允许。先对全部 Node 纯补账，再运行原周期检查及 F12；重复贡献为零，离线/同步失败如实 partial/unknown。Node 当前运行配置、累计/source/A/到期及 ACME 保持，无隐式 Push/重置/重装。只支持当前兼容状态包；DD/Node restore 和全部历史 migration 恢复不在本能力内。独立亲验和实际命令/限制以原任务为准。
+新库先从全部 Node 拉当前累计补账，然后检查周期并按恢复策略同步资格。重复贡献的增量为零，离线或执行失败按实际回执显示 partial/unknown。只支持当前兼容状态包；DD/Node restore 和全部历史 migration 恢复不在本能力内。独立亲验和实际命令/限制以原任务为准。
 
 ## Linux executable
 
