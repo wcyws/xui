@@ -28,6 +28,8 @@ PM00 直属 SUPERVISOR，是从双核源码到管理员实际操作的集成人�
 
 同一程序从空中心在独立 Debian 12.15 建立了新 Node `408aef8b` 和专用密码凭据，真实 SSH 登录、命令与主机指纹一致。「初始化管理环境」的 sing-box 1.14.6 / .24 目录项在零跳现场显示“组件暂不可用”，未产生 Task。新节点保存自己的 v2、普通 VLESS 入站与启用成员绑定；同库同钥重开后再次 SSH 成功，成员和绑定读回一致，最近应用为空。同一停止根及配对库随后在 NAS macvlan 中心完成跨容器验证。独立 Debian 来宾的新 Chrome 从三页读回原 Node、草稿 v2 和启用绑定，用已存密码在原端点实际登录并执行命令，原 ECDSA 信任仍为 v1。[跨容器回访与两端套接字](https://github.com/wcyws/xui/issues/2318#issuecomment-7266778937) [新节点初始化入口与实证](https://github.com/wcyws/xui/issues/2318#issuecomment-7257306178)
 
+在已通过首接配置专钥的受管配对中，固定程序真实替换了 NAS macvlan 中心。两代沿用同一 `/data`、原库与配对钥，启动中心前各自隔离另两登记。新 Chrome 从另一 LAN 容器直访新中心，在原 Node `332c3564` 留空密码测试 SSH。目标 sshd 在点击时新建的连接上接受了原专用公钥，命令返回 Linux 和 Debian 12。节点、凭据、ECDSA 信任 v1、绑定、v3 草稿、运行修订 `e442b1bf`、原任务及成员用量均已核回；现场已归还。[已存公钥回访与本次成品取得方式](https://github.com/wcyws/xui/issues/2318#issuecomment-7267598271)
+
 ### 管理员流程的现有实现与接线点
 
 - **安装与回访。** 3x-ui `2730e4d0` 的根 Compose 把源码 build 与宿主持久目录放在同一项目；核到上游 `428dfe77` 时该文件逐字相同。XUI 复用自己的 Dockerfile、双核资产和生产 SPA；项目 data 同时持久数据库与解密文件。没有现成 macvlan 的宿主从父接口和 IPAM 建网络。已有网络的现场用同项目的 `compose.external.yaml` 选择原网络。原安装器的空目录保护和原 SecretCodec 跨容器继续使用。[首段实现](https://github.com/wcyws/xui/issues/2320) · [3x-ui Compose](https://github.com/MHSanaei/3x-ui/blob/2730e4d071ae7d05225d44930463fccfa89b630e/docker-compose.yml)
