@@ -4,17 +4,11 @@
 
 使用支持 Linux/amd64 容器的 Docker Engine 和 Compose。复用已有 macvlan 时需要 Compose 2.24.4 或更高版本。构建宿主需要能访问 Docker Hub、Go/npm、Debian、Alpine 软件源和 GitHub 的官方核心资产。为容器分配一个可用的局域网地址，并确认交换网络允许同一接口出现容器 MAC。
 
-已解出项目时，从 `xui-center` 目录复制 `.env.example` 到 `.env`，然后配置网络。首次从 Git 取得项目时，在有仓库读取权限且已配置 Git 的电脑执行以下命令。`3aefe541` 是本次公共管理页面实测的程序源码，含普通 Debian 首次接入准备及手动 DD 首接配对。较早的 #2329 合并版是 `feaf504d`。要随项目取得本页修正后的说明，按本次实证末尾的命令取出两份配套说明，保留程序中的原来源标识。[本版项目和两份说明的取得方式](https://github.com/wcyws/xui/issues/2318#issuecomment-7266582314)
+首次从 Git 取得项目时，在有仓库读取权限的电脑打开本次实证末尾的「取得固定程序和本次两份说明」，执行其中整段命令。它从官方仓库分别取得程序源码和说明提交，将两份说明放入解出的 `xui-center`。程序固定为 `3aefe541`，包括普通 Debian 首次接入准备及手动 DD 首接配对。较早的 #2329 合并版为 `feaf504d`。后续版本的入口随管理员指南更新。[本次固定程序和配套说明](https://github.com/wcyws/xui/issues/2318#issuecomment-7267206857) · [管理员指南](https://github.com/wcyws/xui/issues/1403#issuecomment-7078528122)
+
+解出项目后，进入项目目录准备配置。
 
 ```sh
-set -e
-source_revision=3aefe5415104635cadbffb051d68912cebaf219a
-git init -q xui-source
-git -C xui-source -c http.followRedirects=false fetch --no-auto-maintenance --no-tags --depth=1 \
-  https://github.com/wcyws/xui.git "$source_revision"
-git -C xui-source archive --format=tar.gz --prefix=xui-center/ \
-  -o "$PWD/xui-center.tar.gz" "$source_revision"
-tar -xzf xui-center.tar.gz
 cd xui-center
 cp .env.example .env
 ```
@@ -298,6 +292,10 @@ docker rm xui-controller
 3. 在目标同一页面点「选择原中心备份包」，选回刚才核过摘要的附件，点「预检备份包」。对照文件名、字节数、包时间、来源版本和**包内数据库** SHA-256，展开来源与目标部署配置。预检检查 SQLite 完整性、支持的 schema/migration identities 及全部 SSH/CF 密文，页面显示实际通过的行数。预检期间当前中心库和 Task 保持原状。
 4. 点「核对恢复影响」。所示时间点的中心身份、绑定、启停、额度及周期将生效，备份后的中心编辑和手动 B 清零会丢失，资格可能放宽或收紧。节点运行配置、本地 A/到期、累计计数及 ACME 状态保留。核对并接受这些影响后，点一次「确认恢复中心」，记下返回的完整 Task ID。切换期间连接可能中断，随后在 System 点「回读原恢复任务」或在 Tasks 打开同一 ID；关闭页面不取消已受理的恢复。
 5. 分别核对 `database_installed`、每个 Node 的补账结果和每个成员/节点的资格同步回执。在新浏览器会话回看原节点、客户端的启用绑定及该节点的配置草稿。一次实测的独立空中心恢复后原数据可见，原 Task 的节点补账仍为 `unknown`，成员资格在 `eligibility` 失败。该节点 SSH 可达，原本没有管理库。[固定成品的恢复实证](https://github.com/wcyws/xui/issues/2318#issuecomment-7266977210)
+
+在另一份已有受管 Xray 节点的工作库中，启动中心前将三个登记的实际端点隔离。浏览器经 SSH 转发到来宾 Unix 套接字，再连中心回环端口。中心只有一条通向 `332c3564` 受管副本 `172.30.218.8:22` 的直连网段。登记 `177704a4` 的 `172.30.218.5:2222` 和 `712035df` 的 `10.1.2.5:22` 均无路由。对 40,635 B 的同一附件完成预检和一次确认后，原任务 `6373ad001de61cd9e31a930dc34fdd51` 显示中心库已安装，整体为 `failed/partial`。
+
+打开该任务的逐节点回执。受管副本的贡献显示 `complete`，有本次接收时间，`Updates=[]`。在「客户端」核成员原账和贡献水位：这次节点累计、中心终身和周期账、水位均为上行 18,238 B、下行 24,806 B，原来的三条贡献历史保留，新增为零。另两条登记均为 `unknown`、贡献为空。受管节点对启用成员的 1 GiB 策略返回 `saved=true`、`applicable`、`execution=complete`，执行修订为 `e442b1bf`。在新会话复核启用绑定、v3 草稿和运行总览中的 Xray 26.11.9。节点进程与修订已单独核过，运行确认窗的原结果为 `window_invalid`。两台原来宾和两项试用均已还场。[三登记恢复、逐项回执和取版命令](https://github.com/wcyws/xui/issues/2318#issuecomment-7267206857)
 
 恢复排空旧 HTTP/SSE、Task、poll/B/proxy 与 SSH，保切换前一致原副本，关旧 DB 后保旧 main/WAL/SHM并安装、按目标配置重开及重建全部依赖。新库安装/重开失败保原件并报告；原服务同样无法重开时退出非0，在目标 DB 相邻 `controller-recovery-*` 内留 `restore-result.json` 及 cause。新服务 listener 失败会将同一 Task 改为 failed/unknown；正常重新启动可回读原记录。`retained_copy` 给出相对目标 DB 目录的原副本位置。
 
