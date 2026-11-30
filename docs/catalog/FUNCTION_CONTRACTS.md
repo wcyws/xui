@@ -6805,7 +6805,7 @@
 | Caller / actor | React router/user interaction |
 | Calls | C02-F76;C02-F56;C02-F57 |
 | State / side effect | useTaskEvents初次GET后订阅SSE，Task/API切换与卸载清理、迟到隔离；opaque payload原样，sequence精确十进制string，日志按React文本。每页最多1024、Next释放旧页并保cursor、Replay归零、Reconnect保已读记录。读错保last known状态；关闭不取消后台/重放副作用，旧无日志为空。旧rich listTasks/getTask/watchTask仍unavailable。 Controller恢复通过原task_id链接/原GetTaskRecord消费同九字段、原持久历史与opaque payload；不解释新wire/log/phases或从旧payload恢复执行授权，本页面代码不改。 |
-| Result / debug | 独立 /tasks；九字段 wire 原样展示且 payload 仅作 opaque JSON |
+| Result / debug | 独立 /tasks 显示九字段及原始 JSON。node.push 另从该任务持久回执显示实际运行修订、同节点同修订的节点额度判断及缺证。 |
 | Minimal verification | 按本函数明确行为选择最小验证；无固定单元/集成数量、覆盖率或形式 Gate。 #2018 PM独立预先输入/新DB-key正常executable与embedded SPA、真实SSH/CLI/UDS/Agent/Core成败、SQL后缀/分页/读错恢复/同库重开及GET零写零SSH通过；命令与原件见 docs/pm/PM00/workers/task-feedback.md#pm独立验收。 |
 | Paths | web/src/pages/TasksPage.tsx; web/src/api; web/src/hooks;web/src/hooks/useTaskEvents.ts;web/src/api/taskEvents.ts;web/src/pages/TasksPage.test.tsx;web/tests/TasksPage.component.test.mjs |
 | Worker task | C29-F17;docs/pm/PM00/workers/task-feedback.md;docs/pm/PM14/workers/controller-recovery.md |
