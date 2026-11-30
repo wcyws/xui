@@ -2,7 +2,7 @@
 
 ## 当前任务 · 固定 Compose 中文中心 #2318
 
-有仓库读权的管理员可一次克隆标签 `pm00-2318-compose-v2`，直接打开工程根目录的 `compose.yaml`。构建使用随工程提供的 Go 输入和管理员放入的四份上游原归档，生产编译之后分别核对归档与程序。按部署说明填写网络和时区，项目 `data` 挂到 `/data`。[取得固定工程与打开项目](CONTROLLER_DEPLOYMENT.md#从源码构建-macvlan-中心) · [四份原档的名称和放置位置](CONTROLLER_DEPLOYMENT.md#管理员提供核心原归档的工程-v2)
+管理员从固定工程 `pm00-2318-compose-v3` 打开根目录的 `compose.yaml`。当前部署说明列出从空工程构建所需的四份原档，以及已有同版镜像时沿用项目 data、原库和配钥换容器的步骤。节点密码更新、普通同节点恢复、手动整盘重装和实际客户端下载均可从该说明直达。[当前部署与操作说明](CONTROLLER_DEPLOYMENT.md#从源码构建-macvlan-中心) · [固定 v3 工程](https://github.com/wcyws/xui/tree/d0205f81e0714e70f700e77584bfe140a1f7cde3)
 
 发行工程 v1 将两份可从公开 Git 源重建的 Go 模块交给普通 Compose 构建。NAS 上原生产 Go 编译已完成，下一项为 Xray 原归档供应。原程序、两种网络配置和整套管理员流程沿用 #2318。[固定工程配套及分项结果](CONTROLLER_DEPLOYMENT.md#含固定-go-模块输入的工程-v1)
 
