@@ -4,7 +4,7 @@
 
 使用支持 Linux/amd64 容器的 Docker Engine 和 Compose。复用已有 macvlan 时需要 Compose 2.24.4 或更高版本。构建宿主需要能访问 Docker Hub、Go/npm、Debian、Alpine 软件源和 GitHub 的官方核心资产。为容器分配一个可用的局域网地址，并确认交换网络允许同一接口出现容器 MAC。
 
-首次从 Git 取得项目时，在有仓库读取权限的电脑打开本次实证末尾的「取得固定程序和本次两份说明」，执行其中整段命令。它从官方仓库分别取得程序源码和说明提交，将两份说明放入解出的 `xui-center`。程序固定为 `3aefe541`，包括普通 Debian 首次接入准备及手动 DD 首接配对。较早的 #2329 合并版为 `feaf504d`。后续版本的入口随管理员指南更新。[本次固定程序和配套说明](https://github.com/wcyws/xui/issues/2318#issuecomment-7267206857) · [管理员指南](https://github.com/wcyws/xui/issues/1403#issuecomment-7078528122)
+首次从 Git 取得项目时，在有仓库读取权限的电脑打开本次实证末尾的「取得固定程序和本次两份说明」，执行其中整段命令。它从官方仓库分别取得程序源码和说明提交，将两份说明放入解出的 `xui-center`。程序固定为 `3aefe541`，包括普通 Debian 首次接入准备及手动 DD 首接配对。较早的 #2329 合并版为 `feaf504d`。后续版本的入口随管理员指南更新。[本次固定程序和配套说明](https://github.com/wcyws/xui/issues/2318#issuecomment-7267382530) · [管理员指南](https://github.com/wcyws/xui/issues/1403#issuecomment-7078528122)
 
 解出项目后，进入项目目录准备配置。
 
@@ -300,6 +300,12 @@ docker rm xui-controller
 恢复排空旧 HTTP/SSE、Task、poll/B/proxy 与 SSH，保切换前一致原副本，关旧 DB 后保旧 main/WAL/SHM并安装、按目标配置重开及重建全部依赖。新库安装/重开失败保原件并报告；原服务同样无法重开时退出非0，在目标 DB 相邻 `controller-recovery-*` 内留 `restore-result.json` 及 cause。新服务 listener 失败会将同一 Task 改为 failed/unknown；正常重新启动可回读原记录。`retained_copy` 给出相对目标 DB 目录的原副本位置。
 
 新库先从全部 Node 拉当前累计补账，然后检查周期并按恢复策略同步资格。重复贡献的增量为零，离线或执行失败按实际回执显示 partial/unknown。只支持当前兼容状态包；DD/Node restore 和全部历史 migration 恢复不在本能力内。独立亲验和实际命令/限制以原任务为准。
+
+### 预检同一节点的自治备份
+
+打开「系统维护」，在「选择节点」选中原节点，核对「节点备份与恢复」显示的节点 ID 和 SSH 端点。点「选择原节点备份包」，选回这个节点原先下载的自治包，再点「预检节点备份包」。核对页面列出的目标 ID、包时间、内核、修订、完整 SHA-256 和成员数。展开「包成员、文件、来源和目标准备信息」可以查看详情。只核兼容性时，点「取消节点恢复」退出结果页。预检期间中心和节点都会暂存文件，中心须能用已保存的认证和主机信任连接原节点。
+
+本版选回 40,373,242 B 的原自治包，SHA-256 为 `e857a6337f353582d00bdedb01b7ec2aef9c43533dbb9305011f871dd848489f`。包时间为 2026-11-29 11:43:53 UTC，包内 Xray 修订为 `21a9a186`。在两个隔离网络空间中，中心只能连接原 Node `332c3564` 的工作副本。该节点收到同一摘要的文件并执行预检，HTTP 200，核过 1 个启用绑定的成员。临时文件已清理。取消前后，节点持续运行 `e442b1bf`，原 Task、绑定和成员累计上行 18,238 B、下行 24,806 B 均保持。本次验证到取消为止，节点实际导入与 DD 最终包仍待独立验证。[原文件、远端预检和取消记录](https://github.com/wcyws/xui/issues/2318#issuecomment-7267382530)
 
 ## Linux executable
 
