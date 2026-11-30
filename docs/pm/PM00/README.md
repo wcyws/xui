@@ -42,6 +42,8 @@ PM00 直属 SUPERVISOR，是从双核源码到管理员实际操作的集成人�
 
 简中「客户端」在恢复后选择最近已应用的 `d5631c83`，实际预览并下载原成员的 549 B Xray JSON。冻结 v3、绑定、显式对外端点及预览／附件字节已核。导出页的本次运行观察为未知；新浏览器按原 Push ID 回看 6 条日志，原四笔贡献、10 个任务和 31 条日志逐行保全。[实际下载与本次运行窗口](https://github.com/wcyws/xui/issues/2318#issuecomment-7270473539)
 
+恢复后下载的原 549 B 配置已由另一 LAN 来宾上的 Xray 26.11.9 实际使用。修订 `d5631c83` 的一次业务上传 7,168 B、下载 13,312 B，两端正文及进程连接均核实。节点页本周期增加 33,382 B，客户端页显示第五笔贡献，原成员上传／下载增加 7,347／13,427 B。两台来宾位于同一物理 NAS，前后运行确认窗均为 `window_invalid`。[两层计量及各自读取时点](https://github.com/wcyws/xui/issues/2318#issuecomment-7270718751)
+
 ### 管理员流程的现有实现与接线点
 
 - **安装与回访。** 3x-ui `2730e4d0` 的根 Compose 把源码 build 与宿主持久目录放在同一项目；核到上游 `428dfe77` 时该文件逐字相同。XUI 复用自己的 Dockerfile、双核资产和生产 SPA；项目 data 同时持久数据库与解密文件。没有现成 macvlan 的宿主从父接口和 IPAM 建网络。已有网络的现场用同项目的 `compose.external.yaml` 选择原网络。原安装器的空目录保护和原 SecretCodec 跨容器继续使用。[首段实现](https://github.com/wcyws/xui/issues/2320) · [3x-ui Compose](https://github.com/MHSanaei/3x-ui/blob/2730e4d071ae7d05225d44930463fccfa89b630e/docker-compose.yml)
