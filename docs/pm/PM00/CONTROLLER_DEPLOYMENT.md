@@ -4,7 +4,7 @@
 
 使用支持 Linux/amd64 容器的 Docker Engine 和 Compose。复用已有 macvlan 时需要 Compose 2.24.4 或更高版本。构建宿主需要能访问 Docker Hub、Go/npm、Debian、Alpine 软件源和 GitHub 的官方核心资产。为容器分配一个可用的局域网地址，并确认交换网络允许同一接口出现容器 MAC。
 
-已解出项目时，从 `xui-center` 目录复制 `.env.example` 到 `.env`，然后配置网络。首次从 Git 取得项目时，在有仓库读取权限且已配置 Git 的电脑执行以下命令。`3aefe541` 是本次公共管理页面实测的程序源码，含普通 Debian 首次接入准备及手动 DD 首接配对。较早的 #2329 合并版是 `feaf504d`。要随项目取得本页修正后的说明，按原实证给出的指南提交取出单个文档，保留程序中的原来源标识。[本版固定源码、包内指南和 LAN 实证](https://github.com/wcyws/xui/issues/2318#issuecomment-7256629118)
+已解出项目时，从 `xui-center` 目录复制 `.env.example` 到 `.env`，然后配置网络。首次从 Git 取得项目时，在有仓库读取权限且已配置 Git 的电脑执行以下命令。`3aefe541` 是本次公共管理页面实测的程序源码，含普通 Debian 首次接入准备及手动 DD 首接配对。较早的 #2329 合并版是 `feaf504d`。要随项目取得本页修正后的说明，按本次实证末尾的命令取出两份配套说明，保留程序中的原来源标识。[本版项目和两份说明的取得方式](https://github.com/wcyws/xui/issues/2318#issuecomment-7266582314)
 
 ```sh
 set -e
@@ -29,6 +29,14 @@ docker compose -f compose.yaml -f compose.external.yaml up -d
 ```
 
 在另一台 LAN 设备打开 `http://<MACVLAN_IPV4>/nodes`。项目的 `./data` 挂到容器 `/data`。妥善保管整目录；停止/重建后沿用原目录。第一次空目录自动产生 `data/controller-key.b64`；已有数据库须同时保留它。普通中心备份从 System 下载，恢复时由目标部署提供与备份配对的原钥，再在页面选包、预检并确认。不要把 data、密钥或本地 .env 提交到仓库。[正常恢复步骤](#正常页面备份与恢复)
+
+首次启动可先在「系统维护 → 自存快捷命令」点「新建快捷命令」，保存名称「查看系统盘可用空间」和文本 `df -h /`。回到同一项目，使用原 Compose 文件和 `.env` 替换容器。采用已有 macvlan 的项目执行：
+
+```sh
+docker compose -f compose.yaml -f compose.external.yaml up -d --no-build --force-recreate
+```
+
+新开浏览器，访问原地址的 `/system`，在「自存快捷命令」列表选中该记录，点「编辑快捷命令」核对名称和正文。此操作无需接入节点或执行命令。固定程序已从独立 Debian 来宾的 Chrome 实测这一流程，浏览器与 NAS 中心共用物理宿主，经 LAN 直达容器 80。中心使用本版程序与已验官方 Alpine 及客户端运行层另行构建，默认 Dockerfile 全构建仍待完整依赖。[两代容器、浏览器与原记录](https://github.com/wcyws/xui/issues/2318#issuecomment-7266582314)
 
 在「节点工作区」选择「接入 Debian 节点」，输入空 Debian 12/13 节点的 IP 与当前 root 密码。确认目标、安装版本和密码策略后点「配置密钥并接入」。中心记录同一节点的专用密钥，并用独立 SSH 会话验证。重开浏览器或以原配对 data 重建中心后，从节点列表选择「管理节点」即可继续使用已存钥。
 
