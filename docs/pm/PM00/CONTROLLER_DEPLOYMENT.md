@@ -36,7 +36,11 @@ docker compose -f compose.yaml -f compose.external.yaml up -d
 docker compose -f compose.yaml -f compose.external.yaml up -d --no-build --force-recreate
 ```
 
-新开浏览器，访问原地址的 `/system`，在「自存快捷命令」列表选中该记录，点「编辑快捷命令」核对名称和正文。此操作无需接入节点或执行命令。固定程序已从独立 Debian 来宾的 Chrome 实测这一流程，浏览器与 NAS 中心共用物理宿主，经 LAN 直达容器 80。中心使用本版程序与已验官方 Alpine 及客户端运行层另行构建，默认 Dockerfile 全构建仍待完整依赖。[两代容器、浏览器与原记录](https://github.com/wcyws/xui/issues/2318#issuecomment-7266582314)
+新开浏览器，访问原地址的 `/system`，在「自存快捷命令」列表选中该记录，点「编辑快捷命令」核对名称和正文。固定程序已从独立 Debian 来宾的 Chrome 读回这条记录。[快捷命令跨容器回访](https://github.com/wcyws/xui/issues/2318#issuecomment-7266582314)
+
+已有节点时，在新浏览器打开「节点」，选原 Node，核对地址和端口。进入该节点的「内核配置」，查看已保存的内核、目标版本、草稿版本和最近应用的修订。在「客户端」选原成员和原节点，核对已保存的启用状态与入站 ID。回到「节点」，保持本次密码框为空，点「测试 SSH 连接」，核对认证和远程命令结果。中心容器须能路由到原 SSH 端点。
+
+固定程序在同一物理 NAS 的独立 Debian 来宾与 macvlan 中心实测了上述回访。两代中心沿用同一 `./data` 与原配钥，新 Chrome 读回原节点、sing-box 1.14.6 草稿 v2 及启用成员；已保存的密码凭据完成真实 SSH 登录并返回 Debian 12，原机 ECDSA 指纹与中心已确认的 v1 信任相合。现场使用项目容器至节点的单目标路由，镜像沿已核官方 Alpine 和客户端层另行构建。该程序的默认 Dockerfile 从头构建仍待完整依赖。[两条网络路径、管理页与 SSH 原证](https://github.com/wcyws/xui/issues/2318#issuecomment-7266778937)
 
 在「节点工作区」选择「接入 Debian 节点」，输入空 Debian 12/13 节点的 IP 与当前 root 密码。确认目标、安装版本和密码策略后点「配置密钥并接入」。中心记录同一节点的专用密钥，并用独立 SSH 会话验证。重开浏览器或以原配对 data 重建中心后，从节点列表选择「管理节点」即可继续使用已存钥。
 
