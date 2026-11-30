@@ -18,6 +18,55 @@ export interface TasksPageViewProps {
   details?: React.ReactNode;
 }
 
+function asRecord(value: unknown): Record<string, unknown> | undefined {
+  if (value !== null && typeof value === 'object' && !Array.isArray(value)) {
+    return value as Record<string, unknown>;
+  }
+}
+
+function nonemptyString(value: unknown) {
+  return typeof value === 'string' && value.length > 0 ? value : undefined;
+}
+
+function recordedNodeAllowance(value: unknown, nodeId: string | null, running: string | undefined) {
+  const report = asRecord(value);
+  if (!nodeId || !running || report?.NodeID !== nodeId || report.RevisionID !== running || !Array.isArray(report.Recorded)) return;
+  for (const entry of report.Recorded) {
+    const row = asRecord(entry);
+    const scope = asRecord(row?.Scope);
+    if (scope?.Type === 'node' && scope.ID === nodeId && typeof row?.Allowed === 'boolean') return row.Allowed;
+  }
+}
+
+function PushTaskResult({ task }: { task: TaskRecord }) {
+  const payload = asRecord(task.payload);
+  const target = nonemptyString(payload?.revision_id);
+  const receipt = asRecord(payload?.receipt);
+  const requestId = nonemptyString(receipt?.request_id);
+  const data = asRecord(receipt?.data);
+  const failurePhase = nonemptyString(data?.failure_phase);
+  const apply = asRecord(data?.apply);
+  const matchesTask = task.node_id && apply?.nodeId === task.node_id &&
+    (!target || !apply.revisionId || apply.revisionId === target);
+  const running = matchesTask ? nonemptyString(apply.runningRevisionId) : undefined;
+  const allowed = recordedNodeAllowance(data?.enforcement, task.node_id, running);
+
+  return (
+    <section aria-label="本次下发结果">
+      <h3>本次下发结果与节点回执</h3>
+      <dl className="kv task-details">
+        <dt>下发目标修订</dt><dd>{target ?? '未取得'}</dd>
+        <dt>节点回执请求 ID</dt><dd>{requestId ?? '未取得'}</dd>
+        {failurePhase ? <>
+          <dt>回执失败阶段</dt><dd>{stateLabel(failurePhase)}</dd>
+        </> : null}
+        <dt>当次实际运行修订</dt><dd>{running ?? '回执未确认'}</dd>
+        <dt>节点额度执行判断</dt><dd>{allowed === undefined ? '未取得匹配的节点级执行记录' : `${allowed ? '允许' : '限制'}（来自本次回执的节点级执行记录）`}</dd>
+      </dl>
+    </section>
+  );
+}
+
 function TaskDetails({ task, onClose, children }: { task: TaskRecord; onClose: () => void; children?: React.ReactNode }) {
   return (
     <aside className="task-drawer" role="dialog" aria-label={`任务详情 ${task.id}`}>
@@ -27,6 +76,7 @@ function TaskDetails({ task, onClose, children }: { task: TaskRecord; onClose: (
           关闭
         </button>
       </div>
+      {task.kind === 'node.push' ? <PushTaskResult task={task} /> : null}
       {children}
       <dl className="kv task-details">
         <dt>任务 ID</dt>
