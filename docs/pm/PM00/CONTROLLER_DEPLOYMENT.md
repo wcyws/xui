@@ -4,7 +4,7 @@
 
 使用支持 Linux/amd64 容器的 Docker Engine 和 Compose。复用已有 macvlan 时需要 Compose 2.24.4 或更高版本。构建宿主需要能访问 Docker Hub、Go/npm、Debian、Alpine 软件源和 GitHub 的官方核心资产。为容器分配一个可用的局域网地址，并确认交换网络允许同一接口出现容器 MAC。
 
-首次从 Git 取得项目时，在有仓库读取权限的电脑打开本次实证末尾的「取得固定程序和本次两份说明」，执行其中整段命令。它从官方仓库分别取得程序源码和说明提交，将两份说明放入解出的 `xui-center`。程序固定为 `3aefe541`，包括普通 Debian 首次接入准备及手动 DD 首接配对。较早的 #2329 合并版为 `feaf504d`。后续版本的入口随管理员指南更新。[本次固定程序和配套说明](https://github.com/wcyws/xui/issues/2318#issuecomment-7268361444) · [前次中心恢复与补账](https://github.com/wcyws/xui/issues/2318#issuecomment-7268226357) · [上次节点重新导出和预检](https://github.com/wcyws/xui/issues/2318#issuecomment-7268087280) · [上次明确恢复与续账](https://github.com/wcyws/xui/issues/2318#issuecomment-7267952124) · [前次两页流量说明](https://github.com/wcyws/xui/issues/2318#issuecomment-7267802440) · [上一版专钥回访说明](https://github.com/wcyws/xui/issues/2318#issuecomment-7267598271) · [上一版节点包预检说明](https://github.com/wcyws/xui/issues/2318#issuecomment-7267382530) · [管理员指南](https://github.com/wcyws/xui/issues/1403#issuecomment-7078528122)
+首次从 Git 取得项目时，在有仓库读取权限的电脑打开本次实证末尾的「取得固定程序和本次两份说明」，执行其中整段命令。它从官方仓库分别取得程序源码和说明提交，将两份说明放入解出的 `xui-center`。程序固定为 `3aefe541`，包括普通 Debian 首次接入准备及手动 DD 首接配对。较早的 #2329 合并版为 `feaf504d`。后续版本的入口随管理员指南更新。[本次固定程序和配套说明](https://github.com/wcyws/xui/issues/2318#issuecomment-7270473539) · [前次中心恢复与补账](https://github.com/wcyws/xui/issues/2318#issuecomment-7268226357) · [上次节点重新导出和预检](https://github.com/wcyws/xui/issues/2318#issuecomment-7268087280) · [上次明确恢复与续账](https://github.com/wcyws/xui/issues/2318#issuecomment-7267952124) · [前次两页流量说明](https://github.com/wcyws/xui/issues/2318#issuecomment-7267802440) · [上一版专钥回访说明](https://github.com/wcyws/xui/issues/2318#issuecomment-7267598271) · [上一版节点包预检说明](https://github.com/wcyws/xui/issues/2318#issuecomment-7267382530) · [管理员指南](https://github.com/wcyws/xui/issues/1403#issuecomment-7078528122)
 
 解出项目后，进入项目目录准备配置。
 
@@ -58,9 +58,11 @@ docker compose -f compose.yaml -f compose.external.yaml up -d --no-build --force
 
 在「客户端」选择已保存的成员，在「节点绑定」选择业务节点，点「导出静态链接」。配置来源选「最近已应用版本」，导出格式选「Xray 客户端 JSON」。选原绑定入站，填写从客户端实际可达的对外主机地址、入站端口和客户端本地 SOCKS 端口。点「预览静态链接」，展开「来源与观测记录」核对修订，再点「下载 xui-xray-client.json」。文件含该成员的连接凭据，请通过受控方式交给对应客户端。
 
-在独立 LAN 客户系统上运行与该修订匹配的官方客户端，例如本次使用 Xray 26.11.9 执行 `xray run -config xui-xray-client.json`。将业务应用的 SOCKS5 代理指向该系统的 `127.0.0.1` 和已填写的本地端口。回到中心「客户端」选择原成员，查看累计及对应节点的贡献水位。页面的运行观察可能显示未知，实际收发和中心固定目标检查各有自己的结果。
+恢复后下发的 v3 已从这里实际下载。展开的来源记录为 `d5631c83`；一次预览返回的内容与浏览器下载的 549 B 文件逐字节相同。该次手动填写的对外地址和端口取自中心保存的同一连接选择，另核节点实际监听和成员。导出页当时显示运行观察未知。[本次下载及来源记录](https://github.com/wcyws/xui/issues/2318#issuecomment-7270473539)
 
-本次在同一台 NAS 的两台独立 Linux 来宾间，客户端通过临时单目标 LAN 路由访问原业务监听，对受控接收端实际发出 8,192 B、收回 12,288 B。使用其他 LAN 的管理员应填写自己网络中的可路由业务入站。此前的中心管理页直访发生在同一 NAS 的两个 macvlan 容器间。[客户端、接收端与原账实测](https://github.com/wcyws/xui/issues/2318#issuecomment-7256826803) · [管理页直访](https://github.com/wcyws/xui/issues/2318#issuecomment-7256629118)
+在独立 LAN 客户系统上运行与该修订匹配的官方客户端，例如可使用 Xray 26.11.9 执行 `xray run -config xui-xray-client.json`。将业务应用的 SOCKS5 代理指向该系统的 `127.0.0.1` 和已填写的本地端口。回到中心「客户端」选择原成员，查看累计及对应节点的贡献水位。页面的运行观察可能显示未知，实际收发和中心固定目标检查各有自己的结果。
+
+此前在修订 `e442b1bf` 上，用同一台 NAS 的两台独立 Linux 来宾，客户端通过临时单目标 LAN 路由访问原业务监听，对受控接收端实际发出 8,192 B、收回 12,288 B。使用其他 LAN 的管理员应填写自己网络中的可路由业务入站。此前的中心管理页直访发生在同一 NAS 的两个 macvlan 容器间。[客户端、接收端与原账实测](https://github.com/wcyws/xui/issues/2318#issuecomment-7256826803) · [管理页直访](https://github.com/wcyws/xui/issues/2318#issuecomment-7256629118)
 
 ### 保存 sing-box 配置，核对当前运行版本
 
