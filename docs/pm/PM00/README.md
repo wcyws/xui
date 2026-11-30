@@ -2,6 +2,8 @@
 
 ## 当前任务 · 固定 Compose 中文中心 #2318
 
+发行工程 v1 将两份可从公开 Git 源重建的 Go 模块交给普通 Compose 构建。NAS 上原生产 Go 编译已完成，下一项为 Xray 原归档供应。原程序、两种网络配置和整套管理员流程沿用 #2318。[固定工程配套及分项结果](CONTROLLER_DEPLOYMENT.md#含固定-go-模块输入的工程-v1)
+
 PM00 直属 SUPERVISOR，是从双核源码到管理员实际操作的集成人。管理员从固定项目 build，设 LAN 地址和时区，在另一台 LAN 设备打开容器 IP 的 80 端口。在页面首次输入节点 IP 和密码，中心验证新的管理密钥；以后通过同一节点回访，编辑地址、端口或密码，并从中文 UI 手动运行 DD、按线路预览和应用 TCP、导出备份及预检恢复。双核心的配置、实际下发、代理与来源修订均随整套中心验收。[主任务](https://github.com/wcyws/xui/issues/2318) · [用户原话](../../archive/2026-11-21_USER_RESUME_AUTONOMY.md#11-月-29-日上午的部署接入与持久化)
 
 固定 Compose 与持久化已合入 [PR #2321](https://github.com/wcyws/xui/pull/2321)。源自 .38 的双核与 main 的 Dashboard、探针界面在 `bbb397e3` 合成。PM 在两代 NAS 容器与独立 LAN 浏览器核过同一数据、节点凭据与真实 SSH。原首段 Worker 已验收归档。[构建与重建实证](workers/macvlan-compose.md)

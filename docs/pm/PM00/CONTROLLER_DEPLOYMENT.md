@@ -52,6 +52,38 @@ docker compose -f compose.yaml -f compose.external.yaml up -d --no-build --force
 
 在保有五笔原账的节点上，管理员把 SSH 监听和登记从 22 改为 22692。首次复核显示待确认，独立核对指纹并确认后，原专用钥成功执行只读命令，对端未提供密码认证。新浏览器留空密码再次登录同一节点，看到新端口、原绑定、成员水位和原任务日志。还原端口时同样要确认原端点并另点复核。[实际操作、账本和归还结果](https://github.com/wcyws/xui/issues/2318#issuecomment-7272124463)
 
+### 含固定 Go 模块输入的工程 v1
+
+此发行适用于能读取 XUI 仓库的管理员。取得 #2318 本版取件记录的完整提交号作为 `release`，在空目录执行以下命令。产物 `xui-center/` 可以整体交给另一位有权使用该工程的管理员。执行构建的 NAS 只需要 Docker Engine 和 Compose。
+
+```sh
+set -eu
+export GIT_CONFIG_COUNT=2 GIT_CONFIG_KEY_0=gc.auto GIT_CONFIG_VALUE_0=0 GIT_CONFIG_KEY_1=maintenance.auto GIT_CONFIG_VALUE_1=false
+: "${release:?先设置本版取件记录里的发行提交号}"
+code=3aefe5415104635cadbffb051d68912cebaf219a
+guide=7efd5c4496677ae002d50d1c77cb2d1a12c86b1d
+git init -q xui-source
+git -C xui-source -c http.followRedirects=false fetch --no-auto-maintenance --no-tags --depth=1 https://github.com/wcyws/xui.git "$code" "$guide" "$release"
+git -C xui-source archive --prefix=xui-center/ "$code" > source.tar
+tar -xf source.tar
+for doc in docs/pm/PM00/README.md docs/pm/PM00/CONTROLLER_DEPLOYMENT.md; do
+  git -C xui-source show "$guide:$doc" > "xui-center/$doc"
+done
+git -C xui-source archive "$release:tools/release/controller/compose-go-inputs-v1" > go-inputs.tar
+tar -xf go-inputs.tar -C xui-center
+```
+
+在 NAS 从该目录按上文填写 `.env` 并执行 `docker compose build`。已有 macvlan 时使用上文的两文件命令。两种配置共用这份 Dockerfile。该版将项目内两个模块的六个文件交给构建上下文，Go 先从项目内标准文件代理读模块，其他依赖沿用 Go 官方代理。原生产脚本执行 npm、嵌入 SPA 和 Go 编译，Go 按原 `go.sum` 验证依赖，构建使用 `-mod=readonly`。原在线工程仍可从原管理员入口取得。
+
+| 模块 | 公开 Git 来源与固定提交 | 工程内 ZIP 的 SHA-256 |
+|---|---|---|
+| modernc.org/sqlite v1.54.0 | [现代 SQLite Go 模块源码](https://github.com/modernc-org/sqlite/tree/693ff386c68d2964fe40d2f3c0b6cd06630660c4) | `b5d588e7447aaf71d0366a721c82b8649a589c4b8e20b114727ca2be8b909059` |
+| modernc.org/libc v1.74.1 | [libc 公共镜像](https://github.com/go-ppc/libc/tree/7f6c23a10979fbb9e6f024c4735f51ead22f40b3) | `c3b4fefa48458e2745d33004222873922509f7e57b4d74418afad41883fe298a` |
+
+两份 Go 代理 `.info` 标明的上游为 GitLab cznic，对应提交与表中的公开树相同。发行 ZIP 从公开 Git 对象重新打包，sqlite 的两个嵌套模块有独立 go.mod，按原模块边界排除。两包的 1,850 和 4,164 项均核过原模块内容与文件名，含上游许可、第三方声明和测试文件自带的许可。原 ZIP 容器字节与本版分别识别，两个版本的内容 h1 均匹配原锁。工程与模块的读取权限各沿原来源。
+
+NAS 默认 Compose 已跑完本版原生产编译，接着安装 apt 依赖，到 Xray 26.11.9 的 `Xray-linux-64.zip` 取件时止于本次出站限制。后续还有 sing-box 1.14.4、1.14.5、1.14.6 的 linux-amd64-musl 原归档。该次结果到 Go 阶段，整镜像、基于该镜像的 LAN 访问和同 data 重建待相应原归档或完全匹配的构建供应。
+
 ### 将已保存的配置应用到节点
 
 在「内核配置」核对目标节点、草稿版本和业务监听。进入「部署应用」，选同一节点，点击一次「下发已保存配置」，记下新受理的任务 ID。点「刷新」查看该任务的阶段和结果。新开浏览器后，也可在「任务」按这个 ID 打开详情与日志，点「查看节点运行确认」，核对运行修订和 UTC 采集时间。
