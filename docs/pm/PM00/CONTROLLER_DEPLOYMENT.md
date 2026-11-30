@@ -4,7 +4,7 @@
 
 使用支持 Linux/amd64 容器的 Docker Engine 和 Compose。复用已有 macvlan 时需要 Compose 2.24.4 或更高版本。构建宿主需要能访问 Docker Hub、Go/npm、Debian、Alpine 软件源和 GitHub 的官方核心资产。为容器分配一个可用的局域网地址，并确认交换网络允许同一接口出现容器 MAC。
 
-首次从 Git 取得项目时，在有仓库读取权限的电脑打开本次实证末尾的「取得固定程序和本次两份说明」，执行其中整段命令。它从官方仓库分别取得程序源码和说明提交，将两份说明放入解出的 `xui-center`。程序固定为 `3aefe541`，包括普通 Debian 首次接入准备及手动 DD 首接配对。较早的 #2329 合并版为 `feaf504d`。后续版本的入口随管理员指南更新。[本次固定程序和配套说明](https://github.com/wcyws/xui/issues/2318#issuecomment-7267952124) · [前次两页流量说明](https://github.com/wcyws/xui/issues/2318#issuecomment-7267802440) · [上一版专钥回访说明](https://github.com/wcyws/xui/issues/2318#issuecomment-7267598271) · [上一版节点包预检说明](https://github.com/wcyws/xui/issues/2318#issuecomment-7267382530) · [管理员指南](https://github.com/wcyws/xui/issues/1403#issuecomment-7078528122)
+首次从 Git 取得项目时，在有仓库读取权限的电脑打开本次实证末尾的「取得固定程序和本次两份说明」，执行其中整段命令。它从官方仓库分别取得程序源码和说明提交，将两份说明放入解出的 `xui-center`。程序固定为 `3aefe541`，包括普通 Debian 首次接入准备及手动 DD 首接配对。较早的 #2329 合并版为 `feaf504d`。后续版本的入口随管理员指南更新。[本次固定程序和配套说明](https://github.com/wcyws/xui/issues/2318#issuecomment-7268087280) · [上次明确恢复与续账](https://github.com/wcyws/xui/issues/2318#issuecomment-7267952124) · [前次两页流量说明](https://github.com/wcyws/xui/issues/2318#issuecomment-7267802440) · [上一版专钥回访说明](https://github.com/wcyws/xui/issues/2318#issuecomment-7267598271) · [上一版节点包预检说明](https://github.com/wcyws/xui/issues/2318#issuecomment-7267382530) · [管理员指南](https://github.com/wcyws/xui/issues/1403#issuecomment-7078528122)
 
 解出项目后，进入项目目录准备配置。
 
@@ -314,6 +314,12 @@ docker rm xui-controller
 要执行恢复，先核清工作目标及可还场的原件，确保同一贡献身份只有这个活动实例。同机恢复会停止当前运行。点「核对节点恢复影响」，核对目标、切点后的用量缺口、当前可读的 A 规则与周期，以及中心保留的身份、绑定和 B 账本。条件满足后勾选「已核对目标准备，并停用将被替代的旧实例」，点一次「确认恢复节点」。记下返回的完整 Task ID，点「回读原节点恢复任务」和「只读核对此次节点恢复」。连接中断时从 Tasks 打开同一 ID 查看事件和实际状态。
 
 固定程序在同机可读的工作副本上恢复该包，原 Task `7e79e96ceedacf5749003215ff4b9082` 成功。实际回执显示旧 Agent、handler、owner、数据库均已退出或排空，已安装节点库及恢复关联。四类累计保全，节点运行包内修订 `21a9a186`，中心最近应用仍为 `e442b1bf`。当时 A 为 3 GiB、成员 B 为 1 GiB，首次配置允许该成员。节点回环上的同修订客户端在恢复后成功收发，简中「客户端」页读回成员周期、历史及该节点水位从 18,238／24,806 B 增至 25,577／36,185 B。原来的三条贡献保留。运行观察仍显示 `window_invalid`。[原 Task、采集切点、实际资格和新增量](https://github.com/wcyws/xui/issues/2318#issuecomment-7267952124)
+
+### 恢复后重新下载和核对节点包
+
+重新打开中心后，在「任务记录」按恢复时返回的完整 ID 核对目标、状态和日志。到「系统维护」选中同一节点，点「下载节点备份包」并单独保管下载文件。在同一面板选回该文件并预检，核对节点、包时间、修订、摘要和成员数。点「取消节点恢复」会关闭结果和确认入口，所选文件仍留在页面。
+
+本次原恢复任务和两条日志可从新浏览器回看。恢复后新包为 40,373,658 B，摘要以 `a7c6d411` 开头。包内保有已装的 `21a9a186`、原恢复关联和全部四类累计，成员上传／下载为 25,577／36,185 B。备份短暂停止并重启了 Xray。该文件预检核对了 1 个成员，取消后中心保留 v3 草稿、最近应用 `e442b1bf`、原 9 个任务、27 条日志及四条贡献。[原任务、实际切点与新包核对](https://github.com/wcyws/xui/issues/2318#issuecomment-7268087280)
 
 ## Linux executable
 
