@@ -36,6 +36,8 @@ PM00 直属 SUPERVISOR，是从双核源码到管理员实际操作的集成人�
 
 恢复后的独立冷配对已在新浏览器按原 ID 回看成功及两条日志。管理员从同一 Node 下载了 40,373,658 B 的新自治包，包内原恢复关联、四类累计、成员 25,577／36,185 B 和实际修订均已核回。简中预检核过该文件的同一摘要、原节点与 1 个成员，取消后中心原四条贡献和 9 个任务／27 条日志均保持。[恢复后新包与同文件预检](https://github.com/wcyws/xui/issues/2318#issuecomment-7268087280)
 
+使用原 40,635 B 中心包配较新的同一节点，简中 System 确认恢复后，原任务对唯一可达节点补入 7,339／11,379 B 并完成该成员的资格同步。新中心保有三条原历史与本次第四条，周期、历史累计及该节点水位为 25,577／36,185 B。另两登记各为 unknown，任务为 failed/partial。新浏览器按原 ID 回看，客户端页核对了源记录和中心接收时间。[原恢复任务的非零补账、资格与取版](https://github.com/wcyws/xui/issues/2318#issuecomment-7268226357)
+
 ### 管理员流程的现有实现与接线点
 
 - **安装与回访。** 3x-ui `2730e4d0` 的根 Compose 把源码 build 与宿主持久目录放在同一项目；核到上游 `428dfe77` 时该文件逐字相同。XUI 复用自己的 Dockerfile、双核资产和生产 SPA；项目 data 同时持久数据库与解密文件。没有现成 macvlan 的宿主从父接口和 IPAM 建网络。已有网络的现场用同项目的 `compose.external.yaml` 选择原网络。原安装器的空目录保护和原 SecretCodec 跨容器继续使用。[首段实现](https://github.com/wcyws/xui/issues/2320) · [3x-ui Compose](https://github.com/MHSanaei/3x-ui/blob/2730e4d071ae7d05225d44930463fccfa89b630e/docker-compose.yml)
