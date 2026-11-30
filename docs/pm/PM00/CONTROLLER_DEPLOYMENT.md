@@ -4,9 +4,20 @@
 
 使用支持 Linux/amd64 容器的 Docker Engine 和 Compose。复用已有 macvlan 时需要 Compose 2.24.4 或更高版本。构建宿主需要能访问 Docker Hub、Go/npm、Debian、Alpine 软件源和 GitHub 的官方核心资产。为容器分配一个可用的局域网地址，并确认交换网络允许同一接口出现容器 MAC。
 
-首次从 Git 取得项目时，在有仓库读取权限的电脑打开本次实证末尾的「取得固定程序和本次两份说明」，执行其中整段命令。它从官方仓库分别取得程序源码和说明提交，将两份说明放入解出的 `xui-center`。程序固定为 `3aefe541`，包括普通 Debian 首次接入准备及手动 DD 首接配对。较早的 #2329 合并版为 `feaf504d`。后续版本的入口随管理员指南更新。[本次固定程序和配套说明](https://github.com/wcyws/xui/issues/2318#issuecomment-7272124463) · [前次中心恢复与补账](https://github.com/wcyws/xui/issues/2318#issuecomment-7268226357) · [上次节点重新导出和预检](https://github.com/wcyws/xui/issues/2318#issuecomment-7268087280) · [上次明确恢复与续账](https://github.com/wcyws/xui/issues/2318#issuecomment-7267952124) · [前次两页流量说明](https://github.com/wcyws/xui/issues/2318#issuecomment-7267802440) · [上一版专钥回访说明](https://github.com/wcyws/xui/issues/2318#issuecomment-7267598271) · [上一版节点包预检说明](https://github.com/wcyws/xui/issues/2318#issuecomment-7267382530) · [管理员指南](https://github.com/wcyws/xui/issues/1403#issuecomment-7078528122)
+在有原仓库读权的电脑打开空目录，执行以下命令取得完整 v2 工程。标签根目录含 `compose.yaml`、Dockerfile、六份 Go 模块输入和本版部署说明。运行时程序沿用 `3aefe541`。[固定工程根目录](https://github.com/wcyws/xui/tree/7332206eed49a2a177cb1cbe1b9bbb088a8a6541)
 
-解出项目后，进入项目目录准备配置。
+```sh
+set -eu
+export GIT_CONFIG_COUNT=2 GIT_CONFIG_KEY_0=gc.auto GIT_CONFIG_VALUE_0=0 GIT_CONFIG_KEY_1=maintenance.auto GIT_CONFIG_VALUE_1=false
+git -c http.followRedirects=false clone --depth 1 --branch pm00-2318-compose-v2 https://github.com/wcyws/xui.git xui-center
+test "$(git -C xui-center rev-parse HEAD)" = 7332206eed49a2a177cb1cbe1b9bbb088a8a6541
+```
+
+打开 `xui-center/compose.yaml`。下文“管理员提供核心原归档的工程 v2”的文件名表适用于这个项目，按表把四份原档放入 `xui-center/build-inputs/cores/`。工程中保留了原版部署说明，已取得整工程时可直接从填网络、放原档开始。原程序及配套说明仍可按原记录取得。[原程序取件](https://github.com/wcyws/xui/issues/2318#issuecomment-7272124463) · [v1](https://github.com/wcyws/xui/issues/2318#issuecomment-7278312675) · [v2 分层取件](https://github.com/wcyws/xui/issues/2318#issuecomment-7278904980)
+
+该标签已从原私有仓库取回全部文件，内容与既有 v2 的 2,672 个文件逐字相同，23 个可执行文件的执行位一致。默认 macvlan 和既有网络两种 Compose 配置均已解析。完整镜像、该版的独立 LAN 访问及原 data 重建仍待四份指定上游原档。
+
+取得工程后，进入项目目录准备配置。
 
 ```sh
 cd xui-center
@@ -54,7 +65,7 @@ docker compose -f compose.yaml -f compose.external.yaml up -d --no-build --force
 
 ### 管理员提供核心原归档的工程 v2
 
-有原仓库读权的管理员从 #2318 本版取件记录复制完整发行提交号为 `release`。在空目录组装固定工程。这里的 v1 层提供同一生产编译使用的两个 Go 模块，v2 层只接入四个本地原归档。
+已从本页开头固定标签取得工程时，在工程根目录执行 `mkdir -p build-inputs/cores`，然后按下表放件。要复核原分层发行方式，可从 #2318 本版取件记录复制完整发行提交号为 `release`，在另一个空目录按下列命令组装。这里的 v1 层提供同一生产编译使用的两个 Go 模块，v2 层只接入四个本地原归档。
 
 ```sh
 set -eu
