@@ -52,6 +52,42 @@ docker compose -f compose.yaml -f compose.external.yaml up -d --no-build --force
 
 在保有五笔原账的节点上，管理员把 SSH 监听和登记从 22 改为 22692。首次复核显示待确认，独立核对指纹并确认后，原专用钥成功执行只读命令，对端未提供密码认证。新浏览器留空密码再次登录同一节点，看到新端口、原绑定、成员水位和原任务日志。还原端口时同样要确认原端点并另点复核。[实际操作、账本和归还结果](https://github.com/wcyws/xui/issues/2318#issuecomment-7272124463)
 
+### 管理员提供核心原归档的工程 v2
+
+有原仓库读权的管理员从 #2318 本版取件记录复制完整发行提交号为 `release`。在空目录组装固定工程。这里的 v1 层提供同一生产编译使用的两个 Go 模块，v2 层只接入四个本地原归档。
+
+```sh
+set -eu
+export GIT_CONFIG_COUNT=2 GIT_CONFIG_KEY_0=gc.auto GIT_CONFIG_VALUE_0=0 GIT_CONFIG_KEY_1=maintenance.auto GIT_CONFIG_VALUE_1=false
+: "${release:?请先设置 v2 取件记录的完整提交号}"
+code=3aefe5415104635cadbffb051d68912cebaf219a
+v1=94041750fb0291eb189fb8d7d1c1c57c9974d4bc
+git init -q xui-source
+git -C xui-source -c http.followRedirects=false fetch --no-auto-maintenance --no-tags --depth=1 https://github.com/wcyws/xui.git "$code" "$v1" "$release"
+git -C xui-source archive --prefix=xui-center/ "$code" > source.tar
+tar -xf source.tar
+git -C xui-source archive "$v1:tools/release/controller/compose-go-inputs-v1" > go-inputs.tar
+tar -xf go-inputs.tar -C xui-center
+git -C xui-source archive "$release:tools/release/controller/compose-core-inputs-v2" > core-inputs.tar
+tar -xf core-inputs.tar -C xui-center
+for doc in docs/pm/PM00/README.md docs/pm/PM00/CONTROLLER_DEPLOYMENT.md; do
+  git -C xui-source show "$release:$doc" > "xui-center/$doc"
+done
+cd xui-center
+mkdir -p build-inputs/cores
+```
+
+从有权取得的上游发行件保留以下原文件，按表中名称放到 `build-inputs/cores/`。固定目录表 `internal/contracts/coreversions/versions.json` 记录每件的上游地址、原归档和解出程序的完整 SHA-256。
+
+| 用途 | 原文件名 | 归档 SHA-256 前八位 |
+|---|---|---|
+| 代理客户端 | `Xray-linux-64.zip`（26.11.9） | `b651f7e1` |
+| 配置检查 | `sing-box-1.14.4-linux-amd64-musl.tar.gz` | `8f7c5f06` |
+| 配置检查 | `sing-box-1.14.5-linux-amd64-musl.tar.gz` | `936cc80d` |
+| 配置检查 | `sing-box-1.14.6-linux-amd64-musl.tar.gz` | `002ddb6a` |
+
+在 NAS 将该工程作为项目打开，按前文填写本机网络和 TZ 的 `.env`。运行 `docker compose build`，成功后再 `docker compose up -d`。若使用既有网络，两个命令均带前文的 external 配置。生产编译和系统包仍需各自供应。核心打包步骤依目录表选取每件，检查归档摘要，提取指定成员再检查程序摘要，并运行三个 sing-box 的版本检查。缺件会显示所缺路径，错件在 SHA-256 检查处终止。原在线工程及下节 Go 输入 v1 可按各自固定版本取得。
+
 ### 含固定 Go 模块输入的工程 v1
 
 此发行适用于能读取 XUI 仓库的管理员。取得 #2318 本版取件记录的完整提交号作为 `release`，在空目录执行以下命令。产物 `xui-center/` 可以整体交给另一位有权使用该工程的管理员。执行构建的 NAS 只需要 Docker Engine 和 Compose。
