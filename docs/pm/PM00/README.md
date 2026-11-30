@@ -30,6 +30,8 @@ PM00 直属 SUPERVISOR，是从双核源码到管理员实际操作的集成人�
 
 在已通过首接配置专钥的受管配对中，固定程序真实替换了 NAS macvlan 中心。两代沿用同一 `/data`、原库与配对钥，启动中心前各自隔离另两登记。新 Chrome 从另一 LAN 容器直访新中心，在原 Node `332c3564` 留空密码测试 SSH。目标 sshd 在点击时新建的连接上接受了原专用公钥，命令返回 Linux 和 Debian 12。节点、凭据、ECDSA 信任 v1、绑定、v3 草稿、运行修订 `e442b1bf`、原任务及成员用量均已核回；现场已归还。[已存公钥回访与本次成品取得方式](https://github.com/wcyws/xui/issues/2318#issuecomment-7267598271)
 
+固定程序的简中「节点」清单和「客户端」账本已用同一笔已应用 Xray 业务逐行核对。节点 `332c3564` 的累计入／出增加 8,504／16,670 B，按 `sum_in_out` 本周期增加 25,174 B。成员 `pm6121-member` 的周期、历史和该节点贡献分别增加上传 6,315 B、下载 10,355 B。两端正文实收 6,144／10,240 B。页面的计数更新时间、源更新时间和中心接收时间均有原始采样与账本记录。另两条登记前后显示「尚无已保存观察」。[两页实际读数、计量来源与采样时间](https://github.com/wcyws/xui/issues/2318#issuecomment-7267802440)
+
 ### 管理员流程的现有实现与接线点
 
 - **安装与回访。** 3x-ui `2730e4d0` 的根 Compose 把源码 build 与宿主持久目录放在同一项目；核到上游 `428dfe77` 时该文件逐字相同。XUI 复用自己的 Dockerfile、双核资产和生产 SPA；项目 data 同时持久数据库与解密文件。没有现成 macvlan 的宿主从父接口和 IPAM 建网络。已有网络的现场用同项目的 `compose.external.yaml` 选择原网络。原安装器的空目录保护和原 SecretCodec 跨容器继续使用。[首段实现](https://github.com/wcyws/xui/issues/2320) · [3x-ui Compose](https://github.com/MHSanaei/3x-ui/blob/2730e4d071ae7d05225d44930463fccfa89b630e/docker-compose.yml)

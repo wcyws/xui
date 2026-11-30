@@ -4,7 +4,7 @@
 
 使用支持 Linux/amd64 容器的 Docker Engine 和 Compose。复用已有 macvlan 时需要 Compose 2.24.4 或更高版本。构建宿主需要能访问 Docker Hub、Go/npm、Debian、Alpine 软件源和 GitHub 的官方核心资产。为容器分配一个可用的局域网地址，并确认交换网络允许同一接口出现容器 MAC。
 
-首次从 Git 取得项目时，在有仓库读取权限的电脑打开本次实证末尾的「取得固定程序和本次两份说明」，执行其中整段命令。它从官方仓库分别取得程序源码和说明提交，将两份说明放入解出的 `xui-center`。程序固定为 `3aefe541`，包括普通 Debian 首次接入准备及手动 DD 首接配对。较早的 #2329 合并版为 `feaf504d`。后续版本的入口随管理员指南更新。[本次固定程序和配套说明](https://github.com/wcyws/xui/issues/2318#issuecomment-7267598271) · [上一版节点包预检说明](https://github.com/wcyws/xui/issues/2318#issuecomment-7267382530) · [管理员指南](https://github.com/wcyws/xui/issues/1403#issuecomment-7078528122)
+首次从 Git 取得项目时，在有仓库读取权限的电脑打开本次实证末尾的「取得固定程序和本次两份说明」，执行其中整段命令。它从官方仓库分别取得程序源码和说明提交，将两份说明放入解出的 `xui-center`。程序固定为 `3aefe541`，包括普通 Debian 首次接入准备及手动 DD 首接配对。较早的 #2329 合并版为 `feaf504d`。后续版本的入口随管理员指南更新。[本次固定程序和配套说明](https://github.com/wcyws/xui/issues/2318#issuecomment-7267802440) · [上一版专钥回访说明](https://github.com/wcyws/xui/issues/2318#issuecomment-7267598271) · [上一版节点包预检说明](https://github.com/wcyws/xui/issues/2318#issuecomment-7267382530) · [管理员指南](https://github.com/wcyws/xui/issues/1403#issuecomment-7078528122)
 
 解出项目后，进入项目目录准备配置。
 
@@ -37,6 +37,8 @@ docker compose -f compose.yaml -f compose.external.yaml up -d --no-build --force
 固定程序在同一物理 NAS 的独立 Debian 来宾与 macvlan 中心实测了上述回访。两代中心沿用同一 `./data` 与原配钥，新 Chrome 读回原节点、sing-box 1.14.6 草稿 v2 及启用成员；已保存的密码凭据完成真实 SSH 登录并返回 Debian 12，原机 ECDSA 指纹与中心已确认的 v1 信任相合。现场使用项目容器至节点的单目标路由，镜像沿已核官方 Alpine 和客户端层另行构建。该程序的默认 Dockerfile 从头构建仍待完整依赖。[两条网络路径、管理页与 SSH 原证](https://github.com/wcyws/xui/issues/2318#issuecomment-7266778937)
 
 对于首次接入时已经配置专用密钥的节点，保留原项目的整个 `data/`，按上面的 Compose 命令替换容器。新浏览器直接访问原中心地址，在「节点」选回原记录，保持本次密码为空，点「测试 SSH 连接」。固定程序已用这个流程回访关闭密码登录的 Debian 12 节点 `332c3564`。两代 NAS 容器挂载相同的库与配对钥，目标 sshd 在点击时接受了首次接入的原 ED25519 公钥。页面读回 Linux、Debian 12、Xray 26.11.9 草稿 v3 及原启用绑定。实测浏览器从同 NAS 的独立容器直访中心 80 端口，两代中心各自在隔离其它登记后连接唯一节点副本。[容器替换、原专钥与真实新连接](https://github.com/wcyws/xui/issues/2318#issuecomment-7267598271)
+
+要看远程流量，打开「节点」，按节点 ID 找到对应行，在「代理业务用量」读累计入流量、累计出流量、本周期用量及计数更新、中心接收的 UTC 时间。查看成员时打开「客户端」，选择原成员，在「客户端额度 B 账本」读本周期和历史累计上传／下载，然后按同一个节点 ID 找到已入账贡献、源更新时间与中心接收时间。业务结束后待节点和中心正常采集，再分别刷新节点列表和账本。「尚无已保存观察」表示该行缺少中心观察。一次受控业务的两个页面、原账及两端实际字节见[固定版本的逐行实测](https://github.com/wcyws/xui/issues/2318#issuecomment-7267802440)。
 
 在「节点工作区」选择「接入 Debian 节点」，输入空 Debian 12/13 节点的 IP 与当前 root 密码。确认目标、安装版本和密码策略后点「配置密钥并接入」。中心记录同一节点的专用密钥，并用独立 SSH 会话验证。重开浏览器或以原配对 data 重建中心后，从节点列表选择「管理节点」即可继续使用已存钥。
 
