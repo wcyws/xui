@@ -7,7 +7,7 @@ RUN ln -s /usr/local/lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm
 WORKDIR /src
 COPY . .
 ENV CGO_ENABLED=0 GOOS=linux GOARCH=amd64
-RUN bash web/build-production.sh
+RUN GOPROXY=file:///src/build-inputs/go,https://proxy.golang.org GOFLAGS=-mod=readonly bash web/build-production.sh
 RUN apt-get update && apt-get install -y --no-install-recommends curl jq unzip && bash tools/release/controller/build-artifacts.sh /client --client-only
 
 # Docker Official alpine:latest resolved to 3.24.4 for this release.

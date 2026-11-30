@@ -26,3 +26,13 @@ internal/controller/app/spa/dist/**
 !web/public/**
 !web/src/**
 web/src/**/*.test.*
+!build-inputs/go/modernc.org/sqlite/@v/v1.54.0.info
+!build-inputs/go/modernc.org/sqlite/@v/v1.54.0.mod
+!build-inputs/go/modernc.org/sqlite/@v/v1.54.0.zip
+!build-inputs/go/modernc.org/libc/@v/v1.74.1.info
+!build-inputs/go/modernc.org/libc/@v/v1.74.1.mod
+!build-inputs/go/modernc.org/libc/@v/v1.74.1.zip
+!build-inputs/cores/Xray-linux-64.zip
+!build-inputs/cores/sing-box-1.14.4-linux-amd64-musl.tar.gz
+!build-inputs/cores/sing-box-1.14.5-linux-amd64-musl.tar.gz
+!build-inputs/cores/sing-box-1.14.6-linux-amd64-musl.tar.gz

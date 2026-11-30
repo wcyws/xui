@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-# Fetch the official programs selected for each Controller use at build time.
+# Package the administrator-supplied upstream archives selected by the fixed catalog.
 repo_root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../../.." && pwd)
 out_dir=${1:?usage: build-artifacts.sh OUTPUT_DIRECTORY [--client-only]}
 mkdir -p "$out_dir"
@@ -29,7 +29,7 @@ xray_asset=$(controller_assets xray proxy_client)
 sing_box_assets=$(controller_assets sing-box config_checker)
 IFS=$'\t' read -r xray_version xray_url xray_archive_sha xray_binary_sha <<< "$xray_asset"
 
-curl --disable --fail --location --proto '=https' --proto-redir '=https' --retry 0 --output "$stage/xray.zip" "$xray_url"
+cp -v -- "$repo_root/build-inputs/cores/${xray_url##*/}" "$stage/xray.zip"
 verify_digest "$xray_archive_sha" "$stage/xray.zip"
 unzip -p "$stage/xray.zip" xray > "$stage/xray"
 verify_digest "$xray_binary_sha" "$stage/xray"
@@ -41,7 +41,7 @@ while IFS=$'\t' read -r version url archive_sha binary_sha; do
  if (( ${#checker_versions[@]} > 0 )); then
   checker="sing-box-$version"
  fi
- curl --disable --fail --location --proto '=https' --proto-redir '=https' --retry 0 --output "$stage/sing-box.tar.gz" "$url"
+ cp -v -- "$repo_root/build-inputs/cores/${url##*/}" "$stage/sing-box.tar.gz"
  verify_digest "$archive_sha" "$stage/sing-box.tar.gz"
  member=${url##*/}
  tar -xOzf "$stage/sing-box.tar.gz" "${member%.tar.gz}/sing-box" > "$stage/$checker"
