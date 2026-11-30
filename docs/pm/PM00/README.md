@@ -38,6 +38,8 @@ PM00 直属 SUPERVISOR，是从双核源码到管理员实际操作的集成人�
 
 使用原 40,635 B 中心包配较新的同一节点，简中 System 确认恢复后，原任务对唯一可达节点补入 7,339／11,379 B 并完成该成员的资格同步。新中心保有三条原历史与本次第四条，周期、历史累计及该节点水位为 25,577／36,185 B。另两登记各为 unknown，任务为 failed/partial。新浏览器按原 ID 回看，客户端页核对了源记录和中心接收时间。[原恢复任务的非零补账、资格与取版](https://github.com/wcyws/xui/issues/2318#issuecomment-7268226357)
 
+恢复后的中心保存 v3、最近应用为 `e442b1bf`，节点实际运行 `21a9a186`。管理员在「部署应用」一次下发已保存配置，新任务 `4ef37ff8` 应用修订 `d5631c83`，实际 Xray 监听从回环切到草稿所存的 `172.30.218.8:24861`。新浏览器按原 ID 读回 6 条日志和同修订的已确认观察。节点实际成员、三项允许与 A/B 资格一致；原四条贡献、旧恢复任务及节点恢复关联已核回。[已保存 v3 的显式下发与取版](https://github.com/wcyws/xui/issues/2318#issuecomment-7268361444)
+
 ### 管理员流程的现有实现与接线点
 
 - **安装与回访。** 3x-ui `2730e4d0` 的根 Compose 把源码 build 与宿主持久目录放在同一项目；核到上游 `428dfe77` 时该文件逐字相同。XUI 复用自己的 Dockerfile、双核资产和生产 SPA；项目 data 同时持久数据库与解密文件。没有现成 macvlan 的宿主从父接口和 IPAM 建网络。已有网络的现场用同项目的 `compose.external.yaml` 选择原网络。原安装器的空目录保护和原 SecretCodec 跨容器继续使用。[首段实现](https://github.com/wcyws/xui/issues/2320) · [3x-ui Compose](https://github.com/MHSanaei/3x-ui/blob/2730e4d071ae7d05225d44930463fccfa89b630e/docker-compose.yml)

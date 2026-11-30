@@ -4,7 +4,7 @@
 
 使用支持 Linux/amd64 容器的 Docker Engine 和 Compose。复用已有 macvlan 时需要 Compose 2.24.4 或更高版本。构建宿主需要能访问 Docker Hub、Go/npm、Debian、Alpine 软件源和 GitHub 的官方核心资产。为容器分配一个可用的局域网地址，并确认交换网络允许同一接口出现容器 MAC。
 
-首次从 Git 取得项目时，在有仓库读取权限的电脑打开本次实证末尾的「取得固定程序和本次两份说明」，执行其中整段命令。它从官方仓库分别取得程序源码和说明提交，将两份说明放入解出的 `xui-center`。程序固定为 `3aefe541`，包括普通 Debian 首次接入准备及手动 DD 首接配对。较早的 #2329 合并版为 `feaf504d`。后续版本的入口随管理员指南更新。[本次固定程序和配套说明](https://github.com/wcyws/xui/issues/2318#issuecomment-7268226357) · [上次节点重新导出和预检](https://github.com/wcyws/xui/issues/2318#issuecomment-7268087280) · [上次明确恢复与续账](https://github.com/wcyws/xui/issues/2318#issuecomment-7267952124) · [前次两页流量说明](https://github.com/wcyws/xui/issues/2318#issuecomment-7267802440) · [上一版专钥回访说明](https://github.com/wcyws/xui/issues/2318#issuecomment-7267598271) · [上一版节点包预检说明](https://github.com/wcyws/xui/issues/2318#issuecomment-7267382530) · [管理员指南](https://github.com/wcyws/xui/issues/1403#issuecomment-7078528122)
+首次从 Git 取得项目时，在有仓库读取权限的电脑打开本次实证末尾的「取得固定程序和本次两份说明」，执行其中整段命令。它从官方仓库分别取得程序源码和说明提交，将两份说明放入解出的 `xui-center`。程序固定为 `3aefe541`，包括普通 Debian 首次接入准备及手动 DD 首接配对。较早的 #2329 合并版为 `feaf504d`。后续版本的入口随管理员指南更新。[本次固定程序和配套说明](https://github.com/wcyws/xui/issues/2318#issuecomment-7268361444) · [前次中心恢复与补账](https://github.com/wcyws/xui/issues/2318#issuecomment-7268226357) · [上次节点重新导出和预检](https://github.com/wcyws/xui/issues/2318#issuecomment-7268087280) · [上次明确恢复与续账](https://github.com/wcyws/xui/issues/2318#issuecomment-7267952124) · [前次两页流量说明](https://github.com/wcyws/xui/issues/2318#issuecomment-7267802440) · [上一版专钥回访说明](https://github.com/wcyws/xui/issues/2318#issuecomment-7267598271) · [上一版节点包预检说明](https://github.com/wcyws/xui/issues/2318#issuecomment-7267382530) · [管理员指南](https://github.com/wcyws/xui/issues/1403#issuecomment-7078528122)
 
 解出项目后，进入项目目录准备配置。
 
@@ -47,6 +47,12 @@ docker compose -f compose.yaml -f compose.external.yaml up -d --no-build --force
 若原任务显示组件下载失败、尚未安装公钥，在同一节点的「管理节点」打开原任务。旧记录缺首次接入的凭据 ID 或 SSH 公钥指纹时，页面说明缺项，仍可编辑和复核当前认证。原绑定完整时，先核目标和 SSH 信任版本，按下段步骤「复核 SSH 认证」。核对已存钥和本次密码的各自结果后，在「组件下载失败后的继续操作」重新输入当前 root 密码，点「继续下载并安装管理组件」。中心记录关联原任务的新操作；节点自行下载并校验资产，安装原专用公钥，以新连接确认密钥及密码策略。重新打开该节点可查看两次操作。[旧记录的实际结果](https://github.com/wcyws/xui/issues/2326#issuecomment-7251114235) · [有原绑定的实际结果](https://github.com/wcyws/xui/issues/2326#issuecomment-7251235813)
 
 远端 IP 或 SSH 端口变化时，在原节点的「管理节点」点「编辑此节点」，填新地址和端口并「保存节点修改」。要重新检查登录，在同页「复核已保存节点的认证」按需填写本次登录密码，点「复核 SSH 认证」。地址和端口未变、只有本次密码需要检查时，可直接打开复核。若显示主机身份变化，从管理员自己的独立渠道核对新端点、算法和指纹，再点「确认此主机密钥」。确认后重新填写本次密码并再次点「复核 SSH 认证」。页面分别给出已存认证和本次密码的实际结果。对端已关闭密码时会显示「对端未提供此认证方式」。重开页面可继续用原节点和原专用钥。「保存节点修改」只改中心资料，「复核 SSH 认证」只执行只读检查。[同节点编辑与免输入回访](https://github.com/wcyws/xui/issues/2324#issuecomment-7250595532)
+
+### 将已保存的配置应用到节点
+
+在「内核配置」核对目标节点、草稿版本和业务监听。进入「部署应用」，选同一节点，点击一次「下发已保存配置」，记下新受理的任务 ID。点「刷新」查看该任务的阶段和结果。新开浏览器后，也可在「任务」按这个 ID 打开详情与日志，点「查看节点运行确认」，核对运行修订和 UTC 采集时间。
+
+固定程序在恢复后的独立配对上从已保存的 v3 执行了这个流程。点击前，中心最近应用为 `e442b1bf`，节点实际运行 `21a9a186`，监听回环。新任务 `4ef37ff8` 应用修订 `d5631c83`，节点 Xray 26.11.9 的实际业务监听切到草稿所存的 `172.30.218.8:24861`。新浏览器按原 ID 读回成功、6 条日志和同修订的运行确认。原启用成员、A/B 限制和四条已有贡献均已核对。[显式下发、原任务和实际监听](https://github.com/wcyws/xui/issues/2318#issuecomment-7268361444)
 
 ### 从已应用版本导出 Xray 客户端
 
