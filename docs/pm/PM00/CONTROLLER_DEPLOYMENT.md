@@ -2,11 +2,11 @@
 
 ## 绿联 NAS 单文件安装
 
-使用 Linux/amd64 的绿联 UGOS Pro 和内置 Docker。从对应版本的 GitHub Release 下载 `docker-compose.yaml`。确认 NAS 的 Docker 可访问 `ghcr.io`，局域网允许容器使用独立 MAC。[版本入口](https://github.com/wcyws/xui/issues/2337)
+使用 Linux/amd64 的绿联 UGOS Pro 和内置 Docker。从对应版本的 GitHub Release 下载 `docker-compose.yaml`。确认 NAS 的 Docker 可访问 GitHub Release 的下载地址及其重定向目标，局域网允许容器使用独立 MAC。[0.2.0-alpha.1 下载](https://github.com/wcyws/xui/releases/download/0.2.0-alpha.1/docker-compose.yaml)
 
 1. 在 NAS 的 Docker 中选择「项目 → 创建」，项目名称填 `xui`，存放路径选择一个空目录。
 2. 选择「导入」，打开刚下载的 `docker-compose.yaml`。示例用已存在的外部 macvlan `vnet`，父接口为 `eth0`，子网为 `10.1.2.0/27`，网关为 `10.1.2.1`。确认示例地址 `10.1.2.12` 空闲且在 DHCP 自动分配范围外。换用其他网络时，调整 YAML 中的外部网络名、独立静态 IP 和时区。没有现成 macvlan 时，按同一文件底部注释改为创建网络，填 NAS 的实际父接口、LAN 子网和网关。
-3. 保持「创建完成后立即运行」，点「立即部署」。待项目显示「运行中」，从另一台局域网设备打开 `http://10.1.2.12/nodes`。如果调整过 IP，使用新地址。通过受信任的管理网访问中心。
+3. 保持「创建完成后立即运行」，点「立即部署」。首次部署时 Docker 自动下载同版预编译运行包并装配本机镜像。待项目显示「运行中」，从另一台局域网设备打开 `http://10.1.2.12/nodes`。如果调整过 IP，使用新地址。通过受信任的管理网访问中心。
 
 项目会在 `./data` 中初始化数据库和配对密钥。更新或换容器时沿用原项目目录和整个 `data/`。已有库缺密钥时，先把该库原来的 `controller-key.b64` 放回 `data/`，再启动。备份时一同保管原配对密钥。[管理页备份和恢复](#正常页面备份与恢复)
 

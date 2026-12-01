@@ -32,7 +32,7 @@ HY2有序UDP mask已接通同次Clients native/ZIP，#2228 Lichen/独立Garnet�
 
 ## 当前协调与工作方式
 
-**0.2.0-alpha.1 单文件安装。** PM00 按新要求交付绿联 NAS 单 YAML、公开固定镜像和独立 LAN 回访；安装资产及供应状态取原任务。前版 #2318 已验收，v4 工程和两处试用仍供版本回溯。该版已验默认源码构建、单在线节点完整恢复、首次接入和同 data 换容器回访，也记录两核受控代理收发、手动 DD 和 TCP 调优。两核的固定 Google 探针均在当时的节点出口失败。[alpha 任务](https://github.com/wcyws/xui/issues/2337) · [安装步骤](../pm/PM00/CONTROLLER_DEPLOYMENT.md#绿联-nas-单文件安装) · [旧 v4 工程](https://github.com/wcyws/xui/releases/tag/pm00-2318-compose-v4) · [#2318 验收与还场](https://github.com/wcyws/xui/issues/2318#issuecomment-7307306234)
+**0.2.0-alpha.1 单文件安装。** PM00 负责绿联 NAS 单 YAML、同一 GitHub Release 的预编译运行包和独立 LAN 回访；交付进度取原任务。前版 #2318 已验收，v4 工程和两处试用仍供版本回溯。该版已验默认源码构建、单在线节点完整恢复、首次接入和同 data 换容器回访，也记录两核受控代理收发、手动 DD 和 TCP 调优。两核的固定 Google 探针均在当时的节点出口失败。[alpha 任务](https://github.com/wcyws/xui/issues/2337) · [安装步骤](../pm/PM00/CONTROLLER_DEPLOYMENT.md#绿联-nas-单文件安装) · [旧 v4 工程](https://github.com/wcyws/xui/releases/tag/pm00-2318-compose-v4) · [#2318 验收与还场](https://github.com/wcyws/xui/issues/2318#issuecomment-7307306234)
 
 公共简中面板沿用已验收的 11 个中文入口、桌面和手机布局及运行总览探针卡。DD 重装与恢复、Cloudflare 记录与代理开关、测试 CA 签发与离线续期的分版实测见原管理员指南。[公共界面和截图](https://github.com/wcyws/xui/issues/2312) · [分版实测](https://github.com/wcyws/xui/issues/1403#issuecomment-7078528122)
 

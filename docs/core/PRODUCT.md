@@ -20,8 +20,8 @@ XUI/XPanel 是通过 SSH/SFTP 管理通常不超过 5 台 Debian 12/13 代理节
 ## Controller 运行与交付裁决
 
 - 最终中心服务支持 Docker 容器部署。中心 UI 的最终运行镜像使用 Docker 官方 `alpine:latest`，发布时解析该标签并固定本次镜像摘要。交付可运行的固定包及启动方式，用户通过部署环境的内网或公网地址访问中心 UI 并控制节点。中心也可直接安装在 Linux 物理机或虚拟机上。[中心镜像的用户原话](../archive/2026-11-21_USER_RESUME_AUTONOMY.md#11-月-24-日的中心镜像与用户测试)
-- 管理员从该版本的 GitHub Release 下载一份带默认值与简体中文说明的 `docker-compose.yaml`，在绿联 UGOS 的 Docker 项目中导入并启动。该文件引用可匿名拉取的固定 Linux/amd64 XUI 镜像，项目、服务、容器、容器 hostname 和镜像短名都用 `xui`。网络和时区设置集中在同一文件，沿用 macvlan 独立固定 IP。管理员在另一台 LAN 设备打开该 IP 的 HTTP 80。项目的 `./data` 绑定到 `/data`，数据库、配置、加密凭据及其配对密钥跨容器保留。重建后可直接管理同一节点。已有数据缺少原密钥时提示恢复配对文件，沿用下列 SecretCodec 合同。[安装说明](../pm/PM00/CONTROLLER_DEPLOYMENT.md#绿联-nas-单文件安装)
-- 每个用户版本一条 Release。测试版使用 alpha 版本号和 GitHub 预发行，正式版标签只用版本号。源码由 GitHub 自动提供，普通安装资产是一份 YAML。能用已构建成品验证时可另附变量置顶的标准 `install.sh`。[发行与安装原话](../archive/2026-12-01_USER_ALPHA_INSTALL.md)
+- 管理员从该版本的 GitHub Release 下载一份带默认值与简体中文说明的 `docker-compose.yaml`，在绿联 UGOS 的 Docker 项目中导入并启动。Docker 自动取得该版本的预编译 Linux/amd64 成品，项目、服务、容器、容器 hostname 和本机镜像名都用 `xui`。网络和时区设置集中在同一文件，沿用 macvlan 独立固定 IP。管理员在另一台 LAN 设备打开该 IP 的 HTTP 80。项目的 `./data` 绑定到 `/data`，数据库、配置、加密凭据及其配对密钥跨容器保留。重建后可直接管理同一节点。已有数据缺少原密钥时提示恢复配对文件，沿用下列 SecretCodec 合同。[安装说明](../pm/PM00/CONTROLLER_DEPLOYMENT.md#绿联-nas-单文件安装)
+- 每个用户版本一条 Release。测试版使用 alpha 版本号和 GitHub 预发行，正式版标签只用版本号。源码由 GitHub 自动提供，管理员安装时只需下载一份 YAML。同版的预编译运行包可随 Release 供 Docker 自动读取。能用已构建成品验证时可另附变量置顶的标准 `install.sh`。[发行与安装原话](../archive/2026-12-01_USER_ALPHA_INSTALL.md)
 - 简中节点入口首次只需 IP 和密码。中心自动建立节点、准备正常远端环境并保存凭据，使用新 SSH 会话实际验证已存密钥可登录、保有恢复途径后再关闭密码登录。回访复用同一节点身份。编辑地址、SSH 端口或密码时重新核远端主机身份，以已存密钥与本次提供的密码按实际可用方式验证，在页面反馈结果；已信任主机变化走原主机身份确认流程。
 - 中心设置的必要导出、选取文件、预检与确认恢复在 UI 中完成，配对密钥的保管和恢复要求须在正常流程可见。DD 和 TCP 优化均由管理员在 UI 另行触发。TCP 面板参考 Omnitt 的拓扑、线路和节点资源输入，先呈现推导的参数及条件，再由用户明确应用并可恢复原值。[11 月 29 日两段用户原话](../archive/2026-11-21_USER_RESUME_AUTONOMY.md#11-月-29-日上午的部署接入与持久化)
 - 中心容器直接运行 Controller、API 和内嵌 SPA，通过 SSH 管理外部节点，无需容器内 systemd、特权模式或宿主管理权。XUI 的节点与整机测试环境、中心部署测试及宿主操作统一遵守[用户资源授权](../user/USER_REQUIREMENTS.md#测试资源与宿主边界)。
