@@ -12,6 +12,7 @@ import (
 	"sync"
 	"time"
 
+	catalog "github.com/wcyws/xui/internal/contracts/coreversions"
 	derrors "github.com/wcyws/xui/internal/contracts/errors"
 	contracttask "github.com/wcyws/xui/internal/contracts/task"
 	"github.com/wcyws/xui/internal/controller/backup"
@@ -35,8 +36,7 @@ type ResumeOptions struct {
 	ContinueWithoutBackup bool `json:"continue_without_backup,omitempty"`
 }
 
-// ParseOptions retains Bootstrap's strict nested decoder without extending its
-// public version/retry contract. DD selects its two supported versions later.
+// ParseOptions uses Bootstrap's strict nested decoder with DD's own admission rules.
 func ParseOptions(raw []byte) (Options, error) {
 	fields, err := object(raw)
 	if err != nil || len(fields) != 4 {
@@ -80,10 +80,21 @@ func ParseResumeOptions(raw []byte) (ResumeOptions, error) {
 }
 
 func validOptions(o Options) bool {
-	return o.Confirm && (o.OSVersion == "12" || o.OSVersion == "13") &&
+	validTarget := o.Confirm && (o.OSVersion == "12" || o.OSVersion == "13") &&
 		strings.HasPrefix(o.TargetDisk, "/dev/") && filepath.Clean(o.TargetDisk) == o.TargetDisk &&
-		!strings.ContainsAny(o.TargetDisk, "\x00\r\n\t ") && o.Bootstrap.RetryOf == "" &&
-		o.Bootstrap.Core.Type == "xray" && (o.Bootstrap.Core.Version == "26.7.28" || o.Bootstrap.Core.Version == "26.9.9")
+		!strings.ContainsAny(o.TargetDisk, "\x00\r\n\t ")
+	b := o.Bootstrap
+	if !validTarget || b.RetryOf != "" || b.Core.Type != catalog.Xray {
+		return false
+	}
+	switch b.Core.Version {
+	case "26.7.28", "26.9.9":
+		return true
+	case "26.11.9":
+		return catalog.AllowsBootstrapNodeRelease(b.Core.Type, b.Core.Version, b.NodeRelease, false)
+	default:
+		return false
+	}
 }
 
 func object(raw []byte) (map[string]json.RawMessage, error) {

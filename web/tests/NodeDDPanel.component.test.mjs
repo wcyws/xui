@@ -18,6 +18,8 @@ try {
   const posts = [], reads = [], apt = [];
   const failure = { ok: false, error: { phase: 'network', cause: 'unreachable', message: 'isolated unavailable' } };
   const client = { kind: 'rest', listNodes: async () => ({ ok: true, value: listed }), listAvailableKernels: async () => ({ ok: true, value: [] }), getKernelDefault: async () => failure,
+    listCommandPresets: async () => ({ ok: true, value: [] }),
+    listCommandTemplates: async () => ({ ok: true, value: [] }),
     ddNode: (id, value) => { posts.push({ id, value }); return new Promise(resolve => { settle = resolve; }); },
     resumeNodeDD: (id, value) => { posts.push({ resume: id, value }); return new Promise(resolve => { settle = resolve; }); },
     getTaskRecord: id => { reads.push(id); return new Promise(resolve => { finishRead = resolve; }); },
@@ -99,5 +101,37 @@ try {
   await act(async () => renderer.unmount());
   await act(async () => settle({ ok: true, value: task('unmounted-post') }));
   assert.equal(posts.length, beforeUnmount);
-  console.log('Node DD System consumer: PASS (Cancel/one POST/shared pending/ABA/list/source/unmount/GET/explicit linked resume/loss confirmation)');
+
+  await mount(); await choose(); await fill(); await click('核对重装影响');
+  const legacyConfirm = button('确认 DD').props.onClick;
+  await change('dd-core', '26.11.9');
+  assert.equal(field('dd-release').props.value, 'v0.1.7-pm07.3');
+  assert.equal(field('dd-release').props.readOnly, true);
+  await act(async () => legacyConfirm());
+  assert.equal(posts.length, beforeUnmount);
+  await click('核对重装影响');
+  const dialog = renderer.root.findByProps({ role: 'dialog' });
+  assert.match(dialog.findAllByType('p')[0].children.join(''), /v0\.1\.7-pm07\.3 · Xray 26\.11\.9 · API 127\.0\.0\.1:10085/);
+  await click('取消 DD');
+  assert.equal(posts.length, beforeUnmount);
+  await change('dd-core', '26.7.28');
+  assert.equal(field('dd-release').props.value, 'v0.1.5');
+  assert.equal(field('dd-release').props.readOnly, false);
+  await change('dd-core', '26.11.9');
+  await click('核对重装影响'); await click('确认 DD');
+  const firstContact = { ...input, bootstrap: { ...input.bootstrap, node_release: 'v0.1.7-pm07.3', core: { ...input.bootstrap.core, version: '26.11.9' } } };
+  assert.deepEqual(posts.slice(beforeUnmount), [{ id: node.id, value: firstContact }]);
+  const accepted = task('first-contact');
+  accepted.payload.options = firstContact;
+  await act(async () => settle({ ok: true, value: accepted }));
+  assert.equal(field('dd-task-id').props.value, accepted.id);
+  await act(async () => renderer.unmount());
+  await mount(); await choose();
+  await change('dd-task-id', accepted.id); await click('只读刷新原 DD 任务');
+  await act(async () => finishRead({ ok: true, value: accepted }));
+  assert.equal(reads.at(-1), accepted.id);
+  assert.ok(renderer.root.findAllByType('p').some(p => p.children.join('').includes('v0.1.7-pm07.3 · Xray 26.11.9')));
+  assert.equal(posts.length, beforeUnmount + 1);
+  await act(async () => renderer.unmount());
+  console.log('Node DD System consumer: PASS (legacy flows and exact first-contact select, confirm, readback)');
 } finally { await vite.close(); }

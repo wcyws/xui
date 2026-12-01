@@ -559,7 +559,7 @@ async function draftRequest<T>(
   let response: Response;
   try {
     response = await fetch(`/api/v1/nodes/${encodeURIComponent(nodeId)}${suffix}`, {
-      method, signal,
+      method, ...(signal ? { signal } : {}),
       ...(method === 'GET' ? {} : {
         headers: { 'Content-Type': format === 'yaml' ? 'application/yaml' : 'application/json' },
         body: patch instanceof Blob ? patch : patch === undefined ? '{}' : stringify(patch),
@@ -1738,7 +1738,7 @@ async function staticExportRequest<T>(input: StaticExportRequest | AllClientsExp
 
 async function onboardingRequest<T>(path: string, method: 'GET' | 'POST' | 'PATCH' | 'PUT' | 'DELETE', accepts: (v: unknown) => v is T, input?: unknown, status = 200, signal?: AbortSignal, subject = 'Node management', redirect?: RequestRedirect): Promise<Result<T>> {
   let response: Response;
-  try { response = await fetch(path, { method, redirect, ...(signal ? { signal } : {}), ...(input === undefined ? {} : { headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(input) }) }); }
+  try { response = await fetch(path, { method, ...(redirect ? { redirect } : {}), ...(signal ? { signal } : {}), ...(input === undefined ? {} : { headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(input) }) }); }
   catch { return err('network', 'unreachable', `${subject} response is unreachable; operation result is unknown`); }
   let body: unknown;
   try { body = await response.json(); }

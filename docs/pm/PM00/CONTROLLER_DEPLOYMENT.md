@@ -2,21 +2,50 @@
 
 ## 从源码构建 macvlan 中心
 
-使用支持 Linux/amd64 容器的 Docker Engine 和 Compose；复用已有 macvlan 时，Compose 须支持 `!override`（2.24.4 起，本次实测 5.1.3）。构建宿主可访问 Docker Hub、Go/npm、Debian 与 Alpine 软件源及 GitHub 官方核心资产。选择局域网内已分配给中心的独立地址，并确认交换网络允许该接口出现容器 MAC。在已配置 Git、GitHub CLI 且有仓库读取权限的电脑上运行以下命令。PR #2329 的合并记录给出包含同节点下载恢复与手动 TCP 的固定源码。`git archive` 同时将该提交的完整修订号写入 Controller 源文件，供 System 备份和预检显示。将解出的 `xui-center` 目录用于 Compose 构建。
+在 Linux/amd64 Docker 宿主上的空目录下载公开发行的 `xui-v4-with-cores.tgz` 和同版 `SHA256SUMS`。工程包括该标签的中心源码、两份固定 Go 模块、四份官方核心归档和根目录 Compose 配置。[公开发行与构建来源](https://github.com/wcyws/xui/releases/tag/pm00-2318-compose-v4)
 
 ```sh
-set -e
-source_revision=$(gh api --hostname github.com repos/wcyws/xui/pulls/2329 --jq 'select(.merged == true) | .merge_commit_sha')
-test -n "$source_revision"
-git -c http.followRedirects=false clone --no-checkout https://github.com/wcyws/xui.git xui-source
-git -C xui-source archive --format=tar.gz --prefix=xui-center/ \
-  -o "$PWD/xui-center.tar.gz" "$source_revision"
-tar -xzf xui-center.tar.gz
+set -eu
+release=https://github.com/wcyws/xui/releases/download/pm00-2318-compose-v4
+curl -fL --proto '=https' --proto-redir '=https' -O "$release/xui-v4-with-cores.tgz"
+curl -fL --proto '=https' --proto-redir '=https' -O "$release/SHA256SUMS"
+sha256sum -c SHA256SUMS
+mkdir xui-center
+tar -xzf xui-v4-with-cores.tgz -C xui-center
+```
+
+构建需要 Docker、Compose 和可访问的基础镜像、npm、Go、Debian、Alpine 软件源。局域网须允许容器 MAC。把中心放在仅授权管理员可达的管理网，能访问中心 HTTP 接口的客户端可执行管理操作。复用已有 macvlan 时使用 Compose 2.24.4 或更高版本。下面列出包内原档；构建脚本按版本目录校验原归档与解出的程序。[固定版本目录](https://github.com/wcyws/xui/blob/pm00-2318-compose-v4/internal/contracts/coreversions/versions.json)
+
+上一版 v3 的包、校验和及实测继续保留。该版在 NAS 官方 Docker 上完成默认构建、独立 LAN Chrome 直访和同 data 换容器回访；首次接入和历史 Task 使用当时冻结的发行来源。[v3 原工程](https://github.com/wcyws/xui/releases/tag/pm00-2318-compose-v3) · [v3 实测](https://github.com/wcyws/xui/issues/2318#issuecomment-7297967669)
+
+| 用途 | 原文件名 | 归档 SHA-256 前八位 |
+|---|---|---|
+| 代理客户端 | `Xray-linux-64.zip`（26.11.9） | `b651f7e1` |
+| 配置检查 | `sing-box-1.14.4-linux-amd64-musl.tar.gz` | `8f7c5f06` |
+| 配置检查 | `sing-box-1.14.5-linux-amd64-musl.tar.gz` | `936cc80d` |
+| 配置检查 | `sing-box-1.14.6-linux-amd64-musl.tar.gz` | `002ddb6a` |
+
+已有同版可用中心镜像时，保留原镜像选择、Compose 文件和项目数据，可直接走下文的容器替换步骤。NAS 现场以 v3 生产编译的中心程序和已核的 Alpine 3.24.4、四个客户端程序生成了现场镜像。另一 LAN 容器的新 Chrome 直访中心 IP:80，两代容器用同一库和配钥读回原节点、草稿及启用绑定。两端位于同一台物理 NAS，当次隔离了节点 SSH。该现场镜像已撤，部署者自行分配空闲地址。[同版 LAN 与换容器实测](https://github.com/wcyws/xui/issues/2318#issuecomment-7284122215)
+
+部署后可直接查[节点密码试填与保存](#试填或保存节点密码)、[同节点包恢复](#预检和恢复同一节点的自治备份)、[手动整盘重装](#手动整盘重装)、[已应用版本的客户端下载](#从已应用版本导出-xray-客户端)和[手动 TCP 线路调优](#手动-tcp-线路调优)。
+
+首次部署时进入项目目录，从示例创建配置。替换已有容器时沿用其项目目录、原 .env 和 data。
+
+```sh
 cd xui-center
 cp .env.example .env
 ```
 
-在 `.env` 填写实际的 `MACVLAN_PARENT`、`MACVLAN_SUBNET`、`MACVLAN_GATEWAY`、`MACVLAN_IPV4` 和 `TZ`。新网络执行 `docker compose build`、`docker compose up -d`。宿主已有同网段 macvlan 时，在同一文件补 `MACVLAN_NETWORK=已有网络名`，执行以下两条。
+把解出的工程放入 Docker 宿主的持久项目目录，在项目根目录执行 Compose 命令。`3aefe541` 原源码包中的旧说明会让管理员重新取 #2329；已经展开的项目可直接配置、构建，无需重新取版。旧双稳定版 .38 安装包使用自己的宿主发布端口和安装步骤。[.38 安装及双核实测](https://github.com/wcyws/xui/issues/2271#issuecomment-7242938860)
+
+在 `.env` 填写实际的 `MACVLAN_PARENT`、`MACVLAN_SUBNET`、`MACVLAN_GATEWAY`、`MACVLAN_IPV4` 和 `TZ`。新建网络时执行以下命令。
+
+```sh
+docker compose build
+docker compose up -d
+```
+
+宿主已有同网段 macvlan 时，在同一文件补 `MACVLAN_NETWORK=已有网络名`，执行以下两条。
 
 ```sh
 docker compose -f compose.yaml -f compose.external.yaml build
@@ -25,7 +54,25 @@ docker compose -f compose.yaml -f compose.external.yaml up -d
 
 在另一台 LAN 设备打开 `http://<MACVLAN_IPV4>/nodes`。项目的 `./data` 挂到容器 `/data`。妥善保管整目录；停止/重建后沿用原目录。第一次空目录自动产生 `data/controller-key.b64`；已有数据库须同时保留它。普通中心备份从 System 下载，恢复时由目标部署提供与备份配对的原钥，再在页面选包、预检并确认。不要把 data、密钥或本地 .env 提交到仓库。[正常恢复步骤](#正常页面备份与恢复)
 
-在「节点工作区」选择「接入 Debian 节点」，输入空 Debian 12/13 节点的 IP 与当前 root 密码。确认目标、安装版本和密码策略后点「配置密钥并接入」。中心记录同一节点的专用密钥，并用独立 SSH 会话验证。重开浏览器或以原配对 data 重建中心后，从节点列表选择「管理节点」即可继续使用已存钥。
+如果已有数据的中心启动后立即退出，用原 Compose 文件查看日志。使用已有 macvlan 时执行 `docker compose -f compose.yaml -f compose.external.yaml logs controller`。看到「已有数据，缺少原密钥。请恢复 /data/controller-key.b64 后重试。」时，从这份数据库原先的受限备份取回配对文件，放到同一项目的 `data/controller-key.b64`。重新执行上面的 `up -d`，再用新浏览器访问原地址。已在有五笔贡献的项目上验证缺钥退出时原库字节完整，恢复原钥后读回三条节点登记、原成员水位、草稿和原任务日志。[同一项目的缺钥提示与恢复实测](https://github.com/wcyws/xui/issues/2318#issuecomment-7271519650)
+
+首次启动可先在「系统维护 → 自存快捷命令」点「新建快捷命令」，保存名称「查看系统盘可用空间」和文本 `df -h /`。回到同一项目，沿用原 Compose 文件、镜像选择和 `.env` 替换容器。仅用根 Compose 的项目执行 `docker compose up -d --no-build --force-recreate`。采用以下两份配置的项目执行：
+
+```sh
+docker compose -f compose.yaml -f compose.external.yaml up -d --no-build --force-recreate
+```
+
+新开浏览器，访问原地址的 `/system`，在「自存快捷命令」列表选中该记录，点「编辑快捷命令」核对名称和正文。固定程序已从独立 Debian 来宾的 Chrome 读回这条记录。[快捷命令跨容器回访](https://github.com/wcyws/xui/issues/2318#issuecomment-7266582314)
+
+已有节点时，在新浏览器打开「节点」，选原 Node，核对地址和端口。进入该节点的「内核配置」，查看已保存的内核、目标版本、草稿版本和最近应用的修订。在「客户端」选原成员和原节点，核对已保存的启用状态与入站 ID。回到「节点」，保持本次密码框为空，点「测试 SSH 连接」，核对认证和远程命令结果。中心容器须能路由到原 SSH 端点。
+
+固定程序在同一物理 NAS 的独立 Debian 来宾与 macvlan 中心实测了上述回访。两代中心沿用同一 `./data` 与原配钥，新 Chrome 读回原节点、sing-box 1.14.6 草稿 v2 及启用成员；已保存的密码凭据完成真实 SSH 登录并返回 Debian 12，原机 ECDSA 指纹与中心已确认的 v1 信任相合。现场使用项目容器至节点的单目标路由，镜像沿已核官方 Alpine 和客户端层另行构建。该次采用现场镜像。固定 v3 的默认构建及 LAN 回访见本节的 v3 实测。[两条网络路径、管理页与 SSH 原证](https://github.com/wcyws/xui/issues/2318#issuecomment-7266778937)
+
+对于首次接入时已经配置专用密钥的节点，保留原项目的整个 `data/`，按上面的 Compose 命令替换容器。新浏览器直接访问原中心地址，在「节点」选回原记录，保持本次密码为空，点「测试 SSH 连接」。固定程序已用这个流程回访关闭密码登录的 Debian 12 节点 `332c3564`。两代 NAS 容器挂载相同的库与配对钥，目标 sshd 在点击时接受了首次接入的原 ED25519 公钥。页面读回 Linux、Debian 12、Xray 26.11.9 草稿 v3 及原启用绑定。实测浏览器从同 NAS 的独立容器直访中心 80 端口，两代中心各自在隔离其它登记后连接唯一节点副本。[容器替换、原专钥与真实新连接](https://github.com/wcyws/xui/issues/2318#issuecomment-7267598271)
+
+要看远程流量，打开「节点」，按节点 ID 找到对应行，在「代理业务用量」读累计入流量、累计出流量、本周期用量及计数更新、中心接收的 UTC 时间。查看成员时打开「客户端」，选择原成员，在「客户端额度 B 账本」读本周期和历史累计上传／下载，然后按同一个节点 ID 找到已入账贡献、源更新时间与中心接收时间。业务结束后待节点和中心正常采集，再分别刷新节点列表和账本。「尚无已保存观察」表示该行缺少中心观察。一次受控业务的两个页面、原账及两端实际字节见[固定版本的逐行实测](https://github.com/wcyws/xui/issues/2318#issuecomment-7267802440)。
+
+在「节点工作区」选择「接入 Debian 节点」，输入空 Debian 12/13 节点的 IP 与当前 root 密码。确认目标、安装版本和密码策略后点「配置密钥并接入」。中心记录同一节点的专用密钥，并用独立 SSH 会话验证。重开浏览器或以原配对 data 重建中心后，从节点列表选择「管理节点」即可继续使用已存钥。固定 v3 已在空 Debian 12.15 上用一次接入完成管理安装、验钥与收紧。换容器后，新浏览器留空密码，测试 SSH 成功，目标机记录了同一把专钥的新连接。[首次接入及还场实测](https://github.com/wcyws/xui/issues/2318#issuecomment-7297967669)
 
 如果原接入显示管理环境已安装、管理密钥已验证，但密码策略已恢复，在原节点的「管理节点」中查看旧 Task，点「继续关闭 SSH 密码登录」。页面记录本次结果与原任务；重新打开页面、测试 SSH 或保存字段都不会自动更改口令策略。[Compose 与重建实测](workers/macvlan-compose.md#pm-的独立验收) · [接入与继续操作实测](https://github.com/wcyws/xui/issues/2322#issuecomment-7250362106)
 
@@ -33,13 +80,124 @@ docker compose -f compose.yaml -f compose.external.yaml up -d
 
 远端 IP 或 SSH 端口变化时，在原节点的「管理节点」点「编辑此节点」，填新地址和端口并「保存节点修改」。要重新检查登录，在同页「复核已保存节点的认证」按需填写本次登录密码，点「复核 SSH 认证」。地址和端口未变、只有本次密码需要检查时，可直接打开复核。若显示主机身份变化，从管理员自己的独立渠道核对新端点、算法和指纹，再点「确认此主机密钥」。确认后重新填写本次密码并再次点「复核 SSH 认证」。页面分别给出已存认证和本次密码的实际结果。对端已关闭密码时会显示「对端未提供此认证方式」。重开页面可继续用原节点和原专用钥。「保存节点修改」只改中心资料，「复核 SSH 认证」只执行只读检查。[同节点编辑与免输入回访](https://github.com/wcyws/xui/issues/2324#issuecomment-7250595532)
 
+在保有五笔原账的节点上，管理员把 SSH 监听和登记从 22 改为 22692。首次复核显示待确认，独立核对指纹并确认后，原专用钥成功执行只读命令，对端未提供密码认证。新浏览器留空密码再次登录同一节点，看到新端口、原绑定、成员水位和原任务日志。还原端口时同样要确认原端点并另点复核。[实际操作、账本和归还结果](https://github.com/wcyws/xui/issues/2318#issuecomment-7272124463)
+
+### 试填或保存节点密码
+
+只想检查一个密码时，在「节点 → 选择管理节点」选原节点，在「复核已保存节点的认证」填写本次密码并复核。页面分项显示原认证和本次密码的实际结果。若对端已合法换密且中心以后要用新密码，则到「节点 → 管理 SSH 凭据」，选该节点正在引用的密码凭据，核对 ID、类型及其他引用，点「编辑此凭据」。只换密码时留空新用户名，填写「新密码（原文本）」，点「保存凭据修改」。这会更新所有引用该 ID 的节点所用的中心凭据。用原项目 data 和配钥重开中心，在新浏览器选原节点，保持「本次登录密码（可选）」为空，点「测试 SSH 连接」核对端点、认证和命令回执。[临时密码复核](https://github.com/wcyws/xui/issues/2318#issuecomment-7280781630) · [固定 v3 明确保存与重开回访](https://github.com/wcyws/xui/issues/2318#issuecomment-7285255850)
+
+### 管理员提供核心原归档的工程 v2
+
+从旧 v3 Git 标签仅取得源码时，在工程根目录执行 `mkdir -p build-inputs/cores`，然后按[本页开头的四份原档表](#从源码构建-macvlan-中心)放件。要复核原分层发行方式，可从 #2318 本版取件记录复制完整发行提交号为 `release`，在另一个空目录按下列命令组装。这里的 v1 层提供同一生产编译使用的两个 Go 模块，v2 层只接入四个本地原归档。
+
+```sh
+set -eu
+export GIT_CONFIG_COUNT=2 GIT_CONFIG_KEY_0=gc.auto GIT_CONFIG_VALUE_0=0 GIT_CONFIG_KEY_1=maintenance.auto GIT_CONFIG_VALUE_1=false
+: "${release:?请先设置 v2 取件记录的完整提交号}"
+code=3aefe5415104635cadbffb051d68912cebaf219a
+v1=94041750fb0291eb189fb8d7d1c1c57c9974d4bc
+git init -q xui-source
+git -C xui-source -c http.followRedirects=false fetch --no-auto-maintenance --no-tags --depth=1 https://github.com/wcyws/xui.git "$code" "$v1" "$release"
+git -C xui-source archive --prefix=xui-center/ "$code" > source.tar
+tar -xf source.tar
+git -C xui-source archive "$v1:tools/release/controller/compose-go-inputs-v1" > go-inputs.tar
+tar -xf go-inputs.tar -C xui-center
+git -C xui-source archive "$release:tools/release/controller/compose-core-inputs-v2" > core-inputs.tar
+tar -xf core-inputs.tar -C xui-center
+for doc in docs/pm/PM00/README.md docs/pm/PM00/CONTROLLER_DEPLOYMENT.md; do
+  git -C xui-source show "$release:$doc" > "xui-center/$doc"
+done
+cd xui-center
+mkdir -p build-inputs/cores
+```
+
+在 NAS 将该工程作为项目打开，按前文填写本机网络和 TZ 的 `.env`。运行 `docker compose build`，成功后再 `docker compose up -d`。若使用既有网络，两个命令均带前文的 external 配置。生产编译和系统包仍需各自供应。核心打包步骤依目录表选取每件，检查归档摘要，提取指定成员再检查程序摘要，并运行三个 sing-box 的版本检查。缺件会显示所缺路径，错件在 SHA-256 检查处终止。原在线工程及下节 Go 输入 v1 可按各自固定版本取得。
+
+### 含固定 Go 模块输入的工程 v1
+
+此节记录旧 v1 发行。取得 #2318 本版取件记录的完整提交号作为 `release`，在空目录执行以下命令。产物 `xui-center/` 可以整体交给另一位有权使用该工程的管理员。执行构建的 NAS 只需要 Docker Engine 和 Compose。
+
+```sh
+set -eu
+export GIT_CONFIG_COUNT=2 GIT_CONFIG_KEY_0=gc.auto GIT_CONFIG_VALUE_0=0 GIT_CONFIG_KEY_1=maintenance.auto GIT_CONFIG_VALUE_1=false
+: "${release:?先设置本版取件记录里的发行提交号}"
+code=3aefe5415104635cadbffb051d68912cebaf219a
+guide=7efd5c4496677ae002d50d1c77cb2d1a12c86b1d
+git init -q xui-source
+git -C xui-source -c http.followRedirects=false fetch --no-auto-maintenance --no-tags --depth=1 https://github.com/wcyws/xui.git "$code" "$guide" "$release"
+git -C xui-source archive --prefix=xui-center/ "$code" > source.tar
+tar -xf source.tar
+for doc in docs/pm/PM00/README.md docs/pm/PM00/CONTROLLER_DEPLOYMENT.md; do
+  git -C xui-source show "$guide:$doc" > "xui-center/$doc"
+done
+git -C xui-source archive "$release:tools/release/controller/compose-go-inputs-v1" > go-inputs.tar
+tar -xf go-inputs.tar -C xui-center
+```
+
+在 NAS 从该目录按上文填写 `.env` 并执行 `docker compose build`。已有 macvlan 时使用上文的两文件命令。两种配置共用这份 Dockerfile。该版将项目内两个模块的六个文件交给构建上下文，Go 先从项目内标准文件代理读模块，其他依赖沿用 Go 官方代理。原生产脚本执行 npm、嵌入 SPA 和 Go 编译，Go 按原 `go.sum` 验证依赖，构建使用 `-mod=readonly`。原在线工程仍可从原管理员入口取得。
+
+| 模块 | 公开 Git 来源与固定提交 | 工程内 ZIP 的 SHA-256 |
+|---|---|---|
+| modernc.org/sqlite v1.54.0 | [现代 SQLite Go 模块源码](https://github.com/modernc-org/sqlite/tree/693ff386c68d2964fe40d2f3c0b6cd06630660c4) | `b5d588e7447aaf71d0366a721c82b8649a589c4b8e20b114727ca2be8b909059` |
+| modernc.org/libc v1.74.1 | [libc 公共镜像](https://github.com/go-ppc/libc/tree/7f6c23a10979fbb9e6f024c4735f51ead22f40b3) | `c3b4fefa48458e2745d33004222873922509f7e57b4d74418afad41883fe298a` |
+
+两份 Go 代理 `.info` 标明的上游为 GitLab cznic，对应提交与表中的公开树相同。发行 ZIP 从公开 Git 对象重新打包，sqlite 的两个嵌套模块有独立 go.mod，按原模块边界排除。两包的 1,850 和 4,164 项均核过原模块内容与文件名，含上游许可、第三方声明和测试文件自带的许可。原 ZIP 容器字节与本版分别识别，两个版本的内容 h1 均匹配原锁。工程与模块的读取权限各沿原来源。
+
+此前一次 NAS 默认 Compose 完成生产编译和 apt 依赖安装，取 Xray 26.11.9 的 `Xray-linux-64.zip` 时因现场出站限制而停止。四份官档已配齐，旧 v3 完整工程已完成默认整镜像构建、LAN 直访和同 data 重建。[完整工程与实测](https://github.com/wcyws/xui/issues/2318#issuecomment-7297967669)
+
+### 将已保存的配置应用到节点
+
+在「内核配置」核对目标节点、草稿版本和业务监听。如果提示缺少节点额度策略，到「节点」为该节点设置「节点额度 A（字节）」和计量方式，点「保存并同步策略」。在「客户端」核对已绑定成员的额度 B。[固定 v3 两条节点实测](https://github.com/wcyws/xui/issues/2318#issuecomment-7299141755)
+
+进入「部署应用」，选同一节点，点击一次「下发已保存配置」，记下新受理的任务 ID。点「刷新」查看该任务的阶段和结果。新开浏览器后，也可在「任务」按这个 ID 打开详情与日志，点「查看节点运行确认」，核对运行修订和 UTC 采集时间。
+
+固定程序在恢复后的独立配对上从已保存的 v3 执行了这个流程。点击前，中心最近应用为 `e442b1bf`，节点实际运行 `21a9a186`，监听回环。新任务 `4ef37ff8` 应用修订 `d5631c83`，节点 Xray 26.11.9 的实际业务监听切到草稿所存的 `172.30.218.8:24861`。新浏览器按原 ID 读回成功、6 条日志和同修订的运行确认。原启用成员、A/B 限制和四条已有贡献均已核对。[显式下发、原任务和实际监听](https://github.com/wcyws/xui/issues/2318#issuecomment-7268361444)
+
+### 从已应用版本导出 Xray 客户端
+
+在「客户端」选择已保存的成员，在「节点绑定」选择业务节点，点「导出静态链接」。配置来源选「最近已应用版本」，导出格式选「Xray 客户端 JSON」。选原绑定入站，填写从客户端实际可达的对外主机地址、入站端口和客户端本地 SOCKS 端口。点「预览静态链接」，展开「来源与观测记录」核对修订，再点「下载 xui-xray-client.json」。文件含该成员的连接凭据，请通过受控方式交给对应客户端。
+
+若选择已应用的 sing-box 修订，中心须保有原 Node 的最近应用指针、对应冻结修订、成员、绑定和当前资格；只取附件可在有原库和配钥的隔离中心操作，节点观测可显示未知。验证代理收发另需可达且运行该修订的节点。旧 .38 的 `7d81d015` 已由中心探针用生成的客户端取得 204，管理员从浏览器下载该修订仍待原保管方交入中心冷副本及配钥。[已应用来源、探针及实际下载范围](https://github.com/wcyws/xui/issues/2318#issuecomment-7285580732)
+
+恢复后下发的 v3 已从这里实际下载。展开的来源记录为 `d5631c83`；一次预览返回的内容与浏览器下载的 549 B 文件逐字节相同。该次手动填写的对外地址和端口取自中心保存的同一连接选择，另核节点实际监听和成员。导出页当时显示运行观察未知。[本次下载及来源记录](https://github.com/wcyws/xui/issues/2318#issuecomment-7270473539)
+
+在独立 LAN 客户系统上运行与该修订匹配的官方客户端，例如可使用 Xray 26.11.9 执行 `xray run -config xui-xray-client.json`。将业务应用的 SOCKS5 代理指向该系统的 `127.0.0.1` 和已填写的本地端口。回到中心「客户端」选择原成员，查看累计及对应节点的贡献水位。页面的运行观察可能显示未知，实际收发和中心固定目标检查各有自己的结果。
+
+恢复后的修订 `d5631c83` 已用上一步下载的原文件在两台独立 LAN 来宾间实测。官方客户端通过本地 SOCKS 向受控接收端提交一次请求，实际上传 7,168 B、收到 13,312 B，两端正文逐字节相同。在「节点」清单看该节点的业务用量，入／出分别增加 12,608／20,774 B，本周期按入出总量增加 33,382 B。在「客户端」选择原成员，其周期、历史及该节点贡献水位均增加上传 7,347 B、下载 13,427 B。两台来宾共用物理 NAS。该次实际运行及用户已核，页面的运行确认窗显示无效。[受控收发、两页时点及固定取版](https://github.com/wcyws/xui/issues/2318#issuecomment-7270718751)
+
+此前在修订 `e442b1bf` 上，用同一台 NAS 的两台独立 Linux 来宾，客户端通过临时单目标 LAN 路由访问原业务监听，对受控接收端实际发出 8,192 B、收回 12,288 B。使用其他 LAN 的管理员应填写自己网络中的可路由业务入站。此前的中心管理页直访发生在同一 NAS 的两个 macvlan 容器间。[客户端、接收端与原账实测](https://github.com/wcyws/xui/issues/2318#issuecomment-7256826803) · [管理页直访](https://github.com/wcyws/xui/issues/2318#issuecomment-7256629118)
+
+### 保存 sing-box 配置，核对当前运行版本
+
+打开业务节点的「内核配置」，选择 sing-box，核对「sing-box 目标版本」。在「sing-box 普通 VLESS」填写该节点可监听的 IP、端口、入站标签和直接出站标签，点「更新本地草稿」，再点「保存草稿」。重新打开该节点，核对已保存内核、目标版本、草稿版本和最近应用的修订。若沿用已有入站，在「客户端」核对原成员仍启用且仍绑定该入站。返回配置页，可分别点「校验已保存草稿」和「编译已保存草稿」查看官校结果、目标和实际成员映射。
+
+固定程序 `3aefe541` 在独立工作库中将同一成员的草稿从 v3 保存为 sing-box 1.14.6 v4。重开中心后，同版官方校验通过，编译结果含原成员。此时「最近应用的修订」仍指向上次真实下发的 Xray 修订。管理员要实际切换时，先核节点 ID、原 SSH 信任以及节点当前管理组件与已装内核的配对，另到「部署应用」点「下发已保存配置」。按新任务核节点实际运行修订，再在「运行总览」检查同一修订的管理行与代理行。本次现场只具备保存、重开、校验与编译的配对条件。[页面、配对及还场实测](https://github.com/wcyws/xui/issues/2318#issuecomment-7257045371)
+
+### 在新 Debian 节点选择 sing-box 初始化组件
+
+「接入 Debian 节点」使用 Xray 26.11.9 与节点组件 .3。需要 sing-box 时，在「节点 → 添加节点 → 创建凭据」保存新机自己的 SSH 凭据，填写名称、地址和 SSH 端口，点「创建节点」。打开该节点的管理页，点「测试 SSH 连接」，与新机独立核对主机指纹。在「初始化管理环境」选择内核类型 sing-box、内核版本 1.14.6、节点组件 `bootstrap-v0.1.7-pm07.24`，填写该节点可用的回环 API 地址。两项均可选时点「开始初始化」，按页面返回的原 Task ID 核安装阶段、管理进程和核心版本。
+
+固定 `3aefe541` 现场，新 Debian 12.15 的 SSH 测试通过。目录列出上述配对并显示“组件暂不可用”，流程停在选择版本处，尚无初始化 Task。节点此时仍可保存配置和成员。在「内核配置」保存该节点的业务入站，在「客户端」创建身份，选择同一节点、对应入站和「启用」，点「保存绑定」。本次同库同钥重开中心后，已存凭据再次登录成功，同一启用成员和入站绑定可回看，最近应用为空。[新节点、发行源与保存回访实测](https://github.com/wcyws/xui/issues/2318#issuecomment-7257306178)
+
+固定 v3 已从生产目录为同一节点取得 .24。初始化 Task `7c6a9d6c` 成功，节点新鲜快照和运行进程均核为 sing-box 1.14.6，原草稿 v2 的最近应用仍为空。[固定 v3 两条节点实测](https://github.com/wcyws/xui/issues/2318#issuecomment-7299141755)
+
+首次应用 sing-box 草稿前，在「内核配置」把「内核 API 地址」填为该节点已安装的回环地址并保存。原节点的 v2 此项为空，下发返回 HTTP 400；填入实际的 `127.0.0.1:29195` 后，v3 下发成功。管理员从应用修订 `30d7d530` 下载客户端配置，经该入站实际发送 7,168 B、收到 13,312 B。固定 Google HTTPS 检查在该修订上超时。[原 Task、客户端与节点和成员用量](https://github.com/wcyws/xui/issues/2318#issuecomment-7299337609)
+
 ### 手动 TCP 线路调优
 
 打开「系统运维」下的「系统维护」，找到「TCP 线路调优」，选已接入且已确认 SSH 身份的节点。选直连时填电脑下行、接收窗、至服务器的实测往返时间与丢包、服务器端口带宽、内存及拥塞算法。选中转时再填两台不同节点和各跳实测数据。如果预览提示两端为同一节点，改选其中一端，再预览。接收窗可以选未知。虚拟端口没有报告速率时，记录所用估值。
 
 点「预览线路九项参数」，核对目标 ID、地址、收发方向、限制因素和九项参数。程序中转要分别确认中转机与落地机；内核 DNAT 只有落地机可应用。选「核对并应用此节点」，核实后点「确认应用此节点」。记录返回的任务 ID。「排队中」表示中心已接受请求。点「读取线路任务结果」，展开「九项运行值与文件观察」核对运行前后值和文件核验结果；需要原始数据和日志时，点「查看线路任务」打开该 ID。旧 BBR/FQ/TFO 预设有自己的入口。
 
-要撤回该次更改，在「从原线路应用任务恢复」选同一节点，填刚才的应用任务 ID，点「核对原值与文件」，核对九项原值和文件原态后点「确认恢复此节点」。用新任务 ID 回看恢复结果及与原任务的关联。若页面报告部分完成、结果未知或有后续改动，先核原任务、节点现值和专用文件。[各拓扑实测与版本范围](workers/tcp-route-tuning.md#固定实现的独验与界面返修)
+比较线路时，选择目标内核支持的拥塞算法，先看预览的收发缓冲上限和九项参数，再决定是否应用。一次直连实测的带宽时延积分别为 11,036 B 和 16,166 B，两组都触及 4 MiB 下限。用当时可选的 CUBIC，两组九值和拟写文件完全相同，管理员停在预览。[两组预览与实际还场](https://github.com/wcyws/xui/issues/2318#issuecomment-7271181567)
+
+要撤回该次更改，在「从原线路应用任务恢复」选同一节点，填原应用任务 ID，点「核对原值与文件」。逐项核对该次应用前的九个运行值和专用文件原态（原本缺失，或有原文及 Base64）。可点「取消」退出；要恢复则点「确认恢复此节点」，用新任务 ID 查看恢复结果及关联的原应用。若结果为部分完成或未知，先核原任务、节点现值和文件。[各拓扑实测与版本范围](workers/tcp-route-tuning.md#固定实现的独验与界面返修)
+
+| 原节点与应用记录 | 管理员实际得到的结果 |
+|---|---|
+| 独立工作本用该节点九个真实原值建立了 420 B 专用试验文件。一次应用 `0957ef65` 后文件为 340 B。 | 按同节点的这次应用确认恢复，`db4318e2` 成功。独立读回九个原值，420 B 文件与应用前逐字节相同。[一次应用与恢复](https://github.com/wcyws/xui/issues/2318#issuecomment-7281318634) |
+| 较早的直连实测中，该节点原本没有专用文件，应用后写入 340 B。 | 按原应用确认恢复后，九值复原，专用文件回到缺失态。[原文件缺失的恢复](https://github.com/wcyws/xui/issues/2328#issuecomment-7252169557) |
+| 同一历史节点有两笔应用，分别用各自 ID 核对。 | 较早的 `82bfff9f` 因有后续调优返回 409。较新的 `11b9d5f0` 可预览原值和文件，管理员点了「取消」。遇到 409 时先查该节点的后续任务；两次不同实际设置后的连续撤回仍无现场实证。[两笔原应用的核对结果](https://github.com/wcyws/xui/issues/2318#issuecomment-7275430594) |
 
 ## 一键部署并在中文中心完成节点试用 #2269
 
@@ -256,13 +414,45 @@ docker rm xui-controller
 
 [#2133 Controller 恢复](../PM14/workers/controller-recovery.md)沿本部署合同运行：构建含此实现的正常 executable/镜像，目标保持自己的持久 DB 目录、原 SecretCodec key、listen/config 和所需 TLS PEM。上方 #2032 是历史镜像身份，新增能力须从当前源码正常构建。直接 Linux 与 Docker 的部署输入、固定官方代理检查客户端和系统 CA 依赖保持。
 
-在 System 的独立 Controller 区下载原 `.tar.gz`，不需要先选择 Node。包恰含 `controller.db`、`config.json`、`manifest.json`；完整 SQLite 包括身份/Binding/密文、账本水位/历史/周期、Task/log 和 migration identities。安全 effective config 与构建版本/依赖是来源说明，整包仍含敏感数据；不包含 SecretCodec key 或 TLS PEM 内容。
+1. 打开「系统维护 → 中心备份与恢复」，点「下载中心备份包」。记下附件的 SHA-256（`sha256sum <文件名>`），单独妥善保管配对的 `data/controller-key.b64`。附件包含 `controller.db`、`config.json`、`manifest.json`。完整 SQLite 含身份、绑定、凭据密文、账本、水位、历史、周期、Task/log 和 migration identities，按敏感文件保管。密钥和 TLS PEM 由目标部署另行提供。
+2. 若使用独立目标，先保全目标原数据、配钥及部署配置，使用与源兼容的程序。对一个**新建的空项目数据目录**，启动前将源中心的原钥放到目标项目 `./data/controller-key.b64`，目录权限 0700、配钥 0600，保证容器进程可读写自己的数据。目标沿用自己的监听和 TLS 配置。同库或同节点贡献身份只由一个中心活动写入；先停止源中心，再启动目标。
+3. 在目标同一页面点「选择原中心备份包」，选回刚才核过摘要的附件，点「预检备份包」。对照文件名、字节数、包时间、来源版本和**包内数据库** SHA-256，展开来源与目标部署配置。预检检查 SQLite 完整性、支持的 schema/migration identities 及全部 SSH/CF 密文，页面显示实际通过的行数。预检期间当前中心库和 Task 保持原状。
+4. 点「核对恢复影响」。所示时间点的中心身份、绑定、启停、额度及周期将生效，备份后的中心编辑和手动 B 清零会丢失，资格可能放宽或收紧。节点运行配置、本地 A/到期、累计计数及 ACME 状态保留。核对并接受这些影响后，点一次「确认恢复中心」，记下返回的完整 Task ID。切换期间连接可能中断，随后在 System 点「回读原恢复任务」或在 Tasks 打开同一 ID；关闭页面不取消已受理的恢复。
+5. 分别核对 `database_installed`、每个 Node 的补账结果和每个成员/节点的资格同步回执。在新浏览器会话回看原节点、客户端的启用绑定及该节点的配置草稿。一次实测的独立空中心恢复后原数据可见，原 Task 的节点补账仍为 `unknown`，成员资格在 `eligibility` 失败。该节点 SSH 可达，原本没有管理库。[固定成品的恢复实证](https://github.com/wcyws/xui/issues/2318#issuecomment-7266977210)
 
-先选择原包并预检，服务端实际检查 integrity、当前支持 schema/migration identities 和全部 SSH/CF 密文解密，预检不改当前 DB 或创建 Task。核对包时间、来源与目标配置及恢复影响后明确确认；服务端重新验同一原文件，202 仅为接受，沿原 Task ID 手动回读或打开 Tasks。短时切换断连不自动重发，关闭页面不取消已接受恢复。
+在另一份已有受管 Xray 节点的工作库中，启动中心前将三个登记的实际端点隔离。浏览器经 SSH 转发到来宾 Unix 套接字，再连中心回环端口。中心只有一条通向 `332c3564` 受管副本 `172.30.218.8:22` 的直连网段。登记 `177704a4` 的 `172.30.218.5:2222` 和 `712035df` 的 `10.1.2.5:22` 均无路由。对 40,635 B 的同一附件完成预检和一次确认后，原任务 `6373ad001de61cd9e31a930dc34fdd51` 显示中心库已安装，整体为 `failed/partial`。
+
+打开该任务的逐节点回执。受管副本的贡献显示 `complete`，有本次接收时间，`Updates=[]`。在「客户端」核成员原账和贡献水位：这次节点累计、中心终身和周期账、水位均为上行 18,238 B、下行 24,806 B，原来的三条贡献历史保留，新增为零。另两条登记均为 `unknown`、贡献为空。受管节点对启用成员的 1 GiB 策略返回 `saved=true`、`applicable`、`execution=complete`，执行修订为 `e442b1bf`。在新会话复核启用绑定、v3 草稿和运行总览中的 Xray 26.11.9。节点进程与修订已单独核过，运行确认窗的原结果为 `window_invalid`。两台原来宾和两项试用均已还场。[三登记恢复、逐项回执和取版命令](https://github.com/wcyws/xui/issues/2318#issuecomment-7267206857)
+
+若用较早的中心备份配较新的同一节点，可以在原恢复任务的逐节点 `Updates` 核对本次实际补入的字节，再到「客户端」选择原成员，对照周期、历史累计、该节点水位以及源记录和中心接收时间。本次从上述同一 40,635 B 附件恢复，目标节点已有后续用量。原任务 `b0481a1f75e472330b13c8c30821aa82` 安装了中心库并补入上传 7,339 B、下载 11,379 B。原三条历史保留，恢复后周期、历史和该节点水位均为 25,577／36,185 B。该行源时间为 03:29:50.163025416 UTC，入账时间为 03:46:26.017781133 UTC。
+
+同一任务随后将备份时点的成员资格同步到唯一绑定节点，显示已保存、可执行、执行完成。中心草稿 v3、最近应用 `e442b1bf`，节点继续运行 `21a9a186`。另两条登记无路由，整项显示「失败／部分完成」。管理员可在「任务记录」用受理时的完整 ID 重开，看到相同回执和空日志。[较旧中心配较新节点的实测和取版命令](https://github.com/wcyws/xui/issues/2318#issuecomment-7268226357)
 
 恢复排空旧 HTTP/SSE、Task、poll/B/proxy 与 SSH，保切换前一致原副本，关旧 DB 后保旧 main/WAL/SHM并安装、按目标配置重开及重建全部依赖。新库安装/重开失败保原件并报告；原服务同样无法重开时退出非0，在目标 DB 相邻 `controller-recovery-*` 内留 `restore-result.json` 及 cause。新服务 listener 失败会将同一 Task 改为 failed/unknown；正常重新启动可回读原记录。`retained_copy` 给出相对目标 DB 目录的原副本位置。
 
-备份中的中心身份/Binding/enabled/额度/周期重新成为权威，后续中心编辑与手动 B 清零丢失，备份后禁用者可能重新允许。先对全部 Node 纯补账，再运行原周期检查及 F12；重复贡献为零，离线/同步失败如实 partial/unknown。Node 当前运行配置、累计/source/A/到期及 ACME 保持，无隐式 Push/重置/重装。只支持当前兼容状态包；DD/Node restore 和全部历史 migration 恢复不在本能力内。独立亲验和实际命令/限制以原任务为准。
+新库先从全部 Node 拉当前累计补账，然后检查周期并按恢复策略同步资格。重复贡献的增量为零，离线或执行失败按实际回执显示 partial/unknown。只支持当前兼容状态包；DD/Node restore 和全部历史 migration 恢复不在本能力内。独立亲验和实际命令/限制以原任务为准。
+
+### 预检和恢复同一节点的自治备份
+
+打开「系统维护」，在「选择节点」选中原节点，核对「节点备份与恢复」显示的节点 ID 和 SSH 端点。点「选择原节点备份包」，选回这个节点原先下载的自治包，再点「预检节点备份包」。核对页面列出的目标 ID、包时间、内核、修订、完整 SHA-256 和成员数。展开「包成员、文件、来源和目标准备信息」可以查看详情。只核兼容性时，点「取消节点恢复」退出结果页。预检期间中心和节点都会暂存文件，中心须能用已保存的认证和主机信任连接原节点。
+
+本版选回 40,373,242 B 的原自治包，SHA-256 为 `e857a6337f353582d00bdedb01b7ec2aef9c43533dbb9305011f871dd848489f`。包时间为 2026-11-29 11:43:53 UTC，包内 Xray 修订为 `21a9a186`。在两个隔离网络空间中，中心只能连接原 Node `332c3564` 的工作副本。该节点收到同一摘要的文件并执行预检，HTTP 200，核过 1 个启用绑定的成员。临时文件已清理。取消前后，节点持续运行 `e442b1bf`，原 Task、绑定和成员累计上行 18,238 B、下行 24,806 B 均保持。该次操作结束于取消。[原文件、远端预检和取消记录](https://github.com/wcyws/xui/issues/2318#issuecomment-7267382530)
+
+要执行恢复，先核清工作目标及可还场的原件，确保同一贡献身份只有这个活动实例。同机恢复会停止当前运行。点「核对节点恢复影响」，核对目标、切点后的用量缺口、当前可读的 A 规则与周期，以及中心保留的身份、绑定和 B 账本。条件满足后勾选「已核对目标准备，并停用将被替代的旧实例」，点一次「确认恢复节点」。记下返回的完整 Task ID，点「回读原节点恢复任务」和「只读核对此次节点恢复」。连接中断时从 Tasks 打开同一 ID 查看事件和实际状态。
+
+固定程序在同机可读的工作副本上恢复该包，原 Task `7e79e96ceedacf5749003215ff4b9082` 成功。实际回执显示旧 Agent、handler、owner、数据库均已退出或排空，已安装节点库及恢复关联。四类累计保全，节点运行包内修订 `21a9a186`，中心最近应用仍为 `e442b1bf`。当时 A 为 3 GiB、成员 B 为 1 GiB，首次配置允许该成员。节点回环上的同修订客户端在恢复后成功收发，简中「客户端」页读回成员周期、历史及该节点水位从 18,238／24,806 B 增至 25,577／36,185 B。原来的三条贡献保留。运行观察仍显示 `window_invalid`。[原 Task、采集切点、实际资格和新增量](https://github.com/wcyws/xui/issues/2318#issuecomment-7267952124)
+
+### 手动整盘重装
+
+需要替换操作系统时，先确认来宾确实从目标整盘引导，已在机外取得可还原的关机基线，并从来宾实测安装器的定位请求和 Debian HTTPS 可达。在「系统维护 → 重装节点系统」选择已保存的 Node，核对 Debian、整盘、本机 API 和 Xray 26.11.9 对应的节点发行 `v0.1.7-pm07.3`。点「核对重装影响」，核 SSH 主机钥、早期备份、最终冻结包和恢复影响。可以先取消；决定清空目标盘后再明确确认一次，记下完整 Task ID，用「回看原 DD 任务」核各阶段和最终包摘要。[同节点自治备份的预检与恢复](#预检和恢复同一节点的自治备份)
+
+固定 v3 已在一块 10 GiB 启动盘上完成 Debian 12 重装。新持久根上已清除旧系统工作目录和旧 Xray 程序。安装器与最终系统的主机钥各有变化，等最终系统启动后，先从机外核对主机钥，再到「节点」核对并确认、重新测试 SSH；回「系统维护」显式继续原 DD。根 Task `a55ced46` 和续 Task `fb7cab02` 使用同一安装 ID。续任务完成六个阶段，同一 Node 恢复最终冻结包的 9 项 XUI 文件和原业务修订。实测客户端上传 7,168 B、下载 13,312 B，节点与中心均记入成员用量。首次现场因来宾 DNS 故障停在准备阶段的记录另存。[新系统、恢复、限制、流量与还场](https://github.com/wcyws/xui/issues/2330#issuecomment-7306582146) · [首次 DNS 失败](https://github.com/wcyws/xui/issues/2330#issuecomment-7305175876) · [早先的清单失败与旧版实证](https://github.com/wcyws/xui/issues/2318#issuecomment-7285580732)
+
+### 恢复后重新下载和核对节点包
+
+重新打开中心后，在「任务记录」按恢复时返回的完整 ID 核对目标、状态和日志。到「系统维护」选中同一节点，点「下载节点备份包」并单独保管下载文件。在同一面板选回该文件并预检，核对节点、包时间、修订、摘要和成员数。点「取消节点恢复」会关闭结果和确认入口，所选文件仍留在页面。
+
+本次原恢复任务和两条日志可从新浏览器回看。恢复后新包为 40,373,658 B，摘要以 `a7c6d411` 开头。包内保有已装的 `21a9a186`、原恢复关联和全部四类累计，成员上传／下载为 25,577／36,185 B。备份短暂停止并重启了 Xray。该文件预检核对了 1 个成员，取消后中心保留 v3 草稿、最近应用 `e442b1bf`、原 9 个任务、27 条日志及四条贡献。[原任务、实际切点与新包核对](https://github.com/wcyws/xui/issues/2318#issuecomment-7268087280)
 
 ## Linux executable
 

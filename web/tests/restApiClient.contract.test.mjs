@@ -28,7 +28,7 @@ try {
     ] };
     response(catalog);
     assert.deepEqual(await restApiClient.listCommandTemplates(), { ok: true, value: catalog.templates });
-    assert.deepEqual(calls, [['/api/v1/system/command-templates', { method: 'GET', redirect: undefined }]]);
+    assert.deepEqual(calls, [['/api/v1/system/command-templates', { method: 'GET' }]]);
     response({ templates: [
       { ...catalog.templates[0], parameters: [{ ...catalog.templates[0].parameters[0], extra: true }, catalog.templates[0].parameters[1]] },
       catalog.templates[1],

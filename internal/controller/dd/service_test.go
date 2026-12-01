@@ -14,12 +14,16 @@ import (
 )
 
 const confirmedDD = `{"os_version":"13","target_disk":"/dev/vda","bootstrap":{"node_release":"v0.1.5","core":{"type":"xray","version":"26.9.9","api_address":"127.0.0.1:10085"}},"confirm":true}`
+const firstContactDD = `{"os_version":"13","target_disk":"/dev/vda","bootstrap":{"node_release":"v0.1.7-pm07.3","core":{"type":"xray","version":"26.11.9","api_address":"127.0.0.1:10085"}},"confirm":true}`
 
 func TestDDStrictConfirmationWire(t *testing.T) {
 	for _, version := range []string{"26.7.28", "26.9.9"} {
 		if _, err := ParseOptions([]byte(strings.ReplaceAll(confirmedDD, "26.9.9", version))); err != nil {
 			t.Fatal(err)
 		}
+	}
+	if _, err := ParseOptions([]byte(firstContactDD)); err != nil {
+		t.Fatal(err)
 	}
 	for _, raw := range []string{
 		`null`, `{}`, confirmedDD + ` {}`, strings.Replace(confirmedDD, `"confirm":true`, `"confirm":false`, 1),
@@ -31,6 +35,9 @@ func TestDDStrictConfirmationWire(t *testing.T) {
 		strings.Replace(confirmedDD, `"type":"xray"`, `"type":"other"`, 1), strings.Replace(confirmedDD, `"version":"26.9.9"`, `"version":"other"`, 1),
 		strings.Replace(confirmedDD, `"version":"26.9.9"`, `"version":"26.9.9","version":"26.9.9"`, 1),
 		strings.Replace(confirmedDD, `"confirm":true`, `"confirm":true,"script":"reboot"`, 1),
+		strings.Replace(firstContactDD, "v0.1.7-pm07.3", "v0.1.7-pm07.2", 1),
+		strings.Replace(firstContactDD, "v0.1.7-pm07.3", "v0.1.6", 1),
+		strings.Replace(firstContactDD, `"node_release":"v0.1.7-pm07.3"`, `"node_release":"v0.1.7-pm07.3","retry_of":"old"`, 1),
 	} {
 		if _, err := ParseOptions([]byte(raw)); err == nil {
 			t.Fatalf("accepted invalid wire %s", raw)

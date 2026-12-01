@@ -7,6 +7,7 @@ import (
 	"crypto/ed25519"
 	"crypto/rand"
 	"crypto/sha256"
+	"database/sql"
 	"encoding/base64"
 	"encoding/binary"
 	"encoding/hex"
@@ -19,6 +20,7 @@ import (
 	"net/http/httptest"
 	"net/url"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"reflect"
 	"regexp"
@@ -31,12 +33,19 @@ import (
 	"github.com/pkg/sftp"
 	"github.com/wcyws/xui/internal/contracts/command"
 	contracttask "github.com/wcyws/xui/internal/contracts/task"
+	"github.com/wcyws/xui/internal/controller/app/spa"
 	"github.com/wcyws/xui/internal/controller/backup"
 	"github.com/wcyws/xui/internal/controller/bootstrap"
+	"github.com/wcyws/xui/internal/controller/clients"
+	"github.com/wcyws/xui/internal/controller/credentials"
 	"github.com/wcyws/xui/internal/controller/dd"
 	"github.com/wcyws/xui/internal/controller/nodes"
+	storeclients "github.com/wcyws/xui/internal/controller/store/clients"
 	storecore "github.com/wcyws/xui/internal/controller/store/core"
+	storenodes "github.com/wcyws/xui/internal/controller/store/nodes"
 	storetasks "github.com/wcyws/xui/internal/controller/store/tasks"
+	storetraffic "github.com/wcyws/xui/internal/controller/store/traffic"
+	"github.com/wcyws/xui/internal/controller/traffic"
 	"github.com/wcyws/xui/internal/node/events"
 	"golang.org/x/crypto/ssh"
 )
@@ -52,6 +61,240 @@ type ddLocalInput struct {
 	Evidence          string            `json:"evidence_directory"`
 	OriginalInstaller *dd.Reference     `json:"original_installer,omitempty"`
 	CancelArtifact    bool              `json:"cancel_artifact,omitempty"`
+}
+
+// The real SPA, public resolver, production HTTP and Dispatcher use a fresh
+// database. Only the remote disk, export/freeze replies and installer are an
+// isolated SSH/SFTP peer. No test command is executed on an actual Node.
+func TestDDReinstallFirstContactBrowser(t *testing.T) {
+	path := os.Getenv("XUI_DD_FIRST_CONTACT_INPUT")
+	if path == "" {
+		t.Skip("set XUI_DD_FIRST_CONTACT_INPUT to a new isolated DB and the complete development packages")
+	}
+	var input struct {
+		ddLocalInput
+		BrowserInput string                    `json:"browser_input"`
+		Oracle       string                    `json:"browser_oracle"`
+		Module       string                    `json:"playwright_module"`
+		Chrome       string                    `json:"chromium"`
+		Member       clients.GlobalClient      `json:"member"`
+		Binding      clients.NodeClientBinding `json:"binding"`
+	}
+	raw, err := os.ReadFile(path)
+	if err != nil || json.Unmarshal(raw, &input) != nil || input.Database == "" || input.KeyFile == "" || input.Evidence == "" {
+		t.Fatal("external isolated input required")
+	}
+	f, err := os.OpenFile(input.Database, os.O_WRONLY|os.O_CREATE|os.O_EXCL, 0600)
+	if err != nil {
+		t.Fatal("expected new development database:", err)
+	}
+	if err := f.Close(); err != nil {
+		t.Fatal(err)
+	}
+	ctx, cancel := context.WithTimeout(t.Context(), 3*time.Minute)
+	defer cancel()
+	cfg := ControllerConfig{DatabasePath: input.Database, DatabaseBusyTimeout: 5 * time.Second, SecretKeyFile: input.KeyFile}
+	db, err := OpenControllerDB(ctx, cfg)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer db.Close()
+	if _, err := RunControllerMigrations(ctx, db); err != nil {
+		t.Fatal(err)
+	}
+	codec, err := LoadControllerSecretCodec(cfg)
+	if err != nil {
+		t.Fatal(err)
+	}
+	web, err := spa.NewHandler()
+	if err != nil {
+		t.Fatal(err)
+	}
+	fixture := ddStartLocalSSH(t, input.NodeID, input.Early, input.Final)
+	fixture.releaseOnce.Do(func() { close(fixture.release) })
+	start := func(database *sql.DB, secret credentials.SecretCodec) (*Controller, *ddLocalHTTPServer, func()) {
+		t.Helper()
+		server := &ddLocalHTTPServer{ready: make(chan struct{})}
+		c, err := BuildController(Dependencies{DB: database, SecretCodec: secret, SPA: web, HTTPServer: server, NodePollingScheduler: &buildControllerScheduler{}})
+		if err != nil {
+			t.Fatal(err)
+		}
+		run, stop := context.WithCancel(ctx)
+		done := make(chan error, 1)
+		go func() { done <- StartController(run, c) }()
+		select {
+		case <-server.ready:
+		case err := <-done:
+			t.Fatal(err)
+		case <-ctx.Done():
+			t.Fatal(ctx.Err())
+		}
+		return c, server, sync.OnceFunc(func() {
+			stop()
+			if err := <-done; err != nil {
+				t.Error(err)
+			}
+		})
+	}
+	c, server, stop := start(db, codec)
+	defer stop()
+	host, portText, _ := net.SplitHostPort(fixture.listener.Addr().String())
+	port, _ := strconv.Atoi(portText)
+	cred, err := c.Services.CredentialCreator.CreateCredential(ctx, credentials.CreateCredentialInput{Name: "DD developer peer", Type: credentials.CredentialKindPassword, Username: "root", Secret: []byte("local-dd-fixture-only")})
+	if err != nil {
+		t.Fatal(err)
+	}
+	tx := storecore.NewTransactor(db)
+	if _, err := storenodes.NewRepository(db, tx).Create(ctx, nodes.Node{ID: input.NodeID, Alias: "DD developer peer", Host: host, SSHPort: port, CredentialID: cred.ID}); err != nil {
+		t.Fatal(err)
+	}
+	clientRepo := storeclients.NewRepository(db, tx)
+	if _, err := clientRepo.Create(ctx, input.Member); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := clientRepo.UpsertBinding(ctx, input.Binding); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := storetraffic.NewRepository(db).PutClientPolicy(ctx, traffic.GlobalClientPolicy{ClientID: input.Member.ID, Enabled: false}); err != nil {
+		t.Fatal(err)
+	}
+	// The production SSH test records the first key for the fresh saved Node.
+	if _, err := c.Services.NodeSSHTester.TestNodeSSH(ctx, input.NodeID); err != nil {
+		t.Fatal(err)
+	}
+	trust, err := c.nodeRepository.ReadSSHTrust(ctx, input.NodeID)
+	if err != nil || !trust.Confirmed {
+		t.Fatalf("first SSH trust was not confirmed: %v", err)
+	}
+	save := func(name string, data []byte) {
+		t.Helper()
+		if err := os.WriteFile(filepath.Join(input.Evidence, name), data, 0600); err != nil {
+			t.Fatal(err)
+		}
+	}
+	browser := func(server *ddLocalHTTPServer, mode, request, oracle string) {
+		t.Helper()
+		cmd := exec.CommandContext(ctx, "node", "../../../tools/verification/dd-reinstall.browser.mjs",
+			"--base", server.server.URL, "--mode", mode, "--input", request, "--oracle", oracle, "--out", input.Evidence,
+			"--module", input.Module, "--chrome", input.Chrome)
+		output, err := cmd.CombinedOutput()
+		save(mode+"-runner.log", output)
+		if err != nil {
+			t.Fatalf("%s: %v\n%s", mode, err, output)
+		}
+	}
+	count := func(database *sql.DB) int {
+		t.Helper()
+		var n int
+		if err := database.QueryRowContext(ctx, "SELECT count(*) FROM tasks").Scan(&n); err != nil {
+			t.Fatal(err)
+		}
+		return n
+	}
+	calls := fixture.calls()
+	wrong := input.Options
+	wrong.Bootstrap.NodeRelease = "v0.1.7-pm07.2"
+	body, _ := json.Marshal(wrong)
+	post, err := http.Post(server.server.URL+"/api/v1/nodes/"+url.PathEscape(input.NodeID)+"/dd", "application/json", bytes.NewReader(body))
+	if err != nil {
+		t.Fatal(err)
+	}
+	raw, err = io.ReadAll(post.Body)
+	post.Body.Close()
+	if err != nil {
+		t.Fatal(err)
+	}
+	save("wrong-pair-response.json", raw)
+	save("wrong-pair-request.json", body)
+	if post.StatusCode != http.StatusBadRequest || count(db) != 0 || fixture.calls() != calls {
+		t.Fatalf("mismatched release reached DD admission: %d, %s", post.StatusCode, raw)
+	}
+	browser(server, "cancel", input.BrowserInput, input.Oracle)
+	if count(db) != 0 {
+		t.Fatal("cancel created a Task")
+	}
+	browser(server, "confirm", input.BrowserInput, input.Oracle)
+	raw, err = os.ReadFile(filepath.Join(input.Evidence, "browser-confirm-admission.json"))
+	var accepted struct{ Data contracttask.Task }
+	if err != nil || json.Unmarshal(raw, &accepted) != nil || accepted.Data.ID == "" {
+		t.Fatal("browser 202 did not supply the original Task ID")
+	}
+	t.Logf("browser 202 node=%s Task=%s", input.NodeID, accepted.Data.ID)
+	var terminal contracttask.Task
+	for {
+		terminal, err = c.Services.TaskReader.GetTask(ctx, accepted.Data.ID)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if terminal.Status == contracttask.StatusFailed || terminal.Status == contracttask.StatusSuccess {
+			break
+		}
+		select {
+		case <-ctx.Done():
+			t.Fatal(ctx.Err())
+		case <-time.After(25 * time.Millisecond):
+		}
+	}
+	raw, err = json.Marshal(terminal)
+	if err != nil {
+		t.Fatal(err)
+	}
+	save("original-terminal-task.json", raw)
+	var result dd.Result
+	if err := json.Unmarshal(terminal.Payload, &result); err != nil {
+		t.Fatal(err)
+	}
+	a := result.Attempts
+	if terminal.Status != contracttask.StatusFailed || terminal.Phase != "prepare" || result.Outcome != "unknown" ||
+		result.RootTaskID != accepted.Data.ID || result.Options != input.Options || result.InstallationID == "" ||
+		result.FinalPackage == nil || result.FinalPackage.SHA256 != fixture.finalSHA || result.FinalSystem != nil ||
+		result.Management.NodeRelease != input.Options.Bootstrap.NodeRelease ||
+		!a.Capture.Completed || !a.Freeze.Completed || !a.Prepare.Attempted || a.Prepare.Completed ||
+		a.Reboot.Attempted || a.Bootstrap.Attempted || a.Restore.Attempted || fixture.prepares() != 1 || count(db) != 1 {
+		t.Fatalf("unexpected production result: %s", terminal.Payload)
+	}
+	stop()
+	if err := db.Close(); err != nil {
+		t.Fatal(err)
+	}
+	fixture.mu.Lock()
+	beforeReopen := [3]int{len(fixture.commands), fixture.sftpReads, fixture.sftpWrites}
+	fixture.mu.Unlock()
+	reopenedDB, err := OpenControllerDB(ctx, cfg)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer reopenedDB.Close()
+	reopenedCodec, err := LoadControllerSecretCodec(cfg)
+	if err != nil {
+		t.Fatal(err)
+	}
+	_, reopened, stopReopened := start(reopenedDB, reopenedCodec)
+	defer stopReopened()
+	readInput, _ := json.Marshal(map[string]any{"scenario": "first-contact-readback", "node_id": input.NodeID, "task_ids": []string{terminal.ID}})
+	readOracle, _ := json.Marshal(map[string]any{"scenario": "first-contact-readback", "node_id": input.NodeID, "tasks": map[string]json.RawMessage{terminal.ID: raw}})
+	save("readback-input.json", readInput)
+	save("readback-oracle.json", readOracle)
+	browser(reopened, "readback", filepath.Join(input.Evidence, "readback-input.json"), filepath.Join(input.Evidence, "readback-oracle.json"))
+	fixture.mu.Lock()
+	commands := append([]string(nil), fixture.commands...)
+	sftpReads, sftpWrites := fixture.sftpReads, fixture.sftpWrites
+	fixture.mu.Unlock()
+	counts := [3]int{len(commands), sftpReads, sftpWrites}
+	taskCount := count(reopenedDB)
+	observations, err := json.Marshal(map[string]any{"ssh_commands": commands, "command_and_sftp_counts_before_reopen": beforeReopen, "command_and_sftp_counts_after_readback": counts, "tasks": taskCount})
+	if err != nil {
+		t.Fatal(err)
+	}
+	save("loopback-observations.json", observations)
+	if taskCount != 1 || sftpReads != beforeReopen[1] || sftpWrites != beforeReopen[2] {
+		t.Fatal("readback created another Task or transferred a Node file")
+	}
+	for _, command := range commands[beforeReopen[0]:] {
+		if strings.HasPrefix(command, "xnode state ") || command == "/bin/sh -s" || strings.HasPrefix(command, "systemctl reboot") {
+			t.Fatalf("readback issued a DD command: %s", command)
+		}
+	}
 }
 
 // A real composed Controller executes its normal HTTP DD handler and single

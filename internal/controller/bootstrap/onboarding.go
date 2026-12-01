@@ -89,6 +89,9 @@ func (s *Service) Onboard(ctx context.Context, host, password string) (contractt
 //go:embed onboarding-sshd.sh
 var onboardingSSHD string
 
+//go:embed onboarding-system-bus.sh
+var onboardingSystemBus string
+
 func (s *Service) HandleOnboarding(ctx context.Context, task contracttask.Task) error {
 	value, ok := s.pending.LoadAndDelete(task.ID)
 	if !ok {
@@ -136,6 +139,26 @@ func (s *Service) HandleOnboarding(ctx context.Context, task contracttask.Task) 
 		}
 		result.Management = "failed"
 		return fail(detail, err)
+	}
+	// This is preparation for a fresh install. Explicit download recovery
+	// stays bound to its original plan and prerequisites.
+	if input.recovery == nil {
+		out, err = initial.Run(ctx, node.ID, "/bin/sh -s", []byte(onboardingSystemBus))
+		if err != nil {
+			detail := "系统总线准备未完成，请核对节点状态。"
+			switch out.ExitCode {
+			case 43:
+				detail = "更新 Debian 软件包索引失败，无法准备系统总线。"
+			case 44:
+				detail = "安装 Debian dbus 软件包失败。"
+			case 45:
+				detail = "启动 Debian 系统总线服务失败。"
+			case 46:
+				detail = "无法通过系统总线读取已加载的 systemd 单元。"
+			}
+			result.Management = "failed"
+			return fail(detail, err)
+		}
 	}
 	if err := save("management", 15); err != nil {
 		return err

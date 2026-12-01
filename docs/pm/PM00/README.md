@@ -2,6 +2,12 @@
 
 ## 当前任务 · 固定 Compose 中文中心 #2318
 
+本轮交付入口为主仓的 [v4 完整 Compose 工程](https://github.com/wcyws/xui/releases/tag/pm00-2318-compose-v4)，含 #2250 命令模板、#2335 主仓发行解析及 #2331 首接准备、DD 配对。下载、校验、构建、中心地址和恢复步骤见[部署说明](CONTROLLER_DEPLOYMENT.md#从源码构建-macvlan-中心)。
+
+上一版 v3 的完整 Compose 工程中，四份官方核心归档和 Go 模块输入已配齐。PM 用该工程在 NAS 官方 Docker 上完成默认构建，独立 LAN 浏览器直访容器 80 端口，在「系统维护」保存快捷命令。换容器后，新浏览器通过原项目 data 和配钥读回同一条命令。同一中心从简中页面通过一次 IP/密码接入空 Debian 12.15，自动安装 Xray 26.11.9 与节点组件 .3，验专钥并关闭密码登录。再次替换中心后，新浏览器留空密码，从原节点成功执行 SSH 测试。部署说明还提供节点认证编辑、备份恢复、手动整盘重装和客户端下载入口。[完整工程](https://github.com/wcyws/xui/releases/tag/pm00-2318-compose-v3) · [部署说明](CONTROLLER_DEPLOYMENT.md#从源码构建-macvlan-中心) · [构建及回访](https://github.com/wcyws/xui/issues/2318#issuecomment-7297967669)
+
+发行工程 v1 将两份可从公开 Git 源重建的 Go 模块交给普通 Compose 构建。当时 NAS 已完成生产 Go 编译；后续 v3、v4 完整工程已配齐四份官方原档。原程序、两种网络配置和整套管理员流程沿用 #2318。[固定工程配套及分项结果](CONTROLLER_DEPLOYMENT.md#含固定-go-模块输入的工程-v1)
+
 PM00 直属 SUPERVISOR，是从双核源码到管理员实际操作的集成人。管理员从固定项目 build，设 LAN 地址和时区，在另一台 LAN 设备打开容器 IP 的 80 端口。在页面首次输入节点 IP 和密码，中心验证新的管理密钥；以后通过同一节点回访，编辑地址、端口或密码，并从中文 UI 手动运行 DD、按线路预览和应用 TCP、导出备份及预检恢复。双核心的配置、实际下发、代理与来源修订均随整套中心验收。[主任务](https://github.com/wcyws/xui/issues/2318) · [用户原话](../../archive/2026-11-21_USER_RESUME_AUTONOMY.md#11-月-29-日上午的部署接入与持久化)
 
 固定 Compose 与持久化已合入 [PR #2321](https://github.com/wcyws/xui/pull/2321)。源自 .38 的双核与 main 的 Dashboard、探针界面在 `bbb397e3` 合成。PM 在两代 NAS 容器与独立 LAN 浏览器核过同一数据、节点凭据与真实 SSH。原首段 Worker 已验收归档。[构建与重建实证](workers/macvlan-compose.md)
@@ -10,9 +16,45 @@ PM00 直属 SUPERVISOR，是从双核源码到管理员实际操作的集成人�
 
 第一份配对保留了两类下载失败。旧 Task `ea229c4a` 缺少接入时的原凭据 ID 和公钥指纹，管理页可回看详情、编辑和复核，继续安装实际返回 409，无 SSH 或新 Task。另一个新 Node `332c3564` 的首接 `112d2f7d` 在同一事务保存了原绑定，随后真实下载失败。管理员核对两种认证后另点继续，`068f7628` 沿原计划和原专用钥完成目标自下载、校验、安装、新 SSH 验钥、收紧及免输回访。两项现场使用固定 `b0860eee` 的测试镜像和临时 LAN 映射。[旧失败](https://github.com/wcyws/xui/issues/2326#issuecomment-7251114235) · [新操作与还场](https://github.com/wcyws/xui/issues/2326#issuecomment-7251235813)
 
+固定 `3aefe541` 已在正常 System 从有节点/成员的源中心下载 9,060 B，使用外部原配钥在同版独立空中心选回同一文件。只读预检通过，一次明确恢复的原 Task `691ffff7620609bb0b46d80ba31f16b6` 安装了时间点中心库，最终为 `failed/partial`。新会话的三个页面读回原 Node、v2 草稿和启用绑定，原 ECDSA 信任与节点公钥吻合。节点 SSH 可达，但没有管理库，补账 `unknown`；成员资格停在 `eligibility`，无逐节点执行回执。[同文件、原 Task 与恢复后读回](https://github.com/wcyws/xui/issues/2318#issuecomment-7266977210)
+
+已有账的 NAS 项目缺配钥时，生产 Compose 入口提示恢复 `/data/controller-key.b64` 并以 1 退出，原库和两份恢复历史文件逐字节保存。隔离三个登记后，在同一容器放回正确原钥，新简中浏览器读回原三节点、启用成员、累计及水位 32,924／49,612 B、v3 与最近应用修订 `d5631c83`，以及原下发的 6 条日志和原部分恢复的空日志。停机库逐行核对了五笔贡献及原 10 个任务／31 条日志。镜像沿用固定程序和已核 Alpine 运行层。[部署操作与分版实证](https://github.com/wcyws/xui/issues/2318#issuecomment-7271519650)
+
+同一有账节点的真实 SSH 端口变更后，简中编辑保留原 Node 和凭据。独立核实主机指纹、确认新端点后，原专钥登录成功，密码连接返回对端未提供。新浏览器免输回访读回同一节点、五笔原账的水位、v3 和两份原任务。SSH 监听及登记恢复到 22，两处试用均已复核。[分项认证、取版和还场](https://github.com/wcyws/xui/issues/2318#issuecomment-7272124463)
+
+固定程序在另一个已受管的 Xray 配对上正常导出 40,635 B，并从同一文件恢复到独立空中心。启动中心前已隔离三个登记，浏览器经 Unix 套接字转发到中心回环，唯一可达的是 `332c3564` 的工作副本。原 Task `6373ad001de61cd9e31a930dc34fdd51` 已安装中心库。该节点的累计、中心原账与水位均为 18,238／24,806 B，F11 完成、增量为零。F12 核准原绑定成员，节点已保存并完成执行。另两条登记的贡献为 unknown，整项为 failed/partial。新会话读回启用绑定、v3 与运行修订 `e442b1bf`。现场已归还。[三登记的端点与恢复回执](https://github.com/wcyws/xui/issues/2318#issuecomment-7267206857)
+
+固定程序的「系统维护 → 节点备份与恢复」已从原 Node `332c3564` 的独立副本预检 40,373,242 B 的原自治包。页面提交的文件、中心暂存和节点收件的 SHA-256 均为 `e857a633…`。节点实际执行预检并清理临时文件，返回兼容，包内修订 `21a9a186`、1 个成员。管理员取消后，原 8 个 Task、25 条日志、启用绑定、运行修订 `e442b1bf` 和成员原账及水位 18,238／24,806 B 保持。实际节点导入见下方同机恢复记录。DD 最终包仍待验证。[节点预检步骤和取版](https://github.com/wcyws/xui/issues/2318#issuecomment-7267382530)
+
 首库 System 有三份独立记录。10,266 B 同文件预检后取消，包内来源与构建源码有差异。10,267 B 来源核准后明确恢复一次，`c001176e` 已装库，终态 failed/partial，两节点贡献 unknown。默认 Compose 从 `3ca844e6` 构建后下载 11,169 B 并选回同一文件预检，来源修订、库摘要及两行密文验证均吻合。[预检取消](https://github.com/wcyws/xui/issues/2318#issuecomment-7250737939) · [明确恢复](https://github.com/wcyws/xui/issues/2318#issuecomment-7250856952) · [默认 Compose 预检](https://github.com/wcyws/xui/issues/2318#issuecomment-7251043832)
 
-同节点恢复与 Compose 来源修订在 `0bd6ee2f` 集成。[部署说明](CONTROLLER_DEPLOYMENT.md#从源码构建-macvlan-中心)给出固定源码取得和管理页操作。手动 TCP 已在固定 `6ce9aff4` 的两台节点上逐端验证应用、按原 Task 恢复和还场；`5e3ff143` 的内嵌页面已核同节点中文纠正提示及零写、八个原任务的类别和阶段、payload 和日志。四端实证与开发缺键失败见[线路调优合同](workers/tcp-route-tuning.md#固定实现的独验与界面返修)。[唯一 PR](https://github.com/wcyws/xui/pull/2329)承接产品集成。手动 DD、UI 导入导出、公共简中 UI、双稳定核正常 Save 与显式 Push 后的实际运行修订及同修订代理，以及整套固定项目默认 Compose 与独立 LAN 浏览器验证，继续由本岗沿 [#2318](https://github.com/wcyws/xui/issues/2318) 独验。
+同节点恢复与 Compose 来源修订在 `0bd6ee2f` 集成。[部署说明](CONTROLLER_DEPLOYMENT.md#从源码构建-macvlan-中心)给出固定源码取得和管理页操作。手动 TCP 已在固定 `6ce9aff4` 的两台节点上逐端验证应用、按原 Task 恢复和还场；`5e3ff143` 的内嵌页面已核同节点中文纠正提示及零写、八个原任务的类别和阶段、payload 和日志。四端实证与开发缺键失败见[线路调优合同](workers/tcp-route-tuning.md#固定实现的独验与界面返修)。[唯一 PR](https://github.com/wcyws/xui/pull/2329)承接产品集成。正常 Nodes 首接在 Debian 12.15 自动安装缺失的系统总线，成功读取已加载的单元。管理安装在发行解析阶段停止；该节点保存草稿成功，显式 Push 任务在上传阶段失败，运行修订为空。[首接、保存与下发实证](https://github.com/wcyws/xui/issues/2318#issuecomment-7255940796) 在较早已安装的 Xray 节点上，运行总览读取了同一已应用修订，管理已就绪，手动代理检查因运行状态未获确认而失败。同修订的官方客户端在节点回环经 VLESS 上传 8,192 B、收到 12,288 B，独立接收端与节点计量均已核对。[中心检查与同机实际收发](https://github.com/wcyws/xui/issues/2318#issuecomment-7256120817) 在另一个可还原副本中，管理员从入站基础设置保存可路由的业务监听，再单独下发。新修订实际运行且成员获准，中心从运行总览连到该入站；节点因固定 HTTPS 目标的现场 DNS 地址命中 Xray 默认规则而阻止出站。相同修订从中心网络到独立隔离接收端实际收发成功，节点成员累计与中心水位一致。[正常保存、应用及两段网络实测](https://github.com/wcyws/xui/issues/2318#issuecomment-7256317355) 手动 DD 的[首接配对合同](workers/first-contact-dd.md)和[实施任务 #2330](https://github.com/wcyws/xui/issues/2330)覆盖当前 Xray 26.11.9／v0.1.7-pm07.3 的正常选择、回看、生产准入和完整包匹配。本配对的整盘恢复、整套导入导出和双稳定各自运行修订与中心代理，继续由本岗沿 [#2318](https://github.com/wcyws/xui/issues/2318) 独验。
+
+固定成品的手动 TCP 直连页面已对照两组实际线路。两次估算均触及缓冲下限，当前节点可用的 CUBIC 产生相同九值，均止于预览。已独立核回该机的关机快照恢复、原九值及文件状态。从第二次原应用任务恢复非空专用文件仍待两种确实不同的可应用设置。[实测与边界](https://github.com/wcyws/xui/issues/2318#issuecomment-7271181567)
+
+固定 `3aefe541` 的生产中心在 NAS 官方 Docker 的 macvlan 地址运行。管理员在同一物理 NAS 的独立 Debian 12.15 来宾中用 Chrome 153 直接打开容器 80 端口，两个简中页面返回 200。在「系统维护」保存「查看系统盘可用空间」快捷命令；替换容器并沿用项目 `./data:/data`、原库和配对钥后，新浏览器从列表和编辑框读回同一记录与命令。此前 devbox 和中心使用同一 NAS 的两个 macvlan 容器，也已实测两页直访。两次中心均由本版程序与已核官方 Alpine/客户端层另行构建；该次未运行默认 Dockerfile。固定 v3 默认构建及回访见本节开头。[独立来宾、保存与重建回访](https://github.com/wcyws/xui/issues/2318#issuecomment-7266582314) · [固定源码与先前两容器实证](https://github.com/wcyws/xui/issues/2318#issuecomment-7256629118)
+
+固定中心的「客户端」页已从原 Push 对应的已应用修订 `e442b1bf` 下载 Xray JSON。另一独立 LAN 来宾运行官方 Xray 26.11.9，经实际入站向受控接收端上传 8,192 B、下载 12,288 B，两端正文一致。两来宾同属一台物理 NAS。原成员的节点累计、中心原账和贡献水位均从 9,875／12,403 增至 18,238／24,806 B。导出时运行观测为 `unknown`；中心固定目标仍按早一次探针的失败结果记录。[两来宾套接字、正文、计量及还场](https://github.com/wcyws/xui/issues/2318#issuecomment-7256826803)
+
+在相同程序的独立工作库，简中「内核配置」将原有效成员绑定的入站保存为 sing-box 1.14.6，v3 到 v4。同库同钥重开后，官方草稿校验通过，编译结果保有同一成员，最近应用仍为 Xray `e442b1bf`。可恢复来宾上虽已安装官方 1.14.6，其实际运行配对是管理 .18 与 1.14.4。现有中心登记与该来宾的活动 Node ID 不同。固定 v3 后续已在原 Node `408aef8b` 完成 .24／1.14.6 生产初始化。该节点在草稿补入实际回环 API 后已应用修订 `30d7d530`，同修订客户端下载、实际双向收发和分节点入账均已核对；固定 HTTPS 检查超时。[保存、重开与实际身份](https://github.com/wcyws/xui/issues/2318#issuecomment-7257045371) · [生产初始化](https://github.com/wcyws/xui/issues/2318#issuecomment-7299141755) · [同修订下发、下载与计量](https://github.com/wcyws/xui/issues/2318#issuecomment-7299337609)
+
+同一程序从空中心在独立 Debian 12.15 建立了新 Node `408aef8b` 和专用密码凭据，真实 SSH 登录、命令与主机指纹一致。「初始化管理环境」的 sing-box 1.14.6 / .24 目录项在零跳现场显示“组件暂不可用”，未产生 Task。新节点保存自己的 v2、普通 VLESS 入站与启用成员绑定；同库同钥重开后再次 SSH 成功，成员和绑定读回一致，最近应用为空。同一停止根及配对库随后在 NAS macvlan 中心完成跨容器验证。独立 Debian 来宾的新 Chrome 从三页读回原 Node、草稿 v2 和启用绑定，用已存密码在原端点实际登录并执行命令，原 ECDSA 信任仍为 v1。[跨容器回访与两端套接字](https://github.com/wcyws/xui/issues/2318#issuecomment-7266778937) [新节点初始化入口与实证](https://github.com/wcyws/xui/issues/2318#issuecomment-7257306178)
+
+在已通过首接配置专钥的受管配对中，固定程序真实替换了 NAS macvlan 中心。两代沿用同一 `/data`、原库与配对钥，启动中心前各自隔离另两登记。新 Chrome 从另一 LAN 容器直访新中心，在原 Node `332c3564` 留空密码测试 SSH。目标 sshd 在点击时新建的连接上接受了原专用公钥，命令返回 Linux 和 Debian 12。节点、凭据、ECDSA 信任 v1、绑定、v3 草稿、运行修订 `e442b1bf`、原任务及成员用量均已核回；现场已归还。[已存公钥回访与本次成品取得方式](https://github.com/wcyws/xui/issues/2318#issuecomment-7267598271)
+
+固定程序的简中「节点」清单和「客户端」账本已用同一笔已应用 Xray 业务逐行核对。节点 `332c3564` 的累计入／出增加 8,504／16,670 B，按 `sum_in_out` 本周期增加 25,174 B。成员 `pm6121-member` 的周期、历史和该节点贡献分别增加上传 6,315 B、下载 10,355 B。两端正文实收 6,144／10,240 B。页面的计数更新时间、源更新时间和中心接收时间均有原始采样与账本记录。另两条登记前后显示「尚无已保存观察」。[两页实际读数、计量来源与采样时间](https://github.com/wcyws/xui/issues/2318#issuecomment-7267802440)
+
+固定程序在原受管节点的独立工作副本上从「系统维护」明确恢复同一自治包一次。原 Task `7e79e96ceedacf5749003215ff4b9082` 和节点实际状态均为 complete。旧 Agent 与数据库退出，节点启动包内 Xray 修订 `21a9a186`，中心保留 v3、最近应用 `e442b1bf` 和原账。本机四类累计保全，首次启动配置包含当前允许的成员。恢复后，同修订客户端通过节点回环上传 7,168 B、下载 11,264 B。成员原账及该 Node 水位新增 7,339／11,379 B，到 25,577／36,185 B。[同机明确恢复、原 Task 和真实续账](https://github.com/wcyws/xui/issues/2318#issuecomment-7267952124)
+
+恢复后的独立冷配对已在新浏览器按原 ID 回看成功及两条日志。管理员从同一 Node 下载了 40,373,658 B 的新自治包，包内原恢复关联、四类累计、成员 25,577／36,185 B 和实际修订均已核回。简中预检核过该文件的同一摘要、原节点与 1 个成员，取消后中心原四条贡献和 9 个任务／27 条日志均保持。[恢复后新包与同文件预检](https://github.com/wcyws/xui/issues/2318#issuecomment-7268087280)
+
+使用原 40,635 B 中心包配较新的同一节点，简中 System 确认恢复后，原任务对唯一可达节点补入 7,339／11,379 B 并完成该成员的资格同步。新中心保有三条原历史与本次第四条，周期、历史累计及该节点水位为 25,577／36,185 B。另两登记各为 unknown，任务为 failed/partial。新浏览器按原 ID 回看，客户端页核对了源记录和中心接收时间。[原恢复任务的非零补账、资格与取版](https://github.com/wcyws/xui/issues/2318#issuecomment-7268226357)
+
+恢复后的中心保存 v3、最近应用为 `e442b1bf`，节点实际运行 `21a9a186`。管理员在「部署应用」一次下发已保存配置，新任务 `4ef37ff8` 应用修订 `d5631c83`，实际 Xray 监听从回环切到草稿所存的 `172.30.218.8:24861`。新浏览器按原 ID 读回 6 条日志和同修订的已确认观察。节点实际成员、三项允许与 A/B 资格一致；原四条贡献、旧恢复任务及节点恢复关联已核回。[已保存 v3 的显式下发与取版](https://github.com/wcyws/xui/issues/2318#issuecomment-7268361444)
+
+简中「客户端」在恢复后选择最近已应用的 `d5631c83`，实际预览并下载原成员的 549 B Xray JSON。冻结 v3、绑定、显式对外端点及预览／附件字节已核。导出页的本次运行观察为未知；新浏览器按原 Push ID 回看 6 条日志，原四笔贡献、10 个任务和 31 条日志逐行保全。[实际下载与本次运行窗口](https://github.com/wcyws/xui/issues/2318#issuecomment-7270473539)
+
+恢复后下载的原 549 B 配置已由另一 LAN 来宾上的 Xray 26.11.9 实际使用。修订 `d5631c83` 的一次业务上传 7,168 B、下载 13,312 B，两端正文及进程连接均核实。节点页本周期增加 33,382 B，客户端页显示第五笔贡献，原成员上传／下载增加 7,347／13,427 B。两台来宾位于同一物理 NAS，前后运行确认窗均为 `window_invalid`。[两层计量及各自读取时点](https://github.com/wcyws/xui/issues/2318#issuecomment-7270718751)
 
 ### 管理员流程的现有实现与接线点
 

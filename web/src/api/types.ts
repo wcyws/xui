@@ -826,10 +826,11 @@ export interface ConfirmHostKeyInput extends HostKeyCandidate { expected_version
 export interface HostKeyConfirmation { node_id: string; trusted: SSHTrust }
 export interface BootstrapInput { node_release: string; core: { type: 'xray' | 'sing-box'; version: string; api_address: string }; retry_of?: string }
 
+export type NodeDDCoreVersion = '26.7.28' | '26.9.9' | '26.11.9';
 export interface NodeDDInput {
   os_version: '12' | '13';
   target_disk: string;
-  bootstrap: { node_release: string; core: { type: 'xray'; version: '26.7.28' | '26.9.9'; api_address: string } };
+  bootstrap: { node_release: string; core: { type: 'xray'; version: NodeDDCoreVersion; api_address: string } };
   confirm: true;
 }
 export interface NodeDDResumeInput { confirm: true; continue_without_backup?: true }

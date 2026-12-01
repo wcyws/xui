@@ -23,8 +23,8 @@ import type { NetworkTuningPreset, CleanupSelection, CleanupPlan } from '../api/
 import { ProviderCleanupPanel, type ProviderCleanupControl } from '../features/system/ProviderCleanupPanel';
 import { ControllerRecoveryPanel } from '../features/system/ControllerRecoveryPanel';
 import { NodeRecoveryPanel } from '../features/system/NodeRecoveryPanel';
-import { NodeDDPanel, readNodeDDResult, nodeDDNeedsLossConfirmation, type NodeDDControl, type NodeDDReview } from '../features/system/NodeDDPanel';
-import type { NodeDDInput } from '../api/types';
+import { NodeDDPanel, readNodeDDResult, nodeDDNeedsLossConfirmation, nodeDDRelease, type NodeDDControl, type NodeDDReview } from '../features/system/NodeDDPanel';
+import type { NodeDDCoreVersion, NodeDDInput } from '../api/types';
 import type { ReactNode } from 'react';
 
 export interface SystemPageViewProps {
@@ -300,9 +300,10 @@ export function SystemPage() {
   const invalidateCleanup = () => { cleanupToken.current += 1; cleanupAbort.current?.abort(); cleanupAbort.current = null; cleanupCurrent.current = null; setCleanupRead(null); setCleanupState(s => ({ ...s, reading: false })); };
   useEffect(() => { invalidateCleanup(); invalidateDD(); }, [client, nodes.data, nodes.loading, selectedNode]);
   useEffect(() => () => { cleanupToken.current += 1; cleanupAbort.current?.abort(); cleanupCurrent.current = null; }, []);
-  type DDForm = { generation: number; osVersion: '12' | '13' | ''; disk: string; release: string; coreVersion: '26.7.28' | '26.9.9' | ''; apiAddress: string; taskId: string; withoutBackup: boolean };
+  type DDForm = { generation: number; osVersion: '12' | '13' | ''; disk: string; release: string; coreVersion: NodeDDCoreVersion | ''; apiAddress: string; taskId: string; withoutBackup: boolean };
   const [ddForm, setDDForm] = useState<DDForm>({ generation: 0, osVersion: '', disk: '', release: '', coreVersion: '', apiAddress: '', taskId: '', withoutBackup: false });
   const ddFields: DDForm = ddForm.generation === current.current.generation ? ddForm : { generation: current.current.generation, osVersion: '', disk: '', release: '', coreVersion: '', apiAddress: '', taskId: '', withoutBackup: false };
+  const ddRelease = nodeDDRelease(ddFields.coreVersion, ddFields.release);
   const [ddHistory, setDDHistory] = useState<{ source: ApiClient; generation: number; node?: NodeSummary; list: NodeSummary[] | null; task: TaskRecord | null } | null>(null);
   const ddTask = ddHistory?.source === client && ddHistory.generation === current.current.generation && ddHistory.node === selectedNode && ddHistory.list === nodes.data ? ddHistory.task : null;
   const [ddError, setDDError] = useState<{ source: ApiClient; generation: number; error: ApiError | null } | null>(null);
@@ -623,8 +624,8 @@ export function SystemPage() {
       if (loss && !ddFields.withoutBackup) return;
       review = { input: result.options, taskId: ddTask.id, resume: loss ? { confirm: true, continue_without_backup: true } : { confirm: true } };
     } else {
-      if (!ddFields.osVersion || !ddFields.disk.startsWith('/dev/') || !ddFields.release || !ddFields.coreVersion || !ddFields.apiAddress) return;
-      const input: NodeDDInput = { os_version: ddFields.osVersion, target_disk: ddFields.disk, bootstrap: { node_release: ddFields.release, core: { type: 'xray', version: ddFields.coreVersion, api_address: ddFields.apiAddress } }, confirm: true };
+      if (!ddFields.osVersion || !ddFields.disk.startsWith('/dev/') || !ddRelease || !ddFields.coreVersion || !ddFields.apiAddress) return;
+      const input: NodeDDInput = { os_version: ddFields.osVersion, target_disk: ddFields.disk, bootstrap: { node_release: ddRelease, core: { type: 'xray', version: ddFields.coreVersion, api_address: ddFields.apiAddress } }, confirm: true };
       review = { input };
     }
     invalidateCommand(); invalidateTuning(); invalidateCleanup();
@@ -652,7 +653,12 @@ export function SystemPage() {
     if (current.current.mounted) setAptState(s => ({ ...s, pending: false }));
     if (!current.current.mounted || current.current.client !== selected.source || current.current.generation !== selected.generation || ddCurrent.current.selection !== selected) return;
     const value = result.ok ? readNodeDDResult(result.value, selected.node.id) : null;
-    const accepted = result.ok && result.value.status === 'queued' && value && (r.taskId ? value.previous_task_id === r.taskId : value.root_task_id === result.value.id) && value.options.target_disk === r.input.target_disk && value.options.os_version === r.input.os_version;
+    const accepted = result.ok && result.value.status === 'queued' && value &&
+      (r.taskId ? value.previous_task_id === r.taskId : value.root_task_id === result.value.id) &&
+      value.options.target_disk === r.input.target_disk && value.options.os_version === r.input.os_version &&
+      value.options.bootstrap.node_release === r.input.bootstrap.node_release &&
+      value.options.bootstrap.core.version === r.input.bootstrap.core.version &&
+      value.options.bootstrap.core.api_address === r.input.bootstrap.core.api_address;
     if (accepted && result.ok) {
       setDDHistory({ source: client, generation: selected.generation, node: selected.node, list: selected.list, task: result.value });
       setDDForm(s => ({ ...s, generation: selected.generation, taskId: result.value.id, withoutBackup: false }));
@@ -674,7 +680,7 @@ export function SystemPage() {
       controllerRecovery={<ControllerRecoveryPanel pending={aptState.pending} beginRequest={beginRecoveryRequest} />}
       nodeRecovery={selectedNode ? <NodeRecoveryPanel key={JSON.stringify([selectedNode.id, selectedNode.host, selectedNode.sshPort, selectedNode.credentialId, selectedNode.updatedAt])} node={selectedNode} pending={aptState.pending} beginRequest={beginRecoveryRequest} /> : null}
       coreServiceLogs={selectedNode ? <CoreServiceLogsPanel key={JSON.stringify(['core-service-logs', selectedNode.id, selectedNode.host, selectedNode.sshPort, selectedNode.credentialId, selectedNode.updatedAt])} node={selectedNode} client={client} /> : null}
-      nodeDD={{ ...ddFields, pending: aptState.pending, reading: ddReading, review: selectedDD?.review ?? null, task: ddTask, error: ddError?.source === client && ddError.generation === current.current.generation ? ddError.error : null,
+      nodeDD={{ ...ddFields, release: ddRelease, pending: aptState.pending, reading: ddReading, review: selectedDD?.review ?? null, task: ddTask, error: ddError?.source === client && ddError.generation === current.current.generation ? ddError.error : null,
         onOS: osVersion => changeDD({ osVersion }), onDisk: disk => changeDD({ disk }), onRelease: release => changeDD({ release }), onCore: coreVersion => changeDD({ coreVersion }), onAPI: apiAddress => changeDD({ apiAddress }), onTaskID: taskId => changeDD({ taskId }, true), onWithoutBackup: withoutBackup => changeDD({ withoutBackup }),
         onRead: readDD, onReview: () => reviewDD(false), onReviewResume: () => reviewDD(true), onCancel: () => { if (!pending.current) invalidateDD(); }, onConfirm: confirmDD }}
       nodes={nodes}

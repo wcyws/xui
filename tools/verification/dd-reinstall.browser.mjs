@@ -68,24 +68,37 @@ const action = async (method, pathname, click, status = 200) => {
 };
 const openSystem = async () => {
   await page.goto(base + '/system');
-  await page.getByLabel('Select a node', { exact: true }).selectOption(input.node_id);
-  const panel = page.locator('section.panel').filter({ has: page.getByRole('heading', { name: '重装 Node 系统', exact: true }) });
+  await page.getByLabel('选择节点', { exact: true }).selectOption(input.node_id);
+  const panel = page.locator('section.panel').filter({ has: page.getByRole('heading', { name: '重装节点系统', exact: true }) });
   await panel.getByText(input.node_id, { exact: false }).first().waitFor();
   return panel;
 };
 const readTask = async (panel, id) => {
   const expected = oracle.tasks[id];
   assert.ok(expected, 'seal the real original Task before this browser run');
-  await panel.getByLabel('原 Task ID', { exact: true }).fill(id);
-  const body = await action('GET', '/api/v1/tasks/' + id, () => panel.getByRole('button', { name: '只读刷新原 DD Task', exact: true }).click());
+  await panel.getByLabel('原任务 ID', { exact: true }).fill(id);
+  const body = await action('GET', '/api/v1/tasks/' + encodeURIComponent(id), () => panel.getByRole('button', { name: '只读刷新原 DD 任务', exact: true }).click());
   const task = body.data;
   assert.deepEqual(Object.keys(task).sort(), ['id', 'kind', 'node_id', 'payload', 'status', 'phase', 'progress', 'created_at', 'updated_at'].sort());
   assert.deepEqual(task, expected, 'new browser must read the same original nine-field Task');
   await panel.getByRole('link', { name: id, exact: true }).waitFor();
-  const text = await panel.innerText(), result = task.payload;
-  for (const value of [id, result.root_task_id, result.installation_id, result.missing_interval]) assert.ok(text.includes(value));
+  const text = await panel.innerText(), result = expected.payload;
+  const { os_version, target_disk, bootstrap } = result.options;
+  const target = `目标 Debian ${os_version} · ${target_disk} · ${bootstrap.node_release} · Xray ${bootstrap.core.version}`;
+  const phase = `${id} · ${expected.status} · ${result.phase} · ${result.outcome} · ${expected.progress}%`;
+  const association = `原根任务 ${result.root_task_id} · 本次安装 ${result.installation_id}`;
+  for (const value of [target, phase, association, result.missing_interval]) assert.ok(text.includes(value), value);
+  if (result.final_package) {
+    assert.ok(text.includes(`最终包 SHA256：${result.final_package.sha256}`));
+  }
+  if (result.final_system) {
+    const final = result.final_system;
+    assert.ok(text.includes(`最终系统：Debian ${final.os_version} · ${final.architecture} · 启动 ${final.boot_id} · 安装 ${final.installation_id}`));
+  } else {
+    assert.ok(text.includes('尚未证明本次最终系统'));
+  }
   for (const [name, step] of Object.entries(result.attempts)) {
-    assert.ok(text.includes(`${name} · ${step.id} · attempted ${step.attempted} · completed ${step.completed}`));
+    assert.ok(text.includes(`${name} · ${step.id} · 已尝试 ${step.attempted} · 已完成 ${step.completed} · ${step.outcome || '未执行'}`));
   }
   await save(`browser-${mode}-task-${id}.json`, task);
   await capture('read-' + id);
@@ -95,9 +108,20 @@ const fillDD = async panel => {
   assert.deepEqual(input.dd, oracle.dd);
   await panel.getByLabel('目标 Debian', { exact: true }).selectOption(input.dd.os_version);
   await panel.getByLabel('整目标盘', { exact: true }).fill(input.dd.target_disk);
-  await panel.getByLabel('精确 Node 发行 tag', { exact: true }).fill(input.dd.bootstrap.node_release);
   await panel.getByLabel('Xray 版本', { exact: true }).selectOption(input.dd.bootstrap.core.version);
-  await panel.getByLabel('本机 Core API 地址', { exact: true }).fill(input.dd.bootstrap.core.api_address);
+  const release = panel.getByLabel('精确节点发行 tag', { exact: true });
+  if (input.dd.bootstrap.core.version === '26.11.9') {
+    assert.equal(await release.isEditable(), false);
+    assert.equal(await release.inputValue(), oracle.dd.bootstrap.node_release);
+  } else {
+    await release.fill(input.dd.bootstrap.node_release);
+  }
+  await panel.getByLabel('本机内核 API 地址', { exact: true }).fill(input.dd.bootstrap.core.api_address);
+};
+const inspectStartReview = async dialog => {
+  const { os_version, target_disk, bootstrap } = oracle.dd;
+  const text = await dialog.innerText();
+  for (const value of [oracle.node_id, `Debian ${os_version}`, `整盘 ${target_disk}`, bootstrap.node_release, `Xray ${bootstrap.core.version}`, bootstrap.core.api_address, '旧 SSH key', '中心身份、绑定、B 和账本保持']) assert.ok(text.includes(value), value);
 };
 try {
   // Real Chromium OS PID and its fresh profile, without any personal profile.
@@ -117,8 +141,7 @@ try {
       await panel.getByRole('button', { name: '核对重装影响', exact: true }).click();
       const dialog = panel.getByRole('dialog', { name: '确认 DD 重装', exact: true });
       await dialog.waitFor();
-      const text = await dialog.innerText();
-      for (const value of [input.node_id, input.dd.target_disk, input.dd.bootstrap.node_release, '旧 SSH key', '中心身份、Binding、B 和账本保持']) assert.ok(text.includes(value));
+      await inspectStartReview(dialog);
       await capture('review-before-cancel');
       await dialog.getByRole('button', { name: '取消 DD', exact: true }).click();
       await dialog.waitFor({ state: 'hidden' });
@@ -132,13 +155,14 @@ try {
       const task = await readTask(panel, input.confirm.resume_task_id);
       assert.equal(task.status, 'failed');
       await panel.getByRole('button', { name: '核对继续原 DD', exact: true }).click();
-      endpoint = '/api/v1/tasks/' + task.id + '/dd/resume';
+      endpoint = '/api/v1/tasks/' + encodeURIComponent(task.id) + '/dd/resume';
     } else {
       await fillDD(panel);
       await panel.getByRole('button', { name: '核对重装影响', exact: true }).click();
-      endpoint = '/api/v1/nodes/' + input.node_id + '/dd';
+      endpoint = '/api/v1/nodes/' + encodeURIComponent(input.node_id) + '/dd';
     }
     const dialog = panel.getByRole('dialog', { name: '确认 DD 重装', exact: true });
+    if (!input.confirm?.resume_task_id) await inspectStartReview(dialog);
     await capture('actual-confirm-review');
     const accepted = await action('POST', endpoint, () => dialog.getByRole('button', { name: '确认 DD', exact: true }).click(), 202);
     assert.equal(accepted.data.kind, 'node.dd'); assert.equal(accepted.data.node_id, input.node_id);
@@ -146,15 +170,22 @@ try {
     await save('browser-confirm-admission.json', accepted);
     assert.equal(executionPosts().length, 1, 'one real normal confirmation, never resend an unknown request');
     assert.deepEqual(executionPosts()[0].body, input.confirm?.resume_task_id ? { confirm: true } : input.dd);
+    if (!input.confirm?.resume_task_id) {
+      assert.deepEqual(accepted.data.payload.options, oracle.dd);
+      assert.equal(accepted.data.payload.root_task_id, accepted.data.id);
+    }
+    await panel.getByRole('link', { name: accepted.data.id, exact: true }).waitFor();
     await capture('one-real-POST202');
   } else {
     await page.goto(base + '/nodes');
-    const onboarding = page.getByRole('region', { name: 'Node 添加与管理', exact: true });
-    await onboarding.getByLabel('管理已有 Node', { exact: true }).selectOption(input.node_id);
-    const management = onboarding.getByRole('region', { name: '已保存 Node 管理', exact: true });
-    const testPath = '/api/v1/nodes/' + input.node_id + '/test-ssh';
-    const confirmPath = '/api/v1/nodes/' + input.node_id + '/ssh-host-key/confirm';
-    const test = () => action('POST', testPath, () => management.getByRole('button', { name: '测试 SSH（fresh）', exact: true }).click(), 409);
+    const onboarding = page.getByRole('region', { name: '节点接入', exact: true });
+    await onboarding.getByLabel('选择管理节点', { exact: true }).selectOption(input.node_id);
+    const management = onboarding.getByRole('region', { name: '已保存节点管理', exact: true });
+    const nodePath = '/api/v1/nodes/' + encodeURIComponent(input.node_id);
+    const testPath = nodePath + '/test-ssh';
+    const confirmPath = nodePath + '/ssh-host-key/confirm';
+    const testButton = management.getByRole('button', { name: '测试 SSH 连接', exact: true });
+    const test = () => action('POST', testPath, () => testButton.click(), 409);
     const checkChallenge = async () => {
       const panel = management.getByRole('region', { name: 'SSH 信任确认', exact: true });
       await panel.waitFor();
@@ -177,7 +208,7 @@ try {
     assert.deepEqual(Object.keys(cas[0].body).sort(), ['expected_version', 'endpoint', 'algorithm', 'fingerprint'].sort());
     await management.getByText('信任已保存，请再次测试 SSH', { exact: true }).waitFor();
     await capture('trust-saved-needs-fresh-test');
-    const fresh = await action('POST', testPath, () => management.getByRole('button', { name: '测试 SSH（fresh）', exact: true }).click());
+    const fresh = await action('POST', testPath, () => testButton.click());
     assert.equal(fresh.data.auth, true); assert.equal(fresh.data.command, true);
     assert.deepEqual(executionPosts(), [], 'saving trust and fresh testing execute no DD/Bootstrap/Restore');
     assert.deepEqual(mutating().map(r => [r.method, r.path]), [

@@ -50,7 +50,13 @@ func BuildBootstrapPlan(ctx context.Context, nodeID string, options Options, res
 // BuildReinstallPlan is the DD domain's internal management plan. Public
 // Bootstrap uses the catalog eligibility and its original retry contract.
 func BuildReinstallPlan(ctx context.Context, nodeID string, options Options, resolver ReleaseResolver) (Plan, error) {
-	if options.RetryOf != "" || options.Core.Type != "xray" || (options.Core.Version != "26.7.28" && options.Core.Version != "26.9.9") ||
+	if options.RetryOf != "" || options.Core.Type != catalog.Xray {
+		return Plan{}, derrors.New(derrors.CodeInvalid, "unsupported DD management input")
+	}
+	if options.Core.Version == "26.11.9" {
+		return BuildBootstrapPlan(ctx, nodeID, options, resolver)
+	}
+	if (options.Core.Version != "26.7.28" && options.Core.Version != "26.9.9") ||
 		!releaseTagPattern.MatchString(options.NodeRelease) || !catalog.AllowsUnpairedBootstrapNodeRelease(options.NodeRelease) {
 		return Plan{}, derrors.New(derrors.CodeInvalid, "unsupported DD management input")
 	}
