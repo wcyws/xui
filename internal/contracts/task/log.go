@@ -20,6 +20,7 @@ const (
 	SourceKernelDefault   = "node.kernel.default"
 	SourceNodeReboot      = "node.reboot"
 	SourceSystemUpgrade   = "node.system.upgrade"
+	SourceCommandTemplate = "node.command.template"
 	SourceCustomCommand   = "node.custom.command"
 	SourceNetworkTuning   = "node.network.tuning"
 	SourceProviderCleanup = "node.provider.cleanup"
@@ -44,6 +45,6 @@ type TaskLog struct {
 func (l TaskLog) ValidInput(messageLimit int) bool {
 	return l.TaskID != "" && utf8.ValidString(l.TaskID) &&
 		(l.Stream == StreamStdout || l.Stream == StreamStderr || l.Stream == StreamSystem) &&
-		(l.Source == SourceRunner || l.Source == SourceNodePush || l.Source == SourceCoreInstall || l.Source == SourceAptUpdate || l.Source == SourceKernelInstall || l.Source == SourceKernelDefault || l.Source == SourceNodeReboot || l.Source == SourceSystemUpgrade || l.Source == SourceCustomCommand || l.Source == SourceNetworkTuning || l.Source == SourceProviderCleanup) &&
+		(l.Source == SourceRunner || l.Source == SourceNodePush || l.Source == SourceCoreInstall || l.Source == SourceAptUpdate || l.Source == SourceKernelInstall || l.Source == SourceKernelDefault || l.Source == SourceNodeReboot || l.Source == SourceSystemUpgrade || l.Source == SourceCustomCommand || l.Source == SourceCommandTemplate || l.Source == SourceNetworkTuning || l.Source == SourceProviderCleanup) &&
 		utf8.ValidString(l.Message) && len(l.Message) <= messageLimit
 }

@@ -11,6 +11,7 @@ import (
 	"time"
 
 	"github.com/wcyws/xui/internal/contracts/command"
+	contractsystemops "github.com/wcyws/xui/internal/contracts/systemops"
 	contracttraffic "github.com/wcyws/xui/internal/contracts/traffic"
 	contractpolicy "github.com/wcyws/xui/internal/contracts/trafficpolicy"
 	"github.com/wcyws/xui/internal/node/cert"
@@ -18,6 +19,7 @@ import (
 	ipccertificates "github.com/wcyws/xui/internal/node/ipc/certificates"
 	"github.com/wcyws/xui/internal/node/ipc/common"
 	"github.com/wcyws/xui/internal/node/ipc/deployment"
+	ipcsystemops "github.com/wcyws/xui/internal/node/ipc/systemops"
 	"github.com/wcyws/xui/internal/node/ipc/telemetry"
 	ipctraffic "github.com/wcyws/xui/internal/node/ipc/traffic"
 	"github.com/wcyws/xui/internal/node/metrics"
@@ -28,6 +30,7 @@ import (
 	"github.com/wcyws/xui/internal/node/state/enforcement"
 	stateslots "github.com/wcyws/xui/internal/node/state/slots"
 	"github.com/wcyws/xui/internal/node/state/trafficpolicy"
+	nodesystemops "github.com/wcyws/xui/internal/node/systemops"
 	nodetraffic "github.com/wcyws/xui/internal/node/traffic"
 	"github.com/wcyws/xui/internal/node/xray"
 )
@@ -143,6 +146,9 @@ func RunAgent(ctx context.Context, cfg AgentConfig) error {
 
 	if err := registry.RegisterCommand(deployment.CommandCoreInstall, deployment.NewCoreInstallHandler(nodeID)); err != nil {
 		return fmt.Errorf("register core.install: %w", err)
+	}
+	if err := registry.RegisterCommand(contractsystemops.Command, ipcsystemops.NewCustomCommandHandler(nodeID, nodesystemops.NewCommandService(nodeID))); err != nil {
+		return fmt.Errorf("register system.command: %w", err)
 	}
 	listener, err := common.ListenUnixSocket(cfg.IPCSocketPath)
 	if err != nil {
