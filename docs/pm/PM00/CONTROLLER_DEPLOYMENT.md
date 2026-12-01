@@ -2,18 +2,18 @@
 
 ## 从源码构建 macvlan 中心
 
-用有仓库读权的账号取得固定工程 `pm00-2318-compose-v3`，在项目根目录打开 `compose.yaml`。下面的命令在空目录检出同一版并核对完整提交号。已有该版工程的管理员可直接准备构建输入和网络配置。[v3 工程](https://github.com/wcyws/xui/tree/d0205f81e0714e70f700e77584bfe140a1f7cde3) · [包内原说明](https://github.com/wcyws/xui/blob/d0205f81e0714e70f700e77584bfe140a1f7cde3/docs/pm/PM00/CONTROLLER_DEPLOYMENT.md) · [固定版取件记录](https://github.com/wcyws/xui/issues/2318#issuecomment-7283615760)
+用有仓库读权的账号下载发行资产 `xui-v3-with-cores.tgz`。包内包含固定源码 `d0205f81`、Go 模块输入和下表四份官方原档。在空目录校验并解包后，可直接配置根目录的 `compose.yaml`。[下载完整工程](https://github.com/wcyws/xui/releases/download/pm00-2318-compose-v3/xui-v3-with-cores.tgz) · [固定源码](https://github.com/wcyws/xui/tree/d0205f81e0714e70f700e77584bfe140a1f7cde3)
 
 ```sh
 set -eu
-export GIT_CONFIG_COUNT=2 GIT_CONFIG_KEY_0=gc.auto GIT_CONFIG_VALUE_0=0 GIT_CONFIG_KEY_1=maintenance.auto GIT_CONFIG_VALUE_1=false
-git -c http.followRedirects=false clone --depth 1 --branch pm00-2318-compose-v3 https://github.com/wcyws/xui.git xui-center
-test "$(git -C xui-center rev-parse HEAD)" = d0205f81e0714e70f700e77584bfe140a1f7cde3
+printf '%s  %s\n' 0ae1e8e37ac340944c089f8d78c259759d31756f3b888df3ede18ca58dd0ba5e xui-v3-with-cores.tgz | sha256sum -c -
+mkdir xui-center
+tar -xzf xui-v3-with-cores.tgz -C xui-center
 ```
 
-**按现场条件选部署方式。** 从空项目构建需要 Linux/amd64 Docker、Compose、生产编译和系统软件源，以及下表四份原档。工程自带 Go 模块输入。先建立 `xui-center/build-inputs/cores/` 并放入匹配的归档，再运行下文的构建命令。复用已有 macvlan 需要 Compose 2.24.4 或更高版本，交换网络须允许容器 MAC。目前四份原归档仍待项目使用者或原供方交入，空项目默认整镜像构建待验。
+构建需要 Linux/amd64 Docker、Compose 和可访问的镜像、npm、Go、Debian、Alpine 软件源。复用已有 macvlan 需要 Compose 2.24.4 或更高版本，局域网须允许容器 MAC。上述工程已在 NAS 官方 Docker 使用默认 Dockerfile 构建，独立 LAN 客户端用 Chrome 直访容器 80 端口。替换容器后，新浏览器从同一项目 data 读回已保存的快捷命令。[构建与持久回访实测](https://github.com/wcyws/xui/issues/2318#issuecomment-7297967669)
 
-从有权取得的上游发行件保留以下原文件，按表中名称放到 `build-inputs/cores/`。固定目录表 `internal/contracts/coreversions/versions.json` 记录每件的上游地址、原归档和解出程序的完整 SHA-256。
+也可从 Git 标签 `pm00-2318-compose-v3` 检出源码。选择这个入口时，将下表的官方原归档按原文件名放到 `build-inputs/cores/`。固定目录表 `internal/contracts/coreversions/versions.json` 记录每件的上游地址、原归档和解出程序的完整 SHA-256。
 
 | 用途 | 原文件名 | 归档 SHA-256 前八位 |
 |---|---|---|
@@ -56,13 +56,13 @@ docker compose -f compose.yaml -f compose.external.yaml up -d --no-build --force
 
 已有节点时，在新浏览器打开「节点」，选原 Node，核对地址和端口。进入该节点的「内核配置」，查看已保存的内核、目标版本、草稿版本和最近应用的修订。在「客户端」选原成员和原节点，核对已保存的启用状态与入站 ID。回到「节点」，保持本次密码框为空，点「测试 SSH 连接」，核对认证和远程命令结果。中心容器须能路由到原 SSH 端点。
 
-固定程序在同一物理 NAS 的独立 Debian 来宾与 macvlan 中心实测了上述回访。两代中心沿用同一 `./data` 与原配钥，新 Chrome 读回原节点、sing-box 1.14.6 草稿 v2 及启用成员；已保存的密码凭据完成真实 SSH 登录并返回 Debian 12，原机 ECDSA 指纹与中心已确认的 v1 信任相合。现场使用项目容器至节点的单目标路由，镜像沿已核官方 Alpine 和客户端层另行构建。该程序的默认 Dockerfile 从头构建仍待完整依赖。[两条网络路径、管理页与 SSH 原证](https://github.com/wcyws/xui/issues/2318#issuecomment-7266778937)
+固定程序在同一物理 NAS 的独立 Debian 来宾与 macvlan 中心实测了上述回访。两代中心沿用同一 `./data` 与原配钥，新 Chrome 读回原节点、sing-box 1.14.6 草稿 v2 及启用成员；已保存的密码凭据完成真实 SSH 登录并返回 Debian 12，原机 ECDSA 指纹与中心已确认的 v1 信任相合。现场使用项目容器至节点的单目标路由，镜像沿已核官方 Alpine 和客户端层另行构建。该次采用现场镜像。固定 v3 的默认构建及 LAN 回访见本节开头。[两条网络路径、管理页与 SSH 原证](https://github.com/wcyws/xui/issues/2318#issuecomment-7266778937)
 
 对于首次接入时已经配置专用密钥的节点，保留原项目的整个 `data/`，按上面的 Compose 命令替换容器。新浏览器直接访问原中心地址，在「节点」选回原记录，保持本次密码为空，点「测试 SSH 连接」。固定程序已用这个流程回访关闭密码登录的 Debian 12 节点 `332c3564`。两代 NAS 容器挂载相同的库与配对钥，目标 sshd 在点击时接受了首次接入的原 ED25519 公钥。页面读回 Linux、Debian 12、Xray 26.11.9 草稿 v3 及原启用绑定。实测浏览器从同 NAS 的独立容器直访中心 80 端口，两代中心各自在隔离其它登记后连接唯一节点副本。[容器替换、原专钥与真实新连接](https://github.com/wcyws/xui/issues/2318#issuecomment-7267598271)
 
 要看远程流量，打开「节点」，按节点 ID 找到对应行，在「代理业务用量」读累计入流量、累计出流量、本周期用量及计数更新、中心接收的 UTC 时间。查看成员时打开「客户端」，选择原成员，在「客户端额度 B 账本」读本周期和历史累计上传／下载，然后按同一个节点 ID 找到已入账贡献、源更新时间与中心接收时间。业务结束后待节点和中心正常采集，再分别刷新节点列表和账本。「尚无已保存观察」表示该行缺少中心观察。一次受控业务的两个页面、原账及两端实际字节见[固定版本的逐行实测](https://github.com/wcyws/xui/issues/2318#issuecomment-7267802440)。
 
-在「节点工作区」选择「接入 Debian 节点」，输入空 Debian 12/13 节点的 IP 与当前 root 密码。确认目标、安装版本和密码策略后点「配置密钥并接入」。中心记录同一节点的专用密钥，并用独立 SSH 会话验证。重开浏览器或以原配对 data 重建中心后，从节点列表选择「管理节点」即可继续使用已存钥。
+在「节点工作区」选择「接入 Debian 节点」，输入空 Debian 12/13 节点的 IP 与当前 root 密码。确认目标、安装版本和密码策略后点「配置密钥并接入」。中心记录同一节点的专用密钥，并用独立 SSH 会话验证。重开浏览器或以原配对 data 重建中心后，从节点列表选择「管理节点」即可继续使用已存钥。固定 v3 已在空 Debian 12.15 上用一次接入完成管理安装、验钥与收紧。换容器后，新浏览器留空密码，测试 SSH 成功，目标机记录了同一把专钥的新连接。[首次接入及还场实测](https://github.com/wcyws/xui/issues/2318#issuecomment-7297967669)
 
 如果原接入显示管理环境已安装、管理密钥已验证，但密码策略已恢复，在原节点的「管理节点」中查看旧 Task，点「继续关闭 SSH 密码登录」。页面记录本次结果与原任务；重新打开页面、测试 SSH 或保存字段都不会自动更改口令策略。[Compose 与重建实测](workers/macvlan-compose.md#pm-的独立验收) · [接入与继续操作实测](https://github.com/wcyws/xui/issues/2322#issuecomment-7250362106)
 

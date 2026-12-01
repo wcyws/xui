@@ -2,7 +2,7 @@
 
 ## 当前任务 · 固定 Compose 中文中心 #2318
 
-管理员从固定工程 `pm00-2318-compose-v3` 打开根目录的 `compose.yaml`。当前部署说明列出从空工程构建所需的四份原档，以及已有同版镜像时沿用项目 data、原库和配钥换容器的步骤。节点密码更新、普通同节点恢复、手动整盘重装和实际客户端下载均可从该说明直达。[当前部署与操作说明](CONTROLLER_DEPLOYMENT.md#从源码构建-macvlan-中心) · [固定 v3 工程](https://github.com/wcyws/xui/tree/d0205f81e0714e70f700e77584bfe140a1f7cde3)
+管理员可下载固定 v3 的完整 Compose 工程，四份官方核心归档和 Go 模块输入已配齐。PM 用该工程在 NAS 官方 Docker 上完成默认构建，独立 LAN 浏览器直访容器 80 端口，在「系统维护」保存快捷命令。换容器后，新浏览器通过原项目 data 和配钥读回同一条命令。同一中心从简中页面通过一次 IP/密码接入空 Debian 12.15，自动安装 Xray 26.11.9 与节点组件 .3，验专钥并关闭密码登录。再次替换中心后，新浏览器留空密码，从原节点成功执行 SSH 测试。部署说明还提供节点认证编辑、备份恢复、手动整盘重装和客户端下载入口。[完整工程](https://github.com/wcyws/xui/releases/tag/pm00-2318-compose-v3) · [部署说明](CONTROLLER_DEPLOYMENT.md#从源码构建-macvlan-中心) · [构建及回访](https://github.com/wcyws/xui/issues/2318#issuecomment-7297967669)
 
 发行工程 v1 将两份可从公开 Git 源重建的 Go 模块交给普通 Compose 构建。NAS 上原生产 Go 编译已完成，下一项为 Xray 原归档供应。原程序、两种网络配置和整套管理员流程沿用 #2318。[固定工程配套及分项结果](CONTROLLER_DEPLOYMENT.md#含固定-go-模块输入的工程-v1)
 
@@ -30,7 +30,7 @@ PM00 直属 SUPERVISOR，是从双核源码到管理员实际操作的集成人�
 
 固定成品的手动 TCP 直连页面已对照两组实际线路。两次估算均触及缓冲下限，当前节点可用的 CUBIC 产生相同九值，均止于预览。已独立核回该机的关机快照恢复、原九值及文件状态。从第二次原应用任务恢复非空专用文件仍待两种确实不同的可应用设置。[实测与边界](https://github.com/wcyws/xui/issues/2318#issuecomment-7271181567)
 
-固定 `3aefe541` 的生产中心在 NAS 官方 Docker 的 macvlan 地址运行。管理员在同一物理 NAS 的独立 Debian 12.15 来宾中用 Chrome 153 直接打开容器 80 端口，两个简中页面返回 200。在「系统维护」保存「查看系统盘可用空间」快捷命令；替换容器并沿用项目 `./data:/data`、原库和配对钥后，新浏览器从列表和编辑框读回同一记录与命令。此前 devbox 和中心使用同一 NAS 的两个 macvlan 容器，也已实测两页直访。两次中心均由本版程序与已核官方 Alpine/客户端层另行构建；本成品从空目录按默认 Dockerfile 完整构建仍待零跳依赖齐全。[独立来宾、保存与重建回访](https://github.com/wcyws/xui/issues/2318#issuecomment-7266582314) · [固定源码与先前两容器实证](https://github.com/wcyws/xui/issues/2318#issuecomment-7256629118)
+固定 `3aefe541` 的生产中心在 NAS 官方 Docker 的 macvlan 地址运行。管理员在同一物理 NAS 的独立 Debian 12.15 来宾中用 Chrome 153 直接打开容器 80 端口，两个简中页面返回 200。在「系统维护」保存「查看系统盘可用空间」快捷命令；替换容器并沿用项目 `./data:/data`、原库和配对钥后，新浏览器从列表和编辑框读回同一记录与命令。此前 devbox 和中心使用同一 NAS 的两个 macvlan 容器，也已实测两页直访。两次中心均由本版程序与已核官方 Alpine/客户端层另行构建；该次未运行默认 Dockerfile。固定 v3 默认构建及回访见本节开头。[独立来宾、保存与重建回访](https://github.com/wcyws/xui/issues/2318#issuecomment-7266582314) · [固定源码与先前两容器实证](https://github.com/wcyws/xui/issues/2318#issuecomment-7256629118)
 
 固定中心的「客户端」页已从原 Push 对应的已应用修订 `e442b1bf` 下载 Xray JSON。另一独立 LAN 来宾运行官方 Xray 26.11.9，经实际入站向受控接收端上传 8,192 B、下载 12,288 B，两端正文一致。两来宾同属一台物理 NAS。原成员的节点累计、中心原账和贡献水位均从 9,875／12,403 增至 18,238／24,806 B。导出时运行观测为 `unknown`；中心固定目标仍按早一次探针的失败结果记录。[两来宾套接字、正文、计量及还场](https://github.com/wcyws/xui/issues/2318#issuecomment-7256826803)
 
