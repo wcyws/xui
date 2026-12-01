@@ -8,6 +8,9 @@ const { chromium } = await import(pathToFileURL(process.env.COMMAND_TEMPLATES_PL
 const bundle=JSON.parse(await fs.readFile(path.join(root,'sealed.json'),'utf8'));
 const input=bundle.input.cases.find(c=>c.id===caseId), expected=bundle.expected.cases[caseId];
 const invalidatesReview = action === 'edit-parameter' || action === 'switch-node';
+const taskFieldLabels = process.env.COMMAND_TEMPLATES_TASK_LANGUAGE === 'zh-CN'
+ ? { id: '任务 ID', end: '任务已结束，订阅已关闭。' }
+ : { id: 'id', end: 'Subscription closed.' };
 const nodeHost = process.env.COMMAND_TEMPLATES_NODE_HOST ?? bundle.input.node_host;
 const nodePort = Number(process.env.COMMAND_TEMPLATES_NODE_PORT);
 if (action !== 'read') {
@@ -51,7 +54,9 @@ async function followJournalTask({ id, status, link }) {
   ]);
   observed.landed_url = page.url();
   assert.equal(observed.landed_url, taskURL, 'journal Task link landed outside the expected URL');
-  const detailID = page.locator('aside.task-drawer dl.task-details > dt:text-is("id") + dd:visible');
+  const detailID = page.locator(
+   `aside.task-drawer dl.task-details > dt:text-is(${JSON.stringify(taskFieldLabels.id)}) + dd:visible`,
+  );
   await detailID.first().waitFor({ timeout });
   observed.detail_ids = await detailID.allTextContents();
   observed.task_ids_after = await taskIDs();
@@ -169,7 +174,7 @@ try {
   const accepted=JSON.parse(await fs.readFile(path.join(root,caseId+'-accepted.json'),'utf8')),id=accepted.data.id;
   await page.goto(base+'/tasks?task_id='+encodeURIComponent(id));
   await page.locator('.task-payload').waitFor();
-  await page.waitForFunction(()=>document.querySelector('.task-log-panel')?.textContent.includes('Subscription closed.'));
+  await page.locator('.task-log-panel').getByText(taskFieldLabels.end, { exact: true }).waitFor();
   const payload=JSON.parse(await page.locator('.task-payload').textContent());
   const logs=await page.locator('.task-logs li').evaluateAll(items=>items.map(item=>({sequence:item.dataset.sequence,stream:item.querySelector('.task-log-meta span:nth-of-type(2)').textContent,source:item.querySelector('.task-log-meta span:nth-of-type(3)').textContent,message:item.querySelector('pre').textContent})));
   await save(caseId+suffix+'-tasks-dom.json',{id,payload,logs});

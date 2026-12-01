@@ -25,6 +25,61 @@ in the independent receiver log expectation. The HTTPS example uses a bracketed
 query value to check that the receiver sees one GET at that exact target.
 Earlier HTTPS tasks keep their saved version, command and results for readback.
 
+## PR #2334 on assigned xnode-3
+
+Run the updated materials from your own assigned checkout.
+This entry fixes the production Controller, SPA, CLI and Agent to
+`57eddd99685f3286458871fb96e751421b4211c5`. The seal contains one
+`journal` case with the public preview and independent output, exit and
+completeness expectations. Provide a unique Node ID, alias, service name
+and journal text for each operator. The historical six-case inputs and
+entry points remain available below.
+
+Use the JSON field shapes in `example-input.json`. Set `input.node_host`
+to `10.1.2.7` and supply `node_id`, `node_alias`, `preserved_node_id`,
+`client_id`, `journal_stdout` and the single `journal` case. Author the
+`expected.cases.journal` values and preview independently. Keep
+`expected.ssh_username` and the example's required `nonempty_tables`.
+Use a private parent directory, a profile for the current accepted resource
+assignment, and a fresh Controller port, remote root and local normal root.
+
+```sh
+python3 tools/pm13-command-templates/run.py --prepare-only --xnode3 \
+  --case-file "$PWD/.local/my-2334/case.json" \
+  --run "$PWD/.local/my-2334/prepared"
+uv run --no-project --with 'paramiko==5.1.0' python -B \
+  tools/pm13-command-templates/run.py \
+  --xnode3-profile "$PWD/.local/my-2334/assignment.json" \
+  --prepared "$PWD/.local/my-2334/prepared" \
+  --case-file "$PWD/.local/my-2334/case.json" \
+  --run "$PWD/.local/my-2334/normal"
+```
+
+Set `COMMAND_TEMPLATES_GO` to the absolute path of an available Linux Go
+toolchain when `/usr/local/go/bin/go` is absent. The current real-VM profile
+has `assignment` (the current accepted mailbox instruction), `writer_thread`,
+`case_sha256`, `latest_entry_utc`, `product_stop_utc`, `host` (`10.1.2.7`),
+`ssh_port` (22), `username` (root), the fresh `machine_id` and `boot_id`,
+`remote_root` (a new `/opt/xui-pm13-2334-*` directory) and a free local
+`controller_port`. Keep the profile, inputs and build/run roots under the
+operator's private `.local` directory. Authentication and the first host
+pin come from the assigned xnode-3 resource. The existing seed observes a
+one-use loopback Ed25519 host key before authentication. The isolated
+Controller then uses the real .7 endpoint. Verify its observed host key
+against the active public keys read through the original pinned connection,
+then confirm it through the production API and test SSH before installation.
+
+This journal entry uses the production Agent's Xray-configured command
+registry with a separate test DB and socket. The installed sing-box and
+SSH stay active. Only the original Agent pauses while the three standard
+CLI/Agent/config paths are bound to the test files. Restoration stops the
+two new transient services, unbinds the test files, compares the original
+static objects, restarts the original Agent, verifies the original logical
+Node, Core and DB health, and uses a new strict SSH connection. SSH host
+configuration, system trust and the original DB paths are outside the
+write set. This scope covers one ordinary journal Task, including Cancel,
+the real Task link and the same DB/key with a new Controller and browser.
+
 ## Local preparation
 
 Use a clean checkout containing the updated preparation entry, with fixed

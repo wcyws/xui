@@ -20,6 +20,7 @@ import signal
 import socket
 import sqlite3
 import subprocess
+from threading import Thread
 import time
 import urllib.parse
 import urllib.request
@@ -54,6 +55,10 @@ PROGRAMS = {
 SEEDS = {'controller-seed.test': './internal/controller/app', 'node-seed.test': './internal/node/agent'}
 CONTROLLER_SEED_SOURCE = 'internal/controller/app/command_templates_production_test.go'
 GUEST_SEED_BLOB = 'f68fd3177ada6874c191b87551b7157d55eaa99b'
+XNODE3_SOURCE = '57eddd99685f3286458871fb96e751421b4211c5'
+XNODE3_RESOURCE = Path('/work/xui/.local/user-resources/xnode-3-20261125.json')
+XNODE3_KNOWN_HOSTS = XNODE3_RESOURCE.with_name('xnode-3-known_hosts')
+XNODE3_HOST = '10.1.2.7'
 GUEST_STANDARD_PATHS = {
     '/usr/local/bin/xnode', '/usr/local/bin/xnode-agent',
     '/etc/xui/agent/config.json', '/etc/xui/core/config.json',
@@ -61,7 +66,7 @@ GUEST_STANDARD_PATHS = {
 }
 PREPARATION_FILES = ('source.json', 'seal.json', 'secret-key', 'controller.json', 'chromium-launch.log')
 CHROMIUM_ARCHIVE_SHA256 = '5ad70cf662e7090354edbe84e1a01ac531fd217f37f5001f0d2efbe0d152b396'
-GO = '/usr/local/go/bin/go'
+GO = os.environ.get('COMMAND_TEMPLATES_GO', '/usr/local/go/bin/go')
 INTERRUPTED_TASK_STATES = {'held': 'running', 'queued': 'queued'}
 TASK_PUBLIC_FIELDS = ('node_id', 'template_id', 'template_version', 'params',
                       'display_command', 'display_stdin', 'effect', 'output_policy')
@@ -328,13 +333,24 @@ def verify_build_inputs():
     return entry, pinned, seed_blob
 
 
-def prepare_only(root, case_file):
+def xnode3_build_inputs():
+    assert not subprocess.check_output(GIT + ['status', '--porcelain'], cwd=REPO)
+    entry = subprocess.check_output(GIT + ['rev-parse', 'HEAD'], cwd=REPO, text=True).strip()
+    pinned = subprocess.check_output(GIT + ['ls-tree', '-z', XNODE3_SOURCE, '--', *BUILD_INPUTS], cwd=REPO)
+    assert pinned, 'missing pinned production source'
+    seed = subprocess.check_output(GIT + ['rev-parse', f'{XNODE3_SOURCE}:{CONTROLLER_SEED_SOURCE}'],
+                                   cwd=REPO, text=True).strip()
+    assert seed == GUEST_SEED_BLOB, 'pinned Controller seed changed'
+    return entry, pinned, seed
+
+
+def prepare_only(root, case_file, *, xnode3=False):
     actual = os.environ.get('CODEX_THREAD_ID')
     assert actual, 'local preparation requires the current task identity'
     assert case_file.parent == root.parent, 'offline input and build must share the private directory'
     parent = root.parent.stat()
     assert parent.st_uid == os.geteuid() and parent.st_mode & 0o077 == 0, 'offline preparation requires an owned private directory'
-    entry, pinned, seed_blob = verify_build_inputs()
+    entry, pinned, seed_blob = xnode3_build_inputs() if xnode3 else verify_build_inputs()
     bundle = json.loads(case_file.read_bytes())
     assert set(bundle) == {'input', 'expected'}
     reused = root.exists()
@@ -858,6 +874,340 @@ class GuestVM(VM):
                 profile['username'], profile['host'])
 
 
+class Xnode3VM(VM):
+    def __init__(self, root, profile, bundle):
+        import io
+        import paramiko
+
+        self.root, self.profile = root, profile
+        self.machine_id, self.boot_id = profile['machine_id'], profile['boot_id']
+        self.journal_unit = bundle['input']['cases'][0]['params']['unit']
+        self.remote_root = profile['remote_root']
+        self.remote_program = REMOTE_COMMON + f'''
+ROOT = Path({self.remote_root!r})
+UNIT = {self.journal_unit!r}
+CORE_SERVICE = 'sing-box.service'
+CORE_EXE = '/opt/xui/cores/sing-box/1.14.4/sing-box'
+CANON = ['/usr/local/bin/xnode', '/usr/local/bin/xnode-agent', '/etc/xui/agent/config.json',
+         '/var/lib/xui', '/etc/xui/core', '/etc/systemd/system/xnode-agent.service',
+         '/etc/systemd/system/sing-box.service', '/etc/systemd/system/multi-user.target.wants/xnode-agent.service',
+         '/etc/systemd/system/multi-user.target.wants/sing-box.service', '/etc/xui', '/opt/xui/cores/sing-box']
+MOVED = CANON[:3]
+TEST_NODE_DB = ROOT / 'test-node.db'
+TEST_SOCKET = ROOT / 'agent.sock'
+assert os.geteuid() == 0 and Path('/etc/machine-id').read_text().strip() == {self.machine_id!r}
+assert boot() == {self.boot_id!r}
+''' + XNODE3_REMOTE
+        resource = json.loads(self.resource_bytes(XNODE3_RESOURCE))
+        assert resource['address'] == XNODE3_HOST and resource['username'] == 'root'
+        assert Path(resource['known_hosts_file']) == XNODE3_KNOWN_HOSTS
+        key_file = Path(resource['ssh_private_key_file'])
+        assert key_file.is_relative_to('/work/xui/.local')
+        known = self.resource_bytes(XNODE3_KNOWN_HOSTS).decode()
+        host_keys = [line for line in known.splitlines() if line.split()[:2] == [XNODE3_HOST, 'ssh-ed25519']]
+        assert len(host_keys) == 1, 'expected the assigned Ed25519 host pin'
+        self.host_key = ' '.join(host_keys[0].split()[1:3])
+        self.private_key = self.resource_bytes(key_file)
+        self.client = paramiko.SSHClient()
+        key = paramiko.Ed25519Key(data=base64.b64decode(self.host_key.split()[1]))
+        self.client.get_host_keys().add(XNODE3_HOST, key.get_name(), key)
+        self.client.set_missing_host_key_policy(paramiko.RejectPolicy())
+        try:
+            auth = paramiko.Ed25519Key.from_private_key(io.StringIO(self.private_key.decode()))
+            self.client.connect(XNODE3_HOST, username='root', pkey=auth, allow_agent=False,
+                                look_for_keys=False, timeout=8, banner_timeout=8, auth_timeout=8)
+            self.py(f"assert Path('/sys/class/dmi/id/product_uuid').read_text().strip().lower() == {resource['domain_uuid'].lower()!r}")
+        except BaseException:
+            self.client.close()
+            raise
+
+    @staticmethod
+    def resource_bytes(path):
+        return subprocess.check_output(['sudo', '-n', 'cat', str(path)], stderr=subprocess.DEVNULL, timeout=8)
+
+    def py(self, code):
+        return self.remote(['/usr/bin/python3', '-I', '-B', '-'], (self.remote_program + '\n' + code).encode())
+
+    def seed_input(self):
+        import io
+        import paramiko
+        from cryptography.hazmat.primitives import serialization
+        from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+
+        raw = Ed25519PrivateKey.generate().private_bytes(
+            serialization.Encoding.PEM, serialization.PrivateFormat.OpenSSH, serialization.NoEncryption())
+        ephemeral = paramiko.Ed25519Key.from_private_key(io.StringIO(raw.decode()))
+        self.seed_listener = socket.socket()
+        self.seed_listener.bind(('127.0.0.1', 0))
+        self.seed_listener.listen(1)
+        self.seed_listener.settimeout(8)
+        port = self.seed_listener.getsockname()[1]
+
+        def observe_once():
+            try:
+                client, _ = self.seed_listener.accept()
+                with client, paramiko.Transport(client) as transport:
+                    transport.add_server_key(ephemeral)
+                    transport.handshake_timeout = 8
+                    transport.start_server(server=paramiko.ServerInterface())
+                    transport.join(timeout=2)
+            except (OSError, EOFError, paramiko.SSHException):
+                # The production seed stops at the host key callback, before login.
+                return
+
+        self.seed_thread = Thread(target=observe_once, daemon=True)
+        self.seed_thread.start()
+        return json.dumps({'mode': 'guest', 'host': '127.0.0.1', 'ssh_port': port,
+                           'username': 'root', 'host_key': ephemeral.get_name() + ' ' + ephemeral.get_base64(),
+                           'private_key': self.private_key.decode()}).encode()
+
+    def close_seed(self):
+        if hasattr(self, 'seed_listener'):
+            self.seed_listener.close()
+            self.seed_thread.join(timeout=12)
+            assert not self.seed_thread.is_alive()
+            del self.seed_listener
+
+    def seed_complete(self, controller_port, node_id):
+        self.close_seed()
+        base = f'http://127.0.0.1:{controller_port}/api/v1/nodes/{node_id}'
+        public_keys = self.py(r'''
+paths = [Path(line.split()[1]+'.pub') for line in run('/usr/sbin/sshd','-T').splitlines()
+         if line.split()[:1] == ['hostkey']]
+for path in paths:
+ if path in (Path('/etc/ssh/ssh_host_ecdsa_key.pub'),Path('/etc/ssh/ssh_host_ed25519_key.pub'),
+             Path('/etc/ssh/ssh_host_rsa_key.pub')):
+  print(' '.join(path.read_text().split()[:2]))
+''').decode().splitlines()
+        assert self.host_key in public_keys, 'active SSH public keys lack the assigned host pin'
+        pinned = {}
+        for algorithm, encoded in (line.split() for line in public_keys):
+            sha = hashlib.sha256(base64.b64decode(encoded)).digest()
+            pinned[algorithm] = 'SHA256:' + base64.b64encode(sha).decode().rstrip('=')
+
+        def change(path, method, data=None, conflict=False):
+            request = urllib.request.Request(base + path, method=method,
+                data=json.dumps(data).encode() if data is not None else None,
+                headers={'Content-Type': 'application/json'})
+            try:
+                with urllib.request.urlopen(request, timeout=12) as response:
+                    assert not conflict
+                    return json.load(response)['data']
+            except urllib.error.HTTPError as failure:
+                assert conflict and failure.code == 409, f'node setup {path}: HTTP {failure.code}'
+                return json.load(failure)['error']['details']
+
+        node = change('', 'PATCH', {'host': XNODE3_HOST, 'ssh_port': 22})
+        assert (node['ID'], node['Host'], node['SSHPort']) == (node_id, XNODE3_HOST, 22)
+        pending = change('/test-ssh', 'POST', conflict=True)
+        observed = pending['observed']
+        assert pending['type'] == 'ssh_trust_confirmation_required' and pending['node_id'] == node_id
+        assert observed['endpoint'] == XNODE3_HOST + ':22'
+        assert observed['fingerprint'] == pinned[observed['algorithm']], 'host key differs from strictly verified .7'
+        confirmed = change('/ssh-host-key/confirm', 'POST',
+                           dict(observed, expected_version=pending['trusted']['version']))
+        assert confirmed['node_id'] == node_id and confirmed['trusted']['confirmed']
+        assert all(confirmed['trusted'][field] == value for field, value in observed.items())
+        tested = change('/test-ssh', 'POST')
+        assert all(tested[name] for name in ('dns', 'connect', 'auth', 'command'))
+        save(self.root, 'active-node-ssh.json', {'node_id': node_id, 'host': XNODE3_HOST, 'port': 22,
+             'algorithm': observed['algorithm'], 'expected_pin_matches': True,
+             'confirmed_version': confirmed['trusted']['version'], 'fresh_tested': True, 'seed_listener_closed': True})
+
+    def preflight(self, installation):
+        result = json.loads(self.py(r'''
+assert not os.path.lexists(ROOT) and not Path('/etc/systemd/system', UNIT).exists()
+original = xnode3_services()
+assert all(row['ActiveState'] == 'active' and row['UnitFileState'] == 'enabled' for row in original.values())
+assert all(not row['DropInPaths'] for row in original.values())
+agent = original['xnode-agent.service']
+assert agent['MainPID'] != '0' and os.readlink('/proc/'+agent['MainPID']+'/exe') == '/usr/local/bin/xnode-agent'
+core = original[CORE_SERVICE]
+assert os.readlink('/proc/'+core['MainPID']+'/exe') == CORE_EXE
+assert Path('/run/xui/agent.sock').is_socket()
+assert database_holders(Path('/var/lib/xui')) == {agent['MainPID']}
+assert_no_inflight(agent['MainPID'], agent['ControlGroup'])
+assert Path('/opt').stat().st_dev == Path('/usr/local/bin').stat().st_dev == Path('/etc/xui/agent').stat().st_dev
+identity_data = agent_node_identity('/run/xui/agent.sock')
+assert identity_data['db_healthy'] and identity_data['core_healthy']
+ROOT.mkdir(mode=0o700)
+write('before.json', {'services': original, 'identity': identity_data['node_id'], 'boot_id': boot()})
+print(json.dumps({'unit_pids':{name: int(row['MainPID']) for name,row in original.items()},
+                  'core_path':CORE_EXE,'boot':boot(),'in_flight':False}))
+'''))
+        save(self.root, 'vm-fresh-before.json', result)
+        return result
+
+    def protect(self):
+        return json.loads(self.py(r'''
+before = json.loads((ROOT/'before.json').read_text())['services']
+assert xnode3_services() == before
+agent = before['xnode-agent.service']
+assert_no_inflight(agent['MainPID'], agent['ControlGroup'])
+subprocess.run(['systemctl','stop','xnode-agent.service'],check=True)
+assert xnode3_services()['xnode-agent.service']['ActiveState'] == 'inactive'
+assert not database_holders(Path('/var/lib/xui')), 'original database still held'
+assert xnode3_services()[CORE_SERVICE] == before[CORE_SERVICE]
+for name in MOVED:assert not is_bind_target(name)
+saved = inventory(CANON)
+write('stationary.json', saved)
+print(json.dumps({'groups':len(saved),'members':sum(len(rows or {}) for rows in saved.values()),
+                  'agent_closed':True,'original_db_holders':0,'original_core_same':True}))
+'''))
+
+    def install(self, bundle):
+        with closing(self.client.open_sftp()) as sftp:
+            for name in ('xnode', 'xnode-agent', 'node-seed.test'):
+                sftp.put(str(self.root / name), self.remote_root + '/' + name)
+                sftp.chmod(self.remote_root + '/' + name, 0o755)
+        payload = (bundle['input']['node_id'], bundle['input']['journal_stdout'])
+        self.py('NODE_ID, JOURNAL = ' + repr(payload) + r'''
+write('test-identity.json', {'node_id':NODE_ID})
+env = dict(os.environ, COMMAND_TEMPLATES_NODE_DB=str(TEST_NODE_DB), COMMAND_TEMPLATES_NODE_ID=NODE_ID)
+with (ROOT/'node-seed.log').open('wb') as log:
+ subprocess.run([str(ROOT/'node-seed.test'),'-test.run','^TestSystemCommandProductionSeed$','-test.v'],
+                env=env,stdout=log,stderr=subprocess.STDOUT,check=True)
+seed = TEST_NODE_DB.stat()
+write('test-node-db.json', [seed.st_dev,seed.st_ino])
+write('test-config.json', {'traffic_interval':'5s','state_db_path':str(TEST_NODE_DB),
+      'ipc_socket_path':str(TEST_SOCKET),'core':{'type':'xray','api_address':'127.0.0.1:33711'}})
+fixture = ROOT/'journal.sh'
+fixture.write_text('#!/bin/sh\nsleep 1\nprintf %s '+shlex.quote(JOURNAL)+'\ntouch '+shlex.quote(str(ROOT/'journal.ready'))+'\nexec sleep infinity\n')
+for name, source in zip(MOVED, ('xnode','xnode-agent','test-config.json')):
+ assert not is_bind_target(name)
+ subprocess.run(['mount','--bind',str(ROOT/source),name],check=True)
+ assert os.path.samestat(Path(name).stat(),(ROOT/source).stat())
+agent_unit = ROOT.name+'-agent.service'
+subprocess.run(['systemd-run','--quiet','--unit',agent_unit,
+                '--property=ReadOnlyPaths=/var/lib/xui /etc/xui','/usr/local/bin/xnode-agent'],check=True)
+subprocess.run(['systemd-run','--quiet','--unit',UNIT,'/bin/sh',str(fixture)],check=True)
+for _ in range(60):
+ if TEST_SOCKET.is_socket() and (ROOT/'journal.ready').is_file():
+  break
+ time.sleep(.1)
+else:
+ raise RuntimeError('journal fixture or production Agent did not become ready')
+assert file_hash(Path('/usr/local/bin/xnode')) == file_hash(ROOT/'xnode')
+assert file_hash(Path('/usr/local/bin/xnode-agent')) == file_hash(ROOT/'xnode-agent')
+assert xnode3_services()[CORE_SERVICE] == json.loads((ROOT/'before.json').read_text())['services'][CORE_SERVICE]
+assert subprocess.check_output(['journalctl','--no-pager','--output=cat','--unit='+UNIT]).decode().endswith(JOURNAL)
+''')
+
+    def test_node_state(self):
+        return json.loads(self.py(inspect.getsource(read_test_node_state) + r'''
+pid = int(run('systemctl','show',ROOT.name+'-agent.service','--property=MainPID','--value').strip())
+assert pid > 0 and os.path.samestat(Path('/proc',str(pid),'exe').stat(),(ROOT/'xnode-agent').stat())
+print(json.dumps(read_test_node_state(TEST_NODE_DB,pid,json.loads((ROOT/'test-node-db.json').read_text()))))
+'''))
+
+    def restore(self):
+        self.close_seed()
+        receipts = json.loads(self.py(r'''
+before = json.loads((ROOT/'before.json').read_text())
+for unit in (UNIT, ROOT.name+'-agent.service'):
+ loaded = run('systemctl','show',unit,'--property=LoadState','--value').strip()
+ if loaded == 'loaded':
+  subprocess.run(['systemctl','stop',unit],check=True)
+ assert run('systemctl','show',unit,'--property=MainPID','--value').strip() in ('','0')
+original = before['services']['xnode-agent.service']
+agent_now = xnode3_services()['xnode-agent.service']
+point_path = ROOT/'stationary.json'
+point = json.loads(point_path.read_text()) if point_path.is_file() else None
+assert xnode3_services()[CORE_SERVICE] == before['services'][CORE_SERVICE]
+for name, source in zip(MOVED, ('xnode','xnode-agent','test-config.json')):
+ if is_bind_target(name):
+  assert point is not None and agent_now['ActiveState'] == 'inactive'
+  assert os.path.samestat(Path(name).stat(),(ROOT/source).stat()), 'unexpected bind owner'
+  subprocess.run(['umount','--',name],check=True)
+stationary = {'original_core_same':True,'test_units_stopped':True,'original_groups_equal':None}
+if point is not None:
+ assert not database_holders(Path('/var/lib/xui')) and inventory(CANON) == point, 'original static state changed'
+ stationary.update(original_groups_equal=True,group_count=len(point),member_count=sum(len(rows or {}) for rows in point.values()),
+    closed_database_members=[member for member in ('state.db','state.db-wal','state.db-shm') if member in point['/var/lib/xui']])
+write('stationary-return-safe.json', stationary)
+if agent_now != original:
+ assert agent_now['ActiveState'] in ('inactive','failed') and not database_holders(Path('/var/lib/xui'))
+ subprocess.run(['systemctl','start','xnode-agent.service'],check=True)
+for _ in range(100):
+ if Path('/run/xui/agent.sock').is_socket():
+  break
+ time.sleep(.1)
+after = xnode3_services()
+assert after[CORE_SERVICE] == before['services'][CORE_SERVICE] and after['ssh.service'] == before['services']['ssh.service']
+assert after['xnode-agent.service']['ActiveState'] == 'active' and after['xnode-agent.service']['UnitFileState'] == 'enabled'
+agent_pid = after['xnode-agent.service']['MainPID']
+assert os.readlink('/proc/'+agent_pid+'/exe') == '/usr/local/bin/xnode-agent'
+assert database_holders(Path('/var/lib/xui')) == {agent_pid}
+health = agent_node_identity('/run/xui/agent.sock')
+assert health['node_id'] == before['identity'] and health['db_healthy'] and health['core_healthy']
+runtime = {'original_logical_identity':True,'db_healthy':True,'core_healthy':True,'uds_correlated':True,
+           'ssh_pid':int(after['ssh.service']['MainPID']),'core_pid':int(after[CORE_SERVICE]['MainPID']),
+           'original_agent_pid':int(agent_pid),'original_agent_restarted':agent_pid!=original['MainPID'],
+           'boot_same':True,'original_database_holder':True}
+write('runtime-return-safe.json', runtime)
+print(json.dumps({'stationary':stationary,'runtime':runtime}))
+'''))
+        for key, value in receipts.items():
+            save(self.root, f'{key}-return-safe.json', value)
+        fresh, _, _ = self.reconnect()
+        try:
+            fresh.remote(['true'])
+            save(self.root, 'ssh-active-return.json', {'strict_existing_known_hosts': True, 'fresh_authenticated': True, 'host': XNODE3_HOST})
+        finally:
+            fresh.client.close()
+
+    def reconnect(self):
+        bundle = {'input': {'cases': [{'params': {'unit': self.journal_unit}}]}}
+        return Xnode3VM(self.root, self.profile, bundle), 'root', XNODE3_HOST
+
+
+XNODE3_REMOTE = r'''
+import shlex
+
+def xnode3_services():
+ names = ('xnode-agent.service',CORE_SERVICE,'ssh.service')
+ props = 'Id,ActiveState,MainPID,UnitFileState,ControlGroup,ExecStart,DropInPaths'
+ raw = run('systemctl','show','--no-pager','--property='+props,*names)
+ return {row['Id']:row for row in
+         (dict(line.split('=',1) for line in group.splitlines() if '=' in line)
+          for group in raw.strip().split('\n\n'))}
+def file_hash(path):
+ fd = os.open(path,os.O_RDONLY|os.O_NOFOLLOW|os.O_NOATIME)
+ with os.fdopen(fd,'rb') as stream:return hashlib.file_digest(stream,'sha256').hexdigest()
+def is_bind_target(name):
+ return any(line.split()[4] == name for line in Path('/proc/self/mountinfo').read_text().splitlines())
+def database_holders(directory):
+ files = {(row.st_dev,row.st_ino) for row in
+          (member.stat() for member in directory.iterdir() if member.name in ('state.db','state.db-wal','state.db-shm'))}
+ owners = set()
+ for proc in Path('/proc').iterdir():
+  if not proc.name.isdigit():continue
+  try:
+   for fd in (proc/'fd').iterdir():
+    try: row=fd.stat()
+    except (FileNotFoundError,ProcessLookupError):continue
+    if (row.st_dev,row.st_ino) in files:owners.add(proc.name)
+  except (FileNotFoundError,ProcessLookupError):continue
+ return owners
+def assert_no_inflight(pid, group):
+ assert group == '/system.slice/xnode-agent.service'
+ assert (Path('/sys/fs/cgroup')/group.lstrip('/')/'cgroup.procs').read_text().split() == [pid]
+ peers = run('ss','-H','-xn','state','established')
+ assert not any('/run/xui/agent.sock' in line.split() for line in peers.splitlines())
+def agent_node_identity(path):
+ token = 'w13-xnode3-state'
+ frame = {'schema_version':'command.xui/v1','request_id':token,'command':'snapshot','payload':{}}
+ with socket.socket(socket.AF_UNIX,socket.SOCK_STREAM) as peer:
+  peer.settimeout(12)
+  peer.connect(path)
+  peer.sendall(json.dumps(frame).encode()+b'\n')
+  with peer.makefile('rb') as reader: response=json.loads(reader.readline(1048576))
+ assert response['type']=='response' and response['request_id']==token and response['ok'] is True
+ value = response['data']['management_health']['value']
+ return {'node_id':value['node_id'],'db_healthy':value['health']['db_healthy'],'core_healthy':value['health']['core_healthy']}
+'''
+
+
 def snapshot(root):
     with sqlite3.connect(root / 'controller.db') as db:
         schema = list(db.execute("SELECT type,name,tbl_name,sql FROM sqlite_master WHERE name NOT LIKE 'sqlite_%' ORDER BY type,name"))
@@ -933,7 +1283,7 @@ class TaskDetailsFields(HTMLParser):
         elif tag == self.field:
             value = ''.join(self.text).strip()
             if tag == 'dt':
-                self.label = value
+                self.label = {'任务 ID': 'id', '状态': 'status', '任务数据': 'payload'}.get(value, value)
             else:
                 if self.label in self.fields:
                     self.fields[self.label].append(value)
@@ -969,7 +1319,8 @@ def verify_task_results(root, case, stem, accepted_id, expected, details, task_e
     stored = json.loads((root / (stem + '-sql-get.json')).read_bytes())
     dom = json.loads((root / (stem + '-tasks-dom.json')).read_bytes())
     assert len(details['status']) == len(details['payload']) == 1, 'Task details must show one status and payload'
-    html = {'id': details['id'][0], 'status': details['status'][0], 'payload': json.loads(details['payload'][0])}
+    html_status = {'成功': 'succeeded', '失败': 'failed'}.get(details['status'][0], details['status'][0])
+    html = {'id': details['id'][0], 'status': html_status, 'payload': json.loads(details['payload'][0])}
     records = [('accepted', accepted, 'queued', waiting), ('SQLite', stored['sql_task'], sql_status, terminal),
                ('GET', stored['task'], display_status, terminal), ('detail HTML', html, display_status, terminal)]
     records.extend(('task event', event, display_status, terminal) for event in task_events)
@@ -1024,8 +1375,11 @@ def normal(root, bundle):
               profile['host_current'], 33551, PRODUCT_STOP)
 
 
-def run_cases(root, bundle, build, connect, installation, node_host, controller_port, product_stop):
+def run_cases(root, bundle, build, connect, installation, node_host, controller_port, product_stop,
+              *, xnode3_journal=False):
     env = dict(os.environ, COMMAND_TEMPLATES_PRODUCTION_ROOT=str(root), COMMAND_TEMPLATES_PLAYWRIGHT=build['playwright'], COMMAND_TEMPLATES_CHROMIUM=build['chromium'])
+    if xnode3_journal:
+        env['COMMAND_TEMPLATES_TASK_LANGUAGE'] = 'zh-CN'
     vm, process, log, protected = None, None, None, False
     base = f'http://127.0.0.1:{controller_port}'
     def product_budget(reserve=0):
@@ -1052,6 +1406,8 @@ def run_cases(root, bundle, build, connect, installation, node_host, controller_
         if process and process.poll() is None:
             process.send_signal(signal.SIGKILL if hard else signal.SIGTERM)
             process.wait(timeout=20)
+        if xnode3_journal and process:
+            save(root, f'controller-{process.pid}-exit.json', {'pid': process.pid, 'exit_code': process.returncode})
         if log:
             log.close()
         process = None
@@ -1091,7 +1447,8 @@ def run_cases(root, bundle, build, connect, installation, node_host, controller_
         if sql_task is not None:
             sql_task['payload'] = payload
         logs = [{field: log[field] for field in ('sequence', 'stream', 'source', 'message')} for log in stored_logs]
-        save(root, stem + '-sql-get.json', {'task': row, 'logs': logs, 'payload': payload, 'sql_task': sql_task})
+        save(root, stem + '-sql-get.json', {'task': row, 'logs': logs, 'payload': payload, 'sql_task': sql_task,
+                                          **({'stored_logs': stored_logs} if xnode3_journal else {})})
         outputs = {stream: ''.join(log['message'] for log in logs if log['stream'] == stream)
                    for stream in ('stdout', 'stderr')}
         for stream, actual in outputs.items():
@@ -1104,25 +1461,78 @@ def run_cases(root, bundle, build, connect, installation, node_host, controller_
         for stream, actual in outputs.items():
             assert actual == expected[stream], case + ' ' + stream + ' bytes mismatch'
         return row
+
+    def compare_independent_rows(before, after):
+        assert before['schema'] == after['schema'] and before['columns'] == after['columns']
+        for table, rows in before['rows'].items():
+            later = after['rows'][table]
+            if table in ('tasks', 'task_logs'):
+                assert all(row in later for row in rows)
+                continue
+            if table in ('node_snapshots', 'node_observations', 'node_traffic_history'):
+                if xnode3_journal:
+                    index = [column[1] for column in before['columns'][table]].index('node_id')
+                    node_id = bundle['input']['node_id']
+                    rows = [row for row in rows if row[index] != node_id]
+                    later = [row for row in later if row[index] != node_id]
+                elif not rows:
+                    continue
+            assert rows == later, 'independent rows/BLOB changed: ' + table
+
     try:
         vm = connect()
-        vm.preflight(installation)
-        protected = True
-        stationary = vm.protect()
-        save(root, 'vm-stationary.json', stationary)
-        product_budget(60)
-        vm.install(bundle)
-        product_budget(65)
-        node_before = vm.test_node_state()
-        save(root, 'node-state-before.json', node_before)
-        verify_test_node_state(node_before, bundle['input']['node_id'])
+        if not xnode3_journal:
+            vm.preflight(installation)
+            protected = True
+            save(root, 'vm-stationary.json', vm.protect())
+            product_budget(60)
+            vm.install(bundle)
+            product_budget(65)
+            node_before = vm.test_node_state()
+            save(root, 'node-state-before.json', node_before)
+            verify_test_node_state(node_before, bundle['input']['node_id'])
         product_budget(65)
         command(root, 'seed.log', [str(root / 'controller-seed.test'), '-test.run', '^TestCommandTemplateProductionSeed$', '-test.v'], env, stdin=vm.seed_input(), timeout=60, preparation_stop=product_stop)
+        start(1); pid1 = process.pid
+        if xnode3_journal:
+            vm.seed_complete(controller_port, bundle['input']['node_id'])
+            product_budget(120)
+            vm.preflight(installation)
+            protected = True
+            save(root, 'vm-stationary.json', vm.protect())
+            vm.install(bundle)
+            node_before = vm.test_node_state()
+            save(root, 'node-state-before.json', node_before)
+            verify_test_node_state(node_before, bundle['input']['node_id'])
         before = snapshot(root); save(root, 'independent-before.json', before)
         # All declared independent rows must actually exist, including BLOBs.
         for table in bundle['expected']['nonempty_tables']:
             assert before['rows'][table], 'empty independent state: ' + table
-        start(1); pid1 = process.pid
+        if xnode3_journal:
+            browser('cancel', 'journal')
+            assert snapshot(root)['rows']['tasks'] == before['rows']['tasks'], 'Cancel created a Task'
+            browser('submit', 'journal')
+            accepted = accepted_task_id('journal')
+            evidence('journal', task_id=accepted)
+            stop()
+            closed = snapshot(root)
+            save(root, 'journal-before-reopen.json', closed)
+            start(2); pid2 = process.pid
+            assert pid1 != pid2, 'Controller did not reopen in a new process'
+            evidence('journal', '-reopen', task_id=accepted)
+            stop()
+            after = snapshot(root); save(root, 'independent-after.json', after)
+            for table in ('tasks', 'task_logs'):
+                assert closed['rows'][table] == after['rows'][table], f'{table} changed across reopen'
+            assert len(after['rows']['tasks']) == len(before['rows']['tasks']) + 1
+            compare_independent_rows(before, after)
+            verify_test_node_state(vm.test_node_state(), bundle['input']['node_id'], before=node_before)
+            save(root, 'normal-result.json', {'complete': True, 'source_commit': build['source_commit'],
+                 'cases': ['journal'], 'accepted_id': accepted, 'pid1': pid1, 'pid2': pid2,
+                 'schema_columns_equal': True, 'same_tasks_and_logs_after_reopen': True,
+                 'seeded_independent_rows_blobs_equal': True, 'temporary_node_state_equal': True,
+                 'normal_count': 1})
+            return
         browser('cancel', 'https-success')
         with sqlite3.connect(root / 'controller.db') as db:
             task_count = db.execute('SELECT count(*) FROM tasks').fetchone()[0]
@@ -1233,16 +1643,7 @@ def run_cases(root, bundle, build, connect, installation, node_host, controller_
         verify_test_node_state(node_after, bundle['input']['node_id'], before=node_before)
         stop()
         after = snapshot(root); save(root, 'independent-after.json', after)
-        assert before['schema'] == after['schema'] and before['columns'] == after['columns']
-        # Original polling can append observation rows. All seeded independent
-        # state, including old Tasks/logs, compares without projecting columns.
-        for table, rows in before['rows'].items():
-            if table in ('tasks', 'task_logs'):
-                assert all(row in after['rows'][table] for row in rows)
-            elif table in ('node_snapshots', 'node_observations', 'node_traffic_history') and not rows:
-                continue
-            else:
-                assert rows == after['rows'][table], 'independent rows/BLOB changed: ' + table
+        compare_independent_rows(before, after)
         # Check all newly public and persisted materials, excluding private
         # input, key/config/DB files and build inputs. This supplements actual
         # receiver consumption and bytes comparison; it is not the oracle.
@@ -1267,17 +1668,23 @@ def run_cases(root, bundle, build, connect, installation, node_host, controller_
         save(root, 'first-failure.json', {'type': type(failure).__name__, 'cause': str(failure), 'normal_count': 1, 'automatic_second_run': False})
         raise
     finally:
-        stop()
-        if vm:
-            try:
-                if protected:
+        try:
+            stop()
+        finally:
+            if vm:
+                try:
+                    if protected:
+                        try:
+                            vm.restore()
+                        except BaseException as failure:
+                            save(root, 'restore-failure.json', {'type': type(failure).__name__, 'cause': str(failure), 'writer_returned': False})
+                            raise
+                finally:
                     try:
-                        vm.restore()
-                    except BaseException as failure:
-                        save(root, 'restore-failure.json', {'type': type(failure).__name__, 'cause': str(failure), 'writer_returned': False})
-                        raise
-            finally:
-                vm.client.close()
+                        if xnode3_journal:
+                            vm.close_seed()
+                    finally:
+                        vm.client.close()
 
 
 def owned_private(path):
@@ -1324,7 +1731,31 @@ def guest_window(value):
     return parsed.timestamp()
 
 
-def guest_normal(root, case_file, prepared, profile_path):
+def xnode3_cases(bundle, profile, actual):
+    assert set(bundle) == {'input', 'expected'}
+    assert profile['host'] == XNODE3_HOST and profile['username'] == 'root' and profile['ssh_port'] == 22
+    assert re.fullmatch(r'[0-9a-f]{32}', profile['machine_id']) and profile['machine_id'] != VM.machine_id
+    assert re.fullmatch(r'/opt/xui-pm13-2334-[a-z0-9][a-z0-9-]{0,36}', profile['remote_root'])
+    with closing(sqlite3.connect('file:/work/xui/.local/role-mailbox/state.sqlite3?mode=ro', uri=True)) as db:
+        sender, recipient, recipient_thread, transport = db.execute(
+            'SELECT sender, recipient, thread_id, transport FROM instructions WHERE id=?',
+            (profile['assignment'],),
+        ).fetchone()
+        assert recipient in ('W13-command-templates-2251', 'PM13-2250')
+        parent = 'PM13-2250' if recipient.startswith('W') else 'SUPERVISOR'
+        assert (sender, recipient_thread, transport) == (parent, actual, 'accepted')
+        role = db.execute('SELECT parent,thread_id,paused FROM roles WHERE id=?', (recipient,)).fetchone()
+        assert role == (parent, actual, 0)
+        assert db.execute('SELECT paused FROM roles WHERE id=?', (parent,)).fetchone() == (0,)
+    inp, expected = bundle['input'], bundle['expected']
+    assert expected['ssh_username'] == profile['username'] and inp['node_host'] == XNODE3_HOST
+    assert inp['node_id'] != inp['preserved_node_id'] and expected['nonempty_tables']
+    case, = inp['cases']
+    assert case['id'] == 'journal' and case['template_id'] == 'journal-unit' and set(expected['cases']) == {'journal'}
+    assert re.fullmatch(r'xui-pm[0-9]+-[a-z0-9-]{1,64}\.service', case['params']['unit'])
+
+
+def guest_normal(root, case_file, prepared, profile_path, *, xnode3=False):
     import paramiko  # check the dependency before claiming a run
     del paramiko
     os.umask(0o077)
@@ -1335,33 +1766,39 @@ def guest_normal(root, case_file, prepared, profile_path):
     profile = json.loads(profile_path.read_bytes())
     actual = os.environ.get('CODEX_THREAD_ID')
     assert actual and profile['writer_thread'] == actual and profile['assignment'].strip(), 'current guest writer assignment required'
-    assert profile['host'] == '127.0.0.1' and profile['username'] == 'root', 'isolated guest requires its own loopback SSH endpoint'
-    for name in ('controller_port', 'ssh_port'):
-        assert type(profile[name]) is int and 1024 <= profile[name] <= 65535, 'invalid guest port: ' + name
+    assert type(profile['controller_port']) is int and 1024 <= profile['controller_port'] <= 65535, 'invalid Controller port'
+    if not xnode3:
+        assert profile['host'] == '127.0.0.1' and profile['username'] == 'root', 'isolated guest requires its own loopback SSH endpoint'
+        assert type(profile['ssh_port']) is int and 1024 <= profile['ssh_port'] <= 65535, 'invalid guest port'
     assert profile['controller_port'] != profile['ssh_port']
     assert re.fullmatch(r'[0-9a-f]{32}', profile['machine_id']) and profile['machine_id'] != VM.machine_id, 'assigned guest machine must differ from VM23'
     assert re.fullmatch(r'[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}', profile['boot_id'])
     assert re.fullmatch(r'/opt/xui-[a-z0-9][a-z0-9-]{0,63}', profile['remote_root']), 'isolated guest requires a fresh /opt/xui-* directory'
-    for name in ('private_key_file', 'host_public_key_file'):
-        path = Path(profile[name])
-        assert path.is_absolute() and path.is_file(), 'missing absolute guest key file: ' + name
-        owned_private(path)
-    profile['host_public_key'] = Path(profile['host_public_key_file']).read_text()
-    keys = profile['host_public_key'].split()
-    assert len(profile['host_public_key'].splitlines()) == 1 and len(keys) >= 2 and keys[0] == 'ssh-ed25519', 'expected one approved Ed25519 host public key'
-    installation = profile['original_installation']
-    assert len(installation) == len(GUEST_STANDARD_PATHS) + 1 and GUEST_STANDARD_PATHS <= installation.keys()
-    assert all(re.fullmatch(r'[0-9a-f]{64}', value) for value in installation.values())
     latest_entry = guest_window(profile['latest_entry_utc'])
     product_stop = guest_window(profile['product_stop_utc'])
     assert time.time() < latest_entry <= product_stop - 65, 'guest writer window closed or lacks product time'
     raw = case_file.read_bytes()
     assert digest(raw) == profile['case_sha256'], 'sealed guest cases differ from the assigned digest'
     bundle = json.loads(raw)
-    journal, ports = guest_cases(bundle, profile['username'])
+    installation = profile.get('original_installation')
+    if xnode3:
+        xnode3_cases(bundle, profile, actual)
+        connect = lambda: Xnode3VM(root, profile, bundle)
+    else:
+        for name in ('private_key_file', 'host_public_key_file'):
+            path = Path(profile[name])
+            assert path.is_absolute() and path.is_file(), 'missing absolute guest key file: ' + name
+            owned_private(path)
+        profile['host_public_key'] = Path(profile['host_public_key_file']).read_text()
+        keys = profile['host_public_key'].split()
+        assert len(profile['host_public_key'].splitlines()) == 1 and len(keys) >= 2 and keys[0] == 'ssh-ed25519', 'expected one approved Ed25519 host public key'
+        assert len(installation) == len(GUEST_STANDARD_PATHS) + 1 and GUEST_STANDARD_PATHS <= installation.keys()
+        assert all(re.fullmatch(r'[0-9a-f]{64}', value) for value in installation.values())
+        journal, ports = guest_cases(bundle, profile['username'])
+        connect = lambda: GuestVM(root, profile, journal, ports)
     with socket.socket() as listener:
         listener.bind(('127.0.0.1', profile['controller_port']))
-    entry, pinned, seed_blob = verify_build_inputs()
+    entry, pinned, seed_blob = xnode3_build_inputs() if xnode3 else verify_build_inputs()
     assert not any((prepared / name).exists() for name in ('normal-started.json', 'guest-started.json')), 'preparation was already a run root'
     prepared_bundle = json.loads((prepared / 'sealed.json').read_bytes())
     build = verify_prepared(prepared, prepared_bundle, local_actual=actual)
@@ -1379,6 +1816,8 @@ def guest_normal(root, case_file, prepared, profile_path):
                                   'http': {'enabled': True, 'bind_address': '127.0.0.1', 'port': profile['controller_port']},
                                   'https': {'enabled': False}})
     save(root, 'build.json', {'entry_commit': entry, 'fixed_build_inputs_sha256': digest(pinned),
+                             'entry_materials': {name: file_digest(REPO / MATERIALS / name)
+                                                 for name in ('run.py', 'browser.mjs')},
                              'build_source': build['source_commit'], 'task_contract': PREPARE_CONTRACT,
                              'binaries': build['binaries'], 'guest_seed_blob': seed_blob,
                              'guest_seed_sha256': build['binaries']['controller-seed.test'],
@@ -1387,32 +1826,42 @@ def guest_normal(root, case_file, prepared, profile_path):
     save(root, 'guest-started.json', {'time': time.time(), 'actual': actual, 'assignment': profile['assignment'],
                                      'machine_id': profile['machine_id'], 'boot_id': profile['boot_id'],
                                      'remote_root': profile['remote_root'], 'normal_count': 1})
-    run_cases(root, bundle, build, lambda: GuestVM(root, profile, journal, ports), installation,
-              profile['host'], profile['controller_port'], product_stop)
+    run_cases(root, bundle, build, connect, installation, profile['host'], profile['controller_port'], product_stop,
+              xnode3_journal=xnode3)
 
 
 def main():
+    global PREPARE_SOURCE, PREPARE_CONTRACT
     parser = argparse.ArgumentParser()
     parser.add_argument('--case-file', type=Path, required=True)
     parser.add_argument('--run', type=Path, required=True)
     parser.add_argument('--prepare-only', action='store_true')
-    parser.add_argument('--guest-profile', type=Path)
+    profiles = parser.add_mutually_exclusive_group()
+    profiles.add_argument('--guest-profile', type=Path)
+    profiles.add_argument('--xnode3-profile', type=Path)
+    parser.add_argument('--xnode3', action='store_true', help='prepare the fixed #2334 xnode-3 source')
     parser.add_argument('--prepared', type=Path)
     args = parser.parse_args()
     if not __debug__:
         parser.error('run with Python assertions enabled')
-    if bool(args.guest_profile) != bool(args.prepared) or (args.guest_profile and args.prepare_only):
-        parser.error('--guest-profile and --prepared are required together for guest normal')
-    if not args.prepare_only and not args.guest_profile:
+    profile = args.xnode3_profile or args.guest_profile
+    if bool(profile) != bool(args.prepared) or (profile and args.prepare_only):
+        parser.error('normal on an assigned VM requires its profile and --prepared')
+    if args.xnode3 and not args.prepare_only:
+        parser.error('--xnode3 is only used with --prepare-only')
+    if args.xnode3 or args.xnode3_profile:
+        PREPARE_SOURCE = PREPARE_CONTRACT = XNODE3_SOURCE
+    if not args.prepare_only and not profile:
         assert os.environ.get('CODEX_THREAD_ID') == ACTUAL, 'run only as the actual bound Worker'
     root = args.run.resolve()
     assert root.is_relative_to(REPO / '.local'), 'all build/dependency/evidence files belong to this task local area'
     if args.prepare_only:
-        prepare_only(root, args.case_file.resolve())
+        prepare_only(root, args.case_file.resolve(), xnode3=args.xnode3)
         return
-    if args.guest_profile:
+    if profile:
         assert args.run.absolute() == root, 'new guest run must not use a symlink'
-        guest_normal(root, args.case_file.resolve(), args.prepared.resolve(), args.guest_profile.resolve())
+        guest_normal(root, args.case_file.resolve(), args.prepared.resolve(), profile.resolve(),
+                     xnode3=bool(args.xnode3_profile))
         print('Guest normal and two return receipts saved:', root)
         return
     bundle = json.loads(args.case_file.read_text())
