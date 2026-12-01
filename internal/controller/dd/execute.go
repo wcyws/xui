@@ -189,7 +189,7 @@ func (s *Service) capture(ctx context.Context, r *record, resume bool) error {
 		if err := os.RemoveAll(filepath.Dir(artifact.Path)); err != nil {
 			return err
 		}
-		plan, err := BuildManagementPlan(ctx, r.Result.NodeID, r.Result.Options.Bootstrap, r.EarlyPath, s.directory, s.resolver)
+		plan, err := BuildManagementPlan(ctx, r.Result.NodeID, r.Result.Options.Bootstrap, r.EarlyPath, s.directory, s.recordedResolver(r))
 		if err != nil {
 			a.Capture.Outcome = "failed"
 			return s.fail(ctx, r, "dd.capture_incompatible", "failed", 0, err)
@@ -213,7 +213,7 @@ func (s *Service) capture(ctx context.Context, r *record, resume bool) error {
 		if !resume || !original.Attempted {
 			return s.fail(ctx, r, "dd.freeze_original_unknown", "unknown", 10, errors.New("only the original attempted freeze may be retrieved"))
 		}
-		final, err = RetrieveFinalPackage(ctx, s.directory, r.RootTaskID, s.resolver, s.recovery)
+		final, err = RetrieveFinalPackage(ctx, s.directory, r.RootTaskID, s.recordedResolver(r), s.recovery)
 	} else if !errors.Is(readErr, os.ErrNotExist) {
 		return s.fail(ctx, r, "dd.freeze_original_unavailable", "unknown", 10, readErr)
 	} else if a.Freeze.Attempted {
@@ -221,7 +221,7 @@ func (s *Service) capture(ctx context.Context, r *record, resume bool) error {
 	} else {
 		// The provider persists its exact attempt before issuing dd-freeze.
 		// DD must not hold its pollMu or dispatch a subordinate Task.
-		final, err = CaptureFinalPackage(ctx, r.Result.NodeID, r.RootTaskID, r.EarlyPath, s.directory, r.Result.Options.Bootstrap, s.resolver, s.recovery)
+		final, err = CaptureFinalPackage(ctx, r.Result.NodeID, r.RootTaskID, r.EarlyPath, s.directory, r.Result.Options.Bootstrap, s.recordedResolver(r), s.recovery)
 	}
 	a.Freeze.Attempted = final.Attempted
 	r.Result.Freeze = freezeSummary(final.Receipt)
@@ -263,7 +263,7 @@ func (s *Service) execute(ctx context.Context, a admission) error {
 			return s.fail(ctx, r, "dd.target_changed", "failed", 20, err)
 		}
 		if r.Management != nil {
-			fresh, err := BuildManagementPlan(ctx, node.ID, r.Result.Options.Bootstrap, r.FinalPath, s.directory, s.resolver)
+			fresh, err := BuildManagementPlan(ctx, node.ID, r.Result.Options.Bootstrap, r.FinalPath, s.directory, s.recordedResolver(r))
 			if err != nil || fresh.PackageSHA256 != r.Management.PackageSHA256 {
 				return s.fail(ctx, r, "dd.final_package_changed", "failed", 20, err)
 			}
@@ -392,7 +392,7 @@ func (s *Service) execute(ctx context.Context, a admission) error {
 			if continuation == nil || continuation.Attempt.ID != r.LatestTaskID || continuation.PreviousTaskID != r.Result.PreviousTaskID || !bootstrapDownloadFailed(r) {
 				return s.fail(ctx, r, "dd.bootstrap_continuation_mismatch", "unknown", 50, errors.New("original Bootstrap continuation association differs"))
 			}
-			fresh, err := BuildManagementPlan(ctx, node.ID, r.Result.Options.Bootstrap, r.FinalPath, s.directory, s.resolver)
+			fresh, err := BuildManagementPlan(ctx, node.ID, r.Result.Options.Bootstrap, r.FinalPath, s.directory, s.recordedResolver(r))
 			if err != nil || !reflect.DeepEqual(fresh, *r.Management) {
 				return s.fail(ctx, r, "dd.bootstrap_continuation_source_changed", "failed", 50, err)
 			}
@@ -417,7 +417,7 @@ func (s *Service) execute(ctx context.Context, a admission) error {
 			output = &bootstrapOutput{CommandRunner: s.transport, directory: directory, rootID: r.RootTaskID, taskID: r.LatestTaskID, planID: plan.ID}
 			// Only this inline DD operation decorates the existing transport.
 			// ExecutePlan uses no TaskCreator, queue or second Dispatcher.
-			management = bootstrap.NewService(s.nodes, s.resolver, output, nil, nil, nil)
+			management = bootstrap.NewService(s.nodes, s.recordedResolver(r), output, nil, nil, nil)
 		}
 		attempt(bootstrapStep)
 		if err := s.phase(ctx, r, "bootstrap", 50); err != nil {
@@ -525,7 +525,7 @@ func (s *Service) confirmExistingManagement(ctx context.Context, r *record) erro
 	if !allowed {
 		return s.fail(ctx, r, "dd.management_confirmation_conflict", "failed", 50, errors.New("original Core installation evidence differs"))
 	}
-	fresh, err := BuildManagementPlan(ctx, r.Result.NodeID, r.Result.Options.Bootstrap, r.FinalPath, s.directory, s.resolver)
+	fresh, err := BuildManagementPlan(ctx, r.Result.NodeID, r.Result.Options.Bootstrap, r.FinalPath, s.directory, s.recordedResolver(r))
 	if err != nil || !reflect.DeepEqual(fresh, *r.Management) {
 		return s.fail(ctx, r, "dd.members_changed", "failed", 50, err)
 	}

@@ -64,20 +64,29 @@ func (s *Service) BootstrapNode(ctx context.Context, nodeID string, options Opti
 	if _, err := s.nodes.Get(ctx, nodeID); err != nil {
 		return contracttask.Task{}, err
 	}
-	plan, err := BuildBootstrapPlan(ctx, nodeID, options, s.resolver)
+	resolver := s.resolver
+	var previous contracttask.Task
+	var old Result
+	if options.RetryOf != "" {
+		var err error
+		previous, err = s.store.Get(ctx, options.RetryOf)
+		if err != nil {
+			return contracttask.Task{}, err
+		}
+		if err := json.Unmarshal(previous.Payload, &old); err != nil {
+			return contracttask.Task{}, err
+		}
+		if previous.Kind != TaskKind || previous.NodeID == nil || *previous.NodeID != nodeID || previous.Status != contracttask.StatusFailed || old.Outcome != "failed" {
+			return contracttask.Task{}, derrors.New(derrors.CodeConflict, "Bootstrap retry has incompatible or unknown previous input")
+		}
+		resolver = ResolverForRecordedRelease(resolver, old.NodeRelease, old.ReleaseID)
+	}
+	plan, err := BuildBootstrapPlan(ctx, nodeID, options, resolver)
 	if err != nil {
 		return contracttask.Task{}, err
 	}
 	if options.RetryOf != "" {
-		previous, err := s.store.Get(ctx, options.RetryOf)
-		if err != nil {
-			return contracttask.Task{}, err
-		}
-		var old Result
-		if err := json.Unmarshal(previous.Payload, &old); err != nil {
-			return contracttask.Task{}, err
-		}
-		if previous.Kind != TaskKind || previous.NodeID == nil || *previous.NodeID != nodeID || previous.Status != contracttask.StatusFailed || old.PlanID != plan.ID || old.Outcome != "failed" {
+		if old.PlanID != plan.ID {
 			return contracttask.Task{}, derrors.New(derrors.CodeConflict, "Bootstrap retry has incompatible or unknown previous input")
 		}
 		plan.RetryRoot = old.RetryRoot

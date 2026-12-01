@@ -962,7 +962,7 @@ func ddReleaseFixture(release bootstrap.Release, local http.RoundTripper) http.R
 	}
 	manifest, _ := json.Marshal(map[string]any{"version": release.Tag, "source_commit": release.Commit, "assets": manifestAssets})
 	hash := sha256.Sum256(manifest)
-	manifestURL := "https://github.com/wcyws/xui-releases/releases/download/" + release.Tag + "/manifest.json"
+	manifestURL := "https://github.com/wcyws/xui/releases/download/" + release.Tag + "/manifest.json"
 	assets = append(assets, map[string]any{"id": int64(1), "name": "manifest.json", "browser_download_url": manifestURL, "digest": "sha256:" + hex.EncodeToString(hash[:]), "size": len(manifest)})
 	return ddRoundTripper(func(r *http.Request) (*http.Response, error) {
 		var value any

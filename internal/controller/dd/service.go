@@ -313,6 +313,10 @@ func NewService(db *sql.DB, nodeReader bootstrap.NodeReader, auth sshtransport.C
 	return &Service{directory: filepath.Dir(path), nodes: nodeReader, auth: auth, trust: trust, resolver: resolver, transport: transport, management: management, recovery: recovery, creator: creator, store: store, dispatcher: dispatcher}, nil
 }
 
+func (s *Service) recordedResolver(r *record) bootstrap.ReleaseResolver {
+	return bootstrap.ResolverForRecordedRelease(s.resolver, r.Initial.Release.Tag, r.Initial.Release.ID)
+}
+
 func (s *Service) StartDD(ctx context.Context, nodeID string, options Options) (contracttask.Task, error) {
 	if !validOptions(options) {
 		return contracttask.Task{}, invalidInput()

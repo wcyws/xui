@@ -38,7 +38,7 @@ import (
 
 const proofSourceTag = "v0.1.7-pm07.16"
 const proofSourceCommit = "ce104e1782d2ab81ccac18d5369db28c8efb179f"
-const proofReleaseRepo = "wcyws/xui-releases"
+const proofReleaseRepo = "wcyws/xui"
 
 type managementProofPair struct {
 	sourceTag, sourceCommit, sourceMetadata string

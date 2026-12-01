@@ -3044,12 +3044,12 @@
 |---|---|
 | Owner | PM03 / SSH Transport & Node Bootstrap |
 | Kind / points | pure_or_adapter / 2 |
-| Responsibility | 固定PUBLIC wcyws/xui-releases公开发行解析后，按 Core 生成唯一管理配置。Xray 走空 typed BuildNodeIR→CompileNode，sing-box 使用原生无入站配置及显式 loopback Clash API；不读取/保存业务Draft。 |
+| Responsibility | 固定PUBLIC wcyws/xui公开发行解析后，按 Core 生成唯一管理配置。Xray 走空 typed BuildNodeIR→CompileNode，sing-box 使用原生无入站配置及显式 loopback Clash API；不读取/保存业务Draft。 |
 | Input | NodeID、显式 Core 版本和 loopback API、精确 Node 发行 tag。Xray 26.7.28 取可信组件，26.11.9 配 v0.1.7-pm07.3，历史 .2 仅供同计划明确失败重试。sing-box 1.14.4 配 v0.1.7-pm07.13，1.14.5 配 v0.1.7-pm07.16，1.14.6 仅配 bootstrap-v0.1.7-pm07.20。新专用 tag 超出旧 Xray/DD 发行语法。1.14.4 历史 .1、.4、.5、.6、.7、.12 仅供同计划明确失败重试。可选 retry_of。 |
-| Output | private Plan：manifest声明私有源码H、公共tag解析metadata R、release ID、API资产ID/size/URL/digest、两架构Core冻结资产、Compiled.JSON及同源Agent config、planID。 |
+| Output | private Plan：manifest声明源码H、公共tag解析metadata R、release ID、API资产ID/size/URL/digest、两架构Core冻结资产、Compiled.JSON及同源Agent config、planID。 |
 | Caller / actor | C07-F09 |
 | Calls | C11-F04;C17-F01 |
-| State / side effect | 精确tag→公共R，按R读releases/<tag>.json并与已验API digest的manifest字节一致；source_commit为合法40位私有H声明，不要求H=R、不访问私有源码。拒draft/latest/任意URL/缺metadata或字节错配。Xray 的 loopback 管理入站及空 outbounds，或 sing-box 的 loopback Clash 管理端和空业务入站，无用户/A/B/source/revision；retry字段不改变plan内容身份。 |
+| State / side effect | 精确tag→公共R，按R读releases/<tag>.json并与已验API digest的manifest字节一致；source_commit为合法40位源码H声明，H与元数据提交R分别核对。拒draft/latest/任意URL/缺metadata或字节错配。Xray 的 loopback 管理入站及空 outbounds，或 sing-box 的 loopback Clash 管理端和空业务入站，无用户/A/B/source/revision；retry字段不改变plan内容身份。 |
 | Result / debug | 可信来源失败在建Task前报依赖不可用；不以target_commitish作commit。 |
 | Minimal verification | v2 H与R不同正常通过、非法H/私有资产URL/metadata缺失及字节变化拒绝；无认证、固定公共API与R读取。其余实证见PM03唯一任务。 |
 | Paths | internal/controller/bootstrap/plan.go; internal/controller/bootstrap/releases.go; internal/controller/bootstrap/initial_core.go |
