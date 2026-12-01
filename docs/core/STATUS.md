@@ -26,7 +26,7 @@ HY2有序UDP mask已接通同次Clients native/ZIP，#2228 Lichen/独立Garnet�
 |---|---|
 | `xnode-1` · `10.1.2.5`（原 VM22） | System 试用入口见下节。分配时核实际占用及保管。 |
 | `xnode-2` · `10.1.2.6`（原 VM23） | 原逻辑 Node 的库与服务已归位，Agent、Xray、SSH 已核。另一身份的完整库及四组原件另址保留，当前冷快照由主管保管。非冲突用途由主管排期；两条信任链接及会改动信任链、保全物或回退点的操作沿 [#2250 受限保管](https://github.com/wcyws/xui/issues/2250#issuecomment-7298374767)办理。[#2232 原归还证据](../pm/PM15/workers/hy2-mkcp-legacy-native.md#本次实际结果独立审查与归还-checkpoint) · [#2230 原保管](../pm/PM15/workers/vless-tcp-mask-chain-native.md#vm23-恢复与保管交回) |
-| `xnode-3` · `10.1.2.7` | Debian 12；已实测重启后固定地址、SSH 密码与密钥登录及 NAS 串口控制台。固定 .6 独立中心完成官方 sing-box 1.14.4／Node .7 管理初始化；固定 .7 在 xnode-1 真 Docker 复用原关闭库/key 的一致副本，正常中文同 Node 远端日志与独立原生匹配。原身份、服务与 SSH 已还场；当前由 PM13 排期，W 与 PM 分时验证 [#2334 受控命令模板](https://github.com/wcyws/xui/pull/2334)。管理访问资料由主管在项目受限目录保管，原配对库/key 仅本岗 PM 受限原地保管。[管理初始化](../pm/PM07/workers/sing-box-2271.md#xnode-3-独立管理冷初始化) · [实际 Docker 与归还](https://github.com/wcyws/xui/issues/2271#issuecomment-7159133420) |
+| `xnode-3` · `10.1.2.7` | Debian 12；已实测重启后固定地址、SSH 密码与密钥登录及 NAS 串口控制台。固定 .6 独立中心完成官方 sing-box 1.14.4／Node .7 管理初始化；固定 .7 在 xnode-1 真 Docker 复用原关闭库/key 的一致副本，正常中文同 Node 远端日志与独立原生匹配。原身份、服务与 SSH 已还场；W 与 PM 已分时完成正常日志、Task 重开和原身份还场，时段交回主管，见 [#2334 受控命令模板](https://github.com/wcyws/xui/pull/2334)。管理访问资料由主管在项目受限目录保管，原配对库/key 仅本岗 PM 受限原地保管。[管理初始化](../pm/PM07/workers/sing-box-2271.md#xnode-3-独立管理冷初始化) · [实际 Docker 与归还](https://github.com/wcyws/xui/issues/2271#issuecomment-7159133420) |
 | NAS `10.1.2.2` | gateway 容器为 `10.1.2.3`。原测试环境回收证据在 `/work/xui/.local/supervisor-header-custom-native-20261105/nas-cleanup-independent-final.json`。 |
 | `devbox` 的 XUI 测试来宾 | 原负责人完成在途工作后关闭来宾并清理额外安装项。实际占用和收尾结果由 Supervisor 在 [#1403](https://github.com/wcyws/xui/issues/1403)核对。 |
 

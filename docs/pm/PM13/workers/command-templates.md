@@ -6,6 +6,10 @@
 
 ## 当前产品集成与验收边界
 
+集成版 `57eddd99` 将两模板接回当前 Controller、路由与 System。W 与 PM 在独立真实节点 xnode-3 分时用各自预封的服务名和日志验证。正常 System 预览后取消均零执行，随后各确认一次收到 202。W 的原 Task `4363ee4976ecd77da4cd6c7b6dacf41d` 回读三行日志，PM 的 `4da5f48e651ddcef4f3e4475503443ad` 回读两行；stderr 均为空，真实退出 0。各自同 DB/key 重开 Controller 并用新浏览器回看，SQLite、GET、SSE 与页面对应原 ID，五条日志保留，零重放。PM 核回 27 表结构及预置独立行，两场均验证原节点身份、原服务、数据库及新 SSH 登录并还场。旧六例的 HTTPS 与中断证据仍对应下列原版本。两场使用 Xray 配置的测试 Agent；sing-box 管理 Agent 当前未注册 `system.command`。可运行材料见[本次真实节点入口](../../../../tools/pm13-command-templates/README.md#pr-2334-on-assigned-xnode-3)。
+
+xnode-2 原服务已归位，非冲突排期交主管，两条信任链接的历史归属未知。保留两组原件、冷快照及完整写权归还字段 false。[原机受限保管](https://github.com/wcyws/xui/issues/2250#issuecomment-7298374767)。下列为此前各版、各现场记录。
+
 稳定 `SUPERVISOR` 管理 `PM13-2250`。PM 负责产品集成、独立终验、合并和 VM23 资源管理，直属 `W13-command-templates-2251` 是 VM23 唯一写入者。当前绑定查 role-mailbox 的对应 Role；交接决定 4957、4959 及回执 4968、4969 记录了两次换绑和逐字段保管核回。
 
 **5229 中断恢复验证。** 原唯一 W 仅在 `tools/pm13-command-templates/run.py` 修正中断前的接收判定：从本场事前输入与独立预期核对 held 的准确请求目标和成功记录，按完整记录匹配。带查询的 /held、相似 URL、错误状态及重复实收须可区分。保留原受理 ID、完整实收和同库重开日志比较。PM 复用 `40311863` 包，在另行隔离的 VM22 来宾执行现有完整公开入口，保留原线上服务及测试数据，原机验收沿原门。
