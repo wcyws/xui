@@ -32,7 +32,7 @@ HY2有序UDP mask已接通同次Clients native/ZIP，#2228 Lichen/独立Garnet�
 
 ## 当前协调与工作方式
 
-PM00 已用同一份含四份核心原档的固定 Compose v3 工程，从源码构建 macvlan 中心，通过独立 LAN 浏览器接入 Debian、核首次 SSH 主机钥；替换容器后沿用同一 /data、库和配钥，新浏览器免输密码回访原节点成功。该场覆盖安装与回访，配置保存、应用及节点业务另按对应实证。[用户要求](../archive/2026-11-21_USER_RESUME_AUTONOMY.md#11-月-29-日上午的部署接入与持久化) · [同包部署、首次接入与还场](https://github.com/wcyws/xui/issues/2318#issuecomment-7297967669)
+**等待用户测试。** 管理员可在 Linux/amd64 NAS 从公开 Compose v4 构建简中中心。该工程已在 NAS 默认构建并通过独立 LAN 浏览器验收：单在线节点中心备份经预检、一次确认后完整恢复，沿原凭据可再次管理节点。此前已验证首次接入和同一 data 换容器回访、两核受控代理收发、手动整盘重装恢复及 TCP 调优与撤回。两核的固定 Google 检查在当时的节点出口均失败。主管已验收 #2318，依用户要求停止自动推进，待用户反馈或明确续办。[v4 工程](https://github.com/wcyws/xui/releases/tag/pm00-2318-compose-v4) · [部署步骤](../pm/PM00/CONTROLLER_DEPLOYMENT.md#从源码构建-macvlan-中心) · [各版实测与还场](https://github.com/wcyws/xui/issues/2318#issuecomment-7307306234) · [首次接入与换容器回访](https://github.com/wcyws/xui/issues/2318#issuecomment-7297967669)
 
 公共简中面板沿用已验收的 11 个中文入口、桌面和手机布局及运行总览探针卡。DD 重装与恢复、Cloudflare 记录与代理开关、测试 CA 签发与离线续期的分版实测见原管理员指南。[公共界面和截图](https://github.com/wcyws/xui/issues/2312) · [分版实测](https://github.com/wcyws/xui/issues/1403#issuecomment-7078528122)
 
