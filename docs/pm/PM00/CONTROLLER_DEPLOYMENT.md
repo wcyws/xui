@@ -436,7 +436,7 @@ docker rm xui-controller
 
 需要替换操作系统时，先确认来宾确实从目标整盘引导，已在机外取得可还原的关机基线，并从来宾实测安装器的定位请求和 Debian HTTPS 可达。在「系统维护 → 重装节点系统」选择已保存的 Node，核对 Debian、整盘、本机 API 和 Xray 26.11.9 对应的节点发行 `v0.1.7-pm07.3`。点「核对重装影响」，核 SSH 主机钥、早期备份、最终冻结包和恢复影响。可以先取消；决定清空目标盘后再明确确认一次，记下完整 Task ID，用「回看原 DD 任务」核各阶段和最终包摘要。[同节点自治备份的预检与恢复](#预检和恢复同一节点的自治备份)
 
-固定 v3 已在独占启动盘取得生产安装计划。原 Task `62bbb531ff4b093837e2a39a4ebe684b` 完成早期备份和最终冻结，随后因来宾 DNS 无法解析安装器的定位主机，停在 `failed / prepare / unknown`。修复工作副本的解析后，定位请求和 Debian HTTPS 已可达。此次没有触发重启，原机已从机外还原。新系统持久根、同节点恢复及恢复后的首次限制与计量仍待验证。[本次真盘、两份包和还场记录](https://github.com/wcyws/xui/issues/2330#issuecomment-7305175876) · [早先的清单失败与旧版实证](https://github.com/wcyws/xui/issues/2318#issuecomment-7285580732)
+固定 v3 已在一块 10 GiB 启动盘上完成 Debian 12 重装。新持久根上已清除旧系统工作目录和旧 Xray 程序。安装器与最终系统的主机钥各有变化，等最终系统启动后，先从机外核对主机钥，再到「节点」核对并确认、重新测试 SSH；回「系统维护」显式继续原 DD。根 Task `a55ced46` 和续 Task `fb7cab02` 使用同一安装 ID。续任务完成六个阶段，同一 Node 恢复最终冻结包的 9 项 XUI 文件和原业务修订。实测客户端上传 7,168 B、下载 13,312 B，节点与中心均记入成员用量。首次现场因来宾 DNS 故障停在准备阶段的记录另存。[新系统、恢复、限制、流量与还场](https://github.com/wcyws/xui/issues/2330#issuecomment-7306582146) · [首次 DNS 失败](https://github.com/wcyws/xui/issues/2330#issuecomment-7305175876) · [早先的清单失败与旧版实证](https://github.com/wcyws/xui/issues/2318#issuecomment-7285580732)
 
 ### 恢复后重新下载和核对节点包
 
