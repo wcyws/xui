@@ -65,6 +65,9 @@ func BuildTrafficPolicy(ctx context.Context, quota NodeQuotaPolicy, compiled com
 			policy.RelayOutbounds = append(policy.RelayOutbounds, trafficpolicy.RelayOutboundIdentity{ServiceID: v.ServiceID, LinkID: v.LinkID, Version: v.Version, OutboundID: v.OutboundID})
 		}
 	}
+	if compiled.CoreType == compiler.SingBoxCoreType {
+		policy = policy.WithSingBoxMatchedScope()
+	}
 	if err := policy.ValidateFull(); err != nil {
 		return trafficpolicy.TrafficPolicyDocument{}, fmt.Errorf("matched traffic policy: %w", err)
 	}

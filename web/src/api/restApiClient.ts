@@ -3,7 +3,7 @@ import type { DraftExportAttachment, DraftExportFormat, DraftImportFormat } from
 import type { CommandPreset, CommandPresetInput, CommandPresetDelete } from './types';
 import type { CFXHTTPPreset, CFXHTTPPresetInput, HostnameBindingInput } from '../features/certificates/types';
 import type { DNSRecords, DNSUpsertInput } from './types';
-import type { CoreVersions, OfficialCoreVersions } from './types';
+import type { CoreServiceLogs, CoreVersions, InstalledCoreFiles, OfficialCoreVersions, VersionedCore } from './types';
 import type { WARPImportInput, WARPParameters } from './types';
 import type { RelayView, RelayCreate, RelayConnection, RelayMutation } from './types';
 import type { CloudflareProvider, CreateCloudflareProvider, CertificateHostname, CreateCertificateHostname, CertificateProfile, CreateCertificateProfile, CertificateStatus } from './types';
@@ -12,7 +12,8 @@ import type { NodeScopeHistory, NodeScopeHistoryQuery } from './types';
 import type { NodeResourceHistory, NodeResourceHistoryQuery } from './types';
 import type { NodeTrafficHistory, NodeTrafficHistoryQuery } from './types';
 import type { NodeHealthCard, ProbeRecord, ProbeSelection } from './types';
-import type { NetworkTuningPreset, SystemUpgradeMode } from './types';
+import { routeTuningKeys } from './types';
+import type { NetworkTuningPreset, RouteTuningInput, RouteTuningPlan, RouteTuningRestorePlan, SystemUpgradeMode } from './types';
 import type { CleanupSelection, CleanupRequest, CleanupPlan } from './types';
 import type { ClientObservation, ClientCycle, ClientSync } from './types';
 import type { SavedNodeDetail, SavedObservation } from './types';
@@ -37,7 +38,7 @@ import { unavailableApiClient } from './unavailableApiClient';
 import type {
   RealityKeyPair,
   RealityShortID,
-  CredentialView, CredentialDeleteReport, NodeDeleteReport, CredentialUpdatePatch, CreateCredentialInput, CreateNodeInput, NodeUpdatePatch, CreatedNode, SSHTestResult, SSHTrust, SSHTrustRequired, ConfirmHostKeyInput, HostKeyConfirmation, BootstrapInput,
+  CredentialView, CredentialDeleteReport, NodeDeleteReport, CredentialUpdatePatch, CreateCredentialInput, CreateNodeInput, NodeUpdatePatch, CreatedNode, EditAuthInput, EditAuthCheck, SSHTestResult, SSHTrust, SSHTrustRequired, ConfirmHostKeyInput, HostKeyConfirmation, BootstrapInput,
   NodeTraffic, NodeResetResult, NodeResetReceipt, ClientResetResult, NodeQuotaPolicy, ClientTraffic, ClientTrafficPolicy, NodeQuotaPatch, ClientTrafficPatch, NodeQuotaSave, ClientTrafficSave,
   CreateClientInput, GlobalClient, ClientPatch, ClientUpdate, ClientDeleteReport, AssignClientInput, NodeClientBinding, NodeClientBindingPatch,
   CopyOutboundInput, CopyOutboundResult, CopyInboundInput, CopyInboundResult, RevisionSummary, DraftView, DraftPatch, NodeDraft, DraftValidation, DraftCompilation, DraftDiff, DraftChange, DraftBusinessChange,
@@ -48,7 +49,7 @@ import type {
   NodeDetail,
   NodeSummary,
   Task,
-  TaskRecord,
+  TaskRecord, PasswordPolicyState, RecoveryTarget,
   XrayConfigSnapshot,
 } from './types';
 
@@ -68,6 +69,40 @@ function isObject(value: unknown): value is JsonObject {
 
 function isNonEmptyString(value: unknown): value is string {
   return typeof value === 'string' && value.trim().length > 0;
+}
+
+function isNonNegativeInt64String(value: unknown): value is string {
+  return typeof value === 'string' && /^(0|[1-9]\d*)$/.test(value) && BigInt(value) <= 9223372036854775807n;
+}
+
+function isBareCoreVersion(value: unknown): value is string {
+  return typeof value === 'string' && /^[0-9]+\.[0-9]+\.[0-9]+$/.test(value);
+}
+
+function isInstalledCoreFiles(value: unknown, nodeId: string, core: VersionedCore): value is InstalledCoreFiles {
+  if (!isObject(value) || value.node_id !== nodeId || value.core !== core ||
+      (value.architecture !== 'amd64' && value.architecture !== 'arm64') ||
+      !isTimestamp(value.read_at) || !value.read_at.endsWith('Z') || !Array.isArray(value.files) || !value.files.length) return false;
+  const files = value.files;
+  if (!files.every(file => {
+    if (!isObject(file) || typeof file.path !== 'string' || !file.path.startsWith('/') || file.path.includes('\0')) return false;
+    if (file.source === 'versioned') {
+      if (!isBareCoreVersion(file.expected_version) || file.path !== `/opt/xui/cores/${core}/${file.expected_version}/${core}`) return false;
+    } else if (file.source !== 'loaded_xray' || core !== 'xray' || file.expected_version !== null) return false;
+    if (file.state === 'verified') {
+      return isBareCoreVersion(file.actual_version) && typeof file.sha256 === 'string' && /^[0-9a-f]{64}$/.test(file.sha256) &&
+        (file.source === 'loaded_xray' || file.actual_version === file.expected_version);
+    }
+    return (file.state === 'missing' || file.state === 'unconfirmed') && file.actual_version === null && file.sha256 === null;
+  })) return false;
+  if (new Set(files.map(file => file.path)).size !== files.length || !files.some(file => file.source === 'versioned')) return false;
+  const loaded = files.filter(file => file.source === 'loaded_xray');
+  const legacy = value.legacy_xray_path;
+  if (core === 'sing-box') return legacy === null;
+  if (!isObject(legacy)) return false;
+  if (legacy.state === 'unconfirmed') return legacy.path === null && loaded.length === 0;
+  return legacy.state === 'resolved' && files.some(file => file.path === legacy.path) &&
+    (loaded.length === 0 || loaded.length === 1 && loaded[0].path === legacy.path);
 }
 
 function isWARPParameters(value: unknown): value is WARPParameters {
@@ -177,13 +212,70 @@ function parseNodeSummary(value: unknown): NodeSummary | null {
   };
 }
 
+const routeTuningNodePath = (nodeId: string) => `${NODES_PATH}/${encodeURIComponent(nodeId)}/system/route-tuning`;
+const routeTuningRestorePath = (nodeId: string, taskId: string) => `${routeTuningNodePath(nodeId)}/${encodeURIComponent(taskId)}/restore`;
+
+function isRouteTuningAccepted(v: unknown, nodeId: string, action: 'apply' | 'restore', originalId?: string): boolean {
+  const task = parseTaskRecord(v);
+  return isObject(v) && Object.keys(v).length === 9 && task !== null && task.node_id === nodeId &&
+    task.kind === `node.network.route-tuning.${action}` && task.status === 'queued' && task.phase === '' && task.progress === 0 &&
+    isObject(task.payload) && task.payload.node_id === nodeId && task.payload.original_task_id === originalId && isRouteTuningSettings(task.payload.settings);
+}
+
+function isRouteTuningSettings(v: unknown): boolean {
+  return isObject(v) && Object.keys(v).length === routeTuningKeys.length && routeTuningKeys.every(key => isNonEmptyString(v[key]));
+}
+
+function isRouteTuningPlan(v: unknown, input: RouteTuningInput): boolean {
+  const directions = input.mode === 'direct' ? ['client_to_server'] :
+    input.mode === 'proxy' ? ['client_to_relay', 'relay_to_server'] : ['client_to_relay', 'relay_to_server', 'end_to_end'];
+  if (!isObject(v) || !isNonEmptyString(v.preview_id) || v.mode !== input.mode || !isNonEmptyString(v.persistence_path) ||
+      !isObject(v.client_window) || v.client_window.kind !== input.client_window.kind ||
+      input.client_window.kind === 'exact' && v.client_window.bytes !== input.client_window.bytes ||
+      !(v.window_max_mbps === null || typeof v.window_max_mbps === 'number' && Number.isFinite(v.window_max_mbps)) ||
+      !Array.isArray(v.links) || v.links.length !== directions.length || !Array.isArray(v.targets)) return false;
+  const buffer = (b: unknown) => isObject(b) && directions.includes(String(b.link)) && Number.isSafeInteger(b.bdp_bytes) &&
+    Number.isSafeInteger(b.max_bytes) && ['bdp', 'memory', 'maximum', 'minimum'].includes(String(b.limit));
+  const ids = input.relay ? [input.relay.node_id, input.server.node_id] : [input.server.node_id];
+  return v.links.every((link, index) => isObject(link) && link.direction === directions[index] &&
+    [link.mbps, link.rtt_ms, link.loss_percent].every(x => typeof x === 'number' && Number.isFinite(x)) &&
+    Number.isSafeInteger(link.bdp_bytes) && Array.isArray(link.bandwidth_limits) && link.bandwidth_limits.length > 0 &&
+    link.bandwidth_limits.every(limit => ['client', 'relay', 'server'].includes(limit))) &&
+    v.targets.length === ids.length && v.targets.every((target, index) => {
+      const relay = index === 0 && ids.length === 2;
+      return isObject(target) && target.node_id === ids[index] && target.role === (relay ? 'relay' : 'server') &&
+        isNonEmptyString(target.alias) && isNonEmptyString(target.address) && (relay && input.mode === 'dnat'
+          ? target.settings === null && target.send === null && target.receive === null
+          : isRouteTuningSettings(target.settings) && buffer(target.send) && buffer(target.receive));
+    });
+}
+
 function isSavedXrayOnlineSection(c: unknown, id: string): boolean {
   if (!isObject(c) || !('value' in c) || typeof c.duration_ns !== 'string' || !/^-?\d+$/.test(c.duration_ns)) return false;
   if (c.error === null) {
     const v = c.value;
-    return isObject(v) && v.node_id === id && v.source === 'xray.stats.GetAllOnlineUsers' && v.core_type === 'xray' && (v.core_version === '26.7.28' || v.core_version === '26.9.9') && isNonEmptyString(v.revision_id) && isTimestamp(v.observed_at) && Array.isArray(v.client_ids) && v.client_ids.every(isNonEmptyString) && new Set(v.client_ids).size === v.client_ids.length;
+    // The API verifies the reported version against the fixed Xray catalogue.
+    return isObject(v) && v.node_id === id && v.source === 'xray.stats.GetAllOnlineUsers' && v.core_type === 'xray' &&
+      isBareCoreVersion(v.core_version) && isNonEmptyString(v.revision_id) && isTimestamp(v.observed_at) &&
+      Array.isArray(v.client_ids) && v.client_ids.every(isNonEmptyString) && new Set(v.client_ids).size === v.client_ids.length;
   }
   return ['source_unavailable','not_enabled','unsupported','generation_changed','read_failed','identity_unknown','invalid'].some(reason => c.error === `xray_online.${reason}`) && c.value === null;
+}
+
+function isSavedSingBoxInstanceTrafficSection(section: unknown, id: string): boolean {
+  if (!isObject(section) || !isNonNegativeInt64String(section.duration_ns)) return false;
+  const value = section.value;
+  if (section.error !== null) return section.error === 'section_failed' && value === null;
+  return isObject(value) && value.node_id === id && value.source === 'sing-box.clash.connections' &&
+    isBareCoreVersion(value.core_version) && isTimestamp(value.observed_at) && value.observed_at.endsWith('Z') &&
+    isNonNegativeInt64String(value.upload_bytes) && isNonNegativeInt64String(value.download_bytes);
+}
+
+function isSavedSingBoxRuntimeSection(section: unknown, id: string): boolean {
+  if (!isObject(section) || Object.keys(section).length !== 3 || !isNonNegativeInt64String(section.duration_ns)) return false;
+  const value = section.value;
+  if (section.error !== null) return ['section_failed', 'identity_unavailable', 'generation_mismatch'].some(reason => section.error === reason) && value === null;
+  return isObject(value) && Object.keys(value).length === 3 && value.node_id === id && value.source === 'sing_box' && isBareCoreVersion(value.core_version);
 }
 
 // The Go response is an explicit allowlist. Require the observation envelope,
@@ -203,6 +295,8 @@ function isSavedObservation(value: unknown, id: string): value is SavedObservati
    }
   }
   if (value.xray_online !== undefined && value.xray_online !== null && !isSavedXrayOnlineSection(value.xray_online, id)) return false;
+  if (value.sing_box_instance_traffic !== undefined && value.sing_box_instance_traffic !== null && !isSavedSingBoxInstanceTrafficSection(value.sing_box_instance_traffic, id)) return false;
+  if (value.sing_box_runtime !== undefined && !isSavedSingBoxRuntimeSection(value.sing_box_runtime, id)) return false;
   const traffic = (value.traffic as JsonObject).value;
   if (!isObject(traffic)) return false;
   const exact = (v: unknown) => typeof v === 'string' && /^-?\d+$/.test(v);
@@ -876,19 +970,105 @@ class RestApiClient implements ApiClient {
     return onboardingRequest(`${NODES_PATH}/${encodeURIComponent(nodeId)}`, 'DELETE',
       (value): value is NodeDeleteReport => isObject(value) && Object.keys(value).length === 1 && value.id === nodeId);
   }
+  getPasswordPolicy(nodeId: string): Promise<Result<PasswordPolicyState>> {
+    return onboardingRequest(`${NODES_PATH}/${encodeURIComponent(nodeId)}/onboarding/password-policy`, 'GET', (v): v is PasswordPolicyState => {
+      if (!isObject(v) || typeof v.can_continue !== 'boolean' || (v.reason !== undefined && typeof v.reason !== 'string')) return false;
+      const matches = (value: unknown, kind: string) => {
+        const task = parseTaskRecord(value);
+        return task !== null && task.node_id === nodeId && task.kind === kind;
+      };
+      if (v.download !== undefined) {
+        const d = v.download;
+        if (!isObject(d) || (d.reason !== undefined && typeof d.reason !== 'string') ||
+          (d.latest !== undefined && !matches(d.latest, 'node.onboard.download-recovery'))) return false;
+        const t = d.target;
+        if (t !== undefined && (!isObject(t) || !isNonEmptyString(t.host) || !Number.isInteger(t.ssh_port) ||
+          !isNonEmptyString(t.credential_id) || !isTimestamp(t.credential_updated_at) || !isNonEmptyString(t.trust_version))) return false;
+      }
+      return (v.original === null || matches(v.original, 'node.onboard')) &&
+        (v.latest === null || matches(v.latest, 'node.onboard.password-policy'));
+    });
+  }
+  continueDownload(nodeId: string, after: string, target: RecoveryTarget, password: string): Promise<Result<TaskRecord>> {
+    return onboardingRequest(`${NODES_PATH}/${encodeURIComponent(nodeId)}/onboarding/download-recovery`, 'POST', (v): v is TaskRecord => {
+      const task = parseTaskRecord(v);
+      return task !== null && task.node_id === nodeId && task.kind === 'node.onboard.download-recovery' && isObject(task.payload) &&
+        task.payload.after_task === after && task.payload.source_task === after;
+    }, {after_task_id: after, target, password}, 202, undefined, '继续安装', 'error');
+  }
+  continuePasswordPolicy(nodeId: string, afterTaskId: string): Promise<Result<TaskRecord>> {
+    return onboardingRequest(`${NODES_PATH}/${encodeURIComponent(nodeId)}/onboarding/password-policy`, 'POST', (v): v is TaskRecord => {
+      const task = parseTaskRecord(v);
+      return task !== null && task.node_id === nodeId && task.kind === 'node.onboard.password-policy' && isObject(task.payload) && task.payload.after_task === afterTaskId;
+    }, {after_task_id: afterTaskId}, 202);
+  }
+  onboardNode(ip: string, password: string): Promise<Result<TaskRecord>> {
+    return onboardingRequest(`${NODES_PATH}/onboard`, 'POST', (value): value is TaskRecord => {
+      const task = parseTaskRecord(value);
+      return task !== null && task.kind === 'node.onboard' && !!task.node_id;
+    }, { ip, password }, 202);
+  }
   createNode(input: CreateNodeInput): Promise<Result<CreatedNode>> { return onboardingRequest(NODES_PATH, 'POST', isCreatedNode, input); }
+  verifyNodeAuth(nodeId: string, input: EditAuthInput): Promise<Result<EditAuthCheck[]>> {
+    return onboardingRequest(`${NODES_PATH}/${encodeURIComponent(nodeId)}/verify-auth`, 'POST', isEditAuthChecks, input, 200, undefined, 'SSH 认证复核', 'error');
+  }
   testNodeSSH(nodeId: string): Promise<Result<SSHTestResult>> { return onboardingRequest(`${NODES_PATH}/${encodeURIComponent(nodeId)}/test-ssh`, 'POST', isSSHTestResult); }
   confirmHostKey(nodeId: string, input: ConfirmHostKeyInput): Promise<Result<HostKeyConfirmation>> {
     return onboardingRequest(`${NODES_PATH}/${encodeURIComponent(nodeId)}/ssh-host-key/confirm`, 'POST', (v): v is HostKeyConfirmation => isObject(v) && v.node_id === nodeId && isSSHTrust(v.trusted) && v.trusted.confirmed, input);
   }
-  getCoreVersions(): Promise<Result<CoreVersions>> {
-    return onboardingRequest('/api/v1/core/versions', 'GET', (v): v is CoreVersions => isObject(v) && isTimestamp(v.read_at) && Array.isArray(v.versions) && v.versions.length === 2 && v.versions.every(r => isObject(r) && (r.version === '26.7.28' || r.version === '26.9.9') && r.tag === `v${r.version}` && isNonEmptyString(r.source_commit) && typeof r.prerelease === 'boolean' && typeof r.release_id === 'number'));
+  getCoreVersions(core?: VersionedCore, purpose?: 'bootstrap'): Promise<Result<CoreVersions>> {
+    const query = new URLSearchParams();
+    if (core !== undefined) query.set('core', core);
+    if (purpose === 'bootstrap') query.set('bootstrap', 'true');
+    return onboardingRequest(`/api/v1/core/versions${query.size ? '?' + query.toString() : ''}`, 'GET', (v): v is CoreVersions => {
+      if (!isObject(v) || !isTimestamp(v.read_at) || !Array.isArray(v.versions) || !v.versions.length) return false;
+      const versions = v.versions;
+      if (!versions.every(r => isObject(r) && isBareCoreVersion(r.version) &&
+        r.tag === `v${r.version}` && isNonEmptyString(r.source_commit) && typeof r.prerelease === 'boolean' &&
+        typeof r.release_id === 'number' && Number.isSafeInteger(r.release_id) && r.release_id > 0)) return false;
+      if (v.management_update !== undefined && (core !== 'sing-box' || !isObject(v.management_update) ||
+        !isNonEmptyString(v.management_update.node_release) || !isNonEmptyString(v.management_update.source_node_release))) return false;
+      const known = new Set(versions.map(r => r.version));
+      return known.size === versions.length && (v.bootstrap === undefined || (isObject(v.bootstrap) &&
+        Object.entries(v.bootstrap).every(([version, entry]) => known.has(version) && isObject(entry) &&
+          typeof entry.available === 'boolean' && typeof entry.node_release === 'string' &&
+          (entry.node_release === '' || /^v[0-9]+\.[0-9]+\.[0-9]+(?:[-.][A-Za-z0-9.-]+)?$/.test(entry.node_release) ||
+            (core === 'sing-box' && version === '1.14.6' && /^bootstrap-v0\.1\.7-pm07\.[0-9]+$/.test(entry.node_release))))));
+    });
   }
-  getOfficialCoreVersions(): Promise<Result<OfficialCoreVersions>> {
-    return onboardingRequest('/api/v1/core/versions/official', 'GET', (v): v is OfficialCoreVersions => isObject(v) && v.repository === 'XTLS/Xray-core' && isTimestamp(v.read_at) && Array.isArray(v.versions) && v.versions.every(r => isObject(r) && isNonEmptyString(r.tag) && typeof r.prerelease === 'boolean' && isTimestamp(r.published_at) && typeof r.supported === 'boolean'));
+  getOfficialCoreVersions(core?: VersionedCore): Promise<Result<OfficialCoreVersions>> {
+    const query = core === undefined ? '' : `?core=${encodeURIComponent(core)}`;
+    const repository = core === 'sing-box' ? 'SagerNet/sing-box' : 'XTLS/Xray-core';
+    return onboardingRequest(`/api/v1/core/versions/official${query}`, 'GET', (v): v is OfficialCoreVersions =>
+      isObject(v) && v.repository === repository && isTimestamp(v.read_at) && Array.isArray(v.versions) &&
+      v.versions.every(r => isObject(r) && isNonEmptyString(r.tag) && typeof r.prerelease === 'boolean' &&
+        isTimestamp(r.published_at) && typeof r.supported === 'boolean'));
   }
-  installCore(nodeId: string, version: string): Promise<Result<TaskRecord>> {
-    return onboardingRequest(`${NODES_PATH}/${encodeURIComponent(nodeId)}/core/install`, 'POST', (v): v is TaskRecord => { const t = parseTaskRecord(v); return t !== null && t.node_id === nodeId && t.kind === 'node.core.install' && t.status === 'queued'; }, { version }, 202);
+  async getInstalledCoreFiles(nodeId: string, core: VersionedCore): Promise<Result<InstalledCoreFiles>> {
+    let response: Response;
+    try {
+      response = await fetch(`${NODES_PATH}/${encodeURIComponent(nodeId)}/core/installed?core=${encodeURIComponent(core)}`, { method: 'GET', cache: 'no-store' });
+    } catch {
+      return err('network', 'unreachable', '所选节点已安装文件请求不可达。');
+    }
+    let body: unknown;
+    try { body = await response.json(); }
+    catch { return err('fetch', 'invalid_response', '所选节点已安装文件响应无效。'); }
+    const failure = parseBackendError(body);
+    if (failure) return { ok: false, error: failure };
+    if (response.status !== 200 || !isObject(body) || body.ok !== true || !isNonEmptyString(body.request_id) ||
+        !isInstalledCoreFiles(body.data, nodeId, core)) return err('fetch', 'invalid_response', '所选节点已安装文件响应无效。');
+    return ok(body.data);
+  }
+  installCore(nodeId: string, version: string, core?: VersionedCore): Promise<Result<TaskRecord>> {
+    const query = core === 'sing-box' ? '?core=sing-box' : '';
+    return onboardingRequest(`${NODES_PATH}/${encodeURIComponent(nodeId)}/core/install${query}`, 'POST', (v): v is TaskRecord => { const t = parseTaskRecord(v); return t !== null && t.node_id === nodeId && t.kind === 'node.core.install' && t.status === 'queued'; }, { version }, 202);
+  }
+  updateNodeManagement(nodeId: string, nodeRelease: string): Promise<Result<TaskRecord>> {
+    return onboardingRequest(`${NODES_PATH}/${encodeURIComponent(nodeId)}/management/update`, 'POST', (v): v is TaskRecord => {
+      const task = parseTaskRecord(v);
+      return task !== null && task.node_id === nodeId && task.kind === 'node.management.update' && task.status === 'queued';
+    }, { node_release: nodeRelease }, 202);
   }
   bootstrapNode(nodeId: string, input: BootstrapInput): Promise<Result<TaskRecord>> {
     return onboardingRequest(`${NODES_PATH}/${encodeURIComponent(nodeId)}/bootstrap`, 'POST', (v): v is TaskRecord => { const task = parseTaskRecord(v); return task !== null && task.node_id === nodeId && task.status === 'queued'; }, input, 202);
@@ -1006,6 +1186,12 @@ class RestApiClient implements ApiClient {
       (v): v is KernelDefaultState => isKernelDefaultState(v) && v.node_id === nodeId);
   }
 
+  getCoreServiceLogs(nodeId: string, core: VersionedCore): Promise<Result<CoreServiceLogs>> {
+    return onboardingRequest(`${NODES_PATH}/${encodeURIComponent(nodeId)}/system/core-logs?core=${encodeURIComponent(core)}`, 'GET',
+      (v): v is CoreServiceLogs => isObject(v) && v.node_id === nodeId && v.core === core && v.unit === `${core}.service` &&
+        isTimestamp(v.read_at) && v.read_at.endsWith('Z') && typeof v.content === 'string');
+  }
+
   setDefaultKernel(nodeId: string, selection: KernelDefaultSelection): Promise<Result<TaskRecord>> {
     return onboardingRequest(`${NODES_PATH}/${encodeURIComponent(nodeId)}/system/kernel/default`, 'POST', (v): v is TaskRecord => {
       const task = parseTaskRecord(v);
@@ -1018,6 +1204,31 @@ class RestApiClient implements ApiClient {
       const task = parseTaskRecord(v);
       return isObject(v) && Object.keys(v).length === 9 && task !== null && task.kind === 'node.network.tuning' && task.node_id === nodeId && task.status === 'queued' && task.phase === '' && task.progress === 0;
     }, { preset }, 202);
+  }
+
+  previewRouteTuning(input: RouteTuningInput, signal?: AbortSignal): Promise<Result<RouteTuningPlan>> {
+    return onboardingRequest('/api/v1/system/route-tuning/preview', 'POST',
+      (v): v is RouteTuningPlan => isRouteTuningPlan(v, input), input, 200, signal, 'TCP 线路预览');
+  }
+
+  applyRouteTuning(nodeId: string, input: RouteTuningInput, previewId: string): Promise<Result<TaskRecord>> {
+    return onboardingRequest(routeTuningNodePath(nodeId), 'POST',
+      (v): v is TaskRecord => isRouteTuningAccepted(v, nodeId, 'apply'), { input, preview_id: previewId }, 202);
+  }
+
+  previewRouteRestore(nodeId: string, taskId: string, signal?: AbortSignal): Promise<Result<RouteTuningRestorePlan>> {
+    return onboardingRequest(routeTuningRestorePath(nodeId, taskId), 'GET',
+      (v): v is RouteTuningRestorePlan => isObject(v) && v.node_id === nodeId && v.original_task_id === taskId &&
+        [v.preview_id, v.alias, v.address, v.original_address, v.persistence_path].every(isNonEmptyString) &&
+        isRouteTuningSettings(v.settings) && isObject(v.original_file) &&
+        (v.original_file.state === 'absent' && v.original_file.content_base64 === null ||
+          v.original_file.state === 'owned' && isNonEmptyString(v.original_file.content_base64)),
+      undefined, 200, signal, 'TCP 恢复预览');
+  }
+
+  restoreRouteTuning(nodeId: string, taskId: string, previewId: string): Promise<Result<TaskRecord>> {
+    return onboardingRequest(routeTuningRestorePath(nodeId, taskId), 'POST',
+      (v): v is TaskRecord => isRouteTuningAccepted(v, nodeId, 'restore', taskId), { preview_id: previewId }, 202);
   }
 
   prepareProviderCleanup(nodeId: string, selection: CleanupSelection, signal?: AbortSignal): Promise<Result<CleanupPlan>> {
@@ -1416,6 +1627,9 @@ function isClientTraffic(value: unknown): value is ClientTrafficPolicy {
   return isObject(value) && isNonEmptyString(value.client_id) && isQuota(value.quota_bytes) &&
     typeof value.enabled === 'boolean' && (value.expires_at === null || isTimestamp(value.expires_at)) && (value.reset_policy === null || isClientFixedReset(value.reset_policy));
 }
+function isTrafficCoreType(value: unknown): value is 'xray' | 'sing-box' {
+  return value === 'xray' || value === 'sing-box';
+}
 function isPolicyEnforcement(value: unknown): boolean {
   return value === null || isObject(value) && ['node_id', 'revision_id', 'core_type', 'core_boot_id'].every((k) => typeof value[k] === 'string') &&
     ['complete', 'core_rebuilt', 'config_replaced'].every((k) => typeof value[k] === 'boolean') && Array.isArray(value.actions) && Array.isArray(value.recorded);
@@ -1464,6 +1678,11 @@ function isCreatedNode(value: unknown): value is CreatedNode {
 function isSSHTestResult(value: unknown): value is SSHTestResult {
   return isObject(value) && ['dns', 'connect', 'auth', 'command'].every((key) => typeof value[key] === 'boolean') &&
     typeof value.uname === 'string' && typeof value.os_release === 'string';
+}
+export function isEditAuthChecks(value: unknown): value is EditAuthCheck[] {
+  return Array.isArray(value) && value.every(item => isObject(item) &&
+    (item.source === 'saved' || item.source === 'provided') && (item.method === 'password' || item.method === 'publickey') &&
+    typeof item.status === 'string' && ['verified', 'unreachable', 'not_offered', 'rejected', 'additional_auth_required', 'handshake_failed', 'not_required', 'command_failed'].includes(item.status));
 }
 function isSSHTrust(value: unknown): value is SSHTrust {
   return isObject(value) && (value.endpoint === null || isNonEmptyString(value.endpoint)) &&
@@ -1517,9 +1736,9 @@ async function staticExportRequest<T>(input: StaticExportRequest | AllClientsExp
   return ok(body.data);
 }
 
-async function onboardingRequest<T>(path: string, method: 'GET' | 'POST' | 'PATCH' | 'PUT' | 'DELETE', accepts: (v: unknown) => v is T, input?: unknown, status = 200, signal?: AbortSignal, subject = 'Node management'): Promise<Result<T>> {
+async function onboardingRequest<T>(path: string, method: 'GET' | 'POST' | 'PATCH' | 'PUT' | 'DELETE', accepts: (v: unknown) => v is T, input?: unknown, status = 200, signal?: AbortSignal, subject = 'Node management', redirect?: RequestRedirect): Promise<Result<T>> {
   let response: Response;
-  try { response = await fetch(path, { method, ...(signal ? { signal } : {}), ...(input === undefined ? {} : { headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(input) }) }); }
+  try { response = await fetch(path, { method, redirect, ...(signal ? { signal } : {}), ...(input === undefined ? {} : { headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(input) }) }); }
   catch { return err('network', 'unreachable', `${subject} response is unreachable; operation result is unknown`); }
   let body: unknown;
   try { body = await response.json(); }
@@ -1591,7 +1810,7 @@ function isNodeResetReceipt(v: unknown, nodeId: string): v is NodeResetReceipt {
   if (v.reset_committed === true) {
     if (!isTimestamp(v.reset_epoch) || !v.reset_epoch.endsWith('Z') || !isQuota(v.node_cycle_usage) || BigInt(String(v.node_cycle_usage)) !== 0n) return false;
   } else if (v.reset_epoch !== null || v.node_cycle_usage !== null || v.enforcement !== null || v.recovery !== null) return false;
-  const matches = (r: unknown) => r === null || isObject(r) && isPolicyEnforcement(r) && r.node_id === nodeId && r.core_type === 'xray' && isNonEmptyString(r.revision_id) && (r.complete !== true || isNonEmptyString(r.core_boot_id));
+  const matches = (r: unknown) => r === null || isObject(r) && isPolicyEnforcement(r) && r.node_id === nodeId && isTrafficCoreType(r.core_type) && isNonEmptyString(r.revision_id) && (r.complete !== true || isNonEmptyString(r.core_boot_id));
   if (!matches(v.enforcement)) return false;
   if (v.recovery !== null && (!isObject(v.recovery) || typeof v.recovery.restored !== 'boolean' || typeof v.recovery.failure_phase !== 'string' || !matches(v.recovery.enforcement) ||
       v.recovery.restored && (!isObject(v.recovery.enforcement) || v.recovery.enforcement.complete !== true || v.recovery.failure_phase !== ''))) return false;
@@ -1681,7 +1900,7 @@ function isClientCycle(v: unknown, id: string): v is ClientCycle {
    const s=c.sync;
    if (!isObject(s) || s.client_id !== id || typeof s.policy_id !== 'string' || s.failure_phase !== undefined && !['eligibility','bindings','synchronize'].includes(String(s.failure_phase)) || !Array.isArray(s.nodes) || c.sync_recorded_at === null ||
     !s.nodes.every(n => isPolicyNode(n) && isObject(n) && (n.received === null || isObject(n.received) && n.received.client_id === id && n.received.policy_id === s.policy_id &&
-     [n.received.enforcement, isObject(n.received.recovery) ? n.received.recovery.enforcement : null].every(e => e === null || isObject(e) && e.node_id === n.node_id && e.core_type === 'xray' && isNonEmptyString(e.revision_id)) &&
+     [n.received.enforcement, isObject(n.received.recovery) ? n.received.recovery.enforcement : null].every(e => e === null || isObject(e) && e.node_id === n.node_id && isTrafficCoreType(e.core_type) && isNonEmptyString(e.revision_id)) &&
      ['','owner','save','source','unavailable','collection','pairing','evaluate','enforcement','recovery'].includes(String(n.received.failure_phase)) &&
      (n.received.recovery === null || isObject(n.received.recovery) && ['','input','source','evaluate','install','enforcement'].includes(String(n.received.recovery.failure_phase)))))) return false;
    if (!(c.sync_error === null || exact(c.sync_error,['code','message']) && isObject(c.sync_error) && c.sync_error.code === 'traffic.client_cycle_sync_failed' && c.sync_error.message === 'client cycle synchronization failed')) return false;
@@ -1745,7 +1964,7 @@ function isNodeScopeHistory(value: unknown, id: string, query: NodeScopeHistoryQ
 
 function isClientTrafficHistory(value: unknown, query: ClientTrafficHistoryQuery): value is ClientTrafficHistory {
  const utc = (v: unknown): v is string => isTimestamp(v) && v.endsWith('Z');
- const integer = (v: unknown): v is string => typeof v === 'string' && /^(0|[1-9]\d*)$/.test(v) && BigInt(v) <= 9223372036854775807n;
+ const integer = isNonNegativeInt64String;
  const text = (v: unknown) => typeof v === 'string' && v.length > 0;
  if (!isObject(value) || !utc(value.from) || !utc(value.to) || !utc(value.read_at) || !utc(value.history_migration_at) || !isTimestamp(query.from) || !isTimestamp(query.to) || resourceTime(value.from) !== resourceTime(query.from) || resourceTime(value.to) !== resourceTime(query.to) || resourceTime(value.from) >= resourceTime(value.to) || !Array.isArray(value.items) || value.items.length > query.limit || !(value.next_cursor === null || isNonEmptyString(value.next_cursor))) return false;
  return value.items.every(i => isObject(i) && integer(i.event_id) && BigInt(i.event_id) > 0n && text(i.client_id) && text(i.node_id) && text(i.source) && integer(i.uplink_delta) && integer(i.downlink_delta) && (BigInt(i.uplink_delta) > 0n || BigInt(i.downlink_delta) > 0n) && utc(i.source_updated_at) && utc(i.received_at) && resourceTime(i.received_at) >= resourceTime(value.from as string) && resourceTime(i.received_at) < resourceTime(value.to as string));
@@ -1826,7 +2045,7 @@ function isClientSync(v: unknown, id: string): v is ClientSync {
     if (r === null) return n.transport_error !== undefined;
     if (!isObject(r) || !exact(r,['node_id','client_id','policy_id','saved','applicability','execution','enforcement','recovery','failure_phase']) || r.client_id !== id || r.policy_id !== s.policy_id || !['','owner','save','source','unavailable','collection','pairing','evaluate','enforcement','recovery'].includes(String(r.failure_phase))) return false;
     if (r.recovery !== null && (!isObject(r.recovery) || !exact(r.recovery,['restored','enforcement','failure_phase']) || !['','input','source','evaluate','install','enforcement'].includes(String(r.recovery.failure_phase)))) return false;
-    if (![r.enforcement, isObject(r.recovery) ? r.recovery.enforcement : null].every(report => report === null || isObject(report) && exact(report,['node_id','revision_id','core_type','core_boot_id','complete','core_rebuilt','config_replaced','actions','recorded']) && report.node_id === n.node_id && report.core_type === 'xray' && isNonEmptyString(report.revision_id))) return false;
+    if (![r.enforcement, isObject(r.recovery) ? r.recovery.enforcement : null].every(report => report === null || isObject(report) && exact(report,['node_id','revision_id','core_type','core_boot_id','complete','core_rebuilt','config_replaced','actions','recorded']) && report.node_id === n.node_id && isTrafficCoreType(report.core_type) && isNonEmptyString(report.revision_id))) return false;
     if (r.execution === 'complete' && (!r.saved || r.applicability !== 'applicable' || r.failure_phase !== '' || !isObject(r.enforcement) || !r.enforcement.complete || !isNonEmptyString(r.enforcement.core_boot_id))) return false;
     if (r.execution === 'not_applicable' && (!r.saved || r.applicability !== 'not_applicable' || r.enforcement !== null || r.failure_phase !== '')) return false;
     return true;

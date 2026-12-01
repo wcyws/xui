@@ -5,6 +5,7 @@ import (
 	"database/sql"
 	"encoding/json"
 	"errors"
+	catalog "github.com/wcyws/xui/internal/contracts/coreversions"
 	derrors "github.com/wcyws/xui/internal/contracts/errors"
 	contracttask "github.com/wcyws/xui/internal/contracts/task"
 	"github.com/wcyws/xui/internal/controller/credentials"
@@ -18,6 +19,7 @@ import (
 	"io"
 	_ "modernc.org/sqlite"
 	"net/http"
+	"reflect"
 	"strings"
 	"testing"
 	"time"
@@ -115,7 +117,7 @@ func TestCoreInstallUsesOriginalTaskSQLiteAndFrozenPrivateInput(t *testing.T) {
 			}
 			disp.Start(ctx)
 			defer disp.Shutdown()
-			task, err := s.Install(ctx, "worker-fir-node", "v26.9.9")
+			task, err := s.Install(ctx, "worker-fir-node", "xray", "v26.9.9")
 			if err != nil || task.Kind != TaskKind || task.Status != contracttask.StatusQueued {
 				t.Fatal(task, err)
 			}
@@ -210,15 +212,17 @@ func (r *releasesTransport) RoundTrip(req *http.Request) (*http.Response, error)
 }
 func TestExactTargetsAndOfficialObservationHaveNoFallback(t *testing.T) {
 	for _, raw := range []string{`{"version":"26.10.17"}`, `{"version":" 26.9.9"}`, `{"version":"26.9.9","arch":"amd64"}`, `{"version":9}`, `null`} {
-		if _, err := ParseVersion([]byte(raw)); err == nil {
+		if _, err := ParseVersion([]byte(raw), "xray"); err == nil {
 			t.Fatal(raw)
 		}
 	}
-	if v, err := ParseVersion([]byte(`{"version":"v26.9.9"}`)); err != nil || v != "26.9.9" {
+	if v, err := ParseVersion([]byte(`{"version":"v26.9.9"}`), "xray"); err != nil || v != "26.9.9" {
 		t.Fatal(v, err)
 	}
-	if len(GetVersions().Versions) != 2 {
-		t.Fatal("support set expanded")
+	targets := GetVersions().Versions
+	if len(targets) != 3 || targets[0].Version != "26.7.28" || targets[1].Version != "26.9.9" ||
+		targets[2] != (Version{"26.11.9", "v26.11.9", "676eaf66f8f05d4d558ee7a74b4736623d3feeb9", false, 438773896}) {
+		t.Fatal("unexpected Xray support set", targets)
 	}
 	r := &releasesTransport{}
 	c := &http.Client{Transport: r}
@@ -232,3 +236,124 @@ func TestExactTargetsAndOfficialObservationHaveNoFallback(t *testing.T) {
 		t.Fatal("cached fallback", got, err)
 	}
 }
+
+func TestLegacyCoreInstallPlanIDs(t *testing.T) {
+	for version, want := range map[string]string{
+		"26.7.28": "bd89e80035c2540f2ee153cf37b71cfe8e924752a39032ed9c27febbcd42ba9f",
+		"v26.9.9": "1942eb2dad76e9134d1dfd61df1b94d6b8cb504fb70099f3cc027b9fbc1f4379",
+	} {
+		plan, err := BuildPlan("w2275-legacy-fixture", "xray", version)
+		if err != nil || plan.PlanID != want {
+			t.Fatalf("legacy %s plan = %+v, %v", version, plan, err)
+		}
+	}
+}
+
+func TestOfficialSingBoxKeepsPrereleaseWithoutOfferingInstallation(t *testing.T) {
+	client := &http.Client{Transport: roundTripFunc(func(r *http.Request) (*http.Response, error) {
+		if r.URL.String() != "https://api.github.com/repos/SagerNet/sing-box/releases" {
+			t.Fatal(r.URL)
+		}
+		return &http.Response{StatusCode: 200, Body: io.NopCloser(strings.NewReader(`[
+			{"tag_name":"v1.15.0-alpha.13","prerelease":true,"published_at":"2026-11-24T00:00:00Z"},
+			{"tag_name":"v1.14.6","prerelease":false,"published_at":"2026-11-27T00:00:00Z"},
+			{"tag_name":"v1.14.5","prerelease":false,"published_at":"2026-11-26T00:00:00Z"},
+			{"tag_name":"v1.14.4","prerelease":false,"published_at":"2026-10-24T00:00:00Z"},
+			{"tag_name":"v1.14.3","prerelease":false,"published_at":"2026-10-10T00:00:00Z"}
+		]`))}, nil
+	})}
+	service := &Service{client: client}
+	versions, err := service.Versions(context.Background(), "sing-box")
+	if err != nil || len(versions.Versions) != 4 || versions.Versions[0] != (Version{"1.14.3", "v1.14.3", "7054cac5124465ffdb145870d7c01885566711b1", false, 407496210}) ||
+		versions.Versions[1].Version != "1.14.4" || versions.Versions[2] != (Version{"1.14.5", "v1.14.5", "a6844a780ba173e189a018d0ac62df67cd50b8e9", false, 459694537}) ||
+		versions.Versions[3] != (Version{"1.14.6", "v1.14.6", "a713aee3058f97f3facc98e85244a3e73c82dca1", false, 460843657}) ||
+		versions.ManagementUpdate == nil || *versions.ManagementUpdate != (ManagementUpdateVersion{NodeRelease: "management-v0.1.7-pm07.17", SourceNodeRelease: "v0.1.7-pm07.16"}) {
+		t.Fatal(versions, err)
+	}
+	wantUpdates := []ManagementUpdateVersion{
+		{NodeRelease: "management-v0.1.7-pm07.17", SourceNodeRelease: "v0.1.7-pm07.16", CoreVersion: "1.14.5"},
+		{NodeRelease: "management-v0.1.7-pm07.18", SourceNodeRelease: "v0.1.7-pm07.7", CoreVersion: "1.14.4"},
+		{NodeRelease: "management-v0.1.7-pm07.19", SourceNodeRelease: "management-v0.1.7-pm07.18", CoreVersion: "1.14.4"},
+		{NodeRelease: "management-v0.1.7-pm07.21", SourceNodeRelease: "bootstrap-v0.1.7-pm07.20", CoreVersion: "1.14.6"},
+		{NodeRelease: "management-v0.1.7-pm07.22", SourceNodeRelease: "management-v0.1.7-pm07.21", CoreVersion: "1.14.6"},
+		{NodeRelease: "management-v0.1.7-pm07.23", SourceNodeRelease: "management-v0.1.7-pm07.18", CoreVersion: "1.14.4"},
+	}
+	if !reflect.DeepEqual(versions.ManagementUpdates, wantUpdates) || len(GetVersions().ManagementUpdates) != 0 {
+		t.Fatalf("unexpected management choices: %+v", versions.ManagementUpdates)
+	}
+	official, err := service.Official(context.Background(), "sing-box")
+	if err != nil || len(official.Versions) != 5 || !official.Versions[0].Prerelease ||
+		official.Versions[0].Supported || !official.Versions[1].Supported || !official.Versions[2].Supported || !official.Versions[3].Supported || !official.Versions[4].Supported {
+		t.Fatal(official, err)
+	}
+	if _, err := BuildPlan("xray-node", "xray", "1.14.4"); err == nil {
+		t.Fatal("sing-box release was accepted by the Xray install endpoint")
+	}
+}
+
+func TestSingBoxInstallPlanKeepsExistingPurposes(t *testing.T) {
+	const node = "7a2c6d524ac6d68f54b09a11b5e49fd3"
+	for version, want := range map[string]string{
+		"1.14.3": "8fc30236d794b50514434a2a2d2369d8fccce2dc59719b1eab1aea8fd77465df",
+		"1.14.4": "237f02f2f37077a5f164b207f64cc77e50c706326fa420a870fbc913220cf258",
+	} {
+		for _, target := range []string{version, "v" + version} {
+			plan, err := BuildPlan(node, catalog.SingBox, target)
+			if err != nil || plan.PlanID != want || plan.TargetCore() != catalog.SingBox || plan.Version != version || len(plan.Assets) != 2 {
+				t.Fatalf("sing-box %s plan: %+v, %v", target, plan, err)
+			}
+		}
+	}
+	plan, err := BuildPlan(node, catalog.SingBox, "1.14.5")
+	if err != nil || plan.ReleaseID != 459694537 || plan.SourceCommit != "a6844a780ba173e189a018d0ac62df67cd50b8e9" ||
+		plan.TargetCore() != catalog.SingBox || plan.Version != "1.14.5" || len(plan.Assets) != 2 ||
+		plan.Assets["amd64"].BinarySHA256 != "c90cb751197910feabc43026491e451b8ed1800ef7d493d1e31cd32a0b6a4383" ||
+		plan.Assets["arm64"].BinarySHA256 != "488fd6d94750ee902cb654cf6dd49b10b5d51f9e39c16dc4882bc55ea371fe20" {
+		t.Fatalf("sing-box 1.14.5 install plan: %+v, %v", plan, err)
+	}
+	if _, ok := catalog.BootstrapNodeRelease(catalog.SingBox, "1.14.3"); ok {
+		t.Fatal("install-only version 1.14.3 became eligible for management bootstrap")
+	}
+	plan, err = BuildPlan(node, catalog.SingBox, "1.14.6")
+	if err != nil || plan.ReleaseID != 460843657 || plan.SourceCommit != "a713aee3058f97f3facc98e85244a3e73c82dca1" || len(plan.Assets) != 2 ||
+		plan.Assets["amd64"].BinarySHA256 != "b25ff28e2c9e90e1d2f201736d156200f2d5cd22ce98578e40bdbb6c2cfc31d2" ||
+		plan.Assets["arm64"].BinarySHA256 != "81d8832df1ff9b1bcc6a20edbd7e61507293537d950a03dc7b8e1bd50c18af22" {
+		t.Fatalf("sing-box 1.14.6 install plan: %+v, %v", plan, err)
+	}
+	if tag, ok := catalog.BootstrapNodeRelease(catalog.SingBox, "1.14.6"); !ok || tag != "bootstrap-v0.1.7-pm07.24" || !catalog.IsSingBoxManagedVersion("1.14.6") ||
+		!catalog.IsSingBoxDeploymentCandidateVersion("1.14.6") {
+		t.Fatal("unexpected 1.14.6 management observation, bootstrap or deployment candidate qualification")
+	}
+	for version, want := range map[string]string{"1.14.4": "v0.1.7-pm07.13", "1.14.5": "v0.1.7-pm07.16"} {
+		if tag, ok := catalog.BootstrapNodeRelease(catalog.SingBox, version); !ok || tag != want {
+			t.Fatalf("unexpected sing-box %s management bootstrap pairing: %s, %t", version, tag, ok)
+		}
+		if !catalog.IsSingBoxManagedVersion(version) || !catalog.IsSingBoxDeploymentCandidateVersion(version) {
+			t.Fatalf("sing-box %s lost its runtime or deployment candidate qualification", version)
+		}
+	}
+	for _, arch := range []string{"amd64", "arm64"} {
+		if release, asset, ok := catalog.ControllerAsset(catalog.SingBox, catalog.ConfigChecker, arch); !ok || release.Version != "1.14.4" || !strings.HasSuffix(asset.URL, "-musl.tar.gz") {
+			t.Fatalf("original sing-box configuration checker changed: %+v %+v", release, asset)
+		}
+		if release, _, ok := catalog.ControllerAsset(catalog.Xray, catalog.ProxyClient, arch); !ok || release.Version != "26.11.9" {
+			t.Fatalf("original Xray proxy client changed: %+v", release)
+		}
+		for _, version := range []string{"1.14.4", "1.14.5", "1.14.6"} {
+			release, checker, ok := catalog.SingBoxCheckerAsset("v"+version, arch)
+			native, nativeOK := catalog.LookupAsset(catalog.SingBox, version, arch)
+			if !ok || !nativeOK || release.Version != version || !strings.HasSuffix(checker.URL, "-musl.tar.gz") || checker.BinarySHA256 == native.BinarySHA256 {
+				t.Fatalf("sing-box %s %s checker: %+v %+v", version, arch, release, checker)
+			}
+		}
+	}
+	for _, target := range []string{"1.14.3", "v1.14.3", "1.14.7", " 1.14.5", "vv1.14.5"} {
+		if _, ok := catalog.SingBoxDraftVersion(target); ok {
+			t.Fatalf("unexpected sing-box draft target %q", target)
+		}
+	}
+}
+
+type roundTripFunc func(*http.Request) (*http.Response, error)
+
+func (f roundTripFunc) RoundTrip(r *http.Request) (*http.Response, error) { return f(r) }

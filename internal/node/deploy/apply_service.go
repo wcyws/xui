@@ -18,22 +18,35 @@ import (
 // ApplyService owns one Agent's receive, binding, application and recovery
 // window. Its repositories are assembled by RunAgent from the same Node DB.
 type ApplyService struct {
-	mu      sync.Mutex
-	input   MatchedBundleFailureOutcomeInput
-	runtime *xray.RuntimeStatusProvider
+	mu             sync.Mutex
+	input          MatchedBundleFailureOutcomeInput
+	runtime        *xray.RuntimeStatusProvider
+	singBoxAddress string
+	singBoxRuntime *singBoxDeployment
 }
 
 func NewApplyService(input MatchedBundleFailureOutcomeInput, runtime *xray.RuntimeStatusProvider) *ApplyService {
 	return &ApplyService{input: input, runtime: runtime}
 }
 
+// NewSingBoxApplyService uses the same receive and exclusive Apply window as
+// Xray. The sing-box path can check the effective candidate against the live
+// binding before the persistent accounting provider is available.
+func NewSingBoxApplyService(input MatchedBundleFailureOutcomeInput, apiAddress string, policyStore singBoxPolicyStore) *SingBoxApplyService {
+	return &SingBoxApplyService{
+		ApplyService: &ApplyService{input: input, singBoxAddress: apiAddress},
+		policyStore:  policyStore,
+	}
+}
+
 func (s *ApplyService) Apply(ctx context.Context, bundlePath string) (MatchedBundleApplyResult, error) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	var manifest bundle.Manifest
+	var stages []bundle.StageResult
 	fail := func(phase string, cause error) (MatchedBundleApplyResult, error) {
 		return MatchedBundleApplyResult{
-			Apply: bundle.ApplyResult{NodeID: manifest.NodeID, RevisionID: manifest.RevisionID, CoreType: manifest.CoreType, Status: bundle.StatusFailed, RuntimeState: bundle.RuntimeStateUnknown},
+			Apply: bundle.ApplyResult{NodeID: manifest.NodeID, RevisionID: manifest.RevisionID, CoreType: manifest.CoreType, Status: bundle.StatusFailed, RuntimeState: bundle.RuntimeStateUnknown, Stages: stages},
 			Outcome: MatchedBundleFailureOutcomeResult{
 				RuntimeState:  bundle.RuntimeStateUnknown,
 				RunningRecord: MatchedBundleRunningRecordResult{FailurePhase: phase},
@@ -48,9 +61,12 @@ func (s *ApplyService) Apply(ctx context.Context, bundlePath string) (MatchedBun
 		return fail("read", err)
 	}
 	defer os.Remove(received)
-	configured, err := s.runtime.GetLoadedCore(ctx)
-	if err != nil {
-		return fail("binding", err)
+	var configured xray.ConfiguredCore
+	if s.singBoxAddress == "" {
+		configured, err = s.runtime.GetLoadedCore(ctx)
+		if err != nil {
+			return fail("binding", err)
+		}
 	}
 	input := s.input
 	input.Previous = nil
@@ -66,6 +82,15 @@ func (s *ApplyService) Apply(ctx context.Context, bundlePath string) (MatchedBun
 	manifest = decoded.Manifest()
 	if err := install.Target.ValidateBundleTarget(manifest); err != nil {
 		return fail("target", err)
+	}
+	if s.singBoxAddress != "" {
+		if s.singBoxRuntime != nil {
+			return s.singBoxRuntime.apply(ctx, decoded, received)
+		}
+		var phase string
+		install.Now = time.Now()
+		stages, phase, err = s.checkSingBoxCandidate(ctx, decoded, *install)
+		return fail(phase, err)
 	}
 	if manifest.CoreType != "xray" {
 		return fail("input", ErrBundleCoreUnsupported)

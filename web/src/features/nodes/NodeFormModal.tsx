@@ -1,0 +1,45 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Save/cancel layout and field rows adapted from MHSanaei/3x-ui
+// frontend/src/pages/nodes/NodeFormModal.{tsx,css} (2730e4d).
+import { useEffect, useRef, type ReactNode } from 'react';
+
+export function NodeFormModal({ open, title, submitting, children, save, onCancel, headingId = "node-form-title" }: {
+  open: boolean;
+  title: string;
+  headingId?: string;
+  submitting: boolean;
+  children: ReactNode;
+  save?: ReactNode;
+  onCancel: () => void;
+}) {
+  const modal = useRef<HTMLDialogElement>(null);
+  const heading = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    const dialog = modal.current;
+    if (!dialog) return;
+    if (open && !dialog.open) {
+      dialog.showModal();
+      heading.current?.focus();
+    } else if (!open && dialog.open) {
+      dialog.close();
+    }
+  }, [open]);
+
+  function close() {
+    if (!submitting) onCancel();
+  }
+
+  return <dialog ref={modal} className="node-form-modal" aria-labelledby={headingId} onCancel={event => {
+    event.preventDefault();
+    close();
+  }}>
+    <div className="node-form-modal__body">
+      <h2 id={headingId} ref={heading} tabIndex={-1}>{title}</h2>
+      {children}
+    </div>
+    <footer className="node-form-modal__actions">
+      <button type="button" disabled={submitting} onClick={close}>取消</button>
+      {save}
+    </footer>
+  </dialog>;
+}

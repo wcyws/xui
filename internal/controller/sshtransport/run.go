@@ -8,6 +8,7 @@ import (
 	"strings"
 
 	domainerrors "github.com/wcyws/xui/internal/contracts/errors"
+	"github.com/wcyws/xui/internal/controller/nodes"
 	"golang.org/x/crypto/ssh"
 )
 
@@ -40,6 +41,38 @@ func (m *ConnectionManager) Run(ctx context.Context, nodeID string, command stri
 	if err != nil {
 		return CommandResult{}, err
 	}
+	return runCommand(ctx, connection, nodeID, command, stdin)
+}
+
+// RunConfirmed uses one connection authenticated against the trust captured at
+// admission. A newly confirmed identity does not authorize an older request.
+func (m *ConnectionManager) RunConfirmed(ctx context.Context, nodeID string, expected nodes.SSHTrustSnapshot, command string, stdin []byte) (CommandResult, error) {
+	changed := domainerrors.New(domainerrors.CodeConflict, "saved SSH trust changed; confirm and test SSH before submitting again")
+	current, err := m.hostKeyProvider.ReadSSHTrust(ctx, nodeID)
+	if err != nil {
+		return CommandResult{}, err
+	}
+	if current != expected || !current.Confirmed || current.Endpoint != current.TrustEndpoint {
+		return CommandResult{}, changed
+	}
+	connection, err := m.GetConnection(ctx, nodeID)
+	if err != nil {
+		return CommandResult{}, err
+	}
+	m.mu.Lock()
+	current, err = m.hostKeyProvider.ReadSSHTrust(ctx, nodeID)
+	matches := m.cache[nodeID] == connection && m.snapshots[nodeID] == expected && current == expected
+	m.mu.Unlock()
+	if err != nil {
+		return CommandResult{}, err
+	}
+	if !matches {
+		return CommandResult{}, changed
+	}
+	return runCommand(ctx, connection, nodeID, command, stdin)
+}
+
+func runCommand(ctx context.Context, connection *SSHConnection, nodeID, command string, stdin []byte) (CommandResult, error) {
 	if err := ctx.Err(); err != nil {
 		return CommandResult{}, err
 	}

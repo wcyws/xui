@@ -41,6 +41,39 @@ func (h *Handler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	common.WriteAPIResultContext(acceptedWriter{w}, r.Context(), result.Ok(task))
 }
 
+type NodeManagementUpdater interface {
+	UpdateManagement(context.Context, string, string) (contracttask.Task, error)
+}
+
+func NewManagementUpdateHandler(service NodeManagementUpdater) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.RawQuery != "" || r.URL.ForceQuery {
+			common.WriteAPIResultContext(w, r.Context(), result.Err[contracttask.Task](derrors.New(derrors.CodeInvalid, "management update takes no selectors")))
+			return
+		}
+		var raw json.RawMessage
+		if err := common.DecodeJSON(r, &raw); err != nil {
+			common.WriteAPIResultContext(w, r.Context(), result.Err[contracttask.Task](err))
+			return
+		}
+		tag, err := domain.ParseManagementUpdate(raw)
+		if err != nil {
+			common.WriteAPIResultContext(w, r.Context(), result.Err[contracttask.Task](err))
+			return
+		}
+		if service == nil {
+			common.WriteAPIResultContext(w, r.Context(), result.Err[contracttask.Task](derrors.New(derrors.CodeUnavailable, "management update is unavailable")))
+			return
+		}
+		task, err := service.UpdateManagement(r.Context(), r.PathValue("id"), tag)
+		if err != nil {
+			common.WriteAPIResultContext(w, r.Context(), result.Err[contracttask.Task](err))
+			return
+		}
+		common.WriteAPIResultContext(acceptedWriter{w}, r.Context(), result.Ok(task))
+	})
+}
+
 type acceptedWriter struct{ http.ResponseWriter }
 
 func (w acceptedWriter) WriteHeader(status int) {

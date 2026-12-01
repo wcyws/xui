@@ -12,6 +12,7 @@ import (
 	"github.com/wcyws/xui/internal/contracts/bundle"
 	"github.com/wcyws/xui/internal/contracts/trafficpolicy"
 	"github.com/wcyws/xui/internal/node/deploy/xrayconfig"
+	"github.com/wcyws/xui/internal/node/singbox"
 	stateslots "github.com/wcyws/xui/internal/node/state/slots"
 	"github.com/wcyws/xui/internal/node/xray"
 	"golang.org/x/sys/unix"
@@ -38,7 +39,7 @@ type CurrentBundleConfig struct {
 // its already-confirmed successful runtime observation. It does not change the
 // running state or the received file.
 func RetainAppliedBundle(receivedPath, stateDBPath string, observed stateslots.RunningConfigState, actualCore xray.ConfiguredCore) error {
-	if observed.CoreType != "xray" {
+	if observed.CoreType != "xray" && observed.CoreType != singbox.Type {
 		return ErrBundleCoreUnsupported
 	}
 	if observed.RuntimeState != bundle.RuntimeStateApplied || observed.Status != bundle.StatusSucceeded ||
@@ -124,7 +125,7 @@ func ReadCurrentBundle(stateDBPath string, running *stateslots.RunningConfigRepo
 		(state.RuntimeState != bundle.RuntimeStateApplied && state.Status != bundle.StatusFailed) {
 		return CurrentBundleConfig{}, fmt.Errorf("running configuration has no confirmed current revision: %w", ErrCurrentBundleSourceMismatch)
 	}
-	if state.CoreType != "xray" {
+	if state.CoreType != "xray" && state.CoreType != singbox.Type {
 		return CurrentBundleConfig{}, ErrBundleCoreUnsupported
 	}
 	if stateDBPath == "" || state.CoreVersion == "" || state.BinaryPath == "" || state.ConfigPath == "" ||
@@ -166,6 +167,9 @@ func ReadTrafficRuntimeBundle(stateDBPath string, running *stateslots.RunningCon
 	}
 	if source.NodeID != nodeID {
 		return CurrentBundleConfig{}, fmt.Errorf("retained Bundle target: %w", ErrCurrentBundleSourceMismatch)
+	}
+	if source.CoreType != "xray" {
+		return CurrentBundleConfig{}, ErrBundleCoreUnsupported
 	}
 	var original trafficpolicy.TrafficPolicyDocument
 	if err := json.Unmarshal(source.TrafficPolicyJSON, &original); err != nil {

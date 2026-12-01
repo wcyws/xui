@@ -32,7 +32,7 @@ try {
   const text=stringify(rows,null,2),submissions=[];
   let props={nodeId:'node / actual',inboundsText:'[{}]',outboundsText:text,disabled:false,onSubmit:value=>submissions.push(value)};
   await act(async()=>{renderer=create(React.createElement(OutboundDeleteEditor,props));});
-  const control=()=>renderer.root.find(e=>e.type==='select'&&e.props['aria-label']==='Local outbound delete target');
+  const control=()=>renderer.root.find(e=>e.type==='select'&&e.props['aria-label']==='要删除的本地出站');
   const button=label=>renderer.root.findAllByType('button').find(e=>e.children.join('')===label);
   const click=async label=>act(async()=>button(label).props.onClick());
   const select=async i=>act(async()=>control().props.onChange({target:{value:String(i)}}));
@@ -40,22 +40,22 @@ try {
   const alerts=()=>JSON.stringify(renderer.toJSON());
   const dialogs=()=>renderer.root.findAll(e=>e.props.role==='dialog');
   for(const i of candidates) {
-    await click('Delete outbound');assert.equal(control().props.value,'');assert.equal(control().findAllByType('option').length,11);
-    assert.equal(button('Review outbound deletion').props.disabled,true);await select(i);
-    const n=submissions.length;await click('Review outbound deletion');
+    await click('删除出站');assert.equal(control().props.value,'');assert.equal(control().findAllByType('option').length,11);
+    assert.equal(button('核对要删除的出站').props.disabled,true);await select(i);
+    const n=submissions.length;await click('核对要删除的出站');
     const markup=JSON.stringify(renderer.toJSON());assert.ok(markup.includes(props.nodeId));assert.ok(markup.includes(rows[i].id));assert.ok(markup.includes(rows[i].tag));
     assert.ok(!markup.includes('hidden')&&!markup.includes('private')&&!markup.includes('service_uuid'));
-    await click('Cancel outbound deletion');assert.equal(submissions.length,n);assert.equal(props.outboundsText,text);
-    await click('Delete outbound');await select(i);assert.equal(submissions.length,n);await click('Review outbound deletion');await click('Confirm deletion to local Draft');
+    await click('取消删除出站');assert.equal(submissions.length,n);assert.equal(props.outboundsText,text);
+    await click('删除出站');await select(i);assert.equal(submissions.length,n);await click('核对要删除的出站');await click('确认从本地草稿删除');
     assert.equal(submissions.length,n+1);assert.deepEqual(parse(submissions.at(-1)),rows.filter((_,j)=>j!==i));
     for(const token of ['18446744073709551615','1.20e+30','9007199254740993123'])assert.ok(submissions.at(-1).includes(token));assert.equal(dialogs().length,0);
   }
   const target={...ordinary('raw'),id:' id ',tag:' tag ',dependency_outbound_id:17,sockopt:42};
   const survivor={id:'keep',tag:'keep',protocol:'vless',opaque:{default_outbound_id:target.id},vless:{sockopt:{dialerProxy:target.tag}}};
   const blocked=async(ins,outs,paths,index=0)=>{
-    await update({inboundsText:stringify(ins),outboundsText:stringify(outs)});await click('Delete outbound');await select(index);
-    assert.equal(button('Review outbound deletion').props.disabled,true);for(const path of paths)assert.ok(alerts().includes(path),path);
-    await click('Cancel outbound deletion');
+    await update({inboundsText:stringify(ins),outboundsText:stringify(outs)});await click('删除出站');await select(index);
+    assert.equal(button('核对要删除的出站').props.disabled,true);for(const path of paths)assert.ok(alerts().includes(path),path);
+    await click('取消删除出站');
   };
   await blocked([{default_outbound_id:target.id,sockopt:{dialerProxy:target.tag}}],[target,{...survivor,dependency_outbound_id:target.id,sockopt:{dialerProxy:target.tag}}],['inbounds[0].default_outbound_id','inbounds[0].sockopt.dialerProxy','outbounds[1].dependency_outbound_id','outbounds[1].sockopt.dialerProxy']);
   const download = value => ({...survivor,vless:{download_settings:{sockopt:{dialerProxy:value}}}});
@@ -82,8 +82,8 @@ try {
   const allowed=async row=>{
     const own={...target,vless:{...target.vless,download_settings:{sockopt:{dialerProxy:target.tag}}}};
     const n=submissions.length;await update({inboundsText:'[]',outboundsText:stringify([own,row])});
-    await click('Delete outbound');await select(0);assert.equal(button('Review outbound deletion').props.disabled,false);
-    await click('Review outbound deletion');await click('Confirm deletion to local Draft');
+    await click('删除出站');await select(0);assert.equal(button('核对要删除的出站').props.disabled,false);
+    await click('核对要删除的出站');await click('确认从本地草稿删除');
     assert.equal(submissions.length,n+1);assert.deepEqual(parse(submissions.at(-1)),parse(stringify([row])));
   };
   for(const value of [undefined,null,'',target.id,'tag']) await allowed(download(value));
@@ -96,11 +96,11 @@ try {
     download_settings:{sockopt:{dialerProxy:target.tag}}}},opaque:{vless:{download_settings:{sockopt:{dialerProxy:target.tag}}}}});
   for(const value of [undefined,null,'']) {
     await update({inboundsText:stringify([{default_outbound_id:value,sockopt:{dialerProxy:value},port:'unvalidated',protocol:17}]),outboundsText:stringify([target,{...survivor,dependency_outbound_id:value,sockopt:{dialerProxy:value}}])});
-    await click('Delete outbound');await select(0);assert.equal(button('Review outbound deletion').props.disabled,false);await click('Review outbound deletion');await click('Confirm deletion to local Draft');
+    await click('删除出站');await select(0);assert.equal(button('核对要删除的出站').props.disabled,false);await click('核对要删除的出站');await click('确认从本地草稿删除');
   }
   // ID and tag have separate exact namespaces; whitespace is never normalized.
   await update({inboundsText:stringify([{default_outbound_id:target.tag,sockopt:{dialerProxy:target.id}}]),outboundsText:stringify([target,{...survivor,dependency_outbound_id:'id',sockopt:{dialerProxy:'tag'}}])});
-  await click('Delete outbound');await select(0);assert.equal(button('Review outbound deletion').props.disabled,false);await click('Review outbound deletion');await click('Confirm deletion to local Draft');
+  await click('删除出站');await select(0);assert.equal(button('核对要删除的出站').props.disabled,false);await click('核对要删除的出站');await click('确认从本地草稿删除');
   for(const value of [false,7,[],{}]) {
     await blocked([{default_outbound_id:value}],[target,survivor],['inbounds[0].default_outbound_id']);
     await blocked([{}],[target,{...survivor,dependency_outbound_id:value}],['outbounds[1].dependency_outbound_id']);
@@ -115,11 +115,11 @@ try {
     await blocked([{}],[{...target,[field]:''},survivor],[`outbounds[0].${field}`]);
     await blocked([{}],[target,{...survivor,[field]:target[field]}],[`outbounds[0].${field}`,`outbounds[1].${field}`]);
   }
-  await update({inboundsText:'[{}]',outboundsText:stringify([target,survivor,survivor])});await click('Delete outbound');await select(0);assert.equal(button('Review outbound deletion').props.disabled,false);await click('Cancel outbound deletion');
-  for(const inboundsText of ['{','null','{}','[null]','[[]]','[1]']) {await update({inboundsText});assert.equal(button('Delete outbound').props.disabled,true);}
-  for(const outboundsText of ['{','null','{}','[null]','[[]]','[{}]','[{"id":"x","tag":7,"protocol":"http"}]','[]',stringify([survivor])]) {await update({inboundsText:'[]',outboundsText});assert.equal(button('Delete outbound').props.disabled,true);}
+  await update({inboundsText:'[{}]',outboundsText:stringify([target,survivor,survivor])});await click('删除出站');await select(0);assert.equal(button('核对要删除的出站').props.disabled,false);await click('取消删除出站');
+  for(const inboundsText of ['{','null','{}','[null]','[[]]','[1]']) {await update({inboundsText});assert.equal(button('删除出站').props.disabled,true);}
+  for(const outboundsText of ['{','null','{}','[null]','[[]]','[{}]','[{"id":"x","tag":7,"protocol":"http"}]','[]',stringify([survivor])]) {await update({inboundsText:'[]',outboundsText});assert.equal(button('删除出站').props.disabled,true);}
   for(const patch of [{nodeId:'new'},{inboundsText:'[] '},{outboundsText:text+' '},{disabled:true}]) {
-    await update({nodeId:'node',inboundsText:'[]',outboundsText:text,disabled:false});await click('Delete outbound');await select(0);await click('Review outbound deletion');await update(patch);assert.equal(dialogs().length,0);
+    await update({nodeId:'node',inboundsText:'[]',outboundsText:text,disabled:false});await click('删除出站');await select(0);await click('核对要删除的出站');await update(patch);assert.equal(dialogs().length,0);
   }
-  console.log('Outbound deletion: PASS (original six and mature ordinary four candidates, explicit single object/final confirmation/Cancel, complete lossless survivors, all exact reference locations, minimal shapes and lifetime)');
+  console.log('删除出站: PASS (original six and mature ordinary four candidates, explicit single object/final confirmation/Cancel, complete lossless survivors, all exact reference locations, minimal shapes and lifetime)');
 } finally {if(renderer)await act(async()=>renderer.unmount());await vite.close();}

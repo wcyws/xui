@@ -5,6 +5,8 @@ import (
 	"path/filepath"
 	"strings"
 	"unicode"
+
+	"github.com/wcyws/xui/internal/node/singbox"
 )
 
 const xrayServiceUnit = "xray.service"
@@ -99,6 +101,43 @@ func (u UnitInstaller) BindXrayService(binary, configPath string) error {
 	if err != nil {
 		return errUnitRenderFailed(op, xrayServiceUnit, err)
 	}
+	return u.bindCoreUnit(op, template)
+}
+
+func (u UnitInstaller) BindSingBoxService(binary, configPath string) error {
+	const op = "BindSingBoxService"
+	if u.DryRun {
+		return fmt.Errorf("%s does not support DryRun", op)
+	}
+	escapedBinary, err := escapeSystemdExecPath(binary)
+	if err != nil {
+		return errUnitRenderFailed(op, singbox.Unit, err)
+	}
+	escapedConfig, err := escapeSystemdExecPath(configPath)
+	if err != nil {
+		return errUnitRenderFailed(op, singbox.Unit, err)
+	}
+	content := strings.NewReplacer("{{Binary}}", escapedBinary, "{{Config}}", escapedConfig).Replace(singBoxUnitTemplate)
+	return u.bindCoreUnit(op, UnitTemplate{Name: singbox.Unit, Content: content})
+}
+
+// The XUI service consumes a single managed file through the official run
+// command. The cold management configuration requires no extra capabilities.
+const singBoxUnitTemplate = `[Unit]
+Description=sing-box service
+Documentation=https://sing-box.sagernet.org
+After=network.target nss-lookup.target
+
+[Service]
+Type=simple
+ExecStart={{Binary}} run -c {{Config}}
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
+`
+
+func (u UnitInstaller) bindCoreUnit(op string, template UnitTemplate) error {
 	if err := u.Install([]UnitTemplate{template}); err != nil {
 		return err
 	}
@@ -109,7 +148,7 @@ func (u UnitInstaller) BindXrayService(binary, configPath string) error {
 	}
 	showArgs := []string{
 		"show",
-		xrayServiceUnit,
+		template.Name,
 		"--property=FragmentPath",
 		"--property=DropInPaths",
 	}
@@ -122,7 +161,7 @@ func (u UnitInstaller) BindXrayService(binary, configPath string) error {
 	if unitDir == "" {
 		unitDir = u.Layout.Path("units")
 	}
-	return verifyXrayUnitProperties(op, string(output), unitFilePath(unitDir, xrayServiceUnit))
+	return verifyXrayUnitProperties(op, string(output), unitFilePath(unitDir, template.Name))
 }
 
 func verifyXrayUnitProperties(op, output, expectedFragment string) error {
@@ -152,7 +191,7 @@ func verifyXrayUnitProperties(op, output, expectedFragment string) error {
 		return fmt.Errorf("%s: loaded FragmentPath %q, want %q", op, fragmentPath, expectedFragment)
 	}
 	if strings.TrimSpace(dropInPaths) != "" {
-		return fmt.Errorf("%s: xray.service has drop-in paths %q", op, dropInPaths)
+		return fmt.Errorf("%s: %s has drop-in paths %q", op, filepath.Base(expectedFragment), dropInPaths)
 	}
 	return nil
 }

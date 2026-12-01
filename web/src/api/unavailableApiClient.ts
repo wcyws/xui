@@ -3,7 +3,7 @@ import type { DraftExportAttachment, DraftExportFormat, DraftImportFormat } from
 import type { CommandPreset, CommandPresetInput, CommandPresetDelete } from './types';
 import type { CFXHTTPPreset, CFXHTTPPresetInput, HostnameBindingInput } from '../features/certificates/types';
 import type { DNSRecords, DNSUpsertInput } from './types';
-import type { CoreVersions, OfficialCoreVersions } from './types';
+import type { CoreServiceLogs, CoreVersions, InstalledCoreFiles, OfficialCoreVersions, VersionedCore } from './types';
 import type { WARPImportInput, WARPParameters } from './types';
 import type { RelayView, RelayCreate, RelayConnection, RelayMutation } from './types';
 import type { CloudflareProvider, CreateCloudflareProvider, CertificateHostname, CreateCertificateHostname, CertificateProfile, CreateCertificateProfile, CertificateStatus } from './types';
@@ -12,7 +12,7 @@ import type { NodeScopeHistory, NodeScopeHistoryQuery } from './types';
 import type { NodeResourceHistory, NodeResourceHistoryQuery } from './types';
 import type { NodeTrafficHistory, NodeTrafficHistoryQuery } from './types';
 import type { NodeHealthCard, ProbeRecord, ProbeSelection } from './types';
-import type { NetworkTuningPreset, SystemUpgradeMode } from './types';
+import type { NetworkTuningPreset, RouteTuningInput, RouteTuningPlan, RouteTuningRestorePlan, SystemUpgradeMode } from './types';
 import type { CleanupSelection, CleanupRequest, CleanupPlan } from './types';
 import type { ClientObservation, ClientCycle, ClientSync } from './types';
 import type { SavedNodeDetail } from './types';
@@ -35,7 +35,7 @@ import { err, type Result } from './errors';
 import type {
   RealityKeyPair,
   RealityShortID,
-  CredentialView, CredentialDeleteReport, NodeDeleteReport, CredentialUpdatePatch, CreateCredentialInput, CreateNodeInput, NodeUpdatePatch, CreatedNode, SSHTestResult, ConfirmHostKeyInput, HostKeyConfirmation, BootstrapInput,
+  CredentialView, CredentialDeleteReport, NodeDeleteReport, CredentialUpdatePatch, CreateCredentialInput, CreateNodeInput, NodeUpdatePatch, CreatedNode, EditAuthInput, EditAuthCheck, SSHTestResult, ConfirmHostKeyInput, HostKeyConfirmation, BootstrapInput,
   NodeTraffic, NodeQuotaPolicy, ClientTraffic, ClientTrafficPolicy, NodeQuotaPatch, ClientTrafficPatch, NodeQuotaSave, ClientTrafficSave,
   CreateClientInput, GlobalClient, ClientPatch, ClientUpdate, ClientDeleteReport, AssignClientInput, NodeClientBinding, NodeClientBindingPatch,
   CopyOutboundInput, CopyOutboundResult, CopyInboundInput, CopyInboundResult, RevisionSummary, DraftView, DraftPatch, NodeDraft, DraftValidation, DraftCompilation, DraftDiff,
@@ -46,7 +46,7 @@ import type {
   NodeDetail,
   NodeSummary,
   Task,
-  TaskRecord,
+  TaskRecord, PasswordPolicyState, RecoveryTarget,
   XrayConfigSnapshot,
 } from './types';
 
@@ -103,13 +103,20 @@ class UnavailableApiClient implements ApiClient {
   updateCredential(_id: string, _patch: CredentialUpdatePatch): Promise<Result<CredentialView>> { return unavailable(); }
   updateNode(_nodeId: string, _patch: NodeUpdatePatch): Promise<Result<CreatedNode>> { return unavailable(); }
   deleteNode(_nodeId: string): Promise<Result<NodeDeleteReport>> { return unavailable(); }
+  getPasswordPolicy(_nodeId: string): Promise<Result<PasswordPolicyState>> { return unavailable(); }
+  continueDownload(_nodeId: string, _after: string, _target: RecoveryTarget, _password: string): Promise<Result<TaskRecord>> { return unavailable(); }
+  continuePasswordPolicy(_nodeId: string, _after: string): Promise<Result<TaskRecord>> { return unavailable(); }
+  onboardNode(_ip: string, _password: string): Promise<Result<TaskRecord>> { return unavailable(); }
   createNode(_input: CreateNodeInput): Promise<Result<CreatedNode>> { return unavailable(); }
   cloneNode(_sourceId: string, _input: CloneNodeInput): Promise<Result<CloneNodeResult>> { return unavailable(); }
+  verifyNodeAuth(_nodeId: string, _input: EditAuthInput): Promise<Result<EditAuthCheck[]>> { return unavailable(); }
   testNodeSSH(_nodeId: string): Promise<Result<SSHTestResult>> { return unavailable(); }
   confirmHostKey(_nodeId: string, _input: ConfirmHostKeyInput): Promise<Result<HostKeyConfirmation>> { return unavailable(); }
   getCoreVersions(): Promise<Result<CoreVersions>> { return unavailable(); }
   getOfficialCoreVersions(): Promise<Result<OfficialCoreVersions>> { return unavailable(); }
-  installCore(_nodeId: string, _version: string): Promise<Result<TaskRecord>> { return unavailable(); }
+  getInstalledCoreFiles(_nodeId: string, _core: VersionedCore): Promise<Result<InstalledCoreFiles>> { return unavailable(); }
+  installCore(_nodeId: string, _version: string, _core?: VersionedCore): Promise<Result<TaskRecord>> { return unavailable(); }
+  updateNodeManagement(_nodeId: string, _nodeRelease: string): Promise<Result<TaskRecord>> { return unavailable(); }
   bootstrapNode(_nodeId: string, _input: BootstrapInput): Promise<Result<TaskRecord>> { return unavailable(); }
   ddNode(_nodeId: string, _input: NodeDDInput): Promise<Result<TaskRecord>> { return unavailable(); }
   resumeNodeDD(_taskId: string, _input: NodeDDResumeInput): Promise<Result<TaskRecord>> { return unavailable(); }
@@ -152,7 +159,27 @@ class UnavailableApiClient implements ApiClient {
     return unavailable();
   }
 
+  getCoreServiceLogs(_nodeId: string, _core: VersionedCore): Promise<Result<CoreServiceLogs>> {
+    return unavailable();
+  }
+
   setDefaultKernel(_nodeId: string, _selection: KernelDefaultSelection): Promise<Result<TaskRecord>> {
+    return unavailable();
+  }
+
+  previewRouteTuning(_input: RouteTuningInput, _signal?: AbortSignal): Promise<Result<RouteTuningPlan>> {
+    return unavailable();
+  }
+
+  applyRouteTuning(_nodeId: string, _input: RouteTuningInput, _previewId: string): Promise<Result<TaskRecord>> {
+    return unavailable();
+  }
+
+  previewRouteRestore(_nodeId: string, _taskId: string, _signal?: AbortSignal): Promise<Result<RouteTuningRestorePlan>> {
+    return unavailable();
+  }
+
+  restoreRouteTuning(_nodeId: string, _taskId: string, _previewId: string): Promise<Result<TaskRecord>> {
     return unavailable();
   }
 

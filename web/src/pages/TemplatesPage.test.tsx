@@ -113,31 +113,31 @@ export async function testTemplatesPage(
         button(label).props.onClick();
       });
     };
-    await change("Template source Node", "source");
-    await change("Template source Node", "other");
+    await change("模板来源节点", "source");
+    await change("模板来源节点", "other");
     await act(async () => {
       resolveSource({ ok: true, value: draft });
     });
-    assert.equal(control("Template source Node").props.value, "other");
+    assert.equal(control("模板来源节点").props.value, "other");
     assert.equal(
-      control("Template source outbound").findAllByType("option").length,
+      control("模板来源 outbound").findAllByType("option").length,
       2,
     );
-    await change("Template source outbound", "http");
-    await change("Template name", "new");
-    await click("Create template from saved source");
+    await change("模板来源 outbound", "http");
+    await change("模板名称", "new");
+    await click("从已保存来源创建模板");
     assert.equal(creates, 1);
-    await change("Template name", "newer");
+    await change("模板名称", "newer");
     await act(async () => {
       resolveCreate({ ok: true, value: { ...view, id: "stale-template" } });
     });
-    assert.equal(control("Template name").props.value, "newer");
-    assert.equal(control("Current template").props.value, "");
+    assert.equal(control("模板名称").props.value, "newer");
+    assert.equal(control("当前模板").props.value, "");
     assert.doesNotMatch(
       JSON.stringify(renderer.toJSON()),
       /stale-template|must-not-render/,
     );
-    await click("Create template from saved source");
+    await click("从已保存来源创建模板");
     await act(async () => {
       resolveCreate({
         ok: false,
@@ -150,13 +150,13 @@ export async function testTemplatesPage(
         },
       });
     });
-    assert.equal(control("Template name").props.value, "newer");
+    assert.equal(control("模板名称").props.value, "newer");
     assert.match(
       JSON.stringify(renderer.toJSON()),
       /INTERNAL_ERROR|failure-sentinel/,
     );
-    await click("Create template from saved source");
-    await change("Template type", "inbound");
+    await click("从已保存来源创建模板");
+    await change("模板类型", "inbound");
     await act(async () =>
       resolveCreate({
         ok: false,
@@ -169,17 +169,17 @@ export async function testTemplatesPage(
         },
       }),
     );
-    assert.equal(control("Template type").props.value, "inbound");
-    assert.equal(control("Template source Node").props.value, "");
+    assert.equal(control("模板类型").props.value, "inbound");
+    assert.equal(control("模板来源节点").props.value, "");
     assert.doesNotMatch(JSON.stringify(renderer.toJSON()), /old-type-failure/);
-    await change("Template type", "outbound");
-    await change("Current template", "template");
-    await click("Delete template definition");
+    await change("模板类型", "outbound");
+    await change("当前模板", "template");
+    await click("删除模板定义");
     assert.equal(
       renderer.root.findAll((x: any) => x.props.role === "dialog").length,
       1,
     );
-    await click("Cancel pending template action");
+    await click("取消待执行的模板操作");
     assert.equal(
       renderer.root.findAll((x: any) => x.props.role === "dialog").length,
       0,
@@ -221,27 +221,27 @@ export async function testNodeTemplatePage(assert: any, create: any, act: any) {
     await act(async () => {renderer = create(<MemoryRouter><TemplatesWorkspace client={client} /></MemoryRouter>);});
     const control = (label: string) => renderer.root.find((x: any) => ["input", "select"].includes(x.type) && x.props["aria-label"] === label);
     const change = async (label: string, value: string) => {await act(async () => {control(label).props.onChange({target: {value}});});};
-    const click = async () => {await act(async () => {renderer.root.findAllByType("button").find((x: any) => x.children.join("") === "Instantiate and save node").props.onClick();});};
-    await change("Current template", view.id);
-    await change("Template target Node", "target");
-    await change("Template target APIAddress", " literal API ");
-    assert.equal(renderer.root.findAll((x: any) => x.props["aria-label"] === "Template new tag").length, 0);
-    assert.equal(renderer.root.findAll((x: any) => x.props["aria-label"] === "Template source inbound").length, 0);
+    const click = async () => {await act(async () => {renderer.root.findAllByType("button").find((x: any) => x.children.join("") === "从模板创建并保存 node").props.onClick();});};
+    await change("当前模板", view.id);
+    await change("模板目标节点", "target");
+    await change("模板目标 API 地址", " literal API ");
+    assert.equal(renderer.root.findAll((x: any) => x.props["aria-label"] === "模板新标签").length, 0);
+    assert.equal(renderer.root.findAll((x: any) => x.props["aria-label"] === "模板来源 inbound").length, 0);
     await click();
     assert.deepEqual(inputs, [{type: "node", target_node_id: "target", api_address: " literal API "}]);
-    await change("Template target APIAddress", "new literal");
+    await change("模板目标 API 地址", "new literal");
     await act(async () => {resolveInstance({ok: true, value: {type: "node", template_id: view.id, template_version: 2, draft: savedDraft}});});
-    assert.doesNotMatch(JSON.stringify(renderer.toJSON()), /Central Draft saved/);
-    assert.equal(control("Template target APIAddress").props.value, "new literal");
+    assert.doesNotMatch(JSON.stringify(renderer.toJSON()), /中心已保存草稿/);
+    assert.equal(control("模板目标 API 地址").props.value, "new literal");
     await click();
     await act(async () => {resolveInstance({ok: false, error: {phase: "fetch", cause: "backend_error", message: "safe SQL failure", code: "INTERNAL_ERROR", requestId: "node-sql-request"}});});
-    assert.equal(control("Template target APIAddress").props.value, "new literal");
+    assert.equal(control("模板目标 API 地址").props.value, "new literal");
     assert.match(JSON.stringify(renderer.toJSON()), /node-sql-request/);
     await click();
-    await change("Template type", "inbound");
+    await change("模板类型", "inbound");
     await act(async () => {resolveInstance({ok: true, value: {type: "node", template_id: view.id, template_version: 2, draft: savedDraft}});});
-    assert.doesNotMatch(JSON.stringify(renderer.toJSON()), /Central Draft saved/);
-    assert.equal(control("Template type").props.value, "inbound");
+    assert.doesNotMatch(JSON.stringify(renderer.toJSON()), /中心已保存草稿/);
+    assert.equal(control("模板类型").props.value, "inbound");
   } finally {
     if (renderer) await act(async () => {renderer.unmount();});
   }
@@ -267,34 +267,34 @@ export async function testNodeTemplateReplacementPage(assert: any, create: any, 
     const change = async (label: string, value: string) => {await act(async () => {control(label).props.onChange({target: {value}});});};
     const click = async (label: string) => {await act(async () => {renderer.root.findAllByType("button").find((x: any) => x.children.join("") === label).props.onClick();});};
     const dialogs = () => renderer.root.findAll((x: any) => x.props.role === "dialog");
-    await change("Current template",view.id); await change("Template target Node","target");
-    await change("Template target APIAddress"," literal replacement "); await change("Node template action","replace");
-    await click("Review complete replacement");
+    await change("当前模板",view.id); await change("模板目标节点","target");
+    await change("模板目标 API 地址"," literal replacement "); await change("节点模板操作","replace");
+    await click("核对完整替换");
     assert.equal(inputs.length,0); assert.equal(dialogs().length,1);
     assert.match(JSON.stringify(renderer.toJSON()),/replace-template|target alias|19|Inbounds|Outbounds|Core|RawPatch/);
     assert.doesNotMatch(JSON.stringify(renderer.toJSON()),/never-render-secret/);
-    await click("Cancel replacement"); assert.equal(inputs.length,0); assert.equal(dialogs().length,0);
-    await click("Review complete replacement"); await change("Template target APIAddress","changed"); assert.equal(dialogs().length,0);
-    await click("Review complete replacement"); await change("Node template action","instantiate"); assert.equal(dialogs().length,0);
-    await change("Node template action","replace"); await click("Review complete replacement");
-    await click("Confirm complete replacement and save");
+    await click("取消替换"); assert.equal(inputs.length,0); assert.equal(dialogs().length,0);
+    await click("核对完整替换"); await change("模板目标 API 地址","changed"); assert.equal(dialogs().length,0);
+    await click("核对完整替换"); await change("节点模板操作","instantiate"); assert.equal(dialogs().length,0);
+    await change("节点模板操作","replace"); await click("核对完整替换");
+    await click("确认完整替换并保存");
     assert.deepEqual(inputs,[{type:"node",target_node_id:"target",api_address:"changed",replace_document:true}]);
-    await change("Template name","edited");
+    await change("模板名称","edited");
     await act(async () => {finish({ok:true,value:{type:"node",template_id:view.id,template_version:4,draft}});});
-    assert.doesNotMatch(JSON.stringify(renderer.toJSON()),/Central Draft saved/);
-    await click("Review complete replacement"); await click("Confirm complete replacement and save");
+    assert.doesNotMatch(JSON.stringify(renderer.toJSON()),/中心已保存草稿/);
+    await click("核对完整替换"); await click("确认完整替换并保存");
     await act(async () => {finish({ok:false,error:{phase:"fetch",cause:"backend_error",message:"safe failure",code:"INTERNAL_ERROR",requestId:"replace-failure"}});});
-    assert.equal(control("Template target APIAddress").props.value,"changed"); assert.match(JSON.stringify(renderer.toJSON()),/replace-failure/);
-    await click("Review complete replacement"); await click("Confirm complete replacement and save");
-    await click("Cancel pending template action");
+    assert.equal(control("模板目标 API 地址").props.value,"changed"); assert.match(JSON.stringify(renderer.toJSON()),/replace-failure/);
+    await click("核对完整替换"); await click("确认完整替换并保存");
+    await click("取消待执行的模板操作");
     await act(async () => {finish({ok:true,value:{type:"node",template_id:view.id,template_version:4,draft}});});
-    assert.doesNotMatch(JSON.stringify(renderer.toJSON()),/Central Draft saved/);
-    await change("Template target APIAddress","retry"); await click("Review complete replacement");
-    await click("Confirm complete replacement and save");
+    assert.doesNotMatch(JSON.stringify(renderer.toJSON()),/中心已保存草稿/);
+    await change("模板目标 API 地址","retry"); await click("核对完整替换");
+    await click("确认完整替换并保存");
     await act(async () => {finish({ok:true,value:{type:"node",template_id:view.id,template_version:4,draft}});});
-    assert.match(JSON.stringify(renderer.toJSON()),/Central Draft saved/);
+    assert.match(JSON.stringify(renderer.toJSON()),/中心已保存草稿/);
     assert.equal(renderer.root.findAllByType("a").some((x:any)=>x.props.href==="/nodes/target/xray"),true);
-    await click("Review complete replacement");
+    await click("核对完整替换");
     await act(async () => {renderer.update(<MemoryRouter><TemplatesWorkspace client={{...client}}/></MemoryRouter>);});
     assert.equal(dialogs().length,0);
   } finally {if(renderer) await act(async()=>{renderer.unmount();});}
@@ -336,40 +336,40 @@ export async function testOrdinaryVLESSTemplateMappings(assert: any, create: any
     const button = (label: string) => renderer.root.findAllByType("button").find((x: any) => x.children.includes(label));
     const change = async (label: string, value: string) => {await act(async () => {control(label).props.onChange({target: {value}});});};
     const click = async (label: string) => {await act(async () => {button(label).props.onClick();});};
-    await change("Template source Node", "source");
-    assert.deepEqual(control("Template source outbound").findAllByType("option").map((x: any) => x.props.value), ["", "empty", "unfinished"]);
+    await change("模板来源节点", "source");
+    assert.deepEqual(control("模板来源 outbound").findAllByType("option").map((x: any) => x.props.value), ["", "empty", "unfinished"]);
     for (const id of ["empty", "unfinished"]) {
-      await change("Template source outbound", id);
-      await change("Template name", id);
-      assert.equal(button("Create template from saved source").props.disabled, false);
-      await click("Create template from saved source");
+      await change("模板来源 outbound", id);
+      await change("模板名称", id);
+      assert.equal(button("从已保存来源创建模板").props.disabled, false);
+      await click("从已保存来源创建模板");
     }
     assert.deepEqual(creates, ["empty", "unfinished"].map(id => ({type: "outbound", name: id, source_node_id: "source", source_outbound_id: id})));
-    await change("Template target Node", "target");
-    await change("Template new tag", "new ordinary");
-    const labels = ["Template target dependency", "Template target dialer", "Template target download dialer"];
+    await change("模板目标节点", "target");
+    await change("模板新标签", "new ordinary");
+    const labels = ["模板目标依赖", "模板目标拨号代理", "模板目标下载拨号代理"];
     assert.deepEqual(labels.map(label => control(label).props.value), ["", "", ""]);
-    assert.equal(button("Instantiate and save outbound").props.disabled, true);
+    assert.equal(button("从模板创建并保存 outbound").props.disabled, true);
     await change(labels[0], "dependency"); await change(labels[1], "common");
-    assert.equal(button("Instantiate and save outbound").props.disabled, true);
+    assert.equal(button("从模板创建并保存 outbound").props.disabled, true);
     await change(labels[2], "download");
-    assert.equal(button("Instantiate and save outbound").props.disabled, false);
-    await click("Instantiate and save outbound");
+    assert.equal(button("从模板创建并保存 outbound").props.disabled, false);
+    await click("从模板创建并保存 outbound");
     assert.deepEqual(instances, [{id: "ordinary", input: {target_node_id: "target", tag: "new ordinary", dependency_outbound_id: "dependency", dialer_proxy_outbound_id: "common", download_dialer_proxy_outbound_id: "download"}}]);
-    await click("Cancel pending template action");
+    await click("取消待执行的模板操作");
     assert.deepEqual(labels.map(label => control(label).props.value), ["", "", ""]);
     await act(async () => {resolveInstance({ok: true, value: {template_id: "ordinary", template_version: 1, outbound_id: "late-instance", draft: draft("target").draft}});});
-    assert.doesNotMatch(JSON.stringify(renderer.toJSON()), /Central Draft saved|late-instance/);
-    for (const [label, value] of [["Template source Node", "source"], ["Template source outbound", "empty"], ["Template target Node", "other"], ["Current template", "second"]]) {
+    assert.doesNotMatch(JSON.stringify(renderer.toJSON()), /中心已保存草稿|late-instance/);
+    for (const [label, value] of [["模板来源节点", "source"], ["模板来源 outbound", "empty"], ["模板目标节点", "other"], ["当前模板", "second"]]) {
       await change(labels[2], "download"); await change(label, value);
       assert.equal(control(labels[2]).props.value, "");
     }
-    await change(labels[2], "download"); await click("Reload templates and saved nodes");
-    await change("Current template", "ordinary");
+    await change(labels[2], "download"); await click("刷新模板和节点");
+    await change("当前模板", "ordinary");
     assert.equal(control(labels[2]).props.value, "");
-    await change("Template target Node", "target");
-    await change(labels[2], "download"); await change("Template type", "inbound");
-    await change("Template type", "outbound"); await change("Current template", "ordinary");
+    await change("模板目标节点", "target");
+    await change(labels[2], "download"); await change("模板类型", "inbound");
+    await change("模板类型", "outbound"); await change("当前模板", "ordinary");
     assert.equal(control(labels[2]).props.value, "");
   } finally {
     if (renderer) await act(async () => {renderer.unmount();});

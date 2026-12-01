@@ -5,7 +5,7 @@
 ## 调度与核对
 
 1. 用户新增或纠正同轮保全原文，按[责任矩阵](../core/DELIVERY.md#责任矩阵)更新本Role摘要、canonical与真实状态，按[文档责任](../core/DELIVERY.md#文档与完成责任)维护全局入口，领域内容交 owner。
-2. 派新能力前按[任务决策边界](../core/DELIVERY.md#任务决策与完成边界)复用有效比较、实查变化并排重，明确目标、优先理由、可验收结果、integrating PM及必要路径；在PM冻结检查点核任务切片与关键依赖，同时明确本人及直属下级的[本任工作区间](../core/DELIVERY.md#本任工作区间)，不把长期目标当作本任无限续任授权。按[模型与启动清单](../core/DELIVERY.md#role-模型与-session-生命周期)选配置并交代文档责任；Reviewer指派须说明未决问题和现有证据为何不足。
+2. 派新能力前按[任务决策边界](../core/DELIVERY.md#任务决策与完成边界)复用有效比较、实查变化并排重，明确目标、优先理由、可验收结果、integrating PM及必要路径；在PM冻结检查点核任务切片与关键依赖。涉及整机测试或宿主操作时，按[用户资源授权](../user/USER_REQUIREMENTS.md#测试资源与宿主边界)核实实际环境、协调排期与释放。明确本人及直属下级的[本任工作区间](../core/DELIVERY.md#本任工作区间)，不把长期目标当作本任无限续任授权。按[模型与启动清单](../core/DELIVERY.md#role-模型与-session-生命周期)选配置并交代文档责任；Reviewer指派须说明未决问题和现有证据为何不足。
 3. 按[责任矩阵](../core/DELIVERY.md#责任矩阵)只管理 PM/Reviewer，Worker管理及产品实现、终验、返修、合并归PM；不联系或验收Worker，不读取其未提交diff/测试进程。并发按[全局规则](../core/DELIVERY.md#全局并发规则)。
 4. 按[能力检查点](../core/DELIVERY.md#能力检查点)核目标、价值、边界及关键调用链。下级返回后核短证据与高层闭环，完成[文档检查及返修](../core/DELIVERY.md#文档与完成责任)，必要时纠正粒度、优先级或owner。自身文档按[GITHUB](../core/GITHUB.md)交付。
 

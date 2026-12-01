@@ -123,21 +123,30 @@ func (r *RunningConfigRepo) Upsert(state RunningConfigState) error {
 	if err != nil {
 		return runningConfigUpsertFailure("begin", err)
 	}
-	rollback := func(cause error) error {
+	if err := r.UpsertTx(tx, state); err != nil {
 		_ = tx.Rollback()
-		return runningConfigUpsertFailure("write", cause)
+		return err
 	}
+	if err := tx.Commit(); err != nil {
+		return runningConfigUpsertFailure("commit", err)
+	}
+	return nil
+}
 
+// UpsertTx records the runtime in the caller's same-Node policy transaction.
+func (r *RunningConfigRepo) UpsertTx(tx *sql.Tx, state RunningConfigState) error {
+	if state.RuntimeState == bundle.RuntimeStateApplied {
+		state.SourceRevisionID = ""
+	}
 	current, err := scanRunningConfig(tx)
 	if err != nil {
-		return rollback(err)
+		return runningConfigUpsertFailure("write", err)
 	}
 	state, err = prepareRunningConfigUpsert(state, current)
 	if err != nil {
-		return rollback(err)
+		return runningConfigUpsertFailure("write", err)
 	}
 	if err := validateRunningConfigState(state); err != nil {
-		_ = tx.Rollback()
 		return runningConfigInvalidFailure(EventRunningConfigUpsert, runningConfigUpsertOperation, "validation", err)
 	}
 	if _, err := tx.Exec(
@@ -152,10 +161,7 @@ func (r *RunningConfigRepo) Upsert(state RunningConfigState) error {
 		state.RuntimeState,
 		state.Status,
 	); err != nil {
-		return rollback(err)
-	}
-	if err := tx.Commit(); err != nil {
-		return runningConfigUpsertFailure("commit", err)
+		return runningConfigUpsertFailure("write", err)
 	}
 	return nil
 }

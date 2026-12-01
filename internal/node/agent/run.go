@@ -23,6 +23,7 @@ import (
 	"github.com/wcyws/xui/internal/node/ipc/telemetry"
 	ipctraffic "github.com/wcyws/xui/internal/node/ipc/traffic"
 	"github.com/wcyws/xui/internal/node/metrics"
+	"github.com/wcyws/xui/internal/node/singbox"
 	nodeslots "github.com/wcyws/xui/internal/node/slots"
 	"github.com/wcyws/xui/internal/node/state/core"
 	"github.com/wcyws/xui/internal/node/state/counters"
@@ -56,6 +57,9 @@ func RunAgent(ctx context.Context, cfg AgentConfig) error {
 	}
 	if strings.TrimSpace(nodeID) == "" {
 		return errors.New("Node identity metadata is blank")
+	}
+	if cfg.Core.Type == singbox.Type {
+		return serveSingBoxManagement(ctx, cfg, db, startedAt, meta, nodeID)
 	}
 
 	runningRepo := stateslots.NewRunningConfigRepo(db)
@@ -123,6 +127,9 @@ func RunAgent(ctx context.Context, cfg AgentConfig) error {
 	})
 	if err := registry.RegisterCommand(telemetry.CommandSnapshot, telemetry.NewSnapshotHandler(snapshot)); err != nil {
 		return fmt.Errorf("register snapshot command: %w", err)
+	}
+	if err := registry.RegisterCommand(command.RuntimeConfirmationCommand, telemetry.NewRuntimeConfirmationHandler(owner.CollectRuntimeConfirmation)); err != nil {
+		return fmt.Errorf("register runtime confirmation command: %w", err)
 	}
 	if err := registry.RegisterCommand(contracttraffic.NodeResetCommand, ipctraffic.NewNodeResetHandler(owner)); err != nil {
 		return fmt.Errorf("register Node traffic reset command: %w", err)

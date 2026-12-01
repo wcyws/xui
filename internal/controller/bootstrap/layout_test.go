@@ -6,6 +6,7 @@ import (
 	"database/sql"
 	"encoding/binary"
 	"errors"
+	nodeschema "github.com/wcyws/xui/migrations/controller/nodes"
 	"io"
 	"net"
 	"path/filepath"
@@ -559,7 +560,7 @@ CREATE TABLE node_ssh_host_keys (
     fingerprint TEXT NOT NULL,
     first_seen_at TEXT NOT NULL,
     updated_at TEXT NOT NULL
-);`); err != nil {
+);` + nodeschema.AddNodeSSHTrustSQL); err != nil {
 		t.Fatalf("create integration schema error = %v", err)
 	}
 	host, portText, err := net.SplitHostPort(server.listener.Addr().String())

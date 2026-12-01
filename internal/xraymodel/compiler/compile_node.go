@@ -4,7 +4,9 @@ import (
 	"bytes"
 	"encoding/json"
 	"fmt"
+	"strings"
 
+	catalog "github.com/wcyws/xui/internal/contracts/coreversions"
 	derr "github.com/wcyws/xui/internal/contracts/errors"
 	"github.com/wcyws/xui/internal/xraymodel"
 	"github.com/wcyws/xui/internal/xraymodel/ir"
@@ -16,9 +18,7 @@ const (
 	// mapping that cannot be located in the produced JSON.
 	CodeCompileNode derr.Code = "xray.compiler.node_invalid"
 
-	compileNodeOperation        = "compiler.CompileNode"
-	currentXrayTargetVersion    = "26.7.28"
-	currentXrayTargetVersionTag = "v26.7.28"
+	compileNodeOperation = "compiler.CompileNode"
 )
 
 // ErrCompileNode matches errors raised by the total-node compiler itself.
@@ -66,10 +66,8 @@ type CompiledNode struct {
 }
 
 // CompileNode assembles the current Xray compiler path from one real PM05
-// BuildNodeIR result and explicit same-snapshot metadata. The current
-// implementation supports and verifies Xray 26.7.28 (and its official v-tag
-// spelling); other targets are explicitly unsupported until a renderer is
-// delivered for them.
+// BuildNodeIR result and explicit same-snapshot metadata. Target versions
+// use the verified Xray release records and their official v-tag spelling.
 func CompileNode(input CompileInput) (CompiledNode, error) {
 	targetVersion, err := normalizeTargetVersion(input.TargetVersion)
 	if err != nil {
@@ -184,18 +182,15 @@ func CompileNode(input CompileInput) (CompiledNode, error) {
 }
 
 func normalizeTargetVersion(value string) (string, error) {
-	switch value {
-	case "26.9.9", "v26.9.9":
-		return "26.9.9", nil
-	case currentXrayTargetVersion, currentXrayTargetVersionTag:
-		return currentXrayTargetVersion, nil
-	default:
-		return "", compileNodeInputError(
-			"target_version",
-			"target version is unsupported by the current implementation",
-			fmt.Errorf("got %q", value),
-		)
+	version := strings.TrimPrefix(value, "v")
+	if _, ok := catalog.Lookup(catalog.Xray, version); ok {
+		return version, nil
 	}
+	return "", compileNodeInputError(
+		"target_version",
+		"target version is unsupported by the current implementation",
+		fmt.Errorf("got %q", value),
+	)
 }
 
 func assembleNodeConfig(

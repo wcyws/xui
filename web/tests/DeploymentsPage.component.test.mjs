@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { fileURLToPath } from 'node:url';
 import React from 'react';
+import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { act, create } from 'react-test-renderer';
 import { createServer } from 'vite';
 
@@ -16,6 +17,7 @@ let renderer;
 try {
   globalThis.IS_REACT_ACT_ENVIRONMENT = true;
   const { DeploymentsPage } = await vite.ssrLoadModule('/src/pages/DeploymentsPage.tsx?component-test');
+  const { TasksPage } = await vite.ssrLoadModule('/src/pages/TasksPage.tsx');
   const { ApiProvider } = await vite.ssrLoadModule('/src/api/context.tsx');
   const { restApiClient } = await vite.ssrLoadModule('/src/api/restApiClient.ts');
   const { mockApiClient } = await vite.ssrLoadModule('/src/api/mockApiClient.ts');
@@ -27,6 +29,15 @@ try {
     payload: { outcome: 'applied', arbitrary: ['preserve', null] },
     created_at: timestamp, updated_at: timestamp,
   };
+  const latestTask = { ...queuedTask, id: 'task/new +&?', kind: 'node.push', node_id: 'node-beta' };
+  const appliedTask = { ...latestTask, status: 'succeeded', phase: 'applied', progress: 100 };
+  const latestTaskUrl = `/tasks?task_id=${encodeURIComponent(latestTask.id)}`;
+  const latestReadPath = `/api/v1/tasks/${encodeURIComponent(latestTask.id)}`;
+  const latestEventsPath = `${latestReadPath}/events?after=0`;
+  const log = {
+    task_id: latestTask.id, sequence: 1, stream: 'system', source: 'node.push',
+    message: 'persisted push log', created_at: timestamp,
+  };
   const nodes = [nodeId, 'node-beta'].map((id) => ({
     id, alias: id === nodeId ? 'Alpha' : 'Beta', host: 'example.test', ssh_port: 22,
     credential_id: 'credential', created_at: timestamp, updated_at: timestamp,
@@ -35,27 +46,50 @@ try {
   const response = (body, status = 200) => new Response(JSON.stringify(body), { status });
   const calls = [];
   let finishPush;
+  let acceptedTask = queuedTask;
+  let recentTasks = [appliedTask, queuedTask];
   let taskResponse = envelope(queuedTask);
   let taskHttpStatus = 200;
   let failPush = false;
+  let rejectedPush;
   globalThis.fetch = async (path, options) => {
     calls.push([path, options]);
     if (path === '/api/v1/nodes') return response(envelope(nodes));
     if (options.method === 'POST') {
       if (failPush) throw new TypeError('lost response');
-      return new Promise((resolve) => { finishPush = () => resolve(response(envelope(queuedTask), 202)); });
+      if (rejectedPush) return response(rejectedPush, 503);
+      return new Promise((resolve) => { finishPush = () => resolve(response(envelope(acceptedTask), 202)); });
+    }
+    if (path === '/api/v1/tasks?limit=20') return response(envelope(recentTasks));
+    if (path === latestReadPath) return response(envelope(appliedTask));
+    if (path === latestEventsPath) {
+      return new Response(`id: 1\nevent: log\ndata: ${JSON.stringify(log)}\n\nevent: end\ndata: {"after":1}\n\n`, {
+        headers: { 'Content-Type': 'text/event-stream' },
+      });
     }
     assert.equal(path, `/api/v1/tasks/${encodeURIComponent(queuedTask.id)}`);
     return response(taskResponse, taskHttpStatus);
   };
-  const mount = async (client) => {
+  const mount = async (client, path = '/deployments') => {
     await act(async () => {
-      renderer = create(React.createElement(ApiProvider, { client }, React.createElement(DeploymentsPage)));
+      renderer = create(React.createElement(ApiProvider, { client },
+        React.createElement(MemoryRouter, { initialEntries: [path] },
+          React.createElement(Routes, null,
+            React.createElement(Route, { path: '/deployments', element: React.createElement(DeploymentsPage) }),
+            React.createElement(Route, { path: '/tasks', element: React.createElement(TasksPage) }),
+          ),
+        ),
+      ));
     });
   };
   const markup = () => JSON.stringify(renderer.toJSON());
   const button = (label) => renderer.root.findAllByType('button').find((entry) => entry.children.includes(label));
+  const link = (label) => renderer.root.findAllByType('a').find((entry) => entry.children.includes(label));
+  const originalTaskLink = '查看原任务详情与日志';
   const select = () => renderer.root.findByType('select');
+  const follow = async (label) => {
+    await act(async () => { link(label).props.onClick({ button: 0, preventDefault() {} }); });
+  };
   const click = async (label) => {
     assert.equal(button(label).props.disabled, false);
     await act(async () => { await button(label).props.onClick(); });
@@ -63,30 +97,46 @@ try {
   const refresh = async (task) => {
     taskResponse = envelope(task);
     taskHttpStatus = 200;
-    await click('Refresh');
+    await click('刷新');
   };
 
+  await mount(restApiClient, `/deployments?node_id=${encodeURIComponent(nodeId)}`);
+  assert.equal(select().props.value, nodeId);
+  assert.equal(button('下发已保存配置').props.disabled, false);
+  assert.equal(calls.some(([, options]) => options.method === 'POST'), false);
+  await act(async () => renderer.unmount());
+  await mount(restApiClient, '/deployments?node_id=missing');
+  assert.equal(select().props.value, '');
+  assert.equal(button('下发已保存配置').props.disabled, true);
+  assert.match(markup(), /不在当前已保存列表/);
+  assert.equal(calls.some(([, options]) => options.method === 'POST'), false);
+  await act(async () => renderer.unmount());
+  calls.length = 0;
+
   await mount(restApiClient);
-  assert.match(markup(), /Failed to load deployments/);
-  assert.equal(button('Push saved configuration').props.disabled, true);
+  assert.match(markup(), /部署记录读取失败/);
+  assert.equal(link('任务记录').props.href, '/tasks');
+  assert.equal(link(originalTaskLink), undefined);
+  assert.equal(button('下发已保存配置').props.disabled, true);
   assert.deepEqual(calls, [['/api/v1/nodes', { method: 'GET' }]]);
   await act(async () => { select().props.onChange({ target: { value: nodeId } }); });
   assert.equal(calls.length, 1);
 
   let pendingPush;
-  await act(async () => { pendingPush = button('Push saved configuration').props.onClick(); });
-  assert.match(markup(), /Submitting Push/);
-  assert.equal(button('Push saved configuration').props.disabled, true);
+  await act(async () => { pendingPush = button('下发已保存配置').props.onClick(); });
+  assert.match(markup(), /正在提交下发请求/);
+  assert.equal(button('下发已保存配置').props.disabled, true);
   assert.equal(select().props.disabled, true);
   assert.deepEqual(calls[1], [`/api/v1/nodes/${encodeURIComponent(nodeId)}/push`, {
     method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}',
   }]);
   await act(async () => { finishPush(); await pendingPush; });
-  assert.match(markup(), /Push accepted; application is not yet confirmed/);
-  assert.doesNotMatch(markup(), /Application completed/);
+  assert.match(markup(), /下发请求已受理，尚未确认应用成功/);
+  assert.doesNotMatch(markup(), /配置已应用/);
+  assert.equal(link(originalTaskLink).props.href, `/tasks?task_id=${encodeURIComponent(queuedTask.id)}`);
   assert.equal(calls.length, 2);
   const fields = renderer.root.findAllByType('dt').map((entry) => entry.children.join(''));
-  assert.deepEqual(fields, ['id', 'kind', 'node_id', 'status', 'phase', 'progress', 'created_at', 'updated_at', 'payload']);
+  assert.deepEqual(fields, ['任务 ID', '类型', '节点 ID', '状态', '阶段', '进度', '创建时间', '更新时间', '任务数据']);
   assert.match(markup(), /opaque.kind|arbitrary/);
 
   // Selection cannot rebind an accepted Task or automatically read/Push.
@@ -95,41 +145,102 @@ try {
   assert.equal(renderer.root.findAllByType('dd')[2].children.join(''), nodeId);
 
   await refresh({ ...queuedTask, status: 'succeeded', phase: 'verify' });
-  assert.doesNotMatch(markup(), /Application completed/);
+  assert.doesNotMatch(markup(), /配置已应用/);
   await refresh({ ...queuedTask, status: 'succeeded', phase: 'applied', progress: 109, node_id: null });
-  assert.match(markup(), /Application completed/);
+  assert.match(markup(), /配置已应用/);
   assert.equal(renderer.root.findAllByType('dd')[2].children.join(''), '—');
   assert.equal(renderer.root.findAllByType('dd')[5].children.join(''), '109');
   assert.doesNotMatch(markup(), /109%/);
 
   await refresh({ ...queuedTask, status: 'failed', phase: 'apply' });
-  assert.match(markup(), /Task status: failed; phase: apply/);
-  assert.doesNotMatch(markup(), /Application completed/);
+  assert.match(markup(), /任务状态：失败，阶段：应用中/);
+  assert.doesNotMatch(markup(), /配置已应用/);
   await refresh({ ...queuedTask, status: 'failed', phase: 'unknown' });
-  assert.match(markup(), /Application result unknown/);
-  assert.doesNotMatch(markup(), /Application completed/);
+  assert.match(markup(), /应用结果未知/);
+  assert.doesNotMatch(markup(), /配置已应用/);
 
   taskResponse = {
     ok: false, request_id: 'req-read-error',
     error: { code: 'TASK_GET_FAILED', message: 'read unavailable', details: { source: 'task-store' } },
   };
   taskHttpStatus = 503;
-  await click('Refresh');
-  assert.match(markup(), /Refresh failed; showing last Task response/);
-  for (const text of ['TASK_GET_FAILED', 'req-read-error', 'task-store', queuedTask.id, 'Application result unknown']) {
+  await click('刷新');
+  assert.match(markup(), /刷新失败，显示上次读取的任务结果/);
+  for (const text of ['TASK_GET_FAILED', 'req-read-error', 'task-store', queuedTask.id, '应用结果未知']) {
     assert.ok(markup().includes(text));
   }
   await refresh({ ...queuedTask, status: 'running', phase: 'apply' });
-  assert.doesNotMatch(markup(), /TASK_GET_FAILED|Refresh failed/);
+  assert.doesNotMatch(markup(), /TASK_GET_FAILED|刷新失败/);
 
   failPush = true;
-  await click('Push saved configuration');
-  assert.match(markup(), /Application result unknown/);
+  await click('下发已保存配置');
+  assert.match(markup(), /应用结果未知/);
   assert.match(markup(), /Push response is unreachable/);
+  assert.doesNotMatch(markup(), /中心没有为这次请求创建下发任务/);
   assert.equal(calls.filter(([, options]) => options.method === 'POST').length, 2);
   assert.equal(calls.filter(([, options]) => options.method === 'GET').length, 7);
   assert.ok(calls.slice(2, -1).every(([path, options]) =>
     path === `/api/v1/tasks/${encodeURIComponent(queuedTask.id)}` && JSON.stringify(options) === '{"method":"GET"}'));
+  assert.equal(link(originalTaskLink).props.href, `/tasks?task_id=${encodeURIComponent(queuedTask.id)}`);
+
+  failPush = false;
+  acceptedTask = latestTask;
+  await act(async () => { pendingPush = button('下发已保存配置').props.onClick(); });
+  assert.equal(link(originalTaskLink).props.href, `/tasks?task_id=${encodeURIComponent(queuedTask.id)}`);
+  await act(async () => { finishPush(); await pendingPush; });
+  assert.equal(link(originalTaskLink).props.href, latestTaskUrl);
+  assert.equal(link('任务记录').props.href, '/tasks');
+
+  const navigationStart = calls.length;
+  await follow(originalTaskLink);
+  assert.equal(renderer.root.findByProps({ role: 'dialog' }).props['aria-label'], `任务详情 ${latestTask.id}`);
+  assert.ok(markup().includes(log.message));
+  await act(async () => { renderer.unmount(); });
+
+  await mount(restApiClient);
+  assert.match(markup(), /部署记录读取失败/);
+  assert.match(markup(), /最近 20 条任务.*下发节点配置.*节点 ID 和时间.*任务 ID/);
+  assert.equal(link(originalTaskLink), undefined);
+  await follow('任务记录');
+  assert.match(markup(), /下发节点配置/);
+  assert.equal(renderer.root.findAllByProps({ role: 'dialog' }).length, 0);
+  await act(async () => { button(latestTask.id).props.onClick(); });
+  assert.equal(renderer.root.findByProps({ role: 'dialog' }).props['aria-label'], `任务详情 ${latestTask.id}`);
+  assert.ok(markup().includes(log.message));
+  await act(async () => { renderer.unmount(); });
+
+  recentTasks = [queuedTask];
+  await mount(restApiClient, latestTaskUrl);
+  assert.equal(button(latestTask.id), undefined);
+  assert.equal(renderer.root.findByProps({ role: 'dialog' }).props['aria-label'], `任务详情 ${latestTask.id}`);
+  const navigationCalls = calls.slice(navigationStart);
+  assert.equal(navigationCalls.length, 10);
+  assert.ok(navigationCalls.every(([, { method }]) => method === 'GET'));
+  assert.equal(navigationCalls.filter(([path]) => path === '/api/v1/nodes').length, 1);
+  for (const readPath of ['/api/v1/tasks?limit=20', latestReadPath, latestEventsPath]) {
+    assert.equal(navigationCalls.filter(([path]) => path === readPath).length, 3);
+  }
+  await act(async () => { renderer.unmount(); });
+
+  const returnLabel = '返回该节点校验已保存草稿';
+  rejectedPush = { ok: false, request_id: 'original-503', error: { code: 'UNAVAILABLE', message: '下发暂不可用' } };
+  await mount(restApiClient, `/deployments?node_id=${encodeURIComponent(nodeId)}`);
+  await click('下发已保存配置');
+  assert.match(markup(), /下发请求被拒绝.*original-503/);
+  assert.doesNotMatch(markup(), /中心没有为这次请求创建下发任务/);
+  assert.equal(link(returnLabel), undefined);
+
+  rejectedPush = { ...rejectedPush, request_id: 'prerequisites-503', error: {
+    ...rejectedPush.error, details: { reason: 'sing_box_push_prerequisites' },
+  } };
+  const prerequisiteStart = calls.length;
+  await click('下发已保存配置');
+  assert.match(markup(), /prerequisites-503.*中心没有为这次请求创建下发任务/);
+  assert.equal(link(returnLabel).props.href, `/nodes/${encodeURIComponent(nodeId)}/xray`);
+  await act(async () => { select().props.onChange({ target: { value: 'node-beta' } }); });
+  assert.equal(link(returnLabel), undefined);
+  assert.doesNotMatch(markup(), /中心没有为这次请求创建下发任务/);
+  assert.equal(calls.slice(prerequisiteStart).filter(([, options]) => options.method === 'POST').length, 1);
   await act(async () => { renderer.unmount(); });
 
   // The original rich history and mock logs remain available on explicit injection.
@@ -139,10 +250,10 @@ try {
     listTasks: async () => ({ ok: true, value: richTasks }),
     pushNodeConfig: mockApiClient.pushNodeConfig, getTaskRecord: mockApiClient.getTaskRecord,
   });
-  assert.match(markup(), /No nodes registered/);
+  assert.match(markup(), /尚未添加节点/);
   assert.ok(richTasks.length > 0);
   for (const task of richTasks) assert.ok(markup().includes(task.id));
-  assert.match(markup(), /Task log entries/);
+  assert.match(markup(), /任务日志/);
   await act(async () => { renderer.unmount(); });
   renderer = null;
   console.log('DeploymentsPage component test: PASS');

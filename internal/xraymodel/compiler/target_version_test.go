@@ -395,3 +395,25 @@ func TestNewTargetFinalRawAndZeroHop(t *testing.T) {
 		t.Fatal(err)
 	}
 }
+
+func Test26119UsesCurrentXrayMapping(t *testing.T) {
+	node, ids := compileNodeFixture(t)
+	input := compiler.CompileInput{
+		Node: node, ClientStatIdentities: ids, CoreType: "xray",
+		TargetVersion: "v26.11.9", APIAddress: "127.0.0.1:11012",
+	}
+	compiled, err := compiler.CompileNode(input)
+	if err != nil || compiled.TargetVersion != "26.11.9" {
+		t.Fatal(compiled.TargetVersion, err)
+	}
+
+	outs := cloneCompileNodeJSON(t, compiled.Config["outbounds"]).([]any)
+	outs[0].(map[string]any)["proxySettings"] = map[string]any{"tag": "legacy"}
+	input.RawPatchPresent = true
+	input.RawPatch = map[string]any{"outbounds": outs}
+	got, err := compiler.CompileNode(input)
+	if err == nil || !reflect.DeepEqual(got, compiler.CompiledNode{}) ||
+		!strings.Contains(err.Error(), "outbounds[0].proxySettings") {
+		t.Fatal(got, err)
+	}
+}

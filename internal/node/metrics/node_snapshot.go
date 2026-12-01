@@ -9,6 +9,7 @@ import (
 	trafficcontract "github.com/wcyws/xui/internal/contracts/traffic"
 	"github.com/wcyws/xui/internal/contracts/trafficpolicy"
 	"github.com/wcyws/xui/internal/node/cert"
+	"github.com/wcyws/xui/internal/node/singbox"
 	stateslots "github.com/wcyws/xui/internal/node/state/slots"
 )
 
@@ -25,6 +26,9 @@ type NodeSnapshotCollectors struct {
 	Certificates        func() ([]cert.CertificateSnapshot, error)
 	NodeACycle          func(context.Context) (trafficpolicy.NodeACycleObservation, error)
 	RuntimeConfirmation func(context.Context) (RuntimeConfirmation, error)
+	SingBox             func(context.Context) (singbox.Runtime, error)
+
+	SingBoxInstanceTraffic func(context.Context, singbox.Runtime) (*singbox.InstanceTraffic, error)
 }
 
 // SnapshotSection retains one collector's value, elapsed call duration, and
@@ -48,6 +52,9 @@ type NodeSnapshot struct {
 	Certificates        SnapshotSection[[]cert.CertificateSnapshot]
 	NodeACycle          *SnapshotSection[trafficpolicy.NodeACycleObservation]
 	RuntimeConfirmation *SnapshotSection[RuntimeConfirmation]
+	SingBox             *SnapshotSection[singbox.Runtime]
+
+	SingBoxInstanceTraffic *SnapshotSection[*singbox.InstanceTraffic]
 }
 
 // BuildNodeSnapshot invokes each supplied collector once, in F01 through F05
@@ -79,6 +86,19 @@ func BuildNodeSnapshot(ctx context.Context, collectors NodeSnapshotCollectors) N
 		startedAt = time.Now()
 		value, err := collectors.RuntimeConfirmation(ctx)
 		snapshot.RuntimeConfirmation = &SnapshotSection[RuntimeConfirmation]{Value: value, Err: err, Duration: time.Since(startedAt)}
+	}
+	if collectors.SingBox != nil {
+		startedAt := time.Now()
+		value, err := collectors.SingBox(ctx)
+		snapshot.SingBox = &SnapshotSection[singbox.Runtime]{Value: value, Err: err, Duration: time.Since(startedAt)}
+		if collectors.SingBoxInstanceTraffic != nil {
+			startedAt := time.Now()
+			var traffic *singbox.InstanceTraffic
+			if err == nil {
+				traffic, err = collectors.SingBoxInstanceTraffic(ctx, value)
+			}
+			snapshot.SingBoxInstanceTraffic = &SnapshotSection[*singbox.InstanceTraffic]{Value: traffic, Err: err, Duration: time.Since(startedAt)}
+		}
 	}
 	if collectors.NodeACycle != nil {
 		startedAt = time.Now()

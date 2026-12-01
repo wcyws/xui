@@ -16,13 +16,13 @@ export function readProxyOutbounds(text: string): ProxyOutbound[] {
   const value = parse(text);
   if (!Array.isArray(value) || !value.every((row) => isObject(row) &&
       ['id', 'tag', 'protocol'].every((field) => typeof row[field] === 'string'))) {
-    throw new Error('outbounds must be an array with string id, tag and protocol fields.');
+    throw new Error('outbounds 必须是数组，且各项 id、tag 和 protocol 均为字符串。');
   }
   return value as ProxyOutbound[];
 }
 export function readProxyObject(outbound: ProxyOutbound): Row {
   const value = outbound[outbound.protocol];
-  if (!isObject(value)) throw new Error('Selected SOCKS5 or HTTP configuration must be an object.');
+  if (!isObject(value)) throw new Error('所选 SOCKS5 或 HTTP 配置必须是对象。');
   return value;
 }
 export function submitProxyFields(text: string, index: number, edits: FieldEdits) {

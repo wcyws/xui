@@ -55,14 +55,14 @@ try {
    await change('system-node',node.id);
    await prepare();
    await act(async()=>button('核对重启影响').props.onClick());
-   const rebootDialog={role:'dialog','aria-label':'确认重启 Node'};
+   const rebootDialog={role:'dialog','aria-label':'确认重启节点'};
    assert.equal(renderer.root.findAllByProps(rebootDialog).length,1,name);
-   const oldConfirm=button('确认重启 Node');
+   const oldConfirm=button('确认重启节点');
    assert.equal(oldConfirm.props.disabled,false,name);
    const staleConfirm=oldConfirm.props.onClick;
    await edit();
    const remaining=renderer.root.findAllByProps(rebootDialog).length;
-   remainingConfirmations.push({name,dialogs:remaining,enabled:button('确认重启 Node')?.props.disabled===false});
+   remainingConfirmations.push({name,dialogs:remaining,enabled:button('确认重启节点')?.props.disabled===false});
    if(remaining===0) await act(async()=>staleConfirm());
    assert.deepEqual(previewRequests,[],name);
    assert.deepEqual(writes,[],name);
@@ -335,13 +335,13 @@ try {
  async()=>{await change('template-username','changed');await change('template-username',input.username);},
  async()=>{await act(async()=>{button('正在核对…').props.onClick();});},
  async()=>{await change('system-node','other');await change('system-node',node.id);},
- async()=>act(async()=>button('Refresh').props.onClick()),
+ async()=>act(async()=>button('刷新').props.onClick()),
  async()=>{await act(async()=>renderer.update(wrap({...api})));await act(async()=>renderer.update(wrap(api)));},
  async()=>act(async()=>button('核对重启影响').props.onClick()),
  ]){const settle=await begin();await invalidate();await act(async()=>settle(ok(preview())));assert.equal(button('确认执行模板'),undefined);}
- confirm=await review();const oldRefresh=button('Refresh').props.onClick;
+ confirm=await review();const oldRefresh=button('刷新').props.onClick;
  await act(async()=>{confirm();confirm();});assert.equal(runs.length,1);assert.deepEqual(runs[0],{n:node.id,id:template.id,input:{template_version:'2',params:input}});
- assert.equal(field('template-password').props.value,'');assert.equal((button('刷新 apt 索引')??button('正在提交…')).props.disabled,true);assert.equal(button('下载 Controller 备份包').props.disabled,true);
+ assert.equal(field('template-password').props.value,'');assert.equal((button('刷新 apt 索引')??button('正在提交…')).props.disabled,true);assert.equal(button('下载中心备份包').props.disabled,true);
  await act(async()=>oldRefresh());await act(async()=>settleRun(ok({id:'late-task',node_id:node.id,kind:'node.command.template',status:'queued'})));assert.ok(!view().includes('late-task'));assert.equal(runs.length,1);
  await review();await act(async()=>{button('确认执行模板').props.onClick();});await act(async()=>settleRun(ok({id:'accepted-task',node_id:node.id,kind:'node.command.template',status:'queued'})));assert.ok(view().includes('accepted-task'));assert.equal(field('template-password').props.value,'');
  const settle=await begin();await act(async()=>renderer.unmount());await act(async()=>settle(ok(preview())));assert.equal(runs.length,2);

@@ -37,5 +37,8 @@ func observationTargetMatches(target string, o NodeObservation) error {
 	if c := o.XrayOnline; c != nil && c.Error == nil && c.Value.NodeID != target {
 		return fmt.Errorf("complete observation Xray online target mismatch")
 	}
+	if s := o.SingBoxInstanceTraffic; s != nil && s.Error == nil && s.Value.NodeID != target {
+		return fmt.Errorf("complete observation sing-box instance traffic target mismatch")
+	}
 	return nil
 }

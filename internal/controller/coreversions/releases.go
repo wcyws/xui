@@ -10,11 +10,13 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
-	derrors "github.com/wcyws/xui/internal/contracts/errors"
 	"net/http"
-	"strconv"
+	"regexp"
 	"strings"
 	"time"
+
+	catalog "github.com/wcyws/xui/internal/contracts/coreversions"
+	derrors "github.com/wcyws/xui/internal/contracts/errors"
 )
 
 type Version struct {
@@ -25,8 +27,20 @@ type Version struct {
 	ReleaseID    int64  `json:"release_id"`
 }
 type Versions struct {
-	Versions []Version `json:"versions"`
-	ReadAt   time.Time `json:"read_at"`
+	Versions          []Version                   `json:"versions"`
+	ReadAt            time.Time                   `json:"read_at"`
+	Bootstrap         map[string]BootstrapVersion `json:"bootstrap,omitempty"`
+	ManagementUpdate  *ManagementUpdateVersion    `json:"management_update,omitempty"`
+	ManagementUpdates []ManagementUpdateVersion   `json:"management_updates,omitempty"`
+}
+type ManagementUpdateVersion struct {
+	NodeRelease       string `json:"node_release"`
+	SourceNodeRelease string `json:"source_node_release"`
+	CoreVersion       string `json:"core_version,omitempty"`
+}
+type BootstrapVersion struct {
+	NodeRelease string `json:"node_release"`
+	Available   bool   `json:"available"`
 }
 type OfficialVersion struct {
 	Tag         string    `json:"tag"`
@@ -41,28 +55,65 @@ type OfficialVersions struct {
 }
 
 func GetVersions() Versions {
-	return Versions{Versions: []Version{
-		{"26.7.28", "v26.7.28", "5ca6f4b7d4dc20a881d4330e498892697627ec0c", true, 360920780},
-		{"26.9.9", "v26.9.9", "52a412d9e2f5c2a5142b1b4e2ab3771dacb8b120", true, 385102732},
-	}, ReadAt: time.Now().UTC()}
+	return listVersions(catalog.Xray)
 }
-func NormalizeVersion(v string) (string, error) {
-	switch v {
-	case "26.7.28", "v26.7.28":
-		return "26.7.28", nil
-	case "26.9.9", "v26.9.9":
-		return "26.9.9", nil
-	default:
+
+func listVersions(coreType string) Versions {
+	releases := catalog.Releases(coreType)
+	versions := make([]Version, 0, len(releases))
+	for _, r := range releases {
+		versions = append(versions, Version{
+			Version:      r.Version,
+			Tag:          r.Tag(),
+			SourceCommit: r.SourceCommit,
+			Prerelease:   r.Prerelease,
+			ReleaseID:    r.ReleaseID,
+		})
+	}
+	result := Versions{Versions: versions, ReadAt: time.Now().UTC()}
+	if coreType == catalog.SingBox {
+		for _, pair := range catalog.ManagementUpdatePairs() {
+			option := ManagementUpdateVersion{NodeRelease: pair.NodeRelease, SourceNodeRelease: pair.SourceNodeRelease}
+			if pair.NodeRelease == catalog.LegacyManagementUpdateNodeRelease {
+				legacy := option
+				result.ManagementUpdate = &legacy
+			}
+			option.CoreVersion = pair.CoreVersion
+			result.ManagementUpdates = append(result.ManagementUpdates, option)
+		}
+	}
+	return result
+}
+
+func NormalizeVersion(coreType, v string) (string, error) {
+	version := strings.TrimPrefix(v, "v")
+	if _, ok := catalog.Lookup(coreType, version); ok {
+		return version, nil
+	}
+	if coreType == catalog.Xray {
 		return "", derrors.New(derrors.CodeInvalid, "unsupported exact Xray target version")
 	}
+	return "", derrors.New(derrors.CodeInvalid, "unsupported exact Core target version")
 }
-func GetOfficialVersions(ctx context.Context, client *http.Client) (out OfficialVersions, err error) {
+
+func GetOfficialVersions(ctx context.Context, client *http.Client) (OfficialVersions, error) {
+	return readOfficialVersions(ctx, client, catalog.Xray)
+}
+
+var releaseTag = regexp.MustCompile(`^v?[0-9]+\.[0-9]+\.[0-9]+(?:-[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?$`)
+
+func readOfficialVersions(ctx context.Context, client *http.Client, coreType string) (out OfficialVersions, err error) {
+	repository := catalog.Repository(coreType)
 	defer func() {
 		if err != nil {
-			err = derrors.New(derrors.CodeUnavailable, "official Xray releases could not be read").WithWrap(err)
+			name := coreType
+			if coreType == catalog.Xray {
+				name = "Xray"
+			}
+			err = derrors.New(derrors.CodeUnavailable, "official "+name+" releases could not be read").WithWrap(err)
 		}
 	}()
-	req, err := http.NewRequestWithContext(ctx, http.MethodGet, "https://api.github.com/repos/XTLS/Xray-core/releases", nil)
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, "https://api.github.com/repos/"+repository+"/releases", nil)
 	if err != nil {
 		return out, err
 	}
@@ -87,20 +138,13 @@ func GetOfficialVersions(ctx context.Context, client *http.Client) (out Official
 	if err = json.Unmarshal(buffer.Bytes(), &releases); err != nil {
 		return out, err
 	}
-	out = OfficialVersions{Repository: "XTLS/Xray-core", Versions: []OfficialVersion{}, ReadAt: time.Now().UTC()}
+	out = OfficialVersions{Repository: repository, Versions: []OfficialVersion{}, ReadAt: time.Now().UTC()}
 	for _, r := range releases {
-		parts := strings.Split(strings.TrimPrefix(r.TagName, "v"), ".")
-		if len(parts) != 3 {
+		if !releaseTag.MatchString(r.TagName) {
 			continue
 		}
-		_, e1 := strconv.Atoi(parts[0])
-		_, e2 := strconv.Atoi(parts[1])
-		_, e3 := strconv.Atoi(parts[2])
-		if e1 != nil || e2 != nil || e3 != nil {
-			continue
-		}
-		_, supported := NormalizeVersion(r.TagName)
-		out.Versions = append(out.Versions, OfficialVersion{r.TagName, r.Prerel, r.Published, supported == nil})
+		_, supported := catalog.Lookup(coreType, strings.TrimPrefix(r.TagName, "v"))
+		out.Versions = append(out.Versions, OfficialVersion{r.TagName, r.Prerel, r.Published, supported})
 	}
 	return out, nil
 }

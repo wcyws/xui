@@ -39,7 +39,7 @@ function applyCombination(row: BasicInbound, selected: InboundCombination | null
 
 export const vlessFields: FieldDefinition[] = [
   { name: 'decryption', kind: 'string', sensitive: true },
-  { name: 'flow', kind: 'string', hint: 'Common values: empty or xtls-rprx-vision. Applies to every actually bound user of this inbound; other strings are kept.' },
+  { name: 'flow', kind: 'string', hint: '常用值为空或 xtls-rprx-vision。应用于实际绑定到本入站的每个用户，其他字符串按原值保留。' },
 ];
 const isObject = (value: unknown): value is Row => value !== null && typeof value === 'object' && !Array.isArray(value) && !isLosslessNumber(value);
 export function vlessProtocolConfig(inbound: BasicInbound): Row | null {
@@ -53,7 +53,7 @@ function rows(text: string, group: string): Row[] {
   const value = parse(text);
   if (!Array.isArray(value) || !value.every((row) => row !== null && typeof row === 'object' &&
       !Array.isArray(row) && ['id', 'tag', 'protocol'].every((field) => typeof row[field] === 'string'))) {
-    throw new Error(`${group} must be an array with string id, tag and protocol fields.`);
+    throw new Error(`${group} 必须是数组，且各项 id、tag 和 protocol 均为字符串。`);
   }
   return value;
 }
@@ -63,7 +63,7 @@ export function readBasicInputs(inboundsText: string, outboundsText: string) {
   for (const row of inbounds) {
     if (!(typeof row.port === 'number' || isLosslessNumber(row.port)) ||
         !['listen', 'default_outbound_id'].every((field) => row[field] == null || typeof row[field] === 'string')) {
-      throw new Error('Inbound basic fields require a numeric port and optional string/null listen and default_outbound_id.');
+      throw new Error('入站基础设置要求 port 为数字，listen 和 default_outbound_id 可为字符串、null 或缺失。');
     }
   }
   const outbounds = rows(outboundsText, 'outbounds') as BasicOutbound[];

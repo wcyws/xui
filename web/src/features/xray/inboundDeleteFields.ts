@@ -7,12 +7,12 @@ export const isInboundDeleteCandidate = (row: XHTTPInbound) => row.protocol === 
 export function checkInboundDeletion(inbounds: XHTTPInbound[], index: number) {
   const target = inbounds[index];
   const issues: string[] = [];
-  if (!target || !isInboundDeleteCandidate(target)) throw new Error(`inbounds[${index}] is not a P0 deletion candidate.`);
+  if (!target || !isInboundDeleteCandidate(target)) throw new Error(`inbounds[${index}] 不属于 P0 可删除项。`);
   for (const field of ['id', 'tag'] as const) {
-    if (target[field] === '') issues.push(`inbounds[${index}].${field} is empty.`);
+    if (target[field] === '') issues.push(`inbounds[${index}].${field} 为空。`);
     inbounds.forEach((row, other) => {
       if (other !== index && row[field] === target[field]) {
-        issues.push(`inbounds[${index}].${field} conflicts with inbounds[${other}].${field}.`);
+        issues.push(`inbounds[${index}].${field} 与以下入站冲突：inbounds[${other}].${field}.`);
       }
     });
   }

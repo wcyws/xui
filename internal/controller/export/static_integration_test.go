@@ -49,6 +49,12 @@ func (o *observing) ReadNodeObservation(context.Context, string) (telemetry.Read
 	return o.value, o.err
 }
 
+type probeRuntimeReader func(context.Context, string) (telemetry.ReadObservation, error)
+
+func (read probeRuntimeReader) ReadRuntimeConfirmation(ctx context.Context, nodeID string) (telemetry.ReadObservation, error) {
+	return read(ctx, nodeID)
+}
+
 type countingApplied struct {
 	calls  int
 	reader *drafts.AppliedExportSourceReader
@@ -254,6 +260,42 @@ func TestStaticExportRealProvidersSourcesLimitsAndReadOnly(t *testing.T) {
 	}
 	if checkNative(r, 1).Artifact != nil {
 		t.Fatal("native allowed selected Node block")
+	}
+	beforeObserved, beforeApplied, dedicatedCalls := obs.calls, applied.calls, 0
+	probeReader := probeRuntimeReader(func(_ context.Context, nodeID string) (telemetry.ReadObservation, error) {
+		dedicatedCalls++
+		if nodeID != "node" {
+			t.Fatal("wrong live confirmation target", nodeID)
+		}
+		return obs.value, nil
+	})
+	for _, tc := range []struct {
+		index int
+		state string
+		file  bool
+	}{{0, "observed_allow", true}, {1, "observed_block", false}} {
+		input := req
+		input.LocalSOCKSPort, input.Selection = &port, req.Selection[tc.index:tc.index+1]
+		got, err := service.ExportProxyProbe(ctx, input, probeReader)
+		must(err)
+		if len(got.Rows) != 1 || got.Rows[0].Runtime.State != tc.state || (got.Artifact != nil) != tc.file ||
+			got.Rows[0].Source.RevisionID == nil || *got.Rows[0].Source.RevisionID != rev.RevisionID {
+			t.Fatal("probe did not preserve applied source or original A/B decisions")
+		}
+	}
+	if obs.calls != beforeObserved || applied.calls != beforeApplied+2 || dedicatedCalls != 2 {
+		t.Fatal("probe touched full observation or read more than once", obs.calls, applied.calls, dedicatedCalls)
+	}
+	input := req
+	input.LocalSOCKSPort, input.Selection = &port, req.Selection[:1]
+	cancelCtx, cancelProbe := context.WithCancel(ctx)
+	cancelled, err := service.ExportProxyProbe(cancelCtx, input, probeRuntimeReader(func(context.Context, string) (telemetry.ReadObservation, error) {
+		cancelProbe()
+		return telemetry.ReadObservation{}, context.Canceled
+	}))
+	if !errors.Is(err, context.Canceled) || cancelled.Artifact != nil || len(cancelled.Rows) != 1 ||
+		cancelled.Rows[0].Source.RevisionID == nil || *cancelled.Rows[0].Source.RevisionID != rev.RevisionID {
+		t.Fatal("cancelled probe failed to retain the known source revision")
 	}
 	limits.Decisions[2].Allowed = true
 	// Change real center policies without changing the safe Node observation.
@@ -1073,6 +1115,229 @@ func TestVLESSTransportRealFinalPatchProvider(t *testing.T) {
 	if result.Artifact != nil || result.Rows[0].Status != "unsupported" || !strings.HasSuffix(result.Rows[0].Reasons[len(result.Rows[0].Reasons)-1].Path, ".wsSettings.path") {
 		t.Fatal(result)
 	}
+}
+
+// A saved ordinary sing-box Draft cannot compile the malformed TLS shapes.
+// Exercise those shapes through the real immutable-source reader and public
+// exporter using explicitly synthetic stored revisions, not a successful Push.
+func TestSingBoxRAWTLSFrozenNativeBoundaries(t *testing.T) {
+	ctx := context.Background()
+	must := func(err error) {
+		t.Helper()
+		if err != nil {
+			t.Fatal(err)
+		}
+	}
+	db, err := app.OpenControllerDB(ctx, app.ControllerConfig{DatabasePath: filepath.Join(t.TempDir(), "controller.db"), DatabaseBusyTimeout: time.Second})
+	must(err)
+	defer db.Close()
+	_, err = app.RunControllerMigrations(ctx, db)
+	must(err)
+	tx := core.NewTransactor(db)
+	nr, cr, dr := sn.NewRepository(db, tx), sc.NewRepository(db, tx), sd.NewRepository(db, tx)
+	pr, ledger := st.NewRepository(db), st.NewContributionRepository(db)
+	_, err = cred.NewRepository(db, tx).Create(ctx, credentials.SSHCredential{ID: "tls-cred", Name: "fixture", Kind: credentials.CredentialKindPassword, Username: "fixture", EncryptedSecret: []byte("opaque")})
+	must(err)
+	_, err = nr.Create(ctx, nodes.Node{ID: "tls-node", Alias: "fixture", Host: "ssh-only.example.test", SSHPort: 22, CredentialID: "tls-cred"})
+	must(err)
+	const selectedUUID = "d8e0f81b-df86-4e98-a221-a60c94bd8f8d"
+	_, err = clients.NewClientCreator(cr).CreateClient(ctx, clients.GlobalClient{ID: "tls-member", Name: "fixture", Email: "member@example.test", VLESSUUID: selectedUUID, HY2Auth: "fixture-only", XrayUserStatIdentity: "tls-stat"})
+	must(err)
+	_, err = clients.NewClientAssigner(cr).AssignClientToNode(ctx, clients.NodeClientBinding{NodeID: "tls-node", ClientID: "tls-member", InboundIDs: []string{"tls-in"}, Enabled: true})
+	must(err)
+	_, err = pr.PutNodeQuota(ctx, traffic.NodeQuotaPolicy{NodeID: "tls-node", QuotaBytes: 100, Mode: trafficpolicy.NodeUsageModeSumInOut})
+	must(err)
+	_, err = pr.PutClientPolicy(ctx, traffic.GlobalClientPolicy{ClientID: "tls-member", QuotaBytes: 100, Enabled: true})
+	must(err)
+	ins := []drafts.InboundConfig{{ID: "tls-in", Tag: "tls-in", Protocol: ir.ProtocolVLESS, Listen: "127.0.0.1", Port: 24681,
+		AdvertisedAddress: "old-address.example.test", DefaultOutboundID: "direct", ProtocolConfig: json.RawMessage(`{"decryption":"none"}`),
+		Transport: transport.Config{Kind: transport.KindRaw, Raw: &transport.RawSettings{}}, Security: security.SecurityConfig{Kind: security.KindTLS,
+			TLS: &security.TLSSettings{ServerName: "old-name.example.test", Certificates: []security.TLSCertificate{{CertificateFile: "/fixture/server.pem", KeyFile: "/fixture/server.key"}}}}}}
+	outs := []drafts.OutboundConfig{{OutboundConfig: ir.OutboundConfig{ID: "direct", Tag: "direct", Protocol: ir.ProtocolFreedom}}}
+	meta := drafts.CoreMetadata{CoreType: "sing-box", TargetVersion: "1.14.4", APIAddress: "127.0.0.1:24682"}
+	patcher := drafts.NewPatchService(dr)
+	_, err = patcher.PatchDraft(ctx, "tls-node", drafts.Patch{Inbounds: &ins, Outbounds: &outs, Core: &meta})
+	must(err)
+	preview := drafts.NewPreviewService(tx, dr, cr)
+	frozen, err := preview.CompileFrozen(ctx, "tls-node")
+	must(err)
+	const grpcName = "ordinary/leaf +%2F"
+	ins[0].Transport = transport.Config{Kind: transport.KindGRPC, GRPC: &transport.GRPCSettings{ServiceName: grpcName}}
+	_, err = patcher.PatchDraft(ctx, "tls-node", drafts.Patch{Inbounds: &ins})
+	must(err)
+	grpcFrozen, err := preview.CompileFrozen(ctx, "tls-node")
+	must(err)
+	// A later saved Draft must not supply the selected historical source's
+	// address or SNI, even when its native server shape is also TLS.
+	ins[0].Transport = transport.Config{Kind: transport.KindRaw, Raw: &transport.RawSettings{}}
+	ins[0].AdvertisedAddress = "later-address.example.test"
+	ins[0].Security.TLS.ServerName = "later-name.example.test"
+	_, err = patcher.PatchDraft(ctx, "tls-node", drafts.Patch{Inbounds: &ins})
+	must(err)
+	revisions := drafts.NewRevisionService(dr)
+	service := ex.NewService(cr, nr, traffic.NewClientNodeReader(cr, ledger), traffic.NewClientEligibilityService(pr, ledger), traffic.NewPolicyService(pr, nr, cr, nil, nil), drafts.NewAppliedExportSourceReader(tx, dr, dr), preview, nil)
+	socks := 24683
+	req := ex.ExportRequest{ClientID: "tls-member", Source: "applied", Format: "raw", LocalSOCKSPort: &socks, Selection: []ex.Selection{{NodeID: "tls-node", InboundID: "tls-in", EndpointSource: "hostname_binding", Advertised: ex.Advertised{Port: 34681}}}}
+	db.SetMaxOpenConns(1)
+	setFixture := func(value drafts.FrozenCompilation) string {
+		t.Helper()
+		_, err := db.Exec("PRAGMA query_only=OFF")
+		must(err)
+		rev, err := revisions.CreateRevision(ctx, value)
+		must(err)
+		must(dr.SetAppliedRevision(ctx, "tls-node", rev.RevisionID))
+		_, err = db.Exec("PRAGMA query_only=ON")
+		must(err)
+		return rev.RevisionID
+	}
+	firstRevision := setFixture(frozen)
+	got, err := service.ExportStaticSubscription(ctx, req)
+	must(err)
+	if got.Artifact == nil || got.Rows[0].Source.RevisionID == nil || *got.Rows[0].Source.RevisionID != firstRevision || got.Rows[0].Source.Unapplied ||
+		got.Rows[0].URI == nil || !strings.HasPrefix(*got.Rows[0].URI, "vless://"+selectedUUID+"@old-address.example.test:34681?") || !strings.Contains(*got.Rows[0].URI, "sni=old-name.example.test") || strings.Contains(got.Artifact.Content, "later-") {
+		t.Fatalf("selected historical fixture borrowed current saved values: %#v", got)
+	}
+	grpcRevision := setFixture(grpcFrozen)
+	for _, format := range []string{"raw", "base64", "xray_json"} {
+		req.Format = format
+		got, err := service.ExportStaticSubscription(ctx, req)
+		must(err)
+		if got.Artifact == nil || len(got.Rows) != 1 || got.Rows[0].Status != "exportable" || got.Rows[0].URI == nil ||
+			got.Rows[0].Source.RevisionID == nil || *got.Rows[0].Source.RevisionID != grpcRevision || got.Rows[0].Source.Unapplied || strings.Contains(got.Artifact.Content, "later-") {
+			t.Fatalf("%s: ordinary gRPC/TLS fixture must retain its actual selected Frozen source: %#v", format, got)
+		}
+		u, err := url.Parse(*got.Rows[0].URI)
+		must(err)
+		if u.User.Username() != selectedUUID || u.Host != "old-address.example.test:34681" || !reflect.DeepEqual(u.Query(), url.Values{
+			"type": {"grpc"}, "mode": {"gun"}, "serviceName": {grpcName}, "security": {"tls"}, "encryption": {"none"}, "sni": {"old-name.example.test"}, "fp": {"chrome"},
+		}) {
+			t.Fatalf("%s: wrong historical gRPC/TLS URI: %s", format, *got.Rows[0].URI)
+		}
+	}
+	for _, tc := range []struct {
+		name, status, code, path string
+		edit                     func(map[string]any)
+	}{
+		{"null TLS", "unsupported", "unsupported_parameter", ".tls", func(in map[string]any) { in["tls"] = nil }},
+		{"disabled TLS", "unsupported", "unsupported_parameter", ".tls.enabled", func(in map[string]any) { in["tls"].(map[string]any)["enabled"] = false }},
+		{"relative certificate path", "unsupported", "unsupported_parameter", ".tls.certificate_path", func(in map[string]any) { in["tls"].(map[string]any)["certificate_path"] = "relative.pem" }},
+		{"missing key path", "unsupported", "unsupported_parameter", ".tls.key_path", func(in map[string]any) { in["tls"].(map[string]any)["key_path"] = "" }},
+		{"additional TLS member", "unsupported", "unsupported_parameter", ".tls", func(in map[string]any) { in["tls"].(map[string]any)["insecure"] = false }},
+		{"unsupported transport TLS", "unsupported", "unsupported_parameter", ".tls", func(in map[string]any) { in["transport"] = map[string]any{"type": "httpupgrade", "path": "/ordinary"} }},
+		{"advanced gRPC TLS transport", "unsupported", "unsupported_parameter", ".transport.authority", func(in map[string]any) {
+			in["transport"] = map[string]any{"type": "grpc", "service_name": "ordinary", "authority": "outside-scope.example.test"}
+		}},
+		{"nonliteral WS TLS path", "unsupported", "unsupported_parameter", ".transport.path", func(in map[string]any) { in["transport"] = map[string]any{"type": "ws", "path": "/ordinary?query=1"} }},
+		{"advanced WS TLS transport", "unsupported", "unsupported_parameter", ".transport.max_early_data", func(in map[string]any) {
+			in["transport"] = map[string]any{"type": "ws", "path": "/ordinary", "max_early_data": 2048}
+		}},
+		{"typed TLS but actual None", "blocked", "hostname_binding_not_tls", "", func(in map[string]any) { delete(in, "tls") }},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			value := frozen
+			var native map[string]any
+			must(json.Unmarshal(frozen.Compiled.JSON, &native))
+			tc.edit(native["inbounds"].([]any)[0].(map[string]any))
+			value.Compiled.Config = native
+			value.Compiled.JSON, err = json.Marshal(native)
+			must(err)
+			revision := setFixture(value)
+			for _, format := range []string{"raw", "base64", "xray_json"} {
+				req.Format = format
+				got, err := service.ExportStaticSubscription(ctx, req)
+				must(err)
+				wantPath := tc.path
+				if wantPath != "" {
+					wantPath = "compiled.inbounds[0]" + wantPath
+				}
+				if got.Artifact != nil || len(got.Rows) != 1 || got.Rows[0].URI != nil || got.Rows[0].Status != tc.status ||
+					got.Rows[0].Source.RevisionID == nil || *got.Rows[0].Source.RevisionID != revision || len(got.Rows[0].Reasons) != 2 ||
+					got.Rows[0].Runtime.State != "unknown" {
+					t.Fatalf("%s: malformed/non-TLS source must not yield a file: %#v", format, got)
+				}
+				// Transport parameters are rejected by the existing format renderer,
+				// after source/runtime observation. Native TLS guards retain
+				// the original source-level reason order.
+				reasons := got.Rows[0].Reasons
+				if strings.HasPrefix(tc.path, ".transport.") {
+					reasons = []ex.Reason{reasons[1], reasons[0]}
+				}
+				if reasons[0].Code != tc.code || reasons[0].Path != wantPath || reasons[1].Code != "runtime_unknown" {
+					t.Fatalf("%s: incorrect source/runtime or format reason: %#v", format, got)
+				}
+			}
+		})
+	}
+	// This is an intentionally persisted source fixture, not a real sing-box
+	// Apply. Reuse the same actual repository and source reader to ensure the
+	// new native protocol cannot export an incomplete or advanced shape.
+	t.Run("ordinary HY2 native source boundaries", func(t *testing.T) {
+		_, err := db.Exec("PRAGMA query_only=OFF")
+		must(err)
+		ins[0].Protocol = ir.ProtocolHysteria2
+		ins[0].ProtocolConfig = json.RawMessage(`{"version":2}`)
+		ins[0].Transport = transport.Config{Kind: transport.KindHysteria, Hysteria: &transport.HysteriaSettings{Version: 2}}
+		_, err = patcher.PatchDraft(ctx, "tls-node", drafts.Patch{Inbounds: &ins})
+		must(err)
+		hy2, err := preview.CompileFrozen(ctx, "tls-node")
+		must(err)
+		setFixture(hy2)
+		for _, format := range []string{"raw", "base64", "xray_json"} {
+			req.Format = format
+			got, err := service.ExportStaticSubscription(ctx, req)
+			must(err)
+			if got.Artifact == nil || got.Rows[0].Protocol != "hysteria2" || got.Rows[0].URI == nil {
+				t.Fatalf("%s: complete ordinary HY2 source was not exportable: %#v", format, got)
+			}
+			u, err := url.Parse(*got.Rows[0].URI)
+			must(err)
+			if u.Scheme != "hysteria2" || u.User.Username() != "fixture-only" || u.Query().Get("sni") != "later-name.example.test" {
+				t.Fatalf("%s: native source used the wrong member or TLS metadata", format)
+			}
+		}
+		for _, tc := range []struct {
+			field string
+			edit  func(map[string]any)
+		}{
+			{".tls", func(in map[string]any) { delete(in, "tls") }},
+			{".udp_timeout", func(in map[string]any) { in["udp_timeout"] = "300s" }},
+			{".transport", func(in map[string]any) { in["transport"] = nil }},
+			{".type", func(in map[string]any) { in["type"] = "vless" }},
+			{"", func(in map[string]any) { in["up_mbps"] = 10 }},
+			{".users", func(in map[string]any) {
+				user := in["users"].([]any)[0].(map[string]any)
+				delete(user, "password")
+				user["uuid"] = selectedUUID
+			}},
+			{".users", func(in map[string]any) {
+				in["users"] = append(in["users"].([]any), map[string]any{"name": "unselected", "password": "other", "uuid": selectedUUID})
+			}},
+		} {
+			value := hy2
+			var native map[string]any
+			must(json.Unmarshal(hy2.Compiled.JSON, &native))
+			tc.edit(native["inbounds"].([]any)[0].(map[string]any))
+			value.Compiled.Config = native
+			value.Compiled.JSON, err = json.Marshal(native)
+			must(err)
+			setFixture(value)
+			for _, format := range []string{"raw", "base64", "xray_json"} {
+				req.Format = format
+				got, err := service.ExportStaticSubscription(ctx, req)
+				must(err)
+				if got.Artifact != nil || got.Rows[0].URI != nil || got.Rows[0].Status != "unsupported" {
+					t.Fatalf("%s: incomplete/non-ordinary HY2 source %s gave a file: %#v", format, tc.field, got)
+				}
+				found := false
+				for _, reason := range got.Rows[0].Reasons {
+					found = found || reason.Code == "unsupported_parameter" && reason.Path == "compiled.inbounds[0]"+tc.field
+				}
+				if !found {
+					t.Fatalf("%s: missing precise HY2 source field %s: %#v", format, tc.field, got.Rows[0])
+				}
+			}
+		}
+	})
 }
 
 func TestMkcpLegacySQLiteSourcesZIPQualificationsReadOnly(t *testing.T) {

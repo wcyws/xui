@@ -109,6 +109,9 @@ func StartController(ctx context.Context, controller *Controller) (resultErr err
 			if err := controller.networkTuning.RecoverInterrupted(childCtx); err != nil {
 				return startControllerError(err)
 			}
+			if err := controller.networkTuning.RecoverInterruptedRouteTuning(childCtx); err != nil {
+				return startControllerError(err)
+			}
 		}
 		if controller.commandTemplates != nil {
 			if err := controller.commandTemplates.RecoverInterrupted(childCtx); err != nil {

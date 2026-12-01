@@ -193,7 +193,7 @@ func parseEligibilityReceipt(raw []byte, request policy.EligibilityRequest) (*po
 		return fail()
 	}
 	if r := data.Enforcement; r != nil {
-		if r.NodeID != request.NodeID || r.RevisionID == "" || r.CoreType != "xray" {
+		if r.NodeID != request.NodeID || r.RevisionID == "" || !supportsTrafficExecution(r.CoreType) {
 			return fail()
 		}
 	}

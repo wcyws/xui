@@ -82,6 +82,21 @@ export interface TaskRecord {
   updated_at: string;
 }
 
+export interface RecoveryTarget {
+  host: string;
+  ssh_port: number;
+  credential_id: string;
+  credential_updated_at: string;
+  trust_version: string;
+}
+export interface PasswordPolicyState {
+  download?: { target?: RecoveryTarget; reason?: string; latest?: TaskRecord };
+  original: TaskRecord | null;
+  latest: TaskRecord | null;
+  can_continue: boolean;
+  reason?: string;
+}
+
 /** Production persistent log, with an exact decimal int64 cursor. */
 export interface TaskLogRecord {
   task_id: string;
@@ -798,12 +813,18 @@ export interface CloneNodeResult {
   node_policy: NodeQuotaPolicy | null;
 }
 export interface SSHTestResult { dns: boolean; connect: boolean; auth: boolean; command: boolean; uname: string; os_release: string }
+export interface EditAuthInput { trust_version?: string; host: string; ssh_port: number; credential_id: string; credential_updated_at: string; password?: string }
+export interface EditAuthCheck {
+  source: 'saved' | 'provided';
+  method: 'publickey' | 'password';
+  status: 'verified' | 'unreachable' | 'not_offered' | 'rejected' | 'additional_auth_required' | 'handshake_failed' | 'not_required' | 'command_failed';
+}
 export interface HostKeyCandidate { endpoint: string; algorithm: string; fingerprint: string }
 export interface SSHTrust { endpoint: string | null; algorithm: string; fingerprint: string; version: string; confirmed: boolean }
 export interface SSHTrustRequired { type: 'ssh_trust_confirmation_required'; node_id: string; trusted: SSHTrust; observed: HostKeyCandidate }
 export interface ConfirmHostKeyInput extends HostKeyCandidate { expected_version: string }
 export interface HostKeyConfirmation { node_id: string; trusted: SSHTrust }
-export interface BootstrapInput { node_release: string; core: { type: 'xray'; version: string; api_address: string }; retry_of?: string }
+export interface BootstrapInput { node_release: string; core: { type: 'xray' | 'sing-box'; version: string; api_address: string }; retry_of?: string }
 
 export interface NodeDDInput {
   os_version: '12' | '13';
@@ -1011,7 +1032,16 @@ export interface SavedXrayOnline {
  node_id: string; source: 'xray.stats.GetAllOnlineUsers'; revision_id: string;
  core_type: 'xray'; core_version: string; observed_at: string; client_ids: string[];
 }
+export interface SavedSingBoxInstanceTraffic {
+ node_id: string; source: 'sing-box.clash.connections'; core_version: string; observed_at: string;
+ upload_bytes: string; download_bytes: string;
+}
+export interface SavedSingBoxRuntime {
+ node_id: string; source: 'sing_box'; core_version: string;
+}
 export interface SavedObservation {
+ sing_box_instance_traffic?: SavedSection<SavedSingBoxInstanceTraffic | null> | null;
+ sing_box_runtime?: SavedSection<SavedSingBoxRuntime | null>;
  xray_online?: SavedSection<SavedXrayOnline | null> | null;
  node_id: string; received_at: string; schema_version: string; request_id: string;
  system: SavedSection<SavedSystem>; xray: SavedSection<SavedXray>;
@@ -1036,6 +1066,94 @@ export interface ClientObservation {
 export type SystemUpgradeMode = 'upgrade' | 'dist-upgrade';
 
 export type NetworkTuningPreset = 'bbr-fq-tfo';
+
+export const routeTuningKeys = [
+  'net.core.default_qdisc', 'net.ipv4.tcp_congestion_control',
+  'net.ipv4.tcp_wmem', 'net.ipv4.tcp_rmem', 'net.core.wmem_max', 'net.core.rmem_max',
+  'net.ipv4.tcp_notsent_lowat', 'net.ipv4.tcp_mtu_probing', 'net.ipv4.tcp_slow_start_after_idle',
+] as const;
+export type RouteTuningSettings = Record<typeof routeTuningKeys[number], string>;
+export type RouteTuningMode = 'direct' | 'proxy' | 'dnat';
+export type RouteTuningWindow = { kind: 'small' | 'large' | 'unlimited' | 'unknown' } | { kind: 'exact'; bytes: number };
+export interface RouteTuningHop { rtt_ms: number; loss_percent: number }
+export interface RouteTuningNode { node_id: string; port_mbps: number; memory_mib: number; congestion: 'bbr' | 'cubic' }
+export interface RouteTuningInput {
+  mode: RouteTuningMode;
+  client_mbps: number;
+  client_window: RouteTuningWindow;
+  first_hop: RouteTuningHop;
+  server: RouteTuningNode;
+  second_hop?: RouteTuningHop;
+  relay?: RouteTuningNode;
+}
+
+export type RouteTuningDirection = 'client_to_server' | 'client_to_relay' | 'relay_to_server' | 'end_to_end';
+export type RouteTuningRateSource = 'client' | 'relay' | 'server';
+export interface RouteTuningLink extends RouteTuningHop {
+  direction: RouteTuningDirection;
+  mbps: number;
+  bandwidth_limits: RouteTuningRateSource[];
+  bdp_bytes: number;
+}
+export interface RouteTuningBuffer {
+  link: RouteTuningDirection;
+  bdp_bytes: number;
+  max_bytes: number;
+  limit: 'bdp' | 'memory' | 'maximum' | 'minimum';
+}
+export interface RouteTuningTarget {
+  node_id: string;
+  alias: string;
+  address: string;
+  role: 'relay' | 'server';
+  send: RouteTuningBuffer | null;
+  receive: RouteTuningBuffer | null;
+  settings: RouteTuningSettings | null;
+}
+export interface RouteTuningFile {
+  state: string;
+  content_base64: string | null;
+}
+export interface RouteTuningRestorePlan {
+  preview_id: string;
+  original_task_id: string;
+  node_id: string;
+  alias: string;
+  address: string;
+  original_address: string;
+  settings: RouteTuningSettings;
+  persistence_path: string;
+  original_file: RouteTuningFile;
+}
+export interface RouteTuningObservation {
+  observed_at: string;
+  kernel_release: string | null;
+  values: Record<typeof routeTuningKeys[number], string | null>;
+  complete: boolean;
+}
+export interface RouteTuningResult {
+  node_id: string;
+  alias: string;
+  address: string;
+  original_task_id?: string;
+  settings: RouteTuningSettings;
+  outcome: 'queued' | 'applied' | 'restored' | 'failed' | 'partial' | 'unknown';
+  exit_code: number | null;
+  before: RouteTuningObservation | null;
+  after: RouteTuningObservation | null;
+  persistence: { path: string; status: string; before: RouteTuningFile | null; after: RouteTuningFile | null };
+  error_code?: string;
+}
+export interface RouteTuningPlan {
+  preview_id: string;
+  mode: RouteTuningMode;
+  client_window: RouteTuningWindow;
+  window_max_mbps: number | null;
+  links: RouteTuningLink[];
+  targets: RouteTuningTarget[];
+  persistence_path: string;
+}
+
 
 export interface CleanupPackageID { name: string; architecture: string }
 export interface CleanupSelection { services: string[]; packages: CleanupPackageID[] }
@@ -1252,8 +1370,38 @@ export interface RelayMutation {
 }
 
 export interface CoreVersion { version: string; tag: string; source_commit: string; prerelease: boolean; release_id: number }
-export interface CoreVersions { versions: CoreVersion[]; read_at: string }
-export interface OfficialCoreVersions { repository: 'XTLS/Xray-core'; versions: { tag: string; prerelease: boolean; published_at: string; supported: boolean }[]; read_at: string }
+export type VersionedCore = 'xray' | 'sing-box';
+export interface InstalledCoreFile {
+  path: string;
+  source: 'versioned' | 'loaded_xray';
+  expected_version: string | null;
+  actual_version: string | null;
+  state: 'verified' | 'missing' | 'unconfirmed';
+  sha256: string | null;
+}
+export interface InstalledCoreFiles {
+  node_id: string;
+  core: VersionedCore;
+  architecture: 'amd64' | 'arm64';
+  read_at: string;
+  files: InstalledCoreFile[];
+  legacy_xray_path: { state: 'resolved'; path: string } | { state: 'unconfirmed'; path: null } | null;
+}
+export interface CoreServiceLogs {
+  node_id: string;
+  core: VersionedCore;
+  unit: 'xray.service' | 'sing-box.service';
+  read_at: string;
+  content: string;
+}
+export interface CoreVersions {
+  versions: CoreVersion[];
+  read_at: string;
+  bootstrap?: Record<string, { node_release: string; available: boolean }>;
+  management_update?: { node_release: string; source_node_release: string };
+  management_updates?: { node_release: string; source_node_release: string; core_version: string }[];
+}
+export interface OfficialCoreVersions { repository: 'XTLS/Xray-core' | 'SagerNet/sing-box'; versions: { tag: string; prerelease: boolean; published_at: string; supported: boolean }[]; read_at: string }
 
 /** Latest successfully registered central attempt; historical facts, not current execution. */
 export interface ClientSync {

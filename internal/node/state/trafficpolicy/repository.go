@@ -58,7 +58,8 @@ type NodeUsageModeProvider interface {
 // Repository binds a caller-owned, already-open and migrated Node state DB.
 // It does not open, migrate, configure, or close the database.
 type Repository struct {
-	db *sql.DB
+	db            *sql.DB
+	singBoxPolicy bool
 }
 
 var _ TrafficCollectionPolicyProvider = (*Repository)(nil)
@@ -67,6 +68,12 @@ var _ NodeUsageModeProvider = (*Repository)(nil)
 // NewRepository binds db without taking ownership of its lifecycle.
 func NewRepository(db *sql.DB) *Repository {
 	return &Repository{db: db}
+}
+
+// NewSingBoxRepository reads the same stored policy using the Node's
+// configured sing-box protocol vocabulary. It does not change the wire.
+func NewSingBoxRepository(db *sql.DB) *Repository {
+	return &Repository{db: db, singBoxPolicy: true}
 }
 
 // ReplaceCurrentTrafficPolicy validates and atomically replaces the singleton
@@ -79,6 +86,17 @@ func (r *Repository) ReplaceCurrentTrafficPolicy(ctx context.Context, policy con
 	if r.db == nil {
 		return replaceFailure("dependencies", errors.New("database must not be nil"))
 	}
+	return replaceCurrentTrafficPolicy(ctx, r.db, policy)
+}
+
+// ReplaceCurrentTrafficPolicyTx joins the running configuration commit.
+func (r *Repository) ReplaceCurrentTrafficPolicyTx(ctx context.Context, tx *sql.Tx, policy contractpolicy.TrafficPolicyDocument) error {
+	return replaceCurrentTrafficPolicy(ctx, tx, policy)
+}
+
+func replaceCurrentTrafficPolicy(ctx context.Context, db interface {
+	ExecContext(context.Context, string, ...any) (sql.Result, error)
+}, policy contractpolicy.TrafficPolicyDocument) error {
 	if err := policy.Validate(); err != nil {
 		return invalidPolicyFailure(EventCurrentTrafficPolicyReplace, replaceOperation, "validation", err)
 	}
@@ -87,7 +105,7 @@ func (r *Repository) ReplaceCurrentTrafficPolicy(ctx context.Context, policy con
 	if err != nil {
 		return replaceFailure("encode", err)
 	}
-	if _, err := r.db.ExecContext(ctx, replaceCurrentTrafficPolicySQL, policy.NodeUsageMode, policyJSON); err != nil {
+	if _, err := db.ExecContext(ctx, replaceCurrentTrafficPolicySQL, policy.NodeUsageMode, policyJSON); err != nil {
 		return replaceFailure("write", err)
 	}
 	return nil
@@ -145,7 +163,12 @@ func (r *Repository) readCurrentPolicy(ctx context.Context, full bool) (contract
 	}
 
 	var policy contractpolicy.TrafficPolicyDocument
-	if err := json.Unmarshal([]byte(rawPolicy.String), &policy); err != nil {
+	if r.singBoxPolicy {
+		policy, err = contractpolicy.DecodeSingBoxMatchedPolicy([]byte(rawPolicy.String))
+	} else {
+		err = json.Unmarshal([]byte(rawPolicy.String), &policy)
+	}
+	if err != nil {
 		return contractpolicy.TrafficPolicyDocument{}, invalidPolicyFailure(
 			EventCurrentTrafficPolicyRead,
 			operation,

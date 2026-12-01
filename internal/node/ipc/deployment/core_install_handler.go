@@ -5,9 +5,9 @@ import (
 	"encoding/json"
 	"errors"
 	"github.com/wcyws/xui/internal/contracts/command"
+	catalog "github.com/wcyws/xui/internal/contracts/coreversions"
 	derrors "github.com/wcyws/xui/internal/contracts/errors"
 	"github.com/wcyws/xui/internal/node/slots"
-	"github.com/wcyws/xui/internal/node/xray"
 	"reflect"
 	"runtime"
 )
@@ -15,9 +15,9 @@ import (
 const CommandCoreInstall = "core.install"
 
 type coreInstallRequest struct {
-	Plan         xray.CoreInstallPlan `json:"plan"`
-	Archive      string               `json:"archive"`
-	Architecture string               `json:"architecture"`
+	Plan         catalog.InstallPlan `json:"plan"`
+	Archive      string              `json:"archive"`
+	Architecture string              `json:"architecture"`
 }
 
 func NewCoreInstallHandler(nodeID string) command.Handler {
@@ -31,13 +31,14 @@ func NewCoreInstallHandler(nodeID string) command.Handler {
 			return nil, coreInstallError(err)
 		}
 		p := input.Plan
-		expected, err := xray.BuildCoreInstallPlan(nodeID, p.Version)
+		coreType := p.TargetCore()
+		expected, err := catalog.BuildInstallPlan(nodeID, coreType, p.Version)
 		if err != nil || !reflect.DeepEqual(expected, p) || input.Architecture != runtime.GOARCH {
 			return nil, coreInstallError(errors.New("frozen Core install plan mismatch"))
 		}
 		asset := p.Assets[input.Architecture]
-		receipt := xray.CoreInstallReceipt{NodeID: nodeID, CoreType: "xray", Version: p.Version, ReleaseID: p.ReleaseID, SourceCommit: p.SourceCommit, PlanID: p.PlanID, Phase: "verify_archive", Outcome: "failed", Architecture: &input.Architecture}
-		result, installErr := slots.InstallCore(ctx, slots.CoreInstallInput{Type: "xray", Version: p.Version, Archive: input.Archive, ArchiveSHA256: asset.ArchiveSHA256, BinarySHA256: asset.BinarySHA256})
+		receipt := catalog.InstallReceipt{NodeID: nodeID, CoreType: coreType, Version: p.Version, ReleaseID: p.ReleaseID, SourceCommit: p.SourceCommit, PlanID: p.PlanID, Phase: "verify_archive", Outcome: "failed", Architecture: &input.Architecture}
+		result, installErr := slots.InstallCore(ctx, slots.CoreInstallInput{Type: coreType, Version: p.Version, Archive: input.Archive, ArchiveSHA256: asset.ArchiveSHA256, BinarySHA256: asset.BinarySHA256})
 		if result.ArchiveSHA256 != "" {
 			receipt.ArchiveSHA256 = &result.ArchiveSHA256
 		}

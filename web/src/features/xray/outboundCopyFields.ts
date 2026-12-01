@@ -14,7 +14,7 @@ export const isCopyProtocol = (row: ProxyOutbound) => {
 export function readCopySource(row: ProxyOutbound) {
   if (row.protocol === 'vless') { readVLESSUpstreamObjects(row); return row; }
   if (!isCopyProtocol(row) || !isObject(row[row.protocol])) {
-    throw new Error('Selected source protocol configuration must be an object.');
+    throw new Error('所选来源协议配置必须是对象。');
   }
   return row;
 }

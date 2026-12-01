@@ -3,7 +3,7 @@ import type { DraftExportAttachment, DraftExportFormat, DraftImportFormat } from
 import type { CommandPreset, CommandPresetInput, CommandPresetDelete } from './types';
 import type { CFXHTTPPreset, CFXHTTPPresetInput, HostnameBindingInput } from '../features/certificates/types';
 import type { DNSRecords, DNSUpsertInput } from './types';
-import type { CoreVersions, OfficialCoreVersions } from './types';
+import type { CoreServiceLogs, CoreVersions, InstalledCoreFiles, OfficialCoreVersions, VersionedCore } from './types';
 import type { WARPImportInput, WARPParameters } from './types';
 import type { RelayView, RelayCreate, RelayConnection, RelayMutation } from './types';
 import type { CloudflareProvider, CreateCloudflareProvider, CertificateHostname, CreateCertificateHostname, CertificateProfile, CreateCertificateProfile, CertificateStatus } from './types';
@@ -12,7 +12,7 @@ import type { NodeScopeHistory, NodeScopeHistoryQuery } from './types';
 import type { NodeResourceHistory, NodeResourceHistoryQuery } from './types';
 import type { NodeTrafficHistory, NodeTrafficHistoryQuery } from './types';
 import type { NodeHealthCard, ProbeRecord, ProbeSelection } from './types';
-import type { NetworkTuningPreset, SystemUpgradeMode } from './types';
+import type { NetworkTuningPreset, RouteTuningInput, RouteTuningPlan, RouteTuningRestorePlan, SystemUpgradeMode } from './types';
 import type { CleanupSelection, CleanupRequest, CleanupPlan } from './types';
 import type { ClientObservation, ClientCycle, ClientSync } from './types';
 import type { SavedNodeDetail } from './types';
@@ -41,7 +41,7 @@ import type { Result } from './errors';
 import type {
   RealityKeyPair,
   RealityShortID,
-  CredentialView, CredentialDeleteReport, NodeDeleteReport, CredentialUpdatePatch, CreateCredentialInput, CreateNodeInput, NodeUpdatePatch, CreatedNode, SSHTestResult, ConfirmHostKeyInput, HostKeyConfirmation, BootstrapInput,
+  CredentialView, CredentialDeleteReport, NodeDeleteReport, CredentialUpdatePatch, CreateCredentialInput, CreateNodeInput, NodeUpdatePatch, CreatedNode, EditAuthInput, EditAuthCheck, SSHTestResult, ConfirmHostKeyInput, HostKeyConfirmation, BootstrapInput,
   NodeTraffic, NodeQuotaPolicy, ClientTraffic, ClientTrafficPolicy, NodeQuotaPatch, ClientTrafficPatch, NodeQuotaSave, ClientTrafficSave,
   CreateClientInput, GlobalClient, ClientPatch, ClientUpdate, ClientDeleteReport, AssignClientInput, NodeClientBinding, NodeClientBindingPatch,
   CopyOutboundInput, CopyOutboundResult, CopyInboundInput, CopyInboundResult, RevisionSummary, DraftView, DraftPatch, NodeDraft, DraftValidation, DraftCompilation, DraftDiff,
@@ -52,7 +52,7 @@ import type {
   NodeDetail,
   NodeSummary,
   Task,
-  TaskRecord,
+  TaskRecord, PasswordPolicyState, RecoveryTarget,
 	TaskLogRecord,
   TaskLogEntry,
   XrayConfigSnapshot,
@@ -78,9 +78,11 @@ export interface ApiClient {
   exportNodeDraft(nodeId: string, signal?: AbortSignal, format?: DraftExportFormat): Promise<Result<DraftExportAttachment>>;
   bindHostnameToInbound(nodeId: string, inboundId: string, input: HostnameBindingInput): Promise<Result<NodeDraft>>;
   buildCFXHTTPPreset(nodeId: string, input: CFXHTTPPresetInput, signal?: AbortSignal): Promise<Result<CFXHTTPPreset>>;
-  getCoreVersions(): Promise<Result<CoreVersions>>;
-  getOfficialCoreVersions(): Promise<Result<OfficialCoreVersions>>;
-  installCore(nodeId: string, version: string): Promise<Result<TaskRecord>>;
+  getCoreVersions(core?: VersionedCore, purpose?: 'bootstrap'): Promise<Result<CoreVersions>>;
+  getOfficialCoreVersions(core?: VersionedCore): Promise<Result<OfficialCoreVersions>>;
+  getInstalledCoreFiles(nodeId: string, core: VersionedCore): Promise<Result<InstalledCoreFiles>>;
+  installCore(nodeId: string, version: string, core?: VersionedCore): Promise<Result<TaskRecord>>;
+  updateNodeManagement(nodeId: string, nodeRelease: string): Promise<Result<TaskRecord>>;
   listRelays(): Promise<Result<RelayView[]>>;
   createRelay(input: RelayCreate): Promise<Result<RelayMutation>>;
   updateRelay(id: string, patch: Partial<RelayConnection>): Promise<Result<RelayMutation>>;
@@ -152,8 +154,13 @@ export interface ApiClient {
   updateCredential(id: string, patch: CredentialUpdatePatch): Promise<Result<CredentialView>>;
   updateNode(nodeId: string, patch: NodeUpdatePatch): Promise<Result<CreatedNode>>;
   deleteNode(nodeId: string): Promise<Result<NodeDeleteReport>>;
+  getPasswordPolicy(nodeId: string): Promise<Result<PasswordPolicyState>>;
+  continueDownload(nodeId: string, afterTaskId: string, target: RecoveryTarget, password: string): Promise<Result<TaskRecord>>;
+  continuePasswordPolicy(nodeId: string, afterTaskId: string): Promise<Result<TaskRecord>>;
+  onboardNode(ip: string, password: string): Promise<Result<TaskRecord>>;
   createNode(input: CreateNodeInput): Promise<Result<CreatedNode>>;
   cloneNode(sourceId: string, input: CloneNodeInput): Promise<Result<CloneNodeResult>>;
+  verifyNodeAuth(nodeId: string, input: EditAuthInput): Promise<Result<EditAuthCheck[]>>;
   testNodeSSH(nodeId: string): Promise<Result<SSHTestResult>>;
   confirmHostKey(nodeId: string, input: ConfirmHostKeyInput): Promise<Result<HostKeyConfirmation>>;
   bootstrapNode(nodeId: string, input: BootstrapInput): Promise<Result<TaskRecord>>;
@@ -162,10 +169,15 @@ export interface ApiClient {
   getNodeDetail(id: string): Promise<Result<SavedNodeDetail>>;
   listNodes(): Promise<Result<NodeSummary[]>>;
   listAvailableKernels(nodeId: string): Promise<Result<KernelPackage[]>>;
+  getCoreServiceLogs(nodeId: string, core: VersionedCore): Promise<Result<CoreServiceLogs>>;
   installKernel(nodeId: string, selection: KernelPackage): Promise<Result<TaskRecord>>;
   getKernelDefault(nodeId: string): Promise<Result<KernelDefaultState>>;
   setDefaultKernel(nodeId: string, selection: KernelDefaultSelection): Promise<Result<TaskRecord>>;
   applyNetworkTuning(nodeId: string, preset: NetworkTuningPreset): Promise<Result<TaskRecord>>;
+  previewRouteTuning(input: RouteTuningInput, signal?: AbortSignal): Promise<Result<RouteTuningPlan>>;
+  applyRouteTuning(nodeId: string, input: RouteTuningInput, previewId: string): Promise<Result<TaskRecord>>;
+  previewRouteRestore(nodeId: string, taskId: string, signal?: AbortSignal): Promise<Result<RouteTuningRestorePlan>>;
+  restoreRouteTuning(nodeId: string, taskId: string, previewId: string): Promise<Result<TaskRecord>>;
   prepareProviderCleanup(nodeId: string, selection: CleanupSelection, signal?: AbortSignal): Promise<Result<CleanupPlan>>;
   removeProviderBloat(nodeId: string, request: CleanupRequest): Promise<Result<TaskRecord>>;
   listCommandTemplates(): Promise<Result<CommandTemplate[]>>;

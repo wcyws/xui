@@ -14,11 +14,14 @@ import (
 	"path/filepath"
 	"runtime"
 	"slices"
+	"strconv"
 	"strings"
 	"time"
 
 	"github.com/wcyws/xui/internal/contracts/command"
+	catalog "github.com/wcyws/xui/internal/contracts/coreversions"
 	"github.com/wcyws/xui/internal/node/install"
+	"github.com/wcyws/xui/internal/node/singbox"
 	"github.com/wcyws/xui/internal/node/slots"
 	"github.com/wcyws/xui/internal/node/state/core"
 	"github.com/wcyws/xui/internal/node/state/counters"
@@ -99,11 +102,36 @@ func runManagedBootstrap(ctx context.Context, in managedInput) (out managedRecei
 			}
 		}
 	}()
+	if _, ok := catalog.LookupManagementUpdate(xnodeVersion); ok {
+		return out, errors.New("this CLI release is reserved for managed Node updates")
+	}
 	if os.Geteuid() != 0 {
 		return out, errors.New("bootstrap requires root")
 	}
-	if in.Core.Type != "xray" || (in.Core.Version != "26.7.28" && in.Core.Version != "26.9.9") || in.NodeID == "" || in.NodeRelease == "" || !json.Valid(in.CoreConfig) {
+	isSingBox := in.Core.Type == singbox.Type
+	tag, _ := catalog.BootstrapNodeRelease(in.Core.Type, in.Core.Version)
+	eligible := catalog.AllowsBootstrapNodeRelease(in.Core.Type, in.Core.Version, in.NodeRelease, in.RetryOf != "")
+	legacyReinstall := in.Core.Type == catalog.Xray && in.Core.Version == "26.9.9"
+	if legacyReinstall {
+		eligible = catalog.AllowsUnpairedBootstrapNodeRelease(in.NodeRelease)
+	}
+	if !eligible || in.NodeID == "" || in.NodeRelease == "" || !json.Valid(in.CoreConfig) {
 		return out, errors.New("invalid explicit bootstrap input")
+	}
+	if isSingBox {
+		expected, configErr := singbox.ManagementConfig(in.Core.APIAddress)
+		if configErr != nil || !bytes.Equal(expected, in.CoreConfig) {
+			return out, errors.New("invalid sing-box cold management configuration")
+		}
+	}
+	coreInstall := slots.CoreInstallInput{Type: in.Core.Type, Version: in.Core.Version, Archive: in.CoreArchive, ArchiveSHA256: in.CoreArchiveSHA256}
+	// Releases tied to an exact Node tag also pin both native Core digests.
+	if tag != "" {
+		asset, ok := catalog.LookupAsset(in.Core.Type, in.Core.Version, runtime.GOARCH)
+		if !ok || in.CoreArchiveSHA256 != asset.ArchiveSHA256 {
+			return out, errors.New("asset_digest_mismatch")
+		}
+		coreInstall.BinarySHA256 = asset.BinarySHA256
 	}
 	agentConfig, err := install.MarshalAgentConfig(install.AgentConfigInput{CoreType: in.Core.Type, APIAddress: in.Core.APIAddress})
 	if err != nil {
@@ -135,7 +163,12 @@ func runManagedBootstrap(ctx context.Context, in managedInput) (out managedRecei
 	}
 	out.CompletedActions = append(out.CompletedActions, "verified-assets")
 	out.Phase = "probe"
-	owner, err := install.BeginBootstrap("", in.TaskID, in.RetryOf, in.NodeID, in.PlanID)
+	coreUnit := "xray.service"
+	if isSingBox {
+		coreUnit = singbox.Unit
+	}
+	extraPaths := install.BootstrapCorePaths(in.Core.Type, in.Core.Version)
+	owner, err := install.BeginBootstrap("", in.TaskID, in.RetryOf, in.NodeID, in.PlanID, extraPaths...)
 	if err != nil {
 		return out, err
 	}
@@ -168,7 +201,7 @@ func runManagedBootstrap(ctx context.Context, in managedInput) (out managedRecei
 			out.Outcome = "unknown"
 		}
 	}()
-	if err := checkStoppedServices(ctx, owner); err != nil {
+	if err := checkStoppedServices(ctx, owner, isSingBox); err != nil {
 		return out, err
 	}
 	if owner.StateInitialized {
@@ -189,7 +222,7 @@ func runManagedBootstrap(ctx context.Context, in managedInput) (out managedRecei
 		return out, err
 	}
 	out.CompletedActions = append(out.CompletedActions, "installed-cli")
-	installed, err := slots.InstallCore(ctx, slots.CoreInstallInput{Type: in.Core.Type, Version: in.Core.Version, Archive: in.CoreArchive, ArchiveSHA256: in.CoreArchiveSHA256})
+	installed, err := slots.InstallCore(ctx, coreInstall)
 	if err != nil {
 		return out, err
 	}
@@ -242,9 +275,56 @@ func runManagedBootstrap(ctx context.Context, in managedInput) (out managedRecei
 	}
 	out.Phase = "core"
 	provider := xray.NewRuntimeStatusProvider()
+	startCore := provider.StartConfiguredCore
+	readBoot := provider.GetXrayBootID
+	var singBoxStartup singbox.Runtime
+	if isSingBox {
+		observeManagement := func(ctx context.Context) (singbox.Runtime, error) {
+			// Full observation reads the installed executable and verifies the live API.
+			verifyCtx, cancel := context.WithTimeout(ctx, 20*time.Second)
+			defer cancel()
+			observed, err := singbox.Observe(verifyCtx, in.Core.APIAddress)
+			if err == nil && observed.Version != in.Core.Version {
+				return singbox.Runtime{}, errors.New("sing-box runtime does not match the bootstrap Core version")
+			}
+			return observed, err
+		}
+		startCore = func(ctx context.Context, c xray.ConfiguredCore) (xray.RuntimeStatus, error) {
+			installer := install.NewUnitInstaller()
+			if err := installer.BindSingBoxService(c.Binary, c.ConfigPath); err != nil {
+				return xray.RuntimeStatus{}, err
+			}
+			if err := exec.CommandContext(ctx, "systemctl", "start", singbox.Unit).Run(); err != nil {
+				return xray.RuntimeStatus{}, err
+			}
+			// Type=simple does not wait for the management API to become ready.
+			probeCtx, cancel := context.WithTimeout(ctx, 10*time.Second)
+			defer cancel()
+			for {
+				err := singbox.Probe(probeCtx, in.Core.APIAddress)
+				if err == nil {
+					break
+				}
+				if probeCtx.Err() != nil {
+					return xray.RuntimeStatus{}, err
+				}
+				time.Sleep(50 * time.Millisecond)
+			}
+			observed, err := observeManagement(ctx)
+			if err != nil {
+				return xray.RuntimeStatus{}, err
+			}
+			singBoxStartup = observed
+			return xray.RuntimeStatus{PID: observed.PID}, nil
+		}
+		readBoot = func(ctx context.Context) (string, error) {
+			observed, err := observeManagement(ctx)
+			return observed.BootID, err
+		}
+	}
 	// The wrapper marks the irreversible boundary before calling the actual
 	// binder/start provider. Configuration failures remain safely retryable.
-	runtime := initialStart{provider: provider, owner: owner}
+	runtime := initialStart{start: startCore, unit: coreUnit, owner: owner}
 	started, startErr := slots.InstallInitialCore(ctx, runtime, slots.InitialCoreInput{CoreType: in.Core.Type, Core: xray.ConfiguredCore{Binary: installed.Binary, ConfigPath: "/etc/xui/core/config.json"}, Config: in.CoreConfig})
 	if started.Check.Started && started.Check.ExitCode == 0 {
 		out.CompletedActions = append(out.CompletedActions, "core-checked")
@@ -265,19 +345,24 @@ func runManagedBootstrap(ctx context.Context, in managedInput) (out managedRecei
 		return out, startErr
 	}
 	out.Outcome = "unknown" // Every subsequent failed/missing receipt may be running.
-	out.CoreBootID, err = provider.GetXrayBootID(ctx)
-	if err != nil {
-		return out, err
-	}
-	out.CoreConfigSHA256, err = install.FileSHA256("/etc/xui/core/config.json")
-	if err != nil {
-		return out, err
+	if isSingBox {
+		out.CoreBootID = singBoxStartup.BootID
+		out.CoreConfigSHA256 = singBoxStartup.ConfigSHA256
+	} else {
+		out.CoreBootID, err = readBoot(ctx)
+		if err != nil {
+			return out, err
+		}
+		out.CoreConfigSHA256, err = install.FileSHA256("/etc/xui/core/config.json")
+		if err != nil {
+			return out, err
+		}
 	}
 	if out.CoreConfigSHA256 != shaText(in.CoreConfig) {
 		return out, errors.New("Core config changed")
 	}
 	out.Phase = "start"
-	if err := exec.CommandContext(ctx, "systemctl", "enable", "xray.service", "xnode-agent.service").Run(); err != nil {
+	if err := exec.CommandContext(ctx, "systemctl", "enable", coreUnit, "xnode-agent.service").Run(); err != nil {
 		return out, err
 	}
 	out.CompletedActions = append(out.CompletedActions, "services-enabled")
@@ -330,7 +415,7 @@ func runManagedBootstrap(ctx context.Context, in managedInput) (out managedRecei
 	out.CompletedActions = append(out.CompletedActions, "fresh-snapshot")
 	out.Snapshot = snapshot.Data
 	out.SnapshotRequestID = envelope.RequestID
-	boot, err := provider.GetXrayBootID(ctx)
+	boot, err := readBoot(ctx)
 	if err != nil {
 		return out, err
 	}
@@ -352,8 +437,9 @@ func runManagedBootstrap(ctx context.Context, in managedInput) (out managedRecei
 }
 
 type initialStart struct {
-	provider *xray.RuntimeStatusProvider
-	owner    *install.BootstrapOwnership
+	start func(context.Context, xray.ConfiguredCore) (xray.RuntimeStatus, error)
+	unit  string
+	owner *install.BootstrapOwnership
 }
 
 func (s initialStart) StartConfiguredCore(ctx context.Context, c xray.ConfiguredCore) (xray.RuntimeStatus, error) {
@@ -361,11 +447,11 @@ func (s initialStart) StartConfiguredCore(ctx context.Context, c xray.Configured
 	if err := s.owner.Save(); err != nil {
 		return xray.RuntimeStatus{}, err
 	}
-	status, startErr := s.provider.StartConfiguredCore(ctx, c)
+	status, startErr := s.start(ctx, c)
 	// The original provider created this unit in our owned installation
 	// window. Keep a failed start's real result and record any generated unit;
 	// a missing unit after an earlier failure is not synthesized.
-	const unit = "/etc/systemd/system/xray.service"
+	unit := filepath.Join("/etc/systemd/system", s.unit)
 	if _, err := os.Lstat(unit); err == nil {
 		if err := os.Chmod(unit, 0644); err != nil {
 			return status, errors.Join(startErr, err)
@@ -406,8 +492,12 @@ func installVerifiedCLI(source, hash string) error {
 	}
 	return errors.Join(err, f.Close())
 }
-func checkStoppedServices(ctx context.Context, owner *install.BootstrapOwnership) error {
-	for _, unit := range []string{"xray.service", "xnode-agent.service"} {
+func checkStoppedServices(ctx context.Context, owner *install.BootstrapOwnership, isSingBox bool) error {
+	units := []string{"xray.service", "xnode-agent.service"}
+	if isSingBox {
+		units = append(units, singbox.Unit)
+	}
+	for _, unit := range units {
 		raw, err := exec.CommandContext(ctx, "systemctl", "is-active", unit).Output()
 		var exit *exec.ExitError
 		if !errors.As(err, &exit) || (exit.ExitCode() != 3 && exit.ExitCode() != 4) || (strings.TrimSpace(string(raw)) != "inactive" && strings.TrimSpace(string(raw)) != "failed") {
@@ -461,31 +551,40 @@ func verifyInitialState(nodeID string) error {
 	return nil
 }
 func verifyAgentExecutable(ctx context.Context) error {
-	raw, err := exec.CommandContext(ctx, "systemctl", "show", "xnode-agent.service", "--property=MainPID", "--value").Output()
+	_, actual, err := readAgentExecutable(ctx)
 	if err != nil {
 		return err
 	}
-	pid := strings.TrimSpace(string(raw))
-	if pid == "" || pid == "0" {
-		return errors.New("Agent not running")
-	}
-	actual, err := os.Stat("/proc/" + pid + "/exe")
-	if err != nil {
-		return err
-	}
-	installed, err := os.Stat("/usr/local/bin/xnode-agent")
+	installed, err := os.Stat(install.Layout{}.AgentBinaryPath())
 	if err != nil {
 		return err
 	}
 	if !os.SameFile(actual, installed) {
 		return errors.New("Agent executable mismatch")
 	}
-	argv, err := os.ReadFile("/proc/" + pid + "/cmdline")
-	if err != nil {
-		return err
-	}
-	if !bytes.Equal(argv, []byte("/usr/local/bin/xnode-agent\x00")) {
-		return errors.New("Agent arguments mismatch")
-	}
 	return nil
+}
+
+func readAgentExecutable(ctx context.Context) (int, os.FileInfo, error) {
+	raw, err := exec.CommandContext(ctx, "systemctl", "show", "xnode-agent.service", "--property=MainPID", "--value").Output()
+	if err != nil {
+		return 0, nil, err
+	}
+	pid, err := strconv.Atoi(strings.TrimSpace(string(raw)))
+	if err != nil || pid <= 0 {
+		return 0, nil, errors.New("Agent not running")
+	}
+	process := fmt.Sprintf("/proc/%d/", pid)
+	actual, err := os.Stat(process + "exe")
+	if err != nil {
+		return 0, nil, err
+	}
+	argv, err := os.ReadFile(process + "cmdline")
+	if err != nil {
+		return 0, nil, err
+	}
+	if !bytes.Equal(argv, []byte((install.Layout{}).AgentBinaryPath()+"\x00")) {
+		return 0, nil, errors.New("Agent arguments mismatch")
+	}
+	return pid, actual, nil
 }

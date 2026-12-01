@@ -5,6 +5,7 @@ import (
 	"encoding/base64"
 	"encoding/hex"
 	derrors "github.com/wcyws/xui/internal/contracts/errors"
+	"github.com/wcyws/xui/internal/xraymodel/compiler"
 	"net"
 	"net/url"
 	"strconv"
@@ -170,6 +171,26 @@ func uri(scheme, auth string, e PreparedEndpoint, q url.Values) string {
 
 // RenderVLESS uses the final selected member and effective transport parameters.
 func RenderVLESS(e PreparedEndpoint) (string, *Reason, error) {
+	if e.coreType == compiler.SingBoxCoreType {
+		query := url.Values{"encryption": {"none"}}
+		if reason := singBoxTransportQuery(e, query); reason != nil {
+			return "", reason, nil
+		}
+		var stream map[string]any
+		_, hasTLS := e.Final["tls"]
+		if hasTLS {
+			stream = map[string]any{"security": "tls"}
+		}
+		reason, err := tlsQuery(e, stream, query)
+		if err != nil || reason != nil {
+			return "", reason, err
+		}
+		// The fixed URI consumer trims SNI. Do not export a different name.
+		if hasTLS && strings.TrimSpace(e.Selection.TLS.ServerName) != e.Selection.TLS.ServerName {
+			return "", unsupported("selection.tls.server_name"), nil
+		}
+		return uri("vless", text(e.Member["uuid"]), e, query), nil, nil
+	}
 	encryption, network, reason := vlessProtocolParameters(e)
 	if reason != nil {
 		return "", reason, nil

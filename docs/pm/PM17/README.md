@@ -218,7 +218,7 @@ validator := drafts.NewValidationService(tx, storedrafts.NewRepository(db, tx), 
 report, err := validator.ValidateDraft(ctx, nodeID)
 ```
 
-必须已有持久 Draft。服务同一事务读取 Draft/PM04 身份，结束后复用协议投影并调用 BuildNodeIR；成功原样返回 `ir.ValidationReport{Valid,Findings}`，包含 provider 的 warning。配置失败返回 `Valid:false`、首个真实 finding 与原 error；读取/事务等运行失败返回零 report 与原 error。finding 含 severity/code/message/object_id/object_type/path；provider 的 `validation_code` 优先，明确的 inbound_id/outbound_id 薄映射对象，路径保持 provider 的 JSON-ish/UI field 表示。调用者必须处理 error，不能只看 report.Valid；不承诺全部错误聚合。缺 Profile 保留真实 resolver 错误，不编造来源。校验不运行 CompileNode、不保存/初始化、不推进 applied；成功不表示 Core/API/raw patch 或 Push 已通过。见 [F05 task](workers/c10-f05-validate-draft.md)。
+必须已有持久 Draft。服务同一事务读取 Draft/PM04 身份，结束后复用协议投影并调用 BuildNodeIR；成功原样返回 `ir.ValidationReport{Valid,Findings}`，包含 provider 的 warning。配置失败返回 `Valid:false`、首个真实 finding 与原 error；读取/事务等运行失败返回零 report 与原 error。finding 含 severity/code/message/object_id/object_type/path；provider 的 `validation_code` 优先，明确的 inbound_id/outbound_id 薄映射对象，路径保持 provider 的 JSON-ish/UI field 表示。调用者必须处理 error，不能只看 report.Valid；不承诺全部错误聚合。缺 Profile 保留真实 resolver 错误，不编造来源。Xray 校验不运行 CompileNode、不保存/初始化、不推进 applied；模型成功不表示 Core/API/raw patch 或 Push 已通过。sing-box 同次冻结后用原 renderer，非 TLS 保中心固定官方校验；[原 #2271/#2290](../PM07/workers/sing-box-2271.md#普通-raw-tls-已保存草稿目标节点官方校验-2290) 合法普通 RAW TLS 经生产 `ConfigureSingBoxNodeCheck(connectionManager)`，既有 C05-F04 在所选 Node 核已装固定官方 native 程序、将同次编译原字节交其实际校验。真实官方拒绝为 finding/valid=false，未能执行为零 report/503；原签名、旧 caller 不变，私钥/诊断不回传、不保存或应用。Compile/Frozen 仍纯读无 SSH。见 [原 F05 task](workers/c10-f05-validate-draft.md)。
 
 C02-F19 的 caller 装配形状（PM00 #1323 已复用同一 DB/transactor 和 Draft/Client repositories 生产接通）：
 
@@ -227,7 +227,7 @@ validator := drafts.NewValidationService(tx, storedrafts.NewRepository(db, tx), 
 mux.Handle("POST /api/v1/nodes/{id}/draft/validate", httpdrafts.NewValidateHandler(validator))
 ```
 
-请求 `{}`，只读已保存配置。200 common data 为 `ir.ValidationReport`；有配置错误时 `valid:false` 与首个 finding 原样返回，成功 warning 保留。`ok` 表示取得报告，不表示配置通过；无报告的读取/事务故障仍为 common error。直接 `HandleValidateDraft` 保留 provider/writer cause，不回显运行故障文本。接口不编译/保存/初始化/applied/Push，完整 wire 见 [F19 task](workers/c02-f19-validate-draft-http.md)。
+请求 `{}`，只读已保存配置。200 common data 为 `ir.ValidationReport`；有配置错误时 `valid:false` 与首个 finding 原样返回，成功 warning 保留。`ok` 表示取得报告，不表示配置通过；无报告的读取/事务故障仍为 common error。直接 `HandleValidateDraft` 保留 provider/writer cause，不回显运行故障文本。接口不改变草稿/初始化/applied/Push；Xray 为原模型、sing-box 按上述同次渲染及官方校验，无额外业务状态，完整 wire 见 [F19 task](workers/c02-f19-validate-draft-http.md)。
 
 F01 已由 C02-F17/#1294 消费，PM00 #1296 已接通 GET 的真实 HTTP/router/app：
 

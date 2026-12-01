@@ -7,6 +7,7 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"time"
 
 	"github.com/wcyws/xui/internal/contracts/command"
 	derrors "github.com/wcyws/xui/internal/contracts/errors"
@@ -14,6 +15,7 @@ import (
 	"github.com/wcyws/xui/internal/contracts/trafficpolicy"
 	"github.com/wcyws/xui/internal/node/cert"
 	"github.com/wcyws/xui/internal/node/metrics"
+	"github.com/wcyws/xui/internal/node/singbox"
 	stateslots "github.com/wcyws/xui/internal/node/state/slots"
 )
 
@@ -45,6 +47,7 @@ type snapshotSection[T any] struct {
 }
 
 type snapshotResponse struct {
+	SingBox             *snapshotSection[singbox.Runtime]                            `json:"sing_box,omitempty"`
 	CertificateAutonomy *snapshotSection[cert.AutonomyObservation]                   `json:"certificate_autonomy,omitempty"`
 	XrayOnline          *snapshotSection[metrics.XrayOnline]                         `json:"xray_online,omitempty"`
 	ManagementHealth    *snapshotSection[metrics.ManagementHealth]                   `json:"management_health,omitempty"`
@@ -56,6 +59,8 @@ type snapshotResponse struct {
 	RunningConfig       snapshotSection[*stateslots.RunningConfigState]              `json:"running_config"`
 	Traffic             snapshotSection[trafficcontract.TrafficContributionSnapshot] `json:"traffic"`
 	Certificates        snapshotSection[[]cert.CertificateSnapshot]                  `json:"certificates"`
+
+	SingBoxInstanceTraffic *snapshotSection[*singbox.InstanceTraffic] `json:"sing_box_instance_traffic,omitempty"`
 }
 
 // NewSnapshotHandler adapts the caller-owned Node snapshot service to the
@@ -74,15 +79,7 @@ func NewSnapshotHandler(provider NodeSnapshotProvider) command.Handler {
 		snapshot := provider.GetNodeSnapshot(ctx)
 		var confirmation *snapshotSection[metrics.RuntimeConfirmation]
 		if snapshot.RuntimeConfirmation != nil {
-			section := wireSnapshotSection(*snapshot.RuntimeConfirmation)
-			if snapshot.RuntimeConfirmation.Err != nil {
-				code := "runtime_confirmation.runtime_read_failed"
-				var safe *metrics.RuntimeConfirmationError
-				if errors.As(snapshot.RuntimeConfirmation.Err, &safe) {
-					code = safe.Error()
-				}
-				section.Error = &code
-			}
+			section := wireRuntimeConfirmation(*snapshot.RuntimeConfirmation)
 			confirmation = &section
 		}
 		var cycle *snapshotSection[trafficpolicy.NodeACycleObservation]
@@ -123,7 +120,27 @@ func NewSnapshotHandler(provider NodeSnapshotProvider) command.Handler {
 			}
 			autonomy = &section
 		}
+		var singBox *snapshotSection[singbox.Runtime]
+		if snapshot.SingBox != nil {
+			section := wireSnapshotSection(*snapshot.SingBox)
+			if section.Error != nil {
+				code := "sing_box.runtime_unavailable"
+				section.Error = &code
+			}
+			singBox = &section
+		}
+		var instanceTraffic *snapshotSection[*singbox.InstanceTraffic]
+		if snapshot.SingBoxInstanceTraffic != nil {
+			section := wireSnapshotSection(*snapshot.SingBoxInstanceTraffic)
+			if section.Error != nil {
+				code := "sing_box_instance_traffic.read_failed"
+				section.Error = &code
+				section.Value = nil
+			}
+			instanceTraffic = &section
+		}
 		response, err := json.Marshal(snapshotResponse{
+			SingBox:             singBox,
 			CertificateAutonomy: autonomy,
 			XrayOnline:          online,
 			ManagementHealth:    management,
@@ -135,12 +152,44 @@ func NewSnapshotHandler(provider NodeSnapshotProvider) command.Handler {
 			RunningConfig:       wireSnapshotSection(snapshot.RunningConfig),
 			Traffic:             wireSnapshotSection(snapshot.Traffic),
 			Certificates:        wireSnapshotSection(snapshot.Certificates),
+
+			SingBoxInstanceTraffic: instanceTraffic,
 		})
 		if err != nil {
 			return nil, err
 		}
 		return response, nil
 	}
+}
+
+// NewRuntimeConfirmationHandler uses the same owner and section as snapshot.
+func NewRuntimeConfirmationHandler(collect func(context.Context) (metrics.RuntimeConfirmation, error)) command.Handler {
+	return func(ctx context.Context, raw []byte) ([]byte, error) {
+		var request command.CommandRequest
+		var input map[string]json.RawMessage
+		if json.Unmarshal(raw, &request) != nil || json.Unmarshal(request.Payload, &input) != nil || input == nil || len(input) != 0 {
+			return nil, derrors.Invalid("runtime confirmation requires an empty object", "ipc.HandleRuntimeConfirmation")
+		}
+		start := time.Now()
+		value, err := collect(ctx)
+		section := wireRuntimeConfirmation(metrics.SnapshotSection[metrics.RuntimeConfirmation]{Value: value, Duration: time.Since(start), Err: err})
+		return json.Marshal(struct {
+			RuntimeConfirmation snapshotSection[metrics.RuntimeConfirmation] `json:"runtime_confirmation"`
+		}{RuntimeConfirmation: section})
+	}
+}
+
+func wireRuntimeConfirmation(section metrics.SnapshotSection[metrics.RuntimeConfirmation]) snapshotSection[metrics.RuntimeConfirmation] {
+	out := wireSnapshotSection(section)
+	if section.Err != nil {
+		code := "runtime_confirmation.runtime_read_failed"
+		var safe *metrics.RuntimeConfirmationError
+		if errors.As(section.Err, &safe) {
+			code = safe.Error()
+		}
+		out.Error = &code
+	}
+	return out
 }
 
 func wireSnapshotSection[T any](section metrics.SnapshotSection[T]) snapshotSection[T] {

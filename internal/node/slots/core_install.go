@@ -13,6 +13,9 @@ import (
 	"os/exec"
 	"path/filepath"
 	"strings"
+
+	catalog "github.com/wcyws/xui/internal/contracts/coreversions"
+	"github.com/wcyws/xui/internal/node/singbox"
 )
 
 // CoreInstallInput contains a previously selected official archive and its
@@ -36,7 +39,10 @@ type CoreInstallResult struct {
 
 func InstallCore(ctx context.Context, input CoreInstallInput) (CoreInstallResult, error) {
 	var out CoreInstallResult
-	if input.Type != "xray" || (input.Version != "26.7.28" && input.Version != "26.9.9") {
+	if input.Type == singbox.Type {
+		return installSingBox(ctx, input)
+	}
+	if _, supported := catalog.Lookup(catalog.Xray, input.Version); input.Type != catalog.Xray || !supported {
 		return out, errors.New("unsupported Core/version")
 	}
 	want, err := hex.DecodeString(input.ArchiveSHA256)
@@ -77,6 +83,20 @@ func InstallCore(ctx context.Context, input CoreInstallInput) (CoreInstallResult
 		return out, fmt.Errorf("%w: missing regular executable", ErrCoreArchiveInvalid)
 	}
 	dir := filepath.Join(input.Root, "/opt/xui/cores/xray", input.Version)
+	return publishCore(dir, "xray", out, input.BinarySHA256, entry.Open, func(candidate string) (string, error) {
+		version, err := exec.CommandContext(ctx, candidate, "version").Output()
+		if err != nil {
+			return "", fmt.Errorf("%w: %w", ErrCoreArchiveInvalid, err)
+		}
+		fields := strings.Fields(string(version))
+		if len(fields) < 2 || fields[0] != "Xray" || fields[1] != input.Version {
+			return "", ErrCoreVersionMismatch
+		}
+		return fields[1], nil
+	})
+}
+
+func publishCore(dir, name string, out CoreInstallResult, binaryHash string, open func() (io.ReadCloser, error), version func(string) (string, error)) (CoreInstallResult, error) {
 	if err := os.MkdirAll(dir, 0755); err != nil {
 		return out, err
 	}
@@ -85,7 +105,7 @@ func InstallCore(ctx context.Context, input CoreInstallInput) (CoreInstallResult
 		return out, err
 	}
 	defer os.Remove(candidate.Name())
-	reader, err := entry.Open()
+	reader, err := open()
 	if err != nil {
 		candidate.Close()
 		return out, fmt.Errorf("%w: %w", ErrCoreArchiveInvalid, err)
@@ -96,22 +116,18 @@ func InstallCore(ctx context.Context, input CoreInstallInput) (CoreInstallResult
 	if err := errors.Join(copyErr, closeErr); err != nil {
 		return out, fmt.Errorf("%w: %w", ErrCoreArchiveInvalid, err)
 	}
-	if input.BinarySHA256 != "" && hex.EncodeToString(hash.Sum(nil)) != input.BinarySHA256 {
+	if binaryHash != "" && hex.EncodeToString(hash.Sum(nil)) != binaryHash {
 		return out, ErrCoreArchiveInvalid
 	}
 	if err := os.Chmod(candidate.Name(), 0755); err != nil {
 		return out, err
 	}
-	version, err := exec.CommandContext(ctx, candidate.Name(), "version").Output()
+	actual, err := version(candidate.Name())
 	if err != nil {
-		return out, fmt.Errorf("%w: %w", ErrCoreArchiveInvalid, err)
+		return out, err
 	}
-	fields := strings.Fields(string(version))
-	if len(fields) < 2 || fields[0] != "Xray" || fields[1] != input.Version {
-		return out, ErrCoreVersionMismatch
-	}
-	out.ActualVersion = fields[1]
-	out.Binary = filepath.Join(dir, "xray")
+	out.ActualVersion = actual
+	out.Binary = filepath.Join(dir, name)
 	out.SHA256 = hex.EncodeToString(hash.Sum(nil))
 	existing, err := os.ReadFile(out.Binary)
 	if err == nil {

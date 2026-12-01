@@ -1,0 +1,26 @@
+services:
+  controller:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    platform: linux/amd64
+    entrypoint: ["/usr/local/bin/xui-compose-start"]
+    environment:
+      TZ: "${TZ:-Asia/Shanghai}"
+      XUI_CONTROLLER_DB_PATH: /data/controller.db
+      XUI_CONTROLLER_HTTP_BIND_ADDRESS: 0.0.0.0
+    volumes:
+      - ./data:/data
+    networks:
+      lan:
+        ipv4_address: "${MACVLAN_IPV4:?Set MACVLAN_IPV4 to a free static LAN address}"
+
+networks:
+  lan:
+    driver: macvlan
+    driver_opts:
+      parent: "${MACVLAN_PARENT:?Set MACVLAN_PARENT to the Docker host LAN interface}"
+    ipam:
+      config:
+        - subnet: "${MACVLAN_SUBNET:?Set MACVLAN_SUBNET to the LAN IPv4 CIDR}"
+          gateway: "${MACVLAN_GATEWAY:?Set MACVLAN_GATEWAY to the LAN IPv4 gateway}"

@@ -28,7 +28,7 @@ try {
     ] };
     response(catalog);
     assert.deepEqual(await restApiClient.listCommandTemplates(), { ok: true, value: catalog.templates });
-    assert.deepEqual(calls, [['/api/v1/system/command-templates', { method: 'GET' }]]);
+    assert.deepEqual(calls, [['/api/v1/system/command-templates', { method: 'GET', redirect: undefined }]]);
     response({ templates: [
       { ...catalog.templates[0], parameters: [{ ...catalog.templates[0].parameters[0], extra: true }, catalog.templates[0].parameters[1]] },
       catalog.templates[1],
@@ -125,15 +125,83 @@ try {
     globalThis.fetch = async (...args) => { calls.push(args); return new Response(JSON.stringify({ ok: true, request_id: 'core-list', data: versions })); };
     assert.deepEqual(await restApiClient.getCoreVersions(), { ok: true, value: versions });
     assert.equal(calls[0][0], '/api/v1/core/versions');
+    const singBox = { versions: [{ version: '1.14.4', tag: 'v1.14.4', source_commit: 'sing-box', prerelease: false, release_id: 421998786 }], read_at: versions.read_at };
+    globalThis.fetch = async (...args) => { calls.push(args); return new Response(JSON.stringify({ ok: true, request_id: 'core-list-sing-box', data: singBox })); };
+    assert.deepEqual(await restApiClient.getCoreVersions('sing-box'), { ok: true, value: singBox });
+    assert.equal(calls.at(-1)[0], '/api/v1/core/versions?core=sing-box');
+    const official = { repository: 'SagerNet/sing-box', versions: [
+      { tag: 'v1.15.0-alpha.13', prerelease: true, published_at: versions.read_at, supported: false },
+      { tag: 'v1.14.4', prerelease: false, published_at: versions.read_at, supported: true },
+    ], read_at: versions.read_at };
+    globalThis.fetch = async (...args) => { calls.push(args); return new Response(JSON.stringify({ ok: true, request_id: 'core-official-sing-box', data: official })); };
+    assert.deepEqual(await restApiClient.getOfficialCoreVersions('sing-box'), { ok: true, value: official });
+    assert.equal(calls.at(-1)[0], '/api/v1/core/versions/official?core=sing-box');
+    assert.equal((await restApiClient.getOfficialCoreVersions('xray')).ok, false);
     const task = { id: 'core-task', kind: 'node.core.install', node_id: 'worker/fir', payload: { version: '26.9.9' }, status: 'queued', phase: '', progress: 0, created_at: '2026-10-21T00:00:00Z', updated_at: '2026-10-21T00:00:00Z' };
     globalThis.fetch = async (...args) => { calls.push(args); return new Response(JSON.stringify({ ok: true, request_id: 'core-install', data: task }), { status: 202 }); };
     assert.deepEqual(await restApiClient.installCore(task.node_id, '26.9.9'), { ok: true, value: task });
     assert.equal(calls.at(-1)[0], '/api/v1/nodes/worker%2Ffir/core/install');assert.deepEqual(JSON.parse(calls.at(-1)[1].body), { version: '26.9.9' });
+    const singBoxTask = { ...task, payload: { core_type: 'sing-box', version: '1.14.4' } };
+    globalThis.fetch = async (...args) => { calls.push(args); return new Response(JSON.stringify({ ok: true, request_id: 'sing-box-install', data: singBoxTask }), { status: 202 }); };
+    assert.deepEqual(await restApiClient.installCore(task.node_id, '1.14.4', 'sing-box'), { ok: true, value: singBoxTask });
+    assert.equal(calls.at(-1)[0], '/api/v1/nodes/worker%2Ffir/core/install?core=sing-box');
+    assert.deepEqual(JSON.parse(calls.at(-1)[1].body), { version: '1.14.4' });
     globalThis.fetch = async () => new Response(JSON.stringify({ ok: true, request_id: 'bad-core', data: { ...task, node_id: 'other' } }), { status: 202 });
     assert.equal((await restApiClient.installCore(task.node_id, '26.9.9')).ok, false);
+
+    const installed = {
+      node_id: task.node_id, core: 'xray', architecture: 'amd64', read_at: versions.read_at,
+      files: [
+        { path: '/opt/xui/cores/xray/26.7.28/xray', source: 'versioned', expected_version: '26.7.28', actual_version: null, state: 'missing', sha256: null },
+        { path: '/opt/xui/cores/xray/26.9.9/xray', source: 'versioned', expected_version: '26.9.9', actual_version: '26.9.9', state: 'verified', sha256: 'c4ae6798c38e0e5343b192406746333cd0ba7ff3eb984f8c4b9939dcb68c3f8a' },
+      ],
+      legacy_xray_path: { state: 'unconfirmed', path: null },
+    };
+    const installedReply = data => new Response(JSON.stringify({ ok: true, request_id: 'installed-read', data }));
+    globalThis.fetch = async (...args) => { calls.push(args); return installedReply(installed); };
+    assert.deepEqual(await restApiClient.getInstalledCoreFiles(task.node_id, 'xray'), { ok: true, value: installed });
+    assert.deepEqual(calls.at(-1), ['/api/v1/nodes/worker%2Ffir/core/installed?core=xray', { method: 'GET', cache: 'no-store' }]);
+    const native = { ...installed, core: 'sing-box', files: [{ path: '/opt/xui/cores/sing-box/1.14.4/sing-box', source: 'versioned', expected_version: '1.14.4', actual_version: '1.14.4', state: 'verified', sha256: '1264361b5f8868c8768f7555d3e77e20118bf503c41ac08bb290a0d99056aa3a' }], legacy_xray_path: null };
+    globalThis.fetch = async (...args) => { calls.push(args); return installedReply(native); };
+    assert.deepEqual(await restApiClient.getInstalledCoreFiles(task.node_id, 'sing-box'), { ok: true, value: native });
+    assert.equal(calls.at(-1)[0], '/api/v1/nodes/worker%2Ffir/core/installed?core=sing-box');
+    for (const wrong of [
+      { ...installed, node_id: 'other' },
+      { ...installed, core: 'sing-box' },
+      { ...installed, files: [{ ...installed.files[0], actual_version: '26.7.28' }, installed.files[1]] },
+      { ...installed, files: [installed.files[0], { ...installed.files[1], actual_version: '26.11.9' }] },
+      { ...installed, legacy_xray_path: { state: 'resolved', path: '/opt/xui/legacy core/xray' } },
+      { ...installed, files: [] },
+    ]) {
+      globalThis.fetch = async () => installedReply(wrong);
+      assert.equal((await restApiClient.getInstalledCoreFiles(task.node_id, 'xray')).ok, false);
+    }
+    globalThis.fetch = async () => new Response(JSON.stringify({ ok: false, request_id: 'installed-unavailable', error: { code: 'UNAVAILABLE', message: '本次未能核验所选节点已安装文件。' } }), { status: 503 });
+    const unavailableInstalled = await restApiClient.getInstalledCoreFiles(task.node_id, 'xray');
+    assert.equal(unavailableInstalled.error.code, 'UNAVAILABLE');
+    assert.equal(unavailableInstalled.error.requestId, 'installed-unavailable');
+    for (const [module, name] of [['/src/api/unavailableApiClient.ts', 'unavailableApiClient'], ['/src/api/mockApiClient.ts', 'mockApiClient']]) {
+      const client = (await vite.ssrLoadModule(module))[name];
+      assert.equal((await client.getInstalledCoreFiles(task.node_id, 'xray')).ok, false);
+    }
+
+    const nodeId = 'observed-xray';
+    const at = versions.read_at;
+    const section = value => ({ value, duration_ns: '1', error: null });
+    const node = { id: nodeId, alias: 'node', host: 'localhost', ssh_port: 22, credential_id: 'cred', created_at: at, updated_at: at };
+    const online = { node_id: nodeId, source: 'xray.stats.GetAllOnlineUsers', revision_id: 'r-26119',
+      core_type: 'xray', core_version: '26.11.9', observed_at: at, client_ids: [] };
+    const observation = { node_id: nodeId, received_at: at, request_id: 'observed', schema_version: 'snapshot.xui/v1',
+      system: section({}), xray: section({}), running_config: section(null), runtime_confirmation: null, certificates: section([]),
+      traffic: section({ node: null, clients: [], inbounds: [], outbounds: [] }) };
+    for (const [coreVersion, accepted] of [['26.7.28', true], ['26.9.9', true], ['26.11.9', true], ['v26.11.9', false]]) {
+      globalThis.fetch = async () => new Response(JSON.stringify({ ok: true, request_id: 'node-online',
+        data: { node, observation: { ...observation, xray_online: section({ ...online, core_version: coreVersion }) }, read_at: at } }));
+      assert.equal((await restApiClient.getNodeDetail(nodeId)).ok, accepted);
+    }
   }
   if (process.env.XUI_CORE_UPDATE_ONLY === '1') {
-    console.log('Core update REST contract: PASS (exact paths/body/202/identity validation)');
+    console.log('Core versions REST contract: PASS (catalog/official/install and selected installed-file GET/no-store/state/identity)');
   } else if (process.env.XUI_WARP_ONLY === '1') {
     console.log('WARP REST contract: PASS (two exact POSTs, same-response typed values, safe error/request_id, abort and honest unavailable)');
   } else if (process.env.XUI_VLESS_TEMPLATES_ONLY === '1') {

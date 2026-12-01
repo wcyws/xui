@@ -1,7 +1,8 @@
+import { stateLabel } from '../components/taskLabels';
 /** Independent recent-task records page. */
 
 import { useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import type { TaskRecord } from '../api';
 import { useTaskRecords } from '../hooks/useApiData';
 import { useTaskEvents } from '../hooks/useTaskEvents';
@@ -17,35 +18,86 @@ export interface TasksPageViewProps {
   details?: React.ReactNode;
 }
 
-function TaskDetails({ task, onClose }: { task: TaskRecord; onClose: () => void }) {
+function asRecord(value: unknown): Record<string, unknown> | undefined {
+  if (value !== null && typeof value === 'object' && !Array.isArray(value)) {
+    return value as Record<string, unknown>;
+  }
+}
+
+function nonemptyString(value: unknown) {
+  return typeof value === 'string' && value.length > 0 ? value : undefined;
+}
+
+function recordedNodeAllowance(value: unknown, nodeId: string | null, running: string | undefined) {
+  const report = asRecord(value);
+  if (!nodeId || !running || report?.NodeID !== nodeId || report.RevisionID !== running || !Array.isArray(report.Recorded)) return;
+  for (const entry of report.Recorded) {
+    const row = asRecord(entry);
+    const scope = asRecord(row?.Scope);
+    if (scope?.Type === 'node' && scope.ID === nodeId && typeof row?.Allowed === 'boolean') return row.Allowed;
+  }
+}
+
+function PushTaskResult({ task }: { task: TaskRecord }) {
+  const payload = asRecord(task.payload);
+  const target = nonemptyString(payload?.revision_id);
+  const receipt = asRecord(payload?.receipt);
+  const requestId = nonemptyString(receipt?.request_id);
+  const data = asRecord(receipt?.data);
+  const failurePhase = nonemptyString(data?.failure_phase);
+  const apply = asRecord(data?.apply);
+  const matchesTask = task.node_id && apply?.nodeId === task.node_id &&
+    (!target || !apply.revisionId || apply.revisionId === target);
+  const running = matchesTask ? nonemptyString(apply.runningRevisionId) : undefined;
+  const allowed = recordedNodeAllowance(data?.enforcement, task.node_id, running);
+
   return (
-    <aside className="task-drawer" role="dialog" aria-label={`Task details ${task.id}`}>
+    <section aria-label="本次下发结果">
+      <h3>本次下发结果与节点回执</h3>
+      <dl className="kv task-details">
+        <dt>下发目标修订</dt><dd>{target ?? '未取得'}</dd>
+        <dt>节点回执请求 ID</dt><dd>{requestId ?? '未取得'}</dd>
+        {failurePhase ? <>
+          <dt>回执失败阶段</dt><dd>{stateLabel(failurePhase)}</dd>
+        </> : null}
+        <dt>当次实际运行修订</dt><dd>{running ?? '回执未确认'}</dd>
+        <dt>节点额度执行判断</dt><dd>{allowed === undefined ? '未取得匹配的节点级执行记录' : `${allowed ? '允许' : '限制'}（来自本次回执的节点级执行记录）`}</dd>
+      </dl>
+    </section>
+  );
+}
+
+function TaskDetails({ task, onClose, children }: { task: TaskRecord; onClose: () => void; children?: React.ReactNode }) {
+  return (
+    <aside className="task-drawer" role="dialog" aria-label={`任务详情 ${task.id}`}>
       <div className="panel__head">
-        <h2>Task details</h2>
+        <h2>任务详情</h2>
         <button className="link-button" type="button" onClick={onClose}>
-          Close
+          关闭
         </button>
       </div>
+      {task.kind === 'node.push' ? <PushTaskResult task={task} /> : null}
+      {children}
       <dl className="kv task-details">
-        <dt>id</dt>
+        <dt>任务 ID</dt>
         <dd className="mono">{task.id}</dd>
-        <dt>kind</dt>
-        <dd>{task.kind}</dd>
-        <dt>node_id</dt>
+        <dt>类型</dt>
+        <dd>{stateLabel(task.kind)}</dd>
+        <dt>节点 ID</dt>
         <dd>{task.node_id ?? '—'}</dd>
-        <dt>status</dt>
-        <dd>{task.status}</dd>
-        <dt>phase</dt>
-        <dd>{task.phase}</dd>
-        <dt>progress</dt>
+        <dt>状态</dt>
+        <dd>{stateLabel(task.status)}</dd>
+        <dt>阶段</dt>
+        <dd>{stateLabel(task.phase)}</dd>
+        <dt>进度</dt>
         <dd>{task.progress}</dd>
-        <dt>payload</dt>
+        <dt>任务数据</dt>
         <dd>
           <pre className="task-payload">{JSON.stringify(task.payload, null, 2)}</pre>
         </dd>
-        <dt>created_at</dt>
+        <dt>创建时间</dt>
         <dd>{task.created_at}</dd>
-        <dt>updated_at</dt>
+        <dt>更新时间</dt>
         <dd>{task.updated_at}</dd>
       </dl>
     </aside>
@@ -63,43 +115,43 @@ export function TasksPageView({
   return (
     <div className="page">
       <PageHeader
-        title="Tasks"
-        subtitle="Recent task records"
+        title="任务记录"
+        subtitle="查看最近的任务、执行阶段和持久化日志。"
         actions={
           <button className="link-button" type="button" onClick={onRefresh}>
-            Refresh
+            刷新
           </button>
         }
       />
 
-      {tasks.loading ? <Spinner label="Loading tasks…" /> : null}
-      {tasks.error ? <ErrorBlock error={tasks.error} title="Failed to load tasks" /> : null}
+      {tasks.loading ? <Spinner label="正在读取任务…" /> : null}
+      {tasks.error ? <ErrorBlock error={tasks.error} title="任务列表读取失败" /> : null}
 
       {tasks.data && tasks.data.length === 0 ? (
-        <EmptyState>No tasks recorded.</EmptyState>
+        <EmptyState>暂无任务记录。</EmptyState>
       ) : null}
 
       {tasks.data && tasks.data.length > 0 ? (
         <table className="task-table">
           <thead>
             <tr>
-              <th>Kind</th>
-              <th>Node</th>
-              <th>Status</th>
-              <th>Phase</th>
-              <th>Progress</th>
-              <th>Updated at</th>
-              <th>Created at</th>
+              <th>类型</th>
+              <th>节点</th>
+              <th>状态</th>
+              <th>阶段</th>
+              <th>进度</th>
+              <th>更新时间</th>
+              <th>创建时间</th>
               <th>ID</th>
             </tr>
           </thead>
           <tbody>
             {tasks.data.map((task) => (
               <tr key={task.id}>
-                <td>{task.kind}</td>
+                <td>{stateLabel(task.kind)}</td>
                 <td>{task.node_id ?? '—'}</td>
-                <td>{task.status}</td>
-                <td>{task.phase}</td>
+                <td>{stateLabel(task.status)}</td>
+                <td>{stateLabel(task.phase)}</td>
                 <td>{task.progress}</td>
                 <td>{task.updated_at}</td>
                 <td>{task.created_at}</td>
@@ -125,27 +177,32 @@ export function TasksPageView({
 
 function LiveTaskDetails({ taskId, onClose }: { taskId: string; onClose: () => void }) {
   const events = useTaskEvents(taskId);
+  const task = events.task;
   return (
-    <section className="task-live-details" aria-label={`Task events ${taskId}`}>
-      {events.task ? <TaskDetails task={events.task} onClose={onClose} /> :
-        <div className="panel__head"><h2>Task {taskId}</h2><button type="button" className="link-button" onClick={onClose}>Close</button></div>}
+    <section className="task-live-details" aria-label={`任务事件 ${taskId}`}>
+      {task ? <TaskDetails task={task} onClose={onClose}>
+        {task.kind === 'node.push' && task.node_id ? (
+          <p><Link className="link-button" to={`/nodes?detail=${encodeURIComponent(task.node_id)}`}>查看节点运行确认</Link></p>
+        ) : null}
+      </TaskDetails> :
+        <div className="panel__head"><h2>任务 {taskId}</h2><button type="button" className="link-button" onClick={onClose}>关闭</button></div>}
       <div className="task-log-panel">
-        <h2>Persistent task logs</h2>
-        {events.loading ? <Spinner label="Loading task events…" /> : null}
-        {events.error ? <ErrorBlock error={events.error} title="Task events read failed or disconnected" /> : null}
-        {events.error ? <button type="button" className="link-button" onClick={events.reconnect}>Reconnect</button> : null}
-        {!events.loading && !events.error && events.logs.length === 0 ? <EmptyState>No recorded logs on this page.</EmptyState> : null}
-        {events.ended ? <p>Task finished. Subscription closed.</p> : null}
-        {events.page ? <p>This page has reached its log limit.</p> : null}
+        <h2>任务日志</h2>
+        {events.loading ? <Spinner label="正在读取任务事件…" /> : null}
+        {events.error ? <ErrorBlock error={events.error} title="任务事件读取失败或连接已断开" /> : null}
+        {events.error ? <button type="button" className="link-button" onClick={events.reconnect}>重新连接</button> : null}
+        {!events.loading && !events.error && events.logs.length === 0 ? <EmptyState>本页暂无日志。</EmptyState> : null}
+        {events.ended ? <p>任务已结束，订阅已关闭。</p> : null}
+        {events.page ? <p>本页已达到日志数量上限。</p> : null}
         {events.logs.length > 0 ? <ol className="task-logs">
           {events.logs.map((log) => <li key={log.sequence} data-sequence={log.sequence}>
             <div className="task-log-meta"><time>{log.created_at}</time><span>#{log.sequence}</span><span>{log.stream}</span><span>{log.source}</span></div>
             <pre>{log.message}</pre>
           </li>)}
         </ol> : null}
-        {events.page ? <button type="button" className="link-button" onClick={events.nextPage}>Next log page</button> : null}
-        {events.page || events.ended ? <button type="button" className="link-button" onClick={events.replay}>Read from start</button> : null}
-        <p><a href={`?task_id=${encodeURIComponent(taskId)}`}>Open this task in a new browser</a></p>
+        {events.page ? <button type="button" className="link-button" onClick={events.nextPage}>下一页日志</button> : null}
+        {events.page || events.ended ? <button type="button" className="link-button" onClick={events.replay}>从头读取</button> : null}
+        <p><a href={`?task_id=${encodeURIComponent(taskId)}`}>在新窗口打开本任务</a></p>
       </div>
     </section>
   );

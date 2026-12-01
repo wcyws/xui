@@ -36,7 +36,7 @@ const (
 	// EventRouterBuilt identifies the single construction-time router log.
 	EventRouterBuilt = "HTTP_ROUTER_BUILT"
 
-	routerRouteCount = 108
+	routerRouteCount = 118
 )
 
 // Services is the caller-owned dependency bundle for BuildRouter. It contains
@@ -62,6 +62,7 @@ type Services struct {
 	NodeProber                 nodehttp.NodeProber
 	ProviderCleaner            systemopshttp.ProviderCleaner
 	NetworkTuner               systemopshttp.NetworkTuner
+	RouteTuner                 systemopshttp.RouteTuner
 	CustomCommandRunner        systemopshttp.CustomCommandRunner
 	CommandTemplates           systemopshttp.CommandTemplates
 	CommandPresets             *domainsystemops.CommandPresetService
@@ -79,7 +80,9 @@ type Services struct {
 	NodeDetailReader           nodehttp.NodeDetailReader
 	NodeTrafficReader          traffichttp.NodeTrafficReader
 	NodeTrafficResetter        traffichttp.NodeTrafficResetter
+	NodeOnboarder              bootstraphttp.NodeOnboarder
 	NodeBootstrapper           bootstraphttp.NodeBootstrapper
+	NodeManagementUpdater      bootstraphttp.NodeManagementUpdater
 	TrafficPolicy              traffichttp.PolicyService
 	ClientTrafficReader        traffichttp.ClientTrafficReader
 	ClientObservationReader    traffichttp.ClientObservationReader
@@ -112,11 +115,13 @@ type Services struct {
 	NodeUpdater                nodehttp.NodeUpdater
 	NodeDeleter                nodehttp.NodeDeleter
 	NodeSSHTester              nodehttp.NodeSSHTester
+	EditAuthTester             nodehttp.EditAuthTester
 	NodeHostKeyConfirmer       nodehttp.HostKeyConfirmer
 	TaskReader                 taskhttp.TaskReader
 	TaskLogReader              taskhttp.TaskLogReader
 	TaskListReader             taskhttp.TaskListReader
 	KernelListReader           systemopshttp.KernelListReader
+	CoreServiceLogReader       systemopshttp.CoreServiceLogReader
 	KernelInstaller            systemopshttp.KernelInstaller
 	KernelDefaultReader        systemopshttp.KernelDefaultReader
 	KernelDefaultSetter        systemopshttp.KernelDefaultSetter
@@ -152,6 +157,10 @@ func BuildRouter(services Services) http.Handler {
 	api.Handle("GET /api/v1/traffic/client-history", dashboardhttp.NewClientTrafficHistoryHandler(services.ClientTrafficHistoryReader))
 	api.Handle("GET /api/v1/nodes/{id}/system/services/remove", systemopshttp.NewProviderCleanupHandler(services.ProviderCleaner))
 	api.Handle("POST /api/v1/nodes/{id}/system/services/remove", systemopshttp.NewProviderCleanupHandler(services.ProviderCleaner))
+	api.Handle("POST /api/v1/system/route-tuning/preview", systemopshttp.NewRouteTuningPreviewHandler(services.RouteTuner))
+	api.Handle("POST /api/v1/nodes/{id}/system/route-tuning", systemopshttp.NewRouteTuningApplyHandler(services.RouteTuner))
+	api.Handle("GET /api/v1/nodes/{id}/system/route-tuning/{taskID}/restore", systemopshttp.NewRouteTuningRestorePreviewHandler(services.RouteTuner))
+	api.Handle("POST /api/v1/nodes/{id}/system/route-tuning/{taskID}/restore", systemopshttp.NewRouteTuningRestoreHandler(services.RouteTuner))
 	api.Handle("POST /api/v1/nodes/{id}/system/tuning", systemopshttp.NewNetworkTuningHandler(services.NetworkTuner))
 	templates := systemopshttp.NewCommandTemplateHandler(services.CommandTemplates)
 	api.HandleFunc("GET /api/v1/system/command-templates", templates.List)
@@ -196,8 +205,15 @@ func BuildRouter(services Services) http.Handler {
 	api.Handle("POST /api/v1/nodes/{id}/traffic/reset", traffichttp.NewNodeResetHandler(services.NodeTrafficResetter))
 	api.Handle("GET /api/v1/core/versions", coreversionshttp.NewHandler(services.CoreVersions, "versions"))
 	api.Handle("GET /api/v1/core/versions/official", coreversionshttp.NewHandler(services.CoreVersions, "official"))
+	api.Handle("GET /api/v1/nodes/{id}/core/installed", coreversionshttp.NewHandler(services.CoreVersions, "installed"))
 	api.Handle("POST /api/v1/nodes/{id}/core/install", coreversionshttp.NewHandler(services.CoreVersions, "install"))
+	api.Handle("POST /api/v1/nodes/onboard", bootstraphttp.NewOnboardingHandler(services.NodeOnboarder))
+	api.Handle("POST /api/v1/nodes/{id}/onboarding/download-recovery", bootstraphttp.NewDownloadRecoveryHandler(services.NodeOnboarder))
+	policyHandler := bootstraphttp.NewPasswordPolicyHandler(services.NodeOnboarder)
+	api.Handle("GET /api/v1/nodes/{id}/onboarding/password-policy", policyHandler)
+	api.Handle("POST /api/v1/nodes/{id}/onboarding/password-policy", policyHandler)
 	api.Handle("POST /api/v1/nodes/{id}/bootstrap", bootstraphttp.NewHandler(services.NodeBootstrapper))
+	api.Handle("POST /api/v1/nodes/{id}/management/update", bootstraphttp.NewManagementUpdateHandler(services.NodeManagementUpdater))
 	api.Handle("GET /api/v1/nodes/{id}/traffic-policy", traffichttp.NewPolicyHandler(services.TrafficPolicy, true))
 	api.Handle("PATCH /api/v1/nodes/{id}/traffic-policy", traffichttp.NewPolicyHandler(services.TrafficPolicy, true))
 	api.Handle("GET /api/v1/clients/{id}/traffic-policy", traffichttp.NewPolicyHandler(services.TrafficPolicy, false))
@@ -235,10 +251,12 @@ func BuildRouter(services Services) http.Handler {
 	api.Handle("PATCH /api/v1/nodes/{id}", nodehttp.NewUpdateHandler(services.NodeUpdater))
 	api.Handle("DELETE /api/v1/nodes/{id}", nodehttp.NewDeleteHandler(services.NodeDeleter))
 	api.Handle("POST /api/v1/nodes/{id}/test-ssh", nodehttp.NewTestSSHHandler(services.NodeSSHTester))
+	api.Handle("POST /api/v1/nodes/{id}/verify-auth", nodehttp.NewEditAuthHandler(services.EditAuthTester))
 	api.Handle("POST /api/v1/nodes/{id}/ssh-host-key/confirm", nodehttp.NewConfirmHostKeyHandler(services.NodeHostKeyConfirmer))
 	api.Handle("GET /api/v1/tasks", taskhttp.NewListHandler(services.TaskListReader))
 	api.Handle("GET /api/v1/tasks/{id}", taskhttp.NewHandler(services.TaskReader))
 	api.Handle("GET /api/v1/nodes/{id}/system/kernels", systemopshttp.NewHandler(services.KernelListReader))
+	api.Handle("GET /api/v1/nodes/{id}/system/core-logs", systemopshttp.CoreServiceLogsHandler(services.CoreServiceLogReader))
 	api.Handle("GET /api/v1/dashboard/nodes", dashboardhttp.NodeCardsHandler(services.NodeCards))
 	api.Handle("GET /api/v1/nodes/{id}/probe-selections", nodehttp.ProbeSelectionsHandler(services.NodeCards))
 	api.Handle("PUT /api/v1/nodes/{id}/probe-selections", nodehttp.ProbeSelectionsHandler(services.NodeCards))

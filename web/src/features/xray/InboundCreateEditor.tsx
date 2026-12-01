@@ -14,37 +14,37 @@ function CreateForm({ onCancel, onSubmit }: { onCancel: () => void; onSubmit: (i
   const incompatible = transport === 'ws' && security === 'reality';
   const valid = protocol !== '' && tag !== '' && portValid &&
     (protocol === 'hysteria2' || (transport !== '' && security !== '' && decryption !== '' && !incompatible));
-  return <div role="dialog" aria-label="Add inbound" className="inbound-xhttp-form">
-    <label>Protocol<select aria-label="New inbound protocol" value={protocol}
+  return <div role="dialog" aria-label="添加入站" className="inbound-xhttp-form">
+    <label>协议<select aria-label="新入站协议" value={protocol}
       onChange={(event) => setProtocol(event.target.value as typeof protocol)}>
-      <option value="">Select a protocol</option><option value="vless">VLESS</option><option value="hysteria2">Hysteria2</option>
+      <option value="">请选择协议</option><option value="vless">VLESS</option><option value="hysteria2">Hysteria2</option>
     </select></label>
-    <label>Tag<input aria-label="New inbound tag" value={tag} onChange={(event) => setTag(event.target.value)} /></label>
-    <label>Port<input aria-label="New inbound port" inputMode="numeric" value={port} onChange={(event) => setPort(event.target.value)} /></label>
-    {port !== '' && !portValid ? <p role="alert" className="draft-edit-error">Port must be an integer from 1 to 65535.</p> : null}
+    <label>标签<input aria-label="新入站标签" value={tag} onChange={(event) => setTag(event.target.value)} /></label>
+    <label>端口<input aria-label="新入站端口" inputMode="numeric" value={port} onChange={(event) => setPort(event.target.value)} /></label>
+    {port !== '' && !portValid ? <p role="alert" className="draft-edit-error">端口必须是 1 至 65535 的整数。</p> : null}
     {protocol === 'vless' ? <>
-      <label>Transport<select aria-label="New inbound transport" value={transport}
+      <label>传输方式<select aria-label="新入站传输方式" value={transport}
         onChange={(event) => setTransport(event.target.value as typeof transport)}>
-        <option value="">Select a transport</option><option value="raw">RAW</option><option value="xhttp">XHTTP</option>
+        <option value="">请选择传输方式</option><option value="raw">RAW</option><option value="xhttp">XHTTP</option>
         <option value="ws">WebSocket</option><option value="grpc">gRPC</option>
       </select></label>
-      <label>Security<select aria-label="New inbound security" value={security}
+      <label>安全设置<select aria-label="新入站安全设置" value={security}
         onChange={(event) => setSecurity(event.target.value as typeof security)}>
-        <option value="">Select security</option><option value="none">None</option><option value="tls">TLS</option><option value="reality">REALITY</option>
+        <option value="">请选择安全方式</option><option value="none">无</option><option value="tls">TLS</option><option value="reality">REALITY</option>
       </select></label>
-      {incompatible ? <p role="alert" className="draft-edit-error">WebSocket cannot use REALITY. Choose another transport or security.</p> : null}
-      <label>VLESS decryption<input aria-label="New inbound decryption" value={decryption} onChange={(event) => setDecryption(event.target.value)} /></label>
-      <p className="muted">Enter the protocol decryption value, for example none. This is separate from security and Client identity.</p>
-      <label>VLESS flow (optional)<input aria-label="New inbound flow" value={flow} onChange={(event) => setFlow(event.target.value)} /></label>
-      <p className="muted">Empty flow is omitted. The current Core supports xtls-rprx-vision; Compile does not establish network compatibility.</p>
-    </> : protocol === 'hysteria2' ? <p>Hysteria2 version 2 · Hysteria transport version 2 · TLS security (fixed).</p> : null}
+      {incompatible ? <p role="alert" className="draft-edit-error">WebSocket 不支持 REALITY。请选择其他传输或安全方式。</p> : null}
+      <label>VLESS 解密参数<input aria-label="新入站解密参数" value={decryption} onChange={(event) => setDecryption(event.target.value)} /></label>
+      <p className="muted">填写协议解密值，例如 none。该值与安全配置、客户端身份分别设置。</p>
+      <label>VLESS 流控（可选）<input aria-label="新入站流控" value={flow} onChange={(event) => setFlow(event.target.value)} /></label>
+      <p className="muted">流控留空会省略此字段。当前内核支持 xtls-rprx-vision，编译后仍需实际验证网络兼容性。</p>
+    </> : protocol === 'hysteria2' ? <p>固定使用 Hysteria2 版本 2、Hysteria 传输版本 2 和 TLS。</p> : null}
     <div className="draft-actions">
       <button type="button" disabled={!valid} onClick={() => {
         if (!valid) return;
         if (protocol === 'hysteria2') onSubmit({ protocol, tag, port: Number(port) });
         else if (transport !== '' && security !== '') onSubmit({ protocol, tag, port: Number(port), transport, security, decryption, flow });
-      }}>Add inbound to local Draft</button>
-      <button type="button" onClick={onCancel}>Cancel inbound creation</button>
+      }}>将入站加入本地草稿</button>
+      <button type="button" onClick={onCancel}>取消创建入站</button>
     </div>
   </div>;
 }
@@ -58,11 +58,11 @@ export function InboundCreateEditor({ inboundsText, disabled, onSubmit }: {
     catch (cause) { return cause instanceof Error ? cause.message : String(cause); }
   }, [inboundsText]);
   useEffect(() => { setOpened(null); }, [inboundsText, disabled]);
-  return <section className="inbound-xhttp" aria-label="Inbound creation">
-    <h3>Add inbound</h3>
-    <p className="muted">Add locally, unsaved. Complete the new inbound in the existing basic, transport, security and advanced forms, then Save Draft separately. Set listen and any default outbound in the basic form. After saving, associate an existing Global Client with this node and new inbound in Clients, save its Binding, then return here to Compile. Explicit Push applies saved state.</p>
-    {error ? <p role="alert" className="draft-edit-error">Cannot add inbound: {error} Original JSON is kept.</p> : null}
-    <button type="button" disabled={disabled || !!error} onClick={() => setOpened(inboundsText)}>Add inbound</button>
+  return <section className="inbound-xhttp" aria-label="创建入站">
+    <h3>添加入站</h3>
+    <p className="muted">先在本地添加入站，通过基础、传输、安全和高级表单补全设置，再保存草稿。监听地址与默认出站在基础设置中填写。保存后，到客户端页将已有身份绑定到此节点和新入站，再返回编译并手动下发。</p>
+    {error ? <p role="alert" className="draft-edit-error">无法添加入站： {error} 已保留原始 JSON。</p> : null}
+    <button type="button" disabled={disabled || !!error} onClick={() => setOpened(inboundsText)}>添加入站</button>
     {opened !== null && opened === inboundsText && !disabled && !error ? <CreateForm onCancel={() => setOpened(null)}
       onSubmit={(input) => { onSubmit(appendInbound(inboundsText, input)); setOpened(null); }} /> : null}
   </section>;

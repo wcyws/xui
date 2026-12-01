@@ -21,8 +21,8 @@ export function ClientSyncPanel({ clientId }: { clientId: string }) {
   const a = value?.last_attempt;
   const eligibility = (e: {eligible: boolean; reason: string; expires_at: string | null} | null) => e
     ? `${e.eligible ? '允许' : '拒绝'} · 原因 ${e.reason || '无'} · 到期 ${e.expires_at ?? '无到期'}` : '未知';
-  return <section className="panel" aria-label="Client B 最近同步尝试">
-    <h2>Client B 最近同步尝试 · {clientId}</h2>
+  return <section className="panel" aria-label="客户端额度 B 最近同步尝试">
+    <h2>客户端额度 B 最近同步尝试 · {clientId}</h2>
     <button type="button" disabled={pending} onClick={refresh}>刷新 B 同步尝试</button>
     {pending ? <Spinner label="读取 B 同步尝试" /> : null}
     {error ? <ErrorBlock error={error} title="同步尝试读取失败" /> : null}

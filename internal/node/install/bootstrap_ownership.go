@@ -9,6 +9,9 @@ import (
 	"os"
 	"path/filepath"
 	"syscall"
+
+	catalog "github.com/wcyws/xui/internal/contracts/coreversions"
+	"github.com/wcyws/xui/internal/node/singbox"
 )
 
 // BootstrapOwnership is an installation input/ownership record, never a
@@ -45,19 +48,41 @@ func BootstrapPaths() []string {
 	}
 }
 
-func BeginBootstrap(root, taskID, retryOf, nodeID, planID string) (*BootstrapOwnership, error) {
+// BootstrapCorePaths adds the paths required by the selected management Core.
+func BootstrapCorePaths(coreType, version string) []string {
+	if coreType == catalog.Xray {
+		// The base paths cover 26.7.28. The DD CLI checks 26.9.9 under the same lock.
+		if tag, _ := catalog.BootstrapNodeRelease(coreType, version); tag != "" {
+			return []string{filepath.Join("/opt/xui/cores/xray", version, "xray")}
+		}
+		return nil
+	}
+	if coreType != singbox.Type {
+		return nil
+	}
+	var paths []string
+	for _, release := range catalog.Releases(singbox.Type) {
+		if _, ok := catalog.BootstrapNodeRelease(singbox.Type, release.Version); ok {
+			paths = append(paths, singbox.BinaryPath("", release.Version))
+		}
+	}
+	paths = append(paths, "/opt/xui/cores/xray/26.9.9/xray", "/usr/bin/sing-box", "/usr/local/bin/sing-box")
+	for _, dir := range []string{"/etc/systemd/system", "/run/systemd/system", "/usr/lib/systemd/system", "/lib/systemd/system"} {
+		paths = append(paths, filepath.Join(dir, singbox.Unit), filepath.Join(dir, singbox.Unit+".d"))
+	}
+	return paths
+}
+
+func BeginBootstrap(root, taskID, retryOf, nodeID, planID string, additionalPaths ...string) (*BootstrapOwnership, error) {
 	if taskID == "" || nodeID == "" || planID == "" {
 		return nil, errors.New("missing installation identity")
 	}
-	lock, err := os.OpenFile(filepath.Join(root, "/run/xui-bootstrap.lock"), os.O_CREATE|os.O_RDWR, 0600)
+	lock, err := LockNodeInstallation(root)
 	if err != nil {
 		return nil, err
 	}
-	if err := syscall.Flock(int(lock.Fd()), syscall.LOCK_EX|syscall.LOCK_NB); err != nil {
-		lock.Close()
-		return nil, errors.New("bootstrap_in_progress")
-	}
-	out := &BootstrapOwnership{TaskID: taskID, NodeID: nodeID, PlanID: planID, Paths: BootstrapPaths(), Files: map[string]string{}, root: root, lock: lock}
+	paths := append(BootstrapPaths(), additionalPaths...)
+	out := &BootstrapOwnership{TaskID: taskID, NodeID: nodeID, PlanID: planID, Paths: paths, Files: map[string]string{}, root: root, lock: lock}
 	fail := func(err error) (*BootstrapOwnership, error) { out.Close(); return nil, err }
 	marker := filepath.Join(root, "/var/lib/xui/bootstrap-input.json")
 	data, err := os.ReadFile(marker)
@@ -74,7 +99,7 @@ func BeginBootstrap(root, taskID, retryOf, nodeID, planID string) (*BootstrapOwn
 		if out.Started {
 			return fail(errors.New("bootstrap_outcome_unknown: service start was attempted"))
 		}
-		for _, path := range BootstrapPaths() {
+		for _, path := range paths {
 			full := filepath.Join(root, path)
 			info, err := os.Lstat(full)
 			if os.IsNotExist(err) {
@@ -132,6 +157,19 @@ func BeginBootstrap(root, taskID, retryOf, nodeID, planID string) (*BootstrapOwn
 		return fail(err)
 	}
 	return out, nil
+}
+
+// LockNodeInstallation holds the existing installation lock until closed.
+func LockNodeInstallation(root string) (*os.File, error) {
+	lock, err := os.OpenFile(filepath.Join(root, "/run/xui-bootstrap.lock"), os.O_CREATE|os.O_RDWR, 0600)
+	if err != nil {
+		return nil, err
+	}
+	if err := syscall.Flock(int(lock.Fd()), syscall.LOCK_EX|syscall.LOCK_NB); err != nil {
+		lock.Close()
+		return nil, errors.New("bootstrap_in_progress")
+	}
+	return lock, nil
 }
 
 func (o *BootstrapOwnership) Close() {

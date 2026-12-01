@@ -4,8 +4,10 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	catalog "github.com/wcyws/xui/internal/contracts/coreversions"
 	derrors "github.com/wcyws/xui/internal/contracts/errors"
 	contracttask "github.com/wcyws/xui/internal/contracts/task"
+	"github.com/wcyws/xui/internal/controller/bootstrap"
 	"github.com/wcyws/xui/internal/controller/credentials"
 	"github.com/wcyws/xui/internal/controller/nodes"
 	"github.com/wcyws/xui/internal/controller/sshtransport"
@@ -49,12 +51,42 @@ type Service struct {
 func NewService(nodes NodeReader, runner Runner, creator *tasks.TaskCreator, store Store, dispatcher *tasks.Dispatcher, auth AuthResolver) *Service {
 	return &Service{nodes: nodes, runner: runner, creator: creator, store: store, dispatcher: dispatcher, auth: auth, client: &http.Client{Timeout: 10 * time.Second}}
 }
-func (s *Service) Versions(context.Context) (Versions, error) { return GetVersions(), nil }
-func (s *Service) Official(ctx context.Context) (OfficialVersions, error) {
-	return GetOfficialVersions(ctx, s.client)
+func (s *Service) Versions(_ context.Context, coreType string) (Versions, error) {
+	if catalog.Repository(coreType) == "" {
+		return Versions{}, derrors.New(derrors.CodeInvalid, "unsupported Core type")
+	}
+	return listVersions(coreType), nil
 }
-func (s *Service) Install(ctx context.Context, node, version string) (contracttask.Task, error) {
-	p, err := BuildPlan(node, version)
+func (s *Service) VersionsForBootstrap(ctx context.Context, coreType string) (Versions, error) {
+	versions, err := s.Versions(ctx, coreType)
+	if err != nil {
+		return versions, err
+	}
+	resolver := bootstrap.NewGitHubResolver()
+	versions.Bootstrap = make(map[string]BootstrapVersion)
+	for _, version := range versions.Versions {
+		tag, supported := catalog.BootstrapNodeRelease(coreType, version.Version)
+		if !supported {
+			continue
+		}
+		available := true
+		if tag != "" {
+			_, err := resolver.Resolve(ctx, tag)
+			available = err == nil
+		}
+		versions.Bootstrap[version.Version] = BootstrapVersion{NodeRelease: tag, Available: available}
+	}
+	return versions, nil
+}
+
+func (s *Service) Official(ctx context.Context, coreType string) (OfficialVersions, error) {
+	if catalog.Repository(coreType) == "" {
+		return OfficialVersions{}, derrors.New(derrors.CodeInvalid, "unsupported Core type")
+	}
+	return readOfficialVersions(ctx, s.client, coreType)
+}
+func (s *Service) Install(ctx context.Context, node, coreType, version string) (contracttask.Task, error) {
+	p, err := BuildPlan(node, coreType, version)
 	if err != nil {
 		return contracttask.Task{}, err
 	}
@@ -169,7 +201,7 @@ func (s *Service) HandleTask(ctx context.Context, t contracttask.Task) error {
 	return errors.Join(feedbackErr, persistErr)
 }
 func validReceipt(p Plan, r Result) bool {
-	if r.NodeID != p.NodeID || r.CoreType != "xray" || r.Version != p.Version || r.ReleaseID != p.ReleaseID || r.SourceCommit != p.SourceCommit || r.PlanID != p.PlanID {
+	if r.NodeID != p.NodeID || r.CoreType != p.TargetCore() || r.Version != p.Version || r.ReleaseID != p.ReleaseID || r.SourceCommit != p.SourceCommit || r.PlanID != p.PlanID {
 		return false
 	}
 	switch r.Phase {
@@ -198,7 +230,7 @@ func validReceipt(p Plan, r Result) bool {
 			return false
 		}
 		a := p.Assets[*r.Architecture]
-		return *r.ArchiveSHA256 == a.ArchiveSHA256 && *r.BinarySHA256 == a.BinarySHA256 && *r.ActualVersion == p.Version && *r.BinaryPath == filepath.Join("/opt/xui/cores/xray", p.Version, "xray") && (*r.Installed == (r.Outcome == "installed"))
+		return *r.ArchiveSHA256 == a.ArchiveSHA256 && *r.BinarySHA256 == a.BinarySHA256 && *r.ActualVersion == p.Version && *r.BinaryPath == filepath.Join("/opt/xui/cores", p.TargetCore(), p.Version, p.TargetCore()) && (*r.Installed == (r.Outcome == "installed"))
 	default:
 		return false
 	}

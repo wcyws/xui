@@ -147,6 +147,8 @@ func BuildController(deps Dependencies) (*Controller, error) {
 	patchService := domaindrafts.NewPatchService(draftRepository)
 	relayService := domainrelay.NewService(transactor, storerelay.NewRepository(deps.DB, transactor), draftRepository, clientRepository)
 	previewService := domaindrafts.NewPreviewService(transactor, draftRepository, clientRepository, relayService)
+	validationService := domaindrafts.NewValidationService(transactor, draftRepository, clientRepository, relayService)
+	validationService.ConfigureSingBoxNodeCheck(connectionManager)
 	registry := domaintasks.NewHandlerRegistry()
 	taskRunner := domaintasks.NewTaskRunner(taskRepository, registry)
 	dispatcher := domaintasks.NewDispatcher(taskRunner)
@@ -176,8 +178,23 @@ func BuildController(deps Dependencies) (*Controller, error) {
 	}
 	nodeReleaseResolver := domainbootstrap.NewGitHubResolver()
 	bootstrapService := domainbootstrap.NewService(nodeRepository, nodeReleaseResolver, connectionManager, domaintasks.NewTaskCreator(taskRepository), taskRepository, dispatcher)
+	credentialReader := domaincredentials.NewCredentialReader(repository)
+	bootstrapService.ConfigureOnboarding(onboardingAdmission{db: deps.DB, codec: deps.SecretCodec}, connectionManager, credentialReader, authResolver)
+	if err := registry.RegisterHandler(domainbootstrap.DownloadRecoveryKind, bootstrapService.HandleOnboarding); err != nil {
+		return nil, buildControllerError("onboarding_download_recovery", err)
+	}
+	if err := registry.RegisterHandler(domainbootstrap.PasswordPolicyKind, bootstrapService.HandlePasswordPolicy); err != nil {
+		return nil, buildControllerError("onboarding_password_policy", err)
+	}
+	if err := registry.RegisterHandler(domainbootstrap.OnboardingKind, bootstrapService.HandleOnboarding); err != nil {
+		return nil, buildControllerError("onboarding_handler", err)
+	}
+	bootstrapService.ConfigureManagementUpdate(hostKeyProvider, nodeReleaseResolver.ResolveManagementUpdate, connectionManager)
 	if err := registry.RegisterHandler(domainbootstrap.TaskKind, bootstrapService.HandleTask); err != nil {
 		return nil, buildControllerError("bootstrap_handler", err)
+	}
+	if err := registry.RegisterHandler(domainbootstrap.ManagementUpdateTaskKind, bootstrapService.HandleManagementUpdate); err != nil {
+		return nil, buildControllerError("management_update_handler", err)
 	}
 	coreVersions := domaincoreversions.NewService(nodeRepository, connectionManager, domaintasks.NewTaskCreator(taskRepository), taskRepository, dispatcher, authResolver)
 	if err := registry.RegisterHandler(domaincoreversions.TaskKind, coreVersions.HandleTask); err != nil {
@@ -207,7 +224,8 @@ func BuildController(deps Dependencies) (*Controller, error) {
 	policyService := domaintraffic.NewTransactionalPolicyService(trafficRepository, nodeRepository, clientRepository,
 		domaintraffic.NewNodeQuotaSynchronizer(connectionManager),
 		eligibilitySync, transactor)
-	exporter := domainexport.NewService(clientRepository, nodeRepository, domaintraffic.NewClientNodeReader(clientRepository, ledger), domaintraffic.NewClientEligibilityService(trafficRepository, ledger), policyService, domaindrafts.NewAppliedExportSourceReader(transactor, draftRepository, draftRepository), previewService, telemetry.NewNodeObservationReader(nodeRepository, connectionManager))
+	nodeObservations := telemetry.NewNodeObservationReader(nodeRepository, connectionManager)
+	exporter := domainexport.NewService(clientRepository, nodeRepository, domaintraffic.NewClientNodeReader(clientRepository, ledger), domaintraffic.NewClientEligibilityService(trafficRepository, ledger), policyService, domaindrafts.NewAppliedExportSourceReader(transactor, draftRepository, draftRepository), previewService, nodeObservations)
 	probeRepo := storesnapshots.NewRepository(deps.DB, transactor)
 	probePoller := telemetry.NewCompleteNodeSnapshotPoller(connectionManager, telemetry.NewNodeSnapshotStore(domaintraffic.NewContributionCoordinator(ledger, domaintraffic.NewRecordedEligibilitySynchronizer(domaintraffic.NewClientEligibilityService(trafficRepository, ledger), domaintraffic.NewClientNodeReader(clientRepository, ledger), connectionManager, trafficRepository))), probeRepo).WithManagementHealth(probeRepo).WithTrafficHistory(probeRepo)
 	nodeRecovery := backup.NewNodeRecoveryService(deps.DB, nodeRepository, clientRepository, connectionManager, probePoller, domaintraffic.NewClientEligibilityService(trafficRepository, ledger), domaintasks.NewTaskCreator(taskRepository), taskRepository, dispatcher, relayService)
@@ -221,7 +239,7 @@ func BuildController(deps Dependencies) (*Controller, error) {
 	if err := registry.RegisterHandler(domaindd.TaskKind, nodeDD.HandleTask); err != nil {
 		return nil, buildControllerError("dd_handler", err)
 	}
-	proxyProber := &telemetry.ProxyProber{Repository: probeRepo, Source: productionProbeSource(exporter)}
+	proxyProber := &telemetry.ProxyProber{Repository: probeRepo, Source: productionProbeSource(exporter, nodeObservations)}
 	nodeCards := &controllerdashboard.NodeCards{Nodes: nodeRepository, Snapshots: probeRepo, Probes: probeRepo, Candidates: productionProbeCandidates(transactor, nodeRepository, draftRepository, clientRepository)}
 	probeService := &domainnodes.ProbeService{Nodes: nodeRepository, Creator: domaintasks.NewTaskCreator(taskRepository), Store: taskRepository, Dispatcher: dispatcher, Check: func(ctx context.Context, id string) error {
 		_, managementErr := probePoller.PollNode(ctx, id)
@@ -243,6 +261,11 @@ func BuildController(deps Dependencies) (*Controller, error) {
 	networkTuning := domainsystemops.NewNetworkTuningService(nodeRepository, connectionManager, domaintasks.NewTaskCreator(taskRepository), taskRepository, dispatcher)
 	if err := registry.RegisterHandler(domainsystemops.NetworkTuningTaskKind, networkTuning.HandleTask); err != nil {
 		return nil, buildControllerError("network_tuning_handler", err)
+	}
+	for _, kind := range []string{domainsystemops.RouteTuningApplyKind, domainsystemops.RouteTuningRestoreKind} {
+		if err := registry.RegisterHandler(kind, networkTuning.HandleRouteTask); err != nil {
+			return nil, buildControllerError("route_tuning_handler", err)
+		}
 	}
 	commandTemplates := domainsystemops.NewCommandTemplateService(nodeRepository, repository, connectionManager, domaintasks.NewTaskCreator(taskRepository), taskRepository, dispatcher)
 	if err := registry.RegisterHandler(domainsystemops.CommandTemplateTaskKind, commandTemplates.HandleTask); err != nil {
@@ -287,6 +310,7 @@ func BuildController(deps Dependencies) (*Controller, error) {
 		NodeProber:                 probeService,
 		ProviderCleaner:            providerCleanup,
 		NetworkTuner:               networkTuning,
+		RouteTuner:                 networkTuning,
 		CustomCommandRunner:        customCommand,
 		CommandTemplates:           commandTemplates,
 		CommandPresets:             domainsystemops.NewCommandPresetService(storesystemops.NewCommandPresetRepository(deps.DB, transactor)),
@@ -307,7 +331,9 @@ func BuildController(deps Dependencies) (*Controller, error) {
 		NodeTrafficReader:          nodeTraffic,
 		NodeTrafficResetter:        nodeReset,
 		CoreVersions:               coreVersions,
+		NodeOnboarder:              bootstrapService,
 		NodeBootstrapper:           bootstrapService,
+		NodeManagementUpdater:      bootstrapService,
 		TrafficPolicy:              policyService,
 		ClientTrafficReader:        domaintraffic.NewClientTrafficReader(clientRepository, ledger),
 		ClientTrafficHistoryReader: controllerdashboard.NewClientTrafficHistoryReader(ledger),
@@ -323,7 +349,7 @@ func BuildController(deps Dependencies) (*Controller, error) {
 		ClientDeleter:              domainclients.NewClientDeleter(transactor, clientRepository),
 		ClientAssigner:             domainclients.NewClientAssigner(clientRepository),
 		ClientUnassigner:           domainclients.NewClientUnassigner(clientRepository),
-		CredentialReader:           domaincredentials.NewCredentialReader(repository),
+		CredentialReader:           credentialReader,
 		CredentialListReader:       domaincredentials.NewCredentialListReader(repository),
 		CredentialCreator:          domaincredentials.NewCredentialCreator(repository, deps.SecretCodec),
 		CredentialUpdater:          domaincredentials.NewCredentialUpdaterWithChanges(repository, deps.SecretCodec, credentialChanges),
@@ -332,7 +358,7 @@ func BuildController(deps Dependencies) (*Controller, error) {
 		DraftPatcher:               patchService,
 		RevisionLister:             domaindrafts.NewRevisionListService(draftRepository),
 		DraftResetter:              domaindrafts.NewResetService(draftRepository, patchService),
-		DraftValidator:             domaindrafts.NewValidationService(transactor, draftRepository, clientRepository, relayService),
+		DraftValidator:             validationService,
 		DraftCompiler:              previewService,
 		DraftDiffer:                domaindrafts.NewDiffService(previewService, draftRepository),
 		NodePusher:                 pushService,
@@ -348,10 +374,12 @@ func BuildController(deps Dependencies) (*Controller, error) {
 		NodeTrafficHistoryReader:   controllerdashboard.NewNodeTrafficHistoryReader(nodeRepository, probeRepo, telemetry.ProjectTrafficSample),
 		NodeHostKeyConfirmer:       domainnodes.NewHostKeyConfirmer(nodeRepository, connectionManager, connectionManager),
 		NodeSSHTester:              domainnodes.NewNodeSSHTester(nodeSSHRunAdapter{manager: connectionManager}, connectionManager),
+		EditAuthTester:             sshtransport.EditAuthTester{Manager: connectionManager, Credentials: repository, OnReview: bootstrapService.RecordAuthReview},
 		TaskReader:                 domaintasks.NewTaskReader(taskRepository),
 		TaskLogReader:              taskRepository,
 		TaskListReader:             controllerdashboard.NewRecentTaskReader(taskLister),
 		KernelListReader:           kernelList,
+		CoreServiceLogReader:       domainsystemops.NewCoreServiceLogReader(connectionManager),
 		DashboardSummaryReader:     deps.DashboardSummaryReader,
 		SPA:                        deps.SPA,
 	}

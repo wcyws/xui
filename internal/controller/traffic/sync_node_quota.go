@@ -87,7 +87,7 @@ func parseNodeQuotaReceipt(raw []byte, request policy.NodeQuotaRequest) (*policy
 		return fail()
 	}
 	if r := data.Enforcement; r != nil {
-		if r.NodeID != request.NodeID || r.RevisionID == "" || r.CoreType != "xray" {
+		if r.NodeID != request.NodeID || r.RevisionID == "" || !supportsTrafficExecution(r.CoreType) {
 			return fail()
 		}
 	}
@@ -127,9 +127,13 @@ func parseNodeQuotaReceipt(raw []byte, request policy.NodeQuotaRequest) (*policy
 	}
 	if r := data.Recovery; r != nil && r.Enforcement != nil {
 		e := r.Enforcement
-		if e.NodeID != request.NodeID || e.RevisionID == "" || e.CoreType != "xray" || r.Restored && (!e.Complete || e.CoreBootID == "") {
+		if e.NodeID != request.NodeID || e.RevisionID == "" || !supportsTrafficExecution(e.CoreType) || r.Restored && (!e.Complete || e.CoreBootID == "") {
 			return fail()
 		}
 	}
 	return &data, *envelope.OK, nil
+}
+
+func supportsTrafficExecution(coreType string) bool {
+	return coreType == "xray" || coreType == "sing-box"
 }

@@ -1,5 +1,30 @@
 # PM00 — Controller Platform, Store Core & Task Runtime
 
+## 当前任务 · 固定 Compose 中文中心 #2318
+
+PM00 直属 SUPERVISOR，是从双核源码到管理员实际操作的集成人。管理员从固定项目 build，设 LAN 地址和时区，在另一台 LAN 设备打开容器 IP 的 80 端口。在页面首次输入节点 IP 和密码，中心验证新的管理密钥；以后通过同一节点回访，编辑地址、端口或密码，并从中文 UI 手动运行 DD、按线路预览和应用 TCP、导出备份及预检恢复。双核心的配置、实际下发、代理与来源修订均随整套中心验收。[主任务](https://github.com/wcyws/xui/issues/2318) · [用户原话](../../archive/2026-11-21_USER_RESUME_AUTONOMY.md#11-月-29-日上午的部署接入与持久化)
+
+固定 Compose 与持久化已合入 [PR #2321](https://github.com/wcyws/xui/pull/2321)。源自 .38 的双核与 main 的 Dashboard、探针界面在 `bbb397e3` 合成。PM 在两代 NAS 容器与独立 LAN 浏览器核过同一数据、节点凭据与真实 SSH。原首段 Worker 已验收归档。[构建与重建实证](workers/macvlan-compose.md)
+
+在第二份配对中，空 Debian 12 完成 Xray 26.11.9 与节点组件 v0.1.7-pm07.3 的安装。原接入在 SSH 重新监听前连接遭拒，原 Task `835ed836` 记录密码策略 restored。管理员后来单独继续收紧，`953240e9` 通过新连接确认原专用钥可用，独立客户端用先前有效的密码只得到公钥方式。容器重建及新浏览器免输入回访已实测。编辑认证在固定版本 `4829475c` 验证了同一 Debian 更改 IP/端口、明确确认变更指纹、原钥读回及改回原端点后的回访。[首次接入和显式收紧](https://github.com/wcyws/xui/issues/2322#issuecomment-7250362106) · [编辑与回访](https://github.com/wcyws/xui/issues/2324#issuecomment-7250595532)
+
+第一份配对保留了两类下载失败。旧 Task `ea229c4a` 缺少接入时的原凭据 ID 和公钥指纹，管理页可回看详情、编辑和复核，继续安装实际返回 409，无 SSH 或新 Task。另一个新 Node `332c3564` 的首接 `112d2f7d` 在同一事务保存了原绑定，随后真实下载失败。管理员核对两种认证后另点继续，`068f7628` 沿原计划和原专用钥完成目标自下载、校验、安装、新 SSH 验钥、收紧及免输回访。两项现场使用固定 `b0860eee` 的测试镜像和临时 LAN 映射。[旧失败](https://github.com/wcyws/xui/issues/2326#issuecomment-7251114235) · [新操作与还场](https://github.com/wcyws/xui/issues/2326#issuecomment-7251235813)
+
+首库 System 有三份独立记录。10,266 B 同文件预检后取消，包内来源与构建源码有差异。10,267 B 来源核准后明确恢复一次，`c001176e` 已装库，终态 failed/partial，两节点贡献 unknown。默认 Compose 从 `3ca844e6` 构建后下载 11,169 B 并选回同一文件预检，来源修订、库摘要及两行密文验证均吻合。[预检取消](https://github.com/wcyws/xui/issues/2318#issuecomment-7250737939) · [明确恢复](https://github.com/wcyws/xui/issues/2318#issuecomment-7250856952) · [默认 Compose 预检](https://github.com/wcyws/xui/issues/2318#issuecomment-7251043832)
+
+同节点恢复与 Compose 来源修订在 `0bd6ee2f` 集成。[部署说明](CONTROLLER_DEPLOYMENT.md#从源码构建-macvlan-中心)给出固定源码取得和管理页操作。手动 TCP 已在固定 `6ce9aff4` 的两台节点上逐端验证应用、按原 Task 恢复和还场；`5e3ff143` 的内嵌页面已核同节点中文纠正提示及零写、八个原任务的类别和阶段、payload 和日志。四端实证与开发缺键失败见[线路调优合同](workers/tcp-route-tuning.md#固定实现的独验与界面返修)。[唯一 PR](https://github.com/wcyws/xui/pull/2329)承接产品集成。手动 DD、UI 导入导出、公共简中 UI、双稳定核正常 Save 与显式 Push 后的实际运行修订及同修订代理，以及整套固定项目默认 Compose 与独立 LAN 浏览器验证，继续由本岗沿 [#2318](https://github.com/wcyws/xui/issues/2318) 独验。
+
+### 管理员流程的现有实现与接线点
+
+- **安装与回访。** 3x-ui `2730e4d0` 的根 Compose 把源码 build 与宿主持久目录放在同一项目；核到上游 `428dfe77` 时该文件逐字相同。XUI 复用自己的 Dockerfile、双核资产和生产 SPA；项目 data 同时持久数据库与解密文件。没有现成 macvlan 的宿主从父接口和 IPAM 建网络。已有网络的现场用同项目的 `compose.external.yaml` 选择原网络。原安装器的空目录保护和原 SecretCodec 跨容器继续使用。[首段实现](https://github.com/wcyws/xui/issues/2320) · [3x-ui Compose](https://github.com/MHSanaei/3x-ui/blob/2730e4d071ae7d05225d44930463fccfa89b630e/docker-compose.yml)
+- **接入与编辑。** XUI 的分步节点弹窗已适配 3x-ui。一次接入另外复用现有 Credential、Node 和 Task writer，在同库事务存节点专用密钥，并通过原 Bootstrap 与主机信任管理连接。现有 NodeSSHTester 先关闭旧连接，再在真实对端执行三条只读命令；HostKey 确认已有端点与版本条件，Node 更新仅在管理端点或凭据变化时清连接。1Panel 固定版 `e7ef3574` 的终端主机编辑和连接测试分开，读取记住的认证；上游 `f179365b` 的 `ConfigurePasswordless` 已有已存钥优先、初始认证安装公钥、独立钥匙连接复验顺序。XUI 首接页只收 IP 和密码，沿同一 Node、已有 SecretCodec 与主机信任实现编辑和回访。1Panel 的宿主 HOME 密钥、系统 ssh-copy-id 与独立客户端信任不是中心的持久权威。远端关闭密码前需核实际新会话与恢复途径。[主机表单](https://github.com/1Panel-dev/1Panel/blob/e7ef35740ccd5ea026e091ee15168a2ba35ab923/frontend/src/views/terminal/host/operate/index.vue) · [免密设置实现](https://github.com/1Panel-dev/1Panel/blob/f179365b812f7c9de96bbf4c3ee5a1cffdf5afea/agent/utils/ssh/passwordless.go)
+- **备份与恢复。** 3x-ui 的 BackupSQLite 从在线库生成一致备份；1Panel 的快照恢复页选择备份、目标和确认，后端核版本、节点类型并按任务回看。XUI 已有 System 下 ControllerRecoveryPanel 的下载、选文件、预检、明确恢复和原 Task 回读，直接接 PackageService/RecoveryService。中心 DB 恢复到所选时刻，当前目标提供原解密钥与 TLS/config；普通凭据不经单项明文导出。三次 System 操作按本页各自回执追溯，原钥位置见部署说明。[中心备份与恢复](CONTROLLER_DEPLOYMENT.md#正常页面备份与恢复) · [1Panel 恢复](https://github.com/1Panel-dev/1Panel/blob/e7ef35740ccd5ea026e091ee15168a2ba35ab923/agent/app/service/snapshot_recover.go)
+- **手动高级工具。** PM 用浏览器实际选择 Omnitt V6 直连与中转并生成配置。直连输入电脑带宽/接收窗、线路 RTT/丢包、服务器带宽/内存/拥塞控制；中转需两跳与两端实际参数。预览明确估算与瓶颈，生成九项 sysctl、应用条件、变更前原值及回滚。旧 XUI network.tuning 只有固定 bbr/fq/tfo 三键。[#2328 线路调优合同](workers/tcp-route-tuning.md)覆盖直连、分段 TCP 中转与只调落地的 DNAT，按目标明确应用并依原 Task 恢复运行值和持久原态。DD 走独立选择与确认。参考网页的命令没有在节点执行。[Omnitt](https://omnitt.com/) · [原调优合同](../PM13/workers/network-tuning.md)
+
+## 用户一键安装与简体中文中心 #2256
+
+固定发行 `controller-2256-zh.1` 支持从空 Docker 宿主安装中文中心，在页面上添加自己的节点、初始化、保存草稿并下发。已按原 Task 校验独立 Node 的实际运行值。部署要求、可复制命令、正常操作步骤、截图和原始修订均见[用户部署说明](CONTROLLER_DEPLOYMENT.md#一键部署简体中文管理中心-2256)。[发布页](https://github.com/wcyws/xui/releases/tag/controller-2256-zh.1) · [任务 #2256](https://github.com/wcyws/xui/issues/2256)
+
 ## 已保存 Draft JSON/YAML 附属装配 #2243（保原#2237）
 
 Integrating PM14-2243保#2237原caller-owned DB/transactor/draftRepository与Services.DraftExporter装配，仅原C02-F01薄recovery.NewDraftExportHandler接受精确path/空body和可选format=json或yaml；无query保原JSON。C27-F05一次WithTx→C01-F21.GetTx→完整JSON，YAML在原JSON后薄Node转换；不初始化或读取NodeClients，不改变C01-F02 supplied-tx或provider算法。成功固定JSON/YAML原bytes附件，错误仍C02-F03安全envelope，C02-F54 DD、当前105路由不新增。完整合同/六材料、原版本normal2与首P1/P2证明、完整R3判断/PM产品验收及唯一PR实际收口事实取 [唯一任务](../PM14/workers/draft-yaml-export.md)，永久平台ownership和原资源生命周期保持；原#2239 JSON导入装配保持。

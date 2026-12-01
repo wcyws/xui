@@ -20,6 +20,7 @@ func cmdSnapshot(args []string) error {
 	fs := flag.NewFlagSet("snapshot", flag.ContinueOnError)
 	fs.SetOutput(stderr)
 	jsonOutput := fs.Bool("json", false, "print the raw snapshot response as JSON")
+	confirmationOnly := fs.Bool("runtime-confirmation-only", false, "read only the live runtime confirmation")
 	if err := fs.Parse(args); err != nil {
 		return err
 	}
@@ -35,7 +36,11 @@ func cmdSnapshot(args []string) error {
 		return fmt.Errorf("load Agent config: %w", err)
 	}
 
-	response, envelope, err := forwardSnapshot(cfg.IPCSocketPath)
+	read := forwardSnapshot
+	if *confirmationOnly {
+		read = forwardRuntimeConfirmation
+	}
+	response, envelope, err := read(cfg.IPCSocketPath)
 	if err != nil {
 		return err
 	}
@@ -61,7 +66,20 @@ func forwardSnapshot(socketPath string) ([]byte, snapshotResponseEnvelope, error
 	return forwardCommand(socketPath, "snapshot", json.RawMessage(`{}`))
 }
 
+func forwardRuntimeConfirmation(socketPath string) ([]byte, snapshotResponseEnvelope, error) {
+	return forwardCommand(socketPath, command.RuntimeConfirmationCommand, json.RawMessage(`{}`))
+}
+
 func forwardCommand(socketPath, name string, payload json.RawMessage) ([]byte, snapshotResponseEnvelope, error) {
+	conn, err := net.Dial("unix", socketPath)
+	if err != nil {
+		return nil, snapshotResponseEnvelope{}, fmt.Errorf("connect to Agent IPC socket %q: %w", socketPath, err)
+	}
+	defer conn.Close()
+	return exchangeAgentCommand(conn, name, payload)
+}
+
+func exchangeAgentCommand(conn net.Conn, name string, payload json.RawMessage) ([]byte, snapshotResponseEnvelope, error) {
 	requestID := fmt.Sprintf("xnode-%d", time.Now().UnixNano())
 	request, err := json.Marshal(command.CommandRequest{
 		SchemaVersion: command.SchemaVersionV1,
@@ -73,12 +91,6 @@ func forwardCommand(socketPath, name string, payload json.RawMessage) ([]byte, s
 		return nil, snapshotResponseEnvelope{}, fmt.Errorf("encode %s request: %w", name, err)
 	}
 	request = append(request, '\n')
-
-	conn, err := net.Dial("unix", socketPath)
-	if err != nil {
-		return nil, snapshotResponseEnvelope{}, fmt.Errorf("connect to Agent IPC socket %q: %w", socketPath, err)
-	}
-	defer conn.Close()
 
 	written, err := conn.Write(request)
 	if err != nil {

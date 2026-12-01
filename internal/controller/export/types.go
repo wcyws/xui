@@ -144,4 +144,5 @@ type PreparedEndpoint struct {
 	Final     map[string]any
 	Member    map[string]any
 	Path      string
+	coreType  string
 }

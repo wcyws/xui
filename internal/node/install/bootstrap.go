@@ -242,6 +242,7 @@ func (b Bootstrapper) InitNodeDetailed(cfg InitNodeConfig) (out InitResult, err 
 	tmpl := RenderAgentUnit(AgentUnitSpec{
 		User:        cfg.ServiceUser,
 		WantsCore:   cfg.CoreType != "",
+		CoreType:    cfg.CoreType,
 		AgentBinary: b.Layout.AgentBinaryPath(),
 	})
 	if err := ui.Install([]UnitTemplate{tmpl}); err != nil {

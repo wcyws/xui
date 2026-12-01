@@ -6,7 +6,7 @@ import type { PresenceAction } from './finalMaskFields';
 
 type Row = Record<string, unknown>;
 export const rawFields: FieldDefinition[] = [{ name: 'AcceptProxyProtocol', kind: 'boolean' }];
-export const rawHeaderFields: FieldDefinition[] = [{ name: 'Type', kind: 'string', hint: 'Exact none or http; backend checks the value. none keeps authored request and response but Core ignores them.' }];
+export const rawHeaderFields: FieldDefinition[] = [{ name: 'Type', kind: 'string', hint: '请输入 none 或 http，由后端校验。选择 none 会保留请求和响应配置，内核不使用它们。' }];
 export const rawRequestFields: FieldDefinition[] = [{ name: 'Version', kind: 'string' }, { name: 'Method', kind: 'string' }, { name: 'Path', kind: 'strings' }];
 export const rawResponseFields: FieldDefinition[] = ['Version', 'Status', 'Reason'].map((name) => ({ name, kind: 'string' }));
 export type RawHeadersEdit = { action: 'keep' | 'set' | 'unset'; rows: { name: string; values: string[] }[] };
@@ -17,13 +17,13 @@ export type RawEdit = {
   responseAction: PresenceAction; response: FieldEdits; responseHeaders: RawHeadersEdit;
 };
 function object(value: unknown, path: string): Row {
-  if (value != null && !isObject(value)) throw new Error(`${path} must be an object, absent or null.`);
+  if (value != null && !isObject(value)) throw new Error(`${path} 必须是对象、缺失或 null。`);
   return (value ?? {}) as Row;
 }
 function headers(value: unknown, path: string): Row {
   const result = object(value, path);
   if (!Object.values(result).every((list) => Array.isArray(list) && list.every((v) => typeof v === 'string'))) {
-    throw new Error(`${path} must map names to ordered string lists.`);
+    throw new Error(`${path} 须将名称映射到有序的字符串列表。`);
   }
   return result;
 }
@@ -31,7 +31,7 @@ export function readRawValue(raw: Row) {
   const header = object(raw.Header, 'Raw.Header');
   const request = object(header.Request, 'Raw.Header.Request'), response = object(header.Response, 'Raw.Header.Response');
   if (request.Path != null && (!Array.isArray(request.Path) || !request.Path.every((v) => typeof v === 'string'))) {
-    throw new Error('Raw.Header.Request.Path must be an ordered string list, absent or null.');
+    throw new Error('Raw.Header.Request.Path 必须是有序字符串列表、缺失或 null。');
   }
   headers(request.Headers, 'Raw.Header.Request.Headers'); headers(response.Headers, 'Raw.Header.Response.Headers');
   return { raw, header, request, response };
@@ -40,13 +40,13 @@ export const readRawInbounds = readXHTTPInbounds;
 export const readRawOutbounds = readVLESSUpstreamOutbounds;
 export function readInboundRawObjects(inbound: XHTTPInbound) {
   if (inbound.protocol !== 'vless' || !isObject(inbound.transport) || inbound.transport.Kind !== 'raw' || !isObject(inbound.transport.Raw)) {
-    throw new Error('Selected VLESS transport must have an existing RAW object.');
+    throw new Error('所选 VLESS 传输须包含已有 RAW 对象。');
   }
   return { ...readRawValue(inbound.transport.Raw), transport: inbound.transport, security: object(inbound.security, 'security') };
 }
 export function readOutboundRawObjects(outbound: ProxyOutbound) {
   const { transport, security } = readVLESSUpstreamObjects(outbound);
-  if (transport.Kind !== 'raw') throw new Error('Selected VLESS transport must be RAW.');
+  if (transport.Kind !== 'raw') throw new Error('所选 VLESS 传输必须为 RAW。');
   return { ...readRawValue(transport.Raw as Row), transport, security };
 }
 export function rawEdit(raw: Row): RawEdit {

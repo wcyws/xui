@@ -1,5 +1,19 @@
 # PM16 — Web Application & Operations UI
 
+## 从原下发任务读回节点执行结果 #2332
+
+管理员从「部署应用」打开原任务，读取该次运行修订、节点额度判断、失败阶段及缺证范围。PM16 管理唯一研发 Worker W16-2332 并验收源码，PM00-2318 保管两笔真任务、独验产品并最终合并。启动配置与回执见原 role-mailbox；来源、范围及证据见[任务合同](workers/push-task-receipt.md)与[研发 Issue](https://github.com/wcyws/xui/issues/2332)。
+
+## 在简体中文中心完成节点试用 #2269
+
+部署 [固定 Docker 包](../PM00/CONTROLLER_DEPLOYMENT.md#一键部署并在中文中心完成节点试用-2269) 后，在同一中文界面添加独立节点与凭据、验证 SSH、按需初始化、设置额度、编辑 Xray 草稿并显式下发。原任务与同一节点的运行确认可按修订核对，运行总览能从中心发起固定 HTTPS 代理检查。节点列表按台显示实际累计入、出、本周期及计数时刻。桌面和手机共用 11 个入口；「导出」引到客户端订阅和节点草稿的原工作区。
+
+PM 从该发行资产的新库和独立节点经正常操作取得固定 204，分别在 1365px 与 390px 核 11 个入口和关键页面。当前 Xray 真实运行已经验证，sing-box 能力归 #2271。 [行为与独立实测](workers/ui-first-console.md) · [产品 PR](https://github.com/wcyws/xui/pull/2269) · [原用户操作入口](https://github.com/wcyws/xui/issues/1403#issuecomment-7078528122)
+
+## 从下发任务查看同一节点采集时的运行确认
+
+在原下发任务详情点击「查看节点运行确认」，进入同一持久节点的详情。用「采集时运行确认」读出节点是否确认、UTC 采集时刻、运行修订和已有原因，可展开原字段。原任务数据和日志可继续作为手动对照。C29-F17 沿用原任务，C29-F02 沿用原节点列表和已保存观察。PM 从新库、固定 Docker 发布包和独立节点跑通原下发、同节点确认及手动重读，操作期间额外下发为零。 [行为合同与独立验收](workers/push-node-confirmation.md) · [固定版安装](../PM00/CONTROLLER_DEPLOYMENT.md#一键部署并从原下发任务查看节点确认-2265) · [PM16 #5 指派](https://github.com/wcyws/xui/issues/5#issuecomment-7119289830) · [用户部署体验 #1403](https://github.com/wcyws/xui/issues/1403#issuecomment-7078528122)
+
 ## 正常 Xray 已保存 Draft JSON/YAML #2243：integrating PM14
 
 C29-F04在Save旁两个真实按钮下载当前保存Node的完整typed Draft JSON/YAML，沿原source-tagged useSystemNodes/editor key和DraftExport生命周期隔离Node/API/ABA/卸载迟返。REST exportNodeDraft第三可选格式保原第二AbortSignal与JSON默认，原response.blob/ObjectURL/anchor保存固定附件，不parse/stringify或重建Blob。两按钮共用独立pending/abort/代际，不锁编辑或Node选择、不触发父view/text/form key，完整保四未保存texts（含invalid rawpatch）及未提交Basic form。原C29-F04→C02-F01→C27-F05直接边、JSON导入/Save/Compile/Push保持。完整六材料、派前不同输入的原版本normal2与首P1/P2证明、完整R3判断/PM产品验收及唯一PR实际收口事实取 [唯一任务](../PM14/workers/draft-yaml-export.md)；JSON导入#2239已accepted，YAML导入/Core客户端配置不在本题，永久UI ownership保持。
@@ -12,7 +26,7 @@ C29-F04在Save旁两个真实按钮下载当前保存Node的完整typed Draft JS
 
 完整合同及唯一Worker由[PM12 #2201 Task](../PM12/workers/cfxhttp-preset.md)拥有，PM16永久owner保持。正常Xray已接通保存的同Node hostname/明确Profile，核参数后Build完整typed入站、明确Add保完整旧列表，再原Save/同DB-key新Controller-browser回读/原Basic-XHTTP-TLS编辑/完整Compiler；仅本次准备值，未Add/Save不改业务真值。原明确keypair、formsEditKey与局部互斥复用；required ApiClient的Mock仅转原UNAVAILABLE，不给假预设。Worker和PM12不同封存输入的正常生产关键路径、完整Compile及固定官方Core配置接受已通过，准确产品/Role收口取原Task/tracking；配置输出、显式Push和CF实际连通分别成立，F10 已有 TLS 明确绑定由 #2204 独立承接。
 
-## 当前任务：原 Basic 显式 X25519 VLESS Encryption #2174
+## 已交原 Basic 显式 X25519 VLESS Encryption #2174
 
 唯一 integrating PM16-2174 直属 SUPERVISOR，完整授权、唯一 Worker 和永久 owner 取[本题合同](workers/vless-encryption-generation.md)。原 keypair API/C15-F05 → Basic pending decryption → 原 Submit/Save/同库回读/Compile/显式 Push → 原 native Blob/固定 Core 实际消费；PM已完成获准Cedarwave marker-allow-v2独立完整新随机链，旧2171不充当本题证据。
 
@@ -197,6 +211,8 @@ PM已用派工前独立输入、新DB/key亲跑正常executable/embedded SPA、�
 
 
 ## 当前 Node 最近完整观察与正常详情 #2011
+
+[#2292](../PM07/workers/sing-box-2271.md#从已保存观察读取独立运行版本-2292) 两正常中文详情/内核版本面板共用同次 `getNodeDetail` 的可信独立运行与原实例版本，分实际来源和各时间，实例失败/旧段不遮可信运行、身份/代际冲突不冒共同版本；原选择/重读迟到隔离及安装/Save/Push 保持。固定候选与远端发布实况取原任务。
 
 由 integrating PM09-2011 交付，永久领域 ownership 不变。原30秒polling复用共享SSH/CLI/Agent/parser，把实际目标完整五段与可空确认的原stdout和中心received_at保存同库node_observations（3007）。先完成原F11及提交后F12，再独立保存；任一阶段失败保各自cause和已提交事实，traffic错误不抹掉其他成功段。正常Nodes明确选择/重读经bodyless GET只读Node与已存观察，精确64位十进制字符串、逐行旧时间、段error/unavailable与历史确认分开呈现；不SSH、不写、不据ok推ready或据旧runtime推当前执行。完整合同、独立输入/正常生产亲验和收口见 [Node 最近完整观察与正常详情 #2011](../PM09/workers/node-latest-details.md)。
 
@@ -457,7 +473,7 @@ PM独立嵌入SPA/真实Controller/SQLite验证成功、缺策略提交后 sync_
 
 ## 显式策略入口 #1811
 
-真实Nodes页选择已有Node编辑A额度/mode，Clients页精确读取已有身份后编辑B额度、显式enabled及纳秒到期。REST四接口保持lossless int64与absent/null；展示中心保存、逐Node保存/适用/执行与partial/unknown，editor 的 GET 重读清除该编辑器局部上次执行回执；独立 `ClientSyncPanel` 经 [#2168](../PM10/workers/client-sync-readback.md) 的附属纯 GET 读取最近成功登记的普通 B 尝试，二者生命周期分开。新区域保原资格/目标/逐 Node 安全结果及历史时间，和本次中心资格/当前完整候选集合比较；首次与显式刷新各一次，loading/无记录/结果未知/已记录失败/真实读错分列。刷新或失败保身份/Binding/B未保存输入，Client/API 含 ABA 与卸载拒迟到，直接复用 NodeResult；没有 timer/cache/retry/同步按钮。same/complete 是历史内容，不确认当前在线/配置或全局执行。无Binding显示未执行，首次无source保存后仍走原显式Push。完整统计仍按相应来源合同；Node A读取/manual见#1831、fixed见#2048，显式Client B reset见#1829，B fixed 与纯读有限结果由 [#2050](../PM10/workers/client-b-auto-cycle.md#pm独立验收与产品收口)接通，fixed/daily/weekly/monthly 四 kind 已由 [#2160](../PM10/workers/calendar-auto-cycle.md#完整行为合同) 交付，当前全局执行保证仍后继；永久owner仍PM16，合同与生产嵌入SPA证明见[唯一任务](../PM10/workers/explicit-policy-entry.md)。
+真实Nodes页选择已有Node编辑A额度/mode，Clients页精确读取已有身份后编辑B额度、显式enabled及纳秒到期。REST四接口保持lossless int64与absent/null；展示中心保存、逐Node保存/适用/执行与partial/unknown，B 表单成功保存后以同一身份自动 GET 一次并保留同次资格回执，显式重读清除该表单局部旧回执。独立 `ClientSyncPanel` 经 [#2168](../PM10/workers/client-sync-readback.md) 的附属纯 GET 读取最近成功登记的普通 B 尝试，二者生命周期分开。新区域保原资格/目标/逐 Node 安全结果及历史时间，和本次中心资格/当前完整候选集合比较；首次与显式刷新各一次，loading/无记录/结果未知/已记录失败/真实读错分列。刷新或失败保身份/Binding/B未保存输入，Client/API 含 ABA 与卸载拒迟到，直接复用 NodeResult；没有 timer/cache/retry/同步按钮。same/complete 是历史内容，不确认当前在线/配置或全局执行。无Binding显示未执行，首次无source保存后仍走原显式Push。完整统计仍按相应来源合同；Node A读取/manual见#1831、fixed见#2048，显式Client B reset见#1829，B fixed 与纯读有限结果由 [#2050](../PM10/workers/client-b-auto-cycle.md#pm独立验收与产品收口)接通，fixed/daily/weekly/monthly 四 kind 已由 [#2160](../PM10/workers/calendar-auto-cycle.md#完整行为合同) 交付，当前全局执行保证仍后继；永久owner仍PM16，合同与生产嵌入SPA证明见[唯一任务](../PM10/workers/explicit-policy-entry.md)。
 
 ClientPolicyEditor 给实际已读 identity.id 显式周期开关、fixed/daily/weekly/monthly 选择和首 UTC 纳秒输入，仅 fixed 另需正 int64 秒，不预填产品计划。plan 未编辑 PATCH absent、明确关闭 null，相同当前/最近恢复保进度，保存不清 B。独立 ClientCyclePanel 首次/手动 Refresh 调 getClientCycle bodyless GET，显示 current/recent plan、next/last/actual commit、Usage presence、最近自动周期的 safe F12/unknown 与有限失败；旧计划结果明示历史，receipt 不确认当前执行。API/Client ABA/卸载隔离迟到响应，失败和刷新保未保存 B/身份/Binding，原 manual Task、traffic 和 observation 保持；无前端 timer/retry/autosync，不为 renderer 伪造 SavedPolicy。固定实现通过 PM 定向 Go/REST/组件/类型检查；派工前 Heron173 不同输入、新 DB/key 的正常 VM/Core、真实回滚/收据未知/遗漏边界/纯 GET 失败恢复与同 key 新正常进程/browser 已由 PM 独立亲验，原件与限制取 #2050。
 
@@ -623,9 +639,9 @@ Web开发、API边界与生产构建见 [WEB.md](WEB.md)。
 
 已交付 [#1793/#1794](https://github.com/wcyws/xui/pull/1794) 的 `/deployments` 显式 Push/按准确Task ID手动读取真实结果，唯一 Worker 已接受归档并回收；[该任务证据](workers/saved-config-push-ui.md#pm独立验收与交付)及tracking保留真实链和预备边界，不恢复旧accepted Role。
 
-已交付 SPA 壳、production REST provider、Dashboard readiness/provenance、全Node独立管理状态/逐入口代理检查与最近system/Xray资源 consumer 及生产 build artifact；[Nodes](workers/c29-f02-nodes-page.md)、[System](workers/c29-f13-system-page.md)、[Tasks](workers/c29-f17-tasks-page.md) 均已进入 main，PR #1009/#1095/#1140 均已合并。当前生产REST有summary、nodes、凭据创建/列表/同ID编辑/无引用单对象删除、Node创建/四字段编辑/未使用Node受限单删/fresh SSH/显式trust确认/精确Bootstrap、kernels/显式apt索引刷新/准确三字段内核包安装/已安装内核有效GRUB菜单默认读取与确认设置、明确Node的一次标准重启及有界新boot/SystemInfo、明确upgrade/dist-upgrade/真实包对照与具名kernel提示、单次原shell command确认/原202Task与真实输出退出回看、明确Node的有限BBR-FQ-TFO三键确认/原tuning202Task与运行和自有file输入观察、明确服务/包真实prepare与stop/remove确认/原202Task和独立停止-卸包后事实、tasks列表与按ID读取、显式已保存配置Push、Draft四组保存/校验/编译、已保存输入对中心确认applied的两层Diff及历史列表/明确Document恢复以及Client全局列表/明确选择/创建/按ID读取/四字段身份编辑/全局身份删除及全部Binding清理/完整Binding保存，精确路径/DTO 见 [WEB API boundary](WEB.md#api-boundary)。独立 `/tasks` 固定消费九字段 wire，展示真实列表/详情及 loading/error/刷新恢复；不解释 opaque kind/payload；#2018详情及#2020 apt/#2022 kernel-install/#2024 kernel-default/#2026 node.reboot/#2035 node.system.upgrade/#2041 node.custom.command/#2044 node.network.tuning/#2046 node.provider.cleanup消费独立持久日志/SSE，不从快照发明logs/phases。
+已交付 SPA 壳、production REST provider、Dashboard readiness/provenance、全Node独立管理状态/逐入口代理检查与最近system/Xray资源 consumer 及生产 build artifact；[Nodes](workers/c29-f02-nodes-page.md)、[System](workers/c29-f13-system-page.md)、[Tasks](workers/c29-f17-tasks-page.md) 均已进入 main，PR #1009/#1095/#1140 均已合并。当前生产REST有summary、nodes、凭据创建/列表/同ID编辑/无引用单对象删除、Node创建/四字段编辑/未使用Node受限单删/fresh SSH/显式trust确认/精确Bootstrap、kernels/显式apt索引刷新/准确三字段内核包安装/已安装内核有效GRUB菜单默认读取与确认设置、明确Node的一次标准重启及有界新boot/SystemInfo、明确upgrade/dist-upgrade/真实包对照与具名kernel提示、单次原shell command确认/原202Task与真实输出退出回看、明确Node的有限BBR-FQ-TFO三键确认/原tuning202Task与运行和自有file输入观察、明确服务/包真实prepare与stop/remove确认/原202Task和独立停止-卸包后事实、tasks列表与按ID读取、显式已保存配置Push、Draft四组保存/校验/编译、已保存输入对中心确认applied的两层Diff及历史列表/明确Document恢复以及Client全局列表/明确选择/创建/按ID读取/四字段身份编辑/全局身份删除及全部Binding清理/完整Binding保存，精确路径/DTO 见 [WEB API boundary](WEB.md#api-boundary)。独立 `/tasks` 固定消费九字段 wire，展示真实列表/详情及 loading/error/刷新恢复；保留原始 JSON；node.push 回执的简中解释见[原下发任务](workers/push-task-receipt.md)。#2018详情及#2020 apt/#2022 kernel-install/#2024 kernel-default/#2026 node.reboot/#2035 node.system.upgrade/#2041 node.custom.command/#2044 node.network.tuning/#2046 node.provider.cleanup消费独立持久日志/SSE，不从快照发明logs/phases。
 
-Deployments 的独立真实区域已消费持久 Node 选择、POST `{}` 的 queued Task 与按 ID GET 的九字段结果；202仅接受，手动 GET 的 `succeeded/applied` 才显示应用完成，`failed/unknown` 保持未知，运输错误不宣称 Node 确定失败。无轮询/自动重试/重放，kind/payload opaque。既有rich Task只读UI的production provider仍unavailable，旧history/mock保留且不遮挡新区域；独立 `/tasks` 页面保原列表，并按#2018消费精确Task实时记录和持久日志。Xray 的 typed JSON 编辑/保存/重读/校验/Compile 预览已连通；B额度/到期入口与账本/节点贡献读取见本页 #1811/#1827。完整协议表单、Binding partial/独立解绑、当前同步/执行保证、完整calendar、直接历史部署等操作页面继续按现行真实合同完成；Node A manual/fixed已分别由#1831/#2048接通，Client B fixed/纯读有限结果由#2050接通；#2016中心当前B/节点最近历史B独立读侧已接通并完成PM生产亲验，原件与边界取其任务；生产构建边界见[产物任务](workers/web-production-artifact-656.md)。
+Deployments 的独立真实区域已消费持久 Node 选择、POST `{}` 的 queued Task 与按 ID GET 的九字段结果；202仅接受，手动 GET 的 `succeeded/applied` 才显示应用完成，`failed/unknown` 保持未知，运输错误不宣称 Node 确定失败。无轮询/自动重试/重放，kind/payload opaque。既有 rich 部署历史的生产 provider 仍不可用。下发获受理后，点击“查看原任务详情与日志”进入同一 ID 的可收藏 `/tasks?task_id=…`。离开或重开部署页，从页内“任务记录”进入独立最近 20 条，按“下发节点配置”、节点 ID、时间及任务 ID 找回原详情和独立持久日志。找回只读。原取回入口及实测见 [#2263 合同与独立验收](workers/deploy-task-return.md)，从该任务读取独立节点历史确认见[本次合同](workers/push-node-confirmation.md)。Xray 的 typed JSON 编辑/保存/重读/校验/Compile 预览已连通；B额度/到期入口与账本/节点贡献读取见本页 #1811/#1827。完整协议表单、Binding partial/独立解绑、当前同步/执行保证、完整calendar、直接历史部署等操作页面继续按现行真实合同完成；Node A manual/fixed已分别由#1831/#2048接通，Client B fixed/纯读有限结果由#2050接通；#2016中心当前B/节点最近历史B独立读侧已接通并完成PM生产亲验，原件与边界取其任务；生产构建边界见[产物任务](workers/web-production-artifact-656.md)。
 
 Node添加/SSH/确认/Bootstrap网页链已实现，最终生产浏览器与独占VM验收由 [PM02任务](../PM02/workers/node-onboarding.md)记录：真实安全凭据→持久Node→显式fresh SSH→变化/legacy候选确认→再测试→精确安装→手动exact Task。202只接受，managed不推断业务应用；已有 Node/凭据维护的独立正常保存与安全控件回读分别见 [#2001](workers/node-edit.md#pm-独立验收与交付)和 [#2005](workers/credential-edit.md#pm-独立验收与交付)，不扩大旧安装证明。
 
@@ -634,6 +650,8 @@ Node添加/SSH/确认/Bootstrap网页链已实现，最终生产浏览器与独�
 ## Dashboard 节点健康、代理检查、最近资源与计量
 
 正常REST每30秒纯读summary/cards；summary unavailable不遮挡独立Node卡。用户每待监测入口明确选择现有身份及advertised/TLS，Cancel零写、Save仅PUT、不自动挑首用户；后台每连接10分钟，手动按钮一次真实node.probe Task后纯读结果。显示仅所选入口/用户、Controller观测点和固定目标，管理ready不等于代理成功，12分钟stale/未选/unsupported/blocked明确。换API/离开/选择变化隔离迟到结果；DTO与原执行边界见[#2056唯一合同](../PM09/workers/node-health-probe.md)。
+
+公共简中探针卡的节点与操作布局、保存后立即检查的原 Task、独立验证及发行接续见 [#2312](workers/probe-card-2312.md)。
 
 [#2061 每Node最近系统/Xray资源](workers/dashboard-node-resources.md)由 integrating PM16复用原安全getNodeDetail，全部当前卡片独立读取system八段/Xray四段并接同一30秒纯GET刷新。主要资源用原单位和精确整数可读展示，其余可在本卡展开；网卡为逐接口累计B，自动restart非历史总数，真实零/空listeners与未知分开。原received_at是中心接收、本次read_at只是读取完成；旧值/近邻非原子观察不推当前ready、代理可用或应用/施限。未采集、段失败、字段unavailable和HTTP读错独立显示，source/Node/刷新/卸载迟到不覆盖当前，资源错误不遮原管理/代理操作。新读路径无SSH/Task/保存，不改变原polling、Nodes详情或健康/代理周期。同份GET的[最近在线身份 #2075](../PM09/workers/node-online-observation.md)显示原ClientID去重列表/身份数、原Node observed_at与中心received_at/read_at；只在实际启用/同代映射可信且成功空时显示0，旧缺段/未启用/失败均独立unavailable。名称明确“最近采集在线 Client 身份”，不称自然人数/IP/连接数或现在在线，不跨Node求和；无新timer/GET/SSH；该来源片不新增历史，当前每Node接收范围回看由[#2077](../PM09/workers/node-online-history.md)沿原Statistics资源面板消费；[#2079跨Node最近保存身份总览](workers/dashboard-online-overview.md#实际实现材料与-pm-独立验收)直接在原各卡同次GET读取状态和完整配置Node目录内取原ID并集，每ID全部实际来源与各观察/接收/同次读取时间可读。目录及全部当前在线段成功才完整、全部成功空才总数0；部分只称已取得集合，缺错/加载不计零、新读或失败不冒旧完整。沿原30秒/两详情重读/迟到隔离，无新增GET/timer/backend/缓存，不要求不同Node同一采样时刻。PM09保持来源owner，原资源证明取#2061唯一任务，在线完整合同与证明取#2075；永久ownership及原健康/计量保持。
 
@@ -658,4 +676,5 @@ Node添加/SSH/确认/Bootstrap网页链已实现，最终生产浏览器与独�
 - [dashboard-rest-consumer-629](workers/dashboard-rest-consumer-629.md)
 - [web-production-artifact-656](workers/web-production-artifact-656.md)
 - [saved-config-push-ui](workers/saved-config-push-ui.md)
+- [部署应用找回原任务 #2263](workers/deploy-task-return.md)
 - [draft-workspace-ui](workers/draft-workspace-ui.md)

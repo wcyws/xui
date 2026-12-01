@@ -3,7 +3,7 @@ import type { DraftExportAttachment, DraftExportFormat, DraftImportFormat } from
 import type { CommandPreset, CommandPresetInput, CommandPresetDelete } from './types';
 import type { DNSRecords, DNSUpsertInput } from './types';
 import type { CFXHTTPPreset, CFXHTTPPresetInput, HostnameBindingInput } from '../features/certificates/types';
-import type { CoreVersions, OfficialCoreVersions } from './types';
+import type { CoreServiceLogs, CoreVersions, InstalledCoreFiles, OfficialCoreVersions, VersionedCore } from './types';
 import type { WARPImportInput } from './types';
 import type { RelayView, RelayCreate, RelayConnection, RelayMutation } from './types';
 import type { CloudflareProvider, CreateCloudflareProvider, CertificateHostname, CreateCertificateHostname, CertificateProfile, CreateCertificateProfile, CertificateStatus } from './types';
@@ -12,7 +12,7 @@ import type { NodeScopeHistory, NodeScopeHistoryQuery } from './types';
 import type { NodeResourceHistory, NodeResourceHistoryQuery } from './types';
 import type { NodeTrafficHistory, NodeTrafficHistoryQuery } from './types';
 import type { NodeHealthCard, ProbeRecord, ProbeSelection } from './types';
-import type { NetworkTuningPreset, SystemUpgradeMode } from './types';
+import type { NetworkTuningPreset, RouteTuningInput, RouteTuningPlan, RouteTuningRestorePlan, SystemUpgradeMode } from './types';
 import type { CleanupSelection, CleanupRequest, CleanupPlan } from './types';
 import type { ClientObservation, ClientCycle, ClientSync } from './types';
 import type { SavedNodeDetail } from './types';
@@ -51,7 +51,7 @@ import {
   mockXrayConfigs,
 } from './mockData';
 import type {
-  CredentialView, CredentialDeleteReport, NodeDeleteReport, CredentialUpdatePatch, CreateCredentialInput, CreateNodeInput, NodeUpdatePatch, CreatedNode, SSHTestResult, ConfirmHostKeyInput, HostKeyConfirmation, BootstrapInput,
+  CredentialView, CredentialDeleteReport, NodeDeleteReport, CredentialUpdatePatch, CreateCredentialInput, CreateNodeInput, NodeUpdatePatch, CreatedNode, EditAuthInput, EditAuthCheck, SSHTestResult, ConfirmHostKeyInput, HostKeyConfirmation, BootstrapInput,
   NodeQuotaPolicy, ClientTrafficPolicy, NodeQuotaPatch, ClientTrafficPatch, NodeQuotaSave, ClientTrafficSave,
   CreateClientInput, GlobalClient, ClientPatch, ClientUpdate, ClientDeleteReport, AssignClientInput, NodeClientBinding, NodeClientBindingPatch,
   CopyOutboundInput, CopyOutboundResult, CopyInboundInput, CopyInboundResult, RevisionSummary, DraftView, DraftPatch, NodeDraft, DraftValidation, DraftCompilation, DraftDiff,
@@ -62,7 +62,7 @@ import type {
   NodeDetail,
   NodeSummary,
   Task,
-  TaskRecord,
+  TaskRecord, PasswordPolicyState, RecoveryTarget,
   TaskLogEntry,
   XrayConfigSnapshot,
 } from './types';
@@ -225,12 +225,19 @@ class MockApiClient implements ApiClient {
   updateCredential(id: string, patch: CredentialUpdatePatch): Promise<Result<CredentialView>> { return unavailableApiClient.updateCredential(id, patch); }
   updateNode(nodeId: string, patch: NodeUpdatePatch): Promise<Result<CreatedNode>> { return unavailableApiClient.updateNode(nodeId, patch); }
   deleteNode(nodeId: string): Promise<Result<NodeDeleteReport>> { return unavailableApiClient.deleteNode(nodeId); }
+  getPasswordPolicy(nodeId: string): Promise<Result<PasswordPolicyState>> { return unavailableApiClient.getPasswordPolicy(nodeId); }
+  continueDownload(nodeId: string, after: string, target: RecoveryTarget, password: string): Promise<Result<TaskRecord>> { return unavailableApiClient.continueDownload(nodeId, after, target, password); }
+  continuePasswordPolicy(nodeId: string, after: string): Promise<Result<TaskRecord>> { return unavailableApiClient.continuePasswordPolicy(nodeId, after); }
+  onboardNode(ip: string, password: string): Promise<Result<TaskRecord>> { return unavailableApiClient.onboardNode(ip, password); }
   createNode(input: CreateNodeInput): Promise<Result<CreatedNode>> { return unavailableApiClient.createNode(input); }
+  verifyNodeAuth(nodeId: string, input: EditAuthInput): Promise<Result<EditAuthCheck[]>> { return unavailableApiClient.verifyNodeAuth(nodeId, input); }
   testNodeSSH(nodeId: string): Promise<Result<SSHTestResult>> { return unavailableApiClient.testNodeSSH(nodeId); }
   confirmHostKey(nodeId: string, input: ConfirmHostKeyInput): Promise<Result<HostKeyConfirmation>> { return unavailableApiClient.confirmHostKey(nodeId, input); }
   getCoreVersions(): Promise<Result<CoreVersions>> { return unavailableApiClient.getCoreVersions(); }
   getOfficialCoreVersions(): Promise<Result<OfficialCoreVersions>> { return unavailableApiClient.getOfficialCoreVersions(); }
-  installCore(nodeId: string, version: string): Promise<Result<TaskRecord>> { return unavailableApiClient.installCore(nodeId, version); }
+  getInstalledCoreFiles(nodeId: string, core: VersionedCore): Promise<Result<InstalledCoreFiles>> { return unavailableApiClient.getInstalledCoreFiles(nodeId, core); }
+  installCore(nodeId: string, version: string, core?: VersionedCore): Promise<Result<TaskRecord>> { return unavailableApiClient.installCore(nodeId, version, core); }
+  updateNodeManagement(nodeId: string, nodeRelease: string): Promise<Result<TaskRecord>> { return unavailableApiClient.updateNodeManagement(nodeId, nodeRelease); }
   bootstrapNode(nodeId: string, input: BootstrapInput): Promise<Result<TaskRecord>> { return unavailableApiClient.bootstrapNode(nodeId, input); }
 
   async getNodeQuota(_id: string): Promise<Result<NodeQuotaPolicy>> { return err('network', 'unreachable', 'Traffic policy provider unavailable'); }
@@ -276,8 +283,28 @@ class MockApiClient implements ApiClient {
     return unavailableApiClient.getKernelDefault(nodeId);
   }
 
+  getCoreServiceLogs(nodeId: string, core: VersionedCore): Promise<Result<CoreServiceLogs>> {
+    return unavailableApiClient.getCoreServiceLogs(nodeId, core);
+  }
+
   setDefaultKernel(nodeId: string, selection: KernelDefaultSelection): Promise<Result<TaskRecord>> {
     return unavailableApiClient.setDefaultKernel(nodeId, selection);
+  }
+
+  previewRouteTuning(input: RouteTuningInput, signal?: AbortSignal): Promise<Result<RouteTuningPlan>> {
+    return unavailableApiClient.previewRouteTuning(input, signal);
+  }
+
+  applyRouteTuning(nodeId: string, input: RouteTuningInput, previewId: string): Promise<Result<TaskRecord>> {
+    return unavailableApiClient.applyRouteTuning(nodeId, input, previewId);
+  }
+
+  previewRouteRestore(nodeId: string, taskId: string, signal?: AbortSignal): Promise<Result<RouteTuningRestorePlan>> {
+    return unavailableApiClient.previewRouteRestore(nodeId, taskId, signal);
+  }
+
+  restoreRouteTuning(nodeId: string, taskId: string, previewId: string): Promise<Result<TaskRecord>> {
+    return unavailableApiClient.restoreRouteTuning(nodeId, taskId, previewId);
   }
 
   applyNetworkTuning(nodeId: string, preset: NetworkTuningPreset): Promise<Result<TaskRecord>> {

@@ -60,6 +60,15 @@ func WriteAPIResult[T any](w http.ResponseWriter, r result.Result[T]) {
 // request id with [WithRequestID], and returns marshal/write errors to callers.
 // A nil context or an empty context request id gets a fresh non-empty id.
 func WriteAPIResultContext[T any](w http.ResponseWriter, ctx context.Context, r result.Result[T]) error {
+	return writeAPIResult(w, ctx, r, nil)
+}
+
+// WriteAPIErrorWithDetails adds caller-projected public details to the usual error response.
+func WriteAPIErrorWithDetails(w http.ResponseWriter, ctx context.Context, err error, details any) error {
+	return writeAPIResult(w, ctx, result.Err[any](err), details)
+}
+
+func writeAPIResult[T any](w http.ResponseWriter, ctx context.Context, r result.Result[T], details any) error {
 	requestID := RequestIDFrom(ctx, "")
 	if requestID == "" {
 		requestID = NewRequestID()
@@ -80,6 +89,7 @@ func WriteAPIResultContext[T any](w http.ResponseWriter, ctx context.Context, r 
 
 	// Failure: classify the error once and render the matching status + payload.
 	apiErr, status := apiErrorOf(r.Err())
+	apiErr.Details = details
 	env.OK = false
 	env.Error = &apiErr
 	return writeJSON(w, status, env)

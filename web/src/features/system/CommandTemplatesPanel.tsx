@@ -18,7 +18,7 @@ export function CommandTemplatesPanel({ node, control: c }: { node?: NodeSummary
     {c.loading ? <p>正在读取模板目录…</p> : null}
     <label htmlFor="command-template">选择模板</label>
     <select id="command-template" value={c.templateId} disabled={c.pending || c.loading} onChange={e => c.onTemplate(e.target.value)}>
-      <option value="">Choose a template</option>
+      <option value="">请选择模板</option>
       {c.templates?.map(t => <option key={t.id} value={t.id}>{t.name} ({t.id} v{t.version})</option>)}
     </select>
     {template?.parameters.map(p => <div key={p.name}>

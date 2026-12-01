@@ -194,6 +194,8 @@ Integrating `PM09-2056` 直属 SUPERVISOR，唯一 [#2056](https://github.com/wc
 
 ## 已交：Node 最近完整观察与正常详情 #2011
 
+原同份已存安全详情的可缺 `sing_box_runtime` 投影仅有 node_id、source、core_version。#2292 的独立运行观察保留原实例失败或缺段后的可信版本，Node 身份或代际冲突明确未知。原 runtime 与实例段接受清单中裸版本 1.14.4、1.14.5、1.14.6，独立运行另核该版 native 摘要；实例仍保绑定 Node、原次来源、绝对字节与节点 UTC。独立段无节点时钟，中心接收时间按原来源读回。字段及历史兼容不变，由用户在正常 Node 详情读取。 [原 #2292](../PM07/workers/sing-box-2271.md#从已保存观察读取独立运行版本-2292) · [#2306](../PM07/workers/sing-box-managed-runtime-2306.md#独立现场与接续) · [固定 .31 同节点 1.14.6](../PM07/workers/sing-box-2271.md#固定-31-的-sing-box-1146-冷初始化)
+
 Integrating `PM09-2011` 直属 SUPERVISOR，唯一 [#2011](https://github.com/wcyws/xui/issues/2011) / [tracking #805](https://github.com/wcyws/xui/issues/805)，唯一分支 `codex/pm09-node-latest-details`。完整结果、授权路径、生产阶段与安全投影、派工前独立 oracle 和必要亲验材料见 [唯一任务](workers/node-latest-details.md)。本次已接通原 30 秒 polling/共享 SSH/CLI/Agent/parser → 同库最近完整观察 → 只读 GET → 正常 Nodes 详情与同 DB/key 重开；原 readiness、F11/F12 及历史运行确认语义保持。Integrating PM16 的 [#2061 Dashboard资源](../PM16/workers/dashboard-node-resources.md)与 [#2063 最近计量/中心A](../PM16/workers/dashboard-node-traffic.md)复用同份安全GET的system/Xray及traffic四scope，按原30秒纯读显示原精确值/单位、逐行updated_at和received_at/read_at、独立未知/错误；A设置另从原中心纯GET读取，历史cycle不与当前quota相减。Node client行不冒中心B或人数，不改本域采集/投影、健康代理或永久ownership，旧值不证明现在执行。
 
 唯一正式 Worker 已交回固定产品和可复跑材料；PM本人审真实diff/provider/consumer，以派工前独立预期、新DB/key亲跑正常生产链、真实阶段失败及同DB-key重开，修正材料命名覆盖后独立核七份完整快照通过。产品与全部授权current/catalog同 [唯一PR #2014](https://github.com/wcyws/xui/pull/2014)；合同、输入/命令/证明限制见唯一任务，精确merge/Worker验收归档/Git资源终态取原Issue/消息箱。
@@ -395,7 +397,7 @@ N05-F07 已交付；N10-F04 `NewTrafficSnapshotCollector(provider).CollectTraffi
 
 ## C22-F03 版本化纯解析
 
-`ParseNodeSnapshot(raw []byte) (NodeObservation, error)` 在Linux直接引用现metrics、stateslots、PM10 traffic与PM12 cert类型。输入实际完整CommandResponse raw，核type/显式ok/request_id、实际data版本及五段必要字段。缺/未知版本或不完整数据报错；失败信封保留现CommandError code/message/context及raw/request_id，不构造观察。五段Value/int64 DurationNS/nullable Error保内部Unavailable、合法空、部分失败与独立成功；可缺 `xray_online` 沿[#2075](workers/node-online-observation.md)独立解析，缺段/畸形只使在线不可消费，完整raw与原必要五段校验保持。成功online NodeID在原完整保存/读取共用guard核真实目标；安全投影不给任意cause/内部来源。无default/fallback、采集、状态写入或Go cause重建。
+`ParseNodeSnapshot(raw []byte) (NodeObservation, error)` 在Linux直接引用现metrics、stateslots、PM10 traffic与PM12 cert类型。输入实际完整CommandResponse raw，核type/显式ok/request_id、实际data版本及五段必要字段。缺/未知版本或不完整数据报错；失败信封保留现CommandError code/message/context及raw/request_id，不构造观察。五段Value/int64 DurationNS/nullable Error保内部Unavailable、合法空、部分失败与独立成功；可缺 `xray_online` 沿[#2075](workers/node-online-observation.md)独立解析，缺段/畸形只使在线不可消费，完整raw与原必要五段校验保持。成功online NodeID在原完整保存/读取共用guard核真实目标；安全投影不给任意cause/内部来源。无default/fallback、采集、状态写入或Go cause重建。 受管 sing-box runtime 和实例是可缺独立段，采用同一清单的裸管理版本。runtime 另核对应官件摘要、正 PID/boot、配置 SHA 和回环字段，实例保来源、代际、Node 标识、原节点 UTC 及非负绝对字节。F02 和安全详情沿原同 Node 归属及代际比对消费，独立失败不影响其他合法段。
 
 同 Function 的 [#1978附属 ReadNodeObservation](../PM15/workers/static-links.md)已在薄 adapter 执行原 Node.Get/共享 SSH Run，一次固定 `xnode snapshot --json`、nil stdin，先处理 transport/exit 再一次未改 parser。internal 保同条 raw/read_at，核可用 Traffic/RuntimeConfirmation 的 NodeID；原 RunningConfig 持久行无 NodeID，不能替代独立 runtime confirmation；导出仅安全关联原 revision/core/observed_at/A-B/所选入站组决定。缺段、失效窗口或离线为 unknown，不合成 request_id 关联、ready/applied/执行；不 Poll/F11/F12/写中心 snapshot/Task/同步。原 parser 五段与隔离规则不改，PM独立原Push/实际确认与只读trace证明取唯一任务。
 
