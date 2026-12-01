@@ -1,0 +1,36 @@
+name: Publish XUI 0.2.0-alpha.1
+
+on:
+  push:
+    branches: [codex/pm00-alpha-install-2337]
+    paths: [.github/workflows/publish-container.yml]
+
+permissions:
+  contents: write
+  packages: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      GH_REPO: ${{ github.repository }}
+      IMAGE: ghcr.io/wcyws/xui:0.2.0-alpha.1
+    steps:
+      - name: Load the tested image from the release draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARCHIVE_SHA256: f6f743856bd952817d81c63a5c3518e8c2b049f08806d25dc705374d59c06856
+        run: |
+          gh release download 0.2.0-alpha.1 --pattern xui-image.tgz
+          printf '%s  %s\n' "$ARCHIVE_SHA256" xui-image.tgz | sha256sum --check -
+          docker load --input xui-image.tgz
+          test "$(docker image inspect --format '{{.Id}}' "$IMAGE")" = sha256:33a2dc58da86fc129d950dd26666f3dc5f47ddfe2cf16f6adbbe734440748109
+          test "$(docker image inspect --format '{{.Os}}/{{.Architecture}}' "$IMAGE")" = linux/amd64
+      - name: Authenticate to GHCR
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ github.token }}
+      - name: Push the fixed version
+        run: docker push "$IMAGE"
