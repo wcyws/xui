@@ -25,14 +25,14 @@ HY2有序UDP mask已接通同次Clients native/ZIP，#2228 Lichen/独立Garnet�
 | 资源 | 当前事实与接续入口 |
 |---|---|
 | `xnode-1` · `10.1.2.5`（原 VM22） | System 试用入口见下节。分配时核实际占用及保管。 |
-| `xnode-2` · `10.1.2.6`（原 VM23） | 核 [#2250 当前保管](https://github.com/wcyws/xui/issues/2250)与 role-mailbox 后再分配。[#2232 原归还证据](../pm/PM15/workers/hy2-mkcp-legacy-native.md#本次实际结果独立审查与归还-checkpoint) · [#2230 原保管](../pm/PM15/workers/vless-tcp-mask-chain-native.md#vm23-恢复与保管交回) |
-| `xnode-3` · `10.1.2.7` | Debian 12；已实测重启后固定地址、SSH 密码与密钥登录及 NAS 串口控制台。固定 .6 独立中心完成官方 sing-box 1.14.4／Node .7 管理初始化；固定 .7 在 xnode-1 真 Docker 复用原关闭库/key 的一致副本，正常中文同 Node 远端日志与独立原生匹配。现场单写已归还主管，同代 Core/Agent/SSH 保留。管理访问资料由主管在项目受限目录保管，原配对库/key 仅本岗 PM 受限原地保管。[管理初始化](../pm/PM07/workers/sing-box-2271.md#xnode-3-独立管理冷初始化) · [实际 Docker 与归还](https://github.com/wcyws/xui/issues/2271#issuecomment-7159133420) |
+| `xnode-2` · `10.1.2.6`（原 VM23） | 原逻辑 Node 的库与服务已归位，Agent、Xray、SSH 已核。另一身份的完整库及四组原件另址保留，当前冷快照由主管保管。非冲突用途由主管排期；两条信任链接及会改动信任链、保全物或回退点的操作沿 [#2250 受限保管](https://github.com/wcyws/xui/issues/2250#issuecomment-7298374767)办理。[#2232 原归还证据](../pm/PM15/workers/hy2-mkcp-legacy-native.md#本次实际结果独立审查与归还-checkpoint) · [#2230 原保管](../pm/PM15/workers/vless-tcp-mask-chain-native.md#vm23-恢复与保管交回) |
+| `xnode-3` · `10.1.2.7` | Debian 12；已实测重启后固定地址、SSH 密码与密钥登录及 NAS 串口控制台。固定 .6 独立中心完成官方 sing-box 1.14.4／Node .7 管理初始化；固定 .7 在 xnode-1 真 Docker 复用原关闭库/key 的一致副本，正常中文同 Node 远端日志与独立原生匹配。原身份、服务与 SSH 已还场；当前由 PM13 排期，W 与 PM 分时验证 [#2334 受控命令模板](https://github.com/wcyws/xui/pull/2334)。管理访问资料由主管在项目受限目录保管，原配对库/key 仅本岗 PM 受限原地保管。[管理初始化](../pm/PM07/workers/sing-box-2271.md#xnode-3-独立管理冷初始化) · [实际 Docker 与归还](https://github.com/wcyws/xui/issues/2271#issuecomment-7159133420) |
 | NAS `10.1.2.2` | gateway 容器为 `10.1.2.3`。原测试环境回收证据在 `/work/xui/.local/supervisor-header-custom-native-20261105/nas-cleanup-independent-final.json`。 |
 | `devbox` 的 XUI 测试来宾 | 原负责人完成在途工作后关闭来宾并清理额外安装项。实际占用和收尾结果由 Supervisor 在 [#1403](https://github.com/wcyws/xui/issues/1403)核对。 |
 
 ## 当前协调与工作方式
 
-11 月 29 日上午收到用户反馈，#1403 已恢复实施。PM00 负责从双稳定版源码 4729d6ae 集成可 build 的 macvlan 中心、NAS /data 持久与中文 UI 一次接入、回访编辑和手动工具。用独立 LAN 浏览器或真实接入的新会话记录首项证据，整套用户流程验证后再发布。现场 .5/.7 分时单写，.6 继续由暂停中的 #2250 保管。[11 月 29 日两段用户原话](../archive/2026-11-21_USER_RESUME_AUTONOMY.md#11-月-29-日上午的部署接入与持久化) · [实施与验收 #2318](https://github.com/wcyws/xui/issues/2318)
+PM00 已用同一份含四份核心原档的固定 Compose v3 工程，从源码构建 macvlan 中心，通过独立 LAN 浏览器接入 Debian、核首次 SSH 主机钥；替换容器后沿用同一 /data、库和配钥，新浏览器免输密码回访原节点成功。该场覆盖安装与回访，配置保存、应用及节点业务另按对应实证。[用户要求](../archive/2026-11-21_USER_RESUME_AUTONOMY.md#11-月-29-日上午的部署接入与持久化) · [同包部署、首次接入与还场](https://github.com/wcyws/xui/issues/2318#issuecomment-7297967669)
 
 公共简中面板沿用已验收的 11 个中文入口、桌面和手机布局及运行总览探针卡。DD 重装与恢复、Cloudflare 记录与代理开关、测试 CA 签发与离线续期的分版实测见原管理员指南。[公共界面和截图](https://github.com/wcyws/xui/issues/2312) · [分版实测](https://github.com/wcyws/xui/issues/1403#issuecomment-7078528122)
 
