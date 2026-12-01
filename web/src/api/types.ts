@@ -1428,3 +1428,16 @@ export type { DNSRecord, DNSRecords, DNSUpsertInput } from '../features/certific
 export type DraftExportFormat = 'json' | 'yaml';
 export type DraftImportFormat = 'json' | 'yaml';
 export interface DraftExportAttachment { blob: Blob; filename: 'xui-node-draft.json' | 'xui-node-draft.yaml'; }
+export interface CommandTemplateParameter {
+  name: string; label: string; type: 'string' | 'integer'; required: boolean; secret: boolean; help: string;
+}
+export interface CommandTemplate {
+  id: 'journal-unit' | 'https-basic-status'; version: '1' | '2'; name: string;
+  parameters: CommandTemplateParameter[]; effect: string; output_policy: string;
+}
+export interface CommandTemplateInput { template_version: string; params: Record<string, string>; }
+export interface CommandTemplatePreview {
+  node_id: string; template_id: string; template_version: string; params: Record<string, string>;
+  display_command: string; display_stdin: string; effect: string; output_policy: string;
+  ssh_username: string;
+}

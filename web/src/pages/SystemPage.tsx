@@ -13,7 +13,9 @@ import { SystemUpgradePanel, type SystemUpgradeControl } from '../features/syste
 import type { SystemUpgradeMode } from '../api/types';
 import { CustomCommandPanel, type CustomCommandControl } from '../features/system/CustomCommandPanel';
 import { CoreServiceLogsPanel } from '../features/system/CoreServiceLogsPanel';
-import { CommandPresetsPanel } from '../features/system/CommandPresetsPanel';
+import { CommandTemplatesPanel, type CommandTemplatesControl } from '../features/system/CommandTemplatesPanel';
+import type { CommandTemplate, CommandTemplateInput, CommandTemplatePreview } from '../api/types';
+import { CommandPresetsPanel, type CommandPresetDeleteReviewControl } from '../features/system/CommandPresetsPanel';
 import { NodeRebootPanel, type NodeRebootControl } from '../features/system/NodeRebootPanel';
 import { RouteTuningPanel } from '../features/system/RouteTuningPanel';
 import { NetworkTuningPanel, type NetworkTuningControl } from '../features/system/NetworkTuningPanel';
@@ -41,6 +43,7 @@ export interface SystemPageViewProps {
   upgrade?: SystemUpgradeControl;
   customCommand?: CustomCommandControl;
   commandPresets?: ReactNode;
+  commandTemplates?: CommandTemplatesControl;
   networkTuning?: NetworkTuningControl;
   routeTuning?: ReactNode;
   providerCleanup?: ProviderCleanupControl;
@@ -63,6 +66,7 @@ export function SystemPageView({
   upgrade,
   customCommand,
   commandPresets,
+  commandTemplates,
   networkTuning,
   routeTuning,
   providerCleanup,
@@ -131,6 +135,7 @@ export function SystemPageView({
 
       {providerCleanup ? <ProviderCleanupPanel node={!nodes.loading && !nodes.error ? selectedNode : undefined} control={providerCleanup} /> : null}
       {commandPresets}
+      {commandTemplates ? <CommandTemplatesPanel node={!nodes.loading && !nodes.error ? selectedNode : undefined} control={commandTemplates} /> : null}
       {customCommand ? <CustomCommandPanel node={!nodes.loading && !nodes.error ? selectedNode : undefined} control={customCommand} /> : null}
       {networkTuning ? <NetworkTuningPanel node={!nodes.loading && !nodes.error ? selectedNode : undefined} control={networkTuning} /> : null}
       {routeTuning}
@@ -236,6 +241,35 @@ export function SystemPage() {
   const selectedUpgrade = upgradeSelection?.generation === current.current.generation && upgradeSelection?.node === selectedNode && upgradeSelection?.list === nodes.data && upgradeSelection?.mode === mode ? upgradeSelection : null;
   const upgradeCurrent = useRef({ selectedUpgrade, selectedNode });
   upgradeCurrent.current = { selectedUpgrade, selectedNode };
+  const [templateCatalog, setTemplateCatalog] = useState<{ source: ApiClient; templates: CommandTemplate[] | null; loading: boolean; error: ApiError | null }>({ source: client, templates: null, loading: true, error: null });
+  useEffect(() => {
+    let active = true;
+    setTemplateCatalog({ source: client, templates: null, loading: true, error: null });
+    void client.listCommandTemplates().then(result => {
+      if (active) setTemplateCatalog({ source: client, templates: result.ok ? result.value : null, loading: false, error: result.ok ? null : result.error });
+    });
+    return () => { active = false; };
+  }, [client]);
+  type TemplateForm = { generation: number; id: string; params: Record<string, string> };
+  const [templateForm, setTemplateForm] = useState<TemplateForm>({ generation: 0, id: '', params: {} });
+  const form = templateForm.generation === current.current.generation ? templateForm : { generation: current.current.generation, id: '', params: {} };
+  const templateToken = useRef(0);
+  const templatePrivate = useRef<CommandTemplateInput | null>(null);
+  type TemplateReview = { source: ApiClient; node: NodeSummary; list: NodeSummary[]; generation: number; token: number; input: CommandTemplateInput; target: NodeSummary; preview: CommandTemplatePreview };
+  const [templateReview, setTemplateReview] = useState<TemplateReview | null>(null);
+  const [templateState, setTemplateState] = useState<{ source: ApiClient; reading: boolean; error: ApiError | null; task: TaskRecord | null }>({ source: client, reading: false, error: null, task: null });
+  const templateContext = useRef({ source: client, node: selectedNode, list: nodes.data, generation: current.current.generation, form });
+  templateContext.current = { source: client, node: selectedNode, list: nodes.data, generation: current.current.generation, form };
+  const selectedTemplate = templateReview?.source === client && templateReview.node === selectedNode && templateReview.list === nodes.data && templateReview.generation === current.current.generation && templateReview.token === templateToken.current ? templateReview : null;
+  const templateCurrent = useRef(selectedTemplate); templateCurrent.current = selectedTemplate;
+  const invalidateTemplate = (clearSecret = true) => {
+    templateToken.current += 1; templateCurrent.current = null; setTemplateReview(null);
+    if (templatePrivate.current) { delete templatePrivate.current.params.password; templatePrivate.current = null; }
+    setTemplateState(s => ({ ...s, reading: false, error: null }));
+    if (clearSecret) setTemplateForm(s => { const { password: _secret, ...params } = s.params; return { ...s, params }; });
+  };
+  useEffect(() => { invalidateTemplate(); setTemplateForm({ generation: current.current.generation, id: '', params: {} }); }, [client, selectedNode, nodes.data, nodes.loading, nodes.error]);
+  useEffect(() => () => { templateToken.current += 1; templateCurrent.current = null; if (templatePrivate.current) { delete templatePrivate.current.params.password; templatePrivate.current = null; } }, []);
   const [commandInput, setCommandInput] = useState({ generation: 0, value: '' });
   const command = commandInput.generation === current.current.generation ? commandInput.value : '';
   const [commandSelection, setCommandSelection] = useState<{ generation: number; source: ApiClient; node: NodeSummary; list: NodeSummary[]; command: string } | null>(null);
@@ -243,7 +277,7 @@ export function SystemPage() {
   const selectedCommand = commandSelection?.source === client && commandSelection.generation === current.current.generation && commandSelection.node === selectedNode && commandSelection.list === nodes.data && commandSelection.command === command ? commandSelection : null;
   const commandCurrent = useRef(selectedCommand);
   commandCurrent.current = selectedCommand;
-  const invalidateCommand = () => { commandCurrent.current = null; setCommandSelection(null); };
+  const invalidateCommand = (clearTemplateSecret = true) => { invalidateTemplate(clearTemplateSecret); commandCurrent.current = null; setCommandSelection(null); };
   const [tuningInput, setTuningInput] = useState<{ generation: number; preset: NetworkTuningPreset | '' }>({ generation: 0, preset: '' });
   const preset = tuningInput.generation === current.current.generation ? tuningInput.preset : '';
   const [tuningSelection, setTuningSelection] = useState<{ generation: number; source: ApiClient; node: NodeSummary; list: NodeSummary[]; preset: NetworkTuningPreset } | null>(null);
@@ -282,6 +316,20 @@ export function SystemPage() {
   ddCurrent.current = { selection: selectedDD, node: selectedNode, list: nodes.data };
   const invalidateDD = () => { ddReadToken.current += 1; ddCurrent.current.selection = null; setDDSelection(null); setDDReading(false); };
   useEffect(() => () => { ddReadToken.current += 1; ddCurrent.current.selection = null; }, []);
+  const invalidateReviewsForTemplateEdit = (clearTemplateSecret: boolean) => {
+    invalidateCommand(clearTemplateSecret);
+    invalidateTuning();
+    invalidateCleanup();
+    invalidateDD();
+    rebootCurrent.current.selectedReboot = null;
+    upgradeCurrent.current.selectedUpgrade = null;
+    installCurrent.current.selectedKernel = null;
+    defaultCurrent.current.selectedDefault = null;
+    setRebootSelection(null);
+    setUpgradeSelection(null);
+    setKernelSelection(selection => selection?.confirming ? { ...selection, confirming: false } : selection);
+    setDefaultSelection(selection => selection?.confirming ? { ...selection, confirming: false } : selection);
+  };
   const pending = useRef(false);
   const beginRecoveryRequest = () => {
     if (!current.current.mounted || pending.current) return null;
@@ -295,6 +343,7 @@ export function SystemPage() {
   };
   const beginRouteReview = () => {
     if (!current.current.mounted || pending.current) return false;
+    invalidateTemplate();
     invalidateCommand(); invalidateTuning(); invalidateCleanup(); invalidateDD();
     setUpgradeSelection(null);
     setKernelSelection(null);
@@ -312,6 +361,60 @@ export function SystemPage() {
     };
   };
   useEffect(() => { current.current.mounted = true; return () => { current.current.mounted = false; }; }, []);
+  const presetDeleteReview = useRef<CommandPresetDeleteReviewControl>(null);
+  const reviewTemplate = async () => {
+    const template = templateCatalog.source === client ? templateCatalog.templates?.find(item => item.id === form.id) : undefined;
+    if (!current.current.mounted || pending.current || templateContext.current.form !== form || !selectedNode || !nodes.data || !template) return;
+    invalidateRouteConfirmation();
+    presetDeleteReview.current?.cancelDeleteReview();
+    invalidateCommand(); invalidateTuning(); invalidateCleanup(); invalidateDD();
+    setKernelSelection(null); setDefaultSelection(null); setRebootSelection(null); setUpgradeSelection(null);
+    // The private request is a memory copy; the preview contains only the public projection.
+    const node = selectedNode, list = nodes.data, generation = current.current.generation, token = templateToken.current;
+    const isCurrentReview = () => {
+      const now = templateContext.current;
+      return current.current.mounted && now.source === client && now.node === node && now.list === list && now.generation === generation && templateToken.current === token;
+    };
+    const input: CommandTemplateInput = { template_version: template.version, params: { ...form.params } };
+    templatePrivate.current = input;
+    // Keep the private input while reviewing; every invalidation clears it.
+    setTemplateForm({ ...form, params: { ...input.params } });
+    setTemplateState(s => ({ ...s, source: client, reading: true, error: null }));
+    const saved = await client.listNodes();
+    if (!isCurrentReview()) return;
+    const target = saved.ok ? saved.value.find(item => item.id === node.id) : undefined;
+    if (!target) {
+      const error: ApiError = saved.ok ? { phase: 'not_found', cause: 'not_found', message: 'Selected Node is no longer saved' } : saved.error;
+      invalidateTemplate();
+      setTemplateState(s => ({ ...s, source: client, error }));
+      return;
+    }
+    const result = await client.previewCommandTemplate(node.id, template.id, input);
+    if (!isCurrentReview()) return;
+    if (result.ok && result.value.node_id === node.id && result.value.template_id === template.id && result.value.template_version === input.template_version && result.value.ssh_username) {
+      const next = { source: client, node, list, generation, token, input, target, preview: result.value };
+      templateCurrent.current = next; setTemplateReview(next);
+      setTemplateState(s => ({ ...s, reading: false }));
+    } else { invalidateTemplate(); setTemplateState(s => ({ ...s, source: client, error: result.ok ? { phase: 'fetch', cause: 'invalid_response', message: 'Template preview is invalid' } : result.error })); }
+  };
+  const confirmTemplate = async () => {
+    const review = selectedTemplate;
+    if (!current.current.mounted || !review || templateCurrent.current !== review || pending.current || current.current.client !== review.source || current.current.generation !== review.generation) return;
+    pending.current = true; setAptState(s => ({ ...s, pending: true }));
+    // Consume the confirmation before the POST; same-tick duplicates see the existing lock.
+    const request: CommandTemplateInput = { template_version: review.input.template_version, params: { ...review.input.params } };
+    const promise = client.runCommandTemplate(review.node.id, review.preview.template_id, request);
+    invalidateTemplate(); templatePrivate.current = request;
+    setTemplateState(s => ({ ...s, source: client, error: null }));
+    const result = await promise;
+    delete request.params.password; if (templatePrivate.current === request) templatePrivate.current = null;
+    pending.current = false;
+    if (current.current.mounted) setAptState(s => ({ ...s, pending: false }));
+    const now = templateContext.current;
+    if (!current.current.mounted || now.source !== review.source || now.node !== review.node || now.list !== review.list || now.generation !== review.generation) return;
+    const accepted = result.ok && result.value.node_id === review.node.id && result.value.kind === 'node.command.template' && result.value.status === 'queued';
+    setTemplateState(s => ({ ...s, source: client, task: accepted ? result.value : s.task, error: result.ok ? accepted ? null : { phase: 'fetch', cause: 'invalid_response', message: 'Template Task response is invalid' } : result.error }));
+  };
   const start = async () => {
     if (!selectedNode || pending.current) return;
     invalidateRouteConfirmation();
@@ -419,7 +522,7 @@ export function SystemPage() {
     if (!current.current.mounted || !selectedCommand || commandCurrent.current !== selectedCommand || current.current.client !== selectedCommand.source || current.current.generation !== selectedCommand.generation || pending.current) return;
     invalidateRouteConfirmation();
     pending.current = true;
-    invalidateTuning(); invalidateCleanup(); invalidateDD();
+    invalidateTemplate(); invalidateTuning(); invalidateCleanup(); invalidateDD();
     setKernelSelection(null); setDefaultSelection(null); setRebootSelection(null); setUpgradeSelection(null);
     const review = selectedCommand;
     setAptState(s => ({ ...s, pending: true }));
@@ -490,14 +593,14 @@ export function SystemPage() {
 
   const changeDD = (patch: Partial<DDForm>, forgetTask = false) => {
     if (pending.current) return;
-    invalidateDD();
+    invalidateDD(); invalidateTemplate();
     setDDForm({ ...ddFields, ...patch, generation: current.current.generation });
     if (forgetTask) setDDHistory(null);
     setDDError(null);
   };
   const readDD = async () => {
     if (pending.current || !selectedNode || !nodes.data || !ddFields.taskId) return;
-    invalidateDD();
+    invalidateDD(); invalidateTemplate();
     const token = ddReadToken.current, generation = current.current.generation, target = selectedNode, list = nodes.data;
     setDDReading(true);
     setDDError(null);
@@ -569,7 +672,7 @@ export function SystemPage() {
   loadCurrent.current = loadTarget;
   const customCommand: CustomCommandControl = { command, pending: aptState.pending, confirming: selectedCommand !== null, error: commandState.source === client ? commandState.error : null, task: commandState.source === client ? commandState.task : null,
     onCommand: value => { if (!pending.current) { invalidateCommand(); invalidateTuning(); invalidateCleanup(); invalidateDD(); setCommandInput({ generation: current.current.generation, value }); } },
-    onReview: () => { if (!pending.current && selectedNode && nodes.data && command.trim() && !command.includes('\0')) { invalidateRouteConfirmation(); invalidateTuning(); invalidateCleanup(); invalidateDD(); setKernelSelection(null); setDefaultSelection(null); setRebootSelection(null); setUpgradeSelection(null); setCommandSelection({ generation: current.current.generation, source: client, node: selectedNode, list: nodes.data, command }); } },
+    onReview: () => { if (!pending.current && selectedNode && nodes.data && command.trim() && !command.includes('\0')) { invalidateRouteConfirmation(); invalidateTemplate(); invalidateTuning(); invalidateCleanup(); invalidateDD(); setKernelSelection(null); setDefaultSelection(null); setRebootSelection(null); setUpgradeSelection(null); setCommandSelection({ generation: current.current.generation, source: client, node: selectedNode, list: nodes.data, command }); } },
     onCancel: () => { invalidateCommand(); invalidateCleanup(); invalidateDD(); }, onConfirm: confirmCommand,
   };
   return (
@@ -586,8 +689,8 @@ export function SystemPage() {
       onNodeChange={(id) => { current.current.generation += 1; invalidateCommand(); invalidateTuning(); invalidateCleanup(); invalidateDD(); setUpgradeSelection(null); setSelection({ source: client, id }); setKernelSelection(null); setDefaultSelection(null); setRebootSelection(null); setAptState((s) => ({ ...s, error: null })); setInstallState((s) => ({ ...s, error: null })); setDefaultTask(s => ({ ...s, error: null })); setRebootState(s => ({ ...s, error: null })); setTuningState(s => ({ ...s, error: null })); }}
       onRefresh={() => { current.current.generation += 1; invalidateCommand(); invalidateTuning(); invalidateCleanup(); invalidateDD(); setUpgradeSelection(null); setKernelSelection(null); setDefaultSelection(null); setRebootSelection(null); setRefreshKey((current) => current + 1); }}
       providerCleanup={{ services: cleanupServices, packages: cleanupPackages, reading: cleanupState.reading, pending: aptState.pending, plan: selectedCleanup?.plan ?? null, confirming: selectedCleanup?.confirming ?? false, error: cleanupState.source === client ? cleanupState.error : null, task: cleanupState.source === client ? cleanupState.task : null,
-        onServices: value => { if (!pending.current) { invalidateCleanup(); invalidateDD(); setCleanupInput(s => ({ ...s, generation: current.current.generation, services: value })); } },
-        onPackages: value => { if (!pending.current) { invalidateCleanup(); invalidateDD(); setCleanupInput(s => ({ ...s, generation: current.current.generation, packages: value })); } },
+        onServices: value => { if (!pending.current) { invalidateCleanup(); invalidateDD(); invalidateTemplate(); setCleanupInput(s => ({ ...s, generation: current.current.generation, services: value })); } },
+        onPackages: value => { if (!pending.current) { invalidateCleanup(); invalidateDD(); invalidateTemplate(); setCleanupInput(s => ({ ...s, generation: current.current.generation, packages: value })); } },
         onPrepare: prepareCleanup,
         onReview: () => { if (!pending.current && selectedCleanup?.plan.status === 'ready') { invalidateRouteConfirmation(); invalidateCommand(); invalidateTuning(); setKernelSelection(null); setDefaultSelection(null); setRebootSelection(null); setUpgradeSelection(null); setCleanupRead({ ...selectedCleanup, confirming: true }); } },
         onCancel: invalidateCleanup, onConfirm: confirmCleanup }}
@@ -598,7 +701,23 @@ export function SystemPage() {
         onReview: () => { if (!pending.current && selectedNode && nodes.data && preset === 'bbr-fq-tfo') { invalidateRouteConfirmation(); invalidateCommand(); invalidateCleanup(); invalidateDD(); setKernelSelection(null); setDefaultSelection(null); setRebootSelection(null); setUpgradeSelection(null); setTuningSelection({ generation: current.current.generation, source: client, node: selectedNode, list: nodes.data, preset }); } },
         onCancel: () => { invalidateTuning(); invalidateCleanup(); invalidateDD(); }, onConfirm: confirmTuning }}
       customCommand={customCommand}
-      commandPresets={<CommandPresetsPanel onLoad={selectedNode && !aptState.pending ? value => {
+      commandTemplates={{ templates: templateCatalog.source === client ? templateCatalog.templates : null, loading: templateCatalog.source !== client || templateCatalog.loading, templateId: form.id, params: form.params, reading: templateState.source === client && templateState.reading, pending: aptState.pending,
+        review: selectedTemplate ? { target: selectedTemplate.target, preview: selectedTemplate.preview } : null,
+        error: templateState.source === client ? templateState.error ?? templateCatalog.error : null, task: templateState.source === client ? templateState.task : null,
+        onTemplate: id => {
+          if (current.current.mounted && templateContext.current.form === form && !pending.current) {
+            invalidateReviewsForTemplateEdit(true);
+            setTemplateForm({ generation: current.current.generation, id, params: {} });
+          }
+        },
+        onParam: (name, value) => {
+          if (current.current.mounted && templateContext.current.form === form && !pending.current) {
+            invalidateReviewsForTemplateEdit(false);
+            setTemplateForm({ ...form, params: { ...form.params, [name]: value } });
+          }
+        },
+        onReview: reviewTemplate, onCancel: () => { if (!pending.current) invalidateTemplate(); }, onConfirm: confirmTemplate }}
+      commandPresets={<CommandPresetsPanel deleteReviewRef={presetDeleteReview} onDeleteReview={() => invalidateTemplate()} onLoad={selectedNode && !aptState.pending ? value => {
         if (current.current.mounted && current.current.client === client &&
             current.current.generation === loadGeneration && loadCurrent.current === loadTarget) {
           customCommand.onCommand(value);

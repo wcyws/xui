@@ -164,7 +164,11 @@ func (s *Service) HandleOnboarding(ctx context.Context, task contracttask.Task) 
 		return err
 	}
 	options := Options{NodeRelease: "v0.1.7-pm07.3", Core: CoreOptions{Type: "xray", Version: "26.11.9", APIAddress: "127.0.0.1:10085"}}
-	plan, err := BuildBootstrapPlan(ctx, node.ID, options, s.resolver)
+	resolver := s.resolver
+	if input.recovery != nil {
+		resolver = ResolverForRecordedRelease(resolver, options.NodeRelease, input.recovery.releaseID)
+	}
+	plan, err := BuildBootstrapPlan(ctx, node.ID, options, resolver)
 	if err != nil {
 		result.Management = "failed"
 		return fail("无法取得已冻结的管理组件或安装计划。", err)

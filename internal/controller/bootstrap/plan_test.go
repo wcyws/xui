@@ -18,7 +18,7 @@ func TestTrustedReleasePlan(t *testing.T) {
 	const tag = "v0.1.0-proof"
 	commit := strings.Repeat("a", 40)
 	metadataCommit := strings.Repeat("b", 40)
-	for _, fault := range []string{"", "draft", "source", "digest", "missing-agent", "url", "metadata-bytes", "metadata-missing", "private-url"} {
+	for _, fault := range []string{"", "draft", "source", "digest", "missing-agent", "url", "metadata-bytes", "metadata-missing", "wrong-repository"} {
 		t.Run(fault, func(t *testing.T) {
 			manifest := releaseManifest{Version: tag, SourceCommit: commit}
 			var assets []releaseAsset
@@ -30,22 +30,22 @@ func TestTrustedReleasePlan(t *testing.T) {
 						Name   string `json:"name"`
 						SHA256 string `json:"sha256"`
 					}{name, hash})
-					assets = append(assets, releaseAsset{ID: int64(len(assets) + 1), Name: name, URL: "https://github.com/wcyws/xui-releases/releases/download/" + tag + "/" + name, Digest: "sha256:" + hash, Size: 100})
+					assets = append(assets, releaseAsset{ID: int64(len(assets) + 1), Name: name, URL: "https://github.com/wcyws/xui/releases/download/" + tag + "/" + name, Digest: "sha256:" + hash, Size: 100})
 				}
 			}
 			if fault == "source" {
 				manifest.SourceCommit = "not-a-commit"
 			}
 			raw, _ := json.Marshal(manifest)
-			assets = append(assets, releaseAsset{ID: 5, Name: "manifest.json", URL: "https://github.com/wcyws/xui-releases/releases/download/" + tag + "/manifest.json", Digest: "sha256:" + digest(raw), Size: int64(len(raw))})
+			assets = append(assets, releaseAsset{ID: 5, Name: "manifest.json", URL: "https://github.com/wcyws/xui/releases/download/" + tag + "/manifest.json", Digest: "sha256:" + digest(raw), Size: int64(len(raw))})
 			if fault == "digest" {
 				assets[0].Digest = "sha256:" + strings.Repeat("0", 64)
 			}
 			if fault == "missing-agent" {
 				assets = assets[1:]
 			}
-			if fault == "private-url" {
-				assets[0].URL = strings.Replace(assets[0].URL, "xui-releases", "xui", 1)
+			if fault == "wrong-repository" {
+				assets[0].URL = strings.Replace(assets[0].URL, "/wcyws/xui/", "/wcyws/another-repo/", 1)
 			}
 			if fault == "url" {
 				assets[0].URL = "https://example.org/untrusted"
@@ -59,13 +59,13 @@ func TestTrustedReleasePlan(t *testing.T) {
 					t.Fatal("resolver sent authentication")
 				}
 				switch r.URL.String() {
-				case "https://api.github.com/repos/wcyws/xui-releases/releases/tags/" + tag:
+				case "https://api.github.com/repos/wcyws/xui/releases/tags/" + tag:
 					body = release
-				case "https://api.github.com/repos/wcyws/xui-releases/git/ref/tags/" + tag:
+				case "https://api.github.com/repos/wcyws/xui/git/ref/tags/" + tag:
 					body = []byte(`{"object":{"type":"commit","sha":"` + metadataCommit + `"}}`)
-				case "https://github.com/wcyws/xui-releases/releases/download/" + tag + "/manifest.json":
+				case "https://github.com/wcyws/xui/releases/download/" + tag + "/manifest.json":
 					body = raw
-				case "https://api.github.com/repos/wcyws/xui-releases/contents/releases/" + tag + ".json?ref=" + metadataCommit:
+				case "https://api.github.com/repos/wcyws/xui/contents/releases/" + tag + ".json?ref=" + metadataCommit:
 					content := raw
 					if fault == "metadata-bytes" {
 						content = append(append([]byte{}, raw...), '\n')
@@ -398,5 +398,21 @@ func TestPublicBootstrapUsesExactReleaseForSingBox1146(t *testing.T) {
 		if _, err := BuildReinstallPlan(ctx, "cold-node", options, downloadRelease{}); err == nil {
 			t.Fatalf("DD used the reserved sing-box component %s", reserved)
 		}
+	}
+}
+
+func TestRecordedReleaseRepository(t *testing.T) {
+	resolver := NewGitHubResolver()
+	const tag = "v0.1.7-pm07.3"
+	const archivedID int64 = 457109976
+	if resolver.repository != "wcyws/xui" {
+		t.Fatalf("new release repository = %s", resolver.repository)
+	}
+	if ResolverForRecordedRelease(resolver, tag, 464488889) != resolver || ResolverForRecordedRelease(resolver, "another-tag", archivedID) != resolver {
+		t.Fatal("a different release selected the archived repository")
+	}
+	archived := ResolverForRecordedRelease(resolver, tag, archivedID).(*GitHubResolver)
+	if archived.repository != "wcyws/xui-releases" || archived.client != resolver.client || archived == resolver {
+		t.Fatal("recorded task lost its original release identity")
 	}
 }

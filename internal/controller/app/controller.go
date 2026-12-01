@@ -108,6 +108,7 @@ type Controller struct {
 	clientCycles                 *domaintraffic.ClientCycleService
 	nodeReset                    *domaintraffic.NodeResetService
 	customCommand                *domainsystemops.CustomCommandService
+	commandTemplates             *domainsystemops.CommandTemplateService
 	networkTuning                *domainsystemops.NetworkTuningService
 	providerCleanup              *domainsystemops.ProviderCleanupService
 	systemUpgrade                *domainsystemops.SystemUpgradeService
@@ -266,6 +267,10 @@ func BuildController(deps Dependencies) (*Controller, error) {
 			return nil, buildControllerError("route_tuning_handler", err)
 		}
 	}
+	commandTemplates := domainsystemops.NewCommandTemplateService(nodeRepository, repository, connectionManager, domaintasks.NewTaskCreator(taskRepository), taskRepository, dispatcher)
+	if err := registry.RegisterHandler(domainsystemops.CommandTemplateTaskKind, commandTemplates.HandleTask); err != nil {
+		return nil, buildControllerError("command_template_handler", err)
+	}
 	customCommand := domainsystemops.NewCustomCommandService(nodeRepository, connectionManager, domaintasks.NewTaskCreator(taskRepository), taskRepository, dispatcher)
 	if err := registry.RegisterHandler(domainsystemops.CustomCommandTaskKind, customCommand.HandleTask); err != nil {
 		return nil, buildControllerError("custom_command_handler", err)
@@ -307,6 +312,7 @@ func BuildController(deps Dependencies) (*Controller, error) {
 		NetworkTuner:               networkTuning,
 		RouteTuner:                 networkTuning,
 		CustomCommandRunner:        customCommand,
+		CommandTemplates:           commandTemplates,
 		CommandPresets:             domainsystemops.NewCommandPresetService(storesystemops.NewCommandPresetRepository(deps.DB, transactor)),
 		SystemUpgrader:             systemUpgrade,
 		AptUpdater:                 aptUpdate,
@@ -396,6 +402,7 @@ func BuildController(deps Dependencies) (*Controller, error) {
 		clientCycles:                 clientCycles,
 		nodeReset:                    nodeReset,
 		customCommand:                customCommand,
+		commandTemplates:             commandTemplates,
 		networkTuning:                networkTuning,
 		providerCleanup:              providerCleanup,
 		systemUpgrade:                systemUpgrade,

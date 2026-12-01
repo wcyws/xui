@@ -1,3 +1,4 @@
+import type { CommandTemplate, CommandTemplateInput, CommandTemplatePreview } from './types';
 import type { DraftExportAttachment, DraftExportFormat, DraftImportFormat } from './types';
 import type { CommandPreset, CommandPresetInput, CommandPresetDelete } from './types';
 import type { CFXHTTPPreset, CFXHTTPPresetInput, HostnameBindingInput } from '../features/certificates/types';
@@ -179,6 +180,10 @@ export interface ApiClient {
   restoreRouteTuning(nodeId: string, taskId: string, previewId: string): Promise<Result<TaskRecord>>;
   prepareProviderCleanup(nodeId: string, selection: CleanupSelection, signal?: AbortSignal): Promise<Result<CleanupPlan>>;
   removeProviderBloat(nodeId: string, request: CleanupRequest): Promise<Result<TaskRecord>>;
+  listCommandTemplates(): Promise<Result<CommandTemplate[]>>;
+  previewCommandTemplate(nodeId: string, templateId: string, input: CommandTemplateInput): Promise<Result<CommandTemplatePreview>>;
+  runCommandTemplate(nodeId: string, templateId: string, input: CommandTemplateInput): Promise<Result<TaskRecord>>;
+
   listCommandPresets(): Promise<Result<CommandPreset[]>>;
   createCommandPreset(input: CommandPresetInput): Promise<Result<CommandPreset>>;
   updateCommandPreset(id: string, input: CommandPresetInput): Promise<Result<CommandPreset>>;

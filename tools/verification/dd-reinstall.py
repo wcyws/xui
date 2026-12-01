@@ -323,8 +323,8 @@ class Proof(original.Proof):
         # This is independent, anonymous evidence, before any host operation.
         tag = self.f['bootstrap']['node_release']
         assert self.published['tag'] == tag
-        prefix = 'https://github.com/wcyws/xui-releases/releases/download/' + tag + '/'
-        request = urllib.request.Request('https://api.github.com/repos/wcyws/xui-releases/releases/tags/' + tag, headers={'Accept': 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28'})
+        prefix = 'https://github.com/wcyws/xui/releases/download/' + tag + '/'
+        request = urllib.request.Request('https://api.github.com/repos/wcyws/xui/releases/tags/' + tag, headers={'Accept': 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28'})
         with urllib.request.urlopen(request, timeout=30) as response:
             raw = response.read()
         (self.out / 'anonymous-release.json').write_bytes(raw)

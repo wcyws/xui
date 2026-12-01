@@ -564,7 +564,7 @@ func (s *Service) ResumeDDTask(ctx context.Context, taskID string, options Resum
 	if err != nil {
 		return contracttask.Task{}, err
 	}
-	fresh, err := bootstrap.BuildReinstallPlan(ctx, node.ID, r.Result.Options.Bootstrap, s.resolver)
+	fresh, err := bootstrap.BuildReinstallPlan(ctx, node.ID, r.Result.Options.Bootstrap, s.recordedResolver(r))
 	if err != nil || fresh.ID != r.Initial.ID || (!r.Result.Attempts.Prepare.Attempted && r.Result.Installer.BundleSHA256 != installerReference().BundleSHA256) {
 		return contracttask.Task{}, derrors.New(derrors.CodeConflict, "original DD source or installer binding changed")
 	}
@@ -573,7 +573,7 @@ func (s *Service) ResumeDDTask(ctx context.Context, taskID string, options Resum
 		if r.FinalPath != "" {
 			path = r.FinalPath
 		}
-		plan, err := BuildManagementPlan(ctx, node.ID, r.Result.Options.Bootstrap, path, s.directory, s.resolver)
+		plan, err := BuildManagementPlan(ctx, node.ID, r.Result.Options.Bootstrap, path, s.directory, s.recordedResolver(r))
 		if err != nil || plan.PackageSHA256 != r.Management.PackageSHA256 || plan.Bootstrap.ID != r.Management.Bootstrap.ID {
 			return contracttask.Task{}, derrors.New(derrors.CodeConflict, "original DD package or management binding changed")
 		}

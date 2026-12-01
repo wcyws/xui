@@ -1,3 +1,4 @@
+import type { CommandTemplate, CommandTemplateInput, CommandTemplatePreview } from './types';
 import type { DraftExportAttachment, DraftExportFormat, DraftImportFormat } from './types';
 import type { CommandPreset, CommandPresetInput, CommandPresetDelete } from './types';
 import type { CFXHTTPPreset, CFXHTTPPresetInput, HostnameBindingInput } from '../features/certificates/types';
@@ -188,6 +189,10 @@ class UnavailableApiClient implements ApiClient {
 
   prepareProviderCleanup(_nodeId: string, _selection: CleanupSelection, _signal?: AbortSignal): Promise<Result<CleanupPlan>> { return unavailable(); }
   removeProviderBloat(_nodeId: string, _request: CleanupRequest): Promise<Result<TaskRecord>> { return unavailable(); }
+
+  listCommandTemplates(): Promise<Result<CommandTemplate[]>> { return unavailable(); }
+  previewCommandTemplate(_nodeId: string, _templateId: string, _input: CommandTemplateInput): Promise<Result<CommandTemplatePreview>> { return unavailable(); }
+  runCommandTemplate(_nodeId: string, _templateId: string, _input: CommandTemplateInput): Promise<Result<TaskRecord>> { return unavailable(); }
 
   listCommandPresets(): Promise<Result<CommandPreset[]>> { return unavailable(); }
   createCommandPreset(_input: CommandPresetInput): Promise<Result<CommandPreset>> { return unavailable(); }

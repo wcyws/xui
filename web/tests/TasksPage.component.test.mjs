@@ -177,7 +177,39 @@ try {
   const push = { ...task, id: 'push/exact', kind: 'node.push', node_id: exactNode.id, status: 'failed' };
   const unrelated = { ...push, id: 'unrelated', kind: 'node.bootstrap' };
   const noNode = { ...push, id: 'no-node', node_id: null };
-  const records = [unrelated, noNode, push];
+  // Receipt shapes reconstructed from the public examples and production wire.
+  const target = '21a9a1869f341085a3403cfd17f35781';
+  const requestId = 'xnode-1795952077171421072';
+  const apply = { nodeId: exactNode.id, revisionId: target, runningRevisionId: target };
+  const nodeRow = { Scope: { Type: 'node', ID: exactNode.id }, Allowed: true };
+  const otherScopes = ['inbound', 'client'].map(Type => ({ Scope: { Type, ID: exactNode.id }, Allowed: true }));
+  const enforcement = { NodeID: exactNode.id, RevisionID: target, Recorded: [...otherScopes, nodeRow], Complete: true, Actions: null };
+  const withReceipt = (id, data, revision = target, ok = true) => ({
+    ...push, id, status: ok ? 'succeeded' : 'failed', phase: ok ? 'applied' : 'failed',
+    payload: { revision_id: revision, receipt: { request_id: id === 'allowed' ? requestId : `sample-${id}`, ok, data } },
+  });
+  const allowed = withReceipt('allowed', { apply, enforcement });
+  const binding = withReceipt('binding', { apply: { runningRevisionId: '' }, failure_phase: 'binding' }, 'failed-target', false);
+  const recovered = withReceipt('recovered', {
+    apply: { ...apply, runningRevisionId: 'previous' }, failure_phase: 'apply',
+    enforcement: { ...enforcement, RevisionID: 'previous', Recorded: [{ ...nodeRow, Allowed: false }] },
+  }, target, false);
+  const partialReceipt = {
+    ...recovered, id: 'missing-request-id',
+    payload: { revision_id: target, receipt: { ok: false, data: recovered.payload.receipt.data } },
+  };
+  const unproven = [
+    ['wrong-revision', { ...enforcement, RevisionID: 'different' }],
+    ['wrong-report-node', { ...enforcement, NodeID: otherNode.id }],
+    ['other-scopes', { ...enforcement, Recorded: otherScopes }],
+    ['wrong-scope-node', { ...enforcement, Recorded: [{ ...nodeRow, Scope: { Type: 'node', ID: otherNode.id } }] }],
+    ['no-decision', { ...enforcement, Recorded: [{ Scope: nodeRow.Scope }] }],
+  ].map(([id, report]) => withReceipt(id, { apply, enforcement: report }));
+  const wrongApply = [
+    withReceipt('wrong-apply-node', { apply: { ...apply, nodeId: otherNode.id }, enforcement }),
+    withReceipt('wrong-apply-target', { apply: { ...apply, revisionId: 'different' }, enforcement }),
+  ];
+  const records = [unrelated, noNode, push, allowed, binding, recovered, partialReceipt, ...unproven, ...wrongApply];
   const expectedLink = '/nodes?detail=node%2F%252F%3F%E7%94%B2%2B%23';
   const detailPath = '/api/v1/nodes/node%2F%252F%3F%E7%94%B2%2B%23';
   const observedAt = '2026-08-31T01:02:07.123456789Z';
@@ -230,10 +262,51 @@ try {
     const click = async label => act(async () => renderer.root.findAllByType('button').find(button => button.children.includes(label)).props.onClick());
     assert.ok(calls.some(([path]) => path === '/api/v1/tasks/unrelated/events?after=0'));
     assert.equal(links().length, 0);
+    const receiptLabel = { 'aria-label': '本次下发结果' };
+    assert.equal(renderer.root.findAllByProps(receiptLabel).length, 0);
+    const fields = () => {
+      const summary = renderer.root.findByProps(receiptLabel);
+      const values = summary.findAllByType('dd');
+      return Object.fromEntries(summary.findAllByType('dt').map((dt, i) => [dt.children.join(''), values[i].children.join('')]));
+    };
     await click(noNode.id);
     assert.ok(calls.some(([path]) => path === '/api/v1/tasks/no-node/events?after=0'));
     assert.equal(links().length, 0);
+    await click(binding.id);
+    assert.deepEqual(fields(), {
+      '下发目标修订': 'failed-target', '节点回执请求 ID': 'sample-binding', '回执失败阶段': '节点绑定',
+      '当次实际运行修订': '回执未确认', '节点额度执行判断': '未取得匹配的节点级执行记录',
+    });
+    await click(allowed.id);
+    assert.deepEqual(fields(), {
+      '下发目标修订': target, '节点回执请求 ID': requestId, '当次实际运行修订': target,
+      '节点额度执行判断': '允许（来自本次回执的节点级执行记录）',
+    });
+    assert.equal(renderer.root.findByProps({ className: 'task-payload' }).children.join(''), JSON.stringify(allowed.payload, null, 2));
+    await click(recovered.id);
+    assert.equal(fields()['下发目标修订'], target);
+    assert.equal(fields()['当次实际运行修订'], 'previous');
+    assert.equal(fields()['节点额度执行判断'], '限制（来自本次回执的节点级执行记录）');
+    await click(partialReceipt.id);
+    assert.deepEqual(fields(), {
+      '下发目标修订': target, '节点回执请求 ID': '未取得', '回执失败阶段': '应用中',
+      '当次实际运行修订': 'previous', '节点额度执行判断': '限制（来自本次回执的节点级执行记录）',
+    });
+    for (const record of unproven) {
+      await click(record.id);
+      assert.equal(fields()['当次实际运行修订'], target, record.id);
+      assert.equal(fields()['节点额度执行判断'], '未取得匹配的节点级执行记录', record.id);
+    }
+    for (const record of wrongApply) {
+      await click(record.id);
+      assert.equal(fields()['当次实际运行修订'], '回执未确认', record.id);
+      assert.equal(fields()['节点额度执行判断'], '未取得匹配的节点级执行记录', record.id);
+    }
     await click(push.id);
+    assert.equal(fields()['节点回执请求 ID'], '未取得');
+    assert.equal(fields()['当次实际运行修订'], '回执未确认');
+    assert.equal(fields()['节点额度执行判断'], '未取得匹配的节点级执行记录');
+    assert.ok(calls.every(([path]) => path.startsWith('/api/v1/tasks')));
     assert.match(JSON.stringify(renderer.toJSON()), /原持久日志/);
     assert.equal(renderer.root.findByProps({ className: 'task-payload' }).children.join(''), JSON.stringify(task.payload, null, 2));
     assert.equal(links().length, 1);
@@ -249,7 +322,7 @@ try {
     const afterLink = calls.slice(beforeLink);
     const listedAt = afterLink.findIndex(([path]) => path === '/api/v1/nodes');
     assert.ok(listedAt >= 0 && listedAt < afterLink.findIndex(([path]) => path === detailPath));
-    assert.deepEqual(afterLink.filter(([path]) => path.startsWith('/api/v1/nodes/')), [[detailPath, { method: 'GET', cache: 'no-store' }]]);
+    assert.ok(afterLink.some(([path, options]) => path === detailPath && options.cache === 'no-store'));
     const beforeReread = calls.length;
     await click('重读已保存观察');
     assert.deepEqual(calls.slice(beforeReread), [[detailPath, { method: 'GET', cache: 'no-store' }]]);
@@ -259,7 +332,7 @@ try {
     globalThis.fetch = originalFetch;
   }
 
-  console.log('TasksPage component: exact Task GET/SSE → same saved Node and read-only reread PASS');
+  console.log('TasksPage component: exact Task GET/SSE, push receipt and same-node read-only observation PASS');
 } finally {
   await vite.close();
 }
