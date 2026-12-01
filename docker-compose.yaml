@@ -1,0 +1,37 @@
+# 绿联 UGOS Pro → Docker → 项目。选择空项目目录，导入本文件，项目名填 xui，部署并启动。
+# 默认使用 NAS 上已有的 macvlan vnet（eth0，10.1.2.0/27，网关 10.1.2.1）。
+# 启动前确认 10.1.2.12 未被占用，且在 DHCP 自动分配范围外；其它网络修改下方 IP 和网络名。
+# 启动后在另一台局域网设备浏览器打开 http://10.1.2.12/nodes（HTTP 80）。
+name: xui
+
+services:
+  xui:
+    image: ghcr.io/wcyws/xui:0.2.0-alpha.1
+    platform: linux/amd64
+    container_name: xui
+    hostname: xui
+    entrypoint: ["/usr/local/bin/xui-compose-start"]
+    restart: unless-stopped
+    environment:
+      TZ: Asia/Shanghai
+      XUI_CONTROLLER_DB_PATH: /data/controller.db
+      XUI_CONTROLLER_HTTP_BIND_ADDRESS: "0.0.0.0"
+    volumes:
+      # 保存整个 data 目录，数据库和配对密钥跨容器保留。
+      - ./data:/data
+    networks:
+      lan:
+        ipv4_address: 10.1.2.12
+
+networks:
+  lan:
+    external: true
+    name: vnet
+    # 没有同网段 macvlan 时，可删掉上面两行并取消下方注释。按实际 NAS 网口和网段修改。
+    # driver: macvlan
+    # driver_opts:
+    #   parent: eth0
+    # ipam:
+    #   config:
+    #     - subnet: 10.1.2.0/27
+    #       gateway: 10.1.2.1
