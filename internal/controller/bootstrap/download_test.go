@@ -17,6 +17,7 @@ import (
 	"github.com/wcyws/xui/internal/controller/sshtransport"
 )
 
+// Preserve the pre-migration asset URLs in the frozen-plan fixtures.
 type downloadRelease struct{}
 
 func (downloadRelease) Resolve(_ context.Context, tag string) (Release, error) {
@@ -144,7 +145,7 @@ fi
 			for name, content := range contents {
 				write(filepath.Join(root, name+".bytes"), content)
 				sum := sha256.Sum256([]byte(content))
-				assets[name] = Asset{URL: "https://github.com/wcyws/xui-releases/fixture/" + name, SHA256: hex.EncodeToString(sum[:])}
+				assets[name] = Asset{URL: "https://github.com/wcyws/xui/fixture/" + name, SHA256: hex.EncodeToString(sum[:])}
 			}
 			for _, arch := range []string{"amd64", "arm64"} {
 				plan.Release.CLI[arch], plan.Release.Agent[arch], plan.CoreAssets[arch] = assets["xnode"], assets["xnode-agent"], assets["core.zip"]

@@ -34,7 +34,7 @@ type proofRelease struct{}
 func (proofRelease) Resolve(_ context.Context, tag string) (bootstrap.Release, error) {
 	r := bootstrap.Release{Tag: tag, Commit: strings.Repeat("a", 40), ID: 1, CLI: map[string]bootstrap.Asset{}, Agent: map[string]bootstrap.Asset{}}
 	for _, arch := range []string{"amd64", "arm64"} {
-		a := bootstrap.Asset{Name: "fixture", URL: "https://github.com/wcyws/xui-releases/fixture", SHA256: strings.Repeat("b", 64), Size: 1, ID: 1}
+		a := bootstrap.Asset{Name: "fixture", URL: "https://github.com/wcyws/xui/fixture", SHA256: strings.Repeat("b", 64), Size: 1, ID: 1}
 		r.CLI[arch] = a
 		r.Agent[arch] = a
 	}

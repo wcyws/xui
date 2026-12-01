@@ -107,13 +107,13 @@
 
 ## 当前能力任务 #1813
 
-唯一[Bootstrap可信固定发行与真实管理闭环](workers/bootstrap-managed-node.md)，[Issue #1813](https://github.com/wcyws/xui/issues/1813)、[产品PR #1814](https://github.com/wcyws/xui/pull/1814)、tracking #269。已有Node/SSH经HTTP Task，节点从固定PUBLIC `wcyws/xui-releases`精确版本自下载并验digest，以同源canonical配置/原身份和新counter安装启动Core/Agent，fresh health/snapshot通过后Task才成功。源码保持私有；源码H与公开metadata R分别冻结，发行说明与证明见唯一任务。
+唯一[Bootstrap可信固定发行与真实管理闭环](workers/bootstrap-managed-node.md)，[Issue #1813](https://github.com/wcyws/xui/issues/1813)、[产品PR #1814](https://github.com/wcyws/xui/pull/1814)、tracking #269。已有Node/SSH经HTTP Task，节点从固定PUBLIC `wcyws/xui`精确版本自下载并验digest，以同源canonical配置/原身份和新counter安装启动Core/Agent，fresh health/snapshot通过后Task才成功。源码保持私有；源码H与公开metadata R分别冻结，发行说明与证明见唯一任务。
 
-PM已在隔离Debian12 amd64真实systemd验证公共[v0.1.2正式发行](https://github.com/wcyws/xui-releases/releases/tag/v0.1.2)的真实HTTP→下载→安装→managed终态，以及之后显式Draft/Client/Binding/A/B→原Push applied接续。两架构编译/选asset，实跑仅amd64。首次管理不生成业务Draft/A/B或revision、不Push，缺source仍unavailable；既有未知安装不覆盖，安全停止态同plan重试保原counter，启动后未知不重放。正式Worker及产品merge/资源生命周期精确状态取Issue终包，不以构建或202推定完成。
+PM已在隔离Debian12 amd64真实systemd验证公共[v0.1.2正式发行](https://github.com/wcyws/xui/releases/tag/v0.1.2)的真实HTTP→下载→安装→managed终态，以及之后显式Draft/Client/Binding/A/B→原Push applied接续。两架构编译/选asset，实跑仅amd64。首次管理不生成业务Draft/A/B或revision、不Push，缺source仍unavailable；既有未知安装不覆盖，安全停止态同plan重试保原counter，启动后未知不重放。正式Worker及产品merge/资源生命周期精确状态取Issue终包，不以构建或202推定完成。
 
-权限纠偏已由[#1815](workers/bootstrap-cli-mode.md)/PR1816补齐：[v0.1.3正式发行](https://github.com/wcyws/xui-releases/releases/tag/v0.1.3)在同次真实HTTP/systemd验收中逐项断言CLI/Agent/Core0755、配置0600及managed终态。仅新建CLI显式chmod，原Push证明复用。v0.1.2在umask077下CLI0700及PM合并后才发现权限遗漏的事实保留；旧版本资产不变，未增加已有安装修权限能力。
+权限纠偏已由[#1815](workers/bootstrap-cli-mode.md)/PR1816补齐：[v0.1.3正式发行](https://github.com/wcyws/xui/releases/tag/v0.1.3)在同次真实HTTP/systemd验收中逐项断言CLI/Agent/Core0755、配置0600及managed终态。仅新建CLI显式chmod，原Push证明复用。v0.1.2在umask077下CLI0700及PM合并后才发现权限遗漏的事实保留；旧版本资产不变，未增加已有安装修权限能力。
 
-[#2184 DD](../PM14/workers/dd-reinstall.md)已接私有两固定Core版本plan与原Task内联ExecutePlan；原安装Core在精确unknown时，经原锁内fresh归属/代际/配置确认后只完成未执行的Agent管理尾段，不重放Core启动、不改旧unknown。纯renderer与自有两unit0644边界见[本合同](workers/bootstrap-managed-node.md#2-初始输入与唯一来源采用现-compiler-的空业务-typed-输入)，该版公共 Bootstrap 的 Xray 入口限 26.7.28；当前固定可用配对见下。DD采用同[v0.1.6正式发行六资产](https://github.com/wcyws/xui-releases/releases/tag/v0.1.6)，Hccb31c88/Rf155ad28；正常最终系统、匹配管理和Restore首次B0已有PM独立证明，完整证据与发行/合并/生命周期记录只取DD任务，不由managed单项推完整交付。
+[#2184 DD](../PM14/workers/dd-reinstall.md)已接私有两固定Core版本plan与原Task内联ExecutePlan；原安装Core在精确unknown时，经原锁内fresh归属/代际/配置确认后只完成未执行的Agent管理尾段，不重放Core启动、不改旧unknown。纯renderer与自有两unit0644边界见[本合同](workers/bootstrap-managed-node.md#2-初始输入与唯一来源采用现-compiler-的空业务-typed-输入)，该版公共 Bootstrap 的 Xray 入口限 26.7.28；当前固定可用配对见下。DD采用同[v0.1.6正式发行六资产](https://github.com/wcyws/xui/releases/tag/v0.1.6)，Hccb31c88/Rf155ad28；正常最终系统、匹配管理和Restore首次B0已有PM独立证明，完整证据与发行/合并/生命周期记录只取DD任务，不由managed单项推完整交付。
 
 正常 sing-box Bootstrap 显式提供 1.14.4／Node v0.1.7-pm07.13、1.14.5／Node v0.1.7-pm07.16 和 1.14.6／Node bootstrap-v0.1.7-pm07.20。三个配对复用同一可信固定发行、原 Task、节点自下载和 systemd 管理安装；.4 历史明确失败重试沿原冻结输入。 [#2307 实机与固定发行](../PM07/workers/sing-box-cold-bootstrap-2307.md) · [1.14.6 固定包实测](../PM07/workers/sing-box-2271.md#固定-31-的-sing-box-1146-冷初始化)
 

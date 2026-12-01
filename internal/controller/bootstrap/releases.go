@@ -19,7 +19,7 @@ import (
 	catalog "github.com/wcyws/xui/internal/contracts/coreversions"
 )
 
-const productRepository = "wcyws/xui-releases"
+const productRepository = "wcyws/xui"
 
 var releaseTagPattern = regexp.MustCompile(`^v[0-9]+\.[0-9]+\.[0-9]+(?:[-.][A-Za-z0-9.-]+)?$`)
 
@@ -43,7 +43,7 @@ type Asset struct {
 }
 type Release struct {
 	Tag string `json:"tag"`
-	// Commit is the private source H declared by the trusted publisher.
+	// Commit is the source H declared by the trusted publisher.
 	Commit         string           `json:"commit"`
 	MetadataCommit string           `json:"metadata_commit"`
 	ID             int64            `json:"id"`
@@ -53,10 +53,54 @@ type Release struct {
 type ReleaseResolver interface {
 	Resolve(context.Context, string) (Release, error)
 }
-type GitHubResolver struct{ client *http.Client }
+type GitHubResolver struct {
+	client     *http.Client
+	repository string
+}
+
+// ResolverForRecordedRelease keeps the immutable GitHub release and asset IDs
+// of tasks created before the public repositories were combined.
+func ResolverForRecordedRelease(resolver ReleaseResolver, tag string, id int64) ReleaseResolver {
+	github, ok := resolver.(*GitHubResolver)
+	if !ok || id == 0 || archivedReleaseIDs[tag] != id {
+		return resolver
+	}
+	return &GitHubResolver{client: github.client, repository: "wcyws/xui-releases"}
+}
+
+var archivedReleaseIDs = map[string]int64{
+	"bootstrap-v0.1.7-pm07.20":  461308046,
+	"bootstrap-v0.1.7-pm07.24":  461711250,
+	"management-v0.1.7-pm07.17": 461250774,
+	"management-v0.1.7-pm07.18": 461271357,
+	"management-v0.1.7-pm07.19": 461297988,
+	"management-v0.1.7-pm07.21": 461320277,
+	"management-v0.1.7-pm07.22": 461329753,
+	"management-v0.1.7-pm07.23": 461427479,
+	"v0.1.2":                    402421179,
+	"v0.1.3":                    402432315,
+	"v0.1.4":                    422529970,
+	"v0.1.5":                    422555193,
+	"v0.1.6":                    423980653,
+	"v0.1.7-pm07.1":             456330935,
+	"v0.1.7-pm07.10":            458867598,
+	"v0.1.7-pm07.12":            460613739,
+	"v0.1.7-pm07.13":            460655299,
+	"v0.1.7-pm07.14":            460808092,
+	"v0.1.7-pm07.15":            460861087,
+	"v0.1.7-pm07.16":            461221102,
+	"v0.1.7-pm07.2":             456920342,
+	"v0.1.7-pm07.3":             457109976,
+	"v0.1.7-pm07.4":             457185155,
+	"v0.1.7-pm07.5":             457235091,
+	"v0.1.7-pm07.6":             457615805,
+	"v0.1.7-pm07.7":             457629666,
+	"v0.1.7-pm07.8":             458785305,
+	"v0.1.7-pm07.9":             458828426,
+}
 
 func NewGitHubResolver() *GitHubResolver {
-	return &GitHubResolver{client: &http.Client{Timeout: 30 * time.Second, CheckRedirect: func(r *http.Request, via []*http.Request) error {
+	return &GitHubResolver{repository: productRepository, client: &http.Client{Timeout: 30 * time.Second, CheckRedirect: func(r *http.Request, via []*http.Request) error {
 		if r.URL.Scheme != "https" {
 			return errors.New("release redirect is not HTTPS")
 		}
@@ -101,7 +145,7 @@ func (r *GitHubResolver) ResolveManagementUpdate(ctx context.Context, tag string
 
 func (r *GitHubResolver) resolve(ctx context.Context, tag string) (Release, error) {
 	var out Release
-	base := "https://api.github.com/repos/" + productRepository
+	base := "https://api.github.com/repos/" + r.repository
 	var release struct {
 		ID     int64          `json:"id"`
 		Tag    string         `json:"tag_name"`
@@ -135,7 +179,7 @@ func (r *GitHubResolver) resolve(ctx context.Context, tag string) (Release, erro
 		return out, errors.New("release tag does not resolve to a commit")
 	}
 	assets := map[string]Asset{}
-	prefix := "https://github.com/" + productRepository + "/releases/download/" + tag + "/"
+	prefix := "https://github.com/" + r.repository + "/releases/download/" + tag + "/"
 	for _, a := range release.Assets {
 		// Irrelevant release notes are not executable inputs.
 		wanted := a.Name == "manifest.json" || a.Name == "SHA256SUMS"
@@ -170,8 +214,8 @@ func (r *GitHubResolver) resolve(ctx context.Context, tag string) (Release, erro
 	if manifest.Version != tag || !commitPattern.MatchString(manifest.SourceCommit) || len(manifest.Assets) != 4 {
 		return out, errors.New("release manifest source/version mismatch")
 	}
-	// Public tag binds metadata R; private source H is the publisher's declaration.
-	// Read by R, never a mutable branch or the private source repository.
+	// Public tag binds metadata R; source H is the publisher's declaration.
+	// Read the immutable metadata commit R so later source changes cannot alter this release.
 	var metadata struct {
 		Encoding string `json:"encoding"`
 		Content  string `json:"content"`

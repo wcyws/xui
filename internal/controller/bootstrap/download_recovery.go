@@ -39,6 +39,7 @@ type recoveryInput struct {
 	trust       nodes.SSHTrustSnapshot
 	target      RecoveryTarget
 	planID      string
+	releaseID   int64
 	originalKey *OnboardingKey
 }
 
@@ -162,7 +163,7 @@ func (s *Service) downloadRecovery(ctx context.Context, nodeID string, original 
 	}
 	target := RecoveryTarget{Host: node.Host, Port: node.SSHPort, CredentialID: node.CredentialID, CredentialUpdatedAt: cred.UpdatedAt, TrustVersion: trust.Version}
 	state.Target = &target
-	input = onboardingInput{node: node, publicKey: ssh.MarshalAuthorizedKey(publicKey), recovery: &recoveryInput{target: target, trust: trust, planID: r.Bootstrap.PlanID, originalKey: r.OriginalKey}}
+	input = onboardingInput{node: node, publicKey: ssh.MarshalAuthorizedKey(publicKey), recovery: &recoveryInput{target: target, trust: trust, planID: r.Bootstrap.PlanID, releaseID: r.Bootstrap.ReleaseID, originalKey: r.OriginalKey}}
 	return state, input, nil
 }
 
