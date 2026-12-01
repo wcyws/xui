@@ -2,9 +2,11 @@
 
 ## 当前任务 · 固定 Compose 中文中心 #2318
 
-管理员可下载固定 v3 的完整 Compose 工程，四份官方核心归档和 Go 模块输入已配齐。PM 用该工程在 NAS 官方 Docker 上完成默认构建，独立 LAN 浏览器直访容器 80 端口，在「系统维护」保存快捷命令。换容器后，新浏览器通过原项目 data 和配钥读回同一条命令。同一中心从简中页面通过一次 IP/密码接入空 Debian 12.15，自动安装 Xray 26.11.9 与节点组件 .3，验专钥并关闭密码登录。再次替换中心后，新浏览器留空密码，从原节点成功执行 SSH 测试。部署说明还提供节点认证编辑、备份恢复、手动整盘重装和客户端下载入口。[完整工程](https://github.com/wcyws/xui/releases/tag/pm00-2318-compose-v3) · [部署说明](CONTROLLER_DEPLOYMENT.md#从源码构建-macvlan-中心) · [构建及回访](https://github.com/wcyws/xui/issues/2318#issuecomment-7297967669)
+本轮交付入口为主仓的 [v4 完整 Compose 工程](https://github.com/wcyws/xui/releases/tag/pm00-2318-compose-v4)，含 #2250 命令模板、#2335 主仓发行解析及 #2331 首接准备、DD 配对。下载、校验、构建、中心地址和恢复步骤见[部署说明](CONTROLLER_DEPLOYMENT.md#从源码构建-macvlan-中心)。
 
-发行工程 v1 将两份可从公开 Git 源重建的 Go 模块交给普通 Compose 构建。NAS 上原生产 Go 编译已完成，下一项为 Xray 原归档供应。原程序、两种网络配置和整套管理员流程沿用 #2318。[固定工程配套及分项结果](CONTROLLER_DEPLOYMENT.md#含固定-go-模块输入的工程-v1)
+上一版 v3 的完整 Compose 工程中，四份官方核心归档和 Go 模块输入已配齐。PM 用该工程在 NAS 官方 Docker 上完成默认构建，独立 LAN 浏览器直访容器 80 端口，在「系统维护」保存快捷命令。换容器后，新浏览器通过原项目 data 和配钥读回同一条命令。同一中心从简中页面通过一次 IP/密码接入空 Debian 12.15，自动安装 Xray 26.11.9 与节点组件 .3，验专钥并关闭密码登录。再次替换中心后，新浏览器留空密码，从原节点成功执行 SSH 测试。部署说明还提供节点认证编辑、备份恢复、手动整盘重装和客户端下载入口。[完整工程](https://github.com/wcyws/xui/releases/tag/pm00-2318-compose-v3) · [部署说明](CONTROLLER_DEPLOYMENT.md#从源码构建-macvlan-中心) · [构建及回访](https://github.com/wcyws/xui/issues/2318#issuecomment-7297967669)
+
+发行工程 v1 将两份可从公开 Git 源重建的 Go 模块交给普通 Compose 构建。当时 NAS 已完成生产 Go 编译；后续 v3、v4 完整工程已配齐四份官方原档。原程序、两种网络配置和整套管理员流程沿用 #2318。[固定工程配套及分项结果](CONTROLLER_DEPLOYMENT.md#含固定-go-模块输入的工程-v1)
 
 PM00 直属 SUPERVISOR，是从双核源码到管理员实际操作的集成人。管理员从固定项目 build，设 LAN 地址和时区，在另一台 LAN 设备打开容器 IP 的 80 端口。在页面首次输入节点 IP 和密码，中心验证新的管理密钥；以后通过同一节点回访，编辑地址、端口或密码，并从中文 UI 手动运行 DD、按线路预览和应用 TCP、导出备份及预检恢复。双核心的配置、实际下发、代理与来源修订均随整套中心验收。[主任务](https://github.com/wcyws/xui/issues/2318) · [用户原话](../../archive/2026-11-21_USER_RESUME_AUTONOMY.md#11-月-29-日上午的部署接入与持久化)
 

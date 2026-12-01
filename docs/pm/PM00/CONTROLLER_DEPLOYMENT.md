@@ -2,18 +2,21 @@
 
 ## 从源码构建 macvlan 中心
 
-用有仓库读权的账号下载发行资产 `xui-v3-with-cores.tgz`。包内包含固定源码 `d0205f81`、Go 模块输入和下表四份官方原档。在空目录校验并解包后，可直接配置根目录的 `compose.yaml`。[下载完整工程](https://github.com/wcyws/xui/releases/download/pm00-2318-compose-v3/xui-v3-with-cores.tgz) · [固定源码](https://github.com/wcyws/xui/tree/d0205f81e0714e70f700e77584bfe140a1f7cde3)
+在 Linux/amd64 Docker 宿主上的空目录下载公开发行的 `xui-v4-with-cores.tgz` 和同版 `SHA256SUMS`。工程包括该标签的中心源码、两份固定 Go 模块、四份官方核心归档和根目录 Compose 配置。[公开发行与构建来源](https://github.com/wcyws/xui/releases/tag/pm00-2318-compose-v4)
 
 ```sh
 set -eu
-printf '%s  %s\n' 0ae1e8e37ac340944c089f8d78c259759d31756f3b888df3ede18ca58dd0ba5e xui-v3-with-cores.tgz | sha256sum -c -
+release=https://github.com/wcyws/xui/releases/download/pm00-2318-compose-v4
+curl -fL --proto '=https' --proto-redir '=https' -O "$release/xui-v4-with-cores.tgz"
+curl -fL --proto '=https' --proto-redir '=https' -O "$release/SHA256SUMS"
+sha256sum -c SHA256SUMS
 mkdir xui-center
-tar -xzf xui-v3-with-cores.tgz -C xui-center
+tar -xzf xui-v4-with-cores.tgz -C xui-center
 ```
 
-构建需要 Linux/amd64 Docker、Compose 和可访问的镜像、npm、Go、Debian、Alpine 软件源。复用已有 macvlan 需要 Compose 2.24.4 或更高版本，局域网须允许容器 MAC。上述工程已在 NAS 官方 Docker 使用默认 Dockerfile 构建，独立 LAN 客户端用 Chrome 直访容器 80 端口。替换容器后，新浏览器从同一项目 data 读回已保存的快捷命令。[构建与持久回访实测](https://github.com/wcyws/xui/issues/2318#issuecomment-7297967669)
+构建需要 Docker、Compose 和可访问的基础镜像、npm、Go、Debian、Alpine 软件源。局域网须允许容器 MAC。把中心放在仅授权管理员可达的管理网，能访问中心 HTTP 接口的客户端可执行管理操作。复用已有 macvlan 时使用 Compose 2.24.4 或更高版本。下面列出包内原档；构建脚本按版本目录校验原归档与解出的程序。[固定版本目录](https://github.com/wcyws/xui/blob/pm00-2318-compose-v4/internal/contracts/coreversions/versions.json)
 
-也可从 Git 标签 `pm00-2318-compose-v3` 检出源码。选择这个入口时，将下表的官方原归档按原文件名放到 `build-inputs/cores/`。固定目录表 `internal/contracts/coreversions/versions.json` 记录每件的上游地址、原归档和解出程序的完整 SHA-256。
+上一版 v3 的包、校验和及实测继续保留。该版在 NAS 官方 Docker 上完成默认构建、独立 LAN Chrome 直访和同 data 换容器回访；首次接入和历史 Task 使用当时冻结的发行来源。[v3 原工程](https://github.com/wcyws/xui/releases/tag/pm00-2318-compose-v3) · [v3 实测](https://github.com/wcyws/xui/issues/2318#issuecomment-7297967669)
 
 | 用途 | 原文件名 | 归档 SHA-256 前八位 |
 |---|---|---|
@@ -33,9 +36,16 @@ cd xui-center
 cp .env.example .env
 ```
 
-在 NAS 官方 Docker 中，把解出的项目放进获准的项目目录，从该目录执行下列 Compose 命令。`3aefe541` 原源码包中的旧说明会让管理员重新取 #2329；已经展开的项目可直接配置、构建，无需重新取版。旧双稳定版 .38 安装包使用自己的宿主发布端口和安装步骤。[.38 安装及双核实测](https://github.com/wcyws/xui/issues/2271#issuecomment-7242938860)
+把解出的工程放入 Docker 宿主的持久项目目录，在项目根目录执行 Compose 命令。`3aefe541` 原源码包中的旧说明会让管理员重新取 #2329；已经展开的项目可直接配置、构建，无需重新取版。旧双稳定版 .38 安装包使用自己的宿主发布端口和安装步骤。[.38 安装及双核实测](https://github.com/wcyws/xui/issues/2271#issuecomment-7242938860)
 
-在 `.env` 填写实际的 `MACVLAN_PARENT`、`MACVLAN_SUBNET`、`MACVLAN_GATEWAY`、`MACVLAN_IPV4` 和 `TZ`。新网络执行 `docker compose build`、`docker compose up -d`。宿主已有同网段 macvlan 时，在同一文件补 `MACVLAN_NETWORK=已有网络名`，执行以下两条。
+在 `.env` 填写实际的 `MACVLAN_PARENT`、`MACVLAN_SUBNET`、`MACVLAN_GATEWAY`、`MACVLAN_IPV4` 和 `TZ`。新建网络时执行以下命令。
+
+```sh
+docker compose build
+docker compose up -d
+```
+
+宿主已有同网段 macvlan 时，在同一文件补 `MACVLAN_NETWORK=已有网络名`，执行以下两条。
 
 ```sh
 docker compose -f compose.yaml -f compose.external.yaml build
@@ -56,7 +66,7 @@ docker compose -f compose.yaml -f compose.external.yaml up -d --no-build --force
 
 已有节点时，在新浏览器打开「节点」，选原 Node，核对地址和端口。进入该节点的「内核配置」，查看已保存的内核、目标版本、草稿版本和最近应用的修订。在「客户端」选原成员和原节点，核对已保存的启用状态与入站 ID。回到「节点」，保持本次密码框为空，点「测试 SSH 连接」，核对认证和远程命令结果。中心容器须能路由到原 SSH 端点。
 
-固定程序在同一物理 NAS 的独立 Debian 来宾与 macvlan 中心实测了上述回访。两代中心沿用同一 `./data` 与原配钥，新 Chrome 读回原节点、sing-box 1.14.6 草稿 v2 及启用成员；已保存的密码凭据完成真实 SSH 登录并返回 Debian 12，原机 ECDSA 指纹与中心已确认的 v1 信任相合。现场使用项目容器至节点的单目标路由，镜像沿已核官方 Alpine 和客户端层另行构建。该次采用现场镜像。固定 v3 的默认构建及 LAN 回访见本节开头。[两条网络路径、管理页与 SSH 原证](https://github.com/wcyws/xui/issues/2318#issuecomment-7266778937)
+固定程序在同一物理 NAS 的独立 Debian 来宾与 macvlan 中心实测了上述回访。两代中心沿用同一 `./data` 与原配钥，新 Chrome 读回原节点、sing-box 1.14.6 草稿 v2 及启用成员；已保存的密码凭据完成真实 SSH 登录并返回 Debian 12，原机 ECDSA 指纹与中心已确认的 v1 信任相合。现场使用项目容器至节点的单目标路由，镜像沿已核官方 Alpine 和客户端层另行构建。该次采用现场镜像。固定 v3 的默认构建及 LAN 回访见本节的 v3 实测。[两条网络路径、管理页与 SSH 原证](https://github.com/wcyws/xui/issues/2318#issuecomment-7266778937)
 
 对于首次接入时已经配置专用密钥的节点，保留原项目的整个 `data/`，按上面的 Compose 命令替换容器。新浏览器直接访问原中心地址，在「节点」选回原记录，保持本次密码为空，点「测试 SSH 连接」。固定程序已用这个流程回访关闭密码登录的 Debian 12 节点 `332c3564`。两代 NAS 容器挂载相同的库与配对钥，目标 sshd 在点击时接受了首次接入的原 ED25519 公钥。页面读回 Linux、Debian 12、Xray 26.11.9 草稿 v3 及原启用绑定。实测浏览器从同 NAS 的独立容器直访中心 80 端口，两代中心各自在隔离其它登记后连接唯一节点副本。[容器替换、原专钥与真实新连接](https://github.com/wcyws/xui/issues/2318#issuecomment-7267598271)
 
@@ -78,7 +88,7 @@ docker compose -f compose.yaml -f compose.external.yaml up -d --no-build --force
 
 ### 管理员提供核心原归档的工程 v2
 
-已从本页开头固定标签取得工程时，在工程根目录执行 `mkdir -p build-inputs/cores`，然后按[本页开头的四份原档表](#从源码构建-macvlan-中心)放件。要复核原分层发行方式，可从 #2318 本版取件记录复制完整发行提交号为 `release`，在另一个空目录按下列命令组装。这里的 v1 层提供同一生产编译使用的两个 Go 模块，v2 层只接入四个本地原归档。
+从旧 v3 Git 标签仅取得源码时，在工程根目录执行 `mkdir -p build-inputs/cores`，然后按[本页开头的四份原档表](#从源码构建-macvlan-中心)放件。要复核原分层发行方式，可从 #2318 本版取件记录复制完整发行提交号为 `release`，在另一个空目录按下列命令组装。这里的 v1 层提供同一生产编译使用的两个 Go 模块，v2 层只接入四个本地原归档。
 
 ```sh
 set -eu
@@ -105,7 +115,7 @@ mkdir -p build-inputs/cores
 
 ### 含固定 Go 模块输入的工程 v1
 
-此发行适用于能读取 XUI 仓库的管理员。取得 #2318 本版取件记录的完整提交号作为 `release`，在空目录执行以下命令。产物 `xui-center/` 可以整体交给另一位有权使用该工程的管理员。执行构建的 NAS 只需要 Docker Engine 和 Compose。
+此节记录旧 v1 发行。取得 #2318 本版取件记录的完整提交号作为 `release`，在空目录执行以下命令。产物 `xui-center/` 可以整体交给另一位有权使用该工程的管理员。执行构建的 NAS 只需要 Docker Engine 和 Compose。
 
 ```sh
 set -eu
@@ -133,7 +143,7 @@ tar -xf go-inputs.tar -C xui-center
 
 两份 Go 代理 `.info` 标明的上游为 GitLab cznic，对应提交与表中的公开树相同。发行 ZIP 从公开 Git 对象重新打包，sqlite 的两个嵌套模块有独立 go.mod，按原模块边界排除。两包的 1,850 和 4,164 项均核过原模块内容与文件名，含上游许可、第三方声明和测试文件自带的许可。原 ZIP 容器字节与本版分别识别，两个版本的内容 h1 均匹配原锁。工程与模块的读取权限各沿原来源。
 
-此前一次 NAS 默认 Compose 完成生产编译和 apt 依赖安装，取 Xray 26.11.9 的 `Xray-linux-64.zip` 时因现场出站限制而停止。四份官档已配齐，本文开头的固定 v3 工程已完成默认整镜像构建、LAN 直访和同 data 重建。[完整工程与实测](https://github.com/wcyws/xui/issues/2318#issuecomment-7297967669)
+此前一次 NAS 默认 Compose 完成生产编译和 apt 依赖安装，取 Xray 26.11.9 的 `Xray-linux-64.zip` 时因现场出站限制而停止。四份官档已配齐，旧 v3 完整工程已完成默认整镜像构建、LAN 直访和同 data 重建。[完整工程与实测](https://github.com/wcyws/xui/issues/2318#issuecomment-7297967669)
 
 ### 将已保存的配置应用到节点
 

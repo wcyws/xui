@@ -118,7 +118,7 @@ func TestOnboardSystemBusBeforeRelease(t *testing.T) {
 				if busRuns.Load() != 1 {
 					t.Error("release lookup preceded system bus preparation")
 				}
-				if r.URL.String() != "https://api.github.com/repos/wcyws/xui-releases/releases/tags/v0.1.7-pm07.3" {
+				if r.URL.String() != "https://api.github.com/repos/wcyws/xui/releases/tags/v0.1.7-pm07.3" {
 					t.Errorf("unexpected release lookup %s", r.URL)
 				}
 				return proofHTTPResponse(http.StatusForbidden, []byte("{}")), nil

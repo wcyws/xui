@@ -19,6 +19,7 @@ try {
   const failure = { ok: false, error: { phase: 'network', cause: 'unreachable', message: 'isolated unavailable' } };
   const client = { kind: 'rest', listNodes: async () => ({ ok: true, value: listed }), listAvailableKernels: async () => ({ ok: true, value: [] }), getKernelDefault: async () => failure,
     listCommandPresets: async () => ({ ok: true, value: [] }),
+    listCommandTemplates: async () => ({ ok: true, value: [] }),
     ddNode: (id, value) => { posts.push({ id, value }); return new Promise(resolve => { settle = resolve; }); },
     resumeNodeDD: (id, value) => { posts.push({ resume: id, value }); return new Promise(resolve => { settle = resolve; }); },
     getTaskRecord: id => { reads.push(id); return new Promise(resolve => { finishRead = resolve; }); },
