@@ -17,6 +17,8 @@
 
 ## 用户原始表达
 
+- [2026-12-01 alpha 发行和一键安装](2026-12-01_USER_ALPHA_INSTALL.md)收录一版一条 Release、正式版纯版本号、绿联单文件 Compose、标准安装脚本的优先级，以及 `xui` 命名的原话。
+
 - [2026-11-25 NAS 宿主、开发容器与测试 VM 授权](2026-11-25_USER_NAS_VM_RESOURCE_SCOPE.md)保留宿主直接修改与容器间接变化、三台 xnode 的启停、快照和来宾操作与 NAS 目录、镜像及存储权限的分界，以及闲置 XUI 资源清理和防止误删的原话。现行规则取 [USER_REQUIREMENTS](../user/USER_REQUIREMENTS.md#测试资源与宿主边界)。
 
 - [2026-11-21 至 29 日恢复推进、中文中心和用户部署流程](2026-11-21_USER_RESUME_AUTONOMY.md) 收录持续推进、试用与双稳定版要求，以及 29 日上午关于 Compose/macvlan、NAS 持久目录、一次接入、编辑认证和手动高级工具的两段原话。

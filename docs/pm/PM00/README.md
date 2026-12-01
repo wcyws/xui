@@ -1,8 +1,14 @@
 # PM00 — Controller Platform, Store Core & Task Runtime
 
-## 当前任务 · 固定 Compose 中文中心 #2318
+## 当前任务 · 0.2.0-alpha.1 单文件安装 #2337
 
-本轮交付入口为主仓的 [v4 完整 Compose 工程](https://github.com/wcyws/xui/releases/tag/pm00-2318-compose-v4)，含 #2250 命令模板、#2335 主仓发行解析及 #2331 首接准备、DD 配对。下载、校验、构建、中心地址和恢复步骤见[部署说明](CONTROLLER_DEPLOYMENT.md#从源码构建-macvlan-中心)。
+绿联 UGOS Docker 从空目录导入 `docker-compose.yaml`，自动从同一 GitHub Release 取预编译 Linux/amd64 运行包并装配本机 `xui` 镜像。项目、容器和 hostname 用同名，中心用 macvlan 独立地址的 HTTP 80，整目录 `./data` 持久化。发行、现场安装、跨容器数据回访和还场证据见原任务。[原任务与交付状态](https://github.com/wcyws/xui/issues/2337) · [安装步骤](CONTROLLER_DEPLOYMENT.md#绿联-nas-单文件安装)
+
+运行包沿用 #2318 的官方 Alpine、内嵌生产 SPA、随镜像交付的核心工具及初装入口。打包使用原已验镜像的文件系统层。Compose 直接以 Docker 原生 HTTPS tar 作为装配输入。UGOS 文件采用 Pigeonbox 绿联项目的固定镜像名、容器名、卷和重启策略，并沿现场 UGOS 项目的 external macvlan 结构选择 `vnet`。已有库时，XUI 初装入口要求配对密钥。[绿联 Compose 实例](https://github.com/pigeonbox/ugreen/blob/69dd2557f1c28b82ab0737aeb82c28f0bb7f2fa0/upk/rootfs_common/docker-compose.yaml) · [#2318 初装入口](workers/macvlan-compose.md)
+
+## 已验收 · 固定 Compose 中文中心 #2318
+
+主仓的 [v4 完整 Compose 工程](https://github.com/wcyws/xui/releases/tag/pm00-2318-compose-v4)含 #2250 命令模板、#2335 主仓发行解析及 #2331 首接准备、DD 配对。该工程继续供源码构建和已有试用回溯。下载、校验、构建、中心地址和恢复步骤见[部署说明](CONTROLLER_DEPLOYMENT.md#从源码构建-macvlan-中心)。
 
 上一版 v3 的完整 Compose 工程中，四份官方核心归档和 Go 模块输入已配齐。PM 用该工程在 NAS 官方 Docker 上完成默认构建，独立 LAN 浏览器直访容器 80 端口，在「系统维护」保存快捷命令。换容器后，新浏览器通过原项目 data 和配钥读回同一条命令。同一中心从简中页面通过一次 IP/密码接入空 Debian 12.15，自动安装 Xray 26.11.9 与节点组件 .3，验专钥并关闭密码登录。再次替换中心后，新浏览器留空密码，从原节点成功执行 SSH 测试。部署说明还提供节点认证编辑、备份恢复、手动整盘重装和客户端下载入口。[完整工程](https://github.com/wcyws/xui/releases/tag/pm00-2318-compose-v3) · [部署说明](CONTROLLER_DEPLOYMENT.md#从源码构建-macvlan-中心) · [构建及回访](https://github.com/wcyws/xui/issues/2318#issuecomment-7297967669)
 
