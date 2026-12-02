@@ -61,7 +61,7 @@ if [[ ${2:-} != --client-only ]]; then
  CGO_ENABLED=0 GOOS=linux GOARCH=amd64 bash "$repo_root/web/build-production.sh"
  mkdir -p "$out_dir/usr/local/bin" "$out_dir/usr/share/doc/xui-controller"
  install -m 0755 "$repo_root/web/xpanel-controller" "$out_dir/usr/local/bin/xpanel-controller"
- install -m 0644 "$repo_root/web/src/LICENSE.3x-ui" "$repo_root/tools/release/controller/"{LICENSE.Xray-core,LICENSE.sing-box,THIRD_PARTY.md} "$catalog" "$out_dir/usr/share/doc/xui-controller/"
+ install -m 0644 "$repo_root"/web/src/LICENSE.* "$repo_root/tools/release/controller/"{LICENSE.Xray-core,LICENSE.sing-box,THIRD_PARTY.md} "$catalog" "$out_dir/usr/share/doc/xui-controller/"
  cat > "$out_dir/INSTALL.txt" <<INSTALL
 Linux amd64: install usr/local/bin/xpanel-controller to /usr/local/bin/xpanel-controller.
 Install the packaged usr/local/lib/xui/ programs to /usr/local/lib/xui/ (mode 0755).
