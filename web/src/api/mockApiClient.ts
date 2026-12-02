@@ -1,3 +1,4 @@
+import type { OnboardNodeInput } from './types';
 import type { CommandTemplate, CommandTemplateInput, CommandTemplatePreview } from './types';
 import type { DraftExportAttachment, DraftExportFormat, DraftImportFormat } from './types';
 import type { CommandPreset, CommandPresetInput, CommandPresetDelete } from './types';
@@ -228,7 +229,7 @@ class MockApiClient implements ApiClient {
   getPasswordPolicy(nodeId: string): Promise<Result<PasswordPolicyState>> { return unavailableApiClient.getPasswordPolicy(nodeId); }
   continueDownload(nodeId: string, after: string, target: RecoveryTarget, password: string): Promise<Result<TaskRecord>> { return unavailableApiClient.continueDownload(nodeId, after, target, password); }
   continuePasswordPolicy(nodeId: string, after: string): Promise<Result<TaskRecord>> { return unavailableApiClient.continuePasswordPolicy(nodeId, after); }
-  onboardNode(ip: string, password: string): Promise<Result<TaskRecord>> { return unavailableApiClient.onboardNode(ip, password); }
+  onboardNode(input: OnboardNodeInput): Promise<Result<TaskRecord>> { return unavailableApiClient.onboardNode(input); }
   createNode(input: CreateNodeInput): Promise<Result<CreatedNode>> { return unavailableApiClient.createNode(input); }
   verifyNodeAuth(nodeId: string, input: EditAuthInput): Promise<Result<EditAuthCheck[]>> { return unavailableApiClient.verifyNodeAuth(nodeId, input); }
   testNodeSSH(nodeId: string): Promise<Result<SSHTestResult>> { return unavailableApiClient.testNodeSSH(nodeId); }

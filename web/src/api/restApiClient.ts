@@ -1,3 +1,4 @@
+import type { OnboardNodeInput } from './types';
 import type { CommandTemplate, CommandTemplateInput, CommandTemplatePreview } from './types';
 import type { DraftExportAttachment, DraftExportFormat, DraftImportFormat } from './types';
 import type { CommandPreset, CommandPresetInput, CommandPresetDelete } from './types';
@@ -983,9 +984,10 @@ class RestApiClient implements ApiClient {
           (d.latest !== undefined && !matches(d.latest, 'node.onboard.download-recovery'))) return false;
         const t = d.target;
         if (t !== undefined && (!isObject(t) || !isNonEmptyString(t.host) || !Number.isInteger(t.ssh_port) ||
-          !isNonEmptyString(t.credential_id) || !isTimestamp(t.credential_updated_at) || !isNonEmptyString(t.trust_version))) return false;
+          !isNonEmptyString(t.credential_id) || !isTimestamp(t.credential_updated_at) || (t.login_method !== undefined && t.login_method !== 'publickey') || !isNonEmptyString(t.trust_version))) return false;
       }
-      return (v.original === null || matches(v.original, 'node.onboard')) &&
+      return (v.managed === undefined || matches(v.managed, 'node.bootstrap') || matches(v.managed, 'node.onboard.download-recovery')) &&
+        (v.original === null || matches(v.original, 'node.onboard')) &&
         (v.latest === null || matches(v.latest, 'node.onboard.password-policy'));
     });
   }
@@ -1002,11 +1004,11 @@ class RestApiClient implements ApiClient {
       return task !== null && task.node_id === nodeId && task.kind === 'node.onboard.password-policy' && isObject(task.payload) && task.payload.after_task === afterTaskId;
     }, {after_task_id: afterTaskId}, 202);
   }
-  onboardNode(ip: string, password: string): Promise<Result<TaskRecord>> {
+  onboardNode(input: OnboardNodeInput): Promise<Result<TaskRecord>> {
     return onboardingRequest(`${NODES_PATH}/onboard`, 'POST', (value): value is TaskRecord => {
       const task = parseTaskRecord(value);
       return task !== null && task.kind === 'node.onboard' && !!task.node_id;
-    }, { ip, password }, 202);
+    }, input, 202);
   }
   createNode(input: CreateNodeInput): Promise<Result<CreatedNode>> { return onboardingRequest(NODES_PATH, 'POST', isCreatedNode, input); }
   verifyNodeAuth(nodeId: string, input: EditAuthInput): Promise<Result<EditAuthCheck[]>> {

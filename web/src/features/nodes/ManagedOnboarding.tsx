@@ -1,26 +1,37 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
-import { useApiClient, type ApiError, type NodeSummary, type PasswordPolicyState, type RecoveryTarget, type TaskRecord } from '../../api';
+import { Link, useLocation } from 'react-router-dom';
+import { useApiClient, type ApiError, type CredentialView, type NodeSummary, type PasswordPolicyState, type RecoveryTarget, type TaskRecord } from '../../api';
 import { ErrorBlock } from '../../components';
 import { stateLabel } from '../../components/taskLabels';
-import { NodeFormModal } from './NodeFormModal';
 
-export function ManagedOnboarding({ onCancel, onAccepted }: { onCancel: () => void; onAccepted: (task: TaskRecord) => void }) {
+export function ManagedOnboarding({ credentials, onRegister, onCancel, onAccepted }: {
+  credentials: CredentialView[];
+  onRegister: () => void;
+  onCancel: () => void;
+  onAccepted: (task: TaskRecord) => void;
+}) {
   const client = useApiClient();
   const [ip, setIP] = useState('');
-  const [password, setPassword] = useState('');
+  const [port, setPort] = useState('22');
+  const [alias, setAlias] = useState('');
+  const [method, setMethod] = useState('password');
+  const [secret, setSecret] = useState('');
+  const [credential, setCredential] = useState('');
   const [busy, setBusy] = useState(false);
   const pending = useRef(false);
   const [error, setError] = useState<ApiError | null>(null);
+  const ready = ip.trim() && Number.isInteger(Number(port)) && Number(port) >= 1 && Number(port) <= 65535 &&
+    (method === 'saved' ? credentials.some(c => c.id === credential) : secret);
 
   async function submit(event: React.FormEvent) {
     event.preventDefault();
-    if (pending.current || !ip.trim() || !password) return;
+    if (pending.current || !ready) return;
     pending.current = true;
     setBusy(true);
     setError(null);
-    const request = client.onboardNode(ip.trim(), password);
-    setPassword('');
+    const auth = method === 'password' ? {password: secret} : method === 'private_key' ? {private_key: secret} : {credential_id: credential};
+    const request = client.onboardNode({ip: ip.trim(), ssh_port: Number(port), alias: alias.trim(), ...auth});
+    setSecret('');
     const reply = await request;
     pending.current = false;
     setBusy(false);
@@ -28,22 +39,34 @@ export function ManagedOnboarding({ onCancel, onAccepted }: { onCancel: () => vo
     else setError(reply.error);
   }
 
-  return <NodeFormModal open headingId="managed-onboarding-title" title="接入 Debian 节点" submitting={busy} onCancel={onCancel}
-    save={<button form="managed-onboarding" type="submit" className="button-primary" disabled={busy || !ip.trim() || !password}>
-      {busy ? '正在提交…' : '配置密钥并接入'}
-    </button>}>
+  return <section className="panel fleet-admission" aria-labelledby="managed-onboarding-title">
+    <button type="button" className="fleet-back" onClick={onCancel} disabled={busy}>← 返回节点清单</button>
+    <h1 id="managed-onboarding-title">接入节点</h1>
     <form id="managed-onboarding" className="node-onboarding" onSubmit={submit}>
-      <label>节点 IP <input value={ip} required disabled={busy} onChange={e => setIP(e.target.value)} /></label>
-      <label>当前 root 密码 <input type="password" autoComplete="off" value={password} required disabled={busy} onChange={e => setPassword(e.target.value)} /></label>
-      <p>通过 root 连接 {ip.trim() || '目标 IP'} 的 SSH 22 端口。空 Debian 12/13 将安装 Xray 26.11.9 管理环境和节点组件 v0.1.7-pm07.3，管理地址为 127.0.0.1:10085。已有安装或端口冲突时停止。</p>
-      <p>中心会保存此节点专用密钥。在新连接验证密钥并准备恢复后，关闭 SSH 密码登录。以后从节点列表直接管理。</p>
+      <label>节点名称（可选）<input value={alias} disabled={busy} placeholder="默认使用节点 IP" onChange={e => setAlias(e.target.value)} /></label>
+      <div className="node-form-modal__endpoint">
+        <label>节点 IP<input value={ip} required disabled={busy} onChange={e => setIP(e.target.value)} /></label>
+        <label>SSH 端口<input type="number" min="1" max="65535" required value={port} disabled={busy} onChange={e => setPort(e.target.value)} /></label>
+      </div>
+      <label>root 认证方式<select value={method} disabled={busy} onChange={e => { setMethod(e.target.value); setSecret(''); setError(null); }}>
+        <option value="password">密码</option><option value="private_key">公钥认证 · 输入匹配私钥</option><option value="saved">公钥认证 · 使用已存凭据</option>
+      </select></label>
+      {method === 'saved' ? <label>已存 root 私钥<select required value={credential} disabled={busy} onChange={e => setCredential(e.target.value)}>
+        <option value="">请选择私钥凭据</option>{credentials.map(c => <option key={c.id} value={c.id}>{c.name} · {c.id}</option>)}
+      </select></label> : method === 'password'
+        ? <label>当前 root 密码<input type="password" autoComplete="new-password" value={secret} required disabled={busy} onChange={e => setSecret(e.target.value)} /></label>
+        : <label>与目标公钥匹配的 SSH 私钥<textarea autoComplete="off" spellCheck={false} value={secret} required disabled={busy} onChange={e => setSecret(e.target.value)} /></label>}
+      <p>在空 Debian 12/13 上安装管理组件。验证独立密钥连接和恢复通道后关闭 SSH 密码登录。</p>
+      <button type="button" disabled={busy} onClick={onRegister}>仅登记连接资料（不安装）</button>
       {error && <ErrorBlock title="接入请求失败" error={error} />}
+      <footer><button type="submit" className="button-primary" disabled={busy || !ready}>{busy ? '正在提交…' : '初始化并接入'}</button>
+        <button type="button" disabled={busy} onClick={onCancel}>取消</button></footer>
     </form>
-  </NodeFormModal>;
+  </section>;
 }
 
 const phases: Record<string, string> = {
-  policy_state: '核对已恢复的 SSH 策略和管理环境', queued: '已接受', password_login: '验证原登录', environment_check: '检查空节点', management: '安装管理环境',
+  policy_state: '核对已恢复的 SSH 策略和管理环境', queued: '已接受', password_login: '验证密码登录', key_login: '验证密钥登录', environment_check: '检查空节点', management: '安装管理环境',
   install_key: '安装公钥', verify_key: '独立密钥登录', password_policy: '检查恢复并收紧密码', observe_password: '复核新会话',
   completed: '接入完成', unknown: '结果未知',
 };
@@ -55,6 +78,7 @@ const outcomes: Record<string, string> = {
 
 export function ManagedReceipt({ accepted, onTerminal }: { accepted: TaskRecord; onTerminal?: () => void }) {
   const client = useApiClient();
+  const location = useLocation();
   const [task, setTask] = useState(accepted);
   const [error, setError] = useState<ApiError | null>(null);
   useEffect(() => {
@@ -82,10 +106,10 @@ export function ManagedReceipt({ accepted, onTerminal }: { accepted: TaskRecord;
   return <section className="node-onboarding panel" aria-label="本次接入结果">
     <h2>{task.kind === 'node.onboard' ? '本次接入结果' : task.kind === 'node.onboard.download-recovery' ? '继续安装的结果' : '继续关闭密码登录的结果'}</h2>
     {task.kind === 'node.onboard' ? <p>显示此节点原接入任务的记录。再次提交同一目标只读取该任务。</p> :
-      typeof data.source_task === 'string' && <p>原接入任务 <Link to={`/tasks?task_id=${encodeURIComponent(data.source_task)}`}>{data.source_task}</Link></p>}
+      typeof data.source_task === 'string' && <p>原接入任务 <Link state={{fleet:location.search}} to={`/tasks?task_id=${encodeURIComponent(data.source_task)}`}>{data.source_task}</Link></p>}
     <p role="status">{phases[task.phase || 'queued'] ?? task.phase} · {stateLabel(task.status === 'success' ? 'succeeded' : task.status)}</p>
-    <p>节点 {task.node_id} · <Link to={`/tasks?task_id=${encodeURIComponent(task.id)}`}>任务 {task.id}</Link></p>
-    <dl>{Object.entries({ initial_login: '原密码登录', key: '管理密钥', management: '管理环境', password: 'SSH 密码登录', recovery: '恢复检查' }).map(([field, label]) =>
+    <p>节点 {task.node_id} · <Link state={{fleet:location.search}} to={`/tasks?task_id=${encodeURIComponent(task.id)}`}>任务 {task.id}</Link></p>
+    <dl>{Object.entries({ initial_login: '首次认证', key: '管理密钥', management: '管理环境', password: 'SSH 密码登录', recovery: '恢复检查' }).map(([field, label]) =>
       <div key={field}><dt>{label}</dt><dd>{outcomes[String(data[field])] ?? '待核对'}</dd></div>)}</dl>
     {typeof prior.version === 'string' && <p>原 SSH 信任版本 {prior.version} · 原指纹 {String(prior.fingerprint)} · 本次观察 {String(observed.endpoint)} {String(observed.fingerprint)}</p>}
     {typeof data.detail === 'string' && <p>{data.detail}</p>}
@@ -99,6 +123,7 @@ export function SavedPasswordPolicy({ node, blocked, refreshKey, targetRevision,
   node: NodeSummary; blocked: boolean; refreshKey: number; targetRevision: string; onTarget: (t?: RecoveryTarget) => void; verified?: RecoveryTarget;
 }) {
   const client = useApiClient();
+  const location = useLocation();
   const [state, setState] = useState<PasswordPolicyState | null>(null);
   const [error, setError] = useState<ApiError | null>(null);
   const [busy, setBusy] = useState(false);
@@ -132,12 +157,13 @@ export function SavedPasswordPolicy({ node, blocked, refreshKey, targetRevision,
     setError(null);
     return () => { generation.current++; };
   }, [client, node.id]);
+  const source = state?.managed ?? state?.original;
   async function submit() {
-    if (blocked || sending.current || !state?.can_continue || !state.original) return;
+    if (blocked || sending.current || !state?.can_continue || !source) return;
     const token = generation.current;
     sending.current = true;
     setBusy(true);
-    const after = (state.latest ?? state.original).id;
+    const after = (state.latest ?? source).id;
     const reply = await client.continuePasswordPolicy(node.id, after);
     if (generation.current !== token) return;
     sending.current = false;
@@ -147,7 +173,7 @@ export function SavedPasswordPolicy({ node, blocked, refreshKey, targetRevision,
   }
   async function continueDownload() {
     const target = state?.download?.target;
-    if (!target || verified !== target || !state?.original || !password || blocked || sending.current) return;
+    if (!target || verified !== target || !state?.original || (target.login_method !== 'publickey' && !password) || blocked || sending.current) return;
     const token = generation.current;
     sending.current = true;
     setBusy(true);
@@ -161,24 +187,25 @@ export function SavedPasswordPolicy({ node, blocked, refreshKey, targetRevision,
     else setError(reply.error);
   }
   if (error && !state) return <ErrorBlock title="读取原接入结果失败" error={error} />;
-  if (!state?.original) return null;
+  if (!state || !source) return null;
   return <section aria-label="原节点接入与密码登录">
-    <p>原接入任务 <Link to={`/tasks?task_id=${encodeURIComponent(state.original.id)}`}>{state.original.id}</Link> · {stateLabel(state.original.status === 'success' ? 'succeeded' : state.original.status)}</p>
+    {state.original && <p>原接入任务 <Link state={{fleet:location.search}} to={`/tasks?task_id=${encodeURIComponent(state.original.id)}`}>{state.original.id}</Link> · {stateLabel(state.original.status === 'success' ? 'succeeded' : state.original.status)}</p>}
+    {state.managed && <p>管理安装任务 <Link state={{fleet:location.search}} to={`/tasks?task_id=${encodeURIComponent(state.managed.id)}`}>{state.managed.id}</Link></p>}
     {state.download && <section aria-label="组件下载失败后的继续操作">
-      <p>原接入的管理组件下载失败（download_failed），当时尚未安装公钥，密码登录策略保持原值。</p>
+      <p>原接入的管理组件下载失败（download_failed），SSH 密码登录策略保持原值。</p>
       {state.download.reason && <p>{state.download.reason}</p>}
       {state.download.target && <>
-        <p>目标 {state.download.target.host}:{state.download.target.ssh_port}，SSH 信任版本 {state.download.target.trust_version}。请先复核已存密钥和本次密码。继续会在空 Debian 上下载安装管理组件，安装原专用公钥，在新连接验证并准备恢复后关闭 SSH 密码登录。</p>
-        <label>继续安装使用的当前 root 密码 <input type="password" autoComplete="new-password" value={password}
-          disabled={blocked || busy || verified !== state.download.target} onChange={e => setPassword(e.target.value)} /></label>
-        <button type="button" disabled={blocked || busy || !password || verified !== state.download.target} onClick={continueDownload}>继续下载并安装管理组件</button>
+        <p>目标 {state.download.target.host}:{state.download.target.ssh_port}，SSH 信任版本 {state.download.target.trust_version}。{state.download.target.login_method === 'publickey' ? '请先只复核已存私钥。' : '请先复核已存密钥和本次密码。'}继续安装后将验证独立密钥连接和恢复通道，再关闭 SSH 密码登录。</p>
+        {state.download.target.login_method !== 'publickey' && <label>继续安装使用的当前 root 密码 <input type="password" autoComplete="new-password" value={password}
+          disabled={blocked || busy || verified !== state.download.target} onChange={e => setPassword(e.target.value)} /></label>}
+        <button type="button" disabled={blocked || busy || (state.download.target.login_method !== 'publickey' && !password) || verified !== state.download.target} onClick={continueDownload}>继续下载并安装管理组件</button>
       </>}
       {state.download.latest && <ManagedReceipt key={state.download.latest.id} accepted={state.download.latest}
         onTerminal={['queued', 'running'].includes(state.download.latest.status) ? refresh : undefined} />}
     </section>}
     {state.reason && <p>{state.reason}</p>}
-    {state.can_continue && <><p>{node.host}:{node.sshPort} 的管理环境和密钥已验证，SSH 口令策略已恢复。继续将使用原密钥核对主机、关闭密码登录并从新连接验证。</p>
-      <button type="button" disabled={blocked || busy} onClick={submit}>继续关闭 SSH 密码登录</button></>}
+    {state.can_continue && <><p>{node.host}:{node.sshPort}  将用已存密钥核对管理身份和恢复通道，关闭密码登录并从新连接复核。</p>
+      <button type="button" disabled={blocked || busy} onClick={submit}>核验并关闭 SSH 密码登录</button></>}
     {state.latest && <ManagedReceipt key={state.latest.id} accepted={state.latest}
       onTerminal={['queued', 'running'].includes(state.latest.status) ? refresh : undefined} />}
     {error && <ErrorBlock title={state.download ? "继续安装失败" : "继续关闭密码登录失败"} error={error} />}

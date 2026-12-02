@@ -10,7 +10,7 @@ export function NotFoundPage() {
     <div className="page">
       <PageHeader title="未找到" subtitle="找不到所请求的页面。" />
       <p>
-        <Link to="/">返回运行总览</Link>.
+        <Link to="/dashboard">返回运行总览</Link>.
       </p>
     </div>
   );

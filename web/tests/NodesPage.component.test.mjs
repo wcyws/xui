@@ -137,10 +137,12 @@ try {
   failManagement = false;
   await click('刷新节点列表');
   const beforeForm = calls.length;
-  await click('添加节点');
+  await click('接入节点');
+  await click('仅登记连接资料（不安装）');
   assert.equal(renderer.root.findByProps({ id: 'node-form-title' }).children.join(''), '添加节点');
   await click('取消');
-  await click('添加节点');
+  await click('接入节点');
+  await click('仅登记连接资料（不安装）');
   assert.equal(calls.length, beforeForm);
   await change('凭据名称', 'private'); await change('凭据类型', 'private_key'); await change('SSH 用户名', 'root'); await change('SSH 私钥', 'UTF-8 私钥\nline');
   await click('保存新凭据');
@@ -549,7 +551,8 @@ try {
   await click('取消');
 
   await change('选择管理节点', spareNode.id);
-  await click('添加节点');
+  await click('接入节点');
+  await click('仅登记连接资料（不安装）');
   await change('节点名称', 'modal node');
   await change('SSH 地址', 'modal.example');
   await change('SSH 凭据', spareCredential.id);
@@ -639,7 +642,7 @@ try {
   assert.equal(readTargets('B', first.id).length, 2);
   assert.equal(readTargets('B', other.id).length, 1);
   await click(`详情 · ${other.id}`);
-  assert.equal(router.state.location.search, '?quota=node%2Ftwo');
+  assert.equal(router.state.location.search, '?detail=node%2Ftwo&row=node%2Ftwo');
   assert.equal(readTargets('B', other.id).length, 2);
   await resolveDetails('B', bNode, 'late linked detail');
   await resolveDetails('B', other, 'manual other detail');

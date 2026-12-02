@@ -1,11 +1,10 @@
-// SPDX-License-Identifier: GPL-3.0-only
-// Toolbar, status dot, grouped actions and responsive rows adapted from
-// MHSanaei/3x-ui frontend/src/pages/nodes/NodeList.{tsx,css} (2730e4d).
-// Traffic and action placement follow Komari (11332f51e4ca) and
-// Remnawave (20fabab0d788), using XUI's saved observation and routes.
-import { Link } from 'react-router-dom';
+// Altered from Beszel v0.21.2 systems-table{,-columns}.tsx (MIT) and
+// Portainer CE 2.45.4 EnvironmentHeader, EnvironmentCard and EditButtons (zlib).
+// One XUI Node ID drives the row link, filter state and all actions.
+import { Link, useSearchParams } from 'react-router-dom';
 import { useApiClient, type ApiError, type NodeQuotaPolicy, type NodeSummary, type Result, type SavedNodeDetail } from '../../api';
 import type { NodeHealthCard } from '../../api/types';
+import { nodeWorkspaceUrl } from './nodeWorkspace';
 import { useAsync } from '../../hooks/useAsync';
 import { EmptyState, ErrorBlock, Spinner } from '../../components';
 import { stateLabel } from '../../components/taskLabels';
@@ -26,7 +25,7 @@ function ManagementStatus({ management, loading, failed }: {
     </span>
     <span className="node-list__secondary">
       {management?.observed_at
-        ? <time dateTime={management.observed_at}>{management.observed_at}</time>
+        ? <time title={management.observed_at} dateTime={management.observed_at}>{management.observed_at.slice(0, 19).replace('T', ' ')} UTC</time>
         : '无观测时间'}
     </span>
   </>;
@@ -59,11 +58,11 @@ function NodeTrafficCell({ id, readable, refreshKey }: { id: string; readable: b
   const delayed = isHistoricalObservation(received_at, read_at);
   const counts = traffic.value.node;
   return <>
-    <SingBoxInstanceTraffic section={sing_box_instance_traffic} />
+    {sing_box_instance_traffic !== undefined && <details><summary>内核实例流量</summary><SingBoxInstanceTraffic section={sing_box_instance_traffic} /></details>}
     {traffic.error !== null ? <span>{sing_box_instance_traffic !== undefined ? '持久' : ''}流量段采集失败 · {traffic.error}</span>
       : traffic.value.node_id !== id || traffic.value.source !== 'persisted_node_counters' ? <span>节点计数来源不匹配</span>
         : !counts ? <span className="muted">已保存观察缺少节点计数</span>
-          : <dl className="node-traffic">
+          : <dl className="node-traffic fleet-values">
             <div><dt>累计入流量</dt><dd>{counts.inbound_total} B</dd></div>
             <div><dt>累计出流量</dt><dd>{counts.outbound_total} B</dd></div>
             <div><dt>本周期用量</dt><dd>{counts.cycle_usage} B</dd></div>
@@ -101,7 +100,7 @@ function NodeQuotaCell({ id, readable, refreshKey, quotaRevision }: {
 
 export function NodeList({
   nodes, nodesReady, confirmedNodes, refreshKey, quotaRevisions, loading, error, management, managementLoading, managementError, deletingNodes, busyNodes,
-  managementBlocked, onOnboard, onAdd, onCredentials, onRefresh, onManage, onDetails, onQuota, onDelete,
+  managementBlocked, onOnboard, onCredentials, onRefresh, onManage, onDetails, onQuota, onDelete,
 }: {
   nodes: NodeSummary[];
   nodesReady: boolean;
@@ -117,7 +116,6 @@ export function NodeList({
   busyNodes: string[];
   managementBlocked: boolean;
   onOnboard: () => void;
-  onAdd: () => void;
   onCredentials: () => void;
   onRefresh: () => void;
   onManage: (id: string) => void;
@@ -125,13 +123,30 @@ export function NodeList({
   onQuota: (id: string) => void;
   onDelete: (node: NodeSummary) => void;
 }) {
+  const [params, setParams] = useSearchParams();
+  const query = params.get('q') ?? '';
+  const status = params.get('status') ?? '';
+  const needle = query.trim().toLowerCase();
+  function updateFilter(key: string, value: string) {
+    const next = new URLSearchParams(params);
+    if (value) next.set(key, value); else next.delete(key);
+    next.delete('row'); next.delete('y');
+    setParams(next, { replace:true });
+  }
+  const group = (id: string) => {
+    const state = management.get(id)?.state;
+    if (state === 'ready') return 'ready';
+    if (!state || state === 'unknown' || (state === 'unavailable' && !management.get(id)?.observed_at)) return 'unknown';
+    return 'attention';
+  };
+  const visible = nodes.filter(node => (!status || group(node.id) === status) &&
+    (!needle || [node.alias, node.host, node.id].some(value => value.toLowerCase().includes(needle))));
   const confirmedIds = new Set(confirmedNodes.map(node => node.id));
   return <section className="panel node-list" aria-labelledby="saved-nodes">
     <div className="node-list__toolbar">
-      <h2 id="saved-nodes">节点列表</h2>
+      <h1 id="saved-nodes">节点清单</h1>
       <div className="node-list__actions">
-        <button type="button" className="button-primary" onClick={onOnboard}>接入 Debian 节点</button>
-        <button type="button" onClick={onAdd}>添加节点</button>
+        <button type="button" className="button-primary" onClick={onOnboard}>接入节点</button>
         <button type="button" onClick={onCredentials}>管理 SSH 凭据</button>
         <button type="button" disabled={loading} onClick={onRefresh}>刷新节点列表</button>
       </div>
@@ -140,22 +155,30 @@ export function NodeList({
     {error ? <ErrorBlock error={error} title="节点列表读取失败" /> : null}
     {managementError ? <ErrorBlock error={managementError} title="管理状态读取失败" /> : null}
     {!loading && !error && nodes.length === 0 ? (
-      <EmptyState>还没有节点。首次接入 Debian 节点只需 IP 和 root 密码。</EmptyState>
+      <EmptyState>还没有节点。</EmptyState>
     ) : null}
     {nodes.length > 0 ? <>
-      <p className="node-list__source muted">管理状态和代理用量来自中心保存的节点观察，各自显示原时间。中心额度 A 来自中心当前保存的设置，0 为 0，不表示节点已执行。</p>
+      <div className="fleet-controls">
+        <div className="fleet-segments" aria-label="按管理状态筛选">
+          {([['','全部'],['ready','就绪'],['attention','需关注'],['unknown','未知']] as const).map(([key,label]) =>
+            <button key={key} aria-pressed={status === key} onClick={() => updateFilter('status', key)}>{label} <span>{key ? managementLoading || managementError ? '—' : nodes.filter(n => group(n.id) === key).length : nodes.length}</span></button>)}
+        </div>
+        <label>筛选节点 <input type="search" value={query} placeholder="名称、地址或 ID" onChange={e => updateFilter('q', e.target.value)} /></label>
+      </div>
+      <details className="node-list__metadata fleet-help"><summary>用量与状态来源</summary><p>管理状态和代理用量来自中心保存的节点观察，各自显示原时间。中心额度 A 来自中心当前保存的设置，0 为 0，不表示节点已执行。</p></details>
       <table className="node-table node-directory">
         <thead><tr><th scope="col">节点</th><th scope="col">管理状态</th><th scope="col">代理业务用量</th><th scope="col">操作</th></tr></thead>
         <tbody>
-          {nodes.map(node => {
+          {visible.map(node => {
             const blocked = !nodesReady || deletingNodes.includes(node.id);
             return <tr key={node.id}>
               <td>
-                <strong>{node.alias}</strong><span className="node-list__secondary mono">{node.id}</span>
+                <Link className="fleet-target" id={'fleet-' + node.id} to={nodeWorkspaceUrl(node.id,'connection',params)}
+                  onClick={e => { if (e.button === 0 && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey) { e.preventDefault(); if (!blocked && !managementBlocked) onManage(node.id); } }}>{node.alias}</Link>
                 <span className="node-list__secondary mono">SSH {node.host}:{node.sshPort}</span>
                 <details className="node-list__metadata"><summary>保存信息</summary>
                   <dl>
-                    <dt>凭据 ID</dt><dd>{node.credentialId}</dd>
+                    <dt>节点 ID</dt><dd><span>{node.id}</span></dd><dt>凭据 ID</dt><dd>{node.credentialId}</dd>
                     <dt>创建时间</dt><dd>{node.createdAt}</dd>
                     <dt>更新时间</dt><dd>{node.updatedAt}</dd>
                   </dl>
@@ -164,15 +187,16 @@ export function NodeList({
               <td className="node-list__management"><ManagementStatus management={management.get(node.id)} loading={managementLoading} failed={!!managementError} /></td>
               <td aria-label="代理业务用量">
                 <NodeTrafficCell id={node.id} readable={confirmedIds.has(node.id)} refreshKey={refreshKey} />
-                <NodeQuotaCell id={node.id} readable={confirmedIds.has(node.id)} refreshKey={refreshKey} quotaRevision={quotaRevisions.get(node.id) ?? 0} />
+                <details className="fleet-extra"><summary>中心额度</summary><NodeQuotaCell id={node.id} readable={confirmedIds.has(node.id)} refreshKey={refreshKey} quotaRevision={quotaRevisions.get(node.id) ?? 0} /></details>
               </td>
               <td>
                 <div className="node-list__actions">
                   <button type="button" disabled={blocked || managementBlocked} onClick={() => onManage(node.id)}>管理节点</button>
-                  {!blocked && <Link className="link-button" to={`/nodes/${encodeURIComponent(node.id)}/xray`}>内核配置</Link>}
+
                   <details className="node-list__more">
                     <summary>更多操作</summary>
                     <div className="node-list__more-actions">
+                      {!blocked && <Link to={nodeWorkspaceUrl(node.id,'core',params)}>内核配置与快速部署</Link>}
                       {!blocked && <Link className="link-button" to={`/deployments?node_id=${encodeURIComponent(node.id)}`}>部署应用</Link>}
                       <button type="button" disabled={!nodesReady} onClick={() => onDetails(node.id)}>详情 · {node.id}</button>
                       <button type="button" disabled={blocked} onClick={() => onQuota(node.id)}>设置节点额度 · {node.id}</button>
@@ -185,6 +209,7 @@ export function NodeList({
           })}
         </tbody>
       </table>
+      {!visible.length && <p role="status">没有符合筛选条件的节点。</p>}
     </> : null}
   </section>;
 }

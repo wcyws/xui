@@ -83,13 +83,24 @@ export interface TaskRecord {
 }
 
 export interface RecoveryTarget {
+  login_method?: 'publickey';
   host: string;
   ssh_port: number;
   credential_id: string;
   credential_updated_at: string;
   trust_version: string;
 }
+export interface OnboardNodeInput {
+  ip: string;
+  alias?: string;
+  ssh_port: number;
+  password?: string;
+  private_key?: string;
+  credential_id?: string;
+}
+
 export interface PasswordPolicyState {
+  managed?: TaskRecord;
   download?: { target?: RecoveryTarget; reason?: string; latest?: TaskRecord };
   original: TaskRecord | null;
   latest: TaskRecord | null;

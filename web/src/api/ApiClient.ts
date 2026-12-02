@@ -1,3 +1,4 @@
+import type { OnboardNodeInput } from './types';
 import type { CommandTemplate, CommandTemplateInput, CommandTemplatePreview } from './types';
 import type { DraftExportAttachment, DraftExportFormat, DraftImportFormat } from './types';
 import type { CommandPreset, CommandPresetInput, CommandPresetDelete } from './types';
@@ -157,7 +158,7 @@ export interface ApiClient {
   getPasswordPolicy(nodeId: string): Promise<Result<PasswordPolicyState>>;
   continueDownload(nodeId: string, afterTaskId: string, target: RecoveryTarget, password: string): Promise<Result<TaskRecord>>;
   continuePasswordPolicy(nodeId: string, afterTaskId: string): Promise<Result<TaskRecord>>;
-  onboardNode(ip: string, password: string): Promise<Result<TaskRecord>>;
+  onboardNode(input: OnboardNodeInput): Promise<Result<TaskRecord>>;
   createNode(input: CreateNodeInput): Promise<Result<CreatedNode>>;
   cloneNode(sourceId: string, input: CloneNodeInput): Promise<Result<CloneNodeResult>>;
   verifyNodeAuth(nodeId: string, input: EditAuthInput): Promise<Result<EditAuthCheck[]>>;
