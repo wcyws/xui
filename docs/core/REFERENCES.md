@@ -36,16 +36,17 @@ reference_projects/<owner>__<repository>/
 
 ## 中心节点展示与双内核配置
 
-整套 UI 主模板采用 3x-ui 的 React 管理界面。实图中白色侧栏在浅灰工作区外，蓝色选中态表示当前位置；节点清单从行内开操作，节点表单在独立对话框内排列地址和连接参数，入站表单切换相关页签。直接复用其 AppSidebar / CSS、NodeList、NodeFormModal 和 InboundFormModal 中适用部件及布局，按 XUI 的 SSH、双内核和部署数据源适配，并随相应源码保留授权和署名。1Panel 的桌面资源面板和手机抽屉适合主机运维，但其 Vue 应用商店、主机首页和多面板布局不对应这里的逐节点协议配置；XUI 的各页面使用同一主模板。[总览实图](https://github.com/MHSanaei/3x-ui/blob/267379456ae3bcedbd148d4b158cb72b792ddfc2/media/01-overview-light.png) · [节点表单](https://github.com/MHSanaei/3x-ui/blob/267379456ae3bcedbd148d4b158cb72b792ddfc2/frontend/src/pages/nodes/NodeFormModal.tsx) · [入站编辑实例](https://docs.sanaei.dev/storybook/?path=/story/inbounds-inboundformmodal--create) · [1Panel 布局源码](https://github.com/1Panel-dev/1Panel/blob/a2d00b6a8b69fa5089fe22192101e6eb5339a696/frontend/src/layout/index.vue)
+中心采用 Portainer CE 2.45.4 的全局与当前环境导航，节点清单采用 Beszel 0.21.2 的逐台比较与详情入口。管理员处理一台节点的路径为“找到异常或按名定位 → 打开该节点 → 执行适用动作 → 从原任务回看节点或返回原清单”。全局用户、模板、统计和中心设置保有各自入口。3x-ui 只用于已选节点内部的配置编辑。[用户原话](../archive/2026-12-02_USER_UI_REDESIGN.md#用户补充中心多节点交互)
 
-| 管理员操作 | 界面参考与 XUI 取舍 |
+| 管理员操作 | 直接采用的源码与 XUI 适配 |
 |---|---|
-| 对比多台节点 | 用 Komari 的紧凑表格和窄屏卡片层次。首屏按台放管理状态、累计入／出、本周期用量及数据时间。哪吒的时间范围图适合节点详情。主机网卡速率与代理业务用量分别标明来源。 [Komari 表格](https://github.com/komari-monitor/komari-web/blob/11332f51e4ca/src/components/NodeTable.tsx) · [哪吒详情](https://github.com/nezhahq/user-frontend/blob/1dd038bea8f6/src/components/ServerDetailChart.tsx) |
-| 操作远程节点 | 参考 Remnawave 的节点清单、逐台状态和行内操作。从同一节点进入连接、初始化、配置、应用及观察。未采集、历史值和真实零值沿 XUI 已保存的计量来源显示。 [节点清单](https://github.com/remnawave/frontend/blob/20fabab0d788/src/widgets/dashboard/nodes/nodes-datatable/use-nodes-table-widget.tsx) |
-| 配置 Xray | 参考 3x-ui 按入站协议组织普通字段及适用的传输、安全选项；按固定官方 Xray 和 XUI 现有字段、身份、版本及保存／应用合同落地。 [原生表单](https://github.com/MHSanaei/3x-ui/blob/267379456ae3bcedbd148d4b158cb72b792ddfc2/frontend/src/pages/inbounds/form/InboundFormModal.tsx) |
-| 配置 sing-box | 参考 S-UI 的按类型入站编辑及 DNS 服务器、规则的组织。配置字段、对象引用和校验按目标版本的官方 sing-box；页面入口和实际实现范围分开验证。 [S-UI 入站](https://github.com/alireza0/s-ui-frontend/blob/461ec847/src/layouts/modals/Inbound.vue) · [DNS 实图](https://github.com/alireza0/s-ui-frontend/blob/461ec847/media/dns.png) · [sing-box 官方配置](https://github.com/SagerNet/sing-box/blob/v1.14.4/docs/configuration/index.md) |
+| 找需要处理的机器 | 采用 Portainer 的健康状态筛选和保留返回条件、Beszel 的系统清单与名称直达。每台显示名称、管理状态、累计入/出、当前周期用量和数据时间；未采集明确显示。编辑连接是单独操作。保留适用源码及授权（Portainer Zlib、Beszel MIT），标明适配。[状态入口](https://github.com/portainer/portainer/blob/505380c8eecff08cf513c457494bde91634db9ff/app/react/portainer/HomeView/EnvironmentHeader/EnvironmentHeader.tsx) · [对象与行内操作](https://github.com/portainer/portainer/blob/505380c8eecff08cf513c457494bde91634db9ff/app/react/portainer/HomeView/EnvironmentList/EnvironmentItem/EnvironmentCard.tsx) · [系统清单](https://github.com/henrygd/beszel/blob/c97759f0ca4badc824ab0ff43f1571cc3c8f3a72/internal/site/src/components/systems-table/systems-table.tsx) |
+| 对当前节点操作 | 整体导航采用 EnvironmentSidebar 的全局与当前对象分区。工作区显示节点名和地址，连接、内核配置、部署结果及运维均带同一目标；返回可继续已筛选的清单。接入从中心清单单一入口发起。[当前目标导航](https://github.com/portainer/portainer/blob/505380c8eecff08cf513c457494bde91634db9ff/app/react/sidebar/EnvironmentSidebar.tsx) · [编辑连接](https://github.com/portainer/portainer/blob/505380c8eecff08cf513c457494bde91634db9ff/app/react/portainer/HomeView/EnvironmentList/EnvironmentItem/EditButtons.tsx) |
+| 编辑当前节点内核 | Xray 可直接复用 3x-ui 的相关协议、传输、安全和高级页签。sing-box 按当前官方版本及已支持字段呈现。确认部署前查看本次实际下发的完整 Core JSON。[3x-ui 表单](https://github.com/MHSanaei/3x-ui/blob/267379456ae3bcedbd148d4b158cb72b792ddfc2/frontend/src/pages/inbounds/form/InboundFormModal.tsx) · [S-UI 入站](https://github.com/alireza0/s-ui-frontend/blob/461ec847/src/layouts/modals/Inbound.vue) |
 
-首屏把节点名和异常放在最容易找到的位置，数值按单位对齐。配置页面持续显示当前节点和内核，普通操作在前，高级选项按需展开。全站共用一套中文导航、排版、表单与反馈组件。桌面和窄屏均以实际数据核验层次、可读性及主要操作。[用户原话](../archive/2026-11-21_USER_RESUME_AUTONOMY.md#11-月-24-日的探针界面与双内核目标)
+**用户评价。** PeerSpot 的 Portainer 产品总评分为 4.0/5，当次页面只有一份评审。评价者肯定能在一个界面管理容器、卷和栈，也希望交互更直观。Beszel 有管理员因为能搜索系统而迁入，并建议增加分组；该功能建议当次有 30 个赞。另一名管理员管理九台机器，通常只开三台，提出需要保留筛选以减少噪音。XUI 采用其中与少量远程节点有关的操作。[PeerSpot 评价](https://www.peerspot.com/products/portainer-reviews) · [Beszel 搜索与分组](https://github.com/henrygd/beszel/issues/87) · [筛选与返回](https://github.com/henrygd/beszel/issues/1858)
+
+**官方版本实操。** 在隔离的 Portainer 和 Beszel 中分别建两条登记。Portainer 首页显示两台 Down，经状态筛选、按名定位，点编辑进入目标 ID，返回仍保留状态和名称。Beszel 过滤后从名字进入该系统的独立 URL，详情标为 Pending；返回清单可选择另一台。在 XUI 采用自己的接入、状态和实际管理操作。1Panel 的首页以主机资源和应用为主，适用的系统工具放在所选节点。Komari/哪吒可作流量展示参考，Remnawave 和 S-UI 保留相应领域用途。[Portainer 官方操作](https://docs.portainer.io/user/home) · [Beszel 官方界面](https://github.com/henrygd/beszel/tree/v0.21.2#screenshots) · [1Panel 布局](https://github.com/1Panel-dev/1Panel/blob/a2d00b6a8b69fa5089fe22192101e6eb5339a696/frontend/src/layout/index.vue)
 
 ## 活动最小集
 
