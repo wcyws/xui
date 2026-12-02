@@ -38,3 +38,7 @@ node web/tests/first-sing-box.browser.mjs http://127.0.0.1:28351 "$run/browser" 
 实测材料在原工作树 `.local/w07-2351/final/`。浏览器从节点行进入并读到名称、地址、ID；版本核验实际返回 503，随后显式选定本地测试目标 1.14.6。核 Hysteria2/QUIC/TLS 必填关系，切回 VLESS，修改监听端口为 35351、直接出站为 direct-local，在传输分区填入 /w07-local。保存重开、在高级编辑读回、下载 YAML 并原件导入后比对完整草稿。用生产 REST 为该入站绑定独立 UUID，页面渲染的完整 JSON 与 review 响应相等。取消、改身份确认得 409，再核对读到新 UUID，明确应用因本地无合格 Agent 得 503，查询原 Task 列表为零条本节点 Push。桌面及 390px 截图为 desktop-first.png、mobile-transport.png，窄屏文档宽度实测 390px。result.json 记录本次 ID 和结果。正式嵌入构建、SingBoxInboundForm 原组件回归及 TestReviewedPushRejectsChangedIdentity 均通过。
 
 本任到可集成代码、本地正常流程与材料交回。下一接续点为 PM07-2343 持有的 xnode-1。PM 使用独立身份、实际初始化 API 地址、已核验的同节点 1.14.6 和具备持久计量能力的 Agent，核对成功受理 Task、完整上传 Core、运行修订、回访及还场。Worker 本地 503 未创建可回访的成功 Task。
+
+### 从原下发任务返回筛选清单
+
+按 PM16 的 `630170ef`，从节点清单进入内核配置时，`nodeWorkspaceUrl` 将搜索词、状态、行和滚动位置（q/status/row/y）带入地址。确认下发成功后，编辑器按本次受理 ID 打开原 Task，同时以 `state.fleet = location.search` 传递来路。TasksPage 使用该 Task 的 `node_id` 与上述参数生成节点回访链接。原交付 6657 及本地材料保留；本次补接线后，由 PM07-2343 在整合候选从带筛选的清单下发，核原 Task、回访节点及返回清单的位置。

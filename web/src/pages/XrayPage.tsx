@@ -54,7 +54,7 @@ import { WarpWizard } from '../features/xray/WarpWizard';
 import { CFXHTTPPresetEditor } from '../features/xray/CFXHTTPPresetEditor';
 import { OutboundDirectEditor } from '../features/xray/OutboundDirectEditor';
 import { DraftDiffPanel } from '../features/xray/DraftDiffPanel';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { useNode, useSystemNodes, useXrayConfig } from '../hooks/useApiData';
 import { useWatchTask } from '../hooks/useWatchTask';
 import { useTasks } from '../hooks/useApiData';
@@ -118,6 +118,7 @@ function DraftEditor({ nodeId, onBusy, coreBusy, onCorePending, onCoreRead }: { 
   const active = useRef(false);
   const importAbort = useRef<AbortController | null>(null);
   const navigate = useNavigate();
+  const location = useLocation();
   const [firstCore, setFirstCore] = useState<'xray' | 'sing-box'>('xray');
   const [activeTab, setActiveTab] = useState<EditorTab>('basic');
   const [confirmUnknown, setConfirmUnknown] = useState(false);
@@ -271,7 +272,7 @@ function DraftEditor({ nodeId, onBusy, coreBusy, onCorePending, onCoreRead }: { 
     const result = await client.pushNodeConfig(nodeId, review.digest);
     if (!active.current) return;
     finish();
-    if (result.ok) navigate('/tasks?task_id=' + encodeURIComponent(result.value.id));
+    if (result.ok) navigate('/tasks?task_id=' + encodeURIComponent(result.value.id), { state: { fleet: location.search } });
     else { setConfirmUnknown(result.error.cause !== 'backend_error'); setError(result.error); }
   }
   async function compare() {
