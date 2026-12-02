@@ -36,11 +36,13 @@ reference_projects/<owner>__<repository>/
 
 ## 中心节点展示与双内核配置
 
+整套 UI 主模板采用 3x-ui 的 React 管理界面。实图中白色侧栏在浅灰工作区外，蓝色选中态表示当前位置；节点清单从行内开操作，节点表单在独立对话框内排列地址和连接参数，入站表单切换相关页签。直接复用其 AppSidebar / CSS、NodeList、NodeFormModal 和 InboundFormModal 中适用部件及布局，按 XUI 的 SSH、双内核和部署数据源适配，并随相应源码保留授权和署名。1Panel 的桌面资源面板和手机抽屉适合主机运维，但其 Vue 应用商店、主机首页和多面板布局不对应这里的逐节点协议配置；XUI 的各页面使用同一主模板。[总览实图](https://github.com/MHSanaei/3x-ui/blob/267379456ae3bcedbd148d4b158cb72b792ddfc2/media/01-overview-light.png) · [节点表单](https://github.com/MHSanaei/3x-ui/blob/267379456ae3bcedbd148d4b158cb72b792ddfc2/frontend/src/pages/nodes/NodeFormModal.tsx) · [入站编辑实例](https://docs.sanaei.dev/storybook/?path=/story/inbounds-inboundformmodal--create) · [1Panel 布局源码](https://github.com/1Panel-dev/1Panel/blob/a2d00b6a8b69fa5089fe22192101e6eb5339a696/frontend/src/layout/index.vue)
+
 | 管理员操作 | 界面参考与 XUI 取舍 |
 |---|---|
 | 对比多台节点 | 用 Komari 的紧凑表格和窄屏卡片层次。首屏按台放管理状态、累计入／出、本周期用量及数据时间。哪吒的时间范围图适合节点详情。主机网卡速率与代理业务用量分别标明来源。 [Komari 表格](https://github.com/komari-monitor/komari-web/blob/11332f51e4ca/src/components/NodeTable.tsx) · [哪吒详情](https://github.com/nezhahq/user-frontend/blob/1dd038bea8f6/src/components/ServerDetailChart.tsx) |
 | 操作远程节点 | 参考 Remnawave 的节点清单、逐台状态和行内操作。从同一节点进入连接、初始化、配置、应用及观察。未采集、历史值和真实零值沿 XUI 已保存的计量来源显示。 [节点清单](https://github.com/remnawave/frontend/blob/20fabab0d788/src/widgets/dashboard/nodes/nodes-datatable/use-nodes-table-widget.tsx) |
-| 配置 Xray | 参考 3x-ui 按入站协议组织普通字段及适用的传输、安全选项；按固定官方 Xray 和 XUI 现有字段、身份、版本及保存／应用合同落地。 [原生表单](https://github.com/MHSanaei/3x-ui/blob/2730e4d/frontend/src/pages/inbounds/form/InboundFormModal.tsx) |
+| 配置 Xray | 参考 3x-ui 按入站协议组织普通字段及适用的传输、安全选项；按固定官方 Xray 和 XUI 现有字段、身份、版本及保存／应用合同落地。 [原生表单](https://github.com/MHSanaei/3x-ui/blob/267379456ae3bcedbd148d4b158cb72b792ddfc2/frontend/src/pages/inbounds/form/InboundFormModal.tsx) |
 | 配置 sing-box | 参考 S-UI 的按类型入站编辑及 DNS 服务器、规则的组织。配置字段、对象引用和校验按目标版本的官方 sing-box；页面入口和实际实现范围分开验证。 [S-UI 入站](https://github.com/alireza0/s-ui-frontend/blob/461ec847/src/layouts/modals/Inbound.vue) · [DNS 实图](https://github.com/alireza0/s-ui-frontend/blob/461ec847/media/dns.png) · [sing-box 官方配置](https://github.com/SagerNet/sing-box/blob/v1.14.4/docs/configuration/index.md) |
 
 首屏把节点名和异常放在最容易找到的位置，数值按单位对齐。配置页面持续显示当前节点和内核，普通操作在前，高级选项按需展开。全站共用一套中文导航、排版、表单与反馈组件。桌面和窄屏均以实际数据核验层次、可读性及主要操作。[用户原话](../archive/2026-11-21_USER_RESUME_AUTONOMY.md#11-月-24-日的探针界面与双内核目标)
