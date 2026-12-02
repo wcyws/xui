@@ -16,7 +16,7 @@ RUN apk add --no-cache flock openssl tzdata
 COPY --from=build /src/web/xpanel-controller /usr/local/bin/xpanel-controller
 COPY tools/release/controller/compose-start.sh /usr/local/bin/xui-start
 COPY --from=build /client/usr/local/lib/xui/ /usr/local/lib/xui/
-COPY --from=build /src/web/src/LICENSE.3x-ui /src/tools/release/controller/LICENSE.Xray-core /src/tools/release/controller/LICENSE.sing-box /src/tools/release/controller/THIRD_PARTY.md /src/internal/contracts/coreversions/versions.json /usr/share/doc/xui-controller/
+COPY --from=build /src/web/src/LICENSE.* /src/tools/release/controller/LICENSE.Xray-core /src/tools/release/controller/LICENSE.sing-box /src/tools/release/controller/THIRD_PARTY.md /src/internal/contracts/coreversions/versions.json /usr/share/doc/xui-controller/
 WORKDIR /var/lib/xui
 EXPOSE 80 443
 ENTRYPOINT ["/usr/local/bin/xpanel-controller"]
