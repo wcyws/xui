@@ -53,6 +53,10 @@ export function ClientsPage() {
   const [list, setList] = useState<GlobalClient[] | null>(null);
   const [listLoading, setListLoading] = useState(true);
   const [listError, setListError] = useState<ApiError | null>(null);
+  const [keyword, setKeyword] = useState('');
+  const [listSelection, setListSelection] = useState(false);
+  const bindingHeading = useRef<HTMLHeadingElement>(null);
+  const quotaDetails = useRef<HTMLDetailsElement>(null);
   const listRequest = useRef(0);
   const lifetime = useRef(0);
   const request = useRef(0);
@@ -85,10 +89,13 @@ export function ClientsPage() {
     setCreated(false);
     setDeleted(null);
   }
-  async function loadIdentity(create: boolean, clientId = lookupId) {
+  async function loadIdentity(create: boolean, pickedId?: string) {
     invalidateZIP();
     const currentLifetime = lifetime.current;
     const token = ++request.current;
+    setListSelection(pickedId !== undefined);
+    const clientId = pickedId ?? lookupId;
+    if (pickedId !== undefined) setLookupId(pickedId);
     setIdentity(null);
     setNodeId('');
     setError(null);
@@ -105,32 +112,77 @@ export function ClientsPage() {
     } else setError(result.error);
     setPending(null);
   }
+  // Adapt the public NodePicker's keyword matching to the saved user directory.
+  const query = keyword.trim().toLowerCase();
+  const visibleClients = list?.filter(client => [client.id, client.name, client.email].some(value => value.toLowerCase().includes(query)));
+  const selectedNode = nodes.data?.find(node => node.id === nodeId);
+  const identityFeedback = <>
+    {pending ? <Spinner label={`${pending}…`} /> : null}
+    <OperationError error={error} />
+  </>;
+
   return <div className="page">
-    <PageHeader title="客户端" subtitle="创建、读取或编辑全局身份，并管理各节点独立的入站绑定。" />
-    <section className="panel" aria-label="已保存客户端列表">
-      <div className="draft-actions">
-        <h2>已保存的客户端</h2>
+    <PageHeader title="用户" />
+    <section id="client-list" className="panel client-workspace" aria-label="已保存客户端列表">
+      <div className="client-list-toolbar">
+        <label>按名称、ID 或邮箱查找
+          <input type="search" aria-label="按名称、ID 或邮箱查找" value={keyword} onChange={event => setKeyword(event.target.value)} />
+        </label>
         <button type="button" disabled={listLoading} onClick={reloadList}>刷新客户端列表</button>
       </div>
-      <p className="muted">首次分配访问权限时，先创建或选择身份。在“节点绑定”中选择节点、已保存的业务入站和绑定启用状态。保存绑定后，请在“客户端额度 B 流量策略”中填写额度并选择启用或停用，再前往部署应用。</p>
       {listLoading ? <Spinner label="正在读取已保存的客户端…" /> : null}
       <OperationError error={listError} />
       {!listLoading && !listError && list?.length === 0 ? <EmptyState>暂无已保存的客户端。</EmptyState> : null}
-      {!listLoading && !listError && list && list.length > 0 ? <table className="node-table">
+      {!listLoading && !listError && !!list?.length && visibleClients?.length === 0 ? <EmptyState>没有匹配的用户。</EmptyState> : null}
+      {!listLoading && !listError && !!visibleClients?.length ? <table className="node-table client-list-table">
         <thead><tr><th>ID</th><th>名称</th><th>邮箱</th><th>操作</th></tr></thead>
-        <tbody>{list.map((client) => <tr key={client.id}>
+        <tbody>{visibleClients.map((client) => <tr key={client.id}>
           <td className="mono">{client.id}</td><td>{client.name}</td><td>{client.email}</td>
-          <td><button type="button" aria-label={`选择客户端 ${client.id}`} onClick={() => {
-            changeTarget(client.id);
+          <td><button type="button" aria-label={`选择客户端 ${client.id}`} aria-pressed={identity?.id === client.id} onClick={() => {
             void loadIdentity(false, client.id);
+            bindingHeading.current?.focus();
           }}>选择</button></td>
         </tr>)}</tbody>
       </table> : null}
     </section>
-    {identity && <nav className="node-next" aria-label="当前客户端设置"><a href="#client-binding">设置节点绑定</a><a href="#client-policy">设置客户端额度 B</a><a href="/deployments">前往部署应用</a></nav>}
-    <AllClientsExportDialog clients={zipClients} version={zipVersion}
-      onRemove={id => { invalidateZIP(); setZIPClients(values => values.filter(v => v.client_id !== id)); }}
-      onClear={() => { invalidateZIP(); setZIPClients([]); }} />
+    <section id="client-binding" className="panel client-workspace" aria-label="节点绑定工作区">
+      <div className="client-workspace-heading">
+        <h2 ref={bindingHeading} tabIndex={-1}>节点绑定与订阅</h2>
+        {identity && <a href="#client-list">返回用户清单</a>}
+      </div>
+      {listSelection && identityFeedback}
+      {identity ? <>
+        <div className="client-target">
+          <div>
+            <span className="muted">当前用户</span>
+            <strong>{identity.name}</strong>
+            <span className="mono">{identity.id}</span>
+            <span>{identity.email}</span>
+          </div>
+          <div>
+            {nodes.loading ? <Spinner label="正在读取已保存的节点…" /> : null}
+            {nodes.error ? <OperationError error={nodes.error} /> : null}
+            <label className="draft-node-selector">选择节点
+              <select aria-label="已保存节点" value={nodeId} disabled={nodes.loading || !!nodes.error} onChange={event => { invalidateZIP(); setNodeId(event.target.value); }}>
+                <option value="">请选择已保存的节点</option>
+                {nodes.data?.map(node => <option key={node.id} value={node.id}>{node.alias} · {node.host} ({node.id})</option>)}
+              </select>
+            </label>
+            {nodes.data?.length === 0 ? <EmptyState>暂无已保存的节点。</EmptyState> : null}
+            {selectedNode && <>
+              <strong>{selectedNode.alias}</strong>
+              <span>管理地址 {selectedNode.host}</span>
+              <span className="mono">{selectedNode.id}</span>
+            </>}
+          </div>
+        </div>
+        {nodeId ? <BindingEditor key={JSON.stringify([identity.id, nodeId])} client={identity} nodeId={nodeId} node={selectedNode} onAddToZIP={addToZIP} onInvalidate={invalidateZIP} /> : null}
+        <nav className="node-next" aria-label="当前客户端设置">
+          <a href="#client-policy" onClick={() => { if (quotaDetails.current) quotaDetails.current.open = true; }}>设置客户端额度 B</a>
+          <Link to={nodeId ? `/deployments?node_id=${encodeURIComponent(nodeId)}` : '/deployments'}>前往部署应用</Link>
+        </nav>
+      </> : !pending && !error ? <p className="muted">从清单选择用户后，可读写节点绑定并导出订阅。</p> : null}
+    </section>
     {deleted ? <section className="panel" aria-label="客户端删除结果">
       <h2>客户端 {deleted.client_id} 已删除</h2>
       <p role="status">中心身份已删除。此次操作尚未下发，节点应用情况待核实。</p>
@@ -141,8 +193,8 @@ export function ClientsPage() {
         <Link to="/deployments">前往部署应用</Link>
       </li>)}</ul>}
     </section> : null}
-    <section className="panel client-workspace" aria-label="身份工作区">
-      <h2>全局身份</h2>
+    <details className="editor-group client-workspace" aria-label="身份工作区">
+      <summary>身份管理</summary>
       <p className="muted">请分别填写六项信息。客户端 ID、显示邮箱、协议凭据和统计标识使用各自的值。</p>
       <form aria-label="创建身份" onSubmit={(event) => { event.preventDefault(); return loadIdentity(true); }}>
         <fieldset disabled={!!pending} className="client-fields">
@@ -159,8 +211,7 @@ export function ClientsPage() {
         </label>
         <button type="submit" disabled={!!pending || lookupId === ''}>读取身份</button>
       </form>
-      {pending ? <Spinner label={`${pending}…`} /> : null}
-      <OperationError error={error} />
+      {!listSelection && identityFeedback}
       {identity ? <>
         <h3>已保存的身份</h3>
         <p role="status">{created ? '身份已保存到中心，尚未下发到任何节点。' : '已读取中心身份，尚未核对节点应用情况。'}</p>
@@ -169,45 +220,45 @@ export function ClientsPage() {
           <dt>创建时间</dt><dd>{identity.created_at}</dd>
           <dt>更新时间</dt><dd>{identity.updated_at}</dd>
         </dl>
+        <div onChangeCapture={invalidateZIP} onSubmitCapture={invalidateZIP}><ClientIdentityEditor key={`identity:${identity.id}`} client={identity} drafts={identityDrafts} onSaved={saved => {
+          setIdentity(saved.client);
+          setCreated(false);
+          void reloadList();
+        }} /></div>
+        <div onClickCapture={invalidateZIP}><ClientDeletePanel key={`delete:${identity.id}`} client={identity} onDeleted={report => {
+          identityDrafts.current.delete(report.client_id);
+          request.current++;
+          setIdentity(null);
+          setLookupId('');
+          setNodeId('');
+          setError(null);
+          setPending(null);
+          setCreated(false);
+          setDeleted(report);
+          void reloadList();
+        }} /></div>
       </> : null}
-    </section>
-    {identity ? <div onChangeCapture={invalidateZIP} onSubmitCapture={invalidateZIP}><ClientIdentityEditor key={`identity:${identity.id}`} client={identity} drafts={identityDrafts} onSaved={(saved) => {
-      setIdentity(saved.client);
-      setCreated(false);
-      void reloadList();
-    }} /></div> : null}
-    {identity ? <div onClickCapture={invalidateZIP}><ClientDeletePanel key={`delete:${identity.id}`} client={identity} onDeleted={(report) => {
-      identityDrafts.current.delete(report.client_id);
-      request.current++;
-      setIdentity(null);
-      setLookupId('');
-      setNodeId('');
-      setError(null);
-      setPending(null);
-      setCreated(false);
-      setDeleted(report);
-      void reloadList();
-    }} /></div> : null}
-    {identity ? <ClientResetPanel key={`reset:${identity.id}`} clientId={identity.id} /> : null}
-    {identity ? <ClientSyncPanel clientId={identity.id} /> : null}
-    {identity ? <ClientCyclePanel clientId={identity.id} /> : null}
-    {identity ? <ClientObservationPanel clientId={identity.id} /> : null}
-    {identity ? <ClientTrafficPanel key={`traffic:${identity.id}`} clientId={identity.id} /> : null}
-    {identity ? <ClientPolicyEditor key={identity.id} clientId={identity.id} /> : null}
-    {identity ? <section id="client-binding" className="panel client-workspace" aria-label="节点绑定工作区">
-      <h2>节点绑定</h2>
-      <p className="muted">每个节点分别保存完整入站列表和启用状态。此处修改仅保存到中心。</p>
-      {nodes.loading ? <Spinner label="正在读取已保存的节点…" /> : null}
-      {nodes.error ? <OperationError error={nodes.error} /> : null}
-      <label className="draft-node-selector">已保存节点
-        <select aria-label="已保存节点" value={nodeId} disabled={nodes.loading || !!nodes.error} onChange={(event) => { invalidateZIP(); setNodeId(event.target.value); }}>
-          <option value="">请选择已保存的节点</option>
-          {nodes.data?.map((node) => <option key={node.id} value={node.id}>{node.alias} · {node.host} ({node.id})</option>)}
-        </select>
-      </label>
-      {nodes.data?.length === 0 ? <EmptyState>暂无已保存的节点。</EmptyState> : null}
-      {nodeId ? <BindingEditor key={JSON.stringify([identity.id, nodeId])} client={identity} nodeId={nodeId} node={nodes.data?.find((node) => node.id === nodeId)} onAddToZIP={addToZIP} onInvalidate={invalidateZIP} /> : null}
-    </section> : null}
+    </details>
+    {identity ? <>
+      <details className="editor-group" ref={quotaDetails}>
+        <summary>客户端额度 B</summary>
+        <ClientPolicyEditor key={identity.id} clientId={identity.id} />
+      </details>
+      <details className="editor-group">
+        <summary>用量、同步与周期</summary>
+        <ClientTrafficPanel key={`traffic:${identity.id}`} clientId={identity.id} />
+        <ClientObservationPanel clientId={identity.id} />
+        <ClientSyncPanel clientId={identity.id} />
+        <ClientCyclePanel clientId={identity.id} />
+        <ClientResetPanel key={`reset:${identity.id}`} clientId={identity.id} />
+      </details>
+    </> : null}
+    <details className="editor-group">
+      <summary>批量订阅 ZIP（{zipClients.length}）</summary>
+      <AllClientsExportDialog clients={zipClients} version={zipVersion}
+        onRemove={id => { invalidateZIP(); setZIPClients(values => values.filter(v => v.client_id !== id)); }}
+        onClear={() => { invalidateZIP(); setZIPClients([]); }} />
+    </details>
   </div>;
 }
 
@@ -242,7 +293,8 @@ function BindingEditor({ client, nodeId, node, onAddToZIP, onInvalidate }: { cli
     if (token !== request.current) return;
     if (result.ok) {
       setView(result.value);
-      const current = result.value.node_clients.find((client) => client.ClientID === clientId)?.Binding;
+      const current = result.value.node_clients.find(({ ClientID, Binding }) =>
+        ClientID === clientId && Binding.ClientID === clientId && Binding.NodeID === nodeId)?.Binding;
       setInboundIds(current?.InboundIDs ?? []);
       setEnabled(current ? String(current.Enabled) : '');
       setBinding(current ? { node_id: current.NodeID, client_id: current.ClientID, inbound_ids: current.InboundIDs ?? [],
@@ -305,15 +357,22 @@ function BindingEditor({ client, nodeId, node, onAddToZIP, onInvalidate }: { cli
   return <div className="draft-editor">
     <div className="draft-actions">
       <button type="button" disabled={!!pending || unassigning || exporting} onClick={reload}>重新读取已保存的绑定</button>
-      <Link className="link-button" to={`/nodes/${encodeURIComponent(nodeId)}/xray`}>打开内核配置并编译已保存的草稿</Link>
     </div>
     {pending ? <Spinner label={`${pending}…`} /> : null}
     <OperationError error={error} />
     {error ? <p>尚未确认保存。编辑内容已保留，请先重新读取绑定，核对中心状态后再决定是否保存。</p> : null}
     {view ? <>
       <p role="status">{saved ? '绑定已保存到中心，尚未下发。' : '已读取中心状态，尚未核对节点应用情况。'}</p>
-      <p className="muted">编译独立读取已保存状态。请在节点内核配置中重新编译以查看此绑定。</p>
-      <form aria-label="保存绑定" onSubmit={save}>
+      {binding ? <>
+        <dl className="kv client-binding-summary" aria-label="中心保存的绑定">
+          <dt>已保存状态</dt><dd>{binding.enabled ? '启用' : '停用'}</dd>
+          <dt>已保存入站</dt><dd className="mono">{binding.inbound_ids.length > 0 ? binding.inbound_ids.join('、') : '无'}</dd>
+        </dl>
+        <fieldset className="client-subscription" disabled={exporting}><ApiProvider client={exportApi}>
+          <SubscriptionExportDialog clientId={clientId} nodeId={nodeId} clientName={client.name} node={node} binding={binding} inbounds={inbounds} identityVersion={client.updated_at} disabled={!!pending || unassigning} onAddToZIP={onAddToZIP} onInvalidate={onInvalidate} />
+        </ApiProvider></fieldset>
+      </> : <p className="muted">此用户在当前节点上还没有已保存的绑定。</p>}
+      <form className="client-binding-form" aria-label="保存绑定" onSubmit={save}>
         <fieldset disabled={!!pending || unassigning || exporting} className="client-binding-fields">
           <legend>已保存草稿中的入站</legend>
           {inbounds.length === 0 ? <EmptyState>此节点还没有可用的已保存入站。</EmptyState> : null}
@@ -333,22 +392,25 @@ function BindingEditor({ client, nodeId, node, onAddToZIP, onInvalidate }: { cli
             </select>
           </label>
         </fieldset>
-        <button type="submit" disabled={!!pending || unassigning || exporting || enabled === '' || missing.length > 0}>保存绑定</button>
+        <button type="submit" className="button-primary" disabled={!!pending || unassigning || exporting || enabled === '' || missing.length > 0}>保存绑定</button>
       </form>
-      {binding ? <ClientBindingPatchPanel key={readVersion} binding={binding} inbounds={inbounds} disabled={!!pending || unassigning || exporting} onSave={patchBinding} /> : null}
-      {binding ? <fieldset disabled={exporting}><ApiProvider client={exportApi}>
-        <SubscriptionExportDialog clientId={clientId} nodeId={nodeId} binding={binding} inbounds={inbounds} identityVersion={client.updated_at} disabled={!!pending || unassigning} onAddToZIP={onAddToZIP} onInvalidate={onInvalidate} />
-      </ApiProvider></fieldset> : null}
-      {binding ? <details open><summary>已保存的绑定</summary>
-        <pre className="draft-json" aria-label="已保存的绑定">{JSON.stringify(binding, null, 2)}</pre>
-      </details> : null}
-      {node ? <ClientUnassignPanel client={client} node={node} disabled={!!pending || exporting || !binding}
-        onPending={value => { onInvalidate(); busy.current = value; setUnassigning(value); }} onUnassigned={() => {
-          request.current++;
-          setBinding(null);
-          setSaved(false);
-          setView((current) => current ? { ...current, node_clients: current.node_clients.filter((item) => item.ClientID !== clientId) } : current);
-        }} /> : null}
+      <details className="editor-group">
+        <summary>绑定详情与进阶操作</summary>
+        <Link to={`/nodes/${encodeURIComponent(nodeId)}/xray`}>打开内核配置并编译已保存的草稿</Link>
+        {binding ? <>
+          <details><summary>已保存的绑定</summary>
+            <pre className="draft-json" aria-label="已保存的绑定">{JSON.stringify(binding, null, 2)}</pre>
+          </details>
+          <ClientBindingPatchPanel key={readVersion} binding={binding} inbounds={inbounds} disabled={!!pending || unassigning || exporting} onSave={patchBinding} />
+        </> : null}
+        {node ? <ClientUnassignPanel client={client} node={node} disabled={!!pending || exporting || !binding}
+          onPending={value => { onInvalidate(); busy.current = value; setUnassigning(value); }} onUnassigned={() => {
+            request.current++;
+            setBinding(null);
+            setSaved(false);
+            setView(current => current ? { ...current, node_clients: current.node_clients.filter(item => item.ClientID !== clientId) } : current);
+          }} /> : null}
+      </details>
     </> : null}
   </div>;
 }
