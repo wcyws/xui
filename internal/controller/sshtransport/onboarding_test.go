@@ -49,13 +49,13 @@ func TestOnboardingIndependentAuthenticationAndChangedHost(t *testing.T) {
 	if _, err = db.Exec("UPDATE ssh_credentials SET username='root',kind='private_key',encrypted_secret=? WHERE id=?", secret, node.CredentialID); err != nil {
 		t.Fatal(err)
 	}
-	first, err := manager.OpenOnboardingSession(ctx, node, []byte("initial"), nil)
+	first, err := manager.OpenOnboardingSession(ctx, node, []byte("initial"), nil, "")
 	if err != nil {
 		t.Fatal(err)
 	}
 	defer first.Close()
 	for range 2 {
-		session, err := manager.OpenOnboardingSession(ctx, node, nil, &first.Trust)
+		session, err := manager.OpenOnboardingSession(ctx, node, nil, &first.Trust, "")
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -77,7 +77,7 @@ func TestOnboardingIndependentAuthenticationAndChangedHost(t *testing.T) {
 	} else if code, _ := derrors.CodeOf(err); code != derrors.CodeConflict {
 		t.Fatalf("expected identity conflict before remote command, got %v", err)
 	}
-	_, err = manager.OpenOnboardingSession(ctx, node, []byte("initial"), nil)
+	_, err = manager.OpenOnboardingSession(ctx, node, []byte("initial"), nil, "")
 	var challenge *nodes.SSHTrustRequired
 	if !errors.As(err, &challenge) || passwords.Load() != 1 || challenge.Trusted.Version != "1" || challenge.Observed.Endpoint != nodes.NodeEndpoint(node) {
 		t.Fatalf("changed peer must stop before password at original CAS, error=%v calls=%d", err, passwords.Load())

@@ -44,7 +44,7 @@ func TestOnboardingDownloadRecovery(t *testing.T) {
 	}
 	c.dispatcher.Start(ctx)
 	t.Cleanup(func() { c.dispatcher.Shutdown(); _ = closeControllerConnectionManager(c) })
-	node, task, public, err := (onboardingAdmission{db, deps.SecretCodec}).Admit(ctx, netip.MustParseAddr("192.0.2.26"))
+	node, task, public, err := (onboardingAdmission{db, deps.SecretCodec}).Admit(ctx, netip.MustParseAddr("192.0.2.26"), bootstrap.OnboardingRequest{Port: 22, Alias: "test node"})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -211,7 +211,7 @@ func TestOnboardingDownloadRecovery(t *testing.T) {
 	var interrupted contracttask.Task
 	var diagnosticSibling nodes.Node
 	for i, variant := range []string{"legacy", "unknown", "installed", "other-key", "interrupted"} {
-		sibling, queued, _, err := (onboardingAdmission{db, deps.SecretCodec}).Admit(ctx, netip.MustParseAddr(fmt.Sprintf("192.0.2.%d", 40+i)))
+		sibling, queued, _, err := (onboardingAdmission{db, deps.SecretCodec}).Admit(ctx, netip.MustParseAddr(fmt.Sprintf("192.0.2.%d", 40+i)), bootstrap.OnboardingRequest{Port: 22, Alias: "test node"})
 		if err != nil {
 			t.Fatal(err)
 		}

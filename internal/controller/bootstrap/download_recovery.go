@@ -16,6 +16,7 @@ import (
 const DownloadRecoveryKind = "node.onboard.download-recovery"
 
 type RecoveryTarget struct {
+	LoginMethod         string    `json:"login_method,omitempty"`
 	Host                string    `json:"host"`
 	Port                int       `json:"ssh_port"`
 	CredentialID        string    `json:"credential_id"`
@@ -47,13 +48,18 @@ type recoveryInput struct {
 type reviewedNode string
 
 type authReview struct {
-	trust     nodes.SSHTrustSnapshot
-	updatedAt time.Time
+	loginMethod string
+	trust       nodes.SSHTrustSnapshot
+	updatedAt   time.Time
 }
 
 // RecordAuthReview retains the target of a separate verification, never its password.
 func (s *Service) RecordAuthReview(nodeID string, trust nodes.SSHTrustSnapshot, updatedAt time.Time, checks []nodes.EditAuthCheck) {
 	key := reviewedNode(nodeID)
+	if len(checks) == 1 && checks[0].Source == "saved" && checks[0].Method == "publickey" && checks[0].Status == "verified" {
+		s.pending.Store(key, authReview{trust: trust, updatedAt: updatedAt.UTC(), loginMethod: "publickey"})
+		return
+	}
 	if len(checks) != 2 || checks[0].Source != "saved" || checks[0].Method != "publickey" ||
 		(checks[0].Status != "verified" && checks[0].Status != "not_offered" && checks[0].Status != "rejected") ||
 		checks[1].Source != "provided" || checks[1].Method != "password" || checks[1].Status != "verified" {
@@ -161,14 +167,14 @@ func (s *Service) downloadRecovery(ctx context.Context, nodeID string, original 
 		state.Reason = "当前凭据的登录身份或实际公钥与首次接入不符。"
 		return state, input, nil
 	}
-	target := RecoveryTarget{Host: node.Host, Port: node.SSHPort, CredentialID: node.CredentialID, CredentialUpdatedAt: cred.UpdatedAt, TrustVersion: trust.Version}
+	target := RecoveryTarget{LoginMethod: r.LoginMethod, Host: node.Host, Port: node.SSHPort, CredentialID: node.CredentialID, CredentialUpdatedAt: cred.UpdatedAt, TrustVersion: trust.Version}
 	state.Target = &target
 	input = onboardingInput{node: node, publicKey: ssh.MarshalAuthorizedKey(publicKey), recovery: &recoveryInput{target: target, trust: trust, planID: r.Bootstrap.PlanID, releaseID: r.Bootstrap.ReleaseID, originalKey: r.OriginalKey}}
 	return state, input, nil
 }
 
 func (s *Service) ContinueDownload(ctx context.Context, nodeID string, request DownloadRecoveryRequest) (contracttask.Task, error) {
-	if nodeID == "" || request.AfterTask == "" || request.Password == "" {
+	if nodeID == "" || request.AfterTask == "" {
 		return contracttask.Task{}, derrors.ErrInvalid
 	}
 	admitted, err := s.dispatcher.Enqueue(func() (contracttask.Task, error) {
@@ -190,15 +196,19 @@ func (s *Service) ContinueDownload(ctx context.Context, nodeID string, request D
 			return contracttask.Task{}, derrors.New(derrors.CodeConflict, state.Reason)
 		}
 		target := state.Target
-		if target.Host != request.Target.Host || target.Port != request.Target.Port || target.CredentialID != request.Target.CredentialID ||
+		if (target.LoginMethod == "publickey") != (request.Password == "") {
+			return contracttask.Task{}, derrors.ErrInvalid
+		}
+		if target.LoginMethod != request.Target.LoginMethod || target.Host != request.Target.Host || target.Port != request.Target.Port || target.CredentialID != request.Target.CredentialID ||
 			target.TrustVersion != request.Target.TrustVersion || !target.CredentialUpdatedAt.Equal(request.Target.CredentialUpdatedAt) {
 			return contracttask.Task{}, derrors.New(derrors.CodeConflict, "节点、凭据或信任版本已变化，请重新复核。")
 		}
 		review, ok := s.pending.Load(reviewedNode(nodeID))
-		if !ok || review != (authReview{trust: input.recovery.trust, updatedAt: target.CredentialUpdatedAt.UTC()}) {
-			return contracttask.Task{}, derrors.New(derrors.CodeConflict, "请先复核当前可信端点的已存密钥和本次密码。")
+		if !ok || review != (authReview{loginMethod: target.LoginMethod, trust: input.recovery.trust, updatedAt: target.CredentialUpdatedAt.UTC()}) {
+			return contracttask.Task{}, derrors.New(derrors.CodeConflict, "请先复核当前可信端点的接入认证方式。")
 		}
 		r := NewOnboardingResult()
+		r.LoginMethod = target.LoginMethod
 		r.OriginalKey = input.recovery.originalKey
 		r.SourceTask, r.AfterTask = original.ID, request.AfterTask
 		raw, err := json.Marshal(r)

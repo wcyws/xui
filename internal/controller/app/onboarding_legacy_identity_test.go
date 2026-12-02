@@ -17,6 +17,7 @@ import (
 	"time"
 
 	contracttask "github.com/wcyws/xui/internal/contracts/task"
+	"github.com/wcyws/xui/internal/controller/bootstrap"
 	"github.com/wcyws/xui/internal/controller/httpapi"
 	"github.com/wcyws/xui/internal/controller/nodes"
 	storecore "github.com/wcyws/xui/internal/controller/store/core"
@@ -37,11 +38,11 @@ func TestLegacyDownloadFailureCredentialBinding(t *testing.T) {
 	c.dispatcher.Start(ctx)
 	t.Cleanup(func() { c.dispatcher.Shutdown(); _ = closeControllerConnectionManager(c) })
 	admit := onboardingAdmission{db: db, codec: deps.SecretCodec}
-	b, _, keyB, err := admit.Admit(ctx, netip.MustParseAddr("192.0.2.20"))
+	b, _, keyB, err := admit.Admit(ctx, netip.MustParseAddr("192.0.2.20"), bootstrap.OnboardingRequest{Port: 22, Alias: "test node"})
 	if err != nil {
 		t.Fatal(err)
 	}
-	a, task, keyA, err := admit.Admit(ctx, netip.MustParseAddr("192.0.2.10"))
+	a, task, keyA, err := admit.Admit(ctx, netip.MustParseAddr("192.0.2.10"), bootstrap.OnboardingRequest{Port: 22, Alias: "test node"})
 	if err != nil {
 		t.Fatal(err)
 	}
