@@ -6,6 +6,7 @@ import {NodeScopeHistoryChart} from './NodeScopeHistoryChart';
 
 type Query = NodeScopeHistoryQuery & {nodeId: string};
 type State = {generation: number; query: Query; data: History | null; error: ApiError | null; loading: boolean};
+const scopeNames: Record<HistoryScope, string> = { client: '客户端', inbound: '入站', outbound: '出站' };
 function itemState(item: NodeScopeHistoryItem, scopeId: string) {
  if (item.state === 'traffic_error') return 'traffic_error：流量段失败';
  if (item.state === 'source_mismatch') return 'source_mismatch：来源不可消费';
@@ -43,17 +44,16 @@ export function NodeScopeHistory({nodeId}: {nodeId: string | null}) {
  const candidates = [...new Set(data?.items.flatMap(i => i.state === 'available' ? i.rows?.map(r => r.scope_id) ?? [] : []) ?? [])];
  const selected = candidates.includes(scopeId) ? scopeId : '';
  return <section aria-label="节点范围接收观察历史" className="panel scope-history">
-  <h2>客户端 / Inbound / Outbound 原计数历史</h2>
-  <p>独立查询所选节点。UTC [from,to) 右端不含；received_at 是中心接收时间，row updated_at 是各行持久时间，read_at 仅本次页读完成。</p>
-  <p>client 本地 cycle 不是中心全局 B；inbound/outbound 不新增额度。累计 / cycle 不是区间消费或速率，不 SUM 或差分为账单、余额、人数，也不证明当前在线、代理、应用或施限。不按当前绑定过滤历史，不补零或连接缺行。</p>
+  <h2>查询节点明细</h2>
+  <p className="muted">按中心接收时间筛选所选节点，结束时间不含。</p>
   <form onSubmit={submit} className="statistics-query" aria-label="范围历史查询">
-   <label>范围<select aria-label="范围" value={scope} onChange={e => {invalidate(); setScope(e.target.value as HistoryScope);}}>{(['client','inbound','outbound'] as const).map(s => <option key={s} value={s}>{s}</option>)}</select></label>
+   <label>明细维度<select aria-label="范围" value={scope} onChange={e => {invalidate(); setScope(e.target.value as HistoryScope);}}>{(['client','inbound','outbound'] as const).map(s => <option key={s} value={s}>{scopeNames[s]}</option>)}</select></label>
    <label>范围起始时间（UTC RFC3339）<input aria-label="范围起始时间" required value={from} onChange={e => {invalidate(); setFrom(e.target.value);}} placeholder="2026-10-16T00:00:00Z"/></label>
    <label>范围结束时间（UTC RFC3339，右端不含）<input aria-label="范围结束时间" required value={to} onChange={e => {invalidate(); setTo(e.target.value);}} placeholder="2026-10-17T00:00:00Z"/></label>
    <label>范围每批点数<input aria-label="范围每批点数" type="number" min="1" max="500" required value={limit} onChange={e => {invalidate(); setLimit(e.target.value);}}/></label>
-   <button type="submit" disabled={!nodeId}>查询范围历史</button>
+   <button className="button-primary" type="submit" disabled={!nodeId}>查询明细历史</button>
   </form>
-  {!current ? <p>选择节点和独立范围范围后显式查询；初始不读取范围历史。</p> : <>
+  {current && <>
    <p>所查范围 {current.query.scope}；节点 {current.query.nodeId}；完整范围 [{data?.from ?? current.query.from}, {data?.to ?? current.query.to})；每批 {current.query.limit} 点。</p>
    <button onClick={() => void load(current.query)}>重读范围当前范围</button>
    {current.loading && <p role="status">正在读取范围历史…</p>}
@@ -74,5 +74,9 @@ export function NodeScopeHistory({nodeId}: {nodeId: string | null}) {
     {data.next_cursor && <button disabled={current.loading} onClick={() => void load(current.query, data.next_cursor!)}>{current.error ? '重试范围继续加载' : '继续加载范围'}</button>}
    </>}
   </>}
+  <details><summary>明细与计量说明</summary>
+   <p>received_at 是中心接收时间，updated_at 来自节点原计量行，read_at 是本页读取完成时间。</p>
+   <p>客户端显示节点本地周期用量，中央 B 入账请查看全局用户入账。入站和出站显示原累计与周期计量。缺行不补零，历史保留当时的原 ID，不按当前绑定筛选。原计量无法推算区间消费、速率、账单、余额、人数或当前运行和施限状态。</p>
+  </details>
  </section>;
 }
