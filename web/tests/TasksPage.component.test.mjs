@@ -98,10 +98,11 @@ try {
       selectedTask: task,
     }),
   );
-  for (const field of ['任务 ID', '类型', '节点 ID', '状态', '阶段', '进度', '任务数据', '创建时间', '更新时间']) {
+  for (const field of ['任务 ID', '类型', '节点 ID', '状态', '阶段', '进度', '创建时间', '更新时间']) {
     assert.match(detailMarkup, new RegExp(`<dt>${field}</dt>`));
   }
   assert.match(detailMarkup, /<dt>节点 ID<\/dt><dd>—<\/dd>/);
+  assert.match(detailMarkup, /<details><summary>任务原始数据<\/summary><pre class="task-payload">/);
   assert.match(detailMarkup, /opaque-target/);
   assert.match(detailMarkup, /nested/);
   assert.doesNotMatch(detailMarkup, /<dt>target<\/dt>|<dt>global<\/dt>|%|<dt>phases<\/dt>|<dt>logs<\/dt>/);
@@ -278,7 +279,7 @@ try {
     const missingDrawer = renderer.root.findByProps({ role: 'dialog' });
     assert.ok(missingDrawer.findAllByType('p').some(p => p.children.includes('当前节点清单中没有此任务的节点。')));
     assert.ok(missingDrawer.findAllByType('dd').some(dd => dd.children.includes(missing.node_id)));
-    assert.equal(missingDrawer.findByType('a').props.href, '/nodes?detail=deleted-node');
+    assert.equal(missingDrawer.findAllByType('a').find(a => a.children.includes('返回原节点')).props.href, '/nodes?detail=deleted-node');
     await click(noNode.id);
     assert.equal(identity().length, 0);
     assert.ok(calls.some(([path]) => path === '/api/v1/tasks/no-node/events?after=0'));
@@ -319,7 +320,10 @@ try {
     assert.equal(fields()['节点额度执行判断'], '未取得匹配的节点级执行记录');
     assert.deepEqual(nodeValues(), [exactNode.alias, 'exact.example:22']);
     assert.ok(calls.every(([path]) => path.startsWith('/api/v1/tasks') || path === '/api/v1/nodes'));
-    assert.match(JSON.stringify(renderer.toJSON()), /原持久日志/);
+    const logDetails = renderer.root.findByProps({ className: 'task-log-panel' }).findByType('details');
+    assert.equal(logDetails.props.open, undefined);
+    assert.equal(logDetails.findByType('summary').children.join(''), '详细日志（1 条）');
+    assert.equal(logDetails.findByType('pre').children.join(''), '原持久日志');
     assert.equal(renderer.root.findByProps({ className: 'task-payload' }).children.join(''), JSON.stringify(task.payload, null, 2));
     assert.equal(links().length, 1);
     assert.equal(links()[0].props.href, expectedLink);
