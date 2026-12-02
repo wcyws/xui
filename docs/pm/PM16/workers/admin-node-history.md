@@ -11,3 +11,13 @@
 ## 路径与验收
 
 允许 web/src 下 DashboardPage、StatisticsPage、直接关联的统计/总览组件、现有路由/样式/已有 API 的相关成员、直接受影响的既有测试及本文件。只动所需，保留业务与兼容行为；PM 管领域 README 和获授权 STATUS。Worker 用自己的独立新 Controller/SQLite 库与合法可区分历史输入，正常 production SPA 在桌面及 390px 操作，保存两种宽度的真实画面、节点/时段 GET 与完整精确响应和可见值，切换和重开核回同机。由真实历史来源覆盖有值和未采集，核全局用户与其他维度可达。向 PM 报首次真实集成；固定提交、可复跑材料和交付归 PM，PM 独立库/输入亲验。区间截止固定实现及证据交回；身份、时间或计量混用、权限/写冲突与上下文承压时先沿直属链核正。默认 sol/max 足以执行现有只读来源的有界 UI 改版。保留全部试用及受限配对；无现场需要、无获准债。
+
+## Worker 固定实现与实测
+
+产品由 `b27454aa` 和 `85d3bd74` 固定。总览复用已有节点详情的 SSH 地址，卡片按原 `node_id` 打开 `/statistics?node_id=…`。统计页按 URL 恢复节点和当前分项。节点、系统与内核、节点明细、全局用户入账一次展示一项，切换分项可回到原表单和已加载页。节点时间选择器按 UTC 整秒提交，原带时区和小数秒的 RFC3339 仍可从精确输入提交。三项原值、状态、来源、原接收和行时间保留，并沿原接口独立读取中心当前模式。健康、代理检查及详细资源继续走原入口。
+
+沿用 1Panel 的路由驱动选中态和单内容区，用现有 React Router 链接及 XUI 面板样式承载。已有 GPL-3.0 许可与源码归属保留。上游 `79f0ba15` 的监控页使用 RouterViewCache，这里由原 React 组件保留表单和分页状态。[1Panel `host/monitor/index.vue`](https://github.com/1Panel-dev/1Panel/blob/e7ef35740ccd5ea026e091ee15168a2ba35ab923/frontend/src/views/host/monitor/index.vue) · [RouterButton](https://github.com/1Panel-dev/1Panel/blob/e7ef35740ccd5ea026e091ee15168a2ba35ab923/frontend/src/components/router-button/index.vue)
+
+复跑入口 `/work/xui/.local/w16-node-history-2362/VERIFY.md`。最终原件在同根 `final-02/`，含 `result.json`、`1440-03-traffic-all.png`、`390-03-traffic-all.png` 及相应 HTML、可见文字、完整 HTTP 请求和响应。生产版 Chromium 实走两宽度，实际三页逐行比对原接收包、SQLite 接收时间、响应、可见三值和行时间。覆盖真实 0、已有接收点缺计量行、所选时段成功空、未采集节点、实际 400、当前模式、系统资源、三类节点明细和原 F11 用户入账。切换节点、刷新、粘贴目标地址与直开旧入口均实测。浏览器两宽度各 36 次 API 请求均为 GET，观测区间全库一致。正常构建与总览、统计直接回归通过。生产 Agent 在本地隔离库读取明确的测试 CounterRepo 输入，现场线路流量及内核就绪沿既有证据和各自验收链办理。
+
+本任到界的接续点为 PM16-2342 在其独立库和输入上核同一候选，管理唯一产品 PR。全站固定包、独立绿联单 YAML 冷启动、LAN 回访及该版唯一发行沿 #2342 与 #2357。
