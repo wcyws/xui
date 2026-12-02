@@ -44,3 +44,27 @@ PM 已集成后端 26aa8a6134f219af8a9370197dfa7b5ee04ed381，以独立构建、
 清单直接比较名称、管理状态、累计入与出、周期用量和数据时间。首屏可选目标或异常，进入某台后呈现它的名称、地址、连接、内核配置、部署结果和运维；返回保留筛选及位置，原任务可回同一台。窄屏保留目标和可操作项，实测两个不同状态的持久节点及 390px 宽度，无观测的字段保留未知。现有同一控制器路由及数据源继续提供实际值。
 
 另以 PM 自建已保存私钥和独立空态在 26aa8a61 实际接入成功，Task e2357295712f4ae390ea7ef05350bda4，管理安装/独立密钥验证/恢复通道成功，password=disabled。新握手仅提供 publickey，持久节点回指本次已存 Credential。此为正常后端验证，桌面与 390px 完整操作仍由 PM 另行执行。
+
+## Worker 本地验证与接续点
+
+纯后端提交 `26aa8a6134f219af8a9370197dfa7b5ee04ed381` 已通过 checkpoint 6623 交 PM 独验。原 `POST /api/v1/nodes/onboard` 在同一事务保存 Node、管理凭据引用和原 Task，接收 IP、SSH 端口、可选名称及密码、未加密匹配私钥、已存 root 私钥 ID 三者之一。旧请求省略端口仍取 22。密钥起步沿原真实 SSH 安装路径，不重复追加已安装的公钥。首次及显式复核在确认密钥与恢复通道后观察新连接。已仅密钥的节点可现场复核而无需重载。既有节点以原安装 Task（含独立的手动 bootstrap 安装）及远端同一 Node/Task/plan 标记核对。原下载恢复、失败与回滚记录留在原 Task。
+
+本地验证使用隔离临时库、密钥和 loopback。通过 `go test ./internal/controller/app ./internal/controller/sshtransport -run 'Onboard|RevisitManagedKeyOnlyNode|PasswordPolicy|DownloadRecovery|LegacyDownload' -count=1`。正常 HTTP、真实本地 SSH 服务分别以密码、输入私钥及已存私钥完成握手，按测试条件在预检或取包阶段停止；回读原 Task 的准确失败阶段。既有手动安装记录上的显式复核完成三次真实 key-only SSH 连接，远端命令由测试端处理。另用本机 OpenSSH 的 `sshd -T -C` 实读同一隔离配置，原 `00-xui-admin.conf` 和旧 `00-xui-managed-key.conf` 同时存在时，增加再撤回产品覆盖文件，两项口令认证均为 yes → no → yes。真实 Debian 来宾效果由 PM 独验。
+
+原工作树未提交的 Web 中间版通过 production 构建及 NodesPage、NodeEdit、TasksPage 定向组件测试。Linux 本地实际 Controller 和 Chromium 从节点表单分别提交密码、私钥，刻意选择无 SSH 服务的本地端口，精确读回两笔原任务的失败阶段和密码策略 unchanged。关进程、关闭浏览器后，使用同库同 key 的新 Controller 与新 Chromium，从原节点回到原 Task，编辑两个节点的名称、读回列表成功。无秘密回执与复现脚本在 `/work/xui/.local/w16-2345/`（`browser-observations.json`、`browser.log`、`local-check.py`、`check-browser.mjs`）。此结果检验数据流，仅作为中间版证据。
+
+## 中文多机首片与来源
+
+主管最终指令 `w2345-cn-center-final` 采用 1Panel 中文多机操作。Worker 在已集成 #2349 的 `b6e379cf557318eb31a394fe8b9eb33db09ca474` 工作树读取 `dec02-cn` 实材、1Panel #11294 的多机菜单/目标设置反馈、#11735 的高频节点总览反馈。以下为本片实际适配。
+
+| XUI 文件 | 上游部件与本地操作 |
+| --- | --- |
+| `features/nodes/NodePicker.tsx`、`styles.css` | 1Panel-dev/1Panel `a2d00b6a8b69fa5089fe22192101e6eb5339a696` 的 `frontend/src/layout/components/Sidebar/components/node-drawer/index.vue`。将关键词匹配、分组计数、名称选择与选择后关闭移植到 React。XUI 没有用户分组字段，按已保存管理状态分组，显示 SSH 地址与当前所选；用原 Node ID 导航。附 `web/src/LICENSE.1panel`（GPLv3）。 |
+| `App.tsx`、`AppShell.tsx`、`features/nodes/NodeWorkspaceNav.tsx`、`nodeWorkspace.ts` | 首页和主导航打开节点，运行总览在 /dashboard；复用 Portainer EnvironmentSidebar 的已选对象工作区和 EnvironmentCard 的点名直达/返回，XUI 原路由分别承载连接、运行确认、内核、部署结果及运维。 |
+| `features/nodes/NodeList.tsx`、`styles.css` | 保留 Portainer HomeView/EnvironmentHeader 的状态筛选、EnvironmentCard 与 EditButtons 的逐对象动作，以及 Beszel systems-table / systems-table-columns 的行目标和可比数据；字段由原节点健康卡、持久观察、中心额度提供。上述两个项目固定 SHA 见本页“中心多节点工作区”，原许可随 `web/src/LICENSE.portainer`、`LICENSE.beszel` 提供。 |
+| `features/nodes/ManagedOnboarding.tsx`、`NodeOnboarding.tsx`、`pages/TasksPage.tsx` | 对照妙妙屋 X 的服务器接入向导、服务器清单与结果回访；单一接入表单接 XUI 原受管 Debian、SSH 和 Task。订阅节点与协议导入不属于此入口。 |
+| `features/nodes/NodeDeploymentResults.tsx`、`pages/NodesPage.tsx`、`SystemPage.tsx` | 对照 X-Panel 逐机部署/结果操作；按 Node ID 进入原工具。展示中心最近 20 个 Task 中该机的部署记录，另有该机持久运行确认入口。配置编辑及快速部署调用原 PM07 实现。 |
+
+`web/build-production.sh` 生成嵌入 SPA 的 Controller。NodesPage、NodeEdit、NodeDetails、TasksPage、SystemPage 定向组件验证通过，包括精确流量/时间、未取得与已存零值、原 Task 与节点的绑定。Worker 独立临时库通过正常首页、表单创建两台不同名称的节点，1280px 用密码、390px 用匹配私钥。loopback 端口刻意关闭，两笔 Task 各自停在 password_login、key_login，原密码策略未变。重启 Controller 并重开 Chromium，在启动轮询后向本岗库写入一条 ready、一条 offline 状态样本，分别实查两个宽度的筛选、按名称及地址切换两台机器、对象内四项操作、打开原 Task、返回同一 Node ID、回列表恢复筛选和滚动位置、逐台编辑持久名称。首轮将状态样本写在启动前，被真实失败轮询清除，原观察保存在 center-debug.log。成功实测记录、精确原 Task/Node ID、截图与复现脚本均在 `/work/xui/.local/w16-2345/` 的 `center-*`、`fleet-*.png`、`node-*.png`。
+
+本任区间交清点为双认证后端及以上公共首片来源提交交 PM；中心方向已由主管裁决，原合同及单写者持续到本片交回。下一接续点为 PM16-2342 在 xnode-3 用桌面/390 真机独验首次双认证、旧节点和原任务回访并还场，依现场结果决定本片返修。其余中心页面由直属 PM 按 #2342 分派。

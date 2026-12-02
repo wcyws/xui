@@ -2,7 +2,8 @@ import { stateLabel } from '../components/taskLabels';
 /** Independent recent-task records page. */
 
 import { useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link, useLocation, useSearchParams } from 'react-router-dom';
+import { nodeWorkspaceUrl } from '../features/nodes/nodeWorkspace';
 import type { TaskRecord } from '../api';
 import { useTaskRecords } from '../hooks/useApiData';
 import { useTaskEvents } from '../hooks/useTaskEvents';
@@ -177,12 +178,13 @@ export function TasksPageView({
 
 function LiveTaskDetails({ taskId, onClose }: { taskId: string; onClose: () => void }) {
   const events = useTaskEvents(taskId);
+  const location = useLocation();
   const task = events.task;
   return (
     <section className="task-live-details" aria-label={`任务事件 ${taskId}`}>
       {task ? <TaskDetails task={task} onClose={onClose}>
-        {task.kind === 'node.push' && task.node_id ? (
-          <p><Link className="link-button" to={`/nodes?detail=${encodeURIComponent(task.node_id)}`}>查看节点运行确认</Link></p>
+        {task.node_id ? (
+          <p><Link className="link-button" to={nodeWorkspaceUrl(task.node_id,'detail',new URLSearchParams(location.state?.fleet))}>{task.kind === 'node.push' ? '查看节点运行确认' : '返回原节点'}</Link></p>
         ) : null}
       </TaskDetails> :
         <div className="panel__head"><h2>任务 {taskId}</h2><button type="button" className="link-button" onClick={onClose}>关闭</button></div>}

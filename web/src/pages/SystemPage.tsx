@@ -33,6 +33,7 @@ export interface SystemPageViewProps {
   coreServiceLogs?: ReactNode;
   nodes: AsyncState<NodeSummary[]>;
   kernels: AsyncState<KernelPackage[] | null>;
+  fixedNode?: boolean;
   selectedNodeId: string;
   onNodeChange: (nodeId: string) => void;
   onRefresh: () => void;
@@ -56,7 +57,7 @@ export function SystemPageView({
   coreServiceLogs,
   nodes,
   kernels,
-  selectedNodeId,
+  selectedNodeId, fixedNode,
   onNodeChange,
   onRefresh,
   apt,
@@ -77,8 +78,8 @@ export function SystemPageView({
   return (
     <div className="page">
       <PageHeader
-        title="系统维护"
-        subtitle="备份与恢复中心、维护 Debian 内核与软件包，以及查看节点代理内核服务日志、管理重启、命令、网络和组件清理。"
+        title={fixedNode ? '节点运维' : '系统维护'}
+        subtitle={fixedNode ? undefined : '备份与恢复中心、维护 Debian 内核与软件包，以及查看节点代理内核服务日志、管理重启、命令、网络和组件清理。'}
         actions={
           selectedNode && !nodes.loading && !nodes.error ? (
             <button className="link-button" type="button" onClick={onRefresh}>
@@ -97,7 +98,7 @@ export function SystemPageView({
         <EmptyState>尚未添加节点。</EmptyState>
       ) : null}
 
-      {nodes.data && nodes.data.length > 0 ? (
+      {!fixedNode && nodes.data && nodes.data.length > 0 ? (
         <section className="panel">
           <div className="panel__head">
             <h2>节点</h2>
@@ -203,14 +204,14 @@ export function SystemPageView({
   );
 }
 
-export function SystemPage() {
+export function SystemPage({ nodeId }: { nodeId?: string } = {}) {
   const client = useApiClient();
   const [refreshKey, setRefreshKey] = useState(0);
   const [routeConfirmationVersion, setRouteConfirmationVersion] = useState(0);
   const invalidateRouteConfirmation = () => setRouteConfirmationVersion(version => version + 1);
   const nodes = useSystemNodes(refreshKey);
   const [selection, setSelection] = useState({ source: client, id: '' });
-  const selectedNodeId = selection.source === client ? selection.id : '';
+  const selectedNodeId = nodeId ?? (selection.source === client ? selection.id : '');
   const selectedNode = !nodes.loading && !nodes.error ? nodes.data?.find((n) => n.id === selectedNodeId) : undefined;
   const kernels = useAvailableKernels(selectedNode?.id, refreshKey);
   const kernelDefault = useKernelDefault(selectedNode?.id, refreshKey);
@@ -677,7 +678,8 @@ export function SystemPage() {
   };
   return (
     <SystemPageView
-      controllerRecovery={<ControllerRecoveryPanel pending={aptState.pending} beginRequest={beginRecoveryRequest} />}
+      fixedNode={!!nodeId}
+      controllerRecovery={!nodeId && <ControllerRecoveryPanel pending={aptState.pending} beginRequest={beginRecoveryRequest} />}
       nodeRecovery={selectedNode ? <NodeRecoveryPanel key={JSON.stringify([selectedNode.id, selectedNode.host, selectedNode.sshPort, selectedNode.credentialId, selectedNode.updatedAt])} node={selectedNode} pending={aptState.pending} beginRequest={beginRecoveryRequest} /> : null}
       coreServiceLogs={selectedNode ? <CoreServiceLogsPanel key={JSON.stringify(['core-service-logs', selectedNode.id, selectedNode.host, selectedNode.sshPort, selectedNode.credentialId, selectedNode.updatedAt])} node={selectedNode} client={client} /> : null}
       nodeDD={{ ...ddFields, release: ddRelease, pending: aptState.pending, reading: ddReading, review: selectedDD?.review ?? null, task: ddTask, error: ddError?.source === client && ddError.generation === current.current.generation ? ddError.error : null,
@@ -694,7 +696,7 @@ export function SystemPage() {
         onPrepare: prepareCleanup,
         onReview: () => { if (!pending.current && selectedCleanup?.plan.status === 'ready') { invalidateRouteConfirmation(); invalidateCommand(); invalidateTuning(); setKernelSelection(null); setDefaultSelection(null); setRebootSelection(null); setUpgradeSelection(null); setCleanupRead({ ...selectedCleanup, confirming: true }); } },
         onCancel: invalidateCleanup, onConfirm: confirmCleanup }}
-      routeTuning={!nodes.loading && !nodes.error && nodes.data?.length ? <RouteTuningPanel client={client} nodes={nodes.data} revision={current.current.generation}
+      routeTuning={!nodeId && !nodes.loading && !nodes.error && nodes.data?.length ? <RouteTuningPanel client={client} nodes={nodes.data} revision={current.current.generation}
         pending={aptState.pending} confirmationVersion={routeConfirmationVersion} beginReview={beginRouteReview} beginRequest={beginRouteRequest} /> : null}
       networkTuning={{ preset, pending: aptState.pending, confirming: selectedTuning !== null, error: tuningState.source === client ? tuningState.error : null, task: tuningState.source === client ? tuningState.task : null,
         onPreset: value => { if (!pending.current) { invalidateTuning(); invalidateCommand(); invalidateCleanup(); invalidateDD(); setTuningInput({ generation: current.current.generation, preset: value }); } },

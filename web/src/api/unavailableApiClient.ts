@@ -1,3 +1,4 @@
+import type { OnboardNodeInput } from './types';
 import type { CommandTemplate, CommandTemplateInput, CommandTemplatePreview } from './types';
 import type { DraftExportAttachment, DraftExportFormat, DraftImportFormat } from './types';
 import type { CommandPreset, CommandPresetInput, CommandPresetDelete } from './types';
@@ -106,7 +107,7 @@ class UnavailableApiClient implements ApiClient {
   getPasswordPolicy(_nodeId: string): Promise<Result<PasswordPolicyState>> { return unavailable(); }
   continueDownload(_nodeId: string, _after: string, _target: RecoveryTarget, _password: string): Promise<Result<TaskRecord>> { return unavailable(); }
   continuePasswordPolicy(_nodeId: string, _after: string): Promise<Result<TaskRecord>> { return unavailable(); }
-  onboardNode(_ip: string, _password: string): Promise<Result<TaskRecord>> { return unavailable(); }
+  onboardNode(_input: OnboardNodeInput): Promise<Result<TaskRecord>> { return unavailable(); }
   createNode(_input: CreateNodeInput): Promise<Result<CreatedNode>> { return unavailable(); }
   cloneNode(_sourceId: string, _input: CloneNodeInput): Promise<Result<CloneNodeResult>> { return unavailable(); }
   verifyNodeAuth(_nodeId: string, _input: EditAuthInput): Promise<Result<EditAuthCheck[]>> { return unavailable(); }
