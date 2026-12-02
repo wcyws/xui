@@ -173,9 +173,9 @@ try {
     id: 'node/%2F?甲+#', alias: 'exact', host: 'exact.example', ssh_port: 22,
     credential_id: 'cred', created_at: task.created_at, updated_at: task.updated_at,
   };
-  const otherNode = { ...exactNode, id: 'other', alias: 'other' };
+  const otherNode = { ...exactNode, id: 'other', alias: '另一台机器', host: '2001:db8::4', ssh_port: 2222 };
   const push = { ...task, id: 'push/exact', kind: 'node.push', node_id: exactNode.id, status: 'failed' };
-  const unrelated = { ...push, id: 'unrelated', kind: 'node.bootstrap' };
+  const unrelated = { ...push, id: 'unrelated', kind: 'node.bootstrap', node_id: otherNode.id };
   const noNode = { ...push, id: 'no-node', node_id: null };
   // Receipt shapes reconstructed from the public examples and production wire.
   const target = '21a9a1869f341085a3403cfd17f35781';
@@ -209,7 +209,8 @@ try {
     withReceipt('wrong-apply-node', { apply: { ...apply, nodeId: otherNode.id }, enforcement }),
     withReceipt('wrong-apply-target', { apply: { ...apply, revisionId: 'different' }, enforcement }),
   ];
-  const records = [unrelated, noNode, push, allowed, binding, recovered, partialReceipt, ...unproven, ...wrongApply];
+  const missing = { ...unrelated, id: 'missing-node-task', node_id: 'deleted-node' };
+  const records = [missing, unrelated, noNode, push, allowed, binding, recovered, partialReceipt, ...unproven, ...wrongApply];
   const expectedLink = '/nodes?detail=node%2F%252F%3F%E7%94%B2%2B%23';
   const detailPath = '/api/v1/nodes/node%2F%252F%3F%E7%94%B2%2B%23';
   const observedAt = '2026-08-31T01:02:07.123456789Z';
@@ -269,7 +270,17 @@ try {
       const values = summary.findAllByType('dd');
       return Object.fromEntries(summary.findAllByType('dt').map((dt, i) => [dt.children.join(''), values[i].children.join('')]));
     };
+    const identity = () => renderer.root.findAllByProps({ 'aria-label': '任务节点' });
+    const nodeValues = () => identity()[0].findAllByType('dd').map(dd => dd.children.join(''));
+    assert.deepEqual(nodeValues(), [otherNode.alias, '[2001:db8::4]:2222']);
+    await click(missing.id);
+    assert.equal(identity().length, 0);
+    const missingDrawer = renderer.root.findByProps({ role: 'dialog' });
+    assert.ok(missingDrawer.findAllByType('p').some(p => p.children.includes('当前节点清单中没有此任务的节点。')));
+    assert.ok(missingDrawer.findAllByType('dd').some(dd => dd.children.includes(missing.node_id)));
+    assert.equal(missingDrawer.findByType('a').props.href, '/nodes?detail=deleted-node');
     await click(noNode.id);
+    assert.equal(identity().length, 0);
     assert.ok(calls.some(([path]) => path === '/api/v1/tasks/no-node/events?after=0'));
     assert.equal(links().length, 0);
     await click(binding.id);
@@ -306,7 +317,8 @@ try {
     assert.equal(fields()['节点回执请求 ID'], '未取得');
     assert.equal(fields()['当次实际运行修订'], '回执未确认');
     assert.equal(fields()['节点额度执行判断'], '未取得匹配的节点级执行记录');
-    assert.ok(calls.every(([path]) => path.startsWith('/api/v1/tasks')));
+    assert.deepEqual(nodeValues(), [exactNode.alias, 'exact.example:22']);
+    assert.ok(calls.every(([path]) => path.startsWith('/api/v1/tasks') || path === '/api/v1/nodes'));
     assert.match(JSON.stringify(renderer.toJSON()), /原持久日志/);
     assert.equal(renderer.root.findByProps({ className: 'task-payload' }).children.join(''), JSON.stringify(task.payload, null, 2));
     assert.equal(links().length, 1);

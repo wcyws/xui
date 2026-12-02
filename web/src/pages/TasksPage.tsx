@@ -5,7 +5,7 @@ import { useState } from 'react';
 import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import { nodeWorkspaceUrl } from '../features/nodes/nodeWorkspace';
 import type { TaskRecord } from '../api';
-import { useTaskRecords } from '../hooks/useApiData';
+import { useSystemNodes, useTaskRecords } from '../hooks/useApiData';
 import { useTaskEvents } from '../hooks/useTaskEvents';
 import type { AsyncState } from '../hooks/useAsync';
 import { EmptyState, ErrorBlock, PageHeader, Spinner } from '../components';
@@ -68,6 +68,19 @@ function PushTaskResult({ task }: { task: TaskRecord }) {
   );
 }
 
+function TaskNodeIdentity({ nodeId }: { nodeId: string }) {
+  const nodes = useSystemNodes();
+  const node = nodes.data?.find(item => item.id === nodeId);
+  if (!node) {
+    return <p role="status">{nodes.loading ? '正在读取任务节点…' : nodes.error ? '未能读取节点名称与地址。' : '当前节点清单中没有此任务的节点。'}</p>;
+  }
+  const host = node.host.includes(':') && !node.host.startsWith('[') ? `[${node.host}]` : node.host;
+  return <dl className="kv" aria-label="任务节点">
+    <dt>节点名称</dt><dd>{node.alias}</dd>
+    <dt>SSH 地址</dt><dd>{host}:{node.sshPort}</dd>
+  </dl>;
+}
+
 function TaskDetails({ task, onClose, children }: { task: TaskRecord; onClose: () => void; children?: React.ReactNode }) {
   return (
     <aside className="task-drawer" role="dialog" aria-label={`任务详情 ${task.id}`}>
@@ -77,6 +90,7 @@ function TaskDetails({ task, onClose, children }: { task: TaskRecord; onClose: (
           关闭
         </button>
       </div>
+      {task.node_id && <TaskNodeIdentity key={task.node_id} nodeId={task.node_id} />}
       {task.kind === 'node.push' ? <PushTaskResult task={task} /> : null}
       {children}
       <dl className="kv task-details">
