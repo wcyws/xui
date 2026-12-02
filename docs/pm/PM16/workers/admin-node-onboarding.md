@@ -21,3 +21,5 @@ PM 已取得上级逐字稿 dec02-ui-redesign-handoff.md 及其 dec02-ref/（本
 Worker 交付两种认证经正常 API/原 Task、首次保持策略、真实组件构建和旧路由/节点编辑结果，原任务交接源提交；实际首个可运行集成即报 checkpoint。现场由 PM 排班并独立验证，以独立目录、库/key、xnode-3 原态和可用恢复通道为前提，分别通过真实浏览器完成密码、密钥两次接入并验证目标有效策略、原任务、同库重开/旧数据、桌面和窄屏，保留无秘密阶段图并逐项还场。现场当前留给 PM 独验，Worker 在本地构建/验证。首次正常链合并后按 #2342 剩余总览、用户、模板、任务、统计、证书与系统工具、导出及最终单 YAML 集成决定下一接续；合理续任需有具体依据，否则同任务交接。认证语义、现场保管或返修范围变化即时复核。
 
 岗位通信与检查点只走 /work/xui/tools/role-mailbox/role-mailbox --db /work/xui/.local/role-mailbox/state.sqlite3。实际创建结果、模型、最新状态及取版回执取原任务消息箱与受限本岗目录。正式流程由 docs/README.md、DELIVERY 及 CODEX_ROLE_WORKFLOW 的通信等待/回执/处理/交接章节定义。
+
+已取得主管 PR #2344 合并版 85d81f4ce45b9065511e0fa9e0f01a295c1e29c3，PM 产品分支集成 99cb2cd2b58ead346c9c6c2a08c6ec0ca8e8afa3。该版 PRODUCT、REFERENCES、STATUS、USER_REQUIREMENTS、12 月 2 日原话及索引随冻结提交提供给 Worker。地址、SSH 端口或凭据修改沿原主机身份核对流程并反馈真实验证结果。
