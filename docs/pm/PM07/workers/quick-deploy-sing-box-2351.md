@@ -42,3 +42,13 @@ node web/tests/first-sing-box.browser.mjs http://127.0.0.1:28351 "$run/browser" 
 ### 从原下发任务返回筛选清单
 
 按 PM16 的 `630170ef`，从节点清单进入内核配置时，`nodeWorkspaceUrl` 将搜索词、状态、行和滚动位置（q/status/row/y）带入地址。确认下发成功后，编辑器按本次受理 ID 打开原 Task，同时以 `state.fleet = location.search` 传递来路。TasksPage 使用该 Task 的 `node_id` 与上述参数生成节点回访链接。原交付 6657 及本地材料保留；本次补接线后，由 PM07-2343 在整合候选从带筛选的清单下发，核原 Task、回访节点及返回清单的位置。
+
+## PM 独立实机验收
+
+PM 在 xnode-1 独占时段用可信 SSH 核 Debian 12 amd64、原 Xray/Agent、System 入口和恢复通道，停原内核与 Agent 后保全原件。隔离安装使用项目已发 .24 双件及上游 sing-box 1.14.6，核发布件、官方归档和二进制摘要，经管理安装后真实 Agent health 回报 sing-box、DB 与 Core 健康、persistent_traffic=true。中心使用独立库、密钥、节点登记、客户端与真实 SSH。接入初始化及 SSH 策略归 #2348。
+
+1. PM 在集成头 70c2e5df 构建嵌入 SPA 的 Controller，从节点行进入「青枫 · sing-box 独验」，选 sing-box、读取已装 1.14.6；修改默认入站为 pm07-field-sb / 34785，保存、刷新和 YAML 下载/显式导入后，完整草稿一致。通过中心接口建立 Client、同节点入站绑定和 A/B 额度。取消后零 node.push，再核对并明确应用。原 Task e0c3582f20c01b0dfa13bd7b3c77c7cf 成功，中心与远端运行修订均为 cfa42422d2c39c5c4d00b9affe483c9f。独立读取节点 inbox 和 running_config，与页面完整 Core JSON、目标、版本及原 Task 逐项匹配。浏览器第一轮标签全文定位超时，发生于保存和提交前；改用实际标签后完成这笔应用。
+2. 将本片 c531abde 与 PM16 #2348 候选 e85b2458 独立合成构建，沿同一中心库与原 Node 操作。搜索「青枫」→ 点击机器 →「内核配置与快速部署」→ 协议改为端口 34786 → 保存、核对并明确应用。原 Task a4cacd176a93845f8a59e9cfcaa994ab、节点 8b6a254b476cce59d27b72abe6c53970、修订 2c7e1a6c2e0ddd159052bd693a44e21d 和完整上传 Core 再次匹配。刷新原 Task 后看到真实名称与 SSH 地址，回到同机运行确认，再回节点清单；q、row、y 分别恢复为原搜索词、同一 ID 和 0。此笔未选状态筛选。两次应用分别有明确确认。
+3. 关闭测试中心，恢复原目录 inode、原数据库及 unit、配置与二进制摘要，撤销专钥并核原 authorized_keys 摘要。原管理密钥另起连接成功，Agent 返回 Xray、DB 和 Core 健康，两原服务 enabled，SSH 和原试用服务 active。System HTTP 200，页面摘要与进场前相同。远端本次暂存已清。原 SSH 仍允许密码，依主管指令，已有节点统一密钥由 #2348 沿正式产品入口协调执行。
+
+[桌面首次设置](quick-deploy-sing-box-2351/first-desktop.png) · [手机回到原筛选](quick-deploy-sing-box-2351/returned-mobile.png)。完整核对、上传与还场记录在 PM 受限材料 sing-accept。首段 Xray 独验沿 #2350。
