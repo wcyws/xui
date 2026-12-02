@@ -32,9 +32,11 @@ HY2有序UDP mask已接通同次Clients native/ZIP，#2228 Lichen/独立Garnet�
 
 ## 当前协调与工作方式
 
-**0.2.0-alpha.1 单文件安装。** PM00 负责绿联 NAS 单 YAML、同一 GitHub Release 的预编译运行包和独立 LAN 回访；交付进度取原任务。前版 #2318 已验收，v4 工程和两处试用仍供版本回溯。该版已验默认源码构建、单在线节点完整恢复、首次接入和同 data 换容器回访，也记录两核受控代理收发、手动 DD 和 TCP 调优。两核的固定 Google 探针均在当时的节点出口失败。[alpha 任务](https://github.com/wcyws/xui/issues/2337) · [安装步骤](../pm/PM00/CONTROLLER_DEPLOYMENT.md#绿联-nas-单文件安装) · [旧 v4 工程](https://github.com/wcyws/xui/releases/tag/pm00-2318-compose-v4) · [#2318 验收与还场](https://github.com/wcyws/xui/issues/2318#issuecomment-7307306234)
+**整套 UI 重做。** 新任主管沿 [#1403](https://github.com/wcyws/xui/issues/1403)、[#2341](https://github.com/wcyws/xui/issues/2341) 负责可上手测试的完整版本。从公开 [0.2.0-alpha.2](https://github.com/wcyws/xui/releases/tag/0.2.0-alpha.2) 起步。PM16 负责全站模板、统一接入与其余公共页面，PM07 负责节点配置、快速部署、下发前核对和结果回读。首个接续点为完整管理员纵向流程的实际界面与独验。[公共界面与接入](https://github.com/wcyws/xui/issues/2342) · [配置与部署](https://github.com/wcyws/xui/issues/2343)
 
-公共简中面板沿用已验收的 11 个中文入口、桌面和手机布局及运行总览探针卡。DD 重装与恢复、Cloudflare 记录与代理开关、测试 CA 签发与离线续期的分版实测见原管理员指南。[公共界面和截图](https://github.com/wcyws/xui/issues/2312) · [分版实测](https://github.com/wcyws/xui/issues/1403#issuecomment-7078528122)
+前次单文件安装已交付。前版 #2318 已验收，v4 工程和两处试用仍供版本回溯。该版已验默认源码构建、单在线节点完整恢复、首次接入和同 data 换容器回访，也记录两核受控代理收发、手动 DD 和 TCP 调优。两核的固定 Google 探针均在当时的节点出口失败。[alpha 任务](https://github.com/wcyws/xui/issues/2337) · [安装步骤](../pm/PM00/CONTROLLER_DEPLOYMENT.md#绿联-nas-单文件安装) · [旧 v4 工程](https://github.com/wcyws/xui/releases/tag/pm00-2318-compose-v4) · [#2318 验收与还场](https://github.com/wcyws/xui/issues/2318#issuecomment-7307306234)
+
+前版有 11 个中文入口、桌面和手机布局及运行总览探针卡。DD 重装与恢复、Cloudflare 记录与代理开关、测试 CA 签发与离线续期的分版实测见原管理员指南。[公共界面和截图](https://github.com/wcyws/xui/issues/2312) · [分版实测](https://github.com/wcyws/xui/issues/1403#issuecomment-7078528122)
 
 上一正式发行 .38 使用宿主回环 18032 和原分步凭据界面。Xray 26.11.9 与 sing-box 1.14.6 均经实际修订取得代理 HTTP 204，sing-box 的综合探测任务保留失败。原两节点分时试验、流量实证和还场详见固定版本记录。[.38 发布](https://github.com/wcyws/xui/releases/tag/controller-2273-dual-core.38) · [原实证](https://github.com/wcyws/xui/issues/2271#issuecomment-7242938860) · [版本指南](https://github.com/wcyws/xui/issues/1403#issuecomment-7078528122)
 
