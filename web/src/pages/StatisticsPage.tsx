@@ -51,7 +51,7 @@ function TrafficRows({ data }: { data: NodeTrafficHistory }) {
           {[
             item.sample_id,
             item.source ?? '—',
-            <>{stateNames[item.state]}<small className="node-list__secondary">{item.state}</small></>,
+            <span>{stateNames[item.state]}<small className="node-list__secondary">{item.state}</small></span>,
             item.received_at,
             item.node?.inbound_total ?? '—',
             item.node?.outbound_total ?? '—',

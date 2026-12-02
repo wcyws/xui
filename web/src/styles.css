@@ -663,7 +663,7 @@ a:hover {
 .statistics-table { overflow-x:auto; }
 .statistics-table td, .statistics-table th { white-space:nowrap; padding:.55rem; text-align:left; }
 .statistics-traffic-table :is(td, th) { white-space: normal; overflow-wrap: anywhere; }
-.statistics-traffic-table td:nth-child(2) { min-width: 12ch; }
+.statistics-traffic-table td:nth-child(n+5):nth-child(-n+7) { white-space: nowrap; }
 .statistics-traffic-table td:nth-child(n+4) { font-variant-numeric: tabular-nums; }
 
 @media (max-width: 600px) {
@@ -671,6 +671,7 @@ a:hover {
   .statistics-target { align-items: stretch; flex-direction: column; }
   .statistics-traffic .statistics-query label:has(input:not([type=number])) { width: 100%; }
   .statistics-traffic-table table { border: 0; }
+  .statistics-traffic-table caption { display: block; text-align: left; padding-bottom: 6px; }
   .statistics-traffic-table thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
   .statistics-traffic-table tbody { display: grid; gap: 8px; }
   .statistics-traffic-table tr { display: grid; gap: 4px; border: 1px solid var(--border); border-radius: var(--radius); padding: 8px; }
