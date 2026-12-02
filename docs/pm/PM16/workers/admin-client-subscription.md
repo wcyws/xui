@@ -29,3 +29,16 @@ Worker 在真实 Controller 首次跑通选择和导出后向 PM 报关键发现
 真实生产 Controller 嵌入 SPA，走公共「用户」入口。1280px 的杉木用户、北区节点保存并重开后实际下载 raw；390px 的枫叶用户、南区节点执行同一流程，实际下载 Base64。两笔分别核对独立的身份 UUID 与统计标识、节点和绑定入站、独立 A/B 额度、保存时及进程重开后的值、文件名和外部端点。默认 applied 显示尚无已应用版本，下载不可用；显式 saved_draft 取版本 2。下载逐字节等于同一次预览的原 artifact，解码指向选中用户和外部地址；切换后清除旧预览。390px 实测从公共菜单进入和原「导出」页返回用户清单。两套端点为本次独立测试输入，真实代理连接与节点运行确认留在原归属。
 
 复跑材料取 `/work/xui/.worktrees/w16-user-subscription-2354/.local/subscription-2354/README.md`。该目录保留初次集成原件，以及 `fixed-01/sample/downloads.json` 所索引的两组真实下载、请求/响应、中心重开回读与桌面、390px 脱敏画面。独验可在 PM 产品树构建自己的候选 Controller，另写两组已知身份、节点和对外地址，以新目录、新 DB/key 复跑。下一接续点为 PM16-2342 核 Worker 固定提交并在唯一 PR #2355 用自选输入验收。
+
+## PM 独立验收
+
+PM 在实现提交 `886a2f89` 重新构建生产嵌入 SPA 的 Controller，以独立 DB/key 重新打开既有两组中心记录。两笔均从首页的公共「用户」进入。1440px 按名称定位林溪，390px 打开手机菜单、按邮箱定位江澜。分别选中北仓和南湾，核显示的用户、节点 ID、绑定入站和用户额度 B。两组都实际保存停用、刷新并重新选择后读到停用，再保存启用、重开读回。保存响应中的 client_id、node_id、inbound_ids 和 enabled 与独立输入逐项一致。
+
+| 视口及用户 | 指定节点 / 持久入站 | 文件中实际对外端点 | 下载文件 SHA-256 |
+|---|---|---|---|
+| 1440 · 林溪 | 北仓 / cedar-entry | cedar.example.test:41001 | `d138f0bdbb51f97d5e7c70c1e28fb132f376bdabb97a595b322e7ff586d7aee2` |
+| 390 · 江澜 | 南湾 / tide-entry | tide.example.test:41002 | `f80c28ee37a7b4885fdb28067c5044ec3aa58de0f5fa87d4b5b8749a0162f17f` |
+
+两个节点均未下发，默认「最近已应用版本」真实返回 no_applied_revision。显式选择已保存草稿后，两次预览均取该节点版本 2，返回对应入站、中心 A 和 B 资格。浏览器下载的 xui-subscription-base64.txt 与同次 artifact 逐字节一致；独立解码得单行 VLESS 链接，UUID、主机、端口、传输参数、节点及入站标签与预先保存的输入匹配。换另一身份后原导出对话关闭。两种宽度页面均无横向溢出。首次 PM 脚本在首笔下载后用通用标题定位截图，命中两个标题，保留原结果；改按实际三级标题截图后两组完整走通。验证到中心保存和真实文件，现场、连接代理与发行沿原岗位。
+
+[桌面清单](admin-client-subscription/list-1440.png) · [390px 清单](admin-client-subscription/list-390.png) · [指定节点绑定](admin-client-subscription/binding-390.png) · [指定来源及地址](admin-client-subscription/export-390.png)
