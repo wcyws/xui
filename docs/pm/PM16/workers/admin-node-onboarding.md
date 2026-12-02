@@ -4,7 +4,7 @@
 
 ## 管理员操作与边界
 
-从公共导航打开节点。全站导航和窄屏操作以主管根据多节点管理参考及评价选定的交互为准，按总览、节点、用户、配置模板、证书与运维、任务和用量组织。保留原 11 路由、书签及动作；从同一节点可进该节点配置和快速部署（PM07 拥有配置、JSON 与 Push，使用原节点路由，双方仅改自己成员）。节点清单只有一个接入动作。独立表单选密码或公钥认证，后者使用匹配私钥或已存 SSH 凭据。提交真正发起原托管初始化，显示原任务 ID、阶段、结果，可打开任务详情。中心重开同库能找到原节点、看到原任务并编辑。仅登记地址/凭据在同一流程内作为明确效果的次选。旧节点及其原操作照常访问。有关诊断、详细帮助和低频操作按需打开。
+从公共导航打开节点。全站采用 Portainer 的全局与当前对象工作区、Beszel 的可比较清单，按总览、节点、用户、配置模板、证书与运维、任务和用量组织。保留原 11 路由、书签及动作；从同一节点可进该节点配置和快速部署（PM07 拥有配置、JSON 与 Push，使用原节点路由，双方仅改自己成员）。节点清单只有一个接入动作。独立表单选密码或公钥认证，后者使用匹配私钥或已存 SSH 凭据。提交真正发起原托管初始化，显示原任务 ID、阶段、结果，可打开任务详情。中心重开同库能找到原节点、看到原任务并编辑。仅登记地址/凭据在同一流程内作为明确效果的次选。旧节点及其原操作照常访问。有关诊断、详细帮助和低频操作按需打开。
 
 用户最新明确“凡是接入了的, 都统一关闭密码登录, 仅保留密钥”。首次密码、私钥/已存凭据两条路，以及管理员明确选中的既有受管节点，均须先以独立新 SSH 验证管理密钥、具备可用恢复通道，再关闭密码登录。之后重新连接验证密钥，并观察服务端不再提供 password 或 keyboard-interactive，才可报已完成。既有受管节点可从同一持久身份主动核验和收紧。只登记资料或填写公钥不改变远端，无后台批量改机。原任务及已存凭据、失败和恢复入口/数据完整保留。其他业务删除按用户规则。无已批准欠债。
 
@@ -12,7 +12,7 @@
 
 C29-F02 NodesPage、C29-F17 TasksPage。基线 da9be1c706c9c9300468a3e17214276876a79cd4 上 ManagedOnboarding → ApiClient.onboardNode → httpapi/bootstrap.NewOnboardingHandler → bootstrap.Service.Onboard → app admission 的 Node/凭据/Task 事务 → dispatcher.HandleOnboarding → 已认证 SSH/BuildBootstrapPlan/ExecutePlan → 持久 Task。基线只收 IP/password，独立密钥连接后调用 applyPasswordPolicy。必须在服务端落实本次新行为，保留历史状态语义与原 ID。仅登记复用 NodeOnboarding.createNode，回访和编辑走持久列表、NodeEdit 与 TasksPage。Web 不持久保存认证秘密、报告及截图不含秘密。失败报告实际阶段，未确认不可显示完成。
 
-PM 已取得上级逐字稿 dec02-ui-redesign-handoff.md 及其 dec02-ref/（本机 /work/xui/.local/sup5677-capi/），核 nodes.png 的独立表单、地址/端口同排、底部提交与取消；该版 3x-ui 曾被指定为主模板。用户已撤回中心使用该模板的选择，中央工作区、全局节点清单和中心接入均待主管比较多节点管理交互及独立评价后定案。保留已取得的资料和在途差异。3x-ui 仅供选定节点的内部设置参考。后端、认证、持久回访、任务与独验准备继续。依据 docs/core/PRODUCT.md、ARCHITECTURE.md 管理初装/节点维护、docs/catalog/FUNCTION_CONTRACTS.md 两直接消费端、现有节点和凭据 API，最新逐字稿与 #2342 优先。
+PM 已取得上级逐字稿 dec02-ui-redesign-handoff.md 及其 dec02-ref/（本机 /work/xui/.local/sup5677-capi/），核 nodes.png 的独立表单、地址/端口同排、底部提交与取消；该版 3x-ui 曾被指定为主模板。用户已撤回中心使用该模板的选择，中心按下列主管实测与评价取舍实施。保留已取得的资料和在途差异。3x-ui 仅供选定节点的内部设置参考。后端、认证、持久回访、任务与独验准备继续。依据 docs/core/PRODUCT.md、ARCHITECTURE.md 管理初装/节点维护、docs/catalog/FUNCTION_CONTRACTS.md 两直接消费端、现有节点和凭据 API，最新逐字稿与 #2342 优先。
 
 ## 执行与验证责任
 
@@ -35,3 +35,12 @@ PM 以含 #2347 的 1d8295b8 集成全局裁决，W16-2345 已在原 detached �
 xnode-3 的原状态、空试验态和上述旧版已安装态按各自用途保管。PM 已实际恢复自有原态冷快照，固定指纹重新登录，原 SSH 策略、XUI 配置摘要、Node/Agent 文件摘要、原服务和网络逐项吻合。现场间歇已回到原试用，后续采用自建快照串行执行。受限目录 /work/xui/.local/pm16-admin-2342 内保存原 Task 回读、对比、独立输入和快照回执。至此仅为验收准备及旧版证据，新版桌面/手机独验未执行。
 
 PM 已集成后端 26aa8a6134f219af8a9370197dfa7b5ee04ed381，以独立构建、同一自有旧库/key、同一试验来宾和旧 Task 执行正常 password-policy 端点。新任务 dcd05c8ebaf30b440dc8f3bb2924a52d 回读 succeeded/completed，source_task 和 after_task 均为原 260c232686d46aab59692a732e2ac78e，原 Task 仍为 failed，Node ID 未变。另起 SSH 客户端以本场密钥连接成功，认证协商只列 publickey。自有原态快照再次还原、SSH/配置/服务比对通过。此结果覆盖既有节点的后端实际收紧，新的中心 UI、桌面/手机双接入及持久回访属于同一 [草稿 PR #2348](https://github.com/wcyws/xui/pull/2348) 的后续独验。
+
+
+## 中心多节点工作区
+
+主管指令 center-reference-handoff-2342 选定 Portainer CE 2.45.4（505380c8eecff08cf513c457494bde91634db9ff，zlib）与 Beszel 0.21.2（c97759f0ca4badc824ab0ff43f1571cc3c8f3a72，MIT）。PM 实查 dec02-center-ref 的桌面双目标与手机清单实图、源码与原许可。Portainer 的 EnvironmentSidebar、HomeView/EnvironmentHeader、EnvironmentList/EnvironmentItem/EnvironmentCard 和 EditButtons 提供目标上下文、状态筛选、按对象进入与返回；Beszel systems-table.tsx、systems-table-columns.tsx 提供逐行比较和点名直达。直接适配这些交互及部件，在代码随附原许可和修改说明。
+
+清单直接比较名称、管理状态、累计入与出、周期用量和数据时间。首屏可选目标或异常，进入某台后呈现它的名称、地址、连接、内核配置、部署结果和运维；返回保留筛选及位置，原任务可回同一台。窄屏保留目标和可操作项，实测两个不同状态的持久节点及 390px 宽度，无观测的字段保留未知。现有同一控制器路由及数据源继续提供实际值。
+
+另以 PM 自建已保存私钥和独立空态在 26aa8a61 实际接入成功，Task e2357295712f4ae390ea7ef05350bda4，管理安装/独立密钥验证/恢复通道成功，password=disabled。新握手仅提供 publickey，持久节点回指本次已存 Credential。此为正常后端验证，桌面与 390px 完整操作仍由 PM 另行执行。
