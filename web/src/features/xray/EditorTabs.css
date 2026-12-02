@@ -1,0 +1,12 @@
+/* MHSanaei/3x-ui InboundFormModal.css @26737945, GPL-3.0. Scope the panel to the node editor. */
+.core-editor-tabs { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 1px solid #dce1e7; }
+.core-editor-tabs button { border: 0; border-bottom: 2px solid transparent; background: transparent; color: inherit; padding: 10px 14px; border-radius: 0; }
+.core-editor-tabs button[aria-current] { color: #1677ff; border-bottom-color: currentColor; }
+.draft-editor .advanced-shell { display: flex; flex-direction: column; gap: 12px; }
+.draft-editor .advanced-panel { padding: 14px; border: 1px solid #dce1e7; border-radius: 12px; background: #fafbfc; min-width: 0; }
+.draft-editor [hidden] { display: none !important; }
+.draft-editor pre { max-width: 100%; overflow: auto; }
+@media (max-width: 768px) {
+  .draft-editor .advanced-panel { padding: 12px; border-radius: 10px; }
+  .core-editor-tabs button { padding-inline: 10px; }
+}

@@ -362,6 +362,7 @@ func BuildController(deps Dependencies) (*Controller, error) {
 		DraftCompiler:              previewService,
 		DraftDiffer:                domaindrafts.NewDiffService(previewService, draftRepository),
 		NodePusher:                 pushService,
+		ReviewedPusher:             pushService,
 		Relays:                     relayService,
 		RelayDeployer:              relayDeployer,
 		NodeCreator:                domainnodes.NewNodeCreator(nodeRepository),

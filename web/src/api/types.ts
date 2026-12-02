@@ -729,6 +729,7 @@ export interface DraftFinding {
   path?: string;
 }
 export interface DraftValidation { valid: boolean; findings: DraftFinding[] | null }
+export type PushReview = Pick<DraftCompilation, 'node_id' | 'core_type' | 'target_version' | 'json'> & { digest: string };
 export interface DraftCompilation {
   node_id: string;
   core_type: string;

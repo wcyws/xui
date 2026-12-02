@@ -305,3 +305,62 @@ func draftCompileDocument() controllerdrafts.Document {
 		},
 	}
 }
+
+// A Client can change while the saved Draft version stays the same. Confirm
+// must compare the actual Core content before creating any revision or Task.
+func TestReviewedPushRejectsChangedIdentity(t *testing.T) {
+	deps, db, _, _, _ := buildControllerTestDependencies(t)
+	c, err := BuildController(deps)
+	if err != nil {
+		t.Fatal(err)
+	}
+	ctx := context.Background()
+	cred, err := c.Services.CredentialCreator.CreateCredential(ctx, controllercredentials.CreateCredentialInput{
+		Name: "review", Type: controllercredentials.CredentialKindPassword, Username: "review", Secret: []byte("test")})
+	if err != nil {
+		t.Fatal(err)
+	}
+	node, err := c.Services.NodeCreator.CreateNode(ctx, domainnodes.CreateNodeInput{Alias: "review", Host: "localhost", Port: 22, Credential: cred.ID})
+	if err != nil {
+		t.Fatal(err)
+	}
+	repo := storeclients.NewRepository(db, storecore.NewTransactor(db))
+	person := controllerclients.GlobalClient{ID: "review", Name: "review", Email: "review@example.test", VLESSUUID: "11111111-1111-4111-8111-111111111111", HY2Auth: "test", XrayUserStatIdentity: "review-stat"}
+	if _, err = repo.Create(ctx, person); err != nil {
+		t.Fatal(err)
+	}
+	binding := controllerclients.NodeClientBinding{NodeID: node.ID, ClientID: person.ID, InboundIDs: []string{"draft-compile-inbound"}, Enabled: true}
+	if _, err = repo.UpsertBinding(ctx, binding); err != nil {
+		t.Fatal(err)
+	}
+	router := httpapi.BuildRouter(c.Services)
+	patchDraftThroughRouter(t, router, node.ID, draftCompileDocument())
+	path := "/api/v1/nodes/" + node.ID + "/push/"
+	rec := httptest.NewRecorder()
+	router.ServeHTTP(rec, httptest.NewRequest(http.MethodGet, path+"review", nil))
+	var reviewed struct {
+		Data struct {
+			Digest string
+			JSON   json.RawMessage
+		}
+	}
+	if err = json.Unmarshal(rec.Body.Bytes(), &reviewed); err != nil || rec.Code != 200 || !strings.Contains(string(reviewed.Data.JSON), person.VLESSUUID) || reviewed.Data.Digest == "" {
+		t.Fatalf("review status=%d err=%v", rec.Code, err)
+	}
+	updatedUUID := "22222222-2222-4222-8222-222222222222"
+	updater := controllerclients.NewClientUpdater(storecore.NewTransactor(db), repo)
+	if _, err = updater.UpdateClient(ctx, person.ID, controllerclients.ClientPatch{VLESSUUID: &updatedUUID}); err != nil {
+		t.Fatal(err)
+	}
+	rec = httptest.NewRecorder()
+	router.ServeHTTP(rec, httptest.NewRequest(http.MethodPost, path+"confirm", strings.NewReader(`{"digest":"`+reviewed.Data.Digest+`"}`)))
+	if rec.Code != http.StatusConflict {
+		t.Fatalf("stale confirmation status=%d", rec.Code)
+	}
+	for _, table := range []string{"node_revisions", "tasks"} {
+		var count int
+		if err = db.QueryRow("SELECT COUNT(*) FROM " + table).Scan(&count); err != nil || count != 0 {
+			t.Fatalf("%s count=%d err=%v", table, count, err)
+		}
+	}
+}
