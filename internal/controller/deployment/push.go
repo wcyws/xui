@@ -215,6 +215,10 @@ func (s *Service) PushNodeConfig(ctx context.Context, nodeID string) (contractta
 	if err != nil {
 		return contracttask.Task{}, err
 	}
+	return s.enqueuePrepared(ctx, plan)
+}
+
+func (s *Service) enqueuePrepared(ctx context.Context, plan DeploymentPlan) (contracttask.Task, error) {
 	return s.dispatcher.Enqueue(func() (contracttask.Task, error) { return s.CreatePreparedTask(ctx, plan) })
 }
 

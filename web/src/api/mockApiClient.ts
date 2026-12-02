@@ -54,7 +54,7 @@ import type {
   CredentialView, CredentialDeleteReport, NodeDeleteReport, CredentialUpdatePatch, CreateCredentialInput, CreateNodeInput, NodeUpdatePatch, CreatedNode, EditAuthInput, EditAuthCheck, SSHTestResult, ConfirmHostKeyInput, HostKeyConfirmation, BootstrapInput,
   NodeQuotaPolicy, ClientTrafficPolicy, NodeQuotaPatch, ClientTrafficPatch, NodeQuotaSave, ClientTrafficSave,
   CreateClientInput, GlobalClient, ClientPatch, ClientUpdate, ClientDeleteReport, AssignClientInput, NodeClientBinding, NodeClientBindingPatch,
-  CopyOutboundInput, CopyOutboundResult, CopyInboundInput, CopyInboundResult, RevisionSummary, DraftView, DraftPatch, NodeDraft, DraftValidation, DraftCompilation, DraftDiff,
+  CopyOutboundInput, CopyOutboundResult, CopyInboundInput, CopyInboundResult, RevisionSummary, DraftView, DraftPatch, NodeDraft, DraftValidation, DraftCompilation, PushReview, DraftDiff,
   DashboardSummary,
   KernelPackage,
   KernelDefaultState,
@@ -421,6 +421,7 @@ class MockApiClient implements ApiClient {
     return ok([...this.tasks.values()].map(clone));
   }
 
+  reviewPush(_nodeId: string): Promise<Result<PushReview>> { return unavailableApiClient.reviewPush(_nodeId); }
   async pushNodeConfig(_nodeId: string): Promise<Result<TaskRecord>> {
     return err('network', 'unreachable', 'Saved configuration Push is unavailable from the explicit mock.');
   }

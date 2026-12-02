@@ -44,7 +44,7 @@ import type {
   CredentialView, CredentialDeleteReport, NodeDeleteReport, CredentialUpdatePatch, CreateCredentialInput, CreateNodeInput, NodeUpdatePatch, CreatedNode, EditAuthInput, EditAuthCheck, SSHTestResult, ConfirmHostKeyInput, HostKeyConfirmation, BootstrapInput,
   NodeTraffic, NodeQuotaPolicy, ClientTraffic, ClientTrafficPolicy, NodeQuotaPatch, ClientTrafficPatch, NodeQuotaSave, ClientTrafficSave,
   CreateClientInput, GlobalClient, ClientPatch, ClientUpdate, ClientDeleteReport, AssignClientInput, NodeClientBinding, NodeClientBindingPatch,
-  CopyOutboundInput, CopyOutboundResult, CopyInboundInput, CopyInboundResult, RevisionSummary, DraftView, DraftPatch, NodeDraft, DraftValidation, DraftCompilation, DraftDiff,
+  CopyOutboundInput, CopyOutboundResult, CopyInboundInput, CopyInboundResult, RevisionSummary, DraftView, DraftPatch, NodeDraft, DraftValidation, DraftCompilation, PushReview, DraftDiff,
   DashboardSummary,
   KernelPackage,
   KernelDefaultState,
@@ -195,7 +195,8 @@ export interface ApiClient {
   getNode(id: string): Promise<Result<NodeDetail>>;
   getXrayConfig(nodeId: string): Promise<Result<XrayConfigSnapshot>>;
   /** Push only the node's centrally saved configuration; acceptance is not application. */
-  pushNodeConfig(nodeId: string): Promise<Result<TaskRecord>>;
+  reviewPush(nodeId: string): Promise<Result<PushReview>>;
+  pushNodeConfig(nodeId: string, digest?: string): Promise<Result<TaskRecord>>;
 
   // --- Persisted Draft workspace ---
   listRevisions(nodeId: string): Promise<Result<RevisionSummary[]>>;

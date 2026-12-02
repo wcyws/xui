@@ -8,7 +8,9 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { parse, stringify } from 'lossless-json';
-import { restApiClient, useApiClient, type ApiError, type DraftImportFormat, type DraftView, type NodeDraft, type DraftPatch, type DraftValidation, type DraftCompilation, type DraftDiff } from '../api';
+import { restApiClient, useApiClient, type ApiError, type DraftImportFormat, type DraftView, type NodeDraft, type DraftPatch, type DraftValidation, type DraftCompilation, type DraftDiff, type PushReview } from '../api';
+import { EditorTabs, tabForValidationPath, type EditorTab } from '../features/xray/EditorTabs';
+import { FirstXraySetup } from '../features/xray/FirstXraySetup';
 import { RelayPanel } from '../features/relay/RelayPanel';
 import { DraftImport } from '../features/xray/DraftImport';
 import { DraftExport } from '../features/xray/DraftExport';
@@ -68,16 +70,14 @@ const draftTexts = (draft: NodeDraft): DraftTexts => ({
   core: jsonText(draft.document.core), raw_patch: jsonText(draft.document.raw_patch),
 });
 
-function DraftWorkspace({ nodeId, onCoreRead }: { nodeId: string | undefined; onCoreRead: (type: string) => void }) {
-  const nodes = useSystemNodes();
+function DraftWorkspace({ nodes, nodeId, onCoreRead }: { nodes: ReturnType<typeof useSystemNodes>; nodeId: string | undefined; onCoreRead: (type: string) => void }) {
   const client = useApiClient();
   const navigate = useNavigate();
   const [busy, setBusy] = useState(false);
   const selected = nodes.data?.find((node) => node.id === nodeId);
   return (
     <section className="panel draft-workspace" aria-label="节点配置草稿">
-      <h2>节点配置草稿</h2>
-      <p className="muted">编辑并保存中心配置。预览或保存后，仍需在部署页手动下发到节点。</p>
+      <h2>配置草稿</h2>
       {nodes.loading ? <Spinner label="正在读取已保存的节点…" /> : null}
       {nodes.error ? <ErrorBlock error={nodes.error} title="已保存节点读取失败" /> : null}
       <label className="draft-node-selector">
@@ -117,6 +117,10 @@ function DraftEditor({ nodeId, onBusy, coreBusy, onCorePending, onCoreRead }: { 
   const [diff, setDiff] = useState<DraftDiff | null>(null);
   const active = useRef(false);
   const importAbort = useRef<AbortController | null>(null);
+  const navigate = useNavigate();
+  const [activeTab, setActiveTab] = useState<EditorTab>('basic');
+  const [confirmUnknown, setConfirmUnknown] = useState(false);
+  const [review, setReview] = useState<PushReview | null>(null);
   const [saved, setSaved] = useState(false);
   const [relayBusy, setRelayBusy] = useState(false);
   const relayPending = useCallback((busy: boolean) => { setRelayBusy(busy); onBusy(busy); }, [onBusy]);
@@ -131,6 +135,7 @@ function DraftEditor({ nodeId, onBusy, coreBusy, onCorePending, onCoreRead }: { 
   useEffect(() => { onBusy(editorDisabled); }, [editorDisabled, onBusy]);
 
   function acceptView(next: DraftView) {
+    setReview(null);
     setView(next);
     setTexts(draftTexts(next.draft));
     setSaved(false);
@@ -171,6 +176,8 @@ function DraftEditor({ nodeId, onBusy, coreBusy, onCorePending, onCoreRead }: { 
   }, [texts, view]);
 
   function begin(label: string) {
+    setConfirmUnknown(false);
+    setReview(null);
     setPending(label);
     onBusy(true);
     setError(null);
@@ -227,7 +234,14 @@ function DraftEditor({ nodeId, onBusy, coreBusy, onCorePending, onCoreRead }: { 
     begin('正在校验已保存草稿');
     const result = await client.validateDraft(nodeId);
     if (!active.current) return;
-    if (result.ok) setValidation(result.value);
+    if (result.ok) {
+      setValidation(result.value);
+      const finding = result.value.findings?.find(item => item.severity === 'error');
+      if (finding) {
+        const tab = tabForValidationPath(finding.path ?? '');
+        setActiveTab(singBox && (tab === 'stream' || tab === 'security') ? 'protocol' : tab);
+      }
+    }
     else setError(result.error);
     finish();
   }
@@ -239,6 +253,23 @@ function DraftEditor({ nodeId, onBusy, coreBusy, onCorePending, onCoreRead }: { 
     else setError(result.error);
     finish();
   }
+  async function reviewPush() {
+    begin('正在读取将下发的配置');
+    const result = await client.reviewPush(nodeId);
+    if (!active.current) return;
+    if (result.ok) setReview(result.value);
+    else setError(result.error);
+    finish();
+  }
+  async function confirmPush() {
+    if (!review) return;
+    begin('正在提交已核对配置');
+    const result = await client.pushNodeConfig(nodeId, review.digest);
+    if (!active.current) return;
+    finish();
+    if (result.ok) navigate('/tasks?task_id=' + encodeURIComponent(result.value.id));
+    else { setConfirmUnknown(result.error.cause !== 'backend_error'); setError(result.error); }
+  }
   async function compare() {
     begin('正在比较已保存草稿');
     const result = await client.diffDraft(nodeId);
@@ -248,26 +279,41 @@ function DraftEditor({ nodeId, onBusy, coreBusy, onCorePending, onCoreRead }: { 
     finish();
   }
   function editGroup(group: DraftGroup, value: string) {
+    setReview(null);
     setFormsEditKey((key) => key + 1);
     setTexts((current) => current ? { ...current, [group]: value } : current);
     setValidation(null);
     setPreview(null);
     setDiff(null);
   }
+  const coreForm = texts && <CoreSettingsForm coreText={texts.core} disabled={editorDisabled} onChange={text => editGroup('core', text)} />;
   return (
-    <div className="draft-editor">
-      {texts ? <CoreSettingsForm coreText={texts.core} disabled={editorDisabled} onChange={(text) => editGroup('core', text)} /> : null}
+    <div className="draft-editor" onChangeCapture={() => setReview(null)}>
+      <EditorTabs activeTab={activeTab} onChange={tab => { setReview(null); setActiveTab(tab); }} disabled={editorDisabled} singBox={singBox} />
+      <div hidden={activeTab !== 'basic'} className="advanced-shell">
+      {view && texts && !localCore?.core_type && !localCore?.target_version && !localCore?.api_address &&
+        texts.inbounds === '[]' && texts.outbounds === '[]' && !view.draft.document.raw_patch.present ?
+        <FirstXraySetup client={client} nodeId={nodeId} disabled={editorDisabled} onChange={(ins, outs, core) => {
+          editGroup('inbounds', ins); editGroup('outbounds', outs); editGroup('core', jsonText(core));
+        }} /> : null}
+      {!localCore?.core_type && !localCore?.target_version
+        ? <details><summary>手动选择其他内核或配置</summary>{coreForm}</details> : coreForm}
       {view ? <details className="setup-note">
         <summary>首次部署前</summary>
         <ol>
           <li><Link to={`/nodes?quota=${encodeURIComponent(nodeId)}#node-quota`}>设置此节点的额度与计量方式</Link>。</li>
-          <li>在“入站配置”添加一个业务入站，加入本地草稿，再点击“保存草稿”。</li>
+          <li>在“协议”中编辑入站，或使用首次配置的默认设置，然后保存草稿。</li>
           <li>分配访问权限时，在<Link to="/clients">客户端</Link>保存同一节点的入站绑定和客户端额度 B。</li>
         </ol>
       </details> : null}
+      </div>
       <div className="draft-actions">
         <button type="button" disabled={editorDisabled} onClick={reload}>重新读取已保存草稿</button>
-        <button type="button" disabled={editorDisabled || !view || Object.keys(edits.errors).length > 0} onClick={save}>保存草稿</button>
+        <button type="button" disabled={editorDisabled || !view || !changed.length || Object.keys(edits.errors).length > 0} onClick={save}>保存草稿</button>
+        <button type="button" disabled={editorDisabled || !view || changed.length > 0 || !localCore?.target_version} onClick={reviewPush}>快速部署 · 核对配置</button>
+      </div>
+      <div hidden={activeTab !== 'advanced'}>
+      <div className="draft-actions">
         {view ? <DraftExport client={client} nodeId={nodeId} disabled={editorDisabled} /> : null}
         <button type="button" disabled={editorDisabled || !view} onClick={validate}>校验已保存草稿</button>
         <button type="button" disabled={editorDisabled || !view} onClick={compile}>编译已保存草稿</button>
@@ -278,16 +324,25 @@ function DraftEditor({ nodeId, onBusy, coreBusy, onCorePending, onCoreRead }: { 
       {view ? <DraftImport nodeId={nodeId} disabled={editorDisabled} hasLocalEdits={changed.length > 0} onConfirm={(file, format) => { void importDraft(file, format); }} /> : null}
       {view && !singBox ? <RelayPanel client={client} view={view} disabled={!!pending || warpBusy || presetBusy || changed.length > 0} onBusy={relayPending} onSaved={acceptView} /> : null}
       {view ? <DraftRevisionsPanel nodeId={nodeId} disabled={editorDisabled} onRestore={restore} /> : null}
+      </div>
+      {review ? <section className="advanced-panel" aria-label="快速部署核对">
+        <h3>核对将下发的 Core JSON</h3>
+        <p>目标节点 {review.node_id} · {review.core_type} {review.target_version}</p>
+        <pre className="draft-json">{jsonText(review.json)}</pre>
+        <button type="button" disabled={editorDisabled} onClick={confirmPush}>确认应用到此节点</button>
+        <button type="button" disabled={editorDisabled} onClick={() => setReview(null)}>取消下发</button>
+      </section> : null}
       {pending ? <Spinner label={`${pending}…`} /> : null}
       {error ? <>
-        <ErrorBlock error={error} title="草稿操作失败" />
+        <ErrorBlock error={error} title={confirmUnknown ? '下发受理结果未知，请查看任务记录' : error.code === 'CONFLICT' ? '配置已变化，请重新核对' : '草稿操作失败'} />
         <pre className="draft-json">{jsonText({ code: error.code, request_id: error.requestId, details: error.details })}</pre>
       </> : null}
       {view && texts ? <>
-        <details className="editor-group"><summary>内核版本</summary>
+        <details hidden={activeTab !== 'basic'} className="editor-group"><summary>内核版本</summary>
         <CoreVersionPanel key={singBox ? 'sing-box' : 'xray'} core={singBox ? 'sing-box' : 'xray'} client={client} nodeId={nodeId} coreText={texts.core} savedCore={view.draft.document.core.core_type} savedTarget={view.draft.document.core.target_version} disabled={!!pending || relayBusy || warpBusy || coreBusy || presetBusy} onPending={onCorePending} onSubmit={(text) => editGroup('core', text)} />
         </details>
         <p role="status">{changed.length ? '本地修改尚未保存。' : saved ? '草稿已保存到中心。应用到节点前，请手动下发。' : '已读取中心草稿，尚未确认节点已应用。'}</p>
+        <details hidden={activeTab !== 'advanced'}><summary>草稿详细信息</summary>
         <p className="muted">重新读取会替换本地修改。保存只替换已修改的分组。校验和编译独立读取中心已保存草稿，不会保存本地修改。</p>
         <dl className="kv">
           <dt>节点 ID</dt><dd className="mono">{view.draft.node_id}</dd>
@@ -299,13 +354,14 @@ function DraftEditor({ nodeId, onBusy, coreBusy, onCorePending, onCoreRead }: { 
           <dt>最近应用的修订</dt><dd className="mono">{view.draft.last_applied_revision || '尚未确认'}</dd>
         </dl>
         <p className="muted">最近应用的修订标识仅记录上次应用，当前草稿的应用情况需单独核对。</p>
-        {singBox ? <SingBoxInboundForm inboundsText={texts.inbounds} outboundsText={texts.outbounds} disabled={editorDisabled}
-          onChange={(inbounds, outbounds) => { editGroup('inbounds', inbounds); editGroup('outbounds', outbounds); }} /> : <>
-        <details className="editor-group"><summary>跨节点复制</summary>
+        </details>
+        {singBox ? <div hidden={activeTab !== 'protocol'}><SingBoxInboundForm inboundsText={texts.inbounds} outboundsText={texts.outbounds} disabled={editorDisabled}
+          onChange={(inbounds, outbounds) => { editGroup('inbounds', inbounds); editGroup('outbounds', outbounds); }} /></div> : <>
+        <details hidden={activeTab !== 'advanced'} className="editor-group"><summary>跨节点复制</summary>
         <CrossNodeInboundCopyEditor client={client} view={view} disabled={editorDisabled} />
         <CrossNodeOutboundCopyEditor client={client} view={view} disabled={editorDisabled} />
         </details>
-        <details className="editor-group"><summary>入站配置</summary>
+        <div className="advanced-panel" hidden={activeTab !== 'protocol'}>
         <InboundCreateEditor key={`inbound-create-${formsEditKey}`} inboundsText={texts.inbounds} disabled={editorDisabled}
           onSubmit={(text) => editGroup('inbounds', text)} />
         <CFXHTTPPresetEditor key={`cfxhttp-${formsEditKey}`} client={client} nodeId={nodeId} inboundsText={texts.inbounds}
@@ -318,6 +374,8 @@ function DraftEditor({ nodeId, onBusy, coreBusy, onCorePending, onCoreRead }: { 
         <Link className="link-button" to="/clients">前往客户端页关联已保存的入站</Link> · <Link to={`/deployments?node_id=${encodeURIComponent(nodeId)}`}>前往部署应用</Link>
         <InboundBasicEditor key={`basic-${formsEditKey}`} client={client} inboundsText={texts.inbounds} outboundsText={texts.outbounds} disabled={editorDisabled}
           onSubmit={(value) => editGroup('inbounds', value)} />
+        </div>
+        <div className="advanced-panel" hidden={activeTab !== 'stream'}>
         <InboundRawEditor key={`inbound-raw-${formsEditKey}`} inboundsText={texts.inbounds} disabled={editorDisabled}
           onSubmit={(value) => editGroup('inbounds', value)} />
         <OutboundVLESSRawEditor key={`outbound-vless-raw-${formsEditKey}`} outboundsText={texts.outbounds} disabled={editorDisabled}
@@ -326,20 +384,28 @@ function DraftEditor({ nodeId, onBusy, coreBusy, onCorePending, onCoreRead }: { 
           onSubmit={(value) => editGroup('inbounds', value)} />
         <InboundTransportEditor key={`transport-${formsEditKey}`} inboundsText={texts.inbounds} disabled={editorDisabled}
           onSubmit={(value) => editGroup('inbounds', value)} />
+        </div>
+        <div className="advanced-panel" hidden={activeTab !== 'protocol'}>
         <InboundHysteriaEditor key={`hysteria-${formsEditKey}`} inboundsText={texts.inbounds} disabled={editorDisabled}
           onSubmit={(value) => editGroup('inbounds', value)} />
+        </div>
+        <div className="advanced-panel" hidden={activeTab !== 'security'}>
         <InboundTLSEditor key={`tls-${formsEditKey}`} inboundsText={texts.inbounds} disabled={editorDisabled}
           onSubmit={(value) => editGroup('inbounds', value)} />
         <InboundRealityEditor key={`reality-${formsEditKey}`} client={client} inboundsText={texts.inbounds} disabled={editorDisabled}
           onSubmit={(value) => editGroup('inbounds', value)} />
+        </div>
+        <div className="advanced-panel" hidden={activeTab !== 'stream'}>
         <InboundSockoptEditor key={`sockopt-${formsEditKey}`} inboundsText={texts.inbounds} disabled={editorDisabled}
           onSubmit={(value) => editGroup('inbounds', value)} />
         <InboundFinalMaskEditor key={`finalmask-${formsEditKey}`} inboundsText={texts.inbounds} disabled={editorDisabled}
           onSubmit={(value) => editGroup('inbounds', value)} />
+        </div>
+        <details hidden={activeTab !== 'advanced'}><summary>WARP 出站</summary>
         <WarpWizard key={`warp-${formsEditKey}`} client={client} outboundsText={texts.outbounds}
           disabled={!!pending || relayBusy || coreBusy || presetBusy} onPending={warpPending} onSubmit={(text) => editGroup('outbounds', text)} />
         </details>
-        <details className="editor-group"><summary>出站配置</summary>
+        <details hidden={activeTab !== 'advanced'} className="editor-group"><summary>出站配置</summary>
         <OutboundCreateEditor key={`outbound-create-${formsEditKey}`} outboundsText={texts.outbounds} disabled={editorDisabled}
           onSubmit={(text) => editGroup('outbounds', text)} />
         <OutboundCopyEditor key={`outbound-copy-${formsEditKey}`} outboundsText={texts.outbounds} disabled={editorDisabled}
@@ -378,7 +444,7 @@ function DraftEditor({ nodeId, onBusy, coreBusy, onCorePending, onCoreRead }: { 
           onSubmit={(value) => editGroup('outbounds', value)} />
         </details>
         </>}
-        <details className="editor-group"><summary>高级 JSON 编辑</summary>
+        <details hidden={activeTab !== 'advanced'} className="editor-group"><summary>高级 JSON 编辑</summary>
         <div className="draft-groups">
           {draftGroups.map((group) => <label className="draft-group" key={group}>
             <span>{draftGroupLabels[group]}（{group}）{changed.includes(group) ? ' · 未保存' : ''}</span>
@@ -389,7 +455,7 @@ function DraftEditor({ nodeId, onBusy, coreBusy, onCorePending, onCoreRead }: { 
         </div>
         <p className="muted">原始补丁中，present=false/value=null 会移除补丁，present=true/value=null 表示显式 JSON null。请保留原字段名和完整类型分组。受管理的客户端与绑定为只读。</p>
         </details>
-        <details><summary>节点客户端（只读，按来源顺序）</summary><pre className="draft-json">{jsonText(view.node_clients)}</pre></details>
+        <details hidden={activeTab !== 'protocol'}><summary>节点客户端（只读，按来源顺序）</summary><pre className="draft-json">{jsonText(view.node_clients)}</pre></details>
       </> : null}
       {validation ? <section aria-label="已保存草稿校验">
         <h3>已保存草稿校验</h3>
@@ -417,6 +483,8 @@ function findRunningTaskForNode(tasks: ReturnType<typeof useTasks>['data'], node
 
 export function XrayPage() {
   const { nodeId } = useParams<{ nodeId: string }>();
+  const nodes = useSystemNodes();
+  const selected = nodes.data?.find(node => node.id === nodeId);
   const client = useApiClient();
   const [savedCore, setSavedCore] = useState<{ nodeId: string | undefined; type: string } | null>(null);
   const onCoreRead = useCallback((type: string) => setSavedCore({ nodeId, type }), [nodeId]);
@@ -433,8 +501,8 @@ export function XrayPage() {
   return (
     <div className="page">
       <PageHeader
-        title="节点内核配置"
-        subtitle={nodeId ? `节点 ID · ${nodeId}` : '选择节点'}
+        title={selected ? `${selected.alias} · 内核配置` : '节点内核配置'}
+        subtitle={selected ? selected.host : '选择节点'}
         actions={
           <Link className="link-button" to="/nodes">
             ← 返回节点
@@ -442,7 +510,7 @@ export function XrayPage() {
         }
       />
 
-      <DraftWorkspace nodeId={nodeId} onCoreRead={onCoreRead} />
+      <DraftWorkspace nodes={nodes} nodeId={nodeId} onCoreRead={onCoreRead} />
 
       {!nodeId ? (
         <EmptyState>尚未选择节点。</EmptyState>
