@@ -38,3 +38,13 @@ W07 从 detached d380c2e1 取得 #2344，随后快进至 PM 的 a8673cf1（含 #
 - 本地材料根为 assigned worktree 的 `.local/w07-2346/`。本地脚本 local.cjs、local-result.json、现场前置 field/setup.go、浏览器 field/proof.cjs 可按上述独立输入重跑。可分享的现场图在 field/first-{1280,390}.png、field/review-redacted-{1280,390}.png、field/result-{1280,390}.png；核对图遮盖了身份。field/result.json、field/return.txt 为脱敏读回。完整 review、上传、Task、DB 与专钥依赖只在受限目录取证，PM 用不同输入独验。现场实测后对普通 REST Push 的不透明 Task 兼容、GET 缓存头、sing-box 校验页签及基本表单复用做了局部收敛，实际 VM 只应用上述一次。
 
 本任区间已到首个可用内核的用户路径与材料交付点。剩余产品目标含其余内核、管理 UI 整体交付，接续由 PM07-2343 在原 #2343 决定；Worker 保留 #2346 同任务返修及本次 commit。独验、产品合并及正式收口由直属 PM 登记。
+
+### PM 独立验收
+
+PM 将 95d062eb 集成至产品分支，自行构建正式嵌入 SPA 的 Controller，以独立中心库、密钥、逻辑节点、Client 和端口 32943 操作实际 xnode-1。由节点行进入“PM 独验节点”，读取实装 Xray 26.9.9，修改端口，保存后刷新。独立测试身份、额度和绑定通过生产 HTTP 建立。浏览器核对完整 Core JSON、取消、再次核对和显式应用。实际受理 Task 为 56fda050bcc3f49cd70ce36f86fee863，运行修订为 70fa0c142eccd3d43a75c93188096823。页面 JSON 与从实际远端 inbox 读取的该修订 core-config 作完整结构比较，Node 的 running_config、原 Task 和回执运行修订匹配。结果页点击“查看节点运行确认”返回同一 Node 的详情。源码中的内部成功状态在公共 Task API 显示为 succeeded。此前 Worker 本地修改身份后 HTTP 409、零下发已核；PM 定向 Go 测试通过。该版没有改动存储 schema。
+
+[桌面首次设置](quick-deploy-2346/xray-desktop.png) · [390 像素原任务结果](quick-deploy-2346/xray-mobile-result.png)。截图为首段集成时的中心；之后的中心工作区由 PM16 按 #2349 交付。PM 核对原 state/core 目录 inode，复原配置与 unit 文件摘要一致，独立 SSH、Agent DB 和 Core 健康、原 System HTTP 200 且页面 SHA 与进场相同。完整编译、浏览器、实际上传和节点观察在项目受限目录 pm07-quick-deploy-2343/pm-acceptance。唯一老页面测试的原基线失败沿 Worker 记录保留。
+
+### 后续责任
+
+首段 Xray 已独验。所选节点其余在售内核、其高级/导入导出入口与新中心集成继续归 #2343。已取全局 #2344、#2347、#2349，PM 合同集成分别为 85d81f4c、a8673cf1、64db6347。中心 Portainer/Beszel 与中文同类参考归主管和 PM16，节点内核表单可复用 3x-ui。节点行沿 /nodes/:nodeId/xray，结果依据原 Task.node_id 返回 /nodes?detail=<id>。
