@@ -1,10 +1,10 @@
 # PM00 — Controller Platform, Store Core & Task Runtime
 
-## 当前任务 · 0.2.0-alpha.1 单文件安装 #2337
+## 当前任务 · 0.2.0-alpha.2 单文件安装 #2339
 
-绿联 UGOS Docker 从空目录导入 `docker-compose.yaml`，自动从同一 GitHub Release 取预编译 Linux/amd64 运行包并装配本机 `xui` 镜像。项目、容器和 hostname 用同名，中心用 macvlan 独立地址的 HTTP 80，整目录 `./data` 持久化。发行、现场安装、跨容器数据回访和还场证据见原任务。[原任务与交付状态](https://github.com/wcyws/xui/issues/2337) · [安装步骤](CONTROLLER_DEPLOYMENT.md#绿联-nas-单文件安装)
+绿联 UGOS Docker 导入 `docker-compose.yaml`，自动从同一 GitHub Release 取预编译 Linux/amd64 运行包并装配本机 `xui` 镜像。中心用 `vnet` 的独立地址提供 HTTP 80，容器 DNS 为 `10.1.2.3`。NAS 地址与 MAC 共用地址尾号。整目录 `./data` 持久化。[本轮任务](https://github.com/wcyws/xui/issues/2339) · [安装步骤](CONTROLLER_DEPLOYMENT.md#绿联-nas-单文件安装)
 
-运行包沿用 #2318 的官方 Alpine、内嵌生产 SPA、随镜像交付的核心工具及初装入口。打包使用原已验镜像的文件系统层。Compose 直接以 Docker 原生 HTTPS tar 作为装配输入。UGOS 文件采用 Pigeonbox 绿联项目的固定镜像名、容器名、卷和重启策略，并沿现场 UGOS 项目的 external macvlan 结构选择 `vnet`。已有库时，XUI 初装入口要求配对密钥。[绿联 Compose 实例](https://github.com/pigeonbox/ugreen/blob/69dd2557f1c28b82ab0737aeb82c28f0bb7f2fa0/upk/rootfs_common/docker-compose.yaml) · [#2318 初装入口](workers/macvlan-compose.md)
+运行包沿用 alpha.1 的官方 Alpine、生产程序、内嵌 SPA 和核心工具，将已校验的初装脚本放在 `/usr/local/bin/xui-start`。已有库时，初装入口要求配对密钥。绿联实际安装、跨容器数据回访和还场证据见 alpha.1 的交付记录。[alpha.1 交付记录](https://github.com/wcyws/xui/issues/2337#issuecomment-7311554470) · [#2318 初装入口](workers/macvlan-compose.md)
 
 ## 已验收 · 固定 Compose 中文中心 #2318
 

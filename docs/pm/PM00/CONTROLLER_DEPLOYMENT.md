@@ -2,13 +2,22 @@
 
 ## 绿联 NAS 单文件安装
 
-使用 Linux/amd64 的绿联 UGOS Pro 和内置 Docker。从对应版本的 GitHub Release 下载 `docker-compose.yaml`。确认 NAS 的 Docker 可访问 GitHub Release 的下载地址及其重定向目标，局域网允许容器使用独立 MAC。[0.2.0-alpha.1 下载](https://github.com/wcyws/xui/releases/download/0.2.0-alpha.1/docker-compose.yaml)
+使用 Linux/amd64 的绿联 UGOS Pro 和内置 Docker。从 GitHub Release 下载一份 `docker-compose.yaml`。确认 NAS 的 Docker 可访问 GitHub Release 的下载地址及其重定向目标，局域网允许容器使用独立 MAC。[0.2.0-alpha.2 下载](https://github.com/wcyws/xui/releases/download/0.2.0-alpha.2/docker-compose.yaml)
 
 1. 在 NAS 的 Docker 中选择「项目 → 创建」，项目名称填 `xui`，存放路径选择一个空目录。
-2. 选择「导入」，打开刚下载的 `docker-compose.yaml`。示例用已存在的外部 macvlan `vnet`，父接口为 `eth0`，子网为 `10.1.2.0/27`，网关为 `10.1.2.1`。确认示例地址 `10.1.2.12` 空闲且在 DHCP 自动分配范围外。换用其他网络时，调整 YAML 中的外部网络名、独立静态 IP 和时区。没有现成 macvlan 时，按同一文件底部注释改为创建网络，填 NAS 的实际父接口、LAN 子网和网关。
+2. 选择「导入」，打开刚下载的 `docker-compose.yaml`。默认连接已有的外部 macvlan `vnet`，使用 IP `10.1.2.12`、MAC `02:22:02:22:02:12` 和容器 DNS `10.1.2.3`。确认该地址和 MAC 空闲，且 IP 在 DHCP 自动分配范围外。
 3. 保持「创建完成后立即运行」，点「立即部署」。首次部署时 Docker 自动下载同版预编译运行包并装配本机镜像。待项目显示「运行中」，从另一台局域网设备打开 `http://10.1.2.12/nodes`。如果调整过 IP，使用新地址。通过受信任的管理网访问中心。
 
-项目会在 `./data` 中初始化数据库和配对密钥。更新或换容器时沿用原项目目录和整个 `data/`。已有库缺密钥时，先把该库原来的 `controller-key.b64` 放回 `data/`，再启动。备份时一同保管原配对密钥。[管理页备份和恢复](#正常页面备份与恢复)
+在 `10.1.2.0/27` 网段改地址时，在 YAML 同目录的项目 `.env` 中只填下列一项。部署时 Compose 会把尾号文本拼入两个地址，一位数写法给 MAC 多拼一个 `0`。按实际可用地址填写。
+
+| IPv4 尾号 | `.env` 示例 | 容器 IPv4 和 MAC |
+|---|---|---|
+| `10` 至 `30` | `XUI_IP_SUFFIX=13` | `10.1.2.13` / `02:22:02:22:02:13` |
+| `1` 至 `9` | `XUI_IP_SINGLE_DIGIT=9` | `10.1.2.9` / `02:22:02:22:02:09` |
+
+使用命令行时，在项目目录运行 `docker compose -f docker-compose.yaml up -d --build`。改用其他网段或 MAC 前缀时，在 YAML 填写实际的 `ipv4_address`、`mac_address`、`dns` 和外部网络 `name`，按需调整 `TZ`。没有现成 macvlan 时，按同一文件底部注释改为创建网络，填 NAS 的实际父接口、LAN 子网和网关。
+
+项目会在 `./data` 中初始化数据库和配对密钥。更新时在原项目中换用新版 YAML 并重新部署，沿用原项目目录和整个 `data/`。已有库缺密钥时，先把该库原来的 `controller-key.b64` 放回 `data/`，再启动。备份时一同保管原配对密钥。[管理页备份和恢复](#正常页面备份与恢复)
 
 安装完成后可继续[接入和管理节点](#接入与管理节点)。中心使用与 NAS 各自独立的直连地址，建议从另一个局域网端点打开中心，Docker 宿主经 macvlan 父接口直访会受到网络隔离限制。
 
@@ -50,7 +59,7 @@ cp .env.example .env
 
 把解出的工程放入 Docker 宿主的持久项目目录，在项目根目录执行 Compose 命令。`3aefe541` 原源码包中的旧说明会让管理员重新取 #2329；已经展开的项目可直接配置、构建，无需重新取版。旧双稳定版 .38 安装包使用自己的宿主发布端口和安装步骤。[.38 安装及双核实测](https://github.com/wcyws/xui/issues/2271#issuecomment-7242938860)
 
-在 `.env` 填写实际的 `MACVLAN_PARENT`、`MACVLAN_SUBNET`、`MACVLAN_GATEWAY`、`MACVLAN_IPV4` 和 `TZ`。新建网络时执行以下命令。
+在 `.env` 填写实际的 `MACVLAN_PARENT`、`MACVLAN_SUBNET`、`MACVLAN_GATEWAY`、`MACVLAN_IPV4` 和 `TZ`。在当前主仓源码构建中，`MACVLAN_IPV4` 填完整地址，容器 DNS 默认为 `10.1.2.3`，其他 LAN 可在同一文件设置 `XUI_DNS`。新建网络时执行以下命令。
 
 ```sh
 docker compose build
