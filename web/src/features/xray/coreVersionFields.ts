@@ -3,7 +3,7 @@ import type { CoreVersion, VersionedCore } from '../../api/types';
 import catalog from '../../../../internal/contracts/coreversions/versions.json';
 
 const singBoxChecker = catalog['sing-box'].controller.config_checker;
-const singBoxDraftVersions = [singBoxChecker.version, ...singBoxChecker.additional_versions];
+export const singBoxDraftVersions = [singBoxChecker.version, ...singBoxChecker.additional_versions];
 export const defaultSingBoxDraftVersion = catalog['sing-box'].releases.findLast(
   release => !release.prerelease && singBoxDraftVersions.includes(release.version),
 )?.version ?? singBoxChecker.version;

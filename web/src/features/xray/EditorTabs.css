@@ -6,6 +6,13 @@
 .draft-editor .advanced-panel { padding: 14px; border: 1px solid #dce1e7; border-radius: 12px; background: #fafbfc; min-width: 0; }
 .draft-editor [hidden] { display: none !important; }
 .draft-editor pre { max-width: 100%; overflow: auto; }
+.first-core__settings { min-width: 0; margin: 12px 0 0; padding: 0; border: 0; }
+.first-core label, .sing-box-form label { display: grid; gap: 4px; min-width: 0; }
+.first-core select, .sing-box-form select, .sing-box-form input { max-width: 100%; }
+.first-core__settings .core-settings__fields { align-items: end; }
+.sing-box-form { min-width: 0; }
+.sing-box-form > div { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 175px), 1fr)); gap: 10px; margin-bottom: 10px; align-items: start; }
+.sing-box-form details, .sing-box-form .muted { grid-column: 1 / -1; }
 @media (max-width: 768px) {
   .draft-editor .advanced-panel { padding: 12px; border-radius: 10px; }
   .core-editor-tabs button { padding-inline: 10px; }

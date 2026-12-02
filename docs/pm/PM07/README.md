@@ -4,6 +4,8 @@
 
 管理员从节点行进入内核配置，编辑默认设置，保存后核对将发往该节点的 Core JSON，显式应用并读回原任务与运行修订。PM07-2343 负责两个现售内核的这条路径及既有高级能力。首段选择一个真正可用的目标，PM 独验与合并。[管理任务 #2343](https://github.com/wcyws/xui/issues/2343) · [首段合同与参考来源](workers/quick-deploy-2346.md) · [领域跟踪 #7](https://github.com/wcyws/xui/issues/7)
 
+sing-box 空草稿现可从所选节点读取已装版本，编辑默认入站并在同一节点核对、应用及回访。PM 在 xnode-1 用 1.14.6/.24 比对页面和实际上传 JSON，在新中心候选上核原 Task 返回原筛选清单。[管理员步骤与两次实机验收](workers/quick-deploy-sing-box-2351.md#pm-独立实机验收) · [产品 PR #2353](https://github.com/wcyws/xui/pull/2353)
+
 ## sing-box 首条真实节点应用 #2271
 
 PM07-sing-box-2271 直属 SUPERVISOR，在唯一产品分支 `codex/pm07-sing-box-2271` 集成。用户从固定安装包进入中文中心，为独立节点接入、初始化，保存并显式应用普通 sing-box 入站，回读同一节点的运行版本和修订，并亲自发起代理验证。[正式任务](https://github.com/wcyws/xui/issues/2271#issuecomment-7122125665) · [本期合同及覆盖](workers/sing-box-2271.md) · [领域跟踪 #7](https://github.com/wcyws/xui/issues/7)

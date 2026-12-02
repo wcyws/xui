@@ -10,7 +10,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { parse, stringify } from 'lossless-json';
 import { restApiClient, useApiClient, type ApiError, type DraftImportFormat, type DraftView, type NodeDraft, type DraftPatch, type DraftValidation, type DraftCompilation, type DraftDiff, type PushReview } from '../api';
 import { EditorTabs, tabForValidationPath, type EditorTab } from '../features/xray/EditorTabs';
-import { FirstXraySetup } from '../features/xray/FirstXraySetup';
+import { FirstCoreSetup } from '../features/xray/FirstCoreSetup';
 import { RelayPanel } from '../features/relay/RelayPanel';
 import { DraftImport } from '../features/xray/DraftImport';
 import { DraftExport } from '../features/xray/DraftExport';
@@ -54,7 +54,7 @@ import { WarpWizard } from '../features/xray/WarpWizard';
 import { CFXHTTPPresetEditor } from '../features/xray/CFXHTTPPresetEditor';
 import { OutboundDirectEditor } from '../features/xray/OutboundDirectEditor';
 import { DraftDiffPanel } from '../features/xray/DraftDiffPanel';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { useNode, useSystemNodes, useXrayConfig } from '../hooks/useApiData';
 import { useWatchTask } from '../hooks/useWatchTask';
 import { useTasks } from '../hooks/useApiData';
@@ -118,6 +118,8 @@ function DraftEditor({ nodeId, onBusy, coreBusy, onCorePending, onCoreRead }: { 
   const active = useRef(false);
   const importAbort = useRef<AbortController | null>(null);
   const navigate = useNavigate();
+  const location = useLocation();
+  const [firstCore, setFirstCore] = useState<'xray' | 'sing-box'>('xray');
   const [activeTab, setActiveTab] = useState<EditorTab>('basic');
   const [confirmUnknown, setConfirmUnknown] = useState(false);
   const [review, setReview] = useState<PushReview | null>(null);
@@ -131,7 +133,10 @@ function DraftEditor({ nodeId, onBusy, coreBusy, onCorePending, onCoreRead }: { 
   const editorDisabled = !!pending || relayBusy || warpBusy || coreBusy || presetBusy;
   const savedSingBox = view?.draft.document.core.core_type === 'sing-box';
   const localCore = texts ? readCore(texts.core) : null;
-  const singBox = localCore ? localCore.core_type === 'sing-box' : savedSingBox;
+  const emptyDraft = view && texts && !localCore?.core_type && !localCore?.target_version && !localCore?.api_address &&
+    texts.inbounds === '[]' && texts.outbounds === '[]' && !view.draft.document.raw_patch.present;
+  const firstSingBox = !!emptyDraft && firstCore === 'sing-box';
+  const singBox = firstSingBox || (localCore ? localCore.core_type === 'sing-box' : savedSingBox);
   useEffect(() => { onBusy(editorDisabled); }, [editorDisabled, onBusy]);
 
   function acceptView(next: DraftView) {
@@ -239,7 +244,7 @@ function DraftEditor({ nodeId, onBusy, coreBusy, onCorePending, onCoreRead }: { 
       const finding = result.value.findings?.find(item => item.severity === 'error');
       if (finding) {
         const tab = tabForValidationPath(finding.path ?? '');
-        setActiveTab(singBox && (tab === 'stream' || tab === 'security') ? 'protocol' : tab);
+        setActiveTab(tab);
       }
     }
     else setError(result.error);
@@ -267,7 +272,7 @@ function DraftEditor({ nodeId, onBusy, coreBusy, onCorePending, onCoreRead }: { 
     const result = await client.pushNodeConfig(nodeId, review.digest);
     if (!active.current) return;
     finish();
-    if (result.ok) navigate('/tasks?task_id=' + encodeURIComponent(result.value.id));
+    if (result.ok) navigate('/tasks?task_id=' + encodeURIComponent(result.value.id), { state: { fleet: location.search } });
     else { setConfirmUnknown(result.error.cause !== 'backend_error'); setError(result.error); }
   }
   async function compare() {
@@ -289,13 +294,12 @@ function DraftEditor({ nodeId, onBusy, coreBusy, onCorePending, onCoreRead }: { 
   const coreForm = texts && <CoreSettingsForm coreText={texts.core} disabled={editorDisabled} onChange={text => editGroup('core', text)} />;
   return (
     <div className="draft-editor" onChangeCapture={() => setReview(null)}>
-      <EditorTabs activeTab={activeTab} onChange={tab => { setReview(null); setActiveTab(tab); }} disabled={editorDisabled} singBox={singBox} />
-      <div hidden={activeTab !== 'basic'} className="advanced-shell">
-      {view && texts && !localCore?.core_type && !localCore?.target_version && !localCore?.api_address &&
-        texts.inbounds === '[]' && texts.outbounds === '[]' && !view.draft.document.raw_patch.present ?
-        <FirstXraySetup client={client} nodeId={nodeId} disabled={editorDisabled} onChange={(ins, outs, core) => {
+      <EditorTabs activeTab={activeTab} onChange={tab => { setReview(null); setActiveTab(tab); }} disabled={editorDisabled} />
+      {emptyDraft ?
+        <FirstCoreSetup core={firstCore} onCoreChange={setFirstCore} activeTab={activeTab} client={client} nodeId={nodeId} disabled={editorDisabled} onChange={(ins, outs, core) => {
           editGroup('inbounds', ins); editGroup('outbounds', outs); editGroup('core', jsonText(core));
         }} /> : null}
+      <div hidden={activeTab !== 'basic'} className="advanced-shell">
       {!localCore?.core_type && !localCore?.target_version
         ? <details><summary>手动选择其他内核或配置</summary>{coreForm}</details> : coreForm}
       {view ? <details className="setup-note">
@@ -355,7 +359,7 @@ function DraftEditor({ nodeId, onBusy, coreBusy, onCorePending, onCoreRead }: { 
         </dl>
         <p className="muted">最近应用的修订标识仅记录上次应用，当前草稿的应用情况需单独核对。</p>
         </details>
-        {singBox ? <div hidden={activeTab !== 'protocol'}><SingBoxInboundForm inboundsText={texts.inbounds} outboundsText={texts.outbounds} disabled={editorDisabled}
+        {singBox ? <div hidden={firstSingBox || !['protocol', 'stream', 'security'].includes(activeTab)}><SingBoxInboundForm activeTab={activeTab} inboundsText={texts.inbounds} outboundsText={texts.outbounds} disabled={editorDisabled}
           onChange={(inbounds, outbounds) => { editGroup('inbounds', inbounds); editGroup('outbounds', outbounds); }} /></div> : <>
         <details hidden={activeTab !== 'advanced'} className="editor-group"><summary>跨节点复制</summary>
         <CrossNodeInboundCopyEditor client={client} view={view} disabled={editorDisabled} />
