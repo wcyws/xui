@@ -4,7 +4,7 @@
 
 ## 管理员操作与边界
 
-从公共导航打开节点。全站桌面白侧栏、蓝选中态、移动抽屉与灰底白工作区，按总览、节点、用户、配置模板、证书与运维、任务和用量组织。保留原 11 路由、书签及动作；从同一节点可进该节点配置和快速部署（PM07 拥有配置、JSON 与 Push，使用原节点路由，双方仅改自己成员）。节点清单只有一个接入动作。独立表单选密码或公钥认证，后者使用匹配私钥或已存 SSH 凭据。提交真正发起原托管初始化，显示原任务 ID、阶段、结果，可打开任务详情。中心重开同库能找到原节点、看到原任务并编辑。仅登记地址/凭据在同一流程内作为明确效果的次选。旧节点及其原操作照常访问。有关诊断、详细帮助和低频操作按需打开。
+从公共导航打开节点。全站导航和窄屏操作以主管根据多节点管理参考及评价选定的交互为准，按总览、节点、用户、配置模板、证书与运维、任务和用量组织。保留原 11 路由、书签及动作；从同一节点可进该节点配置和快速部署（PM07 拥有配置、JSON 与 Push，使用原节点路由，双方仅改自己成员）。节点清单只有一个接入动作。独立表单选密码或公钥认证，后者使用匹配私钥或已存 SSH 凭据。提交真正发起原托管初始化，显示原任务 ID、阶段、结果，可打开任务详情。中心重开同库能找到原节点、看到原任务并编辑。仅登记地址/凭据在同一流程内作为明确效果的次选。旧节点及其原操作照常访问。有关诊断、详细帮助和低频操作按需打开。
 
 用户最新明确“凡是接入了的, 都统一关闭密码登录, 仅保留密钥”。首次密码、私钥/已存凭据两条路，以及管理员明确选中的既有受管节点，均须先以独立新 SSH 验证管理密钥、具备可用恢复通道，再关闭密码登录。之后重新连接验证密钥，并观察服务端不再提供 password 或 keyboard-interactive，才可报已完成。既有受管节点可从同一持久身份主动核验和收紧。只登记资料或填写公钥不改变远端，无后台批量改机。原任务及已存凭据、失败和恢复入口/数据完整保留。其他业务删除按用户规则。无已批准欠债。
 
@@ -12,7 +12,7 @@
 
 C29-F02 NodesPage、C29-F17 TasksPage。基线 da9be1c706c9c9300468a3e17214276876a79cd4 上 ManagedOnboarding → ApiClient.onboardNode → httpapi/bootstrap.NewOnboardingHandler → bootstrap.Service.Onboard → app admission 的 Node/凭据/Task 事务 → dispatcher.HandleOnboarding → 已认证 SSH/BuildBootstrapPlan/ExecutePlan → 持久 Task。基线只收 IP/password，独立密钥连接后调用 applyPasswordPolicy。必须在服务端落实本次新行为，保留历史状态语义与原 ID。仅登记复用 NodeOnboarding.createNode，回访和编辑走持久列表、NodeEdit 与 TasksPage。Web 不持久保存认证秘密、报告及截图不含秘密。失败报告实际阶段，未确认不可显示完成。
 
-PM 已取得上级逐字稿 dec02-ui-redesign-handoff.md 及其 dec02-ref/（本机 /work/xui/.local/sup5677-capi/），核 nodes.png 的独立表单、地址/端口同排、底部提交与取消；主模板固定 MHSanaei/3x-ui@267379456ae3bcedbd148d4b158cb72b792ddfc2。Worker 从 frontend/src/layouts/AppSidebar.tsx、AppSidebar.css 实际移植侧栏/抽屉与选中状态，pages/nodes/NodeList.tsx 的列表与行内动作、NodeFormModal.tsx 的控件/布局；用 XUI 真实字段替换上游面板连接参数，保持 GPL-3.0 与署名。交付列逐文件对应和必要适配。依据 docs/core/PRODUCT.md、ARCHITECTURE.md 管理初装/节点维护、docs/catalog/FUNCTION_CONTRACTS.md 两直接消费端、现有节点和凭据 API，最新逐字稿与 #2342 优先。
+PM 已取得上级逐字稿 dec02-ui-redesign-handoff.md 及其 dec02-ref/（本机 /work/xui/.local/sup5677-capi/），核 nodes.png 的独立表单、地址/端口同排、底部提交与取消；该版 3x-ui 曾被指定为主模板。用户已撤回中心使用该模板的选择，中央工作区、全局节点清单和中心接入均待主管比较多节点管理交互及独立评价后定案。保留已取得的资料和在途差异。3x-ui 仅供选定节点的内部设置参考。后端、认证、持久回访、任务与独验准备继续。依据 docs/core/PRODUCT.md、ARCHITECTURE.md 管理初装/节点维护、docs/catalog/FUNCTION_CONTRACTS.md 两直接消费端、现有节点和凭据 API，最新逐字稿与 #2342 优先。
 
 ## 执行与验证责任
 
