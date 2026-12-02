@@ -41,7 +41,7 @@ import type {
   CredentialView, CredentialDeleteReport, NodeDeleteReport, CredentialUpdatePatch, CreateCredentialInput, CreateNodeInput, NodeUpdatePatch, CreatedNode, EditAuthInput, EditAuthCheck, SSHTestResult, SSHTrust, SSHTrustRequired, ConfirmHostKeyInput, HostKeyConfirmation, BootstrapInput,
   NodeTraffic, NodeResetResult, NodeResetReceipt, ClientResetResult, NodeQuotaPolicy, ClientTraffic, ClientTrafficPolicy, NodeQuotaPatch, ClientTrafficPatch, NodeQuotaSave, ClientTrafficSave,
   CreateClientInput, GlobalClient, ClientPatch, ClientUpdate, ClientDeleteReport, AssignClientInput, NodeClientBinding, NodeClientBindingPatch,
-  CopyOutboundInput, CopyOutboundResult, CopyInboundInput, CopyInboundResult, RevisionSummary, DraftView, DraftPatch, NodeDraft, DraftValidation, DraftCompilation, DraftDiff, DraftChange, DraftBusinessChange,
+  CopyOutboundInput, CopyOutboundResult, CopyInboundInput, CopyInboundResult, RevisionSummary, DraftView, DraftPatch, NodeDraft, DraftValidation, DraftCompilation, PushReview, DraftDiff, DraftChange, DraftBusinessChange,
   DashboardSummary,
   KernelPackage,
   KernelDefaultState,
@@ -1355,13 +1355,19 @@ class RestApiClient implements ApiClient {
     return tasks ? ok(tasks) : taskListInvalidResponse();
   }
 
-  async pushNodeConfig(nodeId: string): Promise<Result<TaskRecord>> {
+  reviewPush(nodeId: string): Promise<Result<PushReview>> {
+    return draftRequest(nodeId, '/push/review', 'GET', (v): v is PushReview =>
+      isObject(v) && v.node_id === nodeId && typeof v.core_type === 'string' && typeof v.target_version === 'string' &&
+      typeof v.digest === 'string' && /^[0-9a-f]{64}$/.test(v.digest) && isObject(v.json));
+  }
+
+  async pushNodeConfig(nodeId: string, digest?: string): Promise<Result<TaskRecord>> {
     let response: Response;
     try {
-      response = await fetch(`/api/v1/nodes/${encodeURIComponent(nodeId)}/push`, {
+      response = await fetch(`/api/v1/nodes/${encodeURIComponent(nodeId)}/push${digest === undefined ? '' : '/confirm'}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: '{}',
+        body: digest === undefined ? '{}' : JSON.stringify({ digest }),
       });
     } catch {
       return err('network', 'unreachable', 'Push response is unreachable; application result is unknown');
@@ -1379,7 +1385,7 @@ class RestApiClient implements ApiClient {
 
     const task = response.status === 202 && isObject(body) && body.ok === true &&
       isNonEmptyString(body.request_id) ? parseTaskRecord(body.data) : null;
-    return task && task.status === 'queued'
+    return task && task.status === 'queued' && (digest === undefined || (task.node_id === nodeId && task.kind === 'node.push'))
       ? ok(task)
       : err('fetch', 'invalid_response', 'Push response is invalid; application result is unknown');
   }
