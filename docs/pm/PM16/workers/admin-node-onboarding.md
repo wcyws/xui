@@ -4,7 +4,7 @@
 
 ## 管理员操作与边界
 
-从公共导航打开节点。全站采用 Portainer 的全局与当前对象工作区、Beszel 的可比较清单，按总览、节点、用户、配置模板、证书与运维、任务和用量组织。保留原 11 路由、书签及动作；从同一节点可进该节点配置和快速部署（PM07 拥有配置、JSON 与 Push，使用原节点路由，双方仅改自己成员）。节点清单只有一个接入动作。独立表单选密码或公钥认证，后者使用匹配私钥或已存 SSH 凭据。提交真正发起原托管初始化，显示原任务 ID、阶段、结果，可打开任务详情。中心重开同库能找到原节点、看到原任务并编辑。仅登记地址/凭据在同一流程内作为明确效果的次选。旧节点及其原操作照常访问。有关诊断、详细帮助和低频操作按需打开。
+从公共导航打开节点。全站采用 1Panel 中文多机工作方式，沿用已接入的对象上下文与可比较清单，按总览、节点、用户、配置模板、证书与运维、任务和用量组织。保留原 11 路由、书签及动作；从同一节点可进该节点配置和快速部署（PM07 拥有配置、JSON 与 Push，使用原节点路由，双方仅改自己成员）。节点清单只有一个接入动作。独立表单选密码或公钥认证，后者使用匹配私钥或已存 SSH 凭据。提交真正发起原托管初始化，显示原任务 ID、阶段、结果，可打开任务详情。中心重开同库能找到原节点、看到原任务并编辑。仅登记地址/凭据在同一流程内作为明确效果的次选。旧节点及其原操作照常访问。有关诊断、详细帮助和低频操作按需打开。
 
 用户最新明确“凡是接入了的, 都统一关闭密码登录, 仅保留密钥”。首次密码、私钥/已存凭据两条路，以及管理员明确选中的既有受管节点，均须先以独立新 SSH 验证管理密钥、具备可用恢复通道，再关闭密码登录。之后重新连接验证密钥，并观察服务端不再提供 password 或 keyboard-interactive，才可报已完成。既有受管节点可从同一持久身份主动核验和收紧。只登记资料或填写公钥不改变远端，无后台批量改机。原任务及已存凭据、失败和恢复入口/数据完整保留。其他业务删除按用户规则。无已批准欠债。
 
@@ -39,8 +39,10 @@ PM 已集成后端 26aa8a6134f219af8a9370197dfa7b5ee04ed381，以独立构建、
 
 ## 中心多节点工作区
 
-主管指令 center-reference-handoff-2342 选定 Portainer CE 2.45.4（505380c8eecff08cf513c457494bde91634db9ff，zlib）与 Beszel 0.21.2（c97759f0ca4badc824ab0ff43f1571cc3c8f3a72，MIT）。PM 实查 dec02-center-ref 的桌面双目标与手机清单实图、源码与原许可。Portainer 的 EnvironmentSidebar、HomeView/EnvironmentHeader、EnvironmentList/EnvironmentItem/EnvironmentCard 和 EditButtons 提供目标上下文、状态筛选、按对象进入与返回；Beszel systems-table.tsx、systems-table-columns.tsx 提供逐行比较和点名直达。直接适配这些交互及部件，在代码随附原许可和修改说明。
+上一轮指令 center-reference-handoff-2342 指定了 Portainer CE 2.45.4（505380c8eecff08cf513c457494bde91634db9ff，zlib）与 Beszel 0.21.2（c97759f0ca4badc824ab0ff43f1571cc3c8f3a72，MIT）。PM 实查 dec02-center-ref 的桌面双目标与手机清单实图、源码与原许可。Portainer 的 EnvironmentSidebar、HomeView/EnvironmentHeader、EnvironmentList/EnvironmentItem/EnvironmentCard 和 EditButtons 提供目标上下文、状态筛选、按对象进入与返回；Beszel systems-table.tsx、systems-table-columns.tsx 提供逐行比较和点名直达。直接适配这些交互及部件，在代码随附原许可和修改说明。
 
 清单直接比较名称、管理状态、累计入与出、周期用量和数据时间。首屏可选目标或异常，进入某台后呈现它的名称、地址、连接、内核配置、部署结果和运维；返回保留筛选及位置，原任务可回同一台。窄屏保留目标和可操作项，实测两个不同状态的持久节点及 390px 宽度，无观测的字段保留未知。现有同一控制器路由及数据源继续提供实际值。
 
 另以 PM 自建已保存私钥和独立空态在 26aa8a61 实际接入成功，Task e2357295712f4ae390ea7ef05350bda4，管理安装/独立密钥验证/恢复通道成功，password=disabled。新握手仅提供 publickey，持久节点回指本次已存 Credential。此为正常后端验证，桌面与 390px 完整操作仍由 PM 另行执行。
+
+当前主模板依据 cn-center-final-2342。1Panel-dev/1Panel@a2d00b6 的 frontend/src/layout/components/Sidebar/components/node-drawer/index.vue 已取得并核读；按名称和地址定位，分组呈现条目与状态，选中目标再执行该机动作。在 XUI 原生 React 中移植，保留全局「节点」直达、真实多机入出对照、任务回到原机和保留返回条件。妙妙屋 X 的服务器接入向导用于单一接入到结果回访；X-Panel 的逐机部署及结果用于节点动作，订阅中的“节点”不作为受管 Debian。主管实操、官方图和相关源码在项目受限 dec02-cn/，1Panel 用户反馈 #11294、#11735。继续使用的 Portainer/Beszel 源码保留各自许可与修改说明。仅选中节点的内核设置可用 3x-ui。
