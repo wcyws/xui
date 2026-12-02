@@ -11,3 +11,30 @@ Worker 写路径限 web/src/pages/{XrayPage,DeploymentsPage}.tsx、web/src/featu
 ## 最小证明与区间
 
 Worker 本任到可运行的空草稿 → 编辑 → 保存重开 → 同源核对/应用入口及高级回访，实查模板复用和窄屏；提交后交回 PM。接口、运行资格或实际输入与预期不符时复核。PM 用独立输入从节点行亲测已获配 xnode-1 的实际 sing-box 版本和 Agent 持久计量，保存/核对/明确应用，比对原 Task、目标、运行修订和实际上传的完整 Core JSON，回访原节点并恢复现场。两者共用实际注册的生产链。先前 Xray 和旧 Worker 验收保留。
+
+## Worker 本地交付与复验
+
+本任已在原 detached 基线上取得 #2352（PM 集成 01aceacb）。首次配置从所选节点行进入，选择 sing-box，读取该节点的已安装文件。只有服务端按官方摘要及实际版本判定为 verified 的文件会标成已核验。一个适用版本自动选中，多个可手选；管理员也可显式填写受支持的目标。填写与 Agent 一致的回环 API 地址，编辑 VLESS/TCP 或 Hysteria2/QUIC、监听地址、端口和直接出站。Hysteria2 必填节点证书及私钥路径。点“使用这组设置”后仍须保存。VLESS 的传输及安全分区可继续编辑 WS/gRPC 与 TLS。
+
+首次默认值与分区直接沿用 #2346 移植的 3x-ui InboundFormModal 与 EditorTabs.css（267379456ae3bcedbd148d4b158cb72b792ddfc2，本次核上游 HEAD 相同；许可在 web/src/LICENSE.3x-ui）。FirstCoreSetup 复用原 sing-box 表单与 appendInbound/appendOutbound，切页共用一组未提交字段。手动 CoreSettingsForm、既有 JSON/YAML、已保存绑定均沿原入口。ReviewPush 取 CompileFrozen 的持久草稿及真实身份；ConfirmPush 按摘要重编核对后将同次 frozen 交 PrepareFrozenDeployment。节点名、地址来自该 Node ID 的中心记录。受理后的原 Task.node_id 回指节点详情；任务抽屉显名/地址由 PM16 接续。
+
+### 本地复跑
+
+使用独立中心和库。以仓库根为当前目录，Go、npm、Playwright 与其 Chromium 已安装。先执行以下命令启动中心；第二个终端设置相同 run 目录，运行浏览器脚本。脚本在该中心创建独立测试身份、绑定和一个仅指向回环端口 1 的节点。实际复跑命令中的 PLAYWRIGHT_MODULE 指向 Playwright 的 index.mjs。
+
+```bash
+umask 077
+mkdir -p .local
+run=$(mktemp -d "$PWD/.local/w07-2351-XXXXXX")
+openssl rand -base64 32 > "$run/key"
+bash web/build-production.sh
+XUI_CONTROLLER_DB_PATH="$run/center.db" XUI_CONTROLLER_SECRET_KEY_FILE="$run/key" \
+  XUI_CONTROLLER_HTTP_BIND_ADDRESS=127.0.0.1 XUI_CONTROLLER_HTTP_PORT=28351 \
+  XUI_CONTROLLER_HTTPS_ENABLED=false web/xpanel-controller
+
+node web/tests/first-sing-box.browser.mjs http://127.0.0.1:28351 "$run/browser" "$PLAYWRIGHT_MODULE"
+```
+
+实测材料在原工作树 `.local/w07-2351/final/`。浏览器从节点行进入并读到名称、地址、ID；版本核验实际返回 503，随后显式选定本地测试目标 1.14.6。核 Hysteria2/QUIC/TLS 必填关系，切回 VLESS，修改监听端口为 35351、直接出站为 direct-local，在传输分区填入 /w07-local。保存重开、在高级编辑读回、下载 YAML 并原件导入后比对完整草稿。用生产 REST 为该入站绑定独立 UUID，页面渲染的完整 JSON 与 review 响应相等。取消、改身份确认得 409，再核对读到新 UUID，明确应用因本地无合格 Agent 得 503，查询原 Task 列表为零条本节点 Push。桌面及 390px 截图为 desktop-first.png、mobile-transport.png，窄屏文档宽度实测 390px。result.json 记录本次 ID 和结果。正式嵌入构建、SingBoxInboundForm 原组件回归及 TestReviewedPushRejectsChangedIdentity 均通过。
+
+本任到可集成代码、本地正常流程与材料交回。下一接续点为 PM07-2343 持有的 xnode-1。PM 使用独立身份、实际初始化 API 地址、已核验的同节点 1.14.6 和具备持久计量能力的 Agent，核对成功受理 Task、完整上传 Core、运行修订、回访及还场。Worker 本地 503 未创建可回访的成功 Task。

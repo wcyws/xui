@@ -12,9 +12,9 @@ export function tabForValidationPath(path: string): EditorTab {
   return 'basic';
 }
 
-export function EditorTabs({activeTab, onChange, disabled, singBox}: {activeTab: EditorTab; onChange: (tab: EditorTab) => void; disabled: boolean; singBox: boolean}) {
+export function EditorTabs({activeTab, onChange, disabled}: {activeTab: EditorTab; onChange: (tab: EditorTab) => void; disabled: boolean }) {
   return <nav className="core-editor-tabs" aria-label="配置分区">
-    {(Object.keys(labels) as EditorTab[]).filter(key => !singBox || (key !== 'stream' && key !== 'security')).map(key => <button type="button" key={key}
+    {(Object.keys(labels) as EditorTab[]).map(key => <button type="button" key={key}
       aria-current={activeTab === key ? 'page' : undefined} disabled={disabled} onClick={() => onChange(key)}>{labels[key]}</button>)}
   </nav>;
 }

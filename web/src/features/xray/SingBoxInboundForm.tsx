@@ -7,6 +7,9 @@ import { readProxyOutbounds } from './outboundProxyFields';
 import { certificateFields, tlsFields } from './tlsFields';
 import { readXHTTPInbounds, type FieldDefinition } from './xhttpFields';
 
+import type { EditorTab } from './EditorTabs';
+
+type FormSections = { activeTab?: EditorTab; firstPort?: string; canSubmit?: boolean };
 type TransportChoice = 'raw' | 'ws' | 'grpc';
 type ProtocolChoice = 'vless' | 'hysteria2';
 type OrdinaryTransport = { kind: 'raw' } | { kind: 'ws'; path: string } | { kind: 'grpc'; serviceName: string } | { kind: 'hysteria' };
@@ -117,7 +120,7 @@ function ordinaryHysteriaInbound(inbound: ReturnType<typeof readXHTTPInbounds>[n
     neutralFields(inbound.sockopt, ['tcpFastOpen', 'happyEyeballs']) && neutralFields(inbound.xmux);
 }
 
-export function SingBoxInboundForm({ inboundsText, outboundsText, disabled, onChange }: {
+export function SingBoxInboundForm({ inboundsText, outboundsText, disabled, onChange, ...sections }: FormSections & {
   inboundsText: string;
   outboundsText: string;
   disabled: boolean;
@@ -137,7 +140,7 @@ export function SingBoxInboundForm({ inboundsText, outboundsText, disabled, onCh
           : initialTransport.kind === 'hysteria')) {
       return <p role="status">此草稿超出普通 VLESS RAW / WebSocket / gRPC 或 Hysteria2 / TLS 表单的编辑范围。原配置仍可在高级 JSON 编辑中查看。</p>;
     }
-    return <InboundFields key={`${inboundsText}\n${outboundsText}`} inbound={inbound} outbound={outbound} initialTransport={initialTransport} initialSecurity={initialSecurity} disabled={disabled}
+    return <InboundFields {...sections} key={`${inboundsText}\n${outboundsText}`} inbound={inbound} outbound={outbound} initialTransport={initialTransport} initialSecurity={initialSecurity} disabled={disabled}
       onSubmit={(tag, listen, port, outboundTag, protocol, kind, path, serviceName, choice, domainStrategy, sourceIP) => {
         const nextOutbounds = outbound ? [{ ...outbound, tag: outboundTag }] : readProxyOutbounds(appendOutbound('[]', 'freedom', outboundTag));
         if (sourceIP !== undefined) {
@@ -181,7 +184,7 @@ export function SingBoxInboundForm({ inboundsText, outboundsText, disabled, onCh
   }
 }
 
-function InboundFields({ inbound, outbound, initialTransport, initialSecurity, disabled, onSubmit }: {
+function InboundFields({ inbound, outbound, initialTransport, initialSecurity, disabled, onSubmit, activeTab, firstPort, canSubmit = true }: FormSections & {
   inbound: ReturnType<typeof readXHTTPInbounds>[number] | undefined;
   outbound: ReturnType<typeof readProxyOutbounds>[number] | undefined;
   initialTransport: OrdinaryTransport;
@@ -189,9 +192,9 @@ function InboundFields({ inbound, outbound, initialTransport, initialSecurity, d
   disabled: boolean;
   onSubmit: (tag: string, listen: string, port: number, outboundTag: string, protocol: ProtocolChoice, kind: TransportChoice, path: string, serviceName: string, security: OrdinarySecurity | null, domainStrategy: string | undefined, sourceIP: string | undefined) => void;
 }) {
-  const [tag, setTag] = useState(inbound?.tag ?? '');
-  const [listen, setListen] = useState(typeof inbound?.listen === 'string' ? inbound.listen : '');
-  const [port, setPort] = useState(inbound?.port == null ? '' : String(inbound.port));
+  const [tag, setTag] = useState(inbound?.tag ?? (firstPort ? 'vless-in' : ''));
+  const [listen, setListen] = useState(typeof inbound?.listen === 'string' ? inbound.listen : firstPort ? '0.0.0.0' : '');
+  const [port, setPort] = useState(inbound?.port == null ? firstPort ?? '' : String(inbound.port));
   const [outboundTag, setOutboundTag] = useState(outbound?.tag ?? 'direct');
   const savedSourceIP = outbound?.send_through;
   const initialSourceIP = savedSourceIP === undefined ? '' : typeof savedSourceIP === 'string' ? savedSourceIP : null;
@@ -210,52 +213,61 @@ function InboundFields({ inbound, outbound, initialTransport, initialSecurity, d
   const validPort = /^\d+$/.test(port) && Number(port) > 0 && Number(port) <= 65535;
   const validPath = hy2 || kind !== 'ws' || validWSPath(path);
   const validSecurity = securityKind !== 'tls' || (absoluteNodePath(certificatePath) && absoluteNodePath(keyPath));
-  return <fieldset className="inbound-xhttp-form" disabled={disabled}>
+  return <fieldset className="inbound-xhttp-form sing-box-form" disabled={disabled}>
     <legend>sing-box 普通 {hy2 ? 'Hysteria2' : 'VLESS'}</legend>
-    <label>入站协议<select value={protocol} disabled={!!inbound} onChange={event => {
-      if (inbound) return;
-      const next = event.target.value as ProtocolChoice;
-      setNewProtocol(next);
-      if (next === 'hysteria2') setSecurityKind('tls');
-    }}><option value="vless">VLESS</option><option value="hysteria2">Hysteria2</option></select></label>
-    <label>入站标签<input value={tag} onChange={event => setTag(event.target.value)} /></label>
-    <label>监听 IP<input value={listen} onChange={event => setListen(event.target.value)} /></label>
-    <label>监听端口<input inputMode="numeric" value={port} onChange={event => setPort(event.target.value)} /></label>
-    {hy2 ? <><label>传输方式<select value="hysteria" disabled><option value="hysteria">Hysteria2 / QUIC（UDP）</option></select></label>
-      <p className="muted">Hysteria2 使用 QUIC（UDP），必须使用 TLS。</p></> :
-      <><label>传输方式<select value={kind} onChange={event => setKind(event.target.value as TransportChoice)}><option value="raw">RAW（TCP）</option><option value="ws">WebSocket</option><option value="grpc">gRPC</option></select></label>
-        {kind === 'ws' ? <label>WebSocket 路径<input value={path} onChange={event => setPath(event.target.value)} /></label> : null}
-        {kind === 'grpc' ? <label>gRPC 服务名<input value={serviceName} onChange={event => setServiceName(event.target.value)} /></label> : null}</>}
-    {initialSecurity === null ? <p role="status">已保存的安全配置超出普通 TLS 编辑范围。原值保留，请在高级 JSON 编辑中修改。</p> : <>
-      <label>安全方式<select value={securityKind} disabled={hy2} onChange={event => { if (!hy2) setSecurityKind(event.target.value as OrdinarySecurity['kind']); }}>
-        {!hy2 ? <option value="none">None（无 TLS）</option> : null}<option value="tls">TLS</option>
-      </select></label>
-      {securityKind === 'tls' ? <>
-        <label>证书文件路径<input value={certificatePath} onChange={event => setCertificatePath(event.target.value)} /></label>
-        <label>私钥文件路径<input value={keyPath} onChange={event => setKeyPath(event.target.value)} /></label>
-        <p className="muted">填写目标节点现有的绝对文件路径，仅保存引用，不上传证书或私钥。保存草稿后点击「校验已保存草稿」，查看本次所选节点官方校验的实际结果。</p>
-        {!validSecurity ? <p role="alert">证书与私钥均须填写绝对路径。</p> : null}
-      </> : null}
-    </>}
-    <label>直接出站标签<input value={outboundTag} onChange={event => setOutboundTag(event.target.value)} /></label>
-    {initialSourceIP === null ? <p role="status">已保存的直接出站源 IP 配置超出普通表单的编辑范围。原值保留，请在高级 JSON 编辑中修改。</p> : <>
-      <label>出站源 IP（本节点）<input value={sourceIP ?? initialSourceIP} onChange={event => setSourceIP(event.target.value)} /></label>
-      <p className="muted">请填写所选节点实际已有的具体本地 IP，不是中心的地址。留空保持原系统选址。只绑定相同地址族的目标，另一族仍由系统选址；域名解析策略独立。保存或官方校验不能证明地址归属、实际连接或 NAT 后的公网 IP。</p>
-    </>}
-    {initialDomainStrategy === null ? <p role="status">已保存的直接出站域名解析配置超出普通表单的编辑范围。原值保留，请在高级 JSON 编辑中修改。</p> : <>
-      <label>域名解析地址族<select value={domainStrategy} onChange={event => setDomainStrategy(event.target.value)}>
-        {directDomainStrategies.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
-        {!directDomainStrategies.some(([value]) => value === initialDomainStrategy) ?
-          <option value={initialDomainStrategy} disabled>不支持（原值：{JSON.stringify(initialDomainStrategy)}）</option> : null}
-      </select></label>
-      <p className="muted">使用节点原有系统 DNS。仅 IPv4/IPv6 在所选族无记录、查询失败或拨号失败时不改走另一族；优先 IPv4/IPv6 查询两族，可使用另一可用地址族。直接填写的 IP 地址不强制换族。校验配置不代表已应用或节点 DNS 可达。</p>
-    </>}
+    <div hidden={activeTab && activeTab !== 'protocol' && !(firstPort && activeTab === 'basic')}>
+      <label>入站协议<select value={protocol} disabled={!!inbound} onChange={event => {
+        if (inbound) return;
+        const next = event.target.value as ProtocolChoice;
+        if (firstPort && tag === protocol + '-in') setTag(next + '-in');
+        setNewProtocol(next);
+        if (next === 'hysteria2') setSecurityKind('tls');
+      }}><option value="vless">VLESS</option><option value="hysteria2">Hysteria2</option></select></label>
+      <label>入站标签<input value={tag} onChange={event => setTag(event.target.value)} /></label>
+      <label>监听 IP<input value={listen} onChange={event => setListen(event.target.value)} /></label>
+      <label>监听端口<input inputMode="numeric" value={port} onChange={event => setPort(event.target.value)} /></label>
+    </div>
+    <div hidden={activeTab && activeTab !== 'stream'}>
+      {hy2 ? <><label>传输方式<select value="hysteria" disabled><option value="hysteria">Hysteria2 / QUIC（UDP）</option></select></label>
+        <p className="muted">Hysteria2 使用 QUIC（UDP），必须使用 TLS。</p></> :
+        <><label>传输方式<select value={kind} onChange={event => setKind(event.target.value as TransportChoice)}><option value="raw">RAW（TCP）</option><option value="ws">WebSocket</option><option value="grpc">gRPC</option></select></label>
+          {kind === 'ws' ? <label>WebSocket 路径<input value={path} onChange={event => setPath(event.target.value)} /></label> : null}
+          {kind === 'grpc' ? <label>gRPC 服务名<input value={serviceName} onChange={event => setServiceName(event.target.value)} /></label> : null}</>}
+    </div>
+    <div hidden={activeTab && activeTab !== 'security'}>
+      {initialSecurity === null ? <p role="status">已保存的安全配置超出普通 TLS 编辑范围。原值保留，请在高级 JSON 编辑中修改。</p> : <>
+        <label>安全方式<select value={securityKind} disabled={hy2} onChange={event => { if (!hy2) setSecurityKind(event.target.value as OrdinarySecurity['kind']); }}>
+          {!hy2 ? <option value="none">None（无 TLS）</option> : null}<option value="tls">TLS</option>
+        </select></label>
+        {securityKind === 'tls' ? <>
+          <label>证书文件路径<input value={certificatePath} onChange={event => setCertificatePath(event.target.value)} /></label>
+          <label>私钥文件路径<input value={keyPath} onChange={event => setKeyPath(event.target.value)} /></label>
+          <p className="muted">填写目标节点现有的绝对文件路径，仅保存引用，不上传证书或私钥。保存草稿后点击「校验已保存草稿」，查看本次所选节点官方校验的实际结果。</p>
+          {!validSecurity ? <p role="alert">证书与私钥均须填写绝对路径。</p> : null}
+        </> : null}
+      </>}
+    </div>
+    <div hidden={activeTab && activeTab !== 'protocol' && !(firstPort && activeTab === 'basic')}>
+      <label>直接出站标签<input value={outboundTag} onChange={event => setOutboundTag(event.target.value)} /></label>
+      {initialSourceIP === null ? <p role="status">已保存的直接出站源 IP 配置超出普通表单的编辑范围。原值保留，请在高级 JSON 编辑中修改。</p> : <>
+        <label>出站源 IP（本节点）<input value={sourceIP ?? initialSourceIP} onChange={event => setSourceIP(event.target.value)} /></label>
+        <details><summary>出站源 IP 说明</summary><p className="muted">请填写所选节点实际已有的具体本地 IP，不是中心的地址。留空保持原系统选址。只绑定相同地址族的目标，另一族仍由系统选址；域名解析策略独立。保存或官方校验不能证明地址归属、实际连接或 NAT 后的公网 IP。</p></details>
+      </>}
+      {initialDomainStrategy === null ? <p role="status">已保存的直接出站域名解析配置超出普通表单的编辑范围。原值保留，请在高级 JSON 编辑中修改。</p> : <>
+        <label>域名解析地址族<select value={domainStrategy} onChange={event => setDomainStrategy(event.target.value)}>
+          {directDomainStrategies.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+          {!directDomainStrategies.some(([value]) => value === initialDomainStrategy) ?
+            <option value={initialDomainStrategy} disabled>不支持（原值：{JSON.stringify(initialDomainStrategy)}）</option> : null}
+        </select></label>
+        <details><summary>域名解析说明</summary><p className="muted">使用节点原有系统 DNS。仅 IPv4/IPv6 在所选族无记录、查询失败或拨号失败时不改走另一族；优先 IPv4/IPv6 查询两族，可使用另一可用地址族。直接填写的 IP 地址不强制换族。校验配置不代表已应用或节点 DNS 可达。</p></details>
+      </>}
+    </div>
     {port && !validPort ? <p role="alert">监听端口须为 1 至 65535 的整数。</p> : null}
     {!validPath ? <p role="alert">WebSocket 须填写以 / 开头的普通路径，不含查询、片段或需编码的字符。</p> : null}
-    <button type="button" disabled={!tag.trim() || !listen.trim() || !validPort || !outboundTag.trim() || !validPath || !validSecurity}
+    <button type="button" disabled={!canSubmit || !tag.trim() || !listen.trim() || !validPort || !outboundTag.trim() || !validPath || !validSecurity}
       onClick={() => onSubmit(tag.trim(), listen.trim(), Number(port), outboundTag.trim(), protocol, kind, path, serviceName,
         initialSecurity === null ? null : securityKind === 'tls' ? { kind: 'tls', certificatePath, keyPath } : { kind: 'none' },
-        initialDomainStrategy === null || domainStrategy === initialDomainStrategy ? undefined : domainStrategy, sourceIP)}>更新本地草稿</button>
+        initialDomainStrategy === null || domainStrategy === initialDomainStrategy ? undefined : domainStrategy, sourceIP)}>{firstPort ? '使用这组设置' : '更新本地草稿'}</button>
     <p className="muted">保存后，在<Link to="/clients">客户端</Link>为此节点的入站关联已有身份，再校验已保存草稿。</p>
   </fieldset>;
 }
