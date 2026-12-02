@@ -45,3 +45,16 @@ go test ./internal/controller/templates ./internal/controller/httpapi/templates
 ## 接续点
 
 本任区间以固定实现、两宽实图和复跑证据交到 PM16-2342 为结束。原实现与证据连续核到了目标草稿读回，所用原合同、目标字段和写入边界清楚。PM16-2342 接续固定提交，用另一组输入独立走同一正常链，再判断验收和产品 PR。用户的整站操作仍沿 #2341 与 #2357 的单 YAML 交付链对照。
+
+## PM 独立验收
+
+PM 从集成提交 `92aca86e` 的生产嵌入式 SPA、独立 SQLite 和两台 loopback 节点进入一级「配置模板」。新库中预先保存两份模板 v2，各取自来源草稿 v3，随后将来源监听分别改为 `127.0.3.1` 和 `127.0.3.2`。浏览器按名称找到模板，核来源节点、入站和版本，显式保存一次，然后从结果打开目标草稿。在原协议表单和重启同库 Controller 后的新浏览器分别读到下列值。
+
+| 浏览器 | 来源与目标 | 新增成员及重开实值 | 实图 |
+| --- | --- | --- | --- |
+| 1440 × 860 | 春汀入站，墨竹 → 白鹭 | 白鹭草稿 v4 → v5，`inbound-1`、`spring-river`、`127.0.2.1:34571`、`direct-lu` | [清单](assets/template-workspace/pm/list-1440.png) · [保存](assets/template-workspace/pm/receipt-1440.png) · [重开](assets/template-workspace/pm/target-1440.png) |
+| 390 × 860 | 秋浦入站，白鹭 → 墨竹 | 墨竹草稿 v4 → v5，`inbound-1`、`autumn-marsh`、`127.0.2.2:34582`、`direct-zhu` | [改版前](assets/template-workspace/pm/before-390.png) · [来源](assets/template-workspace/pm/detail-390.png) · [保存](assets/template-workspace/pm/receipt-390.png) · [重开](assets/template-workspace/pm/target-390.png) |
+
+两笔各有一次实例化 POST。前后三次逐字段比对两份模板安全视图、完整草稿和绑定。每笔只增加所选目标的一个入站并更新该草稿的版本和时间，原成员、源监听及两条绑定均保留。任务、任务日志和修订各为零行，最近应用指针保持为空。桌面第一笔保存与目标回访后，PM 脚本新开来源页时遇到 Playwright 单页上下文限制；改用明确浏览器上下文从已保存结果纯读续核，保留首笔 POST 与现场，随后完成手机反向保存。重启后两侧回读再次通过。REST 解码、五组 TemplatesPage 组件、DraftImport 回归及生产构建通过。
+
+本机原件和复跑入口在 `/work/xui/.local/pm16-admin-2342/templates/pm`。以该目录的脚本在独立空目录生成新库：`serve.sh <已构建的 Controller 绝对路径>`，随后 `python3 seed.py`、`python3 bindings.py`、`node accept.cjs <新输出目录>`。同库同钥重启后，`node accept.cjs <另一个新输出目录> 2` 只重开两组草稿、核对原绑定和记录。原版、新版与重启读回分别存于 `baseline`、`candidate-01`、`restart-readback`。场外节点和 NAS 沿原岗保管。
