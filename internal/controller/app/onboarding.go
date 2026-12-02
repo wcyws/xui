@@ -38,9 +38,9 @@ type onboardingAdmission struct {
 	codec credentials.SecretCodec
 }
 
-func (a onboardingAdmission) Admit(ctx context.Context, ip netip.Addr) (node nodes.Node, task contracttask.Task, publicKey []byte, err error) {
+func (a onboardingAdmission) Admit(ctx context.Context, ip netip.Addr, input bootstrap.OnboardingRequest) (node nodes.Node, task contracttask.Task, publicKey []byte, err error) {
 	err = storecore.NewTransactor(a.db).WithTx(ctx, func(tx *sql.Tx) error {
-		existing, err := onboardingTarget(ctx, tx, ip.String(), 22)
+		existing, err := onboardingTarget(ctx, tx, ip.String(), input.Port)
 		if err != nil {
 			return err
 		}
@@ -56,39 +56,22 @@ func (a onboardingAdmission) Admit(ctx context.Context, ip netip.Addr) (node nod
 			return &bootstrap.ExistingOnboarding{TaskID: id}
 		}
 
-		pub, priv, err := ed25519.GenerateKey(rand.Reader)
-		if err != nil {
-			return err
-		}
-		defer clear(priv)
-		block, err := ssh.MarshalPrivateKey(priv, "")
-		if err != nil {
-			return err
-		}
-		defer clear(block.Bytes)
-		encoded := pem.EncodeToMemory(block)
-		defer clear(encoded)
-		parsed, err := ssh.NewPublicKey(pub)
+		bound := onboardingTx{tx}
+		credentialID, parsed, err := a.managementKey(ctx, tx, input)
 		if err != nil {
 			return err
 		}
 		publicKey = ssh.MarshalAuthorizedKey(parsed)
-
-		bound := onboardingTx{tx}
-		creator := credentials.NewCredentialCreator(storecredentials.NewRepository(a.db, bound), a.codec)
-		credential, err := creator.CreateCredential(ctx, credentials.CreateCredentialInput{
-			Name: "节点 " + ip.String(), Type: credentials.CredentialKindPrivateKey, Username: "root", Secret: encoded,
-		})
-		if err != nil {
-			return err
-		}
 		node, err = nodes.NewNodeCreator(storenodes.NewRepository(a.db, bound)).CreateNode(ctx,
-			nodes.CreateNodeInput{Alias: ip.String(), Host: ip.String(), Port: 22, Credential: credential.ID})
+			nodes.CreateNodeInput{Alias: input.Alias, Host: ip.String(), Port: input.Port, Credential: credentialID})
 		if err != nil {
 			return err
 		}
 		result := bootstrap.NewOnboardingResult()
-		result.OriginalKey = &bootstrap.OnboardingKey{CredentialID: credential.ID, Fingerprint: ssh.FingerprintSHA256(parsed)}
+		if input.PrivateKey != "" || input.CredentialID != "" {
+			result.LoginMethod = "publickey"
+		}
+		result.OriginalKey = &bootstrap.OnboardingKey{CredentialID: credentialID, Fingerprint: ssh.FingerprintSHA256(parsed)}
 		payload, err := json.Marshal(result)
 		if err != nil {
 			return err
@@ -97,6 +80,59 @@ func (a onboardingAdmission) Admit(ctx context.Context, ip netip.Addr) (node nod
 		return err
 	})
 	return
+}
+
+// Bind the selected private key and its public fingerprint to the Node and Task
+// in the same admission transaction. A saved credential retains its original ID.
+func (a onboardingAdmission) managementKey(ctx context.Context, tx *sql.Tx, input bootstrap.OnboardingRequest) (string, ssh.PublicKey, error) {
+	var encoded []byte
+	switch {
+	case input.CredentialID != "":
+		var kind, user string
+		var sealed []byte
+		err := tx.QueryRowContext(ctx, "SELECT kind, username, encrypted_secret FROM ssh_credentials WHERE id = ?", input.CredentialID).Scan(&kind, &user, &sealed)
+		if errors.Is(err, sql.ErrNoRows) {
+			return "", nil, derrors.ErrNotFound
+		}
+		if err != nil {
+			return "", nil, err
+		}
+		if kind != string(credentials.CredentialKindPrivateKey) || user != "root" {
+			return "", nil, derrors.New(derrors.CodeInvalid, "请选择 root 的 SSH 私钥凭据。")
+		}
+		decoded := a.codec.Decode(sealed)
+		if decoded.IsErr() {
+			return "", nil, decoded.Err()
+		}
+		encoded = decoded.Value()
+	case input.PrivateKey != "":
+		encoded = []byte(input.PrivateKey)
+	default:
+		_, priv, err := ed25519.GenerateKey(rand.Reader)
+		if err != nil {
+			return "", nil, err
+		}
+		defer clear(priv)
+		block, err := ssh.MarshalPrivateKey(priv, "")
+		if err != nil {
+			return "", nil, err
+		}
+		defer clear(block.Bytes)
+		encoded = pem.EncodeToMemory(block)
+	}
+	defer clear(encoded)
+	signer, err := ssh.ParsePrivateKey(encoded)
+	if err != nil {
+		return "", nil, derrors.New(derrors.CodeInvalid, "需要可用于 SSH 认证的未加密私钥。")
+	}
+	if input.CredentialID != "" {
+		return input.CredentialID, signer.PublicKey(), nil
+	}
+	creator := credentials.NewCredentialCreator(storecredentials.NewRepository(a.db, onboardingTx{tx}), a.codec)
+	credential, err := creator.CreateCredential(ctx, credentials.CreateCredentialInput{
+		Name: "节点 " + input.Alias, Type: credentials.CredentialKindPrivateKey, Username: "root", Secret: encoded,
+	})
+	return credential.ID, signer.PublicKey(), err
 }
 
 func (a onboardingAdmission) CheckRecoveryTarget(ctx context.Context, node nodes.Node) error {

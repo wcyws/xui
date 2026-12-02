@@ -9,7 +9,9 @@ case "$id" in ''|*[!0-9a-f]*) exit 1;; esac
 [ "${#id}" = 32 ]
 dir=/etc/ssh/sshd_config.d
 stage="$dir/.xui-onboard-$id"
-policy="$dir/00-xui-managed-key.conf"
+# OpenSSH takes the first value. This product-owned name sorts before
+# Debian nodes' 00-xui-admin.conf and our historical 00-xui-managed-key.conf.
+policy="$dir/00-00-xui-managed-key.conf"
 unit="xui-ssh-rollback-$id"
 
 check() {
@@ -38,6 +40,11 @@ listener_inode() {
 case "$action" in
 check)
  check
+ ;;
+managed-state)
+ check
+ systemctl is-active --quiet xnode-agent.service
+ cat /var/lib/xui/bootstrap-input.json
  ;;
 policy-state)
  check

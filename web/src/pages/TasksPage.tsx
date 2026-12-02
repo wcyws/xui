@@ -2,9 +2,10 @@ import { stateLabel } from '../components/taskLabels';
 /** Independent recent-task records page. */
 
 import { useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link, useLocation, useSearchParams } from 'react-router-dom';
+import { nodeWorkspaceUrl } from '../features/nodes/nodeWorkspace';
 import type { TaskRecord } from '../api';
-import { useTaskRecords } from '../hooks/useApiData';
+import { useSystemNodes, useTaskRecords } from '../hooks/useApiData';
 import { useTaskEvents } from '../hooks/useTaskEvents';
 import type { AsyncState } from '../hooks/useAsync';
 import { EmptyState, ErrorBlock, PageHeader, Spinner } from '../components';
@@ -67,7 +68,20 @@ function PushTaskResult({ task }: { task: TaskRecord }) {
   );
 }
 
-function TaskDetails({ task, onClose, children }: { task: TaskRecord; onClose: () => void; children?: React.ReactNode }) {
+function TaskNodeIdentity({ nodeId }: { nodeId: string }) {
+  const nodes = useSystemNodes();
+  const node = nodes.data?.find(item => item.id === nodeId);
+  if (!node) {
+    return <p role="status">{nodes.loading ? '正在读取任务节点…' : nodes.error ? '未能读取节点名称与地址。' : '当前节点清单中没有此任务的节点。'}</p>;
+  }
+  const host = node.host.includes(':') && !node.host.startsWith('[') ? `[${node.host}]` : node.host;
+  return <dl className="kv" aria-label="任务节点">
+    <dt>节点名称</dt><dd>{node.alias}</dd>
+    <dt>SSH 地址</dt><dd>{host}:{node.sshPort}</dd>
+  </dl>;
+}
+
+function TaskDetails({ task, onClose, children, logs }: { task: TaskRecord; onClose: () => void; children?: React.ReactNode; logs?: React.ReactNode }) {
   return (
     <aside className="task-drawer" role="dialog" aria-label={`任务详情 ${task.id}`}>
       <div className="panel__head">
@@ -76,6 +90,7 @@ function TaskDetails({ task, onClose, children }: { task: TaskRecord; onClose: (
           关闭
         </button>
       </div>
+      {task.node_id && <TaskNodeIdentity key={task.node_id} nodeId={task.node_id} />}
       {task.kind === 'node.push' ? <PushTaskResult task={task} /> : null}
       {children}
       <dl className="kv task-details">
@@ -91,15 +106,16 @@ function TaskDetails({ task, onClose, children }: { task: TaskRecord; onClose: (
         <dd>{stateLabel(task.phase)}</dd>
         <dt>进度</dt>
         <dd>{task.progress}</dd>
-        <dt>任务数据</dt>
-        <dd>
-          <pre className="task-payload">{JSON.stringify(task.payload, null, 2)}</pre>
-        </dd>
         <dt>创建时间</dt>
         <dd>{task.created_at}</dd>
         <dt>更新时间</dt>
         <dd>{task.updated_at}</dd>
       </dl>
+      <details key={task.id}>
+        <summary>任务原始数据</summary>
+        <pre className="task-payload">{JSON.stringify(task.payload, null, 2)}</pre>
+      </details>
+      {logs}
     </aside>
   );
 }
@@ -177,23 +193,18 @@ export function TasksPageView({
 
 function LiveTaskDetails({ taskId, onClose }: { taskId: string; onClose: () => void }) {
   const events = useTaskEvents(taskId);
+  const location = useLocation();
   const task = events.task;
-  return (
-    <section className="task-live-details" aria-label={`任务事件 ${taskId}`}>
-      {task ? <TaskDetails task={task} onClose={onClose}>
-        {task.kind === 'node.push' && task.node_id ? (
-          <p><Link className="link-button" to={`/nodes?detail=${encodeURIComponent(task.node_id)}`}>查看节点运行确认</Link></p>
-        ) : null}
-      </TaskDetails> :
-        <div className="panel__head"><h2>任务 {taskId}</h2><button type="button" className="link-button" onClick={onClose}>关闭</button></div>}
-      <div className="task-log-panel">
-        <h2>任务日志</h2>
-        {events.loading ? <Spinner label="正在读取任务事件…" /> : null}
-        {events.error ? <ErrorBlock error={events.error} title="任务事件读取失败或连接已断开" /> : null}
-        {events.error ? <button type="button" className="link-button" onClick={events.reconnect}>重新连接</button> : null}
+  const logs = (
+    <div className="task-log-panel">
+      {events.loading ? <Spinner label="正在读取任务事件…" /> : null}
+      {events.error ? <ErrorBlock error={events.error} title="任务事件读取失败或连接已断开" /> : null}
+      {events.error ? <button type="button" className="link-button" onClick={events.reconnect}>重新连接</button> : null}
+      {events.ended ? <p>任务已结束，订阅已关闭。</p> : null}
+      {events.page ? <p>本页已达到日志数量上限。</p> : null}
+      <details key={taskId}>
+        <summary>详细日志（{events.logs.length} 条）</summary>
         {!events.loading && !events.error && events.logs.length === 0 ? <EmptyState>本页暂无日志。</EmptyState> : null}
-        {events.ended ? <p>任务已结束，订阅已关闭。</p> : null}
-        {events.page ? <p>本页已达到日志数量上限。</p> : null}
         {events.logs.length > 0 ? <ol className="task-logs">
           {events.logs.map((log) => <li key={log.sequence} data-sequence={log.sequence}>
             <div className="task-log-meta"><time>{log.created_at}</time><span>#{log.sequence}</span><span>{log.stream}</span><span>{log.source}</span></div>
@@ -202,8 +213,21 @@ function LiveTaskDetails({ taskId, onClose }: { taskId: string; onClose: () => v
         </ol> : null}
         {events.page ? <button type="button" className="link-button" onClick={events.nextPage}>下一页日志</button> : null}
         {events.page || events.ended ? <button type="button" className="link-button" onClick={events.replay}>从头读取</button> : null}
-        <p><a href={`?task_id=${encodeURIComponent(taskId)}`}>在新窗口打开本任务</a></p>
-      </div>
+      </details>
+      <p><a href={`?task_id=${encodeURIComponent(taskId)}`}>在新窗口打开本任务</a></p>
+    </div>
+  );
+  return (
+    <section className="task-live-details" aria-label={`任务事件 ${taskId}`}>
+      {task ? <TaskDetails task={task} onClose={onClose} logs={logs}>
+        {task.node_id ? (
+          <p><Link className="link-button" to={nodeWorkspaceUrl(task.node_id,'detail',new URLSearchParams(location.state?.fleet))}>{task.kind === 'node.push' ? '查看节点运行确认' : '返回原节点'}</Link></p>
+        ) : null}
+      </TaskDetails> : <>
+        <div className="panel__head"><h2>任务 {taskId}</h2><button type="button" className="link-button" onClick={onClose}>关闭</button></div>
+        {logs}
+      </>}
+
     </section>
   );
 }

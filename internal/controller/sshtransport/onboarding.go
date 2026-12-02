@@ -46,11 +46,10 @@ func (s *NodeSession) Run(ctx context.Context, nodeID, command string, stdin []b
 }
 
 // OpenOnboardingSession authenticates only to the frozen Node endpoint. The
-// first connection uses the supplied initial password. Subsequent connections
-// read the per-Node private key from its original Credential and pin the
-// trust version observed in the password connection before authenticating.
-func (m *ConnectionManager) OpenOnboardingSession(ctx context.Context, node nodes.Node, password []byte, expected *nodes.SSHTrustSnapshot) (*NodeSession, error) {
-	return m.openOnboarding(ctx, node, password, expected, nil, "")
+// first connection uses the supplied password or the admitted private key.
+// Later connections pin the identity observed in the first handshake.
+func (m *ConnectionManager) OpenOnboardingSession(ctx context.Context, node nodes.Node, password []byte, expected *nodes.SSHTrustSnapshot, fingerprint string) (*NodeSession, error) {
+	return m.openOnboarding(ctx, node, password, expected, nil, fingerprint)
 }
 
 // OpenBoundOnboardingSession uses the trust reviewed for this operation even
@@ -65,7 +64,7 @@ func (m *ConnectionManager) openOnboarding(ctx context.Context, node nodes.Node,
 	var err error
 	method := "password"
 	var userFingerprint string
-	if expected == nil || (checkCredential != nil && password != nil) {
+	if len(password) > 0 {
 		auth = credentials.AuthMaterial{Username: "root", Password: password}
 	} else {
 		method = "publickey"

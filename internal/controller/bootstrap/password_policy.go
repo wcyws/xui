@@ -15,6 +15,7 @@ import (
 
 // PasswordPolicyState is a local read. Only the explicit POST admits SSH work.
 type PasswordPolicyState struct {
+	Managed     *contracttask.Task     `json:"managed,omitempty"`
 	Download    *DownloadRecoveryState `json:"download,omitempty"`
 	input       policyInput
 	Original    *contracttask.Task `json:"original"`
@@ -34,19 +35,26 @@ func sessionIdentity(n nodes.Node, session *sshtransport.NodeSession) onboarding
 }
 
 type policyInput struct {
-	node   nodes.Node
-	trust  nodes.SSHTrustSnapshot
-	result OnboardingResult
+	requireRestored bool
+	node            nodes.Node
+	trust           nodes.SSHTrustSnapshot
+	result          OnboardingResult
 }
 
 func (s *Service) policyInput(ctx context.Context, nodeID string, original contracttask.Task) (policyInput, string, error) {
 	var r OnboardingResult
-	if err := json.Unmarshal(original.Payload, &r); err != nil {
+	if original.Kind == TaskKind {
+		var installation Result
+		if err := json.Unmarshal(original.Payload, &installation); err != nil {
+			return policyInput{}, "", err
+		}
+		r = OnboardingResult{Bootstrap: &installation, Management: installation.Outcome}
+	} else if err := json.Unmarshal(original.Payload, &r); err != nil {
 		return policyInput{}, "", err
 	}
 	b := r.Bootstrap
-	if original.Kind != OnboardingKind || original.NodeID == nil || *original.NodeID != nodeID || original.Status != contracttask.StatusFailed ||
-		r.InitialLogin != "verified" || r.Key != "verified" || r.Management != "managed" || r.Password != "restored" || r.Recovery != "restored" ||
+	restored := original.Status == contracttask.StatusFailed && r.InitialLogin == "verified" && r.Key == "verified" && r.Password == "restored" && r.Recovery == "restored"
+	if original.NodeID == nil || *original.NodeID != nodeID || (!restored && original.Status != contracttask.StatusSuccess) || r.Management != "managed" ||
 		b == nil || b.NodeID != nodeID || b.Phase != "completed" || b.Outcome != "managed" || b.PlanID == "" || b.Receipt == nil ||
 		b.Receipt.NodeID != nodeID || b.Receipt.Outcome != "managed" {
 		return policyInput{}, "原接入结果未同时确认管理安装、密钥登录与口令恢复。", nil
@@ -66,10 +74,10 @@ func (s *Service) policyInput(ctx context.Context, nodeID string, original contr
 	if err != nil {
 		return policyInput{}, "", err
 	}
-	if n.SSHPort != 22 || cred.Type != credentials.CredentialKindPrivateKey || (r.Identity != nil && (r.Identity.CredentialID != n.CredentialID || r.Identity.Endpoint != trust.Endpoint)) {
+	if cred.Type != credentials.CredentialKindPrivateKey || (r.Identity != nil && (r.Identity.CredentialID != n.CredentialID || r.Identity.Endpoint != trust.Endpoint)) {
 		return policyInput{}, "当前 SSH 管理身份与原接入记录不符。", nil
 	}
-	return policyInput{node: n, trust: trust, result: r}, "", nil
+	return policyInput{requireRestored: restored, node: n, trust: trust, result: r}, "", nil
 }
 
 func (s *Service) PasswordPolicy(ctx context.Context, nodeID string) (PasswordPolicyState, error) {
@@ -78,13 +86,39 @@ func (s *Service) PasswordPolicy(ctx context.Context, nodeID string) (PasswordPo
 		return state, derrors.ErrInvalid
 	}
 	originals, err := s.store.List(ctx, contracttask.TaskFilter{NodeID: nodeID, Kind: OnboardingKind})
-	if err != nil || len(originals) == 0 {
+	if err != nil {
 		return state, err
 	}
-	state.Original = &originals[0]
-	state.Download, _, err = s.downloadRecovery(ctx, nodeID, *state.Original)
-	if err != nil || state.Download != nil {
+	var source *contracttask.Task
+	if len(originals) > 0 {
+		state.Original = &originals[0]
+		source = state.Original
+		state.Download, _, err = s.downloadRecovery(ctx, nodeID, *source)
+		if err != nil {
+			return state, err
+		}
+		if state.Download != nil && state.Download.Latest != nil && state.Download.Latest.Status == contracttask.StatusSuccess {
+			source = state.Download.Latest
+		}
+	}
+	// Nodes installed from the original manual workflow keep that installation
+	// task as proof of management. A registration alone has no such receipt.
+	installations, err := s.store.List(ctx, contracttask.TaskFilter{NodeID: nodeID, Kind: TaskKind})
+	if err != nil {
 		return state, err
+	}
+	for i := range installations {
+		t := &installations[i]
+		if t.Status == contracttask.StatusSuccess && (source == nil || t.CreatedAt.After(source.CreatedAt)) {
+			source = t
+			break
+		}
+	}
+	if source == nil {
+		return state, nil
+	}
+	if source != state.Original {
+		state.Managed = source
 	}
 	prior, err := s.store.List(ctx, contracttask.TaskFilter{NodeID: nodeID, Kind: PasswordPolicyKind})
 	if err != nil {
@@ -98,11 +132,16 @@ func (s *Service) PasswordPolicy(ctx context.Context, nodeID string) (PasswordPo
 			return state, err
 		}
 		latestIdentity = r.Identity
-		if r.SourceTask != state.Original.ID || prior[0].Status != contracttask.StatusFailed || r.Recovery != "restored" || r.Password != "restored" {
+		retryable := prior[0].Status == contracttask.StatusFailed && ((r.Recovery == "restored" && r.Password == "restored") || r.Password == "unchanged")
+		if r.SourceTask != source.ID || (!retryable && prior[0].Status != contracttask.StatusSuccess) {
 			return state, nil
 		}
 	}
-	state.input, state.Reason, err = s.policyInput(ctx, nodeID, *state.Original)
+	state.input, state.Reason, err = s.policyInput(ctx, nodeID, *source)
+	if state.Latest != nil && state.Latest.Status == contracttask.StatusSuccess {
+		// The continuation established key-only access after the original rollback.
+		state.input.requireRestored = false
+	}
 	if state.input.result.Identity == nil {
 		state.input.result.Identity = latestIdentity
 	}
@@ -119,10 +158,14 @@ func (s *Service) ContinuePasswordPolicy(ctx context.Context, nodeID, after stri
 		if err != nil {
 			return contracttask.Task{}, err
 		}
-		if state.Original == nil {
+		source := state.Managed
+		if source == nil {
+			source = state.Original
+		}
+		if source == nil {
 			return contracttask.Task{}, derrors.New(derrors.CodeConflict, "没有此节点的首次接入结果。")
 		}
-		current := state.Original.ID
+		current := source.ID
 		if state.Latest != nil {
 			var r OnboardingResult
 			if err := json.Unmarshal(state.Latest.Payload, &r); err != nil {
@@ -137,7 +180,7 @@ func (s *Service) ContinuePasswordPolicy(ctx context.Context, nodeID, after stri
 			return contracttask.Task{}, derrors.New(derrors.CodeConflict, "此结果无法继续关闭密码登录，请核对节点与最新任务。 "+state.Reason)
 		}
 		input := state.input
-		input.result.SourceTask = state.Original.ID
+		input.result.SourceTask = source.ID
 		input.result.AfterTask = after
 		input.result.Detail = ""
 		input.result.Phase = "queued"
@@ -184,9 +227,13 @@ func (s *Service) HandlePasswordPolicy(ctx context.Context, t contracttask.Task)
 	if err := p.save("policy_state", 35); err != nil {
 		return err
 	}
-	out, err := recovery.Run(ctx, input.node.ID, "/bin/sh -s -- policy-state "+t.ID, []byte(onboardingSSHD))
-	if err != nil || !recovery.PasswordOffered {
-		return p.fail("未能确认当前管理服务和已恢复的口令策略。", errors.Join(errors.New("password policy precondition failed"), err))
+	action := "managed-state"
+	if input.requireRestored {
+		action = "policy-state"
+	}
+	out, err := recovery.Run(ctx, input.node.ID, "/bin/sh -s -- "+action+" "+t.ID, []byte(onboardingSSHD))
+	if err != nil || (input.requireRestored && !recovery.PasswordOffered) {
+		return p.fail("未能确认当前管理服务和安装记录。", errors.Join(errors.New("password policy precondition failed"), err))
 	}
 	var marker struct {
 		NodeID string `json:"node_id"`

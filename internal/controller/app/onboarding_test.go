@@ -8,10 +8,10 @@ import (
 	"encoding/json"
 	"encoding/pem"
 	"errors"
+	"fmt"
 	"net"
 	"net/http"
 	"net/http/httptest"
-	"net/netip"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -25,26 +25,10 @@ import (
 	"github.com/wcyws/xui/internal/controller/bootstrap"
 	"github.com/wcyws/xui/internal/controller/credentials"
 	"github.com/wcyws/xui/internal/controller/httpapi"
-	"github.com/wcyws/xui/internal/controller/nodes"
+
 	storecredentials "github.com/wcyws/xui/internal/controller/store/credentials"
 	"golang.org/x/crypto/ssh"
 )
-
-// Keep the production admission and SSH authentication. The local test peer
-// uses an ephemeral port because the public request only takes an IP.
-type onboardSystemBusAdmission struct {
-	bootstrap.OnboardingAdmission
-	port   int
-	update func(context.Context, string, nodes.UpdateNodePatch) (nodes.Node, error)
-}
-
-func (a onboardSystemBusAdmission) Admit(ctx context.Context, ip netip.Addr) (nodes.Node, contracttask.Task, []byte, error) {
-	node, task, key, err := a.OnboardingAdmission.Admit(ctx, ip)
-	if err == nil {
-		node, err = a.update(ctx, node.ID, nodes.UpdateNodePatch{SSHPort: &a.port})
-	}
-	return node, task, key, err
-}
 
 func TestOnboardSystemBusBeforeRelease(t *testing.T) {
 	for _, tc := range []struct {
@@ -101,16 +85,11 @@ func TestOnboardSystemBusBeforeRelease(t *testing.T) {
 					return "", nil, 127
 				}
 			})
-			deps, db, _, _, _ := buildControllerTestDependencies(t)
+			deps, _, _, _, _ := buildControllerTestDependencies(t)
 			c, err := BuildController(deps)
 			if err != nil {
 				t.Fatal(err)
 			}
-			repo := storecredentials.NewRepository(db, nil)
-			c.bootstrap.ConfigureOnboarding(onboardSystemBusAdmission{
-				OnboardingAdmission: onboardingAdmission{db, deps.SecretCodec},
-				port:                peer.listener.Addr().(*net.TCPAddr).Port, update: c.Services.NodeUpdater.UpdateNode,
-			}, c.connectionManager, credentials.NewCredentialReader(repo), credentials.NewAuthResolver(repo, deps.SecretCodec))
 			originalTransport := http.DefaultTransport
 			var releaseReads atomic.Int32
 			http.DefaultTransport = managementProofTransport(func(r *http.Request) (*http.Response, error) {
@@ -128,7 +107,7 @@ func TestOnboardSystemBusBeforeRelease(t *testing.T) {
 			defer func() { c.dispatcher.Shutdown(); _ = closeControllerConnectionManager(c) }()
 			router := httpapi.BuildRouter(c.Services)
 			post := httptest.NewRecorder()
-			router.ServeHTTP(post, httptest.NewRequest("POST", "/api/v1/nodes/onboard", strings.NewReader(`{"ip":"127.0.0.1","password":"`+installedFixturePassword+`"}`)))
+			router.ServeHTTP(post, httptest.NewRequest("POST", "/api/v1/nodes/onboard", strings.NewReader(fmt.Sprintf(`{"ip":"127.0.0.1","ssh_port":%d,"password":%q}`, peer.listener.Addr().(*net.TCPAddr).Port, installedFixturePassword))))
 			var accepted struct{ Data contracttask.Task }
 			if post.Code != http.StatusAccepted || json.Unmarshal(post.Body.Bytes(), &accepted) != nil || accepted.Data.ID == "" {
 				t.Fatalf("normal ASYNC onboarding HTTP status %d", post.Code)
@@ -478,5 +457,220 @@ func TestPasswordPolicyOriginalReceiptAndConcurrentAdmission(t *testing.T) {
 	var count int
 	if err := db.QueryRow("SELECT COUNT(*) FROM tasks WHERE node_id=?", n).Scan(&count); err != nil || count != 2 {
 		t.Fatal("wrong number of tasks", count, err)
+	}
+}
+
+func TestOnboardHTTPPrivateKeyAndSavedCredential(t *testing.T) {
+	for _, source := range []string{"private_key", "credential_id"} {
+		t.Run(source, func(t *testing.T) {
+			pub, key, err := ed25519.GenerateKey(rand.Reader)
+			if err != nil {
+				t.Fatal(err)
+			}
+			authorized, err := ssh.NewPublicKey(pub)
+			if err != nil {
+				t.Fatal(err)
+			}
+			block, err := ssh.MarshalPrivateKey(key, "")
+			if err != nil {
+				t.Fatal(err)
+			}
+			encoded := string(pem.EncodeToMemory(block))
+			var logins atomic.Int32
+			peer := startCoreFixtureSSH(t, "", func(_ context.Context, cmd string, script []byte) (string, []byte, int) {
+				if cmd != "/bin/sh -s" || !bytes.Contains(script, []byte("listeners=$(awk")) {
+					t.Error("unexpected command")
+				}
+				return "", nil, 42 // known port conflict, after an authenticated SSH command
+			}, func(config *ssh.ServerConfig) {
+				config.PasswordCallback = nil
+				config.PublicKeyCallback = func(meta ssh.ConnMetadata, k ssh.PublicKey) (*ssh.Permissions, error) {
+					if meta.User() != "root" || !bytes.Equal(k.Marshal(), authorized.Marshal()) {
+						return nil, errors.New("rejected")
+					}
+					logins.Add(1)
+					return nil, nil
+				}
+			})
+			deps, _, _, _, _ := buildControllerTestDependencies(t)
+			c, err := BuildController(deps)
+			if err != nil {
+				t.Fatal(err)
+			}
+			c.dispatcher.Start(t.Context())
+			defer func() { c.dispatcher.Shutdown(); _ = closeControllerConnectionManager(c) }()
+			router := httpapi.BuildRouter(c.Services)
+			call := onboardingHTTP(t, router)
+			input := map[string]any{"ip": "127.0.0.1", "ssh_port": peer.listener.Addr().(*net.TCPAddr).Port, "alias": "local key test"}
+			value := encoded
+			if source == "credential_id" {
+				var saved credentials.CredentialView
+				call("POST", "/api/v1/credentials", map[string]string{"name": "test key", "type": "private_key", "username": "root", "secret": encoded}, 200, &saved)
+				value = saved.ID
+			}
+			input[source] = value
+			var accepted, duplicate contracttask.Task
+			call("POST", "/api/v1/nodes/onboard", input, 202, &accepted)
+			call("POST", "/api/v1/nodes/onboard", input, 202, &duplicate)
+			if accepted.NodeID == nil || accepted.ID == "" || duplicate.ID != accepted.ID {
+				t.Fatal("original task missing")
+			}
+			ctx, cancel := context.WithTimeout(t.Context(), 3*time.Second)
+			defer cancel()
+			for {
+				var task contracttask.Task
+				call("GET", "/api/v1/tasks/"+accepted.ID, nil, 200, &task)
+				if task.Status == contracttask.StatusFailed {
+					var receipt bootstrap.OnboardingResult
+					if err := json.Unmarshal(task.Payload, &receipt); err != nil {
+						t.Fatal(err)
+					}
+					if task.NodeID == nil || *task.NodeID != *accepted.NodeID || task.Phase != "environment_check" || receipt.InitialLogin != "verified" || receipt.Password != "unchanged" || receipt.OriginalKey == nil || receipt.OriginalKey.Fingerprint != ssh.FingerprintSHA256(authorized) || logins.Load() != 1 {
+						t.Fatal("key admission, handshake or failure receipt mismatch")
+					}
+					if source == "credential_id" && receipt.OriginalKey.CredentialID != value {
+						t.Fatal("saved key was replaced")
+					}
+					break
+				}
+				select {
+				case <-ctx.Done():
+					t.Fatal(ctx.Err())
+				case <-time.After(10 * time.Millisecond):
+				}
+			}
+		})
+	}
+}
+
+// A saved manual installation has no node.onboard task. Revisit that same
+// node over three actual key-only connections without reloading SSH.
+func TestRevisitManagedKeyOnlyNode(t *testing.T) {
+	ctx := t.Context()
+	deps, db, _, _, _ := buildControllerTestDependencies(t)
+	c, err := BuildController(deps)
+	if err != nil {
+		t.Fatal(err)
+	}
+	pub, key, err := ed25519.GenerateKey(rand.Reader)
+	if err != nil {
+		t.Fatal(err)
+	}
+	signer, err := ssh.NewPublicKey(pub)
+	if err != nil {
+		t.Fatal(err)
+	}
+	block, err := ssh.MarshalPrivateKey(key, "")
+	if err != nil {
+		t.Fatal(err)
+	}
+	const planID = "original-managed-plan"
+	var nodeID, originalID string
+	var logins, checks atomic.Int32
+	peer := startCoreFixtureSSH(t, "", func(_ context.Context, cmd string, _ []byte) (string, []byte, int) {
+		switch {
+		case strings.HasPrefix(cmd, "/bin/sh -s -- managed-state "):
+			raw, _ := json.Marshal(map[string]string{"node_id": nodeID, "task_id": originalID, "plan_id": planID})
+			return string(raw), nil, 0
+		case strings.HasPrefix(cmd, "/bin/sh -s -- check "):
+			checks.Add(1)
+			return "", nil, 0
+		default:
+			t.Errorf("unexpected remote action %s", cmd)
+			return "", nil, 1
+		}
+	}, func(cfg *ssh.ServerConfig) {
+		cfg.PasswordCallback = nil
+		cfg.PublicKeyCallback = func(meta ssh.ConnMetadata, k ssh.PublicKey) (*ssh.Permissions, error) {
+			if meta.User() != "root" || !bytes.Equal(k.Marshal(), signer.Marshal()) {
+				return nil, errors.New("rejected")
+			}
+			logins.Add(1)
+			return nil, nil
+		}
+	})
+	c.dispatcher.Start(ctx)
+	defer func() { c.dispatcher.Shutdown(); _ = closeControllerConnectionManager(c) }()
+	router := httpapi.BuildRouter(c.Services)
+	call := onboardingHTTP(t, router)
+	var saved credentials.CredentialView
+	call("POST", "/api/v1/credentials", map[string]string{"name": "legacy", "type": "private_key", "username": "root", "secret": string(pem.EncodeToMemory(block))}, 200, &saved)
+	var node struct{ ID string }
+	port := peer.listener.Addr().(*net.TCPAddr).Port
+	call("POST", "/api/v1/nodes", map[string]any{"alias": "existing", "host": "127.0.0.1", "port": port, "credential": saved.ID}, 200, &node)
+	nodeID = node.ID
+	path := "/api/v1/nodes/" + nodeID + "/onboarding/password-policy"
+	var state bootstrap.PasswordPolicyState
+	call("GET", path, nil, 200, &state)
+	if state.CanContinue || state.Original != nil || state.Managed != nil || logins.Load() != 0 {
+		t.Fatal("registration enabled SSH policy")
+	}
+	// Existing persisted installation and trust from the same node.
+	originalID = "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+	installation := bootstrap.Result{NodeID: nodeID, PlanID: planID, Phase: "completed", Outcome: "managed", Receipt: &bootstrap.Receipt{NodeID: nodeID, Outcome: "managed"}}
+	raw, err := json.Marshal(installation)
+	if err != nil {
+		t.Fatal(err)
+	}
+	ts := time.Now().UTC().Format(time.RFC3339Nano)
+	if _, err := db.Exec("INSERT INTO tasks(id,kind,node_id,payload,status,phase,progress,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?)", originalID, bootstrap.TaskKind, nodeID, string(raw), "success", "completed", 100, ts, ts); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := db.Exec("INSERT INTO node_ssh_host_keys(node_id,algorithm,public_key,fingerprint,first_seen_at,updated_at,endpoint,confirmed,trust_version) VALUES(?,?,?,?,?,?,?,1,1)", nodeID, peer.hostKey.Type(), peer.hostKey.Marshal(), ssh.FingerprintSHA256(peer.hostKey), ts, ts, peer.listener.Addr().String()); err != nil {
+		t.Fatal(err)
+	}
+	call("GET", path, nil, 200, &state)
+	if state.Original != nil || state.Managed == nil || state.Managed.ID != originalID || !state.CanContinue || logins.Load() != 0 {
+		t.Fatal("managed source mismatch")
+	}
+	var accepted contracttask.Task
+	call("POST", path, map[string]string{"after_task_id": originalID}, 202, &accepted)
+	deadline := time.After(3 * time.Second)
+	for {
+		var task contracttask.Task
+		call("GET", "/api/v1/tasks/"+accepted.ID, nil, 200, &task)
+		if task.Status == contracttask.StatusFailed {
+			t.Fatalf("key-only revisit failed at %s", task.Phase)
+		}
+		if task.Status == "succeeded" { // public GET wire
+			var result bootstrap.OnboardingResult
+			if err := json.Unmarshal(task.Payload, &result); err != nil {
+				t.Fatal(err)
+			}
+			if task.NodeID == nil || *task.NodeID != nodeID || result.SourceTask != originalID || result.Password != "disabled" || result.Recovery != "verified" || result.Identity == nil || result.Key != "verified" || logins.Load() != 3 || checks.Load() != 2 {
+				t.Fatal("independent handshake or original task binding mismatch")
+			}
+			break
+		}
+		select {
+		case <-deadline:
+			t.Fatal("task did not settle")
+		case <-time.After(10 * time.Millisecond):
+		}
+	}
+}
+
+func onboardingHTTP(t *testing.T, router http.Handler) func(string, string, any, int, any) {
+	t.Helper()
+	return func(method, path string, body any, status int, out any) {
+		t.Helper()
+		raw, err := json.Marshal(body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		w := httptest.NewRecorder()
+		router.ServeHTTP(w, httptest.NewRequest(method, path, bytes.NewReader(raw)))
+		if w.Code != status || strings.Contains(w.Body.String(), "PRIVATE KEY-----") {
+			t.Fatalf("unexpected HTTP status or content: %d", w.Code)
+		}
+		if out != nil {
+			var env struct{ Data json.RawMessage }
+			if err := json.Unmarshal(w.Body.Bytes(), &env); err != nil {
+				t.Fatal(err)
+			}
+			if err := json.Unmarshal(env.Data, out); err != nil {
+				t.Fatal(err)
+			}
+		}
 	}
 }

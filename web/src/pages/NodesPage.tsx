@@ -1,13 +1,12 @@
-/** Nodes page: render every persisted node returned by the production API. */
-
-// List before the focused form adapted from MHSanaei/3x-ui
-// frontend/src/pages/nodes/NodesPage.tsx (2730e4d), using the original XUI APIs.
 import { useEffect, useRef, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { NodeOnboarding } from '../features/nodes/NodeOnboarding';
 import { NodeClone } from '../features/nodes/NodeClone';
 import { NodeDetails } from '../features/nodes/NodeDetails';
 import { NodeDelete } from '../features/nodes/NodeDelete';
+import { NodeWorkspaceNav } from '../features/nodes/NodeWorkspaceNav';
+import { NodeDeploymentResults } from '../features/nodes/NodeDeploymentResults';
+import { fleetParams } from '../features/nodes/nodeWorkspace';
 import { NodeList } from '../features/nodes/NodeList';
 import { NodeQuotaEditor } from '../features/traffic/NodeQuotaEditor';
 import { NodeTrafficPanel } from '../features/traffic/NodeTrafficPanel';
@@ -15,7 +14,6 @@ import { NodeResetPanel } from '../features/traffic/NodeResetPanel';
 import { useAsync } from '../hooks/useAsync';
 import { useApiClient } from '../api';
 import type { CreatedNode, NodeSummary } from '../api';
-import { PageHeader } from '../components';
 
 export function NodesPage() {
   const [refreshKey, setRefreshKey] = useState(0);
@@ -69,26 +67,34 @@ export function NodesPage() {
     if (quotaVisible && typeof document !== 'undefined') document.getElementById('node-quota')?.focus();
   }, [selected, quotaVisible]);
   const requestedDetailId = params.get('detail');
-  const [detailTarget, setDetailTarget] = useState<{client: typeof client; generation: number; id: string} | null>(null);
+  const workspaceId = requestedDetailId ?? params.get('node');
+  const workspace = nodes.find(n => n.id === workspaceId);
+  const view = requestedDetailId ? 'detail' : params.get('tab') === 'results' ? 'results' : 'connection';
+  const restored = useRef('');
+  useEffect(() => {
+    if (workspaceId) { restored.current = ''; return; }
+    const row = params.get('row');
+    if (!row || !nodesReady || restored.current === row || typeof document === 'undefined') return;
+    const target = document.getElementById('fleet-' + row);
+    if (!target) return;
+    restored.current = row;
+    target.focus({preventScroll:true});
+    const y = params.get('y');
+    if (y !== null) window.scrollTo(0, Number(y));
+    else target.scrollIntoView({block:'nearest'});
+  }, [workspaceId, params, nodesReady]);
   const linkedDetailNode = requestedDetailId && nodesReady ? data.nodes.find(n => n.id === requestedDetailId) : undefined;
-  const manualDetailNode = detailTarget?.client === client && detailTarget.generation === generation
-    ? (nodesReady ? data.nodes : nodes).find(n => n.id === detailTarget.id)
-    : undefined;
-  const detailNode = requestedDetailId ? linkedDetailNode : manualDetailNode;
   useEffect(() => {
-    if (requestedDetailId) setDetailTarget(null);
-  }, [requestedDetailId]);
-  useEffect(() => {
-    if (detailNode && typeof document !== 'undefined') document.getElementById('node-details')?.focus();
-  }, [detailNode?.id]);
-  const selectDetail = (id: string | null) => {
-    setDetailTarget(id === null ? null : { client, generation, id });
-    if (requestedDetailId) {
-      const next = new URLSearchParams(params);
-      next.delete('detail');
-      setParams(next, { replace: true });
-    }
-  };
+    if (linkedDetailNode && typeof document !== 'undefined') document.getElementById('node-details')?.focus({ preventScroll: true });
+  }, [linkedDetailNode?.id]);
+  function openDetail(id: string) {
+    if (!nodesReady) return;
+    const next = fleetParams(params);
+    next.set('detail', id);
+    next.set('row', id);
+    if (typeof window !== 'undefined') next.set('y', String(window.scrollY));
+    setParams(next);
+  }
   const [nodeDeletion, setNodeDeletion] = useState<{ client: typeof client; generation: number; node: NodeSummary } | null>(null);
   const [deleted, setDeleted] = useState<{ client: typeof client; generation: number; id: string } | null>(null);
   const [nodeRequests, setNodeRequests] = useState<{ client: typeof client; id: string; kind: string }[]>([]);
@@ -130,7 +136,10 @@ export function NodesPage() {
 
   return (
     <div className="page">
-      <PageHeader title="节点工作区" />
+      {workspaceId ? workspace ? <NodeWorkspaceNav node={workspace} nodes={nodes} view={view} /> :
+        <section className="panel"><Link to={'/nodes?' + fleetParams(params)}>← 返回节点清单</Link><p role="status">{error?.message ?? (nodesReady ? '当前节点列表中没有此目标。' : '正在读取节点…')}</p></section>
+        : null}
+      {workspace && view === 'results' && <NodeDeploymentResults key={workspace.id} nodeId={workspace.id} />}
       <NodeOnboarding
         nodes={nodes} nodesReady={nodesReady} refreshKey={refreshKey} deletingNodes={deletingNodes}
         editingNodes={nodeRequests.filter(w => w.client === client && w.kind === 'edit').map(w => w.id)}
@@ -144,14 +153,20 @@ export function NodesPage() {
         onCredentialsChanged={() => setCredentialRefreshKey(v => v + 1)}
         onUpdated={updated} onCreated={() => setRefreshKey(old => old + 1)}
         renderList={actions => <>
-          <NodeList {...actions} nodes={nodes} nodesReady={nodesReady} confirmedNodes={nodesReady ? data.nodes : []}
+          <div hidden={!!workspaceId}><NodeList {...actions} nodes={nodes} nodesReady={nodesReady} confirmedNodes={nodesReady ? data.nodes : []}
             refreshKey={refreshKey} quotaRevisions={quotaRevisions} loading={loading} error={error}
             management={management} managementLoading={!managementResult && !managementError} managementError={managementError}
             deletingNodes={deletingNodes} busyNodes={busyNodes}
             onRefresh={() => setRefreshKey(old => old + 1)}
             onQuota={id => { if (nodesReady && !deletingNodes.includes(id)) setSelected(id); }}
             onDelete={node => { if (nodesReady && !deletingNodes.includes(node.id) && !busyNodes.includes(node.id)) setNodeDeletion({ client, generation, node }); }}
-            onDetails={id => { if (nodesReady) selectDetail(id); }} />
+            onDetails={openDetail} /></div>
+          <details hidden={!!workspaceId} className="panel"><summary>从已有节点克隆</summary>
+            <NodeClone key={source.generation} refreshKey={refreshKey} nodesReady={nodesReady} deletingNodes={deletingNodes}
+              onNodePendingChange={(id, pending) => pendingNode(id, pending, 'clone')} credentialRefreshKey={credentialRefreshKey}
+              deletingCredentials={deleting} savingCredentials={saving} onSavePendingChange={(id, pending) => pendingCredential(id, pending, 'save')}
+              nodes={nodes} onCreated={() => setRefreshKey(old => old + 1)} />
+          </details>
           {deleted?.client === client && deleted.generation === generation ? <p role="status">节点已删除：{deleted.id}。列表读取结果如下。</p> : null}
           {uncheckedList?.client === client && uncheckedList.generation === generation && uncheckedList.refreshKey === refreshKey ? <p role="status">节点删除结果需核清；请显式刷新节点列表后再操作。</p> : null}
           {currentDeletion && nodes.some(n => n.id === currentDeletion.node.id) ? <div className="panel" id="node-delete" tabIndex={-1}>
@@ -160,17 +175,11 @@ export function NodesPage() {
           {requestedDetailId && nodesReady && !linkedDetailNode ? (
             <p role="status">节点 {requestedDetailId} 不可选：当前已保存的节点列表中没有此 ID。</p>
           ) : null}
-          {detailNode ? <NodeDetails node={detailNode} selectable={nodesReady} onClose={() => selectDetail(null)} /> : null}
+          {linkedDetailNode ? <NodeDetails node={linkedDetailNode} selectable={nodesReady} onClose={() => { const next = new URLSearchParams(params); next.delete('detail'); setParams(next, { replace:true }); }} /> : null}
         </>} />
-      <details className="panel"><summary>从已有节点克隆</summary>
-        <NodeClone key={source.generation} refreshKey={refreshKey} nodesReady={nodesReady} deletingNodes={deletingNodes}
-          onNodePendingChange={(id, pending) => pendingNode(id, pending, 'clone')} credentialRefreshKey={credentialRefreshKey}
-          deletingCredentials={deleting} savingCredentials={saving} onSavePendingChange={(id, pending) => pendingCredential(id, pending, 'save')}
-          nodes={nodes} onCreated={() => setRefreshKey(old => old + 1)} />
-      </details>
       {selected && nodes.some((n) => n.id === selected) ? <NodeQuotaEditor key={selected} nodeId={selected} blocked={!nodesReady || deletingNodes.includes(selected)} onPendingChange={(id, pending) => pendingNode(id, pending, 'quota')} onSaved={quotaSaved} /> : null}
       {selected && nodes.some((n) => n.id === selected) ? <NodeTrafficPanel key={JSON.stringify(['traffic', selected])} nodeId={selected} blocked={!nodesReady || deletingNodes.includes(selected)} onPendingChange={(id, pending) => pendingNode(id, pending, 'traffic')} /> : null}
-      <NodeResetPanel nodeId={selected} blocked={!selected || !nodes.some(n => n.id === selected) || !nodesReady || deletingNodes.includes(selected)} onPendingChange={(id, pending) => pendingNode(id, pending, 'reset')} />
+      <div hidden={!selected}><NodeResetPanel nodeId={selected} blocked={!selected || !nodes.some(n => n.id === selected) || !nodesReady || deletingNodes.includes(selected)} onPendingChange={(id, pending) => pendingNode(id, pending, 'reset')} /></div>
     </div>
   );
 }

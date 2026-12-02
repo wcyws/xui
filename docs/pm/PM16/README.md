@@ -1,5 +1,9 @@
 # PM16 — Web Application & Operations UI
 
+## 公共工作区和节点接入 #2342
+
+首页和一级「节点」使用中文多机清单。管理员以密码或匹配私钥首次接入，从原任务的名称、地址回到同一节点。PM16 已独验桌面、390px 手机、原节点密钥收紧与还场。公共余页仍由 #2342 接续。[工作合同与来源](workers/admin-node-onboarding.md) · [管理任务](https://github.com/wcyws/xui/issues/2342)
+
 ## 从原下发任务读回节点执行结果 #2332
 
 管理员从「部署应用」打开原任务，读取该次运行修订、节点额度判断、失败阶段及缺证范围。PM16 管理唯一研发 Worker W16-2332 并验收源码，PM00-2318 保管两笔真任务、独验产品并最终合并。启动配置与回执见原 role-mailbox；来源、范围及证据见[任务合同](workers/push-task-receipt.md)与[研发 Issue](https://github.com/wcyws/xui/issues/2332)。

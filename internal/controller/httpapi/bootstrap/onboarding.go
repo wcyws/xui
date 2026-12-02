@@ -16,24 +16,21 @@ type NodeOnboarder interface {
 	PasswordPolicy(context.Context, string) (domain.PasswordPolicyState, error)
 	ContinueDownload(context.Context, string, domain.DownloadRecoveryRequest) (contracttask.Task, error)
 	ContinuePasswordPolicy(context.Context, string, string) (contracttask.Task, error)
-	Onboard(context.Context, string, string) (contracttask.Task, error)
+	Onboard(context.Context, domain.OnboardingRequest) (contracttask.Task, error)
 }
 
 func NewOnboardingHandler(service NodeOnboarder) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		var input struct {
-			IP       string `json:"ip"`
-			Password string `json:"password"`
-		}
+		var input domain.OnboardingRequest
 		if err := common.DecodeJSON(r, &input); err != nil {
-			common.WriteAPIResultContext(w, r.Context(), result.Err[contracttask.Task](derrors.New(derrors.CodeInvalid, "请填写有效的 IP 和密码。")))
+			common.WriteAPIResultContext(w, r.Context(), result.Err[contracttask.Task](derrors.New(derrors.CodeInvalid, "请填写有效的节点连接信息。")))
 			return
 		}
 		if service == nil {
 			common.WriteAPIResultContext(w, r.Context(), result.Err[contracttask.Task](derrors.New(derrors.CodeUnavailable, "节点接入不可用。")))
 			return
 		}
-		t, err := service.Onboard(r.Context(), input.IP, input.Password)
+		t, err := service.Onboard(r.Context(), input)
 		if err != nil {
 			common.WriteAPIResultContext(w, r.Context(), result.Err[contracttask.Task](err))
 			return
