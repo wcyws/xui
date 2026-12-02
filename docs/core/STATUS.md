@@ -36,7 +36,7 @@ HY2有序UDP mask已接通同次Clients native/ZIP，#2228 Lichen/独立Garnet�
 
 主线已能从公共「用户」按名称、ID 或邮箱找到一个身份，选择指定节点，保存后重新打开绑定并下载所选来源的订阅。两组独立身份与节点在桌面和 390px 手机均已验收，解码文件中的 UUID、入站和对外地址与各自的预期相符。[绑定和下载实证](https://github.com/wcyws/xui/pull/2355)
 
-[整站改版](https://github.com/wcyws/xui/issues/2341) 的总览、用量、模板、证书与运维等公共工作流由 [PM16](https://github.com/wcyws/xui/issues/2342) 接续。[PM00](https://github.com/wcyws/xui/issues/2357) 负责绿联空项目单 YAML 安装、独立局域网浏览器回访，以及全站整合后的同版验收与发行。当前公开的 [0.2.0-alpha.2](https://github.com/wcyws/xui/releases/tag/0.2.0-alpha.2) 为旧版界面。
+[整站改版](https://github.com/wcyws/xui/issues/2341) 的总览、用量、模板、证书与运维等公共工作流由 [PM16](https://github.com/wcyws/xui/issues/2342) 接续。PM00 已在绿联空项目用单 YAML 冷装内部候选 `ec78d87e`，独立 LAN 浏览器已从容器打开节点清单和接入页；全站整合后的同版冷装、重建回访及发行仍由本岗负责。[实装结果](https://github.com/wcyws/xui/issues/2357#issuecomment-7339499759) 当前公开的 [0.2.0-alpha.2](https://github.com/wcyws/xui/releases/tag/0.2.0-alpha.2) 为旧版界面。
 
 前次单文件安装已交付。前版 #2318 已验收，v4 工程和两处试用仍供版本回溯。该版已验默认源码构建、单在线节点完整恢复、首次接入和同 data 换容器回访，也记录两核受控代理收发、手动 DD 和 TCP 调优。两核的固定 Google 探针均在当时的节点出口失败。[alpha 任务](https://github.com/wcyws/xui/issues/2337) · [安装步骤](../pm/PM00/CONTROLLER_DEPLOYMENT.md#绿联-nas-单文件安装) · [旧 v4 工程](https://github.com/wcyws/xui/releases/tag/pm00-2318-compose-v4) · [#2318 验收与还场](https://github.com/wcyws/xui/issues/2318#issuecomment-7307306234)
 
