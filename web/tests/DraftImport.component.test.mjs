@@ -81,12 +81,37 @@ try {
   await mount(React.createElement(CrossNodeInboundCopyEditor,{client:readonly,view:{draft:{...saved,document:{...saved.document,inbounds:[inbound]}},node_clients:[]},disabled:false})); await click('将已保存的入站复制到另一节点'); await change('复制来源入站','worker-in'); await change('跨节点复制目标','worker-B'); await change('目标入站标签','worker-copy'); await change('目标入站端口','15443'); assert.equal(field('目标默认出站').props.value,'unselected'); assert.equal(button('复制并保存至目标').props.disabled,true); await change('目标默认出站','id:'); assert.equal(button('复制并保存至目标').props.disabled,false);
   await mount(React.createElement(HostnameBindingEditor,{client:readonly,nodeId:'worker-A',hostnames:[],profiles:[],requestPending:false,onRequestPending:()=>{}})); await click('读取已保存的 TLS 目标'); assert.equal(field('绑定入站').findAllByType('option').length,1); assert.equal(field('绑定证书位置').findAllByType('option').length,1); assert.equal(button('预览主机名绑定').props.disabled,true);
   const views = [{id:'worker-template-in',type:'inbound',name:'worker in',version:1,references:{dialer_proxy_required:false}}, {id:'worker-template-out',type:'outbound',name:'worker out',version:1,references:{dependency_required:true,dialer_proxy_required:true,download_dialer_proxy_required:true}}, {id:'worker-template-free',type:'outbound',name:'worker free',version:1,references:{dependency_required:false,dialer_proxy_required:false,download_dialer_proxy_required:false}}];
-  for (const v of views) Object.assign(v,{source:{node_id:'worker-A',draft_version:11,saved_at:saved.updated_at},environment:[],created_at:saved.created_at,updated_at:saved.updated_at,protocol:v.type==='inbound'?'vless':'freedom'});
+  for (const v of views) Object.assign(v,{source:{node_id:'worker-A',draft_version:11,saved_at:saved.updated_at,...(v.type==='inbound'?{inbound_id:inbound.id}:{outbound_id:outbound.id})},environment:[],created_at:saved.created_at,updated_at:saved.updated_at,protocol:v.type==='inbound'?'vless':'freedom'});
   const templates=Object.assign(Object.create(readonly),{listTemplates:async()=>ok(views),getTemplate:async id=>ok(views.find(v=>v.id===id))});
-  await mount(React.createElement(TemplatesWorkspace,{client:templates})); await change('模板来源节点','worker-A'); assert.equal(field('模板来源 outbound').findAllByType('option').length,1);
-  // Selecting a differently typed template resets target; each target is explicitly reread.
-  await change('当前模板','worker-template-in'); await change('模板目标节点','worker-B'); await change('模板新标签','worker-template-new'); await change('模板新端口','16443'); assert.equal(field('模板目标默认出站').props.value,''); assert.equal(field('模板目标默认出站').findAllByType('option').length,2); assert.equal(button('从模板创建并保存 inbound').props.disabled,true); await change('模板目标默认出站','__none__'); assert.equal(button('从模板创建并保存 inbound').props.disabled,false);
-  await change('当前模板','worker-template-out'); await change('模板目标节点','worker-B'); await change('模板新标签','worker-template-new'); for(const label of ['模板目标依赖','模板目标拨号代理','模板目标下载拨号代理']) {assert.equal(field(label).props.value,'');assert.equal(field(label).findAllByType('option').length,1);} assert.equal(button('从模板创建并保存 outbound').props.disabled,true);
-  await change('当前模板','worker-template-free'); await change('模板目标节点','worker-B'); await change('模板新标签','worker-template-new'); assert.equal(button('从模板创建并保存 outbound').props.disabled,false); assert.equal(mutations,0);
+  const templateField = label => renderer.root.find(node => ['input', 'select'].includes(node.type) &&
+    (node.props['aria-label'] === label || node.parent?.type === 'label' && node.parent.children.includes(label)));
+  const templateChange = (label, value) => act(async () => templateField(label).props.onChange({target:{value}}));
+  const openTemplate = async name => {
+    await click(name); await click('使用此模板');
+    assert.equal(templateField('目标节点').props.value,'');
+    await templateChange('目标节点','worker-B');
+    await templateChange('新标签','worker-template-new');
+  };
+  const backToTemplates = async () => { await click('返回模板详情'); await click('返回模板清单'); };
+  await mount(React.createElement(TemplatesWorkspace,{client:templates}));
+  await click('新建模板'); await templateChange('来源节点','worker-A');
+  assert.equal(templateField('来源出站').findAllByType('option').length,1);
+  await click('返回模板清单');
+  // Changing the definition requires an explicit new target read.
+  await openTemplate('worker in'); await templateChange('新入站端口','16443');
+  assert.equal(templateField('目标默认出站').props.value,'');
+  assert.equal(templateField('目标默认出站').findAllByType('option').length,2);
+  assert.equal(button('保存到目标草稿').props.disabled,true);
+  await templateChange('目标默认出站','__none__');
+  assert.equal(button('保存到目标草稿').props.disabled,false);
+  await backToTemplates(); await openTemplate('worker out');
+  for (const label of ['目标依赖出站','目标拨号代理','目标下载拨号代理']) {
+    assert.equal(templateField(label).props.value,'');
+    assert.equal(templateField(label).findAllByType('option').length,1);
+  }
+  assert.equal(button('保存到目标草稿').props.disabled,true);
+  await backToTemplates(); await openTemplate('worker free');
+  assert.equal(button('保存到目标草稿').props.disabled,false);
+  assert.equal(mutations,0);
   console.log('Draft import components: PASS (JSON/YAML choice, format clears only File/confirmation, Cancel/pending/local/saved/Node-API ABA/forms, real read-only null consumers/explicit selections; focused API seams)');
 } finally { if(renderer)await act(async()=>renderer.unmount());delete globalThis.IS_REACT_ACT_ENVIRONMENT;await vite.close(); }
