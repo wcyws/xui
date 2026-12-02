@@ -1,4 +1,4 @@
 networks:
-  lan: !override
+  vnet: !override
     external: true
     name: "${MACVLAN_NETWORK:?Set MACVLAN_NETWORK to an existing macvlan network}"
