@@ -15,7 +15,7 @@ export function ExportRowSummary({ row }: { row: StaticExportRow }) {
   const eligible = row.center_b.eligible;
   return <>
     <h4>{row.label} · {statusLabels[row.status]}</h4>
-    <p>来源：{source} · {row.source?.unapplied ? '尚未应用' : row.source?.revision_id ?? '无修订号'}。节点运行状态：{runtimeLabels[row.runtime.state]}。</p>
+    <p>来源：{source} · {row.source?.unapplied ? `草稿版本 ${row.source.draft_version}，尚未应用` : row.source?.revision_id ?? '无修订号'}。节点运行状态：{runtimeLabels[row.runtime.state]}。</p>
     <p>身份自来源版本后已变更：{changed === null ? '未知' : changed ? '是' : '否'}。当前绑定：{row.binding.present ? `${row.binding.enabled ? '启用' : '停用'}，${row.binding.selected ? '已分配' : '未分配'}` : '无'}。</p>
     <p>中心客户端额度 B：{eligible === null ? '未知' : eligible ? '可使用' : '不可使用'} {row.center_b.reason}。中心节点额度 A：{row.center_a ? `${row.center_a.quota_bytes} 字节（${usageLabels[row.center_a.usage_mode] ?? row.center_a.usage_mode}）` : '未知'}。</p>
   </>;

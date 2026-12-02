@@ -542,7 +542,23 @@ a:hover {
 .draft-edit-error { color: var(--bad); }
 @media (max-width: 760px) { .draft-groups { grid-template-columns: minmax(0, 1fr); } }
 
-.client-workspace { margin-bottom: 20px; }
+.client-list-toolbar, .client-workspace-heading {
+  display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px; margin-bottom: 12px;
+}
+.client-list-toolbar label { display: grid; gap: 6px; flex: 1; max-width: 28rem; }
+.client-list-table td { overflow-wrap: anywhere; }
+.client-list-table tr:has(button[aria-pressed=true]) { background: #eaf2fc; }
+.client-target, .subscription-export__fields {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 12px;
+}
+.client-target { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px; }
+.client-target > div, .subscription-export__fields > label { display: grid; gap: 4px; min-width: 0; }
+.client-binding-summary { margin-block: 12px; }
+.client-binding-form { margin-block: 16px; }
+.client-subscription { border: 0; padding: 0; margin: 0; }
+.subscription-export { margin-top: 10px; }
+.subscription-export__connection { margin: 12px 0; padding: 12px; }
+.subscription-export__connection details { margin-top: 12px; }
 .client-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; padding: 0; border: 0; margin-bottom: 14px; }
 .client-fields label, .client-lookup label { display: flex; flex-direction: column; gap: 8px; }
 .client-workspace input:not([type="checkbox"]), .client-workspace select { padding: 8px; width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: var(--radius); }
@@ -551,7 +567,23 @@ a:hover {
 .client-binding-fields { border: 1px solid var(--border); padding: 12px; margin: 12px 0; }
 .client-inbound { display: flex; align-items: center; gap: 8px; margin: 10px 0; }
 .client-workspace dd { overflow-wrap: anywhere; }
-@media (max-width: 760px) { .client-fields { grid-template-columns: minmax(0, 1fr); } .client-lookup { align-items: stretch; flex-direction: column; } }
+@media (max-width: 760px) {
+  .client-fields, .client-target, .subscription-export__fields { grid-template-columns: minmax(0, 1fr); }
+  .client-lookup { align-items: stretch; flex-direction: column; }
+  .client-list-toolbar label { flex-basis: 100%; }
+  .page .client-list-table { border: 0; overflow: visible; }
+  .client-list-table thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+  .client-list-table tbody { display: grid; gap: 8px; }
+  .client-list-table tr {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; align-items: center;
+    border: 1px solid var(--border); border-radius: var(--radius); padding: 10px;
+  }
+  .client-list-table td { padding: 0; border: 0; }
+  .client-list-table td:first-child, .client-list-table td:nth-child(3) { grid-column: 1; color: var(--muted); }
+  .client-list-table td:nth-child(2) { grid-row: 1; grid-column: 1; font-weight: 600; }
+  .client-list-table td:last-child { grid-row: 1 / span 3; grid-column: 2; }
+  .client-workspace :is(button, select, input:not([type=checkbox])) { min-height: 40px; }
+}
 
 .node-onboarding { display: grid; gap: 16px; margin: 20px 0; }
 .node-onboarding fieldset, .node-onboarding details { display: grid; gap: 12px; padding: 16px; border: 1px solid var(--border); border-radius: var(--radius); }
