@@ -24,7 +24,7 @@ HY2有序UDP mask已接通同次Clients native/ZIP，#2228 Lichen/独立Garnet�
 
 | 资源 | 当前事实与接续入口 |
 |---|---|
-| `xnode-1` · `10.1.2.5`（原 VM22） | [双核实测](https://github.com/wcyws/xui/issues/2343#issuecomment-7338862145)已结束，库、服务和旧试用已还原，单写交回主管。还场时原机允许密码登录。实际接入该机时按原身份、独立验钥和恢复途径走已交付的接入流程，再复连核实策略。System 试用入口见下节。 |
+| `xnode-1` · `10.1.2.5`（原 VM22） | 双核实测的原库、服务和 System 试用已经还场。旧来宾经原管理钥与独立串口登录核实身份，随后收紧 SSH；新连接只接受公钥，原管理钥成功，密码和键盘交互认证已关闭。原 Node、安装任务与运行服务已核回。该来宾和本次 NAS 安装由 PM00 分时调度。[双核还场](https://github.com/wcyws/xui/issues/2343#issuecomment-7338862145) · [旧机维护结果](https://github.com/wcyws/xui/issues/2357#issuecomment-7339334081) · [DD 来源的产品回访](https://github.com/wcyws/xui/issues/2342#issuecomment-7339287452) |
 | `xnode-2` · `10.1.2.6`（原 VM23） | 原逻辑 Node 的库与服务已归位，Agent、Xray、SSH 已核。另一身份的完整库及四组原件另址保留，当前冷快照由主管保管。非冲突用途由主管排期；两条信任链接及会改动信任链、保全物或回退点的操作沿 [#2250 受限保管](https://github.com/wcyws/xui/issues/2250#issuecomment-7298374767)办理。[#2232 原归还证据](../pm/PM15/workers/hy2-mkcp-legacy-native.md#本次实际结果独立审查与归还-checkpoint) · [#2230 原保管](../pm/PM15/workers/vless-tcp-mask-chain-native.md#vm23-恢复与保管交回) |
 | `xnode-3` · `10.1.2.7` | Debian 12；已实测重启后固定地址、SSH 密码与密钥登录及 NAS 串口控制台。固定 .6 独立中心完成官方 sing-box 1.14.4／Node .7 管理初始化；固定 .7 在 xnode-1 真 Docker 复用原关闭库/key 的一致副本，正常中文同 Node 远端日志与独立原生匹配。原身份、服务与 SSH 已还场；W 与 PM 已分时完成正常日志、Task 重开和原身份还场，时段交回主管，见 [#2334 受控命令模板](https://github.com/wcyws/xui/pull/2334)。管理访问资料由主管在项目受限目录保管，原配对库/key 仅本岗 PM 受限原地保管。[管理初始化](../pm/PM07/workers/sing-box-2271.md#xnode-3-独立管理冷初始化) · [实际 Docker 与归还](https://github.com/wcyws/xui/issues/2271#issuecomment-7159133420) |
 | NAS `10.1.2.2` | gateway 容器为 `10.1.2.3`。原测试环境回收证据在 `/work/xui/.local/supervisor-header-custom-native-20261105/nas-cleanup-independent-final.json`。 |
@@ -34,7 +34,9 @@ HY2有序UDP mask已接通同次Clients native/ZIP，#2228 Lichen/独立Garnet�
 
 **整套中文 UI 试用。** 内网候选由产品提交 `ad5aa9ed` 构建。打开「节点」可从独立空库接入机器，按名称、地址和管理状态找到目标。桌面和手机已实测首次密码或私钥接入、已有节点收紧后独立 SSH 复连、原任务回同机和原筛选。Xray 与 sing-box 已实测从所选机器修改默认配置、核对实际 Core JSON、显式应用并回读运行修订。[打开内网候选](http://10.1.2.4:18341/nodes) · [公共中心与双屏实图](https://github.com/wcyws/xui/pull/2348) · [Xray](https://github.com/wcyws/xui/pull/2350) · [sing-box](https://github.com/wcyws/xui/pull/2353)
 
-[整站改版](https://github.com/wcyws/xui/issues/2341) 下一段由 [PM16](https://github.com/wcyws/xui/issues/2342) 负责用户清单、指定身份的节点绑定及订阅下载。总览、模板、用量、证书与运维等公共页及从空目录导入单 YAML 的最终集成继续由 [#1403](https://github.com/wcyws/xui/issues/1403) 统筹。已发布的 [0.2.0-alpha.2](https://github.com/wcyws/xui/releases/tag/0.2.0-alpha.2) 仍为旧版界面。
+主线已能从公共「用户」按名称、ID 或邮箱找到一个身份，选择指定节点，保存后重新打开绑定并下载所选来源的订阅。两组独立身份与节点在桌面和 390px 手机均已验收，解码文件中的 UUID、入站和对外地址与各自的预期相符。[绑定和下载实证](https://github.com/wcyws/xui/pull/2355)
+
+[整站改版](https://github.com/wcyws/xui/issues/2341) 的总览、用量、模板、证书与运维等公共工作流由 [PM16](https://github.com/wcyws/xui/issues/2342) 接续。[PM00](https://github.com/wcyws/xui/issues/2357) 负责绿联空项目单 YAML 安装、独立局域网浏览器回访，以及全站整合后的同版验收与发行。当前公开的 [0.2.0-alpha.2](https://github.com/wcyws/xui/releases/tag/0.2.0-alpha.2) 为旧版界面。
 
 前次单文件安装已交付。前版 #2318 已验收，v4 工程和两处试用仍供版本回溯。该版已验默认源码构建、单在线节点完整恢复、首次接入和同 data 换容器回访，也记录两核受控代理收发、手动 DD 和 TCP 调优。两核的固定 Google 探针均在当时的节点出口失败。[alpha 任务](https://github.com/wcyws/xui/issues/2337) · [安装步骤](../pm/PM00/CONTROLLER_DEPLOYMENT.md#绿联-nas-单文件安装) · [旧 v4 工程](https://github.com/wcyws/xui/releases/tag/pm00-2318-compose-v4) · [#2318 验收与还场](https://github.com/wcyws/xui/issues/2318#issuecomment-7307306234)
 
