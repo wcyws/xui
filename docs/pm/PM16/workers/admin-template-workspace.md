@@ -6,3 +6,42 @@
 沿 TemplatesWorkspace、ApiClient 原模板 CRUD / instantiateTemplate、getDraftView、原 /nodes/:id/xray；直接 provider 见 internal/controller/templates 与 httpapi/templates。语义见 PRODUCT 的中心保存与节点应用、PM15 workers/inbound-templates、outbound-templates、node-templates、node-template-replace 对应合同。源草稿、既有实例、用户绑定、已应用修订与部署不随目标保存变化。遇版本或来源混用、部署/绑定变化、共享路由冲突或上下文负担及时交 PM 定界。允许 web/src/pages/TemplatesPage.tsx 和直接对应测试、直接涉及的现有路由/API/组件/公共样式成员；领域文档限本文件和本题实图。普通技术自行择优；领域行为变化先给 PM 具体 spec 与冲突。原页和深链、现有兼容业务保持。
 
 在独立 loopback 新库、两台各自可辨认的测试节点从真实 UI 完成桌面和 390px 行为，保存可公开画面与可复跑材料，核来源、目标、成员、版本及无隐式下发。独立数据与程序放本人工作树 .local；公开图放 docs/pm/PM16/workers/assets/template-workspace/ 下分 Worker/PM。首次真实集成时报告结果或反证。固定提交与证据交 PM 后结束，PM 用另组输入独验并收口。用户整站最终需绿联空项目单 YAML 启动并从另一台设备管理；NAS/旧机是 PM00-2357 的现场。余页留 #2342 同岗后段，无批准债。
+
+## 实际接线
+
+采用 1Panel 的名称搜索、点名称进入详情、独立编辑和按所选来源填写创建表单的结构。采用合同固定的 `e7ef3574`，核对上游 `5645ea47f` 时，相关新变化是搜索状态恢复和编排日志，原查看及选模板流程仍相同。XUI 在已有完整清单中按名称过滤，沿 React 和现有公共确认框及样式，详情消费安全 TemplateView，提交走原草稿事务。编排文件编辑器和部署动作属于 1Panel 的消费方式。[模板清单](https://github.com/1Panel-dev/1Panel/blob/e7ef35740ccd5ea026e091ee15168a2ba35ab923/frontend/src/views/container/template/index.vue#L34) · [模板详情](https://github.com/1Panel-dev/1Panel/blob/e7ef35740ccd5ea026e091ee15168a2ba35ab923/frontend/src/views/container/template/detail/index.vue) · [从模板创建](https://github.com/1Panel-dev/1Panel/blob/e7ef35740ccd5ea026e091ee15168a2ba35ab923/frontend/src/views/container/compose/index.vue#L420) · [移植与署名](../../../../web/src/pages/TemplatesPage.tsx) · [GPL-3.0](../../../../web/src/LICENSE.1panel)
+
+已有 `/templates`、`/nodes/:nodeId/xray` 和 `/clients` 入口直接消费原接口。模板详情从 `getTemplate` 取当前定义和保存来源。选择目标后才从该节点的 `getDraft` 读取可用出站和草稿版本。新建及显式更新时单独读取所选来源的保存草稿。实例化结果显示服务端实际使用的模板版本、目标草稿版本和成员，版本用无损十进制文本比较。并发更新时按回执标识及版本显示。整机回执的合法空分组显示零项。
+
+## Worker 验据
+
+在本人工作树 `.local/template-workspace/run-06/` 使用生产构建嵌入的 Controller SPA、新 SQLite 与两条 loopback 节点记录。浏览器从主导航进入，完成名称搜索、定义详情、目标选择、保存、从回执重开及在原 Xray 控件读回。
+
+| 浏览器 | 模板与保存来源 | 目标读回 | 实图 |
+| --- | --- | --- | --- |
+| 1440 × 900 | 青枫 HTTP 模板版本 2，青枫草稿版本 3，出站 `template-source-http`。当前青枫草稿已到版本 4，目标仍获得版本 3 的端口。 | 海棠草稿 3 → 4，新增 `outbound-1`。 | [清单](assets/template-workspace/worker/desktop-list.png) · [来源](assets/template-workspace/worker/desktop-source.png) · [目标](assets/template-workspace/worker/desktop-target.png) · [保存](assets/template-workspace/worker/desktop-saved.png) · [重开](assets/template-workspace/worker/desktop-reopened.png) |
+| 390 × 844 | 青枫 VLESS 模板版本 1，青枫草稿版本 4，入站 `template-source-vless`。分别选择目标默认出站和拨号代理。 | 海棠草稿 4 → 5，新增 `inbound-1`，标签与端口在原入站编辑器读回。 | [清单](assets/template-workspace/worker/mobile-list.png) · [来源](assets/template-workspace/worker/mobile-source.png) · [目标](assets/template-workspace/worker/mobile-target.png) · [保存](assets/template-workspace/worker/mobile-saved.png) · [重开](assets/template-workspace/worker/mobile-reopened.png) |
+
+两条主流程各发一个实例化 POST。来源草稿和原绑定读回一致，目标绑定为空。最终 SQLite 读回仍只有来源的原绑定，最近应用指针为空，Task 和修订表均为零行。三类模板通过网页创建，HTTP 定义通过网页更新。整机空目标保存通过。已有目标的空目标模式返回真实 409，保留输入与请求标识。替换确认前取消零写，显式确认后保存四组配置。删除定义前取消保持原定义，确认后目标保存稿和来源草稿仍可读。部署和节点运行属于后续显式操作。
+
+复跑材料在本工作树 `.local/template-workspace/`，包括 `prove.mjs`、`components.mjs`、`worker-input-final.json` 及各轮原始记录。PM 在自己的工作树用自己的新输入和输出目录。准备 PATH 中的 Go、Node、Playwright Chromium 与中文字体，实际使用 Go 1.26.3、Node 26.13.1、Playwright 1.61.1。运行命令如下。
+
+```sh
+proof="$PWD/.local/template-workspace"
+npm --prefix "$proof/browser" install --no-save playwright-core@1.61.1
+export PLAYWRIGHT_BROWSERS_PATH="$proof/browser/browsers"
+node "$proof/browser/node_modules/playwright-core/cli.js" install chromium
+GOFLAGS=-mod=readonly bash web/build-production.sh
+node "$proof/prove.mjs" "$proof/worker-input-final.json" "$proof/fresh-run" \
+  "$proof/browser/node_modules/playwright-core/index.mjs"
+node "$proof/components.mjs"
+node web/tests/DraftImport.component.test.mjs
+npm --prefix web run typecheck
+go test ./internal/controller/templates ./internal/controller/httpapi/templates
+```
+
+`components.mjs` 执行真实 REST 解码测试及 TemplatesPage 的现有四组交互和回执回归。回执覆盖两次解码同版本、相邻大整数不同版本及整机空分组。DraftImport 脚本保留同一批空分组、显式选择和零写断言。早期记录保留在原目录，分别记录模板类型控件定位、任务查询缺少 `limit` 及窄屏编辑器截图定位失败。
+
+## 接续点
+
+本任区间以固定实现、两宽实图和复跑证据交到 PM16-2342 为结束。原实现与证据连续核到了目标草稿读回，所用原合同、目标字段和写入边界清楚。PM16-2342 接续固定提交，用另一组输入独立走同一正常链，再判断验收和产品 PR。用户的整站操作仍沿 #2341 与 #2357 的单 YAML 交付链对照。
