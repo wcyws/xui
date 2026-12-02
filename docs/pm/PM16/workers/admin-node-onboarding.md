@@ -69,3 +69,25 @@ PM 已集成后端 26aa8a6134f219af8a9370197dfa7b5ee04ed381，以独立构建、
 `web/build-production.sh` 生成嵌入 SPA 的 Controller。NodesPage、NodeEdit、NodeDetails、TasksPage、SystemPage 定向组件验证通过，包括精确流量/时间、未取得与已存零值、原 Task 与节点的绑定。Worker 独立临时库通过正常首页、表单创建两台不同名称的节点，1280px 用密码、390px 用匹配私钥。loopback 端口刻意关闭，两笔 Task 各自停在 password_login、key_login，原密码策略未变。重启 Controller 并重开 Chromium，在启动轮询后向本岗库写入一条 ready、一条 offline 状态样本，分别实查两个宽度的筛选、按名称及地址切换两台机器、对象内四项操作、打开原 Task、返回同一 Node ID、回列表恢复筛选和滚动位置、逐台编辑持久名称。首轮将状态样本写在启动前，被真实失败轮询清除，原观察保存在 center-debug.log。成功实测记录、精确原 Task/Node ID、截图与复现脚本均在 `/work/xui/.local/w16-2345/` 的 `center-*`、`fleet-*.png`、`node-*.png`。
 
 本任区间交清点为双认证后端及以上公共首片来源提交交 PM；中心方向已由主管裁决，原合同及单写者持续到本片交回。下一接续点为 PM16-2342 在 xnode-3 用桌面/390 真机独验首次双认证、旧节点和原任务回访并还场，依现场结果决定本片返修。其余中心页面由直属 PM 按 #2342 分派。
+
+## PM 独立验收
+
+首页与一级「节点」打开 `/nodes`。管理员按名称或地址进入目标，在节点内打开连接、内核配置与快速部署、部署结果或运维。在公共任务详情可以读到该任务的原 ID 和节点 ID、该节点当前的名称与 SSH 地址，并返回原节点。
+
+| 独立场景 | 从真实页面取得的 Task | Node | 结果 |
+|---|---|---|---|
+| 1440×900，槐树-桌面，首次密码 | `b1643b83a22abeb277b7c001015594be` | `cef3820c5821c7129608b31af028fa32` | 初始认证、管理安装、独立验钥、恢复通道均成功。 |
+| 390×900，松树-手机，首次匹配私钥 | `91a3010cced5702a047793099bc1b2eb` | `ab3605f6e8f9ffb98246d1c62b5c334b` | 同一流程进入该机及其原任务。两个首次接入场内 Agent 和 Xray 均运行。 |
+| 既有 alpha.2 受管节点，经网页显式核验并关闭密码 | `0aaffeccccc0241efa383b283cd81d76` | `c695a16ff13998de18dbaa9662637d2d` | 记录引用原失败任务 `260c232686d46aab59692a732e2ac78e` 和上一次操作 `dcd05c8ebaf30b440dc8f3bb2924a52d`。原失败详情及返回目标保持。 |
+
+三笔正常 HTTP 操作均以 202 接受，分别读原 Task 获得 succeeded/completed、key=verified、recovery=verified、password=disabled。PM 另起固定指纹 SSH 客户端用公钥登录并观察认证协商，三场都只提供 publickey。旧节点收紧前的新连接实际提供 password 和 publickey。已存私钥引用的首次接入沿用前述独立后端实测。
+
+两个自有旧库各以相同数据库与加密 key 重启中心，再用全新浏览器上下文打开。两种尺寸分别保留其原登记 ID、凭据、地址和端口；编辑接入节点别名后，从该机的原接入任务链接看到更新的名称、10.1.2.7:22 和同一 Node ID，返回其运行确认。按名及地址搜索和切换、原筛选及行位置、进入该 ID 的 #2350 配置页、原 11 个路由均实查。原始脚本首轮在首次提交前遇到重复标签，桌面提交后亦曾等待错误的瞬时标题；保留原录制，以实际任务详情及原 ID 复验，未重发接入。
+
+另从唯一接入入口选「仅登记连接资料」，得到 `3275504f5bbd4801effce483beb5bd0a`。该对象无观测，与上述原 alpha.2 节点的真实 ready/观测时间同屏。两种宽度均以就绪筛选进入原机，切换器显示两组，按另一目标地址切换后回到原就绪筛选及行。无观测和已采集的零用量可区分。xnode-3 已恢复原试用并核固定指纹 SSH、服务、网络、SSH 策略、身份与配置摘要。xnode-1 由 PM07 保管。
+
+[桌面双目标](admin-node-onboarding/fleet-desktop.png) · [390px 双目标](admin-node-onboarding/fleet-mobile.png) · [手机接入结果](admin-node-onboarding/mobile-admission.png)
+
+公共 TaskDetails 修正后，在最后产品源 93713500 的生产构建重开两台测试中心，分别从已编辑名称进入各自原 Task，看到一致的名称、SSH 地址、Node ID 与 Task ID。原始数据与详细日志初始收起，展开后可读原 payload 和持久日志，返回按钮进入同一节点。[手机原任务](admin-node-onboarding/task-mobile.png)
+
+原态再次逐项吻合后由 PM 通过虚拟机管理入口定向清理自己的三枚快照，原 `pm00-2318-6571-before-dd` 保留，固定指纹 SSH 和原试用状态复查通过。受限原件、独立测试库和恢复记录原址保管。
