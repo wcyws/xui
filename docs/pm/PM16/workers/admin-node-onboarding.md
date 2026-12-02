@@ -33,3 +33,5 @@ PM 以含 #2347 的 1d8295b8 集成全局裁决，W16-2345 已在原 detached �
 独立旧版 Controller 从 alpha.2 产品代码构建，在两个自有库通过正常 API 创建既有节点和凭据，留作新版重开对照。另一个独立库实际接入试验来宾。旧版原任务 260c232686d46aab59692a732e2ac78e、Node c695a16ff13998de18dbaa9662637d2d 的管理安装与独立密钥连接成功，密码收紧失败并已恢复。现场既有 00-xui-admin.conf 的密码配置排在产品 drop-in 前。恢复后独立 SSH 握手仍提供 publickey 和 password，已把原布局和失败交 Worker 处理。该样本用于新版从已有节点主动核验/收紧并回读旧 Task。试验不使用原业务配对库钥。
 
 xnode-3 的原状态、空试验态和上述旧版已安装态按各自用途保管。PM 已实际恢复自有原态冷快照，固定指纹重新登录，原 SSH 策略、XUI 配置摘要、Node/Agent 文件摘要、原服务和网络逐项吻合。现场间歇已回到原试用，后续采用自建快照串行执行。受限目录 /work/xui/.local/pm16-admin-2342 内保存原 Task 回读、对比、独立输入和快照回执。至此仅为验收准备及旧版证据，新版桌面/手机独验未执行。
+
+PM 已集成后端 26aa8a6134f219af8a9370197dfa7b5ee04ed381，以独立构建、同一自有旧库/key、同一试验来宾和旧 Task 执行正常 password-policy 端点。新任务 dcd05c8ebaf30b440dc8f3bb2924a52d 回读 succeeded/completed，source_task 和 after_task 均为原 260c232686d46aab59692a732e2ac78e，原 Task 仍为 failed，Node ID 未变。另起 SSH 客户端以本场密钥连接成功，认证协商只列 publickey。自有原态快照再次还原、SSH/配置/服务比对通过。此结果覆盖既有节点的后端实际收紧，新的中心 UI、桌面/手机双接入及持久回访属于同一 [草稿 PR #2348](https://github.com/wcyws/xui/pull/2348) 的后续独验。
