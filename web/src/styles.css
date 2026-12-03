@@ -634,7 +634,27 @@ a:hover {
 .statistics-query label { display:flex; flex-direction:column; gap:.35rem; }
 .statistics-query input { min-width:17rem; }
 .statistics-query input[type=number] { min-width:5rem; width:7rem; }
-.statistics-page .panel { margin-bottom:1.25rem; padding:1.25rem; }
+.statistics-page { gap: 14px; }
+.statistics-page .panel { min-width: 0; padding: clamp(12px, 3vw, 20px); }
+.statistics-page .panel > :is(p, h2), .statistics-result h3 { margin: 0; }
+.statistics-page .panel > details > summary { color: var(--accent); }
+.statistics-page .statistics-query { margin: 4px 0; }
+.statistics-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.statistics-nav a { padding: 8px 12px; border-radius: 5px; color: var(--muted); }
+.statistics-nav a[aria-current] { background: #eaf2fc; color: var(--accent); font-weight: 600; }
+.statistics-target { flex-direction: row; align-items: end; flex-wrap: wrap; }
+.statistics-target label { display: grid; gap: 4px; flex: 1; max-width: 30rem; }
+.statistics-target select { min-width: 0; width: 100%; text-overflow: ellipsis; }
+.statistics-result { padding-top: 12px; border-top: 1px solid var(--border); }
+.statistics-more { align-self: flex-start; }
 .statistics-page p, .statistics-page td { overflow-wrap:anywhere; }
 .statistics-plots { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr)); gap:1rem; }
 .statistics-plots figure { margin:1rem 0; min-width:0; }
@@ -642,6 +662,23 @@ a:hover {
 .statistics-plots text { fill:currentColor; }
 .statistics-table { overflow-x:auto; }
 .statistics-table td, .statistics-table th { white-space:nowrap; padding:.55rem; text-align:left; }
+.statistics-traffic-table :is(td, th) { white-space: normal; overflow-wrap: anywhere; }
+.statistics-traffic-table td:nth-child(n+5):nth-child(-n+7) { white-space: nowrap; }
+.statistics-traffic-table td:nth-child(n+4) { font-variant-numeric: tabular-nums; }
+
+@media (max-width: 600px) {
+  .statistics-nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); text-align: center; }
+  .statistics-target { align-items: stretch; flex-direction: column; }
+  .statistics-traffic .statistics-query label:has(input:not([type=number])) { width: 100%; }
+  .statistics-traffic-table table { border: 0; }
+  .statistics-traffic-table caption { display: block; text-align: left; padding-bottom: 6px; }
+  .statistics-traffic-table thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+  .statistics-traffic-table tbody { display: grid; gap: 8px; }
+  .statistics-traffic-table tr { display: grid; gap: 4px; border: 1px solid var(--border); border-radius: var(--radius); padding: 8px; }
+  .statistics-traffic-table td { display: grid; grid-template-columns: 8.5em minmax(0, 1fr); gap: 6px; white-space: normal; padding: 0; border: 0; }
+  .statistics-traffic-table td::before { content: attr(data-label); color: var(--muted); }
+  .statistics-traffic-table td .node-list__secondary { display: inline; margin-inline-start: 4px; }
+}
 
 .resource-history figure { margin: 1rem 0; }
 .resource-history svg { width: 100%; height: auto; }

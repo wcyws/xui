@@ -3,6 +3,7 @@ import React from 'react';
 import {act,create} from 'react-test-renderer';
 import {createServer} from 'vite';
 import {fileURLToPath} from 'node:url';
+import {MemoryRouter} from 'react-router-dom';
 const vite=await createServer({root:fileURLToPath(new URL('..',import.meta.url)),server:{middlewareMode:true,hmr:false},optimizeDeps:{noDiscovery:true,include:[]},appType:'custom'});
 let renderer;
 try{
@@ -12,7 +13,7 @@ try{
  const {ApiProvider}=await vite.ssrLoadModule('/src/api/context.tsx');
  const {testClientHistoryREST}=await vite.ssrLoadModule('/src/api/client-traffic-history.test.ts');await testClientHistoryREST(assert);
  const requests=[],client=name=>({getClientTrafficHistory:q=>new Promise(resolve=>requests.push({name,q,resolve}))});const a=client('a'),b=client('b');
- const show=async(api=a,component=ClientTrafficHistory)=>act(async()=>{const tree=React.createElement(ApiProvider,{client:api},React.createElement(component));if(renderer)renderer.update(tree);else renderer=create(tree);});
+ const show=async(api=a,component=ClientTrafficHistory)=>act(async()=>{const content=React.createElement(ApiProvider,{client:api},React.createElement(component));const tree=component===StatisticsPage?React.createElement(MemoryRouter,{initialEntries:['/statistics?view=clients'],future:{v7_startTransition:true,v7_relativeSplatPath:true}},content):content;if(renderer)renderer.update(tree);else renderer=create(tree);});
  const text=()=>JSON.stringify(renderer.toJSON());
  const plain=n=>typeof n==='string'?n:Array.isArray(n)?n.map(plain).join(''):n?.children?.map(plain).join('')??'';
  const table=caption=>renderer.root.findAllByType('table').find(n=>plain(n.findByType('caption')).startsWith(caption));

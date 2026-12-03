@@ -52,15 +52,14 @@ export function ClientTrafficHistory() {
  const downlink = rows.reduce((sum, i) => sum + BigInt(i.downlink_delta), 0n);
  return <section aria-label="全局用户 B 中央入账历史" className="panel client-traffic-history">
   <h2>全局用户 B 中央入账历史</h2>
-  <p>独立查询全部客户端的中央正入账记录，无需选择节点。UTC [from,to) 右端不含；received_at 是原 F11 中央接收时间，source_updated_at 是来源行时间，read_at 仅本页读完成。</p>
-  <p>仅含启用后实际记录的正新增，启用前不可恢复；不补零点。晚到用量按中央接收范围查询，不是节点发生期消费或当前 B cycle；读完记录也不证明未上报节点已追平、当前在线或限制已执行。</p>
+  <p className="muted">查询全站已入账的用户增量，按中心接收时间筛选，结束时间不含。</p>
   <form onSubmit={submit} className="statistics-query" aria-label="B 入账历史查询">
    <label>客户端用量起始时间（UTC RFC3339）<input aria-label="客户端用量起始时间" required value={from} onChange={e => {invalidate(); setFrom(e.target.value);}} placeholder="2026-10-16T00:00:00Z"/></label>
    <label>客户端用量结束时间（UTC RFC3339，右端不含）<input aria-label="客户端用量结束时间" required value={to} onChange={e => {invalidate(); setTo(e.target.value);}} placeholder="2026-10-17T00:00:00Z"/></label>
    <label>B 每批记录数<input aria-label="B 每批记录数" type="number" min="1" max="500" required value={limit} onChange={e => {invalidate(); setLimit(e.target.value);}}/></label>
-   <button type="submit">查询 B 入账历史</button>
+   <button className="button-primary" type="submit">查询 B 入账历史</button>
   </form>
-  {!current ? <p>输入独立范围后显式查询；候选只从已加载页发现，不是当前或全量用户清单。</p> : <>
+  {current && <>
    <p>完整范围 [{data?.from ?? current.query.from}, {data?.to ?? current.query.to})；每批 {current.query.limit} 条。</p>
    <button onClick={() => void load(current.query)}>重读 B 当前范围</button>
    {current.loading && <p role="status">正在读取 B 入账历史…</p>}
@@ -92,5 +91,9 @@ export function ClientTrafficHistory() {
     {data.next_cursor && <button disabled={current.loading} onClick={() => void load(current.query, data.next_cursor!)}>{current.error ? '重试 B 继续加载' : '继续加载 B'}</button>}
    </>}
   </>}
+  <details><summary>入账与时间说明</summary>
+   <p>received_at 是中央入账使用的接收时间，source_updated_at 来自来源计量行，read_at 是本页读取完成时间。用户候选来自已加载的历史事件。</p>
+   <p>查看启用后实际记录的正新增，启用前无回填。晚到用量按中心接收时间查询。结果无法说明节点发生时段的消费、当前 B 周期、未上报增量、当前在线或限制执行。</p>
+  </details>
  </section>;
 }

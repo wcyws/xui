@@ -1,7 +1,7 @@
 import { stateLabel } from '../components/taskLabels';
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useApiClient } from '../api';
-import type { NodeHealthCard, ProbeRecord, TaskRecord } from '../api/types';
+import type { NodeHealthCard, NodeSummary, ProbeRecord, TaskRecord } from '../api/types';
 import { ProbeSelections } from '../components/ProbeSelections';
 import { NodeResources, type DetailReadReporter, type NodeDetailRead } from '../features/dashboard/NodeResources';
 import { OnlineIdentityOverview } from '../features/dashboard/OnlineIdentityOverview';
@@ -133,7 +133,7 @@ function HealthCards({ refreshKey, onRefresh }: { refreshKey: number; onRefresh:
     </div>
     {!shown && <p>正在读取节点健康状态…</p>}
     {shown?.error && <p role="alert">{shown.error}</p>}
-    {shown?.cards.map(card => <HealthCard key={card.node_id} card={card} refreshKey={refreshKey}
+    {shown?.cards.map(card => <HealthCard key={card.node_id} card={card} node={reads[card.node_id]?.detail?.node} refreshKey={refreshKey}
       currentDirectory={directory !== null} onRefresh={refreshCards} onDetailRead={onDetailRead} />)}
     <OnlineIdentityOverview cards={directory && !directory.error ? directory.cards : null} directoryError={directory?.error} reads={reads} />
   </section>;
@@ -174,8 +174,9 @@ function ProbeEntry({ inboundId, label, record }: { inboundId: string; label?: s
   </li>;
 }
 
-function HealthCard({ card, refreshKey, currentDirectory, onRefresh, onDetailRead }: {
+function HealthCard({ card, node, refreshKey, currentDirectory, onRefresh, onDetailRead }: {
   card: NodeHealthCard;
+  node?: NodeSummary;
   refreshKey: number;
   currentDirectory: boolean;
   onRefresh: () => void;
@@ -231,7 +232,7 @@ function HealthCard({ card, refreshKey, currentDirectory, onRefresh, onDetailRea
   const removed = card.selections.filter(record => !card.candidates.some(c => c.inbound_id === record.selection.inbound_id));
   return <article className="panel probe-card" aria-label={`节点 ${card.alias}`}>
     <header className="node-list__toolbar">
-      <div><h3>{card.alias}</h3><span className="node-list__secondary mono">{card.node_id}</span></div>
+      <div><h3>{card.alias}</h3><span className="node-list__secondary mono">{node?.host ? `SSH ${node.host}:${node.sshPort}` : card.node_id}</span></div>
       <div>
         <span className="node-list__status"><span aria-hidden="true" className="node-list__dot" data-state={card.management.state} />管理状态： {stateLabel(card.management.state)}</span>
         <span className="node-list__secondary">管理观测时间 {card.management.observed_at
@@ -239,6 +240,7 @@ function HealthCard({ card, refreshKey, currentDirectory, onRefresh, onDetailRea
       </div>
     </header>
     <div className="node-list__actions">
+      <a className="panel__link" href={`/statistics?node_id=${encodeURIComponent(card.node_id)}`}>查看用量历史</a>
       <button type="button" className="button-primary" disabled={pending || task?.status === 'queued' || task?.status === 'running'} onClick={() => void probe()}>立即检查所选连接</button>
       <ProbeSelections card={card} onSaved={selectionsSaved} />
     </div>
@@ -258,6 +260,7 @@ function HealthCard({ card, refreshKey, currentDirectory, onRefresh, onDetailRea
     </section>
     <details className="probe-card__resources">
       <summary>资源、用量与额度</summary>
+      <p className="node-list__secondary mono">节点 ID {card.node_id}</p>
       <NodeResources nodeId={card.node_id} refreshKey={refreshKey} onDetailRead={onDetailRead} />
     </details>
   </article>;

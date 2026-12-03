@@ -33,16 +33,14 @@ export function NodeResourceHistory({nodeId}:{nodeId:string|null}) {
  const metrics=data?resourceMetrics(data):[];
  const metric=metrics.find(m=>m.id===metricId) ?? metrics[0];
  return <section aria-label="节点资源接收观察历史" className="panel resource-history">
-  <h2>系统 / Xray / 在线客户端身份历史</h2>
-  <p>独立查询当前所选节点。UTC [from,to) 右端不含；中心 received_at 不是统一节点采样时钟，read_at 仅本次页读取完成，duration_ns 为耗时。</p>
-  <p>CPU 使用率取自本次采样，默认间隔 100 毫秒，实际间隔见详情。系统负载分别对应 1、5、15 分钟。网卡包含回环和虚拟接口，分别显示累计收发字节。自动重启次数取自可清零的 systemd NRestarts 计数，监听数量按套接字统计。各历史指标的采样时刻可能不同。</p>
-  <p>在线客户端身份按每点原列表计数，仅成功空集合表示 0；缺段或失败不可用。UTC 范围按中心接收时间筛选，每点 observed_at 是原节点观察，received_at 是原接收，read_at 是本次读页。历史身份观察不代表现在在线、自然人数、IP 或连接数；不由两点推连续在线、上线/下线时刻或时长。</p>
+  <h2>查询资源历史</h2>
+  <p className="muted">按中心接收时间筛选所选节点，结束时间不含。</p>
   <form onSubmit={submit} className="statistics-query" aria-label="资源历史查询">
-   <label>资源<select aria-label="资源" value={resource} onChange={e=>{invalidate();setResource(e.target.value as HistoryResource);setMetricId(e.target.value==='system'?'cpu':e.target.value==='xray'?'rss':'online');}}><option value="system">系统</option><option value="xray">Xray 配置</option><option value="xray_online">在线客户端身份</option></select></label>
+   <label>资源<select aria-label="资源" value={resource} onChange={e=>{invalidate();setResource(e.target.value as HistoryResource);setMetricId(e.target.value==='system'?'cpu':e.target.value==='xray'?'rss':'online');}}><option value="system">系统</option><option value="xray">Xray 运行资源</option><option value="xray_online">在线客户端身份</option></select></label>
    <label>资源起始时间（UTC RFC3339）<input aria-label="资源起始时间" required value={from} onChange={e=>{invalidate();setFrom(e.target.value);}} placeholder="2026-10-16T00:00:00Z"/></label>
    <label>资源结束时间（UTC RFC3339，右端不含）<input aria-label="资源结束时间" required value={to} onChange={e=>{invalidate();setTo(e.target.value);}} placeholder="2026-10-17T00:00:00Z"/></label>
    <label>资源每批点数<input aria-label="资源每批点数" type="number" min="1" max="500" required value={limit} onChange={e=>{invalidate();setLimit(e.target.value);}}/></label>
-   <button type="submit" disabled={!nodeId}>查询资源历史</button>
+   <button className="button-primary" type="submit" disabled={!nodeId}>查询资源历史</button>
   </form>
   {!current ? <p>选择节点和独立资源范围后显式查询；初始不读取资源。</p> : <>
    <p>所查资源 {current.query.resource}；节点 {current.query.nodeId}；完整范围 [{data?.from??current.query.from}, {data?.to??current.query.to})；每批 {current.query.limit} 点。</p>
@@ -62,5 +60,10 @@ export function NodeResourceHistory({nodeId}:{nodeId:string|null}) {
     {data.next_cursor && <button disabled={current.loading} onClick={()=>void load(current.query,data.next_cursor!)}>{current.error?'重试资源继续加载':'继续加载资源'}</button>}
    </>}
   </>}
+  <details><summary>资源与时间说明</summary>
+   <p>中心接收时间用于筛选，read_at 是本页读取完成时间，duration_ns 是采集耗时。各指标可以有不同的采样时刻。</p>
+   <p>CPU 使用率取自本次采样，默认间隔 100 毫秒，实际间隔见详情。系统负载分别对应 1、5、15 分钟。网卡包含回环和虚拟接口，分别显示累计收发字节。自动重启次数取自可清零的 systemd NRestarts 计数，监听数量按套接字统计。</p>
+   <p>在线客户端身份按原列表计数，成功空集合为 0。缺段或失败不可用。observed_at 是原节点观察时间。历史身份只表示该次观察，无法据此判断当前在线、人数、IP、连接数或在线时长。</p>
+  </details>
  </section>;
 }
