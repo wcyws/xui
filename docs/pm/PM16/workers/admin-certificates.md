@@ -30,3 +30,16 @@ Worker 自有材料位于此工作树 `.local/admin-certificates-2364/README.md`
 ## 本任交回
 
 本任从指定 detached 基线完成 #2364。两宽继续使用同一产品、任务入口和本人测试状态，精确读回后到界。固定 detached 产品与画面、复跑材料交 PM16-2342，接续由其在独立输入和库上确认最终产品、整合和判断验收。Worker 本地 Controller、OpenSSH、Agent 均由测试脚本在结束时关闭。全站由用户用同一默认 Compose YAML 在绿联空项目启动并从另一台 LAN 浏览器实际办理；应用、代理等完整链路及安装发行分别沿 [#2341](https://github.com/wcyws/xui/issues/2341) 和 [#2357](https://github.com/wcyws/xui/issues/2357) 收口。
+
+## PM 独立验收
+
+PM 在派工前选定巢湖的 `lake.pm2342.test` 签发与洱海的 `shore.pm2342.test` 强制续签。两个回环 SSH 服务各自连到隔离的真实 CLI、Agent 和状态库。巢湖同机还有不同域名的档案配置，洱海已有自己的策略时间。三份配置通过中心原 API 保存，观察通过中心的 SSH 快照与直接调用节点 CLI 各自读取。固定产品 `e7c84646` 的生产内嵌 SPA 使用独立 SQLite 与配对钥，1440×900 与 390×844 分别按名称和域名选中目标。两端页面均与视口同宽。域名、服务商、保存配置、DNS、TLS 绑定和整机证书状态各入口均已实际打开，两个宽度在这些切换中零 POST。[改版前手机](assets/admin-certificates/pm-before-390.png) · [桌面域名清单](assets/admin-certificates/pm-list-1440.png) · [手机办理回执](assets/admin-certificates/pm-receipt-390.png)
+
+| 明确办理 | 中心持久任务 | 独立节点记录 |
+|---|---|---|
+| 巢湖，湖区服务，签发 | `530ed4667da7eae1e83ffc3eb7b045ca` | 节点于 01:47:27.853238382 至 01:49:08.324174773 UTC 执行，ACME 退出 1，签发失败，未安装。 |
+| 洱海，滨岸服务，强制续签 | `d4aad1e615e461f6149b8eb10afd425c` | 任务处理成功，办理回执显示已跳过。原节点 `last_check` 记录 manual、acme_not_due、退出 2。所用策略于 01:43:34.44920759 UTC 接收，操作在 01:45:43.756436108 至 01:45:43.852039913 UTC，未安装。 |
+
+每个原始 POST 的节点、profile_id、202 响应 ID 与链接一致。两个原任务均在详情显示对应机器，重开同一 URL 后仍能读回；分别展开两条持久日志，与 SQLite 的序号、时间、来源、流和正文逐字段核对。所选配置的策略、开始、结束及实际结果和直接节点快照匹配，同机档案配置仍显示它自己的策略与空操作记录。完整原件在 `/work/xui/.local/pm16-admin-2342/certificates/pm-final/` 的 `fixed-desktop/1440` 与 `fixed/390`。[桌面原任务](assets/admin-certificates/pm-task-1440.png) · [手机节点观测](assets/admin-certificates/pm-node-390.png)
+
+本次使用项目自造令牌、保留测试域名以及未监听的回环 CA。可验证真实办理、失败、跳过和节点时间；真实 DNS-01、CA 签发/续签成功以 [#2127 的原版本外部实测](../../PM12/workers/node-certificate-autonomy.md#pm-独立亲验与剩余边界) 为准。旧候选和初次探针失配的结果、原任务 ID 与接续读回保存在同一证据根的 `pm-proof.md`。DNS 记录、TLS 绑定、Task GET/SSE 的原有直接回归通过。全站安装及发行归 #2357，随后同机运维、全局中心恢复和公共部署按 #2342 接续。
