@@ -2004,7 +2004,8 @@ async function certificateRequest<T>(path: string, method: 'GET' | 'POST', accep
 function certificateTask(nodeId: string, profileId: string, operation: 'issue' | 'renew') {
   return certificateRequest(`/api/v1/nodes/${encodeURIComponent(nodeId)}/certificates/${operation}`, 'POST', (v): v is TaskRecord => {
     const task = parseTaskRecord(v);
-    return task !== null && task.node_id === nodeId && task.kind === `certificate.${operation}`;
+    return task !== null && task.node_id === nodeId && task.kind === `certificate.${operation}` &&
+      isObject(task.payload) && task.payload.profile_id === profileId;
   }, {profile_id: profileId}, 202);
 }
 

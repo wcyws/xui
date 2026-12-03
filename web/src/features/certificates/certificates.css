@@ -1,0 +1,37 @@
+.cert-toolbar, .cert-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.cert-toolbar { justify-content: space-between; }
+.cert-list { width: 100%; }
+.cert-list small { display: block; margin-top: 2px; color: var(--muted); }
+.cert-focus, .cert-settings { width: min(100%, 810px); }
+.cert-action-panel, .cert-observation-result { display: grid; gap: 12px; }
+.cert-action-panel > p, .cert-observation-result p, .cert-receipt p { margin: 0; }
+.cert-facts { grid-template-columns: minmax(0, 11em) minmax(0, 1fr); }
+.cert-facts dd { margin: 0; overflow-wrap: anywhere; }
+.cert-receipt { display: grid; gap: 8px; padding: 12px; border-radius: 6px; background: var(--panel-2); }
+.cert-disclosure { padding-block: 8px; border-top: 1px solid var(--border); }
+.cert-disclosure > :not(summary) { margin-top: 10px; }
+.cert-disclosure summary { color: var(--accent); }
+.cert-actions button[aria-pressed='true'] { background: var(--panel-2); font-weight: 600; }
+.cert-fields { display: grid; gap: 12px; margin: 0; padding: 0; border: 0; }
+.cert-field { display: grid; gap: 4px; }
+.cert-field > :is(input, select) { width: 100%; }
+.cert-observation-result h4 { margin: 0 0 6px; }
+
+@media (max-width: 600px) {
+  .cert-workspace .cert-list { border: 0; overflow: visible; }
+  .cert-list thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+  .cert-list tbody { display: grid; gap: 8px; }
+  .cert-list tr { display: grid; gap: 4px; padding: 12px; border: 1px solid var(--border); border-radius: 6px; }
+  .cert-list td { padding: 0; border: 0; }
+  .cert-list td:first-child { font-weight: 650; }
+  .cert-list td:last-child { margin-top: 4px; }
+  .cert-toolbar > :first-child { width: 100%; }
+  .cert-toolbar input { width: 100%; }
+  .cert-facts { grid-template-columns: minmax(0, 8em) minmax(0, 1fr); }
+}
