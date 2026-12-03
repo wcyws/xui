@@ -8,8 +8,8 @@ import { stateLabel } from '../../components/taskLabels';
 import { ErrorBlock } from '../../components';
 import { nodeWorkspaceUrl } from './nodeWorkspace';
 
-export function NodePicker({ nodes, current, back, onClose }: {
-  nodes: NodeSummary[]; current: string; back: URLSearchParams; onClose: () => void;
+export function NodePicker({ nodes, current, back, onClose, view = 'connection' }: {
+  nodes: NodeSummary[]; current: string; back: URLSearchParams; onClose: () => void; view?: 'connection' | 'system';
 }) {
   const client = useApiClient();
   const health = useAsync(client, c => c.getNodeHealthCards(), [client]);
@@ -30,7 +30,7 @@ export function NodePicker({ nodes, current, back, onClose }: {
     {health.error && <ErrorBlock title="管理状态读取失败" error={health.error} />}
     {[...groups].map(([label, items]) => <section key={label}>
       <h3>{label} · {items.length}</h3>
-      {items.map(node => <Link key={node.id} to={nodeWorkspaceUrl(node.id, 'connection', back)} onClick={onClose} aria-current={current === node.id ? 'true' : undefined}>
+      {items.map(node => <Link key={node.id} to={nodeWorkspaceUrl(node.id, view, back)} onClick={onClose} aria-current={current === node.id ? 'true' : undefined}>
         <strong>{node.alias}</strong><span>{node.host}:{node.sshPort}</span>{current === node.id && <small>当前节点</small>}
       </Link>)}
     </section>)}

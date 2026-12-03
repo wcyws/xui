@@ -24,6 +24,7 @@ export function NodeRecoveryPanel({ node, pending = false, beginRequest }: { nod
     abort.current?.abort();
     scope.current = { source: client, token: scope.current.token + 1, mounted: true, busy: false };
   }
+  const renderToken = scope.current.token;
   useEffect(() => { if (fileInput.current) fileInput.current.value = ''; setState(empty(client)); }, [client]);
   useEffect(() => { scope.current.mounted = true; return () => { scope.current.mounted = false; scope.current.token += 1; abort.current?.abort(); }; }, []);
   const active = (token: number) => scope.current.mounted && scope.current.source === client && scope.current.token === token;
@@ -78,7 +79,7 @@ export function NodeRecoveryPanel({ node, pending = false, beginRequest }: { nod
     }
   };
   const confirm = async () => {
-    if (scope.current.busy || !state.file || !state.preview || !state.confirming || !state.stopped) return;
+    if (!active(renderToken) || scope.current.busy || !state.file || !state.preview || !state.confirming || !state.stopped) return;
     const request = begin('restore');
     if (!request) return;
     const { token, release } = request;

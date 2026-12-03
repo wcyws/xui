@@ -4,6 +4,7 @@ import type { ApiClient } from '../../api/ApiClient';
 import type { ApiError, TaskRecord } from '../../api';
 import type { ControllerRestorePreview } from '../../api/types';
 import { ErrorBlock } from '../../components';
+import { stateLabel } from '../../components/taskLabels';
 
 type State = {
   source: ApiClient;
@@ -15,6 +16,27 @@ type State = {
   task: TaskRecord | null;
 };
 const empty = (source: ApiClient): State => ({ source, file: null, preview: null, confirming: false, operation: null, error: null, task: null });
+
+function RecoveryOutcome({ task }: { task: TaskRecord }) {
+  // Read the original recovery payload. The generic Task view keeps it opaque.
+  const result = task.payload as {
+    outcome?: string;
+    database_installed?: boolean | null;
+    reconciliation?: { nodes: { node_id: string; outcome: string; error_code?: string }[] } | null;
+  } | null;
+  const installed = result?.database_installed;
+  const nodes = result?.reconciliation?.nodes;
+  return <>
+    {result?.outcome ? <p>恢复结果：{stateLabel(result.outcome)}</p> : null}
+    <p>备份数据库：{installed === true ? '已装入' : installed === false ? '未装入' : '尚无装入结果'}</p>
+    {Array.isArray(nodes) && nodes.length > 0 ? <>
+      <h3>各节点补账</h3>
+      <ul>{nodes.map(node => <li key={node.node_id}>
+        <code>{node.node_id}</code> · {stateLabel(node.outcome)}{node.error_code ? ` · ${node.error_code}` : ''}
+      </li>)}</ul>
+    </> : null}
+  </>;
+}
 
 /** Controller scope deliberately has no Node selection or Node-list dependency. */
 export function ControllerRecoveryPanel({ pending = false, beginRequest }: { pending?: boolean; beginRequest?: () => (() => void) | null } = {}) {
@@ -28,6 +50,7 @@ export function ControllerRecoveryPanel({ pending = false, beginRequest }: { pen
     abort.current?.abort();
     scope.current = { source: client, token: scope.current.token + 1, mounted: true, busy: false };
   }
+  const renderToken = scope.current.token;
   useEffect(() => {
     if (fileInput.current) fileInput.current.value = '';
     setState(empty(client));
@@ -90,7 +113,7 @@ export function ControllerRecoveryPanel({ pending = false, beginRequest }: { pen
     }
   };
   const confirm = async () => {
-    if (scope.current.busy || !state.file || !state.preview || !state.confirming) return;
+    if (!active(renderToken) || scope.current.busy || !state.file || !state.preview || !state.confirming) return;
     const request = begin('restore');
     if (!request) return;
     const { token, release } = request;
@@ -110,7 +133,11 @@ export function ControllerRecoveryPanel({ pending = false, beginRequest }: { pen
     const { token, release } = request;
     try {
       const result = await client.getTaskRecord(state.task.id);
-      finish(token, result.ok ? { task: result.value } : { error: result.error });
+      const matches = result.ok && result.value.id === state.task.id && result.value.kind === 'controller.restore' &&
+        result.value.node_id === null && result.value.created_at === state.task.created_at;
+      finish(token, matches ? { task: result.value } : { error: result.ok ? {
+        phase: 'fetch', cause: 'invalid_response', message: '原中心恢复任务的关联信息不一致',
+      } : result.error });
     } finally {
       release?.();
     }
@@ -154,10 +181,11 @@ export function ControllerRecoveryPanel({ pending = false, beginRequest }: { pen
     {state.operation === 'restore' ? <p>正在提交恢复，请勿重复提交…</p> : null}
     {state.error ? <><ErrorBlock error={state.error} title="中心备份恢复响应未确认" /><p>页面不会自动重发导入。若响应中断，先在 Tasks 检查是否已接受及实际结果。</p></> : null}
     {state.task ? <div className="controller-recovery-task">
-      <p>原恢复任务：{state.task.id} · {state.task.status} · {state.task.phase}</p>
+      <p>原恢复任务：{state.task.id} · {stateLabel(state.task.status)} · {stateLabel(state.task.phase)}</p>
       <a href={`/tasks?task_id=${encodeURIComponent(state.task.id)}`}>查看原恢复任务 {state.task.id}</a>
       <button type="button" disabled={requestBusy} onClick={readTask}>回读原恢复任务</button>
-      <pre>{JSON.stringify(state.task, null, 2)}</pre>
+      <RecoveryOutcome task={state.task} />
+      <details><summary>原任务数据</summary><pre>{JSON.stringify(state.task, null, 2)}</pre></details>
     </div> : null}
   </section>;
 }

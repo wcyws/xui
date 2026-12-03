@@ -29,7 +29,10 @@ try {
   const field = id => renderer.root.findByProps({ id });
   const button = text => renderer.root.findAllByType('button').find(b => b.children.join('') === text);
   const change = async (id, value) => { await act(async () => field(id).props.onChange({ target: { value } })); };
-  const choose = async () => change('system-node', node.id);
+  const choose = async () => {
+    await change('system-node', node.id);
+    if (button('DD 重装')) await click('DD 重装');
+  };
   const fill = async () => { for (const [id, value] of [['dd-os', '13'], ['dd-disk', '/dev/vda'], ['dd-release', 'v0.1.5'], ['dd-core', '26.9.9'], ['dd-api', '127.0.0.1:10085']]) await change(id, value); };
   const click = async text => { await act(async () => { button(text).props.onClick(); }); };
   const view = () => JSON.stringify(renderer.toJSON());
@@ -44,15 +47,20 @@ try {
   assert.equal(posts.length, 0, 'Cancel and stale confirm send zero DD requests');
   await click('核对重装影响');
   const confirm = button('确认 DD').props.onClick, cancel = button('取消 DD').props.onClick;
-  await act(async () => { confirm(); confirm(); cancel(); button('刷新 apt 索引').props.onClick(); });
+  await act(async () => { confirm(); confirm(); cancel(); });
   assert.deepEqual(posts, [{ id: node.id, value: input }]); assert.equal(apt.length, 0);
   assert.equal(button('正在提交 DD…').props.disabled, true);
   assert.equal(button('取消 DD').props.disabled, true, 'POST keeps the shared page gate until settled');
+  await click('返回运维事项'); await click('刷新软件包索引');
+  assert.equal(button('正在提交…').props.disabled, true);
+  await act(async () => button('正在提交…').props.onClick());
+  assert.equal(apt.length, 0);
+  await click('返回运维事项');
   await change('system-node', ''); await choose();
   assert.equal(field('dd-disk').props.value, '', 'ABA does not revive old inputs');
   await act(async () => settle({ ok: true, value: task('late-post') }));
   assert.doesNotMatch(view(), /late-post/);
-  assert.equal(button('刷新 apt 索引').props.disabled, false);
+  assert.equal(button('核对重装影响').props.disabled, true, 'DD requires new inputs after the machine changed');
 
   // A fresh list and refresh invalidate a reviewed target, even with the same ID.
   await fill(); await click('核对重装影响');

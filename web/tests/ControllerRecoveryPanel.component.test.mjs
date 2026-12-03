@@ -64,7 +64,8 @@ try {
   await act(async () => { button('核对恢复影响').props.onClick(); });
   renderer.root.findByProps({ role: 'dialog' });
   assert.match(JSON.stringify(renderer.toJSON()), /手动 B 清零将丢失/);
-  await act(async () => { button('取消').props.onClick(); });
+  const canceledConfirm = button('确认恢复中心').props.onClick;
+  await act(async () => { button('取消').props.onClick(); canceledConfirm(); });
   assert.equal(imports.length, 0, 'review cancellation does not import');
   await act(async () => { button('预检备份包').props.onClick(); });
   await act(async () => { button('核对恢复影响').props.onClick(); });
@@ -90,6 +91,7 @@ try {
   for (const nodes of [[], null]) {
     const client = Object.assign(Object.create(unavailableApiClient), { listNodes: async () => nodes === null ? { ok: false, error: { phase: 'network', cause: 'unreachable', message: 'Nodes unavailable' } } : { ok: true, value: nodes } });
     await act(async () => { renderer = TestRenderer.create(React.createElement(ApiProvider, { client }, React.createElement(SystemPage))); });
+    await act(async () => { button('中心备份与恢复').props.onClick(); });
     assert.ok(button('下载中心备份包'), 'Controller 操作 is independent of missing/failed Nodes');
     await act(async () => { renderer.unmount(); });
   }

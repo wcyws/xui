@@ -1,0 +1,11 @@
+{
+  "nodes": [
+    { "alias": "岚港", "marker": "lagoon-marker", "stderr": "lagoon-stderr" },
+    { "alias": "柳溪", "request": "/willow/status?sample=1", "basic_username": "willow-probe" }
+  ],
+  "recovery": {
+    "alias": "石桥离线",
+    "edited_alias": "石桥备份后编辑",
+    "live_alias": "银湾在线"
+  }
+}

@@ -196,6 +196,7 @@ export function NodeList({
                   <details className="node-list__more">
                     <summary>更多操作</summary>
                     <div className="node-list__more-actions">
+                      {!blocked && <Link to={nodeWorkspaceUrl(node.id, 'system', params)}>节点运维</Link>}
                       {!blocked && <Link to={nodeWorkspaceUrl(node.id,'core',params)}>内核配置与快速部署</Link>}
                       {!blocked && <Link className="link-button" to={`/deployments?node_id=${encodeURIComponent(node.id)}`}>部署应用</Link>}
                       <button type="button" disabled={!nodesReady} onClick={() => onDetails(node.id)}>详情 · {node.id}</button>
