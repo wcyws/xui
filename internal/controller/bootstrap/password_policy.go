@@ -13,8 +13,33 @@ import (
 	"github.com/wcyws/xui/internal/controller/sshtransport"
 )
 
+type InstallationMarker struct {
+	NodeID string `json:"node_id"`
+	TaskID string `json:"task_id"`
+	PlanID string `json:"plan_id"`
+}
+
+type DDInstallation struct {
+	InstallationMarker
+	AttemptTaskID  string `json:"attempt_task_id"`
+	RootTaskID     string `json:"root_task_id"`
+	PreviousTaskID string `json:"previous_task_id,omitempty"`
+}
+
+type DDRecoverySource struct {
+	Task                   contracttask.Task
+	Installation           DDInstallation
+	Management             *Result
+	Endpoint, CredentialID string
+}
+
+func (s *Service) ConfigureDDRecovery(read func(context.Context, string) (*DDRecoverySource, error)) {
+	s.ddRecovery = read
+}
+
 // PasswordPolicyState is a local read. Only the explicit POST admits SSH work.
 type PasswordPolicyState struct {
+	DD          *DDInstallation        `json:"dd_installation,omitempty"`
 	Managed     *contracttask.Task     `json:"managed,omitempty"`
 	Download    *DownloadRecoveryState `json:"download,omitempty"`
 	input       policyInput
@@ -41,9 +66,11 @@ type policyInput struct {
 	result          OnboardingResult
 }
 
-func (s *Service) policyInput(ctx context.Context, nodeID string, original contracttask.Task) (policyInput, string, error) {
+func (s *Service) policyInput(ctx context.Context, nodeID string, original contracttask.Task, dd *DDRecoverySource) (policyInput, string, error) {
 	var r OnboardingResult
-	if original.Kind == TaskKind {
+	if dd != nil {
+		r = OnboardingResult{Bootstrap: dd.Management, Management: "managed", DD: &dd.Installation}
+	} else if original.Kind == TaskKind {
 		var installation Result
 		if err := json.Unmarshal(original.Payload, &installation); err != nil {
 			return policyInput{}, "", err
@@ -69,6 +96,9 @@ func (s *Service) policyInput(ctx context.Context, nodeID string, original contr
 	}
 	if !trust.Confirmed || trust.Endpoint != nodes.NodeEndpoint(n) || trust.TrustEndpoint != trust.Endpoint || trust.CredentialID != n.CredentialID {
 		return policyInput{}, fmt.Sprintf("节点 %s 的原 SSH 信任已变化（当前版本 %s），请从原节点核对。", nodeID, trust.Version), nil
+	}
+	if dd != nil && (dd.Endpoint != trust.Endpoint || dd.CredentialID != n.CredentialID) {
+		return policyInput{}, "当前端点或管理凭据与 DD 恢复目标不符。", nil
 	}
 	cred, err := s.onboardingCredentials.GetCredential(ctx, n.CredentialID)
 	if err != nil {
@@ -111,7 +141,18 @@ func (s *Service) PasswordPolicy(ctx context.Context, nodeID string) (PasswordPo
 		t := &installations[i]
 		if t.Status == contracttask.StatusSuccess && (source == nil || t.CreatedAt.After(source.CreatedAt)) {
 			source = t
-			break
+		}
+	}
+	var dd *DDRecoverySource
+	if s.ddRecovery != nil {
+		candidate, err := s.ddRecovery(ctx, nodeID)
+		if err != nil {
+			return state, err
+		}
+		if candidate != nil && (source == nil || candidate.Task.CreatedAt.After(source.CreatedAt)) {
+			dd = candidate
+			source = &dd.Task
+			state.DD = &dd.Installation
 		}
 	}
 	if source == nil {
@@ -125,19 +166,24 @@ func (s *Service) PasswordPolicy(ctx context.Context, nodeID string) (PasswordPo
 		return state, err
 	}
 	var latestIdentity *onboardingIdentity
-	if len(prior) > 0 {
-		state.Latest = &prior[0]
+	for i := range prior {
+		previous := &prior[i]
 		var r OnboardingResult
-		if err := json.Unmarshal(prior[0].Payload, &r); err != nil {
+		if err := json.Unmarshal(previous.Payload, &r); err != nil {
 			return state, err
 		}
+		if r.SourceTask != source.ID {
+			continue
+		}
+		state.Latest = previous
 		latestIdentity = r.Identity
-		retryable := prior[0].Status == contracttask.StatusFailed && ((r.Recovery == "restored" && r.Password == "restored") || r.Password == "unchanged")
-		if r.SourceTask != source.ID || (!retryable && prior[0].Status != contracttask.StatusSuccess) {
+		retryable := previous.Status == contracttask.StatusFailed && ((r.Recovery == "restored" && r.Password == "restored") || r.Password == "unchanged")
+		if !retryable && previous.Status != contracttask.StatusSuccess {
 			return state, nil
 		}
+		break
 	}
-	state.input, state.Reason, err = s.policyInput(ctx, nodeID, *source)
+	state.input, state.Reason, err = s.policyInput(ctx, nodeID, *source, dd)
 	if state.Latest != nil && state.Latest.Status == contracttask.StatusSuccess {
 		// The continuation established key-only access after the original rollback.
 		state.input.requireRestored = false
@@ -235,13 +281,16 @@ func (s *Service) HandlePasswordPolicy(ctx context.Context, t contracttask.Task)
 	if err != nil || (input.requireRestored && !recovery.PasswordOffered) {
 		return p.fail("未能确认当前管理服务和安装记录。", errors.Join(errors.New("password policy precondition failed"), err))
 	}
-	var marker struct {
-		NodeID string `json:"node_id"`
-		TaskID string `json:"task_id"`
-		PlanID string `json:"plan_id"`
+	expected := InstallationMarker{NodeID: input.node.ID, TaskID: r.SourceTask, PlanID: r.Bootstrap.PlanID}
+	if r.DD != nil {
+		expected = r.DD.InstallationMarker
 	}
-	if err := json.Unmarshal(out.Stdout, &marker); err != nil || marker.NodeID != input.node.ID || marker.TaskID != r.SourceTask || marker.PlanID != r.Bootstrap.PlanID {
+	var marker InstallationMarker
+	if err := json.Unmarshal(out.Stdout, &marker); err != nil || marker != expected {
 		return p.fail("远端安装记录与原节点、原任务或计划不符。", errors.New("original bootstrap identity mismatch"))
+	}
+	if r.DD != nil {
+		r.ObservedMarker = &marker
 	}
 	key, err := s.openOnboarding(ctx, input.node, nil, &input.trust)
 	if err != nil {

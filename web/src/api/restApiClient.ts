@@ -986,7 +986,16 @@ class RestApiClient implements ApiClient {
         if (t !== undefined && (!isObject(t) || !isNonEmptyString(t.host) || !Number.isInteger(t.ssh_port) ||
           !isNonEmptyString(t.credential_id) || !isTimestamp(t.credential_updated_at) || (t.login_method !== undefined && t.login_method !== 'publickey') || !isNonEmptyString(t.trust_version))) return false;
       }
-      return (v.managed === undefined || matches(v.managed, 'node.bootstrap') || matches(v.managed, 'node.onboard.download-recovery')) &&
+      const dd = v.dd_installation;
+      const recovered = parseTaskRecord(v.managed);
+      if (dd !== undefined || recovered?.kind === 'node.dd') {
+        if (!isObject(dd) || !recovered || recovered.kind !== 'node.dd' || recovered.node_id !== nodeId ||
+          recovered.status !== 'success' || !isObject(recovered.payload) || recovered.payload.outcome !== 'complete' ||
+          recovered.payload.node_id !== nodeId || dd.node_id !== nodeId || !isNonEmptyString(dd.attempt_task_id) || !isNonEmptyString(dd.task_id) || dd.task_id !== dd.root_task_id ||
+          dd.root_task_id !== recovered.payload.root_task_id || dd.previous_task_id !== recovered.payload.previous_task_id ||
+          (dd.previous_task_id !== undefined && !isNonEmptyString(dd.previous_task_id)) || !isNonEmptyString(dd.plan_id)) return false;
+      }
+      return (v.managed === undefined || recovered?.kind === 'node.dd' || matches(v.managed, 'node.bootstrap') || matches(v.managed, 'node.onboard.download-recovery')) &&
         (v.original === null || matches(v.original, 'node.onboard')) &&
         (v.latest === null || matches(v.latest, 'node.onboard.password-policy'));
     });

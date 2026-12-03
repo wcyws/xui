@@ -236,6 +236,7 @@ func BuildController(deps Dependencies) (*Controller, error) {
 	if err != nil {
 		return nil, buildControllerError("dd_service", err)
 	}
+	bootstrapService.ConfigureDDRecovery(nodeDD.PasswordPolicySource)
 	if err := registry.RegisterHandler(domaindd.TaskKind, nodeDD.HandleTask); err != nil {
 		return nil, buildControllerError("dd_handler", err)
 	}
