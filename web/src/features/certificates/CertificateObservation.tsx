@@ -47,6 +47,7 @@ function ProfileFacts({ facts, profileId, showId = false }: { facts: Certificate
         <dt>节点证书文件</dt><dd>{installation.certificate_path}</dd>
         <dt>证书 DNS 名称</dt><dd>{installation.dns_names?.join(', ') || '无'}</dd>
         <dt>证书到期时间</dt><dd>{installation.not_after}</dd>
+        <dt>最近安装阶段</dt><dd>{installation.last_result.stage === 'install' ? '安装' : stateLabel(installation.last_result.stage)}</dd>
         <dt>最近安装结果</dt><dd>{outcomeLabel(installation.last_result.outcome)}</dd>
         <dt>最近安装时间</dt><dd>{installation.last_result.time}</dd>
         {installation.last_result.failure_step && <><dt>安装失败步骤</dt><dd>{installation.last_result.failure_step}</dd></>}

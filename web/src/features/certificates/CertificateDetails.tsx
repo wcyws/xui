@@ -37,13 +37,12 @@ export function CertificateDetails({ client, node, hostname, profile, requestPen
     onRequestPending(true);
     setSubmitting(kind === 'issue' ? '正在提交签发请求' : '正在提交强制续签请求');
     setError(null);
+    setAdmission(null);
+    setResult(null);
     try {
       const response = await (kind === 'issue' ? client.issueCertificate(node.id, profile.id) : client.renewCertificate(node.id, profile.id));
       if (!active.current) return;
-      if (response.ok) {
-        setAdmission(response.value);
-        setResult(null);
-      } else setError(response.error);
+      if (response.ok) setAdmission(response.value); else setError(response.error);
     } finally {
       inFlight.current = false;
       onRequestPending(false);
