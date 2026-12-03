@@ -2,7 +2,7 @@
 
 ## 绿联 NAS 单文件安装
 
-使用 Linux/amd64 的绿联 UGOS Pro 和内置 Docker。从 GitHub Release 下载一份 `docker-compose.yaml`。确认 NAS 的 Docker 可访问 GitHub Release 的下载地址及其重定向目标，局域网允许容器使用独立 MAC。[0.2.0-alpha.2 下载](https://github.com/wcyws/xui/releases/download/0.2.0-alpha.2/docker-compose.yaml)
+使用 Linux/amd64 的绿联 UGOS Pro 和内置 Docker。从 GitHub Release 下载一份 `docker-compose.yaml`。确认 NAS 的 Docker 可访问 GitHub Release 的下载地址及其重定向目标，局域网允许容器使用独立 MAC。[0.2.0-alpha.3 下载](https://github.com/wcyws/xui/releases/download/0.2.0-alpha.3/docker-compose.yaml)
 
 1. 在 NAS 的 Docker 中选择「项目 → 创建」，项目名称填 `xui`，存放路径选择一个空目录。
 2. 选择「导入」，打开刚下载的 `docker-compose.yaml`。默认连接已有的外部 macvlan `vnet`，使用 IP `10.1.2.12`、MAC `02:22:02:22:02:12` 和容器 DNS `10.1.2.3`。确认该地址和 MAC 空闲，且 IP 在 DHCP 自动分配范围外。
@@ -23,7 +23,7 @@
 
 ### 中文界面内部候选的实装范围
 
-内部候选 `2357-ec78d87e` 已在绿联 UGOS Pro 的空项目按上述流程部署。Docker 29.6.2 / Compose 5.1.3 从带 SHA-256 的临时内网地址取得预编译包；运行中的 Controller 与候选程序逐字节核同。从独立 LAN 浏览器直访容器的 HTTP 80，看到了「节点清单」并打开「接入节点」，实际 JS 与 CSS 均与该版一致。现场项目及取件服务已撤，固定成品按摘要保留。公开下载仍用本节开头的 alpha.2。整站完成后将用最终公开版本另验冷装与原 data 重建回访。[本次安装与字节记录](https://github.com/wcyws/xui/issues/2357#issuecomment-7339499759)
+内部候选 `2357-ec78d87e` 已在绿联 UGOS Pro 的空项目按上述流程部署。Docker 29.6.2 / Compose 5.1.3 从带 SHA-256 的临时内网地址取得预编译包；运行中的 Controller 与候选程序逐字节核同。从独立 LAN 浏览器直访容器的 HTTP 80，看到了「节点清单」并打开「接入节点」，实际 JS 与 CSS 均与该版一致。现场项目及取件服务已撤，固定成品按摘要保留。本次安装覆盖当时的节点清单与接入页。[本次安装与字节记录](https://github.com/wcyws/xui/issues/2357#issuecomment-7339499759)
 
 ## 从源码构建 macvlan 中心
 
