@@ -44,7 +44,7 @@ export function KernelDefaultPanel({ node, state, control }: {
         <p className="mono">选择：{control.selection.title} · {control.selection.entry_id}</p>
         <button type="button" disabled={control.pending} onClick={control.onReview}>核对默认启动影响</button>
         {control.confirming ? <div role="dialog" aria-label="确认默认内核">
-          <p>目标节点：{node.id} · {node.host}:{node.sshPort}</p>
+          <p>目标节点：{node.alias} · {node.id} · {node.host}:{node.sshPort}</p>
           <p className="mono">{control.selection.title}<br />{control.selection.entry_id}<br />{control.selection.package.name} · {control.selection.package.version} · {control.selection.package.architecture} · 镜像 {control.selection.release}</p>
           <p className="mono" data-default-observation="current">当前持久默认：{data.default ? <>{data.default.title} · 镜像 {data.default.release}<br />来源：{data.default.mode}（{data.default.mode === 'saved' ? 'saved_entry 记忆默认' : '固定默认'}）<br />选择器： {data.default.selector} · ID： {data.default.entry_id}</> : '未解析'}</p>
           <p className="mono" data-default-observation="next">下次启动项：{data.next_entry ? <>{data.next_entry.title} · 镜像 {data.next_entry.release}<br />选择器： {data.next_entry.selector} · ID： {data.next_entry.entry_id}。仍优先覆盖一次。</> : '无；按持久默认项。'}</p>

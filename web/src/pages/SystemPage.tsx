@@ -27,6 +27,25 @@ import { NodeDDPanel, readNodeDDResult, nodeDDNeedsLossConfirmation, nodeDDRelea
 import type { NodeDDCoreVersion, NodeDDInput } from '../api/types';
 import type { ReactNode } from 'react';
 
+// React adaptation of 1Panel-dev/1Panel terminal/index.vue and setting/snapshot/index.vue (e7ef3574).
+// Copyright 1Panel contributors. GPL-3.0, see ../LICENSE.1panel.
+const nodeOperations = [
+  ['commands', '快捷命令与执行'],
+  ['templates', '受控命令模板'],
+  ['logs', '代理内核服务日志'],
+  ['apt', '刷新软件包索引'],
+  ['kernel-install', '安装内核'],
+  ['kernel-default', '默认启动内核'],
+  ['upgrade', '系统包升级'],
+  ['reboot', '重启节点'],
+  ['network', '单机网络调优'],
+  ['cleanup', '组件清理'],
+  ['dd', 'DD 重装'],
+  ['node-recovery', '节点备份与恢复'],
+] as const;
+
+type SystemOperation = typeof nodeOperations[number][0] | 'controller-recovery' | 'route-tuning';
+
 export interface SystemPageViewProps {
   controllerRecovery?: ReactNode;
   nodeRecovery?: ReactNode;
@@ -35,6 +54,8 @@ export interface SystemPageViewProps {
   kernels: AsyncState<KernelPackage[] | null>;
   fixedNode?: boolean;
   selectedNodeId: string;
+  operation?: SystemOperation | null;
+  onOperationChange: (operation: SystemOperation | null) => void;
   onNodeChange: (nodeId: string) => void;
   onRefresh: () => void;
   apt?: { pending: boolean; error: ApiError | null; task: TaskRecord | null; onStart: () => void };
@@ -58,6 +79,7 @@ export function SystemPageView({
   nodes,
   kernels,
   selectedNodeId, fixedNode,
+  operation = null, onOperationChange,
   onNodeChange,
   onRefresh,
   apt,
@@ -73,15 +95,22 @@ export function SystemPageView({
   providerCleanup,
   nodeDD,
 }: SystemPageViewProps) {
-  const selectedNode = nodes.data?.find((node) => node.id === selectedNodeId);
+  const selectedNode = !nodes.loading && !nodes.error ? nodes.data?.find((node) => node.id === selectedNodeId) : undefined;
+  const globalOperation = operation === 'controller-recovery' || operation === 'route-tuning';
+  const nodeListStatus = <>
+    {nodes.loading ? <Spinner label="正在读取节点…" /> : null}
+    {nodes.error ? <ErrorBlock error={nodes.error} title="节点列表读取失败" /> : null}
+    {nodes.data?.length === 0 ? <EmptyState>尚未添加节点。</EmptyState> : null}
+    {fixedNode && nodes.data && !selectedNode && nodes.data.length > 0 ? <EmptyState>节点不存在。</EmptyState> : null}
+  </>;
 
   return (
-    <div className="page">
+    <div className="page system-workspace">
       <PageHeader
         title={fixedNode ? '节点运维' : '系统维护'}
-        subtitle={fixedNode ? undefined : '备份与恢复中心、维护 Debian 内核与软件包，以及查看节点代理内核服务日志、管理重启、命令、网络和组件清理。'}
+        subtitle={fixedNode && selectedNode ? `节点 ID：${selectedNode.id}` : undefined}
         actions={
-          selectedNode && !nodes.loading && !nodes.error ? (
+          selectedNode && !globalOperation ? (
             <button className="link-button" type="button" onClick={onRefresh}>
               刷新
             </button>
@@ -89,20 +118,18 @@ export function SystemPageView({
         }
       />
 
-      {controllerRecovery}
+      {!fixedNode ? <nav className="system-scopes" aria-label="系统维护范围">
+        <button type="button" aria-pressed={!globalOperation} onClick={() => onOperationChange(null)}>节点运维</button>
+        <button type="button" aria-pressed={operation === 'controller-recovery'} onClick={() => onOperationChange('controller-recovery')}>中心备份与恢复</button>
+        <button type="button" aria-pressed={operation === 'route-tuning'} onClick={() => onOperationChange('route-tuning')}>TCP 线路调优</button>
+      </nav> : null}
 
-      {nodes.loading ? <Spinner label="正在读取节点…" /> : null}
-      {nodes.error ? <ErrorBlock error={nodes.error} title="节点列表读取失败" /> : null}
+      {operation === 'controller-recovery' ? controllerRecovery : null}
+      {operation === 'route-tuning' ? routeTuning ?? nodeListStatus : null}
+      {!globalOperation ? nodeListStatus : null}
 
-      {nodes.data && nodes.data.length === 0 ? (
-        <EmptyState>尚未添加节点。</EmptyState>
-      ) : null}
-
-      {!fixedNode && nodes.data && nodes.data.length > 0 ? (
-        <section className="panel">
-          <div className="panel__head">
-            <h2>节点</h2>
-          </div>
+      {!globalOperation && !fixedNode && nodes.data?.length ? (
+        <section className="panel system-target">
           <label htmlFor="system-node">选择节点</label>
           <select
             id="system-node"
@@ -112,100 +139,115 @@ export function SystemPageView({
             <option value="">请选择节点</option>
             {nodes.data.map((node) => (
               <option key={node.id} value={node.id}>
-                {node.alias} ({node.id})
+                {node.alias} · {node.host}:{node.sshPort} · {node.id}
               </option>
             ))}
           </select>
         </section>
       ) : null}
 
-      {selectedNode && !nodes.loading && !nodes.error ? coreServiceLogs : null}
-      {selectedNode && !nodes.loading && !nodes.error ? nodeRecovery : null}
-      {nodeDD ? <NodeDDPanel node={selectedNode && !nodes.loading && !nodes.error ? selectedNode : undefined} control={nodeDD} /> : null}
-
-      {selectedNode && !nodes.loading && !nodes.error && apt ? (
-        <section className="panel">
-          <h2>刷新 apt 索引</h2>
-          <p>{selectedNode.alias} · {selectedNode.id} · {selectedNode.host}:{selectedNode.sshPort}</p>
-          <p>显式刷新此节点的 apt 软件包索引。执行结果和警告见原任务；随后可手动 Refresh 读取内核列表。</p>
-          <button type="button" disabled={apt.pending} onClick={apt.onStart}>{apt.pending ? '正在提交…' : '刷新 apt 索引'}</button>
-          {apt.error ? <><ErrorBlock error={apt.error} title="未确认任务接受" /><p>结果可能未知；页面不会自动重发。请先检查原任务记录，再自行决定。</p></> : null}
-        </section>
-      ) : null}
-      {apt?.task ? <section className="panel"><p>任务已接受：{apt.task.node_id} · {apt.task.kind}</p><a href={`/tasks?task_id=${encodeURIComponent(apt.task.id)}`}>查看原任务 {apt.task.id}</a><p>接受不等于执行完成；任务中保留实际输出和结果。</p></section> : null}
-
-      {providerCleanup ? <ProviderCleanupPanel node={!nodes.loading && !nodes.error ? selectedNode : undefined} control={providerCleanup} /> : null}
-      {commandPresets}
-      {commandTemplates ? <CommandTemplatesPanel node={!nodes.loading && !nodes.error ? selectedNode : undefined} control={commandTemplates} /> : null}
-      {customCommand ? <CustomCommandPanel node={!nodes.loading && !nodes.error ? selectedNode : undefined} control={customCommand} /> : null}
-      {networkTuning ? <NetworkTuningPanel node={!nodes.loading && !nodes.error ? selectedNode : undefined} control={networkTuning} /> : null}
-      {routeTuning}
-      {upgrade ? <SystemUpgradePanel node={!nodes.loading && !nodes.error ? selectedNode : undefined} control={upgrade} /> : null}
-      {kernelDefault ? <KernelDefaultPanel node={!nodes.loading && !nodes.error ? selectedNode : undefined} state={kernelDefault.state} control={kernelDefault.control} /> : null}
-      {reboot ? <NodeRebootPanel node={!nodes.loading && !nodes.error ? selectedNode : undefined} control={reboot} /> : null}
-
-      {nodes.data && nodes.data.length > 0 && !selectedNodeId ? (
-        <EmptyState>请选择节点以查看可用内核。</EmptyState>
-      ) : null}
-
-      {selectedNodeId && kernels.loading ? (
-        <Spinner label="正在读取可用内核…" />
-      ) : null}
-      {selectedNodeId && kernels.error ? (
-        <ErrorBlock error={kernels.error} title="可用内核读取失败" />
-      ) : null}
-
-      {selectedNodeId && kernels.data && kernels.data.length === 0 ? (
-        <EmptyState>暂无可用内核。</EmptyState>
-      ) : null}
-
-      {selectedNodeId && selectedNode && kernels.data && kernels.data.length > 0 ? (
-        <section className="panel">
-          <div className="panel__head">
-            <h2>可用内核 · {selectedNode.alias}</h2>
-          </div>
-          <table className="kernel-table">
-            <thead>
-              <tr>
-                <th>名称</th>
-                <th>版本</th>
-                <th>架构</th>
-                {install ? <th>选择</th> : null}
-              </tr>
-            </thead>
-            <tbody>
-              {kernels.data.map((kernel) => (
-                <tr key={`${kernel.name}-${kernel.version}-${kernel.architecture}`}>
-                  <td className="mono">{kernel.name}</td>
-                  <td>{kernel.version}</td>
-                  <td>{kernel.architecture}</td>
-                  {install ? <td><button type="button" disabled={install.pending || kernels.loading || !!kernels.error || nodes.loading || !!nodes.error} onClick={() => install.onSelect(kernel)}>{install.selection === kernel ? '已选择' : '选择内核'}</button></td> : null}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </section>
-      ) : null}
-      {selectedNode && install?.selection && !kernels.loading && !kernels.error ? <section className="panel">
-        <h2>安装具体内核包</h2>
-        <p>{selectedNode.alias} · {selectedNode.id}</p>
-        <p className="mono">{install.selection.name} · {install.selection.version} · {install.selection.architecture}</p>
-        <button type="button" disabled={install.pending || nodes.loading || !!nodes.error} onClick={install.onReview}>核对安装影响</button>
-        {install.confirming ? <div role="dialog" aria-label="确认安装内核">
-          <p>目标：{selectedNode.id} · {install.selection.name} · {install.selection.version} · {install.selection.architecture}</p>
-          <p>将安装此精确版本及所需依赖，生成 initramfs 并执行 Debian 标准 hooks，启动菜单可能更新。安装不会自动改变当前运行内核。</p>
-          <button type="button" disabled={install.pending} onClick={install.onCancel}>取消</button>
-          <button type="button" disabled={install.pending || nodes.loading || !!nodes.error} onClick={install.onConfirm}>{install.pending ? '正在提交…' : '确认安装'}</button>
-        </div> : null}
+      {!operation && (selectedNode || !fixedNode) ? <section className="panel">
+        <h2>运维事项</h2>
+        <div className="system-operations">
+          {nodeOperations.filter(([key]) => selectedNode || key === 'commands').map(([key, label]) => (
+            <button key={key} type="button" onClick={() => onOperationChange(key)}>{label}</button>
+          ))}
+        </div>
       </section> : null}
-      {install?.error ? <section className="panel"><ErrorBlock error={install.error} title="未确认安装任务接受" /><p>结果可能未知；先查看任务记录，页面不会自动重发。</p></section> : null}
-      {install?.task ? <section className="panel"><p>任务已接受：{install.task.node_id} · {install.task.kind}</p><a href={`/tasks?task_id=${encodeURIComponent(install.task.id)}`}>查看原安装任务 {install.task.id}</a><p>接受不等于安装完成；以任务中的真实输出和 dpkg 安装观察为准。</p></section> : null}
+
+      {operation && !globalOperation ? <div className="system-operation">
+        <button type="button" onClick={() => onOperationChange(null)}>返回运维事项</button>
+
+        {operation === 'logs' ? coreServiceLogs : null}
+        {operation === 'node-recovery' ? nodeRecovery : null}
+        {operation === 'dd' && nodeDD ? <NodeDDPanel node={selectedNode} control={nodeDD} /> : null}
+        {operation === 'cleanup' && providerCleanup ? <ProviderCleanupPanel node={selectedNode} control={providerCleanup} /> : null}
+        {operation === 'commands' ? <>
+          {customCommand ? <CustomCommandPanel node={selectedNode} control={customCommand} /> : null}
+          {commandPresets}
+        </> : null}
+        {operation === 'templates' && commandTemplates ? <CommandTemplatesPanel node={selectedNode} control={commandTemplates} /> : null}
+        {operation === 'network' && networkTuning ? <NetworkTuningPanel node={selectedNode} control={networkTuning} /> : null}
+        {operation === 'upgrade' && upgrade ? <SystemUpgradePanel node={selectedNode} control={upgrade} /> : null}
+        {operation === 'kernel-default' && kernelDefault ? <KernelDefaultPanel node={selectedNode} state={kernelDefault.state} control={kernelDefault.control} /> : null}
+        {operation === 'reboot' && reboot ? <NodeRebootPanel node={selectedNode} control={reboot} /> : null}
+
+        {operation === 'apt' && selectedNode && apt ? (
+          <section className="panel">
+            <h2>刷新 apt 索引</h2>
+            <p>{selectedNode.alias} · {selectedNode.id} · {selectedNode.host}:{selectedNode.sshPort}</p>
+            <p>显式刷新此节点的 apt 软件包索引。执行结果和警告见原任务；随后可手动 Refresh 读取内核列表。</p>
+            <button type="button" disabled={apt.pending} onClick={apt.onStart}>{apt.pending ? '正在提交…' : '刷新 apt 索引'}</button>
+            {apt.error ? <><ErrorBlock error={apt.error} title="未确认任务接受" /><p>结果可能未知；页面不会自动重发。请先检查原任务记录，再自行决定。</p></> : null}
+          </section>
+        ) : null}
+        {operation === 'apt' && apt?.task ? <section className="panel"><p>任务已接受：{apt.task.node_id} · {apt.task.kind}</p><a href={`/tasks?task_id=${encodeURIComponent(apt.task.id)}`}>查看原任务 {apt.task.id}</a><p>接受不等于执行完成；任务中保留实际输出和结果。</p></section> : null}
+
+        {operation === 'kernel-install' ? <>
+          {selectedNodeId && kernels.loading ? (
+            <Spinner label="正在读取可用内核…" />
+          ) : null}
+          {selectedNodeId && kernels.error ? (
+            <ErrorBlock error={kernels.error} title="可用内核读取失败" />
+          ) : null}
+
+          {selectedNodeId && kernels.data && kernels.data.length === 0 ? (
+            <EmptyState>暂无可用内核。</EmptyState>
+          ) : null}
+
+          {selectedNodeId && selectedNode && kernels.data && kernels.data.length > 0 ? (
+            <section className="panel">
+              <div className="panel__head">
+                <h2>可用内核 · {selectedNode.alias}</h2>
+              </div>
+              <table className="kernel-table">
+                <thead>
+                  <tr>
+                    <th>名称</th>
+                    <th>版本</th>
+                    <th>架构</th>
+                    {install ? <th>选择</th> : null}
+                  </tr>
+                </thead>
+                <tbody>
+                  {kernels.data.map((kernel) => (
+                    <tr key={`${kernel.name}-${kernel.version}-${kernel.architecture}`}>
+                      <td className="mono">{kernel.name}</td>
+                      <td>{kernel.version}</td>
+                      <td>{kernel.architecture}</td>
+                      {install ? <td><button type="button" disabled={install.pending || kernels.loading || !!kernels.error || nodes.loading || !!nodes.error} onClick={() => install.onSelect(kernel)}>{install.selection === kernel ? '已选择' : '选择内核'}</button></td> : null}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </section>
+          ) : null}
+          {selectedNode && install?.selection && !kernels.loading && !kernels.error ? <section className="panel">
+            <h2>安装具体内核包</h2>
+            <p>{selectedNode.alias} · {selectedNode.id}</p>
+            <p className="mono">{install.selection.name} · {install.selection.version} · {install.selection.architecture}</p>
+            <button type="button" disabled={install.pending || nodes.loading || !!nodes.error} onClick={install.onReview}>核对安装影响</button>
+            {install.confirming ? <div role="dialog" aria-label="确认安装内核">
+              <p>目标：{selectedNode.alias} · {selectedNode.host}:{selectedNode.sshPort} · {selectedNode.id}</p>
+              <p>{install.selection.name} · {install.selection.version} · {install.selection.architecture}</p>
+              <p>将安装此精确版本及所需依赖，生成 initramfs 并执行 Debian 标准 hooks，启动菜单可能更新。安装不会自动改变当前运行内核。</p>
+              <button type="button" disabled={install.pending} onClick={install.onCancel}>取消</button>
+              <button type="button" disabled={install.pending || nodes.loading || !!nodes.error} onClick={install.onConfirm}>{install.pending ? '正在提交…' : '确认安装'}</button>
+            </div> : null}
+          </section> : null}
+          {install?.error ? <section className="panel"><ErrorBlock error={install.error} title="未确认安装任务接受" /><p>结果可能未知；先查看任务记录，页面不会自动重发。</p></section> : null}
+          {install?.task ? <section className="panel"><p>任务已接受：{install.task.node_id} · {install.task.kind}</p><a href={`/tasks?task_id=${encodeURIComponent(install.task.id)}`}>查看原安装任务 {install.task.id}</a><p>接受不等于安装完成；以任务中的真实输出和 dpkg 安装观察为准。</p></section> : null}
+        </> : null}
+      </div> : null}
     </div>
   );
 }
 
 export function SystemPage({ nodeId }: { nodeId?: string } = {}) {
   const client = useApiClient();
+  const [operation, setOperation] = useState<SystemOperation | null>(null);
+  const operationVersion = useRef(0);
+  const openVersion = operationVersion.current;
   const [refreshKey, setRefreshKey] = useState(0);
   const [routeConfirmationVersion, setRouteConfirmationVersion] = useState(0);
   const invalidateRouteConfirmation = () => setRouteConfirmationVersion(version => version + 1);
@@ -213,13 +255,16 @@ export function SystemPage({ nodeId }: { nodeId?: string } = {}) {
   const [selection, setSelection] = useState({ source: client, id: '' });
   const selectedNodeId = nodeId ?? (selection.source === client ? selection.id : '');
   const selectedNode = !nodes.loading && !nodes.error ? nodes.data?.find((n) => n.id === selectedNodeId) : undefined;
-  const kernels = useAvailableKernels(selectedNode?.id, refreshKey);
-  const kernelDefault = useKernelDefault(selectedNode?.id, refreshKey);
+  const kernels = useAvailableKernels(operation === 'kernel-install' ? selectedNode?.id : undefined, refreshKey);
+  const kernelDefault = useKernelDefault(operation === 'kernel-default' ? selectedNode?.id : undefined, refreshKey);
   const [aptState, setAptState] = useState<{ source: ApiClient; pending: boolean; error: ApiError | null; task: TaskRecord | null }>(() => ({ source: client, pending: false, error: null, task: null }));
   const current = useRef({ client, selectedNodeId, mounted: true, generation: 0 });
   if (current.current.client !== client || current.current.selectedNodeId !== selectedNodeId) {
     current.current = { client, selectedNodeId, mounted: true, generation: current.current.generation + 1 };
   }
+  const generation = current.current.generation;
+  const isOpen = (expected: SystemOperation) => current.current.mounted && current.current.client === client &&
+    current.current.generation === generation && operation === expected && operationVersion.current === openVersion;
   const [kernelSelection, setKernelSelection] = useState<{ generation: number; list: KernelPackage[] | null; value: KernelPackage; confirming: boolean } | null>(null);
   const [installState, setInstallState] = useState<{ source: ApiClient; error: ApiError | null; task: TaskRecord | null }>({ source: client, error: null, task: null });
   const selectedKernel = kernelSelection?.generation === current.current.generation && kernelSelection?.list === kernels.data && !kernels.loading && !kernels.error ? kernelSelection : null;
@@ -244,13 +289,14 @@ export function SystemPage({ nodeId }: { nodeId?: string } = {}) {
   upgradeCurrent.current = { selectedUpgrade, selectedNode };
   const [templateCatalog, setTemplateCatalog] = useState<{ source: ApiClient; templates: CommandTemplate[] | null; loading: boolean; error: ApiError | null }>({ source: client, templates: null, loading: true, error: null });
   useEffect(() => {
+    if (operation !== 'templates') return;
     let active = true;
     setTemplateCatalog({ source: client, templates: null, loading: true, error: null });
     void client.listCommandTemplates().then(result => {
       if (active) setTemplateCatalog({ source: client, templates: result.ok ? result.value : null, loading: false, error: result.ok ? null : result.error });
     });
     return () => { active = false; };
-  }, [client]);
+  }, [client, operation]);
   type TemplateForm = { generation: number; id: string; params: Record<string, string> };
   const [templateForm, setTemplateForm] = useState<TemplateForm>({ generation: 0, id: '', params: {} });
   const form = templateForm.generation === current.current.generation ? templateForm : { generation: current.current.generation, id: '', params: {} };
@@ -263,14 +309,17 @@ export function SystemPage({ nodeId }: { nodeId?: string } = {}) {
   templateContext.current = { source: client, node: selectedNode, list: nodes.data, generation: current.current.generation, form };
   const selectedTemplate = templateReview?.source === client && templateReview.node === selectedNode && templateReview.list === nodes.data && templateReview.generation === current.current.generation && templateReview.token === templateToken.current ? templateReview : null;
   const templateCurrent = useRef(selectedTemplate); templateCurrent.current = selectedTemplate;
+  const clearPrivateTemplate = () => {
+    if (templatePrivate.current) { delete templatePrivate.current.params.password; templatePrivate.current = null; }
+  };
   const invalidateTemplate = (clearSecret = true) => {
     templateToken.current += 1; templateCurrent.current = null; setTemplateReview(null);
-    if (templatePrivate.current) { delete templatePrivate.current.params.password; templatePrivate.current = null; }
+    clearPrivateTemplate();
     setTemplateState(s => ({ ...s, reading: false, error: null }));
     if (clearSecret) setTemplateForm(s => { const { password: _secret, ...params } = s.params; return { ...s, params }; });
   };
   useEffect(() => { invalidateTemplate(); setTemplateForm({ generation: current.current.generation, id: '', params: {} }); }, [client, selectedNode, nodes.data, nodes.loading, nodes.error]);
-  useEffect(() => () => { templateToken.current += 1; templateCurrent.current = null; if (templatePrivate.current) { delete templatePrivate.current.params.password; templatePrivate.current = null; } }, []);
+  useEffect(() => () => { templateToken.current += 1; templateCurrent.current = null; clearPrivateTemplate(); }, []);
   const [commandInput, setCommandInput] = useState({ generation: 0, value: '' });
   const command = commandInput.generation === current.current.generation ? commandInput.value : '';
   const [commandSelection, setCommandSelection] = useState<{ generation: number; source: ApiClient; node: NodeSummary; list: NodeSummary[]; command: string } | null>(null);
@@ -317,7 +366,7 @@ export function SystemPage({ nodeId }: { nodeId?: string } = {}) {
   ddCurrent.current = { selection: selectedDD, node: selectedNode, list: nodes.data };
   const invalidateDD = () => { ddReadToken.current += 1; ddCurrent.current.selection = null; setDDSelection(null); setDDReading(false); };
   useEffect(() => () => { ddReadToken.current += 1; ddCurrent.current.selection = null; }, []);
-  const invalidateReviewsForTemplateEdit = (clearTemplateSecret: boolean) => {
+  const invalidateNodeReviews = (clearTemplateSecret: boolean) => {
     invalidateCommand(clearTemplateSecret);
     invalidateTuning();
     invalidateCleanup();
@@ -332,8 +381,8 @@ export function SystemPage({ nodeId }: { nodeId?: string } = {}) {
     setDefaultSelection(selection => selection?.confirming ? { ...selection, confirming: false } : selection);
   };
   const pending = useRef(false);
-  const beginRecoveryRequest = () => {
-    if (!current.current.mounted || pending.current) return null;
+  const beginRecoveryRequest = (expected: 'controller-recovery' | 'node-recovery') => {
+    if (!isOpen(expected) || pending.current) return null;
     invalidateRouteConfirmation();
     pending.current = true;
     setAptState(s => ({ ...s, pending: true }));
@@ -343,13 +392,8 @@ export function SystemPage({ nodeId }: { nodeId?: string } = {}) {
     };
   };
   const beginRouteReview = () => {
-    if (!current.current.mounted || pending.current) return false;
-    invalidateTemplate();
-    invalidateCommand(); invalidateTuning(); invalidateCleanup(); invalidateDD();
-    setUpgradeSelection(null);
-    setKernelSelection(null);
-    setDefaultSelection(null);
-    setRebootSelection(null);
+    if (!isOpen('route-tuning') || pending.current) return false;
+    invalidateNodeReviews(true);
     return true;
   };
   const beginRouteRequest = () => {
@@ -363,9 +407,17 @@ export function SystemPage({ nodeId }: { nodeId?: string } = {}) {
   };
   useEffect(() => { current.current.mounted = true; return () => { current.current.mounted = false; }; }, []);
   const presetDeleteReview = useRef<CommandPresetDeleteReviewControl>(null);
+  const changeOperation = (next: SystemOperation | null) => {
+    if (next === operation) return;
+    operationVersion.current += 1;
+    invalidateRouteConfirmation();
+    invalidateNodeReviews(true);
+    presetDeleteReview.current?.cancelDeleteReview();
+    setOperation(next);
+  };
   const reviewTemplate = async () => {
     const template = templateCatalog.source === client ? templateCatalog.templates?.find(item => item.id === form.id) : undefined;
-    if (!current.current.mounted || pending.current || templateContext.current.form !== form || !selectedNode || !nodes.data || !template) return;
+    if (!isOpen('templates') || pending.current || templateContext.current.form !== form || !selectedNode || !nodes.data || !template) return;
     invalidateRouteConfirmation();
     presetDeleteReview.current?.cancelDeleteReview();
     invalidateCommand(); invalidateTuning(); invalidateCleanup(); invalidateDD();
@@ -400,7 +452,7 @@ export function SystemPage({ nodeId }: { nodeId?: string } = {}) {
   };
   const confirmTemplate = async () => {
     const review = selectedTemplate;
-    if (!current.current.mounted || !review || templateCurrent.current !== review || pending.current || current.current.client !== review.source || current.current.generation !== review.generation) return;
+    if (!isOpen('templates') || !review || templateCurrent.current !== review || pending.current || current.current.generation !== review.generation) return;
     pending.current = true; setAptState(s => ({ ...s, pending: true }));
     // Consume the confirmation before the POST; same-tick duplicates see the existing lock.
     const request: CommandTemplateInput = { template_version: review.input.template_version, params: { ...review.input.params } };
@@ -412,12 +464,12 @@ export function SystemPage({ nodeId }: { nodeId?: string } = {}) {
     pending.current = false;
     if (current.current.mounted) setAptState(s => ({ ...s, pending: false }));
     const now = templateContext.current;
-    if (!current.current.mounted || now.source !== review.source || now.node !== review.node || now.list !== review.list || now.generation !== review.generation) return;
+    if (!isOpen('templates') || now.source !== review.source || now.node !== review.node || now.list !== review.list || now.generation !== review.generation) return;
     const accepted = result.ok && result.value.node_id === review.node.id && result.value.kind === 'node.command.template' && result.value.status === 'queued';
     setTemplateState(s => ({ ...s, source: client, task: accepted ? result.value : s.task, error: result.ok ? accepted ? null : { phase: 'fetch', cause: 'invalid_response', message: 'Template Task response is invalid' } : result.error }));
   };
   const start = async () => {
-    if (!selectedNode || pending.current) return;
+    if (!isOpen('apt') || !selectedNode || pending.current) return;
     invalidateRouteConfirmation();
     pending.current = true;
     invalidateCommand(); invalidateTuning(); invalidateCleanup(); invalidateDD();
@@ -430,7 +482,7 @@ export function SystemPage({ nodeId }: { nodeId?: string } = {}) {
     setAptState({ source: client, pending: true, error: null, task: aptState.source === client ? aptState.task : null });
     const result = await client.runAptUpdate(target);
     pending.current = false;
-    if (!current.current.mounted || current.current.client !== client || current.current.generation !== generation) {
+    if (!isOpen('apt') || current.current.generation !== generation) {
       if (current.current.mounted) setAptState((s) => ({ ...s, pending: false }));
       return;
     }
@@ -438,7 +490,7 @@ export function SystemPage({ nodeId }: { nodeId?: string } = {}) {
     setAptState((s) => ({ source: client, pending: false, task: accepted ? result.value : s.task, error: result.ok ? accepted ? null : { phase: 'fetch', cause: 'invalid_response', message: 'APT 任务返回的数据无效' } : result.error }));
   };
   const confirmInstall = async () => {
-    if (!selectedNode || !selectedKernel?.confirming || installCurrent.current.selectedKernel !== selectedKernel || installCurrent.current.selectedNode !== selectedNode || pending.current) return;
+    if (!isOpen('kernel-install') || !selectedNode || !selectedKernel?.confirming || installCurrent.current.selectedKernel !== selectedKernel || installCurrent.current.selectedNode !== selectedNode || pending.current) return;
     invalidateRouteConfirmation();
     pending.current = true;
     invalidateCommand(); invalidateTuning(); invalidateCleanup(); invalidateDD();
@@ -458,7 +510,7 @@ export function SystemPage({ nodeId }: { nodeId?: string } = {}) {
     setKernelSelection((s) => s ? { ...s, confirming: false } : null);
   };
   const confirmDefault = async () => {
-    if (!selectedNode || !selectedDefault?.confirming || !selectedDefault.read.snapshot || defaultCurrent.current.selectedDefault !== selectedDefault || defaultCurrent.current.selectedNode !== selectedNode || pending.current) return;
+    if (!isOpen('kernel-default') || !selectedNode || !selectedDefault?.confirming || !selectedDefault.read.snapshot || defaultCurrent.current.selectedDefault !== selectedDefault || defaultCurrent.current.selectedNode !== selectedNode || pending.current) return;
     invalidateRouteConfirmation();
     pending.current = true;
     invalidateCommand(); invalidateTuning(); invalidateCleanup(); invalidateDD();
@@ -478,7 +530,7 @@ export function SystemPage({ nodeId }: { nodeId?: string } = {}) {
     setDefaultSelection(s => s ? { ...s, confirming: false } : null);
   };
   const confirmReboot = async () => {
-    if (!selectedNode || !selectedReboot || rebootCurrent.current.selectedReboot !== selectedReboot || rebootCurrent.current.selectedNode !== selectedNode || pending.current) return;
+    if (!isOpen('reboot') || !selectedNode || !selectedReboot || rebootCurrent.current.selectedReboot !== selectedReboot || rebootCurrent.current.selectedNode !== selectedNode || pending.current) return;
     invalidateRouteConfirmation();
     pending.current = true;
     invalidateCommand(); invalidateTuning(); invalidateCleanup(); invalidateDD();
@@ -499,7 +551,7 @@ export function SystemPage({ nodeId }: { nodeId?: string } = {}) {
   };
 
   const confirmUpgrade = async () => {
-    if (!selectedNode || !selectedUpgrade || upgradeCurrent.current.selectedUpgrade !== selectedUpgrade || upgradeCurrent.current.selectedNode !== selectedNode || pending.current) return;
+    if (!isOpen('upgrade') || !selectedNode || !selectedUpgrade || upgradeCurrent.current.selectedUpgrade !== selectedUpgrade || upgradeCurrent.current.selectedNode !== selectedNode || pending.current) return;
     invalidateRouteConfirmation();
     pending.current = true;
     invalidateCommand(); invalidateTuning(); invalidateCleanup(); invalidateDD();
@@ -520,7 +572,7 @@ export function SystemPage({ nodeId }: { nodeId?: string } = {}) {
   };
 
   const confirmCommand = async () => {
-    if (!current.current.mounted || !selectedCommand || commandCurrent.current !== selectedCommand || current.current.client !== selectedCommand.source || current.current.generation !== selectedCommand.generation || pending.current) return;
+    if (!isOpen('commands') || !selectedCommand || commandCurrent.current !== selectedCommand || current.current.generation !== selectedCommand.generation || pending.current) return;
     invalidateRouteConfirmation();
     pending.current = true;
     invalidateTemplate(); invalidateTuning(); invalidateCleanup(); invalidateDD();
@@ -538,7 +590,7 @@ export function SystemPage({ nodeId }: { nodeId?: string } = {}) {
   };
 
   const confirmTuning = async () => {
-    if (!current.current.mounted || !selectedTuning || tuningCurrent.current !== selectedTuning || current.current.client !== selectedTuning.source || current.current.generation !== selectedTuning.generation || pending.current) return;
+    if (!isOpen('network') || !selectedTuning || tuningCurrent.current !== selectedTuning || current.current.generation !== selectedTuning.generation || pending.current) return;
     invalidateRouteConfirmation();
     pending.current = true;
     invalidateCommand(); invalidateCleanup(); invalidateDD();
@@ -556,7 +608,7 @@ export function SystemPage({ nodeId }: { nodeId?: string } = {}) {
   };
 
   const prepareCleanup = async () => {
-    if (!current.current.mounted || pending.current || !selectedNode || !nodes.data) return;
+    if (!isOpen('cleanup') || pending.current || !selectedNode || !nodes.data) return;
     invalidateCleanup(); invalidateDD(); invalidateCommand(); invalidateTuning();
     setKernelSelection(null); setDefaultSelection(null); setRebootSelection(null); setUpgradeSelection(null);
     const generation = current.current.generation;
@@ -576,7 +628,7 @@ export function SystemPage({ nodeId }: { nodeId?: string } = {}) {
 
   const confirmCleanup = async () => {
     const review = selectedCleanup;
-    if (!current.current.mounted || !review?.confirming || review.plan.status !== 'ready' || !review.plan.snapshot || cleanupCurrent.current !== review || pending.current) return;
+    if (!isOpen('cleanup') || !review?.confirming || review.plan.status !== 'ready' || !review.plan.snapshot || cleanupCurrent.current !== review || pending.current) return;
     invalidateRouteConfirmation();
     pending.current = true;
     invalidateCommand(); invalidateTuning();
@@ -600,7 +652,7 @@ export function SystemPage({ nodeId }: { nodeId?: string } = {}) {
     setDDError(null);
   };
   const readDD = async () => {
-    if (pending.current || !selectedNode || !nodes.data || !ddFields.taskId) return;
+    if (!isOpen('dd') || pending.current || !selectedNode || !nodes.data || !ddFields.taskId) return;
     invalidateDD(); invalidateTemplate();
     const token = ddReadToken.current, generation = current.current.generation, target = selectedNode, list = nodes.data;
     setDDReading(true);
@@ -616,7 +668,7 @@ export function SystemPage({ nodeId }: { nodeId?: string } = {}) {
     }
   };
   const reviewDD = (resume: boolean) => {
-    if (pending.current || !selectedNode || !nodes.data) return;
+    if (!isOpen('dd') || pending.current || !selectedNode || !nodes.data) return;
     let review: NodeDDReview;
     if (resume) {
       const result = ddTask && readNodeDDResult(ddTask, selectedNode.id);
@@ -640,7 +692,7 @@ export function SystemPage({ nodeId }: { nodeId?: string } = {}) {
   };
   const confirmDD = async () => {
     const selected = selectedDD;
-    if (!current.current.mounted || !selected || ddCurrent.current.selection !== selected || current.current.client !== selected.source || current.current.generation !== selected.generation || pending.current) return;
+    if (!isOpen('dd') || !selected || ddCurrent.current.selection !== selected || current.current.generation !== selected.generation || pending.current) return;
     invalidateRouteConfirmation();
     pending.current = true;
     invalidateCommand(); invalidateTuning(); invalidateCleanup();
@@ -679,8 +731,10 @@ export function SystemPage({ nodeId }: { nodeId?: string } = {}) {
   return (
     <SystemPageView
       fixedNode={!!nodeId}
-      controllerRecovery={!nodeId && <ControllerRecoveryPanel pending={aptState.pending} beginRequest={beginRecoveryRequest} />}
-      nodeRecovery={selectedNode ? <NodeRecoveryPanel key={JSON.stringify([selectedNode.id, selectedNode.host, selectedNode.sshPort, selectedNode.credentialId, selectedNode.updatedAt])} node={selectedNode} pending={aptState.pending} beginRequest={beginRecoveryRequest} /> : null}
+      operation={operation}
+      onOperationChange={changeOperation}
+      controllerRecovery={!nodeId && <ControllerRecoveryPanel pending={aptState.pending} beginRequest={() => beginRecoveryRequest('controller-recovery')} />}
+      nodeRecovery={selectedNode ? <NodeRecoveryPanel key={JSON.stringify([selectedNode.id, selectedNode.host, selectedNode.sshPort, selectedNode.credentialId, selectedNode.updatedAt])} node={selectedNode} pending={aptState.pending} beginRequest={() => beginRecoveryRequest('node-recovery')} /> : null}
       coreServiceLogs={selectedNode ? <CoreServiceLogsPanel key={JSON.stringify(['core-service-logs', selectedNode.id, selectedNode.host, selectedNode.sshPort, selectedNode.credentialId, selectedNode.updatedAt])} node={selectedNode} client={client} /> : null}
       nodeDD={{ ...ddFields, release: ddRelease, pending: aptState.pending, reading: ddReading, review: selectedDD?.review ?? null, task: ddTask, error: ddError?.source === client && ddError.generation === current.current.generation ? ddError.error : null,
         onOS: osVersion => changeDD({ osVersion }), onDisk: disk => changeDD({ disk }), onRelease: release => changeDD({ release }), onCore: coreVersion => changeDD({ coreVersion }), onAPI: apiAddress => changeDD({ apiAddress }), onTaskID: taskId => changeDD({ taskId }, true), onWithoutBackup: withoutBackup => changeDD({ withoutBackup }),
@@ -688,8 +742,8 @@ export function SystemPage({ nodeId }: { nodeId?: string } = {}) {
       nodes={nodes}
       kernels={kernels}
       selectedNodeId={selectedNodeId}
-      onNodeChange={(id) => { current.current.generation += 1; invalidateCommand(); invalidateTuning(); invalidateCleanup(); invalidateDD(); setUpgradeSelection(null); setSelection({ source: client, id }); setKernelSelection(null); setDefaultSelection(null); setRebootSelection(null); setAptState((s) => ({ ...s, error: null })); setInstallState((s) => ({ ...s, error: null })); setDefaultTask(s => ({ ...s, error: null })); setRebootState(s => ({ ...s, error: null })); setTuningState(s => ({ ...s, error: null })); }}
-      onRefresh={() => { current.current.generation += 1; invalidateCommand(); invalidateTuning(); invalidateCleanup(); invalidateDD(); setUpgradeSelection(null); setKernelSelection(null); setDefaultSelection(null); setRebootSelection(null); setRefreshKey((current) => current + 1); }}
+      onNodeChange={(id) => { current.current.generation += 1; invalidateNodeReviews(true); presetDeleteReview.current?.cancelDeleteReview(); setSelection({ source: client, id }); setKernelSelection(null); setDefaultSelection(null); setAptState((s) => ({ ...s, error: null })); setInstallState((s) => ({ ...s, error: null })); setDefaultTask(s => ({ ...s, error: null })); setRebootState(s => ({ ...s, error: null })); setTuningState(s => ({ ...s, error: null })); }}
+      onRefresh={() => { current.current.generation += 1; invalidateNodeReviews(true); presetDeleteReview.current?.cancelDeleteReview(); setKernelSelection(null); setDefaultSelection(null); setRefreshKey((current) => current + 1); }}
       providerCleanup={{ services: cleanupServices, packages: cleanupPackages, reading: cleanupState.reading, pending: aptState.pending, plan: selectedCleanup?.plan ?? null, confirming: selectedCleanup?.confirming ?? false, error: cleanupState.source === client ? cleanupState.error : null, task: cleanupState.source === client ? cleanupState.task : null,
         onServices: value => { if (!pending.current) { invalidateCleanup(); invalidateDD(); invalidateTemplate(); setCleanupInput(s => ({ ...s, generation: current.current.generation, services: value })); } },
         onPackages: value => { if (!pending.current) { invalidateCleanup(); invalidateDD(); invalidateTemplate(); setCleanupInput(s => ({ ...s, generation: current.current.generation, packages: value })); } },
@@ -707,20 +761,20 @@ export function SystemPage({ nodeId }: { nodeId?: string } = {}) {
         review: selectedTemplate ? { target: selectedTemplate.target, preview: selectedTemplate.preview } : null,
         error: templateState.source === client ? templateState.error ?? templateCatalog.error : null, task: templateState.source === client ? templateState.task : null,
         onTemplate: id => {
-          if (current.current.mounted && templateContext.current.form === form && !pending.current) {
-            invalidateReviewsForTemplateEdit(true);
+          if (isOpen('templates') && templateContext.current.form === form && !pending.current) {
+            invalidateNodeReviews(true);
             setTemplateForm({ generation: current.current.generation, id, params: {} });
           }
         },
         onParam: (name, value) => {
-          if (current.current.mounted && templateContext.current.form === form && !pending.current) {
-            invalidateReviewsForTemplateEdit(false);
+          if (isOpen('templates') && templateContext.current.form === form && !pending.current) {
+            invalidateNodeReviews(false);
             setTemplateForm({ ...form, params: { ...form.params, [name]: value } });
           }
         },
         onReview: reviewTemplate, onCancel: () => { if (!pending.current) invalidateTemplate(); }, onConfirm: confirmTemplate }}
-      commandPresets={<CommandPresetsPanel deleteReviewRef={presetDeleteReview} onDeleteReview={() => invalidateTemplate()} onLoad={selectedNode && !aptState.pending ? value => {
-        if (current.current.mounted && current.current.client === client &&
+      commandPresets={<CommandPresetsPanel key={nodeId} deleteReviewRef={presetDeleteReview} onDeleteReview={() => invalidateCommand()} onLoad={selectedNode && !aptState.pending ? value => {
+        if (isOpen('commands') &&
             current.current.generation === loadGeneration && loadCurrent.current === loadTarget) {
           customCommand.onCommand(value);
         }
@@ -728,19 +782,19 @@ export function SystemPage({ nodeId }: { nodeId?: string } = {}) {
       upgrade={{ mode, pending: aptState.pending, confirming: selectedUpgrade !== null, error: upgradeState.source === client ? upgradeState.error : null, task: upgradeState.source === client ? upgradeState.task : null,
         onMode: value => { if (!pending.current) { invalidateCommand(); invalidateTuning(); invalidateCleanup(); invalidateDD(); setUpgradeMode({ generation: current.current.generation, mode: value }); setUpgradeSelection(null); } },
         onReview: () => { if (!pending.current && selectedNode && nodes.data && mode) { invalidateRouteConfirmation(); invalidateCommand(); invalidateTuning(); invalidateCleanup(); invalidateDD(); setKernelSelection(null); setDefaultSelection(null); setRebootSelection(null); setUpgradeSelection({ generation: current.current.generation, node: selectedNode, list: nodes.data, mode }); } },
-        onCancel: () => { setUpgradeSelection(null); invalidateCleanup(); invalidateDD(); }, onConfirm: confirmUpgrade }}
+        onCancel: () => { upgradeCurrent.current.selectedUpgrade = null; setUpgradeSelection(null); invalidateCleanup(); invalidateDD(); }, onConfirm: confirmUpgrade }}
       apt={{ pending: aptState.pending, error: aptState.source === client ? aptState.error : null, task: aptState.source === client ? aptState.task : null, onStart: start }}
       install={{ pending: aptState.pending, selection: selectedKernel?.value ?? null, confirming: selectedKernel?.confirming ?? false, error: installState.source === client ? installState.error : null, task: installState.source === client ? installState.task : null,
         onSelect: (value) => { if (!pending.current && kernels.data) { invalidateCommand(); invalidateTuning(); invalidateCleanup(); invalidateDD(); setKernelSelection({ generation: current.current.generation, list: kernels.data, value, confirming: false }); } },
         onReview: () => { if (!pending.current && selectedKernel) { invalidateRouteConfirmation(); invalidateCommand(); invalidateTuning(); invalidateCleanup(); invalidateDD(); setUpgradeSelection(null); setKernelSelection({ ...selectedKernel, confirming: true }); } },
-        onCancel: () => { setKernelSelection((s) => s ? { ...s, confirming: false } : null); invalidateCleanup(); invalidateDD(); }, onConfirm: confirmInstall }}
+        onCancel: () => { installCurrent.current.selectedKernel = null; setKernelSelection((s) => s ? { ...s, confirming: false } : null); invalidateCleanup(); invalidateDD(); }, onConfirm: confirmInstall }}
       kernelDefault={{ state: kernelDefault, control: { pending: aptState.pending, selection: selectedDefault?.value ?? null, confirming: selectedDefault?.confirming ?? false, error: defaultTask.source === client ? defaultTask.error : null, task: defaultTask.source === client ? defaultTask.task : null,
         onSelect: value => { if (!pending.current && kernelDefault.data?.status === 'ready' && kernelDefault.data.entries.includes(value)) { invalidateCommand(); invalidateTuning(); invalidateCleanup(); invalidateDD(); setDefaultSelection({ generation: current.current.generation, read: kernelDefault.data, value, confirming: false }); } },
         onReview: () => { if (!pending.current && selectedDefault) { invalidateRouteConfirmation(); invalidateCommand(); invalidateTuning(); invalidateCleanup(); invalidateDD(); setUpgradeSelection(null); setDefaultSelection({ ...selectedDefault, confirming: true }); } },
-        onCancel: () => { setDefaultSelection(s => s ? { ...s, confirming: false } : null); invalidateCleanup(); invalidateDD(); }, onConfirm: confirmDefault } }}
+        onCancel: () => { defaultCurrent.current.selectedDefault = null; setDefaultSelection(s => s ? { ...s, confirming: false } : null); invalidateCleanup(); invalidateDD(); }, onConfirm: confirmDefault } }}
       reboot={{ pending: aptState.pending, confirming: selectedReboot !== null, error: rebootState.source === client ? rebootState.error : null, task: rebootState.source === client ? rebootState.task : null,
         onReview: () => { if (!pending.current && selectedNode && nodes.data) { invalidateRouteConfirmation(); invalidateCommand(); invalidateTuning(); invalidateCleanup(); invalidateDD(); setUpgradeSelection(null); setKernelSelection(null); setDefaultSelection(null); setRebootSelection({ generation: current.current.generation, node: selectedNode, list: nodes.data }); } },
-        onCancel: () => { setRebootSelection(null); invalidateCleanup(); invalidateDD(); }, onConfirm: confirmReboot }}
+        onCancel: () => { rebootCurrent.current.selectedReboot = null; setRebootSelection(null); invalidateCleanup(); invalidateDD(); }, onConfirm: confirmReboot }}
     />
   );
 }
