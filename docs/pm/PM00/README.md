@@ -2,7 +2,7 @@
 
 ## 当前任务 · 全站中文中心单文件安装与发行 #2357
 
-PM00 集成绿联 NAS 的单 YAML 安装。内部候选 `ec78d87e` 已在绿联空项目实装，Docker 自动取固定包，另一台 LAN 设备已打开节点清单与接入页。全站页面整合后，PM00 用同一最终成品核空项目安装、原 `./data` 重建回访及公开下载字节，再交付新 alpha。当前公开可安装版本为 alpha.2。[任务与现场证据](https://github.com/wcyws/xui/issues/2357#issuecomment-7339499759) · [全站整合](https://github.com/wcyws/xui/issues/2341)
+公开版本 0.2.0-alpha.3 已在绿联官方 Docker 空项目导入单份中文 YAML 实装。另一台 LAN 设备直访节点页；沿用原 `./data` 重建后，在新浏览器重开原任务，并以保存的连接资料在同一台真实节点执行了第二条命令。此前的内部候选为 `ec78d87e`，旧 alpha.2 仍可下载。[下载 YAML](https://github.com/wcyws/xui/releases/download/0.2.0-alpha.3/docker-compose.yaml) · [安装与改址](CONTROLLER_DEPLOYMENT.md#绿联-nas-单文件安装) · [最终同版实证](https://github.com/wcyws/xui/issues/2357#issuecomment-7367240156)
 
 xnode-1 保留原受管身份。该机通过 DD 续行恢复，原中心已退出；PM 在独立串口和原管理钥均实登后，以现有来宾 SSH 策略脚本关闭密码登录。新连接仅提供公钥认证，原钥可用，原 Node、安装 Task、计划及试用保持。原中心页面处理 DD 来源的后续由公共节点工作区跟进。[原 DD 合同](https://github.com/wcyws/xui/issues/2184) · [节点工作区后续](https://github.com/wcyws/xui/issues/2342#issuecomment-7339287452)
 

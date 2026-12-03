@@ -21,6 +21,18 @@
 
 安装完成后可继续[接入和管理节点](#接入与管理节点)。中心使用与 NAS 各自独立的直连地址，建议从另一个局域网端点打开中心，Docker 宿主经 macvlan 父接口直访会受到网络隔离限制。
 
+### 0.2.0-alpha.3 实装与重建回访
+
+产品提交为 `245e2b19`，发行标签指向封装提交 `c5930f0b`。绿联 Docker 29.6.2、Compose 5.1.3 在空项目从公开地址取得预编译包。独立 LAN 浏览器直访容器，首页、JS 与 CSS 的字节均与发行包一致。[公开文件及 SHA-256](https://github.com/wcyws/xui/releases/tag/0.2.0-alpha.3)
+
+对已有 SSH 服务的真实节点，本次从「接入节点」选择「仅登记连接资料（不安装）」。在节点页测试 SSH，通过系统运维读取机器的 boot ID 后，在原项目目录执行：
+
+```sh
+docker compose -f docker-compose.yaml up -d --build --force-recreate
+```
+
+新容器沿用原数据库和配对密钥。新浏览器在同一节点重开原任务和输出，再用已保存凭据读取该机网卡 MAC，两次输出均与独立连接一致。本版实装覆盖到这两次真实远端操作；双核应用、代理收发和计量的既有实证覆盖 Xray 26.11.9 与 sing-box 1.14.6。现场临时项目已撤，默认地址供用户部署后访问。[实装、任务号与回收](https://github.com/wcyws/xui/issues/2357#issuecomment-7367240156) · [双核实证](https://github.com/wcyws/xui/issues/2271#issuecomment-7242938860)
+
 ### 中文界面内部候选的实装范围
 
 内部候选 `2357-ec78d87e` 已在绿联 UGOS Pro 的空项目按上述流程部署。Docker 29.6.2 / Compose 5.1.3 从带 SHA-256 的临时内网地址取得预编译包；运行中的 Controller 与候选程序逐字节核同。从独立 LAN 浏览器直访容器的 HTTP 80，看到了「节点清单」并打开「接入节点」，实际 JS 与 CSS 均与该版一致。现场项目及取件服务已撤，固定成品按摘要保留。本次安装覆盖当时的节点清单与接入页。[本次安装与字节记录](https://github.com/wcyws/xui/issues/2357#issuecomment-7339499759)
