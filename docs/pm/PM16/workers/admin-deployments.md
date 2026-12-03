@@ -32,3 +32,12 @@ W 可写 web/src/pages/DeploymentsPage.tsx、必要的直接部署专用 web/src
 1. 构建产品内嵌 SPA 与 Controller（仓库入口 `web/build-production.sh`），在独立中心选两台有不同地址、草稿业务端口与出站标签的持久节点。先记下两台节点 ID、预期内核/端口和原任务 ID 列表。保存中心草稿及各自额度。
 2. 1440 从公共「部署应用」选第一台；390 从另一台旧 `/deployments?node_id=…` 进入后切到第二台。点「核对下发配置」，用浏览器网络记录核对本次 GET 的节点、版本、完整 JSON 与预定业务字段。取消并比较前后任务 ID；切到另一台再回来应重新核对。
 3. 确认一次，比较 POST 地址和 JSON 体的 digest 与刚展示的 GET，保存原 202 ID。点击「刷新」和「查看原任务详情与日志」，展开「详细日志」，再从该节点部署结果重开同一 ID。换到另一台核历史范围；点持久运行确认核目标，沿运行总览的同名同地址卡检查实际代理。PM 用自己的现场输入独立对照修订、运行与代理收发。在复走冲突时先保存本次 review，再从独立会话改对应已存草稿，按原摘要确认并核 409 及零新增任务。
+
+## PM 独立验收
+
+PM 从固定公共页面 `5284179e` 构建正式内嵌中心，用自己的两个节点、独立身份、中心库和 SSH 管理钥验证。1440 从节点行「更多操作 → 部署应用」进入并切换目标，390 从原 node_id 深链进入真机。两宽核对各自不同的已保存配置、目标 ID、端口和 Xray 26.9.9，取消前后任务集合一致，零 POST。再次核对后每个目标确认一次，POST 体仅带该次响应的 digest。两宽均从受理链接及重开的同机历史进入同一原 Task，无横向溢出。最终 `1c3e5316` 还将策略来源提示连至对应机器，PM 独立执行部署组件及策略导航测试通过。[桌面核对](admin-deployments/desktop-review.png) · [390px 核对](admin-deployments/mobile-review.png)
+
+- 汀洲的回环 SSH 端点未监听。原 Task `01cfcfaf744182bf2c1612cf4a1de8d7` 停在 upload，传输 0 B。
+- 青岚为 xnode-1 上新初始化的独立身份 `2fc571a8491bd984d03658d6afca55fb`。原 Task `4a0e57a8b8c3a400638950f4f54b9a4b` 实际传输 5363 B、SSH 退出 0，终态 succeeded/applied。远端 inbox 的 core-config 与同次页面及 review JSON 完整结构相等，规范化内容 SHA-256 为 `41adcec1bc64e126dd372853bc1d72ec22cc06b4eed3aa8d4cdeef4558f0bff6`。原回执的 runningRevisionId、节点数据库 running_config、实际运行的 Xray 26.9.9、中心持久运行观察一并核实，修订为 `b7bcaf7bd42e87cf2b25598e52313de9`。
+- 中心用该修订、所选节点、inbound-1、同一客户端和 38681 端口，从 applied 导出 Xray JSON，中心观察为 observed_allow。官方 26.11.9 客户端经该入站访问受控 IPv6 目标，目标实收来宾 IPv6 来源与一次性请求，客户端收到含该请求正文的完整响应。第一次以私网 IPv4 为业务目的地址超时。沿公共页进入总览、选择相同身份和入口，固定 Google HTTPS 检查另得 failed / proxy_https_request_failed，结果携带同一修订与实际观察时间。
+- 原 /etc/xui、/var/lib/xui inode，Agent/Core 配置、两个程序和两份 unit 摘要已还原。新连接核原 Node、安装 Task/Plan、原运行修订 `495bd5a80d28b60c60450d80c8acc794`、SSH key-only、Agent 数据库及 Core 健康。三处原试用各 200；临时安装、监听及现场登录公钥已清除，authorized_keys 原摘要复原。现场已交还主管。完整原件在 PM 本次独立目录 deploy-6738，配对材料留受限原位。
