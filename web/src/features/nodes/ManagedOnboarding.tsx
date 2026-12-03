@@ -106,7 +106,7 @@ export function ManagedReceipt({ accepted, onTerminal }: { accepted: TaskRecord;
   return <section className="node-onboarding panel" aria-label="本次接入结果">
     <h2>{task.kind === 'node.onboard' ? '本次接入结果' : task.kind === 'node.onboard.download-recovery' ? '继续安装的结果' : '继续关闭密码登录的结果'}</h2>
     {task.kind === 'node.onboard' ? <p>显示此节点原接入任务的记录。再次提交同一目标只读取该任务。</p> :
-      typeof data.source_task === 'string' && <p>原接入任务 <Link state={{fleet:location.search}} to={`/tasks?task_id=${encodeURIComponent(data.source_task)}`}>{data.source_task}</Link></p>}
+      typeof data.source_task === 'string' && <p>{data.dd_installation ? 'DD 恢复任务' : '原接入任务'} <Link state={{fleet:location.search}} to={`/tasks?task_id=${encodeURIComponent(data.source_task)}`}>{data.source_task}</Link></p>}
     <p role="status">{phases[task.phase || 'queued'] ?? task.phase} · {stateLabel(task.status === 'success' ? 'succeeded' : task.status)}</p>
     <p>节点 {task.node_id} · <Link state={{fleet:location.search}} to={`/tasks?task_id=${encodeURIComponent(task.id)}`}>任务 {task.id}</Link></p>
     <dl>{Object.entries({ initial_login: '首次认证', key: '管理密钥', management: '管理环境', password: 'SSH 密码登录', recovery: '恢复检查' }).map(([field, label]) =>
@@ -190,7 +190,13 @@ export function SavedPasswordPolicy({ node, blocked, refreshKey, targetRevision,
   if (!state || !source) return null;
   return <section aria-label="原节点接入与密码登录">
     {state.original && <p>原接入任务 <Link state={{fleet:location.search}} to={`/tasks?task_id=${encodeURIComponent(state.original.id)}`}>{state.original.id}</Link> · {stateLabel(state.original.status === 'success' ? 'succeeded' : state.original.status)}</p>}
-    {state.managed && <p>管理安装任务 <Link state={{fleet:location.search}} to={`/tasks?task_id=${encodeURIComponent(state.managed.id)}`}>{state.managed.id}</Link></p>}
+    {state.managed && <p>{state.dd_installation ? 'DD 恢复任务' : '管理安装任务'} <Link state={{fleet:location.search}} to={`/tasks?task_id=${encodeURIComponent(state.managed.id)}`}>{state.managed.id}</Link></p>}
+    {state.dd_installation && <details><summary>核对 DD 安装来源</summary>
+      <p>原根任务 <Link state={{fleet:location.search}} to={`/tasks?task_id=${encodeURIComponent(state.dd_installation.root_task_id)}`}>{state.dd_installation.root_task_id}</Link></p>
+      {state.dd_installation.previous_task_id && <p>本次继续自 <Link state={{fleet:location.search}} to={`/tasks?task_id=${encodeURIComponent(state.dd_installation.previous_task_id)}`}>{state.dd_installation.previous_task_id}</Link></p>}
+      {state.dd_installation.attempt_task_id !== state.dd_installation.task_id && <p>管理安装执行任务 <Link state={{fleet:location.search}} to={`/tasks?task_id=${encodeURIComponent(state.dd_installation.attempt_task_id)}`}>{state.dd_installation.attempt_task_id}</Link></p>}
+      <p>安装归属 {state.dd_installation.task_id} · 计划 {state.dd_installation.plan_id}</p>
+    </details>}
     {state.download && <section aria-label="组件下载失败后的继续操作">
       <p>原接入的管理组件下载失败（download_failed），SSH 密码登录策略保持原值。</p>
       {state.download.reason && <p>{state.download.reason}</p>}

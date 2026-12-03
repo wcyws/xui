@@ -40,20 +40,22 @@ type OnboardingKey struct {
 }
 
 type OnboardingResult struct {
-	OriginalKey  *OnboardingKey          `json:"original_key,omitempty"`
-	Identity     *onboardingIdentity     `json:"ssh_identity,omitempty"`
-	AfterTask    string                  `json:"after_task,omitempty"`
-	SourceTask   string                  `json:"source_task,omitempty"`
-	Phase        string                  `json:"phase"`
-	LoginMethod  string                  `json:"login_method,omitempty"`
-	InitialLogin string                  `json:"initial_login"`
-	Key          string                  `json:"key"`
-	Password     string                  `json:"password"`
-	Management   string                  `json:"management"`
-	Recovery     string                  `json:"recovery"`
-	Detail       string                  `json:"detail,omitempty"`
-	Trust        *nodes.SSHTrustRequired `json:"trust_conflict,omitempty"`
-	Bootstrap    *Result                 `json:"bootstrap,omitempty"`
+	DD             *DDInstallation         `json:"dd_installation,omitempty"`
+	ObservedMarker *InstallationMarker     `json:"observed_marker,omitempty"`
+	OriginalKey    *OnboardingKey          `json:"original_key,omitempty"`
+	Identity       *onboardingIdentity     `json:"ssh_identity,omitempty"`
+	AfterTask      string                  `json:"after_task,omitempty"`
+	SourceTask     string                  `json:"source_task,omitempty"`
+	Phase          string                  `json:"phase"`
+	LoginMethod    string                  `json:"login_method,omitempty"`
+	InitialLogin   string                  `json:"initial_login"`
+	Key            string                  `json:"key"`
+	Password       string                  `json:"password"`
+	Management     string                  `json:"management"`
+	Recovery       string                  `json:"recovery"`
+	Detail         string                  `json:"detail,omitempty"`
+	Trust          *nodes.SSHTrustRequired `json:"trust_conflict,omitempty"`
+	Bootstrap      *Result                 `json:"bootstrap,omitempty"`
 }
 
 func NewOnboardingResult() OnboardingResult {

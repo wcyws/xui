@@ -100,6 +100,7 @@ export interface OnboardNodeInput {
 }
 
 export interface PasswordPolicyState {
+  dd_installation?: { attempt_task_id: string; root_task_id: string; previous_task_id?: string; node_id: string; task_id: string; plan_id: string };
   managed?: TaskRecord;
   download?: { target?: RecoveryTarget; reason?: string; latest?: TaskRecord };
   original: TaskRecord | null;

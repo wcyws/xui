@@ -21,10 +21,13 @@ import (
 	"testing"
 	"time"
 
+	"github.com/wcyws/xui/internal/contracts/command"
 	contracttask "github.com/wcyws/xui/internal/contracts/task"
 	"github.com/wcyws/xui/internal/controller/bootstrap"
 	"github.com/wcyws/xui/internal/controller/credentials"
+	"github.com/wcyws/xui/internal/controller/dd"
 	"github.com/wcyws/xui/internal/controller/httpapi"
+	"github.com/wcyws/xui/internal/node/install"
 
 	storecredentials "github.com/wcyws/xui/internal/controller/store/credentials"
 	"golang.org/x/crypto/ssh"
@@ -546,6 +549,11 @@ func TestOnboardHTTPPrivateKeyAndSavedCredential(t *testing.T) {
 // A saved manual installation has no node.onboard task. Revisit that same
 // node over three actual key-only connections without reloading SSH.
 func TestRevisitManagedKeyOnlyNode(t *testing.T) {
+	for _, source := range []string{"manual", "dd-resume", "dd-marker-mismatch"} {
+		t.Run(source, func(t *testing.T) { revisitManagedKeyOnlyNode(t, source) })
+	}
+}
+func revisitManagedKeyOnlyNode(t *testing.T, source string) {
 	ctx := t.Context()
 	deps, db, _, _, _ := buildControllerTestDependencies(t)
 	c, err := BuildController(deps)
@@ -566,11 +574,18 @@ func TestRevisitManagedKeyOnlyNode(t *testing.T) {
 	}
 	const planID = "original-managed-plan"
 	var nodeID, originalID string
+	markerRoot := t.TempDir()
+	if err := os.Mkdir(filepath.Join(markerRoot, "run"), 0755); err != nil {
+		t.Fatal(err)
+	}
 	var logins, checks atomic.Int32
 	peer := startCoreFixtureSSH(t, "", func(_ context.Context, cmd string, _ []byte) (string, []byte, int) {
 		switch {
 		case strings.HasPrefix(cmd, "/bin/sh -s -- managed-state "):
-			raw, _ := json.Marshal(map[string]string{"node_id": nodeID, "task_id": originalID, "plan_id": planID})
+			raw, err := os.ReadFile(filepath.Join(markerRoot, "var/lib/xui/bootstrap-input.json"))
+			if err != nil {
+				return "", nil, 1
+			}
 			return string(raw), nil, 0
 		case strings.HasPrefix(cmd, "/bin/sh -s -- check "):
 			checks.Add(1)
@@ -608,14 +623,54 @@ func TestRevisitManagedKeyOnlyNode(t *testing.T) {
 	// Existing persisted installation and trust from the same node.
 	originalID = "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
 	installation := bootstrap.Result{NodeID: nodeID, PlanID: planID, Phase: "completed", Outcome: "managed", Receipt: &bootstrap.Receipt{NodeID: nodeID, Outcome: "managed"}}
-	raw, err := json.Marshal(installation)
+	ts := time.Now().UTC().Format(time.RFC3339Nano)
+	insertTask := func(id, kind, status string, payload any, created string) {
+		t.Helper()
+		raw, err := json.Marshal(payload)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if _, err := db.Exec("INSERT INTO tasks(id,kind,node_id,payload,status,phase,progress,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?)", id, kind, nodeID, string(raw), status, "completed", 100, created, created); err != nil {
+			t.Fatal(err)
+		}
+	}
+	rootID := originalID
+	markerID := rootID
+	if source == "manual" {
+		insertTask(originalID, bootstrap.TaskKind, "success", installation, ts)
+	} else {
+		// Local public-result fixtures exercise HTTP wiring. The remote owner
+		// bytes come from the actual Node writer with an independent root.
+		originalID = "cccccccccccccccccccccccccccccccc"
+		old := time.Now().UTC().Add(-time.Hour).Format(time.RFC3339Nano)
+		insertTask("old-install", bootstrap.TaskKind, "success", installation, old)
+		insertTask("old-policy", bootstrap.PasswordPolicyKind, "success", bootstrap.OnboardingResult{SourceTask: "old-install"}, old)
+		r := dd.Result{NodeID: nodeID, RootTaskID: rootID, InstallationID: "local-installation",
+			Target: dd.Target{NodeID: nodeID, Endpoint: peer.listener.Addr().String(), CredentialID: saved.ID}, Management: dd.ManagementSummary{PlanID: planID},
+			Outcome: "failed", Phase: "wait-system"}
+		insertTask(rootID, dd.TaskKind, "failed", r, old)
+		r.PreviousTaskID, r.Outcome, r.Phase = rootID, "complete", "complete"
+		r.Attempts.Bootstrap = dd.Step{ID: rootID, Attempted: true, Completed: true}
+		r.Attempts.Restore = r.Attempts.Bootstrap
+		r.Bootstrap = &installation
+		if source == "dd-resume" {
+			r.Attempts.Bootstrap.Completed = false
+			r.Bootstrap = &bootstrap.Result{Outcome: "failed", Phase: "download"}
+			r.BootstrapContinuation = &dd.BootstrapContinuation{PreviousTaskID: rootID, Attempt: dd.Step{ID: originalID, Attempted: true, Completed: true}, Result: &installation}
+		}
+		r.FinalSystem = &dd.FinalSystem{NodeID: nodeID, InstallationID: r.InstallationID}
+		r.Restore = &dd.RestoreSummary{NodeID: nodeID, Outcome: "complete", Installed: &command.StateRestoreResult{NodeID: nodeID, RestoreID: rootID, Outcome: "complete"}}
+		r.Verification = &dd.Verification{RequestID: "local-observation"}
+		insertTask(originalID, dd.TaskKind, "success", r, ts)
+		if source == "dd-marker-mismatch" {
+			markerID = originalID
+		}
+	}
+	marker, err := install.BeginBootstrap(markerRoot, markerID, "", nodeID, planID)
 	if err != nil {
 		t.Fatal(err)
 	}
-	ts := time.Now().UTC().Format(time.RFC3339Nano)
-	if _, err := db.Exec("INSERT INTO tasks(id,kind,node_id,payload,status,phase,progress,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?)", originalID, bootstrap.TaskKind, nodeID, string(raw), "success", "completed", 100, ts, ts); err != nil {
-		t.Fatal(err)
-	}
+	marker.Close()
 	if _, err := db.Exec("INSERT INTO node_ssh_host_keys(node_id,algorithm,public_key,fingerprint,first_seen_at,updated_at,endpoint,confirmed,trust_version) VALUES(?,?,?,?,?,?,?,1,1)", nodeID, peer.hostKey.Type(), peer.hostKey.Marshal(), ssh.FingerprintSHA256(peer.hostKey), ts, ts, peer.listener.Addr().String()); err != nil {
 		t.Fatal(err)
 	}
@@ -623,19 +678,59 @@ func TestRevisitManagedKeyOnlyNode(t *testing.T) {
 	if state.Original != nil || state.Managed == nil || state.Managed.ID != originalID || !state.CanContinue || logins.Load() != 0 {
 		t.Fatal("managed source mismatch")
 	}
+	if source != "manual" {
+		if state.DD == nil || state.DD.TaskID != rootID || state.DD.PreviousTaskID != rootID || state.Latest != nil {
+			t.Fatal("DD source adopted stale policy or lost installation owner")
+		}
+		for _, stale := range []string{"old-policy", "old-install", rootID} {
+			call("POST", path, map[string]string{"after_task_id": stale}, 409, nil)
+		}
+	}
 	var accepted contracttask.Task
-	call("POST", path, map[string]string{"after_task_id": originalID}, 202, &accepted)
+	if module := os.Getenv("XUI_RECOVERY_PLAYWRIGHT"); source == "dd-resume" && module != "" {
+		dist, err := filepath.Abs("../../../web/dist")
+		if err != nil {
+			t.Fatal(err)
+		}
+		c.Services.SPA = http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			if r.URL.Path == "/nodes" || r.URL.Path == "/tasks" {
+				http.ServeFile(w, r, filepath.Join(dist, "index.html"))
+				return
+			}
+			http.FileServer(http.Dir(dist)).ServeHTTP(w, r)
+		})
+		server := httptest.NewServer(httpapi.BuildRouter(c.Services))
+		defer server.Close()
+		cmd := exec.CommandContext(ctx, "node", "../../../web/tests/dd-password-policy.browser.mjs", server.URL, module, nodeID, originalID, rootID, planID, "390")
+		if out, err := cmd.CombinedOutput(); err != nil {
+			t.Fatalf("browser: %v\n%s", err, out)
+		}
+		var fresh bootstrap.PasswordPolicyState
+		call("GET", path, nil, 200, &fresh)
+		if fresh.Latest == nil {
+			t.Fatal("missing browser submission")
+		}
+		accepted = *fresh.Latest
+	} else {
+		call("POST", path, map[string]string{"after_task_id": originalID}, 202, &accepted)
+	}
 	deadline := time.After(3 * time.Second)
 	for {
 		var task contracttask.Task
 		call("GET", "/api/v1/tasks/"+accepted.ID, nil, 200, &task)
 		if task.Status == contracttask.StatusFailed {
+			if source == "dd-marker-mismatch" && task.Phase == "policy_state" && logins.Load() == 1 && checks.Load() == 0 {
+				return
+			}
 			t.Fatalf("key-only revisit failed at %s", task.Phase)
 		}
 		if task.Status == "succeeded" { // public GET wire
 			var result bootstrap.OnboardingResult
 			if err := json.Unmarshal(task.Payload, &result); err != nil {
 				t.Fatal(err)
+			}
+			if source != "manual" && (source == "dd-marker-mismatch" || result.DD == nil || result.ObservedMarker == nil || result.ObservedMarker.TaskID != rootID || *result.ObservedMarker != result.DD.InstallationMarker) {
+				t.Fatal("accepted the wrong remote installation marker")
 			}
 			if task.NodeID == nil || *task.NodeID != nodeID || result.SourceTask != originalID || result.Password != "disabled" || result.Recovery != "verified" || result.Identity == nil || result.Key != "verified" || logins.Load() != 3 || checks.Load() != 2 {
 				t.Fatal("independent handshake or original task binding mismatch")

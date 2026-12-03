@@ -55,6 +55,7 @@ type Service struct {
 	onboardingCredentials *credentials.CredentialReader
 	onboardingAdmission   OnboardingAdmission
 	onboardingSSH         *sshtransport.ConnectionManager
+	ddRecovery            func(context.Context, string) (*DDRecoverySource, error)
 }
 
 func NewService(nodes NodeReader, resolver ReleaseResolver, transport CommandRunner, creator *tasks.TaskCreator, store TaskStore, dispatcher *tasks.Dispatcher) *Service {
