@@ -38,7 +38,7 @@ function PolicySaveGuidance({ result }: { result: PolicyNodeResult }) {
   if (receipt.saved && receipt.failure_phase === 'source' && receipt.execution === 'unavailable') {
     return <>
       <p>业务配置来源核对失败。</p>
-      <p>如果这个节点从未成功下发过业务配置，请在<Link to="/deployments">部署应用</Link>选择该节点，点击“下发已保存配置”。在“最近受理的任务”点击“刷新”查看应用结果，或到<Link to="/tasks">任务记录</Link>按同一任务 ID 核对。</p>
+      <p>如果这个节点从未成功下发过业务配置，请打开<Link to={'/deployments?node_id=' + encodeURIComponent(result.node_id)}>此节点的部署应用</Link>，核对机器、内核版本和最终配置，再点击“确认应用到此节点”。在“最近受理的任务”刷新结果、打开原任务详情与日志，也可到<Link to="/tasks">任务记录</Link>按同一任务 ID 查找。</p>
       <p>如果此前已成功下发，请先在<Link to="/tasks">任务记录</Link>核对该节点最近的部署结果和运行版本，再查看本次执行与恢复报告。</p>
     </>;
   }

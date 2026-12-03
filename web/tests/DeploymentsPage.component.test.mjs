@@ -24,7 +24,7 @@ try {
   const timestamp = '2026-10-03T01:02:03Z';
   const nodeId = 'node/alpha ?';
   const queuedTask = {
-    id: 'task/accepted ?', kind: 'opaque.kind', node_id: nodeId,
+    id: 'task/accepted ?', kind: 'node.push', node_id: nodeId,
     status: 'queued', phase: '', progress: 0,
     payload: { outcome: 'applied', arbitrary: ['preserve', null] },
     created_at: timestamp, updated_at: timestamp,
@@ -45,6 +45,9 @@ try {
   const envelope = (data) => ({ ok: true, request_id: 'request-success', data });
   const response = (body, status = 200) => new Response(JSON.stringify(body), { status });
   const calls = [];
+  const digest = 'a'.repeat(64);
+  let holdReview = false;
+  let releaseReview;
   let finishPush;
   let acceptedTask = queuedTask;
   let recentTasks = [appliedTask, queuedTask];
@@ -55,7 +58,15 @@ try {
   globalThis.fetch = async (path, options) => {
     calls.push([path, options]);
     if (path === '/api/v1/nodes') return response(envelope(nodes));
+    if (path.endsWith('/push/review')) {
+      if (holdReview) await new Promise(resolve => { releaseReview = resolve; });
+      const id = decodeURIComponent(path.split('/')[4]);
+      return response(envelope({ node_id: id, core_type: 'xray', target_version: '26.7.28', digest,
+        json: { target: id, counter: 9007199254740992 } }));
+    }
     if (options.method === 'POST') {
+      assert.equal(path, `/api/v1/nodes/${encodeURIComponent(rejectedPush ? nodeId : acceptedTask.node_id)}/push/confirm`);
+      assert.deepEqual(JSON.parse(options.body), { digest });
       if (failPush) throw new TypeError('lost response');
       if (rejectedPush) return response(rejectedPush, 503);
       return new Promise((resolve) => { finishPush = () => resolve(response(envelope(acceptedTask), 202)); });
@@ -100,48 +111,57 @@ try {
     await click('刷新');
   };
 
+  const prepare = () => click('核对下发配置');
+  const confirm = () => click('确认应用到此节点');
   await mount(restApiClient, `/deployments?node_id=${encodeURIComponent(nodeId)}`);
   assert.equal(select().props.value, nodeId);
-  assert.equal(button('下发已保存配置').props.disabled, false);
+  assert.equal(button('核对下发配置').props.disabled, false);
   assert.equal(calls.some(([, options]) => options.method === 'POST'), false);
   await act(async () => renderer.unmount());
   await mount(restApiClient, '/deployments?node_id=missing');
   assert.equal(select().props.value, '');
-  assert.equal(button('下发已保存配置').props.disabled, true);
+  assert.equal(button('核对下发配置'), undefined);
   assert.match(markup(), /不在当前已保存列表/);
   assert.equal(calls.some(([, options]) => options.method === 'POST'), false);
   await act(async () => renderer.unmount());
   calls.length = 0;
 
   await mount(restApiClient);
-  assert.match(markup(), /部署记录读取失败/);
+  assert.doesNotMatch(markup(), /部署记录读取失败/);
   assert.equal(link('任务记录').props.href, '/tasks');
   assert.equal(link(originalTaskLink), undefined);
-  assert.equal(button('下发已保存配置').props.disabled, true);
+  assert.equal(button('核对下发配置'), undefined);
   assert.deepEqual(calls, [['/api/v1/nodes', { method: 'GET' }]]);
   await act(async () => { select().props.onChange({ target: { value: nodeId } }); });
-  assert.equal(calls.length, 1);
-
+  const change = value => act(async () => { select().props.onChange({ target: { value } }); });
+  holdReview = true;
+  let oldReview;
+  await act(async () => { oldReview = button('核对下发配置').props.onClick(); });
+  await change('node-beta');
+  await change(nodeId);
+  await act(async () => { releaseReview(); await oldReview; });
+  assert.equal(button('确认应用到此节点'), undefined);
+  holdReview = false;
+  await prepare();
+  await click('取消下发');
+  assert.equal(calls.some(([, o]) => o.method === 'POST'), false);
+  await prepare();
   let pendingPush;
-  await act(async () => { pendingPush = button('下发已保存配置').props.onClick(); });
+  await act(async () => { pendingPush = button('确认应用到此节点').props.onClick(); });
   assert.match(markup(), /正在提交下发请求/);
-  assert.equal(button('下发已保存配置').props.disabled, true);
-  assert.equal(select().props.disabled, true);
-  assert.deepEqual(calls[1], [`/api/v1/nodes/${encodeURIComponent(nodeId)}/push`, {
-    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}',
-  }]);
+  assert.equal(button('确认应用到此节点').props.disabled, true);
   await act(async () => { finishPush(); await pendingPush; });
   assert.match(markup(), /下发请求已受理，尚未确认应用成功/);
   assert.doesNotMatch(markup(), /配置已应用/);
   assert.equal(link(originalTaskLink).props.href, `/tasks?task_id=${encodeURIComponent(queuedTask.id)}`);
-  assert.equal(calls.length, 2);
+  assert.equal(calls.filter(([, o]) => o.method === 'POST').length, 1);
   const fields = renderer.root.findAllByType('dt').map((entry) => entry.children.join(''));
   assert.deepEqual(fields, ['任务 ID', '类型', '节点 ID', '状态', '阶段', '进度', '创建时间', '更新时间', '任务数据']);
   assert.match(markup(), /opaque.kind|arbitrary/);
 
   // Selection cannot rebind an accepted Task or automatically read/Push.
   await act(async () => { select().props.onChange({ target: { value: 'node-beta' } }); });
-  assert.equal(calls.length, 2);
+  assert.equal(calls.filter(([, o]) => o.method === 'POST').length, 1);
   assert.equal(renderer.root.findAllByType('dd')[2].children.join(''), nodeId);
 
   await refresh({ ...queuedTask, status: 'succeeded', phase: 'verify' });
@@ -173,19 +193,20 @@ try {
   assert.doesNotMatch(markup(), /TASK_GET_FAILED|刷新失败/);
 
   failPush = true;
-  await click('下发已保存配置');
+  acceptedTask = latestTask;
+  await prepare();
+  await confirm();
   assert.match(markup(), /应用结果未知/);
   assert.match(markup(), /Push response is unreachable/);
   assert.doesNotMatch(markup(), /中心没有为这次请求创建下发任务/);
   assert.equal(calls.filter(([, options]) => options.method === 'POST').length, 2);
-  assert.equal(calls.filter(([, options]) => options.method === 'GET').length, 7);
-  assert.ok(calls.slice(2, -1).every(([path, options]) =>
-    path === `/api/v1/tasks/${encodeURIComponent(queuedTask.id)}` && JSON.stringify(options) === '{"method":"GET"}'));
+  assert.equal(calls.filter(([path]) => path === `/api/v1/tasks/${encodeURIComponent(queuedTask.id)}`).length, 6);
   assert.equal(link(originalTaskLink).props.href, `/tasks?task_id=${encodeURIComponent(queuedTask.id)}`);
 
   failPush = false;
   acceptedTask = latestTask;
-  await act(async () => { pendingPush = button('下发已保存配置').props.onClick(); });
+  await prepare();
+  await act(async () => { pendingPush = button('确认应用到此节点').props.onClick(); });
   assert.equal(link(originalTaskLink).props.href, `/tasks?task_id=${encodeURIComponent(queuedTask.id)}`);
   await act(async () => { finishPush(); await pendingPush; });
   assert.equal(link(originalTaskLink).props.href, latestTaskUrl);
@@ -198,8 +219,8 @@ try {
   await act(async () => { renderer.unmount(); });
 
   await mount(restApiClient);
-  assert.match(markup(), /部署记录读取失败/);
-  assert.match(markup(), /最近 20 条任务.*下发节点配置.*节点 ID 和时间.*任务 ID/);
+  assert.doesNotMatch(markup(), /部署记录读取失败/);
+  assert.equal(link('任务记录').props.href, '/tasks');
   assert.equal(link(originalTaskLink), undefined);
   await follow('任务记录');
   assert.match(markup(), /下发节点配置/);
@@ -214,9 +235,9 @@ try {
   assert.equal(button(latestTask.id), undefined);
   assert.equal(renderer.root.findByProps({ role: 'dialog' }).props['aria-label'], `任务详情 ${latestTask.id}`);
   const navigationCalls = calls.slice(navigationStart);
-  assert.equal(navigationCalls.length, 10);
+  assert.equal(navigationCalls.length, 13);
   assert.ok(navigationCalls.every(([, { method }]) => method === 'GET'));
-  assert.equal(navigationCalls.filter(([path]) => path === '/api/v1/nodes').length, 1);
+  assert.equal(navigationCalls.filter(([path]) => path === '/api/v1/nodes').length, 4);
   for (const readPath of ['/api/v1/tasks?limit=20', latestReadPath, latestEventsPath]) {
     assert.equal(navigationCalls.filter(([path]) => path === readPath).length, 3);
   }
@@ -225,7 +246,8 @@ try {
   const returnLabel = '返回该节点校验已保存草稿';
   rejectedPush = { ok: false, request_id: 'original-503', error: { code: 'UNAVAILABLE', message: '下发暂不可用' } };
   await mount(restApiClient, `/deployments?node_id=${encodeURIComponent(nodeId)}`);
-  await click('下发已保存配置');
+  await prepare();
+  await confirm();
   assert.match(markup(), /下发请求被拒绝.*original-503/);
   assert.doesNotMatch(markup(), /中心没有为这次请求创建下发任务/);
   assert.equal(link(returnLabel), undefined);
@@ -234,7 +256,8 @@ try {
     ...rejectedPush.error, details: { reason: 'sing_box_push_prerequisites' },
   } };
   const prerequisiteStart = calls.length;
-  await click('下发已保存配置');
+  await prepare();
+  await confirm();
   assert.match(markup(), /prerequisites-503.*中心没有为这次请求创建下发任务/);
   assert.equal(link(returnLabel).props.href, `/nodes/${encodeURIComponent(nodeId)}/xray`);
   await act(async () => { select().props.onChange({ target: { value: 'node-beta' } }); });
