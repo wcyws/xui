@@ -23,7 +23,7 @@ function NodeTool({view}: {view:'core' | 'system'}) {
   const node = list.data?.find(n => n.id === nodeId);
   return <>
     {node ? <NodeWorkspaceNav node={node} nodes={list.data ?? []} view={view} /> : <div className="panel"><Link to="/nodes">返回节点清单</Link><p>{list.error?.message ?? (list.loading ? '正在读取节点…' : '节点不存在')}</p></div>}
-    {node && (view === 'system' ? <SystemPage key={node.id} nodeId={node.id} /> : <XrayPage key={node.id} />)}
+    {node && (view === 'system' ? <SystemPage nodeId={node.id} /> : <XrayPage key={node.id} />)}
   </>;
 }
 

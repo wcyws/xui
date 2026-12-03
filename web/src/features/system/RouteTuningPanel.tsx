@@ -241,14 +241,21 @@ export function RouteTuningPanel({ client, nodes, pending, revision, confirmatio
   const shown = state?.scope === scope ? state : null;
   const reviewed = selection && selection.state === shown && selection.confirmationVersion === confirmationVersion ? selection : null;
   const restoreReview = restore?.scope === scope && restore.confirmationVersion === confirmationVersion ? restore : null;
+  const confirmation = useRef({ apply: reviewed, restore: restoreReview?.plan });
+  confirmation.current = { apply: reviewed, restore: restoreReview?.plan };
   const submittedNodes = submitted && submitted.state === shown ? submitted.nodes : new Set<string>();
+  const cancelApply = () => {
+    confirmation.current.apply = null;
+    setSelection(null);
+  };
   const invalidate = () => {
     request.current?.abort();
     setState(null);
-    setSelection(null);
+    cancelApply();
   };
   const invalidateRestore = () => {
     restoreRequest.current?.abort();
+    confirmation.current.restore = undefined;
     setRestore(null);
   };
   const putTask = (task: TaskRecord) => {
@@ -270,15 +277,15 @@ export function RouteTuningPanel({ client, nodes, pending, revision, confirmatio
     setSubmitError(null);
   };
   const submit = async (action: 'apply' | 'restore') => {
-    const apply = action === 'apply' && reviewed?.state.input && reviewed.state.plan
+    const apply = action === 'apply' && confirmation.current.apply === reviewed && reviewed?.state.input && reviewed.state.plan
       ? { node: reviewed.node, state: reviewed.state, input: reviewed.state.input, plan: reviewed.state.plan }
       : null;
-    const recovery = action === 'restore' ? restoreReview?.plan : undefined;
+    const recovery = action === 'restore' && confirmation.current.restore === restoreReview?.plan ? restoreReview?.plan : undefined;
     if (!apply && !recovery) return;
     const release = beginRequest();
     if (!release) return;
     setSubmitError(null);
-    setSelection(null);
+    cancelApply();
     invalidateRestore();
     if (apply) {
       setSubmitted({ state: apply.state, nodes: new Set([...submittedNodes, apply.node]) });
@@ -347,11 +354,11 @@ export function RouteTuningPanel({ client, nodes, pending, revision, confirmatio
         : '无法生成线路预览'
     } /> : null}
     {shown?.plan ? <RoutePreview plan={shown.plan} pending={pending} selected={reviewed?.node} submitted={submittedNodes}
-      onReview={checkApply} onReject={() => setSelection(null)} onConfirm={() => void submit('apply')} onCancel={invalidate} /> : null}
+      onReview={checkApply} onReject={cancelApply} onConfirm={() => void submit('apply')} onCancel={invalidate} /> : null}
     <form onChange={invalidateRestore} onSubmit={async event => {
       event.preventDefault();
       if (pending || !beginReview()) return;
-      setSelection(null);
+      cancelApply();
       setSubmitError(null);
       invalidateRestore();
       const fields = new FormData(event.currentTarget);

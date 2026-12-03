@@ -841,6 +841,20 @@ pre { max-width: 100%; overflow: auto; }
 .workspace-header nav a[aria-current] { color:var(--accent); border-bottom:2px solid currentColor; }
 .fleet-controls, .fleet-segments, .fleet-admission footer { display:flex; align-items:center; flex-wrap:wrap; gap:6px; }
 .workspace-target { display:flex; align-items:baseline; flex-wrap:wrap; gap:14px; }
+.system-scopes { display: flex; flex-wrap: wrap; gap: 8px; }
+.system-scopes button[aria-pressed="true"] { background: #e8f1ff; color: #1256b8; border-color: var(--accent); }
+.system-target { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.system-target label { font-weight: 600; }
+.system-operations { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 155px), 1fr)); gap: 8px; margin-top: 12px; }
+.system-operations button { min-height: 44px; text-align: start; }
+.system-operation { display: grid; gap: 12px; min-width: 0; }
+.system-operation > button { justify-self: start; }
+.system-workspace [role="dialog"] { margin-block-start: 14px; padding: 12px; border: 1px solid #a7babc; border-radius: var(--radius); }
+.system-workspace [role="dialog"] pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.system-workspace [role="dialog"] > button + button { margin-inline-start: 8px; }
+.system-workspace .controller-recovery-task { margin-top: 16px; }
+.system-workspace :is(.controller-recovery, .node-recovery) > label { display: block; margin-top: 14px; }
+.system-workspace :is(.controller-recovery, .node-recovery) > input[type="file"] { display: block; margin-bottom: 10px; }
 .node-picker { max-width:42rem; margin:12px 0; border:1px solid var(--border); border-radius:6px; padding:12px; }
 .node-picker h3 { margin:10px 0 0; background:var(--bg); padding:6px; font-size:.9rem; }
 .node-picker a { display:flex; align-items:center; flex-wrap:wrap; gap:8px; padding:8px 6px; border-bottom:1px solid var(--border); }

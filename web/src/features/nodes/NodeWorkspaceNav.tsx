@@ -19,7 +19,7 @@ export function NodeWorkspaceNav({ node, nodes, view }: {
       <button type="button" aria-expanded={picking} onClick={() => setPicking(!picking)}>切换节点</button>
     </div>
     <span className="mono">{node.host}:{node.sshPort}</span>
-    {picking && <NodePicker current={node.id} nodes={nodes} back={back} onClose={() => setPicking(false)} />}
+    {picking && <NodePicker current={node.id} nodes={nodes} back={back} view={view === 'system' ? 'system' : 'connection'} onClose={() => setPicking(false)} />}
     <nav aria-label={node.alias + '的节点操作'}>
       {([['connection','连接'], ['detail','运行确认'], ['core','内核配置与快速部署'], ['results','部署结果'], ['system','节点运维']] as const)
         .map(([key, label]) => <Link key={key} to={nodeWorkspaceUrl(node.id, key, back)} aria-current={view === key ? 'page' : undefined}>{label}</Link>)}

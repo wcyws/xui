@@ -39,12 +39,14 @@ try {
   ];
   const readyNodes = { loading: false, error: null, data: [node] };
   const readyKernels = { loading: false, error: null, data: kernels };
+  const onOperationChange = () => undefined;
 
   const readyMarkup = renderToStaticMarkup(
     React.createElement(SystemPageView, {
       nodes: readyNodes,
       kernels: readyKernels,
       selectedNodeId: node.id,
+      operation: 'kernel-install', onOperationChange,
       onNodeChange: () => undefined,
       onRefresh: () => undefined,
     }),
@@ -65,6 +67,7 @@ try {
       nodes: { loading: false, error: null, data: [] },
       kernels: { loading: false, error: null, data: null },
       selectedNodeId: '',
+      onOperationChange,
       onNodeChange: () => undefined,
       onRefresh: () => undefined,
     }),
@@ -77,6 +80,7 @@ try {
       nodes: readyNodes,
       kernels: { loading: true, error: null, data: null },
       selectedNodeId: node.id,
+      operation: 'kernel-install', onOperationChange,
       onNodeChange: () => undefined,
       onRefresh: () => undefined,
     }),
@@ -99,6 +103,7 @@ try {
         },
       },
       selectedNodeId: node.id,
+      operation: 'kernel-install', onOperationChange,
       onNodeChange: () => undefined,
       onRefresh: () => undefined,
     }),
@@ -125,6 +130,7 @@ try {
     watchTask: () => () => undefined,
   };
   const { act } = TestRenderer;
+  const findButton = (page, name) => page.root.findAllByType('button').find(b => b.children.join('') === name);
   const requests = [];
   let finishPost;
   const liveClient = { ...client, runAptUpdate: (id) => { requests.push(id); return new Promise((r) => { finishPost = r; }); } };
@@ -133,7 +139,13 @@ try {
   assert.equal(kernelCalls, 0);
   const select = () => renderer.root.findByProps({ id: 'system-node' });
   await act(async () => { select().props.onChange({ target: { value: node.id } }); });
-  const aptButton = () => renderer.root.findAllByType('button').find((b) => b.children.join('') === '刷新 apt 索引');
+  assert.equal(kernelCalls, 0, 'Choosing a machine alone does not read the kernel tools');
+  const open = async (name) => {
+    if (!findButton(renderer, name)) await act(async () => findButton(renderer, '返回运维事项').props.onClick());
+    await act(async () => findButton(renderer, name).props.onClick());
+  };
+  await open('刷新软件包索引');
+  const aptButton = () => findButton(renderer, '刷新 apt 索引');
   await act(async () => { aptButton().props.onClick(); aptButton().props.onClick(); });
   assert.deepEqual(requests, [node.id]);
   await act(async () => { select().props.onChange({ target: { value: '' } }); });
@@ -155,6 +167,7 @@ try {
       nodes: readyNodes,
       kernels: readyKernels,
       selectedNodeId: node.id,
+      operation: 'apt', onOperationChange,
       onNodeChange: () => undefined,
       onRefresh: () => undefined,
       apt: { pending: false, error: null, task: lateAptTask, onStart: () => undefined },
@@ -194,12 +207,21 @@ try {
   await act(async()=>{renderer=TestRenderer.create(React.createElement(ApiProvider,{client:installClient},React.createElement(SystemPage)))});
   const button=(name)=>renderer.root.findAllByType('button').find(b=>b.children.join('')===name);
   await act(async()=>{select().props.onChange({target:{value:node.id}})});
+  await open('安装内核');
   await act(async()=>{button('选择内核').props.onClick();button('核对安装影响')?.props.onClick()});
   await act(async()=>{button('核对安装影响').props.onClick()});
   assert.match(JSON.stringify(renderer.toJSON()),/initramfs.*hooks/);
   await act(async()=>{button('取消').props.onClick()});assert.equal(installs.length,0);
   await act(async()=>{button('核对安装影响').props.onClick()});
-  await act(async()=>{button('确认安装').props.onClick();button('确认安装').props.onClick();aptButton().props.onClick()});
+  const installConfirm = button('确认安装').props.onClick;
+  await act(async () => { button('返回运维事项').props.onClick(); installConfirm(); });
+  await open('安装内核');
+  assert.equal(button('确认安装'), undefined);
+  await act(async () => { await installConfirm(); });
+  assert.equal(installs.length, 0);
+  if (!button('核对安装影响')) await act(async()=>{button('选择内核').props.onClick()});
+  await act(async()=>{button('核对安装影响').props.onClick()});
+  await act(async()=>{button('确认安装').props.onClick();button('确认安装').props.onClick()});
   assert.deepEqual(installs,[{id:node.id,pkg:kernels[0]}]);assert.equal(renderer.root.findAllByType('button').filter(b=>b.children.join('')==='正在提交…').every(b=>b.props.disabled),true);
   await act(async()=>{select().props.onChange({target:{value:'node/beta'}});select().props.onChange({target:{value:node.id}})});
   await act(async()=>{resolveInstall({ok:true,value:{id:'old-install',node_id:node.id,kind:'node.kernel.install',status:'queued'}})});
@@ -226,6 +248,8 @@ try {
   await act(async()=>{renderer=TestRenderer.create(React.createElement(ApiProvider,{client:defaultClient},React.createElement(SystemPage)))});
   assert.deepEqual(reads,[]);
   await act(async()=>{select().props.onChange({target:{value:node.id}})});
+  assert.deepEqual(reads, []);
+  await open('默认启动内核');
   assert.deepEqual(reads,[node.id]);
   const chooseDefault=()=>renderer.root.findAllByType('button').filter(b=>['选择默认项','已选择默认项'].includes(b.children.join('')))[1].props.onClick();
   const reviewDefault=async()=>{await act(async()=>chooseDefault());await act(async()=>button('核对默认启动影响').props.onClick())};
@@ -244,7 +268,7 @@ try {
   await reviewDefault();assertDefaultDialog(defaultState(node.id));
   await act(async()=>button('取消').props.onClick());assert.equal(defaults.length,0);
   await act(async()=>button('核对默认启动影响').props.onClick());
-  await act(async()=>{button('确认设置默认内核').props.onClick();button('确认设置默认内核').props.onClick();aptButton().props.onClick()});
+  await act(async()=>{button('确认设置默认内核').props.onClick();button('确认设置默认内核').props.onClick()});
   assert.deepEqual(defaults,[{id:node.id,selection:{entry_id:older.entry_id,snapshot:'a'.repeat(64)}}]);
   assert.equal(button('刷新').props.disabled,undefined);
   await act(async()=>{select().props.onChange({target:{value:'node/beta'}});select().props.onChange({target:{value:node.id}})});
@@ -275,6 +299,7 @@ try {
   await act(async () => { renderer = TestRenderer.create(React.createElement(ApiProvider, { client: rebootClient }, React.createElement(SystemPage))); });
   assert.equal(button('核对重启影响'), undefined);
   await act(async () => select().props.onChange({ target: { value: node.id } }));
+  await open('重启节点');
   await act(async () => button('核对重启影响').props.onClick());
   const rebootDialog = () => renderer.root.findByProps({ role: 'dialog', 'aria-label': '确认重启节点' });
   assert.match(dialogText(rebootDialog()), /node\/alpha/);
@@ -290,10 +315,10 @@ try {
   await act(async () => staleConfirmation());
   assert.deepEqual(reboots, []);
   await act(async () => button('核对重启影响').props.onClick());
-  await act(async () => { button('确认重启节点').props.onClick(); button('确认重启节点').props.onClick(); aptButton().props.onClick(); });
+  await act(async () => { button('确认重启节点').props.onClick(); button('确认重启节点').props.onClick(); });
   assert.deepEqual(reboots, [node.id]);
   assert.equal(button('核对默认启动影响'), undefined);
-  assert.equal(button('选择内核').props.disabled, true);
+  assert.equal(button('选择内核'), undefined);
   assert.equal(renderer.root.findAllByType('button').filter(b => b.children.join('') === '正在提交…').every(b => b.props.disabled), true);
   await act(async () => settleReboot({ ok: true, value: { id: 'accepted-reboot', node_id: node.id, kind: 'node.reboot', status: 'queued' } }));
   assert.match(JSON.stringify(renderer.toJSON()), /tasks\?task_id=accepted-reboot/);
@@ -324,6 +349,7 @@ try {
   const upgradeClient = { ...defaultClient, runSystemUpgrade: (id, mode) => { upgrades.push({ id, mode }); return new Promise(resolve => { settleUpgrade = resolve; }); } };
   await act(async () => { renderer = TestRenderer.create(React.createElement(ApiProvider, { client: upgradeClient }, React.createElement(SystemPage))); });
   await act(async () => select().props.onChange({ target: { value: node.id } }));
+  await open('系统包升级');
   const modeSelect = () => renderer.root.findByProps({ id: 'system-upgrade-mode' });
   assert.equal(modeSelect().props.value, ''); assert.equal(button('核对升级影响').props.disabled, true);
   await act(async () => modeSelect().props.onChange({ target: { value: 'upgrade' } }));
@@ -337,8 +363,8 @@ try {
   await act(async () => modeSelect().props.onChange({ target: { value: 'dist-upgrade' } }));
   await act(async () => staleUpgrade()); assert.deepEqual(upgrades, []);
   await act(async () => button('核对升级影响').props.onClick()); assert.match(dialogText(upgradeDialog()), /可能安装新依赖或移除包/);
-  await act(async () => { button('确认升级系统包').props.onClick(); button('确认升级系统包').props.onClick(); aptButton().props.onClick(); });
-  assert.deepEqual(upgrades, [{ id: node.id, mode: 'dist-upgrade' }]); assert.equal(modeSelect().props.disabled, true); assert.equal(button('核对重启影响').props.disabled, true);
+  await act(async () => { button('确认升级系统包').props.onClick(); button('确认升级系统包').props.onClick(); });
+  assert.deepEqual(upgrades, [{ id: node.id, mode: 'dist-upgrade' }]); assert.equal(modeSelect().props.disabled, true); assert.equal(button('核对重启影响'), undefined);
   await act(async () => { select().props.onChange({ target: { value: 'node/beta' } }); select().props.onChange({ target: { value: node.id } }); });
   assert.equal(button('核对升级影响').props.disabled, true);
   await act(async () => settleUpgrade({ ok: true, value: { id: 'late-upgrade', kind: 'node.system.upgrade', node_id: node.id, status: 'queued' } }));
@@ -357,6 +383,7 @@ try {
     created_at: node.createdAt, updated_at: node.updatedAt };
   const commandClient = { ...upgradeClient, listCommandPresets: async () => ({ ok: true, value: [preset] }), runCustomCommand: (id, command) => { commands.push({ id, command }); return new Promise(resolve => { settleCommand = resolve; }); } };
   await act(async () => { renderer = TestRenderer.create(React.createElement(ApiProvider, { client: commandClient }, React.createElement(SystemPage))); });
+  await open('快捷命令与执行');
   const choosePreset = () => renderer.root.findByProps({ type: 'radio', name: 'command-preset' }).props.onChange();
   await act(async () => choosePreset());
   assert.equal(button('载入编辑框').props.disabled, true);
@@ -391,19 +418,21 @@ try {
   await act(async () => button('刷新').props.onClick()); await act(async () => staleCommand()); assert.deepEqual(commands, []);
   await act(async () => textarea().props.onChange({ target: { value: command } }));
   await act(async () => button('核对命令与影响').props.onClick()); staleCommand = button('确认执行命令').props.onClick;
+  await open('重启节点');
   await act(async () => button('核对重启影响').props.onClick()); await act(async () => staleCommand()); assert.deepEqual(commands, []);
   await act(async () => button('取消').props.onClick());
+  await open('快捷命令与执行');
+  await act(async () => choosePreset());
   await act(async () => button('核对命令与影响').props.onClick());
   const loadBeforeSubmit = button('载入编辑框').props.onClick;
   await act(async () => {
     button('确认执行命令').props.onClick();
     button('确认执行命令').props.onClick();
     loadBeforeSubmit();
-    aptButton().props.onClick();
   });
   assert.equal(button('载入编辑框').props.disabled, true);
   assert.equal(textarea().props.value, command);
-  assert.deepEqual(commands, [{ id: node.id, command }]); assert.equal(textarea().props.disabled, true); assert.equal(button('核对重启影响').props.disabled, true);
+  assert.deepEqual(commands, [{ id: node.id, command }]); assert.equal(textarea().props.disabled, true); assert.equal(button('核对重启影响'), undefined);
   await act(async () => settleCommand({ ok: true, value: { id: 'accepted-command', node_id: node.id, kind: 'node.custom.command', status: 'queued' } }));
   assert.match(JSON.stringify(renderer.toJSON()), /tasks\?task_id=accepted-command/);
   await act(async () => button('核对命令与影响').props.onClick());
@@ -431,7 +460,9 @@ try {
   await renderTuning();
   await act(async () => select().props.onChange({ target: { value: node.id } }));
   const presetSelect = () => renderer.root.findByProps({ id: 'network-tuning-preset' });
+  await open('单机网络调优');
   const reviewTuning = async () => {
+    if (!button('核对网络调优与影响')) await open('单机网络调优');
     await act(async () => presetSelect().props.onChange({ target: { value: 'bbr-fq-tfo' } }));
     await act(async () => button('核对网络调优与影响').props.onClick());
     return button('确认网络调优').props.onClick;
@@ -448,20 +479,20 @@ try {
   staleTuning = await reviewTuning();
   await act(async () => button('刷新').props.onClick()); await act(async () => staleTuning()); assert.equal(tunings.length, 0);
   for (const otherReview of [
-    async () => { await act(async () => button('核对重启影响').props.onClick()); },
-    async () => { await act(async () => modeSelect().props.onChange({ target: { value: 'upgrade' } })); await act(async () => button('核对升级影响').props.onClick()); },
-    async () => { await act(async () => textarea().props.onChange({ target: { value: command } })); await act(async () => button('核对命令与影响').props.onClick()); },
-    async () => { await act(async () => button('选择内核').props.onClick()); await act(async () => button('核对安装影响').props.onClick()); },
-    async () => { await act(async () => button('选择默认项').props.onClick()); await act(async () => button('核对默认启动影响').props.onClick()); },
+    async () => { await open('重启节点'); await act(async () => button('核对重启影响').props.onClick()); },
+    async () => { await open('系统包升级'); await act(async () => modeSelect().props.onChange({ target: { value: 'upgrade' } })); await act(async () => button('核对升级影响').props.onClick()); },
+    async () => { await open('快捷命令与执行'); await act(async () => textarea().props.onChange({ target: { value: command } })); await act(async () => button('核对命令与影响').props.onClick()); },
+    async () => { await open('安装内核'); await act(async () => button('选择内核').props.onClick()); await act(async () => button('核对安装影响').props.onClick()); },
+    async () => { await open('默认启动内核'); await act(async () => button('选择默认项').props.onClick()); await act(async () => button('核对默认启动影响').props.onClick()); },
   ]) {
     staleTuning = await reviewTuning(); await otherReview(); await act(async () => staleTuning()); assert.equal(tunings.length, 0);
   }
   for (const [prepare, name] of [
-    [async () => { await act(async () => button('选择内核').props.onClick()); await act(async () => button('核对安装影响').props.onClick()); }, '确认安装'],
-    [async () => { await act(async () => button('选择默认项').props.onClick()); await act(async () => button('核对默认启动影响').props.onClick()); }, '确认设置默认内核'],
-    [async () => act(async () => button('核对重启影响').props.onClick()), '确认重启节点'],
-    [async () => { await act(async () => modeSelect().props.onChange({ target: { value: 'upgrade' } })); await act(async () => button('核对升级影响').props.onClick()); }, '确认升级系统包'],
-    [async () => { await act(async () => textarea().props.onChange({ target: { value: command } })); await act(async () => button('核对命令与影响').props.onClick()); }, '确认执行命令'],
+    [async () => { await open('安装内核'); await act(async () => button('选择内核').props.onClick()); await act(async () => button('核对安装影响').props.onClick()); }, '确认安装'],
+    [async () => { await open('默认启动内核'); await act(async () => button('选择默认项').props.onClick()); await act(async () => button('核对默认启动影响').props.onClick()); }, '确认设置默认内核'],
+    [async () => { await open('重启节点'); await act(async () => button('核对重启影响').props.onClick()); }, '确认重启节点'],
+    [async () => { await open('系统包升级'); await act(async () => modeSelect().props.onChange({ target: { value: 'upgrade' } })); await act(async () => button('核对升级影响').props.onClick()); }, '确认升级系统包'],
+    [async () => { await open('快捷命令与执行'); await act(async () => textarea().props.onChange({ target: { value: command } })); await act(async () => button('核对命令与影响').props.onClick()); }, '确认执行命令'],
   ]) {
     await prepare();
     const previousConfirm = button(name).props.onClick;
@@ -470,10 +501,9 @@ try {
     assert.deepEqual([installs.length, defaults.length, reboots.length, upgrades.length, commands.length], counts, name);
   }
   await reviewTuning();
-  const staleApt = aptButton().props.onClick;
-  await act(async () => { button('确认网络调优').props.onClick(); button('确认网络调优').props.onClick(); staleApt(); });
+  await act(async () => { button('确认网络调优').props.onClick(); button('确认网络调优').props.onClick(); });
   assert.deepEqual(tunings, [{ id: node.id, preset: 'bbr-fq-tfo' }]);
-  for (const name of ['核对命令与影响', '核对升级影响', '核对重启影响', '选择内核', '选择默认项']) assert.equal(button(name)?.props.disabled, true, name);
+  for (const name of ['核对命令与影响', '核对升级影响', '核对重启影响', '选择内核', '选择默认项']) assert.equal(button(name), undefined, name);
   assert.ok(renderer.root.findAllByType('button').filter(b => b.children.join('') === '正在提交…').every(b => b.props.disabled));
   assert.equal(presetSelect().props.disabled, true);
   await act(async () => settleTuning({ ok: true, value: { id: 'accepted-tuning', kind: 'node.network.tuning', node_id: node.id, status: 'queued' } }));
@@ -511,9 +541,11 @@ try {
   });
   await act(async () => { renderer = TestRenderer.create(React.createElement(ApiProvider, { client: cleanupClient }, React.createElement(SystemPage))); });
   await act(async () => select().props.onChange({ target: { value: node.id } }));
+  await open('组件清理');
   const cleanupServiceInput = () => renderer.root.findByProps({ id: 'provider-cleanup-services' });
   const cleanupPackageInput = () => renderer.root.findByProps({ id: 'provider-cleanup-packages' });
   const beginRead = async () => {
+    if (!button('准备清理与读取影响')) await open('组件清理');
     await act(async () => { cleanupServiceInput().props.onChange({ target: { value: service } }); cleanupPackageInput().props.onChange({ target: { value: packageID.name + ':all' } }); });
     await act(async () => { button('准备清理与读取影响').props.onClick(); });
     return { settle: settleRead, read: cleanupReads.at(-1) };
@@ -521,7 +553,7 @@ try {
   const prepareCleanup = async () => { const r = await beginRead(); await act(async () => r.settle({ ok: true, value: readyCleanup(r.read.selection) })); };
   const reviewCleanup = async () => { await prepareCleanup(); await act(async () => button('核对清理与影响').props.onClick()); return button('确认停止与卸载').props.onClick; };
   let read = await beginRead();
-  assert.equal(aptButton().props.disabled, false, 'read GET must not hold the POST lock');
+  assert.equal(cleanupServiceInput().props.disabled, false, 'read GET must not hold the POST lock');
   assert.equal(read.read.signal.aborted, false);
   await act(async () => { cleanupServiceInput().props.onChange({ target: { value: 'other.service' } }); cleanupServiceInput().props.onChange({ target: { value: service } }); });
   assert.equal(read.read.signal.aborted, true);
@@ -545,23 +577,22 @@ try {
   await act(async () => button('取消').props.onClick()); await act(async () => staleCleanup()); assert.equal(cleanups.length, 0);
   staleCleanup = await reviewCleanup(); await prepareCleanup(); await act(async () => staleCleanup()); assert.equal(cleanups.length, 0, 'reprepare invalidates captured confirmation');
   for (const otherReview of [
-    async () => act(async () => button('核对重启影响').props.onClick()),
-    async () => { await act(async () => modeSelect().props.onChange({ target: { value: 'upgrade' } })); await act(async () => button('核对升级影响').props.onClick()); },
-    async () => { await act(async () => textarea().props.onChange({ target: { value: command } })); await act(async () => button('核对命令与影响').props.onClick()); },
-    async () => { await act(async () => presetSelect().props.onChange({ target: { value: 'bbr-fq-tfo' } })); await act(async () => button('核对网络调优与影响').props.onClick()); },
-    async () => { await act(async () => button('选择内核').props.onClick()); await act(async () => button('核对安装影响').props.onClick()); },
-    async () => { await act(async () => button('选择默认项').props.onClick()); await act(async () => button('核对默认启动影响').props.onClick()); },
+    async () => { await open('重启节点'); await act(async () => button('核对重启影响').props.onClick()); },
+    async () => { await open('系统包升级'); await act(async () => modeSelect().props.onChange({ target: { value: 'upgrade' } })); await act(async () => button('核对升级影响').props.onClick()); },
+    async () => { await open('快捷命令与执行'); await act(async () => textarea().props.onChange({ target: { value: command } })); await act(async () => button('核对命令与影响').props.onClick()); },
+    async () => { await open('单机网络调优'); await act(async () => presetSelect().props.onChange({ target: { value: 'bbr-fq-tfo' } })); await act(async () => button('核对网络调优与影响').props.onClick()); },
+    async () => { await open('安装内核'); await act(async () => button('选择内核').props.onClick()); await act(async () => button('核对安装影响').props.onClick()); },
+    async () => { await open('默认启动内核'); await act(async () => button('选择默认项').props.onClick()); await act(async () => button('核对默认启动影响').props.onClick()); },
   ]) {
     staleCleanup = await reviewCleanup(); await otherReview(); await act(async () => staleCleanup()); assert.equal(cleanups.length, 0);
   }
   await reviewCleanup();
   const noOtherWrites = [installs.length, defaults.length, reboots.length, upgrades.length, commands.length, tunings.length, requests.length];
-  const staleUpdate = aptButton().props.onClick;
-  await act(async () => { button('确认停止与卸载').props.onClick(); button('确认停止与卸载').props.onClick(); staleUpdate(); });
+  await act(async () => { button('确认停止与卸载').props.onClick(); button('确认停止与卸载').props.onClick(); });
   assert.deepEqual(cleanups, [{ id: node.id, request: { services: [service], packages: [packageID], snapshot: 'b'.repeat(64) } }]);
   assert.deepEqual([installs.length, defaults.length, reboots.length, upgrades.length, commands.length, tunings.length, requests.length], noOtherWrites);
   assert.ok(renderer.root.findAllByType('button').filter(b => b.children.join('') === '正在提交…').every(b => b.props.disabled));
-  for (const name of ['核对命令与影响', '核对升级影响', '核对重启影响', '核对网络调优与影响', '选择内核', '选择默认项']) assert.equal(button(name)?.props.disabled, true, name);
+  for (const name of ['核对命令与影响', '核对升级影响', '核对重启影响', '核对网络调优与影响', '选择内核', '选择默认项']) assert.equal(button(name), undefined, name);
   assert.equal(cleanupServiceInput().props.disabled, true); assert.equal(cleanupPackageInput().props.disabled, true);
   await act(async () => settleCleanup({ ok: true, value: { id: 'accepted-cleanup', node_id: node.id, kind: 'node.provider.cleanup', status: 'queued' } }));
   assert.match(JSON.stringify(renderer.toJSON()), /tasks\?task_id=accepted-cleanup/);
@@ -600,7 +631,8 @@ try {
     };
     const wrap = api => React.createElement(ApiProvider, { client: api }, React.createElement(SystemPage));
     const view = () => JSON.stringify(renderer.toJSON());
-    const sharedAptButton = () => button('刷新 apt 索引') ?? button('正在提交…');
+    const selectNode = value => act(async () => select().props.onChange({ target: { value } }));
+    const click = name => act(async () => { button(name).props.onClick(); });
     const fillDD = async () => {
       for (const [id, value] of [['dd-os', '13'], ['dd-disk', '/dev/vda'], ['dd-release', 'v0.1.5'], ['dd-core', '26.9.9'], ['dd-api', '127.0.0.1:10085']]) {
         await act(async () => renderer.root.findByProps({ id }).props.onChange({ target: { value } }));
@@ -608,65 +640,78 @@ try {
       await act(async () => button('核对重装影响').props.onClick());
     };
     await act(async () => { renderer = TestRenderer.create(wrap(source)); });
-    await act(async () => select().props.onChange({ target: { value: node.id } }));
+    await selectNode(node.id);
+    await open('刷新软件包索引');
+    const staleApt = aptButton().props.onClick;
+    await open('DD 重装');
     await fillDD();
+    const staleDD = button('确认 DD').props.onClick;
+    await open('节点备份与恢复');
     await act(async () => renderer.root.findByProps({ id: 'node-recovery-file' }).props.onChange({ target: { files: [file] } }));
-    const confirmBeforePreview = button('确认 DD').props.onClick;
-    const controllerBeforePreview = button('下载中心备份包').props.onClick;
-    const aptBeforePreview = sharedAptButton().props.onClick;
     await act(async () => {
       const preview = button('预检节点备份包').props.onClick;
-      preview(); preview(); controllerBeforePreview(); aptBeforePreview(); confirmBeforePreview();
+      preview(); preview(); staleApt(); staleDD();
     });
     assert.deepEqual(calls, { preview: 1, node: 0, controller: 0, apt: 0, dd: 0 }, 'same-tick contenders send zero API requests');
-    for (const name of ['下载中心备份包', '下载节点备份包']) assert.equal(button(name).props.disabled, true, name);
-    assert.equal(sharedAptButton().props.disabled, true);
-    await act(async () => button('取消节点预检').props.onClick());
+    assert.equal(button('下载节点备份包').props.disabled, true);
+    await click('取消节点预检');
     assert.equal(previewSignal.aborted, true);
-    await act(async () => { button('下载节点备份包').props.onClick(); controllerBeforePreview(); aptBeforePreview(); confirmBeforePreview(); });
-    await act(async () => select().props.onChange({ target: { value: 'node/beta' } }));
-    await act(async () => { button('下载节点备份包').props.onClick(); button('下载中心备份包').props.onClick(); sharedAptButton().props.onClick(); });
+    await selectNode('node/beta');
+    await click('下载节点备份包');
+    await click('中心备份与恢复');
+    assert.equal(button('下载中心备份包').props.disabled, true);
+    await click('下载中心备份包');
     assert.deepEqual(calls, { preview: 1, node: 0, controller: 0, apt: 0, dd: 0 }, 'Cancel and original Node panel unmount keep the unsettled request window');
     await act(async () => previewRequest.resolve(failure('late-node-preview')));
     assert.doesNotMatch(view(), /late-node-preview/);
-    assert.equal(button('下载节点备份包').props.disabled, false);
+    assert.equal(button('下载中心备份包').props.disabled, false);
 
-    await act(async () => select().props.onChange({ target: { value: node.id } }));
+    await click('节点运维');
+    await selectNode(node.id);
+    await open('DD 重装');
     await fillDD();
-    const confirm = button('确认 DD').props.onClick, nodeBeforeDD = button('下载节点备份包').props.onClick;
-    const controllerBeforeDD = button('下载中心备份包').props.onClick, aptBeforeDD = sharedAptButton().props.onClick;
-    await act(async () => { confirm(); confirm(); nodeBeforeDD(); controllerBeforeDD(); aptBeforeDD(); });
+    const confirm = button('确认 DD').props.onClick;
+    await act(async () => { confirm(); confirm(); });
+    await open('节点备份与恢复');
+    assert.equal(button('下载节点备份包').props.disabled, true);
+    await click('下载节点备份包');
+    await click('中心备份与恢复');
+    assert.equal(button('下载中心备份包').props.disabled, true);
+    await click('下载中心备份包');
     assert.deepEqual(calls, { preview: 1, node: 0, controller: 0, apt: 0, dd: 1 }, 'DD excludes both recovery consumers and the original System 操作');
-    for (const name of ['下载节点备份包', '下载中心备份包']) assert.equal(button(name).props.disabled, true, name);
-    assert.equal(sharedAptButton().props.disabled, true);
     await act(async () => ddRequest.resolve({ ok: true, value: ddTask }));
-    assert.match(view(), /shared-dd-accepted.*queued/);
-    assert.equal(button('下载节点备份包').props.disabled, false, 'a queued background Task does not retain the HTTP request window');
-    const nodeBeforeApt = button('下载节点备份包').props.onClick, controllerBeforeApt = button('下载中心备份包').props.onClick;
-    await act(async () => { sharedAptButton().props.onClick(); nodeBeforeApt(); controllerBeforeApt(); button('核对重装影响').props.onClick(); });
+    assert.doesNotMatch(view(), /shared-dd-accepted/);
+    assert.equal(button('下载中心备份包').props.disabled, false, 'a queued background Task does not retain the HTTP request window');
+    await click('节点运维');
+    await open('刷新软件包索引');
+    await click('刷新 apt 索引');
+    await open('节点备份与恢复');
+    assert.equal(button('下载节点备份包').props.disabled, true);
+    await click('下载节点备份包');
     assert.deepEqual(calls, { preview: 1, node: 0, controller: 0, apt: 1, dd: 1 }, 'the original System request excludes both panels and DD');
-    for (const name of ['下载节点备份包', '下载中心备份包', '核对重装影响']) assert.equal(button(name).props.disabled, true, name);
     await act(async () => aptRequest.resolve(failure('current-apt')));
-    await act(async () => button('下载节点备份包').props.onClick());
+    await click('下载节点备份包');
     assert.equal(calls.node, 1, 'the next real request is admitted after the Promise settles');
 
-    await act(async () => select().props.onChange({ target: { value: '' } }));
+    await selectNode('');
+    await click('中心备份与恢复');
     assert.equal(button('下载中心备份包').props.disabled, false, 'Controller recovery does not require a selected Node');
     await act(async () => { const download = button('下载中心备份包').props.onClick; download(); download(); });
     assert.equal(calls.controller, 1);
     await act(async () => renderer.update(wrap({ ...source })));
     await act(async () => renderer.update(wrap(source)));
     assert.equal(controllerSignal.aborted, true);
-    await act(async () => select().props.onChange({ target: { value: node.id } }));
-    await act(async () => {
-      button('下载中心备份包').props.onClick(); button('下载节点备份包').props.onClick(); sharedAptButton().props.onClick(); button('核对重装影响').props.onClick();
-    });
+    await click('下载中心备份包');
+    await click('节点运维');
+    await selectNode(node.id);
+    await open('节点备份与恢复');
+    await click('下载节点备份包');
     assert.deepEqual(calls, { preview: 1, node: 1, controller: 1, apt: 1, dd: 1 }, 'source ABA and a new Node choice do not release the original Controller Promise');
+    await click('中心备份与恢复');
     assert.equal(button('下载中心备份包').props.disabled, true);
     await act(async () => controllerRequest.resolve(failure('late-controller-download')));
     assert.doesNotMatch(view(), /late-controller-download/);
     assert.equal(button('下载中心备份包').props.disabled, false);
-    assert.equal(button('下载节点备份包').props.disabled, false);
     await act(async () => renderer.unmount());
     console.log('System request window: DD/recovery/System exclusion, Promise settle and late-result isolation verified.');
   }
