@@ -38,3 +38,13 @@ go test ./internal/controller/app -run 'TestRevisitManagedKeyOnlyNode|TestPasswo
 ```
 
 本任交回点为提交此接线及浏览器材料，产品代码单写交回 PM16-2342。现场自有恢复、双宽独验、集成及验收由 PM 接续，最终同版安装和发行归 #2357。
+
+## PM 独立实机验收
+
+在新中心和新配对上，从现有节点清单选择本次接入的 Node `b177c4401a2e01b7c7669e1722dc2821`。原机外关机快照已实际还原、冷启和复连。以本次管理钥进行正式安装，安装 Task `827d4903b9672f34dd14f9605b002669`、远端标记与生产计划相符。新库首次 Push 缺节点额度策略，返回 NOT_FOUND；设置本场节点及成员策略后重新核对再提交，原 Push `a2f69653d2fadbaf4f49e31a3b4bf421` 已应用修订 `ef6e887cf0e198b4c7b08a100568d237`。[取件与原中心输入](https://github.com/wcyws/xui/issues/2370#issuecomment-7366156895)
+
+在中文「DD 重装」核对唯一启动盘 /dev/vda、Debian 12、Xray 26.11.9 和节点发行 v0.1.7-pm07.3。取消产生零次提交；明确确认一次，根 Task `0d7c1d551372b4c384c9d8cf35ee57b0` 完成备份、最终冻结、准备和重启，因 SSH 主机身份变化实际停在 40%。保留原失败及安装器阶段的 409。机外在最终持久根读取 Debian 12.15、boot `2fbbc8f0-8987-4a1b-8f31-1519ec5aa7bc`、安装 ID `53b4f3a4e03320d35c561510f9c09dcd`、同 Node 和最终主机公钥。PM 独立固定公钥复连，从该节点页核对最终四字段并确认，再新建 SSH 测试成功。回到原根显式继续一次，得到 `cd59e5590e2b2e834d1119134d782dc2`，最终 complete/100；六阶段完成，恢复回执和独立运行观察对应原业务修订。[原 DD 实况](https://github.com/wcyws/xui/issues/2370#issuecomment-7366596359)
+
+从节点清单点回这台机器，展开「核对 DD 安装来源」。成功来源为续 Task，远端实际安装标记的 Task 为原 DD 根，计划为 `27d20bc725fbf6f950134ba470d92419b24f67f7bba000595d637f864ff6df55`。1440px 明确执行一次，策略 Task `cce51d7da34424b427e7aed202eed552` 返回 succeeded/100，持久回执保存源续 Task 及实读的 Node/安装 Task/Plan，管理钥与恢复检查均 verified、密码 disabled。1440px 和 390px 新浏览器各从节点清单重开该机及原策略 Task，实际显示和 GET 回执一致，两次只读均为零策略提交。[桌面核对](admin-dd-revisit/desktop-source.png) · [手机重开](admin-dd-revisit/mobile-result.png)
+
+本场安装器按管理公钥安装，最终系统原已仅允许公钥。产品完成已存管理钥和恢复会话检查、独立新连接读回。PM 另以该钥新连接为 UID 0，核 sshd 实际配置公钥 yes、密码和键盘交互 no；禁用公钥的独立连接被拒，服务器仅提供 publickey。已启用口令时的收紧沿用原策略执行器及既有验收。本场实际验证的行为是已仅密钥的 DD 节点回访。机外 VMM 与冷快照归主管，真实来宾验证于本次检查后交回。
