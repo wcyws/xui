@@ -7,6 +7,28 @@ import { stateLabel } from '../../components/taskLabels';
 import { CertificateObservation } from './CertificateObservation';
 import type { CertificateHostname, CertificateProfile } from './types';
 
+function operationOutcome(task: TaskRecord) {
+  if (task.status === 'queued' || task.status === 'running') return '尚未确定';
+  const payload = task.payload;
+  const outcome = payload && typeof payload === 'object' && 'outcome' in payload ? payload.outcome : null;
+  switch (outcome) {
+    case 'success': return '已完成';
+    case 'skipped': return '已跳过';
+    case 'failed': return '失败';
+    case 'unknown': return '未知';
+    default: return '未取得';
+  }
+}
+
+function certificatePhase(phase: string) {
+  switch (phase) {
+    case 'policy': return '发送策略';
+    case 'issue': return '签发';
+    case 'renew': return '强制续签';
+    default: return stateLabel(phase);
+  }
+}
+
 export function CertificateDetails({ client, node, hostname, profile, requestPending, onRequestPending }: {
   client: ApiClient;
   node: NodeSummary;
@@ -82,7 +104,11 @@ export function CertificateDetails({ client, node, hostname, profile, requestPen
       {submitting && <Spinner label={submitting} />}
       {error && <ErrorBlock error={error} />}
       {admission && task && <section className="cert-receipt" aria-label="已受理的任务">
-        <p role="status">任务已受理 · {stateLabel(task.status)} · {stateLabel(task.phase)}</p>
+        <dl className="kv cert-facts" role="status">
+          <dt>任务状态</dt><dd>{stateLabel(task.status)}</dd>
+          <dt>本次办理结果</dt><dd>{operationOutcome(task)}</dd>
+          {task.phase && <><dt>任务阶段</dt><dd>{certificatePhase(task.phase)}</dd></>}
+        </dl>
         <p className="mono">{admission.id}</p>
         <div className="cert-actions">
           <Link to={`/tasks?task_id=${encodeURIComponent(admission.id)}`}>查看原任务详情与日志</Link>
