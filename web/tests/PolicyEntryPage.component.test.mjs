@@ -22,6 +22,7 @@ try {
   const identity = { id: 'client', name: 'Client', email: 'display@example.test', vless_uuid: 'fixture', hy2_auth: 'fixture', xray_user_stat_identity: 'stat', created_at: timestamp, updated_at: timestamp };
   // Constructed REST replies for the normal pages. No Controller or Node runs in this test.
   const policyId = 'a'.repeat(64);
+  const reviewDigest = 'b'.repeat(64);
   const syncError = { code: 'traffic.policy_sync_failed', message: 'policy synchronization failed' };
   const sourceReceipt = (nodeId) => ({
     node_id: nodeId, policy_id: policyId, saved: true, applicability: 'unknown', execution: 'unavailable',
@@ -73,7 +74,14 @@ try {
       automaticRead = response(policy);
       return response({ saved: true, policy, sync: bSync, ...(bSync.failure_phase ? { sync_error: syncError } : {}) });
     }
-    if (options.method === 'POST' && path === '/api/v1/nodes/two/push') return response(acceptedTask, 202);
+    if (options.method === 'GET' && path === '/api/v1/tasks?limit=20') return response([]);
+    if (options.method === 'GET' && path === '/api/v1/nodes/two/push/review') {
+      return response({ node_id: 'two', core_type: 'xray', target_version: '26.7.28', json: { inbounds: [] }, digest: reviewDigest });
+    }
+    if (options.method === 'POST' && path === '/api/v1/nodes/two/push/confirm') {
+      assert.deepEqual(JSON.parse(options.body), { digest: reviewDigest });
+      return response(acceptedTask, 202);
+    }
     if (options.method === 'GET' && path === '/api/v1/tasks/accepted-task') return response({ ...acceptedTask, status: 'succeeded', phase: 'applied', progress: 100 });
     throw new Error(`unexpected ${path}`);
   };
@@ -92,11 +100,11 @@ try {
   const result = () => field('策略同步结果');
   const row = (nodeId) => result().findAllByType('li').find((entry) => content(entry.findByType('strong')) === nodeId);
   const links = (entry) => entry.findAllByType('a').map((link) => link.props.href);
-  const expectSourceGuidance = (entry) => {
+  const expectSourceGuidance = (entry, nodeId) => {
     assert.match(content(entry), /业务配置来源核对失败/);
-    assert.match(content(entry), /如果这个节点从未成功下发过业务配置.*部署应用.*选择该节点.*下发已保存配置.*刷新.*同一任务 ID/);
+    assert.match(content(entry), /如果这个节点从未成功下发过业务配置.*部署应用.*核对机器、内核版本和最终配置.*确认应用到此节点.*刷新.*原任务详情与日志/);
     assert.match(content(entry), /如果此前已成功下发.*任务记录.*部署结果和运行版本.*本次执行与恢复报告/);
-    assert.deepEqual(links(entry), ['/deployments', '/tasks', '/tasks']);
+    assert.deepEqual(links(entry), ['/deployments?node_id=' + nodeId, '/tasks', '/tasks']);
     assert.doesNotMatch(content(entry), /测试 SSH 连接/);
   };
   const change = async (label, value) => act(async () => field(label).props.onChange({ target: { value } }));
@@ -114,7 +122,7 @@ try {
   assert.match(text(), /中心已保存/);
   assert.match(content(row('one')), /节点 已保存 · 适用：未知 · 执行：不可用.*失败阶段：核对业务配置来源.*policy\.transport_failed/s);
   assert.match(content(result()), /traffic\.policy_sync_failed/);
-  expectSourceGuidance(row('one'));
+  expectSourceGuidance(row('one'), 'one');
   await change('节点额度 A（字节）', '9223372036854775807');
   assert.doesNotMatch(text(), /中心已保存/);
   expectedAPatch = aPatch;
@@ -172,7 +180,7 @@ try {
   await submit('保存客户端额度 B');
   assert.match(content(result()), /中心已保存额度 B.*traffic\.policy_sync_failed.*同步失败阶段：同步客户端资格到节点/);
   assert.match(content(row('two')), /节点 已保存客户端资格.*执行：不可用.*eligibility\.transport_failed/s);
-  expectSourceGuidance(row('two'));
+  expectSourceGuidance(row('two'), 'two');
   assert.match(content(row('one')), /节点 已保存客户端资格.*本次限制执行完成/);
   assert.deepEqual(links(row('one')), []);
   assert.match(content(row('partial-node')), /执行：部分完成.*失败阶段：恢复运行配置.*eligibility\.transport_failed.*请核对该节点的失败阶段/s);
@@ -189,18 +197,19 @@ try {
   assert.equal(calls.filter(([path, options]) => options.method === 'PATCH' && path.includes('/clients/')).length, 3);
   assert.ok(calls.every(([, options]) => options.method !== 'POST'));
   const beforeNavigation = calls.length;
-  const deploymentLink = row('two').findByProps({ href: '/deployments' });
+  const deploymentLink = row('two').findByProps({ href: '/deployments?node_id=two' });
   await act(async () => deploymentLink.props.onClick({ button: 0, preventDefault() {} }));
   const selector = renderer.root.findByProps({ id: 'deployment-node' });
-  assert.equal(selector.props.value, '');
-  assert.equal(button('下发已保存配置').props.disabled, true);
-  await act(async () => selector.props.onChange({ target: { value: 'two' } }));
-  assert.deepEqual(calls.slice(beforeNavigation).map(([path, options]) => [options.method, path]), [['GET', '/api/v1/nodes']]);
-  await act(async () => button('下发已保存配置').props.onClick());
+  assert.equal(selector.props.value, 'two');
+  await act(async () => button('核对下发配置').props.onClick());
+  assert.match(content(field('快速部署核对')), /two.*xray 26.7.28/s);
+  assert.ok(calls.slice(beforeNavigation).every(([, options]) => options.method === 'GET'));
+  await act(async () => button('确认应用到此节点').props.onClick());
   assert.match(content(field('配置下发任务 accepted-task')), /下发请求已受理，尚未确认应用成功/);
   await act(async () => button('刷新').props.onClick());
   assert.deepEqual(calls.slice(beforeNavigation + 1).map(([path, options]) => [options.method, path]), [
-    ['POST', '/api/v1/nodes/two/push'], ['GET', '/api/v1/tasks/accepted-task'],
+    ['GET', '/api/v1/tasks?limit=20'], ['GET', '/api/v1/nodes/two/push/review'],
+    ['POST', '/api/v1/nodes/two/push/confirm'], ['GET', '/api/v1/tasks?limit=20'], ['GET', '/api/v1/tasks/accepted-task'],
   ]);
   assert.match(content(field('配置下发任务 accepted-task')), /配置已应用/);
   const {testClientCycleREST}=await vite.ssrLoadModule('/src/api/client-cycle.test.ts');
