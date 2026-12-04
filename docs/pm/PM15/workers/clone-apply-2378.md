@@ -18,3 +18,27 @@
 W15-2378 直属 PM15-2375。assigned /work/xui/.worktrees/w15-clone-apply-2378，detached 于本合同首次发布提交，仅返回连续提交。产品分支 codex/pm15-clone-forms-2375。创建者保存请求与结果；精确取得版本回执在消息箱。Astra 6.2 medium，跨层用户操作与真实下发需要共同核对。自行在本树 .local 内建立独立中心、库、浏览器和受控测试材料，提供可复跑证据/操作与安全截图；不得借用用户数据、历史节点身份或 PM 独验库。devbox 按 USER_REQUIREMENTS 禁止安装、运行新虚拟机及配套工具。本地用普通开发环境、独立中心/SQLite、浏览器和真实 sshd。xnode-3（.7）由主管保全现状、新冷快照或提供兼容测试条件并明确开窗后，PM 单写调度原生终验。Worker 先提供具体操作、输入和还场依赖。PM 使用不同的生产中心、数据库与目标，以独立输入亲跑上述关键流程。
 
 本任从克隆办理到同目标真实应用，交完整结果及证据给 PM 后自然结束；出现身份、取源、共享写入或需现场时提前反思，只报告受影响的操作并继续独立工作。首次真实集成向 PM checkpoint，合同由 PM 原位处理；启动、状态、回执、交付、交接依 CODEX_ROLE_WORKFLOW。收口由 PM 最终评审、集成和合并。无获准留债。
+
+## 管理员操作及实测边界
+
+1. 在节点清单点“克隆节点”。从具体行返回清单时，表单采用 URL 中仍存在的该行作为初选。按名称和 SSH 地址选择或切换源，确认新名称、端口和新机器可用的凭据，输入新机器地址。连接设置可修改 SSH 端口和内核 API 地址。
+2. “核对新节点”只读额度。“确认创建新节点”调用原克隆事务。结果给出源版本、新目标与额度。无额度的目标可点“设置新节点额度”；应用之前由管理员给出额度与计量方式。
+3. 点“验证新节点连接”，核对目标地址，实际测试 SSH。需确认变化的主机密钥时核对实际观察，明确确认后重新测试。空机通过同一目标的管理安装取得接入回执；已有组件或未知归属按原检查处理。成功的手动安装任务也是密码策略页认可的管理来源，须有当前管理私钥、实际信任及恢复通道才能继续。现场用与目标匹配的私钥。单纯通过一次 SSH 测试只证明该凭据能登录。
+4. 在同一目标工作区选“内核配置与快速部署”，编辑、保存、重开核对。核查文件、证书和上游在新机器上是否可用。配置所需用户从客户端页显式关联。核对目标名称、地址、内核版本与完整 Core JSON，“确认应用到此节点”提交原审核摘要。以该次 Task 和运行确认判断结果。
+
+**取源与模板。** 读取生产 draft/export 的 GetTx，只取实际源、版本与 Core 字段用于预填；服务端仍从事务重新读取原保存 Document。安全凭据清单可确定密码类型和同一私钥的多节点引用；仅由源节点引用的私钥需管理员在新机器上明确选择。缺行、未配置、sing-box 原生草稿沿各自提示处理。已存 Xray 克隆协议范围见上面两份原合同。后端同步拒绝 sing-box 标记的 Document，避免只复制其元数据并遗失原生配置。
+
+UI 按 1Panel 官方 `283ce138757092ef1a7688589010d1a45e8dba84` 的 node-drawer 以名称/地址选机器，按 drawer-pro 的 header/resource、content、footer 与 SSH certification/operate 的顶置字段、底栏取消/提交直接适配 React。沿用 XUI 的原生 NodeFormModal、dialog 和字段样式。TableOperationActions 的清单/更多操作归公共页，本组件只实现打开后的一项办理。上游 GPL-3.0 许可在 web/src/LICENSE.1panel。
+
+**Worker 独立材料。** 在 assigned 树的 `.local/proof/` 保存 start.sh、seed.py、browser.mjs、apply.mjs，run1、run2 各有独立 SQLite、控制器日志与真实浏览器截图，限自造数据。run2 从中心 API 创建源和凭据，用本次新建的回环 sshd 登录。1240×950、390×844 分别核所选源、缺草稿、sing-box 提示、名称/端口/凭据/API 预填、目标地址示例、零写确认、克隆 1 GiB 额度、同目标 SSH、保存重开、完整部署预览以及其他源导出前后一致。双宽截图在 run2 的 form、confirm、review 文件。桌面用单一引用私钥显式选择；随后手机源已有多节点私钥引用。run1 缺额度的目标明确确认后，生产 API 返回 NOT_FOUND，未创建 Task。
+
+复跑时在 assigned 树构建嵌入 SPA 的 Controller 到 `.local/controller`，在 `.local/browser` 安装 playwright-core，设置 CHROME 为可执行的 Chromium 路径。使用空目录及空闲的本机 32378、32379 端口。第一终端运行 `bash .local/proof/start.sh .local/proof/fresh`，第二终端运行如下命令。结束后按 fresh 目录的 pid 文件核实并停止本次两个进程。目录内的登录密钥、配对文件、库和日志保留在本机。
+
+```sh
+python3 .local/proof/seed.py .local/proof/fresh
+node .local/proof/browser.mjs .local/proof/fresh 1240
+node .local/proof/browser.mjs .local/proof/fresh 390
+node .local/proof/apply.mjs .local/proof/fresh 390
+```
+
+**本次应用与现场接续。** run2 手机目标 `c8d33cb5a08e0c821f8c39c93d2cae44` 受理的原 node.push 为 `0e18b61bb3a02411ec494c55640790fb`，请求修订 `07c460adec2197a6af6e8cbad962fa3d`，终态 failed/upload，传输 0 字节。该测试 sshd 没有节点组件，目标 draft 的 last_applied_revision 仍为空。现场成功接入、实际应用与运行修订须由 PM 在分配的测试机独立取证。核冷快照、原 SSH 恢复通道及兼容空机条件；在新中心创建有额度的独立源，沿上述步骤在克隆目标的原 ID 上安装匹配的 Node release/Xray 版本；成功后核管理与密码策略，保存新目标配置、查看完整预览、显式提交，比较原 Task、自身运行确认和源配置；还场后重验原 SSH。
